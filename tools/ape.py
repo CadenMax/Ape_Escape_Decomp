@@ -692,10 +692,22 @@ def _needs_split_codegen(text):
     pinned toolchain — such functions need a 2.8.1-era second compiler config.
     Loads only count when base != dest (the assembler macro reuses the
     destination as base, so that shape comes out of both compilers)."""
-    if re.search(r"\bs(?:b|h|w|wl|wr|wc2)\s+\$\w+, %lo\([^)]*\)\(\$(?!at\))", text):
+    # constant addresses render as %lo(sym) or, for raw addresses (scratchpad,
+    # hardware regs), as (0xADDR & 0xFFFF) — same codegen rules apply to both
+    lo = r"(?:%lo\([^)]*\)|\(0x[0-9A-Fa-f]+ & 0xFFFF\))"
+    if re.search(rf"\bs(?:b|h|w|wl|wr|wc2)\s+\$\w+, {lo}\(\$(?!at\))", text):
         return True
     if any(m.group(1) != m.group(2) and m.group(2) != "at" for m in
-           re.finditer(r"\bl(?:bu?|hu?|w[lr]?)\s+\$(\w+), %lo\([^)]*\)\(\$(\w+)\)", text)):
+           re.finditer(rf"\bl(?:bu?|hu?|w[lr]?)\s+\$(\w+), {lo}\(\$(\w+)\)", text)):
+        return True
+    # Epilogue scheduling: the split-camp compiler fills the jr delay slot
+    # with the $sp restore even when that forces a load-hazard nop after
+    # lw $ra; GCC 2.7.2 then restores $sp before the jr instead and leaves
+    # the slot empty (matched func_80095000 fills the slot hazard-free and
+    # is fine — the lw ra / nop / jr / addiu-sp shape is the split-only tell)
+    if re.search(r"\blw\s+\$ra,[^\n]*\n\s*/\* \w+ \w+ \w+ \*/\s+nop\s*\n"
+                 r"\s*/\* \w+ \w+ \w+ \*/\s+jr\s+\$ra\s*\n"
+                 r"\s*/\* \w+ \w+ \w+ \*/\s+addiu\s+\$sp, \$sp, 0x", text):
         return True
     # Third form: a global's address materialised (lui + addiu %lo) into a
     # register then used only via constant nonzero offsets. GCC 2.7.2 folds
@@ -711,12 +723,33 @@ def _needs_split_codegen(text):
             continue
         base = m.group(1)
         offset_use = redefined = False
+        const_regs = set()  # regs holding plain constants (ori/addiu from $zero, raw lui)
+        derived = {base}    # base + regs computed from it (index arithmetic, copies)
         for op2, rest2 in lines[i + 1:]:
-            if op2 not in _NO_DEST_OPS and re.match(rf"\${base},", rest2):
-                redefined = True  # runtime-arithmetic la (e.g. loops), 2.7.2 can do it
-                break
-            if re.search(rf"0x[1-9a-fA-F][0-9a-fA-F]*\(\${base}\)", rest2):
+            # reads happen before the destination is written, so score the
+            # offset access first — a load may deref AND redefine in one line
+            if any(re.search(rf"0x[1-9a-fA-F][0-9a-fA-F]*\(\${r}\)", rest2) for r in derived):
                 offset_use = True
+            if op2 not in _NO_DEST_OPS and re.match(rf"\${base},", rest2):
+                am = re.match(rf"\${base}, \${base}, \$(\w+)$", rest2)
+                if op2 == "addu" and am and am.group(1) in const_regs:
+                    pass  # constant-extended base (offset > 0x7FFF) — address still constant
+                elif f"${base}" in rest2.split(", ")[1:]:
+                    redefined = True  # self-arithmetic: a live pointer var (loops), 2.7.2's la
+                    break
+                else:
+                    break  # unrelated overwrite just ends the base's lifetime
+            elif op2 in ("ori", "addiu") and re.match(r"\$\w+, \$zero, ", rest2):
+                const_regs.add(rest2.split(",")[0].lstrip("$"))
+            elif op2 == "lui" and re.match(r"\$\w+, (?!%hi)", rest2):
+                const_regs.add(rest2.split(",")[0].lstrip("$"))
+            elif op2 in ("addu", "add", "move") and (dm := re.match(r"\$(\w+), (.*)$", rest2)) \
+                    and any(f"${r}" in dm.group(2).split(", ") for r in derived):
+                derived.add(dm.group(1))  # 2.7.2 uses the $at macro for indexed access;
+                                          # allocated-reg base+index is split codegen
+            elif op2 not in _NO_DEST_OPS and (wm := re.match(r"\$(\w+),", rest2)):
+                const_regs.discard(wm.group(1))
+                derived.discard(wm.group(1))
         if offset_use and not redefined:
             return True
     return False
@@ -739,9 +772,12 @@ def _pick_functions(count, skip):
             continue
         if int(s.stem[5:], 16) in PSYQ_LIB_RANGE or _needs_split_codegen(text):
             continue
-        picks.append((insns, s.stem))
+        # constant-address access is where the two compiler camps differ, so
+        # pure-computation functions are the safest bets — try them first
+        risky = 1 if re.search(r"%hi\(|%lo\(| & 0xFFFF\)|\$gp\b", text) else 0
+        picks.append((risky, insns, s.stem))
     picks.sort()
-    return [name for _, name in picks[:count]]
+    return [name for _, _, name in picks[:count]]
 
 
 def _branch_ahead(branch):
