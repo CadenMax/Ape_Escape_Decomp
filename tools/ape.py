@@ -10,8 +10,9 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
   extract-func-asm [names|--all]      regenerate per-function asm from 800.s
   mizuchi-prep [--as AS]              regenerate Mizuchi inputs (asm, objects, map)
-  mizuchi-batch [N] [--rounds R]      decompile the N easiest open functions and
-                                      land verified matches on main; report pops up
+  mizuchi-batch [N] [--rounds R]      decompile the N easiest matchable functions
+                                      and land verified matches on main (skips the
+                                      Psy-Q lib region + split-address codegen)
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
   build-disc                          playable disc image with the built EXE injected
@@ -670,10 +671,30 @@ def _atlas_up():
         return False
 
 
+# Sony's prebuilt Psy-Q SDK libraries ("Library Programs (c) 1993-1997" string;
+# the image's only syscall instructions). Known code — name via signature
+# matching someday, don't spend decompilation effort on it.
+PSYQ_LIB_RANGE = range(0x80020BE8, 0x80031AA1)
+
+
+def _needs_split_codegen(text):
+    """True if the target asm addresses a global through a compiler-allocated
+    register (split `lui %hi` + `%lo(reg)`). GCC 2.7.2 can only emit assembler
+    macros for these, which expand via $at, so no C source matches under the
+    pinned toolchain — such functions need a 2.8.1-era second compiler config.
+    Loads only count when base != dest (the assembler macro reuses the
+    destination as base, so that shape comes out of both compilers)."""
+    if re.search(r"\bs(?:b|h|w|wl|wr|wc2)\s+\$\w+, %lo\([^)]*\)\(\$(?!at\))", text):
+        return True
+    return any(m.group(1) != m.group(2) and m.group(2) != "at" for m in
+               re.finditer(r"\bl(?:bu?|hu?|w[lr]?)\s+\$(\w+), %lo\([^)]*\)\(\$(\w+)\)", text))
+
+
 def _pick_functions(count, skip):
     """Easiest-first (fewest instructions) among asm/funcs, minus known no-gos:
-    padding nops, BIOS-call thunks, COP0 users, and switch jump tables (the
-    link generator cannot place compiler-emitted rodata yet)."""
+    padding nops, BIOS-call thunks, COP0 users, switch jump tables (the link
+    generator cannot place compiler-emitted rodata yet), Psy-Q library code,
+    and split-address codegen the pinned compiler cannot produce."""
     picks = []
     for s in sorted((ROOT / "asm" / "funcs").glob("*.s")):
         if s.stem in skip:
@@ -683,6 +704,8 @@ def _pick_functions(count, skip):
         if insns < 2 or "jtbl_" in text:
             continue
         if re.search(r"\bjr\s+\$t\d", text) or re.search(r"\b(mtc0|mfc0|rfe)\b", text):
+            continue
+        if int(s.stem[5:], 16) in PSYQ_LIB_RANGE or _needs_split_codegen(text):
             continue
         picks.append((insns, s.stem))
     picks.sort()
@@ -839,8 +862,15 @@ def cmd_mizuchi_status(_args):
     if map_json.exists():
         mapping = json.loads(map_json.read_text())
         matched = sum(1 for v in mapping.values() if v["source"].startswith("src"))
-        open_fns = len(list((ROOT / "asm" / "funcs").glob("*.s")))
-        print(f"total: {matched} matched, {open_fns} open")
+        libbed = split = open_fns = 0
+        for s in (ROOT / "asm" / "funcs").glob("*.s"):
+            open_fns += 1
+            if int(s.stem[5:], 16) in PSYQ_LIB_RANGE:
+                libbed += 1
+            elif _needs_split_codegen(s.read_text()):
+                split += 1
+        print(f"total: {matched} matched, {open_fns} open"
+              f" ({libbed} Psy-Q lib, {split} await split-address compiler)")
 
     skip_file = ROOT / "mizuchi-out" / "skip.json"
     if skip_file.exists():

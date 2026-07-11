@@ -122,14 +122,30 @@ python3 tools/ape.py mizuchi-batch 10 --rounds 5   # keep going, report after ea
 ```
 
 Each round: byte-identical baseline build → refresh the embeddings index → pick the
-N easiest open functions (skipping nop padding, BIOS thunks, COP0 users, switch
-jump tables, and anything that failed before) → build rich prompts through the
-Decomp Atlas API → run the pipeline → land every byte-identical-verified match on
-`main` (plain `match func_XXXXXXXX` commits) → open `run-report-*.html` in the
-browser. Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn them
-(`--retry-failed` to reconsider). `--no-merge` leaves matches on `mizuchi/<name>`
-branches instead; land them later with `python3 tools/ape.py mizuchi-merge`.
-Auth is the local Claude Code login (or `ANTHROPIC_API_KEY`).
+N easiest matchable functions (skipping nop padding, BIOS thunks, COP0 users, switch
+jump tables, anything that failed before, and the two unmatchable classes below) →
+build rich prompts through the Decomp Atlas API → run the pipeline → land every
+byte-identical-verified match on `main` (plain `match func_XXXXXXXX` commits) →
+open `run-report-*.html` in the browser. Failures go on `mizuchi-out/skip.json`
+so later rounds don't re-burn them (`--retry-failed` to reconsider). `--no-merge`
+leaves matches on `mizuchi/<name>` branches instead; land them later with
+`python3 tools/ape.py mizuchi-merge`. Auth is the local Claude Code login
+(or `ANTHROPIC_API_KEY`).
+
+The picker auto-excludes two classes of function that would only waste tokens
+(the original EXE was built with two compiler generations — the regions never
+mix codegen styles):
+
+- **Psy-Q library code** (`0x80020BE8`–`0x80031AA0`, ~300 functions): Sony's
+  prebuilt 1997 SDK libraries, linked into the game as binaries ("Library
+  Programs (c) 1993-1997" copyright string; all of the image's `syscall`s).
+  Not Ape Escape code — to be *named* via signature matching, not decompiled.
+- **Split-address codegen** (~610 functions): game code addressing globals
+  through a compiler-allocated register (`lui $v0, %hi(sym)` …
+  `sb $a0, %lo(sym)($v0)`), often CSE-ing the `%hi`. GCC 2.7.2 only emits
+  assembler macros for globals (expanded with `$at` by ASPSX/maspsx), so no C
+  source can match these under the pinned toolchain; they wait on a second,
+  GCC 2.8.1-era compiler config.
 
 `python3 tools/ape.py mizuchi-status` answers "how's it going?" from anywhere:
 whether a batch is running, each function's state in the current round
