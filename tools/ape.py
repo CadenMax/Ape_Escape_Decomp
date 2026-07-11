@@ -12,6 +12,7 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   mizuchi-prep [--as AS]              regenerate Mizuchi inputs (asm, objects, map)
   mizuchi-batch [N] [--rounds R]      decompile the N easiest open functions and
                                       land verified matches on main; report pops up
+  mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
   build-disc                          playable disc image with the built EXE injected
 
@@ -806,6 +807,61 @@ def cmd_mizuchi_batch(args):
               + (f", failed: {', '.join(failed)}" if failed else ""))
 
 
+def cmd_mizuchi_status(_args):
+    """One-shot snapshot of the decompilation loop: is a batch running, how far
+    along is the current round, and where things stand overall."""
+    def pids_of(pattern):
+        r = subprocess.run(["pgrep", "-f", pattern], capture_output=True, text=True)
+        return r.stdout.split()
+
+    batch = pids_of("ape.py mizuchi-batch")
+    pipeline = pids_of("dist/cli.js run")
+    if batch or pipeline:
+        print(f"batch: RUNNING (pid {', '.join(batch + pipeline)})")
+    else:
+        print("batch: not running")
+
+    prompts = sorted(p.name for p in (ROOT / "prompts").glob("*") if p.is_dir()) \
+        if (ROOT / "prompts").exists() else []
+    if prompts:
+        states = []
+        for n in prompts:
+            if (ROOT / "src" / f"{n}.c").exists():
+                state = "landed"
+            elif _branch_ahead(f"mizuchi/{n}"):
+                state = "matched"
+            else:
+                state = "open" if not (batch or pipeline) else "pending"
+            states.append(f"{n} [{state}]")
+        print(f"round: {len(prompts)} functions: " + ", ".join(states))
+
+    map_json = ROOT / "build" / "gen" / "map.json"
+    if map_json.exists():
+        mapping = json.loads(map_json.read_text())
+        matched = sum(1 for v in mapping.values() if v["source"].startswith("src"))
+        open_fns = len(list((ROOT / "asm" / "funcs").glob("*.s")))
+        print(f"total: {matched} matched, {open_fns} open")
+
+    skip_file = ROOT / "mizuchi-out" / "skip.json"
+    if skip_file.exists():
+        failed = json.loads(skip_file.read_text()).get("failed", [])
+        if failed:
+            print(f"skip-list: {len(failed)} functions (--retry-failed to reconsider)")
+
+    branches = subprocess.run(["git", "branch", "--list", "mizuchi/*", "--format=%(refname:short)"],
+                              cwd=ROOT, capture_output=True, text=True).stdout.split()
+    unmerged = [b for b in branches if _branch_ahead(b)]
+    if unmerged:
+        print(f"unmerged matches: {', '.join(unmerged)} (land with: ape.py mizuchi-merge)")
+
+    reports = sorted((ROOT / "mizuchi-out").glob("run-report-*.html"),
+                     key=lambda p: p.stat().st_mtime)
+    if reports:
+        import datetime
+        ts = datetime.datetime.fromtimestamp(reports[-1].stat().st_mtime).strftime("%H:%M")
+        print(f"last report ({ts}): {reports[-1].relative_to(ROOT)}")
+
+
 def cmd_mizuchi_merge(_args):
     branches = subprocess.run(["git", "branch", "--list", "mizuchi/*", "--format=%(refname:short)"],
                               cwd=ROOT, capture_output=True, text=True).stdout.split()
@@ -976,6 +1032,9 @@ def main():
     p.add_argument("--retry-failed", action="store_true",
                    help="ignore the skip-list of previously failed functions")
     p.set_defaults(fn=cmd_mizuchi_batch)
+
+    p = sub.add_parser("mizuchi-status")
+    p.set_defaults(fn=cmd_mizuchi_status)
 
     p = sub.add_parser("mizuchi-merge")
     p.set_defaults(fn=cmd_mizuchi_merge)

@@ -131,6 +131,12 @@ browser. Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn th
 branches instead; land them later with `python3 tools/ape.py mizuchi-merge`.
 Auth is the local Claude Code login (or `ANTHROPIC_API_KEY`).
 
+`python3 tools/ape.py mizuchi-status` answers "how's it going?" from anywhere:
+whether a batch is running, each function's state in the current round
+(pending/matched/landed), matched-vs-open totals, and the latest report. While a
+batch runs, matches also show up live as `match func_XXXXXXXX` commits/branches
+in git.
+
 For hand-driven work, Decomp Atlas is the browser UI (function scoring, embeddings
 map, prompt builder — note the pink/white "has C code" coloring only shows when
 nothing is selected in the sidebar/chart):
