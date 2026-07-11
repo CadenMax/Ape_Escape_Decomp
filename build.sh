@@ -66,5 +66,9 @@ done
 "$LD" -EL -T build/gen/link.ld --entry=0x800A3740 -o build/ape.elf
 "$OBJCOPY" -O binary build/ape.elf build/SCES_015.64
 
-# 5. verify
+# 5. regenerate Mizuchi pipeline inputs (asm/funcs, build/funcs target objects,
+# build/mizuchi.map) -- incremental, only reassembles what changed
+$APE mizuchi-prep --as "$AS"
+
+# 6. verify
 $APE report-diff build/SCES_015.64 "$ORIG" build/gen/map.json

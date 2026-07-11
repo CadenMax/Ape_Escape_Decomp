@@ -6,3 +6,8 @@
 /orig/
 /asm/funcs/
 .DS_Store
+
+# Mizuchi (config + integrator are tracked; everything it generates is not)
+/mizuchi-db.json
+/prompts/
+/mizuchi-out/

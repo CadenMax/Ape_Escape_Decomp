@@ -105,3 +105,28 @@ To get the assembly of a function you want to work on:
 python3 tools/ape.py extract-func-asm                # asm/funcs/<name>.s for every open function
 python3 tools/ape.py extract-func-asm func_80012C70  # or just one
 ```
+
+## Automated matching with Mizuchi
+
+[Mizuchi](https://github.com/macabeus/mizuchi) (checked out at `~/ape-tools/mizuchi`,
+Node in `~/ape-tools/node`) drives Claude + m2c + decomp-permuter + objdiff over the
+open functions. `mizuchi.yaml` configures it for this project's pinned pipeline, and
+every `build.sh` run refreshes its inputs (`ape.py mizuchi-prep`: `asm/funcs/`,
+per-function target objects in `build/funcs/`, `build/mizuchi.map`).
+
+```sh
+export PATH="$HOME/ape-tools/node/bin:$HOME/ape-tools/pybin:$PATH"
+cd ~/ape-tools/mizuchi
+CFG=~/Documents/_dev/Ape_Escape_Decomp/mizuchi.yaml
+
+npm start -- index-codebase --config $CFG   # refresh mizuchi-db.json (embeddings)
+npm start -- atlas --config $CFG            # Decomp Atlas at http://localhost:3000
+npm start -- run --config $CFG              # run the pipeline on saved prompts
+```
+
+Workflow: browse functions in Atlas → generate + save prompts (`prompts/<name>/`) →
+`run`. Auth is the local Claude Code login (or `ANTHROPIC_API_KEY`). On a match, the
+integrator writes `#include "ctx.h"` + the code to `src/<name>.c` in a worktree,
+verifies with `build.sh`, and commits to a `mizuchi/<name>` branch. Results land in
+`mizuchi-out/` (`run-report-*.html` is the visual report). `include/ctx.h` holds the
+shared typedefs + GTE macros both Mizuchi and the standalone build compile against.

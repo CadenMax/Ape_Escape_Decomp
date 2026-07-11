@@ -6,7 +6,7 @@
  * added 2026-07-09.
  */
 
-/* additional functions */ */
+/* additional functions */
 
 #define gte_read_opz( r0 ) __asm__ volatile (                   \
         "mfc2   %0, $24"                                        \
