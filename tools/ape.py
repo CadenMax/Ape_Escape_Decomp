@@ -677,6 +677,14 @@ def _atlas_up():
 PSYQ_LIB_RANGE = range(0x80020BE8, 0x80031AA1)
 
 
+_STORE_OPS = {"sb", "sh", "sw", "swl", "swr", "swc2"}
+_NO_DEST_OPS = _STORE_OPS | {
+    "beq", "bne", "blez", "bgtz", "bltz", "bgez", "bgezal", "bltzal",
+    "j", "jal", "jr", "nop", "break", "syscall",
+    "mtc0", "mtc2", "ctc2", "mult", "multu", "div", "divu",
+}
+
+
 def _needs_split_codegen(text):
     """True if the target asm addresses a global through a compiler-allocated
     register (split `lui %hi` + `%lo(reg)`). GCC 2.7.2 can only emit assembler
@@ -686,8 +694,32 @@ def _needs_split_codegen(text):
     destination as base, so that shape comes out of both compilers)."""
     if re.search(r"\bs(?:b|h|w|wl|wr|wc2)\s+\$\w+, %lo\([^)]*\)\(\$(?!at\))", text):
         return True
-    return any(m.group(1) != m.group(2) and m.group(2) != "at" for m in
-               re.finditer(r"\bl(?:bu?|hu?|w[lr]?)\s+\$(\w+), %lo\([^)]*\)\(\$(\w+)\)", text))
+    if any(m.group(1) != m.group(2) and m.group(2) != "at" for m in
+           re.finditer(r"\bl(?:bu?|hu?|w[lr]?)\s+\$(\w+), %lo\([^)]*\)\(\$(\w+)\)", text)):
+        return True
+    # Third form: a global's address materialised (lui + addiu %lo) into a
+    # register then used only via constant nonzero offsets. GCC 2.7.2 folds
+    # constant addresses into macro stores instead; its own `la` output only
+    # appears when the address escapes into runtime arithmetic, which rewrites
+    # or copies the base register before any offset access.
+    lines = re.findall(r"^\s*/\* \w+ \w+ \w+ \*/\s+(\w+)\s*(.*)$", text, re.M)
+    for i, (op, rest) in enumerate(lines):
+        if op != "addiu":
+            continue
+        m = re.match(r"\$(\w+), \$(\w+), %lo\(", rest)
+        if not m or m.group(1) != m.group(2) or m.group(1) == "at":
+            continue
+        base = m.group(1)
+        offset_use = redefined = False
+        for op2, rest2 in lines[i + 1:]:
+            if op2 not in _NO_DEST_OPS and re.match(rf"\${base},", rest2):
+                redefined = True  # runtime-arithmetic la (e.g. loops), 2.7.2 can do it
+                break
+            if re.search(rf"0x[1-9a-fA-F][0-9a-fA-F]*\(\${base}\)", rest2):
+                offset_use = True
+        if offset_use and not redefined:
+            return True
+    return False
 
 
 def _pick_functions(count, skip):

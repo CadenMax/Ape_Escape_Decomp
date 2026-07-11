@@ -140,12 +140,13 @@ mix codegen styles):
   prebuilt 1997 SDK libraries, linked into the game as binaries ("Library
   Programs (c) 1993-1997" copyright string; all of the image's `syscall`s).
   Not Ape Escape code — to be *named* via signature matching, not decompiled.
-- **Split-address codegen** (~610 functions): game code addressing globals
-  through a compiler-allocated register (`lui $v0, %hi(sym)` …
-  `sb $a0, %lo(sym)($v0)`), often CSE-ing the `%hi`. GCC 2.7.2 only emits
-  assembler macros for globals (expanded with `$at` by ASPSX/maspsx), so no C
-  source can match these under the pinned toolchain; they wait on a second,
-  GCC 2.8.1-era compiler config.
+- **Split-address codegen** (~700 functions): game code addressing globals
+  through a compiler-allocated register — `sb $a0, %lo(sym)($v0)` stores,
+  loads whose base register differs from the destination, or a
+  `lui`+`addiu %lo` base used only via constant offsets. GCC 2.7.2 only emits
+  assembler macros for constant global addresses (expanded with `$at`, or the
+  destination register, by ASPSX/maspsx), so no C source can match these under
+  the pinned toolchain; they wait on a second, GCC 2.8.1-era compiler config.
 
 `python3 tools/ape.py mizuchi-status` answers "how's it going?" from anywhere:
 whether a batch is running, each function's state in the current round
