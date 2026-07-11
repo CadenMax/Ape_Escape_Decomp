@@ -701,8 +701,8 @@ def _pick_functions(count, skip):
             continue
         text = s.read_text()
         insns = len(re.findall(r"^\s*/\* [0-9A-F]", text, re.M))
-        if insns < 2 or "jtbl_" in text:
-            continue
+        if insns < 2 or "jtbl_" in text or "alabel D_" in text:
+            continue  # alabel D_ inside a body = data disassembled as code
         if re.search(r"\bjr\s+\$t\d", text) or re.search(r"\b(mtc0|mfc0|rfe)\b", text):
             continue
         if int(s.stem[5:], 16) in PSYQ_LIB_RANGE or _needs_split_codegen(text):
