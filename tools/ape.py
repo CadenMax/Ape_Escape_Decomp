@@ -10,6 +10,9 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
   extract-func-asm [names|--all]      regenerate per-function asm from 800.s
   mizuchi-prep [--as AS]              regenerate Mizuchi inputs (asm, objects, map)
+  mizuchi-batch [N] [--rounds R]      decompile the N easiest open functions and
+                                      land verified matches on main; report pops up
+  mizuchi-merge                       land any leftover mizuchi/* match branches
   build-disc                          playable disc image with the built EXE injected
 
 Compatible with Python 3.9 (system python on macOS).
@@ -614,6 +617,206 @@ def cmd_mizuchi_prep(args):
 
 
 # ==============================================================================
+# mizuchi-batch / mizuchi-merge: hands-off decompilation rounds
+# ==============================================================================
+# One command drives the whole loop: pick the easiest open functions, build
+# rich prompts through the Decomp Atlas API (embedding-matched examples), run
+# the Mizuchi pipeline, land byte-identical-verified matches on main, and pop
+# the run report in the browser. Repeat with --rounds and walk away.
+
+ATLAS_URL = "http://localhost:3000"
+
+
+def _mizuchi_env():
+    """Environment for Mizuchi subprocesses: self-contained PATH, no nested
+    Claude Code guard, production node. Returns (env, node_bin, cli_js)."""
+    ape_tools = os.environ.get("APE_TOOLS", str(Path.home() / "ape-tools"))
+    env = dict(os.environ)
+    env["PATH"] = f"{ape_tools}/node/bin:{ape_tools}/pybin:{env.get('PATH', '')}"
+    for var in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "CLAUDE_AGENT_SDK_VERSION"):
+        env.pop(var, None)
+    env["NODE_ENV"] = "production"
+    mizuchi = Path(os.environ.get("MIZUCHI_DIR", f"{ape_tools}/mizuchi"))
+    node = f"{ape_tools}/node/bin/node"
+    cli = mizuchi / "dist" / "cli.js"
+    for p in (node, cli):
+        if not Path(p).exists():
+            sys.exit(f"mizuchi-batch: missing {p} (install per README's Mizuchi section)")
+    return env, mizuchi, node, str(cli)
+
+
+def _http_json(path, payload):
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(ATLAS_URL + path, data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            body = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"mizuchi-batch: atlas {path} failed ({e.code}): {e.read().decode()[:300]}")
+    if isinstance(body, dict) and body.get("error"):
+        sys.exit(f"mizuchi-batch: atlas {path} failed: {body['error']}")
+    return body
+
+
+def _atlas_up():
+    import urllib.request
+    try:
+        urllib.request.urlopen(ATLAS_URL + "/", timeout=2)
+        return True
+    except Exception:
+        return False
+
+
+def _pick_functions(count, skip):
+    """Easiest-first (fewest instructions) among asm/funcs, minus known no-gos:
+    padding nops, BIOS-call thunks, COP0 users, and switch jump tables (the
+    link generator cannot place compiler-emitted rodata yet)."""
+    picks = []
+    for s in sorted((ROOT / "asm" / "funcs").glob("*.s")):
+        if s.stem in skip:
+            continue
+        text = s.read_text()
+        insns = len(re.findall(r"^\s*/\* [0-9A-F]", text, re.M))
+        if insns < 2 or "jtbl_" in text:
+            continue
+        if re.search(r"\bjr\s+\$t\d", text) or re.search(r"\b(mtc0|mfc0|rfe)\b", text):
+            continue
+        picks.append((insns, s.stem))
+    picks.sort()
+    return [name for _, name in picks[:count]]
+
+
+def _branch_ahead(branch):
+    """True if the branch exists and has a commit main doesn't (a real match)."""
+    r = subprocess.run(["git", "rev-list", "--count", f"main..{branch}"],
+                       cwd=ROOT, capture_output=True, text=True)
+    return r.returncode == 0 and int(r.stdout.strip() or 0) > 0
+
+
+def _merge_match_branches(branches):
+    """Cherry-pick each match commit onto main, clean up worktree + branch,
+    then rebuild to verify the combined result is still byte-identical."""
+    landed = []
+    wt = subprocess.run(["git", "worktree", "list", "--porcelain"],
+                        cwd=ROOT, capture_output=True, text=True).stdout
+    wt_of = {}  # branch ref -> worktree path
+    cur = None
+    for line in wt.splitlines():
+        if line.startswith("worktree "):
+            cur = line.split(" ", 1)[1]
+        elif line.startswith("branch ") and cur:
+            wt_of[line.split(" ", 1)[1]] = cur
+
+    for b in branches:
+        if _branch_ahead(b):
+            r = subprocess.run(["git", "cherry-pick", f"main..{b}"], cwd=ROOT,
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                subprocess.run(["git", "cherry-pick", "--abort"], cwd=ROOT, capture_output=True)
+                print(f"mizuchi-merge: SKIPPED {b} (cherry-pick failed):\n{r.stderr.strip()}")
+                continue
+            landed.append(b)
+        path = wt_of.get(f"refs/heads/{b}")
+        if path:
+            subprocess.run(["git", "worktree", "remove", "--force", path],
+                           cwd=ROOT, capture_output=True)
+        subprocess.run(["git", "branch", "-D", b], cwd=ROOT, capture_output=True)
+    subprocess.run(["git", "worktree", "prune"], cwd=ROOT, capture_output=True)
+
+    if landed:
+        print(f"mizuchi-merge: landed {len(landed)} match(es) on main; verifying build")
+        subprocess.run(["bash", "build.sh"], cwd=ROOT, check=True)
+    return landed
+
+
+def _open_latest_report():
+    reports = sorted((ROOT / "mizuchi-out").glob("run-report-*.html"),
+                     key=lambda p: p.stat().st_mtime)
+    if reports:
+        subprocess.run(["open", str(reports[-1])], check=False)
+        print(f"report: {reports[-1]}")
+
+
+def cmd_mizuchi_batch(args):
+    env, mizuchi, node, cli = _mizuchi_env()
+    cfg = str(ROOT / "mizuchi.yaml")
+    skip_file = ROOT / "mizuchi-out" / "skip.json"
+    skip = set()
+    if skip_file.exists() and not args.retry_failed:
+        skip = set(json.loads(skip_file.read_text()).get("failed", []))
+
+    for rnd in range(1, args.rounds + 1):
+        print(f"\n===== mizuchi-batch round {rnd}/{args.rounds} =====")
+
+        # fresh baseline: byte-identical build + regenerated asm/funcs, objects, map
+        subprocess.run(["bash", "build.sh"], cwd=ROOT, check=True)
+        # refresh index (incremental) so prompts use up-to-date examples
+        subprocess.run([node, cli, "index-codebase", "--config", cfg],
+                       cwd=mizuchi, env=env, check=True)
+
+        names = args.names or _pick_functions(args.count, skip)
+        if not names:
+            print("mizuchi-batch: no eligible functions left")
+            return
+        print(f"round {rnd}: {len(names)} functions: {', '.join(names)}")
+
+        # rich prompts via the Atlas API (spawn a server if none is running)
+        spawned = None
+        if not _atlas_up():
+            spawned = subprocess.Popen([node, cli, "atlas", "--config", cfg],
+                                       cwd=mizuchi, env=env,
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            import time
+            for _ in range(60):
+                if _atlas_up():
+                    break
+                time.sleep(1)
+            else:
+                sys.exit("mizuchi-batch: atlas server did not come up on :3000")
+        try:
+            _http_json("/api/loadProject", {})
+            prompts = ROOT / "prompts"
+            shutil.rmtree(prompts, ignore_errors=True)
+            prompts.mkdir()
+            for n in names:
+                prompt = _http_json("/api/buildPrompt", {"functionId": n})["prompt"]
+                asm = (ROOT / "asm" / "funcs" / f"{n}.s").read_text()
+                _http_json("/api/savePrompt",
+                           {"functionName": n, "promptContent": prompt, "asm": asm})
+        finally:
+            if spawned:
+                spawned.terminate()
+
+        # the pipeline itself (claude + m2c + permuter + objdiff + integrator)
+        subprocess.run([node, cli, "run", "--config", cfg], cwd=mizuchi, env=env)
+
+        matched = [n for n in names if _branch_ahead(f"mizuchi/{n}")]
+        failed = [n for n in names if n not in matched]
+        skip |= set(failed)
+        skip_file.parent.mkdir(exist_ok=True)
+        skip_file.write_text(json.dumps({"failed": sorted(skip)}, indent=1))
+
+        if matched and not args.no_merge:
+            _merge_match_branches([f"mizuchi/{n}" for n in matched])
+        _open_latest_report()
+        print(f"round {rnd}: matched {len(matched)}/{len(names)}"
+              + (f" ({', '.join(matched)})" if matched else "")
+              + (f", failed: {', '.join(failed)}" if failed else ""))
+
+
+def cmd_mizuchi_merge(_args):
+    branches = subprocess.run(["git", "branch", "--list", "mizuchi/*", "--format=%(refname:short)"],
+                              cwd=ROOT, capture_output=True, text=True).stdout.split()
+    if not branches:
+        print("mizuchi-merge: no mizuchi/* branches")
+        return
+    landed = _merge_match_branches(branches)
+    print(f"mizuchi-merge: {len(landed)} landed, {len(branches) - len(landed)} cleaned up")
+
+
+# ==============================================================================
 # build-disc: playable disc image with the built EXE injected
 # ==============================================================================
 
@@ -762,6 +965,20 @@ def main():
     p = sub.add_parser("mizuchi-prep")
     p.add_argument("--as", dest="as_bin", default=None)
     p.set_defaults(fn=cmd_mizuchi_prep)
+
+    p = sub.add_parser("mizuchi-batch")
+    p.add_argument("count", nargs="?", type=int, default=10)
+    p.add_argument("--rounds", type=int, default=1)
+    p.add_argument("--names", nargs="*", default=None,
+                   help="batch these specific functions instead of easiest-first")
+    p.add_argument("--no-merge", action="store_true",
+                   help="leave matches on mizuchi/* branches (land later with mizuchi-merge)")
+    p.add_argument("--retry-failed", action="store_true",
+                   help="ignore the skip-list of previously failed functions")
+    p.set_defaults(fn=cmd_mizuchi_batch)
+
+    p = sub.add_parser("mizuchi-merge")
+    p.set_defaults(fn=cmd_mizuchi_merge)
 
     p = sub.add_parser("build-disc")
     p.set_defaults(fn=cmd_build_disc)

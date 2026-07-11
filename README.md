@@ -114,6 +114,27 @@ open functions. `mizuchi.yaml` configures it for this project's pinned pipeline,
 every `build.sh` run refreshes its inputs (`ape.py mizuchi-prep`: `asm/funcs/`,
 per-function target objects in `build/funcs/`, `build/mizuchi.map`).
 
+The whole loop is one command — start it and go do something else:
+
+```sh
+python3 tools/ape.py mizuchi-batch 10              # one round of the 10 easiest
+python3 tools/ape.py mizuchi-batch 10 --rounds 5   # keep going, report after each round
+```
+
+Each round: byte-identical baseline build → refresh the embeddings index → pick the
+N easiest open functions (skipping nop padding, BIOS thunks, COP0 users, switch
+jump tables, and anything that failed before) → build rich prompts through the
+Decomp Atlas API → run the pipeline → land every byte-identical-verified match on
+`main` (plain `match func_XXXXXXXX` commits) → open `run-report-*.html` in the
+browser. Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn them
+(`--retry-failed` to reconsider). `--no-merge` leaves matches on `mizuchi/<name>`
+branches instead; land them later with `python3 tools/ape.py mizuchi-merge`.
+Auth is the local Claude Code login (or `ANTHROPIC_API_KEY`).
+
+For hand-driven work, Decomp Atlas is the browser UI (function scoring, embeddings
+map, prompt builder — note the pink/white "has C code" coloring only shows when
+nothing is selected in the sidebar/chart):
+
 ```sh
 export PATH="$HOME/ape-tools/node/bin:$HOME/ape-tools/pybin:$PATH"
 cd ~/ape-tools/mizuchi
@@ -124,9 +145,7 @@ npm start -- atlas --config $CFG            # Decomp Atlas at http://localhost:3
 npm start -- run --config $CFG              # run the pipeline on saved prompts
 ```
 
-Workflow: browse functions in Atlas → generate + save prompts (`prompts/<name>/`) →
-`run`. Auth is the local Claude Code login (or `ANTHROPIC_API_KEY`). On a match, the
-integrator writes `#include "ctx.h"` + the code to `src/<name>.c` in a worktree,
-verifies with `build.sh`, and commits to a `mizuchi/<name>` branch. Results land in
-`mizuchi-out/` (`run-report-*.html` is the visual report). `include/ctx.h` holds the
-shared typedefs + GTE macros both Mizuchi and the standalone build compile against.
+`include/ctx.h` holds the shared typedefs + GTE macros both Mizuchi and the
+standalone build compile against; the integrator writes matches as
+`#include "ctx.h"` + the code to `src/<name>.c`. Run reports and the Claude
+response cache live in `mizuchi-out/`.
