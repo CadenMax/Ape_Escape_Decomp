@@ -1,0 +1,70 @@
+#!/bin/bash
+# Build SCES_015.64 from asm/ + src/ and verify it is byte-identical to the original.
+#
+# Usage:  bash build.sh
+# Output: build/SCES_015.64  (+ MATCH/MISMATCH verdict; nonzero exit on mismatch)
+#
+# PINNED toolchain (verified byte-identical), installed by tools/setup_toolchain.sh:
+#   GCC 2.7.2 PSX  -O2 -G8  |  maspsx --aspsx-version=2.79  |  as -EL -march=r3000 -G0
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+# --- toolchain locations ($APE_TOOLS, default ~/ape-tools) ---
+APE_TOOLS="${APE_TOOLS:-$HOME/ape-tools}"
+CPP="$APE_TOOLS/gcc-2.7.2-psx/cpp"
+CC1="$APE_TOOLS/gcc-2.7.2-psx/cc1"
+AS="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-as"
+LD="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-ld"
+OBJCOPY="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-objcopy"
+NM="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-nm"
+UV="${UV:-$HOME/.local/bin/uv}"
+PY312="$("$UV" python find 3.12 2>/dev/null || true)"   # maspsx needs python >= 3.10
+MASPSX="$APE_TOOLS/maspsx/maspsx.py"
+for tool in "$CPP" "$CC1" "$AS" "$LD" "$OBJCOPY" "$NM" "$UV" "$PY312" "$MASPSX"; do
+    [ -e "$tool" ] || { echo "error: missing toolchain component: $tool" >&2
+                        echo "run: bash tools/setup_toolchain.sh" >&2; exit 1; }
+done
+
+APE="python3 tools/ape.py"
+
+ORIG="orig/SCES_015.64"
+if [ ! -f "$ORIG" ]; then
+    echo "== extracting original EXE from disc image =="
+    $APE extract-disc "Ape Escape (Europe)/Ape Escape (Europe).bin" orig
+fi
+
+rm -rf build/gen build/obj
+mkdir -p build/gen build/obj
+
+# 1. C -> asm with the pinned pipeline (one function per file -- see README)
+UNITS=()
+for src in src/*.c; do
+    base="$(basename "$src" .c)"
+    "$CPP" -P -undef -nostdinc -I include "$src" -o "build/gen/$base.i"
+    "$CC1" -O2 -G8 -quiet "build/gen/$base.i" -o "build/gen/$base.cc1.s"
+    "$PY312" "$MASPSX" --aspsx-version=2.79 "build/gen/$base.cc1.s" \
+        | $APE fix-delay-slots > "build/gen/$base.mas.s"
+    UNITS+=("build/gen/$base.mas.s")
+done
+
+# 2. generate split asm + linker script (drops C-matched functions from 800.s)
+$APE gen-link "${UNITS[@]}"
+
+# 3. assemble
+"$AS" -EL -march=r3000 -G0 -I include -o build/obj/header.o asm/header.s
+# the dump contains data disassembled as MIPS III-looking instructions, so it
+# needs a laxer -march and warnings silenced; the final hash verifies every byte
+"$AS" -EL -march=mips3 -G0 -W -I include -o build/obj/800_split.o build/gen/800_split.s
+for src in src/*.c; do
+    base="$(basename "$src" .c)"
+    "$AS" -EL -march=r3000 -G0 -I include -o "build/obj/$base.o" "build/gen/${base}_split.s"
+done
+
+# 4. link + flatten to PS-EXE (out-of-image references are synthesized from
+# their address-encoding names: hardware regs, overlays, junk jal targets)
+"$NM" build/obj/*.o | $APE gen-undefined > build/gen/undefined.ld
+"$LD" -EL -T build/gen/link.ld --entry=0x800A3740 -o build/ape.elf
+"$OBJCOPY" -O binary build/ape.elf build/SCES_015.64
+
+# 5. verify
+$APE report-diff build/SCES_015.64 "$ORIG" build/gen/map.json

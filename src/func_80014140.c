@@ -1,0 +1,6 @@
+/* func_80014140 - verified byte-identical */
+int func_80014140(int a0, int a1) {
+    int v0 = (a1 < -a0);
+    if (a1 < a0) v0 += 2;
+    return v0;
+}

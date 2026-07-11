@@ -1,0 +1,7 @@
+/* func_8009551C - verified byte-identical */
+int func_8009551C(void)
+{
+    func_8004BC10();
+    func_800876E4();
+    return 0;
+}

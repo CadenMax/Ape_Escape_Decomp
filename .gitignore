@@ -1,2 +1,8 @@
 # Local game dump (not project source)
 /Ape Escape (Europe)/
+
+# Generated
+/build/
+/orig/
+/asm/funcs/
+.DS_Store

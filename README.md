@@ -1,1 +1,107 @@
-# Ape_Escape_Decomp
+# Ape Escape (Europe) Decompilation
+
+Matching decompilation of **Ape Escape (Europe), SCES-01564** for the PlayStation 1.
+
+The build compiles the C in `src/` with the original-era toolchain, assembles the
+disassembly in `asm/`, links everything at its exact address, and produces a
+`SCES_015.64` that is **byte-identical** to the executable on the disc:
+
+```
+sha1: b15a1e38c653524b800b9fb80b4ab17e26a06986  (677,888 bytes)
+```
+
+## Setup
+
+1. Place your dump of the game in `Ape Escape (Europe)/` as
+   `Ape Escape (Europe).bin` (raw MODE2/2352 image; not committed).
+2. Install the toolchain (one-time, ~5 minutes, everything goes to `~/ape-tools`,
+   no sudo/brew/VM required):
+
+   ```sh
+   bash tools/setup_toolchain.sh
+   ```
+
+## Build
+
+```sh
+bash build.sh
+```
+
+Extracts the original EXE from the disc on first run (`orig/`), builds
+`build/SCES_015.64`, and verifies the hash. Exits non-zero with a per-function
+report on any mismatch. A clean build takes ~10 seconds.
+
+## Test in an emulator
+
+```sh
+python3 tools/ape.py build-disc     # injects the built EXE into a disc image
+```
+
+Then open `build/Recomp Ape Escape (Europe)/Recomp Ape Escape (Europe).cue`
+in DuckStation. The `.sbi` file next to it carries the LibCrypt protection data
+the PAL release checks — keep the three files together.
+
+## Pinned toolchain (verified byte-identical)
+
+| stage      | tool                                                | flags            |
+|------------|-----------------------------------------------------|------------------|
+| preprocess | `cpp` from GCC 2.7.2 PSX ([decompals/old-gcc] 0.17) | `-P -undef -nostdinc -I include` |
+| compile    | `cc1` GCC 2.7.2 PSX (Sony Playstation build)        | `-O2 -G8 -quiet` |
+| normalize  | [maspsx] @ `42b862c` + `ape.py fix-delay-slots`     | `--aspsx-version=2.79` |
+| assemble   | GNU `as` 2.42 (mips-linux-gnu)                      | `-EL -march=r3000 -G0` |
+
+[decompals/old-gcc]: https://github.com/decompals/old-gcc
+[maspsx]: https://github.com/mkst/maspsx
+
+`ape.py fix-delay-slots` implements the one ASPSX behaviour maspsx lacks:
+splitting a `la`/load/store macro before `j $31` and moving its second half into
+the jump delay slot. Without it, address getters/setters assemble one word long.
+
+## Layout
+
+```
+src/            one C file per matched function (func_XXXXXXXX.c)
+asm/800.s       full disassembly of the loaded image (spimdisasm), ground truth
+asm/header.s    the 0x800-byte PS-EXE header
+include/        GTE macros + assembler macro definitions
+tools/          build machinery (see tools/readme_tool_info.md)
+orig/           extracted original EXE + hash (generated, not committed)
+build/          build output (generated, not committed)
+```
+
+## How the build works (`build.sh`)
+
+1. Each `src/*.c` is compiled standalone through the pinned pipeline.
+   **One function per file is a hard rule** — functions were matched
+   independently and their extern declarations are not mutually consistent.
+2. `ape.py gen-link` parses `asm/800.s`, deletes the asm bodies of every
+   C-matched function, splits the remainder into address-labelled chunk
+   sections, and generates a linker script that places every chunk and every C
+   function at its exact VRAM address with an `ASSERT` after each one — any
+   size drift fails the link with the offending function named.
+3. `ape.py gen-undefined` synthesizes definitions for address-named symbols
+   the image references but never defines (hardware registers, overlay RAM,
+   junk `jal` targets inside data-as-code, unlabeled interior addresses).
+4. Link → `objcopy -O binary` → `build/SCES_015.64` → sha1 compare
+   (`ape.py report-diff` prints per-function diffs on failure).
+
+Notes:
+- 64-bit (MIPS III) mnemonics in `800.s` are data that spimdisasm decoded as
+  code — an R3000 cannot execute them. `gen_link.py` re-emits those lines as
+  `.word` with the original bytes.
+- A C function may only replace a merged spimdisasm span (e.g. three tiny
+  functions under one `glabel`) if the whole group is decompiled together.
+- Functions that emit rodata/data (switch jump tables, string literals) are not
+  supported by the link generator yet; it fails loudly if one appears.
+
+## Adding a newly matched function
+
+Drop `src/func_XXXXXXXX.c` containing exactly one function (plus its own extern
+declarations) and run `bash build.sh`. If the hash still matches, it's a match.
+
+To get the assembly of a function you want to work on:
+
+```sh
+python3 tools/ape.py extract-func-asm                # asm/funcs/<name>.s for every open function
+python3 tools/ape.py extract-func-asm func_80012C70  # or just one
+```

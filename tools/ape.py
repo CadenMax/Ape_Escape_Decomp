@@ -1,0 +1,688 @@
+#!/usr/bin/env python3
+"""ape.py — all build machinery for the Ape Escape decomp, in one file.
+
+build.sh drives the per-build subcommands; the rest are on-demand helpers:
+
+  extract-disc <image.bin> <outdir>   pull the boot EXE out of the disc image
+  fix-delay-slots                     stdin->stdout asm filter (ASPSX delay-slot fill)
+  gen-link <unit.mas.s ...>           generate split asm + linker script + map
+  gen-undefined                       stdin(nm)->stdout linker defs for external syms
+  report-diff <built> <orig> <map>    hash verdict + per-function diff report
+  extract-func-asm [names|--all]      regenerate per-function asm from 800.s
+  build-disc                          playable disc image with the built EXE injected
+
+Compatible with Python 3.9 (system python on macOS).
+"""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import struct
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# ---- image geometry ---------------------------------------------------------
+VRAM_BASE = 0x80010000
+FILE_BASE = 0x800            # 800.s starts at this file offset in the EXE
+IMAGE_END = 0x800B5000       # VRAM end of the loaded image
+
+# ---- CD-ROM geometry (raw MODE2/2352) ---------------------------------------
+SECTOR_RAW = 2352
+DATA_OFFSET = 24             # sync(12) + header(4) + subheader(8)
+DATA_SIZE = 2048
+
+
+# ==============================================================================
+# ISO9660 disc reading
+# ==============================================================================
+
+class Disc:
+    def __init__(self, path):
+        self.f = open(path, "rb")
+
+    def sector(self, lba):
+        self.f.seek(lba * SECTOR_RAW + DATA_OFFSET)
+        return self.f.read(DATA_SIZE)
+
+    def read_extent(self, lba, size):
+        out = bytearray()
+        while size > 0:
+            chunk = self.sector(lba)[: min(size, DATA_SIZE)]
+            out += chunk
+            size -= len(chunk)
+            lba += 1
+        return bytes(out)
+
+
+def iso_dir(disc, lba, size):
+    """Yield (name, lba, size, is_dir) for each record in a directory extent."""
+    data = disc.read_extent(lba, size)
+    pos = 0
+    while pos < len(data):
+        rec_len = data[pos]
+        if rec_len == 0:  # records never span sector boundaries; skip padding
+            pos = (pos // DATA_SIZE + 1) * DATA_SIZE
+            continue
+        rec = data[pos : pos + rec_len]
+        ext_lba = struct.unpack_from("<I", rec, 2)[0]
+        ext_size = struct.unpack_from("<I", rec, 10)[0]
+        flags = rec[25]
+        name_len = rec[32]
+        name = rec[33 : 33 + name_len].decode("ascii", "replace")
+        yield name, ext_lba, ext_size, bool(flags & 2)
+        pos += rec_len
+
+
+def locate_boot_exe(disc):
+    """Return (boot_name, lba, size) of the executable SYSTEM.CNF points at."""
+    pvd = disc.sector(16)
+    assert pvd[0] == 1 and pvd[1:6] == b"CD001", "primary volume descriptor not found"
+    root_lba = struct.unpack_from("<I", pvd, 156 + 2)[0]
+    root_size = struct.unpack_from("<I", pvd, 156 + 10)[0]
+    entries = {n.split(";")[0]: (l, s) for n, l, s, d in iso_dir(disc, root_lba, root_size) if not d}
+    cnf = disc.read_extent(*entries["SYSTEM.CNF"]).decode("ascii", "replace")
+    boot = re.search(r"BOOT\s*=\s*cdrom:\\?([^;\s]+)", cnf).group(1).split(";")[0]
+    return (boot,) + entries[boot]
+
+
+def cmd_extract_disc(args):
+    outdir = Path(args.outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    disc = Disc(args.image)
+    boot, lba, size = locate_boot_exe(disc)
+    print(f"SYSTEM.CNF BOOT -> {boot}")
+    exe = disc.read_extent(lba, size)
+    assert exe[:8] == b"PS-X EXE", "extracted file is not a PS-EXE"
+    out = outdir / boot
+    out.write_bytes(exe)
+    print(f"wrote {out} ({len(exe)} bytes, 0x{len(exe):X})")
+    print(f"sha1: {hashlib.sha1(exe).hexdigest()}")
+    (outdir / (boot + ".sha1")).write_text(hashlib.sha1(exe).hexdigest() + "\n")
+
+
+# ==============================================================================
+# fix-delay-slots: ASPSX jump delay-slot filling that maspsx does not perform
+# ==============================================================================
+# The original PSY-Q assembler (ASPSX) expanded `la`/load/store macros and moved
+# the second half into the delay slot of a following jump. maspsx instead forces
+# noreorder and pads the jump with a nop, producing 4 words where the original
+# build has 3. Only the exact, provably-safe pattern is rewritten (the nop must
+# be one maspsx inserted itself, marked with its DEBUG comment).
+
+# bare-symbol operand (optionally SYM+off), i.e. an assembler macro -- never a
+# register, never a plain number, never something with a (base) register
+_SYM = r"([A-Za-z_.][\w.$]*(?:\+\d+)?)"
+RE_DS_LA = re.compile(rf"^\s*la\s+(\$\w+),\s*{_SYM}\s*$")
+RE_DS_STORE = re.compile(rf"^\s*(sw|sh|sb)\s+(\$\w+),\s*{_SYM}\s*$")
+RE_DS_LOAD = re.compile(rf"^\s*(lw|lh|lhu|lb|lbu)\s+(\$\w+),\s*{_SYM}\s*$")
+RE_DS_J = re.compile(r"^\s*j\s+\$31\s*$")
+RE_DS_NOP = re.compile(r"^\s*nop\s*#\s*DEBUG: branch/jump\s*$")
+
+
+def cmd_fix_delay_slots(_args):
+    lines = sys.stdin.read().splitlines()
+    out = []
+    i = 0
+    while i < len(lines):
+        if i + 2 < len(lines) and RE_DS_J.match(lines[i + 1]) and RE_DS_NOP.match(lines[i + 2]):
+            m = RE_DS_LA.match(lines[i])
+            if m:
+                reg, sym = m.groups()
+                out += [
+                    f"lui\t{reg},%hi({sym})  # maspsx-fix: la split",
+                    "j\t$31",
+                    f"addiu\t{reg},{reg},%lo({sym})  # maspsx-fix: delay slot",
+                ]
+                i += 3
+                continue
+            m = RE_DS_STORE.match(lines[i])
+            if m:
+                op, reg, sym = m.groups()
+                out += [
+                    ".set\tnoat",
+                    f"lui\t$at,%hi({sym})  # maspsx-fix: store split",
+                    "j\t$31",
+                    f"{op}\t{reg},%lo({sym})($at)  # maspsx-fix: delay slot",
+                    ".set\tat",
+                ]
+                i += 3
+                continue
+            m = RE_DS_LOAD.match(lines[i])
+            if m:
+                op, reg, sym = m.groups()
+                out += [
+                    f"lui\t{reg},%hi({sym})  # maspsx-fix: load split",
+                    "j\t$31",
+                    f"{op}\t{reg},%lo({sym})({reg})  # maspsx-fix: delay slot",
+                ]
+                i += 3
+                continue
+        out.append(lines[i])
+        i += 1
+    sys.stdout.write("\n".join(out) + "\n")
+
+
+# ==============================================================================
+# 800.s parsing (shared by gen-link and extract-func-asm)
+# ==============================================================================
+
+RE_BYTES = re.compile(r"^\s*/\* ([0-9A-F]+) [0-9A-F]{8} ([0-9A-F]+) \*/")
+RE_INSN = re.compile(r"^(\s*/\* [0-9A-F]+ [0-9A-F]{8} ([0-9A-F]{8}) \*/)\s+([a-z0-9.]+)")
+RE_NOBYTES = re.compile(r"^\s*/\* ([0-9A-F]+) [0-9A-F]{8} \*/\s*\.(short|byte)\s+0[xX][0-9A-Fa-f]+")
+RE_GLABEL = re.compile(r"^glabel (\S+)")
+RE_ENDLABEL = re.compile(r"^endlabel (\S+)")
+RE_NONMATCHING = re.compile(r"^nonmatching (\S+)")
+RE_SECTION_TEXT = re.compile(r'^\.section \.text, "ax"')
+
+# Doubleword (MIPS III) mnemonics: an R3000 cannot execute these, so any such
+# line in the dump is data that spimdisasm disassembled as code. gas would
+# either reject them or expand them as multi-word macros (sd -> sw/sw under a
+# 32-bit ABI), so they are emitted as raw .word with the original bytes instead.
+MIPS3_DATA_MNEMONICS = {
+    "sd", "ld", "scd", "lld", "sdl", "sdr", "ldl", "ldr",
+    "sdc1", "sdc2", "ldc1", "ldc2",
+    "dmult", "dmultu", "ddiv", "ddivu",
+    "dadd", "daddu", "daddi", "daddiu", "dsub", "dsubu",
+    "dsll", "dsllv", "dsll32", "dsrl", "dsrlv", "dsrl32",
+    "dsra", "dsrav", "dsra32", "dmfc0", "dmtc0", "dmfc1", "dmtc1", "dmfc2", "dmtc2",
+}
+
+
+def vram_of(offset):
+    return VRAM_BASE + offset - FILE_BASE
+
+
+def line_size(line):
+    """Bytes emitted by one line of 800.s."""
+    m = RE_BYTES.match(line)
+    if m:
+        return len(m.group(2)) // 2
+    m = RE_NOBYTES.match(line)
+    if m:
+        return 2 if m.group(2) == "short" else 1
+    return 0
+
+
+def wordize_mips3(line):
+    """Rewrite 64-bit-mnemonic lines to .word using the verified byte column."""
+    m = RE_INSN.match(line)
+    if m and m.group(3) in MIPS3_DATA_MNEMONICS:
+        word = int.from_bytes(bytes.fromhex(m.group(2)), "little")
+        return f"{m.group(1)} .word 0x{word:08X}  # data (was: {m.group(3)})"
+    return line
+
+
+def parse_800(path=None):
+    """Return (lines, funcs, total) where funcs[name] = dict(start_line, end_line,
+    start_off, end_off). start_line includes the function's `nonmatching` marker
+    if present. Line indices are 0-based and end_line is inclusive."""
+    path = path or ROOT / "asm" / "800.s"
+    lines = path.read_text().splitlines()
+    funcs = {}
+    off = FILE_BASE
+    cur = None            # (name, start_line, start_off)
+    last_nonmatching = {}  # line idx -> name
+    for i, line in enumerate(lines):
+        m = RE_GLABEL.match(line)
+        if m:
+            if cur is not None:
+                sys.exit(f"gen-link: glabel {m.group(1)} inside open function {cur[0]}")
+            name = m.group(1)
+            start_line = i
+            j = i - 1
+            while j >= 0 and lines[j].strip() == "":
+                j -= 1
+            if j >= 0 and last_nonmatching.get(j) == name:
+                start_line = j
+            cur = (name, start_line, off)
+        m = RE_ENDLABEL.match(line)
+        if m:
+            if cur is None or cur[0] != m.group(1):
+                sys.exit(f"gen-link: endlabel {m.group(1)} does not close {cur}")
+            funcs[cur[0]] = {
+                "start_line": cur[1], "end_line": i,
+                "start_off": cur[2], "end_off": off,
+            }
+            cur = None
+        m = RE_NONMATCHING.match(line)
+        if m:
+            last_nonmatching[i] = m.group(1)
+        off += line_size(line)
+    return lines, funcs, off - FILE_BASE
+
+
+def addr_of(name):
+    m = re.fullmatch(r"func_([0-9A-Fa-f]{8})", name)
+    if not m:
+        sys.exit(f"gen-link: cannot derive a VRAM address from name '{name}' "
+                 "(renamed functions need a symbol map -- not implemented yet)")
+    return int(m.group(1), 16)
+
+
+# ==============================================================================
+# gen-link: split asm + per-function C sections + linker script + map
+# ==============================================================================
+
+def split_c_unit(path, out_path):
+    """Rewrite C-compiler asm so each function lives in .text.<name>."""
+    lines = path.read_text().splitlines()
+    ent_names = set(re.findall(r"^\s*\.ent\s+(\S+)", path.read_text(), re.M))
+    forbidden = re.compile(r"^\s*\.(rdata|data|sdata|sbss|comm|lcomm)\b")
+    out = []
+    sectioned = set()
+    for line in lines:
+        if forbidden.match(line):
+            sys.exit(
+                f"gen-link: {path.name} emits data ({line.strip()}). Functions that "
+                "produce rodata/data (e.g. switch jump tables, string literals) are "
+                "not supported by the link generator yet."
+            )
+        # cc1 emits stray bare `.text` directives between .globl and .ent, so the
+        # section switch must go directly before .ent (nothing follows it but code)
+        m = re.match(r"^\s*\.ent\s+(\S+)", line)
+        if m and m.group(1) not in sectioned:
+            out.append(f'\t.section .text.{m.group(1)}, "ax"')
+            sectioned.add(m.group(1))
+        out.append(line)
+    assert sectioned == ent_names, f"missed functions: {ent_names - sectioned}"
+    out_path.write_text("\n".join(out) + "\n")
+
+
+def cmd_gen_link(args):
+    gen_dir = ROOT / "build" / "gen"
+    gen_dir.mkdir(parents=True, exist_ok=True)
+
+    lines, funcs, total = parse_800()
+    span_list = sorted(funcs.items(), key=lambda kv: kv[1]["start_off"])
+
+    def containing_span(off):
+        for sname, f in span_list:  # 1914 entries; linear scan is fine
+            if f["start_off"] <= off < f["end_off"]:
+                return sname
+        return None
+
+    units = {}
+    for a in args.units:
+        p = Path(a)
+        names = re.findall(r"^\s*\.ent\s+(\S+)", p.read_text(), re.M)
+        if not names:
+            sys.exit(f"gen-link: no functions found in {p}")
+        units[p] = names
+
+    matched = {}  # func name -> unit basename
+    for p, names in units.items():
+        base = p.name.replace(".mas.s", "")
+        for n in names:
+            if n in matched:
+                sys.exit(f"gen-link: {n} defined in both {matched[n]} and {base}")
+            matched[n] = base
+
+    # Map every matched C function to the asm glabel span containing it. spimdisasm
+    # sometimes merges several tiny functions under one glabel; C may replace such a
+    # span only as a complete group.
+    span_group = {}  # span name -> [C func names sorted by addr]
+    for n in matched:
+        addr = addr_of(n)
+        if addr % 4:
+            sys.exit(f"gen-link: {n} address is not word-aligned")
+        owner = containing_span(addr - VRAM_BASE + FILE_BASE)
+        if owner is None:
+            sys.exit(f"gen-link: {n} is defined in C but not found in asm/800.s")
+        span_group.setdefault(owner, []).append(n)
+    for owner, group in span_group.items():
+        group.sort(key=addr_of)
+        f = funcs[owner]
+        if addr_of(group[0]) != vram_of(f["start_off"]):
+            sys.exit(
+                f"gen-link: C defines {group} inside asm function {owner} but not its "
+                f"start 0x{vram_of(f['start_off']):08X}; the whole merged group must be decompiled together"
+            )
+
+    # ---- write 800_split.s: drop matched bodies, insert chunk sections ----
+    spans = sorted((funcs[n]["start_line"], funcs[n]["end_line"], n) for n in span_group)
+    span_by_start = {s[0]: s for s in spans}
+    out = []
+    pending_section = None
+    i = 0
+    while i < len(lines):
+        if i in span_by_start:
+            start, end, name = span_by_start[i]
+            pending_section = vram_of(funcs[name]["end_off"])
+            i = end + 1
+            continue
+        line = lines[i]
+        if RE_SECTION_TEXT.match(line):
+            line = f'.section .text.chunk_{VRAM_BASE:08X}, "ax"'
+        elif pending_section is not None and line.strip() != "":
+            out.append(f'.section .text.chunk_{pending_section:08X}, "ax"')
+            pending_section = None
+        out.append(wordize_mips3(line))
+        i += 1
+    (gen_dir / "800_split.s").write_text("\n".join(out) + "\n")
+
+    # ---- write per-unit split asm ----
+    for p in units:
+        split_c_unit(p, gen_dir / (p.name.replace(".mas.s", "") + "_split.s"))
+
+    # ---- build ordered item list: chunks + matched funcs ----
+    items = []
+    pos = VRAM_BASE
+    for owner in sorted(span_group, key=lambda n: funcs[n]["start_off"]):
+        f = funcs[owner]
+        span_start, span_end = vram_of(f["start_off"]), vram_of(f["end_off"])
+        if span_start > pos:
+            items.append(("chunk", pos, span_start, None))
+        group = span_group[owner]
+        for j, n in enumerate(group):
+            start = addr_of(n)
+            end = addr_of(group[j + 1]) if j + 1 < len(group) else span_end
+            items.append(("cfunc", start, end, n))
+        pos = span_end
+    end_vram = vram_of(FILE_BASE + total)
+    if pos < end_vram:
+        items.append(("chunk", pos, end_vram, None))
+
+    # ---- linker script ----
+    ld = [
+        "OUTPUT_ARCH(mips)",
+        "INCLUDE build/gen/undefined.ld",
+        "SECTIONS",
+        "{",
+        f"    . = 0x{VRAM_BASE - FILE_BASE:08X};",
+        "    .header : { build/obj/header.o(.data) }",
+        f'    ASSERT(. == 0x{VRAM_BASE:08X}, "header must be exactly 0x800 bytes")',
+    ]
+    for kind, start, end, name in items:
+        if kind == "chunk":
+            sec, src = f".text.chunk_{start:08X}", "build/obj/800_split.o"
+            label = f"chunk_{start:08X}"
+        else:
+            sec, src = f".text.{name}", f"build/obj/{matched[name]}.o"
+            label = name
+        ld.append(f"    .t_{start:08X} 0x{start:08X} : {{ {src}({sec}) }}")
+        ld.append(f'    ASSERT(. == 0x{end:08X}, "SIZE MISMATCH in {label}: expected end 0x{end:08X}")')
+    ld += [
+        "    /DISCARD/ : { *(.text) *(.data) *(.rodata) *(.bss) *(.sbss) *(.scommon)",
+        "                  *(.reginfo) *(.MIPS.abiflags) *(.mdebug*) *(.pdr) *(.comment)",
+        "                  *(.gnu.attributes) *(.note*) *(.options) }",
+        "}",
+    ]
+    (gen_dir / "link.ld").write_text("\n".join(ld) + "\n")
+
+    # ---- map for diff reporting ----
+    mapping = {"__header__": {"vram": VRAM_BASE - FILE_BASE, "offset": 0, "size": FILE_BASE, "source": "asm/header.s"}}
+    for kind, start, end, name in items:
+        key = name if name else f"chunk_{start:08X}"
+        mapping[key] = {
+            "vram": start,
+            "offset": start - VRAM_BASE + FILE_BASE,
+            "size": end - start,
+            "source": f"src ({matched[name]}.c)" if name else "asm/800.s",
+        }
+    (gen_dir / "map.json").write_text(json.dumps(mapping, indent=1))
+
+    print(f"gen-link: {len(matched)} C functions, {sum(1 for i in items if i[0] == 'chunk')} asm chunks, "
+          f"image 0x{total:X} bytes")
+
+
+# ==============================================================================
+# gen-undefined: synthesize address-named symbols the image never defines
+# ==============================================================================
+# The dump references addresses outside the EXE (hardware registers, overlay
+# RAM, junk jal targets inside data-as-code) plus a few unlabeled interior
+# addresses. Their names encode their addresses, so defining each at its own
+# address reproduces the original bytes exactly. Reads `nm` output for ALL
+# objects (a symbol undefined in one object may be defined in another).
+
+def cmd_gen_undefined(_args):
+    undefined, defined = set(), set()
+    for line in sys.stdin:
+        parts = line.split()
+        if len(parts) < 2:
+            continue
+        kind, name = parts[-2], parts[-1]
+        (undefined if kind == "U" else defined).add(name)
+
+    bad, defs, inside = [], {}, 0
+    for name in undefined - defined:
+        m = re.search(r"_([0-9A-Fa-f]{8})(?:_[A-Za-z]\w*)?$", name)
+        if not m:
+            bad.append(f"{name}: no address in name; cannot synthesize")
+            continue
+        addr = int(m.group(1), 16)
+        if VRAM_BASE <= addr < IMAGE_END:
+            inside += 1  # unlabeled interior address; name still encodes it correctly
+        defs[name] = addr
+
+    if bad:
+        for b in sorted(set(bad)):
+            print(f"gen-undefined: {b}", file=sys.stderr)
+        sys.exit(1)
+
+    print("/* auto-generated: address-named symbols with no definition in the dump */")
+    for name in sorted(defs):
+        print(f"{name} = 0x{defs[name]:08X};")
+    print(f"gen-undefined: synthesized {len(defs)} symbols "
+          f"({inside} unlabeled in-image addresses)", file=sys.stderr)
+
+
+# ==============================================================================
+# report-diff: final hash verdict with per-function diagnosis
+# ==============================================================================
+
+def cmd_report_diff(args):
+    built = Path(args.built).read_bytes()
+    orig = Path(args.orig).read_bytes()
+    mapping = json.loads(Path(args.map).read_text())
+
+    if built == orig:
+        print(f"MATCH  {args.built} is byte-identical to {args.orig}")
+        print(f"sha1: {hashlib.sha1(built).hexdigest()}")
+        return
+
+    print(f"MISMATCH  built {len(built)} bytes vs original {len(orig)} bytes")
+    bad = 0
+    for name, info in sorted(mapping.items(), key=lambda kv: kv[1]["offset"]):
+        off, size = info["offset"], info["size"]
+        b, o = built[off : off + size], orig[off : off + size]
+        if b != o:
+            bad += 1
+            first = next(i for i, (x, y) in enumerate(zip(b, o)) if x != y) if min(len(b), len(o)) else 0
+            print(f"  FAIL {name}  [{info['source']}]  offset 0x{off:X} size 0x{size:X}  "
+                  f"first diff at +0x{first:X} (0x{off + first:X})")
+            if bad >= 25:
+                print("  ... (more failures suppressed)")
+                break
+    if bad == 0:
+        print("  (no per-symbol diffs -- length mismatch or padding issue)")
+    sys.exit(1)
+
+
+# ==============================================================================
+# extract-func-asm: standalone per-function asm from 800.s (context material)
+# ==============================================================================
+
+FUNC_HEADER = '.include "macro.inc"\n\n.set noat\n.set noreorder\n\n.section .text, "ax"\n\n'
+
+
+def cmd_extract_func_asm(args):
+    lines, funcs, _ = parse_800()
+    if args.names:
+        missing = [n for n in args.names if n not in funcs]
+        if missing:
+            sys.exit(f"not found in 800.s: {missing}")
+        names = args.names
+    elif args.all:
+        names = sorted(funcs)
+    else:  # default: unmatched only
+        names = sorted(n for n in funcs if not (ROOT / "src" / f"{n}.c").exists())
+
+    outdir = Path(args.outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    for n in names:
+        f = funcs[n]
+        body = lines[f["start_line"] : f["end_line"] + 1]
+        while body and not body[0].startswith("glabel"):  # drop nonmatching marker
+            body.pop(0)
+        (outdir / f"{n}.s").write_text(FUNC_HEADER + "\n".join(body) + "\n")
+    print(f"wrote {len(names)} files to {outdir}")
+
+
+# ==============================================================================
+# build-disc: playable disc image with the built EXE injected
+# ==============================================================================
+
+GAME_DIR = ROOT / "Ape Escape (Europe)"
+SRC_BIN = GAME_DIR / "Ape Escape (Europe).bin"
+BUILT_EXE = ROOT / "build" / "SCES_015.64"
+# DuckStation ignores [bracketed] suffixes when parsing titles, so the tag goes first
+DISC_NAME = "Recomp Ape Escape (Europe)"  # folder + basename of the .bin/.cue/.sbi
+
+# EDC/ECC for MODE2 Form 1 raw sectors (standard CD-ROM XA algorithm)
+_EDC_LUT = []
+for _i in range(256):
+    _x = _i
+    for _ in range(8):
+        _x = (_x >> 1) ^ (0xD8018001 if _x & 1 else 0)
+    _EDC_LUT.append(_x)
+
+_ECC_F = [0] * 256
+_ECC_B = [0] * 256
+for _i in range(256):
+    _j = ((_i << 1) ^ (0x11D if _i & 0x80 else 0)) & 0xFF
+    _ECC_F[_i] = _j
+    _ECC_B[_i ^ _j] = _i
+
+
+def _edc(data):
+    v = 0
+    for b in data:
+        v = (v >> 8) ^ _EDC_LUT[(v ^ b) & 0xFF]
+    return v
+
+
+def _ecc_block(src, major_count, minor_count, major_mult, minor_inc):
+    size = major_count * minor_count
+    dest = bytearray(major_count * 2)
+    for major in range(major_count):
+        index = (major >> 1) * major_mult + (major & 1)
+        ecc_a = ecc_b = 0
+        for _ in range(minor_count):
+            t = src[index]
+            index += minor_inc
+            if index >= size:
+                index -= size
+            ecc_a ^= t
+            ecc_b ^= t
+            ecc_a = _ECC_F[ecc_a]
+        ecc_a = _ECC_B[_ECC_F[ecc_a] ^ ecc_b]
+        dest[major] = ecc_a
+        dest[major + major_count] = ecc_a ^ ecc_b
+    return dest
+
+
+def _rebuild_sector(sector, data2048):
+    """Replace the 2048-byte data area of a raw MODE2 Form1 sector; fix EDC+ECC."""
+    s = bytearray(sector)
+    s[DATA_OFFSET : DATA_OFFSET + DATA_SIZE] = data2048
+    # EDC over subheader+data (bytes 16..2071), stored LE at 2072
+    s[2072:2076] = struct.pack("<I", _edc(s[16:2072]))
+    # ECC over header+subheader+data+EDC with the 4-byte header zeroed (Form 1);
+    # Q parity is computed over that region PLUS the P parity
+    body = bytes(4) + bytes(s[16:2076])
+    p = _ecc_block(body, 86, 24, 2, 86)
+    q = _ecc_block(body + p, 52, 43, 86, 88)
+    s[2076:2248] = p
+    s[2248:2352] = q
+    return bytes(s)
+
+
+def cmd_build_disc(_args):
+    exe = BUILT_EXE.read_bytes()
+    disc = Disc(SRC_BIN)
+    boot, exe_lba, exe_size = locate_boot_exe(disc)
+    if len(exe) != exe_size:
+        sys.exit(f"build-disc: built EXE is {len(exe)} bytes but the disc slot is {exe_size}")
+
+    out_dir = ROOT / "build" / DISC_NAME
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_bin = out_dir / f"{DISC_NAME}.bin"
+    print(f"copying disc image ({SRC_BIN.stat().st_size // 1_000_000} MB)...")
+    shutil.copyfile(SRC_BIN, out_bin)
+
+    print(f"injecting {boot} at LBA {exe_lba} ({(len(exe) + DATA_SIZE - 1) // DATA_SIZE} sectors)...")
+    with open(out_bin, "r+b") as f:
+        for i in range(0, len(exe), DATA_SIZE):
+            lba = exe_lba + i // DATA_SIZE
+            f.seek(lba * SECTOR_RAW)
+            sector = f.read(SECTOR_RAW)
+            chunk = exe[i : i + DATA_SIZE].ljust(DATA_SIZE, b"\0")
+            f.seek(lba * SECTOR_RAW)
+            f.write(_rebuild_sector(sector, chunk))
+
+    # cue references the renamed bin; sbi (LibCrypt) must share the cue's basename
+    cue_text = (GAME_DIR / (SRC_BIN.stem + ".cue")).read_text()
+    (out_dir / f"{DISC_NAME}.cue").write_text(cue_text.replace(SRC_BIN.name, f"{DISC_NAME}.bin"))
+    sbi = GAME_DIR / (SRC_BIN.stem + ".sbi")
+    if sbi.exists():
+        shutil.copyfile(sbi, out_dir / f"{DISC_NAME}.sbi")
+
+    # self-test: identical EXE must yield an identical disc
+    orig_exe = ROOT / "orig" / boot
+    if orig_exe.exists() and orig_exe.read_bytes() == exe:
+        same = hashlib.sha1(SRC_BIN.read_bytes()).digest() == hashlib.sha1(out_bin.read_bytes()).digest()
+        print("self-test vs original disc:",
+              "IDENTICAL (EDC/ECC round-trip verified)" if same else "DIFFERS -- EDC/ECC BUG")
+        if not same:
+            sys.exit(1)
+    else:
+        print("EXE differs from original -- built a modified disc (as intended)")
+    print(f'done: open "{out_dir / (DISC_NAME + ".cue")}" in DuckStation')
+
+
+# ==============================================================================
+
+def main():
+    ap = argparse.ArgumentParser(prog="ape.py", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("extract-disc")
+    p.add_argument("image")
+    p.add_argument("outdir")
+    p.set_defaults(fn=cmd_extract_disc)
+
+    p = sub.add_parser("fix-delay-slots")
+    p.set_defaults(fn=cmd_fix_delay_slots)
+
+    p = sub.add_parser("gen-link")
+    p.add_argument("units", nargs="+")
+    p.set_defaults(fn=cmd_gen_link)
+
+    p = sub.add_parser("gen-undefined")
+    p.set_defaults(fn=cmd_gen_undefined)
+
+    p = sub.add_parser("report-diff")
+    p.add_argument("built")
+    p.add_argument("orig")
+    p.add_argument("map")
+    p.set_defaults(fn=cmd_report_diff)
+
+    p = sub.add_parser("extract-func-asm")
+    p.add_argument("names", nargs="*")
+    p.add_argument("--all", action="store_true")
+    p.add_argument("--outdir", default=str(ROOT / "asm" / "funcs"))
+    p.set_defaults(fn=cmd_extract_func_asm)
+
+    p = sub.add_parser("build-disc")
+    p.set_defaults(fn=cmd_build_disc)
+
+    args = ap.parse_args()
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    main()
