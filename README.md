@@ -10,6 +10,19 @@ disassembly in `asm/`, links everything at its exact address, and produces a
 sha1: b15a1e38c653524b800b9fb80b4ab17e26a06986  (677,888 bytes)
 ```
 
+## Progress
+
+![Decompilation progress](progress.svg)
+
+One cell per function in `asm/800.s`, in address order. Green cells are matched
+(byte-identical C in `src/`); outlined cells are open and matchable under the
+pinned compiler; gray cells wait on the second, GCC 2.8.1-era compiler config;
+blue cells are Sony's prebuilt Psy-Q libraries, to be named via signature
+matching rather than decompiled (both classes are explained under
+[Automated matching](#automated-matching-with-mizuchi)). `build.sh` regenerates
+the grid (`ape.py progress`) after every verified build, and the mizuchi merge
+step commits it alongside the matches it lands.
+
 ## Setup
 
 1. Place your dump of the game in `Ape Escape (Europe)/` as

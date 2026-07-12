@@ -72,3 +72,9 @@ $APE mizuchi-prep --as "$AS"
 
 # 6. verify
 $APE report-diff build/SCES_015.64 "$ORIG" build/gen/map.json
+
+# 7. refresh the README progress grid -- main checkout only: mizuchi worktrees
+# commit with `git add -A`, and per-branch grid deltas would collide on merge
+if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ]; then
+    $APE progress
+fi

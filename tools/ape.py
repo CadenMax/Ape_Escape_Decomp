@@ -15,6 +15,8 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
                                       Psy-Q lib region + split-address codegen)
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
+  progress                            regenerate progress.svg (the README's
+                                      address-ordered function status grid)
   build-disc                          playable disc image with the built EXE injected
 
 Compatible with Python 3.9 (system python on macOS).
@@ -820,6 +822,12 @@ def _merge_match_branches(branches):
     if landed:
         print(f"mizuchi-merge: landed {len(landed)} match(es) on main; verifying build")
         subprocess.run(["bash", "build.sh"], cwd=ROOT, check=True)
+        # the verify build refreshed progress.svg; record it with the matches it reflects
+        if subprocess.run(["git", "status", "--porcelain", "--", "progress.svg"],
+                          cwd=ROOT, capture_output=True, text=True).stdout.strip():
+            subprocess.run(["git", "add", "progress.svg"], cwd=ROOT, check=True)
+            subprocess.run(["git", "commit", "-m", "update progress grid"],
+                           cwd=ROOT, check=True)
     return landed
 
 
@@ -968,6 +976,96 @@ def cmd_mizuchi_merge(_args):
         return
     landed = _merge_match_branches(branches)
     print(f"mizuchi-merge: {len(landed)} landed, {len(branches) - len(landed)} cleaned up")
+
+
+# ==============================================================================
+# progress: regenerate progress.svg, the README's per-function status grid
+# ==============================================================================
+# One cell per 800.s function in address order: green = matched (C in src/),
+# outlined = open and matchable under the pinned compiler, gray = awaits the
+# 2.8.1-era second compiler, blue = Psy-Q library code (to be signature-named).
+# build.sh runs this after every verified build, but only in the main checkout:
+# Mizuchi worktrees commit with `git add -A`, and per-branch grid deltas would
+# collide when the match branches are cherry-picked onto main.
+
+def cmd_progress(args):
+    lines, funcs, _ = parse_800()
+    order = sorted(funcs.items(), key=lambda kv: kv[1]["start_off"])
+
+    counts = {"m": 0, "o": 0, "s": 0, "p": 0}
+    cells = []
+    for n, f in order:
+        if (ROOT / "src" / f"{n}.c").exists():
+            c = "m"
+        elif vram_of(f["start_off"]) in PSYQ_LIB_RANGE:
+            c = "p"
+        elif _needs_split_codegen(func_asm_text(lines, f)):
+            c = "s"
+        else:
+            c = "o"
+        counts[c] += 1
+        cells.append(c)
+
+    total = len(cells)
+    reach = counts["m"] + counts["o"]      # what the pinned compiler can address
+    cols, pitch = 60, 12                   # 10px cells on a 12px pitch
+    label_w, bar_y, grid_y = 64, 24, 46
+    rows = -(-total // cols)
+    width = label_w + cols * pitch - 2
+    grid_end = grid_y + rows * pitch - 2
+    height = grid_end + 38
+
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="decompilation progress">',
+        "<style>",
+        ".f rect{width:10px;height:10px;rx:2}",
+        ".m{fill:#3fb950}",
+        ".o{fill:none;stroke:#80808066}",
+        ".s{fill:#80808038}",
+        ".p{fill:#58a6ff59}",
+        "text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}",
+        ".sub{font-weight:400;font-size:12px}",
+        ".addr{font:400 9px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#80808099}",
+        "</style>",
+        f'<text x="0" y="15">{counts["m"]:,} / {total:,} functions matched · {counts["m"] / total:.1%}</text>',
+        f'<text x="{width}" y="15" text-anchor="end" class="sub">'
+        f'{counts["m"] / reach:.1%} of the GCC 2.7.2-matchable set</text>',
+        f'<clipPath id="r"><rect x="0" y="{bar_y}" width="{width}" height="8" rx="4"/></clipPath>',
+        f'<g clip-path="url(#r)"><rect x="0" y="{bar_y}" width="{width}" height="8" fill="#80808026"/>',
+    ]
+    x = 0.0
+    for c, color in (("m", "#3fb950"), ("o", None), ("s", "#80808045"), ("p", "#58a6ff70")):
+        w = width * counts[c] / total
+        if color:
+            svg.append(f'<rect x="{x:.1f}" y="{bar_y}" width="{w:.1f}" height="8" fill="{color}"/>')
+        x += w
+    svg.append("</g>")
+
+    for r in range(0, rows, 5):
+        vram = vram_of(order[r * cols][1]["start_off"])
+        svg.append(f'<text x="0" y="{grid_y + r * pitch + 9}" class="addr">{vram:08X}</text>')
+
+    groups = {c: [] for c in "mosp"}
+    for i, c in enumerate(cells):
+        groups[c].append(f'<rect x="{label_w + i % cols * pitch}" y="{grid_y + i // cols * pitch}"/>')
+    for c in "mosp":
+        svg.append(f'<g class="f {c}">' + "".join(groups[c]) + "</g>")
+
+    leg_y = grid_end + 16
+    x = 0
+    for c, label in (("m", f"matched {counts['m']:,}"),
+                     ("o", f"open {counts['o']:,}"),
+                     ("s", f"awaits 2.8.1-era compiler {counts['s']:,}"),
+                     ("p", f"Psy-Q library {counts['p']:,}")):
+        svg.append(f'<g class="f {c}"><rect x="{x}" y="{leg_y}"/></g>')
+        svg.append(f'<text x="{x + 15}" y="{leg_y + 9}" class="sub">{label}</text>')
+        x += 15 + int(len(label) * 6.3) + 22
+    svg.append("</svg>")
+
+    Path(args.out).write_text("\n".join(svg) + "\n")
+    print(f"progress: {counts['m']:,} matched / {total:,} "
+          f"(open {counts['o']:,}, split {counts['s']:,}, Psy-Q {counts['p']:,}) -> {args.out}")
 
 
 # ==============================================================================
@@ -1136,6 +1234,10 @@ def main():
 
     p = sub.add_parser("mizuchi-merge")
     p.set_defaults(fn=cmd_mizuchi_merge)
+
+    p = sub.add_parser("progress")
+    p.add_argument("--out", default=str(ROOT / "progress.svg"))
+    p.set_defaults(fn=cmd_progress)
 
     p = sub.add_parser("build-disc")
     p.set_defaults(fn=cmd_build_disc)
