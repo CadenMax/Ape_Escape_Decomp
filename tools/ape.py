@@ -760,7 +760,8 @@ def _needs_split_codegen(text):
 def _pick_functions(count, skip):
     """Easiest-first (fewest instructions) among asm/funcs, minus known no-gos:
     padding nops, BIOS-call thunks, COP0 users, switch jump tables (the link
-    generator cannot place compiler-emitted rodata yet), Psy-Q library code,
+    generator cannot place compiler-emitted rodata yet), data or hand-written
+    asm the disassembler flags as non-compiler output, Psy-Q library code,
     and split-address codegen the pinned compiler cannot produce."""
     picks = []
     for s in sorted((ROOT / "asm" / "funcs").glob("*.s")):
@@ -770,6 +771,10 @@ def _pick_functions(count, skip):
         insns = len(re.findall(r"^\s*/\* [0-9A-F]", text, re.M))
         if insns < 2 or "jtbl_" in text or "alabel D_" in text:
             continue  # alabel D_ inside a body = data disassembled as code
+        if "handwritten instruction" in text:
+            continue  # non-compiler opcodes: data-as-code (trig tables) or hand asm;
+                      # either way GCC can never match it, and Claude "matches" these
+                      # by dumping raw .word blobs in asm() (func_800ABFD0, 2026-07-13)
         if re.search(r"\bjr\s+\$t\d", text) or re.search(r"\b(mtc0|mfc0|rfe)\b", text):
             continue
         if int(s.stem[5:], 16) in PSYQ_LIB_RANGE or _needs_split_codegen(text):
@@ -938,15 +943,19 @@ def cmd_mizuchi_status(_args):
     if map_json.exists():
         mapping = json.loads(map_json.read_text())
         matched = sum(1 for v in mapping.values() if v["source"].startswith("src"))
-        libbed = split = open_fns = 0
+        libbed = handwritten = split = open_fns = 0
         for s in (ROOT / "asm" / "funcs").glob("*.s"):
             open_fns += 1
+            text = s.read_text()
             if int(s.stem[5:], 16) in PSYQ_LIB_RANGE:
                 libbed += 1
-            elif _needs_split_codegen(s.read_text()):
+            elif "handwritten instruction" in text:
+                handwritten += 1
+            elif _needs_split_codegen(text):
                 split += 1
         print(f"total: {matched} matched, {open_fns} open"
-              f" ({libbed} Psy-Q lib, {split} await split-address compiler)")
+              f" ({libbed} Psy-Q lib, {handwritten} data/hand-asm,"
+              f" {split} await split-address compiler)")
 
     skip_file = ROOT / "mizuchi-out" / "skip.json"
     if skip_file.exists():

@@ -136,7 +136,9 @@ python3 tools/ape.py mizuchi-batch 10 --rounds 5   # keep going, report after ea
 
 Each round: byte-identical baseline build → refresh the embeddings index → pick the
 N easiest matchable functions (skipping nop padding, BIOS thunks, COP0 users, switch
-jump tables, anything that failed before, and the two unmatchable classes below) →
+jump tables, data or hand-written asm flagged `handwritten instruction` by the
+disassembler — e.g. the trig tables around `0x800AB718` that decode as MIPS III
+opcodes — anything that failed before, and the two unmatchable classes below) →
 build rich prompts through the Decomp Atlas API → run the pipeline → land every
 byte-identical-verified match on `main` (plain `match func_XXXXXXXX` commits) →
 open `run-report-*.html` in the browser. Failures go on `mizuchi-out/skip.json`
