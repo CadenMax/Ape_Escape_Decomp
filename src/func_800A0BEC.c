@@ -1,5 +1,21 @@
 #include "ctx.h"
 
+/*
+ * u8 lerp: arg0 + (arg1 - arg0) * arg3 / arg2, all four args effectively u8
+ * (the asm masks arg2 itself). Deliberately kept as handwritten asm: the
+ * original bytes cannot come out of the pinned cc1+maspsx pipeline from a
+ * plain `/`, for three independent reasons:
+ *   1. the div here carries the GNU-as div-macro break traps (break 0x1c00 /
+ *      break 0x1800 via $at); maspsx --aspsx-version=2.79 expands div with no
+ *      traps, and even with --expand-div (not passed by build.sh)
+ *   2. maspsx inserts a nop between the final mflo and the addu that consumes
+ *      the quotient (ASPSX register-reuse rule) -- the original has none, and
+ *      nothing can be scheduled between them in a function this small;
+ *   3. cc1 allocates the mult product to $v0 (first free reg) at every opt
+ *      level and expression shape tried; the original uses $t0.
+ * All three fingerprints mark this as a prebuilt $at-camp (Psy-Q lib)
+ * function, not game code compiled by this pipeline.
+ */
 u8 func_800A0BEC(u8 arg0, u8 arg1, s32 arg2, u8 arg3) {
     register s32 quot __asm__("$6") = arg2;
     s32 diff = arg1 - arg0;
