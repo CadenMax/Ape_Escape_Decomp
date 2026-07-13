@@ -12,7 +12,7 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   mizuchi-prep [--as AS]              regenerate Mizuchi inputs (asm, objects, map)
   mizuchi-batch [N] [--rounds R]      decompile the N easiest matchable functions
                                       and land verified matches on main (skips the
-                                      Psy-Q lib region + split-address codegen)
+                                      Psy-Q lib region + split-camp codegen)
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
   progress                            regenerate progress.svg (the README's
@@ -688,12 +688,15 @@ _NO_DEST_OPS = _STORE_OPS | {
 
 
 def _needs_split_codegen(text):
-    """True if the target asm addresses a global through a compiler-allocated
-    register (split `lui %hi` + `%lo(reg)`). GCC 2.7.2 can only emit assembler
-    macros for these, which expand via $at, so no C source matches under the
-    pinned toolchain — such functions need a 2.8.1-era second compiler config.
-    Loads only count when base != dest (the assembler macro reuses the
-    destination as base, so that shape comes out of both compilers)."""
+    """True if the target asm carries split-camp codegen that provably cannot
+    come out of the pinned toolchain — such functions need a 2.8.1-era second
+    compiler config. Most fingerprints are a global addressed through a
+    compiler-allocated register (split `lui %hi` + `%lo(reg)`): GCC 2.7.2 can
+    only emit assembler macros for these, which expand via $at. Loads only
+    count when base != dest (the assembler macro reuses the destination as
+    base, so that shape comes out of both compilers). Two non-address
+    fingerprints, epilogue scheduling and GNU-as div break traps, are
+    explained inline."""
     # constant addresses render as %lo(sym) or, for raw addresses (scratchpad,
     # hardware regs), as (0xADDR & 0xFFFF) — same codegen rules apply to both
     lo = r"(?:%lo\([^)]*\)|\(0x[0-9A-Fa-f]+ & 0xFFFF\))"
@@ -754,6 +757,21 @@ def _needs_split_codegen(text):
                 derived.discard(wm.group(1))
         if offset_use and not redefined:
             return True
+    # GNU-as div break traps: the assembler's div/divu macro emits a
+    # divide-by-zero check (bnez divisor / nop / break 7) and, for signed div,
+    # an $at-based -1/0x8000 overflow check ending in break 6. maspsx
+    # --aspsx-version=2.79 expands div trap-less; --expand-div (not passed by
+    # build.sh) adds a register-reuse nop after the final mflo that the
+    # originals lack, so the pinned pipeline can never emit this shape —
+    # proven on func_800A0BEC (see its header comment). That function is
+    # matched via handwritten asm reproducing the traps verbatim, which is
+    # fine here: the picker and mizuchi-status scan unmatched dumps only, and
+    # cmd_progress classifies src/-matched functions before fingerprinting.
+    if re.search(r"\bdivu?\s+\$zero, [^\n]*\n"
+                 r"\s*/\* \w+ \w+ \w+ \*/\s+bnez\s+[^\n]*\n"
+                 r"\s*/\* \w+ \w+ \w+ \*/\s+nop\s*\n"
+                 r"\s*/\* \w+ \w+ \w+ \*/\s+break\s+7\b", text):
+        return True
     return False
 
 
@@ -762,7 +780,7 @@ def _pick_functions(count, skip):
     padding nops, BIOS-call thunks, COP0 users, switch jump tables (the link
     generator cannot place compiler-emitted rodata yet), data or hand-written
     asm the disassembler flags as non-compiler output, Psy-Q library code,
-    and split-address codegen the pinned compiler cannot produce."""
+    and split-camp codegen the pinned compiler cannot produce."""
     picks = []
     for s in sorted((ROOT / "asm" / "funcs").glob("*.s")):
         if s.stem in skip:
@@ -955,7 +973,7 @@ def cmd_mizuchi_status(_args):
                 split += 1
         print(f"total: {matched} matched, {open_fns} open"
               f" ({libbed} Psy-Q lib, {handwritten} data/hand-asm,"
-              f" {split} await split-address compiler)")
+              f" {split} await 2.8.1-era compiler)")
 
     skip_file = ROOT / "mizuchi-out" / "skip.json"
     if skip_file.exists():

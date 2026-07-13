@@ -155,17 +155,22 @@ mix codegen styles):
   prebuilt 1997 SDK libraries, linked into the game as binaries ("Library
   Programs (c) 1993-1997" copyright string; all of the image's `syscall`s).
   Not Ape Escape code — to be *named* via signature matching, not decompiled.
-- **Split-address codegen** (~1,000 functions): game code whose shapes the
-  pinned GCC 2.7.2 provably cannot emit — globals addressed through a
+- **Split-camp codegen** (~1,000 functions): game code whose shapes the
+  pinned toolchain provably cannot emit — globals addressed through a
   compiler-allocated register (stores via `%lo(sym)($v0)`, loads whose base
   register differs from the destination, `lui`+`addiu %lo` bases used only
   via constant offsets), the same shapes on raw addresses (scratchpad or
-  hardware regs), and epilogues that fill the `jr` delay slot with the `$sp`
-  restore at the cost of a load-hazard `nop`. GCC 2.7.2 only emits assembler
-  macros for constant addresses (expanded with `$at`, or the destination
-  register, by ASPSX/maspsx). Detection is `_needs_split_codegen` in
-  `tools/ape.py`, validated against every matched function (zero false
-  positives); these wait on a second, GCC 2.8.1-era compiler config.
+  hardware regs), epilogues that fill the `jr` delay slot with the `$sp`
+  restore at the cost of a load-hazard `nop`, and divisions expanded with
+  GNU-as break traps (`break 7` divide-by-zero / `break 6` overflow checks
+  via `$at`; maspsx expands `div` trap-less, and its `--expand-div` inserts a
+  reuse `nop` the originals lack — see `src/func_800A0BEC.c`). GCC 2.7.2 only
+  emits assembler macros for constant addresses (expanded with `$at`, or the
+  destination register, by ASPSX/maspsx). Detection is `_needs_split_codegen`
+  in `tools/ape.py`, validated against every matched function — the single
+  hit, `func_800A0BEC`, is the div-trap proof case, deliberately matched with
+  handwritten asm reproducing the traps; these wait on a second, GCC
+  2.8.1-era compiler config.
 
 Among what remains, the picker tries the safest functions first: ones with no
 constant-address access at all (pure computation over args/stack), where the

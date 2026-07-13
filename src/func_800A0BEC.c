@@ -16,7 +16,10 @@
  * 0x800A0BEC sits in the split-camp game-code region (outside PSYQ_LIB_RANGE),
  * and all three quirks fit that camp's toolchain: a later GCC assembled by
  * GNU as, whose div macro emits exactly this trap sequence with no reuse-nop.
- * Div break traps are effectively a sixth split-camp fingerprint.
+ * Div break traps are the sixth split-camp fingerprint, detected by
+ * _needs_split_codegen in tools/ape.py (this file is its one matched hit —
+ * tolerated because pickers scan unmatched dumps only and the progress grid
+ * classifies src/-matched functions first).
  */
 u8 func_800A0BEC(u8 arg0, u8 arg1, s32 arg2, u8 arg3) {
     register s32 quot __asm__("$6") = arg2;
