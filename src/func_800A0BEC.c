@@ -13,8 +13,10 @@
  *      nothing can be scheduled between them in a function this small;
  *   3. cc1 allocates the mult product to $v0 (first free reg) at every opt
  *      level and expression shape tried; the original uses $t0.
- * All three fingerprints mark this as a prebuilt $at-camp (Psy-Q lib)
- * function, not game code compiled by this pipeline.
+ * 0x800A0BEC sits in the split-camp game-code region (outside PSYQ_LIB_RANGE),
+ * and all three quirks fit that camp's toolchain: a later GCC assembled by
+ * GNU as, whose div macro emits exactly this trap sequence with no reuse-nop.
+ * Div break traps are effectively a sixth split-camp fingerprint.
  */
 u8 func_800A0BEC(u8 arg0, u8 arg1, s32 arg2, u8 arg3) {
     register s32 quot __asm__("$6") = arg2;
