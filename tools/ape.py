@@ -779,8 +779,9 @@ def _pick_functions(count, skip):
     """Easiest-first (fewest instructions) among asm/funcs, minus known no-gos:
     padding nops, BIOS-call thunks, COP0 users, switch jump tables (the link
     generator cannot place compiler-emitted rodata yet), data or hand-written
-    asm the disassembler flags as non-compiler output, Psy-Q library code,
-    and split-camp codegen the pinned compiler cannot produce."""
+    asm the disassembler flags as non-compiler output, data tables that decode
+    as jumps to impossible addresses, Psy-Q library code, and split-camp
+    codegen the pinned compiler cannot produce."""
     picks = []
     for s in sorted((ROOT / "asm" / "funcs").glob("*.s")):
         if s.stem in skip:
@@ -793,6 +794,11 @@ def _pick_functions(count, skip):
             continue  # non-compiler opcodes: data-as-code (trig tables) or hand asm;
                       # either way GCC can never match it, and Claude "matches" these
                       # by dumping raw .word blobs in asm() (func_800ABFD0, 2026-07-13)
+        targets = re.findall(r"\bj(?:al)?\s+func_([0-9A-Fa-f]{8})", text)
+        if any(not 0x80000000 <= int(t, 16) < 0x80200000 for t in targets):
+            continue  # jump targets outside PS1 RAM: a data table whose words all
+                      # decode as valid j instructions, so no handwritten-instruction
+                      # marker to catch it (func_800AA1E0's fake .reloc "match")
         if re.search(r"\bjr\s+\$t\d", text) or re.search(r"\b(mtc0|mfc0|rfe)\b", text):
             continue
         if int(s.stem[5:], 16) in PSYQ_LIB_RANGE or _needs_split_codegen(text):
