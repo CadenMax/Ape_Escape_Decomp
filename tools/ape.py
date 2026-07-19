@@ -12,7 +12,9 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   mizuchi-prep [--as AS]              regenerate Mizuchi inputs (asm, objects, map)
   mizuchi-batch [N] [--rounds R]      decompile the N easiest matchable functions
                                       and land verified matches on main (skips the
-                                      Psy-Q lib region + split-camp codegen)
+                                      Psy-Q lib region + split-camp codegen; a
+                                      round of dead Claude calls aborts, and its
+                                      picks are not skip-listed)
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
   progress                            regenerate progress.svg (the README's
@@ -811,6 +813,34 @@ def _pick_functions(count, skip):
     return [name for _, _, name in picks[:count]]
 
 
+def _never_attempted(names):
+    """Subset of names whose every Claude attempt in the newest run-results file
+    died as a process failure before emitting any code (usage-limit exits and
+    the like). Those were never genuinely tried, so they must stay off the
+    skip-list — on 2026-07-13 nine rate-limited rounds burned 163 easiest-first
+    picks that way. Also reports whether an explicit usage-limit error was seen."""
+    results = sorted((ROOT / "mizuchi-out").glob("run-results-*.json"),
+                     key=lambda p: p.stat().st_mtime)
+    if not results:
+        return set(), False
+    dead, limit_hit = set(), False
+    for res in json.loads(results[-1].read_text()).get("results", []):
+        if res.get("functionName") not in names:
+            continue
+        genuine = False
+        for att in res.get("attempts", []):
+            for p in att.get("pluginResults", []):
+                if p.get("pluginId") != "claude-runner":
+                    continue
+                if p.get("status") == "success" or (p.get("data") or {}).get("generatedCode"):
+                    genuine = True
+                elif "hit your limit" in json.dumps(p.get("sections", [])):
+                    limit_hit = True
+        if not genuine:
+            dead.add(res["functionName"])
+    return dead, limit_hit
+
+
 def _branch_ahead(branch):
     """True if the branch exists and has a commit main doesn't (a real match)."""
     r = subprocess.run(["git", "rev-list", "--count", f"main..{branch}"],
@@ -923,6 +953,8 @@ def cmd_mizuchi_batch(args):
 
         matched = [n for n in names if _branch_ahead(f"mizuchi/{n}")]
         failed = [n for n in names if n not in matched]
+        dead, limit_hit = _never_attempted(set(failed))
+        failed = [n for n in failed if n not in dead]
         skip |= set(failed)
         skip_file.parent.mkdir(exist_ok=True)
         skip_file.write_text(json.dumps({"failed": sorted(skip)}, indent=1))
@@ -933,6 +965,14 @@ def cmd_mizuchi_batch(args):
         print(f"round {rnd}: matched {len(matched)}/{len(names)}"
               + (f" ({', '.join(matched)})" if matched else "")
               + (f", failed: {', '.join(failed)}" if failed else ""))
+        if dead:
+            print(f"round {rnd}: {len(dead)} function(s) never reached Claude"
+                  + (" - usage limit hit" if limit_hit else "")
+                  + f"; kept off the skip-list: {', '.join(sorted(dead))}")
+            if len(dead) == len(names):
+                sys.exit("mizuchi-batch: every Claude call in the round died"
+                         + (" on the usage limit; retry after it resets"
+                            if limit_hit else " - fix the CLI before burning more picks"))
 
 
 def cmd_mizuchi_status(_args):

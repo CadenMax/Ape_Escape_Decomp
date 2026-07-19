@@ -144,7 +144,10 @@ unmatchable classes below) →
 build rich prompts through the Decomp Atlas API → run the pipeline → land every
 byte-identical-verified match on `main` (plain `match func_XXXXXXXX` commits) →
 open `run-report-*.html` in the browser. Failures go on `mizuchi-out/skip.json`
-so later rounds don't re-burn them (`--retry-failed` to reconsider). `--no-merge`
+so later rounds don't re-burn them (`--retry-failed` to reconsider) — but only
+genuinely attempted ones: picks whose Claude calls all died before emitting any
+code (a usage-limit outage, say) stay eligible, and a round where *every* call
+died aborts the batch instead of burning through the queue. `--no-merge`
 leaves matches on `mizuchi/<name>` branches instead; land them later with
 `python3 tools/ape.py mizuchi-merge`. Auth is the local Claude Code login
 (or `ANTHROPIC_API_KEY`).
