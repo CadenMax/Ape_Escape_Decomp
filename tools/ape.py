@@ -9,6 +9,10 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   gen-undefined                       stdin(nm)->stdout linker defs for external syms
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
   extract-func-asm [names|--all]      regenerate per-function asm from 800.s
+  decompme <names...> [--offline]     create decomp.me scratches and print the
+                                      links (falls back to paste-ready payload
+                                      files in build/decompme/ when Cloudflare
+                                      blocks non-browser clients)
   mizuchi-prep [--as AS]              regenerate Mizuchi inputs (asm, objects, map)
   mizuchi-batch [N] [--rounds R]      decompile the N easiest matchable functions
                                       and land verified matches on main (skips the
@@ -33,6 +37,8 @@ import shutil
 import struct
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -545,6 +551,109 @@ def cmd_extract_func_asm(args):
     for n in names:
         (outdir / f"{n}.s").write_text(func_asm_text(lines, funcs[n]))
     print(f"wrote {len(names)} files to {outdir}")
+
+
+# ==============================================================================
+# decompme: create a decomp.me scratch per function and print its URL
+# ==============================================================================
+# decomp.me's gcc2.7.2-psx compiler is the same cpp -> cc1 -> maspsx -> GNU as
+# chain build.sh uses, so -O2 -G8 -Wa,--aspsx-version=2.79 reproduces this
+# project's codegen (minus the fix-delay-slots post-pass, which decomp.me's
+# maspsx also lacks — a handful of address getter/setters will sit at ~99%
+# there even with correct source). Scratches are created anonymously; the
+# printed claim link makes whoever opens it first the owner.
+#
+# decomp.me sits behind Cloudflare, which sometimes challenges non-browser
+# clients (HTTP 403, cf-mitigated: challenge). The POST cannot succeed then;
+# the payload is written to build/decompme/ instead — <name>.json is the exact
+# /api/scratch request body, and <name>.target.s / <name>.ctx.h are the same
+# pieces for pasting into https://decomp.me/new by hand.
+
+DECOMPME_HOST = "https://decomp.me"
+DECOMPME_COMPILER = "gcc2.7.2-psx"
+DECOMPME_FLAGS = "-O2 -G8 -Wa,--aspsx-version=2.79"
+
+
+def decompme_context():
+    """mizuchi.yaml's getContextScript recipe, in-process: the GTE headers
+    verbatim, then ctx.h with its preprocessor lines dropped."""
+    inc = ROOT / "include"
+    parts = [(inc / n).read_text() for n in ("inline_n.h", "gte_extra.h", "inline_x.h")]
+    ctx = (inc / "ctx.h").read_text().splitlines()
+    parts.append("\n".join(l for l in ctx if not l.startswith("#")) + "\n")
+    return "".join(parts)
+
+
+def decompme_payload(name, lines, funcs, context):
+    # decomp.me assembles the asm against its own prelude; macro.inc isn't there
+    asm = func_asm_text(lines, funcs[name])
+    asm = "\n".join(l for l in asm.splitlines() if not l.startswith(".include"))
+    payload = {
+        "platform": "ps1",
+        "compiler": DECOMPME_COMPILER,
+        "compiler_flags": DECOMPME_FLAGS,
+        "name": name,
+        "diff_label": name,
+        "target_asm": asm.strip("\n") + "\n",
+        "context": context,
+    }
+    src = ROOT / "src" / f"{name}.c"
+    if src.exists():  # share the current attempt; ctx.h arrives as `context`
+        code = [l for l in src.read_text().splitlines() if l.strip() != '#include "ctx.h"']
+        payload["source_code"] = "\n".join(code).strip("\n") + "\n"
+    return payload
+    # no source_code for open functions: decomp.me then seeds the scratch with
+    # its own server-side m2c decompilation
+
+
+def decompme_write_fallback(name, payload):
+    outdir = ROOT / "build" / "decompme"
+    outdir.mkdir(parents=True, exist_ok=True)
+    (outdir / f"{name}.json").write_text(json.dumps(payload, indent=1))
+    (outdir / f"{name}.target.s").write_text(payload["target_asm"])
+    (outdir / f"{name}.ctx.h").write_text(payload["context"])
+    print(f"  wrote build/decompme/{name}.json (POST body for {DECOMPME_HOST}/api/scratch)")
+    print(f"        build/decompme/{name}.target.s + {name}.ctx.h (paste at {DECOMPME_HOST}/new;")
+    print(f"        compiler {DECOMPME_COMPILER}, flags: {DECOMPME_FLAGS})")
+
+
+def cmd_decompme(args):
+    lines, funcs, _ = parse_800()
+    missing = [n for n in args.names if n not in funcs]
+    if missing:
+        sys.exit(f"not found in 800.s: {missing}")
+    context = decompme_context()
+    for name in args.names:
+        payload = decompme_payload(name, lines, funcs, context)
+        if args.offline:
+            print(f"{name}:")
+            decompme_write_fallback(name, payload)
+            continue
+        req = urllib.request.Request(
+            DECOMPME_HOST + "/api/scratch",
+            data=json.dumps(payload).encode(),
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "ape-escape-decomp/ape.py decompme",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                resp = json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 403 and "challenge" in (e.headers.get("cf-mitigated") or ""):
+                print(f"{name}: decomp.me's Cloudflare is challenging non-browser clients")
+                decompme_write_fallback(name, payload)
+                continue
+            sys.exit(f"{name}: decomp.me API error {e.code}: {e.read()[:500]!r}")
+        except urllib.error.URLError as e:
+            sys.exit(f"{name}: cannot reach decomp.me: {e.reason}")
+        slug = resp["slug"]
+        print(f"{name}: {DECOMPME_HOST}/scratch/{slug}")
+        if resp.get("claim_token"):
+            print(f"  claim (first visit owns it): "
+                  f"{DECOMPME_HOST}/scratch/{slug}/claim?token={resp['claim_token']}")
 
 
 # ==============================================================================
@@ -1286,6 +1395,12 @@ def main():
     p.add_argument("--all", action="store_true")
     p.add_argument("--outdir", default=str(ROOT / "asm" / "funcs"))
     p.set_defaults(fn=cmd_extract_func_asm)
+
+    p = sub.add_parser("decompme")
+    p.add_argument("names", nargs="+")
+    p.add_argument("--offline", action="store_true",
+                   help="skip the API POST; just write the payload files")
+    p.set_defaults(fn=cmd_decompme)
 
     p = sub.add_parser("mizuchi-prep")
     p.add_argument("--as", dest="as_bin", default=None)

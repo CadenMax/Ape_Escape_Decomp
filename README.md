@@ -119,6 +119,20 @@ python3 tools/ape.py extract-func-asm                # asm/funcs/<name>.s for ev
 python3 tools/ape.py extract-func-asm func_80012C70  # or just one
 ```
 
+Or work on it in the browser — one command creates a [decomp.me](https://decomp.me)
+scratch preloaded with the function's asm, this project's context, and the matching
+compiler settings (`gcc2.7.2-psx`, `-O2 -G8 -Wa,--aspsx-version=2.79` — verified to
+reproduce our codegen: uploading an already-matched function scores 100% there):
+
+```sh
+python3 tools/ape.py decompme func_80012C70   # prints the scratch URL + a claim link
+```
+
+Open functions arrive seeded with decomp.me's server-side m2c output; functions that
+already exist in `src/` upload their real source. If decomp.me's Cloudflare happens to
+be challenging non-browser clients, the command instead leaves paste-ready pieces in
+`build/decompme/` and says so.
+
 ## Automated matching with Mizuchi
 
 [Mizuchi](https://github.com/macabeus/mizuchi) (checked out at `~/ape-tools/mizuchi`,
