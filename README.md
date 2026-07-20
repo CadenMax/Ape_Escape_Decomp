@@ -186,6 +186,7 @@ The whole loop is one command — start it and go do something else:
 ```sh
 python3 tools/ape.py mizuchi-batch 10              # one round of the 10 easiest
 python3 tools/ape.py mizuchi-batch 10 --rounds 5   # keep going, report after each round
+python3 tools/ape.py mizuchi-batch 12 --jobs 4     # wider: four pipelines at once
 ```
 
 Each round: byte-identical baseline build → refresh the embeddings index → pick the
@@ -197,11 +198,23 @@ opcodes — data tables whose words decode as jumps to addresses outside PS1 RAM
 unmatchable classes below) →
 build rich prompts through the Decomp Atlas API → run the pipeline → land every
 byte-identical-verified match on `main` (plain `match func_XXXXXXXX` commits) →
-open `run-report-*.html` in the browser. Failures go on `mizuchi-out/skip.json`
-so later rounds don't re-burn them (`--retry-failed` to reconsider) — but only
-genuinely attempted ones: picks whose Claude calls all died before emitting any
-code (a usage-limit outage, say) stay eligible, and a round where *every* call
-died aborts the batch instead of burning through the queue. `--no-merge`
+open `run-report-*.html` in the browser.
+
+The pipeline stage shards across `--jobs` concurrent Mizuchi runs (default 3;
+`--jobs 1` keeps Mizuchi's live terminal UI, parallel jobs log to
+`mizuchi-out/jobs/<job>/run.log` instead) and walks the `--models` escalation
+tiers, each tier only seeing the previous one's misses. The default —
+`claude-sonnet-5:3,claude-fable-5` — gives every pick up to 3 cheap Sonnet
+attempts first, so Fable usage is spent only on the stragglers Sonnet can't
+crack (`--models claude-fable-5` restores single-tier behavior; a `:N` suffix
+caps that tier's attempts).
+
+Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn them
+(`--retry-failed` to reconsider) — but only functions the *strongest* tier
+genuinely attempted: picks whose Claude calls all died before emitting any
+code stay eligible, and when the cause is the usage limit the batch sleeps
+until the reported reset time and resumes on its own (`--no-wait-limit`
+restores the old abort). `--no-merge`
 leaves matches on `mizuchi/<name>` branches instead; land them later with
 `python3 tools/ape.py mizuchi-merge`. Auth is the local Claude Code login
 (or `ANTHROPIC_API_KEY`).

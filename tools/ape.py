@@ -19,9 +19,12 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   mizuchi-prep [--as AS]              regenerate Mizuchi inputs (asm, objects, map)
   mizuchi-batch [N] [--rounds R]      decompile the N easiest matchable functions
                                       and land verified matches on main (skips the
-                                      Psy-Q lib region + split-camp codegen; a
-                                      round of dead Claude calls aborts, and its
-                                      picks are not skip-listed)
+                                      Psy-Q lib region + split-camp codegen);
+                                      --jobs concurrent pipelines, --models
+                                      escalation tiers (cheap model first, Fable
+                                      only for what it misses); usage-limit
+                                      outages sleep until the reset and their
+                                      picks stay eligible
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
   progress                            regenerate the README's progress section:
@@ -42,6 +45,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -931,32 +935,131 @@ def _pick_functions(count, skip):
     return [name for _, _, name in picks[:count]]
 
 
-def _never_attempted(names):
-    """Subset of names whose every Claude attempt in the newest run-results file
-    died as a process failure before emitting any code (usage-limit exits and
-    the like). Those were never genuinely tried, so they must stay off the
-    skip-list — on 2026-07-13 nine rate-limited rounds burned 163 easiest-first
-    picks that way. Also reports whether an explicit usage-limit error was seen."""
-    results = sorted((ROOT / "mizuchi-out").glob("run-results-*.json"),
-                     key=lambda p: p.stat().st_mtime)
-    if not results:
-        return set(), False
-    dead, limit_hit = set(), False
-    for res in json.loads(results[-1].read_text()).get("results", []):
-        if res.get("functionName") not in names:
-            continue
-        genuine = False
-        for att in res.get("attempts", []):
-            for p in att.get("pluginResults", []):
-                if p.get("pluginId") != "claude-runner":
-                    continue
-                if p.get("status") == "success" or (p.get("data") or {}).get("generatedCode"):
-                    genuine = True
-                elif "hit your limit" in json.dumps(p.get("sections", [])):
-                    limit_hit = True
-        if not genuine:
-            dead.add(res["functionName"])
-    return dead, limit_hit
+def _attempt_outcomes(names, results_paths):
+    """Which of names died in the given run-results files: dead means every
+    Claude attempt failed as a process error before emitting any code
+    (usage-limit exits and the like), or the function never made it into a
+    results file at all. Dead picks were never genuinely tried, so they must
+    stay off the skip-list — on 2026-07-13 nine rate-limited rounds burned 163
+    easiest-first picks that way. Also reports whether an explicit usage-limit
+    error was seen."""
+    dead, limit_hit, seen = set(), False, set()
+    for path in results_paths:
+        for res in json.loads(path.read_text()).get("results", []):
+            n = res.get("functionName")
+            if n not in names:
+                continue
+            seen.add(n)
+            genuine = False
+            for att in res.get("attempts", []):
+                for p in att.get("pluginResults", []):
+                    if p.get("pluginId") != "claude-runner":
+                        continue
+                    if p.get("status") == "success" or (p.get("data") or {}).get("generatedCode"):
+                        genuine = True
+                    elif "hit your limit" in json.dumps(p.get("sections", [])):
+                        limit_hit = True
+            if not genuine:
+                dead.add(n)
+    return dead | (set(names) - seen), limit_hit
+
+
+def _limit_reset_seconds(results_paths):
+    """Best-effort seconds until the usage limit resets, parsed from the error
+    text in the given run-results files ('...limit reached|<epoch>' or
+    '... resets 3pm'); 30 minutes when unrecognized, capped at 6 hours. A retry
+    that lands early is nearly free: dead calls spend no usage and their picks
+    stay off the skip-list."""
+    import datetime
+    epoch, clock = 0, None
+    for path in results_paths:
+        text = path.read_text()
+        for m in re.finditer(r"limit reached\|(\d{10})", text):
+            epoch = max(epoch, int(m.group(1)))
+        for m in re.finditer(r"resets?\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap]m)", text, re.I):
+            clock = m
+    if epoch:
+        return max(60, min(epoch - int(time.time()) + 120, 6 * 3600))
+    if clock:
+        h = int(clock.group(1)) % 12 + (12 if clock.group(3).lower() == "pm" else 0)
+        now = datetime.datetime.now()
+        target = now.replace(hour=h, minute=int(clock.group(2) or 0), second=0, microsecond=0)
+        if target <= now:
+            target += datetime.timedelta(days=1)
+        return max(60, min(int((target - now).total_seconds()) + 120, 6 * 3600))
+    return 1800
+
+
+def _tier_specs(spec):
+    """Parse --models: comma-separated model[:maxRetries]. Retries default to
+    mizuchi.yaml's maxRetries when omitted."""
+    tiers = []
+    for part in filter(None, (s.strip() for s in spec.split(","))):
+        model, _, retries = part.partition(":")
+        tiers.append((model, int(retries) if retries else None))
+    if not tiers:
+        sys.exit("mizuchi-batch: --models needs at least one model")
+    return tiers
+
+
+def _job_config(jobname, model, retries):
+    """Derive a per-job config from mizuchi.yaml: own outputDir + promptsDir so
+    concurrent pipelines share nothing (claude-cache.json resolves into
+    outputDir too), plus the tier's model/maxRetries. Written next to
+    mizuchi.yaml because every relative path inside resolves from the config
+    file's directory."""
+    text = (ROOT / "mizuchi.yaml").read_text()
+    subs = [(r"(?m)^(  outputDir:).*$", rf"\1 ./mizuchi-out/jobs/{jobname}"),
+            (r"(?m)^(  promptsDir:).*$", rf"\1 ./mizuchi-out/jobs/{jobname}/prompts"),
+            (r"(?m)^(    model:).*$", rf"\1 {model}")]
+    if retries is not None:
+        subs.append((r"(?m)^(  maxRetries:).*$", rf"\1 {retries}"))
+    for pat, repl in subs:
+        text, n = re.subn(pat, repl, text)
+        if n != 1:
+            sys.exit(f"mizuchi-batch: expected exactly one match for {pat!r} "
+                     f"in mizuchi.yaml, found {n} — update _job_config")
+    cfg = ROOT / f".mizuchi-{jobname}.yaml"
+    cfg.write_text(text)
+    return cfg
+
+
+def _run_tier(names, model, retries, jobs, env, mizuchi, node, cli, tag):
+    """One pass over names at a single model tier, sharded round-robin across
+    up to `jobs` concurrent pipelines (picks are easiest-first, so round-robin
+    balances the load). A single job inherits the terminal for Mizuchi's live
+    UI; parallel jobs log to mizuchi-out/jobs/<job>/run.log. Returns every
+    run-results JSON the pass wrote."""
+    jobs = max(1, min(jobs, len(names)))
+    launched = []
+    for k in range(jobs):
+        shard = names[k::jobs]
+        jobname = f"{tag}-j{k}"
+        jobdir = ROOT / "mizuchi-out" / "jobs" / jobname
+        shutil.rmtree(jobdir, ignore_errors=True)
+        (jobdir / "prompts").mkdir(parents=True)
+        for n in shard:
+            shutil.copytree(ROOT / "prompts" / n, jobdir / "prompts" / n)
+        cmd = [node, cli, "run", "--config", str(_job_config(jobname, model, retries))]
+        if jobs == 1:
+            subprocess.run(cmd, cwd=mizuchi, env=env)
+            launched.append((jobname, shard, jobdir, None, None))
+        else:
+            log = (jobdir / "run.log").open("w")
+            proc = subprocess.Popen(cmd, cwd=mizuchi, env=env, stdout=log,
+                                    stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+            launched.append((jobname, shard, jobdir, proc, log))
+    results = []
+    for jobname, shard, jobdir, proc, log in launched:
+        if proc:
+            rc = proc.wait()
+            log.close()
+            matched = [n for n in shard if _branch_ahead(f"mizuchi/{n}")]
+            print(f"  {jobname}: exit {rc}, matched {len(matched)}/{len(shard)}"
+                  + (f" ({', '.join(matched)})" if matched else "")
+                  + f" — log: {jobdir.relative_to(ROOT)}/run.log")
+        results += sorted(jobdir.glob("run-results-*.json"))
+    return results
 
 
 def _branch_ahead(branch):
@@ -1011,7 +1114,7 @@ def _merge_match_branches(branches):
 
 
 def _open_latest_report():
-    reports = sorted((ROOT / "mizuchi-out").glob("run-report-*.html"),
+    reports = sorted((ROOT / "mizuchi-out").rglob("run-report-*.html"),
                      key=lambda p: p.stat().st_mtime)
     if reports:
         subprocess.run(["open", str(reports[-1])], check=False)
@@ -1021,6 +1124,7 @@ def _open_latest_report():
 def cmd_mizuchi_batch(args):
     env, mizuchi, node, cli = _mizuchi_env()
     cfg = str(ROOT / "mizuchi.yaml")
+    tiers = _tier_specs(args.models)
     skip_file = ROOT / "mizuchi-out" / "skip.json"
     skip = set()
     if skip_file.exists() and not args.retry_failed:
@@ -1047,7 +1151,6 @@ def cmd_mizuchi_batch(args):
             spawned = subprocess.Popen([node, cli, "atlas", "--config", cfg],
                                        cwd=mizuchi, env=env,
                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            import time
             for _ in range(60):
                 if _atlas_up():
                     break
@@ -1068,13 +1171,50 @@ def cmd_mizuchi_batch(args):
             if spawned:
                 spawned.terminate()
 
-        # the pipeline itself (claude + m2c + permuter + objdiff + integrator)
-        subprocess.run([node, cli, "run", "--config", cfg], cwd=mizuchi, env=env)
+        # the pipeline itself (claude + m2c + permuter + objdiff + integrator),
+        # sharded across --jobs concurrent runs; each --models tier only sees
+        # what the previous ones missed, so the cheap first tier absorbs the
+        # easy picks and the last (strongest) model is spent on stragglers only
+        shutil.rmtree(ROOT / "mizuchi-out" / "jobs", ignore_errors=True)
+        final_attempted, abort = set(), None
+        for ti, (model, retries) in enumerate(tiers):
+            survivors = [n for n in names if not _branch_ahead(f"mizuchi/{n}")]
+            while survivors and not abort:
+                print(f"round {rnd}: tier {ti + 1}/{len(tiers)} ({model}): "
+                      f"{len(survivors)} function(s)")
+                res = _run_tier(survivors, model, retries, args.jobs,
+                                env, mizuchi, node, cli, f"t{ti}")
+                dead, limit_hit = _attempt_outcomes(set(survivors), res)
+                if ti == len(tiers) - 1:
+                    final_attempted |= set(survivors) - dead
+                if not dead:
+                    break
+                print(f"round {rnd}: {len(dead)} function(s) never reached Claude"
+                      + (" - usage limit hit" if limit_hit else "")
+                      + f"; kept off the skip-list: {', '.join(sorted(dead))}")
+                if not limit_hit:
+                    # process failures without a limit error: don't loop blind
+                    if len(dead) == len(survivors):
+                        abort = ("every Claude call in the pass died - fix the "
+                                 "CLI before burning more picks")
+                    break
+                if args.no_wait_limit:
+                    abort = "usage limit hit; re-run after it resets (its picks stayed eligible)"
+                    break
+                secs = _limit_reset_seconds(res)
+                until = time.strftime("%H:%M", time.localtime(time.time() + secs))
+                print(f"round {rnd}: usage limit hit; sleeping until ~{until}, "
+                      f"then retrying {len(dead)} function(s)")
+                time.sleep(secs)
+                survivors = sorted(dead)
+            if abort:
+                break
 
         matched = [n for n in names if _branch_ahead(f"mizuchi/{n}")]
-        failed = [n for n in names if n not in matched]
-        dead, limit_hit = _never_attempted(set(failed))
-        failed = [n for n in failed if n not in dead]
+        # only functions the strongest tier genuinely attempted and missed go
+        # on the skip-list; anything cut short (limit, process death) stays
+        # eligible for the next batch
+        failed = sorted(final_attempted - set(matched))
         skip |= set(failed)
         skip_file.parent.mkdir(exist_ok=True)
         skip_file.write_text(json.dumps({"failed": sorted(skip)}, indent=1))
@@ -1085,14 +1225,8 @@ def cmd_mizuchi_batch(args):
         print(f"round {rnd}: matched {len(matched)}/{len(names)}"
               + (f" ({', '.join(matched)})" if matched else "")
               + (f", failed: {', '.join(failed)}" if failed else ""))
-        if dead:
-            print(f"round {rnd}: {len(dead)} function(s) never reached Claude"
-                  + (" - usage limit hit" if limit_hit else "")
-                  + f"; kept off the skip-list: {', '.join(sorted(dead))}")
-            if len(dead) == len(names):
-                sys.exit("mizuchi-batch: every Claude call in the round died"
-                         + (" on the usage limit; retry after it resets"
-                            if limit_hit else " - fix the CLI before burning more picks"))
+        if abort:
+            sys.exit(f"mizuchi-batch: {abort}")
 
 
 def cmd_mizuchi_status(_args):
@@ -1153,7 +1287,7 @@ def cmd_mizuchi_status(_args):
     if unmerged:
         print(f"unmerged matches: {', '.join(unmerged)} (land with: ape.py mizuchi-merge)")
 
-    reports = sorted((ROOT / "mizuchi-out").glob("run-report-*.html"),
+    reports = sorted((ROOT / "mizuchi-out").rglob("run-report-*.html"),
                      key=lambda p: p.stat().st_mtime)
     if reports:
         import datetime
@@ -1459,6 +1593,13 @@ def main():
     p = sub.add_parser("mizuchi-batch")
     p.add_argument("count", nargs="?", type=int, default=10)
     p.add_argument("--rounds", type=int, default=1)
+    p.add_argument("--jobs", type=int, default=3,
+                   help="concurrent Mizuchi pipelines per pass (default 3; 1 keeps the live UI)")
+    p.add_argument("--models", default="claude-sonnet-5:3,claude-fable-5",
+                   help="escalation tiers, comma-separated model[:maxRetries]; each tier only "
+                        "attempts what the previous one missed (retries default to mizuchi.yaml's)")
+    p.add_argument("--no-wait-limit", action="store_true",
+                   help="abort when the usage limit is hit instead of sleeping until it resets")
     p.add_argument("--names", nargs="*", default=None,
                    help="batch these specific functions instead of easiest-first")
     p.add_argument("--no-merge", action="store_true",
