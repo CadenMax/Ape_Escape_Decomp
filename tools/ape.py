@@ -312,7 +312,7 @@ def cmd_gen_link(args):
     span_list = sorted(funcs.items(), key=lambda kv: kv[1]["start_off"])
 
     def containing_span(off):
-        for sname, f in span_list:  # 1914 entries; linear scan is fine
+        for sname, f in span_list:  # ~1900 entries; linear scan is fine
             if f["start_off"] <= off < f["end_off"]:
                 return sname
         return None
