@@ -170,7 +170,8 @@ python3 tools/ape.py decompme func_80012C70   # prints the scratch URL + a claim
 Open functions arrive seeded with decomp.me's server-side m2c output; functions that
 already exist in `src/` upload their real source. If decomp.me's Cloudflare happens to
 be challenging non-browser clients, the command instead leaves paste-ready pieces in
-`build/decompme/` and says so.
+`build/decompme/` and says so. `DECOMPME_HOST`/`DECOMPME_WEB_HOST` retarget it at a
+self-hosted instance (see `tools/readme_tool_info.md`).
 
 ## Automated matching with Mizuchi
 

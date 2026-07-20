@@ -12,7 +12,10 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   decompme <names...> [--offline]     create decomp.me scratches and print the
                                       links (falls back to paste-ready payload
                                       files in build/decompme/ when Cloudflare
-                                      blocks non-browser clients)
+                                      blocks non-browser clients); env
+                                      DECOMPME_HOST / DECOMPME_WEB_HOST target
+                                      another instance, e.g. the local one in
+                                      ~/ape-tools/decomp.me (run-local.sh)
   mizuchi-prep [--as AS]              regenerate Mizuchi inputs (asm, objects, map)
   mizuchi-batch [N] [--rounds R]      decompile the N easiest matchable functions
                                       and land verified matches on main (skips the
@@ -571,7 +574,11 @@ def cmd_extract_func_asm(args):
 # /api/scratch request body, and <name>.target.s / <name>.ctx.h are the same
 # pieces for pasting into https://decomp.me/new by hand.
 
-DECOMPME_HOST = "https://decomp.me"
+# DECOMPME_HOST switches the API target (e.g. a local instance on
+# http://127.0.0.1:8000); DECOMPME_WEB_HOST is where the printed links point
+# when the web UI lives elsewhere (the local frontend serves on :8080).
+DECOMPME_HOST = os.environ.get("DECOMPME_HOST", "https://decomp.me")
+DECOMPME_WEB_HOST = os.environ.get("DECOMPME_WEB_HOST", DECOMPME_HOST)
 DECOMPME_COMPILER = "gcc2.7.2-psx"
 DECOMPME_FLAGS = "-O2 -G8 -Wa,--aspsx-version=2.79"
 
@@ -652,10 +659,10 @@ def cmd_decompme(args):
         except urllib.error.URLError as e:
             sys.exit(f"{name}: cannot reach decomp.me: {e.reason}")
         slug = resp["slug"]
-        print(f"{name}: {DECOMPME_HOST}/scratch/{slug}")
+        print(f"{name}: {DECOMPME_WEB_HOST}/scratch/{slug}")
         if resp.get("claim_token"):
             print(f"  claim (first visit owns it): "
-                  f"{DECOMPME_HOST}/scratch/{slug}/claim?token={resp['claim_token']}")
+                  f"{DECOMPME_WEB_HOST}/scratch/{slug}/claim?token={resp['claim_token']}")
 
 
 # ==============================================================================
