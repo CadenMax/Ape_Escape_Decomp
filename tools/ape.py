@@ -929,18 +929,27 @@ def _pick_functions(count, skip, scores=None):
     cannot place compiler-emitted rodata yet), data or hand-written asm the
     disassembler flags as non-compiler output, data tables that decode as
     jumps to impossible addresses, Psy-Q library code, and split-camp codegen
-    the pinned compiler cannot produce. "Easiest" is Mizuchi's difficulty
-    score when given (from _difficulty_scores; it weighs branch and label
-    counts, not just size); ties and the no-scores fallback use the older
-    pure-computation-first, fewest-instructions order."""
+    the pinned compiler cannot produce, and fallthrough fragments from bad
+    function splits (no exit instruction — unmatchable in C). "Easiest" is
+    Mizuchi's difficulty score when given (from _difficulty_scores; it weighs
+    branch and label counts, not just size); ties and the no-scores fallback
+    use the older pure-computation-first, fewest-instructions order."""
     picks = []
     for s in sorted((ROOT / "asm" / "funcs").glob("*.s")):
         if s.stem in skip:
             continue
         text = s.read_text()
-        insns = len(re.findall(r"^\s*/\* [0-9A-F]", text, re.M))
+        insn_lines = re.findall(r"^\s*/\* [0-9A-F].*", text, re.M)
+        insns = len(insn_lines)
         if insns < 2 or "jtbl_" in text or "alabel D_" in text:
             continue  # alabel D_ inside a body = data disassembled as code
+        if not re.search(r"\b(?:jr|j|b)\s", insn_lines[-2]):
+            continue  # a real function's last two instructions are an exit
+                      # (jr $ra, or an unconditional j/b loop or tail jump)
+                      # plus its delay slot; anything else falls through the
+                      # end — a fragment from a bad split (func_8007D590 =
+                      # the first 7 insns of func_8007D5AC's prologue) that
+                      # only an asm transcription could ever "match"
         if "handwritten instruction" in text:
             continue  # non-compiler opcodes: data-as-code (trig tables) or hand asm;
                       # either way GCC can never match it, and Claude "matches" these

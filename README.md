@@ -194,7 +194,9 @@ N easiest matchable functions (skipping nop padding, BIOS thunks, COP0 users, sw
 jump tables, data or hand-written asm flagged `handwritten instruction` by the
 disassembler — e.g. the trig tables around `0x800AB718` that decode as MIPS III
 opcodes — data tables whose words decode as jumps to addresses outside PS1 RAM
-(the region around `0x800AA000`), anything that failed before, and the two
+(the region around `0x800AA000`), fallthrough fragments from bad function splits
+(no exit instruction — e.g. `func_8007D590`, the severed first half of
+`func_8007D5AC`'s prologue), anything that failed before, and the two
 unmatchable classes below) →
 build rich prompts through the Decomp Atlas API → run the pipeline → land every
 byte-identical-verified match on `main` (plain `match func_XXXXXXXX` commits) →
@@ -274,5 +276,8 @@ npm start -- run --config $CFG              # run the pipeline on saved prompts
 
 `include/ctx.h` holds the shared typedefs + GTE macros both Mizuchi and the
 standalone build compile against; the integrator writes matches as
-`#include "ctx.h"` + the code to `src/<name>.c`. Run reports and the Claude
+`#include "ctx.h"` + the code to `src/<name>.c`, and rejects generated code
+containing `.globl`/`.ent`/`.word` — a function reproduced inside an asm
+block (or as raw data words) is a byte-identical transcription, not a decomp
+(seen with `func_800ABFD0` and `func_8007D590`). Run reports and the Claude
 response cache live in `mizuchi-out/`.
