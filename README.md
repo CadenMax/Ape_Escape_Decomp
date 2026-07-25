@@ -244,9 +244,13 @@ mix codegen styles):
   handwritten asm reproducing the traps; these wait on a second, GCC
   2.8.1-era compiler config.
 
-Among what remains, the picker tries the safest functions first: ones with no
-constant-address access at all (pure computation over args/stack), where the
-two compiler camps are indistinguishable.
+Among what remains, picks are ordered by Mizuchi's per-function difficulty
+score — the logistic regression over instruction/branch/label counts that
+mizuchi-db trains on matched-vs-unmatched functions (the same score Decomp
+Atlas displays), bridged through `tools/difficulty_scores.mjs`. Ties, and the
+fallback when `mizuchi-db.json` is missing, use the older heuristic: functions
+with no constant-address access first (pure computation over args/stack, where
+the two compiler camps are indistinguishable), then fewest instructions.
 
 `python3 tools/ape.py mizuchi-status` answers "how's it going?" from anywhere:
 whether a batch is running, each function's state in the current round

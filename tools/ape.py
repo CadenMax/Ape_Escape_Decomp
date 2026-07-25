@@ -18,7 +18,8 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
                                       ~/ape-tools/decomp.me (run-local.sh)
   mizuchi-prep [--as AS]              regenerate Mizuchi inputs (asm, objects, map)
   mizuchi-batch [N] [--rounds R]      decompile the N easiest matchable functions
-                                      and land verified matches on main (skips the
+                                      (by Mizuchi's difficulty score) and land
+                                      verified matches on main (skips the
                                       Psy-Q lib region + split-camp codegen);
                                       --jobs concurrent pipelines, --models
                                       escalation tiers (cheap model first, Fable
@@ -899,13 +900,39 @@ def _needs_split_codegen(text):
     return False
 
 
-def _pick_functions(count, skip):
-    """Easiest-first (fewest instructions) among asm/funcs, minus known no-gos:
-    padding nops, BIOS-call thunks, COP0 users, switch jump tables (the link
-    generator cannot place compiler-emitted rodata yet), data or hand-written
-    asm the disassembler flags as non-compiler output, data tables that decode
-    as jumps to impossible addresses, Psy-Q library code, and split-camp
-    codegen the pinned compiler cannot produce."""
+def _difficulty_scores(node, mizuchi):
+    """Mizuchi's 0-1 difficulty score per function (higher = harder): the
+    logistic regression over instruction/branch/label counts that mizuchi-db
+    trains on matched-vs-unmatched functions, surfaced by the decomp-atlas UI.
+    Bridged via tools/difficulty_scores.mjs against mizuchi-db.json (rebuilt
+    by index-codebase at the start of every batch round). Returns
+    {name: score}, or None so the picker falls back to its size ordering."""
+    db = ROOT / "mizuchi-db.json"
+    if node is None or not db.exists():
+        return None
+    try:
+        out = subprocess.run(
+            [node, str(ROOT / "tools" / "difficulty_scores.mjs"), str(mizuchi), str(db)],
+            capture_output=True, text=True, check=True, timeout=300)
+        return json.loads(out.stdout)
+    except (subprocess.SubprocessError, json.JSONDecodeError) as e:
+        lines = (getattr(e, "stderr", "") or str(e)).strip().splitlines()
+        msg = next((l for l in lines if "Error" in l), lines[0] if lines else str(e))
+        print(f"mizuchi-batch: difficulty scores unavailable ({msg.strip()}); "
+              "picking by size instead")
+        return None
+
+
+def _pick_functions(count, skip, node=None, mizuchi=None):
+    """Easiest-first among asm/funcs, minus known no-gos: padding nops,
+    BIOS-call thunks, COP0 users, switch jump tables (the link generator
+    cannot place compiler-emitted rodata yet), data or hand-written asm the
+    disassembler flags as non-compiler output, data tables that decode as
+    jumps to impossible addresses, Psy-Q library code, and split-camp codegen
+    the pinned compiler cannot produce. "Easiest" is Mizuchi's difficulty
+    score when available (it weighs branch and label counts, not just size);
+    ties and the no-db fallback use the older pure-computation-first,
+    fewest-instructions order."""
     picks = []
     for s in sorted((ROOT / "asm" / "funcs").glob("*.s")):
         if s.stem in skip:
@@ -932,6 +959,11 @@ def _pick_functions(count, skip):
         risky = 1 if re.search(r"%hi\(|%lo\(| & 0xFFFF\)|\$gp\b", text) else 0
         picks.append((risky, insns, s.stem))
     picks.sort()
+    scores = _difficulty_scores(node, mizuchi)
+    if scores:
+        # stable sort: equal scores keep the (risky, insns) order from above;
+        # names the db somehow lacks score 2.0 and sink below every real 0-1
+        picks.sort(key=lambda t: scores.get(t[2], 2.0))
     return [name for _, _, name in picks[:count]]
 
 
@@ -1139,7 +1171,7 @@ def cmd_mizuchi_batch(args):
         subprocess.run([node, cli, "index-codebase", "--config", cfg],
                        cwd=mizuchi, env=env, check=True)
 
-        names = args.names or _pick_functions(args.count, skip)
+        names = args.names or _pick_functions(args.count, skip, node, mizuchi)
         if not names:
             print("mizuchi-batch: no eligible functions left")
             return
