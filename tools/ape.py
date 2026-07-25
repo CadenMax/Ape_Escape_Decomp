@@ -28,6 +28,10 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
                                       picks stay eligible
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
+  psyq-match                          byte-match Psy-Q SDK 4.5 .LIB objects
+                                      against the lib region; writes function
+                                      names to tools/psyq_names.json (grid
+                                      tooltips show them)
   progress                            regenerate the README's progress section:
                                       progress.svg (summary bar + legend) and the
                                       interactive per-function grid (hover for
@@ -799,9 +803,204 @@ def _atlas_up():
 
 
 # Sony's prebuilt Psy-Q SDK libraries ("Library Programs (c) 1993-1997" string;
-# the image's only syscall instructions). Known code — name via signature
-# matching someday, don't spend decompilation effort on it.
+# the image's only syscall instructions). Known code — named by byte-matching
+# the SDK's own .LIB objects (psyq-match, results in tools/psyq_names.json),
+# never decompiled.
 PSYQ_LIB_RANGE = range(0x80020BE8, 0x80031AA1)
+PSYQ_NAMES = ROOT / "tools" / "psyq_names.json"
+
+
+def _psyq_parse_lib(path):
+    """Yield (module_name, lnk_bytes) from a Psy-Q LIB\\x01 archive: 20-byte
+    module headers (name[8], date, u32 offset to LNK data, u32 offset to next
+    module), both offsets relative to the header start."""
+    data = path.read_bytes()
+    if data[:4] != b"LIB\x01":
+        raise ValueError(f"{path.name}: not a LIB\\x01 archive")
+    p = 4
+    while p + 20 <= len(data):
+        name = data[p:p + 8].decode("ascii", "replace").strip()
+        link_ofs, next_ofs = struct.unpack_from("<II", data, p + 12)
+        yield name, data[p + link_ofs:p + next_ofs]
+        p += next_ofs
+
+
+def _psyq_skip_expr(d, p):
+    """Skip a reloc expression tree (we only need the patch offsets)."""
+    op = d[p]; p += 1
+    if op == 0:                        # literal u32
+        return p + 4
+    if op in (2, 4, 12, 22):           # symbol / section base / start / end
+        return p + 2
+    if op in (36, 38, 44, 46, 48, 50): # binary ops: two sub-expressions
+        p = _psyq_skip_expr(d, p)
+        return _psyq_skip_expr(d, p)
+    raise ValueError(f"unknown expr op {op}")
+
+
+def _psyq_parse_obj(d):
+    """Parse an LNK v2 object into ({section id: [name, bytes, relocs]},
+    exports, locals) where exports/locals are [(name, section, offset)]."""
+    if d[:4] != b"LNK\x02":
+        raise ValueError("not LNK v2")
+    p = 4
+    sections, exports, locals_ = {}, [], []
+    cur = None
+    while p < len(d):
+        tag = d[p]; p += 1
+        if tag == 0:                   # end of object
+            break
+        elif tag == 2:                 # code bytes: u16 len + payload
+            n = struct.unpack_from("<H", d, p)[0]; p += 2
+            sections[cur][1] += d[p:p + n]; p += n
+        elif tag == 6:                 # switch current section: u16 id
+            cur = struct.unpack_from("<H", d, p)[0]; p += 2
+        elif tag == 8:                 # zero fill: u32 count
+            n = struct.unpack_from("<I", d, p)[0]; p += 4
+            sections[cur][1] += bytes(n)
+        elif tag == 10:                # reloc: u8 type, u16 offset, expr
+            rtype = d[p]; p += 1
+            off = struct.unpack_from("<H", d, p)[0]; p += 2
+            p = _psyq_skip_expr(d, p)
+            sections[cur][2].append((rtype, off))
+        elif tag == 12:                # export: u16 sym, u16 sect, u32 off, str
+            _, sect, off = struct.unpack_from("<HHI", d, p); p += 8
+            n = d[p]; p += 1
+            exports.append((d[p:p + n].decode("ascii", "replace"), sect, off))
+            p += n
+        elif tag == 14:                # import: u16 sym, str
+            p += 2; n = d[p]; p += 1; p += n
+        elif tag == 16:                # section: u16 id, u16 group, u8 align, str
+            sid = struct.unpack_from("<H", d, p)[0]; p += 4
+            p += 1
+            n = d[p]; p += 1
+            sections[sid] = [d[p:p + n].decode("ascii", "replace"), bytearray(), []]
+            p += n
+        elif tag == 18:                # local symbol: u16 sect, u32 off, str
+            sect, off = struct.unpack_from("<HI", d, p); p += 6
+            n = d[p]; p += 1
+            locals_.append((d[p:p + n].decode("ascii", "replace"), sect, off))
+            p += n
+        elif tag == 28:                # source file name: u16 id, str
+            p += 2; n = d[p]; p += 1; p += n
+        elif tag == 46:                # processor type: u8
+            p += 1
+        elif tag == 48:                # bss symbol: u16 sym, u16 sect, u32 size, str
+            p += 8; n = d[p]; p += 1; p += n
+        else:
+            raise ValueError(f"unknown tag {tag} at {p - 1}")
+    return sections, exports, locals_
+
+
+def _psyq_mask(nbytes, relocs):
+    """0xFF where object bytes are link-invariant, zeroed where the linker
+    patches: full words (type 16), j/jal targets (74, low 26 bits), and the
+    16-bit halves of lui/addiu pairs (82/84) or gp-relative ops (100)."""
+    mask = bytearray(b"\xff" * nbytes)
+    for rtype, off in relocs:
+        if off >= nbytes:
+            continue
+        if rtype == 16:
+            mask[off:off + 4] = b"\x00" * 4
+        elif rtype == 74:
+            mask[off:off + 3] = b"\x00" * 3
+            if off + 3 < nbytes:
+                mask[off + 3] &= 0xFC
+        elif rtype in (82, 84, 100):
+            mask[off:off + 2] = b"\x00" * 2
+        else:
+            mask[off:off + 4] = b"\x00" * 4
+    return bytes(mask)
+
+
+def _psyq_modules(libdir):
+    """[(lib, module, text bytes, reloc mask, [(offset, symbol), ...])] for
+    every module with a .text section across all .LIB files in libdir."""
+    mods = []
+    for lib in sorted(libdir.glob("*.[Ll][Ii][Bb]")):
+        try:
+            modules = list(_psyq_parse_lib(lib))
+        except ValueError as e:
+            print(f"psyq-match: skipping {e}")
+            continue
+        for modname, lnk in modules:
+            try:
+                sections, exports, locals_ = _psyq_parse_obj(lnk)
+            except ValueError as e:
+                print(f"psyq-match: skipping {lib.name}:{modname} ({e})")
+                continue
+            for sid, (sname, sbytes, srelocs) in sections.items():
+                if sname != ".text" or len(sbytes) < 8:
+                    continue
+                syms = sorted(
+                    {(off, nm) for nm, sect, off in exports if sect == sid}
+                    | {(off, nm) for nm, sect, off in locals_ if sect == sid})
+                mods.append((lib.stem.upper(), modname, bytes(sbytes),
+                             _psyq_mask(len(sbytes), srelocs), syms))
+    return mods
+
+
+def cmd_psyq_match(args):
+    """Byte-match Psy-Q SDK library objects against the EXE's lib region and
+    write the recovered names to tools/psyq_names.json. A module's .text lands
+    contiguously in the EXE, so aligning any exported symbol with a function
+    address pins the whole module — its anonymous static functions included
+    (those get synthesized LIB_MODULE_offset names). Ape Escape's libs match
+    Psy-Q SDK 4.5 (294/305 on 2026-07-26; the rest look SCEE-patched)."""
+    libdir = Path(args.libs).expanduser()
+    if not libdir.is_dir():
+        sys.exit(f"psyq-match: {libdir} is not a directory (download Psy-Q "
+                 "4.5's LIB dir — see README's Psy-Q section)")
+    exe = (ROOT / "orig" / "SCES_015.64").read_bytes()
+    t_addr = struct.unpack_from("<I", exe, 0x18)[0]
+
+    def read(vaddr, n):
+        off = 0x800 + (vaddr - t_addr)
+        return exe[off:off + n] if 0 <= off <= len(exe) - n else b""
+
+    _, funcs, _ = parse_800()
+    targets = sorted(vram_of(f["start_off"]) for f in funcs.values()
+                     if vram_of(f["start_off"]) in PSYQ_LIB_RANGE)
+    mods = _psyq_modules(libdir)
+    print(f"psyq-match: {len(mods)} SDK modules, {len(targets)} lib-region functions")
+
+    names = {}
+    placed = 0
+    for lib, mod, body, mask, syms in mods:
+        if not syms:
+            continue
+        hit = None
+        for base in sorted({t - off for t in targets for off, _ in syms}):
+            if base % 4:
+                continue
+            e = read(base, len(body))
+            if len(e) == len(body) and all(
+                    x & m == b & m for x, b, m in zip(e, body, mask)):
+                hit = base
+                break
+        if hit is None:
+            continue
+        placed += 1
+        for off, name in syms:
+            names.setdefault(hit + off, (name, lib, mod, "module"))
+        for t in targets:
+            if hit <= t < hit + len(body) and t not in names:
+                names[t] = (f"{lib}_{mod}_{t - hit:X}", lib, mod, "module-synth")
+
+    named = [t for t in targets if t in names]
+    real = [t for t in named if names[t][3] == "module"]
+    out = {f"0x{t:08X}": {"name": names[t][0], "lib": names[t][1],
+                          "module": names[t][2], "evidence": names[t][3]}
+           for t in sorted(named)}
+    PSYQ_NAMES.write_text(json.dumps(out, indent=1) + "\n")
+    print(f"psyq-match: {placed} modules placed; {len(named)}/{len(targets)} "
+          f"functions named ({len(real)} SDK symbols, "
+          f"{len(named) - len(real)} synthesized statics)")
+    print(f"psyq-match: wrote {PSYQ_NAMES.relative_to(ROOT)}")
+    missing = [t for t in targets if t not in names]
+    if missing:
+        print("psyq-match: unmatched (likely SCEE-patched modules): "
+              + ", ".join(f"0x{t:08X}" for t in missing))
 
 
 _STORE_OPS = {"sb", "sh", "sw", "swl", "swr", "swc2"}
@@ -1388,6 +1587,7 @@ STATUS_LABEL = {"m": "matched", "o": "open",
 def cmd_progress(args):
     lines, funcs, _ = parse_800()
     order = sorted(funcs.items(), key=lambda kv: kv[1]["start_off"])
+    psyq_names = json.loads(PSYQ_NAMES.read_text()) if PSYQ_NAMES.exists() else {}
 
     counts = {"m": 0, "o": 0, "s": 0, "p": 0}
     cells = []
@@ -1436,11 +1636,17 @@ def cmd_progress(args):
         x += w
     svg.append("</g>")
 
+    named_p = sum(1 for n, c in cells if c == "p"
+                  and re.fullmatch(r"func_[0-9A-Fa-f]{8}", n)
+                  and f"0x{int(n[5:], 16):08X}" in psyq_names)
+    plabel = f"Psy-Q library {counts['p']:,}"
+    if named_p:
+        plabel += f" ({named_p:,} named)"
     x = 0
     for c, label in (("m", f"matched {counts['m']:,}"),
                      ("o", f"open {counts['o']:,}"),
                      ("s", f"awaits 2.8.1-era compiler {counts['s']:,}"),
-                     ("p", f"Psy-Q library {counts['p']:,}")):
+                     ("p", plabel)):
         svg.append(f'<g class="f {c}"><rect x="{x}" y="{leg_y}"/></g>')
         svg.append(f'<text x="{x + 15}" y="{leg_y + 9}" class="sub">{label}</text>')
         x += 15 + int(len(label) * 6.3) + 22
@@ -1459,6 +1665,10 @@ def cmd_progress(args):
         row = []
         for n, c in cells[i:i + cols]:
             tip = f"{n} · {STATUS_LABEL[c]}"
+            if c == "p" and re.fullmatch(r"func_[0-9A-Fa-f]{8}", n):
+                sdk = psyq_names.get(f"0x{int(n[5:], 16):08X}")
+                if sdk:
+                    tip = f"{n} = {sdk['name']} · {STATUS_LABEL[c]} (SDK 4.5)"
             if c == "m":
                 row.append(f'<a href="src/{n}.c" title="{tip}">'
                            f'<img src="{CELL_DIR}/m.svg"></a>')
@@ -1661,6 +1871,13 @@ def main():
 
     p = sub.add_parser("mizuchi-merge")
     p.set_defaults(fn=cmd_mizuchi_merge)
+
+    p = sub.add_parser("psyq-match")
+    p.add_argument("--libs", default=os.environ.get(
+        "PSYQ_LIBS", str(Path.home() / "ape-tools" / "psyq" / "v45" / "LIB")),
+        help="Psy-Q SDK LIB directory (default: ~/ape-tools/psyq/v45/LIB, "
+             "the 4.5 set the game's libraries match)")
+    p.set_defaults(fn=cmd_psyq_match)
 
     p = sub.add_parser("progress")
     p.add_argument("--out", default=str(ROOT / "progress.svg"))
