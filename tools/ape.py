@@ -923,16 +923,16 @@ def _difficulty_scores(node, mizuchi):
         return None
 
 
-def _pick_functions(count, skip, node=None, mizuchi=None):
+def _pick_functions(count, skip, scores=None):
     """Easiest-first among asm/funcs, minus known no-gos: padding nops,
     BIOS-call thunks, COP0 users, switch jump tables (the link generator
     cannot place compiler-emitted rodata yet), data or hand-written asm the
     disassembler flags as non-compiler output, data tables that decode as
     jumps to impossible addresses, Psy-Q library code, and split-camp codegen
     the pinned compiler cannot produce. "Easiest" is Mizuchi's difficulty
-    score when available (it weighs branch and label counts, not just size);
-    ties and the no-db fallback use the older pure-computation-first,
-    fewest-instructions order."""
+    score when given (from _difficulty_scores; it weighs branch and label
+    counts, not just size); ties and the no-scores fallback use the older
+    pure-computation-first, fewest-instructions order."""
     picks = []
     for s in sorted((ROOT / "asm" / "funcs").glob("*.s")):
         if s.stem in skip:
@@ -959,7 +959,6 @@ def _pick_functions(count, skip, node=None, mizuchi=None):
         risky = 1 if re.search(r"%hi\(|%lo\(| & 0xFFFF\)|\$gp\b", text) else 0
         picks.append((risky, insns, s.stem))
     picks.sort()
-    scores = _difficulty_scores(node, mizuchi)
     if scores:
         # stable sort: equal scores keep the (risky, insns) order from above;
         # names the db somehow lacks score 2.0 and sink below every real 0-1
@@ -1171,11 +1170,19 @@ def cmd_mizuchi_batch(args):
         subprocess.run([node, cli, "index-codebase", "--config", cfg],
                        cwd=mizuchi, env=env, check=True)
 
-        names = args.names or _pick_functions(args.count, skip, node, mizuchi)
+        scores = _difficulty_scores(node, mizuchi) or {}
+        names = args.names or _pick_functions(args.count, skip, scores)
         if not names:
             print("mizuchi-batch: no eligible functions left")
             return
-        print(f"round {rnd}: {len(names)} functions: {', '.join(names)}")
+        if scores:
+            print(f"round {rnd}: {len(names)} function(s), "
+                  "Mizuchi difficulty (0-1, lower = easier):")
+            for n in names:
+                sc = scores.get(n)
+                print(f"  {n}  {sc:.3f}" if sc is not None else f"  {n}  -")
+        else:
+            print(f"round {rnd}: {len(names)} functions: {', '.join(names)}")
 
         # rich prompts via the Atlas API (spawn a server if none is running)
         spawned = None
