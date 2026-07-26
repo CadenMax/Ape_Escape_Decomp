@@ -1,0 +1,19 @@
+#include "ctx.h"
+
+extern void func_8006974C(int a0, void *a1, void *a2, void *a3);
+extern s16 D_800B183C;
+extern s16 D_800B1908;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+} Vec3s16_80069944;
+
+void func_80069944(int a0, s16 a1, s16 a2, s16 a3) {
+    Vec3s16_80069944 local;
+    local.x = a1;
+    local.y = a2;
+    local.z = a3;
+    func_8006974C(a0, &local, &D_800B183C, &D_800B1908);
+}
