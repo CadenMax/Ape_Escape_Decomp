@@ -1,0 +1,22 @@
+#include "ctx.h"
+
+typedef struct {
+    volatile u16 unk0;
+    volatile u16 pad1;
+    volatile u16 unk4;
+    volatile u16 pad2;
+    volatile u16 unk8;
+    volatile u16 unkA;
+    volatile u16 unkC;
+} SPUReg;
+
+void func_8006617C(void) {
+    SPUReg *reg = (SPUReg *)0x1F800000;
+    u16 v1 = reg->unk0;
+    u16 a0 = reg->unk4;
+    reg->unkA = 0;
+    v1 = -v1;
+    a0 = -a0;
+    reg->unk8 = v1;
+    reg->unkC = a0;
+}
