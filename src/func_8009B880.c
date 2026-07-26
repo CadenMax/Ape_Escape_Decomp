@@ -1,0 +1,22 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} UnkF5B60;
+
+extern UnkF5B60 D_800F5B60;
+
+void func_8009B880(u8 arg0) {
+    __asm__ volatile(
+        "lui $2, %%hi(D_800F5B60)\n"
+        "\tlbu $2, %%lo(D_800F5B60)($2)\n"
+        "\tjr $31"
+        :
+        :
+    );
+    D_800F5B60.unk0 = 1;
+    D_800F5B60.unk3 = arg0;
+}
