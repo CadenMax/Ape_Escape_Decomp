@@ -31,7 +31,7 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   psyq-match                          identify the Psy-Q lib region against
                                       SDK 4.5 objects with a relink proof;
                                       writes psyq_names.json (grid tooltips)
-                                      + psyq_link.json (gen-link relinks 88
+                                      + psyq_link.json (gen-link relinks 120
                                       modules from the SDK objects at build
                                       time)
   progress                            regenerate the README's progress section:
@@ -914,7 +914,16 @@ def cmd_mizuchi_prep(args):
         sys.exit("mizuchi-prep: build/gen/map.json missing -- run build.sh first")
     mapping = json.loads(map_json.read_text())
     matched = {n for n, info in mapping.items() if info["source"].startswith("src")}
-    unmatched = sorted(n for n in funcs if n not in matched)
+    sdk_ext = sorted((i["vram"], i["vram"] + i["size"]) for i in mapping.values()
+                     if i["source"].startswith("Psy-Q"))
+
+    def sdk_linked(n):
+        v = vram_of(funcs[n]["start_off"])
+        return any(lo <= v < hi for lo, hi in sdk_ext)
+
+    # SDK-linked functions come from the original Psy-Q objects — nothing to
+    # decompile, so no per-function dumps or target objects for them
+    unmatched = sorted(n for n in funcs if n not in matched and not sdk_linked(n))
 
     # per-function asm; drop files for functions that have since been matched
     asm_dir = ROOT / "asm" / "funcs"
@@ -960,6 +969,8 @@ def cmd_mizuchi_prep(args):
         if n in matched:  # source is "src (<base>.c)"; merged spans share a base
             base = re.match(r"src \((.+)\.c\)", mapping[n]["source"]).group(1)
             obj = f"build/obj/{base}.o"
+        elif sdk_linked(n):
+            obj = "build/obj/psyq_split.o"
         else:
             obj = f"build/funcs/{n}.o"
         out.append(f" .text          0x{vram:016x}      0x{size:x} {obj}")
