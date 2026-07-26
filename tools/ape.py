@@ -4,7 +4,12 @@
 build.sh drives the per-build subcommands; the rest are on-demand helpers:
 
   extract-disc <image.bin> <outdir>   pull the boot EXE out of the disc image
+  expand-macros                       stdin->stdout asm filter (period-correct gas
+                                      div traps + `move`); the cc1 2.8.1 pipeline
   fix-delay-slots                     stdin->stdout asm filter (ASPSX delay-slot fill)
+  cc-config [name]                    which compiler builds a function: `<version>
+                                      <flags>`, or one line per src/ unit
+                                      (build.sh and mizuchi.yaml read this)
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
   gen-undefined                       stdin(nm)->stdout linker defs for external syms
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
@@ -20,7 +25,7 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   mizuchi-batch [N] [--rounds R]      decompile the N easiest matchable functions
                                       (by Mizuchi's difficulty score) and land
                                       verified matches on main (skips the
-                                      Psy-Q lib region + split-camp codegen);
+                                      Psy-Q lib region);
                                       --jobs concurrent pipelines, --models
                                       escalation tiers (cheap model first, Fable
                                       only for what it misses); usage-limit
@@ -156,6 +161,75 @@ RE_DS_STORE = re.compile(rf"^\s*(sw|sh|sb)\s+(\$\w+),\s*{_SYM}\s*$")
 RE_DS_LOAD = re.compile(rf"^\s*(lw|lh|lhu|lb|lbu)\s+(\$\w+),\s*{_SYM}\s*$")
 RE_DS_J = re.compile(r"^\s*j\s+\$31\s*$")
 RE_DS_NOP = re.compile(r"^\s*nop\s*#\s*DEBUG: branch/jump\s*$")
+
+
+# ==============================================================================
+# expand-macros: assemble cc1 2.8.1 output the way the game's assembler did
+# ==============================================================================
+# Two gas macros drifted between the 1990s assembler and binutils 2.42:
+#
+#   div/rem   The original expands to the divisor check *after* the divide
+#             (div / bnez / nop / break 7) plus, for signed division, an
+#             $at-based -1 vs 0x80000000 overflow check ending in break 6.
+#             Modern gas hoists the bnez into the div's delay slot instead, so
+#             the shape can never come out of the pinned assembler -- every one
+#             of the game's 86 div sites carries the original form.
+#   move      1990s gas spelled it `addu rd,rs,$zero`; modern gas emits
+#             `or rd,rs,$zero`. Same semantics, different opcode.
+#
+# Expanding here (rather than patching binutils) keeps the toolchain stock.
+# The div sequences are emitted inside an explicit .set noreorder/nomacro
+# region and restore whatever mode was in effect, so a div inside one of cc1's
+# own noreorder blocks cannot silently re-enable reordering.
+
+RE_MOVE = re.compile(r"^(\s*)move\t(\$\w+),(\$\w+)\s*$")
+RE_DIV = re.compile(r"^\s*(div|divu|rem|remu)\t(\$\w+),(\$\w+),(\$\w+)\s*$")
+
+
+def cmd_expand_macros(_args):
+    out, reorder, n = [], True, 0
+    for line in sys.stdin.read().splitlines():
+        if line.strip() in (".set\treorder", ".set reorder"):
+            reorder = True
+        elif line.strip() in (".set\tnoreorder", ".set noreorder"):
+            reorder = False
+        m = RE_MOVE.match(line)
+        if m:
+            indent, rd, rs = m.groups()
+            out.append(f"{indent}addu\t{rd},{rs},$zero")
+            continue
+        m = RE_DIV.match(line)
+        # `div $zero,s,t` is a bare divide with no macro expansion; cc1 only
+        # emits it for the explicit-check idiom, which must pass through as-is
+        if not m or m.group(2) in ("$0", "$zero"):
+            out.append(line)
+            continue
+        op, rd, rs, rt = m.groups()
+        raw = "div" if op in ("div", "rem") else "divu"
+        mf = "mflo" if op in ("div", "divu") else "mfhi"
+        out += [f"\t{raw}\t$zero,{rs},{rt}",
+                "\t.set\tnoreorder",
+                "\t.set\tnomacro",
+                f"\tbnez\t{rt},.Ldiv{n}a",
+                "\tnop",
+                "\tbreak\t7",
+                f".Ldiv{n}a:"]
+        if raw == "div":                       # signed: also trap -1 / INT_MIN
+            out += ["\t.set\tnoat",
+                    "\taddiu\t$at,$zero,-1",
+                    f"\tbne\t{rt},$at,.Ldiv{n}b",
+                    "\tlui\t$at,0x8000",
+                    f"\tbne\t{rs},$at,.Ldiv{n}b",
+                    "\tnop",
+                    "\tbreak\t6",
+                    f".Ldiv{n}b:",
+                    "\t.set\tat"]
+        out.append("\t.set\tmacro")
+        if reorder:
+            out.append("\t.set\treorder")
+        out.append(f"\t{mf}\t{rd}")
+        n += 1
+    sys.stdout.write("\n".join(out) + "\n")
 
 
 def cmd_fix_delay_slots(_args):
@@ -755,14 +829,81 @@ def cmd_extract_func_asm(args):
 
 
 # ==============================================================================
+# cc-config: which compiler built a given function
+# ==============================================================================
+# The EXE carries two codegen camps, and each needs its own compiler:
+#
+#   2.7.2  -O2 -G8   maspsx --aspsx-version=2.79 | fix-delay-slots | as
+#          Globals reach the assembler as a bare symbol, which expands via $at.
+#          Returns funnel through one shared epilogue. 141 of the 142 functions
+#          matched so far are this camp.
+#
+#   2.8.1  -O2 -G0   expand-macros | as
+#          -msplit-addresses (on by default in this build) makes the compiler
+#          form addresses itself: lui %hi into a register it allocated, then
+#          %lo off that register. It also duplicates the epilogue per return
+#          path. 2.7.2 has no -msplit-addresses at all -- the flag does not
+#          exist before 2.8 -- so this camp is unreachable from it, which is
+#          what kept ~1,029 functions off the picker until now.
+#
+# The camps are not a mystery about which compiler "the game" used: they are
+# per translation unit. The 2.7.2 camp clusters (0x80014334-0x80014524 is one
+# such unit), consistent with a few modules built by a different toolchain and
+# linked in, on top of the Psy-Q libraries already relinked from SDK objects.
+#
+# _needs_split_codegen is the discriminator, applied to the target asm: it is
+# true for exactly the 2.8.1 camp. Verified against every matched function --
+# it flags none of the 141 that 2.7.2 reproduces byte-identically.
+
+CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
+    "split": ("2.8.1", "-O2 -G0"),
+    "macro": ("2.7.2", "-O2 -G8"),
+}
+
+
+def _cc_config_for(name, lines=None, funcs=None):
+    """`<version> <flags>` for one function, decided by its target asm.
+    Prefers the extracted asm/funcs/ copy (cheap); falls back to 800.s for
+    already-matched functions, which mizuchi-prep does not extract."""
+    per_func = ROOT / "asm" / "funcs" / f"{name}.s"
+    if per_func.exists():
+        text = per_func.read_text()
+    else:
+        if lines is None:
+            lines, funcs, _ = parse_800()
+        if name not in funcs:
+            sys.exit(f"cc-config: {name} not found in 800.s")
+        text = func_asm_text(lines, funcs[name])
+    ver, flags = CC_CONFIG["split" if _needs_split_codegen(text) else "macro"]
+    return f"{ver} {flags}"
+
+
+def cmd_cc_config(args):
+    if args.name:
+        print(_cc_config_for(args.name))
+        return
+    # every src/ unit, for build.sh. A unit is named for the function it
+    # defines; a merged group shares one translation unit and one config.
+    lines = funcs = None
+    for src in sorted((ROOT / "src").glob("*.c")):
+        if not (ROOT / "asm" / "funcs" / f"{src.stem}.s").exists() and lines is None:
+            lines, funcs, _ = parse_800()
+        print(f"{src.stem} {_cc_config_for(src.stem, lines, funcs)}")
+
+
+# ==============================================================================
 # decompme: create a decomp.me scratch per function and print its URL
 # ==============================================================================
 # decomp.me's gcc2.7.2-psx compiler is the same cpp -> cc1 -> maspsx -> GNU as
 # chain build.sh uses, so -O2 -G8 -Wa,--aspsx-version=2.79 reproduces this
 # project's codegen (minus the fix-delay-slots post-pass, which decomp.me's
 # maspsx also lacks — a handful of address getter/setters will sit at ~99%
-# there even with correct source). Scratches are created anonymously; the
-# printed claim link makes whoever opens it first the owner.
+# there even with correct source). 2.8.1-camp functions get gcc2.8.1-psx at
+# -O2 -G0 instead; upstream has no expand-macros pass either, so functions
+# using / or % diff inside the divide sequence there. The local instance in
+# ~/ape-tools/decomp.me runs the real pipeline for both camps.
+# Scratches are created anonymously; the printed claim link makes whoever
+# opens it first the owner.
 #
 # decomp.me sits behind Cloudflare, which sometimes challenges non-browser
 # clients (HTTP 403, cf-mitigated: challenge). The POST cannot succeed then;
@@ -775,8 +916,14 @@ def cmd_extract_func_asm(args):
 # when the web UI lives elsewhere (the local frontend serves on :8080).
 DECOMPME_HOST = os.environ.get("DECOMPME_HOST", "https://decomp.me")
 DECOMPME_WEB_HOST = os.environ.get("DECOMPME_WEB_HOST", DECOMPME_HOST)
-DECOMPME_COMPILER = "gcc2.7.2-psx"
-DECOMPME_FLAGS = "-O2 -G8 -Wa,--aspsx-version=2.79"
+DECOMPME_COMPILER = {"2.7.2": "gcc2.7.2-psx", "2.8.1": "gcc2.8.1-psx"}
+DECOMPME_FLAGS = {"2.7.2": "-O2 -G8 -Wa,--aspsx-version=2.79", "2.8.1": "-O2 -G0"}
+
+
+def decompme_compiler(name):
+    """(compiler id, flags) for the camp this function belongs to."""
+    ver = _cc_config_for(name).split()[0]
+    return DECOMPME_COMPILER[ver], DECOMPME_FLAGS[ver]
 
 
 def decompme_context():
@@ -793,10 +940,11 @@ def decompme_payload(name, lines, funcs, context):
     # decomp.me assembles the asm against its own prelude; macro.inc isn't there
     asm = func_asm_text(lines, funcs[name])
     asm = "\n".join(l for l in asm.splitlines() if not l.startswith(".include"))
+    compiler, flags = decompme_compiler(name)
     payload = {
         "platform": "ps1",
-        "compiler": DECOMPME_COMPILER,
-        "compiler_flags": DECOMPME_FLAGS,
+        "compiler": compiler,
+        "compiler_flags": flags,
         "name": name,
         "diff_label": name,
         "target_asm": asm.strip("\n") + "\n",
@@ -819,7 +967,7 @@ def decompme_write_fallback(name, payload):
     (outdir / f"{name}.ctx.h").write_text(payload["context"])
     print(f"  wrote build/decompme/{name}.json (POST body for {DECOMPME_HOST}/api/scratch)")
     print(f"        build/decompme/{name}.target.s + {name}.ctx.h (paste at {DECOMPME_HOST}/new;")
-    print(f"        compiler {DECOMPME_COMPILER}, flags: {DECOMPME_FLAGS})")
+    print(f"        compiler {payload['compiler']}, flags: {payload['compiler_flags']})")
 
 
 def cmd_decompme(args):
@@ -1563,10 +1711,11 @@ def _pick_functions(count, skip, scores=None):
                       # marker to catch it (func_800AA1E0's fake .reloc "match")
         if re.search(r"\bjr\s+\$t\d", text) or re.search(r"\b(mtc0|mfc0|rfe)\b", text):
             continue
-        if int(s.stem[5:], 16) in PSYQ_LIB_RANGE or _needs_split_codegen(text):
+        if int(s.stem[5:], 16) in PSYQ_LIB_RANGE:
             continue
-        # constant-address access is where the two compiler camps differ, so
-        # pure-computation functions are the safest bets — try them first
+        # both codegen camps are buildable now (cc-config routes each function
+        # to its compiler), but constant-address access is still the fiddliest
+        # thing to get right, so pure-computation functions go first
         risky = 1 if re.search(r"%hi\(|%lo\(| & 0xFFFF\)|\$gp\b", text) else 0
         picks.append((risky, insns, s.stem))
     picks.sort()
@@ -1923,7 +2072,7 @@ def cmd_mizuchi_status(_args):
                 split += 1
         print(f"total: {matched} matched, {open_fns} open"
               f" ({libbed} Psy-Q lib, {handwritten} data/hand-asm,"
-              f" {split} await 2.8.1-era compiler)")
+              f" {split} build on GCC 2.8.1)")
 
     skip_file = ROOT / "mizuchi-out" / "skip.json"
     if skip_file.exists():
@@ -1959,8 +2108,8 @@ def cmd_mizuchi_merge(_args):
 # progress: regenerate progress.svg + the README's interactive function grid
 # ==============================================================================
 # One cell per 800.s function in address order: green = matched (C in src/),
-# outlined = open and matchable under the pinned compiler, gray = awaits the
-# 2.8.1-era second compiler, blue = Psy-Q library code (to be signature-named).
+# gray outline = open, builds with GCC 2.7.2, purple outline = open, builds
+# with GCC 2.8.1, blue = Psy-Q library code (to be signature-named).
 # progress.svg carries the summary line + bar + legend; the grid itself is
 # inline HTML in README.md between the progress-grid markers, one <img> per
 # function, so GitHub's renderer gives every cell a hover tooltip (name ·
@@ -1982,12 +2131,12 @@ CELL_FILE = {"m": "m", "o": "o", "s": "s", "p": "p", "P": "sdk"}  # macOS is
 CELL_RECTS = {
     "m": '<rect x="1" y="1" width="12" height="12" rx="2" fill="#3fb950"/>',
     "o": '<rect x="1.5" y="1.5" width="11" height="11" rx="2" fill="none" stroke="#80808066"/>',
-    "s": '<rect x="1" y="1" width="12" height="12" rx="2" fill="#80808038"/>',
+    "s": '<rect x="1.5" y="1.5" width="11" height="11" rx="2" fill="none" stroke="#a371f7aa"/>',
     "p": '<rect x="1" y="1" width="12" height="12" rx="2" fill="#58a6ff59"/>',
     "P": '<rect x="1" y="1" width="12" height="12" rx="2" fill="#58a6ff"/>',
 }
-STATUS_LABEL = {"m": "matched", "o": "open",
-                "s": "awaits 2.8.1-era compiler", "p": "Psy-Q library",
+STATUS_LABEL = {"m": "matched", "o": "open (GCC 2.7.2)",
+                "s": "open (GCC 2.8.1)", "p": "Psy-Q library",
                 "P": "linked from Psy-Q SDK 4.5 objects"}
 
 
@@ -2023,7 +2172,8 @@ def cmd_progress(args):
 
     total = len(cells)
     done = counts["m"] + counts["P"]
-    reach = counts["m"] + counts["o"]      # what the pinned compiler can address
+    reach = counts["m"] + counts["o"] + counts["s"]   # decompilable game code:
+    # both camps now have a compiler, so only the Psy-Q lib region sits outside
     cols, pitch = 55, 14                   # 12px cells on a 14px pitch, as HTML <img>s
     width = cols * pitch                   # svg width == grid width so the edges line up
     bar_y, leg_y = 24, 42
@@ -2036,7 +2186,7 @@ def cmd_progress(args):
         ".f rect{width:10px;height:10px;rx:2}",
         ".m{fill:#3fb950}",
         ".o{fill:none;stroke:#80808066}",
-        ".s{fill:#80808038}",
+        ".s{fill:none;stroke:#a371f7aa}",
         ".p{fill:#58a6ff59}",
         ".P{fill:#58a6ff}",
         "text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}",
@@ -2045,7 +2195,7 @@ def cmd_progress(args):
         f'<text x="0" y="15">{counts["m"]:,} matched + {counts["P"]:,} SDK-linked'
         f' = {done:,} / {total:,} · {done / total:.1%}</text>',
         f'<text x="{width}" y="15" text-anchor="end" class="sub">'
-        f'{counts["m"] / reach:.1%} of the GCC 2.7.2-matchable set</text>',
+        f'{counts["m"] / reach:.1%} of decompilable game code</text>',
         f'<clipPath id="r"><rect x="0" y="{bar_y}" width="{width}" height="8" rx="4"/></clipPath>',
         f'<g clip-path="url(#r)"><rect x="0" y="{bar_y}" width="{width}" height="8" fill="#80808026"/>',
     ]
@@ -2067,8 +2217,8 @@ def cmd_progress(args):
     x = 0
     for c, label in (("m", f"matched {counts['m']:,}"),
                      ("P", f"SDK-linked {counts['P']:,}"),
-                     ("o", f"open {counts['o']:,}"),
-                     ("s", f"awaits 2.8.1 compiler {counts['s']:,}"),
+                     ("o", f"open 2.7.2 {counts['o']:,}"),
+                     ("s", f"open 2.8.1 {counts['s']:,}"),
                      ("p", plabel)):
         if counts[c] == 0:            # e.g. the whole lib region now SDK-linked
             continue
@@ -2243,8 +2393,16 @@ def main():
     p.add_argument("outdir")
     p.set_defaults(fn=cmd_extract_disc)
 
+    p = sub.add_parser("expand-macros")
+    p.set_defaults(fn=cmd_expand_macros)
+
     p = sub.add_parser("fix-delay-slots")
     p.set_defaults(fn=cmd_fix_delay_slots)
+
+    p = sub.add_parser("cc-config")
+    p.add_argument("name", nargs="?",
+                   help="print just this function's config (default: every src/ unit)")
+    p.set_defaults(fn=cmd_cc_config)
 
     p = sub.add_parser("gen-link")
     p.add_argument("units", nargs="+")

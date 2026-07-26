@@ -3,27 +3,27 @@
 .f rect{width:10px;height:10px;rx:2}
 .m{fill:#3fb950}
 .o{fill:none;stroke:#80808066}
-.s{fill:#80808038}
+.s{fill:none;stroke:#a371f7aa}
 .p{fill:#58a6ff59}
 .P{fill:#58a6ff}
 text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}
 .sub{font-weight:400;font-size:12px}
 </style>
-<text x="0" y="15">142 matched + 402 SDK-linked = 544 / 1,916 · 28.4%</text>
-<text x="770" y="15" text-anchor="end" class="sub">29.1% of the GCC 2.7.2-matchable set</text>
+<text x="0" y="15">146 matched + 402 SDK-linked = 548 / 1,916 · 28.6%</text>
+<text x="770" y="15" text-anchor="end" class="sub">9.6% of decompilable game code</text>
 <clipPath id="r"><rect x="0" y="24" width="770" height="8" rx="4"/></clipPath>
 <g clip-path="url(#r)"><rect x="0" y="24" width="770" height="8" fill="#80808026"/>
-<rect x="0.0" y="24" width="57.1" height="8" fill="#3fb950"/>
-<rect x="57.1" y="24" width="161.6" height="8" fill="#58a6ff"/>
-<rect x="357.7" y="24" width="412.3" height="8" fill="#80808045"/>
+<rect x="0.0" y="24" width="58.7" height="8" fill="#3fb950"/>
+<rect x="58.7" y="24" width="161.6" height="8" fill="#58a6ff"/>
+<rect x="359.3" y="24" width="410.7" height="8" fill="#80808045"/>
 <rect x="770.0" y="24" width="0.0" height="8" fill="#58a6ff70"/>
 </g>
 <g class="f m"><rect x="0" y="42"/></g>
-<text x="15" y="51" class="sub">matched 142</text>
+<text x="15" y="51" class="sub">matched 146</text>
 <g class="f P"><rect x="106" y="42"/></g>
 <text x="121" y="51" class="sub">SDK-linked 402</text>
 <g class="f o"><rect x="231" y="42"/></g>
-<text x="246" y="51" class="sub">open 346</text>
-<g class="f s"><rect x="318" y="42"/></g>
-<text x="333" y="51" class="sub">awaits 2.8.1 compiler 1,026</text>
+<text x="246" y="51" class="sub">open 2.7.2 346</text>
+<g class="f s"><rect x="356" y="42"/></g>
+<text x="371" y="51" class="sub">open 2.8.1 1,022</text>
 </svg>

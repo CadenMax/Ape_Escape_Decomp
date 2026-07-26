@@ -4,15 +4,16 @@
 # Usage:  bash build.sh
 # Output: build/SCES_015.64  (+ MATCH/MISMATCH verdict; nonzero exit on mismatch)
 #
-# PINNED toolchain (verified byte-identical), installed by tools/setup_toolchain.sh:
-#   GCC 2.7.2 PSX  -O2 -G8  |  maspsx --aspsx-version=2.79  |  as -EL -march=r3000 -G0
+# PINNED toolchains (verified byte-identical), installed by tools/setup_toolchain.sh.
+# The EXE carries two codegen camps and each needs its own compiler; `ape.py
+# cc-config` picks per function from the target asm (see its comment):
+#   GCC 2.7.2 PSX  -O2 -G8  |  maspsx --aspsx-version=2.79 | fix-delay-slots | as
+#   GCC 2.8.1 PSX  -O2 -G0  |  ape.py expand-macros                          | as
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 # --- toolchain locations ($APE_TOOLS, default ~/ape-tools) ---
 APE_TOOLS="${APE_TOOLS:-$HOME/ape-tools}"
-CPP="$APE_TOOLS/gcc-2.7.2-psx/cpp"
-CC1="$APE_TOOLS/gcc-2.7.2-psx/cc1"
 AS="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-as"
 LD="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-ld"
 OBJCOPY="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-objcopy"
@@ -20,7 +21,8 @@ NM="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-nm"
 UV="${UV:-$HOME/.local/bin/uv}"
 PY312="$("$UV" python find 3.12 2>/dev/null || true)"   # maspsx needs python >= 3.10
 MASPSX="$APE_TOOLS/maspsx/maspsx.py"
-for tool in "$CPP" "$CC1" "$AS" "$LD" "$OBJCOPY" "$NM" "$UV" "$PY312" "$MASPSX"; do
+for tool in "$APE_TOOLS/gcc-2.7.2-psx/cc1" "$APE_TOOLS/gcc-2.8.1-psx/cc1" \
+            "$AS" "$LD" "$OBJCOPY" "$NM" "$UV" "$PY312" "$MASPSX"; do
     [ -e "$tool" ] || { echo "error: missing toolchain component: $tool" >&2
                         echo "run: bash tools/setup_toolchain.sh" >&2; exit 1; }
 done
@@ -36,14 +38,24 @@ fi
 rm -rf build/gen build/obj
 mkdir -p build/gen build/obj
 
-# 1. C -> asm with the pinned pipeline (one function per file -- see README)
+# 1. C -> asm with the per-function pipeline (one function per file -- see README).
+# cc-config is read once (it parses 800.s) into a lookup file; bash 3.2 on macOS
+# has no associative arrays, so build.sh looks each unit up with awk.
+$APE cc-config > build/gen/ccconfig.txt
 UNITS=()
 for src in src/*.c; do
     base="$(basename "$src" .c)"
-    "$CPP" -P -undef -nostdinc -I include "$src" -o "build/gen/$base.i"
-    "$CC1" -O2 -G8 -quiet "build/gen/$base.i" -o "build/gen/$base.cc1.s"
-    "$PY312" "$MASPSX" --aspsx-version=2.79 "build/gen/$base.cc1.s" \
-        | $APE fix-delay-slots > "build/gen/$base.mas.s"
+    cfg="$(awk -v b="$base" '$1==b {$1=""; sub(/^ /,""); print; exit}' build/gen/ccconfig.txt)"
+    [ -n "$cfg" ] || { echo "error: no compiler config for $base" >&2; exit 1; }
+    ver="${cfg%% *}"; flags="${cfg#* }"
+    "$APE_TOOLS/gcc-$ver-psx/cpp" -P -undef -nostdinc -I include "$src" -o "build/gen/$base.i"
+    "$APE_TOOLS/gcc-$ver-psx/cc1" $flags -quiet "build/gen/$base.i" -o "build/gen/$base.cc1.s"
+    if [ "$ver" = "2.8.1" ]; then
+        $APE expand-macros < "build/gen/$base.cc1.s" > "build/gen/$base.mas.s"
+    else
+        "$PY312" "$MASPSX" --aspsx-version=2.79 "build/gen/$base.cc1.s" \
+            | $APE fix-delay-slots > "build/gen/$base.mas.s"
+    fi
     UNITS+=("build/gen/$base.mas.s")
 done
 

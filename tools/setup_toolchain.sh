@@ -2,7 +2,8 @@
 # One-time toolchain install for the Ape Escape decomp. Installs everything under
 # $APE_TOOLS (default ~/ape-tools); nothing needs sudo, brew, or a VM.
 #
-#   gcc-2.7.2-psx   pinned compiler (decompals/old-gcc release 0.17, native binaries)
+#   gcc-2.8.1-psx   pinned compiler (decompals/old-gcc release 0.17, native binaries)
+#   gcc-2.7.2-psx   kept for reference/bisecting; the build no longer uses it
 #   binutils-mips   GNU as/ld 2.42 built from source for target mips-linux-gnu
 #   maspsx          ASPSX-compatible assembler shim (needs python >= 3.10, via uv)
 set -euo pipefail
@@ -14,17 +15,18 @@ OLD_GCC_TAG=0.17
 BINUTILS_VER=2.42
 MASPSX_COMMIT=42b862c988fe7a13fe4e7ac0ebec90ed6b9fb763
 
-# --- GCC 2.7.2 PSX (cc1 + cpp) ---
-if [ ! -x gcc-2.7.2-psx/cc1 ]; then
+# --- GCC PSX (cc1 + cpp): 2.8.1 builds the game, 2.7.2 stays for comparison ---
+for ver in 2.8.1 2.7.2; do
+    [ -x "gcc-$ver-psx/cc1" ] && continue
     case "$(uname -s)" in
-        Darwin) ASSET="gcc-2.7.2-psx-macos.tar.gz" ;;
-        *)      ASSET="gcc-2.7.2-psx.tar.gz" ;;
+        Darwin) ASSET="gcc-$ver-psx-macos.tar.gz" ;;
+        *)      ASSET="gcc-$ver-psx.tar.gz" ;;
     esac
     echo "== downloading $ASSET (decompals/old-gcc $OLD_GCC_TAG) =="
-    mkdir -p gcc-2.7.2-psx && cd gcc-2.7.2-psx
+    mkdir -p "gcc-$ver-psx" && cd "gcc-$ver-psx"
     curl -sL "https://github.com/decompals/old-gcc/releases/download/$OLD_GCC_TAG/$ASSET" | tar xz
     cd ..
-fi
+done
 
 # --- MIPS binutils (as, ld, nm, objcopy, objdump, readelf) ---
 if [ ! -x binutils-mips/bin/mips-linux-gnu-as ]; then
