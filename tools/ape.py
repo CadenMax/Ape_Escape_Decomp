@@ -31,9 +31,9 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   psyq-match                          identify the Psy-Q lib region against
                                       SDK 4.5 objects with a relink proof;
                                       writes psyq_names.json (grid tooltips)
-                                      + psyq_link.json (gen-link relinks 121
-                                      modules from the SDK objects at build
-                                      time)
+                                      + psyq_link.json (gen-link relinks all
+                                      125 modules from the SDK objects at
+                                      build time)
   progress                            regenerate the README's progress section:
                                       progress.svg (summary bar + legend) and the
                                       interactive per-function grid (hover for
@@ -43,6 +43,7 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
 Compatible with Python 3.9 (system python on macOS).
 """
 import argparse
+import bisect
 import concurrent.futures
 import hashlib
 import json
@@ -352,135 +353,53 @@ def _psyq_relink_module(parts, text_sid, body, values, gp0):
     return bytes(out)
 
 
-def _psyq_carveouts(funcs, c_owned_spans, libdir, gp0):
-    """Relink every module in tools/psyq_link.json whose extent maps cleanly
-    onto glabel spans none of which are C-matched (C wins overlaps). Module
-    .text includes its trailing alignment padding, which spimdisasm leaves
-    BETWEEN spans — gaps of up to 8 bytes between/after covered spans are
-    part of the module. Returns ([(start, end, key, words, labels)],
-    [(start_line, end_line, restart_vram)]) where the second list gives the
-    800.s line ranges to drop (spans plus their interior padding lines).
-    labels = [(offset, symbol, is_global)]."""
+def _psyq_carveouts(funcs, c_extents, libdir, gp0):
+    """Every relink-proven module in tools/psyq_link.json becomes a carve at
+    its exact address extent [base, base+size). The build drops these ranges
+    from 800_split.s by ADDRESS (see cmd_gen_link), so the disassembler's
+    glabel/dlabel boundaries are irrelevant — a module may cover a partial
+    span or straddle a data-as-code label. A module overlapping a C-matched
+    function is skipped (C wins). Returns [(start, end, key, words, labels)]
+    with labels = [(offset, symbol, is_global)] for every disassembled
+    function start and SDK symbol inside the extent."""
     link_map = json.loads(PSYQ_LINK.read_text())
     link_map.pop("__gp0__", None)
     by_key = {}
     for lib, mod, parts, sid, body, mask, syms in _psyq_modules(libdir):
         by_key.setdefault((lib, mod, len(body)), (parts, sid, body, syms))
-    span_at = {vram_of(f["start_off"]): (n, vram_of(f["end_off"]))
-               for n, f in funcs.items()}
-    starts = sorted(span_at)
-
-    import bisect
-
-    def tile(base, end):
-        """Spans covered by [base, end), or (None, reason). A span must never
-        cross either boundary; padding gaps up to 16 bytes (the modules'
-        alignment) are allowed."""
-        covered, pos = [], base
-        while pos < end:
-            if pos in span_at:
-                n, span_end = span_at[pos]
-                if span_end > end:
-                    return None, f"span {n} crosses the extent end"
-                covered.append(n)
-                pos = span_end
-                continue
-            i = bisect.bisect_right(starts, pos)
-            nxt = starts[i] if i < len(starts) else None
-            # interior padding only: a LEADING gap means the extent starts
-            # inside a dlabel/data region no span tracks — the drop could not
-            # remove those lines, so the bytes would link twice
-            if covered and nxt is not None and pos < nxt <= end \
-                    and nxt - pos <= 16:
-                pos = nxt          # alignment padding between spans
-                continue
-            if nxt is not None and nxt > end and end - pos <= 16 \
-                    and end in span_at:
-                pos = end          # trailing padding bounded by the next span
-                continue
-            return None, f"no glabel span at 0x{pos:08X}"
-        if not covered:
-            return None, "no glabel spans in extent"
-        if end not in span_at and vram_of(funcs[covered[-1]]["end_off"]) != end:
-            return None, "trailing padding with no bounding span"
-        return covered, None
-
-    # merge runs of contiguous modules into super-extents: spimdisasm merges
-    # adjacent tiny functions (the BIOS-stub farms) into one glabel span, so
-    # a span may legitimately cross MODULE boundaries inside a run
-    entries = []
+    addr_to_name = {vram_of(f["start_off"]): n for n, f in funcs.items()}
+    func_addrs = sorted(addr_to_name)
+    items, seen, skipped = [], set(), []
     for base_s, entry in sorted(link_map.items()):
+        base = int(base_s, 16)
+        end = base + entry["size"]
+        if (base, end) in seen:
+            continue                 # byte-identical object shipped in two libs
         key = (entry["lib"], entry["module"], entry["size"])
-        entries.append((int(base_s, 16), entry, by_key.get(key)))
-    runs, cur = [], []
-    for e in entries:
-        if cur and cur[-1][0] + cur[-1][1]["size"] == e[0]:
-            cur.append(e)
-        else:
-            if cur:
-                runs.append(cur)
-            cur = [e]
-    if cur:
-        runs.append(cur)
-
-    items, drops, skipped = [], [], []
-    groups = []
-    for run in runs:
-        for base, entry, mod in run:
-            if mod is None:
-                skipped.append((entry["lib"], entry["module"], "not in SDK libs"))
-        run = [e for e in run if e[2] is not None]
-        # greedy: emit the longest tileable, C-free prefix group, then skip
-        # one module and retry — a failure mid-run must not sink the rest
-        i = 0
-        while i < len(run):
-            best = None
-            for j in range(i, len(run)):
-                if j > i and run[j][0] != run[j - 1][0] + run[j - 1][1]["size"]:
-                    break          # gap (a skipped module) ends the group
-                covered, why = tile(run[i][0], run[j][0] + run[j][1]["size"])
-                if covered and not any(n in c_owned_spans for n in covered):
-                    best = (j, covered)
-                elif covered:
-                    why = "overlaps C-matched function"
-                if best is None and j == i:
-                    first_why = why
-            if best is None:
-                skipped.append((run[i][1]["lib"], run[i][1]["module"], first_why))
-                i += 1
-                continue
-            j, covered = best
-            groups.append((run[i:j + 1], covered))
-            i = j + 1
-
-    for group, covered in groups:
-        end = group[-1][0] + group[-1][1]["size"]
-        for mbase, entry, (parts, sid, body, syms) in group:
-            words = _psyq_relink_module(parts, sid, body, entry["values"], gp0)
-            labels = [(0, f"psyq_{mbase:08X}", False)]
-            for n in covered:                   # func_ labels callers link to
-                a = int(n[5:], 16) if re.fullmatch(r"func_[0-9A-Fa-f]{8}", n) \
-                    else None
-                if a is not None and mbase <= a < mbase + len(words):
-                    labels.append((a - mbase, n, True))
-            for off, nm in syms:                # real SDK names as aliases
-                if off < len(words) and not any(nm == l[1] for l in labels):
-                    labels.append((off, nm, True))
-            items.append((mbase, mbase + len(words), f"psyq_{mbase:08X}",
-                          words, labels))
-        first_line = funcs[covered[0]]["start_line"]
-        if end > vram_of(funcs[covered[-1]]["end_off"]) and end in span_at:
-            # the run owns its trailing padding: drop through it
-            last_line = funcs[span_at[end][0]]["start_line"] - 1
-        else:
-            # flush end: padding lines after belong to the following chunk
-            last_line = funcs[covered[-1]]["end_line"]
-        drops.append((first_line, last_line, end))
+        if key not in by_key:
+            skipped.append((entry["lib"], entry["module"], "not in SDK libs"))
+            continue
+        if any(cs < end and ce > base for cs, ce in c_extents):
+            skipped.append((entry["lib"], entry["module"], "overlaps C match"))
+            continue
+        seen.add((base, end))
+        parts, sid, body, syms = by_key[key]
+        words = _psyq_relink_module(parts, sid, body, entry["values"], gp0)
+        labels = [(0, f"psyq_{base:08X}", False)]
+        lo = bisect.bisect_left(func_addrs, base)
+        for a in func_addrs[lo:]:            # func_ labels callers link to
+            if a >= end:
+                break
+            labels.append((a - base, addr_to_name[a], True))
+        for off, nm in syms:                 # real SDK names as aliases
+            if off < len(words) and not any(nm == l[1] for l in labels):
+                labels.append((off, nm, True))
+        items.append((base, end, f"psyq_{base:08X}", words, labels))
     if skipped:
         print(f"gen-link: {len(skipped)} Psy-Q modules stay asm: "
               + "; ".join(f"{l}:{m} ({w})" for l, m, w in skipped[:6])
               + (" …" if len(skipped) > 6 else ""))
-    return items, drops
+    return items
 
 
 def cmd_gen_link(args):
@@ -534,39 +453,86 @@ def cmd_gen_link(args):
             )
 
     # ---- Psy-Q modules: SDK objects relinked via tools/psyq_link.json ----
-    psyq_items, psyq_drops = [], []
+    psyq_items = []
     if PSYQ_LINK.exists():
         libdir = Path(os.environ.get(
             "PSYQ_LIBS", str(Path.home() / "ape-tools" / "psyq" / "v45" / "LIB"))).expanduser()
         if libdir.is_dir():
             link_map_gp0 = json.loads(PSYQ_LINK.read_text()).get("__gp0__", 0)
-            psyq_items, psyq_drops = _psyq_carveouts(
-                funcs, span_group, libdir, link_map_gp0)
+            c_extents = [(vram_of(funcs[n]["start_off"]),
+                          vram_of(funcs[n]["end_off"])) for n in span_group]
+            psyq_items = _psyq_carveouts(funcs, c_extents, libdir, link_map_gp0)
         else:
             print(f"gen-link: {libdir} missing — lib region stays asm "
                   "(set PSYQ_LIBS; see README's Psy-Q section)")
 
-    # ---- write 800_split.s: drop matched bodies, insert chunk sections ----
-    drop_ranges = [(funcs[n]["start_line"], funcs[n]["end_line"],
-                    vram_of(funcs[n]["end_off"])) for n in span_group]
-    drop_ranges += psyq_drops
-    drop_by_start = {d[0]: d for d in sorted(drop_ranges)}
+    # ---- write 800_split.s: drop C-matched bodies (whole spans) and Psy-Q
+    # module bytes (by address, so a module can cover a partial span or
+    # straddle a data label), inserting a chunk section wherever asm resumes.
+    psyq_cuts = sorted((s, e) for s, e, _, _, _ in psyq_items)
+    cut_starts = [s for s, _ in psyq_cuts]
+
+    def in_psyq(addr):
+        i = bisect.bisect_right(cut_starts, addr) - 1
+        return i >= 0 and psyq_cuts[i][0] <= addr < psyq_cuts[i][1]
+
+    # per-line reference address: a label naming func_XXXXXXXX resolves to that
+    # function's address (so its endlabel/nonmatching drop with it, wherever
+    # they physically sit); otherwise the line's own byte offset
+    line_vram, off = [], FILE_BASE
+    for line in lines:
+        line_vram.append(vram_of(off))
+        off += line_size(line)
+    RE_LABEL_REF = re.compile(
+        r"^(?:glabel|endlabel|enddlabel|dlabel|alabel|nonmatching) "
+        r"(?:.*?)(?:func|D)_([0-9A-Fa-f]{8})")
+
+    def psyq_dropped(i):
+        m = RE_LABEL_REF.match(lines[i])
+        if m:
+            laddr = int(m.group(1), 16)
+            if in_psyq(laddr):
+                return True
+            # an endlabel/enddlabel emits `.size label, . - label`; if a cut
+            # falls between the label and here the subtraction spans a section
+            # boundary and won't evaluate. .size is ELF metadata the linker
+            # discards, so dropping it changes no output byte.
+            if lines[i].startswith(("endlabel", "enddlabel")) and \
+                    any(s < line_vram[i] and e > laddr for s, e in psyq_cuts):
+                return True
+            return False
+        if line_size(lines[i]) > 0:
+            return in_psyq(line_vram[i])
+        return False                 # blanks / directives: kept, harmless
+
+    drop_by_start = {funcs[n]["start_line"]:
+                     (funcs[n]["end_line"], vram_of(funcs[n]["end_off"]))
+                     for n in span_group}
     out = []
-    pending_section = None
+    pending_section = None            # a chunk must be opened before next asm
     i = 0
     while i < len(lines):
-        if i in drop_by_start:
-            start, end, restart_vram = drop_by_start[i]
-            pending_section = restart_vram
-            i = end + 1
+        if i in drop_by_start:                       # C-matched: drop the span
+            end_line, restart = drop_by_start[i]
+            pending_section = restart
+            i = end_line + 1
+            continue
+        if psyq_dropped(i):                          # Psy-Q: drop by address
+            if line_size(lines[i]) > 0:
+                pending_section = line_vram[i]        # bytes removed → reopen
+            i += 1                                    # a chunk when asm resumes
             continue
         line = lines[i]
         if RE_SECTION_TEXT.match(line):
-            line = f'.section .text.chunk_{VRAM_BASE:08X}, "ax"'
+            out.append(f'.section .text.chunk_{VRAM_BASE:08X}, "ax"')
         elif pending_section is not None and line.strip() != "":
-            out.append(f'.section .text.chunk_{pending_section:08X}, "ax"')
+            m = RE_LABEL_REF.match(line)
+            addr = int(m.group(1), 16) if m else line_vram[i]
+            out.append(f'.section .text.chunk_{addr:08X}, "ax"')
             pending_section = None
-        out.append(wordize_mips3(line))
+            out.append(wordize_mips3(line))
+        else:
+            out.append(wordize_mips3(line))
         i += 1
     (gen_dir / "800_split.s").write_text("\n".join(out) + "\n")
 
@@ -2104,6 +2070,8 @@ def cmd_progress(args):
                      ("o", f"open {counts['o']:,}"),
                      ("s", f"awaits 2.8.1 compiler {counts['s']:,}"),
                      ("p", plabel)):
+        if counts[c] == 0:            # e.g. the whole lib region now SDK-linked
+            continue
         svg.append(f'<g class="f {c}"><rect x="{x}" y="{leg_y}"/></g>')
         svg.append(f'<text x="{x + 15}" y="{leg_y + 9}" class="sub">{label}</text>')
         x += 15 + int(len(label) * 6.3) + 22
