@@ -144,9 +144,9 @@
   "evidence": "module"
  },
  "0x80022820": {
-  "name": "GsSetProjection",
-  "lib": "LIBGS",
-  "module": "GS_106",
+  "name": "MemCardEnd",
+  "lib": "LIBMCRD",
+  "module": "INIT",
   "evidence": "module"
  },
  "0x80022840": {

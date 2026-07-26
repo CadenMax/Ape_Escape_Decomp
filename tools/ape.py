@@ -28,10 +28,12 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
                                       picks stay eligible
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
-  psyq-match                          byte-match Psy-Q SDK 4.5 .LIB objects
-                                      against the lib region; writes function
-                                      names to tools/psyq_names.json (grid
-                                      tooltips show them)
+  psyq-match                          identify the Psy-Q lib region against
+                                      SDK 4.5 objects with a relink proof;
+                                      writes psyq_names.json (grid tooltips)
+                                      + psyq_link.json (gen-link relinks 88
+                                      modules from the SDK objects at build
+                                      time)
   progress                            regenerate the README's progress section:
                                       progress.svg (summary bar + legend) and the
                                       interactive per-function grid (hover for
@@ -324,6 +326,163 @@ def split_c_unit(path, out_path):
     out_path.write_text("\n".join(out) + "\n")
 
 
+def _psyq_relink_module(parts, text_sid, body, values, gp0):
+    """Re-apply a module's relocations using the stored link-map values —
+    the build-time half of the relink the solver proved byte-exact. Never
+    consults the EXE."""
+    sections, exports, locals_, imports, relocs = parts
+
+    def term_value(term):
+        kind, tid = term
+        key = (f"{kind}:{sections[tid][0]}" if tid in sections
+               else f"{kind}:{tid}")
+        if key in values:
+            return values[key]
+        if kind == "sym" and f"sym:{imports.get(tid)}" in values:
+            return values[f"sym:{imports[tid]}"]
+        raise ValueError(f"link map lacks a value for {term}")
+
+    out = bytearray(body)
+    for sect, rtype, off, expr in relocs:
+        if sect != text_sid:
+            continue
+        const, terms = _psyq_linearize(expr)
+        v = const + sum(term_value(t) * c for t, c in terms.items())
+        _psyq_apply(out, rtype, off, v & 0xFFFFFFFF, gp0)
+    return bytes(out)
+
+
+def _psyq_carveouts(funcs, c_owned_spans, libdir, gp0):
+    """Relink every module in tools/psyq_link.json whose extent maps cleanly
+    onto glabel spans none of which are C-matched (C wins overlaps). Module
+    .text includes its trailing alignment padding, which spimdisasm leaves
+    BETWEEN spans — gaps of up to 8 bytes between/after covered spans are
+    part of the module. Returns ([(start, end, key, words, labels)],
+    [(start_line, end_line, restart_vram)]) where the second list gives the
+    800.s line ranges to drop (spans plus their interior padding lines).
+    labels = [(offset, symbol, is_global)]."""
+    link_map = json.loads(PSYQ_LINK.read_text())
+    link_map.pop("__gp0__", None)
+    by_key = {}
+    for lib, mod, parts, sid, body, mask, syms in _psyq_modules(libdir):
+        by_key.setdefault((lib, mod, len(body)), (parts, sid, body, syms))
+    span_at = {vram_of(f["start_off"]): (n, vram_of(f["end_off"]))
+               for n, f in funcs.items()}
+    starts = sorted(span_at)
+
+    import bisect
+
+    def tile(base, end):
+        """Spans covered by [base, end), or (None, reason). A span must never
+        cross either boundary; padding gaps up to 16 bytes (the modules'
+        alignment) are allowed."""
+        covered, pos = [], base
+        while pos < end:
+            if pos in span_at:
+                n, span_end = span_at[pos]
+                if span_end > end:
+                    return None, f"span {n} crosses the extent end"
+                covered.append(n)
+                pos = span_end
+                continue
+            i = bisect.bisect_right(starts, pos)
+            nxt = starts[i] if i < len(starts) else None
+            # interior padding only: a LEADING gap means the extent starts
+            # inside a dlabel/data region no span tracks — the drop could not
+            # remove those lines, so the bytes would link twice
+            if covered and nxt is not None and pos < nxt <= end \
+                    and nxt - pos <= 16:
+                pos = nxt          # alignment padding between spans
+                continue
+            if nxt is not None and nxt > end and end - pos <= 16 \
+                    and end in span_at:
+                pos = end          # trailing padding bounded by the next span
+                continue
+            return None, f"no glabel span at 0x{pos:08X}"
+        if not covered:
+            return None, "no glabel spans in extent"
+        if end not in span_at and vram_of(funcs[covered[-1]]["end_off"]) != end:
+            return None, "trailing padding with no bounding span"
+        return covered, None
+
+    # merge runs of contiguous modules into super-extents: spimdisasm merges
+    # adjacent tiny functions (the BIOS-stub farms) into one glabel span, so
+    # a span may legitimately cross MODULE boundaries inside a run
+    entries = []
+    for base_s, entry in sorted(link_map.items()):
+        key = (entry["lib"], entry["module"], entry["size"])
+        entries.append((int(base_s, 16), entry, by_key.get(key)))
+    runs, cur = [], []
+    for e in entries:
+        if cur and cur[-1][0] + cur[-1][1]["size"] == e[0]:
+            cur.append(e)
+        else:
+            if cur:
+                runs.append(cur)
+            cur = [e]
+    if cur:
+        runs.append(cur)
+
+    items, drops, skipped = [], [], []
+    groups = []
+    for run in runs:
+        for base, entry, mod in run:
+            if mod is None:
+                skipped.append((entry["lib"], entry["module"], "not in SDK libs"))
+        run = [e for e in run if e[2] is not None]
+        # greedy: emit the longest tileable, C-free prefix group, then skip
+        # one module and retry — a failure mid-run must not sink the rest
+        i = 0
+        while i < len(run):
+            best = None
+            for j in range(i, len(run)):
+                if j > i and run[j][0] != run[j - 1][0] + run[j - 1][1]["size"]:
+                    break          # gap (a skipped module) ends the group
+                covered, why = tile(run[i][0], run[j][0] + run[j][1]["size"])
+                if covered and not any(n in c_owned_spans for n in covered):
+                    best = (j, covered)
+                elif covered:
+                    why = "overlaps C-matched function"
+                if best is None and j == i:
+                    first_why = why
+            if best is None:
+                skipped.append((run[i][1]["lib"], run[i][1]["module"], first_why))
+                i += 1
+                continue
+            j, covered = best
+            groups.append((run[i:j + 1], covered))
+            i = j + 1
+
+    for group, covered in groups:
+        end = group[-1][0] + group[-1][1]["size"]
+        for mbase, entry, (parts, sid, body, syms) in group:
+            words = _psyq_relink_module(parts, sid, body, entry["values"], gp0)
+            labels = [(0, f"psyq_{mbase:08X}", False)]
+            for n in covered:                   # func_ labels callers link to
+                a = int(n[5:], 16) if re.fullmatch(r"func_[0-9A-Fa-f]{8}", n) \
+                    else None
+                if a is not None and mbase <= a < mbase + len(words):
+                    labels.append((a - mbase, n, True))
+            for off, nm in syms:                # real SDK names as aliases
+                if off < len(words) and not any(nm == l[1] for l in labels):
+                    labels.append((off, nm, True))
+            items.append((mbase, mbase + len(words), f"psyq_{mbase:08X}",
+                          words, labels))
+        first_line = funcs[covered[0]]["start_line"]
+        if end > vram_of(funcs[covered[-1]]["end_off"]) and end in span_at:
+            # the run owns its trailing padding: drop through it
+            last_line = funcs[span_at[end][0]]["start_line"] - 1
+        else:
+            # flush end: padding lines after belong to the following chunk
+            last_line = funcs[covered[-1]]["end_line"]
+        drops.append((first_line, last_line, end))
+    if skipped:
+        print(f"gen-link: {len(skipped)} Psy-Q modules stay asm: "
+              + "; ".join(f"{l}:{m} ({w})" for l, m, w in skipped[:6])
+              + (" …" if len(skipped) > 6 else ""))
+    return items, drops
+
+
 def cmd_gen_link(args):
     gen_dir = ROOT / "build" / "gen"
     gen_dir.mkdir(parents=True, exist_ok=True)
@@ -374,16 +533,31 @@ def cmd_gen_link(args):
                 f"start 0x{vram_of(f['start_off']):08X}; the whole merged group must be decompiled together"
             )
 
+    # ---- Psy-Q modules: SDK objects relinked via tools/psyq_link.json ----
+    psyq_items, psyq_drops = [], []
+    if PSYQ_LINK.exists():
+        libdir = Path(os.environ.get(
+            "PSYQ_LIBS", str(Path.home() / "ape-tools" / "psyq" / "v45" / "LIB"))).expanduser()
+        if libdir.is_dir():
+            link_map_gp0 = json.loads(PSYQ_LINK.read_text()).get("__gp0__", 0)
+            psyq_items, psyq_drops = _psyq_carveouts(
+                funcs, span_group, libdir, link_map_gp0)
+        else:
+            print(f"gen-link: {libdir} missing — lib region stays asm "
+                  "(set PSYQ_LIBS; see README's Psy-Q section)")
+
     # ---- write 800_split.s: drop matched bodies, insert chunk sections ----
-    spans = sorted((funcs[n]["start_line"], funcs[n]["end_line"], n) for n in span_group)
-    span_by_start = {s[0]: s for s in spans}
+    drop_ranges = [(funcs[n]["start_line"], funcs[n]["end_line"],
+                    vram_of(funcs[n]["end_off"])) for n in span_group]
+    drop_ranges += psyq_drops
+    drop_by_start = {d[0]: d for d in sorted(drop_ranges)}
     out = []
     pending_section = None
     i = 0
     while i < len(lines):
-        if i in span_by_start:
-            start, end, name = span_by_start[i]
-            pending_section = vram_of(funcs[name]["end_off"])
+        if i in drop_by_start:
+            start, end, restart_vram = drop_by_start[i]
+            pending_section = restart_vram
             i = end + 1
             continue
         line = lines[i]
@@ -400,20 +574,53 @@ def cmd_gen_link(args):
     for p in units:
         split_c_unit(p, gen_dir / (p.name.replace(".mas.s", "") + "_split.s"))
 
-    # ---- build ordered item list: chunks + matched funcs ----
+    # ---- write psyq_split.s: relinked SDK module words + labels ----
+    if psyq_items:
+        seen_labels = set()
+        ps = []
+        for start, end, key, words, labels in psyq_items:
+            ps.append(f'.section .text.{key}, "ax"')
+            by_off = {}
+            for off, nm, is_global in labels:
+                if nm in seen_labels:
+                    continue
+                seen_labels.add(nm)
+                by_off.setdefault(off, []).append((nm, is_global))
+            for i in range(0, len(words), 4):
+                for nm, is_global in by_off.get(i, ()):
+                    if is_global:
+                        ps.append(f".globl {nm}")
+                    ps.append(f"{nm}:")
+                w = struct.unpack_from("<I", words, i)[0]
+                ps.append(f".word 0x{w:08X}")
+        (gen_dir / "psyq_split.s").write_text("\n".join(ps) + "\n")
+    else:
+        (gen_dir / "psyq_split.s").unlink(missing_ok=True)
+
+    # ---- build ordered item list: chunks + matched funcs + SDK modules ----
+    carve = []
+    for owner in span_group:
+        f = funcs[owner]
+        carve.append((vram_of(f["start_off"]), vram_of(f["end_off"]), "c", owner))
+    for start, end, key, words, labels in psyq_items:
+        carve.append((start, end, "psyq", key))
+    carve.sort()
     items = []
     pos = VRAM_BASE
-    for owner in sorted(span_group, key=lambda n: funcs[n]["start_off"]):
-        f = funcs[owner]
-        span_start, span_end = vram_of(f["start_off"]), vram_of(f["end_off"])
-        if span_start > pos:
-            items.append(("chunk", pos, span_start, None))
-        group = span_group[owner]
-        for j, n in enumerate(group):
-            start = addr_of(n)
-            end = addr_of(group[j + 1]) if j + 1 < len(group) else span_end
-            items.append(("cfunc", start, end, n))
-        pos = span_end
+    for start, end, kind, payload in carve:
+        if start < pos:
+            sys.exit(f"gen-link: overlapping carveouts at 0x{start:08X}")
+        if start > pos:
+            items.append(("chunk", pos, start, None))
+        if kind == "c":
+            group = span_group[payload]
+            for j, n in enumerate(group):
+                s = addr_of(n)
+                e = addr_of(group[j + 1]) if j + 1 < len(group) else end
+                items.append(("cfunc", s, e, n))
+        else:
+            items.append(("psyq", start, end, payload))
+        pos = end
     end_vram = vram_of(FILE_BASE + total)
     if pos < end_vram:
         items.append(("chunk", pos, end_vram, None))
@@ -432,6 +639,9 @@ def cmd_gen_link(args):
         if kind == "chunk":
             sec, src = f".text.chunk_{start:08X}", "build/obj/800_split.o"
             label = f"chunk_{start:08X}"
+        elif kind == "psyq":
+            sec, src = f".text.{name}", "build/obj/psyq_split.o"
+            label = name
         else:
             sec, src = f".text.{name}", f"build/obj/{matched[name]}.o"
             label = name
@@ -447,17 +657,28 @@ def cmd_gen_link(args):
 
     # ---- map for diff reporting ----
     mapping = {"__header__": {"vram": VRAM_BASE - FILE_BASE, "offset": 0, "size": FILE_BASE, "source": "asm/header.s"}}
+    psyq_meta = {f"psyq_{int(a, 16):08X}": v for a, v in
+                 json.loads(PSYQ_LINK.read_text()).items()
+                 if a != "__gp0__"} if psyq_items else {}
     for kind, start, end, name in items:
         key = name if name else f"chunk_{start:08X}"
+        if kind == "psyq":
+            m = psyq_meta.get(name, {})
+            source = f"Psy-Q 4.5 ({m.get('lib', '?')}:{m.get('module', '?')})"
+        elif kind == "cfunc":
+            source = f"src ({matched[name]}.c)"
+        else:
+            source = "asm/800.s"
         mapping[key] = {
             "vram": start,
             "offset": start - VRAM_BASE + FILE_BASE,
             "size": end - start,
-            "source": f"src ({matched[name]}.c)" if name else "asm/800.s",
+            "source": source,
         }
     (gen_dir / "map.json").write_text(json.dumps(mapping, indent=1))
 
-    print(f"gen-link: {len(matched)} C functions, {sum(1 for i in items if i[0] == 'chunk')} asm chunks, "
+    print(f"gen-link: {len(matched)} C functions, {len(psyq_items)} Psy-Q SDK modules, "
+          f"{sum(1 for i in items if i[0] == 'chunk')} asm chunks, "
           f"image 0x{total:X} bytes")
 
 
@@ -808,6 +1029,7 @@ def _atlas_up():
 # never decompiled.
 PSYQ_LIB_RANGE = range(0x80020BE8, 0x80031AA1)
 PSYQ_NAMES = ROOT / "tools" / "psyq_names.json"
+PSYQ_LINK = ROOT / "tools" / "psyq_link.json"
 
 
 def _psyq_parse_lib(path):
@@ -825,26 +1047,65 @@ def _psyq_parse_lib(path):
         p += next_ofs
 
 
-def _psyq_skip_expr(d, p):
-    """Skip a reloc expression tree (we only need the patch offsets)."""
+def _psyq_expr(d, p):
+    """Parse a reloc expression tree. Leaves: ('const', v), ('sym', id),
+    ('sectbase'|'sectstart'|'sectend', id); nodes: (op, first, second)."""
     op = d[p]; p += 1
-    if op == 0:                        # literal u32
-        return p + 4
-    if op in (2, 4, 12, 22):           # symbol / section base / start / end
-        return p + 2
-    if op in (36, 38, 44, 46, 48, 50): # binary ops: two sub-expressions
-        p = _psyq_skip_expr(d, p)
-        return _psyq_skip_expr(d, p)
+    if op == 0:
+        return ("const", struct.unpack_from("<I", d, p)[0]), p + 4
+    if op == 2:
+        return ("sym", struct.unpack_from("<H", d, p)[0]), p + 2
+    if op == 4:
+        return ("sectbase", struct.unpack_from("<H", d, p)[0]), p + 2
+    if op == 12:
+        return ("sectstart", struct.unpack_from("<H", d, p)[0]), p + 2
+    if op == 22:
+        return ("sectend", struct.unpack_from("<H", d, p)[0]), p + 2
+    if op in (36, 38, 44, 46, 48, 50):
+        a, p = _psyq_expr(d, p)
+        b, p = _psyq_expr(d, p)
+        return ({36: "shr", 38: "shl", 44: "add", 46: "sub", 48: "mul",
+                 50: "div"}[op], a, b), p
     raise ValueError(f"unknown expr op {op}")
 
 
+def _psyq_linearize(expr):
+    """Reduce an expression to (const, {term: coeff}). psyq binary ops apply
+    the SECOND-parsed operand first — sub means second - first, proven on
+    LIBGTE's rsin_tbl-0x1000 lo16 site (0x9E90 plain vs 0x8E90 sub)."""
+    kind = expr[0]
+    if kind == "const":
+        return expr[1], {}
+    if kind in ("sym", "sectbase", "sectstart", "sectend"):
+        return 0, {expr: 1}
+    if kind in ("add", "sub"):
+        c1, t1 = _psyq_linearize(expr[1])
+        c2, t2 = _psyq_linearize(expr[2])
+        sign = 1 if kind == "add" else -1
+        for k, v in t1.items():
+            t2[k] = t2.get(k, 0) + sign * v
+            if t2[k] == 0:
+                del t2[k]
+        return c2 + sign * c1, t2
+    if kind in ("div", "shr", "shl", "mul"):
+        c1, t1 = _psyq_linearize(expr[1])
+        c2, t2 = _psyq_linearize(expr[2])
+        if t1 or t2:
+            raise ValueError(f"non-linear reloc expression: {expr}")
+        return {"div": c2 // c1 if c1 else 0, "shr": c2 >> c1,
+                "shl": c2 << c1, "mul": c2 * c1}[kind], {}
+    raise ValueError(f"cannot linearize: {expr}")
+
+
 def _psyq_parse_obj(d):
-    """Parse an LNK v2 object into ({section id: [name, bytes, relocs]},
-    exports, locals) where exports/locals are [(name, section, offset)]."""
+    """Parse an LNK v2 object into (sections {id: [name, bytes]}, exports,
+    locals, imports {sym id: name}, relocs [(section, type, offset, expr)]).
+    exports/locals are [(name, section, offset)]; bss symbols (tag 48) are
+    treated as imports — their placement is an unknown the solver derives."""
     if d[:4] != b"LNK\x02":
         raise ValueError("not LNK v2")
     p = 4
-    sections, exports, locals_ = {}, [], []
+    sections, exports, locals_, imports, relocs = {}, [], [], {}, []
     cur = None
     while p < len(d):
         tag = d[p]; p += 1
@@ -861,20 +1122,22 @@ def _psyq_parse_obj(d):
         elif tag == 10:                # reloc: u8 type, u16 offset, expr
             rtype = d[p]; p += 1
             off = struct.unpack_from("<H", d, p)[0]; p += 2
-            p = _psyq_skip_expr(d, p)
-            sections[cur][2].append((rtype, off))
+            expr, p = _psyq_expr(d, p)
+            relocs.append((cur, rtype, off, expr))
         elif tag == 12:                # export: u16 sym, u16 sect, u32 off, str
             _, sect, off = struct.unpack_from("<HHI", d, p); p += 8
             n = d[p]; p += 1
             exports.append((d[p:p + n].decode("ascii", "replace"), sect, off))
             p += n
         elif tag == 14:                # import: u16 sym, str
-            p += 2; n = d[p]; p += 1; p += n
+            num = struct.unpack_from("<H", d, p)[0]; p += 2
+            n = d[p]; p += 1
+            imports[num] = d[p:p + n].decode("ascii", "replace"); p += n
         elif tag == 16:                # section: u16 id, u16 group, u8 align, str
             sid = struct.unpack_from("<H", d, p)[0]; p += 4
             p += 1
             n = d[p]; p += 1
-            sections[sid] = [d[p:p + n].decode("ascii", "replace"), bytearray(), []]
+            sections[sid] = [d[p:p + n].decode("ascii", "replace"), bytearray()]
             p += n
         elif tag == 18:                # local symbol: u16 sect, u32 off, str
             sect, off = struct.unpack_from("<HI", d, p); p += 6
@@ -886,19 +1149,21 @@ def _psyq_parse_obj(d):
         elif tag == 46:                # processor type: u8
             p += 1
         elif tag == 48:                # bss symbol: u16 sym, u16 sect, u32 size, str
-            p += 8; n = d[p]; p += 1; p += n
+            num = struct.unpack_from("<H", d, p)[0]; p += 8
+            n = d[p]; p += 1
+            imports[num] = d[p:p + n].decode("ascii", "replace"); p += n
         else:
             raise ValueError(f"unknown tag {tag} at {p - 1}")
-    return sections, exports, locals_
+    return sections, exports, locals_, imports, relocs
 
 
-def _psyq_mask(nbytes, relocs):
+def _psyq_mask(nbytes, relocs, sid):
     """0xFF where object bytes are link-invariant, zeroed where the linker
     patches: full words (type 16), j/jal targets (74, low 26 bits), and the
     16-bit halves of lui/addiu pairs (82/84) or gp-relative ops (100)."""
     mask = bytearray(b"\xff" * nbytes)
-    for rtype, off in relocs:
-        if off >= nbytes:
+    for cur, rtype, off, _ in relocs:
+        if cur != sid or off >= nbytes:
             continue
         if rtype == 16:
             mask[off:off + 4] = b"\x00" * 4
@@ -914,8 +1179,8 @@ def _psyq_mask(nbytes, relocs):
 
 
 def _psyq_modules(libdir):
-    """[(lib, module, text bytes, reloc mask, [(offset, symbol), ...])] for
-    every module with a .text section across all .LIB files in libdir."""
+    """Every module with a .text section across all .LIB files in libdir:
+    [(lib, module, {parsed obj parts}, text sid, text bytes, mask, syms)]."""
     mods = []
     for lib in sorted(libdir.glob("*.[Ll][Ii][Bb]")):
         try:
@@ -925,38 +1190,158 @@ def _psyq_modules(libdir):
             continue
         for modname, lnk in modules:
             try:
-                sections, exports, locals_ = _psyq_parse_obj(lnk)
+                sections, exports, locals_, imports, relocs = _psyq_parse_obj(lnk)
             except ValueError as e:
                 print(f"psyq-match: skipping {lib.name}:{modname} ({e})")
                 continue
-            for sid, (sname, sbytes, srelocs) in sections.items():
+            for sid, (sname, sbytes) in sections.items():
                 if sname != ".text" or len(sbytes) < 8:
                     continue
                 syms = sorted(
                     {(off, nm) for nm, sect, off in exports if sect == sid}
                     | {(off, nm) for nm, sect, off in locals_ if sect == sid})
-                mods.append((lib.stem.upper(), modname, bytes(sbytes),
-                             _psyq_mask(len(sbytes), srelocs), syms))
+                if syms:
+                    mods.append((lib.stem.upper(), modname,
+                                 (sections, exports, locals_, imports, relocs),
+                                 sid, bytes(sbytes),
+                                 _psyq_mask(len(sbytes), relocs, sid), syms))
     return mods
 
 
+# apply-side formulas, shared by the solver's relink proof and gen-link's
+# build-time relinking (hi16 uses the carry-adjusted convention — verified
+# byte-exact across all 125 accepted modules)
+def _psyq_apply(out, rtype, off, v, gp0):
+    w = struct.unpack_from("<I", out, off)[0]
+    if rtype == 16:
+        struct.pack_into("<I", out, off, v & 0xFFFFFFFF)
+    elif rtype == 74:
+        struct.pack_into("<I", out, off,
+                         (w & 0xFC000000) | ((v >> 2) & 0x03FFFFFF))
+    elif rtype == 82:
+        struct.pack_into("<I", out, off,
+                         (w & 0xFFFF0000) | (((v + 0x8000) >> 16) & 0xFFFF))
+    elif rtype == 84:
+        struct.pack_into("<I", out, off, (w & 0xFFFF0000) | (v & 0xFFFF))
+    elif rtype == 100:
+        struct.pack_into("<I", out, off, (w & 0xFFFF0000) | ((v - gp0) & 0xFFFF))
+    else:
+        raise ValueError(f"reloc type {rtype}")
+
+
+def _psyq_try_relink(mod_parts, text_sid, body, mask, hit, known_syms,
+                     exe_word, exe_half, exe_bytes, gp0):
+    """Solve every unknown for a placement at `hit` from the EXE's reloc
+    sites, then re-apply all relocations. Returns (env, free_sym_names) only
+    if the result is byte-identical to the EXE — the relink proof. Tiny
+    modules whose only evidence is masked bytes AND whose imports cannot be
+    cross-checked against known_syms are rejected as ambiguous."""
+    sections, exports, locals_, imports, relocs = mod_parts
+    env = {("sectbase", text_sid): hit,
+           ("sectstart", text_sid): hit,
+           ("sectend", text_sid): hit + len(body)}
+
+    def term_value(t):
+        if t in env:
+            return env[t]
+        if t[0] == "sym" and imports.get(t[1]) in known_syms:
+            return known_syms[imports[t[1]]]
+        return None
+
+    lin = []
+    for sect, rtype, off, expr in relocs:
+        if sect != text_sid:
+            continue
+        try:
+            const, terms = _psyq_linearize(expr)
+        except ValueError:
+            return None
+        lin.append((rtype, off, const, terms))
+
+    pending = []
+    for rtype, off, const, terms in lin:
+        unknown = [t for t in terms if term_value(t) is None]
+        if not unknown:
+            continue
+        if len(unknown) > 1 or terms[unknown[0]] != 1:
+            return None
+        t = unknown[0]
+        others = const + sum(term_value(k) * c for k, c in terms.items() if k != t)
+        site = hit + off
+        if rtype == 16:
+            env[t] = (exe_word(site) - others) & 0xFFFFFFFF
+        elif rtype == 74:
+            v = ((exe_word(site) & 0x03FFFFFF) << 2) | (site & 0xF0000000)
+            env[t] = (v - others) & 0xFFFFFFFF
+        elif rtype == 100:
+            env[t] = (gp0 + exe_half(site) - others) & 0xFFFFFFFF
+        else:
+            pending.append((rtype, off, t, others))
+
+    # hi/lo pairs sharing the same (term, constant part) pin the remainder
+    by_key = {}
+    for rtype, off, t, others in pending:
+        if term_value(t) is None:
+            by_key.setdefault((t, others), {}).setdefault(rtype, []).append(off)
+    for (t, others), d in by_key.items():
+        if term_value(t) is not None or 82 not in d or 84 not in d:
+            continue
+        hi = exe_word(hit + d[82][0]) & 0xFFFF
+        lo = exe_half(hit + d[84][0])
+        env[t] = ((hi << 16) + lo - others) & 0xFFFFFFFF
+
+    free = {}
+    for rtype, off, const, terms in lin:
+        for t in terms:
+            if t[0] == "sym" and imports.get(t[1]) not in known_syms and t in env:
+                free[t] = imports.get(t[1], f"sym{t[1]}")
+    unmasked = sum(1 for m in mask if m == 0xFF)
+    if free and unmasked < 32:
+        return None
+
+    out = bytearray(body)
+    for rtype, off, const, terms in lin:
+        v = const
+        for k, c in terms.items():
+            tv = term_value(k)
+            if tv is None:
+                return None
+            v += tv * c
+        try:
+            _psyq_apply(out, rtype, off, v & 0xFFFFFFFF, gp0)
+        except ValueError:
+            return None
+    if bytes(out) != exe_bytes(hit, len(body)):
+        return None
+    return env, free
+
+
 def cmd_psyq_match(args):
-    """Byte-match Psy-Q SDK library objects against the EXE's lib region and
-    write the recovered names to tools/psyq_names.json. A module's .text lands
-    contiguously in the EXE, so aligning any exported symbol with a function
-    address pins the whole module — its anonymous static functions included
-    (those get synthesized LIB_MODULE_offset names). Ape Escape's libs match
-    Psy-Q SDK 4.5 (294/305 on 2026-07-26; the rest look SCEE-patched)."""
+    """Identify the Psy-Q library region against the SDK's own .LIB objects
+    and reconstruct the original link map. A module placement is accepted
+    ONLY on a relink proof: after solving every unknown symbol/section base
+    from the EXE's reloc sites, re-applying all relocations must reproduce
+    the EXE bytes exactly. Ape Escape's libs match Psy-Q SDK 4.5. Writes
+    tools/psyq_names.json (function names, grid tooltips) and
+    tools/psyq_link.json (per-module link map: gen-link relinks these
+    modules from the SDK objects at build time)."""
     libdir = Path(args.libs).expanduser()
     if not libdir.is_dir():
         sys.exit(f"psyq-match: {libdir} is not a directory (download Psy-Q "
                  "4.5's LIB dir — see README's Psy-Q section)")
     exe = (ROOT / "orig" / "SCES_015.64").read_bytes()
     t_addr = struct.unpack_from("<I", exe, 0x18)[0]
+    gp0 = struct.unpack_from("<I", exe, 0x14)[0]
 
-    def read(vaddr, n):
+    def exe_bytes(vaddr, n):
         off = 0x800 + (vaddr - t_addr)
         return exe[off:off + n] if 0 <= off <= len(exe) - n else b""
+
+    def exe_word(vaddr):
+        return struct.unpack_from("<I", exe, 0x800 + (vaddr - t_addr))[0]
+
+    def exe_half(vaddr):
+        return struct.unpack_from("<h", exe, 0x800 + (vaddr - t_addr))[0]
 
     _, funcs, _ = parse_800()
     targets = sorted(vram_of(f["start_off"]) for f in funcs.values()
@@ -964,39 +1349,73 @@ def cmd_psyq_match(args):
     mods = _psyq_modules(libdir)
     print(f"psyq-match: {len(mods)} SDK modules, {len(targets)} lib-region functions")
 
-    names = {}
-    placed = 0
-    for lib, mod, body, mask, syms in mods:
-        if not syms:
-            continue
-        hit = None
-        for base in sorted({t - off for t in targets for off, _ in syms}):
-            if base % 4:
+    # two rounds, largest modules first: round 1 establishes exports and
+    # solved data symbols, round 2 re-tries ambiguous thunks with the richer
+    # cross-check table
+    mods.sort(key=lambda m: -len(m[4]))
+    known_syms, accepted = {}, {}
+    for _round in (1, 2):
+        for lib, mod, parts, sid, body, mask, syms in mods:
+            if (lib, mod) in accepted:
                 continue
-            e = read(base, len(body))
-            if len(e) == len(body) and all(
-                    x & m == b & m for x, b, m in zip(e, body, mask)):
-                hit = base
+            for hit in sorted({t - off for t in targets for off, _ in syms}):
+                if hit % 4:
+                    continue
+                e = exe_bytes(hit, len(body))
+                if len(e) != len(body) or not all(
+                        x & m == b & m for x, b, m in zip(e, body, mask)):
+                    continue
+                res = _psyq_try_relink(parts, sid, body, mask, hit, known_syms,
+                                       exe_word, exe_half, exe_bytes, gp0)
+                if res is None:
+                    continue
+                env, free = res
+                accepted[(lib, mod)] = (hit, len(body), parts, sid, env, syms)
+                for off, nm in syms:
+                    known_syms.setdefault(nm, hit + off)
+                for t, nm in free.items():
+                    known_syms.setdefault(nm, env[t])
                 break
-        if hit is None:
+
+    # dedupe byte-identical objects shipped in two libs (LIBAPI/LIBCARD C112)
+    by_range, link_out, names = {}, {}, {}
+    for (lib, mod), (hit, size, parts, sid, env, syms) in sorted(accepted.items()):
+        if (hit, size) in by_range:
             continue
-        placed += 1
-        for off, name in syms:
-            names.setdefault(hit + off, (name, lib, mod, "module"))
+        by_range[(hit, size)] = (lib, mod)
+        sections, exports, locals_, imports, relocs = parts
+        # store every solved term so gen-link can relink without the EXE
+        values = {}
+        for term, v in env.items():
+            kind, tid = term
+            key = (f"{kind}:{sections[tid][0]}" if tid in sections
+                   else f"{kind}:{tid}")
+            values[key] = v
+        for num, nm in imports.items():
+            if nm in known_syms:
+                values[f"sym:{nm}"] = known_syms[nm]
+        link_out[f"0x{hit:08X}"] = {
+            "lib": lib, "module": mod, "size": size, "values": values}
+        for off, nm in syms:
+            names.setdefault(hit + off, (nm, lib, mod, "module"))
         for t in targets:
-            if hit <= t < hit + len(body) and t not in names:
+            if hit <= t < hit + size and t not in names:
                 names[t] = (f"{lib}_{mod}_{t - hit:X}", lib, mod, "module-synth")
 
     named = [t for t in targets if t in names]
     real = [t for t in named if names[t][3] == "module"]
-    out = {f"0x{t:08X}": {"name": names[t][0], "lib": names[t][1],
-                          "module": names[t][2], "evidence": names[t][3]}
-           for t in sorted(named)}
-    PSYQ_NAMES.write_text(json.dumps(out, indent=1) + "\n")
-    print(f"psyq-match: {placed} modules placed; {len(named)}/{len(targets)} "
-          f"functions named ({len(real)} SDK symbols, "
-          f"{len(named) - len(real)} synthesized statics)")
-    print(f"psyq-match: wrote {PSYQ_NAMES.relative_to(ROOT)}")
+    PSYQ_NAMES.write_text(json.dumps(
+        {f"0x{t:08X}": {"name": names[t][0], "lib": names[t][1],
+                        "module": names[t][2], "evidence": names[t][3]}
+         for t in sorted(named)}, indent=1) + "\n")
+    link_out["__gp0__"] = gp0
+    PSYQ_LINK.write_text(json.dumps(
+        dict(sorted(link_out.items())), indent=1) + "\n")
+    print(f"psyq-match: {len(by_range)} modules relink byte-exact; "
+          f"{len(named)}/{len(targets)} functions named "
+          f"({len(real)} SDK symbols, {len(named) - len(real)} statics)")
+    print(f"psyq-match: wrote {PSYQ_NAMES.relative_to(ROOT)} and "
+          f"{PSYQ_LINK.relative_to(ROOT)}")
     missing = [t for t in targets if t not in names]
     if missing:
         print("psyq-match: unmatched (likely SCEE-patched modules): "
@@ -1574,27 +1993,42 @@ def cmd_mizuchi_merge(_args):
 GRID_BEGIN = "<!-- progress-grid:begin -- generated by `ape.py progress`, do not edit -->"
 GRID_END = "<!-- progress-grid:end -->"
 CELL_DIR = ".github/progress"          # 14x14 cell sprites the grid <img>s point at
+CELL_FILE = {"m": "m", "o": "o", "s": "s", "p": "p", "P": "sdk"}  # macOS is
+# case-insensitive: P.svg would silently overwrite p.svg
 CELL_RECTS = {
     "m": '<rect x="1" y="1" width="12" height="12" rx="2" fill="#3fb950"/>',
     "o": '<rect x="1.5" y="1.5" width="11" height="11" rx="2" fill="none" stroke="#80808066"/>',
     "s": '<rect x="1" y="1" width="12" height="12" rx="2" fill="#80808038"/>',
     "p": '<rect x="1" y="1" width="12" height="12" rx="2" fill="#58a6ff59"/>',
+    "P": '<rect x="1" y="1" width="12" height="12" rx="2" fill="#58a6ff"/>',
 }
 STATUS_LABEL = {"m": "matched", "o": "open",
-                "s": "awaits 2.8.1-era compiler", "p": "Psy-Q library"}
+                "s": "awaits 2.8.1-era compiler", "p": "Psy-Q library",
+                "P": "linked from Psy-Q SDK 4.5 objects"}
 
 
 def cmd_progress(args):
     lines, funcs, _ = parse_800()
     order = sorted(funcs.items(), key=lambda kv: kv[1]["start_off"])
     psyq_names = json.loads(PSYQ_NAMES.read_text()) if PSYQ_NAMES.exists() else {}
+    # extents the build actually links from SDK objects (gen-link's map.json)
+    map_json = ROOT / "build" / "gen" / "map.json"
+    sdk_extents = []
+    if map_json.exists():
+        sdk_extents = sorted(
+            (v["vram"], v["vram"] + v["size"])
+            for v in json.loads(map_json.read_text()).values()
+            if v["source"].startswith("Psy-Q"))
 
-    counts = {"m": 0, "o": 0, "s": 0, "p": 0}
+    counts = {"m": 0, "o": 0, "s": 0, "p": 0, "P": 0}
     cells = []
     for n, f in order:
+        vram = vram_of(f["start_off"])
         if (ROOT / "src" / f"{n}.c").exists():
             c = "m"
-        elif vram_of(f["start_off"]) in PSYQ_LIB_RANGE:
+        elif any(lo <= vram < hi for lo, hi in sdk_extents):
+            c = "P"
+        elif vram in PSYQ_LIB_RANGE:
             c = "p"
         elif _needs_split_codegen(func_asm_text(lines, f)):
             c = "s"
@@ -1604,6 +2038,7 @@ def cmd_progress(args):
         cells.append((n, c))
 
     total = len(cells)
+    done = counts["m"] + counts["P"]
     reach = counts["m"] + counts["o"]      # what the pinned compiler can address
     cols, pitch = 55, 14                   # 12px cells on a 14px pitch, as HTML <img>s
     width = cols * pitch                   # svg width == grid width so the edges line up
@@ -1619,17 +2054,20 @@ def cmd_progress(args):
         ".o{fill:none;stroke:#80808066}",
         ".s{fill:#80808038}",
         ".p{fill:#58a6ff59}",
+        ".P{fill:#58a6ff}",
         "text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}",
         ".sub{font-weight:400;font-size:12px}",
         "</style>",
-        f'<text x="0" y="15">{counts["m"]:,} / {total:,} functions matched · {counts["m"] / total:.1%}</text>',
+        f'<text x="0" y="15">{counts["m"]:,} matched + {counts["P"]:,} SDK-linked'
+        f' = {done:,} / {total:,} · {done / total:.1%}</text>',
         f'<text x="{width}" y="15" text-anchor="end" class="sub">'
         f'{counts["m"] / reach:.1%} of the GCC 2.7.2-matchable set</text>',
         f'<clipPath id="r"><rect x="0" y="{bar_y}" width="{width}" height="8" rx="4"/></clipPath>',
         f'<g clip-path="url(#r)"><rect x="0" y="{bar_y}" width="{width}" height="8" fill="#80808026"/>',
     ]
     x = 0.0
-    for c, color in (("m", "#3fb950"), ("o", None), ("s", "#80808045"), ("p", "#58a6ff70")):
+    for c, color in (("m", "#3fb950"), ("P", "#58a6ff"), ("o", None),
+                     ("s", "#80808045"), ("p", "#58a6ff70")):
         w = width * counts[c] / total
         if color:
             svg.append(f'<rect x="{x:.1f}" y="{bar_y}" width="{w:.1f}" height="8" fill="{color}"/>')
@@ -1644,8 +2082,9 @@ def cmd_progress(args):
         plabel += f" ({named_p:,} named)"
     x = 0
     for c, label in (("m", f"matched {counts['m']:,}"),
+                     ("P", f"SDK-linked {counts['P']:,}"),
                      ("o", f"open {counts['o']:,}"),
-                     ("s", f"awaits 2.8.1-era compiler {counts['s']:,}"),
+                     ("s", f"awaits 2.8.1 compiler {counts['s']:,}"),
                      ("p", plabel)):
         svg.append(f'<g class="f {c}"><rect x="{x}" y="{leg_y}"/></g>')
         svg.append(f'<text x="{x + 15}" y="{leg_y + 9}" class="sub">{label}</text>')
@@ -1657,7 +2096,7 @@ def cmd_progress(args):
     cell_dir = ROOT / CELL_DIR
     cell_dir.mkdir(parents=True, exist_ok=True)
     for c, rect in CELL_RECTS.items():
-        (cell_dir / f"{c}.svg").write_text(
+        (cell_dir / f"{CELL_FILE[c]}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14">{rect}</svg>\n')
 
     rows_html = []
@@ -1665,15 +2104,16 @@ def cmd_progress(args):
         row = []
         for n, c in cells[i:i + cols]:
             tip = f"{n} · {STATUS_LABEL[c]}"
-            if c == "p" and re.fullmatch(r"func_[0-9A-Fa-f]{8}", n):
+            if c in "pP" and re.fullmatch(r"func_[0-9A-Fa-f]{8}", n):
                 sdk = psyq_names.get(f"0x{int(n[5:], 16):08X}")
                 if sdk:
-                    tip = f"{n} = {sdk['name']} · {STATUS_LABEL[c]} (SDK 4.5)"
+                    tip = (f"{n} = {sdk['name']} · {STATUS_LABEL[c]}"
+                           + (" (SDK 4.5)" if c == "p" else ""))
             if c == "m":
                 row.append(f'<a href="src/{n}.c" title="{tip}">'
                            f'<img src="{CELL_DIR}/m.svg"></a>')
             else:
-                row.append(f'<img src="{CELL_DIR}/{c}.svg" title="{tip}">')
+                row.append(f'<img src="{CELL_DIR}/{CELL_FILE[c]}.svg" title="{tip}">')
         rows_html.append("".join(row))
     block = (f"{GRID_BEGIN}\n![Decompilation progress](progress.svg)\n\n"
              "<sub>" + "<br>\n".join(rows_html) + "</sub>\n" + GRID_END)
@@ -1687,8 +2127,9 @@ def cmd_progress(args):
         readme = readme.replace("![Decompilation progress](progress.svg)", block, 1)
     readme_path.write_text(readme)
 
-    print(f"progress: {counts['m']:,} matched / {total:,} "
-          f"(open {counts['o']:,}, split {counts['s']:,}, Psy-Q {counts['p']:,}) "
+    print(f"progress: {counts['m']:,} matched + {counts['P']:,} SDK-linked "
+          f"= {done:,} / {total:,} "
+          f"(open {counts['o']:,}, split {counts['s']:,}, Psy-Q asm {counts['p']:,}) "
           f"-> {args.out} + README grid")
 
 

@@ -55,6 +55,11 @@ $APE gen-link "${UNITS[@]}"
 # the dump contains data disassembled as MIPS III-looking instructions, so it
 # needs a laxer -march and warnings silenced; the final hash verifies every byte
 "$AS" -EL -march=mips3 -G0 -W -I include -o build/obj/800_split.o build/gen/800_split.s
+# Psy-Q library modules relinked from the SDK's own objects (gen-link emits
+# this only when tools/psyq_link.json and the SDK libs are present)
+if [ -f build/gen/psyq_split.s ]; then
+    "$AS" -EL -march=r3000 -G0 -I include -o build/obj/psyq_split.o build/gen/psyq_split.s
+fi
 for src in src/*.c; do
     base="$(basename "$src" .c)"
     "$AS" -EL -march=r3000 -G0 -I include -o "build/obj/$base.o" "build/gen/${base}_split.s"
