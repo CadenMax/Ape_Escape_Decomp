@@ -45,11 +45,12 @@ $APE cc-config > build/gen/ccconfig.txt
 UNITS=()
 for src in src/*.c; do
     base="$(basename "$src" .c)"
-    cfg="$(awk -v b="$base" '$1==b {$1=""; sub(/^ /,""); print; exit}' build/gen/ccconfig.txt)"
-    [ -n "$cfg" ] || { echo "error: no compiler config for $base" >&2; exit 1; }
-    ver="${cfg%% *}"; flags="${cfg#* }"
+    # set -- splits the config into $1=version, $2..=flags (see mizuchi.yaml)
+    set -- $(awk -v b="$base" '$1==b {print; exit}' build/gen/ccconfig.txt)
+    [ $# -ge 3 ] || { echo "error: no compiler config for $base" >&2; exit 1; }
+    shift; ver="$1"; shift
     "$APE_TOOLS/gcc-$ver-psx/cpp" -P -undef -nostdinc -I include "$src" -o "build/gen/$base.i"
-    "$APE_TOOLS/gcc-$ver-psx/cc1" $flags -quiet "build/gen/$base.i" -o "build/gen/$base.cc1.s"
+    "$APE_TOOLS/gcc-$ver-psx/cc1" "$@" -quiet "build/gen/$base.i" -o "build/gen/$base.cc1.s"
     if [ "$ver" = "2.8.1" ]; then
         $APE expand-macros < "build/gen/$base.cc1.s" > "build/gen/$base.mas.s"
     else
