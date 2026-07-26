@@ -31,7 +31,7 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   psyq-match                          identify the Psy-Q lib region against
                                       SDK 4.5 objects with a relink proof;
                                       writes psyq_names.json (grid tooltips)
-                                      + psyq_link.json (gen-link relinks 120
+                                      + psyq_link.json (gen-link relinks 121
                                       modules from the SDK objects at build
                                       time)
   progress                            regenerate the README's progress section:
@@ -1211,11 +1211,12 @@ def _psyq_modules(libdir):
                 syms = sorted(
                     {(off, nm) for nm, sect, off in exports if sect == sid}
                     | {(off, nm) for nm, sect, off in locals_ if sect == sid})
-                if syms:
-                    mods.append((lib.stem.upper(), modname,
-                                 (sections, exports, locals_, imports, relocs),
-                                 sid, bytes(sbytes),
-                                 _psyq_mask(len(sbytes), relocs, sid), syms))
+                # symbol-less modules (all-static .text, e.g. LIBPAD:PADIF)
+                # are kept too — they anchor on function boundaries instead
+                mods.append((lib.stem.upper(), modname,
+                             (sections, exports, locals_, imports, relocs),
+                             sid, bytes(sbytes),
+                             _psyq_mask(len(sbytes), relocs, sid), syms))
     return mods
 
 
@@ -1364,12 +1365,18 @@ def cmd_psyq_match(args):
     # solved data symbols, round 2 re-tries ambiguous thunks with the richer
     # cross-check table
     mods.sort(key=lambda m: -len(m[4]))
+    targetset = set(targets)
     known_syms, accepted = {}, {}
     for _round in (1, 2):
         for lib, mod, parts, sid, body, mask, syms in mods:
             if (lib, mod) in accepted:
                 continue
-            for hit in sorted({t - off for t in targets for off, _ in syms}):
+            # a symbol-bearing module anchors each exported/local symbol on a
+            # function address; a symbol-less one (all-static .text) must start
+            # on a function boundary, so try every lib-region function start
+            anchors = ({t - off for t in targets for off, _ in syms} if syms
+                       else set(targets))
+            for hit in sorted(anchors):
                 if hit % 4:
                     continue
                 e = exe_bytes(hit, len(body))
@@ -1429,7 +1436,7 @@ def cmd_psyq_match(args):
           f"{PSYQ_LINK.relative_to(ROOT)}")
     missing = [t for t in targets if t not in names]
     if missing:
-        print("psyq-match: unmatched (likely SCEE-patched modules): "
+        print("psyq-match: unmatched: "
               + ", ".join(f"0x{t:08X}" for t in missing))
 
 

@@ -1577,6 +1577,36 @@
   "module": "WAITRC2",
   "evidence": "module"
  },
+ "0x8002DF10": {
+  "name": "LIBPAD_PADIF_0",
+  "lib": "LIBPAD",
+  "module": "PADIF",
+  "evidence": "module-synth"
+ },
+ "0x8002DF58": {
+  "name": "LIBPAD_PADIF_48",
+  "lib": "LIBPAD",
+  "module": "PADIF",
+  "evidence": "module-synth"
+ },
+ "0x8002E030": {
+  "name": "LIBPAD_PADIF_120",
+  "lib": "LIBPAD",
+  "module": "PADIF",
+  "evidence": "module-synth"
+ },
+ "0x8002E0DC": {
+  "name": "LIBPAD_PADIF_1CC",
+  "lib": "LIBPAD",
+  "module": "PADIF",
+  "evidence": "module-synth"
+ },
+ "0x8002E1A0": {
+  "name": "LIBPAD_PADIF_290",
+  "lib": "LIBPAD",
+  "module": "PADIF",
+  "evidence": "module-synth"
+ },
  "0x8002E540": {
   "name": "VSync",
   "lib": "LIBETC",
