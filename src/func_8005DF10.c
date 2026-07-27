@@ -1,0 +1,23 @@
+#include "ctx.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} Struct800B9880;
+
+extern Struct800B9880 D_800B9880;
+
+extern void func_8005DEBC(void);
+
+void func_8005DF10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_8005DEBC();
+    D_800B9880.unk4 = arg0;
+    D_800B9880.unk8 = arg1;
+    D_800B9880.unkC = arg2;
+    D_800B9880.unk10 = arg3;
+    D_800B9880.unk2 = 1;
+}
