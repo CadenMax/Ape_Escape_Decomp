@@ -1,0 +1,25 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad[0x4A];
+    u8 unk4A;
+    u8 pad2[0x54 - 0x4A - 1];
+} Struct800BAFC0;
+
+extern Struct800BAFC0 D_800BAFC0;
+
+void func_8006FEB4(void) {
+    s32 var_v1;
+    u8 *base;
+    Struct800BAFC0 *var_v0;
+
+    var_v1 = 0xF;
+    base = (u8 *)&D_800BAFC0;
+    __asm__("" : "=r"(base) : "0"(base));
+    var_v0 = (Struct800BAFC0 *)(base + 0x4EC);
+    do {
+        var_v0->unk4A = 0;
+        var_v1 -= 1;
+        var_v0 -= 1;
+    } while (var_v1 >= 0);
+}
