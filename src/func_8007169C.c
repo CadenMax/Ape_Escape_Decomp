@@ -1,0 +1,21 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[4];
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+} UnkStruct8007169C;
+
+typedef struct {
+    u8 pad0[0x18];
+    void *unk18;
+} UnkStruct800BBD14;
+
+extern UnkStruct800BBD14 D_800BBD14;
+extern void func_80015AE0(void *, void *);
+
+void func_8007169C(UnkStruct8007169C *arg0) {
+    func_80015AE0(&D_800BBD14, (void *)((s32)arg0 + arg0->unk4 * 4));
+    D_800BBD14.unk18 = (void *)((s32)arg0 + arg0->unk8 * 4);
+}
