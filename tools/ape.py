@@ -1124,10 +1124,10 @@ def _mizuchi_env():
     return env, mizuchi, node, str(cli)
 
 
-def _http_json(path, payload):
+def _http_json(path, payload, base=ATLAS_URL):
     import urllib.error
     import urllib.request
-    req = urllib.request.Request(ATLAS_URL + path, data=json.dumps(payload).encode(),
+    req = urllib.request.Request(base + path, data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=300) as r:
@@ -1139,13 +1139,69 @@ def _http_json(path, payload):
     return body
 
 
-def _atlas_up():
+def _atlas_up(base=ATLAS_URL):
     import urllib.request
     try:
-        urllib.request.urlopen(ATLAS_URL + "/", timeout=2)
+        urllib.request.urlopen(base + "/", timeout=2)
         return True
     except Exception:
         return False
+
+
+def _atlas_serves(base, name):
+    """Is the atlas at `base` serving THIS project? Loads its project and looks
+    for one of our functions, streaming the response so a 42 MB db costs a few
+    chunks instead of a full parse."""
+    import urllib.request
+    needle = f'"{name}"'.encode()
+    req = urllib.request.Request(base + "/api/loadProject", data=b"{}",
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            tail = b""
+            while True:
+                chunk = r.read(1 << 20)
+                if not chunk:
+                    return False
+                if needle in tail + chunk:
+                    return True
+                tail = chunk[-len(needle):]
+    except Exception:
+        return False
+
+
+def _atlas_endpoint(name, node, cli, cwd, env, cfg):
+    """(base_url, spawned_process_or_None) for an atlas serving THIS project.
+
+    A server already on :3000 is reused only when it actually knows our
+    functions. With a second decomp on the machine that port often belongs to
+    the other project, and then every /api/buildPrompt 400s with "Function not
+    found" and the batch dies before it attempts anything — so leave the other
+    server alone and bring ours up on a spare port instead."""
+    if _atlas_up(ATLAS_URL) and _atlas_serves(ATLAS_URL, name):
+        return ATLAS_URL, None
+    for port in (3000, 3210, 3211, 3212):
+        base = f"http://localhost:{port}"
+        if _atlas_up(base):
+            continue
+        proc = subprocess.Popen([node, cli, "atlas", "--config", cfg,
+                                 "--port", str(port)], cwd=cwd, env=env,
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(60):
+            if _atlas_up(base):
+                break
+            time.sleep(1)
+        else:
+            proc.terminate()
+            continue
+        if _atlas_serves(base, name):
+            print(f"mizuchi-batch: atlas on {base}")
+            return base, proc
+        proc.terminate()
+        sys.exit(f"mizuchi-batch: our own atlas does not know {name} "
+                 "- stale mizuchi-db.json?")
+    sys.exit("mizuchi-batch: no free port for the atlas server "
+             "(tried 3000, 3210-3212)")
 
 
 # Sony's prebuilt Psy-Q SDK libraries ("Library Programs (c) 1993-1997" string;
@@ -1944,28 +2000,18 @@ def cmd_mizuchi_batch(args):
         else:
             print(f"round {rnd}: {len(names)} functions: {', '.join(names)}")
 
-        # rich prompts via the Atlas API (spawn a server if none is running)
-        spawned = None
-        if not _atlas_up():
-            spawned = subprocess.Popen([node, cli, "atlas", "--config", cfg],
-                                       cwd=mizuchi, env=env,
-                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            for _ in range(60):
-                if _atlas_up():
-                    break
-                time.sleep(1)
-            else:
-                sys.exit("mizuchi-batch: atlas server did not come up on :3000")
+        # rich prompts via the Atlas API (reuse a server serving this project,
+        # otherwise spawn our own; _atlas_endpoint loads the project as it probes)
+        base, spawned = _atlas_endpoint(names[0], node, cli, mizuchi, env, cfg)
         try:
-            _http_json("/api/loadProject", {})
             prompts = ROOT / "prompts"
             shutil.rmtree(prompts, ignore_errors=True)
             prompts.mkdir()
             for n in names:
-                prompt = _http_json("/api/buildPrompt", {"functionId": n})["prompt"]
+                prompt = _http_json("/api/buildPrompt", {"functionId": n}, base)["prompt"]
                 asm = (ROOT / "asm" / "funcs" / f"{n}.s").read_text()
                 _http_json("/api/savePrompt",
-                           {"functionName": n, "promptContent": prompt, "asm": asm})
+                           {"functionName": n, "promptContent": prompt, "asm": asm}, base)
         finally:
             if spawned:
                 spawned.terminate()

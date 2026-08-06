@@ -326,6 +326,11 @@ npm start -- atlas --config $CFG            # Decomp Atlas at http://localhost:3
 npm start -- run --config $CFG              # run the pipeline on saved prompts
 ```
 
+An atlas serves one project, so `:3000` may already belong to another decomp on
+this machine. `mizuchi-batch` checks whose functions the running server knows
+and, when they aren't ours, leaves it alone and starts its own on the first free
+port from 3210 (printed as `mizuchi-batch: atlas on http://localhost:3210`).
+
 `include/ctx.h` holds the shared typedefs + GTE macros both Mizuchi and the
 standalone build compile against; the integrator writes matches as
 `#include "ctx.h"` + the code to `src/<name>.c`, and rejects generated code
