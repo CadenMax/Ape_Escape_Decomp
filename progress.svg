@@ -9,21 +9,21 @@
 text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}
 .sub{font-weight:400;font-size:12px}
 </style>
-<text x="0" y="15">331 matched + 412 SDK-linked = 743 / 1,918 · 38.7%</text>
+<text x="0" y="15">332 matched + 412 SDK-linked = 744 / 1,918 · 38.8%</text>
 <text x="770" y="15" text-anchor="end" class="sub">22.0% of decompilable game code</text>
 <clipPath id="r"><rect x="0" y="24" width="770" height="8" rx="4"/></clipPath>
 <g clip-path="url(#r)"><rect x="0" y="24" width="770" height="8" fill="#80808026"/>
-<rect x="0.0" y="24" width="132.9" height="8" fill="#3fb950"/>
-<rect x="132.9" y="24" width="165.4" height="8" fill="#58a6ff"/>
-<rect x="355.7" y="24" width="414.3" height="8" fill="#80808045"/>
+<rect x="0.0" y="24" width="133.3" height="8" fill="#3fb950"/>
+<rect x="133.3" y="24" width="165.4" height="8" fill="#58a6ff"/>
+<rect x="356.1" y="24" width="413.9" height="8" fill="#80808045"/>
 <rect x="770.0" y="24" width="0.0" height="8" fill="#58a6ff70"/>
 </g>
 <g class="f m"><rect x="0" y="42"/></g>
-<text x="15" y="51" class="sub">matched 331</text>
+<text x="15" y="51" class="sub">matched 332</text>
 <g class="f P"><rect x="106" y="42"/></g>
 <text x="121" y="51" class="sub">SDK-linked 412</text>
 <g class="f o"><rect x="231" y="42"/></g>
 <text x="246" y="51" class="sub">open 2.7.2 143</text>
 <g class="f s"><rect x="356" y="42"/></g>
-<text x="371" y="51" class="sub">open 2.8.1 1,032</text>
+<text x="371" y="51" class="sub">open 2.8.1 1,031</text>
 </svg>
