@@ -228,8 +228,11 @@ The pipeline stage shards across `--jobs` concurrent Mizuchi runs (default 3;
 `--jobs 1` keeps Mizuchi's live terminal UI, parallel jobs log to
 `mizuchi-out/jobs/<job>/run.log` instead) and walks the `--models` escalation
 tiers, each tier only seeing the previous one's misses. The default is
-**`claude-fable-5` alone** — a `:N` suffix caps a tier's attempts, and passing
-several comma-separated models restores multi-tier escalation.
+**`claude-opus-5` alone** — a `:N` suffix caps a tier's attempts, and passing
+several comma-separated models restores multi-tier escalation. Opus replaced
+Fable as the default on 2026-08-07 by request; the reasoning below about why a
+single strong tier beats cheap-first escalation was measured on Fable and has
+not been re-measured on Opus.
 
 The cheap-first tier was dropped on 2026-08-06 because the measurements went the
 wrong way. Over a 15-function round, Sonnet spent ~39 attempts for 3 matches and
