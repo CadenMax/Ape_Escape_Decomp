@@ -227,11 +227,18 @@ the batch. The batch refuses to start instead, quoting the auth error.
 The pipeline stage shards across `--jobs` concurrent Mizuchi runs (default 3;
 `--jobs 1` keeps Mizuchi's live terminal UI, parallel jobs log to
 `mizuchi-out/jobs/<job>/run.log` instead) and walks the `--models` escalation
-tiers, each tier only seeing the previous one's misses. The default —
-`claude-sonnet-5:3,claude-fable-5` — gives every pick up to 3 cheap Sonnet
-attempts first, so Fable usage is spent only on the stragglers Sonnet can't
-crack (`--models claude-fable-5` restores single-tier behavior; a `:N` suffix
-caps that tier's attempts).
+tiers, each tier only seeing the previous one's misses. The default is
+**`claude-fable-5` alone** — a `:N` suffix caps a tier's attempts, and passing
+several comma-separated models restores multi-tier escalation.
+
+The cheap-first tier was dropped on 2026-08-06 because the measurements went the
+wrong way. Over a 15-function round, Sonnet spent ~39 attempts for 3 matches and
+never once matched past attempt 1 — every hit was first try, so its retries were
+pure cost. Fable, handed only Sonnet's leftovers, went 0 for 10. A Fable-only
+batch then matched `func_80084C44` on **attempt 3**, a function Sonnet had
+already failed three times. Retries pay off on the strong model and not on the
+cheap one, which is the opposite of what a cheap-first escalation assumes.
+The sample is small; re-measure before assuming it holds at other difficulties.
 
 Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn them
 (`--retry-failed` to reconsider) — but only functions the *strongest* tier

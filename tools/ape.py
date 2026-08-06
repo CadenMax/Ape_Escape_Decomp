@@ -27,10 +27,10 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
                                       verified matches on main (skips the
                                       Psy-Q lib region);
                                       --jobs concurrent pipelines, --models
-                                      escalation tiers (cheap model first, Fable
-                                      only for what it misses); usage-limit
-                                      outages sleep until the reset and their
-                                      picks stay eligible
+                                      escalation tiers (Fable alone by default —
+                                      cheap-first landed nothing on retries);
+                                      usage-limit outages sleep until the reset
+                                      and their picks stay eligible
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
   psyq-match                          identify the Psy-Q lib region against
@@ -2522,9 +2522,11 @@ def main():
     p.add_argument("--rounds", type=int, default=1)
     p.add_argument("--jobs", type=int, default=3,
                    help="concurrent Mizuchi pipelines per pass (default 3; 1 keeps the live UI)")
-    p.add_argument("--models", default="claude-sonnet-5:3,claude-fable-5",
+    p.add_argument("--models", default="claude-fable-5",
                    help="escalation tiers, comma-separated model[:maxRetries]; each tier only "
-                        "attempts what the previous one missed (retries default to mizuchi.yaml's)")
+                        "attempts what the previous one missed (retries default to mizuchi.yaml's). "
+                        "Default is Fable alone — see the README on why the cheap-first tier was "
+                        "dropped")
     p.add_argument("--no-wait-limit", action="store_true",
                    help="abort when the usage limit is hit instead of sleeping until it resets")
     p.add_argument("--names", nargs="*", default=None,
