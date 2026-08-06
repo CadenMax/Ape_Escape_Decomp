@@ -15,7 +15,6 @@ void func_8006FEB4(void) {
 
     var_v1 = 0xF;
     base = (u8 *)&D_800BAFC0;
-    __asm__("" : "=r"(base) : "0"(base));
     var_v0 = (Struct800BAFC0 *)(base + 0x4EC);
     do {
         var_v0->unk4A = 0;

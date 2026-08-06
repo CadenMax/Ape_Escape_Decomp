@@ -14,7 +14,6 @@ void func_8007A364(void) {
 
     var_v1 = 2;
     base = (u8 *)D_800F5150;
-    __asm__("" : "=r"(base) : "0"(base));
     var_v0 = (s32 *)(base + 0x10);
     do {
         *var_v0 = 0;

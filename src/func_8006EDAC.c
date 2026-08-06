@@ -16,7 +16,6 @@ void func_8006EDAC(void) {
 
     var_v1 = 7;
     base = (u8 *)D_800F50D0;
-    __asm__("" : "=r"(base) : "0"(base));
     var_v0 = (Struct800F50D0 *)(base + 0x70);
     do {
         var_v0->unkA = 0;

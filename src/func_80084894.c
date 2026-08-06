@@ -9,7 +9,6 @@ void func_80084894(void) {
 
     var_v1 = 7;
     base = (s8 *) D_800BF378;
-    __asm__("" : "=r"(base) : "0"(base));
     var_v0 = (s32 *) (base + 0x1C);
     do {
         *var_v0 = 0;

@@ -1708,6 +1708,27 @@ def _needs_split_codegen(text):
                 derived.discard(wm.group(1))
         if offset_use and not redefined:
             return True
+    # Fourth form: a constant addend applied as its own instruction right after
+    # the address is formed —
+    #     addiu $r, $r, %lo(sym)
+    #     addiu $r, $r, 0x1C
+    # GCC 2.7.2 builds the address with the assembler's `la` macro, which folds
+    # a constant addend straight into the relocation (`la $r, sym+0x1C`), so it
+    # cannot emit the separate add; only the split-address compiler does. This
+    # is the clear-loop idiom (`p = &global; p += k; do {...} while (--n >= 0);`)
+    # and it needs no offset_use test — the split add alone is the tell. Nine
+    # functions were misrouted here and matched only by wedging an empty
+    # `__asm__("" : "=r"(p) : "0"(p))` barrier in to stop 2.7.2 folding.
+    for i, (op, rest) in enumerate(lines[:-1]):
+        if op != "addiu":
+            continue
+        m = re.match(r"\$(\w+), \$(\w+), %lo\(", rest)
+        if not m or m.group(1) != m.group(2) or m.group(1) == "at":
+            continue
+        nop2, nrest = lines[i + 1]
+        if nop2 == "addiu" and re.match(
+                rf"\${m.group(1)}, \${m.group(1)}, -?(?:0x)?[0-9A-Fa-f]+$", nrest):
+            return True
     # GNU-as div break traps: the assembler's div/divu macro emits a
     # divide-by-zero check (bnez divisor / nop / break 7) and, for signed div,
     # an $at-based -1/0x8000 overflow check ending in break 6. maspsx

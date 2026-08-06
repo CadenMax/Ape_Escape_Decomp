@@ -14,7 +14,6 @@ void func_8006E08C(void) {
 
     i = 7;
     p = (u8 *)&D_800BAF60;
-    __asm__("" : "=r"(p) : "0"(p));
     p = p + 0x54;
     do {
         p[6] = 0;

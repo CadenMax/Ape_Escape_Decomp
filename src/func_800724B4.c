@@ -9,7 +9,6 @@ s32 func_800724B4(void) {
 
     var_v1 = 0xF;
     base = D_800BEF60;
-    __asm__("" : "=r"(base) : "0"(base));
     var_v0 = base + 0xB4;
     do {
         *(s16 *)(var_v0 + 8) = 0;
