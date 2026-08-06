@@ -1,4 +1,46 @@
 {
+ "0x80014260": {
+  "name": "SetRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x800142FC": {
+  "name": "GetRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x80014430": {
+  "name": "DpqColor3",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x800145F0": {
+  "name": "ratan2",
+  "lib": "LIBGTE",
+  "module": "RATAN",
+  "evidence": "module"
+ },
+ "0x80020AD0": {
+  "name": "MemCardStart",
+  "lib": "LIBMCRD",
+  "module": "LIBMCRD",
+  "evidence": "module"
+ },
+ "0x80020B40": {
+  "name": "MemCardStop",
+  "lib": "LIBMCRD",
+  "module": "LIBMCRD",
+  "evidence": "module"
+ },
+ "0x80020B80": {
+  "name": "MemCardExist",
+  "lib": "LIBMCRD",
+  "module": "LIBMCRD",
+  "evidence": "module"
+ },
  "0x80020BE8": {
   "name": "LIBMCRD_LIBMCRD_118",
   "lib": "LIBMCRD",
@@ -2385,6 +2427,72 @@
   "name": "_patch_gte",
   "lib": "LIBGTE",
   "module": "PATCHGTE",
+  "evidence": "module"
+ },
+ "0x80031B4C": {
+  "name": "LIBGTE_PATCHGTE_AC",
+  "lib": "LIBGTE",
+  "module": "PATCHGTE",
+  "evidence": "module-synth"
+ },
+ "0x800A3794": {
+  "name": "DsReadyCallback",
+  "lib": "LIBDS",
+  "module": "DSCB",
+  "evidence": "module"
+ },
+ "0x800A37E0": {
+  "name": "exit",
+  "lib": "LIBC",
+  "module": "A56",
+  "evidence": "module"
+ },
+ "0x800A3800": {
+  "name": "printf",
+  "lib": "LIBC",
+  "module": "C63",
+  "evidence": "module"
+ },
+ "0x800A3820": {
+  "name": "memset",
+  "lib": "LIBC",
+  "module": "C43",
+  "evidence": "module"
+ },
+ "0x800A3840": {
+  "name": "memcpy",
+  "lib": "LIBC",
+  "module": "C42",
+  "evidence": "module"
+ },
+ "0x800A3850": {
+  "name": "strcat",
+  "lib": "LIBC",
+  "module": "C21",
+  "evidence": "module"
+ },
+ "0x800A3860": {
+  "name": "bzero",
+  "lib": "LIBC",
+  "module": "C40",
+  "evidence": "module"
+ },
+ "0x800A3870": {
+  "name": "strcmp",
+  "lib": "LIBC",
+  "module": "C23",
+  "evidence": "module"
+ },
+ "0x800A3898": {
+  "name": "puts",
+  "lib": "LIBC",
+  "module": "A63",
+  "evidence": "module"
+ },
+ "0x800A38B0": {
+  "name": "strncmp",
+  "lib": "LIBC",
+  "module": "C24",
   "evidence": "module"
  }
 }

@@ -1,4 +1,36 @@
 {
+ "0x80014260": {
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "size": 368,
+  "values": {
+   "sectbase:.text": 2147566176,
+   "sectstart:.text": 2147566176,
+   "sectend:.text": 2147566544,
+   "sectbase:.data": 2148224256
+  }
+ },
+ "0x800143E0": {
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "size": 528,
+  "values": {
+   "sectbase:.text": 2147566560,
+   "sectstart:.text": 2147566560,
+   "sectend:.text": 2147567088
+  }
+ },
+ "0x800145F0": {
+  "lib": "LIBGTE",
+  "module": "RATAN",
+  "size": 384,
+  "values": {
+   "sectbase:.text": 2147567088,
+   "sectstart:.text": 2147567088,
+   "sectend:.text": 2147567472,
+   "sectbase:.data": 2148222192
+  }
+ },
  "0x80020AD0": {
   "lib": "LIBMCRD",
   "module": "LIBMCRD",
@@ -1835,6 +1867,109 @@
    "sym:EnterCriticalSection": 2147676720,
    "sym:FlushCache": 2147676848,
    "sym:ExitCriticalSection": 2147676752
+  }
+ },
+ "0x800A3780": {
+  "lib": "LIBDS",
+  "module": "DSCB",
+  "size": 96,
+  "values": {
+   "sectbase:.text": 2148153216,
+   "sectstart:.text": 2148153216,
+   "sectend:.text": 2148153312,
+   "sym:4": 2148497088,
+   "sym:GlobalCallback": 2148497088,
+   "sym:DMACallback": 2147674032
+  }
+ },
+ "0x800A37E0": {
+  "lib": "LIBC",
+  "module": "A56",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2148153312,
+   "sectstart:.text": 2148153312,
+   "sectend:.text": 2148153328
+  }
+ },
+ "0x800A3800": {
+  "lib": "LIBC",
+  "module": "C63",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2148153344,
+   "sectstart:.text": 2148153344,
+   "sectend:.text": 2148153360
+  }
+ },
+ "0x800A3820": {
+  "lib": "LIBC",
+  "module": "C43",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2148153376,
+   "sectstart:.text": 2148153376,
+   "sectend:.text": 2148153392
+  }
+ },
+ "0x800A3840": {
+  "lib": "LIBC",
+  "module": "C42",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2148153408,
+   "sectstart:.text": 2148153408,
+   "sectend:.text": 2148153424
+  }
+ },
+ "0x800A3850": {
+  "lib": "LIBC",
+  "module": "C21",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2148153424,
+   "sectstart:.text": 2148153424,
+   "sectend:.text": 2148153440
+  }
+ },
+ "0x800A3860": {
+  "lib": "LIBC",
+  "module": "C40",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2148153440,
+   "sectstart:.text": 2148153440,
+   "sectend:.text": 2148153456
+  }
+ },
+ "0x800A3870": {
+  "lib": "LIBC",
+  "module": "C23",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2148153456,
+   "sectstart:.text": 2148153456,
+   "sectend:.text": 2148153472
+  }
+ },
+ "0x800A3890": {
+  "lib": "LIBC",
+  "module": "A63",
+  "size": 32,
+  "values": {
+   "sectbase:.text": 2148153488,
+   "sectstart:.text": 2148153488,
+   "sectend:.text": 2148153520
+  }
+ },
+ "0x800A38B0": {
+  "lib": "LIBC",
+  "module": "C24",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2148153520,
+   "sectstart:.text": 2148153520,
+   "sectend:.text": 2148153536
   }
  },
  "__gp0__": 2148257056

@@ -1526,10 +1526,23 @@ def cmd_psyq_match(args):
         return struct.unpack_from("<h", exe, 0x800 + (vaddr - t_addr))[0]
 
     _, funcs, _ = parse_800()
-    targets = sorted(vram_of(f["start_off"]) for f in funcs.values()
-                     if vram_of(f["start_off"]) in PSYQ_LIB_RANGE)
+    # Every function the linker could have taken from a library, not just the
+    # one contiguous run at PSYQ_LIB_RANGE. That window was where the libs
+    # obviously clustered, but a linker is free to place library code anywhere,
+    # and only ~8 of the SDK's 24 libraries turned up inside it — LIBSND,
+    # LIBC/LIBC2, LIBMATH, LIBGS, LIBHMD and LIBSPU were simply never offered
+    # to the matcher. Widening costs only search time: every placement still
+    # has to survive the relink proof, so a coincidence cannot be accepted.
+    # Functions already decompiled into src/ are excluded — a module must not
+    # be relinked over hand-written C.
+    src_funcs = {p.stem for p in (ROOT / "src").glob("func_*.c")}
+    targets = sorted(vram_of(f["start_off"]) for nm, f in funcs.items()
+                     if nm not in src_funcs
+                     and (not args.region_only
+                          or vram_of(f["start_off"]) in PSYQ_LIB_RANGE))
     mods = _psyq_modules(libdir)
-    print(f"psyq-match: {len(mods)} SDK modules, {len(targets)} lib-region functions")
+    scope = "lib-region" if args.region_only else "candidate"
+    print(f"psyq-match: {len(mods)} SDK modules, {len(targets)} {scope} functions")
 
     # two rounds, largest modules first: round 1 establishes exports and
     # solved data symbols, round 2 re-tries ambiguous thunks with the richer
@@ -2548,6 +2561,10 @@ def main():
         "PSYQ_LIBS", str(Path.home() / "ape-tools" / "psyq" / "v45" / "LIB")),
         help="Psy-Q SDK LIB directory (default: ~/ape-tools/psyq/v45/LIB, "
              "the 4.5 set the game's libraries match)")
+    p.add_argument("--region-only", action="store_true",
+                   help="only search the contiguous lib region at "
+                        "PSYQ_LIB_RANGE, as the original pass did, instead of "
+                        "every undecompiled function in the image")
     p.set_defaults(fn=cmd_psyq_match)
 
     p = sub.add_parser("progress")
