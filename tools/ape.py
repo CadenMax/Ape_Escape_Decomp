@@ -2615,7 +2615,7 @@ def main():
     p.add_argument("--models", default="claude-opus-5",
                    help="escalation tiers, comma-separated model[:maxRetries]; each tier only "
                         "attempts what the previous one missed (retries default to mizuchi.yaml's). "
-                        "Default is Fable alone — see the README on why the cheap-first tier was "
+                        "Default is Opus alone — see the README on why the cheap-first tier was "
                         "dropped")
     p.add_argument("--no-wait-limit", action="store_true",
                    help="abort when the usage limit is hit instead of sleeping until it resets")
