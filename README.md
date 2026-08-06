@@ -350,5 +350,10 @@ standalone build compile against; the integrator writes matches as
 `#include "ctx.h"` + the code to `src/<name>.c`, and rejects generated code
 containing `.globl`/`.ent`/`.word` — a function reproduced inside an asm
 block (or as raw data words) is a byte-identical transcription, not a decomp
-(seen with `func_800ABFD0` and `func_8007D590`). Run reports and the Claude
-response cache live in `mizuchi-out/`.
+(seen with `func_800ABFD0` and `func_8007D590`). It also rejects **any inline
+asm** (`__asm__`/`asm(`): a pinned register, a hand-formed `lui %hi`/`addiu
+%lo` address, or an empty `"" : "=r"(x) : "0"(x)` barrier is the model writing
+what the compiler refused to, and usually means the function is in the wrong
+compiler camp (see `func_80084C44` above). The goal is the C the original
+developer wrote, not any source that assembles to the same bytes. Run reports
+and the Claude response cache live in `mizuchi-out/`.
