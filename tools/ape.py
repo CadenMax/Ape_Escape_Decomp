@@ -1674,7 +1674,14 @@ def _needs_split_codegen(text):
                     redefined = True  # self-arithmetic: a live pointer var (loops), 2.7.2's la
                     break
                 else:
-                    break  # unrelated overwrite just ends the base's lifetime
+                    # unrelated overwrite ends the BASE's lifetime, but a
+                    # pointer already derived from it (base+index) can still be
+                    # live and carry the offset accesses that prove the camp —
+                    # the compiler reuses the exhausted base as a scratch
+                    # destination (func_80084C44: lbu $v1 after $v0 = $v1+idx)
+                    derived.discard(base)
+                    if not derived:
+                        break
             elif op2 in ("ori", "addiu") and re.match(r"\$\w+, \$zero, ", rest2):
                 const_regs.add(rest2.split(",")[0].lstrip("$"))
             elif op2 == "lui" and re.match(r"\$\w+, (?!%hi)", rest2):

@@ -18,14 +18,8 @@ typedef struct {
 extern UnkColor D_800B2A10[];
 
 void func_80084C44(UnkStruct80084C44 *arg0, s32 arg1) {
-    register UnkColor *temp __asm__("$3");
-    u8 c;
-
-    __asm__ volatile("lui $3, %hi(D_800B2A10)");
-    c = arg0->unk1;
-    __asm__ volatile("addiu $3, $3, %lo(D_800B2A10)");
-    arg0->unk1 = c | 0x10;
-    arg0->unk23 = temp[arg1].unk0;
-    arg0->unk24 = temp[arg1].unk1;
-    arg0->unk25 = temp[arg1].unk2;
+    arg0->unk1 |= 0x10;
+    arg0->unk23 = D_800B2A10[arg1].unk0;
+    arg0->unk24 = D_800B2A10[arg1].unk1;
+    arg0->unk25 = D_800B2A10[arg1].unk2;
 }
