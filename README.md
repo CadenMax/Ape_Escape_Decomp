@@ -240,8 +240,11 @@ already failed three times. Retries pay off on the strong model and not on the
 cheap one, which is the opposite of what a cheap-first escalation assumes.
 The sample is small; re-measure before assuming it holds at other difficulties.
 
-Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn them
-(`--retry-failed` to reconsider) — but only functions the *strongest* tier
+Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn them.
+`--retry-failed` reconsiders them, but note it *replaces* the list rather than
+bypassing it for one run — the batch rewrites `skip.json` at the end with only
+that run's failures, and `mizuchi-out/` is untracked so git cannot undo it. The
+previous list is copied to `skip.json.bak` first. Only functions the *strongest* tier
 genuinely attempted: picks whose Claude calls all died before emitting any
 code stay eligible, and when the cause is the usage limit the batch sleeps
 until the reported reset time and resumes on its own (`--no-wait-limit`

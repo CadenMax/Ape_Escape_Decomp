@@ -2069,6 +2069,14 @@ def cmd_mizuchi_batch(args):
     skip = set()
     if skip_file.exists() and not args.retry_failed:
         skip = set(json.loads(skip_file.read_text()).get("failed", []))
+    elif skip_file.exists():
+        # --retry-failed starts from an empty set and the run then OVERWRITES
+        # skip.json with only its own failures, so the accumulated list is gone
+        # — 40 entries were lost that way on 2026-08-06. Keep a copy first;
+        # the file is untracked, so git cannot get it back.
+        shutil.copyfile(skip_file, skip_file.with_suffix(".json.bak"))
+        print(f"mizuchi-batch: --retry-failed; previous skip-list saved to "
+              f"{skip_file.with_suffix('.json.bak').relative_to(ROOT)}")
 
     for rnd in range(1, args.rounds + 1):
         print(f"\n===== mizuchi-batch round {rnd}/{args.rounds} =====")
