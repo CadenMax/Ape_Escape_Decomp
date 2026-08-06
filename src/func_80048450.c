@@ -1,15 +1,14 @@
 #include "ctx.h"
 
+typedef struct {
+    u8 pad[0x32];
+    u8 unk32;
+} Struct800E6990;
+
+extern Struct800E6990 D_800E6990;
+
 void func_80048450(void) {
-    __asm__ volatile(
-        "lui $2, %%hi(D_800E6990)\n"
-        "\taddiu $4, $2, %%lo(D_800E6990)\n"
-        "\tlbu $3, 0x32($4)\n"
-        "\taddiu $2, $0, 0x1\n"
-        "\tbne $3, $2, 1f\n"
-        "\tsb $0, 0x32($4)\n"
-        "1:"
-        :
-        :
-    );
+    if (D_800E6990.unk32 == 1) {
+        D_800E6990.unk32 = 0;
+    }
 }

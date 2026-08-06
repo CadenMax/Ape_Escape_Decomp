@@ -1729,6 +1729,18 @@ def _needs_split_codegen(text):
         if nop2 == "addiu" and re.match(
                 rf"\${m.group(1)}, \${m.group(1)}, -?(?:0x)?[0-9A-Fa-f]+$", nrest):
             return True
+    # Fifth form: the %lo add lands in a DIFFERENT register than the %hi —
+    #     lui   $v1, %hi(sym)
+    #     addiu $v0, $v1, %lo(sym)
+    #     lw    $v1, %lo(sym)($v1)
+    # 2.7.2 only reaches a global through the assembler's `la` macro, which
+    # expands on a single register (lui $r,%hi / addiu $r,$r,%lo). Splitting the
+    # pair across two registers — keeping the %hi half live so a load can reuse
+    # it — is only the split-address compiler. func_8008C4BC was matched from
+    # 2.7.2 by writing this shape out by hand in an __asm__ block.
+    if any(m.group(1) != m.group(2) and "at" not in (m.group(1), m.group(2))
+           for m in re.finditer(r"\baddiu\s+\$(\w+), \$(\w+), %lo\(", text)):
+        return True
     # GNU-as div break traps: the assembler's div/divu macro emits a
     # divide-by-zero check (bnez divisor / nop / break 7) and, for signed div,
     # an $at-based -1/0x8000 overflow check ending in break 6. maspsx
