@@ -1750,6 +1750,33 @@ def _needs_split_codegen(text):
     if any(m.group(1) != m.group(2) and "at" not in (m.group(1), m.group(2))
            for m in re.finditer(r"\baddiu\s+\$(\w+), \$(\w+), %lo\(", text)):
         return True
+    # Sixth form: two or more non-save instructions scheduled between the stack
+    # adjust and the `sw $ra` spill. 2.7.2 spills first and computes after; it
+    # will slip at most ONE instruction in front (a register copy of an
+    # argument). Measured across the 146 matched 2.7.2 functions: 145 hoist
+    # nothing, func_80091DD8 hoists exactly one, none hoist two. The split
+    # compiler happily hoists whole argument expressions (func_80087D3C:
+    # xori + sll before the spill).
+    #
+    # Unlike the forms above this is a scheduling *tendency*, not something
+    # 2.7.2 structurally cannot emit, so the threshold is empirical — the
+    # one-instruction case is a real 2.7.2 shape and must stay out of the net.
+    # If a 2.7.2 pick ever turns out to need this, tighten the threshold rather
+    # than deleting the rule.
+    lines2 = re.findall(r"^\s*/\* \w+ \w+ \w+ \*/\s+(\w+)\s*(.*)$", text, re.M)
+    for i, (op, rest) in enumerate(lines2):
+        if op != "addiu" or not re.match(r"\$sp, \$sp, -", rest):
+            continue
+        hoisted = 0
+        for op2, rest2 in lines2[i + 1:]:
+            if op2 == "sw" and rest2.startswith("$ra,"):
+                if hoisted >= 2:
+                    return True
+                break
+            if op2 == "sw" or op2 == "nop":
+                continue  # other register saves are part of the prologue
+            hoisted += 1
+        break
     # GNU-as div break traps: the assembler's div/divu macro emits a
     # divide-by-zero check (bnez divisor / nop / break 7) and, for signed div,
     # an $at-based -1/0x8000 overflow check ending in break 6. maspsx
