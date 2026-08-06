@@ -1968,9 +1968,40 @@ def _open_latest_report():
         print(f"report: {reports[-1]}")
 
 
+def _preflight_claude(node, mizuchi, env):
+    """Abort now if the cached Claude login is dead.
+
+    The Agent SDK retries a 401 internally for ~190 s and then reports nothing
+    useful, so Mizuchi logs it as `TTFT timeout: no API response within
+    180000ms` — identical to a slow model. An expired token therefore looks
+    like bad luck and burns a whole batch (functions x attempts x 180 s) without
+    making a single real call. One cheap query up front tells them apart."""
+    js = ("import {query} from '@anthropic-ai/claude-agent-sdk';"
+          "const q = query({prompt: 'Reply with: ok', options: {maxTurns: 1}});"
+          "for await (const m of q) if (m.type === 'result') {"
+          "  console.log(m.is_error ? 'ERR ' + String(m.result).slice(0, 300) : 'OK');"
+          "  process.exit(0); }"
+          "console.log('ERR stream ended with no result');")
+    try:
+        # a healthy login answers in ~5 s; the wait is long enough for the SDK to
+        # stop retrying and hand over the real error (a 401 takes it ~190 s)
+        p = subprocess.run([node, "--input-type=module", "-e", js], cwd=mizuchi,
+                           env=env, capture_output=True, text=True, timeout=240)
+        out = (p.stdout or p.stderr).strip().splitlines()[-1:] or [""]
+        out = out[0]
+    except subprocess.TimeoutExpired:
+        out = "ERR no response in 240s"
+    if out.startswith("OK"):
+        return
+    sys.exit(f"mizuchi-batch: Claude is not answering - {out}\n"
+             "  every attempt would time out. Log in again (`claude` in a "
+             "terminal, then /login) and rerun.")
+
+
 def cmd_mizuchi_batch(args):
     env, mizuchi, node, cli = _mizuchi_env()
     cfg = str(ROOT / "mizuchi.yaml")
+    _preflight_claude(node, mizuchi, env)
     tiers = _tier_specs(args.models)
     skip_file = ROOT / "mizuchi-out" / "skip.json"
     skip = set()

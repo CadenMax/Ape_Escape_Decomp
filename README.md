@@ -219,6 +219,11 @@ build rich prompts through the Decomp Atlas API → run the pipeline → land ev
 byte-identical-verified match on `main` (plain `match func_XXXXXXXX` commits) →
 open `run-report-*.html` in the browser.
 
+A preflight query runs before the first round: an expired Claude login surfaces
+from the Agent SDK only after ~190 s of retries, which Mizuchi logs as a plain
+`TTFT timeout`, so without the check a dead token quietly fails every attempt in
+the batch. The batch refuses to start instead, quoting the auth error.
+
 The pipeline stage shards across `--jobs` concurrent Mizuchi runs (default 3;
 `--jobs 1` keeps Mizuchi's live terminal UI, parallel jobs log to
 `mizuchi-out/jobs/<job>/run.log` instead) and walks the `--models` escalation
