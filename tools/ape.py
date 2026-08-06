@@ -1674,10 +1674,17 @@ def _needs_split_codegen(text):
         offset_use = redefined = False
         const_regs = set()  # regs holding plain constants (ori/addiu from $zero, raw lui)
         derived = {base}    # base + regs computed from it (index arithmetic, copies)
+        indexed = set()     # of those, the ones formed as base+index at runtime
         for op2, rest2 in lines[i + 1:]:
             # reads happen before the destination is written, so score the
             # offset access first — a load may deref AND redefine in one line
             if any(re.search(rf"0x[1-9a-fA-F][0-9a-fA-F]*\(\${r}\)", rest2) for r in derived):
+                offset_use = True
+            # a base+index register is already proof on its own: 2.7.2 reaches an
+            # indexed global through the $at macro and never materialises the base
+            # into an allocated register, so ANY dereference counts here — including
+            # offset 0, which the nonzero test above misses (func_80097710)
+            if any(re.search(rf"\(\${r}\)", rest2) for r in indexed):
                 offset_use = True
             if op2 not in _NO_DEST_OPS and re.match(rf"\${base},", rest2):
                 am = re.match(rf"\${base}, \${base}, \$(\w+)$", rest2)
@@ -1703,6 +1710,8 @@ def _needs_split_codegen(text):
                     and any(f"${r}" in dm.group(2).split(", ") for r in derived):
                 derived.add(dm.group(1))  # 2.7.2 uses the $at macro for indexed access;
                                           # allocated-reg base+index is split codegen
+                if op2 in ("addu", "add"):
+                    indexed.add(dm.group(1))
             elif op2 not in _NO_DEST_OPS and (wm := re.match(r"\$(\w+),", rest2)):
                 const_regs.discard(wm.group(1))
                 derived.discard(wm.group(1))
