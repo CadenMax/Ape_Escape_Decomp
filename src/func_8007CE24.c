@@ -1,0 +1,18 @@
+#include "ctx.h"
+
+extern s32 D_800F52B0[32];
+
+void func_8007CE24(s32 arg0) {
+    s32 *p;
+    s32 i;
+
+    i = 0;
+    p = D_800F52B0;
+    do {
+        if (*p == arg0) {
+            *p = 0;
+        }
+        i++;
+        p++;
+    } while (i < 32);
+}
