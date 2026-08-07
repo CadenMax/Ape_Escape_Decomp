@@ -1,0 +1,11 @@
+#include "ctx.h"
+
+extern u16 D_800EC2FE;
+
+s32 func_80068BDC(void) {
+    u16 v = D_800EC2FE;
+    if (((u32)(v - 0x46) < 2U) || (v == 0x49) || (v == 0x4A) || (v == 0x4C)) {
+        return 1;
+    }
+    return 0;
+}
