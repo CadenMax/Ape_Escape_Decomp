@@ -1,0 +1,29 @@
+#include "ctx.h"
+
+typedef struct {
+    u16 x, y, z;
+} Vec16_3;
+
+typedef struct {
+    u8 pad[0x16];
+    u16 unk16;
+} UnkStruct8008EBC4;
+
+extern s32 func_8005BBB8(s32);
+extern void func_800878D0(s32);
+extern void func_80087AF8(s32, Vec16_3 *);
+extern u32 D_800EC410[];
+
+s32 func_8008EBC4(UnkStruct8008EBC4 *arg0) {
+    s32 v;
+
+    v = func_8005BBB8(arg0->unk16);
+    if (v >= 0) {
+        if (D_800EC410[0x2040] & 1) {
+            func_800878D0(v);
+        } else {
+            func_80087AF8(v, (Vec16_3 *)arg0);
+        }
+    }
+    return 0;
+}
