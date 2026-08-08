@@ -1,0 +1,57 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+} Sub4;
+
+typedef struct {
+    Sub4 unk0;
+    u32 unk4;
+    u8 unk8[0x10];
+} Struct10;
+
+typedef struct {
+    Sub4 unk0;
+    s32 unk4;
+    u32 unk8;
+} StructC2;
+
+typedef struct {
+    s32 unk00;
+    u8 unk04[0x18];
+    void *unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 unk28[0x1C];
+    u8 unk44[0x2C];
+    u8 unk70[0x10];
+} StructGlobal;
+
+extern StructGlobal D_800E3950;
+
+extern void func_8001231C(void);
+extern void func_80012964(s32);
+extern void func_80012C0C(Struct10 *arg0, s32 arg1);
+extern void func_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
+
+s32 func_800112E4(s32 arg0, s32 arg1) {
+    Struct10 sp10;
+    StructC2 sp28;
+
+    if (D_800E3950.unk00 & 0x10000) {
+        func_8001231C();
+        func_80012964(0);
+    }
+    func_80012C0C(&sp10, arg0);
+    sp28.unk0 = sp10.unk0;
+    sp28.unk4 = arg1;
+    sp28.unk8 = sp10.unk4 >> 11;
+    func_80012360(0xE, &D_800E3950.unk70, &D_800E3950.unk44, 0);
+    func_80012360(2, &sp28, &D_800E3950.unk44, 0);
+    func_80012360(1, 0, &D_800E3950.unk44, 0);
+    func_80012360(0x20, &sp28, &D_800E3950.unk44, 0);
+    return 0;
+}
