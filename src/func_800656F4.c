@@ -1,0 +1,13 @@
+#include "ctx.h"
+
+extern s8 D_800EC392;
+
+s32 func_800656F4(void) {
+    switch (D_800EC392) {
+    case 2:
+    case 5:
+    case 7:
+        return 1;
+    }
+    return 0;
+}
