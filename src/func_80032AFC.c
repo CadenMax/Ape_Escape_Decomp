@@ -1,0 +1,66 @@
+#include "ctx.h"
+
+typedef struct UnkHeader {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u16 unk14;
+    u16 unk16;
+    u16 unk18;
+} UnkHeader;
+
+typedef struct UnkB4E30 {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    void *unkC;
+    u8 unk10[0x18];
+    void *unk28;
+} UnkB4E30;
+
+typedef struct UnkEC2A0 {
+    u8 unk0[0x148];
+    s16 unk148;
+    s8 unk14A;
+    s8 unk14B;
+} UnkEC2A0;
+
+extern UnkB4E30 *D_800B4E30;
+extern UnkEC2A0 D_800EC2A0;
+extern void *D_800F4EA0[];
+
+extern void func_80015AE0(void *, void *);
+
+void func_80032AFC(UnkHeader *arg0) {
+    void *temp;
+
+    if (arg0 == 0) {
+        D_800B4E30 = 0;
+        D_800EC2A0.unk14A = 0;
+        D_800EC2A0.unk14B = 0;
+        D_800EC2A0.unk148 = 0;
+        return;
+    }
+
+    temp = (u32 *)arg0 + arg0->unk4;
+    D_800B4E30->unk0 = temp;
+    D_800F4EA0[0x28] = temp;
+    temp = (u32 *)arg0 + arg0->unk8;
+    D_800B4E30->unk4 = temp;
+    D_800F4EA0[0x29] = temp;
+    temp = (u32 *)arg0 + arg0->unkC;
+    D_800B4E30->unk8 = temp;
+    D_800F4EA0[0x2A] = temp;
+    temp = (u32 *)arg0 + arg0->unk10;
+    D_800B4E30->unkC = temp;
+    D_800F4EA0[0x2B] = temp;
+    func_80015AE0(D_800B4E30->unk10, (u32 *)arg0 + arg0->unk14);
+    D_800B4E30->unk28 = (u32 *)arg0 + arg0->unk18;
+}
