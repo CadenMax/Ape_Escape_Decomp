@@ -1,0 +1,52 @@
+#include "ctx.h"
+
+typedef struct UnkEntry {
+    s8 unk0[0x1C];
+    void *unk1C;
+} UnkEntry;
+
+typedef struct Unk8290 {
+    UnkEntry *unk0;
+    s32 unk4;
+} Unk8290;
+
+extern void *func_8008C0E0(s32);
+extern void func_80032728(void *, s32);
+extern void *D_800A8B30;
+extern Unk8290 D_800A8290[];
+extern u8 D_800E55C0[];
+extern u8 D_800E6A20[];
+extern u8 D_800E6990[];
+extern u8 D_800E6980[];
+extern u8 D_800F51E0[];
+extern u8 D_800EC2A0[];
+
+s32 func_80010B50(s32 arg0) {
+    void *temp;
+    s32 i;
+    u8 *p;
+    u8 *q;
+
+    temp = func_8008C0E0(0x7800);
+    D_800A8B30 = temp;
+    D_800A8290[arg0].unk0->unk1C = temp;
+    i = 0;
+    p = D_800E55C0;
+    while (i < 8) {
+        func_80032728(p, 0x94);
+        i++;
+        p += 0x250;
+    }
+    func_80032728(D_800EC2A0, 0x53);
+    i = 0;
+    q = D_800E6A20;
+    while (i < 0x10) {
+        func_80032728(q, 0x39);
+        i++;
+        q += 0xE4;
+    }
+    func_80032728(D_800E6990, 0x1F);
+    func_80032728(D_800E6980, 4);
+    func_80032728(D_800F51E0, 0x2A);
+    return 0;
+}
