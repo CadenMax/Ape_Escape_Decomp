@@ -1,0 +1,21 @@
+#include "ctx.h"
+
+extern u8 D_800B3700[];
+extern void *func_8008DE48(void *arg0, u16 *arg1);
+
+s32 func_8008DF48(void *arg0, u16 arg1) {
+    u16 sp10;
+    void *p;
+    s32 total;
+
+    p = arg0;
+    total = 0;
+    for (;;) {
+        p = func_8008DE48(p, &sp10);
+        if (sp10 == arg1) {
+            break;
+        }
+        total += D_800B3700[sp10];
+    }
+    return total;
+}
