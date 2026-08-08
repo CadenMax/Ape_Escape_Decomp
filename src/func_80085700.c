@@ -1,0 +1,40 @@
+#include "ctx.h"
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+} Unk800F5150;
+
+extern void func_8004639C(MATRIX *);
+extern void func_800308B0(s32, MATRIX *);
+extern void func_800300D0(MATRIX *, void *, SVECTOR *);
+extern s32 func_80085324(s32, void *, s32, s32);
+extern s32 D_800B2A20[];
+extern Unk800F5150 D_800F5150[];
+
+s32 func_80085700(s32 arg0, void *arg1, s32 arg2) {
+    MATRIX sp10;
+    SVECTOR sp30;
+    SVECTOR *out;
+    s32 *var_s0;
+    Unk800F5150 *var_s1;
+    s32 i;
+
+    if (arg2 != 3) {
+        return func_80085324(arg0, arg1, arg2, 0);
+    }
+    i = 0;
+    out = &sp30;
+    var_s1 = D_800F5150;
+    var_s0 = D_800B2A20;
+    do {
+        func_8004639C(&sp10);
+        func_800308B0(*var_s0, &sp10);
+        var_s0++;
+        i++;
+        func_800300D0(&sp10, arg1, out);
+        func_80085324(arg0, out, 3, var_s1->unk0);
+        var_s1++;
+    } while (i < 3);
+    return 0;
+}
