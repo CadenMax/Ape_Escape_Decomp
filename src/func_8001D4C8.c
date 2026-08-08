@@ -1,0 +1,29 @@
+#include "ctx.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} Unk8001D4C8;
+
+extern s32 D_800EA120[];
+extern s32 D_800EC410;
+extern s32 D_800AE940[];
+
+void func_8001D4C8(Unk8001D4C8 *arg0, s32 count) {
+    s32 i;
+    s32 *dst;
+    s32 base;
+    s32 v;
+
+    dst = D_800EA120;
+    base = D_800EC410;
+    for (i = 0; i < count; i++) {
+        v = base + arg0->unk2;
+        arg0++;
+        v = v % 20;
+        *dst = D_800AE940[v];
+        dst++;
+    }
+}
