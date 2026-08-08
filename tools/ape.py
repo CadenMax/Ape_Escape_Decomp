@@ -30,7 +30,8 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
                                       escalation tiers (Opus alone by default —
                                       cheap-first landed nothing on retries);
                                       usage-limit outages sleep until the reset
-                                      and their picks stay eligible
+                                      and their picks stay eligible; API policy
+                                      refusals are skip-listed (deterministic)
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
   psyq-match                          identify the Psy-Q lib region against
@@ -1871,33 +1872,57 @@ def _pick_functions(count, skip, scores=None):
     return [name for _, _, name in picks[:count]]
 
 
+REFUSAL_MARKER = "appears to violate our Usage Policy"
+
+
 def _attempt_outcomes(names, results_paths):
-    """Which of names died in the given run-results files: dead means every
-    Claude attempt failed as a process error before emitting any code
-    (usage-limit exits and the like), or the function never made it into a
+    """Classify each of names in the given run-results files as dead, refused,
+    or genuinely attempted.
+
+    dead: every Claude attempt failed as a process error before emitting any
+    code (usage-limit exits and the like), or the function never made it into a
     results file at all. Dead picks were never genuinely tried, so they must
     stay off the skip-list — on 2026-07-13 nine rate-limited rounds burned 163
-    easiest-first picks that way. Also reports whether an explicit usage-limit
-    error was seen."""
-    dead, limit_hit, seen = set(), False, set()
+    easiest-first picks that way.
+
+    refused: every attempt came back as an API Usage Policy refusal, with no
+    usage-limit error for that function. Unlike a limit or a process death this
+    is deterministic — the same prompt is refused every time — so keeping it off
+    the skip-list makes the picker re-draw it forever. func_80055DE0 did exactly
+    that for five consecutive rounds on 2026-08-08, burning a pick slot each
+    round. Refused picks are therefore treated as genuine failures and DO get
+    skip-listed; `--retry-failed` reconsiders them if the cause is ever fixed.
+
+    Also reports whether an explicit usage-limit error was seen anywhere."""
+    dead, refused, limit_hit, seen = set(), set(), False, set()
     for path in results_paths:
         for res in json.loads(path.read_text()).get("results", []):
             n = res.get("functionName")
             if n not in names:
                 continue
             seen.add(n)
-            genuine = False
+            genuine = fn_refused = fn_limit = False
             for att in res.get("attempts", []):
                 for p in att.get("pluginResults", []):
                     if p.get("pluginId") != "claude-runner":
                         continue
                     if p.get("status") == "success" or (p.get("data") or {}).get("generatedCode"):
                         genuine = True
-                    elif "hit your limit" in json.dumps(p.get("sections", [])):
-                        limit_hit = True
-            if not genuine:
+                        continue
+                    blob = json.dumps(p.get("sections", []))
+                    if "hit your limit" in blob:
+                        limit_hit = fn_limit = True
+                    elif REFUSAL_MARKER in blob:
+                        fn_refused = True
+            if genuine:
+                continue
+            # a limit anywhere in this function's attempts wins: it may have cut
+            # the run short before a real try, so keep the pick eligible
+            if fn_refused and not fn_limit:
+                refused.add(n)
+            else:
                 dead.add(n)
-    return dead | (set(names) - seen), limit_hit
+    return dead | (set(names) - seen), refused, limit_hit
 
 
 def _limit_reset_seconds(results_paths):
@@ -2157,7 +2182,11 @@ def cmd_mizuchi_batch(args):
                       f"{len(survivors)} function(s)")
                 res = _run_tier(survivors, model, retries, args.jobs,
                                 env, mizuchi, node, cli, f"t{ti}")
-                dead, limit_hit = _attempt_outcomes(set(survivors), res)
+                dead, refused, limit_hit = _attempt_outcomes(set(survivors), res)
+                if refused:
+                    print(f"round {rnd}: {len(refused)} function(s) refused by the API "
+                          f"(deterministic, so skip-listed rather than re-drawn): "
+                          f"{', '.join(sorted(refused))}")
                 if ti == len(tiers) - 1:
                     final_attempted |= set(survivors) - dead
                 if not dead:

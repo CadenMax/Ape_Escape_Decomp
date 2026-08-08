@@ -251,7 +251,18 @@ previous list is copied to `skip.json.bak` first. Only functions the *strongest*
 genuinely attempted: picks whose Claude calls all died before emitting any
 code stay eligible, and when the cause is the usage limit the batch sleeps
 until the reported reset time and resumes on its own (`--no-wait-limit`
-restores the old abort). `--no-merge`
+restores the old abort).
+
+One exception to "died before emitting code stays eligible": an attempt refused
+by the API with *"appears to violate our Usage Policy"* **is** skip-listed. A
+refusal is deterministic — the same prompt is refused on every retry and every
+future round — so keeping it eligible makes the picker re-draw it forever.
+`func_80055DE0` did exactly that for five consecutive rounds on 2026-08-08,
+burning one of the five pick slots each time, and the round summaries reported it
+as "never reached Claude" so it looked like transient breakage. A usage-limit
+error anywhere in that function's attempts still wins and keeps it eligible,
+since a limit can cut a run short before any real try. `--retry-failed`
+reconsiders refusals if the cause is ever addressed. `--no-merge`
 leaves matches on `mizuchi/<name>` branches instead; land them later with
 `python3 tools/ape.py mizuchi-merge`. Auth is the local Claude Code login
 (or `ANTHROPIC_API_KEY`).
