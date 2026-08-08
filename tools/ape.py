@@ -38,8 +38,10 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
                                       SDK 4.5 objects with a relink proof;
                                       writes psyq_names.json (grid tooltips)
                                       + psyq_link.json (gen-link relinks all
-                                      125 modules from the SDK objects at
-                                      build time)
+                                      139 modules from the SDK objects at
+                                      build time); --include-matched --dry-run
+                                      hunts for SDK modules hidden behind
+                                      hand-written C
   progress                            regenerate the README's progress section:
                                       progress.svg (summary bar + legend) and the
                                       interactive per-function grid (hover for
@@ -1536,7 +1538,17 @@ def cmd_psyq_match(args):
     # has to survive the relink proof, so a coincidence cannot be accepted.
     # Functions already decompiled into src/ are excluded — a module must not
     # be relinked over hand-written C.
-    src_funcs = {p.stem for p in (ROOT / "src").glob("func_*.c")}
+    #
+    # That exclusion is a policy, not a safety property (the relink proof still
+    # rejects coincidences either way), and it creates a blind spot: SDK code
+    # that was hand-matched into C early can never be discovered, because the
+    # matcher is not allowed to look at it. LIBGTE:SMP_00 sat that way for
+    # weeks — 10 C files of hand-written GTE asm over a module that relinks
+    # byte-exact. --include-matched lifts the exclusion for a discovery pass;
+    # pair it with --dry-run so the live link map is not overwritten while you
+    # decide which C files to retire.
+    src_funcs = set() if args.include_matched else \
+        {p.stem for p in (ROOT / "src").glob("func_*.c")}
     targets = sorted(vram_of(f["start_off"]) for nm, f in funcs.items()
                      if nm not in src_funcs
                      and (not args.region_only
@@ -1606,18 +1618,49 @@ def cmd_psyq_match(args):
 
     named = [t for t in targets if t in names]
     real = [t for t in named if names[t][3] == "module"]
-    PSYQ_NAMES.write_text(json.dumps(
-        {f"0x{t:08X}": {"name": names[t][0], "lib": names[t][1],
-                        "module": names[t][2], "evidence": names[t][3]}
-         for t in sorted(named)}, indent=1) + "\n")
-    link_out["__gp0__"] = gp0
-    PSYQ_LINK.write_text(json.dumps(
-        dict(sorted(link_out.items())), indent=1) + "\n")
+    if args.dry_run:
+        # sidecar, never the live map: a discovery pass must not change the
+        # build, but its results need to survive for analysis
+        side = PSYQ_LINK.with_suffix(".discovery.json")
+        link_out["__gp0__"] = gp0
+        side.write_text(json.dumps(dict(sorted(link_out.items())), indent=1) + "\n")
+        print(f"psyq-match: DRY RUN — live map untouched, findings in "
+              f"{side.relative_to(ROOT)}")
+    else:
+        PSYQ_NAMES.write_text(json.dumps(
+            {f"0x{t:08X}": {"name": names[t][0], "lib": names[t][1],
+                            "module": names[t][2], "evidence": names[t][3]}
+             for t in sorted(named)}, indent=1) + "\n")
+        link_out["__gp0__"] = gp0
+        PSYQ_LINK.write_text(json.dumps(
+            dict(sorted(link_out.items())), indent=1) + "\n")
     print(f"psyq-match: {len(by_range)} modules relink byte-exact; "
           f"{len(named)}/{len(targets)} functions named "
           f"({len(real)} SDK symbols, {len(named) - len(real)} statics)")
-    print(f"psyq-match: wrote {PSYQ_NAMES.relative_to(ROOT)} and "
-          f"{PSYQ_LINK.relative_to(ROOT)}")
+    if not args.dry_run:
+        print(f"psyq-match: wrote {PSYQ_NAMES.relative_to(ROOT)} and "
+              f"{PSYQ_LINK.relative_to(ROOT)}")
+
+    # discovery pass: report modules that land on hand-written C, since those
+    # are the ones costing real work — each is a C file that could be retired
+    # in favour of a byte-exact SDK relink
+    if args.include_matched:
+        have = {p.stem for p in (ROOT / "src").glob("func_*.c")}
+        blocked = {}
+        for addr, info in link_out.items():
+            if not str(addr).startswith("0x"):
+                continue
+            lo = int(addr, 16)
+            hits = sorted(n for n in have
+                          if lo <= int(n[5:], 16) < lo + info["size"])
+            if hits:
+                blocked[f"{info['lib']}:{info['module']}"] = (addr, hits)
+        print(f"\npsyq-match: {len(blocked)} relinkable module(s) sit on "
+              f"hand-written C:")
+        for mod, (addr, hits) in sorted(blocked.items()):
+            print(f"  {mod:24s} at {addr}  blocked by {len(hits)} C file(s)")
+            for h in hits:
+                print(f"      src/{h}.c")
     missing = [t for t in targets if t not in names]
     if missing:
         print("psyq-match: unmatched: "
@@ -2671,6 +2714,16 @@ def main():
                    help="only search the contiguous lib region at "
                         "PSYQ_LIB_RANGE, as the original pass did, instead of "
                         "every undecompiled function in the image")
+    p.add_argument("--include-matched", action="store_true",
+                   help="also search addresses already decompiled into src/, "
+                        "which the normal pass skips so a module is never "
+                        "relinked over hand-written C. Use for discovery: it "
+                        "finds SDK modules hiding behind early hand-matches "
+                        "and reports which C files block each one. Pair with "
+                        "--dry-run")
+    p.add_argument("--dry-run", action="store_true",
+                   help="report findings without writing psyq_names.json / "
+                        "psyq_link.json")
     p.set_defaults(fn=cmd_psyq_match)
 
     p = sub.add_parser("progress")

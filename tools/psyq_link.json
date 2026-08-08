@@ -1,4 +1,14 @@
 {
+ "0x80012C70": {
+  "lib": "LIBGPU",
+  "module": "P39",
+  "size": 48,
+  "values": {
+   "sectbase:.text": 2147560560,
+   "sectstart:.text": 2147560560,
+   "sectend:.text": 2147560608
+  }
+ },
  "0x80014260": {
   "lib": "LIBAPI",
   "module": "COUNTER",

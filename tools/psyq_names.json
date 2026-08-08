@@ -1,4 +1,10 @@
 {
+ "0x80012C70": {
+  "name": "SetPriority",
+  "lib": "LIBGPU",
+  "module": "P39",
+  "evidence": "module"
+ },
  "0x80014260": {
   "name": "SetRCnt",
   "lib": "LIBAPI",
@@ -11,8 +17,86 @@
   "module": "COUNTER",
   "evidence": "module"
  },
+ "0x80014334": {
+  "name": "StartRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x80014364": {
+  "name": "StopRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x80014398": {
+  "name": "ResetRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x800143E0": {
+  "name": "LightColor",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x80014408": {
+  "name": "DpqColorLight",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
  "0x80014430": {
   "name": "DpqColor3",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8001446C": {
+  "name": "Intpl",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x80014490": {
+  "name": "Square12",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x800144B8": {
+  "name": "Square0",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x800144E0": {
+  "name": "AverageZ3",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x80014500": {
+  "name": "AverageZ4",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x80014524": {
+  "name": "OuterProduct12",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8001457C": {
+  "name": "OuterProduct0",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x800145D4": {
+  "name": "Lzc",
   "lib": "LIBGTE",
   "module": "SMP_00",
   "evidence": "module"
@@ -2437,6 +2521,12 @@
  },
  "0x800A3794": {
   "name": "DsReadyCallback",
+  "lib": "LIBDS",
+  "module": "DSCB",
+  "evidence": "module"
+ },
+ "0x800A37BC": {
+  "name": "DsDataCallback",
   "lib": "LIBDS",
   "module": "DSCB",
   "evidence": "module"
