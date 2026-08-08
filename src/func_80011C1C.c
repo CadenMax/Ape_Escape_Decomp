@@ -1,0 +1,28 @@
+#include "ctx.h"
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u32 unk10[11];
+} Struct3C;
+
+typedef struct {
+    u8 unk0[0x10];
+    Struct3C unk10;
+} StructB7710;
+
+extern StructB7710 D_800B7710;
+
+extern void func_800113CC(s8, s32, u32, void *);
+extern void func_8001256C(s32);
+
+s32 func_80011C1C(s8 arg0, Struct3C *arg1) {
+    func_800113CC(arg0, 0, 1, &D_800B7710);
+    func_8001256C(0);
+    *arg1 = D_800B7710.unk10;
+    func_800113CC(arg0, 1, (arg1->unkC + 0x7FF) >> 11, (void *)arg1->unk8);
+    func_8001256C(0);
+    return 0;
+}
