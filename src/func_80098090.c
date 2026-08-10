@@ -1,0 +1,37 @@
+#include "ctx.h"
+
+typedef struct StageInfo {
+    u8 unk0;
+    u8 unk1[0xF];
+} StageInfo;
+
+extern s32 func_8009772C(s32);
+extern s32 func_800849D4(s32);
+
+s32 func_80098090(s32 arg0) {
+    StageInfo *tbl;
+    s32 start;
+    s32 total;
+    s32 i;
+    s32 count;
+
+    tbl = (StageInfo *)0x80102400;
+    if ((u32)(arg0 - 0x18) < 6U) {
+        start = func_8009772C(0x18);
+        total = tbl[0x18].unk0;
+        for (i = 0x19; i < 0x1E; i++) {
+            total += tbl[i].unk0;
+        }
+        count = 0;
+    } else {
+        start = func_8009772C(arg0);
+        total = tbl[arg0].unk0;
+        count = 0;
+    }
+    for (i = start; i < start + total; i++) {
+        if (func_800849D4(i) != 0) {
+            count++;
+        }
+    }
+    return count;
+}
