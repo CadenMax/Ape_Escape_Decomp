@@ -1,0 +1,45 @@
+#include "ctx.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} Vec4h;
+
+typedef struct {
+    Vec4h vec;
+    s32 unk8;
+} Thing;
+
+extern Thing D_800BAE28;
+extern u16 D_800AE9D0;
+extern u8 D_800B1974[];
+
+extern void func_80069918(s32 arg0, void *arg1);
+extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
+
+void func_8006B1C8(void) {
+    Vec4h sp18;
+
+    if (D_800BAE28.unk8 != 0) {
+        sp18 = D_800BAE28.vec;
+        D_800BAE28.unk8--;
+        if ((D_800BAE28.unk8 & 3) == 0) {
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            sp18.unk2 = D_800BAE28.vec.unk2 - (D_800AE9D0 >> 9);
+            func_800702E4(&sp18, &D_800B1974[0], 1, 0, 0);
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            sp18.unk2 = D_800BAE28.vec.unk2 - (D_800AE9D0 >> 9);
+            func_800702E4(&sp18, &D_800B1974[0x54], 1, 0, 0);
+        }
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        sp18.unk0 = D_800BAE28.vec.unk0 + ((D_800AE9D0 >> 8) - 128);
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        sp18.unk2 = D_800BAE28.vec.unk2 - ((D_800AE9D0 >> 8) * 2);
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        sp18.unk4 = D_800BAE28.vec.unk4 + ((D_800AE9D0 >> 8) - 128);
+        func_80069918(5, &sp18);
+        func_80069918(0x2B, &sp18);
+    }
+}
