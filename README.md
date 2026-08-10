@@ -95,6 +95,51 @@ Then open `build/Recomp Ape Escape (Europe)/Recomp Ape Escape (Europe).cue`
 in DuckStation. The `.sbi` file next to it carries the LibCrypt protection data
 the PAL release checks — keep the three files together.
 
+## Source-level debugging
+
+```sh
+APE_DEBUG=1 bash build.sh           # same bytes, plus DWARF line info
+```
+
+`build/ape.elf` gains `.debug_line`/`.debug_info`, mapping PS1 VRAM addresses to
+`src/*.c` lines:
+
+```
+$ mips-linux-gnu-addr2line -e build/ape.elf -f 0x80035938
+func_80035938
+src/func_80035938.c:37
+```
+
+**`SCES_015.64` is still byte-identical.** `-g` only adds directives, and the
+debug sections are non-alloc so `objcopy -O binary` drops them — which means the
+symbols describe the *retail* executable and can be used against an unmodified
+disc. Step 6 verifies the hash on every debug build rather than assuming it.
+
+Two things have to change together, and both are load-bearing:
+
+- **`cpp` runs without `-P`.** With `-P` the line markers are stripped, so `cc1`
+  numbers everything against the preprocessed `.i` and `.loc` points at line 571
+  of a 26-line file.
+- **`ape.py strip-coff-debug` runs after the assembler pipeline.** The PSX GCCs
+  target COFF, so `-g` emits `.def`/`.scl`/`.endef` records that
+  `mips-linux-gnu-as` rejects. It also removes the `LM<n>`/`$Lb<n>` labels,
+  which is *not* cosmetic — see that subcommand's note in
+  [tools/readme_tool_info.md](tools/readme_tool_info.md).
+
+To use it, run **PCSX-Redux** (it has a GDB server; DuckStation's debugger has
+no GDB remote protocol), point a MIPS GDB at that port, and load
+`build/ape.elf` as the symbol file. VS Code drives it through a `cppdbg` launch
+config with `miDebuggerServerAddress`.
+
+Limits worth knowing before relying on it:
+
+- **Line info only — no locals or types.** Those live in the COFF `.def` records
+  that have to be discarded, so `print someVar` will not work.
+- **`-O2` is mandatory** (it is what makes the build match), so stepping jumps
+  around and variables are optimised into registers.
+- **Only matched functions have source.** The rest are assembly, where you get
+  instruction stepping and registers but no source view.
+
 ## Pinned toolchain (verified byte-identical)
 
 The EXE was not built by a single compiler, so neither is this. `ape.py

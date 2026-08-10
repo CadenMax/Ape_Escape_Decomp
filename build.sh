@@ -29,6 +29,24 @@ done
 
 APE="python3 tools/ape.py"
 
+# --- optional debug build: APE_DEBUG=1 bash build.sh ---
+# Adds DWARF line info to build/ape.elf for source-level breakpoints in a GDB
+# server (PCSX-Redux). The flat SCES_015.64 must still come out byte-identical:
+# -g only adds directives, and the debug sections are non-alloc so objcopy drops
+# them. Step 6 verifies that rather than assuming it. Two changes are needed:
+#   * cpp WITHOUT -P, so its line markers survive and .loc points at src/*.c
+#     instead of at line numbers in the preprocessed .i
+#   * cc1 -g, then strip the COFF-only records the ELF assembler rejects
+APE_DEBUG="${APE_DEBUG:-0}"
+if [ "$APE_DEBUG" = "1" ]; then
+    CPPFLAGS=()            # keep '# line' markers
+    CC1_DEBUG=(-g)
+    echo "== debug build: DWARF line info -> build/ape.elf =="
+else
+    CPPFLAGS=(-P)
+    CC1_DEBUG=()
+fi
+
 ORIG="orig/SCES_015.64"
 if [ ! -f "$ORIG" ]; then
     echo "== extracting original EXE from disc image =="
@@ -49,13 +67,21 @@ for src in src/*.c; do
     set -- $(awk -v b="$base" '$1==b {print; exit}' build/gen/ccconfig.txt)
     [ $# -ge 3 ] || { echo "error: no compiler config for $base" >&2; exit 1; }
     shift; ver="$1"; shift
-    "$APE_TOOLS/gcc-$ver-psx/cpp" -P -undef -nostdinc -I include "$src" -o "build/gen/$base.i"
-    "$APE_TOOLS/gcc-$ver-psx/cc1" "$@" -quiet "build/gen/$base.i" -o "build/gen/$base.cc1.s"
+    "$APE_TOOLS/gcc-$ver-psx/cpp" ${CPPFLAGS[@]+"${CPPFLAGS[@]}"} -undef -nostdinc \
+        -I include "$src" -o "build/gen/$base.i"
+    "$APE_TOOLS/gcc-$ver-psx/cc1" "$@" ${CC1_DEBUG[@]+"${CC1_DEBUG[@]}"} -quiet \
+        "build/gen/$base.i" -o "build/gen/$base.cc1.s"
     if [ "$ver" = "2.8.1" ]; then
         $APE expand-macros < "build/gen/$base.cc1.s" > "build/gen/$base.mas.s"
     else
         "$PY312" "$MASPSX" --aspsx-version=2.79 "build/gen/$base.cc1.s" \
             | $APE fix-delay-slots > "build/gen/$base.mas.s"
+    fi
+    # COFF type records only appear with -g and only survive the 2.8.1 path
+    # (maspsx drops them itself); the ELF assembler cannot parse them
+    if [ "$APE_DEBUG" = "1" ]; then
+        $APE strip-coff-debug < "build/gen/$base.mas.s" > "build/gen/$base.dbg.s"
+        mv "build/gen/$base.dbg.s" "build/gen/$base.mas.s"
     fi
     UNITS+=("build/gen/$base.mas.s")
 done

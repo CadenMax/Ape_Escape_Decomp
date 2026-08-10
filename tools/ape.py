@@ -7,6 +7,9 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   expand-macros                       stdin->stdout asm filter (period-correct gas
                                       div traps + `move`); the cc1 2.8.1 pipeline
   fix-delay-slots                     stdin->stdout asm filter (ASPSX delay-slot fill)
+  strip-coff-debug                    stdin->stdout asm filter: drop the COFF-only
+                                      records cc1 -g emits (the ELF assembler
+                                      rejects them); used by APE_DEBUG=1 build.sh
   cc-config [name]                    which compiler builds a function: `<version>
                                       <flags>`, or one line per src/ unit
                                       (build.sh and mizuchi.yaml read this)
@@ -187,6 +190,42 @@ RE_DS_NOP = re.compile(r"^\s*nop\s*#\s*DEBUG: branch/jump\s*$")
 
 RE_MOVE = re.compile(r"^(\s*)move\t(\$\w+),(\$\w+)\s*$")
 RE_DIV = re.compile(r"^\s*(div|divu|rem|remu)\t(\$\w+),(\$\w+),(\$\w+)\s*$")
+
+
+# ==============================================================================
+# strip-coff-debug: make cc1's -g output assemblable by the ELF assembler
+# ==============================================================================
+# The PSX GCCs target COFF, so -g emits COFF type records (`.def name; .scl N;
+# .type N; .endef`) and COFF block markers (.begin/.bend). GNU as built for
+# elf32-tradlittlemips rejects those outright ("unknown pseudo-op: `.def'").
+#
+# What survives the filter is exactly what ELF understands and what a debugger
+# needs most: the `.file N "path"` table and the `.loc N LINE` markers, which
+# GNU as turns into a real .debug_line section. Types and locals are lost with
+# the .def records — that is a limitation of the COFF-era compiler, not of this
+# filter. Line-level stepping works; `print someLocal` does not.
+#
+# -g does NOT change codegen: with the debug directives and their labels removed
+# the instruction stream is identical to a plain -O2 build, which is why the
+# debug build still produces a byte-identical SCES_015.64. build.sh checks that
+# on every debug build rather than trusting it.
+#
+# The LM<n>/$Lb<n> labels MUST go too, and that is not cosmetic. A label between
+# a jump and the following instruction stops the assembler filling the branch
+# delay slot, so it emits `jr $ra; nop` and keeps the real instruction after —
+# four bytes too many. func_8006617C grew 0x24 -> 0x28 exactly that way and the
+# link failed with a section overlap. Nothing references these labels once the
+# .def records are gone; the .loc directives carry the line info by themselves.
+
+RE_COFF_DEBUG = re.compile(r"^\s*\.(def|begin|bend)\b")
+RE_DEBUG_LABEL = re.compile(r"^(LM\d+|\$L[be]\d+):\s*$")
+
+
+def cmd_strip_coff_debug(_args):
+    for line in sys.stdin.read().splitlines():
+        if RE_COFF_DEBUG.match(line) or RE_DEBUG_LABEL.match(line):
+            continue
+        print(line)
 
 
 def cmd_expand_macros(_args):
@@ -2641,6 +2680,9 @@ def main():
 
     p = sub.add_parser("expand-macros")
     p.set_defaults(fn=cmd_expand_macros)
+
+    p = sub.add_parser("strip-coff-debug")
+    p.set_defaults(fn=cmd_strip_coff_debug)
 
     p = sub.add_parser("fix-delay-slots")
     p.set_defaults(fn=cmd_fix_delay_slots)
