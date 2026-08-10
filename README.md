@@ -101,11 +101,13 @@ the PAL release checks — keep the three files together.
 APE_DEBUG=1 bash build.sh           # same bytes, plus DWARF line info
 ```
 
-`build/ape.elf` gains `.debug_line`/`.debug_info`, mapping PS1 VRAM addresses to
-`src/*.c` lines:
+This writes **`build/ape-debug.elf`** with `.debug_line`/`.debug_info`, mapping
+PS1 VRAM addresses to `src/*.c` lines. It gets its own name deliberately: both
+modes link to `build/ape.elf`, so a later ordinary `bash build.sh` would
+otherwise throw the debug symbols away without saying so.
 
 ```
-$ mips-linux-gnu-addr2line -e build/ape.elf -f 0x80035938
+$ mips-linux-gnu-addr2line -e build/ape-debug.elf -f 0x80035938
 func_80035938
 src/func_80035938.c:37
 ```
@@ -128,7 +130,7 @@ Two things have to change together, and both are load-bearing:
 
 To use it, run **PCSX-Redux** (it has a GDB server; DuckStation's debugger has
 no GDB remote protocol), point a MIPS GDB at that port, and load
-`build/ape.elf` as the symbol file. VS Code drives it through a `cppdbg` launch
+`build/ape-debug.elf` as the symbol file. VS Code drives it through a `cppdbg` launch
 config with `miDebuggerServerAddress`.
 
 Limits worth knowing before relying on it:

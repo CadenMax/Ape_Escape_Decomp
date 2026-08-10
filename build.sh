@@ -109,6 +109,11 @@ done
 "$NM" build/obj/*.o | $APE gen-undefined > build/gen/undefined.ld
 "$LD" -EL -T build/gen/link.ld --entry=0x800A3740 -o build/ape.elf
 "$OBJCOPY" -O binary build/ape.elf build/SCES_015.64
+# the debug ELF gets its own name: both modes link to build/ape.elf, so without
+# this an ordinary `bash build.sh` silently throws the debug symbols away
+if [ "$APE_DEBUG" = "1" ]; then
+    cp build/ape.elf build/ape-debug.elf
+fi
 
 # 5. regenerate Mizuchi pipeline inputs (asm/funcs, build/funcs target objects,
 # build/mizuchi.map) -- incremental, only reassembles what changed
