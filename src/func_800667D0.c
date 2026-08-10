@@ -1,0 +1,52 @@
+#include "ctx.h"
+
+typedef struct {
+    char pad0[0x34];
+    s32 unk34;
+    char pad38[0x5E - 0x38];
+    u16 unk5E;
+    char pad60[0xE0 - 0x60];
+    s32 unkE0;
+    char padE4[0xFC - 0xE4];
+    s16 unkFC;
+    s16 unkFE;
+} Struct800EC2A0;
+
+extern Struct800EC2A0 D_800EC2A0;
+
+extern void func_800878D0(s32);
+extern void func_80064268(s32 arg0);
+extern void func_8001418C(s32, s32, s32);
+extern void func_800689CC(s32 arg0);
+extern void func_8006BFE4(void);
+extern void func_8005E720(s32);
+
+void func_800667D0(void) {
+    if (D_800EC2A0.unk5E == 0x45) {
+        func_8006BFE4();
+        if (D_800EC2A0.unkFC >= 6) {
+            func_8005E720(1);
+            func_8001418C(1, 0xF0, 8);
+            func_80064268(0x18);
+            func_800689CC(9);
+            func_800878D0(0x43);
+        } else {
+            func_8001418C(0, 1, 2);
+            func_800878D0(0x42);
+        }
+    } else if (D_800EC2A0.unkFC >= 6) {
+        func_8005E720(1);
+        func_8001418C(1, 0xF0, 8);
+        D_800EC2A0.unkFE = 0x3C;
+        func_8006BFE4();
+        func_80064268(0x4B);
+        func_800689CC(9);
+        func_800878D0(0x43);
+    } else if (D_800EC2A0.unk34 >= 0x21) {
+        func_8001418C(0, 1, 1);
+        func_800878D0(0x13);
+    } else {
+        func_800878D0(0x12);
+    }
+    D_800EC2A0.unkE0 |= 0x04000000;
+}
