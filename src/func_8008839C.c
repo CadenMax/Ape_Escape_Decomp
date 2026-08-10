@@ -1,0 +1,64 @@
+#include "ctx.h"
+
+typedef struct SoundEntry8 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} SoundEntry8;
+
+typedef struct UnkStruct8008850C {
+    s16 unk0;
+    s16 unk2;
+    s8 pad4[0xC];
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+    s32 unk18;
+} UnkStruct8008850C;
+
+extern SoundEntry8 D_800B2DC8[];
+extern s16 D_800BF730[];
+extern char D_800A635C[];
+extern char D_800A6320[];
+
+extern UnkStruct8008850C *func_800882A8(void);
+extern s16 func_800A3298(s16, s16, s16, s16, s32, s32);
+extern s16 func_800A3238(s32, s32, s32);
+extern void func_800A3800();
+
+s32 func_8008839C(s32 arg0, s32 arg1, s32 arg2) {
+    s16 *tbl;
+    SoundEntry8 *base;
+    SoundEntry8 *p;
+    UnkStruct8008850C *obj;
+    s16 idx;
+    s32 ret;
+
+    idx = arg1 & 0xFFF;
+    tbl = D_800BF730;
+    base = D_800B2DC8;
+    p = &base[idx];
+    if (tbl[p->unk0] >= 0) {
+        obj = func_800882A8();
+        if (obj == 0) {
+            func_800A3800(D_800A635C, idx);
+            return -1;
+        }
+        if (arg0 == 0) {
+            ret = func_800A3238(tbl[p->unk0], p->unk2, p->unk4);
+        } else {
+            ret = func_800A3298(tbl[p->unk0], p->unk2, p->unk4, 1, 1, 0x1000);
+        }
+        if (ret >= 0) {
+            obj->unk0 = arg1;
+            obj->unk10 = arg2;
+            obj->unk2 = ret;
+            obj->unk12 = 1;
+            return ret;
+        }
+        func_800A3800(D_800A6320, idx, D_800B2DC8[idx].unk2, D_800B2DC8[idx].unk4);
+    }
+    return -1;
+}
