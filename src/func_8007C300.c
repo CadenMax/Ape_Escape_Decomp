@@ -1,0 +1,109 @@
+#include "ctx.h"
+
+typedef struct UnkEC410Entry {
+    s8 unk0[16504];
+} UnkEC410Entry;
+
+typedef struct UnkEC410 {
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 pad10[0x80 - 0x10];
+    UnkEC410Entry unk80[1];
+    u8 pad40F8[0x8100 - 0x40F8];
+    s32 unk8100;
+} UnkEC410;
+
+typedef struct Unk800F51E0 {
+    u8 pad0[0x54];
+    s16 unk54;
+} Unk800F51E0;
+
+typedef struct UnkB {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+} UnkB;
+
+typedef struct UnkA {
+    s32 unk0;
+} UnkA;
+
+typedef struct MainStruct {
+    /* 0x00 */ UnkA *unk0;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ UnkB *unk14;
+    /* 0x18 */ s32 unk18[18];
+    /* 0x60 */ s32 unk60[2];
+    /* 0x68 */ s32 unk68[38];
+    /* 0x100 */ s16 unk100;
+} MainStruct;
+
+typedef struct Unk800EC300 {
+    /* 0x00 */ s32 unk0[2];
+    /* 0x08 */ s32 unk8[38];
+} Unk800EC300;
+
+extern UnkEC410 D_800EC410;
+extern Unk800EC300 D_800EC300;
+extern s32 D_800E7DC0[];
+extern Unk800F51E0 D_800F51E0;
+extern s16 D_800F5234;
+extern s32 D_800F5194[];
+
+extern void func_80014AA4(s32 *, s32 *, UnkB *, s32);
+extern void func_80014D90(MainStruct *);
+extern void func_80015524(MainStruct *, s32);
+extern void func_80016A80(MainStruct *);
+extern void func_80017CF4(UnkEC410Entry *, s32 *, MainStruct *);
+extern void func_8007BD98(void);
+extern void func_8001418C(s32, s32, s32);
+extern void func_800689CC(s32);
+extern void func_8004BCBC(void);
+extern void func_8006C704(void *);
+extern void func_8007B3D4(s32);
+
+void func_8007C300(void) {
+    s32 *base;
+    MainStruct *p;
+
+    base = D_800EC300.unk0;
+    p = (MainStruct *)((u8 *)base - 0x60);
+    func_80014AA4(base, D_800EC300.unk8, p->unk14, 0);
+    func_80014D90(p);
+    func_80015524(p, 3);
+    func_80016A80(p);
+    func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, p);
+    func_8007BD98();
+    if (D_800F5234 >= 13) {
+        if ((D_800F5234 % 5) == 0) {
+            func_8001418C(1, 0xC8, 3);
+        }
+    } else if (D_800F5234 >= 4) {
+        func_8001418C(0, 1, 1);
+    }
+    switch (D_800F5234) {
+    case 0x26:
+        func_800689CC(5);
+        func_8004BCBC();
+        func_8006C704(D_800F5194);
+        break;
+    case 0x25:
+        D_800EC410.unk8100 |= 0xE;
+        break;
+    case 9:
+        func_800689CC(6);
+        break;
+    }
+    D_800F51E0.unk54--;
+    if (D_800F51E0.unk54 == 0) {
+        func_8007B3D4(0);
+    }
+}
