@@ -13,3 +13,6 @@
 /mizuchi-out/
 /.mizuchi-*.yaml
 tools/psyq_link.discovery.json
+
+# Prototype/dev disc dump (not project source, never redistribute)
+/Ape Escape (prototype)/
