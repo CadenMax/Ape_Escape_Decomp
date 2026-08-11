@@ -406,12 +406,42 @@ def parse_800(path=None):
     return lines, funcs, off - FILE_BASE
 
 
+# Every symbol carries its VRAM address as a trailing _XXXXXXXX, so a function
+# can be renamed freely as long as the address survives:
+#     func_80017850  ->  Swim_CanDive_80017850
+# That keeps the whole toolchain address-driven with no symbol map to maintain
+# and no way for a name and an address to drift apart. The convention is the one
+# FoxdieTeam/mgs_reversing uses. An underscore before the address is required so
+# a bare 8-hex-digit word is never mistaken for a symbol.
+NAME_ADDR_RE = re.compile(r"_([0-9A-Fa-f]{8})$")
+
+
+def addr_in_name(name):
+    """VRAM address encoded in a symbol name, or None."""
+    m = NAME_ADDR_RE.search(name)
+    return int(m.group(1), 16) if m else None
+
+
+def src_by_addr():
+    """VRAM address -> src/*.c path, keyed on the address suffix in the filename
+    rather than on the filename matching the 800.s symbol. Renaming a matched
+    function (func_800975E4.c -> Lamp_CountGlobalMonkeys_800975E4.c) must not
+    make it look unmatched to the picker, the grid or psyq-match."""
+    out = {}
+    for p in (ROOT / "src").glob("*.c"):
+        a = addr_in_name(p.stem)
+        if a is not None:
+            out[a] = p
+    return out
+
+
 def addr_of(name):
-    m = re.fullmatch(r"func_([0-9A-Fa-f]{8})", name)
-    if not m:
-        sys.exit(f"gen-link: cannot derive a VRAM address from name '{name}' "
-                 "(renamed functions need a symbol map -- not implemented yet)")
-    return int(m.group(1), 16)
+    a = addr_in_name(name)
+    if a is None:
+        sys.exit(f"gen-link: cannot derive a VRAM address from name '{name}' — "
+                 "every function name must end in _XXXXXXXX (its VRAM address), "
+                 "e.g. func_80017850 or Swim_CanDive_80017850")
+    return a
 
 
 # ==============================================================================
@@ -861,7 +891,8 @@ def cmd_extract_func_asm(args):
     elif args.all:
         names = sorted(funcs)
     else:  # default: unmatched only
-        names = sorted(n for n in funcs if not (ROOT / "src" / f"{n}.c").exists())
+        have = src_by_addr()
+        names = sorted(n for n in funcs if addr_in_name(n) not in have)
 
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -913,9 +944,22 @@ def _cc_config_for(name, lines=None, funcs=None):
     else:
         if lines is None:
             lines, funcs, _ = parse_800()
-        if name not in funcs:
-            sys.exit(f"cc-config: {name} not found in 800.s")
-        text = func_asm_text(lines, funcs[name])
+        # src/ may use a renamed symbol (Swim_CanDive_80017850) while 800.s and
+        # asm/funcs/ still use the address form, so fall back to matching on the
+        # address rather than the name
+        key = name
+        if key not in funcs:
+            want = addr_in_name(name)
+            key = next((n for n in funcs
+                        if addr_in_name(n) == want), None) if want is not None else None
+            if key is None:
+                sys.exit(f"cc-config: {name} not found in 800.s (no function at "
+                         f"0x{want:08X})" if want is not None else
+                         f"cc-config: {name} has no address suffix")
+            p2 = ROOT / "asm" / "funcs" / f"{key}.s"
+            if p2.exists():
+                return _cc_config_for(key, lines, funcs)
+        text = func_asm_text(lines, funcs[key])
     ver, flags = CC_CONFIG["split" if _needs_split_codegen(text) else "macro"]
     return f"{ver} {flags}"
 
@@ -1587,7 +1631,7 @@ def cmd_psyq_match(args):
     # pair it with --dry-run so the live link map is not overwritten while you
     # decide which C files to retire.
     src_funcs = set() if args.include_matched else \
-        {p.stem for p in (ROOT / "src").glob("func_*.c")}
+        {f"func_{a:08X}" for a in src_by_addr()}
     targets = sorted(vram_of(f["start_off"]) for nm, f in funcs.items()
                      if nm not in src_funcs
                      and (not args.region_only
@@ -1684,14 +1728,14 @@ def cmd_psyq_match(args):
     # are the ones costing real work — each is a C file that could be retired
     # in favour of a byte-exact SDK relink
     if args.include_matched:
-        have = {p.stem for p in (ROOT / "src").glob("func_*.c")}
+        have = {f"func_{a:08X}" for a in src_by_addr()}
         blocked = {}
         for addr, info in link_out.items():
             if not str(addr).startswith("0x"):
                 continue
             lo = int(addr, 16)
             hits = sorted(n for n in have
-                          if lo <= int(n[5:], 16) < lo + info["size"])
+                          if (addr_in_name(n) or 0) and lo <= addr_in_name(n) < lo + info["size"])
             if hits:
                 blocked[f"{info['lib']}:{info['module']}"] = (addr, hits)
         print(f"\npsyq-match: {len(blocked)} relinkable module(s) sit on "
@@ -1932,14 +1976,14 @@ def _pick_functions(count, skip, scores=None):
             continue  # non-compiler opcodes: data-as-code (trig tables) or hand asm;
                       # either way GCC can never match it, and Claude "matches" these
                       # by dumping raw .word blobs in asm() (func_800ABFD0, 2026-07-13)
-        targets = re.findall(r"\bj(?:al)?\s+func_([0-9A-Fa-f]{8})", text)
+        targets = re.findall(r"\bj(?:al)?\s+\w*_([0-9A-Fa-f]{8})\b", text)
         if any(not 0x80000000 <= int(t, 16) < 0x80200000 for t in targets):
             continue  # jump targets outside PS1 RAM: a data table whose words all
                       # decode as valid j instructions, so no handwritten-instruction
                       # marker to catch it (func_800AA1E0's fake .reloc "match")
         if re.search(r"\bjr\s+\$t\d", text) or re.search(r"\b(mtc0|mfc0|rfe)\b", text):
             continue
-        if int(s.stem[5:], 16) in PSYQ_LIB_RANGE:
+        if (addr_in_name(s.stem) or 0) in PSYQ_LIB_RANGE:
             continue
         # both codegen camps are buildable now (cc-config routes each function
         # to its compiler), but constant-address access is still the fiddliest
@@ -2314,6 +2358,7 @@ def cmd_mizuchi_batch(args):
 
 
 def cmd_mizuchi_status(_args):
+    _SRC_BY_ADDR = src_by_addr()
     """One-shot snapshot of the decompilation loop: is a batch running, how far
     along is the current round, and where things stand overall."""
     def pids_of(pattern):
@@ -2332,7 +2377,7 @@ def cmd_mizuchi_status(_args):
     if prompts:
         states = []
         for n in prompts:
-            if (ROOT / "src" / f"{n}.c").exists():
+            if addr_in_name(n) in _SRC_BY_ADDR:
                 state = "landed"
             elif _branch_ahead(f"mizuchi/{n}"):
                 state = "matched"
@@ -2349,7 +2394,7 @@ def cmd_mizuchi_status(_args):
         for s in (ROOT / "asm" / "funcs").glob("*.s"):
             open_fns += 1
             text = s.read_text()
-            if int(s.stem[5:], 16) in PSYQ_LIB_RANGE:
+            if (addr_in_name(s.stem) or 0) in PSYQ_LIB_RANGE:
                 libbed += 1
             elif "handwritten instruction" in text:
                 handwritten += 1
@@ -2438,11 +2483,12 @@ def cmd_progress(args):
             for v in json.loads(map_json.read_text()).values()
             if v["source"].startswith("Psy-Q"))
 
+    _SRC_BY_ADDR = src_by_addr()
     counts = {"m": 0, "o": 0, "s": 0, "p": 0, "P": 0}
     cells = []
     for n, f in order:
         vram = vram_of(f["start_off"])
-        if (ROOT / "src" / f"{n}.c").exists():
+        if addr_in_name(n) in _SRC_BY_ADDR:
             c = "m"
         elif any(lo <= vram < hi for lo, hi in sdk_extents):
             c = "P"
@@ -2494,8 +2540,8 @@ def cmd_progress(args):
     svg.append("</g>")
 
     named_p = sum(1 for n, c in cells if c == "p"
-                  and re.fullmatch(r"func_[0-9A-Fa-f]{8}", n)
-                  and f"0x{int(n[5:], 16):08X}" in psyq_names)
+                  and addr_in_name(n) is not None
+                  and f"0x{addr_in_name(n):08X}" in psyq_names)
     plabel = f"Psy-Q library {counts['p']:,}"
     if named_p:
         plabel += f" ({named_p:,} named)"
@@ -2525,13 +2571,19 @@ def cmd_progress(args):
         row = []
         for n, c in cells[i:i + cols]:
             tip = f"{n} · {STATUS_LABEL[c]}"
-            if c in "pP" and re.fullmatch(r"func_[0-9A-Fa-f]{8}", n):
-                sdk = psyq_names.get(f"0x{int(n[5:], 16):08X}")
+            if c in "pP" and addr_in_name(n) is not None:
+                sdk = psyq_names.get(f"0x{addr_in_name(n):08X}")
                 if sdk:
                     tip = (f"{n} = {sdk['name']} · {STATUS_LABEL[c]}"
                            + (" (SDK 4.5)" if c == "p" else ""))
             if c == "m":
-                row.append(f'<a href="src/{n}.c" title="{tip}">'
+                # the src file may carry a renamed symbol; link to the real file
+                # and show that name, or the link 404s after any rename
+                sp = _SRC_BY_ADDR.get(addr_in_name(n))
+                fname = sp.name if sp else f"{n}.c"
+                if sp and sp.stem != n:
+                    tip = f"{sp.stem} ({n}) · {STATUS_LABEL[c]}"
+                row.append(f'<a href="src/{fname}" title="{tip}">'
                            f'<img src="{CELL_DIR}/m.svg"></a>')
             else:
                 row.append(f'<img src="{CELL_DIR}/{CELL_FILE[c]}.svg" title="{tip}">')
