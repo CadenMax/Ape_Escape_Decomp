@@ -271,9 +271,15 @@ from the Agent SDK only after ~190 s of retries, which Mizuchi logs as a plain
 `TTFT timeout`, so without the check a dead token quietly fails every attempt in
 the batch. The batch refuses to start instead, quoting the auth error.
 
-The pipeline stage shards across `--jobs` concurrent Mizuchi runs (default 3;
+The pipeline stage shards across `--jobs` concurrent Mizuchi runs (default 6;
 `--jobs 1` keeps Mizuchi's live terminal UI, parallel jobs log to
-`mizuchi-out/jobs/<job>/run.log` instead) and walks the `--models` escalation
+`mizuchi-out/jobs/<job>/run.log` instead). The default was 3 until 2026-08-11.
+Pipelines spend nearly all their time waiting on Claude, not on CPU, so on a
+10-core machine 3 left the box idle **and** caused most of the apparent stalls:
+with 5 picks across 3 shards one shard draws two functions and the round cannot
+close until it finishes, which is why rounds routinely sat flat for 20-40
+minutes with a single pipeline left. At `--jobs >= 5` each pick gets its own
+shard. Raising it does widen the known worktree race below, so it is not free. and walks the `--models` escalation
 tiers, each tier only seeing the previous one's misses. The default is
 **`claude-opus-5` alone** — a `:N` suffix caps a tier's attempts, and passing
 several comma-separated models restores multi-tier escalation. Opus replaced

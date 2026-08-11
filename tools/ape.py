@@ -2724,8 +2724,8 @@ def main():
     p = sub.add_parser("mizuchi-batch")
     p.add_argument("count", nargs="?", type=int, default=10)
     p.add_argument("--rounds", type=int, default=1)
-    p.add_argument("--jobs", type=int, default=3,
-                   help="concurrent Mizuchi pipelines per pass (default 3; 1 keeps the live UI)")
+    p.add_argument("--jobs", type=int, default=6,
+                   help="concurrent Mizuchi pipelines per pass (default 6; 1 keeps the live UI)")
     p.add_argument("--models", default="claude-opus-5",
                    help="escalation tiers, comma-separated model[:maxRetries]; each tier only "
                         "attempts what the previous one missed (retries default to mizuchi.yaml's). "
