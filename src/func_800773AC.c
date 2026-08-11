@@ -1,0 +1,73 @@
+#include "ctx.h"
+
+typedef struct StructA {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    u8 unk10;
+} StructA;
+
+typedef struct StructB {
+    s32 unk0;
+    void *unk4;
+    s32 unk8;
+} StructB;
+
+typedef struct StructC {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} StructC;
+
+extern StructB *D_800B2194;
+extern s32 func_8004F568(StructA *arg0, StructB *arg1);
+extern s32 func_800504B0(void *arg0, s32 arg1, s16 arg2, s32 arg3);
+
+s32 func_800773AC(StructA *arg0, StructC *arg1, StructC *arg2) {
+    StructB *p;
+    s32 dist;
+    s32 dx;
+    s32 dz;
+    s32 temp;
+    s32 mode;
+
+    p = D_800B2194;
+    dist = arg1->unk0 + 0xC;
+    dx = p->unk0 - arg0->unk0;
+    dz = p->unk8 - arg0->unk4;
+    if ((arg0->unk10 == 0x4A) || (arg0->unk10 == 0x4C)) {
+        temp = func_8004F568(arg0, p);
+        if (temp == 0) {
+            return 0;
+        }
+        mode = 2;
+        if (func_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, temp) == 0) {
+            return 0;
+        }
+        if (dz > 0) {
+            arg2->unk8 = dist - dz;
+        } else {
+            arg2->unk8 = -dist - dz;
+        }
+    } else {
+        temp = func_8004F568(arg0, p);
+        if (temp == 0) {
+            return 0;
+        }
+        mode = 1;
+        if (func_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, temp) == 0) {
+            return 0;
+        }
+        if (dx > 0) {
+            arg2->unk0 = dist - dx;
+        } else {
+            arg2->unk0 = -dist - dx;
+        }
+    }
+    return mode;
+}
