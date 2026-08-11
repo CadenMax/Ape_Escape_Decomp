@@ -16,3 +16,6 @@ tools/psyq_link.discovery.json
 
 # Prototype/dev disc dump (not project source, never redistribute)
 /Ape Escape (prototype)/
+
+# US dump, for PAL<->NTSC address porting (not project source)
+/Ape Escape (USA)/
