@@ -1,0 +1,63 @@
+#include "ctx.h"
+
+typedef struct Unk6A10 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u8 unk8;
+    u8 unk9;
+} Unk6A10;
+
+extern Unk6A10 D_800E6A10;
+extern u16 D_800AE9D0;
+
+void func_80048A20(s32 arg0) {
+    u32 rnd;
+
+    if ((D_800E6A10.unk8 == 0) || (arg0 >= (s32)D_800E6A10.unk9)) {
+        D_800E6A10.unk9 = arg0;
+        if (arg0 == 1) {
+            goto lab1;
+        }
+        if (arg0 > 1) {
+            if (arg0 == 2) {
+                goto lab2;
+            }
+        }
+        D_800E6A10.unk8 = 0xA;
+        rnd = D_800AE9D0 * 5 + 1;
+        D_800AE9D0 = rnd;
+        D_800E6A10.unk0 = ((rnd >> 8) & 3) - 2;
+        rnd = D_800AE9D0 * 5 + 1;
+        D_800AE9D0 = rnd;
+        D_800E6A10.unk2 = ((rnd >> 8) & 8) - 4;
+        rnd = D_800AE9D0 * 5 + 1;
+        D_800AE9D0 = rnd;
+        D_800E6A10.unk4 = ((rnd >> 8) & 3) - 2;
+        return;
+    lab1:
+        D_800E6A10.unk8 = 0xB;
+        rnd = D_800AE9D0 * 5 + 1;
+        D_800AE9D0 = rnd;
+        D_800E6A10.unk0 = ((rnd >> 8) & 7) - 4;
+        rnd = D_800AE9D0 * 5 + 1;
+        D_800AE9D0 = rnd;
+        D_800E6A10.unk2 = ((rnd >> 8) & 0x10) - 8;
+        rnd = D_800AE9D0 * 5 + 1;
+        D_800AE9D0 = rnd;
+        D_800E6A10.unk4 = ((rnd >> 8) & 7) - 4;
+        return;
+    lab2:
+        D_800E6A10.unk8 = 0xC;
+        rnd = D_800AE9D0 * 5 + 1;
+        D_800AE9D0 = rnd;
+        D_800E6A10.unk0 = ((rnd >> 8) & 0xF) - 8;
+        rnd = D_800AE9D0 * 5 + 1;
+        D_800AE9D0 = rnd;
+        D_800E6A10.unk2 = ((rnd >> 8) & 0x20) - 0x10;
+        rnd = D_800AE9D0 * 5 + 1;
+        D_800AE9D0 = rnd;
+        D_800E6A10.unk4 = ((rnd >> 8) & 0xF) - 8;
+    }
+}
