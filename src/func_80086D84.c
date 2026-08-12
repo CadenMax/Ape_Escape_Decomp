@@ -1,0 +1,117 @@
+#include "ctx.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+} Unk800BF730;
+
+typedef struct {
+    s16 unk0;
+} UnkHandle;
+
+typedef struct Overlay {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+} Overlay;
+
+typedef struct {
+    u8 unk0[0x8234];
+    Overlay *unk8234;
+    s32 unk8238;
+} Unk800EC410;
+
+extern Unk800BF730 D_800BF730;
+extern UnkHandle D_800BF732;
+extern UnkHandle D_800BF734;
+extern Unk800EC410 D_800EC410;
+extern s32 D_800E3974;
+
+extern s16 func_800A1B3C(s32, s32, s32);
+extern s16 func_800A1D88(void);
+extern void func_800A2110(s32);
+extern void func_800A21D4(s32, s32);
+extern void func_800A350C(s32);
+extern void func_800A2720(s16, s16);
+extern void func_8002E540(s32);
+extern void func_80087460(void);
+extern void func_80087534(void);
+
+s32 func_80086D84(s32 arg0) {
+    s16 handle;
+    Overlay *ov;
+
+    if (arg0 == 1) {
+        handle = func_800A1B3C(0x80154000, 0x80100000, 0x1010);
+        while (func_800A1D88() != 0) {
+        }
+        D_800BF730.unk0 = handle;
+        if (handle >= 0) {
+            func_800A2720(handle, D_800BF730.unk10);
+        }
+        return 0;
+    }
+    if (arg0 == 3) {
+        handle = func_800A1B3C(0x80154000, 0x80146000, 0x41810);
+        while (func_800A1D88() != 0) {
+        }
+        func_800A2110(4);
+        func_800A21D4(10, 10);
+        D_800BF730.unk4 = handle;
+        if (handle >= 0) {
+            func_800A2720(handle, D_800BF730.unk10);
+        }
+        return 0;
+    }
+    if (arg0 == 2) {
+        func_800A350C(1);
+        func_8002E540(0);
+        ov = (Overlay *)0x80146000;
+        D_800BF730.unk2 = -1;
+        D_800BF730.unk4 = -1;
+        D_800BF730.unk6 = -1;
+        D_800BF730.unk16 = -1;
+        D_800EC410.unk8234 = ov;
+        ov->unk14 += (s32)ov;
+        ov->unk18 += (s32)ov;
+        ov->unk1C += (s32)ov;
+        ov->unk20 += (s32)ov;
+        ov->unk24 += (s32)ov;
+        D_800EC410.unk8238 = ov->unk1C;
+        handle = func_800A1B3C(ov->unk20, ov->unk14, 0x41810);
+        while (func_800A1D88() != 0) {
+        }
+        D_800BF732.unk0 = handle;
+        if (D_800EC410.unk8234->unk4 != 0) {
+            handle = func_800A1B3C(D_800EC410.unk8234->unk24, D_800EC410.unk8234->unk18, 0x69010);
+            while (func_800A1D88() != 0) {
+            }
+            D_800BF734.unk0 = handle;
+        }
+        if (D_800BF730.unk4 >= 0) {
+            func_800A2720(D_800BF730.unk4, D_800BF730.unk10);
+        }
+        func_80087460();
+        if (D_800E3974 != 0x35 && D_800E3974 != 0x18 && D_800E3974 != 0x48 && D_800E3974 != 0x57 && D_800E3974 != 0x4E) {
+            func_80087534();
+        }
+    }
+    return 0;
+}
