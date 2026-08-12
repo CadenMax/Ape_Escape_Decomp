@@ -7,9 +7,9 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   expand-macros                       stdin->stdout asm filter (period-correct gas
                                       div traps + `move`); the cc1 2.8.1 pipeline
   fix-delay-slots                     stdin->stdout asm filter (ASPSX delay-slot fill)
-  strip-coff-debug                    stdin->stdout asm filter: drop the COFF-only
-                                      records cc1 -g emits (the ELF assembler
-                                      rejects them); used by APE_DEBUG=1 build.sh
+  stabs-fixup                         stdin->stdout asm filter: hoist cc1 -gstabs+
+                                      output clear of the instruction stream so it
+                                      cannot cost delay slots; APE_DEBUG=1 build.sh
   cc-config [name]                    which compiler builds a function: `<version>
                                       <flags>`, or one line per src/ unit
                                       (build.sh and mizuchi.yaml read this)
@@ -70,6 +70,13 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# Where the build tree lives, relative to ROOT. $APE_BUILD lets the debug build
+# (APE_DEBUG=1 bash build.sh) use build/debug/ instead, so its intermediates and
+# its ELF cannot clobber the ordinary build's. Paths inside the generated linker
+# script have to stay relative -- ld runs from ROOT.
+BUILD_REL = os.environ.get("APE_BUILD", "build")
+BUILD = ROOT / BUILD_REL
 
 # ---- image geometry ---------------------------------------------------------
 VRAM_BASE = 0x80010000
@@ -193,39 +200,115 @@ RE_DIV = re.compile(r"^\s*(div|divu|rem|remu)\t(\$\w+),(\$\w+),(\$\w+)\s*$")
 
 
 # ==============================================================================
-# strip-coff-debug: make cc1's -g output assemblable by the ELF assembler
+# stabs-fixup: keep cc1's -gstabs+ output from changing the instruction stream
 # ==============================================================================
-# The PSX GCCs target COFF, so -g emits COFF type records (`.def name; .scl N;
-# .type N; .endef`) and COFF block markers (.begin/.bend). GNU as built for
-# elf32-tradlittlemips rejects those outright ("unknown pseudo-op: `.def'").
+# The debug build (APE_DEBUG=1) compiles with -gstabs+ rather than -g. -g on
+# these COFF-targeted compilers puts the types and locals in `.def`/`.scl`/
+# `.endef` records that GNU as built for elf32-tradlittlemips rejects outright,
+# so they had to be thrown away and the debug build was line-info-only. stabs
+# rides ordinary `.stabs`/`.stabn` directives that the ELF assembler assembles
+# into .stab/.stabstr, so structs, typedefs, parameters and locals all survive.
 #
-# What survives the filter is exactly what ELF understands and what a debugger
-# needs most: the `.file N "path"` table and the `.loc N LINE` markers, which
-# GNU as turns into a real .debug_line section. Types and locals are lost with
-# the .def records — that is a limitation of the COFF-era compiler, not of this
-# filter. Line-level stepping works; `print someLocal` does not.
+# What does NOT survive contact with the assembler is stabs' *placement*. cc1
+# interleaves the line stabs with the code, and both halves of that break the
+# byte-identical build:
 #
-# -g does NOT change codegen: with the debug directives and their labels removed
-# the instruction stream is identical to a plain -O2 build, which is why the
-# debug build still produces a byte-identical SCES_015.64. build.sh checks that
-# on every debug build rather than trusting it.
+#   * `$LM<n>:` labels. A label between a jump and the following instruction
+#     stops the assembler filling the branch delay slot, so it emits `jr $ra;
+#     nop` and keeps the real instruction after — four bytes too many.
+#   * the `.stabn` directives themselves. Emitting one switches to the .stab
+#     section and back, which flushes the pending delay slot the same way. This
+#     is why dropping the labels alone is not enough: func_8009EB8C still came
+#     out 0xD8 -> 0xDC and the link failed on a section overlap.
 #
-# The LM<n>/$Lb<n> labels MUST go too, and that is not cosmetic. A label between
-# a jump and the following instruction stops the assembler filling the branch
-# delay slot, so it emits `jr $ra; nop` and keeps the real instruction after —
-# four bytes too many. func_8006617C grew 0x24 -> 0x28 exactly that way and the
-# link failed with a section overlap. Nothing references these labels once the
-# .def records are gone; the .loc directives carry the line info by themselves.
+# Both are positional problems, and stabs does not actually need the position:
+# every stab carries its own address operand. So the stabs get hoisted out of
+# the instruction stream to the end of the unit, in unchanged order (order is
+# what gdb's stabs reader cares about — N_SO, then N_FUN, then N_SLINE
+# ascending), and the labels become `LM1 = .` symbol assignments. An assignment
+# pins the symbol to exactly the same address but does not go through the
+# assembler's label path, so it never inhibits reorder.
+#
+# That has to happen at two different points in the pipeline, hence --hide and
+# --show, because maspsx wants the opposite of what the assembler wants:
+#
+#   --hide, straight after cc1. maspsx decides where load-delay nops go by
+#     looking at the next instruction, and it does not recognise `$LM4:` as a
+#     label — the `$` fools it, so it reads the label as the next instruction,
+#     concludes there is no interlock and emits `#nop`. func_80016E88 came out
+#     four bytes short and, worse, missing a real nop. Renaming the debug labels
+#     to `LM4:` is enough: that form maspsx skips correctly, exactly as it
+#     already skips the `$L1:` branch targets around it. The stabs themselves go
+#     to the end of the unit here, out of maspsx's way entirely.
+#   --show, after gen-link and before the assembler, where the label form is
+#     the problem rather than the fix, so the labels become assignments.
+#
+# The result assembles to the same bytes as a plain -O2 build with a full .stab
+# section attached. build.sh checks that on every debug build rather than
+# trusting it.
 
-RE_COFF_DEBUG = re.compile(r"^\s*\.(def|begin|bend)\b")
-RE_DEBUG_LABEL = re.compile(r"^(LM\d+|\$L[be]\d+):\s*$")
+RE_STAB = re.compile(r"^\s*\.stab[sn]\s")
+# only cc1's *debug* labels; $L1/$L2 branch targets must keep their names
+RE_DEBUG_SYM = re.compile(r"\$L(M\d+|BB\d+|BE\d+|scope\d+|text\d+)\b")
+RE_DEBUG_LABEL = re.compile(r"^(L(?:M\d+|BB\d+|BE\d+|scope\d+|text\d+)):\s*$")
+RE_LABEL_ASSIGN = re.compile(r"^L[A-Za-z0-9_]+ = \.$")
+RE_STABS_ARRAY_INDEX = re.compile(r"=ar0;")
+RE_IGNORABLE = re.compile(r"^\s*(#|$)")           # comment or blank
+RE_JUMP = re.compile(r"^\s+(j|jr|jal|jalr|b|b[a-z]{2,4})\s")
 
 
-def cmd_strip_coff_debug(_args):
+def cmd_stabs_fixup(args):
+    body, stabs = [], []
     for line in sys.stdin.read().splitlines():
-        if RE_COFF_DEBUG.match(line) or RE_DEBUG_LABEL.match(line):
+        if args.hide:
+            line = RE_DEBUG_SYM.sub(r"L\1", line)
+            # cc1 types most array subscripts as `ar0;lo;hi;` -- stabs type 0,
+            # which it never defines (it uses the correct `ar1;`, int, only
+            # sometimes). gdb 12 does not tolerate the dangling reference: it
+            # asserts in create_range_type and takes the session down. Type 1 is
+            # int in every unit cc1 emits, so point the subscripts at that.
+            line = RE_STABS_ARRAY_INDEX.sub("=ar1;", line)
+        if RE_STAB.match(line):
+            stabs.append(line.strip())
             continue
-        print(line)
+        m = None if args.hide else RE_DEBUG_LABEL.match(line)
+        body.append(f"{m.group(1)} = ." if m else line)
+
+    # An assignment sitting between an instruction and a following jump still
+    # costs the delay slot: the assembler will not move an instruction across a
+    # symbol pinned to that address, so it fills with nop and the function grows
+    # (7 of 652 units, func_8006617C among them). Hoisting the assignment above
+    # that instruction frees the swap, and the symbol still lands on the jump --
+    # the swap keeps both addresses, it only exchanges what sits at them.
+    # cc1 opens the unit in `.text`, and gen-link moves the function into its own
+    # `.text.<name>` section further down -- so the assignments cc1 emitted before
+    # that point (Ltext0, and LM1 for the function's opening line) land in .text,
+    # which the linker script discards, and resolve to 0. gdb then reads the whole
+    # unit's line table as starting at address 0 and drops it. Move them across.
+    if not args.hide:
+        sect = next((i for i, l in enumerate(body)
+                     if l.lstrip().startswith(".section .text.")), None)
+        if sect is not None:
+            moved = [l for l in body[:sect] if RE_LABEL_ASSIGN.match(l)]
+            body = [l for l in body[:sect] if not RE_LABEL_ASSIGN.match(l)] \
+                + [body[sect]] + moved + body[sect + 1:]
+
+        for i, line in enumerate(body):
+            if not RE_LABEL_ASSIGN.match(line):
+                continue
+            nxt = next((j for j in range(i + 1, len(body))
+                        if not RE_IGNORABLE.match(body[j])), None)
+            if nxt is None or not RE_JUMP.match(body[nxt]):
+                continue
+            prev = next((j for j in range(i - 1, -1, -1)
+                         if not RE_IGNORABLE.match(body[j])), None)
+            if prev is None or RE_LABEL_ASSIGN.match(body[prev]) \
+                    or body[prev].lstrip().startswith("."):
+                continue                          # nothing movable to hoist over
+            body.insert(prev, body.pop(i))
+
+    print("\n".join(body))
+    print("\n".join(stabs))
 
 
 def cmd_expand_macros(_args):
@@ -549,7 +632,7 @@ def _psyq_carveouts(funcs, c_extents, libdir, gp0):
 
 
 def cmd_gen_link(args):
-    gen_dir = ROOT / "build" / "gen"
+    gen_dir = BUILD / "gen"
     gen_dir.mkdir(parents=True, exist_ok=True)
 
     lines, funcs, total = parse_800()
@@ -740,22 +823,22 @@ def cmd_gen_link(args):
     # ---- linker script ----
     ld = [
         "OUTPUT_ARCH(mips)",
-        "INCLUDE build/gen/undefined.ld",
+        f"INCLUDE {BUILD_REL}/gen/undefined.ld",
         "SECTIONS",
         "{",
         f"    . = 0x{VRAM_BASE - FILE_BASE:08X};",
-        "    .header : { build/obj/header.o(.data) }",
+        f"    .header : {{ {BUILD_REL}/obj/header.o(.data) }}",
         f'    ASSERT(. == 0x{VRAM_BASE:08X}, "header must be exactly 0x800 bytes")',
     ]
     for kind, start, end, name in items:
         if kind == "chunk":
-            sec, src = f".text.chunk_{start:08X}", "build/obj/800_split.o"
+            sec, src = f".text.chunk_{start:08X}", f"{BUILD_REL}/obj/800_split.o"
             label = f"chunk_{start:08X}"
         elif kind == "psyq":
-            sec, src = f".text.{name}", "build/obj/psyq_split.o"
+            sec, src = f".text.{name}", f"{BUILD_REL}/obj/psyq_split.o"
             label = name
         else:
-            sec, src = f".text.{name}", f"build/obj/{matched[name]}.o"
+            sec, src = f".text.{name}", f"{BUILD_REL}/obj/{matched[name]}.o"
             label = name
         ld.append(f"    .t_{start:08X} 0x{start:08X} : {{ {src}({sec}) }}")
         ld.append(f'    ASSERT(. == 0x{end:08X}, "SIZE MISMATCH in {label}: expected end 0x{end:08X}")')
@@ -1109,7 +1192,7 @@ def cmd_mizuchi_prep(args):
     lines, funcs, _ = parse_800()
     # gen-link's map.json is the authoritative matched set: merged spimdisasm
     # spans put several functions in one src file, so filenames alone miss some
-    map_json = ROOT / "build" / "gen" / "map.json"
+    map_json = BUILD / "gen" / "map.json"
     if not map_json.exists():
         sys.exit("mizuchi-prep: build/gen/map.json missing -- run build.sh first")
     mapping = json.loads(map_json.read_text())
@@ -2406,7 +2489,7 @@ def cmd_mizuchi_status(_args):
             states.append(f"{n} [{state}]")
         print(f"round: {len(prompts)} functions: " + ", ".join(states))
 
-    map_json = ROOT / "build" / "gen" / "map.json"
+    map_json = BUILD / "gen" / "map.json"
     if map_json.exists():
         mapping = json.loads(map_json.read_text())
         matched = sum(1 for v in mapping.values() if v["source"].startswith("src"))
@@ -2495,7 +2578,7 @@ def cmd_progress(args):
     order = sorted(funcs.items(), key=lambda kv: kv[1]["start_off"])
     psyq_names = json.loads(PSYQ_NAMES.read_text()) if PSYQ_NAMES.exists() else {}
     # extents the build actually links from SDK objects (gen-link's map.json)
-    map_json = ROOT / "build" / "gen" / "map.json"
+    map_json = BUILD / "gen" / "map.json"
     sdk_extents = []
     if map_json.exists():
         sdk_extents = sorted(
@@ -2632,7 +2715,7 @@ def cmd_progress(args):
 
 GAME_DIR = ROOT / "Ape Escape (Europe)"
 SRC_BIN = GAME_DIR / "Ape Escape (Europe).bin"
-BUILT_EXE = ROOT / "build" / "SCES_015.64"
+BUILT_EXE = BUILD / "SCES_015.64"
 # DuckStation ignores [bracketed] suffixes when parsing titles, so the tag goes first
 DISC_NAME = "Recomp Ape Escape (Europe)"  # folder + basename of the .bin/.cue/.sbi
 
@@ -2753,8 +2836,15 @@ def main():
     p = sub.add_parser("expand-macros")
     p.set_defaults(fn=cmd_expand_macros)
 
-    p = sub.add_parser("strip-coff-debug")
-    p.set_defaults(fn=cmd_strip_coff_debug)
+    p = sub.add_parser("stabs-fixup")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--hide", action="store_true",
+                   help="after cc1: rename debug labels out of maspsx's way and "
+                        "park the stabs at the end of the unit")
+    g.add_argument("--show", dest="hide", action="store_false",
+                   help="before the assembler: turn the debug labels into symbol "
+                        "assignments so they cannot cost delay slots")
+    p.set_defaults(fn=cmd_stabs_fixup)
 
     p = sub.add_parser("fix-delay-slots")
     p.set_defaults(fn=cmd_fix_delay_slots)
