@@ -1123,9 +1123,17 @@ def cmd_mizuchi_prep(args):
     matched_ext = sorted((i["vram"], i["vram"] + i["size"])
                          for i in mapping.values() if i["source"].startswith("src"))
 
+    src_entries = [i for i in mapping.values() if i["source"].startswith("src")]
+
     def is_matched(n):
         v = vram_of(funcs[n]["start_off"])
         return any(lo <= v < hi for lo, hi in matched_ext)
+
+    def src_entry(n):
+        """The map.json entry whose address range covers n (handles both renamed
+        symbols and merged spans, where several 800.s functions share one .c)."""
+        v = vram_of(funcs[n]["start_off"])
+        return next(i for i in src_entries if i["vram"] <= v < i["vram"] + i["size"])
     sdk_ext = sorted((i["vram"], i["vram"] + i["size"]) for i in mapping.values()
                      if i["source"].startswith("Psy-Q"))
 
@@ -1178,8 +1186,8 @@ def cmd_mizuchi_prep(args):
     for n, f in sorted(funcs.items(), key=lambda kv: kv[1]["start_off"]):
         vram = vram_of(f["start_off"])
         size = f["end_off"] - f["start_off"]
-        if n in matched:  # source is "src (<base>.c)"; merged spans share a base
-            base = re.match(r"src \((.+)\.c\)", mapping[n]["source"]).group(1)
+        if is_matched(n):  # source is "src (<base>.c)"; merged spans share a base
+            base = re.match(r"src \((.+)\.c\)", src_entry(n)["source"]).group(1)
             obj = f"build/obj/{base}.o"
         elif sdk_linked(n):
             obj = "build/obj/psyq_split.o"
@@ -1190,7 +1198,7 @@ def cmd_mizuchi_prep(args):
     (ROOT / "build" / "mizuchi.map").write_text("\n".join(out) + "\n")
 
     print(f"mizuchi-prep: {len(unmatched)} unmatched ({assembled} objects reassembled), "
-          f"{len(matched)} matched, map -> build/mizuchi.map")
+          f"{sum(1 for n in funcs if is_matched(n))} matched, map -> build/mizuchi.map")
 
 
 # ==============================================================================
