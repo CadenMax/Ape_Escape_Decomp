@@ -1113,7 +1113,19 @@ def cmd_mizuchi_prep(args):
     if not map_json.exists():
         sys.exit("mizuchi-prep: build/gen/map.json missing -- run build.sh first")
     mapping = json.loads(map_json.read_text())
-    matched = {n for n, info in mapping.items() if info["source"].startswith("src")}
+    # Compare by ADDRESS RANGE, not by name. map.json is keyed by the C symbol,
+    # which diverges from the 800.s name as soon as a function is renamed
+    # (globalLamp_MonkeyDetect_800975E4 vs func_800975E4) — comparing names then
+    # reports a matched function as unmatched, regenerates its asm/funcs dump and
+    # the picker re-offers work already done. Ranges also cover merged spimdisasm
+    # spans, where one src file supplies several 800.s functions and only the
+    # first shares the span's name.
+    matched_ext = sorted((i["vram"], i["vram"] + i["size"])
+                         for i in mapping.values() if i["source"].startswith("src"))
+
+    def is_matched(n):
+        v = vram_of(funcs[n]["start_off"])
+        return any(lo <= v < hi for lo, hi in matched_ext)
     sdk_ext = sorted((i["vram"], i["vram"] + i["size"]) for i in mapping.values()
                      if i["source"].startswith("Psy-Q"))
 
@@ -1123,7 +1135,7 @@ def cmd_mizuchi_prep(args):
 
     # SDK-linked functions come from the original Psy-Q objects — nothing to
     # decompile, so no per-function dumps or target objects for them
-    unmatched = sorted(n for n in funcs if n not in matched and not sdk_linked(n))
+    unmatched = sorted(n for n in funcs if not is_matched(n) and not sdk_linked(n))
 
     # per-function asm; drop files for functions that have since been matched
     asm_dir = ROOT / "asm" / "funcs"
