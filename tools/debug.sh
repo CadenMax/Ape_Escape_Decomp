@@ -29,14 +29,18 @@ DISC="${1:-Ape Escape (Europe)/Ape Escape (Europe).cue}"
 [ -f "$DISC" ] || { echo "error: no disc image at $DISC" >&2; exit 1; }
 
 if ! nc -z localhost "$PORT" 2>/dev/null; then
-    # Three things here are not optional. `open -a` rather than running the
+    # Four things here are not optional. `open -a` rather than running the
     # binary: launched straight from a shell with no window server the app dies
     # in ImGui's monitor-list assert. -interpreter: the dynarec does not serve
-    # GDB breakpoints. -exec: nothing on Redux's command line boots the disc, and
-    # until the CPU is actually executing its GDB stub answers every packet with
-    # "timeout", which gdb reports as `Remote replied unexpectedly`.
+    # GDB breakpoints (they simply never fire). -exec: nothing on Redux's command
+    # line boots the disc, and until the CPU is actually executing its GDB stub
+    # answers every packet with "timeout", which gdb reports as `Remote replied
+    # unexpectedly`. -no-trace: Redux's instruction tracer is persisted in
+    # ~/.config/pcsx-redux/pcsx.json, and leaving it on costs everything --
+    # measured, the game does not advance at all and burns a full core, against
+    # full PAL speed at ~60% of one core with it off.
     echo "== starting PCSX-Redux on $DISC =="
-    open -a "$REDUX" --args -interpreter -debugger -gdb-port "$PORT" \
+    open -a "$REDUX" --args -interpreter -no-trace -debugger -gdb-port "$PORT" \
         -loadiso "$PWD/$DISC" -exec "PCSX.resumeEmulator()"
     for _ in $(seq 30); do
         nc -z localhost "$PORT" 2>/dev/null && break

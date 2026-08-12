@@ -163,6 +163,12 @@ Limits worth knowing before relying on it:
   where the register still holds the value.
 - **Only matched functions have source.** The rest are assembly, where you get
   instruction stepping and registers but no source view.
+- **The interpreter is mandatory and the tracer must be off.** Redux's dynarec
+  never fires a GDB breakpoint, so `tools/debug.sh` forces `-interpreter`; that
+  alone still runs the game at full PAL speed at ~45-60% of one core. What does
+  not is Redux's instruction tracer, which is persisted in its own config
+  (`~/.config/pcsx-redux/pcsx.json`) and, measured, stops the game advancing at
+  all while burning a whole core — hence the `-no-trace` on the command line.
 
 ## Pinned toolchain (verified byte-identical)
 
