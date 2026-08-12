@@ -1,0 +1,62 @@
+#include "ctx.h"
+
+typedef struct Struct800BF730 {
+    s8 pad0[6];
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    u16 unk16;
+} Struct800BF730;
+
+typedef struct Struct800EC410 {
+    u8 pad0[0x8128];
+    u16 unk8128;
+} Struct800EC410;
+
+extern Struct800BF730 D_800BF730;
+extern Struct800EC410 D_800EC410;
+extern s32 D_800E3974;
+
+extern s32 func_800874E4(void);
+extern s32 func_8009648C(s32);
+extern void func_800A2508(s16, s16);
+extern void func_800A2BAC(s16);
+extern void func_800A2F1C(s16, s16, s16);
+
+s32 func_80087534(void) {
+    Struct800BF730 *p;
+    u16 mode;
+
+    p = &D_800BF730;
+    if (p->unk6 < 0) {
+        return 0;
+    }
+    if (func_800874E4() != 0) {
+        if (D_800E3974 == 0x46 && func_8009648C(8) == 5) {
+            func_800A2F1C(p->unk6, 0x5A, p->unkE / 3);
+        } else {
+            func_800A2F1C(D_800BF730.unk6, 0x5A, D_800BF730.unkE);
+        }
+    } else {
+        mode = D_800EC410.unk8128;
+        if (mode == 3) {
+            func_800A2F1C(p->unk6, 0x5A, 0x6E);
+        } else if (mode == 8 || mode == 0x10 || (u16) (mode - 0x1D) < 2) {
+            func_800A2BAC(p->unk6);
+            func_800A2508(p->unk6, 0x4B);
+        } else if ((u16) (mode - 9) < 2 || mode == 0x12 || mode == 0x17 ||
+                   mode == 0xC || mode == 0x14 || mode == 0x19) {
+            func_800A2BAC(D_800BF730.unk6);
+            func_800A2508(D_800BF730.unk6, D_800BF730.unkE);
+        } else {
+            func_800A2F1C(p->unk6, 0x5A, 0x4B);
+        }
+    }
+    D_800BF730.unk16 = D_800BF730.unk6;
+    return 0;
+}
