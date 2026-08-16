@@ -11,7 +11,7 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
                                       output clear of the instruction stream so it
                                       cannot cost delay slots; APE_DEBUG=1 build.sh
   cc-config [name]                    which compiler builds a function: `<version>
-                                      <flags>`, or one line per src/ unit
+                                      <flags>`, or one line per src/**/*.c unit
                                       (build.sh and mizuchi.yaml read this)
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
   gen-undefined                       stdin(nm)->stdout linker defs for external syms
@@ -46,9 +46,12 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
                                       hunts for SDK modules hidden behind
                                       hand-written C
   progress                            regenerate the README's progress section:
-                                      progress.svg (summary bar + legend) and the
-                                      interactive per-function grid (hover for
-                                      name, matched cells link to their src/ file)
+                                      one section per code image on the disc
+                                      (tools/images.json) under a whole-disc
+                                      table, with progress.svg (summary bar +
+                                      legend) and the interactive per-function
+                                      grid for the main EXE (hover for name,
+                                      matched cells link to their src/ file)
   build-disc                          playable disc image with the built EXE injected
 
 Compatible with Python 3.9 (system python on macOS).
@@ -505,13 +508,24 @@ def addr_in_name(name):
     return int(m.group(1), 16) if m else None
 
 
+def src_files():
+    """Every C unit in the tree, in a stable order.
+
+    src/ has one directory per code image on the disc (src/main for the boot
+    EXE, src/bns and src/mini1..3 for the overlays -- see tools/images.json), so
+    the search is recursive. Loose .c files directly under src/ are still picked
+    up: a Mizuchi worktree cut before the split writes there, and its match must
+    not silently drop out of the build when the branch lands."""
+    return sorted((ROOT / "src").rglob("*.c"))
+
+
 def src_by_addr():
-    """VRAM address -> src/*.c path, keyed on the address suffix in the filename
-    rather than on the filename matching the 800.s symbol. Renaming a matched
-    function (func_800975E4.c -> Lamp_CountGlobalMonkeys_800975E4.c) must not
-    make it look unmatched to the picker, the grid or psyq-match."""
+    """VRAM address -> src/**/*.c path, keyed on the address suffix in the
+    filename rather than on the filename matching the 800.s symbol. Renaming a
+    matched function (func_800975E4.c -> Lamp_CountGlobalMonkeys_800975E4.c)
+    must not make it look unmatched to the picker, the grid or psyq-match."""
     out = {}
-    for p in (ROOT / "src").glob("*.c"):
+    for p in src_files():
         a = addr_in_name(p.stem)
         if a is not None:
             out[a] = p
@@ -1054,7 +1068,7 @@ def cmd_cc_config(args):
     # every src/ unit, for build.sh. A unit is named for the function it
     # defines; a merged group shares one translation unit and one config.
     lines = funcs = None
-    for src in sorted((ROOT / "src").glob("*.c")):
+    for src in src_files():
         if not (ROOT / "asm" / "funcs" / f"{src.stem}.s").exists() and lines is None:
             lines, funcs, _ = parse_800()
         print(f"{src.stem} {_cc_config_for(src.stem, lines, funcs)}")
@@ -1119,8 +1133,10 @@ def decompme_payload(name, lines, funcs, context):
         "target_asm": asm.strip("\n") + "\n",
         "context": context,
     }
-    src = ROOT / "src" / f"{name}.c"
-    if src.exists():  # share the current attempt; ctx.h arrives as `context`
+    # by address, not by path: the unit lives under its image's directory
+    # (src/main/...) and may carry a renamed symbol
+    src = src_by_addr().get(addr_in_name(name))
+    if src is not None:  # share the current attempt; ctx.h arrives as `context`
         code = [l for l in src.read_text().splitlines() if l.strip() != '#include "ctx.h"']
         payload["source_code"] = "\n".join(code).strip("\n") + "\n"
     return payload
@@ -1843,10 +1859,12 @@ def cmd_psyq_match(args):
                 blocked[f"{info['lib']}:{info['module']}"] = (addr, hits)
         print(f"\npsyq-match: {len(blocked)} relinkable module(s) sit on "
               f"hand-written C:")
+        by_addr = src_by_addr()
         for mod, (addr, hits) in sorted(blocked.items()):
             print(f"  {mod:24s} at {addr}  blocked by {len(hits)} C file(s)")
             for h in hits:
-                print(f"      src/{h}.c")
+                p = by_addr.get(addr_in_name(h))
+                print(f"      {p.relative_to(ROOT) if p else f'src/{h}.c'}")
     missing = [t for t in targets if t not in names]
     if missing:
         print("psyq-match: unmatched: "
@@ -2555,6 +2573,13 @@ def cmd_mizuchi_merge(_args):
 # build.sh runs this after every verified build, but only in the main checkout:
 # Mizuchi worktrees commit with `git add -A`, and per-branch grid deltas would
 # collide when the match branches are cherry-picked onto main.
+#
+# The section is per IMAGE, not just per function: the disc carries the boot EXE
+# plus four overlays (tools/images.json), and the overlays hold twice the code
+# the main EXE does, so a bare main-EXE percentage reads far more finished than
+# the disc is. Each image gets its own section with its disc facts and status;
+# only images with `grid: true` (i.e. a committed disassembly to enumerate) get
+# a function grid, the rest state what blocks them.
 
 GRID_BEGIN = "<!-- progress-grid:begin -- generated by `ape.py progress`, do not edit -->"
 GRID_END = "<!-- progress-grid:end -->"
@@ -2571,6 +2596,64 @@ CELL_RECTS = {
 STATUS_LABEL = {"m": "matched", "o": "open (GCC 2.7.2)",
                 "s": "open (GCC 2.8.1)", "p": "Psy-Q library",
                 "P": "linked from Psy-Q SDK 4.5 objects"}
+IMAGES_JSON = ROOT / "tools" / "images.json"
+
+
+def images():
+    """Every code image on the disc, from tools/images.json, in disc order."""
+    return json.loads(IMAGES_JSON.read_text())["images"]
+
+
+def _image_sections(done_by_key, grid_html):
+    """Overview table + one '###' section per image, for the README block.
+
+    done_by_key maps an image key to (done, total) where the build knows both
+    (only the main EXE today). Every other image reports the number of C units
+    sitting in its src/ directory, so a section starts moving the moment work
+    lands there, without this file needing an edit."""
+    rows, sections = [], []
+    disc_size = disc_funcs = disc_done = 0
+    for img in images():
+        src_dir = ROOT / img["src"]
+        n_src = len(list(src_dir.rglob("*.c"))) if src_dir.exists() else 0
+        done, total = done_by_key.get(img["key"], (n_src, img["funcs"]))
+        approx = "" if img.get("funcs_exact") else "≈"
+        disc_size += img["size"]
+        disc_funcs += img["funcs"]
+        disc_done += done
+        heading = f"`{img['file']}` — {img['title'].lower()}"
+        pct = f"**{done / total:.1%}**" if done else "—"
+        name = f"[`{img['file']}`](#{_anchor(heading)})"
+        rows.append(f"| {name} | {img['title'].lower()} | {img['size']:,} B "
+                    f"| {approx}{img['funcs']:,} | {pct} | [`{img['src']}/`]({img['src']}) |")
+
+        facts = [f"LBA {img['lba']:,}", f"{img['size']:,} bytes",
+                 f"{img['words']:,} instruction words",
+                 f"{approx}{img['funcs']:,} functions"]
+        if img["load"]:
+            facts.insert(2, f"loads at {img['load']}")
+            facts.insert(3, f"entry {img['entry']}")
+        body = [f"### {heading}", "",
+                f"{img['blurb']} Source in [`{img['src']}/`]({img['src']}).", "",
+                "<sub>" + " · ".join(facts) + "</sub>", "",
+                f"**Status: {img['status']}.** {img['notes']}", ""]
+        if img.get("grid"):
+            body += ["![Decompilation progress](progress.svg)", "", grid_html, ""]
+        sections.append("\n".join(body))
+
+    rows.append(f"| **whole disc** | | **{disc_size:,} B** | ≈{disc_funcs:,} "
+                f"| **{disc_done / disc_funcs:.1%}** | |")
+    table = ["| image | role | size | functions | done | source |",
+             "|---|---|---|---|---|---|"] + rows
+    return "\n".join(table) + "\n\n" + "\n".join(sections)
+
+
+def _anchor(heading):
+    """GitHub's heading anchor: lowercase, drop everything but word chars,
+    spaces and hyphens (backticks, dots and the em dash go), spaces to hyphens.
+    The em dash sits between two spaces, so those collapse to a double hyphen —
+    that is what GitHub emits, and a hand-written single hyphen would 404."""
+    return re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
 
 
 def cmd_progress(args):
@@ -2686,13 +2769,17 @@ def cmd_progress(args):
                 fname = sp.name if sp else f"{n}.c"
                 if sp and sp.stem != n:
                     tip = f"{sp.stem} ({n}) · {STATUS_LABEL[c]}"
-                row.append(f'<a href="src/{fname}" title="{tip}">'
+                href = sp.relative_to(ROOT).as_posix() if sp else f"src/main/{fname}"
+                row.append(f'<a href="{href}" title="{tip}">'
                            f'<img src="{CELL_DIR}/m.svg"></a>')
             else:
                 row.append(f'<img src="{CELL_DIR}/{CELL_FILE[c]}.svg" title="{tip}">')
         rows_html.append("".join(row))
-    block = (f"{GRID_BEGIN}\n![Decompilation progress](progress.svg)\n\n"
-             "<sub>" + "<br>\n".join(rows_html) + "</sub>\n" + GRID_END)
+    grid_html = "<sub>" + "<br>\n".join(rows_html) + "</sub>"
+
+    block = (GRID_BEGIN + "\n"
+             + _image_sections({"main": (done, total)}, grid_html)
+             + GRID_END)
 
     readme_path = ROOT / "README.md"
     readme = readme_path.read_text()

@@ -67,11 +67,18 @@ rm -rf "$OUT/gen" "$OUT/obj"
 mkdir -p "$OUT/gen" "$OUT/obj"
 
 # 1. C -> asm with the per-function pipeline (one function per file -- see README).
+# Unit basenames are unique tree-wide (each ends in its VRAM address), so the
+# flat $OUT/gen intermediates cannot collide across image directories.
 # cc-config is read once (it parses 800.s) into a lookup file; bash 3.2 on macOS
 # has no associative arrays, so build.sh looks each unit up with awk.
 $APE cc-config > "$OUT/gen/ccconfig.txt"
+# src/ has one directory per code image on the disc (src/main is the boot EXE,
+# the overlays sit beside it -- tools/images.json), so the sweep is recursive.
+# Only src/main has units today; a loose .c left directly under src/ by an older
+# Mizuchi worktree is still picked up, so a landing match cannot go missing.
+SRCS=$(find src -name '*.c' | sort)
 UNITS=()
-for src in src/*.c; do
+for src in $SRCS; do
     base="$(basename "$src" .c)"
     # set -- splits the config into $1=version, $2..=flags (see mizuchi.yaml)
     set -- $(awk -v b="$base" '$1==b {print; exit}' "$OUT/gen/ccconfig.txt")
@@ -110,7 +117,7 @@ $APE gen-link "${UNITS[@]}"
 if [ -f "$OUT/gen/psyq_split.s" ]; then
     "$AS" -EL -march=r3000 -G0 -I include -o "$OUT/obj/psyq_split.o" "$OUT/gen/psyq_split.s"
 fi
-for src in src/*.c; do
+for src in $SRCS; do
     base="$(basename "$src" .c)"
     unit="$OUT/gen/${base}_split.s"
     # stabs has to be lifted out of the instruction stream before it reaches the
