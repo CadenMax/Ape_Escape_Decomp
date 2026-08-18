@@ -8,7 +8,8 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   image-vars [KEY]                    shell vars describing an image (build.sh)
 
 $APE_IMAGE selects which code image every geometry-reading subcommand works on
-(main by default; build.sh exports it from its `image` argument). Overlay output
+(main by default; build.sh takes it from its `image` argument, falling back to an
+inherited $APE_IMAGE -- it used to export `main` over the caller's). Overlay output
 is kept separate from the main EXE's -- asm/funcs.<key>/ and $APE_BUILD -- because
 mizuchi-prep deletes any per-function dump not belonging to the image it preps.
   disasm --image KEY [--verify]       disassemble a code image to asm/<key>.s
@@ -2744,8 +2745,12 @@ def cmd_mizuchi_batch(args):
     for rnd in range(1, args.rounds + 1):
         print(f"\n===== mizuchi-batch round {rnd}/{args.rounds} =====")
 
-        # fresh baseline: byte-identical build + regenerated asm/funcs, objects, map
-        subprocess.run(["bash", "build.sh"], cwd=ROOT, check=True)
+        # fresh baseline: byte-identical build + regenerated asm/funcs, objects, map.
+        # The image key is explicit: without it build.sh defaults to main, so the
+        # baseline rebuilt SCES_015.64 while the picker drew MINI3 functions, and
+        # asm/funcs.<img> was never re-prepped -- leaving every function matched
+        # this round still in the pool for the next one to draw again.
+        subprocess.run(["bash", "build.sh", IMAGE_KEY], cwd=ROOT, check=True)
         # refresh index (incremental) so prompts use up-to-date examples
         subprocess.run([node, cli, "index-codebase", "--config", cfg],
                        cwd=mizuchi, env=env, check=True)

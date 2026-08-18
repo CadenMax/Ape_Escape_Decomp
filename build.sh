@@ -34,7 +34,11 @@ for tool in "$APE_TOOLS/gcc-2.7.2-psx/cc1" "$APE_TOOLS/gcc-2.8.1-psx/cc1" \
 done
 
 # --- which image ($APE_IMAGE reaches every ape.py subcommand) ---
-IMAGE="${1:-main}"
+# The positional arg wins, but an inherited $APE_IMAGE is honoured when it is
+# absent: this export used to clobber the caller's $APE_IMAGE with "main", so
+# `APE_IMAGE=mini3 <anything that shells out to build.sh>` silently built the
+# main EXE (mizuchi-batch's per-round baseline did exactly that).
+IMAGE="${1:-${APE_IMAGE:-main}}"
 export APE_IMAGE="$IMAGE"
 eval "$(python3 tools/ape.py image-vars "$IMAGE")"   # ORIG_FILE, ENTRY, SRC_DIR
 

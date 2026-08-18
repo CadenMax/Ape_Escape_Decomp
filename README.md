@@ -566,7 +566,7 @@ mix codegen styles):
   C units yet, that is asm plus 87/78/51 relinked Psy-Q modules. `$APE_IMAGE`
   carries the choice into every ape.py subcommand, where `select_image()` rebinds
   the geometry globals rather than threading a parameter through a dozen call
-  sites. Four things had to be fixed to get there, and only one showed up as an
+  sites. Five things had to be fixed to get there, and only one showed up as an
   obvious error:
 
   - `mizuchi-prep` deletes any per-function dump that is not part of the image it
@@ -588,6 +588,17 @@ mix codegen styles):
     and overlapped the next section by exactly 8 bytes. MINI2 and MINI3 happened
     to land on 16-byte boundaries and passed, so two of three images building
     cleanly proved nothing.
+  - `build.sh` **clobbered the caller's `$APE_IMAGE`**: it read the image from
+    `${1:-main}` and then exported that, so an inherited `APE_IMAGE=mini3` was
+    overwritten with `main` by the very variable meant to carry it. Nothing
+    failed — both builds are byte-identical, so it just built the wrong image and
+    said MATCH. `mizuchi-batch`'s per-round baseline calls `bash build.sh` with
+    no argument, so an overlay batch rebuilt SCES_015.64 each round and never
+    re-prepped `asm/funcs.<key>/`; since the picker's pool is that directory
+    minus the skip-list, and nothing else removes a landed match from it, every
+    function matched in round 1 was still there for round 2 to draw again. The
+    positional argument still wins; `$APE_IMAGE` is now the fallback, and the
+    batch passes its image key explicitly.
 
   Worth knowing before planning overlay work: the minigames' code is **not**
   simpler than the main game's. Measured medians are 52 (MINI1), 60 (MINI2) and
