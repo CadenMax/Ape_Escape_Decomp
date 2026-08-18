@@ -5,6 +5,9 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
 
   extract-disc <image.bin> <outdir>   pull the boot EXE out of the disc image
                                       (--all also carves the overlays by LBA)
+  disasm --image KEY [--verify]       disassemble a code image to asm/<key>.s
+                                      (spimdisasm), --verify proves it
+                                      reassembles byte-identical
   expand-macros                       stdin->stdout asm filter (period-correct gas
                                       div traps + `move`); the cc1 2.8.1 pipeline
   fix-delay-slots                     stdin->stdout asm filter (ASPSX delay-slot fill)
@@ -69,6 +72,7 @@ import re
 import shutil
 import struct
 import subprocess
+import tempfile
 import sys
 import time
 import urllib.error
@@ -921,9 +925,15 @@ def cmd_gen_link(args):
 # address reproduces the original bytes exactly. Reads `nm` output for ALL
 # objects (a symbol undefined in one object may be defined in another).
 
-def cmd_gen_undefined(_args):
+def _gen_undefined_text(nm_output, lo=None, hi=None):
+    """Linker defs for every address-named symbol the objects reference but do
+    not define. Shared by gen-link's build step and `disasm --verify`; lo/hi
+    bound the "unlabeled interior address" count only (it is a diagnostic --
+    the name encodes the address correctly either way)."""
+    lo = VRAM_BASE if lo is None else lo
+    hi = IMAGE_END if hi is None else hi
     undefined, defined = set(), set()
-    for line in sys.stdin:
+    for line in nm_output.splitlines():
         parts = line.split()
         if len(parts) < 2:
             continue
@@ -937,7 +947,7 @@ def cmd_gen_undefined(_args):
             bad.append(f"{name}: no address in name; cannot synthesize")
             continue
         addr = int(m.group(1), 16)
-        if VRAM_BASE <= addr < IMAGE_END:
+        if lo <= addr < hi:
             inside += 1  # unlabeled interior address; name still encodes it correctly
         defs[name] = addr
 
@@ -946,11 +956,15 @@ def cmd_gen_undefined(_args):
             print(f"gen-undefined: {b}", file=sys.stderr)
         sys.exit(1)
 
-    print("/* auto-generated: address-named symbols with no definition in the dump */")
-    for name in sorted(defs):
-        print(f"{name} = 0x{defs[name]:08X};")
+    out = ["/* auto-generated: address-named symbols with no definition in the dump */"]
+    out += [f"{name} = 0x{defs[name]:08X};" for name in sorted(defs)]
     print(f"gen-undefined: synthesized {len(defs)} symbols "
           f"({inside} unlabeled in-image addresses)", file=sys.stderr)
+    return "\n".join(out) + "\n"
+
+
+def cmd_gen_undefined(_args):
+    sys.stdout.write(_gen_undefined_text(sys.stdin.read()))
 
 
 # ==============================================================================
@@ -1490,6 +1504,90 @@ def scan_func_starts(text, base, entry):
             if j < n:
                 starts.add(base + j * 4)
     return sorted(starts)
+
+
+def cmd_disasm(args):
+    """Disassemble a code image into asm/<key>.s with spimdisasm, the way
+    asm/800.s was produced for the main EXE, and (with --verify) prove the
+    result reassembles to the original bytes.
+
+    Three flags are not optional and each cost a debugging round the first
+    time:
+      --endian little           spimdisasm defaults to BIG endian. Wrong
+                                endianness still "works": instructions decode
+                                as garbage that silently becomes .word data,
+                                and every .word carries the byte-swapped value.
+      --instr-category r3000gte the PS1's GTE coprocessor instructions
+      --no-cop0-named-registers binutils wants `mfc0 $v0, $12`, not `Status`;
+                                asm/800.s uses the numeric form throughout."""
+    img = image_by_key(args.image)
+    src = ROOT / "orig" / img["file"]
+    if not src.exists():
+        sys.exit(f"disasm: orig/{img['file']} is missing — run "
+                 f"`ape.py extract-disc <image.bin> orig --all`")
+    data = src.read_bytes()
+    if data[:8] != b"PS-X EXE":
+        sys.exit(f"disasm: {img['file']} has no PS-EXE header, so its load "
+                 f"address is unknown — nothing to disassemble against "
+                 f"(KKIIDDZZ.BNS is a container of separately-loaded modules)")
+    _pc, _gp, t_addr, t_size = psx_exe_geometry(data)
+    tools = Path(os.environ.get("APE_TOOLS", Path.home() / "ape-tools"))
+    exe = tools / "spimdisasm-venv" / "bin" / "singleFileDisasm"
+    if not exe.exists():
+        sys.exit(f"disasm: {exe} not found (see tools/setup_toolchain.sh)")
+
+    out = ROOT / "asm" / f"{args.image}.s"
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        raw = tmp / f"{args.image}.text.bin"
+        raw.write_bytes(data[0x800:0x800 + t_size])
+        subprocess.run(
+            [str(exe), "--endian", "little", "--vram", f"0x{t_addr:08X}",
+             "--instr-category", "r3000gte", "--no-cop0-named-registers",
+             str(raw), str(tmp / "out")],
+            check=True, stdout=subprocess.DEVNULL)
+        produced = sorted((tmp / "out").glob("*.text.s"))
+        if len(produced) != 1:
+            sys.exit(f"disasm: expected one .text.s, got {len(produced)}")
+        out.write_text(produced[0].read_text())
+        nfun = sum(1 for l in out.read_text().splitlines()
+                   if l.startswith("glabel "))
+        print(f"disasm: wrote {out.relative_to(ROOT)} "
+              f"({out.stat().st_size:,} bytes, {nfun} functions, "
+              f"text 0x{t_addr:08X} + 0x{t_size:X})")
+        if not args.verify:
+            return
+        # round-trip proof: assemble, synthesize the address-named symbols the
+        # dump references but never defines, link at the load address, compare
+        as_ = tools / "binutils-mips" / "bin" / "mips-linux-gnu-as"
+        ld = tools / "binutils-mips" / "bin" / "mips-linux-gnu-ld"
+        nm = tools / "binutils-mips" / "bin" / "mips-linux-gnu-nm"
+        objcopy = tools / "binutils-mips" / "bin" / "mips-linux-gnu-objcopy"
+        obj, elf, flat = tmp / "v.o", tmp / "v.elf", tmp / "v.bin"
+        # -march=mips3: the dump contains data that decoded as MIPS III-looking
+        # instructions; the byte comparison below is what actually verifies it
+        subprocess.run([str(as_), "-EL", "-march=mips3", "-G0", "-W",
+                        "-I", "include", "-o", str(obj), str(out)], check=True)
+        syms = subprocess.run([str(nm), str(obj)], check=True,
+                              capture_output=True, text=True).stdout
+        undef = tmp / "undef.ld"
+        undef.write_text(_gen_undefined_text(syms, t_addr, t_addr + t_size))
+        script = tmp / "link.ld"
+        script.write_text("SECTIONS {\n"
+                          f"  . = 0x{t_addr:08X};\n"
+                          "  .text : { *(.text) }\n"
+                          "  /DISCARD/ : { *(*) }\n}\n")
+        subprocess.run([str(ld), "-EL", "-T", str(script), "-T", str(undef),
+                        "-o", str(elf), str(obj)], check=True)
+        subprocess.run([str(objcopy), "-O", "binary", str(elf), str(flat)],
+                       check=True)
+        want = data[0x800:0x800 + t_size]
+        got = flat.read_bytes()
+        if got == want:
+            print(f"disasm: MATCH — {len(got):,} bytes reassemble byte-identical")
+        else:
+            n = sum(1 for a, b in zip(got, want) if a != b)
+            sys.exit(f"disasm: MISMATCH — {n:,} of {len(want):,} bytes differ")
 
 
 def psyq_paths(key):
@@ -3030,6 +3128,14 @@ def main():
                    help="also extract every non-boot image listed in "
                         "tools/images.json (the overlays), by LBA and size")
     p.set_defaults(fn=cmd_extract_disc)
+
+    p = sub.add_parser("disasm")
+    p.add_argument("--image", default="main",
+                   help="which code image to disassemble, by tools/images.json "
+                        "key (default main -- note that overwrites asm/800.s)")
+    p.add_argument("--verify", action="store_true",
+                   help="prove the dump reassembles to the original bytes")
+    p.set_defaults(fn=cmd_disasm)
 
     p = sub.add_parser("expand-macros")
     p.set_defaults(fn=cmd_expand_macros)

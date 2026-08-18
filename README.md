@@ -287,6 +287,9 @@ src/            one directory per code image on the disc, one C file per
 tools/images.json  the images above: disc facts, function counts, status
                    (drives the README progress sections)
 asm/800.s       full disassembly of the loaded image (spimdisasm), ground truth
+asm/mini1.s     same for MINI1.EXE  (ape.py disasm --image mini1 --verify)
+asm/mini2.s     same for MINI2.EXE
+asm/mini3.s     same for MINI3.EXE
 asm/header.s    the 0x800-byte PS-EXE header
 include/        GTE macros + assembler macro definitions
 tools/          build machinery (see tools/readme_tool_info.md)
