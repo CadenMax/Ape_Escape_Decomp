@@ -1,0 +1,572 @@
+{
+ "0x80107630": {
+  "name": "Krom2RawAdd",
+  "lib": "LIBAPI",
+  "module": "A81",
+  "evidence": "module"
+ },
+ "0x801076DC": {
+  "name": "GetRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x80107714": {
+  "name": "StartRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x80107744": {
+  "name": "StopRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x80107778": {
+  "name": "ResetRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x801077B0": {
+  "name": "abs",
+  "lib": "LIBC2",
+  "module": "ABS",
+  "evidence": "module"
+ },
+ "0x801077C4": {
+  "name": "labs",
+  "lib": "LIBC2",
+  "module": "ABS",
+  "evidence": "module"
+ },
+ "0x801077E0": {
+  "name": "bzero",
+  "lib": "LIBC2",
+  "module": "BZERO",
+  "evidence": "module"
+ },
+ "0x80107810": {
+  "name": "memset",
+  "lib": "LIBC2",
+  "module": "MEMSET",
+  "evidence": "module"
+ },
+ "0x80107840": {
+  "name": "rand",
+  "lib": "LIBC2",
+  "module": "RAND",
+  "evidence": "module"
+ },
+ "0x80107870": {
+  "name": "srand",
+  "lib": "LIBC2",
+  "module": "RAND",
+  "evidence": "module"
+ },
+ "0x80107880": {
+  "name": "strcpy",
+  "lib": "LIBC2",
+  "module": "STRCPY",
+  "evidence": "module"
+ },
+ "0x801078D0": {
+  "name": "strlen",
+  "lib": "LIBC2",
+  "module": "STRLEN",
+  "evidence": "module"
+ },
+ "0x80107910": {
+  "name": "sprintf",
+  "lib": "LIBC2",
+  "module": "SPRINTF",
+  "evidence": "module"
+ },
+ "0x80108190": {
+  "name": "memchr",
+  "lib": "LIBC2",
+  "module": "MEMCHR",
+  "evidence": "module"
+ },
+ "0x801081E0": {
+  "name": "memmove",
+  "lib": "LIBC",
+  "module": "MEMMOVE",
+  "evidence": "module"
+ },
+ "0x8010B500": {
+  "name": "GPU_cw",
+  "lib": "LIBAPI",
+  "module": "C73",
+  "evidence": "module"
+ },
+ "0x8010B510": {
+  "name": "memcpy",
+  "lib": "LIBC2",
+  "module": "MEMCPY",
+  "evidence": "module"
+ },
+ "0x8010B550": {
+  "name": "printf",
+  "lib": "LIBC2",
+  "module": "PRINTF",
+  "evidence": "module"
+ },
+ "0x8010B590": {
+  "name": "prnt",
+  "lib": "LIBC2",
+  "module": "PRNT",
+  "evidence": "module"
+ },
+ "0x8010BC30": {
+  "name": "toupper",
+  "lib": "LIBC2",
+  "module": "CTYPE",
+  "evidence": "module"
+ },
+ "0x8010BC64": {
+  "name": "tolower",
+  "lib": "LIBC2",
+  "module": "CTYPE",
+  "evidence": "module"
+ },
+ "0x8010BCA0": {
+  "name": "_putchar",
+  "lib": "LIBC2",
+  "module": "PUTCHAR",
+  "evidence": "module"
+ },
+ "0x8010BD9C": {
+  "name": "_putchar_flash",
+  "lib": "LIBC2",
+  "module": "PUTCHAR",
+  "evidence": "module"
+ },
+ "0x8010BDD8": {
+  "name": "putchar",
+  "lib": "LIBC2",
+  "module": "PUTCHAR",
+  "evidence": "module"
+ },
+ "0x8010BF00": {
+  "name": "write",
+  "lib": "LIBAPI",
+  "module": "A53",
+  "evidence": "module"
+ },
+ "0x8010BF10": {
+  "name": "OpenTIM",
+  "lib": "LIBGPU",
+  "module": "TMD",
+  "evidence": "module"
+ },
+ "0x8010BF20": {
+  "name": "ReadTIM",
+  "lib": "LIBGPU",
+  "module": "TMD",
+  "evidence": "module"
+ },
+ "0x8010BF84": {
+  "name": "OpenTMD",
+  "lib": "LIBGPU",
+  "module": "TMD",
+  "evidence": "module"
+ },
+ "0x8010BFC4": {
+  "name": "ReadTMD",
+  "lib": "LIBGPU",
+  "module": "TMD",
+  "evidence": "module"
+ },
+ "0x8010C26C": {
+  "name": "LIBGPU_TMD_35C",
+  "lib": "LIBGPU",
+  "module": "TMD",
+  "evidence": "module-synth"
+ },
+ "0x8010C384": {
+  "name": "LIBGPU_TMD_474",
+  "lib": "LIBGPU",
+  "module": "TMD",
+  "evidence": "module-synth"
+ },
+ "0x8010C4F8": {
+  "name": "LIBGPU_TMD_5E8",
+  "lib": "LIBGPU",
+  "module": "TMD",
+  "evidence": "module-synth"
+ },
+ "0x8010D790": {
+  "name": "GetTPage",
+  "lib": "LIBGPU",
+  "module": "P00",
+  "evidence": "module"
+ },
+ "0x8010D7D0": {
+  "name": "GetClut",
+  "lib": "LIBGPU",
+  "module": "P01",
+  "evidence": "module"
+ },
+ "0x8010D7F0": {
+  "name": "AddPrim",
+  "lib": "LIBGPU",
+  "module": "P06",
+  "evidence": "module"
+ },
+ "0x8010D830": {
+  "name": "SetSemiTrans",
+  "lib": "LIBGPU",
+  "module": "P10",
+  "evidence": "module"
+ },
+ "0x8010D860": {
+  "name": "SetShadeTex",
+  "lib": "LIBGPU",
+  "module": "P11",
+  "evidence": "module"
+ },
+ "0x8010D890": {
+  "name": "rsin",
+  "lib": "LIBGTE",
+  "module": "GEO_00",
+  "evidence": "module"
+ },
+ "0x8010D8CC": {
+  "name": "sin_1",
+  "lib": "LIBGTE",
+  "module": "GEO_00",
+  "evidence": "module"
+ },
+ "0x8010D960": {
+  "name": "rcos",
+  "lib": "LIBGTE",
+  "module": "GEO_01",
+  "evidence": "module"
+ },
+ "0x8010DA90": {
+  "name": "ratan2",
+  "lib": "LIBGTE",
+  "module": "RATAN",
+  "evidence": "module"
+ },
+ "0x8010DC10": {
+  "name": "_patch_gte",
+  "lib": "LIBGTE",
+  "module": "PATCHGTE",
+  "evidence": "module"
+ },
+ "0x8010DCBC": {
+  "name": "LIBGTE_PATCHGTE_AC",
+  "lib": "LIBGTE",
+  "module": "PATCHGTE",
+  "evidence": "module-synth"
+ },
+ "0x8010DCF0": {
+  "name": "FlushCache",
+  "lib": "LIBAPI",
+  "module": "C68",
+  "evidence": "module"
+ },
+ "0x8010DD00": {
+  "name": "EnterCriticalSection",
+  "lib": "LIBAPI",
+  "module": "A36",
+  "evidence": "module"
+ },
+ "0x8010DD10": {
+  "name": "ExitCriticalSection",
+  "lib": "LIBAPI",
+  "module": "A37",
+  "evidence": "module"
+ },
+ "0x8010DE20": {
+  "name": "DeliverEvent",
+  "lib": "LIBAPI",
+  "module": "A07",
+  "evidence": "module"
+ },
+ "0x8010FD20": {
+  "name": "puts",
+  "lib": "LIBC2",
+  "module": "PUTS",
+  "evidence": "module"
+ },
+ "0x8010FD80": {
+  "name": "CdSearchFile",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module"
+ },
+ "0x80110058": {
+  "name": "LIBCD_ISO9660_2D8",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module-synth"
+ },
+ "0x80110078": {
+  "name": "LIBCD_ISO9660_2F8",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module-synth"
+ },
+ "0x8011033C": {
+  "name": "LIBCD_ISO9660_5BC",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module-synth"
+ },
+ "0x801103E0": {
+  "name": "LIBCD_ISO9660_660",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module-synth"
+ },
+ "0x8011067C": {
+  "name": "LIBCD_ISO9660_8FC",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module-synth"
+ },
+ "0x801106F0": {
+  "name": "strcmp",
+  "lib": "LIBC2",
+  "module": "STRCMP",
+  "evidence": "module"
+ },
+ "0x80110760": {
+  "name": "strncmp",
+  "lib": "LIBC2",
+  "module": "STRNCMP",
+  "evidence": "module"
+ },
+ "0x80110F90": {
+  "name": "VSync",
+  "lib": "LIBETC",
+  "module": "VSYNC",
+  "evidence": "module"
+ },
+ "0x80111108": {
+  "name": "LIBETC_VSYNC_178",
+  "lib": "LIBETC",
+  "module": "VSYNC",
+  "evidence": "module-synth"
+ },
+ "0x801111A0": {
+  "name": "ChangeClearPAD",
+  "lib": "LIBAPI",
+  "module": "A91",
+  "evidence": "module"
+ },
+ "0x801111B0": {
+  "name": "ChangeClearRCnt",
+  "lib": "LIBAPI",
+  "module": "L10",
+  "evidence": "module"
+ },
+ "0x801111C0": {
+  "name": "ResetCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x801111F0": {
+  "name": "InterruptCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80111220": {
+  "name": "DMACallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80111250": {
+  "name": "VSyncCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80111284": {
+  "name": "VSyncCallbacks",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x801112B4": {
+  "name": "StopCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x801112E4": {
+  "name": "RestartCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80111314": {
+  "name": "CheckCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80111324": {
+  "name": "GetIntrMask",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x8011133C": {
+  "name": "SetIntrMask",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80111354": {
+  "name": "LIBETC_INTR_194",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x8011142C": {
+  "name": "LIBETC_INTR_26C",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x801115FC": {
+  "name": "LIBETC_INTR_43C",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x80111744": {
+  "name": "LIBETC_INTR_584",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x801117E4": {
+  "name": "LIBETC_INTR_624",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x8011185C": {
+  "name": "LIBETC_INTR_69C",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x801118A0": {
+  "name": "ReturnFromException",
+  "lib": "LIBAPI",
+  "module": "A23",
+  "evidence": "module"
+ },
+ "0x801118B0": {
+  "name": "ResetEntryInt",
+  "lib": "LIBAPI",
+  "module": "A24",
+  "evidence": "module"
+ },
+ "0x801118C0": {
+  "name": "HookEntryInt",
+  "lib": "LIBAPI",
+  "module": "A25",
+  "evidence": "module"
+ },
+ "0x801118D0": {
+  "name": "setjmp",
+  "lib": "LIBC2",
+  "module": "SETJMP",
+  "evidence": "module"
+ },
+ "0x8011190C": {
+  "name": "longjmp",
+  "lib": "LIBC2",
+  "module": "SETJMP",
+  "evidence": "module"
+ },
+ "0x80111A70": {
+  "name": "startIntrDMA",
+  "lib": "LIBETC",
+  "module": "INTR_DMA",
+  "evidence": "module"
+ },
+ "0x80111ABC": {
+  "name": "LIBETC_INTR_DMA_4C",
+  "lib": "LIBETC",
+  "module": "INTR_DMA",
+  "evidence": "module-synth"
+ },
+ "0x80111C3C": {
+  "name": "LIBETC_INTR_DMA_1CC",
+  "lib": "LIBETC",
+  "module": "INTR_DMA",
+  "evidence": "module-synth"
+ },
+ "0x80111CE8": {
+  "name": "LIBETC_INTR_DMA_278",
+  "lib": "LIBETC",
+  "module": "INTR_DMA",
+  "evidence": "module-synth"
+ },
+ "0x80111D10": {
+  "name": "SetVideoMode",
+  "lib": "LIBETC",
+  "module": "VMODE",
+  "evidence": "module"
+ },
+ "0x80111D24": {
+  "name": "GetVideoMode",
+  "lib": "LIBETC",
+  "module": "VMODE",
+  "evidence": "module"
+ },
+ "0x80111D40": {
+  "name": "__builtin_delete",
+  "lib": "LIBSN",
+  "module": "_OP_DELE",
+  "evidence": "module"
+ },
+ "0x80111D64": {
+  "name": "malloc",
+  "lib": "LIBC2",
+  "module": "MALLOC",
+  "evidence": "module"
+ },
+ "0x80111D70": {
+  "name": "free",
+  "lib": "LIBC2",
+  "module": "MALLOC",
+  "evidence": "module"
+ },
+ "0x80112E24": {
+  "name": "SysEnqIntRP",
+  "lib": "LIBAPI",
+  "module": "L02",
+  "evidence": "module"
+ },
+ "0x80112E34": {
+  "name": "SysDeqIntRP",
+  "lib": "LIBAPI",
+  "module": "L03",
+  "evidence": "module"
+ },
+ "0x80114864": {
+  "name": "setRC2wait",
+  "lib": "LIBPAD",
+  "module": "WAITRC2",
+  "evidence": "module"
+ },
+ "0x80114884": {
+  "name": "chkRC2wait",
+  "lib": "LIBPAD",
+  "module": "WAITRC2",
+  "evidence": "module"
+ }
+}

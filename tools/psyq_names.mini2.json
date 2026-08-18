@@ -1,0 +1,1748 @@
+{
+ "0x80104CF8": {
+  "name": "SetVib",
+  "lib": "LIBSND",
+  "module": "VM_VIB",
+  "evidence": "module"
+ },
+ "0x80104D00": {
+  "name": "SsUtVibrateOn",
+  "lib": "LIBSND",
+  "module": "VM_VIB",
+  "evidence": "module"
+ },
+ "0x80104D08": {
+  "name": "SsUtVibrateOff",
+  "lib": "LIBSND",
+  "module": "VM_VIB",
+  "evidence": "module"
+ },
+ "0x801184B8": {
+  "name": "ChangeClearPAD",
+  "lib": "LIBAPI",
+  "module": "A91",
+  "evidence": "module"
+ },
+ "0x80118564": {
+  "name": "GetRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x8011859C": {
+  "name": "StartRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x801185CC": {
+  "name": "StopRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x80118600": {
+  "name": "ResetRCnt",
+  "lib": "LIBAPI",
+  "module": "COUNTER",
+  "evidence": "module"
+ },
+ "0x80118638": {
+  "name": "bcopy",
+  "lib": "LIBC2",
+  "module": "BCOPY",
+  "evidence": "module"
+ },
+ "0x80118678": {
+  "name": "memcpy",
+  "lib": "LIBC2",
+  "module": "MEMCPY",
+  "evidence": "module"
+ },
+ "0x801186B8": {
+  "name": "strcat",
+  "lib": "LIBC2",
+  "module": "STRCAT",
+  "evidence": "module"
+ },
+ "0x80118768": {
+  "name": "strcmp",
+  "lib": "LIBC2",
+  "module": "STRCMP",
+  "evidence": "module"
+ },
+ "0x801187D8": {
+  "name": "strcpy",
+  "lib": "LIBC2",
+  "module": "STRCPY",
+  "evidence": "module"
+ },
+ "0x80118828": {
+  "name": "strlen",
+  "lib": "LIBC2",
+  "module": "STRLEN",
+  "evidence": "module"
+ },
+ "0x80118868": {
+  "name": "strncmp",
+  "lib": "LIBC2",
+  "module": "STRNCMP",
+  "evidence": "module"
+ },
+ "0x801188E8": {
+  "name": "strncpy",
+  "lib": "LIBC2",
+  "module": "STRNCPY",
+  "evidence": "module"
+ },
+ "0x80118958": {
+  "name": "printf",
+  "lib": "LIBC2",
+  "module": "PRINTF",
+  "evidence": "module"
+ },
+ "0x80118998": {
+  "name": "prnt",
+  "lib": "LIBC2",
+  "module": "PRNT",
+  "evidence": "module"
+ },
+ "0x80119038": {
+  "name": "toupper",
+  "lib": "LIBC2",
+  "module": "CTYPE",
+  "evidence": "module"
+ },
+ "0x8011906C": {
+  "name": "tolower",
+  "lib": "LIBC2",
+  "module": "CTYPE",
+  "evidence": "module"
+ },
+ "0x801190A8": {
+  "name": "memchr",
+  "lib": "LIBC2",
+  "module": "MEMCHR",
+  "evidence": "module"
+ },
+ "0x801190F8": {
+  "name": "_putchar",
+  "lib": "LIBC2",
+  "module": "PUTCHAR",
+  "evidence": "module"
+ },
+ "0x801191F4": {
+  "name": "_putchar_flash",
+  "lib": "LIBC2",
+  "module": "PUTCHAR",
+  "evidence": "module"
+ },
+ "0x80119230": {
+  "name": "putchar",
+  "lib": "LIBC2",
+  "module": "PUTCHAR",
+  "evidence": "module"
+ },
+ "0x80119358": {
+  "name": "write",
+  "lib": "LIBAPI",
+  "module": "A53",
+  "evidence": "module"
+ },
+ "0x80119368": {
+  "name": "ResetGraph",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x801194DC": {
+  "name": "SetGraphDebug",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119538": {
+  "name": "SetGraphQueue",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x801195DC": {
+  "name": "GetGraphDebug",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x801195EC": {
+  "name": "DrawSyncCallback",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011964C": {
+  "name": "SetDispMask",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x801196E4": {
+  "name": "DrawSync",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011974C": {
+  "name": "LIBGPU_SYS_3E4",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x80119868": {
+  "name": "ClearImage",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x801198F8": {
+  "name": "ClearImage2",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119990": {
+  "name": "LoadImage",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x801199F0": {
+  "name": "StoreImage",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119A50": {
+  "name": "MoveImage",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119B08": {
+  "name": "ClearOTag",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119BD0": {
+  "name": "ClearOTagR",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119C7C": {
+  "name": "DrawPrim",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119CD8": {
+  "name": "DrawOTag",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119D48": {
+  "name": "PutDrawEnv",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119E08": {
+  "name": "DrawOTagEnv",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119EE0": {
+  "name": "GetDrawEnv",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x80119F14": {
+  "name": "PutDispEnv",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011A40C": {
+  "name": "GetDispEnv",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011A440": {
+  "name": "GetODE",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011A470": {
+  "name": "SetDrawArea",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011A4F0": {
+  "name": "SetDrawOffset",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011A530": {
+  "name": "SetDrawEnv",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011A728": {
+  "name": "LIBGPU_SYS_13C0",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011A998": {
+  "name": "LIBGPU_SYS_1630",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011A9B8": {
+  "name": "LIBGPU_SYS_1650",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011AA50": {
+  "name": "LIBGPU_SYS_16E8",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011AAE8": {
+  "name": "LIBGPU_SYS_1780",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011AB04": {
+  "name": "LIBGPU_SYS_179C",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011AB84": {
+  "name": "LIBGPU_SYS_181C",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011AB9C": {
+  "name": "LIBGPU_SYS_1834",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011AC7C": {
+  "name": "LIBGPU_SYS_1914",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011AEAC": {
+  "name": "LIBGPU_SYS_1B44",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011B0E8": {
+  "name": "LIBGPU_SYS_1D80",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011B368": {
+  "name": "LIBGPU_SYS_2000",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011B38C": {
+  "name": "LIBGPU_SYS_2024",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011B3A0": {
+  "name": "LIBGPU_SYS_2038",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011B3E0": {
+  "name": "LIBGPU_SYS_2078",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011B428": {
+  "name": "LIBGPU_SYS_20C0",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011B458": {
+  "name": "LIBGPU_SYS_20F0",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011B47C": {
+  "name": "LIBGPU_SYS_2114",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011B72C": {
+  "name": "LIBGPU_SYS_23C4",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011B98C": {
+  "name": "LIBGPU_SYS_2624",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011BADC": {
+  "name": "LIBGPU_SYS_2774",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011BC18": {
+  "name": "LIBGPU_SYS_28B0",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011BC4C": {
+  "name": "LIBGPU_SYS_28E4",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011BD90": {
+  "name": "LIBGPU_SYS_2A28",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011BE30": {
+  "name": "LoadImage2",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011BF1C": {
+  "name": "StoreImage2",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011C008": {
+  "name": "MoveImage2",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011C14C": {
+  "name": "DrawOTag2",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011C248": {
+  "name": "_GPU_ResetCallback",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011C270": {
+  "name": "LIBGPU_SYS_2F08",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "module-synth"
+ },
+ "0x8011C298": {
+  "name": "GPU_cw",
+  "lib": "LIBAPI",
+  "module": "C73",
+  "evidence": "module"
+ },
+ "0x8011C2A8": {
+  "name": "SetDefDrawEnv",
+  "lib": "LIBGPU",
+  "module": "E03",
+  "evidence": "module"
+ },
+ "0x8011C368": {
+  "name": "SetDefDispEnv",
+  "lib": "LIBGPU",
+  "module": "E04",
+  "evidence": "module"
+ },
+ "0x8011C3A8": {
+  "name": "GetClut",
+  "lib": "LIBGPU",
+  "module": "P01",
+  "evidence": "module"
+ },
+ "0x8011C3C8": {
+  "name": "AddPrim",
+  "lib": "LIBGPU",
+  "module": "P06",
+  "evidence": "module"
+ },
+ "0x8011C408": {
+  "name": "AddPrims",
+  "lib": "LIBGPU",
+  "module": "P07",
+  "evidence": "module"
+ },
+ "0x8011C448": {
+  "name": "SetLineF3",
+  "lib": "LIBGPU",
+  "module": "P29",
+  "evidence": "module"
+ },
+ "0x8011C468": {
+  "name": "SetDrawMode",
+  "lib": "LIBGPU",
+  "module": "P41",
+  "evidence": "module"
+ },
+ "0x8011C508": {
+  "name": "LIBGTE_MSC00_0",
+  "lib": "LIBGTE",
+  "module": "MSC00",
+  "evidence": "module-synth"
+ },
+ "0x8011C510": {
+  "name": "InitGeom",
+  "lib": "LIBGTE",
+  "module": "MSC00",
+  "evidence": "module"
+ },
+ "0x8011C598": {
+  "name": "InvSquareRoot",
+  "lib": "LIBGTE",
+  "module": "MSC02",
+  "evidence": "module"
+ },
+ "0x8011C61C": {
+  "name": "LIBGTE_MSC02_84",
+  "lib": "LIBGTE",
+  "module": "MSC02",
+  "evidence": "module-synth"
+ },
+ "0x8011C624": {
+  "name": "VectorNormalS",
+  "lib": "LIBGTE",
+  "module": "MSC02",
+  "evidence": "module"
+ },
+ "0x8011C638": {
+  "name": "VectorNormal",
+  "lib": "LIBGTE",
+  "module": "MSC02",
+  "evidence": "module"
+ },
+ "0x8011C668": {
+  "name": "VectorNormalSS",
+  "lib": "LIBGTE",
+  "module": "MSC02",
+  "evidence": "module"
+ },
+ "0x8011C698": {
+  "name": "LIBGTE_MSC02_100",
+  "lib": "LIBGTE",
+  "module": "MSC02",
+  "evidence": "module-synth"
+ },
+ "0x8011C758": {
+  "name": "MatrixNormal",
+  "lib": "LIBGTE",
+  "module": "MSC02",
+  "evidence": "module"
+ },
+ "0x8011C848": {
+  "name": "ApplyMatrixLV",
+  "lib": "LIBGTE",
+  "module": "MTX_004",
+  "evidence": "module"
+ },
+ "0x8011C9A8": {
+  "name": "MulMatrix",
+  "lib": "LIBGTE",
+  "module": "MTX_03",
+  "evidence": "module"
+ },
+ "0x8011CAB8": {
+  "name": "ApplyMatrix",
+  "lib": "LIBGTE",
+  "module": "MTX_05",
+  "evidence": "module"
+ },
+ "0x8011CB08": {
+  "name": "ApplyMatrixSV",
+  "lib": "LIBGTE",
+  "module": "MTX_06",
+  "evidence": "module"
+ },
+ "0x8011CB68": {
+  "name": "ScaleMatrix",
+  "lib": "LIBGTE",
+  "module": "MTX_08",
+  "evidence": "module"
+ },
+ "0x8011CCA8": {
+  "name": "SetRotMatrix",
+  "lib": "LIBGTE",
+  "module": "MTX_09",
+  "evidence": "module"
+ },
+ "0x8011CCD8": {
+  "name": "SetTransMatrix",
+  "lib": "LIBGTE",
+  "module": "MTX_12",
+  "evidence": "module"
+ },
+ "0x8011CCF8": {
+  "name": "SetGeomOffset",
+  "lib": "LIBGTE",
+  "module": "REG12",
+  "evidence": "module"
+ },
+ "0x8011CD18": {
+  "name": "SetGeomScreen",
+  "lib": "LIBGTE",
+  "module": "REG13",
+  "evidence": "module"
+ },
+ "0x8011CD28": {
+  "name": "LightColor",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CD50": {
+  "name": "DpqColorLight",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CD78": {
+  "name": "DpqColor3",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CDB4": {
+  "name": "Intpl",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CDD8": {
+  "name": "Square12",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CE00": {
+  "name": "Square0",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CE28": {
+  "name": "AverageZ3",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CE48": {
+  "name": "AverageZ4",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CE6C": {
+  "name": "OuterProduct12",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CEC4": {
+  "name": "OuterProduct0",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CF1C": {
+  "name": "Lzc",
+  "lib": "LIBGTE",
+  "module": "SMP_00",
+  "evidence": "module"
+ },
+ "0x8011CF38": {
+  "name": "RotTransPers",
+  "lib": "LIBGTE",
+  "module": "SMP_02",
+  "evidence": "module"
+ },
+ "0x8011CF68": {
+  "name": "NormalClip",
+  "lib": "LIBGTE",
+  "module": "SMP_05",
+  "evidence": "module"
+ },
+ "0x8011CF98": {
+  "name": "RotMatrix",
+  "lib": "LIBGTE",
+  "module": "FGO_01",
+  "evidence": "module"
+ },
+ "0x8011D228": {
+  "name": "RotMatrixZYX",
+  "lib": "LIBGTE",
+  "module": "FGO_03",
+  "evidence": "module"
+ },
+ "0x8011D4B8": {
+  "name": "_patch_gte",
+  "lib": "LIBGTE",
+  "module": "PATCHGTE",
+  "evidence": "module"
+ },
+ "0x8011D564": {
+  "name": "LIBGTE_PATCHGTE_AC",
+  "lib": "LIBGTE",
+  "module": "PATCHGTE",
+  "evidence": "module-synth"
+ },
+ "0x8011D598": {
+  "name": "FlushCache",
+  "lib": "LIBAPI",
+  "module": "C68",
+  "evidence": "module"
+ },
+ "0x8011D5A8": {
+  "name": "EnterCriticalSection",
+  "lib": "LIBAPI",
+  "module": "A36",
+  "evidence": "module"
+ },
+ "0x8011D5B8": {
+  "name": "ExitCriticalSection",
+  "lib": "LIBAPI",
+  "module": "A37",
+  "evidence": "module"
+ },
+ "0x8011D5C8": {
+  "name": "CdInit",
+  "lib": "LIBCD",
+  "module": "EVENT",
+  "evidence": "module"
+ },
+ "0x8011D658": {
+  "name": "LIBCD_EVENT_90",
+  "lib": "LIBCD",
+  "module": "EVENT",
+  "evidence": "module-synth"
+ },
+ "0x8011D694": {
+  "name": "LIBCD_EVENT_CC",
+  "lib": "LIBCD",
+  "module": "EVENT",
+  "evidence": "module-synth"
+ },
+ "0x8011D6BC": {
+  "name": "LIBCD_EVENT_F4",
+  "lib": "LIBCD",
+  "module": "EVENT",
+  "evidence": "module-synth"
+ },
+ "0x8011D6E4": {
+  "name": "LIBCD_EVENT_11C",
+  "lib": "LIBCD",
+  "module": "EVENT",
+  "evidence": "module-synth"
+ },
+ "0x8011D718": {
+  "name": "DeliverEvent",
+  "lib": "LIBAPI",
+  "module": "A07",
+  "evidence": "module"
+ },
+ "0x8011D728": {
+  "name": "CdStatus",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D738": {
+  "name": "CdMode",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D748": {
+  "name": "CdLastCom",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D758": {
+  "name": "CdLastPos",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D764": {
+  "name": "CdReset",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D7D0": {
+  "name": "CdFlush",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D7F0": {
+  "name": "CdSetDebug",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D804": {
+  "name": "CdComstr",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D838": {
+  "name": "CdIntstr",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D86C": {
+  "name": "CdSync",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D88C": {
+  "name": "CdReady",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D8AC": {
+  "name": "CdSyncCallback",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D8C0": {
+  "name": "CdReadyCallback",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011D8D4": {
+  "name": "CdControl",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011DA10": {
+  "name": "CdControlF",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011DB44": {
+  "name": "CdControlB",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011DC90": {
+  "name": "CdMix",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011DCB0": {
+  "name": "CdGetSector",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011DCD0": {
+  "name": "CdGetSector2",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011DCF0": {
+  "name": "CdDataCallback",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011DD14": {
+  "name": "CdDataSync",
+  "lib": "LIBCD",
+  "module": "SYS",
+  "evidence": "module"
+ },
+ "0x8011DD38": {
+  "name": "LIBCD_BIOS_0",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module-synth"
+ },
+ "0x8011E29C": {
+  "name": "CD_sync",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011E51C": {
+  "name": "CD_ready",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011E7E4": {
+  "name": "CD_cw",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011EBF0": {
+  "name": "CD_vol",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011EC78": {
+  "name": "CD_flush",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011ED4C": {
+  "name": "CD_initvol",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011EE3C": {
+  "name": "CD_initintr",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011EE88": {
+  "name": "CD_init",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011F068": {
+  "name": "CD_datasync",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011F1D0": {
+  "name": "CD_getsector",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011F2D0": {
+  "name": "CD_getsector2",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011F3BC": {
+  "name": "CD_set_test_parmnum",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module"
+ },
+ "0x8011F3C8": {
+  "name": "LIBCD_BIOS_1690",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "module-synth"
+ },
+ "0x8011F4A8": {
+  "name": "puts",
+  "lib": "LIBC2",
+  "module": "PUTS",
+  "evidence": "module"
+ },
+ "0x8011F508": {
+  "name": "CdSearchFile",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module"
+ },
+ "0x8011F7E0": {
+  "name": "LIBCD_ISO9660_2D8",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module-synth"
+ },
+ "0x8011F800": {
+  "name": "LIBCD_ISO9660_2F8",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module-synth"
+ },
+ "0x8011FAC4": {
+  "name": "LIBCD_ISO9660_5BC",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module-synth"
+ },
+ "0x8011FB68": {
+  "name": "LIBCD_ISO9660_660",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module-synth"
+ },
+ "0x8011FE04": {
+  "name": "LIBCD_ISO9660_8FC",
+  "lib": "LIBCD",
+  "module": "ISO9660",
+  "evidence": "module-synth"
+ },
+ "0x8011FE78": {
+  "name": "LIBCD_CDREAD_0",
+  "lib": "LIBCD",
+  "module": "CDREAD",
+  "evidence": "module-synth"
+ },
+ "0x8011FEAC": {
+  "name": "LIBCD_CDREAD_34",
+  "lib": "LIBCD",
+  "module": "CDREAD",
+  "evidence": "module-synth"
+ },
+ "0x80120120": {
+  "name": "LIBCD_CDREAD_2A8",
+  "lib": "LIBCD",
+  "module": "CDREAD",
+  "evidence": "module-synth"
+ },
+ "0x801201F0": {
+  "name": "LIBCD_CDREAD_378",
+  "lib": "LIBCD",
+  "module": "CDREAD",
+  "evidence": "module-synth"
+ },
+ "0x801203D8": {
+  "name": "CdReadBreak",
+  "lib": "LIBCD",
+  "module": "CDREAD",
+  "evidence": "module"
+ },
+ "0x80120578": {
+  "name": "CdRead",
+  "lib": "LIBCD",
+  "module": "CDREAD",
+  "evidence": "module"
+ },
+ "0x80120714": {
+  "name": "CdReadSync",
+  "lib": "LIBCD",
+  "module": "CDREAD",
+  "evidence": "module"
+ },
+ "0x80120818": {
+  "name": "CdReadCallback",
+  "lib": "LIBCD",
+  "module": "CDREAD",
+  "evidence": "module"
+ },
+ "0x8012082C": {
+  "name": "CdReadMode",
+  "lib": "LIBCD",
+  "module": "CDREAD",
+  "evidence": "module"
+ },
+ "0x80120848": {
+  "name": "CdIntToPos",
+  "lib": "LIBCD",
+  "module": "S_002",
+  "evidence": "module"
+ },
+ "0x8012094C": {
+  "name": "CdPosToInt",
+  "lib": "LIBCD",
+  "module": "S_002",
+  "evidence": "module"
+ },
+ "0x801209D8": {
+  "name": "VSync",
+  "lib": "LIBETC",
+  "module": "VSYNC",
+  "evidence": "module"
+ },
+ "0x80120B50": {
+  "name": "LIBETC_VSYNC_178",
+  "lib": "LIBETC",
+  "module": "VSYNC",
+  "evidence": "module-synth"
+ },
+ "0x80120BE8": {
+  "name": "ChangeClearRCnt",
+  "lib": "LIBAPI",
+  "module": "L10",
+  "evidence": "module"
+ },
+ "0x80120BF8": {
+  "name": "ResetCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80120C28": {
+  "name": "InterruptCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80120C58": {
+  "name": "DMACallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80120C88": {
+  "name": "VSyncCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80120CBC": {
+  "name": "VSyncCallbacks",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80120CEC": {
+  "name": "StopCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80120D1C": {
+  "name": "RestartCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80120D4C": {
+  "name": "CheckCallback",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80120D5C": {
+  "name": "GetIntrMask",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80120D74": {
+  "name": "SetIntrMask",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module"
+ },
+ "0x80120D8C": {
+  "name": "LIBETC_INTR_194",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x80120E64": {
+  "name": "LIBETC_INTR_26C",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x80121034": {
+  "name": "LIBETC_INTR_43C",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x8012117C": {
+  "name": "LIBETC_INTR_584",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x8012121C": {
+  "name": "LIBETC_INTR_624",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x80121294": {
+  "name": "LIBETC_INTR_69C",
+  "lib": "LIBETC",
+  "module": "INTR",
+  "evidence": "module-synth"
+ },
+ "0x801212B8": {
+  "name": "LIBAPI_C114_0",
+  "lib": "LIBAPI",
+  "module": "C114",
+  "evidence": "module-synth"
+ },
+ "0x801212C0": {
+  "name": "_96_remove",
+  "lib": "LIBAPI",
+  "module": "C114",
+  "evidence": "module"
+ },
+ "0x801212D8": {
+  "name": "ReturnFromException",
+  "lib": "LIBAPI",
+  "module": "A23",
+  "evidence": "module"
+ },
+ "0x801212E8": {
+  "name": "ResetEntryInt",
+  "lib": "LIBAPI",
+  "module": "A24",
+  "evidence": "module"
+ },
+ "0x801212F8": {
+  "name": "HookEntryInt",
+  "lib": "LIBAPI",
+  "module": "A25",
+  "evidence": "module"
+ },
+ "0x80121308": {
+  "name": "setjmp",
+  "lib": "LIBC2",
+  "module": "SETJMP",
+  "evidence": "module"
+ },
+ "0x80121344": {
+  "name": "longjmp",
+  "lib": "LIBC2",
+  "module": "SETJMP",
+  "evidence": "module"
+ },
+ "0x80121388": {
+  "name": "startIntrVSync",
+  "lib": "LIBETC",
+  "module": "INTR_VB",
+  "evidence": "module"
+ },
+ "0x801213E0": {
+  "name": "LIBETC_INTR_VB_58",
+  "lib": "LIBETC",
+  "module": "INTR_VB",
+  "evidence": "module-synth"
+ },
+ "0x8012144C": {
+  "name": "LIBETC_INTR_VB_C4",
+  "lib": "LIBETC",
+  "module": "INTR_VB",
+  "evidence": "module-synth"
+ },
+ "0x80121478": {
+  "name": "LIBETC_INTR_VB_F0",
+  "lib": "LIBETC",
+  "module": "INTR_VB",
+  "evidence": "module-synth"
+ },
+ "0x801214A8": {
+  "name": "startIntrDMA",
+  "lib": "LIBETC",
+  "module": "INTR_DMA",
+  "evidence": "module"
+ },
+ "0x801214F4": {
+  "name": "LIBETC_INTR_DMA_4C",
+  "lib": "LIBETC",
+  "module": "INTR_DMA",
+  "evidence": "module-synth"
+ },
+ "0x80121674": {
+  "name": "LIBETC_INTR_DMA_1CC",
+  "lib": "LIBETC",
+  "module": "INTR_DMA",
+  "evidence": "module-synth"
+ },
+ "0x80121720": {
+  "name": "LIBETC_INTR_DMA_278",
+  "lib": "LIBETC",
+  "module": "INTR_DMA",
+  "evidence": "module-synth"
+ },
+ "0x80121748": {
+  "name": "SetVideoMode",
+  "lib": "LIBETC",
+  "module": "VMODE",
+  "evidence": "module"
+ },
+ "0x8012175C": {
+  "name": "GetVideoMode",
+  "lib": "LIBETC",
+  "module": "VMODE",
+  "evidence": "module"
+ },
+ "0x801292E4": {
+  "name": "OpenEvent",
+  "lib": "LIBAPI",
+  "module": "A08",
+  "evidence": "module"
+ },
+ "0x801292F4": {
+  "name": "CloseEvent",
+  "lib": "LIBAPI",
+  "module": "A09",
+  "evidence": "module"
+ },
+ "0x80129304": {
+  "name": "EnableEvent",
+  "lib": "LIBAPI",
+  "module": "A12",
+  "evidence": "module"
+ },
+ "0x80129334": {
+  "name": "PadStartCom",
+  "lib": "LIBPAD",
+  "module": "PADENTRY",
+  "evidence": "module"
+ },
+ "0x80129354": {
+  "name": "PadStopCom",
+  "lib": "LIBPAD",
+  "module": "PADENTRY",
+  "evidence": "module"
+ },
+ "0x80129374": {
+  "name": "PadChkMtap",
+  "lib": "LIBPAD",
+  "module": "PADENTRY",
+  "evidence": "module"
+ },
+ "0x801293C0": {
+  "name": "PadGetState",
+  "lib": "LIBPAD",
+  "module": "PADENTRY",
+  "evidence": "module"
+ },
+ "0x8012948C": {
+  "name": "PadInfoMode",
+  "lib": "LIBPAD",
+  "module": "PADENTRY",
+  "evidence": "module"
+ },
+ "0x80129584": {
+  "name": "PadInfoAct",
+  "lib": "LIBPAD",
+  "module": "PADENTRY",
+  "evidence": "module"
+ },
+ "0x80129658": {
+  "name": "PadInfoComb",
+  "lib": "LIBPAD",
+  "module": "PADENTRY",
+  "evidence": "module"
+ },
+ "0x80129700": {
+  "name": "PadSetActAlign",
+  "lib": "LIBPAD",
+  "module": "PADENTRY",
+  "evidence": "module"
+ },
+ "0x80129738": {
+  "name": "PadSetMainMode",
+  "lib": "LIBPAD",
+  "module": "PADENTRY",
+  "evidence": "module"
+ },
+ "0x80129780": {
+  "name": "PadSetAct",
+  "lib": "LIBPAD",
+  "module": "PADENTRY",
+  "evidence": "module"
+ },
+ "0x801297D4": {
+  "name": "PadEnableCom",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module"
+ },
+ "0x801298EC": {
+  "name": "_padSetVsyncParam",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module"
+ },
+ "0x80129918": {
+  "name": "LIBPAD_PADMAIN_144",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module-synth"
+ },
+ "0x80129980": {
+  "name": "LIBPAD_PADMAIN_1AC",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module-synth"
+ },
+ "0x80129B10": {
+  "name": "_padChkVsync",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module"
+ },
+ "0x80129B24": {
+  "name": "_padStartCom",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module"
+ },
+ "0x80129BF0": {
+  "name": "_padStopCom",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module"
+ },
+ "0x80129C34": {
+  "name": "_padInitSioMode",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module"
+ },
+ "0x80129F68": {
+  "name": "LIBPAD_PADMAIN_794",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module-synth"
+ },
+ "0x8012A058": {
+  "name": "_padSioRW",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module"
+ },
+ "0x8012A268": {
+  "name": "_padSioRW2",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module"
+ },
+ "0x8012A4E0": {
+  "name": "_padClrIntSio0",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module"
+ },
+ "0x8012A570": {
+  "name": "_padWaitRXready",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "module"
+ },
+ "0x8012A5A4": {
+  "name": "SysEnqIntRP",
+  "lib": "LIBAPI",
+  "module": "L02",
+  "evidence": "module"
+ },
+ "0x8012A5B4": {
+  "name": "SysDeqIntRP",
+  "lib": "LIBAPI",
+  "module": "L03",
+  "evidence": "module"
+ },
+ "0x8012A5C4": {
+  "name": "_padSetAct",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module"
+ },
+ "0x8012A5D0": {
+  "name": "_padSetCmd",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module"
+ },
+ "0x8012A5E0": {
+  "name": "_padSendAtLoadInfo",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module"
+ },
+ "0x8012A664": {
+  "name": "_padRecvAtLoadInfo",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module"
+ },
+ "0x8012A8D4": {
+  "name": "_padGetActSize",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module"
+ },
+ "0x8012A90C": {
+  "name": "_padLoadActInfo",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module"
+ },
+ "0x8012A9E0": {
+  "name": "LIBPAD_PADCMD_41C",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012AA88": {
+  "name": "LIBPAD_PADCMD_4C4",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012AE80": {
+  "name": "_padSetActAlign",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module"
+ },
+ "0x8012AEE8": {
+  "name": "LIBPAD_PADCMD_924",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012AF04": {
+  "name": "LIBPAD_PADCMD_940",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012AFCC": {
+  "name": "_padSetMainMode",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module"
+ },
+ "0x8012B064": {
+  "name": "LIBPAD_PADCMD_AA0",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012B0B8": {
+  "name": "LIBPAD_PADCMD_AF4",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012B118": {
+  "name": "_padCmdParaMode",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module"
+ },
+ "0x8012B138": {
+  "name": "LIBPAD_PADCMD_B74",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012B14C": {
+  "name": "LIBPAD_PADCMD_B88",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012B16C": {
+  "name": "LIBPAD_PADCMD_BA8",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012B18C": {
+  "name": "LIBPAD_PADCMD_BC8",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012B1AC": {
+  "name": "LIBPAD_PADCMD_BE8",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "module-synth"
+ },
+ "0x8012B1C4": {
+  "name": "LIBPAD_PADIF_0",
+  "lib": "LIBPAD",
+  "module": "PADIF",
+  "evidence": "module-synth"
+ },
+ "0x8012B20C": {
+  "name": "LIBPAD_PADIF_48",
+  "lib": "LIBPAD",
+  "module": "PADIF",
+  "evidence": "module-synth"
+ },
+ "0x8012B2E4": {
+  "name": "LIBPAD_PADIF_120",
+  "lib": "LIBPAD",
+  "module": "PADIF",
+  "evidence": "module-synth"
+ },
+ "0x8012B390": {
+  "name": "LIBPAD_PADIF_1CC",
+  "lib": "LIBPAD",
+  "module": "PADIF",
+  "evidence": "module-synth"
+ },
+ "0x8012B454": {
+  "name": "LIBPAD_PADIF_290",
+  "lib": "LIBPAD",
+  "module": "PADIF",
+  "evidence": "module-synth"
+ },
+ "0x8012B7F4": {
+  "name": "PadInitDirect",
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "evidence": "module"
+ },
+ "0x8012B954": {
+  "name": "LIBPAD_PADPORTD_160",
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "evidence": "module-synth"
+ },
+ "0x8012B9BC": {
+  "name": "LIBPAD_PADPORTD_1C8",
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "evidence": "module-synth"
+ },
+ "0x8012BAB0": {
+  "name": "LIBPAD_PADPORTD_2BC",
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "evidence": "module-synth"
+ },
+ "0x8012BAC0": {
+  "name": "LIBPAD_PADPORTD_2CC",
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "evidence": "module-synth"
+ },
+ "0x8012BB7C": {
+  "name": "LIBPAD_PADPORTD_388",
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "evidence": "module-synth"
+ },
+ "0x8012BDF8": {
+  "name": "LIBPAD_PADPORTD_604",
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "evidence": "module-synth"
+ },
+ "0x8012BE30": {
+  "name": "LIBPAD_PADPORTD_63C",
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "evidence": "module-synth"
+ },
+ "0x8012BE54": {
+  "name": "bzero",
+  "lib": "LIBC2",
+  "module": "BZERO",
+  "evidence": "module"
+ },
+ "0x8012BE84": {
+  "name": "_padInitDirSeq",
+  "lib": "LIBPAD",
+  "module": "PADSEQD",
+  "evidence": "module"
+ },
+ "0x8012BEB8": {
+  "name": "LIBPAD_PADSEQD_34",
+  "lib": "LIBPAD",
+  "module": "PADSEQD",
+  "evidence": "module-synth"
+ },
+ "0x8012BFC8": {
+  "name": "LIBPAD_PADSEQD_144",
+  "lib": "LIBPAD",
+  "module": "PADSEQD",
+  "evidence": "module-synth"
+ },
+ "0x8012C22C": {
+  "name": "_dirFailAuto",
+  "lib": "LIBPAD",
+  "module": "PADSEQD",
+  "evidence": "module"
+ },
+ "0x8012C30C": {
+  "name": "LIBPAD_PADSEQD_488",
+  "lib": "LIBPAD",
+  "module": "PADSEQD",
+  "evidence": "module-synth"
+ },
+ "0x8012C344": {
+  "name": "setRC2wait",
+  "lib": "LIBPAD",
+  "module": "WAITRC2",
+  "evidence": "module"
+ },
+ "0x8012C364": {
+  "name": "chkRC2wait",
+  "lib": "LIBPAD",
+  "module": "WAITRC2",
+  "evidence": "module"
+ }
+}

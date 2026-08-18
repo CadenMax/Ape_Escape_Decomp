@@ -17,10 +17,10 @@ sha1: b15a1e38c653524b800b9fb80b4ab17e26a06986  (677,888 bytes)
 |---|---|---|---|---|---|
 | [`SCES_015.64`](#sces_01564--main-executable) | main executable | 677,888 B | 1,918 | **73.6%** | [`src/main/`](src/main) |
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | — | [`src/bns/`](src/bns) |
-| [`MINI1.EXE`](#mini1exe--minigame-overlay) | minigame overlay | 266,240 B | ≈535 | — | [`src/mini1/`](src/mini1) |
-| [`MINI2.EXE`](#mini2exe--minigame-overlay) | minigame overlay | 223,232 B | ≈561 | — | [`src/mini2/`](src/mini2) |
-| [`MINI3.EXE`](#mini3exe--minigame-overlay) | minigame overlay | 104,448 B | ≈350 | — | [`src/mini3/`](src/mini3) |
-| **whole disc** | | **2,162,688 B** | ≈5,713 | **24.7%** | |
+| [`MINI1.EXE`](#mini1exe--minigame-overlay) | minigame overlay | 266,240 B | ≈535 | **55.7%** | [`src/mini1/`](src/mini1) |
+| [`MINI2.EXE`](#mini2exe--minigame-overlay) | minigame overlay | 223,232 B | ≈561 | **51.9%** | [`src/mini2/`](src/mini2) |
+| [`MINI3.EXE`](#mini3exe--minigame-overlay) | minigame overlay | 104,448 B | ≈350 | **27.1%** | [`src/mini3/`](src/mini3) |
+| **whole disc** | | **2,162,688 B** | ≈5,713 | **36.7%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -82,7 +82,7 @@ Ski racing — CRS1-3 courses, SKI.HD/BD, `1ST GRID`…`5TH GRID`. Source in [`s
 
 <sub>LBA 29,874 · 266,240 bytes · loads at 0x80100000 · entry 0x80101164 · 66,048 instruction words · ≈535 functions</sub>
 
-**Status: not started — self-contained PS-EXE, load address known.** Links Psy-Q SDK 4.5, so psyq-match should name a large share for free.
+**Status: SDK linked; game code not started.** **298 of these are linked from Psy-Q SDK 4.5 objects** (`ape.py psyq-match --image mini1`), each accepted only on a byte-exact relink proof — so they never need decompiling. Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked.
 
 ### `MINI2.EXE` — minigame overlay
 
@@ -90,7 +90,7 @@ Boxing — BXSARU.BIN plus the BXFIX/BXTIM/BXSND assets. Source in [`src/mini2/`
 
 <sub>LBA 31,630 · 223,232 bytes · loads at 0x80100000 · entry 0x80100C84 · 55,296 instruction words · ≈561 functions</sub>
 
-**Status: not started — self-contained PS-EXE, load address known.** Links Psy-Q SDK 4.5, so psyq-match should name a large share for free.
+**Status: SDK linked; game code not started.** **291 of these are linked from Psy-Q SDK 4.5 objects** (`ape.py psyq-match --image mini2`), each accepted only on a byte-exact relink proof — so they never need decompiling. Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked.
 
 ### `MINI3.EXE` — minigame overlay
 
@@ -98,7 +98,7 @@ Banana timing game — BANANA.DAT/TMS, PONPON/LEFT/RIGHT.TIM. Source in [`src/mi
 
 <sub>LBA 31,823 · 104,448 bytes · loads at 0x80100000 · entry 0x801075F4 · 25,600 instruction words · ≈350 functions</sub>
 
-**Status: not started — smallest image on the disc.** Header region says "for Japan area" where MINI1/MINI2 say Europe. Links Psy-Q SDK 4.5, and keeps its debug HUD strings.
+**Status: SDK linked; game code not started.** **95 of these are linked from Psy-Q SDK 4.5 objects** (`ape.py psyq-match --image mini3`), each accepted only on a byte-exact relink proof — so they never need decompiling. Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked.
 <!-- progress-grid:end -->
 
 One section per code image on the disc, driven by `tools/images.json`: the boot
@@ -533,6 +533,36 @@ mix codegen styles):
   psx.arthus.net/sdk/Psy-Q/PSYQ_SDK.zip; override with `--libs` or
   `PSYQ_LIBS`); without them the build silently falls back to full asm and
   still verifies byte-identical.
+
+  **The overlays link their own copy of the SDK.** PS1 has no dynamic linking,
+  so every PS-EXE on the disc statically links whatever Psy-Q modules it uses —
+  `MINI1/2/3.EXE` each carry a full private copy of LIBGPU, LIBCD, LIBPAD and
+  friends, resident in RAM alongside the main EXE's copy (the minigames load at
+  `0x80100000`, above the main image). `psyq-match --image mini1|mini2|mini3`
+  matches an overlay the same way, writing `tools/psyq_names.<key>.json` and
+  `psyq_link.<key>.json` (`main` keeps the unsuffixed filenames the build
+  reads). Pull the overlays out of the disc first with
+  `ape.py extract-disc <image.bin> orig --all` — they are loaded by the game at
+  runtime, so `SYSTEM.CNF` never points at them.
+
+  The overlays have no disassembly yet, so there is no `800.s` to take function
+  boundaries from; `scan_func_starts` recovers candidates straight out of the
+  code (every JAL target, plus whatever follows each `jr $ra` and its delay
+  slot, which is how function-pointer-only routines get in). That scan is
+  crude on purpose — same reasoning as widening the main EXE's window: the
+  relink proof is the safety property, so a loose candidate set costs search
+  time and cannot admit a wrong module. Adding the post-return candidates alone
+  took MINI1 from 72 to 298 named. First pass: **298 (MINI1), 291 (MINI2),
+  95 (MINI3) — 684 functions for zero model tokens**, moving the whole disc
+  from 24.3% to **36.7%**.
+
+  Worth knowing before planning overlay work: the minigames' code is **not**
+  simpler than the main game's. Measured medians are 52 (MINI1), 60 (MINI2) and
+  36 (MINI3) instructions against the main EXE's 48, and MINI1/MINI2 carry ~40%
+  more loop-bearing functions. What makes them attractive is that their easy
+  tail is *undrained* — roughly 216 non-SDK functions under 25 instructions
+  across the three — where the main EXE's has been picked over (batches that
+  hit 70–83% in early August now run near 25%).
 Nothing else is excluded: both codegen camps have a compiler, so every
 remaining game function is fair game for the picker.
 

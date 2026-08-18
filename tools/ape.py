@@ -4,6 +4,7 @@
 build.sh drives the per-build subcommands; the rest are on-demand helpers:
 
   extract-disc <image.bin> <outdir>   pull the boot EXE out of the disc image
+                                      (--all also carves the overlays by LBA)
   expand-macros                       stdin->stdout asm filter (period-correct gas
                                       div traps + `move`); the cc1 2.8.1 pipeline
   fix-delay-slots                     stdin->stdout asm filter (ASPSX delay-slot fill)
@@ -37,8 +38,10 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
                                       refusals are skip-listed (deterministic)
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
-  psyq-match                          identify the Psy-Q lib region against
+  psyq-match [--image KEY]            identify the Psy-Q lib region against
                                       SDK 4.5 objects with a relink proof;
+                                      --image targets an overlay (mini1/2/3),
+                                      which link their own copy of the SDK;
                                       writes psyq_names.json (grid tooltips)
                                       + psyq_link.json (gen-link relinks all
                                       139 modules from the SDK objects at
@@ -158,6 +161,24 @@ def cmd_extract_disc(args):
     print(f"wrote {out} ({len(exe)} bytes, 0x{len(exe):X})")
     print(f"sha1: {hashlib.sha1(exe).hexdigest()}")
     (outdir / (boot + ".sha1")).write_text(hashlib.sha1(exe).hexdigest() + "\n")
+    if not getattr(args, "all", False):
+        return
+    # The overlays are not reachable through SYSTEM.CNF -- they are loaded by
+    # the game at runtime -- so they are carved by the LBA/size recorded in
+    # tools/images.json. KKIIDDZZ.BNS has no PS-EXE header (it is a container
+    # of separately-loaded modules), so it is written without the magic check.
+    for img in images():
+        if img["key"] == "main":
+            continue
+        data = disc.read_extent(img["lba"], img["size"])
+        out = outdir / img["file"]
+        out.write_bytes(data)
+        if data[:8] == b"PS-X EXE":
+            _pc, _gp, t_addr, t_size = psx_exe_geometry(data)
+            note = f"text 0x{t_addr:08X} + 0x{t_size:X}"
+        else:
+            note = "no PS-EXE header (raw container)"
+        print(f"wrote {out} ({len(data)} bytes, {note})")
 
 
 # ==============================================================================
@@ -1418,6 +1439,68 @@ PSYQ_NAMES = ROOT / "tools" / "psyq_names.json"
 PSYQ_LINK = ROOT / "tools" / "psyq_link.json"
 
 
+# ---- multi-image support ----------------------------------------------------
+# tools/images.json is the inventory of every code image on the disc. The
+# geometry constants at the top of this file (VRAM_BASE / FILE_BASE / IMAGE_END)
+# describe the MAIN EXE only; everything below reads an image's geometry out of
+# its own PS-EXE header instead, so psyq-match can target the overlays without
+# disturbing the main build path.
+
+def image_by_key(key):
+    for img in images():
+        if img["key"] == key:
+            return img
+    known = ", ".join(i["key"] for i in images())
+    sys.exit(f"unknown image '{key}' (known: {known})")
+
+
+def psx_exe_geometry(data):
+    """(entry_pc, gp0, text_vaddr, text_size) from a PS-EXE header."""
+    if data[:8] != b"PS-X EXE":
+        sys.exit("not a PS-EXE (missing 'PS-X EXE' magic)")
+    return struct.unpack_from("<4I", data, 0x10)
+
+
+def scan_func_starts(text, base, entry):
+    """Function start addresses scanned straight out of code: every JAL target
+    landing inside the image, plus the entry point. For images with no
+    disassembly (the overlays -- the main EXE uses asm/800.s, which is ground
+    truth and far better than any scan).
+
+    Deliberately crude: it misses functions reached only through a function
+    pointer or jump table. That is fine here because psyq-match accepts a
+    placement only on a relink proof, so a loose candidate set costs search
+    time and can never admit a wrong module -- the same reasoning that made
+    widening the main EXE's candidate window free (see cmd_psyq_match)."""
+    n = len(text) // 4
+    words = struct.unpack(f"<{n}I", text[:n * 4])
+    starts = {entry}
+    for i, ins in enumerate(words):
+        if ins >> 26 == 3:                          # JAL
+            tgt = ((base >> 28) << 28) | ((ins & 0x03FFFFFF) << 2)
+            if base <= tgt < base + n * 4:
+                starts.add(tgt)
+        elif ins == 0x03E00008:                     # jr $ra
+            # whatever follows the delay slot (past any alignment padding) is
+            # the next function, even if nothing ever JALs it -- that is how
+            # function-pointer-only routines get into the candidate set
+            j = i + 2
+            while j < n and words[j] == 0:
+                j += 1
+            if j < n:
+                starts.add(base + j * 4)
+    return sorted(starts)
+
+
+def psyq_paths(key):
+    """Where an image's psyq-match results live. The main EXE keeps the
+    historical filenames (gen-link and progress read them by name)."""
+    if key == "main":
+        return PSYQ_NAMES, PSYQ_LINK
+    return (ROOT / "tools" / f"psyq_names.{key}.json",
+            ROOT / "tools" / f"psyq_link.{key}.json")
+
+
 def _psyq_parse_lib(path):
     """Yield (module_name, lnk_bytes) from a Psy-Q LIB\\x01 archive: 20-byte
     module headers (name[8], date, u32 offset to LNK data, u32 offset to next
@@ -1716,9 +1799,14 @@ def cmd_psyq_match(args):
     if not libdir.is_dir():
         sys.exit(f"psyq-match: {libdir} is not a directory (download Psy-Q "
                  "4.5's LIB dir — see README's Psy-Q section)")
-    exe = (ROOT / "orig" / "SCES_015.64").read_bytes()
-    t_addr = struct.unpack_from("<I", exe, 0x18)[0]
-    gp0 = struct.unpack_from("<I", exe, 0x14)[0]
+    img = image_by_key(args.image)
+    exe_path = ROOT / "orig" / img["file"]
+    if not exe_path.exists():
+        sys.exit(f"psyq-match: orig/{img['file']} is missing — pull every image "
+                 f"off the disc with `ape.py extract-disc <image.bin> orig`")
+    exe = exe_path.read_bytes()
+    entry_pc, gp0, t_addr, t_size = psx_exe_geometry(exe)
+    names_path, link_path = psyq_paths(args.image)
 
     def exe_bytes(vaddr, n):
         off = 0x800 + (vaddr - t_addr)
@@ -1730,7 +1818,6 @@ def cmd_psyq_match(args):
     def exe_half(vaddr):
         return struct.unpack_from("<h", exe, 0x800 + (vaddr - t_addr))[0]
 
-    _, funcs, _ = parse_800()
     # Every function the linker could have taken from a library, not just the
     # one contiguous run at PSYQ_LIB_RANGE. That window was where the libs
     # obviously clustered, but a linker is free to place library code anywhere,
@@ -1749,12 +1836,21 @@ def cmd_psyq_match(args):
     # byte-exact. --include-matched lifts the exclusion for a discovery pass;
     # pair it with --dry-run so the live link map is not overwritten while you
     # decide which C files to retire.
-    src_funcs = set() if args.include_matched else \
-        {f"func_{a:08X}" for a in src_by_addr()}
-    targets = sorted(vram_of(f["start_off"]) for nm, f in funcs.items()
-                     if nm not in src_funcs
-                     and (not args.region_only
-                          or vram_of(f["start_off"]) in PSYQ_LIB_RANGE))
+    if args.image == "main":
+        _, funcs, _ = parse_800()
+        src_funcs = set() if args.include_matched else \
+            {f"func_{a:08X}" for a in src_by_addr()}
+        targets = sorted(vram_of(f["start_off"]) for nm, f in funcs.items()
+                         if nm not in src_funcs
+                         and (not args.region_only
+                              or vram_of(f["start_off"]) in PSYQ_LIB_RANGE))
+    else:
+        # the overlays have no disassembly yet, so their candidate function
+        # starts are scanned out of the code (see scan_func_starts)
+        if args.region_only:
+            sys.exit("psyq-match: --region-only is main-EXE only "
+                     "(PSYQ_LIB_RANGE is a main-EXE address window)")
+        targets = scan_func_starts(exe[0x800:0x800 + t_size], t_addr, entry_pc)
     mods = _psyq_modules(libdir)
     scope = "lib-region" if args.region_only else "candidate"
     print(f"psyq-match: {len(mods)} SDK modules, {len(targets)} {scope} functions")
@@ -1823,30 +1919,30 @@ def cmd_psyq_match(args):
     if args.dry_run:
         # sidecar, never the live map: a discovery pass must not change the
         # build, but its results need to survive for analysis
-        side = PSYQ_LINK.with_suffix(".discovery.json")
+        side = link_path.with_suffix(".discovery.json")
         link_out["__gp0__"] = gp0
         side.write_text(json.dumps(dict(sorted(link_out.items())), indent=1) + "\n")
         print(f"psyq-match: DRY RUN — live map untouched, findings in "
               f"{side.relative_to(ROOT)}")
     else:
-        PSYQ_NAMES.write_text(json.dumps(
+        names_path.write_text(json.dumps(
             {f"0x{t:08X}": {"name": names[t][0], "lib": names[t][1],
                             "module": names[t][2], "evidence": names[t][3]}
              for t in sorted(named)}, indent=1) + "\n")
         link_out["__gp0__"] = gp0
-        PSYQ_LINK.write_text(json.dumps(
+        link_path.write_text(json.dumps(
             dict(sorted(link_out.items())), indent=1) + "\n")
     print(f"psyq-match: {len(by_range)} modules relink byte-exact; "
           f"{len(named)}/{len(targets)} functions named "
           f"({len(real)} SDK symbols, {len(named) - len(real)} statics)")
     if not args.dry_run:
-        print(f"psyq-match: wrote {PSYQ_NAMES.relative_to(ROOT)} and "
-              f"{PSYQ_LINK.relative_to(ROOT)}")
+        print(f"psyq-match: wrote {names_path.relative_to(ROOT)} and "
+              f"{link_path.relative_to(ROOT)}")
 
     # discovery pass: report modules that land on hand-written C, since those
     # are the ones costing real work — each is a C file that could be retired
     # in favour of a byte-exact SDK relink
-    if args.include_matched:
+    if args.include_matched and args.image == "main":
         have = {f"func_{a:08X}" for a in src_by_addr()}
         blocked = {}
         for addr, info in link_out.items():
@@ -2609,14 +2705,20 @@ def _image_sections(done_by_key, grid_html):
 
     done_by_key maps an image key to (done, total) where the build knows both
     (only the main EXE today). Every other image reports the number of C units
-    sitting in its src/ directory, so a section starts moving the moment work
-    lands there, without this file needing an edit."""
+    sitting in its src/ directory plus any functions psyq-match has named from
+    the SDK objects, so a section starts moving the moment work lands there,
+    without this file needing an edit."""
     rows, sections = [], []
     disc_size = disc_funcs = disc_done = 0
     for img in images():
         src_dir = ROOT / img["src"]
         n_src = len(list(src_dir.rglob("*.c"))) if src_dir.exists() else 0
-        done, total = done_by_key.get(img["key"], (n_src, img["funcs"]))
+        n_sdk = 0
+        if img["key"] != "main":
+            names_path, _ = psyq_paths(img["key"])
+            if names_path.exists():
+                n_sdk = len(json.loads(names_path.read_text()))
+        done, total = done_by_key.get(img["key"], (n_src + n_sdk, img["funcs"]))
         approx = "" if img.get("funcs_exact") else "≈"
         disc_size += img["size"]
         disc_funcs += img["funcs"]
@@ -2633,10 +2735,16 @@ def _image_sections(done_by_key, grid_html):
         if img["load"]:
             facts.insert(2, f"loads at {img['load']}")
             facts.insert(3, f"entry {img['entry']}")
+        sdk_note = ""
+        if img["key"] != "main" and n_sdk:
+            sdk_note = (f" **{n_sdk} of these are linked from Psy-Q SDK 4.5 "
+                        f"objects** (`ape.py psyq-match --image {img['key']}`), "
+                        f"each accepted only on a byte-exact relink proof — so "
+                        f"they never need decompiling.")
         body = [f"### {heading}", "",
                 f"{img['blurb']} Source in [`{img['src']}/`]({img['src']}).", "",
                 "<sub>" + " · ".join(facts) + "</sub>", "",
-                f"**Status: {img['status']}.** {img['notes']}", ""]
+                f"**Status: {img['status']}.**{sdk_note} {img['notes']}", ""]
         if img.get("grid"):
             body += ["![Decompilation progress](progress.svg)", "", grid_html, ""]
         sections.append("\n".join(body))
@@ -2918,6 +3026,9 @@ def main():
     p = sub.add_parser("extract-disc")
     p.add_argument("image")
     p.add_argument("outdir")
+    p.add_argument("--all", action="store_true",
+                   help="also extract every non-boot image listed in "
+                        "tools/images.json (the overlays), by LBA and size")
     p.set_defaults(fn=cmd_extract_disc)
 
     p = sub.add_parser("expand-macros")
@@ -2997,6 +3108,12 @@ def main():
     p.set_defaults(fn=cmd_mizuchi_merge)
 
     p = sub.add_parser("psyq-match")
+    p.add_argument("--image", default="main",
+                   help="which code image to match, by tools/images.json key "
+                        "(main, mini1, mini2, mini3, bns; default main). Every "
+                        "image statically links its own copy of the SDK, so "
+                        "each has to be matched separately; results for a "
+                        "non-main image go to tools/psyq_names.<key>.json")
     p.add_argument("--libs", default=os.environ.get(
         "PSYQ_LIBS", str(Path.home() / "ape-tools" / "psyq" / "v45" / "LIB")),
         help="Psy-Q SDK LIB directory (default: ~/ape-tools/psyq/v45/LIB, "
