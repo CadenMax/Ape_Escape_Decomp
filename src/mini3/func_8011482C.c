@@ -1,0 +1,15 @@
+#include "ctx.h"
+
+typedef struct Unk8011482C {
+    u8 pad0[0x46];
+    u8 unk46;
+    u8 pad47[0xE6 - 0x47];
+    u16 unkE6;
+} Unk8011482C;
+
+s32 func_8011482C(Unk8011482C *arg0) {
+    if ((arg0->unkE6 == 0) || (arg0->unk46 != 0xFF)) {
+        return 1;
+    }
+    return 0;
+}
