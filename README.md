@@ -19,8 +19,8 @@ sha1: b15a1e38c653524b800b9fb80b4ab17e26a06986  (677,888 bytes)
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | — | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | minigame overlay | 266,240 B | ≈535 | **55.7%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | minigame overlay | 223,232 B | ≈561 | **51.9%** | [`src/mini2/`](src/mini2) |
-| [`MINI3.EXE`](#mini3exe--minigame-overlay) | minigame overlay | 104,448 B | ≈350 | **36.0%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | | **2,162,688 B** | ≈5,713 | **37.2%** | |
+| [`MINI3.EXE`](#mini3exe--minigame-overlay) | minigame overlay | 104,448 B | ≈350 | **36.6%** | [`src/mini3/`](src/mini3) |
+| **whole disc** | | **2,162,688 B** | ≈5,713 | **37.3%** | |
 
 ### `SCES_015.64` — main executable
 
