@@ -1,8 +1,14 @@
 #!/bin/bash
-# Build SCES_015.64 from asm/ + src/ and verify it is byte-identical to the original.
+# Build a code image from asm/ + src/ and verify it is byte-identical to the original.
 #
-# Usage:  bash build.sh
-# Output: build/SCES_015.64  (+ MATCH/MISMATCH verdict; nonzero exit on mismatch)
+# Usage:  bash build.sh [image]      image = main (default) | mini1 | mini2 | mini3
+# Output: build/SCES_015.64          (+ MATCH/MISMATCH verdict; nonzero exit on mismatch)
+#         build/<image>/<FILE>.EXE   for an overlay
+#
+# The overlays are separate PS-EXEs that load at 0x80100000, each linking its own
+# private copy of the Psy-Q SDK. `ape.py disasm --image <k> --verify` produces
+# their ground-truth asm/<k>.s; $APE_IMAGE tells every ape.py subcommand which
+# image's geometry, asm dump, src/ directory and psyq map to use.
 #
 # PINNED toolchains (verified byte-identical), installed by tools/setup_toolchain.sh.
 # The EXE carries two codegen camps and each needs its own compiler; `ape.py
@@ -26,6 +32,11 @@ for tool in "$APE_TOOLS/gcc-2.7.2-psx/cc1" "$APE_TOOLS/gcc-2.8.1-psx/cc1" \
     [ -e "$tool" ] || { echo "error: missing toolchain component: $tool" >&2
                         echo "run: bash tools/setup_toolchain.sh" >&2; exit 1; }
 done
+
+# --- which image ($APE_IMAGE reaches every ape.py subcommand) ---
+IMAGE="${1:-main}"
+export APE_IMAGE="$IMAGE"
+eval "$(python3 tools/ape.py image-vars "$IMAGE")"   # ORIG_FILE, ENTRY, SRC_DIR
 
 APE="python3 tools/ape.py"
 
@@ -53,14 +64,21 @@ else
     CPPFLAGS=(-P)
     CC1_DEBUG=()
 fi
+if [ "$IMAGE" != "main" ] && [ -z "${APE_BUILD:-}" ]; then
+    export APE_BUILD="build/$IMAGE"
+fi
 OUT="${APE_BUILD:-build}"
 ELF="$OUT/ape.elf"
 [ "$APE_DEBUG" = "1" ] && ELF="$OUT/ape-debug.elf"
 
-ORIG="orig/SCES_015.64"
+ORIG="orig/$ORIG_FILE"
 if [ ! -f "$ORIG" ]; then
-    echo "== extracting original EXE from disc image =="
-    $APE extract-disc "Ape Escape (Europe)/Ape Escape (Europe).bin" orig
+    echo "== extracting original images from disc =="
+    $APE extract-disc "Ape Escape (Europe)/Ape Escape (Europe).bin" orig --all
+fi
+if [ "$IMAGE" != "main" ] && [ ! -f "asm/$IMAGE.s" ]; then
+    echo "== disassembling $ORIG_FILE =="
+    $APE disasm --image "$IMAGE" --verify
 fi
 
 rm -rf "$OUT/gen" "$OUT/obj"
@@ -76,7 +94,7 @@ $APE cc-config > "$OUT/gen/ccconfig.txt"
 # the overlays sit beside it -- tools/images.json), so the sweep is recursive.
 # Only src/main has units today; a loose .c left directly under src/ by an older
 # Mizuchi worktree is still picked up, so a landing match cannot go missing.
-SRCS=$(find src -name '*.c' | sort)
+SRCS=$(find "$SRC_DIR" -name '*.c' 2>/dev/null | sort)
 UNITS=()
 for src in $SRCS; do
     base="$(basename "$src" .c)"
@@ -105,10 +123,16 @@ for src in $SRCS; do
 done
 
 # 2. generate split asm + linker script (drops C-matched functions from 800.s)
-$APE gen-link "${UNITS[@]}"
+# bash 3.2 + set -u: an empty array must be guarded. An image with no C
+# matches yet (every overlay today) links entirely from asm.
+$APE gen-link ${UNITS[@]+"${UNITS[@]}"}
 
 # 3. assemble
-"$AS" -EL -march=r3000 -G0 -I include -o "$OUT/obj/header.o" asm/header.s
+# main has a hand-written, fully commented header; gen-link emits an
+# overlay's verbatim from the original bytes
+HEADER_S="asm/header.s"
+[ "$IMAGE" != "main" ] && HEADER_S="$OUT/gen/header.s"
+"$AS" -EL -march=r3000 -G0 -I include -o "$OUT/obj/header.o" "$HEADER_S"
 # the dump contains data disassembled as MIPS III-looking instructions, so it
 # needs a laxer -march and warnings silenced; the final hash verifies every byte
 "$AS" -EL -march=mips3 -G0 -W -I include -o "$OUT/obj/800_split.o" "$OUT/gen/800_split.s"
@@ -133,8 +157,8 @@ done
 # 4. link + flatten to PS-EXE (out-of-image references are synthesized from
 # their address-encoding names: hardware regs, overlays, junk jal targets)
 "$NM" "$OUT"/obj/*.o | $APE gen-undefined > "$OUT/gen/undefined.ld"
-"$LD" -EL -T "$OUT/gen/link.ld" --entry=0x800A3740 -o "$ELF"
-"$OBJCOPY" -O binary "$ELF" "$OUT/SCES_015.64"
+"$LD" -EL -T "$OUT/gen/link.ld" --entry="$ENTRY" -o "$ELF"
+"$OBJCOPY" -O binary "$ELF" "$OUT/$ORIG_FILE"
 
 # 5. regenerate Mizuchi pipeline inputs (asm/funcs, build/funcs target objects,
 # build/mizuchi.map) -- incremental, only reassembles what changed. Skipped for
@@ -144,7 +168,7 @@ if [ "$APE_DEBUG" != "1" ]; then
 fi
 
 # 6. verify
-$APE report-diff "$OUT/SCES_015.64" "$ORIG" "$OUT/gen/map.json"
+$APE report-diff "$OUT/$ORIG_FILE" "$ORIG" "$OUT/gen/map.json"
 
 # 7. refresh the README progress grid -- main checkout only: mizuchi worktrees
 # commit with `git add -A`, and per-branch grid deltas would collide on merge

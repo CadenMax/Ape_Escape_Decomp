@@ -286,7 +286,7 @@ src/            one directory per code image on the disc, one C file per
   mini3/          MINIGAME/MINI3/MINI3.EXE — banana timing game
 tools/images.json  the images above: disc facts, function counts, status
                    (drives the README progress sections)
-asm/800.s       full disassembly of the loaded image (spimdisasm), ground truth
+asm/800.s       full disassembly of the main EXE (spimdisasm), ground truth
 asm/mini1.s     same for MINI1.EXE  (ape.py disasm --image mini1 --verify)
 asm/mini2.s     same for MINI2.EXE
 asm/mini3.s     same for MINI3.EXE
@@ -558,6 +558,34 @@ mix codegen styles):
   took MINI1 from 72 to 298 named. First pass: **298 (MINI1), 291 (MINI2),
   95 (MINI3) — 684 functions for zero model tokens**, moving the whole disc
   from 24.3% to **36.7%**.
+
+  **All three overlays build byte-identical.** `bash build.sh mini1|mini2|mini3`
+  links one from `asm/<key>.s` plus its SDK relinks into `build/<image>/`; with no
+  C units yet, that is asm plus 87/78/51 relinked Psy-Q modules. `$APE_IMAGE`
+  carries the choice into every ape.py subcommand, where `select_image()` rebinds
+  the geometry globals rather than threading a parameter through a dozen call
+  sites. Four things had to be fixed to get there, and only one showed up as an
+  obvious error:
+
+  - `mizuchi-prep` deletes any per-function dump that is not part of the image it
+    is prepping, so the first `build.sh mini3` **wiped all ~1,900 of the main
+    EXE's dumps** — the picker's whole candidate pool. Overlay dumps now live in
+    `asm/funcs.<key>/`, and `build/funcs/` + `build/mizuchi.map` follow
+    `$APE_BUILD`.
+  - `progress` writes the README grid from the main EXE's inventory; run under
+    `APE_IMAGE=mini3` it rewrote the main row as 26.6% instead of 73.6%. It now
+    refuses for a non-main image.
+  - spimdisasm labels are not only `func_`/`D_` — it also emits `T_` and `jtbl_`.
+    gen-link's guard against a `.size` expression spanning a chunk cut matched on
+    a prefix whitelist, so it never fired for those. It now keys on the
+    project-wide `_XXXXXXXX` suffix rule. That was a latent bug in the main dump
+    too; no cut had ever landed inside a `jtbl_` span.
+  - `.align 4` is **sixteen** bytes in GNU as. spimdisasm emits it, `800.s` has
+    none, and since every chunk is placed at an explicit address it can only pad a
+    chunk past its own end — MINI1's first chunk ends at `0x801237D8`, 8 mod 16,
+    and overlapped the next section by exactly 8 bytes. MINI2 and MINI3 happened
+    to land on 16-byte boundaries and passed, so two of three images building
+    cleanly proved nothing.
 
   Worth knowing before planning overlay work: the minigames' code is **not**
   simpler than the main game's. Measured medians are 52 (MINI1), 60 (MINI2) and
