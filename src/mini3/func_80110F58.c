@@ -1,0 +1,11 @@
+#include "ctx.h"
+
+extern s32 D_80117A28;
+
+s32 func_80110F58(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = D_80117A28;
+    D_80117A28 = arg0;
+    return temp_v0;
+}
