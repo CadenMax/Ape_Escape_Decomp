@@ -58,12 +58,13 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       hunts for SDK modules hidden behind
                                       hand-written C
   progress                            regenerate the README's progress section:
-                                      one section per code image on the disc
-                                      (tools/images.json) under a whole-disc
-                                      table, with progress.svg (summary bar +
-                                      legend) and the interactive per-function
-                                      grid for the main EXE (hover for name,
-                                      matched cells link to their src/ file)
+                                      progress.svg charts the whole disc, one
+                                      bar per code image (tools/images.json)
+                                      scaled by function count, over an overview
+                                      table and a section each -- plus, for the
+                                      main EXE, its own four-way bar and the
+                                      interactive per-function grid (hover for
+                                      name, matched cells link to their src/ file)
   build-disc                          playable disc image with the built EXE injected
 
 Compatible with Python 3.9 (system python on macOS).
@@ -2919,13 +2920,16 @@ def cmd_mizuchi_merge(_args):
 
 
 # ==============================================================================
-# progress: regenerate progress.svg + the README's interactive function grid
+# progress: regenerate the disc chart, per-image bars + the function grid
 # ==============================================================================
 # One cell per 800.s function in address order: green = matched (C in src/),
 # gray outline = open, builds with GCC 2.7.2, purple outline = open, builds
 # with GCC 2.8.1, blue = Psy-Q library code (to be signature-named).
-# progress.svg carries the summary line + bar + legend; the grid itself is
-# inline HTML in README.md between the progress-grid markers, one <img> per
+# progress.svg is the DISC chart (a bar per image, weighted by function count);
+# the main EXE's own four-way bar is .github/progress/bar-main.svg, sitting with
+# the grid it describes. Keeping them apart is the point: the README's headline
+# number has to be the disc's, not the one image that happens to be furthest
+# along. The grid itself is inline HTML in README.md between the markers, one <img> per
 # function, so GitHub's renderer gives every cell a hover tooltip (name ·
 # status) and matched cells link to their src/ file (the other classes have no
 # per-function file on GitHub — asm/funcs/ is generated, not committed). The
@@ -2967,16 +2971,16 @@ def images():
     return json.loads(IMAGES_JSON.read_text())["images"]
 
 
-def _image_sections(done_by_key, grid_html):
-    """Overview table + one '###' section per image, for the README block.
+def _image_stats(known):
+    """(image, matched, sdk, total) for every disc image, in disc order.
 
-    done_by_key maps an image key to (done, total) where the build knows both
-    (only the main EXE today). Every other image reports the number of C units
-    sitting in its src/ directory plus any functions psyq-match has named from
-    the SDK objects, so a section starts moving the moment work lands there,
-    without this file needing an edit."""
-    rows, sections = [], []
-    disc_size = disc_funcs = disc_done = 0
+    `known` maps an image key to an exact (matched, sdk, total) triple the build
+    can prove -- only the main EXE today, where asm/800.s is the inventory.
+    Every other image is counted from what is on disk: the C units sitting in
+    its src/ directory plus the functions psyq-match has named out of the SDK
+    objects, so a row starts moving the moment work lands there without this
+    file needing an edit."""
+    out = []
     for img in images():
         src_dir = ROOT / img["src"]
         n_src = len(list(src_dir.rglob("*.c"))) if src_dir.exists() else 0
@@ -2985,26 +2989,174 @@ def _image_sections(done_by_key, grid_html):
             names_path, _ = psyq_paths(img["key"])
             if names_path.exists():
                 n_sdk = len(json.loads(names_path.read_text()))
-        done, total = done_by_key.get(img["key"], (n_src + n_sdk, img["funcs"]))
-        approx = "" if img.get("funcs_exact") else "≈"
+        matched, sdk, total = known.get(img["key"], (n_src, n_sdk, img["funcs"]))
+        out.append({"img": img, "matched": matched, "sdk": sdk, "total": total,
+                    "done": matched + sdk,
+                    "approx": "" if img.get("funcs_exact") else "≈"})
+    return out
+
+
+# ------------------------------------------------------------------ svg pieces
+# Both charts are plain <img>-embedded SVG, so they get no CSS from the page and
+# no hover: every colour has to read on GitHub's light AND dark background. That
+# rules out near-black/near-white text (#8b949e is the mid grey that works on
+# both) and means the "remaining" track is an alpha grey over whatever is behind
+# it rather than a flat fill.
+BAR_W = 770                       # == the function grid's width (55 cells x 14px)
+C_MATCH, C_SDK, C_TRACK = "#3fb950", "#58a6ff", "#80808026"
+SVG_STYLE = [
+    ".f rect{width:10px;height:10px;rx:2}",
+    ".m{fill:#3fb950}",
+    ".o{fill:none;stroke:#80808066}",
+    ".s{fill:none;stroke:#a371f7aa}",
+    ".p{fill:#58a6ff59}",
+    ".P{fill:#58a6ff}",
+    ".r{fill:#8080804d}",
+    "text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}",
+    ".sub{font-weight:400;font-size:12px}",
+    ".mono{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}",
+]
+
+
+def _svg_open(width, height, label):
+    return [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}" role="img" aria-label="{label}">',
+            "<style>", *SVG_STYLE, "</style>"]
+
+
+def _bar(uid, x, y, width, height, segs):
+    """A rounded track with `segs` -- (count, total, colour) -- laid end to end.
+
+    The fills are square rects behind a rounded clipPath rather than rounded
+    themselves, so a segment that ends mid-bar butts flush against the next one
+    instead of showing a pill seam."""
+    r = height / 2
+    box = f'x="{x:.1f}" y="{y}" width="{width:.1f}" height="{height}"'
+    out = [f'<clipPath id="{uid}"><rect {box} rx="{r}"/></clipPath>',
+           f'<g clip-path="url(#{uid})"><rect {box} fill="{C_TRACK}"/>']
+    cx = float(x)
+    for count, total, colour in segs:
+        w = width * count / total if total else 0
+        if colour and w > 0:
+            out.append(f'<rect x="{cx:.1f}" y="{y}" width="{w:.1f}" '
+                       f'height="{height}" fill="{colour}"/>')
+        cx += w
+    out.append("</g>")
+    return out
+
+
+def _legend(items, y):
+    """Swatch + label pairs laid left to right. Advance is measured off the
+    label length because an <img> SVG cannot ask the renderer for text metrics;
+    6.3px/char is the 12px system-font average and leaves slack at 22px."""
+    out, x = [], 0
+    for cls, label in items:
+        out.append(f'<g class="f {cls}"><rect x="{x}" y="{y}"/></g>')
+        out.append(f'<text x="{x + 15}" y="{y + 9}" class="sub">{label}</text>')
+        x += 15 + int(len(label) * 6.3) + 22
+    return out
+
+
+def _disc_svg(stats):
+    """The whole disc in one chart: the total on top, then a row per image.
+
+    Each row's track length is proportional to that image's share of the disc's
+    functions, so the overlays read at their real weight -- KKIIDDZZ.BNS is a
+    wider bar than the main EXE, which is the point the old main-EXE-only chart
+    could not make. Percentages alone would have shown five equal bars and hidden
+    that two thirds of the disc's code is not in the executable at all."""
+    track_x, track_max, row_h = 112, 480, 20
+    rows_y, leg_gap = 44, 10
+    height = rows_y + row_h * len(stats) + leg_gap + 14
+
+    matched = sum(s["matched"] for s in stats)
+    sdk = sum(s["sdk"] for s in stats)
+    total = sum(s["total"] for s in stats)
+    done = matched + sdk
+
+    svg = _svg_open(BAR_W, height, "decompilation progress, whole disc")
+    svg += [f'<text x="0" y="15">whole disc · {done:,} / ≈{total:,} · {done / total:.1%}</text>',
+            f'<text x="{BAR_W}" y="15" text-anchor="end" class="sub">'
+            f'{matched:,} matched · {sdk:,} SDK-linked</text>']
+    svg += _bar("d", 0, 24, BAR_W, 8,
+                [(matched, total, C_MATCH), (sdk, total, C_SDK)])
+
+    widest = max(s["total"] for s in stats)
+    for i, s in enumerate(stats):
+        y = rows_y + i * row_h
+        w = track_max * s["total"] / widest
+        svg.append(f'<text x="0" y="{y + 14}" class="mono">{s["img"]["file"]}</text>')
+        svg += _bar(f"b{i}", track_x, y + 5, w, 10,
+                    [(s["matched"], s["total"], C_MATCH),
+                     (s["sdk"], s["total"], C_SDK)])
+        pct = f'{s["done"] / s["total"]:.1%}' if s["done"] else "—"
+        svg.append(f'<text x="{BAR_W}" y="{y + 14}" text-anchor="end">{pct}</text>')
+        svg.append(f'<text x="{BAR_W - 58}" y="{y + 14}" text-anchor="end" class="sub">'
+                   f'{s["done"]:,} / {s["approx"]}{s["total"]:,}</text>')
+
+    svg += _legend([("m", "matched"), ("P", "SDK-linked"), ("r", "remaining")],
+                   rows_y + row_h * len(stats) + leg_gap)
+    svg.append("</svg>")
+    return "\n".join(svg) + "\n"
+
+
+def _main_bar_svg(counts, psyq_named):
+    """The main EXE's own bar: the four-way split behind its 73.6%, sized to sit
+    directly above the function grid (same width, so the edges line up)."""
+    total = sum(counts.values())
+    done = counts["m"] + counts["P"]
+    reach = counts["m"] + counts["o"] + counts["s"]   # decompilable game code:
+    # both camps now have a compiler, so only the Psy-Q lib region sits outside
+    bar_y, leg_y = 24, 42
+
+    svg = _svg_open(BAR_W, leg_y + 14, "decompilation progress, main executable")
+    svg += [f'<text x="0" y="15">{counts["m"]:,} matched + {counts["P"]:,} SDK-linked'
+            f' = {done:,} / {total:,} · {done / total:.1%}</text>',
+            f'<text x="{BAR_W}" y="15" text-anchor="end" class="sub">'
+            f'{counts["m"] / reach:.1%} of decompilable game code</text>']
+    svg += _bar("r", 0, bar_y, BAR_W, 8,
+                [(counts["m"], total, C_MATCH), (counts["P"], total, C_SDK),
+                 (counts["o"], total, None), (counts["s"], total, "#80808045"),
+                 (counts["p"], total, "#58a6ff70")])
+
+    plabel = f"Psy-Q library {counts['p']:,}"
+    if psyq_named:
+        plabel += f" ({psyq_named:,} named)"
+    svg += _legend([(c, label) for c, label in
+                    (("m", f"matched {counts['m']:,}"),
+                     ("P", f"SDK-linked {counts['P']:,}"),
+                     ("o", f"open 2.7.2 {counts['o']:,}"),
+                     ("s", f"open 2.8.1 {counts['s']:,}"),
+                     ("p", plabel)) if counts[c]],   # e.g. lib region all SDK-linked
+                   leg_y)
+    svg.append("</svg>")
+    return "\n".join(svg) + "\n"
+
+
+def _image_sections(stats, grid_html):
+    """Disc chart + overview table + one '###' section per image."""
+    rows, sections = [], []
+    disc_size = disc_funcs = disc_done = 0
+    for s in stats:
+        img, approx = s["img"], s["approx"]
         disc_size += img["size"]
-        disc_funcs += img["funcs"]
-        disc_done += done
+        disc_funcs += s["total"]
+        disc_done += s["done"]
         heading = f"`{img['file']}` — {img['title'].lower()}"
-        pct = f"**{done / total:.1%}**" if done else "—"
+        pct = f"**{s['done'] / s['total']:.1%}**" if s["done"] else "—"
         name = f"[`{img['file']}`](#{_anchor(heading)})"
         rows.append(f"| {name} | {img['title'].lower()} | {img['size']:,} B "
-                    f"| {approx}{img['funcs']:,} | {pct} | [`{img['src']}/`]({img['src']}) |")
+                    f"| {approx}{s['total']:,} | {pct} | [`{img['src']}/`]({img['src']}) |")
 
         facts = [f"LBA {img['lba']:,}", f"{img['size']:,} bytes",
                  f"{img['words']:,} instruction words",
-                 f"{approx}{img['funcs']:,} functions"]
+                 f"{approx}{s['total']:,} functions"]
         if img["load"]:
             facts.insert(2, f"loads at {img['load']}")
             facts.insert(3, f"entry {img['entry']}")
         sdk_note = ""
-        if img["key"] != "main" and n_sdk:
-            sdk_note = (f" **{n_sdk} of these are linked from Psy-Q SDK 4.5 "
+        if img["key"] != "main" and s["sdk"]:
+            sdk_note = (f" **{s['sdk']} of these are linked from Psy-Q SDK 4.5 "
                         f"objects** (`ape.py psyq-match --image {img['key']}`), "
                         f"each accepted only on a byte-exact relink proof — so "
                         f"they never need decompiling.")
@@ -3013,14 +3165,16 @@ def _image_sections(done_by_key, grid_html):
                 "<sub>" + " · ".join(facts) + "</sub>", "",
                 f"**Status: {img['status']}.**{sdk_note} {img['notes']}", ""]
         if img.get("grid"):
-            body += ["![Decompilation progress](progress.svg)", "", grid_html, ""]
+            body += [f"![{img['file']} progress]({CELL_DIR}/bar-main.svg)", "",
+                     grid_html, ""]
         sections.append("\n".join(body))
 
     rows.append(f"| **whole disc** | | **{disc_size:,} B** | ≈{disc_funcs:,} "
                 f"| **{disc_done / disc_funcs:.1%}** | |")
     table = ["| image | role | size | functions | done | source |",
              "|---|---|---|---|---|---|"] + rows
-    return "\n".join(table) + "\n\n" + "\n".join(sections)
+    return ("![Decompilation progress](progress.svg)\n\n"
+            + "\n".join(table) + "\n\n" + "\n".join(sections))
 
 
 def _anchor(heading):
@@ -3073,65 +3227,23 @@ def cmd_progress(args):
 
     total = len(cells)
     done = counts["m"] + counts["P"]
-    reach = counts["m"] + counts["o"] + counts["s"]   # decompilable game code:
-    # both camps now have a compiler, so only the Psy-Q lib region sits outside
     cols, pitch = 55, 14                   # 12px cells on a 14px pitch, as HTML <img>s
-    width = cols * pitch                   # svg width == grid width so the edges line up
-    bar_y, leg_y = 24, 42
-    height = leg_y + 14
-
-    svg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-label="decompilation progress">',
-        "<style>",
-        ".f rect{width:10px;height:10px;rx:2}",
-        ".m{fill:#3fb950}",
-        ".o{fill:none;stroke:#80808066}",
-        ".s{fill:none;stroke:#a371f7aa}",
-        ".p{fill:#58a6ff59}",
-        ".P{fill:#58a6ff}",
-        "text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}",
-        ".sub{font-weight:400;font-size:12px}",
-        "</style>",
-        f'<text x="0" y="15">{counts["m"]:,} matched + {counts["P"]:,} SDK-linked'
-        f' = {done:,} / {total:,} · {done / total:.1%}</text>',
-        f'<text x="{width}" y="15" text-anchor="end" class="sub">'
-        f'{counts["m"] / reach:.1%} of decompilable game code</text>',
-        f'<clipPath id="r"><rect x="0" y="{bar_y}" width="{width}" height="8" rx="4"/></clipPath>',
-        f'<g clip-path="url(#r)"><rect x="0" y="{bar_y}" width="{width}" height="8" fill="#80808026"/>',
-    ]
-    x = 0.0
-    for c, color in (("m", "#3fb950"), ("P", "#58a6ff"), ("o", None),
-                     ("s", "#80808045"), ("p", "#58a6ff70")):
-        w = width * counts[c] / total
-        if color:
-            svg.append(f'<rect x="{x:.1f}" y="{bar_y}" width="{w:.1f}" height="8" fill="{color}"/>')
-        x += w
-    svg.append("</g>")
 
     named_p = sum(1 for n, c in cells if c == "p"
                   and addr_in_name(n) is not None
                   and f"0x{addr_in_name(n):08X}" in psyq_names)
-    plabel = f"Psy-Q library {counts['p']:,}"
-    if named_p:
-        plabel += f" ({named_p:,} named)"
-    x = 0
-    for c, label in (("m", f"matched {counts['m']:,}"),
-                     ("P", f"SDK-linked {counts['P']:,}"),
-                     ("o", f"open 2.7.2 {counts['o']:,}"),
-                     ("s", f"open 2.8.1 {counts['s']:,}"),
-                     ("p", plabel)):
-        if counts[c] == 0:            # e.g. the whole lib region now SDK-linked
-            continue
-        svg.append(f'<g class="f {c}"><rect x="{x}" y="{leg_y}"/></g>')
-        svg.append(f'<text x="{x + 15}" y="{leg_y + 9}" class="sub">{label}</text>')
-        x += 15 + int(len(label) * 6.3) + 22
-    svg.append("</svg>")
 
-    Path(args.out).write_text("\n".join(svg) + "\n")
+    # progress.svg is the DISC chart -- every image, weighted by function count.
+    # The main EXE's own four-way bar lives beside the grid it belongs to, in
+    # .github/progress/bar-main.svg, so the README's headline number is the disc
+    # number and the 73.6% reads as one row of five rather than as the total.
+    stats = _image_stats({"main": (counts["m"], counts["P"], total)})
+    Path(args.out).write_text(_disc_svg(stats))
 
     cell_dir = ROOT / CELL_DIR
     cell_dir.mkdir(parents=True, exist_ok=True)
+    (cell_dir / "bar-main.svg").write_text(_main_bar_svg(counts, named_p))
+
     for c, rect in CELL_RECTS.items():
         (cell_dir / f"{CELL_FILE[c]}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14">{rect}</svg>\n')
@@ -3162,7 +3274,7 @@ def cmd_progress(args):
     grid_html = "<sub>" + "<br>\n".join(rows_html) + "</sub>"
 
     block = (GRID_BEGIN + "\n"
-             + _image_sections({"main": (done, total)}, grid_html)
+             + _image_sections(stats, grid_html)
              + GRID_END)
 
     readme_path = ROOT / "README.md"

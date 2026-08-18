@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" height="56" viewBox="0 0 770 56" role="img" aria-label="decompilation progress, main executable">
+<style>
+.f rect{width:10px;height:10px;rx:2}
+.m{fill:#3fb950}
+.o{fill:none;stroke:#80808066}
+.s{fill:none;stroke:#a371f7aa}
+.p{fill:#58a6ff59}
+.P{fill:#58a6ff}
+.r{fill:#8080804d}
+text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}
+.sub{font-weight:400;font-size:12px}
+.mono{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<text x="0" y="15">981 matched + 431 SDK-linked = 1,412 / 1,918 · 73.6%</text>
+<text x="770" y="15" text-anchor="end" class="sub">66.0% of decompilable game code</text>
+<clipPath id="r"><rect x="0.0" y="24" width="770.0" height="8" rx="4.0"/></clipPath>
+<g clip-path="url(#r)"><rect x="0.0" y="24" width="770.0" height="8" fill="#80808026"/>
+<rect x="0.0" y="24" width="393.8" height="8" fill="#3fb950"/>
+<rect x="393.8" y="24" width="173.0" height="8" fill="#58a6ff"/>
+<rect x="621.1" y="24" width="148.9" height="8" fill="#80808045"/>
+</g>
+<g class="f m"><rect x="0" y="42"/></g>
+<text x="15" y="51" class="sub">matched 981</text>
+<g class="f P"><rect x="106" y="42"/></g>
+<text x="121" y="51" class="sub">SDK-linked 431</text>
+<g class="f o"><rect x="231" y="42"/></g>
+<text x="246" y="51" class="sub">open 2.7.2 135</text>
+<g class="f s"><rect x="356" y="42"/></g>
+<text x="371" y="51" class="sub">open 2.8.1 371</text>
+</svg>
