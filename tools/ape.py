@@ -2536,6 +2536,25 @@ def _job_config(jobname, model, retries):
     subs = [(r"(?m)^(  outputDir:).*$", rf"\1 ./mizuchi-out/jobs/{jobname}"),
             (r"(?m)^(  promptsDir:).*$", rf"\1 ./mizuchi-out/jobs/{jobname}/prompts"),
             (r"(?m)^(    model:).*$", rf"\1 {model}")]
+    if IMAGE_KEY != "main":
+        # mizuchi.yaml names the main EXE's paths. Point the pipeline at the
+        # selected image's target objects, per-function dumps and build, and
+        # make the integrator's verification build THAT image -- otherwise it
+        # would prove a MINI3 match by rebuilding SCES_015.64, which the match
+        # does not affect at all, and every attempt would "verify".
+        subs += [
+            # NOT BUILD/ -- $APE_BUILD is unset in this process, so BUILD is
+            # still ./build and the substitution would rewrite the path to
+            # itself, silently leaving the pipeline pointed at the main EXE's
+            # map. build.sh <image> sets APE_BUILD=build/<image> for the
+            # verification build, so name that directory directly.
+            (r"(?m)^(  mapFilePath:).*$",
+             rf"\1 build/{IMAGE_KEY}/mizuchi.map"),
+            (r"(?m)^(    - asm/funcs)$",
+             rf"\1.{IMAGE_KEY}"),
+            (r"(?m)^(      cd \"\{\{worktreePath\}\}\" && bash build\.sh)$",
+             rf"\1 {IMAGE_KEY}"),
+        ]
     if retries is not None:
         subs.append((r"(?m)^(  maxRetries:).*$", rf"\1 {retries}"))
     for pat, repl in subs:

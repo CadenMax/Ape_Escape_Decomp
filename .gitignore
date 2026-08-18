@@ -5,6 +5,9 @@
 /build/
 /orig/
 /asm/funcs/
+# per-image per-function dumps (ape.py funcs_asm_dir); gitignore has no
+# trailing comments, so this note lives on its own line
+/asm/funcs.*/
 .DS_Store
 
 # Mizuchi (config + integrator are tracked; everything it generates is not)
