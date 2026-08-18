@@ -2526,6 +2526,54 @@ def _tier_specs(spec):
     return tiers
 
 
+def _image_subs():
+    """mizuchi.yaml path rewrites for a non-main $APE_IMAGE.
+
+    mizuchi.yaml names the main EXE's paths throughout. Every one of these has
+    to move or the pipeline silently works on the wrong image:
+
+    * mapFilePath / nonMatchingAsmFolders -- otherwise the picker draws MINI3
+      functions while the Atlas and objdiff hold the main EXE's, which is how
+      the first MINI3 smoke test died ("our own atlas does not know
+      func_80107628").
+    * verifyBuildScript -- the important one. Left as `bash build.sh`, a MINI3
+      match is "proved" by rebuilding SCES_015.64, a binary the match does not
+      touch, so EVERY attempt verifies and lands as a fake match.
+
+    mapFilePath is spelled out from the image key rather than taken from BUILD:
+    $APE_BUILD is unset in the batch process, so BUILD is still ./build and the
+    substitution would rewrite the path to itself -- and because it still
+    matched once, the exactly-one-match guard below would not have caught it."""
+    if IMAGE_KEY == "main":
+        return []
+    return [
+        (r"(?m)^(  mapFilePath:).*$", rf"\1 build/{IMAGE_KEY}/mizuchi.map"),
+        (r"(?m)^(    - asm/funcs)$", rf"\1.{IMAGE_KEY}"),
+        (r"(?m)^(      cd \"\{\{worktreePath\}\}\" && bash build\.sh)$",
+         rf"\1 {IMAGE_KEY}"),
+    ]
+
+
+def _apply_subs(text, subs, who):
+    for pat, repl in subs:
+        text, n = re.subn(pat, repl, text)
+        if n != 1:
+            sys.exit(f"{who}: expected exactly one match for {pat!r} "
+                     f"in mizuchi.yaml, found {n} — update _job_config")
+    return text
+
+
+def _base_config():
+    """The config for whole-project steps (index-codebase, atlas): mizuchi.yaml
+    itself for the main EXE, or a path-rewritten copy for an overlay."""
+    if IMAGE_KEY == "main":
+        return str(ROOT / "mizuchi.yaml")
+    cfg = ROOT / f".mizuchi-image-{IMAGE_KEY}.yaml"
+    cfg.write_text(_apply_subs((ROOT / "mizuchi.yaml").read_text(),
+                               _image_subs(), "mizuchi-batch"))
+    return str(cfg)
+
+
 def _job_config(jobname, model, retries):
     """Derive a per-job config from mizuchi.yaml: own outputDir + promptsDir so
     concurrent pipelines share nothing (claude-cache.json resolves into
@@ -2536,32 +2584,10 @@ def _job_config(jobname, model, retries):
     subs = [(r"(?m)^(  outputDir:).*$", rf"\1 ./mizuchi-out/jobs/{jobname}"),
             (r"(?m)^(  promptsDir:).*$", rf"\1 ./mizuchi-out/jobs/{jobname}/prompts"),
             (r"(?m)^(    model:).*$", rf"\1 {model}")]
-    if IMAGE_KEY != "main":
-        # mizuchi.yaml names the main EXE's paths. Point the pipeline at the
-        # selected image's target objects, per-function dumps and build, and
-        # make the integrator's verification build THAT image -- otherwise it
-        # would prove a MINI3 match by rebuilding SCES_015.64, which the match
-        # does not affect at all, and every attempt would "verify".
-        subs += [
-            # NOT BUILD/ -- $APE_BUILD is unset in this process, so BUILD is
-            # still ./build and the substitution would rewrite the path to
-            # itself, silently leaving the pipeline pointed at the main EXE's
-            # map. build.sh <image> sets APE_BUILD=build/<image> for the
-            # verification build, so name that directory directly.
-            (r"(?m)^(  mapFilePath:).*$",
-             rf"\1 build/{IMAGE_KEY}/mizuchi.map"),
-            (r"(?m)^(    - asm/funcs)$",
-             rf"\1.{IMAGE_KEY}"),
-            (r"(?m)^(      cd \"\{\{worktreePath\}\}\" && bash build\.sh)$",
-             rf"\1 {IMAGE_KEY}"),
-        ]
+    subs += _image_subs()
     if retries is not None:
         subs.append((r"(?m)^(  maxRetries:).*$", rf"\1 {retries}"))
-    for pat, repl in subs:
-        text, n = re.subn(pat, repl, text)
-        if n != 1:
-            sys.exit(f"mizuchi-batch: expected exactly one match for {pat!r} "
-                     f"in mizuchi.yaml, found {n} — update _job_config")
+    text = _apply_subs(text, subs, "mizuchi-batch")
     cfg = ROOT / f".mizuchi-{jobname}.yaml"
     cfg.write_text(text)
     return cfg
@@ -2644,7 +2670,9 @@ def _merge_match_branches(branches):
 
     if landed:
         print(f"mizuchi-merge: landed {len(landed)} match(es) on main; verifying build")
-        subprocess.run(["bash", "build.sh"], cwd=ROOT, check=True)
+        build_cmd = ["bash", "build.sh"] + \
+            ([] if IMAGE_KEY == "main" else [IMAGE_KEY])
+        subprocess.run(build_cmd, cwd=ROOT, check=True)
         # the verify build refreshed the progress grid (svg + README block + cell
         # sprites); record it with the matches it reflects
         grid_paths = ["progress.svg", "README.md", ".github/progress"]
@@ -2696,7 +2724,7 @@ def _preflight_claude(node, mizuchi, env):
 
 def cmd_mizuchi_batch(args):
     env, mizuchi, node, cli = _mizuchi_env()
-    cfg = str(ROOT / "mizuchi.yaml")
+    cfg = _base_config()
     _preflight_claude(node, mizuchi, env)
     tiers = _tier_specs(args.models)
     skip_file = ROOT / "mizuchi-out" / "skip.json"
