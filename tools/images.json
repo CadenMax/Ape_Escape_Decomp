@@ -47,9 +47,9 @@
       "words": 222720,
       "funcs": 2349,
       "funcs_exact": false,
-      "status": "blocked — per-module load addresses unknown",
+      "status": "blocked — per-module load addresses mostly unknown",
       "grid": false,
-      "notes": "No PS-EXE header; each of the ~48 modules is loaded separately at its own base. KKIIDDZZ.HED indexes the .DAT only. Route in: func_80011CF8 in src/main/ is the asset entry point, and the loader that assigns module bases hangs off it."
+      "notes": "No PS-EXE header; the file is 50 sector-aligned modules, each loaded separately, and the loader reuses one address slot for several of them, so there is no single load address to give the image. `psyq-match --image bns` gets one anyway: a jal relocated against a module's own .text encodes its finished absolute address, so a placement solves its own base and the relink proof either confirms it byte-for-byte or throws it away. That pins the modules at file 0x00E000 and 0x0CF000 to 0x80136000 — one slot, two occupants. The container carries almost no SDK code (LIBMCX, LIBPRESS, LIBPAD: 87 functions, 1.9% of its bytes); everything else calls back into the main EXE's copy. KKIIDDZZ.HED indexes the .DAT only. Route in for the other 48 modules: func_80011CF8 in src/main/ is the asset entry point, and the loader that assigns module bases hangs off it."
     },
     {
       "key": "mini1",

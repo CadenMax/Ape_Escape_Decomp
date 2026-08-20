@@ -18,11 +18,11 @@ sha1: b15a1e38c653524b800b9fb80b4ab17e26a06986  (677,888 bytes)
 | image | role | size | functions | done | source |
 |---|---|---|---|---|---|
 | [`SCES_015.64`](#sces_01564--main-executable) | main executable | 677,888 B | 1,918 | **73.6%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | — | [`src/bns/`](src/bns) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | **3.7%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | minigame overlay | 266,240 B | ≈535 | **55.7%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | minigame overlay | 223,232 B | ≈561 | **51.9%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | minigame overlay | 104,448 B | ≈350 | **40.0%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | | **2,162,688 B** | ≈5,713 | **37.5%** | |
+| **whole disc** | | **2,162,688 B** | ≈5,713 | **39.0%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -76,7 +76,7 @@ Title screen, main menu, options, sound test and the FMV player, spread over ~48
 
 <sub>LBA 28,854 · 890,880 bytes · 222,720 instruction words · ≈2,349 functions</sub>
 
-**Status: blocked — per-module load addresses unknown.** No PS-EXE header; each of the ~48 modules is loaded separately at its own base. KKIIDDZZ.HED indexes the .DAT only. Route in: func_80011CF8 in src/main/ is the asset entry point, and the loader that assigns module bases hangs off it.
+**Status: blocked — per-module load addresses mostly unknown.** **87 of these are linked from Psy-Q SDK 4.5 objects** (`ape.py psyq-match --image bns`), each accepted only on a byte-exact relink proof — so they never need decompiling. No PS-EXE header; the file is 50 sector-aligned modules, each loaded separately, and the loader reuses one address slot for several of them, so there is no single load address to give the image. `psyq-match --image bns` gets one anyway: a jal relocated against a module's own .text encodes its finished absolute address, so a placement solves its own base and the relink proof either confirms it byte-for-byte or throws it away. That pins the modules at file 0x00E000 and 0x0CF000 to 0x80136000 — one slot, two occupants. The container carries almost no SDK code (LIBMCX, LIBPRESS, LIBPAD: 87 functions, 1.9% of its bytes); everything else calls back into the main EXE's copy. KKIIDDZZ.HED indexes the .DAT only. Route in for the other 48 modules: func_80011CF8 in src/main/ is the asset entry point, and the loader that assigns module bases hangs off it.
 
 ### `MINI1.EXE` — minigame overlay
 

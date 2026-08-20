@@ -1,0 +1,611 @@
+{
+ "0x019BC0": {
+  "name": "McxStartCom",
+  "vaddr": "0x80141BC0",
+  "lib": "LIBMCX",
+  "module": "MCXINIT",
+  "evidence": "module"
+ },
+ "0x019C30": {
+  "name": "McxStopCom",
+  "vaddr": "0x80141C30",
+  "lib": "LIBMCX",
+  "module": "MCXINIT",
+  "evidence": "module"
+ },
+ "0x019C70": {
+  "name": "LIBMCX_MCXINIT_B0",
+  "vaddr": "0x80141C70",
+  "lib": "LIBMCX",
+  "module": "MCXINIT",
+  "evidence": "module-synth"
+ },
+ "0x019CC4": {
+  "name": "LIBMCX_MCXINIT_104",
+  "vaddr": "0x80141CC4",
+  "lib": "LIBMCX",
+  "module": "MCXINIT",
+  "evidence": "module-synth"
+ },
+ "0x019D04": {
+  "name": "LIBMCX_MCXINIT_144",
+  "vaddr": "0x80141D04",
+  "lib": "LIBMCX",
+  "module": "MCXINIT",
+  "evidence": "module-synth"
+ },
+ "0x019D44": {
+  "name": "LIBMCX_MCXINIT_184",
+  "vaddr": "0x80141D44",
+  "lib": "LIBMCX",
+  "module": "MCXINIT",
+  "evidence": "module-synth"
+ },
+ "0x019EEC": {
+  "name": "LIBMCX_MCXINIT_32C",
+  "vaddr": "0x80141EEC",
+  "lib": "LIBMCX",
+  "module": "MCXINIT",
+  "evidence": "module-synth"
+ },
+ "0x01A070": {
+  "name": "_mcxInitSioMode",
+  "vaddr": "0x80142070",
+  "lib": "LIBMCX",
+  "module": "MCXMAIN",
+  "evidence": "module"
+ },
+ "0x01A144": {
+  "name": "_mcxSetRC2wait",
+  "vaddr": "0x80142144",
+  "lib": "LIBMCX",
+  "module": "MCXMAIN",
+  "evidence": "module"
+ },
+ "0x01A164": {
+  "name": "_mcxChkRC2wait",
+  "vaddr": "0x80142164",
+  "lib": "LIBMCX",
+  "module": "MCXMAIN",
+  "evidence": "module"
+ },
+ "0x01A204": {
+  "name": "_mcxSioRW",
+  "vaddr": "0x80142204",
+  "lib": "LIBMCX",
+  "module": "MCXMAIN",
+  "evidence": "module"
+ },
+ "0x01A39C": {
+  "name": "McxSync",
+  "vaddr": "0x8014239C",
+  "lib": "LIBMCX",
+  "module": "MCXMAIN",
+  "evidence": "module"
+ },
+ "0x01A510": {
+  "name": "_mcxChkRsrv",
+  "vaddr": "0x80142510",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01A560": {
+  "name": "_mcxStepSio",
+  "vaddr": "0x80142560",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01A78C": {
+  "name": "McxGetApl",
+  "vaddr": "0x8014278C",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01A838": {
+  "name": "LIBMCX_MCXCMD_328",
+  "vaddr": "0x80142838",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01A87C": {
+  "name": "LIBMCX_MCXCMD_36C",
+  "vaddr": "0x8014287C",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01A910": {
+  "name": "McxExecApl",
+  "vaddr": "0x80142910",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01A9E4": {
+  "name": "LIBMCX_MCXCMD_4D4",
+  "vaddr": "0x801429E4",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01AA98": {
+  "name": "LIBMCX_MCXCMD_588",
+  "vaddr": "0x80142A98",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01AAC0": {
+  "name": "McxGetTime",
+  "vaddr": "0x80142AC0",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01AB60": {
+  "name": "LIBMCX_MCXCMD_650",
+  "vaddr": "0x80142B60",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01AB80": {
+  "name": "LIBMCX_MCXCMD_670",
+  "vaddr": "0x80142B80",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01AC14": {
+  "name": "McxGetMem",
+  "vaddr": "0x80142C14",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01AD28": {
+  "name": "LIBMCX_MCXCMD_818",
+  "vaddr": "0x80142D28",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01ADC8": {
+  "name": "LIBMCX_MCXCMD_8B8",
+  "vaddr": "0x80142DC8",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01AEAC": {
+  "name": "McxSetMem",
+  "vaddr": "0x80142EAC",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01AFC0": {
+  "name": "LIBMCX_MCXCMD_AB0",
+  "vaddr": "0x80142FC0",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01B084": {
+  "name": "LIBMCX_MCXCMD_B74",
+  "vaddr": "0x80143084",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01B14C": {
+  "name": "McxReadDev",
+  "vaddr": "0x8014314C",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01B20C": {
+  "name": "LIBMCX_MCXCMD_CFC",
+  "vaddr": "0x8014320C",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01B2E4": {
+  "name": "LIBMCX_MCXCMD_DD4",
+  "vaddr": "0x801432E4",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01B4FC": {
+  "name": "McxWriteDev",
+  "vaddr": "0x801434FC",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01B5BC": {
+  "name": "LIBMCX_MCXCMD_10AC",
+  "vaddr": "0x801435BC",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01B6C0": {
+  "name": "LIBMCX_MCXCMD_11B0",
+  "vaddr": "0x801436C0",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01B8B4": {
+  "name": "McxSetTime",
+  "vaddr": "0x801438B4",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01B9D4": {
+  "name": "McxGetUIFS",
+  "vaddr": "0x801439D4",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01BA94": {
+  "name": "McxSetUIFS",
+  "vaddr": "0x80143A94",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01BB68": {
+  "name": "LIBMCX_MCXCMD_1658",
+  "vaddr": "0x80143B68",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01BCD4": {
+  "name": "LIBMCX_MCXCMD_17C4",
+  "vaddr": "0x80143CD4",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01BF84": {
+  "name": "McxShowTrans",
+  "vaddr": "0x80143F84",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01C034": {
+  "name": "LIBMCX_MCXCMD_1B24",
+  "vaddr": "0x80144034",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01C0B4": {
+  "name": "McxHideTrans",
+  "vaddr": "0x801440B4",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01C158": {
+  "name": "McxCurrCtrl",
+  "vaddr": "0x80144158",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01C214": {
+  "name": "LIBMCX_MCXCMD_1D04",
+  "vaddr": "0x80144214",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01C294": {
+  "name": "McxFlashAcs",
+  "vaddr": "0x80144294",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01C338": {
+  "name": "LIBMCX_MCXCMD_1E28",
+  "vaddr": "0x80144338",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01C374": {
+  "name": "McxGetSerial",
+  "vaddr": "0x80144374",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01C430": {
+  "name": "McxSetLED",
+  "vaddr": "0x80144430",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01C504": {
+  "name": "McxCardType",
+  "vaddr": "0x80144504",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01C530": {
+  "name": "McxGetMcxInfo",
+  "vaddr": "0x80144530",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01C5D8": {
+  "name": "LIBMCX_MCXCMD_20C8",
+  "vaddr": "0x801445D8",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01C5FC": {
+  "name": "LIBMCX_MCXCMD_20EC",
+  "vaddr": "0x801445FC",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01C67C": {
+  "name": "McxAllInfo",
+  "vaddr": "0x8014467C",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01C71C": {
+  "name": "LIBMCX_MCXCMD_220C",
+  "vaddr": "0x8014471C",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01C740": {
+  "name": "LIBMCX_MCXCMD_2230",
+  "vaddr": "0x80144740",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01C880": {
+  "name": "McxExecFlag",
+  "vaddr": "0x80144880",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01C948": {
+  "name": "LIBMCX_MCXCMD_2438",
+  "vaddr": "0x80144948",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01CAF0": {
+  "name": "LIBMCX_MCXCMD_25E0",
+  "vaddr": "0x80144AF0",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01CE24": {
+  "name": "McxGetInfo",
+  "vaddr": "0x80144E24",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module"
+ },
+ "0x01CECC": {
+  "name": "LIBMCX_MCXCMD_29BC",
+  "vaddr": "0x80144ECC",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01CEF0": {
+  "name": "LIBMCX_MCXCMD_29E0",
+  "vaddr": "0x80144EF0",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01CFB0": {
+  "name": "LIBMCX_MCXCMD_2AA0",
+  "vaddr": "0x80144FB0",
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "evidence": "module-synth"
+ },
+ "0x01D2B0": {
+  "name": "_mcxStartFastDsr",
+  "vaddr": "0x801452B0",
+  "lib": "LIBMCX",
+  "module": "MCXDSR",
+  "evidence": "module"
+ },
+ "0x01D3A4": {
+  "name": "_mcxStopFastDsr",
+  "vaddr": "0x801453A4",
+  "lib": "LIBMCX",
+  "module": "MCXDSR",
+  "evidence": "module"
+ },
+ "0x01D41C": {
+  "name": "_mcxVecDsr",
+  "vaddr": "0x8014541C",
+  "lib": "LIBMCX",
+  "module": "MCXDSR",
+  "evidence": "module"
+ },
+ "0x01D468": {
+  "name": "LIBMCX_MCXDSR_1B8",
+  "vaddr": "0x80145468",
+  "lib": "LIBMCX",
+  "module": "MCXDSR",
+  "evidence": "module-synth"
+ },
+ "0x01D470": {
+  "name": "_mcxFastDsrEnt",
+  "vaddr": "0x80145470",
+  "lib": "LIBMCX",
+  "module": "MCXDSR",
+  "evidence": "module"
+ },
+ "0x01D584": {
+  "name": "_mcxVecSave",
+  "vaddr": "0x80145584",
+  "lib": "LIBMCX",
+  "module": "MCXDSR",
+  "evidence": "module"
+ },
+ "0x01D5A8": {
+  "name": "LIBMCX_MCXDSR_2F8",
+  "vaddr": "0x801455A8",
+  "lib": "LIBMCX",
+  "module": "MCXDSR",
+  "evidence": "module-synth"
+ },
+ "0x0CF000": {
+  "name": "DecDCTReset",
+  "vaddr": "0x80136000",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module"
+ },
+ "0x0CF034": {
+  "name": "DecDCTGetEnv",
+  "vaddr": "0x80136034",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module"
+ },
+ "0x0CF0C0": {
+  "name": "DecDCTPutEnv",
+  "vaddr": "0x801360C0",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module"
+ },
+ "0x0CF158": {
+  "name": "DecDCTin",
+  "vaddr": "0x80136158",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module"
+ },
+ "0x0CF1D4": {
+  "name": "DecDCTout",
+  "vaddr": "0x801361D4",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module"
+ },
+ "0x0CF1F4": {
+  "name": "DecDCTinSync",
+  "vaddr": "0x801361F4",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module"
+ },
+ "0x0CF230": {
+  "name": "DecDCToutSync",
+  "vaddr": "0x80136230",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module"
+ },
+ "0x0CF26C": {
+  "name": "DecDCTinCallback",
+  "vaddr": "0x8013626C",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module"
+ },
+ "0x0CF290": {
+  "name": "DecDCToutCallback",
+  "vaddr": "0x80136290",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module"
+ },
+ "0x0CF2B4": {
+  "name": "LIBPRESS_LIBPRESS_2B4",
+  "vaddr": "0x801362B4",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module-synth"
+ },
+ "0x0CF3A4": {
+  "name": "LIBPRESS_LIBPRESS_3A4",
+  "vaddr": "0x801363A4",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module-synth"
+ },
+ "0x0CF434": {
+  "name": "LIBPRESS_LIBPRESS_434",
+  "vaddr": "0x80136434",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module-synth"
+ },
+ "0x0CF4C0": {
+  "name": "LIBPRESS_LIBPRESS_4C0",
+  "vaddr": "0x801364C0",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module-synth"
+ },
+ "0x0CF554": {
+  "name": "LIBPRESS_LIBPRESS_554",
+  "vaddr": "0x80136554",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module-synth"
+ },
+ "0x0CF5E8": {
+  "name": "LIBPRESS_LIBPRESS_5E8",
+  "vaddr": "0x801365E8",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module-synth"
+ },
+ "0x0CF600": {
+  "name": "LIBPRESS_LIBPRESS_600",
+  "vaddr": "0x80136600",
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "evidence": "module-synth"
+ },
+ "0x0CF820": {
+  "name": "DecDCTvlcBuild",
+  "vaddr": "0x80136820",
+  "lib": "LIBPRESS",
+  "module": "BUILD",
+  "evidence": "module"
+ }
+}

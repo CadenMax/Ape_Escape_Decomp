@@ -50,8 +50,11 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
   mizuchi-merge                       land any leftover mizuchi/* match branches
   psyq-match [--image KEY]            identify the Psy-Q lib region against
                                       SDK 4.5 objects with a relink proof;
-                                      --image targets an overlay (mini1/2/3),
-                                      which link their own copy of the SDK;
+                                      --image targets an overlay (mini1/2/3,
+                                      bns), which link their own copy of the
+                                      SDK; the header-less bns solves each
+                                      placement's load address out of its own
+                                      jal sites instead of being given one;
                                       writes psyq_names.json (grid tooltips)
                                       + psyq_link.json (gen-link relinks all
                                       139 modules from the SDK objects at
@@ -2008,6 +2011,228 @@ def _psyq_try_relink(mod_parts, text_sid, body, mask, hit, known_syms,
     return env, free
 
 
+# ---- header-less images: KKIIDDZZ.BNS --------------------------------------
+# The BNS is a container of sector-aligned overlay modules with no PS-EXE
+# header, and the game loads different modules into the SAME address slot, so
+# there is no single file->vaddr mapping to hand the matcher. The way in is
+# that a placement's own bytes carry its address: a jal relocated against
+# `sectbase + const` encodes the finished absolute target, so the module's
+# base is `target - const`, and the relink proof then either confirms that
+# address byte-for-byte or throws the placement away. Matching the BNS
+# therefore *recovers* load addresses instead of requiring them -- which is
+# the thing blocking the image, so the pass is worth running even though the
+# BNS carries very little SDK code.
+
+
+def _psyq_word_index(data):
+    """{aligned word value: [file offsets]} over a whole image."""
+    n = len(data) // 4
+    idx = {}
+    for i, w in enumerate(struct.unpack(f"<{n}I", data[:n * 4])):
+        idx.setdefault(w, []).append(i * 4)
+    return idx
+
+
+def _psyq_placements(body, mask, data, index):
+    """Every 4-aligned file offset where `body` matches `data` everywhere the
+    linker does not patch.
+
+    Anchored on the module's rarest link-invariant word: if the module is
+    present then every unmasked word of it is present too, so anchoring cannot
+    miss a placement, while a module that is absent costs one dict lookup
+    instead of a scan across the image."""
+    anchors = [k for k in range(0, len(body) - 3, 4)
+               if mask[k:k + 4] == b"\xff\xff\xff\xff"]
+    if not anchors:
+        return []                      # nothing link-invariant to anchor on
+    key = min(anchors, key=lambda k: len(
+        index.get(struct.unpack_from("<I", body, k)[0], ())))
+    word = struct.unpack_from("<I", body, key)[0]
+    out = []
+    for site in index.get(word, ()):
+        off = site - key
+        if off < 0 or off % 4 or off + len(body) > len(data):
+            continue
+        if all(x & m == b & m
+               for x, b, m in zip(data[off:off + len(body)], body, mask)):
+            out.append(off)
+    return out
+
+
+def _psyq_self_base(parts, sid, data, off):
+    """The .text vaddr a placement at file offset `off` implies, read straight
+    off its own jal sites: a jal relocated against `sectbase + const` holds the
+    finished absolute address, so base = target - const. PS1 code runs in
+    KSEG0, which supplies the top nibble the 26-bit field drops. Returns a
+    value only when every such site agrees -- one disagreement means this is
+    not the module."""
+    relocs = parts[4]
+    seen = set()
+    for sect, rtype, roff, expr in relocs:
+        if sect != sid or rtype != 74:
+            continue
+        try:
+            const, terms = _psyq_linearize(expr)
+        except ValueError:
+            return None
+        if terms != {("sectbase", sid): 1}:
+            continue
+        word = struct.unpack_from("<I", data, off + roff)[0]
+        seen.add(((0x80000000 | ((word & 0x03FFFFFF) << 2)) - const)
+                 & 0xFFFFFFFF)
+    return seen.pop() if len(seen) == 1 else None
+
+
+def _bns_segments(data):
+    """The container's module boundaries: a module is padded with zeros out to
+    the next 2 KB sector, so every sector-aligned offset that ends a run of
+    zeros starts one. Used only to report which segment a proven placement
+    pins -- the matcher itself never needs the segmentation."""
+    starts, run = [0], None
+    for off in range(0, len(data), 4):
+        if struct.unpack_from("<I", data, off)[0] == 0:
+            if run is None:
+                run = off
+        else:
+            if run is not None and off - run >= 32 and off % 2048 == 0:
+                starts.append(off)
+            run = None
+    starts = sorted(set(starts))
+    return [(s, starts[i + 1] if i + 1 < len(starts) else len(data))
+            for i, s in enumerate(starts)]
+
+
+def _psyq_func_starts(data, lo, hi):
+    """Function starts inside [lo, hi): whatever follows a `jr $ra` delay slot
+    once any alignment padding is skipped. Same rule as scan_func_starts, on
+    file offsets instead of addresses."""
+    out = {lo}
+    for off in range(lo, hi - 8, 4):
+        if struct.unpack_from("<I", data, off)[0] == 0x03E00008:
+            j = off + 8
+            while j < hi and struct.unpack_from("<I", data, j)[0] == 0:
+                j += 4
+            if j < hi:
+                out.add(j)
+    return sorted(out)
+
+
+def _psyq_match_headerless(args, img, data, mods, names_path, link_path):
+    """psyq-match for an image with no PS-EXE header (KKIIDDZZ.BNS): search
+    file offsets rather than addresses, and let each placement solve its own
+    load address before the relink proof judges it."""
+    if args.region_only:
+        sys.exit("psyq-match: --region-only is main-EXE only "
+                 "(PSYQ_LIB_RANGE is a main-EXE address window)")
+    index = _psyq_word_index(data)
+    print(f"psyq-match: {len(mods)} SDK modules against {len(data)} "
+          f"header-less bytes of {img['file']} — no load address, every "
+          f"placement solves its own")
+
+    accepted = {}
+    for lib, mod, parts, sid, body, mask, syms in mods:
+        # gp-relative relocations need $gp, which only a PS-EXE header carries,
+        # so a module that uses one can never be proved here
+        if any(sect == sid and rtype == 100 for sect, rtype, _o, _e in parts[4]):
+            continue
+        for off in _psyq_placements(body, mask, data, index):
+            base = _psyq_self_base(parts, sid, data, off)
+            if base is None:
+                continue
+
+            def word(va, _o=off, _b=base):
+                return struct.unpack_from("<I", data, _o + (va - _b))[0]
+
+            def half(va, _o=off, _b=base):
+                return struct.unpack_from("<h", data, _o + (va - _b))[0]
+
+            def raw(va, n, _o=off, _b=base):
+                at = _o + (va - _b)
+                return data[at:at + n] if 0 <= at <= len(data) - n else b""
+
+            try:
+                res = _psyq_try_relink(parts, sid, body, mask, base, {},
+                                       word, half, raw, 0)
+            except (struct.error, IndexError):
+                continue               # the solved base runs off the file
+            if res is not None:
+                accepted[off] = (lib, mod, base, len(body), parts, sid,
+                                 res[0], syms)
+
+    # a link lays objects side by side, never nested: where a smaller object
+    # ships the same routines as part of a bigger one (LIBPAD:WAITRC2 sits
+    # inside LIBMCX:MCXMAIN), the bigger placement is the one that was linked
+    taken, chosen = [], {}
+    for off in sorted(accepted, key=lambda o: (-accepted[o][3], o)):
+        size = accepted[off][3]
+        if any(off < e and s < off + size for s, e in taken):
+            continue
+        taken.append((off, off + size))
+        chosen[off] = accepted[off]
+
+    segs = _bns_segments(data)
+
+    def seg_of(off):
+        for s, e in segs:
+            if s <= off < e:
+                return s
+        return None
+
+    names, link_out = {}, {}
+    for off, (lib, mod, base, size, parts, sid, env, syms) in sorted(chosen.items()):
+        sections = parts[0]
+        values = {}
+        for term, v in env.items():
+            kind, tid = term
+            values[f"{kind}:{sections[tid][0]}" if tid in sections
+                   else f"{kind}:{tid}"] = v
+        seg = seg_of(off)
+        link_out[f"0x{off:06X}"] = {
+            "lib": lib, "module": mod, "size": size,
+            "vaddr": f"0x{base:08X}",
+            "segment": f"0x{seg:06X}" if seg is not None else None,
+            "segment_vaddr": f"0x{base - (off - seg):08X}"
+                             if seg is not None else None,
+            "values": values}
+        at = {o for o, _ in syms}
+        for o, nm in syms:
+            names[off + o] = (nm, base + o, lib, mod, "module")
+        for start in _psyq_func_starts(data, off, off + size):
+            if start - off not in at:
+                names.setdefault(start, (f"{lib}_{mod}_{start - off:X}",
+                                         base + (start - off), lib, mod,
+                                         "module-synth"))
+
+    real = sum(1 for v in names.values() if v[4] == "module")
+    if args.dry_run:
+        side = link_path.with_suffix(".discovery.json")
+        side.write_text(json.dumps(dict(sorted(link_out.items())), indent=1) + "\n")
+        print(f"psyq-match: DRY RUN — live map untouched, findings in "
+              f"{side.relative_to(ROOT)}")
+    else:
+        names_path.write_text(json.dumps(
+            {f"0x{o:06X}": {"name": names[o][0], "vaddr": f"0x{names[o][1]:08X}",
+                            "lib": names[o][2], "module": names[o][3],
+                            "evidence": names[o][4]}
+             for o in sorted(names)}, indent=1) + "\n")
+        link_path.write_text(json.dumps(
+            dict(sorted(link_out.items())), indent=1) + "\n")
+    print(f"psyq-match: {len(chosen)} modules relink byte-exact; "
+          f"{len(names)} functions named ({real} SDK symbols, "
+          f"{len(names) - real} statics)")
+    # the point of the pass: each proof pins the load address of the segment
+    # the module sits in, which is what blocks the image
+    pinned = {}
+    for info in link_out.values():
+        if info["segment"] is not None:
+            pinned.setdefault(info["segment"], set()).add(info["segment_vaddr"])
+    for seg, addrs in sorted(pinned.items()):
+        print(f"psyq-match: segment {seg} loads at {', '.join(sorted(addrs))}")
+    if not args.dry_run:
+        print(f"psyq-match: wrote {names_path.relative_to(ROOT)} and "
+              f"{link_path.relative_to(ROOT)}")
+
+
 def cmd_psyq_match(args):
     """Identify the Psy-Q library region against the SDK's own .LIB objects
     and reconstruct the original link map. A module placement is accepted
@@ -2027,8 +2252,14 @@ def cmd_psyq_match(args):
         sys.exit(f"psyq-match: orig/{img['file']} is missing — pull every image "
                  f"off the disc with `ape.py extract-disc <image.bin> orig`")
     exe = exe_path.read_bytes()
-    entry_pc, gp0, t_addr, t_size = psx_exe_geometry(exe)
     names_path, link_path = psyq_paths(args.image)
+    # KKIIDDZZ.BNS carries no PS-EXE header, so it has neither a load address
+    # nor a $gp for the geometry below to read -- it gets its own pass, which
+    # solves each placement's address out of the placement itself.
+    if exe[:8] != b"PS-X EXE":
+        return _psyq_match_headerless(args, img, exe, _psyq_modules(libdir),
+                                      names_path, link_path)
+    entry_pc, gp0, t_addr, t_size = psx_exe_geometry(exe)
 
     def exe_bytes(vaddr, n):
         off = 0x800 + (vaddr - t_addr)

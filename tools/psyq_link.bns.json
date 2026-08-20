@@ -1,0 +1,125 @@
+{
+ "0x019BC0": {
+  "lib": "LIBMCX",
+  "module": "MCXINIT",
+  "size": 1136,
+  "vaddr": "0x80141BC0",
+  "segment": "0x00E000",
+  "segment_vaddr": "0x80136000",
+  "values": {
+   "sectbase:.text": 2148801472,
+   "sectstart:.text": 2148801472,
+   "sectend:.text": 2148802608,
+   "sym:14": 2147676720,
+   "sym:15": 2147676800,
+   "sym:17": 2147676816,
+   "sym:18": 2147676752,
+   "sym:20": 2148815780,
+   "sym:26": 2148803856,
+   "sym:28": 2147676832,
+   "sym:30": 2148815984,
+   "sym:31": 2148803936,
+   "sectbase:.data": 2148802608,
+   "sym:21": 2148815100,
+   "sym:22": 2148815520,
+   "sym:23": 2148815112,
+   "sym:24": 2148815104,
+   "sym:25": 2148815096,
+   "sym:27": 2148816372,
+   "sym:29": 2148816376,
+   "sym:32": 2148815108
+  }
+ },
+ "0x01A070": {
+  "lib": "LIBMCX",
+  "module": "MCXMAIN",
+  "size": 1152,
+  "vaddr": "0x80142070",
+  "segment": "0x00E000",
+  "segment_vaddr": "0x80136000",
+  "values": {
+   "sectbase:.text": 2148802672,
+   "sectstart:.text": 2148802672,
+   "sectend:.text": 2148803824,
+   "sectbase:.data": 2148803824,
+   "sectbase:.bss": 2148803840,
+   "sym:13": 2148815520,
+   "sym:14": 2148815096,
+   "sym:15": 2148815116,
+   "sym:16": 2148815360
+  }
+ },
+ "0x01A510": {
+  "lib": "LIBMCX",
+  "module": "MCXCMD",
+  "size": 11008,
+  "vaddr": "0x80142510",
+  "segment": "0x00E000",
+  "segment_vaddr": "0x80136000",
+  "values": {
+   "sectbase:.text": 2148803856,
+   "sectstart:.text": 2148803856,
+   "sectend:.text": 2148814864,
+   "sym:15": 2148802672,
+   "sym:16": 2148803076,
+   "sym:41": 2148815536,
+   "sym:48": 2148802884,
+   "sym:49": 2148802916,
+   "sectbase:.data": 2148815088,
+   "sectbase:.bss": 2148815136,
+   "sym:17": 2148815200,
+   "sym:19": 2148815360,
+   "sym:21": 2148815520,
+   "sectbase:.rdata": 2148814864
+  }
+ },
+ "0x01D2B0": {
+  "lib": "LIBMCX",
+  "module": "MCXDSR",
+  "size": 816,
+  "vaddr": "0x801452B0",
+  "segment": "0x00E000",
+  "segment_vaddr": "0x80136000",
+  "values": {
+   "sectbase:.text": 2148815536,
+   "sectstart:.text": 2148815536,
+   "sectend:.text": 2148816352,
+   "sym:22": 2147676848,
+   "sectbase:.data": 2148816352,
+   "sym:14": 2148153360,
+   "sym:8": 2148815100
+  }
+ },
+ "0x0CF000": {
+  "lib": "LIBPRESS",
+  "module": "LIBPRESS",
+  "size": 1664,
+  "vaddr": "0x80136000",
+  "segment": "0x0CF000",
+  "segment_vaddr": "0x80136000",
+  "values": {
+   "sectbase:.text": 2148753408,
+   "sectstart:.text": 2148753408,
+   "sectend:.text": 2148755072,
+   "sym:7": 2147673936,
+   "sym:21": 2147674032,
+   "sym:38": 2148153344,
+   "sectbase:.data": 2148755152,
+   "sectbase:.rdata": 2148755072
+  }
+ },
+ "0x0CF820": {
+  "lib": "LIBPRESS",
+  "module": "BUILD",
+  "size": 240,
+  "vaddr": "0x80136820",
+  "segment": "0x0CF000",
+  "segment_vaddr": "0x80136000",
+  "values": {
+   "sectbase:.text": 2148755488,
+   "sectstart:.text": 2148755488,
+   "sectend:.text": 2148755728,
+   "sectbase:.data": 2148755728
+  }
+ }
+}
