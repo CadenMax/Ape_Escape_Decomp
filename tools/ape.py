@@ -3170,10 +3170,44 @@ def _branch_ahead(branch):
     return r.returncode == 0 and int(r.stdout.strip() or 0) > 0
 
 
+def _src_dir_to_image():
+    """src/ directory -> image key, for every image including BNS segments."""
+    out = {img["src"]: img["key"] for img in images()}
+    if BNS_SEGMENTS.exists():
+        for off, seg in json.loads(BNS_SEGMENTS.read_text())["segments"].items():
+            if seg["load"]:
+                key = f"bns.{off[2:]}"
+                out[bns_segment_image(key)["src"]] = key
+    return out
+
+
+def _image_of_src_path(rel):
+    """Which image owns a repo-relative path, by longest matching src/
+    directory -- src/bns/000000 belongs to bns.000000, not to the bns
+    container that also matches. Returns None for anything outside src/."""
+    best = None
+    for d, key in _src_dir_to_image().items():
+        if (rel == d or rel.startswith(d + "/")) and (best is None or len(d) > len(best[0])):
+            best = (d, key)
+    if best is None and rel.startswith("src/") and "/" not in rel[4:]:
+        return "main"      # loose unit from a worktree cut before the per-image
+                           # split; src_files() still builds those into main
+    return best[1] if best else None
+
+
 def _merge_match_branches(branches):
     """Cherry-pick each match commit onto main, clean up worktree + branch,
-    then rebuild to verify the combined result is still byte-identical."""
-    landed = []
+    then rebuild to verify the combined result is still byte-identical.
+
+    The rebuild verifies the image each landed unit BELONGS to, worked out from
+    its path, not whatever $APE_IMAGE happens to say. Running `ape.py
+    mizuchi-merge` bare -- which is the documented recovery when a batch stalls,
+    so it is used exactly when something has already gone wrong -- leaves
+    IMAGE_KEY at main, and five BNS matches were then "verified" by rebuilding
+    SCES_015.64, a binary they do not touch. Same vacuous proof as a unit landing
+    outside the image's src/ directory, from the other end. Paths decide it and
+    addresses cannot: two BNS segments genuinely share the 0x80136000 slot."""
+    landed, touched = [], set()
     wt = subprocess.run(["git", "worktree", "list", "--porcelain"],
                         cwd=ROOT, capture_output=True, text=True).stdout
     wt_of = {}  # branch ref -> worktree path
@@ -3193,6 +3227,18 @@ def _merge_match_branches(branches):
                 print(f"mizuchi-merge: SKIPPED {b} (cherry-pick failed):\n{r.stderr.strip()}")
                 continue
             landed.append(b)
+            files = subprocess.run(["git", "show", "--name-only", "--pretty=format:",
+                                    "HEAD"], cwd=ROOT, capture_output=True,
+                                   text=True).stdout.split()
+            for f in files:
+                if not f.startswith("src/") or not f.endswith(".c"):
+                    continue
+                key = _image_of_src_path(f)
+                if key is None:
+                    sys.exit(f"mizuchi-merge: {b} landed {f}, which belongs to no "
+                             f"image in tools/images.json — nothing would verify "
+                             f"it, so the merge is refusing rather than passing it")
+                touched.add(key)
         path = wt_of.get(f"refs/heads/{b}")
         if path:
             subprocess.run(["git", "worktree", "remove", "--force", path],
@@ -3201,10 +3247,12 @@ def _merge_match_branches(branches):
     subprocess.run(["git", "worktree", "prune"], cwd=ROOT, capture_output=True)
 
     if landed:
-        print(f"mizuchi-merge: landed {len(landed)} match(es) on main; verifying build")
-        build_cmd = ["bash", "build.sh"] + \
-            ([] if IMAGE_KEY == "main" else [IMAGE_KEY])
-        subprocess.run(build_cmd, cwd=ROOT, check=True)
+        images_to_build = sorted(touched) or [IMAGE_KEY]
+        print(f"mizuchi-merge: landed {len(landed)} match(es) on main; verifying "
+              f"{', '.join(images_to_build)}")
+        for key in images_to_build:
+            subprocess.run(["bash", "build.sh"] + ([] if key == "main" else [key]),
+                           cwd=ROOT, check=True)
         # the verify build refreshed the progress grid (svg + README block + cell
         # sprites); record it with the matches it reflects
         grid_paths = ["progress.svg", "README.md", ".github/progress"]
@@ -3277,7 +3325,7 @@ def _assert_matches_are_built(matched):
     if not stray:
         return
     img = image_by_key(IMAGE_KEY)
-    found = {p.parent.relative_to(ROOT) for p in ROOT.glob("src/*/*.c")
+    found = {p.parent.relative_to(ROOT) for p in ROOT.glob("src/**/*.c")
              if addr_in_name(p.stem) in {addr_of(n) for n in stray}}
     sys.exit(
         f"mizuchi-batch: {len(stray)} match(es) landed outside {img['src']}/, "
@@ -3402,7 +3450,6 @@ def cmd_mizuchi_batch(args):
                 break
 
         matched = [n for n in names if _branch_ahead(f"mizuchi/{n}")]
-        _assert_matches_are_built(matched)
         # only functions the strongest tier genuinely attempted and missed go
         # on the skip-list; anything cut short (limit, process death) stays
         # eligible for the next batch
@@ -3413,6 +3460,9 @@ def cmd_mizuchi_batch(args):
 
         if matched and not args.no_merge:
             _merge_match_branches([f"mizuchi/{n}" for n in matched])
+            # after the merge, never before: until then a match is still on its
+            # mizuchi/* branch and the working tree legitimately does not have it
+            _assert_matches_are_built(matched)
         _open_latest_report()
         print(f"round {rnd}: matched {len(matched)}/{len(names)}"
               + (f" ({', '.join(matched)})" if matched else "")

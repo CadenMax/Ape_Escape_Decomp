@@ -131,7 +131,14 @@ for src in $SRCS; do
     if [ "$ver" = "2.8.1" ]; then
         $APE expand-macros < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.mas.s"
     else
-        "$PY312" "$MASPSX" --aspsx-version=2.79 "$OUT/gen/$base.cc1.s" \
+        # `< /dev/null` is load-bearing: maspsx reads stdin, so with a stdin it
+        # cannot see the end of (build.sh spawned as a subprocess -- which is
+        # every build mizuchi-batch and mizuchi-merge run) it blocks forever on
+        # the first 2.7.2 unit. A merge verification sat there for 40 minutes on
+        # func_80012358 before anyone looked. mizuchi.yaml's compilerScript has
+        # carried this redirect since the Speed Freaks hang; build.sh never did,
+        # and only ever ran interactively, where stdin is already at EOF.
+        "$PY312" "$MASPSX" --aspsx-version=2.79 "$OUT/gen/$base.cc1.s" < /dev/null \
             | $APE fix-delay-slots > "$OUT/gen/$base.mas.s"
     fi
     # no strip-coff-debug here: -gstabs+ emits no COFF records, and that filter
