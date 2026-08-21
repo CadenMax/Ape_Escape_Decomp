@@ -2,6 +2,8 @@
 # Build a code image from asm/ + src/ and verify it is byte-identical to the original.
 #
 # Usage:  bash build.sh [image]      image = main (default) | mini1 | mini2 | mini3
+#                                   | bns.<OFFSET> (one KKIIDDZZ.BNS module,
+#                                     e.g. bns.000000 -- tools/bns_segments.json)
 # Output: build/SCES_015.64          (+ MATCH/MISMATCH verdict; nonzero exit on mismatch)
 #         build/<image>/<FILE>.EXE   for an overlay
 #
@@ -77,8 +79,15 @@ ELF="$OUT/ape.elf"
 
 ORIG="orig/$ORIG_FILE"
 if [ ! -f "$ORIG" ]; then
-    echo "== extracting original images from disc =="
-    $APE extract-disc "Ape Escape (Europe)/Ape Escape (Europe).bin" orig --all
+    case "$IMAGE" in
+        # a KKIIDDZZ.BNS module is not a file on the disc: it is one of ~50
+        # sector-aligned blobs inside the container, carved out at the load
+        # address `ape.py bns-segments` recovered for it
+        bns.*) echo "== carving $IMAGE out of KKIIDDZZ.BNS =="
+               $APE bns-carve --image "$IMAGE" ;;
+        *)     echo "== extracting original images from disc =="
+               $APE extract-disc "Ape Escape (Europe)/Ape Escape (Europe).bin" orig --all ;;
+    esac
 fi
 if [ "$IMAGE" != "main" ] && [ ! -f "asm/$IMAGE.s" ]; then
     echo "== disassembling $ORIG_FILE =="
@@ -98,7 +107,11 @@ $APE cc-config > "$OUT/gen/ccconfig.txt"
 # the overlays sit beside it -- tools/images.json), so the sweep is recursive.
 # Only src/main has units today; a loose .c left directly under src/ by an older
 # Mizuchi worktree is still picked up, so a landing match cannot go missing.
-SRCS=$(find "$SRC_DIR" -name '*.c' 2>/dev/null | sort)
+# an image whose src/ directory does not exist yet is not an error -- it is
+# every image before its first match. set -o pipefail turns find's "no such
+# directory" into a build failure, so create it rather than swallow it.
+mkdir -p "$SRC_DIR"
+SRCS=$(find "$SRC_DIR" -name '*.c' | sort)
 UNITS=()
 for src in $SRCS; do
     base="$(basename "$src" .c)"

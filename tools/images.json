@@ -39,7 +39,7 @@
       "title": "Overlay container",
       "file": "KKIIDDZZ.BNS",
       "disc_path": "KKIIDDZZ.BNS",
-      "blurb": "Title screen, main menu, options, sound test and the FMV player, spread over ~48 sector-aligned modules.",
+      "blurb": "Title screen, main menu, options, sound test and the FMV player, spread over 50 sector-aligned modules.",
       "lba": 28854,
       "size": 890880,
       "load": null,
@@ -47,9 +47,9 @@
       "words": 222720,
       "funcs": 2349,
       "funcs_exact": false,
-      "status": "blocked — per-module load addresses mostly unknown",
+      "status": "43 of 50 modules placed; building one at a time",
       "grid": false,
-      "notes": "No PS-EXE header; the file is 50 sector-aligned modules, each loaded separately, and the loader reuses one address slot for several of them, so there is no single load address to give the image. `psyq-match --image bns` gets one anyway: a jal relocated against a module's own .text encodes its finished absolute address, so a placement solves its own base and the relink proof either confirms it byte-for-byte or throws it away. That pins the modules at file 0x00E000 and 0x0CF000 to 0x80136000 — one slot, two occupants. The container carries almost no SDK code (LIBMCX, LIBPRESS, LIBPAD: 87 functions, 1.9% of its bytes); everything else calls back into the main EXE's copy. KKIIDDZZ.HED indexes the .DAT only. Route in for the other 48 modules: func_80011CF8 in src/main/ is the asset entry point, and the loader that assigns module bases hangs off it."
+      "notes": "No PS-EXE header, and the loader assigns each of the 50 sector-aligned modules a base at runtime, so nothing on the disc says where any of them loads. `ape.py bns-segments` recovers them from the code: a jal is assembled with its finished absolute target, so under the correct base every call staying inside a module lands exactly on a function start — starts are ~1.5% of a module's words, so a base satisfying 100 calls at once is not luck, and a wrong one is refuted by the misses. That places 43 of 50 modules (2 of them independently confirmed by psyq-match's byte-exact relink, which agrees), across slots 0x80136000 and 0x8013D000. Build one with `bash build.sh bns.<OFFSET>`. The container carries almost no SDK code (LIBMCX, LIBPRESS, LIBPAD: 87 functions, 1.9% of its bytes); everything else calls back into the main EXE's copy. KKIIDDZZ.HED indexes the .DAT only."
     },
     {
       "key": "mini1",
