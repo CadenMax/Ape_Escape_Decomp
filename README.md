@@ -18,11 +18,11 @@ sha1: b15a1e38c653524b800b9fb80b4ab17e26a06986  (677,888 bytes)
 | image | role | size | functions | done | source |
 |---|---|---|---|---|---|
 | [`SCES_015.64`](#sces_01564--main-executable) | main executable | 677,888 B | 1,918 | **73.6%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | **4.1%** | [`src/bns/`](src/bns) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | **5.3%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | minigame overlay | 266,240 B | ≈535 | **55.7%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | minigame overlay | 223,232 B | ≈561 | **51.9%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | minigame overlay | 104,448 B | ≈350 | **40.0%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | | **2,162,688 B** | ≈5,713 | **39.2%** | |
+| **whole disc** | | **2,162,688 B** | ≈5,713 | **39.6%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -458,6 +458,23 @@ batch then matched `func_80084C44` on **attempt 3**, a function Sonnet had
 already failed three times. Retries pay off on the strong model and not on the
 cheap one, which is the opposite of what a cheap-first escalation assumes.
 The sample is small; re-measure before assuming it holds at other difficulties.
+
+**Re-measured 2026-08-21, and it changed `maxRetries` from 4 to 1.** Across every
+`run-results-*.json` in `mizuchi-out/` — 244 functions with recorded attempts:
+
+| attempt | run | matched | rate | share of all matches |
+|---|---|---|---|---|
+| 1 | 244 | 28 | 11.5% | **75.7%** |
+| 2 | 216 | 3 | 1.4% | 8.1% |
+| 3 | 213 | 3 | 1.4% | 8.1% |
+| 4 | 210 | 3 | 1.4% | 8.1% |
+
+Retries on the strong model *do* pay off — `func_80084C44` on attempt 3 was real —
+but they pay off badly per token: attempts 2-4 cost three times attempt 1 and add
+24% more matches. One attempt buys **~2.7x more functions per unit of usage**. The
+old value of 4 was never chosen for yield; it came from bounding a stubborn
+function's WALL CLOCK to ~15-20 min, which is the right trade only when attempts
+are cheap and time is not. `--models claude-opus-5:4` restores it for such a run.
 
 Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn them.
 `--retry-failed` reconsiders them, but note it *replaces* the list rather than
