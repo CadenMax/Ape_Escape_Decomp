@@ -18,11 +18,11 @@ sha1: b15a1e38c653524b800b9fb80b4ab17e26a06986  (677,888 bytes)
 | image | role | size | functions | done | source |
 |---|---|---|---|---|---|
 | [`SCES_015.64`](#sces_01564--main-executable) | main executable | 677,888 B | 1,918 | **73.6%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | **3.7%** | [`src/bns/`](src/bns) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | **3.9%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | minigame overlay | 266,240 B | ≈535 | **55.7%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | minigame overlay | 223,232 B | ≈561 | **51.9%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | minigame overlay | 104,448 B | ≈350 | **40.0%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | | **2,162,688 B** | ≈5,713 | **39.0%** | |
+| **whole disc** | | **2,162,688 B** | ≈5,713 | **39.1%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -706,7 +706,16 @@ port from 3210 (printed as `mizuchi-batch: atlas on http://localhost:3210`).
 
 `include/ctx.h` holds the shared typedefs + GTE macros both Mizuchi and the
 standalone build compile against; the integrator writes matches as
-`#include "ctx.h"` + the code to `src/main/<name>.c`, and rejects generated code
+`#include "ctx.h"` + the code to the selected image's `src/` directory, which it
+asks `ape.py image-vars` for rather than deriving — it used to assume
+`src/$APE_IMAGE/`, which holds only while every image is named after its own
+directory. A `KKIIDDZZ.BNS` module is not (image key `bns.000000` lives in
+`src/bns/000000/`), and the two disagreeing silently is worse than it sounds:
+matches land where `build.sh` does not look, so the byte-identical rebuild that
+is a match's second, independent proof rebuilds an untouched image and passes
+*without compiling the new code at all*. Every attempt "verifies" that way.
+`mizuchi-batch` now refuses any match whose unit the build did not compile.
+It rejects generated code
 containing `.globl`/`.ent`/`.word` — a function reproduced inside an asm
 block (or as raw data words) is a byte-identical transcription, not a decomp
 (seen with `func_800ABFD0` and `func_8007D590`). It also rejects **any inline

@@ -3254,6 +3254,41 @@ def _preflight_claude(node, mizuchi, env):
              "terminal, then /login) and rerun.")
 
 
+def _assert_matches_are_built(matched):
+    """Refuse a match whose C unit the build does not even compile.
+
+    The whole-image rebuild is the second, independent proof behind every
+    match -- but it only proves anything if the new unit is IN it. A unit
+    written outside the selected image's src/ directory is silently ignored by
+    src_files(), so build.sh rebuilds the untouched image, reports
+    byte-identical, and the match "verifies" without having been tested at all.
+    Every attempt would pass that way. It happened on the first BNS round:
+    Mizuchi derives its own destination from nonMatchingAsmFolders and wrote to
+    src/bns.000000/ while the image reads src/bns/000000/. The five landed
+    bodies turned out to be correct, which is precisely why it would have gone
+    unnoticed -- the picker draws easiest-first, so a run starts with the
+    trivial functions an empty stub happens to match.
+
+    Same failure as mizuchi.yaml's verifyBuildScript left pointing at the main
+    EXE (see _image_subs), reached by a different route: the build is real, the
+    match is not in it."""
+    by_addr = src_by_addr()
+    stray = [n for n in matched if addr_of(n) not in by_addr]
+    if not stray:
+        return
+    img = image_by_key(IMAGE_KEY)
+    found = {p.parent.relative_to(ROOT) for p in ROOT.glob("src/*/*.c")
+             if addr_in_name(p.stem) in {addr_of(n) for n in stray}}
+    sys.exit(
+        f"mizuchi-batch: {len(stray)} match(es) landed outside {img['src']}/, "
+        f"so the build never compiled them and the byte-identical verdict "
+        f"proved nothing: {', '.join(sorted(stray))}\n"
+        + (f"  found instead in: {', '.join(sorted(map(str, found)))}\n" if found else "")
+        + f"  Mizuchi derives its destination from nonMatchingAsmFolders "
+          f"(asm/funcs.{IMAGE_KEY} -> src/{IMAGE_KEY}); that has to agree with "
+          f"this image's src directory in tools/images.json.")
+
+
 def cmd_mizuchi_batch(args):
     env, mizuchi, node, cli = _mizuchi_env()
     cfg = _base_config()
@@ -3329,6 +3364,14 @@ def cmd_mizuchi_batch(args):
                 res = _run_tier(survivors, model, retries, args.jobs,
                                 env, mizuchi, node, cli, f"t{ti}")
                 dead, refused, limit_hit = _attempt_outcomes(set(survivors), res)
+                # A function Mizuchi matches WITHOUT ever calling Claude reaches
+                # _attempt_outcomes with no claude-runner result at all, which is
+                # indistinguishable there from a process death. Trivial stubs do
+                # exactly that: the first BNS round matched five `jr $ra` bodies
+                # with no attempt, and the abort below then killed a healthy
+                # 8-round batch on "every Claude call died" while holding a 5/5
+                # result. A landed match branch proves the pick did not die.
+                dead -= {n for n in survivors if _branch_ahead(f"mizuchi/{n}")}
                 if refused:
                     print(f"round {rnd}: {len(refused)} function(s) refused by the API "
                           f"(deterministic, so skip-listed rather than re-drawn): "
@@ -3359,6 +3402,7 @@ def cmd_mizuchi_batch(args):
                 break
 
         matched = [n for n in names if _branch_ahead(f"mizuchi/{n}")]
+        _assert_matches_are_built(matched)
         # only functions the strongest tier genuinely attempted and missed go
         # on the skip-list; anything cut short (limit, process death) stays
         # eligible for the next batch
