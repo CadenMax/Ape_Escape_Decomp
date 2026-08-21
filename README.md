@@ -714,7 +714,9 @@ directory. A `KKIIDDZZ.BNS` module is not (image key `bns.000000` lives in
 matches land where `build.sh` does not look, so the byte-identical rebuild that
 is a match's second, independent proof rebuilds an untouched image and passes
 *without compiling the new code at all*. Every attempt "verifies" that way.
-`mizuchi-batch` now refuses any match whose unit the build did not compile.
+`mizuchi-batch` now refuses any match whose unit the build did not compile, and
+`mizuchi-merge` verifies the image each landed unit belongs to rather than
+whatever `$APE_IMAGE` says.
 It rejects generated code
 containing `.globl`/`.ent`/`.word` — a function reproduced inside an asm
 block (or as raw data words) is a byte-identical transcription, not a decomp
