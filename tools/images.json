@@ -83,9 +83,9 @@
       "words": 55296,
       "funcs": 561,
       "funcs_exact": false,
-      "status": "SDK linked; game code not started",
+      "status": "10 functions decompiled; SDK linked",
       "grid": false,
-      "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked."
+      "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself, and this is now where the cheap matches are. Measured 2026-08-24 over the functions the picker will actually accept: MINI2's eligible pool is 197 functions, median 81 instructions, 44 of them under 25 — against the main EXE's 20 eligible, median 528, none under 100. Comparing FULL function-size distributions misleads (MINI2's overall median really is longer than the main EXE's); what matters is the open pool after the picker's guards drop jump tables and hand-asm. The first batch here went 10/20 the same day a main-EXE batch went 1/15."
     },
     {
       "key": "mini3",
@@ -101,7 +101,7 @@
       "words": 25600,
       "funcs": 350,
       "funcs_exact": false,
-      "status": "SDK linked; game code not started",
+      "status": "45 functions decompiled; SDK linked",
       "grid": false,
       "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked."
     }
