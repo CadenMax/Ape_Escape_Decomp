@@ -3078,11 +3078,25 @@ def _image_subs():
     matched once, the exactly-one-match guard below would not have caught it."""
     if IMAGE_KEY == "main":
         return []
+    # excludeFromScan -- Mizuchi's C scan walks every src/ directory whatever
+    # $APE_IMAGE says, but it resolves each name through THIS image's map. The
+    # overlays all load at 0x80100000 and a function is named for its address,
+    # so one image's synthesized symbol shadows another's real function:
+    # indexing under mini1 found src/mini2/func_80128098.c, resolved the name
+    # against build/mini1/mizuchi.map (where gen-undefined had synthesized a
+    # bare symbol at that address, no object behind it) and died with
+    # 'Symbol "func_80128098" not found in object file', which stales
+    # mizuchi-db.json and aborts the batch at the atlas guard. Scope the scan
+    # the way src_files() already scopes the build. The main EXE needs no
+    # entry: 0x80010000-0x800B5000 overlaps no overlay address.
+    others = sorted({i["src"] for i in images() if i["src"] != image_by_key(IMAGE_KEY)["src"]})
+    excl = "".join(f"\n    - {d}" for d in others)
     return [
         (r"(?m)^(  mapFilePath:).*$", rf"\1 build/{IMAGE_KEY}/mizuchi.map"),
         (r"(?m)^(    - asm/funcs)$", rf"\1.{IMAGE_KEY}"),
         (r"(?m)^(      cd \"\{\{worktreePath\}\}\" && bash build\.sh)$",
          rf"\1 {IMAGE_KEY}"),
+        (r"(?m)^(  excludeFromScan:\n    - tools)$", rf"\1{excl}"),
     ]
 
 
