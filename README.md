@@ -734,6 +734,20 @@ is a match's second, independent proof rebuilds an untouched image and passes
 `mizuchi-batch` now refuses any match whose unit the build did not compile, and
 `mizuchi-merge` verifies the image each landed unit belongs to rather than
 whatever `$APE_IMAGE` says.
+
+The generated per-image config also has to **scope Mizuchi's own C scan**, which
+walks every `src/` directory whatever `$APE_IMAGE` says while resolving each name
+through *this* image's map. The overlays all load at `0x80100000` and a function is
+named for its address, so one image's synthesized symbol shadows another's real
+function: indexing under `mini1` found `src/mini2/func_80128098.c`, resolved it
+against `build/mini1/mizuchi.map` — where `gen-undefined` had synthesized a bare
+symbol at that address with no object behind it — and died with `Symbol
+"func_80128098" not found in object file`. That leaves `mizuchi-db.json` stale, so
+the batch aborts at the atlas guard (`our own atlas does not know …`) having spent
+nothing. `_image_subs` now adds the other images' `src/` directories to
+`excludeFromScan`, the same scoping `src_files()` already applies to the build. The
+main EXE needs no entry — `0x80010000`-`0x800B5000` overlaps no overlay address —
+which is why this only appeared once overlay batches started alternating images.
 It rejects generated code
 containing `.globl`/`.ent`/`.word` — a function reproduced inside an asm
 block (or as raw data words) is a byte-identical transcription, not a decomp
