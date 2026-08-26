@@ -32,6 +32,8 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       <flags>`, or one line per src/**/*.c unit
                                       (build.sh and mizuchi.yaml read this)
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
+                                      (a switch function's jump table is placed
+                                      from .rodata.<fn> at its original address)
   gen-undefined                       stdin(nm)->stdout linker defs for external syms
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
   extract-func-asm [names|--all]      regenerate per-function asm from 800.s
@@ -604,25 +606,62 @@ def addr_of(name):
 # ==============================================================================
 
 def split_c_unit(path, out_path):
-    """Rewrite C-compiler asm so each function lives in .text.<name>."""
+    """Rewrite C-compiler asm so each function lives in .text.<name>.
+
+    A switch also emits a jump table, and cc1 (both camps) writes it as
+    `.rdata / .align 3 / $L12: / .word $L3 ... / .text / $L3: <cases>`. Two
+    things have to happen for that to link:
+
+    * the table goes into `.rodata.<fn>`, which gen-link places at the address
+      the original table sits at (see _jtbl_extents), and
+    * the `.text` that cc1 emits AFTER the table has to route back into
+      `.text.<fn>` -- left alone it drops the case bodies into the generic
+      `.text`, which link.ld sends to /DISCARD/. The per-section end ASSERT
+      catches that loudly, but only because it is still there: never relax an
+      ASSERT to make a switch function link.
+
+    Table entries are cc1's own local labels ($L3...), resolved inside this
+    object, so nothing here has to fix up their values. .align is dropped for
+    the same reason chunks drop it -- the section is placed at an explicit
+    address, so alignment can only pad it past its own end.
+    """
     lines = path.read_text().splitlines()
     ent_names = set(re.findall(r"^\s*\.ent\s+(\S+)", path.read_text(), re.M))
-    forbidden = re.compile(r"^\s*\.(rdata|data|sdata|sbss|comm|lcomm)\b")
+    forbidden = re.compile(r"^\s*\.(data|sdata|sbss|comm|lcomm)\b")
     out = []
     sectioned = set()
+    cur_fn = None          # function whose body we are inside
+    in_rodata = False
     for line in lines:
         if forbidden.match(line):
             sys.exit(
                 f"gen-link: {path.name} emits data ({line.strip()}). Functions that "
-                "produce rodata/data (e.g. switch jump tables, string literals) are "
-                "not supported by the link generator yet."
+                "produce writable data (e.g. string literals) are not supported by "
+                "the link generator yet; read-only switch tables are."
             )
+        if re.match(r"^\s*\.rdata\b", line):
+            if cur_fn is None:
+                sys.exit(f"gen-link: {path.name} emits .rdata outside a function")
+            out.append(f'\t.section .rodata.{cur_fn}, "a"')
+            in_rodata = True
+            continue
+        if in_rodata:
+            if re.match(r"^\s*\.text\b", line):   # back to the case bodies
+                out.append(f'\t.section .text.{cur_fn}, "ax"')
+                in_rodata = False
+                continue
+            if RE_ALIGN.match(line):
+                continue
+            out.append(line)
+            continue
         # cc1 emits stray bare `.text` directives between .globl and .ent, so the
         # section switch must go directly before .ent (nothing follows it but code)
         m = re.match(r"^\s*\.ent\s+(\S+)", line)
-        if m and m.group(1) not in sectioned:
-            out.append(f'\t.section .text.{m.group(1)}, "ax"')
-            sectioned.add(m.group(1))
+        if m:
+            cur_fn = m.group(1)
+            if cur_fn not in sectioned:
+                out.append(f'\t.section .text.{cur_fn}, "ax"')
+                sectioned.add(cur_fn)
         out.append(line)
     assert sectioned == ent_names, f"missed functions: {ent_names - sectioned}"
     out_path.write_text("\n".join(out) + "\n")
@@ -823,6 +862,48 @@ def cmd_gen_link(args):
         m = RE_LABEL_DIR.match(line)
         return addr_in_name(m.group(1)) if m else None
 
+    # ---- switch jump tables owned by C-matched functions ----
+    # A matched switch supplies its own table from .rodata.<fn>, so the copy in
+    # the asm dump has to come out and the section has to land exactly where it
+    # was. The owning function is found from the asm: its span still references
+    # jtbl_XXXXXXXX in asm/800.s even though the span is dropped from the split
+    # output. A table runs from its dlabel to the next label directive.
+    jtbl_ranges = []                  # (start, end, owning C function)
+    label_line = {}
+    for j, ln in enumerate(lines):
+        m = RE_LABEL_DIR.match(ln)
+        if m and ln.startswith("dlabel"):
+            a = addr_in_name(m.group(1))
+            if a is not None:
+                label_line[a] = j
+    for owner, group in span_group.items():
+        f = funcs[owner]
+        body = lines[f["start_line"]:f["end_line"] + 1]
+        for taddr in sorted({int(h, 16) for h in
+                             re.findall(r"\bjtbl_([0-9A-Fa-f]{8})\b", "\n".join(body))}):
+            j = label_line.get(taddr)
+            if j is None:
+                sys.exit(f"gen-link: {owner} references jtbl_{taddr:08X} but "
+                         f"{ASM_DUMP.name} has no dlabel for it")
+            end = taddr
+            for k in range(j + 1, len(lines)):
+                if RE_LABEL_DIR.match(lines[k]):
+                    break
+                sz = line_size(lines[k])
+                if sz:
+                    end = line_vram[k] + sz
+            owns = [n for n in group if addr_of(n) <= taddr]
+            jtbl_ranges.append((taddr, end, owns[-1] if owns else group[0]))
+    seen_t = {}
+    for st, _, fn in jtbl_ranges:
+        if st in seen_t:
+            sys.exit(f"gen-link: jtbl_{st:08X} claimed by both {seen_t[st]} and {fn}")
+        seen_t[st] = fn
+    if jtbl_ranges:
+        # fold into the address-based drop list the emission loop already uses
+        psyq_cuts = sorted(psyq_cuts + [(s, e) for s, e, _ in jtbl_ranges])
+        cut_starts = [s for s, _ in psyq_cuts]
+
     def psyq_dropped(i):
         laddr = label_addr(lines[i])
         if laddr is not None:
@@ -915,6 +996,8 @@ def cmd_gen_link(args):
         carve.append((vram_of(f["start_off"]), vram_of(f["end_off"]), "c", owner))
     for start, end, key, words, labels in psyq_items:
         carve.append((start, end, "psyq", key))
+    for start, end, fn in jtbl_ranges:
+        carve.append((start, end, "rodata", fn))
     carve.sort()
     items = []
     pos = VRAM_BASE
@@ -929,6 +1012,8 @@ def cmd_gen_link(args):
                 s = addr_of(n)
                 e = addr_of(group[j + 1]) if j + 1 < len(group) else end
                 items.append(("cfunc", s, e, n))
+        elif kind == "rodata":
+            items.append(("rodata", start, end, payload))
         else:
             items.append(("psyq", start, end, payload))
         pos = end
@@ -953,6 +1038,12 @@ def cmd_gen_link(args):
         elif kind == "psyq":
             sec, src = f".text.{name}", f"{BUILD_REL}/obj/psyq_split.o"
             label = name
+        elif kind == "rodata":
+            # the switch table of a matched function, placed where the asm dump
+            # had it; the ASSERT below is what proves the compiler produced the
+            # same table, so it must never be relaxed to make a switch link
+            sec, src = f".rodata.{name}", f"{BUILD_REL}/obj/{matched[name]}.o"
+            label = f"jtbl of {name}"
         else:
             sec, src = f".text.{name}", f"{BUILD_REL}/obj/{matched[name]}.o"
             label = name
@@ -972,12 +1063,17 @@ def cmd_gen_link(args):
                  json.loads(PSYQ_LINK.read_text()).items()
                  if a != "__gp0__"} if psyq_items else {}
     for kind, start, end, name in items:
-        key = name if name else f"chunk_{start:08X}"
+        # a switch table shares its function's name, so key it by address or it
+        # would overwrite the function's own map entry
+        key = (f"jtbl_{start:08X}" if kind == "rodata"
+               else name if name else f"chunk_{start:08X}")
         if kind == "psyq":
             m = psyq_meta.get(name, {})
             source = f"Psy-Q 4.5 ({m.get('lib', '?')}:{m.get('module', '?')})"
         elif kind == "cfunc":
             source = f"src ({matched[name]}.c)"
+        elif kind == "rodata":
+            source = f"src ({matched[name]}.c switch table)"
         else:
             source = str(ASM_DUMP.relative_to(ROOT))
         mapping[key] = {
@@ -2914,6 +3010,59 @@ def _difficulty_scores(node, mizuchi):
         return None
 
 
+_JTBL_TARGETS = {}
+
+
+def _jtbl_targets():
+    """{table address: [target addresses]} for every dlabel jtbl_ in the dump.
+
+    Parsed once per image. Entries are a mix of raw words (0x800104E0) and
+    symbol names (func_80036C40) depending on what spimdisasm resolved.
+    """
+    key = (IMAGE_KEY, str(ASM_DUMP))
+    if key in _JTBL_TARGETS:
+        return _JTBL_TARGETS[key]
+    out, cur = {}, None
+    for line in ASM_DUMP.read_text().splitlines():
+        if line.startswith("dlabel jtbl_"):
+            cur = addr_in_name(line.split()[1])
+            out[cur] = []
+            continue
+        if cur is None:
+            continue
+        m = re.match(r"\s*/\* \w+ [0-9A-Fa-f]{8} [0-9A-Fa-f]{8} \*/\s*\.word\s+(\S+)", line)
+        if m:
+            tok = m.group(1)
+            try:
+                v = int(tok, 16) if tok.startswith("0x") else (addr_in_name(tok) or 0)
+            except ValueError:
+                v = 0
+            out[cur].append(v)
+        elif line.strip():
+            cur = None
+    _JTBL_TARGETS[key] = out
+    return out
+
+
+def _jtbl_self_contained(name, text, insn_lines):
+    """True when every entry of every table this function references lands
+    inside the function itself. A table pointing past the end means the
+    disassembler split one real function into several func_ symbols."""
+    addrs = [int(m, 16) for m in
+             re.findall(r"^\s*/\* \w+ ([0-9A-Fa-f]{8}) ", "\n".join(insn_lines), re.M)]
+    if not addrs:
+        return False
+    lo, hi = addrs[0], addrs[-1] + 4
+    tables = _jtbl_targets()
+    for h in {t for t in re.findall(r"\bjtbl_([0-9A-Fa-f]{8})\b", text)}:
+        entries = tables.get(int(h, 16))
+        if not entries:
+            return False
+        if any(v and not (lo <= v < hi) for v in entries):
+            return False
+    return True
+
+
 def _pick_functions(count, skip, scores=None):
     """Easiest-first among asm/funcs, minus known no-gos: padding nops,
     BIOS-call thunks, COP0 users, switch jump tables (the link generator
@@ -2932,8 +3081,14 @@ def _pick_functions(count, skip, scores=None):
         text = s.read_text()
         insn_lines = re.findall(r"^\s*/\* [0-9A-F].*", text, re.M)
         insns = len(insn_lines)
-        if insns < 2 or "jtbl_" in text or "alabel D_" in text:
+        if insns < 2 or "alabel D_" in text:
             continue  # alabel D_ inside a body = data disassembled as code
+        if "jtbl_" in text and not _jtbl_self_contained(s.stem, text, insn_lines):
+            continue  # the table points outside this function: spimdisasm broke
+                      # the real function into sibling func_ symbols, so no
+                      # single C unit can reproduce it (func_80036BF0 and three
+                      # others). Self-contained tables ARE supported -- gen-link
+                      # places .rodata.<fn> at the table's address.
         if not re.search(r"\b(?:jr|j|b)\s", insn_lines[-2]):
             continue  # a real function's last two instructions are an exit
                       # (jr $ra, or an unconditional j/b loop or tail jump)
