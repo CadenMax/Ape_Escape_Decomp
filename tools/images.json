@@ -65,7 +65,7 @@
       "words": 66048,
       "funcs": 535,
       "funcs_exact": false,
-      "status": "31 functions decompiled; SDK linked",
+      "status": "38 functions decompiled; SDK linked",
       "grid": false,
       "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked."
     },
