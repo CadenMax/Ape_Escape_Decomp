@@ -1,0 +1,17 @@
+#include "ctx.h"
+
+typedef struct Unaligned8 {
+    char b[8];
+} Unaligned8;
+
+typedef struct Obj {
+    char pad[0x60];
+    Unaligned8 unk60;
+} Obj;
+
+extern void func_8013DDAC(Obj *a, Obj *b);
+
+void func_8013DF10(Obj *a, Obj *b) {
+    func_8013DDAC(a, b);
+    a->unk60 = b->unk60;
+}
