@@ -2850,23 +2850,32 @@ def _needs_split_codegen(text):
                  r"\s*/\* \w+ \w+ \w+ \*/\s+jr\s+\$ra\s*\n"
                  r"\s*/\* \w+ \w+ \w+ \*/\s+addiu\s+\$sp, \$sp, 0x", text):
         return True
-    # Same tell, hazard-free: a callee-saved restore rather than a nop covers
-    # the lw $ra load delay, so the shape above never appears and the rule
-    # above stays silent. GCC 2.7.2 fills the jr slot with the $sp restore
-    # only in a frame that spills nothing (all 8 matched cases -- the slot
-    # holds a value computation like `andi $v0`); as soon as an $sN comes back
-    # off the stack it restores $sp before the jr and leaves the slot empty.
-    # Across the matched corpus this fires on 312 split-camp functions and
-    # none of the 135 macro-camp ones. It is redundant on the main EXE, where
-    # every one of those 312 also trips an address fingerprint -- which is why
-    # the gap went unseen: it only decides functions too small to touch a
-    # global, i.e. exactly the overlays' cheap tail (func_8013D0C8 and 30 more
-    # in bns.062800 were being routed to a compiler that cannot emit them).
-    if re.search(r"\blw\s+\$ra,[^\n]*\n"
-                 r"(?:\s*/\* \w+ \w+ \w+ \*/\s+lw\s+\$(?:s[0-7]|fp|s8), "
-                 r"0x\w+\(\$sp\)\s*\n)+"
-                 r"\s*/\* \w+ \w+ \w+ \*/\s+jr\s+\$ra\s*\n"
-                 r"\s*/\* \w+ \w+ \w+ \*/\s+addiu\s+\$sp, \$sp, 0x", text):
+    # Same tell, hazard-free. The rule above needs a load-hazard nop between
+    # `lw $ra` and the jr; when a callee-saved restore covers that delay
+    # instead, the shape never appears and the rule stays silent. The general
+    # form of the tell is simply: the frame spills a callee-saved register AND
+    # the jr delay slot holds the $sp restore.
+    #
+    # Not a corpus statistic -- a compiler-behaviour probe. Compiling 120
+    # matched units with cc1 2.7.2 -O2 -G8 produced 41 spilling frames, and it
+    # filled the return slot with the $sp restore in NONE of them; it restores
+    # $sp before the jr and leaves the slot to a nop or a value computation.
+    # (The matched 2.7.2 corpus cannot answer this on its own: all 135 of them
+    # are leaf functions, median 6 instructions, and not one spills anything.
+    # A discriminator validated only against that corpus is untested on every
+    # shape a spilling frame can take -- which is how this gap survived.)
+    # 2.7.2 does fill the slot in a frame that spills NOTHING (8 matched cases,
+    # e.g. `andi $v0`), so the spill is the load-bearing half of the test.
+    #
+    # Fires on 312 matched split-camp functions and none of the 135 macro-camp
+    # ones. Redundant on the main EXE -- all 312 also trip an address
+    # fingerprint -- which is why it went unseen: it only decides functions too
+    # small to touch a global, i.e. the overlays' cheap tail and the main EXE's
+    # released skips.
+    spills = re.search(r"\bsw\s+\$(?:s[0-7]|fp|s8), 0x\w+\(\$sp\)", text) or \
+        re.search(r"\blw\s+\$(?:s[0-7]|fp|s8), 0x\w+\(\$sp\)", text)
+    if spills and re.search(r"\bjr\s+\$ra\s*\n"
+                            r"\s*/\* \w+ \w+ \w+ \*/\s+addiu\s+\$sp, \$sp, 0x", text):
         return True
     # Third form: a global's address materialised (lui + addiu %lo) into a
     # register then used only via constant nonzero offsets. GCC 2.7.2 folds
