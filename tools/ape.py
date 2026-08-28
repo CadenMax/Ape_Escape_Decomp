@@ -2850,6 +2850,24 @@ def _needs_split_codegen(text):
                  r"\s*/\* \w+ \w+ \w+ \*/\s+jr\s+\$ra\s*\n"
                  r"\s*/\* \w+ \w+ \w+ \*/\s+addiu\s+\$sp, \$sp, 0x", text):
         return True
+    # Same tell, hazard-free: a callee-saved restore rather than a nop covers
+    # the lw $ra load delay, so the shape above never appears and the rule
+    # above stays silent. GCC 2.7.2 fills the jr slot with the $sp restore
+    # only in a frame that spills nothing (all 8 matched cases -- the slot
+    # holds a value computation like `andi $v0`); as soon as an $sN comes back
+    # off the stack it restores $sp before the jr and leaves the slot empty.
+    # Across the matched corpus this fires on 312 split-camp functions and
+    # none of the 135 macro-camp ones. It is redundant on the main EXE, where
+    # every one of those 312 also trips an address fingerprint -- which is why
+    # the gap went unseen: it only decides functions too small to touch a
+    # global, i.e. exactly the overlays' cheap tail (func_8013D0C8 and 30 more
+    # in bns.062800 were being routed to a compiler that cannot emit them).
+    if re.search(r"\blw\s+\$ra,[^\n]*\n"
+                 r"(?:\s*/\* \w+ \w+ \w+ \*/\s+lw\s+\$(?:s[0-7]|fp|s8), "
+                 r"0x\w+\(\$sp\)\s*\n)+"
+                 r"\s*/\* \w+ \w+ \w+ \*/\s+jr\s+\$ra\s*\n"
+                 r"\s*/\* \w+ \w+ \w+ \*/\s+addiu\s+\$sp, \$sp, 0x", text):
+        return True
     # Third form: a global's address materialised (lui + addiu %lo) into a
     # register then used only via constant nonzero offsets. GCC 2.7.2 folds
     # constant addresses into macro stores instead; its own `la` output only
