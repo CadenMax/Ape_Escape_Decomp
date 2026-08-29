@@ -1,0 +1,49 @@
+#include "ctx.h"
+
+typedef struct UnkBuf8 {
+    char b[8];
+} UnkBuf8;
+
+typedef struct Entity {
+    char pad00[0x24];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    char pad30[0x5C - 0x30];
+    u16 unk5C;
+    u16 unk5E;
+    UnkBuf8 unk60;
+    char pad68[0x80 - 0x68];
+    u8 unk80;
+    char pad81[0xC8 - 0x81];
+    u8 unkC8;
+    char padC9[0xE0 - 0xC9];
+    s32 unkE0;
+} Entity;
+
+extern Entity D_80141868;
+extern void func_8013D41C(s32);
+
+void func_8013E77C(Entity *arg0) {
+    Entity *p = &D_80141868;
+    u16 temp;
+    s32 next;
+
+    if (arg0->unkC8 != 0 && (arg0->unkE0 & 1) && arg0->unk5E != 1) {
+        p->unk24 = arg0->unk24;
+        p->unk28 = arg0->unk28;
+        p->unk2C = arg0->unk2C;
+        p->unk60 = arg0->unk60;
+        temp = p->unk5C;
+        next = temp + 1;
+        p->unk5C = next;
+        if (arg0->unk80 == 5) {
+            if ((u16)(temp - 2) >= 0x10) {
+                p->unk5C = 4;
+            }
+        } else if ((u16)next >= 4) {
+            p->unk5C = 0;
+        }
+        func_8013D41C(2);
+    }
+}
