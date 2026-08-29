@@ -1,0 +1,18 @@
+#include "ctx.h"
+
+typedef struct Vec3s {
+    s16 x;
+    s16 y;
+    s16 z;
+} Vec3s;
+
+extern void func_80069918(s32 arg0, Vec3s *arg1);
+
+void func_8013D850(Vec3s *arg0) {
+    Vec3s sp;
+
+    sp.x = arg0->x;
+    sp.y = arg0->y;
+    sp.z = arg0->z;
+    func_80069918(0x102, &sp);
+}
