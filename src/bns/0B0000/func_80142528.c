@@ -1,0 +1,37 @@
+#include "ctx.h"
+
+typedef struct Unk80145430 {
+    s8 unk0[9];
+    s8 unk9;
+    s8 unkA[2];
+} Unk80145430;
+
+extern Unk80145430 D_80145430[];
+extern u8 D_801441B8[];
+
+extern void func_80142508(s32, s32);
+extern void func_800702E4(void *, void *, s32, s32, s32);
+extern void func_8013D4A4(void *);
+extern void func_80048A20(s32);
+extern void func_800878D0(s32);
+
+void func_80142528(s16 *arg0) {
+    s16 temp;
+    s32 idx;
+
+    temp = *arg0;
+    idx = 0;
+    if (temp < -0x3E8) {
+        idx = 1;
+    } else if (temp >= 0x3E9) {
+        idx = 2;
+    }
+    func_80142508(idx, 2);
+    D_80145430[idx].unk9 = 0x32;
+    func_800702E4(arg0, D_801441B8, 1, 0, 0);
+    func_8013D4A4(arg0);
+    func_80048A20(2);
+    func_800878D0(0x80);
+    func_800878D0(0x6C);
+    func_800878D0(0x60);
+}
