@@ -1,0 +1,7 @@
+#include "ctx.h"
+
+extern void func_80057524(int a, int b, int c, int d, int e);
+
+void func_8013F89C(int arg0) {
+    func_80057524(arg0, 0x106, 0, 0, 0);
+}
