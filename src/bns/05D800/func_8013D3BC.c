@@ -1,0 +1,35 @@
+#include "ctx.h"
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+} Vec3s;
+
+extern u16 D_800AE9D0;
+extern u8 D_80141B00[];
+
+extern s16 func_80043420(s16, s16, s16);
+extern void func_800702E4(Vec3s *, void *, int, int, int);
+extern void func_80069918(int, Vec3s *);
+
+void func_8013D3BC(s16 x, s16 y, s16 z) {
+    Vec3s pos;
+    s16 by;
+    int i;
+
+    by = func_80043420(x, y, z) - 0x10;
+    pos.x = x;
+    pos.y = by;
+    pos.z = z;
+    func_800702E4(&pos, D_80141B00, 1, 4, 0);
+    for (i = 0x18; i >= 0; i--) {
+        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
+        pos.x = x + (((D_800AE9D0 >> 8) - 0x80) * 2);
+        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
+        pos.y = by + (D_800AE9D0 >> 0xB);
+        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
+        pos.z = z + (((D_800AE9D0 >> 8) - 0x80) * 2);
+        func_80069918(0x16, &pos);
+    }
+}
