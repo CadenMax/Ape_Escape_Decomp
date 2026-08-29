@@ -1,0 +1,75 @@
+#include "ctx.h"
+
+typedef struct Unk74Entry {
+    u16 unk0;
+    u16 unk2;
+} Unk74Entry;
+
+typedef struct Unk8013E730 {
+    u8 unk00[0x24];
+    u8 unk24[0x38];
+    u16 unk5C;
+    u8 unk5E[0x13];
+    u8 unk71;
+    u8 unk72;
+    u8 unk73;
+    Unk74Entry *unk74;
+    u8 unk78[4];
+    u8 unk7C;
+    u8 unk7D;
+    u8 unk7E[6];
+} Unk8013E730;
+
+extern s32 D_80140CF4;
+extern Unk8013E730 D_80140A60[];
+
+extern void func_8013DF10(Unk8013E730 *, void *);
+extern void func_8013E44C(Unk8013E730 *);
+extern void func_8013E034(Unk8013E730 *, void *);
+extern void func_8013E3B8(Unk8013E730 *);
+extern void func_8013E1A4(Unk8013E730 *);
+extern void func_8013DD64(Unk8013E730 *);
+extern s32 func_80051430(void *, s32, s32);
+extern void func_8013DAC8(Unk8013E730 *, u8, void *);
+extern void func_8013DCC4(Unk8013E730 *);
+
+void func_8013E4E0(void *arg0) {
+    s32 i;
+    Unk8013E730 *sp;
+    u16 temp;
+
+    for (i = D_80140CF4 - 1; i >= 0; i--) {
+        sp = &D_80140A60[i];
+        if (sp->unk73 != 0) {
+            switch (sp->unk72) {
+            case 1:
+                func_8013DF10(sp, arg0);
+                func_8013E44C(sp);
+                func_8013E034(sp, arg0);
+                break;
+            case 2:
+                if (sp->unk7D != 0) {
+                    sp->unk7D = sp->unk7D - 1;
+                } else {
+                    func_8013E3B8(sp);
+                }
+                temp = sp->unk5C;
+                if (temp == sp->unk74[sp->unk71].unk2) {
+                    sp->unk5C = temp - 1;
+                }
+                func_8013E1A4(sp);
+                func_8013E44C(sp);
+                break;
+            }
+            func_8013DD64(sp);
+            if (sp->unk73 != 0) {
+                if (func_80051430(&sp->unk24, 0, 0) == 0) {
+                    func_8013DAC8(sp, sp->unk73, &sp->unk7C);
+                    if (sp->unk72 == 2) {
+                        func_8013DCC4(sp);
+                    }
+                }
+            }
+        }
+    }
+}
