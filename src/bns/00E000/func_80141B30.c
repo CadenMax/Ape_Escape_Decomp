@@ -1,0 +1,12 @@
+#include "ctx.h"
+
+extern s16 D_80141BBC;
+extern s32 D_80141BB8;
+extern void func_8002F270(s32);
+
+s32 func_80141B30(void) {
+    if (D_80141BBC != 0) {
+        func_8002F270(D_80141BB8);
+    }
+    return 0;
+}
