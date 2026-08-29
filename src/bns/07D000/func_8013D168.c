@@ -1,0 +1,38 @@
+#include "ctx.h"
+
+typedef struct Blob8 {
+    char unk0[8];
+} Blob8;
+
+typedef union Blob8U {
+    Blob8 blob;
+    struct {
+        char pad[6];
+        s16 unk6;
+    } f;
+} Blob8U;
+
+typedef struct Thing {
+    char unk00[0x24];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    char unk30[0x5C - 0x30];
+    s16 unk5C;
+    s16 unk5E;
+    Blob8U unk60;
+} Thing;
+
+extern void func_80052058(Thing *, void *);
+extern void func_800520C8(Thing *, void *);
+
+void func_8013D168(Thing *src, Thing *dst, void *arg2) {
+    func_80052058(dst, arg2);
+    func_800520C8(dst, arg2);
+    dst->unk5C = 0;
+    dst->unk60.f.unk6 = 3;
+    dst->unk60.blob = src->unk60.blob;
+    dst->unk24 = src->unk24;
+    dst->unk28 = src->unk28;
+    dst->unk2C = src->unk2C;
+}
