@@ -1,0 +1,49 @@
+#include "ctx.h"
+
+typedef struct Entry {
+    u8 unk0[0x198];
+    u8 unk198[0x10];
+    u8 unk1A8[0x7A0 - 0x1A8];
+} Entry;
+
+typedef struct Ctrl {
+    u8 unk0[6];
+    s16 unk6;
+} Ctrl;
+
+extern void func_8014019C(void);
+extern s32 func_80139F20(void);
+extern void func_80139A54(s32);
+extern void func_80139A80(void);
+extern void func_80010000(s32, s32);
+extern void func_8013784C(s32, s16);
+
+extern Entry D_800E1940[];
+extern Ctrl D_800E3940;
+extern u8 D_8013C5E0[];
+extern s16 D_8013C5D4;
+
+s32 func_8013B49C(void) {
+    s32 temp;
+    s32 i;
+
+    func_8014019C();
+    temp = func_80139F20();
+    func_80139A54(4);
+    func_80139A80();
+    switch (temp) {
+    case 0:
+        return 0;
+    case 1:
+        for (i = 0; i < 0x10; i++) {
+            D_800E1940[D_800E3940.unk6].unk198[i] = D_8013C5E0[i];
+        }
+        func_80010000(2, 0);
+        func_8013784C(0x11, 0);
+        break;
+    default:
+        func_8013784C(1, D_8013C5D4);
+        break;
+    }
+    return 0;
+}
