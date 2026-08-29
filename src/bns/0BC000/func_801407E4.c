@@ -1,0 +1,60 @@
+#include "ctx.h"
+
+typedef struct Particle {
+    /* 0x0 */ s16 unk0;
+    /* 0x2 */ s16 unk2;
+    /* 0x4 */ s16 unk4;
+    /* 0x6 */ s16 unk6;
+    /* 0x8 */ s8 unk8;
+    /* 0x9 */ s8 unk9;
+    /* 0xA */ s8 unkA;
+    /* 0xB */ u8 unkB;
+} Particle;
+
+typedef struct UPos {
+    /* 0x0 */ u16 x;
+    /* 0x2 */ u16 y;
+    /* 0x4 */ u16 z;
+} UPos;
+
+extern u16 D_800AE9D0;
+extern Particle D_801429C0[32];
+
+extern s16 func_80043420(s16, s16, s16);
+
+void func_801407E4(UPos *arg0, s32 arg1) {
+    s32 i;
+    s16 ang;
+    u16 x;
+    u16 y;
+    u16 z;
+
+    x = arg0->x;
+    y = arg0->y;
+    z = arg0->z;
+    ang = func_80043420((s16) arg0->x, (s16) arg0->y, (s16) arg0->z);
+
+    for (i = 0x1F; i >= 0; i--) {
+        if (D_801429C0[i].unkB == 0) {
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            D_801429C0[i].unkB = ((D_800AE9D0 >> 8) & 0x1F) + 0x28;
+            D_801429C0[i].unk6 = ang;
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            D_801429C0[i].unk0 = x + (((s32) (D_800AE9D0 >> 8) - 0x80) / 2);
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            D_801429C0[i].unk2 = y - (((s32) (D_800AE9D0 >> 8) - 0x80) / 2);
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            D_801429C0[i].unk4 = z + (((s32) (D_800AE9D0 >> 8) - 0x80) / 2);
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            D_801429C0[i].unk8 = ((s32) (D_800AE9D0 >> 8) - 0x80) / 4;
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            D_801429C0[i].unk9 = -((D_800AE9D0 >> 8) & 0x1F) - 0x18;
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            D_801429C0[i].unkA = ((s32) (D_800AE9D0 >> 8) - 0x80) / 4;
+            arg1--;
+            if (arg1 == 0) {
+                return;
+            }
+        }
+    }
+}
