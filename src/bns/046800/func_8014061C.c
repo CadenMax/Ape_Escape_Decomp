@@ -1,0 +1,43 @@
+#include "ctx.h"
+
+typedef struct Entity {
+    char pad0[0x24];
+    s32 unk24;
+    char pad28[0x4];
+    s32 unk2C;
+    char pad30[0x2C];
+    s16 unk5C;
+    char pad5E[0x21];
+    s8 unk7F;
+    s8 unk80;
+    char pad81[0x7];
+    u16 *unk88;
+    char pad8C[0xE];
+    s16 unk9A;
+    char pad9C[0x2];
+    s16 unk9E;
+    char padA0[0xA];
+    s16 unkAA;
+    char padAC[0x34];
+    u32 unkE0;
+} Entity;
+
+extern s32 func_80046360(s32, s32);
+
+void func_8014061C(Entity *arg0) {
+    s32 temp_v0;
+    s32 temp_v1;
+    s32 var_v0;
+
+    arg0->unk80 = 4;
+    arg0->unk7F = 0;
+    arg0->unk5C = *arg0->unk88;
+    arg0->unkE0 = arg0->unkE0 & 0xFF3FFFFF;
+    temp_v0 = func_80046360(arg0->unk9A - arg0->unk24, arg0->unk9E - arg0->unk2C);
+    temp_v1 = temp_v0 + 0x1000;
+    var_v0 = temp_v1;
+    if (temp_v1 < 0) {
+        var_v0 = temp_v0 + 0x1FFF;
+    }
+    arg0->unkAA = (s16) (temp_v1 - ((var_v0 >> 0xC) << 0xC));
+}
