@@ -1,0 +1,12 @@
+#include "ctx.h"
+
+extern void func_80069918(int, SVECTOR *);
+
+void func_8013E2E0(SVECTOR *arg0) {
+    SVECTOR sp10;
+
+    sp10.vx = arg0->vx;
+    sp10.vy = arg0->vy;
+    sp10.vz = arg0->vz;
+    func_80069918(4, &sp10);
+}
