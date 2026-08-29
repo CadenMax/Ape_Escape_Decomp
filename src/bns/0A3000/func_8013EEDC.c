@@ -1,0 +1,21 @@
+#include "ctx.h"
+
+typedef struct Unk80144A28 {
+    u8 unk00[0x10];
+    u8 unk10;
+    u8 pad[3];
+} Unk80144A28;
+
+extern Unk80144A28 D_80144A28[];
+
+extern void func_8013F0CC(void);
+extern void func_800575A8(void (*arg0)(void));
+
+void func_8013EEDC(void) {
+    s32 i;
+
+    for (i = 7; i >= 0; i--) {
+        D_80144A28[i].unk10 = 0;
+    }
+    func_800575A8(&func_8013F0CC);
+}
