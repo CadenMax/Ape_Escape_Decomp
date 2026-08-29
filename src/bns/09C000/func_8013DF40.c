@@ -1,0 +1,38 @@
+#include "ctx.h"
+
+typedef struct EntitySub {
+    u8 pad0[4];
+    u16 unk4;
+} EntitySub;
+
+typedef struct Entity {
+    u8 pad0[0x24];
+    u16 unk24;
+    u8 pad26[6];
+    u16 unk2C;
+    u8 pad2E[0x2E];
+    s16 unk5C;
+    u8 pad5E[0x21];
+    s8 unk7F;
+    s8 unk80;
+    u8 pad81[7];
+    EntitySub *unk88;
+} Entity;
+
+extern Entity D_800EC2A0;
+
+extern void func_8005687C(Entity *, s16, s16, s32, s32);
+extern void func_800573C0(Entity *, s32, s32, s32);
+extern void func_800878D0(s32);
+extern void func_80055424(Entity *, s32);
+
+void func_8013DF40(Entity *arg0) {
+    arg0->unk80 = 6;
+    arg0->unk7F = 1;
+    arg0->unk5C = arg0->unk88->unk4;
+    func_8005687C(arg0, (s16)(D_800EC2A0.unk24 - arg0->unk24), (s16)(D_800EC2A0.unk2C - arg0->unk2C), 0, 0x1000);
+    func_800573C0(arg0, 0, 0, 0);
+    func_800878D0(0x5F);
+    func_800878D0(0x15);
+    func_80055424(arg0, 0xB6);
+}
