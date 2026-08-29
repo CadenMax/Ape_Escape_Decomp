@@ -1,0 +1,30 @@
+#include "ctx.h"
+
+typedef struct Blob8 {
+    u8 b[8];
+} Blob8;
+
+typedef struct Entity {
+    /* 0x00 */ u8 unk00[0x24];
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ u8 unk30[0x2C];
+    /* 0x5C */ s16 unk5C;
+    /* 0x5E */ s16 unk5E;
+    /* 0x60 */ Blob8 unk60;
+} Entity;
+
+extern void func_80052058(Entity *, void *);
+extern void func_800520C8(Entity *, void *);
+
+void func_8013EC38(Entity *src, Entity *dst, void *arg2) {
+    func_80052058(dst, arg2);
+    func_800520C8(dst, arg2);
+    dst->unk5C = 0;
+    *(s16 *)((u8 *)dst + 0x66) = 3;
+    dst->unk60 = src->unk60;
+    dst->unk24 = src->unk24;
+    dst->unk28 = src->unk28;
+    dst->unk2C = src->unk2C;
+}
