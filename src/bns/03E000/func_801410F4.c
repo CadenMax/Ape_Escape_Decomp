@@ -1,0 +1,28 @@
+#include "ctx.h"
+
+typedef struct Entity {
+    s8 unk00[0x32];
+    s16 unk32;
+    s16 unk34;
+    s16 unk36;
+} Entity;
+
+typedef struct Arg {
+    s8 unk00[4];
+    s16 unk04;
+    s16 unk06;
+    s16 unk08;
+} Arg;
+
+extern Entity *D_800EC410[];
+extern void func_80087AF8(s32 arg0, Entity *arg1);
+
+s32 func_801410F4(Arg *arg0) {
+    Entity *e;
+
+    e = D_800EC410[0x2085] + arg0->unk04;
+    if (e->unk32 == arg0->unk08) {
+        func_80087AF8(0xAE, e);
+    }
+    return 0;
+}
