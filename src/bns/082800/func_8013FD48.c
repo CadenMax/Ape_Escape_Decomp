@@ -1,0 +1,28 @@
+#include "ctx.h"
+
+typedef struct Unk80144640 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+} Unk80144640;
+
+extern Unk80144640 D_80144640[4];
+
+extern void func_8013FB40(void);
+extern void func_800575A8(void (*arg0)(void));
+
+void func_8013FD48(void) {
+    s32 i;
+
+    for (i = 3; i >= 0; i--) {
+        D_80144640[i].unkC = 0;
+    }
+    func_800575A8(func_8013FB40);
+}
