@@ -1,0 +1,23 @@
+#include "ctx.h"
+
+typedef struct Entity {
+    u8 pad0[0xE0];
+    u32 unkE0;
+} Entity;
+
+extern u16 D_800AE9D0;
+extern void func_80070BD0(void *, s32, s32, s32);
+extern void func_80055424(Entity *, s32);
+
+void func_8013DC04(Entity *arg0) {
+    u32 temp;
+
+    if (((arg0->unkE0 >> 2) & 1) == 0) {
+        func_80070BD0((u8 *)arg0 + 0x24, 1, 0, 0x64);
+    }
+    temp = (D_800AE9D0 * 5) + 1;
+    D_800AE9D0 = temp;
+    if (((temp >> 8) & 0xF) == 0) {
+        func_80055424(arg0, 0x5B);
+    }
+}
