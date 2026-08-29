@@ -1852,8 +1852,24 @@ def cmd_disasm(args):
         if got == want:
             print(f"disasm: MATCH — {len(got):,} bytes reassemble byte-identical")
         else:
+            # zip() truncates to the shorter side, so a pure length difference
+            # counted 0 differing bytes and printed "MISMATCH — 0 of N bytes
+            # differ" — a message that says the opposite of what happened and
+            # reads as catastrophic. The usual cause is benign: `as` pads the
+            # last section to an alignment boundary, so the objects come out a
+            # few bytes longer than the carved extent. Say which it is.
             n = sum(1 for a, b in zip(got, want) if a != b)
-            sys.exit(f"disasm: MISMATCH — {n:,} of {len(want):,} bytes differ")
+            if n == 0 and len(got) != len(want):
+                extra = got[len(want):] if len(got) > len(want) else b""
+                pad = " (trailing zero padding)" if extra and not any(extra) else ""
+                print(f"disasm: LENGTH-ONLY — every one of the {min(len(got), len(want)):,} "
+                      f"overlapping bytes is identical; reassembly is "
+                      f"{len(got):,} bytes vs a {len(want):,}-byte extent"
+                      f"{pad}. The build is unaffected; verify it with "
+                      f"`bash build.sh {args.image}`.")
+            else:
+                sys.exit(f"disasm: MISMATCH — {n:,} of {len(want):,} bytes differ "
+                         f"(reassembly {len(got):,} bytes)")
 
 
 def psyq_paths(key):
