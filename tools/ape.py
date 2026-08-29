@@ -54,7 +54,10 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       cheap-first landed nothing on retries);
                                       usage-limit outages sleep until the reset
                                       and their picks stay eligible; API policy
-                                      refusals are skip-listed (deterministic)
+                                      refusals are skip-listed (deterministic);
+                                      refuses to start if the image's asm is
+                                      not committed (the integrator verifies in
+                                      a worktree branched from HEAD)
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
   psyq-match [--image KEY]            identify the Psy-Q lib region against
@@ -3468,6 +3471,40 @@ def _open_latest_report():
         print(f"report: {reports[-1]}")
 
 
+def _preflight_image_tracked():
+    """Abort now if this image's disassembly is not committed.
+
+    The Mizuchi integrator verifies every match inside a SPARSE GIT WORKTREE
+    branched from HEAD. It copies gitignored orig/ in by hand, but the asm
+    comes from the commit -- so an untracked asm/<key>.s means the worktree
+    build has no disassembly for the image, every verification fails, and the
+    whole batch reports 0 matches while the per-function objdiff results in
+    run-results-*.json all say "Perfect match".
+
+    That cost a full 40-function run on bns.098000 (2026-08-28): 35 real
+    matches rejected, recovered afterwards straight out of the JSON. The carve
+    workflow walks into it by construction -- `bns-carve` + `disasm` write the
+    asm and nothing commits it -- so the check belongs here, next to the dead-
+    login check, for the same reason: a whole batch fails in a way that looks
+    like the model's fault.
+    """
+    asm = ASM_DUMP
+    rel = asm.relative_to(ROOT)
+    if not asm.exists():
+        sys.exit(f"mizuchi-batch: {rel} does not exist -- run "
+                 f"`ape.py disasm --image {IMAGE_KEY}` first")
+    tracked = subprocess.run(["git", "ls-files", "--error-unmatch", str(rel)],
+                             cwd=ROOT, capture_output=True).returncode == 0
+    if not tracked:
+        sys.exit(
+            f"mizuchi-batch: {rel} is not committed.\n"
+            f"  The integrator verifies matches in a worktree branched from "
+            f"HEAD, so an untracked disassembly makes EVERY match fail its "
+            f"build\n  and the batch reports 0 matches for reasons that have "
+            f"nothing to do with the model.\n"
+            f"  Fix: git add {rel} && git commit")
+
+
 def _preflight_claude(node, mizuchi, env):
     """Abort now if the cached Claude login is dead.
 
@@ -3536,6 +3573,7 @@ def _assert_matches_are_built(matched):
 def cmd_mizuchi_batch(args):
     env, mizuchi, node, cli = _mizuchi_env()
     cfg = _base_config()
+    _preflight_image_tracked()
     _preflight_claude(node, mizuchi, env)
     tiers = _tier_specs(args.models)
     skip_file = ROOT / "mizuchi-out" / "skip.json"
