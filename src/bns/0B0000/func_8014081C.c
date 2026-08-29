@@ -1,0 +1,25 @@
+#include "ctx.h"
+
+typedef struct {
+    char unk0[8];
+} Unk8;
+
+extern Unk8 D_80143C7C;
+extern u8 D_80143F00[];
+
+extern void func_8006974C(s32, void *, void *, s32);
+extern void func_80048A20(s32);
+extern void func_800878D0(s32);
+
+void func_8014081C(void) {
+    Unk8 sp10;
+    s32 i;
+
+    sp10 = D_80143C7C;
+    for (i = 0; i < 20; i++) {
+        func_8006974C(0xCA, &sp10, D_80143F00, 0);
+    }
+    func_80048A20(1);
+    func_800878D0(0x28);
+    func_800878D0(0x80);
+}
