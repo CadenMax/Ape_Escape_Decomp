@@ -1,0 +1,16 @@
+#include "ctx.h"
+
+extern u16 D_800AE9D0;
+extern void func_80070BD0(void *, int, int, int);
+extern void func_80055424(void *, int);
+
+void func_8013D840(u8 *arg0) {
+    u16 temp;
+
+    func_80070BD0(arg0 + 0x24, 1, 0, 0x12C);
+    temp = (D_800AE9D0 * 5) + 1;
+    D_800AE9D0 = temp;
+    if (((temp >> 8) & 0xF) == 0) {
+        func_80055424(arg0, 0x5B);
+    }
+}
