@@ -1,0 +1,22 @@
+#include "ctx.h"
+
+typedef struct Unk801431B0 {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+} Unk801431B0;
+
+extern Unk801431B0 D_801431B0[];
+extern void func_8013FA20(void);
+extern void func_800575A8(void *);
+
+void func_8013F904(void) {
+    s32 i;
+
+    for (i = 11; i >= 0; i--) {
+        D_801431B0[i].unk10 = 0;
+    }
+    func_800575A8(func_8013FA20);
+}
