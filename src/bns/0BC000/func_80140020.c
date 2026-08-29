@@ -1,0 +1,47 @@
+#include "ctx.h"
+
+typedef struct Unk80142940 {
+    s32 unk0;      /* 0x00 */
+    s32 unk4;      /* 0x04 */
+    s8  unk8;      /* 0x08 */
+    s8  unk9;      /* 0x09 */
+    u8  unkA;      /* 0x0A */
+    u8  unkB;      /* 0x0B */
+    s32 unkC;      /* 0x0C */
+    s32 unk10;     /* 0x10 */
+    s32 unk14;     /* 0x14 */
+    s32 unk18;     /* 0x18 */
+    s16 unk1C;     /* 0x1C */
+    s16 unk1E;     /* 0x1E */
+} Unk80142940;
+
+extern Unk80142940 D_80142940[4];
+extern u16 D_800AE9D0;
+
+extern void func_800878D0(s32 arg0);
+
+s32 func_80140020(void) {
+    Unk80142940 *p;
+    s32 i;
+    u8 flag;
+
+    i = 3;
+    p = D_80142940;
+    flag = 1;
+    for (; i >= 0; i--, p++) {
+        if (p->unkB == 0) {
+            p->unkB = flag;
+            p->unkA = 0;
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            p->unk18 = (D_800AE9D0 >> 4) & 0xFF0;
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            p->unk1C = ((D_800AE9D0 >> 2) & 0xC0) - 0x60;
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            p->unk14 = (D_800AE9D0 >> 4) & 0xFF0;
+            p->unk0 = 0;
+            func_800878D0(0x8E);
+            return 0;
+        }
+    }
+    return 1;
+}
