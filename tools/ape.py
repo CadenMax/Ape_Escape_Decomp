@@ -498,12 +498,28 @@ def line_size(line):
     return 0
 
 
+# Opcodes the pinned assembler cannot take at -march=mips3, but which are real
+# r3000 CODE rather than data-as-code. `rfe` (Return From Exception, COP0)
+# exists in MIPS I and was dropped by MIPS III; there is exactly one on the
+# whole disc, in an exception handler in bns.00E000. Assembling that segment at
+# -march=r3000 instead is not an option: spimdisasm emits `.set gp=64` in every
+# dump header, which a 32-bit processor rejects outright. Wordizing it from the
+# verified byte column keeps the bytes provably identical, which is the only
+# property the build actually needs from this line.
+R3000_ONLY_MNEMONICS = {"rfe"}
+
+
 def wordize_mips3(line):
-    """Rewrite 64-bit-mnemonic lines to .word using the verified byte column."""
+    """Rewrite lines the assembler cannot take to .word, using the verified
+    byte column: 64-bit mnemonics (data that decoded as MIPS III code) and
+    r3000-only opcodes (real code MIPS III dropped)."""
     m = RE_INSN.match(line)
     if m and m.group(3) in MIPS3_DATA_MNEMONICS:
         word = int.from_bytes(bytes.fromhex(m.group(2)), "little")
         return f"{m.group(1)} .word 0x{word:08X}  # data (was: {m.group(3)})"
+    if m and m.group(3) in R3000_ONLY_MNEMONICS:
+        word = int.from_bytes(bytes.fromhex(m.group(2)), "little")
+        return f"{m.group(1)} .word 0x{word:08X}  # r3000-only ({m.group(3)})"
     return line
 
 
@@ -1183,7 +1199,12 @@ FUNC_HEADER = '.include "macro.inc"\n\n.set noat\n.set noreorder\n\n.section .te
 
 
 def func_asm_text(lines, f):
-    body = lines[f["start_line"] : f["end_line"] + 1]
+    # wordize_mips3 for the same reason gen-link applies it to 800_split.s:
+    # these dumps are reassembled into the target objects objdiff compares
+    # against, so a line the pinned assembler cannot take (MIPS III data-as-
+    # code, or the one r3000-only `rfe`) fails the whole image's prep rather
+    # than just that function.
+    body = [wordize_mips3(l) for l in lines[f["start_line"] : f["end_line"] + 1]]
     while body and not body[0].startswith("glabel"):  # drop nonmatching marker
         body.pop(0)
     return FUNC_HEADER + "\n".join(body) + "\n"
@@ -1831,9 +1852,17 @@ def cmd_disasm(args):
         objcopy = tools / "binutils-mips" / "bin" / "mips-linux-gnu-objcopy"
         obj, elf, flat = tmp / "v.o", tmp / "v.elf", tmp / "v.bin"
         # -march=mips3: the dump contains data that decoded as MIPS III-looking
-        # instructions; the byte comparison below is what actually verifies it
+        # instructions; the byte comparison below is what actually verifies it.
+        # The dump is wordized first, exactly as gen-link wordizes 800_split.s,
+        # so the one r3000-only opcode on the disc (`rfe`, in bns.00E000's
+        # exception handler) does not fail the assemble. Assembling that
+        # segment at -march=r3000 instead is not an option: spimdisasm writes
+        # `.set gp=64` into every dump header and a 32-bit processor rejects it.
+        asm_src = tmp / "v.s"
+        asm_src.write_text("\n".join(wordize_mips3(l)
+                                     for l in out.read_text().splitlines()) + "\n")
         subprocess.run([str(as_), "-EL", "-march=mips3", "-G0", "-W",
-                        "-I", "include", "-o", str(obj), str(out)], check=True)
+                        "-I", "include", "-o", str(obj), str(asm_src)], check=True)
         syms = subprocess.run([str(nm), str(obj)], check=True,
                               capture_output=True, text=True).stdout
         undef = tmp / "undef.ld"
