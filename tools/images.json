@@ -47,7 +47,7 @@
       "words": 222720,
       "funcs": 2349,
       "funcs_exact": false,
-      "status": "43 of 50 modules placed; building one at a time",
+      "status": "43 of 50 module load addresses recovered by `ape.py bns-segments`",
       "grid": false,
       "notes": "No PS-EXE header, and the loader assigns each of the 50 sector-aligned modules a base at runtime, so nothing on the disc says where any of them loads. `ape.py bns-segments` recovers them from the code: a jal is assembled with its finished absolute target, so under the correct base every call staying inside a module lands exactly on a function start — starts are ~1.5% of a module's words, so a base satisfying 100 calls at once is not luck, and a wrong one is refuted by the misses. That places 43 of 50 modules (2 of them independently confirmed by psyq-match's byte-exact relink, which agrees), across slots 0x80136000 and 0x8013D000. Build one with `bash build.sh bns.<OFFSET>`. The container carries almost no SDK code (LIBMCX, LIBPRESS, LIBPAD: 87 functions, 1.9% of its bytes); everything else calls back into the main EXE's copy. KKIIDDZZ.HED indexes the .DAT only."
     },
@@ -65,7 +65,7 @@
       "words": 66048,
       "funcs": 535,
       "funcs_exact": false,
-      "status": "38 functions decompiled; SDK linked",
+      "status": "SDK linked",
       "grid": false,
       "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked."
     },
@@ -83,7 +83,7 @@
       "words": 55296,
       "funcs": 561,
       "funcs_exact": false,
-      "status": "35 functions decompiled; SDK linked",
+      "status": "SDK linked",
       "grid": false,
       "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself, and this is now where the cheap matches are. Measured 2026-08-24 over the functions the picker will actually accept: MINI2's eligible pool is 197 functions, median 81 instructions, 44 of them under 25 — against the main EXE's 20 eligible, median 528, none under 100. Comparing FULL function-size distributions misleads (MINI2's overall median really is longer than the main EXE's); what matters is the open pool after the picker's guards drop jump tables and hand-asm. The first batch here went 10/20 the same day a main-EXE batch went 1/15."
     },
@@ -101,7 +101,7 @@
       "words": 25600,
       "funcs": 350,
       "funcs_exact": false,
-      "status": "45 functions decompiled; SDK linked",
+      "status": "SDK linked",
       "grid": false,
       "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked."
     }

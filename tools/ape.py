@@ -4068,10 +4068,26 @@ def _image_sections(stats, grid_html):
                         f"objects** (`ape.py psyq-match --image {img['key']}`), "
                         f"each accepted only on a byte-exact relink proof — so "
                         f"they never need decompiling.")
+        # The decompiled count is COMPUTED, not read from images.json's static
+        # `status` string, which silently went stale after every batch: it still
+        # claimed "38 functions decompiled" for mini1 at 46 and "35" for mini2
+        # at 47, understating the work on the front page. images.json keeps the
+        # qualitative half of the status (how the image is built, what blocks
+        # it); the number comes from src/.
+        status = img["status"]
+        n_c = len(list((ROOT / img["src"]).glob("**/*.c"))) if (ROOT / img["src"]).exists() else 0
+        if img["key"] != "main":
+            qualifier = status.strip()
+            if img["key"] == "bns":
+                placed = len([d for d in (ROOT / img["src"]).iterdir()
+                              if d.is_dir() and d.name[:1].isdigit()]) \
+                    if (ROOT / img["src"]).exists() else 0
+                qualifier = f"{placed} of 50 modules carved and building; " + qualifier
+            status = f"{n_c:,} functions decompiled" + (f"; {qualifier}" if qualifier else "")
         body = [f"### {heading}", "",
                 f"{img['blurb']} Source in [`{img['src']}/`]({img['src']}).", "",
                 "<sub>" + " · ".join(facts) + "</sub>", "",
-                f"**Status: {img['status']}.**{sdk_note} {img['notes']}", ""]
+                f"**Status: {status}.**{sdk_note} {img['notes']}", ""]
         if img.get("grid"):
             body += [f"![{img['file']} progress]({CELL_DIR}/bar-main.svg)", "",
                      grid_html, ""]
