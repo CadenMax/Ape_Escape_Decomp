@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PS1: Ape Escape source debugger",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/ape-debug.elf",
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "${env:HOME}/ape-tools/gdb-mips/bin/mipsel-none-elf-gdb",
+      "miDebuggerServerAddress": "localhost:3333",
+      "preLaunchTask": "PS1: Prepare source debugger",
+      "launchCompleteCommand": "None",
+      "externalConsole": false,
+      "setupCommands": [
+        {
+          "description": "Use the PlayStation R3000 instruction set",
+          "text": "set architecture mips:3000",
+          "ignoreFailures": false
+        },
+        {
+          "description": "Resolve source paths from this checkout",
+          "text": "set directories ${workspaceFolder}",
+          "ignoreFailures": false
+        }
+      ]
+    }
+  ]
+}

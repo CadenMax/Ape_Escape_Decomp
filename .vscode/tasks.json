@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PS1: Build debug symbols",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "build.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "APE_DEBUG": "1"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "PS1: Start PCSX-Redux GDB server",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "tools/debug.sh",
+        "--server"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "PS1: Prepare source debugger",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "PS1: Build debug symbols",
+        "PS1: Start PCSX-Redux GDB server"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -3,17 +3,28 @@
 #
 # Usage:  APE_DEBUG=1 bash build.sh     # once -- produces build/debug/
 #         bash tools/debug.sh [disc.cue]
+#         bash tools/debug.sh --server [disc.cue]  # start Redux for VS Code
 #
 # Boots the disc in PCSX-Redux and attaches gdb to it with build/debug's symbols,
 # leaving you at a gdb prompt inside the running game. `break func_8004AA44`,
 # `bt`, `next`, `info locals`, `ptype p` all work in matched functions -- see the
 # Source-level debugging section of README.md. Quit gdb with `quit`; the
 # emulator keeps running, so you can re-attach without rebooting the game.
+# `--server` stops after starting Redux, letting VS Code's cppdbg attach instead.
 #
 # The debug ELF describes the *retail* executable byte for byte, so it is just
 # as valid against an original disc as against build/Recomp Ape Escape (Europe).
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+SERVER_ONLY=0
+case "${1:-}" in
+    --server) SERVER_ONLY=1; shift ;;
+    --help|-h)
+        sed -n '1,13p' "$0"
+        exit 0
+        ;;
+esac
 
 APE_TOOLS="${APE_TOOLS:-$HOME/ape-tools}"
 GDB="${GDB:-$APE_TOOLS/gdb-mips/bin/mipsel-none-elf-gdb}"
@@ -46,8 +57,14 @@ if ! nc -z localhost "$PORT" 2>/dev/null; then
         nc -z localhost "$PORT" 2>/dev/null && break
         sleep 1
     done
+    nc -z localhost "$PORT" 2>/dev/null || {
+        echo "error: PCSX-Redux did not open GDB port $PORT" >&2
+        exit 1
+    }
     sleep 3        # let the BIOS hand over to the game before gdb interrupts it
 fi
+
+[ "$SERVER_ONLY" = "1" ] && exit 0
 
 # mips:3000 explicitly: the ELF says mips:4000 and gdb warns about the mismatch
 exec "$GDB" -q "$ELF" \

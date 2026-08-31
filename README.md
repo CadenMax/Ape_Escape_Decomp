@@ -230,7 +230,10 @@ The emulator side is **PCSX-Redux**, which has a GDB server (DuckStation's
 debugger has no GDB remote protocol). macOS ships no MIPS gdb, so
 `tools/setup_toolchain.sh` builds one into `~/ape-tools/gdb-mips`.
 `tools/debug.sh` wires the two together; VS Code can drive the same session
-through a `cppdbg` launch config with `miDebuggerServerAddress`.
+through a `cppdbg` launch config with `miDebuggerServerAddress`. That config is
+checked in as `.vscode/launch.json`, with `.vscode/tasks.json` building the
+debug symbols and starting the GDB server (`tools/debug.sh --server`) ahead of
+it, so F5 is the whole workflow.
 
 Limits worth knowing before relying on it:
 
