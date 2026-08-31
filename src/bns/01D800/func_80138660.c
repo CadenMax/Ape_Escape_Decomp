@@ -1,0 +1,18 @@
+#include "ctx.h"
+
+extern u16 D_800EC410[];
+extern s32 D_80139BBC;
+extern void func_80011F6C(s32);
+
+void func_80138660(void) {
+    s32 var_a0;
+
+    if (D_800EC410[0x4097] == 0xFF) {
+        func_80011F6C(0x17);
+        return;
+    }
+    var_a0 = D_80139BBC;
+    if (var_a0 != 0) {
+        func_80011F6C(var_a0);
+    }
+}
