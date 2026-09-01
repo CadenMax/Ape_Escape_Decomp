@@ -18,11 +18,11 @@ sha1: b15a1e38c653524b800b9fb80b4ab17e26a06986  (677,888 bytes)
 | image | role | size | functions | done | source |
 |---|---|---|---|---|---|
 | [`SCES_015.64`](#sces_01564--main-executable) | main executable | 677,888 B | 1,918 | **76.0%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | **45.1%** | [`src/bns/`](src/bns) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | **45.6%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | minigame overlay | 266,240 B | ≈535 | **66.2%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | minigame overlay | 223,232 B | ≈561 | **60.2%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | minigame overlay | 104,448 B | ≈350 | **41.1%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | | **2,162,688 B** | ≈5,713 | **58.7%** | |
+| **whole disc** | | **2,162,688 B** | ≈5,713 | **58.9%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -76,7 +76,7 @@ Title screen, main menu, options, sound test and the FMV player, spread over 50 
 
 <sub>LBA 28,854 · 890,880 bytes · 222,720 instruction words · ≈2,349 functions</sub>
 
-**Status: 972 functions decompiled; 43 of 50 modules carved and building; 43 of 50 module load addresses recovered by `ape.py bns-segments`.** **87 of these are linked from Psy-Q SDK 4.5 objects** (`ape.py psyq-match --image bns`), each accepted only on a byte-exact relink proof — so they never need decompiling. No PS-EXE header, and the loader assigns each of the 50 sector-aligned modules a base at runtime, so nothing on the disc says where any of them loads. `ape.py bns-segments` recovers them from the code: a jal is assembled with its finished absolute target, so under the correct base every call staying inside a module lands exactly on a function start — starts are ~1.5% of a module's words, so a base satisfying 100 calls at once is not luck, and a wrong one is refuted by the misses. That places 43 of 50 modules (2 of them independently confirmed by psyq-match's byte-exact relink, which agrees), across slots 0x80136000 and 0x8013D000. Build one with `bash build.sh bns.<OFFSET>`. The container carries almost no SDK code (LIBMCX, LIBPRESS, LIBPAD: 87 functions, 1.9% of its bytes); everything else calls back into the main EXE's copy. KKIIDDZZ.HED indexes the .DAT only.
+**Status: 985 functions decompiled; 43 of 50 modules carved and building; 43 of 50 module load addresses recovered by `ape.py bns-segments`.** **87 of these are linked from Psy-Q SDK 4.5 objects** (`ape.py psyq-match --image bns`), each accepted only on a byte-exact relink proof — so they never need decompiling. No PS-EXE header, and the loader assigns each of the 50 sector-aligned modules a base at runtime, so nothing on the disc says where any of them loads. `ape.py bns-segments` recovers them from the code: a jal is assembled with its finished absolute target, so under the correct base every call staying inside a module lands exactly on a function start — starts are ~1.5% of a module's words, so a base satisfying 100 calls at once is not luck, and a wrong one is refuted by the misses. That places 43 of 50 modules (2 of them independently confirmed by psyq-match's byte-exact relink, which agrees), across slots 0x80136000 and 0x8013D000. Build one with `bash build.sh bns.<OFFSET>`. The container carries almost no SDK code (LIBMCX, LIBPRESS, LIBPAD: 87 functions, 1.9% of its bytes); everything else calls back into the main EXE's copy. KKIIDDZZ.HED indexes the .DAT only.
 
 ### `MINI1.EXE` — minigame overlay
 
