@@ -9,7 +9,13 @@
  * as an Error but still exits 0 — the whole image's index aborts silently. The
  * next batch then runs with a stale mizuchi-db.json and dies at the atlas
  * guard. One inlined helper retires an entire image that way (mini2,
- * 2026-09-02). Headers are not scanned, so put every static inline here.
+ * 2026-09-02).
+ *
+ * Moving the helper here is NOT what fixes that -- the scan reads headers too,
+ * and only changed its complaint to `Unknown file magic`. What fixes it is
+ * `include` being in the config's excludeFromScan (see _image_subs in ape.py).
+ * The header is still the right home for a shared helper; just do not expect
+ * the move alone to hide it from the scan.
  *
  * Keep C89 and GCC 2.7.2-clean, like ctx.h.
  */

@@ -3327,8 +3327,14 @@ def _image_subs():
     # the batch then runs with NO atlas -- every pick scored '-' and the round
     # returned 0/20 that read exactly like an exhausted pool. Shadowing is one
     # failure mode of an unscoped scan; a missing object is another.
+    # `include` is excluded for every image: a `static __inline__` helper in a
+    # header is a function the scan will try to resolve, and it has no object of
+    # its own -- `dist2d (include/mini2_inline.h): Unknown file magic`. Moving
+    # such a helper OUT of its .c does not hide it (that only changes the error
+    # from `Symbol "dist2d" not found in object file`), so the directory has to
+    # be excluded outright. Headers define no image function; nothing is lost.
     others = sorted({i["src"] for i in images() if i["src"] != image_by_key(IMAGE_KEY)["src"]})
-    excl = "".join(f"\n    - {d}" for d in others)
+    excl = "".join(f"\n    - {d}" for d in others + ["include"])
     scope = (r"(?m)^(  excludeFromScan:\n    - tools)$", rf"\1{excl}")
     if IMAGE_KEY == "main":
         return [scope]

@@ -824,8 +824,10 @@ which is why `check=True` never caught it. mini2 landed exactly one such match
 (`func_801109D0`, a two-line wrapper over an inlined `dist2d`) and every
 subsequent mini2 batch died at the atlas guard. Cost nothing per attempt — the
 guard exits before any model work — but it retires the image until noticed.
-Static inline helpers therefore live in `include/`, not beside their caller
-(`include/mini2_inline.h`); headers are not scanned.
+Moving the helper into a header does **not** fix it — the scan reads headers too
+and merely changes its complaint to `Unknown file magic`. `_image_subs` now
+excludes `include` from the scan for every image, which does fix it; the header
+(`include/mini2_inline.h`) is simply the right home for a shared helper.
 It rejects generated code
 containing `.globl`/`.ent`/`.word` — a function reproduced inside an asm
 block (or as raw data words) is a byte-identical transcription, not a decomp
