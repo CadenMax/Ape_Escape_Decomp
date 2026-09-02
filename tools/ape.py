@@ -3306,8 +3306,6 @@ def _image_subs():
     $APE_BUILD is unset in the batch process, so BUILD is still ./build and the
     substitution would rewrite the path to itself -- and because it still
     matched once, the exactly-one-match guard below would not have caught it."""
-    if IMAGE_KEY == "main":
-        return []
     # excludeFromScan -- Mizuchi's C scan walks every src/ directory whatever
     # $APE_IMAGE says, but it resolves each name through THIS image's map. The
     # overlays all load at 0x80100000 and a function is named for its address,
@@ -3317,16 +3315,29 @@ def _image_subs():
     # bare symbol at that address, no object behind it) and died with
     # 'Symbol "func_80128098" not found in object file', which stales
     # mizuchi-db.json and aborts the batch at the atlas guard. Scope the scan
-    # the way src_files() already scopes the build. The main EXE needs no
-    # entry: 0x80010000-0x800B5000 overlaps no overlay address.
+    # the way src_files() already scopes the build.
+    #
+    # THE MAIN EXE NEEDS THIS ENTRY TOO (2026-09-02). It used to be exempt
+    # because 0x80010000-0x800B5000 overlaps no overlay address, so nothing can
+    # SHADOW its symbols -- true, and irrelevant to the way it actually broke.
+    # Once the BNS sweeps filled src/bns/ with C, indexing under main walked
+    # those files and died with 'Could not resolve object file path' for 55 of
+    # them: they build into build/bns.<seg>/obj, which main's build never
+    # produces. That aborts index-codebase, leaves mizuchi-db.json stale, and
+    # the batch then runs with NO atlas -- every pick scored '-' and the round
+    # returned 0/20 that read exactly like an exhausted pool. Shadowing is one
+    # failure mode of an unscoped scan; a missing object is another.
     others = sorted({i["src"] for i in images() if i["src"] != image_by_key(IMAGE_KEY)["src"]})
     excl = "".join(f"\n    - {d}" for d in others)
+    scope = (r"(?m)^(  excludeFromScan:\n    - tools)$", rf"\1{excl}")
+    if IMAGE_KEY == "main":
+        return [scope]
     return [
         (r"(?m)^(  mapFilePath:).*$", rf"\1 build/{IMAGE_KEY}/mizuchi.map"),
         (r"(?m)^(    - asm/funcs)$", rf"\1.{IMAGE_KEY}"),
         (r"(?m)^(      cd \"\{\{worktreePath\}\}\" && bash build\.sh)$",
          rf"\1 {IMAGE_KEY}"),
-        (r"(?m)^(  excludeFromScan:\n    - tools)$", rf"\1{excl}"),
+        scope,
     ]
 
 
@@ -3340,10 +3351,9 @@ def _apply_subs(text, subs, who):
 
 
 def _base_config():
-    """The config for whole-project steps (index-codebase, atlas): mizuchi.yaml
-    itself for the main EXE, or a path-rewritten copy for an overlay."""
-    if IMAGE_KEY == "main":
-        return str(ROOT / "mizuchi.yaml")
+    """The config for whole-project steps (index-codebase, atlas): a
+    path-rewritten copy of mizuchi.yaml, per image. The main EXE gets one too --
+    it needs the same excludeFromScan scoping as the overlays, see _image_subs."""
     cfg = ROOT / f".mizuchi-image-{IMAGE_KEY}.yaml"
     cfg.write_text(_apply_subs((ROOT / "mizuchi.yaml").read_text(),
                                _image_subs(), "mizuchi-batch"))

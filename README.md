@@ -800,9 +800,20 @@ symbol at that address with no object behind it — and died with `Symbol
 "func_80128098" not found in object file`. That leaves `mizuchi-db.json` stale, so
 the batch aborts at the atlas guard (`our own atlas does not know …`) having spent
 nothing. `_image_subs` now adds the other images' `src/` directories to
-`excludeFromScan`, the same scoping `src_files()` already applies to the build. The
-main EXE needs no entry — `0x80010000`-`0x800B5000` overlaps no overlay address —
-which is why this only appeared once overlay batches started alternating images.
+`excludeFromScan`, the same scoping `src_files()` already applies to the build.
+
+**The main EXE was exempted from that scoping, and it cost a whole batch on
+2026-09-02.** The exemption reasoned that `0x80010000`-`0x800B5000` overlaps no
+overlay address, so nothing can *shadow* main's symbols — correct, and beside the
+point. Once the BNS sweeps filled `src/bns/` with C, indexing under `main` walked
+those files and died with `Could not resolve object file path` for 55 of them:
+they build into `build/bns.<seg>/obj`, which main's build never produces. Same
+consequence as the shadowing bug — `index-codebase` aborts, `mizuchi-db.json` goes
+stale, and the batch runs with no atlas — but with a crucial difference: it did
+*not* abort at the atlas guard. It printed `-` for every pick's difficulty, ran all
+20 anyway, and returned **0/20**, which reads exactly like an exhausted pool.
+Shadowing is one failure mode of an unscoped scan; a missing object is another, so
+every image now gets the `excludeFromScan` list, main included.
 It rejects generated code
 containing `.globl`/`.ent`/`.word` — a function reproduced inside an asm
 block (or as raw data words) is a byte-identical transcription, not a decomp
