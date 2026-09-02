@@ -20,9 +20,9 @@ sha1: b15a1e38c653524b800b9fb80b4ab17e26a06986  (677,888 bytes)
 | [`SCES_015.64`](#sces_01564--main-executable) | main executable | 677,888 B | 1,918 | **76.0%** | [`src/main/`](src/main) |
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | overlay container | 890,880 B | ≈2,349 | **51.3%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | minigame overlay | 266,240 B | ≈535 | **66.2%** | [`src/mini1/`](src/mini1) |
-| [`MINI2.EXE`](#mini2exe--minigame-overlay) | minigame overlay | 223,232 B | ≈561 | **61.3%** | [`src/mini2/`](src/mini2) |
+| [`MINI2.EXE`](#mini2exe--minigame-overlay) | minigame overlay | 223,232 B | ≈561 | **61.9%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | minigame overlay | 104,448 B | ≈350 | **41.1%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | | **2,162,688 B** | ≈5,713 | **61.3%** | |
+| **whole disc** | | **2,162,688 B** | ≈5,713 | **61.4%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -92,7 +92,7 @@ Boxing — BXSARU.BIN plus the BXFIX/BXTIM/BXSND assets. Source in [`src/mini2/`
 
 <sub>LBA 31,630 · 223,232 bytes · loads at 0x80100000 · entry 0x80100C84 · 55,296 instruction words · ≈561 functions</sub>
 
-**Status: 53 functions decompiled; SDK linked.** **291 of these are linked from Psy-Q SDK 4.5 objects** (`ape.py psyq-match --image mini2`), each accepted only on a byte-exact relink proof — so they never need decompiling. Self-contained PS-EXE, load address known. Remaining work is the game code itself, and this is now where the cheap matches are. Measured 2026-08-24 over the functions the picker will actually accept: MINI2's eligible pool is 197 functions, median 81 instructions, 44 of them under 25 — against the main EXE's 20 eligible, median 528, none under 100. Comparing FULL function-size distributions misleads (MINI2's overall median really is longer than the main EXE's); what matters is the open pool after the picker's guards drop jump tables and hand-asm. The first batch here went 10/20 the same day a main-EXE batch went 1/15.
+**Status: 56 functions decompiled; SDK linked.** **291 of these are linked from Psy-Q SDK 4.5 objects** (`ape.py psyq-match --image mini2`), each accepted only on a byte-exact relink proof — so they never need decompiling. Self-contained PS-EXE, load address known. Remaining work is the game code itself, and this is now where the cheap matches are. Measured 2026-08-24 over the functions the picker will actually accept: MINI2's eligible pool is 197 functions, median 81 instructions, 44 of them under 25 — against the main EXE's 20 eligible, median 528, none under 100. Comparing FULL function-size distributions misleads (MINI2's overall median really is longer than the main EXE's); what matters is the open pool after the picker's guards drop jump tables and hand-asm. The first batch here went 10/20 the same day a main-EXE batch went 1/15.
 
 ### `MINI3.EXE` — minigame overlay
 
