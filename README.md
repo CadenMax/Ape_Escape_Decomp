@@ -814,6 +814,18 @@ stale, and the batch runs with no atlas — but with a crucial difference: it di
 20 anyway, and returned **0/20**, which reads exactly like an exhausted pool.
 Shadowing is one failure mode of an unscoped scan; a missing object is another, so
 every image now gets the `excludeFromScan` list, main included.
+
+**A third way the same scan kills an image: a `static __inline__` helper.** The
+scan indexes every function it finds in a `src/` file, then resolves that name
+against the image's objects — but a fully-inlined helper has no symbol in the
+object, so it fails with `Symbol "dist2d" not found in object file` and aborts
+the index. `index-codebase` prints that as an `Error` and **still exits 0**,
+which is why `check=True` never caught it. mini2 landed exactly one such match
+(`func_801109D0`, a two-line wrapper over an inlined `dist2d`) and every
+subsequent mini2 batch died at the atlas guard. Cost nothing per attempt — the
+guard exits before any model work — but it retires the image until noticed.
+Static inline helpers therefore live in `include/`, not beside their caller
+(`include/mini2_inline.h`); headers are not scanned.
 It rejects generated code
 containing `.globl`/`.ent`/`.word` — a function reproduced inside an asm
 block (or as raw data words) is a byte-identical transcription, not a decomp
