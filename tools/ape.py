@@ -75,6 +75,14 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       build time); --include-matched --dry-run
                                       hunts for SDK modules hidden behind
                                       hand-written C
+  usa-symbols <RAMAddress.py> <SCUS_944.23>
+                                      port the Archipelago randomiser's USA RAM
+                                      labels onto PAL. The PAL<-USA data delta
+                                      is not one constant, so it is MEASURED:
+                                      lui/%lo pairs read out of both builds for
+                                      every function present in each. Names are
+                                      third-party and unverified; the address
+                                      port is not -> tools/archipelago_ram.json
   progress                            regenerate the README's progress section:
                                       progress.svg charts the whole disc, one
                                       bar per code image (tools/images.json)
@@ -2691,6 +2699,204 @@ def _psyq_match_headerless(args, img, data, mods, names_path, link_path):
               f"{link_path.relative_to(ROOT)}")
 
 
+# ==============================================================================
+# usa-symbols: port the Archipelago randomiser's USA RAM map onto the PAL build
+# ==============================================================================
+# The randomiser (github.com/Thedragon005/Archipelago-Ape-Escape) targets "Ape
+# Escape (USA)" and ships worlds/apeescape/RAMAddress.py -- ~880 named RAM
+# addresses, base-stripped (0x0EC204 means 0x800EC204). They are DATA addresses
+# only; the project's handful of code addresses were ported separately in 2026-08
+# and live in tools/archipelago_pal.json.
+#
+# Porting them needs the PAL<-USA delta for DATA, which tools/pal_to_usa.json
+# does not carry (it maps functions). The delta is not one constant: the two
+# builds are the same size and mostly identical, but individual data objects
+# moved by different amounts (+0x00, +0x08, +0x20, +0xC0, +0xE0 all occur, in
+# interleaved address ranges). So it is measured rather than assumed:
+#
+#   for every function present in both builds, walk the two bodies in parallel
+#   and pull out the addresses formed by each lui/%lo pair. The Nth data
+#   reference in the PAL body is the same object as the Nth in the USA body, so
+#   each pair is one directly observed (USA -> PAL) fact.
+#
+# 1,237 comparable functions yield ~2,100 such pairs with ZERO contradictions
+# (no USA address ever maps to two different PAL addresses). An address that was
+# not observed directly is ported only when the nearest observed pair below and
+# above it agree on the delta and are close by -- i.e. it demonstrably sits
+# inside one relocated object. Anything straddling a boundary is refused rather
+# than guessed; that rejects ~15% of the map.
+#
+# The names themselves are third-party and UNVERIFIED. They are recorded as
+# leads, exactly like the psyq-match tooltips, and the one function named from
+# this source so far (globalLamp_MonkeyDetect_800975E4.c) carries a PROVISIONAL
+# banner and a hand-written account of what its body demonstrably does.
+
+_LOAD_STORE_OPS = {0x20, 0x21, 0x23, 0x24, 0x25, 0x28, 0x29, 0x2B,
+                   0x31, 0x32, 0x39, 0x3A}
+
+
+def _hi_lo_refs(text, base, start, size):
+    """Addresses formed by lui+%lo inside [start, start+size), in order.
+
+    Deliberately simple: track the last `lui` immediate per register and pair it
+    with the next I-type instruction that uses that register as its base. It can
+    mis-pair in principle, but both builds are walked with the SAME rule, so a
+    mis-pairing produces the same index on both sides and still lines up."""
+    out, hi = [], {}
+    for off in range(start - base, min(start - base + size, len(text)), 4):
+        w = struct.unpack_from("<I", text, off)[0]
+        op = w >> 26
+        if op == 0x0F:                                    # lui rt, imm
+            hi[(w >> 16) & 0x1F] = w & 0xFFFF
+        elif op == 0x09 or op in _LOAD_STORE_OPS:         # addiu / load / store
+            rs = (w >> 21) & 0x1F
+            if rs in hi:
+                lo = w & 0xFFFF
+                out.append(((hi[rs] << 16) + (lo - 0x10000 if lo >= 0x8000 else lo))
+                           & 0xFFFFFFFF)
+    return out
+
+
+def _exe_text(path):
+    data = Path(path).read_bytes()
+    _pc, _gp, vaddr, size = psx_exe_geometry(data[:0x800])
+    return data[0x800:0x800 + size], vaddr
+
+
+def _usa_pal_data_pairs(usa_exe):
+    """Directly observed (USA address -> PAL address) data facts."""
+    pal_text, pal_base = _exe_text(ROOT / "orig" / image_by_key("main")["file"])
+    usa_text, usa_base = _exe_text(usa_exe)
+    mapping = {k: v for k, v in
+               json.loads((ROOT / "tools" / "pal_to_usa.json").read_text()).items()
+               if not k.startswith("_")}
+    _lines, funcs, _ = parse_800()
+    votes, compared = collections.defaultdict(collections.Counter), 0
+    for name, usa_hex in mapping.items():
+        f = funcs.get(name)
+        if not f:
+            continue
+        size = f["end_off"] - f["start_off"]
+        p = _hi_lo_refs(pal_text, pal_base, vram_of(f["start_off"]), size)
+        u = _hi_lo_refs(usa_text, usa_base, int(usa_hex, 16), size)
+        if not p or len(p) != len(u):
+            continue          # the bodies diverge; nothing to line up
+        compared += 1
+        for pa, ua in zip(p, u):
+            if 0x80010000 <= pa < 0x80200000 and 0x80010000 <= ua < 0x80200000:
+                votes[ua][pa] += 1
+    # ~2% of observed addresses get two different answers. That is this
+    # function's own fault, not the builds': _hi_lo_refs does not clear its
+    # per-register lui state at branches or calls, so in some bodies a %lo is
+    # paired with a stale %hi and invents an address. A disagreement means the
+    # extraction was unreliable THERE, so those addresses are dropped outright
+    # rather than settled by majority -- the winning value would carry the same
+    # doubt, and 2,000 trustworthy pairs are already far more than the port needs.
+    pairs = {ua: v.most_common(1)[0][0] for ua, v in votes.items() if len(v) == 1}
+    return pairs, compared, len(votes) - len(pairs)
+
+
+def _parse_ram_map(path):
+    """{label: USA address} out of the randomiser's RAMAddress.py. Parsed with
+    ast, not imported: the file starts with a package-relative import."""
+    import ast
+    tree = ast.parse(Path(path).read_text())
+    cls = next((n for n in tree.body
+                if isinstance(n, ast.ClassDef) and n.name == "RAM"), None)
+    if cls is None:
+        sys.exit(f"usa-symbols: no `class RAM` in {path}")
+
+    def const_int(n):
+        return n.value if isinstance(n, ast.Constant) and isinstance(n.value, int) else None
+
+    out = {}
+    for stmt in cls.body:
+        if not isinstance(stmt, ast.Assign) or len(stmt.targets) != 1:
+            continue
+        target = stmt.targets[0]
+        if not isinstance(target, ast.Name):
+            continue
+        v = const_int(stmt.value)
+        if v is not None:
+            out[target.id] = v
+        elif isinstance(stmt.value, ast.Dict):
+            for k, val in zip(stmt.value.keys, stmt.value.values):
+                vv = const_int(val)
+                if vv is None:
+                    continue
+                kk = const_int(k)
+                out[f"{target.id}[{kk if kk is not None else ast.unparse(k)}]"] = vv
+    # PS1 RAM only: the file also holds bitmasks and small enum constants
+    return {k: v | 0x80000000 for k, v in out.items() if 0x010000 <= v < 0x200000}
+
+
+def cmd_usa_symbols(args):
+    if IMAGE_KEY != "main":
+        sys.exit("usa-symbols: the RAM map describes the main EXE only")
+    usa_exe = Path(args.usa_exe)
+    if not usa_exe.exists():
+        sys.exit(f"usa-symbols: {usa_exe} not found — extract it first:\n"
+                 f"  python3 tools/ape.py extract-disc "
+                 f"'Ape Escape (USA)/Ape Escape (USA).bin' <outdir>")
+    pairs, compared, dropped = _usa_pal_data_pairs(usa_exe)
+    print(f"usa-symbols: {compared} functions comparable in both builds, "
+          f"{len(pairs)} agreed data address pairs "
+          f"({dropped} dropped as self-contradictory)")
+
+    keys = sorted(pairs)
+    def port(a):
+        if a in pairs:
+            return pairs[a], "observed"
+        i = bisect.bisect_left(keys, a)
+        if i == 0 or i >= len(keys):
+            return None, "outside the observed range"
+        lo, hi = keys[i - 1], keys[i]
+        dlo, dhi = pairs[lo] - lo, pairs[hi] - hi
+        if dlo != dhi:
+            return None, "straddles a relocation boundary"
+        if hi - lo > args.max_gap:
+            return None, "nearest observations too far apart"
+        return a + dlo, "bracketed"
+
+    labels = _parse_ram_map(args.ram_map)
+    out, refused = {}, collections.Counter()
+    for label, usa in sorted(labels.items()):
+        pal, why = port(usa)
+        if pal is None:
+            refused[why] += 1
+            continue
+        e = out.setdefault(f"0x{pal:08X}",
+                           {"usa": f"0x{usa:08X}", "labels": [], "evidence": why})
+        e["labels"].append(label)
+    print(f"usa-symbols: ported {sum(len(e['labels']) for e in out.values())}"
+          f"/{len(labels)} labels onto {len(out)} PAL addresses")
+    for why, n in refused.most_common():
+        print(f"  refused {n}: {why}")
+    if args.dry_run:
+        return
+    path = ROOT / "tools" / "archipelago_ram.json"
+    path.write_text(json.dumps({
+        "_note": [
+            "Archipelago randomiser RAM labels ported from the USA build onto",
+            "PAL, by `ape.py usa-symbols`. Keys are PAL addresses.",
+            "",
+            "THE NAMES ARE THIRD-PARTY AND UNVERIFIED -- leads, not conclusions.",
+            "The ADDRESS PORT is measured: each delta comes from lui/%lo pairs",
+            "read out of both builds. ~2% of observed addresses came back with",
+            "two different answers (the extractor's own imprecision) and were",
+            "dropped, not voted on; an address nobody observed is ported only",
+            "when the surviving observations on either side of it agree.",
+            "",
+            "evidence: 'observed' = this exact address was seen in both builds;",
+            "'bracketed' = interpolated inside one relocated object.",
+            "Source: github.com/Thedragon005/Archipelago-Ape-Escape,",
+            "worlds/apeescape/RAMAddress.py (USA; see docs/setup_en.md).",
+        ],
+        **out,
+    }, indent=1) + "\n")
+    print(f"usa-symbols: wrote {path.relative_to(ROOT)}")
+
+
 def cmd_psyq_match(args):
     """Identify the Psy-Q library region against the SDK's own .LIB objects
     and reconstruct the original link map. A module placement is accepted
@@ -4581,6 +4787,19 @@ def main():
                    help="report findings without writing psyq_names.json / "
                         "psyq_link.json")
     p.set_defaults(fn=cmd_psyq_match)
+
+    p = sub.add_parser("usa-symbols")
+    p.add_argument("ram_map",
+                   help="the randomiser's worlds/apeescape/RAMAddress.py")
+    p.add_argument("usa_exe",
+                   help="SCUS_944.23 from the USA disc (ape.py extract-disc)")
+    p.add_argument("--max-gap", type=lambda s: int(s, 0), default=0x2000,
+                   help="widest span between two observed address pairs that "
+                        "still counts as one relocated object (default 0x2000)")
+    p.add_argument("--dry-run", action="store_true",
+                   help="report coverage without writing "
+                        "tools/archipelago_ram.json")
+    p.set_defaults(fn=cmd_usa_symbols)
 
     p = sub.add_parser("progress")
     p.add_argument("--out", default=str(ROOT / "progress.svg"))

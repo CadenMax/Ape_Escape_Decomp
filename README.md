@@ -507,6 +507,35 @@ Unique names resolve correctly, which is why mini1/2/3 never showed it; BNS
 names are not unique, and a 14-pick `bns.00E000` round scored all 14 against
 other segments' same-named functions and reported 0/14.
 
+### Third-party symbols
+
+The Archipelago randomiser
+([Thedragon005/Archipelago-Ape-Escape](https://github.com/Thedragon005/Archipelago-Ape-Escape))
+targets the **USA** build and ships ~880 named RAM addresses in
+`worlds/apeescape/RAMAddress.py`. `ape.py usa-symbols` ports them onto PAL, into
+`tools/archipelago_ram.json` — 581 of 682 usable labels on 374 PAL addresses.
+
+There is no single PAL↔USA delta to apply. The two executables are the same size
+(677,888 B) and largely identical, but individual data objects moved by different
+amounts: `+0x00`, `+0x08`, `+0x20`, `+0xC0` and `+0xE0` all occur, in interleaved
+ranges. So the delta is measured rather than assumed — for every function present
+in both images, the two bodies are walked in parallel and the address behind each
+`lui`/`%lo` pair is read off both sides. 1,237 comparable functions give ~2,100
+observations; the ~2% that disagree with themselves are dropped rather than
+majority-voted, and an unobserved address is ported only when the observations
+bracketing it agree.
+
+The map is **data only** — the randomiser's handful of *code* addresses were
+ported separately and live in `tools/archipelago_pal.json`. So it names functions
+only indirectly, by what they touch: 41 of the ported addresses are referenced
+directly by some function, and those 41 reach 143 functions.
+
+**The names are third-party and unverified.** They are leads in the same category
+as the `psyq-match` tooltips, not conclusions — see the `PROVISIONAL` banner on
+`src/main/globalLamp_MonkeyDetect_800975E4.c`, the one function named from this
+source so far, which pairs the borrowed name with a hand-written account of what
+the body demonstrably does.
+
 Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn them.
 Entries are keyed **`<image>:<name>`**. They have to be: KKIIDDZZ.BNS modules
 share address slots, so `func_8013D000` names 26 *different* functions in 26
