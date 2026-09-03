@@ -54,7 +54,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       cheap-first landed nothing on retries);
                                       usage-limit outages sleep until the reset
                                       and their picks stay eligible; API policy
-                                      refusals are skip-listed (deterministic);
+                                      refusals are skip-listed (deterministic,
+                                      and the skip-list is keyed <image>:<name>
+                                      because BNS modules share address slots);
                                       refuses to start if the image's asm is
                                       not committed (the integrator verifies in
                                       a worktree branched from HEAD)
@@ -3197,6 +3199,80 @@ def _pick_functions(count, skip, scores=None):
     return [name for _, _, name in picks[:count]]
 
 
+# ---- the skip-list, keyed by image ------------------------------------------
+# KKIIDDZZ.BNS modules share address slots (disc-layout note: 0x80136000 is the
+# load address of at least two of them), so `func_8013D000` names 26 DIFFERENT
+# functions across 26 segments. A flat, name-keyed skip-list therefore blocked
+# 25 of them the first time any one of them failed: 96 names / 242 (image,name)
+# pairs were sitting on the list on 2026-09-03, of which at most 96 had ever
+# been tried. Entries are `<image>:<name>`; a bare name is a pre-2026-09-03
+# entry that could not be attributed and still applies everywhere (it is in no
+# funcs dir, so it can never be picked anyway).
+
+SKIP_FILE = ROOT / "mizuchi-out" / "skip.json"
+
+
+def _skip_raw():
+    return json.loads(SKIP_FILE.read_text()).get("failed", []) if SKIP_FILE.exists() else []
+
+
+def _skip_for_image(raw, key):
+    """The bare names _pick_functions must skip when working on image `key`."""
+    pre = key + ":"
+    return {e[len(pre):] for e in raw if e.startswith(pre)} | {e for e in raw if ":" not in e}
+
+
+def _migrate_skip(raw):
+    """Attribute legacy bare entries to the image that earned them, where that
+    is knowable. A name living in exactly one image's funcs dir can only have
+    failed there; one living in several with different bodies is ambiguous and
+    is RELEASED, because at most one of those instances was ever attempted and
+    keeping it costs every other segment a function it never tried. Returns the
+    new raw list, or None when there is nothing to migrate."""
+    legacy = [e for e in raw if ":" not in e]
+    if not legacy:
+        return None
+    saved = IMAGE_KEY
+    owners = {}
+    try:
+        for img in _batchable_image_keys():
+            select_image(img)
+            d = funcs_asm_dir()
+            if not d.exists():
+                continue
+            for f in d.glob("*.s"):
+                owners.setdefault(f.stem, {})[img] = hashlib.sha1(f.read_bytes()).hexdigest()
+    finally:
+        select_image(saved)
+    out = [e for e in raw if ":" in e]
+    attributed = released = orphan = 0
+    for name in legacy:
+        where = owners.get(name, {})
+        if not where:
+            out.append(name)          # in no pool: harmless wherever it lands
+            orphan += 1
+        elif len(set(where.values())) == 1:
+            out.extend(f"{img}:{name}" for img in where)   # same code everywhere
+            attributed += 1
+        else:
+            released += 1             # ambiguous: cannot say which one failed
+    print(f"skip-list: migrated to per-image keys — {attributed} attributed, "
+          f"{released} released as ambiguous, {orphan} kept as legacy")
+    return sorted(set(out))
+
+
+def _batchable_image_keys():
+    """Every image the picker can draw from: the whole-file images plus the
+    carved BNS segments whose load address is resolved."""
+    keys = [i["key"] for i in images() if i["key"] != "bns"]
+    segs = json.loads((ROOT / "tools" / "bns_segments.json").read_text())["segments"] \
+        if (ROOT / "tools" / "bns_segments.json").exists() else {}
+    for off, seg in segs.items():
+        if seg.get("load"):
+            keys.append(f"bns.{off[2:]}")
+    return keys
+
+
 REFUSAL_MARKER = "appears to violate our Usage Policy"
 
 
@@ -3637,18 +3713,25 @@ def cmd_mizuchi_batch(args):
     _preflight_image_tracked()
     _preflight_claude(node, mizuchi, env)
     tiers = _tier_specs(args.models)
-    skip_file = ROOT / "mizuchi-out" / "skip.json"
-    skip = set()
-    if skip_file.exists() and not args.retry_failed:
-        skip = set(json.loads(skip_file.read_text()).get("failed", []))
-    elif skip_file.exists():
-        # --retry-failed starts from an empty set and the run then OVERWRITES
-        # skip.json with only its own failures, so the accumulated list is gone
-        # — 40 entries were lost that way on 2026-08-06. Keep a copy first;
-        # the file is untracked, so git cannot get it back.
+    skip_file = SKIP_FILE
+    skip_raw = _skip_raw()
+    if skip_raw:
+        # the file is untracked, so git cannot get it back if this goes wrong
         shutil.copyfile(skip_file, skip_file.with_suffix(".json.bak"))
-        print(f"mizuchi-batch: --retry-failed; previous skip-list saved to "
+        migrated = _migrate_skip(skip_raw)
+        if migrated is not None:
+            skip_raw = migrated
+            skip_file.write_text(json.dumps({"failed": skip_raw}, indent=1))
+    if args.retry_failed:
+        # only THIS image's entries are reconsidered, and only they are dropped
+        # from the file: the old behaviour started from an empty set and then
+        # overwrote skip.json with just this run's failures, losing 40 accumulated
+        # entries on 2026-08-06.
+        skip_raw = [e for e in skip_raw if not e.startswith(IMAGE_KEY + ":")]
+        print(f"mizuchi-batch: --retry-failed; {IMAGE_KEY}'s entries released, "
+              f"previous skip-list saved to "
               f"{skip_file.with_suffix('.json.bak').relative_to(ROOT)}")
+    skip = _skip_for_image(skip_raw, IMAGE_KEY)
 
     for rnd in range(1, args.rounds + 1):
         print(f"\n===== mizuchi-batch round {rnd}/{args.rounds} =====")
@@ -3750,8 +3833,9 @@ def cmd_mizuchi_batch(args):
         # eligible for the next batch
         failed = sorted(final_attempted - set(matched))
         skip |= set(failed)
+        skip_raw = sorted(set(skip_raw) | {f"{IMAGE_KEY}:{n}" for n in failed})
         skip_file.parent.mkdir(exist_ok=True)
-        skip_file.write_text(json.dumps({"failed": sorted(skip)}, indent=1))
+        skip_file.write_text(json.dumps({"failed": skip_raw}, indent=1))
 
         if matched and not args.no_merge:
             _merge_match_branches([f"mizuchi/{n}" for n in matched])
@@ -3813,11 +3897,11 @@ def cmd_mizuchi_status(_args):
               f" ({libbed} Psy-Q lib, {handwritten} data/hand-asm,"
               f" {split} build on GCC 2.8.1)")
 
-    skip_file = ROOT / "mizuchi-out" / "skip.json"
-    if skip_file.exists():
-        failed = json.loads(skip_file.read_text()).get("failed", [])
-        if failed:
-            print(f"skip-list: {len(failed)} functions (--retry-failed to reconsider)")
+    raw = _skip_raw()
+    if raw:
+        mine = _skip_for_image(raw, IMAGE_KEY)
+        print(f"skip-list: {len(raw)} entries disc-wide, {len(mine)} blocking "
+              f"{IMAGE_KEY} (--retry-failed to reconsider)")
 
     branches = subprocess.run(["git", "branch", "--list", "mizuchi/*", "--format=%(refname:short)"],
                               cwd=ROOT, capture_output=True, text=True).stdout.split()

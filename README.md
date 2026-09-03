@@ -500,10 +500,20 @@ function's WALL CLOCK to ~15-20 min, which is the right trade only when attempts
 are cheap and time is not. `--models claude-opus-5:4` restores it for such a run.
 
 Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn them.
-`--retry-failed` reconsiders them, but note it *replaces* the list rather than
-bypassing it for one run — the batch rewrites `skip.json` at the end with only
-that run's failures, and `mizuchi-out/` is untracked so git cannot undo it. The
-previous list is copied to `skip.json.bak` first. Only functions the *strongest* tier
+Entries are keyed **`<image>:<name>`**. They have to be: KKIIDDZZ.BNS modules
+share address slots, so `func_8013D000` names 26 *different* functions in 26
+different segments, and a flat name-keyed list retired all 26 the first time any
+one of them failed. On 2026-09-03 that had 96 names — 242 (image, name) pairs, of
+which at most 96 had ever been attempted — blocking the picker, and releasing them
+took the disc-wide sub-100-instruction pool from **12 back to 183**. The first
+batch after that change migrates the old flat list in place (a name found in
+exactly one image's `asm/funcs.<key>/` is attributed to it; one found in several
+with differing bodies is released, since at most one of them was the failure;
+one found nowhere is kept as a bare legacy entry that applies everywhere and can
+never be picked anyway). `--retry-failed` now releases and rewrites only the
+*current image's* entries, so a `bns.05A800` retry no longer discards main's
+1,000. The previous list is copied to `skip.json.bak` first, since `mizuchi-out/`
+is untracked and git cannot undo it. Only functions the *strongest* tier
 genuinely attempted: picks whose Claude calls all died before emitting any
 code stay eligible, and when the cause is the usage limit the batch sleeps
 until the reported reset time and resumes on its own (`--no-wait-limit`
