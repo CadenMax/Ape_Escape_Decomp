@@ -1,0 +1,49 @@
+#include "ctx.h"
+
+typedef struct Blk8 {
+    char b[8];
+} Blk8;
+
+typedef struct Thing {
+    char pad00[0x24];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    char pad30[0x5C - 0x30];
+    u16 unk5C;
+    u16 unk5E;
+    Blk8 unk60;
+    char pad68[0x80 - 0x68];
+    u8 unk80;
+    char pad81[0xC8 - 0x81];
+    u8 unkC8;
+    char padC9[0xE0 - 0xC9];
+    u32 unkE0;
+} Thing;
+
+extern Thing D_80144770;
+extern void func_8013F550(s32 arg0);
+
+void func_801400A4(Thing *arg0) {
+    Thing *p = &D_80144770;
+    u16 old;
+    s32 nw;
+
+    if ((arg0->unkC8 != 0) && (arg0->unkE0 & 1) && (arg0->unk5E != 1)) {
+        p->unk24 = arg0->unk24;
+        p->unk28 = arg0->unk28;
+        p->unk2C = arg0->unk2C;
+        p->unk60 = arg0->unk60;
+        old = p->unk5C;
+        nw = old + 1;
+        p->unk5C = nw;
+        if (arg0->unk80 == 5) {
+            if ((u16)(old - 2) >= 0x10) {
+                p->unk5C = 4;
+            }
+        } else if ((u16)nw >= 4) {
+            p->unk5C = 0;
+        }
+        func_8013F550(2);
+    }
+}
