@@ -499,6 +499,14 @@ old value of 4 was never chosen for yield; it came from bounding a stubborn
 function's WALL CLOCK to ~15-20 min, which is the right trade only when attempts
 are cheap and time is not. `--models claude-opus-5:4` restores it for such a run.
 
+A round's targets come from `<build>/mizuchi.map`, whose object paths are
+BUILD-relative. They have to be: they were the literal `build/funcs/...` until
+2026-09-03, so every overlay round pointed objdiff at a target in the main EXE's
+tree that does not exist, and objdiff fell back to resolving the symbol by name.
+Unique names resolve correctly, which is why mini1/2/3 never showed it; BNS
+names are not unique, and a 14-pick `bns.00E000` round scored all 14 against
+other segments' same-named functions and reported 0/14.
+
 Failures go on `mizuchi-out/skip.json` so later rounds don't re-burn them.
 Entries are keyed **`<image>:<name>`**. They have to be: KKIIDDZZ.BNS modules
 share address slots, so `func_8013D000` names 26 *different* functions in 26
