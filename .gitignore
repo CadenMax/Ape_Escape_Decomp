@@ -9,6 +9,7 @@
 # trailing comments, so this note lives on its own line
 /asm/funcs.*/
 .DS_Store
+__pycache__/
 
 # Mizuchi (config + integrator are tracked; everything it generates is not)
 /mizuchi-db.json
