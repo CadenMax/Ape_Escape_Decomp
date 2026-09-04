@@ -1,0 +1,73 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[0xF];
+    u8 unkF;
+    u8 pad10[0x16];
+    u16 unk26;
+    s16 unk28;
+    s16 unk2A;
+    s16 unk2C;
+} StructA;
+
+typedef struct {
+    u8 pad0[0x24];
+    s32 x;
+    u8 pad28[4];
+    s32 z;
+} StructB;
+
+extern StructA D_80144BE8;
+extern StructB D_800EC2A0;
+extern u8 D_8014420C[];
+extern u8 D_800B4E48[];
+
+extern s32 func_80030200(SVECTOR *a, SVECTOR *b);
+extern void func_800702E4(SVECTOR *a, void *b, s32 c, s32 d, s32 e);
+extern void func_80069918(s32 a, void *b);
+extern void func_800878D0(s32 a);
+
+void func_8013F598(StructB *arg0) {
+    SVECTOR sp18;
+    SVECTOR sp20;
+    s32 dx;
+    s32 dz;
+    s32 nz;
+    s16 cnt;
+
+    if (D_80144BE8.unk26 != 0) {
+        dx = D_80144BE8.unk28;
+        dz = D_80144BE8.unk2C;
+        D_80144BE8.unk26--;
+        D_800EC2A0.x += dx;
+        nz = D_800EC2A0.z + dz;
+        D_800EC2A0.z = nz;
+        D_80144BE8.unk28 = dx * 7 / 8;
+        D_80144BE8.unk2C = dz * 7 / 8;
+        if (nz < 0x73A) {
+            D_800EC2A0.z = 0x73A;
+        }
+    }
+    sp18.vx = D_800EC2A0.x - arg0->x;
+    sp18.vy = 0;
+    sp18.vz = D_800EC2A0.z - arg0->z;
+    if (D_80144BE8.unk26 == 0 && func_80030200(&sp18, &sp18) <= 0x70E3F) {
+        cnt = 0x14;
+        if (D_80144BE8.unkF == 1) {
+            cnt = 4;
+        }
+        D_80144BE8.unk26 = cnt;
+        D_80144BE8.unk2A = 0;
+        D_80144BE8.unk28 = sp18.vx / 20;
+        D_80144BE8.unk2C = sp18.vz / 20;
+        if (D_80144BE8.unkF == 0) {
+            sp20.vy = -0x3000;
+            sp20.vx = 0;
+            sp20.vz = 0x10B8;
+            func_800702E4(&sp20, D_8014420C, 1, 0, 0);
+            func_80069918(0x112, D_800B4E48);
+            func_800878D0(0x82);
+            func_800878D0(0x4B);
+        }
+    }
+}
