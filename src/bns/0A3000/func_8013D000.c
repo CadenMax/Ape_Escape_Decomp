@@ -1,0 +1,17 @@
+#include "ctx.h"
+
+typedef struct Unk80144590 {
+    u8 pad0[0xB];
+    u8 unkB;
+} Unk80144590;
+
+extern Unk80144590 D_80144590[16];
+
+s32 func_8013D000(void) {
+    s32 i;
+
+    for (i = 15; i >= 0; i--) {
+        D_80144590[i].unkB = 0;
+    }
+    return 0;
+}
