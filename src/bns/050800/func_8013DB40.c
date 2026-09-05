@@ -1,0 +1,86 @@
+#include "ctx.h"
+
+typedef struct Entity {
+    u8 pad0[0x14];
+    s32 unk14;
+    u8 pad18[0xC];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    u8 pad30[0x40];
+    s16 unk70;
+    s16 unk72;
+    s16 unk74;
+    s16 unk76;
+    s16 unk78;
+    s16 unk7A;
+    s16 unk7C;
+    s16 unk7E;
+    s16 unk80;
+    u8 unk82;
+    u8 unk83;
+    s16 unk84;
+    s16 unk86;
+} Entity;
+
+typedef struct Block {
+    u8 data[0x4078];
+} Block;
+
+typedef struct Foo {
+    s32 pad0[3];
+    s32 unk0C;
+    s32 pad10[28];
+    Block blocks[1];
+} Foo;
+
+extern Foo D_800EC410;
+extern Entity D_80141950[16];
+extern u8 D_800E7DC0[];
+
+extern s32 func_80051430(s32 *, s32, s32);
+extern void func_80030FC0(s16 *, s32);
+extern void func_80030E80(s32, VECTOR *);
+extern void func_800157A0(Entity *, s32);
+extern void func_80016A80(Entity *);
+extern void func_80016EDC(Block *, u8 *, Entity *);
+
+void func_8013DB40(void) {
+    VECTOR scale;
+    SVECTOR pos;
+    Entity *e;
+    s32 i;
+    s16 w;
+
+    for (i = 0; i < 16; i++) {
+        if (D_80141950[i].unk83 != 0) {
+            D_80141950[i].unk83--;
+            D_80141950[i].unk24 = D_80141950[i].unk24 + D_80141950[i].unk70;
+            D_80141950[i].unk28 = D_80141950[i].unk28 + D_80141950[i].unk72;
+            D_80141950[i].unk2C = D_80141950[i].unk2C + D_80141950[i].unk74;
+            D_80141950[i].unk72 = D_80141950[i].unk72 + 7;
+            if (D_80141950[i].unk28 > D_80141950[i].unk86) {
+                D_80141950[i].unk28 = D_80141950[i].unk86;
+                D_80141950[i].unk72 = -(D_80141950[i].unk72 / 2);
+                pos.vx = D_80141950[i].unk24;
+                pos.vy = D_80141950[i].unk28;
+                pos.vz = D_80141950[i].unk2C;
+            }
+            D_80141950[i].unk7C = (D_80141950[i].unk7C + D_80141950[i].unk76) % 4096;
+            D_80141950[i].unk7E = (D_80141950[i].unk7E + D_80141950[i].unk78) % 4096;
+            D_80141950[i].unk80 = (D_80141950[i].unk80 + D_80141950[i].unk7A) % 4096;
+            e = &D_80141950[i];
+            if (func_80051430(&e->unk24, 0, 0) == 0) {
+                func_80030FC0(&e->unk7C, e->unk14);
+                w = e->unk84;
+                scale.vz = w;
+                scale.vy = w;
+                scale.vx = w;
+                func_80030E80(e->unk14, &scale);
+                func_800157A0(e, 3);
+                func_80016A80(e);
+                func_80016EDC(&D_800EC410.blocks[D_800EC410.unk0C], D_800E7DC0, e);
+            }
+        }
+    }
+}
