@@ -1631,16 +1631,42 @@ def _atlas_serves(base, name):
         return False
 
 
-def _atlas_endpoint(name, node, cli, cwd, env, cfg):
-    """(base_url, spawned_process_or_None) for an atlas serving THIS project.
+def _atlas_serving_config(cfg):
+    """A running atlas started with exactly this image's --config, or None.
 
-    A server already on :3000 is reused only when it actually knows our
-    functions. With a second decomp on the machine that port often belongs to
-    the other project, and then every /api/buildPrompt 400s with "Function not
-    found" and the batch dies before it attempts anything — so leave the other
-    server alone and bring ours up on a spare port instead."""
-    if _atlas_up(ATLAS_URL) and _atlas_serves(ATLAS_URL, name):
-        return ATLAS_URL, None
+    Identity has to come from the CONFIG, not from a function name. The old
+    check asked a running atlas whether it knew names[0] and reused it if so,
+    which is wrong for KKIIDDZZ.BNS: its modules share address slots, so
+    func_8013D000 exists in 26 segments and an atlas serving bns.092800 answers
+    "yes" for a bns.07D000 pick. It was then reused with the wrong image's map,
+    every prompt came back with targetObjectPath OBJECT_FILE_NOT_FOUND, and the
+    round died in 20 seconds without reaching Claude once -- reported as "every
+    Claude call in the pass died", which points at the CLI and not at the atlas
+    (2026-09-05). Same root cause as the skip-list and mizuchi.map bugs the day
+    before: a function name does not identify a function on this disc."""
+    r = subprocess.run(["pgrep", "-af", "cli.js atlas"],
+                       capture_output=True, text=True)
+    for line in r.stdout.splitlines():
+        if f"--config {cfg}" not in line:
+            continue
+        m = re.search(r"--port (\d+)", line)
+        base = f"http://localhost:{m.group(1)}" if m else ATLAS_URL
+        if _atlas_up(base):
+            return base
+    return None
+
+
+def _atlas_endpoint(name, node, cli, cwd, env, cfg):
+    """(base_url, spawned_process_or_None) for an atlas serving THIS IMAGE.
+
+    A running server is reused only when it was started with this image's own
+    config -- see _atlas_serving_config. Ports that belong to anything else
+    (another image of this project, or a second decomp on the machine) are left
+    alone and ours comes up on a spare port instead; otherwise every
+    /api/buildPrompt resolves against the wrong map."""
+    reuse = _atlas_serving_config(cfg)
+    if reuse and _atlas_serves(reuse, name):
+        return reuse, None
     for port in (3000, 3210, 3211, 3212):
         base = f"http://localhost:{port}"
         if _atlas_up(base):
@@ -1661,7 +1687,8 @@ def _atlas_endpoint(name, node, cli, cwd, env, cfg):
         proc.terminate()
         sys.exit(f"mizuchi-batch: our own atlas does not know {name} "
                  "- stale mizuchi-db.json?")
-    sys.exit("mizuchi-batch: no free port for the atlas server "
+    sys.exit("mizuchi-batch: no free port for the atlas server; another "
+             "image's atlas may be holding them - `pkill -f 'cli.js atlas'` "
              "(tried 3000, 3210-3212)")
 
 
