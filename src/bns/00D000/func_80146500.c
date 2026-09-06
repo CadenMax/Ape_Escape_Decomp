@@ -1,0 +1,65 @@
+#include "ctx.h"
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} Ctx;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} Entry;
+
+extern Entry D_80146878[];
+extern s32 D_80146774;
+extern s32 D_80146770;
+extern Ctx D_800EC410;
+
+extern void func_80011194(s32);
+extern s32 func_800116C0(void);
+extern void func_800125B8(void);
+extern void func_8005BF10(void);
+extern void func_80031B80(s32, s32);
+extern void func_8009B890(s32);
+extern void func_80013254(s32);
+extern void func_8009B8DC(void);
+extern void func_8005DF78(void);
+extern s32 func_8009B880(void);
+extern void func_800286EC(s32);
+extern void func_8005DF10(void *, void *, s32, void *);
+
+s32 func_80146500(void) {
+    s32 t;
+    u8 *p1;
+    u8 *p2;
+    u8 *p3;
+
+    func_80011194(D_80146878[D_80146774].unk8);
+    while (func_800116C0() >= 0) {
+        func_800125B8();
+    }
+    func_8005BF10();
+    func_80031B80(D_80146878[D_80146774].unk0, 0);
+    func_8009B890(D_80146878[D_80146774].unk4);
+    while (1) {
+        func_80013254(1);
+        func_8009B8DC();
+        D_800EC410.unk0++;
+        func_8005DF78();
+        if (func_8009B880() == 0) {
+            break;
+        }
+        func_800125B8();
+        func_800286EC(0);
+        t = D_800EC410.unkC * 0x4078;
+        p1 = (u8 *)&D_800EC410 + 0x10;
+        p2 = (u8 *)&D_800EC410 + 0x6C;
+        p3 = (u8 *)&D_800EC410 + 0x4080;
+        func_8005DF10(t + p1, t + p2, D_800EC410.unk8 + 0x3FFC, t + p3);
+    }
+    D_80146770 = 0;
+    return 0;
+}
