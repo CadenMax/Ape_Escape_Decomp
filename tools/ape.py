@@ -1216,13 +1216,46 @@ def cmd_report_diff(args):
 FUNC_HEADER = '.include "macro.inc"\n\n.set noat\n.set noreorder\n\n.section .text, "ax"\n\n'
 
 
+# Scratchpad addresses (0x1F800000-0x1F8003FF) that spimdisasm gave a D_ symbol.
+# Folding them back to plain immediates is what keeps a byte-identical C function
+# from being scored as a miss -- see _fold_scratchpad_syms.
+RE_SCRATCHPAD_REL = re.compile(r"%(hi|lo)\(D_(1F8[0-9A-Fa-f]{5})\)")
+
+
+def _fold_scratchpad_syms(line):
+    """Render %hi/%lo of a SCRATCHPAD D_ symbol as the immediate it assembles to.
+
+    spimdisasm names every referenced address, including ones in the PS1's 1 KB
+    scratchpad at 0x1F800000, so a pointer bump of 4 disassembles as
+    `addiu $a3, $a3, %lo(D_1F800004)`. Assembling that emits a RELOCATION; the
+    same C (`p++` on a scratchpad pointer) emits a plain immediate. Identical
+    words after linking -- `0400E724` either way, and build.sh MATCHes -- but
+    objdiff compares OBJECTS, so it reported an argument mismatch and the batch
+    threw the function away as a failure.
+
+    That cost three functions in one 12-pick batch on 2026-09-08, each already
+    byte-identical: func_80017E7C, func_80017CF4 and func_80051AC4 were scored
+    1, 1 and 2 instructions off, landed unchanged by hand, and hashed clean.
+    31 functions in the main EXE and 72 disc-wide carry the rendering.
+
+    Safe because the scratchpad is fixed hardware, never relocated: the address
+    is absolute and known at disassembly time, so the immediate IS the answer.
+    In-image D_800xxxxx symbols are left alone -- there the relocation is real,
+    and compiled C emits %hi/%lo against the same symbol."""
+    def sub(m):
+        v = int(m.group(2), 16)
+        return f"0x{(v + 0x8000) >> 16:X}" if m.group(1) == "hi" else f"0x{v & 0xFFFF:X}"
+    return RE_SCRATCHPAD_REL.sub(sub, line)
+
+
 def func_asm_text(lines, f):
     # wordize_mips3 for the same reason gen-link applies it to 800_split.s:
     # these dumps are reassembled into the target objects objdiff compares
     # against, so a line the pinned assembler cannot take (MIPS III data-as-
     # code, or the one r3000-only `rfe`) fails the whole image's prep rather
     # than just that function.
-    body = [wordize_mips3(l) for l in lines[f["start_line"] : f["end_line"] + 1]]
+    body = [_fold_scratchpad_syms(wordize_mips3(l))
+            for l in lines[f["start_line"] : f["end_line"] + 1]]
     while body and not body[0].startswith("glabel"):  # drop nonmatching marker
         body.pop(0)
     return FUNC_HEADER + "\n".join(body) + "\n"
