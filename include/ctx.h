@@ -6,6 +6,19 @@
  * files as `#include "ctx.h"` + the function, so the standalone build.sh
  * compile sees exactly what the pipeline compiled. Keep this header C89
  * and GCC 2.7.2-clean.
+ *
+ * GTE / COP2 code: match the TRANSFER FORM in the target, not just the operation.
+ *
+ *   mtc2 / mfc2 against a general register  -> gte_ldirv(), gte_stmacv(),
+ *       gte_ldir1..3(), gte_ReadMac1..3()   (gte_extra.h) -- the value is
+ *       already in a register; do NOT take its address
+ *   lwc2 / swc2 against an offset           -> gte_ldv0(&v), gte_stsv(&v), ...
+ *       (inline_n.h) -- these go through memory and emit $12-$14 as scratch
+ *
+ * Reaching for the inline_n.h memory macros when the target says mtc2 is the
+ * single most common way a GTE function fails to match: it spills the arguments
+ * to the stack and every instruction after that diverges. Reading MAC1-3 usually
+ * also needs the results pinned to the argument registers -- see gte_extra.h.
  */
 #ifndef CTX_H
 #define CTX_H
