@@ -4337,7 +4337,11 @@ def cmd_jtbl_recover(_args):
     carries -- every jump-table function fails it no matter what the model wrote.
     func_800689CC and func_80054870 were both byte-identical when the 2026-09-08
     run recorded them as failures. build.sh is the only authority here."""
-    src = ROOT / "src" / (IMAGE_KEY if IMAGE_KEY == "main" else IMAGE_KEY)
+    # images.json already resolves this per image, including the per-segment
+    # src/bns/<OFFSET> a carved BNS module uses -- hardcoding src/<key> instead
+    # crashed on the first bns candidate with a missing directory.
+    src = ROOT / image_by_key(IMAGE_KEY)["src"]
+    src.mkdir(parents=True, exist_ok=True)
     cands = {}
     for rf in _latest_run_results():
         for r in json.loads(rf.read_text()).get("results", []):
