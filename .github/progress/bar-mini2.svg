@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" height="56" viewBox="0 0 770 56" role="img" aria-label="decompilation progress, mini2">
+<style>
+.f rect{width:10px;height:10px;rx:2}
+.m{fill:#3fb950}
+.o{fill:none;stroke:#80808066}
+.s{fill:none;stroke:#a371f7aa}
+.p{fill:#58a6ff59}
+.P{fill:#58a6ff}
+.r{fill:#8080804d}
+text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}
+.sub{font-weight:400;font-size:12px}
+.mono{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<text x="0" y="15">60 / 244 game functions · 24.6%</text>
+<text x="770" y="15" text-anchor="end" class="sub">+ 183 Psy-Q linked from SDK objects</text>
+<clipPath id="rmini2"><rect x="0.0" y="24" width="770.0" height="8" rx="4.0"/></clipPath>
+<g clip-path="url(#rmini2)"><rect x="0.0" y="24" width="770.0" height="8" fill="#80808026"/>
+<rect x="0.0" y="24" width="189.3" height="8" fill="#3fb950"/>
+<rect x="385.0" y="24" width="385.0" height="8" fill="#80808045"/>
+</g>
+<g class="f m"><rect x="0" y="42"/></g>
+<text x="15" y="51" class="sub">decompiled 60</text>
+<g class="f o"><rect x="118" y="42"/></g>
+<text x="133" y="51" class="sub">open 2.7.2 62</text>
+<g class="f s"><rect x="236" y="42"/></g>
+<text x="251" y="51" class="sub">open 2.8.1 122</text>
+<g class="f P"><rect x="361" y="42"/></g>
+<text x="376" y="51" class="sub">Psy-Q SDK 183</text>
+</svg>
