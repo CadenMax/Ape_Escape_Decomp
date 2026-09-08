@@ -24,3 +24,70 @@
 #define gte_ReadOtz( r0 ) __asm__ volatile ( \
         "mfc2   %0, $7"                      \
         : "=r"( r0 ) )
+
+/* IR1-IR3 (data regs 9-11) written from a general-purpose register, and MAC1-MAC3
+ * (data regs 25-27) read back into one. The vendored headers cover this pair of
+ * transfers only through memory -- gte_ldsv()/gte_stsv() take a POINTER and go via
+ * lwc2/swc2 with $12-$14 as scratch -- and inline_x.h's register-taking family stops
+ * at VXY0..VZ2 (data regs 0-5). Game code that hands the GTE values already in
+ * registers therefore had no macro to compile to `mtc2 a0, $9`, and a decompile of it
+ * could only spill to the stack and emit lwc2/swc2 instead: a 13-function batch of
+ * GTE code failed 13/13 that way on 2026-09-08 before these existed. Added then. */
+#define gte_ldir1( r0 ) __asm__ volatile ( \
+        "mtc2   %0, $9"                    \
+        :                                  \
+        : "r"( r0 ) )
+
+#define gte_ldir2( r0 ) __asm__ volatile ( \
+        "mtc2   %0, $10"                   \
+        :                                  \
+        : "r"( r0 ) )
+
+#define gte_ldir3( r0 ) __asm__ volatile ( \
+        "mtc2   %0, $11"                   \
+        :                                  \
+        : "r"( r0 ) )
+
+#define gte_ReadMac1( r0 ) __asm__ volatile ( \
+        "mfc2   %0, $25"                      \
+        : "=r"( r0 ) )
+
+#define gte_ReadMac2( r0 ) __asm__ volatile ( \
+        "mfc2   %0, $26"                      \
+        : "=r"( r0 ) )
+
+#define gte_ReadMac3( r0 ) __asm__ volatile ( \
+        "mfc2   %0, $27"                      \
+        : "=r"( r0 ) )
+
+/* The three-at-once forms, which is how game code actually uses them: the GTE needs a
+ * hazard nop BETWEEN consecutive IR writes (one macro per register cannot express that
+ * without also emitting a trailing nop the original does not have), and reading MAC1-3
+ * as one asm block lets the register allocator put all three results back in the
+ * argument registers the way the original does.
+ *
+ * Reading MAC1-3 usually needs the results pinned with register variables --
+ *
+ *     register s32 mac1 asm("$4");
+ *     register s32 mac2 asm("$5");
+ *     register s32 mac3 asm("$6");
+ *     gte_ldirv(x, y, z); gte_sqr0(); gte_stmacv(mac1, mac2, mac3);
+ *
+ * because a plain "=r" lets GCC pick $2/$3 for the first two results, while the
+ * original keeps all three in the argument registers the inputs just vacated.
+ * func_80046638 is the worked example: identical structure, and only the pinning
+ * makes it byte-identical. */
+#define gte_ldirv( r0, r1, r2 ) __asm__ volatile ( \
+        "mtc2   %0, $9;"                           \
+        "nop;"                                     \
+        "mtc2   %1, $10;"                          \
+        "nop;"                                     \
+        "mtc2   %2, $11"                           \
+        :                                          \
+        : "r"( r0 ), "r"( r1 ), "r"( r2 ) )
+
+#define gte_stmacv( r0, r1, r2 ) __asm__ volatile ( \
+        "mfc2   %0, $25;"                           \
+        "mfc2   %1, $26;"                           \
+        "mfc2   %2, $27"                            \
+        : "=r"( r0 ), "=r"( r1 ), "=r"( r2 ) )
