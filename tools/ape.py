@@ -4327,14 +4327,18 @@ def _cells_for_row(img):
 
 
 def _stat(img, counts):
-    """One row of the progress table. `game` excludes every Psy-Q function --
-    linked or merely identified -- because SDK code is not work this project
-    does: it is linked from the shipped 4.5 objects on a byte-exact relink
-    proof. Folding it into the headline flattered the number by ~20 points."""
+    """One row of the progress table.
+
+    `done` counts Psy-Q SDK functions alongside the decompiled ones, because
+    they ARE done -- linked from the shipped 4.5 objects on a byte-exact relink
+    proof. They are simply done by linking rather than by decompiling, so they
+    stay a segment of their own everywhere they appear, never merged into the
+    green. `game` is what is left for this project to actually write."""
     total = sum(counts.values())
     sdk = counts["P"] + counts["p"]
     return {"img": img, "counts": counts, "total": total, "sdk": sdk,
-            "matched": counts["m"], "game": total - sdk}
+            "matched": counts["m"], "game": total - sdk,
+            "done": counts["m"] + sdk}
 
 
 # ------------------------------------------------------------------ svg pieces
@@ -4410,28 +4414,32 @@ def _disc_svg(stats):
     height = rows_y + row_h * len(stats) + leg_gap + 14
 
     matched = sum(s["matched"] for s in stats)
-    game = sum(s["game"] for s in stats)
     sdk = sum(s["sdk"] for s in stats)
+    total = sum(s["total"] for s in stats)
+    done = matched + sdk
 
     svg = _svg_open(BAR_W, height, "decompilation progress, whole disc")
-    svg += [f'<text x="0" y="15">game code · {matched:,} / {game:,} · '
-            f'{matched / game:.1%}</text>',
+    svg += [f'<text x="0" y="15">whole disc · {done:,} / {total:,} · '
+            f'{done / total:.1%}</text>',
             f'<text x="{BAR_W}" y="15" text-anchor="end" class="sub">'
-            f'{sdk:,} Psy-Q functions linked, not decompiled</text>']
-    svg += _bar("d", 0, 24, BAR_W, 8, [(matched, game, C_MATCH)])
+            f'{matched:,} decompiled · {sdk:,} Psy-Q linked</text>']
+    svg += _bar("d", 0, 24, BAR_W, 8,
+                [(matched, total, C_MATCH), (sdk, total, C_SDK)])
 
-    widest = max(s["game"] for s in stats)
+    widest = max(s["total"] for s in stats)
     for i, s in enumerate(stats):
         y = rows_y + i * row_h
-        w = track_max * s["game"] / widest
+        w = track_max * s["total"] / widest
         svg.append(f'<text x="0" y="{y + 14}" class="mono">{s["img"]["file"]}</text>')
-        svg += _bar(f"b{i}", track_x, y + 5, w, 10, [(s["matched"], s["game"], C_MATCH)])
-        pct = f'{s["matched"] / s["game"]:.1%}' if s["game"] else "—"
+        svg += _bar(f"b{i}", track_x, y + 5, w, 10,
+                    [(s["matched"], s["total"], C_MATCH),
+                     (s["sdk"], s["total"], C_SDK)])
+        pct = f'{s["done"] / s["total"]:.1%}' if s["done"] else "—"
         svg.append(f'<text x="{BAR_W}" y="{y + 14}" text-anchor="end">{pct}</text>')
         svg.append(f'<text x="{BAR_W - 58}" y="{y + 14}" text-anchor="end" class="sub">'
-                   f'{s["matched"]:,} / {s["game"]:,}</text>')
+                   f'{s["done"]:,} / {s["total"]:,}</text>')
 
-    svg += _legend([("m", "decompiled"), ("r", "remaining")],
+    svg += _legend([("m", "decompiled"), ("P", "Psy-Q SDK linked"), ("r", "remaining")],
                    rows_y + row_h * len(stats) + leg_gap)
     svg.append("</svg>")
     return "\n".join(svg) + "\n"
@@ -4440,26 +4448,25 @@ def _disc_svg(stats):
 def _image_bar_svg(key, counts, psyq_named):
     """One image's own bar, sized to sit directly above its function grid."""
     total = sum(counts.values())
-    game = total - counts["P"] - counts["p"]
+    sdk = counts["P"] + counts["p"]
+    game, done = total - sdk, counts["m"] + sdk
     bar_y, leg_y = 24, 42
 
     svg = _svg_open(BAR_W, leg_y + 14, f"decompilation progress, {key}")
-    svg += [f'<text x="0" y="15">{counts["m"]:,} / {game:,} game functions · '
-            f'{counts["m"] / game:.1%}</text>' if game else
-            '<text x="0" y="15">no game code</text>']
-    if counts["P"] or counts["p"]:
-        svg.append(f'<text x="{BAR_W}" y="15" text-anchor="end" class="sub">'
-                   f'+ {counts["P"] + counts["p"]:,} Psy-Q linked from SDK objects</text>')
+    svg += [f'<text x="0" y="15">{done:,} / {total:,} · {done / total:.1%}</text>',
+            f'<text x="{BAR_W}" y="15" text-anchor="end" class="sub">'
+            f'{counts["m"] / game:.1%} of the game code written</text>'
+            if game else '']
     svg += _bar(f"r{key}", 0, bar_y, BAR_W, 8,
-                [(counts["m"], game, C_MATCH), (counts["o"], game, None),
-                 (counts["s"], game, "#80808045")])
+                [(counts["m"], total, C_MATCH), (sdk, total, C_SDK),
+                 (counts["o"], total, None), (counts["s"], total, "#80808045")])
 
     items = [(c, label) for c, label in
              (("m", f"decompiled {counts['m']:,}"),
+              ("P", f"Psy-Q SDK linked {counts['P']:,}"),
+              ("p", f"Psy-Q asm {counts['p']:,}"),
               ("o", f"open 2.7.2 {counts['o']:,}"),
-              ("s", f"open 2.8.1 {counts['s']:,}"),
-              ("P", f"Psy-Q SDK {counts['P']:,}"),
-              ("p", f"Psy-Q asm {counts['p']:,}")) if counts[c]]
+              ("s", f"open 2.8.1 {counts['s']:,}")) if counts[c]]
     svg += _legend(items, leg_y)
     svg.append("</svg>")
     return "\n".join(svg) + "\n"
@@ -4503,16 +4510,16 @@ def _image_sections(stats, grids):
     """Disc chart + overview table + one '###' section per image."""
     rows, sections = [], []
     disc_size = sum(s["img"]["size"] for s in stats)
-    disc_game = sum(s["game"] for s in stats)
+    disc_total = sum(s["total"] for s in stats)
     disc_matched = sum(s["matched"] for s in stats)
     disc_sdk = sum(s["sdk"] for s in stats)
 
     for s in stats:
         img = s["img"]
         heading = f"`{img['file']}` — {img['title'].lower()}"
-        pct = f"**{s['matched'] / s['game']:.1%}**" if s["game"] else "—"
+        pct = f"**{s['done'] / s['total']:.1%}**" if s["done"] else "—"
         rows.append(f"| [`{img['file']}`](#{_anchor(heading)}) | {img['size']:,} B "
-                    f"| {s['total']:,} | {s['sdk']:,} | {pct} "
+                    f"| {s['total']:,} | {s['matched']:,} | {s['sdk']:,} | {pct} "
                     f"| [`{img['src']}/`]({img['src']}) |")
 
         facts = [f"{img['size']:,} bytes", f"{s['total']:,} functions"]
@@ -4520,19 +4527,21 @@ def _image_sections(stats, grids):
             facts.append(f"loads at {img['load']}")
         body = [f"### {heading}", "", img["blurb"], "",
                 "<sub>" + " · ".join(facts) + "</sub>", "",
-                f"**{s['matched']:,} of {s['game']:,} game functions decompiled.**"
-                + (f" {s['sdk']:,} Psy-Q functions linked, not decompiled."
-                   if s["sdk"] else ""), ""]
+                f"**{s['done']:,} of {s['total']:,} functions accounted for** — "
+                f"{s['matched']:,} decompiled"
+                + (f", {s['sdk']:,} linked from the Psy-Q SDK" if s["sdk"] else "")
+                + f". {s['game'] - s['matched']:,} left to write.", ""]
         if s["key"] in grids:
             body += [f"![{img['file']} progress]({CELL_DIR}/{grids[s['key']][0]})", "",
                      f"[Every function in `{img['file']}`]({GRID_DIR}/{s['key']}.md)"
                      f" — one cell each, hover for the name.", ""]
         sections.append("\n".join(body))
 
-    rows.append(f"| **whole disc** | **{disc_size:,} B** | **{sum(s['total'] for s in stats):,}** "
-                f"| **{disc_sdk:,}** | **{disc_matched / disc_game:.1%}** | |")
-    table = ["| image | size | functions | Psy-Q SDK | decompiled | source |",
-             "|---|---|---|---|---|---|"] + rows
+    rows.append(f"| **whole disc** | **{disc_size:,} B** | **{disc_total:,}** "
+                f"| **{disc_matched:,}** | **{disc_sdk:,}** "
+                f"| **{(disc_matched + disc_sdk) / disc_total:.1%}** | |")
+    table = ["| image | size | functions | decompiled | Psy-Q SDK | done | source |",
+             "|---|---|---|---|---|---|---|"] + rows
     return ("![Decompilation progress](progress.svg)\n\n"
             + "\n".join(table) + "\n\n" + "\n".join(sections))
 
@@ -4547,8 +4556,9 @@ def _grid_page(s, grids):
     img = s["img"]
     return "\n".join([
         f"# {img['file']} — every function", "",
-        f"{s['matched']:,} of {s['game']:,} game functions decompiled"
-        + (f"; {s['sdk']:,} more linked from Psy-Q SDK objects." if s["sdk"] else "."), "",
+        f"{s['done']:,} of {s['total']:,} functions accounted for — "
+        f"{s['matched']:,} decompiled"
+        + (f", {s['sdk']:,} linked from the Psy-Q SDK." if s["sdk"] else "."), "",
         "One cell per function, in address order. Hover for the name; a green cell "
         "links to its C source. Generated by `ape.py progress` — do not edit.", "",
         f"![{img['file']} progress](../../{CELL_DIR}/{grids[s['key']][0]})", "",
@@ -4611,11 +4621,12 @@ def cmd_progress(args):
     select_image(saved)
 
     matched = sum(s["matched"] for s in stats)
-    game = sum(s["game"] for s in stats)
     sdk = sum(s["sdk"] for s in stats)
-    print(f"progress: {matched:,} / {game:,} game functions ({matched / game:.1%}) "
-          f"across {len(stats)} images, {sdk:,} Psy-Q linked "
-          f"-> {args.out} + README")
+    total = sum(s["total"] for s in stats)
+    game = sum(s["game"] for s in stats)
+    print(f"progress: {matched + sdk:,} / {total:,} ({(matched + sdk) / total:.1%}) "
+          f"across {len(stats)} images — {matched:,} decompiled, {sdk:,} Psy-Q "
+          f"linked, {game - matched:,} left -> {args.out} + README")
 
 
 # ==============================================================================
