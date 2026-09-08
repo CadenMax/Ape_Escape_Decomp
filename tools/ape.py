@@ -1248,6 +1248,75 @@ def _fold_scratchpad_syms(line):
     return RE_SCRATCHPAD_REL.sub(sub, line)
 
 
+RE_JTBL_REF = re.compile(r"\bjtbl_([0-9A-Fa-f]{8})\b")
+_JTBL_CACHE = {}
+
+
+def _jtbl_tables(lines):
+    """index of `dlabel jtbl_XXXXXXXX` -> its .word entries, built once per dump."""
+    key = id(lines)
+    if key not in _JTBL_CACHE:
+        tables, cur = {}, None
+        for l in lines:
+            m = re.match(r"dlabel (jtbl_[0-9A-Fa-f]{8})\s*$", l)
+            if m:
+                cur = tables.setdefault(m.group(1), [])
+                continue
+            if cur is not None:
+                w = re.search(r"\.word (0x[0-9A-Fa-f]+)", l)
+                if w:
+                    cur.append(int(w.group(1), 16))
+                elif l.strip():
+                    cur = None
+        _JTBL_CACHE.clear()
+        _JTBL_CACHE[key] = tables
+    return _JTBL_CACHE[key]
+
+
+def _jtbl_comment(lines, body):
+    """Spell out any switch jump table the function reaches, as a trailing comment.
+
+    The body only ever REFERENCES its table -- `lui $v0, %hi(jtbl_800A5C80)` --
+    while the words themselves sit far away in .rodata, so nothing the matcher
+    is shown says which cases exist or where they land. It was left to guess,
+    and guessed structurally wrong: func_800689CC's real table is 12 entries
+    with cases 0/4 and 2/5 sharing a target, against which the model invented
+    eight consecutive cases and no default at all. objdiff cannot correct that
+    either -- the table is .rodata, and objdiff compares .text -- so the run
+    scored it "2 differences" (both of them the cosmetic [.rodata]-vs-jtbl_
+    symbol rendering) while the actual defect, the table contents, went
+    unmentioned. build.sh caught it: FAIL jtbl_800A5C80.
+
+    Jump-table functions ARE matchable once the mapping is visible --
+    func_8005BBB8 matched with a 16-entry table, its default: arm included --
+    and 151 of the 1,175 eligible functions disc-wide (77 in the main EXE)
+    reach one. A comment is inert: these dumps get reassembled into the target
+    objects, so the table must not become data the assembler emits here.
+
+    Entries are printed as `case N -> 800689FC`, with the address rendered bare
+    so it lines up with the labels already in the body above."""
+    names = []
+    for l in body:
+        for m in RE_JTBL_REF.finditer(l):
+            n = "jtbl_" + m.group(1).upper()
+            if n not in names:
+                names.append(n)
+    if not names:
+        return ""
+    tables = _jtbl_tables(lines)
+    out = []
+    for n in names:
+        words = tables.get(n)
+        if not words:
+            continue
+        out.append(f"/* {n}: {len(words)} entries -- the switch's case -> target map.")
+        out.append(" * Any case index not listed below is the default arm.")
+        for i, w in enumerate(words):
+            out.append(f" *   case {i} -> {w:08X}")
+        out.append(" */")
+    return "\n".join(out) + "\n" if out else ""
+
+
 def func_asm_text(lines, f):
     # wordize_mips3 for the same reason gen-link applies it to 800_split.s:
     # these dumps are reassembled into the target objects objdiff compares
@@ -1258,7 +1327,7 @@ def func_asm_text(lines, f):
             for l in lines[f["start_line"] : f["end_line"] + 1]]
     while body and not body[0].startswith("glabel"):  # drop nonmatching marker
         body.pop(0)
-    return FUNC_HEADER + "\n".join(body) + "\n"
+    return FUNC_HEADER + "\n".join(body) + "\n" + _jtbl_comment(lines, body)
 
 
 def cmd_extract_func_asm(args):
