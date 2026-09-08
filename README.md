@@ -443,7 +443,14 @@ Each round: byte-identical baseline build → refresh the embeddings index → p
 N easiest matchable functions (skipping nop padding, BIOS thunks, COP0 users, switch
 jump tables, data or hand-written asm flagged `handwritten instruction` by the
 disassembler — e.g. the trig tables around `0x800AB718` that decode as MIPS III
-opcodes — data tables whose words decode as jumps to addresses outside PS1 RAM
+opcodes, **except** when every flagged opcode is a COP2 data move
+(`mfc2`/`mtc2`/`cfc2`/`ctc2`/`lwc2`/`swc2`): spimdisasm marks those handwritten,
+but they are what the Psy-Q GTE inline macros in `include/inline_n.h` expand to,
+so they are ordinary compiler output. `func_8001FBB8` (`gte_ldv0`/`gte_rtps`) and
+`func_80020AA8` are matched, in C, and full of them. Skipping on the bare marker
+withheld 98 functions / 29,841 instructions — the largest blocked bucket on the
+disc, and all of it never once attempted (audited 2026-09-08). A function mixing
+COP2 with any other flagged opcode is still skipped — data tables whose words decode as jumps to addresses outside PS1 RAM
 (the region around `0x800AA000`), fallthrough fragments from bad function splits
 (no exit instruction — e.g. `func_8007D590`, the severed first half of
 `func_8007D5AC`'s prologue), anything that failed before, and the two

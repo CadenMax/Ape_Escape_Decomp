@@ -48,7 +48,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
   mizuchi-batch [N] [--rounds R]      decompile the N easiest matchable functions
                                       (by Mizuchi's difficulty score) and land
                                       verified matches on main (skips the
-                                      Psy-Q lib region);
+                                      Psy-Q lib region, and hand-asm/data-as-code
+                                      — but GTE code is NOT hand asm: COP2 data
+                                      moves alone no longer disqualify a pick);
                                       --jobs concurrent pipelines, --models
                                       escalation tiers (Opus alone by default —
                                       cheap-first landed nothing on retries);
@@ -1697,6 +1699,11 @@ def _atlas_endpoint(name, node, cli, cwd, env, cfg):
 # the SDK's own .LIB objects (psyq-match, results in tools/psyq_names.json),
 # never decompiled.
 PSYQ_LIB_RANGE = range(0x80020BE8, 0x80031AA1)
+
+# COP2 (GTE) data moves. spimdisasm marks these `handwritten instruction`, but
+# they are compiler output: the Psy-Q GTE inline macros (include/inline_n.h)
+# expand to exactly these. _pick_functions treats them as compilable.
+COP2_MOVE = re.compile(r"\b(?:mfc2|mtc2|cfc2|ctc2|lwc2|swc2)\b")
 PSYQ_NAMES = ROOT / "tools" / "psyq_names.json"
 PSYQ_LINK = ROOT / "tools" / "psyq_link.json"
 
@@ -3419,10 +3426,20 @@ def _pick_functions(count, skip, scores=None):
                       # end — a fragment from a bad split (func_8007D590 =
                       # the first 7 insns of func_8007D5AC's prologue) that
                       # only an asm transcription could ever "match"
-        if "handwritten instruction" in text:
+        flagged = [l for l in text.splitlines() if "handwritten instruction" in l]
+        if flagged and not all(COP2_MOVE.search(l) for l in flagged):
             continue  # non-compiler opcodes: data-as-code (trig tables) or hand asm;
                       # either way GCC can never match it, and Claude "matches" these
-                      # by dumping raw .word blobs in asm() (func_800ABFD0, 2026-07-13)
+                      # by dumping raw .word blobs in asm() (func_800ABFD0, 2026-07-13).
+                      # COP2 data moves are the exception and do NOT disqualify:
+                      # spimdisasm flags mfc2/mtc2/cfc2/ctc2/lwc2/swc2 as handwritten,
+                      # but they are exactly what the Psy-Q GTE inline macros in
+                      # include/inline_n.h expand to, so they are ordinary compiler
+                      # output — func_8001FBB8 (gte_ldv0/gte_rtps) and func_80020AA8
+                      # are matched, in C, and full of them. Blanket-skipping the
+                      # marker cost 98 functions / 29,841 instructions, the largest
+                      # blocked bucket on the disc (audited 2026-09-08). A function
+                      # mixing COP2 with any other flagged opcode is still skipped.
         targets = re.findall(r"\bj(?:al)?\s+\w*_([0-9A-Fa-f]{8})\b", text)
         if any(not 0x80000000 <= int(t, 16) < 0x80200000 for t in targets):
             continue  # jump targets outside PS1 RAM: a data table whose words all
