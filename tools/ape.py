@@ -64,6 +64,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       a worktree branched from HEAD)
   mizuchi-status                      is a batch running, round progress, totals
   mizuchi-merge                       land any leftover mizuchi/* match branches
+  jtbl-recover                        land switch functions objdiff cannot score
+                                      (its table is .rodata, objdiff compares
+                                      .text) — build.sh rules on each one
   psyq-match [--image KEY]            identify the Psy-Q lib region against
                                       SDK 4.5 objects with a relink proof;
                                       --image targets an overlay (mini1/2/3,
