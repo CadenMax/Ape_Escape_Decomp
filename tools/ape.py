@@ -4294,6 +4294,113 @@ def cmd_mizuchi_status(_args):
         print(f"last report ({ts}): {reports[-1].relative_to(ROOT)}")
 
 
+RE_JTBL_COSMETIC_CUR = re.compile(r"`[^`]*%(?:hi|lo)\(\[\.rodata\]\)[^`]*`")
+RE_JTBL_COSMETIC_TGT = re.compile(r"`[^`]*%(?:hi|lo)\(jtbl_[0-9A-Fa-f]{8}\)[^`]*`")
+
+
+def _jtbl_only_differences(diffs):
+    """True when every difference objdiff reported is the jtbl symbol rendering.
+
+    A compiled switch reaches its table through the local .rodata section symbol;
+    the target dump names it, because spimdisasm gives every address a symbol. Same
+    address once linked, different objects, so objdiff calls each site an
+    ARGUMENT_MISMATCH. Nothing else differing means the .text is already identical
+    and only build.sh can settle the .rodata -- which objdiff never compared."""
+    cur = [l for l in diffs if l.startswith("- Current:")]
+    tgt = [l for l in diffs if l.startswith("- Target:")]
+    if not cur or len(cur) != len(tgt):
+        return False
+    kinds = {l.split("(", 1)[1].rstrip("):") for l in diffs if l.startswith("Difference ")}
+    if kinds - {"ARGUMENT_MISMATCH"}:
+        return False
+    return (all(RE_JTBL_COSMETIC_CUR.search(l) for l in cur)
+            and all(RE_JTBL_COSMETIC_TGT.search(l) for l in tgt))
+
+
+def _latest_run_results():
+    runs = sorted(ROOT.glob("mizuchi-out/jobs/*/run-results-*.json"),
+                  key=lambda p: p.stat().st_mtime)
+    if not runs:
+        return []
+    stamp = runs[-1].name
+    return [p for p in ROOT.glob(f"mizuchi-out/jobs/*/{stamp}")]
+
+
+def cmd_jtbl_recover(_args):
+    """Land switch functions the last run solved and objdiff threw away.
+
+    objdiff compares .text, a jump table lives in .rodata, so it can neither see
+    a wrong table nor forgive the cosmetic symbol difference a right one still
+    carries -- every jump-table function fails it no matter what the model wrote.
+    func_800689CC and func_80054870 were both byte-identical when the 2026-09-08
+    run recorded them as failures. build.sh is the only authority here."""
+    src = ROOT / "src" / (IMAGE_KEY if IMAGE_KEY == "main" else IMAGE_KEY)
+    cands = {}
+    for rf in _latest_run_results():
+        for r in json.loads(rf.read_text()).get("results", []):
+            if r.get("success"):
+                continue
+            for at in r.get("attempts") or []:
+                plugins = {x["pluginId"]: x for x in at.get("pluginResults", [])}
+                od = plugins.get("objdiff") or {}
+                if od.get("status") != "failure":
+                    continue
+                if not _jtbl_only_differences((od.get("data") or {}).get("differences") or []):
+                    continue
+                code = (plugins.get("claude-runner", {}).get("data") or {}).get("generatedCode")
+                if code:
+                    cands[r["functionName"]] = code
+    if not cands:
+        print("jtbl-recover: no jtbl-only objdiff failures in the last run")
+        return
+    print(f"jtbl-recover: {len(cands)} candidate(s): {', '.join(sorted(cands))}")
+
+    written = []
+    for name, code in cands.items():
+        f = src / f"{name}.c"
+        if f.exists():
+            continue  # already matched; never clobber a landed source
+        if not code.lstrip().startswith('#include "ctx.h"'):
+            code = '#include "ctx.h"\n\n' + code
+        f.write_text(code)
+        written.append(name)
+
+    # Drop offenders and rebuild until the image hashes clean. A wrong table can
+    # abort the LINK (its ASSERT fires before any hash), so a failing candidate
+    # has to be removed by name rather than diagnosed from the final report.
+    while written:
+        out = subprocess.run(["bash", "build.sh", IMAGE_KEY], cwd=ROOT,
+                             capture_output=True, text=True)
+        log = out.stdout + out.stderr
+        if "is byte-identical" in log:
+            break
+        bad = {m for m in written
+               if re.search(rf"SIZE MISMATCH in jtbl of {m}\b", log)
+               or re.search(rf"FAIL .*\b{m}\.c\b", log)}
+        if not bad:
+            bad = set(written)  # cannot attribute it: back them all out
+        for m in sorted(bad):
+            (src / f"{m}.c").unlink(missing_ok=True)
+            written.remove(m)
+        print(f"jtbl-recover: backing out {', '.join(sorted(bad))}")
+
+    for name in cands:
+        if name not in written:
+            _skip_add(f"{IMAGE_KEY}:{name}")
+    if written:
+        print(f"jtbl-recover: LANDED {len(written)}: {', '.join(sorted(written))} "
+              f"-- staged in {src.relative_to(ROOT)}, commit them")
+    else:
+        print("jtbl-recover: nothing verified byte-identical")
+
+
+def _skip_add(entry):
+    raw = _skip_raw()
+    if entry not in raw:
+        SKIP_FILE.parent.mkdir(parents=True, exist_ok=True)
+        SKIP_FILE.write_text(json.dumps({"failed": raw + [entry]}, indent=1))
+
+
 def cmd_mizuchi_merge(_args):
     branches = subprocess.run(["git", "branch", "--list", "mizuchi/*", "--format=%(refname:short)"],
                               cwd=ROOT, capture_output=True, text=True).stdout.split()
@@ -4953,6 +5060,9 @@ def main():
 
     p = sub.add_parser("mizuchi-status")
     p.set_defaults(fn=cmd_mizuchi_status)
+
+    p = sub.add_parser("jtbl-recover")
+    p.set_defaults(fn=cmd_jtbl_recover)
 
     p = sub.add_parser("mizuchi-merge")
     p.set_defaults(fn=cmd_mizuchi_merge)
