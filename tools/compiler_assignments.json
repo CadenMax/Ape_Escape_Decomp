@@ -170,6 +170,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch main:func_800A2264; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU halfword writes and both division-by-127 calculations from ordinary C temporaries."
+    },
+    "0x800527AC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_800527AC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match velocity integration, the large engine-field offset, and the signed-short result."
     }
   },
   "mini3": {
@@ -271,6 +280,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/toolchain-readiness.md: bns.00E000:func_80142144 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x801377F8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.00E000:func_801377F8; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the bounded entry count and flag bonuses, using explicit count/index initialization."
     }
   },
   "bns.082800": {
@@ -396,6 +414,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.06B800:func_801427C4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the counter update; native 2.7.2 leaves an additional branch-delay nop."
+    },
+    "0x80141A54": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.06B800:func_80141A54; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the indexed state transition; an ordinary entry pointer local preserves target pointer registers."
     }
   },
   "bns.098000": {
@@ -480,6 +507,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.037800:func_8013FD9C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the animation transition, including storing the new animation index before loading its table."
+    },
+    "0x8013F56C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.037800:func_8013F56C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the side-dependent position offset; initializing the position pointer before fixed-point offsets reproduces scheduling."
     }
   },
   "bns.0B9000": {
@@ -502,6 +538,37 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.07D000:func_8013EBF4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the transform using full product temporaries and short coordinate accumulators; 2.7.2 changes allocation and load widths."
+    },
+    "0x80140CDC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.07D000:func_80140CDC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match typed object-coordinate copies, task resets, and the optional entry update."
+    }
+  },
+  "bns.05D800": {
+    "0x80140224": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.05D800:func_80140224; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the object flags, saved coordinates, and task reset using ordinary typed fields."
+    }
+  },
+  "bns.027800": {
+    "0x80136000": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "docs/matching-notes.md: next easy batch bns.027800:func_80136000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the local rectangle copy; GNU fills it with the final store."
     }
   }
 }
