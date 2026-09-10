@@ -560,6 +560,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.098000:func_8013D8F0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the animation-index setter; native 2.7.2 uses different index/table registers."
+    },
+    "0x8013ED4C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.098000:func_8013ED4C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 256 target bytes; early actor state and flag assignments preserve shared constants and store scheduling."
     }
   },
   "bns.0C4800": {
