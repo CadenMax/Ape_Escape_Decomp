@@ -1,0 +1,58 @@
+{
+  "bns.050800": {
+    "0x8013FA40": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "evidence": "docs/toolchain-audit.md: bns.050800:func_8013FA40 matches original PsyQ 4.3/4.4 and native 2.8.1; early returns differ under native 2.7.2."
+    }
+  },
+  "bns.073000": {
+    "0x8013E824": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "evidence": "docs/toolchain-audit.md: bns.073000:func_8013E824 matches original PsyQ 4.3/4.4 and native 2.8.1; native 2.7.2 merges the byte-store returns."
+    }
+  },
+  "main": {
+    "0x800774F0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "evidence": "docs/toolchain-audit.md: main:func_800774F0 matches original PsyQ 4.1/4.3/4.4 and native 2.8.1; native 2.7.2 emits an extra instruction."
+    },
+    "0x80034A14": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "evidence": "docs/toolchain-audit.md: main:func_80034A14 matches plain C with original PsyQ 4.1/4.3/4.4 and native 2.8.1; correct compiler selection removes the need for inline assembly and fixed registers."
+    }
+  },
+  "mini3": {
+    "0x80101818": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "evidence": "docs/toolchain-audit.md: mini3:func_80101818 matches native 2.7.2 and original PsyQ 4.1; the heuristic selects 2.8.1, whose return delay slot differs."
+    },
+    "0x80105268": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "evidence": "docs/toolchain-audit.md: mini3:func_80105268 matches original PsyQ 4.1/4.3/4.4 and native 2.8.1; native 2.7.2 expands the large-offset store to six instructions instead of five."
+    }
+  }
+}

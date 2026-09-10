@@ -110,6 +110,7 @@ import argparse
 import bisect
 import collections
 import concurrent.futures
+import functools
 import hashlib
 import json
 import os
@@ -1356,29 +1357,12 @@ def cmd_extract_func_asm(args):
 # ==============================================================================
 # cc-config: which compiler built a given function
 # ==============================================================================
-# The EXE carries two codegen camps, and each needs its own compiler:
-#
-#   2.7.2  -O2 -G8   maspsx --aspsx-version=2.79 | fix-delay-slots | as
-#          Globals reach the assembler as a bare symbol, which expands via $at.
-#          Returns funnel through one shared epilogue. 141 of the 142 functions
-#          matched so far are this camp.
-#
-#   2.8.1  -O2 -G0   expand-macros | as
-#          -msplit-addresses (on by default in this build) makes the compiler
-#          form addresses itself: lui %hi into a register it allocated, then
-#          %lo off that register. It also duplicates the epilogue per return
-#          path. 2.7.2 has no -msplit-addresses at all -- the flag does not
-#          exist before 2.8 -- so this camp is unreachable from it, which is
-#          what kept ~1,029 functions off the picker until now.
-#
-# The camps are not a mystery about which compiler "the game" used: they are
-# per translation unit. The 2.7.2 camp clusters (0x80014334-0x80014524 is one
-# such unit), consistent with a few modules built by a different toolchain and
-# linked in, on top of the Psy-Q libraries already relinked from SDK objects.
-#
-# _needs_split_codegen is the discriminator, applied to the target asm: it is
-# true for exactly the 2.8.1 camp. Verified against every matched function --
-# it flags none of the 141 that 2.7.2 reproduces byte-identically.
+# Existing compiler pipelines:
+#   2.7.2 -O2 -G8  maspsx --aspsx-version=2.79 | fix-delay-slots | as
+#   2.8.1 -O2 -G0  expand-macros | as
+# Explicit, audited assignments take precedence over the target-asm heuristic.
+# Small functions do not reliably identify a compiler or original translation
+# unit; see docs/toolchain-audit.md. Preserve the heuristic for unaudited cases.
 
 CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     "split": ("2.8.1", "-O2 -G0"),
@@ -1386,10 +1370,26 @@ CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
 }
 
 
+@functools.lru_cache(maxsize=1)
+def _compiler_assignments():
+    """Audited settings keyed by (image, address), surviving symbol renames."""
+    path = ROOT / "tools" / "compiler_assignments.json"
+    assignments = {}
+    for image, entries in json.loads(path.read_text()).items():
+        for address, entry in entries.items():
+            config = (entry["compiler"], " ".join(entry["flags"]))
+            if config not in CC_CONFIG.values() or not entry.get("evidence"):
+                sys.exit(f"cc-config: invalid assignment for {image}:{address}")
+            assignments[image, int(address, 16)] = config
+    return assignments
+
+
 def _cc_config_for(name, lines=None, funcs=None):
-    """`<version> <flags>` for one function, decided by its target asm.
-    Prefers the extracted asm/funcs/ copy (cheap); falls back to 800.s for
-    already-matched functions, which mizuchi-prep does not extract."""
+    """`<version> <flags>` from an audited assignment or target-asm fallback.
+    The fallback prefers extracted asm/funcs/ copies and then the full dump."""
+    assigned = _compiler_assignments().get((IMAGE_KEY, addr_in_name(name)))
+    if assigned is not None:
+        return f"{assigned[0]} {assigned[1]}"
     per_func = funcs_asm_dir() / f"{name}.s"
     if per_func.exists():
         text = per_func.read_text()
