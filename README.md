@@ -21,12 +21,12 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,059 | 431 | **77.7%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,514 | 24 | **72.2%** | [`src/bns/`](src/bns) |
-| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 68 | 190 | **64.0%** | [`src/mini1/`](src/mini1) |
-| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 65 | 183 | **58.1%** | [`src/mini2/`](src/mini2) |
+| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,062 | 431 | **77.8%** | [`src/main/`](src/main) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,515 | 24 | **72.3%** | [`src/bns/`](src/bns) |
+| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 71 | 190 | **64.8%** | [`src/mini1/`](src/mini1) |
+| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 68 | 183 | **58.8%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 259 | 52 | 69 | **46.7%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,136** | **2,758** | **897** | **71.2%** | |
+| **whole disc** | **2,162,688 B** | **5,136** | **2,768** | **897** | **71.4%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -34,7 +34,7 @@ The game itself: engine, gameplay, and the Psy-Q SDK it links.
 
 <sub>677,888 bytes · 1,918 functions · loads at 0x80010000</sub>
 
-**1,490 of 1,918 functions accounted for** — 1,059 decompiled, 431 linked from the Psy-Q SDK. 428 left to write.
+**1,493 of 1,918 functions accounted for** — 1,062 decompiled, 431 linked from the Psy-Q SDK. 425 left to write.
 
 ![SCES_015.64 progress](.github/progress/bar-main.svg)
 
@@ -46,7 +46,7 @@ Title screen, main menu, options, sound test and the FMV player, spread over 50 
 
 <sub>890,880 bytes · 2,129 functions</sub>
 
-**1,538 of 2,129 functions accounted for** — 1,514 decompiled, 24 linked from the Psy-Q SDK. 591 left to write.
+**1,539 of 2,129 functions accounted for** — 1,515 decompiled, 24 linked from the Psy-Q SDK. 590 left to write.
 
 ![KKIIDDZZ.BNS progress](.github/progress/bar-bns.svg)
 
@@ -58,7 +58,7 @@ Ski racing — CRS1-3 courses, SKI.HD/BD, `1ST GRID`…`5TH GRID`.
 
 <sub>266,240 bytes · 403 functions · loads at 0x80100000</sub>
 
-**258 of 403 functions accounted for** — 68 decompiled, 190 linked from the Psy-Q SDK. 145 left to write.
+**261 of 403 functions accounted for** — 71 decompiled, 190 linked from the Psy-Q SDK. 142 left to write.
 
 ![MINI1.EXE progress](.github/progress/bar-mini1.svg)
 
@@ -70,7 +70,7 @@ Boxing — BXSARU.BIN plus the BXFIX/BXTIM/BXSND assets.
 
 <sub>223,232 bytes · 427 functions · loads at 0x80100000</sub>
 
-**248 of 427 functions accounted for** — 65 decompiled, 183 linked from the Psy-Q SDK. 179 left to write.
+**251 of 427 functions accounted for** — 68 decompiled, 183 linked from the Psy-Q SDK. 176 left to write.
 
 ![MINI2.EXE progress](.github/progress/bar-mini2.svg)
 
@@ -96,16 +96,16 @@ the original bytes; the split is just how they got there, and no SDK function
 needs decompiling by hand. See [Psy-Q SDK code](docs/psyq.md).
 
 These percentages count **functions, not bytes**, and include the SDK column.
-As of 2026-09-10, game-code coverage is **65.1%** (2,758 of 4,239 functions). The
+As of 2026-09-10, game-code coverage is **65.3%** (2,768 of 4,239 functions). The
 “decompiled” count includes six existing assembly-assisted sources, frozen in
 [`tools/legacy_asm.json`](tools/legacy_asm.json); new matches must use plain C.
 
 The local matching workflow is ready for continued work: all **47 supported
-images** have passed clean byte-identical builds, and all eight images affected by
-the latest eight matches passed fresh clean builds afterward. Compiler/assembler
+images** have passed clean byte-identical builds, and all four images affected by
+the latest ten matches passed fresh clean builds afterward. Compiler/assembler
 assignments have recorded evidence, the unsupported delay-slot rewrite is removed,
 and new explicit assembly is rejected. See the [toolchain readiness report](docs/toolchain-readiness.md)
-and [latest matching results](docs/matching-notes.md#continuous-matching--checkpoint-02).
+and [latest matching results](docs/matching-notes.md#continuous-matching--checkpoint-03).
 
 ## Setup
 

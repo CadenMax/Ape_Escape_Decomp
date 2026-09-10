@@ -143,6 +143,33 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch main:func_80084AD4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the bounded two-byte-entry counter; ordinary locals preserve setup order and the break branch delay nop."
+    },
+    "0x800A127C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_800A127C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match signed-short clamping with the sign flag; comparison operand order reproduces shift scheduling."
+    },
+    "0x800A230C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_800A230C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update, including division by 127 and preserved register-base setup."
+    },
+    "0x800A2264": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_800A2264; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU halfword writes and both division-by-127 calculations from ordinary C temporaries."
     }
   },
   "mini3": {
@@ -284,6 +311,33 @@
       ],
       "assembler": "maspsx",
       "evidence": "docs/matching-notes.md: next easy batch mini1:func_801311D8; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 match; GNU as places the join label after its load-delay nop."
+    },
+    "0x80132948": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch mini1:func_80132948; Verified counterpart of main:800A127C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the signed-short clamp."
+    },
+    "0x80133A04": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch mini1:func_80133A04; Verified counterpart of main:800A230C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update."
+    },
+    "0x8013395C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch mini1:func_8013395C; Verified counterpart of main:800A2264; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU writes and two scaled quotients."
     }
   },
   "mini2": {
@@ -304,6 +358,33 @@
       ],
       "assembler": "maspsx",
       "evidence": "docs/matching-notes.md: next easy batch mini2:func_801256B8; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 match; GNU as places the join label after its load-delay nop."
+    },
+    "0x80126E28": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch mini2:func_80126E28; Verified counterpart of main:800A127C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the signed-short clamp."
+    },
+    "0x80127EE4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch mini2:func_80127EE4; Verified counterpart of main:800A230C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update."
+    },
+    "0x80127E3C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch mini2:func_80127E3C; Verified counterpart of main:800A2264; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU writes and two scaled quotients."
     }
   },
   "bns.06B800": {
@@ -379,6 +460,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.046800:func_8013FF44; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the scalar position and SVECTOR copy; 2.7.2 allocates different unaligned-copy registers."
+    },
+    "0x8013E004": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.046800:func_8013E004; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the timer-scaled position update; plain short timer and full product locals reproduce load widths and multiply scheduling."
     }
   },
   "bns.037800": {
