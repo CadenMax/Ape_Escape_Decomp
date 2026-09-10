@@ -17,6 +17,15 @@
         "-G0"
       ],
       "evidence": "docs/toolchain-audit.md: bns.073000:func_8013E824 matches original PsyQ 4.3/4.4 and native 2.8.1; native 2.7.2 merges the byte-store returns."
+    },
+    "0x8013E3B4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.073000:func_8013E3B4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match sequential midpoint stores and signed-short coordinate/step locals."
     }
   },
   "main": {
@@ -179,6 +188,42 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch main:func_800527AC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match velocity integration, the large engine-field offset, and the signed-short result."
+    },
+    "0x80087C0C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_80087C0C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the signed channel guard and conditional volume calls."
+    },
+    "0x80092B48": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_80092B48; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the task reset and signed half-angle matrix setup."
+    },
+    "0x8008ED50": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_8008ED50; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match direct standard abs expressions and the nested bounds comparisons."
+    },
+    "0x800909FC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_800909FC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six ordered bounds comparisons and shared return."
     }
   },
   "mini3": {
@@ -309,6 +354,15 @@
       ],
       "assembler": "maspsx",
       "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_8013F000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the SVECTOR copy; GNU as fills it with the final store."
+    },
+    "0x8013E59C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_8013E59C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the indexed task state and conditional linked-entry update."
     }
   },
   "mini1": {
@@ -423,6 +477,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.06B800:func_80141A54; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the indexed state transition; an ordinary entry pointer local preserves target pointer registers."
+    },
+    "0x8013FDD0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.06B800:func_8013FDD0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match chained coordinate assignments and conditional effect rendering."
     }
   },
   "bns.098000": {
@@ -445,6 +508,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.0C4800:func_801380F4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the reset loop; native 2.7.2 emits separate symbolic addresses instead of sharing the structure base."
+    },
+    "0x8013DF34": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.0C4800:func_8013DF34; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the eight-character decimal formatting loop."
     }
   },
   "bns.033000": {

@@ -21,12 +21,12 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,063 | 431 | **77.9%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,524 | 24 | **72.7%** | [`src/bns/`](src/bns) |
+| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,067 | 431 | **78.1%** | [`src/main/`](src/main) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,528 | 24 | **72.9%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 71 | 190 | **64.8%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 68 | 183 | **58.8%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 259 | 52 | 69 | **46.7%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,136** | **2,778** | **897** | **71.6%** | |
+| **whole disc** | **2,162,688 B** | **5,136** | **2,786** | **897** | **71.7%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -34,7 +34,7 @@ The game itself: engine, gameplay, and the Psy-Q SDK it links.
 
 <sub>677,888 bytes · 1,918 functions · loads at 0x80010000</sub>
 
-**1,494 of 1,918 functions accounted for** — 1,063 decompiled, 431 linked from the Psy-Q SDK. 424 left to write.
+**1,498 of 1,918 functions accounted for** — 1,067 decompiled, 431 linked from the Psy-Q SDK. 420 left to write.
 
 ![SCES_015.64 progress](.github/progress/bar-main.svg)
 
@@ -46,7 +46,7 @@ Title screen, main menu, options, sound test and the FMV player, spread over 50 
 
 <sub>890,880 bytes · 2,129 functions</sub>
 
-**1,548 of 2,129 functions accounted for** — 1,524 decompiled, 24 linked from the Psy-Q SDK. 581 left to write.
+**1,552 of 2,129 functions accounted for** — 1,528 decompiled, 24 linked from the Psy-Q SDK. 577 left to write.
 
 ![KKIIDDZZ.BNS progress](.github/progress/bar-bns.svg)
 
@@ -96,16 +96,16 @@ the original bytes; the split is just how they got there, and no SDK function
 needs decompiling by hand. See [Psy-Q SDK code](docs/psyq.md).
 
 These percentages count **functions, not bytes**, and include the SDK column.
-As of 2026-09-10, game-code coverage is **65.5%** (2,778 of 4,239 functions). The
+As of 2026-09-10, game-code coverage is **65.7%** (2,786 of 4,239 functions). The
 “decompiled” count includes six existing assembly-assisted sources, frozen in
 [`tools/legacy_asm.json`](tools/legacy_asm.json); new matches must use plain C.
 
 The local matching workflow is ready for continued work: all **47 supported
-images** have passed clean byte-identical builds, and all three images affected by
-the latest three matches passed fresh clean builds afterward. Compiler/assembler
+images** have passed clean byte-identical builds, and all five images affected by
+the latest eight matches passed fresh clean builds afterward. Compiler/assembler
 assignments have recorded evidence, the unsupported delay-slot rewrite is removed,
 and new explicit assembly is rejected. See the [toolchain readiness report](docs/toolchain-readiness.md)
-and [latest matching results](docs/matching-notes.md#continuous-matching--checkpoint-05).
+and [latest matching results](docs/matching-notes.md#continuous-matching--checkpoint-06).
 
 ## Setup
 
