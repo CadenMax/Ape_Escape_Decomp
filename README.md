@@ -21,12 +21,12 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,046 | 431 | **77.0%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,479 | 24 | **70.6%** | [`src/bns/`](src/bns) |
-| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 60 | 190 | **62.0%** | [`src/mini1/`](src/mini1) |
-| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 60 | 183 | **56.9%** | [`src/mini2/`](src/mini2) |
-| [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 259 | 49 | 69 | **45.6%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,136** | **2,694** | **897** | **69.9%** | |
+| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,050 | 431 | **77.2%** | [`src/main/`](src/main) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,500 | 24 | **71.6%** | [`src/bns/`](src/bns) |
+| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 66 | 190 | **63.5%** | [`src/mini1/`](src/mini1) |
+| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 63 | 183 | **57.6%** | [`src/mini2/`](src/mini2) |
+| [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 259 | 52 | 69 | **46.7%** | [`src/mini3/`](src/mini3) |
+| **whole disc** | **2,162,688 B** | **5,136** | **2,731** | **897** | **70.6%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -34,7 +34,7 @@ The game itself: engine, gameplay, and the Psy-Q SDK it links.
 
 <sub>677,888 bytes · 1,918 functions · loads at 0x80010000</sub>
 
-**1,477 of 1,918 functions accounted for** — 1,046 decompiled, 431 linked from the Psy-Q SDK. 441 left to write.
+**1,481 of 1,918 functions accounted for** — 1,050 decompiled, 431 linked from the Psy-Q SDK. 437 left to write.
 
 ![SCES_015.64 progress](.github/progress/bar-main.svg)
 
@@ -46,7 +46,7 @@ Title screen, main menu, options, sound test and the FMV player, spread over 50 
 
 <sub>890,880 bytes · 2,129 functions</sub>
 
-**1,503 of 2,129 functions accounted for** — 1,479 decompiled, 24 linked from the Psy-Q SDK. 626 left to write.
+**1,524 of 2,129 functions accounted for** — 1,500 decompiled, 24 linked from the Psy-Q SDK. 605 left to write.
 
 ![KKIIDDZZ.BNS progress](.github/progress/bar-bns.svg)
 
@@ -58,7 +58,7 @@ Ski racing — CRS1-3 courses, SKI.HD/BD, `1ST GRID`…`5TH GRID`.
 
 <sub>266,240 bytes · 403 functions · loads at 0x80100000</sub>
 
-**250 of 403 functions accounted for** — 60 decompiled, 190 linked from the Psy-Q SDK. 153 left to write.
+**256 of 403 functions accounted for** — 66 decompiled, 190 linked from the Psy-Q SDK. 147 left to write.
 
 ![MINI1.EXE progress](.github/progress/bar-mini1.svg)
 
@@ -70,7 +70,7 @@ Boxing — BXSARU.BIN plus the BXFIX/BXTIM/BXSND assets.
 
 <sub>223,232 bytes · 427 functions · loads at 0x80100000</sub>
 
-**243 of 427 functions accounted for** — 60 decompiled, 183 linked from the Psy-Q SDK. 184 left to write.
+**246 of 427 functions accounted for** — 63 decompiled, 183 linked from the Psy-Q SDK. 181 left to write.
 
 ![MINI2.EXE progress](.github/progress/bar-mini2.svg)
 
@@ -82,7 +82,7 @@ Banana timing game — BANANA.DAT/TMS, PONPON/LEFT/RIGHT.TIM.
 
 <sub>104,448 bytes · 259 functions · loads at 0x80100000</sub>
 
-**118 of 259 functions accounted for** — 49 decompiled, 69 linked from the Psy-Q SDK. 141 left to write.
+**121 of 259 functions accounted for** — 52 decompiled, 69 linked from the Psy-Q SDK. 138 left to write.
 
 ![MINI3.EXE progress](.github/progress/bar-mini3.svg)
 
@@ -94,6 +94,18 @@ linked straight from the shipped 4.5 objects — each module accepted only when 
 relinked bytes match the disc exactly. Both count as done, because both produce
 the original bytes; the split is just how they got there, and no SDK function
 needs decompiling by hand. See [Psy-Q SDK code](docs/psyq.md).
+
+These percentages count **functions, not bytes**, and include the SDK column.
+As of 2026-09-10, game-code coverage is **64.4%** (2,731 of 4,239 functions). The
+“decompiled” count includes six existing assembly-assisted sources, frozen in
+[`tools/legacy_asm.json`](tools/legacy_asm.json); new matches must use plain C.
+
+The local matching workflow is ready for continued work: all **47 supported
+images** have passed clean byte-identical builds, and the two images affected by
+the latest four matches passed fresh clean builds afterward. Compiler/assembler
+assignments have recorded evidence, the unsupported delay-slot rewrite is removed,
+and new explicit assembly is rejected. See the [toolchain readiness report](docs/toolchain-readiness.md)
+and [latest matching results](docs/matching-notes.md#matching-resumed-after-pipeline-cleanup).
 
 ## Setup
 
