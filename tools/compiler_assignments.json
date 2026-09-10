@@ -251,6 +251,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch main:func_80055DE0; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 172 target bytes with signed-short call arguments and the conditional random fallback."
+    },
+    "0x80071D9C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_80071D9C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 264 target bytes with three reset loops and chained final state resets."
     }
   },
   "mini3": {
@@ -571,6 +580,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.0C4800:func_8013DF34; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the eight-character decimal formatting loop."
+    },
+    "0x801378B4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.0C4800:func_801378B4; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 192 target bytes; a separate buffer-base local resolves the previously commuted address operands."
     }
   },
   "bns.033000": {
@@ -726,6 +744,17 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.0A3000:func_80140C00; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the coordinate save, flags update and two optional task-entry assignments."
+    }
+  },
+  "bns.062800": {
+    "0x80142840": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.062800:func_80142840; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 300 target bytes with paired-object updates and indexing the adjacent object as index plus one."
     }
   }
 }
