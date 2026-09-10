@@ -22,11 +22,11 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
 | [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,071 | 431 | **78.3%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,535 | 24 | **73.2%** | [`src/bns/`](src/bns) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,538 | 24 | **73.4%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 71 | 190 | **64.8%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 68 | 183 | **58.8%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 259 | 52 | 69 | **46.7%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,136** | **2,797** | **897** | **71.9%** | |
+| **whole disc** | **2,162,688 B** | **5,136** | **2,800** | **897** | **72.0%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -46,7 +46,7 @@ Title screen, main menu, options, sound test and the FMV player, spread over 50 
 
 <sub>890,880 bytes · 2,129 functions</sub>
 
-**1,559 of 2,129 functions accounted for** — 1,535 decompiled, 24 linked from the Psy-Q SDK. 570 left to write.
+**1,562 of 2,129 functions accounted for** — 1,538 decompiled, 24 linked from the Psy-Q SDK. 567 left to write.
 
 ![KKIIDDZZ.BNS progress](.github/progress/bar-bns.svg)
 
@@ -96,16 +96,16 @@ the original bytes; the split is just how they got there, and no SDK function
 needs decompiling by hand. See [Psy-Q SDK code](docs/psyq.md).
 
 These percentages count **functions, not bytes**, and include the SDK column.
-As of 2026-09-10, game-code coverage is **66.0%** (2,797 of 4,239 functions). The
+As of 2026-09-10, game-code coverage is **66.1%** (2,800 of 4,239 functions). The
 “decompiled” count includes six existing assembly-assisted sources, frozen in
 [`tools/legacy_asm.json`](tools/legacy_asm.json); new matches must use plain C.
 
 The local matching workflow is ready for continued work: all **47 supported
-images** have passed clean byte-identical builds, and all four images affected by
-the latest four matches passed fresh clean builds afterward. Compiler/assembler
+images** have passed clean byte-identical builds, and all three images affected by
+the latest three matches passed fresh clean builds afterward. Compiler/assembler
 assignments have recorded evidence, the unsupported delay-slot rewrite is removed,
 and new explicit assembly is rejected. See the [toolchain readiness report](docs/toolchain-readiness.md)
-and [latest matching results](docs/matching-notes.md#continuous-matching--checkpoint-08).
+and [latest matching results](docs/matching-notes.md#continuous-matching--checkpoint-09).
 
 ## Setup
 
