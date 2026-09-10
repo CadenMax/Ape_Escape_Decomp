@@ -1,3 +1,14 @@
+/* Investigation: Archipelago's USA SPIKE_INVINCIBILITY_ADDR (0x8005E748)
+ * maps to PAL 0x8005E778, inside this function, not to its entry. The retail
+ * instruction is sh v0,0xE8(v1); the randomiser changes its offset to 0xE0.
+ * This body subtracts arg0 from the signed halfword at D_800EC2A0+0xE8,
+ * clamps negative results to zero, then makes a call and writes other state.
+ * Archipelago labels the low byte cookieAddress and the next byte
+ * instakillAddress. A damage/cookie role is a lead, not a confirmed function
+ * name or field layout; no PAL execution trace of this function was collected.
+ * Pinned upstream references, PAL instruction evidence and the next experiment:
+ * docs/function-identification.md#mainfunc_8005e720
+ */
 #include "ctx.h"
 
 typedef struct {
