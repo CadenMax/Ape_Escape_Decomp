@@ -3,7 +3,7 @@
 # $APE_TOOLS (default ~/ape-tools); nothing needs sudo, brew, or a VM.
 #
 #   gcc-2.8.1-psx   pinned compiler (decompals/old-gcc release 0.17, native binaries)
-#   gcc-2.7.2-psx   kept for reference/bisecting; the build no longer uses it
+#   gcc-2.7.2-psx   pinned compiler for remaining older-codegen units
 #   binutils-mips   GNU as/ld 2.42 built from source for target mips-linux-gnu
 #   maspsx          ASPSX-compatible assembler shim (needs python >= 3.10, via uv)
 #   gdb-mips        cross gdb for mipsel-none-elf, for APE_DEBUG=1 source debugging
@@ -18,7 +18,7 @@ MASPSX_COMMIT=42b862c988fe7a13fe4e7ac0ebec90ed6b9fb763
 GDB_VER=12.1
 GMP_VER=6.3.0
 
-# --- GCC PSX (cc1 + cpp): 2.8.1 builds the game, 2.7.2 stays for comparison ---
+# --- GCC PSX (cc1 + cpp): both versions are selected by audited assignments ---
 for ver in 2.8.1 2.7.2; do
     [ -x "gcc-$ver-psx/cc1" ] && continue
     case "$(uname -s)" in

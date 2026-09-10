@@ -24,13 +24,13 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       reassembles byte-identical
   expand-macros                       stdin->stdout asm filter (period-correct gas
                                       div traps + `move`); the cc1 2.8.1 pipeline
-  fix-delay-slots                     stdin->stdout asm filter (ASPSX delay-slot fill)
   stabs-fixup                         stdin->stdout asm filter: hoist cc1 -gstabs+
                                       output clear of the instruction stream so it
                                       cannot cost delay slots; APE_DEBUG=1 build.sh
-  cc-config [name]                    which compiler builds a function: `<version>
+  cc-config [name] [--assembler]      compiler flags or assembler family: `<version>
                                       <flags>`, or one line per src/**/*.c unit
                                       (build.sh and mizuchi.yaml read this)
+  check-c [--all-images]              reject new explicit asm/register bindings
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
                                       (a switch function's jump table is placed
                                       from .rodata.<fn> at its original address)
@@ -232,33 +232,14 @@ def cmd_extract_disc(args):
 
 
 # ==============================================================================
-# fix-delay-slots: ASPSX jump delay-slot filling that maspsx does not perform
-# ==============================================================================
-# The original PSY-Q assembler (ASPSX) expanded `la`/load/store macros and moved
-# the second half into the delay slot of a following jump. maspsx instead forces
-# noreorder and pads the jump with a nop, producing 4 words where the original
-# build has 3. Only the exact, provably-safe pattern is rewritten (the nop must
-# be one maspsx inserted itself, marked with its DEBUG comment).
-
-# bare-symbol operand (optionally SYM+off), i.e. an assembler macro -- never a
-# register, never a plain number, never something with a (base) register
-_SYM = r"([A-Za-z_.][\w.$]*(?:\+\d+)?)"
-RE_DS_LA = re.compile(rf"^\s*la\s+(\$\w+),\s*{_SYM}\s*$")
-RE_DS_STORE = re.compile(rf"^\s*(sw|sh|sb)\s+(\$\w+),\s*{_SYM}\s*$")
-RE_DS_LOAD = re.compile(rf"^\s*(lw|lh|lhu|lb|lbu)\s+(\$\w+),\s*{_SYM}\s*$")
-RE_DS_J = re.compile(r"^\s*j\s+\$31\s*$")
-RE_DS_NOP = re.compile(r"^\s*nop\s*#\s*DEBUG: branch/jump\s*$")
-
-
-# ==============================================================================
-# expand-macros: assemble cc1 2.8.1 output the way the game's assembler did
+# expand-macros: tested historical GNU macro encodings
 # ==============================================================================
 # Two gas macros drifted between the 1990s assembler and binutils 2.42:
 #
 #   div/rem   The original expands to the divisor check *after* the divide
 #             (div / bnez / nop / break 7) plus, for signed division, an
 #             $at-based -1 vs 0x80000000 overflow check ending in break 6.
-#             Modern gas hoists the bnez into the div's delay slot instead, so
+#             Modern gas places div in the bnez branch delay slot instead, so
 #             the shape can never come out of the pinned assembler -- every one
 #             of the game's 86 div sites carries the original form.
 #   move      1990s gas spelled it `addu rd,rs,$zero`; modern gas emits
@@ -431,47 +412,7 @@ def cmd_expand_macros(_args):
     sys.stdout.write("\n".join(out) + "\n")
 
 
-def cmd_fix_delay_slots(_args):
-    lines = sys.stdin.read().splitlines()
-    out = []
-    i = 0
-    while i < len(lines):
-        if i + 2 < len(lines) and RE_DS_J.match(lines[i + 1]) and RE_DS_NOP.match(lines[i + 2]):
-            m = RE_DS_LA.match(lines[i])
-            if m:
-                reg, sym = m.groups()
-                out += [
-                    f"lui\t{reg},%hi({sym})  # maspsx-fix: la split",
-                    "j\t$31",
-                    f"addiu\t{reg},{reg},%lo({sym})  # maspsx-fix: delay slot",
-                ]
-                i += 3
-                continue
-            m = RE_DS_STORE.match(lines[i])
-            if m:
-                op, reg, sym = m.groups()
-                out += [
-                    ".set\tnoat",
-                    f"lui\t$at,%hi({sym})  # maspsx-fix: store split",
-                    "j\t$31",
-                    f"{op}\t{reg},%lo({sym})($at)  # maspsx-fix: delay slot",
-                    ".set\tat",
-                ]
-                i += 3
-                continue
-            m = RE_DS_LOAD.match(lines[i])
-            if m:
-                op, reg, sym = m.groups()
-                out += [
-                    f"lui\t{reg},%hi({sym})  # maspsx-fix: load split",
-                    "j\t$31",
-                    f"{op}\t{reg},%lo({sym})({reg})  # maspsx-fix: delay slot",
-                ]
-                i += 3
-                continue
-        out.append(lines[i])
-        i += 1
-    sys.stdout.write("\n".join(out) + "\n")
+
 
 
 # ==============================================================================
@@ -804,7 +745,38 @@ def _emit_overlay_header(gen_dir):
     (gen_dir / "header.s").write_text("\n".join(out) + "\n")
 
 
+def _classify_c_source(path, text, legacy):
+    """Allow plain C and exact, documented pre-existing assembly exceptions."""
+    stripped = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
+                      ' ', text.replace('\\\n', ''), flags=re.S)
+    if not re.search(r"\b(?:asm|__asm|__asm__)\s*\(", stripped):
+        return "plain"
+    entry = legacy.get(path)
+    if (entry and entry.get("reason")
+            and hashlib.sha256(text.encode()).hexdigest() == entry.get("sha256")):
+        return "legacy"
+    sys.exit(f"check-c: {path} contains new or changed explicit assembly/register bindings; "
+             "write plain C, or leave this function unmatched and record the blocker")
+
+
+def check_c_sources(paths):
+    legacy = json.loads((ROOT / "tools" / "legacy_asm.json").read_text())
+    counts = {"plain": 0, "legacy": 0}
+    for path in paths:
+        kind = _classify_c_source(str(path.relative_to(ROOT)), path.read_text(), legacy)
+        counts[kind] += 1
+    return counts
+
+
+def cmd_check_c(args):
+    paths = sorted((ROOT / "src").rglob("*.c")) if args.all_images else src_files()
+    counts = check_c_sources(paths)
+    print(f"check-c: {counts['plain']} sources without explicit asm; "
+          f"{counts['legacy']} frozen assembly-assisted sources (tools/legacy_asm.json)")
+
+
 def cmd_gen_link(args):
+    check_c_sources(src_files())
     gen_dir = BUILD / "gen"
     gen_dir.mkdir(parents=True, exist_ok=True)
     if IMAGE_KEY != "main":
@@ -1358,7 +1330,7 @@ def cmd_extract_func_asm(args):
 # cc-config: which compiler built a given function
 # ==============================================================================
 # Existing compiler pipelines:
-#   2.7.2 -O2 -G8  maspsx --aspsx-version=2.79 | fix-delay-slots | as
+#   2.7.2 -O2 -G8  maspsx --aspsx-version=2.79 | as
 #   2.8.1 -O2 -G0  expand-macros | as
 # Explicit, audited assignments take precedence over the target-asm heuristic.
 # Small functions do not reliably identify a compiler or original translation
@@ -1378,9 +1350,11 @@ def _compiler_assignments():
     for image, entries in json.loads(path.read_text()).items():
         for address, entry in entries.items():
             config = (entry["compiler"], " ".join(entry["flags"]))
-            if config not in CC_CONFIG.values() or not entry.get("evidence"):
+            assembler = entry.get("assembler", "gas" if config[0] == "2.8.1" else "maspsx")
+            if (config not in CC_CONFIG.values() or not entry.get("evidence")
+                    or assembler not in ("gas", "maspsx")):
                 sys.exit(f"cc-config: invalid assignment for {image}:{address}")
-            assignments[image, int(address, 16)] = config
+            assignments[image, int(address, 16)] = (*config, assembler)
     return assignments
 
 
@@ -1416,9 +1390,19 @@ def _cc_config_for(name, lines=None, funcs=None):
     return f"{ver} {flags}"
 
 
+def _asm_config_for(name, lines=None, funcs=None):
+    """Assembler family, independent of compiler version for audited units."""
+    assigned = _compiler_assignments().get((IMAGE_KEY, addr_in_name(name)))
+    if assigned is not None:
+        return assigned[2]
+    version = _cc_config_for(name, lines, funcs).split()[0]
+    return "gas" if version == "2.8.1" else "maspsx"
+
+
 def cmd_cc_config(args):
+    config_for = _asm_config_for if args.assembler else _cc_config_for
     if args.name:
-        print(_cc_config_for(args.name))
+        print(config_for(args.name))
         return
     # every src/ unit, for build.sh. A unit is named for the function it
     # defines; a merged group shares one translation unit and one config.
@@ -1426,20 +1410,18 @@ def cmd_cc_config(args):
     for src in src_files():
         if not (funcs_asm_dir() / f"{src.stem}.s").exists() and lines is None:
             lines, funcs, _ = parse_800()
-        print(f"{src.stem} {_cc_config_for(src.stem, lines, funcs)}")
+        print(f"{src.stem} {config_for(src.stem, lines, funcs)}")
 
 
 # ==============================================================================
 # decompme: create a decomp.me scratch per function and print its URL
 # ==============================================================================
-# decomp.me's gcc2.7.2-psx compiler is the same cpp -> cc1 -> maspsx -> GNU as
-# chain build.sh uses, so -O2 -G8 -Wa,--aspsx-version=2.79 reproduces this
-# project's codegen (minus the fix-delay-slots post-pass, which decomp.me's
-# maspsx also lacks — a handful of address getter/setters will sit at ~99%
-# there even with correct source). 2.8.1-camp functions get gcc2.8.1-psx at
-# -O2 -G0 instead; upstream has no expand-macros pass either, so functions
-# using / or % diff inside the divide sequence there. The local instance in
-# ~/ape-tools/decomp.me runs the real pipeline for both camps.
+# Compiler and assembler assignments are authoritative locally. Public
+# decomp.me compiler presets may use a different assembler family/version;
+# compare their output, but require the local complete-image verifier for a
+# match. GNU-family units use the tested move/div macro compatibility pass.
+# See docs/toolchain-readiness.md for the supported local pipeline contract.
+#
 # Scratches are created anonymously; the printed claim link makes whoever
 # opens it first the owner.
 #
@@ -5005,10 +4987,9 @@ def main():
                         "assignments so they cannot cost delay slots")
     p.set_defaults(fn=cmd_stabs_fixup)
 
-    p = sub.add_parser("fix-delay-slots")
-    p.set_defaults(fn=cmd_fix_delay_slots)
-
     p = sub.add_parser("cc-config")
+    p.add_argument("--assembler", action="store_true",
+                   help="print the assembler family (gas or maspsx) instead of compiler flags")
     p.add_argument("name", nargs="?",
                    help="print just this function's config (default: every src/ unit)")
     p.set_defaults(fn=cmd_cc_config)
@@ -5018,6 +4999,11 @@ def main():
                    help="compiled C units (.mas.s). An image with no C matches "
                         "yet links entirely from asm, so this may be empty")
     p.set_defaults(fn=cmd_gen_link)
+
+    p = sub.add_parser("check-c")
+    p.add_argument("--all-images", action="store_true",
+                   help="check every production C source instead of the selected image")
+    p.set_defaults(fn=cmd_check_c)
 
     p = sub.add_parser("gen-undefined")
     p.set_defaults(fn=cmd_gen_undefined)

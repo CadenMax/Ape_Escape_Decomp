@@ -35,6 +35,42 @@
         "-G0"
       ],
       "evidence": "docs/toolchain-audit.md: main:func_80034A14 matches plain C with original PsyQ 4.1/4.3/4.4 and native 2.8.1; correct compiler selection removes the need for inline assembly and fixed registers."
+    },
+    "0x8009636C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: main:func_8009636C matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x80096378": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: main:func_80096378 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x80096384": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: main:func_80096384 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x800963C8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: main:func_800963C8 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
     }
   },
   "mini3": {
@@ -53,6 +89,80 @@
         "-G0"
       ],
       "evidence": "docs/toolchain-audit.md: mini3:func_80105268 matches original PsyQ 4.1/4.3/4.4 and native 2.8.1; native 2.7.2 expands the large-offset store to six instructions instead of five."
+    },
+    "0x8010DE60": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: mini3:func_8010DE60 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x8010DFB4": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: mini3:func_8010DFB4 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x8010DFC8": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: mini3:func_8010DFC8 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x80110F58": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: mini3:func_80110F58 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x8011255C": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: mini3:func_8011255C matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+    }
+  },
+  "bns.00E000": {
+    "0x8013FC50": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: bns.00E000:func_8013FC50 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x8013FD74": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: bns.00E000:func_8013FD74 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x80142144": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/toolchain-readiness.md: bns.00E000:func_80142144 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
     }
   }
 }

@@ -12,11 +12,12 @@
 # their ground-truth asm/<k>.s; $APE_IMAGE tells every ape.py subcommand which
 # image's geometry, asm dump, src/ directory and psyq map to use.
 #
-# PINNED toolchains (verified byte-identical), installed by tools/setup_toolchain.sh.
-# The EXE carries two codegen camps and each needs its own compiler; `ape.py
-# cc-config` picks per function from the target asm (see its comment):
-#   GCC 2.7.2 PSX  -O2 -G8  |  maspsx --aspsx-version=2.79 | fix-delay-slots | as
-#   GCC 2.8.1 PSX  -O2 -G0  |  ape.py expand-macros                          | as
+# PINNED native compilers and assembler tools: tools/setup_toolchain.sh.
+# ape.py cc-config selects compiler flags; --assembler selects the independent
+# assembler family. Audited image/address assignments override the fallback.
+#   maspsx: ASPSX 2.79 emulation -> GNU as
+#   gas:    tested historical move/div macro expansion -> GNU as
+# Neither path performs target-specific instruction or delay-slot rewriting.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
@@ -103,6 +104,7 @@ mkdir -p "$OUT/gen" "$OUT/obj"
 # cc-config is read once (it parses 800.s) into a lookup file; bash 3.2 on macOS
 # has no associative arrays, so build.sh looks each unit up with awk.
 $APE cc-config > "$OUT/gen/ccconfig.txt"
+$APE cc-config --assembler > "$OUT/gen/asconfig.txt"
 # src/ has one directory per code image on the disc (src/main is the boot EXE,
 # the overlays sit beside it -- tools/images.json), so the sweep is recursive.
 # Only src/main has units today; a loose .c left directly under src/ by an older
@@ -128,9 +130,10 @@ for src in $SRCS; do
         $APE stabs-fixup --hide < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.dbg.s"
         mv "$OUT/gen/$base.dbg.s" "$OUT/gen/$base.cc1.s"
     fi
-    if [ "$ver" = "2.8.1" ]; then
+    assembler=$(awk -v b="$base" '$1==b {print $2; exit}' "$OUT/gen/asconfig.txt")
+    if [ "$assembler" = "gas" ]; then
         $APE expand-macros < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.mas.s"
-    else
+    elif [ "$assembler" = "maspsx" ]; then
         # `< /dev/null` is load-bearing: maspsx reads stdin, so with a stdin it
         # cannot see the end of (build.sh spawned as a subprocess -- which is
         # every build mizuchi-batch and mizuchi-merge run) it blocks forever on
@@ -138,8 +141,10 @@ for src in $SRCS; do
         # func_80012358 before anyone looked. mizuchi.yaml's compilerScript has
         # carried this redirect since the Speed Freaks hang; build.sh never did,
         # and only ever ran interactively, where stdin is already at EOF.
-        "$PY312" "$MASPSX" --aspsx-version=2.79 "$OUT/gen/$base.cc1.s" < /dev/null \
-            | $APE fix-delay-slots > "$OUT/gen/$base.mas.s"
+        "$PY312" "$MASPSX" --aspsx-version=2.79 "$OUT/gen/$base.cc1.s" < /dev/null > "$OUT/gen/$base.mas.s"
+    else
+        echo "error: unknown assembler for $base: $assembler" >&2
+        exit 1
     fi
     # no strip-coff-debug here: -gstabs+ emits no COFF records, and that filter
     # also drops the $LM<n> line labels, which stabs line numbers point at
