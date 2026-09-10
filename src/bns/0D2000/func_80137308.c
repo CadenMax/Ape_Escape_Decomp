@@ -1,0 +1,16 @@
+#include "ctx.h"
+
+extern s16 D_801391B6;
+extern s32 D_80139478;
+extern s32 func_801371C0(s32);
+extern void func_800113CC(s32, s32, s32, s32);
+
+s32 func_80137308(s32 arg0)
+{
+    s32 count;
+
+    D_801391B6 = 4;
+    count = func_801371C0(arg0);
+    func_800113CC(0x54, count * 7, 7, D_80139478);
+    return 0;
+}
