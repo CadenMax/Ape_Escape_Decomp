@@ -98,6 +98,33 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: post-cleanup main:func_80014160 matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 folds the sign branch and merges the returns."
+    },
+    "0x80033BBC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_80033BBC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the state predicate; native 2.7.2 leaves additional branch-delay nops."
+    },
+    "0x80033C54": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_80033C54; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match; native 2.7.2 combines adjacent state comparisons into a range check."
+    },
+    "0x80033CA0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_80033CA0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the state predicate; native 2.7.2 leaves additional branch-delay nops."
     }
   },
   "mini3": {
@@ -199,6 +226,57 @@
       ],
       "assembler": "gas",
       "evidence": "docs/toolchain-readiness.md: bns.00E000:func_80142144 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+    }
+  },
+  "bns.082800": {
+    "0x80141A20": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_80141A20; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the sign classifier; native 2.7.2 merges returns."
+    }
+  },
+  "mini1": {
+    "0x8012EFB0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch mini1:func_8012EFB0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the delay loop; counterpart main:func_8009D87C supplied the verified C."
+    },
+    "0x801311D8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "docs/matching-notes.md: next easy batch mini1:func_801311D8; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 match; GNU as places the join label after its load-delay nop."
+    }
+  },
+  "mini2": {
+    "0x80123490": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch mini2:func_80123490; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the delay loop; counterpart main:func_8009D87C supplied the verified C."
+    },
+    "0x801256B8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "docs/matching-notes.md: next easy batch mini2:func_801256B8; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 match; GNU as places the join label after its load-delay nop."
     }
   }
 }
