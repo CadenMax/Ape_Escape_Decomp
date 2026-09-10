@@ -224,6 +224,33 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch main:func_800909FC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six ordered bounds comparisons and shared return."
+    },
+    "0x8008F548": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_8008F548; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 212 target bytes with local entry pointers."
+    },
+    "0x80057C14": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_80057C14; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 188 target bytes with a short actor argument and unsigned random arithmetic."
+    },
+    "0x80055DE0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_80055DE0; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 172 target bytes with signed-short call arguments and the conditional random fallback."
     }
   },
   "mini3": {
@@ -334,6 +361,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.00E000:func_801377F8; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the bounded entry count and flag bonuses, using explicit count/index initialization."
+    },
+    "0x8013FE14": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.00E000:func_8013FE14; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 188 target bytes with separate coordinate/text traversal and a short active-state local."
     }
   },
   "bns.082800": {
@@ -363,6 +399,24 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_8013E59C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the indexed task state and conditional linked-entry update."
+    },
+    "0x8013D46C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_8013D46C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 220 target bytes with separate entry assignment and a two-entry flags loop."
+    },
+    "0x8013D548": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_8013D548; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 216 target bytes for the adjacent task activation callback."
     }
   },
   "mini1": {
