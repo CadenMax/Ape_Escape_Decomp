@@ -134,6 +134,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch main:func_8006DB28; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the flag-clearing loop; native 2.7.2 folds the field offset into the symbolic address."
+    },
+    "0x80084AD4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_80084AD4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the bounded two-byte-entry counter; ordinary locals preserve setup order and the break branch delay nop."
     }
   },
   "mini3": {
@@ -246,6 +255,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_80141A20; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the sign classifier; native 2.7.2 merges returns."
+    },
+    "0x8013F000": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_8013F000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the SVECTOR copy; GNU as fills it with the final store."
     }
   },
   "mini1": {
@@ -330,6 +348,70 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.033000:func_8013EE80; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the actor-field copy; native 2.7.2 chooses different registers for the SVECTOR copy."
+    },
+    "0x8013DF3C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.033000:func_8013DF3C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match four fixed-point products, each shifted when initialized, followed by scalar vector assignments."
+    }
+  },
+  "bns.078000": {
+    "0x8013D000": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "docs/matching-notes.md: next easy batch bns.078000:func_8013D000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the SVECTOR copy; GNU as fills it with the final store."
+    }
+  },
+  "bns.046800": {
+    "0x8013FF44": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.046800:func_8013FF44; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the scalar position and SVECTOR copy; 2.7.2 allocates different unaligned-copy registers."
+    }
+  },
+  "bns.037800": {
+    "0x8013FD9C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.037800:func_8013FD9C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the animation transition, including storing the new animation index before loading its table."
+    }
+  },
+  "bns.0B9000": {
+    "0x8013E1C4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.0B9000:func_8013E1C4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the five-entry initializer, preserving its walking pointer and shared constant; 2.7.2 emits separate symbolic stores."
+    }
+  },
+  "bns.07D000": {
+    "0x8013EBF4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.07D000:func_8013EBF4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the transform using full product temporaries and short coordinate accumulators; 2.7.2 changes allocation and load widths."
     }
   }
 }
