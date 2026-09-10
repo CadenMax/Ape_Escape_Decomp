@@ -558,6 +558,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.05D800:func_80140224; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the object flags, saved coordinates, and task reset using ordinary typed fields."
+    },
+    "0x8013FEA4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.05D800:func_8013FEA4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the conditional task transition and object flags update."
     }
   },
   "bns.027800": {
@@ -569,6 +578,28 @@
       ],
       "assembler": "maspsx",
       "evidence": "docs/matching-notes.md: next easy batch bns.027800:func_80136000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the local rectangle copy; GNU fills it with the final store."
+    }
+  },
+  "bns.09C000": {
+    "0x80142054": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.09C000:func_80142054; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the rotation callback, including degrees-to-fixed-angle division and local vector initialization order."
+    }
+  },
+  "bns.0A3000": {
+    "0x80140C00": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.0A3000:func_80140C00; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the coordinate save, flags update and two optional task-entry assignments."
     }
   }
 }
