@@ -125,6 +125,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch main:func_80033CA0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the state predicate; native 2.7.2 leaves additional branch-delay nops."
+    },
+    "0x8006DB28": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch main:func_8006DB28; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the flag-clearing loop; native 2.7.2 folds the field offset into the symbolic address."
     }
   },
   "mini3": {
@@ -277,6 +286,50 @@
       ],
       "assembler": "maspsx",
       "evidence": "docs/matching-notes.md: next easy batch mini2:func_801256B8; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 match; GNU as places the join label after its load-delay nop."
+    }
+  },
+  "bns.06B800": {
+    "0x801427C4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.06B800:func_801427C4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the counter update; native 2.7.2 leaves an additional branch-delay nop."
+    }
+  },
+  "bns.098000": {
+    "0x8013D8F0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.098000:func_8013D8F0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the animation-index setter; native 2.7.2 uses different index/table registers."
+    }
+  },
+  "bns.0C4800": {
+    "0x801380F4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.0C4800:func_801380F4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the reset loop; native 2.7.2 emits separate symbolic addresses instead of sharing the structure base."
+    }
+  },
+  "bns.033000": {
+    "0x8013EE80": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch bns.033000:func_8013EE80; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the actor-field copy; native 2.7.2 chooses different registers for the SVECTOR copy."
     }
   }
 }
