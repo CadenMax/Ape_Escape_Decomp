@@ -71,6 +71,33 @@
       ],
       "assembler": "gas",
       "evidence": "docs/toolchain-readiness.md: main:func_800963C8 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x80097F40": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: post-cleanup main:func_80097F40 matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 merges the returns."
+    },
+    "0x8009D87C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: post-cleanup main:func_8009D87C matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 adds loop setup and cleanup instructions."
+    },
+    "0x80014160": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: post-cleanup main:func_80014160 matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 folds the sign branch and merges the returns."
     }
   },
   "mini3": {
@@ -134,6 +161,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/toolchain-readiness.md: mini3:func_8011255C matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+    },
+    "0x80112DF8": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: post-cleanup mini3:func_80112DF8 matches native 2.7.2/GNU and original PsyQ 4.1 compiler + GAS 2.6 port; MASPSX places the loop label before the load-delay nop."
     }
   },
   "bns.00E000": {
