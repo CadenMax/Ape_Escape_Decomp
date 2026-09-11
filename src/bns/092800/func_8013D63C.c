@@ -1,0 +1,63 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[0x14];
+    MATRIX *unk14;
+    u8 pad18[0xC];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    u8 pad30[0x30];
+    SVECTOR unk60;
+} Actor;
+
+typedef struct {
+    u8 data[0x4078];
+} Buffer;
+
+typedef struct {
+    u8 pad0[0xC];
+    s32 index;
+    u8 pad10[0x70];
+    Buffer buffers[2];
+} Engine;
+
+extern MATRIX D_800E7980;
+extern MATRIX D_800E7DC0;
+extern Engine D_800EC410;
+extern void func_8002FB20(MATRIX *);
+extern void func_8002FB50(MATRIX *);
+extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
+extern void func_8001486C(SVECTOR *, MATRIX *);
+extern void func_80030E80(MATRIX *, void *);
+extern void func_800157A0(Actor *, s32);
+extern void func_80016A80(Actor *);
+extern void func_8013D4E0(Buffer *, MATRIX *, Actor *, s32);
+
+s32 func_8013D63C(Actor *arg0, void *arg1, s32 arg2) {
+    SVECTOR pos;
+    s32 screen;
+    s32 flags;
+    s32 depth;
+    s16 x;
+    s16 y;
+
+    func_8002FB20(&D_800E7980);
+    func_8002FB50(&D_800E7980);
+    pos.vx = arg0->unk24;
+    pos.vy = arg0->unk28;
+    pos.vz = arg0->unk2C;
+    depth = func_80031350(&pos, &screen, &flags, &flags);
+    x = screen;
+    y = screen >> 16;
+    if (x < -0x80 || x > 0x200 ||
+        y < -0x80 || y > 0x1C8 || depth > 0x1000 || depth <= 0) {
+        return 1;
+    }
+    func_8001486C(&arg0->unk60, arg0->unk14);
+    func_80030E80(arg0->unk14, arg1);
+    func_800157A0(arg0, 3);
+    func_80016A80(arg0);
+    func_8013D4E0(&D_800EC410.buffers[D_800EC410.index], &D_800E7DC0, arg0, arg2);
+    return 0;
+}
