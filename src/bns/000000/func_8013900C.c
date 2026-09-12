@@ -1,0 +1,82 @@
+#include "ctx.h"
+
+typedef struct Struct8013C5C8 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} Struct8013C5C8;
+
+typedef struct Struct8013C5C0 {
+    void *unk0;
+    void *unk4;
+} Struct8013C5C0;
+
+typedef struct StructArg0 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} StructArg0;
+
+typedef struct StructInner {
+    s16 unk0;
+    u16 unk2;
+} StructInner;
+
+typedef struct Struct16 {
+    u8 unk0[0x10];
+} Struct16;
+
+typedef struct Struct800EC410 {
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 pad10[0x70];
+    Struct16 unk80[1023];
+    u8 pad4078[8];
+} Struct800EC410;
+
+typedef struct Struct800EC060 {
+    u8 pad0[0x20];
+    u8 unk20;
+    u8 unk21;
+    u8 unk22;
+} Struct800EC060;
+
+extern MATRIX D_800E7980;
+extern MATRIX D_800E7DC0;
+extern Struct8013C5C0 D_8013C5C0;
+extern Struct8013C5C8 D_8013C5C8;
+extern Struct800EC410 D_800EC410[];
+extern Struct800EC060 D_800EC060;
+
+extern StructInner **func_80139950(s32);
+extern s32 func_80139E64(s32);
+extern void func_801396E4(MATRIX *, s16 *, s32);
+extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void func_8001610C(StructInner **, MATRIX *, MATRIX *);
+extern void func_80031600(s32, s32, s32);
+extern void func_8013BA20(void *, MATRIX *, StructInner **, Struct8013C5C8 *);
+
+void func_8013900C(StructArg0 *arg0, s16 *arg1) {
+    MATRIX sp10;
+    StructInner **temp;
+
+    temp = func_80139950(arg0->unk3);
+    D_8013C5C0.unk0 = (void *)func_8013900C;
+    D_8013C5C0.unk4 = arg1;
+    func_801396E4(&sp10, arg1, 0);
+    func_8002FF70(&D_800E7980, &sp10, &sp10);
+    func_8001610C(temp, &sp10, &D_800E7DC0);
+    D_8013C5C8.unk0 = 0;
+    D_8013C5C8.unk2 = 0;
+    D_8013C5C8.unk4 = 0;
+    D_8013C5C8.unk6 = 0;
+    if (func_80139E64(arg0->unk3) & 1) {
+        func_80031600(0xFF, 0xFF, 0xFF);
+        func_8013BA20(&D_800EC410[D_800EC410[0].unkC].unk80[(*temp)->unk2 & 0xF], &D_800E7DC0, temp, &D_8013C5C8);
+        func_80031600(D_800EC060.unk20, D_800EC060.unk21, D_800EC060.unk22);
+    } else {
+        func_8013BA20(&D_800EC410[D_800EC410[0].unkC].unk80[(*temp)->unk2 & 0xF], &D_800E7DC0, temp, &D_8013C5C8);
+    }
+}
