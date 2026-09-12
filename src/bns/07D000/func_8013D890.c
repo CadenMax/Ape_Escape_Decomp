@@ -1,0 +1,23 @@
+#include "ctx.h"
+typedef struct { s16 x,y,z; } Vec;
+typedef struct { s16 x,y,z; char pad[6]; s16 state; char pE[4]; s16 active; } Actor;
+extern u16 D_800AE9D0;
+extern void func_8013D850(Actor*);
+extern void func_80087AF8(s32,Vec*);
+extern void func_80083B78(s32,SVECTOR*,s32,s32);
+void func_8013D890(Actor* actor,s32 enabled) {
+    Vec pos = {actor->x,actor->y,actor->z};
+    SVECTOR p;
+    actor->state=0;
+    func_8013D850(actor);
+    func_80087AF8(0x4D,&pos);
+    if (enabled && actor->active) {
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        if ((D_800AE9D0 >> 8) < 0x80) {
+            p.vx=actor->x;
+            p.vy=actor->y;
+            p.vz=actor->z;
+            func_80083B78(1,&p,3,0);
+        }
+    }
+}
