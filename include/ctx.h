@@ -41,6 +41,9 @@ typedef volatile s8 vs8;
 typedef volatile s16 vs16;
 typedef volatile s32 vs32;
 
+/* the game's hand-written 24-bit P_TAG address macros (uses u8/u32 above) */
+#include "tag24.h"
+
 /* PSY-Q libgte types (operands of the gte_* macros) */
 typedef struct {
     long vx, vy, vz;
