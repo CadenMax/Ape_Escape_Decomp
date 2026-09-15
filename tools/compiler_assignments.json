@@ -1,4 +1,14 @@
 {
+  "bns.000000": {
+    "0x80139FB8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "evidence": "Native GCC 2.8.1/GNU reproduces the target packet-count loop; native GCC 2.7.2 either adds a local frame or folds the initial accumulator copy."
+    }
+  },
   "bns.050800": {
     "0x8013FA40": {
       "compiler": "2.8.1",
@@ -703,6 +713,14 @@
     }
   },
   "bns.05D800": {
+    "0x8013E43C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "evidence": "Native GCC 2.8.1/GNU preserves the target's separate signed-return blocks; native GCC 2.7.2 merges the final returns."
+    },
     "0x80140224": {
       "compiler": "2.8.1",
       "flags": [
