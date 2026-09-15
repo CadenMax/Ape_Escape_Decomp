@@ -29,7 +29,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       cannot cost delay slots; APE_DEBUG=1 build.sh
   cc-config [name] [--assembler]      compiler flags or assembler family: `<version>
                                       <flags>`, or one line per src/**/*.c unit
-                                      (build.sh and mizuchi.yaml read this)
+                                      (build.sh and mizuchi.yaml read this);
+                                      audited assignment > 2.8.1 default >
+                                      target-asm heuristic (mini3, bns.0CF000)
   check-c [--all-images]              reject new explicit asm/register bindings
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
                                       (a switch function's jump table is placed
@@ -1332,14 +1334,26 @@ def cmd_extract_func_asm(args):
 # Existing compiler pipelines:
 #   2.7.2 -O2 -G8  maspsx --aspsx-version=2.79 | as
 #   2.8.1 -O2 -G0  expand-macros | as
-# Explicit, audited assignments take precedence over the target-asm heuristic.
-# Small functions do not reliably identify a compiler or original translation
-# unit; see docs/toolchain-audit.md. Preserve the heuristic for unaudited cases.
+# Explicit, audited assignments take precedence over everything else. Below
+# them, the default is GCC 2.8.1 except in MIXED_CAMP_IMAGES, which keep the
+# target-asm heuristic.
+#
+# The heuristic defaulted to 2.7.2 whenever no 2.8.1 fingerprint fired, and a
+# function too small to touch a global or spill a register has none. Measured
+# 2026-09-15 by recompiling every matched unit it routed to 2.7.2 with 2.8.1:
+# 273 of 312 still matched byte-for-byte, so small leaf functions come out of
+# both compilers identically. Only 26 need 2.7.2: 15 in mini3 and 6 in
+# bns.0CF000 (both kept on the heuristic), plus 5 strays with explicit
+# assignments (three in main, two LIBMCX functions in bns.00E000). Everywhere
+# else 2.8.1 already built 2,452 of 2,478 matched units. The old default sent
+# ~140 of the smallest open functions to the wrong compiler, the picker's first
+# choices.
 
 CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     "split": ("2.8.1", "-O2 -G0"),
     "macro": ("2.7.2", "-O2 -G8"),
 }
+MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
 
 
 @functools.lru_cache(maxsize=1)
@@ -1359,11 +1373,15 @@ def _compiler_assignments():
 
 
 def _cc_config_for(name, lines=None, funcs=None):
-    """`<version> <flags>` from an audited assignment or target-asm fallback.
-    The fallback prefers extracted asm/funcs/ copies and then the full dump."""
+    """`<version> <flags>` from an audited assignment, the 2.8.1 default, or
+    (in MIXED_CAMP_IMAGES) the target-asm heuristic. The heuristic prefers
+    extracted asm/funcs/ copies and then the full dump."""
     assigned = _compiler_assignments().get((IMAGE_KEY, addr_in_name(name)))
     if assigned is not None:
         return f"{assigned[0]} {assigned[1]}"
+    if IMAGE_KEY not in MIXED_CAMP_IMAGES:
+        ver, flags = CC_CONFIG["split"]
+        return f"{ver} {flags}"
     per_func = funcs_asm_dir() / f"{name}.s"
     if per_func.exists():
         text = per_func.read_text()

@@ -270,6 +270,33 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch main:func_80071D9C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 264 target bytes with three reset loops and chained final state resets."
+    },
+    "0x800154FC": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, return-store scheduling)."
+    },
+    "0x8004B56C": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, return-store scheduling)."
+    },
+    "0x800833CC": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, branch layout and size)."
     }
   },
   "mini3": {
@@ -389,6 +416,24 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.00E000:func_8013FE14; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 188 target bytes with separate coordinate/text traversal and a short active-state local."
+    },
+    "0x80141C30": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, LIBMCX McxStopCom address-load order)."
+    },
+    "0x80142164": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, frame restore before jr)."
     }
   },
   "bns.082800": {
