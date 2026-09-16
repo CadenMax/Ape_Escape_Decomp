@@ -23,7 +23,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       (spimdisasm), --verify proves it
                                       reassembles byte-identical
   expand-macros                       stdin->stdout asm filter (period-correct gas
-                                      div traps + `move`); the cc1 2.8.1 pipeline
+                                      div traps + `move`, plus the ASPSX nop after
+                                      a div's mflo where images.json says
+                                      div_mflo_nop); the cc1 2.8.1 pipeline
   stabs-fixup                         stdin->stdout asm filter: hoist cc1 -gstabs+
                                       output clear of the instruction stream so it
                                       cannot cost delay slots; APE_DEBUG=1 build.sh
@@ -372,8 +374,46 @@ def cmd_stabs_fixup(args):
     print("\n".join(stabs))
 
 
+RE_REG = re.compile(r"\$\w+")
+_STORE_OPS = {"sb", "sh", "sw", "swl", "swr", "swc1", "swc2"}
+
+
+def _insn_reads(line):
+    """Registers an instruction line reads: every operand of a store, branch,
+    jump or coprocessor move, every operand but the destination otherwise."""
+    parts = line.strip().split(None, 1)
+    if not parts:
+        return set()
+    op = parts[0]
+    regs = [RE_REG.findall(o) for o in (parts[1].split(",") if len(parts) > 1 else [])]
+    if op in _STORE_OPS or op.startswith("b") or op in ("jr", "jalr", "mtc0", "mtc2", "ctc2"):
+        return {r for rs in regs for r in rs}
+    return {r for rs in regs[1:] for r in rs}
+
+
+def _add_div_mflo_nops(out, div_mf):
+    """ASPSX treats the mflo/mfhi that ends its div expansion like a load:
+    when the next instruction reads the quotient it inserts a nop. MINI1 and
+    MINI2 show the shape in 22 open functions and NO function in either image
+    reads a div result directly (2026-09-16), while main, mini3 and the BNS
+    modules do (9 matched main units), so it is per image: images.json
+    "div_mflo_nop". GNU as never inserts it, so it is added here, scanning
+    past labels and directives the way an assembler's hazard check does."""
+    for idx, rd in reversed(div_mf):
+        j = idx + 1
+        while j < len(out):
+            t = out[j].strip()
+            if not t or t.startswith("#") or t.startswith(".") or t.endswith(":"):
+                j += 1
+                continue
+            break
+        if j < len(out) and rd in _insn_reads(out[j]):
+            out.insert(idx + 1, "\tnop")
+
+
 def cmd_expand_macros(_args):
     out, reorder, n = [], True, 0
+    div_mf = []          # (index in out, quotient register) per div expansion
     for line in sys.stdin.read().splitlines():
         if line.strip() in (".set\treorder", ".set reorder"):
             reorder = True
@@ -414,7 +454,10 @@ def cmd_expand_macros(_args):
         if reorder:
             out.append("\t.set\treorder")
         out.append(f"\t{mf}\t{rd}")
+        div_mf.append((len(out) - 1, rd))
         n += 1
+    if div_mf and image_by_key(IMAGE_KEY).get("div_mflo_nop"):
+        _add_div_mflo_nops(out, div_mf)
     sys.stdout.write("\n".join(out) + "\n")
 
 
