@@ -1,6 +1,6 @@
 /*
- * mini2_sprt.h — the GPU sprite packet MINI2.EXE builds through the global
- * packet cursor D_800BCE24, and the 16-byte texture record it reads from.
+ * mini2_sprt.h — MINI2.EXE's global packet cursor D_800BCE24 (a Sprt from
+ * sprt.h), and the 16-byte texture record its sprite builders read from.
  *
  * Every access goes through the global pointer directly: GCC 2.8.1's alias
  * rule lets a char (QImode) store reach any object, so the cursor is reloaded
@@ -10,23 +10,7 @@
 #ifndef MINI2_SPRT_H
 #define MINI2_SPRT_H
 
-typedef struct {
-    u8 tag0;
-    u8 tag1;
-    u8 tag2;
-    u8 len;
-    u8 r0;
-    u8 g0;
-    u8 b0;
-    u8 code;
-    s16 x0;
-    s16 y0;
-    u8 u0;
-    u8 v0;
-    u16 clut;
-    s16 w;
-    s16 h;
-} Sprt;
+#include "sprt.h"
 
 typedef struct {
     s16 unk0;
