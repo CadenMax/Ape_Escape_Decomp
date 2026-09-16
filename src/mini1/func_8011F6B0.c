@@ -1,0 +1,102 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[2];
+    u8 unk2;
+    u8 unk3;
+    u8 pad4[4];
+} Ch;
+
+extern u16 D_800BCEC0;
+extern u16 D_800BCE2C;
+extern s16 D_800BCED4;
+extern s32 D_800BCDCC[2];
+extern s16 D_800BCFBC[2];
+extern s16 D_800BCFB8[2];
+extern u16 D_800BCEAA;
+extern Ch D_80179C28[];
+extern u8 D_80139B38[][8];
+
+void func_8011F6B0(void) {
+    s16 i;
+    s16 ch;
+    s16 sel;
+    s16 vol;
+    s16 att;
+    s16 v;
+    s16 w;
+    s16 idx;
+    s32 mode;
+    s16 t;
+
+    sel = 0;
+    if (!(D_800BCEC0 & 0x400)) {
+        sel = D_800BCE2C;
+    }
+    for (i = 0; i < 2; i++) {
+        ch = i ^ sel;
+        if (D_800BCED4 & D_800BCDCC[ch]) {
+            vol = 0;
+            v = D_800BCFBC[i];
+            att = 0;
+            if (v != 0) {
+                att = v >> 2;
+                if (att >= 0x80) {
+                    att = 0x80;
+                }
+                att += 0x40;
+                if (v < 0x400) {
+                    D_800BCFBC[i] = v - 0x80;
+                    if (D_800BCFBC[i] < 0) {
+                        D_800BCFBC[i] = 0;
+                    }
+                } else {
+                    t = D_800BCFBC[i] - 0x80;
+                    D_800BCFBC[i] = t - ((v - 0x400) >> 3);
+                }
+            }
+            w = D_800BCFB8[i];
+            if (w != 0) {
+                vol = w >> 2;
+                D_800BCFB8[i] = w - 0x80;
+                if (D_800BCFB8[i] < 0) {
+                    D_800BCFB8[i] = 0;
+                }
+            }
+            mode = (D_800BCED4 >> (i * 2)) & 0x300;
+            switch (mode) {
+            case 0x100:
+                vol = vol + (vol >> 2);
+                if (vol < 0) {
+                    vol = 0;
+                }
+                if (vol >= 0x81) {
+                    vol = 0x7F;
+                }
+                idx = vol >> 4;
+                if (idx != 0) {
+                    D_80179C28[i].unk2 = D_80139B38[idx][D_800BCEAA & 7];
+                }
+                if ((u16)(att - 1) < 0x7F) {
+                    att = (att >> 1) + 0x40;
+                }
+                D_80179C28[i].unk3 = att;
+                break;
+            case 0x200:
+                vol = vol + ((vol + att) >> 1);
+                if (vol < 0) {
+                    vol = 0;
+                }
+                if (vol >= 0x81) {
+                    vol = 0x7F;
+                }
+                idx = vol >> 4;
+                if (idx != 0) {
+                    D_80179C28[i].unk2 = D_80139B38[idx][(D_800BCEAA >> 1) & 7];
+                }
+                D_80179C28[i].unk3 = 0;
+                break;
+            }
+        }
+    }
+}
