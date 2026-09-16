@@ -31,10 +31,11 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       <flags>` (or `<gas|maspsx> <-G flag>`), or
                                       one line per src/**/*.c unit (build.sh and
                                       mizuchi.yaml read this); audited assignment
-                                      > gp-relative target (`($gp)` in its asm:
-                                      2.8.1 -O2 -G8, assembler -G8) > 2.8.1
-                                      default > target-asm heuristic (mini3,
-                                      bns.0CF000)
+                                      (incl. the -fno-schedule-insns and gp
+                                      -mno-split-addresses pins) > gp-relative
+                                      target (`($gp)` in its asm: 2.8.1 -O2 -G8,
+                                      assembler -G8) > 2.8.1 default >
+                                      target-asm heuristic (mini3, bns.0CF000)
   check-c [--all-images]              reject new explicit asm/register bindings
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
                                       (a switch function's jump table is placed
@@ -1378,6 +1379,12 @@ CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     # the original left in place). Pinned per function in
     # compiler_assignments.json, never routed by heuristic.
     "nosched1": ("2.8.1", "-O2 -G0 -fno-schedule-insns"),
+    # gp unit with split addresses off: a non-small global's `lui`/`%lo` pair
+    # stays one assembler macro, so cc1's delay-slot filler cannot hoist the
+    # `lui` half into the preceding branch's slot (mini1:8010ED98 wants that
+    # slot empty; the same source under "gp" fills it). Neither 2.7.2 nor a
+    # scheduling flag reproduces it. Pinned per function, never routed.
+    "gp-nosplit": ("2.8.1", "-O2 -G8 -mno-split-addresses"),
 }
 MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
 
@@ -1458,7 +1465,8 @@ def _as_flags_for(name, lines=None, funcs=None):
     into %gp_rel, so a gp unit needs -G8 there too. Everything else keeps -G0,
     which is also what every scalar extern in the 2,900 matched units relies on."""
     cfg = " ".join(_cc_config_for(name, lines, funcs).split())
-    return "-G8" if cfg == " ".join(CC_CONFIG["gp"]) else "-G0"
+    gp_camps = {" ".join(CC_CONFIG[k]) for k in ("gp", "gp-nosplit")}
+    return "-G8" if cfg in gp_camps else "-G0"
 
 
 def cmd_cc_config(args):

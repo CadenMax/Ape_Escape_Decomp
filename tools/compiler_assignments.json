@@ -550,6 +550,25 @@
     }
   },
   "mini1": {
+    "0x8010ED98": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G8",
+        "-mno-split-addresses"
+      ],
+      "assembler": "gas",
+      "evidence": "Native 2.8.1 -G8 byte-identical only with -mno-split-addresses (2026-09-16 hand match): the `beqz` before the D_8014050A load keeps an empty delay slot, which the split-address codegen fills with the hoisted `lui`; 2.7.2 differs by five instructions (frame and load-delay placement)."
+    },
+    "0x8011F054": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "gp-relative allocator (2026-09-16 hand match): native 2.8.1 -G8 matches every instruction, but GNU as places the loop's join label after the load-delay nop and ASPSX 2.79 (maspsx) before it, as for mini1:0x801311D8."
+    },
     "0x8012EFB0": {
       "compiler": "2.8.1",
       "flags": [
@@ -577,15 +596,6 @@
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch mini1:func_80132948; Verified counterpart of main:800A127C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the signed-short clamp."
     },
-    "0x80133A04": {
-      "compiler": "2.8.1",
-      "flags": [
-        "-O2",
-        "-G0"
-      ],
-      "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch mini1:func_80133A04; Verified counterpart of main:800A230C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update."
-    },
     "0x8013395C": {
       "compiler": "2.8.1",
       "flags": [
@@ -595,14 +605,14 @@
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch mini1:func_8013395C; Verified counterpart of main:800A2264; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU writes and two scaled quotients."
     },
-    "0x8011F054": {
+    "0x80133A04": {
       "compiler": "2.8.1",
       "flags": [
         "-O2",
-        "-G8"
+        "-G0"
       ],
-      "assembler": "maspsx",
-      "evidence": "gp-relative allocator (2026-09-16 hand match): native 2.8.1 -G8 matches every instruction, but GNU as places the loop's join label after the load-delay nop and ASPSX 2.79 (maspsx) before it, as for mini1:0x801311D8."
+      "assembler": "gas",
+      "evidence": "docs/matching-notes.md: next easy batch mini1:func_80133A04; Verified counterpart of main:800A230C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update."
     }
   },
   "mini2": {
