@@ -161,4 +161,24 @@ static __inline__ s16 menu_step(u16 *tbl, s16 flag) {
     return 0;
 }
 
+/* The two-digit counter draw shipped standalone as func_80118450 and inlined
+ * by func_80116D74. */
+typedef struct {
+    u8 pad0[6];
+    s16 unk6;
+    s16 unk8;
+    u8 padA[2];
+    s16 unkC;
+    s16 unkE;
+} MenuTxt;
+
+extern MenuTxt D_8012EED4;
+extern void func_80104BA4(MenuTxt *);
+
+static __inline__ void draw_number2(s16 n) {
+    D_8012EED4.unk6 = n / 10 + 0x30;
+    D_8012EED4.unk8 = n % 10 + 0x30;
+    func_80104BA4(&D_8012EED4);
+}
+
 #endif
