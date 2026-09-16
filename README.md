@@ -23,10 +23,10 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 |---|---|---|---|---|---|---|
 | [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,091 | 431 | **79.4%** | [`src/main/`](src/main) |
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,665 | 24 | **79.3%** | [`src/bns/`](src/bns) |
-| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 117 | 190 | **76.2%** | [`src/mini1/`](src/mini1) |
-| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 123 | 183 | **71.7%** | [`src/mini2/`](src/mini2) |
+| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 119 | 190 | **76.7%** | [`src/mini1/`](src/mini1) |
+| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 125 | 183 | **72.1%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 259 | 66 | 69 | **52.1%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,136** | **3,062** | **897** | **77.1%** | |
+| **whole disc** | **2,162,688 B** | **5,136** | **3,066** | **897** | **77.2%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -58,7 +58,7 @@ Ski racing — CRS1-3 courses, SKI.HD/BD, `1ST GRID`…`5TH GRID`.
 
 <sub>266,240 bytes · 403 functions · loads at 0x80100000</sub>
 
-**307 of 403 functions accounted for** — 117 decompiled, 190 linked from the Psy-Q SDK. 96 left to write.
+**309 of 403 functions accounted for** — 119 decompiled, 190 linked from the Psy-Q SDK. 94 left to write.
 
 ![MINI1.EXE progress](.github/progress/bar-mini1.svg)
 
@@ -70,7 +70,7 @@ Boxing — BXSARU.BIN plus the BXFIX/BXTIM/BXSND assets.
 
 <sub>223,232 bytes · 427 functions · loads at 0x80100000</sub>
 
-**306 of 427 functions accounted for** — 123 decompiled, 183 linked from the Psy-Q SDK. 121 left to write.
+**308 of 427 functions accounted for** — 125 decompiled, 183 linked from the Psy-Q SDK. 119 left to write.
 
 ![MINI2.EXE progress](.github/progress/bar-mini2.svg)
 
