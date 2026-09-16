@@ -120,6 +120,7 @@ $APE cc-config --assembler > "$OUT/gen/asconfig.txt"
 mkdir -p "$SRC_DIR"
 SRCS=$(find "$SRC_DIR" -name '*.c' | sort)
 UNITS=()
+ASFLAGS=()          # parallel to UNITS: the per-unit assembler -G (step 3)
 for src in $SRCS; do
     base="$(basename "$src" .c)"
     # set -- splits the config into $1=version, $2..=flags (see mizuchi.yaml)
@@ -135,7 +136,12 @@ for src in $SRCS; do
         $APE stabs-fixup --hide < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.dbg.s"
         mv "$OUT/gen/$base.dbg.s" "$OUT/gen/$base.cc1.s"
     fi
-    assembler=$(awk -v b="$base" '$1==b {print $2; exit}' "$OUT/gen/asconfig.txt")
+    # `<family> <-G flag>`: gp-relative units (cc-config's "gp" camp) need the
+    # ASSEMBLER's -G8 as much as cc1's -- it is what turns a small extern's
+    # `sw $2, sym` into `sw $2, %gp_rel(sym)($gp)`; everything else stays -G0
+    set -- $(awk -v b="$base" '$1==b {print; exit}' "$OUT/gen/asconfig.txt")
+    assembler="$2"; asflags="${3:--G0}"
+    ASFLAGS+=("$asflags")
     if [ "$assembler" = "gas" ]; then
         $APE expand-macros < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.mas.s"
     elif [ "$assembler" = "maspsx" ]; then
@@ -175,9 +181,11 @@ HEADER_S="asm/header.s"
 if [ -f "$OUT/gen/psyq_split.s" ]; then
     "$AS" -EL -march=r3000 -G0 -I include -o "$OUT/obj/psyq_split.o" "$OUT/gen/psyq_split.s"
 fi
+i=0
 for src in $SRCS; do
     base="$(basename "$src" .c)"
     unit="$OUT/gen/${base}_split.s"
+    asflags="${ASFLAGS[$i]}"; i=$((i + 1))
     # stabs has to be lifted out of the instruction stream before it reaches the
     # assembler, or the line stabs cost delay slots and functions grow -- see the
     # subcommand's note. After gen-link, so it also covers what gen-link emits.
@@ -185,7 +193,7 @@ for src in $SRCS; do
         $APE stabs-fixup --show < "$unit" > "$OUT/gen/${base}_split.dbg.s"
         unit="$OUT/gen/${base}_split.dbg.s"
     fi
-    "$AS" -EL -march=r3000 -G0 -I include -o "$OUT/obj/$base.o" "$unit"
+    "$AS" -EL -march=r3000 "$asflags" -I include -o "$OUT/obj/$base.o" "$unit"
 done
 
 # 4. link + flatten to PS-EXE (out-of-image references are synthesized from

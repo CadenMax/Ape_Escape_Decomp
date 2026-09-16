@@ -28,10 +28,13 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       output clear of the instruction stream so it
                                       cannot cost delay slots; APE_DEBUG=1 build.sh
   cc-config [name] [--assembler]      compiler flags or assembler family: `<version>
-                                      <flags>`, or one line per src/**/*.c unit
-                                      (build.sh and mizuchi.yaml read this);
-                                      audited assignment > 2.8.1 default >
-                                      target-asm heuristic (mini3, bns.0CF000)
+                                      <flags>` (or `<gas|maspsx> <-G flag>`), or
+                                      one line per src/**/*.c unit (build.sh and
+                                      mizuchi.yaml read this); audited assignment
+                                      > gp-relative target (`($gp)` in its asm:
+                                      2.8.1 -O2 -G8, assembler -G8) > 2.8.1
+                                      default > target-asm heuristic (mini3,
+                                      bns.0CF000)
   check-c [--all-images]              reject new explicit asm/register bindings
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
                                       (a switch function's jump table is placed
@@ -1037,8 +1040,13 @@ def cmd_gen_link(args):
         items.append(("chunk", pos, end_vram, None))
 
     # ---- linker script ----
-    ld = [
-        "OUTPUT_ARCH(mips)",
+    ld = ["OUTPUT_ARCH(mips)"]
+    gp = image_gp()
+    if gp is not None:
+        # every %gp_rel in a C unit resolves against this (S + A - _gp), and
+        # ld will not guess it for a script without .sdata
+        ld.append(f"_gp = 0x{gp:08X};")
+    ld += [
         f"INCLUDE {BUILD_REL}/gen/undefined.ld",
         "SECTIONS",
         "{",
@@ -1352,6 +1360,24 @@ def cmd_extract_func_asm(args):
 CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     "split": ("2.8.1", "-O2 -G0"),
     "macro": ("2.7.2", "-O2 -G8"),
+    # gp-relative small data. The minigame overlays were linked in the main
+    # EXE's link (their headers carry gp0 = 0 and their entry code never sets
+    # $gp), so their scalar globals live in the shared .sbss and every access
+    # is `lw/sw x, off($gp)`: 82 of mini1's 141 open functions (84% of its
+    # instructions) and 87 of mini2's 175 (67%) -- and not one matched
+    # function anywhere, because -G0 can never emit them (2026-09-16). cc1
+    # -G8 emits `.extern sym, size` for scalars up to 8 bytes and the
+    # ASSEMBLER (also -G8, see _as_flags_for) turns their accesses into
+    # %gp_rel; link.ld defines _gp per image (images.json "gp"). The unit
+    # names each variable by its absolute address (gp + offset), so
+    # gen-undefined defines it and ld resolves the offset.
+    "gp": ("2.8.1", "-O2 -G8"),
+    # first scheduling pass off. Not a compiler camp: 1,923 of the 2,886
+    # matched 2.8.1 units NEED sched1 (audited 2026-09-16), but a handful only
+    # reproduce without it (our sched1 hoists a load above two stores that
+    # the original left in place). Pinned per function in
+    # compiler_assignments.json, never routed by heuristic.
+    "nosched1": ("2.8.1", "-O2 -G0 -fno-schedule-insns"),
 }
 MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
 
@@ -1379,9 +1405,20 @@ def _cc_config_for(name, lines=None, funcs=None):
     assigned = _compiler_assignments().get((IMAGE_KEY, addr_in_name(name)))
     if assigned is not None:
         return f"{assigned[0]} {assigned[1]}"
+    text = _target_asm_text(name, lines, funcs)
+    if re.search(r"\$gp\b", text):   # `off($gp)` loads/stores, `addiu $x, $gp, off`
+        ver, flags = CC_CONFIG["gp"]
+        return f"{ver} {flags}"
     if IMAGE_KEY not in MIXED_CAMP_IMAGES:
         ver, flags = CC_CONFIG["split"]
         return f"{ver} {flags}"
+    ver, flags = CC_CONFIG["split" if _needs_split_codegen(text) else "macro"]
+    return f"{ver} {flags}"
+
+
+def _target_asm_text(name, lines=None, funcs=None):
+    """The function's target asm: the extracted asm/funcs copy when it is
+    still open, else its span of the image dump."""
     per_func = funcs_asm_dir() / f"{name}.s"
     if per_func.exists():
         text = per_func.read_text()
@@ -1402,10 +1439,9 @@ def _cc_config_for(name, lines=None, funcs=None):
                          f"cc-config: {name} has no address suffix")
             p2 = funcs_asm_dir() / f"{key}.s"
             if p2.exists():
-                return _cc_config_for(key, lines, funcs)
+                return p2.read_text()
         text = func_asm_text(lines, funcs[key])
-    ver, flags = CC_CONFIG["split" if _needs_split_codegen(text) else "macro"]
-    return f"{ver} {flags}"
+    return text
 
 
 def _asm_config_for(name, lines=None, funcs=None):
@@ -1417,8 +1453,18 @@ def _asm_config_for(name, lines=None, funcs=None):
     return "gas" if version == "2.8.1" else "maspsx"
 
 
+def _as_flags_for(name, lines=None, funcs=None):
+    """The assembler's -G: it, not cc1, is what turns a small extern's access
+    into %gp_rel, so a gp unit needs -G8 there too. Everything else keeps -G0,
+    which is also what every scalar extern in the 2,900 matched units relies on."""
+    cfg = " ".join(_cc_config_for(name, lines, funcs).split())
+    return "-G8" if cfg == " ".join(CC_CONFIG["gp"]) else "-G0"
+
+
 def cmd_cc_config(args):
-    config_for = _asm_config_for if args.assembler else _cc_config_for
+    def asm_config(name, lines=None, funcs=None):
+        return f"{_asm_config_for(name, lines, funcs)} {_as_flags_for(name, lines, funcs)}"
+    config_for = asm_config if args.assembler else _cc_config_for
     if args.name:
         print(config_for(args.name))
         return
@@ -1825,6 +1871,16 @@ PSYQ_LINK = ROOT / "tools" / "psyq_link.json"
 # describe the MAIN EXE only; everything below reads an image's geometry out of
 # its own PS-EXE header instead, so psyq-match can target the overlays without
 # disturbing the main build path.
+
+def image_gp():
+    """The $gp the selected image's code runs with (tools/images.json "gp"),
+    or None. Only the three minigame overlays and the main EXE have one: main's
+    is its header's gp0; mini1/mini2 inherit it (their headers say 0 and their
+    code never writes $gp -- they were linked inside the main EXE's link and
+    their small data sits in its .sbss); mini3's crt0 sets its own."""
+    v = image_by_key(IMAGE_KEY).get("gp")
+    return int(v, 16) if v else None
+
 
 def image_by_key(key):
     # `bns.<OFFSET>` is one module carved out of the KKIIDDZZ.BNS container.

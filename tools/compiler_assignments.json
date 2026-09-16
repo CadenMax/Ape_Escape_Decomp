@@ -36,6 +36,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.073000:func_8013E3B4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match sequential midpoint stores and signed-short coordinate/step locals."
+    },
+    "0x8013D9C4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-fno-schedule-insns"
+      ],
+      "evidence": "Native 2.8.1 -O2 -G0 reproduces every instruction except the unkE0 load, which our first scheduling pass hoists above the two 0x32 stores; byte-identical with -fno-schedule-insns (2026-09-16, hand match). Not a camp: 1,923 of 2,886 matched 2.8.1 units need sched1."
     }
   },
   "main": {
@@ -369,6 +378,54 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: post-cleanup mini3:func_80112DF8 matches native 2.7.2/GNU and original PsyQ 4.1 compiler + GAS 2.6 port; MASPSX places the loop label before the load-delay nop."
+    },
+    "0x80101E48": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "evidence": "Native 2.7.2/maspsx byte-identical (2026-09-16 hand match). The mixed-camp heuristic sent it to 2.8.1 because storing a data pointer expands `la` into the lui/addiu pair the split-address fingerprint keys on; the 2.7.2 tell is the epilogue (addiu sp before jr ra, nop in the slot)."
+    },
+    "0x80102300": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "evidence": "Native 2.7.2/maspsx byte-identical (2026-09-16 hand match). The mixed-camp heuristic sent it to 2.8.1 because storing a data pointer expands `la` into the lui/addiu pair the split-address fingerprint keys on; the 2.7.2 tell is the epilogue (addiu sp before jr ra, nop in the slot)."
+    },
+    "0x801070B0": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "evidence": "Native 2.7.2/maspsx byte-identical (2026-09-16 hand match). The mixed-camp heuristic sent it to 2.8.1 because storing a data pointer expands `la` into the lui/addiu pair the split-address fingerprint keys on; the 2.7.2 tell is the epilogue (addiu sp before jr ra, nop in the slot)."
+    },
+    "0x80106610": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "evidence": "Native 2.7.2/maspsx byte-identical (2026-09-16 hand match). The mixed-camp heuristic sent it to 2.8.1 because storing a data pointer expands `la` into the lui/addiu pair the split-address fingerprint keys on; the 2.7.2 tell is the epilogue (addiu sp before jr ra, nop in the slot)."
+    },
+    "0x801014C0": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "evidence": "Native 2.7.2/maspsx byte-identical (2026-09-16 hand match). The mixed-camp heuristic sent it to 2.8.1 because storing a data pointer expands `la` into the lui/addiu pair the split-address fingerprint keys on; the 2.7.2 tell is the epilogue (addiu sp before jr ra, nop in the slot)."
+    },
+    "0x80101060": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "evidence": "Native 2.7.2/maspsx byte-identical (2026-09-16 hand match). The mixed-camp heuristic sent it to 2.8.1 because storing a data pointer expands `la` into the lui/addiu pair the split-address fingerprint keys on; the 2.7.2 tell is the epilogue (addiu sp before jr ra, nop in the slot)."
     }
   },
   "bns.00E000": {
@@ -827,6 +884,28 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.062800:func_80142840; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 300 target bytes with paired-object updates and indexing the adjacent object as index plus one."
+    }
+  },
+  "bns.01D800": {
+    "0x80137D1C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-fno-schedule-insns"
+      ],
+      "evidence": "Native 2.8.1 -O2 -G0 reproduces every instruction except the RECT/prim ordering before the func_8002B3A0 call, which our first scheduling pass reorders; byte-identical with -fno-schedule-insns (2026-09-16, hand match). See bns.073000:0x8013D9C4."
+    }
+  },
+  "bns.02D000": {
+    "0x80137D48": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-fno-schedule-insns"
+      ],
+      "evidence": "Native 2.8.1 -O2 -G0 reproduces every instruction except the RECT/prim ordering before the func_8002B3A0 call, which our first scheduling pass reorders; byte-identical with -fno-schedule-insns (2026-09-16, hand match). See bns.073000:0x8013D9C4. Identical body to bns.01D800:0x80137D1C."
     }
   }
 }

@@ -12,7 +12,11 @@
     "",
     "Only `main` is built. An overlay becomes buildable once ape.py stops assuming a",
     "single image (one orig/, one asm/800.s, one address range) and -- for the BNS --",
-    "once its per-module load addresses are recovered."
+    "once its per-module load addresses are recovered.",
+    "`gp` is the $gp register value the image's code runs with, for the gp-relative",
+    "(%gp_rel) accesses of C units: main's is its header's gp0; MINI1/MINI2 carry gp0 = 0",
+    "and never write $gp, so they run with main's (they were linked inside the main",
+    "EXE's link and their scalar globals live in its .sbss); MINI3's crt0 sets its own."
   ],
   "images": [
     {
@@ -31,7 +35,8 @@
       "funcs_exact": true,
       "status": "building — byte-identical",
       "grid": true,
-      "notes": "asm/800.s is the ground-truth disassembly; build.sh verifies the sha1 every build."
+      "notes": "asm/800.s is the ground-truth disassembly; build.sh verifies the sha1 every build.",
+      "gp": "0x800BCD20"
     },
     {
       "key": "bns",
@@ -67,7 +72,8 @@
       "funcs_exact": false,
       "status": "SDK linked",
       "grid": false,
-      "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked."
+      "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked.",
+      "gp": "0x800BCD20"
     },
     {
       "key": "mini2",
@@ -85,7 +91,8 @@
       "funcs_exact": false,
       "status": "SDK linked",
       "grid": false,
-      "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself, and this is now where the cheap matches are. Measured 2026-08-24 over the functions the picker will actually accept: MINI2's eligible pool is 197 functions, median 81 instructions, 44 of them under 25 — against the main EXE's 20 eligible, median 528, none under 100. Comparing FULL function-size distributions misleads (MINI2's overall median really is longer than the main EXE's); what matters is the open pool after the picker's guards drop jump tables and hand-asm. The first batch here went 10/20 the same day a main-EXE batch went 1/15."
+      "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself, and this is now where the cheap matches are. Measured 2026-08-24 over the functions the picker will actually accept: MINI2's eligible pool is 197 functions, median 81 instructions, 44 of them under 25 — against the main EXE's 20 eligible, median 528, none under 100. Comparing FULL function-size distributions misleads (MINI2's overall median really is longer than the main EXE's); what matters is the open pool after the picker's guards drop jump tables and hand-asm. The first batch here went 10/20 the same day a main-EXE batch went 1/15.",
+      "gp": "0x800BCD20"
     },
     {
       "key": "mini3",
@@ -103,7 +110,8 @@
       "funcs_exact": false,
       "status": "SDK linked",
       "grid": false,
-      "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked."
+      "notes": "Self-contained PS-EXE, load address known. Remaining work is the game code itself — and note its functions are NOT smaller than the main EXE's (MINI2's median function is longer): what the minigames offer is an undrained easy tail, since the main EXE's sub-25-instruction functions have all been picked.",
+      "gp": "0x80118CA8"
     }
   ]
 }
