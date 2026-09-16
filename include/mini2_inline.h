@@ -41,4 +41,124 @@ static __inline__ s32 dist2d(s32 x, s32 y) {
     return (D_8012D108[(y << 10) / x] * x) >> 10;
 }
 
+/*
+ * The sequencer object's command stream (func_8010A3CC parses its header) and
+ * the `read until a non-negative word` step, inlined by func_8010A02C and also
+ * shipped standalone as func_8010A31C: the 0x8100 command ends the stream
+ * (returns 1), 0x80xx sets unk3BC, any other negative word skips forward.
+ */
+typedef struct {
+    u8 pad0[2];
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    u8 padA[0x42];
+    s32 unk4C;
+    u8 pad50[0x1CC];
+    s16 unk21C;
+    s16 unk21E;
+    s16 unk220;
+    u8 pad222[0x106];
+    s16 unk328;
+    s16 unk32A;
+    u8 pad32C[8];
+    s32 unk334;
+    u8 pad338[0x2A];
+    s16 unk362;
+    u8 pad364[0x3C];
+    s16 unk3A0;
+    s16 unk3A2;
+    u8 pad3A4[0xC];
+    u8 *unk3B0;
+    s16 unk3B4;
+    u8 pad3B6[2];
+    u16 *unk3B8;
+    s16 unk3BC;
+} SeqObj;
+
+extern u8 *D_800BCE80;
+
+static __inline__ s32 seq_next(SeqObj *o) {
+    s16 v;
+
+    v = *o->unk3B8++;
+    while (v < 0) {
+        switch (v & 0xFF00) {
+        default:
+            o->unk3B8 += v;
+            break;
+        case 0x8100:
+            o->unk3B8 -= 2;
+            return 1;
+        case 0x8000:
+            o->unk3BC = v & 0xFF;
+            break;
+        }
+        v = *o->unk3B8++;
+    }
+    o->unk3B0 = D_800BCE80 + ((s32 *)D_800BCE80)[v];
+    return 0;
+}
+
+/*
+ * The menu cursor step shipped standalone as func_801182B8 and inlined by
+ * func_801168C0 (the game's header declared it inline): advance the frame
+ * counter, move the cursor with the pad, clamp it to the table's entry count,
+ * draw the cursor and report -1 when a confirm/cancel button fired.
+ */
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} MenuRect;
+
+extern u8 *D_800BCE4C;
+extern s32 D_800BCE88;
+extern s16 D_800BCF30;
+extern s16 D_800BCF32;
+extern void func_80114F98(MenuRect *, u8 *, s32);
+extern void func_80112038(s32);
+extern void func_801154EC(u16 *, s32, MenuRect *);
+
+static __inline__ s16 menu_step(u16 *tbl, s16 flag) {
+    MenuRect r;
+    s16 old;
+    s16 n;
+    s16 k;
+
+    D_800BCF32++;
+    old = D_800BCF30;
+    n = tbl[0];
+    if (D_800BCE88 & 0x1000) {
+        D_800BCF30--;
+    }
+    if (D_800BCE88 & 0x4000) {
+        D_800BCF30++;
+    }
+    if (D_800BCF30 < 0) {
+        D_800BCF30 = 0;
+    }
+    if (D_800BCF30 >= n) {
+        D_800BCF30 = n - 1;
+    }
+    if (old != D_800BCF30) {
+        func_80112038(1);
+    }
+    k = -1;
+    if (*(s32 *)tbl != 1) {
+        k = D_800BCF32;
+    }
+    func_801154EC(tbl, k, &r);
+    if (flag) {
+        func_80114F98(&r, D_800BCE4C + 0x38, 0xF);
+    }
+    if (D_800BCE88 & 0x860) {
+        func_80112038(2);
+        return -1;
+    }
+    return 0;
+}
+
 #endif
