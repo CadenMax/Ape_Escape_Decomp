@@ -25,9 +25,11 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
   expand-macros                       stdin->stdout asm filter (period-correct gas
                                       div traps + `move`, the two nops between an
                                       mflo/mfhi and a directly following mult/div
-                                      that gas 2.42 omits, plus the ASPSX nop after
-                                      a div's mflo where images.json says
-                                      div_mflo_nop); the cc1 2.8.1 pipeline
+                                      that gas 2.42 omits, plus, where images.json
+                                      says so, the ASPSX nop after a div's mflo
+                                      (div_mflo_nop) and the load-delay nop placed
+                                      after a label rather than before it
+                                      (load_nop_after_label)); the cc1 2.8.1 pipeline
   stabs-fixup                         stdin->stdout asm filter: hoist cc1 -gstabs+
                                       output clear of the instruction stream so it
                                       cannot cost delay slots; APE_DEBUG=1 build.sh
@@ -447,6 +449,45 @@ def _add_hilo_nops(out):
         i += 1
 
 
+_LOAD_OPS = {"lw", "lh", "lhu", "lb", "lbu", "lwl", "lwr", "lwc2", "mfc2", "cfc2"}
+
+
+def _add_label_load_nops(out):
+    """MINI1/MINI2's assembler inserts a load-delay nop in front of the
+    consuming instruction, so when a label sits between the load and its
+    consumer the nop lands after the label; GNU as puts it before the label,
+    which moves every branch to that label one instruction later (mini2
+    func_8010D8FC assembled to the same bytes but for one jump target).
+    Survey 2026-09-16: 33 such sites in MINI1/MINI2, every one nop-after-
+    label; the 26 in BNS and MINI3 are all nop-before-label, so it is per
+    image: images.json "load_nop_after_label". With the nop already in place
+    GNU as sees no hazard and adds nothing of its own."""
+    i = 0
+    while i < len(out):
+        parts = out[i].split()
+        if parts and parts[0] in _LOAD_OPS and len(parts) > 1:
+            rd = parts[1].split(",")[0]
+            j, labels = i + 1, 0
+            while j < len(out):
+                t = out[j].strip()
+                if not t or t.startswith("#"):
+                    j += 1
+                    continue
+                if t.endswith(":"):
+                    labels += 1
+                    j += 1
+                    continue
+                if t.startswith("."):
+                    j += 1
+                    continue
+                break
+            if (labels and j < len(out) and out[j].split()[0] != "nop"
+                    and rd in _insn_reads(out[j])):
+                out.insert(j, "\tnop")
+                i = j
+        i += 1
+
+
 def cmd_expand_macros(_args):
     out, reorder, n = [], True, 0
     div_mf = []          # (index in out, quotient register) per div expansion
@@ -495,6 +536,8 @@ def cmd_expand_macros(_args):
     if div_mf and image_by_key(IMAGE_KEY).get("div_mflo_nop"):
         _add_div_mflo_nops(out, div_mf)
     _add_hilo_nops(out)
+    if image_by_key(IMAGE_KEY).get("load_nop_after_label"):
+        _add_label_load_nops(out)
     sys.stdout.write("\n".join(out) + "\n")
 
 
