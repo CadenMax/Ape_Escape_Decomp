@@ -91,3 +91,30 @@
         "mfc2   %1, $26;"                           \
         "mfc2   %2, $27"                            \
         : "=r"( r0 ), "=r"( r1 ), "=r"( r2 ) )
+
+/* SZ3 (data reg 19) and SXY2 (data reg 14) read into a general-purpose register after
+ * an rtps: the vendored headers only store them to memory (gte_stsz3 / gte_stsxy2).
+ * MINI2's func_8010C1C8 sizes a billboard from them (2026-09-16). */
+#define gte_ReadSZ3( r0 ) __asm__ volatile ( \
+        "mfc2   %0, $19"                     \
+        : "=r"( r0 ) )
+
+/* The same read with the destination also named as an input ("0"), which keeps
+ * the variable live around the loop it sits in. MINI1's func_8010C6D0 needs the
+ * register pressure that creates (z pinned in $a2, the height-map base pushed
+ * to $s0); the plain form lets z take $v0 and shifts every register after it. */
+#define gte_ReadSZ3_io( r0 ) __asm__ volatile ( \
+        "mfc2   %0, $19"                        \
+        : "=r"( r0 ) : "0"( r0 ) )
+
+#define gte_ReadSXY2( r0 ) __asm__ volatile ( \
+        "mfc2   %0, $14"                      \
+        : "=r"( r0 ) )
+
+/* Both rtps results at once, with the trailing hazard nop the original carries
+ * before the first use (MINI2 func_8010C1C8). */
+#define gte_ReadSZ3SXY2( r0, r1 ) __asm__ volatile ( \
+        "mfc2   %0, $19;"                            \
+        "mfc2   %1, $14;"                            \
+        "nop"                                        \
+        : "=r"( r0 ), "=r"( r1 ) )
