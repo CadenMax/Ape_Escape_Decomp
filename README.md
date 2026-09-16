@@ -24,9 +24,9 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 | [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,091 | 431 | **79.4%** | [`src/main/`](src/main) |
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,665 | 24 | **79.3%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 104 | 190 | **73.0%** | [`src/mini1/`](src/mini1) |
-| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 105 | 183 | **67.4%** | [`src/mini2/`](src/mini2) |
+| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 106 | 183 | **67.7%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 259 | 66 | 69 | **52.1%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,136** | **3,031** | **897** | **76.5%** | |
+| **whole disc** | **2,162,688 B** | **5,136** | **3,032** | **897** | **76.5%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -70,7 +70,7 @@ Boxing — BXSARU.BIN plus the BXFIX/BXTIM/BXSND assets.
 
 <sub>223,232 bytes · 427 functions · loads at 0x80100000</sub>
 
-**288 of 427 functions accounted for** — 105 decompiled, 183 linked from the Psy-Q SDK. 139 left to write.
+**289 of 427 functions accounted for** — 106 decompiled, 183 linked from the Psy-Q SDK. 138 left to write.
 
 ![MINI2.EXE progress](.github/progress/bar-mini2.svg)
 
