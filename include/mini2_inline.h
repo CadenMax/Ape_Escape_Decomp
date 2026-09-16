@@ -181,4 +181,36 @@ static __inline__ void draw_number2(s16 n) {
     func_80104BA4(&D_8012EED4);
 }
 
+/* One frame of the menu screens: shipped standalone as func_80118140 and
+ * inlined into func_80116B00's loops. The unit declares D_800BCE04 itself
+ * (func_80116B00 reads it signed) and defines MINI2_FRAME_STEP_A before the
+ * include; other units never see this helper. */
+#ifdef MINI2_FRAME_STEP_A
+extern u8 *D_800BCE8C;
+extern u8 *D_800BCE90;
+extern s16 D_800BCF46;
+extern void func_801135E8(s32);
+extern void func_80119B08(u8 *, s32);
+extern void func_80114818(void);
+extern void func_8010BC14(void);
+extern void func_801027E0(s32, s32);
+extern void func_8010C420(s32);
+extern void func_80104D08(s32);
+extern void func_8011C408(u8 *, u8 *, u8 *);
+
+static __inline__ s32 frame_step_a(void) {
+    func_801135E8(1);
+    func_80119B08(D_800BCE8C, 0x400);
+    func_80119B08(D_800BCE90, 0x400);
+    D_800BCE04 &= 0xDFFF;
+    func_80114818();
+    func_8010BC14();
+    func_801027E0(D_800BCF46, 2);
+    func_8010C420(D_800BCF46);
+    func_80104D08(D_800BCF46);
+    func_8011C408(D_800BCE4C + 0x10, D_800BCE8C, D_800BCE8C + 0xBFC);
+    return 0;
+}
+#endif
+
 #endif
