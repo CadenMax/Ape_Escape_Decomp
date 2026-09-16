@@ -28,10 +28,15 @@ LD="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-ld"
 OBJCOPY="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-objcopy"
 NM="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-nm"
 UV="${UV:-$HOME/.local/bin/uv}"
-PY312="$("$UV" python find 3.12 2>/dev/null || true)"   # maspsx needs python >= 3.10
+# setup_toolchain.sh installs this pinned runtime. Prefer it over asking uv to
+# probe its cache; the latter is unnecessary and fails in restricted shells.
+PY312="${PY312:-$APE_TOOLS/pybin/python3}"
+if [ ! -e "$PY312" ] && [ -e "$UV" ]; then
+    PY312="$("$UV" python find 3.12 2>/dev/null || true)"
+fi
 MASPSX="$APE_TOOLS/maspsx/maspsx.py"
 for tool in "$APE_TOOLS/gcc-2.7.2-psx/cc1" "$APE_TOOLS/gcc-2.8.1-psx/cc1" \
-            "$AS" "$LD" "$OBJCOPY" "$NM" "$UV" "$PY312" "$MASPSX"; do
+            "$AS" "$LD" "$OBJCOPY" "$NM" "$PY312" "$MASPSX"; do
     [ -e "$tool" ] || { echo "error: missing toolchain component: $tool" >&2
                         echo "run: bash tools/setup_toolchain.sh" >&2; exit 1; }
 done
