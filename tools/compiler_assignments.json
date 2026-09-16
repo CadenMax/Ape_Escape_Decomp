@@ -426,6 +426,15 @@
         "-G8"
       ],
       "evidence": "Native 2.7.2/maspsx byte-identical (2026-09-16 hand match). The mixed-camp heuristic sent it to 2.8.1 because storing a data pointer expands `la` into the lui/addiu pair the split-address fingerprint keys on; the 2.7.2 tell is the epilogue (addiu sp before jr ra, nop in the slot)."
+    },
+    "0x8010F6BC": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "Native 2.7.2 byte-identical through GNU as (2026-09-16 hand match): the jal delay slot holds the second half of the expanded `sw $0, sym` macro, which gas fills in reorder mode and maspsx replaces with a nop; the mixed-camp heuristic had picked 2.8.1 on the expanded `la`."
     }
   },
   "bns.00E000": {
@@ -585,6 +594,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch mini1:func_8013395C; Verified counterpart of main:800A2264; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU writes and two scaled quotients."
+    },
+    "0x8011F054": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "gp-relative allocator (2026-09-16 hand match): native 2.8.1 -G8 matches every instruction, but GNU as places the loop's join label after the load-delay nop and ASPSX 2.79 (maspsx) before it, as for mini1:0x801311D8."
     }
   },
   "mini2": {

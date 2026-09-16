@@ -152,7 +152,10 @@ for src in $SRCS; do
         # func_80012358 before anyone looked. mizuchi.yaml's compilerScript has
         # carried this redirect since the Speed Freaks hang; build.sh never did,
         # and only ever ran interactively, where stdin is already at EOF.
-        "$PY312" "$MASPSX" --aspsx-version=2.79 "$OUT/gen/$base.cc1.s" < /dev/null > "$OUT/gen/$base.mas.s"
+        # a gp unit needs its small-data macros left for the assembler's -G8;
+        # maspsx otherwise expands them as if -G0 (see cc-config's "gp" camp)
+        maspsx_g=(); [ "$asflags" = "-G8" ] && maspsx_g=(--dont-force-G0)
+        "$PY312" "$MASPSX" --aspsx-version=2.79 ${maspsx_g[@]+"${maspsx_g[@]}"} "$OUT/gen/$base.cc1.s" < /dev/null > "$OUT/gen/$base.mas.s"
     else
         echo "error: unknown assembler for $base: $assembler" >&2
         exit 1
