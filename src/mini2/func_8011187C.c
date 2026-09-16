@@ -1,0 +1,46 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[8];
+    s32 off[1];
+} Hdr;
+
+extern s16 D_800BCEBC;
+extern s16 D_800BCEBE;
+extern s16 D_800BCEC4;
+extern s16 D_800BCEC6;
+extern u16 D_800BCEC8;
+extern Hdr *D_800BCEB8;
+extern void func_80128820(s32, s32);
+extern s16 func_80127BF4(s32);
+extern void func_801209D8(s32);
+extern s16 func_801279C0(s32, u8 *);
+extern void func_80128780(s32);
+extern s16 func_801280E0(s32, s32);
+
+void func_8011187C(s16 arg0) {
+    s16 r;
+
+    if (D_800BCEBC >= 0) {
+        func_80128820(D_800BCEBC, 0);
+        while (func_80127BF4(D_800BCEBC) < 0) {
+            func_801209D8(0);
+        }
+    }
+    D_800BCEC8 = 0x1C00;
+    D_800BCEC6 = 0;
+    if (arg0 >= 0) {
+        D_800BCEBE = arg0;
+        do {
+            r = func_801279C0(D_800BCEC4, (u8 *)D_800BCEB8 + ((s32 *)D_800BCEB8)[arg0 + 2]);
+            D_800BCEBC = r;
+        } while (r < 0);
+        func_80128780(r);
+        while (func_801280E0(D_800BCEBC, (s16)D_800BCEC8 >> 7) < 0) {
+            func_801209D8(0);
+        }
+    } else {
+        D_800BCEBC = -1;
+        D_800BCEBE = -1;
+    }
+}
