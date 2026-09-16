@@ -1,0 +1,20 @@
+#include "ctx.h"
+
+extern s16 D_800BCF22;
+extern s16 D_800BCF20;
+extern s16 D_8014050A[];
+
+void func_8010ED98(void) {
+    D_800BCF22++;
+    if (D_800BCF22 >= 5) {
+        D_800BCF22 = 0;
+    }
+    if (D_800BCF20 != 0) {
+        if (D_8014050A[0] == 0) {
+            D_800BCF20 -= 0x10;
+            if (D_800BCF20 < 0) {
+                D_800BCF20 = 0;
+            }
+        }
+    }
+}
