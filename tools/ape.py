@@ -23,7 +23,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       (spimdisasm), --verify proves it
                                       reassembles byte-identical
   expand-macros                       stdin->stdout asm filter (period-correct gas
-                                      div traps + `move`, plus the ASPSX nop after
+                                      div traps + `move`, the two nops between an
+                                      mflo/mfhi and a directly following mult/div
+                                      that gas 2.42 omits, plus the ASPSX nop after
                                       a div's mflo where images.json says
                                       div_mflo_nop); the cc1 2.8.1 pipeline
   stabs-fixup                         stdin->stdout asm filter: hoist cc1 -gstabs+
@@ -411,6 +413,40 @@ def _add_div_mflo_nops(out, div_mf):
             out.insert(idx + 1, "\tnop")
 
 
+_HILO_WRITE_OPS = {"mult", "multu", "div", "divu", "mthi", "mtlo"}
+
+
+def _add_hilo_nops(out):
+    """The R3000 leaves an mflo/mfhi result undefined when a mult/div issues
+    within the next two slots, and the game's assembler padded that gap in
+    every image: of the 400+ mult/div sites that follow an mflo/mfhi on the
+    disc none is closer than two slots (survey 2026-09-16). GNU as 2.42 pads
+    only the one-apart case (`mflo; x; div` gets its nop) and lets a directly
+    following mult/div through untouched, so the back-to-back case is padded
+    here. Directives are skipped, a label ends the scan, and nops already in
+    the gap count towards the two."""
+    i = 0
+    while i < len(out):
+        parts = out[i].split()
+        if parts and parts[0] in ("mflo", "mfhi"):
+            j, nops = i + 1, 0
+            while j < len(out):
+                t = out[j].strip()
+                if not t or t.startswith("#") or t.startswith("."):
+                    j += 1
+                    continue
+                if t == "nop":
+                    nops += 1
+                    j += 1
+                    continue
+                break
+            if (j < len(out) and not out[j].strip().endswith(":")
+                    and out[j].split()[0] in _HILO_WRITE_OPS and nops < 2):
+                out[i + 1:i + 1] = ["\tnop"] * (2 - nops)
+                i += 2 - nops
+        i += 1
+
+
 def cmd_expand_macros(_args):
     out, reorder, n = [], True, 0
     div_mf = []          # (index in out, quotient register) per div expansion
@@ -458,6 +494,7 @@ def cmd_expand_macros(_args):
         n += 1
     if div_mf and image_by_key(IMAGE_KEY).get("div_mflo_nop"):
         _add_div_mflo_nops(out, div_mf)
+    _add_hilo_nops(out)
     sys.stdout.write("\n".join(out) + "\n")
 
 
