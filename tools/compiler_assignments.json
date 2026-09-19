@@ -480,6 +480,15 @@
       ],
       "assembler": "maspsx",
       "evidence": "Native GCC 2.7.2 -O2 -G8 + MASPSX 2.79 matches all 240 bytes of viewport and drawing-environment setup. Fixed-source native 2.8.1/GNU and 2.7.2/GNU comparisons move the epilogue stack adjustment into the return delay slot and emit 236 bytes. Complete MINI3 image verification retains the original SHA-1. Historical Windows compiler execution remains unavailable on this host; no new original-tool audit is claimed."
+    },
+    "0x80104390": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Fixed-source native GCC 2.7.2 -O2 -G8 + MASPSX 2.79 matches all 128 bytes of paired color setup. Native 2.8.1/GNU emits 128 bytes with 42 byte differences; native 2.7.2/GNU emits 124 bytes by filling the return delay slot. Historical Windows compiler execution remains unavailable; this records native fixed-source comparisons rather than a new original-tool audit."
     }
   },
   "bns.00E000": {
