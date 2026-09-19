@@ -930,6 +930,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.0A3000:func_80140C00; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the coordinate save, flags update and two optional task-entry assignments."
+    },
+    "0x8013F1F4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "docs/matching-notes.md: 2026-09-19 individual matches. Native GCC 2.8.1 plus MASPSX 2.79 reproduces all 176 target bytes. GNU as schedules the final halfword store into the return delay slot and emits 172 bytes; MASPSX preserves the target store/jr/nop sequence. No instruction rewriting or boundary changes."
     }
   },
   "bns.062800": {
