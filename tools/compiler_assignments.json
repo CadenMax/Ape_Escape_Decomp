@@ -489,6 +489,15 @@
       ],
       "assembler": "maspsx",
       "evidence": "Fixed-source native GCC 2.7.2 -O2 -G8 + MASPSX 2.79 matches all 128 bytes of paired color setup. Native 2.8.1/GNU emits 128 bytes with 42 byte differences; native 2.7.2/GNU emits 124 bytes by filling the return delay slot. Historical Windows compiler execution remains unavailable; this records native fixed-source comparisons rather than a new original-tool audit."
+    },
+    "0x80101514": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Native GCC 2.7.2 -O2 -G8 + MASPSX 2.79 matches all 144 bytes of two-channel setup and polling. Fixed-source native compiler/GNU assembler alternatives fill the return delay slot and differ from the original. Historical Windows compiler execution remains unavailable; this records native fixed-source comparisons, not a new original-tool audit."
     }
   },
   "bns.00E000": {
