@@ -829,6 +829,15 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.037800:func_8013F56C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the side-dependent position offset; initializing the position pointer before fixed-point offsets reproduces scheduling."
+    },
+    "0x80140760": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-fno-schedule-insns"
+      ],
+      "evidence": "docs/matching-notes.md: 2026-09-19 counterpart matches. Instruction-identical to bns.073000:0x8013D9C4 except its overlay-local call target. Uses the same audited scheduling assignment; default -O2 -G0 changes the unkE0 load and 0x32 temporary allocation at +0x40. Complete-image verification with -fno-schedule-insns is byte-identical."
     }
   },
   "bns.0B9000": {
