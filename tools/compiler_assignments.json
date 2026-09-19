@@ -306,6 +306,15 @@
       ],
       "assembler": "maspsx",
       "evidence": "Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, branch layout and size)."
+    },
+    "0x8005BF10": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Native GCC 2.8.1 with MASPSX 2.79 reproduces all 128 target bytes. GNU as emits 124 bytes with different delay-slot scheduling. Verified by complete-image relink and unchanged report-diff; no instruction rewriting or boundary changes."
     }
   },
   "mini3": {
