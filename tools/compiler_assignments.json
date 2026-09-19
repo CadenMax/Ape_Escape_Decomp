@@ -462,6 +462,15 @@
       ],
       "assembler": "gas",
       "evidence": "Native 2.7.2 byte-identical through GNU as (2026-09-16 hand match): the jal delay slot holds the second half of the expanded `sw $0, sym` macro, which gas fills in reorder mode and maspsx replaces with a nop; the mixed-camp heuristic had picked 2.8.1 on the expanded `la`."
+    },
+    "0x801011B0": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Native GCC 2.7.2 + MASPSX 2.79 matches all 228 bytes of the four viewport setup calls. Fixed-source comparisons: native 2.8.1/GNU and native 2.7.2/GNU emit 224 bytes by filling the return delay slot; native 2.7.2/MASPSX preserves the original stack adjustment before jr. Historical Windows compiler execution remains unavailable on this host; this is native fixed-source evidence, not a new original-tool audit."
     }
   },
   "bns.00E000": {
