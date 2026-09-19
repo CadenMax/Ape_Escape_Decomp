@@ -507,6 +507,15 @@
       ],
       "assembler": "maspsx",
       "evidence": "Fixed-source native GCC 2.7.2 -O2 -G8 + MASPSX 2.79 matches all 132 bytes of the descending primitive loop. Native 2.8.1/GNU and 2.7.2/GNU emit 128 bytes, filling the return delay slot. Historical Windows compiler execution is unavailable on this host; this is native fixed-source evidence, not a new original-tool audit."
+    },
+    "0x80102BCC": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Fixed-source native GCC 2.7.2 -O2 -G8 + MASPSX 2.79 matches all 132 bytes of the setup and descending primitive loop. Native 2.8.1/GNU and 2.7.2/GNU emit 128 bytes, filling the return delay slot. Historical Windows compiler execution is unavailable on this host; this is native fixed-source evidence, not a new original-tool audit."
     }
   },
   "bns.00E000": {
