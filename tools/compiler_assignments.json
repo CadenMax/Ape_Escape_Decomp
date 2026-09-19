@@ -315,6 +315,15 @@
       ],
       "assembler": "maspsx",
       "evidence": "Native GCC 2.8.1 with MASPSX 2.79 reproduces all 128 target bytes. GNU as emits 124 bytes with different delay-slot scheduling. Verified by complete-image relink and unchanged report-diff; no instruction rewriting or boundary changes."
+    },
+    "0x8004B8A0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "Native GCC 2.8.1 with MASPSX 2.79 reproduces all 116 target bytes. GNU as moves the final vector-copy store into the return delay slot and emits 112 bytes. Complete-image relink verified with unchanged report-diff; no instruction rewriting or boundary changes."
     }
   },
   "mini3": {
