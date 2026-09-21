@@ -595,6 +595,15 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.7.2 -O2 -G8 + GNU as matches all 192 bytes of the two libgpu-style image wrappers (2026-09-21 hand match). Native 2.8.1/GNU, which the mixed-camp heuristic selects because of the la-expanded string address, schedules the `lui` of D_80116440 ahead of the `addu a1,s0` argument copy (4 instructions differ); 2.7.2/MASPSX leaves both return delay slots empty (200 bytes)."
+    },
+    "0x80108E60": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.7.2 (the 'macro' camp) + GNU as matches the whole function; the heuristic routes it to 2.8.1, which differs by three instructions -- the indirect call's two zero arguments become one register copy there, and the table pointer's lui is scheduled one slot later. 2026-09-21 hand match."
     }
   },
   "bns.00E000": {
@@ -1256,6 +1265,35 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (8-slot projectile update loop: the target hoists the address halves of the projectile and actor tables and turns the slot pointer into a giv). Under the default -O2 -G0 the same source fails (the default emits 117 instructions for 119): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
+    }
+  },
+  "bns.0CF000": {
+    "0x80136158": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.7.2 (the 'macro' camp) with GNU as, not the ASPSX emulation this segment's matched units use: the heuristic routes its unmatched functions to 2.8.1, which differs, and under maspsx the GPU-register writes come out one instruction long. 2026-09-21 hand match."
+    },
+    "0x801363A4": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.7.2 (the 'macro' camp) with GNU as, not the ASPSX emulation this segment's matched units use: the heuristic routes its unmatched functions to 2.8.1, which differs, and under maspsx the GPU-register writes come out one instruction long. 2026-09-21 hand match."
+    },
+    "0x80136434": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.7.2 (the 'macro' camp) with GNU as, not the ASPSX emulation this segment's matched units use: the heuristic routes its unmatched functions to 2.8.1, which differs, and under maspsx the GPU-register writes come out one instruction long. 2026-09-21 hand match."
     }
   }
 }
