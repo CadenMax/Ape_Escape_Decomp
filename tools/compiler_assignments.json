@@ -678,6 +678,15 @@
       ],
       "assembler": "maspsx",
       "evidence": "Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, frame restore before jr)."
+    },
+    "0x80142510": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.7.2 (the 'macro' camp) with GNU as: the five resets reach their globals through the assembler's $at macro, not compiler-emitted lui/%lo pairs, and 2.8.1 also lays the two return values out the other way round. 2026-09-21 hand match."
     }
   },
   "bns.082800": {
