@@ -393,6 +393,16 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 324 bytes (sound table scan (main copy of mini1:80134BE0): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default emits 80 instructions for 81): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
+    },
+    "0x8007F46C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the cheat-code loop's two invariant constants, 0x31 and 0x63, stay in $t2/$t1 across it). Under the default -O2 -G0 the same source rematerializes both inside each switch arm, four instructions more: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
     }
   },
   "mini3": {
@@ -783,6 +793,26 @@
       ],
       "assembler": "gas",
       "evidence": "heap free (func_8011F198): the panic store `sh $zero,D_801FFFFF` stays an assembler macro at each site ($at lui/sh) inside goto-built loops; the split camp hoists one lui out of the loop"
+    },
+    "0x8011F0D4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G8",
+        "-mno-split-addresses"
+      ],
+      "assembler": "gas",
+      "evidence": "gp unit whose heap-panic store reaches D_801FFFFF through the assembler's $at macro, not a compiler-emitted lui/%lo pair; identical source and flags apart from -mno-split-addresses differ by three instructions (2026-09-21 hand match, twin of the already-pinned mini1:0x8011F198)."
+    },
+    "0x8011F244": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G8",
+        "-mno-split-addresses"
+      ],
+      "assembler": "gas",
+      "evidence": "gp unit whose heap-panic store reaches D_801FFFFF through the assembler's $at macro, not a compiler-emitted lui/%lo pair; identical source and flags apart from -mno-split-addresses differ by three instructions (2026-09-21 hand match, twin of the already-pinned mini1:0x8011F198)."
     }
   },
   "mini2": {
