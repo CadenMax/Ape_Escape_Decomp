@@ -343,6 +343,16 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 320 bytes (a mode getter plus the 24-voice status mask: the target hoists the single-use `slti mode,2` and `li 2` of the switch tree out of the loop). Under the default -O2 -G0 the same source fails (35 of 80 instructions differ): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
+    },
+    "0x8009EF08": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 568 bytes (sound-sequence setup: the target hoists single-use loop invariants that the default leaves inside). Under the default -O2 -G0 the same source fails (the default emits 141 instructions for 142): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
     }
   },
   "mini3": {
