@@ -859,6 +859,16 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.06B800:func_8013FDD0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match chained coordinate assignments and conditional effect rendering."
+    },
+    "0x80140CAC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the same projectile update loop as bns.030000:8013DA94). Under the default -O2 -G0 the same source fails (the default emits 117 instructions for 119): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
     }
   },
   "bns.098000": {
