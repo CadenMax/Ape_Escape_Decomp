@@ -1,0 +1,22 @@
+#include "ctx.h"
+
+typedef struct UnkStruct8005CC78 {
+    u8 unk0[0x24];
+} UnkStruct8005CC78;
+
+extern void func_8007D240(void *, void *, s32);
+extern void func_8007D2FC(void *, void (*)(void));
+extern void func_8005CBBC(void);
+extern UnkStruct8005CC78 D_800AFC48[5];
+extern void *D_800B0160;
+extern u8 D_800F46D8[];
+
+void func_8005CC78(void) {
+    s32 i;
+
+    D_800B0160 = &D_800AFC48[0];
+    for (i = 0; i < 5; i++) {
+        func_8007D240(&D_800AFC48[i], &D_800F46D8[i], 3);
+        func_8007D2FC(&D_800AFC48[i], func_8005CBBC);
+    }
+}

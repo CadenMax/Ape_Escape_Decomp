@@ -412,6 +412,16 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the cheat-code loop's two invariant constants, 0x31 and 0x63, stay in $t2/$t1 across it). Under the default -O2 -G0 the same source rematerializes both inside each switch arm, four instructions more: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
+    },
+    "0x8005CC78": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the thread-entry address's lui half stays in $s2 across the five-iteration loop). Under the default -O2 -G0 the same source rematerializes it inside the loop: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-22; see docs/build.md."
     }
   },
   "mini3": {
