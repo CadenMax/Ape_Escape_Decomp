@@ -37,8 +37,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       <flags>` (or `<gas|maspsx> <-G flag>`), or
                                       one line per src/**/*.c unit (build.sh and
                                       mizuchi.yaml read this); audited assignment
-                                      (incl. the -fno-schedule-insns and gp
-                                      -mno-split-addresses pins) > gp-relative
+                                      (incl. the -fno-schedule-insns, gp
+                                      -mno-split-addresses and -mhard-float
+                                      loop-hoisting pins) > gp-relative
                                       target (`($gp)` in its asm: 2.8.1 -O2 -G8,
                                       assembler -G8) > 2.8.1 default >
                                       target-asm heuristic (mini3, bns.0CF000)
@@ -1508,6 +1509,22 @@ CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     # slot empty; the same source under "gp" fills it). Neither 2.7.2 nor a
     # scheduling flag reproduces it. Pinned per function, never routed.
     "gp-nosplit": ("2.8.1", "-O2 -G8 -mno-split-addresses"),
+    # loop-invariant hoisting threshold. loop.c moves a single-use invariant
+    # (a `slti`, a `li 2`, the `lui` half of an address, `addiu sN,sp,off`)
+    # out of a loop only when threshold * savings * lifetime >= the loop's
+    # insn count, and threshold is (has_call ? 1 : 2) * (1 + n_non_fixed_regs).
+    # Our cc1 defaults to soft float, which marks the 32 FP registers fixed;
+    # -mhard-float un-fixes them and so roughly doubles the threshold. It has
+    # no other effect on integer-only code (3,005 of the 3,047 matched 2.8.1
+    # units compile to the same cc1 output either way, audited 2026-09-21).
+    # The original hoists in these functions where our default leaves the
+    # invariant inside, but NOT everywhere: 42 matched units (37 of them in
+    # mini1/mini2) only reproduce with the lower threshold, and sweeping the
+    # register count with -ffixed-$fN found no single value that satisfies
+    # both sets, so this is a per-function pin, never a default and never
+    # routed. Nine functions landed on it the day it was found, seven of them
+    # drafts that had been abandoned as near-misses (main's sound library).
+    "hoist": ("2.8.1", "-O2 -G0 -mhard-float"),
 }
 MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
 
