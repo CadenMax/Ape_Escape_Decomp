@@ -7,6 +7,15 @@
         "-G0"
       ],
       "evidence": "Native GCC 2.8.1/GNU reproduces the target packet-count loop; native GCC 2.7.2 either adds a local frame or folds the initial accumulator copy."
+    },
+    "0x80138970": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "ASPSX 2.79 emulation (maspsx), not GNU as: the original leaves the delay slot of the branch after the struct copy EMPTY, and gas's reorder fills it with the copy's last swr. Same cc1 output either way; this is purely the assembler. 2026-09-21 hand match, the first maspsx unit in bns.000000."
     }
   },
   "bns.050800": {
