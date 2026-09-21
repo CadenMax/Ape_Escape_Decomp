@@ -432,6 +432,26 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the constant 4 the eight-actor loop compares against stays in $s6, and the shifted argument in $s3, across the loop). Under the default -O2 -G0 the same source differs: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-22; see docs/build.md."
+    },
+    "0x80096EEC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the two table bases and the row offset stay in $s5/$s4/$s1 across the inner copy loop, which calls func_8009772C every iteration). Under the default -O2 -G0 the same source differs by ten instructions: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-22; see docs/build.md."
+    },
+    "0x8009824C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the seven comparison constants of the 25-level scoring loop stay in $t0-$t6, and 0xFF in $a2 for the second loop). Under the default -O2 -G0 the same source rematerializes them inside the loops: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-22; see docs/build.md."
     }
   },
   "mini3": {
