@@ -1068,6 +1068,16 @@
       ],
       "assembler": "maspsx",
       "evidence": "docs/matching-notes.md: next easy batch bns.027800:func_80136000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the local rectangle copy; GNU fills it with the final store."
+    },
+    "0x801386DC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 252 bytes (text sprite loop: the target hoists single-use constants out of the glyph loop). Under the default -O2 -G0 the same source fails (23 of 63 instructions differ): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
     }
   },
   "bns.09C000": {
