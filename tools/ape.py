@@ -3717,6 +3717,47 @@ def _jtbl_targets():
     return out
 
 
+def _jtbl_case_count(text, tbl_hex):
+    """How many entries the dispatch says a table has: the `sltiu $x, $i, N`
+    that range-checks the index. Which `sltiu` belongs to which table cannot be
+    read off proximity -- the scheduler puts the table's `lui` wherever it likes
+    and a function may hold several bounds and several tables -- so it is walked
+    back through the dispatch's registers:
+
+        addiu $T, $v0, %lo(jtbl_X)  ->  addu $S, $S, $T  ->  sll $S, $I, 2
+                                                         ->  sltiu $x, $I, N
+
+    None when any link is missing."""
+    ops = []
+    for line in text.splitlines():
+        m = re.match(r"\s*(?:/\*.*?\*/)?\s*(\w+)\s+(.*)", line)
+        ops.append((m.group(1), m.group(2)) if m else ("", line))
+    def regs(o):
+        return re.findall(r"\$(\w+)", o)
+
+    i = next((k for k, (_, o) in enumerate(ops) if f"%lo(jtbl_{tbl_hex})" in o), None)
+    if i is None:
+        return None
+    tbl = regs(ops[i][1])[0]
+    j = next((k for k in range(i + 1, len(ops))
+              if ops[k][0] == "addu" and tbl in regs(ops[k][1])[1:]), None)
+    if j is None:
+        return None
+    scaled = regs(ops[j][1])[1] if regs(ops[j][1])[2] == tbl else regs(ops[j][1])[2]
+    k = next((n for n in range(j - 1, -1, -1)
+              if ops[n][0] == "sll" and regs(ops[n][1])[0] == scaled
+              and ops[n][1].rstrip().endswith("2")), None)
+    if k is None:
+        return None
+    idx = regs(ops[k][1])[1]
+    b = next((n for n in range(k, -1, -1)
+              if ops[n][0] == "sltiu" and regs(ops[n][1])[1] == idx), None)
+    if b is None:
+        return None
+    m = re.search(r",\s*(0x[0-9A-Fa-f]+|\d+)\s*$", ops[b][1])
+    return int(m.group(1), 0) if m else None
+
+
 def _jtbl_self_contained(name, text, insn_lines):
     """True when every entry of every table this function references lands
     inside the function itself. A table pointing past the end means the
@@ -3727,9 +3768,16 @@ def _jtbl_self_contained(name, text, insn_lines):
     left behind, or, with no label in between, whatever data follows. Those are
     not entries, so the table is read up to the first word that is not a target
     inside the function (gen-link cuts its `.rodata.<fn>` at exactly the same
-    place). Only an outside entry with a real one still after it means the
-    table genuinely spans past the function -- then, and only then, no single C
-    unit can reproduce it.
+    place).
+
+    That cut alone is not enough: the dump can also stop a table SHORT, when
+    spimdisasm labelled something in the middle of it, and a truncated table's
+    surviving head is trivially "self-contained". The dispatch says how many
+    entries there really are -- `sltiu $v0, $v1, N` guards the jump -- so a
+    table is only usable when the dump holds all N of them and every one lands
+    inside the function. `func_80036BF0` is the case that needs it: 8 cases, a
+    dump that ends after 1, and the other 7 arms in the sibling `func_` symbol
+    spimdisasm split the real function into.
     """
     addrs = [int(m, 16) for m in
              re.findall(r"^\s*/\* \w+ ([0-9A-Fa-f]{8}) ", "\n".join(insn_lines), re.M)]
@@ -3742,10 +3790,11 @@ def _jtbl_self_contained(name, text, insn_lines):
         if not entries:
             return False
         inside = [lo <= v < hi for v in entries]
-        if not inside[0]:
-            return False
         cut = inside.index(False) if False in inside else len(inside)
-        if any(inside[cut:]):
+        if cut == 0 or any(inside[cut:]):
+            return False
+        n = _jtbl_case_count(text, h)
+        if n is not None and cut < n:
             return False
     return True
 
