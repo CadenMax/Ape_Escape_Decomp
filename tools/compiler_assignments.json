@@ -373,6 +373,16 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 832 bytes (sound command processing (main copy of mini1:80130D34): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default is four instructions short): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
+    },
+    "0x8009F988": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 384 bytes (sound voice update (main copy of mini1:80131064): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default emits 93 instructions for 96): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
     }
   },
   "mini3": {
