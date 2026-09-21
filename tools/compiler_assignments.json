@@ -452,6 +452,26 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the seven comparison constants of the 25-level scoring loop stay in $t0-$t6, and 0xFF in $a2 for the second loop). Under the default -O2 -G0 the same source rematerializes them inside the loops: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-22; see docs/build.md."
+    },
+    "0x800337E4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the 16-entry loop's index is strength-reduced to a pointer with a precomputed end address). Under the default -O2 -G0 the same source keeps the index: soft float fixes the FP registers and halves loop.c's reduction threshold. Fixed-source native comparison, 2026-09-22; see docs/build.md."
+    },
+    "0x8005B4A0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the 64-entry loop's two comparison constants stay in $s3/$s2 and its index is strength-reduced to a pointer). Under the default -O2 -G0 the same source differs by 35 instructions: soft float fixes the FP registers and halves loop.c's threshold. Fixed-source native comparison, 2026-09-22; see docs/build.md."
     }
   },
   "mini3": {
