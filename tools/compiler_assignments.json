@@ -1120,6 +1120,16 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.062800:func_80142840; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 300 target bytes with paired-object updates and indexing the adjacent object as index plus one."
+    },
+    "0x8013DAFC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 264 bytes (timer dispatch loop: the target hoists the address halves of its tables out of a loop that contains a call). Under the default -O2 -G0 the same source fails (the default emits 64 instructions for 66): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
     }
   },
   "bns.01D800": {
