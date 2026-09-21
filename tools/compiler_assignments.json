@@ -516,6 +516,15 @@
       ],
       "assembler": "maspsx",
       "evidence": "Fixed-source native GCC 2.7.2 -O2 -G8 + MASPSX 2.79 matches all 132 bytes of the setup and descending primitive loop. Native 2.8.1/GNU and 2.7.2/GNU emit 128 bytes, filling the return delay slot. Historical Windows compiler execution is unavailable on this host; this is native fixed-source evidence, not a new original-tool audit."
+    },
+    "0x80108B18": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.7.2 -O2 -G8 + GNU as matches all 192 bytes of the two libgpu-style image wrappers (2026-09-21 hand match). Native 2.8.1/GNU, which the mixed-camp heuristic selects because of the la-expanded string address, schedules the `lui` of D_80116440 ahead of the `addu a1,s0` argument copy (4 instructions differ); 2.7.2/MASPSX leaves both return delay slots empty (200 bytes)."
     }
   },
   "bns.00E000": {
