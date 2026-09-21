@@ -46,7 +46,11 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
   check-c [--all-images]              reject new explicit asm/register bindings
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
                                       (a switch function's jump table is placed
-                                      from .rodata.<fn> at its original address)
+                                      from .rodata.<fn> at its original address,
+                                      cut at the first word that is not a target
+                                      inside the function -- a dlabel span also
+                                      holds the align pad and whatever data the
+                                      disassembler could not tell from a case)
   gen-undefined                       stdin(nm)->stdout linker defs for external syms
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
   extract-func-asm [names|--all]      regenerate per-function asm from 800.s
@@ -1000,6 +1004,9 @@ def cmd_gen_link(args):
         r"^(?:glabel|endlabel|enddlabel|dlabel|alabel|nonmatching)\s+"
         r"([A-Za-z_.][\w.$]*)")
 
+    RE_JTBL_ENTRY = re.compile(
+        r"\s*(?:/\*.*?\*/)?\s*\.word\s+0x([0-9A-Fa-f]{8})\s*$")
+
     def label_addr(line):
         """VRAM address named by a label directive, or None."""
         m = RE_LABEL_DIR.match(line)
@@ -1028,15 +1035,30 @@ def cmd_gen_link(args):
             if j is None:
                 sys.exit(f"gen-link: {owner} references jtbl_{taddr:08X} but "
                          f"{ASM_DUMP.name} has no dlabel for it")
+            owns = [n for n in group if addr_of(n) <= taddr]
+            ofn = owns[-1] if owns else group[0]
+            # Where the table ENDS the disassembler can only guess: it runs the
+            # dlabel to the next label directive, which sweeps up whatever the
+            # original `.align 3` left behind (a zero word) and, where no label
+            # intervenes, the data after it. cc1 emits one word per case and
+            # every one of them is a branch target inside the owning function,
+            # so the table stops at the first word that is not. What is swept up
+            # stays in the asm dump, where the build proves it byte for byte --
+            # this only ever TIGHTENS the extent, never the ASSERT below it.
+            o = funcs[ofn]
+            lo, hi = vram_of(o["start_off"]), vram_of(o["end_off"])
             end = taddr
             for k in range(j + 1, len(lines)):
                 if RE_LABEL_DIR.match(lines[k]):
                     break
                 sz = line_size(lines[k])
-                if sz:
-                    end = line_vram[k] + sz
-            owns = [n for n in group if addr_of(n) <= taddr]
-            jtbl_ranges.append((taddr, end, owns[-1] if owns else group[0]))
+                if not sz:
+                    continue
+                w = RE_JTBL_ENTRY.match(lines[k])
+                if sz != 4 or not w or not (lo <= int(w.group(1), 16) < hi):
+                    break
+                end = line_vram[k] + sz
+            jtbl_ranges.append((taddr, end, ofn))
     seen_t = {}
     for st, _, fn in jtbl_ranges:
         if st in seen_t:
@@ -3698,7 +3720,17 @@ def _jtbl_targets():
 def _jtbl_self_contained(name, text, insn_lines):
     """True when every entry of every table this function references lands
     inside the function itself. A table pointing past the end means the
-    disassembler split one real function into several func_ symbols."""
+    disassembler split one real function into several func_ symbols.
+
+    Where the table STOPS the dump does not say -- a dlabel runs to the next
+    label, so the last entries can be the zero word the original `.align 3`
+    left behind, or, with no label in between, whatever data follows. Those are
+    not entries, so the table is read up to the first word that is not a target
+    inside the function (gen-link cuts its `.rodata.<fn>` at exactly the same
+    place). Only an outside entry with a real one still after it means the
+    table genuinely spans past the function -- then, and only then, no single C
+    unit can reproduce it.
+    """
     addrs = [int(m, 16) for m in
              re.findall(r"^\s*/\* \w+ ([0-9A-Fa-f]{8}) ", "\n".join(insn_lines), re.M)]
     if not addrs:
@@ -3709,7 +3741,11 @@ def _jtbl_self_contained(name, text, insn_lines):
         entries = tables.get(int(h, 16))
         if not entries:
             return False
-        if any(v and not (lo <= v < hi) for v in entries):
+        inside = [lo <= v < hi for v in entries]
+        if not inside[0]:
+            return False
+        cut = inside.index(False) if False in inside else len(inside)
+        if any(inside[cut:]):
             return False
     return True
 
