@@ -709,6 +709,16 @@
       ],
       "assembler": "maspsx",
       "evidence": "Native GCC 2.8.1 -O2 -G0 + MASPSX 2.79 matches all 720 bytes; the same source fails under the default 2.8.1 -O2 -G0 + GNU as. Needs MASPSX 2.79 assembler. Hand match with complete-image verification, 2026-09-22."
+    },
+    "0x800511C4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 620 bytes; the same source fails under the default 2.8.1 -O2 -G0 + GNU as. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
     }
   },
   "mini3": {
