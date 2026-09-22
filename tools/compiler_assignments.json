@@ -650,6 +650,16 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 396 bytes; the same source fails under the default 2.8.1 -O2 -G0 + GNU as. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
+    },
+    "0x80043918": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 404 bytes; the same source fails under the default 2.8.1 -O2 -G0 + GNU as. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
     }
   },
   "mini3": {
