@@ -21,12 +21,12 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,215 | 431 | **85.8%** | [`src/main/`](src/main) |
+| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,918 | 1,224 | 431 | **86.3%** | [`src/main/`](src/main) |
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,705 | 24 | **81.2%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 123 | 190 | **77.7%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 130 | 183 | **73.3%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 259 | 74 | 69 | **55.2%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,136** | **3,247** | **897** | **80.7%** | |
+| **whole disc** | **2,162,688 B** | **5,136** | **3,256** | **897** | **80.9%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -34,7 +34,7 @@ The game itself: engine, gameplay, and the Psy-Q SDK it links.
 
 <sub>677,888 bytes · 1,918 functions · loads at 0x80010000</sub>
 
-**1,646 of 1,918 functions accounted for** — 1,215 decompiled, 431 linked from the Psy-Q SDK. 272 left to write.
+**1,655 of 1,918 functions accounted for** — 1,224 decompiled, 431 linked from the Psy-Q SDK. 263 left to write.
 
 ![SCES_015.64 progress](.github/progress/bar-main.svg)
 
