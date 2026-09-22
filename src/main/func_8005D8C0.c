@@ -1,0 +1,165 @@
+#include "ctx.h"
+
+typedef struct {
+    char pad0[0x8100];
+    s32 unk8100;
+    char pad8104[0x2A];
+    u16 unk812E;
+    u16 unk8130;
+    u16 unk8132;
+    u16 unk8134;
+    u16 unk8136;
+    u16 unk8138;
+    u16 unk813A;
+} GameState;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 pad1C[0x4C];
+    s32 unk68;
+} Card;
+
+typedef struct {
+    u8 pad0[0x30];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    u8 pad3C[0xA4];
+    u32 unkE0;
+} Player;
+
+extern GameState D_800EC410;
+extern u16 D_800EC2FE;
+extern Card D_800E3950;
+extern Player D_800EC2A0;
+
+extern void func_8005D130(s32, s32, s32);
+extern void func_800125B8(void);
+extern s32 func_80010D80(s32);
+extern s32 func_80010D04(s32);
+extern void func_8007A1AC(void);
+extern s32 func_800116C0(void);
+extern void func_80095020(void);
+extern void func_80095110(void);
+extern void func_80095544(void);
+extern void func_800955A4(void);
+extern void func_800956A8(void);
+
+s32 func_8005D8C0(void) {
+    u16 st;
+    s32 flags;
+    s32 r;
+    s32 t;
+
+    st = D_800EC410.unk8134 & 0xFF;
+    if (st >= 3 && st <= 5) {
+        if (D_800EC2FE == 0x23 || D_800EC2FE == 0x4A || D_800EC2FE == 0x2D)
+            func_8005D130(10, D_800EC410.unk812E, D_800EC410.unk8132);
+    }
+    func_800125B8();
+    st = D_800EC410.unk8134;
+    if ((st & 0xC000) && D_800E3950.unk0 == 0) {
+        D_800E3950.unk4 = -1;
+        D_800E3950.unk10 = -1;
+        D_800E3950.unk8 = 0;
+        D_800EC410.unk8134 = st & 0x7FFF;
+    }
+    flags = D_800EC410.unk8134 & 0x6000;
+    switch (D_800EC410.unk8134 & 0xFF) {
+    case 3:
+        r = func_80010D80(0);
+        if (r >= 0) {
+            if (D_800E3950.unk4 < 0) {
+                D_800E3950.unk4 = 0;
+                D_800E3950.unk14 = r;
+                if (D_800E3950.unk10 == func_80010D04(r >> 8))
+                    func_8005D130(flags | 5, r >> 8, r & 0xFF);
+                else
+                    func_8005D130(flags | 4, r >> 8, r & 0xFF);
+            }
+        } else {
+            D_800E3950.unk4 = -1;
+        }
+        break;
+    case 4:
+        r = func_80010D80(0);
+        if (r < 0 || D_800E3950.unk14 != r)
+            goto fail;
+        if (func_80010D80(1) >= 0) {
+            D_800EC410.unk8100 = -1;
+            D_800EC2A0.unk38 = 0;
+            D_800EC2A0.unk34 = 0;
+            D_800EC2A0.unk30 = 0;
+        }
+        if (D_800E3950.unk0 != 0)
+            break;
+        if (D_800E3950.unk68 == D_800E3950.unk18) {
+            D_800E3950.unk8 = 0;
+            D_800E3950.unk10 = func_80010D04(r >> 8);
+            func_8005D130(flags | 5, r >> 8, r & 0xFF);
+        } else {
+            D_800E3950.unk4 = 0;
+            func_8005D130(flags | 4, r >> 8, r & 0xFF);
+        }
+        break;
+    case 5:
+        r = func_80010D80(0);
+        if (r < 0 || D_800E3950.unk14 != r) {
+        fail:
+            D_800E3950.unk4 = -1;
+            func_8005D130(flags | 3, D_800EC410.unk812E, D_800EC410.unk8132);
+            break;
+        }
+        r = func_80010D80(1);
+        if (r < 0)
+            break;
+        D_800E3950.unkC = r;
+        func_8005D130(6, r >> 8, r & 0xFF);
+        break;
+    case 6:
+        D_800EC410.unk813A++;
+        func_8007A1AC();
+        switch (D_800E3950.unk8) {
+        case 0:
+        case 1:
+            if (func_800116C0() < 0)
+                D_800E3950.unk8 = 2;
+            break;
+        case 2:
+            t = D_800E3950.unkC;
+            func_8005D130(2, t >> 8, t & 0xFF);
+            D_800E3950.unk4 = -1;
+            D_800E3950.unk8 = 0;
+            D_800E3950.unk10 = -1;
+            break;
+        }
+        break;
+    case 24:
+        func_80095020();
+        break;
+    case 25:
+        func_80095110();
+        break;
+    case 18:
+        func_80095544();
+        break;
+    case 19:
+        func_800955A4();
+        break;
+    case 20:
+        D_800EC2A0.unkE0 |= 0x20;
+        if (D_800E3950.unk0 == 0)
+            func_800956A8();
+        break;
+    case 1:
+    case 33:
+        break;
+    }
+    return 0;
+}
