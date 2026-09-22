@@ -1801,6 +1801,16 @@
         "-fno-schedule-insns"
       ],
       "evidence": "docs/matching-notes.md: 2026-09-19 counterpart matches. Instruction-identical to bns.073000:0x8013D9C4 except its overlay-local call target. Uses the same audited scheduling assignment; default -O2 -G0 changes the unkE0 load and 0x32 temporary allocation at +0x40. Complete-image verification with -fno-schedule-insns is byte-identical."
+    },
+    "0x8013D660": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.0B9000": {
