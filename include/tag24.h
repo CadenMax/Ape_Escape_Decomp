@@ -34,3 +34,12 @@
 #define getaddr24(p) ({ u32 _v; __asm__ volatile ("lwl %0, 2(%1)" : "=r"(_v) : "r"(p)); _v; })
 #define setaddr24(p, addr) __asm__ ("swl %1, %0" : "=m"(((u8 *)(p))[2]) : "r"(addr), "r"(p))
 #define addPrim24(ot, prim) do { u32 _t = getaddr24(ot); setaddr24(ot, (u32)(prim) << 8); setaddr24(prim, _t); } while (0)
+
+/* The same store WITHOUT the pointer as an extra register input. Some of the main
+ * EXE's packet builders (func_80060354) keep the OT address in the register the
+ * plain memory operand gives it, and flip it with the extra input -- the opposite
+ * of func_80138B48 above. Two call sites, two source spellings of one macro; use
+ * this form only where it is what the target's register roles say.
+ */
+#define setaddr24m(p, addr) __asm__ ("swl %1, %0" : "=m"(((u8 *)(p))[2]) : "r"(addr))
+#define addPrim24m(ot, prim) do { u32 _t = getaddr24(ot); setaddr24m(ot, (u32)(prim) << 8); setaddr24(prim, _t); } while (0)
