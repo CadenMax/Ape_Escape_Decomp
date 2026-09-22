@@ -1,0 +1,73 @@
+#include "ctx.h"
+
+extern volatile s32 D_80116570;
+extern volatile s32 D_80116574;
+extern s32 D_80116580;
+extern volatile u32 *D_8011655C;
+extern volatile u32 *D_8011656C;
+extern volatile u32 *D_80116550;
+extern u8 D_80118D50[];
+extern u8 D_80118E58[];
+extern s32 func_8011133C(s32);
+extern void func_8010B4D4(void *, s32, s32);
+extern s32 func_8010AFF4(s32);
+extern void func_8010AE7C(void);
+extern s32 func_8010AEB0(void);
+extern void func_8010A990(void);
+
+s32 func_8010ABF0(s32 mode) {
+    D_80116580 = func_8011133C(0);
+    D_80116570 = D_80116574 = 0;
+    switch (mode & 7) {
+    case 0:
+    case 5:
+        *D_8011655C = 0x401;
+        *D_8011656C |= 0x800;
+        *D_80116550 = 0;
+        func_8010B4D4(D_80118D50, 0, 0x100);
+        func_8010B4D4(D_80118E58, 0, 0x1800);
+        break;
+    case 1:
+    case 3:
+        *D_8011655C = 0x401;
+        *D_8011656C |= 0x800;
+        *D_80116550 = 0x02000000;
+        *D_80116550 = 0x01000000;
+        break;
+    }
+    func_8011133C(D_80116580);
+    if ((mode & 7) == 0) {
+        return func_8010AFF4(mode);
+    }
+    return 0;
+}
+
+s32 func_8010AD40(s32 mode) {
+    s32 n;
+    if (mode == 0) {
+        func_8010AE7C();
+        while (D_80116570 != D_80116574) {
+            func_8010A990();
+            if (func_8010AEB0()) {
+                return -1;
+            }
+        }
+        while ((*D_8011655C & 0x1000000) || !(*D_80116550 & 0x4000000)) {
+            if (func_8010AEB0()) {
+                return -1;
+            }
+        }
+        return 0;
+    }
+    n = (D_80116570 - D_80116574) & 0x3F;
+    if (n) {
+        func_8010A990();
+    }
+    if ((*D_8011655C & 0x1000000) || !(*D_80116550 & 0x4000000)) {
+        if (n != 0) {
+            return n;
+        }
+        return 1;
+    }
+    return n;
+}
