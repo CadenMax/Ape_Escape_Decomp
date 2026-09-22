@@ -16,6 +16,16 @@
       ],
       "assembler": "maspsx",
       "evidence": "ASPSX 2.79 emulation (maspsx), not GNU as: the original leaves the delay slot of the branch after the struct copy EMPTY, and gas's reorder fills it with the copy's last swr. Same cc1 output either way; this is purely the assembler. 2026-09-21 hand match, the first maspsx unit in bns.000000."
+    },
+    "0x801397B8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.050800": {
