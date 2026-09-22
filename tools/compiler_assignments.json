@@ -1402,6 +1402,16 @@
       ],
       "assembler": "maspsx",
       "evidence": "Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, frame restore before jr)."
+    },
+    "0x8013FF2C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.082800": {
