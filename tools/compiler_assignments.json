@@ -2016,5 +2016,17 @@
       "assembler": "gas",
       "evidence": "2.8.1 -O2 -G0 -mno-split-addresses + GNU as reproduces every byte; the routed default does not. Needs nosplit. Hand match with complete-image verification, 2026-09-22."
     }
+  },
+  "bns.00D000": {
+    "0x8014607C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + MASPSX 2.79 reproduces every byte; the routed default does not. Needs hoist+asw. Hand match with complete-image verification, 2026-09-22."
+    }
   }
 }
