@@ -1,0 +1,55 @@
+#include "ctx.h"
+
+typedef struct {
+    s32 *unk0;
+    s32 unk4;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+    u8 unk18;
+    u8 unk19;
+    s16 unk1A;
+} Struct800BB900;
+
+extern Struct800BB900 D_800BB900[];
+extern u8 D_800B213C;
+extern u16 D_800AE9D0;
+extern s32 D_800B2134[];
+
+void func_80070BD0(s32 arg0, u8 arg1, s32 arg2, s32 arg3) {
+    Struct800BB900 *p;
+
+    p = &D_800BB900[D_800B213C];
+    p->unk18 = 7;
+    p->unk0 = &D_800B2134[arg2 & 0xFF];
+    D_800AE9D0 = D_800AE9D0 * 5 + 1;
+    p->unk1A = (D_800AE9D0 >> 4) & 0xFF0;
+    p->unk19 = arg1;
+    D_800AE9D0 = D_800AE9D0 * 5 + 1;
+    p->unk8 = (((D_800AE9D0 >> 8) - 0x80) * arg3) >> 8;
+    D_800AE9D0 = D_800AE9D0 * 5 + 1;
+    p->unkA = (-(D_800AE9D0 >> 8) * arg3) >> 8;
+    p->unk4 = arg0;
+    D_800AE9D0 = D_800AE9D0 * 5 + 1;
+    p->unkC = (((D_800AE9D0 >> 8) - 0x80) * arg3) >> 8;
+    if (arg2 & 0x100) {
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        p->unk10 = -p->unk8;
+        p->unkA = (((D_800AE9D0 >> 8) - 0x80) * arg3) >> 8;
+        p->unk14 = -p->unkC;
+        p->unk12 = -p->unkA;
+    } else {
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        p->unk10 = (((D_800AE9D0 >> 8) - 0x80) * arg3) >> 7;
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        p->unk12 = (((D_800AE9D0 >> 8) - 0x80) * arg3) >> 7;
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        p->unk14 = (((D_800AE9D0 >> 8) - 0x80) * arg3) >> 7;
+    }
+    D_800B213C = (D_800B213C + 1) % 8;
+}
