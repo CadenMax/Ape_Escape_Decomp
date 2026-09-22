@@ -144,7 +144,12 @@ for src in $SRCS; do
     ASFLAGS+=("$asflags")
     if [ "$assembler" = "gas" ]; then
         $APE expand-macros < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.mas.s"
-    elif [ "$assembler" = "maspsx" ]; then
+    elif [ "$assembler" = "maspsx" ] || [ "$assembler" = "maspsx-ep" ]; then
+        # maspsx-ep: the epilogue left to the assembler (ape.py reorder-epilogue)
+        if [ "$assembler" = "maspsx-ep" ]; then
+            $APE reorder-epilogue < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.ep.s"
+            mv "$OUT/gen/$base.ep.s" "$OUT/gen/$base.cc1.s"
+        fi
         # `< /dev/null` is load-bearing: maspsx reads stdin, so with a stdin it
         # cannot see the end of (build.sh spawned as a subprocess -- which is
         # every build mizuchi-batch and mizuchi-merge run) it blocks forever on

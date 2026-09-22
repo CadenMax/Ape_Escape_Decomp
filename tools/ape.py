@@ -30,11 +30,15 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       (div_mflo_nop) and the load-delay nop placed
                                       after a label rather than before it
                                       (load_nop_after_label)); the cc1 2.8.1 pipeline
+  reorder-epilogue                    stdin->stdout cc1 filter for the maspsx-ep
+                                      assembler family: the noreorder `j $31` +
+                                      `addu $sp` epilogue back to reorder form, so
+                                      the jump's delay slot stays empty (mini3)
   stabs-fixup                         stdin->stdout asm filter: hoist cc1 -gstabs+
                                       output clear of the instruction stream so it
                                       cannot cost delay slots; APE_DEBUG=1 build.sh
   cc-config [name] [--assembler]      compiler flags or assembler family: `<version>
-                                      <flags>` (or `<gas|maspsx> <-G flag>`), or
+                                      <flags>` (or `<gas|maspsx|maspsx-ep> <-G flag>`), or
                                       one line per src/**/*.c unit (build.sh and
                                       mizuchi.yaml read this); audited assignment
                                       (incl. the -fno-schedule-insns, gp
@@ -493,6 +497,27 @@ def _add_label_load_nops(out):
                 out.insert(j, "\tnop")
                 i = j
         i += 1
+
+
+# ==============================================================================
+# reorder-epilogue: the "maspsx-ep" assembler family's cc1 filter
+# ==============================================================================
+# Our cc1 2.8.1 writes every frame-popping return as an explicit noreorder
+# block with the stack adjust in the jump's delay slot:
+#     .set noreorder / .set nomacro / j $31 / addu $sp,$sp,N / .set macro / .set reorder
+# Much of mini3's game code was built by a compiler that left the epilogue to
+# the assembler instead (`addiu sp; jr ra; nop` in the target -- ASPSX does not
+# fill it), while agreeing with 2.8.1 everywhere else. Rewriting the block to
+# plain reorder-mode `addu` + `j $31` and assembling with maspsx reproduces
+# those functions byte for byte (mini3 80105014, 80101768, 80105184, 801042A8,
+# 2026-09-22). Pinned per function as `assembler: maspsx-ep`.
+_NOREORDER_EPILOGUE = re.compile(
+    r"\t\.set\tnoreorder\n\t\.set\tnomacro\n\tj\t\$31\n"
+    r"\t(addu\t\$sp,\$sp,\d+)\n\t\.set\tmacro\n\t\.set\treorder\n")
+
+
+def cmd_reorder_epilogue(_args):
+    sys.stdout.write(_NOREORDER_EPILOGUE.sub(r"\t\1\n\tj\t$31\n", sys.stdin.read()))
 
 
 def cmd_expand_macros(_args):
@@ -1586,7 +1611,7 @@ def _compiler_assignments():
             config = (entry["compiler"], " ".join(entry["flags"]))
             assembler = entry.get("assembler", "gas" if config[0] == "2.8.1" else "maspsx")
             if (config not in CC_CONFIG.values() or not entry.get("evidence")
-                    or assembler not in ("gas", "maspsx")):
+                    or assembler not in ("gas", "maspsx", "maspsx-ep")):
                 sys.exit(f"cc-config: invalid assignment for {image}:{address}")
             assignments[image, int(address, 16)] = (*config, assembler)
     return assignments
@@ -5310,6 +5335,9 @@ def main():
 
     p = sub.add_parser("expand-macros")
     p.set_defaults(fn=cmd_expand_macros)
+
+    p = sub.add_parser("reorder-epilogue")
+    p.set_defaults(fn=cmd_reorder_epilogue)
 
     p = sub.add_parser("stabs-fixup")
     g = p.add_mutually_exclusive_group(required=True)
