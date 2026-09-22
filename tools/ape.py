@@ -1567,6 +1567,11 @@ CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     # routed. Nine functions landed on it the day it was found, seven of them
     # drafts that had been abandoned as near-misses (main's sound library).
     "hoist": ("2.8.1", "-O2 -G0 -mhard-float"),
+    # the same split-addresses-off shape outside gp code: mini3's 2.8.1 units
+    # (80108764, 80109C1C, 80109CB4 -- the last two twins) keep each global's
+    # `lui`/`%lo` pair together where "split" schedules the halves apart.
+    # Pinned per function, never routed (2026-09-22).
+    "nosplit": ("2.8.1", "-O2 -G0 -mno-split-addresses"),
 }
 MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
 
