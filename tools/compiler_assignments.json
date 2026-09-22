@@ -2137,6 +2137,16 @@
       ],
       "assembler": "maspsx",
       "evidence": "docs/matching-notes.md: 2026-09-19 individual matches. Native GCC 2.8.1 plus MASPSX 2.79 reproduces all 176 target bytes. GNU as schedules the final halfword store into the return delay slot and emits 172 bytes; MASPSX preserves the target store/jr/nop sequence. No instruction rewriting or boundary changes."
+    },
+    "0x8013D218": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.062800": {
