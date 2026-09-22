@@ -1,0 +1,54 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[0x14];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+} Cfg;
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u8 pad8[0x820];
+} Ent;
+
+extern s16 D_800BCE3C;
+extern s16 D_800BCE3E;
+/* the rotation z is written through a struct lvalue: as a plain scalar the store
+ * no longer orders before the gp loads (GCC 2.8.1 MEM_IN_STRUCT alias rule) */
+typedef struct { s16 v; } RotZ;
+extern RotZ D_800BCE40;
+extern s16 D_800BCEE2;
+extern s16 D_800BCEE4;
+extern s16 D_800BCEE6;
+extern Cfg D_801360E0[];
+extern Cfg D_80147450[];
+extern Ent D_80146380[];
+extern void func_8011CF98(s16 *, Cfg *);
+extern void func_8011CB08(Cfg *, SVECTOR *, SVECTOR *);
+
+void func_8010BC14(void) {
+    Cfg *m;
+    SVECTOR v;
+
+    m = D_801360E0;
+    D_800BCE40.v = 0;
+    m->unk18 = 0x6C;
+    m->unk1C = 0x1130;
+    m->unk14 = 0;
+    D_800BCEE2 += 3;
+    D_800BCE3C = D_800BCEE4;
+    D_800BCE3E = D_800BCEE6 + D_800BCEE2;
+    func_8011CF98(&D_800BCE3C, m);
+    D_80147450[0] = *m;
+    v.vy = 0;
+    v.vx = (D_80146380[0].unk2 + D_80146380[1].unk2) / 2;
+    v.vz = (D_80146380[0].unk6 + D_80146380[1].unk6) / 2;
+    func_8011CB08(m, &v, &v);
+    m->unk14 -= v.vx;
+    m->unk18 -= v.vy;
+    m->unk1C -= v.vz;
+}
