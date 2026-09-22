@@ -1898,6 +1898,16 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (4-slot projectile update loop: the target hoists the address halves of the projectile and actor tables and turns the slot pointer into a giv). Under the default -O2 -G0 the same source fails (the default emits 131 instructions for 130): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-21; see docs/build.md."
+    },
+    "0x8013FDF0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.046800": {
