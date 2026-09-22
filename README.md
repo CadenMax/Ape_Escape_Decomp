@@ -22,11 +22,11 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
 | [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,920 | 1,236 | 431 | **86.8%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,127 | 1,820 | 23 | **86.6%** | [`src/bns/`](src/bns) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,126 | 1,820 | 23 | **86.7%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 403 | 138 | 190 | **81.4%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 427 | 153 | 183 | **78.7%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 259 | 104 | 69 | **66.8%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,136** | **3,451** | **896** | **84.6%** | |
+| **whole disc** | **2,162,688 B** | **5,135** | **3,451** | **896** | **84.7%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -44,9 +44,9 @@ The game itself: engine, gameplay, and the Psy-Q SDK it links.
 
 Title screen, main menu, options, sound test and the FMV player, spread over 50 sector-aligned modules.
 
-<sub>890,880 bytes · 2,127 functions</sub>
+<sub>890,880 bytes · 2,126 functions</sub>
 
-**1,843 of 2,127 functions accounted for** — 1,820 decompiled, 23 linked from the Psy-Q SDK. 284 left to write.
+**1,843 of 2,126 functions accounted for** — 1,820 decompiled, 23 linked from the Psy-Q SDK. 283 left to write.
 
 ![KKIIDDZZ.BNS progress](.github/progress/bar-bns.svg)
 
