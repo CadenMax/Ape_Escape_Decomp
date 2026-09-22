@@ -1252,6 +1252,15 @@
       ],
       "assembler": "gas",
       "evidence": "2.7.2 -O2 -G8 + GNU as reproduces every byte; the routed default does not. Needs 272+g8+gas. Hand match with complete-image verification, 2026-09-22."
+    },
+    "0x80111950": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "2.7.2 -O2 -G8 + GNU as reproduces every byte; the routed default does not. Needs 272+g8+gas. Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.00E000": {

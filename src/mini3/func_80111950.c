@@ -1,0 +1,34 @@
+#include "ctx.h"
+
+extern void (*D_80118B88[8])(void);
+extern s32 D_80118BA8;
+extern volatile u32 *D_80118BAC;
+extern void func_80111A40(void *, s32);
+extern void func_801111F0(s32, void (*)(void));
+
+void func_801119A8(void);
+void func_80111A14(s32, void (*)(void));
+
+void *func_80111950(void) {
+    *D_80118BAC = 0x107;
+    D_80118BA8 = 0;
+    func_80111A40(D_80118B88, 8);
+    func_801111F0(0, func_801119A8);
+    return func_80111A14;
+}
+
+void func_801119A8(void) {
+    s32 i;
+    D_80118BA8++;
+    for (i = 0; i < 8; i++) {
+        if (D_80118B88[i]) {
+            D_80118B88[i]();
+        }
+    }
+}
+
+void func_80111A14(s32 idx, void (*f)(void)) {
+    if (f != D_80118B88[idx]) {
+        D_80118B88[idx] = f;
+    }
+}
