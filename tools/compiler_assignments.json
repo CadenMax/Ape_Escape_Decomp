@@ -1060,6 +1060,16 @@
       ],
       "assembler": "gas",
       "evidence": "2.8.1 -O2 -G0 -mno-split-addresses + GNU as reproduces every byte; the routed default does not. Needs 281+g0+nosplit. Hand match with complete-image verification, 2026-09-22."
+    },
+    "0x80109C1C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mno-split-addresses"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mno-split-addresses + GNU as reproduces every byte; the routed default does not. Needs 281+g0+nosplit. Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.00E000": {
