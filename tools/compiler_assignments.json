@@ -1050,6 +1050,16 @@
       ],
       "assembler": "gas",
       "evidence": "Native GCC 2.7.2 (the 'macro' camp) + GNU as matches the whole function; the heuristic routes it to 2.8.1, which differs by three instructions -- the indirect call's two zero arguments become one register copy there, and the table pointer's lui is scheduled one slot later. 2026-09-21 hand match."
+    },
+    "0x80108764": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mno-split-addresses"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mno-split-addresses + GNU as reproduces every byte; the routed default does not. Needs 281+g0+nosplit. Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.00E000": {
