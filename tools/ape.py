@@ -1045,7 +1045,11 @@ def cmd_gen_link(args):
             if j is None:
                 sys.exit(f"gen-link: {owner} references jtbl_{taddr:08X} but "
                          f"{ASM_DUMP.name} has no dlabel for it")
-            owns = [n for n in group if addr_of(n) <= taddr]
+            # the owner is the group member whose code REFERENCES the table
+            # (the table's own address, in .rodata, is past every function)
+            ref = next(line_vram[f["start_line"] + k] for k, ln in enumerate(body)
+                       if f"jtbl_{taddr:08X}" in ln.upper().replace("JTBL_", "jtbl_"))
+            owns = [n for n in group if addr_of(n) <= ref]
             ofn = owns[-1] if owns else group[0]
             # Where the table ENDS the disassembler can only guess: it runs the
             # dlabel to the next label directive, which sweeps up whatever the
@@ -1055,8 +1059,7 @@ def cmd_gen_link(args):
             # so the table stops at the first word that is not. What is swept up
             # stays in the asm dump, where the build proves it byte for byte --
             # this only ever TIGHTENS the extent, never the ASSERT below it.
-            o = funcs[ofn]
-            lo, hi = vram_of(o["start_off"]), vram_of(o["end_off"])
+            lo, hi = vram_of(f["start_off"]), vram_of(f["end_off"])
             # A function with several switches emits its tables back to back,
             # each behind its own `.align 3`: the walk steps over that zero pad
             # word and over the label of a following table (spimdisasm may call
