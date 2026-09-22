@@ -1,0 +1,118 @@
+#include "ctx.h"
+
+typedef struct Unk8 {
+    u8 b[8];
+} Unk8;
+
+typedef struct {
+    u8 pad0[0x24];
+    s32 unk24;
+    s32 unk28;
+} Cam;
+
+typedef struct {
+    u8 pad0[0x22];
+    s16 unk22;
+    u8 pad24[4];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+} State;
+
+typedef struct {
+    s32 unk0;
+    u8 pad4[0x8128 - 4];
+    s16 unk8128;
+} Main;
+
+extern void func_801365E8(void);
+extern void D_8005CF54(void);
+extern Cam D_800EC060;
+extern Main D_800EC410;
+extern State D_8013F420;
+extern u8 D_8013F024[];
+extern Unk8 D_8013EC18;
+
+extern void func_8002E7E0(void *);
+extern void func_8005D00C(void);
+extern void func_8008C0FC(void);
+extern void func_801378B4(void);
+extern void func_80139484(void);
+extern void func_801394C0(void);
+extern void func_801394E4(void);
+extern void func_8013A2DC(void);
+extern void func_80069560(void);
+extern void func_8006AA10(void);
+extern void func_8013628C(s32, s32, s32);
+extern void func_8002E540(s32);
+extern void func_80011194(void *);
+extern s32 func_800116C0(void);
+extern void func_800125B8(void);
+extern void func_8002FB10(s32);
+extern void func_80138634(void);
+extern void func_80086248(void);
+extern s32 func_80136F70(void);
+extern void func_8013DBB4(void);
+extern void func_80136744(void);
+extern void func_80138C70(void);
+extern void func_800286EC(s32);
+extern void func_80028870(void *, s32, s32, s32);
+extern void func_800870A8(s32);
+extern void func_80012CA0(s32);
+extern void func_80011754(void);
+
+void func_80137694(void) {
+    Unk8 sp10;
+    s32 r;
+
+    func_8002E7E0(func_801365E8);
+    func_8005D00C();
+    func_8008C0FC();
+    func_801378B4();
+    func_80139484();
+    func_801394C0();
+    func_801394E4();
+    func_8013A2DC();
+    func_80069560();
+    func_8006AA10();
+    func_8013628C(0, 0, 0);
+    func_8013628C(0, 1, 0x10);
+    D_800EC060.unk24 = 0;
+    D_800EC060.unk28 = 0x1000;
+    func_8002E540(0);
+    func_80011194(D_8013F024);
+    while (func_800116C0() >= 0) {
+        func_800125B8();
+        func_8002E540(2);
+    }
+    func_8002FB10(0x148);
+    func_80138634();
+    D_800EC410.unk0 = 0;
+    func_80086248();
+    while ((r = func_80136F70()) >= 0) {
+        if (r == 1) {
+            func_8013DBB4();
+            continue;
+        }
+        func_80136744();
+        func_80138C70();
+        switch (D_8013F420.unk22) {
+        case 2:
+            D_8013F420.unk2C = D_8013F420.unk28;
+            break;
+        case 3:
+            D_8013F420.unk30 = D_8013F420.unk28;
+            break;
+        }
+    }
+    func_800286EC(0);
+    sp10 = D_8013EC18;
+    func_8002E540(0);
+    func_80028870(&sp10, 0, 0, 0);
+    func_800286EC(0);
+    func_800870A8(0);
+    func_8002E7E0(D_8005CF54);
+    func_80012CA0(0);
+    D_800EC410.unk8128 = 0xD;
+    func_80011754();
+}
