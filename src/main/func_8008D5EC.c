@@ -1,0 +1,150 @@
+#include "ctx.h"
+
+typedef struct {
+    u32 addr:24;
+    u32 len:8;
+} Tag;
+
+typedef struct {
+    u32 addr:24;
+    u32 len:8;
+    u8 r0, g0, b0, code;
+    s16 x0, y0;
+    u8 r1, g1, b1, pad1;
+    s16 x1, y1;
+    u8 r2, g2, b2, pad2;
+    s16 x2, y2;
+    u8 r3, g3, b3, pad3;
+    s16 x3, y3;
+} PolyG4;
+
+typedef struct {
+    Tag ot[0x1000];
+    u8 pad[0x78];
+} DrawBuf;
+
+typedef struct {
+    u32 unk0;
+    PolyG4 *prim;
+    u32 unk8;
+    s32 bufIdx;
+    u8 pad[0x70];
+    DrawBuf buf[2];
+} GfxCtx;
+
+typedef struct {
+    u8 pad[0x158];
+    u32 unk158;
+    u32 pad15C;
+    u32 unk160;
+} Pad;
+
+extern GfxCtx D_800EC410;
+extern Pad D_800E53E0;
+extern u8 D_800A654C[];
+extern u8 D_800A655C[];
+extern s32 D_800B36E0[];
+extern s32 D_800B3690;
+extern s32 D_800B3694[];
+extern s32 D_800B36C0[];
+extern s32 D_800B36D8;
+extern s32 D_800B36DC;
+extern s32 D_800B36EC;
+extern s32 D_800B36F0;
+extern void func_8008CD40(s32, s32);
+extern void func_8008CCDC(u8 *, ...);
+extern void func_800878D0(s32);
+
+s32 func_8008D5EC(void) {
+    s32 i;
+    s32 btn;
+    s32 b0;
+
+    func_8008CD40(0x82, 0x46);
+    func_8008CCDC(D_800A654C);
+    for (i = 0; i < 2; i++) {
+        func_8008CD40(0xA0, 0x6C + i * 15);
+        func_8008CCDC(D_800A655C, D_800B36E0[i]);
+    }
+    D_800EC410.prim->len = 8;
+    D_800EC410.prim->code = 0x38;
+    D_800EC410.prim->code |= 2;
+    D_800EC410.prim->x0 = 0x90;
+    D_800EC410.prim->y0 = D_800B3690 * 15 + 0x6E;
+    D_800EC410.prim->x1 = 0x108;
+    D_800EC410.prim->y1 = D_800B3690 * 15 + 0x6E;
+    D_800EC410.prim->x2 = 0x90;
+    D_800EC410.prim->y2 = D_800B3690 * 15 + 0x75;
+    D_800EC410.prim->x3 = 0x108;
+    D_800EC410.prim->y3 = D_800B3690 * 15 + 0x75;
+    D_800EC410.prim->r0 = 0xF5;
+    D_800EC410.prim->g0 = 0xDC;
+    D_800EC410.prim->b0 = 0xC8;
+    D_800EC410.prim->r1 = 0xE6;
+    D_800EC410.prim->g1 = 0x46;
+    D_800EC410.prim->b1 = 0x28;
+    D_800EC410.prim->r2 = 0xC4;
+    D_800EC410.prim->g2 = 0x46;
+    D_800EC410.prim->b2 = 0x3C;
+    D_800EC410.prim->r3 = 0x5F;
+    D_800EC410.prim->g3 = 0xA;
+    D_800EC410.prim->b3 = 8;
+    D_800EC410.prim->addr = D_800EC410.buf[D_800EC410.bufIdx].ot->addr;
+    D_800EC410.buf[D_800EC410.bufIdx].ot->addr = (u32)D_800EC410.prim;
+    D_800EC410.prim = (PolyG4 *)((u8 *)D_800EC410.prim + 0x24);
+    b0 = D_800E53E0.unk160 & D_800E53E0.unk158;
+    if (b0 & 0x800) {
+        func_800878D0(2);
+        if (D_800B3690 < 2) {
+            return D_800B3690;
+        }
+    } else if (b0 & 0x100) {
+        func_800878D0(2);
+        return 999;
+    } else if (b0 & 0x1000) {
+        func_800878D0(0);
+        if (--D_800B3690 < 0) {
+            D_800B3690 = 1;
+        }
+    } else if (b0 & 0x4000) {
+        func_800878D0(0);
+        if (++D_800B3690 >= 2) {
+            D_800B3690 = 0;
+        }
+    }
+    if (D_800B3690 == 3) {
+        for (i = 0; D_800B3694[i] != 0; i++) {
+        }
+        i--;
+        btn = D_800E53E0.unk160 & D_800E53E0.unk158;
+        if (btn & 0x8000) {
+            D_800B36D8--;
+        } else if (btn & 0x2000) {
+            D_800B36D8++;
+        }
+        if (D_800B36D8 < 0) {
+            D_800B36D8 = 0;
+        } else if (i < D_800B36D8) {
+            D_800B36D8 = i;
+        }
+        D_800B36EC = D_800B3694[D_800B36D8];
+    }
+    if (D_800B3690 == 4) {
+        for (i = 0; D_800B36C0[i] != 0; i++) {
+        }
+        i--;
+        btn = D_800E53E0.unk160 & D_800E53E0.unk158;
+        if (btn & 0x8000) {
+            D_800B36DC--;
+        } else if (btn & 0x2000) {
+            D_800B36DC++;
+        }
+        if (D_800B36DC < 0) {
+            D_800B36DC = 0;
+        } else if (i < D_800B36DC) {
+            D_800B36DC = i;
+        }
+        D_800B36F0 = D_800B36C0[D_800B36DC];
+    }
+    return -1;
+}
