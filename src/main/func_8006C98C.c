@@ -1,0 +1,90 @@
+#include "ctx.h"
+
+typedef struct Vec8 {
+    s16 vx;
+    s16 vy;
+    s16 vz;
+    s16 pad;
+} Vec8;
+
+typedef struct {
+    u8 pad0[0x24];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    u8 pad30[0x100 - 0x30];
+    s16 unk100;
+} Cam;
+
+extern u16 D_800AE9D0;
+extern Cam D_800EC2A0;
+extern Vec8 D_800BAE20;
+extern Vec8 D_800B4E48;
+extern s32 D_800B1B6C;
+extern s32 D_800B1B18;
+extern s32 D_800B1D08;
+extern s32 D_800EC300;
+
+extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
+extern void func_80069918(s32 arg0, void *arg1);
+extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
+extern void func_800878D0(s32 arg0);
+extern void func_80070BD0(void *arg0, u8 arg1, s32 arg2, s32 arg3);
+
+void func_8006C98C(void) {
+    Vec8 v;
+    s32 t;
+    s32 i;
+    Vec8 *p;
+
+    D_800AE9D0 = D_800AE9D0 * 5 + 1;
+    t = D_800EC2A0.unk100;
+    D_800BAE20.vx = D_800EC2A0.unk24 + ((D_800AE9D0 >> 8) - 0x80) / 4;
+    D_800AE9D0 = D_800AE9D0 * 5 + 1;
+    D_800BAE20.vy = D_800EC2A0.unk28 - ((D_800AE9D0 >> 11) + 0x60);
+    D_800AE9D0 = D_800AE9D0 * 5 + 1;
+    D_800BAE20.vz = D_800EC2A0.unk2C + ((D_800AE9D0 >> 8) - 0x80) / 4;
+    p = &D_800B4E48;
+    if (t == 29) {
+        func_800878D0(8);
+        func_800878D0(9);
+    }
+    if (t >= 17 && t <= 29) {
+        for (i = 0; i < 2; i++) {
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            func_80070BD0(&D_800BAE20, 0, 0x101, ((D_800AE9D0 >> 4) & 0xFF0) + 0x400);
+        }
+        if ((t & 3) == 0) {
+            func_80069918(0x112, p);
+        }
+    }
+    if (t == 20) {
+        for (i = 0; i < 3; i++) {
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            v.vx = (D_800AE9D0 >> 4) & 0xFF0;
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            v.vy = (D_800AE9D0 >> 4) & 0xFF0;
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            v.vz = (D_800AE9D0 >> 4) & 0xFF0;
+            func_800702E4(p, &D_800B1B6C, 1, i * 2, &v);
+        }
+    }
+    if (t == 18) {
+        func_8006EDD8(p, 1, -230, 0);
+        func_800702E4(p, &D_800B1D08, 1, 0, &D_800EC300);
+    }
+    if (t == 10) {
+        func_8006EDD8(p, 1, 0xF0, 0);
+        func_800702E4(p, &D_800B1B18, 1, 4, 0);
+        func_800878D0(0xC);
+    }
+    if (t == 6) {
+        for (i = 0; i < 40; i++) {
+            func_80069918(0x29, p);
+        }
+        func_800878D0(0xB);
+    }
+    if (t == 1) {
+        func_800878D0(10);
+    }
+}
