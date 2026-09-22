@@ -1545,6 +1545,15 @@
       ],
       "assembler": "gas",
       "evidence": "heap free (func_80111EF0): the panic store `sh $zero,D_801FFFFF` stays an assembler macro at each site ($at lui/sh) inside goto-built loops; the split camp hoists one lui out of the loop"
+    },
+    "0x8010A51C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "2.8.1 -O2 -G0 + MASPSX 2.79 reproduces every byte; the routed default does not. Needs the other assembler family. Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.06B800": {
