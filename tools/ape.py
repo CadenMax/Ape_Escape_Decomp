@@ -1646,9 +1646,11 @@ def _as_flags_for(name, lines=None, funcs=None):
     """The assembler's -G: it, not cc1, is what turns a small extern's access
     into %gp_rel, so a gp unit needs -G8 there too. Everything else keeps -G0,
     which is also what every scalar extern in the 2,900 matched units relies on."""
-    cfg = " ".join(_cc_config_for(name, lines, funcs).split())
-    gp_camps = {" ".join(CC_CONFIG[k]) for k in ("gp", "gp-nosplit")}
-    return "-G8" if cfg in gp_camps else "-G0"
+    # any 2.8.1 -G8 unit is a gp unit, including one pinned with an extra flag
+    # (-mhard-float, -fno-schedule-insns); 2.7.2's -G8 is the macro camp,
+    # whose assembler stays -G0
+    cfg = _cc_config_for(name, lines, funcs).split()
+    return "-G8" if cfg[0] == "2.8.1" and "-G8" in cfg[1:] else "-G0"
 
 
 def cmd_cc_config(args):
