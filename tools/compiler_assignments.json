@@ -2008,6 +2008,16 @@
       ],
       "assembler": "gas",
       "evidence": "docs/matching-notes.md: next easy batch bns.0B9000:func_8013E1C4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the five-entry initializer, preserving its walking pointer and shared constant; 2.7.2 emits separate symbolic stores."
+    },
+    "0x8013D218": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.07D000": {
