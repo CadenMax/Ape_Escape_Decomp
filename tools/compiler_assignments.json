@@ -1603,6 +1603,16 @@
       ],
       "assembler": "maspsx",
       "evidence": "2.8.1 -O2 -G0 + MASPSX 2.79 reproduces every byte; the routed default does not. Needs the other assembler family. Hand match with complete-image verification, 2026-09-22."
+    },
+    "0x80111D90": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G8",
+        "-mno-split-addresses"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G8 -mno-split-addresses + GNU as reproduces every byte; the routed default does not. Needs nosplit. Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.06B800": {
