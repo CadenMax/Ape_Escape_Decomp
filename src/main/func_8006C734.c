@@ -1,0 +1,84 @@
+#include "ctx.h"
+
+typedef struct Vec8 {
+    s16 vx;
+    s16 vy;
+    s16 vz;
+    s16 pad;
+} Vec8;
+
+typedef struct {
+    u8 unk0;
+    u8 pad1[3];
+    Vec8 pos;
+} StateAE40;
+
+typedef struct {
+    u8 pad[0x54];
+} Tmpl;
+
+extern u16 D_800AE9D0;
+extern StateAE40 D_800BAE40;
+extern s32 D_800B1B6C;
+extern s32 D_800B1BC0;
+extern s32 D_800B1B18;
+extern Tmpl D_800B1A1C[];
+
+extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
+extern void func_80069918(s32 arg0, void *arg1);
+extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
+extern void func_800878D0(s32 arg0);
+
+void func_8006C734(void) {
+    Vec8 pos;
+    Vec8 v;
+    s32 t;
+    s32 i;
+
+    t = D_800BAE40.unk0;
+    if (t == 0) {
+        return;
+    }
+    pos = D_800BAE40.pos;
+    if (t == 30) {
+        for (i = 0; i < 3; i++) {
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            v.vx = (D_800AE9D0 >> 4) & 0xFF0;
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            v.vy = (D_800AE9D0 >> 4) & 0xFF0;
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            v.vz = (D_800AE9D0 >> 4) & 0xFF0;
+            func_800702E4(&pos, &D_800B1B6C, 1, i, &v);
+        }
+        func_800702E4(&pos, &D_800B1BC0, 1, 0, 0);
+        func_80069918(0x112, &pos);
+        func_80069918(0x108, &pos);
+        func_8006EDD8(&pos, 1, -600, 0);
+        func_800878D0(0x36);
+        func_800878D0(0x37);
+    }
+    if (t == 18) {
+        func_800878D0(0x38);
+    }
+    if (t == 14) {
+        func_800878D0(0x39);
+    }
+    if (t == 5) {
+        func_800702E4(&pos, &D_800B1B18, 2, 3, 0);
+    }
+    if (t == 1) {
+        for (i = 0; i < 20; i++) {
+            func_80069918(0x29, &pos);
+        }
+        func_80069918(0x112, &pos);
+        func_80069918(0x109, &pos);
+        func_80069918(0x108, &pos);
+        func_800702E4(&pos, &D_800B1A1C[0], 1, 2, 0);
+        func_800702E4(&pos, &D_800B1A1C[1], 1, 0, 0);
+        func_800878D0(0x3A);
+        func_800878D0(0x3B);
+        func_800878D0(0x3C);
+    }
+    t--;
+    D_800BAE40.unk0 = t;
+}
