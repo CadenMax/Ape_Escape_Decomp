@@ -1,0 +1,204 @@
+#include "ctx.h"
+
+typedef struct {
+    s32 x, y, z;
+    u8 pad0C[0x2C - 0xC];
+    u32 unk2C;
+} Obj;
+
+typedef struct {
+    Obj *obj;
+    s16 x;
+    s16 y;
+    s16 z;
+    u8 type;
+    u8 unkB;
+    s16 vx;
+    s16 vy;
+    s16 vz;
+    s16 gy;
+    u8 state;
+    u8 age;
+    u8 count;
+    u8 timer;
+} Ent;
+
+typedef struct {
+    u8 pad0[0x24];
+    s32 x;
+    s32 y;
+    s32 z;
+    u8 pad30[0x70 - 0x30];
+    s32 unk70;
+} Player;
+
+extern Ent D_800BF060[];
+extern Player D_800EC2A0;
+extern Player D_800F5AE0;
+extern u8 D_800B2972;
+extern Obj *func_80072280(void);
+extern void func_800837B0(Ent *);
+extern s32 func_80071EA4(s32, Obj *, s32);
+extern void func_80072334(Obj *);
+extern void func_80072078(Obj *);
+extern void func_8006EDD8(void *, s32, s32, s32);
+extern void func_80069918(s32, void *);
+extern void func_80098478(void);
+extern s32 func_80043420(s32, s32, s32);
+
+#define ABSLT(a, b) (((d = (a) - (b)) >= 0) ? (d < 0x200) : ((b) - (a) < 0x200))
+
+void func_80083D88(void) {
+    Ent *e;
+    Player *pl;
+    Player *p2;
+    s32 i;
+    s32 j;
+    s32 near;
+    s32 t;
+    s32 yy;
+    s32 d;
+
+    i = 0x1F;
+    e = D_800BF060;
+    pl = &D_800EC2A0;
+    p2 = &D_800F5AE0;
+    for (; i >= 0; i--, e++) {
+        if (e->type == 0) {
+            continue;
+        }
+        if (e->state < 2) {
+            near = 0;
+            if (ABSLT(pl->x, e->x) && ABSLT(pl->z, e->z) && ABSLT(pl->y, (yy = e->y + 0x80))) {
+                near = 1;
+            }
+            if (p2->unk70 != 0 && !near) {
+                if (ABSLT(p2->x, e->x) && ABSLT(p2->z, e->z) && ABSLT(p2->y, (yy = e->y + 0x80))) {
+                    near = 1;
+                }
+            }
+            if (e->obj == 0) {
+                if (near) {
+                    if ((e->obj = func_80072280()) != 0) {
+                        func_800837B0(e);
+                        if (func_80071EA4(9, e->obj, 0) < 0) {
+                            func_80072334(e->obj);
+                            e->obj = 0;
+                        }
+                    }
+                }
+            } else if (!near) {
+                func_80072334(e->obj);
+                func_80072078(e->obj);
+                e->obj = 0;
+            }
+        }
+        if (e->obj != 0) {
+            switch (e->obj->unk2C >> 28) {
+            case 0:
+                break;
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 8:
+            case 11:
+            case 12:
+            case 13:
+                func_80072334(e->obj);
+                func_80072078(e->obj);
+                e->obj = 0;
+                t = e->type;
+                e->state = 2;
+                e->vy = -0x50;
+                e->count = 10;
+                e->timer = 0;
+                if (t == 2 || t == 4) {
+                    func_8006EDD8(&e->x, 4, 0x200, 0);
+                    func_80069918(0x113, &e->x);
+                    func_80069918(0x109, &e->x);
+                    for (j = 0; j < 0x14; j++) {
+                        func_80069918(0x25, &e->x);
+                    }
+                    if (e->type == 4) {
+                        D_800B2972 = 0x20;
+                        e->type = 0;
+                        func_80098478();
+                    }
+                } else {
+                    func_80069918(0x103, &e->x);
+                }
+                break;
+            }
+        }
+        if (e->type == 0) {
+            continue;
+        }
+        switch (e->state) {
+        case 0:
+            e->x += e->vx;
+            e->y += e->vy;
+            e->z += e->vz;
+            e->vy += 7;
+            e->gy = func_80043420(e->x, e->y, e->z) - 0x40;
+            if (e->y >= e->gy) {
+                if (e->y - e->gy >= 0x81 && (e->vx | e->vz) != 0) {
+                    e->x -= e->vx;
+                    e->z -= e->vz;
+                    e->vx = -e->vx / 2;
+                    e->vz = -e->vz / 2;
+                } else {
+                    e->y = e->gy;
+                    e->vy = -e->vy / 3;
+                    if (e->vy >= -0xE) {
+                        e->state = 1;
+                        e->timer = 0xF0;
+                    }
+                }
+                func_80069918(4, &e->x);
+            }
+            if (e->age >= 0x5A) {
+                e->state = 1;
+                e->timer = 0xF0;
+            }
+            break;
+        case 1:
+            if (e->timer != 0) {
+                if (--e->timer == 0) {
+                    e->type = 0;
+                    if (e->obj != 0) {
+                        func_80072334(e->obj);
+                        func_80072078(e->obj);
+                        e->obj = 0;
+                    }
+                }
+            }
+            break;
+        case 2:
+            e->y += e->vy;
+            e->vy += 0xC;
+            if (--e->count == 0) {
+                e->state = 3;
+                e->count = 8;
+            }
+            break;
+        case 3:
+            e->unkB += e->count;
+            if (--e->count == 0) {
+                e->type = 0;
+                func_80069918(0x104, &e->x);
+            }
+            break;
+        }
+        if (e->type == 0) {
+            continue;
+        }
+        if (e->state < 2 && e->obj != 0) {
+            e->obj->x = e->x;
+            e->obj->y = e->y;
+            e->obj->z = e->z;
+        }
+        e->age++;
+        e->unkB++;
+    }
+}
