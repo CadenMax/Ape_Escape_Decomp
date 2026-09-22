@@ -1,0 +1,35 @@
+#include "ctx.h"
+
+extern u16 *func_80107630(s32);
+
+void func_80106FA4(void *unused, u8 *name, u16 *dst) {
+    u16 *src;
+    u16 *p;
+    s32 i, b, n;
+
+    src = func_80107630(name[1] | (name[0] << 8));
+    if (src != (u16 *)-1) {
+        p = dst;
+        for (i = 0; ; i++) {
+            if (i >= 15) {
+                goto tail;
+            }
+            for (b = 7; b >= 0; b--) {
+                *p++ = ((*src >> b) & 1) ? 0x7FFF : 0;
+            }
+            for (b = 15; b >= 8; b--) {
+                *p++ = ((*src >> b) & 1) ? 0x7FFF : 0;
+            }
+            src++;
+        }
+    } else {
+        p = dst;
+        for (n = 255; n >= 0; n--) {
+            *p++ = 0;
+        }
+    }
+tail:
+    for (n = 15; n >= 0; n--) {
+        *p++ = 0;
+    }
+}
