@@ -118,3 +118,20 @@
         "mfc2   %1, $14;"                            \
         "nop"                                        \
         : "=r"( r0 ), "=r"( r1 ) )
+
+/* Memory-operand forms of gte_ldv0 / gte_stsxy. inline_n.h's versions take the
+ * pointer in a register and always emit a 0 offset, so the compiler has to
+ * materialise the element address first; the original folds it into the
+ * instruction (`lwc2 $0, 0x20(s0)`, `swc2 $14, 0xA(a2)` -- bns.0C4800's
+ * 80139AB4 / 801398C8 / 8013B96C / 8013D07C, 2026-09-23). Written locally in
+ * the same style, not from Sony's SDK. r0 is an SVECTOR * (ldv0) or any
+ * pointer to the 32-bit SXY destination (stsxy). */
+#define gte_ldv0_m( r0 ) __asm__ volatile (                     \
+        "lwc2   $0, %0;"                                        \
+        "lwc2   $1, %1"                                         \
+        :                                                       \
+        : "m"( (r0)->vx ), "m"( (r0)->vz ) )
+
+#define gte_stsxy_m( r0 ) __asm__ volatile (                    \
+        "swc2   $14, %0"                                        \
+        : "=m"( *(long *)(r0) ) )
