@@ -50,7 +50,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       cut at the first word that is not a target
                                       inside the function -- a dlabel span also
                                       holds the align pad and whatever data the
-                                      disassembler could not tell from a case)
+                                      disassembler could not tell from a case;
+                                      a function's later tables, pads included,
+                                      extend that one section)
   gen-undefined                       stdin(nm)->stdout linker defs for external syms
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
   extract-func-asm [names|--all]      regenerate per-function asm from 800.s
@@ -748,6 +750,8 @@ def split_c_unit(path, out_path):
     sectioned = set()
     cur_fn = None          # function whose body we are inside
     in_rodata = False
+    rodata_seen = {}       # function -> how many .rdata blocks it has opened
+    rodata_body = False
     for line in lines:
         if forbidden.match(line):
             sys.exit(
@@ -760,14 +764,20 @@ def split_c_unit(path, out_path):
                 sys.exit(f"gen-link: {path.name} emits .rdata outside a function")
             out.append(f'\t.section .rodata.{cur_fn}, "a"')
             in_rodata = True
+            rodata_seen[cur_fn] = rodata_seen.get(cur_fn, 0) + 1
+            rodata_body = False
             continue
         if in_rodata:
             if re.match(r"^\s*\.text\b", line):   # back to the case bodies
                 out.append(f'\t.section .text.{cur_fn}, "ax"')
                 in_rodata = False
                 continue
-            if RE_ALIGN.match(line):
+            # the first table's .align is dropped (the section is placed at an
+            # explicit address); a later table's is what reproduces the pad word
+            # the original left between two tables of one function
+            if RE_ALIGN.match(line) and rodata_seen.get(cur_fn, 0) == 1 and not rodata_body:
                 continue
+            rodata_body = True
             out.append(line)
             continue
         # cc1 emits stray bare `.text` directives between .globl and .ent, so the
@@ -1047,17 +1057,24 @@ def cmd_gen_link(args):
             # this only ever TIGHTENS the extent, never the ASSERT below it.
             o = funcs[ofn]
             lo, hi = vram_of(o["start_off"]), vram_of(o["end_off"])
+            # A function with several switches emits its tables back to back,
+            # each behind its own `.align 3`: the walk steps over that zero pad
+            # word and over the label of a following table (spimdisasm may call
+            # it D_ rather than jtbl_) as long as the words after them are still
+            # this function's case targets, so one .rodata.<fn> covers them all.
             end = taddr
             for k in range(j + 1, len(lines)):
-                if RE_LABEL_DIR.match(lines[k]):
-                    break
                 sz = line_size(lines[k])
                 if not sz:
                     continue
                 w = RE_JTBL_ENTRY.match(lines[k])
+                if sz == 4 and w and int(w.group(1), 16) == 0:
+                    continue
                 if sz != 4 or not w or not (lo <= int(w.group(1), 16) < hi):
                     break
                 end = line_vram[k] + sz
+            if any(fn == ofn and s <= taddr < e for s, e, fn in jtbl_ranges):
+                continue              # a later table already covered above
             jtbl_ranges.append((taddr, end, ofn))
     seen_t = {}
     for st, _, fn in jtbl_ranges:
