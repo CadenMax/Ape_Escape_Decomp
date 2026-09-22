@@ -1125,6 +1125,15 @@
       ],
       "assembler": "maspsx-ep",
       "evidence": "2.8.1 -O2 -G0 + the reorder-mode epilogue + MASPSX 2.79 reproduces every byte; the routed default does not. Needs 281+g0+ep. Hand match with complete-image verification, 2026-09-22."
+    },
+    "0x80105184": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx-ep",
+      "evidence": "2.8.1 -O2 -G0 + the reorder-mode epilogue + MASPSX 2.79 reproduces every byte; the routed default does not. Needs 281+g0+ep. Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.00E000": {
