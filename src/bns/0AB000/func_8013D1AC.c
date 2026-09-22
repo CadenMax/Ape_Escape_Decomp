@@ -1,0 +1,111 @@
+#include "ctx.h"
+
+typedef struct Header {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} Header;
+
+typedef struct Entry {
+    u16 unk0;
+    u8 pad2[0x1E];
+} Entry;
+
+typedef struct Big {
+    u8 pad[0x824C];
+    Header *unk824C;
+} Big;
+
+typedef struct Actor {
+    u8 pad0[0x24];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    u8 pad30[0x44 - 0x30];
+    s16 unk44;
+    s16 unk46;
+    s16 unk48;
+    s16 unk4A;
+    u8 pad4C[0x60 - 0x4C];
+    s16 unk60;
+    s16 unk62;
+    s16 unk64;
+    u8 pad66[0x70 - 0x66];
+    void *unk70;
+    s32 unk74;
+    u8 pad78[8];
+} Actor;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    u8 unk8;
+    u8 pad9[3];
+    s32 unkC;
+    s32 unk10;
+    u8 pad14[4];
+    s16 unk18;
+    s16 unk1A;
+    u8 pad1C[0x3A - 0x1C];
+    u8 unk3A;
+    u8 unk3B;
+    u8 unk3C;
+} StructB;
+
+extern Big D_800EC410;
+extern Actor D_80140470[];
+extern StructB D_801408C0;
+extern s16 D_800E6A7E[];
+
+extern void func_8013D10C(s32, Actor *, void **);
+extern void func_80071EA4(s32, s32 *, Actor *);
+extern void func_8013F4F0(void);
+extern void func_8013E8C0(void);
+extern void func_8013DE14(void);
+extern void func_8013E4D8(void);
+extern void func_8013D804(void);
+
+void func_8013D1AC(void) {
+    s32 i;
+    Actor *a;
+    Entry *e;
+    Header *h;
+
+    i = 0;
+    a = D_80140470;
+    h = D_800EC410.unk824C;
+    D_800E6A7E[0] = 0;
+    e = (Entry *)((u8 *)h + h->unk8);
+    for (; i < 8; i++, a++) {
+        func_8013D10C(i, a, &a->unk70);
+        a->unk28 = -0x3600;
+        a->unk74 = 0;
+        a->unk24 = 0;
+        a->unk2C = 0x12B8;
+        a->unk60 = 0;
+        a->unk62 = 0;
+        a->unk64 = -0x1000;
+        if (e[i].unk0 == 0xD4) {
+            func_80071EA4(5, &a->unk24, a);
+            a->unk48 = 0;
+            a->unk4A = -0x4000;
+            a->unk44 = 0x230;
+            a->unk46 = 0x384;
+        }
+    }
+    D_801408C0.unk8 = 1;
+    D_801408C0.unk0 = 0;
+    D_801408C0.unk4 = 0;
+    D_801408C0.unkC = 0;
+    D_801408C0.unk10 = 0;
+    D_801408C0.unk18 = 0;
+    D_801408C0.unk1A = 0;
+    D_801408C0.unk3A = 1;
+    D_801408C0.unk3B = 6;
+    D_801408C0.unk3C = 0;
+    func_8013F4F0();
+    func_8013E8C0();
+    func_8013DE14();
+    func_8013E4D8();
+    func_8013D804();
+}
