@@ -2296,6 +2296,16 @@
       ],
       "assembler": "gas",
       "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin) and tag24.h's volatile setaddr24/setaddr24m. Hand match with complete-image verification, 2026-09-24."
+    },
+    "0x80136AB8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + MASPSX 2.79 reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin) + the other assembler family. Hand match with complete-image verification, 2026-09-24."
     }
   },
   "bns.082800": {
