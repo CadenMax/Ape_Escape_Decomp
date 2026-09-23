@@ -178,7 +178,10 @@ for src in $SRCS; do
         # expand-div: ASPSX's div macro with its zero trap and the nop after
         # mflo -- absent from main's originals, present in some of mini3's
         if [[ "$pins" == *" expand-div "* ]]; then maspsx_g+=(--expand-div); fi
-        "$PY312" "$MASPSX" --aspsx-version=2.79 ${maspsx_g[@]+"${maspsx_g[@]}"} "$OUT/gen/$base.cc1.s" < /dev/null > "$OUT/gen/$base.mas.s"
+        "$PY312" "$MASPSX" --aspsx-version=2.79 ${maspsx_g[@]+"${maspsx_g[@]}"} "$OUT/gen/$base.cc1.s" < /dev/null > "$OUT/gen/$base.mx.s"
+        # maspsx puts a load-delay nop after a label; outside mini1/mini2
+        # (images.json load_nop_after_label) the original put it before
+        $APE maspsx-label-nop < "$OUT/gen/$base.mx.s" > "$OUT/gen/$base.mas.s"
     else
         echo "error: unknown assembler for $base: $assembler" >&2
         exit 1

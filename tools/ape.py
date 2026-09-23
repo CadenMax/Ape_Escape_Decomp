@@ -42,6 +42,11 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       `sink_restores` pin: the last block's
                                       callee-saved restores sink back down to
                                       the stack pop (mini3; per function only)
+  maspsx-label-nop                    stdin->stdout maspsx-output filter: the
+                                      load-delay nop maspsx puts after a label
+                                      goes back above it, except on images.json
+                                      load_nop_after_label images (mini1/mini2);
+                                      build.sh runs it after every maspsx unit
   dbr-epilogue                        stdin->stdout cc1 filter for units pinned
                                       with -fno-delayed-branch: a $31-only
                                       return back to 2.7.2's delayed-branch
@@ -614,6 +619,46 @@ def sink_restores(text):
 
 def cmd_sink_restores(_args):
     sys.stdout.write(sink_restores(sys.stdin.read()))
+
+
+# ==============================================================================
+# maspsx-label-nop: the load-delay nop on the image's side of a label
+# ==============================================================================
+# When a label sits between a load and its consumer, maspsx always writes the
+# load-delay nop AFTER the label (`lw $2,12($17)` / `$L46:` / `nop` / `sll
+# $4,$2,7`). That is MINI1/MINI2's assembler; the one that built BNS, MINI3
+# and main put it BEFORE the label (the 2026-09-16 survey: all 26 BNS/MINI3
+# sites), as GNU as does -- which is why only the gas side needed
+# images.json "load_nop_after_label". The difference is one word inside the
+# function but moves every jump to that label: bns.021800 func_801375B4 and
+# its siblings bns.02D000 / bns.01D800 func_80136208 match word for word
+# under maspsx except for their `j` targets (2026-09-24). On images without
+# load_nop_after_label this filter swaps maspsx's inserted nop (it tags it
+# `# DEBUG: Reuse of`, and comments the label out a line later) back above
+# the label. build.sh runs it after every maspsx family unit; no unit matched
+# before it changes.
+_MASPSX_SKIPPED_LABEL = re.compile(r"^# (\S+):\s+# DEBUG: skipped$")
+
+
+def maspsx_label_nop(text):
+    if image_by_key(IMAGE_KEY).get("load_nop_after_label"):
+        return text
+    out = text.split("\n")
+    i = 0
+    while i + 2 < len(out):
+        label = out[i].strip()
+        m = _MASPSX_SKIPPED_LABEL.match(out[i + 2].strip())
+        if (label.endswith(":") and out[i + 1].startswith("nop # DEBUG: Reuse of ")
+                and m and m.group(1) + ":" == label):
+            out[i], out[i + 1] = out[i + 1], out[i]
+            i += 3
+            continue
+        i += 1
+    return "\n".join(out)
+
+
+def cmd_maspsx_label_nop(_args):
+    sys.stdout.write(maspsx_label_nop(sys.stdin.read()))
 
 
 # ==============================================================================
@@ -5565,6 +5610,9 @@ def main():
 
     p = sub.add_parser("dbr-epilogue")
     p.set_defaults(fn=cmd_dbr_epilogue)
+
+    p = sub.add_parser("maspsx-label-nop")
+    p.set_defaults(fn=cmd_maspsx_label_nop)
 
     p = sub.add_parser("stabs-fixup")
     g = p.add_mutually_exclusive_group(required=True)
