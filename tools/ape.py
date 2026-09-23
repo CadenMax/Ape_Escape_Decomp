@@ -31,9 +31,10 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       after a label rather than before it
                                       (load_nop_after_label)); the cc1 2.8.1 pipeline
   reorder-epilogue                    stdin->stdout cc1 filter for the maspsx-ep
-                                      assembler family: the noreorder `j $31` +
-                                      `addu $sp` epilogue back to reorder form, so
-                                      the jump's delay slot stays empty (mini3)
+                                      and gas-ep assembler families: the noreorder
+                                      `j $31` + `addu $sp` epilogue back to reorder
+                                      form, so the jump's delay slot stays empty
+                                      (mini3)
   sink-restores                       stdin->stdout cc1 filter for the
                                       `sink_restores` pin: the last block's
                                       callee-saved restores sink back down to
@@ -42,7 +43,7 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       output clear of the instruction stream so it
                                       cannot cost delay slots; APE_DEBUG=1 build.sh
   cc-config [name] [--assembler]      compiler flags or assembler family: `<version>
-                                      <flags>` (or `<gas|maspsx|maspsx-ep> <-G flag>
+                                      <flags>` (or `<gas|gas-ep|maspsx|maspsx-ep> <-G flag>
                                       [sink-restores] [expand-div]`, the last two
                                       and an `assembler_g` -G override being
                                       per-function pipeline pins), or
@@ -50,7 +51,8 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       mizuchi.yaml read this); audited assignment
                                       (incl. the -fno-schedule-insns, gp
                                       -mno-split-addresses and -mhard-float
-                                      loop-hoisting pins) > gp-relative
+                                      loop-hoisting pins, the latter also on
+                                      2.7.2 as macro-hoist) > gp-relative
                                       target (`($gp)` in its asm: 2.8.1 -O2 -G8,
                                       assembler -G8) > 2.8.1 default >
                                       target-asm heuristic (mini3, bns.0CF000)
@@ -507,7 +509,7 @@ def _add_label_load_nops(out):
 
 
 # ==============================================================================
-# reorder-epilogue: the "maspsx-ep" assembler family's cc1 filter
+# reorder-epilogue: the "maspsx-ep" / "gas-ep" assembler families' cc1 filter
 # ==============================================================================
 # Our cc1 2.8.1 writes every frame-popping return as an explicit noreorder
 # block with the stack adjust in the jump's delay slot:
@@ -517,7 +519,11 @@ def _add_label_load_nops(out):
 # fill it), while agreeing with 2.8.1 everywhere else. Rewriting the block to
 # plain reorder-mode `addu` + `j $31` and assembling with maspsx reproduces
 # those functions byte for byte (mini3 80105014, 80101768, 80105184, 801042A8,
-# 2026-09-22). Pinned per function as `assembler: maspsx-ep`.
+# 2026-09-22). Pinned per function as `assembler: maspsx-ep`. `gas-ep` is the
+# same rewrite followed by the gas pipeline (expand-macros + GNU as), which
+# fills nothing into a reorder-mode `j $31` either: mini3 80112894 matches only
+# as nosplit + gas-ep -- plain nosplit leaves 2 words off, maspsx-ep 13
+# (2026-09-23).
 _NOREORDER_EPILOGUE = re.compile(
     r"\t\.set\tnoreorder\n\t\.set\tnomacro\n\tj\t\$31\n"
     r"\t(addu\t\$sp,\$sp,\d+)\n\t\.set\tmacro\n\t\.set\treorder\n")
@@ -1645,6 +1651,14 @@ CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     # `lui`/`%lo` pair together where "split" schedules the halves apart.
     # Pinned per function, never routed (2026-09-22).
     "nosplit": ("2.8.1", "-O2 -G0 -mno-split-addresses"),
+    # the hoist pin on the macro camp: 2.7.2 -O2 -G8 with -mhard-float, whose
+    # loop.c threshold works the same way. mini3's libcd copy (CdControl,
+    # CdControlF, CdControlB at 8010DFDC/8010E118/8010E24C -- the retry loop's
+    # invariants) matches only this way, and under GNU as rather than maspsx:
+    # tryx camp 272+gas+g8+hoist. Their twins in main, mini1 and mini2 are
+    # linked from the SDK's own LIBCD objects. Pinned per function, never
+    # routed (2026-09-23).
+    "macro-hoist": ("2.7.2", "-O2 -G8 -mhard-float"),
 }
 MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
 # Optional per-function pipeline pins in compiler_assignments.json, beside
@@ -1667,6 +1681,11 @@ MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
 # (`sink-restores`, `expand-div`) after the family and -G; build.sh and
 # mizuchi.yaml apply them. Added 2026-09-23.
 ASSIGNMENT_OPTIONS = ("sink_restores", "expand_div", "assembler_g")
+# `assembler` values an assignment may pin. The -ep families run cc1's output
+# through `reorder-epilogue` first (the frame-popping return in reorder form,
+# its delay slot left empty), then the named pipeline; gas-ep added 2026-09-23
+# (mini3 80112894, nosplit).
+ASSEMBLER_FAMILIES = ("gas", "gas-ep", "maspsx", "maspsx-ep")
 
 
 @functools.lru_cache(maxsize=1)
@@ -1680,11 +1699,11 @@ def _compiler_assignments():
             assembler = entry.get("assembler", "gas" if config[0] == "2.8.1" else "maspsx")
             options = {k: entry[k] for k in ASSIGNMENT_OPTIONS if k in entry}
             if (config not in CC_CONFIG.values() or not entry.get("evidence")
-                    or assembler not in ("gas", "maspsx", "maspsx-ep")
+                    or assembler not in ASSEMBLER_FAMILIES
                     or not all(options[k] is True for k in ("sink_restores", "expand_div")
                                if k in options)
                     or options.get("assembler_g", "-G0") not in ("-G0", "-G8")
-                    or (options.get("expand_div") and assembler == "gas")):
+                    or (options.get("expand_div") and assembler.startswith("gas"))):
                 sys.exit(f"cc-config: invalid assignment for {image}:{address}")
             assignments[image, int(address, 16)] = (*config, assembler, options)
     return assignments
@@ -5440,7 +5459,7 @@ def main():
 
     p = sub.add_parser("cc-config")
     p.add_argument("--assembler", action="store_true",
-                   help="print the assembler family (gas, maspsx or maspsx-ep), its -G flag "
+                   help="print the assembler family (gas, gas-ep, maspsx or maspsx-ep), its -G flag "
                         "and any pinned pipeline flags (sink-restores, expand-div) "
                         "instead of compiler flags")
     p.add_argument("name", nargs="?",

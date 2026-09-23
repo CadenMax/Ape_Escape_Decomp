@@ -17,6 +17,7 @@
 # assembler family. Audited image/address assignments override the fallback.
 #   maspsx: ASPSX 2.79 emulation -> GNU as
 #   gas:    tested historical move/div macro expansion -> GNU as
+#   maspsx-ep / gas-ep: ape.py reorder-epilogue first (pinned per function)
 # Neither path performs target-specific instruction or delay-slot rewriting.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -149,14 +150,16 @@ for src in $SRCS; do
         $APE sink-restores < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.sink.s"
         mv "$OUT/gen/$base.sink.s" "$OUT/gen/$base.cc1.s"
     fi
+    # the -ep families (maspsx-ep, gas-ep): the epilogue left to the
+    # assembler (ape.py reorder-epilogue), then the named pipeline
+    if [ "$assembler" = "maspsx-ep" ] || [ "$assembler" = "gas-ep" ]; then
+        $APE reorder-epilogue < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.ep.s"
+        mv "$OUT/gen/$base.ep.s" "$OUT/gen/$base.cc1.s"
+        assembler="${assembler%-ep}"
+    fi
     if [ "$assembler" = "gas" ]; then
         $APE expand-macros < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.mas.s"
-    elif [ "$assembler" = "maspsx" ] || [ "$assembler" = "maspsx-ep" ]; then
-        # maspsx-ep: the epilogue left to the assembler (ape.py reorder-epilogue)
-        if [ "$assembler" = "maspsx-ep" ]; then
-            $APE reorder-epilogue < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.ep.s"
-            mv "$OUT/gen/$base.ep.s" "$OUT/gen/$base.cc1.s"
-        fi
+    elif [ "$assembler" = "maspsx" ]; then
         # `< /dev/null` is load-bearing: maspsx reads stdin, so with a stdin it
         # cannot see the end of (build.sh spawned as a subprocess -- which is
         # every build mizuchi-batch and mizuchi-merge run) it blocks forever on
