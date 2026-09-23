@@ -1658,6 +1658,15 @@
       ],
       "assembler": "gas-ep",
       "evidence": "2.8.1 -O2 -G0 -mno-split-addresses + the reorder-mode epilogue + GNU as (gas-ep) reproduces every byte; the routed default does not, plain nosplit + gas is 2 words off and nosplit + maspsx-ep 13. Needs 281+g0+nosplit+gasep. Hand match with complete-image verification, 2026-09-23."
+    },
+    "0x80101294": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 + GNU as reproduces every byte; the routed default does not. Needs GCC 2.8.1 + GNU as + -G0. Hand match with complete-image verification, 2026-09-23."
     }
   },
   "bns.00E000": {
