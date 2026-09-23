@@ -1,0 +1,34 @@
+#include "ctx.h"
+
+typedef struct {
+    s16 x, y, w, h;
+} Rect;
+
+extern u32 *D_8011654C;
+extern u32 *D_80116550;
+extern u32 *D_80116554;
+extern u32 *D_80116558;
+extern u32 *D_8011655C;
+extern u32 *D_80116560;
+extern u32 *D_80116564;
+extern u32 *D_80116568;
+extern u32 *D_8011656C;
+extern s16 D_8011644C;
+extern s16 D_8011644E;
+extern u32 D_80118D08[];
+extern u32 D_80118D30[];
+extern u8 D_80118D50[];
+extern void func_8010AE7C(void);
+extern s32 func_8010AEB0(void);
+extern u32 func_8010A68C(u32);
+extern void func_8010A644(u32 *);
+
+s32 func_8010A604(u32 *p, s32 n) {
+    s32 i;
+
+    *D_80116550 = 0x04000000;
+    for (i = n - 1; i != -1; i--) {
+        *D_8011654C = *p++;
+    }
+    return 0;
+}
