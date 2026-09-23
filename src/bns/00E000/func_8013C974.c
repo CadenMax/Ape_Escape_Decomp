@@ -25,7 +25,7 @@ typedef struct Main {
 } Main;
 
 extern s32 D_8013F2B0;
-extern u8 D_8013D6A8[];
+extern void func_8013D6A8(void);
 extern void func_80141A40(void *);
 extern Main D_800EC410;
 extern Unk8 D_8013EF10;
@@ -81,7 +81,7 @@ s32 func_8013C974(void) {
 
     D_800EC410.unk0C = 0;
     func_8013D1BC();
-    func_80141A40(D_8013D6A8);
+    func_80141A40(func_8013D6A8);
     D_8013AF8E = 0;
     D_8013AF90 = 0x1E;
 
