@@ -21,12 +21,12 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,901 | 1,310 | 432 | **91.6%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,978 | 23 | **94.0%** | [`src/bns/`](src/bns) |
+| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,901 | 1,313 | 432 | **91.8%** | [`src/main/`](src/main) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,980 | 23 | **94.1%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 391 | 148 | 190 | **86.4%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 395 | 169 | 183 | **89.1%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 286 | 162 | 69 | **80.8%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,102** | **3,767** | **897** | **91.4%** | |
+| **whole disc** | **2,162,688 B** | **5,102** | **3,772** | **897** | **91.5%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -34,7 +34,7 @@ The game itself: engine, gameplay, and the Psy-Q SDK it links.
 
 <sub>677,888 bytes · 1,901 functions · loads at 0x80010000</sub>
 
-**1,742 of 1,901 functions accounted for** — 1,310 decompiled, 432 linked from the Psy-Q SDK. 159 left to write.
+**1,745 of 1,901 functions accounted for** — 1,313 decompiled, 432 linked from the Psy-Q SDK. 156 left to write.
 
 ![SCES_015.64 progress](.github/progress/bar-main.svg)
 
@@ -46,7 +46,7 @@ Title screen, main menu, options, sound test and the FMV player, spread over 50 
 
 <sub>890,880 bytes · 2,129 functions</sub>
 
-**2,001 of 2,129 functions accounted for** — 1,978 decompiled, 23 linked from the Psy-Q SDK. 128 left to write.
+**2,003 of 2,129 functions accounted for** — 1,980 decompiled, 23 linked from the Psy-Q SDK. 126 left to write.
 
 ![KKIIDDZZ.BNS progress](.github/progress/bar-bns.svg)
 
