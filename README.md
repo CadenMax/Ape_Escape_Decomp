@@ -103,7 +103,7 @@ As of 2026-09-10, game-code coverage is **66.1%** (2,800 of 4,239 functions). Th
 The local matching workflow is ready for continued work: all **47 supported
 images** have passed clean byte-identical builds, and all three images affected by
 the latest three matches passed fresh clean builds afterward. Compiler/assembler
-assignments have recorded evidence, the unsupported delay-slot rewrite is removed,
+assignments have recorded evidence, the unsupported delay-slot rewrite is removed (the one delay-slot rule kept is disc-wide, not per target: cc1's abs branch keeps its nop, as at all 161 sites on the disc),
 and new explicit assembly is rejected. See the [toolchain readiness report](docs/toolchain-readiness.md)
 and [latest matching results](docs/matching-notes.md#continuous-matching--checkpoint-09).
 

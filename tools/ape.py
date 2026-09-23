@@ -29,7 +29,10 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       says so, the ASPSX nop after a div's mflo
                                       (div_mflo_nop) and the load-delay nop placed
                                       after a label rather than before it
-                                      (load_nop_after_label)); the cc1 2.8.1 pipeline
+                                      (load_nop_after_label), and a label on
+                                      cc1's reorder-mode abs branch so its delay
+                                      slot stays a nop as on the disc); the cc1
+                                      2.8.1 pipeline
   reorder-epilogue                    stdin->stdout cc1 filter for the maspsx-ep
                                       and gas-ep assembler families: the noreorder
                                       `j $31` + `addu $sp` epilogue back to reorder
@@ -508,6 +511,39 @@ def _add_label_load_nops(out):
         i += 1
 
 
+RE_ABS_BRANCH = re.compile(r"^\s*(bgez|bltz)\t(\$\w+),1f\s*$")
+RE_ABS_NEG = re.compile(r"^\s*subu\t(\$\w+),\$0,(\$\w+)\s*$")
+
+
+def _no_fill_abs(out):
+    """cc1's abssi2 template is a reorder-mode `bgez $r,1f` / `subu $r,$0,$r` /
+    `1:`, the one branch it leaves for the ASSEMBLER to fill. The game's
+    assembler never did: all 161 such sites on the disc (every image) have a
+    nop in the slot, including ones whose preceding instruction is freely
+    swappable (bns.09C000 func_801420E8's `lui $3,%hi(D_800EC2C4)`, main
+    func_80049614's `sw`, func_80068C20's `addu`) -- survey 2026-09-24. GNU as
+    2.42 swaps that instruction into the slot whenever it legally can, so a
+    label is placed on the branch: gas never swaps across one, still inserts
+    any hazard nop it needs, and the label is unreferenced. No matched unit
+    changes: GNU as had filled none of the 39 abs slots in matched gas-family
+    code, since each one's preceding instruction was unswappable anyway."""
+    reorder, n, i = True, 0, 0
+    while i < len(out):
+        t = out[i].strip()
+        if t in (".set\treorder", ".set reorder"):
+            reorder = True
+        elif t in (".set\tnoreorder", ".set noreorder"):
+            reorder = False
+        m = RE_ABS_BRANCH.match(out[i])
+        if reorder and m and i + 1 < len(out):
+            k = RE_ABS_NEG.match(out[i + 1])
+            if k and k.group(1) == k.group(2) == m.group(2):
+                out.insert(i, f".Labsnofill{n}:")
+                n += 1
+                i += 1
+        i += 1
+
+
 # ==============================================================================
 # reorder-epilogue: the "maspsx-ep" / "gas-ep" assembler families' cc1 filter
 # ==============================================================================
@@ -620,6 +656,7 @@ def cmd_expand_macros(_args):
     if div_mf and image_by_key(IMAGE_KEY).get("div_mflo_nop"):
         _add_div_mflo_nops(out, div_mf)
     _add_hilo_nops(out)
+    _no_fill_abs(out)
     if image_by_key(IMAGE_KEY).get("load_nop_after_label"):
         _add_label_load_nops(out)
     sys.stdout.write("\n".join(out) + "\n")
