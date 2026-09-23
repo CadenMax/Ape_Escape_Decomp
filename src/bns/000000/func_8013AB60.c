@@ -1,0 +1,63 @@
+#include "ctx.h"
+
+typedef struct {
+    u32 unk0;
+    u16 off;
+    u16 count;
+} MenuEntry;
+
+extern s32 D_8013C780;
+extern MenuEntry *D_8013C7C8;
+extern s32 func_8013AD08(u32);
+extern s32 func_8008DF48(u8 *, s32);
+extern void func_8008DE90(s32, s32);
+extern void func_8013ADB0(u8 *, s32);
+extern void func_8008DAB0(s32, s32, s32);
+
+void func_8013AB60(u32 arg0) {
+    u8 *s;
+    u8 *base;
+    u8 *text;
+    s32 n;
+    s32 w, max, y;
+    s32 i, j, k;
+    s32 idx;
+    idx = D_8013C780;
+    base = (u8 *)D_8013C7C8;
+    n = ((MenuEntry *)base)[idx].count;
+    text = base + (((MenuEntry *)base)[idx].off - 4);
+
+    D_8013C780 = func_8013AD08(arg0);
+    if (D_8013C780 < 0) {
+        return;
+    }
+    max = i = 0;
+    if (n != 0) {
+    s = text;
+    do {
+        w = func_8008DF48(s, 0);
+        while (*s != 0) {
+            s++;
+        }
+        s++;
+        if (max < w) {
+            max = w;
+        }
+    } while (++i < n);
+    }
+    max = (0x180 - max) >> 1;
+    for (k = 0; k < 2; k++) {
+        j = 0;
+        y = 0xBE;
+        for (i = 0; i < n; i++) {
+            func_8008DE90((s16)(max + k), (s16)(y + k));
+            func_8013ADB0(text + j, k ? 0x1F6 : 0x1F0);
+            while (text[j] != 0) {
+                j++;
+            }
+            j++;
+            func_8008DAB0(0xD, 0, 0);
+            y += 0x12;
+        }
+    }
+}
