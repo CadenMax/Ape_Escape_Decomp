@@ -2162,6 +2162,16 @@
       ],
       "assembler": "gas",
       "evidence": "2.7.2 -O2 -G8 + GNU as reproduces every byte; the routed default does not. Needs GCC 2.7.2 + MASPSX + GNU as + -G8. Hand match with complete-image verification, 2026-09-24."
+    },
+    "0x80114418": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8",
+        "-fno-delayed-branch"
+      ],
+      "assembler": "gas",
+      "evidence": "2.7.2 -O2 -G8 -fno-delayed-branch + GNU as (after dbr-epilogue) reproduces every byte; the routed default does not. Every branch delay slot is the assembler's (the beq v1,v0 slot stays a nop where reorg puts the fallthrough's slti), yet the $31-only return keeps reorg's lw $31 / move v0,zero / jr / addiu sp fill. Needs 272+gas+g8+ndb. Hand match with complete-image verification, 2026-09-24."
     }
   },
   "bns.00E000": {
