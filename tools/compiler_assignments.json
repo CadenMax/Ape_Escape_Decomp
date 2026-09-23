@@ -2219,6 +2219,16 @@
         "-fno-schedule-insns"
       ],
       "evidence": "Native 2.8.1 -O2 -G0 reproduces every instruction except the RECT/prim ordering before the func_8002B3A0 call, which our first scheduling pass reorders; byte-identical with -fno-schedule-insns (2026-09-16, hand match). See bns.073000:0x8013D9C4."
+    },
+    "0x801386B8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
     }
   },
   "bns.02D000": {
