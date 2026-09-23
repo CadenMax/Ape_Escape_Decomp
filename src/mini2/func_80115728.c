@@ -14,7 +14,7 @@ extern s16 D_800BCF32;
 extern u16 D_800BCE04;
 extern u8 *D_800BCE4C;
 extern u16 D_8012ED38[];
-extern u16 func_8012ED44[];
+extern u16 D_8012ED44[];
 extern u16 D_8012ED50[];
 extern u8 D_8012F198[];
 extern void func_80112038(s32);
@@ -55,7 +55,7 @@ s32 func_80115728(void) {
         tbl = D_8012ED38;
         break;
     case 0x10:
-        tbl = func_8012ED44;
+        tbl = D_8012ED44;
         break;
     case 0x1000:
         tbl = D_8012ED50;
