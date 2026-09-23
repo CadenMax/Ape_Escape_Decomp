@@ -1,0 +1,95 @@
+#include "ctx.h"
+
+typedef struct Tex16 {
+    u8 pad0[0x10];
+} Tex16;
+
+typedef struct Part {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 pad6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 padE;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 pad1C;
+    u8 unk20;
+    u8 unk21;
+    u8 unk22;
+    u8 unk23;
+    Tex16 *unk24;
+} Part;
+
+extern Part D_80168970[];
+extern s16 D_8012CEC4[];
+extern s16 D_8012CED4[];
+extern Tex16 D_80135EA0[];
+extern s16 D_8012E354[];
+extern s32 D_8012CEE4[];
+extern s32 D_8012CF04[];
+extern s32 func_80111D38(void);
+extern void func_8011CB08(void *, SVECTOR *, void *);
+
+static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 arg4) {
+    Part *p;
+    Tex16 *tex;
+    u8 c;
+    s16 i;
+
+    p = D_80168970;
+    for (i = 0; i < 8; i++, p++) {
+        if (p->unk21 == 0) {
+            break;
+        }
+    }
+    if (i >= 8) {
+        return 0;
+    }
+    p->unk10 = x << 8;
+    p->unk14 = y << 8;
+    p->unk18 = z << 8;
+    p->unk0 = x;
+    p->unk2 = y;
+    p->unk4 = z;
+    p->unk8 = 0;
+    p->unkA = 0;
+    p->unkC = 0;
+    p->unk20 = type;
+    tex = &D_80135EA0[D_8012CED4[type]];
+    p->unk23 = 0;
+    p->unk24 = tex;
+    c = D_8012CEC4[type];
+    p->unk22 = arg4;
+    p->unk21 = c;
+    return p;
+}
+
+void func_8010C554(s16 x, s16 y, s16 z) {
+    SVECTOR v;
+    s16 r;
+    Part *p;
+
+    r = func_80111D38();
+    v.vx = D_8012E354[r & 0x3FF] * 3;
+    v.vy = D_8012E354[(r + 0x100) & 0x3FF] * 3;
+    v.vz = 0;
+    p = alloc_part(x, y, z, 5, 0x10);
+    if (p == 0) {
+        return;
+    }
+    *(SVECTOR *)&p->unk8 = v;
+    p = alloc_part(x, y, z, 5, 0x10);
+    if (p == 0) {
+        return;
+    }
+    func_8011CB08(D_8012CEE4, &v, &p->unk8);
+    p = alloc_part(x, y, z, 5, 0x10);
+    if (p == 0) {
+        return;
+    }
+    func_8011CB08(D_8012CF04, &v, &p->unk8);
+}
