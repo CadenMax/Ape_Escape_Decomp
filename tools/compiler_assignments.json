@@ -1568,6 +1568,16 @@
       ],
       "assembler": "gas",
       "evidence": "2.7.2 -O2 -G8 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs 272+gas+g8+hoist (the macro-hoist camp: the retry loop's invariants hoisted as under the -mhard-float threshold). libcd CdControl family; the main/mini1/mini2 twins are SDK-linked. Hand match with complete-image verification, 2026-09-23."
+    },
+    "0x80112894": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mno-split-addresses"
+      ],
+      "assembler": "gas-ep",
+      "evidence": "2.8.1 -O2 -G0 -mno-split-addresses + the reorder-mode epilogue + GNU as (gas-ep) reproduces every byte; the routed default does not, plain nosplit + gas is 2 words off and nosplit + maspsx-ep 13. Needs 281+g0+nosplit+gasep. Hand match with complete-image verification, 2026-09-23."
     }
   },
   "bns.00E000": {
