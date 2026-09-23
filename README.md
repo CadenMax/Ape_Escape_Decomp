@@ -21,12 +21,12 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,899 | 1,250 | 432 | **88.6%** | [`src/main/`](src/main) |
+| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,899 | 1,278 | 432 | **90.0%** | [`src/main/`](src/main) |
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,127 | 1,926 | 23 | **91.6%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 383 | 140 | 190 | **86.2%** | [`src/mini1/`](src/mini1) |
-| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 388 | 164 | 183 | **89.4%** | [`src/mini2/`](src/mini2) |
+| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 388 | 165 | 183 | **89.7%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 251 | 127 | 69 | **78.1%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,048** | **3,607** | **897** | **89.2%** | |
+| **whole disc** | **2,162,688 B** | **5,048** | **3,636** | **897** | **89.8%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -34,7 +34,7 @@ The game itself: engine, gameplay, and the Psy-Q SDK it links.
 
 <sub>677,888 bytes · 1,899 functions · loads at 0x80010000</sub>
 
-**1,682 of 1,899 functions accounted for** — 1,250 decompiled, 432 linked from the Psy-Q SDK. 217 left to write.
+**1,710 of 1,899 functions accounted for** — 1,278 decompiled, 432 linked from the Psy-Q SDK. 189 left to write.
 
 ![SCES_015.64 progress](.github/progress/bar-main.svg)
 
@@ -70,7 +70,7 @@ Boxing — BXSARU.BIN plus the BXFIX/BXTIM/BXSND assets.
 
 <sub>223,232 bytes · 388 functions · loads at 0x80100000</sub>
 
-**347 of 388 functions accounted for** — 164 decompiled, 183 linked from the Psy-Q SDK. 41 left to write.
+**348 of 388 functions accounted for** — 165 decompiled, 183 linked from the Psy-Q SDK. 40 left to write.
 
 ![MINI2.EXE progress](.github/progress/bar-mini2.svg)
 

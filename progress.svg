@@ -11,21 +11,21 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 .sub{font-weight:400;font-size:12px}
 .mono{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
-<text x="0" y="15">whole disc · 4,504 / 5,048 · 89.2%</text>
-<text x="770" y="15" text-anchor="end" class="sub">3,607 decompiled · 897 Psy-Q linked</text>
+<text x="0" y="15">whole disc · 4,533 / 5,048 · 89.8%</text>
+<text x="770" y="15" text-anchor="end" class="sub">3,636 decompiled · 897 Psy-Q linked</text>
 <clipPath id="d"><rect x="0.0" y="24" width="770.0" height="8" rx="4.0"/></clipPath>
 <g clip-path="url(#d)"><rect x="0.0" y="24" width="770.0" height="8" fill="#80808026"/>
-<rect x="0.0" y="24" width="550.2" height="8" fill="#3fb950"/>
-<rect x="550.2" y="24" width="136.8" height="8" fill="#58a6ff"/>
+<rect x="0.0" y="24" width="554.6" height="8" fill="#3fb950"/>
+<rect x="554.6" y="24" width="136.8" height="8" fill="#58a6ff"/>
 </g>
 <text x="0" y="58" class="mono">SCES_015.64</text>
 <clipPath id="b0"><rect x="112.0" y="49" width="428.5" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#b0)"><rect x="112.0" y="49" width="428.5" height="10" fill="#80808026"/>
-<rect x="112.0" y="49" width="282.1" height="10" fill="#3fb950"/>
-<rect x="394.1" y="49" width="97.5" height="10" fill="#58a6ff"/>
+<rect x="112.0" y="49" width="288.4" height="10" fill="#3fb950"/>
+<rect x="400.4" y="49" width="97.5" height="10" fill="#58a6ff"/>
 </g>
-<text x="770" y="58" text-anchor="end">88.6%</text>
-<text x="712" y="58" text-anchor="end" class="sub">1,682 / 1,899</text>
+<text x="770" y="58" text-anchor="end">90.0%</text>
+<text x="712" y="58" text-anchor="end" class="sub">1,710 / 1,899</text>
 <text x="0" y="78" class="mono">KKIIDDZZ.BNS</text>
 <clipPath id="b1"><rect x="112.0" y="69" width="480.0" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#b1)"><rect x="112.0" y="69" width="480.0" height="10" fill="#80808026"/>
@@ -45,11 +45,11 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 <text x="0" y="118" class="mono">MINI2.EXE</text>
 <clipPath id="b3"><rect x="112.0" y="109" width="87.6" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#b3)"><rect x="112.0" y="109" width="87.6" height="10" fill="#80808026"/>
-<rect x="112.0" y="109" width="37.0" height="10" fill="#3fb950"/>
-<rect x="149.0" y="109" width="41.3" height="10" fill="#58a6ff"/>
+<rect x="112.0" y="109" width="37.2" height="10" fill="#3fb950"/>
+<rect x="149.2" y="109" width="41.3" height="10" fill="#58a6ff"/>
 </g>
-<text x="770" y="118" text-anchor="end">89.4%</text>
-<text x="712" y="118" text-anchor="end" class="sub">347 / 388</text>
+<text x="770" y="118" text-anchor="end">89.7%</text>
+<text x="712" y="118" text-anchor="end" class="sub">348 / 388</text>
 <text x="0" y="138" class="mono">MINI3.EXE</text>
 <clipPath id="b4"><rect x="112.0" y="129" width="56.6" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#b4)"><rect x="112.0" y="129" width="56.6" height="10" fill="#80808026"/>
