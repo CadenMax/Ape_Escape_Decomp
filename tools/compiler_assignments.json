@@ -1463,6 +1463,17 @@
       ],
       "assembler": "maspsx-ep",
       "evidence": "2.8.1 -O2 -G0 + the reorder-mode epilogue + MASPSX 2.79 reproduces every byte; the routed default does not. Needs GCC 2.8.1 + GNU as + -G0 + the reorder-mode epilogue + MASPSX (maspsx-ep). Hand match with complete-image verification, 2026-09-23."
+    },
+    "0x801019F8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-fno-schedule-insns"
+      ],
+      "assembler": "maspsx-ep",
+      "sink_restores": true,
+      "evidence": "2.8.1 -O2 -G0 -fno-schedule-insns + the reorder-mode epilogue + MASPSX 2.79 + sink-restores reproduces every byte; the routed default does not. Needs the reorder-mode epilogue + MASPSX (maspsx-ep) + the sink-restores filter (callee-saved restores grouped above the stack pop) + -fno-schedule-insns (sched1 pin). Hand match with complete-image verification, 2026-09-23."
     }
   },
   "bns.00E000": {
