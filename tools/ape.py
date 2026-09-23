@@ -34,11 +34,18 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       assembler family: the noreorder `j $31` +
                                       `addu $sp` epilogue back to reorder form, so
                                       the jump's delay slot stays empty (mini3)
+  sink-restores                       stdin->stdout cc1 filter for the
+                                      `sink_restores` pin: the last block's
+                                      callee-saved restores sink back down to
+                                      the stack pop (mini3; per function only)
   stabs-fixup                         stdin->stdout asm filter: hoist cc1 -gstabs+
                                       output clear of the instruction stream so it
                                       cannot cost delay slots; APE_DEBUG=1 build.sh
   cc-config [name] [--assembler]      compiler flags or assembler family: `<version>
-                                      <flags>` (or `<gas|maspsx|maspsx-ep> <-G flag>`), or
+                                      <flags>` (or `<gas|maspsx|maspsx-ep> <-G flag>
+                                      [sink-restores] [expand-div]`, the last two
+                                      and an `assembler_g` -G override being
+                                      per-function pipeline pins), or
                                       one line per src/**/*.c unit (build.sh and
                                       mizuchi.yaml read this); audited assignment
                                       (incl. the -fno-schedule-insns, gp
@@ -520,6 +527,45 @@ def cmd_reorder_epilogue(_args):
     sys.stdout.write(_NOREORDER_EPILOGUE.sub(r"\t\1\n\tj\t$31\n", sys.stdin.read()))
 
 
+# ==============================================================================
+# sink-restores: the `sink_restores` pin's cc1 filter
+# ==============================================================================
+# Our 2.8.1 sched2 interleaves the callee-saved restores (`lw $31`, `lw $16`..
+# `$23`, `$30`) with the rest of a function's last block. Many mini3 targets
+# keep them grouped instead, straight above the stack pop -- the epilogue as a
+# separate textual sequence, not scheduled with the body. This filter moves
+# every restore in the block that ends in the noreorder `j $31` / `addu $sp`
+# epilogue down to just above it, keeping their relative order and leaving the
+# rest of the block untouched. It must run on cc1's output, before
+# reorder-epilogue (which removes the pattern it anchors on). Per function
+# only: applied globally it breaks 7 of the 60 mini3 units matched before it
+# existed (2026-09-23; first matches mini3 80105CDC under maspsx-ep and
+# 80112570 under nosplit + gas).
+_RESTORE = re.compile(r"\tlw\t\$(31|16|17|18|19|20|21|22|23|30),\d+\(\$sp\)$")
+_BLOCK_EDGE = re.compile(r"\t(j|jal|jr|b\w*)\t")
+
+
+def sink_restores(text):
+    out = text.split("\n")
+    for i in range(len(out)):
+        if not (out[i] == "\t.set\tnoreorder" and i + 3 < len(out)
+                and out[i + 2] == "\tj\t$31"
+                and out[i + 3].startswith("\taddu\t$sp,$sp,")):
+            continue
+        j = i - 1                       # back to the block's first instruction
+        while j >= 0 and not (out[j].endswith(":") or _BLOCK_EDGE.match(out[j])
+                              or out[j].startswith("\t.set")):
+            j -= 1
+        block = out[j + 1:i]
+        out[j + 1:i] = ([x for x in block if not _RESTORE.match(x)]
+                        + [x for x in block if _RESTORE.match(x)])
+    return "\n".join(out)
+
+
+def cmd_sink_restores(_args):
+    sys.stdout.write(sink_restores(sys.stdin.read()))
+
+
 def cmd_expand_macros(_args):
     out, reorder, n = [], True, 0
     div_mf = []          # (index in out, quotient register) per div expansion
@@ -784,7 +830,9 @@ def split_c_unit(path, out_path):
                 "produce writable data (e.g. string literals) are not supported by "
                 "the link generator yet; read-only switch tables are."
             )
-        if re.match(r"^\s*\.rdata\b", line):
+        # maspsx rewrites cc1's `.rdata` as `.section .rodata` (its first
+        # switch landed 2026-09-23, mini3 801015A4); both open the table
+        if re.match(r"^\s*(\.rdata\b|\.section\s+\.rodata\s*$)", line):
             if cur_fn is None:
                 sys.exit(f"gen-link: {path.name} emits .rdata outside a function")
             out.append(f'\t.section .rodata.{cur_fn}, "a"')
@@ -1599,6 +1647,26 @@ CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     "nosplit": ("2.8.1", "-O2 -G0 -mno-split-addresses"),
 }
 MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
+# Optional per-function pipeline pins in compiler_assignments.json, beside
+# compiler/flags/assembler. Each reproduces something a whole camp cannot,
+# because turning it on globally breaks functions already matched without it:
+#   sink_restores: true   cc1 output goes through `ape.py sink-restores` first:
+#                         the callee-saved restores sink back down to the stack
+#                         pop (mini3 keeps them grouped where our sched2
+#                         interleaves them; global, it breaks 7 of 60 mini3 units)
+#   expand_div: true      maspsx gets --expand-div: the ASPSX div macro WITH
+#                         its divide-by-zero trap and the nop after mflo (maspsx
+#                         families only; main's originals never carry that nop,
+#                         mini3's 80104410 does)
+#   assembler_g: "-G0"    the assembler's -G, overriding the rule that a 2.8.1
+#                         -G8 unit assembles -G8: cc1 -G8 shapes the code (its
+#                         small-data decisions) but every access stays a full
+#                         lui/%lo pair (mini3 801015A4). Also drops maspsx's
+#                         --dont-force-G0, which only a -G8 assembler wants.
+# `cc-config --assembler` prints the two flags as trailing words
+# (`sink-restores`, `expand-div`) after the family and -G; build.sh and
+# mizuchi.yaml apply them. Added 2026-09-23.
+ASSIGNMENT_OPTIONS = ("sink_restores", "expand_div", "assembler_g")
 
 
 @functools.lru_cache(maxsize=1)
@@ -1610,10 +1678,15 @@ def _compiler_assignments():
         for address, entry in entries.items():
             config = (entry["compiler"], " ".join(entry["flags"]))
             assembler = entry.get("assembler", "gas" if config[0] == "2.8.1" else "maspsx")
+            options = {k: entry[k] for k in ASSIGNMENT_OPTIONS if k in entry}
             if (config not in CC_CONFIG.values() or not entry.get("evidence")
-                    or assembler not in ("gas", "maspsx", "maspsx-ep")):
+                    or assembler not in ("gas", "maspsx", "maspsx-ep")
+                    or not all(options[k] is True for k in ("sink_restores", "expand_div")
+                               if k in options)
+                    or options.get("assembler_g", "-G0") not in ("-G0", "-G8")
+                    or (options.get("expand_div") and assembler == "gas")):
                 sys.exit(f"cc-config: invalid assignment for {image}:{address}")
-            assignments[image, int(address, 16)] = (*config, assembler)
+            assignments[image, int(address, 16)] = (*config, assembler, options)
     return assignments
 
 
@@ -1679,13 +1752,25 @@ def _as_flags_for(name, lines=None, funcs=None):
     # any 2.8.1 -G8 unit is a gp unit, including one pinned with an extra flag
     # (-mhard-float, -fno-schedule-insns); 2.7.2's -G8 is the macro camp,
     # whose assembler stays -G0
+    assigned = _compiler_assignments().get((IMAGE_KEY, addr_in_name(name)))
+    if assigned is not None and "assembler_g" in assigned[3]:
+        return assigned[3]["assembler_g"]
     cfg = _cc_config_for(name, lines, funcs).split()
     return "-G8" if cfg[0] == "2.8.1" and "-G8" in cfg[1:] else "-G0"
 
 
+def _pipeline_opts_for(name):
+    """The pinned pipeline flags as cc-config --assembler's trailing words."""
+    assigned = _compiler_assignments().get((IMAGE_KEY, addr_in_name(name)))
+    options = assigned[3] if assigned is not None else {}
+    return [word for key, word in (("sink_restores", "sink-restores"),
+                                   ("expand_div", "expand-div")) if options.get(key)]
+
+
 def cmd_cc_config(args):
     def asm_config(name, lines=None, funcs=None):
-        return f"{_asm_config_for(name, lines, funcs)} {_as_flags_for(name, lines, funcs)}"
+        return " ".join([_asm_config_for(name, lines, funcs),
+                         _as_flags_for(name, lines, funcs), *_pipeline_opts_for(name)])
     config_for = asm_config if args.assembler else _cc_config_for
     if args.name:
         print(config_for(args.name))
@@ -3697,10 +3782,11 @@ def _needs_split_codegen(text):
     # GNU-as div break traps: the assembler's div/divu macro emits a
     # divide-by-zero check (bnez divisor / nop / break 7) and, for signed div,
     # an $at-based -1/0x8000 overflow check ending in break 6. maspsx
-    # --aspsx-version=2.79 expands div trap-less; --expand-div (not passed by
-    # build.sh) adds a register-reuse nop after the final mflo that the
-    # originals lack, so the pinned pipeline can never emit this shape —
-    # proven on func_800A0BEC (see its header comment). That function is
+    # --aspsx-version=2.79 expands div trap-less; --expand-div (passed only
+    # for an `expand_div` pin) adds a register-reuse nop after the final mflo
+    # that main's originals lack, so no pipeline reproduces this shape there —
+    # proven on func_800A0BEC (see its header comment). mini3's 80104410 DOES
+    # carry that nop and matches under the pin (2026-09-23). func_800A0BEC is
     # matched via handwritten asm reproducing the traps verbatim, which is
     # fine here: the picker and mizuchi-status scan unmatched dumps only, and
     # cmd_progress classifies src/-matched functions before fingerprinting.
@@ -5339,6 +5425,9 @@ def main():
     p = sub.add_parser("reorder-epilogue")
     p.set_defaults(fn=cmd_reorder_epilogue)
 
+    p = sub.add_parser("sink-restores")
+    p.set_defaults(fn=cmd_sink_restores)
+
     p = sub.add_parser("stabs-fixup")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--hide", action="store_true",
@@ -5351,7 +5440,9 @@ def main():
 
     p = sub.add_parser("cc-config")
     p.add_argument("--assembler", action="store_true",
-                   help="print the assembler family (gas or maspsx) instead of compiler flags")
+                   help="print the assembler family (gas, maspsx or maspsx-ep), its -G flag "
+                        "and any pinned pipeline flags (sink-restores, expand-div) "
+                        "instead of compiler flags")
     p.add_argument("name", nargs="?",
                    help="print just this function's config (default: every src/ unit)")
     p.set_defaults(fn=cmd_cc_config)

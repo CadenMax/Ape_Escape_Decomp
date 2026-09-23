@@ -140,7 +140,7 @@ bash build.sh mini2
 |---|---|
 | [Matching functions](docs/matching.md) | How a function becomes byte-identical C, by hand and with the automated pipeline |
 | [Matching readiness](docs/toolchain-readiness.md) | Verified local workflow, removed delay-slot rewriting, and documented exclusions |
-| [How the build works](docs/build.md) | `build.sh` step by step, the pinned toolchain, and audited compiler/assembler selection |
+| [How the build works](docs/build.md) | `build.sh` step by step, the pinned toolchain, audited compiler/assembler selection, and per-function pipeline pins |
 | [Psy-Q SDK code](docs/psyq.md) | Sony's library code, and why none of it is decompiled here |
 | [Running and debugging](docs/debugging.md) | Playing the built disc and stepping through it with source symbols |
 | [Repository layout](docs/layout.md) | What lives where |
