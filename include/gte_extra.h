@@ -135,3 +135,236 @@
 #define gte_stsxy_m( r0 ) __asm__ volatile (                    \
         "swc2   $14, %0"                                        \
         : "=m"( *(long *)(r0) ) )
+
+
+/* ---------------------------------------------------------------------------
+ * Promoted 2026-09-24 from the matched files that defined them locally (hand
+ * matches of 2026-09-22/23). Each is copied VERBATIM from its first definer and
+ * wrapped in #ifndef: those files still carry their own #define after ctx.h,
+ * and a token-identical redefinition is silent, so they are left untouched.
+ * Written locally in the vendored headers' style, not from Sony's SDK.
+ * ------------------------------------------------------------------------- */
+
+/* Rotation matrix loaded one control register at a time (ctc2 $0-$4): the vendored
+ * gte_SetRotMatrix takes a MATRIX * and goes through memory; bns.0C4800 func_80139880
+ * builds the packed words in registers. */
+#ifndef gte_ldR11R12
+#define gte_ldR11R12( r0 ) __asm__ volatile ( \
+        "ctc2   %0, $0"                       \
+        :                                     \
+        : "r"( r0 ) )
+#endif
+#ifndef gte_ldR13R21
+#define gte_ldR13R21( r0 ) __asm__ volatile ( \
+        "ctc2   %0, $1"                       \
+        :                                     \
+        : "r"( r0 ) )
+#endif
+#ifndef gte_ldR22R23
+#define gte_ldR22R23( r0 ) __asm__ volatile ( \
+        "ctc2   %0, $2"                       \
+        :                                     \
+        : "r"( r0 ) )
+#endif
+#ifndef gte_ldR31R32
+#define gte_ldR31R32( r0 ) __asm__ volatile ( \
+        "ctc2   %0, $3"                       \
+        :                                     \
+        : "r"( r0 ) )
+#endif
+#ifndef gte_ldR33
+#define gte_ldR33( r0 ) __asm__ volatile ( \
+        "ctc2   %0, $4"                    \
+        :                                  \
+        : "r"( r0 ) )
+#endif
+
+/* Far colour (ctc2 $21-$23) from registers, one component each (main func_800180D8). */
+#ifndef gte_ldRFC
+#define gte_ldRFC( r0 ) __asm__ volatile ( \
+        "ctc2   %0, $21"                    \
+        :                                   \
+        : "r"( r0 ) )
+#endif
+#ifndef gte_ldGFC
+#define gte_ldGFC( r0 ) __asm__ volatile ( \
+        "ctc2   %0, $22"                    \
+        :                                   \
+        : "r"( r0 ) )
+#endif
+#ifndef gte_ldBFC
+#define gte_ldBFC( r0 ) __asm__ volatile ( \
+        "ctc2   %0, $23"                    \
+        :                                   \
+        : "r"( r0 ) )
+#endif
+
+/* Register reads with no vendored equivalent: LZCR (data reg 31, main func_800465A4)
+ * and H, the projection-plane distance (control reg 26, main func_800207D4; the
+ * vendored gte_ReadGeomScreen stores through a pointer). */
+#ifndef gte_ReadLzcr
+#define gte_ReadLzcr( r0 ) __asm__ volatile ( \
+        "mfc2   %0, $31"                      \
+        : "=r"( r0 ) )
+#endif
+#ifndef gte_ReadGeomScreen_r
+#define gte_ReadGeomScreen_r( r0 ) __asm__ volatile ( \
+        "cfc2   %0, $26"                              \
+        : "=r"( r0 ) )
+#endif
+
+/* Memory-operand vertex loads and SXY stores, the same idea as gte_ldv0_m /
+ * gte_stsxy_m above: the offset is folded into lwc2/swc2 instead of materialising
+ * the element address (main func_8001F624, func_8001F974). */
+#ifndef gte_ldv2_m
+#define gte_ldv2_m( r0 ) __asm__ volatile (                     \
+        "lwc2   $4, %0;"                                        \
+        "lwc2   $5, %1"                                         \
+        :                                                       \
+        : "m"( (r0)->vx ), "m"( (r0)->vz ) )
+#endif
+#ifndef gte_ldv01_m
+#define gte_ldv01_m( r0, r1 ) __asm__ volatile (                \
+        "lwc2   $0, %0;"                                        \
+        "lwc2   $1, %1;"                                        \
+        "lwc2   $2, %2;"                                        \
+        "lwc2   $3, %3"                                         \
+        :                                                       \
+        : "m"( (r0)->vx ), "m"( (r0)->vz ),                     \
+          "m"( (r1)->vx ), "m"( (r1)->vz ) )
+#endif
+#ifndef gte_ldv3_m
+#define gte_ldv3_m( r0, r1, r2 ) __asm__ volatile (             \
+        "lwc2   $0, %0;"                                        \
+        "lwc2   $1, %1;"                                        \
+        "lwc2   $2, %2;"                                        \
+        "lwc2   $3, %3;"                                        \
+        "lwc2   $4, %4;"                                        \
+        "lwc2   $5, %5"                                         \
+        :                                                       \
+        : "m"( (r0)->vx ), "m"( (r0)->vz ),                     \
+          "m"( (r1)->vx ), "m"( (r1)->vz ),                     \
+          "m"( (r2)->vx ), "m"( (r2)->vz ) )
+#endif
+#ifndef gte_stsxy3_m
+#define gte_stsxy3_m( r0, r1, r2 ) __asm__ volatile (           \
+        "swc2   $12, %0;"                                       \
+        "swc2   $13, %1;"                                       \
+        "swc2   $14, %2"                                        \
+        : "=m"( *(long *)(r0) ), "=m"( *(long *)(r1) ),         \
+          "=m"( *(long *)(r2) ) )
+#endif
+#ifndef gte_stsxy02_m
+#define gte_stsxy02_m( r0, r1 ) __asm__ volatile (              \
+        "swc2   $12, %0;"                                       \
+        "swc2   $14, %1"                                        \
+        : "=m"( *(long *)(r0) ), "=m"( *(long *)(r1) ) )
+#endif
+#ifndef gte_stsxy0_m
+#define gte_stsxy0_m( r0 ) __asm__ volatile (                   \
+        "swc2   $12, %0"                                        \
+        : "=m"( *(long *)(r0) ) )
+#endif
+#ifndef gte_stsxy1_m
+#define gte_stsxy1_m( r0 ) __asm__ volatile (                   \
+        "swc2   $13, %0"                                        \
+        : "=m"( *(long *)(r0) ) )
+#endif
+
+/* VXY0/1/2 from registers with the hazard nops between the writes, VZ0/1/2 from a
+ * 24-byte-stride vertex array, and SXY/SZ of all three stored interleaved into one
+ * record (main func_8001610C, func_800161E0). */
+#ifndef gte_ldVXY012
+#define gte_ldVXY012( r0, r1, r2 ) __asm__ volatile ( \
+        "mtc2   %0, $0;"                              \
+        "nop;"                                        \
+        "mtc2   %1, $2;"                              \
+        "nop;"                                        \
+        "mtc2   %2, $4"                               \
+        :                                             \
+        : "r"( r0 ), "r"( r1 ), "r"( r2 ) )
+#endif
+#ifndef gte_ldVZ012r
+#define gte_ldVZ012r( r0 ) __asm__ volatile ( \
+        "lwc2   $1, 4( %0 );"                 \
+        "lwc2   $3, 12( %0 );"                \
+        "lwc2   $5, 20( %0 )"                 \
+        :                                     \
+        : "r"( r0 ) )
+#endif
+#ifndef gte_stsxysz3c
+#define gte_stsxysz3c( r0 ) __asm__ volatile ( \
+        "swc2   $12, 0( %0 );"                 \
+        "swc2   $17, 4( %0 );"                 \
+        "swc2   $13, 8( %0 );"                 \
+        "swc2   $18, 12( %0 );"                \
+        "swc2   $14, 16( %0 );"                \
+        "swc2   $19, 20( %0 )"                 \
+        :                                      \
+        : "r"( r0 )                            \
+        : "memory" )
+#endif
+
+/* bns.0C4800: V0 through $t0 with explicit load-delay nops (func_801395F8,
+ * func_801397CC -- the original loads with lw/mtc2, not lwc2), IR1-3 read into
+ * registers, and IR3/IR1/IR2 written in that order (func_8013A308). */
+#ifndef gte_ldv0_t0
+#define gte_ldv0_t0( r0 ) __asm__ volatile ( \
+        "lw     $8, %0;"                      \
+        "nop;"                                \
+        "mtc2   $8, $0;"                      \
+        "lw     $8, %1;"                      \
+        "nop;"                                \
+        "mtc2   $8, $1"                       \
+        :                                     \
+        : "m"( (r0)->vx ), "m"( (r0)->vz )    \
+        : "$8" )
+#endif
+#ifndef gte_stirv
+#define gte_stirv( r0, r1, r2 ) __asm__ volatile ( \
+        "mfc2   %0, $9;"                           \
+        "mfc2   %1, $10;"                          \
+        "mfc2   %2, $11"                           \
+        : "=r"( r0 ), "=r"( r1 ), "=r"( r2 ) )
+#endif
+#ifndef gte_ldir312
+#define gte_ldir312( r0, r1, r2 ) __asm__ volatile ( \
+        "mtc2   %0, $11;"                           \
+        "nop;"                                      \
+        "mtc2   %1, $9;"                            \
+        "nop;"                                      \
+        "mtc2   %2, $10"                            \
+        :                                           \
+        : "r"( r0 ), "r"( r1 ), "r"( r2 ) )
+#endif
+
+/* Defined by open drafts (not yet in src/) and promoted with the rest: IR1/IR2 from
+ * registers, MAC1/MAC2 read back, the RGB colour word (data reg 6) and IR0 (data reg
+ * 8, with the hazard nop in front) from registers. */
+#ifndef gte_ldir12
+#define gte_ldir12( r0, r1 ) __asm__ volatile ( \
+        "mtc2   %0, $9;"                          \
+        "nop;"                                    \
+        "mtc2   %1, $10"                          \
+        :                                         \
+        : "r"( r0 ), "r"( r1 ) )
+#endif
+#ifndef gte_stmac12
+#define gte_stmac12( r0, r1 ) __asm__ volatile ( \
+        "mfc2   %0, $25;"                        \
+        "mfc2   %1, $26"                         \
+        : "=r"( r0 ), "=r"( r1 ) )
+#endif
+#ifndef gte_ldRGB
+#define gte_ldRGB( r0 ) __asm__ volatile ( \
+        "mtc2   %0, $6"                     \
+        :                                   \
+        : "r"( r0 ) )
+#endif
+#ifndef gte_lddp_n
+#define gte_lddp_n( r0 ) __asm__ volatile ( \
+        "nop;"                               \
+        "mtc2   %0, $8"                      \
+        :                                    \
+        : "r"( r0 ) )
+#endif
