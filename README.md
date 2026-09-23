@@ -25,8 +25,8 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,980 | 23 | **94.1%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 391 | 157 | 190 | **88.7%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 395 | 178 | 183 | **91.4%** | [`src/mini2/`](src/mini2) |
-| [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 286 | 162 | 69 | **80.8%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,102** | **3,790** | **897** | **91.9%** | |
+| [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 286 | 166 | 69 | **82.2%** | [`src/mini3/`](src/mini3) |
+| **whole disc** | **2,162,688 B** | **5,102** | **3,794** | **897** | **91.9%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -82,7 +82,7 @@ Banana timing game — BANANA.DAT/TMS, PONPON/LEFT/RIGHT.TIM.
 
 <sub>104,448 bytes · 286 functions · loads at 0x80100000</sub>
 
-**231 of 286 functions accounted for** — 162 decompiled, 69 linked from the Psy-Q SDK. 55 left to write.
+**235 of 286 functions accounted for** — 166 decompiled, 69 linked from the Psy-Q SDK. 51 left to write.
 
 ![MINI3.EXE progress](.github/progress/bar-mini3.svg)
 
