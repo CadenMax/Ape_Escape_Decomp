@@ -1,0 +1,154 @@
+#include "ctx.h"
+
+typedef struct Mode {
+    u32 w[3];
+} Mode;
+
+typedef struct Spr {
+    u8 pad0[0xC];
+    u16 unkC;
+    u16 unkE;
+    u8 pad10[4];
+} Spr;
+
+typedef struct Ent {
+    u8 pad[0x40];
+} Ent;
+
+typedef struct Buf {
+    u8 a[0x1000];
+    u8 b[0x1000];
+} Buf;
+
+typedef struct Obj {
+    u8 pad0[0x3A2];
+    s16 unk3A2;
+} Obj;
+
+typedef struct Txt {
+    s16 unk0;
+    s16 unk2;
+    u8 pad4[0x14];
+} Txt;
+
+extern u16 D_80135EA0[];
+extern Spr D_8012EFDC[];
+extern Ent D_801473D0[];
+extern Buf D_801477A0[];
+extern u8 *D_800BCE4C;
+extern u8 *D_800BCE8C;
+extern u8 *D_800BCE90;
+extern s16 D_800BCE94;
+extern u16 D_800BCE16;
+extern u16 D_800BCDFC;
+extern s32 D_800BCE1C;
+extern s16 D_800BCF46;
+extern u16 D_800BCE04;
+extern u32 D_800BCE88;
+extern Obj D_80146380;
+extern u8 D_8012F02C[];
+extern Txt D_8012F0D8;
+extern Txt D_8012F0F0;
+
+extern void func_80110490(void);
+extern void func_801042F8(void);
+extern void func_8011C468(void *, s32, s32, s32, s32);
+extern void func_80119B08(void *, s32);
+extern void func_801196E4(s32);
+extern void func_801209D8(s32);
+extern void func_8011964C(s32);
+extern void func_8010A3CC(void *, void *);
+extern void func_80110364(s32);
+extern s32 func_80104D10(s32);
+extern void func_8011C3C8(void *, void *);
+extern void func_80104BA4(Txt *);
+extern void func_80103F14(void *, s32, s32, s32);
+extern void func_801135E8(s32);
+extern void func_8010A02C(void *);
+extern void func_80110394(void);
+extern void func_80113188(void);
+extern void func_8010D8FC(void);
+extern void func_8010BC14(void);
+extern void func_801027E0(s32, s32);
+extern void func_80104D08(s32);
+extern void func_80103A20(s32);
+extern void func_8011C408(u8 *, u8 *, u8 *);
+extern void func_8011057C(s32);
+extern void func_801104EC(void);
+extern void func_8011216C(void);
+
+void func_801164FC(s16 arg0) {
+    Mode buf[4];
+    s16 i;
+    s16 j;
+    s16 x;
+
+    func_80110490();
+    func_801042F8();
+    for (i = 0; i < 4; i++) {
+        (&D_8012EFDC[0].unkC)[i * 10] = D_80135EA0[172];
+        D_8012EFDC[i].unkE = D_80135EA0[169];
+        func_8011C468(&buf[i], 0, 0, (s16)D_80135EA0[168] + (i & 1), 0);
+    }
+    for (j = 0; j < 2; j++) {
+        func_80119B08(&D_801473D0[j], 0x10);
+        func_80119B08(D_801477A0[j].a, 0x400);
+        func_80119B08(D_801477A0[j].b, 0x400);
+    }
+    D_800BCE4C = (u8 *)D_801473D0;
+    D_800BCE8C = D_801477A0[0].a;
+    D_800BCE90 = D_801477A0[0].b;
+    D_800BCE94 = 0;
+    D_800BCE16 = 0;
+    D_800BCDFC = 0;
+    D_800BCE1C = -1;
+    func_801196E4(0);
+    func_801209D8(0);
+    func_8011964C(1);
+    func_8010A3CC(&D_80146380, D_8012F02C);
+    D_800BCF46 = 1;
+    func_80110364(0x80);
+    x = 0xA0 - func_80104D10(D_80146380.unk3A2) / 2;
+    D_8012F0F0.unk2 = arg0 + 0x30;
+    for (j = 0; j < 0x5DC; j++) {
+        func_8011C3C8(D_800BCE4C + 0x38, &D_8012EFDC[D_800BCE94 * 2 + 1]);
+        func_8011C3C8(D_800BCE4C + 0x38, &buf[D_800BCE94 * 2 + 1]);
+        func_8011C3C8(D_800BCE4C + 0x38, &D_8012EFDC[D_800BCE94 * 2]);
+        func_8011C3C8(D_800BCE4C + 0x38, &buf[D_800BCE94 * 2]);
+        func_80104BA4(&D_8012F0D8);
+        func_80104BA4(&D_8012F0F0);
+        func_80103F14(D_800BCE4C + 0x38, x, 0x70, D_80146380.unk3A2);
+        func_801135E8(1);
+        func_80119B08(D_800BCE8C, 0x400);
+        func_80119B08(D_800BCE90, 0x400);
+        {
+            u16 f = D_800BCE04;
+            u16 a = D_800BCDFC;
+            u16 b = D_800BCE16;
+            f &= 0xDFFF;
+            D_800BCE04 = f;
+            D_800BCDFC = a + 1;
+            D_800BCE16 = b + 1;
+            D_800BCE04 = f & 0xDFDF;
+        }
+        func_8010A02C(&D_80146380);
+        func_80110394();
+        func_80113188();
+        func_8010D8FC();
+        func_8010BC14();
+        func_801027E0(1, 4);
+        func_80104D08(1);
+        func_80103A20(1);
+        func_8011C408(D_800BCE4C + 0x10, D_800BCE8C, D_800BCE8C + 0xBFC);
+        if (j == 0x514) {
+            func_8011057C(-4);
+        }
+        if (D_800BCE88 & 0x800) {
+            break;
+        }
+    }
+    func_801196E4(0);
+    func_801104EC();
+    func_8011216C();
+    func_801209D8(0);
+}
