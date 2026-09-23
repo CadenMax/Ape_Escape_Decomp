@@ -23,10 +23,10 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 |---|---|---|---|---|---|---|
 | [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,901 | 1,295 | 432 | **90.8%** | [`src/main/`](src/main) |
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,927 | 23 | **91.6%** | [`src/bns/`](src/bns) |
-| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 391 | 140 | 190 | **84.4%** | [`src/mini1/`](src/mini1) |
+| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 391 | 148 | 190 | **86.4%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 395 | 165 | 183 | **88.1%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 286 | 127 | 69 | **68.5%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,102** | **3,654** | **897** | **89.2%** | |
+| **whole disc** | **2,162,688 B** | **5,102** | **3,662** | **897** | **89.4%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -58,7 +58,7 @@ Ski racing — CRS1-3 courses, SKI.HD/BD, `1ST GRID`…`5TH GRID`.
 
 <sub>266,240 bytes · 391 functions · loads at 0x80100000</sub>
 
-**330 of 391 functions accounted for** — 140 decompiled, 190 linked from the Psy-Q SDK. 61 left to write.
+**338 of 391 functions accounted for** — 148 decompiled, 190 linked from the Psy-Q SDK. 53 left to write.
 
 ![MINI1.EXE progress](.github/progress/bar-mini1.svg)
 
