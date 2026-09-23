@@ -1414,6 +1414,16 @@
       "assembler": "maspsx-ep",
       "expand_div": true,
       "evidence": "2.8.1 -O2 -G0 + the reorder-mode epilogue + MASPSX 2.79 --expand-div reproduces every byte: the target's divides carry ASPSX's divide-by-zero trap AND the nop after mflo that main's originals lack. Hand match with complete-image verification, 2026-09-23."
+    },
+    "0x801015A4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx-ep",
+      "assembler_g": "-G0",
+      "evidence": "2.8.1 -O2 -G8 + the reorder-mode epilogue + MASPSX 2.79 with the assembler on -G0 reproduces every byte: cc1 -G8 shapes the code, but the target reaches every global through a full lui/%lo pair, which the gp rule's -G8 assembler would turn %gp_rel (44 words off). Hand match with complete-image verification, 2026-09-23."
     }
   },
   "bns.00E000": {
