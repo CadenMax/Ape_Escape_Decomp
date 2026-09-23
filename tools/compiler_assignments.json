@@ -1915,6 +1915,15 @@
       ],
       "assembler": "gas",
       "evidence": "gp unit whose heap-panic store reaches D_801FFFFF through the assembler's $at macro, not a compiler-emitted lui/%lo pair; identical source and flags apart from -mno-split-addresses differ by three instructions (2026-09-21 hand match, twin of the already-pinned mini1:0x8011F198)."
+    },
+    "0x8011D954": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "2.8.1 -O2 -G0 + MASPSX 2.79 reproduces every byte; the routed default does not. Needs the other assembler family. Hand match with complete-image verification, 2026-09-23."
     }
   },
   "mini2": {
