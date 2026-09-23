@@ -11,21 +11,21 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 .sub{font-weight:400;font-size:12px}
 .mono{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
-<text x="0" y="15">whole disc · 4,475 / 5,088 · 88.0%</text>
+<text x="0" y="15">whole disc · 4,475 / 5,048 · 88.6%</text>
 <text x="770" y="15" text-anchor="end" class="sub">3,578 decompiled · 897 Psy-Q linked</text>
 <clipPath id="d"><rect x="0.0" y="24" width="770.0" height="8" rx="4.0"/></clipPath>
 <g clip-path="url(#d)"><rect x="0.0" y="24" width="770.0" height="8" fill="#80808026"/>
-<rect x="0.0" y="24" width="541.5" height="8" fill="#3fb950"/>
-<rect x="541.5" y="24" width="135.7" height="8" fill="#58a6ff"/>
+<rect x="0.0" y="24" width="545.8" height="8" fill="#3fb950"/>
+<rect x="545.8" y="24" width="136.8" height="8" fill="#58a6ff"/>
 </g>
 <text x="0" y="58" class="mono">SCES_015.64</text>
-<clipPath id="b0"><rect x="112.0" y="49" width="427.9" height="10" rx="5.0"/></clipPath>
-<g clip-path="url(#b0)"><rect x="112.0" y="49" width="427.9" height="10" fill="#80808026"/>
+<clipPath id="b0"><rect x="112.0" y="49" width="428.5" height="10" rx="5.0"/></clipPath>
+<g clip-path="url(#b0)"><rect x="112.0" y="49" width="428.5" height="10" fill="#80808026"/>
 <rect x="112.0" y="49" width="282.1" height="10" fill="#3fb950"/>
 <rect x="394.1" y="49" width="97.5" height="10" fill="#58a6ff"/>
 </g>
-<text x="770" y="58" text-anchor="end">88.7%</text>
-<text x="712" y="58" text-anchor="end" class="sub">1,682 / 1,896</text>
+<text x="770" y="58" text-anchor="end">88.6%</text>
+<text x="712" y="58" text-anchor="end" class="sub">1,682 / 1,899</text>
 <text x="0" y="78" class="mono">KKIIDDZZ.BNS</text>
 <clipPath id="b1"><rect x="112.0" y="69" width="480.0" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#b1)"><rect x="112.0" y="69" width="480.0" height="10" fill="#80808026"/>
@@ -35,29 +35,29 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 <text x="770" y="78" text-anchor="end">91.1%</text>
 <text x="712" y="78" text-anchor="end" class="sub">1,937 / 2,127</text>
 <text x="0" y="98" class="mono">MINI1.EXE</text>
-<clipPath id="b2"><rect x="112.0" y="89" width="88.7" height="10" rx="5.0"/></clipPath>
-<g clip-path="url(#b2)"><rect x="112.0" y="89" width="88.7" height="10" fill="#80808026"/>
+<clipPath id="b2"><rect x="112.0" y="89" width="86.4" height="10" rx="5.0"/></clipPath>
+<g clip-path="url(#b2)"><rect x="112.0" y="89" width="86.4" height="10" fill="#80808026"/>
 <rect x="112.0" y="89" width="31.6" height="10" fill="#3fb950"/>
 <rect x="143.6" y="89" width="42.9" height="10" fill="#58a6ff"/>
 </g>
-<text x="770" y="98" text-anchor="end">84.0%</text>
-<text x="712" y="98" text-anchor="end" class="sub">330 / 393</text>
+<text x="770" y="98" text-anchor="end">86.2%</text>
+<text x="712" y="98" text-anchor="end" class="sub">330 / 383</text>
 <text x="0" y="118" class="mono">MINI2.EXE</text>
-<clipPath id="b3"><rect x="112.0" y="109" width="93.0" height="10" rx="5.0"/></clipPath>
-<g clip-path="url(#b3)"><rect x="112.0" y="109" width="93.0" height="10" fill="#80808026"/>
+<clipPath id="b3"><rect x="112.0" y="109" width="87.6" height="10" rx="5.0"/></clipPath>
+<g clip-path="url(#b3)"><rect x="112.0" y="109" width="87.6" height="10" fill="#80808026"/>
 <rect x="112.0" y="109" width="36.1" height="10" fill="#3fb950"/>
 <rect x="148.1" y="109" width="41.3" height="10" fill="#58a6ff"/>
 </g>
-<text x="770" y="118" text-anchor="end">83.3%</text>
-<text x="712" y="118" text-anchor="end" class="sub">343 / 412</text>
+<text x="770" y="118" text-anchor="end">88.4%</text>
+<text x="712" y="118" text-anchor="end" class="sub">343 / 388</text>
 <text x="0" y="138" class="mono">MINI3.EXE</text>
-<clipPath id="b4"><rect x="112.0" y="129" width="58.7" height="10" rx="5.0"/></clipPath>
-<g clip-path="url(#b4)"><rect x="112.0" y="129" width="58.7" height="10" fill="#80808026"/>
+<clipPath id="b4"><rect x="112.0" y="129" width="56.6" height="10" rx="5.0"/></clipPath>
+<g clip-path="url(#b4)"><rect x="112.0" y="129" width="56.6" height="10" fill="#80808026"/>
 <rect x="112.0" y="129" width="25.7" height="10" fill="#3fb950"/>
 <rect x="137.7" y="129" width="15.6" height="10" fill="#58a6ff"/>
 </g>
-<text x="770" y="138" text-anchor="end">70.4%</text>
-<text x="712" y="138" text-anchor="end" class="sub">183 / 260</text>
+<text x="770" y="138" text-anchor="end">72.9%</text>
+<text x="712" y="138" text-anchor="end" class="sub">183 / 251</text>
 <g class="f m"><rect x="0" y="154"/></g>
 <text x="15" y="163" class="sub">decompiled</text>
 <g class="f P"><rect x="100" y="154"/></g>
