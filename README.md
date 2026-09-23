@@ -21,20 +21,20 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,901 | 1,313 | 432 | **91.8%** | [`src/main/`](src/main) |
+| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,903 | 1,317 | 432 | **91.9%** | [`src/main/`](src/main) |
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 1,980 | 23 | **94.1%** | [`src/bns/`](src/bns) |
-| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 391 | 157 | 190 | **88.7%** | [`src/mini1/`](src/mini1) |
-| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 395 | 178 | 183 | **91.4%** | [`src/mini2/`](src/mini2) |
-| [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 286 | 166 | 69 | **82.2%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,102** | **3,794** | **897** | **91.9%** | |
+| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 392 | 157 | 190 | **88.5%** | [`src/mini1/`](src/mini1) |
+| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 396 | 178 | 183 | **91.2%** | [`src/mini2/`](src/mini2) |
+| [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 304 | 166 | 69 | **77.3%** | [`src/mini3/`](src/mini3) |
+| **whole disc** | **2,162,688 B** | **5,124** | **3,798** | **897** | **91.6%** | |
 
 ### `SCES_015.64` — main executable
 
 The game itself: engine, gameplay, and the Psy-Q SDK it links.
 
-<sub>677,888 bytes · 1,901 functions · loads at 0x80010000</sub>
+<sub>677,888 bytes · 1,903 functions · loads at 0x80010000</sub>
 
-**1,745 of 1,901 functions accounted for** — 1,313 decompiled, 432 linked from the Psy-Q SDK. 156 left to write.
+**1,749 of 1,903 functions accounted for** — 1,317 decompiled, 432 linked from the Psy-Q SDK. 154 left to write.
 
 ![SCES_015.64 progress](.github/progress/bar-main.svg)
 
@@ -56,9 +56,9 @@ Title screen, main menu, options, sound test and the FMV player, spread over 50 
 
 Ski racing — CRS1-3 courses, SKI.HD/BD, `1ST GRID`…`5TH GRID`.
 
-<sub>266,240 bytes · 391 functions · loads at 0x80100000</sub>
+<sub>266,240 bytes · 392 functions · loads at 0x80100000</sub>
 
-**347 of 391 functions accounted for** — 157 decompiled, 190 linked from the Psy-Q SDK. 44 left to write.
+**347 of 392 functions accounted for** — 157 decompiled, 190 linked from the Psy-Q SDK. 45 left to write.
 
 ![MINI1.EXE progress](.github/progress/bar-mini1.svg)
 
@@ -68,9 +68,9 @@ Ski racing — CRS1-3 courses, SKI.HD/BD, `1ST GRID`…`5TH GRID`.
 
 Boxing — BXSARU.BIN plus the BXFIX/BXTIM/BXSND assets.
 
-<sub>223,232 bytes · 395 functions · loads at 0x80100000</sub>
+<sub>223,232 bytes · 396 functions · loads at 0x80100000</sub>
 
-**361 of 395 functions accounted for** — 178 decompiled, 183 linked from the Psy-Q SDK. 34 left to write.
+**361 of 396 functions accounted for** — 178 decompiled, 183 linked from the Psy-Q SDK. 35 left to write.
 
 ![MINI2.EXE progress](.github/progress/bar-mini2.svg)
 
@@ -80,9 +80,9 @@ Boxing — BXSARU.BIN plus the BXFIX/BXTIM/BXSND assets.
 
 Banana timing game — BANANA.DAT/TMS, PONPON/LEFT/RIGHT.TIM.
 
-<sub>104,448 bytes · 286 functions · loads at 0x80100000</sub>
+<sub>104,448 bytes · 304 functions · loads at 0x80100000</sub>
 
-**235 of 286 functions accounted for** — 166 decompiled, 69 linked from the Psy-Q SDK. 51 left to write.
+**235 of 304 functions accounted for** — 166 decompiled, 69 linked from the Psy-Q SDK. 69 left to write.
 
 ![MINI3.EXE progress](.github/progress/bar-mini3.svg)
 
