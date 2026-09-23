@@ -30,9 +30,15 @@
  * 0D8000:80136BF8. `ot` is the OT entry (or any P_TAG-headed primitive), `prim` the
  * primitive being linked in front of it; getaddr24 returns the address left-shifted
  * by 8, which is the representation setaddr24 stores.
+ *
+ * All three are `__asm__ volatile`. The stores were plain `__asm__` until
+ * 2026-09-24, and that let sched2 move the NEXT statement's arithmetic (a call's
+ * argument setup) up above the swl pair: bns.00E000 func_80138DD8 (202 words off)
+ * and func_80139588 (200+) match only with volatile stores, and every function
+ * already matched with this header rebuilt byte-identical with them (all images).
  */
 #define getaddr24(p) ({ u32 _v; __asm__ volatile ("lwl %0, 2(%1)" : "=r"(_v) : "r"(p)); _v; })
-#define setaddr24(p, addr) __asm__ ("swl %1, %0" : "=m"(((u8 *)(p))[2]) : "r"(addr), "r"(p))
+#define setaddr24(p, addr) __asm__ volatile ("swl %1, %0" : "=m"(((u8 *)(p))[2]) : "r"(addr), "r"(p))
 #define addPrim24(ot, prim) do { u32 _t = getaddr24(ot); setaddr24(ot, (u32)(prim) << 8); setaddr24(prim, _t); } while (0)
 
 /* The same store WITHOUT the pointer as an extra register input. Some of the main
@@ -41,5 +47,5 @@
  * of func_80138B48 above. Two call sites, two source spellings of one macro; use
  * this form only where it is what the target's register roles say.
  */
-#define setaddr24m(p, addr) __asm__ ("swl %1, %0" : "=m"(((u8 *)(p))[2]) : "r"(addr))
+#define setaddr24m(p, addr) __asm__ volatile ("swl %1, %0" : "=m"(((u8 *)(p))[2]) : "r"(addr))
 #define addPrim24m(ot, prim) do { u32 _t = getaddr24(ot); setaddr24m(ot, (u32)(prim) << 8); setaddr24(prim, _t); } while (0)
