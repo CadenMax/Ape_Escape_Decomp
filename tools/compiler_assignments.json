@@ -999,6 +999,16 @@
       "assembler": "maspsx",
       "expand_div": true,
       "evidence": "2.8.1 -O2 -G0 + MASPSX 2.79 + --expand-div reproduces every byte; the routed default does not. Needs masp + maspsx --expand-div (div zero trap + nop after mflo). Hand match with complete-image verification, 2026-09-23."
+    },
+    "0x8008C7D0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-23."
     }
   },
   "mini3": {
