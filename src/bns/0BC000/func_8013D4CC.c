@@ -1,0 +1,160 @@
+#include "ctx.h"
+#include "inline_n.h"
+
+typedef struct {
+    u32 addr:24;
+    u32 len:8;
+} Tag;
+
+typedef struct {
+    Tag ot[0x1000];
+    u8 pad[0x78];
+} DrawBuf;
+
+typedef struct {
+    u32 unk0;
+    u8 *prim;
+    u32 unk8;
+    s32 bufIdx;
+    u8 pad[0x70];
+    DrawBuf buf[2];
+} GfxCtx;
+
+typedef struct {
+    Tag tag;
+    u32 c0;
+    u32 xy0;
+    u32 c1;
+    u32 xy1;
+    u32 c2;
+    u32 xy2;
+} PolyG3;
+
+typedef struct {
+    Tag tag;
+    u32 code;
+} Tpage;
+
+typedef struct {
+    s16 x, y, z;
+    s16 vy;
+    s8 vx;
+    s8 vz;
+    u8 life;
+    u8 pad;
+} Spark;
+
+typedef struct {
+    SVECTOR v[3];
+    u8 pad[8];
+} Tri;
+
+typedef struct {
+    MATRIX m;
+    MATRIX base;
+    SVECTOR rot;
+    Tri tri[4];
+    u32 sxy[3];
+    s32 otz;
+} Scratch;
+
+extern GfxCtx D_800EC410;
+extern u8 *D_800EC414;
+extern MATRIX D_800E7980;
+extern Spark D_801423D8[];
+extern void func_8002FCE0(SVECTOR *, MATRIX *);
+extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void func_8002FB20(MATRIX *);
+extern void func_8002FB50(MATRIX *);
+
+void func_8013D4CC(void) {
+    Scratch *sp = (Scratch *)0x1F800000;
+    Spark *p;
+    PolyG3 *prim;
+    Tag *ot;
+    s32 i;
+    s32 v;
+
+    sp->base = D_800E7980;
+    prim = (PolyG3 *)D_800EC410.prim;
+    ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+    v = 0x18;
+    sp->tri[0].v[0].vx = -v;
+    sp->tri[0].v[0].vy = -v;
+    sp->tri[0].v[0].vz = 0;
+    sp->tri[0].v[1].vx = v;
+    sp->tri[0].v[1].vy = -v;
+    sp->tri[0].v[1].vz = 0;
+    sp->tri[0].v[2].vx = 0;
+    sp->tri[0].v[2].vy = v;
+    sp->tri[0].v[2].vz = 0;
+    sp->tri[1].v[0].vx = -v * 2;
+    sp->tri[1].v[0].vy = -v * 2;
+    sp->tri[1].v[0].vz = 0;
+    sp->tri[1].v[1].vx = v * 2;
+    sp->tri[1].v[1].vy = -v * 2;
+    sp->tri[1].v[1].vz = 0;
+    sp->tri[1].v[2].vx = 0;
+    sp->tri[1].v[2].vy = v * 2;
+    sp->tri[1].v[2].vz = 0;
+    sp->tri[2].v[0].vx = -v / 3;
+    sp->tri[2].v[0].vy = -v * 2;
+    sp->tri[2].v[0].vz = 0;
+    sp->tri[2].v[1].vx = v / 3;
+    sp->tri[2].v[1].vy = -v * 2;
+    sp->tri[2].v[1].vz = 0;
+    sp->tri[2].v[2].vx = 0;
+    sp->tri[2].v[2].vy = v * 3;
+    sp->tri[2].v[2].vz = 0;
+    sp->tri[3].v[0].vx = -v / 2;
+    sp->tri[3].v[0].vy = -v / 2;
+    sp->tri[3].v[0].vz = 0;
+    sp->tri[3].v[1].vx = v / 2;
+    sp->tri[3].v[1].vy = -v / 2;
+    sp->tri[3].v[1].vz = 0;
+    sp->tri[3].v[2].vx = 0;
+    sp->tri[3].v[2].vy = v / 2;
+    sp->tri[3].v[2].vz = 0;
+    for (i = 79; i >= 0; i--) {
+        p = &D_801423D8[i];
+        if (p->life != 0) {
+            p->life--;
+            p->x += p->vx;
+            p->y += p->vy;
+            p->z += p->vz;
+            p->vy += 3;
+            sp->rot.vx = p->life << 7;
+            sp->rot.vy = p->life << 7;
+            sp->rot.vz = p->life << 7;
+            func_8002FCE0(&sp->rot, &sp->m);
+            sp->m.t[0] = p->x;
+            sp->m.t[1] = p->y;
+            sp->m.t[2] = p->z;
+            func_8002FF70(&sp->base, &sp->m, &sp->m);
+            func_8002FB20(&sp->m);
+            func_8002FB50(&sp->m);
+            gte_ldv3c(&sp->tri[i & 3]);
+            gte_rtpt();
+            gte_stsxy3c(sp->sxy);
+            gte_stszotz(&sp->otz);
+            if ((u32)(sp->otz - 1) < 0xFFF) {
+                prim->tag.len = 6;
+                prim->c0 = 0x32808080;
+                prim->c1 = 0x404040;
+                prim->c2 = 0;
+                prim->xy0 = sp->sxy[0];
+                prim->xy1 = sp->sxy[1];
+                prim->xy2 = sp->sxy[2];
+                prim->tag.addr = ot[sp->otz].addr;
+                ot[sp->otz].addr = (u32)prim;
+                prim++;
+            }
+        }
+    }
+    ((Tpage *)prim)->tag.len = 1;
+    ((Tpage *)prim)->code = 0xE1000200;
+    ((Tpage *)prim)->tag.addr = ot[0].addr;
+    ot[0].addr = (u32)prim;
+    prim = (PolyG3 *)((Tpage *)prim + 1);
+    D_800EC410.prim = (u8 *)prim;
+}
