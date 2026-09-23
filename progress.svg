@@ -11,12 +11,12 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 .sub{font-weight:400;font-size:12px}
 .mono{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
-<text x="0" y="15">whole disc · 4,463 / 5,088 · 87.7%</text>
-<text x="770" y="15" text-anchor="end" class="sub">3,566 decompiled · 897 Psy-Q linked</text>
+<text x="0" y="15">whole disc · 4,464 / 5,088 · 87.7%</text>
+<text x="770" y="15" text-anchor="end" class="sub">3,567 decompiled · 897 Psy-Q linked</text>
 <clipPath id="d"><rect x="0.0" y="24" width="770.0" height="8" rx="4.0"/></clipPath>
 <g clip-path="url(#d)"><rect x="0.0" y="24" width="770.0" height="8" fill="#80808026"/>
-<rect x="0.0" y="24" width="539.7" height="8" fill="#3fb950"/>
-<rect x="539.7" y="24" width="135.7" height="8" fill="#58a6ff"/>
+<rect x="0.0" y="24" width="539.8" height="8" fill="#3fb950"/>
+<rect x="539.8" y="24" width="135.7" height="8" fill="#58a6ff"/>
 </g>
 <text x="0" y="58" class="mono">SCES_015.64</text>
 <clipPath id="b0"><rect x="112.0" y="49" width="427.9" height="10" rx="5.0"/></clipPath>
@@ -29,11 +29,11 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 <text x="0" y="78" class="mono">KKIIDDZZ.BNS</text>
 <clipPath id="b1"><rect x="112.0" y="69" width="480.0" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#b1)"><rect x="112.0" y="69" width="480.0" height="10" fill="#80808026"/>
-<rect x="112.0" y="69" width="429.2" height="10" fill="#3fb950"/>
-<rect x="541.2" y="69" width="5.2" height="10" fill="#58a6ff"/>
+<rect x="112.0" y="69" width="429.4" height="10" fill="#3fb950"/>
+<rect x="541.4" y="69" width="5.2" height="10" fill="#58a6ff"/>
 </g>
-<text x="770" y="78" text-anchor="end">90.5%</text>
-<text x="712" y="78" text-anchor="end" class="sub">1,925 / 2,127</text>
+<text x="770" y="78" text-anchor="end">90.6%</text>
+<text x="712" y="78" text-anchor="end" class="sub">1,926 / 2,127</text>
 <text x="0" y="98" class="mono">MINI1.EXE</text>
 <clipPath id="b2"><rect x="112.0" y="89" width="88.7" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#b2)"><rect x="112.0" y="89" width="88.7" height="10" fill="#80808026"/>
