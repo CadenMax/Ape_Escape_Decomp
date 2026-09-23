@@ -1,0 +1,47 @@
+#include "ctx.h"
+
+typedef struct Struct80116440 {
+    u8 unk00[0x18];
+    s32 (*unk18)(void *);
+    s32 (*unk1C)(void *, void *);
+    s32 (*unk20)(void *, void *);
+} Struct80116440;
+
+extern Struct80116440 *D_80116440;
+extern u8 D_8011644A;
+extern void (*D_80116444)(void *, s32);
+extern volatile u32 *D_8011654C;
+extern volatile u32 *D_80116550;
+extern volatile u32 *D_8011655C;
+extern s32 D_80116584;
+extern volatile s32 D_80116588;
+extern u32 D_801164E0[];
+extern char D_801004A8[];
+extern char D_801003CC[];
+extern char D_801003D8[];
+extern char D_80100414[];
+extern void func_801088D4(char *, void *);
+extern s32 func_80110F90(s32);
+extern s32 func_8010AEB0(void);
+extern void func_80111220(s32, void (*)(void));
+extern void func_8010A990(void);
+void func_8010B4AC(void);
+
+typedef struct {
+    s16 x, y, w, h;
+} RECT16;
+
+s32 func_8010AFF4(s32 mode)
+{
+    *D_80116550 = 0x10000007;
+    if ((*D_8011654C & 0xFFFFFF) != 2) {
+        *D_8011654C = (*D_80116550 & 0x3FFF) | 0xE1001000;
+        *D_8011654C;
+        return 0;
+    }
+    if (!(mode & 8)) {
+        return 1;
+    }
+    *D_80116550 = 0x9000001;
+    return 2;
+}
