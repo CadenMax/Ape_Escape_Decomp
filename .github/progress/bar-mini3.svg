@@ -11,20 +11,20 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 .sub{font-weight:400;font-size:12px}
 .mono{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
-<text x="0" y="15">182 / 259 · 70.3%</text>
-<text x="770" y="15" text-anchor="end" class="sub">59.5% of the game code written</text>
+<text x="0" y="15">183 / 260 · 70.4%</text>
+<text x="770" y="15" text-anchor="end" class="sub">59.7% of the game code written</text>
 <clipPath id="rmini3"><rect x="0.0" y="24" width="770.0" height="8" rx="4.0"/></clipPath>
 <g clip-path="url(#rmini3)"><rect x="0.0" y="24" width="770.0" height="8" fill="#80808026"/>
-<rect x="0.0" y="24" width="335.9" height="8" fill="#3fb950"/>
-<rect x="335.9" y="24" width="205.1" height="8" fill="#58a6ff"/>
-<rect x="603.5" y="24" width="166.5" height="8" fill="#80808045"/>
+<rect x="0.0" y="24" width="337.6" height="8" fill="#3fb950"/>
+<rect x="337.6" y="24" width="204.3" height="8" fill="#58a6ff"/>
+<rect x="607.1" y="24" width="162.9" height="8" fill="#80808045"/>
 </g>
 <g class="f m"><rect x="0" y="42"/></g>
-<text x="15" y="51" class="sub">decompiled 113</text>
+<text x="15" y="51" class="sub">decompiled 114</text>
 <g class="f P"><rect x="125" y="42"/></g>
 <text x="140" y="51" class="sub">Psy-Q SDK linked 69</text>
 <g class="f o"><rect x="281" y="42"/></g>
-<text x="296" y="51" class="sub">open 2.7.2 21</text>
+<text x="296" y="51" class="sub">open 2.7.2 22</text>
 <g class="f s"><rect x="399" y="42"/></g>
-<text x="414" y="51" class="sub">open 2.8.1 56</text>
+<text x="414" y="51" class="sub">open 2.8.1 55</text>
 </svg>
