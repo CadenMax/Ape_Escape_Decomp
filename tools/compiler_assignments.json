@@ -1424,6 +1424,16 @@
       "assembler": "maspsx-ep",
       "assembler_g": "-G0",
       "evidence": "2.8.1 -O2 -G8 + the reorder-mode epilogue + MASPSX 2.79 with the assembler on -G0 reproduces every byte: cc1 -G8 shapes the code, but the target reaches every global through a full lui/%lo pair, which the gp rule's -G8 assembler would turn %gp_rel (44 words off). Hand match with complete-image verification, 2026-09-23."
+    },
+    "0x80105CDC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx-ep",
+      "sink_restores": true,
+      "evidence": "2.8.1 -O2 -G0 + sink-restores + the reorder-mode epilogue + MASPSX 2.79 reproduces every byte. The target keeps every callee-saved restore grouped above the stack pop where our sched2 interleaves them into the last block; without the sink filter the same C is 3 words off under this assembler. Hand match with complete-image verification, 2026-09-23."
     }
   },
   "bns.00E000": {
