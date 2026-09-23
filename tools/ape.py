@@ -42,14 +42,22 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       `sink_restores` pin: the last block's
                                       callee-saved restores sink back down to
                                       the stack pop (mini3; per function only)
+  dbr-epilogue                        stdin->stdout cc1 filter for units pinned
+                                      with -fno-delayed-branch: a $31-only
+                                      return back to 2.7.2's delayed-branch
+                                      form (lw $31 / last body insn / j $31 /
+                                      addu $sp), the one reorg fill the
+                                      targets keep (mini3; per function only)
   stabs-fixup                         stdin->stdout asm filter: hoist cc1 -gstabs+
                                       output clear of the instruction stream so it
                                       cannot cost delay slots; APE_DEBUG=1 build.sh
   cc-config [name] [--assembler]      compiler flags or assembler family: `<version>
                                       <flags>` (or `<gas|gas-ep|maspsx|maspsx-ep> <-G flag>
-                                      [sink-restores] [expand-div]`, the last two
-                                      and an `assembler_g` -G override being
-                                      per-function pipeline pins), or
+                                      [dbr-epilogue] [sink-restores] [expand-div]`,
+                                      the last three and an `assembler_g` -G
+                                      override being per-function pipeline pins;
+                                      a pin's flags may end in extra cc1 flags
+                                      from PIN_CC1_FLAGS: -fno-delayed-branch), or
                                       one line per src/**/*.c unit (build.sh and
                                       mizuchi.yaml read this); audited assignment
                                       (incl. the -fno-schedule-insns, gp
@@ -606,6 +614,61 @@ def sink_restores(text):
 
 def cmd_sink_restores(_args):
     sys.stdout.write(sink_restores(sys.stdin.read()))
+
+
+# ==============================================================================
+# dbr-epilogue: the -fno-delayed-branch pin's cc1 filter
+# ==============================================================================
+# Some mini3 functions carry no branch delay slot cc1's reorg would have
+# chosen: every slot holds exactly what a reorder-mode assembler swaps in from
+# above the branch (or a nop), which is what cc1 -fno-delayed-branch + GNU as
+# produce. But -fno-delayed-branch also skips reorg's one epilogue job, and
+# the targets still have it: 2.7.2's function_epilogue writes the return as
+#     .set noreorder / lw $31,N($sp) / <delay insn or nop> / j $31 /
+#     addu $sp,$sp,M / .set reorder
+# where the delay insn -- filled only when $31 is the one register restored --
+# is the last instruction of the body when reorg finds it eligible (one word,
+# no $sp, no $31). Without reorg cc1 writes the reorder-mode `X / lw $31 /
+# addu $sp / j $31` instead, and GNU as cannot put the stack pop in the jump's
+# slot (that would leave `lw $31` right before `j $31`), so it pads with a nop.
+# This filter rewrites that tail back into the delayed-branch form. It is
+# applied to every unit pinned with -fno-delayed-branch (cc-config
+# --assembler prints `dbr-epilogue`), before sink-restores / reorder-epilogue.
+# First match: mini3 80114418 (2.7.2 -O2 -G8 -fno-delayed-branch + GNU as,
+# 2026-09-24).
+_DBR_TAIL = re.compile(
+    r"(\tlw\t\$31,-?\d+\(\$sp\)\n)(?:\t#nop\n)?\taddu\t(\$sp,\$sp,\d+)\n\tj\t\$31\n")
+_DBR_OPERAND = r"(?:\$\w+|-?(?:0x[0-9a-fA-F]+|\d+)(?:\(\$\w+\))?)"
+_DBR_DELAY_OK = re.compile(
+    r"\t(?:addu|addiu|subu|and|andi|or|ori|xor|xori|nor|sll|srl|sra|sllv|srlv|"
+    r"srav|slt|slti|sltu|sltiu|lui|move|negu|not|sw|sh|sb|mflo|mfhi)\t"
+    + _DBR_OPERAND + r"(?:," + _DBR_OPERAND + r")*(?:\t#.*)?$"
+    r"|\tli\t\$\w+,-?(?:0x0*[0-9a-fA-F]{1,4}|\d{1,5})(?:\t#.*)?$")
+
+
+def dbr_epilogue(text):
+    """Only the load_only_r31 shape (`lw $31` the one restore) is rewritten;
+    a tail with more restores is left to GNU as until a target shows what
+    the original did there."""
+    out, pos = [], 0
+    for m in _DBR_TAIL.finditer(text):
+        lines = text[pos:m.start()].split("\n")    # ends with "" after its \n
+        prev = lines[-2] if len(lines) >= 2 else ""
+        if (_DBR_DELAY_OK.match(prev) and "$sp" not in prev
+                and not re.search(r"\$31\b", prev)):
+            delay, lines = prev, lines[:-2] + [""]
+        else:
+            delay = "\tnop"
+        out += ["\n".join(lines),
+                f"\t.set\tnoreorder\n{m.group(1)}{delay}\n\tj\t$31\n"
+                f"\taddu\t{m.group(2)}\n\t.set\treorder\n"]
+        pos = m.end()
+    out.append(text[pos:])
+    return "".join(out)
+
+
+def cmd_dbr_epilogue(_args):
+    sys.stdout.write(dbr_epilogue(sys.stdin.read()))
 
 
 def cmd_expand_macros(_args):
@@ -1718,6 +1781,16 @@ MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
 # (`sink-restores`, `expand-div`) after the family and -G; build.sh and
 # mizuchi.yaml apply them. Added 2026-09-23.
 ASSIGNMENT_OPTIONS = ("sink_restores", "expand_div", "assembler_g")
+# cc1 flags an assignment may add to any CC_CONFIG camp's flags. The pinned
+# flags must be a camp's flags plus (at the end) a subset of these.
+#   -fno-delayed-branch   no reorg: every branch delay slot is left to the
+#                         assembler, which is what some mini3 targets show
+#                         (GNU as swaps in the insn above, or pads a nop). It
+#                         also costs reorg's epilogue fill, which the targets
+#                         do have, so such a unit runs through `ape.py
+#                         dbr-epilogue` (cc-config --assembler prints
+#                         `dbr-epilogue`). mini3 80114418, 2026-09-24.
+PIN_CC1_FLAGS = ("-fno-delayed-branch",)
 # `assembler` values an assignment may pin. The -ep families run cc1's output
 # through `reorder-epilogue` first (the frame-popping return in reorder form,
 # its delay slot left empty), then the named pipeline; gas-ep added 2026-09-23
@@ -1732,7 +1805,9 @@ def _compiler_assignments():
     assignments = {}
     for image, entries in json.loads(path.read_text()).items():
         for address, entry in entries.items():
-            config = (entry["compiler"], " ".join(entry["flags"]))
+            extra = [f for f in entry["flags"] if f in PIN_CC1_FLAGS]
+            camp_flags = entry["flags"][:len(entry["flags"]) - len(extra)]
+            config = (entry["compiler"], " ".join(camp_flags))
             assembler = entry.get("assembler", "gas" if config[0] == "2.8.1" else "maspsx")
             options = {k: entry[k] for k in ASSIGNMENT_OPTIONS if k in entry}
             if (config not in CC_CONFIG.values() or not entry.get("evidence")
@@ -1740,9 +1815,12 @@ def _compiler_assignments():
                     or not all(options[k] is True for k in ("sink_restores", "expand_div")
                                if k in options)
                     or options.get("assembler_g", "-G0") not in ("-G0", "-G8")
-                    or (options.get("expand_div") and assembler.startswith("gas"))):
+                    or (options.get("expand_div") and assembler.startswith("gas"))
+                    or entry["flags"][len(camp_flags):] != extra
+                    or len(set(extra)) != len(extra)):
                 sys.exit(f"cc-config: invalid assignment for {image}:{address}")
-            assignments[image, int(address, 16)] = (*config, assembler, options)
+            assignments[image, int(address, 16)] = (
+                config[0], " ".join(entry["flags"]), assembler, options)
     return assignments
 
 
@@ -1819,8 +1897,9 @@ def _pipeline_opts_for(name):
     """The pinned pipeline flags as cc-config --assembler's trailing words."""
     assigned = _compiler_assignments().get((IMAGE_KEY, addr_in_name(name)))
     options = assigned[3] if assigned is not None else {}
-    return [word for key, word in (("sink_restores", "sink-restores"),
-                                   ("expand_div", "expand-div")) if options.get(key)]
+    dbr = ["dbr-epilogue"] if assigned and "-fno-delayed-branch" in assigned[1].split() else []
+    return dbr + [word for key, word in (("sink_restores", "sink-restores"),
+                                         ("expand_div", "expand-div")) if options.get(key)]
 
 
 def cmd_cc_config(args):
@@ -5484,6 +5563,9 @@ def main():
     p = sub.add_parser("sink-restores")
     p.set_defaults(fn=cmd_sink_restores)
 
+    p = sub.add_parser("dbr-epilogue")
+    p.set_defaults(fn=cmd_dbr_epilogue)
+
     p = sub.add_parser("stabs-fixup")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--hide", action="store_true",
@@ -5497,7 +5579,7 @@ def main():
     p = sub.add_parser("cc-config")
     p.add_argument("--assembler", action="store_true",
                    help="print the assembler family (gas, gas-ep, maspsx or maspsx-ep), its -G flag "
-                        "and any pinned pipeline flags (sink-restores, expand-div) "
+                        "and any pinned pipeline flags (dbr-epilogue, sink-restores, expand-div) "
                         "instead of compiler flags")
     p.add_argument("name", nargs="?",
                    help="print just this function's config (default: every src/ unit)")

@@ -141,11 +141,16 @@ for src in $SRCS; do
     # ASSEMBLER's -G8 as much as cc1's -- it is what turns a small extern's
     # `sw $2, sym` into `sw $2, %gp_rel(sym)($gp)`; everything else stays -G0
     # trailing words are per-function pipeline pins (compiler_assignments.json):
-    # sink-restores (a cc1 filter, first) and expand-div (maspsx only)
+    # dbr-epilogue (a -fno-delayed-branch unit's cc1 filter, first),
+    # sink-restores (a cc1 filter, next) and expand-div (maspsx only)
     set -- $(awk -v b="$base" '$1==b {print; exit}' "$OUT/gen/asconfig.txt")
     assembler="$2"; asflags="${3:--G0}"; shift $(( $# < 3 ? $# : 3 ))
     pins=" $* "
     ASFLAGS+=("$asflags")
+    if [[ "$pins" == *" dbr-epilogue "* ]]; then
+        $APE dbr-epilogue < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.dbr.s"
+        mv "$OUT/gen/$base.dbr.s" "$OUT/gen/$base.cc1.s"
+    fi
     if [[ "$pins" == *" sink-restores "* ]]; then
         $APE sink-restores < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.sink.s"
         mv "$OUT/gen/$base.sink.s" "$OUT/gen/$base.cc1.s"
