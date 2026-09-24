@@ -427,3 +427,6 @@
 #ifndef gte_ldsz3r
 #define gte_ldsz3r( r0 ) __asm__ volatile ( "mtc2   %0, $19" : : "r"( r0 ) )
 #endif
+#ifndef gte_stsxy3_mm
+#define gte_stsxy3_mm( r0, r1, r2 ) __asm__ volatile ( "swc2   $12, %0; swc2   $13, %1; swc2   $14, %2" : "=m"( *(u32 *)(r0) ), "=m"( *(u32 *)(r1) ), "=m"( *(u32 *)(r2) ) )
+#endif
