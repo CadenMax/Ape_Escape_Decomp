@@ -3320,6 +3320,16 @@
       ],
       "assembler": "maspsx",
       "evidence": "2.8.1 -O2 -G0 + MASPSX 2.79 (+ maspsx-label-nop) reproduces every byte; the routed default (GNU as) does not: it fills the jal slot after the lwl/swl struct copy with the last swr, which the original leaves empty. Sibling of bns.021800 func_801375B4. Needs asw. Hand match with complete-image verification, 2026-09-24."
+    },
+    "0x80137DC0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-24."
     }
   },
   "bns.02D000": {
