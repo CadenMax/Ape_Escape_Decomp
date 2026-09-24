@@ -63,7 +63,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       the last three and an `assembler_g` -G
                                       override being per-function pipeline pins;
                                       a pin's flags may end in extra cc1 flags
-                                      from PIN_CC1_FLAGS: -fno-delayed-branch), or
+                                      from PIN_CC1_FLAGS: -fno-delayed-branch, and
+                                      a psyq4.x pin's also from PSYQ_PIN_CC1_FLAGS:
+                                      -mmips-as), or
                                       one line per src/**/*.c unit (build.sh and
                                       mizuchi.yaml read this); audited assignment
                                       (incl. the -fno-schedule-insns, gp
@@ -1985,6 +1987,15 @@ ASSIGNMENT_OPTIONS = ("sink_restores", "expand_div", "assembler_g")
 #                         dbr-epilogue` (cc-config --assembler prints
 #                         `dbr-epilogue`). mini3 80114418, 2026-09-24.
 PIN_CC1_FLAGS = ("-fno-delayed-branch",)
+# cc1 flags a pin under an ORIGINAL PsyQ compiler (psyq4.x, see
+# PINNED_COMPILERS) may add as well, after the camp's flags:
+#   -mmips-as             CC1PSX's MIPS-assembler output mode: `la`/`lw sym`
+#                         stay one unsplit assembler macro (what 2.8.1's
+#                         -mno-split-addresses gives; CC1PSX 4.1 rejects that
+#                         flag). mini3's libcd/libpad SDK code was compiled
+#                         this way: mini3 8011295C is byte-identical only as
+#                         psyq4.1 -O2 -G0 -mmips-as + gas. 2026-09-24.
+PSYQ_PIN_CC1_FLAGS = ("-mmips-as",)
 # `assembler` values an assignment may pin. The -ep families run cc1's output
 # through `reorder-epilogue` first (the frame-popping return in reorder form,
 # its delay slot left empty), then the named pipeline; gas-ep added 2026-09-23
@@ -2015,7 +2026,9 @@ def _compiler_assignments():
     assignments = {}
     for image, entries in json.loads(path.read_text()).items():
         for address, entry in entries.items():
-            extra = [f for f in entry["flags"] if f in PIN_CC1_FLAGS]
+            allowed = PIN_CC1_FLAGS + (PSYQ_PIN_CC1_FLAGS
+                                       if entry["compiler"].startswith("psyq") else ())
+            extra = [f for f in entry["flags"] if f in allowed]
             camp_flags = entry["flags"][:len(entry["flags"]) - len(extra)]
             config = (entry["compiler"], " ".join(camp_flags))
             assembler = entry.get("assembler", "gas" if config[0] == "2.8.1" else "maspsx")

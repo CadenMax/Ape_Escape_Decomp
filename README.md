@@ -149,7 +149,7 @@ bash build.sh mini2
 |---|---|
 | [Matching functions](docs/matching.md) | How a function becomes byte-identical C, by hand and with the automated pipeline |
 | [Matching readiness](docs/toolchain-readiness.md) | Verified local workflow, removed delay-slot rewriting, and documented exclusions |
-| [How the build works](docs/build.md) | `build.sh` step by step, the pinned toolchain, audited compiler/assembler selection (incl. the 2.7.2 hoist pin and the `-ep` assembler families), per-function pipeline pins, the `-fno-delayed-branch` cc1 flag pin, the pinnable GCC 2.95.2 and original PsyQ 4.1/4.3/4.4/4.6 compilers, and where the load-delay nop goes around a label |
+| [How the build works](docs/build.md) | `build.sh` step by step, the pinned toolchain, audited compiler/assembler selection (incl. the 2.7.2 hoist pin and the `-ep` assembler families), per-function pipeline pins, the `-fno-delayed-branch` cc1 flag pin, the pinnable GCC 2.95.2 and original PsyQ 4.1/4.3/4.4/4.6 compilers (and their `-mmips-as` flag pin), and where the load-delay nop goes around a label |
 | [Psy-Q SDK code](docs/psyq.md) | Sony's library code, and why none of it is decompiled here |
 | [Running and debugging](docs/debugging.md) | Playing the built disc and stepping through it with source symbols |
 | [Repository layout](docs/layout.md) | What lives where |
