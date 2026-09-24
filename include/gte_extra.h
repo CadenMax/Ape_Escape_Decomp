@@ -530,3 +530,20 @@
         : "=m"( out )                                    \
         : "r"( p0 ), "r"( p1 ), "r"( p2 ), "r"( p3 ) )
 #endif
+#ifndef gte_ldsxy3_m
+#define gte_ldsxy3_m( r0, r1, r2 ) __asm__ volatile ( \
+        "lwc2   $12, %0;"                             \
+        "lwc2   $13, %1;"                             \
+        "lwc2   $14, %2"                              \
+        :                                             \
+        : "m"( *(r0) ), "m"( *(r1) ), "m"( *(r2) ) )
+#endif
+#ifndef gte_stsxy3_nmm
+#define gte_stsxy3_nmm( r0, r1, r2 ) __asm__ volatile ( "nop; swc2   $12, %0; swc2   $13, %1; swc2   $14, %2" : "=m"( *(u32 *)(r0) ), "=m"( *(u32 *)(r1) ), "=m"( *(u32 *)(r2) ) )
+#endif
+#ifndef gte_ldL11L12
+#define gte_ldL11L12( r0 ) __asm__ volatile ( "ctc2   %0, $8" : : "r"( r0 ) )
+#endif
+#ifndef gte_ldL31L32
+#define gte_ldL31L32( r0 ) __asm__ volatile ( "ctc2   %0, $11" : : "r"( r0 ) )
+#endif
