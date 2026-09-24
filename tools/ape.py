@@ -37,7 +37,8 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       and gas-ep assembler families: the noreorder
                                       `j $31` + `addu $sp` epilogue back to reorder
                                       form, so the jump's delay slot stays empty
-                                      (mini3)
+                                      (mini3); the stack adjust may be an
+                                      immediate or, past 32 KB, a register
   sink-restores                       stdin->stdout cc1 filter for the
                                       `sink_restores` pin: the last block's
                                       callee-saved restores sink back down to
@@ -572,10 +573,12 @@ def _no_fill_abs(out):
 # same rewrite followed by the gas pipeline (expand-macros + GNU as), which
 # fills nothing into a reorder-mode `j $31` either: mini3 80112894 matches only
 # as nosplit + gas-ep -- plain nosplit leaves 2 words off, maspsx-ep 13
-# (2026-09-23).
+# (2026-09-23). The stack adjust is an immediate up to 32 KB; a bigger frame
+# pops with a register cc1 loaded just above (`addu $sp,$sp,$12`), so the
+# operand may be either (mini3 80101B8C, 2026-09-24).
 _NOREORDER_EPILOGUE = re.compile(
     r"\t\.set\tnoreorder\n\t\.set\tnomacro\n\tj\t\$31\n"
-    r"\t(addu\t\$sp,\$sp,\d+)\n\t\.set\tmacro\n\t\.set\treorder\n")
+    r"\t(addu\t\$sp,\$sp,(?:\d+|\$\d+))\n\t\.set\tmacro\n\t\.set\treorder\n")
 
 
 def cmd_reorder_epilogue(_args):
