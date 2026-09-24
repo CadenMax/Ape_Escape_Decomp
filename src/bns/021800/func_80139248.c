@@ -1,0 +1,116 @@
+#include "ctx.h"
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 padC[2];
+    u16 unk10;
+    u16 pad12;
+    u8 unk14[0x10];
+    u16 unk24;
+} Scratch;
+
+typedef struct {
+    u8 pad0[0x8128];
+    u16 unk8128;
+    u8 pad812A[4];
+    u16 unk812E;
+    u8 pad8130[0x20];
+    s32 unk8150;
+} Gfx;
+
+extern Gfx D_800EC410;
+extern u8 D_8013B608[];
+extern u8 D_8013B5D2[];
+extern u8 D_8013B58A[];
+extern u8 D_8013B578[];
+extern u8 D_8013B5AE[];
+extern u8 D_8013B59C[];
+extern u8 D_8013B5C0[];
+extern u8 D_8013B4CC[];
+extern s16 D_8013B82A;
+
+extern void func_8013912C(u8 *, s32);
+extern s32 func_80010CC0(s32);
+extern void func_80097DEC(s32, void *);
+extern void func_8013982C(s32, s32, s32);
+extern void func_80138E04(void);
+extern s32 func_80097F40(s32);
+extern s32 func_801361D8(u8 *, s32);
+extern s32 func_800822C4(s32);
+extern void func_8005F9A8(s32, s32, s32);
+extern void func_8005F6BC(s32, s32, s32, s32);
+void func_80139248(void) {
+    Scratch *sc;
+    s32 lvl;
+    s32 v;
+    s32 r;
+    s32 g;
+    s32 x;
+    u8 *q;
+    u16 m;
+
+    m = D_800EC410.unk812E;
+    if (m == 0x13 || m == 0x24) {
+        func_8013912C(D_8013B608, 3);
+        return;
+    }
+    sc = (Scratch *)0x1F800000;
+    lvl = func_80010CC0(m);
+    func_80097DEC(lvl, sc);
+    switch (D_800EC410.unk8128) {
+    case 0xA:
+        switch ((s16)sc->unk10) {
+        case 0:
+            if (lvl == 0x11 || (u32)(lvl - 0x16) < 9) {
+                func_8013912C(D_8013B5D2, 2);
+            } else if ((s16)sc->unk4 > 0) {
+                v = (s16)sc->unk6 - (s16)sc->unk4;
+                func_8013912C(D_8013B58A, 3);
+                func_8013982C(0x30, 0x58, v);
+            } else {
+                v = (s16)sc->unk6;
+                func_8013912C(D_8013B578, 3);
+                func_8013982C(0x80, 0x58, v);
+            }
+            break;
+        case 1:
+            func_80097DEC(0x18, sc->unk14);
+            if ((s16)sc->unk24 > 0) {
+                v = (s16)sc->unk8 - (s16)sc->unk4;
+                func_8013912C(D_8013B5AE, 3);
+                func_8013982C(0x90, 0x58, v);
+            } else {
+                func_8013912C(D_8013B59C, 2);
+                D_8013B82A = 0;
+            }
+            break;
+        case 2:
+            func_8013912C(D_8013B5C0, 2);
+            D_8013B82A = 0;
+            break;
+        }
+        func_80138E04();
+        break;
+    case 0x14:
+        break;
+    case 0x12:
+        v = (s16)sc->unkA;
+        func_8013912C(D_8013B578, 3);
+        func_8013982C(0x80, 0x58, v);
+        r = func_80097F40(lvl);
+        g = D_800EC410.unk8150;
+        if (g != -1) {
+            q = D_8013B578 + 0x7E;
+            func_8013912C(q, 1);
+            x = func_800822C4(func_801361D8(D_8013B4CC, *(s16 *)(D_8013B578 + 0x7E)));
+            func_8005F9A8(((s16 *)q)[1] + x + 0x18, 0xC0, g);
+            func_8005F6BC(((s16 *)q)[1] + x, 0xB8, g, r);
+        }
+        break;
+    }
+}
