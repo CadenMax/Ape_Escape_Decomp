@@ -550,3 +550,17 @@
 #ifndef gte_ldsxy0_p
 #define gte_ldsxy0_p( r0 ) __asm__ volatile ( "lwc2   $12, 0( %0 )" : : "r"( r0 ) )
 #endif
+#ifndef gte_ldIRGB
+#define gte_ldIRGB( r0 ) __asm__ volatile ( \
+        "mtc2   %0, $28"                    \
+        :                                   \
+        : "r"( r0 ) )
+#endif
+#ifndef gte_ReadOrgb
+#define gte_ReadOrgb( r0 ) __asm__ volatile ( \
+        "nop;"                                \
+        "nop;"                                \
+        "nop;"                                \
+        "mfc2   %0, $29"                      \
+        : "=r"( r0 ) )
+#endif
