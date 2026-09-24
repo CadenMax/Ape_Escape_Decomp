@@ -2465,6 +2465,15 @@
       ],
       "assembler": "maspsx",
       "evidence": "PsyQ 4.1 CC1PSX -O2 -G0 + MASPSX 2.79 reproduces every byte; the routed default does not. Needs the original PsyQ 4.1 CC1PSX + masp. Hand match with complete-image verification, 2026-09-24."
+    },
+    "0x801050A4": {
+      "compiler": "psyq4.1",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "PsyQ 4.1 CC1PSX -O2 -G8 + MASPSX 2.79 reproduces every byte; the routed default does not. Needs the original PsyQ 4.1 CC1PSX + -G8 + masp. Hand match with complete-image verification, 2026-09-24."
     }
   },
   "bns.00E000": {
