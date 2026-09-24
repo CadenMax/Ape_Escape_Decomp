@@ -1,0 +1,79 @@
+#include "ctx.h"
+
+typedef struct Actor {
+    s8 pad0[0xA];
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+} Actor;
+
+typedef struct Scratch {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u16 unk14;
+} Scratch;
+
+typedef struct Cam {
+    s8 pad0[0x34];
+    s16 unk34;
+    s16 unk36;
+    s8 pad38[7];
+    u8 unk3F;
+    u8 unk40;
+    u8 pad41;
+    u8 unk42;
+} Cam;
+
+extern Cam D_800E6990;
+
+extern void func_8004B914(Actor *, s32, SVECTOR *);
+extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern void func_80047578(Actor *, s32, s32, s32);
+extern void func_80047484(Actor *, s32, s32, s32);
+extern void func_8004639C(MATRIX *);
+extern void func_800308B0(s32, MATRIX *);
+extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+void func_8013D000(Actor *actor) {
+    Scratch *sc = (Scratch *)0x1F800000;
+    SVECTOR pos;
+    SVECTOR d;
+    MATRIX m;
+    s32 k;
+
+    func_8004B914(actor, 2, &pos);
+    d.vy = 0;
+    d.vx = pos.vx - sc->unk10;
+    d.vz = pos.vz - sc->unk14;
+    if (func_80030200(&d, &d) < 0x640000) {
+        D_800E6990.unk42 = 1;
+        D_800E6990.unk34 = -0xD2;
+        D_800E6990.unk3F = 1;
+        D_800E6990.unk40 = 1;
+        D_800E6990.unk36 = 0x5E0;
+    } else {
+        D_800E6990.unk42 = 0;
+        D_800E6990.unk3F = 0;
+        D_800E6990.unk40 = 0;
+        sc->unk8 = sc->unk10;
+        sc->unkA = sc->unk12 + 0x1E;
+        sc->unkC = sc->unk14;
+        func_80047578(actor, 2, 0x14, 2);
+        do { k = (s32)&m; } while (0);
+        func_8004639C((MATRIX *)k);
+        func_800308B0(0x2D, (MATRIX *)k);
+        func_800300D0((MATRIX *)k, &d, &d);
+        k = 0x12E0;
+        sc->unk2 = sc->unkA - 0x348;
+        sc->unk0 = pos.vx - ((d.vx * k) >> 12);
+        sc->unk4 = pos.vz - ((d.vz * k) >> 12);
+        func_80047484(actor, 2, 0x20, 2);
+    }
+}
