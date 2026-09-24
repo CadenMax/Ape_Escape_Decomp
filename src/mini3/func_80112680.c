@@ -1,0 +1,74 @@
+#include "ctx.h"
+
+typedef struct {
+    volatile u8 data;
+    u8 pad1[3];
+    volatile u16 stat;
+    u16 pad6;
+    volatile u16 mode;
+    volatile u16 ctrl;
+    u8 padC[2];
+    volatile u16 baud;
+} SioRegs;
+
+typedef struct Pad {
+    u8 pad0[0xC];
+    u8 *unkC;
+    u8 pad10[0x36 - 0x10];
+    u8 unk36;
+    u8 pad37[0x3C - 0x37];
+    u8 *unk3C;
+    u8 pad40[0x50 - 0x40];
+    u8 unk50;
+    u8 pad51[0xE8 - 0x51];
+    u8 unkE8;
+} Pad;
+
+extern SioRegs *D_80118C64;
+extern volatile s32 *D_80118C60;
+extern s32 D_80118C40;
+extern s32 D_80118C58[];
+extern void (*D_80118C20)(void *);
+extern void (*D_80118C24)(void *);
+extern void func_80114864(s32);
+extern void func_80112DF8(void);
+
+s32 func_80112680(Pad *p) {
+    s32 n;
+
+    D_80118C64->ctrl = 0x40;
+    D_80118C64->ctrl = 0;
+    D_80118C64->mode = 0xD;
+    D_80118C64->baud = 0x88;
+    func_80114864(p->unkE8 == 8 ? 0x50 : 0x91);
+    D_80118C64->ctrl = D_80118C40 ? 0x3003 : 0x1003;
+    if (D_80118C58[D_80118C40] >= 0) {
+        while (D_80118C58[D_80118C40] > 0) {
+            n = --D_80118C58[D_80118C40];
+            D_80118C20(p->unkC + n * 240);
+        }
+        if (D_80118C58[D_80118C40] == 0) {
+            D_80118C58[D_80118C40] = -1;
+            D_80118C20(p);
+            D_80118C24(p);
+        }
+    }
+    if (D_80118C64->stat & 0x200) {
+        D_80118C64->ctrl |= 0x10;
+        if (D_80118C64->stat & 0x200) {
+            D_80118C64->data = 1;
+            func_80112DF8();
+            D_80118C64->data;
+            return 0;
+        }
+        *D_80118C60 = ~0x80;
+    }
+    do { do { do {
+    if (p->unk50 != 0 && p->unk36 != 0) {
+        return 0;
+    }
+    } while (0); } while (0); } while (0);
+    *p->unk3C = 0;
+    return 1;
+
+}
