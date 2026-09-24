@@ -1,0 +1,250 @@
+#include "ctx.h"
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    u32 unk8;
+    s32 unkC;
+    u8 unk10[0x18];
+} Movie;
+
+typedef struct {
+    u8 draw[0x5C];
+    u8 disp[0x14];
+    u32 ot[0x1001];
+    u8 pad[4];
+} DrawBuf;
+
+typedef struct {
+    u32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    DrawBuf buf[2];
+    u8 pad8100[0x812E - 0x8100];
+    u16 unk812E;
+    u8 pad8130[0x8288 - 0x8130];
+    s32 unk8288;
+} GfxCtx;
+
+typedef struct {
+    u8 pad[0x158];
+    u16 unk158;
+    u16 pad15A;
+    s32 unk15C;
+} PadCtx;
+
+typedef struct {
+    u8 pad[0x24];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+} Unk800EC060;
+
+typedef struct {
+    u8 pad[8];
+    void *unk8;
+    s32 unkC;
+    s32 unk10;
+} Unk800F5B60;
+
+typedef struct {
+    u32 *unk0;
+    u8 pad[0x1C];
+} Obj;
+
+extern GfxCtx D_800EC410;
+extern PadCtx D_800E53E0;
+extern Unk800EC060 D_800EC060;
+extern Unk800F5B60 D_800F5B60;
+extern Movie D_8013C2B4[];
+extern s32 D_8013C4FC;
+extern u8 D_8013C0EC[];
+extern s32 D_8013C510;
+extern s32 D_8013C514;
+extern s32 D_8013C524;
+extern u32 D_8013C2C0;
+extern void *D_8013C228;
+extern Obj *D_800B4E24;
+extern void (*D_8013C21C[])(u16 *, u16 *);
+
+extern void func_8005DEBC(void);
+extern s32 func_800315F0(void);
+extern void func_800A3800(void *);
+extern void func_800A37E0(s32);
+extern void func_80012C0C(void *, s32);
+extern void func_801378D8(void);
+extern void func_80136000(s32, s32);
+extern void func_8013998C(void *);
+extern u8 *func_8008C17C(s32);
+extern void func_8013A910(s32);
+extern void func_80138114(void);
+extern void func_80136ED0(s32);
+extern void func_80086320(s32);
+extern s32 func_8002431C(s32, s32, s32);
+extern s32 func_80025D84(void *);
+extern s32 func_80025C80(s32, void *);
+extern void func_8013644C(s32, s32);
+extern s32 func_80136E68(void *, void *);
+extern void func_80137AC4(void);
+extern s32 func_8002E540(s32);
+extern void func_8005DF78(void);
+extern void func_80016F54(void);
+extern void func_8005E120(void);
+extern void func_8005AD08(void);
+extern void func_80069C4C(void);
+extern void func_8006AA58(void);
+extern void func_80069258(void);
+extern void func_80025ED0(u16 *);
+extern void func_80025F80(s16 *, s16 *);
+extern void func_800286EC(s32);
+extern void func_80028F1C(void *);
+extern void func_80028D50(void *);
+extern void func_80028CE0(void *);
+extern void func_80013254(s32);
+extern void func_80137950(s32, u8 *);
+
+s32 func_801372A8(s32 arg0) {
+    u16 *sp10;
+    s32 sp14;
+    s16 sp18;
+    s16 sp1A;
+    s32 flag;
+    u8 *buf;
+    u32 pad;
+    u32 prev;
+    u32 cnt;
+    s32 mode;
+    s32 t;
+    u32 n;
+    u16 *p;
+    s32 x;
+    s32 i;
+    s32 t24, t28;
+
+    flag = 0;
+    buf = (u8 *)flag;
+    pad = flag;
+    cnt = flag;
+    func_8005DEBC();
+    D_8013C4FC = func_800315F0();
+    if (D_800F5B60.unk8 == 0) {
+        func_800A3800(D_8013C0EC);
+        func_800A37E0(1);
+    }
+    func_80012C0C(D_8013C2B4[arg0].unk10, D_8013C2B4[arg0].unk0);
+    mode = 0x120;
+    func_801378D8();
+    func_80136000(0, 0);
+    func_8013998C(D_800F5B60.unk8);
+    switch (arg0) {
+    case 1:
+    case 3:
+    case 8:
+        D_800F5B60.unkC = D_800F5B60.unk10;
+        break;
+    case 12:
+        buf = func_8008C17C(D_800EC410.unk8288);
+        for (i = D_800EC410.unk8288 - 1; i >= 0; i--) {
+            buf[i] = (*D_800B4E24[i].unk0 & 0xF0000) >> 16;
+            *D_800B4E24[i].unk0 |= 0xF0000;
+        }
+        break;
+    }
+    if (D_800F5B60.unkC != 0) {
+        func_8013A910(D_800F5B60.unkC);
+    }
+    if (arg0 == 6) {
+        D_8013C228 = func_80138114;
+    }
+    if ((D_8013C2B4[arg0].unk8 >> 1) & 1) {
+        mode |= 0x48;
+        func_80136ED0(1);
+    }
+    func_80086320(-1);
+    while (func_8002431C(0xC, 0, 0) == 0) {
+    }
+    func_8013644C(func_80025C80(func_80025D84(D_8013C2B4[arg0].unk10) + 5, D_8013C2B4[arg0].unk10), mode);
+    if (func_80136E68(&sp10, &sp14) != 0) {
+        do { do { func_80137950(x, buf); } while (0); } while (0);
+        return 1;
+    }
+    t24 = D_800EC060.unk24;
+    t28 = D_800EC060.unk28;
+    D_800EC060.unk24 = 0xF000;
+    D_800EC060.unk28 = 0x1000;
+    D_800EC060.unk2C = 0x4400;
+    D_8013C510 = t24;
+    D_8013C514 = t28;
+    func_80137AC4();
+    D_8013C524 = 2;
+    t = func_8002E540(-1);
+    D_800EC410.unk0 = 1;
+    while (1) {
+        func_8005DF78();
+        p = sp10;
+        while (*p != 0) {
+            D_8013C21C[((u8 *)p)[2]](p, p + 2);
+            p += *p;
+        }
+        func_80016F54();
+        func_8005E120();
+        if (D_800EC410.unk812E != 0x46) {
+            func_8005AD08();
+        }
+        func_80069C4C();
+        func_8006AA58();
+        func_80069258();
+        if (p[1] == 0xFFFF) {
+            break;
+        }
+        if (D_8013C2C0 != 0 && D_800EC410.unk0 >= D_8013C2C0) {
+            goto fail;
+        }
+        func_80025ED0(sp10);
+        D_800EC410.unk0++;
+        while (func_80136E68(&sp10, &sp14) != 0) {
+        }
+        if (flag) {
+            n = cnt >> 1;
+            flag = 0;
+            cnt -= n * 2;
+            do {
+                func_80025F80(&sp18, &sp1A);
+                if (sp1A >= 4) {
+                    func_80025ED0(sp10);
+                    while (func_80136E68(&sp10, &sp14) != 0) {
+                    }
+                }
+            } while (--n);
+        }
+        func_800286EC(0);
+        n = t;
+        func_8002E540(D_8013C524);
+        func_80028F1C(&D_800EC410.buf[D_800EC410.unkC].disp);
+        func_80028D50(&D_800EC410.buf[D_800EC410.unkC].draw);
+        t = func_8002E540(-1);
+        cnt += t - n;
+        if (cnt >= 3) {
+            flag = 1;
+        }
+        func_80028CE0(&D_800EC410.buf[D_800EC410.unkC].ot[0xFFF]);
+        func_80013254(0);
+        prev = pad;
+        pad = D_800E53E0.unk158 | (D_800E53E0.unk15C << 16);
+        if (prev != pad && (pad & 0x860)) {
+fail:
+            func_80137950(x, buf);
+            return 1;
+        }
+    }
+    func_800286EC(0);
+    func_8002E540(D_8013C524);
+    func_80028F1C(&D_800EC410.buf[D_800EC410.unkC].disp);
+    func_80028D50(&D_800EC410.buf[D_800EC410.unkC].draw);
+    func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410 + D_800EC410.unkC * sizeof(DrawBuf)))->ot[0xFFF + 4]);
+    D_800EC410.unkC ^= 1;
+    func_80137950(x, buf);
+    func_8005DF78();
+    return 0;
+}
