@@ -430,3 +430,38 @@
 #ifndef gte_stsxy3_mm
 #define gte_stsxy3_mm( r0, r1, r2 ) __asm__ volatile ( "swc2   $12, %0; swc2   $13, %1; swc2   $14, %2" : "=m"( *(u32 *)(r0) ), "=m"( *(u32 *)(r1) ), "=m"( *(u32 *)(r2) ) )
 #endif
+#ifndef gte_ldsxy01r
+#define gte_ldsxy01r( r0, r1 ) __asm__ volatile ( \
+        "mtc2   %0, $12;"                         \
+        "nop;"                                    \
+        "mtc2   %1, $13"                          \
+        :                                         \
+        : "r"( r0 ), "r"( r1 ) )
+#endif
+#ifndef gte_nclip_bm
+#define gte_nclip_bm() __asm__ volatile ( "cop2 0x01400006;" : : : "memory" )
+#endif
+#ifndef gte_ldsxy2r
+#define gte_ldsxy2r( r0 ) __asm__ volatile ( "mtc2   %0, $14" : : "r"( r0 ) )
+#endif
+#ifndef gte_ldsxy0_m
+#define gte_ldsxy0_m( r0 ) __asm__ volatile ( "lwc2   $12, %0" : : "m"( *(r0) ) )
+#endif
+#ifndef gte_stopz_m
+#define gte_stopz_m( r0 ) __asm__ volatile ( "swc2   $24, %0" : "=m"( *(r0) ) )
+#endif
+#ifndef gte_ldsz0_m
+#define gte_ldsz0_m( r0 ) __asm__ volatile ( "lwc2   $16, %0" : : "m"( *(r0) ) )
+#endif
+#ifndef gte_stsxy3_f4x
+#define gte_stsxy3_f4x( r0 ) __asm__ volatile ( \
+        "swc2   $12, 20( %0 );"                   \
+        "swc2   $13, 12( %0 );"                   \
+        "swc2   $14, 16( %0 )"                    \
+        :                                         \
+        : "r"( r0 )                               \
+        : "memory" )
+#endif
+#ifndef gte_stsxy_mm
+#define gte_stsxy_mm( n, r0 ) __asm__ volatile ( "swc2   $" #n ", %0" : "=m"( *(u32 *)(r0) ) )
+#endif
