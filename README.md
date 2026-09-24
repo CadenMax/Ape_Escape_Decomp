@@ -91,7 +91,11 @@ Banana timing game — BANANA.DAT/TMS, PONPON/LEFT/RIGHT.TIM.
 
 **decompiled** is game code written here. **Psy-Q SDK** is Sony's library code,
 linked straight from the shipped 4.5 objects — each module accepted only when the
-relinked bytes match the disc exactly. Both count as done, because both produce
+relinked bytes match the disc exactly. Where an image's copy of a module is laid
+out differently from every SDK build on hand, the byte-identical functions inside
+it are linked one at a time instead (`ape.py psyq-funcs`: the function's slice of
+the object plus its relocations, placed at its own address — 16 in MINI3).
+Both count as done, because both produce
 the original bytes; the split is just how they got there, and no SDK function
 needs decompiling by hand. See [Psy-Q SDK code](docs/psyq.md).
 

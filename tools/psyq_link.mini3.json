@@ -119,6 +119,72 @@
    "sectend:.text": 2148565584
   }
  },
+ "0x8010909C": {
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "size": 1272,
+  "function": {
+   "offset": 2988,
+   "module_size": 12080,
+   "name": "PutDispEnv"
+  },
+  "values": {
+   "sectbase:.data": 2148623352,
+   "sectbase:.rdata": 2148532884,
+   "sectbase:.text": 2148566256,
+   "sym:GetVideoMode": 2148605220,
+   "sym:memcpy": 2148578576
+  }
+ },
+ "0x8010A110": {
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "size": 572,
+  "function": {
+   "offset": 6980,
+   "module_size": 12080,
+   "name": "LIBGPU_SYS_1B44"
+  },
+  "values": {
+   "sectbase:.data": 2148623352,
+   "sectbase:.text": 2148566476,
+   "text+0x28B0": 2148576892,
+   "text+0x28E4": 2148576944
+  }
+ },
+ "0x8010A34C": {
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "size": 640,
+  "function": {
+   "offset": 7552,
+   "module_size": 12080,
+   "name": "LIBGPU_SYS_1D80"
+  },
+  "values": {
+   "sectbase:.data": 2148623352,
+   "sectbase:.text": 2148566476,
+   "text+0x28B0": 2148576892,
+   "text+0x28E4": 2148576944
+  }
+ },
+ "0x8010A990": {
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "size": 608,
+  "function": {
+   "offset": 9156,
+   "module_size": 12080,
+   "name": "LIBGPU_SYS_23C4"
+  },
+  "values": {
+   "sectbase:.data": 2148623352,
+   "sectbase:.text": 2148566476,
+   "sym:DMACallback": 2148602400,
+   "sym:SetIntrMask": 2148602684,
+   "sym:_que": 2148634200
+  }
+ },
  "0x8010B500": {
   "lib": "LIBAPI",
   "module": "C73",
@@ -296,6 +362,21 @@
    "sym:rsin_tbl": 2148623928
   }
  },
+ "0x8010DA08": {
+  "lib": "LIBGTE",
+  "module": "MSC00",
+  "size": 128,
+  "function": {
+   "offset": 8,
+   "module_size": 144,
+   "name": "InitGeom"
+  },
+  "values": {
+   "sectbase:.data": 2148625992,
+   "sectbase:.text": 2148588032,
+   "sym:_patch_gte": 2148588560
+  }
+ },
  "0x8010DA90": {
   "lib": "LIBGTE",
   "module": "RATAN",
@@ -360,6 +441,186 @@
    "sectbase:.text": 2148589088,
    "sectstart:.text": 2148589088,
    "sectend:.text": 2148589104
+  }
+ },
+ "0x8010EB1C": {
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "size": 640,
+  "function": {
+   "offset": 1380,
+   "module_size": 6000,
+   "name": "CD_sync",
+   "split": true
+  },
+  "values": {
+   "sectbase:.bss+0x0": 2148640424,
+   "sectbase:.bss+0x18": 2148640448,
+   "sectbase:.bss+0x1C": 2148640452,
+   "sectbase:.bss+0x20": 2148640456,
+   "sectbase:.bss+0x8": 2148640432,
+   "sectbase:.data+0x25": 2148628241,
+   "sectbase:.data+0x2C": 2148628248,
+   "sectbase:.data+0x2CC": 2148628920,
+   "sectbase:.data+0x2E4": 2148628944,
+   "sectbase:.data+0x8": 2148628208,
+   "sectbase:.data+0xAC": 2148628376,
+   "sectbase:.data+0xC": 2148628212,
+   "sectbase:.rdata+0x13C": 2148534660,
+   "sectbase:.rdata+0x14C": 2148534676,
+   "sectbase:.rdata+0x1C4": 2148534796,
+   "sectbase:.text": 2148591032,
+   "sym:CheckCallback": 2148602644,
+   "sym:VSync": 2148601744,
+   "sym:printf": 2148578640,
+   "sym:puts": 2148597024,
+   "text+0x0": 2148591040,
+   "text+0xF40": 2148594936
+  }
+ },
+ "0x8010ED9C": {
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "size": 712,
+  "function": {
+   "offset": 2020,
+   "module_size": 6000,
+   "name": "CD_ready",
+   "split": true
+  },
+  "values": {
+   "sectbase:.bss+0x0": 2148640424,
+   "sectbase:.bss+0x10": 2148640440,
+   "sectbase:.bss+0x18": 2148640448,
+   "sectbase:.bss+0x1C": 2148640452,
+   "sectbase:.bss+0x20": 2148640456,
+   "sectbase:.bss+0x8": 2148640432,
+   "sectbase:.data+0x25": 2148628241,
+   "sectbase:.data+0x2C": 2148628248,
+   "sectbase:.data+0x2CC": 2148628920,
+   "sectbase:.data+0x2E4": 2148628944,
+   "sectbase:.data+0x8": 2148628208,
+   "sectbase:.data+0xAC": 2148628376,
+   "sectbase:.data+0xC": 2148628212,
+   "sectbase:.rdata+0x13C": 2148534660,
+   "sectbase:.rdata+0x14C": 2148534676,
+   "sectbase:.rdata+0x1CC": 2148534804,
+   "sectbase:.text": 2148591032,
+   "sym:CheckCallback": 2148602644,
+   "sym:VSync": 2148601744,
+   "sym:printf": 2148578640,
+   "sym:puts": 2148597024,
+   "text+0x0": 2148591040,
+   "text+0xF40": 2148594936
+  }
+ },
+ "0x8010F064": {
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "size": 1036,
+  "function": {
+   "offset": 2732,
+   "module_size": 6000,
+   "name": "CD_cw",
+   "split": true
+  },
+  "values": {
+   "sectbase:.bss+0x0": 2148640424,
+   "sectbase:.bss+0x18": 2148640448,
+   "sectbase:.bss+0x1C": 2148640452,
+   "sectbase:.bss+0x20": 2148640456,
+   "sectbase:.bss+0x8": 2148640432,
+   "sectbase:.data+0x10": 2148628220,
+   "sectbase:.data+0x14C": 2148628536,
+   "sectbase:.data+0x20": 2148628236,
+   "sectbase:.data+0x24": 2148628240,
+   "sectbase:.data+0x24C": 2148628792,
+   "sectbase:.data+0x25": 2148628241,
+   "sectbase:.data+0x2C": 2148628248,
+   "sectbase:.data+0x2CC": 2148628920,
+   "sectbase:.data+0x2D0": 2148628924,
+   "sectbase:.data+0x2D4": 2148628928,
+   "sectbase:.data+0x2E4": 2148628944,
+   "sectbase:.data+0x8": 2148628208,
+   "sectbase:.data+0xAC": 2148628376,
+   "sectbase:.data+0xC": 2148628212,
+   "sectbase:.rdata+0x13C": 2148534660,
+   "sectbase:.rdata+0x14C": 2148534676,
+   "sectbase:.rdata+0x1D8": 2148534816,
+   "sectbase:.rdata+0x1E0": 2148534824,
+   "sectbase:.rdata+0x1F0": 2148534840,
+   "sectbase:.text": 2148591032,
+   "sym:CheckCallback": 2148602644,
+   "sym:VSync": 2148601744,
+   "sym:printf": 2148578640,
+   "sym:puts": 2148597024,
+   "text+0x0": 2148591040,
+   "text+0x564": 2148592412,
+   "text+0xF40": 2148594936
+  }
+ },
+ "0x8010F708": {
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "size": 480,
+  "function": {
+   "offset": 4432,
+   "module_size": 6000,
+   "name": "CD_init",
+   "split": true
+  },
+  "values": {
+   "sectbase:.data+0x14": 2148628224,
+   "sectbase:.data+0x18": 2148628228,
+   "sectbase:.data+0x24": 2148628240,
+   "sectbase:.data+0x25": 2148628241,
+   "sectbase:.data+0x2CC": 2148628920,
+   "sectbase:.data+0x2D4": 2148628928,
+   "sectbase:.data+0x2D8": 2148628932,
+   "sectbase:.data+0x2DC": 2148628936,
+   "sectbase:.data+0x2E4": 2148628944,
+   "sectbase:.data+0x2E8": 2148628948,
+   "sectbase:.data+0x8": 2148628208,
+   "sectbase:.data+0xC": 2148628212,
+   "sectbase:.rdata+0x230": 2148534900,
+   "sectbase:.rdata+0x23C": 2148534912,
+   "sectbase:.text": 2148591032,
+   "sym:InterruptCallback": 2148602352,
+   "sym:ResetCallback": 2148602304,
+   "sym:printf": 2148578640,
+   "sym:puts": 2148597024,
+   "text+0x1690": 2148596808,
+   "text+0x564": 2148592412,
+   "text+0xAAC": 2148593764
+  }
+ },
+ "0x8010F8E8": {
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "size": 360,
+  "function": {
+   "offset": 4912,
+   "module_size": 6000,
+   "name": "CD_datasync",
+   "split": true
+  },
+  "values": {
+   "sectbase:.bss+0x18": 2148640448,
+   "sectbase:.bss+0x1C": 2148640452,
+   "sectbase:.bss+0x20": 2148640456,
+   "sectbase:.data+0x25": 2148628241,
+   "sectbase:.data+0x2C": 2148628248,
+   "sectbase:.data+0x2E4": 2148628944,
+   "sectbase:.data+0x310": 2148628988,
+   "sectbase:.data+0xAC": 2148628376,
+   "sectbase:.rdata+0x13C": 2148534660,
+   "sectbase:.rdata+0x14C": 2148534676,
+   "sectbase:.rdata+0x248": 2148534924,
+   "sectbase:.text": 2148591032,
+   "sym:VSync": 2148601744,
+   "sym:printf": 2148578640,
+   "sym:puts": 2148597024,
+   "text+0xF40": 2148594936
   }
  },
  "0x8010FD20": {
@@ -500,6 +761,19 @@
    "sym:ResetEntryInt": 2148604080
   }
  },
+ "0x80111888": {
+  "lib": "LIBAPI",
+  "module": "C114",
+  "size": 12,
+  "function": {
+   "offset": 8,
+   "module_size": 32,
+   "name": "_96_remove"
+  },
+  "values": {
+   "sectbase:.text": 2148604032
+  }
+ },
  "0x801118A0": {
   "lib": "LIBAPI",
   "module": "A23",
@@ -586,6 +860,21 @@
    "sectend:.text": 2148605332
   }
  },
+ "0x80112D68": {
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "size": 144,
+  "function": {
+   "offset": 3340,
+   "module_size": 3536,
+   "name": "_padClrIntSio0"
+  },
+  "values": {
+   "sectbase:.data": 2148633592,
+   "sectbase:.text": 2148606044,
+   "sym:chkRC2wait": 2148616324
+  }
+ },
  "0x80112E24": {
   "lib": "LIBAPI",
   "module": "L02",
@@ -604,6 +893,72 @@
    "sectbase:.text": 2148609588,
    "sectstart:.text": 2148609588,
    "sectend:.text": 2148609604
+  }
+ },
+ "0x80113068": {
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "size": 212,
+  "function": {
+   "offset": 840,
+   "module_size": 3072,
+   "name": "_padLoadActInfo"
+  },
+  "values": {
+   "sectbase:.text": 2148609312,
+   "sym:_padFuncChkEng": 2148633628,
+   "text+0x4C4": 2148610532
+  }
+ },
+ "0x801135A4": {
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "size": 152,
+  "function": {
+   "offset": 2568,
+   "module_size": 3072,
+   "name": "_padSetMainMode"
+  },
+  "values": {
+   "sectbase:.text": 2148608924,
+   "sym:_padFuncChkEng": 2148633628,
+   "text+0xAF4": 2148611728
+  }
+ },
+ "0x80113F4C": {
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "size": 244,
+  "function": {
+   "offset": 456,
+   "module_size": 1632,
+   "name": "LIBPAD_PADPORTD_1C8"
+  },
+  "values": {
+   "sectbase:.bss": 2148649744,
+   "sectbase:.data": 2148633752,
+   "sectbase:.text": 2148613508,
+   "sym:_dirFailAuto": 2148616016,
+   "sym:_padChanStop": 2148633684,
+   "sym:_padFixResult": 2148633688,
+   "sym:_padInitSioMode": 2148607616,
+   "sym:_padSioChan": 2148633664,
+   "sym:_padSioState": 2148633668
+  }
+ },
+ "0x8011410C": {
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "size": 636,
+  "function": {
+   "offset": 904,
+   "module_size": 1632,
+   "name": "LIBPAD_PADPORTD_388"
+  },
+  "values": {
+   "sectbase:.text": 2148613508,
+   "sym:_padTotalCurr": 2148633672,
+   "sym:bzero": 2148562912
   }
  },
  "0x80114864": {

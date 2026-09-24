@@ -131,6 +131,17 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       build time); --include-matched --dry-run
                                       hunts for SDK modules hidden behind
                                       hand-written C
+  psyq-funcs [--image KEY ...] [--dry-run]
+                                      per-FUNCTION SDK linking where the
+                                      image lays a module out differently
+                                      from every SDK build (so psyq-match can
+                                      never place it): each open function is
+                                      matched against every SDK function
+                                      slice and relink-proved on its own;
+                                      rows land in the image's psyq_link file
+                                      (a `function` object), which gen-link,
+                                      progress and mizuchi-prep then treat as
+                                      SDK-linked like any module
   usa-symbols <RAMAddress.py> <SCUS_944.23>
                                       port the Archipelago randomiser's USA RAM
                                       labels onto PAL. The PAL<-USA data delta
@@ -1048,6 +1059,106 @@ def _psyq_relink_module(parts, text_sid, body, values, gp0):
     return bytes(out)
 
 
+# ---- per-FUNCTION Psy-Q linking (psyq-funcs) ---------------------------------
+# A whole-module relink needs the image to lay the module's .text out exactly
+# as the SDK object does. Some images carry SDK functions whose MODULE differs
+# from every SDK build on hand (another function in it changed size, or the
+# neighbours were linked in another order), so the module never relinks while
+# the function itself is byte-identical. A function entry takes just that
+# function's slice of the object's .text, plus the relocations that fall inside
+# it, and places it at the image address. A reference to the module's own
+# .text that lands INSIDE the slice resolves against the slice's base; one that
+# lands OUTSIDE it (a static neighbour, placed wherever this image put it) is an
+# unknown of its own, keyed `text+0xOFF`, solved from the image like an import.
+
+def _psyq_func_relocs(parts, sid, off, size, split=False):
+    """The relocations inside .text slice [off, off+size) as
+    [(rtype, slice offset, const, {key: coeff})]. Keys are link-map value
+    names: `sectbase:.text` (the slice's own module base, = address - off),
+    `text+0xOFF` (a .text target outside the slice), `sym:NAME`, and
+    `sectbase|sectstart|sectend:<section>` for the other sections. With
+    `split`, every distinct target in another section is its own unknown
+    (`sectbase:.data+0x2C`): an image whose copy of the module is laid out
+    differently has moved its data objects too, so one section base cannot
+    serve every reference."""
+    sections, exports, locals_, imports, relocs = parts
+    out = []
+    for sect, rtype, roff, expr in relocs:
+        if sect != sid or not off <= roff < off + size:
+            continue
+        const, terms = _psyq_linearize(expr)
+        keyed = {}
+        for (kind, tid), c in terms.items():
+            if kind == "sym":
+                key = f"sym:{imports.get(tid, tid)}"
+            elif tid == sid and kind in ("sectbase", "sectstart") and c == 1:
+                if not off <= const <= off + size:
+                    key, const = f"text+0x{const:X}", 0
+                else:
+                    key = "sectbase:.text"
+            else:
+                key = (f"{kind}:{sections[tid][0]}" if tid in sections
+                       else f"{kind}:{tid}")
+                if split and c == 1:
+                    key, const = f"{key}+0x{const & 0xFFFFFFFF:X}", 0
+            keyed[key] = keyed.get(key, 0) + c
+        out.append((rtype, roff - off, const, keyed))
+    return out
+
+
+def _psyq_func_apply(body, relocs, values, gp0):
+    """Re-apply a function slice's relocations from stored values."""
+    out = bytearray(body)
+    for rtype, roff, const, terms in relocs:
+        v = const + sum(values[k] * c for k, c in terms.items())
+        _psyq_apply(out, rtype, roff, v & 0xFFFFFFFF, gp0)
+    return bytes(out)
+
+
+def _psyq_func_solve(relocs, body, hit, values, word, half, raw, gp0):
+    """Solve a slice's unknowns from the image's reloc sites (the same rules
+    as _psyq_try_relink) and prove the relink: re-applying every relocation
+    must reproduce the image bytes exactly. Returns the full values dict or
+    None."""
+    env = dict(values)
+    pending = []
+    for rtype, roff, const, terms in relocs:
+        unknown = [k for k in terms if k not in env]
+        if not unknown:
+            continue
+        if len(unknown) > 1 or terms[unknown[0]] != 1:
+            return None
+        k = unknown[0]
+        others = const + sum(env[t] * c for t, c in terms.items() if t != k)
+        site = hit + roff
+        if rtype == 16:
+            env[k] = (word(site) - others) & 0xFFFFFFFF
+        elif rtype == 74:
+            v = ((word(site) & 0x03FFFFFF) << 2) | (site & 0xF0000000)
+            env[k] = (v - others) & 0xFFFFFFFF
+        elif rtype == 100:
+            env[k] = (gp0 + half(site) - others) & 0xFFFFFFFF
+        else:
+            pending.append((rtype, roff, k, others))
+    by_key = {}
+    for rtype, roff, k, others in pending:
+        if k not in env:
+            by_key.setdefault((k, others), {}).setdefault(rtype, []).append(roff)
+    for (k, others), d in by_key.items():
+        if k in env or 82 not in d or 84 not in d:
+            continue
+        hi = word(hit + d[82][0]) & 0xFFFF
+        lo = half(hit + d[84][0])
+        env[k] = ((hi << 16) + lo - others) & 0xFFFFFFFF
+    if any(k not in env for _r, _o, _c, terms in relocs for k in terms):
+        return None
+    try:
+        out = _psyq_func_apply(body, relocs, env, gp0)
+    except ValueError:
+        return None
+    return env if out == raw(hit, len(body)) else None
+
+
 def _psyq_carveouts(funcs, c_extents, libdir, gp0):
     """Every relink-proven module in tools/psyq_link.json becomes a carve at
     its exact address extent [base, base+size). The build drops these ranges
@@ -1070,7 +1181,9 @@ def _psyq_carveouts(funcs, c_extents, libdir, gp0):
         end = base + entry["size"]
         if (base, end) in seen:
             continue                 # byte-identical object shipped in two libs
-        key = (entry["lib"], entry["module"], entry["size"])
+        fn = entry.get("function")     # per-function entry (psyq-funcs)
+        key = (entry["lib"], entry["module"],
+               fn["module_size"] if fn else entry["size"])
         if key not in by_key:
             skipped.append((entry["lib"], entry["module"], "not in SDK libs"))
             continue
@@ -1079,7 +1192,17 @@ def _psyq_carveouts(funcs, c_extents, libdir, gp0):
             continue
         seen.add((base, end))
         parts, sid, body, syms = by_key[key]
-        words = _psyq_relink_module(parts, sid, body, entry["values"], gp0)
+        if fn:
+            o = fn["offset"]
+            words = _psyq_func_apply(
+                body[o:o + entry["size"]],
+                _psyq_func_relocs(parts, sid, o, entry["size"],
+                                  fn.get("split", False)),
+                entry["values"], entry.get("gp0", gp0))
+            syms = [(so - o, nm) for so, nm in syms
+                    if o <= so < o + entry["size"]]
+        else:
+            words = _psyq_relink_module(parts, sid, body, entry["values"], gp0)
         labels = [(0, f"psyq_{base:08X}", False)]
         lo = bisect.bisect_left(func_addrs, base)
         for a in func_addrs[lo:]:            # func_ labels callers link to
@@ -1504,6 +1627,8 @@ def cmd_gen_link(args):
         if kind == "psyq":
             m = psyq_meta.get(name, {})
             source = f"Psy-Q 4.5 ({m.get('lib', '?')}:{m.get('module', '?')})"
+            if m.get("function"):
+                source += f" function {m['function']['name']}"
         elif kind == "cfunc":
             source = f"src ({matched[name]}.c)"
         elif kind == "rodata":
@@ -3397,6 +3522,7 @@ def _psyq_match_headerless(args, img, data, mods, names_path, link_path):
              for o in sorted(names)}, indent=1) + "\n")
         link_path.write_text(json.dumps(
             dict(sorted(link_out.items())), indent=1) + "\n")
+        _psyq_restore_functions(link_path, names_path, *args.function_rows)
     print(f"psyq-match: {len(chosen)} modules relink byte-exact; "
           f"{len(names)} functions named ({real} SDK symbols, "
           f"{len(names) - real} statics)")
@@ -3631,6 +3757,10 @@ def cmd_psyq_match(args):
                  f"off the disc with `ape.py extract-disc <image.bin> orig`")
     exe = exe_path.read_bytes()
     names_path, link_path = psyq_paths(args.image)
+    # per-function rows (psyq-funcs) are not this pass's to drop: kept aside
+    # and put back after the rewrite unless a module now covers them
+    args.function_rows = (_psyq_function_rows(link_path),
+                          _psyq_function_rows(names_path))
     # KKIIDDZZ.BNS carries no PS-EXE header, so it has neither a load address
     # nor a $gp for the geometry below to read -- it gets its own pass, which
     # solves each placement's address out of the placement itself.
@@ -3763,6 +3893,7 @@ def cmd_psyq_match(args):
         link_out["__gp0__"] = gp0
         link_path.write_text(json.dumps(
             dict(sorted(link_out.items())), indent=1) + "\n")
+        _psyq_restore_functions(link_path, names_path, *args.function_rows)
     print(f"psyq-match: {len(by_range)} modules relink byte-exact; "
           f"{len(named)}/{len(targets)} functions named "
           f"({len(real)} SDK symbols, {len(named) - len(real)} statics)")
@@ -3796,6 +3927,235 @@ def cmd_psyq_match(args):
     if missing:
         print("psyq-match: unmatched: "
               + ", ".join(f"0x{t:08X}" for t in missing))
+
+
+_JR_RA = struct.pack("<I", 0x03E00008)
+
+
+def _psyq_function_rows(path):
+    """{key: row} of the per-function rows (psyq-funcs) in a psyq_link or
+    psyq_names file."""
+    if not path.exists():
+        return {}
+    return {k: v for k, v in json.loads(path.read_text()).items()
+            if k.startswith("0x") and (v.get("function")
+                                       or v.get("evidence") == "function")}
+
+
+def _psyq_restore_functions(link_path, names_path, old_link, old_names):
+    """psyq-match rewrites both files from scratch; put the per-function rows
+    back, except any that a module placement now covers (the module wins --
+    it is the stronger proof and covers the function anyway)."""
+    if not link_path.exists():
+        return
+    mods = [(int(v.get("vaddr", k), 16), int(v.get("vaddr", k), 16) + v["size"])
+            for k, v in json.loads(link_path.read_text()).items()
+            if k.startswith("0x") and not v.get("function")]
+    for path, rows in ((link_path, old_link), (names_path, old_names)):
+        if not rows or not path.exists():
+            continue
+        cur = json.loads(path.read_text())
+        for k, v in rows.items():
+            a = int(v.get("vaddr", k), 16)
+            if not any(lo <= a < hi for lo, hi in mods):
+                cur.setdefault(k, v)
+        path.write_text(json.dumps(dict(sorted(cur.items())), indent=1) + "\n")
+
+
+def _psyq_funcs_image(key, mods, index, args):
+    """psyq-funcs for one image: every open function tried against every SDK
+    function slice. Returns the placements found."""
+    select_image(key)
+    img = image_by_key(key)
+    bns = key.startswith("bns.")
+    data = (ROOT / "orig" / img["file"]).read_bytes()
+    gp0 = None if bns else int(img.get("gp") or "0", 16)
+    lines, funcs, _ = parse_800()
+    src = src_by_addr()
+    names_path, link_path = psyq_paths("bns" if bns else key)
+    # this image's own earlier function rows are re-derived, not kept
+    seg = f"0x{img['bns_offset']:06X}" if bns else None
+    mine = {k for k, v in _psyq_function_rows(link_path).items()
+            if not bns or v.get("segment") == seg}
+    mine_addr = {int(json.loads(link_path.read_text())[k].get("vaddr", k), 16)
+                 for k in mine}
+    ext = [(lo, hi) for lo, hi in _sdk_extents(key) if lo not in mine_addr]
+    known = {v["name"]: int(v.get("vaddr", a), 16)
+             for a, v in _psyq_json(key, "names").items()
+             if v.get("evidence") != "function"}
+    starts = {vram_of(f["start_off"]) for f in funcs.values()}
+
+    def at(va):
+        return va - VRAM_BASE + FILE_BASE
+
+    def word(va):
+        return struct.unpack_from("<I", data, at(va))[0]
+
+    def half(va):
+        return struct.unpack_from("<h", data, at(va))[0]
+
+    def raw(va, n):
+        o = at(va)
+        return data[o:o + n] if 0 <= o <= len(data) - n else b""
+
+    found = []
+    for n, f in sorted(funcs.items(), key=lambda kv: kv[1]["start_off"]):
+        start = vram_of(f["start_off"])
+        if addr_in_name(n) in src or any(lo <= start < hi for lo, hi in ext):
+            continue
+        b = data[f["start_off"]:f["end_off"]]
+        sizes = [len(b)]
+        trimmed = len(b)
+        while trimmed >= 4 and b[trimmed - 4:trimmed] == b"\0\0\0\0":
+            trimmed -= 4
+        if trimmed != len(b):
+            sizes.append(trimmed)       # alignment pad the object does not have
+        hits = []
+        for size in sizes:
+            if size < 12:
+                continue
+            t = b[:size]
+            cands = set()
+            for k in range(0, size, 4):
+                lst = index.get(t[k:k + 4], ())
+                if len(lst) > 5000:
+                    continue            # nop / jr $ra: anchors nothing
+                cands.update((mi, o - k) for mi, o in lst if o >= k)
+            for mi, o in sorted(cands):
+                lib, mod, parts, sid, body, mask, syms = mods[mi]
+                if o + size > len(body) or not all(
+                        x & m == y & m for x, y, m in
+                        zip(t, body[o:o + size], mask[o:o + size])):
+                    continue
+                symat = {so: nm for so, nm in syms}
+                # it must BE a function in the object: its start, not a tail
+                if not (o == 0 or o in symat or body[o - 8:o - 4] == _JR_RA):
+                    continue
+                try:
+                    relocs = _psyq_func_relocs(parts, sid, o, size)
+                except ValueError:
+                    continue
+                # too little link-invariant evidence -- except a reloc-free
+                # named routine (a BIOS thunk like _96_remove is 3 words)
+                if sum(1 for k in range(o, o + size, 4)
+                       if mask[k:k + 4] == b"\xff\xff\xff\xff") < 4 and (
+                           relocs or o not in symat):
+                    continue
+                uses_gp = any(r[0] == 100 for r in relocs)
+                if uses_gp and gp0 is None:
+                    continue            # no $gp without a PS-EXE header
+                # one base per section first (the strong proof); then every
+                # data target on its own, for a module laid out differently
+                for split in (False, True):
+                    rl = _psyq_func_relocs(parts, sid, o, size, split)
+                    env = _psyq_func_solve(rl, body[o:o + size], start,
+                                           {"sectbase:.text": start - o},
+                                           word, half, raw, gp0 or 0)
+                    if env is not None:
+                        break
+                if env is None:
+                    continue
+                # cross-checks: a named import must agree with where this
+                # image's own SDK placements put that name; a static neighbour
+                # that is CALLED must land on one of the image's function
+                # starts, and one whose address is taken (a callback, which
+                # the disassembly may have merged into its predecessor) must
+                # at least be a word inside the image
+                if any(k.startswith("sym:") and k[4:] in known
+                       and known[k[4:]] != v for k, v in env.items()):
+                    continue
+                called = {k for r in rl if r[0] == 74 for k in r[3]}
+                if any(k.startswith("text+") and (
+                        v not in starts if k in called else
+                        v % 4 or not VRAM_BASE <= v < IMAGE_END)
+                       for k, v in env.items()):
+                    continue
+                hits.append((0 if o in symat else 1, lib, mod, o, size,
+                             symat.get(o), len(body), env, uses_gp, split))
+            if hits:
+                break
+        if not hits:
+            continue
+        hits.sort(key=lambda h: (h[9],) + h[:4])   # strong proofs first
+        _r, lib, mod, o, size, nm, msize, env, uses_gp, split = hits[0]
+        if len(env) == 1 and len({h[5] for h in hits}) > 1:
+            continue        # reloc-free and shared by differently-named routines
+        alts = len({(h[1], h[2], h[3]) for h in hits}) - 1
+        found.append((start, lib, mod, o, nm, size, msize, env, uses_gp, alts,
+                      split))
+
+    print(f"psyq-funcs: {key}: {len(found)} open function(s) are whole SDK "
+          f"functions")
+    for start, lib, mod, o, nm, size, msize, env, uses_gp, alts, split in found:
+        print(f"  0x{start:08X}  {lib}:{mod}+0x{o:X}  {nm or '(static)'}  "
+              f"{size} bytes" + ("  [per-target data]" if split else "")
+              + (f"  ({alts} identical alternative(s))" if alts else ""))
+    if args.dry_run:
+        return found
+
+    link = json.loads(link_path.read_text()) if link_path.exists() else {}
+    names = json.loads(names_path.read_text()) if names_path.exists() else {}
+    for k in mine:
+        link.pop(k, None)
+        if names.get(k, {}).get("evidence") == "function":
+            names.pop(k)
+    for start, lib, mod, o, nm, size, msize, env, uses_gp, alts, split in found:
+        label = nm or f"{lib}_{mod}_{o:X}"
+        row = {"lib": lib, "module": mod, "size": size,
+               "function": {"offset": o, "module_size": msize, "name": label},
+               "values": dict(sorted(env.items()))}
+        if split:
+            row["function"]["split"] = True
+        if uses_gp:
+            row["gp0"] = gp0
+        name = {"name": label, "lib": lib, "module": mod,
+                "evidence": "function"}
+        if bns:
+            k = f"0x{img['bns_offset'] + (start - VRAM_BASE):06X}"
+            row.update({"vaddr": f"0x{start:08X}", "segment": seg,
+                        "segment_vaddr": f"0x{VRAM_BASE:08X}"})
+            name = {"name": label, "vaddr": f"0x{start:08X}", "lib": lib,
+                    "module": mod, "evidence": "function"}
+        else:
+            k = f"0x{start:08X}"
+        link[k] = row
+        names[k] = name
+    link_path.write_text(json.dumps(dict(sorted(link.items())), indent=1) + "\n")
+    names_path.write_text(json.dumps(dict(sorted(names.items())), indent=1) + "\n")
+    return found
+
+
+def cmd_psyq_funcs(args):
+    """Per-FUNCTION Psy-Q linking: find open functions that are byte-identical
+    (relocations re-applied) to one function of an SDK object, and record them
+    in the image's psyq_link file as function rows, which gen-link relinks
+    from the SDK object exactly like whole modules. This covers SDK code whose
+    MODULE the whole-module matcher cannot place because the image lays it out
+    differently from every SDK build on hand."""
+    libdir = Path(args.libs).expanduser()
+    if not libdir.is_dir():
+        sys.exit(f"psyq-funcs: {libdir} is not a directory")
+    mods = _psyq_modules(libdir)
+    index = {}
+    for mi, (_l, _m, _p, _s, body, mask, _y) in enumerate(mods):
+        for k in range(0, len(body) - 3, 4):
+            if mask[k:k + 4] == b"\xff\xff\xff\xff":
+                index.setdefault(body[k:k + 4], []).append((mi, k))
+    keys = []
+    for key in args.image or ["all"]:
+        if key == "all":
+            keys += [i["key"] for i in images() if i["key"] != "bns"]
+            keys += _segment_keys(image_by_key("bns"))
+        elif key == "bns":
+            keys += _segment_keys(image_by_key("bns"))
+        else:
+            keys.append(key)
+    saved, total = IMAGE_KEY, 0
+    for key in keys:
+        total += len(_psyq_funcs_image(key, mods, index, args))
+    select_image(saved)
+    print(f"psyq-funcs: {total} function(s) across {len(keys)} image(s)"
+          + (" (dry run, nothing written)" if args.dry_run else ""))
 
 
 _STORE_OPS = {"sb", "sh", "sw", "swl", "swr", "swc2"}
@@ -5745,6 +6105,16 @@ def main():
                    help="report findings without writing psyq_names.json / "
                         "psyq_link.json")
     p.set_defaults(fn=cmd_psyq_match)
+
+    p = sub.add_parser("psyq-funcs")
+    p.add_argument("--image", action="append",
+                   help="image key (main, mini1-3, bns, bns.<OFFSET>, all); "
+                        "repeatable, default all")
+    p.add_argument("--libs", default=str(Path.home() / "ape-tools" / "psyq"
+                                         / "v45" / "LIB"))
+    p.add_argument("--dry-run", action="store_true",
+                   help="report findings without writing the psyq files")
+    p.set_defaults(fn=cmd_psyq_funcs)
 
     p = sub.add_parser("usa-symbols")
     p.add_argument("ram_map",

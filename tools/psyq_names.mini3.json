@@ -95,6 +95,30 @@
   "module": "MEMMOVE",
   "evidence": "module"
  },
+ "0x8010909C": {
+  "name": "PutDispEnv",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "function"
+ },
+ "0x8010A110": {
+  "name": "LIBGPU_SYS_1B44",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "function"
+ },
+ "0x8010A34C": {
+  "name": "LIBGPU_SYS_1D80",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "function"
+ },
+ "0x8010A990": {
+  "name": "LIBGPU_SYS_23C4",
+  "lib": "LIBGPU",
+  "module": "SYS",
+  "evidence": "function"
+ },
  "0x8010B500": {
   "name": "GPU_cw",
   "lib": "LIBAPI",
@@ -245,6 +269,12 @@
   "module": "GEO_01",
   "evidence": "module"
  },
+ "0x8010DA08": {
+  "name": "InitGeom",
+  "lib": "LIBGTE",
+  "module": "MSC00",
+  "evidence": "function"
+ },
  "0x8010DA90": {
   "name": "ratan2",
   "lib": "LIBGTE",
@@ -286,6 +316,36 @@
   "lib": "LIBAPI",
   "module": "A07",
   "evidence": "module"
+ },
+ "0x8010EB1C": {
+  "name": "CD_sync",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "function"
+ },
+ "0x8010ED9C": {
+  "name": "CD_ready",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "function"
+ },
+ "0x8010F064": {
+  "name": "CD_cw",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "function"
+ },
+ "0x8010F708": {
+  "name": "CD_init",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "function"
+ },
+ "0x8010F8E8": {
+  "name": "CD_datasync",
+  "lib": "LIBCD",
+  "module": "BIOS",
+  "evidence": "function"
  },
  "0x8010FD20": {
   "name": "puts",
@@ -461,6 +521,12 @@
   "module": "INTR",
   "evidence": "module-synth"
  },
+ "0x80111888": {
+  "name": "_96_remove",
+  "lib": "LIBAPI",
+  "module": "C114",
+  "evidence": "function"
+ },
  "0x801118A0": {
   "name": "ReturnFromException",
   "lib": "LIBAPI",
@@ -545,6 +611,12 @@
   "module": "MALLOC",
   "evidence": "module"
  },
+ "0x80112D68": {
+  "name": "_padClrIntSio0",
+  "lib": "LIBPAD",
+  "module": "PADMAIN",
+  "evidence": "function"
+ },
  "0x80112E24": {
   "name": "SysEnqIntRP",
   "lib": "LIBAPI",
@@ -556,6 +628,30 @@
   "lib": "LIBAPI",
   "module": "L03",
   "evidence": "module"
+ },
+ "0x80113068": {
+  "name": "_padLoadActInfo",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "function"
+ },
+ "0x801135A4": {
+  "name": "_padSetMainMode",
+  "lib": "LIBPAD",
+  "module": "PADCMD",
+  "evidence": "function"
+ },
+ "0x80113F4C": {
+  "name": "LIBPAD_PADPORTD_1C8",
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "evidence": "function"
+ },
+ "0x8011410C": {
+  "name": "LIBPAD_PADPORTD_388",
+  "lib": "LIBPAD",
+  "module": "PADPORTD",
+  "evidence": "function"
  },
  "0x80114864": {
   "name": "setRC2wait",
