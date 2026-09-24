@@ -4084,6 +4084,16 @@
       ],
       "assembler": "maspsx",
       "evidence": "2.8.1 -O2 -G0 -mhard-float + MASPSX 2.79 (+ maspsx-label-nop) reproduces every byte; the routed default does not. GNU as fills the jal slot after the lwl/swl struct copy with the last swr, which the original leaves empty; maspsx leaves it, and maspsx-label-nop keeps the load-delay nop above the label as the original does. Needs hoist+asw. Hand match with complete-image verification, 2026-09-24."
+    },
+    "0x801385B0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-24."
     }
   },
   "bns.04B800": {
