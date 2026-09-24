@@ -1,0 +1,158 @@
+#include "ctx.h"
+
+typedef struct {
+    u32 addr:24;
+    u32 len:8;
+} Tag;
+
+typedef struct {
+    Tag ot[0x1000];
+    u8 pad[0x60];
+    u16 unk60;
+    u8 pad62[0x16];
+} DrawBuf;
+
+typedef struct {
+    s32 frame;
+    u8 *prim;
+    u32 unk8;
+    s32 bufIdx;
+    u8 pad[0x70];
+    DrawBuf buf[2];
+} GfxCtx;
+
+typedef struct {
+    Tag tag;
+    u32 c0;
+    u32 xy0;
+    u32 uv0;
+    u32 xy1;
+    u32 uv1;
+    u32 xy2;
+    u16 uv2;
+    u16 pad2;
+    u32 xy3;
+    u16 uv3;
+    u16 pad3;
+} PolyFT4;
+
+typedef struct {
+    SVECTOR pos;
+    u8 unk8;
+    u8 unk9;
+} Emitter;
+
+typedef struct {
+    u8 pad[0x24];
+    s32 x;
+    s32 y;
+    s32 z;
+} Player;
+
+typedef struct {
+    s32 otz;
+    s32 sxy;
+} Scr;
+
+extern GfxCtx D_800EC410;
+extern s8 D_800EC392;
+extern u8 D_800E69C2;
+extern Emitter D_800BAE50;
+extern Player D_800F5AE0;
+extern u16 D_800AE9D0;
+extern u8 D_800B1C80[];
+extern MATRIX D_800E7980;
+extern s32 func_8005DCA8(void);
+extern s32 func_80068BDC(void);
+extern void func_8006F430(SVECTOR *, s32, u8 *, s32);
+extern void func_8002FB20(MATRIX *);
+extern void func_8002FB50(MATRIX *);
+
+void func_8006D0A4(void) {
+    SVECTOR v[2];
+    Scr *scr = (Scr *)0x1F800000;
+    Player *pl;
+    PolyFT4 *p;
+    Tag *ot;
+    s32 frame;
+    s32 k;
+    s32 i, j;
+    s32 bi;
+    Emitter *e;
+    s32 z;
+    s16 sx;
+    s32 sy;
+    u8 u;
+    s16 hw, hh;
+
+    if (D_800EC392 != 7) {
+        return;
+    }
+    if (D_800EC410.buf[1].unk60 == 0xA) {
+        return;
+    }
+    if (D_800E69C2 == 1) {
+        return;
+    }
+    if (func_8005DCA8() == 0) {
+        return;
+    }
+    if (func_80068BDC() != 0) {
+        return;
+    }
+    e = &D_800BAE50;
+    k = e->unk9;
+    frame = D_800EC410.frame;
+    e->unk9 = (k + 1) % 12;
+    if (frame & 1) {
+        pl = &D_800F5AE0;
+        for (j = 0; j < 2; j++) {
+            SVECTOR *w = v;
+            Player *q = pl;
+            for (i = 0; i < 2; i++) {
+                w[i].vx = (q->x * k + e->pos.vx * (16 - k)) / 16;
+                w[i].vy = ((q->y - 0x20) * k + e->pos.vy * (16 - k)) / 16;
+                w[i].vz = (q->z * k + e->pos.vz * (16 - k)) / 16;
+                k += 2;
+            }
+            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            func_8006F430(v, 2, D_800B1C80, ((D_800AE9D0 >> 8) & 3) + 2);
+            k = (k + 5) % 14;
+        }
+    }
+    if (frame & 1) {
+        return;
+    }
+    func_8002FB20(&D_800E7980);
+    func_8002FB50(&D_800E7980);
+    gte_ldv0(e);
+    gte_rtps();
+    gte_stsxy(&scr->sxy);
+    gte_stszotz(&scr->otz);
+    z = scr->otz;
+    if ((u32)(z - 1) >= 0xFFF) {
+        return;
+    }
+    hh = 0x5B4 / z;
+    u = ((frame >> 1) % 3) * 16 - 0x2F;
+    hw = 0x668 / z;
+    p = (PolyFT4 *)D_800EC410.prim;
+    sx = scr->sxy;
+    sy = scr->sxy >> 16;
+    bi = D_800EC410.bufIdx;
+    p->tag.len = 9;
+    p->c0 = 0x2F000000;
+    p->uv0 = u | 0x7EAC3800;
+    p->uv1 = (u + 0xE) | 0x3C3800;
+    p->uv2 = u | 0x4600;
+    p->uv3 = (u + 0xE) | 0x4600;
+    p->xy0 = ((sy - hh) << 16) | ((sx - hw) & 0xFFFF);
+    p->xy1 = ((sy - hh) << 16) | ((sx + hw) & 0xFFFF);
+    p->xy2 = ((sy + hh) << 16) | ((sx - hw) & 0xFFFF);
+    p->xy3 = ((sy + hh) << 16) | ((sx + hw) & 0xFFFF);
+    ot = D_800EC410.buf[bi].ot;
+    p->tag.addr = ot[scr->otz].addr;
+    ot[scr->otz].addr = (u32)p;
+    p++;
+    D_800EC410.prim = (u8 *)p;
+}
