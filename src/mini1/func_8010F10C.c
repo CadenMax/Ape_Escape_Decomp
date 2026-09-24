@@ -1,0 +1,59 @@
+#include "ctx.h"
+
+typedef struct E8 {
+    s16 pad;
+    s16 x;
+    s16 y;
+    s16 z;
+} E8;
+
+typedef struct V4 {
+    s32 pad;
+    s32 x;
+    s32 y;
+    s32 z;
+} V4;
+
+extern E8 *D_8016F7B0[6];
+extern s16 *D_8016F798[6];
+extern s32 D_80173A88[6][32];
+extern s32 *D_800BCE88;
+extern u16 D_80138658[];
+
+void func_8010F10C(void) {
+    s16 i;
+    s16 j;
+    s16 cnt;
+    s16 k;
+    u16 v;
+    u16 *p;
+
+    for (i = 0; i < 6; i++) {
+        p = (u16 *)&D_800BCE88[D_800BCE88[i] / 4];
+        D_8016F7B0[i] = (E8 *)(p + 2);
+        D_8016F798[i] = (s16 *)p + *(s16 *)p;
+        D_80173A88[i][1] = D_8016F7B0[i][0].x << 10;
+        D_80173A88[i][2] = D_8016F7B0[i][0].y << 10;
+        D_80173A88[i][3] = D_8016F7B0[i][0].z << 10;
+        p = D_80138658;
+        for (j = 0; j < 8; j++) {
+            cnt = *p++;
+            while (cnt > 0) {
+                v = *p++;
+                k = v & 0x7FFF;
+                if (v & 0x8000) {
+                    do {
+                        D_80173A88[i][k * 4 + 1] = D_8016F7B0[i][k].x << 10;
+                    } while (0);
+                    D_80173A88[i][k * 4 + 2] = D_8016F7B0[i][k].y << 10;
+                    D_80173A88[i][k * 4 + 3] = D_8016F7B0[i][k].z << 10;
+                } else {
+                    D_80173A88[i][k * 4 + 1] = (D_8016F7B0[i][k].x - D_8016F7B0[i][j].x) << 10;
+                    D_80173A88[i][k * 4 + 2] = (D_8016F7B0[i][k].y - D_8016F7B0[i][j].y) << 10;
+                    D_80173A88[i][k * 4 + 3] = (D_8016F7B0[i][k].z - D_8016F7B0[i][j].z) << 10;
+                }
+                cnt--;
+            }
+        }
+    }
+}
