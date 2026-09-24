@@ -72,7 +72,11 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       2.7.2 as macro-hoist) > gp-relative
                                       target (`($gp)` in its asm: 2.8.1 -O2 -G8,
                                       assembler -G8) > 2.8.1 default >
-                                      target-asm heuristic (mini3, bns.0CF000)
+                                      target-asm heuristic (mini3, bns.0CF000);
+                                      a pin may also name a PINNED_COMPILERS
+                                      version with any camp's flags: 2.95.2
+                                      (native) or psyq4.1/4.3/4.4/4.6 (the
+                                      original CC1PSX.EXE via win32emu)
   check-c [--all-images]              reject new explicit asm/register bindings
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
                                       (a switch function's jump table is placed
@@ -1986,6 +1990,22 @@ PIN_CC1_FLAGS = ("-fno-delayed-branch",)
 # its delay slot left empty), then the named pipeline; gas-ep added 2026-09-23
 # (mini3 80112894, nosplit).
 ASSEMBLER_FAMILIES = ("gas", "gas-ep", "maspsx", "maspsx-ep")
+# Compilers an assignment may pin besides the two routed ones, each with any
+# CC_CONFIG camp's flags (never routed, so never a camp of its own):
+#   2.95.2    native GCC 2.95.2 PSX (~/ape-tools/gcc-2.95.2-psx), text-identical
+#             to PsyQ 4.6's CC1PSX on 315 Ape units at -G0/-G8
+#   psyq4.1 / psyq4.3 / psyq4.4 / psyq4.6
+#             the ORIGINAL PsyQ CC1PSX.EXE of that SDK release, run through the
+#             Unicorn-based win32emu (~/ape-tools/psyq-orig/<4.x>/cc1, ~1-3 s a
+#             call; validated 520/520 against saved Wibo outputs). Its output
+#             is CRLF, which build.sh strips; cpp is 2.8.1's (-P -undef
+#             -nostdinc output carries no compiler-specific text).
+# Only the compiler is original: the unit still goes through the pinned
+# assembler family (maspsx / gas / -ep). ASPSX.EXE itself writes SN LNK
+# objects, which the ELF link cannot take, and MASPSX is the validated
+# ASPSX 2.79 emulation. The assembler -G rule stays 2.8.1-only, so a gp unit
+# under a pinned compiler pins "assembler_g": "-G8" explicitly. Added 2026-09-24.
+PINNED_COMPILERS = ("2.95.2", "psyq4.1", "psyq4.3", "psyq4.4", "psyq4.6")
 
 
 @functools.lru_cache(maxsize=1)
@@ -2000,7 +2020,10 @@ def _compiler_assignments():
             config = (entry["compiler"], " ".join(camp_flags))
             assembler = entry.get("assembler", "gas" if config[0] == "2.8.1" else "maspsx")
             options = {k: entry[k] for k in ASSIGNMENT_OPTIONS if k in entry}
-            if (config not in CC_CONFIG.values() or not entry.get("evidence")
+            known = (config in CC_CONFIG.values()
+                     or (config[0] in PINNED_COMPILERS
+                         and config[1] in {f for _, f in CC_CONFIG.values()}))
+            if (not known or not entry.get("evidence")
                     or assembler not in ASSEMBLER_FAMILIES
                     or not all(options[k] is True for k in ("sink_restores", "expand_div")
                                if k in options)
@@ -2132,14 +2155,17 @@ def cmd_cc_config(args):
 # when the web UI lives elsewhere (the local frontend serves on :8080).
 DECOMPME_HOST = os.environ.get("DECOMPME_HOST", "https://decomp.me")
 DECOMPME_WEB_HOST = os.environ.get("DECOMPME_WEB_HOST", DECOMPME_HOST)
-DECOMPME_COMPILER = {"2.7.2": "gcc2.7.2-psx", "2.8.1": "gcc2.8.1-psx"}
+DECOMPME_COMPILER = {"2.7.2": "gcc2.7.2-psx", "2.8.1": "gcc2.8.1-psx",
+                     "2.95.2": "gcc2.95.2-psx", "psyq4.1": "psyq4.1",
+                     "psyq4.3": "psyq4.3", "psyq4.4": "psyq4.4", "psyq4.6": "psyq4.6"}
 DECOMPME_FLAGS = {"2.7.2": "-O2 -G8 -Wa,--aspsx-version=2.79", "2.8.1": "-O2 -G0"}
 
 
 def decompme_compiler(name):
-    """(compiler id, flags) for the camp this function belongs to."""
-    ver = _cc_config_for(name).split()[0]
-    return DECOMPME_COMPILER[ver], DECOMPME_FLAGS[ver]
+    """(compiler id, flags) for the camp this function belongs to; a pinned
+    compiler (PINNED_COMPILERS) takes its pinned flags."""
+    ver, *flags = _cc_config_for(name).split()
+    return DECOMPME_COMPILER[ver], DECOMPME_FLAGS.get(ver, " ".join(flags))
 
 
 def decompme_context():

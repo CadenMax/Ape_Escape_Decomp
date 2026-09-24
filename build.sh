@@ -18,6 +18,8 @@
 #   maspsx: ASPSX 2.79 emulation -> GNU as
 #   gas:    tested historical move/div macro expansion -> GNU as
 #   maspsx-ep / gas-ep: ape.py reorder-epilogue first (pinned per function)
+# A pin may also name GCC 2.95.2 or an ORIGINAL PsyQ 4.x CC1PSX.EXE (run via
+# win32emu); only the compiler changes, the assembler family is the same.
 # Neither path performs target-specific instruction or delay-slot rewriting.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -128,10 +130,23 @@ for src in $SRCS; do
     set -- $(awk -v b="$base" '$1==b {print; exit}' "$OUT/gen/ccconfig.txt")
     [ $# -ge 3 ] || { echo "error: no compiler config for $base" >&2; exit 1; }
     shift; ver="$1"; shift
-    "$APE_TOOLS/gcc-$ver-psx/cpp" ${CPPFLAGS[@]+"${CPPFLAGS[@]}"} -undef -nostdinc \
+    # a pinned compiler (ape.py PINNED_COMPILERS): 2.95.2 is a native
+    # gcc-2.95.2-psx like the routed two; psyq4.x is the ORIGINAL PsyQ
+    # CC1PSX.EXE through win32emu (psyq-orig/<4.x>/cc1), preprocessed by
+    # 2.8.1's cpp, whose output is CRLF -- stripped before any filter sees it
+    case "$ver" in
+        psyq*) cpp="$APE_TOOLS/gcc-2.8.1-psx/cpp"; cc1="$APE_TOOLS/psyq-orig/${ver#psyq}/cc1" ;;
+        *)     cpp="$APE_TOOLS/gcc-$ver-psx/cpp"; cc1="$APE_TOOLS/gcc-$ver-psx/cc1" ;;
+    esac
+    [ -x "$cc1" ] || { echo "error: $base is pinned to compiler $ver: missing $cc1" >&2; exit 1; }
+    "$cpp" ${CPPFLAGS[@]+"${CPPFLAGS[@]}"} -undef -nostdinc \
         -I include "$src" -o "$OUT/gen/$base.i"
-    "$APE_TOOLS/gcc-$ver-psx/cc1" "$@" ${CC1_DEBUG[@]+"${CC1_DEBUG[@]}"} -quiet \
+    "$cc1" "$@" ${CC1_DEBUG[@]+"${CC1_DEBUG[@]}"} -quiet \
         "$OUT/gen/$base.i" -o "$OUT/gen/$base.cc1.s"
+    if [[ "$ver" == psyq* ]]; then
+        tr -d '\r' < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.lf.s"
+        mv "$OUT/gen/$base.lf.s" "$OUT/gen/$base.cc1.s"
+    fi
     # get the stabs clear of maspsx before it decides where load-delay nops go
     if [ "$APE_DEBUG" = "1" ]; then
         $APE stabs-fixup --hide < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.dbg.s"
