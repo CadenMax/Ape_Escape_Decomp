@@ -82,7 +82,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       holds the align pad and whatever data the
                                       disassembler could not tell from a case;
                                       a function's later tables, pads included,
-                                      extend that one section)
+                                      extend that one section, and with two or
+                                      more it ends on an 8-byte boundary, the
+                                      size GNU as pads that section to)
   gen-undefined                       stdin(nm)->stdout linker defs for external syms
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
   extract-func-asm [names|--all]      regenerate per-function asm from 800.s
@@ -1292,10 +1294,11 @@ def cmd_gen_link(args):
             # word and over the label of a following table (spimdisasm may call
             # it D_ rather than jtbl_) as long as the words after them are still
             # this function's case targets, so one .rodata.<fn> covers them all.
-            end = taddr
+            end, label_seen, tables = taddr, False, 1
             for k in range(j + 1, len(lines)):
                 sz = line_size(lines[k])
                 if not sz:
+                    label_seen |= lines[k].startswith("dlabel")
                     continue
                 w = RE_JTBL_ENTRY.match(lines[k])
                 if sz == 4 and w and int(w.group(1), 16) == 0:
@@ -1303,6 +1306,20 @@ def cmd_gen_link(args):
                 if sz != 4 or not w or not (lo <= int(w.group(1), 16) < hi):
                     break
                 end = line_vram[k] + sz
+                tables += label_seen
+                label_seen = False
+            # split_c_unit drops the first `.align 3` but keeps the later ones,
+            # so a section holding two or more tables is 8-aligned and GNU as
+            # pads its size to 8: a tail ending 4 bytes short of that takes the
+            # zero word behind it along (bns.00E000 func_8013B6E4: 5 + pad + 5
+            # entries, 0x30 bytes to 0x8013C558). A single table's section stays
+            # 4-aligned and unpadded (main func_80054C7C, 124 bytes).
+            if end % 8 and tables > 1:
+                pad = next((k for k in range(j + 1, len(lines))
+                            if line_vram[k] == end and line_size(lines[k]) == 4), None)
+                w = RE_JTBL_ENTRY.match(lines[pad]) if pad is not None else None
+                if w and int(w.group(1), 16) == 0:
+                    end += 4
             if any(fn == ofn and s <= taddr < e for s, e, fn in jtbl_ranges):
                 continue              # a later table already covered above
             jtbl_ranges.append((taddr, end, ofn))
