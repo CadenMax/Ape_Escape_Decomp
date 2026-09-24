@@ -22,11 +22,11 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
 | [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,902 | 1,413 | 432 | **97.0%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 2,066 | 23 | **98.1%** | [`src/bns/`](src/bns) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 2,067 | 23 | **98.2%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 392 | 170 | 190 | **91.8%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 396 | 194 | 183 | **95.2%** | [`src/mini2/`](src/mini2) |
-| [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 304 | 207 | 85 | **96.1%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,123** | **4,050** | **913** | **96.9%** | |
+| [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 304 | 208 | 85 | **96.4%** | [`src/mini3/`](src/mini3) |
+| **whole disc** | **2,162,688 B** | **5,123** | **4,052** | **913** | **96.9%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -46,7 +46,7 @@ Title screen, main menu, options, sound test and the FMV player, spread over 50 
 
 <sub>890,880 bytes · 2,129 functions</sub>
 
-**2,089 of 2,129 functions accounted for** — 2,066 decompiled, 23 linked from the Psy-Q SDK. 40 left to write.
+**2,090 of 2,129 functions accounted for** — 2,067 decompiled, 23 linked from the Psy-Q SDK. 39 left to write.
 
 ![KKIIDDZZ.BNS progress](.github/progress/bar-bns.svg)
 
@@ -82,7 +82,7 @@ Banana timing game — BANANA.DAT/TMS, PONPON/LEFT/RIGHT.TIM.
 
 <sub>104,448 bytes · 304 functions · loads at 0x80100000</sub>
 
-**292 of 304 functions accounted for** — 207 decompiled, 85 linked from the Psy-Q SDK. 12 left to write.
+**293 of 304 functions accounted for** — 208 decompiled, 85 linked from the Psy-Q SDK. 11 left to write.
 
 ![MINI3.EXE progress](.github/progress/bar-mini3.svg)
 
