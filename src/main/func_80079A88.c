@@ -1,0 +1,32 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[0x829E];
+    s16 unk829E;
+} Game;
+
+extern Game D_800EC410;
+
+s32 func_80079A88(s32 arg0, s16 arg1) {
+    u16 r;
+    u16 lo;
+    s32 hi;
+
+    r = 0;
+    if (D_800EC410.unk829E == 1) {
+        return 1;
+    }
+    lo = arg0 & 0xFF;
+    hi = arg0 & 0xF000;
+    if (hi == 0x1000 || hi == 0x5000 || hi == 0x6000 || hi == 0x7000 || hi == 0x8000) {
+        r = 1;
+    } else if (hi == 0x3000 && ((lo >= 0x4E && lo <= 0x51) || lo == 0x36)) {
+        r = 1;
+    }
+    if (D_800EC410.unk829E == 0) {
+        if (r != 0 && arg1 == 0) return 0;
+    } else if ((r != 0 && arg1 == 0) || (r == 0 && arg1 != 0)) {
+        return 0;
+    }
+    return 1;
+}
