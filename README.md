@@ -21,20 +21,20 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,903 | 1,358 | 432 | **94.1%** | [`src/main/`](src/main) |
-| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 2,019 | 23 | **95.9%** | [`src/bns/`](src/bns) |
+| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,902 | 1,358 | 432 | **94.1%** | [`src/main/`](src/main) |
+| [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 2,022 | 23 | **96.1%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 392 | 165 | 190 | **90.6%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 396 | 184 | 183 | **92.7%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 304 | 194 | 69 | **86.5%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,124** | **3,920** | **897** | **94.0%** | |
+| **whole disc** | **2,162,688 B** | **5,123** | **3,923** | **897** | **94.1%** | |
 
 ### `SCES_015.64` — main executable
 
 The game itself: engine, gameplay, and the Psy-Q SDK it links.
 
-<sub>677,888 bytes · 1,903 functions · loads at 0x80010000</sub>
+<sub>677,888 bytes · 1,902 functions · loads at 0x80010000</sub>
 
-**1,790 of 1,903 functions accounted for** — 1,358 decompiled, 432 linked from the Psy-Q SDK. 113 left to write.
+**1,790 of 1,902 functions accounted for** — 1,358 decompiled, 432 linked from the Psy-Q SDK. 112 left to write.
 
 ![SCES_015.64 progress](.github/progress/bar-main.svg)
 
@@ -46,7 +46,7 @@ Title screen, main menu, options, sound test and the FMV player, spread over 50 
 
 <sub>890,880 bytes · 2,129 functions</sub>
 
-**2,042 of 2,129 functions accounted for** — 2,019 decompiled, 23 linked from the Psy-Q SDK. 87 left to write.
+**2,045 of 2,129 functions accounted for** — 2,022 decompiled, 23 linked from the Psy-Q SDK. 84 left to write.
 
 ![KKIIDDZZ.BNS progress](.github/progress/bar-bns.svg)
 
