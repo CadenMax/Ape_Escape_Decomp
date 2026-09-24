@@ -1,0 +1,20 @@
+#include "ctx.h"
+
+typedef struct {
+    s32 unk0;
+    s32 (*unk4)(void);
+    s32 (*unk8)(void);
+    s32 unkC;
+} PadCb;
+
+extern PadCb D_8011CAE0;
+
+s32 func_80112388(void);
+s32 func_801123F0(void);
+
+void func_8011235C(void) {
+    D_8011CAE0.unk4 = func_801123F0;
+    D_8011CAE0.unk8 = func_80112388;
+    D_8011CAE0.unk0 = 0;
+    D_8011CAE0.unkC = 0;
+}
