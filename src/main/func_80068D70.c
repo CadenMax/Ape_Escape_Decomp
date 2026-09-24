@@ -1,0 +1,85 @@
+#include "ctx.h"
+
+extern char D_800A5CB0[];
+extern char D_800A5CC0[];
+
+extern void func_8008D144(char *, s32);
+extern void func_8002AE38(u32 *, void *);
+extern void func_800286EC(s32);
+extern void func_800A3800(char *, u32);
+extern void func_800A37E0(s32);
+extern void *func_80068F6C(u32 *, s32, s32, s32);
+extern void *func_8006901C(u32 *, s32, s32, s32);
+extern void func_8008C144(void *);
+
+void func_80068D70(u32 *p) {
+    s32 n = 0;
+    u32 id;
+    s32 sz;
+    s32 sz2;
+    void *q;
+
+    for (;;) {
+        id = *p;
+        switch (id) {
+        default:
+            func_8008D144(D_800A5CB0, n);
+            return;
+        case 0x10:
+            p++;
+            n++;
+            switch (*p & 0xF) {
+            case 2:
+                p++;
+                func_8002AE38(p + 1, p + 3);
+                p += *p >> 2;
+                func_800286EC(0);
+                continue;
+            case 8:
+            case 9:
+                p++;
+                func_8002AE38(p + 1, p + 3);
+                p += *p >> 2;
+                func_800286EC(0);
+                func_8002AE38(p + 1, p + 3);
+                p += *p >> 2;
+                func_800286EC(0);
+                continue;
+            default:
+                func_800A3800(D_800A5CC0, *p);
+                func_800A37E0(1);
+                goto tex;
+            }
+            break;
+        case 0x10010:
+        case 0x20010:
+        tex:
+            p++;
+            n++;
+            if ((*p & 0xF) == 8) {
+            p++;
+            func_8002AE38(p + 1, p + 3);
+            p += *p >> 2;
+            func_800286EC(0);
+            sz = ((s16 *)p)[4] * ((s16 *)p)[5];
+            sz2 = sz * 2;
+            if ((id >> 16) == 1)
+                q = func_80068F6C(p + 3, sz2, sz2, sz);
+            else
+                q = func_8006901C(p + 3, sz2, sz2, sz);
+            func_8002AE38(p + 1, q);
+            func_8008C144(q);
+            break;
+            }
+            goto err;
+        }
+    next:
+        p += *p >> 2;
+        func_800286EC(0);
+        continue;
+    err:
+        func_800A3800(D_800A5CC0, *p);
+        func_800A37E0(1);
+        return;
+    }
+}
