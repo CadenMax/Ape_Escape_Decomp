@@ -465,3 +465,68 @@
 #ifndef gte_stsxy_mm
 #define gte_stsxy_mm( n, r0 ) __asm__ volatile ( "swc2   $" #n ", %0" : "=m"( *(u32 *)(r0) ) )
 #endif
+#ifndef gte_ldrgb0_m
+#define gte_ldrgb0_m( r0 ) __asm__ volatile ( "lwc2   $20, %0" : : "m"( *(r0) ) )
+#endif
+#ifndef gte_ldrgb1_m
+#define gte_ldrgb1_m( r0 ) __asm__ volatile ( "lwc2   $21, %0" : : "m"( *(r0) ) )
+#endif
+#ifndef gte_ldrgb2_m
+#define gte_ldrgb2_m( r0 ) __asm__ volatile ( "lwc2   $22, %0" : : "m"( *(r0) ) )
+#endif
+#ifndef gte_strgbn_nmm
+#define gte_strgbn_nmm( n, r0 ) __asm__ volatile ( "nop;swc2   $" #n ", %0" : "=m"( *(u32 *)(r0) ) )
+#endif
+#ifndef gte_strgbn_mm
+#define gte_strgbn_mm( n, r0 ) __asm__ volatile ( "swc2   $" #n ", %0" : "=m"( *(u32 *)(r0) ) )
+#endif
+#ifndef gte_ReadSZ4r
+#define gte_ReadSZ4r( r0, r1, r2, r3 ) __asm__ volatile ( \
+        "mfc2   %0, $16;"                              \
+        "mfc2   %1, $17;"                              \
+        "mfc2   %2, $18;"                              \
+        "mfc2   %3, $19"                               \
+        : "=r"( r0 ), "=r"( r1 ), "=r"( r2 ), "=r"( r3 ) )
+#endif
+#ifndef gte_ldszn_r
+#define gte_ldszn_r( n, r0 ) __asm__ volatile ( "mtc2   %0, $" #n : : "r"( r0 ) )
+#endif
+#ifndef gte_stszn_r
+#define gte_stszn_r( n, r0 ) __asm__ ( "mfc2   %0, $" #n : "=r"( r0 ) )
+#endif
+#ifndef avsz3_cpu
+#define avsz3_cpu( p0, p1, p2, out ) __asm__ volatile ( \
+        "lh     %1, 4(%1);"                          \
+        "lh     %2, 4(%2);"                          \
+        "lh     %3, 4(%3);"                          \
+        "sra    %1, %1, 3;"                          \
+        "sra    %2, %2, 4;"                          \
+        "sra    %3, %3, 4;"                          \
+        "add    %1, %1, %2;"                         \
+        "add    %2, %1, %3;"                         \
+        "sw     %2, %0"                              \
+        : "=m"( out )                                \
+        : "r"( p0 ), "r"( p1 ), "r"( p2 ) )
+#endif
+#ifndef avsz2_cpu
+#define avsz2_cpu( p0, p1 ) __asm__ volatile ( \
+        "lh     %0, 4(%0);"                    \
+        "lh     %1, 4(%1);"                    \
+        "sra    %0, %0, 4;"                    \
+        "sra    %1, %1, 4"                     \
+        :                                      \
+        : "r"( p0 ), "r"( p1 ) )
+#endif
+#ifndef avsz4_cpu
+#define avsz4_cpu( p0, p1, p2, p3, out ) __asm__ volatile ( \
+        "lh     %3, 4(%3);"                              \
+        "lh     %4, 4(%4);"                              \
+        "sra    %3, %3, 4;"                              \
+        "sra    %4, %4, 4;"                              \
+        "add    %1, %1, %2;"                             \
+        "add    %3, %3, %4;"                             \
+        "add    %2, %1, %3;"                             \
+        "sw     %2, %0"                                  \
+        : "=m"( out )                                    \
+        : "r"( p0 ), "r"( p1 ), "r"( p2 ), "r"( p3 ) )
+#endif
