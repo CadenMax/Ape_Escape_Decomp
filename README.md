@@ -24,9 +24,9 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 | [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,902 | 1,422 | 432 | **97.5%** | [`src/main/`](src/main) |
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 2,079 | 23 | **98.7%** | [`src/bns/`](src/bns) |
 | [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 392 | 174 | 190 | **92.9%** | [`src/mini1/`](src/mini1) |
-| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 396 | 194 | 183 | **95.2%** | [`src/mini2/`](src/mini2) |
-| [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 304 | 211 | 85 | **97.4%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,123** | **4,080** | **913** | **97.5%** | |
+| [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 396 | 195 | 183 | **95.5%** | [`src/mini2/`](src/mini2) |
+| [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 304 | 213 | 85 | **98.0%** | [`src/mini3/`](src/mini3) |
+| **whole disc** | **2,162,688 B** | **5,123** | **4,083** | **913** | **97.5%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -70,7 +70,7 @@ Boxing — BXSARU.BIN plus the BXFIX/BXTIM/BXSND assets.
 
 <sub>223,232 bytes · 396 functions · loads at 0x80100000</sub>
 
-**377 of 396 functions accounted for** — 194 decompiled, 183 linked from the Psy-Q SDK. 19 left to write.
+**378 of 396 functions accounted for** — 195 decompiled, 183 linked from the Psy-Q SDK. 18 left to write.
 
 ![MINI2.EXE progress](.github/progress/bar-mini2.svg)
 
@@ -82,7 +82,7 @@ Banana timing game — BANANA.DAT/TMS, PONPON/LEFT/RIGHT.TIM.
 
 <sub>104,448 bytes · 304 functions · loads at 0x80100000</sub>
 
-**296 of 304 functions accounted for** — 211 decompiled, 85 linked from the Psy-Q SDK. 8 left to write.
+**298 of 304 functions accounted for** — 213 decompiled, 85 linked from the Psy-Q SDK. 6 left to write.
 
 ![MINI3.EXE progress](.github/progress/bar-mini3.svg)
 
