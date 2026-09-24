@@ -3864,6 +3864,15 @@
       ],
       "assembler": "gas",
       "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-24."
+    },
+    "0x80138244": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "gas",
+      "evidence": "2.7.2 -O2 -G8 + GNU as reproduces every byte; the routed default does not. Needs GCC 2.7.2 + MASPSX + GNU as + -G8. Hand match with complete-image verification, 2026-09-24."
     }
   },
   "bns.00D000": {
