@@ -31,8 +31,12 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       after a label rather than before it
                                       (load_nop_after_label), and a label on
                                       cc1's reorder-mode abs branch so its delay
-                                      slot stays a nop as on the disc); the cc1
-                                      2.8.1 pipeline
+                                      slot stays a nop as on the disc, and a
+                                      noreorder fence on the one instruction
+                                      between a noreorder jal/j + delay-slot
+                                      block and a reorder-mode branch, which
+                                      GAS 2.6 never moved into that slot); the
+                                      cc1 2.8.1 pipeline
   reorder-epilogue                    stdin->stdout cc1 filter for the maspsx-ep
                                       and gas-ep assembler families: the noreorder
                                       `j $31` + `addu $sp` epilogue back to reorder
@@ -734,6 +738,70 @@ def dbr_epilogue(text):
     return "".join(out)
 
 
+_UNCOND_JUMP_OPS = {"j", "jal", "jr", "jalr", "b", "bal"}
+_BRANCH_OPS = _UNCOND_JUMP_OPS | {
+    "beq", "bne", "beqz", "bnez", "blez", "bgtz", "bltz", "bgez", "bltzal", "bgezal",
+    "blt", "ble", "bgt", "bge", "bltu", "bleu", "bgtu", "bgeu"}
+
+
+def _fence_after_noreorder_jump(out):
+    """GAS 2.6 never swaps an instruction into a branch's delay slot when the
+    instruction two back was assembled under .set noreorder (tc-mips.c
+    prev_prev_insn_unreordered). binutils 2.42 keeps the rule
+    (history[1].noreorder_p) but clears its history after the delay slot of
+    any unconditional jump, jal included -- so for cc1's
+        .set noreorder / jal X / li $4,-1 / .set reorder / sw $2,28($16) / jal Y
+    2.42 moves the sw into jal Y's slot where the disc keeps `sw; jal Y; nop`
+    (mini3 func_80110D90, 2026-09-25). The one reorder-mode instruction
+    between such a block and a reorder-mode branch is fenced in its own
+    noreorder block here: gas never moves a noreorder instruction (fixed_p)
+    and still pads any hazard it leaves for the branch. A label anywhere in
+    between already stops the swap under both assemblers, so it ends the
+    match. Global, not a pin: it rewrites the text of 107 of the 2,765
+    matched gas-family units (mostly where the branch reads the instruction's
+    result, so 2.42 could not swap it either) and every image -- main,
+    mini1/2/3 and all 43 BNS segments -- stays byte-identical (2026-09-25)."""
+    def op(line):
+        t = line.strip()
+        if not t or t.startswith("#") or t.startswith("."):
+            return None
+        return t.split()[0]
+
+    def next_insn(k):
+        """index of the next instruction from k, or None past a label, a
+        .set noreorder or any directive other than a .set"""
+        while k < len(out):
+            t = out[k].strip()
+            if t.endswith(":"):
+                return None
+            if t in (".set\tnoreorder", ".set noreorder"):
+                return None
+            if t.startswith(".") and not t.startswith(".set"):
+                return None
+            if op(out[k]) is not None:
+                return k
+            k += 1
+        return None
+
+    reorder, block, i = True, [], 0
+    while i < len(out):
+        t = out[i].strip()
+        if t in (".set\tnoreorder", ".set noreorder"):
+            reorder, block = False, []
+        elif t in (".set\treorder", ".set reorder"):
+            reorder = True
+            if len(block) >= 2 and block[-2] in _UNCOND_JUMP_OPS:
+                a = next_insn(i + 1)
+                b = next_insn(a + 1) if a is not None else None
+                if (a is not None and b is not None and op(out[a]) not in _BRANCH_OPS
+                        and op(out[b]) in _BRANCH_OPS):
+                    out[a:a + 1] = ["\t.set\tnoreorder", out[a], "\t.set\treorder"]
+            block = []
+        elif not reorder and op(out[i]) is not None:
+            block.append(op(out[i]))
+        i += 1
+
+
 def cmd_dbr_epilogue(_args):
     sys.stdout.write(dbr_epilogue(sys.stdin.read()))
 
@@ -787,6 +855,7 @@ def cmd_expand_macros(_args):
         _add_div_mflo_nops(out, div_mf)
     _add_hilo_nops(out)
     _no_fill_abs(out)
+    _fence_after_noreorder_jump(out)
     if image_by_key(IMAGE_KEY).get("load_nop_after_label"):
         _add_label_load_nops(out)
     sys.stdout.write("\n".join(out) + "\n")
