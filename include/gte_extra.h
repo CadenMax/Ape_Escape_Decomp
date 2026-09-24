@@ -368,3 +368,62 @@
         :                                    \
         : "r"( r0 ) )
 #endif
+#ifndef gte_ldsxy012
+#define gte_ldsxy012( r0, r1, r2 ) __asm__ volatile ( \
+        "mtc2   %0, $12;"                             \
+        "nop;"                                        \
+        "mtc2   %1, $13;"                             \
+        "nop;"                                        \
+        "mtc2   %2, $14"                              \
+        :                                             \
+        : "r"( r0 ), "r"( r1 ), "r"( r2 ) )
+#endif
+#ifndef gte_ldsz1_m
+#define gte_ldsz1_m( r0 ) __asm__ volatile ( "lwc2   $17, %0" : : "m"( *(r0) ) )
+#endif
+#ifndef gte_ldsz2_m
+#define gte_ldsz2_m( r0 ) __asm__ volatile ( "lwc2   $18, %0" : : "m"( *(r0) ) )
+#endif
+#ifndef gte_ldsz3_m
+#define gte_ldsz3_m( r0 ) __asm__ volatile ( "lwc2   $19, %0" : : "m"( *(r0) ) )
+#endif
+#ifndef gte_ldrgb_m
+#define gte_ldrgb_m( r0 ) __asm__ volatile ( "lwc2   $6, %0" : : "m"( *(r0) ) )
+#endif
+#ifndef gte_stotz_m
+#define gte_stotz_m( r0 ) __asm__ volatile ( "swc2   $7, %0" : "=m"( *(r0) ) )
+#endif
+#ifndef gte_strgb_m
+#define gte_strgb_m( r0 ) __asm__ volatile ( "swc2   $22, %0" : "=m"( *(u32 *)(r0) ) )
+#endif
+#ifndef gte_stsxy1_mm
+#define gte_stsxy1_mm( r0 ) __asm__ volatile ( "swc2   $13, %0" : "=m"( *(u32 *)(r0) ) )
+#endif
+#ifndef gte_stsxy2_mm
+#define gte_stsxy2_mm( r0 ) __asm__ volatile ( "swc2   $14, %0" : "=m"( *(u32 *)(r0) ) )
+#endif
+#ifndef gte_ReadSZ123
+#define gte_ReadSZ123( r0, r1, r2 ) __asm__ volatile ( \
+        "mfc2   %0, $17;"                              \
+        "mfc2   %1, $18;"                              \
+        "mfc2   %2, $19"                               \
+        : "=r"( r0 ), "=r"( r1 ), "=r"( r2 ) )
+#endif
+#ifndef gte_ReadSZ1
+#define gte_ReadSZ1( r0 ) __asm__ ( "mfc2   %0, $17" : "=r"( r0 ) )
+#endif
+#ifndef gte_ReadSZ2
+#define gte_ReadSZ2( r0 ) __asm__ ( "mfc2   %0, $18" : "=r"( r0 ) )
+#endif
+#ifndef gte_ReadSZ3r
+#define gte_ReadSZ3r( r0 ) __asm__ ( "mfc2   %0, $19" : "=r"( r0 ) )
+#endif
+#ifndef gte_ldsz1r
+#define gte_ldsz1r( r0 ) __asm__ volatile ( "mtc2   %0, $17" : : "r"( r0 ) )
+#endif
+#ifndef gte_ldsz2r
+#define gte_ldsz2r( r0 ) __asm__ volatile ( "mtc2   %0, $18" : : "r"( r0 ) )
+#endif
+#ifndef gte_ldsz3r
+#define gte_ldsz3r( r0 ) __asm__ volatile ( "mtc2   %0, $19" : : "r"( r0 ) )
+#endif
