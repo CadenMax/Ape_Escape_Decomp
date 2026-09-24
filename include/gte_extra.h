@@ -547,3 +547,6 @@
 #ifndef gte_ldL31L32
 #define gte_ldL31L32( r0 ) __asm__ volatile ( "ctc2   %0, $11" : : "r"( r0 ) )
 #endif
+#ifndef gte_ldsxy0_p
+#define gte_ldsxy0_p( r0 ) __asm__ volatile ( "lwc2   $12, 0( %0 )" : : "r"( r0 ) )
+#endif
