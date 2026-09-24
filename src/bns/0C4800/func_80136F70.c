@@ -1,0 +1,277 @@
+#include "ctx.h"
+#include "tag24.h"
+
+typedef struct {
+    u32 pad0;
+    u32 pad1;
+    u32 pad2;
+    u32 pad3;
+    u8 pad10[0x1D - 0x10];
+    u8 b1D;
+    u8 pad1E[0x55 - 0x1E];
+    u8 b55;
+} Game;
+
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    u32 tpage;
+    u8 r, g, b, code;
+    s16 x, y;
+    u16 uv;
+    u16 clut;
+    s16 w, h;
+} SprtT;
+
+typedef struct Elem {
+    u8 unk00[0x5C];
+    u8 unk5C[0x70 - 0x5C];
+    u8 unk70[0x4078 - 0x70];
+} Elem;
+
+typedef struct {
+    s32 unk00;
+    SprtT *prim;
+    u32 *ot;
+    s32 unk0C;
+    Elem elems[2];
+} Main;
+
+typedef struct {
+    u8 pad0[0x14];
+    s32 unk14;
+    u8 pad18[0x24 - 0x18];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    u8 pad30[0x60 - 0x30];
+    s16 unk60;
+    s16 unk62;
+    s16 unk64;
+    u8 pad66[0x74 - 0x66];
+} Obj;
+
+typedef struct {
+    u8 pad0[0x74];
+} Obj2;
+
+typedef struct {
+    u8 pad0[0x18];
+    s32 unk18;
+    u8 pad1C[0x22 - 0x1C];
+    s16 unk22;
+} State;
+
+extern Game D_8013FC38;
+extern Main D_800EC410;
+extern State D_8013F420;
+extern s32 D_8013F020;
+extern SVECTOR D_800F4BF0[];
+extern Obj D_8013FDB0[];
+extern Obj2 D_8013FE10[];
+extern MATRIX D_800E7980;
+extern MATRIX D_800AF180;
+extern s32 D_800E7DC0;
+extern u8 D_8013EBA0[];
+extern u8 D_8013EBAC[];
+extern u8 D_8013EBC4[];
+extern u8 D_8013EBCC[];
+extern u8 D_8013EBD4[];
+extern u8 D_8013EBDC[];
+extern u8 D_8013EB10[];
+extern u8 D_8013EB14[];
+
+extern void func_8013AE5C(s32);
+extern void func_8005DF78(void);
+extern void func_801360F0(void);
+extern void func_801364EC(void);
+extern void func_8008C470(void);
+extern void func_8004639C(MATRIX *);
+extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void func_80137974(void);
+extern s32 func_8002FB70(s32);
+extern void func_80014824(void *, s32);
+extern void func_80015524(Obj *, s32);
+extern void func_80016A80(Obj *);
+extern void func_80017CF4(void *, s32 *, Obj *);
+extern void func_800878D0(s32);
+extern void func_80138390(s32);
+extern void func_801383A8(s32, s32, u8 *, s32);
+extern void func_800286EC(s32);
+extern void func_8002E540(s32);
+extern void func_80028F1C(void *);
+extern void func_80028D50(void *);
+extern void func_80028CE0(void *);
+extern void func_800125B8(void);
+extern void func_80136A34(void);
+extern void func_801360C8(void);
+
+static inline void addpm(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
+
+s32 func_80136F70(void) {
+    s32 sel;
+    s32 idle;
+    s32 pad;
+    s32 i;
+    s32 t;
+    Obj *o;
+    Obj2 *o2;
+    SprtT *p;
+
+    sel = 0;
+    idle = 0;
+    func_8013AE5C(0);
+    func_8013AE5C(1);
+    do {
+        func_8005DF78();
+        func_801360F0();
+        func_801364EC();
+        pad = (D_8013FC38.pad0 & D_8013FC38.pad1) | (D_8013FC38.pad2 & D_8013FC38.pad3);
+        if (pad) {
+            idle = 0;
+        } else {
+            idle++;
+        }
+        D_800EC410.unk00++;
+        func_8008C470();
+        func_8004639C(&D_800E7980);
+        func_8002FF70(&D_800AF180, &D_800E7980, &D_800E7980);
+        p = D_800EC410.prim;
+        p->len = 5;
+        p->code = 0x65;
+        p->x = 0x40;
+        p->y = 0x18;
+        p->w = 0x100;
+        p->h = 0x6E;
+        p->tpage = 0xE1000239;
+        p->uv = 0;
+        p->clut = 0x3A37;
+        addpm(D_800EC410.ot, p);
+        p++;
+        D_800EC410.prim = p;
+        D_8013F020 = 0;
+        func_80137974();
+        for (i = 0; i < 1; i++) {
+            D_8013FDB0[i].unk24 = func_8002FB70(D_800EC410.unk00 * 13) >> 3;
+            t = func_8002FB70(D_800EC410.unk00 * 12);
+            D_8013FDB0[i].unk28 = t * func_8002FB70(D_800EC410.unk00 << 5) >> 15;
+            D_8013FDB0[i].unk2C = (func_8002FB70(D_800EC410.unk00 * 11) >> 4) + 0x3D8;
+            D_8013FDB0[i].unk60 = 0;
+            D_8013FDB0[i].unk62 = 0;
+            D_8013FDB0[i].unk64 = -0x1000;
+            func_80014824(&D_8013FE10[i], D_8013FDB0[i].unk14);
+            D_800F4BF0[0].vx = 0;
+            D_800F4BF0[0].vy = D_800EC410.unk00 * 8;
+            D_800F4BF0[0].vz = 0;
+            D_800F4BF0[1].vx = 0;
+            D_800F4BF0[1].vy = D_800EC410.unk00 * 32;
+            D_800F4BF0[1].vz = 0;
+            D_800F4BF0[2].vx = 0;
+            D_800F4BF0[2].vy = -D_800EC410.unk00 * 64;
+            D_800F4BF0[2].vz = 0;
+            func_80015524(&D_8013FDB0[i], 1);
+            func_80016A80(&D_8013FDB0[i]);
+            func_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_8013FDB0[i]);
+        }
+        if (pad & 0x4000) {
+            sel++;
+            func_800878D0(0);
+        }
+        if (pad & 0x1000) {
+            sel--;
+            func_800878D0(0);
+        }
+        if (sel < 9) {
+            sel = (sel + 5) % 5;
+            func_80138390(0);
+            func_801383A8(0x84, 0x94, D_8013EBA0, sel == 0 ? 0x808080 : 0x202020);
+            func_801383A8(0x4E, 0xA2, D_8013EBAC, sel == 1 ? 0x808080 : 0x202020);
+            func_801383A8(0xA2, 0xB0, D_8013EBC4, sel == 2 ? 0x808080 : 0x202020);
+            func_801383A8(0xA2, 0xBE, D_8013EBCC, sel == 3 ? 0x808080 : 0x202020);
+            func_801383A8(0xAE, 0xCC, D_8013EBD4, sel == 4 ? 0x808080 : 0x202020);
+        } else {
+            sel = sel % 2 + 10;
+            func_80138390(1);
+            func_801383A8(0xA2, 0x9E, D_8013EBDC, 0x808080);
+            func_80138390(0);
+            func_801383A8(0xAE, 0xAC, D_8013EB10, sel == 10 ? 0x808080 : 0x202020);
+            func_801383A8(0xB4, 0xBA, D_8013EB14, sel == 11 ? 0x808080 : 0x202020);
+        }
+        func_800286EC(0);
+        func_8002E540(0);
+        func_80028F1C(D_800EC410.elems[D_800EC410.unk0C].unk5C);
+        func_80028D50(&D_800EC410.elems[D_800EC410.unk0C]);
+        func_80028CE0(&D_800EC410.elems[D_800EC410.unk0C].unk70[0x3FFC]);
+        func_800125B8();
+        switch (sel) {
+        case 0:
+            {
+                State *st = &D_8013F420;
+                st->unk22 = 2;
+                if ((D_8013FC38.pad0 & D_8013FC38.pad1) & 0x860) {
+                    D_8013FC38.b1D = 1;
+                    func_800878D0(0xA5);
+                    st->unk18 = -1;
+                } else if ((D_8013FC38.pad2 & D_8013FC38.pad3) & 0x860) {
+                    D_8013FC38.b55 = 1;
+                    func_800878D0(0xA5);
+                    st->unk18 = -1;
+                }
+            }
+            break;
+        case 1:
+            {
+                State *st = &D_8013F420;
+                st->unk22 = 3;
+                if ((D_8013FC38.pad0 & D_8013FC38.pad1) & 0x860) {
+                    D_8013FC38.b1D = 1;
+                    func_800878D0(0xA5);
+                    st->unk18 = 0x2328;
+                } else if ((D_8013FC38.pad2 & D_8013FC38.pad3) & 0x860) {
+                    D_8013FC38.b55 = 1;
+                    func_800878D0(0xA5);
+                    st->unk18 = 0x2328;
+                }
+            }
+            break;
+        case 2:
+            if (pad & 0x860) {
+                func_800878D0(0xA5);
+                return 1;
+            }
+            break;
+        case 3:
+            if (pad & 0x860) {
+                func_800878D0(0xA5);
+                func_80136A34();
+            }
+            break;
+        case 4:
+            if (pad & 0x860) {
+                func_800878D0(0xA5);
+                sel = 11;
+            }
+            break;
+        case 10:
+            if (pad & 0x860) {
+                func_800878D0(0xA5);
+                func_801360C8();
+                return -1;
+            }
+            break;
+        case 11:
+            if (pad & 0x860) {
+                func_800878D0(0xA5);
+                sel = 0;
+            }
+            break;
+        }
+        if (D_8013FC38.b1D) {
+            return 0;
+        }
+        if (D_8013FC38.b55) {
+            return 0;
+        }
+    } while (idle < 601);
+    return 1;
+}
