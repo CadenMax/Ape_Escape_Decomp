@@ -21,12 +21,12 @@ MINI3.EXE    4b2e8b8288dd9e041c89c290a38acc7b91e58918
 
 | image | size | functions | decompiled | Psy-Q SDK | done | source |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,903 | 1,335 | 432 | **92.9%** | [`src/main/`](src/main) |
+| [`SCES_015.64`](#sces_01564--main-executable) | 677,888 B | 1,903 | 1,357 | 432 | **94.0%** | [`src/main/`](src/main) |
 | [`KKIIDDZZ.BNS`](#kkiiddzzbns--overlay-container) | 890,880 B | 2,129 | 2,019 | 23 | **95.9%** | [`src/bns/`](src/bns) |
-| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 392 | 160 | 190 | **89.3%** | [`src/mini1/`](src/mini1) |
+| [`MINI1.EXE`](#mini1exe--minigame-overlay) | 266,240 B | 392 | 165 | 190 | **90.6%** | [`src/mini1/`](src/mini1) |
 | [`MINI2.EXE`](#mini2exe--minigame-overlay) | 223,232 B | 396 | 182 | 183 | **92.2%** | [`src/mini2/`](src/mini2) |
 | [`MINI3.EXE`](#mini3exe--minigame-overlay) | 104,448 B | 304 | 185 | 69 | **83.6%** | [`src/mini3/`](src/mini3) |
-| **whole disc** | **2,162,688 B** | **5,124** | **3,881** | **897** | **93.2%** | |
+| **whole disc** | **2,162,688 B** | **5,124** | **3,908** | **897** | **93.8%** | |
 
 ### `SCES_015.64` — main executable
 
@@ -34,7 +34,7 @@ The game itself: engine, gameplay, and the Psy-Q SDK it links.
 
 <sub>677,888 bytes · 1,903 functions · loads at 0x80010000</sub>
 
-**1,767 of 1,903 functions accounted for** — 1,335 decompiled, 432 linked from the Psy-Q SDK. 136 left to write.
+**1,789 of 1,903 functions accounted for** — 1,357 decompiled, 432 linked from the Psy-Q SDK. 114 left to write.
 
 ![SCES_015.64 progress](.github/progress/bar-main.svg)
 
@@ -58,7 +58,7 @@ Ski racing — CRS1-3 courses, SKI.HD/BD, `1ST GRID`…`5TH GRID`.
 
 <sub>266,240 bytes · 392 functions · loads at 0x80100000</sub>
 
-**350 of 392 functions accounted for** — 160 decompiled, 190 linked from the Psy-Q SDK. 42 left to write.
+**355 of 392 functions accounted for** — 165 decompiled, 190 linked from the Psy-Q SDK. 37 left to write.
 
 ![MINI1.EXE progress](.github/progress/bar-mini1.svg)
 
