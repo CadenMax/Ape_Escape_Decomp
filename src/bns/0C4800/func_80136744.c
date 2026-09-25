@@ -1,0 +1,222 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 unk0[0x5C];
+    u8 unk5C[0x14];
+    u8 unk70[0x4008];
+} Sub;
+
+typedef struct {
+    u32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    Sub arr[2];
+    u8  pad8100[0x160];
+    s16 unk8260;
+    s16 unk8262;
+    s16 unk8264;
+    s16 unk8266;
+    s16 unk8268;
+    s16 unk826A;
+    s16 unk826C;
+} MainStruct;
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u8  pad10[0xD];
+    u8  unk1D;
+    u8  pad1E[0x37];
+    u8  unk55;
+} PadStruct;
+
+typedef struct {
+    u8  pad0[0x1C];
+    s32 unk1C;
+    s16 unk20;
+    s16 unk22;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+} GameStruct;
+
+extern MainStruct D_800EC410;
+extern PadStruct D_8013FC38;
+extern GameStruct D_8013F420;
+extern u8 D_800F4670[];
+extern u8 D_800F4678[];
+extern u8 D_800EC3F0[];
+extern u8 D_8013EE38[];
+extern u8 D_8013EE40[];
+
+extern void func_801388A0(void);
+extern void func_8013B8D0(void);
+extern void func_801380F4(void);
+extern void func_8013B4F4(void);
+extern void func_801360F0(void);
+extern void func_801364EC(void);
+extern void func_80138A24(void);
+extern void func_80138974(void);
+extern void func_8013A70C(void);
+extern void func_8005DF78(void);
+extern void func_8008C470(void);
+extern void func_80069C4C(void);
+extern void func_8006AA58(void);
+extern void func_80139C38(void);
+extern void func_8013A588(void);
+extern void func_801398C8(void);
+extern void func_80139AB4(void);
+extern void func_8013B96C(void);
+extern void func_8013B570(void);
+extern void func_80137974(void);
+extern void func_8013B18C(void);
+extern void func_8013C850(void);
+extern void func_80138390(s32);
+extern void func_80138120(s32, s32, void *, s32);
+extern void func_80138150(void);
+extern void func_80138300(void);
+extern void func_8013CC30(void);
+extern s32 func_8013E754(void);
+extern void func_8013E738(void);
+extern void func_800878D0(s32);
+extern s32 func_801390D8(void);
+extern void func_800286EC(s32);
+extern void func_8002E540(s32);
+extern void func_80028F1C(void *);
+extern void func_80028D50(void *);
+extern void func_80028CE0(void *);
+extern void func_800125B8(void);
+
+
+extern void func_8013D560(void);
+extern void func_8013D07C(s32);
+extern void func_8013D8F0(void);
+extern void func_8013D5B0(void);
+extern void func_8013D948(void);
+extern void func_8013EA18(void);
+extern void func_8013CDE8(void);
+extern void func_8013D228(void);
+extern void func_8013DB28(s32, s32);
+
+typedef struct {
+    u8 pad0[0x14];
+    void *unk14;
+    u8 pad18[0x24 - 0x18];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    u8 pad30[0x60 - 0x30];
+    s16 unk60;
+    s16 unk62;
+    s16 unk64;
+    u8 pad66[0x74 - 0x66];
+} Body;
+typedef struct {
+    u8 pad[0x74];
+} Model;
+typedef struct {
+    u32 ot[0x1000];
+    u8 pad[0x78];
+} DrawBuf;
+extern Body D_8013FDB0[];
+extern Model D_8013FE10[];
+extern SVECTOR D_800F4BF0[3];
+extern s32 D_8013F020;
+extern MATRIX D_800E7980;
+extern MATRIX D_800AF180;
+extern u8 D_800E7DC0[];
+extern DrawBuf D_800EC490[];
+extern void func_8004639C(MATRIX *);
+extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void func_80014824(Model *, void *);
+extern void func_80015524(Body *, s32);
+extern void func_80016A80(Body *);
+extern void func_80017CF4(u32 *, u8 *, Body *);
+extern void func_80136610(void);
+
+void func_80136744(void) {
+    s32 i;
+    s32 x;
+    DrawBuf *b = D_800EC490;
+    Body *p;
+    Model *q;
+    s32 f;
+    Model *m;
+    Model *mb = D_8013FE10;
+
+    while (1) {
+        f = 1; f = 2; f = 3; f = 4; f = 5; f = 6; f = 7; f = 8; f = 9; f = 10; f = 11;
+        func_801360F0();
+        func_801364EC();
+        D_800EC410.unk0++;
+        i = 0;
+        m = mb;
+        func_8005DF78();
+        func_8008C470();
+        func_8004639C(&D_800E7980);
+        func_8002FF70(&D_800AF180, &D_800E7980, &D_800E7980);
+        for (x = -0xFA; i < 2; i++) {
+            f = 0;
+            p = &D_8013FDB0[i];
+            q = m++;
+            p->unk24 = x;
+            x += 0x1F4;
+            p->unk28 = 0xC0;
+            p->unk2C = 0x3D8;
+            p->unk60 = 0;
+            p->unk62 = 0;
+            p->unk64 = -0x1000;
+            func_80014824(q, p->unk14);
+            D_800F4BF0[0].vx = 0;
+            f = D_800EC410.unk0;
+            D_800F4BF0[0].vy = f << 3;
+            D_800F4BF0[0].vz = 0;
+            D_800F4BF0[1].vx = 0;
+            D_800F4BF0[1].vy = f << 5;
+            D_800F4BF0[1].vz = 0;
+            D_800F4BF0[2].vx = 0;
+            D_800F4BF0[2].vy = -f << 6;
+            D_800F4BF0[2].vz = 0;
+            func_80015524(p, 1);
+            func_80016A80(p);
+            func_80017CF4((u32 *)D_800EC410.unk8, D_800E7DC0, p);
+        }
+        D_8013F020 = 0;
+        func_80137974();
+        func_80136610();
+        func_800286EC(0);
+        func_8002E540(0);
+        func_80028F1C(&D_800EC410.arr[D_800EC410.unkC].unk5C[0]);
+        func_80028D50(&D_800EC410.arr[D_800EC410.unkC].unk0[0]);
+        func_80028CE0((u32 *)(D_800EC410.unkC * 0x4078 + (u32)b + 0x3FFC));
+        func_800125B8();
+        if ((D_8013FC38.unk0 & D_8013FC38.unk4) & 0x860) {
+            if (D_8013FC38.unk1D == 1) {
+                break;
+            }
+            D_8013FC38.unk1D = 1;
+        }
+        if ((D_8013FC38.unk8 & D_8013FC38.unkC) & 0x860) {
+            if (D_8013FC38.unk55 == 1) {
+                break;
+            }
+            D_8013FC38.unk55 = 1;
+        }
+    }
+    D_8013F420.unk24 = 0;
+    if (D_8013FC38.unk1D) {
+        D_8013F420.unk24 = 1;
+    }
+    if (D_8013FC38.unk55) {
+        D_8013F420.unk24 |= 2;
+    }
+    if (D_8013F420.unk22 == 2) {
+        D_8013F420.unk28 = D_8013F420.unk2C;
+    } else {
+        D_8013F420.unk28 = D_8013F420.unk30;
+    }
+}
