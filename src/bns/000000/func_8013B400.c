@@ -1,0 +1,182 @@
+#include "ctx.h"
+#include "inline_n.h"
+
+typedef struct {
+    u32 addr:24;
+    u32 len:8;
+} Tag;
+
+typedef struct {
+    Tag tag;
+    u32 rgbc;
+    u32 xy0;
+    u32 uv0;
+    u32 xy1;
+    u32 uv1;
+    u32 xy2;
+    u16 uv2;
+    u16 pad2;
+    u32 xy3;
+    u16 uv3;
+    u16 pad3;
+} PolyFT4;
+
+typedef struct {
+    Tag ot[0x1000];
+    u8 pad[0x78];
+} DrawBuf;
+
+typedef struct {
+    u32 unk0;
+    u8 *prim;
+    u32 unk8;
+    s32 bufIdx;
+    u8 pad10[0x70];
+    DrawBuf buf[2];
+} GfxCtx;
+
+typedef struct {
+    SVECTOR v;
+    s32 c8;
+    s32 cC;
+    s32 otz;
+    u32 sxy;
+} Scratch;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Arg0;
+
+extern GfxCtx D_800EC410;
+extern u8 *D_800EC414;
+extern MATRIX D_800E7980;
+extern u16 D_800AE9D0;
+extern u16 D_800AE9D2;
+extern u16 D_8013C800[];
+
+extern void func_801396E4(MATRIX *, s16 *, s32);
+extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void func_8002FB20(MATRIX *);
+extern void func_8002FB50(MATRIX *);
+extern s32 func_800315F0(void);
+extern s32 func_8002FC40(s32);
+extern s32 func_8002FB70(s32);
+
+void func_8013B400(Arg0 *arg0, s16 *arg1) {
+    MATRIX m;
+    Scratch *sp;
+    PolyFT4 *p;
+    Tag *ot;
+    s32 fp;
+    s32 ang;
+    s32 j;
+    s32 k;
+    s32 s;
+    s32 base;
+    s32 e1;
+    s32 e2;
+    u32 w;
+    u32 h;
+    s16 sy;
+    u16 sx;
+    u32 r;
+    u32 g;
+    u32 b;
+    u32 ra;
+    u32 rb;
+    u32 r4;
+    s16 r5;
+    s32 xy0;
+    s32 xy1;
+    s32 xy2;
+    s32 xy3;
+
+    func_801396E4(&m, arg1, 1);
+    func_8002FF70(&D_800E7980, &m, &m);
+    func_8002FB20(&m);
+    func_8002FB50(&m);
+    fp = func_800315F0();
+    ang = (D_800EC410.unk0 & 0xF) << 8;
+    sp = (Scratch *)0x1F800000;
+    sp->c8 = (func_8002FC40(ang) * 48) >> 12;
+    sp->cC = (func_8002FB70(ang) * 48) >> 12;
+    ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+    s = *arg1;
+    p = (PolyFT4 *)D_800EC410.prim;
+    for (j = 0; j < 4; j++) {
+        k = -1;
+        for (; k < 2; k += 2) {
+            e2 = sp->c8 * j;
+            sp->v.vy = 0;
+            sp->v.vx = e2 * k;
+            sp->v.vz = sp->cC * j * k;
+            gte_ldv0(&sp->v);
+            gte_rtps();
+            gte_stsxy(&sp->sxy);
+            gte_stszotz(&sp->otz);
+            sx = sp->sxy;
+            sy = (s32)sp->sxy >> 16;
+            if ((u32)(sp->otz - 1) < 0xFFF && (u16)(sx + 0x20) < 0x1C1 && sy >= -0x20 && sy < 0x121) {
+                D_800AE9D0 = D_800AE9D0 * 5 + 1;
+                base = j * 3 + (s16)(((D_800AE9D0 >> 8) & 7) + 2);
+                D_800AE9D0 = D_800AE9D0 * 5 + 1;
+                e1 = base + (s32)(((D_800AE9D0 >> 8) & 0xF) * j) / 4;
+                D_800AE9D0 = D_800AE9D0 * 5 + 1;
+                e2 = base + (s32)(((D_800AE9D0 >> 8) & 0xF) * j) / 4;
+                w = (u32)((((u32)(e2 * s) >> 12) * fp) * 72960) / 92160 / sp->otz;
+                e1 = (u32)(e1 * s) >> 12;
+                h = (u32)(e1 * fp) / sp->otz;
+                r4 = D_800AE9D0 * 5 + 1;
+                D_800AE9D0 = r4;
+                r4 >>= 8;
+                r5 = D_800AE9D2 * 5 + 1;
+                xy0 = ((sy - w) << 16) | (((s16)sx - h) & 0xFFFF);
+                xy1 = ((sy - w) << 16) | (((s16)sx + h) & 0xFFFF);
+                xy2 = ((sy + w) << 16) | (((s16)sx - h) & 0xFFFF);
+                xy3 = ((sy + w) << 16) | (((s16)sx + h) & 0xFFFF);
+                D_800AE9D2 = r5;
+                r5 >>= 8;
+                ra = r4 & 0x1F;
+                rb = r5 & 0x1F;
+                switch (arg0->unk3) {
+                case 0:
+                default:
+                    r = 0x18;
+                    g = rb + 0x18;
+                    b = ra + 0x40;
+                    break;
+                case 1:
+                    r = ra + 0x28;
+                    g = rb + 0x20;
+                    b = 0x10;
+                    break;
+                case 2:
+                    r = ra + 0x38;
+                    g = 0x14;
+                    b = (rb >> 1) + 8;
+                    break;
+                }
+                p->tag.len = 9;
+                p->xy0 = xy0;
+                p->xy1 = xy1;
+                p->xy2 = xy2;
+                p->xy3 = xy3;
+                r = (r >> 2) + ((r * (5 - j)) >> 2);
+                g = (g >> 2) + ((g * (5 - j)) >> 2);
+                b = (b >> 2) + ((b * (5 - j)) >> 2);
+                p->rgbc = (b << 16) | (g << 8) | r | 0x2E000000;
+                p->uv0 = D_8013C800[(j & 3) == 2] << 16;
+                p->uv2 = 0x3F00;
+                p->uv1 = 0x3B003F;
+                p->uv3 = 0x3F3F;
+                p->tag.addr = ot[sp->otz].addr;
+                ot[sp->otz].addr = (u32)p;
+                p++;
+            }
+        }
+    }
+    D_800EC414 = (u8 *)p;
+}
