@@ -573,3 +573,13 @@
 #ifndef gas_fence
 #define gas_fence() __asm__ volatile (".set noreorder\n\t.set reorder")
 #endif
+#ifndef gte_ldsxy3_n
+#define gte_ldsxy3_n( r0, r1, r2 ) __asm__ volatile ( \
+        "mtc2   %0, $12;"                             \
+        "nop;"                                        \
+        "mtc2   %2, $14;"                             \
+        "nop;"                                        \
+        "mtc2   %1, $13"                              \
+        :                                             \
+        : "r"( r0 ), "r"( r1 ), "r"( r2 ) )
+#endif
