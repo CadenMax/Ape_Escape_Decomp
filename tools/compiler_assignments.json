@@ -4339,6 +4339,16 @@
       ],
       "assembler": "gas",
       "evidence": "2.7.2 -O2 -G8 + GNU as reproduces every byte; the routed default does not. Needs GCC 2.7.2 + MASPSX + GNU as + -G8. Hand match with complete-image verification, 2026-09-25."
+    },
+    "0x80137D1C": {
+      "compiler": "psyq4.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mmips-as"
+      ],
+      "assembler": "gas",
+      "evidence": "PsyQ 4.1 CC1PSX -O2 -G0 -mmips-as + GNU as reproduces every byte; the routed default does not. Needs the original PsyQ 4.1 CC1PSX + GNU as + -mmips-as (unsplit la, CC1PSX MIPS-as output mode). Hand match with complete-image verification, 2026-09-25."
     }
   },
   "bns.00D000": {
