@@ -1036,7 +1036,7 @@ def addr_of(name):
 # gen-link: split asm + per-function C sections + linker script + map
 # ==============================================================================
 
-def split_c_unit(path, out_path):
+def split_c_unit(path, out_path, jtbl_size=None):
     """Rewrite C-compiler asm so each function lives in .text.<name>.
 
     A switch also emits a jump table, and cc1 (both camps) writes it as
@@ -1065,6 +1065,7 @@ def split_c_unit(path, out_path):
     in_rodata = False
     rodata_seen = {}       # function -> how many .rdata blocks it has opened
     rodata_body = False
+    rodata_bytes = {}      # function -> bytes of table words emitted so far
     for line in lines:
         if forbidden.match(line):
             sys.exit(
@@ -1088,11 +1089,19 @@ def split_c_unit(path, out_path):
                 in_rodata = False
                 continue
             # the first table's .align is dropped (the section is placed at an
-            # explicit address); a later table's is what reproduces the pad word
-            # the original left between two tables of one function
-            if RE_ALIGN.match(line) and rodata_seen.get(cur_fn, 0) == 1 and not rodata_body:
+            # explicit address); a later table's `.align 3` becomes an explicit
+            # pad word only when the tables so far end off an 8-byte boundary --
+            # that reproduces the pad the original left between two tables, while
+            # a kept .align would also raise the section's alignment and make gas
+            # pad its END (mini1 80117B94: 0x44 bytes of tables grew to 0x48)
+            if RE_ALIGN.match(line) and not rodata_body:
+                if rodata_seen.get(cur_fn, 0) > 1 and rodata_bytes.get(cur_fn, 0) % 8:
+                    out.append("\t.word 0")
+                    rodata_bytes[cur_fn] += 4
                 continue
             rodata_body = True
+            if re.match(r"^\s*\.(word|gpword)\b", line):
+                rodata_bytes[cur_fn] = rodata_bytes.get(cur_fn, 0) + 4
             out.append(line)
             continue
         # cc1 emits stray bare `.text` directives between .globl and .ent, so the
@@ -1105,6 +1114,11 @@ def split_c_unit(path, out_path):
                 sectioned.add(cur_fn)
         out.append(line)
     assert sectioned == ent_names, f"missed functions: {ent_names - sectioned}"
+    # the zero word _jtbl_extents took along behind several tables (the original
+    # section was padded to 8) -- only where the dump really has it
+    for fn, n in rodata_bytes.items():
+        if rodata_seen.get(fn, 0) > 1 and (jtbl_size or {}).get(fn) == n + 4:
+            out += [f'\t.section .rodata.{fn}, "a"', "\t.word 0"]
     out_path.write_text("\n".join(out) + "\n")
 
 
@@ -1591,7 +1605,8 @@ def cmd_gen_link(args):
 
     # ---- write per-unit split asm ----
     for p in units:
-        split_c_unit(p, gen_dir / (p.name.replace(".mas.s", "") + "_split.s"))
+        split_c_unit(p, gen_dir / (p.name.replace(".mas.s", "") + "_split.s"),
+                     {fn: e - st for st, e, fn in jtbl_ranges})
 
     # ---- write psyq_split.s: relinked SDK module words + labels ----
     if psyq_items:
