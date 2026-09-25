@@ -564,3 +564,12 @@
         "mfc2   %0, $29"                      \
         : "=r"( r0 ) )
 #endif
+#ifndef gte_strgb_r
+#define gte_strgb_r( r0 ) __asm__ volatile ( \
+        "swc2   $22, 0( %0 )"                \
+        :                                    \
+        : "r"( r0 ) )
+#endif
+#ifndef gas_fence
+#define gas_fence() __asm__ volatile (".set noreorder\n\t.set reorder")
+#endif
