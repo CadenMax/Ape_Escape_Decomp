@@ -583,3 +583,23 @@
         :                                             \
         : "r"( r0 ), "r"( r1 ), "r"( r2 ) )
 #endif
+#ifndef gte_stsxy3sz3_s8
+#define gte_stsxy3sz3_s8( r0 ) __asm__ volatile ( \
+        "swc2   $12, 0( %0 );"                 \
+        "swc2   $13, 8( %0 );"                 \
+        "swc2   $14, 16( %0 );"                \
+        "swc2   $17, 4( %0 );"                 \
+        "swc2   $18, 12( %0 );"                \
+        "swc2   $19, 20( %0 )"                 \
+        :                                      \
+        : "r"( r0 )                            \
+        : "memory" )
+#endif
+#ifndef ld_svzyx_m
+#define ld_svzyx_m(q, a, b, c) __asm__ volatile ( \
+        "lh     %0, %3;"                       \
+        "lh     %1, %4;"                       \
+        "lh     %2, %5"                        \
+        : "=r"( a ), "=r"( b ), "=r"( c )      \
+        : "m"( (q)->vz ), "m"( (q)->vy ), "m"( (q)->vx ) )
+#endif
