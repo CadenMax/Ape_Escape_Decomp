@@ -1,0 +1,72 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[0x24];
+    s32 x;
+    s32 y;
+    s32 z;
+} Pos;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 pad2[6];
+    u8 unk8;
+} State;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 pad;
+    s16 tx;
+    s16 ty;
+    s16 tz;
+} Scratch;
+
+extern Pos D_80142338;
+extern Pos D_800EC2A0;
+extern State D_80142320;
+extern void func_8013EA9C(s32);
+extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void func_80047578(s32, s32, s32, s32);
+extern void func_80047484(s32, s32, s32, s32);
+
+#define SCR ((Scratch *)0x1F800000)
+
+s32 func_8013E8A8(s32 arg0) {
+    s32 a = arg0;
+    Scratch *sp = (Scratch *)0x1F800000;
+    Pos *obj = &D_80142338;
+    State *st = &D_80142320;
+    SVECTOR v;
+    s32 x;
+    s32 z;
+
+    if (st->unk8 != 0) {
+        func_8013EA9C(arg0);
+        return 1;
+    }
+    v.vx = obj->x - D_800EC2A0.x;
+    v.vy = obj->y - D_800EC2A0.y;
+    v.vz = obj->z - D_800EC2A0.z;
+    func_80030200(&v, &v);
+    x = v.vx;
+    z = v.vz;
+    sp->x = D_800EC2A0.x - ((x * 381) >> 10);
+    sp->y = D_800EC2A0.y - 0x52C;
+    sp->z = D_800EC2A0.z - ((z * 381) >> 10);
+    sp->tx = obj->x;
+    sp->ty = obj->y;
+    sp->tz = obj->z;
+    if ((u8)(st->unk1 - 0x16) < 5) {
+        sp->x = x;
+        sp->x = D_800EC2A0.x - (sp->x >> 3);
+        sp->y = D_800EC2A0.y - 0x12C;
+        sp->z = z;
+        sp->z = D_800EC2A0.z - (sp->z >> 3);
+    }
+    func_80047578(a, 0xC, 0x10, 0xC);
+    func_80047484(a, 0xC, 0x10, 0xC);
+    return 1;
+}
