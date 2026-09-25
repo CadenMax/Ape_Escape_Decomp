@@ -622,7 +622,7 @@
         "sh     $12, 0(%0);"                                  \
         ".set reorder"                                        \
         :                                                     \
-        : "r"( r0 ), "r"( r1 )                                \
+        : "r"( r0 ), "ri"( r1 )                                \
         : "$12", "$13", "memory" )
 #endif
 #ifndef gte_rtps_nr
