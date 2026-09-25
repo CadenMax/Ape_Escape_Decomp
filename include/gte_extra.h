@@ -625,3 +625,17 @@
         : "r"( r0 ), "r"( r1 )                                \
         : "$12", "$13", "memory" )
 #endif
+#ifndef gte_rtps_nr
+#define gte_rtps_nr() __asm__ volatile (    \
+        ".set noreorder;"                   \
+        "cop2 0x00180001;"                  \
+        ".set reorder" )
+#endif
+#ifndef gte_rtps_nn
+#define gte_rtps_nn() __asm__ volatile (    \
+        ".set noreorder;"                   \
+        "nop;"                              \
+        "nop;"                              \
+        "cop2 0x00180001;"                  \
+        ".set reorder" )
+#endif
