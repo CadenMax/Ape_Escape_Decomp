@@ -1,0 +1,81 @@
+#include "ctx.h"
+#include "tag24.h"
+
+typedef struct {
+    u8 tag[3], len;
+    u32 mode;
+    u8 r, g, b, code;
+    s16 x, y;
+    u8 u, v;
+    u16 clut;
+    u16 w, h;
+} ModeSprite;
+
+typedef struct {
+    u8 unk0;
+    u8 pad1[3];
+    ModeSprite *prim;
+    u32 *ot;
+} Gfx;
+
+extern Gfx D_800EC410;
+extern ModeSprite *D_800EC414;
+
+static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
+extern MATRIX D_800E7980;
+extern s16 D_800E798E;
+extern u32 D_80137868;
+extern u8 D_80137980[];
+extern u8 D_800E7DC0[];
+
+extern void func_8002FB20(MATRIX *);
+extern void func_8002FB50(MATRIX *);
+extern void func_800162B4(u8 *, u8 *);
+extern void func_80017F1C(u32 *, u8 *, u8 *, s32);
+
+void func_8013654C(void) {
+    SVECTOR *v;
+    ModeSprite *p;
+    s32 i;
+    s32 j;
+    s32 y;
+    s16 t;
+
+    v = (SVECTOR *)0x1F8003C8;
+    func_8002FB20(&D_800E7980);
+    func_8002FB50(&D_800E7980);
+    D_80137868 += 0x40;
+    if (D_80137868 > 0x400) {
+        D_80137868 -= 0x400;
+    }
+    for (j = 0; j < 16; j++) {
+        for (i = 0; i < 16; i++) {
+            v->vx = (i - 8) * 0x400;
+            v->vy = 0;
+            v->vz = D_80137868 + (j + 0x38) * 0x400;
+            func_800162B4(D_80137980, D_800E7DC0);
+            func_80017F1C(D_800EC410.ot + 0x40, D_800E7DC0, D_80137980, 0);
+        }
+    }
+    p = D_800EC414;
+    y = 8 - (s16)(D_800E798E / 18);
+    if (y >= -0x80) {
+        if (y > 0) t = 0; else t = y;
+    } else {
+        t = -0x80;
+    }
+    {
+        s32 c;
+        c = D_800EC410.unk0;
+        p->len = 5;
+        p->code = 0x65;
+        p->clut = 0x3F58;
+        p->mode = 0xE10002AC;
+        *(s32 *)&p->x = t << 16;
+        *(s32 *)&p->w = 0x800180;
+        *(u16 *)&p->u = (0xFF - c) | 0x4000;
+    }
+    addp(D_800EC410.ot + 0xFFF, p);
+    p++;
+    D_800EC410.prim = p;
+}
