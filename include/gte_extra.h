@@ -603,3 +603,25 @@
         : "=r"( a ), "=r"( b ), "=r"( c )      \
         : "m"( (q)->vz ), "m"( (q)->vy ), "m"( (q)->vx ) )
 #endif
+#ifndef gte_rtps_zst
+#define gte_rtps_zst( r0, r1 ) __asm__ volatile (             \
+        ".set noreorder;"                                     \
+        "mfc2   $12, $19;"                                    \
+        "nop;"                                                \
+        "add    $12, $12, %1;"                                \
+        "cop2 0x00180001;"                                    \
+        "sltiu  $13, $12, 0xFFC;"                             \
+        "bnez   $13, 1f;"                                     \
+        "nop;"                                                \
+        "slti   $13, $12, 0;"                                 \
+        "addu   $12, $0, $0;"                                 \
+        "bnez   $13, 1f;"                                     \
+        "nop;"                                                \
+        "lui    $12, 0xFFC;"                                  \
+        "1:;"                                                 \
+        "sh     $12, 0(%0);"                                  \
+        ".set reorder"                                        \
+        :                                                     \
+        : "r"( r0 ), "r"( r1 )                                \
+        : "$12", "$13", "memory" )
+#endif
