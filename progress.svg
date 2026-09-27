@@ -6,34 +6,38 @@
 .s{fill:none;stroke:#a371f7aa}
 .p{fill:#58a6ff59}
 .P{fill:#58a6ff}
+.h{fill:#d29922}
 .r{fill:#8080804d}
 text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}
 .sub{font-weight:400;font-size:12px}
 .mono{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
-<text x="0" y="15">whole disc · 5,104 / 5,123 · 99.6%</text>
-<text x="770" y="15" text-anchor="end" class="sub">4,191 decompiled · 913 Psy-Q linked</text>
+<text x="0" y="15">whole disc · 5,108 / 5,123 · 99.7%</text>
+<text x="770" y="15" text-anchor="end" class="sub">4,191 decompiled · 913 Psy-Q linked · 4 handwritten asm</text>
 <clipPath id="d"><rect x="0.0" y="24" width="770.0" height="8" rx="4.0"/></clipPath>
 <g clip-path="url(#d)"><rect x="0.0" y="24" width="770.0" height="8" fill="#80808026"/>
 <rect x="0.0" y="24" width="629.9" height="8" fill="#3fb950"/>
 <rect x="629.9" y="24" width="137.2" height="8" fill="#58a6ff"/>
+<rect x="767.1" y="24" width="0.6" height="8" fill="#d29922"/>
 </g>
 <text x="0" y="58" class="mono">SCES_015.64</text>
 <clipPath id="b0"><rect x="112.0" y="49" width="428.8" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#b0)"><rect x="112.0" y="49" width="428.8" height="10" fill="#80808026"/>
 <rect x="112.0" y="49" width="329.2" height="10" fill="#3fb950"/>
 <rect x="441.2" y="49" width="97.4" height="10" fill="#58a6ff"/>
+<rect x="538.6" y="49" width="0.2" height="10" fill="#d29922"/>
 </g>
 <text x="770" y="58" text-anchor="end">99.5%</text>
-<text x="712" y="58" text-anchor="end" class="sub">1,892 / 1,902</text>
+<text x="712" y="58" text-anchor="end" class="sub">1,893 / 1,902</text>
 <text x="0" y="78" class="mono">KKIIDDZZ.BNS</text>
 <clipPath id="b1"><rect x="112.0" y="69" width="480.0" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#b1)"><rect x="112.0" y="69" width="480.0" height="10" fill="#80808026"/>
 <rect x="112.0" y="69" width="474.1" height="10" fill="#3fb950"/>
 <rect x="586.1" y="69" width="5.2" height="10" fill="#58a6ff"/>
+<rect x="591.3" y="69" width="0.5" height="10" fill="#d29922"/>
 </g>
 <text x="770" y="78" text-anchor="end">99.9%</text>
-<text x="712" y="78" text-anchor="end" class="sub">2,126 / 2,129</text>
+<text x="712" y="78" text-anchor="end" class="sub">2,128 / 2,129</text>
 <text x="0" y="98" class="mono">MINI1.EXE</text>
 <clipPath id="b2"><rect x="112.0" y="89" width="88.4" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#b2)"><rect x="112.0" y="89" width="88.4" height="10" fill="#80808026"/>
@@ -55,13 +59,16 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 <g clip-path="url(#b4)"><rect x="112.0" y="129" width="68.5" height="10" fill="#80808026"/>
 <rect x="112.0" y="129" width="49.1" height="10" fill="#3fb950"/>
 <rect x="161.1" y="129" width="19.2" height="10" fill="#58a6ff"/>
+<rect x="180.3" y="129" width="0.2" height="10" fill="#d29922"/>
 </g>
-<text x="770" y="138" text-anchor="end">99.7%</text>
-<text x="712" y="138" text-anchor="end" class="sub">303 / 304</text>
+<text x="770" y="138" text-anchor="end">100.0%</text>
+<text x="712" y="138" text-anchor="end" class="sub">304 / 304</text>
 <g class="f m"><rect x="0" y="154"/></g>
 <text x="15" y="163" class="sub">decompiled</text>
 <g class="f P"><rect x="100" y="154"/></g>
 <text x="115" y="163" class="sub">Psy-Q SDK linked</text>
-<g class="f r"><rect x="237" y="154"/></g>
-<text x="252" y="163" class="sub">remaining</text>
+<g class="f h"><rect x="237" y="154"/></g>
+<text x="252" y="163" class="sub">handwritten asm</text>
+<g class="f r"><rect x="368" y="154"/></g>
+<text x="383" y="163" class="sub">remaining</text>
 </svg>
