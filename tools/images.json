@@ -25,6 +25,7 @@
   "images": [
     {
       "key": "main",
+      "short": "Main game executable",
       "src": "src/main",
       "title": "Main executable",
       "file": "SCES_015.64",
@@ -44,6 +45,7 @@
     },
     {
       "key": "bns",
+      "short": "Menus, title screen and FMV player",
       "src": "src/bns",
       "title": "Overlay container",
       "file": "KKIIDDZZ.BNS",
@@ -62,6 +64,7 @@
     },
     {
       "key": "mini1",
+      "short": "Ski racing minigame",
       "src": "src/mini1",
       "title": "Minigame overlay",
       "file": "MINI1.EXE",
@@ -83,6 +86,7 @@
     },
     {
       "key": "mini2",
+      "short": "Boxing minigame",
       "src": "src/mini2",
       "title": "Minigame overlay",
       "file": "MINI2.EXE",
@@ -104,6 +108,7 @@
     },
     {
       "key": "mini3",
+      "short": "Banana timing minigame",
       "src": "src/mini3",
       "title": "Minigame overlay",
       "file": "MINI3.EXE",

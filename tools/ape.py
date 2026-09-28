@@ -6,6 +6,8 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
   extract-disc <image.bin> <outdir>   pull the boot EXE out of the disc image
                                       (--all also carves the overlays by LBA)
   image-vars [KEY]                    shell vars describing an image (build.sh)
+  image-keys                          every buildable image key, main first
+                                      (build.sh all)
 
 $APE_IMAGE selects which code image every geometry-reading subcommand works on
 (main by default; build.sh takes it from its `image` argument, falling back to an
@@ -172,7 +174,7 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       every function present in each. Names are
                                       third-party and unverified; the address
                                       port is not -> tools/archipelago_ram.json
-  progress                            regenerate the README's progress section
+  progress                            regenerate the README's progress table and docs/progress/
                                       and docs/progress/<image>.md. Every image
                                       is read from its OWN disassembly (asm-sync) and
                                       psyq_link file, so one run draws all five
@@ -1503,7 +1505,7 @@ def cmd_gen_link(args):
             psyq_items = _psyq_carveouts(funcs, c_extents, libdir, link_map_gp0)
         else:
             print(f"gen-link: {libdir} missing — lib region stays asm "
-                  "(set PSYQ_LIBS; see README's Psy-Q section)")
+                  "(set PSYQ_LIBS; see docs/psyq.md)")
 
     # ---- write 800_split.s: drop C-matched bodies (whole spans) and Psy-Q
     # module bytes (by address, so a module can cover a partial span or
@@ -2572,7 +2574,7 @@ def _mizuchi_env():
     cli = mizuchi / "dist" / "cli.js"
     for p in (node, cli):
         if not Path(p).exists():
-            sys.exit(f"mizuchi-batch: missing {p} (install per README's Mizuchi section)")
+            sys.exit(f"mizuchi-batch: missing {p} (install per docs/matching.md)")
     return env, mizuchi, node, str(cli)
 
 
@@ -2840,6 +2842,12 @@ def cmd_image_vars(args):
     print(f"ORIG_FILE={img['file']}")
     print(f"ENTRY={entry}")
     print(f"SRC_DIR={img['src']}")
+
+
+def cmd_image_keys(args):
+    """Every buildable image key, main first (build.sh all loops over these)."""
+    for key in dump_keys():
+        print(key)
 
 
 def cmd_disasm(args):
@@ -4298,7 +4306,7 @@ def cmd_psyq_match(args):
     libdir = Path(args.libs).expanduser()
     if not libdir.is_dir():
         sys.exit(f"psyq-match: {libdir} is not a directory (download Psy-Q "
-                 "4.5's LIB dir — see README's Psy-Q section)")
+                 "4.5's LIB dir — see docs/psyq.md)")
     img = image_by_key(args.image)
     exe_path = ROOT / "orig" / img["file"]
     if not exe_path.exists():
@@ -6292,8 +6300,9 @@ def _grid_html(cells, psyq_names, rel="../../"):
 
 
 def _image_sections(stats, grids):
-    """Disc chart + overview table + one '###' section per image."""
-    rows, sections = [], []
+    """Disc chart + overview table. Each image's row links to its grid page
+    (docs/progress/<image>.md), which carries the per-image detail."""
+    rows = []
     disc_size = sum(s["img"]["size"] for s in stats)
     disc_total = sum(s["total"] for s in stats)
     disc_matched = sum(s["matched"] for s in stats)
@@ -6302,35 +6311,20 @@ def _image_sections(stats, grids):
 
     for s in stats:
         img = s["img"]
-        heading = f"`{img['file']}` — {img['title'].lower()}"
         pct = f"**{_pct(s['done'], s['total'])}**" if s["done"] else "—"
-        rows.append(f"| [`{img['file']}`](#{_anchor(heading)}) | {img['size']:,} B "
-                    f"| {s['total']:,} | {s['matched']:,} | {s['sdk']:,} | {s['hand']:,} | {pct} "
-                    f"| [`{img['src']}/`]({img['src']}) |")
+        name = (f"[`{img['file']}`]({GRID_DIR}/{s['key']}.md)" if s["key"] in grids
+                else f"`{img['file']}`")
+        rows.append(f"| {name} | {img.get('short', img['title'])} | {s['total']:,} | {s['matched']:,} "
+                    f"| {s['sdk']:,} | {s['hand']:,} | {pct} |")
 
-        facts = [f"{img['size']:,} bytes", f"{s['total']:,} functions"]
-        if img["load"]:
-            facts.append(f"loads at {img['load']}")
-        body = [f"### {heading}", "", img["blurb"], "",
-                "<sub>" + " · ".join(facts) + "</sub>", "",
-                f"**{s['done']:,} of {s['total']:,} functions accounted for** — "
-                f"{s['matched']:,} decompiled"
-                + (f", {s['sdk']:,} linked from the Psy-Q SDK" if s["sdk"] else "")
-                + (f", {s['hand']:,} handwritten assembly" if s["hand"] else "")
-                + f". {s['game'] - s['matched']:,} left to write.", ""]
-        if s["key"] in grids:
-            body += [f"![{img['file']} progress]({CELL_DIR}/{grids[s['key']][0]})", "",
-                     f"[Every function in `{img['file']}`]({GRID_DIR}/{s['key']}.md)"
-                     f" — one cell each, hover for the name.", ""]
-        sections.append("\n".join(body))
-
-    rows.append(f"| **whole disc** | **{disc_size:,} B** | **{disc_total:,}** "
+    rows.append(f"| **whole disc** | | **{disc_total:,}** "
                 f"| **{disc_matched:,}** | **{disc_sdk:,}** | **{disc_hand:,}** "
-                f"| **{_pct((disc_matched + disc_sdk + disc_hand), disc_total)}** | |")
-    table = ["| image | size | functions | decompiled | Psy-Q SDK | handwritten asm | done | source |",
-             "|---|---|---|---|---|---|---|---|"] + rows
+                f"| **{_pct((disc_matched + disc_sdk + disc_hand), disc_total)}** |")
+    table = ["| file | what it is | functions | decompiled | Psy-Q SDK | handwritten asm | done |",
+             "|---|---|---|---|---|---|---|"] + rows
     return ("![Decompilation progress](progress.svg)\n\n"
-            + "\n".join(table) + "\n\n" + "\n".join(sections))
+            + "\n".join(table) + "\n\n"
+            + "Click a file for a map of every function in it.\n")
 
 
 def _grid_page(s, grids):
@@ -6341,8 +6335,13 @@ def _grid_page(s, grids):
     ~560 KB of <img> markup -- a single page would silently truncate mid-grid.
     They stay out of the README for the same reason."""
     img = s["img"]
+    facts = [f"{img['size']:,} bytes", f"{s['total']:,} functions"]
+    if img["load"]:
+        facts.append(f"loads at {img['load']}")
     return "\n".join([
         f"# {img['file']} — every function", "",
+        f"**{img['title']}.** {img['blurb']}", "",
+        "<sub>" + " · ".join(facts) + "</sub>", "",
         f"{s['done']:,} of {s['total']:,} functions accounted for — "
         f"{s['matched']:,} decompiled"
         + (f", {s['sdk']:,} linked from the Psy-Q SDK" if s["sdk"] else "")
@@ -6352,14 +6351,6 @@ def _grid_page(s, grids):
         f"![{img['file']} progress](../../{CELL_DIR}/{grids[s['key']][0]})", "",
         grids[s["key"]][1], "",
         "[← back to the README](../../README.md)", ""])
-
-
-def _anchor(heading):
-    """GitHub's heading anchor: lowercase, drop everything but word chars,
-    spaces and hyphens (backticks, dots and the em dash go), spaces to hyphens.
-    The em dash sits between two spaces, so those collapse to a double hyphen --
-    that is what GitHub emits, and a hand-written single hyphen would 404."""
-    return re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
 
 
 def cmd_progress(args):
@@ -6550,6 +6541,9 @@ def main():
     p = sub.add_parser("image-vars")
     p.add_argument("image", nargs="?", default="main")
     p.set_defaults(fn=cmd_image_vars)
+
+    p = sub.add_parser("image-keys")
+    p.set_defaults(fn=cmd_image_keys)
 
     p = sub.add_parser("bns-segments")
     p.set_defaults(fn=cmd_bns_segments)
@@ -6742,7 +6736,7 @@ def main():
     # are run by hand against one image at a time.
     # The commands that run before asm/ has been generated (a fresh checkout
     # has no dumps) never select an image: selecting one needs its dump.
-    if args.cmd in ("image-vars", "extract-disc", "asm-sync", "asm-regen", "asm-layout"):
+    if args.cmd in ("image-vars", "image-keys", "extract-disc", "asm-sync", "asm-regen", "asm-layout"):
         pass
     elif (getattr(args, "image", None) is None
             or args.cmd not in ("psyq-match", "disasm", "bns-carve")):

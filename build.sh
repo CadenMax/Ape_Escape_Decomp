@@ -4,6 +4,8 @@
 # Usage:  bash build.sh [image]      image = main (default) | mini1 | mini2 | mini3
 #                                   | bns.<OFFSET> (one KKIIDDZZ.BNS module,
 #                                     e.g. bns.000000 -- tools/bns_segments.json)
+#                                   | all (every image, one ok/FAIL line each,
+#                                     logs in build/logs/)
 # Output: build/SCES_015.64          (+ MATCH/MISMATCH verdict; nonzero exit on mismatch)
 #         build/<image>/<FILE>.EXE   for an overlay
 #
@@ -43,6 +45,27 @@ for tool in "$APE_TOOLS/gcc-2.7.2-psx/cc1" "$APE_TOOLS/gcc-2.8.1-psx/cc1" \
     [ -e "$tool" ] || { echo "error: missing toolchain component: $tool" >&2
                         echo "run: bash tools/setup_toolchain.sh" >&2; exit 1; }
 done
+
+# --- `all`: every image with a disassembly, one line of verdict each ---
+if [ "${1:-}" = "all" ]; then
+    mkdir -p build/logs
+    # main first: on a fresh checkout its build extracts every image from the disc
+    failed=0
+    for key in $(python3 tools/ape.py image-keys); do
+        if APE_SKIP_PROGRESS=1 bash "$0" "$key" > "build/logs/$key.log" 2>&1; then
+            echo "  ok    $key"
+        else
+            echo "  FAIL  $key  (build/logs/$key.log)"
+            failed=$((failed + 1))
+        fi
+    done
+    if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ]; then
+        python3 tools/ape.py progress
+    fi
+    [ "$failed" -eq 0 ] || { echo "$failed image(s) did not match" >&2; exit 1; }
+    echo "every image is byte-identical"
+    exit 0
+fi
 
 # --- which image ($APE_IMAGE reaches every ape.py subcommand) ---
 # The positional arg wins, but an inherited $APE_IMAGE is honoured when it is
@@ -273,6 +296,7 @@ $APE report-diff "$OUT/$ORIG_FILE" "$ORIG" "$OUT/gen/map.json"
 
 # 7. refresh the README progress grid -- main checkout only: mizuchi worktrees
 # commit with `git add -A`, and per-branch grid deltas would collide on merge
-if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ] && [ "$APE_DEBUG" != "1" ]; then
+if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ] && [ "$APE_DEBUG" != "1" ] \
+        && [ "${APE_SKIP_PROGRESS:-}" != "1" ]; then
     $APE progress
 fi
