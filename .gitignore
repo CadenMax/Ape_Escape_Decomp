@@ -4,6 +4,10 @@
 # Generated
 /build/
 /orig/
+# the game's code and data disassembled: generated from orig/ by
+# `ape.py asm-sync` (build.sh runs it) from the committed tools/asm_layout/
+/asm/*.s
+!/asm/header.s
 /asm/funcs/
 # per-image per-function dumps (ape.py funcs_asm_dir); gitignore has no
 # trailing comments, so this note lives on its own line

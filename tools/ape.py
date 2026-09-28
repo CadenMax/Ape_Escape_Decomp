@@ -22,6 +22,18 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
   disasm --image KEY [--verify]       disassemble a code image to asm/<key>.s
                                       (spimdisasm), --verify proves it
                                       reassembles byte-identical
+  asm-sync                            make every asm/<key>.s agree with its
+                                      tools/asm_layout/<key>.txt (build.sh runs
+                                      it): generate missing dumps from orig/,
+                                      capture hand edits into the layout,
+                                      regenerate after the layout changed.
+                                      The dumps are the game disassembled, so
+                                      they are gitignored; the layouts (labels,
+                                      directives, comments + how to rebuild each
+                                      line from the disc bytes) are committed
+  asm-layout --image KEY | --all      capture a dump into its layout
+  asm-regen --image KEY | --all       rebuild a dump from its layout, dropping
+                                      uncaptured edits
   expand-macros                       stdin->stdout asm filter (period-correct gas
                                       div traps + `move`, the two nops between an
                                       mflo/mfhi and a directly following mult/div
@@ -162,7 +174,7 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       port is not -> tools/archipelago_ram.json
   progress                            regenerate the README's progress section
                                       and docs/progress/<image>.md. Every image
-                                      is read from its COMMITTED disassembly and
+                                      is read from its OWN disassembly (asm-sync) and
                                       psyq_link file, so one run draws all five
                                       and the output does not depend on
                                       $APE_IMAGE. Percentages count GAME code
@@ -2687,7 +2699,7 @@ def select_image(key):
         ASM_DUMP = ROOT / "asm" / f"{key}.s"
         if not ASM_DUMP.exists():
             sys.exit(f"select-image: {ASM_DUMP.relative_to(ROOT)} is missing — "
-                     f"run `ape.py disasm --image {key} --verify`")
+                     f"run `ape.py asm-sync` (build.sh does)")
         VRAM_BASE = int(img["load"], 16)
         FILE_BASE = 0
         IMAGE_END = VRAM_BASE + img["size"]
@@ -2701,7 +2713,7 @@ def select_image(key):
     ASM_DUMP = ROOT / "asm" / f"{key}.s"
     if not ASM_DUMP.exists():
         sys.exit(f"select-image: {ASM_DUMP.relative_to(ROOT)} is missing — run "
-                 f"`ape.py disasm --image {key} --verify`")
+                 f"`ape.py asm-sync` (build.sh does)")
     VRAM_BASE, FILE_BASE, IMAGE_END = t_addr, 0x800, t_addr + t_size
 
 
@@ -2805,7 +2817,7 @@ def cmd_disasm(args):
     if not exe.exists():
         sys.exit(f"disasm: {exe} not found (see tools/setup_toolchain.sh)")
 
-    out = ROOT / "asm" / f"{args.image}.s"
+    out = asm_dump_path(args.image)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         raw = tmp / f"{args.image}.text.bin"
@@ -2881,6 +2893,355 @@ def cmd_disasm(args):
             else:
                 sys.exit(f"disasm: MISMATCH — {n:,} of {len(want):,} bytes differ "
                          f"(reassembly {len(got):,} bytes)")
+
+
+# ==============================================================================
+# asm-layout / asm-regen / asm-sync: the disassembly dumps are generated, not
+# committed
+# ==============================================================================
+# asm/800.s, asm/mini1-3.s and asm/bns.*.s are the game's code and data
+# disassembled, so they are produced from the user's own disc rather than
+# shipped. What the repo keeps is each dump's LAYOUT: tools/asm_layout/<key>.txt
+# holds every label, directive and comment verbatim -- the recovered structure,
+# which is this project's own work (function splits and merges, jump tables,
+# data typed as data) -- and replaces each content line with a token that says
+# how to rebuild it from the disc bytes:
+#
+#   =N          the next N words exactly as a fresh spimdisasm run prints them
+#   @[ADDR][iN]<form>  one word (ADDR when it does not follow the previous one,
+#               iN when its indent is not 4), form: `=` fresh line, `f` fresh
+#               text at a different indent, `r` fresh text with the recorded
+#               renames applied (spimdisasm's D_ where the dump says func_),
+#               `a<tail>` `.word <label>` for a pointer word, `w<tail>` `.word 0x..`
+#   hADDR N<tail> / bADDR N<tail>   a `.short` / `.byte` data line
+#   |<text>     a structural line, verbatim
+#
+# The first line is JSON: the offset format and spimdisasm flags the dump was
+# printed with (main's 800.s predates the overlays' settings), the rename map,
+# and the dump's sha1. Every token derives from the disc bytes, so a layout
+# carries no instruction or data from the game; asm-regen reproduces each
+# committed dump byte for byte (all 47 checked 2026-09-28 before the dumps
+# left git).
+#
+# Hand edits to structure are still made in asm/<key>.s. asm-sync (run by
+# build.sh) notices an edited dump and captures it into the layout, so the
+# layout is what gets committed; a dump whose layout changed underneath it
+# (a pull) is regenerated. Both at once is a conflict it refuses to guess at.
+ASM_LAYOUT_DIR = ROOT / "tools" / "asm_layout"
+ASM_STAMPS = ROOT / "build" / "asm-stamps.json"   # local: what each dump was synced from
+_LAY_CL = re.compile(r"^(\s*)/\* ([0-9A-F]+) ([0-9A-F]{8}) ([0-9A-F]{8}) \*/(.*)$")
+_LAY_CS = re.compile(r"^(\s*)/\* ([0-9A-F]+) ([0-9A-F]{8}) \*/ \.(short|byte) (0x[0-9A-F]+)(.*)$")
+_LAY_NAME = re.compile(r"\b(?:func|D|jtbl|T|L|sub)_([0-9A-F]{8})(?:_[A-Za-z0-9]+)?\b")
+# main's 800.s was printed with file offsets and a 10-column opcode field;
+# everything disassembled later uses spimdisasm's defaults
+_LAY_DEFAULTS = {"main": ("file", ["--opcode-ljust", "10"])}
+
+
+def asm_dump_path(key):
+    return ROOT / "asm" / ("800.s" if key == "main" else f"{key}.s")
+
+
+def dump_keys():
+    """Every image that has a disassembly, from the committed layouts."""
+    keys = sorted(p.stem for p in ASM_LAYOUT_DIR.glob("*.txt"))
+    return sorted(keys, key=lambda k: (k != "main", not k.startswith("mini"), k))
+
+
+def _layout_geometry(key):
+    """(image bytes, file offset of .text, .text vram, .text size)."""
+    img = image_by_key(key)
+    orig = ROOT / "orig" / img["file"]
+    if not orig.exists():
+        if "bns_offset" in img:
+            cmd_bns_carve(argparse.Namespace(image=key))
+        else:
+            sys.exit(f"asm: orig/{img['file']} is missing — run "
+                     f"`ape.py extract-disc <image.bin> orig --all`")
+    data = orig.read_bytes()
+    if "bns_offset" in img:
+        return data, 0, int(img["load"], 16), len(data)
+    _pc, _gp, t_addr, t_size = psx_exe_geometry(data)
+    return data, 0x800, t_addr, t_size
+
+
+def _spim_lines(key, flags):
+    """vram -> (indent, text after the comment) from a fresh spimdisasm run."""
+    data, t_off, t_addr, t_size = _layout_geometry(key)
+    tools = Path(os.environ.get("APE_TOOLS", Path.home() / "ape-tools"))
+    exe = tools / "spimdisasm-venv" / "bin" / "singleFileDisasm"
+    if not exe.exists():
+        sys.exit(f"asm: {exe} not found (see tools/setup_toolchain.sh)")
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        raw = tmp / f"{key}.text.bin"
+        raw.write_bytes(data[t_off:t_off + t_size])
+        subprocess.run(
+            [str(exe), "--endian", "little", "--vram", f"0x{t_addr:08X}",
+             "--instr-category", "r3000gte", "--no-cop0-named-registers",
+             *flags, str(raw), str(tmp / "out")],
+            check=True, stdout=subprocess.DEVNULL)
+        text = sorted((tmp / "out").glob("*.text.s"))[0].read_text()
+    out = {}
+    for line in text.splitlines():
+        m = _LAY_CL.match(line)
+        if m:
+            out[int(m.group(3), 16)] = (m.group(1), m.group(5))
+    return out
+
+
+def _lay_off(fmt, fo, t_off):
+    return f"{fo:X}" if fmt == "file" else f"{fo - t_off:06X}"
+
+
+def layout_encode(key, text, fmt, flags):
+    """A dump's text -> its layout. Exits on any line it cannot derive from
+    the disc bytes, rather than storing it."""
+    data, t_off, t_addr, _ = _layout_geometry(key)
+    fresh = _spim_lines(key, flags)
+    names = {m.group(1): m.group(0) for m in _LAY_NAME.finditer(text)}
+    used = {}
+
+    def rename(t):
+        def sub(m):
+            n = names.get(m.group(1), m.group(0))
+            if n != m.group(0):
+                used[m.group(0)] = n
+            return n
+        return _LAY_NAME.sub(sub, t)
+
+    out, run, expect = [], 0, None
+
+    def flush():
+        nonlocal run
+        if run:
+            out.append(f"={run}")
+            run = 0
+    for n, line in enumerate(text.split("\n")):
+        m = _LAY_CL.match(line)
+        ms = None if m else _LAY_CS.match(line)
+        if ms:
+            vram, width = int(ms.group(3), 16), 2 if ms.group(4) == "short" else 1
+            fo = vram - t_addr + t_off
+            val = int.from_bytes(data[fo:fo + width], "little")
+            if (ms.group(2) != _lay_off(fmt, fo, t_off)
+                    or ms.group(5) != f"0x{val:0{2 * width}X}"):
+                sys.exit(f"asm-layout: {key} line {n + 1} is not the disc's bytes: {line!r}")
+            flush()
+            out.append(f"{'h' if width == 2 else 'b'}{vram:08X} {len(ms.group(1))}{ms.group(6)}")
+            expect = None
+            continue
+        if not m:
+            flush()
+            out.append("|" + line)
+            continue
+        indent, vram, body = m.group(1), int(m.group(3), 16), m.group(5)
+        fo = vram - t_addr + t_off
+        if (m.group(2) != _lay_off(fmt, fo, t_off)
+                or m.group(4) != data[fo:fo + 4].hex().upper()):
+            sys.exit(f"asm-layout: {key} line {n + 1} is not the disc's bytes: {line!r}")
+        seq = expect is not None and vram == expect
+        expect = vram + 4
+        fi, fb = fresh.get(vram, (None, None))
+        if seq and indent == fi and body == fb:
+            run += 1
+            continue
+        flush()
+        tag = ("@" if seq else f"@{vram:08X}") + ("" if indent == "    " else f"i{len(indent)}")
+        word = int.from_bytes(data[fo:fo + 4], "little")
+        label = names.get(f"{word:08X}")
+        ref = f" .word {label}" if label else None
+        if fb is not None and body == fb and indent == fi:
+            out.append(tag + "=")
+        elif fb is not None and body == fb:
+            out.append(tag + "f")
+        elif fb is not None and body == rename(fb):
+            out.append(tag + "r")
+        elif ref and body.startswith(ref) and not re.match(r"[\w]", body[len(ref):len(ref) + 1]):
+            used[f"@{word:08X}"] = label
+            out.append(tag + "a" + body[len(ref):])
+        elif body.startswith(f" .word 0x{word:08X}"):
+            out.append(tag + "w" + body[len(f" .word 0x{word:08X}"):])
+        else:
+            sys.exit(f"asm-layout: {key} line {n + 1} cannot be rebuilt from the "
+                     f"disc bytes: {line!r} (spimdisasm prints {fb!r})")
+    flush()
+    head = {"fmt": fmt, "flags": flags, "rename": dict(sorted(used.items())),
+            "sha1": hashlib.sha1(text.encode()).hexdigest()}
+    return json.dumps(head, separators=(",", ":")) + "\n" + "\n".join(out) + "\n"
+
+
+def layout_decode(key, layout):
+    """A layout -> the dump's text, from the disc bytes."""
+    head, rest = layout.split("\n", 1)
+    meta = json.loads(head)
+    fmt, renames = meta["fmt"], meta["rename"]
+    data, t_off, t_addr, _ = _layout_geometry(key)
+    fresh = _spim_lines(key, meta["flags"])
+
+    def line(vram, indent, body):
+        fo = vram - t_addr + t_off
+        return (f"{indent}/* {_lay_off(fmt, fo, t_off)} {vram:08X} "
+                f"{data[fo:fo + 4].hex().upper()} */{body}")
+    out, vram = [], None
+    for tok in rest.split("\n")[:-1]:
+        kind = tok[0]
+        if kind == "|":
+            out.append(tok[1:])
+        elif kind == "=":
+            for _ in range(int(tok[1:])):
+                vram += 4
+                indent, body = fresh[vram]
+                out.append(line(vram, indent, body))
+        elif kind in "hb":
+            v, width = int(tok[1:9], 16), 2 if kind == "h" else 1
+            m = re.match(r"(\d+)(.*)$", tok[10:])
+            fo = v - t_addr + t_off
+            val = int.from_bytes(data[fo:fo + width], "little")
+            out.append(f"{' ' * int(m.group(1))}/* {_lay_off(fmt, fo, t_off)} {v:08X} */ "
+                       f".{'short' if width == 2 else 'byte'} 0x{val:0{2 * width}X}{m.group(2)}")
+            vram = None
+        else:
+            m = re.match(r"@([0-9A-F]{8})?(?:i(\d+))?(.)(.*)$", tok)
+            vram = int(m.group(1), 16) if m.group(1) else vram + 4
+            indent = " " * int(m.group(2)) if m.group(2) else "    "
+            form, tail = m.group(3), m.group(4)
+            fi, fb = fresh.get(vram, (None, None))
+            word = int.from_bytes(data[vram - t_addr + t_off:][:4], "little")
+            if form == "=":
+                indent, body = fi, fb
+            elif form == "f":
+                body = fb
+            elif form == "r":
+                body = _LAY_NAME.sub(lambda n: renames.get(n.group(0), n.group(0)), fb)
+            elif form == "a":
+                body = f" .word {renames[f'@{word:08X}']}{tail}"
+            else:
+                body = f" .word 0x{word:08X}{tail}"
+            out.append(line(vram, indent, body))
+    text = "\n".join(out)
+    if hashlib.sha1(text.encode()).hexdigest() != meta["sha1"]:
+        sys.exit(f"asm-regen: {key} came out different from the dump its layout "
+                 f"was captured from — is orig/ from the same disc (SCES-01564)?")
+    return text
+
+
+def _layout_path(key):
+    return ASM_LAYOUT_DIR / f"{key}.txt"
+
+
+def _layout_capture(key):
+    dump = asm_dump_path(key)
+    lp = _layout_path(key)
+    if lp.exists():
+        meta = json.loads(lp.read_text().split("\n", 1)[0])
+        fmt, flags = meta["fmt"], meta["flags"]
+    else:
+        fmt, flags = _LAY_DEFAULTS.get(key, ("text", []))
+    lay = layout_encode(key, dump.read_text(), fmt, flags)
+    ASM_LAYOUT_DIR.mkdir(parents=True, exist_ok=True)
+    lp.write_text(lay)
+    return lay
+
+
+def _stamps():
+    try:
+        return json.loads(ASM_STAMPS.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _stamp(key, layout, text):
+    """Record that asm/<key>.s and its layout agreed (as these hashes)."""
+    s = _stamps()
+    s[key] = {"layout": hashlib.sha1(layout.encode()).hexdigest(),
+              "dump": hashlib.sha1(text.encode()).hexdigest()}
+    ASM_STAMPS.parent.mkdir(parents=True, exist_ok=True)
+    ASM_STAMPS.write_text(json.dumps(s, indent=1, sort_keys=True) + "\n")
+
+
+def _regen(key):
+    lay = _layout_path(key).read_text()
+    text = layout_decode(key, lay)
+    dump = asm_dump_path(key)
+    dump.parent.mkdir(parents=True, exist_ok=True)
+    dump.write_text(text)
+    _stamp(key, lay, text)
+    return dump
+
+
+def _keys_arg(args, cmd):
+    if args.all:
+        return dump_keys()
+    if not args.image:
+        sys.exit(f"{cmd}: give --image KEY or --all")
+    return [args.image]
+
+
+def cmd_asm_layout(args):
+    """Capture asm/<key>.s into tools/asm_layout/<key>.txt -- after a hand
+    edit to the dump's structure (asm-sync also does this on its own)."""
+    for key in _keys_arg(args, "asm-layout"):
+        dump = asm_dump_path(key)
+        if not dump.exists():
+            sys.exit(f"asm-layout: {dump.relative_to(ROOT)} is missing")
+        text = dump.read_text()
+        lay = _layout_capture(key)
+        if layout_decode(key, lay) != text:
+            sys.exit(f"asm-layout: {key} does not round-trip — layout not trusted")
+        _stamp(key, lay, text)
+        print(f"asm-layout: {key} -> {_layout_path(key).relative_to(ROOT)} "
+              f"({len(lay):,} bytes, round-trip identical)")
+
+
+def cmd_asm_regen(args):
+    """Rebuild asm/<key>.s from the disc bytes and its committed layout,
+    discarding any uncaptured edits to the dump."""
+    for key in _keys_arg(args, "asm-regen"):
+        if not _layout_path(key).exists():
+            sys.exit(f"asm-regen: {_layout_path(key).relative_to(ROOT)} is missing")
+        dump = _regen(key)
+        print(f"asm-regen: {dump.relative_to(ROOT)} ({dump.stat().st_size:,} bytes)")
+
+
+def cmd_asm_sync(args):
+    """Bring every dump and its layout into agreement (build.sh runs this).
+
+    missing dump                        -> generate it
+    dump matches the layout             -> nothing to do
+    dump edited, layout as last synced  -> capture the edit into the layout
+    layout changed, dump as last synced -> regenerate the dump (a pull)
+    both changed, or never synced       -> stop and say how to resolve it"""
+    stamps = _stamps()
+    for key in dump_keys():
+        lp, dump = _layout_path(key), asm_dump_path(key)
+        lay = lp.read_text()
+        if not dump.exists():
+            _regen(key)
+            print(f"asm-sync: generated {dump.relative_to(ROOT)}")
+            continue
+        text = dump.read_text()
+        have = hashlib.sha1(text.encode()).hexdigest()
+        lay_sha = hashlib.sha1(lay.encode()).hexdigest()
+        st = stamps.get(key, {})
+        if have == json.loads(lay.split("\n", 1)[0])["sha1"]:
+            if st != {"layout": lay_sha, "dump": have}:
+                _stamp(key, lay, text)
+            continue
+        if st.get("layout") == lay_sha:
+            _stamp(key, _layout_capture(key), text)
+            print(f"asm-sync: captured the edits to {dump.relative_to(ROOT)} "
+                  f"into {lp.relative_to(ROOT)} — commit the layout")
+            continue
+        if st.get("dump") == have:
+            _regen(key)
+            print(f"asm-sync: {lp.relative_to(ROOT)} changed — regenerated "
+                  f"{dump.relative_to(ROOT)}")
+            continue
+        sys.exit(f"asm-sync: {dump.relative_to(ROOT)} does not match "
+                 f"{lp.relative_to(ROOT)}, and both may have changed since the "
+                 f"last sync. Keep the dump's edits with `ape.py asm-layout "
+                 f"--image {key}`, or discard them with `ape.py asm-regen "
+                 f"--image {key}`.")
 
 
 def psyq_paths(key):
@@ -5102,34 +5463,35 @@ def _open_latest_report():
 
 
 def _preflight_image_tracked():
-    """Abort now if this image's disassembly is not committed.
+    """Abort now if the worktree builds could not reproduce this image's dump.
 
-    The Mizuchi integrator verifies every match inside a SPARSE GIT WORKTREE
-    branched from HEAD. It copies gitignored orig/ in by hand, but the asm
-    comes from the commit -- so an untracked asm/<key>.s means the worktree
-    build has no disassembly for the image, every verification fails, and the
-    whole batch reports 0 matches while the per-function objdiff results in
-    run-results-*.json all say "Perfect match".
+    The Mizuchi integrator verifies every match inside a git worktree branched
+    from HEAD. The dumps themselves are gitignored (they are the game
+    disassembled): the integrator copies asm/*.s in beside orig/, and the
+    worktree's build.sh checks them against the COMMITTED layout with asm-sync.
+    So the layout must be committed and unmodified, and this tree's dump must
+    match it -- otherwise every verification fails and the batch reports 0
+    matches while run-results-*.json all say "Perfect match".
 
-    That cost a full 40-function run on bns.098000 (2026-08-28): 35 real
-    matches rejected, recovered afterwards straight out of the JSON. The carve
-    workflow walks into it by construction -- `bns-carve` + `disasm` write the
-    asm and nothing commits it -- so the check belongs here, next to the dead-
-    login check, for the same reason: a whole batch fails in a way that looks
-    like the model's fault.
-    """
-    asm = ASM_DUMP
-    rel = asm.relative_to(ROOT)
-    if not asm.exists():
-        sys.exit(f"mizuchi-batch: {rel} does not exist -- run "
-                 f"`ape.py disasm --image {IMAGE_KEY}` first")
+    That cost a full 40-function run on bns.098000 (2026-08-28, back when the
+    dumps themselves were committed): 35 real matches rejected, recovered
+    afterwards straight out of the JSON."""
+    lay = _layout_path(IMAGE_KEY)
+    rel = lay.relative_to(ROOT)
+    if not lay.exists():
+        sys.exit(f"mizuchi-batch: {rel} does not exist -- disassemble the image "
+                 f"(`ape.py disasm --image {IMAGE_KEY}`) and capture it with "
+                 f"`ape.py asm-layout --image {IMAGE_KEY}`")
+    cmd_asm_sync(argparse.Namespace())
     tracked = subprocess.run(["git", "ls-files", "--error-unmatch", str(rel)],
                              cwd=ROOT, capture_output=True).returncode == 0
-    if not tracked:
+    clean = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", str(rel)],
+                           cwd=ROOT).returncode == 0
+    if not (tracked and clean):
         sys.exit(
-            f"mizuchi-batch: {rel} is not committed.\n"
+            f"mizuchi-batch: {rel} is not committed as it stands.\n"
             f"  The integrator verifies matches in a worktree branched from "
-            f"HEAD, so an untracked disassembly makes EVERY match fail its "
+            f"HEAD, so a layout that differs from HEAD makes EVERY match fail its "
             f"build\n  and the batch reports 0 matches for reasons that have "
             f"nothing to do with the model.\n"
             f"  Fix: git add {rel} && git commit")
@@ -5559,7 +5921,7 @@ def cmd_mizuchi_merge(_args):
 # plus four overlays (tools/images.json), and the overlays hold twice the code
 # the main EXE does, so a bare main-EXE percentage reads far more finished than
 # the disc is. Each image gets its own section with its disc facts and status;
-# only images with `grid: true` (i.e. a committed disassembly to enumerate) get
+# only images with `grid: true` (i.e. a disassembly to enumerate) get
 # a function grid, the rest state what blocks them.
 
 GRID_BEGIN = "<!-- progress-grid:begin -- generated by `ape.py progress`, do not edit -->"
@@ -5636,12 +5998,12 @@ def _segment_keys(img):
     and the row covers all of them end to end."""
     if img["key"] != "bns":
         return [img["key"]]
-    return sorted(p.stem for p in (ROOT / "asm").glob("bns.*.s"))
+    return [k for k in dump_keys() if k.startswith("bns.")]
 
 
 def _cells_for_row(img):
     """(cells, counts) for one images.json row -- one cell per function in the
-    image's committed disassembly, in address order.
+    image's own disassembly, in address order.
 
     Classes: m = decompiled by us (C in src/), P = linked from Psy-Q SDK 4.5
     objects, p = Psy-Q library code not yet linked, h = handwritten assembly
@@ -5665,6 +6027,9 @@ def _cells_for_row(img):
                 c = "P"
             elif vram in hand:
                 c = "h"
+                hs = sorted((ROOT / image_by_key(key)["src"]).glob(f"*{vram:08X}.s"))
+                if hs:
+                    by_addr[addr] = hs[0]
             elif key == "main" and vram in PSYQ_LIB_RANGE:
                 c = "p"
             elif _needs_split_codegen(func_asm_text(lines, f)):
@@ -5851,13 +6216,13 @@ def _grid_html(cells, psyq_names, rel="../../"):
                 sdk = psyq_names.get(key, {}).get(f"0x{addr:08X}")
                 if sdk:
                     tip = f"{n} = {sdk['name']} · {STATUS_LABEL[c]}"
-            if c == "m" and src is not None:
+            if c in "mh" and src is not None:
                 # the src file may carry a renamed symbol; link to the real file
                 # and show that name, or the link 404s after any rename
                 if src.stem != n:
                     tip = f"{src.stem} ({n}) · {STATUS_LABEL[c]}"
                 row.append(f'<a href="{rel}{src.relative_to(ROOT).as_posix()}" '
-                           f'title="{tip}"><img src="{rel}{CELL_DIR}/m.svg"></a>')
+                           f'title="{tip}"><img src="{rel}{CELL_DIR}/{CELL_FILE[c]}.svg"></a>')
             else:
                 row.append(f'<img src="{rel}{CELL_DIR}/{CELL_FILE[c]}.svg" title="{tip}">')
         rows.append("".join(row))
@@ -5938,7 +6303,8 @@ def _anchor(heading):
 def cmd_progress(args):
     """Regenerate progress.svg, the per-image bars and the README block.
 
-    Every image is read from its COMMITTED disassembly and psyq_link file, so
+    Every image is read from its OWN disassembly (asm-sync generates all of
+    them) and its committed psyq_link file, not the build map, so
     one run draws all five whether or not they were just built -- and the run
     is identical whatever $APE_IMAGE says. The selected image is restored on
     the way out because select_image() mutates module globals."""
@@ -6134,10 +6500,21 @@ def main():
     p = sub.add_parser("disasm")
     p.add_argument("--image", default="main",
                    help="which code image to disassemble, by tools/images.json "
-                        "key (default main -- note that overwrites asm/800.s)")
+                        "key (default main -- note that overwrites asm/800.s; "
+                        "normally asm-regen rebuilds a dump from its layout instead)")
     p.add_argument("--verify", action="store_true",
                    help="prove the dump reassembles to the original bytes")
     p.set_defaults(fn=cmd_disasm)
+
+    for name, fn, text in (("asm-layout", cmd_asm_layout, "capture"),
+                           ("asm-regen", cmd_asm_regen, "rebuild")):
+        p = sub.add_parser(name)
+        g = p.add_mutually_exclusive_group()
+        g.add_argument("--image", help=f"image key whose dump to {text}")
+        g.add_argument("--all", action="store_true", help="every image with a layout")
+        p.set_defaults(fn=fn)
+    p = sub.add_parser("asm-sync")
+    p.set_defaults(fn=cmd_asm_sync)
 
     p = sub.add_parser("expand-macros")
     p.set_defaults(fn=cmd_expand_macros)
@@ -6301,7 +6678,11 @@ def main():
     # works on, the same way $APE_BUILD moves the build tree. build.sh exports
     # it; psyq-match and disasm take an explicit --image instead, since they
     # are run by hand against one image at a time.
-    if (getattr(args, "image", None) is None
+    # The commands that run before asm/ has been generated (a fresh checkout
+    # has no dumps) never select an image: selecting one needs its dump.
+    if args.cmd in ("image-vars", "extract-disc", "asm-sync", "asm-regen", "asm-layout"):
+        pass
+    elif (getattr(args, "image", None) is None
             or args.cmd not in ("psyq-match", "disasm", "bns-carve")):
         select_image(os.environ.get("APE_IMAGE", "main"))
     args.fn(args)

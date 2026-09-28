@@ -1,0 +1,31 @@
+/*
+ * crt0 entry point of MINI3.EXE (the overlay's initial PC).
+ *
+ * Handwritten assembly, not compiler output: it clears .bss with a raw
+ * `sltu $at` compare loop, loads the overlay's own $gp, then jumps into the
+ * middle of the startup code at 0x80100DB8. Listed in
+ * tools/handwritten_asm.json.
+ */
+
+.set noreorder
+.set noat
+
+.text
+.globl	func_801075F4
+.ent	func_801075F4
+func_801075F4:
+	lui     $v0, %hi(D_80118CF0)
+	addiu   $v0, $v0, %lo(D_80118CF0)
+	lui     $v1, %hi(D_8011CD88)
+	addiu   $v1, $v1, %lo(D_8011CD88)
+.L80107604:
+	sw      $zero, 0x0($v0)
+	addiu   $v0, $v0, 0x4
+	sltu    $at, $v0, $v1
+	bnez    $at, .L80107604
+	 nop
+	lui     $gp, %hi(D_80118CA8)
+	addiu   $gp, $gp, %lo(D_80118CA8)
+	j       .L80100DB8
+	 nop
+.end	func_801075F4

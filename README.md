@@ -2,7 +2,8 @@
 
 Matching decompilation of **Ape Escape (Europe), SCES-01564** for the PlayStation 1.
 
-`build.sh` compiles the C in `src/`, assembles the disassembly in `asm/`, links
+`build.sh` compiles the C in `src/`, assembles the rest of the game from a
+disassembly it generates from your own disc (`asm/`, never committed), links
 everything at its original address, and produces files that are **byte-identical**
 to the ones on the disc — the boot executable, all three minigame overlays, and
 43 of the 50 modules inside the overlay container:
@@ -133,9 +134,12 @@ and [latest matching results](docs/matching-notes.md#continuous-matching--checkp
 bash build.sh
 ```
 
-First run extracts the original files from the disc into `orig/`. Then it builds
-and verifies the hash, exiting non-zero with a per-function report on any
-mismatch. A clean build takes about ten seconds.
+First run extracts the original files from the disc into `orig/` and
+regenerates the disassembly in `asm/` from them. The repo commits only each
+dump's layout (`tools/asm_layout/`): the labels, function boundaries and other
+recovered structure, never the game's own code or data. Then it builds and
+verifies the hash, exiting non-zero with a per-function report on any mismatch.
+A clean build takes about ten seconds.
 
 Pass an image name to build one of the overlays:
 

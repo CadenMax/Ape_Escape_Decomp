@@ -87,6 +87,12 @@ ELF="$OUT/ape.elf"
 [ "$APE_DEBUG" = "1" ] && ELF="$OUT/ape-debug.elf"
 
 ORIG="orig/$ORIG_FILE"
+# every image comes off the user's own disc; the whole set is extracted at once
+# because asm-sync (below) regenerates all of the disassembly dumps
+if [ ! -f "orig/KKIIDDZZ.BNS" ] || [ ! -f "orig/SCES_015.64" ]; then
+    echo "== extracting original images from disc =="
+    $APE extract-disc "Ape Escape (Europe)/Ape Escape (Europe).bin" orig --all
+fi
 if [ ! -f "$ORIG" ]; then
     case "$IMAGE" in
         # a KKIIDDZZ.BNS module is not a file on the disc: it is one of ~50
@@ -98,10 +104,10 @@ if [ ! -f "$ORIG" ]; then
                $APE extract-disc "Ape Escape (Europe)/Ape Escape (Europe).bin" orig --all ;;
     esac
 fi
-if [ "$IMAGE" != "main" ] && [ ! -f "asm/$IMAGE.s" ]; then
-    echo "== disassembling $ORIG_FILE =="
-    $APE disasm --image "$IMAGE" --verify
-fi
+# the asm/ dumps are the game disassembled, so they are not in git: asm-sync
+# generates each from orig/ and its committed tools/asm_layout/<key>.txt, and
+# captures any hand edit to a dump's structure back into the layout
+$APE asm-sync
 
 rm -rf "$OUT/gen" "$OUT/obj"
 mkdir -p "$OUT/gen" "$OUT/obj"
@@ -121,11 +127,20 @@ $APE cc-config --assembler > "$OUT/gen/asconfig.txt"
 # every image before its first match. set -o pipefail turns find's "no such
 # directory" into a build failure, so create it rather than swallow it.
 mkdir -p "$SRC_DIR"
-SRCS=$(find "$SRC_DIR" -name '*.c' | sort)
+# handwritten assembly units (src/**/*.s, tools/handwritten_asm.json) ride the
+# same list: no compiler, straight into gen-link as if cc1 had written them
+SRCS=$(find "$SRC_DIR" -name '*.c' -o -name '*.s' | sort)
 UNITS=()
 ASFLAGS=()          # parallel to UNITS: the per-unit assembler -G (step 3)
 for src in $SRCS; do
     base="$(basename "$src" .c)"
+    if [ "${src%.s}" != "$src" ]; then
+        base="$(basename "$src" .s)"
+        cp "$src" "$OUT/gen/$base.mas.s"
+        UNITS+=("$OUT/gen/$base.mas.s")
+        ASFLAGS+=("-G0")
+        continue
+    fi
     # set -- splits the config into $1=version, $2..=flags (see mizuchi.yaml)
     set -- $(awk -v b="$base" '$1==b {print; exit}' "$OUT/gen/ccconfig.txt")
     [ $# -ge 3 ] || { echo "error: no compiler config for $base" >&2; exit 1; }
@@ -227,7 +242,7 @@ if [ -f "$OUT/gen/psyq_split.s" ]; then
 fi
 i=0
 for src in $SRCS; do
-    base="$(basename "$src" .c)"
+    base="$(basename "$src" .c)"; base="$(basename "$base" .s)"
     unit="$OUT/gen/${base}_split.s"
     asflags="${ASFLAGS[$i]}"; i=$((i + 1))
     # stabs has to be lifted out of the instruction stream before it reaches the
