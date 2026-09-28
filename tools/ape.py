@@ -817,6 +817,67 @@ def _fence_after_noreorder_jump(out):
         i += 1
 
 
+_LOAD_DELAY_OPS = {"lw", "lh", "lhu", "lb", "lbu", "lwl", "lwr"}
+# ops whose first register operand is a source, not a destination
+_READS_FIRST_OPS = {"sw", "sh", "sb", "swl", "swr", "mult", "multu", "div", "divu",
+                    "mthi", "mtlo", "mtc0", "mtc2", "ctc2", "swc2", "teq", "tne"}
+_RE_ASM_REG = re.compile(r"\$(?:\d+|[a-z][a-z0-9]*)")
+
+
+def _fence_load_use_before_branch(out):
+    """GAS 2.6 never swaps an instruction into a branch's delay slot when that
+    instruction uses the result of the load right before it (it needed the
+    load-delay nop in front of it). binutils 2.42 inserts the nop and swaps
+    anyway, so for cc1's reorder-mode
+        lw $13,12($24) / sw $13,84($sp) / jal func_8008C0FC
+    2.42 emits `lw; nop; jal; sw` where the disc keeps `lw; nop; sw; jal; nop`
+    (bns.027800 func_8013606C, 2026-09-28). Every other load-use store in a
+    branch's delay slot on the disc is either cc1's own fill (a .set noreorder
+    block, func_800426E4) or SDK code assembled by ASPSX. The instruction is
+    fenced in its own noreorder block, as _fence_after_noreorder_jump does:
+    `.set noreorder` first flushes the pending load delay (the same nop), and
+    gas never moves a noreorder instruction. A label or any non-.set directive
+    in between ends the match."""
+    def insn(k):
+        t = out[k].strip()
+        if not t or t.startswith("#") or t.startswith(".") or t.endswith(":"):
+            return None
+        parts = t.split(None, 1)
+        return parts[0], (parts[1] if len(parts) > 1 else "")
+
+    def next_insn(k):
+        while k < len(out):
+            t = out[k].strip()
+            if t.endswith(":") or (t.startswith(".") and not t.startswith(".set")):
+                return None
+            if t in (".set\tnoreorder", ".set noreorder", ".set\treorder", ".set reorder"):
+                return None
+            if insn(k) is not None:
+                return k
+            k += 1
+        return None
+
+    reorder, i = True, 0
+    while i < len(out):
+        t = out[i].strip()
+        if t in (".set\tnoreorder", ".set noreorder"):
+            reorder = False
+        elif t in (".set\treorder", ".set reorder"):
+            reorder = True
+        elif reorder and insn(i) is not None and insn(i)[0] in _LOAD_DELAY_OPS:
+            dest = _RE_ASM_REG.findall(insn(i)[1])[:1]
+            x = next_insn(i + 1)
+            b = next_insn(x + 1) if x is not None else None
+            if dest and x is not None and b is not None:
+                xop, xargs = insn(x)
+                regs = _RE_ASM_REG.findall(xargs)
+                srcs = regs if xop in _READS_FIRST_OPS else regs[1:]
+                if (xop not in _BRANCH_OPS and insn(b)[0] in _BRANCH_OPS
+                        and dest[0] in srcs):
+                    out[x:x + 1] = ["\t.set\tnoreorder", out[x], "\t.set\treorder"]
+        i += 1
+
+
 def cmd_dbr_epilogue(_args):
     sys.stdout.write(dbr_epilogue(sys.stdin.read()))
 
@@ -871,6 +932,7 @@ def cmd_expand_macros(_args):
     _add_hilo_nops(out)
     _no_fill_abs(out)
     _fence_after_noreorder_jump(out)
+    _fence_load_use_before_branch(out)
     if image_by_key(IMAGE_KEY).get("load_nop_after_label"):
         _add_label_load_nops(out)
     sys.stdout.write("\n".join(out) + "\n")
