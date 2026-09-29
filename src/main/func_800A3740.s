@@ -3,7 +3,7 @@
  *
  * Handwritten assembly, not compiler output: it clears .bss word by word with
  * an `addi`/`sltu $at` loop, sets up $sp, $gp and $fp, then jumps to the
- * game's main (func_8005BDE0). Listed in tools/handwritten_asm.json.
+ * game's main (Game_Main_8005BDE0). Listed in tools/handwritten_asm.json.
  */
 
 .set noreorder
@@ -28,6 +28,6 @@ func_800A3740:
 	addiu   $gp, $gp, -0x32E0
 	addu    $fp, $sp, $zero
 	nop
-	j       func_8005BDE0
+	j       Game_Main_8005BDE0
 	 nop
 .end	func_800A3740

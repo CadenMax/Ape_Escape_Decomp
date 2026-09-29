@@ -37,7 +37,10 @@ extern void func_80012964(s32);
 extern void func_80012C0C(Struct10 *arg0, s32 arg1);
 extern void func_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 
-s32 func_800112E4(s32 arg0, s32 arg1) {
+/* Queues a CD read of file `arg0` (an index into the KKIIDDZZ.HED sector
+ * table built by func_80011CF8) to address `arg1`. Returns immediately;
+ * callers wait with func_8001256C(0). */
+s32 Cd_ReadFile_800112E4(s32 arg0, s32 arg1) {
     Struct10 sp10;
     StructC2 sp28;
 

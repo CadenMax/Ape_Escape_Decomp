@@ -34,12 +34,14 @@ typedef struct {
 } Mode;
 
 extern GfxCtx D_800EC410;
-extern s16 D_8013783A;
-extern s16 D_80137838;
+extern s16 D_8013783A_fadeLevel;
+extern s16 D_80137838_fadeState;
 
-s32 func_801375DC(void) {
+/* Full-screen tile with intensity fadeLevel * 255 / 30, blended additively
+ * (white) in fade states 0 and 3 and subtractively (black) otherwise. */
+s32 Title_DrawFade_801375DC(void) {
     u8 *prim = D_800EC410.prim;
-    s32 c = D_8013783A * 255 / 30;
+    s32 c = D_8013783A_fadeLevel * 255 / 30;
 
     ((Tile *)prim)->len = 3;
     ((Tile *)prim)->code = 0x62;
@@ -55,7 +57,7 @@ s32 func_801375DC(void) {
         setaddr24(prim, t);
     }
     prim += 0x10;
-    if (D_80137838 == 0 || D_80137838 == 3) {
+    if (D_80137838_fadeState == 0 || D_80137838_fadeState == 3) {
         ((Mode *)prim)->len = 1;
         ((Mode *)prim)->code = 0xE1000220;
     } else {

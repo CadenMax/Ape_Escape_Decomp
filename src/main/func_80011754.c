@@ -33,7 +33,7 @@ extern s32 D_800A85EC;
 
 extern void func_80028870(UnkRect *, s32, s32, s32);
 extern void func_800286EC(s32);
-extern void func_800112E4(u16, s32);
+extern void Cd_ReadFile_800112E4(u16, s32);
 extern void func_8001256C(s32);
 extern void func_80068D70(s32);
 extern void func_8005D00C(void);
@@ -65,7 +65,7 @@ s32 func_80011754(void) {
     sp10.h = 0x100;
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
-    func_800112E4(6, 0x80154000);
+    Cd_ReadFile_800112E4(6, 0x80154000);
     func_8001256C(0);
     func_80068D70(0x80154000);
     func_800286EC(0);

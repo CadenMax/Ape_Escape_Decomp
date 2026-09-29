@@ -19,7 +19,7 @@ typedef struct Struct800E3950 {
 
 extern Struct800E3950 D_800E3950;
 extern void func_80011970(s16, s32);
-extern void func_800112E4(u16, s32);
+extern void Cd_ReadFile_800112E4(u16, s32);
 
 s32 func_800116C0(void) {
     Entry *e;
@@ -33,7 +33,7 @@ s32 func_800116C0(void) {
             D_800E3950.unk54 = D_800E3950.unk4C;
             return -1;
         }
-        func_800112E4(e2->unk0, e2->unk4);
+        Cd_ReadFile_800112E4(e2->unk0, e2->unk4);
     }
     return 0;
 }

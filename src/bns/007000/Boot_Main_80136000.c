@@ -56,7 +56,12 @@ extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80011104(s32, s32);
 
-s32 func_80136000(void) {
+/* Boot sequence, game mode 0 (module bns.007000). Waits 240 VSyncs, then runs
+ * func_801362A8 and func_80136538 (each starts stream 0 / 6 with
+ * func_80011104 and waits on it; probably the logo movies, unverified), then
+ * func_801366FC only when the pad's type nibble is not 7 (7 = analog), then
+ * sets mode 0x1A (opening cutscene). */
+s32 Boot_Main_80136000(void) {
     GRECT r;
     s32 t;
 

@@ -14,20 +14,25 @@ typedef struct Unk800EC410 {
     u16 unk8134;
 } Unk800EC410;
 
-extern Unk800AFB10 D_800AFB10[];
+extern Unk800AFB10 D_800AFB10_modeTable[];
 extern Unk800EC410 D_800EC410;
 
 extern void func_800143D0(void);
 extern void func_8002EE10(s32);
 extern void func_8005CD70(void);
-extern void func_800112E4(s32, s32);
+extern void Cd_ReadFile_800112E4(s32, s32);
 extern void func_8001256C(s32);
 extern void func_80011104(s32, u16);
 extern s32 func_800116C0(void);
 extern void func_800125B8(void);
 extern void func_8002E540(s32);
 
-s32 func_8005BDE0(void) {
+/* The game's top-level loop, jumped to from the crt0 entry. The current game
+ * mode is D_800EC410+0x8128 (starts at 0). For each mode, D_800AFB10_modeTable
+ * gives { handler, file id }: a file id >= 0 is a KKIIDDZZ module, read to the
+ * overlay slot 0x80136000 before the handler runs. Handlers set the next mode
+ * and return. Full mode list: docs/game-modes.md. */
+s32 Game_Main_8005BDE0(void) {
     s32 unused[2];
     s32 temp;
 
@@ -36,9 +41,9 @@ s32 func_8005BDE0(void) {
     func_8005CD70();
     D_800EC410.unk8128 = 0;
     do {
-        temp = D_800AFB10[D_800EC410.unk8128].unk4;
+        temp = D_800AFB10_modeTable[D_800EC410.unk8128].unk4;
         if (temp >= 0) {
-            func_800112E4(temp, 0x80136000);
+            Cd_ReadFile_800112E4(temp, 0x80136000);
             func_8001256C(0);
         }
         if (D_800EC410.unk8128 == 0xD) {
@@ -53,7 +58,7 @@ s32 func_8005BDE0(void) {
                 func_8002E540(2);
             }
         }
-        if (D_800AFB10[D_800EC410.unk8128].unk0() < 0) {
+        if (D_800AFB10_modeTable[D_800EC410.unk8128].unk0() < 0) {
             return 0;
         }
         func_800125B8();

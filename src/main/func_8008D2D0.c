@@ -55,7 +55,7 @@ extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void func_80011A2C(s32);
-extern void func_800112E4(s32, s32);
+extern void Cd_ReadFile_800112E4(s32, s32);
 extern void func_8001256C(s32);
 extern void func_80136074(s32);
 extern void func_80137694(void);
@@ -102,13 +102,13 @@ s32 func_8008D2D0(void) {
       } else {
         switch (r) {
         case 3:
-            func_800112E4(0x180, 0x80136000);
+            Cd_ReadFile_800112E4(0x180, 0x80136000);
             func_8001256C(0);
             func_80136074(D_800B36D8);
             D_800EC410.unk8128 = r;
             break;
         case 2:
-            func_800112E4(0x1AB, 0x80136000);
+            Cd_ReadFile_800112E4(0x1AB, 0x80136000);
             func_8001256C(0);
             func_80137694();
             D_800EC410.unk8128 = 3;

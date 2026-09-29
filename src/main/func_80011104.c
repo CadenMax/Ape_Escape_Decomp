@@ -23,7 +23,7 @@ extern Struct800A8290 D_800A8290[];
 extern Struct800E3950 D_800E3950;
 extern s32 D_800E3978;
 
-extern void func_800112E4(u16, s32);
+extern void Cd_ReadFile_800112E4(u16, s32);
 
 s32 func_80011104(s32 arg0, s32 arg1) {
     Struct800A7200 *p;
@@ -46,6 +46,6 @@ s32 func_80011104(s32 arg0, s32 arg1) {
         D_800E3950.unk24 = arg1;
     }
     D_800E3978 = 0;
-    func_800112E4(var_a0, var_a2);
+    Cd_ReadFile_800112E4(var_a0, var_a2);
     return 0;
 }

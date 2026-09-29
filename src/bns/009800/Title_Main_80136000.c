@@ -54,10 +54,10 @@ typedef struct {
 extern Main D_800EC410;
 extern Unk800EC060 D_800EC060;
 extern u8 D_80137848[];
-extern s32 D_80137830;
-extern s16 D_80137838;
-extern s16 D_8013783A;
-extern s16 D_8013783C;
+extern s32 D_80137830_subState;
+extern s16 D_80137838_fadeState;
+extern s16 D_8013783A_fadeLevel;
+extern s16 D_8013783C_idleTimer;
 extern s32 D_800A8B38;
 
 extern void func_8005D00C(void);
@@ -76,8 +76,8 @@ extern void func_80015D78(s32, s32, s32, s32);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
 extern void func_8008C470(void);
-extern s32 func_801374FC(void);
-extern s32 func_80136C5C(void);
+extern s32 Title_Fade_801374FC(void);
+extern s32 Title_Update_80136C5C(void);
 extern void func_800876E4(void);
 extern void func_8013674C(void);
 extern void func_80028F1C(void *);
@@ -87,7 +87,15 @@ extern void func_800870A8(s32);
 extern void func_80010B50(u16);
 extern void func_80011104(s32, u16);
 
-s32 func_80136000(void) {
+/* Title screen (game mode 3, module bns.009800): LOAD GAME / NEW GAME.
+ * Exits, checked in PCSX-Redux 2026-09-29 where marked (*):
+ *   -6  LOAD GAME   -> mode 0xE  (memory card screen, bns.00E000) (*)
+ *   -3  NEW GAME    -> mode 0x1A (opening cutscene, bns.000000), fades to white (*)
+ *   -9  idle for 0x709 loop passes (each is 2 VSyncs) -> mode 0x24 with the next
+ *       of 5 rooms 0x63..0x67, which looks like the attract demo
+ *   -4/-5/-8/-10 -> modes 6 / 5 (Sound Test) / 0x1B / 0x22, reachable only from
+ *       sub-states nothing in this module sets (debug leftovers). */
+s32 Title_Main_80136000(void) {
     Rect16 r;
     s32 ret;
     s32 idx;
@@ -121,31 +129,31 @@ s32 func_80136000(void) {
     D_800EC060.unk1C = 0;
     func_80032418();
     func_80015D78(0, 0, 0, 0);
-    D_80137830 = 0;
-    D_8013783A = 0x1E;
-    D_8013783C = 0;
-    D_80137838 = 0;
+    D_80137830_subState = 0;
+    D_8013783A_fadeLevel = 0x1E;
+    D_8013783C_idleTimer = 0;
+    D_80137838_fadeState = 0;
     D_800A8B38 = 0;
     while (1) {
         func_80013254(2);
         func_8005DF78();
         func_8008C470();
-        if (func_801374FC() < 0) {
+        if (Title_Fade_801374FC() < 0) {
             break;
         }
-        v = func_80136C5C();
-        if (v < 0 && D_80137838 == 1) {
+        v = Title_Update_80136C5C();
+        if (v < 0 && D_80137838_fadeState == 1) {
             ret = v;
             if (ret == -3) {
-                D_80137838 = 3;
+                D_80137838_fadeState = 3;
             } else {
-                D_80137838 = 2;
+                D_80137838_fadeState = 2;
             }
         }
-        D_8013783C++;
-        if (D_80137838 == 1 && D_8013783C >= 0x709) {
+        D_8013783C_idleTimer++;
+        if (D_80137838_fadeState == 1 && D_8013783C_idleTimer >= 0x709) {
             ret = -9;
-            D_80137838 = 2;
+            D_80137838_fadeState = 2;
             func_800876E4();
         }
         p = D_800EC410.prim;

@@ -24,7 +24,7 @@ extern GfxCtx D_800EC410;
 extern void func_80028900(Rect16 *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_8002E540(s32);
-extern void func_800112E4(s32, void *);
+extern void Cd_ReadFile_800112E4(s32, void *);
 extern void func_8001256C(s32);
 extern void func_80068D70(void *);
 extern void func_80013254(s32);
@@ -34,6 +34,8 @@ extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 
+/* Shows image file 0x22 for 0xF0 frames. Boot_Main only calls it when the
+ * controller is not analog, so it is probably the DualShock notice. */
 s32 func_801366FC(void) {
     Rect16 rect;
     s32 i;
@@ -57,7 +59,7 @@ s32 func_801366FC(void) {
     func_800286EC(0);
 
     func_8002E540(0);
-    func_800112E4(0x22, (void *)0x80154000);
+    Cd_ReadFile_800112E4(0x22, (void *)0x80154000);
     func_8001256C(0);
     func_80068D70((void *)0x80154000);
     func_800286EC(0);

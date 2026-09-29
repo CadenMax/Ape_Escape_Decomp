@@ -21,7 +21,7 @@ typedef struct UnkArg {
 
 extern Unk800E3950 D_800E3950;
 extern void func_80012964(s32);
-extern void func_800112E4(u16, s32);
+extern void Cd_ReadFile_800112E4(u16, s32);
 
 s32 func_80011194(UnkArg *arg0) {
     if (D_800E3950.unk00 & 0x10000) {
@@ -31,6 +31,6 @@ s32 func_80011194(UnkArg *arg0) {
     D_800E3950.unk1C = arg0;
     D_800E3950.unk20 = 0;
     D_800E3950.unk24 = -1;
-    func_800112E4(arg0->unk00, arg0->unk04);
+    Cd_ReadFile_800112E4(arg0->unk00, arg0->unk04);
     return 0;
 }

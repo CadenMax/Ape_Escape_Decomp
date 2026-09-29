@@ -121,7 +121,7 @@ extern void func_80095E24(void);
 extern void func_80097900(void);
 extern void func_800979DC(void);
 extern u16 func_8009772C(s32);
-extern void func_800112E4(s32, s32);
+extern void Cd_ReadFile_800112E4(s32, s32);
 extern void func_8001256C(s32);
 extern void func_80086D84(s32);
 extern void func_80011104(s32, s32);
@@ -357,7 +357,7 @@ s32 func_8005BF90(void) {
         if (id == 0x13 || id == 0x24) {
             func_800870A8(1);
             func_8002E540(0);
-            func_800112E4(0x1B, 0x80146000);
+            Cd_ReadFile_800112E4(0x1B, 0x80146000);
             func_8001256C(0);
             func_80086D84(2);
         }
