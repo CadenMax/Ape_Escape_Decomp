@@ -32,7 +32,7 @@ typedef struct {
 } UnkPlayer;
 
 extern UnkPlayer *D_800B4DB8;
-extern UnkPlayer *D_800B4DC8;
+extern UnkPlayer *D_800B4DC8_curMonkey;
 
 extern s32 func_80033764(s32 a, s32 b);
 extern s32 func_80033240(s32 a);
@@ -45,29 +45,29 @@ void func_80035BF0(s16 arg0) {
     Vec16 sp18;
 
     if (func_80033C54() == 0) {
-        D_800B4DC8->unkBC = D_800B4DB8->unk24;
-        D_800B4DC8->unkC0 = D_800B4DB8->unk28;
-        D_800B4DC8->unkC4 = D_800B4DB8->unk2C;
+        D_800B4DC8_curMonkey->unkBC = D_800B4DB8->unk24;
+        D_800B4DC8_curMonkey->unkC0 = D_800B4DB8->unk28;
+        D_800B4DC8_curMonkey->unkC4 = D_800B4DB8->unk2C;
     }
     func_80033240(arg0);
     if (arg0 == 0x30) {
-        D_800B4DC8->unkE2 = 0x5A;
+        D_800B4DC8_curMonkey->unkE2 = 0x5A;
     } else {
-        D_800B4DC8->unkE2 = 0x1E;
+        D_800B4DC8_curMonkey->unkE2 = 0x1E;
     }
-    D_800B4DC8->unk124 = 0x78;
-    D_800B4DC8->unk50 = 0;
+    D_800B4DC8_curMonkey->unk124 = 0x78;
+    D_800B4DC8_curMonkey->unk50 = 0;
     func_80033764(0x47, 3);
-    if (((D_800B4DC8->unk248 >> 21) & 1) == 0) {
-        sp10.x = D_800B4DC8->unk24;
-        sp10.y = D_800B4DC8->unk28;
-        sp10.z = D_800B4DC8->unk2C;
+    if (((D_800B4DC8_curMonkey->unk248 >> 21) & 1) == 0) {
+        sp10.x = D_800B4DC8_curMonkey->unk24;
+        sp10.y = D_800B4DC8_curMonkey->unk28;
+        sp10.z = D_800B4DC8_curMonkey->unk2C;
         func_80087AF8(0x4E, &sp10);
-        D_800B4DC8->unk158 = 0x32;
-        D_800B4DC8->unk248 |= 0x200000;
+        D_800B4DC8_curMonkey->unk158 = 0x32;
+        D_800B4DC8_curMonkey->unk248 |= 0x200000;
     }
-    sp18.x = D_800B4DC8->unk24;
-    sp18.y = D_800B4DC8->unk28 - 0x80;
-    sp18.z = D_800B4DC8->unk2C;
+    sp18.x = D_800B4DC8_curMonkey->unk24;
+    sp18.y = D_800B4DC8_curMonkey->unk28 - 0x80;
+    sp18.z = D_800B4DC8_curMonkey->unk2C;
     func_8006B42C(&sp18);
 }

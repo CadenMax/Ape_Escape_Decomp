@@ -25,9 +25,9 @@ typedef struct Monkey {
 
 extern s16 D_800AEC48;
 extern s16 D_800AEC46;
-extern Monkey *D_800B4DC8;
+extern Monkey *D_800B4DC8_curMonkey;
 extern Room *D_800B4DC0;
-extern Monkey *D_800E55B0[4];
+extern Monkey *D_800E55B0_nearMonkeys[4];
 extern Monkey D_800E55C0_monkeys[];
 extern VECTOR D_800EC2C4;
 
@@ -37,7 +37,12 @@ extern void func_8003A434(s32, s32, s32);
 extern void func_8003ADBC(void);
 extern void func_80040810(void);
 
-void func_800426E4(void) {
+/* Measures each uncaught monkey's distance to Spike (+0x210, via
+ * func_800346A4(&monkey->pos, &player pos)) and keeps the nearest ones (up to
+ * D_800AEC46, at most 4) in D_800E55B0_nearMonkeys; a monkey pushed out of the
+ * set drops to state 1. The near set then gets its full per-frame update
+ * (func_80042B88). */
+void Monkeys_SelectNearest_800426E4(void) {
     s16 sv[4];
     Monkey *save;
     Monkey *m;
@@ -51,80 +56,80 @@ void func_800426E4(void) {
     s32 k;
     s32 d8;
 
-    save = D_800B4DC8;
+    save = D_800B4DC8_curMonkey;
     if (D_800AEC48 == 0 || D_800AEC46 == 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        sv[i] = D_800E55B0[i]->unk7C;
+        sv[i] = D_800E55B0_nearMonkeys[i]->unk7C;
     }
     for (n = 0; n < D_800AEC48; n++) {
         mk = &D_800E55C0_monkeys[n];
         if ((u8)(mk->unk7A - 2) < 2) {
             continue;
         }
-        D_800B4DC8 = mk;
-        D_800B4DC8->unk210 = func_800346A4(&mk->unk24, &D_800EC2C4);
-        if (D_800B4DC8->unk7A == 4) {
-            D_800B4DC8->unk7A = 1;
+        D_800B4DC8_curMonkey = mk;
+        D_800B4DC8_curMonkey->unk210 = func_800346A4(&mk->unk24, &D_800EC2C4);
+        if (D_800B4DC8_curMonkey->unk7A == 4) {
+            D_800B4DC8_curMonkey->unk7A = 1;
             func_80033088();
         }
     }
     for (i = 0; i < 4; i++) {
-        D_800E55B0[i] = 0;
+        D_800E55B0_nearMonkeys[i] = 0;
     }
     for (n = 0; n < D_800AEC48; n++) {
         bestd = -1000;
         best = -1;
-        D_800B4DC8 = &D_800E55C0_monkeys[n];
+        D_800B4DC8_curMonkey = &D_800E55C0_monkeys[n];
         found = 0;
-        if ((u8)(D_800B4DC8->unk7A - 2) < 2) {
+        if ((u8)(D_800B4DC8_curMonkey->unk7A - 2) < 2) {
             continue;
         }
         for (i = 0; i < D_800AEC46; i++) {
-            if (D_800E55B0[i] == 0) {
-                D_800E55B0[i] = D_800B4DC8;
+            if (D_800E55B0_nearMonkeys[i] == 0) {
+                D_800E55B0_nearMonkeys[i] = D_800B4DC8_curMonkey;
                 found = 1;
                 break;
             }
-            if (bestd < D_800E55B0[i]->unk210) {
-                bestd = D_800E55B0[i]->unk210;
+            if (bestd < D_800E55B0_nearMonkeys[i]->unk210) {
+                bestd = D_800E55B0_nearMonkeys[i]->unk210;
                 best = i;
             }
         }
-        if (!found && D_800B4DC8->unk210 < bestd) {
-            if (D_800E55B0[best]->unk7A != 0) {
-                D_800E55B0[best]->unk7A = 1;
+        if (!found && D_800B4DC8_curMonkey->unk210 < bestd) {
+            if (D_800E55B0_nearMonkeys[best]->unk7A != 0) {
+                D_800E55B0_nearMonkeys[best]->unk7A = 1;
             }
-            D_800E55B0[best] = D_800B4DC8;
+            D_800E55B0_nearMonkeys[best] = D_800B4DC8_curMonkey;
         }
     }
     for (i = 0; i < D_800AEC46; i++) {
-        D_800B4DC8 = D_800E55B0[i];
-        if (D_800B4DC8 != 0) {
-            k = D_800B4DC8->unk7A;
-            func_8003A434(D_800B4DC8->unk7C, 4, i);
+        D_800B4DC8_curMonkey = D_800E55B0_nearMonkeys[i];
+        if (D_800B4DC8_curMonkey != 0) {
+            k = D_800B4DC8_curMonkey->unk7A;
+            func_8003A434(D_800B4DC8_curMonkey->unk7C, 4, i);
             if (k == 0) {
                 func_8003ADBC();
             }
         }
     }
     for (i = 0; i < D_800AEC46; i++) {
-        m = D_800E55B0[i];
+        m = D_800E55B0_nearMonkeys[i];
         if (m != 0 && sv[i] != m->unk7C) {
             e6 = m->unkE6;
-            D_800B4DC8 = m;
+            D_800B4DC8_curMonkey = m;
             d8 = m->unkD8;
             if (e6 == -1) {
                 func_8003ADBC();
             } else {
                 func_80040810();
-                D_800B4DC8->unkE6 = e6;
-                D_800B4DC8->unkD8 = d8;
+                D_800B4DC8_curMonkey->unkE6 = e6;
+                D_800B4DC8_curMonkey->unkD8 = d8;
             }
-            D_800B4DC0[D_800B4DC8->unkE6].unk14[D_800B4DC8->unk7B] = 1;
-            D_800B4DC8->unkEE = 1;
+            D_800B4DC0[D_800B4DC8_curMonkey->unkE6].unk14[D_800B4DC8_curMonkey->unk7B] = 1;
+            D_800B4DC8_curMonkey->unkEE = 1;
         }
     }
-    D_800B4DC8 = save;
+    D_800B4DC8_curMonkey = save;
 }

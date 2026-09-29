@@ -5,7 +5,7 @@ typedef struct Unk800B4DC8 {
     s32 unk20C;
 } Unk800B4DC8;
 
-extern Unk800B4DC8 *D_800B4DC8;
+extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 
 s32 func_80037E0C(void) {
     s32 t;
@@ -14,7 +14,7 @@ s32 func_80037E0C(void) {
 
     min = 260;
     max = 3000;
-    t = D_800B4DC8->unk20C;
+    t = D_800B4DC8_curMonkey->unk20C;
     if (t < min) {
         return 0x2AA;
     }

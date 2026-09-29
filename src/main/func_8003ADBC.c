@@ -29,7 +29,7 @@ typedef struct UnkB4DC0 {
 extern u8 D_800AEC39;
 extern u8 D_800A4A44[];
 extern u8 D_800A4A68[];
-extern UnkB4DC8 *D_800B4DC8;
+extern UnkB4DC8 *D_800B4DC8_curMonkey;
 extern UnkB4DCC *D_800B4DCC;
 extern UnkB4DC0 *D_800B4DC0;
 extern s16 D_800B4DD8;
@@ -49,21 +49,21 @@ void func_8003ADBC(void) {
     s16 temp;
 
     if (D_800AEC39 != 0) {
-        func_800A3800(D_800A4A44, D_800B4DC8->unk7C, D_800B4DC8->unkE6, D_800B4DC8->unkD8);
+        func_800A3800(D_800A4A44, D_800B4DC8_curMonkey->unk7C, D_800B4DC8_curMonkey->unkE6, D_800B4DC8_curMonkey->unkD8);
     }
     func_80040810();
-    if (D_800B4DC8->unkD7 != 0) {
-        if (D_800B4DC8->unkD9 < D_800B4DC8->unkDA[D_800B4DC8->unkD8]) {
-            D_800B4DC8->unkD9 = D_800B4DC8->unkD9 + 1;
+    if (D_800B4DC8_curMonkey->unkD7 != 0) {
+        if (D_800B4DC8_curMonkey->unkD9 < D_800B4DC8_curMonkey->unkDA[D_800B4DC8_curMonkey->unkD8]) {
+            D_800B4DC8_curMonkey->unkD9 = D_800B4DC8_curMonkey->unkD9 + 1;
         } else {
-            D_800B4DC8->unkD9 = 1;
-            D_800B4DC8->unkD8 = (D_800B4DC8->unkD8 + 1) % D_800B4DC8->unkD7;
-            D_800B4DC8->unkE8 = 0;
+            D_800B4DC8_curMonkey->unkD9 = 1;
+            D_800B4DC8_curMonkey->unkD8 = (D_800B4DC8_curMonkey->unkD8 + 1) % D_800B4DC8_curMonkey->unkD7;
+            D_800B4DC8_curMonkey->unkE8 = 0;
         }
-        if (D_800B4DC8->unkDA[D_800B4DC8->unkD8] != 0) {
+        if (D_800B4DC8_curMonkey->unkDA[D_800B4DC8_curMonkey->unkD8] != 0) {
             rnd = func_80032E50();
-            n = D_800B4DC8->unkDA[D_800B4DC8->unkD8];
-            mask = D_800B4DC8->unkE8;
+            n = D_800B4DC8_curMonkey->unkDA[D_800B4DC8_curMonkey->unkD8];
+            mask = D_800B4DC8_curMonkey->unkE8;
             rem = rnd % n;
             idx = rem;
             if ((mask >> rem) & 1) {
@@ -73,23 +73,23 @@ void func_8003ADBC(void) {
                     }
                 }
                 idx = i;
-                if (i == D_800B4DC8->unkDA[D_800B4DC8->unkD8]) {
+                if (i == D_800B4DC8_curMonkey->unkDA[D_800B4DC8_curMonkey->unkD8]) {
                     idx = 0;
                 }
             }
-            p = D_800B4DC8;
+            p = D_800B4DC8_curMonkey;
             temp = D_800B4DCC->unk88[p->unk7C][p->unkD8][idx];
             p->unkE8 |= 1 << idx;
             p->unkE6 = temp;
         } else {
-            D_800B4DC8->unkE6 = (s32)func_80032E50() % D_800B4DD8;
+            D_800B4DC8_curMonkey->unkE6 = (s32)func_80032E50() % D_800B4DD8;
         }
     } else {
-        D_800B4DC8->unkE6 = (s32)func_80032E50() % D_800B4DD8;
+        D_800B4DC8_curMonkey->unkE6 = (s32)func_80032E50() % D_800B4DD8;
     }
-    D_800B4DC0[D_800B4DC8->unkE6].unk14[D_800B4DC8->unk7B] = 1;
-    D_800B4DC8->unkEE = 1;
+    D_800B4DC0[D_800B4DC8_curMonkey->unkE6].unk14[D_800B4DC8_curMonkey->unk7B] = 1;
+    D_800B4DC8_curMonkey->unkEE = 1;
     if (D_800AEC39 != 0) {
-        func_800A3800(D_800A4A68, D_800B4DC8->unkE6, D_800B4DC8->unkD8);
+        func_800A3800(D_800A4A68, D_800B4DC8_curMonkey->unkE6, D_800B4DC8_curMonkey->unkD8);
     }
 }

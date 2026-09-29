@@ -15,7 +15,7 @@ typedef struct Struct800B4DC8L {
     s16 unk2C;
 } Struct800B4DC8L;
 
-extern Struct800B4DC8L *D_800B4DC8;
+extern Struct800B4DC8L *D_800B4DC8_curMonkey;
 extern u16 func_80032E50(void);
 extern void func_80069918(s32 arg0, void *arg1);
 
@@ -24,9 +24,9 @@ void func_80038FF8(void) {
     Vec3sL sp18;
     s32 i;
 
-    sp10.x = D_800B4DC8->unk24;
-    sp10.y = D_800B4DC8->unk28;
-    sp10.z = D_800B4DC8->unk2C;
+    sp10.x = D_800B4DC8_curMonkey->unk24;
+    sp10.y = D_800B4DC8_curMonkey->unk28;
+    sp10.z = D_800B4DC8_curMonkey->unk2C;
     for (i = 0; i < 6; i++) {
         sp18.x = sp10.x - (((u16)func_80032E50() % 200) - 100);
         sp18.y = sp10.y - (((u16)func_80032E50() % 200) - 50);

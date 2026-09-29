@@ -36,7 +36,7 @@ typedef struct Unk4DC8 {
     u32 unk228;
 } Unk4DC8;
 
-extern Unk4DC8 *D_800B4DC8;
+extern Unk4DC8 *D_800B4DC8_curMonkey;
 extern u32 D_800AEC40;
 extern UnkAEA20 D_800AEA20[];
 
@@ -62,52 +62,52 @@ void func_8003D9F4(void) {
     u32 temp;
     s32 mode;
 
-    temp = D_800AEC40 + D_800B4DC8->unk7C;
+    temp = D_800AEC40 + D_800B4DC8_curMonkey->unk7C;
     if ((temp % 3) == 0 && func_800405E4(1) != 0) {
-        if (func_800339AC() != 0 || ((D_800AEA20[D_800B4DC8->unk78].unk4 >> 6) & 1) == 0) {
+        if (func_800339AC() != 0 || ((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 6) & 1) == 0) {
             func_80033764(func_800356E0(), 0);
             func_80037570();
         } else {
-            D_800B4DC8->unk79 = 1;
+            D_800B4DC8_curMonkey->unk79 = 1;
             func_80035800();
         }
         return;
     }
 
     if (func_8003518C() != 0) {
-        mode = D_800B4DC8->unk78;
-        if (D_800B4DC8->unk94 > 0) {
-            if (D_800B4DC8->unk78 == 0x1A || D_800B4DC8->unk78 == 0x35) {
-                func_80034F18(D_800B4DC8->unkF2, &sp10);
-                func_80034F18(D_800B4DC8->unkF4, &sp20);
-                D_800B4DC8->unkBC = sp10.vx - sp20.vx;
-                D_800B4DC8->unkC4 = sp10.vz - sp20.vz;
+        mode = D_800B4DC8_curMonkey->unk78;
+        if (D_800B4DC8_curMonkey->unk94 > 0) {
+            if (D_800B4DC8_curMonkey->unk78 == 0x1A || D_800B4DC8_curMonkey->unk78 == 0x35) {
+                func_80034F18(D_800B4DC8_curMonkey->unkF2, &sp10);
+                func_80034F18(D_800B4DC8_curMonkey->unkF4, &sp20);
+                D_800B4DC8_curMonkey->unkBC = sp10.vx - sp20.vx;
+                D_800B4DC8_curMonkey->unkC4 = sp10.vz - sp20.vz;
             }
         }
         func_8003B094(1, 0);
         func_80037928();
-        if (D_800B4DC8->unk78 != 9) {
+        if (D_800B4DC8_curMonkey->unk78 != 9) {
             func_8003C224();
         }
-        if (D_800B4DC8->unk78 != mode) {
+        if (D_800B4DC8_curMonkey->unk78 != mode) {
             return;
         }
     }
 
     if (func_80033A5C() != 0) {
         if (func_80033C20() != 0) {
-            if (D_800B4DC8->unk120 > 0) {
+            if (D_800B4DC8_curMonkey->unk120 > 0) {
                 func_8003C588();
             }
-        } else if (D_800B4DC8->unk94 > 0) {
-            func_800300D0((u8 *)D_800B4DC8 + 0x9C, (u8 *)D_800B4DC8 + 0x60, (u8 *)D_800B4DC8 + 0x60);
-            D_800B4DC8->unk94--;
+        } else if (D_800B4DC8_curMonkey->unk94 > 0) {
+            func_800300D0((u8 *)D_800B4DC8_curMonkey + 0x9C, (u8 *)D_800B4DC8_curMonkey + 0x60, (u8 *)D_800B4DC8_curMonkey + 0x60);
+            D_800B4DC8_curMonkey->unk94--;
         }
-        if (D_800B4DC8->unk228 & 2) {
-            D_800B4DC8->unk28 += D_800B4DC8->unk72;
+        if (D_800B4DC8_curMonkey->unk228 & 2) {
+            D_800B4DC8_curMonkey->unk28 += D_800B4DC8_curMonkey->unk72;
         }
-        D_800B4DC8->unk24 += D_800B4DC8->unk70;
-        D_800B4DC8->unk2C += D_800B4DC8->unk74;
+        D_800B4DC8_curMonkey->unk24 += D_800B4DC8_curMonkey->unk70;
+        D_800B4DC8_curMonkey->unk2C += D_800B4DC8_curMonkey->unk74;
     } else {
         func_80037928();
     }

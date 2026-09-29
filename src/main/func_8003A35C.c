@@ -15,7 +15,7 @@ typedef struct Unk800EC410 {
     s32 unk81AC[4];
 } Unk800EC410;
 
-extern Unk800B4DC8 *D_800B4DC8;
+extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 extern Unk800EC410 D_800EC410;
 extern u8 D_800E69C8;
 extern u8 D_800F4670[];
@@ -29,13 +29,13 @@ void func_8003A35C(void) {
     s32 mode;
     u8 state;
 
-    state = D_800B4DC8->unk78;
-    old = D_800B4DC8->unkD5;
+    state = D_800B4DC8_curMonkey->unk78;
+    old = D_800B4DC8_curMonkey->unkD5;
     if ((state == 0x1E) || (state == 0x20)) {
         mode = 3;
-        D_800B4DC8->unk46 = 0x100;
+        D_800B4DC8_curMonkey->unk46 = 0x100;
     } else {
-        temp = func_800345F4(D_800B4DC8->unk24, D_800F4670);
+        temp = func_800345F4(D_800B4DC8_curMonkey->unk24, D_800F4670);
         if ((D_800E69C8 == 1) || (temp < 0x3E8)) {
             mode = 0;
         } else if (temp < 0x7D0) {
@@ -45,7 +45,7 @@ void func_8003A35C(void) {
         }
     }
     if (old != mode) {
-        func_80015AE0(D_800B4DC8, D_800EC410.unk81AC[mode]);
-        D_800B4DC8->unkD5 = mode;
+        func_80015AE0(D_800B4DC8_curMonkey, D_800EC410.unk81AC[mode]);
+        D_800B4DC8_curMonkey->unkD5 = mode;
     }
 }

@@ -14,7 +14,7 @@ typedef struct UnkB4DC8 {
     s16 unk128;
 } UnkB4DC8;
 
-extern UnkB4DC8 *D_800B4DC8;
+extern UnkB4DC8 *D_800B4DC8_curMonkey;
 
 extern void func_80036B44(void);
 extern void func_800331D0();
@@ -25,16 +25,16 @@ s32 func_80035A10(void) {
     s16 sp10;
     s32 ret;
 
-    if (D_800B4DC8->unk78 != 0x1D) {
+    if (D_800B4DC8_curMonkey->unk78 != 0x1D) {
         func_80036B44();
     }
-    D_800B4DC8->unk78 = 0x1D;
+    D_800B4DC8_curMonkey->unk78 = 0x1D;
     func_800331D0();
-    func_8003B8A0(D_800B4DC8->unkF4, D_800B4DC8->unkF2, &sp10);
+    func_8003B8A0(D_800B4DC8_curMonkey->unkF4, D_800B4DC8_curMonkey->unkF2, &sp10);
     ret = func_800355FC();
-    D_800B4DC8->unk128 = sp10;
-    D_800B4DC8->unk96 = 0;
-    D_800B4DC8->unkEC = D_800B4DC8->unkF4;
+    D_800B4DC8_curMonkey->unk128 = sp10;
+    D_800B4DC8_curMonkey->unk96 = 0;
+    D_800B4DC8_curMonkey->unkEC = D_800B4DC8_curMonkey->unkF4;
     if (ret == 0) {
         return 1;
     }

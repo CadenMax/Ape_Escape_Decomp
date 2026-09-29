@@ -25,7 +25,7 @@ typedef struct {
     s16 unk82;
 } Unk800B4DC8;
 
-extern Unk800B4DC8 *D_800B4DC8;
+extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 extern u8 D_800F4670[];
 extern u8 D_800E7980[];
 extern s32 func_800345F4(void *, void *);
@@ -42,27 +42,27 @@ s32 func_80039404(void) {
     s32 y2;
     u8 t;
 
-    t = D_800B4DC8->unk7A;
+    t = D_800B4DC8_curMonkey->unk7A;
     if (t == 0 || t == 2) {
         return 1;
     }
-    if (func_800345F4(&D_800B4DC8->unk24, D_800F4670) >= 0x1771) {
+    if (func_800345F4(&D_800B4DC8_curMonkey->unk24, D_800F4670) >= 0x1771) {
         return 1;
     }
     func_8002FB20(D_800E7980);
     func_8002FB50(D_800E7980);
-    sp10.x = D_800B4DC8->unk24;
-    sp10.y = D_800B4DC8->unk28;
-    sp10.z = D_800B4DC8->unk2C;
+    sp10.x = D_800B4DC8_curMonkey->unk24;
+    sp10.y = D_800B4DC8_curMonkey->unk28;
+    sp10.z = D_800B4DC8_curMonkey->unk2C;
     temp = func_80031350(&sp10, &sp18, &sp18.a, &sp18.b);
     x = sp18.x;
-    D_800B4DC8->unk80 = x;
+    D_800B4DC8_curMonkey->unk80 = x;
     y = sp18.y;
-    sp10.x = D_800B4DC8->unk24;
-    sp10.y = D_800B4DC8->unk28 - 0x190;
-    sp10.z = D_800B4DC8->unk2C;
+    sp10.x = D_800B4DC8_curMonkey->unk24;
+    sp10.y = D_800B4DC8_curMonkey->unk28 - 0x190;
+    sp10.z = D_800B4DC8_curMonkey->unk2C;
     func_80031350(&sp10, &sp18, &sp18.a, &sp18.b);
-    D_800B4DC8->unk82 = y2 = sp18.y;
+    D_800B4DC8_curMonkey->unk82 = y2 = sp18.y;
     if ((u16)(x + 0x32) < 0x1E5 && (s16)y >= -0x19 && (s16)y < 0x11A && temp > 0) {
         return 0;
     }

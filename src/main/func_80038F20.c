@@ -27,7 +27,7 @@ typedef struct Vec3s16 {
 
 extern u32 D_800AEC40;
 extern Unk800B4DB0 *D_800B4DB0;
-extern Unk800B4DC8 *D_800B4DC8;
+extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 
 extern s32 func_80033C20(void);
 extern void func_80069918(s32 arg0, void *arg1);
@@ -40,7 +40,7 @@ void func_80038F20(void) {
     if (D_800AEC40 % 3 != 0) {
         return;
     }
-    p = D_800B4DC8;
+    p = D_800B4DC8_curMonkey;
     if (D_800B4DB0[p->unk7C].unk4 == 0) {
         return;
     }
@@ -54,8 +54,8 @@ void func_80038F20(void) {
     if (func_80033C20() != 0) {
         return;
     }
-    sp10.x = D_800B4DC8->unk24;
-    sp10.y = D_800B4DC8->unk28 - 0x20;
-    sp10.z = D_800B4DC8->unk2C;
+    sp10.x = D_800B4DC8_curMonkey->unk24;
+    sp10.y = D_800B4DC8_curMonkey->unk28 - 0x20;
+    sp10.z = D_800B4DC8_curMonkey->unk2C;
     func_80069918(9, &sp10);
 }

@@ -23,8 +23,8 @@ typedef struct {
 } D_800EC410_t;
 
 extern D_800EC410_t D_800EC410;
-extern Monkey *D_800E55B0[4];
-extern Monkey *D_800B4DC8;
+extern Monkey *D_800E55B0_nearMonkeys[4];
+extern Monkey *D_800B4DC8_curMonkey;
 extern StructEC2A0 D_800EC2A0_player;
 extern u8 D_800F5B04[];
 extern void *D_800B4DB8;
@@ -45,20 +45,20 @@ s32 func_800424F4(void) {
 
     if (D_800EC410.unk818C > 0) {
         for (i = 0; i < 4; i++) {
-            D_800B4DC8 = D_800E55B0[i];
+            D_800B4DC8_curMonkey = D_800E55B0_nearMonkeys[i];
             if (D_800EC2A0_player.unkF2 == 7 &&
-                (d = func_800346A4(&D_800B4DC8->unk24, &D_800EC2A0_player.unk24),
-                 func_800346A4(&D_800B4DC8->unk24, (VECTOR *)D_800F5B04) < d)) {
+                (d = func_800346A4(&D_800B4DC8_curMonkey->unk24, &D_800EC2A0_player.unk24),
+                 func_800346A4(&D_800B4DC8_curMonkey->unk24, (VECTOR *)D_800F5B04) < d)) {
                 D_800B4DC4 = 1;
                 D_800B4DB8 = D_800F5B04 - 0x24;
             } else {
                 D_800B4DC4 = 0;
                 D_800B4DB8 = &D_800EC2A0_player;
             }
-            if (D_800B4DC8 != 0 && D_800B4DC8->unk7A != 2) {
-                if (D_800B4DC8->unkEA > 0xA8C) {
+            if (D_800B4DC8_curMonkey != 0 && D_800B4DC8_curMonkey->unk7A != 2) {
+                if (D_800B4DC8_curMonkey->unkEA > 0xA8C) {
                     func_8003ADBC();
-                } else if (D_800AEC40 % D_800AEC46 == D_800B4DC8->unk7B % D_800AEC46 && func_80033A0C() == 0) {
+                } else if (D_800AEC40 % D_800AEC46 == D_800B4DC8_curMonkey->unk7B % D_800AEC46 && func_80033A0C() == 0) {
                     func_8004088C();
                 }
                 func_80039B50();

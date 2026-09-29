@@ -1,8 +1,8 @@
 #include "ctx.h"
 typedef struct { u8 pad[0x60]; s16 unk60; s16 unk62; s16 unk64; } Obj;
-extern Obj *D_800B4DC8;
+extern Obj *D_800B4DC8_curMonkey;
 void func_80036BF0(s16 arg0) {
-    Obj *p = D_800B4DC8;
+    Obj *p = D_800B4DC8_curMonkey;
     p->unk60 = 0;
     p->unk62 = 0;
     p->unk64 = 0;

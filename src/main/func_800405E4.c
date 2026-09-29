@@ -28,7 +28,7 @@ typedef struct {
     s32 unk70;
 } Struct4DB8;
 
-extern Struct4DC8 *D_800B4DC8;
+extern Struct4DC8 *D_800B4DC8_curMonkey;
 extern Struct4DB0 *D_800B4DB0;
 extern Struct4DB8 *D_800B4DB8;
 extern u8 D_800B4DC4;
@@ -43,20 +43,20 @@ s32 func_800405E4(u32 arg0) {
     s32 ok;
 
     if (func_80033A0C() != 0) {
-        return D_800B4DC8->b28 = 1;
+        return D_800B4DC8_curMonkey->b28 = 1;
     }
     k = 1;
     if (D_800B4DC4 == 0) {
         k = D_800B4DB8->unk70 & 0xF;
     }
-    if (D_800B4DB0[D_800B4DC8->unk7C].unkC[k] > D_800B4DC8->unk20C || D_800B4DB0[D_800B4DC8->unk7C].unk1A > D_800B4DC8->unk20C) {
-        if (D_800B4DC8->unk78 == 3 || D_800B4DC8->unk78 == 8) {
-            return D_800B4DC8->b28 = D_800B4DC8->b29 = 1;
+    if (D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unkC[k] > D_800B4DC8_curMonkey->unk20C || D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unk1A > D_800B4DC8_curMonkey->unk20C) {
+        if (D_800B4DC8_curMonkey->unk78 == 3 || D_800B4DC8_curMonkey->unk78 == 8) {
+            return D_800B4DC8_curMonkey->b28 = D_800B4DC8_curMonkey->b29 = 1;
         }
         if (k == 7) {
-            return D_800B4DC8->b28 = 1;
+            return D_800B4DC8_curMonkey->b28 = 1;
         }
-        x = D_800B4DC8->unk21C;
+        x = D_800B4DC8_curMonkey->unk21C;
         flag = 0;
         switch (arg0) {
         case 0:
@@ -79,13 +79,13 @@ s32 func_800405E4(u32 arg0) {
             break;
         }
         if (ok) {
-            return D_800B4DC8->b28 = D_800B4DC8->b29 = func_80040214(flag);
+            return D_800B4DC8_curMonkey->b28 = D_800B4DC8_curMonkey->b29 = func_80040214(flag);
         }
-        D_800B4DC8->b29 = 0;
-        D_800B4DC8->b28 = 0;
+        D_800B4DC8_curMonkey->b29 = 0;
+        D_800B4DC8_curMonkey->b28 = 0;
         return 0;
     }
-    D_800B4DC8->b29 = 0;
-    D_800B4DC8->b28 = 0;
+    D_800B4DC8_curMonkey->b29 = 0;
+    D_800B4DC8_curMonkey->b28 = 0;
     return 0;
 }

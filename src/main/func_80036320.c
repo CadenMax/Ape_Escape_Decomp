@@ -15,7 +15,7 @@ typedef struct UnkB4DC8 {
     s32 unk248;
 } UnkB4DC8;
 
-extern UnkB4DC8 *D_800B4DC8;
+extern UnkB4DC8 *D_800B4DC8_curMonkey;
 extern UnkB4DB0 *D_800B4DB0;
 
 extern s32 func_80033240(s32 a);
@@ -28,7 +28,7 @@ void func_80036320(void) {
 
     func_80033240(1);
     val = func_80032E50();
-    p = D_800B4DC8;
+    p = D_800B4DC8_curMonkey;
     len = D_800B4DB0[p->unk7C].unkA;
     p->unk248 &= 0xFFF7FFFF;
     p->unk9A = (len * 2) - ((val * 2) % len);

@@ -29,7 +29,7 @@ typedef struct {
 } Actor;
 
 extern Actor *D_800B4DB8;
-extern Actor *D_800B4DC8;
+extern Actor *D_800B4DC8_curMonkey;
 extern void func_80034F18(u16 arg0, UVec *arg1);
 extern s16 func_800348EC(Vec3s *a, Vec3s *b);
 
@@ -38,19 +38,19 @@ void func_8003B554(s16 *arg0, s16 *arg1) {
     Vec3s sp18;
     UVec sp20;
 
-    sp18.x = D_800B4DB8->unk24 - D_800B4DC8->unk24;
-    sp18.y = D_800B4DB8->unk28 - D_800B4DC8->unk28;
-    sp18.z = D_800B4DB8->unk2C - D_800B4DC8->unk2C;
+    sp18.x = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->unk24;
+    sp18.y = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->unk28;
+    sp18.z = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->unk2C;
 
-    func_80034F18(D_800B4DC8->unkF2, &sp20);
-    sp10.x = sp20.vx - D_800B4DC8->unk24;
-    sp10.y = sp20.vy - D_800B4DC8->unk28;
-    sp10.z = sp20.vz - D_800B4DC8->unk2C;
+    func_80034F18(D_800B4DC8_curMonkey->unkF2, &sp20);
+    sp10.x = sp20.vx - D_800B4DC8_curMonkey->unk24;
+    sp10.y = sp20.vy - D_800B4DC8_curMonkey->unk28;
+    sp10.z = sp20.vz - D_800B4DC8_curMonkey->unk2C;
     *arg0 = func_800348EC(&sp18, &sp10);
 
-    func_80034F18(D_800B4DC8->unkF4, &sp20);
-    sp10.x = sp20.vx - D_800B4DC8->unk24;
-    sp10.y = sp20.vy - D_800B4DC8->unk28;
-    sp10.z = sp20.vz - D_800B4DC8->unk2C;
+    func_80034F18(D_800B4DC8_curMonkey->unkF4, &sp20);
+    sp10.x = sp20.vx - D_800B4DC8_curMonkey->unk24;
+    sp10.y = sp20.vy - D_800B4DC8_curMonkey->unk28;
+    sp10.z = sp20.vz - D_800B4DC8_curMonkey->unk2C;
     *arg1 = func_800348EC(&sp18, &sp10);
 }

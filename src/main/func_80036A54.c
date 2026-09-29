@@ -32,7 +32,7 @@ typedef struct {
     s16 unk172;
 } UnkB4DC8;
 
-extern UnkB4DC8 *D_800B4DC8;
+extern UnkB4DC8 *D_800B4DC8_curMonkey;
 
 extern s32 func_80033764(s32 a, s32 b);
 extern void func_800331D0();
@@ -43,23 +43,23 @@ extern s32 func_800303E0(s32 a);
 void func_80036A54(void) {
     s32 temp;
 
-    D_800B4DC8->unk78 = 0x31;
+    D_800B4DC8_curMonkey->unk78 = 0x31;
     func_800331D0();
 
-    D_800B4DC8->unk96 = 0;
-    D_800B4DC8->unk172 = 7;
-    D_800B4DC8->unk12C = D_800B4DC8->unk24;
-    D_800B4DC8->unk130 = D_800B4DC8->unk28;
-    D_800B4DC8->unk134 = D_800B4DC8->unk2C;
+    D_800B4DC8_curMonkey->unk96 = 0;
+    D_800B4DC8_curMonkey->unk172 = 7;
+    D_800B4DC8_curMonkey->unk12C = D_800B4DC8_curMonkey->unk24;
+    D_800B4DC8_curMonkey->unk130 = D_800B4DC8_curMonkey->unk28;
+    D_800B4DC8_curMonkey->unk134 = D_800B4DC8_curMonkey->unk2C;
 
-    D_800B4DC8->unk170 = (D_800B4DC8->unk16C[func_80032EA4()].unk2 -
-                          D_800B4DC8->unk16C[func_80032EA4()].unk0) + 1;
+    D_800B4DC8_curMonkey->unk170 = (D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk2 -
+                          D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk0) + 1;
 
     temp = func_800303E0(40000);
-    D_800B4DC8->unk144 = 0;
-    D_800B4DC8->unk13C = 0;
-    D_800B4DC8->unk128 = temp / 10;
-    D_800B4DC8->unk140 = D_800B4DC8->unk128 * 4;
+    D_800B4DC8_curMonkey->unk144 = 0;
+    D_800B4DC8_curMonkey->unk13C = 0;
+    D_800B4DC8_curMonkey->unk128 = temp / 10;
+    D_800B4DC8_curMonkey->unk140 = D_800B4DC8_curMonkey->unk128 * 4;
     func_80033764(0x47, 3);
     func_80038F20();
 }

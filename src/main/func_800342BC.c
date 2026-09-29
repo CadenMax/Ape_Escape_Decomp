@@ -15,7 +15,7 @@ typedef struct Struct800B4DC8 {
     u8 unk222;
 } Struct800B4DC8;
 
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern Struct800B4DC8 *D_800B4DB8;
 
 extern s32 func_80033764(s32 a, s32 b);
@@ -27,13 +27,13 @@ void func_800342BC(s16 arg0) {
     SVECTOR sp18;
     Struct800B4DC8 *p;
 
-    p = D_800B4DC8;
+    p = D_800B4DC8_curMonkey;
     p->unk96++;
     sp10.vx = p->unk24;
     sp10.vy = p->unk28 - 200;
     sp10.vz = p->unk2C;
     if (arg0 == 6) {
-        func_80059324(&sp10, D_800B4DC8, 10, func_80032E50() % 3);
+        func_80059324(&sp10, D_800B4DC8_curMonkey, 10, func_80032E50() % 3);
     } else {
         sp18.vx = D_800B4DB8->unk24 - p->unk24;
         sp18.vx = D_800B4DB8->unk28 - p->unk28;
@@ -41,6 +41,6 @@ void func_800342BC(s16 arg0) {
         func_80059324(&sp10, p, 5, (s32)&sp18);
     }
     func_80033764(0x49, 0);
-    D_800B4DC8->unk150 = 10;
-    D_800B4DC8->unk222--;
+    D_800B4DC8_curMonkey->unk150 = 10;
+    D_800B4DC8_curMonkey->unk222--;
 }

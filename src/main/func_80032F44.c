@@ -17,18 +17,18 @@ typedef struct Struct800B4DC8 {
 } Struct800B4DC8;
 
 extern Struct800B4DC0 *D_800B4DC0;
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern u16 func_80032E50(void);
 
 s32 func_80032F44(void) {
-    if (D_800B4DC8->unkD4 > 0) {
-        D_800B4DC8->unkD4--;
+    if (D_800B4DC8_curMonkey->unkD4 > 0) {
+        D_800B4DC8_curMonkey->unkD4--;
     }
-    if ((D_800B4DC0[D_800B4DC8->unkF2].unk0 & 0x100000) || (D_800B4DC8->unkD4 > 0)) {
+    if ((D_800B4DC0[D_800B4DC8_curMonkey->unkF2].unk0 & 0x100000) || (D_800B4DC8_curMonkey->unkD4 > 0)) {
         return 1;
     }
     if ((u16)(func_80032E50() % 100) < 3) {
-        D_800B4DC8->unkD4 = 4;
+        D_800B4DC8_curMonkey->unkD4 = 4;
         return 1;
     }
     return 0;

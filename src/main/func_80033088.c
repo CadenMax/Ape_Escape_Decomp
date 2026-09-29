@@ -5,7 +5,7 @@ typedef struct Struct800B4DC8 {
     u32 unk24C;
 } Struct800B4DC8;
 
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern void func_80072078(void *);
 extern void func_8007CE24(void *);
 
@@ -14,7 +14,7 @@ s32 func_80033088(void) {
     u32 flags;
     s32 ret;
 
-    sp = D_800B4DC8;
+    sp = D_800B4DC8_curMonkey;
     flags = sp->unk24C;
     if (((flags >> 1) & 1) == 0) {
         ret = 0;

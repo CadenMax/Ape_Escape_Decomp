@@ -8,7 +8,7 @@ typedef struct Struct800B4DC8 {
     s16 unk98;
 } Struct800B4DC8;
 
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 
 extern s32 func_80033764(s32 a, s32 b);
 extern void func_800331D0(void);
@@ -24,10 +24,10 @@ void func_8003F328(void) {
     s32 mode;
     s32 t;
 
-    D_800B4DC8->unk98--;
-    t = (u16) D_800B4DC8->unk98;
+    D_800B4DC8_curMonkey->unk98--;
+    t = (u16) D_800B4DC8_curMonkey->unk98;
     if ((t & 7) == 0) {
-        switch (D_800B4DC8->unk78) {
+        switch (D_800B4DC8_curMonkey->unk78) {
         case 0xE:
             mode = 2;
             break;
@@ -45,28 +45,28 @@ void func_8003F328(void) {
             break;
         }
         if (func_800405E4(mode) != 0) {
-            D_800B4DC8->unk79 = 1;
+            D_800B4DC8_curMonkey->unk79 = 1;
             if (func_800339AC() != 0) {
                 func_80033764(func_800356E0(), 0);
                 func_80037570();
             } else {
-                D_800B4DC8->unk79 = 1;
+                D_800B4DC8_curMonkey->unk79 = 1;
                 func_80035800();
             }
         }
     } else if ((s16) t < 0) {
-        switch (D_800B4DC8->unk78) {
+        switch (D_800B4DC8_curMonkey->unk78) {
         case 0xE:
-            D_800B4DC8->unk78 = 0xF;
+            D_800B4DC8_curMonkey->unk78 = 0xF;
             break;
         case 0x11:
-            D_800B4DC8->unk78 = 0x12;
+            D_800B4DC8_curMonkey->unk78 = 0x12;
             break;
         case 0x14:
-            D_800B4DC8->unk78 = 0x15;
+            D_800B4DC8_curMonkey->unk78 = 0x15;
             break;
         default:
-            D_800B4DC8->unk78 = 0x3C;
+            D_800B4DC8_curMonkey->unk78 = 0x3C;
             break;
         }
         func_800331D0();

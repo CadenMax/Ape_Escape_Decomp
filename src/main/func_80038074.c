@@ -7,7 +7,7 @@ typedef struct UnkB4DC0 {
 } UnkB4DC0;
 
 extern UnkB4DC0 *D_800B4DC0;
-extern u8 *D_800B4DC8;
+extern u8 *D_800B4DC8_curMonkey;
 
 extern s32 func_8003388C(s16, s16);
 extern s32 func_80037EAC(s16, s32);
@@ -18,7 +18,7 @@ void func_80038074(s16 arg0) {
     s32 i;
     s32 count;
 
-    p = D_800B4DC8;
+    p = D_800B4DC8_curMonkey;
     i = 0x31;
     q = p + i;
     do {

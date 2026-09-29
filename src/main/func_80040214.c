@@ -20,7 +20,7 @@ typedef struct Obj {
     s32 unk2C;
 } Obj;
 
-extern Monkey *D_800B4DC8;
+extern Monkey *D_800B4DC8_curMonkey;
 extern s32 D_800AEC40;
 extern u8 D_800B4DC4;
 extern Obj *D_800B4DB8;
@@ -56,7 +56,7 @@ s32 func_80040214(s32 mode) {
     s16 h;
     Monkey *m;
 
-    m = D_800B4DC8;
+    m = D_800B4DC8_curMonkey;
     if (m->unk20C < 0xFA) {
         return 1;
     }
@@ -72,20 +72,20 @@ s32 func_80040214(s32 mode) {
     }
     func_8002FB20(&D_800E7980);
     func_8002FB50(&D_800E7980);
-    dist = func_800345F4(&D_800B4DC8->unk24, &tp);
+    dist = func_800345F4(&D_800B4DC8_curMonkey->unk24, &tp);
     if (dist == 0) {
         return 1;
     }
     tx = tp.vx;
     ty = tp.vy;
-    my = D_800B4DC8->unk28 - 0x7D;
+    my = D_800B4DC8_curMonkey->unk28 - 0x7D;
     tz = tp.vz;
-    mx = D_800B4DC8->unk24;
-    mz = D_800B4DC8->unk2C;
+    mx = D_800B4DC8_curMonkey->unk24;
+    mz = D_800B4DC8_curMonkey->unk2C;
     if (tx == mx && tz == mz) {
         return 1;
     }
-    m = D_800B4DC8;
+    m = D_800B4DC8_curMonkey;
     flagY = abs(my - ty) < 100;
     flagXZ = abs(mx - tx) > abs(mz - tz);
     dy = my - ty;

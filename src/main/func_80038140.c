@@ -30,7 +30,7 @@ typedef struct Monkey {
 } Monkey;
 
 extern UnkB4DC0 *D_800B4DC0;
-extern Monkey *D_800B4DC8;
+extern Monkey *D_800B4DC8_curMonkey;
 extern Monkey *D_800B4DB8;
 
 extern s32 func_80033A0C(void);
@@ -59,13 +59,13 @@ s32 func_80038140(s32 arg0) {
     s32 v;
 
     if (func_80033A0C()) {
-        return func_8003388C(D_800B4DC8->unkF2, func_80032E50() % D_800B4DC0[D_800B4DC8->unkF2].unkB);
+        return func_8003388C(D_800B4DC8_curMonkey->unkF2, func_80032E50() % D_800B4DC0[D_800B4DC8_curMonkey->unkF2].unkB);
     }
     if (func_80032F44() != 0) {
         speed = func_8002FC40(0);
     } else if (func_800339AC()) {
         speed = func_8002FC40(func_80037D8C());
-    } else if ((D_800B4DC8->unk248 >> 26) & 1) {
+    } else if ((D_800B4DC8_curMonkey->unk248 >> 26) & 1) {
         speed = func_8002FC40(0x38);
     } else {
         speed = func_8002FC40(func_80037E0C());
@@ -73,44 +73,44 @@ s32 func_80038140(s32 arg0) {
     if (func_80033C20()) {
         speed <<= 1;
     }
-    vec.vx = D_800B4DB8->unk24 - D_800B4DC8->unk24;
-    vec.vy = D_800B4DB8->unk28 - D_800B4DC8->unk28;
-    vec.vz = D_800B4DB8->unk2C - D_800B4DC8->unk2C;
+    vec.vx = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->unk24;
+    vec.vy = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->unk28;
+    vec.vz = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->unk2C;
     best = -10000;
     bestIdx = -1;
-    func_80038074(D_800B4DC8->unkF2);
+    func_80038074(D_800B4DC8_curMonkey->unkF2);
     cnt = 0;
-    for (i = 0; i < D_800B4DC0[D_800B4DC8->unkF2].unkB; i++) {
-        id = func_8003388C(D_800B4DC8->unkF2, i);
-        if (id != D_800B4DC8->unkEC && D_800B4DC8->unk1DA[i] == 0) {
+    for (i = 0; i < D_800B4DC0[D_800B4DC8_curMonkey->unkF2].unkB; i++) {
+        id = func_8003388C(D_800B4DC8_curMonkey->unkF2, i);
+        if (id != D_800B4DC8_curMonkey->unkEC && D_800B4DC8_curMonkey->unk1DA[i] == 0) {
             list[cnt++] = id;
-            if (D_800B4DC0[id].unk14[D_800B4DC8->unk7B] > best) {
-                best = D_800B4DC0[id].unk14[D_800B4DC8->unk7B];
+            if (D_800B4DC0[id].unk14[D_800B4DC8_curMonkey->unk7B] > best) {
+                best = D_800B4DC0[id].unk14[D_800B4DC8_curMonkey->unk7B];
                 bestIdx = i;
                 bestId = id;
             }
         }
     }
-    own = D_800B4DC0[D_800B4DC8->unkF2].unk14[D_800B4DC8->unk7B];
+    own = D_800B4DC0[D_800B4DC8_curMonkey->unkF2].unk14[D_800B4DC8_curMonkey->unk7B];
     if (best == 0 && own == 0) {
-        if ((D_800B4DC8->unk248 >> 27) & 1) {
-            D_800B4DC8->unk248 &= ~0x08000000;
+        if ((D_800B4DC8_curMonkey->unk248 >> 27) & 1) {
+            D_800B4DC8_curMonkey->unk248 &= ~0x08000000;
         }
         return -1;
     }
     if (own < best || (s16)arg0 != 0) {
         if (bestIdx >= 0) {
-            if (D_800B4DC8->unk79 == 0 || func_80033A0C() != 0 || D_800B4DC8->unk78 == 0x3D ||
-                D_800B4DC8->unk176[bestIdx] < speed) {
+            if (D_800B4DC8_curMonkey->unk79 == 0 || func_80033A0C() != 0 || D_800B4DC8_curMonkey->unk78 == 0x3D ||
+                D_800B4DC8_curMonkey->unk176[bestIdx] < speed) {
                 return bestId;
             }
         }
-        for (i = 0; i < D_800B4DC0[D_800B4DC8->unkF2].unkB; i++) {
-            id = func_8003388C(D_800B4DC8->unkF2, i);
-            if (id != D_800B4DC8->unkEC && D_800B4DC8->unk1DA[i] == 0) {
-                v = D_800B4DC0[id].unk14[D_800B4DC8->unk7B];
+        for (i = 0; i < D_800B4DC0[D_800B4DC8_curMonkey->unkF2].unkB; i++) {
+            id = func_8003388C(D_800B4DC8_curMonkey->unkF2, i);
+            if (id != D_800B4DC8_curMonkey->unkEC && D_800B4DC8_curMonkey->unk1DA[i] == 0) {
+                v = D_800B4DC0[id].unk14[D_800B4DC8_curMonkey->unk7B];
                 if (own < v || (best == 0 && own == 0 && v == 0)) {
-                    if (D_800B4DC8->unk79 == 0 || D_800B4DC8->unk176[i] < speed) {
+                    if (D_800B4DC8_curMonkey->unk79 == 0 || D_800B4DC8_curMonkey->unk176[i] < speed) {
                         return id;
                     }
                 }

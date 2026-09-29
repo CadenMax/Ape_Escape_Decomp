@@ -16,7 +16,7 @@ typedef struct Struct800B4DC8 {
     s32 unk2C;
 } Struct800B4DC8;
 
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern Struct800E6840 D_800E6840[16];
 extern u8 D_800A49E0[];
 extern void func_800A3800(u8 *);
@@ -26,7 +26,7 @@ void func_80033764(s32 arg0, s16 arg1) {
     s32 i;
 
     i = 0;
-    q = D_800B4DC8;
+    q = D_800B4DC8_curMonkey;
     while (i < 0x10) {
         if (D_800E6840[i].unk4 < 0) {
             D_800E6840[i].unk0 = arg0;

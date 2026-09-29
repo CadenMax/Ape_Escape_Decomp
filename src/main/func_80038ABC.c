@@ -19,7 +19,7 @@ typedef struct Monkey {
     u8 unk1DA[16];
 } Monkey;
 
-extern Monkey *D_800B4DC8;
+extern Monkey *D_800B4DC8_curMonkey;
 extern Room *D_800B4DC0;
 
 extern s32 func_8002FC40(s32);
@@ -44,11 +44,11 @@ s32 func_80038ABC(s16 arg0, s16 arg1) {
     s16 v;
 
     lim = func_8002FC40(0x2AA);
-    func_80038074(D_800B4DC8->unkF2);
-    if (D_800B4DC8->unk79 == 0) {
-        for (i = 0; i < D_800B4DC0[(u16)D_800B4DC8->unkF2].unkB; i++) {
-            n = func_8003388C(D_800B4DC8->unkF2, i);
-            if (n != D_800B4DC8->unkEC && D_800B4DC8->unk1DA[i] != 1) {
+    func_80038074(D_800B4DC8_curMonkey->unkF2);
+    if (D_800B4DC8_curMonkey->unk79 == 0) {
+        for (i = 0; i < D_800B4DC0[(u16)D_800B4DC8_curMonkey->unkF2].unkB; i++) {
+            n = func_8003388C(D_800B4DC8_curMonkey->unkF2, i);
+            if (n != D_800B4DC8_curMonkey->unkEC && D_800B4DC8_curMonkey->unk1DA[i] != 1) {
                 goto pick1;
             }
         }
@@ -65,15 +65,15 @@ s32 func_80038ABC(s16 arg0, s16 arg1) {
     if (arg0 == 0 && func_8003518C() == 0) {
         goto noexit;
     }
-    func_8003AC74(D_800B4DC8->unkF2);
+    func_8003AC74(D_800B4DC8_curMonkey->unkF2);
     best = 0x2000;
     bi = -1;
-    for (i = 0; i < D_800B4DC0[(u16)D_800B4DC8->unkF2].unkB; i++) {
-        n = func_8003388C(D_800B4DC8->unkF2, i);
-        if (n == D_800B4DC8->unkEC || D_800B4DC8->unk1DA[i] == 1) {
+    for (i = 0; i < D_800B4DC0[(u16)D_800B4DC8_curMonkey->unkF2].unkB; i++) {
+        n = func_8003388C(D_800B4DC8_curMonkey->unkF2, i);
+        if (n == D_800B4DC8_curMonkey->unkEC || D_800B4DC8_curMonkey->unk1DA[i] == 1) {
             continue;
         }
-        v = D_800B4DC8->unk176[i];
+        v = D_800B4DC8_curMonkey->unk176[i];
         if (v < lim && func_80032E50() % 100 < 5) {
             goto rand_pick;
         }
@@ -90,12 +90,12 @@ decide:
         func_800350A0(bi);
         return 1;
     }
-    if (D_800B4DC0[(u16)D_800B4DC8->unkF2].unkB == 0) {
+    if (D_800B4DC0[(u16)D_800B4DC8_curMonkey->unkF2].unkB == 0) {
         return 0;
     }
-    for (i = 0; i < D_800B4DC0[(u16)D_800B4DC8->unkF2].unkB; i++) {
-        n = func_8003388C(D_800B4DC8->unkF2, i);
-        if (n != D_800B4DC8->unkEC && D_800B4DC8->unk1DA[i] != 1) {
+    for (i = 0; i < D_800B4DC0[(u16)D_800B4DC8_curMonkey->unkF2].unkB; i++) {
+        n = func_8003388C(D_800B4DC8_curMonkey->unkF2, i);
+        if (n != D_800B4DC8_curMonkey->unkEC && D_800B4DC8_curMonkey->unk1DA[i] != 1) {
             goto pick3;
         }
     }

@@ -18,16 +18,16 @@ typedef struct Struct800B4DC8 {
 
 extern s16 D_800B4DD8;
 extern Entry800B4DC0 *D_800B4DC0;
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 
 void func_80040810(void) {
     Struct800B4DC8 *p;
     s32 i;
 
     for (i = 0; i < D_800B4DD8; i++) {
-        D_800B4DC0[i].unk14[D_800B4DC8->unk7B] = 0;
+        D_800B4DC0[i].unk14[D_800B4DC8_curMonkey->unk7B] = 0;
     }
-    p = D_800B4DC8;
+    p = D_800B4DC8_curMonkey;
     p->unkEA = 0;
     p->unkE6 = -1;
     p->unk248 &= 0xF7FFFFFF;

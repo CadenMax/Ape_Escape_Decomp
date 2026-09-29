@@ -29,7 +29,7 @@ typedef struct Vec3i {
 } Vec3i;
 
 extern UnkB4DC0 *D_800B4DC0;
-extern UnkB4DC8 *D_800B4DC8;
+extern UnkB4DC8 *D_800B4DC8_curMonkey;
 extern UnkB4DC8 *D_800B4DB8;
 
 extern s32 func_8003388C(s16, s16);
@@ -42,14 +42,14 @@ void func_8003AC74(s16 arg0) {
     Vec3s b;
     s32 i;
 
-    a.x = D_800B4DB8->unk24 - D_800B4DC8->unk24;
-    a.y = D_800B4DB8->unk28 - D_800B4DC8->unk28;
-    a.z = D_800B4DB8->unk2C - D_800B4DC8->unk2C;
+    a.x = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->unk24;
+    a.y = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->unk28;
+    a.z = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->unk2C;
     for (i = 0; i < D_800B4DC0[arg0].unkB; i++) {
         func_80034F18(func_8003388C(arg0, i), &pos);
-        b.x = pos.x - D_800B4DC8->unk24;
-        b.y = pos.y - D_800B4DC8->unk28;
-        b.z = pos.z - D_800B4DC8->unk2C;
-        D_800B4DC8->unk176[i] = func_800348EC(&a, &b);
+        b.x = pos.x - D_800B4DC8_curMonkey->unk24;
+        b.y = pos.y - D_800B4DC8_curMonkey->unk28;
+        b.z = pos.z - D_800B4DC8_curMonkey->unk2C;
+        D_800B4DC8_curMonkey->unk176[i] = func_800348EC(&a, &b);
     }
 }

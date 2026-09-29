@@ -5,10 +5,10 @@ typedef struct {
     s32 value;
 } State;
 
-extern State *D_800B4DC8;
+extern State *D_800B4DC8_curMonkey;
 
 s32 func_80037D8C(void) {
-    s32 value = D_800B4DC8->value;
+    s32 value = D_800B4DC8_curMonkey->value;
 
     if (value < 800)
         return 50;

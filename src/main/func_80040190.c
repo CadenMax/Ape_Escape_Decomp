@@ -11,7 +11,7 @@ typedef struct Unk80B4DC8 {
     /* 0x64 */ s16 unk64;
 } Unk80B4DC8;
 
-extern Unk80B4DC8 *D_800B4DC8;
+extern Unk80B4DC8 *D_800B4DC8_curMonkey;
 extern Unk80B4DC8 *D_800B4DB8;
 
 extern s32 func_80033AEC(void);
@@ -25,7 +25,7 @@ void func_80040190(void) {
     Unk80B4DC8 *other;
 
     if (func_80033AEC() != 0) {
-        self = D_800B4DC8;
+        self = D_800B4DC8_curMonkey;
         other = D_800B4DB8;
         self->unk60 = other->unk24 - self->unk24;
         self->unk62 = 0;

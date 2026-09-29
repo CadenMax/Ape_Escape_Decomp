@@ -11,7 +11,7 @@ typedef struct UnkStruct8003FCF8 {
     s16 unkE4;
 } UnkStruct8003FCF8;
 
-extern UnkStruct8003FCF8 *D_800B4DC8;
+extern UnkStruct8003FCF8 *D_800B4DC8_curMonkey;
 extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void func_80035DF8(void);
 
@@ -20,13 +20,13 @@ void func_8003FCF8(void) {
     s32 temp;
     s32 res;
 
-    p = D_800B4DC8;
+    p = D_800B4DC8_curMonkey;
     temp = p->unkE4 + (p->unk92 * 6) * p->unk92;
     p->unk28 = temp;
     res = func_80043420(p->unk24, temp + 0x32, p->unk2C);
     if (res < p->unk28) {
         func_80035DF8();
-        D_800B4DC8->unk28 = res;
+        D_800B4DC8_curMonkey->unk28 = res;
     }
-    D_800B4DC8->unk92++;
+    D_800B4DC8_curMonkey->unk92++;
 }

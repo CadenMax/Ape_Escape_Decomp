@@ -41,7 +41,7 @@ typedef struct {
     u8 pad6[0x88 - 6];
 } Speed;
 
-extern Monkey *D_800B4DC8;
+extern Monkey *D_800B4DC8_curMonkey;
 extern Speed *D_800B4DB0;
 extern s32 D_800AEC40;
 
@@ -71,10 +71,10 @@ void func_8003B9E0(void) {
     s32 s;
 
     if (func_80033C54() != 0) {
-        D_800B4DC8->unk220 = 0x32;
+        D_800B4DC8_curMonkey->unk220 = 0x32;
         return;
     }
-    m1 = D_800B4DC8;
+    m1 = D_800B4DC8_curMonkey;
     if (m1->unk24C & 1) {
         m1->unk96++;
         n1 = m1->unk128;
@@ -90,13 +90,13 @@ void func_8003B9E0(void) {
             spd = D_800B4DB0[m1->unk7C].unk4 + D_800B4DB0[m1->unk7C].unk4 * (d << 2) / nn;
         }
         func_800A3820(&a, 0, 8);
-        a.vx = D_800B4DC8->unk24;
-        a.vy = D_800B4DC8->unk28;
-        a.vz = D_800B4DC8->unk2C;
+        a.vx = D_800B4DC8_curMonkey->unk24;
+        a.vy = D_800B4DC8_curMonkey->unk28;
+        a.vz = D_800B4DC8_curMonkey->unk2C;
         b = a;
         func_800A3820(&w, 0, 8);
-        w.vx = -D_800B4DC8->unk60 / 16;
-        w.vz = -D_800B4DC8->unk64 / 16;
+        w.vx = -D_800B4DC8_curMonkey->unk60 / 16;
+        w.vz = -D_800B4DC8_curMonkey->unk64 / 16;
         a = w;
         func_8006E13C(&b, &a, 0);
         goto apply;
@@ -115,9 +115,9 @@ void func_8003B9E0(void) {
         goto apply;
     }
     if (func_80033A0C() != 0) {
-        spd = D_800B4DB0[D_800B4DC8->unk7C].unk4;
+        spd = D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unk4;
     } else {
-        m2 = D_800B4DC8;
+        m2 = D_800B4DC8_curMonkey;
         if (m2->unk78 == 0x1E) {
             spd = 0x168;
             if ((m2->unk24C >> 2) & 1) {
@@ -137,9 +137,9 @@ void func_8003B9E0(void) {
             spd = func_8002FB70(D_800AEC40 * 6) * 50 / 4096 + 0xF0;
         } else if (m2->unk78 == 0x1A || m2->unk78 == 0x35) {
             if (func_80033A0C() != 0) {
-                spd = D_800B4DB0[D_800B4DC8->unk7C].unk4 * 2;
+                spd = D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unk4 * 2;
             } else {
-                spd = D_800B4DB0[D_800B4DC8->unk7C].unk2 * 80 / 100;
+                spd = D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unk2 * 80 / 100;
             }
         } else if (m2->unk79 == 1) {
             n3 = m2->unk20C;
@@ -148,7 +148,7 @@ void func_8003B9E0(void) {
             }
             ang = (n3 << 12) / 2400;
             s = func_8002FC40(ang) < 0 ? 0 : func_8002FC40(ang);
-            t16 = D_800B4DB0[D_800B4DC8->unk7C].unk4;
+            t16 = D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unk4;
             spd = t16 + t16 / 2 * s / 4096;
         } else {
             spd = 0;
@@ -159,12 +159,12 @@ void func_8003B9E0(void) {
     }
 post:
     if (func_80033C20() != 0) {
-        spd = D_800B4DB0[D_800B4DC8->unk7C].unk2 * 2;
-    } else if (D_800B4DC8->unk78 == 9) {
-        t16 = D_800B4DB0[D_800B4DC8->unk7C].unk4;
+        spd = D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unk2 * 2;
+    } else if (D_800B4DC8_curMonkey->unk78 == 9) {
+        t16 = D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unk4;
         spd = t16 / 2;
     }
-    m3 = D_800B4DC8;
+    m3 = D_800B4DC8_curMonkey;
     if (m3->unk120 > 0) {
         spd = spd * 40 / 100;
     } else if (m3->unk94 > 0) {
@@ -175,18 +175,18 @@ post:
         }
     }
 apply:
-    D_800B4DC8->unk70 = D_800B4DC8->unk68;
-    m4 = D_800B4DC8;
+    D_800B4DC8_curMonkey->unk70 = D_800B4DC8_curMonkey->unk68;
+    m4 = D_800B4DC8_curMonkey;
     if (m4->unk78 == 9) {
         m4->unk70.vz = 0;
         m4->unk70.vx = 0;
     }
-    m5 = D_800B4DC8;
+    m5 = D_800B4DC8_curMonkey;
     m5->unk70.vx = m5->unk70.vx * spd / 32768;
     m5->unk70.vy = m5->unk70.vy * spd / 32768;
     m5->unk70.vz = m5->unk70.vz * spd / 32768;
     if (m5->unk78 == 3 || m5->unk78 == 8 || m5->unk78 == 0xC || m5->unk78 == 0x24) {
-        D_800B4DC8->unk220 = spd * 74 / 100;
+        D_800B4DC8_curMonkey->unk220 = spd * 74 / 100;
     } else {
         m5->unk220 = spd;
     }

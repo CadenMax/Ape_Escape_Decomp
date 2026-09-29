@@ -24,7 +24,7 @@ typedef struct UnkB4DC8 {
     s32 unk248;
 } UnkB4DC8;
 
-extern UnkB4DC8 *D_800B4DC8;
+extern UnkB4DC8 *D_800B4DC8_curMonkey;
 
 extern void func_80038F20(s32);
 extern s32 func_80033240(s32 a);
@@ -39,28 +39,28 @@ s32 func_8003583C(void) {
     s32 temp;
     s16 angle;
 
-    prev = D_800B4DC8->unk78;
+    prev = D_800B4DC8_curMonkey->unk78;
     func_80033240(0x1E);
 
-    D_800B4DC8->unk8E = 0x3E8;
-    D_800B4DC8->unk230 = 0;
-    D_800B4DC8->unk248 |= 0x80000000;
-    D_800B4DC8->unk4A = -0x4000;
-    D_800B4DC8->unk248 &= 0xFEFFFFFF;
-    func_8003B8A0(D_800B4DC8->unkF4, D_800B4DC8->unkF2, sp20, D_800B4DC8);
+    D_800B4DC8_curMonkey->unk8E = 0x3E8;
+    D_800B4DC8_curMonkey->unk230 = 0;
+    D_800B4DC8_curMonkey->unk248 |= 0x80000000;
+    D_800B4DC8_curMonkey->unk4A = -0x4000;
+    D_800B4DC8_curMonkey->unk248 &= 0xFEFFFFFF;
+    func_8003B8A0(D_800B4DC8_curMonkey->unkF4, D_800B4DC8_curMonkey->unkF2, sp20, D_800B4DC8_curMonkey);
 
-    func_80034F18(D_800B4DC8->unkF2, &sp10);
-    D_800B4DC8->unk234 = sp10.vx;
-    D_800B4DC8->unk238 = sp10.vy;
+    func_80034F18(D_800B4DC8_curMonkey->unkF2, &sp10);
+    D_800B4DC8_curMonkey->unk234 = sp10.vx;
+    D_800B4DC8_curMonkey->unk238 = sp10.vy;
     angle = sp20[0];
     temp = sp10.vz;
-    D_800B4DC8->unk240 = angle;
-    D_800B4DC8->unk23C = temp;
+    D_800B4DC8_curMonkey->unk240 = angle;
+    D_800B4DC8_curMonkey->unk23C = temp;
     func_80038F20(temp);
 
     if ((prev == 0x1E) || (prev == 0x20)) {
         return 1;
     }
-    D_800B4DC8->unk15C = func_8008839C(1, 0x6050, D_800B4DC8->unk7C);
+    D_800B4DC8_curMonkey->unk15C = func_8008839C(1, 0x6050, D_800B4DC8_curMonkey->unk7C);
     return 1;
 }

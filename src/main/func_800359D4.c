@@ -7,9 +7,9 @@ typedef struct {
     u16 unk242;
 } Struct800B4DC8;
 
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 
 void func_800359D4(void) {
     func_80033240(0x34);
-    D_800B4DC8->unk242 = (u16) (D_800B4DC8->unk242 + 1);
+    D_800B4DC8_curMonkey->unk242 = (u16) (D_800B4DC8_curMonkey->unk242 + 1);
 }

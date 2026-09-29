@@ -9,7 +9,7 @@ typedef struct Unk800B4DC8 {
     u8 unk78;
 } Unk800B4DC8;
 
-extern Unk800B4DC8 *D_800B4DC8;
+extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 extern int abs(int);
 
 s32 func_80040BFC(VECTOR *arg0, VECTOR *arg1) {
@@ -22,11 +22,11 @@ s32 func_80040BFC(VECTOR *arg0, VECTOR *arg1) {
     s32 dx = x0 - x1;
     s32 dz = z0 - z1;
 
-    if (((dx == 0) && (dz == 0)) || (D_800B4DC8->unk78 == 9)) {
-        return D_800B4DC8->unk28;
+    if (((dx == 0) && (dz == 0)) || (D_800B4DC8_curMonkey->unk78 == 9)) {
+        return D_800B4DC8_curMonkey->unk28;
     }
     if (abs(dx) < abs(dz)) {
-        return y1 + (((y0 - y1) * (D_800B4DC8->unk2C - z1)) / dz);
+        return y1 + (((y0 - y1) * (D_800B4DC8_curMonkey->unk2C - z1)) / dz);
     }
-    return y1 + (((y0 - y1) * (D_800B4DC8->unk24 - x1)) / dx);
+    return y1 + (((y0 - y1) * (D_800B4DC8_curMonkey->unk24 - x1)) / dx);
 }

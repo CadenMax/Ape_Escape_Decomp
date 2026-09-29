@@ -15,7 +15,7 @@ typedef struct Unk80B4DC8 {
     s32 unk228;
 } Unk80B4DC8;
 
-extern Unk80B4DC8 *D_800B4DC8;
+extern Unk80B4DC8 *D_800B4DC8_curMonkey;
 extern s32 func_8003518C(void);
 extern void func_8003B094(s32, s32);
 extern void func_800378E0(void);
@@ -25,13 +25,13 @@ s32 func_8003FB64(void) {
         func_8003B094(1, 1);
         func_800378E0();
     } else {
-        if (D_800B4DC8->unk228 & 2) {
-            D_800B4DC8->unk28 += D_800B4DC8->unk72;
+        if (D_800B4DC8_curMonkey->unk228 & 2) {
+            D_800B4DC8_curMonkey->unk28 += D_800B4DC8_curMonkey->unk72;
         }
-        D_800B4DC8->unk24 += D_800B4DC8->unk70;
-        D_800B4DC8->unk2C += D_800B4DC8->unk74;
+        D_800B4DC8_curMonkey->unk24 += D_800B4DC8_curMonkey->unk70;
+        D_800B4DC8_curMonkey->unk2C += D_800B4DC8_curMonkey->unk74;
     }
-    if (D_800B4DC8->unk96 < 0x1E) {
-        D_800B4DC8->unk96 = D_800B4DC8->unk96 + 1;
+    if (D_800B4DC8_curMonkey->unk96 < 0x1E) {
+        D_800B4DC8_curMonkey->unk96 = D_800B4DC8_curMonkey->unk96 + 1;
     }
 }

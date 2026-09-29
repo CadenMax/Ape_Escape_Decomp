@@ -9,14 +9,14 @@ typedef struct {
     u16 unk2C;
 } StructC;
 
-extern StructC *D_800B4DC8;
+extern StructC *D_800B4DC8_curMonkey;
 extern void func_80069918(s32 arg0, void *arg1);
 
 void func_80039220(void) {
     u16 buf[3];
 
-    buf[0] = D_800B4DC8->unk24;
-    buf[1] = D_800B4DC8->unk28;
-    buf[2] = D_800B4DC8->unk2C;
+    buf[0] = D_800B4DC8_curMonkey->unk24;
+    buf[1] = D_800B4DC8_curMonkey->unk28;
+    buf[2] = D_800B4DC8_curMonkey->unk2C;
     func_80069918(0x14, buf);
 }

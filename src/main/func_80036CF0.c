@@ -23,7 +23,7 @@ typedef struct {
     u32 unk248;
 } UnkB4DC8;
 
-extern UnkB4DC8 *D_800B4DC8;
+extern UnkB4DC8 *D_800B4DC8_curMonkey;
 extern UnkB4DC0 *D_800B4DC0;
 
 extern void func_80035A10(void);
@@ -49,7 +49,7 @@ u8 func_80036CF0(void) {
     u8 ret;
     u8 c;
 
-    p = D_800B4DC8;
+    p = D_800B4DC8_curMonkey;
     ret = 1;
     if ((p->unk248 >> 22) & 1) {
         return 0;
@@ -60,7 +60,7 @@ u8 func_80036CF0(void) {
     } else if ((flags & 0x800) && (D_800B4DC0[p->unkF4].unk0 & 0x200)) {
         func_8003583C();
     } else {
-        p = D_800B4DC8;
+        p = D_800B4DC8_curMonkey;
         flags = p->unk228;
         if (flags & 0x20) {
             func_80035FDC();
@@ -90,12 +90,12 @@ u8 func_80036CF0(void) {
         } else if ((flags & 0x1000000) && p->unk78 == 0x3D) {
             func_8003614C();
         } else {
-            if (D_800B4DC8->unk78 == 3 && func_80033A0C() == 0) {
+            if (D_800B4DC8_curMonkey->unk78 == 3 && func_80033A0C() == 0) {
                 rnd = func_80032E50() % 100;
                 if (rnd < 10 &&
-                    (!(D_800B4DC0[D_800B4DC8->unkF2].unk0 & 1) ||
-                     !(D_800B4DC0[D_800B4DC8->unkF4].unk0 & 1)) &&
-                    (u32)(D_800B4DC8->unk218 - 300) < 501) {
+                    (!(D_800B4DC0[D_800B4DC8_curMonkey->unkF2].unk0 & 1) ||
+                     !(D_800B4DC0[D_800B4DC8_curMonkey->unkF4].unk0 & 1)) &&
+                    (u32)(D_800B4DC8_curMonkey->unk218 - 300) < 501) {
                     func_80035A9C();
                 } else {
                     ret = 0;
@@ -106,10 +106,10 @@ u8 func_80036CF0(void) {
         }
     }
     if (ret != 0 && func_80033C54() == 0) {
-        c = D_800B4DC8->unk78;
+        c = D_800B4DC8_curMonkey->unk78;
         if (c != 9 && c != 0x1A && c != 0x35 &&
-            !(D_800B4DC8->unk228 & 0x200) && func_80033A0C() == 0) {
-            D_800B4DC8->unkEC = -1;
+            !(D_800B4DC8_curMonkey->unk228 & 0x200) && func_80033A0C() == 0) {
+            D_800B4DC8_curMonkey->unkEC = -1;
         }
     }
     return ret;

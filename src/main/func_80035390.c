@@ -18,7 +18,7 @@ typedef struct Unk80035390 {
     u8 unk22E;
 } Unk80035390;
 
-extern Unk80035390 *D_800B4DC8;
+extern Unk80035390 *D_800B4DC8_curMonkey;
 extern void func_80034F18(u16 arg0, UVec *arg1);
 extern s32 func_8003475C(VECTOR *, VECTOR *);
 extern s32 func_800346A4(VECTOR *, VECTOR *);
@@ -30,8 +30,8 @@ void func_80035390(void) {
     s32 dist;
     s32 diff;
 
-    func_80034F18(D_800B4DC8->unkF2, (UVec *)&sp10);
-    func_80034F18(D_800B4DC8->unkF4, (UVec *)&sp20);
+    func_80034F18(D_800B4DC8_curMonkey->unkF2, (UVec *)&sp10);
+    func_80034F18(D_800B4DC8_curMonkey->unkF4, (UVec *)&sp20);
     dist = func_800346A4(&sp10, &sp20);
     diff = func_8003475C(&sp10, &sp20);
     if (dist != 0) {
@@ -39,12 +39,12 @@ void func_80035390(void) {
             goto ok;
         }
     }
-    D_800B4DC8->unk22E = 0;
+    D_800B4DC8_curMonkey->unk22E = 0;
     return;
 ok:
     if (sp20.vy > sp10.vy) {
-        D_800B4DC8->unk22E = 1;
+        D_800B4DC8_curMonkey->unk22E = 1;
         return;
     }
-    D_800B4DC8->unk22E = 2;
+    D_800B4DC8_curMonkey->unk22E = 2;
 }

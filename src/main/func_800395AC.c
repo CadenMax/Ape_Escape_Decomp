@@ -59,7 +59,7 @@ extern s32 D_800AEC3C;
 extern Monkey D_800E55C0_monkeys[8];
 extern void *D_800B4DB8;
 extern u8 D_800EC2A0_player[];
-extern s32 D_800E55B0[4];
+extern s32 D_800E55B0_nearMonkeys[4];
 extern s32 D_800A8B38_demoPlaying;
 extern s32 D_800B4DD0;
 extern Hdr *D_800B4DD4;
@@ -75,7 +75,7 @@ extern u16 D_800B4DE0;
 extern u8 *D_800B4DDC;
 extern s16 D_800B4DD8;
 extern s16 D_800AEC48;
-extern Monkey *D_800B4DC8;
+extern Monkey *D_800B4DC8_curMonkey;
 
 extern void func_80033728(void);
 extern void func_80032728(void *, s32);
@@ -86,7 +86,7 @@ extern void func_80043080(void);
 extern void func_80043110(s32);
 extern void func_8003A434(s16, s32, s32);
 extern void func_80033318(void);
-extern void func_800426E4(void);
+extern void Monkeys_SelectNearest_800426E4(void);
 
 void func_800395AC(void) {
     s32 i;
@@ -104,7 +104,7 @@ void func_800395AC(void) {
         func_80032728(&D_800E55C0_monkeys[i], 0x94);
     }
     for (i = 0; i < 4; i++) {
-        D_800E55B0[i] = 0;
+        D_800E55B0_nearMonkeys[i] = 0;
     }
     if (D_800A8B38_demoPlaying != 0 || func_80033A0C() != 0) {
         D_800B4DD0 = 0;
@@ -189,11 +189,11 @@ void func_800395AC(void) {
             data += D_800B4DC0[i].unkA * 2;
         }
         for (i = 0; i < D_800AEC48; i++) {
-            D_800B4DC8 = &D_800E55C0_monkeys[i];
+            D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
             func_8003A434(i, 0, 0);
         }
         func_80033318();
         D_800AEC46 = D_800EC410.unk818C > D_800AEC46 ? D_800AEC46 : D_800EC410.unk818C;
-        func_800426E4();
+        Monkeys_SelectNearest_800426E4();
     }
 }

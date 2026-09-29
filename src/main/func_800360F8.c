@@ -11,12 +11,12 @@ typedef struct {
     u16 unkF4;
 } Struct800B4DC8;
 
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern void func_800331D0();
 extern s32 func_80033764(s32 a, s32 b);
 
 void func_800360F8(void) {
-    Struct800B4DC8 *p = D_800B4DC8;
+    Struct800B4DC8 *p = D_800B4DC8_curMonkey;
 
     p->unkEC = p->unkF4;
     if (p->unk78 != 0x3D) {

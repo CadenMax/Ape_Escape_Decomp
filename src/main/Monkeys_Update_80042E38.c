@@ -33,7 +33,7 @@ extern s16 D_800AEC46;
 extern s16 D_800AECF0;
 extern s16 D_800AECF2;
 extern u8 D_800B4DB4;
-extern Monkey *D_800B4DC8;
+extern Monkey *D_800B4DC8_curMonkey;
 extern Monkey D_800E55C0_monkeys[];
 
 extern s32 func_80033A0C(void);
@@ -42,9 +42,13 @@ extern void func_800424F4(void);
 extern void func_80042B88(void);
 extern void func_8003A354(void);
 extern void func_800337E4(void);
-extern void func_800426E4(void);
+extern void Monkeys_SelectNearest_800426E4(void);
 
-s32 func_80042E38(void) {
+/* Per-frame monkey driver, called by Game_InGame. Walks the 8 slots of
+ * D_800E55C0_monkeys (setting D_800B4DC8_curMonkey), then, while the room has
+ * monkeys (D_800EC410+0x818C > 0), updates the near set and re-picks it with
+ * Monkeys_SelectNearest when the count changes or every 30 frames. */
+s32 Monkeys_Update_80042E38(void) {
     s16 i;
 
     D_800AEC3C++;
@@ -54,15 +58,15 @@ s32 func_80042E38(void) {
         D_800AEC40 = D_800EC410.unk0;
     }
     for (i = 0; i < 8; i++) {
-        D_800B4DC8 = &D_800E55C0_monkeys[i];
-        if (D_800B4DC8->unk248.b.f21 == 1) {
-            if (D_800B4DC8->unk7A != 4 || func_80033CA0() == 0) {
-                D_800B4DC8->unk154 = -1;
-                D_800B4DC8->unk248.w &= ~0x200000;
+        D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
+        if (D_800B4DC8_curMonkey->unk248.b.f21 == 1) {
+            if (D_800B4DC8_curMonkey->unk7A != 4 || func_80033CA0() == 0) {
+                D_800B4DC8_curMonkey->unk154 = -1;
+                D_800B4DC8_curMonkey->unk248.w &= ~0x200000;
             }
         }
-        if (D_800B4DC8->unk158 > 0) {
-            D_800B4DC8->unk158--;
+        if (D_800B4DC8_curMonkey->unk158 > 0) {
+            D_800B4DC8_curMonkey->unk158--;
         }
     }
     if (D_800B4DB4 == 0 && D_800EC410.unk818C > 0) {
@@ -73,7 +77,7 @@ s32 func_80042E38(void) {
         func_8003A354();
         func_800337E4();
         if (D_800AECF0 != D_800EC410.unk818C || D_800AECF2 != D_800AEC46 || D_800AEC40 % 30 == 0) {
-            func_800426E4();
+            Monkeys_SelectNearest_800426E4();
         }
         D_800AECF0 = D_800EC410.unk818C;
         D_800AECF2 = D_800AEC46;

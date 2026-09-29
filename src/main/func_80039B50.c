@@ -9,7 +9,7 @@ typedef struct Struct800B4DC8 {
     s32 unk21C;
 } Struct800B4DC8;
 
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern Struct800B4DC8 *D_800B4DB8;
 
 extern s32 func_80033B30(void);
@@ -21,6 +21,6 @@ void func_80039B50(void) {
     if (func_80033B30() == 0) {
         func_80035494();
     }
-    D_800B4DC8->unk20C = func_800346A4(&D_800B4DC8->unk24, &D_800B4DB8->unk24);
-    D_800B4DC8->unk21C = func_8003457C();
+    D_800B4DC8_curMonkey->unk20C = func_800346A4(&D_800B4DC8_curMonkey->unk24, &D_800B4DB8->unk24);
+    D_800B4DC8_curMonkey->unk21C = func_8003457C();
 }

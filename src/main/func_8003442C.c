@@ -13,7 +13,7 @@ typedef struct Struct800B4DC8 {
     /* 0x222 */ u8 unk222;
 } Struct800B4DC8;
 
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern Struct800B4DC8 *D_800B4DB8;
 
 extern s32 func_80059324(SVECTOR *a, Struct800B4DC8 *b, s32 c, SVECTOR *d);
@@ -23,14 +23,14 @@ void func_8003442C(void) {
     SVECTOR sp10;
     SVECTOR sp18;
 
-    D_800B4DC8->unk96 = D_800B4DC8->unk96 + 1;
-    sp10.vx = D_800B4DC8->unk24;
-    sp10.vy = D_800B4DC8->unk28 + 0xC8;
-    sp10.vz = D_800B4DC8->unk2C;
-    sp18.vx = D_800B4DB8->unk24 - D_800B4DC8->unk24;
-    sp18.vx = D_800B4DB8->unk28 - D_800B4DC8->unk28;
-    sp18.vx = D_800B4DB8->unk2C - D_800B4DC8->unk2C;
-    func_80059324(&sp10, D_800B4DC8, 8, &sp18);
+    D_800B4DC8_curMonkey->unk96 = D_800B4DC8_curMonkey->unk96 + 1;
+    sp10.vx = D_800B4DC8_curMonkey->unk24;
+    sp10.vy = D_800B4DC8_curMonkey->unk28 + 0xC8;
+    sp10.vz = D_800B4DC8_curMonkey->unk2C;
+    sp18.vx = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->unk24;
+    sp18.vx = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->unk28;
+    sp18.vx = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->unk2C;
+    func_80059324(&sp10, D_800B4DC8_curMonkey, 8, &sp18);
     func_80033764(0x49, 0);
-    D_800B4DC8->unk222 = D_800B4DC8->unk222 - 1;
+    D_800B4DC8_curMonkey->unk222 = D_800B4DC8_curMonkey->unk222 - 1;
 }

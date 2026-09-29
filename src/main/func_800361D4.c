@@ -26,7 +26,7 @@ extern s32 func_80033A0C(void);
 extern s32 func_80033B30(void);
 extern Unk800B4DB0 *D_800B4DB0;
 extern Unk800B4DB8 *D_800B4DB8;
-extern Unk800B4DC8 *D_800B4DC8;
+extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 
 s32 func_800361D4(void) {
     s32 flag;
@@ -35,20 +35,20 @@ s32 func_800361D4(void) {
         return 0;
     }
     if (func_80033B30() != 0) {
-        if (((D_800B4DC8->unk248 >> 19) & 1) != 0) {
+        if (((D_800B4DC8_curMonkey->unk248 >> 19) & 1) != 0) {
             return 0;
         }
     }
     flag = (D_800B4DB8->unk70 & 0xF) < 2U;
     if (flag != 0) {
-        if (D_800B4DC8->unk20C < D_800B4DB0[D_800B4DC8->unk7C].unkC[flag]) {
+        if (D_800B4DC8_curMonkey->unk20C < D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unkC[flag]) {
             return 1;
         }
     }
-    if (D_800B4DC8->unk78 == 0x33) {
-        if (D_800B4DC8->unk20C < D_800B4DB0[D_800B4DC8->unk7C].unkC[7] * 3) {
+    if (D_800B4DC8_curMonkey->unk78 == 0x33) {
+        if (D_800B4DC8_curMonkey->unk20C < D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unkC[7] * 3) {
             return 1;
         }
     }
-    return D_800B4DC8->unk20C < D_800B4DB0[D_800B4DC8->unk7C].unkC[7];
+    return D_800B4DC8_curMonkey->unk20C < D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unkC[7];
 }

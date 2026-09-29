@@ -10,19 +10,19 @@ typedef struct Struct800B4DC8 {
     u16 unkE4;
 } Struct800B4DC8;
 
-extern Struct800B4DC8 *D_800B4DC8;
+extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern void func_800331D0(s32);
 extern void func_80036B98(void);
 
 void func_80036480(void) {
     Struct800B4DC8 *p;
 
-    p = D_800B4DC8;
+    p = D_800B4DC8_curMonkey;
     if (p->unk78 != 0x2A) {
         p->unk78 = 0x2A;
         func_800331D0(0x2A);
-        D_800B4DC8->unkE3 = 0;
-        p = D_800B4DC8;
+        D_800B4DC8_curMonkey->unkE3 = 0;
+        p = D_800B4DC8_curMonkey;
         p->unkE4 = p->unk28;
         func_80036B98();
     }

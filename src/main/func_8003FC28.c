@@ -17,17 +17,17 @@ typedef struct UnkStruct800B4DC8 {
     s32 unk228;
 } UnkStruct800B4DC8;
 
-extern UnkStruct800B4DC8 *D_800B4DC8;
+extern UnkStruct800B4DC8 *D_800B4DC8_curMonkey;
 extern void func_80036194(void);
 
 void func_8003FC28(void) {
-    D_800B4DC8->unk96++;
-    if (D_800B4DC8->unk96 < D_800B4DC8->unk128) {
-        if (D_800B4DC8->unk228 & 2) {
-            D_800B4DC8->unk28 += D_800B4DC8->unk72;
+    D_800B4DC8_curMonkey->unk96++;
+    if (D_800B4DC8_curMonkey->unk96 < D_800B4DC8_curMonkey->unk128) {
+        if (D_800B4DC8_curMonkey->unk228 & 2) {
+            D_800B4DC8_curMonkey->unk28 += D_800B4DC8_curMonkey->unk72;
         }
-        D_800B4DC8->unk24 += D_800B4DC8->unk70;
-        D_800B4DC8->unk2C += D_800B4DC8->unk74;
+        D_800B4DC8_curMonkey->unk24 += D_800B4DC8_curMonkey->unk70;
+        D_800B4DC8_curMonkey->unk2C += D_800B4DC8_curMonkey->unk74;
     } else {
         func_80036194();
     }

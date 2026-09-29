@@ -17,7 +17,7 @@ typedef struct UnkB4DC8 {
     u32 unk248;
 } UnkB4DC8;
 
-extern UnkB4DC8 *D_800B4DC8;
+extern UnkB4DC8 *D_800B4DC8_curMonkey;
 extern s32 func_80033240(s32 a);
 extern void func_80087AF8(s32, Vec16_3 *);
 
@@ -25,12 +25,12 @@ void func_80035DF8(void) {
     Vec16_3 sp10;
     UnkB4DC8 *p;
 
-    p = D_800B4DC8;
+    p = D_800B4DC8_curMonkey;
     func_80033240(0x30);
     if (!((p->unk248 >> 0x15) & 1)) {
-        sp10.x = D_800B4DC8->unk24;
-        sp10.y = D_800B4DC8->unk28;
-        sp10.z = D_800B4DC8->unk2C;
+        sp10.x = D_800B4DC8_curMonkey->unk24;
+        sp10.y = D_800B4DC8_curMonkey->unk28;
+        sp10.z = D_800B4DC8_curMonkey->unk2C;
         func_80087AF8(0x4E, &sp10);
         p->unk158 = 0x32;
         p->unk248 |= 0x200000;

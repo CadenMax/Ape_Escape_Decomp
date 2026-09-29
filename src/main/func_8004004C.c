@@ -20,7 +20,7 @@ typedef struct Vec3i {
 } Vec3i;
 
 extern UnkB4DC0 *D_800B4DC0;
-extern UnkB4DC8 *D_800B4DC8;
+extern UnkB4DC8 *D_800B4DC8_curMonkey;
 extern s16 D_800B4DD8;
 
 extern s32 func_80033A5C(void);
@@ -44,7 +44,7 @@ void func_8004004C(void) {
         for (i = 0; i < D_800B4DD8; i++) {
             if (D_800B4DC0[i].unk0 & 0x2000) {
                 func_80034F18(i, &pos);
-                d = func_800346A4(&D_800B4DC8->unk24, &pos);
+                d = func_800346A4(&D_800B4DC8_curMonkey->unk24, &pos);
                 if (min > d) {
                     best = i;
                     min = d;
@@ -52,7 +52,7 @@ void func_8004004C(void) {
             }
         }
         func_800350A0(best);
-        func_8003B694(D_800B4DC8->unkF4 = func_8003388C(best, 0), D_800B4DC8->unkF2);
+        func_8003B694(D_800B4DC8_curMonkey->unkF4 = func_8003388C(best, 0), D_800B4DC8_curMonkey->unkF2);
         if (func_80040DB0(best) == 0) {
             func_80037570();
         }

@@ -13,12 +13,12 @@ typedef struct {
     UnkEntry800330E8 *unk16C;
 } UnkStruct800330E8;
 
-extern UnkStruct800330E8 *D_800B4DC8;
+extern UnkStruct800330E8 *D_800B4DC8_curMonkey;
 extern int func_80032EA4(void);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 void func_800330E8(void) {
-    D_800B4DC8->unk5C++;
-    D_800B4DC8->unk5C = MIN(D_800B4DC8->unk5C, D_800B4DC8->unk16C[func_80032EA4()].unk02 + 1);
+    D_800B4DC8_curMonkey->unk5C++;
+    D_800B4DC8_curMonkey->unk5C = MIN(D_800B4DC8_curMonkey->unk5C, D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk02 + 1);
 }

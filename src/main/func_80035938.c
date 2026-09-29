@@ -26,7 +26,7 @@ typedef struct UnkEC410 {
     s32 unk8248;
 } UnkEC410;
 
-extern UnkB4DC8 *D_800B4DC8;
+extern UnkB4DC8 *D_800B4DC8_curMonkey;
 extern UnkB4DD4 *D_800B4DD4;
 extern UnkEC410 D_800EC410;
 
@@ -38,9 +38,9 @@ void func_80035938(s16 arg0) {
     s16 sp18;
     UnkB4DC8 *p;
 
-    D_800B4DC8->unk78 = 0x32;
-    func_80034C28(arg0, &D_800B4DC8->unk242, &sp18, &D_800B4DC8->unk244, &D_800B4DC8->unk246);
-    p = D_800B4DC8;
+    D_800B4DC8_curMonkey->unk78 = 0x32;
+    func_80034C28(arg0, &D_800B4DC8_curMonkey->unk242, &sp18, &D_800B4DC8_curMonkey->unk244, &D_800B4DC8_curMonkey->unk246);
+    p = D_800B4DC8_curMonkey;
     p->unk18 = D_800EC410.unk81C0;
     p->unk16C = D_800EC410.unk8248 + D_800B4DD4->unk1C;
     p->unk248 = 0;

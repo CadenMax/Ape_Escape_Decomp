@@ -10,12 +10,12 @@ typedef struct {
     u16 unk24;
 } StructB;
 
-extern StructA *D_800B4DC8;
+extern StructA *D_800B4DC8_curMonkey;
 extern StructB *func_800721D0(s32 arg0);
 
 s32 func_800412A0(void) {
     StructB *v;
 
-    v = func_800721D0(D_800B4DC8->unk50 & 0xFFF);
+    v = func_800721D0(D_800B4DC8_curMonkey->unk50 & 0xFFF);
     return v->unk24 & 0xF0;
 }

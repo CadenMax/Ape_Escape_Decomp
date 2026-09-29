@@ -9,11 +9,11 @@ typedef struct Unk800B4DC8 {
     u16 unkF4;
 } Unk800B4DC8;
 
-extern Unk800B4DC8 *D_800B4DC8;
+extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 extern void func_800331D0(s32);
 
 void func_80036194(void) {
-    Unk800B4DC8 *p = D_800B4DC8;
+    Unk800B4DC8 *p = D_800B4DC8_curMonkey;
 
     if (p->unk78 != 0x3F) {
         p->unk78 = 0x3F;

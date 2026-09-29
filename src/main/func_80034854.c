@@ -14,7 +14,7 @@ typedef struct Unk800B4DC8 {
     u8 unk78;
 } Unk800B4DC8;
 
-extern Unk800B4DC8 *D_800B4DC8;
+extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 
 extern void func_800347F8(void);
 extern s32 func_80033C54(void);
@@ -29,13 +29,13 @@ void func_80034854(void) {
     if (func_80033C54() != 0) {
         return;
     }
-    if (D_800B4DC8->unk78 == 9) {
+    if (D_800B4DC8_curMonkey->unk78 == 9) {
         return;
     }
     if (func_80033C00() != 0) {
         return;
     }
-    p = D_800B4DC8;
+    p = D_800B4DC8_curMonkey;
     state = p->unk78;
     if (state == 0x29 || state == 0x2B) {
         return;

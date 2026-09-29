@@ -19,7 +19,7 @@ typedef struct {
     u32 unk4;
 } StructAEA20;
 
-extern Monkey *D_800B4DC8;
+extern Monkey *D_800B4DC8_curMonkey;
 extern StructAEA20 D_800AEA20[];
 extern MATRIX D_800F47F0[];
 
@@ -36,10 +36,10 @@ void func_80039C58(void) {
     s32 b;
 
     r = func_80039BB0();
-    if (D_800B4DC8->unk14C != r) {
-        D_800B4DC8->unk150 = 10;
+    if (D_800B4DC8_curMonkey->unk14C != r) {
+        D_800B4DC8_curMonkey->unk150 = 10;
     }
-    D_800B4DC8->unk14C = r;
+    D_800B4DC8_curMonkey->unk14C = r;
     switch (r) {
     case 0x1C0:
         a = 1;
@@ -52,14 +52,14 @@ void func_80039C58(void) {
         a = 0;
         break;
     }
-    if (D_800B4DC8->unk150 > 0 || ((D_800AEA20[D_800B4DC8->unk78].unk4 >> 3) & 1)) {
+    if (D_800B4DC8_curMonkey->unk150 > 0 || ((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 3) & 1)) {
         b = 1;
     } else if (func_80033CA0() != 0 || func_80033B30() != 0) {
         b = 1;
     } else {
         b = 0;
     }
-    switch (D_800B4DC8->unkD5) {
+    switch (D_800B4DC8_curMonkey->unkD5) {
     case 0:
     case 1:
     case 2:
@@ -72,16 +72,16 @@ void func_80039C58(void) {
         v.vz += D_800F47F0[6].t[2];
         break;
     case 3:
-        v.vx = D_800B4DC8->unk24;
-        v.vy = D_800B4DC8->unk28 + 10;
-        v.vz = D_800B4DC8->unk2C;
+        v.vx = D_800B4DC8_curMonkey->unk24;
+        v.vy = D_800B4DC8_curMonkey->unk28 + 10;
+        v.vz = D_800B4DC8_curMonkey->unk2C;
         break;
     default:
-        v.vx = D_800B4DC8->unk24;
-        v.vy = D_800B4DC8->unk28;
-        v.vz = D_800B4DC8->unk2C;
+        v.vx = D_800B4DC8_curMonkey->unk24;
+        v.vy = D_800B4DC8_curMonkey->unk28;
+        v.vz = D_800B4DC8_curMonkey->unk2C;
         break;
     }
     func_8006AC50(&v, a, b);
-    D_800B4DC8->unk150--;
+    D_800B4DC8_curMonkey->unk150--;
 }

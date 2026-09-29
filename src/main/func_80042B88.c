@@ -33,8 +33,8 @@ typedef struct {
     u16 unk12E;
 } Unk800F4410;
 
-extern Monkey *D_800B4DC8;
-extern Monkey *D_800E55B0[];
+extern Monkey *D_800B4DC8_curMonkey;
+extern Monkey *D_800E55B0_nearMonkeys[];
 extern Unk800F4410 D_800F4410;
 extern u8 D_800AEC38;
 extern u32 D_800AEC40;
@@ -56,22 +56,22 @@ void func_80042B88(void) {
     s16 i;
 
     for (i = 0; i < 4; i++) {
-        D_800B4DC8 = m = D_800E55B0[i];
+        D_800B4DC8_curMonkey = m = D_800E55B0_nearMonkeys[i];
         if (((m->unk248 & 0x40030000) == 0x40020000 && (m->unkF0 > 0 || m->unkF0 >= m->unk128)) ||
             m->unk248 < 0 || (m->unk228 & 0x4000) || m == 0 || m->unk7A == 2 || func_80039404() != 0) {
-            if (D_800F4410.unk12E == 0x24 && D_800B4DC8->unk160 != -1) {
-                func_800881A8(0x602D, D_800B4DC8->unk160);
-                D_800B4DC8->unk160 = -1;
+            if (D_800F4410.unk12E == 0x24 && D_800B4DC8_curMonkey->unk160 != -1) {
+                func_800881A8(0x602D, D_800B4DC8_curMonkey->unk160);
+                D_800B4DC8_curMonkey->unk160 = -1;
             }
         } else {
             if (D_800AEC38 == 2) {
-                func_8008C4A0(D_800B4DC8->unk80, D_800B4DC8->unk82);
-                func_8008CCDC(D_800A4C9C, D_800B4DC8->unk7C);
+                func_8008C4A0(D_800B4DC8_curMonkey->unk80, D_800B4DC8_curMonkey->unk82);
+                func_8008CCDC(D_800A4C9C, D_800B4DC8_curMonkey->unk7C);
             }
-            if ((D_800AEC40 + D_800B4DC8->unk7B) % 3 == 0) {
+            if ((D_800AEC40 + D_800B4DC8_curMonkey->unk7B) % 3 == 0) {
                 func_8003A35C();
             }
-            m = D_800B4DC8;
+            m = D_800B4DC8_curMonkey;
             if (m->unk78 == 0x1E || m->unk78 == 0x20) {
                 D_800F4BF0[0].vx = 0;
                 D_800F4BF0[0].vy = 0;
@@ -85,10 +85,10 @@ void func_80042B88(void) {
             } else {
                 func_80014E54();
             }
-            if (D_800B4DC8->unk168 != 0) {
-                func_8001F624(&D_800B4DC8->unk24,
-                              func_80043420(D_800B4DC8->unk24, D_800B4DC8->unk28, D_800B4DC8->unk2C),
-                              D_800B4DC8->unk168, *(s32 *)0x1F8003FC);
+            if (D_800B4DC8_curMonkey->unk168 != 0) {
+                func_8001F624(&D_800B4DC8_curMonkey->unk24,
+                              func_80043420(D_800B4DC8_curMonkey->unk24, D_800B4DC8_curMonkey->unk28, D_800B4DC8_curMonkey->unk2C),
+                              D_800B4DC8_curMonkey->unk168, *(s32 *)0x1F8003FC);
             }
             func_80039EF4();
         }

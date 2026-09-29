@@ -57,7 +57,7 @@ typedef struct {
     s8 unk222;
 } StructMain;
 
-extern StructMain *D_800B4DC8;
+extern StructMain *D_800B4DC8_curMonkey;
 extern Slot *D_800B4DB0;
 extern Struct8 D_800AEC94[];
 extern Struct8 D_800AEA20[];
@@ -76,39 +76,39 @@ s32 func_8003712C(s16 arg0) {
     u16 rnd;
 
     if (arg0 == 1) {
-        if (D_800B4DC8->unk174 != 0) {
+        if (D_800B4DC8_curMonkey->unk174 != 0) {
             return 0;
         }
     }
 
-    e = (Entry *)(D_800B4DC8->unk7C * 0x88 + (u32)D_800B4DB0 + arg0 * 8);
+    e = (Entry *)(D_800B4DC8_curMonkey->unk7C * 0x88 + (u32)D_800B4DB0 + arg0 * 8);
     if (e->unk1E == 0) {
         return 0;
     }
-    if (D_800B4DC8->unk20C < e->unk22) {
+    if (D_800B4DC8_curMonkey->unk20C < e->unk22) {
         return 0;
     }
-    if (e->unk24 < D_800B4DC8->unk20C) {
+    if (e->unk24 < D_800B4DC8_curMonkey->unk20C) {
         return 0;
     }
 
     rnd = func_80032E50() % 100;
     if (rnd < func_80037088(arg0)) {
         cfg = &D_800AEC94[arg0];
-        D_800B4DC8->unk222 = cfg->unk0 * D_800B4DB0[D_800B4DC8->unk7C].entries[arg0].unk0;
+        D_800B4DC8_curMonkey->unk222 = cfg->unk0 * D_800B4DB0[D_800B4DC8_curMonkey->unk7C].entries[arg0].unk0;
         if (arg0 == 1) {
-            D_800B4DC8->unk174 = 0x5A;
+            D_800B4DC8_curMonkey->unk174 = 0x5A;
         }
         if (func_800339EC() == 0) {
-            D_800B4DC8->unk78 = cfg->unk1;
-            if (((D_800AEA20[D_800B4DC8->unk78].unk4 >> 2) & 1) == 0) {
-                D_800B4DC8->unk96 = 0;
-                D_800B4DC8->unk128 = 0xC;
+            D_800B4DC8_curMonkey->unk78 = cfg->unk1;
+            if (((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 2) & 1) == 0) {
+                D_800B4DC8_curMonkey->unk96 = 0;
+                D_800B4DC8_curMonkey->unk128 = 0xC;
             }
             func_800331D0();
             if (arg0 == 0 || arg0 == 5) {
-                D_800B4DC8->unk5C = D_800B4DC8->unk16C[func_80032EA4()].unk0 + 4;
-                D_800B4DC8->unk7E = D_800B4DC8->unk16C[func_80032EA4()].unk0;
+                D_800B4DC8_curMonkey->unk5C = D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk0 + 4;
+                D_800B4DC8_curMonkey->unk7E = D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk0;
             }
             if (arg0 != 7) {
                 return 1;

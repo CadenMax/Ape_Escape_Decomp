@@ -27,7 +27,7 @@ typedef struct Monkey {
     VECTOR unk13C;
 } Monkey;
 
-extern Monkey *D_800B4DC8;
+extern Monkey *D_800B4DC8_curMonkey;
 
 extern void func_80034F18(s32, VECTOR *);
 extern void func_800331D0(void);
@@ -54,21 +54,21 @@ void func_800364DC(void) {
     s32 p;
     s32 q;
 
-    func_80034F18(D_800B4DC8->unkF4, &v);
-    D_800B4DC8->unk60 = -v.vx + D_800B4DC8->unkBC;
-    D_800B4DC8->unk62 = 0;
-    D_800B4DC8->unk64 = D_800B4DC8->unkC4 - v.vz;
-    D_800B4DC8->unk96 = 0;
+    func_80034F18(D_800B4DC8_curMonkey->unkF4, &v);
+    D_800B4DC8_curMonkey->unk60 = -v.vx + D_800B4DC8_curMonkey->unkBC;
+    D_800B4DC8_curMonkey->unk62 = 0;
+    D_800B4DC8_curMonkey->unk64 = D_800B4DC8_curMonkey->unkC4 - v.vz;
+    D_800B4DC8_curMonkey->unk96 = 0;
     func_800331D0();
-    D_800B4DC8->unk12C.vx = D_800B4DC8->unk24.vx;
-    D_800B4DC8->unk12C.vy = D_800B4DC8->unk24.vy;
-    D_800B4DC8->unk12C.vz = D_800B4DC8->unk24.vz;
-    func_80034F18(D_800B4DC8->unkF2, &v);
-    dy = D_800B4DC8->unk24.vy - v.vy;
-    D_800B4DC8->unk68 = v.vx - D_800B4DC8->unk24.vx;
-    D_800B4DC8->unk6A = 0;
-    D_800B4DC8->unk6C = v.vz - D_800B4DC8->unk24.vz;
-    h = (u16)func_8003475C(&v, &D_800B4DC8->unk24);
+    D_800B4DC8_curMonkey->unk12C.vx = D_800B4DC8_curMonkey->unk24.vx;
+    D_800B4DC8_curMonkey->unk12C.vy = D_800B4DC8_curMonkey->unk24.vy;
+    D_800B4DC8_curMonkey->unk12C.vz = D_800B4DC8_curMonkey->unk24.vz;
+    func_80034F18(D_800B4DC8_curMonkey->unkF2, &v);
+    dy = D_800B4DC8_curMonkey->unk24.vy - v.vy;
+    D_800B4DC8_curMonkey->unk68 = v.vx - D_800B4DC8_curMonkey->unk24.vx;
+    D_800B4DC8_curMonkey->unk6A = 0;
+    D_800B4DC8_curMonkey->unk6C = v.vz - D_800B4DC8_curMonkey->unk24.vz;
+    h = (u16)func_8003475C(&v, &D_800B4DC8_curMonkey->unk24);
     if (dy >= 0 || ABS(dy) < 100) {
         if (h == 0) {
             a = 0x400;
@@ -90,31 +90,31 @@ void func_800364DC(void) {
         }
     }
     if (a >= 0x3EA) {
-        D_800B4DC8->unk128 = 30;
-        D_800B4DC8->unk13C.vz = 0;
-        D_800B4DC8->unk13C.vx = 0;
-        D_800B4DC8->unk13C.vy = -((dy + 0xA8C) << 12) / 30;
+        D_800B4DC8_curMonkey->unk128 = 30;
+        D_800B4DC8_curMonkey->unk13C.vz = 0;
+        D_800B4DC8_curMonkey->unk13C.vx = 0;
+        D_800B4DC8_curMonkey->unk13C.vy = -((dy + 0xA8C) << 12) / 30;
     } else {
         s = func_8002FB70(a);
         c = func_8002FC40(a);
         t = ABS(c * dy - s * h);
         if (t == 0) {
-            D_800B4DC8->unk13C.vz = 0;
-            D_800B4DC8->unk13C.vy = 0;
-            D_800B4DC8->unk13C.vx = 0;
+            D_800B4DC8_curMonkey->unk13C.vz = 0;
+            D_800B4DC8_curMonkey->unk13C.vy = 0;
+            D_800B4DC8_curMonkey->unk13C.vx = 0;
         } else {
             k = func_800303E0((u32)(c * 1080000) / (u32)(t * 100)) * h / 60;
             k = k * 120 / 100;
-            D_800B4DC8->unk13C.vy = 0;
-            D_800B4DC8->unk13C.vx = D_800B4DC8->unk68;
-            D_800B4DC8->unk13C.vz = D_800B4DC8->unk6C;
-            func_800301D0(&D_800B4DC8->unk13C, &D_800B4DC8->unk13C);
+            D_800B4DC8_curMonkey->unk13C.vy = 0;
+            D_800B4DC8_curMonkey->unk13C.vx = D_800B4DC8_curMonkey->unk68;
+            D_800B4DC8_curMonkey->unk13C.vz = D_800B4DC8_curMonkey->unk6C;
+            func_800301D0(&D_800B4DC8_curMonkey->unk13C, &D_800B4DC8_curMonkey->unk13C);
             p = s * s / (c * 100);
             q = (h * 300) * h / t;
-            D_800B4DC8->unk13C.vx *= k;
-            D_800B4DC8->unk13C.vz *= k;
-            D_800B4DC8->unk13C.vy = -(func_800303E0(p * q) << 12);
-            D_800B4DC8->unk128 = func_800303E0(t * 100 / (c * 300)) * 110 / 100;
+            D_800B4DC8_curMonkey->unk13C.vx *= k;
+            D_800B4DC8_curMonkey->unk13C.vz *= k;
+            D_800B4DC8_curMonkey->unk13C.vy = -(func_800303E0(p * q) << 12);
+            D_800B4DC8_curMonkey->unk128 = func_800303E0(t * 100 / (c * 300)) * 110 / 100;
         }
     }
     func_80038F20();

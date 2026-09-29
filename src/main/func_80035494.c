@@ -48,7 +48,7 @@ typedef struct {
     u8 unk24B;
 } Unk4DC8;
 
-extern Unk4DC8 *D_800B4DC8;
+extern Unk4DC8 *D_800B4DC8_curMonkey;
 extern Unk4DB8 *D_800B4DB8;
 extern Unk4DC0 *D_800B4DC0;
 
@@ -60,22 +60,22 @@ void func_80035494(void) {
     VECTOR sp10;
     VECTOR sp20;
 
-    if (D_800B4DC8->unk78 != 0x1E || (D_800B4DC8->unk24B & 1)) {
-        if (D_800B4DC0[D_800B4DC8->unkF2].unk0 & 0x40) {
-            D_800B4DC8->unkBC.vx = D_800B4DB8->unk24;
-            D_800B4DC8->unkBC.vy = 0;
-            D_800B4DC8->unkBC.vz = D_800B4DB8->unk2C;
+    if (D_800B4DC8_curMonkey->unk78 != 0x1E || (D_800B4DC8_curMonkey->unk24B & 1)) {
+        if (D_800B4DC0[D_800B4DC8_curMonkey->unkF2].unk0 & 0x40) {
+            D_800B4DC8_curMonkey->unkBC.vx = D_800B4DB8->unk24;
+            D_800B4DC8_curMonkey->unkBC.vy = 0;
+            D_800B4DC8_curMonkey->unkBC.vz = D_800B4DB8->unk2C;
         } else {
-            func_80034F18(D_800B4DC8->unkF2, (UVec *)&sp10);
-            D_800B4DC8->unkBC = sp10;
-            sp20.vx = D_800B4DC8->unk24;
-            sp20.vy = D_800B4DC8->unk28;
-            sp20.vz = D_800B4DC8->unk2C;
-            if ((D_800B4DC8->unk228 & 2) && D_800B4DC8->unk78 == 9 && D_800B4DC8->unk22E == 1) {
+            func_80034F18(D_800B4DC8_curMonkey->unkF2, (UVec *)&sp10);
+            D_800B4DC8_curMonkey->unkBC = sp10;
+            sp20.vx = D_800B4DC8_curMonkey->unk24;
+            sp20.vy = D_800B4DC8_curMonkey->unk28;
+            sp20.vz = D_800B4DC8_curMonkey->unk2C;
+            if ((D_800B4DC8_curMonkey->unk228 & 2) && D_800B4DC8_curMonkey->unk78 == 9 && D_800B4DC8_curMonkey->unk22E == 1) {
                 sp20.vy -= 0xC8;
             }
         }
     }
-    D_800B4DC8->unk214 = func_8003475C(&sp20, &D_800B4DC8->unkBC);
-    D_800B4DC8->unk218 = func_800346A4(&sp20, &D_800B4DC8->unkBC);
+    D_800B4DC8_curMonkey->unk214 = func_8003475C(&sp20, &D_800B4DC8_curMonkey->unkBC);
+    D_800B4DC8_curMonkey->unk218 = func_800346A4(&sp20, &D_800B4DC8_curMonkey->unkBC);
 }
