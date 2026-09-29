@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 
 typedef struct ScratchData {
     u8 pad0[0x66];
@@ -16,7 +16,7 @@ s32 func_800651D8(void) {
 
     ret = 0;
     if ((SCRATCH->unk70 < -0xB50) && (SCRATCH->unk66 >= 0x6FU)) {
-        ret = D_800EC392 == 3;
+        ret = D_800EC392_heldGadget == 3;
     }
     return ret;
 }

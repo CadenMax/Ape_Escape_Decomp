@@ -4,7 +4,7 @@ extern void func_8005DEBC(void);
 extern void func_8007A1E0(s32);
 extern s32 Pause_Run_8007FAB0(void);
 extern s8 D_800BF034_pause;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 
 /* Called every in-game frame by Game_InGame_8005BF90; when a pause was requested
  * (state 1, set by Pause_Open) it runs the pause screens and returns their
@@ -13,7 +13,7 @@ s32 Pause_Update_80082268(void) {
     if (D_800BF034_pause != 0) {
         if (D_800BF034_pause == 1) {
             func_8005DEBC();
-            func_8007A1E0(D_800EC392);
+            func_8007A1E0(D_800EC392_heldGadget);
             return Pause_Run_8007FAB0();
         }
         return 0;

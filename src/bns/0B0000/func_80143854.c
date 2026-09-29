@@ -45,7 +45,7 @@ typedef struct {
 extern Ctl D_80144BE8;
 extern Obj D_80144460;
 extern Obj D_800EC2A0_player;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6;
 extern u16 D_800AE9D0;
 
@@ -134,7 +134,7 @@ s32 func_80143854(Entity *a) {
             sp->unk2 -= 0x5DC;
         }
     }
-    if (D_800EC392 == 3 && D_800E69D6 != 1) {
+    if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
         func_8004AF98(a);
     }
     a->unk38 = (a->unk38 + (d - 0x12C)) / 2;

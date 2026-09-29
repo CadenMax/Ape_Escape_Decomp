@@ -29,7 +29,7 @@ typedef struct {
 extern Game D_800EC410;
 extern State D_800F51E0;
 extern Cur D_800F5290;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern u8 D_800F5283;
 extern void func_8007CA38(void);
 extern void func_8007CA70(void);
@@ -40,7 +40,7 @@ extern void func_80081A10(void);
 void func_8007B1CC(void) {
     s32 r;
 
-    r = D_800EC392;
+    r = D_800EC392_heldGadget;
     switch (D_800EC410.unk8134) {
     case 0:
     case 7:
@@ -79,7 +79,7 @@ void func_8007B1CC(void) {
     case 2:
         if (D_800EC410.unk812E == 90 && D_800EC410.unk8132 != 0) {
             func_8007CA70();
-            r = D_800EC392;
+            r = D_800EC392_heldGadget;
         } else if (D_800EC410.unk812E >= 92 && D_800EC410.unk812E < 99) {
             r = func_8007B024(r);
         }
@@ -90,7 +90,7 @@ void func_8007B1CC(void) {
     case 6:
         break;
     }
-    D_800EC392 = 9;
+    D_800EC392_heldGadget = 9;
     D_800F5290.unk18 = -1;
     D_800F5290.unk1A = -1;
     D_800F5283 = 1;

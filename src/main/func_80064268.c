@@ -38,7 +38,7 @@ typedef struct {
 extern StructEC2A0 D_800EC2A0_player;
 extern u16 D_800EC2FE;
 extern s16 D_800EC32C;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern AnimSet D_800F4EA0[];
 extern AnimEntry *D_800F4EA4;
 
@@ -73,7 +73,7 @@ void func_80064268(s32 arg0) {
     if (arg0 < 0x80) {
         sp->unk48 = D_800F4EA4;
     } else {
-        sp->unk48 = D_800F4EA0[D_800EC392 + 1].unk4;
+        sp->unk48 = D_800F4EA0[D_800EC392_heldGadget + 1].unk4;
     }
 
     D_800EC2A0_player.unk5E = arg0;

@@ -7,7 +7,7 @@ typedef struct Scratch {
     s16 unk70 : 16;
 } Scratch;
 
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 
 s32 func_8006518C(void) {
     s32 ret;
@@ -17,7 +17,7 @@ s32 func_8006518C(void) {
     p = (Scratch *)0x1F800000;
     if (p->unk70 >= 0xB51) {
         if (p->unk5E & 0xC) {
-            ret = (D_800EC392 == 1);
+            ret = (D_800EC392_heldGadget == 1);
         }
     }
     return ret;

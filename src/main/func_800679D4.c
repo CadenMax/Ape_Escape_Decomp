@@ -2,7 +2,7 @@
 
 extern s32 func_80066FB0(void);
 extern s32 func_8007ACC4(s32, s32, s32);
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern s8 D_800F51E0[];
 
 s32 func_800679D4(void) {
@@ -15,7 +15,7 @@ s32 func_800679D4(void) {
     hw = (s32 *)0x1F800000;
     if (func_80066FB0() != 0) {
         flags = hw[0x16] & hw[0x15];
-        mode = D_800EC392;
+        mode = D_800EC392_heldGadget;
         idx = -1;
         if (flags & 0x10) {
             idx = 0;

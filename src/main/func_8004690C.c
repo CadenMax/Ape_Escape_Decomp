@@ -8,7 +8,7 @@ typedef struct Unk800EC410 {
 } Unk800EC410;
 
 extern Unk800EC410 D_800EC410;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 
 extern s32 func_80068BDC(void);
 extern s32 func_8005DCA8(void);
@@ -26,7 +26,7 @@ s32 func_8004690C(void) {
         return 0;
     }
     var_a0 = 0;
-    if (D_800EC392 == 2) {
+    if (D_800EC392_heldGadget == 2) {
         var_a0 = func_8005DCA8() != 0;
     }
     return var_a0;

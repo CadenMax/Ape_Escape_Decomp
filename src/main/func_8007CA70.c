@@ -14,12 +14,12 @@ typedef struct {
 } Struct800F51E0;
 
 extern Struct800F51E0 D_800F51E0;
-extern u8 D_800EC392;
+extern u8 D_800EC392_heldGadget;
 
 void func_8007CA70(void) {
     D_800F51E0.unk88 = D_800F51E0.unk8C;
     D_800F51E0.unk89 = D_800F51E0.unk8D;
     D_800F51E0.unk8A = D_800F51E0.unk8E;
     D_800F51E0.unk8B = D_800F51E0.unk8F;
-    D_800EC392 = D_800F51E0.unk90;
+    D_800EC392_heldGadget = D_800F51E0.unk90;
 }

@@ -137,7 +137,7 @@ extern Pad D_800E53E0;
 extern SVECTOR D_800F4BF0[];
 extern s32 D_800E7980_viewMatrix[];
 extern s32 D_800E7DC0[];
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern St51E0 D_800F51E0;
 extern St5290 D_800F5290;
 extern s16 D_800F4E8E;
@@ -301,7 +301,7 @@ void func_80063688(void) {
     }
 
     if (D_800E6990.unk32 == 1) {
-        if (D_800EC392 == 4 && D_800F51E0.unk4 == 1) {
+        if (D_800EC392_heldGadget == 4 && D_800F51E0.unk4 == 1) {
             D_800F51E0.unk4 = 0;
             D_800F51E0.unk8 = 0;
             func_8007A1E0(4);
@@ -324,9 +324,9 @@ void func_80063688(void) {
             r->unk18 = -1;
             r->unk1A = -1;
         }
-        switch (D_800EC392) {
+        switch (D_800EC392_heldGadget) {
         default:
-            e = &D_800EC120[D_800EC392];
+            e = &D_800EC120[D_800EC392_heldGadget];
             func_800161E0(e, &D_800E9D20[e->unk0->unk4], D_800E7DC0);
             func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, e);
             break;

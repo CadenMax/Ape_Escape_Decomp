@@ -38,7 +38,7 @@ extern CamCtx D_80142260;
 extern ObjPos D_800EC2A0_player;
 extern s32 D_800EC2C4;
 extern u16 D_800AE9D0;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6;
 
 extern void func_80049534(PlayerState *);
@@ -113,7 +113,7 @@ s32 func_8013F1AC(s32 arg0) {
 
     scr->unk00.vx = (scr->unk00.vx < 0x80) ? 0x80 : ((scr->unk00.vx > 0xB80) ? 0xB80 : scr->unk00.vx);
 
-    if ((D_800EC392 == 3) && (D_800E69D6 != 1)) {
+    if ((D_800EC392_heldGadget == 3) && (D_800E69D6 != 1)) {
         func_8004AF98(arg0);
     }
     func_80047578(arg0, 8, 0x18, 0x10);

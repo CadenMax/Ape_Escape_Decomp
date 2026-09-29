@@ -39,7 +39,7 @@ typedef struct {
 extern Gfx D_800EC410;
 extern State D_800F51E0;
 extern u32 D_800B27F4[];
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern s16 D_800F527C;
 extern Sprt *func_80081A7C(s32 x, s32 y, s32 n, Sprt *p);
 
@@ -112,7 +112,7 @@ void func_8008146C(void) {
             D_800F51E0.unk9C = 0;
         }
     }
-    if (D_800EC392 != 3) {
+    if (D_800EC392_heldGadget != 3) {
         D_800F527C = -1;
     }
     if (D_800F51E0.unk9A > 0) {

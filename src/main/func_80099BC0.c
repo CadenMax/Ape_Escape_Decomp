@@ -46,7 +46,7 @@ extern Mat D_800E7980_viewMatrix;
 extern UnkEC1D0 D_800EC1D0;
 extern u8 D_800E7DC0[];
 extern Gfx D_800EC410;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 
 extern void func_80014AA4(s32 *, s32 *, Mat *, s32);
 extern void func_8002FF70(Mat *, Mat *, Mat *);
@@ -91,7 +91,7 @@ void func_80099BC0(void) {
     } else {
         func_80017CF4(&D_800EC410.buf[D_800EC410.bufIdx], w, o);
     }
-    if (D_800EC392 != 7) {
+    if (D_800EC392_heldGadget != 7) {
         D_800F5AE0.unk30 = 0;
         D_800F5AE0.unk38 = 0;
         D_800F5AE0.unk34 += 7;

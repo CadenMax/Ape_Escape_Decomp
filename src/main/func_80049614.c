@@ -114,7 +114,7 @@ extern s32 D_800E7980_viewMatrix[];
 extern Gfx D_800EC410;
 extern Pad D_800E53E0;
 extern Player D_800EC2A0_player;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6;
 extern u16 D_800EC2FE;
 
@@ -396,7 +396,7 @@ skip:
     sc->unk0 = cam->unk12 + (func_8002FC40(cam->unk40) * cam->unk38 >> 12);
     sc->unk4 = cam->unk16 + (func_8002FB70(cam->unk40) * cam->unk38 >> 12);
     sc->unk2 = sc->unk1A + (ofsB - 0x80);
-    if (D_800EC392 == 3 && D_800E69D6 != 1) {
+    if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
         func_8004AF98(cam);
     }
     if (cam->unk35 != 0) {

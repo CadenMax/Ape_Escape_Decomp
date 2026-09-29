@@ -26,7 +26,7 @@ extern Unk800F4E70 D_800F4E70;
 extern Unk800F51E0 D_800F51E0;
 extern Unk800E6990 D_800E6990;
 extern u32 D_800EC410;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 
 extern void func_80046AEC(s32, s32, s16, s32);
 extern s32 func_8004690C(void);
@@ -46,7 +46,7 @@ void func_80046BE4(void) {
     base += 0xC8;
 
     mode = 1;
-    if ((D_800EC410 & 4) && D_800EC392 == 2 && D_800F51E0.unk1C == 1 && D_800F51E0.unk18 != 0) {
+    if ((D_800EC410 & 4) && D_800EC392_heldGadget == 2 && D_800F51E0.unk1C == 1 && D_800F51E0.unk18 != 0) {
         mode = 2;
     }
     func_80046AEC(mode, 0x18, (s16) base, 0);
@@ -70,7 +70,7 @@ void func_80046BE4(void) {
     var_s0 = 5;
     if (func_8004690C() != 0) {
         var_s0 = 6;
-    } else if (D_800EC392 == 3) {
+    } else if (D_800EC392_heldGadget == 3) {
         var_s0 = 7;
     }
     func_80046AEC(var_s0, 0x2D, (s16) (base + 0x12), var_s2 ^ 1);

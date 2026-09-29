@@ -86,7 +86,7 @@ extern Menu D_800BF034_pause;
 extern Pad D_800E53E0;
 extern Hud D_800F4E70;
 extern Save D_800F51E0;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern u32 D_800F5284[];
 extern Help D_800B2678_gadgetHelp[];
 extern u8 D_800B2754[];
@@ -582,8 +582,8 @@ s32 Pause_Run_8007FAB0(void) {
                     Sound_PlaySE_800878D0(0x30);
                 } else if (b & 0x10) {
                     if ((1 << ret) & D_800F51E0.unkA4) {
-                        if (D_800EC392 == D_800F51E0.unk88[0]) {
-                            func_8007ACC4(ret, D_800EC392);
+                        if (D_800EC392_heldGadget == D_800F51E0.unk88[0]) {
+                            func_8007ACC4(ret, D_800EC392_heldGadget);
                         }
                         func_800811D8(ret, D_800F51E0.unk88[0]);
                         D_800F51E0.unk88[0] = ret;
@@ -593,8 +593,8 @@ s32 Pause_Run_8007FAB0(void) {
                     }
                 } else if (b & 0x80) {
                     if ((1 << ret) & D_800F51E0.unkA4) {
-                        if (D_800EC392 == D_800F51E0.unk88[1]) {
-                            func_8007ACC4(ret, D_800EC392);
+                        if (D_800EC392_heldGadget == D_800F51E0.unk88[1]) {
+                            func_8007ACC4(ret, D_800EC392_heldGadget);
                         }
                         func_800811D8(ret, D_800F51E0.unk88[1]);
                         D_800F51E0.unk88[1] = ret;
@@ -604,8 +604,8 @@ s32 Pause_Run_8007FAB0(void) {
                     }
                 } else if (b & 0x20) {
                     if ((1 << ret) & D_800F51E0.unkA4) {
-                        if (D_800EC392 == D_800F51E0.unk88[2]) {
-                            func_8007ACC4(ret, D_800EC392);
+                        if (D_800EC392_heldGadget == D_800F51E0.unk88[2]) {
+                            func_8007ACC4(ret, D_800EC392_heldGadget);
                         }
                         func_800811D8(ret, D_800F51E0.unk88[2]);
                         D_800F51E0.unk88[2] = ret;
@@ -615,8 +615,8 @@ s32 Pause_Run_8007FAB0(void) {
                     }
                 } else if (b & 0x40) {
                     if ((1 << ret) & D_800F51E0.unkA4) {
-                        if (D_800EC392 == D_800F51E0.unk88[3]) {
-                            func_8007ACC4(ret, D_800EC392);
+                        if (D_800EC392_heldGadget == D_800F51E0.unk88[3]) {
+                            func_8007ACC4(ret, D_800EC392_heldGadget);
                         }
                         func_800811D8(ret, D_800F51E0.unk88[3]);
                         D_800F51E0.unk88[3] = ret;

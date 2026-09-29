@@ -13,7 +13,7 @@ typedef struct Unk800B2314 {
     s16 unk2;
 } Unk800B2314;
 
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern Unk800F51E0 D_800F51E0;
 extern Unk800B2314 D_800B2314[4];
 
@@ -23,7 +23,7 @@ void func_80081A10(void) {
     s32 y;
     s32 i;
 
-    id = D_800EC392;
+    id = D_800EC392_heldGadget;
     x = 0x148;
     y = 0x48;
     for (i = 0; i < 4; i++) {

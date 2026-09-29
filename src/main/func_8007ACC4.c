@@ -40,7 +40,7 @@ typedef struct {
 extern State D_800F51E0;
 extern s32 D_800F51E8;
 extern Cam D_800EC2A0_player;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69C2;
 extern u8 D_800E69D6;
 extern void func_8007A1E0(s32);
@@ -88,7 +88,7 @@ s32 func_8007ACC4(s32 a, s32 b) {
         }
         break;
     case 3:
-        if (D_800EC392 == a) {
+        if (D_800EC392_heldGadget == a) {
             D_800F51E0.unk9A = 28;
             D_800F51E0.unkA0 = (D_800F51E0.unkA0 + 1) % 3;
             Sound_PlaySE_800878D0(3);

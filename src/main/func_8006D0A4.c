@@ -55,7 +55,7 @@ typedef struct {
 } Scr;
 
 extern GfxCtx D_800EC410;
-extern s8 D_800EC392;
+extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69C2;
 extern Emitter D_800BAE50;
 extern Player D_800F5AE0;
@@ -85,7 +85,7 @@ void func_8006D0A4(void) {
     u8 u;
     s16 hw, hh;
 
-    if (D_800EC392 != 7) {
+    if (D_800EC392_heldGadget != 7) {
         return;
     }
     if (D_800EC410.buf[1].unk60 == 0xA) {
