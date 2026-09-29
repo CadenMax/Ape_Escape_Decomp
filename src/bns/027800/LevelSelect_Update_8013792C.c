@@ -100,7 +100,8 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
  *      in state 3, so this looks unreachable in normal play.
  *   1  waits on main's func_800116C0, then returns -2.
  *   3  the level select: draws the era title, then Triangle/Square back out
- *      (-7), Circle/Cross/Start pick the level, Left/Right step between levels,
+ *      (-7), Circle/Cross pick the level (Start only when func_80097798
+ *      returns 3: Time Attack), Left/Right step between levels,
  *      L1/R1 change era.
  * Buttons use the standard PS1 pad bits (0x10 Triangle, 0x20 Circle, 0x40 Cross,
  * 0x80 Square, 0x800 Start, 0x1000 Up, 0x2000 Right, 0x4000 Down, 0x8000 Left,
@@ -258,6 +259,9 @@ draw:
              * address (0x800F46E4 / 0x800F46E5) the next time it opens */
             D_800EC410.unk82D4 = D_80139BA4_selEra;
             D_800EC410.unk82D5 = D_80139BAC_selLevel;
+            /* checked in PCSX-Redux on a completed stage: Cross -> -4 (mode 0xA,
+             * briefing "This stage has been COMPLETED"), Start -> -8 (mode
+             * 0x12, "TIME ATTACK!"); both load bns.021800 */
             if (r == 0) {
                 return -3;
             }
