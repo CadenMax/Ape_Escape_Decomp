@@ -10,7 +10,7 @@ typedef struct {
 } Struct_800B4DC8;
 
 extern Struct_800B4DC8 *D_800B4DC8_curMonkey;
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 func_80033764(s32 a, s32 b);
 
 void func_80039268(void) {
@@ -19,6 +19,6 @@ void func_80039268(void) {
     buf[0] = D_800B4DC8_curMonkey->unk24;
     buf[1] = D_800B4DC8_curMonkey->unk28;
     buf[2] = D_800B4DC8_curMonkey->unk2C;
-    func_80069918(0x100, buf);
+    Effect_Spawn_80069918(0x100, buf);
     func_80033764(0x72, 1);
 }

@@ -49,7 +49,7 @@ extern u8 D_80141240[];
 
 extern s32 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void func_8002FCE0(SVECTOR *, s32);
 
@@ -97,7 +97,7 @@ s32 func_8013FC64(Ctrl *c) {
         }
         spd = c->unkE * c->unk6 / c->unk10;
         func_80087C0C(0xAD, D_801413E8, 0x1000, D_800B4E24[c->unkC].unk10);
-        func_8006974C(0xC9, &pos, D_80141240, 0);
+        Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141240, 0);
         break;
     case 2:
         spd = c->unkE;
@@ -105,7 +105,7 @@ s32 func_8013FC64(Ctrl *c) {
             c->state = 3;
             c->unk6 = c->unk10;
         }
-        func_8006974C(0xC8, &pos, D_80141240, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240, 0);
         break;
     case 3:
         if (--c->unk6 < 0) {
@@ -118,7 +118,7 @@ s32 func_8013FC64(Ctrl *c) {
         }
         spd = c->unkE * c->unk6 / c->unk10;
         func_80087C0C(0xAD, D_801413E8, 0x1000, D_800B4E24[c->unkC].unk10);
-        func_8006974C(0xC8, &pos, D_80141240, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240, 0);
         break;
     }
     c->unk14 += spd;

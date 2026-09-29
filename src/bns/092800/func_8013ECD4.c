@@ -36,7 +36,7 @@ extern s16 func_8002FC40(s32);
 extern s16 func_8002FB70(s32);
 extern void func_8013D63C(Obj *, Struct16 *, s32);
 extern void func_800A3820(void *, s32, s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void func_8013ECD4(void) {
     Struct16 sp10;
@@ -62,10 +62,10 @@ void func_8013ECD4(void) {
         sp28.vy = D_801421C0.pos.vy - 0x40;
         sp28.vz = D_801421C0.pos.vz;
         sp20 = sp28;
-        func_80069918(5, &sp20);
-        func_80069918(5, &sp20);
-        func_80069918(0x28, &sp20);
-        func_80069918(0x30, &sp20);
+        Effect_Spawn_80069918(5, &sp20);
+        Effect_Spawn_80069918(5, &sp20);
+        Effect_Spawn_80069918(0x28, &sp20);
+        Effect_Spawn_80069918(0x30, &sp20);
         D_801421C0.pos.vy += D_801421C0.unk7A;
         D_801421C0.unk7A += 2;
         D_801421C0.unk78--;

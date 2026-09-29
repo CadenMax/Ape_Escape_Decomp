@@ -17,7 +17,7 @@ extern u16 D_800AE9D0;
 extern void func_8005B8A0(s32, s32, s32);
 extern void func_80142924(s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void func_801425EC(void) {
     SVECTOR v;
@@ -66,7 +66,7 @@ void func_801425EC(void) {
                     v.vy = e->y;
                     D_800AE9D0 = D_800AE9D0 * 5 + 1;
                     v.vz = e->z + ((D_800AE9D0 >> 8) - 0x80) * 12;
-                    func_80069918(6, &v);
+                    Effect_Spawn_80069918(6, &v);
                 }
             }
             break;

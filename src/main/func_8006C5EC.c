@@ -28,7 +28,7 @@ extern u8 D_800B1F54[];
 
 extern void func_800A3820(void *a0, s32 a1, s32 a2);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void func_8006C5EC(void) {
     Vec8 sp18;
@@ -49,8 +49,8 @@ void func_8006C5EC(void) {
     func_800702E4(&sp18, D_800B1F54, 1, 0, &sp20);
     i = 0;
     do {
-        func_80069918(4, &sp18);
-        func_80069918(3, &sp18);
+        Effect_Spawn_80069918(4, &sp18);
+        Effect_Spawn_80069918(3, &sp18);
         i++;
     } while (i < 2);
 }

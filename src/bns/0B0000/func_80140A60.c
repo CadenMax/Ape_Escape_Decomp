@@ -99,7 +99,7 @@ extern void func_8014092C(void);
 extern void func_8014081C(void);
 extern void func_80140498(s32);
 extern void func_8013F964(void);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_80070310(SVECTOR *, void *);
 extern void func_80070190(SVECTOR *, void *, s32, s32, s32, s32);
 extern void func_8013D4A4(SVECTOR *);
@@ -118,7 +118,7 @@ extern void func_8013D000(s32, Actor *, u8 *);
 extern void func_80141F70(void);
 extern void func_80140738(void);
 extern void func_8013DD44(Actor *);
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void func_80083B78(s32, SVECTOR *, s32, s32);
 extern void func_80030BF0(SVECTOR *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
@@ -250,7 +250,7 @@ void func_80140A60(void) {
         if (++D_80144BE8.unk10 < 0x2D) {
             for (i = 0; i < 2; i++) {
                 *v = D_80144460[i + 3].unk7C;
-                func_80069918(6, v);
+                Effect_Spawn_80069918(6, v);
                 if (((RND() >> 8) & 3) == 0) {
                     func_80070310(v, D_80144378);
                 }
@@ -267,7 +267,7 @@ void func_80140A60(void) {
                 v->vx = ((RND() >> 8) - 0x7F) << 4;
                 v->vy = -0x3000;
                 v->vz = 0xEB8 - ((RND() >> 5) & 0x7F8);
-                func_80069918(6, v);
+                Effect_Spawn_80069918(6, v);
             }
             v->vy = -0x3000;
             v->vx = 0;
@@ -372,7 +372,7 @@ void func_80140A60(void) {
             s18.vy = -0x3300;
             s18.vx = 0;
             s18.vz = 0xEB8;
-            func_80069918(0x105, &s18);
+            Effect_Spawn_80069918(0x105, &s18);
             func_8006EDD8(&s18, 0, 0x3E8, 0);
             func_8013D4A4(&s18);
             func_80048A20(1);
@@ -404,10 +404,10 @@ void func_80140A60(void) {
             s28.vy = -0x3370;
             s28.vx = 0;
             s28.vz = 0xEB8;
-            func_80069918(0x105, &s28);
+            Effect_Spawn_80069918(0x105, &s28);
             func_8006EDD8(&s28, 0, 0x640, 0);
             func_8013D4A4(&s28);
-            func_80069918(0x109, &s28);
+            Effect_Spawn_80069918(0x109, &s28);
             func_80048A20(2);
             func_8013D9DC();
             func_800A3820(&s38, 0, 8);
@@ -439,9 +439,9 @@ void func_80140A60(void) {
             o->y += o->unk92;
             o->z += o->unk94;
             o->unk92 += 0xB;
-            func_80069918(6, &o->unk74);
+            Effect_Spawn_80069918(6, &o->unk74);
             if (D_80144BE8.unk12 & 1) {
-                func_8006974C(0xCD, &o->unk74, D_80143F00, 0);
+                Effect_SpawnFrom_8006974C(0xCD, &o->unk74, D_80143F00, 0);
             }
             if (o->unk92 > 0 && o->y >= -0x2DFF) {
                 o->unk8C = 0;
@@ -462,9 +462,9 @@ void func_80140A60(void) {
                 v->vy -= 0x60;
                 func_800702E4(v, D_801440BC - 0x54, 2, (RND() >> 8) & 3, 0);
                 func_8006EDD8(v, 0, 0x578, 0);
-                func_80069918(0x109, &o->unk74);
+                Effect_Spawn_80069918(0x109, &o->unk74);
                 for (j = 0; j < 0xF; j++) {
-                    func_8006974C(0xCD, v, D_80143F00, 0);
+                    Effect_SpawnFrom_8006974C(0xCD, v, D_80143F00, 0);
                 }
                 func_80048A20(2);
                 Sound_PlaySE_800878D0(0xBA);
@@ -501,8 +501,8 @@ void func_80140A60(void) {
                 func_8013E4D0(&s18, &q->unk70);
             }
             if (!((RND() >> 8) & 1)) {
-                func_80069918(7, &s18);
-                func_80069918(0x31, &s18);
+                Effect_Spawn_80069918(7, &s18);
+                Effect_Spawn_80069918(0x31, &s18);
             }
             if (D_80144BE8.unk12 & 1) {
                 func_8006E614(&q->unk70, ((u16)RND() >> 9) | 0x80, 0, 0x303030);
@@ -518,7 +518,7 @@ void func_80140A60(void) {
                 if (o != D_80144BE8.unk18 || (h->unk24 & 0xFF00) == 0xD00 || (h->unk24 & 0xFF00) == 0xF00
                     || (u32)(D_80144BE8.unkC - 0xA) >= 2 || k2 != 1) {
                     D_80144BE8.unkD = 0xC;
-                    func_80069918(0x109, &o->unk7C);
+                    Effect_Spawn_80069918(0x109, &o->unk7C);
                     func_80048A20(0);
                     Sound_PlaySE_800878D0(0x60);
                     func_8013D9DC();
@@ -531,7 +531,7 @@ void func_80140A60(void) {
                     func_801406F8(i + 0xB);
                     D_80144BE8.unkD = 0x1E;
                     D_80144BE8.unkC = 0xC;
-                    func_80069918(0x105, &s20);
+                    Effect_Spawn_80069918(0x105, &s20);
                     func_8006EDD8(&s20, 0, 0x300, 0);
                     func_8013D4A4(&s20);
                     func_80048A20(1);

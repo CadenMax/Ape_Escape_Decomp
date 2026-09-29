@@ -50,7 +50,7 @@ extern u8 D_80142250[];
 extern Main D_800EC410;
 extern s16 D_800E6A7E;
 
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void func_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -73,7 +73,7 @@ void func_8013EA9C(Cam *c) {
         sv.vx = o->unk24;
         sv.vy = o->unk28;
         sv.vz = o->unk2C;
-        func_80069918(0x113, &sv);
+        Effect_Spawn_80069918(0x113, &sv);
         func_800702E4(&sv, D_80142250, 1, 0, 0);
         func_800702E4(&sv, D_80142250 + 0x54, 2, 3, 0);
         func_80048A20(0);

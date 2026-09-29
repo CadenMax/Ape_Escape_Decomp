@@ -31,7 +31,7 @@ extern void func_80056DE4(Entity *, s32, s32, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_800A3820(SVECTOR *, s32, s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_80055424(Entity *, s32);
 
 void func_8013DB2C(Entity *p) {
@@ -59,7 +59,7 @@ void func_8013DB2C(Entity *p) {
         sp18.vy = p->unk28;
         sp18.vz = p->unk2C;
         sp10 = sp18;
-        func_80069918(9, &sp10);
+        Effect_Spawn_80069918(9, &sp10);
     }
     limit = p->unk9C;
     y = p->unk28 + ((s16)p->unk96 >> 3);

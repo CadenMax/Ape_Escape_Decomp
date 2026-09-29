@@ -75,7 +75,7 @@ extern void func_8005698C(Actor *);
 extern void func_8013D9EC(Actor *, s32);
 extern void func_80058240(Actor *, s32, s16, s16, s16, s32, s32);
 extern void func_80070310(void *, void *);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_800702E4(void *, void *, s32, s32, void *);
 extern void func_8013DB2C(Actor *);
 extern void func_8013D5BC(Actor *);
@@ -85,7 +85,7 @@ extern void func_80055AC0(Actor *, s16, s16, s32);
 extern s32 func_80056E9C(s32, s32, s32);
 extern s32 func_800558AC(Actor *, s32);
 extern void func_8013D904(Actor *);
-extern void func_8006974C(s32, Vec3s *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, Vec3s *, void *, s32);
 
 void func_8013DE5C(Actor *arg0) {
     Vec3s v;
@@ -173,7 +173,7 @@ void func_8013DE5C(Actor *arg0) {
                 }
                 if ((d == 25 || d == 38) && (arg0->unk50 >> 28) == 6 && (D_800EC2FE_playerState < 0x1D0 || D_800EC2FE_playerState > 0x210)) {
                     func_80070310(D_800B4E48, D_80141158);
-                    func_80069918(0x112, D_800B4E48);
+                    Effect_Spawn_80069918(0x112, D_800B4E48);
                     func_800702E4(D_800B4E48, D_800B1CB4, 1, 0, &arg0->unk60);
                 }
                 if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
@@ -300,9 +300,9 @@ void func_8013DE5C(Actor *arg0) {
         v.y = arg0->unk28 - 0x1B8;
         v.z = arg0->unk2C + arg0->unk64 / 16;
         if (r == 0) {
-            func_8006974C(200, &v, D_80141150, 0);
+            Effect_SpawnFrom_8006974C(200, &v, D_80141150, 0);
         } else if (r == 2) {
-            func_8006974C(201, &v, D_80141150, 0);
+            Effect_SpawnFrom_8006974C(201, &v, D_80141150, 0);
         }
     }
 }

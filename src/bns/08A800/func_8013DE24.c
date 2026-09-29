@@ -13,14 +13,14 @@ typedef struct Rect {
 } Rect;
 
 extern Rect D_80143718;
-extern void func_8006974C(s32, Actor *, Rect *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, Actor *, Rect *, s32);
 
 void func_8013DE24(Actor *arg0, s32 arg1, s32 arg2) {
     s32 i;
 
     i = 8;
     do {
-        func_8006974C(0xCE, arg0, &D_80143718, 0);
+        Effect_SpawnFrom_8006974C(0xCE, arg0, &D_80143718, 0);
         i -= 1;
     } while (i > 0);
 }

@@ -13,7 +13,7 @@ typedef struct Unk8013D43C {
     s16 unk2C;
 } Unk8013D43C;
 
-extern void func_80069918(int, s16 *);
+extern void Effect_Spawn_80069918(int, s16 *);
 extern void func_80055424(Unk8013D43C *, int);
 extern void func_8005815C(Unk8013D43C *, int, s16, s16, s32, s32, s32);
 extern void func_80051EB8(Unk8013D43C *, int);
@@ -25,7 +25,7 @@ void func_8013D43C(Unk8013D43C *arg0) {
     sp[0] = arg0->unk24;
     sp[1] = arg0->unk28;
     sp[2] = arg0->unk2C;
-    func_80069918(0x102, sp);
+    Effect_Spawn_80069918(0x102, sp);
     func_80055424(arg0, 0x6E);
     func_8005815C(arg0, 0x12C, arg0->unk1C, arg0->unk1E - 0x64, arg0->unk20, 0x201, 0x201);
     func_80051EB8(arg0, 1);

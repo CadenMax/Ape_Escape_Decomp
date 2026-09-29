@@ -67,10 +67,10 @@ extern void func_80071EA4(s32, VECTOR *, Obj *);
 extern void func_8007CDE8(SVECTOR *);
 extern void func_80072078(VECTOR *);
 extern void func_8007CE24(SVECTOR *);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8013DB04(SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_8013D500(u8 *, Obj *, s32, s16);
@@ -141,7 +141,7 @@ void func_8013F8B8(void) {
                 goto play;
             }
             if (o->state == 2 && (o->unk50 >> 28) == 0xB) {
-                func_80069918(0x113, &v);
+                Effect_Spawn_80069918(0x113, &v);
                 if (--o->unk94 == 0) {
                     func_8013F838(&v);
                     o->timer = 0;
@@ -154,7 +154,7 @@ void func_8013F8B8(void) {
                     }
                 } else {
                     o->state = 4;
-                    func_80069918(0x113, &v);
+                    Effect_Spawn_80069918(0x113, &v);
                     o->vel.pad = 0x14;
                     o->vel.vx = o->pos.vx - D_800EC2A0_player.x;
                     o->vel.vy = 0;
@@ -168,7 +168,7 @@ void func_8013F8B8(void) {
                     Sound_PlaySE_800878D0(snd);
                 }
             }
-            func_8006974C(0xD3, &v, D_80143718, 0);
+            Effect_SpawnFrom_8006974C(0xD3, &v, D_80143718, 0);
             if (o->state == 4) {
                 o->vel.vx = o->vel.vx * 7 / 8;
                 o->vel.vy = o->vel.vy * 7 / 8;
@@ -250,7 +250,7 @@ void func_8013F8B8(void) {
             t = (RAND() >> 8) + 0xFF80;
             r2.vz = o->pos.vz + t;
             r = r2;
-            func_80069918(7, &r);
+            Effect_Spawn_80069918(7, &r);
             func_8006D5A8(&r);
         }
         {

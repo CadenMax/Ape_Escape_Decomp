@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern void func_80069918(int, SVECTOR *);
+extern void Effect_Spawn_80069918(int, SVECTOR *);
 
 void func_8013E320(SVECTOR *arg0) {
     SVECTOR sp10;
@@ -8,5 +8,5 @@ void func_8013E320(SVECTOR *arg0) {
     sp10.vx = arg0->vx;
     sp10.vy = arg0->vy;
     sp10.vz = arg0->vz;
-    func_80069918(0x102, &sp10);
+    Effect_Spawn_80069918(0x102, &sp10);
 }

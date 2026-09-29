@@ -47,11 +47,11 @@ extern u8 D_801421FC[];
 
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_8006974C(s32, void *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_80048A20(s32);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_8006EDD8(void *, s32, s32, s32);
 extern void func_800702E4(void *, void *, s32, s32, s32);
 extern void func_8013D914(void *);
@@ -88,7 +88,7 @@ void func_801400F4(void) {
             t = ((func_8002FB70(p->angA) * r) >> 13) + 0x100;
             p->pos.vy = o->unk28 - t;
             p->pos.vz = o->unk2C + ((func_8002FB70(p->angB) * r) >> 12);
-            func_8006974C(0xCB, &p->pos, D_80141F88, 0);
+            Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80141F88, 0);
             if (p->timer > 0x80) {
                 p->state = 2;
                 p->vx = (p->pos.vx - o->unk24) / 8;
@@ -134,12 +134,12 @@ void func_801400F4(void) {
             }
             p->vx = p->vx < -0x30 ? -0x30 : (p->vx > 0x30 ? 0x30 : p->vx);
             p->vz = p->vz < -0x30 ? -0x30 : (p->vz > 0x30 ? 0x30 : p->vz);
-            func_8006974C(0xCC, &p->pos, D_80141F88, 0);
+            Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80141F88, 0);
             if (p->pos.vy >= -0xA20 || (p->unk0 != 0 && (p->unk0->unk2C >> 28) == 6)) {
                 p->state = 0;
                 p->pos.vy = -0xA20;
                 func_80048A20(0);
-                func_80069918(0x112, &p->pos);
+                Effect_Spawn_80069918(0x112, &p->pos);
                 func_8006EDD8(&p->pos, 5, 0x12C, 0);
                 func_800702E4(&p->pos, D_801421FC, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x93);

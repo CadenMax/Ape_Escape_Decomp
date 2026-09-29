@@ -92,7 +92,7 @@ extern void func_8005DF78(void);
 extern void func_80016F54(void);
 extern void func_8005E120(void);
 extern void func_8005AD08(void);
-extern void func_80069C4C(void);
+extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
 extern void func_80069258(void);
 extern void func_80025ED0(u16 *);
@@ -192,7 +192,7 @@ s32 func_801372A8(s32 arg0) {
         if (D_800EC410.unk812E != 0x46) {
             func_8005AD08();
         }
-        func_80069C4C();
+        Effects_Update_80069C4C();
         func_8006AA58();
         func_80069258();
         if (p[1] == 0xFFFF) {

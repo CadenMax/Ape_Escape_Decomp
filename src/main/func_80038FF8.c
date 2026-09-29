@@ -17,7 +17,7 @@ typedef struct Struct800B4DC8L {
 
 extern Struct800B4DC8L *D_800B4DC8_curMonkey;
 extern u16 func_80032E50(void);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void func_80038FF8(void) {
     Vec3sL sp10;
@@ -31,6 +31,6 @@ void func_80038FF8(void) {
         sp18.x = sp10.x - (((u16)func_80032E50() % 200) - 100);
         sp18.y = sp10.y - (((u16)func_80032E50() % 200) - 50);
         sp18.z = sp10.z - (((u16)func_80032E50() % 200) - 100);
-        func_80069918(7, &sp18);
+        Effect_Spawn_80069918(7, &sp18);
     }
 }

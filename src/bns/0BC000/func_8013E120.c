@@ -23,7 +23,7 @@ extern u8 D_80141FB0[];
 extern u8 D_80142004[];
 extern u8 D_80142338[];
 
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void func_8006EDD8(Pos *, s32, s32, s32);
 extern void func_80048A20(s32);
 extern void func_800702E4(Pos *, void *, s32, s32, s32);
@@ -33,7 +33,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013D89C(void);
 extern void func_8006E614(Pos *, s32, s32, s32);
 extern void func_8013D1FC(Bomb *, void *, s32, s32, s32);
-extern void func_80069918(s32, Pos *);
+extern void Effect_Spawn_80069918(s32, Pos *);
 extern void func_80070BD0(Pos *, s32, s32, s32);
 extern void func_8013D8C4(void);
 
@@ -57,7 +57,7 @@ void func_8013E120(void) {
             v.vy = e->p.y + e->p.vy / 16;
             v.vz = e->p.z + e->p.vz / 16;
             for (k = 3; k >= 0; k--) {
-                func_8006974C(0xC8, &v, D_80141F88, 0);
+                Effect_SpawnFrom_8006974C(0xC8, &v, D_80141F88, 0);
             }
             e->p.timer++;
             if (e->p.y >= -0xA00) {
@@ -84,10 +84,10 @@ void func_8013E120(void) {
             e->p.timer--;
             if (e->p.timer == 0) {
                 e->p.state = 0;
-                func_80069918(0x112, &e->p);
+                Effect_Spawn_80069918(0x112, &e->p);
             } else if ((e->p.timer % 16) == 0) {
                 for (k = 16; k > 0; k--) {
-                    func_8006974C(0xCA, (SVECTOR *)&e->p, D_80141F88, 0);
+                    Effect_SpawnFrom_8006974C(0xCA, (SVECTOR *)&e->p, D_80141F88, 0);
                 }
                 func_800702E4(&e->p, &D_80142004[e->p.idx * 84], 1, 0, 0);
                 e->p.idx = 1;

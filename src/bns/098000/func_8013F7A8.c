@@ -76,7 +76,7 @@ extern void func_80052058(Actor *, s32);
 extern void func_80055424(Actor *, s32);
 extern void func_8013F490(Actor *);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80069918(s32, Vec3s *);
+extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void func_800702E4(Vec3s *, void *, s32, s32, void *);
 extern void func_80055510(Actor *);
 extern void func_8013F4D4(Actor *, s32);
@@ -156,7 +156,7 @@ void func_8013F7A8(Actor *arg0) {
                 v.y = arg0->unk28 - (D_800AE9D0 >> 8);
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
                 v.z = arg0->unk2C + (((D_800AE9D0 >> 8) - 0x80) * 2);
-                func_80069918(6, &v);
+                Effect_Spawn_80069918(6, &v);
             }
             v.x = arg0->unk24 + arg0->unk60 / 16;
             v.y = arg0->unk28 - 0x100;
@@ -195,8 +195,8 @@ void func_8013F7A8(Actor *arg0) {
                 v.y = arg0->unk28 - (D_800AE9D0 >> 9);
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
                 v.z = arg0->unk2C + (((D_800AE9D0 >> 8) - 0x80) * 4);
-                func_80069918(0x16, &v);
-                func_80069918(6, &v);
+                Effect_Spawn_80069918(0x16, &v);
+                Effect_Spawn_80069918(6, &v);
             }
             v.x = arg0->unk24;
             v.y = arg0->unk28 - 0x20;

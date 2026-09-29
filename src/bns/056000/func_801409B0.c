@@ -40,7 +40,7 @@ extern Plr D_800EC2A0_player;
 extern s16 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern u32 func_800303E0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Obj *func_80072280(void);
@@ -73,7 +73,7 @@ s32 func_801409B0(Ent *ent) {
         sp10.vx = ent->x + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
         sp10.vy = ent->y - ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) + 0x20);
         sp10.vz = ent->z + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
-        func_80069918(5, &sp10);
+        Effect_Spawn_80069918(5, &sp10);
         break;
     case 2:
         ent->timer++;
@@ -86,7 +86,7 @@ s32 func_801409B0(Ent *ent) {
             sp10.vx = ent->x + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
             sp10.vy = (ent->y - ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
             sp10.vz = ent->z + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
-            func_80069918(5, &sp10);
+            Effect_Spawn_80069918(5, &sp10);
         }
         dx = D_800EC2A0_player.x - ent->x;
         dz = D_800EC2A0_player.z - ent->z;
@@ -125,7 +125,7 @@ s32 func_801409B0(Ent *ent) {
             sp10.vx = ent->x + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
             sp10.vy = (ent->y - ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
             sp10.vz = ent->z + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
-            func_80069918(5, &sp10);
+            Effect_Spawn_80069918(5, &sp10);
         }
         dx = D_800EC2A0_player.x - ent->x;
         dz = D_800EC2A0_player.z - ent->z;

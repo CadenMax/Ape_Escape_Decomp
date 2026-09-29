@@ -31,7 +31,7 @@ extern void func_80055424(Obj *, s32);
 extern void func_80051E54(Obj *);
 extern void func_8013F354(Obj *, Big *);
 extern void func_800A3820(void *, s32, s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 void func_8013F020(Obj *obj) {
     SVECTOR pos;
@@ -55,7 +55,7 @@ void func_8013F020(Obj *obj) {
         r.vy = obj->unk28 - 0x80;
         r.vz = obj->unk2C;
         pos = r;
-        func_80069918(0x113, &pos);
+        Effect_Spawn_80069918(0x113, &pos);
         for (i = 0; i < 3; i++) {
             t = D_800AE9D0 * 5 + 1;
             D_800AE9D0 = t;

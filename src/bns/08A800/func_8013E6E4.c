@@ -43,7 +43,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern Spark D_80144370[];
 extern u32 D_80143A9C[];
 extern u8 D_80143718[];
-extern void func_8006974C(s32, Spark *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, Spark *, void *, s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
@@ -99,7 +99,7 @@ void func_8013E6E4(void) {
                 ot[otz].addr = (u32)prim;
                 prim++;
             } else {
-                func_8006974C(p->col + 0xD1, p, D_80143718, 0);
+                Effect_SpawnFrom_8006974C(p->col + 0xD1, p, D_80143718, 0);
             }
         }
     }

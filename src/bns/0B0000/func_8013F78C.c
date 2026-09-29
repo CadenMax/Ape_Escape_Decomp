@@ -16,7 +16,7 @@ extern u8 D_80144068[];
 
 extern void func_8006EDD8(void *, s32, s32, s32);
 extern void func_800702E4(void *, void *, s32, s32, s16 *);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 
 void func_8013F78C(Thing *arg0, s16 arg1, s16 arg2, s16 arg3) {
     s16 sp18[3];
@@ -33,5 +33,5 @@ void func_8013F78C(Thing *arg0, s16 arg1, s16 arg2, s16 arg3) {
     sp18[1] = ((D_800AE9D0 = (D_800AE9D0 * 5) + 1) >> 4) & 0xFF0;
     sp18[2] = ((D_800AE9D0 = (D_800AE9D0 * 5) + 1) >> 4) & 0xFF0;
     func_800702E4(temp_s0, D_80144068, 1, 0, sp18);
-    func_80069918(0x109, temp_s0);
+    Effect_Spawn_80069918(0x109, temp_s0);
 }

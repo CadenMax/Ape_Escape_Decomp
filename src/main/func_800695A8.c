@@ -8,7 +8,7 @@ typedef struct {
 } UnkPool;
 
 extern u8 D_800BAE10;
-extern UnkPool D_800B99C0[];
+extern UnkPool D_800B99C0_effects[];
 
 UnkPool *func_800695A8(void) {
     s32 i;
@@ -18,8 +18,8 @@ UnkPool *func_800695A8(void) {
         if (D_800BAE10 >= 100) {
             D_800BAE10 = 0;
         }
-        if (D_800B99C0[D_800BAE10].unk0 == 0) {
-            return &D_800B99C0[D_800BAE10];
+        if (D_800B99C0_effects[D_800BAE10].unk0 == 0) {
+            return &D_800B99C0_effects[D_800BAE10];
         }
     }
     for (i = 99; i >= 0; i--) {
@@ -27,9 +27,9 @@ UnkPool *func_800695A8(void) {
         if (D_800BAE10 >= 100) {
             D_800BAE10 = 0;
         }
-        if (D_800B99C0[D_800BAE10].unk2 == 0) {
-            return &D_800B99C0[D_800BAE10];
+        if (D_800B99C0_effects[D_800BAE10].unk2 == 0) {
+            return &D_800B99C0_effects[D_800BAE10];
         }
     }
-    return &D_800B99C0[0];
+    return &D_800B99C0_effects[0];
 }

@@ -52,7 +52,7 @@ extern Player D_800EC2A0_player;
 extern GameState D_800EC410;
 extern u16 D_800AE9D0;
 
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_80059A74(Obj *, s32, s32, s32);
 extern s32 func_80043420(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -99,7 +99,7 @@ void func_80059FC4(void) {
                 }
                 if (p->y >= p->ground) {
                     p->y = p->ground;
-                    func_80069918(4, &p->x);
+                    Effect_Spawn_80069918(4, &p->x);
                 }
             } else {
                 if (p->unk12 == 0) {
@@ -141,7 +141,7 @@ void func_80059FC4(void) {
                 if ((p->y - p->ground >= 0 ? p->y - p->ground : -(p->y - p->ground)) < 0x154) {
                     p->y = p->ground;
                 }
-                func_80069918(0x102, &p->x);
+                Effect_Spawn_80069918(0x102, &p->x);
                 Sound_PlaySE_800878D0(0x4D);
                 func_80048A20(1);
                 continue;
@@ -149,12 +149,12 @@ void func_80059FC4(void) {
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
-            func_80069918(0x1A, &p->x);
+            Effect_Spawn_80069918(0x1A, &p->x);
             if (!(p->timer & 3)) {
-                func_80069918(4, &p->x);
+                Effect_Spawn_80069918(4, &p->x);
             }
             if (p->unkD != 0 && --p->unkD == 0) {
-                func_80069918(0x10B, &p->x);
+                Effect_Spawn_80069918(0x10B, &p->x);
             }
             if (p->unkF == 0) {
                 if (p->unkD == 0) {
@@ -204,7 +204,7 @@ void func_80059FC4(void) {
                         p->vx /= 4;
                         p->vz /= 4;
                         p->timer = 0x400;
-                        func_80069918(4, &p->x);
+                        Effect_Spawn_80069918(4, &p->x);
                     }
                 }
                 if (p->unk0 != 0 && (p->unk0->unk2C >> 28) == 6) {
@@ -212,7 +212,7 @@ void func_80059FC4(void) {
                     p->vz = -p->vz / 4;
                     p->vy = -0x16;
                     p->timer = 0x400;
-                    func_80069918(4, &p->x);
+                    Effect_Spawn_80069918(4, &p->x);
                     p->ground = func_80043420(p->x, p->y, p->z);
                 }
                 if (func_800303E0((p->x - D_800EC2A0_player.x) * (p->x - D_800EC2A0_player.x) + (p->z - D_800EC2A0_player.z) * (p->z - D_800EC2A0_player.z)) < 0x80) {
@@ -225,7 +225,7 @@ void func_80059FC4(void) {
                     if (p->vy >= -7) {
                         p->unkC = 0;
                     } else if (p->vy < -0xA) {
-                        func_80069918(4, &p->x);
+                        Effect_Spawn_80069918(4, &p->x);
                     }
                 }
             }
@@ -248,7 +248,7 @@ void func_80059FC4(void) {
                             p->vz = p->vz * 4;
                         }
                         p->timer = 0x400;
-                        func_80069918(5, &p->x);
+                        Effect_Spawn_80069918(5, &p->x);
                     }
                     if (func_800303E0((p->x - D_800EC2A0_player.x) * (p->x - D_800EC2A0_player.x) + (p->z - D_800EC2A0_player.z) * (p->z - D_800EC2A0_player.z)) < 0x80) {
                         func_80059A74(p, 0x50, 0, 0);
@@ -260,7 +260,7 @@ void func_80059FC4(void) {
                     if (p->vy >= -7) {
                         p->unkC = 0;
                     } else if (p->vy < -0xA) {
-                        func_80069918(4, &p->x);
+                        Effect_Spawn_80069918(4, &p->x);
                     }
                 }
             }
@@ -269,7 +269,7 @@ void func_80059FC4(void) {
         case 10:
             if (p->unk8[0] - 1 < 2U) {
                 p->unkC = 0;
-                func_80069918(0x102, &p->x);
+                Effect_Spawn_80069918(0x102, &p->x);
                 func_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
             }

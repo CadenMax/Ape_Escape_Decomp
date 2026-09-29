@@ -82,7 +82,7 @@ extern void func_8013ED48(Actor *);
 extern void func_800570F4(Actor *, s32);
 extern void func_80055424(Actor *, s32);
 extern void func_8006B450(s16, s16, s16);
-extern void func_80069918(s32, Vec3s *);
+extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void func_80070BD0(void *, s32, s32, s32);
 extern void func_800881F8(s32);
 extern s32 func_8013E5C0(Actor *);
@@ -163,7 +163,7 @@ void func_8013EEB4(Actor *arg0) {
                 sp18.y = arg0->unk28 - (D_800AE9D2 >> 8) - 0x12C;
                 D_800AE9D2 = D_800AE9D2 * 5 + 1;
                 sp18.z = arg0->unk2C + (((D_800AE9D2 >> 8) - 0x80) * 2);
-                func_80069918(7, &sp18);
+                Effect_Spawn_80069918(7, &sp18);
                 func_80070BD0(&arg0->unk24, 1, 0, 0x100);
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
                 if (((D_800AE9D0 >> 8) & 0xF) == 0) {

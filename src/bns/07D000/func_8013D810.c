@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern void func_80069918(int, SVECTOR *);
+extern void Effect_Spawn_80069918(int, SVECTOR *);
 
 typedef struct {
     u16 unk0;
@@ -14,5 +14,5 @@ void func_8013D810(Unk8013D810 *arg0) {
     sp10.vx = arg0->unk0;
     sp10.vy = arg0->unk2;
     sp10.vz = arg0->unk4;
-    func_80069918(4, &sp10);
+    Effect_Spawn_80069918(4, &sp10);
 }

@@ -24,7 +24,7 @@ extern u8 D_800E7DC0[];
 extern Particle D_80145458[];
 
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8006974C(s32, s16 *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, s16 *, void *, s32);
 extern void func_800702E4(s16 *, void *, s32, s32, s32);
 extern void func_8013D9DC(void);
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -55,7 +55,7 @@ void func_80142A48(void) {
         }
         if (p->pos[1] >= -0x2DFF) {
             for (j = 0; j < 16; j++) {
-                func_8006974C(0xCD, p->pos, D_80143F00, 0);
+                Effect_SpawnFrom_8006974C(0xCD, p->pos, D_80143F00, 0);
             }
             func_800702E4(p->pos, D_80144068, 1, 0, 0);
             Sound_PlaySE_800878D0(0xBA);

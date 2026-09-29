@@ -6,7 +6,7 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-extern void func_80069918(s32 arg0, Vec3s *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, Vec3s *arg1);
 
 void func_801402F8(Vec3s *arg0) {
     Vec3s sp10;
@@ -14,5 +14,5 @@ void func_801402F8(Vec3s *arg0) {
     sp10.x = arg0->x;
     sp10.y = arg0->y;
     sp10.z = arg0->z;
-    func_80069918(4, &sp10);
+    Effect_Spawn_80069918(4, &sp10);
 }

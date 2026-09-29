@@ -57,7 +57,7 @@ extern s32 func_8013FA50(Obj *);
 extern s32 func_800558AC(Obj *, s32);
 extern s32 func_8005656C(Obj *, s32, s32, s32, s32);
 extern void func_8013F878(Obj *, s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8013F790(Obj *);
 
 #define RAND1() (t = D_800AE9D2 * 5 + 1, D_800AE9D2 = t, t >> 8)
@@ -121,7 +121,7 @@ void func_8013FB7C(Obj *obj) {
             v.vx = (u16)obj->unk24 + (RAND1() - 0x80) * 2;
             v.vy = (u16)obj->unk28 - RAND1() - 0x64;
             v.vz = (u16)obj->unk2C + (RAND1() - 0x80) * 2;
-            func_80069918(7, &v);
+            Effect_Spawn_80069918(7, &v);
         }
         break;
     case 5:

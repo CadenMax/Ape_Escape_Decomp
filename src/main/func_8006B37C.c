@@ -14,7 +14,7 @@ extern s32 D_800B1D08;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80048A20(void *arg0);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 
 void func_8006B37C(Blob8 *arg0) {
@@ -22,10 +22,10 @@ void func_8006B37C(Blob8 *arg0) {
 
     i = 0;
     do {
-        func_80069918(0x29, arg0);
+        Effect_Spawn_80069918(0x29, arg0);
         i++;
     } while (i < 0x28);
-    func_80069918(0x112, arg0);
+    Effect_Spawn_80069918(0x112, arg0);
     func_800702E4(arg0, &D_800B1D08, 2, 0, (void *)0);
     D_800BAE28.unk0 = *arg0;
     D_800BAE28.unk8 = 0x10F;

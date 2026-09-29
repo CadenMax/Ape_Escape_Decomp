@@ -8,7 +8,7 @@ typedef struct {
 extern Player D_800EC2A0_player;
 extern unsigned short D_800AE9D0, D_800AE9D2;
 extern unsigned char D_8013F248[];
-extern void func_8006974C(int, SVECTOR *, void *, int);
+extern void Effect_SpawnFrom_8006974C(int, SVECTOR *, void *, int);
 
 void func_8013F0C0(void)
 {
@@ -19,5 +19,5 @@ void func_8013F0C0(void)
         position.vy = D_800EC2A0_player.y;
         position.vz = D_800EC2A0_player.z + (((D_800AE9D2 = D_800AE9D2 * 5 + 1) >> 8) & 127) - 64;
     }
-    func_8006974C(200, &position, D_8013F248, 0);
+    Effect_SpawnFrom_8006974C(200, &position, D_8013F248, 0);
 }

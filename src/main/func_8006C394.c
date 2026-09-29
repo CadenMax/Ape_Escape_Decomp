@@ -30,7 +30,7 @@ extern u32 D_800EC398;
 extern u16 D_800BAE3E;
 extern u8 D_800B4E40[];
 
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_8006D5E8(void *arg0);
 extern void func_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -56,8 +56,8 @@ void func_8006C394(void) {
             sp10.y = p->unk28 - ((D_800AE9D0 >> 10) + 0x40);
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             sp10.z = (p->unk2C + ((D_800AE9D0 >> 8) & 0x7F)) - 0x40;
-            func_80069918(0x24, &sp10);
-            func_80069918(3, &sp10);
+            Effect_Spawn_80069918(0x24, &sp10);
+            Effect_Spawn_80069918(3, &sp10);
         }
         break;
     case 2:
@@ -67,12 +67,12 @@ void func_8006C394(void) {
         sp10.y = D_800EC2A0_player.unk28 - (((D_800AE9D0 >> 8) & 0x3F) + 0x20);
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
         sp10.z = (D_800EC2A0_player.unk2C + ((D_800AE9D0 >> 8) & 0x3F)) - 0x20;
-        func_80069918(2, &sp10);
+        Effect_Spawn_80069918(2, &sp10);
         id = 0x1C;
         if (D_800BAE38.unk6 & 1) {
             id = 7;
         }
-        func_80069918(id, &sp10);
+        Effect_Spawn_80069918(id, &sp10);
         if ((D_800BAE3E & 3) == 0) {
             func_8006D5E8(&sp10);
         }

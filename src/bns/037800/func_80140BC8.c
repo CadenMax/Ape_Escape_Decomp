@@ -57,7 +57,7 @@ extern s32 func_80058240(Obj *, s32, s16, s16, s16, s32, s32);
 extern void func_80140A70(Obj *);
 extern void func_800A3820(void *, s32, s32);
 extern void func_80070310(SVECTOR *, void *);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_800881F8(s32);
 extern void func_80055424(Obj *, s32);
 extern void func_80051EB8(Obj *, s32);
@@ -117,7 +117,7 @@ void func_80140BC8(Obj *obj) {
         func_80070310(&b, D_801426F8);
         b.vy -= 0x80;
         for (i = 0; i < 9; i++) {
-            func_80069918(6, &b);
+            Effect_Spawn_80069918(6, &b);
         }
         func_800881F8(obj->unk7C);
         func_80055424(obj, 0x4D);

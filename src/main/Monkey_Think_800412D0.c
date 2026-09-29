@@ -135,7 +135,7 @@ extern void func_80040190(void);
 extern void func_800331D0(void);
 extern u16 func_80032E50(void);
 extern void func_800A3820(void *, s32, s32);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_800359D4(void);
 extern void func_800378E0(void);
 extern void func_8003FB64(void);
@@ -314,7 +314,7 @@ void Monkey_Think_800412D0(void) {
                 sv.vy = D_800B4DC8_curMonkey->unk28 - 0x20;
                 sv.vz = D_800B4DC8_curMonkey->unk2C;
                 sv2 = sv;
-                func_80069918(0x110, &sv2);
+                Effect_Spawn_80069918(0x110, &sv2);
             }
             if (D_800B4DC8_curMonkey->unk20C >= D_800B4DB0[D_800B4DC8_curMonkey->unk7C].unk1A * 3) {
                 if (func_80033A5C()) {

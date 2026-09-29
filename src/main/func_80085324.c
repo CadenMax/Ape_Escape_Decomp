@@ -50,7 +50,7 @@ extern void func_80084C88(Obj *, s32);
 extern void func_80030200(void *, SVECTOR *);
 extern void func_80084C18(Obj *, void *, SVECTOR *, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_80084D48(Obj *, s32, s32, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_80048A20(s32);
@@ -111,7 +111,7 @@ s32 func_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
         case 4:
             Sound_PlaySE_800878D0(0x76);
             if (D_800E6990.unk46 != 1) {
-                func_80069918(0x10B, &e->pos);
+                Effect_Spawn_80069918(0x10B, &e->pos);
             }
             o->unk2A = 0xD04;
             o->unk2C = 0x201;

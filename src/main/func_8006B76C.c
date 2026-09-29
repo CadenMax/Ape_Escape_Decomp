@@ -31,7 +31,7 @@ extern Struct_EC2A0 D_800EC2A0_player;
 
 extern void func_8013F0C0(void);
 extern void func_800A3820(void *arg0, s32 arg1, s32 arg2);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void func_8006B76C(void) {
     Vec4s sp10;
@@ -47,6 +47,6 @@ void func_8006B76C(void) {
         sp18.y = D_800EC2A0_player.unk28 - 0x20;
         sp18.z = D_800EC2A0_player.unk2C - (D_800EC2A0_player.unk38 * 2);
         sp10 = sp18;
-        func_80069918(4, &sp10);
+        Effect_Spawn_80069918(4, &sp10);
     }
 }

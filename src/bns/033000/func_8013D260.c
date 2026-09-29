@@ -45,7 +45,7 @@ extern void func_8013D040(Entity *);
 extern void func_8013D208(Entity *, s32);
 extern void func_8013D1B8(Entity *);
 extern void func_800A3820(void *, s32, s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013D260(Entity *arg0) {
@@ -88,7 +88,7 @@ void func_8013D260(Entity *arg0) {
             sp18.vy = arg0->unk28 - 0x100;
             sp18.vz = arg0->unk2C + (s16) arg0->unk64 / 6;
             sp10 = sp18;
-            func_80069918(0x114, &sp10);
+            Effect_Spawn_80069918(0x114, &sp10);
             Sound_PlaySE_800878D0(0x5F);
         }
         break;

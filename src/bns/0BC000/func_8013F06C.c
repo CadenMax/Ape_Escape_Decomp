@@ -51,7 +51,7 @@ extern Spark D_801427C0[];
 extern u8 D_80141F88[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
-extern void func_8006974C(s32, Spark *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, Spark *, void *, s32);
 
 void func_8013F06C(Obj *o) {
     u32 t;
@@ -112,7 +112,7 @@ void func_8013F06C(Obj *o) {
                 prim++;
             } else {
                 t3 = 0xE1000220;
-                func_8006974C(0xCF, p, D_80141F88, 0);
+                Effect_SpawnFrom_8006974C(0xCF, p, D_80141F88, 0);
             }
         }
     }

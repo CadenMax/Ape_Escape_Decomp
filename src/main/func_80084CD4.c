@@ -14,12 +14,12 @@ typedef struct {
     s16 unk32;
 } Struct80084CD4;
 
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_80087AF8(s32, Vec16_3 *);
 
 void func_80084CD4(Struct80084CD4 *arg0, s32 arg1) {
     if (arg1 != 2) {
-        func_80069918(arg0->unk32, arg0->unk10);
+        Effect_Spawn_80069918(arg0->unk32, arg0->unk10);
         if (arg1 == 0) {
             if (arg0->unk26 != 0xFF) {
                 func_80087AF8(arg0->unk26, arg0->unk10);

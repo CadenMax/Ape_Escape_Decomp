@@ -45,7 +45,7 @@ extern T4 T_80143C50;
 extern u8 D_80144384[];
 
 extern void func_8013E4D0(SVECTOR *, SVECTOR *);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -87,13 +87,13 @@ void func_8013FAA4(void) {
                 func_8013E4D0(&v, &o->cur);
             }
             if ((o->timer & 7) == 0) {
-                func_80069918(0x112, &o->cur);
+                Effect_Spawn_80069918(0x112, &o->cur);
             }
             if (o->timer >= 9) {
                 for (k = 0x14; k > 0; k--) {
-                    func_80069918(6, &o->cur);
+                    Effect_Spawn_80069918(6, &o->cur);
                 }
-                func_80069918(0x112, &o->cur);
+                Effect_Spawn_80069918(0x112, &o->cur);
                 func_800702E4(&o->cur, D_80144014, 1, 0, &o->dir);
                 o->state = 2;
                 o->timer = 0;

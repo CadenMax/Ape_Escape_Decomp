@@ -15,7 +15,7 @@ typedef struct Entity {
 
 extern void func_80059324(SVECTOR *, Entity *, s32, s32);
 extern void func_80055424(Entity *, s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void func_8013E3AC(Entity *arg0) {
     SVECTOR sp10;
@@ -25,5 +25,5 @@ void func_8013E3AC(Entity *arg0) {
     sp10.vz = arg0->unk2C + ((arg0->unk64 * 65) >> 10);
     func_80059324(&sp10, arg0, 0xA, 1);
     func_80055424(arg0, 0x64);
-    func_80069918(7, &sp10);
+    Effect_Spawn_80069918(7, &sp10);
 }

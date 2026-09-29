@@ -29,7 +29,7 @@ extern u8 D_800B1CB4[];
 
 extern void func_80048A20(s32);
 extern void func_800702E4(Vec3s *, u8 *, s32, s32, s32);
-extern void func_80069918(s32, Vec3s *);
+extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void func_80055424(ObjA *, s32);
 
 void func_8013EEB8(ObjA *obj) {
@@ -45,7 +45,7 @@ void func_8013EEB8(ObjA *obj) {
         sp18.x = obj->unk24 + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) + 0xFF80);
         sp18.y = obj->unk28 + ((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 10);
         sp18.z = obj->unk2C + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) + 0xFF80);
-        func_80069918(0x16, &sp18);
+        Effect_Spawn_80069918(0x16, &sp18);
     }
     func_80055424(obj, 0x51);
 }

@@ -23,7 +23,7 @@ extern Spark D_801418A0[8];
 extern Cam D_800EC2A0_player;
 extern u16 D_800AE9D0[];
 extern u8 D_80141640[];
-extern void func_8006974C(s32, s16 *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, s16 *, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013F5A8(s16 *pos) {
@@ -52,9 +52,9 @@ void func_8013F5A8(s16 *pos) {
             p->unk88 = d + nv - 15;
             p->unk8A = -16;
             p->unk8C = ((r2 >> 8) & 0xF) + 30;
-            func_8006974C(0xCA, pos, D_80141640, 0);
+            Effect_SpawnFrom_8006974C(0xCA, pos, D_80141640, 0);
             for (n = 8; n > 0; n--) {
-                func_8006974C(0xCB, pos, D_80141640, 0);
+                Effect_SpawnFrom_8006974C(0xCB, pos, D_80141640, 0);
             }
             Sound_PlaySE_800878D0(0x4B);
             return;

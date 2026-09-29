@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 typedef struct {
     u8 pad0[0x24];
@@ -23,6 +23,6 @@ void func_8006BF70(void) {
     buf[0] = D_800EC2A0_player.unk24 - ((s32)(D_800EC2A0_player.unk60 << 16) >> 22);
     buf[1] = D_800EC2A0_player.unk28 - 0x30;
     buf[2] = D_800EC2A0_player.unk2C - ((s32)(D_800EC2A0_player.unk64 << 16) >> 22);
-    func_80069918(0x14, buf);
-    func_80069918(0x15, buf);
+    Effect_Spawn_80069918(0x14, buf);
+    Effect_Spawn_80069918(0x15, buf);
 }

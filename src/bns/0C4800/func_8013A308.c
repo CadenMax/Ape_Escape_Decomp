@@ -60,7 +60,7 @@ extern Counter D_8013FC18;
 extern Particle *D_8013FD20;
 
 extern void func_8013829C(s32, s32, void *, s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8013B8F8(s32, s32 *, s16 *);
 extern void Sound_PlaySE_800878D0(s32);
 
@@ -108,7 +108,7 @@ void func_8013A308(Obj *o) {
                 v.vx = b->x >> 1;
                 v.vy = b->y >> 1;
                 v.vz = b->z >> 1;
-                func_80069918(0x105, &v);
+                Effect_Spawn_80069918(0x105, &v);
                 c = D_8013FC18.unk18++;
                 if ((c & 7) == 0) {
                     func_8013B8F8(1, &b->x, &p->vx);

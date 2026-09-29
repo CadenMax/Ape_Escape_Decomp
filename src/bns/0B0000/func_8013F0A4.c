@@ -22,7 +22,7 @@ typedef struct Thing {
 
 extern u16 D_800AE9D0;
 extern Entry D_80145390[];
-extern void func_80069918(s32 arg0, s16 *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, s16 *arg1);
 
 void func_8013F0A4(Thing *arg0) {
     Entry *p;
@@ -51,7 +51,7 @@ void func_8013F0A4(Thing *arg0) {
             r = D_800AE9D0 * 5 + 1;
             D_800AE9D0 = r;
             p->unk0E = 0xFFA0 - ((r >> 8) & 0x3F);
-            func_80069918(0x112, &p->unk04);
+            Effect_Spawn_80069918(0x112, &p->unk04);
             return;
         }
     }

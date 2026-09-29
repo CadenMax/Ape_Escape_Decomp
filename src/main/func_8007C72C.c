@@ -67,7 +67,7 @@ extern s32 func_80079858(s32, s32, s32);
 extern s32 func_80043420(s32, s32, s32);
 extern Unk8005815CSub *func_80072280(void);
 extern void func_80071EA4(s32, void *, void *);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 
 void func_8007C72C(void) {
     MATRIX sp10;
@@ -148,8 +148,8 @@ void func_8007C72C(void) {
         D_800F52A0 = var_s4;
     }
     if (var_s4 < 0x10) {
-        func_80069918(0x14, &D_800F5290);
-        func_80069918(0x12, &D_800F5290);
-        func_80069918(0x15, &D_800F5290);
+        Effect_Spawn_80069918(0x14, &D_800F5290);
+        Effect_Spawn_80069918(0x12, &D_800F5290);
+        Effect_Spawn_80069918(0x15, &D_800F5290);
     }
 }

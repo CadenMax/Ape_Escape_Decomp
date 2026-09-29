@@ -15,7 +15,7 @@ extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void func_8013EF18(Entity8013EF18 *arg0) {
     SVECTOR sp10;
@@ -27,5 +27,5 @@ void func_8013EF18(Entity8013EF18 *arg0) {
     D_800AE9D2 = (D_800AE9D2 * 5) + 1;
     sp10.vy = (arg0->unk28 - (D_800AE9D2 >> 8)) - 0x12C;
     sp10.vz = arg0->unk2C + ((func_8002FB70(angle) << 8) >> 12);
-    func_80069918(7, &sp10);
+    Effect_Spawn_80069918(7, &sp10);
 }

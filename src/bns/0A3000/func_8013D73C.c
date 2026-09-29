@@ -10,7 +10,7 @@ typedef struct {
 extern unsigned short D_800AE9D0, D_800AE9D2;
 extern int func_8002FC40(int);
 extern int func_8002FB70(int);
-extern void func_80069918(int, SVECTOR *);
+extern void Effect_Spawn_80069918(int, SVECTOR *);
 
 void func_8013D73C(Actor *actor)
 {
@@ -20,5 +20,5 @@ void func_8013D73C(Actor *actor)
     position.vx = actor->x + ((func_8002FC40(angle) * 256) >> 12);
     position.vy = actor->y - ((D_800AE9D2 = D_800AE9D2 * 5 + 1) >> 8) - 300;
     position.vz = actor->z + ((func_8002FB70(angle) * 256) >> 12);
-    func_80069918(7, &position);
+    Effect_Spawn_80069918(7, &position);
 }

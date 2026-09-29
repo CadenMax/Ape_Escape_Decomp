@@ -10,7 +10,7 @@ typedef struct Vec8 {
 extern u16 D_800AE9D0;
 extern u8 D_800B1FFC[];
 
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void func_80048A20(s32 arg0);
@@ -22,14 +22,14 @@ void func_8006B450(s16 arg0, s16 arg1, s16 arg2) {
     sp18.vx = arg0;
     sp18.vy = arg1;
     sp18.vz = arg2;
-    func_80069918(0x10D, &sp18);
+    Effect_Spawn_80069918(0x10D, &sp18);
     func_8006EDD8(&sp18, 0, 0x320, 0);
     func_800702E4(&sp18, &D_800B1FFC[0], 1, 0, 0);
     sp18.vy -= 0x20;
     func_800702E4(&sp18, &D_800B1FFC[-0x24C], 1, 0, 0);
     i = 0;
     do {
-        func_80069918(0x17, &sp18);
+        Effect_Spawn_80069918(0x17, &sp18);
         i++;
     } while (i < 0x10);
     for (i = 0; i < 0x10; i++) {
@@ -39,7 +39,7 @@ void func_8006B450(s16 arg0, s16 arg1, s16 arg2) {
         sp18.vy = arg1 - (D_800AE9D0 >> 8);
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
         sp18.vz = (arg2 + (D_800AE9D0 >> 8)) - 0x80;
-        func_80069918(7, &sp18);
+        Effect_Spawn_80069918(7, &sp18);
     }
     func_80048A20(1);
 }

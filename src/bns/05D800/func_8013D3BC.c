@@ -11,7 +11,7 @@ extern u8 D_80141B00[];
 
 extern s16 func_80043420(s16, s16, s16);
 extern void func_800702E4(Vec3s *, void *, int, int, int);
-extern void func_80069918(int, Vec3s *);
+extern void Effect_Spawn_80069918(int, Vec3s *);
 
 void func_8013D3BC(s16 x, s16 y, s16 z) {
     Vec3s pos;
@@ -30,6 +30,6 @@ void func_8013D3BC(s16 x, s16 y, s16 z) {
         pos.y = by + (D_800AE9D0 >> 0xB);
         D_800AE9D0 = (D_800AE9D0 * 5) + 1;
         pos.z = z + (((D_800AE9D0 >> 8) - 0x80) * 2);
-        func_80069918(0x16, &pos);
+        Effect_Spawn_80069918(0x16, &pos);
     }
 }

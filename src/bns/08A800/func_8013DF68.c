@@ -56,7 +56,7 @@ extern u8 D_800E7DC0[];
 extern GfxCtx D_800EC410;
 
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013DB04(void *);
@@ -105,7 +105,7 @@ void func_8013DF68(void *arg0) {
                 p->vel.vx = d.vx / 128;
                 p->vel.vy = d.vy / 128;
                 p->vel.vz = d.vz / 128;
-                func_80069918(0x27, &D_801442D0[i].pos);
+                Effect_Spawn_80069918(0x27, &D_801442D0[i].pos);
             } else {
                 p->vel.vx = d.vx / 256;
                 p->vel.vy = d.vy / 256;
@@ -117,7 +117,7 @@ void func_8013DF68(void *arg0) {
                 (p->unk0 != 0 && ((t = p->unk0->unk2C >> 28) == 6 || t == 10 || t == 11))) {
                 p->active = 0;
                 p->pos.vy = -0x1020;
-                func_80069918(0x102, &D_801442D0[i].pos);
+                Effect_Spawn_80069918(0x102, &D_801442D0[i].pos);
                 func_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
                 if (D_80143EF8.unkD == 0 && !(((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 1)) {
@@ -130,7 +130,7 @@ void func_8013DF68(void *arg0) {
         if (p->active != 0) {
             func_8013D500(p, arg0, 0x50, 0x200);
             if (p->timer & 1) {
-                func_80069918(5, &D_801442D0[i].pos);
+                Effect_Spawn_80069918(5, &D_801442D0[i].pos);
             }
             p->pos.vx += p->vel.vx;
             p->pos.vy += p->vel.vy;

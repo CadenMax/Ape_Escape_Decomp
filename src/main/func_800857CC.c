@@ -76,7 +76,7 @@ extern DrawBuf D_800EC490[];
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030710(s32, MATRIX *);
-extern void func_80069918(s32, s16 *);
+extern void Effect_Spawn_80069918(s32, s16 *);
 extern void func_80085700(s16 *, s16 *, s32);
 extern void func_8014263C(s16 *, SVECTOR *);
 extern void func_8014022C(s16 *, SVECTOR *);
@@ -111,7 +111,7 @@ void func_800857CC(void) {
             switch (e->unk12) {
             case 5:
                 e->unk12 = 0;
-                func_80069918(0x10D, &e->unkC);
+                Effect_Spawn_80069918(0x10D, &e->unkC);
                 v.vx = D_800EC2A0_player.unk24 - e->unkC;
                 v.vy = 0;
                 v.vz = D_800EC2A0_player.unk2C - e->unk10;
@@ -123,12 +123,12 @@ void func_800857CC(void) {
                 }
                 break;
             case 2:
-                func_80069918(0x102, &e->unkC);
+                Effect_Spawn_80069918(0x102, &e->unkC);
                 e->unk18 = 0;
                 e->unk16 = 0;
                 e->unk14 = 0;
                 func_80085700(&e->unkC, &e->unk14, 6);
-                func_80069918(0x113, &e->unkC);
+                Effect_Spawn_80069918(0x113, &e->unkC);
                 e->unk12 = 0;
                 break;
             default:
@@ -166,7 +166,7 @@ void func_800857CC(void) {
                 if (t >= -0x13) {
                     e->unk12 = 0;
                 } else {
-                    func_80069918(4, &e->unkC);
+                    Effect_Spawn_80069918(4, &e->unkC);
                 }
             }
             if (e->unk13 >= 0x3C) {
@@ -174,7 +174,7 @@ void func_800857CC(void) {
             }
             break;
         case 5:
-            func_80069918(4, &e->unkC);
+            Effect_Spawn_80069918(4, &e->unkC);
             e->unk4->unk1E += 4;
             break;
         case 3:

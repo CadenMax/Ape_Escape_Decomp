@@ -14,7 +14,7 @@ typedef struct Obj {
 } Obj;
 
 extern u16 D_800AE9D0;
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void func_80140A70(Obj *arg0, s32 arg1) {
     SVECTOR sp10;
@@ -30,5 +30,5 @@ void func_80140A70(Obj *arg0, s32 arg1) {
     sp10.vy = arg0->unk28 - (D_800AE9D0 >> 8);
     D_800AE9D0 = D_800AE9D0 * 5 + 1;
     sp10.vz = arg0->unk2C - dz + ((s32) ((D_800AE9D0 >> 8) - 0x80) / 2);
-    func_80069918(5, &sp10);
+    Effect_Spawn_80069918(5, &sp10);
 }

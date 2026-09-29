@@ -30,7 +30,7 @@ extern Unk800B4DB0 *D_800B4DB0;
 extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 
 extern s32 func_80033C20(void);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void func_80038F20(void) {
     Vec3s16 sp10;
@@ -57,5 +57,5 @@ void func_80038F20(void) {
     sp10.x = D_800B4DC8_curMonkey->unk24;
     sp10.y = D_800B4DC8_curMonkey->unk28 - 0x20;
     sp10.z = D_800B4DC8_curMonkey->unk2C;
-    func_80069918(9, &sp10);
+    Effect_Spawn_80069918(9, &sp10);
 }

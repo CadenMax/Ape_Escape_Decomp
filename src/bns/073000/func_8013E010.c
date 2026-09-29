@@ -36,7 +36,7 @@ extern Obj D_80141908[7];
 extern Ctrl D_800EC410;
 extern u8 D_800E7DC0[];
 
-extern s32 func_80069918(s32, SVECTOR *);
+extern s32 Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_80055424(Actor *, s32);
 extern s32 func_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
@@ -67,7 +67,7 @@ void func_8013E010(Actor *arg0) {
         if (arg0->unk9C < o->y) {
             o->active = 0;
             sp10.vy = arg0->unk9C - 0x32;
-            func_80069918(0x102, &sp10);
+            Effect_Spawn_80069918(0x102, &sp10);
             func_80055424(arg0, 0x6E);
             continue;
         }
@@ -79,7 +79,7 @@ void func_8013E010(Actor *arg0) {
             func_800157A0(o, 3);
             func_80016A80(o);
             func_80016EDC(D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, o);
-            func_80069918(7, &sp10);
+            Effect_Spawn_80069918(7, &sp10);
             func_8006D5A8(&sp10);
         }
     }

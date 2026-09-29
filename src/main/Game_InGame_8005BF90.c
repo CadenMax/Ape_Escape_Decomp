@@ -85,7 +85,7 @@ extern void func_80043AAC(void);
 extern void func_80084668(void);
 extern void func_80071A58(void);
 extern void func_80016F54(void);
-extern void func_80069C4C(void);
+extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
 extern void func_800984C8(void);
 extern void func_80088B98(void);
@@ -207,7 +207,7 @@ s32 Game_InGame_8005BF90(void) {
             func_80084668();
             func_80071A58();
             func_80016F54();
-            func_80069C4C();
+            Effects_Update_80069C4C();
             func_8006AA58();
             func_800984C8();
             func_80088B98();

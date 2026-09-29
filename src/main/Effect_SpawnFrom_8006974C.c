@@ -13,11 +13,13 @@ typedef struct {
 extern u16 D_800AE9D0;
 extern Struct800B1CB4 D_800B1CB4[];
 
-extern void func_8006968C(s32 a0, void *a1, void *a2);
+extern void Effect_SpawnOne_8006968C(s32 a0, void *a1, void *a2);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 
-void func_8006974C(s32 arg0, Vec3s16_80069944 *arg1, void *arg2, s16 **arg3) {
+// Effect ids < 0x100 start one particle (Effect_SpawnOne); ids >= 0x100 are
+// composites from arg3: a list of {particle, height offset, count + random count}.
+void Effect_SpawnFrom_8006974C(s32 arg0, Vec3s16_80069944 *arg1, void *arg2, s16 **arg3) {
     Vec3s16_80069944 sp;
     s16 *p;
     u16 cmd;
@@ -28,7 +30,7 @@ void func_8006974C(s32 arg0, Vec3s16_80069944 *arg1, void *arg2, s16 **arg3) {
     s32 c;
 
     if (arg0 < 0x100) {
-        func_8006968C(arg0, arg1, arg2);
+        Effect_SpawnOne_8006968C(arg0, arg1, arg2);
         return;
     }
 
@@ -50,7 +52,7 @@ void func_8006974C(s32 arg0, Vec3s16_80069944 *arg1, void *arg2, s16 **arg3) {
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             count += ((s32)(D_800AE9D0 >> 8) * *p++) >> 8;
             while (count > 0) {
-                func_8006968C(cmd, &sp, arg2);
+                Effect_SpawnOne_8006968C(cmd, &sp, arg2);
                 count--;
             }
             break;

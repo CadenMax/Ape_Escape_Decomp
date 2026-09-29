@@ -62,7 +62,7 @@ extern u8 D_800B1C58[];
 
 extern void func_80084C90(Unk84D64 *, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern s32 func_80079858(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void func_80030200(void *, void *);
@@ -131,7 +131,7 @@ void func_80084D64(void) {
                 }
                 if (p->unk1E < -0x14) {
                     Sound_PlaySE_800878D0(0x51);
-                    func_80069918(4, p->unk10);
+                    Effect_Spawn_80069918(4, p->unk10);
                 }
             }
         }
@@ -144,7 +144,7 @@ void func_80084D64(void) {
             sp18.unk2 = sc->unkA - sc->unk10;
             sp18.unk4 = pos->unk4;
             sp10 = sp18;
-            func_80069918(0x100, &sp10);
+            Effect_Spawn_80069918(0x100, &sp10);
             p->unk1C = p->unk1C / 2;
             p->unk1E = p->unk1E / 2;
             p->unk20 = p->unk20 / 2;

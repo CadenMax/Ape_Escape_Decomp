@@ -98,7 +98,7 @@ extern s32 func_8007CAA8(s32);
 extern s16 func_800879B8(s32, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8007CD6C(s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Player_SetState_80064268(s32);
 extern void func_80087C7C(s32, s32, s32, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -224,7 +224,7 @@ void func_800987C0(void) {
         v.vx = p->unk24;
         v.vy = p->unk28;
         v.vz = p->unk2C;
-        func_80069918(9, &v);
+        Effect_Spawn_80069918(9, &v);
         flag = 0;
         o = D_800F51E0_gadgets.unkC;
         if (o != 0 && (o->unk2C >> 28)) {

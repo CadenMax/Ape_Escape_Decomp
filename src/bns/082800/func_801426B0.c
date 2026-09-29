@@ -3,7 +3,7 @@
 extern u16 D_800AE9D0;
 extern s32 D_800EC2C8;
 extern u8 D_80144608[];
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 
 void func_801426B0(void) {
     SVECTOR v;
@@ -14,14 +14,14 @@ void func_801426B0(void) {
             v.vx = -0x1000;
             v.vy = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 6 - 0xD5B;
             v.vz = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 6 + 0x12C;
-            func_8006974C(0xC8, &v, D_80144608, 0);
+            Effect_SpawnFrom_8006974C(0xC8, &v, D_80144608, 0);
         }
     } else {
         for (i = 0; i < 3; i++) {
             v.vx = -0x1000;
             v.vy = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 6 - 0x17F;
             v.vz = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 6 + 0x12C;
-            func_8006974C(0xC8, &v, D_80144608, 0);
+            Effect_SpawnFrom_8006974C(0xC8, &v, D_80144608, 0);
         }
     }
 }

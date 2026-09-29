@@ -2,7 +2,7 @@
 
 extern u8 D_80141B54[];
 extern void func_800702E4(s16 *, u8 *, s32, s32, s16 *);
-extern void func_80069918(s32, s16 *);
+extern void Effect_Spawn_80069918(s32, s16 *);
 
 void func_8013D358(s16 arg0, s32 arg1, s16 arg2) {
     s16 sp18[3];
@@ -15,5 +15,5 @@ void func_8013D358(s16 arg0, s32 arg1, s16 arg2) {
     sp20[0] = 0;
     sp20[1] = 0;
     func_800702E4(sp18, D_80141B54, 1, 4, sp20);
-    func_80069918(0x112, sp18);
+    Effect_Spawn_80069918(0x112, sp18);
 }

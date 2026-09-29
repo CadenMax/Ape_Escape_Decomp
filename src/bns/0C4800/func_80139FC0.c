@@ -61,7 +61,7 @@ extern Particle *D_8013FD20;
 extern Particle *D_8013FD24;
 extern Obj D_8013F458[];
 
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_8013E8AC(s32, s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013AEA4(s32);
@@ -86,7 +86,7 @@ hit2:
     p->x = p->x >> 1;
     p->y = p->y >> 1;
     p->z = p->z >> 1;
-    func_80069918(0x102, p);
+    Effect_Spawn_80069918(0x102, p);
     func_8013E8AC(idx, 1, 200, 15);
     func_8013E8AC(idx, 0, 1, 5);
     Sound_PlaySE_800878D0(0x6C);
@@ -96,7 +96,7 @@ hit3:
     v->vx = x >> 1;
     v->vy = y >> 1;
     v->vz = 0x520;
-    func_80069918(0x102, v);
+    Effect_Spawn_80069918(0x102, v);
     Sound_PlaySE_800878D0(0x6C);
     func_8013E8AC(idx, 1, 200, 15);
     func_8013E8AC(idx, 0, 1, 5);
@@ -123,7 +123,7 @@ start:
             continue;
         }
         p->active = 0;
-        func_80069918(0x10A, p);
+        Effect_Spawn_80069918(0x10A, p);
         func_8013E8AC(idx, 0, 1, 1);
     }
     p = D_8013FD24;

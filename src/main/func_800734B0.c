@@ -82,7 +82,7 @@ extern Pos3 D_800F5AE0;
 extern s32 func_80073A5C(s16, s16, s16, s16);
 extern void func_8009954C(void);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern int abs(int);
 
 s32 func_800734B0(s32 arg0, Mover *o) {
@@ -195,7 +195,7 @@ s32 func_800734B0(s32 arg0, Mover *o) {
             sv.vx = D_800F5AE0.unk24;
             sv.vy = D_800F5AE0.unk28;
             sv.vz = D_800F5AE0.unk2C;
-            func_80069918(0x102, &sv);
+            Effect_Spawn_80069918(0x102, &sv);
         }
         o->unk2C = flags;
         if (acc[0] != 0) {

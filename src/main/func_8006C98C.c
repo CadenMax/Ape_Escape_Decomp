@@ -26,7 +26,7 @@ extern s32 D_800B1D08;
 extern s32 D_800EC300;
 
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void Sound_PlaySE_800878D0(s32 arg0);
 extern void func_80070BD0(void *arg0, u8 arg1, s32 arg2, s32 arg3);
@@ -55,7 +55,7 @@ void func_8006C98C(void) {
             func_80070BD0(&D_800BAE20, 0, 0x101, ((D_800AE9D0 >> 4) & 0xFF0) + 0x400);
         }
         if ((t & 3) == 0) {
-            func_80069918(0x112, p);
+            Effect_Spawn_80069918(0x112, p);
         }
     }
     if (t == 20) {
@@ -80,7 +80,7 @@ void func_8006C98C(void) {
     }
     if (t == 6) {
         for (i = 0; i < 40; i++) {
-            func_80069918(0x29, p);
+            Effect_Spawn_80069918(0x29, p);
         }
         Sound_PlaySE_800878D0(0xB);
     }

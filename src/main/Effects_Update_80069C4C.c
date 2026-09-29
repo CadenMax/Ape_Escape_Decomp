@@ -58,7 +58,7 @@ extern Cam D_800EC2A0_player;
 extern SVECTOR D_800B4E40;
 extern SVECTOR D_800B4E48;
 extern s16 D_800B4E50;
-extern Particle D_800B99C0[100];
+extern Particle D_800B99C0_effects[100];
 extern char D_800A5CD0[];
 extern char D_800A5CF0[];
 extern char D_800A5CF4[];
@@ -69,14 +69,19 @@ extern u8 D_800B1C58[];
 extern void func_80069980(void);
 extern void func_800A3800();
 extern void func_800A3820(void *, s32, s32);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_800702E4(void *, void *, s32, s32, void *);
 extern void func_8006F430(SVECTOR *, s32, void *, s32);
 
 #define RAND(n) ((u16)((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8))
 #define RANDS(n) ((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8)
 
-void func_80069C4C(void) {
+// Per-frame effects update (called by Game_InGame): anchors D_800B4E40 / D_800B4E48
+// at Spike's feet and 0x80 above, then steps each of the 100 particles in
+// D_800B99C0_effects through its bytecode (waits, random waits, loops, ...). A
+// bad opcode prints "Type[%d] Illegal command...", too-deep loops "*** type[%d]
+// LoopDepth error!! (cmd: %d)".
+void Effects_Update_80069C4C(void) {
     SVECTOR s18;
     SVECTOR s20;
     SVECTOR s28;
@@ -105,7 +110,7 @@ void func_80069C4C(void) {
     D_800B4E48.vy = D_800EC2A0_player.unk28 - 0x80;
     D_800B4E48.vz = D_800EC2A0_player.unk2C;
     func_80069980();
-    p = D_800B99C0;
+    p = D_800B99C0_effects;
     for (i = 99; i >= 0; i--, p++) {
         if (p->active == 0) {
             continue;
@@ -356,7 +361,7 @@ void func_80069C4C(void) {
                     s20.vy = D_800EC2A0_player.unk12C;
                     s20.vz = p->pos.vz;
                     s18 = s20;
-                    func_80069918(0x107, &s18);
+                    Effect_Spawn_80069918(0x107, &s18);
                     run = 0;
                     p->active = 0;
                 } else if (D_800B4E50 < p->pos.vy) {

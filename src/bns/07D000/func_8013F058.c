@@ -14,7 +14,7 @@ typedef struct Actor {
 extern u16 D_800AE9D0;
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_80069918(s32, s16 *);
+extern void Effect_Spawn_80069918(s32, s16 *);
 
 void func_8013F058(Actor *actor, s32 arg1) {
     s16 sp[3];
@@ -36,5 +36,5 @@ void func_8013F058(Actor *actor, s32 arg1) {
     *(u16 *) ((u8 *) &D_800AE9D0 + 2) = r;
     sp[1] = actor->unk28 - (r >> 8) - 0xC8;
     sp[2] = actor->unk2C + ((func_8002FB70(angle) * 256) >> 12);
-    func_80069918(7, sp);
+    Effect_Spawn_80069918(7, sp);
 }

@@ -29,11 +29,11 @@ extern u16 D_800AE9D0;
 
 extern void func_800A3820(void *, s32, s32);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013DA54(void *);
-extern void func_8006974C(s32, void *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void func_8013D450(Obj *, void *, s32, s32);
 extern void func_8006E614(void *, s32, s32, s32);
 
@@ -80,7 +80,7 @@ void func_8013F198(void) {
                 p->pos.vy = -0x3020;
                 p->state = 3;
                 p->timer = 0x28;
-                func_80069918(0x112, &p->pos);
+                Effect_Spawn_80069918(0x112, &p->pos);
                 func_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
             }
@@ -94,8 +94,8 @@ void func_8013F198(void) {
                     func_8013DA54(&p->pos);
                 }
             }
-            func_8006974C(0xCB, &p->pos, D_80143F00, 0);
-            func_8006974C(0xCC, &p->pos, D_80143F00, 0);
+            Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80143F00, 0);
+            Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80143F00, 0);
             func_8013D450(p, D_80144460, 0x80, 0x200);
             break;
         }
@@ -104,9 +104,9 @@ void func_8013F198(void) {
             func_8006E614(&p->pos, (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) + 0x30, 1, 0x404040);
             if (p->pos.vy >= -0x39FF) {
                 p->pos.vy += 0x60;
-                func_8006974C(0xCB, &p->pos, D_80143F00, 0);
-                func_8006974C(0xCC, &p->pos, D_80143F00, 0);
-                func_8006974C(0xCC, &p->pos, D_80143F00, 0);
+                Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80143F00, 0);
+                Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80143F00, 0);
+                Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80143F00, 0);
                 p->pos.vy -= 0x60;
             }
         }

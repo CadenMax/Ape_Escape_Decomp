@@ -22,7 +22,7 @@ typedef struct Vec3s {
 extern s32 D_800EC410;
 extern s32 D_801409FC;
 
-extern void func_8006974C(s32 arg0, Vec3s *arg1, s32 *arg2, s32 arg3);
+extern void Effect_SpawnFrom_8006974C(s32 arg0, Vec3s *arg1, s32 *arg2, s32 arg3);
 
 void func_8013F6FC(Actor *arg0) {
     Vec3s sp;
@@ -33,8 +33,8 @@ void func_8013F6FC(Actor *arg0) {
     temp_a0 = D_800EC410 & 3;
     sp.z = arg0->unk2C - ((s32) (arg0->unk64 * 0x7D) >> 0xB);
     if (temp_a0 == 0) {
-        func_8006974C(0xC8, &sp, &D_801409FC, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &sp, &D_801409FC, 0);
     } else if (temp_a0 == 2) {
-        func_8006974C(0xC9, &sp, &D_801409FC, 0);
+        Effect_SpawnFrom_8006974C(0xC9, &sp, &D_801409FC, 0);
     }
 }

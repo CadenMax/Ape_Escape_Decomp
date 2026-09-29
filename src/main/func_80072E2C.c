@@ -65,7 +65,7 @@ extern Struct72E2C *D_800B2198;
 
 extern void Player_SetState_80064268(s32 arg0);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void func_80011F6C(s32);
 extern void func_8009954C(void);
@@ -125,7 +125,7 @@ s32 func_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
             sp10.x = D_800F5AE0.unk24;
             sp10.y = D_800F5AE0.unk28;
             sp10.z = D_800F5AE0.unk2C;
-            func_80069918(0x102, &sp10);
+            Effect_Spawn_80069918(0x102, &sp10);
         }
     }
     return 0;

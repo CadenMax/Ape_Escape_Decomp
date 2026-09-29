@@ -14,7 +14,7 @@ typedef struct Actor {
 extern u16 D_800AE9D0;
 extern s32 func_8002FC40(s32 angle);
 extern s32 func_8002FB70(s32 angle);
-extern void func_80069918(s32 arg0, Vec3s *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, Vec3s *arg1);
 
 void func_8013EB6C(Actor *arg0) {
     Vec3s pos;
@@ -35,6 +35,6 @@ void func_8013EB6C(Actor *arg0) {
         pos.y = base->y - ((D_800AE9D0 >> 8) * 7);
         pos.z = base->z + ((func_8002FB70(angle) * radius) >> 12);
         i--;
-        func_80069918(0x2B, &pos);
+        Effect_Spawn_80069918(0x2B, &pos);
     } while (i > 0);
 }

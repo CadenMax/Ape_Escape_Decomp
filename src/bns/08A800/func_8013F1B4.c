@@ -15,7 +15,7 @@ typedef struct {
 } Entry;
 
 extern Entry D_80144598[];
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void func_8013F1B4(SVECTOR *arg0) {
     s32 i;
@@ -32,7 +32,7 @@ void func_8013F1B4(SVECTOR *arg0) {
             p->unk7C = 0;
             p->unk7E = 0;
             p->unk81 = 0;
-            func_80069918(0x113, arg0);
+            Effect_Spawn_80069918(0x113, arg0);
             return;
         }
         p++;

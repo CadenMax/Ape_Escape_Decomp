@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern void func_80069918(int, void *);
+extern void Effect_Spawn_80069918(int, void *);
 
 typedef struct Unk8013DA0C {
     u16 unk0;
@@ -17,12 +17,12 @@ void func_8013DA0C(Unk8013DA0C *arg0) {
     i = 0;
     sp10[2] = arg0->unk4;
     do {
-        func_80069918(0xA, sp10);
+        Effect_Spawn_80069918(0xA, sp10);
         if (i & 1) {
-            func_80069918(0x16, sp10);
+            Effect_Spawn_80069918(0x16, sp10);
         }
         i += 1;
     } while (i < 0x10);
-    func_80069918(5, sp10);
-    func_80069918(0x108, sp10);
+    Effect_Spawn_80069918(5, sp10);
+    Effect_Spawn_80069918(0x108, sp10);
 }

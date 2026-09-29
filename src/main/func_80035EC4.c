@@ -11,7 +11,7 @@ typedef struct Unk800B4DC8 {
 
 extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 func_80033764(s32 a, s32 b);
 extern s32 func_80033240(s32 a);
 
@@ -22,8 +22,8 @@ void func_80035EC4(void) {
     buf[1] = D_800B4DC8_curMonkey->unk28;
     buf[2] = D_800B4DC8_curMonkey->unk2C;
     func_80033240(0x20);
-    func_80069918(5, buf);
-    func_80069918(5, buf);
+    Effect_Spawn_80069918(5, buf);
+    Effect_Spawn_80069918(5, buf);
     func_80033764(0x78, 0);
     func_80033764(0x78, 2);
 }

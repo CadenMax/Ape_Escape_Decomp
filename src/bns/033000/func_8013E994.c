@@ -13,7 +13,7 @@ typedef struct Actor8013E {
     u32 unkE0;
 } Actor8013E;
 
-extern void func_80069918(s32, s16 *);
+extern void Effect_Spawn_80069918(s32, s16 *);
 extern void func_80051EB8(Actor8013E *, s32);
 extern void func_80055424(Actor8013E *, s32);
 extern void func_80058240(Actor8013E *, s32, s32, s32, s32, s32, s32);
@@ -24,7 +24,7 @@ void func_8013E994(Actor8013E *arg0) {
     sp[0] = arg0->unk24;
     sp[1] = arg0->unk28;
     sp[2] = arg0->unk2C;
-    func_80069918(0x102, sp);
+    Effect_Spawn_80069918(0x102, sp);
     func_80051EB8(arg0, 0);
     arg0->unk82 = 0;
     arg0->unkE0 = arg0->unkE0 & 0xFFEFFFFF;

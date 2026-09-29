@@ -5,7 +5,7 @@ typedef struct Unk800B99C0 {
     s8 pad[0x33];
 } Unk800B99C0;
 
-extern Unk800B99C0 D_800B99C0[100];
+extern Unk800B99C0 D_800B99C0_effects[100];
 extern s8 D_800BAE10;
 
 extern void func_8006AA10(void);
@@ -16,7 +16,7 @@ void func_80069560(void) {
     Unk800B99C0 *p;
 
     i = 0x63;
-    p = D_800B99C0;
+    p = D_800B99C0_effects;
     do {
         p->unk0 = 0;
         i--;

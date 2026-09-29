@@ -55,7 +55,7 @@ extern u8 D_800B4E40[];
 extern int abs(int);
 extern void func_80079858(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8006B9B0(void);
 extern void func_8006EF68(void *);
@@ -93,7 +93,7 @@ void func_8006BA8C(void) {
                 sp20.vy = D_800BAE38.unk4;
                 sp20.vz = D_800EC2A0_player.unk2C;
                 sp18 = sp20;
-                func_80069918(0x101, &sp18);
+                Effect_Spawn_80069918(0x101, &sp18);
                 Sound_PlaySE_800878D0(0x9D);
                 D_800BAE38.unk1 = 0;
             }
@@ -109,8 +109,8 @@ end:
         sp18.vx = D_800EC2A0_player.unk24;
         sp18.vy = D_800EC2A0_player.unk28 - 0x80;
         sp18.vz = D_800EC2A0_player.unk2C;
-        func_80069918(0x12, &sp18);
-        func_80069918(0x15, &sp18);
+        Effect_Spawn_80069918(0x12, &sp18);
+        Effect_Spawn_80069918(0x15, &sp18);
     }
     if (D_800BAE38.unk1 != 0) {
         n = 3;
@@ -121,7 +121,7 @@ end:
             sp20.vx = D_800EC2A0_player.unk24 + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F) - 0x3F;
             sp20.vy = D_800EC2A0_player.unk28 - (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F);
             sp20.vz = D_800EC2A0_player.unk2C + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F) - 0x3F;
-            func_80069918(0x11, &sp20);
+            Effect_Spawn_80069918(0x11, &sp20);
         }
         D_800BAE38.unk1--;
     }
@@ -145,7 +145,7 @@ end:
                     func_800702E4(&sp28, D_800B1E04, 1, 0, 0);
                 }
                 if (flag2 || D_800BAE38.unk0) {
-                    func_80069918(0x14, D_800B4E40);
+                    Effect_Spawn_80069918(0x14, D_800B4E40);
                 }
             }
         }
@@ -161,7 +161,7 @@ end:
         }
         if (D_800EC2A0_player.unk13C < D_800EC2A0_player.unk28 - 0x80) {
             if (flag2 || D_800BAE38.unk0) {
-                func_80069918(0x14, D_800B4E40);
+                Effect_Spawn_80069918(0x14, D_800B4E40);
             }
         }
     }

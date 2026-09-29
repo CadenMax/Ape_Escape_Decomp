@@ -40,7 +40,7 @@ extern void func_80016A80(Entity *);
 extern void func_80017CF4(void *, u8 *, Entity *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8006B450(s16, s16, s16);
-extern void func_80069918(s32, s16 *);
+extern void Effect_Spawn_80069918(s32, s16 *);
 extern void func_8006D5A8(s16 *);
 
 void func_801431B0(s32 arg0) {
@@ -99,7 +99,7 @@ void func_801431B0(s32 arg0) {
         sp[0] = e->unk1C + (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80);
         sp[1] = e->unk1E - ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 9);
         sp[2] = e->unk20 + (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80);
-        func_80069918(7, sp);
+        Effect_Spawn_80069918(7, sp);
         if (e->unk8E < 3) {
             func_8006D5A8(sp);
         }

@@ -16,7 +16,7 @@ typedef struct Unk8013E730 {
     u8 unk74[0x10];
 } Unk8013E730;
 
-extern void func_80069918(s32, u16 *);
+extern void Effect_Spawn_80069918(s32, u16 *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8005815C(Unk8013E730 *, s32, s32, s32, s32, s32, s32);
 extern void func_8013E27C(Unk8013E730 *);
@@ -28,7 +28,7 @@ void func_8013E3B8(Unk8013E730 *arg0) {
     sp20[0] = arg0->unk24;
     sp20[1] = arg0->unk28;
     sp20[2] = arg0->unk2C;
-    func_80069918(0x102, sp20);
+    Effect_Spawn_80069918(0x102, sp20);
     Sound_PlaySE_800878D0(0x6E);
     func_8005815C(arg0, 0x12C, arg0->unk1C, (s16)(arg0->unk1E - 0x64), arg0->unk20, 0x201, 0x201);
     func_8013E27C(arg0);

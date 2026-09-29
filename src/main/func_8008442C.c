@@ -39,7 +39,7 @@ extern u8 D_800E7980_viewMatrix[];
 extern void func_8002FB20(void *);
 extern void func_8002FB50(void *);
 extern s32 func_80031350(void *, s32 *, s32 *, s32 *);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_800846B0(s32, void *);
 extern void func_800847A8(s32, void *);
 
@@ -119,7 +119,7 @@ void func_8008442C(void) {
         sp10.y = D_800EC2A0_player.unk28 + (s16)(n * 8 - 0x200);
         sp10.z = D_800EC2A0_player.unk2C;
         if ((n & 7) == 0) {
-            func_80069918(0x104, &sp10);
+            Effect_Spawn_80069918(0x104, &sp10);
         }
         q->unk4 = sp10.x;
         q->unk6 = sp10.y;

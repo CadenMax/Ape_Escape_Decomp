@@ -97,7 +97,7 @@ extern void func_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void func_8013DA8C(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013DE24(SVECTOR *);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8013DC38(s32);
 extern void func_8014097C(Obj *);
 extern void func_8013F190(void);
@@ -129,7 +129,7 @@ extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_8013EBC8(void);
 extern void func_8013DE7C(SVECTOR *);
 extern void func_8006D5A8(SVECTOR *);
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void func_8013DF68(Obj *);
 extern void func_8013D6BC(void);
 extern void func_8013E6E4(void);
@@ -255,8 +255,8 @@ void func_80140D60(void) {
         v20.vy = o->y - 0x80;
         v20.vz = o->z + o->unk60.vz / 4;
         v18 = v20;
-        func_80069918(7, &v18);
-        func_80069918(5, &v18);
+        Effect_Spawn_80069918(7, &v18);
+        Effect_Spawn_80069918(5, &v18);
         if (--o->unkB2 == 0) {
             func_8013DC38(0xBB);
             func_8014097C(o);
@@ -356,7 +356,7 @@ void func_80140D60(void) {
                 v28.vx = o->x + (((u16)RND() >> 8) - 0x80) * 4;
                 { s32 dy = (RND() >> 6) & 0x3FC; v28.vy = -0x1000 - dy; }
                 v28.vz = o->z + (((u16)RND() >> 8) - 0x80) * 4;
-                func_80069918(6, &v28);
+                Effect_Spawn_80069918(6, &v28);
             } }
             func_8013DBA8(0xBC);
             Sound_PlaySE_800878D0(0x79);
@@ -388,7 +388,7 @@ void func_80140D60(void) {
             v38.vy = -0x1000 - ((u16)RND() >> 8) * 3;
             v38.vz = o->z + (((u16)RND() >> 8) - 0x80) * 8;
             v30 = v38;
-            func_80069918(7, &v30);
+            Effect_Spawn_80069918(7, &v30);
         }
         if (o->unkB2 > 0x78) {
             func_800A3820(&v40, 0, 8);
@@ -396,14 +396,14 @@ void func_80140D60(void) {
             { s32 dy = (RND() >> 7) & 0x1FE; v40.vy = -0x1000 - dy; }
             v40.vz = o->z + (((u16)RND() >> 8) - 0x80) * 4;
             v38 = v40;
-            func_80069918(7, &v38);
+            Effect_Spawn_80069918(7, &v38);
         }
         if (o->unkB2 == 0x96) {
             { s32 k; for (k = 0x14; k >= 0; k--) {
                 v40.vx = o->x;
                 { s32 dy = (RND() >> 6) & 0x3FC; v40.vy = -0x1000 - dy; }
                 v40.vz = o->z;
-                func_80069918(5, &v40);
+                Effect_Spawn_80069918(5, &v40);
             } }
         }
         if (o->unkB2 == 0x1E) {
@@ -484,7 +484,7 @@ void func_80140D60(void) {
                         e3->unk8 = 0x78;
                         func_8013ED18(&v50);
                         func_800702E4(&v50, D_801438F8, 2, 3, &o->unk60);
-                        func_80069918(0x113, &v50);
+                        Effect_Spawn_80069918(0x113, &v50);
                     }
                 }
             }
@@ -900,9 +900,9 @@ void func_80140D60(void) {
             v68.vy = o->y - (((RND() >> 6) & 0x3FC) + 0x100);
             v68.vz = o->z + (((u16)RND() >> 8) - 0x80) * 8;
             v60 = v68;
-            func_80069918(7, &v60);
+            Effect_Spawn_80069918(7, &v60);
             if (o->state >= 0x15) {
-                func_80069918(((RND() >> 8) & 3) ? 0x27 : 0x102, &v60);
+                Effect_Spawn_80069918(((RND() >> 8) & 3) ? 0x27 : 0x102, &v60);
             }
             func_8006D5A8(&v60);
         }
@@ -911,10 +911,10 @@ void func_80140D60(void) {
             v68.vx = o->x + o->unk60.vz / 4;
             v68.vy = o->y - 0x1A4;
             v68.vz = o->z - o->unk60.vx / 4;
-            func_8006974C(0xC8, &v68, D_80143718, 0);
+            Effect_SpawnFrom_8006974C(0xC8, &v68, D_80143718, 0);
             v68.vx = o->x - o->unk60.vz / 4;
             v68.vz = o->z + o->unk60.vx / 4;
-            func_8006974C(0xC8, &v68, D_80143718, 0);
+            Effect_SpawnFrom_8006974C(0xC8, &v68, D_80143718, 0);
         }
     }
     o->unk98 = o->unk60;

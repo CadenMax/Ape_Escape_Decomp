@@ -94,11 +94,11 @@ extern void func_8013F5A8(SVECTOR *);
 extern void func_8013E1D0(SVECTOR *, s32, s32);
 extern void func_8013EE74(void);
 extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_80048A20(s32);
 extern void func_8013DF60(s32);
 extern void func_8013DF38(s32);
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern s32 func_80030200(void *, void *);
 extern void func_8006F430(SVECTOR *, s32, void *, s32);
 extern void func_8013D8E4(SVECTOR *);
@@ -294,7 +294,7 @@ void func_8013FA2C(void) {
             v30.vz = o->z - 0x200;
             for (i = 0; i < 2; i++) {
                 func_8006EDD8(&v30, 1, 0x400, 0);
-                func_80069918(0x112, &v30);
+                Effect_Spawn_80069918(0x112, &v30);
                 v30.vx += 0x100;
             }
             func_8013EF00(0xD);
@@ -311,8 +311,8 @@ void func_8013FA2C(void) {
         v38.vy = o->y - 0x40;
         v38.vz = o->z - 0x200;
         for (i = 0; i < 2; i++) {
-            func_8006974C(0xC8, &v38, D_80141640, 0);
-            func_8006974C(0xC9, &v38, D_80141640, 0);
+            Effect_SpawnFrom_8006974C(0xC8, &v38, D_80141640, 0);
+            Effect_SpawnFrom_8006974C(0xC9, &v38, D_80141640, 0);
             v38.vx += 0x100;
         }
         func_80048A20(0);
@@ -335,8 +335,8 @@ void func_8013FA2C(void) {
         v48.vx -= o->unk88;
         for (i = 0, pv = &v40; i < 2; i++) {
             k = 0;
-            func_80069918(4, &v50);
-            func_80069918(5, &v50);
+            Effect_Spawn_80069918(4, &v50);
+            Effect_Spawn_80069918(5, &v50);
             if ((D_80141880.unkC & 3) == 1) {
                 func_800702E4(pv, D_80141660, 1, 0, &v58);
             }
@@ -373,7 +373,7 @@ void func_8013FA2C(void) {
             func_800702E4(&v60, D_801416B4, 1, 0, &o->unk60);
             { s32 i;
             for (i = 0x10; i > 0; i--) {
-                func_8006974C(0xCD, &v60, D_80141640, 0);
+                Effect_SpawnFrom_8006974C(0xCD, &v60, D_80141640, 0);
             }
             }
             func_8013EF0C(o, 2);
@@ -437,7 +437,7 @@ void func_8013FA2C(void) {
         v68.vx = o->x + o->unk60.vx / 8 + (((u16)RND() >> 8) - 0x80) * 2;
         v68.vy = o->y - 0x20;
         v68.vz = o->z + o->unk60.vz / 8 + (((u16)RND() >> 8) - 0x80) * 2;
-        func_80069918(6, &v68);
+        Effect_Spawn_80069918(6, &v68);
         break;
     case 18:
         o->unk7C = 0;
@@ -478,7 +478,7 @@ void func_8013FA2C(void) {
                 v70.vx = o->x + (((u16)RND() >> 8) - 0x80) * 4;
                 v70.vy = o->y - 0x80;
                 v70.vz = o->z;
-                func_80069918(6, &v70);
+                Effect_Spawn_80069918(6, &v70);
             }
             o->unk7C = 0x44;
             o->unk8C += 3;
@@ -545,7 +545,7 @@ void func_8013FA2C(void) {
             v88.vy = o->y - 0x100;
             v88.vz = o->z;
             v80 = v88;
-            func_80069918(0x112, &v80);
+            Effect_Spawn_80069918(0x112, &v80);
             func_8013EC94(o->x, o->y - 0x100, o->z);
             func_8006B5D0(o->x, o->y - 0x100, o->z);
             Sound_PlaySE_800878D0(0xA8);
@@ -567,7 +567,7 @@ void func_8013FA2C(void) {
             v90.vz = o->z;
             v88 = v90;
             for (i = 0; i < 0x18; i++) {
-                func_8006974C(0xCF, &v88, D_80141640, 0);
+                Effect_SpawnFrom_8006974C(0xCF, &v88, D_80141640, 0);
             }
             func_8013DF60(0xB1);
             Sound_PlaySE_800878D0(0xB0);
@@ -586,7 +586,7 @@ void func_8013FA2C(void) {
             v98.vz = o->z;
             v90 = v98;
             for (i = 0; i < 0x1E; i++) {
-                func_8006974C(0xCF, &v90, D_80141640, 0);
+                Effect_SpawnFrom_8006974C(0xCF, &v90, D_80141640, 0);
             }
             func_8013D8E4(&v90);
             func_8006EDD8(&v90, 0, 0x800, 5);
@@ -639,7 +639,7 @@ void func_8013FA2C(void) {
             if (i == 0 && o->unk86 < 3) {
                 func_8006D5A8(&v80);
             } else {
-                func_80069918(7, &v80);
+                Effect_Spawn_80069918(7, &v80);
             }
         }
     }
@@ -676,7 +676,7 @@ void func_8013FA2C(void) {
             if ((D_80141880.state == 0xE || D_80141880.state == 0x10) && (hh->unk24 & 0xFF00) != 0xD00 && (hh->unk24 & 0xFF00) != 0xF00) {
                 func_8013D8E4(&v88);
                 func_80048A20(0);
-                func_80069918(0x102, &v88);
+                Effect_Spawn_80069918(0x102, &v88);
                 func_8006EDD8(&v88, 0, 0x300, 0);
                 func_8013EF00(0x18);
                 func_8013EF0C(o, 3);
@@ -696,7 +696,7 @@ void func_8013FA2C(void) {
                     func_8007B3D4(0xE);
                 }
             } else {
-                func_80069918(0x117, &v88);
+                Effect_Spawn_80069918(0x117, &v88);
                 func_80048A20(0);
                 Sound_PlaySE_800878D0(0x60);
             }
@@ -721,7 +721,7 @@ void func_8013FA2C(void) {
                 D_80141880.unk4 = v98.vx / 32;
                 D_80141880.unk6 = 0;
                 D_80141880.unk8 = v98.vz / 32;
-                func_80069918(0x112, D_800B4E48);
+                Effect_Spawn_80069918(0x112, D_800B4E48);
             }
             func_80048A20(0);
             Sound_PlaySE_800878D0(0x82);

@@ -48,7 +48,7 @@ extern void func_80028654(s32);
 extern s32 func_8002E540(s32);
 extern void func_8005DF78(void);
 extern void func_80139E80(void);
-extern void func_80069C4C(void);
+extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
 extern void func_80025ED0(u16 *);
 extern void func_80025F80(s16 *, s16 *);
@@ -98,7 +98,7 @@ s32 func_80136074(s32 arg0) {
             p += *p;
         }
         func_80139E80();
-        func_80069C4C();
+        Effects_Update_80069C4C();
         func_8006AA58();
         if (p[1] == 0xFFFF) {
             break;

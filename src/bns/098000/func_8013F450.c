@@ -9,7 +9,7 @@ typedef struct Unk8013F450 {
     u16 unk2C;
 } Unk8013F450;
 
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void func_8013F450(Unk8013F450 *arg0) {
     SVECTOR sp10;
@@ -17,5 +17,5 @@ void func_8013F450(Unk8013F450 *arg0) {
     sp10.vx = arg0->unk24;
     sp10.vy = arg0->unk28;
     sp10.vz = arg0->unk2C;
-    func_80069918(5, &sp10);
+    Effect_Spawn_80069918(5, &sp10);
 }

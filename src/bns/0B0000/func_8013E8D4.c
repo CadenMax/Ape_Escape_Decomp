@@ -85,11 +85,11 @@ extern u8 D_80144460[];
 extern u8 D_8014435C[][8];
 extern void func_8006E614(void *, s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern int func_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void func_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void func_8013D450(void *, void *, s32, s16);
 extern void func_8013DA54(SVECTOR *);
 extern void func_80142528(SVECTOR *);
@@ -136,7 +136,7 @@ void func_8013E8D4(void)
         D_80144BE8.unk14 = (D_80144BE8.unk15 = -0x20);
         D_80144BE8.unk16 = 0;
       }
-        func_80069918(0x114 - s->idx, &s->pos2);
+        Effect_Spawn_80069918(0x114 - s->idx, &s->pos2);
         func_800702E4(&s->pos2, D_80143F6C[s->idx], 1, 0, &s->vel);
         func_80048A20(0);
         if (s->idx == 0)
@@ -163,7 +163,7 @@ void func_8013E8D4(void)
           {
             s->unk16 += 8;
           }
-          func_80069918(0x2F, &s->pos);
+          Effect_Spawn_80069918(0x2F, &s->pos);
           func_8006E614(&s->pos, (((D_800AE9D0 = (D_800AE9D0 * 5) + 1) >> 8) & 0x7F) + 0x50, 3, 0x606060);
         }
         else
@@ -180,7 +180,7 @@ void func_8013E8D4(void)
         s->pos.vx += s->vel.vx;
         s->pos.vy += s->vel.vy;
         s->pos.vz += s->vel.vz;
-        func_8006974C(s->idx + 0xC8, &s->pos, D_80143F00, 0);
+        Effect_SpawnFrom_8006974C(s->idx + 0xC8, &s->pos, D_80143F00, 0);
         if (((s->pos.vy >= (-0x3000)) || (s->unk1A >= 0x20)) || ((s->unk0 != 0) && ((s->unk0->unk2C >> 28) == 6)))
       {
         if ((((s->pos.vy - (-0x3020)) < 0) ? (-(s->pos.vy - (-0x3020))) : (s->pos.vy - (-0x3020))) < 0x100)
@@ -189,7 +189,7 @@ void func_8013E8D4(void)
         }
         s->state = 3;
         s->timer = s->unk1A;
-        func_80069918(0x114 - s->idx, &s->pos);
+        Effect_Spawn_80069918(0x114 - s->idx, &s->pos);
         func_800702E4(&s->pos, D_80143F6C[s->idx], 1, 0, 0);
         if (s->idx == 1)
         {

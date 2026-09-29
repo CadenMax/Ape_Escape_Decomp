@@ -111,7 +111,7 @@ extern void func_80017CF4(void *, MATRIX *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_800161E0(void *, MATRIX *, MATRIX *);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8006D5A8(SVECTOR *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -226,7 +226,7 @@ void func_801428E4(void) {
     }
     if (a->unk8E < 5 && D_800E6990.unk46 != 1) {
         r.vx = a->unk1C + ((RAND() >> 8) + 0xFF80); r.vy = a->unk1E - (RAND() >> 9); r.vz = a->unk20 + ((RAND() >> 8) + 0xFF80);
-        func_80069918(7, &r);
+        Effect_Spawn_80069918(7, &r);
         if (a->unk8E < 3) {
             func_8006D5A8(&r);
         }

@@ -43,7 +43,7 @@ extern Entity D_800EC2A0_player;
 
 extern s32 func_8014018C(void);
 extern void *func_800A3820(void *, s32, s32);
-extern void func_80069918(s32, Vec3u *);
+extern void Effect_Spawn_80069918(s32, Vec3u *);
 extern void func_80055424(Entity *, s32);
 extern void func_80057524(Entity *, s32, s32, s32, s32);
 extern void func_80052058(Entity *, s32);
@@ -61,8 +61,8 @@ s32 func_80140298(Entity *arg0) {
         sp20.y = arg0->unk28;
         sp20.z = arg0->unk2C;
         sp18 = sp20;
-        func_80069918(5, &sp18);
-        func_80069918(0x108, &sp18);
+        Effect_Spawn_80069918(5, &sp18);
+        Effect_Spawn_80069918(0x108, &sp18);
         temp = arg0->unk81;
         arg0->unk5E = 0;
         if (temp != 0) {

@@ -61,7 +61,7 @@ extern void func_80138974(void);
 extern void func_8013A70C(void);
 extern void func_8005DF78(void);
 extern void func_8008C470(void);
-extern void func_80069C4C(void);
+extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
 extern void func_80139C38(void);
 extern void func_8013A588(void);
@@ -110,7 +110,7 @@ void func_80138C70(void) {
         D_800EC410.unk0++;
         func_8005DF78();
         func_8008C470();
-        func_80069C4C();
+        Effects_Update_80069C4C();
         func_8006AA58();
         func_80139C38();
         func_8013A588();

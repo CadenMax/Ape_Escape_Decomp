@@ -2,7 +2,7 @@
 typedef struct { char pad[0x24]; s32 x,y,z; char rest[0x44]; } Item;
 typedef struct { s32 active; Item item; } Entry;
 extern Entry D_8013F458[16];
-extern void func_80069918(s32, SVECTOR*);
+extern void Effect_Spawn_80069918(s32, SVECTOR*);
 void func_80136000(void) {
     s32 i;
     SVECTOR pos;
@@ -13,7 +13,7 @@ void func_80136000(void) {
             pos.vx = p->x >> 1;
             pos.vy = p->y >> 1;
             pos.vz = p->z >> 1;
-            func_80069918(0x105, &pos);
+            Effect_Spawn_80069918(0x105, &pos);
             D_8013F458[i].active = 0;
         }
     }

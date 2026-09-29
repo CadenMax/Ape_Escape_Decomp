@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern void func_80069918(int, short *);
+extern void Effect_Spawn_80069918(int, short *);
 
 typedef struct Unk8013D9CC {
     short unk0;
@@ -14,5 +14,5 @@ void func_8013D9CC(Unk8013D9CC *arg0) {
     sp[0] = arg0->unk0;
     sp[1] = arg0->unk2;
     sp[2] = arg0->unk4;
-    func_80069918(4, sp);
+    Effect_Spawn_80069918(4, sp);
 }

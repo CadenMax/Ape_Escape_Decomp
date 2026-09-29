@@ -70,7 +70,7 @@ extern void func_80084C88(Fx *, s32);
 extern void func_80084C18(Fx *, s16 *, SVECTOR *, s32);
 extern void func_80084C44(Fx *, s32);
 extern void func_80084D48(Fx *, s32, s32, s32);
-extern void func_80069918(s32, s16 *);
+extern void Effect_Spawn_80069918(s32, s16 *);
 
 s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
     SVECTOR v;
@@ -203,7 +203,7 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             func_80084C44(e->unk8, 1);
             func_80084D48(e->unk8, 0x10A, 0x6B, 0x59);
             e->unk8->unk8 = e->unk4;
-            func_80069918(0x10B, &e->x);
+            Effect_Spawn_80069918(0x10B, &e->x);
             break;
         case 10:
             e->unk10 = 0xC;
@@ -249,7 +249,7 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             func_80084C44(e->unk8, 2);
             func_80084D48(e->unk8, 0x112, 0x5A, 0xFF);
             e->unk8->unk8 = e->unk4;
-            func_80069918(0x118, &e->x);
+            Effect_Spawn_80069918(0x118, &e->x);
             break;
         case 3:
         case 4:

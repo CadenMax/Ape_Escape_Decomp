@@ -14,7 +14,7 @@ typedef struct Unk8013D9A8 {
 extern u16 D_800AE9D0;
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_80069918(s32, s16 *);
+extern void Effect_Spawn_80069918(s32, s16 *);
 extern void func_80055424(Unk8013D9A8 *, s32);
 
 void func_8013D9A8(Unk8013D9A8 *arg0) {
@@ -27,7 +27,7 @@ void func_8013D9A8(Unk8013D9A8 *arg0) {
     D_800AE9D0 = D_800AE9D0 * 5 + 1;
     pos[1] = arg0->unk28 - (((D_800AE9D0 & 0xFFFF) >> 9) + 0xFA);
     pos[2] = arg0->unk2C + ((func_8002FB70(ang) << 8) >> 12);
-    func_80069918(0x102, pos);
+    Effect_Spawn_80069918(0x102, pos);
     func_80055424(arg0, 0x6C);
     func_80055424(arg0, 0x4D);
 }

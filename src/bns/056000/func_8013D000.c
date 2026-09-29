@@ -11,7 +11,7 @@ typedef struct Thing {
 
 extern u16 D_800AE9D0;
 extern u8 D_800B1D08[];
-extern void func_80069918(int, SVECTOR *);
+extern void Effect_Spawn_80069918(int, SVECTOR *);
 extern void func_800702E4(SVECTOR *, u8 *, int, int, SVECTOR *);
 
 void func_8013D000(Thing *e, s32 dx, s32 dy, s32 dz) {
@@ -22,7 +22,7 @@ void func_8013D000(Thing *e, s32 dx, s32 dy, s32 dz) {
     pos.vx = e->unk24 + dx;
     pos.vy = e->unk28 + dy;
     pos.vz = e->unk2C + dz;
-    func_80069918(0x113, &pos);
+    Effect_Spawn_80069918(0x113, &pos);
     for (i = 0; i < 3; i++) {
         rot.vx = ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 4) & 0xFF0;
         rot.vy = ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 4) & 0xFF0;

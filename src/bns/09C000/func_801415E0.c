@@ -64,7 +64,7 @@ extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_80011F6C(s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80069918(s32, Obj *);
+extern void Effect_Spawn_80069918(s32, Obj *);
 
 s32 func_801415E0(Arg *arg0) {
     Obj *obj;
@@ -110,7 +110,7 @@ s32 func_801415E0(Arg *arg0) {
             e = obj->unkE;
             if (e >= 0) {
                 D_800B4E24[e].unk16 = 0;
-                func_80069918(0x102, obj);
+                Effect_Spawn_80069918(0x102, obj);
                 Sound_PlaySE_800878D0(0x4D);
                 Sound_PlaySE_800878D0(0x5F);
             }
@@ -120,7 +120,7 @@ s32 func_801415E0(Arg *arg0) {
         if ((++arg0->unk6 % 10) == 0) {
             func_80048A20(1);
             if (obj->unkE >= 0) {
-                func_80069918(0x102, obj);
+                Effect_Spawn_80069918(0x102, obj);
                 Sound_PlaySE_800878D0(0x4D);
                 Sound_PlaySE_800878D0(0x5F);
             }
@@ -145,7 +145,7 @@ s32 func_801415E0(Arg *arg0) {
         if ((++arg0->unk6 % 10) == 0) {
             func_80048A20(1);
             if (obj->unkE >= 0) {
-                func_80069918(0x102, obj);
+                Effect_Spawn_80069918(0x102, obj);
                 Sound_PlaySE_800878D0(0x4D);
                 Sound_PlaySE_800878D0(0x5F);
             }

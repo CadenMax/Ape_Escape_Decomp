@@ -24,7 +24,7 @@ typedef struct {
 
 extern u16 D_800AE9D0;
 extern void *D_800EC410[];
-extern void func_80069918(s32, Vec3s *);
+extern void Effect_Spawn_80069918(s32, Vec3s *);
 
 s32 func_80142810(Arg0 *arg0) {
     Vec3s sp10;
@@ -41,7 +41,7 @@ s32 func_80142810(Arg0 *arg0) {
         sp10.x = sd->unk0 + ((s32)(((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) * (s16)sd->unk6)) / 255 - (s16)sd->unk6 / 2;
         sp10.y = 0xF6E0 - (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) - (i * step) / 20;
         sp10.z = sd->unk4 + ((s32)(((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) * (s16)sd->unkA)) / 255 - (s16)sd->unkA / 2;
-        func_80069918(5, &sp10);
+        Effect_Spawn_80069918(5, &sp10);
     }
     return 0;
 }

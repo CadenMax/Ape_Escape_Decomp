@@ -47,7 +47,7 @@ extern u8 D_800B1FFC[];
 extern void func_80056D00(Actor *, s32);
 extern void func_80055510(Actor *);
 extern s32 func_80058240(Actor *, s32, s16, s16, s16, s32, s32);
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern s16 func_80056C78(Actor *, s32, s32, s32);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern s32 func_800558AC(Actor *, s32);
@@ -79,10 +79,10 @@ void func_8013EA38(Actor *arg0) {
         v.vy = arg0->y;
         v.vz = arg0->z;
         func_80058240(arg0, 100, arg0->x, arg0->y, arg0->z, arg0->unk48, arg0->unk4A);
-        func_8006974C(0xC8, &v, D_8013F7E8, 0);
-        func_8006974C(0xC8, &v, D_8013F7E8, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &v, D_8013F7E8, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &v, D_8013F7E8, 0);
         if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 7) == 0) {
-            func_8006974C(0xC9, &v, D_8013F7E8, 0);
+            Effect_SpawnFrom_8006974C(0xC9, &v, D_8013F7E8, 0);
         }
     }
     if (arg0->unkC9 == 0) {
@@ -93,7 +93,7 @@ void func_8013EA38(Actor *arg0) {
             func_800702E4(&v, D_8013F6A0, 1, 0, 0);
             func_800702E4(&v, D_800B1FFC, 1, 0, 0);
             for (i = 0; i < 16; i++) {
-                func_8006974C(0xCA, &v, D_8013F7E8, 0);
+                Effect_SpawnFrom_8006974C(0xCA, &v, D_8013F7E8, 0);
             }
             func_80056D00(arg0, arg0->unkA6);
             arg0->unk98 = 0;

@@ -42,7 +42,7 @@ extern s32 func_80071EA4(s32, Obj *, s32);
 extern void func_80072334(Obj *);
 extern void func_80072078(Obj *);
 extern void func_8006EDD8(void *, s32, s32, s32);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void func_80098478(void);
 extern s32 func_80043420(s32, s32, s32);
 
@@ -115,10 +115,10 @@ void func_80083D88(void) {
                 e->timer = 0;
                 if (t == 2 || t == 4) {
                     func_8006EDD8(&e->x, 4, 0x200, 0);
-                    func_80069918(0x113, &e->x);
-                    func_80069918(0x109, &e->x);
+                    Effect_Spawn_80069918(0x113, &e->x);
+                    Effect_Spawn_80069918(0x109, &e->x);
                     for (j = 0; j < 0x14; j++) {
-                        func_80069918(0x25, &e->x);
+                        Effect_Spawn_80069918(0x25, &e->x);
                     }
                     if (e->type == 4) {
                         D_800B2972 = 0x20;
@@ -126,7 +126,7 @@ void func_80083D88(void) {
                         func_80098478();
                     }
                 } else {
-                    func_80069918(0x103, &e->x);
+                    Effect_Spawn_80069918(0x103, &e->x);
                 }
                 break;
             }
@@ -155,7 +155,7 @@ void func_80083D88(void) {
                         e->timer = 0xF0;
                     }
                 }
-                func_80069918(4, &e->x);
+                Effect_Spawn_80069918(4, &e->x);
             }
             if (e->age >= 0x5A) {
                 e->state = 1;
@@ -186,7 +186,7 @@ void func_80083D88(void) {
             e->unkB += e->count;
             if (--e->count == 0) {
                 e->type = 0;
-                func_80069918(0x104, &e->x);
+                Effect_Spawn_80069918(0x104, &e->x);
             }
             break;
         }

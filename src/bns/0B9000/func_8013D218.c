@@ -67,7 +67,7 @@ extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_8013D218(void) {
@@ -129,7 +129,7 @@ s32 func_8013D218(void) {
             if (p->y > p->floor) {
                 p->y = p->floor;
                 p->vy = -p->vy / 3;
-                func_80069918(4, p);
+                Effect_Spawn_80069918(4, p);
                 if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 3) == 0) {
                     Sound_PlaySE_800878D0(0x67);
                 }

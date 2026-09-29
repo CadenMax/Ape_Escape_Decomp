@@ -2,9 +2,9 @@
 
 extern u8 D_80144AA8[];
 extern u8 D_80143F00[];
-extern void func_80069918(int, void *);
+extern void Effect_Spawn_80069918(int, void *);
 extern void func_8006EDD8(void *, int, int, int);
-extern void func_8006974C(int, void *, void *, int);
+extern void Effect_SpawnFrom_8006974C(int, void *, void *, int);
 extern void Sound_PlaySE_800878D0(int);
 
 void func_8013F9FC(void) {
@@ -15,10 +15,10 @@ void func_8013F9FC(void) {
     i = 0;
     p = D_80144AA8;
     do {
-        func_80069918(0x102, p + 0x74);
+        Effect_Spawn_80069918(0x102, p + 0x74);
         func_8006EDD8(p + 0x74, 0, 0x200, 0);
         for (j = 0; j < 0xC; j++) {
-            func_8006974C(0xCD, p + 0x74, D_80143F00, 0);
+            Effect_SpawnFrom_8006974C(0xCD, p + 0x74, D_80143F00, 0);
         }
         i++;
         p += 0xA0;

@@ -17,7 +17,7 @@ typedef struct {
     u8 unkC8;
 } Entity;
 
-extern void func_80069918(int, Vec3s *);
+extern void Effect_Spawn_80069918(int, Vec3s *);
 
 void func_8013E7D8(Entity *arg0) {
     Vec3s sp10;
@@ -26,6 +26,6 @@ void func_8013E7D8(Entity *arg0) {
         sp10.x = arg0->unk24;
         sp10.y = arg0->unk28 - 0xAA;
         sp10.z = arg0->unk2C;
-        func_80069918(0x10B, &sp10);
+        Effect_Spawn_80069918(0x10B, &sp10);
     }
 }

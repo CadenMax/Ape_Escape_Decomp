@@ -30,8 +30,8 @@ extern u8 D_800B1CB4[];
 extern u8 D_801439F4[];
 extern Q D_80143260;
 
-extern void func_80069918(s32, SVECTOR *);
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void func_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -62,14 +62,14 @@ void func_8013F240(void) {
             v.vx = e->x;
             v.vy = e->y;
             v.vz = e->z;
-            func_80069918(5, &v);
+            Effect_Spawn_80069918(5, &v);
             if (e->y >= -0x107F) {
                 e->vy = -0x19;
                 e->y = -0x1080;
                 e->state = 2;
                 v.vy = -0x1000;
                 for (j = 0; j < 30; j++) {
-                    func_8006974C(0xD6, &v, D_80143718, 0);
+                    Effect_SpawnFrom_8006974C(0xD6, &v, D_80143718, 0);
                 }
                 func_800702E4(&v, D_800B1CB4, 1, 4, 0);
                 func_80048A20(1);
@@ -88,7 +88,7 @@ void func_8013F240(void) {
                 e->y = -0x1080;
                 v.vy = -0x1000;
                 for (j = 0; j < 16; j++) {
-                    func_8006974C(0xD6, &v, D_80143718, 0);
+                    Effect_SpawnFrom_8006974C(0xD6, &v, D_80143718, 0);
                 }
                 e->vy = -e->vy / 3;
                 if (e->vy >= -0x13) {
@@ -103,13 +103,13 @@ void func_8013F240(void) {
             v.vz = e->z;
             if (e->timer >= 0x2E) {
                 for (j = 0; j < 60; j++) {
-                    func_8006974C(0xD5, &v, D_80143718, 0);
+                    Effect_SpawnFrom_8006974C(0xD5, &v, D_80143718, 0);
                 }
                 func_8006EDD8(&v, 0, 0x578, 0);
                 func_8006EDD8(&v, 0, 0x384, 4);
                 func_800702E4(&v, D_801439F4, 1, 6, 0);
                 func_800702E4(&v, D_801439F4 + 0x54, 1, 0, 0);
-                func_80069918(0x109, &v);
+                Effect_Spawn_80069918(0x109, &v);
                 Sound_PlaySE_800878D0(0x80);
                 Sound_PlaySE_800878D0(0x6C);
                 Sound_PlaySE_800878D0(0x95);

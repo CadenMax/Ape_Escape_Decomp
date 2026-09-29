@@ -27,7 +27,7 @@ extern u8 D_800B1D08[];
 extern u8 D_8013F990[];
 
 extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void func_80048A20(s32);
 extern void func_80055424(void *, s32);
@@ -56,7 +56,7 @@ void func_8013DCC8(void) {
             e->state = 2;
             e->unk1E = 0;
             e->unk1A = 0xC;
-            func_80069918(0x114, &e->b);
+            Effect_Spawn_80069918(0x114, &e->b);
             func_800702E4(&e->b, D_800B1D08, 1, 0, e->vel);
             func_80048A20(0);
             func_80055424(e->unk14, e->unk2C);
@@ -76,7 +76,7 @@ void func_8013DCC8(void) {
                 }
                 e->state = 3;
                 e->timer = e->unk1E;
-                func_80069918(0x114, &e->a);
+                Effect_Spawn_80069918(0x114, &e->a);
                 func_800702E4(&e->a, D_800B1D08, 1, 0, 0);
             } else {
                 func_8013DB34(e, e->unk14, 0x80, 0x200);
@@ -107,7 +107,7 @@ void func_8013DCC8(void) {
                 q++;
             }
             func_8006F430(pts, 16, D_8013F990, e->unk1A);
-            func_80069918(0x2F, &e->a);
+            Effect_Spawn_80069918(0x2F, &e->a);
         }
     }
 }

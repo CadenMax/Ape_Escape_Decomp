@@ -24,7 +24,7 @@ extern u16 D_800AE9D0;
 
 extern void func_800702E4(Vec3s *, u8 *, s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80069918(s32, Vec3s *);
+extern void Effect_Spawn_80069918(s32, Vec3s *);
 
 void func_80140C54(Actor *arg0) {
     Vec3s sp18;
@@ -60,6 +60,6 @@ void func_80140C54(Actor *arg0) {
         sp18.y -= ((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) * 4;
         sp18.x += (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 4;
         sp18.z += (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 4;
-        func_80069918(0x112, &sp18);
+        Effect_Spawn_80069918(0x112, &sp18);
     }
 }

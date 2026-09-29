@@ -21,7 +21,7 @@ extern Unk800EC2A0 D_800EC2A0_player;
 extern u8 D_800B4E48;
 extern u8 D_80141640;
 
-extern void func_8006974C(s32, void *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 
 void func_8013F0E0(void) {
     s32 x;
@@ -41,6 +41,6 @@ void func_8013F0E0(void) {
         }
         D_80141880.unk4 = (x * 7) / 8;
         D_80141880.unk8 = (y * 7) / 8;
-        func_8006974C(0xCE, &D_800B4E48, &D_80141640, 0);
+        Effect_SpawnFrom_8006974C(0xCE, &D_800B4E48, &D_80141640, 0);
     }
 }

@@ -23,7 +23,7 @@ extern u16 D_800AE9D0;
 extern u8 D_80143718[];
 extern Player D_800EC2A0_player;
 extern Shake D_80143EF8;
-extern void func_8006974C(s32, SVECTOR *, u8 *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, u8 *, s32);
 
 void func_80140BF0(Obj *o, s32 n, s32 flag) {
     SVECTOR v;
@@ -39,7 +39,7 @@ void func_80140BF0(Obj *o, s32 n, s32 flag) {
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             v.vy = o->unk28 - ((u32)(D_800AE9D0 >> 8) * 2 + 0x100);
             v.vz = o->unk2C;
-            func_8006974C(n + 0xCA, &v, D_80143718, 0);
+            Effect_SpawnFrom_8006974C(n + 0xCA, &v, D_80143718, 0);
         }
     }
     if (0xA8C - (n << 9) < D_800EC2A0_player.unk2C) {

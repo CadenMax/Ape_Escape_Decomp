@@ -50,7 +50,7 @@ extern u8 D_80140394[];
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80048A20(s32);
 extern void func_8013E8C0(void);
-extern void func_8006974C(s32, SVECTOR *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern Eff *func_80072280(void);
 extern void func_80071EA4(s32, Eff *, s32);
 extern void func_8006FA70(Boom *);
@@ -100,7 +100,7 @@ void func_8013D860(void) {
                 v.vx = (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 4;
                 v.vy = -0x3800;
                 v.vz = 0x10B8;
-                func_8006974C(j / 2 + 0xC9, &v, D_80140394, 0);
+                Effect_SpawnFrom_8006974C(j / 2 + 0xC9, &v, D_80140394, 0);
             }
             func_80048A20(0);
         }
@@ -144,7 +144,7 @@ void func_8013D860(void) {
             v.vx = (func_8002FC40(ang) * p->unk10) >> 12;
             v.vy = -0x3680;
             v.vz = ((func_8002FB70(ang) * p->unk10) >> 12) + 0x12B8;
-            func_8006974C(i / 4 + 0xC9, &v, D_80140394, 0);
+            Effect_SpawnFrom_8006974C(i / 4 + 0xC9, &v, D_80140394, 0);
         }
         if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x1F) == 0) {
             Sound_PlaySE_800878D0(0x95);

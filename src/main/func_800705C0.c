@@ -83,7 +83,7 @@ extern void func_80030E80(MATRIX *, VECTOR *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
-extern void func_80069918(s32, void *);
+extern void Effect_Spawn_80069918(s32, void *);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 
@@ -179,7 +179,7 @@ void func_800705C0(void) {
                 e->vy = -0x30;
             }
             if (--e->life != 0) {
-                func_80069918(4, e);
+                Effect_Spawn_80069918(4, e);
             }
         }
     }

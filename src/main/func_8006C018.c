@@ -43,7 +43,7 @@ extern u8 D_800B1E04[];
 
 extern void func_8006EF68(Vec3h *arg0);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void func_8006C018(void) {
     Vec3h sp18;
@@ -68,12 +68,12 @@ void func_8006C018(void) {
         sp18.x = p->unk24 - (D_800EC2A0_player.unk64 / 20);
         sp18.z = p->unk2C + (D_800EC2A0_player.unk60 / 20);
         func_800702E4(&sp18, D_800B1E04, 1, 0, 0);
-        func_80069918(0x10F, &sp18);
+        Effect_Spawn_80069918(0x10F, &sp18);
     }
     if (D_800B4E84->unk8C & 0x10) {
         sp18.x = p->unk24 + (D_800EC2A0_player.unk64 / 20);
         sp18.z = p->unk2C - (D_800EC2A0_player.unk60 / 20);
         func_800702E4(&sp18, D_800B1E04, 1, 0, 0);
-        func_80069918(0x10F, &sp18);
+        Effect_Spawn_80069918(0x10F, &sp18);
     }
 }

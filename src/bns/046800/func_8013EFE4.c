@@ -6,7 +6,7 @@ typedef struct {
     u16 unk4;
 } Unk8013EFE4;
 
-extern void func_80069918(s32, u16 *);
+extern void Effect_Spawn_80069918(s32, u16 *);
 
 void func_8013EFE4(Unk8013EFE4 *arg0) {
     u16 sp[3];
@@ -18,6 +18,6 @@ void func_8013EFE4(Unk8013EFE4 *arg0) {
         sp[0] = arg0->unk0;
         sp[1] = arg0->unk2;
         sp[2] = arg0->unk4;
-        func_80069918(0xA, sp);
+        Effect_Spawn_80069918(0xA, sp);
     } while (i < 0x20);
 }

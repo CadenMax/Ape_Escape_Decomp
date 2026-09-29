@@ -72,7 +72,7 @@ extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013DFB0(SVECTOR *);
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8013EEC0(Obj *, s32);
 extern void func_8013E044(SVECTOR *);
 extern void func_8006D5A8(SVECTOR *);
@@ -151,7 +151,7 @@ void func_8013F464(void) {
         if (++D_80142320.unk4 >= 0xC) {
             func_8013DFB0(&D_80142310);
             func_8013F398(3);
-            func_80069918(0x112, &D_80142310);
+            Effect_Spawn_80069918(0x112, &D_80142310);
             D_80142320.unk4 = 0;
             func_800702E4(&D_80142310, D_801420AC, 2, 6, 0);
         }
@@ -211,7 +211,7 @@ void func_8013F464(void) {
             D_80142320.unk4 = 0x78;
             func_8006EDD8(&D_80142310, 1, 0x136, 0);
             func_8013E044(&D_80142310);
-            func_80069918(0x112, &D_80142310);
+            Effect_Spawn_80069918(0x112, &D_80142310);
             func_800702E4(&D_80142310, D_801420AC, 1, 0, &o->unk60);
             func_8013D9E0(0xAF);
             func_8013D9B8(0xB0);
@@ -245,9 +245,9 @@ void func_8013F464(void) {
         v20.vy = D_80142310.vy + (((RND() >> 8) - 0x80) << 1);
         v20.vz = D_80142310.vz + ((RND() >> 8) - 0x80);
         func_8006D5A8(&v20);
-        func_80069918(7, &v20);
+        Effect_Spawn_80069918(7, &v20);
         if (((RND() >> 8) & 7) == 0) {
-            func_80069918(0x102, &v20);
+            Effect_Spawn_80069918(0x102, &v20);
             Sound_PlaySE_800878D0(0x6C);
         }
         v20.vy = 0;
@@ -320,7 +320,7 @@ void func_8013F464(void) {
             o->unk90 = 0xFFFF;
             func_8013D89C();
         } else {
-            func_80069918(0x117, &D_80142310);
+            Effect_Spawn_80069918(0x117, &D_80142310);
             func_80048A20(0);
             Sound_PlaySE_800878D0(0x60);
             func_8013D89C();

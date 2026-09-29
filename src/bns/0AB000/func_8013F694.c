@@ -28,7 +28,7 @@ extern Unk8013F694_Obj D_800EC2A0_player;
 extern u8 D_801403F4;
 
 extern void func_80030200(Vec3s *, Vec3s *);
-extern void func_80069918(s32, Vec3s *, s32, s32);
+extern void Effect_Spawn_80069918(s32, Vec3s *, s32, s32);
 extern void func_800702E4(Vec3s *, u8 *, s32, s32, s32);
 extern void func_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -58,7 +58,7 @@ void func_8013F694(Unk8013F694_Obj *arg0, s32 arg1) {
         D_801408C0.unk1C = x;
         D_801408C0.unk1E = y;
         D_801408C0.unk20 = z;
-        func_80069918(0x112, &sp18, tmp, y);
+        Effect_Spawn_80069918(0x112, &sp18, tmp, y);
         sp18.x = arg0->unk24;
         sp18.y = D_800EC2A0_player.unk28;
         sp18.z = arg0->unk2C;

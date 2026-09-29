@@ -18,7 +18,7 @@ typedef struct {
 
 extern void *func_800A3820(void *dst, s32 val, s32 len);
 extern void func_8005740C(Vec8 *arg0);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void func_8005746C(Struct8005746C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Vec8 sp10;
@@ -30,5 +30,5 @@ void func_8005746C(Struct8005746C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     sp18.vz = arg0->unk2C + arg3;
     sp10 = sp18;
     func_8005740C(&sp10);
-    func_80069918(0x117, &sp10);
+    Effect_Spawn_80069918(0x117, &sp10);
 }

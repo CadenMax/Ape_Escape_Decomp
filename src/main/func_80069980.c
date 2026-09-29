@@ -58,7 +58,7 @@ typedef union { Scr *p; u32 i; } SP;
 extern GfxCtx D_800EC410;
 extern u8 *D_800EC414;
 extern MATRIX D_800E7980_viewMatrix;
-extern Spr D_800B99C0[];
+extern Spr D_800B99C0_effects[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
@@ -80,7 +80,7 @@ void func_80069980(void) {
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     i = 99;
-    e = D_800B99C0;
+    e = D_800B99C0_effects;
     ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410.prim;
     for (; i >= 0; i--, e++) {

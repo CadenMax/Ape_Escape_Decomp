@@ -24,7 +24,7 @@ extern u8 D_800B4E48[];
 
 extern s32 func_80030200(SVECTOR *a, SVECTOR *b);
 extern void func_800702E4(SVECTOR *a, void *b, s32 c, s32 d, s32 e);
-extern void func_80069918(s32 a, void *b);
+extern void Effect_Spawn_80069918(s32 a, void *b);
 extern void Sound_PlaySE_800878D0(s32 a);
 
 void func_8013F598(StructB *arg0) {
@@ -65,7 +65,7 @@ void func_8013F598(StructB *arg0) {
             sp20.vx = 0;
             sp20.vz = 0x10B8;
             func_800702E4(&sp20, D_8014420C, 1, 0, 0);
-            func_80069918(0x112, D_800B4E48);
+            Effect_Spawn_80069918(0x112, D_800B4E48);
             Sound_PlaySE_800878D0(0x82);
             Sound_PlaySE_800878D0(0x4B);
         }

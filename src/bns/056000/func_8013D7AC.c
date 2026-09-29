@@ -11,7 +11,7 @@ typedef struct Obj {
 
 extern u32 D_800EC410;
 extern u16 D_800AE9D2;
-extern void func_80069918(s32, SVECTOR *);
+extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void func_8013D7AC(Obj *o, SVECTOR *pos) {
     SVECTOR v;
@@ -34,6 +34,6 @@ void func_8013D7AC(Obj *o, SVECTOR *pos) {
         D_800AE9D2 = D_800AE9D2 * 5 + 1;
         t = pos->vz + ((o->unk64 * 75) >> 11) - 10;
         v.vz = t + (((u32)(D_800AE9D2 >> 8) * 5) >> 6);
-        func_80069918(4, &v);
+        Effect_Spawn_80069918(4, &v);
     }
 }

@@ -35,7 +35,7 @@ extern void func_80031850(MATRIX *a, MATRIX *b, MATRIX *out);
 extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *out);
 extern void func_8001610C(Obj32 *a, MATRIX *b, MATRIX *c);
 extern void func_80017E7C(ObjBig *a, MATRIX *b, Obj32 *c);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void func_800713D0(void) {
     MATRIX sp10;
@@ -71,7 +71,7 @@ void func_800713D0(void) {
         p->pos.z += p->vel.z;
         if (vy >= 0 && p->pos.y > p->groundY) {
             p->pos.y = p->groundY;
-            func_80069918(5, &p->pos);
+            Effect_Spawn_80069918(5, &p->pos);
             p->state--;
             if (p->state != 0) {
                 p->vel.y = -p->vel.y / 3;

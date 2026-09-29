@@ -356,7 +356,7 @@ extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void func_80066900(SVECTOR *);
 extern void func_8006B76C(void);
 extern void func_800A3820(void *, s32, s32);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 func_80065850(void);
 extern void func_80066640(void);
 extern void func_800660F4(void);
@@ -1108,7 +1108,7 @@ L613A4:
                     c.vy = D_800EC2A0_player.unk28;
                     c.vz = D_800EC2A0_player.unk2C;
                     b = c;
-                    func_80069918(4, &b);
+                    Effect_Spawn_80069918(4, &b);
                 }
             }
             if (D_800EC2A0_player.unk5E == 0x48 && D_800EC2A0_player.unk5C % 5 == 0) {
@@ -1119,7 +1119,7 @@ L613A4:
                 c2.vy = D_800EC2A0_player.unk28 - func_8002FB70(D_800EC410.frame * 360) / 32 - 0x80;
                 c2.vz = D_800EC2A0_player.unk2C + func_8002FC40(D_800EC410.frame * 360) / 32;
                 b2 = c2;
-                func_80069918(0x103, &b2);
+                Effect_Spawn_80069918(0x103, &b2);
             }
             D_800EC2A0_player.unkEC = s2;
         } else {

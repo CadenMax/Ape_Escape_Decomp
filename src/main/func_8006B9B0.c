@@ -25,7 +25,7 @@ extern UnkBAE38 D_800BAE38;
 extern u16 D_800BAE3C;
 
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void func_8006B9B0(void) {
     SVECTOR sp10;
@@ -35,7 +35,7 @@ void func_8006B9B0(void) {
     sp10.vx = D_800EC2A0_player.unk24;
     sp10.vy = D_800BAE3C;
     sp10.vz = D_800EC2A0_player.unk2C;
-    func_80069918(0x101, &sp10);
+    Effect_Spawn_80069918(0x101, &sp10);
     var_v0 = D_800EC2A0_player.unk34;
     if (var_v0 < 0) {
         var_v0 = -var_v0;

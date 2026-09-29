@@ -92,7 +92,7 @@ extern u8 D_800F5B40[];
 
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern void func_80069918(s32 arg0, void *arg1);
+extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern Unk8005815CSub *func_80072280(void);
 extern void func_80071EA4(s32, void *, void *);
 extern s32 func_80079858(s32, s32, s32);
@@ -149,7 +149,7 @@ void func_80099588(void) {
                     sp10.x = D_800F5AE0.unk24;
                     sp10.y = D_800F5AE0.unk28;
                     sp10.z = D_800F5AE0.unk2C;
-                    func_80069918(0x102, &sp10);
+                    Effect_Spawn_80069918(0x102, &sp10);
                     func_8009954C();
                     Sound_PlaySE_800878D0(0x79);
                 }
@@ -210,13 +210,13 @@ dir_done:
         sp10.y = D_800F5AE0.unk28;
         sp10.z = D_800F5AE0.unk2C;
         if ((D_800F5AE0.unk74 >> 12) != (D_800F5AE0.unk76 >> 12)) {
-            func_80069918(0x100, &sp10);
+            Effect_Spawn_80069918(0x100, &sp10);
             Sound_PlaySE_800878D0(0x72);
             D_800F5AE0.unk7A = 0;
         }
         D_800F5AE0.unk7A++;
         if ((s16)D_800F5AE0.unk7A >= 0x1F) {
-            func_80069918(0x102, &sp10);
+            Effect_Spawn_80069918(0x102, &sp10);
             Sound_PlaySE_800878D0(0x79);
             func_8009954C();
         } else if ((D_800EC410.unk0 & 7) == 0) {
@@ -229,7 +229,7 @@ dir_done:
         sp18.x = D_800F5AE0.unk24;
         sp18.y = D_800F5AE0.unk28;
         sp18.z = D_800F5AE0.unk2C;
-        func_80069918(0x102, &sp18);
+        Effect_Spawn_80069918(0x102, &sp18);
         sp20.x = 0;
         sp20.y = 0;
         sp20.z = 0;
@@ -253,6 +253,6 @@ dir_done:
         sp20.y = D_800F5AE0.unk28;
         sp20.z = D_800F5AE0.unk2C;
         sp18 = sp20;
-        func_80069918(4, &sp18);
+        Effect_Spawn_80069918(4, &sp18);
     }
 }

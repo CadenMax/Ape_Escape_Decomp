@@ -24,7 +24,7 @@ typedef struct Vec3s {
 extern Foo D_80140A60[];
 
 extern void func_8013D8F0(Foo *, s32);
-extern void func_80069918(s32, Vec3s *);
+extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void func_8013E2C4(Foo *);
 
 void func_8013E650(s32 arg0, s32 arg1) {
@@ -42,7 +42,7 @@ void func_8013E650(s32 arg0, s32 arg1) {
         sp10.x = p->unk24;
         sp10.y = p->unk28;
         sp10.z = p->unk2C;
-        func_80069918(5, &sp10);
+        Effect_Spawn_80069918(5, &sp10);
         func_8013E2C4(p);
         p->unk7D = idx * 0x33;
     }
