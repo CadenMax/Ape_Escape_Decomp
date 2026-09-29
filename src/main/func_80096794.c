@@ -49,14 +49,14 @@ extern u8 D_800DFD58[];
 extern u16 D_800E00D0;
 extern u16 D_800B396C[];
 
-extern s32 func_80010CA4(s32);
-extern s32 func_80010CC0(s32);
+extern s32 Room_Kind_80010CA4(s32);
+extern s32 Room_Level_80010CC0(s32);
 extern void func_8003319C(void);
 extern void func_8005ADB0(void);
 extern void func_80084894(void);
 extern void func_800509C4(void);
 extern void func_80086220(void);
-extern s32 func_8009772C(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
 extern s32 func_800966CC(s32);
 
 s32 func_80096794(s32 arg0) {
@@ -67,8 +67,8 @@ s32 func_80096794(s32 arg0) {
     u8 *hdr;
     u8 *p;
 
-    D_800EC410.unk812A = func_80010CA4(arg0);
-    D_800EC410.unk812C = func_80010CC0(arg0);
+    D_800EC410.unk812A = Room_Kind_80010CA4(arg0);
+    D_800EC410.unk812C = Room_Level_80010CC0(arg0);
     if (D_800EC410.unk8134 == 1) {
         D_800EC410.unk816E = 0;
         if (D_800EC410.unk8128 == 0x13) {
@@ -86,7 +86,7 @@ s32 func_80096794(s32 arg0) {
     func_80084894();
     func_800509C4();
     func_80086220();
-    n = func_8009772C(D_800EC410.unk812C);
+    n = Level_FirstRoom_8009772C(D_800EC410.unk812C);
     if (n == arg0 && D_800EC410.unk812C != 0x1F && D_800EC410.unk812C != 0x20 && D_800EC410.unk812C != 0x22 &&
         D_800EC410.unk812C != 0x21 && D_800EC410.unk812A != 3) {
         hdr = (u8 *)0x80154000 + *(s32 *)0x801544CC;
@@ -135,7 +135,7 @@ s32 func_80096794(s32 arg0) {
             } else {
                 for (i = 0; i < D_800EC410.unk8130; i++) {
                     for (j = 0; j < 8; j++) {
-                        D_800DFEC0[i][j] = D_800DF8E0[func_8009772C(D_800EC410.unk812C) + i][j];
+                        D_800DFEC0[i][j] = D_800DF8E0[Level_FirstRoom_8009772C(D_800EC410.unk812C) + i][j];
                     }
                 }
             }
@@ -147,7 +147,7 @@ s32 func_80096794(s32 arg0) {
             }
         }
         for (i = 0; i < 8; i++) {
-            D_800EC410.unk8174[i] = D_800DFEC0[arg0 - func_8009772C(D_800EC410.unk812C)][i];
+            D_800EC410.unk8174[i] = D_800DFEC0[arg0 - Level_FirstRoom_8009772C(D_800EC410.unk812C)][i];
         }
         if (D_800EC410.unk8128 == 0x13) {
             D_800EC410.unk8136 = 2;

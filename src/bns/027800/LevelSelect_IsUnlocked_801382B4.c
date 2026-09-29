@@ -4,7 +4,7 @@ typedef struct { u8 unk0; u8 unk1; } StructPair;
 typedef struct { StructPair pairs[4]; u8 pad; } StructA;
 typedef struct { s16 pad[150]; s16 roomIds[24]; } StructB;
 
-extern s32 func_80010CC0(s16);
+extern s32 Room_Level_80010CC0(s16);
 extern s32 func_80096660(s8);
 extern StructA D_801398F4[];
 extern StructB D_80138A00_eraTable[];
@@ -23,7 +23,7 @@ s32 LevelSelect_IsUnlocked_801382B4(s32 era, s32 level) {
     s32 ret;
     s32 i;
 
-    if (func_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4[era].pairs[level].unk1]) == 1) {
+    if (Room_Level_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4[era].pairs[level].unk1]) == 1) {
         return 1;
     }
     // D_80139988[era][level] / D_801399B4 hold ids passed to main's

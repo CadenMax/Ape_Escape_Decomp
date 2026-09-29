@@ -13,7 +13,7 @@ typedef struct Unk8290 {
 extern void *func_8008C0E0(s32);
 extern void func_80032728(void *, s32);
 extern void *D_800A8B30;
-extern Unk8290 D_800A8290[];
+extern Unk8290 D_800A8290_rooms[];
 extern u8 D_800E55C0_monkeys[];
 extern u8 D_800E6A20_zako[];
 extern u8 D_800E6990[];
@@ -29,7 +29,7 @@ s32 func_80010B50(s32 arg0) {
 
     temp = func_8008C0E0(0x7800);
     D_800A8B30 = temp;
-    D_800A8290[arg0].unk0->unk1C = temp;
+    D_800A8290_rooms[arg0].unk0->unk1C = temp;
     i = 0;
     p = D_800E55C0_monkeys;
     while (i < 8) {

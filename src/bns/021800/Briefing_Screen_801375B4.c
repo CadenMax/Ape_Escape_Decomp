@@ -98,14 +98,14 @@ extern void func_8002FB10(s32);
 extern void func_80015D78(s32, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_8008C0FC(void);
-extern s32 func_80010CA4(u16);
+extern s32 Room_Kind_80010CA4(u16);
 extern void Load_StartList_80011194(void *);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
 extern void func_8008C470(void);
 extern s32 func_80137C88(void);
 extern void func_8013A82C(void);
-extern s32 func_80010CC0(u16);
+extern s32 Room_Level_80010CC0(u16);
 extern s32 func_80096660(s32);
 extern Range *TimeAttack_RankTimes_80097F40(s32);
 extern Range *func_80097DEC(s32, void *);
@@ -156,7 +156,7 @@ s32 Briefing_Screen_801375B4(void) {
     case 0x3F:
     case 0x45:
     case 0x57:
-        if (D_800EC410.unk8128 == 0x12 || func_80096660(func_80010CC0(D_800EC410.unk812E)) > 0) {
+        if (D_800EC410.unk8128 == 0x12 || func_80096660(Room_Level_80010CC0(D_800EC410.unk812E)) > 0) {
             D_8013B9D8_textCursor.unk20 = D_8013B090;
         } else {
             D_8013AEE4.unk10 = 0x27;
@@ -183,7 +183,7 @@ s32 Briefing_Screen_801375B4(void) {
     D_800EC410.buf[0].draw.b0 = 8;
     D_800EC410.unk8154 = -1;
     if (D_800EC410.unk8128 == 0x12) {
-        a = func_80010CC0(D_800EC410.unk812E);
+        a = Room_Level_80010CC0(D_800EC410.unk812E);
         r = TimeAttack_RankTimes_80097F40(a);
         func_80097DEC(a, (void *)0x1F800000);
         D_800EC410.unk8150 = r->unk0;

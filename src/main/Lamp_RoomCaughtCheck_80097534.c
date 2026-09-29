@@ -15,8 +15,8 @@ extern UnkE55C0 D_800E55C0_monkeys[8];
 extern UnkEC410 D_800EC410;
 extern u16 D_800E00A0[];
 
-extern s32 func_80010CC0(s32);
-extern s32 func_8009772C(s32);
+extern s32 Room_Level_80010CC0(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
 
 // Writes to *arg0 how many of this room's monkeys (D_800E55C0_monkeys[8]) are in
 // state 2 or 3, and returns whether that count reaches the room's threshold
@@ -34,6 +34,6 @@ s32 Lamp_RoomCaughtCheck_80097534(s32 *arg0) {
         }
     }
     *arg0 = count;
-    idx = D_800EC410.unk812E - func_8009772C(func_80010CC0(D_800EC410.unk812E));
+    idx = D_800EC410.unk812E - Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410.unk812E));
     return count >= (s32) D_800E00A0[idx];
 }

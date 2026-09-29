@@ -125,8 +125,8 @@ extern Word8 D_800A48D0;
 
 extern void func_8008C0FC(void);
 extern void func_8008C138(s32);
-extern s32 func_80010CA4(s32);
-extern s32 func_80010CC0(s32);
+extern s32 Room_Kind_80010CA4(s32);
+extern s32 Room_Level_80010CC0(s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8007B018(void);
 extern void func_80069148(void *);
@@ -168,7 +168,12 @@ extern void func_8007B1CC(void);
 extern void func_8005E81C(Word8 *, s32, u32);
 extern void func_8009954C(void);
 
-s32 func_80031B80(s32 level, s32 arg1) {
+// Sets up room `level` (a room id) at entrance `arg1`: records its kind
+// (D_800EC410+0x812A) and level number (+0x812C), walks the room file's sections,
+// restarts music when needed and runs the room initialisers (Monkeys_InitRoom,
+// pickups via func_80084B30 / Items_SpawnRoom, ...). Game_Transition calls it for
+// reason 1 (enter a room) and 2.
+s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     Word8 buf;
     s32 *tbl;
     s32 *tbl2;
@@ -217,8 +222,8 @@ s32 func_80031B80(s32 level, s32 arg1) {
     func_8008C138(D_800E39A4);
     old = D_800EC410.unk812E;
     p = (LvlHdr *)(D_800EC410.unk819C = (void *)(tbl[3] + 0x80154000));
-    D_800EC410.unk812A = func_80010CA4(level);
-    D_800EC410.unk812C = func_80010CC0(level);
+    D_800EC410.unk812A = Room_Kind_80010CA4(level);
+    D_800EC410.unk812C = Room_Level_80010CC0(level);
     D_800EC410.unk812E = level;
     D_800EC410.unk8132 = arg1;
     D_800EC410.unk8158 = 0;

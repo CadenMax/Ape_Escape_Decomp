@@ -22,7 +22,7 @@ extern s16 D_801391B4;
 extern s16 D_801391BA;
 extern u8 D_80139200[];
 extern Slot D_80139368[];
-extern s32 func_8009772C(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
 extern u8 *func_80096384(void);
 
 s32 func_80136FF0(void) {
@@ -51,7 +51,7 @@ s32 func_80136FF0(void) {
         }
     }
     base = (Obj *)0x80158000;
-    first = func_8009772C(D_80139200[D_801391BA]);
+    first = Level_FirstRoom_8009772C(D_80139200[D_801391BA]);
     types = func_80096384();
     for (i = 0; i < n; i++) {
         for (j = 0; j < 8; j++) {

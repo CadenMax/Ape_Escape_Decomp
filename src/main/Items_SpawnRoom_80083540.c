@@ -46,7 +46,7 @@ extern u8 D_800BF375;
 extern u8 D_800BF3B8;
 extern u8 D_800B29E0[];
 
-extern s32 func_8009772C(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_800A3800(char *);
 extern s32 func_800849D4(s32);
 extern void func_80083914(s32, Vec3s16 *, s32, s32);
@@ -55,7 +55,7 @@ extern void func_80083914(s32, Vec3s16 *, s32, s32);
 // D_800EC410+0x8250, whose header must read ".I" "TM". Items whose bit is set in
 // D_800BF378_itemsCollected[sight_idx] are skipped. "sight_idx" (their error text:
 // "item.c: sight_idx overflow") is the room's index within its level, room id -
-// func_8009772C(level), and must be < 8.
+// Level_FirstRoom_8009772C(level), and must be < 8.
 void Items_SpawnRoom_80083540(void) {
     Vec3s16 sp10;
     Hdr *h;
@@ -80,7 +80,7 @@ void Items_SpawnRoom_80083540(void) {
         return;
     }
     *(u8 *)h = 0x78;
-    idx = D_800EC410.unk812E - func_8009772C(D_800EC410.unk812C);
+    idx = D_800EC410.unk812E - Level_FirstRoom_8009772C(D_800EC410.unk812C);
     if (idx >= 8) {
         func_800A3800(D_800A6240);
         idx = 0;

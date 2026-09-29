@@ -74,7 +74,7 @@ extern Pad D_800E53E0;
 
 extern s32 Load_Poll_800116C0(void);
 extern void func_80086248(void);
-extern s32 func_80010CA4(s32);
+extern s32 Room_Kind_80010CA4(s32);
 extern void func_80138138(s32);
 extern void func_801380DC(void);
 extern void func_80138118(void);

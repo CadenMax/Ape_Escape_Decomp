@@ -57,7 +57,7 @@ extern Pad D_800E53E0;
 
 extern s32 Load_Poll_800116C0(void);
 extern void func_80086248(void);
-extern s32 func_80010CA4(s32);
+extern s32 Room_Kind_80010CA4(s32);
 extern void func_80138138(s32);
 extern void func_801380DC(void);
 extern void func_80138118(void);
@@ -94,7 +94,7 @@ s32 func_80137198(void) {
             return 0;
         }
         D_8013B4B6 = 0;
-        if (func_80010CA4(D_800EC410.u.s.unk812E) == 10) {
+        if (Room_Kind_80010CA4(D_800EC410.u.s.unk812E) == 10) {
             n = 2;
         } else {
             n = 1;
@@ -170,7 +170,7 @@ s32 func_80137198(void) {
     func_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
     func_80016F54();
     func_801399DC(D_8013B730);
-    if (func_80010CA4(D_800EC410.u.s.unk812E) == 10) {
+    if (Room_Kind_80010CA4(D_800EC410.u.s.unk812E) == 10) {
         func_80136EAC();
     }
     t = D_800EC410.prim;

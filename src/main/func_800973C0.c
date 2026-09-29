@@ -13,8 +13,8 @@ extern Struct800EC410 D_800EC410;
 extern u8 D_800DFEC0[][24];
 extern s16 D_800B3978;
 
-extern s32 func_8009772C(s32);
-extern s32 func_80010CC0(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
+extern s32 Room_Level_80010CC0(s32);
 extern void func_8005ADB0(void);
 extern void func_80096794(s32);
 extern void func_80084980(void);
@@ -30,7 +30,7 @@ s32 func_800973C0(s32 arg0) {
             return 0;
         }
     }
-    if (D_800EC410.unk812E == 0x45 && func_8009772C(func_80010CC0(arg0)) == arg0) {
+    if (D_800EC410.unk812E == 0x45 && Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0)) == arg0) {
         if (D_800EC410.unk8134 == 2) {
             func_80096794(arg0);
             return 0;
@@ -41,7 +41,7 @@ s32 func_800973C0(s32 arg0) {
     } else {
         D_800B3978 = 1;
     }
-    diff = arg0 - func_8009772C(func_80010CC0(arg0));
+    diff = arg0 - Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0));
     for (i = 0; i < 8; i++) {
         D_800EC410.unk8174[i] = D_800DFEC0[diff][i];
     }

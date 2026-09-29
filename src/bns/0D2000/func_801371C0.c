@@ -12,7 +12,7 @@ typedef struct {
 
 extern s16 D_801391BA;
 extern u8 D_80139200[];
-extern s32 func_8009772C(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
 
 s32 func_801371C0(s32 arg0) {
     UnkA *tblA = (UnkA *)0x80102400;
@@ -34,7 +34,7 @@ s32 func_801371C0(s32 arg0) {
                 total += tblA[j].unk0;
             }
         }
-        base = func_8009772C(D_80139200[i]);
+        base = Level_FirstRoom_8009772C(D_80139200[i]);
         for (j = 0; j < total; j++) {
             for (k = 0; k < 8; k++) {
                 if (tblB[(base + j) * 8 + k].unk0 == 0x7B) {

@@ -70,7 +70,7 @@ extern Rect8 D_800A59C0;
 extern void func_8005DD58(void);
 extern void func_80096794(s32);
 extern void func_8003274C(void);
-extern void func_80031B80(s32, s32);
+extern void Room_Enter_80031B80(s32, s32);
 extern void func_8007B3D4(s32);
 extern void func_80028870(Rect8 *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -133,7 +133,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
             func_80096794(arg1);
             func_8003274C();
         }
-        func_80031B80(arg1, arg2);
+        Room_Enter_80031B80(arg1, arg2);
         D_800EC410.unk8138 = 1;
         D_800EC410.unk813A = 0x30;
         if (D_800EC410.unk812A == 3) {
@@ -164,7 +164,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         if ((u32)(arg1 - 0x36) < 2 || arg1 == 0x19 || arg1 == 0x49) {
             func_80087534();
         }
-        func_80031B80(arg1, arg2);
+        Room_Enter_80031B80(arg1, arg2);
         D_800EC410.unk8138 = 4;
         D_800EC410.unk813A = 0x18;
         Sound_PlaySE_800878D0(0x7B);
@@ -177,7 +177,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
             func_80087534();
         }
         func_8003274C();
-        func_80031B80(arg1, arg2);
+        Room_Enter_80031B80(arg1, arg2);
         D_800EC410.unk40A0 = 0;
         D_800EC410.unk28 = 0;
         D_800EC410.unk8138 = 1;

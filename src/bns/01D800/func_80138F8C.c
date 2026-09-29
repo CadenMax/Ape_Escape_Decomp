@@ -26,7 +26,7 @@ extern s32 D_80139BBC;
 
 extern s32 func_80096660(s32);
 extern s32 func_8009648C(s32);
-extern s32 func_80010CC0(s32);
+extern s32 Room_Level_80010CC0(s32);
 extern s16 *TimeAttack_RankTimes_80097F40(s32);
 
 void func_80138F8C(void) {
@@ -60,7 +60,7 @@ void func_80138F8C(void) {
         }
         break;
     case 0x14:
-        p = TimeAttack_RankTimes_80097F40(func_80010CC0(D_800EC410.unk812E));
+        p = TimeAttack_RankTimes_80097F40(Room_Level_80010CC0(D_800EC410.unk812E));
         a3 = 0;
         a1 = 0;
         if (p[0] < D_800EC410.unk8148) {

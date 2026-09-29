@@ -8,22 +8,22 @@ extern u16 D_800E00A0[];
 extern Unk800DFEC0 D_800DFEC0[];
 extern u8 D_800DFD30[];
 
-extern s32 func_80010CC0(s32);
-extern s32 func_8009772C(s32);
+extern s32 Room_Level_80010CC0(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
 
 Unk800DFEC0 *func_80097F68(s32 arg0, s32 *arg1) {
     s32 idx;
 
-    if (func_80010CC0(arg0) == 0x20) {
+    if (Room_Level_80010CC0(arg0) == 0x20) {
         return 0;
     }
-    if (func_80010CC0(arg0) == 0x1F) {
+    if (Room_Level_80010CC0(arg0) == 0x1F) {
         return 0;
     }
-    if (func_80010CC0(arg0) == 0x18) {
+    if (Room_Level_80010CC0(arg0) == 0x18) {
         return 0;
     }
-    idx = arg0 - func_8009772C(func_80010CC0(arg0));
+    idx = arg0 - Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0));
     *arg1 = D_800E00A0[idx];
     return &D_800DFEC0[idx];
 }

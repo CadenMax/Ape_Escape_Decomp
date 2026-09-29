@@ -35,7 +35,7 @@ typedef struct {
 } StructC410;
 
 extern Struct3950 D_800E3950;
-extern StructEntry D_800A8290[];
+extern StructEntry D_800A8290_rooms[];
 extern StructC410 D_800EC410;
 
 extern s32 func_800115F4(s16, s16);
@@ -52,7 +52,7 @@ s32 func_800114D8(s32 arg0) {
 
     c = &D_800EC410;
     p = &D_800E3950;
-    item = D_800A8290[arg0].unk0;
+    item = D_800A8290_rooms[arg0].unk0;
     p->unk24 = arg0;
     p->unk1C = item;
     if (func_800115F4(c->unk812E, (s16)arg0) != 0) {

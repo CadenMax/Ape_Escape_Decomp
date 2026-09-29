@@ -23,7 +23,7 @@ extern u8 D_800DFD70;
 
 extern s32 Stage_IsTimed_80097758(void);
 extern void func_800334E8(void);
-extern s32 func_8009772C(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
 
 s32 func_80096EEC(void) {
     s32 i;
@@ -34,13 +34,13 @@ s32 func_80096EEC(void) {
         return 0;
     }
     func_800334E8();
-    idx = D_800EC410.unk812E - func_8009772C(D_800EC410.unk812C);
+    idx = D_800EC410.unk812E - Level_FirstRoom_8009772C(D_800EC410.unk812C);
     for (i = 0; i < 8; i++) {
         D_800DFEC0[idx].unk0[i] = D_800EC410.unk8174[i];
     }
     for (i = 0; i < D_800EC410.unk8130; i++) {
         for (j = 0; j < 8; j++) {
-            D_800DF8E0[func_8009772C(D_800EC410.unk812C) + i][j] = D_800DFEC0[i].unk0[j];
+            D_800DF8E0[Level_FirstRoom_8009772C(D_800EC410.unk812C) + i][j] = D_800DFEC0[i].unk0[j];
         }
     }
     if (D_800EC410.unk812C >= 0x18 && D_800EC410.unk812C < 0x1E) {

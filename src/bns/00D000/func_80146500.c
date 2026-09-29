@@ -22,7 +22,7 @@ extern void Load_StartList_80011194(s32);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_8005BF10(void);
-extern void func_80031B80(s32, s32);
+extern void Room_Enter_80031B80(s32, s32);
 extern void func_8009B890(s32);
 extern void func_80013254(s32);
 extern void func_8009B8DC(void);
@@ -42,7 +42,7 @@ s32 func_80146500(void) {
         Cd_Manage_800125B8();
     }
     func_8005BF10();
-    func_80031B80(D_80146878[D_80146774].unk0, 0);
+    Room_Enter_80031B80(D_80146878[D_80146774].unk0, 0);
     func_8009B890(D_80146878[D_80146774].unk4);
     while (1) {
         func_80013254(1);

@@ -80,7 +80,7 @@ extern Event D_8013AF24[];
 extern Sys D_800F4410;
 extern Gfx D_800EC410;
 
-extern s32 func_80010CA4(s32);
+extern s32 Room_Kind_80010CA4(s32);
 extern void func_80011F6C(s32);
 extern void func_80139248(void);
 extern void func_80139508(void);
@@ -232,7 +232,7 @@ void func_801385B0(void) {
                 func_80011F6C(0x28);
             } else {
                 m = 0;
-                switch (func_80010CA4(w)) {
+                switch (Room_Kind_80010CA4(w)) {
                 case 2:
                     m = 1;
                     break;

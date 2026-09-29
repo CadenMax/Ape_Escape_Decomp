@@ -30,8 +30,8 @@ typedef struct {
 
 extern Unk55C0 D_800E55C0_monkeys[8];
 extern UnkEC410 D_800EC410;
-extern s32 func_8009772C(s32);
-extern s32 func_80010CC0(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
+extern s32 Room_Level_80010CC0(s32);
 extern u8 *func_80097F68(s32, s32 *);
 
 s32 globalLamp_MonkeyDetect_800975E4(void) {
@@ -43,7 +43,7 @@ s32 globalLamp_MonkeyDetect_800975E4(void) {
     u8 *p;
 
     count = 0;
-    base = func_8009772C(func_80010CC0(D_800EC410.unk812E));
+    base = Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410.unk812E));
     for (i = 0; i < (s32) D_800EC410.unk8130; i++) {
         if (D_800EC410.unk812E == base + i) {
             for (j = 0; j < 8; j++) {

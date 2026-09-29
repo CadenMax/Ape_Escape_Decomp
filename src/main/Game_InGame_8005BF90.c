@@ -120,7 +120,7 @@ extern void Minigame_Run_80011A2C(s32);
 extern void func_80095E24(void);
 extern void func_80097900(void);
 extern void func_800979DC(void);
-extern u16 func_8009772C(s32);
+extern u16 Level_FirstRoom_8009772C(s32);
 extern void Cd_ReadFile_800112E4(s32, s32);
 extern void func_8001256C(s32);
 extern void Sound_LoadBank_80086D84(s32);
@@ -359,7 +359,7 @@ s32 Game_InGame_8005BF90(void) {
         if ((u16)(D_800EC410.unk812C - 0x18) < 6) {
             D_800EC410.unk812C = 0x18;
         }
-        id = func_8009772C(D_800EC410.unk812C);
+        id = Level_FirstRoom_8009772C(D_800EC410.unk812C);
         D_800EC410.unk812E = id;
         if (id == 0x13 || id == 0x24) {
             func_800870A8(1);

@@ -40,7 +40,7 @@ extern s32 D_800DFEB8;
 extern s32 D_800DFEBC;
 
 extern s32 Stage_IsTimed_80097758(void);
-extern s32 func_8009772C(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_80095E24(void);
 extern void func_80095DCC(void);
 
@@ -48,7 +48,7 @@ s32 func_80095C1C(void) {
     s32 i;
     u8 *src;
 
-    D_800E00D8.unk0 = func_8009772C(D_800EC410.unk812C);
+    D_800E00D8.unk0 = Level_FirstRoom_8009772C(D_800EC410.unk812C);
     D_800E00D8.unk710 = D_800EC410.unk8160;
     func_80095E24();
 

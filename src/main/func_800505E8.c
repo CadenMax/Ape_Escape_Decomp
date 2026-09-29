@@ -81,7 +81,7 @@ extern void func_8005880C(void);
 extern s32 func_800505A0(s32);
 extern void func_800508D8(Obj *, Entry *, s32);
 extern void func_800509C4(void);
-extern s32 func_8009772C(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_800A3800(s32 *);
 extern void func_80051EB8(Obj *, s32);
 
@@ -151,7 +151,7 @@ void func_800505E8(void) {
         return;
     }
     o = D_800E6A20_zako;
-    idx = D_800EC410.unk812E - func_8009772C(D_800EC410.unk812C);
+    idx = D_800EC410.unk812E - Level_FirstRoom_8009772C(D_800EC410.unk812C);
     if (idx >= 8) {
         func_800A3800(&D_800A5040);
         idx = 0;

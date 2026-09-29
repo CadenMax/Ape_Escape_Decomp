@@ -35,7 +35,7 @@ extern u8 D_8013B4CC_messages[];
 extern s16 D_8013B82A;
 
 extern void Briefing_DrawLines_8013912C(u8 *, s32);
-extern s32 func_80010CC0(s32);
+extern s32 Room_Level_80010CC0(s32);
 extern void func_80097DEC(s32, void *);
 extern void func_8013982C(s32, s32, s32);
 extern void func_80138E04(void);
@@ -60,7 +60,7 @@ void func_80139248(void) {
         return;
     }
     sc = (Scratch *)0x1F800000;
-    lvl = func_80010CC0(m);
+    lvl = Room_Level_80010CC0(m);
     func_80097DEC(lvl, sc);
     switch (D_800EC410.unk8128) {
     case 0xA:

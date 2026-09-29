@@ -18,7 +18,7 @@ extern u8 D_800BF398[];
 extern s32 D_800BF378_itemsCollected[];
 extern char D_800A6240[];
 
-extern s32 func_8009772C(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_800A3800(char *);
 
 // On leaving a room: records which of its 32 pickups (D_800BF060_items) are gone
@@ -28,7 +28,7 @@ void Items_StoreCollected_800848BC(void) {
     s32 i;
     s32 bits;
 
-    idx = D_800EC410.unk812E - func_8009772C(D_800EC410.unk812C);
+    idx = D_800EC410.unk812E - Level_FirstRoom_8009772C(D_800EC410.unk812C);
     if (idx >= 8) {
         func_800A3800(D_800A6240);
         idx = 0;

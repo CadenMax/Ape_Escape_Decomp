@@ -28,7 +28,7 @@ extern s32 func_8009648C(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void Briefing_Screen_801375B4(void);
-extern s32 func_80010CC0(s32);
+extern s32 Room_Level_80010CC0(s32);
 extern u8 *Briefing_NthString_801361D8(u8 *, s32);
 extern void func_80097DEC(s32, void *);
 extern void func_8002E540(s32);
@@ -73,7 +73,7 @@ s32 Briefing_Main_8013683C(void) {
     }
     // copy the stage name into D_800EC410+0x8108 (the level select writes its
     // chosen level's name there too)
-    id = func_80010CC0(D_800EC410.unk812E);
+    id = Room_Level_80010CC0(D_800EC410.unk812E);
     c = D_8013B48C_levelNameIndex[id];
     if (c != -1) {
         src = Briefing_NthString_801361D8(D_8013AF50_levelNames, c);

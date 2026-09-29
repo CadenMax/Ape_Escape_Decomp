@@ -20,7 +20,7 @@ typedef struct {
 } StructC;
 
 extern s16 D_800EC410[];
-extern StructB D_800A8290[];
+extern StructB D_800A8290_rooms[];
 
 extern s32 func_800115F4(s16, s16, StructB *);
 extern void func_80012C0C(StructC *arg0, u16 arg1);
@@ -31,8 +31,8 @@ void func_80010D04(s32 arg0) {
     u16 var;
     StructA *s;
 
-    s = D_800A8290[arg0].unk0;
-    if (func_800115F4(D_800EC410[0x4097], arg0, &D_800A8290[arg0]) != 0) {
+    s = D_800A8290_rooms[arg0].unk0;
+    if (func_800115F4(D_800EC410[0x4097], arg0, &D_800A8290_rooms[arg0]) != 0) {
         var = s->unk0;
     } else {
         var = s->unk8;
