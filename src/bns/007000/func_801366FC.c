@@ -29,7 +29,7 @@ extern void func_8001256C(s32);
 extern void func_80068D70(void *);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
@@ -79,7 +79,7 @@ s32 func_801366FC(void) {
                 return 0;
             }
         }
-        func_800125B8();
+        Cd_Manage_800125B8();
         func_800286EC(0);
         func_8002E540(0);
         func_80028F1C((void *)(ctx->idx * 0x4078 + dispBase));

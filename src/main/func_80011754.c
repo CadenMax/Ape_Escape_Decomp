@@ -38,12 +38,12 @@ extern void func_8001256C(s32);
 extern void func_80068D70(s32);
 extern void func_8005D00C(void);
 extern void func_80028370(s32);
-extern void func_80011104(s32, s16);
+extern void Load_StartTable_80011104(s32, s16);
 extern void func_8005DF78(void);
-extern s32 func_800116C0(void);
+extern s32 Load_Poll_800116C0(void);
 extern void Text_SetPos_8008DE90(s32, s32);
 extern void Text_Print_8008DEA8(s32 *);
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
@@ -76,22 +76,22 @@ s32 func_80011754(void) {
     D_800EC410.unk28 = 1;
     D_800EC410.unkC = 0;
     i = 0;
-    func_80011104(0, D_800A8608[i]);
+    Load_StartTable_80011104(0, D_800A8608[i]);
 
     while (1) {
         func_8005DF78();
-        if (func_800116C0() < 0) {
+        if (Load_Poll_800116C0() < 0) {
             i++;
             if (D_800A8608[i] < 0) {
                 return 0;
             }
-            func_80011104(0, D_800A8608[i]);
+            Load_StartTable_80011104(0, D_800A8608[i]);
         }
         if (D_800EC410.unk0 % 40 >= 0x15U) {
             Text_SetPos_8008DE90(0x6E, 0xB4);
             Text_Print_8008DEA8(&D_800A85EC);
         }
-        func_800125B8();
+        Cd_Manage_800125B8();
         func_800286EC(0);
         func_8002E540(0);
         D_800EC410.unk0++;

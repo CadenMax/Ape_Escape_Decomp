@@ -30,9 +30,9 @@ typedef struct Main {
 
 extern u8 D_80136D08[];
 extern s16 D_801391BA;
-extern void func_80011194(void *);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartList_80011194(void *);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_80136CC4(void);
 extern s32 func_80137470(void);
 extern s16 D_80136CF4;
@@ -71,9 +71,9 @@ s32 func_8013668C(void) {
     Elem *p;
 
     sp10 = D_80136CE0;
-    func_80011194(D_80136D08);
-    while (func_800116C0() >= 0) {
-        func_800125B8();
+    Load_StartList_80011194(D_80136D08);
+    while (Load_Poll_800116C0() >= 0) {
+        Cd_Manage_800125B8();
         func_8002E540(2);
     }
     func_800286EC(0);

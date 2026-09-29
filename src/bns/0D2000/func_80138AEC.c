@@ -1,7 +1,7 @@
 #include "ctx.h"
 extern s16 D_801391B6, D_801391B8, D_801391A8, D_801391B2, D_801391B0;
 extern void func_80138C44(void);
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8001256C(s32);
 extern void func_80138D7C(void);
 s32 func_80138AEC(void) {
@@ -23,7 +23,7 @@ s32 func_80138AEC(void) {
         }
         break;
     case 4:
-        func_800125B8();
+        Cd_Manage_800125B8();
         func_80138C44();
         if (++D_801391B8 > 15) {
             if (D_801391A8 == 2) D_801391B0=D_801391B2;

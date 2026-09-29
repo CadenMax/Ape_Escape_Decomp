@@ -33,7 +33,7 @@ extern u8 D_800EC3F0[];
 extern void func_80047DC4(void);
 extern void func_8004BF40(void);
 extern void func_80046E08(void);
-extern void Actor_RunScript_8004C338(Actor *);
+extern void CameraScript_Run_8004C338(Actor *);
 extern void func_8004CA90(Actor *);
 extern void func_800482E0(Actor *);
 extern void func_80048474(Actor *);
@@ -64,7 +64,7 @@ void func_80047BF0(void) {
     D_800E6990.unk47 = 0;
     for (; i >= 0; i--, p++) {
         if ((u32)(p->type - 4) < 2) {
-            Actor_RunScript_8004C338(p);
+            CameraScript_Run_8004C338(p);
             func_8004CA90(p);
         }
     }

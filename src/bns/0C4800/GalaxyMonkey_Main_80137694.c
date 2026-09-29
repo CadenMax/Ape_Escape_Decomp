@@ -45,9 +45,9 @@ extern void func_80069560(void);
 extern void func_8006AA10(void);
 extern void func_8013628C(s32, s32, s32);
 extern void func_8002E540(s32);
-extern void func_80011194(void *);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartList_80011194(void *);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8002FB10(s32);
 extern void func_80138634(void);
 extern void func_80086248(void);
@@ -85,9 +85,9 @@ void GalaxyMonkey_Main_80137694(void) {
     D_800EC060.unk24 = 0;
     D_800EC060.unk28 = 0x1000;
     func_8002E540(0);
-    func_80011194(D_8013F024);
-    while (func_800116C0() >= 0) {
-        func_800125B8();
+    Load_StartList_80011194(D_8013F024);
+    while (Load_Poll_800116C0() >= 0) {
+        Cd_Manage_800125B8();
         func_8002E540(2);
     }
     func_8002FB10(0x148);

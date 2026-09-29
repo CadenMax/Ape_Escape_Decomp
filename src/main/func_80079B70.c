@@ -33,10 +33,10 @@ extern s32 func_80079F2C(void);
 extern void func_80028870(Vec8 *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_800870A8(s32);
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
 extern void func_80011208(void);
-extern s32 func_800116C0(void);
+extern s32 Load_Poll_800116C0(void);
 
 s32 func_80079B70(void) {
     Vec8 v;
@@ -108,12 +108,12 @@ s32 func_80079B70(void) {
         func_800286EC(0);
         while (D_800E3950 != 0) {
             D_800EC410.unk0++;
-            func_800125B8();
+            Cd_Manage_800125B8();
             func_8002E540(2);
         }
         func_80011208();
-        while (func_800116C0() >= 0) {
-            func_800125B8();
+        while (Load_Poll_800116C0() >= 0) {
+            Cd_Manage_800125B8();
             func_8002E540(2);
         }
         Game_Transition_8005D130(0xD, D_800EC410.unk812E, D_800EC410.unk8132);

@@ -44,7 +44,7 @@ typedef struct {
 typedef struct {
     u8 name[0x10];  /* stage code, e.g. "AWORLD" */
     u8 name2[8];    /* "KIDZ02" etc., probably its music; unverified */
-    u16 val;        /* id handed to main's loader func_80011194 */
+    u16 val;        /* id handed to main's loader Load_StartList_80011194 */
 } Rec;
 
 extern GfxCtx D_800EC410;
@@ -62,9 +62,9 @@ extern u16 D_80136FB4;
 extern void func_8008CD40(s32, s32);
 extern void func_8008CCDC(u8 *, ...);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80011194(u16 *);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartList_80011194(u16 *);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 
 /* "Sound Test Main Menu": rows RETURN / COMMON / SIGHT (Up/Down), with
  * Left/Right choosing one of 43 stages for SIGHT. Start on RETURN leaves the
@@ -127,9 +127,9 @@ s32 SoundTest_MainMenu_80136244(void) {
             D_80136B44_seId = 0xAC;
             D_80136FB4 = D_80136B54_sightStages[D_80136B40_sightStage].val;
             D_80136B48_bgmMuted = 0;
-            func_80011194(&D_80136FB4);
-            while (func_800116C0() >= 0) {
-                func_800125B8();
+            Load_StartList_80011194(&D_80136FB4);
+            while (Load_Poll_800116C0() >= 0) {
+                Cd_Manage_800125B8();
             }
             return 0;
         }

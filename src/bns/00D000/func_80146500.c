@@ -18,9 +18,9 @@ extern s32 D_80146774;
 extern s32 D_80146770;
 extern Ctx D_800EC410;
 
-extern void func_80011194(s32);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartList_80011194(s32);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8005BF10(void);
 extern void func_80031B80(s32, s32);
 extern void func_8009B890(s32);
@@ -37,9 +37,9 @@ s32 func_80146500(void) {
     u8 *p2;
     u8 *p3;
 
-    func_80011194(D_80146878[D_80146774].unk8);
-    while (func_800116C0() >= 0) {
-        func_800125B8();
+    Load_StartList_80011194(D_80146878[D_80146774].unk8);
+    while (Load_Poll_800116C0() >= 0) {
+        Cd_Manage_800125B8();
     }
     func_8005BF10();
     func_80031B80(D_80146878[D_80146774].unk0, 0);
@@ -52,7 +52,7 @@ s32 func_80146500(void) {
         if (func_8009B880() == 0) {
             break;
         }
-        func_800125B8();
+        Cd_Manage_800125B8();
         func_800286EC(0);
         t = D_800EC410.unkC * 0x4078;
         p1 = (u8 *)&D_800EC410 + 0x10;

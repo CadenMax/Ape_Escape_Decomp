@@ -35,9 +35,9 @@ extern u8 D_80136B50[];
 extern Pad D_800E5390;
 
 extern s32 func_8002E540(s32);
-extern void func_80011194(void *);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartList_80011194(void *);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_80028654(s32);
 extern void func_80028370(s32);
 extern void func_800284E4(s32);
@@ -54,11 +54,11 @@ extern void func_80028900(GRECT *, s32, s32, s32);
 extern void func_8005D00C(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
-extern void func_80011104(s32, s32);
+extern void Load_StartTable_80011104(s32, s32);
 
 /* Boot sequence, game mode 0 (module bns.007000). Waits 240 VSyncs, then runs
  * func_801362A8 and func_80136538 (each starts stream 0 / 6 with
- * func_80011104 and waits on it; probably the logo movies, unverified), then
+ * Load_StartTable_80011104 and waits on it; probably the logo movies, unverified), then
  * func_801366FC only when the pad's type nibble is not 7 (7 = analog), then
  * sets mode 0x1A (opening cutscene). */
 s32 Boot_Main_80136000(void) {
@@ -68,9 +68,9 @@ s32 Boot_Main_80136000(void) {
     r = D_80136B40;
     func_8002E540(0);
     t = func_8002E540(-1);
-    func_80011194(D_80136B50);
-    while (func_800116C0() == 0) {
-        func_800125B8();
+    Load_StartList_80011194(D_80136B50);
+    while (Load_Poll_800116C0() == 0) {
+        Cd_Manage_800125B8();
         func_8002E540(2);
     }
     while (func_8002E540(-1) - t < 0xF0) {
@@ -117,9 +117,9 @@ s32 Boot_Main_80136000(void) {
     func_8005D00C();
     func_80028F1C(D_800EC410.elems[D_800EC410.index].disp);
     func_80028D50(D_800EC410.elems[D_800EC410.index].draw);
-    func_80011104(0, 0xC);
-    while (func_800116C0() == 0) {
-        func_800125B8();
+    Load_StartTable_80011104(0, 0xC);
+    while (Load_Poll_800116C0() == 0) {
+        Cd_Manage_800125B8();
         func_8002E540(2);
     }
     D_800EC410.unk8128 = 0x1A;

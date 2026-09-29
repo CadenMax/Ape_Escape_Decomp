@@ -89,7 +89,7 @@ extern void func_8002E540(s32);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 
 
 extern void func_8013D560(void);
@@ -193,7 +193,7 @@ void func_80136744(void) {
         func_80028F1C(&D_800EC410.arr[D_800EC410.unkC].unk5C[0]);
         func_80028D50(&D_800EC410.arr[D_800EC410.unkC].unk0[0]);
         func_80028CE0((u32 *)(D_800EC410.unkC * 0x4078 + (u32)b + 0x3FFC));
-        func_800125B8();
+        Cd_Manage_800125B8();
         if ((D_8013FC38.unk0 & D_8013FC38.unk4) & 0x860) {
             if (D_8013FC38.unk1D == 1) {
                 break;

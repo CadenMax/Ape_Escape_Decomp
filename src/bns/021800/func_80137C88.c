@@ -72,7 +72,7 @@ extern s16 D_8013B4BE;
 extern u8 D_8013B730[];
 extern Pad D_800E53E0;
 
-extern s32 func_800116C0(void);
+extern s32 Load_Poll_800116C0(void);
 extern void func_80086248(void);
 extern s32 func_80010CA4(s32);
 extern void func_80138138(s32);
@@ -90,7 +90,7 @@ extern void func_80136EAC(void);
 extern void func_8013A3F4(void);
 
 extern Cfg D_8013AF24;
-extern void func_80011104(s32, s32);
+extern void Load_StartTable_80011104(s32, s32);
 extern void func_8013AB40(void);
 
 s32 func_80137C88(void) {
@@ -100,7 +100,7 @@ s32 func_80137C88(void) {
 
     switch (D_8013AEE0) {
     case 0:
-        if (D_8013B4BC != 0 && func_800116C0() < 0) {
+        if (D_8013B4BC != 0 && Load_Poll_800116C0() < 0) {
             func_80086248();
             D_8013B4BC = 0;
         }
@@ -174,7 +174,7 @@ s32 func_80137C88(void) {
         }
         break;
     case 3:
-        if (D_8013B4BC == 1 && func_800116C0() < 0) {
+        if (D_8013B4BC == 1 && Load_Poll_800116C0() < 0) {
             D_8013B4BC = 0;
         }
         if (D_8013B9D8_textCursor.unk28 < 2) {
@@ -195,7 +195,7 @@ s32 func_80137C88(void) {
             func_8013A144(x, y);
             if (--D_8013B9D8_textCursor.unk2A < 0) {
                 D_8013B9D8_textCursor.unk28 = 2;
-                func_80011104(1, D_800EC410.u.s.unk812E);
+                Load_StartTable_80011104(1, D_800EC410.u.s.unk812E);
                 D_8013B4BC = 1;
                 if (D_800EC410.u.s.unk812E != 0x13 && D_800EC410.u.s.unk812E != 0x24) {
                     func_800870A8(1);

@@ -97,7 +97,7 @@ extern void func_80028870(void *, s32, s32, s32);
 extern void func_8002FB10(s32);
 extern void func_80015D78(s32, s32, s32, s32);
 extern void func_800286EC(s32);
-extern void func_80011194(void *);
+extern void Load_StartList_80011194(void *);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
 extern s32 func_80136954(void);
@@ -106,11 +106,11 @@ extern void func_80137CD0(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8001231C(void);
 extern void func_800870A8(s32);
-extern void func_80011104(s32, u16);
-extern s32 func_800116C0(void);
+extern void Load_StartTable_80011104(s32, u16);
+extern s32 Load_Poll_800116C0(void);
 
 /* The Professor hands over a new gadget (mode 0x10; module bns.02D000). Its
  * text: "I've invented a new gadget," "It's called Water Net / Monkey Radar /
@@ -179,7 +179,7 @@ s32 NewGadget_Main_80136208(void) {
         D_80138CE0.unk4C = 0x1E;
         break;
     }
-    func_80011194(&D_801389F4);
+    Load_StartList_80011194(&D_801389F4);
     D_800EC410.unkC = 0;
     D_80138CE0.unk4 = 0x3FDF;
     D_80138CE0.unk6 = 0x26;
@@ -256,15 +256,15 @@ s32 NewGadget_Main_80136208(void) {
             break;
         }
         func_80028CE0(&D_800EC410.buf[D_800EC410.unkC].ot[0xFFF]);
-        func_800125B8();
+        Cd_Manage_800125B8();
     } while (D_801389F0 != 4);
     func_800286EC(0);
     func_8002E540(0);
     func_8001231C();
     func_800870A8(1);
-    func_80011104(1, D_800EC410.unk812E);
-    while (!func_800116C0()) {
-        func_800125B8();
+    Load_StartTable_80011104(1, D_800EC410.unk812E);
+    while (!Load_Poll_800116C0()) {
+        Cd_Manage_800125B8();
     }
     return 0;
 }

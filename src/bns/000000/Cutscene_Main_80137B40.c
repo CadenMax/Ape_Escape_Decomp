@@ -13,9 +13,9 @@ extern Gfx D_800EC410;
 
 extern void func_8002E540(s32);
 extern void func_80136074(s32);
-extern void func_80011104(s32, s32);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartTable_80011104(s32, s32);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_80096620(s32);
 extern void func_80096440(s32, s32);
 
@@ -28,12 +28,12 @@ extern void func_80096440(s32, s32);
 s32 Cutscene_Main_80137B40(void) {
     func_8002E540(2);
     func_80136074(D_800EC410.unk8162);
-    func_80011104(0, 0xC);
+    Load_StartTable_80011104(0, 0xC);
     for (;;) {
-        if (func_800116C0() != 0) {
+        if (Load_Poll_800116C0() != 0) {
             break;
         }
-        func_800125B8();
+        Cd_Manage_800125B8();
         func_8002E540(2);
     }
     switch (D_800EC410.unk8162) {
@@ -51,12 +51,12 @@ s32 Cutscene_Main_80137B40(void) {
     case 3:
         D_800EC410.unk8128 = 0xB;
         D_800EC410.unk812E = 0x4E;
-        func_80011104(1, 0x4E);
+        Load_StartTable_80011104(1, 0x4E);
         for (;;) {
-            if (func_800116C0() != 0) {
+            if (Load_Poll_800116C0() != 0) {
                 break;
             }
-            func_800125B8();
+            Cd_Manage_800125B8();
             func_8002E540(2);
         }
         break;
@@ -79,12 +79,12 @@ s32 Cutscene_Main_80137B40(void) {
     case 8:
         D_800EC410.unk8128 = 0xB;
         D_800EC410.unk812E = 0x56;
-        func_80011104(1, 0x56);
+        Load_StartTable_80011104(1, 0x56);
         for (;;) {
-            if (func_800116C0() != 0) {
+            if (Load_Poll_800116C0() != 0) {
                 break;
             }
-            func_800125B8();
+            Cd_Manage_800125B8();
             func_8002E540(2);
         }
         break;

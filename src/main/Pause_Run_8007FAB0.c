@@ -102,7 +102,7 @@ extern s32 D_800E7DC0[];
 extern MATRIX D_800AF180;
 extern MATRIX D_800E7980;
 
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_80012C70(u8 *, s32, s32);
 extern void func_80013254(s32);
 extern void func_800161E0(Model *, MATRIX *, s32 *);
@@ -716,7 +716,7 @@ s32 Pause_Run_8007FAB0(void) {
         func_80012C70(p, 0, 0);
         addp(ot + 0xFFF, p);
         gas_fence();
-        func_800125B8();
+        Cd_Manage_800125B8();
         func_8007FA30();
         func_800286EC(0);
         func_8002E540(2);

@@ -65,9 +65,9 @@ extern void func_8005CE24(void);
 extern void func_8002FB10(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_800286EC(s32);
-extern void func_80011194(void *);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartList_80011194(void *);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
 extern void func_80136AC0(s32);
 extern void func_80069560(void);
@@ -85,7 +85,7 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void func_800870A8(s32);
 extern void func_80010B50(u16);
-extern void func_80011104(s32, u16);
+extern void Load_StartTable_80011104(s32, u16);
 
 /* Title screen (game mode 3, module bns.009800): LOAD GAME / NEW GAME.
  * Exits, checked in PCSX-Redux 2026-09-29 where marked (*):
@@ -116,9 +116,9 @@ s32 Title_Main_80136000(void) {
     D_800EC410.elems[1].unk18 = 1;
     D_800EC410.elems[0].unk18 = 1;
     D_800EC410.unk0C = 0;
-    func_80011194(D_80137848);
-    while (func_800116C0() >= 0) {
-        func_800125B8();
+    Load_StartList_80011194(D_80137848);
+    while (Load_Poll_800116C0() >= 0) {
+        Cd_Manage_800125B8();
         func_8002E540(2);
     }
     func_80136AC0(0x80154000);
@@ -225,9 +225,9 @@ s32 Title_Main_80136000(void) {
         D_800EC410.unk8128 = 0x24;
         D_800EC410.unk8164 = k;
         func_80010B50(D_800EC410.unk812E);
-        func_80011104(1, D_800EC410.unk812E);
-        while (func_800116C0() == 0) {
-            func_800125B8();
+        Load_StartTable_80011104(1, D_800EC410.unk812E);
+        while (Load_Poll_800116C0() == 0) {
+            Cd_Manage_800125B8();
             func_8002E540(2);
         }
         break;

@@ -40,11 +40,11 @@ extern Card D_800E3950;
 extern Player D_800EC2A0_player;
 
 extern void Game_Transition_8005D130(s32, s32, s32);
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern s32 func_80010D80(s32);
 extern s32 func_80010D04(s32);
 extern void func_8007A1AC(void);
-extern s32 func_800116C0(void);
+extern s32 Load_Poll_800116C0(void);
 extern void func_80095020(void);
 extern void func_80095110(void);
 extern void func_80095544(void);
@@ -62,7 +62,7 @@ s32 func_8005D8C0(void) {
         if (D_800EC2FE == 0x23 || D_800EC2FE == 0x4A || D_800EC2FE == 0x2D)
             Game_Transition_8005D130(10, D_800EC410.unk812E, D_800EC410.unk8132);
     }
-    func_800125B8();
+    Cd_Manage_800125B8();
     st = D_800EC410.unk8134;
     if ((st & 0xC000) && D_800E3950.unk0 == 0) {
         D_800E3950.unk4 = -1;
@@ -128,7 +128,7 @@ s32 func_8005D8C0(void) {
         switch (D_800E3950.unk8) {
         case 0:
         case 1:
-            if (func_800116C0() < 0)
+            if (Load_Poll_800116C0() < 0)
                 D_800E3950.unk8 = 2;
             break;
         case 2:

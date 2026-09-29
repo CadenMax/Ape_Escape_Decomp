@@ -124,9 +124,9 @@ extern u16 func_8009772C(s32);
 extern void Cd_ReadFile_800112E4(s32, s32);
 extern void func_8001256C(s32);
 extern void func_80086D84(s32);
-extern void func_80011104(s32, s32);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartTable_80011104(s32, s32);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 
 /* Handler for every in-game mode (0xB stage, 0xD Time Station, 0x11, 0x13 time
  * attack, 0x18 race briefing follow-up, 0x22, 0x24 demo). Enters room
@@ -368,9 +368,9 @@ s32 Game_InGame_8005BF90(void) {
             func_8001256C(0);
             func_80086D84(2);
         }
-        func_80011104(1, D_800EC410.unk812E);
-        while (func_800116C0() == 0) {
-            func_800125B8();
+        Load_StartTable_80011104(1, D_800EC410.unk812E);
+        while (Load_Poll_800116C0() == 0) {
+            Cd_Manage_800125B8();
             func_8002E540(2);
         }
         break;

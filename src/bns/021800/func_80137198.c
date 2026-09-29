@@ -55,7 +55,7 @@ extern s16 D_8013B4B6;
 extern u8 D_8013B730[];
 extern Pad D_800E53E0;
 
-extern s32 func_800116C0(void);
+extern s32 Load_Poll_800116C0(void);
 extern void func_80086248(void);
 extern s32 func_80010CA4(s32);
 extern void func_80138138(s32);
@@ -82,7 +82,7 @@ s32 func_80137198(void) {
 
     switch (D_8013AEE0) {
     case 0:
-        if (D_8013B4B4 != 0 && func_800116C0() < 0) {
+        if (D_8013B4B4 != 0 && Load_Poll_800116C0() < 0) {
             func_80086248();
             D_8013B4B4 = 0;
         }

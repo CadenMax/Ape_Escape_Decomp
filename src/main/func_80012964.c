@@ -35,7 +35,7 @@ typedef struct Struct800E3950 {
 } Struct800E3950;
 
 extern Struct800E3950 D_800E3950;
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
 
 void func_80012964(s32 arg0) {
@@ -45,7 +45,7 @@ void func_80012964(s32 arg0) {
             return;
         }
         while (D_800E3950.unk00 != 0) {
-            func_800125B8();
+            Cd_Manage_800125B8();
             if (D_800E3950.unk00 & 0x10000) {
                 D_800E3950.unk00 = 0x50000;
             }

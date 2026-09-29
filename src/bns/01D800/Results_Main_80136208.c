@@ -105,7 +105,7 @@ extern void func_8002FB10(s32);
 extern void func_80015D78(s32, s32, s32, s32);
 extern void func_8008C0FC(void);
 extern void func_800286EC(s32);
-extern void func_80011194(void *);
+extern void Load_StartList_80011194(void *);
 extern void func_80138F8C(void);
 extern void func_80138B60(void);
 extern void func_80013254(s32);
@@ -116,7 +116,7 @@ extern void func_80137CA4(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8001231C(void);
 extern void func_800870A8(s32);
 extern s32 func_80096590(s32);
@@ -151,14 +151,14 @@ s32 Results_Main_80136208(void) {
     switch (D_800EC410.unk812E) {
     case 0x13:
     case 0x24:
-        func_80011194(D_801395D4);
+        Load_StartList_80011194(D_801395D4);
         D_80139B74 = 0x1B;
         break;
     case 0xFF:
-        func_80011194(D_801395B4);
+        Load_StartList_80011194(D_801395B4);
         break;
     default:
-        func_80011194(D_80139594);
+        Load_StartList_80011194(D_80139594);
         break;
     }
     D_800EC410.unkC = 0;
@@ -238,7 +238,7 @@ s32 Results_Main_80136208(void) {
             break;
         }
         func_80028CE0(&D_800EC410.buf[D_800EC410.unkC].ot[0xFFF]);
-        func_800125B8();
+        Cd_Manage_800125B8();
     } while (D_80139590 != 4);
     func_800286EC(0);
     func_8002E540(0);

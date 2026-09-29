@@ -32,9 +32,9 @@ extern void func_8002B4C0(void);
 extern void func_8002F210(s32);
 extern void func_80012CA0(s32);
 extern s32 func_800864E0(void);
-extern void func_80011194(void *);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartList_80011194(void *);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
 extern void func_80141B20(void);
 extern void *func_8002E7E0(void *);
@@ -62,12 +62,12 @@ s32 func_80136AB8(void) {
     func_80012CA0(0);
     D_800E55A0 = 0;
     if (func_800864E0() < 0) {
-        func_80011194(D_8013AFA4);
+        Load_StartList_80011194(D_8013AFA4);
     } else {
-        func_80011194(D_8013AFAC);
+        Load_StartList_80011194(D_8013AFAC);
     }
-    while (func_800116C0() >= 0) {
-        func_800125B8();
+    while (Load_Poll_800116C0() >= 0) {
+        Cd_Manage_800125B8();
         func_8002E540(2);
     }
     func_80141B20();

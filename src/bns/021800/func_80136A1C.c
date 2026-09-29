@@ -90,7 +90,7 @@ extern void func_80015D78(s32, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_8008C0FC(void);
 extern s32 func_80010CA4(u16);
-extern void func_80011194(void *);
+extern void Load_StartList_80011194(void *);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
 extern void func_8008C470(void);
@@ -100,7 +100,7 @@ extern void Briefing_DrawBlackBackground_80139748(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_800965BC(u16);
 
 s32 func_80136A1C(void) {
@@ -151,7 +151,7 @@ s32 func_80136A1C(void) {
     }
     D_8013AF04.unk8 += n;
     D_8013AF04.unk10 += n;
-    func_80011194(&D_8013AF04);
+    Load_StartList_80011194(&D_8013AF04);
     D_8013B9D8_textCursor.unk4 = 0x3FDF;
     D_8013B9D8_textCursor.unk6 = 6;
     D_8013B9D8_textCursor.unkC = 0x10;
@@ -198,7 +198,7 @@ s32 func_80136A1C(void) {
             func_80028D50(&D_800EC410.buf[D_800EC410.unkC].draw);
         }
         func_80028CE0(&D_800EC410.buf[D_800EC410.unkC].ot[0xFFF]);
-        func_800125B8();
+        Cd_Manage_800125B8();
     }
     func_800965BC(D_800EC410.unk812E);
     return 0;

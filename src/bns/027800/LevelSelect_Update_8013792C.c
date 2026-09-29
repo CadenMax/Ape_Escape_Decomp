@@ -74,7 +74,7 @@ extern void func_800870A8(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8008C4A0(s32, s32);
 extern void func_8008C7D0();
-extern s32 func_800116C0(void);
+extern s32 Load_Poll_800116C0(void);
 extern u8 *LevelSelect_NthString_801387D8(u8 *, s32);
 extern s32 LevelSelect_TextWidth_80138808(u8 *);
 extern void LevelSelect_DrawText_801386DC(u8 *);
@@ -98,7 +98,7 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
  *   0  debug era picker: "SELECT MENU" and the 11 era codes printed in a 3x4
  *      grid; d-pad moves, Start picks, L2+R2 exits (-1). func_8013606C starts
  *      in state 3, so this looks unreachable in normal play.
- *   1  waits on main's func_800116C0, then returns -2.
+ *   1  waits on main's Load_Poll_800116C0, then returns -2.
  *   3  the level select: draws the era title, then Triangle/Square back out
  *      (-7), Circle/Cross pick the level (Start only when func_80097798
  *      returns 3: Time Attack), Left/Right step between levels,
@@ -212,7 +212,7 @@ draw:
         D_80139BC4 >>= 1;
         break;
     case 1:
-        if (func_800116C0() < 0) {
+        if (Load_Poll_800116C0() < 0) {
             return -2;
         }
         break;

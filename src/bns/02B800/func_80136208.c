@@ -80,9 +80,9 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void func_8002E540(s32);
 extern void func_80136C94(void);
-extern void func_80011194(void *);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartList_80011194(void *);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_8001256C(s32);
 extern void func_80136780(void);
 extern void func_80086248(void);
@@ -119,10 +119,10 @@ s32 func_80136208(void) {
     func_8002E540(0);
     D_80136E30 = 0;
     func_80136C94();
-    func_80011194(D_80136E34);
-    while (func_800116C0() >= 0) {
+    Load_StartList_80011194(D_80136E34);
+    while (Load_Poll_800116C0() >= 0) {
         func_8002E540(2);
-        func_800125B8();
+        Cd_Manage_800125B8();
     }
     func_8001256C(0);
     func_80136780();
@@ -184,7 +184,7 @@ s32 func_80136208(void) {
         func_80028F1C(D_800EC410.elems[D_800EC410.unk0C].unk5C);
         func_80028D50(&D_800EC410.elems[D_800EC410.unk0C]);
         func_80028CE0(&D_800EC410.elems[D_800EC410.unk0C].unk70[0x3FFC]);
-        func_800125B8();
+        Cd_Manage_800125B8();
         n = D_80137010.steps;
         if (n > 0) {
             dx = (D_80137010.dx - D_80137010.pos.vx) / n;

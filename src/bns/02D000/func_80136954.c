@@ -127,7 +127,7 @@ extern s16 D_80138AA4[];
 extern s16 D_80138A14[];
 extern PadInfo D_800E53E0;
 
-extern s32 func_800116C0(void);
+extern s32 Load_Poll_800116C0(void);
 extern void func_80086248(void);
 extern void func_800433A0(s32);
 extern Obj *func_8008C17C(s32);
@@ -158,7 +158,7 @@ s32 func_80136954(void) {
 
     switch (D_801389F0) {
     case 0:
-        if (D_80138BCC != 0 && func_800116C0() < 0) {
+        if (D_80138BCC != 0 && Load_Poll_800116C0() < 0) {
             func_80086248();
             D_80138BCC = 0;
         }

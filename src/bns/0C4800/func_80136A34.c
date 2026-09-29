@@ -75,7 +75,7 @@ extern void func_8002E540(s32);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
-extern void func_800125B8(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_80087D3C(u16);
 extern void func_8013609C(void);
 
@@ -161,7 +161,7 @@ void func_80136A34(void) {
         func_80028F1C(D_800EC410.elems[D_800EC410.unk0C].unk5C);
         func_80028D50(&D_800EC410.elems[D_800EC410.unk0C]);
         func_80028CE0(&D_800EC410.elems[D_800EC410.unk0C].unk70[0x3FFC]);
-        func_800125B8();
+        Cd_Manage_800125B8();
         switch (sel) {
         case 0:
             if (pad & 0xA060) {

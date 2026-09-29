@@ -27,11 +27,11 @@ extern GfxWork D_800EC410;
 extern void func_80028900(MyRect *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_8002E540(s32);
-extern void func_80011104(s32, s32);
+extern void Load_StartTable_80011104(s32, s32);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
@@ -54,7 +54,7 @@ s32 func_80136538(void) {
     func_80028900(&rect, 0, 0, 0);
     func_800286EC(0);
     func_8002E540(0);
-    func_80011104(0, 6);
+    Load_StartTable_80011104(0, 6);
 
     counter = -1;
     flag = 1;
@@ -62,7 +62,7 @@ s32 func_80136538(void) {
         func_80013254(0);
         func_8005DF78();
         if (flag != 0) {
-            if (func_800116C0() < 0) {
+            if (Load_Poll_800116C0() < 0) {
                 flag = 0;
             }
         }
@@ -77,7 +77,7 @@ s32 func_80136538(void) {
                 return 0;
             }
         }
-        func_800125B8();
+        Cd_Manage_800125B8();
         func_800286EC(0);
         func_8002E540(0);
         func_80028F1C(D_800EC410.db[D_800EC410.idx].unk5C);

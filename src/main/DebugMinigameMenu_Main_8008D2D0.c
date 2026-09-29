@@ -60,9 +60,9 @@ extern void func_8001256C(s32);
 extern void func_80136074(s32);
 extern void GalaxyMonkey_Main_80137694(void);
 extern void func_80010B50(u16, u16);
-extern void func_80011104(s32, u16);
-extern s32 func_800116C0(void);
-extern void func_800125B8(void);
+extern void Load_StartTable_80011104(s32, u16);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
 
 /* Game mode 6, a debug "MINI GAME" menu (only reachable from the title's dead
  * debug exit -4). Rows SKI / BOXING run Minigame_Run; Select leaves (999).
@@ -123,13 +123,13 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
             do { D_800EC410.unk8128 = 0x24; } while (0);
             D_800EC410.unk8164 = v;
             func_80010B50(a, v); }
-            func_80011104(1, D_800EC410.unk812E);
+            Load_StartTable_80011104(1, D_800EC410.unk812E);
             for (;;) {
-                r = func_800116C0();
+                r = Load_Poll_800116C0();
                 if (r != 0) {
                     break;
                 }
-                func_800125B8();
+                Cd_Manage_800125B8();
                 func_8002E540(2);
             }
             break;
