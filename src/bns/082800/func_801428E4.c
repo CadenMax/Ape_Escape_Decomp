@@ -118,7 +118,7 @@ extern void func_8002FB50(MATRIX *);
 extern void func_80031250(void *, void *, void *);
 extern void func_80085700(void *, SVECTOR *, s32);
 extern Unk721D0 *func_800721D0(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007B3D4(s32);
 extern void func_8004B85C(void);
 extern void func_8004B4D8(void);
@@ -280,7 +280,7 @@ void func_801428E4(void) {
     }
     if ((D_800EC2A0.unk50 >> 28) == 0xB) {
         { s32 n = func_800721D0(*(u16 *)&D_800EC2A0.unk50 & 0xFFF)->unk24 & 0xF; a->unk8E -= n; }
-        func_800878D0(0x78);
+        Sound_PlaySE_800878D0(0x78);
     }
     if (a->unk8E <= 0) {
         func_8007B3D4(0);

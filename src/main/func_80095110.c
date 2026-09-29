@@ -26,7 +26,7 @@ extern StructEC2A0 D_800EC2A0;
 extern StructEC410 D_800EC410;
 
 extern void func_8007B3D4(s32 arg0);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8005E45C(s32);
 extern void func_8005D130(s32 a0, s32 a1, s32 a2);
 extern void func_80098410(s32);
@@ -62,12 +62,12 @@ s32 func_80095110(void) {
     case 1:
         val = (s16) D_800B38A6;
         if (val == 0) {
-            func_800878D0(7);
+            Sound_PlaySE_800878D0(7);
             func_80098410(1);
             D_800EC410.unk8100 = 0;
             D_800B38A4 = 3;
         } else if ((s16) (val % 30) == 0) {
-            func_800878D0(6);
+            Sound_PlaySE_800878D0(6);
             func_80098410((s16) ((s16) D_800B38A6 / 30) + 1);
         }
         D_800B38A6 = D_800B38A6 - 1;

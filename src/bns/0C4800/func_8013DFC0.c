@@ -52,7 +52,7 @@ extern void func_801383A8(s32, s32, u8 *, s32);
 extern void func_8013DF34(s32, u8 *);
 extern void func_8013B484(s32, s32);
 extern void func_8013850C(s32, s32, u8 *, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013E978(s32, s32, s32);
 
 s32 func_8013DFC0(void) {
@@ -171,7 +171,7 @@ s32 func_8013DFC0(void) {
             }
         }
         if (ticked && (D_8013FD80.t & 1)) {
-            func_800878D0(1);
+            Sound_PlaySE_800878D0(1);
         }
         if (done && D_8013FD80.t < 0x708) {
             D_8013FD80.t = 0x708;

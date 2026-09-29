@@ -15,7 +15,7 @@ extern void func_800A2508(s16, s16);
 extern void func_800A2C4C(s16, s16);
 extern s16 func_800A201C(s16);
 extern s16 func_800A1DAC(s16);
-extern void func_800A350C(s32);
+extern void Sound_StopAllSE_800A350C(s32);
 extern void func_8008826C(void);
 extern void func_8002E540(s32);
 
@@ -34,7 +34,7 @@ s32 func_800870A8(s32 arg0) {
             D_800BF730.unk16 = -1;
         }
         func_8008826C();
-        func_800A350C(1);
+        Sound_StopAllSE_800A350C(1);
         func_8002E540(0);
         if (D_800BF730.unk4 >= 0) {
             while (func_800A1DAC(D_800BF730.unk4) < 0) {
@@ -58,7 +58,7 @@ s32 func_800870A8(s32 arg0) {
             D_800BF730.unk16 = -1;
         }
         func_8008826C();
-        func_800A350C(1);
+        Sound_StopAllSE_800A350C(1);
         func_8002E540(0);
         if (D_800BF730.unk4 >= 0) {
             while (func_800A1DAC(D_800BF730.unk4) < 0) {

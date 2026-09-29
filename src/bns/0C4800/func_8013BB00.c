@@ -37,7 +37,7 @@ extern Player D_8013FDB0[];
 extern u8 D_8013EF2C[];
 
 extern void func_8013829C(s32, s32, void *, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013BB00(s32 arg0) {
     Score *sc;
@@ -71,7 +71,7 @@ void func_8013BB00(s32 arg0) {
                     }
                 }
                 arr[i].active = 0;
-                func_800878D0(0xD);
+                Sound_PlaySE_800878D0(0xD);
             }
         }
     }

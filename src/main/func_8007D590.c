@@ -151,7 +151,7 @@ extern void func_8005DF78(void);
 extern s32 func_8007D178(void *, s32);
 extern void func_8007D1E8(void *, s32, s32);
 extern s32 func_8007D338(Hdr *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8008C470(void);
 extern void func_8008C4A0(s32, s32);
 extern void func_8008C7D0();
@@ -462,7 +462,7 @@ void func_8007D590(void) {
                 D_800BF024 = 1;
             } else if (--D_800BF024 == 0) {
                 u32 b;
-                func_800878D0(1);
+                Sound_PlaySE_800878D0(1);
                 if (!(D_800E53E0.unk160 & D_800E53E0.unk158)) {
                     D_800BF024 = 3;
                 } else {
@@ -522,7 +522,7 @@ void func_8007D590(void) {
                 switch (win->items[win->unkF].flags) {
                 case 0x8004:
                     func_8005D130(7, D_800EC410.unk812E, D_800EC410.unk8132);
-                    func_800878D0(3);
+                    Sound_PlaySE_800878D0(3);
                     break;
                 case 0x8007:
                 case 0xC008:
@@ -533,15 +533,15 @@ void func_8007D590(void) {
                             win->unkD = 1;
                         }
                         if (!(D_800E53E0.unk158 & 0x80)) {
-                            func_800878D0(2);
+                            Sound_PlaySE_800878D0(2);
                         }
                     }
                     break;
                 case 0x8002:
                 case 0x8003:
                     if (win->items[win->unkF].value == 0) {
-                        func_800878D0(0x24);
-                        func_800878D0(0x21);
+                        Sound_PlaySE_800878D0(0x24);
+                        Sound_PlaySE_800878D0(0x21);
                     } else {
                         s32 n;
                         s32 m;

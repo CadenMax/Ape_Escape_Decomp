@@ -29,7 +29,7 @@ typedef struct Glob {
 extern Glob D_800EC410;
 extern s16 D_800EC2F8;
 extern void func_8004D3BC(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 s32 func_80143344(Anim *arg0) {
     EntryB *sub;
     s32 v;
@@ -69,7 +69,7 @@ s32 func_80143344(Anim *arg0) {
                 arg0->unk6 = 0;
                 sub = &D_800EC410.unk8228[arg0->unk12];
                 sub->unk2 = 5;
-                func_800878D0(0xB3);
+                Sound_PlaySE_800878D0(0xB3);
             }
             return 0;
         }

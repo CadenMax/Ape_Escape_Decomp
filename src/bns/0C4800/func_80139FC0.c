@@ -63,7 +63,7 @@ extern Obj D_8013F458[];
 
 extern void func_80069918(s32, void *);
 extern void func_8013E8AC(s32, s32, s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013AEA4(s32);
 
 void func_80139FC0(s32 idx) {
@@ -89,7 +89,7 @@ hit2:
     func_80069918(0x102, p);
     func_8013E8AC(idx, 1, 200, 15);
     func_8013E8AC(idx, 0, 1, 5);
-    func_800878D0(0x6C);
+    Sound_PlaySE_800878D0(0x6C);
     goto tail;
 hit3:
     v = (SVECTOR *)0x1F800000;
@@ -97,7 +97,7 @@ hit3:
     v->vy = y >> 1;
     v->vz = 0x520;
     func_80069918(0x102, v);
-    func_800878D0(0x6C);
+    Sound_PlaySE_800878D0(0x6C);
     func_8013E8AC(idx, 1, 200, 15);
     func_8013E8AC(idx, 0, 1, 5);
 tail:

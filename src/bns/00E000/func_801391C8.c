@@ -57,7 +57,7 @@ extern s16 D_8013AF86;
 extern s16 D_800E3940[];
 extern TexEnt D_8013AFD4[];
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80138DD8(s32, s32);
 extern s32 func_80139588(s32, s32);
 
@@ -71,12 +71,12 @@ s32 func_801391C8(void) {
     if (held & 4) {
         D_8013AF86 = 1;
         if (D_800E53E0.unk160 & held & 4) {
-            func_800878D0(4);
+            Sound_PlaySE_800878D0(4);
         }
     } else if (held & 8) {
         D_8013AF86 = 2;
         if (D_800E53E0.unk160 & held & 8) {
-            func_800878D0(4);
+            Sound_PlaySE_800878D0(4);
         }
     }
     func_80138DD8(1, D_800E3940[3]);

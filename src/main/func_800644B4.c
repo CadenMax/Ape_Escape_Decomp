@@ -73,7 +73,7 @@ extern MATRIX D_800F47F0;
 extern s32 (*D_800B035C[])(void);
 extern void (*D_800B048C[])(void);
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_800689CC(s32);
 extern Eff *func_80072280(void);
 extern void func_800300D0(MATRIX *, void *, void *);
@@ -118,7 +118,7 @@ loop:
         if (id == pl->unk5E && p[1] + tbl[id % 128].unk0 == pl->unk5C && pl->unk8A == 0) {
             switch (p[2]) {
             case 1:
-                func_800878D0(p[3]);
+                Sound_PlaySE_800878D0(p[3]);
                 break;
             case 8:
                 func_800689CC(p[3]);

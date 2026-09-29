@@ -38,7 +38,7 @@ extern s32 func_8013D3B4(Thing *);
 extern void func_8005838C(Thing *, SVECTOR *, s32, s32);
 extern void func_800553EC(Thing *, s32);
 extern void func_8001418C(s32, s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80070310(SVECTOR *, u8 *);
 extern void func_80069918(int, SVECTOR *);
 extern void func_800702E4(SVECTOR *, u8 *, int, int, s16 *);
@@ -58,8 +58,8 @@ void func_8013D5BC(Thing *e) {
     func_8005838C(e, &pos, 0x12C, 0x204);
     func_800553EC(e, 2);
     func_8001418C(1, 0xF0, 5);
-    func_800878D0(0x80);
-    func_800878D0(0x79);
+    Sound_PlaySE_800878D0(0x80);
+    Sound_PlaySE_800878D0(0x79);
     for (i = 0; i < 0x20; i++) {
         p2.vx = pos.vx + ((((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1)) >> 8) - 0x80) * 2;
         p2.vy = pos.vy + ((((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1)) >> 8) - 0x80);

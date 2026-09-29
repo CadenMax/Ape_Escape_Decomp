@@ -29,7 +29,7 @@ extern void func_80048A20(s32);
 extern void func_800702E4(Pos *, void *, s32, s32, s32);
 extern void func_8013D364(Pos *);
 extern void func_8013DFB0(Pos *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013D89C(void);
 extern void func_8006E614(Pos *, s32, s32, s32);
 extern void func_8013D1FC(Bomb *, void *, s32, s32, s32);
@@ -69,7 +69,7 @@ void func_8013E120(void) {
                 func_800702E4(&e->p, D_80141FB0, 1, 0, 0);
                 func_8013D364(&e->p);
                 func_8013DFB0(&e->p);
-                func_800878D0(0xB1);
+                Sound_PlaySE_800878D0(0xB1);
                 func_8013D89C();
             }
             break;
@@ -91,7 +91,7 @@ void func_8013E120(void) {
                 }
                 func_800702E4(&e->p, &D_80142004[e->p.idx * 84], 1, 0, 0);
                 e->p.idx = 1;
-                func_800878D0(0xB1);
+                Sound_PlaySE_800878D0(0xB1);
             }
             if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 3) == 0) {
                 func_80070BD0(&e->p, 0, 0x101, 0x1000);

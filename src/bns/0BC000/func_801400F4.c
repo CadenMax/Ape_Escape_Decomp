@@ -48,7 +48,7 @@ extern u8 D_801421FC[];
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_8006974C(s32, void *, void *, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_80048A20(s32);
 extern void func_80069918(s32, void *);
@@ -94,9 +94,9 @@ void func_801400F4(void) {
                 p->vx = (p->pos.vx - o->unk24) / 8;
                 p->vy = (p->pos.vy - o->unk28) / 8 - 0x30;
                 p->vz = (p->pos.vz - o->unk2C) / 8;
-                func_800878D0(0x8F);
+                Sound_PlaySE_800878D0(0x8F);
                 if (D_80142320.unk2 != 0) {
-                    func_800878D0(0xB2);
+                    Sound_PlaySE_800878D0(0xB2);
                     D_80142320.unk2 = 0;
                 }
             }
@@ -142,7 +142,7 @@ void func_801400F4(void) {
                 func_80069918(0x112, &p->pos);
                 func_8006EDD8(&p->pos, 5, 0x12C, 0);
                 func_800702E4(&p->pos, D_801421FC, 1, 0, 0);
-                func_800878D0(0x93);
+                Sound_PlaySE_800878D0(0x93);
                 if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 7) == 0) {
                     func_8013D914(&p->pos);
                 }

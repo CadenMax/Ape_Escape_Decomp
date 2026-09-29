@@ -54,7 +54,7 @@ extern void func_8013AF54(Player *);
 extern void func_801396AC(s32 *, SVECTOR *, s32);
 extern void func_80139734(s32 *, SVECTOR *, s32);
 extern void func_801397CC(s32 *, SVECTOR *, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_800301D0(VECTOR *, VECTOR *);
 
 void func_80139C38(void) {
@@ -114,7 +114,7 @@ void func_80139C38(void) {
                 func_801397CC(&pl->x, &e->unk1C, i + 1);
                 break;
             }
-            func_800878D0(0x4F);
+            Sound_PlaySE_800878D0(0x4F);
         }
     }
     if (D_8013FC38[0].e.state >= 3 && D_8013FC38[1].e.state >= 3) {

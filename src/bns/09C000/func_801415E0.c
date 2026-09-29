@@ -63,7 +63,7 @@ extern void func_8005E720(s32);
 extern void func_8005D130(s32, s32, s32);
 extern void func_80011F6C(s32);
 extern void func_800881A8(s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80069918(s32, Obj *);
 
 s32 func_801415E0(Arg *arg0) {
@@ -104,15 +104,15 @@ s32 func_801415E0(Arg *arg0) {
                     }
                 }
             } else {
-                func_800878D0(0x8B);
+                Sound_PlaySE_800878D0(0x8B);
             }
             obj = &D_800EC410.unk8214[arg0->unkA];
             e = obj->unkE;
             if (e >= 0) {
                 D_800B4E24[e].unk16 = 0;
                 func_80069918(0x102, obj);
-                func_800878D0(0x4D);
-                func_800878D0(0x5F);
+                Sound_PlaySE_800878D0(0x4D);
+                Sound_PlaySE_800878D0(0x5F);
             }
         }
         break;
@@ -121,8 +121,8 @@ s32 func_801415E0(Arg *arg0) {
             func_80048A20(1);
             if (obj->unkE >= 0) {
                 func_80069918(0x102, obj);
-                func_800878D0(0x4D);
-                func_800878D0(0x5F);
+                Sound_PlaySE_800878D0(0x4D);
+                Sound_PlaySE_800878D0(0x5F);
             }
         }
         if (arg0->unk6 >= 0x1F) {
@@ -146,8 +146,8 @@ s32 func_801415E0(Arg *arg0) {
             func_80048A20(1);
             if (obj->unkE >= 0) {
                 func_80069918(0x102, obj);
-                func_800878D0(0x4D);
-                func_800878D0(0x5F);
+                Sound_PlaySE_800878D0(0x4D);
+                Sound_PlaySE_800878D0(0x5F);
             }
         }
         if (D_800E7940.unk8 == 0) {

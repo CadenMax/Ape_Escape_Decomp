@@ -23,7 +23,7 @@ extern MATRIX D_800E7980;
 extern u8 D_800E7DC0[];
 extern Particle D_80145458[];
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8006974C(s32, s16 *, void *, s32);
 extern void func_800702E4(s16 *, void *, s32, s32, s32);
 extern void func_8013D9DC(void);
@@ -51,14 +51,14 @@ void func_80142A48(void) {
         r = D_800AE9D0 * 5 + 1;
         D_800AE9D0 = r;
         if (((r >> 8) & 0x1F) == 0) {
-            func_800878D0(0x60);
+            Sound_PlaySE_800878D0(0x60);
         }
         if (p->pos[1] >= -0x2DFF) {
             for (j = 0; j < 16; j++) {
                 func_8006974C(0xCD, p->pos, D_80143F00, 0);
             }
             func_800702E4(p->pos, D_80144068, 1, 0, 0);
-            func_800878D0(0xBA);
+            Sound_PlaySE_800878D0(0xBA);
             func_8013D9DC();
             p->active = 0;
         } else {

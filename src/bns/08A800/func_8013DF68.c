@@ -58,7 +58,7 @@ extern GfxCtx D_800EC410;
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_80069918(s32, void *);
 extern void func_80048A20(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013DB04(void *);
 extern void func_8013D500(Obj *, void *, s32, s32);
 extern void func_800A3820(void *, s32, s32);
@@ -119,7 +119,7 @@ void func_8013DF68(void *arg0) {
                 p->pos.vy = -0x1020;
                 func_80069918(0x102, &D_801442D0[i].pos);
                 func_80048A20(0);
-                func_800878D0(0x4D);
+                Sound_PlaySE_800878D0(0x4D);
                 if (D_80143EF8.unkD == 0 && !(((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 1)) {
                     func_8013DB04(&D_801442D0[i].pos);
                     D_80143EF8.unkD = 1;

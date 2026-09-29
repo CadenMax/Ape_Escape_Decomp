@@ -47,7 +47,7 @@ extern u16 D_800AE9D0;
 extern s32 D_801408C4;
 extern u8 D_80140394[];
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80048A20(s32);
 extern void func_8013E8C0(void);
 extern void func_8006974C(s32, SVECTOR *, void *, s32);
@@ -72,9 +72,9 @@ void func_8013D860(void) {
     if (b->state == 1) {
         if (--b->timer == 0) {
             b->state = 2;
-            func_800878D0(0x8E);
-            func_800878D0(0x92);
-            func_800878D0(0x95);
+            Sound_PlaySE_800878D0(0x8E);
+            Sound_PlaySE_800878D0(0x92);
+            Sound_PlaySE_800878D0(0x95);
         }
     }
     if (b->state == 2) {
@@ -93,8 +93,8 @@ void func_8013D860(void) {
             func_80048A20(1);
             func_8013E8C0();
             D_801408C4 = 0x3C;
-            func_800878D0(0x94);
-            func_800878D0(0x95);
+            Sound_PlaySE_800878D0(0x94);
+            Sound_PlaySE_800878D0(0x95);
         } else {
             for (j = 0; j < 4; j++) {
                 v.vx = (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 4;
@@ -147,7 +147,7 @@ void func_8013D860(void) {
             func_8006974C(i / 4 + 0xC9, &v, D_80140394, 0);
         }
         if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x1F) == 0) {
-            func_800878D0(0x95);
+            Sound_PlaySE_800878D0(0x95);
             func_80048A20(0);
         }
         if (++b->timer >= 0x29) {

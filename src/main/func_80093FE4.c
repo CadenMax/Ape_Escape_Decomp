@@ -68,7 +68,7 @@ extern Cam D_800EC2A0;
 extern s32 func_80094410(Item *, s32 *, s32, s32);
 extern s32 func_80077518(s32, s32 *, Item *, void *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80066F4C(SVECTOR *, s32);
 
 s32 func_80093FE4(Node *arg0) {
@@ -142,9 +142,9 @@ s32 func_80093FE4(Node *arg0) {
         D_800EC2A0.unk64 = sp10.vz;
         arg0->unk2 = 1;
         if (D_800EC410.unk812E == 0x15) {
-            func_800878D0(0xB3);
+            Sound_PlaySE_800878D0(0xB3);
         } else if (D_800EC410.unk812E == 0x54) {
-            func_800878D0(0xB4);
+            Sound_PlaySE_800878D0(0xB4);
         }
         func_80066F4C(&sp10, arg0->unkA);
         return 0;

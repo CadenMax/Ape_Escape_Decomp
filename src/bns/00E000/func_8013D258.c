@@ -18,7 +18,7 @@ extern s32 func_80139F20(void);
 extern void func_80136554(s32, s32, s32, s32);
 extern void func_8013CD3C(s32, s32);
 extern s32 func_8013A418(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013ED44(void);
 
 s32 func_8013D258(void) {
@@ -64,7 +64,7 @@ s32 func_8013D258(void) {
         if (!func_8013A418()) {
             break;
         }
-        func_800878D0(3);
+        Sound_PlaySE_800878D0(3);
         func_8013CD3C(0x1D, 1);
         break;
     case 34:
@@ -101,7 +101,7 @@ s32 func_8013D258(void) {
         if (!func_8013A418()) {
             break;
         }
-        func_800878D0(3);
+        Sound_PlaySE_800878D0(3);
         return 1;
     case 21:
     case 48:
@@ -124,7 +124,7 @@ s32 func_8013D258(void) {
         if (!func_8013A418()) {
             break;
         }
-        func_800878D0(3);
+        Sound_PlaySE_800878D0(3);
         return 1;
     case 24:
         func_8014019C();

@@ -30,16 +30,16 @@ typedef struct Main {
 
 extern Main D_800EC410;
 extern Unk8 D_80136A80;
-extern s32 D_80136B40;
-extern s32 D_80136B4C;
-extern s32 D_80136B50;
+extern s32 D_80136B40_sightStage;
+extern s32 D_80136B4C_page;
+extern s32 D_80136B50_menuRow;
 
 extern void func_8005D00C(void);
 extern void func_80028370(s32);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
 extern void func_8008C470(void);
-extern s32 func_801361BC(void);
+extern s32 SoundTest_Update_801361BC(void);
 extern void func_800286EC(s32);
 extern void func_8002E540(s32);
 extern void func_80028F1C(void *);
@@ -47,7 +47,11 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void func_80028870(void *, s32, s32, s32);
 
-s32 func_80136000(void) {
+/* Sound Test debug menu (KKIIDDZZ.BNS module 0x00B800); see
+ * docs/sound-test.md. Clears the screen (ResetGraph / ClearImage / DrawSync),
+ * runs SoundTest_Update each frame until it returns < 0, then sets the next
+ * game mode D_800EC410+0x8128 to 3. */
+s32 SoundTest_Main_80136000(void) {
     Unk8 sp10;
     s32 idx;
 
@@ -58,16 +62,16 @@ s32 func_80136000(void) {
     func_800286EC(0);
     D_800EC410.elems[1].unk18 = 1;
     D_800EC410.elems[0].unk18 = 1;
-    D_80136B40 = 0;
+    D_80136B40_sightStage = 0;
     D_800EC410.unk0C = 0;
-    D_80136B4C = 0;
-    D_80136B50 = 0;
+    D_80136B4C_page = 0;
+    D_80136B50_menuRow = 0;
     D_800EC410.unk82C2 |= 2;
     while (1) {
         func_80013254(2);
         func_8005DF78();
         func_8008C470();
-        if (func_801361BC() < 0) {
+        if (SoundTest_Update_801361BC() < 0) {
             break;
         }
         func_800286EC(0);

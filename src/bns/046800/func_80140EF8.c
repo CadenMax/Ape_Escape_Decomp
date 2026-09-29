@@ -29,7 +29,7 @@ typedef struct Ctrl {
 } Ctrl;
 
 extern Mgr D_800EC410;
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80091CE4(s32, s32, s32);
 
 s32 func_80140EF8(Ctrl *ctrl) {
@@ -44,7 +44,7 @@ s32 func_80140EF8(Ctrl *ctrl) {
             obj = &D_800EC410.objs[ctrl->unkC];
             obj->flags |= 0x8000;
             ctrl->unk6 = 0;
-            func_800878D0(0x80);
+            Sound_PlaySE_800878D0(0x80);
         }
         break;
     case 1:
@@ -67,7 +67,7 @@ s32 func_80140EF8(Ctrl *ctrl) {
             obj = &D_800EC410.objs[ctrl->unkE];
             obj->flags |= 0x8000;
             ctrl->unk6 = 0x400;
-            func_800878D0(0x80);
+            Sound_PlaySE_800878D0(0x80);
         }
         break;
     case 3:

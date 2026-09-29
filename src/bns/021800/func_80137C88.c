@@ -82,7 +82,7 @@ extern void func_801385B0(void);
 extern void func_80136000(SVECTOR *, SVECTOR *);
 extern void func_80016F54(void);
 extern void func_801399DC(void *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80139FF0(s32, s32);
 extern void func_8013A144(s32, s32);
 extern void func_800870A8(s32);
@@ -142,7 +142,7 @@ s32 func_80137C88(void) {
         D_8013AEE0 = 1;
         D_8013B9D8.unk28 = 0;
         D_8013B9D8.unk2A = 0;
-        func_800878D0(0xAC);
+        Sound_PlaySE_800878D0(0xAC);
         return 0;
     case 1:
         y = D_8013B9D8.unk2A;
@@ -166,7 +166,7 @@ s32 func_80137C88(void) {
         return 0;
     case 2:
         if ((D_800E53E0.unk158 & D_800E53E0.unk160 & 0x860) || *D_8013B9D8.unk20 == 0x3FC0) {
-            func_800878D0(0xAD);
+            Sound_PlaySE_800878D0(0xAD);
             D_8013B4BC = 2;
             D_8013AEE0 = 3;
             D_8013B9D8.unk28 = 0;

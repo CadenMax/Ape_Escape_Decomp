@@ -48,7 +48,7 @@ extern s32 D_800EC2C4;
 extern s32 D_800EC2CC;
 extern Player D_800EC2A0;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_8002FB70(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
@@ -74,7 +74,7 @@ s32 func_801420E8(Door *o) {
         if (ABS(D_800EC2CC - D_800B4E24[o->unkC].unk14) < o->unk8 && D_800EC2C4 < -0x200) {
             o->unk2 = 1;
             o->unk6 = 0;
-            func_800878D0(0x1A);
+            Sound_PlaySE_800878D0(0x1A);
         }
         rot.vy = 0;
         rot.vx = 0;
@@ -87,7 +87,7 @@ s32 func_801420E8(Door *o) {
             a = ((-o->unk10) << 12) / 360;
             o->unk6 = 0;
             o->unk2 = 2;
-            func_800878D0(0x60);
+            Sound_PlaySE_800878D0(0x60);
         } else {
             s = func_8002FB70((o->unk6 << 10) / o->unk12);
             a = ((-o->unkE) << 12) / 360 + (ABS(o->unk10 - o->unkE) * s) / 360;

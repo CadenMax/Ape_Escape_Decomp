@@ -24,7 +24,7 @@ extern Cam D_800EC2A0;
 extern u16 D_800AE9D0[];
 extern u8 D_80141640[];
 extern void func_8006974C(s32, s16 *, void *, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013F5A8(s16 *pos) {
     s32 i;
@@ -56,7 +56,7 @@ void func_8013F5A8(s16 *pos) {
             for (n = 8; n > 0; n--) {
                 func_8006974C(0xCB, pos, D_80141640, 0);
             }
-            func_800878D0(0x4B);
+            Sound_PlaySE_800878D0(0x4B);
             return;
         }
     }

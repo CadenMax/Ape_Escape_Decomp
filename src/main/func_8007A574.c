@@ -81,7 +81,7 @@ extern MATRIX D_800F4810;
 
 extern void func_80064268(s32);
 extern void func_8001418C(s32, s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007CD6C(s32);
 extern void func_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -184,7 +184,7 @@ void func_8007A574(void) {
         pc->unk18 = 0;
     }
     if (snd != 0) {
-        func_800878D0(snd);
+        Sound_PlaySE_800878D0(snd);
     }
     D_800F51E0.unk6 = (D_800F51E0.unk6 + D_800F51E0.unk4) / 2;
     switch (D_800EC2FE) {

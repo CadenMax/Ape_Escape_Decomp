@@ -69,7 +69,7 @@ extern Node *D_800B4E24;
 extern Player D_800EC2A0;
 
 extern void func_80088144(s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_8006AAC0(SVECTOR *, s32, s32);
@@ -102,8 +102,8 @@ s32 func_80140484(Ctrl *c) {
     if (c->unkA == 0) {
         func_80088144(0xB1, c->unk14);
         func_80088144(0xB2, c->unk16);
-        func_800878D0(0xB3);
-        func_800878D0(0xB4);
+        Sound_PlaySE_800878D0(0xB3);
+        Sound_PlaySE_800878D0(0xB4);
         obj->unk18 |= 0x8000;
         c->state = 1;
         D_800B4E24[c->unkC].unk16 = 0;

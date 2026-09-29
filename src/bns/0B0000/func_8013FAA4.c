@@ -47,7 +47,7 @@ extern u8 D_80144384[];
 extern void func_8013E4D0(SVECTOR *, SVECTOR *);
 extern void func_80069918(s32, SVECTOR *);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, void *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern void func_8013F75C(Obj *, s32);
 extern void func_8013E81C(Obj *, s32);
@@ -97,17 +97,17 @@ void func_8013FAA4(void) {
                 func_800702E4(&o->cur, D_80144014, 1, 0, &o->dir);
                 o->state = 2;
                 o->timer = 0;
-                func_800878D0(0x74);
+                Sound_PlaySE_800878D0(0x74);
             }
             break;
         case 2:
             if ((o->timer & 3) == 0) {
-                func_800878D0(0x5B);
+                Sound_PlaySE_800878D0(0x5B);
             }
             if (o->timer >= 0x1F) {
                 o->state = 3;
                 o->vel.pad = i * 0xC58 - 0x62C;
-                func_800878D0(0x2E);
+                Sound_PlaySE_800878D0(0x2E);
             }
             if (o->timer < 0x14 && (o->timer & 3) == 0) {
                 v.vx = o->cur.vx + (((RAND() >> 8) - 0x80) << 1);
@@ -147,7 +147,7 @@ void func_8013FAA4(void) {
             break;
         case 5:
             if (o->timer < 0x46 && ((RAND() >> 8) & 3) == 0) {
-                func_800878D0(0x5B);
+                Sound_PlaySE_800878D0(0x5B);
             }
             if (o->timer < 0x50 && (o->timer & 3) == 0) {
                 v.vx = o->cur.vx + (((RAND() >> 8) - 0x80) << 1);

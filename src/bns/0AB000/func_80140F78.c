@@ -68,7 +68,7 @@ extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_80069918(s32, void *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_80140F78(void) {
     Scratch *sp = (Scratch *)0x1F800000;
@@ -131,7 +131,7 @@ s32 func_80140F78(void) {
                 p->vy = -p->vy / 3;
                 func_80069918(4, p);
                 if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 3) == 0) {
-                    func_800878D0(0x67);
+                    Sound_PlaySE_800878D0(0x67);
                 }
                 if (p->vy >= -0xB) {
                     p->life = 0;

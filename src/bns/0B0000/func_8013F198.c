@@ -31,7 +31,7 @@ extern void func_800A3820(void *, s32, s32);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void func_80069918(s32, void *);
 extern void func_80048A20(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013DA54(void *);
 extern void func_8006974C(s32, void *, void *, s32);
 extern void func_8013D450(Obj *, void *, s32, s32);
@@ -82,7 +82,7 @@ void func_8013F198(void) {
                 p->timer = 0x28;
                 func_80069918(0x112, &p->pos);
                 func_80048A20(0);
-                func_800878D0(0x4D);
+                Sound_PlaySE_800878D0(0x4D);
             }
             func_8013D450(p, D_80144460, 0x80, 0x200);
             break;

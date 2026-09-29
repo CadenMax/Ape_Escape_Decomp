@@ -36,7 +36,7 @@ extern void func_8013D7FC(Entity *);
 extern u8 func_8008850C(s32, s32, void *);
 extern s32 func_800558AC(Entity *, s32);
 extern s32 func_80057114(u32, u32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013D884(Entity *arg0) {
     u16 temp;
@@ -74,7 +74,7 @@ void func_8013D884(Entity *arg0) {
                 arg0->unk7F = 1;
                 arg0->unk5C = arg0->unk88[1].unk2 - 2;
                 func_8013D72C(arg0);
-                func_800878D0(0xAD);
+                Sound_PlaySE_800878D0(0xAD);
             }
         }
         break;

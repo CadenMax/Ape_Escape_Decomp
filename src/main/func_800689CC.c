@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern void func_800878D0(s32 arg0);
+extern void Sound_PlaySE_800878D0(s32 arg0);
 
 void func_800689CC(s32 arg0) {
     s32 sound;
@@ -35,5 +35,5 @@ void func_800689CC(s32 arg0) {
     case 6:
         return;
     }
-    func_800878D0(sound);
+    Sound_PlaySE_800878D0(sound);
 }

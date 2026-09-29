@@ -82,7 +82,7 @@ extern void func_80138300(void);
 extern void func_8013CC30(void);
 extern s32 func_8013E754(void);
 extern void func_8013E738(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_801390D8(void);
 extern void func_800286EC(s32);
 extern void func_8002E540(s32);

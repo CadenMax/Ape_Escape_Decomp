@@ -19,7 +19,7 @@ extern s32 D_800EC300;
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void func_80069918(s32 arg0, void *arg1);
 extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
-extern void func_800878D0(s32 arg0);
+extern void Sound_PlaySE_800878D0(s32 arg0);
 
 void func_8006CC88(void) {
     Vec8 v;
@@ -45,13 +45,13 @@ void func_8006CC88(void) {
         func_8006EDD8(p, 1, 0xE0, 0);
         func_800702E4(p, &D_800B1B18, 2, 4, 0);
         func_800702E4(p, &D_800B1D08, 1, 0, &D_800EC300);
-        func_800878D0(0xC);
+        Sound_PlaySE_800878D0(0xC);
     }
     if (t == 7) {
         for (i = 0; i < 40; i++) {
             func_80069918(0x29, p);
         }
         func_800702E4(p, &D_800B1A70, 1, 0, 0);
-        func_800878D0(10);
+        Sound_PlaySE_800878D0(10);
     }
 }

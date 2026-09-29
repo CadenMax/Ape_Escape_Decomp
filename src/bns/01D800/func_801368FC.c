@@ -165,7 +165,7 @@ extern void func_801374C4(void);
 extern void func_80136000(void *, void *);
 extern void func_80016F54(void);
 extern void func_80137F48(Anim *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_801386B8(void);
 
 s32 func_801368FC(void) {
@@ -260,7 +260,7 @@ s32 func_801368FC(void) {
         D_80139590 = 1;
         D_80139B70.unk28 = 0;
         D_80139B70.unk2A = 0;
-        func_800878D0(0xAC);
+        Sound_PlaySE_800878D0(0xAC);
         return 0;
     case 1:
         {
@@ -341,7 +341,7 @@ s32 func_801368FC(void) {
             func_801386B8();
         }
         if ((D_800E53E0.unk158 & D_800E53E0.unk160 & 0x860) || *D_80139B70.unk20 == 0x3FC0) {
-            func_800878D0(0xAD);
+            Sound_PlaySE_800878D0(0xAD);
             D_80139590 = 3;
             D_80139B70.unk28 = 0;
             D_80139B70.unk2A = 10;

@@ -70,7 +70,7 @@ extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
 extern Eff *func_80072280(void);
 extern void func_80071EA4(s32, Eff *, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_80143158(Ctrl *p) {
     SVECTOR a;
@@ -130,7 +130,7 @@ s32 func_80143158(Ctrl *p) {
             break;
         }
         if (p->unk6 % 9 == 0) {
-            func_800878D0(0x75);
+            Sound_PlaySE_800878D0(0x75);
         }
         for (i = 0; i < 8 - p->unk6 / 9; i++) {
             a.vx = b.vx = 0x800;

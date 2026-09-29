@@ -45,7 +45,7 @@ extern void func_80137D40(void);
 extern void func_80137EF8(void);
 extern void func_80136160(s32, s32, s32, s32);
 extern void func_80138978(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80136FF0(void);
 extern void func_80137308(s32);
 
@@ -82,56 +82,56 @@ s32 func_801374DC(void) {
     }
     pad = D_800E53E0.unk160 & D_800E53E0.unk158;
     if (pad & 0x800) {
-        func_800878D0(1);
+        Sound_PlaySE_800878D0(1);
         return -1;
     }
     if (pad & 0x20) {
         if (D_80139368[D_801391B0].active == 1) {
-            func_800878D0(3);
+            Sound_PlaySE_800878D0(3);
             func_80137308(D_801391B0);
             return 0;
         }
-        func_800878D0(0x30);
+        Sound_PlaySE_800878D0(0x30);
         return 0;
     }
     if (D_800E53E0.unk168 == 4) {
         if (--D_801391BA < 0) {
             D_801391BA = 0;
         } else {
-            func_800878D0(0xB);
+            Sound_PlaySE_800878D0(0xB);
             D_801391BE = -0x1E;
         }
     }
     if (D_800E5548 == 8 && D_801391BE == 0 && D_80139200[D_801391BA + 1] <= D_801391BC) {
         D_801391BA++;
-        func_800878D0(0xB);
+        Sound_PlaySE_800878D0(0xB);
         D_801391BE = 0x1E;
     }
     if (D_800E5548 == 0x8000) {
         if (--D_801391B0 < 0) {
             D_801391B0 = 0;
         } else {
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
         }
     } else if (D_800E5548 == 0x1000) {
         D_801391B0 -= 8;
         if (D_801391B0 < 0) {
             D_801391B0 += 8;
         } else {
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
         }
     } else if (D_800E5548 == 0x2000) {
         if (++D_801391B0 >= D_801391B4) {
             D_801391B0 = D_801391B4 - 1;
         } else {
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
         }
     } else if (D_800E5548 == 0x4000) {
         D_801391B0 += 8;
         if (D_801391B0 >= D_801391B4) {
             D_801391B0 -= 8;
         } else {
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
         }
     }
     return 0;

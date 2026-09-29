@@ -108,7 +108,7 @@ extern void func_80016A80(Obj *);
 extern void func_80017CF4(void *, s32 *, Obj *);
 extern void func_8004639C(MATRIX *);
 extern void func_800669FC(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007B3D4(s32);
 extern void func_8004B85C(void);
 extern void func_8006C018(void);
@@ -223,7 +223,7 @@ void func_80140AFC(void) {
             }
             if (!(a->unk8C & 1)) {
                 a->unk8C = 0x11;
-                func_800878D0(0xB0);
+                Sound_PlaySE_800878D0(0xB0);
             } else {
                 a->unk8C = 1;
             }
@@ -268,7 +268,7 @@ void func_80140AFC(void) {
             }
             if (!(a->unk8D & 1)) {
                 a->unk8D = 0x11;
-                func_800878D0(0xB0);
+                Sound_PlaySE_800878D0(0xB0);
             } else {
                 a->unk8D = 1;
             }

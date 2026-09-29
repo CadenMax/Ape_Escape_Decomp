@@ -46,7 +46,7 @@ extern u8 D_800E69D6;
 extern void func_8007A1E0(s32);
 extern void func_8007AAC4(void);
 extern void func_8001F8A4(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007A364(void);
 extern void func_8004B4D8(void);
 extern void func_80099440(s32, s32, s32);
@@ -91,7 +91,7 @@ s32 func_8007ACC4(s32 a, s32 b) {
         if (D_800EC392 == a) {
             D_800F51E0.unk9A = 28;
             D_800F51E0.unkA0 = (D_800F51E0.unkA0 + 1) % 3;
-            func_800878D0(3);
+            Sound_PlaySE_800878D0(3);
             func_8007A364();
         } else {
             D_800F51E0.unk9C = 1;
@@ -107,7 +107,7 @@ s32 func_8007ACC4(s32 a, s32 b) {
         if ((D_800EC2A0.unk70 & 0xF0) != 0xC0 && b == a) {
             func_80099440(D_800EC2A0.unk24, D_800EC2A0.unk28, D_800EC2A0.unk2C);
             func_8004AA44();
-            func_800878D0(0x2E);
+            Sound_PlaySE_800878D0(0x2E);
         }
         if (D_800E69D6 == 1) {
             func_8004B530();
@@ -145,7 +145,7 @@ s32 func_8007ACC4(s32 a, s32 b) {
     }
     if (b != a) {
         if (b != -1 && a != 9) {
-            func_800878D0(0x24);
+            Sound_PlaySE_800878D0(0x24);
         }
         if (D_800EC2A0.unk5E >= 0x80) {
             func_80064268(D_800EC2A0.unk12C > D_800EC2A0.unk28 ? 0x24 : 0);

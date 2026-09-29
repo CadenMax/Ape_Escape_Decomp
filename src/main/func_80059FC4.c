@@ -55,7 +55,7 @@ extern u16 D_800AE9D0;
 extern void func_80069918(s32, void *);
 extern void func_80059A74(Obj *, s32, s32, s32);
 extern s32 func_80043420(s32, s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80048A20(s32);
 extern void *func_800A3820(void *, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -142,7 +142,7 @@ void func_80059FC4(void) {
                     p->y = p->ground;
                 }
                 func_80069918(0x102, &p->x);
-                func_800878D0(0x4D);
+                Sound_PlaySE_800878D0(0x4D);
                 func_80048A20(1);
                 continue;
             }
@@ -271,7 +271,7 @@ void func_80059FC4(void) {
                 p->unkC = 0;
                 func_80069918(0x102, &p->x);
                 func_80048A20(0);
-                func_800878D0(0x4D);
+                Sound_PlaySE_800878D0(0x4D);
             }
             continue;
         case 1:

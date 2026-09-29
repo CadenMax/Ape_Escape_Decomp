@@ -51,7 +51,7 @@ typedef struct Scale {
 extern Glob D_800EC410;
 extern ObjC *D_800B4E24;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8004D3BC(s32);
 extern void func_800147F0(Scale *, s32);
 
@@ -78,7 +78,7 @@ s32 func_801444E4(Ent *arg0) {
                         D_800B4E24[idx].unk16 = 0xFFFFU;
                     }
                     obj->unk18 = obj->unk18 & 0x7FFF;
-                    func_800878D0(0x9C);
+                    Sound_PlaySE_800878D0(0x9C);
                     func_8004D3BC(1);
                     D_800EC410.unk8100 = 7;
                 }
@@ -90,7 +90,7 @@ s32 func_801444E4(Ent *arg0) {
         arg0->unk6 = temp;
         if (lim < temp) {
             arg0->unk2 = 2;
-            func_800878D0(0x9C);
+            Sound_PlaySE_800878D0(0x9C);
             obj->unkA = obj->unk36;
         } else {
             obj->unkA = obj->unk36 * temp / lim;

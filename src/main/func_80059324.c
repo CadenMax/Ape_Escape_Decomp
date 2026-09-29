@@ -63,7 +63,7 @@ extern s32 func_80043420(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_80014824(SVECTOR *, MATRIX *);
 extern void func_800300D0(MATRIX *, Tbl *, SVECTOR *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void *func_800A3820(void *, s32, s32);
 extern Fx *func_80084B98(void);
 extern void func_80084C88(Fx *, s32);
@@ -140,7 +140,7 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             e->unkE = tb->unk8;
             e->unkD = tb->unk9;
             e->unk10 = 1;
-            func_800878D0(0x4C);
+            Sound_PlaySE_800878D0(0x4C);
             break;
         case 7:
             e->unk10 = 3;

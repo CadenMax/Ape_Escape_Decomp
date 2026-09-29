@@ -25,7 +25,7 @@ extern void func_8008DE90(s32 arg0, s32 arg1);
 extern u8 *func_8008DE48(u8 *arg0, u16 *arg1);
 extern void func_8008DAB0(u16 arg0, s32 arg1, s32 arg2);
 extern void func_8008E060(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8008E0DC(void) {
     u16 sp10;
@@ -52,7 +52,7 @@ void func_8008E0DC(void) {
     skip:
         D_800F5AC0.unk0 = 5;
         D_800F5AC0.unk10 = 0x80;
-        func_800878D0(0);
+        Sound_PlaySE_800878D0(0);
         return;
     }
     if (D_800F5AC0.unk0 == 3) {
@@ -63,7 +63,7 @@ void func_8008E0DC(void) {
         if (btn) {
             D_800F5AC0.unk0 = 2;
             D_800F5AC0.unk8 = ++D_800F5AC0.unk4;
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
         }
         return;
     }

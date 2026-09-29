@@ -62,7 +62,7 @@ extern s32 func_800303E0(s32);
 extern void func_80087D00(s32, s32, s32);
 extern s16 func_80088590(s32, s32);
 extern void func_80048A20(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_800881A8(s32, s32);
 extern void func_8001418C(s32, s32, s32);
 
@@ -141,7 +141,7 @@ s32 func_80140430(Obj *o) {
                 D_801434C4.active = 1;
             }
             func_80048A20(0);
-            func_800878D0(0x19);
+            Sound_PlaySE_800878D0(0x19);
             D_80142C3C = 0xF0;
             D_80142C3E = 5;
         }

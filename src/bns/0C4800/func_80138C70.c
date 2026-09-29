@@ -79,7 +79,7 @@ extern void func_80138300(void);
 extern void func_8013CC30(void);
 extern s32 func_8013E754(void);
 extern void func_8013E738(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_801390D8(void);
 extern void func_800286EC(s32);
 extern void func_8002E540(s32);
@@ -145,7 +145,7 @@ void func_80138C70(void) {
             func_8013E738();
         }
         if (D_8013F420.unk20 != 0) {
-            func_800878D0(3);
+            Sound_PlaySE_800878D0(3);
             if (func_801390D8()) {
                 break;
             }

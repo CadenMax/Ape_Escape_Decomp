@@ -34,7 +34,7 @@ extern void func_80069918(s32, SVECTOR *);
 extern void func_8006974C(s32, SVECTOR *, void *, s32);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void func_80048A20(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void func_8013E9C8(Entry *, Q *, s32, s32);
 extern void func_8001F624(s32 *, s32, s32, s32);
@@ -73,7 +73,7 @@ void func_8013F240(void) {
                 }
                 func_800702E4(&v, D_800B1CB4, 1, 4, 0);
                 func_80048A20(1);
-                func_800878D0(0x9C);
+                Sound_PlaySE_800878D0(0x9C);
             }
             break;
         case 2:
@@ -110,9 +110,9 @@ void func_8013F240(void) {
                 func_800702E4(&v, D_801439F4, 1, 6, 0);
                 func_800702E4(&v, D_801439F4 + 0x54, 1, 0, 0);
                 func_80069918(0x109, &v);
-                func_800878D0(0x80);
-                func_800878D0(0x6C);
-                func_800878D0(0x95);
+                Sound_PlaySE_800878D0(0x80);
+                Sound_PlaySE_800878D0(0x6C);
+                Sound_PlaySE_800878D0(0x95);
                 func_80048A20(2);
                 e->state = 4;
                 e->timer = 0;

@@ -62,7 +62,7 @@ extern Particle *D_8013FD20;
 extern void func_8013829C(s32, s32, void *, s32);
 extern void func_80069918(s32, SVECTOR *);
 extern void func_8013B8F8(s32, s32 *, s16 *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013A308(Obj *o) {
     Body *b;
@@ -113,7 +113,7 @@ void func_8013A308(Obj *o) {
                 if ((c & 7) == 0) {
                     func_8013B8F8(1, &b->x, &p->vx);
                 }
-                func_800878D0(0x6E);
+                Sound_PlaySE_800878D0(0x6E);
                 return;
             }
         }

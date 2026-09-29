@@ -29,7 +29,7 @@ typedef struct Blk {
 } Blk;
 
 extern Blk D_800EC410;
-extern void func_800878D0(s32 arg0, Task *arg1);
+extern void Sound_PlaySE_800878D0(s32 arg0, Task *arg1);
 
 s32 func_8013E4A8(Task *arg0) {
     Entity *ent;
@@ -41,7 +41,7 @@ s32 func_8013E4A8(Task *arg0) {
             arg0->unk02 = 2;
         }
         if (ent->unk32 == (s32)(arg0->unk16 * 2)) {
-            func_800878D0(0x2A, arg0);
+            Sound_PlaySE_800878D0(0x2A, arg0);
         }
     }
     return 0;

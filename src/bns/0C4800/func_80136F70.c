@@ -94,7 +94,7 @@ extern void func_80014824(void *, s32);
 extern void func_80015524(Obj *, s32);
 extern void func_80016A80(Obj *);
 extern void func_80017CF4(void *, s32 *, Obj *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80138390(s32);
 extern void func_801383A8(s32, s32, u8 *, s32);
 extern void func_800286EC(s32);
@@ -175,11 +175,11 @@ s32 func_80136F70(void) {
         }
         if (pad & 0x4000) {
             sel++;
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
         }
         if (pad & 0x1000) {
             sel--;
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
         }
         if (sel < 9) {
             sel = (sel + 5) % 5;
@@ -210,11 +210,11 @@ s32 func_80136F70(void) {
                 st->unk22 = 2;
                 if ((D_8013FC38.pad0 & D_8013FC38.pad1) & 0x860) {
                     D_8013FC38.b1D = 1;
-                    func_800878D0(0xA5);
+                    Sound_PlaySE_800878D0(0xA5);
                     st->unk18 = -1;
                 } else if ((D_8013FC38.pad2 & D_8013FC38.pad3) & 0x860) {
                     D_8013FC38.b55 = 1;
-                    func_800878D0(0xA5);
+                    Sound_PlaySE_800878D0(0xA5);
                     st->unk18 = -1;
                 }
             }
@@ -225,43 +225,43 @@ s32 func_80136F70(void) {
                 st->unk22 = 3;
                 if ((D_8013FC38.pad0 & D_8013FC38.pad1) & 0x860) {
                     D_8013FC38.b1D = 1;
-                    func_800878D0(0xA5);
+                    Sound_PlaySE_800878D0(0xA5);
                     st->unk18 = 0x2328;
                 } else if ((D_8013FC38.pad2 & D_8013FC38.pad3) & 0x860) {
                     D_8013FC38.b55 = 1;
-                    func_800878D0(0xA5);
+                    Sound_PlaySE_800878D0(0xA5);
                     st->unk18 = 0x2328;
                 }
             }
             break;
         case 2:
             if (pad & 0x860) {
-                func_800878D0(0xA5);
+                Sound_PlaySE_800878D0(0xA5);
                 return 1;
             }
             break;
         case 3:
             if (pad & 0x860) {
-                func_800878D0(0xA5);
+                Sound_PlaySE_800878D0(0xA5);
                 func_80136A34();
             }
             break;
         case 4:
             if (pad & 0x860) {
-                func_800878D0(0xA5);
+                Sound_PlaySE_800878D0(0xA5);
                 sel = 11;
             }
             break;
         case 10:
             if (pad & 0x860) {
-                func_800878D0(0xA5);
+                Sound_PlaySE_800878D0(0xA5);
                 func_801360C8();
                 return -1;
             }
             break;
         case 11:
             if (pad & 0x860) {
-                func_800878D0(0xA5);
+                Sound_PlaySE_800878D0(0xA5);
                 sel = 0;
             }
             break;

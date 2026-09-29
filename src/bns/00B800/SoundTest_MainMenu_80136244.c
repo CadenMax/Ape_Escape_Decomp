@@ -42,31 +42,35 @@ typedef struct {
 } Pad;
 
 typedef struct {
-    u8 name[0x10];
-    u8 name2[8];
-    u16 val;
+    u8 name[0x10];  /* stage code, e.g. "AWORLD" */
+    u8 name2[8];    /* "KIDZ02" etc., probably its music; unverified */
+    u16 val;        /* id handed to main's loader func_80011194 */
 } Rec;
 
 extern GfxCtx D_800EC410;
 extern Pad D_800E53E0;
 extern u8 D_80136AA0[];
 extern u8 D_80136AB8[];
-extern s32 D_80136FC4[];
-extern s32 D_80136B40;
-extern s32 D_80136B44;
-extern s32 D_80136B48;
-extern s32 D_80136B4C;
-extern s32 D_80136B50;
-extern Rec D_80136B54[];
+extern s32 D_80136FC4_menuItems[];
+extern s32 D_80136B40_sightStage;
+extern s32 D_80136B44_seId;
+extern s32 D_80136B48_bgmMuted;
+extern s32 D_80136B4C_page;
+extern s32 D_80136B50_menuRow;
+extern Rec D_80136B54_sightStages[];
 extern u16 D_80136FB4;
 extern void func_8008CD40(s32, s32);
 extern void func_8008CCDC(u8 *, ...);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80011194(u16 *);
 extern s32 func_800116C0(void);
 extern void func_800125B8(void);
 
-s32 func_80136244(void) {
+/* "Sound Test Main Menu": rows RETURN / COMMON / SIGHT (Up/Down), with
+ * Left/Right choosing one of 43 stages for SIGHT. Start on RETURN leaves the
+ * menu (-1); on COMMON opens Common Test; on SIGHT loads that stage's
+ * sound data (file id from the table) and opens Sight Test. */
+s32 SoundTest_MainMenu_80136244(void) {
     s32 i;
     s32 btn;
     s32 b0;
@@ -76,23 +80,23 @@ s32 func_80136244(void) {
     func_8008CCDC(D_80136AA0);
     for (i = 0; i < 3; i++) {
         func_8008CD40(0xA0, 0x64 + i * 20);
-        func_8008CCDC(D_80136AB8, D_80136FC4[i]);
+        func_8008CCDC(D_80136AB8, D_80136FC4_menuItems[i]);
     }
     func_8008CD40(0xBE, 0x96);
-    func_8008CCDC(D_80136AB8, D_80136B54[D_80136B40].name);
+    func_8008CCDC(D_80136AB8, D_80136B54_sightStages[D_80136B40_sightStage].name);
     func_8008CD40(0x104, 0x96);
-    func_8008CCDC(D_80136AB8, D_80136B54[D_80136B40].name2);
+    func_8008CCDC(D_80136AB8, D_80136B54_sightStages[D_80136B40_sightStage].name2);
     D_800EC410.prim->len = 8;
     D_800EC410.prim->code = 0x38;
     D_800EC410.prim->code |= 2;
     D_800EC410.prim->x0 = 0x90;
-    D_800EC410.prim->y0 = D_80136B50 * 20 + 0x66;
+    D_800EC410.prim->y0 = D_80136B50_menuRow * 20 + 0x66;
     D_800EC410.prim->x1 = 0x108;
-    D_800EC410.prim->y1 = D_80136B50 * 20 + 0x66;
+    D_800EC410.prim->y1 = D_80136B50_menuRow * 20 + 0x66;
     D_800EC410.prim->x2 = 0x90;
-    D_800EC410.prim->y2 = D_80136B50 * 20 + 0x6D;
+    D_800EC410.prim->y2 = D_80136B50_menuRow * 20 + 0x6D;
     D_800EC410.prim->x3 = 0x108;
-    D_800EC410.prim->y3 = D_80136B50 * 20 + 0x6D;
+    D_800EC410.prim->y3 = D_80136B50_menuRow * 20 + 0x6D;
     D_800EC410.prim->r0 = 0xF5;
     D_800EC410.prim->g0 = 0xDC;
     D_800EC410.prim->b0 = 0xC8;
@@ -111,18 +115,18 @@ s32 func_80136244(void) {
     pad = &D_800E53E0;
     b0 = pad->unk158 & pad->unk160;
     if (b0 & 0x800) {
-        func_800878D0(2);
-        if (D_80136B50 == 0) {
+        Sound_PlaySE_800878D0(2);
+        if (D_80136B50_menuRow == 0) {
             return -1;
         }
-        if (D_80136B50 == 1) {
-            D_80136B4C = D_80136B50;
-            D_80136B44 = 0;
+        if (D_80136B50_menuRow == 1) {
+            D_80136B4C_page = D_80136B50_menuRow;
+            D_80136B44_seId = 0;
         } else {
-            D_80136B4C = 2;
-            D_80136B44 = 0xAC;
-            D_80136FB4 = D_80136B54[D_80136B40].val;
-            D_80136B48 = 0;
+            D_80136B4C_page = 2;
+            D_80136B44_seId = 0xAC;
+            D_80136FB4 = D_80136B54_sightStages[D_80136B40_sightStage].val;
+            D_80136B48_bgmMuted = 0;
             func_80011194(&D_80136FB4);
             while (func_800116C0() >= 0) {
                 func_800125B8();
@@ -132,24 +136,24 @@ s32 func_80136244(void) {
     } else {
         btn = pad->unk168;
         if (btn & 0x1000) {
-            func_800878D0(0);
-            if (--D_80136B50 < 0) {
-                D_80136B50 = 2;
+            Sound_PlaySE_800878D0(0);
+            if (--D_80136B50_menuRow < 0) {
+                D_80136B50_menuRow = 2;
             }
         } else if (btn & 0x4000) {
-            func_800878D0(0);
-            if (++D_80136B50 >= 3) {
-                D_80136B50 = 0;
+            Sound_PlaySE_800878D0(0);
+            if (++D_80136B50_menuRow >= 3) {
+                D_80136B50_menuRow = 0;
             }
         } else if (btn & 0x8000) {
-            func_800878D0(0);
-            if (--D_80136B40 < 0) {
-                D_80136B40 = 0x2A;
+            Sound_PlaySE_800878D0(0);
+            if (--D_80136B40_sightStage < 0) {
+                D_80136B40_sightStage = 0x2A;
             }
         } else if (btn & 0x2000) {
-            func_800878D0(0);
-            if (++D_80136B40 >= 0x2B) {
-                D_80136B40 = 0;
+            Sound_PlaySE_800878D0(0);
+            if (++D_80136B40_sightStage >= 0x2B) {
+                D_80136B40_sightStage = 0;
             }
         }
     }

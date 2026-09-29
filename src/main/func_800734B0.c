@@ -81,7 +81,7 @@ extern Game D_800EC410;
 extern Pos3 D_800F5AE0;
 extern s32 func_80073A5C(s16, s16, s16, s16);
 extern void func_8009954C(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80069918(s32, void *);
 extern int abs(int);
 
@@ -191,7 +191,7 @@ s32 func_800734B0(s32 arg0, Mover *o) {
             acc[2] = 0;
             acc[0] = 0;
             func_8009954C();
-            func_800878D0(0x79);
+            Sound_PlaySE_800878D0(0x79);
             sv.vx = D_800F5AE0.unk24;
             sv.vy = D_800F5AE0.unk28;
             sv.vz = D_800F5AE0.unk2C;

@@ -43,7 +43,7 @@ extern void func_8004D3BC(s32);
 extern void func_8008FD10(s32, Anim *);
 extern s16 func_800879B8(s32, s32);
 extern void func_80088144(s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007B3D4(s32);
 
 s32 func_80142908(Anim *arg0) {
@@ -79,7 +79,7 @@ s32 func_80142908(Anim *arg0) {
             arg0->unk2 = 4;
             arg0->unk6 = 0;
             ent->unk18 = (ent->unk18 & 0xFFF0) | 2;
-            func_800878D0(0x9C);
+            Sound_PlaySE_800878D0(0x9C);
             func_8007B3D4(0xB);
             D_800EC410.unk8100 = 0;
         }

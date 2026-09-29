@@ -62,7 +62,7 @@ extern u8 D_80143718[];
 
 extern void func_8013F838(SVECTOR *);
 extern void func_80048A20(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80071EA4(s32, VECTOR *, Obj *);
 extern void func_8007CDE8(SVECTOR *);
 extern void func_80072078(VECTOR *);
@@ -111,7 +111,7 @@ void func_8013F8B8(void) {
         if (o->state == 1) {
             func_8013F838(&v);
             func_80048A20(1);
-            func_800878D0(0x8F);
+            Sound_PlaySE_800878D0(0x8F);
             o->state = 2;
             func_80071EA4(5, &o->pos, o);
             o->unk4A = 0x200;
@@ -146,8 +146,8 @@ void func_8013F8B8(void) {
                     func_8013F838(&v);
                     o->timer = 0;
                     o->state = 3;
-                    func_800878D0(0x90);
-                    func_800878D0(0x6E);
+                    Sound_PlaySE_800878D0(0x90);
+                    Sound_PlaySE_800878D0(0x6E);
                     if (D_80143EF8.unkD == 0 && !((RAND() >> 8) & 1)) {
                         func_8013DB04(&v);
                         D_80143EF8.unkD = 1;
@@ -165,7 +165,7 @@ void func_8013F8B8(void) {
                     o->vel.vz >>= 5;
                     snd = 0x60;
                 play:
-                    func_800878D0(snd);
+                    Sound_PlaySE_800878D0(snd);
                 }
             }
             func_8006974C(0xD3, &v, D_80143718, 0);
@@ -196,7 +196,7 @@ void func_8013F8B8(void) {
                     o->vel.vy = o->vel.vy < -0x10 ? -0x10 : (o->vel.vy > 0x10 ? 0x10 : o->vel.vy);
                     o->vel.vz = o->vel.vz < -0x1C ? -0x1C : (o->vel.vz > 0x1C ? 0x1C : o->vel.vz);
                     if ((o->timer & 0x1F) == 0 && ((RAND() >> 8) & 1)) {
-                        func_800878D0(0x96);
+                        Sound_PlaySE_800878D0(0x96);
                     }
                     break;
                 case 1:
@@ -209,7 +209,7 @@ void func_8013F8B8(void) {
                         o->vel.vy = 0;
                         o->vel.vx = ((RAND() >> 8) & 0x7F) - 0x40;
                         o->vel.vz = -((RAND() >> 8) & 0x3F) - 8;
-                        func_800878D0(0x96);
+                        Sound_PlaySE_800878D0(0x96);
                     }
                     if (o->flag != 0) {
                         if (o->pos.vx < -0x600) {

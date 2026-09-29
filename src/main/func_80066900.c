@@ -22,7 +22,7 @@ typedef struct {
 extern StructEC2A0 D_800EC2A0;
 extern u8 D_800EC38E;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80064268(s32 arg0);
 
 void func_80066900(Struct80066900 *arg0) {
@@ -33,7 +33,7 @@ void func_80066900(Struct80066900 *arg0) {
         if (D_800EC2A0.unk124 < 0) {
             D_800EC2A0.unk124 = 0;
         }
-        func_800878D0(0x2B);
+        Sound_PlaySE_800878D0(0x2B);
         if (temp > 0) {
             func_80064268(0x2F);
             D_800EC2A0.unk120 = D_800EC2A0.unk120 / 4;

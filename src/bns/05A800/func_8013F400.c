@@ -47,7 +47,7 @@ typedef struct Globals {
 
 extern Globals D_800EC410;
 extern StructD *D_800B4E24;
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_8013F400(EntityA *arg0) {
     StructB *sp;
@@ -65,7 +65,7 @@ s32 func_8013F400(EntityA *arg0) {
         break;
     case 1:
         if (arg0->unk6 % (arg0->limit / 4) == 0) {
-            func_800878D0(0xAE);
+            Sound_PlaySE_800878D0(0xAE);
         }
         arg0->unk6 += arg0->step;
         if (arg0->limit < arg0->unk6) {

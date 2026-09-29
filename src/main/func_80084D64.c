@@ -61,7 +61,7 @@ extern Unk84D64 D_800F5440[32];
 extern u8 D_800B1C58[];
 
 extern void func_80084C90(Unk84D64 *, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80069918(s32, void *);
 extern s32 func_80079858(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
@@ -130,7 +130,7 @@ void func_80084D64(void) {
                     continue;
                 }
                 if (p->unk1E < -0x14) {
-                    func_800878D0(0x51);
+                    Sound_PlaySE_800878D0(0x51);
                     func_80069918(4, p->unk10);
                 }
             }
@@ -148,7 +148,7 @@ void func_80084D64(void) {
             p->unk1C = p->unk1C / 2;
             p->unk1E = p->unk1E / 2;
             p->unk20 = p->unk20 / 2;
-            func_800878D0(0x72);
+            Sound_PlaySE_800878D0(0x72);
         }
         p->unk28 = res;
         switch (p->unk1 & 0xF) {

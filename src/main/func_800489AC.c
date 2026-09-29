@@ -9,11 +9,11 @@ typedef struct Unk800E6990 {
 
 extern Unk800E6990 D_800E6990;
 extern s32 func_8005DCA8(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_800489AC(void) {
     if ((D_800E6990.unk2F == 0) && (D_800E6990.unk41 == 0) && (func_8005DCA8() != 0)) {
         D_800E6990.unk2F = 0xC;
-        func_800878D0(0x30);
+        Sound_PlaySE_800878D0(0x30);
     }
 }

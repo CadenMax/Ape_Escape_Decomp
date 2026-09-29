@@ -84,7 +84,7 @@ extern s32 func_80010CA4(s32);
 extern void func_80011F6C(s32);
 extern void func_80139248(void);
 extern void func_80139508(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_801385B0(void) {
     Script *s;
@@ -298,7 +298,7 @@ done:
             if (D_800EC410.unk0 % 30 < 15) {
                 func_80139508();
                 if (D_800F4410.unk12E != 0x13 && D_800F4410.unk12E != 0x24 && D_800EC410.unk0 % 30 == 0) {
-                    func_800878D0(0xAF);
+                    Sound_PlaySE_800878D0(0xAF);
                 }
             }
             break;

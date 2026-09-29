@@ -53,7 +53,7 @@ extern s32 D_800B36EC;
 extern s32 D_800B36F0;
 extern void func_8008CD40(s32, s32);
 extern void func_8008CCDC(u8 *, ...);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_8008D5EC(void) {
     s32 i;
@@ -94,20 +94,20 @@ s32 func_8008D5EC(void) {
     D_800EC410.prim = (PolyG4 *)((u8 *)D_800EC410.prim + 0x24);
     b0 = D_800E53E0.unk160 & D_800E53E0.unk158;
     if (b0 & 0x800) {
-        func_800878D0(2);
+        Sound_PlaySE_800878D0(2);
         if (D_800B3690 < 2) {
             return D_800B3690;
         }
     } else if (b0 & 0x100) {
-        func_800878D0(2);
+        Sound_PlaySE_800878D0(2);
         return 999;
     } else if (b0 & 0x1000) {
-        func_800878D0(0);
+        Sound_PlaySE_800878D0(0);
         if (--D_800B3690 < 0) {
             D_800B3690 = 1;
         }
     } else if (b0 & 0x4000) {
-        func_800878D0(0);
+        Sound_PlaySE_800878D0(0);
         if (++D_800B3690 >= 2) {
             D_800B3690 = 0;
         }

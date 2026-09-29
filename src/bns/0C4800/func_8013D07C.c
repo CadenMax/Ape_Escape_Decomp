@@ -24,7 +24,7 @@ extern MATRIX D_800E7980;
 extern s16 func_800463C4(s32, s32, s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013D07C(s32 state) {
     s32 prev = D_8013FD70.state;
@@ -68,6 +68,6 @@ void func_8013D07C(s32 state) {
         break;
     }
     if (state > 0 && prev != state) {
-        func_800878D0(0x24);
+        Sound_PlaySE_800878D0(0x24);
     }
 }

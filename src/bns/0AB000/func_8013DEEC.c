@@ -41,7 +41,7 @@ extern void func_800702E4(void *, void *, s32, s32, void *);
 extern void func_80048A20(s32);
 extern void func_80069918(s32, void *);
 extern void func_8006974C(s32, void *, void *, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80030200(USVEC *, USVEC *);
 extern void func_8013D708(Rocket *, void *, s32);
 extern void func_8001F624(Vec3i *, s32, s32, s32);
@@ -86,8 +86,8 @@ void func_8013DEEC(void) {
                 for (k = 0; k < 5; k++) {
                     func_8006974C(0xC8, &q->trail[0], D_80140394, 0);
                 }
-                func_800878D0(0x8F);
-                func_800878D0(0x77);
+                Sound_PlaySE_800878D0(0x8F);
+                Sound_PlaySE_800878D0(0x77);
             }
             break;
         case 2:

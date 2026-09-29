@@ -11,7 +11,7 @@ extern Unk80141880 D_80141880;
 
 extern void func_8013EE74(void);
 extern void func_8013DF38(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013EEB8(void) {
     D_80141880.unk0 = 0;
@@ -19,5 +19,5 @@ void func_8013EEB8(void) {
     D_80141880.unk18 = 0;
     D_80141880.unk14 = 0x5A;
     func_8013DF38(0xB1);
-    func_800878D0(4);
+    Sound_PlaySE_800878D0(4);
 }

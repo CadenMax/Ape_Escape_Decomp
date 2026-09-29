@@ -17,7 +17,7 @@ extern Elem D_80144570[];
 extern u16 D_800AE9D0;
 extern u8 D_80143718[];
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8006974C(s32, void *, void *, s32);
 extern void func_8006D5A8(void *);
 extern void func_80048A20(s32);
@@ -51,7 +51,7 @@ void func_8013EE1C(void *arg0) {
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
                 p->vz = -0x30 - ((D_800AE9D0 >> 8) & 0x1F);
                 p->state = 2;
-                func_800878D0(0x94);
+                Sound_PlaySE_800878D0(0x94);
             }
             func_8006974C(0xCF, &p->x, D_80143718, 0);
             func_8006D5A8(&p->x);
@@ -73,7 +73,7 @@ void func_8013EE1C(void *arg0) {
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             if (((D_800AE9D0 >> 8) & 0x1F) == 0 && played == 0) {
                 played = 1;
-                func_800878D0(0x95);
+                Sound_PlaySE_800878D0(0x95);
             }
             p->x -= 0x280;
             func_8013D3EC(p, arg0, 0x100, 0x200, 0x200);

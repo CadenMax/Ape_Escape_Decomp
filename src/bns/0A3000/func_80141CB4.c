@@ -56,7 +56,7 @@ extern Cam D_800EC2A0;
 extern Ent *D_800B4E24;
 
 extern s16 func_800879B8(s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_800476B0(s32, s32, s32);
 extern void func_800147F0(Scale *, void *);
 
@@ -96,7 +96,7 @@ s32 func_80141CB4(Anim *arg0) {
         if (arg0->unkC < arg0->unk16) {
             arg0->state = 3;
             arg0->unk16 = 0;
-            func_800878D0(0xB2);
+            Sound_PlaySE_800878D0(0xB2);
         }
         break;
     case 3:

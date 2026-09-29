@@ -18,7 +18,7 @@ extern StructB D_80142338;
 
 extern void func_80072078(u8 *);
 extern void func_8001418C(s32, s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013EA24(void) {
     StructB *b = &D_80142338;
@@ -30,7 +30,7 @@ void func_8013EA24(void) {
         a->unk9 = 2;
         a->unkA = 0x10;
         func_8001418C(1, 0xC8, 3);
-        func_800878D0(0x37);
-        func_800878D0(0x38);
+        Sound_PlaySE_800878D0(0x37);
+        Sound_PlaySE_800878D0(0x38);
     }
 }

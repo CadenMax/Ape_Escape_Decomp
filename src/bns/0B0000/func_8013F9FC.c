@@ -5,7 +5,7 @@ extern u8 D_80143F00[];
 extern void func_80069918(int, void *);
 extern void func_8006EDD8(void *, int, int, int);
 extern void func_8006974C(int, void *, void *, int);
-extern void func_800878D0(int);
+extern void Sound_PlaySE_800878D0(int);
 
 void func_8013F9FC(void) {
     s32 i;
@@ -23,5 +23,5 @@ void func_8013F9FC(void) {
         i++;
         p += 0xA0;
     } while (i < 2);
-    func_800878D0(0xBA);
+    Sound_PlaySE_800878D0(0xBA);
 }

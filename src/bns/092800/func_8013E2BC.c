@@ -64,7 +64,7 @@ extern Flags D_80141880;
 extern u8 D_80142260[];
 
 extern void func_80069918(s32, SVECTOR *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80071EA4(s32, VECTOR *, void *);
 extern void func_8007CDE8(Pos3 *);
 extern void func_80072078(VECTOR *);
@@ -104,7 +104,7 @@ void func_8013E2BC(void) {
         sc.vz = 0x1800;
         if (o->state == 1) {
             func_80069918(0x113, &v);
-            func_800878D0(0x18);
+            Sound_PlaySE_800878D0(0x18);
             o->state = 2;
             func_80071EA4(4, &o->pos, D_80142260);
             o->unk48 = 1;
@@ -125,13 +125,13 @@ void func_8013E2BC(void) {
             }
             if (o->pos.vz >= -0xC3F || o->timer > o->limit) {
                 func_80069918(0x102, &v);
-                func_800878D0(0x4D);
+                Sound_PlaySE_800878D0(0x4D);
                 o->timer = 0;
                 o->state = 3;
             } else if (o->state == 2 && (o->unk50 >> 28) == 0xB) {
                 if (--o->unk90 == 0) {
                     func_80069918(0x102, &v);
-                    func_800878D0(0x4D);
+                    Sound_PlaySE_800878D0(0x4D);
                     o->timer = 0;
                     o->state = 3;
                     if (D_80141880.unk1C == 0 && !((RAND() >> 8) & 1)) {
@@ -149,7 +149,7 @@ void func_8013E2BC(void) {
                     o->vel.vx >>= 5;
                     o->vel.vz >>= 5;
                     o->mode = (RAND() >> 8) & 1;
-                    func_800878D0(0x67);
+                    Sound_PlaySE_800878D0(0x67);
                 }
             }
             if (o->state == 4) {
@@ -177,7 +177,7 @@ void func_8013E2BC(void) {
                     o->vel.vx = o->vel.vx < -0x1C ? -0x1C : (o->vel.vx > 0x1C ? 0x1C : o->vel.vx);
                     o->vel.vz = o->vel.vz < -0x1C ? -0x1C : (o->vel.vz > 0x1C ? 0x1C : o->vel.vz);
                     if (((RAND() >> 8) & 0x1F) == 0) {
-                        func_800878D0(0x97);
+                        Sound_PlaySE_800878D0(0x97);
                     }
                     break;
                 case 1:
@@ -188,7 +188,7 @@ void func_8013E2BC(void) {
                         o->vel.vx = d.vx >> 6;
                         o->vel.vz = d.vz >> 6;
                         o->mode = 2;
-                        func_800878D0(0x97);
+                        Sound_PlaySE_800878D0(0x97);
                     }
                     break;
                 case 2:

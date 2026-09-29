@@ -61,7 +61,7 @@ extern struct StructEC410 {
     u16 unk812E;
 } D_800EC410;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8008AB4C(Struct8008900C *, Vec3s16 *, s16);
 extern s16 func_80088ACC(Struct8008900C *);
 extern s32 func_8008B484(Struct8008900C *, s16, s16, s16 *);
@@ -135,9 +135,9 @@ s32 func_8008900C(Struct8008900C *arg0, s16 arg1) {
         if (D_800B3448 == 0) {
             D_800B3448 = 0x18;
             if (D_800EC410.unk812E == 0xB) {
-                func_800878D0(0xAE);
+                Sound_PlaySE_800878D0(0xAE);
             } else if (D_800EC410.unk812E == 0xF || D_800EC410.unk812E == 0x65) {
-                func_800878D0(0xB1);
+                Sound_PlaySE_800878D0(0xB1);
             }
         }
     }

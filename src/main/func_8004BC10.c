@@ -14,7 +14,7 @@ extern u8 D_800AF210;
 
 extern void func_8004BB88(s32, s32, s32);
 extern void func_80048768(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8004BC10(void) {
     func_8004BB88(4, 0, 0);
@@ -23,6 +23,6 @@ void func_8004BC10(void) {
     func_80048768();
     D_800E6990.unk3E = 1;
     D_800AF210 = 0x18;
-    func_800878D0(9);
-    func_800878D0(0xA);
+    Sound_PlaySE_800878D0(9);
+    Sound_PlaySE_800878D0(0xA);
 }

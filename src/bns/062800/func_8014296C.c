@@ -51,7 +51,7 @@ extern Ent2 *D_800B4E24;
 
 extern s16 func_800879B8(s32, s32);
 extern void func_80088144(s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_8014296C(Actor *p) {
     Ent *ent;
@@ -82,7 +82,7 @@ s32 func_8014296C(Actor *p) {
             p->unk2 = 2;
             p->unk6 = 0;
             func_80088144(0x7F, p->unk14);
-            func_800878D0(0x6B);
+            Sound_PlaySE_800878D0(0x6B);
             ent->unk4 = ent->unk28 + p->unkC;
             ent->unk28 = ent->unk4;
             ent = &D_800EC410.unk8214[p->unk4 + 1];

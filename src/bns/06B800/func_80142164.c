@@ -36,7 +36,7 @@ typedef struct Actor {
 extern BigStruct D_800EC410;
 extern Obj20 *D_800B4E24;
 
-extern void func_800878D0(s32, Entry38 *);
+extern void Sound_PlaySE_800878D0(s32, Entry38 *);
 
 s32 func_80142164(Actor *arg0) {
     Entry38 *entry;
@@ -56,7 +56,7 @@ s32 func_80142164(Actor *arg0) {
         goto end;
     }
     if (arg0->unk6 == 0) {
-        func_800878D0(0xAD, entry);
+        Sound_PlaySE_800878D0(0xAD, entry);
     }
     val = arg0->unk6 + 0x20;
     arg0->unk6 = val;

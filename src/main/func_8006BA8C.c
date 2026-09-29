@@ -56,7 +56,7 @@ extern int abs(int);
 extern void func_80079858(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void func_80069918(s32 arg0, void *arg1);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8006B9B0(void);
 extern void func_8006EF68(void *);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
@@ -94,7 +94,7 @@ void func_8006BA8C(void) {
                 sp20.vz = D_800EC2A0.unk2C;
                 sp18 = sp20;
                 func_80069918(0x101, &sp18);
-                func_800878D0(0x9D);
+                Sound_PlaySE_800878D0(0x9D);
                 D_800BAE38.unk1 = 0;
             }
         }

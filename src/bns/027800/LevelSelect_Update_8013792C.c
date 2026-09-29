@@ -71,7 +71,7 @@ extern TextState D_80139CD0_textCursor;
 extern Ctrl D_800EC410;
 
 extern void func_800870A8(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8008C4A0(s32, s32);
 extern void func_8008C7D0();
 extern s32 func_800116C0(void);
@@ -105,8 +105,8 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
  * Buttons use the standard PS1 pad bits (0x10 Triangle, 0x20 Circle, 0x40 Cross,
  * 0x80 Square, 0x800 Start, 0x1000 Up, 0x2000 Right, 0x4000 Down, 0x8000 Left,
  * 1 L2, 2 R2, 4 L1, 8 R1). D_800E5548 is the newly-pressed mask.
- * func_800878D0(n) is called on every cursor move / confirm / cancel, probably
- * a menu sound effect; unverified. D_80139BB8 / D_80139BB4 drive the sideways
+ * Menu sounds: Sound_PlaySE 0 = cursor move, 2 = debug pick, 3 = confirm,
+ * 1 = back, 0xB = era change. D_80139BB8 / D_80139BB4 drive the sideways
  * slide when the era changes (func_8013606C animates it). */
 s32 LevelSelect_Update_8013792C(void) {
     u32 pad;
@@ -126,7 +126,7 @@ s32 LevelSelect_Update_8013792C(void) {
             return -1;
         }
         if (PAD & 0x800) {
-            func_800878D0(2);
+            Sound_PlaySE_800878D0(2);
             if (D_80139BA4_selEra < 0xB) {
                 D_80139BBC_menuState = 3;
                 D_80139BA8 = 0;
@@ -140,14 +140,14 @@ s32 LevelSelect_Update_8013792C(void) {
                 }
             }
         } else if (PAD & 0x4000) {
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
             D_80139BC4 = 8;
             D_80139BA4_selEra += 3;
             if (D_80139BA4_selEra >= 0xB) {
                 D_80139BA4_selEra %= 3;
             }
         } else if (PAD & 0x1000) {
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
             D_80139BC4 = 8;
             D_80139BA4_selEra -= 3;
             if (D_80139BA4_selEra < 0) {
@@ -157,14 +157,14 @@ s32 LevelSelect_Update_8013792C(void) {
                 }
             }
         } else if (PAD & 0x8004) {
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
             D_80139BC4 = 8;
             D_80139BA4_selEra = (D_80139BA4_selEra / 3) * 3 + (D_80139BA4_selEra + 2) % 3;
             if (D_80139BA4_selEra >= 0xB) {
                 D_80139BA4_selEra = 0xA;
             }
         } else if (PAD & 0x2008) {
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
             D_80139BC4 = 8;
             D_80139BA4_selEra = (D_80139BA4_selEra / 3) * 3 + (D_80139BA4_selEra + 4) % 3;
             if (D_80139BA4_selEra >= 0xB) {
@@ -231,7 +231,7 @@ draw:
         case 0x80:
         case 0x10:
             func_800870A8(1);
-            func_800878D0(1);
+            Sound_PlaySE_800878D0(1);
             return -7;
         case 0x20:
         case 0x40:
@@ -253,7 +253,7 @@ draw:
                 }
             }
             func_800870A8(1);
-            func_800878D0(3);
+            Sound_PlaySE_800878D0(3);
             /* remembered cursor: func_8013606C restores it from the same
              * address (0x800F46E4 / 0x800F46E5) the next time it opens */
             D_800EC410.unk82D4 = D_80139BA4_selEra;
@@ -272,26 +272,26 @@ draw:
             if (D_801398F4[D_80139BA4_selEra].pairs[0].unk0 > D_80139BAC_selLevel + 1 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, D_80139BAC_selLevel + 1) != 0) {
                 D_80139BC0 = 0;
                 D_80139BAC_selLevel++;
-                func_800878D0(0);
+                Sound_PlaySE_800878D0(0);
                 break;
             }
             if (D_80139BA4_selEra < 9 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0) != 0) {
                 D_80139BB8 = -1;
                 D_80139BB4 = 0;
                 D_80139BC0 = 0;
-                func_800878D0(0xB);
+                Sound_PlaySE_800878D0(0xB);
             }
             break;
         case 0x8000:
             if (D_80139BAC_selLevel > 0) {
                 D_80139BAC_selLevel--;
                 D_80139BC0 = 0;
-                func_800878D0(0);
+                Sound_PlaySE_800878D0(0);
             } else if (D_80139BA4_selEra != 0) {
                 D_80139BB4 = 0;
                 D_80139BB8 = 1;
                 D_80139BC0 = 0;
-                func_800878D0(0xB);
+                Sound_PlaySE_800878D0(0xB);
             }
             break;
         case 4:
@@ -299,7 +299,7 @@ draw:
                 D_80139BB4 = 0;
                 D_80139BB8 = 1;
                 D_80139BC0 = 0;
-                func_800878D0(0xB);
+                Sound_PlaySE_800878D0(0xB);
             }
             break;
         case 8:
@@ -307,7 +307,7 @@ draw:
                 D_80139BB8 = -1;
                 D_80139BB4 = 0;
                 D_80139BC0 = 0;
-                func_800878D0(0xB);
+                Sound_PlaySE_800878D0(0xB);
             }
             break;
         case 0x100:

@@ -42,7 +42,7 @@ extern s8 D_800EC392;
 extern u8 D_800E69D6;
 
 extern void func_80049534(PlayerState *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8004AF98(s32);
 extern void func_80047578(s32, s32, s32, s32);
 extern void func_80047484(s32, s32, s32, s32);
@@ -62,7 +62,7 @@ s32 func_8013F1AC(s32 arg0) {
         if (D_800EC2C4 < -0x180) {
             D_80141880.unk1F = 1;
             func_80049534(&D_80141880);
-            func_800878D0(4);
+            Sound_PlaySE_800878D0(4);
         }
     }
     if (D_80141880.unk1F != 0) {

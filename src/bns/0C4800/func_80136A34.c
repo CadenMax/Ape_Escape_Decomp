@@ -67,7 +67,7 @@ extern void func_801360F0(void);
 extern void func_801364EC(void);
 extern void func_8008C470(void);
 extern void func_80137974(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80138390(s32);
 extern void func_801383A8(s32, s32, u8 *, s32);
 extern void func_800286EC(s32);
@@ -114,11 +114,11 @@ void func_80136A34(void) {
         s18 = D_8013EB18;
         if (pad & 0x4000) {
             sel++;
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
         }
         if (pad & 0x1000) {
             sel--;
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
         }
         if (sel >= 6) {
             sel = (sel % 2) | 0x10;
@@ -165,13 +165,13 @@ void func_80136A34(void) {
         switch (sel) {
         case 0:
             if (pad & 0xA060) {
-                func_800878D0(0);
+                Sound_PlaySE_800878D0(0);
                 D_8013FC38.pl[0].flag ^= 1;
             }
             break;
         case 1:
             if (pad & 0xA060) {
-                func_800878D0(0);
+                Sound_PlaySE_800878D0(0);
                 D_8013FC38.pl[1].flag ^= 1;
             }
             break;
@@ -179,18 +179,18 @@ void func_80136A34(void) {
             if (pad & 0xA860) {
                 D_800F4410.unk142 ^= 1;
                 func_80087D3C(D_800F4410.unk142);
-                func_800878D0(0);
+                Sound_PlaySE_800878D0(0);
             }
             break;
         case 3:
             if (pad & 0x860) {
                 sel = 0x10;
-                func_800878D0(0);
+                Sound_PlaySE_800878D0(0);
             }
             break;
         case 4:
             if (pad & 0x860) {
-                func_800878D0(0xA5);
+                Sound_PlaySE_800878D0(0xA5);
                 return;
             }
             break;
@@ -198,12 +198,12 @@ void func_80136A34(void) {
             if (pad & 0x860) {
                 sel = 3;
                 func_8013609C();
-                func_800878D0(0x6C);
+                Sound_PlaySE_800878D0(0x6C);
             }
             break;
         case 17:
             if (pad & 0x860) {
-                func_800878D0(0xA5);
+                Sound_PlaySE_800878D0(0xA5);
                 sel = 3;
             }
             break;

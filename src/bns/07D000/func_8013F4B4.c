@@ -39,7 +39,7 @@ extern void func_80052884(Actor *);
 extern void func_8013E8C4(Actor *);
 extern void func_800558AC(Actor *, int);
 extern void func_8005687C(Actor *, s16, s16, s16, int);
-extern void func_800878D0(int);
+extern void Sound_PlaySE_800878D0(int);
 extern void func_8005746C(Actor *, s16, s16, s16);
 
 void func_8013F4B4(Actor *arg0) {
@@ -74,6 +74,6 @@ void func_8013F4B4(Actor *arg0) {
         func_8005687C(arg0, (s16)(arg0->unk24 - D_800EC2A0.unk24), (s16)(arg0->unk2C - D_800EC2A0.unk2C), 0, 0x1000);
         return;
     }
-    func_800878D0(0x67);
+    Sound_PlaySE_800878D0(0x67);
     func_8005746C(arg0, (s16)(sp->unk0 - arg0->unk24), (s16)(arg0->unk28 - sp->unk4), (s16)(sp->unk8 - arg0->unk2C));
 }

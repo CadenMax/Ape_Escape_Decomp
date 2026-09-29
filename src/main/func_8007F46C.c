@@ -24,7 +24,7 @@ extern Unk800EC2A0 D_800EC2A0;
 extern s32 D_800BF030;
 extern s32 D_800B2300[];
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8007F46C(void) {
     u32 pressed;
@@ -81,7 +81,7 @@ void func_8007F46C(void) {
                 D_800EC2A0.unk148 = 0x37A;
                 break;
             }
-            func_800878D0(0xD);
+            Sound_PlaySE_800878D0(0xD);
             D_800BF030 = 0;
             return;
         }

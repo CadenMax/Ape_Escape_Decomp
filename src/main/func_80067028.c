@@ -93,7 +93,7 @@ extern void func_800301BC(VECTOR *, SVECTOR *);
 extern void func_80048768(void);
 extern void func_8004B530(void);
 extern void func_80048450(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8001418C(s32, s32, s32);
 extern void func_8005E720(s32);
 extern void func_800663B8(void);
@@ -211,7 +211,7 @@ s32 func_80067028(void) {
     switch (s6 & 0xFF00) {
     case 0x600:
         func_80064268(0x2F);
-        func_800878D0(0x4A);
+        Sound_PlaySE_800878D0(0x4A);
         func_8001418C(0, 1, 5);
         goto r2;
     case 0xA00:
@@ -238,7 +238,7 @@ s32 func_80067028(void) {
         }
         func_8006BFE4();
         func_80064268(0x4B);
-        func_800878D0(0x42);
+        Sound_PlaySE_800878D0(0x42);
         func_800689CC(9);
         goto r1;
     case 0xB00:
@@ -268,16 +268,16 @@ s32 func_80067028(void) {
     case 0x300:
         func_8006C348(1);
         func_800689CC(0xB);
-        func_800878D0(0x34);
+        Sound_PlaySE_800878D0(0x34);
         break;
     case 0x200:
         func_8006C348(2);
         func_800689CC(0xB);
-        func_800878D0(0x33);
+        Sound_PlaySE_800878D0(0x33);
         break;
     case 0x400:
         func_8006C348(3);
-        func_800878D0(0x35);
+        Sound_PlaySE_800878D0(0x35);
         break;
     }
     {
@@ -342,7 +342,7 @@ s32 func_80067028(void) {
             D_800EC2A0.unk60 = scr->v10.vx;
             D_800EC2A0.unk64 = scr->v10.vz;
             if (s3 == 0) {
-                func_800878D0(0x5B);
+                Sound_PlaySE_800878D0(0x5B);
             }
             goto end;
         }
@@ -365,7 +365,7 @@ s32 func_80067028(void) {
             c->unk118 = a_g4;
             c->unk124 = a_g4;
             func_80064268(0x2B);
-            func_800878D0(0x5F);
+            Sound_PlaySE_800878D0(0x5F);
             goto end;
         default:
             c = &D_800EC2A0;
@@ -398,7 +398,7 @@ s32 func_80067028(void) {
                 c->unk118 = a_g6;
                 c->unk124 = a_g6;
                 func_80064268(0x1D);
-                func_800878D0(0x5F);
+                Sound_PlaySE_800878D0(0x5F);
             }
             code = 9;
             break;

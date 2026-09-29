@@ -19,7 +19,7 @@ typedef struct Big {
 } Big;
 
 extern Big D_800EC410;
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_80141CD4(Arg0 *arg0) {
     s16 idx;
@@ -28,7 +28,7 @@ s32 func_80141CD4(Arg0 *arg0) {
     idx = arg0->unk04;
     e = &D_800EC410.ptr[idx];
     if (e->unk32 == arg0->unk08) {
-        func_800878D0(0x78);
+        Sound_PlaySE_800878D0(0x78);
     }
     return 0;
 }

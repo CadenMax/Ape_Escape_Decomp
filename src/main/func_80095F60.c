@@ -91,7 +91,7 @@ extern s32 D_800DFEB8;
 extern s32 D_800DFEBC;
 
 extern void func_8008658C(Pair *);
-extern void func_800863BC(Pair);
+extern void Sound_SetVolume_800863BC(Pair);
 extern void func_8007ACC4(s32, s32);
 extern u16 func_80084AD4(void);
 
@@ -122,7 +122,7 @@ s32 func_80095F60(void) {
     }
     t.a = (D_800E00D8.unk14 >> 16) & 0xFF;
     t.b = D_800E00D8.unk14 >> 24;
-    func_800863BC(t);
+    Sound_SetVolume_800863BC(t);
     D_800EC410.unk8160 = D_800E00D8.unk710;
     D_800EC410.unk82D4 = D_800E00D8.unk714 >> 16;
     D_800EC410.unk82D5 = D_800E00D8.unk714;

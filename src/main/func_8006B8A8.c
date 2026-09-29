@@ -38,7 +38,7 @@ extern s16 D_800B4E50;
 extern void func_80079858(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void func_80069918(s32 arg0, void *arg1);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8006B8A8(void) {
     UnkStruct1F8003D4 *p = (UnkStruct1F8003D4 *)0x1F8003D4;
@@ -57,7 +57,7 @@ void func_8006B8A8(void) {
         sp18.vz = D_800EC2A0.unk2C;
         sp10 = sp18;
         func_80069918(0x100, &sp10);
-        func_800878D0(0x72);
+        Sound_PlaySE_800878D0(0x72);
         D_800BAE38.unk1 = 0;
         D_800BAE38.unk0 = D_800EC2A0.unk34 / 2;
         if (D_800BAE38.unk0 >= 0x15) {

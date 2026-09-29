@@ -48,7 +48,7 @@ extern s16 func_800A1B3C(s32, s32, s32);
 extern s16 func_800A1D88(void);
 extern void func_800A2110(s32);
 extern void func_800A21D4(s32, s32);
-extern void func_800A350C(s32);
+extern void Sound_StopAllSE_800A350C(s32);
 extern void func_800A2720(s16, s16);
 extern void func_8002E540(s32);
 extern void func_80087460(void);
@@ -81,7 +81,7 @@ s32 func_80086D84(s32 arg0) {
         return 0;
     }
     if (arg0 == 2) {
-        func_800A350C(1);
+        Sound_StopAllSE_800A350C(1);
         func_8002E540(0);
         ov = (Overlay *)0x80146000;
         D_800BF730.unk2 = -1;

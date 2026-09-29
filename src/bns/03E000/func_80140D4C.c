@@ -58,7 +58,7 @@ extern s32 func_80141034(Obj *);
 extern void func_80069918(s32, Obj *);
 extern void func_8006EF68(Obj *);
 extern void func_800702E4(Obj *, void *, s32, s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern u8 D_800B1E04[];
 
 static inline void set_y(Obj *o, s16 y) {
@@ -92,7 +92,7 @@ s32 func_80140D4C(Ctrl *ctrl) {
                 func_80069918(0x100, o);
                 func_8006EF68(o);
                 func_800702E4(o, D_800B1E04, 1, 0, 0);
-                func_800878D0(0x72);
+                Sound_PlaySE_800878D0(0x72);
             }
         }
         break;

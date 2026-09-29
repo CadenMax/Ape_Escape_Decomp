@@ -20,7 +20,7 @@ typedef struct State {
 extern Slot D_801452E0[];
 extern State D_80144BE8;
 extern void func_8013E098();
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013E81C(u8 *arg0, u8 arg1) {
     Slot *s;
@@ -36,7 +36,7 @@ void func_8013E81C(u8 *arg0, u8 arg1) {
             s->unk20 = arg0 + 0x7C;
             func_8013E098();
             if (D_80144BE8.unkF != 1 || s->unk15 != 0) {
-                func_800878D0(0x92);
+                Sound_PlaySE_800878D0(0x92);
             }
             return;
         }

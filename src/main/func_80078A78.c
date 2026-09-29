@@ -31,7 +31,7 @@ typedef struct {
 extern Game D_800EC410;
 extern State D_800F51E0;
 extern Msg D_800F4E70;
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8005E7C4(s32);
 extern void func_800956E0(s32, s32);
 extern void func_8005DDA8(s32);
@@ -52,7 +52,7 @@ void func_80078A78(s16 arg0) {
     } else {
         snd = 0x7A;
     }
-    func_800878D0(snd);
+    Sound_PlaySE_800878D0(snd);
     switch (arg0) {
     case 1:
         func_8005E7C4(1);
@@ -87,7 +87,7 @@ void func_80078A78(s16 arg0) {
                 if (D_800EC410.unk8144 > 100) {
                     D_800EC410.unk8144 = 100;
                 }
-                func_800878D0(0xD);
+                Sound_PlaySE_800878D0(0xD);
                 func_800956E0(0, 1);
             }
             D_800EC410.unk8170 = n;

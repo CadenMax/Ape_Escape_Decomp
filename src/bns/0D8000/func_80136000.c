@@ -40,7 +40,7 @@ extern s32 func_80137470(void);
 extern s16 D_80136CF4;
 typedef struct { u8 pad[0x158]; s32 unk158; s32 unk15C; s32 unk160; } Input;
 extern Input D_800E53E0;
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013690C(void);
 extern Main D_800EC410;
 extern Unk8 D_80136CE0;
@@ -114,7 +114,7 @@ s32 func_80136000(void) {
             D_80136CF4 = 0x1E;
         }
         if (D_80136CF2 == 1 && (D_800E53E0.unk160 & D_800E53E0.unk158 & 0x860)) {
-            func_800878D0(2);
+            Sound_PlaySE_800878D0(2);
             D_80136CF2 = 2;
             D_80136CF4 = 0;
         }

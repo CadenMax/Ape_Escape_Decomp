@@ -27,7 +27,7 @@ extern u8 D_80143850[];
 extern void *func_800A3820(void *, int, int);
 extern void func_800702E4(Rect *, void *, int, int, Rect *);
 extern void func_8013DE24(Rect *);
-extern void func_800878D0(int);
+extern void Sound_PlaySE_800878D0(int);
 
 void func_80140A90(Entity *ent, int arg1, int arg2) {
     Rect sp18;
@@ -49,6 +49,6 @@ void func_80140A90(Entity *ent, int arg1, int arg2) {
     func_800702E4(&sp20, D_80143850, 1, 0, &sp18);
     func_8013DE24(&sp20);
     func_8013DE24(&sp20);
-    func_800878D0(0x27);
-    func_800878D0(0x28);
+    Sound_PlaySE_800878D0(0x27);
+    Sound_PlaySE_800878D0(0x28);
 }

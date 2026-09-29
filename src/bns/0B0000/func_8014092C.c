@@ -8,7 +8,7 @@ typedef struct Actor {
 extern void func_801406F8(s32);
 extern void func_8014081C(void);
 extern void func_800702E4(void *, void *, s32, s32, void *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern u8 D_80144BF4;
 extern u8 D_80143F18[];
 extern u8 D_80144460[];
@@ -25,6 +25,6 @@ void func_8014092C(void) {
     sp[0] = 0;
     sp[2] = 0xEB8;
     func_800702E4(sp, D_80143F18, 1, 0, p + 0x60);
-    func_800878D0(0x81);
-    func_800878D0(0x82);
+    Sound_PlaySE_800878D0(0x81);
+    Sound_PlaySE_800878D0(0x82);
 }

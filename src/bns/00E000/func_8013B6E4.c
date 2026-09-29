@@ -20,7 +20,7 @@ extern s16 D_8013C5D2;
 extern s16 D_8013C560[];
 extern s32 D_800E5548;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_8013B6E4(void) {
     s32 i;
@@ -35,11 +35,11 @@ s32 func_8013B6E4(void) {
     }
     m = D_800E53E0.unk160 & D_800E53E0.unk158;
     if (m & 0x800) {
-        func_800878D0(2);
+        Sound_PlaySE_800878D0(2);
         return 1;
     }
     if (m & 0x60) {
-        func_800878D0(3);
+        Sound_PlaySE_800878D0(3);
         D_8013C5E0[D_8013C5CA] = D_8013C570[D_8013C5C8 + D_8013C5CE];
         if (++D_8013C5CA >= 5) {
             D_8013C5CA = 4;
@@ -50,14 +50,14 @@ s32 func_8013B6E4(void) {
             D_8013C5F0[0] = 4;
         }
     } else if (m & 0x80) {
-        func_800878D0(1);
+        Sound_PlaySE_800878D0(1);
         D_8013C5E0[D_8013C5CA] = 0xEF;
         if (--D_8013C5CA < 0) {
             D_8013C5CA = 0;
         }
         D_8013C5F0[4] = 4;
     } else if (m & 0x8) {
-        func_800878D0(0xB);
+        Sound_PlaySE_800878D0(0xB);
         D_8013C5F0[3] = 4;
         switch (D_8013C5CC) {
         case 0:
@@ -101,7 +101,7 @@ s32 func_8013B6E4(void) {
             break;
         }
     } else if (m & 0x4) {
-        func_800878D0(0xB);
+        Sound_PlaySE_800878D0(0xB);
         D_8013C5F0[2] = 4;
         switch (D_8013C5CC) {
         case 2:
@@ -146,25 +146,25 @@ s32 func_8013B6E4(void) {
         }
     }
     if (D_800E5548 == 0x1000) {
-        func_800878D0(0);
+        Sound_PlaySE_800878D0(0);
         if ((D_8013C5C8 -= D_8013C5D2) < 0) {
             D_8013C5C8 += D_8013C5D0;
         }
     }
     if (D_800E5548 == 0x4000) {
-        func_800878D0(0);
+        Sound_PlaySE_800878D0(0);
         if ((D_8013C5C8 += D_8013C5D2) >= D_8013C5D0) {
             D_8013C5C8 -= D_8013C5D0;
         }
     }
     if (D_800E5548 == 0x2000) {
-        func_800878D0(0);
+        Sound_PlaySE_800878D0(0);
         if (++D_8013C5C8 >= D_8013C5D0) {
             D_8013C5C8 = 0;
         }
     }
     if (D_800E5548 == 0x8000) {
-        func_800878D0(0);
+        Sound_PlaySE_800878D0(0);
         if (--D_8013C5C8 < 0) {
             D_8013C5C8 = D_8013C5D0 - 1;
         }

@@ -9,11 +9,11 @@ typedef struct {
 } Struct800BF730;
 
 extern Struct800BF730 D_800BF730;
-extern s32 func_800863BC(s16 arg0, s16 arg1);
+extern s32 Sound_SetVolume_800863BC(s16 arg0, s16 arg1);
 
 s32 func_800865D4(void) {
     D_800BF730.unk10 = D_800BF730.unk14;
     D_800BF730.unkE = D_800BF730.unk12;
-    func_800863BC(D_800BF730.unk14, D_800BF730.unk12);
+    Sound_SetVolume_800863BC(D_800BF730.unk14, D_800BF730.unk12);
     return 0;
 }

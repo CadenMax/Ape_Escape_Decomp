@@ -23,7 +23,7 @@ extern u8 D_80144AEC[];
 extern u16 D_800AE9D0;
 
 extern void func_800702E4(Vec3s *, u8 *, s32, s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80069918(s32, Vec3s *);
 
 void func_80140C54(Actor *arg0) {
@@ -51,7 +51,7 @@ void func_80140C54(Actor *arg0) {
     if (arg0->unkC9 % 18 == 0) {
         sp18.y -= 0x20;
         func_800702E4(&sp18, &D_80144AEC[0xA8], 1, 0, 0);
-        func_800878D0(9);
+        Sound_PlaySE_800878D0(9);
     }
     if (arg0->unkC9 < 8U) {
         func_800702E4(&sp18, &D_80144AEC[0xFC], 1, 0, 0);

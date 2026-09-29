@@ -57,7 +57,7 @@ extern Unk800EC2A0 D_800EC2A0;
 extern Unk800EC410 D_800EC410;
 extern Entity *D_800B4E00;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80048768(void);
 extern void func_80048450(void);
 extern void func_8004B530(void);
@@ -79,7 +79,7 @@ void func_80048474(Actor *arg0) {
             func_80048450();
             arg0->unk38 = arg0->unk4;
             func_80048768();
-            func_800878D0(5);
+            Sound_PlaySE_800878D0(5);
         }
     } else if (func_8004D124() == 0) {
         if (D_800E53E0.unk158 & D_800E53E0.unk160 & 1) {
@@ -140,7 +140,7 @@ void func_80048474(Actor *arg0) {
                 if (ent->unk32 < 0xF) {
                     func_80047674(ent);
                     ent->unk81 = 0;
-                    func_800878D0(4);
+                    Sound_PlaySE_800878D0(4);
                 }
             }
         }

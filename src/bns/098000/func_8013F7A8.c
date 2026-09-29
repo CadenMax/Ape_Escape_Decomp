@@ -75,7 +75,7 @@ extern void func_800553EC(Actor *, s32);
 extern void func_80052058(Actor *, s32);
 extern void func_80055424(Actor *, s32);
 extern void func_8013F490(Actor *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80069918(s32, Vec3s *);
 extern void func_800702E4(Vec3s *, void *, s32, s32, void *);
 extern void func_80055510(Actor *);
@@ -148,7 +148,7 @@ void func_8013F7A8(Actor *arg0) {
             func_80055424(arg0, 0xB2);
             func_8013F490(arg0);
             D_80140D50 = 1;
-            func_800878D0(0x79);
+            Sound_PlaySE_800878D0(0x79);
             for (i = 0; i < 32; i++) {
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
                 v.x = arg0->unk24 + (((D_800AE9D0 >> 8) - 0x80) * 2);
@@ -202,7 +202,7 @@ void func_8013F7A8(Actor *arg0) {
             v.y = arg0->unk28 - 0x20;
             v.z = arg0->unk2C;
             func_800702E4(&v, D_800B1DB0, 1, 0, 0);
-            func_800878D0(0x79);
+            Sound_PlaySE_800878D0(0x79);
         }
         if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             func_8013E7A0();

@@ -7,11 +7,11 @@ typedef struct Struct800E6990 {
 
 extern Struct800E6990 D_800E6990;
 extern s32 func_8005AB8C(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8004B4D8(void) {
     if ((D_800E6990.unk46 != 1) && (func_8005AB8C() == 0)) {
         D_800E6990.unk46 = 1;
-        func_800878D0(4);
+        Sound_PlaySE_800878D0(4);
     }
 }

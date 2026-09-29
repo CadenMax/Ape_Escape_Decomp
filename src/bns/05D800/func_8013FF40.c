@@ -37,7 +37,7 @@ typedef struct Big {
 
 extern Big D_800EC410;
 
-extern void func_800878D0(s32, Ent *);
+extern void Sound_PlaySE_800878D0(s32, Ent *);
 extern void func_8004D3BC(s32);
 
 s32 func_8013FF40(Arg *arg0) {
@@ -57,7 +57,7 @@ s32 func_8013FF40(Arg *arg0) {
         if (D_800EC410.unk8158 == 0) {
             ent->unk18 = (u16) ((ent->unk18 & 0xFFF0) | 2);
             arg0->unk2 = 2;
-            func_800878D0(0x9C, ent);
+            Sound_PlaySE_800878D0(0x9C, ent);
             temp = arg0->unkE;
             if (temp > 0) {
                 func_8004D3BC(temp - 1);

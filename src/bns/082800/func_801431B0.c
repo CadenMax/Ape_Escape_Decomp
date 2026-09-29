@@ -38,7 +38,7 @@ extern void func_80014AA4(s16 *, s16 *, s32, s32);
 extern void func_80015524(Entity *, s32);
 extern void func_80016A80(Entity *);
 extern void func_80017CF4(void *, u8 *, Entity *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8006B450(s16, s16, s16);
 extern void func_80069918(s32, s16 *);
 extern void func_8006D5A8(s16 *);
@@ -90,7 +90,7 @@ void func_801431B0(s32 arg0) {
     func_80016A80(e);
     func_80017CF4(D_800EC418, D_800E7DC0, e);
     if (e->unk8E <= 0) {
-        func_800878D0(0x79);
+        Sound_PlaySE_800878D0(0x79);
         func_8006B450(e->unk1C, e->unk1E, e->unk20);
         func_8014283C();
         return;

@@ -44,7 +44,7 @@ extern s32 D_800B4E04;
 extern Struct800E6990 D_800E6990;
 extern Struct800E53E0 D_800E53E0;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s16 func_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_80046360(s32 arg0, s32 arg1);
 extern void func_80049614(Actor *, s32);
@@ -80,7 +80,7 @@ void func_8004877C(Actor *arg0) {
                 func_8004B530();
                 D_800E6990.unk32 = 0;
                 func_80046998(3, 0xC8, -0x3C);
-                func_800878D0(4);
+                Sound_PlaySE_800878D0(4);
                 func_80047F00();
                 func_80048D30(arg0, &sp->unk10, 0x333);
                 arg0->unk40 = func_80046360(-(s16)sp->unk40, -(s16)sp->unk44);
@@ -93,7 +93,7 @@ void func_8004877C(Actor *arg0) {
         case 1:
             func_80048768();
             func_80046998(3, 0xC8, -0x3C);
-            func_800878D0(5);
+            Sound_PlaySE_800878D0(5);
             break;
         case 2:
             func_80046990();

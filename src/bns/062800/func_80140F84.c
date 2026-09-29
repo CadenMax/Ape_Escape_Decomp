@@ -59,7 +59,7 @@ extern void func_80140EE0(Actor *);
 extern void func_80140B40(Actor *);
 extern s32 func_800558AC(Actor *, s32);
 extern void func_80140C54(Actor *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80140088(Actor *, s32);
 extern void func_80051DEC(Actor *);
 extern s32 func_80140358(Actor *);
@@ -118,7 +118,7 @@ void func_80140F84(Actor *arg0) {
             arg0->unkE0 |= 0x4000000;
             func_80140C54(arg0);
             D_80145D20 = 0;
-            func_800878D0(8);
+            Sound_PlaySE_800878D0(8);
         }
         break;
     case 10:
@@ -129,7 +129,7 @@ void func_80140F84(Actor *arg0) {
             arg0->unkC8 = 15;
             arg0->unkE0 &= ~0x4000000;
             func_80051DEC(arg0);
-            func_800878D0(0xC);
+            Sound_PlaySE_800878D0(0xC);
         }
         break;
     case 2:
@@ -148,7 +148,7 @@ void func_80140F84(Actor *arg0) {
                 arg0->unk7F = 2;
                 arg0->unk5C = arg0->unk88[arg0->unk7F].unk0;
                 D_80145D38 = t;
-                func_800878D0(9);
+                Sound_PlaySE_800878D0(9);
             }
         } else if (arg0->unkC9 == 0 || --arg0->unkC9 == 0) {
             func_80140088(arg0, arg0->unk5C == arg0->unk88[arg0->unk7F].unk2);
@@ -258,7 +258,7 @@ void func_80140F84(Actor *arg0) {
     case 4:
         if (arg0->unk5C == arg0->unk88[arg0->unk7F].unk0 + 0x30) {
             func_800553EC(arg0, 2);
-            func_800878D0(0x79);
+            Sound_PlaySE_800878D0(0x79);
             for (i = 0; i < 36; i++) {
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
                 v.x = arg0->unk24 + (((D_800AE9D0 >> 8) - 0x80) * 8);

@@ -6,11 +6,11 @@ typedef struct Unk800E6990 {
 } Unk800E6990;
 
 extern Unk800E6990 D_800E6990;
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 void func_8004B530(void) {
     if (D_800E6990.unk46 != 0) {
         D_800E6990.unk46 = 0;
-        func_800878D0(5);
+        Sound_PlaySE_800878D0(5);
     }
 }

@@ -88,7 +88,7 @@ extern u8 D_80144014[];
 extern u8 D_80143F00[];
 
 extern void func_80142C40(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_801408AC(s32, s32);
 extern void func_8013F930(void);
 extern void func_80048A20(s32);
@@ -173,7 +173,7 @@ void func_80140A60(void) {
     switch (D_80144BE8.unkC) {
     case 1:
         if (++D_80144BE8.unk10 < 0x30 && (*(volatile u16 *)&D_80144BE8.unk10 & 7) == 0) {
-            func_800878D0(0x6A);
+            Sound_PlaySE_800878D0(0x6A);
         }
         if (D_80144BE8.unk6 == 0) {
             func_801408AC(0x1E, 0xA);
@@ -181,8 +181,8 @@ void func_80140A60(void) {
         if (D_80144BE8.unk10 == 0x32) {
             func_8013F930();
             func_80048A20(1);
-            func_800878D0(0xC);
-            func_800878D0(0x80);
+            Sound_PlaySE_800878D0(0xC);
+            Sound_PlaySE_800878D0(0x80);
         }
         break;
     case 0:
@@ -207,21 +207,21 @@ void func_80140A60(void) {
             case 0:
                 func_801406F8(D_80144BE8.unk17 + 3);
                 D_80144BE8.unkC = 4;
-                func_800878D0(0x74);
-                func_800878D0(0x8E);
+                Sound_PlaySE_800878D0(0x74);
+                Sound_PlaySE_800878D0(0x8E);
                 break;
             case 1:
                 func_801406F8(D_80144BE8.unk17 + 5);
                 D_80144BE8.unk7 = 1;
                 D_80144BE8.unkC = 6;
                 D_80144BE8.unk10 = 0;
-                func_800878D0(0x74);
-                func_800878D0(0x8E);
+                Sound_PlaySE_800878D0(0x74);
+                Sound_PlaySE_800878D0(0x8E);
                 break;
             case 2:
                 func_801406F8(2);
                 D_80144BE8.unkC = 3;
-                func_800878D0(0x82);
+                Sound_PlaySE_800878D0(0x82);
                 break;
             case 3:
                 func_8014092C();
@@ -240,7 +240,7 @@ void func_80140A60(void) {
             func_801408AC(0x46, 0x1E);
         }
         if (D_80144BE8.unk10 < 0x30 && (*(volatile u16 *)&D_80144BE8.unk10 & 7) == 0) {
-            func_800878D0(0x6A);
+            Sound_PlaySE_800878D0(0x6A);
         }
         if (D_80144BF8 == 0x1E) {
             func_8013F964();
@@ -274,9 +274,9 @@ void func_80140A60(void) {
             v->vz = 0xADC;
             func_8013D4A4(v);
             func_80048A20(2);
-            func_800878D0(0x80);
-            func_800878D0(0x79);
-            func_800878D0(0x60);
+            Sound_PlaySE_800878D0(0x80);
+            Sound_PlaySE_800878D0(0x79);
+            Sound_PlaySE_800878D0(0x60);
             func_8013D9DC();
         }
         if (D_80144BE8.unk10 >= 0x35) {
@@ -311,7 +311,7 @@ void func_80140A60(void) {
             D_80144BE8.unk1C = ((RND() >> 8) & 7) + 9;
         }
         if (!(D_80144BE8.unk10 & 1)) {
-            func_800878D0(0x58);
+            Sound_PlaySE_800878D0(0x58);
         }
         if (D_80144BE8.unk6 == 0) {
             D_80144BE8.unkC = 7;
@@ -331,7 +331,7 @@ void func_80140A60(void) {
             v->vy = pv7->vy + (((u16)RND() >> 8) - 0x80) * 4;
             v->vz = pv7->vz + (((u16)RND() >> 8) - 0x80) * 4;
             func_8013E4D0(v, pv7);
-            func_800878D0(0x77);
+            Sound_PlaySE_800878D0(0x77);
         }
         if (D_80144BE8.unk10 == 0) {
             D_80144BE8.unkC = 8;
@@ -382,13 +382,13 @@ void func_80140A60(void) {
             s28.vz = D_800EC2A0.unk2C - s18.vz;
             s20 = s28;
             func_800702E4(&s18, D_80144014, 1, 0, &s20);
-            func_800878D0(0x82);
-            func_800878D0(0xBA);
+            Sound_PlaySE_800878D0(0x82);
+            Sound_PlaySE_800878D0(0xBA);
             func_8013F78C(&D_80144460[1], 0x1E, -0x94, -0x1E);
             func_8013F78C(&D_80144460[2], -0x19, -0x41, -0x28);
             func_8013F78C(&D_80144460[5], 0x1C, -0x6E, -0x3C);
             func_8013F78C(&D_80144460[6], -0x24, -0x50, -0xC);
-            func_800878D0(0x79);
+            Sound_PlaySE_800878D0(0x79);
             D_80144BE8.unk10 = 0x3C;
             D_80144BE8.unkC = 0xE;
             p0 = D_80144460;
@@ -416,8 +416,8 @@ void func_80140A60(void) {
             s38.vz = D_800EC2A0.unk2C - s28.vz;
             s30 = s38;
             func_800702E4(&s28, D_80144014, 1, 0, &s30);
-            func_800878D0(0x82);
-            func_800878D0(0xBA);
+            Sound_PlaySE_800878D0(0x82);
+            Sound_PlaySE_800878D0(0xBA);
             D_801444A4 = 0xC8;
             func_80141F70();
         }
@@ -467,7 +467,7 @@ void func_80140A60(void) {
                     func_8006974C(0xCD, v, D_80143F00, 0);
                 }
                 func_80048A20(2);
-                func_800878D0(0xBA);
+                Sound_PlaySE_800878D0(0xBA);
                 func_8013D9DC();
                 if ((u32)(D_80144BE8.unkC - 0xD) >= 2 && D_80144460[3].unk8C == 0 && D_80144460[4].unk8C == 0) {
                     D_80144BE8.unkC = 0xD;
@@ -520,7 +520,7 @@ void func_80140A60(void) {
                     D_80144BE8.unkD = 0xC;
                     func_80069918(0x109, &o->unk7C);
                     func_80048A20(0);
-                    func_800878D0(0x60);
+                    Sound_PlaySE_800878D0(0x60);
                     func_8013D9DC();
                 } else {
                     func_800A3820(&s28, 0, 8);
@@ -541,14 +541,14 @@ void func_80140A60(void) {
                     s30.vz = D_800EC2A0.unk2C - s20.vz;
                     s28 = s30;
                     func_800702E4(&s20, D_80144014, 1, 0, &s28);
-                    func_800878D0(0x4D);
-                    func_800878D0(0x82);
+                    Sound_PlaySE_800878D0(0x4D);
+                    Sound_PlaySE_800878D0(0x82);
                     func_80140630(0x32);
                     func_8013D9DC();
                     if (--o->unk8E == 0) {
                         func_80072078(&q->x);
                         func_8013F78C(o, i * -0x28 + 0x14, -0x50, -8);
-                        func_800878D0(0x79);
+                        Sound_PlaySE_800878D0(0x79);
                     }
                 }
             }

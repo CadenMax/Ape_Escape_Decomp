@@ -43,7 +43,7 @@ typedef struct Globals {
 
 extern Globals D_800EC410;
 extern StructD *D_800B4E24;
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_80141538(EntityA *arg0) {
     StructB *sp;
@@ -64,7 +64,7 @@ s32 func_80141538(EntityA *arg0) {
         if (sp->unk8 < arg0->unk6) {
             arg0->unk6 = sp->unk8;
             arg0->state = 2;
-            func_800878D0(0x81);
+            Sound_PlaySE_800878D0(0x81);
         }
         t = sp->unk26 - arg0->unk6;
         sp->unk2 = t;

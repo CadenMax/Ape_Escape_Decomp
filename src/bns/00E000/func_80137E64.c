@@ -24,7 +24,7 @@ extern s32 func_8013A418(void);
 extern s32 func_80139F20(void);
 extern void func_8013784C(s32, s32);
 extern void func_80010000(s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80095F60(void);
 extern void func_801391C8(void);
 extern void func_8001078C(s16 *);
@@ -62,7 +62,7 @@ s32 func_80137E64(void) {
         func_80139A54(4);
         func_80139A80();
         if (D_800E3940[2] == 4 && func_8013A418() != 0) {
-            func_800878D0(3);
+            Sound_PlaySE_800878D0(3);
             return -4;
         }
         break;
@@ -110,11 +110,11 @@ s32 func_80137E64(void) {
         if (r == 0) {
             break;
         }
-        func_800878D0(3);
+        Sound_PlaySE_800878D0(3);
         if (D_8013AF7E != 0x29) {
             goto L1;
         }
-        func_800878D0(3);
+        Sound_PlaySE_800878D0(3);
         return -4;
     case 5:
         func_8014019C();

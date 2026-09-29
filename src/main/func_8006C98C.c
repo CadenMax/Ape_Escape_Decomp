@@ -28,7 +28,7 @@ extern s32 D_800EC300;
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void func_80069918(s32 arg0, void *arg1);
 extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
-extern void func_800878D0(s32 arg0);
+extern void Sound_PlaySE_800878D0(s32 arg0);
 extern void func_80070BD0(void *arg0, u8 arg1, s32 arg2, s32 arg3);
 
 void func_8006C98C(void) {
@@ -46,8 +46,8 @@ void func_8006C98C(void) {
     D_800BAE20.vz = D_800EC2A0.unk2C + ((D_800AE9D0 >> 8) - 0x80) / 4;
     p = &D_800B4E48;
     if (t == 29) {
-        func_800878D0(8);
-        func_800878D0(9);
+        Sound_PlaySE_800878D0(8);
+        Sound_PlaySE_800878D0(9);
     }
     if (t >= 17 && t <= 29) {
         for (i = 0; i < 2; i++) {
@@ -76,15 +76,15 @@ void func_8006C98C(void) {
     if (t == 10) {
         func_8006EDD8(p, 1, 0xF0, 0);
         func_800702E4(p, &D_800B1B18, 1, 4, 0);
-        func_800878D0(0xC);
+        Sound_PlaySE_800878D0(0xC);
     }
     if (t == 6) {
         for (i = 0; i < 40; i++) {
             func_80069918(0x29, p);
         }
-        func_800878D0(0xB);
+        Sound_PlaySE_800878D0(0xB);
     }
     if (t == 1) {
-        func_800878D0(10);
+        Sound_PlaySE_800878D0(10);
     }
 }

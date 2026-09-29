@@ -33,7 +33,7 @@ extern s8 D_800B02E0[];
 extern Unk800A5AF0 D_800A5AF0;
 extern s32 D_800F4DE0;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8005F7A0(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void func_800207D4(void *, void *, void *, void *);
@@ -58,7 +58,7 @@ s32 func_8005FDA0(void) {
             D_800F4E70.unk3 = 3;
             D_800F4E70.unk2--;
             if (D_800F4E70.unk2 != 0) {
-                func_800878D0(0x7A);
+                Sound_PlaySE_800878D0(0x7A);
             }
         }
     }

@@ -9,7 +9,9 @@ typedef struct {
 
 extern Struct800B2DC8 D_800B2DC8[];
 
-s32 func_80088620(s32 arg0, s32 *arg1, s32 *arg2) {
+/* Reads fields +2 and +4 of SE table entry `id`; the Sound Test prints them
+ * as "B[n] No[n]" (probably bank and number within it). */
+s32 Sound_GetSEInfo_80088620(s32 arg0, s32 *arg1, s32 *arg2) {
     *arg1 = (s32) D_800B2DC8[arg0].unk2;
     *arg2 = (s32) D_800B2DC8[arg0].unk4;
     return 0;

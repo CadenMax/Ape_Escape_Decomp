@@ -11,7 +11,7 @@ typedef struct Unk800E6990 {
 
 extern Unk800E6990 D_800E6990;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_8005DCA8(void);
 extern s32 func_8005AB20(void);
 extern void func_800489AC(void);
@@ -23,6 +23,6 @@ void func_800483B8(void) {
             return;
         }
         D_800E6990.unk32 = 1;
-        func_800878D0(4);
+        Sound_PlaySE_800878D0(4);
     }
 }

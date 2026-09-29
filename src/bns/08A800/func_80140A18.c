@@ -20,7 +20,7 @@ typedef struct Entity {
 } Entity;
 
 extern void func_80140948(Entity *arg0, s32 arg1);
-extern void func_800878D0(s32 arg0);
+extern void Sound_PlaySE_800878D0(s32 arg0);
 
 void func_80140A18(Entity *arg0) {
     arg0->unk71 = 0xF;
@@ -31,6 +31,6 @@ void func_80140A18(Entity *arg0) {
     arg0->unk73 = 1;
     arg0->unkB0 = 0;
     func_80140948(arg0, 9);
-    func_800878D0(0x8C);
-    func_800878D0(0x4D);
+    Sound_PlaySE_800878D0(0x8C);
+    Sound_PlaySE_800878D0(0x4D);
 }

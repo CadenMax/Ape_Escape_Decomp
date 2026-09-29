@@ -28,7 +28,7 @@ extern struct BigThing {
     Sub *unk8214;
 } D_800EC410;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern s16 func_80092404(Actor *, Sub *);
 extern void func_80091CE4(s32, s32, s32);
 
@@ -39,7 +39,7 @@ s32 func_80141084(Actor *a) {
 
     if (a->unk2 == 1) {
         if (a->unk16 == 0) {
-            func_800878D0(0xB8);
+            Sound_PlaySE_800878D0(0xB8);
         }
         a->unk16 += a->unkE;
         if (a->unkA < a->unk16) {

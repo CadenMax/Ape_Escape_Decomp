@@ -34,7 +34,7 @@ extern s16 D_80137838;
 extern s32 D_80137830;
 extern s16 D_8013783C;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_80136D00(void) {
     TSprt *p;
@@ -100,20 +100,20 @@ s32 func_80136D00(void) {
         }
         btn = D_800E53E0.unk160 & D_800E53E0.unk158;
         if (btn & 0x860) {
-            func_800878D0(2);
+            Sound_PlaySE_800878D0(2);
             if (D_8013786C == 0) {
                 D_80137830 = 2;
             } else if (D_8013786C == sel) {
                 D_80137830 = sel;
             }
         } else if (btn & 0x1000) {
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
             if (--D_8013786C < 0) {
                 D_8013786C = sel;
             }
             D_8013783C = 0;
         } else if (btn & 0x4000) {
-            func_800878D0(0);
+            Sound_PlaySE_800878D0(0);
             if (++D_8013786C >= 2) {
                 D_8013786C = 0;
             }

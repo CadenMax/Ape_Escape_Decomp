@@ -95,7 +95,7 @@ extern void func_80072214(s32);
 extern void func_8013D364(SVECTOR *);
 extern void func_80048A20(s32);
 extern void func_8006B450(s32, s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80072078(s32 *);
 extern void func_80071EA4(s32, s32 *, Obj *);
 extern void func_8013D89C(void);
@@ -314,8 +314,8 @@ void func_80140FFC(void) {
             o->unk90 = 0x78;
             o->unk9C = -v10.vx / 48;
             o->unk9E = -v10.vz / 48;
-            func_800878D0(0xB3);
-            func_800878D0(0x6C);
+            Sound_PlaySE_800878D0(0xB3);
+            Sound_PlaySE_800878D0(0x6C);
             if (--o->unk7E == 0) {
                 o->unk7C = 0;
                 func_80072078(&o->unk24);
@@ -335,8 +335,8 @@ void func_80140FFC(void) {
             o->unk90 = 0x18;
             o->unk9C = -v10.vx / 32;
             o->unk9E = -v10.vz / 32;
-            func_800878D0(0x60);
-            func_800878D0(0x69);
+            Sound_PlaySE_800878D0(0x60);
+            Sound_PlaySE_800878D0(0x69);
             func_801407E4(&D_80142318, 0x20);
             if (o->unk92 != 0) {
                 o->unk92 -= 2;

@@ -21,7 +21,7 @@ typedef struct {
 
 extern Effect D_80140D00[];
 extern Source D_800EC2A0;
-extern void func_800878D0(s32, s32, Source *, s32);
+extern void Sound_PlaySE_800878D0(s32, s32, Source *, s32);
 
 void func_8013E8E4(void) {
     s32 i = 3;
@@ -40,7 +40,7 @@ void func_8013E8E4(void) {
             p->unk2 = src->unk28 - 0x40;
             p->unk4 = src->unk2C;
             p->unk8 = alpha;
-            func_800878D0(0x18, i, src, flag);
+            Sound_PlaySE_800878D0(0x18, i, src, flag);
             return;
         }
         p++;

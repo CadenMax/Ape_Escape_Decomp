@@ -18,7 +18,7 @@ typedef struct Unk80142940 {
 extern Unk80142940 D_80142940[4];
 extern u16 D_800AE9D0;
 
-extern void func_800878D0(s32 arg0);
+extern void Sound_PlaySE_800878D0(s32 arg0);
 
 s32 func_80140020(void) {
     Unk80142940 *p;
@@ -39,7 +39,7 @@ s32 func_80140020(void) {
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             p->unk14 = (D_800AE9D0 >> 4) & 0xFF0;
             p->unk0 = 0;
-            func_800878D0(0x8E);
+            Sound_PlaySE_800878D0(0x8E);
             return 0;
         }
     }

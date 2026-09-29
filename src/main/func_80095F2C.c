@@ -94,7 +94,7 @@ extern s32 D_800DFEB8;
 extern s32 D_800DFEBC;
 
 extern void func_8008658C(Pair *);
-extern void func_800863BC(Pair);
+extern void Sound_SetVolume_800863BC(Pair);
 extern void func_8007ACC4(s32, s32);
 extern u16 func_80084AD4(void);
 

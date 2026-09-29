@@ -16,7 +16,7 @@ extern u16 D_800AE9D0;
 
 extern void func_8005B8A0(s32, s32, s32);
 extern void func_80142924(s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80069918(s32, SVECTOR *);
 
 void func_801425EC(void) {
@@ -57,7 +57,7 @@ void func_801425EC(void) {
                     }
                     break;
                 }
-                func_800878D0(0x6C);
+                Sound_PlaySE_800878D0(0x6C);
             } else {
                 func_8005B8A0(9, i + 1, e->t1 & 1);
                 for (k = 0; k < 4; k++) {

@@ -37,7 +37,7 @@ typedef struct BigStruct {
 
 extern BigStruct D_800EC410;
 extern StructC *D_800B4E24;
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_80140BF4(StructA *arg0) {
     StructB *sp;
@@ -49,7 +49,7 @@ s32 func_80140BF4(StructA *arg0) {
         if ((s16) arg0->unk6 > sp->unkA * 2) {
             arg0->unk6 = sp->unkA * 2;
             arg0->unk2 = 2;
-            func_800878D0(0x80);
+            Sound_PlaySE_800878D0(0x80);
         }
         temp = sp->unk28 + arg0->unk6;
         sp->unk4 = temp;

@@ -50,7 +50,7 @@ extern Ctx D_800EC410;
 extern EntC *D_800B4E24;
 
 extern void func_8002FCE0(SVECTOR *arg0, s32 arg1);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_801409F8(Entity *arg0) {
     SVECTOR sp10;
@@ -68,7 +68,7 @@ s32 func_801409F8(Entity *arg0) {
     case 5:
         arg0->unk06 += arg0->unk08;
         if ((s16)arg0->unk06 == arg0->unk08 * 3) {
-            func_800878D0(0xB7);
+            Sound_PlaySE_800878D0(0xB7);
         }
         if ((s16)arg0->unk06 > 0x400) {
             arg0->unk06 = 0x400;

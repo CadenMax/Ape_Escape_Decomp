@@ -54,7 +54,7 @@ extern void func_8008EDDC(Thing *, s16, s32);
 extern void func_80087AF8(s32, Thing *);
 extern void func_80090F34(s32, s32, s32, s32);
 extern void func_80090310(Arg *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_801414A0(Arg *);
 
 s32 func_8008FD10(s16 idx, Arg *other) {
@@ -177,7 +177,7 @@ s32 func_8008FD10(s16 idx, Arg *other) {
         func_8008FD10(s->unkC, s);
         s->unk2 = 2;
         if (D_800EC410.unk812E == 0x10) {
-            func_800878D0(0xB0);
+            Sound_PlaySE_800878D0(0xB0);
         }
         break;
     case 25:

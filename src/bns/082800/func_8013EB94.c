@@ -47,7 +47,7 @@ extern Ent20_8013EB94 *D_800B4E24;
 
 extern s32 func_800879B8(s32, s32);
 extern void func_80088144(s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_8013EB94(Obj8013EB94 *arg0) {
     Ent38_8013EB94 *ent;
@@ -78,7 +78,7 @@ s32 func_8013EB94(Obj8013EB94 *arg0) {
             arg0->unk2 = 2;
             if (arg0->unkE > 0) {
                 arg0->unk14 = func_800879B8(0, 0xB1);
-                func_800878D0(0x9B);
+                Sound_PlaySE_800878D0(0x9B);
             }
         }
         break;
@@ -88,7 +88,7 @@ s32 func_8013EB94(Obj8013EB94 *arg0) {
             arg0->unk2 = 3;
             if (arg0->unkE > 0) {
                 func_80088144(0xB1, arg0->unk14);
-                func_800878D0(0x9B);
+                Sound_PlaySE_800878D0(0x9B);
             }
         }
         break;

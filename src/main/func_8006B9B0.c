@@ -24,7 +24,7 @@ extern UnkEC2A0 D_800EC2A0;
 extern UnkBAE38 D_800BAE38;
 extern u16 D_800BAE3C;
 
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80069918(s32 arg0, void *arg1);
 
 void func_8006B9B0(void) {
@@ -44,7 +44,7 @@ void func_8006B9B0(void) {
     if ((var_v0 >= 0x11) && ((D_800EC2A0.unk12C - D_800EC2A0.unk28) < 0xC0)) {
         var_a0 = 0x9D;
     }
-    func_800878D0(var_a0);
+    Sound_PlaySE_800878D0(var_a0);
     D_800BAE38.unk1 = 0x34;
     D_800BAE38.unk0 = 0;
 }

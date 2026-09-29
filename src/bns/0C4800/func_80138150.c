@@ -9,7 +9,7 @@ typedef struct Text {
 
 extern Text D_8013FCC0;
 extern u32 D_800EC410;
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_801383A8(s32, s32, u8 *, s32);
 
 void func_80138150(void) {
@@ -38,7 +38,7 @@ void func_80138150(void) {
             play = 0;
         }
         if (play) {
-            func_800878D0(0xA4);
+            Sound_PlaySE_800878D0(0xA4);
         }
         func_801383A8(D_8013FCC0.x, D_8013FCC0.y,
                       (u8 *)0x1F800000, 0x808080);

@@ -10,7 +10,7 @@ extern void func_800870A8(s32);
 extern void func_8009B890(s32);
 extern s32 func_8009B880(void);
 extern void func_80087534(void);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8004D3BC(s32);
 extern void func_8005D130(s32,s32,s32);
 s32 func_801437E8(Actor* actor) {
@@ -39,7 +39,7 @@ s32 func_801437E8(Actor* actor) {
             entry=&D_800EC410.entries[actor->index];
             if (entry->state == 4) {
                 entry->state=5;
-                func_800878D0(0xB3);
+                Sound_PlaySE_800878D0(0xB3);
             }
             func_8004D3BC(0);
             actor->timer=0;

@@ -28,7 +28,7 @@ extern u32 D_80142CD8;
 
 extern void func_80072078(Unk142CA0 *);
 extern void func_8007CE24(u32 *);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_800881F8(s32);
 
 void func_8013D7FC(Actor *arg0) {
@@ -38,8 +38,8 @@ void func_8013D7FC(Actor *arg0) {
         arg0->unk80 = 2;
         arg0->unk7F = 1;
         arg0->unk5C = arg0->unk88->unk4;
-        func_800878D0(0xAC);
-        func_800878D0(0xAD);
+        Sound_PlaySE_800878D0(0xAC);
+        Sound_PlaySE_800878D0(0xAD);
         func_800881F8(arg0->unk7C);
     }
 }

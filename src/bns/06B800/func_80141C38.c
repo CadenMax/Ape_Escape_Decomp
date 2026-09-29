@@ -36,7 +36,7 @@ extern Foo D_800EC410;
 
 extern void func_8004D3BC(s32);
 extern s32 func_800879B8(s32, s32);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_80088144(s32, s32);
 
 s32 func_80141C38(Actor *p) {
@@ -62,7 +62,7 @@ s32 func_80141C38(Actor *p) {
                     D_800EC410.unk8100 = 3;
                     p->unk6 = 0;
                     p->unk16 = func_800879B8(0, 0x7C);
-                    func_800878D0(0x74);
+                    Sound_PlaySE_800878D0(0x74);
                 }
             }
         }

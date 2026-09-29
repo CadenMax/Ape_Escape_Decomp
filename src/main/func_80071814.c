@@ -71,7 +71,7 @@ extern u8 D_800E3994[];
 extern StructF4E70 D_800F4E70;
 
 extern void func_8005D130(s32 a0, s32 a1, s32 a2);
-extern void func_800878D0(s32);
+extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007B3D4(s32 arg0);
 extern void func_80012C0C(Struct10 *arg0, u16 arg1);
 extern void func_80083B78(s32, void *, s32, s32);
@@ -147,5 +147,5 @@ void func_80071814(s32 arg0, s32 arg1) {
     default:
         return;
     }
-    func_800878D0(0xF);
+    Sound_PlaySE_800878D0(0xF);
 }
