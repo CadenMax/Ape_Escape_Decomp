@@ -68,7 +68,7 @@ extern void func_801376EC(void);
 extern void func_80136624(s16);
 extern u8 *func_8013626C(u8 *, s32, s16, s32);
 extern void func_80136494(s32, s32);
-extern void func_800876E4(void);
+extern void Sound_FadeOutBGM_800876E4(void);
 
 #define RAND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
 
@@ -214,7 +214,7 @@ s32 func_80136730(void) {
             return 1;
         }
         if (D_801380C0.unk1C == 0x258) {
-            func_800876E4();
+            Sound_FadeOutBGM_800876E4();
         }
         if (D_801380C0.unk1C == 0x21C) {
             D_801380C0.unk20 = 0x3C;

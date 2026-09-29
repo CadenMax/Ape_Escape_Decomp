@@ -18,7 +18,7 @@ typedef struct {
     s16 unk6;
 } Struct80087AF8;
 
-extern s16 D_800BF730[];
+extern s16 D_800BF730_sound[];
 extern SoundEntry D_800B2DC8[];
 extern u8 D_800A630C[];
 
@@ -36,7 +36,7 @@ s32 func_80087AF8(s32 arg0, Vec16_3 *arg1) {
     s16 idx;
     s16 temp;
 
-    tbl = D_800BF730;
+    tbl = D_800BF730_sound;
     base = D_800B2DC8;
     p = &base[arg0];
     if (tbl[p->unk0] < 0) {

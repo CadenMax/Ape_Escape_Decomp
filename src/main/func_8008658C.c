@@ -6,7 +6,7 @@ typedef struct {
     s16 unk10;
 } Struct800BF730;
 
-extern Struct800BF730 D_800BF730;
+extern Struct800BF730 D_800BF730_sound;
 
 typedef struct {
     s32 unk0;
@@ -14,7 +14,7 @@ typedef struct {
 } OutStruct;
 
 s32 func_8008658C(OutStruct *arg0) {
-    arg0->unk0 = (s32) D_800BF730.unk10;
-    arg0->unk4 = (s32) D_800BF730.unkE;
+    arg0->unk0 = (s32) D_800BF730_sound.unk10;
+    arg0->unk4 = (s32) D_800BF730_sound.unkE;
     return 0;
 }

@@ -8,12 +8,12 @@ typedef struct {
     s16 unk14;
 } Struct800BF730;
 
-extern Struct800BF730 D_800BF730;
+extern Struct800BF730 D_800BF730_sound;
 extern s32 Sound_SetVolume_800863BC(s16 arg0, s16 arg1);
 
 s32 func_800865D4(void) {
-    D_800BF730.unk10 = D_800BF730.unk14;
-    D_800BF730.unkE = D_800BF730.unk12;
-    Sound_SetVolume_800863BC(D_800BF730.unk14, D_800BF730.unk12);
+    D_800BF730_sound.unk10 = D_800BF730_sound.unk14;
+    D_800BF730_sound.unkE = D_800BF730_sound.unk12;
+    Sound_SetVolume_800863BC(D_800BF730_sound.unk14, D_800BF730_sound.unk12);
     return 0;
 }

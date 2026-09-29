@@ -8,10 +8,10 @@ typedef struct {
     u16 unk14;
 } Struct_800BF730;
 
-extern Struct_800BF730 D_800BF730;
+extern Struct_800BF730 D_800BF730_sound;
 
 s32 func_800865B4(void) {
-    D_800BF730.unk14 = D_800BF730.unk10;
-    D_800BF730.unk12 = D_800BF730.unkE;
+    D_800BF730_sound.unk14 = D_800BF730_sound.unk10;
+    D_800BF730_sound.unk12 = D_800BF730_sound.unkE;
     return 0;
 }

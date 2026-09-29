@@ -38,7 +38,7 @@ typedef struct {
     s32 unk8238;
 } Unk800EC410;
 
-extern Unk800BF730 D_800BF730;
+extern Unk800BF730 D_800BF730_sound;
 extern UnkHandle D_800BF732;
 extern UnkHandle D_800BF734;
 extern Unk800EC410 D_800EC410;
@@ -54,7 +54,10 @@ extern void func_8002E540(s32);
 extern void func_80087460(void);
 extern void func_80087534(void);
 
-s32 func_80086D84(s32 arg0) {
+/* Transfers sound bank `arg0` from the buffer at 0x80154000 and records its
+ * handle (+0 for bank 1, +4 for bank 3 in D_800BF730_sound), then applies the
+ * effects volume (+0x10). */
+s32 Sound_LoadBank_80086D84(s32 arg0) {
     s16 handle;
     Overlay *ov;
 
@@ -62,9 +65,9 @@ s32 func_80086D84(s32 arg0) {
         handle = func_800A1B3C(0x80154000, 0x80100000, 0x1010);
         while (func_800A1D88() != 0) {
         }
-        D_800BF730.unk0 = handle;
+        D_800BF730_sound.unk0 = handle;
         if (handle >= 0) {
-            func_800A2720(handle, D_800BF730.unk10);
+            func_800A2720(handle, D_800BF730_sound.unk10);
         }
         return 0;
     }
@@ -74,9 +77,9 @@ s32 func_80086D84(s32 arg0) {
         }
         func_800A2110(4);
         func_800A21D4(10, 10);
-        D_800BF730.unk4 = handle;
+        D_800BF730_sound.unk4 = handle;
         if (handle >= 0) {
-            func_800A2720(handle, D_800BF730.unk10);
+            func_800A2720(handle, D_800BF730_sound.unk10);
         }
         return 0;
     }
@@ -84,10 +87,10 @@ s32 func_80086D84(s32 arg0) {
         Sound_StopAllSE_800A350C(1);
         func_8002E540(0);
         ov = (Overlay *)0x80146000;
-        D_800BF730.unk2 = -1;
-        D_800BF730.unk4 = -1;
-        D_800BF730.unk6 = -1;
-        D_800BF730.unk16 = -1;
+        D_800BF730_sound.unk2 = -1;
+        D_800BF730_sound.unk4 = -1;
+        D_800BF730_sound.unk6 = -1;
+        D_800BF730_sound.unk16 = -1;
         D_800EC410.unk8234 = ov;
         ov->unk14 += (s32)ov;
         ov->unk18 += (s32)ov;
@@ -105,8 +108,8 @@ s32 func_80086D84(s32 arg0) {
             }
             D_800BF734.unk0 = handle;
         }
-        if (D_800BF730.unk4 >= 0) {
-            func_800A2720(D_800BF730.unk4, D_800BF730.unk10);
+        if (D_800BF730_sound.unk4 >= 0) {
+            func_800A2720(D_800BF730_sound.unk4, D_800BF730_sound.unk10);
         }
         func_80087460();
         if (D_800E3974 != 0x35 && D_800E3974 != 0x18 && D_800E3974 != 0x48 && D_800E3974 != 0x57 && D_800E3974 != 0x4E) {

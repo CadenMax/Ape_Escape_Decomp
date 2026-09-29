@@ -78,7 +78,7 @@ extern void func_8005DF78(void);
 extern void func_8008C470(void);
 extern s32 Title_Fade_801374FC(void);
 extern s32 Title_Update_80136C5C(void);
-extern void func_800876E4(void);
+extern void Sound_FadeOutBGM_800876E4(void);
 extern void Title_DrawScene_8013674C(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
@@ -154,7 +154,7 @@ s32 Title_Main_80136000(void) {
         if (D_80137838_fadeState == 1 && D_8013783C_idleTimer >= 0x709) {
             ret = -9;
             D_80137838_fadeState = 2;
-            func_800876E4();
+            Sound_FadeOutBGM_800876E4();
         }
         p = D_800EC410.prim;
         ot = (u32 *)D_800EC410.elems[D_800EC410.unk0C].unk70;

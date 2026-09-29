@@ -9,7 +9,7 @@ typedef struct Unk800BF730 {
     s16 unk16;
 } Unk800BF730;
 
-extern Unk800BF730 D_800BF730;
+extern Unk800BF730 D_800BF730_sound;
 
 extern void func_800A2508(s16, s16);
 extern void func_800A2C4C(s16, s16);
@@ -20,74 +20,74 @@ extern void func_8008826C(void);
 extern void func_8002E540(s32);
 
 s32 func_800870A8(s32 arg0) {
-    if (D_800BF730.unk6 >= 0) {
-        func_800A2508(D_800BF730.unk6, 0);
-        func_800A2C4C(D_800BF730.unk6, 1);
+    if (D_800BF730_sound.unk6 >= 0) {
+        func_800A2508(D_800BF730_sound.unk6, 0);
+        func_800A2C4C(D_800BF730_sound.unk6, 1);
     }
     switch (arg0) {
     case 1:
-        if (D_800BF730.unk6 >= 0) {
-            while (func_800A201C(D_800BF730.unk6) < 0) {
+        if (D_800BF730_sound.unk6 >= 0) {
+            while (func_800A201C(D_800BF730_sound.unk6) < 0) {
                 ;
             }
-            D_800BF730.unk6 = -1;
-            D_800BF730.unk16 = -1;
+            D_800BF730_sound.unk6 = -1;
+            D_800BF730_sound.unk16 = -1;
         }
         func_8008826C();
         Sound_StopAllSE_800A350C(1);
         func_8002E540(0);
-        if (D_800BF730.unk4 >= 0) {
-            while (func_800A1DAC(D_800BF730.unk4) < 0) {
+        if (D_800BF730_sound.unk4 >= 0) {
+            while (func_800A1DAC(D_800BF730_sound.unk4) < 0) {
                 ;
             }
         }
-        if (D_800BF730.unk2 >= 0) {
-            while (func_800A1DAC(D_800BF730.unk2) < 0) {
+        if (D_800BF730_sound.unk2 >= 0) {
+            while (func_800A1DAC(D_800BF730_sound.unk2) < 0) {
                 ;
             }
         }
-        D_800BF730.unk4 = -1;
-        D_800BF730.unk2 = -1;
+        D_800BF730_sound.unk4 = -1;
+        D_800BF730_sound.unk2 = -1;
         break;
     case 0:
-        if (D_800BF730.unk6 >= 0) {
-            while (func_800A201C(D_800BF730.unk6) < 0) {
+        if (D_800BF730_sound.unk6 >= 0) {
+            while (func_800A201C(D_800BF730_sound.unk6) < 0) {
                 ;
             }
-            D_800BF730.unk6 = -1;
-            D_800BF730.unk16 = -1;
+            D_800BF730_sound.unk6 = -1;
+            D_800BF730_sound.unk16 = -1;
         }
         func_8008826C();
         Sound_StopAllSE_800A350C(1);
         func_8002E540(0);
-        if (D_800BF730.unk4 >= 0) {
-            while (func_800A1DAC(D_800BF730.unk4) < 0) {
+        if (D_800BF730_sound.unk4 >= 0) {
+            while (func_800A1DAC(D_800BF730_sound.unk4) < 0) {
                 ;
             }
         }
-        if (D_800BF730.unk2 >= 0) {
-            while (func_800A1DAC(D_800BF730.unk2) < 0) {
+        if (D_800BF730_sound.unk2 >= 0) {
+            while (func_800A1DAC(D_800BF730_sound.unk2) < 0) {
                 ;
             }
         }
-        if (D_800BF730.unk0 >= 0) {
-            while (func_800A1DAC(D_800BF730.unk0) < 0) {
+        if (D_800BF730_sound.unk0 >= 0) {
+            while (func_800A1DAC(D_800BF730_sound.unk0) < 0) {
                 ;
             }
         }
-        D_800BF730.unk4 = -1;
-        D_800BF730.unk2 = -1;
-        D_800BF730.unk0 = -1;
+        D_800BF730_sound.unk4 = -1;
+        D_800BF730_sound.unk2 = -1;
+        D_800BF730_sound.unk0 = -1;
         break;
     case 2:
         break;
     case 3:
-        if (D_800BF730.unk6 >= 0) {
-            while (func_800A201C(D_800BF730.unk6) < 0) {
+        if (D_800BF730_sound.unk6 >= 0) {
+            while (func_800A201C(D_800BF730_sound.unk6) < 0) {
                 ;
             }
-            D_800BF730.unk6 = -1;
-            D_800BF730.unk16 = -1;
+            D_800BF730_sound.unk6 = -1;
+            D_800BF730_sound.unk16 = -1;
         }
         break;
     }

@@ -2,6 +2,6 @@
 int func_8009551C(void)
 {
     func_8004BC10();
-    func_800876E4();
+    Sound_FadeOutBGM_800876E4();
     return 0;
 }

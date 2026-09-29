@@ -123,7 +123,7 @@ extern void func_800979DC(void);
 extern u16 func_8009772C(s32);
 extern void Cd_ReadFile_800112E4(s32, s32);
 extern void func_8001256C(s32);
-extern void func_80086D84(s32);
+extern void Sound_LoadBank_80086D84(s32);
 extern void Load_StartTable_80011104(s32, s32);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
@@ -366,7 +366,7 @@ s32 Game_InGame_8005BF90(void) {
             func_8002E540(0);
             Cd_ReadFile_800112E4(0x1B, 0x80146000);
             func_8001256C(0);
-            func_80086D84(2);
+            Sound_LoadBank_80086D84(2);
         }
         Load_StartTable_80011104(1, D_800EC410.unk812E);
         while (Load_Poll_800116C0() == 0) {

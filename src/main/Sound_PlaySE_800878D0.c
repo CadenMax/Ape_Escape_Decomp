@@ -8,7 +8,7 @@ typedef struct SoundEntry {
 } SoundEntry;
 
 extern SoundEntry D_800B2DC8[];
-extern s16 D_800BF730[];
+extern s16 D_800BF730_sound[];
 extern u8 D_800A630C[];
 
 extern s32 func_80088680(s16);
@@ -27,7 +27,7 @@ s32 Sound_PlaySE_800878D0(s32 id) {
     s16 idx;
     s16 temp;
 
-    tbl = D_800BF730;
+    tbl = D_800BF730_sound;
     base = D_800B2DC8;
     p = &base[id];
     if (tbl[p->unk0] < 0) {

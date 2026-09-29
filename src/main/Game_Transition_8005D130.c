@@ -84,7 +84,7 @@ extern void func_80095000(void);
 extern void func_80095028(void);
 extern void func_80096440(s32, s32);
 extern void func_80096EEC(void);
-extern void func_800876E4(void);
+extern void Sound_FadeOutBGM_800876E4(void);
 extern void func_80048450(void);
 extern void func_8004B530(void);
 extern void func_80097CDC(void);
@@ -207,7 +207,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
     case 31:
     case 32:
     case 34:
-        func_800876E4();
+        Sound_FadeOutBGM_800876E4();
         D_800EC410.unk8138 = 2;
         D_800EC410.unk813A = 0;
         func_80048450();
@@ -224,12 +224,12 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         D_800EC2A0_player.unk38 = 0;
         D_800EC2A0_player.unk34 = 0;
         D_800EC2A0_player.unk30 = 0;
-        func_800876E4();
+        Sound_FadeOutBGM_800876E4();
         D_800EC410.unk8138 = 2;
         D_800EC410.unk813A = 0;
         break;
     case 9:
-        func_800876E4();
+        Sound_FadeOutBGM_800876E4();
         if (++D_800EC410.unk8160 >= 0x100) {
             D_800EC410.unk8160 = 0xFF;
         }
@@ -301,7 +301,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         D_800E3950.unk8 = 0;
         D_800E3950.unk10 = -1;
         func_8009708C(arg1);
-        func_800876E4();
+        Sound_FadeOutBGM_800876E4();
         D_800EC388 = 0;
         D_800EC410.unk8138 = 3;
         D_800EC410.unk813A = 0;

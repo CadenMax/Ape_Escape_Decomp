@@ -18,7 +18,7 @@ typedef struct Struct800EC410 {
     u16 unk8128;
 } Struct800EC410;
 
-extern Struct800BF730 D_800BF730;
+extern Struct800BF730 D_800BF730_sound;
 extern Struct800EC410 D_800EC410;
 extern s32 D_800E3974;
 
@@ -28,11 +28,13 @@ extern void func_800A2508(s16, s16);
 extern void func_800A2BAC(s16);
 extern void func_800A2F1C(s16, s16, s16);
 
+/* Fades the music back to a volume that depends on the game mode (title 0x6E,
+ * briefing / cutscene modes handled separately); used after scene changes. */
 s32 func_80087534(void) {
     Struct800BF730 *p;
     u16 mode;
 
-    p = &D_800BF730;
+    p = &D_800BF730_sound;
     if (p->unk6 < 0) {
         return 0;
     }
@@ -40,7 +42,7 @@ s32 func_80087534(void) {
         if (D_800E3974 == 0x46 && func_8009648C(8) == 5) {
             func_800A2F1C(p->unk6, 0x5A, p->unkE / 3);
         } else {
-            func_800A2F1C(D_800BF730.unk6, 0x5A, D_800BF730.unkE);
+            func_800A2F1C(D_800BF730_sound.unk6, 0x5A, D_800BF730_sound.unkE);
         }
     } else {
         mode = D_800EC410.unk8128;
@@ -51,12 +53,12 @@ s32 func_80087534(void) {
             func_800A2508(p->unk6, 0x4B);
         } else if ((u16) (mode - 9) < 2 || mode == 0x12 || mode == 0x17 ||
                    mode == 0xC || mode == 0x14 || mode == 0x19) {
-            func_800A2BAC(D_800BF730.unk6);
-            func_800A2508(D_800BF730.unk6, D_800BF730.unkE);
+            func_800A2BAC(D_800BF730_sound.unk6);
+            func_800A2508(D_800BF730_sound.unk6, D_800BF730_sound.unkE);
         } else {
             func_800A2F1C(p->unk6, 0x5A, 0x4B);
         }
     }
-    D_800BF730.unk16 = D_800BF730.unk6;
+    D_800BF730_sound.unk16 = D_800BF730_sound.unk6;
     return 0;
 }

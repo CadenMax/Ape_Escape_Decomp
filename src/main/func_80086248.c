@@ -12,13 +12,15 @@ typedef struct {
 } Struct800BF730;
 
 extern StructEC410 D_800EC410;
-extern Struct800BF730 D_800BF730;
+extern Struct800BF730 D_800BF730_sound;
 extern u16 D_800BF740;
 
 extern void Sound_StopAllSE_800A350C(s32);
 extern void func_8002E540(s32);
 extern void func_800A2720(s16, s16);
 
+/* Stops all sound effects and sets the effect banks' volume: the options value
+ * D_800BF740 in stage-related modes (9..0xD, 0x11..0x14, 0x17..0x19), else 0x7F. */
 s32 func_80086248(void) {
     u16 var_s0;
     u16 mode;
@@ -31,11 +33,11 @@ s32 func_80086248(void) {
     } else {
         var_s0 = 0x7F;
     }
-    if (D_800BF730.unk0 >= 0) {
-        func_800A2720(D_800BF730.unk0, var_s0);
+    if (D_800BF730_sound.unk0 >= 0) {
+        func_800A2720(D_800BF730_sound.unk0, var_s0);
     }
-    if (D_800BF730.unk4 >= 0) {
-        func_800A2720(D_800BF730.unk4, var_s0);
+    if (D_800BF730_sound.unk4 >= 0) {
+        func_800A2720(D_800BF730_sound.unk4, var_s0);
     }
     return 0;
 }

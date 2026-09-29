@@ -14,37 +14,37 @@ typedef struct Unk800BF730 {
     s16 unk14;
 } Unk800BF730;
 
-extern Unk800BF730 D_800BF730;
+extern Unk800BF730 D_800BF730_sound;
 extern void func_800A2508(s16, s16);
 extern void func_800A2720(s16, s16);
 
 /* Sets two volumes, each clamped to 0..0x7F. arg1 is the BGM volume: the Sound
  * Test's "R1 bgm Mute on/off" toggles it between 0 and 0x30 (with arg0 0x7F).
- * arg0 goes to the channels in D_800BF730 +0 / +4; which sounds those are is
+ * arg0 goes to the channels in D_800BF730_sound +0 / +4; which sounds those are is
  * not yet known. */
 s32 Sound_SetVolume_800863BC(s32 arg0, s32 arg1) {
     if (arg0 >= 0x80) {
         arg0 = 0x7F;
     }
-    if (arg0 != D_800BF730.unk10) {
-        D_800BF730.unk10 = arg0;
-        if (D_800BF730.unk0 >= 0) {
-            func_800A2720(D_800BF730.unk0, arg0);
+    if (arg0 != D_800BF730_sound.unk10) {
+        D_800BF730_sound.unk10 = arg0;
+        if (D_800BF730_sound.unk0 >= 0) {
+            func_800A2720(D_800BF730_sound.unk0, arg0);
         }
-        if (D_800BF730.unk4 >= 0) {
-            func_800A2720(D_800BF730.unk4, D_800BF730.unk10);
+        if (D_800BF730_sound.unk4 >= 0) {
+            func_800A2720(D_800BF730_sound.unk4, D_800BF730_sound.unk10);
         }
     }
     if (arg1 >= 0x80) {
         arg1 = 0x7F;
     }
-    if (arg1 == D_800BF730.unkE) {
+    if (arg1 == D_800BF730_sound.unkE) {
         return 0;
     }
-    D_800BF730.unkE = arg1;
-    if (D_800BF730.unk6 < 0) {
+    D_800BF730_sound.unkE = arg1;
+    if (D_800BF730_sound.unk6 < 0) {
         return 0;
     }
-    func_800A2508(D_800BF730.unk6, arg1);
+    func_800A2508(D_800BF730_sound.unk6, arg1);
     return 0;
 }

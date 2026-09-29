@@ -15,7 +15,7 @@ typedef struct {
     s16 unk16;
 } Unk800BF730;
 
-extern Unk800BF730 D_800BF730;
+extern Unk800BF730 D_800BF730_sound;
 extern s16 D_800BF73A;
 
 extern void func_800A2380(s32);
@@ -37,14 +37,14 @@ s32 func_80086110(void) {
 
     func_800A2380(1);
     func_800A24C0(0, 0);
-    D_800BF730.unkA = 0x7F;
-    D_800BF730.unkC = 0x7F;
-    D_800BF730.unk8 = 0;
-    D_800BF730.unk0 = -1;
-    D_800BF730.unk2 = -1;
-    D_800BF730.unk4 = -1;
-    D_800BF730.unk6 = -1;
-    D_800BF730.unk16 = -1;
+    D_800BF730_sound.unkA = 0x7F;
+    D_800BF730_sound.unkC = 0x7F;
+    D_800BF730_sound.unk8 = 0;
+    D_800BF730_sound.unk0 = -1;
+    D_800BF730_sound.unk2 = -1;
+    D_800BF730_sound.unk4 = -1;
+    D_800BF730_sound.unk6 = -1;
+    D_800BF730_sound.unk16 = -1;
     func_80086500(0);
     func_80088650();
 

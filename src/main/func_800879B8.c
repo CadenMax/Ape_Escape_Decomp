@@ -18,7 +18,7 @@ typedef struct UnkStruct8008850C {
     /* 0x18 */ s32 unk18;
 } UnkStruct8008850C;
 
-extern s16 D_800BF730[];
+extern s16 D_800BF730_sound[];
 extern SoundEntry D_800B2DC8[];
 extern char D_800A6320[];
 extern char D_800A633C[];
@@ -39,7 +39,7 @@ s32 func_800879B8(s32 arg0, s32 arg1) {
     UnkStruct8008850C *e;
 
     idx = arg1 & 0xFFF;
-    tbl = D_800BF730;
+    tbl = D_800BF730_sound;
     base = D_800B2DC8;
     p = &base[idx];
     id = tbl[p->unk0];
