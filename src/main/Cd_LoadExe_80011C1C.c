@@ -18,7 +18,9 @@ extern StructB7710 D_800B7710;
 extern void func_800113CC(s8, s32, u32, void *);
 extern void func_8001256C(s32);
 
-s32 func_80011C1C(s8 arg0, Struct3C *arg1) {
+/* Reads the PS-X EXE header from HED file `arg0` (its first sector), copies the
+ * exec info (+0x10) to *arg1, then reads the body to its load address. */
+s32 Cd_LoadExe_80011C1C(s8 arg0, Struct3C *arg1) {
     func_800113CC(arg0, 0, 1, &D_800B7710);
     func_8001256C(0);
     *arg1 = D_800B7710.unk10;

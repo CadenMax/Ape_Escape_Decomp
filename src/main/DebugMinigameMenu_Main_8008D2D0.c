@@ -36,8 +36,8 @@ typedef struct {
 extern Gfx D_800EC410;
 extern Rect D_800A6544;
 extern Unk800B36E0 D_800B36E0;
-extern s32 D_800B3694[];
-extern s32 D_800B36C0[];
+extern s32 D_800B3694_debugSceneNames[];
+extern s32 D_800B36C0_debugDemoNames[];
 extern s32 D_800B36D8;
 extern s32 D_800B36DC;
 extern s32 D_800B3690;
@@ -49,12 +49,12 @@ extern void func_800286EC(s32);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
 extern void func_8008C470(void);
-extern s32 func_8008D5EC(void);
+extern s32 DebugMinigameMenu_Update_8008D5EC(void);
 extern void func_8002E540(s32);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
-extern void func_80011A2C(s32);
+extern void Minigame_Run_80011A2C(s32);
 extern void Cd_ReadFile_800112E4(s32, s32);
 extern void func_8001256C(s32);
 extern void func_80136074(s32);
@@ -64,7 +64,11 @@ extern void func_80011104(s32, u16);
 extern s32 func_800116C0(void);
 extern void func_800125B8(void);
 
-s32 func_8008D2D0(void) {
+/* Game mode 6, a debug "MINI GAME" menu (only reachable from the title's dead
+ * debug exit -4). Rows SKI / BOXING run Minigame_Run; Select leaves (999).
+ * Result 3 plays cutscene D_800B3694_debugSceneNames[D_800B36D8] and result 4
+ * attract demo D_800B36DC, but those rows are unreachable: the cursor wraps at 2. */
+s32 DebugMinigameMenu_Main_8008D2D0(void) {
     Rect sp10;
     u8 unused[8];
     s32 r;
@@ -78,14 +82,14 @@ s32 func_8008D2D0(void) {
     D_800EC410.buf[1].isbg = 1;
     D_800EC410.buf[0].isbg = 1;
     D_800EC410.idx = 0;
-    D_800B36E0.unkC = D_800B3694[D_800B36D8];
-    D_800B36E0.unk10 = D_800B36C0[D_800B36DC];
+    D_800B36E0.unkC = D_800B3694_debugSceneNames[D_800B36D8];
+    D_800B36E0.unk10 = D_800B36C0_debugDemoNames[D_800B36DC];
     D_800B3690 = 0;
     for (;;) {
         func_80013254(0);
         func_8005DF78();
         func_8008C470();
-        r = func_8008D5EC();
+        r = DebugMinigameMenu_Update_8008D5EC();
         if (r >= 0) {
             break;
         }
@@ -98,7 +102,7 @@ s32 func_8008D2D0(void) {
     }
     if (r != 999) {
       if (r < 2) {
-        func_80011A2C(r);
+        Minigame_Run_80011A2C(r);
       } else {
         switch (r) {
         case 3:

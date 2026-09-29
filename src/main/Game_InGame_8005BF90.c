@@ -116,7 +116,7 @@ extern void func_800962B0(void);
 extern void func_80095C1C(void);
 extern s32 Stage_IsTimed_80097758(void);
 extern void func_80095DCC(void);
-extern void func_80011A2C(s32);
+extern void Minigame_Run_80011A2C(s32);
 extern void func_80095E24(void);
 extern void func_80097900(void);
 extern void func_800979DC(void);
@@ -298,7 +298,7 @@ s32 Game_InGame_8005BF90(void) {
         break;
     case 21:
         func_80095DCC();
-        func_80011A2C(D_800EC410.unk8166);
+        Minigame_Run_80011A2C(D_800EC410.unk8166);
         D_800EC410.unk8128 = 0xD;
         break;
     case 30:

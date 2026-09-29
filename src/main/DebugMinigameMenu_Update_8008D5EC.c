@@ -45,8 +45,8 @@ extern u8 D_800A654C[];
 extern u8 D_800A655C[];
 extern s32 D_800B36E0[];
 extern s32 D_800B3690;
-extern s32 D_800B3694[];
-extern s32 D_800B36C0[];
+extern s32 D_800B3694_debugSceneNames[];
+extern s32 D_800B36C0_debugDemoNames[];
 extern s32 D_800B36D8;
 extern s32 D_800B36DC;
 extern s32 D_800B36EC;
@@ -55,7 +55,11 @@ extern void func_8008CD40(s32, s32);
 extern void func_8008CCDC(u8 *, ...);
 extern void Sound_PlaySE_800878D0(s32);
 
-s32 func_8008D5EC(void) {
+/* Per-frame step of the debug MINI GAME menu (mode 6). Also holds the dead
+ * scene picker ("DEMO OP", "INTER", "TITLE", "TAKEOFF", "END1".."END3",
+ * "JUNGLE", "SFIN_D2", "END_TEST" = cutscene scenes 0..9) and demo picker
+ * ("PLAY DEMO1".."5"). */
+s32 DebugMinigameMenu_Update_8008D5EC(void) {
     s32 i;
     s32 btn;
     s32 b0;
@@ -113,7 +117,7 @@ s32 func_8008D5EC(void) {
         }
     }
     if (D_800B3690 == 3) {
-        for (i = 0; D_800B3694[i] != 0; i++) {
+        for (i = 0; D_800B3694_debugSceneNames[i] != 0; i++) {
         }
         i--;
         btn = D_800E53E0.unk160 & D_800E53E0.unk158;
@@ -127,10 +131,10 @@ s32 func_8008D5EC(void) {
         } else if (i < D_800B36D8) {
             D_800B36D8 = i;
         }
-        D_800B36EC = D_800B3694[D_800B36D8];
+        D_800B36EC = D_800B3694_debugSceneNames[D_800B36D8];
     }
     if (D_800B3690 == 4) {
-        for (i = 0; D_800B36C0[i] != 0; i++) {
+        for (i = 0; D_800B36C0_debugDemoNames[i] != 0; i++) {
         }
         i--;
         btn = D_800E53E0.unk160 & D_800E53E0.unk158;
@@ -144,7 +148,7 @@ s32 func_8008D5EC(void) {
         } else if (i < D_800B36DC) {
             D_800B36DC = i;
         }
-        D_800B36F0 = D_800B36C0[D_800B36DC];
+        D_800B36F0 = D_800B36C0_debugDemoNames[D_800B36DC];
     }
     return -1;
 }
