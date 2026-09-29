@@ -43,7 +43,7 @@ typedef struct Eff {
 extern Glob D_800EC410;
 extern Cam D_800EC2A0_player;
 extern Eff *func_80072280(void);
-extern void func_80071EA4(s32, Eff *, s32);
+extern void Collision_Set_80071EA4(s32, Eff *, s32);
 #define ABS(x) __builtin_abs(x)
 
 s32 func_80144280(Actor *arg0) {
@@ -77,7 +77,7 @@ s32 func_80144280(Actor *arg0) {
                     p->unk20 = 0x80;
                     p->unk24 = 1;
                     p->unk26 = 0x202;
-                    func_80071EA4(6, p, 0);
+                    Collision_Set_80071EA4(6, p, 0);
                 }
             }
         }

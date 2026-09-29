@@ -22,7 +22,7 @@ typedef struct Actor {
 } Actor;
 
 extern u8 D_800EC410[];
-extern void func_8004D3BC(s32, Actor *);
+extern void EventCam_Start_8004D3BC(s32, Actor *);
 
 s32 func_80143D08(Actor *arg0) {
     Globals *g;
@@ -36,7 +36,7 @@ s32 func_80143D08(Actor *arg0) {
         e += arg0->unk8;
         if (e->unk2 == 1) {
             arg0->unk2 = 1;
-            func_8004D3BC(0, arg0);
+            EventCam_Start_8004D3BC(0, arg0);
             g->unk100 = 7;
         }
     }

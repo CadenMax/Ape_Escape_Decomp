@@ -75,7 +75,7 @@ typedef struct {
     SVECTOR unk8260;
 } UnkEC410;
 
-extern Unk800E6990 D_800E6990;
+extern Unk800E6990 D_800E6990_cameraCtl;
 extern UnkEC410 D_800EC410;
 extern Hdr D_800AF200;
 extern u8 *D_800B4E00;
@@ -116,38 +116,38 @@ void func_80047774(void) {
     s32 *lk;
     s32 r;
 
-    q = (u8 *)&D_800E6990;
-    for (k = 0; k < sizeof(D_800E6990); k++) {
+    q = (u8 *)&D_800E6990_cameraCtl;
+    for (k = 0; k < sizeof(D_800E6990_cameraCtl); k++) {
         *q++ = 0;
     }
-    d = &D_800E6990.delta;
+    d = &D_800E6990_cameraCtl.delta;
     d->vx = 0;
     d->vy = 0;
     d->vz = 0;
-    D_800E6990.count = 0;
-    D_800E6990.unk1B = 0xFF;
-    D_800E6990.unkD = 0xFF;
-    D_800E6990.unk43 = 0;
-    D_800E6990.unk44 = 0;
-    D_800E6990.unk32 = 0;
-    D_800E6990.unk33 = 0;
-    D_800E6990.unk3E = 0;
-    D_800E6990.unk41 = 0;
-    D_800E6990.unk42 = 0;
-    D_800E6990.unk3F = 0;
-    D_800E6990.unk40 = 0;
-    D_800E6990.unk2F = 0;
-    D_800E6990.unk38 = 0;
-    D_800E6990.unkC = 0;
-    D_800E6990.unk2C = 0x148;
+    D_800E6990_cameraCtl.count = 0;
+    D_800E6990_cameraCtl.unk1B = 0xFF;
+    D_800E6990_cameraCtl.unkD = 0xFF;
+    D_800E6990_cameraCtl.unk43 = 0;
+    D_800E6990_cameraCtl.unk44 = 0;
+    D_800E6990_cameraCtl.unk32 = 0;
+    D_800E6990_cameraCtl.unk33 = 0;
+    D_800E6990_cameraCtl.unk3E = 0;
+    D_800E6990_cameraCtl.unk41 = 0;
+    D_800E6990_cameraCtl.unk42 = 0;
+    D_800E6990_cameraCtl.unk3F = 0;
+    D_800E6990_cameraCtl.unk40 = 0;
+    D_800E6990_cameraCtl.unk2F = 0;
+    D_800E6990_cameraCtl.unk38 = 0;
+    D_800E6990_cameraCtl.unkC = 0;
+    D_800E6990_cameraCtl.unk2C = 0x148;
     func_80046DA0(0x148);
-    D_800E6990.unk30 = 0;
-    D_800E6990.unk2E = 0;
+    D_800E6990_cameraCtl.unk30 = 0;
+    D_800E6990_cameraCtl.unk2E = 0;
     func_8004B530();
     hdr = (Hdr *)D_800EC410.unk8258;
-    D_800E6990.unk50 = D_800EC410.unk825C;
+    D_800E6990_cameraCtl.unk50 = D_800EC410.unk825C;
     base = (u8 *)hdr;
-    D_800E6990.unk58 = D_800EC410.unk825C + 8;
+    D_800E6990_cameraCtl.unk58 = D_800EC410.unk825C + 8;
     if (hdr != (Hdr *)0x80154000 && hdr->magic == 0x4143 && hdr->unk2 == 0x4D) {
         *(u8 *)hdr = 0x78;
     } else {
@@ -155,7 +155,7 @@ void func_80047774(void) {
     }
     /* Keep the count load before the entries store and publish the count last.
      * The scopes preserve GCC 2.8.1's register weights and scheduling boundaries. */
-    D_800E6990.count = ({
+    D_800E6990_cameraCtl.count = ({
         u16 count = hdr->unk4;
         Entry *entries = (Entry *)(base + 0x10);
         do {
@@ -165,7 +165,7 @@ void func_80047774(void) {
                         do {
                             do {
                                 do {
-                                    D_800E6990.entries = entries;
+                                    D_800E6990_cameraCtl.entries = entries;
                                 } while (0);
                             } while (0);
                         } while (0);
@@ -175,16 +175,16 @@ void func_80047774(void) {
         } while (0);
         count;
     });
-    D_800E6990.unk54 = (u16 *)(base + hdr->unkE);
-    D_800E6990.unk5C = (ListEnt *)(D_800E6990.unk54 + 4);
-    D_800E6990.unk68 = hdr->unk8;
-    D_800E6990.unk60 = D_800EC410.unk8258 + hdr->unkC;
-    D_800E6990.unk6A = hdr->unk6;
-    D_800E6990.unk64 = D_800EC410.unk8258 + hdr->unkA;
-    ent = D_800E6990.entries;
-    cnt = D_800E6990.unk54;
-    list = D_800E6990.unk5C;
-    for (k = 0; k < D_800E6990.count; k++) {
+    D_800E6990_cameraCtl.unk54 = (u16 *)(base + hdr->unkE);
+    D_800E6990_cameraCtl.unk5C = (ListEnt *)(D_800E6990_cameraCtl.unk54 + 4);
+    D_800E6990_cameraCtl.unk68 = hdr->unk8;
+    D_800E6990_cameraCtl.unk60 = D_800EC410.unk8258 + hdr->unkC;
+    D_800E6990_cameraCtl.unk6A = hdr->unk6;
+    D_800E6990_cameraCtl.unk64 = D_800EC410.unk8258 + hdr->unkA;
+    ent = D_800E6990_cameraCtl.entries;
+    cnt = D_800E6990_cameraCtl.unk54;
+    list = D_800E6990_cameraCtl.unk5C;
+    for (k = 0; k < D_800E6990_cameraCtl.count; k++) {
         j = 0;
         ek = ent[k].key;
         off = k;
@@ -208,17 +208,17 @@ void func_80047774(void) {
             }
         }
     }
-    D_800E6990.unk2 = 0;
+    D_800E6990_cameraCtl.unk2 = 0;
     D_800B4E00 = func_8008C298(0x840);
     for (k = 0; k < 12; k++) {
         D_800B4E00[k * 0xB0] = 0;
     }
     sv = D_800EC410.unk8260;
-    e2 = D_800E6990.entries;
-    D_800E6990.unk18 = func_80047204(1, &sv);
-    D_800E6990.unk19 = func_80047204(2, &sv);
-    D_800E6990.unk1A = func_80047204(3, &sv);
-    for (k = 0; k < D_800E6990.count; k++) {
+    e2 = D_800E6990_cameraCtl.entries;
+    D_800E6990_cameraCtl.unk18 = func_80047204(1, &sv);
+    D_800E6990_cameraCtl.unk19 = func_80047204(2, &sv);
+    D_800E6990_cameraCtl.unk1A = func_80047204(3, &sv);
+    for (k = 0; k < D_800E6990_cameraCtl.count; k++) {
         f = e2[k].unk2;
         e2[k].unk2 = f & 0xFFF0;
         if ((f & 0x6000) == 0x2000) {
@@ -228,8 +228,8 @@ void func_80047774(void) {
             func_8004BAF8(r, e2[k].unk0, (e2[k].unk2 >> 13) & 3, 1);
         }
     }
-    D_800E6990.unkE = D_800E6990.unk18;
-    func_80046DCC(D_800E6990.unk18);
+    D_800E6990_cameraCtl.unkE = D_800E6990_cameraCtl.unk18;
+    func_80046DCC(D_800E6990_cameraCtl.unk18);
     Camera_LookAt_80046690(&D_800F4670_cameraEye[0], &D_800F4670_cameraEye[1], D_800E7980_viewMatrix, D_800EC3F0, 0);
     D_800B4E04 = 0;
     func_80048A0C();

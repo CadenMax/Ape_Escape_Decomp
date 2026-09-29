@@ -58,7 +58,7 @@ extern StructB D_801408C0;
 extern s16 D_800E6A7E[];
 
 extern void func_8013D10C(s32, Actor *, void **);
-extern void func_80071EA4(s32, s32 *, Actor *);
+extern void Collision_Set_80071EA4(s32, s32 *, Actor *);
 extern void func_8013F4F0(void);
 extern void func_8013E8C0(void);
 extern void func_8013DE14(void);
@@ -86,7 +86,7 @@ void func_8013D1AC(void) {
         a->unk62 = 0;
         a->unk64 = -0x1000;
         if (e[i].unk0 == 0xD4) {
-            func_80071EA4(5, &a->unk24, a);
+            Collision_Set_80071EA4(5, &a->unk24, a);
             a->unk48 = 0;
             a->unk4A = -0x4000;
             a->unk44 = 0x230;

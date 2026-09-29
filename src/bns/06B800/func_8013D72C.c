@@ -15,7 +15,7 @@ typedef struct {
 
 extern Effect D_80142CA0;
 extern SVECTOR D_80142CD8;
-extern s32 func_80071EA4(s32, Effect *, Object *);
+extern s32 Collision_Set_80071EA4(s32, Effect *, Object *);
 extern void func_8007CDE8(SVECTOR *);
 
 void func_8013D72C(Object *obj) {
@@ -30,7 +30,7 @@ void func_8013D72C(Object *obj) {
     effect->unk26 = -0x4000;
     effect->unk20 = 700;
     effect->unk22 = 1436;
-    func_80071EA4(4, effect, obj);
+    Collision_Set_80071EA4(4, effect, obj);
 
     D_80142CD8.vx = effect->x;
     D_80142CD8.vy = effect->y - 718;

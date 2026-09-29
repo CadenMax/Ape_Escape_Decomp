@@ -33,7 +33,7 @@ typedef struct Global8009309C {
 } Global8009309C;
 
 extern Global8009309C D_800EC410;
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_8009309C(Arg8009309C *arg0) {
     s16 idx;
@@ -52,7 +52,7 @@ s32 func_8009309C(Arg8009309C *arg0) {
         break;
     case 1:
         if (D_800EC410.unk8158 == 0) {
-            func_8004D3BC(arg0->unkC - 1);
+            EventCam_Start_8004D3BC(arg0->unkC - 1);
             D_800EC410.unk8100 = 7;
             arg0->unk2 = 2;
         }

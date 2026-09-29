@@ -97,7 +97,7 @@ extern void func_80048A20(s32);
 extern void func_8006B450(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80072078(s32 *);
-extern void func_80071EA4(s32, s32 *, Obj *);
+extern void Collision_Set_80071EA4(s32, s32 *, Obj *);
 extern void func_8013D89C(void);
 extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void func_801407E4(SVECTOR *, s32);
@@ -321,7 +321,7 @@ void func_80140FFC(void) {
                 func_80072078(&o->unk24);
                 func_8013F3A4(o, 5);
                 func_8013F398(0x1A);
-                func_80071EA4(3, &o->unk24, o);
+                Collision_Set_80071EA4(3, &o->unk24, o);
                 o->unk4A = -0x8000;
                 o->unk44 = 0x80;
                 o->unk48 = 0;

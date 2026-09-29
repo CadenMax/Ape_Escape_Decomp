@@ -25,7 +25,7 @@ typedef struct Arg {
 
 extern Big D_800EC410;
 extern s32 D_800EC2C4;
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_80142EA0(Arg *arg0) {
     s32 temp;
@@ -36,7 +36,7 @@ s32 func_80142EA0(Arg *arg0) {
         arg0->unk2 = 2;
         arg0->unk6 = 0;
         if (temp > 0) {
-            func_8004D3BC(temp - 1);
+            EventCam_Start_8004D3BC(temp - 1);
             D_800EC410.unk8100 = 5;
         }
         e = D_800EC410.unk8228 + arg0->unkC;

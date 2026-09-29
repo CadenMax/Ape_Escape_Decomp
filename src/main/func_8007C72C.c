@@ -66,7 +66,7 @@ extern void func_80017CF4(void *, void *, void *);
 extern s32 func_80079858(s32, s32, s32);
 extern s32 func_80043420(s32, s32, s32);
 extern Unk8005815CSub *func_80072280(void);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Effect_Spawn_80069918(s32, void *);
 
 void func_8007C72C(void) {
@@ -134,7 +134,7 @@ void func_8007C72C(void) {
                     p->unk4 = D_800F5290.y;
                     p->unk8 = D_800F5290.z;
                     p->unk20 = D_800F5290.unk10.h << 4;
-                    func_80071EA4(8, p, &D_800EC2A0_player);
+                    Collision_Set_80071EA4(8, p, &D_800EC2A0_player);
                     p->unk24 = 0x100;
                     p->unk26 = 0;
                 }

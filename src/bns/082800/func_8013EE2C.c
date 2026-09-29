@@ -28,7 +28,7 @@ typedef struct Ctx {
 
 extern u8 D_800EC410[];
 extern void func_8008FD10(s32, Entity *);
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_8013EE2C(Entity *arg0) {
     s16 t;
@@ -61,7 +61,7 @@ s32 func_8013EE2C(Entity *arg0) {
             func_8008FD10(arg0->unkE, arg0);
             func_8008FD10(arg0->unk10, arg0);
             if (arg0->unkC > 0) {
-                func_8004D3BC(arg0->unkC - 1);
+                EventCam_Start_8004D3BC(arg0->unkC - 1);
                 ctxB->unk100 = 7;
             }
             arg0->state = 2;

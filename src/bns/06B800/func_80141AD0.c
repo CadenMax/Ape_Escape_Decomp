@@ -28,7 +28,7 @@ typedef struct Arg {
 } Arg;
 
 extern Big D_800EC410;
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_80141AD0(Arg *arg0) {
@@ -50,7 +50,7 @@ s32 func_80141AD0(Arg *arg0) {
         if (D_800EC410.unk8158 == 0) {
             sp = (Sub *)((u8 *)D_800EC410.unk8228 + arg0->unkE * sizeof(Sub));
             sp->unk2 = 5;
-            func_8004D3BC(arg0->unkC - 1);
+            EventCam_Start_8004D3BC(arg0->unkC - 1);
             D_800EC410.unk8100 = 7;
             arg0->unk2 = 2;
             Sound_PlaySE_800878D0(0x80);

@@ -65,7 +65,7 @@ extern u8 D_80142260[];
 
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80071EA4(s32, VECTOR *, void *);
+extern void Collision_Set_80071EA4(s32, VECTOR *, void *);
 extern void func_8007CDE8(Pos3 *);
 extern void func_80072078(VECTOR *);
 extern void func_8007CE24(Pos3 *);
@@ -106,7 +106,7 @@ void func_8013E2BC(void) {
             Effect_Spawn_80069918(0x113, &v);
             Sound_PlaySE_800878D0(0x18);
             o->state = 2;
-            func_80071EA4(4, &o->pos, D_80142260);
+            Collision_Set_80071EA4(4, &o->pos, D_80142260);
             o->unk48 = 1;
             o->unk4A = 0x200;
             o->unk44 = 0x60;

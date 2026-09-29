@@ -26,7 +26,7 @@ extern void Game_Transition_8005D130(s32, s32, s32);
 extern s32 func_8004BB88(s32, s32, s32);
 
 extern StructEC410 D_800EC410;
-extern StructE6990 D_800E6990;
+extern StructE6990 D_800E6990_cameraCtl;
 extern u8 D_800AF211;
 extern Vec3sA D_800B4E48;
 
@@ -37,8 +37,8 @@ void func_8004BA2C(s32 arg0) {
     case 2:
         Game_Transition_8005D130(0x13, D_800EC410.unk812E, D_800EC410.unk8132);
         func_8004BB88(1, 0, 0);
-        D_800E6990.unk41 = 1;
-        D_800E6990.unk30 = 0;
+        D_800E6990_cameraCtl.unk41 = 1;
+        D_800E6990_cameraCtl.unk30 = 0;
         break;
     case 3:
         Effect_Spawn_80069918(0x119, &D_800B4E48);

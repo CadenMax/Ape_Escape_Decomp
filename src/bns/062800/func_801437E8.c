@@ -11,7 +11,7 @@ extern void func_8009B890(s32);
 extern s32 func_8009B880(void);
 extern void func_80087534(void);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 extern void Game_Transition_8005D130(s32,s32,s32);
 s32 func_801437E8(Actor* actor) {
     if (D_800EC410.stage == 0x13) return 0;
@@ -41,7 +41,7 @@ s32 func_801437E8(Actor* actor) {
                 entry->state=5;
                 Sound_PlaySE_800878D0(0xB3);
             }
-            func_8004D3BC(0);
+            EventCam_Start_8004D3BC(0);
             actor->timer=0;
             D_800EC410.mode=7;
             break;

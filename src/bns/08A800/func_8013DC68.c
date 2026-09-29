@@ -73,7 +73,7 @@ extern Obj D_80143D70[];
 extern s32 func_8009648C(s32);
 extern void func_8013D1F0(s32, Obj *, u8 *);
 extern void func_80140948(Obj *, s32);
-extern void func_80071EA4(s32, s32 *, Obj *);
+extern void Collision_Set_80071EA4(s32, s32 *, Obj *);
 extern void func_8013F68C(void);
 extern void func_8013F130(void);
 extern void func_8013ECF4(void);
@@ -124,7 +124,7 @@ void func_8013DC68(void) {
             func_80140948(o, 2);
             o->unkAD = 0;
             o->unkAE = 0;
-            func_80071EA4(5, &o->unk24, o);
+            Collision_Set_80071EA4(5, &o->unk24, o);
             ((Obj2 *)o)->unk48 = 1;
             ((Obj2 *)o)->unk4A = -0x7EFE;
             ((Obj2 *)o)->unk44 = 0x4E2;

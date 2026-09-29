@@ -23,7 +23,7 @@ typedef struct {
     u8 unk47;
 } Unk800E6990;
 
-extern Unk800E6990 D_800E6990;
+extern Unk800E6990 D_800E6990_cameraCtl;
 extern SVECTOR D_800E69A0;
 extern Actor *D_800B4E00;
 extern SVECTOR D_800F4670_cameraEye[2];
@@ -55,13 +55,13 @@ void func_80047BF0(void) {
     SVECTOR *p1;
 
     func_80047DC4();
-    if (D_800E6990.unk3E == 0) {
+    if (D_800E6990_cameraCtl.unk3E == 0) {
         func_8004BF40();
     }
     func_80046E08();
     i = 11;
     p = D_800B4E00;
-    D_800E6990.unk47 = 0;
+    D_800E6990_cameraCtl.unk47 = 0;
     for (; i >= 0; i--, p++) {
         if ((u32)(p->type - 4) < 2) {
             CameraScript_Run_8004C338(p);

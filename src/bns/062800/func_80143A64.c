@@ -28,7 +28,7 @@ typedef struct Bank {
 } Bank;
 
 extern u8 D_800EC410[];
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_80143A64(Arg *arg0) {
     u8 *base = D_800EC410;
@@ -46,7 +46,7 @@ s32 func_80143A64(Arg *arg0) {
         if (e->unk2 == 4) {
             e->unk2 = 5;
         }
-        func_8004D3BC(0);
+        EventCam_Start_8004D3BC(0);
         g->unk100 = 7;
     }
     return 0;

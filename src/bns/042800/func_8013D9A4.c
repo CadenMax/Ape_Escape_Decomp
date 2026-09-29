@@ -22,7 +22,7 @@ typedef struct Ent {
 } Ent;
 
 extern Big D_800EC410;
-extern void func_8004D3BC(s32, Ent *);
+extern void EventCam_Start_8004D3BC(s32, Ent *);
 
 s32 func_8013D9A4(Ent *arg0) {
     s16 temp_a0;
@@ -43,7 +43,7 @@ s32 func_8013D9A4(Ent *arg0) {
     temp_v1 = p->unk2;
     if (temp_v1 == 1) {
         arg0->unk2 = temp_v1;
-        func_8004D3BC(arg0->unkA - 1, arg0);
+        EventCam_Start_8004D3BC(arg0->unkA - 1, arg0);
         D_800EC410.unk8100 = 3;
     }
     return 0;

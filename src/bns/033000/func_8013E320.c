@@ -42,7 +42,7 @@ extern UnkStruct D_80141168;
 
 extern void func_80056D00(Actor *, s16);
 extern void func_8013DE98(Actor *);
-extern void func_80071EA4(s32, UnkStruct *, Actor *);
+extern void Collision_Set_80071EA4(s32, UnkStruct *, Actor *);
 extern void func_80056BE4(s32, void *, s32);
 
 void func_8013E320(Actor *arg0) {
@@ -63,7 +63,7 @@ void func_8013E320(Actor *arg0) {
     D_80141168.unk24 = 1;
     D_80141168.unk26 = -0x7EFD;
     func_8013DE98(arg0);
-    func_80071EA4(5, &D_80141168, arg0);
+    Collision_Set_80071EA4(5, &D_80141168, arg0);
     arg0->unk7F = 0;
     arg0->unk5C = *arg0->unk88;
     func_80056BE4(0x30, arg0->unk24, arg0->unkCB);

@@ -28,7 +28,7 @@ typedef struct Actor {
 
 extern BigState D_800EC410;
 extern void func_8008FD10(s32, Actor *);
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_80142740(Actor *arg0) {
     SubEntry *entry;
@@ -49,7 +49,7 @@ s32 func_80142740(Actor *arg0) {
             func_8008FD10(arg0->unk10, arg0);
             temp = arg0->unkC;
             if (temp > 0) {
-                func_8004D3BC(temp - 1);
+                EventCam_Start_8004D3BC(temp - 1);
             }
             D_800EC410.unk8100 = 7;
             arg0->unk2 = 2;

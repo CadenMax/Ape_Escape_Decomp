@@ -37,7 +37,7 @@ typedef struct Big8013E004 {
 } Big8013E004;
 
 extern Big8013E004 D_800EC410;
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 extern s32 func_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 
@@ -54,7 +54,7 @@ s32 func_8013E004(Arg8013E004 *arg0) {
         if (temp == 2) {
             arg0->unk2 = 1;
             ent->unk18 = (ent->unk18 & 0xFFF0) | 2;
-            func_8004D3BC(2);
+            EventCam_Start_8004D3BC(2);
             arg0->unk6 = 0;
             D_800EC410.unk8100 = 7;
             arg0->sound = func_800879B8(0, 0xB1);

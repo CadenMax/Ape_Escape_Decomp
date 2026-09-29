@@ -27,7 +27,7 @@ typedef struct Unk800E6990 {
 } Unk800E6990;
 
 extern Unk8004BAF8 *D_800B4E00;
-extern Unk800E6990 D_800E6990;
+extern Unk800E6990 D_800E6990_cameraCtl;
 
 void func_8004BAF8(s32 arg0, s32 arg1, s8 arg2, s32 arg3) {
     Unk8004BAF8 *p;
@@ -38,9 +38,9 @@ void func_8004BAF8(s32 arg0, s32 arg1, s8 arg2, s32 arg3) {
     p->unk8A = 0;
     p->unk88 = 0;
     if (arg3 == 0) {
-        var = D_800E6990.unk50 + D_800E6990.unk58[arg1].unk2;
+        var = D_800E6990_cameraCtl.unk50 + D_800E6990_cameraCtl.unk58[arg1].unk2;
     } else {
-        var = D_800E6990.unk54 + D_800E6990.unk5C[arg1].unk2;
+        var = D_800E6990_cameraCtl.unk54 + D_800E6990_cameraCtl.unk5C[arg1].unk2;
     }
     p->unk84 = var;
 }

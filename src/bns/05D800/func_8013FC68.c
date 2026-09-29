@@ -29,7 +29,7 @@ typedef struct Unk800EC2A0 {
 
 extern Unk800EC2A0 D_800EC2A0_player;
 extern Actor8013 *func_80072280(s32, s32, s32, s32);
-extern void func_80071EA4(s32, Actor8013 *, s32);
+extern void Collision_Set_80071EA4(s32, Actor8013 *, s32);
 
 s32 func_8013FC68(s16 arg0, PosXYZ *arg1, s32 arg2, s32 arg3) {
     s32 half;
@@ -56,7 +56,7 @@ s32 func_8013FC68(s16 arg0, PosXYZ *arg1, s32 arg2, s32 arg3) {
                     p->unk20 = 0x80;
                     p->unk24 = 1;
                     p->unk26 = 0x202;
-                    func_80071EA4(6, p, 0);
+                    Collision_Set_80071EA4(6, p, 0);
                     return 0;
                 }
             }

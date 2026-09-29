@@ -24,7 +24,7 @@ typedef struct {
 
 extern Main D_800EC410;
 extern s16 D_800EC2F8;
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_800931F0(Arg *arg0) {
     s16 idx;
@@ -41,7 +41,7 @@ s32 func_800931F0(Arg *arg0) {
     p = &D_800EC410.unk8228[idx];
     state = p->unk2;
     if (state == 1) {
-        func_8004D3BC(arg0->unkC - 1);
+        EventCam_Start_8004D3BC(arg0->unkC - 1);
         D_800EC410.unk8100 = 7;
         D_800EC2F8 = -1;
         arg0->unk2 = state;

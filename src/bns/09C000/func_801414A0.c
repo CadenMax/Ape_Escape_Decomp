@@ -50,7 +50,7 @@ typedef struct Arg {
 extern Glob D_800EC410;
 extern Item *D_800B4E24;
 
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_801414A0(Arg *arg0) {
     Obj *obj;
@@ -61,7 +61,7 @@ s32 func_801414A0(Arg *arg0) {
         return 0;
     }
 
-    func_8004D3BC(0);
+    EventCam_Start_8004D3BC(0);
 
     D_800EC410.unk8100 = 7;
     obj = &D_800EC410.unk8214[arg0->unk4];

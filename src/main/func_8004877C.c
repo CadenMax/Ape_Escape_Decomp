@@ -41,7 +41,7 @@ typedef struct Struct800E53E0 {
 
 extern u8 D_800E69C8;
 extern s32 D_800B4E04;
-extern Struct800E6990 D_800E6990;
+extern Struct800E6990 D_800E6990_cameraCtl;
 extern Struct800E53E0 D_800E53E0;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -72,13 +72,13 @@ void func_8004877C(Actor *arg0) {
 
     if (((D_800E53E0.unk160 & D_800E53E0.unk158) & 1) && (func_8004690C() != 0)) {
         func_80048450();
-        switch (D_800E6990.unk38) {
+        switch (D_800E6990_cameraCtl.unk38) {
         case 0:
             func_80047EAC();
             if (D_800B4E04 != 0) {
-                D_800E6990.unk38 = 1;
+                D_800E6990_cameraCtl.unk38 = 1;
                 func_8004B530();
-                D_800E6990.unk32 = 0;
+                D_800E6990_cameraCtl.unk32 = 0;
                 func_80046998(3, 0xC8, -0x3C);
                 Sound_PlaySE_800878D0(4);
                 func_80047F00();

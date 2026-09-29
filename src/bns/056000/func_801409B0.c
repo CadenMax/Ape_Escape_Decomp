@@ -44,7 +44,7 @@ extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern u32 func_800303E0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Obj *func_80072280(void);
-extern void func_80071EA4(s32, Obj *, s32);
+extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
 s32 func_801409B0(Ent *ent) {
     SVECTOR sp10;
@@ -106,7 +106,7 @@ s32 func_801409B0(Ent *ent) {
                     obj->unk20 = 0x80;
                     obj->unk24 = 1;
                     obj->unk26 = 0x202;
-                    func_80071EA4(6, obj, 0);
+                    Collision_Set_80071EA4(6, obj, 0);
                 }
             }
         }
@@ -145,7 +145,7 @@ s32 func_801409B0(Ent *ent) {
                     obj->unk20 = 0xC4;
                     obj->unk24 = 1;
                     obj->unk26 = 0x202;
-                    func_80071EA4(6, obj, 0);
+                    Collision_Set_80071EA4(6, obj, 0);
                 }
             }
         }

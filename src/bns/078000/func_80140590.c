@@ -30,7 +30,7 @@ typedef struct Actor {
 
 extern Glob D_800EC410;
 extern void func_8008FD10(s32, Actor *);
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_80140590(Actor *arg0)
 {
@@ -54,7 +54,7 @@ s32 func_80140590(Actor *arg0)
             if (D_800EC410.unk8128 != 0x13) {
                 temp = arg0->unkC;
                 if (temp > 0) {
-                    func_8004D3BC(temp - 1);
+                    EventCam_Start_8004D3BC(temp - 1);
                 }
                 D_800EC410.unk8100 = 7;
             }

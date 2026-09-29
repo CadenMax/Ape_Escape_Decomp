@@ -29,7 +29,7 @@ typedef struct Arg8013D08C {
 
 extern Main8013D08C D_800EC410;
 extern void func_8008FD10(s32, Arg8013D08C *);
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_8013D08C(Arg8013D08C *arg0) {
     Slot8013D08C *p;
@@ -48,7 +48,7 @@ s32 func_8013D08C(Arg8013D08C *arg0) {
             arg0->unk2 = 2;
             if (D_800EC410.unk8128 != 0x13) {
                 if (arg0->unkC > 0) {
-                    func_8004D3BC(arg0->unkC - 1);
+                    EventCam_Start_8004D3BC(arg0->unkC - 1);
                     D_800EC410.unk8100 = 7;
                 }
             }

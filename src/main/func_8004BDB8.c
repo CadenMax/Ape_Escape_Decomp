@@ -18,7 +18,7 @@ typedef struct {
     Entry *entries;
 } Unk800E6990;
 
-extern Unk800E6990 D_800E6990;
+extern Unk800E6990 D_800E6990_cameraCtl;
 
 s32 func_8004BDB8(SVECTOR *p) {
     SVECTOR v[4];
@@ -28,11 +28,11 @@ s32 func_8004BDB8(SVECTOR *p) {
     s16 hw, hh, hd;
     s16 x0, x1, y0, y1, z0, z1;
 
-    e = D_800E6990.entries;
-    if (D_800E6990.count == 0) {
+    e = D_800E6990_cameraCtl.entries;
+    if (D_800E6990_cameraCtl.count == 0) {
         return -1;
     }
-    for (i = 0; i < D_800E6990.count; i++) {
+    for (i = 0; i < D_800E6990_cameraCtl.count; i++) {
         if ((e[i].flags & 0x6000) == 0x6000) {
             continue;
         }

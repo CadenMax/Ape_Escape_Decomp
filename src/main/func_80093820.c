@@ -60,7 +60,7 @@ extern s32 func_8002FC40(s32);
 extern s32 func_80046638(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Eff *func_80072280(void);
-extern void func_80071EA4(s32, void *, s32);
+extern void Collision_Set_80071EA4(s32, void *, s32);
 extern s32 func_80093928(s32, Thing *, SVECTOR *);
 extern void func_80066F4C(SVECTOR *, s32);
 

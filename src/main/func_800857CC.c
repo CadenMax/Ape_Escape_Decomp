@@ -83,7 +83,7 @@ extern void func_8014022C(s16 *, SVECTOR *);
 extern s32 func_80043420(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Eff *func_80072280(void);
-extern void func_80071EA4(s32, Eff *, Cam *);
+extern void Collision_Set_80071EA4(s32, Eff *, Cam *);
 extern void func_8001486C(s16 *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_800161E0(Model *, MATRIX *, s32 *);
@@ -207,7 +207,7 @@ void func_800857CC(void) {
                 e->unk0->unk20 = e->unk13 * 48;
                 e->unk0->unk24 = 0xE36;
                 e->unk0->unk26 = 0x203;
-                func_80071EA4(0x11, e->unk0, &D_800EC2A0_player);
+                Collision_Set_80071EA4(0x11, e->unk0, &D_800EC2A0_player);
             }
             break;
         }

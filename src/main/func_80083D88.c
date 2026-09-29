@@ -38,7 +38,7 @@ extern Player D_800F5AE0;
 extern u8 D_800B2972;
 extern Obj *func_80072280(void);
 extern void func_800837B0(Ent *);
-extern s32 func_80071EA4(s32, Obj *, s32);
+extern s32 Collision_Set_80071EA4(s32, Obj *, s32);
 extern void func_80072334(Obj *);
 extern void func_80072078(Obj *);
 extern void func_8006EDD8(void *, s32, s32, s32);
@@ -81,7 +81,7 @@ void func_80083D88(void) {
                 if (near) {
                     if ((e->obj = func_80072280()) != 0) {
                         func_800837B0(e);
-                        if (func_80071EA4(9, e->obj, 0) < 0) {
+                        if (Collision_Set_80071EA4(9, e->obj, 0) < 0) {
                             func_80072334(e->obj);
                             e->obj = 0;
                         }

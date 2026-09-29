@@ -34,7 +34,10 @@ extern Unk800B21B0 D_800B21B0;
 extern Node71EA4 *D_800B21B8;
 extern Node71EA4 *D_800B21BC;
 
-s32 func_80071EA4(s32 arg0, Unk71EA4A *arg1, Unk71EA4B *arg2) {
+// Registers a collision node {type, shape, owner} in the active list (head
+// D_800B21B8, tail D_800B21BC). Out of nodes prints the developers' "Collision_set
+// Error %d". 55 callers.
+s32 Collision_Set_80071EA4(s32 arg0, Unk71EA4A *arg1, Unk71EA4B *arg2) {
     Node71EA4 *node;
     Node71EA4 *last;
     u16 type;

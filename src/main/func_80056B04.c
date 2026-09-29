@@ -28,7 +28,7 @@ typedef struct Vec56B04 {
     s32 z;
 } Vec56B04;
 
-extern void func_80071EA4(s32, void *, s32);
+extern void Collision_Set_80071EA4(s32, void *, s32);
 extern void func_8007CDE8(void *);
 
 void func_80056B04(Entity56B04 *arg0, Vec56B04 *arg1, s16 arg2) {
@@ -50,7 +50,7 @@ void func_80056B04(Entity56B04 *arg0, Vec56B04 *arg1, s16 arg2) {
     arg0->unk7F = 0;
     arg0->unkE0 &= ~2;
     if ((arg0->unkE0 >> 14) & 1) {
-        func_80071EA4(4, &arg0->unk24, (s32) arg0);
+        Collision_Set_80071EA4(4, &arg0->unk24, (s32) arg0);
         if ((arg0->unkE0 >> 27) & 1) {
             func_8007CDE8(&arg0->unk1C);
         }

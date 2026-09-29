@@ -57,7 +57,7 @@ extern s32 D_80140BC0;
 extern void func_80058658(Actor *, s32);
 extern void func_8005868C(Actor *, s32);
 extern s32 func_80057160(Actor *, s32, s32);
-extern void func_80071EA4(s32, Thing *, Actor *);
+extern void Collision_Set_80071EA4(s32, Thing *, Actor *);
 extern void func_8007CDE8(Thing2 *);
 extern void func_80056BE4(s32, s32, s32);
 
@@ -88,7 +88,7 @@ void func_8013DA40(Actor *arg0) {
     D_80140B80.vy = D_80140BB8.y;
     D_80140BB8.z = arg0->unk2C;
     D_80140B80.vz = D_80140BB8.z;
-    func_80071EA4(4, &D_80140B80, arg0);
+    Collision_Set_80071EA4(4, &D_80140B80, arg0);
     func_8007CDE8(&D_80140BB8);
     func_80056BE4(0x1B, 0, arg0->unkCB);
     D_80140BC0 = 1;

@@ -58,7 +58,7 @@ extern Actor *D_800B4E00;
 extern u8 D_800E69A8;
 
 extern void func_800A3820(void *, s32, s32);
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 extern void func_800469B0(s32 arg0);
 extern void func_80048D30(Actor *, u16 *, s32);
 extern void func_8005DD48(void);
@@ -79,7 +79,7 @@ void func_8004D42C(void) {
         if (D_800B8D80.unk20 == 0) {
             if (D_800B8D80.unk29 == 0) {
                 if (D_800B8D80.unk28 != 0) {
-                    func_8004D3BC(D_800B8D80.unk28 - 1);
+                    EventCam_Start_8004D3BC(D_800B8D80.unk28 - 1);
                     D_800B8D80.unk22 = 0;
                 } else {
                     D_800EC410.unk8100 = 0;

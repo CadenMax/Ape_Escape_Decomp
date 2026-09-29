@@ -131,7 +131,7 @@ typedef struct Scratch {
 
 extern Player D_800EC2A0_player;
 extern Gfx D_800EC410;
-extern Game D_800E6990;
+extern Game D_800E6990_cameraCtl;
 extern u8 D_800E69C2;
 extern Pad D_800E53E0;
 extern SVECTOR D_800F4BF0[];
@@ -287,7 +287,7 @@ void func_80063688(void) {
     w = &D_800EC2A0_player;
     if (w->unk102 != 0) {
         shadow(w, sc);
-    } else if (D_800E6990.unk32 != 1 && D_800E6990.unk46 != 1) {
+    } else if (D_800E6990_cameraCtl.unk32 != 1 && D_800E6990_cameraCtl.unk46 != 1) {
         if (D_800F4E8E <= 0 || !(D_800F4E8E & 1)) {
             func_80015D78(2, w->unkF4 << 4, w->unkF5 << 4, w->unkF6 << 4);
             if (*(s32 *)&w->unkF4 != *(s32 *)&w->unkF8) {
@@ -300,7 +300,7 @@ void func_80063688(void) {
         }
     }
 
-    if (D_800E6990.unk32 == 1) {
+    if (D_800E6990_cameraCtl.unk32 == 1) {
         if (D_800EC392_heldGadget == 4 && D_800F51E0_gadgets.unk4 == 1) {
             D_800F51E0_gadgets.unk4 = 0;
             D_800F51E0_gadgets.unk8 = 0;
@@ -309,7 +309,7 @@ void func_80063688(void) {
     } else if (func_80068BDC() != 0) {
         func_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
         func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800EC1A0);
-        if (D_800E6990.unk32 != 1 && (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x400) &&
+        if (D_800E6990_cameraCtl.unk32 != 1 && (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x400) &&
             D_800EC388 > 0 && D_800F52A0 == 0) {
             func_8007C678();
         }
@@ -368,7 +368,7 @@ void func_80063688(void) {
         sc->unk18 -= u->unk60.vx >> 8;
         sc->unk20 -= u->unk60.vz >> 8;
     }
-    if (D_800E6990.unk32 != 1 && D_800E6990.unk46 != 1 && u->unk136 != 0) {
+    if (D_800E6990_cameraCtl.unk32 != 1 && D_800E6990_cameraCtl.unk46 != 1 && u->unk136 != 0) {
         func_8001F624(&sc->unk18, u->unk12C, 0x54, u->unk104);
     }
 }

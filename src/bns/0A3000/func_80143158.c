@@ -64,12 +64,12 @@ extern s32 D_800EC2C4;
 extern s32 D_800EC2CC;
 extern Player D_800EC2A0_player;
 
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
 extern Eff *func_80072280(void);
-extern void func_80071EA4(s32, Eff *, s32);
+extern void Collision_Set_80071EA4(s32, Eff *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_80143158(Ctrl *p) {
@@ -88,7 +88,7 @@ s32 func_80143158(Ctrl *p) {
         if (u->unk2 == 1) {
             p->unk2 = 1;
             p->unk6 = 0;
-            func_8004D3BC(0);
+            EventCam_Start_8004D3BC(0);
             D_800EC410.unk8100 = 7;
             Sound_StopSE_80088144(0x66, p->unk16);
         }
@@ -119,7 +119,7 @@ s32 func_80143158(Ctrl *p) {
                 e->unk20 = 0x80;
                 e->unk24 = 0x401;
                 e->unk26 = 0x202;
-                func_80071EA4(6, e, 0);
+                Collision_Set_80071EA4(6, e, 0);
             }
         }
         break;

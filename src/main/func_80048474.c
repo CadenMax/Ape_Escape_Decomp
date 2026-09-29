@@ -52,7 +52,7 @@ typedef struct Unk800EC410 {
 extern u8 D_800E69C2;
 extern u8 D_800E69D6;
 extern Unk800E53E0 D_800E53E0;
-extern Unk800E6990 D_800E6990;
+extern Unk800E6990 D_800E6990_cameraCtl;
 extern Unk800EC2A0 D_800EC2A0_player;
 extern Unk800EC410 D_800EC410;
 extern Entity *D_800B4E00;
@@ -131,12 +131,12 @@ void func_80048474(Actor *arg0) {
             }
         }
         if (D_800E53E0.unk158 & D_800E53E0.unk160 & 4) {
-            if (D_800E6990.unk46 == 1) {
+            if (D_800E6990_cameraCtl.unk46 == 1) {
                 func_8004B530();
-            } else if (D_800E6990.unk32 != 1 && D_800E6990.unk3E == 0 &&
-                       D_800E6990.unk41 == 0 && D_800EC410.unk8158 != 1 &&
+            } else if (D_800E6990_cameraCtl.unk32 != 1 && D_800E6990_cameraCtl.unk3E == 0 &&
+                       D_800E6990_cameraCtl.unk41 == 0 && D_800EC410.unk8158 != 1 &&
                        func_8005DCA8() != 0) {
-                ent = &D_800B4E00[D_800E6990.unk18];
+                ent = &D_800B4E00[D_800E6990_cameraCtl.unk18];
                 if (ent->unk32 < 0xF) {
                     func_80047674(ent);
                     ent->unk81 = 0;

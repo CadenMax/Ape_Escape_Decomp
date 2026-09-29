@@ -51,7 +51,7 @@ extern State D_80142320;
 extern s32 func_8009648C(s32);
 extern void func_8013D000(s32, Actor *, u8 *);
 extern void func_8013F3A4(Actor *, s32);
-extern void func_80071EA4(s32, s32 *, Actor *);
+extern void Collision_Set_80071EA4(s32, s32 *, Actor *);
 extern void func_8013F398(s32);
 extern void func_8013E020(void);
 extern void func_8013D33C(void);
@@ -83,7 +83,7 @@ void func_8013DA10(void) {
         p->unk62 = 0;
         p->unk64 = 0x1000;
         func_8013F3A4(p, 0);
-        func_80071EA4(5, &p->x, p);
+        Collision_Set_80071EA4(5, &p->x, p);
         p->unk48 = 1;
         p->unk4A = -0x3E00;
         p->unk44 = 0xB4;

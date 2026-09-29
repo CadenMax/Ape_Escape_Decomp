@@ -80,7 +80,7 @@ extern s32 D_801444E4;
 
 extern s32 func_8009648C(s32);
 extern void func_8013D000(s32, Actor *, u8 *);
-extern void func_80071EA4(s32, s32 *, void *);
+extern void Collision_Set_80071EA4(s32, s32 *, void *);
 extern void func_801406F8(s32);
 extern void func_8013F86C(void);
 extern void func_8013E4A8(void);
@@ -117,7 +117,7 @@ void func_8013DAE8(void) {
         p->unk62 = 0;
         p->unk64 = -0x1000;
         if (*e == 0xD4) {
-            func_80071EA4(5, &p->x, p);
+            Collision_Set_80071EA4(5, &p->x, p);
             p->unk48 = 0;
             p->unk4A = -0x4000;
             p->unk44 = 0x258;
@@ -126,7 +126,7 @@ void func_8013DAE8(void) {
         e += 0x10;
     }
     for (i = 0, q = D_80144888, p = &D_80144460[3]; i < 2; i++, p++, q++) {
-        func_80071EA4(5, &q->x, q);
+        Collision_Set_80071EA4(5, &q->x, q);
         q->unk70 = 0x180 - i * 0x300;
         q->unk4A = -0x4000;
         q->unk48 = 0;

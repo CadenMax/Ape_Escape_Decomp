@@ -50,7 +50,7 @@ extern void Sound_StopSE_80088144(s32, s32);
 extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
 extern void func_80087C0C(s32, s32, s32, SVECTOR *);
 extern Eff *func_80072280(void);
-extern void func_80071EA4(s32, Eff *, s32);
+extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
 s32 func_80142508(Anim *arg0) {
     SVECTOR p0;
@@ -110,7 +110,7 @@ s32 func_80142508(Anim *arg0) {
                             e->unk20 = 0x80;
                             e->unk24 = 0x401;
                             e->unk26 = 0x202;
-                            func_80071EA4(6, e, 0);
+                            Collision_Set_80071EA4(6, e, 0);
                         }
                     }
                 }

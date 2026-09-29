@@ -30,7 +30,7 @@ extern int D_80140D40, D_80140D44, D_80140D48;
 extern Effect D_80140D00;
 extern SVECTOR D_80140D38;
 extern void func_8013EC24(Actor *);
-extern void func_80071EA4(int, Effect *, Actor *);
+extern void Collision_Set_80071EA4(int, Effect *, Actor *);
 extern void func_8007CDE8(SVECTOR *);
 extern void func_8005868C(Actor *, int);
 
@@ -55,7 +55,7 @@ void func_8013ED4C(Actor *actor)
     D_80140D00.field24 = 1;
     D_80140D00.flags26 = 0x8103;
     func_8013EC24(actor);
-    func_80071EA4(4, &D_80140D00, actor);
+    Collision_Set_80071EA4(4, &D_80140D00, actor);
     func_8007CDE8(&D_80140D38);
     if (actor->field8C != 0) {
         func_8005868C(actor, 1);

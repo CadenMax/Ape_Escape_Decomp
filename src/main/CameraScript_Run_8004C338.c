@@ -56,7 +56,7 @@ typedef struct {
     s16 z;
 } Vec3;
 
-extern Unk6990 D_800E6990;
+extern Unk6990 D_800E6990_cameraCtl;
 extern Unk4410 D_800F4410;
 extern Vec3 D_800F4670_cameraEye;
 extern char D_800A4DE4[];
@@ -147,13 +147,13 @@ void CameraScript_Run_8004C338(Actor *o) {
             break;
         case 3:
             v1 = *pc++;
-            D_800E6990.unk3F = 1;
-            D_800E6990.unk34 = v1;
+            D_800E6990_cameraCtl.unk3F = 1;
+            D_800E6990_cameraCtl.unk34 = v1;
             break;
         case 4:
             v2 = *pc++;
-            D_800E6990.unk40 = 1;
-            D_800E6990.unk36 = v2;
+            D_800E6990_cameraCtl.unk40 = 1;
+            D_800E6990_cameraCtl.unk36 = v2;
             break;
         case 21:
             scr[0] += *pc++;

@@ -53,7 +53,7 @@ extern s32 func_8002FB70(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern Eff *func_80072280(void);
-extern void func_80071EA4(s32, Eff *, s32);
+extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
 s32 func_801420E8(Door *o) {
     SVECTOR rot;
@@ -163,7 +163,7 @@ s32 func_801420E8(Door *o) {
                 e->unk20 = 0x100;
                 e->unk24 = 1;
                 e->unk26 = 0x202;
-                func_80071EA4(6, e, 0);
+                Collision_Set_80071EA4(6, e, 0);
             }
         }
     }

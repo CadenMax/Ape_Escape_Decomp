@@ -28,7 +28,7 @@ typedef struct Cam {
 extern Cam D_800EC2A0_player;
 
 extern Obj *func_80072280(void);
-extern void func_80071EA4(s32, Obj *, s32);
+extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
 void func_8013D708(Thing *arg0, s32 arg1, s16 arg2) {
     s32 dx;
@@ -50,6 +50,6 @@ void func_8013D708(Thing *arg0, s32 arg1, s16 arg2) {
         arg0->obj->unk20 = arg2;
         arg0->obj->unk24 = 1;
         arg0->obj->unk26 = 0x200;
-        func_80071EA4(7, arg0->obj, arg1);
+        Collision_Set_80071EA4(7, arg0->obj, arg1);
     }
 }

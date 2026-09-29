@@ -11,7 +11,7 @@ typedef struct UnkStruct8013 {
 extern UnkStruct8013 D_80143170;
 
 extern void func_8013F844(void);
-extern void func_80071EA4(s32 arg0, UnkStruct8013 *arg1, s32 arg2);
+extern void Collision_Set_80071EA4(s32 arg0, UnkStruct8013 *arg1, s32 arg2);
 
 void func_8013F8A4(s32 arg0) {
     D_80143170.unk26 = -0x4000;
@@ -19,5 +19,5 @@ void func_8013F8A4(s32 arg0) {
     D_80143170.unk24 = 0;
     D_80143170.unk22 = 0x320;
     func_8013F844();
-    func_80071EA4(4, &D_80143170, arg0);
+    Collision_Set_80071EA4(4, &D_80143170, arg0);
 }

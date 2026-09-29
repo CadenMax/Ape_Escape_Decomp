@@ -50,7 +50,7 @@ extern u8 D_800AF920;
 extern s32 func_8009648C(s32);
 extern void func_8013D440(s32, Unk *, void *);
 extern void func_8013EF0C(Unk *, s32);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void func_8013EF00(s32);
 extern void func_8013F544(void);
 extern void func_8013E14C(void);
@@ -82,7 +82,7 @@ void func_8013DF90(void) {
         p->unk90 = 0;
         p->unk93 = 0;
         p->unk92 = 0;
-        func_80071EA4(5, &p->unk24, p);
+        Collision_Set_80071EA4(5, &p->unk24, p);
         p->unk48 = 1;
         p->unk4A = -0x3E00;
         p->unk44 = 0x1C2;
@@ -94,7 +94,7 @@ void func_8013DF90(void) {
     D_80141880.unk1C = 0;
     D_80141880.unk1D = 0;
     D_80141880.unk1F = 0;
-    func_80071EA4(5, &D_801422F8.unk24, &D_801422F8);
+    Collision_Set_80071EA4(5, &D_801422F8.unk24, &D_801422F8);
     D_801422F8.unk4A = 0x4000;
     D_801422F8.unk44 = 0x50;
     D_801422F8.unk48 = 0;

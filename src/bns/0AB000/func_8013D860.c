@@ -52,7 +52,7 @@ extern void func_80048A20(s32);
 extern void func_8013E8C0(void);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern Eff *func_80072280(void);
-extern void func_80071EA4(s32, Eff *, s32);
+extern void Collision_Set_80071EA4(s32, Eff *, s32);
 extern void func_8006FA70(Boom *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
@@ -125,7 +125,7 @@ void func_8013D860(void) {
                 ((Eff *)b->unk40)->unk22 = abs(d);
                 ((Eff *)b->unk40)->unk24 = 0x201;
                 ((Eff *)b->unk40)->unk26 = 0x200;
-                func_80071EA4(0x10, (Eff *)b->unk40, 0);
+                Collision_Set_80071EA4(0x10, (Eff *)b->unk40, 0);
             }
         }
         func_8006FA70(p);

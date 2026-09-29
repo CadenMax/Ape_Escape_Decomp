@@ -64,7 +64,7 @@ typedef struct {
     Blk8 unk8268;
 } StructEC410;
 
-extern Struct6990 D_800E6990;
+extern Struct6990 D_800E6990_cameraCtl;
 extern Entity *D_800B4E00;
 extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
@@ -82,40 +82,40 @@ void func_80046E08(void) {
     s32 var_s3;
     u8 cur;
 
-    var_s1 = D_800E6990.unk18;
+    var_s1 = D_800E6990_cameraCtl.unk18;
     var_s2 = 1;
-    if (D_800E6990.unk1B != 0xFF) {
-        var_s1 = D_800E6990.unk1B;
+    if (D_800E6990_cameraCtl.unk1B != 0xFF) {
+        var_s1 = D_800E6990_cameraCtl.unk1B;
         var_s2 = 4;
         if (D_800B4E00[var_s1].unk8E == 1) {
             var_s2 = 5;
         }
     }
-    if (D_800E6990.unk42 != 0) {
-        var_s1 = D_800E6990.unk18;
+    if (D_800E6990_cameraCtl.unk42 != 0) {
+        var_s1 = D_800E6990_cameraCtl.unk18;
         var_s2 = 1;
     }
-    if (D_800E6990.unk38 == 1) {
-        var_s1 = D_800E6990.unk1A;
+    if (D_800E6990_cameraCtl.unk38 == 1) {
+        var_s1 = D_800E6990_cameraCtl.unk1A;
         var_s2 = 3;
     }
-    if ((D_800E6990.unk32 == 1 || D_800E6990.unk46 == 1) && func_8004A960() == 0) {
-        var_s1 = D_800E6990.unk19;
+    if ((D_800E6990_cameraCtl.unk32 == 1 || D_800E6990_cameraCtl.unk46 == 1) && func_8004A960() == 0) {
+        var_s1 = D_800E6990_cameraCtl.unk19;
         var_s2 = 2;
     }
-    if (D_800E6990.unk41 != 0) {
-        var_s1 = D_800E6990.unk1B;
+    if (D_800E6990_cameraCtl.unk41 != 0) {
+        var_s1 = D_800E6990_cameraCtl.unk1B;
         var_s2 = 4;
     }
 
-    cur = D_800E6990.unkE;
+    cur = D_800E6990_cameraCtl.unkE;
     if (cur == var_s1) {
         return;
     }
     var_s3 = 0;
-    if (cur == D_800E6990.unk19 || var_s1 == D_800E6990.unk19) {
+    if (cur == D_800E6990_cameraCtl.unk19 || var_s1 == D_800E6990_cameraCtl.unk19) {
         var_s3 = 2;
-    } else if (var_s2 == 3 || D_800E6990.unkF == 3) {
+    } else if (var_s2 == 3 || D_800E6990_cameraCtl.unkF == 3) {
         var_s3 = 3;
     } else if (var_s2 == 5) {
         other = &D_800B4E00[cur];
@@ -131,19 +131,19 @@ void func_80046E08(void) {
                 return;
             }
         }
-    } else if (var_s2 == 1 && (u8)(D_800E6990.unkF - 4) < 2) {
+    } else if (var_s2 == 1 && (u8)(D_800E6990_cameraCtl.unkF - 4) < 2) {
         var_s3 = 1;
         func_80049534();
     }
 
-    D_800E6990.unk30 = 0x80;
-    D_800E6990.unk2E = var_s3;
-    if (var_s2 == 4 && D_800E6990.unk41 != 0) {
-        D_800E6990.unk30 = 0;
+    D_800E6990_cameraCtl.unk30 = 0x80;
+    D_800E6990_cameraCtl.unk2E = var_s3;
+    if (var_s2 == 4 && D_800E6990_cameraCtl.unk41 != 0) {
+        D_800E6990_cameraCtl.unk30 = 0;
     }
-    D_800E6990.unk1C = D_800EC410.unk8260;
-    D_800E6990.unk24 = D_800EC410.unk8268;
-    D_800E6990.unkE = var_s1;
-    D_800E6990.unkF = var_s2;
+    D_800E6990_cameraCtl.unk1C = D_800EC410.unk8260;
+    D_800E6990_cameraCtl.unk24 = D_800EC410.unk8268;
+    D_800E6990_cameraCtl.unkE = var_s1;
+    D_800E6990_cameraCtl.unkF = var_s2;
     func_80046DCC(var_s1);
 }

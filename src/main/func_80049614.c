@@ -109,7 +109,7 @@ typedef struct Player {
     s32 unk70;
 } Player;
 
-extern Game D_800E6990;
+extern Game D_800E6990_cameraCtl;
 extern s32 D_800E7980_viewMatrix[];
 extern Gfx D_800EC410;
 extern Pad D_800E53E0;
@@ -166,10 +166,10 @@ void func_80049614(Cam *cam, s32 mode) {
     s32 i;
     Pad *pd;
 
-    if (D_800E6990.unk47 != 0) {
+    if (D_800E6990_cameraCtl.unk47 != 0) {
         return;
     }
-    D_800E6990.unk47 = 1;
+    D_800E6990_cameraCtl.unk47 = 1;
     v.vx = sc->unk10;
     v.vy = sc->unk1A - 0x80;
     v.vz = sc->unk14;
@@ -182,11 +182,11 @@ void func_80049614(Cam *cam, s32 mode) {
     ofsB = cam->unk6;
     dist = cam->unk4;
     if (mode == 0) {
-        if (D_800E6990.unk3F != 0) {
-            ofsB = D_800E6990.unk34;
+        if (D_800E6990_cameraCtl.unk3F != 0) {
+            ofsB = D_800E6990_cameraCtl.unk34;
         }
-        if (D_800E6990.unk40 != 0) {
-            dist = D_800E6990.unk36;
+        if (D_800E6990_cameraCtl.unk40 != 0) {
+            dist = D_800E6990_cameraCtl.unk36;
         }
         if ((D_800EC2A0_player.unk70 & 0xF0) == 0x80) {
             ofsB = -0xDC;
@@ -204,7 +204,7 @@ void func_80049614(Cam *cam, s32 mode) {
                 ofsB = -(q << 3);
             }
         }
-    } else if (D_800E6990.unk48 == 1) {
+    } else if (D_800E6990_cameraCtl.unk48 == 1) {
         ofsB = 0;
         ofsA = -0x8C;
     }

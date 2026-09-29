@@ -89,7 +89,7 @@ extern void func_8002FCE0(Vec8 *, void *);
 extern void func_80030200(Vec8 *, Vec8 *);
 extern u32 func_800934D8(Vec2s *, Vec2s *, s16, Vec3l *);
 extern Unk8005815CSub *func_80072280(void);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 
 s32 func_800932A8(Struct932A8 *arg0) {
     Vec8 sp10;
@@ -145,7 +145,7 @@ s32 func_800932A8(Struct932A8 *arg0) {
             p->unk20 = arg0->unkE;
             p->unk24 = 1;
             p->unk26 = 0x203;
-            func_80071EA4(6, p, 0);
+            Collision_Set_80071EA4(6, p, 0);
         }
     }
     return 0;

@@ -49,7 +49,7 @@ extern Glob D_800EC410;
 extern Nd *D_800B4E24;
 
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 extern void func_800147F0(SVECTOR *, void *);
 
 s32 func_801421E4(Ctl *arg0) {
@@ -66,7 +66,7 @@ s32 func_801421E4(Ctl *arg0) {
                 arg0->unk2 = 1;
                 arg0->unk6 = 0;
                 Sound_PlaySE_800878D0(0xAA);
-                func_8004D3BC(0);
+                EventCam_Start_8004D3BC(0);
                 D_800EC410.unk8100 = 7;
             }
         }

@@ -94,7 +94,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern Unk8005815CSub *func_80072280(void);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 extern s32 func_80079858(s32, s32, s32);
 extern s32 func_8007CAA8(s32);
 extern void func_8009954C(void);
@@ -195,7 +195,7 @@ dir_done:
                 p->unk18 = D_800F5AE0.unk60;
                 p->unk24 = 0x22;
                 p->unk26 = 0x201;
-                func_80071EA4(6, p, &D_800F5AE0);
+                Collision_Set_80071EA4(6, p, &D_800F5AE0);
             }
         }
     } else {

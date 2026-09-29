@@ -22,7 +22,7 @@ typedef struct Arg {
 } Arg;
 
 extern Big D_800EC410;
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_8013EF7C(Arg *arg0) {
     s32 temp;
@@ -33,7 +33,7 @@ s32 func_8013EF7C(Arg *arg0) {
         temp = e->unk2;
         if (temp == 1) {
             arg0->unk2 = temp;
-            func_8004D3BC(3);
+            EventCam_Start_8004D3BC(3);
             arg0->unk6 = 0;
             D_800EC410.unk8100 = 7;
         }

@@ -24,7 +24,7 @@ typedef struct Emitter {
 
 extern s32 D_800EC2A0_player[];
 extern Obj *func_80072280(void);
-extern void func_80071EA4(s32 arg0, Obj *arg1, s32 arg2);
+extern void Collision_Set_80071EA4(s32 arg0, Obj *arg1, s32 arg2);
 
 void func_8013D1FC(Emitter *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     s32 dx;
@@ -46,6 +46,6 @@ void func_8013D1FC(Emitter *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
         arg0->unk0->unk20 = arg2;
         arg0->unk0->unk24 = arg3 | 1;
         arg0->unk0->unk26 = arg4;
-        func_80071EA4(7, arg0->unk0, arg1);
+        Collision_Set_80071EA4(7, arg0->unk0, arg1);
     }
 }

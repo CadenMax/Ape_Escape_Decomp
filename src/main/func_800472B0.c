@@ -30,26 +30,26 @@ typedef struct Unk6990 {
 } Unk6990;
 
 extern Unk4E00 *D_800B4E00;
-extern Unk6990 D_800E6990;
+extern Unk6990 D_800E6990_cameraCtl;
 
 void func_800472B0(s32 arg0) {
     Unk4E00 *p;
 
     p = &D_800B4E00[arg0];
-    if (D_800E6990.unk41 != 0) {
-        D_800E6990.unk41 = 0;
+    if (D_800E6990_cameraCtl.unk41 != 0) {
+        D_800E6990_cameraCtl.unk41 = 0;
     }
     if (p->unk93 != 0xFF) {
-        D_800E6990.unk4C[p->unk93].unk2 &= 0xFFF0;
+        D_800E6990_cameraCtl.unk4C[p->unk93].unk2 &= 0xFFF0;
     }
-    D_800E6990.unk2--;
-    if ((u32)(p->unk0 - 4) < 2U && D_800E6990.unk1B == arg0) {
-        D_800E6990.unk1B = 0xFF;
-        D_800E6990.unkC = 0;
-        D_800E6990.unkD = 0xFF;
+    D_800E6990_cameraCtl.unk2--;
+    if ((u32)(p->unk0 - 4) < 2U && D_800E6990_cameraCtl.unk1B == arg0) {
+        D_800E6990_cameraCtl.unk1B = 0xFF;
+        D_800E6990_cameraCtl.unkC = 0;
+        D_800E6990_cameraCtl.unkD = 0xFF;
     }
-    if (D_800E6990.unk4 == arg0) {
-        D_800E6990.unkE = arg0;
+    if (D_800E6990_cameraCtl.unk4 == arg0) {
+        D_800E6990_cameraCtl.unkE = arg0;
     }
     p->unk0 = 0;
 }

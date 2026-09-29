@@ -32,7 +32,7 @@ extern Player D_800EC2A0_player;
 
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Effect *func_80072280(void);
-extern void func_80071EA4(s32, Effect *, s32);
+extern void Collision_Set_80071EA4(s32, Effect *, s32);
 
 s32 func_80091E04(s16 arg0, Box *arg1, s16 arg2) {
     SVECTOR dir;
@@ -98,7 +98,7 @@ s32 func_80091E04(s16 arg0, Box *arg1, s16 arg2) {
             fx->unk24 = 1;
             fx->unk20 = size;
             fx->unk26 = 0x202;
-            func_80071EA4(6, fx, 0);
+            Collision_Set_80071EA4(6, fx, 0);
         }
     }
     return 0;

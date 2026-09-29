@@ -23,13 +23,13 @@ typedef struct Big {
     u32 unk8100;
 } Big;
 
-extern Ctl D_800E6990;
+extern Ctl D_800E6990_cameraCtl;
 extern Big D_800EC410;
 
 void func_800476B0(s32 arg0, s32 arg1, s32 arg2) {
-    Thing *p = D_800E6990.unk8;
+    Thing *p = D_800E6990_cameraCtl.unk8;
 
-    if (D_800E6990.unk38 != 1 && !(D_800EC410.unk8100 & 1)) {
+    if (D_800E6990_cameraCtl.unk38 != 1 && !(D_800EC410.unk8100 & 1)) {
         p->unkA += arg0;
         p->unkC += arg1;
         p->unkE += arg2;

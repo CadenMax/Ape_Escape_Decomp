@@ -48,7 +48,7 @@ extern void func_80015CE8(Snd *, s32);
 extern void func_8013D358(s32, s32, s32);
 extern void func_80048A20(s32);
 extern void func_80052D0C(s32);
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
     Obj *o;
@@ -99,7 +99,7 @@ s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         break;
     case 7:
         o->state = 1;
-        func_8004D3BC(0);
+        EventCam_Start_8004D3BC(0);
         D_800EC410.unk8100 = 7;
         break;
     case 5:

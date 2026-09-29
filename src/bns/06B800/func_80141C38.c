@@ -34,7 +34,7 @@ typedef struct Foo {
 
 extern Foo D_800EC410;
 
-extern void func_8004D3BC(s32);
+extern void EventCam_Start_8004D3BC(s32);
 extern s32 func_800879B8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Sound_StopSE_80088144(s32, s32);
@@ -58,7 +58,7 @@ s32 func_80141C38(Actor *p) {
                 tmp = e->unk2;
                 if (tmp == 1) {
                     p->unk2 = tmp;
-                    func_8004D3BC(p->unkA - 1);
+                    EventCam_Start_8004D3BC(p->unkA - 1);
                     D_800EC410.unk8100 = 3;
                     p->unk6 = 0;
                     p->unk16 = func_800879B8(0, 0x7C);

@@ -37,7 +37,7 @@ typedef struct {
 } Scratch;
 
 extern UnkEC2A0 D_800EC2A0_player;
-extern UnkE6990 D_800E6990;
+extern UnkE6990 D_800E6990_cameraCtl;
 
 extern void func_800154FC(UnkEC2A0 *, SVECTOR *);
 
@@ -54,6 +54,6 @@ void func_80047DC4(void) {
     sp->unk6C = D_800EC2A0_player.unk34;
     sp->unk70 = D_800EC2A0_player.unk38;
     sp->unk2C = D_800EC2A0_player.unk12C;
-    D_800E6990.unk6C = *(SVECTOR *)0x1F800010;
-    D_800E6990.unk74 = *(SVECTOR *)0x1F800040;
+    D_800E6990_cameraCtl.unk6C = *(SVECTOR *)0x1F800010;
+    D_800E6990_cameraCtl.unk74 = *(SVECTOR *)0x1F800040;
 }

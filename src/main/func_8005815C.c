@@ -27,7 +27,7 @@ typedef struct Unk8005815CSub {
 } Unk8005815CSub;
 
 extern Unk8005815CSub *func_80072280(void);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 
 Unk8005815CSub *func_8005815C(Struct8005815C *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
     Unk8005815CSub *p;
@@ -42,7 +42,7 @@ Unk8005815CSub *func_8005815C(Struct8005815C *arg0, s16 arg1, s16 arg2, s16 arg3
         p->unk22 = 0;
         p->unk24 = arg5;
         p->unk26 = arg6;
-        func_80071EA4(6, p, arg0);
+        Collision_Set_80071EA4(6, p, arg0);
     }
     return p;
 }

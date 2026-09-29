@@ -30,7 +30,7 @@ extern Struct5AE0 D_800EC2A0_player;
 
 extern s32 func_8007CAA8(s32);
 extern void func_8009954C(void);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 
 void func_80099440(s32 arg0, s32 arg1, s32 arg2) {
     Struct5AE0 *p;
@@ -55,7 +55,7 @@ void func_80099440(s32 arg0, s32 arg1, s32 arg2) {
         p->unk44 = 0x40;
         p->unk46 = 0x40;
         p->unk50 = 0;
-        func_80071EA4(2, &p->unk24, p);
+        Collision_Set_80071EA4(2, &p->unk24, p);
         p->unk78 = 0xA;
     }
 }

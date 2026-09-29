@@ -12,19 +12,19 @@ typedef struct Struct800E6990 {
     /* 0x4C */ Entry30 *unk4C;
 } Struct800E6990;
 
-extern Struct800E6990 D_800E6990;
+extern Struct800E6990 D_800E6990_cameraCtl;
 
 void func_8004BD2C(void) {
     s32 i;
     Entry30 *p;
 
-    p = D_800E6990.unk4C;
+    p = D_800E6990_cameraCtl.unk4C;
     i = 0;
-    if (D_800E6990.unk0 != 0) {
+    if (D_800E6990_cameraCtl.unk0 != 0) {
         do {
             i += 1;
             p->unk2 |= 0x6000;
             p++;
-        } while (i < (s32) D_800E6990.unk0);
+        } while (i < (s32) D_800E6990_cameraCtl.unk0);
     }
 }

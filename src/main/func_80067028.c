@@ -78,7 +78,7 @@ extern Cam D_800EC2A0_player;
 extern s16 D_800F4E8E;
 extern u8 D_800EC390;
 extern Gfx D_800EC410;
-extern Unk6990 D_800E6990;
+extern Unk6990 D_800E6990_cameraCtl;
 extern u8 D_800EC38F;
 extern s16 D_800EC388;
 extern s32 D_800B0344[];
@@ -196,7 +196,7 @@ s32 func_80067028(void) {
         break;
     }
     o = func_800721D0((u16)c->unk50 & 0xFFF);
-    m = &D_800E6990;
+    m = &D_800E6990_cameraCtl;
     s5 = o->unk26;
     s6 = o->unk24;
     if (m->unk38 == 1) {

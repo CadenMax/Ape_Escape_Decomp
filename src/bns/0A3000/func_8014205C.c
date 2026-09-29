@@ -35,7 +35,7 @@ typedef struct Big8014205C {
 } Big8014205C;
 
 extern Big8014205C D_800EC410;
-extern void func_8004D3BC(s32, Arg8014205C *, s32);
+extern void EventCam_Start_8004D3BC(s32, Arg8014205C *, s32);
 
 s32 func_8014205C(Arg8014205C *arg0) {
     EntA8014205C *ent;
@@ -50,7 +50,7 @@ s32 func_8014205C(Arg8014205C *arg0) {
         if (temp == 1) {
             arg0->unk2 = temp;
             ent->unk18 = (ent->unk18 & 0xFFF0) | 2;
-            func_8004D3BC(0, arg0, 1);
+            EventCam_Start_8004D3BC(0, arg0, 1);
             D_800EC410.unk8100 = 7;
         }
         break;

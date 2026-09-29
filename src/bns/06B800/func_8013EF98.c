@@ -29,7 +29,7 @@ typedef struct Actor {
 } Actor;
 
 extern Entry D_80143780[];
-extern void func_80071EA4(s32, Entry *, Actor *);
+extern void Collision_Set_80071EA4(s32, Entry *, Actor *);
 
 void func_8013EF98(Actor *actor, s32 idx) {
     Entry *e;
@@ -43,5 +43,5 @@ void func_8013EF98(Actor *actor, s32 idx) {
     e->unk24 = 0;
     e->unk22 = 0xFA;
     actor->unkB4 = e;
-    func_80071EA4(4, e, actor);
+    Collision_Set_80071EA4(4, e, actor);
 }

@@ -24,7 +24,7 @@ typedef struct Unk800E6990 {
 } Unk800E6990;
 
 extern UnkB4E00 *D_800B4E00;
-extern Unk800E6990 D_800E6990;
+extern Unk800E6990 D_800E6990_cameraCtl;
 
 extern void func_80047124(UnkB4E00 *, s32);
 
@@ -40,7 +40,7 @@ s32 func_80047204(s32 arg0, Vec4s *arg1) {
             base[i].unk2 = i;
             base[i].unk93 = 0xFF;
             func_80047124(&base[i], arg0);
-            D_800E6990.unk2++;
+            D_800E6990_cameraCtl.unk2++;
             return i;
         }
     }

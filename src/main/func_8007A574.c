@@ -87,7 +87,7 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8007CB40(MATRIX *, s32, s32);
 extern Eff *func_80072280(void);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 
 void func_8007A574(void) {
     u8 unused[0x50];
@@ -234,7 +234,7 @@ void func_8007A574(void) {
             o->unk24 = 0x836;
             o->unk26 = 0x202;
             p->unk14 = (Obj *)o;
-            func_80071EA4(0xD, o, &D_800EC2A0_player);
+            Collision_Set_80071EA4(0xD, o, &D_800EC2A0_player);
         }
         o = func_80072280();
         if (o != 0) {
@@ -250,7 +250,7 @@ void func_8007A574(void) {
             o->unk24 = 0x836;
             o->unk26 = 0x202;
             D_800F51E0_gadgets.unk18 = (Obj *)o;
-            func_80071EA4(0xC, o, &D_800EC2A0_player);
+            Collision_Set_80071EA4(0xC, o, &D_800EC2A0_player);
         }
     }
 }

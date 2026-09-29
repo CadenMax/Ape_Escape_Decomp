@@ -29,14 +29,14 @@ typedef struct Struct800E6990 {
 } Struct800E6990;
 
 extern Obj *D_800B4E04;
-extern Struct800E6990 D_800E6990;
+extern Struct800E6990 D_800E6990_cameraCtl;
 
 void func_80047F00(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     Obj *o = D_800B4E04;
 
     if (o != 0) {
-        D_800E6990.unk48 = 0;
+        D_800E6990_cameraCtl.unk48 = 0;
         sp->c.vx = -o->rot.vx;
         sp->c.vy = o->rot.vy;
         sp->c.vz = -o->rot.vz;
@@ -44,7 +44,7 @@ void func_80047F00(void) {
         sp->b.vy = o->py;
         if (o->unk46 < 0) {
             sp->b.vy += 0x180;
-            D_800E6990.unk48 = 1;
+            D_800E6990_cameraCtl.unk48 = 1;
         }
         sp->b.vz = o->pz;
         sp->a.vx = sp->b.vx;
@@ -54,6 +54,6 @@ void func_80047F00(void) {
         sp->d.vy = o->v30.vy;
         sp->d.vz = o->v30.vz;
     }
-    D_800E6990.unk6C = sp->a;
-    D_800E6990.unk74 = sp->c;
+    D_800E6990_cameraCtl.unk6C = sp->a;
+    D_800E6990_cameraCtl.unk74 = sp->c;
 }

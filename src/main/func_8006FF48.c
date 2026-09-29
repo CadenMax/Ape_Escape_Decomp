@@ -44,7 +44,7 @@ typedef struct Eff {
 extern Eff D_800BAFC0[16];
 extern void func_8006FA70(Eff *);
 extern Obj *func_80072280(void);
-extern void func_80071EA4(s32, void *, s32);
+extern void Collision_Set_80071EA4(s32, void *, s32);
 
 void func_8006FF48(void) {
     s32 i;
@@ -89,6 +89,6 @@ void func_8006FF48(void) {
         p->unk50->unk22 = r;
         p->unk50->unk24 = p->unk4C | 1;
         p->unk50->unk26 = 0x200;
-        func_80071EA4(0x10, p->unk50, 0);
+        Collision_Set_80071EA4(0x10, p->unk50, 0);
     }
 }

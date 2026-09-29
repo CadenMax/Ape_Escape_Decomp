@@ -67,7 +67,7 @@ extern s32 func_80079858(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void func_80030200(void *, void *);
 extern Unk8005815CSub *func_80072280(void);
-extern void func_80071EA4(s32, void *, s32);
+extern void Collision_Set_80071EA4(s32, void *, s32);
 extern void func_8006F430(Vec8 *, s32, u8 *, s32);
 
 void func_80084D64(void) {
@@ -178,7 +178,7 @@ void func_80084D64(void) {
             p->unkC->unk20 = p->unk30;
             p->unkC->unk24 = p->unk2A;
             p->unkC->unk26 = p->unk2C;
-            func_80071EA4(7, p->unkC, p->unk8);
+            Collision_Set_80071EA4(7, p->unkC, p->unk8);
         }
         if (p->unk1 & 0x10) {
             sp28 = *pos;

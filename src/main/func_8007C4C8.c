@@ -42,7 +42,7 @@ extern UnkEC2A0 D_800EC2A0_player;
 extern UnkF51E0 D_800F51E0_gadgets;
 
 extern Unk8005815CSub *func_80072280(void);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 
 void func_8007C4C8(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
     Unk8005815CSub *p;
@@ -57,7 +57,7 @@ void func_8007C4C8(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
         p->unk24 = arg2;
         p->unk26 = arg3;
         D_800F51E0_gadgets.unk4C = p;
-        func_80071EA4(6, p, &D_800EC2A0_player);
+        Collision_Set_80071EA4(6, p, &D_800EC2A0_player);
     }
     p = func_80072280();
     if (p != 0) {
@@ -69,6 +69,6 @@ void func_8007C4C8(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
         p->unk24 = arg2;
         p->unk26 = arg3;
         D_800F51E0_gadgets.unk50 = p;
-        func_80071EA4(6, p, &D_800EC2A0_player);
+        Collision_Set_80071EA4(6, p, &D_800EC2A0_player);
     }
 }

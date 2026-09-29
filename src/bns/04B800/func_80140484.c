@@ -79,7 +79,7 @@ extern void func_8002FCE0(SVECTOR *, s32);
 extern u32 func_800934D8(XZ *, XZ *, s16, VECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Spawn *func_80072280(void);
-extern void func_80071EA4(s32, Spawn *, s32);
+extern void Collision_Set_80071EA4(s32, Spawn *, s32);
 
 s32 func_80140484(Ctrl *c) {
     SVECTOR v;
@@ -165,7 +165,7 @@ s32 func_80140484(Ctrl *c) {
             sp->unk20 = c->unkE;
             sp->unk24 = 1;
             sp->unk26 = 0x202;
-            func_80071EA4(6, sp, 0);
+            Collision_Set_80071EA4(6, sp, 0);
         }
     }
     return 0;

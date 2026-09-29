@@ -79,7 +79,7 @@ extern Eff *func_80072280(void);
 extern void func_800300D0(MATRIX *, void *, void *);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void func_8007C4C8(void *, s32, s32, s32);
 
 // Per-state script interpreter for Spike: its opcodes include 4 (call from
@@ -144,7 +144,7 @@ loop:
                     func_800300D0(m, &sv, &o->unk18);
                     o->unk24 = q->unk8;
                     o->unk26 = q->unkA;
-                    func_80071EA4(6, o, pl);
+                    Collision_Set_80071EA4(6, o, pl);
                 }
                 break;
             case 3:
@@ -162,7 +162,7 @@ loop:
                         o3->unk4 = pl->unk28 + sv.vy;
                         o3->unk8 = pl->unk2C + sv.vz;
                         o3->unk20 = q3->unk3 * 8;
-                        func_80071EA4(8, o3, pl);
+                        Collision_Set_80071EA4(8, o3, pl);
                         o3->unk24 = 0x100;
                         o3->unk26 = 0;
                     }
@@ -177,7 +177,7 @@ loop:
                         o7->unk4 = cam->unk62;
                         o7->unk8 = cam->unk64;
                         o7->unk20 = ((Payload *)(script + off))->unk3 * 8;
-                        func_80071EA4(8, o7, pl);
+                        Collision_Set_80071EA4(8, o7, pl);
                         o7->unk24 = 0x100;
                         o7->unk26 = 0;
                     }

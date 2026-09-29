@@ -12,10 +12,10 @@ typedef struct D_800E6990_s {
     Unk8004BD74 *unk4C;
 } D_800E6990_s;
 
-extern D_800E6990_s D_800E6990;
+extern D_800E6990_s D_800E6990_cameraCtl;
 
 void func_8004BD74(s32 arg0) {
-    if ((s32) D_800E6990.unk0 >= arg0) {
-        D_800E6990.unk4C[arg0].unk2 |= 0x6000;
+    if ((s32) D_800E6990_cameraCtl.unk0 >= arg0) {
+        D_800E6990_cameraCtl.unk4C[arg0].unk2 |= 0x6000;
     }
 }

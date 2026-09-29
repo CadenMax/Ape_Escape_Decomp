@@ -290,7 +290,7 @@ extern int abs(int);
 extern Player D_800EC2A0_player;
 extern GfxT D_800EC410;
 extern Pad D_800E53E0;
-extern Game D_800E6990;
+extern Game D_800E6990_cameraCtl;
 extern Snd *D_800B4E30;
 extern Snd2 *D_800B4E84;
 extern void (*D_800B4E88)(void);
@@ -364,7 +364,7 @@ extern void func_80011F6C(s32);
 extern void Player_CheckTransitions_80064A38(s32);
 extern void func_80067028(void);
 extern Eff *func_80072280(void);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void func_80063688(void);
 extern void func_800644B4(s32, s32);
 
@@ -389,7 +389,7 @@ void Player_Update_800607E0(void) {
         if (D_800EC410.unk815A != 0xB && D_800E53E0.unk178.w == 0 &&
             !(D_800E53E0.unk158 & 0xEFF) && D_800EC2A0_player.unk24 == D_800EC2A0_player.unk130 &&
             D_800EC2A0_player.unk28 == D_800EC2A0_player.unk132 && D_800EC2A0_player.unk2C == D_800EC2A0_player.unk134 &&
-            D_800E6990.unk38 != 1) {
+            D_800E6990_cameraCtl.unk38 != 1) {
             if (++D_800EC2A0_player.unk148 >= 0x385 && D_800EC2A0_player.unk5E < 2) {
                 if (D_800EC2A0_player.unk14B) {
                     func_8007B3D4(10);
@@ -435,24 +435,24 @@ void Player_Update_800607E0(void) {
         }
     }
 
-    if (D_800E6990.unk32 == 1 || D_800E6990.unk38 == 1 || D_800E6990.unk46 == 1 ||
+    if (D_800E6990_cameraCtl.unk32 == 1 || D_800E6990_cameraCtl.unk38 == 1 || D_800E6990_cameraCtl.unk46 == 1 ||
         D_800EC410.unk815A == 0xB || D_800EC2A0_player.unkE8 == 0) {
         if (D_800EC410.unk815A == 0xB || D_800EC2A0_player.unkE8 == 0) {
             sc->unk54 = 0;
             sc->unk58 = 0;
         } else {
-            if (D_800E6990.unk32 == 1) {
+            if (D_800E6990_cameraCtl.unk32 == 1) {
                 sc->unk54 = D_800E53E0.unk158 & 0xFA;
                 sc->unk58 = D_800E53E0.unk160;
             }
-            if (D_800E6990.unk38 == 1 || D_800E6990.unk46 == 1) {
+            if (D_800E6990_cameraCtl.unk38 == 1 || D_800E6990_cameraCtl.unk46 == 1) {
                 sc->unk54 = D_800E53E0.unk158 & 0x2F0;
                 sc->unk58 = D_800E53E0.unk160;
             }
         }
         sc->unk5C = 0;
         sc->unk64 = 0;
-        if (D_800E6990.unk46 == 1 && D_800EC410.unk815A != 0xB) {
+        if (D_800E6990_cameraCtl.unk46 == 1 && D_800EC410.unk815A != 0xB) {
             sc->unk5E = D_800E53E0.unk178.h.hi;
             sc->unk66 = D_800E53E0.unk182;
         } else {
@@ -736,7 +736,7 @@ L613A4:
     }
     a = sc->unk48[D_800EC2A0_player.unk5E & 0x7F].unk4.w & 0xF;
     sc->unk8 = D_800EC2A0_player.unk60;
-    if (D_800E6990.unk46 != 1) {
+    if (D_800E6990_cameraCtl.unk46 != 1) {
         switch (a) {
         case 0:
             if (sc->unk5C) {
@@ -836,7 +836,7 @@ L613A4:
     }
     func_80030200(&sc->unk8, &D_800EC2A0_player.unk60);
     func_80067A7C();
-    if (D_800E6990.unk46 == 1) {
+    if (D_800E6990_cameraCtl.unk46 == 1) {
         D_800EC2A0_player.unk128 = 0;
         D_800EC2A0_player.unk120 = 0;
         D_800EC2A0_player.unk5C++;
@@ -1018,10 +1018,10 @@ L613A4:
                         Pad_Vibrate_8001418C(1, 0x96, 0xC);
                         D_800EC2A0_player.unkF1 = 0xF;
                         Player_Damage_8005E720(1);
-                        if (D_800E6990.unk32 == 1) {
+                        if (D_800E6990_cameraCtl.unk32 == 1) {
                             func_80048450();
                         }
-                        if (D_800E6990.unk46 == 1) {
+                        if (D_800E6990_cameraCtl.unk46 == 1) {
                             func_8004B530();
                         }
                         switch (s2) {
@@ -1259,7 +1259,7 @@ L62CC8:
                     f->unk4 = D_800F51E0_gadgets.unk62;
                     f->unk8 = D_800F51E0_gadgets.unk64;
                     f->unk20 = 0x80;
-                    func_80071EA4(8, f, &D_800EC2A0_player);
+                    Collision_Set_80071EA4(8, f, &D_800EC2A0_player);
                     f->unk24 = 0x100;
                     f->unk26 = 0;
                 }
@@ -1287,7 +1287,7 @@ L62CC8:
                 f->unk4 = D_800EC2A0_player.unk28 - 0x100;
                 f->unk8 = D_800EC2A0_player.unk2C;
                 f->unk20 = 0x80;
-                func_80071EA4(6, f, &D_800EC2A0_player);
+                Collision_Set_80071EA4(6, f, &D_800EC2A0_player);
                 f->unk24 = 0x12;
                 f->unk26 = 0x201;
             }

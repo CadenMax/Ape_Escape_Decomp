@@ -24,7 +24,7 @@ typedef struct Holder {
 
 extern s32 D_800EC2A0_player[];
 extern Obj *func_80072280(void);
-extern void func_80071EA4(s32, Obj *, s32);
+extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
 void func_8013D77C(Holder *h, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     s32 dx;
@@ -44,6 +44,6 @@ void func_8013D77C(Holder *h, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
         h->obj->unk20 = arg2;
         h->obj->unk24 = arg3 | 1;
         h->obj->unk26 = arg4;
-        func_80071EA4(7, h->obj, arg1);
+        Collision_Set_80071EA4(7, h->obj, arg1);
     }
 }

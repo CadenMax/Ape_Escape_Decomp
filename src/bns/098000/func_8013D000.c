@@ -32,7 +32,7 @@ typedef struct Cam {
     u8 unk42;
 } Cam;
 
-extern Cam D_800E6990;
+extern Cam D_800E6990_cameraCtl;
 
 extern void func_8004B914(Actor *, s32, SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -53,15 +53,15 @@ void func_8013D000(Actor *actor) {
     d.vx = pos.vx - sc->unk10;
     d.vz = pos.vz - sc->unk14;
     if (func_80030200(&d, &d) < 0x640000) {
-        D_800E6990.unk42 = 1;
-        D_800E6990.unk34 = -0xD2;
-        D_800E6990.unk3F = 1;
-        D_800E6990.unk40 = 1;
-        D_800E6990.unk36 = 0x5E0;
+        D_800E6990_cameraCtl.unk42 = 1;
+        D_800E6990_cameraCtl.unk34 = -0xD2;
+        D_800E6990_cameraCtl.unk3F = 1;
+        D_800E6990_cameraCtl.unk40 = 1;
+        D_800E6990_cameraCtl.unk36 = 0x5E0;
     } else {
-        D_800E6990.unk42 = 0;
-        D_800E6990.unk3F = 0;
-        D_800E6990.unk40 = 0;
+        D_800E6990_cameraCtl.unk42 = 0;
+        D_800E6990_cameraCtl.unk3F = 0;
+        D_800E6990_cameraCtl.unk40 = 0;
         sc->unk8 = sc->unk10;
         sc->unkA = sc->unk12 + 0x1E;
         sc->unkC = sc->unk14;

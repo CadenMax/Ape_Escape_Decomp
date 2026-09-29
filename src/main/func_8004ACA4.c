@@ -65,7 +65,7 @@ typedef struct {
     u16 unk8158;
 } Struct800EC410;
 
-extern Struct800E6990 D_800E6990;
+extern Struct800E6990 D_800E6990_cameraCtl;
 extern Struct800E53E0 D_800E53E0;
 extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800EC410 D_800EC410;
@@ -91,10 +91,10 @@ void func_8004ACA4(Actor *actor) {
     s16 limit;
     s16 temp;
 
-    if (D_800E6990.unk46 == 1) {
-        D_800E6990.unk32 = 0;
+    if (D_800E6990_cameraCtl.unk46 == 1) {
+        D_800E6990_cameraCtl.unk32 = 0;
     }
-    if (D_800E6990.unk6 != 2) {
+    if (D_800E6990_cameraCtl.unk6 != 2) {
         func_80048D30(actor, &sp->unk10, actor->unk38);
         actor->unk14 = sp->unk1A - 0x12C;
         actor->unkC = sp->unk1A - 0x12C;
@@ -139,7 +139,7 @@ void func_8004ACA4(Actor *actor) {
     sp->unkA = pitch;
 
     limit = actor->unkC + 0x400;
-    if (D_800E6990.unk46 != 1) {
+    if (D_800E6990_cameraCtl.unk46 != 1) {
         limit = actor->unkC + 0x734;
     }
     if (limit < (s16)sp->unkA) {
@@ -155,14 +155,14 @@ void func_8004ACA4(Actor *actor) {
     func_80047578(actor, 4, 3, 4);
     func_80047484(actor, 4, 3, 4);
 
-    D_800E6990.unk33 = 0;
-    func_80048D30(&D_800B4E00[D_800E6990.unk18], &sp->unk10, 0x333);
+    D_800E6990_cameraCtl.unk33 = 0;
+    func_80048D30(&D_800B4E00[D_800E6990_cameraCtl.unk18], &sp->unk10, 0x333);
 
     if (D_800EC410.unk8158 == 1) {
         func_8004B5B0(2, actor);
         return;
     }
-    if (D_800E6990.unk46 == 1) {
+    if (D_800E6990_cameraCtl.unk46 == 1) {
         func_8004AF98(actor);
     }
 }

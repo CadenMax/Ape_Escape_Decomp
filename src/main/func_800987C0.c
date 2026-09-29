@@ -105,7 +105,7 @@ extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern Obj *func_80072280(void);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
-extern void func_80071EA4(s32, Obj *, Player *);
+extern void Collision_Set_80071EA4(s32, Obj *, Player *);
 
 static inline Obj *spawn(s32 ang) {
     Obj *o;
@@ -127,7 +127,7 @@ static inline Obj *spawn(s32 ang) {
         o->unk20 = 0x80;
         o->unk24 = 0x12;
         o->unk26 = 0x201;
-        func_80071EA4(6, o, &D_800EC2A0_player);
+        Collision_Set_80071EA4(6, o, &D_800EC2A0_player);
     }
     return o;
 }

@@ -89,7 +89,7 @@ extern StructEC410 D_800EC410;
 extern u8 D_800E9D20[];
 
 extern s16 func_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern void func_80071EA4(s32, void *, void *);
+extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void func_80010C3C(u16 arg0, u16 arg1, Struct80010C3C *arg2);
 extern void func_80030200(Vec3s *, Vec3s *);
 extern void func_80047774(void);
@@ -140,7 +140,7 @@ s32 func_80032BDC(void) {
     D_800EC2A0_player.unk60 = sp38.x;
     D_800EC2A0_player.unk62 = sp38.y;
     D_800EC2A0_player.unk64 = sp38.z;
-    func_80071EA4(1, &D_800EC2A0_player.unk24, &D_800EC2A0_player);
+    Collision_Set_80071EA4(1, &D_800EC2A0_player.unk24, &D_800EC2A0_player);
     func_80047774();
     return 0;
 }
