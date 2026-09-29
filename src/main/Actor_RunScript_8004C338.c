@@ -72,7 +72,10 @@ extern s32 func_8002FB70(s32);
 extern void func_800472B0(s32);
 extern s32 func_80049534(void);
 
-void func_8004C338(Actor *o) {
+/* Bytecode interpreter for an actor's script (16-bit opcodes at o->unk84;
+ * o->unk88 nonzero pauses it). Opcode 22 <n> calls func_8004BA2C(n), whose
+ * case 2 leaves the stage (exit reason 0x13, then 0x14 and 8 -> results). */
+void Actor_RunScript_8004C338(Actor *o) {
     SVECTOR p10;
     SVECTOR d;
     SVECTOR p20;

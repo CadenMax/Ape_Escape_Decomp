@@ -20,7 +20,7 @@ typedef struct {
 
 extern Unk800E53E0 D_800E53E0;
 extern Unk800E5390 D_800E5390;
-extern s32 D_800A8B38;
+extern s32 D_800A8B38_demoPlaying;
 
 void func_8001300C(void) {
     u32 idx;
@@ -28,7 +28,7 @@ void func_8001300C(void) {
 
     idx = (D_800E53E0.unk170 + 1) % 40;
     p = D_800E53E0.unk0[idx];
-    if (D_800A8B38 == 0) {
+    if (D_800A8B38_demoPlaying == 0) {
         if (D_800E5390.unk1 != 0x73) {
             D_800E5390.unk4 = 0x80;
             D_800E5390.unk5 = 0x80;

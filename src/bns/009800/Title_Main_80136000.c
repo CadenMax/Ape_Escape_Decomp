@@ -58,7 +58,7 @@ extern s32 D_80137830_subState;
 extern s16 D_80137838_fadeState;
 extern s16 D_8013783A_fadeLevel;
 extern s16 D_8013783C_idleTimer;
-extern s32 D_800A8B38;
+extern s32 D_800A8B38_demoPlaying;
 
 extern void func_8005D00C(void);
 extern void func_8005CE24(void);
@@ -133,7 +133,7 @@ s32 Title_Main_80136000(void) {
     D_8013783A_fadeLevel = 0x1E;
     D_8013783C_idleTimer = 0;
     D_80137838_fadeState = 0;
-    D_800A8B38 = 0;
+    D_800A8B38_demoPlaying = 0;
     while (1) {
         func_80013254(2);
         func_8005DF78();

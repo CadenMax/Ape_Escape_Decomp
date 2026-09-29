@@ -6,7 +6,7 @@ extern void func_8001300C(void);
 extern void func_8009BB70(void);
 extern void func_80088650(void);
 extern u32 D_800EC410[];
-extern s32 D_800A8B38;
+extern s32 D_800A8B38_demoPlaying;
 
 void func_8005CF54(void) {
     u32 temp_v0;
@@ -19,7 +19,7 @@ void func_8005CF54(void) {
             D_800EC410[0x2052] = 0x493DF;
         }
     }
-    if (D_800A8B38 == 0) {
+    if (D_800A8B38_demoPlaying == 0) {
         func_8001300C();
     }
     func_8009BB70();

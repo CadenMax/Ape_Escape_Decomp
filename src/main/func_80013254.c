@@ -78,7 +78,7 @@ extern Pad D_800E53E0;
 extern PadBuf D_800E5390[2];
 extern PadBuf D_800E53B2;
 extern s32 D_800E5554;
-extern s32 D_800A8B38;
+extern s32 D_800A8B38_demoPlaying;
 extern Game D_800EC410;
 extern Cam D_800EC2A0;
 extern u8 D_800EC3F0[];
@@ -87,7 +87,7 @@ extern u8 D_800E5564[];
 extern s32 func_8002B54C(s32);
 extern s32 func_8002B618(s32, s32, s32);
 extern void func_80012CA0(s32);
-extern s32 func_80013120(void);
+extern s32 Demo_NextInput_80013120(void);
 extern void func_8005D130(s32, s32, s32);
 extern void func_800130D8(PadBuf *);
 extern s32 func_800140D8(s32);
@@ -161,8 +161,8 @@ void func_80013254(s32 arg0) {
         }
         break;
     }
-    if (D_800A8B38 != 0) {
-        r = func_80013120();
+    if (D_800A8B38_demoPlaying != 0) {
+        r = Demo_NextInput_80013120();
         if (r != 0) {
             func_8005D130(r, D_800EC410.unk812E, D_800EC410.unk8132);
         }
@@ -173,7 +173,7 @@ void func_80013254(s32 arg0) {
     a = ~((pb->unk2 << 8) | pb->unk3);
     D_800E53E0.unk164 = D_800E53E0.unk15C ^ a;
     D_800E53E0.unk15C = a;
-    if (D_800A8B38 == 0) {
+    if (D_800A8B38_demoPlaying == 0) {
         pb--;
         D_800E53E0.unk144 = (pb->unk0 << 8) | pb->unk1;
         func_800130D8(pb);

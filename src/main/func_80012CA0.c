@@ -20,7 +20,7 @@ typedef struct {
 } PadState;
 
 extern PadState D_800E53E0;
-extern s32 D_800A8B38;
+extern s32 D_800A8B38_demoPlaying;
 
 extern s32 func_8002B90C(s32, u8 *, s32);
 extern s32 func_8002B618(s32, s32, s32);
@@ -40,7 +40,7 @@ s32 func_80012CA0(s32 mode) {
         D_800E53E0.unk146 = 0;
         D_800E53E0.unk144 = 0;
         D_800E53E0.unk156 = 0;
-        if (D_800A8B38 == 0) {
+        if (D_800A8B38_demoPlaying == 0) {
             D_800E53E0.unk170 = 0;
             D_800E53E0.unk15C = 0;
             D_800E53E0.unk158 = 0;

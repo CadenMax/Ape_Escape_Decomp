@@ -60,7 +60,7 @@ extern Monkey D_800E55C0[8];
 extern void *D_800B4DB8;
 extern u8 D_800EC2A0[];
 extern s32 D_800E55B0[4];
-extern s32 D_800A8B38;
+extern s32 D_800A8B38_demoPlaying;
 extern s32 D_800B4DD0;
 extern Hdr *D_800B4DD4;
 extern u8 *D_800B4DB0;
@@ -106,7 +106,7 @@ void func_800395AC(void) {
     for (i = 0; i < 4; i++) {
         D_800E55B0[i] = 0;
     }
-    if (D_800A8B38 != 0 || func_80033A0C() != 0) {
+    if (D_800A8B38_demoPlaying != 0 || func_80033A0C() != 0) {
         D_800B4DD0 = 0;
     } else {
         D_800B4DD0 = func_8002E540(-1) * 8991;

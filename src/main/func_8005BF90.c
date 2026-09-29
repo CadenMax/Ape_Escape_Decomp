@@ -47,7 +47,7 @@ typedef struct PadInfo {
 extern GameState D_800EC410;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
-extern s32 D_800A8B38;
+extern s32 D_800A8B38_demoPlaying;
 extern u8 D_800AFC40[];
 extern u32 D_800F51E0;
 extern void (*D_800B4E8C)(s32);
@@ -163,7 +163,7 @@ s32 func_8005BF90(void) {
             if (func_80079B70() < 0) {
                 break;
             }
-            if (D_800A8B38 != 0 && (D_800EC410.unk0 & 0x10)) {
+            if (D_800A8B38_demoPlaying != 0 && (D_800EC410.unk0 & 0x10)) {
                 func_8008231C(D_800AFC40, 0x12C, 0xD2, 2);
             }
             func_80047BF0();

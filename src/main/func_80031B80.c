@@ -106,7 +106,7 @@ typedef struct {
 } Grid;
 
 extern s32 D_800A8B34;
-extern s32 D_800A8B38;
+extern s32 D_800A8B38_demoPlaying;
 extern s16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern Gfx D_800EC410;
@@ -190,16 +190,16 @@ s32 func_80031B80(s32 level, s32 arg1) {
     D_800A8B34 = 0;
     if (level < 0x68) {
         if (level >= 0x63) {
-            D_800A8B38 = 1;
+            D_800A8B38_demoPlaying = 1;
             D_800EC410.unk0 = 0;
             D_800AE9D0 = 0x3039;
             D_800AE9D2 = 0xD432;
             D_800EC410.unk8140 = 0;
         } else {
-            D_800A8B38 = 0;
+            D_800A8B38_demoPlaying = 0;
         }
     } else {
-        D_800A8B38 = 0;
+        D_800A8B38_demoPlaying = 0;
     }
     if (D_800EC410.unk8136 == 2) {
         D_800AE9D0 = 0x3039;

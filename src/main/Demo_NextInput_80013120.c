@@ -28,9 +28,15 @@ extern Unk800E53E0 D_800E53E0;
 extern Unk800E5390 D_800E5390;
 extern Rec *D_800A8B30;
 extern s32 D_800A8B34;
-extern s32 D_800A8B38;
+extern s32 D_800A8B38_demoPlaying;
 
-s32 func_80013120(void) {
+/* Attract-demo playback, called each frame by func_80013254 while
+ * D_800A8B38_demoPlaying is set (the title's idle timeout starts a demo, mode
+ * 0x24). Feeds the next recorded pad word from D_800A8B30 (at most 0xE0F
+ * frames) into the controller buffer D_800E53E0. Returns an exit reason for
+ * func_8005D130: 0x22 when a real button is pressed, 0x20 when the recording
+ * ends, else 0. */
+s32 Demo_NextInput_80013120(void) {
     u32 idx;
     s32 *p;
     u32 b;
@@ -43,13 +49,13 @@ s32 func_80013120(void) {
     n = D_800A8B34;
     pad = &D_800E5390;
     if (pad->unk0 != 0xFF && (~((pad->unk2 << 8) | pad->unk3) & 0x9F0)) {
-        D_800A8B38 = 0;
+        D_800A8B38_demoPlaying = 0;
         D_800A8B34 = 0;
         return 0x22;
     }
     if (D_800A8B30[n].unk4 == 0) {
 end:
-        D_800A8B38 = 0;
+        D_800A8B38_demoPlaying = 0;
         D_800A8B34 = 0;
         return 0x20;
     }
