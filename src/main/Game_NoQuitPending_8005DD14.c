@@ -1,0 +1,14 @@
+#include "ctx.h"
+
+extern u8 D_800EC410[];
+
+// True unless the exit reason (D_800EC410+0x8134) is 7 (quit) or 0x1C (retry);
+// Player_Update only reports a monkey capture when this holds.
+s32 Game_NoQuitPending_8005DD14(void) {
+    u8 x = D_800EC410[0x8134];
+
+    if ((x != 7) && (x != 0x1C)) {
+        return 1;
+    }
+    return 0;
+}

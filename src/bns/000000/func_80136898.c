@@ -44,7 +44,7 @@ extern void func_8013AE10(void *, CdlFILE *);
 extern s32 func_8013AEF0(void);
 extern s32 func_80025D84(CdlFILE *);
 extern void func_80025C80(s32, CdlFILE *);
-extern void func_80068D70(void *);
+extern void Tim_LoadList_80068D70(void *);
 
 s32 func_80136898(s32 arg0) {
     CdlFILE file;
@@ -66,7 +66,7 @@ s32 func_80136898(s32 arg0) {
         func_8013AE10(p2, &file);
         while (func_8013AEF0() != 0) {
         }
-        func_80068D70(p2);
+        Tim_LoadList_80068D70(p2);
     }
     if (hdr->unkC != 0) {
         func_80025C80(base + hdr->unk8, &file);

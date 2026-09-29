@@ -319,7 +319,7 @@ extern void Mem_Sfree_8008C144(void *);
 extern void func_80032AFC(s32);
 extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, void *p);
 extern Unk721D0 *func_800721D0(s32 arg0);
-extern s32 func_8005DD14(void);
+extern s32 Game_NoQuitPending_8005DD14(void);
 extern s32 PlayerCond_OnGround_80065344(void);
 extern void func_8007B3D4(s32);
 extern void func_80142808(void);
@@ -372,7 +372,7 @@ extern void func_800644B4(s32, s32);
 // Game_InGame_8005BF90 unless D_800EC410+0x8100 bit 0 is set (then
 // func_80063688 runs instead). Works on D_800EC2A0_player (position +0x24/28/2C,
 // cookies +0xE8) and the controller. When the held object's kind
-// (D_800EC2A0_player.unk50 >> 28) is 8 and func_8005DD14() agrees, it reports a
+// (D_800EC2A0_player.unk50 >> 28) is 8 and Game_NoQuitPending_8005DD14() agrees, it reports a
 // capture: exit reason 16 (0x21 in room 0x57).
 void Player_Update_800607E0(void) {
     Scratch *sc = (Scratch *)0x1F800000;
@@ -510,7 +510,7 @@ void Player_Update_800607E0(void) {
         s28.vx = t->unk0;
         s28.vy = t->unk4 - 0x80;
         s28.vz = t->unk8;
-        if (func_8005DD14()) {
+        if (Game_NoQuitPending_8005DD14()) {
             if (D_800EC410.unk812E == 0x57) {
                 Game_Transition_8005D130(0x21, D_800EC410.unk812E, D_800EC410.unk8132);
             } else {

@@ -160,7 +160,7 @@ extern void func_80033028(void);
 extern void func_80033088(void);
 extern s32 func_80039310(void);
 extern void func_80035EC4(void);
-extern s32 func_8005DD14(void);
+extern s32 Game_NoQuitPending_8005DD14(void);
 extern s16 func_800412A0(void);
 extern void func_80035BF0(s32);
 extern void func_8005B8A0(s32, s16, s32);
@@ -475,7 +475,7 @@ void Monkey_Think_800412D0(void) {
                 func_80035EC4();
                 D_800B4DC8_curMonkey->unk8E -= 0xC8;
             }
-        } else if (D_800B4DC8_curMonkey->unk126 == 8 && func_8005DD14()) {
+        } else if (D_800B4DC8_curMonkey->unk126 == 8 && Game_NoQuitPending_8005DD14()) {
             D_800B4DC8_curMonkey->unk7A = 3;
             func_80033088();
             D_800AEC3A = D_800B4DC8_curMonkey->unk7C;

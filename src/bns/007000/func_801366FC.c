@@ -26,7 +26,7 @@ extern void func_800286EC(s32);
 extern void func_8002E540(s32);
 extern void Cd_ReadFile_800112E4(s32, void *);
 extern void func_8001256C(s32);
-extern void func_80068D70(void *);
+extern void Tim_LoadList_80068D70(void *);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
 extern void Cd_Manage_800125B8(void);
@@ -61,7 +61,7 @@ s32 func_801366FC(void) {
     func_8002E540(0);
     Cd_ReadFile_800112E4(0x22, (void *)0x80154000);
     func_8001256C(0);
-    func_80068D70((void *)0x80154000);
+    Tim_LoadList_80068D70((void *)0x80154000);
     func_800286EC(0);
     func_8002E540(2);
 

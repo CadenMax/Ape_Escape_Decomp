@@ -129,7 +129,7 @@ extern s32 Room_Kind_80010CA4(s32);
 extern s32 Room_Level_80010CC0(s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8007B018(void);
-extern void func_80069148(void *);
+extern void Vram_MoveList_80069148(void *);
 extern void Ground_SetData_800433A0(void *);
 extern void func_80071600(void);
 extern void func_8009B8A8(void *);
@@ -239,7 +239,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
     Matrix_Identity_8004639C(&D_800EC3F0);
     func_8007B018();
-    func_80069148(0);
+    Vram_MoveList_80069148(0);
     Ground_SetData_800433A0(0);
     func_80071600();
     func_8009B8A8(0);
@@ -259,7 +259,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
             D_800F51E0_gadgets |= 2;
             break;
         case 32:
-            func_80069148(a);
+            Vram_MoveList_80069148(a);
             break;
         case 16:
             func_8007169C(a);

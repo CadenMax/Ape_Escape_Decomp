@@ -35,7 +35,7 @@ extern void func_80028870(UnkRect *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void Cd_ReadFile_800112E4(u16, s32);
 extern void func_8001256C(s32);
-extern void func_80068D70(s32);
+extern void Tim_LoadList_80068D70(s32);
 extern void func_8005D00C(void);
 extern void func_80028370(s32);
 extern void Load_StartTable_80011104(s32, s16);
@@ -67,7 +67,7 @@ s32 func_80011754(void) {
     func_800286EC(0);
     Cd_ReadFile_800112E4(6, 0x80154000);
     func_8001256C(0);
-    func_80068D70(0x80154000);
+    Tim_LoadList_80068D70(0x80154000);
     func_800286EC(0);
     func_8005D00C();
     func_80028370(1);
