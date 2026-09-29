@@ -96,7 +96,7 @@ extern s32 D_80141718[];
 extern s32 D_80141720[];
 extern SVECTOR D_80141728;
 
-extern s32 func_800433D0(s32, s32, s32, s16 *);
+extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s16 *);
 extern s32 func_80079858(s32, s32, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
@@ -142,7 +142,7 @@ void func_8014085C(void) {
     s32 msk;
 
     a = D_800B4E84;
-    D_800EC2A0_player.unk12C = (s16)func_800433D0(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C, &D_800EC2A0_player.unk104);
+    D_800EC2A0_player.unk12C = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C, &D_800EC2A0_player.unk104);
     D_800EC2A0_player.unk114 = (D_800EC2A0_player.unk30 << 12) + D_800EC2A0_player.unk108;
     D_800EC2A0_player.unk11C = (D_800EC2A0_player.unk38 << 12) + D_800EC2A0_player.unk110;
     D_800EC2A0_player.unk13A = D_800EC2A0_player.unk138;

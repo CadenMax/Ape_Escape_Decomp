@@ -55,7 +55,7 @@ extern s16 D_800EC304;
 
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
 extern s16 func_80043420(s32 x, s32 y, s32 z);
-extern s16 func_800433D0(s32 x, s32 y, s32 z, void *p);
+extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, void *p);
 extern s32 func_80078CFC(s32 a, Box *b, SVECTOR *c);
 extern void Player_SetState_80064268(s32 arg0);
 
@@ -108,7 +108,7 @@ void func_80063F24(void) {
         return;
     }
     D_800EC410.unk829E = 1;
-    h = func_800433D0(D_800EC2A0_player.unk24 + dir.vx / 32, D_800EC2A0_player.unk28 - 0x100,
+    h = Ground_HeightAt_800433D0(D_800EC2A0_player.unk24 + dir.vx / 32, D_800EC2A0_player.unk28 - 0x100,
                       D_800EC2A0_player.unk2C + dir.vz / 32, &D_800EC2A0_player.unk104);
     box.x = D_800EC2A0_player.unk24 + dir.vx / 32;
     box.y = D_800EC2A0_player.unk28 - 0x100;

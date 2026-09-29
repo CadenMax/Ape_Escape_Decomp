@@ -95,7 +95,7 @@ extern SVECTOR D_800F4BF0[];
 extern s32 D_800E7DC0;
 extern PadInfo D_800E53E0;
 
-extern s32 func_800433D0(s32, s32, s32, s32 *);
+extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s32 *);
 extern s32 func_80079858(s32, s32, s32);
 extern void func_80014824(SVECTOR *, s32);
 extern void func_80014D90(Obj *);
@@ -127,7 +127,7 @@ void func_801433F0(void) {
     s32 t;
 
     a = D_800B4E84;
-    D_800EC2A0_player.unk12C = (s16)func_800433D0(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C, &D_800EC2A0_player.unk104);
+    D_800EC2A0_player.unk12C = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C, &D_800EC2A0_player.unk104);
     pad = &D_800E5480;
     a->unkA0 = *pad;
     D_800EC2A0_player.unk13A = D_800EC2A0_player.unk138;

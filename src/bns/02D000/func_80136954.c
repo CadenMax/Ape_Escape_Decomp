@@ -129,7 +129,7 @@ extern PadInfo D_800E53E0;
 
 extern s32 Load_Poll_800116C0(void);
 extern void func_80086248(void);
-extern void func_800433A0(s32);
+extern void Ground_SetData_800433A0(s32);
 extern Obj *Mem_Smalloc_8008C17C(s32);
 extern void func_80015C54(Obj *, void *);
 extern void func_80015AE0(Anim *, void *);
@@ -170,7 +170,7 @@ s32 func_80136954(void) {
             return 0;
         }
         D_80138BCE = 0;
-        func_800433A0(0);
+        Ground_SetData_800433A0(0);
         base = (Table *)0x80154000;
         pp = &D_800B4E24;
         D_800EC410.unk822C = (Table *)((u8 *)base + base->ent[4].off * 4);

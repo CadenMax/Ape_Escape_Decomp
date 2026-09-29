@@ -48,7 +48,7 @@ extern Main D_800EC410;
 extern Node *D_800B4E24;
 extern Item D_8013B730[];
 
-extern void func_800433A0(s32);
+extern void Ground_SetData_800433A0(s32);
 extern Node *Mem_Smalloc_8008C17C(s32);
 extern void func_80015C54(Node *, u32 *);
 extern void func_80015AE0(Item *, u32 *);
@@ -63,7 +63,7 @@ s32 func_80138138(s32 n) {
     D_800EC410.unk822C = base + (u16)base[11];
     D_800EC410.unk8230 = (Rec *)(base + (u16)base[12] + 1);
     D_800EC410.unk8288 = *(base + (u16)base[12]);
-    func_800433A0(0);
+    Ground_SetData_800433A0(0);
     D_800B4E24 = arr = Mem_Smalloc_8008C17C((D_800EC410.unk8288 + 1) << 5);
     for (i = 0; i < D_800EC410.unk8288; i++) {
         D_800B4E24[i].unk10 = D_800EC410.unk8230[i].unk4;

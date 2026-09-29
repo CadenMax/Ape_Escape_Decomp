@@ -317,7 +317,7 @@ extern void func_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Mem_Sfree_8008C144(void *);
 extern void func_80032AFC(s32);
-extern s16 func_800433D0(s32 x, s32 y, s32 z, void *p);
+extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, void *p);
 extern Unk721D0 *func_800721D0(s32 arg0);
 extern s32 func_8005DD14(void);
 extern s32 PlayerCond_OnGround_80065344(void);
@@ -497,7 +497,7 @@ void Player_Update_800607E0(void) {
     sc->unk48 = (Anim *)(D_800EC2A0_player.unk5E < 0x80 ? D_800F4EA0[0].unk4 : D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unk4);
     sc->unk4C = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unk8;
     sc->unk50 = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unkC;
-    D_800EC2A0_player.unk12C = func_800433D0(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C, &D_800EC2A0_player.unk104);
+    D_800EC2A0_player.unk12C = Ground_HeightAt_800433D0(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C, &D_800EC2A0_player.unk104);
     if ((*(u16 *)0x1F8003F8 & 0xF) == 1) {
         D_800EC2A0_player.unk136 = 0;
     } else {

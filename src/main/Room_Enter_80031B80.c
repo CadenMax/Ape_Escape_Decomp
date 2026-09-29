@@ -130,7 +130,7 @@ extern s32 Room_Level_80010CC0(s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8007B018(void);
 extern void func_80069148(void *);
-extern void func_800433A0(void *);
+extern void Ground_SetData_800433A0(void *);
 extern void func_80071600(void);
 extern void func_8009B8A8(void *);
 extern void func_8009B4AC(void *, s32);
@@ -240,7 +240,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     Matrix_Identity_8004639C(&D_800EC3F0);
     func_8007B018();
     func_80069148(0);
-    func_800433A0(0);
+    Ground_SetData_800433A0(0);
     func_80071600();
     func_8009B8A8(0);
     for (i = 0; i < 8; i++) {
@@ -268,7 +268,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
             func_800716F4(a);
             break;
         case 8:
-            func_800433A0(a);
+            Ground_SetData_800433A0(a);
             break;
         case 48:
             func_8009B8A8(a);
