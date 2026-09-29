@@ -124,7 +124,9 @@ extern s32 func_80096648(s32);
 
 /* Stage results (modes 0xC, 0x14, 0x19; module bns.01D800). Identified from
  * its text ("Monkeys Captured", "Clear Time", "Best Time", "Your time ranked",
- * "New Record.", "Spike wins." / "Buzz wins."), not yet seen at runtime.
+ * "New Record.", "Spike wins." / "Buzz wins."). Seen in PCSX-Redux: leaving
+ * Raining Lake gave mode 0xC and "ALL CLEAR! Monkeys Captured" at the lab
+ * desk, with bns.030000 also loaded in the second slot (0x8013D000).
  * Afterwards: time-attack results (0x14) go back to the level select (9),
  * others to the Time Station (0xD). The first clear of level 6 or 13 goes
  * instead to the Buzz Attack race briefing (0x17, rooms 0x13 / 0x24), and
