@@ -45,13 +45,17 @@ extern s32 func_80039404(void);
 extern void func_800881A8(s32, s32);
 extern void func_8008C4A0(s32, s32);
 extern void func_8008CCDC(void *, s32);
-extern void func_8003A35C(void);
+extern void Monkey_SelectLOD_8003A35C(void);
 extern void func_80014E54(void);
 extern s32 func_80043420(s32, s32, s32);
 extern void func_8001F624(s32 *, s32, s32, s32);
-extern void func_80039EF4(void);
+extern void Monkey_Draw_80039EF4(void);
 
-void func_80042B88(void) {
+/* Per-frame update of the near monkeys (D_800E55B0_nearMonkeys): LOD choice
+ * every third frame, movement (func_80014E54, skipped for actions 0x1E / 0x20),
+ * shadow (func_8001F624) and Monkey_Draw. With the debug flag D_800AEC38 == 2 it
+ * also prints each monkey's id (+0x7C) at its screen position (+0x80/+0x82). */
+void Monkeys_UpdateNear_80042B88(void) {
     Monkey *m;
     s16 i;
 
@@ -69,7 +73,7 @@ void func_80042B88(void) {
                 func_8008CCDC(D_800A4C9C, D_800B4DC8_curMonkey->unk7C);
             }
             if ((D_800AEC40 + D_800B4DC8_curMonkey->unk7B) % 3 == 0) {
-                func_8003A35C();
+                Monkey_SelectLOD_8003A35C();
             }
             m = D_800B4DC8_curMonkey;
             if (m->unk78 == 0x1E || m->unk78 == 0x20) {
@@ -90,7 +94,7 @@ void func_80042B88(void) {
                               func_80043420(D_800B4DC8_curMonkey->unk24, D_800B4DC8_curMonkey->unk28, D_800B4DC8_curMonkey->unk2C),
                               D_800B4DC8_curMonkey->unk168, *(s32 *)0x1F8003FC);
             }
-            func_80039EF4();
+            Monkey_Draw_80039EF4();
         }
     }
 }

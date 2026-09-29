@@ -130,7 +130,7 @@ extern void func_8003B694(s16, s16);
 extern void func_80037928(void);
 extern s32 func_80043420(s32, s32, s32);
 extern void func_80034854(void);
-extern void func_8003A35C(void);
+extern void Monkey_SelectLOD_8003A35C(void);
 extern void func_80033240(s32);
 
 void func_8003A434(s16 arg0, u8 arg1, u8 arg2) {
@@ -272,7 +272,7 @@ void func_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     }
     func_80034854();
     D_800B4DC8_curMonkey->unkD5 = 0xFF;
-    func_8003A35C();
+    Monkey_SelectLOD_8003A35C();
     if (D_800B4DC0[(u16)D_800B4DC8_curMonkey->unkF2[0]].unk0 & 0x40) {
         func_80033240(0xB);
     }

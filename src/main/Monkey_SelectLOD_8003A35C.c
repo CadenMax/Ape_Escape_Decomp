@@ -23,7 +23,12 @@ extern u8 D_800F4670[];
 extern void func_80015AE0(void *, s32);
 extern s32 func_800345F4(void *, void *);
 
-void func_8003A35C(void) {
+/* Level of detail for D_800B4DC8_curMonkey: distance to the camera position
+ * D_800F4670 < 1000 -> 0, < 2000 -> 1, else 2 (0 whenever D_800E69C8 == 1);
+ * actions (+0x78) 0x1E / 0x20 force 3. A change swaps in model
+ * D_800EC410+0x81AC[lod] and records it at +0xD5. Called every third frame per
+ * monkey, staggered by its index. */
+void Monkey_SelectLOD_8003A35C(void) {
     s32 temp;
     u8 old;
     s32 mode;
