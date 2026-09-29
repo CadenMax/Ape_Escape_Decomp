@@ -28,7 +28,7 @@ extern void func_800334E8(void);
 extern s32 func_8009772C(s32);
 extern void func_8005AE18(void);
 extern void func_8005B4A0(void);
-extern void func_800848BC(void);
+extern void Items_StoreCollected_800848BC(void);
 extern void func_800509EC(void);
 
 s32 func_8009708C(s32 arg0) {
@@ -44,7 +44,7 @@ s32 func_8009708C(s32 arg0) {
         }
         return 0;
     }
-    func_800848BC();
+    Items_StoreCollected_800848BC();
     func_800509EC();
     func_800334E8();
     idx = D_800EC410.unk812E - func_8009772C(D_800EC410.unk812C);

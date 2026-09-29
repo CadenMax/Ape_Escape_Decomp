@@ -32,7 +32,7 @@ typedef struct {
     s32 unk70;
 } Player;
 
-extern Ent D_800BF060[];
+extern Ent D_800BF060_items[];
 extern Player D_800EC2A0_player;
 extern Player D_800F5AE0;
 extern u8 D_800B2972;
@@ -60,7 +60,7 @@ void func_80083D88(void) {
     s32 d;
 
     i = 0x1F;
-    e = D_800BF060;
+    e = D_800BF060_items;
     pl = &D_800EC2A0_player;
     p2 = &D_800F5AE0;
     for (; i >= 0; i--, e++) {

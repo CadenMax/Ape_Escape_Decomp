@@ -17,7 +17,7 @@ typedef struct {
     u8 unk17;
 } Struct800BF060;
 
-extern Struct800BF060 D_800BF060[];
+extern Struct800BF060 D_800BF060_items[];
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern s32 func_8002FC40(s32);
@@ -28,10 +28,10 @@ void func_80083914(u8 type, SVECTOR *pos, s32 mode, s32 slot) {
     s32 i;
 
     i = 0x1F;
-    e = D_800BF060;
+    e = D_800BF060_items;
     for (; i >= 0; i--, e++) {
         if (slot >= 0) {
-            e = &D_800BF060[slot];
+            e = &D_800BF060_items[slot];
         } else if (e->unkA != 0) {
             continue;
         }

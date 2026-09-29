@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s32 D_800BF378[];
+extern s32 D_800BF378_itemsCollected[];
 
 void func_80084894(void) {
     s8 *base;
@@ -8,7 +8,7 @@ void func_80084894(void) {
     s32 var_v1;
 
     var_v1 = 7;
-    base = (s8 *) D_800BF378;
+    base = (s8 *) D_800BF378_itemsCollected;
     var_v0 = (s32 *) (base + 0x1C);
     do {
         *var_v0 = 0;

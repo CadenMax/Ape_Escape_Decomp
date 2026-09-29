@@ -35,9 +35,9 @@ typedef struct {
 } Struct800EC410;
 
 extern Struct800EC410 D_800EC410;
-extern Struct800BF060 D_800BF060[];
+extern Struct800BF060 D_800BF060_items[];
 extern u8 D_800BF398[];
-extern u32 D_800BF378[];
+extern u32 D_800BF378_itemsCollected[];
 extern char D_800A6240[];
 extern u8 D_800B2970;
 extern u8 D_800B2971;
@@ -51,7 +51,12 @@ extern void func_800A3800(char *);
 extern s32 func_800849D4(s32);
 extern void func_80083914(s32, Vec3s16 *, s32, s32);
 
-void func_80083540(void) {
+// Spawns the room's pickups (the developers' "item.c") from its item file
+// D_800EC410+0x8250, whose header must read ".I" "TM". Items whose bit is set in
+// D_800BF378_itemsCollected[sight_idx] are skipped. "sight_idx" (their error text:
+// "item.c: sight_idx overflow") is the room's index within its level, room id -
+// func_8009772C(level), and must be < 8.
+void Items_SpawnRoom_80083540(void) {
     Vec3s16 sp10;
     Hdr *h;
     Rec *rec;
@@ -62,7 +67,7 @@ void func_80083540(void) {
     h = D_800EC410.unk8250;
     rec = h->recs;
     for (i = 0x1F; i >= 0; i--) {
-        D_800BF060[i].unkA = 0;
+        D_800BF060_items[i].unkA = 0;
         D_800BF398[i] = 0;
     }
     if (D_800EC410.unk8250 == (Hdr *)0x80154000) {
@@ -80,7 +85,7 @@ void func_80083540(void) {
         func_800A3800(D_800A6240);
         idx = 0;
     }
-    bits = D_800BF378[idx];
+    bits = D_800BF378_itemsCollected[idx];
     D_800B2971 = 1;
     for (i = 0; i < h->unk4; i++, rec++) {
         if (rec->type == 0xFF) {

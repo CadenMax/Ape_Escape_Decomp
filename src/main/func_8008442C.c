@@ -31,7 +31,7 @@ typedef struct {
 
 extern Unk800EC2A0 D_800EC2A0_player;
 extern s32 D_800EC088;
-extern Struct800BF060 D_800BF060[];
+extern Struct800BF060 D_800BF060_items[];
 extern Struct800BF360 D_800BF360;
 extern u8 D_800B2972;
 extern u8 D_800E7980_viewMatrix[];
@@ -61,7 +61,7 @@ void func_8008442C(void) {
         max = D_800EC088;
     }
     i = 0x1F;
-    e = D_800BF060;
+    e = D_800BF060_items;
     for (; i >= 0; i--, e++) {
         if (e->unkA == 0) {
             continue;

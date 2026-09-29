@@ -163,7 +163,7 @@ extern void func_80069560(void);
 extern void func_80088750(void);
 extern void func_8005B558(void);
 extern void func_8005ABB0(void);
-extern void func_80083540(void);
+extern void Items_SpawnRoom_80083540(void);
 extern void func_8007B1CC(void);
 extern void func_8005E81C(Word8 *, s32, u32);
 extern void func_8009954C(void);
@@ -368,7 +368,7 @@ s32 func_80031B80(s32 level, s32 arg1) {
     func_80088750();
     func_8005B558();
     func_8005ABB0();
-    func_80083540();
+    Items_SpawnRoom_80083540();
     func_8007B1CC();
     if (p->unk2A != 0) {
         buf = D_800A48D0;
