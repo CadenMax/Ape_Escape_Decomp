@@ -28,7 +28,7 @@ extern char D_800E7980_viewMatrix[];
 extern s32 D_8013AF98, D_8013AF9C;
 extern s16 D_8013AF92, D_8013AF8E, D_8013AF90;
 extern void func_8008C0FC(void);
-extern u8 *func_8008C17C(s32);
+extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void func_80015C54(Model *, void *);
 extern void func_8002FB10(s32);
 extern void func_80015D78(s32, s32, s32, s32);
@@ -42,7 +42,7 @@ s32 func_80136D90(void) {
 
     func_8008C0FC();
     count = archive->count;
-    D_8013B234 = (Model *)func_8008C17C(count * 32);
+    D_8013B234 = (Model *)Mem_Smalloc_8008C17C(count * 32);
     for (i = 1; i <= count; i++) {
         if (((SourceEntry *)archive)[i].type == 2) {
             func_80015C54(&D_8013B234[i - 1],

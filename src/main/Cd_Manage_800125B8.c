@@ -35,7 +35,7 @@ extern u8 D_800A425C[];
 extern u8 D_800A4274[];
 extern u8 D_800A4290[];
 
-extern s32 func_80012110(void);
+extern s32 Cd_XAManage_80012110(void);
 extern s32 func_8002E540(s32);
 extern void func_800A3800();
 extern void func_80024098(void *);
@@ -59,7 +59,7 @@ void Cd_Manage_800125B8(void) {
     switch (D_800E3950.state) {
     case 0x10000:
         if (p->unk2C % 5 == 0) {
-            func_80012110();
+            Cd_XAManage_80012110();
         }
         break;
     case 0x40000:

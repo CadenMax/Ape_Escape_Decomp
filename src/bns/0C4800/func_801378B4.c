@@ -2,12 +2,12 @@
 
 extern unsigned short *D_8013FCB8;
 extern unsigned short D_800AE9D0, D_800AE9D2;
-extern void *func_8008C17C(int);
+extern void *Mem_Smalloc_8008C17C(int);
 
 void func_801378B4(void)
 {
     int i;
-    D_8013FCB8 = func_8008C17C(0x300);
+    D_8013FCB8 = Mem_Smalloc_8008C17C(0x300);
     for (i = 0; i < 64; i++) {
         unsigned int base = (unsigned int)D_8013FCB8;
         unsigned short *particle = (unsigned short *)(i * 12 + base);

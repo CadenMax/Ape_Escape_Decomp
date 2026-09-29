@@ -7,7 +7,7 @@ typedef struct {
 } Unk80139E78;
 
 extern Unk80139E78 *D_80139E78;
-extern void *func_8008C17C(s32);
+extern void *Mem_Smalloc_8008C17C(s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
@@ -18,7 +18,7 @@ void func_80138B60(void) {
     s32 base;
     s32 r;
 
-    D_80139E78 = (Unk80139E78 *)func_8008C17C(0x600);
+    D_80139E78 = (Unk80139E78 *)Mem_Smalloc_8008C17C(0x600);
     p = D_80139E78;
     base = 0;
     for (i = 0; i < 12; i++) {

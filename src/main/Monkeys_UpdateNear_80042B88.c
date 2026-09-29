@@ -42,7 +42,7 @@ extern SVECTOR D_800F4BF0[];
 extern u8 D_800A4C9C[];
 
 extern s32 func_80039404(void);
-extern void func_800881A8(s32, s32);
+extern void Sound_StopLoop_800881A8(s32, s32);
 extern void func_8008C4A0(s32, s32);
 extern void func_8008CCDC(void *, s32);
 extern void Monkey_SelectLOD_8003A35C(void);
@@ -64,7 +64,7 @@ void Monkeys_UpdateNear_80042B88(void) {
         if (((m->unk248 & 0x40030000) == 0x40020000 && (m->unkF0 > 0 || m->unkF0 >= m->unk128)) ||
             m->unk248 < 0 || (m->unk228 & 0x4000) || m == 0 || m->unk7A == 2 || func_80039404() != 0) {
             if (D_800F4410.unk12E == 0x24 && D_800B4DC8_curMonkey->unk160 != -1) {
-                func_800881A8(0x602D, D_800B4DC8_curMonkey->unk160);
+                Sound_StopLoop_800881A8(0x602D, D_800B4DC8_curMonkey->unk160);
                 D_800B4DC8_curMonkey->unk160 = -1;
             }
         } else {

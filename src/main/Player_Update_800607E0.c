@@ -309,13 +309,13 @@ extern void (*D_800B048C[])(void);
 extern MATRIX D_800AE820;
 extern MATRIX D_800AE840;
 
-extern u8 *func_8008C17C();
+extern u8 *Mem_Smalloc_8008C17C();
 extern void func_80012C0C(Struct10 *arg0, u16 arg1);
 extern s32 func_80025D84(Struct10 *arg0);
 extern void func_80025C80(s32, u8 *);
 extern void func_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 extern void Game_Transition_8005D130(s32, s32, s32);
-extern void func_8008C144(void *);
+extern void Mem_Sfree_8008C144(void *);
 extern void func_80032AFC(s32);
 extern s16 func_800433D0(s32 x, s32 y, s32 z, void *p);
 extern Unk721D0 *func_800721D0(s32 arg0);
@@ -400,8 +400,8 @@ void Player_Update_800607E0(void) {
                     u8 *h;
                     s32 base;
                     s32 k;
-                    h = func_8008C17C(0xA000);
-                    D_800B4E30 = (Snd *)func_8008C17C(0x88);
+                    h = Mem_Smalloc_8008C17C(0xA000);
+                    D_800B4E30 = (Snd *)Mem_Smalloc_8008C17C(0x88);
                     D_800B4E30->unk80 = (s32)h;
                     func_80012C0C(&s38, 0x13);
                     base = func_80025D84(&s38);
@@ -428,8 +428,8 @@ void Player_Update_800607E0(void) {
         } else {
             D_800EC2A0_player.unk148 = 0;
             if (D_800EC2A0_player.unk14B) {
-                func_8008C144((void *)D_800B4E30->unk80);
-                func_8008C144(D_800B4E30);
+                Mem_Sfree_8008C144((void *)D_800B4E30->unk80);
+                Mem_Sfree_8008C144(D_800B4E30);
                 func_80032AFC(0);
             }
         }

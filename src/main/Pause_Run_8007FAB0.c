@@ -161,8 +161,8 @@ extern void func_80082ACC(void);
 extern void func_80082E10(void);
 extern s32 Pause_OptionsScreen_80082E3C(void);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8008C144(u8 *);
-extern u8 *func_8008C17C(s32);
+extern void Mem_Sfree_8008C144(u8 *);
+extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void func_8008C470(void);
 extern void Text_SetPos_8008DE90(s16, s16);
 extern void Text_Print_8008DEA8(u8 *);
@@ -229,8 +229,8 @@ s32 Pause_Run_8007FAB0(void) {
     func_800289F8(&rect, (void *)0x801A8000);
     func_800286EC(0);
     func_8007F890();
-    bufs[0] = func_8008C17C(0x9000);
-    bufs[1] = func_8008C17C(0x9000);
+    bufs[0] = Mem_Smalloc_8008C17C(0x9000);
+    bufs[1] = Mem_Smalloc_8008C17C(0x9000);
     D_800F4E70.unk20 |= 0x10;
     func_80095324(1);
     func_800956E0(1, 0);
@@ -739,8 +739,8 @@ s32 Pause_Run_8007FAB0(void) {
         }
     } while (1);
     func_8002E540(0);
-    func_8008C144(bufs[0]);
-    func_8008C144(bufs[1]);
+    Mem_Sfree_8008C144(bufs[0]);
+    Mem_Sfree_8008C144(bufs[1]);
     func_8005DD48();
     func_80072A2C();
     return ret;

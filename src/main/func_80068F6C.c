@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern u8 *func_8008C17C();
+extern u8 *Mem_Smalloc_8008C17C();
 
 u8 *func_80068F6C(u8 *arg0, u32 arg1) {
     u8 *dst;
@@ -13,7 +13,7 @@ u8 *func_80068F6C(u8 *arg0, u32 arg1) {
     u32 c;
 
     i = 0;
-    dst = func_8008C17C(arg1);
+    dst = Mem_Smalloc_8008C17C(arg1);
     while ((i >> 1) < arg1) {
         count = *arg0 & 0xF;
         val = *arg0 >> 4;

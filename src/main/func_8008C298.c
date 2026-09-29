@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern u8 *D_800DF858;
-extern u8 *func_8008C17C(void);
+extern u8 *Mem_Smalloc_8008C17C(void);
 
 u8 *func_8008C298(s32 arg0) {
     u8 *ptr;
@@ -9,7 +9,7 @@ u8 *func_8008C298(s32 arg0) {
 
     ptr = D_800DF858;
     if ((u32) (ptr + arg0) > 0x801027FFU) {
-        ret = func_8008C17C();
+        ret = Mem_Smalloc_8008C17C();
     } else {
         D_800DF858 = ptr + (((arg0 + 3) >> 2) * 4);
         ret = ptr;

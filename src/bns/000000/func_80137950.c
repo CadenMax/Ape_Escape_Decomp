@@ -35,7 +35,7 @@ extern s32 D_8013C524;
 extern s32 D_8013C510;
 extern s32 D_8013C514;
 
-extern void func_8008C144();
+extern void Mem_Sfree_8008C144();
 extern void func_8002FB10(s32);
 extern void func_80026A70(void);
 extern s32 func_800240AC(s32, s32, s32);
@@ -63,14 +63,14 @@ void func_80137950(s32 arg0, u8 *arg1) {
                 i--;
             } while (i >= 0);
         }
-        func_8008C144(arg1);
+        Mem_Sfree_8008C144(arg1);
     }
     func_8002FB10(D_8013C4FC);
     func_80026A70();
     while (func_800240AC(9, 0, 0) == 0) {
     }
     func_80139E2C();
-    func_8008C144(D_8013C218);
+    Mem_Sfree_8008C144(D_8013C218);
     func_8005BC30();
     func_8005D00C();
     func_800286EC(0);

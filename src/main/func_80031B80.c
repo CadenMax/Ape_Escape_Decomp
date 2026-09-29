@@ -155,7 +155,7 @@ extern void func_80071D9C(void);
 extern void func_80032BDC(void);
 extern void func_8007CDC0(void);
 extern void func_800505E8(void);
-extern void func_800395AC(void);
+extern void Monkeys_InitRoom_800395AC(void);
 extern void func_8007BD14(void);
 extern void func_80084B30(void);
 extern void func_80059300(void);
@@ -360,7 +360,7 @@ s32 func_80031B80(s32 level, s32 arg1) {
     func_80032BDC();
     func_8007CDC0();
     func_800505E8();
-    func_800395AC();
+    Monkeys_InitRoom_800395AC();
     func_8007BD14();
     func_80084B30();
     func_80059300();

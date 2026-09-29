@@ -89,8 +89,8 @@ extern void func_80017CF4(void *, s32 *, Obj *);
 extern void func_80017DB4(void *, s32 *, Obj *, s32);
 extern void func_80039C58(void);
 extern void func_80039E70(Snd *);
-extern s32 func_8008839C(s32, s32, s32);
-extern void func_800881A8(s32, s32);
+extern s32 Sound_StartLoop_8008839C(s32, s32, s32);
+extern void Sound_StopLoop_800881A8(s32, s32);
 
 /* Animates and draws D_800B4DC8_curMonkey (state 4, or state 3 on every third
  * frame): steps the animation, builds its matrices and renders the model for
@@ -141,12 +141,12 @@ void Monkey_Draw_80039EF4(void) {
             if (D_800B4DC8_curMonkey->unk78 == 0x1A) {
                 snd = &D_800EC240;
                 if (D_800B4DC8_curMonkey->unk160 == -1) {
-                    D_800B4DC8_curMonkey->unk160 = func_8008839C(1, 0x602D, D_800B4DC8_curMonkey->unk7C);
+                    D_800B4DC8_curMonkey->unk160 = Sound_StartLoop_8008839C(1, 0x602D, D_800B4DC8_curMonkey->unk7C);
                 }
             } else {
                 snd = &D_800EC180;
                 if (D_800B4DC8_curMonkey->unk160 != -1) {
-                    func_800881A8(0x602D, D_800B4DC8_curMonkey->unk160);
+                    Sound_StopLoop_800881A8(0x602D, D_800B4DC8_curMonkey->unk160);
                     D_800B4DC8_curMonkey->unk160 = -1;
                 }
             }

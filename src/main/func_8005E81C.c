@@ -17,8 +17,8 @@ typedef struct {
 extern Rect8 D_800A5AE0;
 extern Rect8 D_800B9990[];
 
-extern u16 *func_8008C17C(s32 size);
-extern void func_8008C144(u16 *ptr);
+extern u16 *Mem_Smalloc_8008C17C(s32 size);
+extern void Mem_Sfree_8008C144(u16 *ptr);
 extern void func_800289F8(Rect8 *rect, u16 *buf);
 extern void func_80028998(Rect8 *rect, u16 *buf);
 extern void func_800286EC(s32 arg0);
@@ -42,8 +42,8 @@ void func_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
     s32 cb;
 
     sp10 = D_800A5AE0;
-    src = func_8008C17C(0x1000);
-    dst = func_8008C17C(0x1000);
+    src = Mem_Smalloc_8008C17C(0x1000);
+    dst = Mem_Smalloc_8008C17C(0x1000);
     func_800289F8(rect, src);
     cr = col.r;
     cg = col.g;
@@ -78,6 +78,6 @@ void func_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
         func_80028998(&sp10, dst);
         func_800286EC(0);
     }
-    func_8008C144(src);
-    func_8008C144(dst);
+    Mem_Sfree_8008C144(src);
+    Mem_Sfree_8008C144(dst);
 }

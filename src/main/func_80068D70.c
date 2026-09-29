@@ -10,7 +10,7 @@ extern void func_800A3800(char *, u32);
 extern void func_800A37E0(s32);
 extern void *func_80068F6C(u32 *, s32, s32, s32);
 extern void *func_8006901C(u32 *, s32, s32, s32);
-extern void func_8008C144(void *);
+extern void Mem_Sfree_8008C144(void *);
 
 void func_80068D70(u32 *p) {
     s32 n = 0;
@@ -68,7 +68,7 @@ void func_80068D70(u32 *p) {
             else
                 q = func_8006901C(p + 3, sz2, sz2, sz);
             func_8002AE38(p + 1, q);
-            func_8008C144(q);
+            Mem_Sfree_8008C144(q);
             break;
             }
             goto err;

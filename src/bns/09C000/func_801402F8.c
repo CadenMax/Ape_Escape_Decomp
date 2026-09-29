@@ -19,12 +19,12 @@ extern Unk801434C0 D_801434C0;
 extern Unk801434C0 D_801434C4;
 extern Unk800E7940 D_800E7940;
 
-extern s32 func_800881A8(s32, s32);
+extern s32 Sound_StopLoop_800881A8(s32, s32);
 
 s32 func_801402F8(void) {
-    func_800881A8(0x50AD, D_801434C0.unk0);
+    Sound_StopLoop_800881A8(0x50AD, D_801434C0.unk0);
     D_801434C0.unk2 = 0;
-    func_800881A8(0x50AE, D_801434C4.unk0);
+    Sound_StopLoop_800881A8(0x50AE, D_801434C4.unk0);
     D_801434C4.unk2 = 0;
     D_800E7940.unk0 = 0;
     D_800E7940.unk8 = 0;

@@ -44,7 +44,7 @@ extern u32 D_8013C5D8;
 extern u32 D_8013C5DC;
 extern u32 D_8013C5E0;
 
-extern Obj **func_8008C17C(s32);
+extern Obj **Mem_Smalloc_8008C17C(s32);
 extern void func_80139EC4(Obj *, void *);
 extern void func_80139F08(Obj *, void *);
 extern s32 func_80139FEC(u8 *, s32);
@@ -86,7 +86,7 @@ void func_8013998C(u32 *arg0) {
         }
     }
     pp = &D_8013C5D4;
-    *pp = func_8008C17C(D_8013C5D8 * 4 + size);
+    *pp = Mem_Smalloc_8008C17C(D_8013C5D8 * 4 + size);
     o = (Obj *)(D_8013C5D4 + D_8013C5D8);
     for (i = 0; i < D_8013C5D8; i++, e++) {
         D_8013C5D4[i] = o;

@@ -36,7 +36,7 @@ typedef struct {
 extern Gfx D_800EC410;
 extern u32 *D_800B4E24;
 extern Model D_80136F00[2];
-extern void *func_8008C17C(s32);
+extern void *Mem_Smalloc_8008C17C(s32);
 extern void func_80015C54(void *, u32 *);
 extern void func_80015AE0(Model *, u32 *);
 s32 func_80136780(void) {
@@ -45,7 +45,7 @@ s32 func_80136780(void) {
     s32 i;
 
     D_800EC410.unk8288 = 2;
-    D_800B4E24 = func_8008C17C(0x40);
+    D_800B4E24 = Mem_Smalloc_8008C17C(0x40);
     for (i = 0; i < D_800EC410.unk8288; i++) {
         func_80015C54(D_800B4E24 + i * 8, (u32 *)hdr + hdr->s[i].off);
     }

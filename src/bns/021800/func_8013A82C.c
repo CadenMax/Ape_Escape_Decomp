@@ -6,7 +6,7 @@ typedef struct {
     s32 unk4;
 } Particle;
 
-extern void *func_8008C17C(int);
+extern void *Mem_Smalloc_8008C17C(int);
 extern int func_8002FC40(int);
 extern int func_8002FB70(int);
 extern Particle *D_8013BA38;
@@ -19,7 +19,7 @@ void func_8013A82C(void) {
     s32 base;
     s32 r;
 
-    D_8013BA38 = (Particle *)func_8008C17C(0x600);
+    D_8013BA38 = (Particle *)Mem_Smalloc_8008C17C(0x600);
     p = D_8013BA38;
     base = 0;
     for (i = 0; i < 12; i++) {

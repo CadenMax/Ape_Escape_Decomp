@@ -62,7 +62,7 @@ extern void func_80048A20(s32);
 extern void func_8005E720(s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_80011F6C(s32);
-extern void func_800881A8(s32, s32);
+extern void Sound_StopLoop_800881A8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80069918(s32, Obj *);
 
@@ -95,11 +95,11 @@ s32 func_801415E0(Arg *arg0) {
                     D_800E7940.unk14 = -0x80;
                     D_800E7940.unk8 = -0x80;
                     if (D_801434C0.unk2 != 0) {
-                        func_800881A8(0x50AD, D_801434C0.unk0);
+                        Sound_StopLoop_800881A8(0x50AD, D_801434C0.unk0);
                         D_801434C0.unk2 = 0;
                     }
                     if (D_801434C4.unk2 != 0) {
-                        func_800881A8(0x50AE, D_801434C4.unk0);
+                        Sound_StopLoop_800881A8(0x50AE, D_801434C4.unk0);
                         D_801434C4.unk2 = 0;
                     }
                 }
@@ -132,11 +132,11 @@ s32 func_801415E0(Arg *arg0) {
             D_800E7940.unk14 = -0x80;
             D_800E7940.unk8 = -0x80;
             if (D_801434C0.unk2 != 0) {
-                func_800881A8(0x50AD, D_801434C0.unk0);
+                Sound_StopLoop_800881A8(0x50AD, D_801434C0.unk0);
                 D_801434C0.unk2 = 0;
             }
             if (D_801434C4.unk2 != 0) {
-                func_800881A8(0x50AE, D_801434C4.unk0);
+                Sound_StopLoop_800881A8(0x50AE, D_801434C4.unk0);
                 D_801434C4.unk2 = 0;
             }
         }
@@ -154,11 +154,11 @@ s32 func_801415E0(Arg *arg0) {
             D_800E7940.unk14 = -0x80;
             D_800E7940.unk8 = -0x80;
             if (D_801434C0.unk2 != 0) {
-                func_800881A8(0x50AD, D_801434C0.unk0);
+                Sound_StopLoop_800881A8(0x50AD, D_801434C0.unk0);
                 D_801434C0.unk2 = 0;
             }
             if (D_801434C4.unk2 != 0) {
-                func_800881A8(0x50AE, D_801434C4.unk0);
+                Sound_StopLoop_800881A8(0x50AE, D_801434C4.unk0);
                 D_801434C4.unk2 = 0;
             }
         }

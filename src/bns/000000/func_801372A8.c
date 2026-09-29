@@ -76,7 +76,7 @@ extern void func_80012C0C(void *, s32);
 extern void func_801378D8(void);
 extern void func_80136000(s32, s32);
 extern void func_8013998C(void *);
-extern u8 *func_8008C17C(s32);
+extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void func_8013A910(s32);
 extern void func_80138114(void);
 extern void func_80136ED0(s32);
@@ -144,7 +144,7 @@ s32 func_801372A8(s32 arg0) {
         D_800F5B60.unkC = D_800F5B60.unk10;
         break;
     case 12:
-        buf = func_8008C17C(D_800EC410.unk8288);
+        buf = Mem_Smalloc_8008C17C(D_800EC410.unk8288);
         for (i = D_800EC410.unk8288 - 1; i >= 0; i--) {
             buf[i] = (*D_800B4E24[i].unk0 & 0xF0000) >> 16;
             *D_800B4E24[i].unk0 |= 0xF0000;

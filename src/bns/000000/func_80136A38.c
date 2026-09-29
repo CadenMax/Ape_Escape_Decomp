@@ -48,7 +48,7 @@ extern void func_80136ED0(s32);
 extern s32 func_800240AC(s32, s32, s32);
 extern void func_80137050(s32);
 extern void func_80139E2C(void);
-extern void func_8008C144(s32);
+extern void Mem_Sfree_8008C144(s32);
 extern void func_8002E7E0(s32);
 extern void func_8002FB10(s32);
 extern void func_8013AAE0(void);
@@ -83,7 +83,7 @@ void func_80136A38(s32 arg0) {
     }
     func_80137050(arg0);
     func_80139E2C();
-    func_8008C144(D_8013C218);
+    Mem_Sfree_8008C144(D_8013C218);
     D_8013C218 = 0;
     func_8002E7E0(D_8013C4F8);
     func_8002FB10(D_8013C4FC);

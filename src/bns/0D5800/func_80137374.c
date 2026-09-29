@@ -6,7 +6,7 @@ typedef struct {
     s32 unk4;
 } Foo;
 
-extern void *func_8008C17C(s32);
+extern void *Mem_Smalloc_8008C17C(s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern Foo *D_80138568;
@@ -19,7 +19,7 @@ void func_80137374(void) {
     s32 ang;
     s32 r;
 
-    D_80138568 = (Foo *)func_8008C17C(0x600);
+    D_80138568 = (Foo *)Mem_Smalloc_8008C17C(0x600);
     p = D_80138568;
     base = 0;
     i = 0;

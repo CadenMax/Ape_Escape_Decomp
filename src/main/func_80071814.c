@@ -75,7 +75,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007B3D4(s32 arg0);
 extern void func_80012C0C(Struct10 *arg0, u16 arg1);
 extern void func_80083B78(s32, void *, s32, s32);
-extern u8 *func_8008C17C();
+extern u8 *Mem_Smalloc_8008C17C();
 extern void func_80012360(s32 arg0, void *arg1, void *arg2, void *arg3);
 extern void func_80048768(void);
 extern s32 func_8008E01C(void);
@@ -107,7 +107,7 @@ void func_80071814(s32 arg0, s32 arg1) {
         func_8008DFCC();
         e->unk16 = 1;
         e->unk14 = 0x1D;
-        g->unk144 = (s32)func_8008C17C(0x800);
+        g->unk144 = (s32)Mem_Smalloc_8008C17C(0x800);
         g->unk14A = 0;
         func_80012C0C(&sp28, 0x14);
         func_80025C80(func_80025D84(&sp28) + arg1, &sp18);

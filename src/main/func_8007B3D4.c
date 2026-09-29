@@ -140,7 +140,7 @@ extern void func_8006B450(s16, s16, s16);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern s32 Stage_CaptureGoalMet_80097B40(void);
 extern void func_80095324(s32);
-extern void func_8008C144(void *);
+extern void Mem_Sfree_8008C144(void *);
 
 void func_8007B3D4(s32 arg0) {
     SVECTOR v;
@@ -374,8 +374,8 @@ void func_8007B3D4(s32 arg0) {
     case 10:
         D_800EC410.unk8158 = arg0;
         Gadget_Switch_8007ACC4(D_800B4E30->unk84, -1);
-        func_8008C144((void *)D_800B4E30->unk80);
-        func_8008C144(D_800B4E30);
+        Mem_Sfree_8008C144((void *)D_800B4E30->unk80);
+        Mem_Sfree_8008C144(D_800B4E30);
         func_80032AFC(0);
         func_80064268(0);
         D_800EC32C = 0;

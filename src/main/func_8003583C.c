@@ -30,7 +30,7 @@ extern void func_80038F20(s32);
 extern s32 func_80033240(s32 a);
 extern void func_80034F18(u16 arg0, VECTOR *arg1);
 extern void func_8003B8A0(s16, s16, s16 *, UnkB4DC8 *);
-extern s32 func_8008839C(s32, s32, s32);
+extern s32 Sound_StartLoop_8008839C(s32, s32, s32);
 
 s32 func_8003583C(void) {
     VECTOR sp10;
@@ -61,6 +61,6 @@ s32 func_8003583C(void) {
     if ((prev == 0x1E) || (prev == 0x20)) {
         return 1;
     }
-    D_800B4DC8_curMonkey->unk15C = func_8008839C(1, 0x6050, D_800B4DC8_curMonkey->unk7C);
+    D_800B4DC8_curMonkey->unk15C = Sound_StartLoop_8008839C(1, 0x6050, D_800B4DC8_curMonkey->unk7C);
     return 1;
 }

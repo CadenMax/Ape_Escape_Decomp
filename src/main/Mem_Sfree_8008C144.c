@@ -2,7 +2,8 @@
 
 extern s32 D_800BF750[64];
 
-void func_8008C144(s32 arg0) {
+/* Frees an allocation from Mem_Smalloc by clearing every pool block it owns. */
+void Mem_Sfree_8008C144(s32 arg0) {
     s32 *p;
     s32 i;
 
