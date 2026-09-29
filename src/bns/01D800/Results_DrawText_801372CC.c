@@ -25,14 +25,16 @@ typedef struct {
 } TextState;
 
 extern PolyFT4 *D_800EC414;
-extern TextState D_80139B70;
-extern u8 D_80139A04[];
+extern TextState D_80139B70_textCursor;
+extern u8 D_80139A04_glyphWidths[];
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
-void func_801372CC(u8 *text) {
+/* Draws a glyph string as textured quads scaled to D_80139B70_textCursor.scale
+ * pixels per glyph (16 = normal size). */
+void Results_DrawText_801372CC(u8 *text) {
     PolyFT4 *p = D_800EC414;
-    s32 x = D_80139B70.x, y = D_80139B70.y;
-    s32 scale = D_80139B70.scale;
+    s32 x = D_80139B70_textCursor.x, y = D_80139B70_textCursor.y;
+    s32 scale = D_80139B70_textCursor.scale;
     u32 ch;
 
     for (; (ch = *text) != 0; text++) {
@@ -59,12 +61,12 @@ void func_801372CC(u8 *text) {
         p->u3 = u + 15;
         p->v2 = v + 15;
         p->v3 = v + 15;
-        p->clut = D_80139B70.clut;
-        p->tpage = D_80139B70.tpage;
-        addp(D_80139B70.ot, p);
+        p->clut = D_80139B70_textCursor.clut;
+        p->tpage = D_80139B70_textCursor.tpage;
+        addp(D_80139B70_textCursor.ot, p);
         p++;
-        x += (D_80139A04[ch] * scale) / 16;
+        x += (D_80139A04_glyphWidths[ch] * scale) / 16;
     }
-    D_80139B70.x = x;
+    D_80139B70_textCursor.x = x;
     D_800EC414 = p;
 }

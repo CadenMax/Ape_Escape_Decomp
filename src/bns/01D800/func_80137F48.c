@@ -51,7 +51,7 @@ typedef struct Flags {
     s32 unk48;
 } Flags;
 
-extern Flags D_80139B70;
+extern Flags D_80139B70_textCursor;
 
 extern void func_80030200(s16 *, void *);
 extern void func_80014824(void *, s32);
@@ -75,7 +75,7 @@ void func_80137F48(Item *arr) {
             continue;
         }
         bit = 1 << i;
-        if (D_80139B70.unk48 & bit) {
+        if (D_80139B70_textCursor.unk48 & bit) {
             continue;
         }
         if ((m1 = p->unk7E) > 0) {

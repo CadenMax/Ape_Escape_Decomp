@@ -10,7 +10,7 @@ extern s32 D_8013C780;
 extern MenuEntry *D_8013C7C8;
 extern s32 func_8013AD08(u32);
 extern s32 func_8008DF48(u8 *, s32);
-extern void func_8008DE90(s32, s32);
+extern void Text_SetPos_8008DE90(s32, s32);
 extern void func_8013ADB0(u8 *, s32);
 extern void func_8008DAB0(s32, s32, s32);
 
@@ -50,7 +50,7 @@ void func_8013AB60(u32 arg0) {
         j = 0;
         y = 0xBE;
         for (i = 0; i < n; i++) {
-            func_8008DE90((s16)(max + k), (s16)(y + k));
+            Text_SetPos_8008DE90((s16)(max + k), (s16)(y + k));
             func_8013ADB0(text + j, k ? 0x1F6 : 0x1F0);
             while (text[j] != 0) {
                 j++;

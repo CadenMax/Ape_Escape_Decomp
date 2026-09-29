@@ -29,7 +29,10 @@ static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 
 static inline u32 UVC(s32 d) { u32 uc, vv; vv = (d / 4 * 16 + 0xA0) << 8; uc = ((d % 4) * 8 + 0x50) | 0x7C770000; return vv | uc; }
 
-void func_8005F9A8(s32 x, s32 y, u32 t) {
+/* Draws time `t` as MM'SS"CC. `t` counts PAL frames (1/50 s): minutes t/3000,
+ * seconds t/50 % 60, hundredths t % 50 * 2; -1 draws --'--"-- (the pause STATUS
+ * page shows that for a level with no best time). */
+void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
     Prim *p = D_800EC410.prim;
     u32 *ot = &D_800EC410.buf[D_800EC410.index].ot[0x1000];
     s32 i;

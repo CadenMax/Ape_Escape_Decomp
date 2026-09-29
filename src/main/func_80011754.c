@@ -41,8 +41,8 @@ extern void func_80028370(s32);
 extern void func_80011104(s32, s16);
 extern void func_8005DF78(void);
 extern s32 func_800116C0(void);
-extern void func_8008DE90(s32, s32);
-extern void func_8008DEA8(s32 *);
+extern void Text_SetPos_8008DE90(s32, s32);
+extern void Text_Print_8008DEA8(s32 *);
 extern void func_800125B8(void);
 extern void func_8002E540(s32);
 extern void func_80028F1C(void *);
@@ -88,8 +88,8 @@ s32 func_80011754(void) {
             func_80011104(0, D_800A8608[i]);
         }
         if (D_800EC410.unk0 % 40 >= 0x15U) {
-            func_8008DE90(0x6E, 0xB4);
-            func_8008DEA8(&D_800A85EC);
+            Text_SetPos_8008DE90(0x6E, 0xB4);
+            Text_Print_8008DEA8(&D_800A85EC);
         }
         func_800125B8();
         func_800286EC(0);

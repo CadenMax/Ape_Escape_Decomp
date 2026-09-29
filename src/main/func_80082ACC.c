@@ -13,8 +13,8 @@ extern s32 func_80096660(s32);
 extern void func_8008231C(u8 *, s32, s32, s32);
 extern void func_80081FAC(s32, s32, s32, s32);
 extern s32 func_80098168(void);
-extern void func_8008DE90(s32, s32);
-extern void func_8008DEA8(u8 *);
+extern void Text_SetPos_8008DE90(s32, s32);
+extern void Text_Print_8008DEA8(u8 *);
 
 #define DIG(d) (((d) < 6) ? (d) + 0x6A : (d) + 0x74)
 
@@ -79,6 +79,6 @@ void func_80082ACC(void) {
     p2[0] = 0xA;
     p2[1] = 9;
     p2[2] = 0;
-    func_8008DE90(0x36, 0xB4);
-    func_8008DEA8((u8 *)0x1F800000);
+    Text_SetPos_8008DE90(0x36, 0xB4);
+    Text_Print_8008DEA8((u8 *)0x1F800000);
 }

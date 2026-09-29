@@ -55,8 +55,8 @@ extern void func_800833FC(s32, s32, s32);
 extern u8 *func_800833CC(u8 *, s32);
 extern void func_8008231C(u8 *, s32, s32, s32);
 extern void func_800821B0(s32, s32, s32);
-extern void func_8008DE90(s32, s32);
-extern void func_8008DEA8(u8 *);
+extern void Text_SetPos_8008DE90(s32, s32);
+extern void Text_Print_8008DEA8(u8 *);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80087D3C(s32);
 extern s32 Sound_SetVolume_800863BC(s32, s32);
@@ -123,8 +123,8 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     func_8008231C(func_800833CC(tbl, 8), 0x104, 0x4E, 1);
     func_800821B0(D_800EC410.unk8142 ? 0xD4 : 0x124, 0x4E, 0x58);
     func_8008231C(func_800833CC(tbl, 9), 0x104, 0xB6, 0);
-    func_8008DE90(0xE4, 0xB6);
-    func_8008DEA8(func_800833CC(tbl, 0xB));
+    Text_SetPos_8008DE90(0xE4, 0xB6);
+    Text_Print_8008DEA8(func_800833CC(tbl, 0xB));
     btn = D_800E53E0.unk158 & D_800E53E0.unk160;
     switch (sel) {
     case 0:

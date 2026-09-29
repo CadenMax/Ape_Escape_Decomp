@@ -107,7 +107,7 @@ extern s32 func_80137C88(void);
 extern void func_8013A82C(void);
 extern s32 func_80010CC0(u16);
 extern s32 func_80096660(s32);
-extern Range *func_80097F40(s32);
+extern Range *TimeAttack_RankTimes_80097F40(s32);
 extern Range *func_80097DEC(s32, void *);
 extern void func_80067C68(s32);
 extern void func_8002E540(s32);
@@ -184,7 +184,7 @@ s32 Briefing_Screen_801375B4(void) {
     D_800EC410.unk8154 = -1;
     if (D_800EC410.unk8128 == 0x12) {
         a = func_80010CC0(D_800EC410.unk812E);
-        r = func_80097F40(a);
+        r = TimeAttack_RankTimes_80097F40(a);
         func_80097DEC(a, (void *)0x1F800000);
         D_800EC410.unk8150 = r->unk0;
         v = *(s32 *)0x1F800000;

@@ -53,10 +53,10 @@ extern s32 func_80098090(s32);
 extern void func_8008231C(u8 *, s32, s32, s32);
 extern void func_80081FAC(s32, s32, s32, s32);
 extern s32 func_800822C4(u8 *);
-extern void func_8008DE90(s32, s32);
-extern void func_8008DEA8(u8 *);
-extern void func_8005F9A8(s32, s32, s32);
-extern s32 func_80097F40(s32);
+extern void Text_SetPos_8008DE90(s32, s32);
+extern void Text_Print_8008DEA8(u8 *);
+extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
+extern s32 TimeAttack_RankTimes_80097F40(s32);
 extern void func_8005F6BC(s32, s32, s32, s32);
 
 #define DIG(d) (((d) < 6) ? (d) + 0x6A : (d) + 0x74)
@@ -160,20 +160,20 @@ void Pause_StatusScreen_8008242C(void) {
     b2[0] = 0xA;
     b2[1] = 9;
     b2[2] = 0;
-    func_8008DE90(0x36, 0xB4);
-    func_8008DEA8((u8 *)0x1F800000);
+    Text_SetPos_8008DE90(0x36, 0xB4);
+    Text_Print_8008DEA8((u8 *)0x1F800000);
     if (g->unk8150 != -1) {
         func_8008231C(D_800B279C, 0x112 - (func_800822C4(D_800B279C) >> 1), 0x72, 2);
-        func_8005F9A8(0xF6, 0x8C, g->unk8150);
-        func_8005F6BC(0xDE, 0x84, g->unk8150, func_80097F40(g->unk812C));
+        Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->unk8150);
+        func_8005F6BC(0xDE, 0x84, g->unk8150, TimeAttack_RankTimes_80097F40(g->unk812C));
     } else if (g->unk8154 != -1) {
         func_8008231C(D_800B27BC, 0x112 - (func_800822C4(D_800B27BC) >> 1), 0x72, 2);
-        func_8005F9A8(0xF6, 0x8C, g->unk8154);
+        Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->unk8154);
     }
     func_8008231C(D_800F4518, 0x36, 0x52, 1);
     g2 = &D_800EC410;
-    func_8005F9A8(0xF6, 0x5A, g2->unk814C);
+    Hud_DrawTime_8005F9A8(0xF6, 0x5A, g2->unk814C);
     if (g2->unk812C != 7 && g2->unk812C != 0xE) {
-        func_8005F6BC(0xDE, 0x52, g2->unk814C, func_80097F40(g2->unk812C));
+        func_8005F6BC(0xDE, 0x52, g2->unk814C, TimeAttack_RankTimes_80097F40(g2->unk812C));
     }
 }

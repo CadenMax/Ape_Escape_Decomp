@@ -133,7 +133,7 @@ extern void func_8005F310(s32, s32);
 extern void func_8005F62C(s32, s32);
 extern void func_8005F7A0(s32, s32, s32);
 extern void func_8005F8AC(s32, s32, s32);
-extern void func_8005F9A8(s32, s32, s32);
+extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern void func_8005FCC4(s32, s32, s32);
 extern s32 func_8005FDA0(void);
 extern void func_8005FFF4(s32);
@@ -164,8 +164,8 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void func_8008C144(u8 *);
 extern u8 *func_8008C17C(s32);
 extern void func_8008C470(void);
-extern void func_8008DE90(s16, s16);
-extern void func_8008DEA8(u8 *);
+extern void Text_SetPos_8008DE90(s16, s16);
+extern void Text_Print_8008DEA8(u8 *);
 extern s32 func_8008DF48(u8 *, u16);
 extern void func_80095324(s32);
 extern void func_800956E0(s32, s32);
@@ -274,8 +274,8 @@ s32 Pause_Run_8007FAB0(void) {
                 D_800BF034_pause.timer++;
             }
             do { do { ret = 0; } while (0); } while (0);
-            func_8008DE90(0x100, 0xAA);
-            func_8008DEA8(D_800B2774);
+            Text_SetPos_8008DE90(0x100, 0xAA);
+            Text_Print_8008DEA8(D_800B2774);
             func_80081DE8();
             p = D_800EC410.prim;
             for (i = 0; i < 4; i++) {
@@ -487,16 +487,16 @@ s32 Pause_Run_8007FAB0(void) {
                         if (t < 0x10) {
                             t = 0x10;
                         }
-                        func_8008DE90(t, y0 + 0x20);
-                        func_8008DEA8(hp->s[0]);
-                        func_8008DE90(0x10, 0xA8);
-                        func_8008DEA8(hp->s[1]);
-                        func_8008DE90(0x10, 0xB8);
-                        func_8008DEA8(hp->s[2]);
-                        func_8008DE90(0x10, 0xC8);
-                        func_8008DEA8(hp->s[3]);
-                        func_8008DE90(0x10, 0xD8);
-                        func_8008DEA8(hp->s[4]);
+                        Text_SetPos_8008DE90(t, y0 + 0x20);
+                        Text_Print_8008DEA8(hp->s[0]);
+                        Text_SetPos_8008DE90(0x10, 0xA8);
+                        Text_Print_8008DEA8(hp->s[1]);
+                        Text_SetPos_8008DE90(0x10, 0xB8);
+                        Text_Print_8008DEA8(hp->s[2]);
+                        Text_SetPos_8008DE90(0x10, 0xC8);
+                        Text_Print_8008DEA8(hp->s[3]);
+                        Text_SetPos_8008DE90(0x10, 0xD8);
+                        Text_Print_8008DEA8(hp->s[4]);
                     }
                 } else {
                     sc.vx = 0x800;
@@ -553,8 +553,8 @@ s32 Pause_Run_8007FAB0(void) {
                     func_8001C938(ot, D_800E7DC0, &D_800EC120[0]);
                 }
             }
-            func_8008DE90(0x114, 0x8A);
-            func_8008DEA8(D_800B2774);
+            Text_SetPos_8008DE90(0x114, 0x8A);
+            Text_Print_8008DEA8(D_800B2774);
             b = D_800E53E0.unk158 & D_800E53E0.unk160;
             p = D_800EC410.prim;
             do {
@@ -685,7 +685,7 @@ s32 Pause_Run_8007FAB0(void) {
         if (Stage_IsTimed_80097758() != 0) {
             s32 k;
             func_8005FCC4(0x90, 0x20, D_800EC410.unk8148);
-            func_8005F9A8(0xA0, 0x20, D_800EC410.unk8148);
+            Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.unk8148);
             k = func_8005DD64();
             if (k != 0) {
                 func_8005FFF4(k);

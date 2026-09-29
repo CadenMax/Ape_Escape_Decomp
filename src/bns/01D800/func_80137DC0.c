@@ -34,7 +34,7 @@ typedef struct {
 } TextState;
 
 extern Gfx D_800EC410;
-extern TextState D_80139B70;
+extern TextState D_80139B70_textCursor;
 extern Sprt *D_800EC414;
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -47,8 +47,8 @@ void func_80137DC0(void) {
     n = D_800EC410.buf[1].unk;
     for (i = 0; i < n; i++) {
         s32 x, y;
-        x = D_80139B70.x + (i % 8) * 24;
-        y = D_80139B70.y;
+        x = D_80139B70_textCursor.x + (i % 8) * 24;
+        y = D_80139B70_textCursor.y;
         p->x = x;
         y += (i / 8) * 24;
         p->y = y;

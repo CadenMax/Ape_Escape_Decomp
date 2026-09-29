@@ -143,7 +143,7 @@ typedef union {
 extern GfxU D_800EC410;
 extern Obj *D_800B4E24;
 extern Anim D_80139BD0[];
-extern State D_80139B70;
+extern State D_80139B70_textCursor;
 extern s16 D_80139894[];
 extern s16 D_8013990C[];
 extern PadInfo D_800E53E0;
@@ -227,39 +227,39 @@ s32 func_801368FC(void) {
             t->unk72 = 0;
         }
         if (D_800EC410.h.unk812E == 0xFF) {
-            D_80139B70.unk20 = D_80139848;
-            D_80139B70.unk30 = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
+            D_80139B70_textCursor.unk20 = D_80139848;
+            D_80139B70_textCursor.unk30 = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
         } else {
             switch (D_800EC410.h.unk8128) {
             case 0xC:
                 if (func_80096660(D_800EC410.h.unk812C) >= 2) {
-                    D_80139B70.unk20 = D_80139678;
+                    D_80139B70_textCursor.unk20 = D_80139678;
                     func_80138AF0();
                 } else {
-                    D_80139B70.unk20 = D_801395EC;
+                    D_80139B70_textCursor.unk20 = D_801395EC;
                     D_800EC410.h.unk82D6 = 1;
                 }
                 break;
             case 0x14:
-                D_80139B70.unk20 = D_801397C4;
+                D_80139B70_textCursor.unk20 = D_801397C4;
                 break;
             case 0x19:
                 if (D_800EC410.h.unk8134 == 8) {
-                    D_80139B70.unk20 = D_80139894;
+                    D_80139B70_textCursor.unk20 = D_80139894;
                 } else {
-                    D_80139B70.unk20 = D_8013990C;
+                    D_80139B70_textCursor.unk20 = D_8013990C;
                 }
                 break;
             }
         }
-        D_80139B70.unk5C = 0;
+        D_80139B70_textCursor.unk5C = 0;
         func_801374C4();
-        func_80136000(D_80139B70.unk10, D_80139B70.unk18);
+        func_80136000(D_80139B70_textCursor.unk10, D_80139B70_textCursor.unk18);
         func_80016F54();
         func_80137F48(D_80139BD0);
         D_80139590 = 1;
-        D_80139B70.unk28 = 0;
-        D_80139B70.unk2A = 0;
+        D_80139B70_textCursor.unk28 = 0;
+        D_80139B70_textCursor.unk2A = 0;
         Sound_PlaySE_800878D0(0xAC);
         return 0;
     case 1:
@@ -269,14 +269,14 @@ s32 func_801368FC(void) {
         s32 x, y;
         buf = &D_800EC410.c.buf[D_800EC410.c.bufIdx];
         p = (PolyFT4 *)D_800EC410.c.prim;
-        if (D_80139B70.unk2A < 6) {
-            x = D_80139B70.unk2A * 3 * 64 / 5;
+        if (D_80139B70_textCursor.unk2A < 6) {
+            x = D_80139B70_textCursor.unk2A * 3 * 64 / 5;
             if (x > 0xC0) {
                 x = 0xC0;
             }
             y = 2;
         } else {
-            y = (D_80139B70.unk2A - 5) * 30;
+            y = (D_80139B70_textCursor.unk2A - 5) * 30;
             x = 0xC0;
             if (y > 0x80) {
                 y = 0x80;
@@ -292,7 +292,7 @@ s32 func_801368FC(void) {
         p->y2 = y + 0x80;
         p->x3 = x + 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80139B70.unk2C ? 0x193 : 0x183;
+        p->tpage = D_80139B70_textCursor.unk2C ? 0x193 : 0x183;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -313,7 +313,7 @@ s32 func_801368FC(void) {
         p->y2 = y + 0x80;
         p->x3 = 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80139B70.unk2C ? 0x190 : 0x180;
+        p->tpage = D_80139B70_textCursor.unk2C ? 0x190 : 0x180;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -325,14 +325,14 @@ s32 func_801368FC(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         D_800EC410.c.prim = (u8 *)p;
-        if (++D_80139B70.unk2A >= 0xB) {
-            D_80139B70.unk28 = 2;
+        if (++D_80139B70_textCursor.unk2A >= 0xB) {
+            D_80139B70_textCursor.unk28 = 2;
         }
         return 0;
         }
     case 2:
         func_801374C4();
-        func_80136000(D_80139B70.unk10, D_80139B70.unk18);
+        func_80136000(D_80139B70_textCursor.unk10, D_80139B70_textCursor.unk18);
         func_80016F54();
         func_80137F48(D_80139BD0);
         if (D_800EC410.h.unk8128 == 0x19) {
@@ -340,11 +340,11 @@ s32 func_801368FC(void) {
         } else {
             func_801386B8();
         }
-        if ((D_800E53E0.unk158 & D_800E53E0.unk160 & 0x860) || *D_80139B70.unk20 == 0x3FC0) {
+        if ((D_800E53E0.unk158 & D_800E53E0.unk160 & 0x860) || *D_80139B70_textCursor.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_80139590 = 3;
-            D_80139B70.unk28 = 0;
-            D_80139B70.unk2A = 10;
+            D_80139B70_textCursor.unk28 = 0;
+            D_80139B70_textCursor.unk2A = 10;
         }
         return 0;
     case 3:
@@ -354,15 +354,15 @@ s32 func_801368FC(void) {
         s32 x, y;
         buf = &D_800EC410.c.buf[D_800EC410.c.bufIdx];
         p = (PolyFT4 *)D_800EC410.c.prim;
-        if (D_80139B70.unk2A < 6) {
-            x = D_80139B70.unk2A * 3 * 64 / 5;
+        if (D_80139B70_textCursor.unk2A < 6) {
+            x = D_80139B70_textCursor.unk2A * 3 * 64 / 5;
             if (x > 0xC0) {
                 x = 0xC0;
             }
             y = 2;
         } else {
             x = 0xC0;
-            y = (D_80139B70.unk2A - 5) * 30;
+            y = (D_80139B70_textCursor.unk2A - 5) * 30;
             if (y > 0x80) {
                 y = 0x80;
             }
@@ -377,7 +377,7 @@ s32 func_801368FC(void) {
         p->y2 = y + 0x80;
         p->x3 = 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80139B70.unk2C ? 0x190 : 0x180;
+        p->tpage = D_80139B70_textCursor.unk2C ? 0x190 : 0x180;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -398,7 +398,7 @@ s32 func_801368FC(void) {
         p->y2 = y + 0x80;
         p->x3 = x + 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80139B70.unk2C ? 0x193 : 0x183;
+        p->tpage = D_80139B70_textCursor.unk2C ? 0x193 : 0x183;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -446,8 +446,8 @@ s32 func_801368FC(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         D_800EC410.c.prim = (u8 *)p;
-        if (--D_80139B70.unk2A < 0) {
-            D_80139B70.unk28 = 2;
+        if (--D_80139B70_textCursor.unk2A < 0) {
+            D_80139B70_textCursor.unk28 = 2;
         }
         break;
         }
