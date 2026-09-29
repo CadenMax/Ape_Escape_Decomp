@@ -69,7 +69,7 @@ extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
-extern void func_80136AC0(s32);
+extern void Title_LoadModels_80136AC0(s32);
 extern void func_80069560(void);
 extern void func_80032418(void);
 extern void func_80015D78(s32, s32, s32, s32);
@@ -79,7 +79,7 @@ extern void func_8008C470(void);
 extern s32 Title_Fade_801374FC(void);
 extern s32 Title_Update_80136C5C(void);
 extern void func_800876E4(void);
-extern void func_8013674C(void);
+extern void Title_DrawScene_8013674C(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
@@ -121,7 +121,7 @@ s32 Title_Main_80136000(void) {
         Cd_Manage_800125B8();
         func_8002E540(2);
     }
-    func_80136AC0(0x80154000);
+    Title_LoadModels_80136AC0(0x80154000);
     func_80069560();
     D_800EC060.unk24 = 0xF000;
     D_800EC060.unk28 = 0x600;
@@ -177,7 +177,7 @@ s32 Title_Main_80136000(void) {
         addPrim24m(ot, p);
         p++;
         D_800EC410.prim = p;
-        func_8013674C();
+        Title_DrawScene_8013674C();
         func_800286EC(0);
         func_8002E540(2);
         idx = D_800EC410.unk0C;
