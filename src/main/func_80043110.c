@@ -11,7 +11,7 @@ typedef struct {
 } UnkE55C0;
 
 extern UnkAED6C D_800AED6C[];
-extern UnkE55C0 D_800E55C0[];
+extern UnkE55C0 D_800E55C0_monkeys[];
 extern void *D_800B4E04;
 extern u8 *D_800B4DB0;
 
@@ -27,7 +27,7 @@ void func_80043110(s32 arg0) {
     s32 i;
     void *fn;
 
-    e = &D_800E55C0[arg0];
+    e = &D_800E55C0_monkeys[arg0];
     p = D_800AED6C;
     fn = (void *)func_80043378;
 

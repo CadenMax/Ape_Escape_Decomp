@@ -12,7 +12,7 @@ typedef struct Actor {
 
 extern VECTOR D_800EC2C4;
 extern Actor D_800F5AE0;
-extern Actor D_800E55C0[];
+extern Actor D_800E55C0_monkeys[];
 
 extern s32 func_8008ED50(VECTOR *, void *, s16, s16 *);
 
@@ -28,8 +28,8 @@ s32 func_8008EC38(void *arg0, s16 arg1, s16 *arg2) {
         }
     }
     for (i = 0; i < 8; i++) {
-        if (D_800E55C0[i].unk7A == 4) {
-            if (func_8008ED50(&D_800E55C0[i].unk24, arg0, arg1, arg2) != 0) {
+        if (D_800E55C0_monkeys[i].unk7A == 4) {
+            if (func_8008ED50(&D_800E55C0_monkeys[i].unk24, arg0, arg1, arg2) != 0) {
                 return 1;
             }
         }

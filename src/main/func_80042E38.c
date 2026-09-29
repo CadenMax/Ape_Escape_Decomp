@@ -34,7 +34,7 @@ extern s16 D_800AECF0;
 extern s16 D_800AECF2;
 extern u8 D_800B4DB4;
 extern Monkey *D_800B4DC8;
-extern Monkey D_800E55C0[];
+extern Monkey D_800E55C0_monkeys[];
 
 extern s32 func_80033A0C(void);
 extern s32 func_80033CA0(void);
@@ -54,7 +54,7 @@ s32 func_80042E38(void) {
         D_800AEC40 = D_800EC410.unk0;
     }
     for (i = 0; i < 8; i++) {
-        D_800B4DC8 = &D_800E55C0[i];
+        D_800B4DC8 = &D_800E55C0_monkeys[i];
         if (D_800B4DC8->unk248.b.f21 == 1) {
             if (D_800B4DC8->unk7A != 4 || func_80033CA0() == 0) {
                 D_800B4DC8->unk154 = -1;

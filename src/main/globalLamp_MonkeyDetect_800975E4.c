@@ -28,7 +28,7 @@ typedef struct {
     u16 unk8130;
 } UnkEC410;
 
-extern Unk55C0 D_800E55C0[8];
+extern Unk55C0 D_800E55C0_monkeys[8];
 extern UnkEC410 D_800EC410;
 extern s32 func_8009772C(s32);
 extern s32 func_80010CC0(s32);
@@ -47,7 +47,7 @@ s32 globalLamp_MonkeyDetect_800975E4(void) {
     for (i = 0; i < (s32) D_800EC410.unk8130; i++) {
         if (D_800EC410.unk812E == base + i) {
             for (j = 0; j < 8; j++) {
-                if ((u32) (D_800E55C0[j].unk7A - 2) < 2U) {
+                if ((u32) (D_800E55C0_monkeys[j].unk7A - 2) < 2U) {
                     count++;
                 }
             }

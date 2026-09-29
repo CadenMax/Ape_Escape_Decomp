@@ -10,7 +10,7 @@ typedef struct Thing {
     u8 unk7B[0x1D5];
 } Thing;
 
-extern Thing D_800E55C0[8];
+extern Thing D_800E55C0_monkeys[8];
 extern int abs(int);
 
 s32 func_80141034(s16 *arg0) {
@@ -19,11 +19,11 @@ s32 func_80141034(s16 *arg0) {
     s32 y;
 
     for (i = 0; i < 8; i++) {
-        if (D_800E55C0[i].state == 4) {
-            if (abs(D_800E55C0[i].z - arg0[2]) < arg0[5]) {
-                if (abs(D_800E55C0[i].x - arg0[0]) < arg0[3]) {
+        if (D_800E55C0_monkeys[i].state == 4) {
+            if (abs(D_800E55C0_monkeys[i].z - arg0[2]) < arg0[5]) {
+                if (abs(D_800E55C0_monkeys[i].x - arg0[0]) < arg0[3]) {
                     a1 = arg0[1];
-                    y = D_800E55C0[i].y;
+                    y = D_800E55C0_monkeys[i].y;
                     if (y >= (a1 - arg0[4] - 0x10)) {
                         if (y < a1) {
                             return 1;

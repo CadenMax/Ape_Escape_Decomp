@@ -44,7 +44,7 @@ typedef struct Big90834 {
 extern Cam90834 D_800EC2A0_player;
 extern Cam90834 D_800F5AE0;
 extern Big90834 D_800EC410;
-extern Struct250_90834 D_800E55C0[8];
+extern Struct250_90834 D_800E55C0_monkeys[8];
 
 extern s32 func_800909FC(Box90834 *, s32, s32, s32);
 
@@ -88,8 +88,8 @@ s32 func_80090834(s32 arg0, Box90834 *arg1) {
     }
 
     for (i = 0; i < 8; i++) {
-        if (D_800E55C0[i].unk7A == 4) {
-            if (func_800909FC(arg1, D_800E55C0[i].unk24, D_800E55C0[i].unk28, D_800E55C0[i].unk2C) != 0) {
+        if (D_800E55C0_monkeys[i].unk7A == 4) {
+            if (func_800909FC(arg1, D_800E55C0_monkeys[i].unk24, D_800E55C0_monkeys[i].unk28, D_800E55C0_monkeys[i].unk2C) != 0) {
                 return 1;
             }
         }

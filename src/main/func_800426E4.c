@@ -28,7 +28,7 @@ extern s16 D_800AEC46;
 extern Monkey *D_800B4DC8;
 extern Room *D_800B4DC0;
 extern Monkey *D_800E55B0[4];
-extern Monkey D_800E55C0[];
+extern Monkey D_800E55C0_monkeys[];
 extern VECTOR D_800EC2C4;
 
 extern s32 func_800346A4(VECTOR *, VECTOR *);
@@ -59,7 +59,7 @@ void func_800426E4(void) {
         sv[i] = D_800E55B0[i]->unk7C;
     }
     for (n = 0; n < D_800AEC48; n++) {
-        mk = &D_800E55C0[n];
+        mk = &D_800E55C0_monkeys[n];
         if ((u8)(mk->unk7A - 2) < 2) {
             continue;
         }
@@ -76,7 +76,7 @@ void func_800426E4(void) {
     for (n = 0; n < D_800AEC48; n++) {
         bestd = -1000;
         best = -1;
-        D_800B4DC8 = &D_800E55C0[n];
+        D_800B4DC8 = &D_800E55C0_monkeys[n];
         found = 0;
         if ((u8)(D_800B4DC8->unk7A - 2) < 2) {
             continue;

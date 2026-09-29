@@ -15,7 +15,7 @@ typedef struct Unk80090E74 {
     s16 unk16;
 } Unk80090E74;
 
-extern s32 func_80097534(s32 *);
+extern s32 Lamp_RoomCaughtCheck_80097534(s32 *);
 extern s32 func_800975E4(void);
 extern void func_8008FD10(s16, Unk80090E74 *);
 
@@ -28,7 +28,7 @@ s32 func_80090E74(Unk80090E74 *arg0) {
         return 0;
     }
     if (arg0->unk8 == 0) {
-        temp = func_80097534(&sp10);
+        temp = Lamp_RoomCaughtCheck_80097534(&sp10);
         t = arg0->unkA;
         if (t < 0 && temp != 0) {
             goto call;

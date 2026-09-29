@@ -56,7 +56,7 @@ typedef struct {
 } Gfx;
 
 extern s32 D_800AEC3C;
-extern Monkey D_800E55C0[8];
+extern Monkey D_800E55C0_monkeys[8];
 extern void *D_800B4DB8;
 extern u8 D_800EC2A0_player[];
 extern s32 D_800E55B0[4];
@@ -101,7 +101,7 @@ void func_800395AC(void) {
     func_80033728();
     D_800B4DB8 = D_800EC2A0_player;
     for (i = 0; i < 8; i++) {
-        func_80032728(&D_800E55C0[i], 0x94);
+        func_80032728(&D_800E55C0_monkeys[i], 0x94);
     }
     for (i = 0; i < 4; i++) {
         D_800E55B0[i] = 0;
@@ -114,7 +114,7 @@ void func_800395AC(void) {
     D_800B4DD4 = (Hdr *)D_800EC410.unk8248;
     D_800B4DB0 = (u8 *)D_800B4DD4 + 0x2A;
     for (i = 0; i < 8; i++) {
-        D_800E55C0[i].unk7A = 2;
+        D_800E55C0_monkeys[i].unk7A = 2;
     }
     if (D_800B4DD4->unk0 != 0x11) {
         D_800EC410.unk818C = 0;
@@ -154,7 +154,7 @@ void func_800395AC(void) {
     D_800EC410.unk818C = (n = i < 0 ? 0 : i);
     D_800AEC48 = n;
     for (i = 0; i < 8; i++) {
-        D_800E55C0[i].unk7A = 2;
+        D_800E55C0_monkeys[i].unk7A = 2;
     }
     for (i = 0; i < D_800AEC48; i++) {
         for (j = 0; j < 8; j++) {
@@ -162,12 +162,12 @@ void func_800395AC(void) {
                 break;
             }
         }
-        D_800E55C0[i].unkD6 = j;
+        D_800E55C0_monkeys[i].unkD6 = j;
     }
     for (i = 0; i < D_800AEC48; i++) {
         for (j = 0; j < 8; j++) {
             if (D_800B4DCC->unk88[i][j][0] == -1) {
-                D_800E55C0[i].unkD7 = j;
+                D_800E55C0_monkeys[i].unkD7 = j;
                 break;
             }
             for (k = 0; i < 8; k++) {
@@ -175,10 +175,10 @@ void func_800395AC(void) {
                     break;
                 }
             }
-            D_800E55C0[i].unkDA[j] = k;
+            D_800E55C0_monkeys[i].unkDA[j] = k;
         }
         if (j == 8) {
-            D_800E55C0[i].unkD7 = j;
+            D_800E55C0_monkeys[i].unkD7 = j;
         }
     }
     func_80043080();
@@ -189,7 +189,7 @@ void func_800395AC(void) {
             data += D_800B4DC0[i].unkA * 2;
         }
         for (i = 0; i < D_800AEC48; i++) {
-            D_800B4DC8 = &D_800E55C0[i];
+            D_800B4DC8 = &D_800E55C0_monkeys[i];
             func_8003A434(i, 0, 0);
         }
         func_80033318();

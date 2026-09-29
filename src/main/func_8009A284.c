@@ -48,7 +48,7 @@ typedef struct Big {
     s32 unk8294;
 } Big;
 
-extern Monkey D_800E55C0[];
+extern Monkey D_800E55C0_monkeys[];
 extern Cam D_800EC2A0_player;
 extern Info D_800F51E0;
 extern Big D_800EC410;
@@ -77,7 +77,7 @@ s32 func_8009A284(void) {
     cnt = 0;
     best = 0;
     for (i = 0; i < 8; i++) {
-        m = &D_800E55C0[i];
+        m = &D_800E55C0_monkeys[i];
         if ((u32)(m->unk7A - 2) < 2 || m->unk7A == 0) {
             continue;
         }

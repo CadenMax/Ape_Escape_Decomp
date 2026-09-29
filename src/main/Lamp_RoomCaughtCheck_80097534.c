@@ -11,21 +11,25 @@ typedef struct {
     u16 unk812E;
 } UnkEC410;
 
-extern UnkE55C0 D_800E55C0[8];
+extern UnkE55C0 D_800E55C0_monkeys[8];
 extern UnkEC410 D_800EC410;
 extern u16 D_800E00A0[];
 
 extern s32 func_80010CC0(s32);
 extern s32 func_8009772C(s32);
 
-s32 func_80097534(s32 *arg0) {
+/* Writes to *arg0 how many of this room's monkeys (D_800E55C0_monkeys[8]) are in
+ * state 2 or 3, and returns whether that count reaches the room's threshold
+ * D_800E00A0[...] (Archipelago labels this area "local lamp"). State 3 was seen
+ * at the moment of a capture in PCSX-Redux (roaming monkeys read 4). */
+s32 Lamp_RoomCaughtCheck_80097534(s32 *arg0) {
     s32 count;
     s32 i;
     s16 idx;
 
     count = 0;
     for (i = 0; i < 8; i++) {
-        if ((u32) (D_800E55C0[i].unk7A - 2) < 2U) {
+        if ((u32) (D_800E55C0_monkeys[i].unk7A - 2) < 2U) {
             count++;
         }
     }

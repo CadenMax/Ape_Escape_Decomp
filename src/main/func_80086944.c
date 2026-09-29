@@ -45,7 +45,7 @@ typedef struct {
 } Unk800EC2A0;
 
 extern Unk800BF430 D_800BF430[];
-extern Unk800E55C0 D_800E55C0[];
+extern Unk800E55C0 D_800E55C0_monkeys[];
 extern Unk800F4410 D_800F4410;
 extern Unk800EC410 D_800EC410;
 extern Unk800EC2A0 D_800EC2A0_player;
@@ -134,9 +134,9 @@ s32 func_80086944(void) {
             if (D_800F4410.unk100 & 2) {
                 goto zero;
             }
-            sp18.vx = D_800E55C0[e->unk10].unk24.vx;
-            sp18.vy = D_800E55C0[e->unk10].unk24.vy;
-            sp18.vz = D_800E55C0[e->unk10].unk24.vz;
+            sp18.vx = D_800E55C0_monkeys[e->unk10].unk24.vx;
+            sp18.vy = D_800E55C0_monkeys[e->unk10].unk24.vy;
+            sp18.vz = D_800E55C0_monkeys[e->unk10].unk24.vz;
             func_80087D64(&sp18, 0x2000, sp10);
             goto play;
         } else if (type == 0x7000) {
