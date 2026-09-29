@@ -45,8 +45,8 @@ extern void func_80015AE0(ObjA *, u32 *);
 extern void func_80015D30(ObjB *, u32 *);
 extern void func_80015C54(ObjC *, u32 *);
 
-/* Sets up the title scene's models from the pack loaded at 0x80154000: two
- * animated characters (D_80137870) plus the extra models. */
+// Sets up the title scene's models from the pack loaded at 0x80154000: two
+// animated characters (D_80137870) plus the extra models.
 void Title_LoadModels_80136AC0(Hdr *h0) {
     Hdr *h = h0;
     ObjA *o;

@@ -24,8 +24,8 @@ typedef struct {
 
 extern Gfx D_800EC410;
 
-/* Animated 16x16 clock icon drawn next to the stage clock (Hud_DrawTime) in
- * timed stages. */
+// Animated 16x16 clock icon drawn next to the stage clock (Hud_DrawTime) in
+// timed stages.
 void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame) {
     Packet *p = D_800EC410.prim;
     u32 *ot = (u32 *)((u8 *)&D_800EC410.buf[D_800EC410.index] + 0x4000);

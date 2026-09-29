@@ -28,8 +28,8 @@ extern void func_800A2508(s16, s16);
 extern void func_800A2BAC(s16);
 extern void func_800A2F1C(s16, s16, s16);
 
-/* Fades the music back to a volume that depends on the game mode (title 0x6E,
- * briefing / cutscene modes handled separately); used after scene changes. */
+// Fades the music back to a volume that depends on the game mode (title 0x6E,
+// briefing / cutscene modes handled separately); used after scene changes.
 s32 func_80087534(void) {
     Struct800BF730 *p;
     u16 mode;

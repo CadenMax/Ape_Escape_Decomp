@@ -53,9 +53,9 @@ extern void func_8005ECCC(void);
 
 #define PRESSED(m) ((D_800E53E0.unk160 & D_800E53E0.unk158) & (m))
 
-/* "--- OPTION MENU ---" debug page printed with main's debug font: Action Stick
- * (Subjective/Objective), Stereo Type, VIBRATION, Vibration TEST (prints
- * "VibPow"), Remote VIB. Sub-state 4, which nothing in this module sets. */
+// "--- OPTION MENU ---" debug page printed with main's debug font: Action Stick
+// (Subjective/Objective), Stereo Type, VIBRATION, Vibration TEST (prints
+// "VibPow"), Remote VIB. Sub-state 4, which nothing in this module sets.
 s32 Title_DebugOptionMenu_80136F6C(void) {
     s32 s;
 

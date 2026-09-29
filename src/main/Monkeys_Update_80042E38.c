@@ -44,10 +44,10 @@ extern void func_8003A354(void);
 extern void func_800337E4(void);
 extern void Monkeys_SelectNearest_800426E4(void);
 
-/* Per-frame monkey driver, called by Game_InGame. Walks the 8 slots of
- * D_800E55C0_monkeys (setting D_800B4DC8_curMonkey), then, while the room has
- * monkeys (D_800EC410+0x818C > 0), updates the near set and re-picks it with
- * Monkeys_SelectNearest when the count changes or every 30 frames. */
+// Per-frame monkey driver, called by Game_InGame. Walks the 8 slots of
+// D_800E55C0_monkeys (setting D_800B4DC8_curMonkey), then, while the room has
+// monkeys (D_800EC410+0x818C > 0), updates the near set and re-picks it with
+// Monkeys_SelectNearest when the count changes or every 30 frames.
 s32 Monkeys_Update_80042E38(void) {
     s16 i;
 

@@ -6,9 +6,9 @@ extern s32 Pause_Run_8007FAB0(void);
 extern s8 D_800BF034_pause;
 extern s8 D_800EC392_heldGadget;
 
-/* Called every in-game frame by Game_InGame_8005BF90; when a pause was requested
- * (state 1, set by Pause_Open) it runs the pause screens and returns their
- * result, otherwise 0. */
+// Called every in-game frame by Game_InGame_8005BF90; when a pause was requested
+// (state 1, set by Pause_Open) it runs the pause screens and returns their
+// result, otherwise 0.
 s32 Pause_Update_80082268(void) {
     if (D_800BF034_pause != 0) {
         if (D_800BF034_pause == 1) {

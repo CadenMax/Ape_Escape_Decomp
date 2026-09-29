@@ -19,11 +19,11 @@ extern TextState D_80139CD0_textCursor;
 extern u8 D_80139BD0_glyphWidths[];
 extern u16 D_800AE9D2;
 
-/* Draws a NUL-terminated string at D_80139CD0_textCursor as 16x16 sprites from
- * a font texture page: glyph c sits at u = (c & 15) * 16, v = c & 0xF0, and the
- * pen advances by D_80139BD0_glyphWidths[c]. Strings in this module are stored
- * as glyph indices, which read as ASCII after adding 0x31. Each glyph is
- * nudged up by one pixel at random, giving a slight jitter. */
+// Draws a NUL-terminated string at D_80139CD0_textCursor as 16x16 sprites from
+// a font texture page: glyph c sits at u = (c & 15) * 16, v = c & 0xF0, and the
+// pen advances by D_80139BD0_glyphWidths[c]. Strings in this module are stored
+// as glyph indices, which read as ASCII after adding 0x31. Each glyph is
+// nudged up by one pixel at random, giving a slight jitter.
 void LevelSelect_DrawText_801386DC(u8 *text) {
     Packet *p = D_800EC414;
     u32 ch;

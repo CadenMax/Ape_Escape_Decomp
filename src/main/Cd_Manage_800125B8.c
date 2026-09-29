@@ -46,9 +46,9 @@ extern s32 func_800240AC(s32, s32, u8 *);
 extern void func_80012A0C(Ent *);
 extern void func_800128C8(s32);
 
-/* CD read state machine in D_800E3950, serviced once per frame: issues reads,
- * times out and retries. Its debug messages name it: "CdManage: Read Retry",
- * "Cd ReadRetry started(RD)...". */
+// CD read state machine in D_800E3950, serviced once per frame: issues reads,
+// times out and retries. Its debug messages name it: "CdManage: Read Retry",
+// "Cd ReadRetry started(RD)...".
 void Cd_Manage_800125B8(void) {
     CardState *p;
     u8 f;

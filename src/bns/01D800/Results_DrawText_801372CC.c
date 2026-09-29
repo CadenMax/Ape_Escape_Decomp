@@ -29,8 +29,8 @@ extern TextState D_80139B70_textCursor;
 extern u8 D_80139A04_glyphWidths[];
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
-/* Draws a glyph string as textured quads scaled to D_80139B70_textCursor.scale
- * pixels per glyph (16 = normal size). */
+// Draws a glyph string as textured quads scaled to D_80139B70_textCursor.scale
+// pixels per glyph (16 = normal size).
 void Results_DrawText_801372CC(u8 *text) {
     PolyFT4 *p = D_800EC414;
     s32 x = D_80139B70_textCursor.x, y = D_80139B70_textCursor.y;

@@ -61,11 +61,11 @@ extern void func_800870A8(s32);
 extern void func_80012CA0(s32);
 extern void func_80011754(void);
 
-/* Galaxy Monkey, the arcade shooter built into KKIIDDZZ (game mode 0x21, module
- * bns.0C4800). PCSX-Redux: stepping on the pad under the "GALAXY MONKEY" screen in
- * the Time Station arcade (room 0x5B) gives exit reason 30 -> mode 0x21, title menu
- * NORMAL PLAY / 3 MINUTE TIME ATTACK / HOW TO / OPTION / EXIT. Returns to 0xD.
- * The debug MINI GAME menu also starts it (loads file 0x1AB, then calls this). */
+// Galaxy Monkey, the arcade shooter built into KKIIDDZZ (game mode 0x21, module
+// bns.0C4800). PCSX-Redux: stepping on the pad under the "GALAXY MONKEY" screen in
+// the Time Station arcade (room 0x5B) gives exit reason 30 -> mode 0x21, title menu
+// NORMAL PLAY / 3 MINUTE TIME ATTACK / HOW TO / OPTION / EXIT. Returns to 0xD.
+// The debug MINI GAME menu also starts it (loads file 0x1AB, then calls this).
 void GalaxyMonkey_Main_80137694(void) {
     Unk8 sp10;
     s32 r;

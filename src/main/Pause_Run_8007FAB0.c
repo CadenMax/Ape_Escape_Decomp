@@ -37,8 +37,8 @@ typedef struct {
 } Gfx;
 
 typedef struct {
-    s8 state;      /* pause screen, see Pause_Run_8007FAB0 */
-    s8 toGadgets;  /* open straight into gadget select */
+    s8 state; // pause screen, see Pause_Run_8007FAB0
+    s8 toGadgets; // open straight into gadget select
     s16 timer;
 } Menu;
 
@@ -63,9 +63,9 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x88];
-    s8 unk88[4];    /* gadget on Triangle, Square, Circle, Cross */
+    s8 unk88[4]; // gadget on Triangle, Square, Circle, Cross
     u8 pad8C[0x18];
-    u32 unkA4;      /* owned gadgets, bit per gadget id */
+    u32 unkA4; // owned gadgets, bit per gadget id
 } Save;
 
 typedef struct {
@@ -181,20 +181,20 @@ static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 
-/* The in-game pause screens. Runs its own frame loop until state returns to 0.
- * D_800BF034_pause.state (screens checked in PCSX-Redux, 2026-09-29):
- *   1  ring of four buttons spins in      2  ring idle, pick a button
- *   3  ring spins out, then exits          4  QUIT: "Exit this stage?" Yes / No
- *                                             (+ Retry when Stage_IsTimed_80097758())
- *  10  SELECT GADGET (Triangle, or Select from gameplay)
- *  11  STATUS (Circle): stage number and name, best time, monkeys
- *  12  OPTIONS (Cross): vibration, stereo/mono, music, SFX volume
- * Returns 3 for QUIT/Yes and 2 for Retry; the in-game loop Game_InGame_8005BF90 then
- * calls Game_Transition_8005D130 with 7 or 0x1C.
- * Gadget ids 0-7: Stun Club, Time Net, Monkey Radar, Slingshot, Dash Hoop,
- * Magic Punch, Propeller, RC Car (from D_800B2678_gadgetHelp).
- * D_800F51E0_gadgets+0x88[4] is the gadget on Triangle / Square / Circle / Cross and
- * +0xA4 the owned-gadget mask (assigning an unowned one plays SE 0x30). */
+// The in-game pause screens. Runs its own frame loop until state returns to 0.
+// D_800BF034_pause.state (screens checked in PCSX-Redux, 2026-09-29):
+//   1  ring of four buttons spins in      2  ring idle, pick a button
+//   3  ring spins out, then exits          4  QUIT: "Exit this stage?" Yes / No
+//                                             (+ Retry when Stage_IsTimed_80097758())
+//  10  SELECT GADGET (Triangle, or Select from gameplay)
+//  11  STATUS (Circle): stage number and name, best time, monkeys
+//  12  OPTIONS (Cross): vibration, stereo/mono, music, SFX volume
+// Returns 3 for QUIT/Yes and 2 for Retry; the in-game loop Game_InGame_8005BF90 then
+// calls Game_Transition_8005D130 with 7 or 0x1C.
+// Gadget ids 0-7: Stun Club, Time Net, Monkey Radar, Slingshot, Dash Hoop,
+// Magic Punch, Propeller, RC Car (from D_800B2678_gadgetHelp).
+// D_800F51E0_gadgets+0x88[4] is the gadget on Triangle / Square / Circle / Cross and
+// +0xA4 the owned-gadget mask (assigning an unowned one plays SE 0x30).
 s32 Pause_Run_8007FAB0(void) {
     MATRIX m;
     MATRIX m2;

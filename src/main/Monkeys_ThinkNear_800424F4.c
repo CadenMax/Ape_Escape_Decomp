@@ -39,8 +39,8 @@ extern void func_8004088C(void);
 extern void func_80039B50(void);
 extern void Monkey_Think_800412D0(void);
 
-/* Runs Monkey_Think for each monkey in D_800E55B0_nearMonkeys while the room
- * has monkeys (D_800EC410+0x818C > 0). Called by Monkeys_Update. */
+// Runs Monkey_Think for each monkey in D_800E55B0_nearMonkeys while the room
+// has monkeys (D_800EC410+0x818C > 0). Called by Monkeys_Update.
 s32 Monkeys_ThinkNear_800424F4(void) {
     s16 i;
     s32 d;

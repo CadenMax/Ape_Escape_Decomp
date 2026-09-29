@@ -26,9 +26,9 @@ extern s32 Sound_PlaySE_800878D0(s32);
 extern void Sound_StopAllSE_800A350C(s32);
 extern void Sound_GetSEInfo_80088620(s32, s32 *, s32 *);
 
-/* "Common Test": Up/Down choose SE 0..0xAB, Circle/Square play it, Select
- * stops all SEs, Start returns to the main menu. Prints
- * "SE [id] B[..] No[..] V[voice]". SE 0..0xAB are always-loaded sounds. */
+// "Common Test": Up/Down choose SE 0..0xAB, Circle/Square play it, Select
+// stops all SEs, Start returns to the main menu. Prints
+// "SE [id] B[..] No[..] V[voice]". SE 0..0xAB are always-loaded sounds.
 s32 SoundTest_CommonTest_80136698(void) {
     s32 temp;
 

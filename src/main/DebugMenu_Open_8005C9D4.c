@@ -10,9 +10,9 @@ extern void DebugMenu_AddWindow_8007D338(Struct8005C9D4 *arg0);
 extern s32 D_800B00EC_debugMenuMain;
 extern s32 D_800B0254;
 
-/* Opens the developer menu: D_800B00EC_debugMenuMain (KAKERU, MON xN, MON PRM,
- * MON COL, ZAKO, SOUND, COLTEST, RESET) and a "PAUSE" window. Nothing calls it
- * in the retail build, and the item value pointers are all 0. */
+// Opens the developer menu: D_800B00EC_debugMenuMain (KAKERU, MON xN, MON PRM,
+// MON COL, ZAKO, SOUND, COLTEST, RESET) and a "PAUSE" window. Nothing calls it
+// in the retail build, and the item value pointers are all 0.
 void DebugMenu_Open_8005C9D4(void) {
     Struct8005C9D4 sp10;
 

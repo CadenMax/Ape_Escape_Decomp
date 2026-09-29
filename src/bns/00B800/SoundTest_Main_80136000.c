@@ -47,10 +47,10 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void func_80028870(void *, s32, s32, s32);
 
-/* Sound Test debug menu (KKIIDDZZ.BNS module 0x00B800); see
- * docs/sound-test.md. Clears the screen (ResetGraph / ClearImage / DrawSync),
- * runs SoundTest_Update each frame until it returns < 0, then sets the next
- * game mode D_800EC410+0x8128 to 3. */
+// Sound Test debug menu (KKIIDDZZ.BNS module 0x00B800); see
+// docs/sound-test.md. Clears the screen (ResetGraph / ClearImage / DrawSync),
+// runs SoundTest_Update each frame until it returns < 0, then sets the next
+// game mode D_800EC410+0x8128 to 3.
 s32 SoundTest_Main_80136000(void) {
     Unk8 sp10;
     s32 idx;

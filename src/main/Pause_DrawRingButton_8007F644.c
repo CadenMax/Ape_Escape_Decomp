@@ -1,8 +1,8 @@
 #include "ctx.h"
 
 typedef struct {
-    s8 state;      /* pause screen, see Pause_Run_8007FAB0 */
-    s8 toGadgets;  /* open straight into gadget select */
+    s8 state; // pause screen, see Pause_Run_8007FAB0
+    s8 toGadgets; // open straight into gadget select
     s16 timer;
 } Struct800BF034;
 
@@ -28,8 +28,8 @@ extern s32 func_8002FB70(s32);
 extern s32 func_800820C4(s32);
 extern void func_800207D4(void *, void *, void *, void *);
 
-/* Draws face-button i of the pause ring at (x, y); called four times per
- * frame by Pause_Run. */
+// Draws face-button i of the pause ring at (x, y); called four times per
+// frame by Pause_Run.
 s32 Pause_DrawRingButton_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     ScratchPad7F644 *scr = (ScratchPad7F644 *)0x1F800000;
     Vec3s16 sp10;

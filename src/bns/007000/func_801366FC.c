@@ -34,8 +34,8 @@ extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 
-/* Shows image file 0x22 for 0xF0 frames. Boot_Main only calls it when the
- * controller is not analog, so it is probably the DualShock notice. */
+// Shows image file 0x22 for 0xF0 frames. Boot_Main only calls it when the
+// controller is not analog, so it is probably the DualShock notice.
 s32 func_801366FC(void) {
     Rect16 rect;
     s32 i;

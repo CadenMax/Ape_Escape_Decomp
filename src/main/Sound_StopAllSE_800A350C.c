@@ -47,8 +47,8 @@ extern StructE370 D_800E08B0[];
 extern StructF3F4 *D_800E1934;
 extern StructF3F8 D_800F5B80[];
 
-/* Stops every active voice (24 = SPU voice count). The Sound Test binds it to
- * Select, labelled "Select  All Se Stop". Nonzero arg0 also clears state. */
+// Stops every active voice (24 = SPU voice count). The Sound Test binds it to
+// Select, labelled "Select  All Se Stop". Nonzero arg0 also clears state.
 void Sound_StopAllSE_800A350C(s16 arg0) {
     StructF3F8 *p = D_800F5B80;
     u8 i;

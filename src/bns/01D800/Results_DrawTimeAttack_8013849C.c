@@ -25,9 +25,9 @@ extern s16 *TimeAttack_RankTimes_80097F40(u16);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern void func_8005F6BC(s32, s32, s32, s16 *);
 
-/* Time-attack block of the results screen (seen in PCSX-Redux): "Clear Time"
- * (D_800EC410+0x8148), "Best Time" (+0x814C), "New Record." when faster, and
- * "Your time ranked" Gold / Silver / Bronze from TimeAttack_RankTimes. */
+// Time-attack block of the results screen (seen in PCSX-Redux): "Clear Time"
+// (D_800EC410+0x8148), "Best Time" (+0x814C), "New Record." when faster, and
+// "Your time ranked" Gold / Silver / Bronze from TimeAttack_RankTimes.
 void Results_DrawTimeAttack_8013849C(void) {
     s16 *ptr;
     s32 val;

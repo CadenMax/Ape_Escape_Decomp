@@ -28,8 +28,8 @@ extern s16 func_800A3298(s16, s16, s16, s16, s32, s32);
 extern s16 func_800A3238(s32, s32, s32);
 extern void func_800A3800();
 
-/* Starts a looping sound and returns its handle (error text: "Sound Loop Table
- * Get Error ADD"). Monkey_Draw uses it for sound 0x602D; Sound_StopLoop ends it. */
+// Starts a looping sound and returns its handle (error text: "Sound Loop Table
+// Get Error ADD"). Monkey_Draw uses it for sound 0x602D; Sound_StopLoop ends it.
 s32 Sound_StartLoop_8008839C(s32 arg0, s32 arg1, s32 arg2) {
     s16 *tbl;
     SoundEntry8 *base;

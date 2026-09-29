@@ -50,9 +50,9 @@ extern Sprt *D_800EC414;
 static inline void addp0(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 static inline void addp1(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
-/* Row of monkey heads at the bottom right: D_800EC410+0x8190 icons, the first
- * +0x816E drawn with a different sprite (probably caught vs. remaining). Some
- * rooms (0x11, 0x16..0x1E) draw a single blinking icon instead. */
+// Row of monkey heads at the bottom right: D_800EC410+0x8190 icons, the first
+// +0x816E drawn with a different sprite (probably caught vs. remaining). Some
+// rooms (0x11, 0x16..0x1E) draw a single blinking icon instead.
 void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
     Sprt *p;
     u32 *ot;

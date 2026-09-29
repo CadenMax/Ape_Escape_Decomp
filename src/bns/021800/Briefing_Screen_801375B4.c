@@ -119,11 +119,11 @@ extern void Cd_Manage_800125B8(void);
 extern void func_800965BC(u16);
 
 
-/* The briefing screen loop (Natalie with a pointer). Runs for every briefing
- * mode; PCSX-Redux showed "This stage has been COMPLETED" with monkey and coin
- * counts (mode 0xA), "TIME ATTACK! Capture N monkeys, Beat the best time"
- * (0x12) and "-RULE- First to goal wins." (race). Per-frame work is
- * func_80137C88. */
+// The briefing screen loop (Natalie with a pointer). Runs for every briefing
+// mode; PCSX-Redux showed "This stage has been COMPLETED" with monkey and coin
+// counts (mode 0xA), "TIME ATTACK! Capture N monkeys, Beat the best time"
+// (0x12) and "-RULE- First to goal wins." (race). Per-frame work is
+// func_80137C88.
 s32 Briefing_Screen_801375B4(void) {
     Unk8 sp10;
     s32 k;

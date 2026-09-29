@@ -112,11 +112,11 @@ extern void func_800870A8(s32);
 extern void Load_StartTable_80011104(s32, u16);
 extern s32 Load_Poll_800116C0(void);
 
-/* The Professor hands over a new gadget (mode 0x10; module bns.02D000). Its
- * text: "I've invented a new gadget," "It's called Water Net / Monkey Radar /
- * SlingShot / Dash Hoop / Propeller / RC Car," "Try it out in the training
- * room." Then goes to mode 0x11 (training room, presumably). Reached from
- * the level select when func_80097798 returns 2. Not yet seen at runtime. */
+// The Professor hands over a new gadget (mode 0x10; module bns.02D000). Its
+// text: "I've invented a new gadget," "It's called Water Net / Monkey Radar /
+// SlingShot / Dash Hoop / Propeller / RC Car," "Try it out in the training
+// room." Then goes to mode 0x11 (training room, presumably). Reached from
+// the level select when func_80097798 returns 2. Not yet seen at runtime.
 s32 NewGadget_Main_80136208(void) {
     Unk8 sp10;
     s32 k;

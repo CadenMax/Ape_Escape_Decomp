@@ -42,9 +42,9 @@ typedef struct {
 } Pad;
 
 typedef struct {
-    u8 name[0x10];  /* stage code, e.g. "AWORLD" */
-    u8 name2[8];    /* "KIDZ02" etc., probably its music; unverified */
-    u16 val;        /* id handed to main's loader Load_StartList_80011194 */
+    u8 name[0x10]; // stage code, e.g. "AWORLD"
+    u8 name2[8]; // "KIDZ02" etc., probably its music; unverified
+    u16 val; // id handed to main's loader Load_StartList_80011194
 } Rec;
 
 extern GfxCtx D_800EC410;
@@ -66,10 +66,10 @@ extern void Load_StartList_80011194(u16 *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 
-/* "Sound Test Main Menu": rows RETURN / COMMON / SIGHT (Up/Down), with
- * Left/Right choosing one of 43 stages for SIGHT. Start on RETURN leaves the
- * menu (-1); on COMMON opens Common Test; on SIGHT loads that stage's
- * sound data (file id from the table) and opens Sight Test. */
+// "Sound Test Main Menu": rows RETURN / COMMON / SIGHT (Up/Down), with
+// Left/Right choosing one of 43 stages for SIGHT. Start on RETURN leaves the
+// menu (-1); on COMMON opens Common Test; on SIGHT loads that stage's
+// sound data (file id from the table) and opens Sight Test.
 s32 SoundTest_MainMenu_80136244(void) {
     s32 i;
     s32 btn;

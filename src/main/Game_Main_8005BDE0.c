@@ -27,11 +27,11 @@ extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
 
-/* The game's top-level loop, jumped to from the crt0 entry. The current game
- * mode is D_800EC410+0x8128 (starts at 0). For each mode, D_800AFB10_modeTable
- * gives { handler, file id }: a file id >= 0 is a KKIIDDZZ module, read to the
- * overlay slot 0x80136000 before the handler runs. Handlers set the next mode
- * and return. Full mode list: docs/game-modes.md. */
+// The game's top-level loop, jumped to from the crt0 entry. The current game
+// mode is D_800EC410+0x8128 (starts at 0). For each mode, D_800AFB10_modeTable
+// gives { handler, file id }: a file id >= 0 is a KKIIDDZZ module, read to the
+// overlay slot 0x80136000 before the handler runs. Handlers set the next mode
+// and return. Full mode list: docs/game-modes.md.
 s32 Game_Main_8005BDE0(void) {
     s32 unused[2];
     s32 temp;

@@ -7,9 +7,9 @@ extern s32 func_800303E0(s32);
 extern void func_80030470(MATRIX *, VECTOR *, VECTOR *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 
-/* Points the view matrix D_800E7980_viewMatrix from `a` towards `b`: yaw from the XZ
- * direction, then pitch, with the translation set to -a and rotated into view
- * space. Finally combined with D_800AF180 (unknown). */
+// Points the view matrix D_800E7980_viewMatrix from `a` towards `b`: yaw from the XZ
+// direction, then pitch, with the translation set to -a and rotated into view
+// space. Finally combined with D_800AF180 (unknown).
 void LevelSelect_LookAt_8013853C(SVECTOR *a, SVECTOR *b) {
     VECTOR dir;
     VECTOR nrm;

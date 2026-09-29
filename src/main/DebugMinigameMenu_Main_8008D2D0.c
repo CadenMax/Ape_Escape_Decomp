@@ -64,10 +64,10 @@ extern void Load_StartTable_80011104(s32, u16);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 
-/* Game mode 6, a debug "MINI GAME" menu (only reachable from the title's dead
- * debug exit -4). Rows SKI / BOXING run Minigame_Run; Select leaves (999).
- * Result 3 plays cutscene D_800B3694_debugSceneNames[D_800B36D8] and result 4
- * attract demo D_800B36DC, but those rows are unreachable: the cursor wraps at 2. */
+// Game mode 6, a debug "MINI GAME" menu (only reachable from the title's dead
+// debug exit -4). Rows SKI / BOXING run Minigame_Run; Select leaves (999).
+// Result 3 plays cutscene D_800B3694_debugSceneNames[D_800B36D8] and result 4
+// attract demo D_800B36DC, but those rows are unreachable: the cursor wraps at 2.
 s32 DebugMinigameMenu_Main_8008D2D0(void) {
     Rect sp10;
     u8 unused[8];

@@ -37,8 +37,8 @@ extern GfxCtx D_800EC410;
 extern s16 D_8013783A_fadeLevel;
 extern s16 D_80137838_fadeState;
 
-/* Full-screen tile with intensity fadeLevel * 255 / 30, blended additively
- * (white) in fade states 0 and 3 and subtractively (black) otherwise. */
+// Full-screen tile with intensity fadeLevel * 255 / 30, blended additively
+// (white) in fade states 0 and 3 and subtractively (black) otherwise.
 s32 Title_DrawFade_801375DC(void) {
     u8 *prim = D_800EC410.prim;
     s32 c = D_8013783A_fadeLevel * 255 / 30;

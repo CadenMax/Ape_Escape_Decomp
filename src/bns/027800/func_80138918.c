@@ -5,8 +5,8 @@ extern s32 func_800303E0(s32 arg0);
 extern s32 func_8002FB70(s32 arg0);
 extern s32 func_8002FC40(s32 arg0);
 
-/* Returns (x, y) moved away from the point (0xC0, 0x80), packed as a DVECTOR.
- * Nothing in this module calls it. */
+// Returns (x, y) moved away from the point (0xC0, 0x80), packed as a DVECTOR.
+// Nothing in this module calls it.
 s32 func_80138918(s32 arg0, s32 arg1) {
     SVECTOR sp10;
     DVECTOR out;

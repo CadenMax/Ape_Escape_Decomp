@@ -2,7 +2,7 @@
 
 extern u8 D_80139BD0_glyphWidths[];
 
-/* Pixel width of a glyph string, using the same width table as DrawText. */
+// Pixel width of a glyph string, using the same width table as DrawText.
 s32 LevelSelect_TextWidth_80138808(u8 *arg0) {
     s32 total;
 

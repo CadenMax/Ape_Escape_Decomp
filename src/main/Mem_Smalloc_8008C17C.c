@@ -5,9 +5,9 @@ extern s32 D_800BF850;
 extern u8 *D_800BF750[0x40];
 extern u8 D_800BF858[];
 
-/* The game's allocator; its failure message calls it "Smalloc". Hands out
- * runs of 0x800-byte blocks from a 64-block pool (block owners D_800BF750, search
- * start D_800BF850); running out calls Mem_SmallocFail. */
+// The game's allocator; its failure message calls it "Smalloc". Hands out
+// runs of 0x800-byte blocks from a 64-block pool (block owners D_800BF750, search
+// start D_800BF850); running out calls Mem_SmallocFail.
 u8 *Mem_Smalloc_8008C17C(s32 size) {
     s32 nblocks;
     s32 i;

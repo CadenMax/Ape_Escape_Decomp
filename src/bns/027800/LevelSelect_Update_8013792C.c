@@ -84,31 +84,31 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 #define addPrimX(ot, prim) ({ void *_o = (ot); u32 _t = getaddr24(_o); setaddr24m(_o, (u32)(prim) << 8); setaddr24(prim, _t); })
 #define PAD (D_800E53E0.unk160 & D_800E53E0.unk158)
 
-/* D_80138A00_eraTable: 11 records of 0x15C bytes. From the data: char name[12]
- * ("MESOZOIC", "CENOZOIC", ... "ETC"), then char rooms[24][12] (internal room
- * names such as "JUNGLE1"), then s16 roomIds[24] at +0x12C, ended by -2.
- * D_801398F4: per era, byte 0 = number of levels, then {first room, room count}
- * per level; pairs[k].unk1 below is level k's first room. */
+// D_80138A00_eraTable: 11 records of 0x15C bytes. From the data: char name[12]
+// ("MESOZOIC", "CENOZOIC", ... "ETC"), then char rooms[24][12] (internal room
+// names such as "JUNGLE1"), then s16 roomIds[24] at +0x12C, ended by -2.
+// D_801398F4: per era, byte 0 = number of levels, then {first room, room count}
+// per level; pairs[k].unk1 below is level k's first room.
 
-/* Per-frame input and state step of the level select, called by the module's
- * main loop (func_8013606C, still asm). Returns 0 to keep running, or a negative
- * code that func_8013606C turns into the next game mode.
- *
- * D_80139BBC_menuState:
- *   0  debug era picker: "SELECT MENU" and the 11 era codes printed in a 3x4
- *      grid; d-pad moves, Start picks, L2+R2 exits (-1). func_8013606C starts
- *      in state 3, so this looks unreachable in normal play.
- *   1  waits on main's Load_Poll_800116C0, then returns -2.
- *   3  the level select: draws the era title, then Triangle/Square back out
- *      (-7), Circle/Cross pick the level (Start only when func_80097798
- *      returns 3: Time Attack), Left/Right step between levels,
- *      L1/R1 change era.
- * Buttons use the standard PS1 pad bits (0x10 Triangle, 0x20 Circle, 0x40 Cross,
- * 0x80 Square, 0x800 Start, 0x1000 Up, 0x2000 Right, 0x4000 Down, 0x8000 Left,
- * 1 L2, 2 R2, 4 L1, 8 R1). D_800E5548 is the newly-pressed mask.
- * Menu sounds: Sound_PlaySE 0 = cursor move, 2 = debug pick, 3 = confirm,
- * 1 = back, 0xB = era change. D_80139BB8 / D_80139BB4 drive the sideways
- * slide when the era changes (func_8013606C animates it). */
+// Per-frame input and state step of the level select, called by the module's
+// main loop (func_8013606C, still asm). Returns 0 to keep running, or a negative
+// code that func_8013606C turns into the next game mode.
+//
+// D_80139BBC_menuState:
+//   0  debug era picker: "SELECT MENU" and the 11 era codes printed in a 3x4
+//      grid; d-pad moves, Start picks, L2+R2 exits (-1). func_8013606C starts
+//      in state 3, so this looks unreachable in normal play.
+//   1  waits on main's Load_Poll_800116C0, then returns -2.
+//   3  the level select: draws the era title, then Triangle/Square back out
+//      (-7), Circle/Cross pick the level (Start only when func_80097798
+//      returns 3: Time Attack), Left/Right step between levels,
+//      L1/R1 change era.
+// Buttons use the standard PS1 pad bits (0x10 Triangle, 0x20 Circle, 0x40 Cross,
+// 0x80 Square, 0x800 Start, 0x1000 Up, 0x2000 Right, 0x4000 Down, 0x8000 Left,
+// 1 L2, 2 R2, 4 L1, 8 R1). D_800E5548 is the newly-pressed mask.
+// Menu sounds: Sound_PlaySE 0 = cursor move, 2 = debug pick, 3 = confirm,
+// 1 = back, 0xB = era change. D_80139BB8 / D_80139BB4 drive the sideways
+// slide when the era changes (func_8013606C animates it).
 s32 LevelSelect_Update_8013792C(void) {
     u32 pad;
     s32 i;
@@ -241,7 +241,7 @@ draw:
                 break;
             }
             idx = D_801398F4[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].unk1;
-            /* room id of the chosen level's first room */
+            // room id of the chosen level's first room
             D_800EC410.unk812E = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
             D_80139BA8 = idx;
             r = func_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0.unk168);
@@ -255,13 +255,13 @@ draw:
             }
             func_800870A8(1);
             Sound_PlaySE_800878D0(3);
-            /* remembered cursor: func_8013606C restores it from the same
-             * address (0x800F46E4 / 0x800F46E5) the next time it opens */
+            // remembered cursor: func_8013606C restores it from the same
+            // address (0x800F46E4 / 0x800F46E5) the next time it opens
             D_800EC410.unk82D4 = D_80139BA4_selEra;
             D_800EC410.unk82D5 = D_80139BAC_selLevel;
-            /* checked in PCSX-Redux on a completed stage: Cross -> -4 (mode 0xA,
-             * briefing "This stage has been COMPLETED"), Start -> -8 (mode
-             * 0x12, "TIME ATTACK!"); both load bns.021800 */
+            // checked in PCSX-Redux on a completed stage: Cross -> -4 (mode 0xA,
+            // briefing "This stage has been COMPLETED"), Start -> -8 (mode
+            // 0x12, "TIME ATTACK!"); both load bns.021800
             if (r == 0) {
                 return -3;
             }

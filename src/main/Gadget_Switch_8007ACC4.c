@@ -60,9 +60,9 @@ extern s32 func_8007F634(void);
 extern void func_8006CE40(void);
 extern void func_8006D004(void);
 
-/* Switches from gadget `b` to gadget `a`: releases what `b` had running
- * (Gadget_StopSounds) and sets up `a`. The gadget screen calls it when the
- * held gadget's button is reassigned. */
+// Switches from gadget `b` to gadget `a`: releases what `b` had running
+// (Gadget_StopSounds) and sets up `a`. The gadget screen calls it when the
+// held gadget's button is reassigned.
 s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
     switch (b) {
     case 6:

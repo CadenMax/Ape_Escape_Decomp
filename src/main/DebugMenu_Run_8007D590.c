@@ -170,12 +170,12 @@ typedef struct {
 #define FT4 ((PFT4 *) D_800EC410.prim)
 #define SP ((SPR *) D_800EC410.prim)
 
-/* Developer value-editor menu (docs/debug-menus.md). Called every in-game frame
- * by Game_InGame; does nothing unless windows were opened
- * (D_800BF020_debugWindowCount). Then it runs its own loop until Cross or Select:
- * items {flags, name, value, callback, min, max, step, type} are edited with
- * the d-pad; flag 0x8003 opens a sub-window, 0x8004 ("RESET") starts exit
- * reason 7. */
+// Developer value-editor menu (docs/debug-menus.md). Called every in-game frame
+// by Game_InGame; does nothing unless windows were opened
+// (D_800BF020_debugWindowCount). Then it runs its own loop until Cross or Select:
+// items {flags, name, value, callback, min, max, step, type} are edited with
+// the d-pad; flag 0x8003 opens a sub-window, 0x8004 ("RESET") starts exit
+// reason 7.
 void DebugMenu_Run_8007D590(void) {
     s32 st;
     Win *win;

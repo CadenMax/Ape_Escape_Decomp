@@ -33,12 +33,12 @@ extern u8 *Briefing_NthString_801361D8(u8 *, s32);
 extern void func_80097DEC(s32, void *);
 extern void func_8002E540(s32);
 
-/* Stage briefing before a stage (modes 8, 0xA, 0x12, 0x17; module bns.021800).
- * Seen in PCSX-Redux: 0xA "This stage has been COMPLETED" with monkeys and coin
- * counts, 0x12 "TIME ATTACK! Capture N monkeys, Beat the best time", and mode 8
- * after the NEW GAME intro (room 1). Mode 8 (first visit) first runs
- * func_80136A1C, then carries on as 0xA. Next mode: 0x12 -> 0x13 (time attack
- * play), 0x17 -> 0x18 (Buzz Attack race), otherwise 0xB (normal play). */
+// Stage briefing before a stage (modes 8, 0xA, 0x12, 0x17; module bns.021800).
+// Seen in PCSX-Redux: 0xA "This stage has been COMPLETED" with monkeys and coin
+// counts, 0x12 "TIME ATTACK! Capture N monkeys, Beat the best time", and mode 8
+// after the NEW GAME intro (room 1). Mode 8 (first visit) first runs
+// func_80136A1C, then carries on as 0xA. Next mode: 0x12 -> 0x13 (time attack
+// play), 0x17 -> 0x18 (Buzz Attack race), otherwise 0xB (normal play).
 s32 Briefing_Main_8013683C(void) {
     Buf8 sp10;
     s32 id;
@@ -49,7 +49,7 @@ s32 Briefing_Main_8013683C(void) {
     sp10 = D_8013AE30;
     D_8013AEE0 = 0;
     if (D_800EC410.unk8128 == 8) {
-        func_80136A1C(); /* first visit only: an extra screen before the briefing */
+        func_80136A1C(); // first visit only: an extra screen before the briefing
         D_800EC410.unk8128 = 0xA;
         D_8013AEE0 = 0;
         D_8013BA20 = 0;
@@ -71,8 +71,8 @@ s32 Briefing_Main_8013683C(void) {
     } else {
         D_800EC410.unk8128 = 0xB;
     }
-    /* copy the stage name into D_800EC410+0x8108 (the level select writes its
-     * chosen level's name there too) */
+    // copy the stage name into D_800EC410+0x8108 (the level select writes its
+    // chosen level's name there too)
     id = func_80010CC0(D_800EC410.unk812E);
     c = D_8013B48C_levelNameIndex[id];
     if (c != -1) {

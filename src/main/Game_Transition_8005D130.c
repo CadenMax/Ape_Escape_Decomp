@@ -101,15 +101,15 @@ extern void func_80011F6C(s32);
 extern void func_80095668(void);
 extern void func_8013EA24(void);
 
-/* Starts a transition: stores `mode` as the exit reason D_800EC410+0x8134 and
- * runs its setup. The in-game loop (Game_InGame_8005BF90) keeps running until
- * the transition completes, then maps the reason to the next game mode.
- * Reasons seen in PCSX-Redux or followed through the code (docs/game-modes.md):
- *   1 enter a room, 3 playing, 7 leave to the level select (Time Station pad,
- *   pause QUIT), 0x13 -> 0x14 -> 8 reached the stage exit/goal, 10 death
- *   (takes a life; at 0 lives -> 9, game over), 0xB respawn, 0x18/0x19 stage
- *   arrival, 16 monkey caught (+0x816E++), 0x1C pause Retry, 0x20 / 0x22 attract demo ended / interrupted.
- * While the reason is 0x20 or 0x22 further requests are ignored. */
+// Starts a transition: stores `mode` as the exit reason D_800EC410+0x8134 and
+// runs its setup. The in-game loop (Game_InGame_8005BF90) keeps running until
+// the transition completes, then maps the reason to the next game mode.
+// Reasons seen in PCSX-Redux or followed through the code (docs/game-modes.md):
+//   1 enter a room, 3 playing, 7 leave to the level select (Time Station pad,
+//   pause QUIT), 0x13 -> 0x14 -> 8 reached the stage exit/goal, 10 death
+//   (takes a life; at 0 lives -> 9, game over), 0xB respawn, 0x18/0x19 stage
+//   arrival, 16 monkey caught (+0x816E++), 0x1C pause Retry, 0x20 / 0x22 attract demo ended / interrupted.
+// While the reason is 0x20 or 0x22 further requests are ignored.
 s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
     Rect8 r;
     Game *g;

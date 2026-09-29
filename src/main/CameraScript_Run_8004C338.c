@@ -72,11 +72,11 @@ extern s32 func_8002FB70(s32);
 extern void func_800472B0(s32);
 extern s32 func_80049534(void);
 
-/* Camera-script interpreter: an unknown opcode prints "camera script error!!
- * ..(%d)" (D_800A4DE4). Runs 16-bit opcodes from o->unk84 (o->unk88 nonzero
- * pauses it). Opcode 22 <n> calls func_8004BA2C(n), whose case 2 leaves the
- * stage (exit reason 0x13, then 0x14 and 8 -> results), so reaching a stage's
- * exit/goal runs through a camera script. */
+// Camera-script interpreter: an unknown opcode prints "camera script error!!
+// ..(%d)" (D_800A4DE4). Runs 16-bit opcodes from o->unk84 (o->unk88 nonzero
+// pauses it). Opcode 22 <n> calls func_8004BA2C(n), whose case 2 leaves the
+// stage (exit reason 0x13, then 0x14 and 8 -> results), so reaching a stage's
+// exit/goal runs through a camera script.
 void CameraScript_Run_8004C338(Actor *o) {
     SVECTOR p10;
     SVECTOR d;

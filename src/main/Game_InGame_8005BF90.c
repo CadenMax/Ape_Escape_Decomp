@@ -128,13 +128,13 @@ extern void Load_StartTable_80011104(s32, s32);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 
-/* Handler for every in-game mode (0xB stage, 0xD Time Station, 0x11, 0x13 time
- * attack, 0x18 race briefing follow-up, 0x22, 0x24 demo). Enters room
- * D_800EC410+0x812E, runs frames (pause via Pause_Update / Pause_Open on Start
- * or Select) until the transition started by Game_Transition_8005D130 ends,
- * then turns the exit reason into the next game mode, e.g. 8 -> results
- * (0xC, or 0x19 / 0x14 when Stage_IsTimed), 7 -> level select 9, 9 -> game
- * over 0xF. */
+// Handler for every in-game mode (0xB stage, 0xD Time Station, 0x11, 0x13 time
+// attack, 0x18 race briefing follow-up, 0x22, 0x24 demo). Enters room
+// D_800EC410+0x812E, runs frames (pause via Pause_Update / Pause_Open on Start
+// or Select) until the transition started by Game_Transition_8005D130 ends,
+// then turns the exit reason into the next game mode, e.g. 8 -> results
+// (0xC, or 0x19 / 0x14 when Stage_IsTimed), 7 -> level select 9, 9 -> game
+// over 0xF.
 s32 Game_InGame_8005BF90(void) {
     s32 t;
     u32 pad;

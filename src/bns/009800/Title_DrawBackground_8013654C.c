@@ -33,8 +33,8 @@ extern void func_8002FB50(MATRIX *);
 extern void func_800162B4(u8 *, u8 *);
 extern void func_80017F1C(u32 *, u8 *, u8 *, s32);
 
-/* Scrolling ground: 16x16 grass tiles moving towards the camera, plus the sky
- * sprite at the back of the ordering table. */
+// Scrolling ground: 16x16 grass tiles moving towards the camera, plus the sky
+// sprite at the back of the ordering table.
 void Title_DrawBackground_8013654C(void) {
     SVECTOR *v;
     ModeSprite *p;

@@ -87,14 +87,14 @@ extern void func_800870A8(s32);
 extern void func_80010B50(u16);
 extern void Load_StartTable_80011104(s32, u16);
 
-/* Title screen (game mode 3, module bns.009800): LOAD GAME / NEW GAME.
- * Exits, checked in PCSX-Redux 2026-09-29 where marked (*):
- *   -6  LOAD GAME   -> mode 0xE  (memory card screen, bns.00E000) (*)
- *   -3  NEW GAME    -> mode 0x1A (opening cutscene, bns.000000), fades to white (*)
- *   -9  idle for 0x709 loop passes (each is 2 VSyncs) -> mode 0x24 with the next
- *       of 5 rooms 0x63..0x67, which looks like the attract demo
- *   -4/-5/-8/-10 -> modes 6 / 5 (Sound Test) / 0x1B / 0x22, reachable only from
- *       sub-states nothing in this module sets (debug leftovers). */
+// Title screen (game mode 3, module bns.009800): LOAD GAME / NEW GAME.
+// Exits, checked in PCSX-Redux 2026-09-29 where marked (*):
+//   -6  LOAD GAME   -> mode 0xE  (memory card screen, bns.00E000) (*)
+//   -3  NEW GAME    -> mode 0x1A (opening cutscene, bns.000000), fades to white (*)
+//   -9  idle for 0x709 loop passes (each is 2 VSyncs) -> mode 0x24 with the next
+//       of 5 rooms 0x63..0x67, which looks like the attract demo
+//   -4/-5/-8/-10 -> modes 6 / 5 (Sound Test) / 0x1B / 0x22, reachable only from
+//       sub-states nothing in this module sets (debug leftovers).
 s32 Title_Main_80136000(void) {
     Rect16 r;
     s32 ret;

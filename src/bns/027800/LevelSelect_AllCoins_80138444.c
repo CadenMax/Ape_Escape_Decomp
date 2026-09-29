@@ -18,12 +18,12 @@ extern void func_80097DEC(s32, Pad *);
 extern s32 func_80096590(s32);
 extern s32 func_80098090(s32);
 
-/* Nonzero when the level's second badge is shown: the yellow coin face. The
- * same icon appears on the stage briefing as "1/1" coins (PCSX-Redux), so this
- * is "all coins collected": func_80098090(id) is compared with the count
- * func_80097DEC wrote to the scratchpad. func_80010CC0 maps a room id to what
- * looks like a 1-based level number; 7 and 14 ("Buzz Attack Part 1/2") test a
- * flag bit instead, and 30 never shows it. */
+// Nonzero when the level's second badge is shown: the yellow coin face. The
+// same icon appears on the stage briefing as "1/1" coins (PCSX-Redux), so this
+// is "all coins collected": func_80098090(id) is compared with the count
+// func_80097DEC wrote to the scratchpad. func_80010CC0 maps a room id to what
+// looks like a 1-based level number; 7 and 14 ("Buzz Attack Part 1/2") test a
+// flag bit instead, and 30 never shows it.
 s32 LevelSelect_AllCoins_80138444(s32 arg0, s32 arg1) {
     s32 id;
 

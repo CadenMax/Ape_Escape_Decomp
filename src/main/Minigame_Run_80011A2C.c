@@ -31,14 +31,14 @@ extern void func_8005CD70(void);
 extern void func_800865D4(void);
 extern void func_80011754(void);
 
-/* Runs mini-game `arg0` as a separate executable and comes back: loads HED file
- * D_800A85E8_minigameFiles[arg0] (0x55 = a copy of MINI1.EXE, ski; 0x56 = MINI2.EXE,
- * boxing; both byte-identical to the disc's EXE files) with Cd_LoadExe, then
- * Exec()s it with its stack at 0x801EFFF0. Passes the stereo (+0x8142) and
- * vibration (+0x8140) flags and 0x40 halfwords of that game's save data
- * (func_800119F4) through the scratchpad, and copies them back afterwards.
- * Callers: the in-game loop on exit reason 21 (index +0x8166, the arcade room
- * 0x5B), the debug MINI GAME menu (mode 6), and mode 2 (always 1, boxing). */
+// Runs mini-game `arg0` as a separate executable and comes back: loads HED file
+// D_800A85E8_minigameFiles[arg0] (0x55 = a copy of MINI1.EXE, ski; 0x56 = MINI2.EXE,
+// boxing; both byte-identical to the disc's EXE files) with Cd_LoadExe, then
+// Exec()s it with its stack at 0x801EFFF0. Passes the stereo (+0x8142) and
+// vibration (+0x8140) flags and 0x40 halfwords of that game's save data
+// (func_800119F4) through the scratchpad, and copies them back afterwards.
+// Callers: the in-game loop on exit reason 21 (index +0x8166, the arcade room
+// 0x5B), the debug MINI GAME menu (mode 6), and mode 2 (always 1, boxing).
 s32 Minigame_Run_80011A2C(s32 arg0) {
     Struct11A2C sp10;
     u16 *buf;

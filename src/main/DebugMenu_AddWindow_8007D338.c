@@ -42,7 +42,7 @@ extern u16 D_800BF022;
 extern Struct800F5330 D_800F5330_debugWindows[];
 extern s32 func_8007D30C(void *);
 
-/* Opens a debug-menu window {x, y, items} and returns its index. */
+// Opens a debug-menu window {x, y, items} and returns its index.
 s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *arg0) {
     Struct800F5330 *p;
     Struct7D338Item *item;

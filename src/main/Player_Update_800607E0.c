@@ -368,12 +368,12 @@ extern void func_80071EA4(s32, void *, void *);
 extern void func_80063688(void);
 extern void func_800644B4(s32, s32);
 
-/* Spike's per-frame update in stages and the Time Station, called by
- * Game_InGame_8005BF90 unless D_800EC410+0x8100 bit 0 is set (then
- * func_80063688 runs instead). Works on D_800EC2A0_player (position +0x24/28/2C,
- * cookies +0xE8) and the controller. When the held object's kind
- * (D_800EC2A0_player.unk50 >> 28) is 8 and func_8005DD14() agrees, it reports a
- * capture: exit reason 16 (0x21 in room 0x57). */
+// Spike's per-frame update in stages and the Time Station, called by
+// Game_InGame_8005BF90 unless D_800EC410+0x8100 bit 0 is set (then
+// func_80063688 runs instead). Works on D_800EC2A0_player (position +0x24/28/2C,
+// cookies +0xE8) and the controller. When the held object's kind
+// (D_800EC2A0_player.unk50 >> 28) is 8 and func_8005DD14() agrees, it reports a
+// capture: exit reason 16 (0x21 in room 0x57).
 void Player_Update_800607E0(void) {
     Scratch *sc = (Scratch *)0x1F800000;
     SVECTOR sv10;

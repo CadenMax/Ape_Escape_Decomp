@@ -32,8 +32,8 @@ extern s32 func_80025D84(u8 *);
 extern void func_800A3800();
 extern void func_80011F6C(s32);
 
-/* XA audio stream manager, called from Cd_Manage every 5 frames while streaming;
- * its messages call it "XAmanage". */
+// XA audio stream manager, called from Cd_Manage every 5 frames while streaming;
+// its messages call it "XAmanage".
 s32 Cd_XAManage_80012110(void) {
     u8 sp10[8];
     s32 ret;

@@ -30,9 +30,9 @@ extern void Sound_SetVolume_800863BC(s32, s32);
 extern void Sound_StopAllSE_800A350C(s32);
 extern void Sound_GetSEInfo_80088620(s32, s32 *, s32 *);
 
-/* "Sight Test": like the Common Test but for SE 0xAC..0xC4, the stage's own
- * sounds, plus R1 to mute/unmute the BGM. Start returns and calls main's
- * func_800870A8(1), which stops the BGM and releases sound data. */
+// "Sight Test": like the Common Test but for SE 0xAC..0xC4, the stage's own
+// sounds, plus R1 to mute/unmute the BGM. Start returns and calls main's
+// func_800870A8(1), which stops the BGM and releases sound data.
 s32 SoundTest_SightTest_8013684C(void) {
     s32 temp;
 

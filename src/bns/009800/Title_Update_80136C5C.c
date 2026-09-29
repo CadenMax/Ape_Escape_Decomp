@@ -2,8 +2,8 @@
 extern s32 D_80137830_subState;
 extern s32 Title_Menu_80136D00(void);
 extern void Title_DebugOptionMenu_80136F6C(void);
-/* Dispatches on D_80137830_subState: 0 = the LOAD/NEW menu, 4 = the debug
- * option menu, others return an exit code to Title_Main. */
+// Dispatches on D_80137830_subState: 0 = the LOAD/NEW menu, 4 = the debug
+// option menu, others return an exit code to Title_Main.
 s32 Title_Update_80136C5C(void) {
     switch (D_80137830_subState) {
     case 0:

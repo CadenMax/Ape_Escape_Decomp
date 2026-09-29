@@ -7,14 +7,14 @@ typedef struct {
     short height;
 } Rect;
 
-extern Rect D_801389B0; /* {0, 0, 384, 512}: both display buffers */
+extern Rect D_801389B0; // {0, 0, 384, 512}: both display buffers
 extern void func_8005D00C(void);
 extern void func_80028370(int);
 extern void func_80028870(Rect *, int, int, int);
 extern void func_800286EC(int);
 
-/* Run first by func_8013606C: ResetGraph(1), clear VRAM (0,0)-(384,512) to
- * black with ClearImage, then DrawSync(0). (SDK names from psyq_names.json.) */
+// Run first by func_8013606C: ResetGraph(1), clear VRAM (0,0)-(384,512) to
+// black with ClearImage, then DrawSync(0). (SDK names from psyq_names.json.)
 int LevelSelect_ClearScreen_80136000(void)
 {
     Rect rectangle = D_801389B0;

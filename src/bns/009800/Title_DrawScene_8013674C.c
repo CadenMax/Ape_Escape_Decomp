@@ -71,8 +71,8 @@ extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_8006AC50(SVECTOR *, s32, s32);
 extern void Title_DrawBackground_8013654C(void);
 
-/* Animates and draws the title's two characters either side of centre (the
- * screen shows Spike with his net and a monkey) and sways the camera. */
+// Animates and draws the title's two characters either side of centre (the
+// screen shows Spike with his net and a monkey) and sways the camera.
 void Title_DrawScene_8013674C(void) {
     MATRIX m;
     SVECTOR r;

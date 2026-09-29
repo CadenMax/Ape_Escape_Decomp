@@ -92,10 +92,10 @@ extern void func_80039E70(Snd *);
 extern s32 Sound_StartLoop_8008839C(s32, s32, s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
 
-/* Animates and draws D_800B4DC8_curMonkey (state 4, or state 3 on every third
- * frame): steps the animation, builds its matrices and renders the model for
- * its level of detail (+0xD5). While the action (+0x78) is 0x1A it keeps sound
- * 0x602D playing. */
+// Animates and draws D_800B4DC8_curMonkey (state 4, or state 3 on every third
+// frame): steps the animation, builds its matrices and renders the model for
+// its level of detail (+0xD5). While the action (+0x78) is 0x1A it keeps sound
+// 0x602D playing.
 void Monkey_Draw_80039EF4(void) {
     VECTOR v;
     Snd *snd;

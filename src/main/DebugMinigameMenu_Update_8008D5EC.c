@@ -55,10 +55,10 @@ extern void func_8008CD40(s32, s32);
 extern void func_8008CCDC(u8 *, ...);
 extern void Sound_PlaySE_800878D0(s32);
 
-/* Per-frame step of the debug MINI GAME menu (mode 6). Also holds the dead
- * scene picker ("DEMO OP", "INTER", "TITLE", "TAKEOFF", "END1".."END3",
- * "JUNGLE", "SFIN_D2", "END_TEST" = cutscene scenes 0..9) and demo picker
- * ("PLAY DEMO1".."5"). */
+// Per-frame step of the debug MINI GAME menu (mode 6). Also holds the dead
+// scene picker ("DEMO OP", "INTER", "TITLE", "TAKEOFF", "END1".."END3",
+// "JUNGLE", "SFIN_D2", "END_TEST" = cutscene scenes 0..9) and demo picker
+// ("PLAY DEMO1".."5").
 s32 DebugMinigameMenu_Update_8008D5EC(void) {
     s32 i;
     s32 btn;

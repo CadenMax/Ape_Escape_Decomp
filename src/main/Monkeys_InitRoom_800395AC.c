@@ -88,9 +88,9 @@ extern void func_8003A434(s16, s32, s32);
 extern void func_80033318(void);
 extern void Monkeys_SelectNearest_800426E4(void);
 
-/* Room setup for monkeys: clears the 8 slots of D_800E55C0_monkeys and the near
- * set, then creates the room's monkeys from the room header (D_800EC410+0x8248);
- * too many prints "Error!!! Too many monkeys in one area. Max is %d". */
+// Room setup for monkeys: clears the 8 slots of D_800E55C0_monkeys and the near
+// set, then creates the room's monkeys from the room header (D_800EC410+0x8248);
+// too many prints "Error!!! Too many monkeys in one area. Max is %d".
 void Monkeys_InitRoom_800395AC(void) {
     s32 i;
     s32 j;

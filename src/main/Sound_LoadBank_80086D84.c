@@ -54,9 +54,9 @@ extern void func_8002E540(s32);
 extern void func_80087460(void);
 extern void func_80087534(void);
 
-/* Transfers sound bank `arg0` from the buffer at 0x80154000 and records its
- * handle (+0 for bank 1, +4 for bank 3 in D_800BF730_sound), then applies the
- * effects volume (+0x10). */
+// Transfers sound bank `arg0` from the buffer at 0x80154000 and records its
+// handle (+0 for bank 1, +4 for bank 3 in D_800BF730_sound), then applies the
+// effects volume (+0x10).
 s32 Sound_LoadBank_80086D84(s32 arg0) {
     s16 handle;
     Overlay *ov;

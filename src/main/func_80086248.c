@@ -19,8 +19,8 @@ extern void Sound_StopAllSE_800A350C(s32);
 extern void func_8002E540(s32);
 extern void func_800A2720(s16, s16);
 
-/* Stops all sound effects and sets the effect banks' volume: the options value
- * D_800BF740 in stage-related modes (9..0xD, 0x11..0x14, 0x17..0x19), else 0x7F. */
+// Stops all sound effects and sets the effect banks' volume: the options value
+// D_800BF740 in stage-related modes (9..0xD, 0x11..0x14, 0x17..0x19), else 0x7F.
 s32 func_80086248(void) {
     u16 var_s0;
     u16 mode;
