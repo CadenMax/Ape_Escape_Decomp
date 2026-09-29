@@ -27,6 +27,8 @@ typedef struct {
 extern Gfx D_800EC410;
 extern Dot *D_800EC414;
 
+/* Draws 300 white dots at pseudo-random screen positions (a starfield or
+ * noise effect). Nothing in this module calls it. */
 void func_80138848(void) {
     s32 state = 0, i = 0;
     Dot *p = D_800EC410.prim;

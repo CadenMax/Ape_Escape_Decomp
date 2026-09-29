@@ -33,6 +33,10 @@ typedef struct { u8 pad[0xE]; u16 count; } Header;
 typedef struct { Header *header; CVECTOR *colors; void *data; } Model;
 extern void func_800180D8(void *a, void *b, MATRIX *c);
 
+/* Draws a lit model at `pos` with rotation `arg1`; arg3 scales its vertex
+ * colours through the GTE (0x1000 = full, the level select passes 0x200 to dim
+ * locked levels). func_8013759C and func_801376F0 differ only in the byte
+ * written to scratchpad 0x1F8003F4 (0 vs 1); its effect is unknown. */
 void func_801376F0(SVECTOR *pos, void *arg1, Model *arg2, s32 arg3) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;

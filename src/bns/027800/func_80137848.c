@@ -32,6 +32,8 @@ extern void func_800161E0(void *a, MATRIX *m, MATRIX *n);
 extern void func_80016D80(void *a);
 extern void func_8001CE74(void *a, MATRIX *m, void *c);
 
+/* Like func_801376F0 but draws through a different main-EXE path
+ * (func_800161E0 / func_8001CE74); used for the spinning centre model. */
 void func_80137848(SVECTOR *pos, void *arg1, void *arg2) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;

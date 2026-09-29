@@ -15,12 +15,15 @@ typedef struct EntryA {
 
 typedef struct EntryB {
     s16 unk0[150];
-    s16 unk12C[24];
+    s16 roomIds[24];
 } EntryB;
 
 extern EntryA D_801398F4[];
-extern EntryB D_80138A00[];
+extern EntryB D_80138A00_eraTable[];
 
+/* Returns a per-level status for the first badge in func_8013606C: 1 draws it
+ * steadily, 2 makes it blink and also shows the flashing counter sprites at the
+ * bottom left. Meaning of the values not yet known. */
 void func_801383C8(s32 arg0, s32 arg1) {
-    func_80096660(func_80010CC0(D_80138A00[arg0].unk12C[D_801398F4[arg0].unk0[arg1].unk1]));
+    func_80096660(func_80010CC0(D_80138A00_eraTable[arg0].roomIds[D_801398F4[arg0].unk0[arg1].unk1]));
 }
