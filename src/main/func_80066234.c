@@ -37,9 +37,9 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0x24];
-    s32 unk24;
+    s32 runsp;
     u8 unk28[0x30 - 0x28];
-    s32 unk30;
+    s32 jusp3;
 } UnkEC0D0;
 
 typedef struct {
@@ -49,8 +49,8 @@ typedef struct {
 
 extern Unk53E0 D_800E53E0;
 extern UnkEC2A0 D_800EC2A0_player;
-extern UnkEC0D0 D_800EC0D0;
-extern s32 D_800EC0E0;
+extern UnkEC0D0 D_800EC0D0_kakeruParams;
+extern s32 D_800EC0E0_jump3;
 
 void func_80066234(void) {
     Scratch *p;
@@ -64,12 +64,12 @@ void func_80066234(void) {
         D_800EC2A0_player.unk74.v.y = 0;
         D_800EC2A0_player.unk74.v.x = x;
         D_800EC2A0_player.unk74.v.z = z;
-        D_800EC2A0_player.unk114 = ((x * p->unk64 >> 7) * D_800EC0D0.unk24 * D_800EC0D0.unk30) >> 12;
-        D_800EC2A0_player.unk11C = ((z * p->unk64 >> 7) * D_800EC0D0.unk24 * D_800EC0D0.unk30) >> 12;
+        D_800EC2A0_player.unk114 = ((x * p->unk64 >> 7) * D_800EC0D0_kakeruParams.runsp * D_800EC0D0_kakeruParams.jusp3) >> 12;
+        D_800EC2A0_player.unk11C = ((z * p->unk64 >> 7) * D_800EC0D0_kakeruParams.runsp * D_800EC0D0_kakeruParams.jusp3) >> 12;
     } else {
         D_800EC2A0_player.unk74.raw = D_800EC2A0_player.unk60.raw;
     }
-    D_800EC2A0_player.unk124 = D_800EC0E0 << 7;
+    D_800EC2A0_player.unk124 = D_800EC0E0_jump3 << 7;
     D_800EC2A0_player.unk120 = D_800EC2A0_player.unk114;
     D_800EC2A0_player.unk128 = D_800EC2A0_player.unk11C;
 }

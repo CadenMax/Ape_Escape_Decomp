@@ -88,7 +88,7 @@ extern Obj D_800EC2A0_player;
 extern Stick D_800E5480;
 extern s32 D_800E5584;
 extern s32 D_800E5588;
-extern s32 D_800EC0D4;
+extern s32 D_800EC0D4_gravt;
 extern u8 D_800E69C2;
 extern GfxCtx D_800EC410;
 extern SVECTOR D_800F4BF0[];
@@ -156,7 +156,7 @@ void func_80140AFC(void) {
             D_800EC2A0_player.unk38 = -D_800EC2A0_player.unk11C;
             D_800EC2A0_player.unk34 = 0;
         }
-        D_800EC2A0_player.unk10C += D_800EC0D4 << 7;
+        D_800EC2A0_player.unk10C += D_800EC0D4_gravt << 7;
     }
     D_800EC2A0_player.unk30 = CLAMP(D_800EC2A0_player.unk30, -0x20, 0x20);
     D_800EC2A0_player.unk38 = CLAMP(D_800EC2A0_player.unk38, -0x20, 0x20);

@@ -66,7 +66,7 @@ typedef struct {
 
 extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
-extern s32 D_800EC0D0[18];
+extern s32 D_800EC0D0_kakeruParams[18];
 extern Struct16 D_800EC120[];
 extern Struct16 D_800F4CF0[];
 extern Struct16 D_800F46F0[];
@@ -132,24 +132,24 @@ s32 func_8003274C(void) {
     D_800EC2A0_player.unkF4 = 0xFFFFFF;
     D_800EC2A0_player.unkF8 = 0xFFFFFF;
 
-    D_800EC0D0[0] = 0;
-    D_800EC0D0[1] = 0xAD;
-    D_800EC0D0[2] = -0x672;
-    D_800EC0D0[3] = -0x29E;
-    D_800EC0D0[4] = -0x690;
-    D_800EC0D0[5] = 0x500;
-    D_800EC0D0[6] = 1;
-    D_800EC0D0[7] = 0xC8;
-    D_800EC0D0[8] = 0x780;
-    D_800EC0D0[9] = 0x3F2;
-    D_800EC0D0[10] = 0x64;
-    D_800EC0D0[11] = 0x50;
-    D_800EC0D0[12] = 0x3C;
-    D_800EC0D0[13] = -0x76C;
-    D_800EC0D0[14] = -0x15AE;
-    D_800EC0D0[15] = -0x1158;
-    D_800EC0D0[16] = -0x78;
-    D_800EC0D0[17] = 0xA5A;
+    D_800EC0D0_kakeruParams[0] = 0;
+    D_800EC0D0_kakeruParams[1] = 0xAD;
+    D_800EC0D0_kakeruParams[2] = -0x672;
+    D_800EC0D0_kakeruParams[3] = -0x29E;
+    D_800EC0D0_kakeruParams[4] = -0x690;
+    D_800EC0D0_kakeruParams[5] = 0x500;
+    D_800EC0D0_kakeruParams[6] = 1;
+    D_800EC0D0_kakeruParams[7] = 0xC8;
+    D_800EC0D0_kakeruParams[8] = 0x780;
+    D_800EC0D0_kakeruParams[9] = 0x3F2;
+    D_800EC0D0_kakeruParams[10] = 0x64;
+    D_800EC0D0_kakeruParams[11] = 0x50;
+    D_800EC0D0_kakeruParams[12] = 0x3C;
+    D_800EC0D0_kakeruParams[13] = -0x76C;
+    D_800EC0D0_kakeruParams[14] = -0x15AE;
+    D_800EC0D0_kakeruParams[15] = -0x1158;
+    D_800EC0D0_kakeruParams[16] = -0x78;
+    D_800EC0D0_kakeruParams[17] = 0xA5A;
 
     D_800EC410.unk8244 = D_800EC410.unk8204[0] - 1;
     for (i = 0; i < (s32)D_800EC410.unk8244; i++) {

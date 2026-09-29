@@ -299,9 +299,9 @@ extern GlobalD D_800E3950;
 extern Tbl16 D_800F4EA0[];
 extern St51E0 D_800F51E0_gadgets;
 extern St4E70 D_800F4E70;
-extern s32 D_800EC0D4;
-extern s32 D_800EC0F4;
-extern s32 D_800EC0EC;
+extern s32 D_800EC0D4_gravt;
+extern s32 D_800EC0F4_runsp;
+extern s32 D_800EC0EC_tobim;
 extern St5290 D_800F5290;
 extern Lim D_800AF040[];
 extern s32 D_800F4EA8;
@@ -721,7 +721,7 @@ L613A4:
         D_800EC2A0_player.unk38 = 0;
         break;
     default:
-        D_800EC2A0_player.unk10C += D_800EC0D4 << 7;
+        D_800EC2A0_player.unk10C += D_800EC0D4_gravt << 7;
         break;
     }
     D_800EC2A0_player.unk124 = D_800EC2A0_player.unk118 = (D_800EC2A0_player.unk34 << 12) + D_800EC2A0_player.unk10C;
@@ -878,13 +878,13 @@ L613A4:
             }
             break;
         case 4:
-            D_800EC2A0_player.unk120 = (D_800EC2A0_player.unk60.vx * sc->unk64 >> 7) * D_800EC0F4 >> 5;
-            D_800EC2A0_player.unk128 = (D_800EC2A0_player.unk60.vz * sc->unk64 >> 7) * D_800EC0F4 >> 5;
+            D_800EC2A0_player.unk120 = (D_800EC2A0_player.unk60.vx * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
+            D_800EC2A0_player.unk128 = (D_800EC2A0_player.unk60.vz * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
             D_800EC2A0_player.unk5C++;
             break;
         case 5:
-            D_800EC2A0_player.unk120 = sc->unk64 * D_800E53E0.unk194.vx * D_800EC0EC >> 10;
-            D_800EC2A0_player.unk128 = sc->unk64 * D_800E53E0.unk194.vz * D_800EC0EC >> 10;
+            D_800EC2A0_player.unk120 = sc->unk64 * D_800E53E0.unk194.vx * D_800EC0EC_tobim >> 10;
+            D_800EC2A0_player.unk128 = sc->unk64 * D_800E53E0.unk194.vz * D_800EC0EC_tobim >> 10;
             D_800EC2A0_player.unk5C++;
             break;
         case 6:
@@ -897,8 +897,8 @@ L613A4:
             D_800EC2A0_player.unk8A %= 4096;
             break;
         case 7:
-            D_800EC2A0_player.unk120 = (D_800E53E0.unk194.vx * sc->unk64 >> 7) * D_800EC0F4 >> 5;
-            D_800EC2A0_player.unk128 = (D_800E53E0.unk194.vz * sc->unk64 >> 7) * D_800EC0F4 >> 5;
+            D_800EC2A0_player.unk120 = (D_800E53E0.unk194.vx * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
+            D_800EC2A0_player.unk128 = (D_800E53E0.unk194.vz * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
             D_800EC2A0_player.unk5C++;
             break;
         case 8:
@@ -975,14 +975,14 @@ L613A4:
             D_800EC2A0_player.unk5C++;
             break;
         case 15:
-            D_800EC2A0_player.unk120 = D_800EC2A0_player.unk60.vx * D_800EC0F4 >> 3;
-            D_800EC2A0_player.unk128 = D_800EC2A0_player.unk60.vz * D_800EC0F4 >> 3;
+            D_800EC2A0_player.unk120 = D_800EC2A0_player.unk60.vx * D_800EC0F4_runsp >> 3;
+            D_800EC2A0_player.unk128 = D_800EC2A0_player.unk60.vz * D_800EC0F4_runsp >> 3;
             func_800669FC(0x6000);
             D_800EC2A0_player.unk5C++;
             break;
         case 16:
-            D_800EC2A0_player.unk120 = D_800EC2A0_player.unk60.vx * D_800EC0F4 >> 4;
-            D_800EC2A0_player.unk128 = D_800EC2A0_player.unk60.vz * D_800EC0F4 >> 4;
+            D_800EC2A0_player.unk120 = D_800EC2A0_player.unk60.vx * D_800EC0F4_runsp >> 4;
+            D_800EC2A0_player.unk128 = D_800EC2A0_player.unk60.vz * D_800EC0F4_runsp >> 4;
             if (D_800F51E0_gadgets.unk6 != 0) {
                 D_800EC2A0_player.unk114 = D_800EC2A0_player.unk120;
                 D_800EC2A0_player.unk11C = D_800EC2A0_player.unk128;

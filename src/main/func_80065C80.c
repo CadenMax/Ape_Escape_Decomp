@@ -14,10 +14,10 @@ typedef struct {
 
 typedef struct {
     s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 gravt;
+    s32 jump1;
     u8 padC[0x28 - 0xC];
-    s32 unk28;
+    s32 jusp1;
 } StructEC0D0;
 
 typedef struct {
@@ -28,11 +28,13 @@ typedef struct {
 } StructF51E0;
 
 extern StructEC2A0 D_800EC2A0_player;
-extern StructEC0D0 D_800EC0D0;
+extern StructEC0D0 D_800EC0D0_kakeruParams;
 extern StructF51E0 D_800F51E0_gadgets;
 
 extern void func_80048450(void);
 
+// Starts a jump: vertical velocity (player +0x124) = (gravt + jump1) << 7,
+// horizontal velocity (+0x114 / +0x11C) scaled by jusp1 percent.
 void func_80065C80(void) {
     s32 x, z, m;
     if (D_800EC2A0_player.unkF2 == 4) {
@@ -44,10 +46,10 @@ void func_80065C80(void) {
         D_800F51E0_gadgets.unk8 = 0;
     }
     func_80048450();
-    x = D_800EC2A0_player.unk114 * D_800EC0D0.unk28 / 100;
-    m = D_800EC0D0.unk8;
-    z = D_800EC2A0_player.unk11C * D_800EC0D0.unk28 / 100;
-    D_800EC2A0_player.unk124 = (D_800EC0D0.unk4 + m) << 7;
+    x = D_800EC2A0_player.unk114 * D_800EC0D0_kakeruParams.jusp1 / 100;
+    m = D_800EC0D0_kakeruParams.jump1;
+    z = D_800EC2A0_player.unk11C * D_800EC0D0_kakeruParams.jusp1 / 100;
+    D_800EC2A0_player.unk124 = (D_800EC0D0_kakeruParams.gravt + m) << 7;
     D_800EC2A0_player.unk114 = x;
     D_800EC2A0_player.unk120 = x;
     D_800EC2A0_player.unk11C = z;
