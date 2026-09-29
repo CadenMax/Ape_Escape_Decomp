@@ -52,7 +52,10 @@ extern UnkEC2A0 D_800EC2A0_player;
 extern UnkEC0D0 D_800EC0D0_kakeruParams;
 extern s32 D_800EC0E0_jump3;
 
-void func_80066234(void) {
+// Player action 19, the mid-air second jump: vertical velocity = jump3, and a
+// horizontal velocity steered by the stick (x runsp x jusp3), or the current
+// facing when the stick is neutral.
+void PlayerAct_AirJump_80066234(void) {
     Scratch *p;
     s16 x;
     s16 z;
