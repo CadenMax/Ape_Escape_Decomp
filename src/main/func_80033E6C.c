@@ -31,7 +31,7 @@ extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_80032EA4(void);
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern s32 func_80059324(SVECTOR *a, Struct800B4DC8 *b, s32 c, SVECTOR *d);
 
 void func_80033E6C(s16 arg0) {
@@ -95,14 +95,14 @@ void func_80033E6C(s16 arg0) {
             v.vx = v.vx * 180 / 100;
             v.vy = v.vy * 180 / 100;
             v.vz = v.vz * 180 / 100;
-            func_80033764(0x4F, 3);
+            Monkey_QueueVoice_80033764(0x4F, 3);
         } else {
             j = 1;
             v.vx <<= j;
             v.vy <<= j;
             v.vz <<= j;
-            func_80033764(100, j);
-            func_80033764(100, 3);
+            Monkey_QueueVoice_80033764(100, j);
+            Monkey_QueueVoice_80033764(100, 3);
         }
         func_80059324(&w, D_800B4DC8_curMonkey, j, &v);
         D_800B4DC8_curMonkey->unk5C = D_800B4DC8_curMonkey->unk7E + 1;

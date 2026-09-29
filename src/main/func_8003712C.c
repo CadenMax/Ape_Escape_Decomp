@@ -63,7 +63,7 @@ extern Struct8 D_800AEC94[];
 extern Struct8 D_800AEA20_monkeyActionInfo[];
 
 extern int func_80032EA4(void);
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void func_800331D0(void);
 extern u16 func_80032E50(void);
 extern s32 func_800356E0(void);
@@ -113,7 +113,7 @@ s32 func_8003712C(s16 arg0) {
             if (arg0 != 7) {
                 return 1;
             }
-            func_80033764(func_800356E0(), 0);
+            Monkey_QueueVoice_80033764(func_800356E0(), 0);
         }
         return 1;
     }

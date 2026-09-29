@@ -22,7 +22,7 @@ typedef struct {
 
 extern UnkB4DC8 *D_800B4DC8_curMonkey;
 
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void func_800331D0();
 extern int func_80032EA4(void);
 extern void func_800355FC(void);
@@ -44,13 +44,13 @@ s32 func_80035A9C(void) {
     func_800364DC();
     func_80038F20();
     if (func_80033A0C() != 0) {
-        func_80033764(0xB1, 0);
-        func_80033764(0x11, 0);
-        func_80033764(0x13, (D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk2 -
+        Monkey_QueueVoice_80033764(0xB1, 0);
+        Monkey_QueueVoice_80033764(0x11, 0);
+        Monkey_QueueVoice_80033764(0x13, (D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk2 -
                              D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk0) - 1);
     } else {
-        func_80033764(0x44, 3);
-        func_80033764(0x45, (D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk2 -
+        Monkey_QueueVoice_80033764(0x44, 3);
+        Monkey_QueueVoice_80033764(0x45, (D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk2 -
                              D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk0) + 1);
     }
     return 1;

@@ -144,7 +144,7 @@ extern void func_80087534(void);
 extern void func_80032418(void);
 extern void func_80015D78(s32, s32, s32, s32);
 extern void func_80086618(void);
-extern void func_8003246C(void);
+extern void Room_SetupModels_8003246C(void);
 extern s32 func_80043918(void);
 extern void func_8007D150(void);
 extern void func_8005CB3C(void);
@@ -354,7 +354,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     func_80032418();
     func_80015D78(0, 0, 0, 0);
     func_80086618();
-    func_8003246C();
+    Room_SetupModels_8003246C();
     D_800EC060.unk18 = func_80043918();
     func_8007D150();
     func_8005CB3C();

@@ -21,7 +21,9 @@ extern Struct800E6840 D_800E6840[16];
 extern u8 D_800A49E0[];
 extern void func_800A3800(u8 *);
 
-void func_80033764(s32 arg0, s16 arg1) {
+// Queues a positional monkey voice (sound `arg0`, `arg1`) at the current monkey's
+// position in the 16-slot list D_800E6840; overflow prints "voice full".
+void Monkey_QueueVoice_80033764(s32 arg0, s16 arg1) {
     Struct800B4DC8 *q;
     s32 i;
 

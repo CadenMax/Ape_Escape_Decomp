@@ -18,7 +18,7 @@ typedef struct Struct800B4DC8 {
 extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern Struct800B4DC8 *D_800B4DB8;
 
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern s32 func_80059324(SVECTOR *a, Struct800B4DC8 *b, s32 c, s32 d);
 extern u16 func_80032E50(void);
 
@@ -40,7 +40,7 @@ void func_800342BC(s16 arg0) {
         sp18.vx = D_800B4DB8->unk2C - p->unk2C;
         func_80059324(&sp10, p, 5, (s32)&sp18);
     }
-    func_80033764(0x49, 0);
+    Monkey_QueueVoice_80033764(0x49, 0);
     D_800B4DC8_curMonkey->unk150 = 10;
     D_800B4DC8_curMonkey->unk222--;
 }

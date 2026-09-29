@@ -125,7 +125,7 @@ extern s32 func_8003388C(s16, s16);
 extern void func_800331D0(void);
 extern s32 func_80033A0C(void);
 extern void func_80039B50(void);
-extern u8 func_8003B094(s16, s16);
+extern u8 Monkey_SelectNode_8003B094(s16, s16);
 extern void func_8003B694(s16, s16);
 extern void func_80037928(void);
 extern s32 func_80043420(s32, s32, s32);
@@ -261,7 +261,7 @@ void func_8003A434(s16 arg0, u8 arg1, u8 arg2) {
             func_80039B50();
         } else {
             func_80039B50();
-            func_8003B094(0, 1);
+            Monkey_SelectNode_8003B094(0, 1);
         }
     }
     func_80040DB0(D_800B4DC8_curMonkey->unkF2[1]);

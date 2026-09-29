@@ -43,7 +43,7 @@ extern void func_80034F18(u16, VECTOR *);
 extern s32 func_80033A0C(void);
 extern s32 func_80033C20(void);
 extern s32 func_80033A5C(void);
-extern s32 func_8003B094(s32, s32);
+extern s32 Monkey_SelectNode_8003B094(s32, s32);
 extern void func_800378E0(void);
 extern s32 func_80040D1C(s32);
 
@@ -88,7 +88,7 @@ s32 func_8003F88C(void) {
         break;
     case 0x2E:
         if (func_80033A5C() == 0) {
-            if (func_8003B094(1, 0) != 0) {
+            if (Monkey_SelectNode_8003B094(1, 0) != 0) {
                 func_800378E0();
             } else if (func_80033A0C() == 0) {
                 c = D_800B4DC8_curMonkey->unk78;

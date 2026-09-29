@@ -13,7 +13,7 @@ typedef struct {
 
 extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern void func_800331D0();
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 
 void func_800360F8(void) {
     Struct800B4DC8 *p = D_800B4DC8_curMonkey;
@@ -23,6 +23,6 @@ void func_800360F8(void) {
         p->unk96 = 0;
         p->unk78 = 0x3D;
         func_800331D0();
-        func_80033764(0x2B, 0);
+        Monkey_QueueVoice_80033764(0x2B, 0);
     }
 }

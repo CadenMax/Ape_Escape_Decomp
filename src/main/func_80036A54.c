@@ -34,7 +34,7 @@ typedef struct {
 
 extern UnkB4DC8 *D_800B4DC8_curMonkey;
 
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void func_800331D0();
 extern int func_80032EA4(void);
 extern void func_80038F20(void);
@@ -60,6 +60,6 @@ void func_80036A54(void) {
     D_800B4DC8_curMonkey->unk13C = 0;
     D_800B4DC8_curMonkey->unk128 = temp / 10;
     D_800B4DC8_curMonkey->unk140 = D_800B4DC8_curMonkey->unk128 * 4;
-    func_80033764(0x47, 3);
+    Monkey_QueueVoice_80033764(0x47, 3);
     func_80038F20();
 }

@@ -109,7 +109,7 @@ extern Gfx D_800EC410;
 
 extern s32 func_800405E4(s32 a);
 extern s32 func_800356E0(void);
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern s32 func_80033020(void);
 extern s32 func_80033A5C(void);
 extern void func_800331D0(void);
@@ -168,7 +168,7 @@ void func_8003DC9C(void) {
             if (func_800405E4(1) == 0) {
                 goto check;
             }
-            func_80033764(func_800356E0(), 0);
+            Monkey_QueueVoice_80033764(func_800356E0(), 0);
             D_800B4DC8_curMonkey->unk79 = 1;
             D_800B4DC8_curMonkey->unk248.b.b1 = 0;
         } else {
@@ -288,7 +288,7 @@ void func_8003DC9C(void) {
             Player *p7 = D_800B4DC8_curMonkey;
             a = p7->unk21C;
             if ((p7->unk248.w >> 19) & 1) {
-                func_80033764(func_80035770(), 0);
+                Monkey_QueueVoice_80033764(func_80035770(), 0);
             }
             if ((u32)(a - 0x156) < 0x555) {
                 D_800B4DC8_curMonkey->unk78 = 0xD;
@@ -336,7 +336,7 @@ void func_8003DC9C(void) {
         st4 = D_800B4DC8_curMonkey->unk78;
         if (st4 == 1 && (D_800AEC40 + D_800B4DC8_curMonkey->unk7C) % 3 == 0 && func_800405E4(1) != 0) {
             if (func_800339AC() != 0 || !((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 6) & 1)) {
-                func_80033764(func_800356E0(), 0);
+                Monkey_QueueVoice_80033764(func_800356E0(), 0);
                 func_80037570();
             } else {
                 D_800B4DC8_curMonkey->unk79 = st4;
@@ -415,7 +415,7 @@ void func_8003DC9C(void) {
                 if ((D_800B4DC8_curMonkey->unk5C - D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk0) % 10 == 3 ||
                     (D_800B4DC8_curMonkey->unk5C - D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk0) % 10 == 7) {
                     func_80033CEC(3);
-                    func_80033764(0x48, 0);
+                    Monkey_QueueVoice_80033764(0x48, 0);
                 }
                 goto tail;
             }

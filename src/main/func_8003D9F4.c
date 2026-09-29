@@ -40,7 +40,7 @@ extern Unk4DC8 *D_800B4DC8_curMonkey;
 extern u32 D_800AEC40;
 extern UnkAEA20 D_800AEA20_monkeyActionInfo[];
 
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void func_80034F18(u16 arg0, VECTOR *arg1);
 extern s32 func_80033C20(void);
 extern void func_80037570(void);
@@ -50,7 +50,7 @@ extern s32 func_800405E4(s32 a);
 extern s32 func_800339AC(void);
 extern s32 func_800356E0(void);
 extern void func_80035800(void);
-extern void func_8003B094(s32, s32);
+extern void Monkey_SelectNode_8003B094(s32, s32);
 extern s32 func_8003518C(void);
 extern void func_8003C224(void);
 extern void func_8003C588(void);
@@ -65,7 +65,7 @@ void func_8003D9F4(void) {
     temp = D_800AEC40 + D_800B4DC8_curMonkey->unk7C;
     if ((temp % 3) == 0 && func_800405E4(1) != 0) {
         if (func_800339AC() != 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 6) & 1) == 0) {
-            func_80033764(func_800356E0(), 0);
+            Monkey_QueueVoice_80033764(func_800356E0(), 0);
             func_80037570();
         } else {
             D_800B4DC8_curMonkey->unk79 = 1;
@@ -84,7 +84,7 @@ void func_8003D9F4(void) {
                 D_800B4DC8_curMonkey->unkC4 = sp10.vz - sp20.vz;
             }
         }
-        func_8003B094(1, 0);
+        Monkey_SelectNode_8003B094(1, 0);
         func_80037928();
         if (D_800B4DC8_curMonkey->unk78 != 9) {
             func_8003C224();

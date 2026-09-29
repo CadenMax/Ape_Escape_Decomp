@@ -28,7 +28,7 @@ typedef struct UnkB4DC8 {
 
 extern UnkB4DC8 *D_800B4DC8_curMonkey;
 
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void func_800331D0(s32);
 extern int func_80032EA4(void);
 extern void func_800355FC(UnkB4DC8 *arg0);
@@ -52,8 +52,8 @@ s32 func_80036984(void) {
     func_800355FC(D_800B4DC8_curMonkey);
     func_800364DC();
     func_80038F20();
-    func_80033764(0x44, 3);
-    func_80033764(0x45,
+    Monkey_QueueVoice_80033764(0x44, 3);
+    Monkey_QueueVoice_80033764(0x45,
                   ((UnkEntry *)D_800B4DC8_curMonkey->unk16C)[func_80032EA4()].unk2 -
                       ((UnkEntry *)D_800B4DC8_curMonkey->unk16C)[func_80032EA4()].unk0);
     return 1;

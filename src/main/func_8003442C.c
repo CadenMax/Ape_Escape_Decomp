@@ -17,7 +17,7 @@ extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 extern Struct800B4DC8 *D_800B4DB8;
 
 extern s32 func_80059324(SVECTOR *a, Struct800B4DC8 *b, s32 c, SVECTOR *d);
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 
 void func_8003442C(void) {
     SVECTOR sp10;
@@ -31,6 +31,6 @@ void func_8003442C(void) {
     sp18.vx = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->unk28;
     sp18.vx = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->unk2C;
     func_80059324(&sp10, D_800B4DC8_curMonkey, 8, &sp18);
-    func_80033764(0x49, 0);
+    Monkey_QueueVoice_80033764(0x49, 0);
     D_800B4DC8_curMonkey->unk222 = D_800B4DC8_curMonkey->unk222 - 1;
 }

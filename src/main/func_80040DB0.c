@@ -30,7 +30,7 @@ typedef struct Monkey2 {
 extern UnkB4DC0 *D_800B4DC0;
 extern Monkey *D_800B4DC8_curMonkey;
 
-extern void func_80033764(s32, s32);
+extern void Monkey_QueueVoice_80033764(s32, s32);
 extern void func_80052CC0(s16, s32);
 extern void func_8005B8A0(s32, s16, s32);
 extern void func_80034B94(s16, s16 *, s16 *, s16 *);
@@ -68,7 +68,7 @@ s32 func_80040DB0(s16 arg0) {
         m2->unk96 = 0;
         m2->unk128 = 0x1E;
         m2->unk24C |= 1;
-        func_80033764(0x27, 0);
+        Monkey_QueueVoice_80033764(0x27, 0);
     }
     if (D_800B4DC0[(s16)arg0].unk0 & 0x4000) {
         func_80052CC0(D_800B4DC0[(s16)arg0].unk10, 1);

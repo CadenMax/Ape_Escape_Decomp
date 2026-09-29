@@ -34,7 +34,7 @@ extern VECTOR D_800EC2C4;
 extern s32 Vec_Distance_800346A4(VECTOR *, VECTOR *);
 extern void func_80033088(void);
 extern void func_8003A434(s32, s32, s32);
-extern void func_8003ADBC(void);
+extern void Monkey_NextGoal_8003ADBC(void);
 extern void func_80040810(void);
 
 // Measures each uncaught monkey's distance to Spike (+0x210, via
@@ -110,7 +110,7 @@ void Monkeys_SelectNearest_800426E4(void) {
             k = D_800B4DC8_curMonkey->unk7A;
             func_8003A434(D_800B4DC8_curMonkey->unk7C, 4, i);
             if (k == 0) {
-                func_8003ADBC();
+                Monkey_NextGoal_8003ADBC();
             }
         }
     }
@@ -121,7 +121,7 @@ void Monkeys_SelectNearest_800426E4(void) {
             D_800B4DC8_curMonkey = m;
             d8 = m->unkD8;
             if (e6 == -1) {
-                func_8003ADBC();
+                Monkey_NextGoal_8003ADBC();
             } else {
                 func_80040810();
                 D_800B4DC8_curMonkey->unkE6 = e6;

@@ -10,7 +10,7 @@ typedef struct Struct800B4DC8 {
 
 extern Struct800B4DC8 *D_800B4DC8_curMonkey;
 
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void func_800331D0(void);
 extern s32 func_80033A5C(void);
 extern void func_80037570(void);
@@ -47,7 +47,7 @@ void func_8003F328(void) {
         if (func_800405E4(mode) != 0) {
             D_800B4DC8_curMonkey->unk79 = 1;
             if (func_800339AC() != 0) {
-                func_80033764(func_800356E0(), 0);
+                Monkey_QueueVoice_80033764(func_800356E0(), 0);
                 func_80037570();
             } else {
                 D_800B4DC8_curMonkey->unk79 = 1;

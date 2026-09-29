@@ -38,7 +38,7 @@ extern int func_80032EA4(void);
 extern s32 func_80033A0C(void);
 extern s32 func_80033C20(void);
 extern s32 func_80033A5C(void);
-extern s32 func_8003B094(s32, s32);
+extern s32 Monkey_SelectNode_8003B094(s32, s32);
 extern void func_800378E0(void);
 
 void func_8003FD9C(void) {
@@ -69,7 +69,7 @@ void func_8003FD9C(void) {
                     : D_800B4DC8_curMonkey->unk130 - D_800B4DC8_curMonkey->unk140 * (s16) x + ((s16) x * 400) * (s16) x / 100;
         }
         D_800B4DC8_curMonkey->unk96 = D_800B4DC8_curMonkey->unk96 + 1;
-    } else if (func_8003B094(1, 0) != 0) {
+    } else if (Monkey_SelectNode_8003B094(1, 0) != 0) {
         func_800378E0();
     } else if (func_80033A0C() == 0) {
         c = D_800B4DC8_curMonkey->unk78;

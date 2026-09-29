@@ -67,7 +67,9 @@ extern void func_800308B0(s32, MATRIX *);
 extern void func_800A3800(u8 *);
 extern void func_800A37E0(s32);
 
-s32 func_8003246C(void) {
+// Room_Enter step: sets up the room's placed models (list D_800EC410+0x8230,
+// count +0x8288) into D_800B4E24; too many prints "RT Model Over!!".
+s32 Room_SetupModels_8003246C(void) {
     s32 i;
     s32 cnt;
     MATRIX *mp;

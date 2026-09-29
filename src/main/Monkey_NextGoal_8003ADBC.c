@@ -38,7 +38,11 @@ extern void func_800A3800();
 extern void func_80040810(void);
 extern u16 func_80032E50(void);
 
-void func_8003ADBC(void) {
+// Moves D_800B4DC8_curMonkey on along its patrol route: route length +0xD7,
+// current step +0xD8, per-step waits +0xDA[], goal node +0xE6. With the debug
+// flag D_800AEC39 it prints the developers' "goal: id=%d; gnode=%d, grp=%d ->"
+// (monkey id +0x7C, goal node, step).
+void Monkey_NextGoal_8003ADBC(void) {
     UnkB4DC8 *p;
     s32 rnd;
     s32 n;

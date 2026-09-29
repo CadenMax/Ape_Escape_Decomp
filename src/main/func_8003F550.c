@@ -41,7 +41,7 @@ extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 extern void func_80034F18(u16 arg0, VECTOR *arg1);
 extern s32 func_80033C20(void);
 extern s32 func_80033A5C(void);
-extern s32 func_8003B094(s32, s32);
+extern s32 Monkey_SelectNode_8003B094(s32, s32);
 extern int func_80032EA4(void);
 extern s32 func_80033240(s32 a);
 extern s32 func_80033A0C(void);
@@ -85,7 +85,7 @@ s32 func_8003F550(void) {
             D_800B4DC8_curMonkey->unk28 = sp10.vy;
             D_800B4DC8_curMonkey->unk2C = sp10.vz;
         }
-        if (func_8003B094(1, 0) != 0) {
+        if (Monkey_SelectNode_8003B094(1, 0) != 0) {
             func_800378E0();
         } else if (func_80033A0C() == 0) {
             c = D_800B4DC8_curMonkey->unk78;

@@ -17,12 +17,12 @@ typedef struct Unk80B4DC8 {
 
 extern Unk80B4DC8 *D_800B4DC8_curMonkey;
 extern s32 func_8003518C(void);
-extern void func_8003B094(s32, s32);
+extern void Monkey_SelectNode_8003B094(s32, s32);
 extern void func_800378E0(void);
 
 s32 func_8003FB64(void) {
     if (func_8003518C() != 0) {
-        func_8003B094(1, 1);
+        Monkey_SelectNode_8003B094(1, 1);
         func_800378E0();
     } else {
         if (D_800B4DC8_curMonkey->unk228 & 2) {

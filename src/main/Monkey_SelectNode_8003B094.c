@@ -28,7 +28,7 @@ extern UnkB4DC8 *D_800B4DC8_curMonkey;
 extern u8 D_800A4A7C[];
 
 extern void func_800339AC(void);
-extern void func_8003ADBC(void);
+extern void Monkey_NextGoal_8003ADBC(void);
 extern void func_80038074(s16);
 extern void func_8003AC74(s16);
 extern s32 func_80038A3C(s16, s16);
@@ -44,7 +44,9 @@ extern void func_80040DB0(s16);
 extern void func_8003B694(s16, s16);
 extern void func_800A3800(u8 *, s16);
 
-u8 func_8003B094(s16 arg0, s16 arg1) {
+// Picks the current monkey's next navigation node toward (arg0, arg1); its path
+// is kept in +0xF2[6]. A failure prints "select node failed(%d)".
+u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
     u16 sp10[6];
     s32 sp20[10];
     s32 i;
@@ -64,7 +66,7 @@ u8 func_8003B094(s16 arg0, s16 arg1) {
     if (((D_800B4DC8_curMonkey->unk248 >> 27) & 1) &&
         D_800B4DC8_curMonkey->unkF2[0] == D_800B4DC8_curMonkey->unkE6) {
         func_800339AC();
-        func_8003ADBC();
+        Monkey_NextGoal_8003ADBC();
     }
     func_80038074(D_800B4DC8_curMonkey->unkF2[0]);
     func_8003AC74(D_800B4DC8_curMonkey->unkF2[0]);

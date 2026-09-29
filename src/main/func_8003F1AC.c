@@ -20,7 +20,7 @@ extern u32 D_800AEC40;
 extern StructAEA20 D_800AEA20_monkeyActionInfo[];
 
 extern u16 func_80032E50(void);
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void func_80037570(void);
 extern s32 func_80033A5C(void);
 extern s32 func_800405E4(s32 a);
@@ -37,7 +37,7 @@ void func_8003F1AC(void) {
         if (((D_800AEC40 + D_800B4DC8_curMonkey->unk7C) % 3) == 0 && func_800405E4(1) != 0) {
             if (func_800339AC() != 0 ||
                 ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 6) & 1) == 0) {
-                func_80033764(func_800356E0(), 0);
+                Monkey_QueueVoice_80033764(func_800356E0(), 0);
                 func_80037570();
             } else {
                 D_800B4DC8_curMonkey->unk79 = 1;

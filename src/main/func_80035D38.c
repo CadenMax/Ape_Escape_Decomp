@@ -28,7 +28,7 @@ typedef struct {
 extern UnkB4DC8 *D_800B4DC8_curMonkey;
 
 extern s32 func_80033240(s32 a);
-extern s32 func_80033764(s32 a, s32 b);
+extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void func_80087AF8(s32, Vec16_3 *);
 
 void func_80035D38(void) {
@@ -41,7 +41,7 @@ void func_80035D38(void) {
     p->unk92 = 0;
     p->unk124 = 0x78;
     p->unkE4 = p->unk28 + 0x80;
-    func_80033764(0x47, 3);
+    Monkey_QueueVoice_80033764(0x47, 3);
     if (!((p->unk248 >> 0x15) & 1)) {
         sp10.x = D_800B4DC8_curMonkey->unk24;
         sp10.y = D_800B4DC8_curMonkey->unk28;

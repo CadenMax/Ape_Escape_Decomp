@@ -17,7 +17,7 @@ extern Unk80B4DC8 *D_800B4DB8;
 extern s32 func_80033AEC(void);
 extern s32 func_80033A5C(void);
 extern void func_80030200(s16 *, s16 *);
-extern void func_8003B094(s32, s32);
+extern void Monkey_SelectNode_8003B094(s32, s32);
 extern void func_80037570(void);
 
 void func_80040190(void) {
@@ -33,7 +33,7 @@ void func_80040190(void) {
         func_80030200(&self->unk60, &self->unk60);
     }
     if (func_80033A5C() == 0) {
-        func_8003B094(0, 0);
+        Monkey_SelectNode_8003B094(0, 0);
         func_80037570();
     }
 }

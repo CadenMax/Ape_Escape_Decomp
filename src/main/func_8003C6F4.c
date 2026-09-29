@@ -59,7 +59,7 @@ extern s32 func_80033240(s32);
 extern s32 func_80033A0C(void);
 extern s32 func_80033C20(void);
 extern s32 func_80033A5C(void);
-extern u8 func_8003B094(s16, s16);
+extern u8 Monkey_SelectNode_8003B094(s16, s16);
 extern void func_80037570(void);
 extern void func_80037928(void);
 extern s32 func_800405E4(s32);
@@ -96,7 +96,7 @@ void func_8003C6F4(void) {
         }
     }
     if (func_8003518C() != 0) {
-        if (func_8003B094(1, 1) != 0) {
+        if (Monkey_SelectNode_8003B094(1, 1) != 0) {
             prev = D_800B4DC8_curMonkey->unk78;
             func_80037570();
             if (D_800B4DC8_curMonkey->unk78 != 9 && func_80033C00() == 0) {
@@ -115,7 +115,7 @@ void func_8003C6F4(void) {
                     return;
                 }
             }
-            func_8003B094(0, 0);
+            Monkey_SelectNode_8003B094(0, 0);
             func_80036CF0();
             if (D_800B4DC8_curMonkey->unk78 != 9 && func_80033C00() == 0) {
                 func_8003C224();
@@ -124,7 +124,7 @@ void func_8003C6F4(void) {
     }
     if (func_80033A5C() != 0) {
         if (D_800AEC40 % 5 == 0 && func_800405E4(1) != 0) {
-            func_8003B094(0, 0);
+            Monkey_SelectNode_8003B094(0, 0);
             goto check;
         }
         if ((D_800B4DC8_curMonkey->unk5C - D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk0) % 5 == 0 &&
@@ -153,7 +153,7 @@ void func_8003C6F4(void) {
         return;
     }
     if (func_800405E4(0) != 0) {
-        func_8003B094(0, 0);
+        Monkey_SelectNode_8003B094(0, 0);
         func_80037570();
 check:
         if (D_800B4DC8_curMonkey->unk78 != 9 && func_80033C00() == 0) {
