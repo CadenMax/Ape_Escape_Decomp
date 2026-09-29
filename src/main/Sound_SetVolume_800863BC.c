@@ -20,8 +20,8 @@ extern void func_800A2720(s16, s16);
 
 /* Sets two volumes, each clamped to 0..0x7F. arg1 is the BGM volume: the Sound
  * Test's "R1 bgm Mute on/off" toggles it between 0 and 0x30 (with arg0 0x7F).
- * arg0 goes to the channels in D_800BF730_sound +0 / +4; which sounds those are is
- * not yet known. */
+ * arg0 is the sound-effect volume: it goes to the effect banks whose handles
+ * Sound_LoadBank stores at D_800BF730_sound +0 / +4. */
 s32 Sound_SetVolume_800863BC(s32 arg0, s32 arg1) {
     if (arg0 >= 0x80) {
         arg0 = 0x7F;
