@@ -1,11 +1,11 @@
 #include "ctx.h"
 
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 extern void func_8007CD6C(s32);
 extern void func_8009A654(s32, s32, s32, s32);
 
 void func_8009A5C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp = D_800EC2FE;
+    s32 temp = D_800EC2FE_playerState;
 
     if (temp < 0x3D) {
         if (temp >= 0x38) {

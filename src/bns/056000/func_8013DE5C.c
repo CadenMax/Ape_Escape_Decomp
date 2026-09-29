@@ -52,7 +52,7 @@ typedef struct Actor {
 } Actor;
 
 extern u32 D_800EC410;
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 extern u8 D_800B4E48[];
 extern u8 D_80141158[];
 extern u8 D_800B1CB4[];
@@ -171,7 +171,7 @@ void func_8013DE5C(Actor *arg0) {
                     func_80058240(arg0, 200, arg0->unk24 + ((arg0->unk60 * 125) >> 10), arg0->unk28 - arg0->unk46 / 2,
                                   arg0->unk2C + ((arg0->unk64 * 125) >> 10), arg0->unk48, arg0->unk4A);
                 }
-                if ((d == 25 || d == 38) && (arg0->unk50 >> 28) == 6 && (D_800EC2FE < 0x1D0 || D_800EC2FE > 0x210)) {
+                if ((d == 25 || d == 38) && (arg0->unk50 >> 28) == 6 && (D_800EC2FE_playerState < 0x1D0 || D_800EC2FE_playerState > 0x210)) {
                     func_80070310(D_800B4E48, D_80141158);
                     func_80069918(0x112, D_800B4E48);
                     func_800702E4(D_800B4E48, D_800B1CB4, 1, 0, &arg0->unk60);

@@ -71,7 +71,7 @@ extern Game4410 D_800F4410;
 extern Cam D_800F51E0_gadgets;
 extern MATRIX D_800F47F0;
 extern s32 (*D_800B035C[])(void);
-extern void (*D_800B048C[])(void);
+extern void (*D_800B048C_playerActions[])(void);
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_800689CC(s32);
@@ -82,6 +82,8 @@ extern s32 func_8002FC40(s32);
 extern void func_80071EA4(s32, void *, void *);
 extern void func_8007C4C8(void *, s32, s32, s32);
 
+// Per-state script interpreter for Spike: its opcodes include 4 (call from
+// D_800B035C) and 5 (run a player action from D_800B048C_playerActions).
 void func_800644B4(AnimEntry *tbl, u8 *script) {
     SVECTOR sv;
     Player *pl;
@@ -185,7 +187,7 @@ loop:
                 tb[p[3]]();
                 break;
             case 5:
-                D_800B048C[p[3]]();
+                D_800B048C_playerActions[p[3]]();
                 break;
             case 6:
                 q6 = (Payload *)(script + off);

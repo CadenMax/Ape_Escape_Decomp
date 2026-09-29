@@ -82,7 +82,7 @@ typedef struct {
 } Unk53E0;
 
 extern StructEC2A0 D_800EC2A0_player;
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 extern AnimSet D_800F4EA0[];
 extern AnimEntry *D_800F4EA4;
 extern s32 D_800F4EA8;
@@ -92,8 +92,8 @@ extern u16 D_800E5558;
 
 extern void func_8004B530(void);
 extern void func_80066CF0(void *, void *, s32);
-extern void func_80064268(s32);
-extern s32 func_80064A38(s32);
+extern void Player_SetState_80064268(s32);
+extern s32 Player_CheckTransitions_80064A38(s32);
 extern void func_8007B3D4(s32);
 
 void func_80068244(void) {
@@ -138,7 +138,7 @@ void func_80068244(void) {
         func_80066CF0(D_800E53E0.unk194, &c->unk60, 0x155);
     }
     s = 0;
-    switch (D_800EC2FE) {
+    switch (D_800EC2FE_playerState) {
     case 0x3D:
         break;
     case 0x40:
@@ -149,24 +149,24 @@ void func_80068244(void) {
         break;
     case 0x3F:
         if (sp->unk64 != 0) {
-            func_80064268(0x41);
+            Player_SetState_80064268(0x41);
         }
         break;
     case 0x3E:
         if (sp->unk64 != 0) {
-            func_80064268(0x40);
+            Player_SetState_80064268(0x40);
         }
         break;
     default:
-        func_80064268(0x3D);
+        Player_SetState_80064268(0x3D);
         break;
     }
     D_800EC2A0_player.unkCC -= s;
     D_800EC2A0_player.unkCC = (D_800EC2A0_player.unkCC < 0) ? 0 : ((D_800EC2A0_player.unkCC > 0x1000) ? 0x1000 : D_800EC2A0_player.unkCC);
-    func_80064A38(D_800F4EA8);
-    func_80064A38(sp->unk4C);
+    Player_CheckTransitions_80064A38(D_800F4EA8);
+    Player_CheckTransitions_80064A38(sp->unk4C);
     if ((sp->unk54 & sp->unk58 & 0xA) && (d = &D_800EC2A0_player)->unk5E != 0x3D) {
-        func_80064268(0x35);
+        Player_SetState_80064268(0x35);
         if (D_800E5558 == 0) {
             d->unk120 = 0;
             d->unk128 = 0;
@@ -183,7 +183,7 @@ void func_80068244(void) {
         d = &D_800EC2A0_player;
         if (!(d->unkE0 & 4)) {
             func_8007B3D4(0);
-            func_80064268(0x24);
+            Player_SetState_80064268(0x24);
         }
         d->unk14->unk18 = -0x100;
         d->unk14->unk14 = 0;

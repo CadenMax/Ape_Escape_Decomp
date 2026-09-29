@@ -70,8 +70,8 @@ extern MATRIX D_800AE880;
 extern MATRIX D_800AE860;
 
 extern void func_8007B3D4(s32);
-extern void func_80064268(s32);
-extern void func_80064A38(s32);
+extern void Player_SetState_80064268(s32);
+extern void Player_CheckTransitions_80064A38(s32);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_80066CF0(void *, void *, s32);
 
@@ -121,21 +121,21 @@ void func_80067D0C(void) {
             p->unk2C -= p->unk64 / 32;
             p->unk120 = -p->unk60 * 16;
             p->unk128 = -p->unk64 * 16;
-            func_80064268(0);
+            Player_SetState_80064268(0);
         } else if (dy <= 0) {
-            func_80064268(0x39);
+            Player_SetState_80064268(0x39);
         }
         break;
     case 0x39:
         if (dy > 0) {
-            func_80064268(0x3B);
+            Player_SetState_80064268(0x3B);
         } else if (dy < 0) {
-            func_80064268(0x3A);
+            Player_SetState_80064268(0x3A);
         }
         break;
     case 0x3A:
         if (dy > 0) {
-            func_80064268(0x3B);
+            Player_SetState_80064268(0x3B);
             break;
         }
         p = &D_800EC2A0_player;
@@ -146,7 +146,7 @@ void func_80067D0C(void) {
                 p->unk124 = 0;
                 p->unk128 = 0;
                 p->unk28 = p->unkB6 - p->unkBE - 0x100;
-                func_80064268(0xE);
+                Player_SetState_80064268(0xE);
                 return;
             }
             p->unk28 = p->unkB6 - p->unkBE;
@@ -154,16 +154,16 @@ void func_80067D0C(void) {
         if (dy == 0) {
             v = D_800EC2A0_player.unk5C - sc->unk48[D_800EC2A0_player.unk5E].lo;
             if (v == 5 || v == 0xF) {
-                func_80064268(0x39);
+                Player_SetState_80064268(0x39);
             }
         }
         break;
     default:
-        func_80064268(0x38);
+        Player_SetState_80064268(0x38);
         break;
     }
-    func_80064A38(D_800F4EA8);
-    func_80064A38(sc->unk4C);
+    Player_CheckTransitions_80064A38(D_800F4EA8);
+    Player_CheckTransitions_80064A38(sc->unk4C);
     if (sc->unk80 == 0) {
         if (D_800E53E0.unkA2 >= 0x79) {
             func_800300D0(&D_800AE880, &D_800EC2A0_player.unk74, &D_800EC2A0_player.unk74);
@@ -187,7 +187,7 @@ void func_80067D0C(void) {
         p->unk28 = p->unkB6;
     }
     if ((sc->unk54 & sc->unk58 & 0xA) && D_800EC2A0_player.unk5E != 0x38) {
-        func_80064268(8);
+        Player_SetState_80064268(8);
         D_800EC2A0_player.unk24 -= D_800EC2A0_player.unk60 / 32;
         D_800EC2A0_player.unk2C -= D_800EC2A0_player.unk64 / 32;
         D_800EC2A0_player.unk120 = -D_800EC2A0_player.unk60 * 16;

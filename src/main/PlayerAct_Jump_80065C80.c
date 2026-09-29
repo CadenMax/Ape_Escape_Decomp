@@ -33,9 +33,10 @@ extern StructF51E0 D_800F51E0_gadgets;
 
 extern void func_80048450(void);
 
-// Starts a jump: vertical velocity (player +0x124) = (gravt + jump1) << 7,
+// Player action 1 (D_800B048C_playerActions[1]). Starts a jump (checked in
+// PCSX-Redux: the R1 jump's velocity matches): vertical velocity (player +0x124) = (gravt + jump1) << 7,
 // horizontal velocity (+0x114 / +0x11C) scaled by jusp1 percent.
-void func_80065C80(void) {
+void PlayerAct_Jump_80065C80(void) {
     s32 x, z, m;
     if (D_800EC2A0_player.unkF2 == 4) {
         if (D_800F51E0_gadgets.unk4 == 1) {

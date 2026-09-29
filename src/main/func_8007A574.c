@@ -74,12 +74,12 @@ extern Player D_800EC2A0_player;
 extern Game53E0 D_800E53E0;
 extern u16 D_800E555A;
 extern u16 D_800E5562;
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 extern s32 D_800EC310;
 extern s32 D_800F4EF4;
 extern MATRIX D_800F4810;
 
-extern void func_80064268(s32);
+extern void Player_SetState_80064268(s32);
 extern void func_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007CD6C(s32);
@@ -114,8 +114,8 @@ void func_8007A574(void) {
         if (D_800E555A == 0) {
             pa->unk8 = 0;
         }
-        if (D_800EC2FE == 0x82) {
-            func_80064268(1);
+        if (D_800EC2FE_playerState == 0x82) {
+            Player_SetState_80064268(1);
         }
     } else {
         switch (D_800EC2A0_player.unk5E) {
@@ -187,7 +187,7 @@ void func_8007A574(void) {
         Sound_PlaySE_800878D0(snd);
     }
     D_800F51E0_gadgets.unk6 = (D_800F51E0_gadgets.unk6 + D_800F51E0_gadgets.unk4) / 2;
-    switch (D_800EC2FE) {
+    switch (D_800EC2FE_playerState) {
     case 0xE:
     case 0xF:
     case 0x31:
@@ -218,7 +218,7 @@ void func_8007A574(void) {
         func_8007CB40(&D_800F4810, D_800F51E6, 1);
     }
     p = &D_800F51E0_gadgets;
-    if (p->unk8 == 1 || (D_800EC2FE == 0x82 && D_800E53E0.unk182 >= 0x79 && D_800E53E0.unk1AC < 0xE10)) {
+    if (p->unk8 == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0.unk182 >= 0x79 && D_800E53E0.unk1AC < 0xE10)) {
         o = func_80072280();
         if (o != 0) {
             o->unk18 = D_800EC2A0_player.unk60;

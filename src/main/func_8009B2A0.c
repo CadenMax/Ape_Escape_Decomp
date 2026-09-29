@@ -27,7 +27,7 @@ typedef struct UnkEC410 {
 } UnkEC410;
 
 extern Unk51E0 D_800F51E0_gadgets;
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 extern UnkArg80039E70 D_800EC180;
 extern UnkArg80039E70 D_800EC240;
 extern UnkE9D20 D_800E9F00;
@@ -47,7 +47,7 @@ void func_8009B2A0(void) {
 
     switch (D_800F51E0_gadgets.unk8) {
     case 0:
-        v = D_800EC2FE;
+        v = D_800EC2FE_playerState;
         if (v >= 0x80) {
             if (v < 0x83) {
                 id = func_800879B8(0, 0x1D);
@@ -65,7 +65,7 @@ void func_8009B2A0(void) {
         }
         break;
     case 1:
-        v = D_800EC2FE;
+        v = D_800EC2FE_playerState;
         if (v < 0x83) {
             if (v >= 0x80) {
                 break;
@@ -78,7 +78,7 @@ void func_8009B2A0(void) {
         D_800F51E0_gadgets.unk8 = 0;
         break;
     case 2:
-        v = D_800EC2FE;
+        v = D_800EC2FE_playerState;
         if (v < 0x85) {
             if (v >= 0x83) {
                 break;
@@ -92,7 +92,7 @@ void func_8009B2A0(void) {
         break;
     }
 
-    v = D_800EC2FE;
+    v = D_800EC2FE_playerState;
     if (v < 0x85) {
         if (v >= 0x83) {
             p = &D_800EC240;
@@ -104,7 +104,7 @@ void func_8009B2A0(void) {
     }
     func_800161E0(p, &D_800E9F00, &D_800E7DC0);
     func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], &D_800E7DC0, p);
-    if (D_800EC2FE >= 0x83 && D_800EC2FE < 0x85) {
+    if (D_800EC2FE_playerState >= 0x83 && D_800EC2FE_playerState < 0x85) {
         func_8006CF50();
     }
 }

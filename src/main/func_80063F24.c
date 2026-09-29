@@ -57,7 +57,7 @@ extern void func_80030200(SVECTOR *a, SVECTOR *b);
 extern s16 func_80043420(s32 x, s32 y, s32 z);
 extern s16 func_800433D0(s32 x, s32 y, s32 z, void *p);
 extern s32 func_80078CFC(s32 a, Box *b, SVECTOR *c);
-extern void func_80064268(s32 arg0);
+extern void Player_SetState_80064268(s32 arg0);
 
 void func_80063F24(void) {
     ScratchB *sp = (ScratchB *)0x1F8003F0;
@@ -152,6 +152,6 @@ void func_80063F24(void) {
     D_800EC2A0_player.unk30 = 0;
     D_800EC2A0_player.unk34 = 0;
     D_800EC2A0_player.unk38 = 0;
-    func_80064268(0xE);
+    Player_SetState_80064268(0xE);
     D_800EC2A0_player.unk60 = dir;
 }

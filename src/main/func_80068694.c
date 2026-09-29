@@ -50,9 +50,9 @@ extern Level D_800F4EA0[];
 extern Stats D_800E53E0;
 
 extern Spawn *func_800721D0(s32);
-extern void func_80064A38(s32);
+extern void Player_CheckTransitions_80064A38(s32);
 extern void func_8007B3D4(s32);
-extern void func_80064268(s32);
+extern void Player_SetState_80064268(s32);
 
 void func_80068694(void) {
     Scratch *sc = (Scratch *)0x1F800000;
@@ -78,11 +78,11 @@ void func_80068694(void) {
             D_800EC2A0_player.y = sp->y;
             D_800EC2A0_player.z = sp->z;
             D_800EC2A0_player.rot = sp->rot;
-            func_80064A38(D_800F4EA0[0].unk8);
-            func_80064A38(sc->unk4C);
+            Player_CheckTransitions_80064A38(D_800F4EA0[0].unk8);
+            Player_CheckTransitions_80064A38(sc->unk4C);
             return;
         }
     }
     func_8007B3D4(0);
-    func_80064268(0);
+    Player_SetState_80064268(0);
 }

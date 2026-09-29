@@ -1,9 +1,9 @@
 #include "ctx.h"
 
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 
 s32 func_80068BDC(void) {
-    u16 v = D_800EC2FE;
+    u16 v = D_800EC2FE_playerState;
     if (((u32)(v - 0x46) < 2U) || (v == 0x49) || (v == 0x4A) || (v == 0x4C)) {
         return 1;
     }

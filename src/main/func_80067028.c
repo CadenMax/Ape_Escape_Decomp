@@ -84,7 +84,7 @@ extern s16 D_800EC388;
 extern s32 D_800B0344[];
 extern Pair D_800B0330[];
 
-extern void func_80064268(s32);
+extern void Player_SetState_80064268(s32);
 extern void func_800689CC(s32);
 extern void func_8006BFE4(void);
 extern void func_8007B3D4(s32);
@@ -141,7 +141,7 @@ s32 func_80067028(void) {
     if (D_800EC2A0_player.unk5E == 0x4D) {
         if (--D_800EC2A0_player.unkF1 == 0) {
             D_800EC2A0_player.unk124 = 0xFFF80000;
-            func_80064268(0x2B);
+            Player_SetState_80064268(0x2B);
             func_800689CC(0xB);
             func_8006BFE4();
         }
@@ -190,7 +190,7 @@ s32 func_80067028(void) {
             goto ret0;
         }
         c->unk124 = 0;
-        func_80064268(0x24);
+        Player_SetState_80064268(0x24);
         return 0;
     case 11:
         break;
@@ -210,7 +210,7 @@ s32 func_80067028(void) {
     }
     switch (s6 & 0xFF00) {
     case 0x600:
-        func_80064268(0x2F);
+        Player_SetState_80064268(0x2F);
         Sound_PlaySE_800878D0(0x4A);
         func_8001418C(0, 1, 5);
         goto r2;
@@ -237,7 +237,7 @@ s32 func_80067028(void) {
             goto r2;
         }
         func_8006BFE4();
-        func_80064268(0x4B);
+        Player_SetState_80064268(0x4B);
         Sound_PlaySE_800878D0(0x42);
         func_800689CC(9);
         goto r1;
@@ -313,7 +313,7 @@ s32 func_80067028(void) {
             s3 = t[k2]; }
             cc = &D_800EC2A0_player;
             if ((cc->unk70 & 0xF0) == 0xC0) {
-                func_80064268(0x4C);
+                Player_SetState_80064268(0x4C);
                 func_8006C264();
                 a_g2 = -(scr->v10.vx << 4);
                 b_g2 = -(scr->v10.vz << 4);
@@ -327,9 +327,9 @@ s32 func_80067028(void) {
                 }
             } else {
                 if (k2 < 2) {
-                    func_80064268(0x1C);
+                    Player_SetState_80064268(0x1C);
                 } else {
-                    func_80064268(0x1B);
+                    Player_SetState_80064268(0x1B);
                     func_800689CC(8);
                 }
                 a_g3 = -scr->v10.vx * s3;
@@ -364,13 +364,13 @@ s32 func_80067028(void) {
             }
             c->unk118 = a_g4;
             c->unk124 = a_g4;
-            func_80064268(0x2B);
+            Player_SetState_80064268(0x2B);
             Sound_PlaySE_800878D0(0x5F);
             goto end;
         default:
             c = &D_800EC2A0_player;
             if ((c->unk70 & 0xF0) == 0xC0) {
-                func_80064268(0x4C);
+                Player_SetState_80064268(0x4C);
                 func_8006C264();
                 a_g5 = -(scr->v10.vx << 4);
                 b_g5 = -(scr->v10.vz << 4);
@@ -397,7 +397,7 @@ s32 func_80067028(void) {
                 }
                 c->unk118 = a_g6;
                 c->unk124 = a_g6;
-                func_80064268(0x1D);
+                Player_SetState_80064268(0x1D);
                 Sound_PlaySE_800878D0(0x5F);
             }
             code = 9;

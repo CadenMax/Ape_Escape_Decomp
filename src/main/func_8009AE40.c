@@ -72,7 +72,7 @@ typedef struct {
 
 extern GfxCtx D_800EC410;
 extern Pad D_800E53E0;
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 extern Cam D_800F51E0_gadgets;
 extern u8 D_800E69D6;
 extern Obj D_800EC150;
@@ -106,7 +106,7 @@ void func_8009AE40(void) {
     if (D_800EC410.buf[1].unk4062 != 0xB && (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x400)) {
         Gadget_Switch_8007ACC4(3, 3);
     }
-    if (D_800EC2FE == 0x83) {
+    if (D_800EC2FE_playerState == 0x83) {
         if (D_800F51E0_gadgets.unkA0 + 1 == 3 && D_800F51E0_gadgets.unkA2 != 0) {
             func_8007A38C();
         }

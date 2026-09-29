@@ -36,7 +36,7 @@ typedef struct {
 } StructEC2A0;
 
 extern StructEC2A0 D_800EC2A0_player;
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 extern s16 D_800EC32C;
 extern s8 D_800EC392_heldGadget;
 extern AnimSet D_800F4EA0[];
@@ -44,7 +44,11 @@ extern AnimEntry *D_800F4EA4;
 
 extern s32 func_80015260(StructEC2A0 *, u16);
 
-void func_80064268(s32 arg0) {
+// Switches Spike to state `arg0` and starts blending into its animation.
+// States below 0x80 come from the common table D_800F4EA4, 0x80 and above from
+// the held gadget's own table (D_800F4EA0[gadget + 1]); both are loaded from
+// the player data at 0x80103000 by func_8003274C.
+void Player_SetState_80064268(s32 arg0) {
     Scratch64268 *sp = (Scratch64268 *)0x1F800000;
     AnimEntry *p;
     s32 state;
@@ -61,12 +65,12 @@ void func_80064268(s32 arg0) {
 
     if ((arg0 == 0 && D_800EC2A0_player.unk5E != 0 &&
          D_800EC2A0_player.unk5C != p[D_800EC2A0_player.unk5E & 0x7F].unk2 + 1) ||
-        (arg0 == 0x24 && (state = D_800EC2FE) != arg0 && state != 0xE && state != 0x8D) ||
-        (D_800EC2FE == 0x46 && arg0 == 0x47) ||
-        (D_800EC2FE == 0x47 && arg0 == 0x46)) {
+        (arg0 == 0x24 && (state = D_800EC2FE_playerState) != arg0 && state != 0xE && state != 0x8D) ||
+        (D_800EC2FE_playerState == 0x46 && arg0 == 0x47) ||
+        (D_800EC2FE_playerState == 0x47 && arg0 == 0x46)) {
         D_800EC2A0_player.unk8C = 5;
         D_800EC2A0_player.unk90 = func_80015260(&D_800EC2A0_player, D_800EC2A0_player.unk5C);
-    } else if (arg0 != 0x24 || D_800EC2FE != arg0) {
+    } else if (arg0 != 0x24 || D_800EC2FE_playerState != arg0) {
         D_800EC32C = 0;
     }
 

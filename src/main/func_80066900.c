@@ -23,7 +23,7 @@ extern StructEC2A0 D_800EC2A0_player;
 extern u8 D_800EC38E;
 
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80064268(s32 arg0);
+extern void Player_SetState_80064268(s32 arg0);
 
 void func_80066900(Struct80066900 *arg0) {
     s32 temp;
@@ -35,11 +35,11 @@ void func_80066900(Struct80066900 *arg0) {
         }
         Sound_PlaySE_800878D0(0x2B);
         if (temp > 0) {
-            func_80064268(0x2F);
+            Player_SetState_80064268(0x2F);
             D_800EC2A0_player.unk120 = D_800EC2A0_player.unk120 / 4;
             D_800EC2A0_player.unk128 = D_800EC2A0_player.unk128 / 4;
         } else {
-            func_80064268(0x42);
+            Player_SetState_80064268(0x42);
             D_800EC2A0_player.unk120 = D_800EC2A0_player.unk120 / 2;
             D_800EC2A0_player.unk128 = D_800EC2A0_player.unk128 / 2;
         }

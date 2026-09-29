@@ -28,7 +28,7 @@ typedef struct EC120 {
 
 extern Big D_800EC410;
 extern F51E0 D_800F51E0_gadgets;
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 extern s16 D_800E5594;
 extern EC120 D_800EC120;
 extern u8 D_800E9F00[];
@@ -55,7 +55,7 @@ void func_8009A8E0(void) {
         func_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.unk28 + 0x800);
         return;
     }
-    v = D_800EC2FE;
+    v = D_800EC2FE_playerState;
     if (v < 0x8C) {
         if (v >= 0x8A && D_800F51E0_gadgets.unk28 < 0x2000) {
             D_800F51E0_gadgets.unk2C = -0x40;
@@ -86,7 +86,7 @@ void func_8009A8E0(void) {
     func_8002FB50(&f->unk4);
     func_80031250(D_800EC120.unk9C + 0x40, &f->unk34, pv = &sv);
     func_80031250(D_800EC120.unk9C + 0x48, &f->unk3C, pv);
-    v = D_800EC2FE;
+    v = D_800EC2FE_playerState;
     if (v < 0x8E) {
         if (v >= 0x8A) {
             if (f->unk48 == -1) {
@@ -115,7 +115,7 @@ void func_8009AB08(void) {
         func_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.unk28 + 0x800);
         return;
     }
-    v = D_800EC2FE;
+    v = D_800EC2FE_playerState;
     if (v < 0x8C) {
         if (v >= 0x8A && D_800F51E0_gadgets.unk28 < 0x2000) {
             D_800F51E0_gadgets.unk2C = -0x40;

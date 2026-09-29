@@ -52,7 +52,7 @@ extern Unk800EC410 D_800EC410;
 extern void func_8013FC18(s16, s16);
 extern void func_800476B0(s16, s16, s16);
 extern s32 func_80043420(s32, s32, s32);
-extern void func_80064268(s32);
+extern void Player_SetState_80064268(s32);
 
 s32 func_8008A590(Thing *a) {
     Player *p;
@@ -105,7 +105,7 @@ s32 func_8008A590(Thing *a) {
         p = &D_800EC2A0_player;
         if ((p->unk70 & 0xF0) == 0x60) {
             if (func_80043420(p->unk24 + p->unk30, p->unk28 + p->unk34, p->unk2C + p->unk38) > p->unk28 + p->unk34) {
-                func_80064268(8);
+                Player_SetState_80064268(8);
             }
         }
         break;

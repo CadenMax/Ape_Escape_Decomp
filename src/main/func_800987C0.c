@@ -88,7 +88,7 @@ extern Fx D_800F51E0_gadgets;
 extern s32 D_800F51E8;
 extern Mdl *D_800EC160;
 extern MATRIX D_800F47F0[];
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 extern Player D_800EC2A0_player;
 
 extern void func_80098EAC(void);
@@ -99,7 +99,7 @@ extern s16 func_800879B8(s32, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8007CD6C(s32);
 extern void func_80069918(s32, SVECTOR *);
-extern void func_80064268(s32);
+extern void Player_SetState_80064268(s32);
 extern void func_80087C7C(s32, s32, s32, s32);
 extern void func_8001418C(s32, s32, s32);
 extern Obj *func_80072280(void);
@@ -204,7 +204,7 @@ void func_800987C0(void) {
         }
         D_800F51E0_gadgets.unk1A = 0;
         func_8002FF70(&sc->m, &D_800F47F0[D_800EC160->unk4], &sc->m);
-        switch (D_800EC2FE) {
+        switch (D_800EC2FE_playerState) {
         case 0x31:
         case 0x32:
         case 0x33:
@@ -217,7 +217,7 @@ void func_800987C0(void) {
         }
         break;
     case 1:
-        if (D_800EC2FE == 0x8D && f->unk22 == -1) {
+        if (D_800EC2FE_playerState == 0x8D && f->unk22 == -1) {
             f->unk22 = func_800879B8(0, 0x2D);
         }
         p = &D_800EC2A0_player;
@@ -246,9 +246,9 @@ void func_800987C0(void) {
         }
         if (flag) {
             D_800EC2A0_player.unk124 += -0x8000;
-            func_80064268(0x24);
+            Player_SetState_80064268(0x24);
         }
-        switch (D_800EC2FE) {
+        switch (D_800EC2FE_playerState) {
         case 0x31:
         case 0x32:
         case 0x33:

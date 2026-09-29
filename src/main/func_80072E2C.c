@@ -63,7 +63,7 @@ extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800F5AE0 D_800F5AE0;
 extern Struct72E2C *D_800B2198;
 
-extern void func_80064268(s32 arg0);
+extern void Player_SetState_80064268(s32 arg0);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80069918(s32 arg0, void *arg1);
 extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
@@ -111,7 +111,7 @@ s32 func_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
                 if (D_800EC410.unk812C != 0x20) {
                     func_8005E720(5);
                 } else {
-                    func_80064268(0x22);
+                    Player_SetState_80064268(0x22);
                     if (D_800EC410.unk0 & 1) {
                         func_80011F6C(0xD);
                     } else {

@@ -54,7 +54,7 @@ extern void func_8004AA44(void);
 extern void func_8004B530(void);
 extern void func_8006DB28(void);
 extern void func_80099E00(void);
-extern void func_80064268(s32);
+extern void Player_SetState_80064268(s32);
 extern void func_80067A7C(void);
 extern s32 func_8007F634(void);
 extern void func_8006CE40(void);
@@ -151,7 +151,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             Sound_PlaySE_800878D0(0x24);
         }
         if (D_800EC2A0_player.unk5E >= 0x80) {
-            func_80064268(D_800EC2A0_player.unk12C > D_800EC2A0_player.unk28 ? 0x24 : 0);
+            Player_SetState_80064268(D_800EC2A0_player.unk12C > D_800EC2A0_player.unk28 ? 0x24 : 0);
         }
         func_80067A7C();
         if (func_8007F634() == 0) {

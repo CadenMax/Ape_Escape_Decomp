@@ -35,7 +35,7 @@ typedef struct {
 } Player;
 
 extern GameState D_800EC410;
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 extern Card D_800E3950;
 extern Player D_800EC2A0_player;
 
@@ -59,7 +59,7 @@ s32 func_8005D8C0(void) {
 
     st = D_800EC410.unk8134 & 0xFF;
     if (st >= 3 && st <= 5) {
-        if (D_800EC2FE == 0x23 || D_800EC2FE == 0x4A || D_800EC2FE == 0x2D)
+        if (D_800EC2FE_playerState == 0x23 || D_800EC2FE_playerState == 0x4A || D_800EC2FE_playerState == 0x2D)
             Game_Transition_8005D130(10, D_800EC410.unk812E, D_800EC410.unk8132);
     }
     Cd_Manage_800125B8();

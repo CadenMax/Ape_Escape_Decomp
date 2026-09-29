@@ -129,7 +129,7 @@ extern void func_8004B5B0(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void func_8006BFE4(void);
-extern void func_80064268(s32);
+extern void Player_SetState_80064268(s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_80046638(s32, s32, s32);
 extern s32 func_800465A4(s32);
@@ -222,7 +222,7 @@ void func_8007B3D4(s32 arg0) {
             break;
         case 5:
             D_800EC410.unk8158 = arg0;
-            func_80064268(0x38);
+            Player_SetState_80064268(0x38);
             c7 = &D_800EC2A0_player;
             c7->unk74.vy = 0;
             c7->unk74.vx = c7->unkB4 - c7->unk24;
@@ -231,7 +231,7 @@ void func_8007B3D4(s32 arg0) {
             break;
         case 6:
             D_800EC410.unk8158 = arg0;
-            func_80064268(0x3D);
+            Player_SetState_80064268(0x3D);
             c8 = &D_800EC2A0_player;
             d1 = func_80046638(c8->unk24 - c8->unkC0, 0, c8->unk2C - c8->unkC4);
             d2 = func_80046638(c8->unk24 - c8->unkC6, 0, c8->unk2C - c8->unkCA);
@@ -259,7 +259,7 @@ void func_8007B3D4(s32 arg0) {
             break;
         case 9:
             D_800EC410.unk8158 = arg0;
-            func_80064268(0x48);
+            Player_SetState_80064268(0x48);
             c10 = &D_800EC2A0_player;
             c10->unk11C = 0;
             c10->unk114 = 0;
@@ -274,12 +274,12 @@ void func_8007B3D4(s32 arg0) {
             c11 = &D_800EC2A0_player;
             c11->unk100 = 0x1E;
             c11->unk28 -= 0x200;
-            func_80064268(0x24);
+            Player_SetState_80064268(0x24);
             c11->unk8C = 0;
             break;
         case 7:
             D_800EC410.unk8158 = arg0;
-            func_80064268(0x2E);
+            Player_SetState_80064268(0x2E);
             break;
         case 0:
             D_800EC410.unk8158 = arg0;
@@ -311,7 +311,7 @@ void func_8007B3D4(s32 arg0) {
             e16->unk68 = D_800EC2A0_player.unk68;
         }
         e16->unk8F = 10;
-        func_80064268(8);
+        Player_SetState_80064268(8);
         c16 = &D_800EC2A0_player;
         c16->unk34 = -0x1E;
         c16->unk124 = 0xFFFE2000;
@@ -325,7 +325,7 @@ void func_8007B3D4(s32 arg0) {
         break;
     case 3:
         D_800EC410.unk8158 = arg0;
-        func_80064268(8);
+        Player_SetState_80064268(8);
         e17 = D_800B4E84;
         c17 = &D_800EC2A0_player;
         e17->unk70->unk0 = c17->unk24;
@@ -361,7 +361,7 @@ void func_8007B3D4(s32 arg0) {
             break;
         case 9:
             D_800EC410.unk8158 = arg0;
-            func_80064268(0x48);
+            Player_SetState_80064268(0x48);
             c21 = &D_800EC2A0_player;
             c21->unk11C = 0;
             c21->unk114 = 0;
@@ -377,7 +377,7 @@ void func_8007B3D4(s32 arg0) {
         Mem_Sfree_8008C144((void *)D_800B4E30->unk80);
         Mem_Sfree_8008C144(D_800B4E30);
         func_80032AFC(0);
-        func_80064268(0);
+        Player_SetState_80064268(0);
         D_800EC32C = 0;
         break;
     default:

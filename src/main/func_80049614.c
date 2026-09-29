@@ -116,7 +116,7 @@ extern Pad D_800E53E0;
 extern Player D_800EC2A0_player;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6;
-extern u16 D_800EC2FE;
+extern u16 D_800EC2FE_playerState;
 
 extern void func_8002FB20(s32 *);
 extern void func_8002FB50(s32 *);
@@ -431,7 +431,7 @@ skip:
     if ((s16)sc->unk2 > 0) {
         sc->unk2 = 0;
     }
-    if (D_800EC2FE == 0x2D) {
+    if (D_800EC2FE_playerState == 0x2D) {
         sc->unk0 = sc->unk10 - (s16)sc->unk40 / 64;
         sc->unk4 = sc->unk14 - (s16)sc->unk44 / 64;
     }
@@ -479,7 +479,7 @@ skip:
         cam->unkC += cam->unk52;
         cam->unk52 = cam->unk52 * 7 / 8;
     }
-    if (D_800EC2FE != 0x2D) {
+    if (D_800EC2FE_playerState != 0x2D) {
         func_80048F8C(cam);
     }
     {
