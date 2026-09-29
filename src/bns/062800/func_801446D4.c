@@ -33,7 +33,7 @@ extern Big D_800EC410;
 typedef struct { s16 v; } S16w;
 extern S16w D_800EC2F8;
 extern s16 func_800879B8(s32, s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
 
 s32 func_801446D4(Actor *arg0) {
@@ -63,7 +63,7 @@ s32 func_801446D4(Actor *arg0) {
             obj->unk18 = (obj->unk18 & 0xFFF0) | 1;
             arg0->state = 0;
             arg0->unk6 = (D_800EC2F8.v == arg0->index);
-            func_80088144(0xAE, arg0->unk8);
+            Sound_StopSE_80088144(0xAE, arg0->unk8);
         } else {
             func_80087C0C(0xAE, arg0->unk8, 0x1000, obj);
         }

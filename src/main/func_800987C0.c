@@ -84,7 +84,7 @@ typedef struct Mdl {
 extern Game D_800EC410;
 extern s16 D_800EC388;
 extern Cam D_800E53E0;
-extern Fx D_800F51E0;
+extern Fx D_800F51E0_gadgets;
 extern s32 D_800F51E8;
 extern Mdl *D_800EC160;
 extern MATRIX D_800F47F0[];
@@ -92,7 +92,7 @@ extern u16 D_800EC2FE;
 extern Player D_800EC2A0_player;
 
 extern void func_80098EAC(void);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern s32 func_8007CAA8(s32);
 extern s16 func_800879B8(s32, s32);
@@ -117,7 +117,7 @@ static inline Obj *spawn(s32 ang) {
     if (o != 0) {
         sn = func_8002FB70(ang);
         cs = func_8002FC40(ang);
-        m = D_800F51E0.unk8;
+        m = D_800F51E0_gadgets.unk8;
         o->unk18 = cs;
         o->unk1A = 0;
         o->unk1C = sn;
@@ -165,16 +165,16 @@ void func_800987C0(void) {
         sc->unk78 = D_800E53E0.unk1B4;
         sc->unk7C = D_800E53E0.unk1BC;
     }
-    f = &D_800F51E0;
+    f = &D_800F51E0_gadgets;
     switch (f->unk4) {
     default:
     case 0:
         if (f->unk20 != -1) {
-            func_80088144(0x2C, f->unk20);
+            Sound_StopSE_80088144(0x2C, f->unk20);
             f->unk20 = -1;
         }
         if (f->unk22 != -1) {
-            func_80088144(0x2D, f->unk22);
+            Sound_StopSE_80088144(0x2D, f->unk22);
             f->unk22 = -1;
         }
         Matrix_Identity_8004639C(&sc->m);
@@ -202,7 +202,7 @@ void func_800987C0(void) {
             f->unk18 = 0;
             f->unk1C = 0;
         }
-        D_800F51E0.unk1A = 0;
+        D_800F51E0_gadgets.unk1A = 0;
         func_8002FF70(&sc->m, &D_800F47F0[D_800EC160->unk4], &sc->m);
         switch (D_800EC2FE) {
         case 0x31:
@@ -226,23 +226,23 @@ void func_800987C0(void) {
         v.vz = p->unk2C;
         func_80069918(9, &v);
         flag = 0;
-        o = D_800F51E0.unkC;
+        o = D_800F51E0_gadgets.unkC;
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
             do { p->unk120 -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0.unk8; s32 t = o->unk1C; D_800F51E0.unk8 = u - 0x3C; p->unk128 -= t << 5; }
+            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; p->unk128 -= t << 5; }
         }
-        o = D_800F51E0.unk10;
+        o = D_800F51E0_gadgets.unk10;
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
             do { D_800EC2A0_player.unk120 -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0.unk8; s32 t = o->unk1C; D_800F51E0.unk8 = u - 0x3C; D_800EC2A0_player.unk128 -= t << 5; }
+            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; D_800EC2A0_player.unk128 -= t << 5; }
         }
-        o = D_800F51E0.unk14;
+        o = D_800F51E0_gadgets.unk14;
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
             do { D_800EC2A0_player.unk120 -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0.unk8; s32 t = o->unk1C; D_800F51E0.unk8 = u - 0x3C; D_800EC2A0_player.unk128 -= t << 5; }
+            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; D_800EC2A0_player.unk128 -= t << 5; }
         }
         if (flag) {
             D_800EC2A0_player.unk124 += -0x8000;
@@ -260,13 +260,13 @@ void func_800987C0(void) {
             func_80098EAC();
             break;
         }
-        e = D_800F51E0.unk8;
+        e = D_800F51E0_gadgets.unk8;
         e -= 3;
         if (e < 0) {
-            D_800F51E0.unk4 = 0;
+            D_800F51E0_gadgets.unk4 = 0;
         } else {
-            if (D_800F51E0.unk20 != -1) {
-                func_80087C7C(0x2C, D_800F51E0.unk20, e * 8 + 0x200, 0x1000);
+            if (D_800F51E0_gadgets.unk20 != -1) {
+                func_80087C7C(0x2C, D_800F51E0_gadgets.unk20, e * 8 + 0x200, 0x1000);
             }
             cs = (e << 8) / 320;
             if (cs > 0x78) {
@@ -274,7 +274,7 @@ void func_800987C0(void) {
             }
             func_8001418C(1, cs, 2);
         }
-        g = &D_800F51E0;
+        g = &D_800F51E0_gadgets;
         g->unk8 = e;
         ang = D_800EC410.unk0 << 8;
         g->unkC = spawn(ang);

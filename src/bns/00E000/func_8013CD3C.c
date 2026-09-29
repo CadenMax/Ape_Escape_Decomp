@@ -34,7 +34,7 @@ extern s16 D_8013AF82;
 extern s16 D_8013F2BC;
 extern s16 D_800E3944;
 extern Main D_800EC410;
-extern Unk51E0 D_800F51E0;
+extern Unk51E0 D_800F51E0_gadgets;
 
 extern s32 func_8002E540(s32);
 
@@ -108,8 +108,8 @@ if (arg1 == 0) { q = D_800E1A50; D_8013F614[6] = q[6]; D_8013F614[7] = q[0]; D_8
             D_800EC410.unk8144 += D_8013F62C[1];
             D_800EC410.unk815C += D_8013F62C[2];
             D_800EC410.unk815E += D_8013F62C[3];
-            D_800F51E0.unkA1 += D_8013F62C[4];
-            D_800F51E0.unkA2 += D_8013F62C[5];
+            D_800F51E0_gadgets.unkA1 += D_8013F62C[4];
+            D_800F51E0_gadgets.unkA2 += D_8013F62C[5];
         }
         u = D_800E394C;
         p = u->unk110;

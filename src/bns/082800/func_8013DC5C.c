@@ -31,7 +31,7 @@ extern s16 D_800EC2F8;
 
 extern s16 func_800879B8(s32 arg0, s32 arg1);
 extern void func_8004D3BC(s32 arg0);
-extern void func_80088144(s32 arg0, s32 arg1);
+extern void Sound_StopSE_80088144(s32 arg0, s32 arg1);
 
 s32 func_8013DC5C(Actor *arg0) {
     s16 temp;
@@ -59,7 +59,7 @@ s32 func_8013DC5C(Actor *arg0) {
     case 1:
         arg0->unk6 += 1;
         if (arg0->unk6 >= 0x3D) {
-            func_80088144(0xB9, arg0->unk12);
+            Sound_StopSE_80088144(0xB9, arg0->unk12);
             arg0->unk2 = 2;
         }
         break;

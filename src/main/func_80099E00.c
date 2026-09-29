@@ -22,14 +22,14 @@ typedef struct {
 } Struct800F51E0;
 
 extern StructEC2A0 D_800EC2A0_player;
-extern Struct800F51E0 D_800F51E0;
+extern Struct800F51E0 D_800F51E0_gadgets;
 
 void func_80099E00(void) {
-    D_800F51E0.unk4 = D_800EC2A0_player.unk60;
-    D_800F51E0.unkC = 0;
-    D_800F51E0.unk10 = 0;
-    D_800F51E0.unk14 = -1;
-    D_800F51E0.unk16 = -1;
-    D_800F51E0.unk18 = 0;
-    D_800F51E0.unk1C = 0;
+    D_800F51E0_gadgets.unk4 = D_800EC2A0_player.unk60;
+    D_800F51E0_gadgets.unkC = 0;
+    D_800F51E0_gadgets.unk10 = 0;
+    D_800F51E0_gadgets.unk14 = -1;
+    D_800F51E0_gadgets.unk16 = -1;
+    D_800F51E0_gadgets.unk18 = 0;
+    D_800F51E0_gadgets.unk1C = 0;
 }

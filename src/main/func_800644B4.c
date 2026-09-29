@@ -68,7 +68,7 @@ typedef struct Payload {
 
 extern Player D_800EC2A0_player;
 extern Game4410 D_800F4410;
-extern Cam D_800F51E0;
+extern Cam D_800F51E0_gadgets;
 extern MATRIX D_800F47F0;
 extern s32 (*D_800B035C[])(void);
 extern void (*D_800B048C[])(void);
@@ -106,7 +106,7 @@ void func_800644B4(AnimEntry *tbl, u8 *script) {
     tb = D_800B035C;
     m = &D_800F47F0;
     g = &D_800F4410;
-    cam = &D_800F51E0;
+    cam = &D_800F51E0_gadgets;
     /* Keep the address addition wide: GCC 2.8.1 then rematerializes the
      * high half and uses addiu for D_800F47F0 in case 3. */
     matrixBase = 0x800F0000LL;

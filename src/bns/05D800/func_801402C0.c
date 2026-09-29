@@ -34,7 +34,7 @@ extern Globals D_800EC410;
 
 extern s32 func_800879B8(s32, s32);
 extern s32 func_80087C0C(s32, s32, s32, ElemA *);
-extern s32 func_80088144(s32, s32);
+extern s32 Sound_StopSE_80088144(s32, s32);
 extern s32 func_801404B0(ElemA *, Ctl *);
 
 s32 func_801402C0(Ctl *arg0) {
@@ -97,7 +97,7 @@ s32 func_801402C0(Ctl *arg0) {
         }
     } else {
         if (arg0->unk14 >= 0) {
-            func_80088144(0x7F, arg0->unk14);
+            Sound_StopSE_80088144(0x7F, arg0->unk14);
             arg0->unk14 = -1;
         }
     }

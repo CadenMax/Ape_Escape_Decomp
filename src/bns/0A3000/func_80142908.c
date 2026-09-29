@@ -42,7 +42,7 @@ extern s16 D_800AFB04;
 extern void func_8004D3BC(s32);
 extern void func_8008FD10(s32, Anim *);
 extern s16 func_800879B8(s32, s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007B3D4(s32);
 
@@ -71,7 +71,7 @@ s32 func_80142908(Anim *arg0) {
         if (arg0->unkA < arg0->unk6) {
             arg0->unk2 = 3;
             arg0->unk6 = 0;
-            func_80088144(0xC0, arg0->unk16);
+            Sound_StopSE_80088144(0xC0, arg0->unk16);
         }
         break;
     case 3:

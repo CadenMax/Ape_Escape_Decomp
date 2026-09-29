@@ -16,7 +16,7 @@ typedef struct {
     u16 unk812E;
 } Struct800EC410;
 
-extern Struct800F51E0 D_800F51E0;
+extern Struct800F51E0 D_800F51E0_gadgets;
 extern Struct800EC410 D_800EC410;
 extern s8 D_800F526B;
 
@@ -27,10 +27,10 @@ s32 func_8007B024(s32 arg0) {
 
     ret = arg0;
     func_8007CA38(arg0);
-    D_800F51E0.unk88 = -1;
-    D_800F51E0.unk89 = -1;
-    D_800F51E0.unk8A = -1;
-    D_800F51E0.unk8B = -1;
+    D_800F51E0_gadgets.unk88 = -1;
+    D_800F51E0_gadgets.unk89 = -1;
+    D_800F51E0_gadgets.unk8A = -1;
+    D_800F51E0_gadgets.unk8B = -1;
 
     switch (D_800EC410.unk812E) {
     case 0x5C:
@@ -64,31 +64,31 @@ s32 func_8007B024(s32 arg0) {
     case 0x63:
     case 0x64:
         ret = 0;
-        D_800F51E0.unk88 = 0;
-        D_800F51E0.unk8B = 1;
+        D_800F51E0_gadgets.unk88 = 0;
+        D_800F51E0_gadgets.unk8B = 1;
         break;
     case 0x65:
         ret = 0;
-        D_800F51E0.unk89 = 3;
-        D_800F51E0.unk8A = 7;
-        D_800F51E0.unk8B = 1;
-        D_800F51E0.unkA1 = 9;
-        D_800F51E0.unk88 = 0;
-        D_800F51E0.unkA2 = 5;
+        D_800F51E0_gadgets.unk89 = 3;
+        D_800F51E0_gadgets.unk8A = 7;
+        D_800F51E0_gadgets.unk8B = 1;
+        D_800F51E0_gadgets.unkA1 = 9;
+        D_800F51E0_gadgets.unk88 = 0;
+        D_800F51E0_gadgets.unkA2 = 5;
         break;
     case 0x66:
         ret = 0;
-        D_800F51E0.unk89 = 2;
-        D_800F51E0.unk8A = 4;
-        D_800F51E0.unk88 = 0;
-        D_800F51E0.unk8B = 1;
+        D_800F51E0_gadgets.unk89 = 2;
+        D_800F51E0_gadgets.unk8A = 4;
+        D_800F51E0_gadgets.unk88 = 0;
+        D_800F51E0_gadgets.unk8B = 1;
         break;
     case 0x67:
         ret = 0;
-        D_800F51E0.unk89 = 6;
-        D_800F51E0.unk8A = 7;
-        D_800F51E0.unk88 = 0;
-        D_800F51E0.unk8B = 1;
+        D_800F51E0_gadgets.unk89 = 6;
+        D_800F51E0_gadgets.unk8A = 7;
+        D_800F51E0_gadgets.unk88 = 0;
+        D_800F51E0_gadgets.unk8B = 1;
         break;
     }
     return ret;

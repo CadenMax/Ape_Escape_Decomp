@@ -89,7 +89,7 @@ extern Unk801389F4 D_801389F4;
 extern s16 D_801389F0;
 extern s16 D_80138A04;
 extern s32 D_80138D28;
-extern u8 D_800F51E0[];
+extern u8 D_800F51E0_gadgets[];
 
 extern void func_8005D00C(void);
 extern void func_80028370(s32);
@@ -148,8 +148,8 @@ s32 NewGadget_Main_80136208(void) {
     case 15:
         D_800EC410.unk812E = 0x5D;
         D_80138CE0.unk48 = 3;
-        D_800F51E0[0xA1] = 7;
-        D_800F51E0[0xA2] = 3;
+        D_800F51E0_gadgets[0xA1] = 7;
+        D_800F51E0_gadgets[0xA2] = 3;
         D_80138A04 = 0x31;
         D_80138CE0.unk4C = 0x1A;
         break;

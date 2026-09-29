@@ -65,7 +65,7 @@ extern s32 D_800EC2CC;
 extern Player D_800EC2A0_player;
 
 extern void func_8004D3BC(s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
 extern Eff *func_80072280(void);
@@ -90,7 +90,7 @@ s32 func_80143158(Ctrl *p) {
             p->unk6 = 0;
             func_8004D3BC(0);
             D_800EC410.unk8100 = 7;
-            func_80088144(0x66, p->unk16);
+            Sound_StopSE_80088144(0x66, p->unk16);
         }
         a.vz = b.vz = sp->z;
         a.vy = b.vy = sp->y - sp->unk8 + 0x80;

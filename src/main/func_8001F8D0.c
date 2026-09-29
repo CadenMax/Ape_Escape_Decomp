@@ -22,14 +22,14 @@ typedef struct {
 } Src;
 
 extern Pool D_800B8B70;
-extern Src D_800F51E0;
+extern Src D_800F51E0_gadgets;
 
 void func_8001F8D0(void) {
     s32 idx;
 
     idx = (D_800B8B70.count + 1) % 12;
-    D_800B8B70.items[idx].lo = D_800F51E0.lo;
-    D_800B8B70.items[idx].hi = D_800F51E0.hi;
+    D_800B8B70.items[idx].lo = D_800F51E0_gadgets.lo;
+    D_800B8B70.items[idx].hi = D_800F51E0_gadgets.hi;
     D_800B8B70.items[idx].unk10 = 0xFF;
     D_800B8B70.count = idx;
 }

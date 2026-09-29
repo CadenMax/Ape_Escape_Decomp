@@ -85,7 +85,7 @@ extern OtBuf D_800EC490[];
 extern Menu D_800BF034_pause;
 extern Pad D_800E53E0;
 extern Hud D_800F4E70;
-extern Save D_800F51E0;
+extern Save D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern u32 D_800F5284[];
 extern Help D_800B2678_gadgetHelp[];
@@ -139,14 +139,14 @@ extern s32 func_8005FDA0(void);
 extern void func_8005FFF4(s32);
 extern s32 func_80066FB0(void);
 extern s32 func_80072A2C(void);
-extern void func_8007ACC4(s32, s32);
+extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void func_8007CB40(MATRIX *, s32, s32);
 extern void func_8007F46C(void);
 extern u8 *Pause_DrawRingButton_8007F644(s32, s32, s32, s32, u8 *, u32 *);
 extern void func_8007F890(void);
 extern void func_8007F8A8(void);
 extern void func_8007FA30(void);
-extern void func_800811D8(s32, s8);
+extern void Gadget_ReplaceOnButtons_800811D8(s32, s8);
 extern void func_800816F8(void);
 extern void func_80081C30(s32);
 extern void func_80081DE8(void);
@@ -193,7 +193,7 @@ static inline u32 mk(u32 a, u32 b) { return a | b; }
  * calls Game_Transition_8005D130 with 7 or 0x1C.
  * Gadget ids 0-7: Stun Club, Time Net, Monkey Radar, Slingshot, Dash Hoop,
  * Magic Punch, Propeller, RC Car (from D_800B2678_gadgetHelp).
- * D_800F51E0+0x88[4] is the gadget on Triangle / Square / Circle / Cross and
+ * D_800F51E0_gadgets+0x88[4] is the gadget on Triangle / Square / Circle / Cross and
  * +0xA4 the owned-gadget mask (assigning an unowned one plays SE 0x30). */
 s32 Pause_Run_8007FAB0(void) {
     MATRIX m;
@@ -581,45 +581,45 @@ s32 Pause_Run_8007FAB0(void) {
                 if (func_80066FB0() == 0) {
                     Sound_PlaySE_800878D0(0x30);
                 } else if (b & 0x10) {
-                    if ((1 << ret) & D_800F51E0.unkA4) {
-                        if (D_800EC392_heldGadget == D_800F51E0.unk88[0]) {
-                            func_8007ACC4(ret, D_800EC392_heldGadget);
+                    if ((1 << ret) & D_800F51E0_gadgets.unkA4) {
+                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.unk88[0]) {
+                            Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
-                        func_800811D8(ret, D_800F51E0.unk88[0]);
-                        D_800F51E0.unk88[0] = ret;
+                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.unk88[0]);
+                        D_800F51E0_gadgets.unk88[0] = ret;
                         Sound_PlaySE_800878D0(0x24);
                     } else {
                         Sound_PlaySE_800878D0(0x30);
                     }
                 } else if (b & 0x80) {
-                    if ((1 << ret) & D_800F51E0.unkA4) {
-                        if (D_800EC392_heldGadget == D_800F51E0.unk88[1]) {
-                            func_8007ACC4(ret, D_800EC392_heldGadget);
+                    if ((1 << ret) & D_800F51E0_gadgets.unkA4) {
+                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.unk88[1]) {
+                            Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
-                        func_800811D8(ret, D_800F51E0.unk88[1]);
-                        D_800F51E0.unk88[1] = ret;
+                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.unk88[1]);
+                        D_800F51E0_gadgets.unk88[1] = ret;
                         Sound_PlaySE_800878D0(0x24);
                     } else {
                         Sound_PlaySE_800878D0(0x30);
                     }
                 } else if (b & 0x20) {
-                    if ((1 << ret) & D_800F51E0.unkA4) {
-                        if (D_800EC392_heldGadget == D_800F51E0.unk88[2]) {
-                            func_8007ACC4(ret, D_800EC392_heldGadget);
+                    if ((1 << ret) & D_800F51E0_gadgets.unkA4) {
+                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.unk88[2]) {
+                            Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
-                        func_800811D8(ret, D_800F51E0.unk88[2]);
-                        D_800F51E0.unk88[2] = ret;
+                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.unk88[2]);
+                        D_800F51E0_gadgets.unk88[2] = ret;
                         Sound_PlaySE_800878D0(0x24);
                     } else {
                         Sound_PlaySE_800878D0(0x30);
                     }
                 } else if (b & 0x40) {
-                    if ((1 << ret) & D_800F51E0.unkA4) {
-                        if (D_800EC392_heldGadget == D_800F51E0.unk88[3]) {
-                            func_8007ACC4(ret, D_800EC392_heldGadget);
+                    if ((1 << ret) & D_800F51E0_gadgets.unkA4) {
+                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.unk88[3]) {
+                            Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
-                        func_800811D8(ret, D_800F51E0.unk88[3]);
-                        D_800F51E0.unk88[3] = ret;
+                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.unk88[3]);
+                        D_800F51E0_gadgets.unk88[3] = ret;
                         Sound_PlaySE_800878D0(0x24);
                     } else {
                         Sound_PlaySE_800878D0(0x30);

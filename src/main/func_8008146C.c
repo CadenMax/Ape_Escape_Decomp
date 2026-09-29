@@ -37,7 +37,7 @@ typedef struct {
 } State;
 
 extern Gfx D_800EC410;
-extern State D_800F51E0;
+extern State D_800F51E0_gadgets;
 extern u32 D_800B27F4[];
 extern s8 D_800EC392_heldGadget;
 extern s16 D_800F527C;
@@ -53,7 +53,7 @@ void func_8008146C(void) {
 
     ot = (u32 *)((u8 *)&D_800EC410.buf[D_800EC410.index] + 0x4000);
     p = D_800EC410.prim;
-    x = D_800F51E0.unk98;
+    x = D_800F51E0_gadgets.unk98;
     for (i = 0, y = 0x5A; i < 3; i++, y += 12) {
         p->code = 0x65;
         p->len = 5;
@@ -66,17 +66,17 @@ void func_8008146C(void) {
         p++;
         switch (i) {
         case 1:
-            n = D_800F51E0.unkA1;
+            n = D_800F51E0_gadgets.unkA1;
             break;
         case 2:
-            n = D_800F51E0.unkA2;
+            n = D_800F51E0_gadgets.unkA2;
             break;
         default:
             n = -1;
             break;
         }
         p = func_80081A7C(x + 0x25, y + 3, n, p);
-        if (i == D_800F51E0.unkA0) {
+        if (i == D_800F51E0_gadgets.unkA0) {
             p->uv = 0xA040;
             p->len = 5;
             p->mode = 0xE100021A;
@@ -99,24 +99,24 @@ void func_8008146C(void) {
             p++;
         }
     }
-    if (D_800F51E0.unk9C > 0) {
-        D_800F51E0.unk98 = x - 10;
+    if (D_800F51E0_gadgets.unk9C > 0) {
+        D_800F51E0_gadgets.unk98 = x - 10;
         if (x < 310) {
-            D_800F51E0.unk98 = 300;
+            D_800F51E0_gadgets.unk98 = 300;
         }
     } else {
-        D_800F51E0.unk98 += 10;
-        D_800F51E0.unk98 += x;
+        D_800F51E0_gadgets.unk98 += 10;
+        D_800F51E0_gadgets.unk98 += x;
         if (x > 400) {
-            D_800F51E0.unk98 = 400;
-            D_800F51E0.unk9C = 0;
+            D_800F51E0_gadgets.unk98 = 400;
+            D_800F51E0_gadgets.unk9C = 0;
         }
     }
     if (D_800EC392_heldGadget != 3) {
         D_800F527C = -1;
     }
-    if (D_800F51E0.unk9A > 0) {
-        D_800F51E0.unk9A--;
+    if (D_800F51E0_gadgets.unk9A > 0) {
+        D_800F51E0_gadgets.unk9A--;
     }
     D_800EC410.prim = p;
 }

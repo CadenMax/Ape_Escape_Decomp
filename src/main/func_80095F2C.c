@@ -78,7 +78,7 @@ extern UnkE00D8 D_800E00D8;
 extern UnkE1940 D_800E1940;
 extern s16 D_800E3946;
 extern Big D_800EC410;
-extern F51E0 D_800F51E0;
+extern F51E0 D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern s32 D_800E07EC;
 extern u8 D_800DF8E0[];
@@ -95,7 +95,7 @@ extern s32 D_800DFEBC;
 
 extern void func_8008658C(Pair *);
 extern void Sound_SetVolume_800863BC(Pair);
-extern void func_8007ACC4(s32, s32);
+extern void Gadget_Switch_8007ACC4(s32, s32);
 extern u16 func_80084AD4(void);
 
 s32 func_80095F2C(void) {

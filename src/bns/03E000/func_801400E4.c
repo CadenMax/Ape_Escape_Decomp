@@ -44,7 +44,7 @@ extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
 
 extern s32 func_800879B8(s32, s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80087AF8(s32, Ent *);
 extern void func_80140368(Ent *);
 
@@ -77,7 +77,7 @@ s32 func_801400E4(Obj *arg0) {
             ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
             arg0->state = 2;
             func_80087AF8(0x80, ent);
-            func_80088144(0x7C, arg0->unk16);
+            Sound_StopSE_80088144(0x7C, arg0->unk16);
             arg0->unk6 = (D_800EC2F8 == arg0->index);
         }
         break;
@@ -97,7 +97,7 @@ s32 func_801400E4(Obj *arg0) {
             ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
             arg0->state = 0;
             func_80087AF8(0x80, ent);
-            func_80088144(0x7C, arg0->unk16);
+            Sound_StopSE_80088144(0x7C, arg0->unk16);
             arg0->unk6 = (D_800EC2F8 == arg0->index);
         }
         break;

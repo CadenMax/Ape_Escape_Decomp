@@ -82,7 +82,7 @@ typedef struct {
 
 extern GfxCtx D_800EC410;
 extern Player D_800EC2A0_player;
-extern Info D_800F51E0;
+extern Info D_800F51E0_gadgets;
 extern Part D_800F4F90[];
 extern u16 D_800AE9D0;
 extern MATRIX D_800E7980_viewMatrix;
@@ -112,7 +112,7 @@ void func_8006DB58(void) {
         return;
     }
     scr->flag = 0;
-    if (D_800F51E0.unk4 != 1) {
+    if (D_800F51E0_gadgets.unk4 != 1) {
         scr->flag = 1;
     }
     scr->dx = D_800EC2A0_player.vx * 2 / 3;
@@ -120,7 +120,7 @@ void func_8006DB58(void) {
     scr->seed = D_800AE9D0;
     scr->unk14 = D_800EC2A0_player.unk34;
     scr->v = D_800EC2A0_player.v1C;
-    scr->rad = D_800F51E0.unk8 / 6 + 0x5A;
+    scr->rad = D_800F51E0_gadgets.unk8 / 6 + 0x5A;
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     p = D_800F4F90;

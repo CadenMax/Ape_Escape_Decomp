@@ -50,7 +50,7 @@ extern SndC *D_800B4E24;
 
 extern s16 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, SndA *);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_800147F0(SVec3 *, s32);
 
 s32 func_8014153C(Ctl *arg0) {
@@ -111,7 +111,7 @@ s32 func_8014153C(Ctl *arg0) {
             func_80087C0C(0x7F, arg0->unk16, 0x1800, temp_s1);
         }
     } else if (arg0->unk16 >= 0) {
-        func_80088144(0x7F, arg0->unk16);
+        Sound_StopSE_80088144(0x7F, arg0->unk16);
         arg0->unk16 = -1;
     }
 

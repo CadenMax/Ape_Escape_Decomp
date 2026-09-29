@@ -49,7 +49,7 @@ typedef struct StructB4E84 {
 
 extern StructEC410 D_800EC410;
 extern StructB4E84 *D_800B4E84;
-extern s32 D_800F51E0[4];
+extern s32 D_800F51E0_gadgets[4];
 
 extern s16 func_8002FB70(s32);
 extern s16 func_8002FC40(s32);
@@ -84,13 +84,13 @@ void func_8009B658(s32 arg0, s32 arg1, s32 arg2, Struct80090FEC *arg3) {
 
     switch (arg0) {
     case 1:
-        D_800F51E0[0] |= 4;
+        D_800F51E0_gadgets[0] |= 4;
         ptr->unk70->unk6 = 0x80;
         ptr->unk70->unk8 = 0xC0;
         ptr->unk70->unkA = 0x80;
         break;
     case 2:
-        D_800F51E0[0] |= 8;
+        D_800F51E0_gadgets[0] |= 8;
         ptr->unk70->unk6 = 0x80;
         ptr->unk70->unk8 = 0x80;
         ptr->unk70->unkA = 0x80;

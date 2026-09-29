@@ -51,7 +51,7 @@ typedef struct {
 extern StructEC410 D_800EC410;
 
 extern s32 func_800879B8(s16, s16);
-extern void func_80088144(s32, s16);
+extern void Sound_StopSE_80088144(s32, s16);
 extern void func_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
 extern s16 func_80092404(StructArg *, Struct38 *);
 extern void func_80091CE4(s16, s16, s16);
@@ -126,7 +126,7 @@ s32 func_8009218C(StructArg *arg0) {
             func_80087C0C(0x7F, p->unk1C, 0x2000, &p->unk24);
         }
     } else if (p->unk1C >= 0) {
-        func_80088144(0x7F, p->unk1C);
+        Sound_StopSE_80088144(0x7F, p->unk1C);
         p->unk1C = -1;
     }
 

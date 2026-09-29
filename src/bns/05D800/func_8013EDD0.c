@@ -50,7 +50,7 @@ extern u8 D_800E69C8;
 
 extern s32 func_80046638(s32, s32, s32);
 extern s32 func_800879B8(s32, s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80087C0C(s32, s32, s32, Ent *);
 
 s32 func_8013EDD0(Obj *arg0) {
@@ -89,7 +89,7 @@ s32 func_8013EDD0(Obj *arg0) {
             func_80087C0C(0x7D, arg0->unk16, 0x1800, ent);
         }
     } else if (arg0->unk16 >= 0) {
-        func_80088144(0x7D, arg0->unk16);
+        Sound_StopSE_80088144(0x7D, arg0->unk16);
         arg0->unk16 = -1;
     }
     return 0;

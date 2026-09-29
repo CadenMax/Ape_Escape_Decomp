@@ -61,7 +61,7 @@ extern Tbl8F61C *D_800B4E24;
 extern void func_80087AF8(s32, Entity8F61C *);
 extern s32 func_8005BBB8(s32);
 extern s32 func_800879B8(s16, s16);
-extern void func_80088144(s32, s16);
+extern void Sound_StopSE_80088144(s32, s16);
 extern void func_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
 
 s32 func_8008F61C(Arg8F61C *arg0) {
@@ -118,7 +118,7 @@ s32 func_8008F61C(Arg8F61C *arg0) {
         }
     } else {
         if (arg0->unk12 >= 0) {
-            func_80088144(0x7F, arg0->unk12);
+            Sound_StopSE_80088144(0x7F, arg0->unk12);
             arg0->unk12 = -1;
         }
     }

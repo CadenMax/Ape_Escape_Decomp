@@ -29,7 +29,7 @@ extern SubB *D_800B4E24;
 
 extern void func_80015CE8(SubB *, s32);
 extern s32 func_800879B8(s32, s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80087534(void);
 extern void func_80087C7C(s32, s32, s32, s32);
 
@@ -55,7 +55,7 @@ s32 func_8014369C(Entity *arg0) {
         t = arg0->unk6 - 1;
         arg0->unk6 = t;
         if (t < 0) {
-            func_80088144(0xB9, arg0->unk14);
+            Sound_StopSE_80088144(0xB9, arg0->unk14);
             arg0->unk2 = 2;
         } else if (t == 0x5A) {
             func_80087534();

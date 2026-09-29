@@ -23,7 +23,7 @@ typedef struct Unk800E6990 {
 } Unk800E6990;
 
 extern Unk800F4E70 D_800F4E70;
-extern Unk800F51E0 D_800F51E0;
+extern Unk800F51E0 D_800F51E0_gadgets;
 extern Unk800E6990 D_800E6990;
 extern u32 D_800EC410;
 extern s8 D_800EC392_heldGadget;
@@ -46,7 +46,7 @@ void func_80046BE4(void) {
     base += 0xC8;
 
     mode = 1;
-    if ((D_800EC410 & 4) && D_800EC392_heldGadget == 2 && D_800F51E0.unk1C == 1 && D_800F51E0.unk18 != 0) {
+    if ((D_800EC410 & 4) && D_800EC392_heldGadget == 2 && D_800F51E0_gadgets.unk1C == 1 && D_800F51E0_gadgets.unk18 != 0) {
         mode = 2;
     }
     func_80046AEC(mode, 0x18, (s16) base, 0);

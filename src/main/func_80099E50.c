@@ -62,7 +62,7 @@ typedef struct Sprt {
 } Sprt;
 
 extern Gfx D_800EC410;
-extern F51E0 D_800F51E0;
+extern F51E0 D_800F51E0_gadgets;
 extern E53E0 D_800E53E0;
 extern s16 D_800EC388;
 extern EC230 D_800EC230;
@@ -77,7 +77,7 @@ extern void func_80066CF0(void *, void *, s32);
 extern s32 func_8009A284(void);
 extern void func_80020A40(void *, s32, s32, s32, s32);
 extern void func_800180D8(void *, s32, void *);
-extern void func_80088144(s32, s16);
+extern void Sound_StopSE_80088144(s32, s16);
 extern s16 func_800879B8(s32, s32);
 extern void func_80087D00(s32, s16, s32);
 extern void func_8001418C(s32, s32, s32);
@@ -95,13 +95,13 @@ void func_80099E50(void) {
     DB *db;
 
     if (D_800EC410.unk8100 & 1) {
-        func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0.unk4, D_800EC410.unk0 << 7);
+        func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.unk0 << 7);
         return;
     }
     if (func_8007CAA8(2) != 0 && D_800E53E0.unk17A != 0 && D_800EC388 > 0) {
-        func_80066CF0(D_800E53E0.unk19C, D_800F51E0.unk4, 0x155);
+        func_80066CF0(D_800E53E0.unk19C, D_800F51E0_gadgets.unk4, 0x155);
         n = func_8009A284();
-        func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0.unk4, D_800EC410.unk0 << 7);
+        func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.unk0 << 7);
         if (n > 0) {
             g = &D_800EC410;
             { Entry *e = g->unk80; ot = (e + g->unkC)->ot + 1; }
@@ -127,42 +127,42 @@ void func_80099E50(void) {
             }
             D_800EC410.prim = p;
 
-            if (D_800F51E0.unk14 != -1) {
-                func_80088144(0x25, D_800F51E0.unk14);
-                D_800F51E0.unk14 = -1;
+            if (D_800F51E0_gadgets.unk14 != -1) {
+                Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.unk14);
+                D_800F51E0_gadgets.unk14 = -1;
             }
-            if (D_800F51E0.unk16 == -1) {
-                D_800F51E0.unk16 = func_800879B8(0, 0x26);
+            if (D_800F51E0_gadgets.unk16 == -1) {
+                D_800F51E0_gadgets.unk16 = func_800879B8(0, 0x26);
             } else {
-                func_80087D00(0x26, D_800F51E0.unk16, n * 80 + 0x1000);
+                func_80087D00(0x26, D_800F51E0_gadgets.unk16, n * 80 + 0x1000);
                 func_8001418C(1, n * 4 + 0x28, 2);
             }
         } else {
             func_80020A40(&D_800EC230, ((D_800EC410.unk0 & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
             func_800180D8(&D_800EC410.unk80[D_800EC410.unkC], D_800EC230.unk8, &D_800E7DC0);
 
-            if (D_800F51E0.unk16 != -1) {
-                func_80088144(0x26, D_800F51E0.unk16);
-                D_800F51E0.unk16 = -1;
+            if (D_800F51E0_gadgets.unk16 != -1) {
+                Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.unk16);
+                D_800F51E0_gadgets.unk16 = -1;
             }
-            if (D_800F51E0.unk14 == -1) {
-                D_800F51E0.unk14 = func_800879B8(0, 0x25);
+            if (D_800F51E0_gadgets.unk14 == -1) {
+                D_800F51E0_gadgets.unk14 = func_800879B8(0, 0x25);
             }
         }
     } else {
-        func_80066CF0(D_800EC300, D_800F51E0.unk4, 0x155);
-        func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0.unk4, 0);
+        func_80066CF0(D_800EC300, D_800F51E0_gadgets.unk4, 0x155);
+        func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, 0);
 
-        if (D_800F51E0.unk14 != -1) {
-            func_80088144(0x25, D_800F51E0.unk14);
-            D_800F51E0.unk14 = -1;
+        if (D_800F51E0_gadgets.unk14 != -1) {
+            Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.unk14);
+            D_800F51E0_gadgets.unk14 = -1;
         }
-        if (D_800F51E0.unk16 != -1) {
-            func_80088144(0x26, D_800F51E0.unk16);
-            D_800F51E0.unk16 = -1;
+        if (D_800F51E0_gadgets.unk16 != -1) {
+            Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.unk16);
+            D_800F51E0_gadgets.unk16 = -1;
         }
     }
-    if (D_800F51E0.unk1C != 0 && func_8009A25C(D_800F51E0.unk18) == 0) {
-        D_800F51E0.unk1C = 0;
+    if (D_800F51E0_gadgets.unk1C != 0 && func_8009A25C(D_800F51E0_gadgets.unk18) == 0) {
+        D_800F51E0_gadgets.unk1C = 0;
     }
 }

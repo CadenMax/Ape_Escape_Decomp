@@ -54,7 +54,7 @@ typedef struct Unk800EC300 {
 extern UnkEC410 D_800EC410;
 extern Unk800EC300 D_800EC300;
 extern s32 D_800E7DC0[];
-extern Unk800F51E0 D_800F51E0;
+extern Unk800F51E0 D_800F51E0_gadgets;
 extern s16 D_800F5234;
 extern s32 D_800F5194[];
 
@@ -102,8 +102,8 @@ void func_8007C300(void) {
         func_800689CC(6);
         break;
     }
-    D_800F51E0.unk54--;
-    if (D_800F51E0.unk54 == 0) {
+    D_800F51E0_gadgets.unk54--;
+    if (D_800F51E0_gadgets.unk54 == 0) {
         func_8007B3D4(0);
     }
 }

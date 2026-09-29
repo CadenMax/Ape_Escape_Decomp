@@ -31,7 +31,7 @@ extern void func_80031960(SVECTOR *, VECTOR *, VECTOR *);
 extern void func_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
 extern void func_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
 
-extern StructF51E0 D_800F51E0;
+extern StructF51E0 D_800F51E0_gadgets;
 extern MATRIX D_800E7980_viewMatrix;
 extern UnkArg80039E70 D_800EC170;
 extern UnkArg80039E70 D_800EC1C0;
@@ -67,9 +67,9 @@ void func_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
     func_8002FB50(&m1);
     func_80031960(&rot, (VECTOR *)&m2.t[0], (VECTOR *)sp68);
     if (arg2 != 0) {
-        D_800F51E0.unkC = m2.t[0];
-        D_800F51E0.unkE = m2.t[1];
-        D_800F51E0.unk10 = m2.t[2];
+        D_800F51E0_gadgets.unkC = m2.t[0];
+        D_800F51E0_gadgets.unkE = m2.t[1];
+        D_800F51E0_gadgets.unk10 = m2.t[2];
     }
     func_8002FF70(&D_800E7980_viewMatrix, &m1, &m1);
     func_800161E0(&D_800EC170, (UnkE9D20 *)&m1, D_800E7DC0);

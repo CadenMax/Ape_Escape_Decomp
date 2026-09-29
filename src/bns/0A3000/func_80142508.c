@@ -46,7 +46,7 @@ extern s32 D_800EC2CC;
 extern s16 D_800AFB02;
 extern u16 D_800AE9D0;
 
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
 extern void func_80087C0C(s32, s32, s32, SVECTOR *);
 extern Eff *func_80072280(void);
@@ -71,7 +71,7 @@ s32 func_80142508(Anim *arg0) {
             arg0->unk2 = 1;
             e = &D_800EC410.unk8214[arg0->unk4];
             e->unk18 |= 0x8000;
-            func_80088144(0x66, arg0->unk16);
+            Sound_StopSE_80088144(0x66, arg0->unk16);
         } else {
             for (i = 0; i < 8; i++) {
                 p1.vx = -0x1400;

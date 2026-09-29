@@ -27,7 +27,7 @@ typedef struct EC120 {
 } EC120;
 
 extern Big D_800EC410;
-extern F51E0 D_800F51E0;
+extern F51E0 D_800F51E0_gadgets;
 extern u16 D_800EC2FE;
 extern s16 D_800E5594;
 extern EC120 D_800EC120;
@@ -38,7 +38,7 @@ extern void func_8009ACD4(void *, MATRIX *, s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_80031250(void *, SVECTOR *, SVECTOR *);
-extern void func_80088144(s32, s16);
+extern void Sound_StopSE_80088144(s32, s16);
 extern s16 func_800879B8(s32, s32);
 extern void func_8001F8D0(void);
 extern void func_8001F974(void);
@@ -52,31 +52,31 @@ void func_8009A8E0(void) {
     s32 k;
 
     if (D_800EC410.unk8100 & 1) {
-        func_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0.unk28 + 0x800);
+        func_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.unk28 + 0x800);
         return;
     }
     v = D_800EC2FE;
     if (v < 0x8C) {
-        if (v >= 0x8A && D_800F51E0.unk28 < 0x2000) {
-            D_800F51E0.unk2C = -0x40;
-            D_800F51E0.unk2A += abs(D_800E5594) * 4;
+        if (v >= 0x8A && D_800F51E0_gadgets.unk28 < 0x2000) {
+            D_800F51E0_gadgets.unk2C = -0x40;
+            D_800F51E0_gadgets.unk2A += abs(D_800E5594) * 4;
         }
     }
-    D_800F51E0.unk28 += D_800F51E0.unk2A;
-    D_800F51E0.unk2A += D_800F51E0.unk2C;
-    if (D_800F51E0.unk28 < 0) {
-        D_800F51E0.unk28 = 0;
-        D_800F51E0.unk2A = 0;
-        D_800F51E0.unk2C = 0;
+    D_800F51E0_gadgets.unk28 += D_800F51E0_gadgets.unk2A;
+    D_800F51E0_gadgets.unk2A += D_800F51E0_gadgets.unk2C;
+    if (D_800F51E0_gadgets.unk28 < 0) {
+        D_800F51E0_gadgets.unk28 = 0;
+        D_800F51E0_gadgets.unk2A = 0;
+        D_800F51E0_gadgets.unk2C = 0;
     }
-    k = D_800F51E0.unk44;
+    k = D_800F51E0_gadgets.unk44;
     if (k > 0) {
         if (k > 5) {
             k = 5;
         }
-        D_800F51E0.unk44 = k - 1;
+        D_800F51E0_gadgets.unk44 = k - 1;
     }
-    f = &D_800F51E0;
+    f = &D_800F51E0_gadgets;
     z = f->unk28;
     if (z > 0x800) {
         z = 0x800;
@@ -96,9 +96,9 @@ void func_8009A8E0(void) {
             goto end;
         }
     }
-    if (D_800F51E0.unk48 != -1) {
-        func_80088144(0x3D, D_800F51E0.unk48);
-        D_800F51E0.unk48 = -1;
+    if (D_800F51E0_gadgets.unk48 != -1) {
+        Sound_StopSE_80088144(0x3D, D_800F51E0_gadgets.unk48);
+        D_800F51E0_gadgets.unk48 = -1;
     }
 end:
     func_8001F974();
@@ -112,35 +112,35 @@ void func_8009AB08(void) {
     s32 k;
 
     if (D_800EC410.unk8100 & 1) {
-        func_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0.unk28 + 0x800);
+        func_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.unk28 + 0x800);
         return;
     }
     v = D_800EC2FE;
     if (v < 0x8C) {
-        if (v >= 0x8A && D_800F51E0.unk28 < 0x2000) {
-            D_800F51E0.unk2C = -0x40;
-            D_800F51E0.unk2A += abs(D_800E5594) * 4;
+        if (v >= 0x8A && D_800F51E0_gadgets.unk28 < 0x2000) {
+            D_800F51E0_gadgets.unk2C = -0x40;
+            D_800F51E0_gadgets.unk2A += abs(D_800E5594) * 4;
         }
     }
-    D_800F51E0.unk28 += D_800F51E0.unk2A;
-    D_800F51E0.unk2A += D_800F51E0.unk2C;
-    if (D_800F51E0.unk28 < 0) {
-        D_800F51E0.unk28 = 0;
-        D_800F51E0.unk2A = 0;
-        D_800F51E0.unk2C = 0;
-    } else if (D_800F51E0.unk28 > 0x960) {
-        D_800F51E0.unk28 = 0x960;
-        D_800F51E0.unk2A = 0;
+    D_800F51E0_gadgets.unk28 += D_800F51E0_gadgets.unk2A;
+    D_800F51E0_gadgets.unk2A += D_800F51E0_gadgets.unk2C;
+    if (D_800F51E0_gadgets.unk28 < 0) {
+        D_800F51E0_gadgets.unk28 = 0;
+        D_800F51E0_gadgets.unk2A = 0;
+        D_800F51E0_gadgets.unk2C = 0;
+    } else if (D_800F51E0_gadgets.unk28 > 0x960) {
+        D_800F51E0_gadgets.unk28 = 0x960;
+        D_800F51E0_gadgets.unk2A = 0;
     }
-    k = D_800F51E0.unk44;
+    k = D_800F51E0_gadgets.unk44;
     if (k > 0) {
         if (k > 5) {
             k = 5;
         }
-        D_800F51E0.unk44 = k - 1;
+        D_800F51E0_gadgets.unk44 = k - 1;
     }
-    func_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0.unk28 + 0x800);
-    f = &D_800F51E0;
+    func_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.unk28 + 0x800);
+    f = &D_800F51E0_gadgets;
     func_8002FB20(&f->unk4);
     func_8002FB50(&f->unk4);
     func_80031250(D_800EC120.unk9C + 0x40, &f->unk34, pv = &sv);

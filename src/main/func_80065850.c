@@ -24,7 +24,7 @@ typedef struct {
 extern State D_800EC2A0_player;
 extern OtherState D_800F5290;
 extern u8 D_800E69D6;
-extern void func_8007A1E0(s32);
+extern void Gadget_StopSounds_8007A1E0(s32);
 extern void func_8006B8A8(void);
 extern void func_8004B530(void);
 extern void func_80099E00(void);
@@ -35,7 +35,7 @@ s32 func_80065850(void) {
         return 0;
 
     if ((D_800EC2A0_player.status >> 12) == 1 && !(D_800EC2A0_player.status & 15)) {
-        func_8007A1E0(D_800EC2A0_player.mode);
+        Gadget_StopSounds_8007A1E0(D_800EC2A0_player.mode);
         D_800F5290.unk10 = 0;
         D_800EC2A0_player.unk7C = 0;
         D_800EC2A0_player.saved = D_800EC2A0_player.current;

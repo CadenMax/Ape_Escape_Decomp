@@ -36,7 +36,7 @@ typedef struct {
 
 extern StructEC410 D_800EC410;
 extern void func_801426B0(s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80087C7C(s32, s32, s32, s32);
 
 s32 func_8013E3A4(StructA *arg0) {
@@ -60,7 +60,7 @@ s32 func_8013E3A4(StructA *arg0) {
         arg0->unk6++;
         if (arg0->unk6 >= 30) {
             arg0->unk2 = 2;
-            func_80088144(0xB4, arg0->unk12);
+            Sound_StopSE_80088144(0xB4, arg0->unk12);
             p = D_800EC410.unk8214 + arg0->unk4;
             p->unk2A = arg0->unkA;
             p = &D_800EC410.unk8214[arg0->unk4 + 1];

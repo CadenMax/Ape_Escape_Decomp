@@ -35,7 +35,7 @@ extern s32 D_800E7940[];
 
 extern s16 func_800879B8(s32, s32);
 extern s16 func_80088590(s32, s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 
 s32 func_801411E8(Arg0 *arg0) {
     Ent *e;
@@ -72,7 +72,7 @@ s32 func_801411E8(Arg0 *arg0) {
         t = arg0->unk6 + 1;
         arg0->unk6 = t;
         if (t >= 0x21) {
-            func_80088144(0xAC, D_801434C8.unk0);
+            Sound_StopSE_80088144(0xAC, D_801434C8.unk0);
             D_801434C8.unk2 = 0;
             D_801434C8.unk0 = -1;
             arg0->unk2 = 2;

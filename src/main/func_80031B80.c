@@ -116,7 +116,7 @@ extern MATRIX D_800E9D20[];
 extern MATRIX D_800F47F0[];
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800EC3F0;
-extern u32 D_800F51E0;
+extern u32 D_800F51E0_gadgets;
 extern s32 D_80154240;
 extern s32 D_80154000;
 extern Word4 D_800AE9F4[];
@@ -247,11 +247,11 @@ s32 func_80031B80(s32 level, s32 arg1) {
         switch (t) {
         case 64:
             func_8009B4AC(a, 1);
-            D_800F51E0 |= 1;
+            D_800F51E0_gadgets |= 1;
             break;
         case 65:
             func_8009B4AC(a, 2);
-            D_800F51E0 |= 2;
+            D_800F51E0_gadgets |= 2;
             break;
         case 32:
             func_80069148(a);

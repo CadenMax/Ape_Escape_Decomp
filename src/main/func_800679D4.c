@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 extern s32 func_80066FB0(void);
-extern s32 func_8007ACC4(s32, s32, s32);
+extern s32 Gadget_Switch_8007ACC4(s32, s32, s32);
 extern s8 D_800EC392_heldGadget;
-extern s8 D_800F51E0[];
+extern s8 D_800F51E0_gadgets[];
 
 s32 func_800679D4(void) {
     s32 *hw;
@@ -32,10 +32,10 @@ s32 func_800679D4(void) {
         if (idx < 0) {
             return 0;
         }
-        val = D_800F51E0[idx + 0x88];
+        val = D_800F51E0_gadgets[idx + 0x88];
         if (val < 0) {
             return 0;
         }
-        return func_8007ACC4(val, mode, idx);
+        return Gadget_Switch_8007ACC4(val, mode, idx);
     }
 }

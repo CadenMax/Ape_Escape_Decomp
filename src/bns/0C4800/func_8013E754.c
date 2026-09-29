@@ -31,7 +31,7 @@ extern s32 func_800879B8(s32, s32);
 extern void func_80136000(void);
 extern void func_80138390(s32);
 extern void func_801383A8(s32 x, s32 y, const char *s, s32 color);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013DFB4(void);
 extern s32 func_8013DFC0(void);
@@ -58,7 +58,7 @@ s32 func_8013E754(void) {
         func_801383A8(0x8A, y, D_8013EFFC, 0x808080);
         if (var_s0 == 0x7F) {
             if (D_8013FD98.unk4 != -1) {
-                func_80088144(0x50, D_8013FD98.unk4);
+                Sound_StopSE_80088144(0x50, D_8013FD98.unk4);
             }
             Sound_PlaySE_800878D0(0x6C);
         }

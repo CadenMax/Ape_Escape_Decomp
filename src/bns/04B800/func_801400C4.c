@@ -54,7 +54,7 @@ extern s16 D_80141B3C;
 
 extern s16 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 
 s32 func_801400C4(Ctrl *p) {
     Unk56 *sp;
@@ -117,7 +117,7 @@ s32 func_801400C4(Ctrl *p) {
             func_80087C0C(0x7F, D_80141B3C, 0x2000, sp);
         }
     } else if (D_80141B3C >= 0) {
-        func_80088144(0x7F, D_80141B3C);
+        Sound_StopSE_80088144(0x7F, D_80141B3C);
         D_80141B3C = -1;
     }
 

@@ -14,7 +14,7 @@ typedef struct Unk800B2314 {
 } Unk800B2314;
 
 extern s8 D_800EC392_heldGadget;
-extern Unk800F51E0 D_800F51E0;
+extern Unk800F51E0 D_800F51E0_gadgets;
 extern Unk800B2314 D_800B2314[4];
 
 void func_80081A10(void) {
@@ -27,12 +27,12 @@ void func_80081A10(void) {
     x = 0x148;
     y = 0x48;
     for (i = 0; i < 4; i++) {
-        if (D_800F51E0.unk88[i] == id) {
+        if (D_800F51E0_gadgets.unk88[i] == id) {
             x = D_800B2314[i].unk0 - 0x18;
             y = D_800B2314[i].unk2 - 0x17;
             break;
         }
     }
-    D_800F51E0.unk94 = x;
-    D_800F51E0.unk96 = y;
+    D_800F51E0_gadgets.unk94 = x;
+    D_800F51E0_gadgets.unk96 = y;
 }

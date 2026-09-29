@@ -78,7 +78,7 @@ extern UnkE00D8 D_800E00D8;
 extern UnkE1940 D_800E1940;
 extern s16 D_800E3946;
 extern Big D_800EC410;
-extern F51E0 D_800F51E0;
+extern F51E0 D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern s32 D_800E07EC;
 extern u8 D_800DF8E0[];
@@ -111,9 +111,9 @@ s32 func_80095E24(void) {
         D_800E00D8.unk14 |= 2;
     }
     D_800E00D8.unk2 = D_800EC410.unk8144 | (D_800EC410.unk8170 << 8);
-    D_800E00D8.unk4 = D_800F51E0.unkA4;
-    D_800E00D8.unk8 = D_800F51E0.unk88;
-    D_800E00D8.unkC = ((D_800EC392_heldGadget << 16) & m) | (D_800F51E0.unkA1 << 8) | D_800F51E0.unkA2;
+    D_800E00D8.unk4 = D_800F51E0_gadgets.unkA4;
+    D_800E00D8.unk8 = D_800F51E0_gadgets.unk88;
+    D_800E00D8.unkC = ((D_800EC392_heldGadget << 16) & m) | (D_800F51E0_gadgets.unkA1 << 8) | D_800F51E0_gadgets.unkA2;
     D_800E00D8.unk10 = ((D_800EC410.unk815C << 8) & 0xFF00) | D_800EC410.unk815E;
     return 0;
 }

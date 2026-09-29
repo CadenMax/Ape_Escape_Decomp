@@ -13,13 +13,13 @@ typedef struct {
     u8 unk90;
 } Struct800F51E0;
 
-extern Struct800F51E0 D_800F51E0;
+extern Struct800F51E0 D_800F51E0_gadgets;
 extern u8 D_800EC392_heldGadget;
 
 void func_8007CA70(void) {
-    D_800F51E0.unk88 = D_800F51E0.unk8C;
-    D_800F51E0.unk89 = D_800F51E0.unk8D;
-    D_800F51E0.unk8A = D_800F51E0.unk8E;
-    D_800F51E0.unk8B = D_800F51E0.unk8F;
-    D_800EC392_heldGadget = D_800F51E0.unk90;
+    D_800F51E0_gadgets.unk88 = D_800F51E0_gadgets.unk8C;
+    D_800F51E0_gadgets.unk89 = D_800F51E0_gadgets.unk8D;
+    D_800F51E0_gadgets.unk8A = D_800F51E0_gadgets.unk8E;
+    D_800F51E0_gadgets.unk8B = D_800F51E0_gadgets.unk8F;
+    D_800EC392_heldGadget = D_800F51E0_gadgets.unk90;
 }

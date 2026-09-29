@@ -37,13 +37,13 @@ typedef struct {
     s32 unk12C;
 } Cam;
 
-extern State D_800F51E0;
+extern State D_800F51E0_gadgets;
 extern s32 D_800F51E8;
 extern Cam D_800EC2A0_player;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69C2;
 extern u8 D_800E69D6;
-extern void func_8007A1E0(s32);
+extern void Gadget_StopSounds_8007A1E0(s32);
 extern void func_8007AAC4(void);
 extern void func_8001F8A4(void);
 extern void Sound_PlaySE_800878D0(s32);
@@ -60,19 +60,22 @@ extern s32 func_8007F634(void);
 extern void func_8006CE40(void);
 extern void func_8006D004(void);
 
-s32 func_8007ACC4(s32 a, s32 b) {
+/* Switches from gadget `b` to gadget `a`: releases what `b` had running
+ * (Gadget_StopSounds) and sets up `a`. The gadget screen calls it when the
+ * held gadget's button is reassigned. */
+s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
     switch (b) {
     case 6:
-        if (a != b) func_8007A1E0(6);
+        if (a != b) Gadget_StopSounds_8007A1E0(6);
         break;
     case 0:
-        if (a != 0) func_8007A1E0(0);
+        if (a != 0) Gadget_StopSounds_8007A1E0(0);
         break;
     case 2:
-        if (a != b) func_8007A1E0(2);
+        if (a != b) Gadget_StopSounds_8007A1E0(2);
         break;
     case 4:
-        func_8007A1E0(4);
+        Gadget_StopSounds_8007A1E0(4);
         break;
     }
     switch (a) {
@@ -89,15 +92,15 @@ s32 func_8007ACC4(s32 a, s32 b) {
         break;
     case 3:
         if (D_800EC392_heldGadget == a) {
-            D_800F51E0.unk9A = 28;
-            D_800F51E0.unkA0 = (D_800F51E0.unkA0 + 1) % 3;
+            D_800F51E0_gadgets.unk9A = 28;
+            D_800F51E0_gadgets.unkA0 = (D_800F51E0_gadgets.unkA0 + 1) % 3;
             Sound_PlaySE_800878D0(3);
             func_8007A364();
         } else {
-            D_800F51E0.unk9C = 1;
-            D_800F51E0.unk98 = 400;
-            D_800F51E0.unkA0 = 0;
-            D_800F51E0.unk24 = 0;
+            D_800F51E0_gadgets.unk9C = 1;
+            D_800F51E0_gadgets.unk98 = 400;
+            D_800F51E0_gadgets.unkA0 = 0;
+            D_800F51E0_gadgets.unk24 = 0;
         }
         if (D_800E69C2 == 1) {
             func_8004B4D8();
@@ -114,13 +117,13 @@ s32 func_8007ACC4(s32 a, s32 b) {
         }
         break;
     case 4:
-        D_800F51E0.unk4 = 0;
-        D_800F51E0.unk8 = 0;
-        D_800F51E0.unkC = 0;
-        D_800F51E0.unk10 = 0;
-        D_800F51E0.unk14 = 0;
-        D_800F51E0.unk20 = -1;
-        D_800F51E0.unk22 = -1;
+        D_800F51E0_gadgets.unk4 = 0;
+        D_800F51E0_gadgets.unk8 = 0;
+        D_800F51E0_gadgets.unkC = 0;
+        D_800F51E0_gadgets.unk10 = 0;
+        D_800F51E0_gadgets.unk14 = 0;
+        D_800F51E0_gadgets.unk20 = -1;
+        D_800F51E0_gadgets.unk22 = -1;
         func_8006DB28();
         break;
     case 2:
@@ -129,11 +132,11 @@ s32 func_8007ACC4(s32 a, s32 b) {
         }
         break;
     case 5:
-        D_800F51E0.unk4 = 0x400;
-        *(s16 *)&D_800F51E0.unk8 = 0;
-        D_800F51E0.unk14 = 0;
-        D_800F51E0.unk18 = 0;
-        D_800F51E0.unk6 = 0x400;
+        D_800F51E0_gadgets.unk4 = 0x400;
+        *(s16 *)&D_800F51E0_gadgets.unk8 = 0;
+        D_800F51E0_gadgets.unk14 = 0;
+        D_800F51E0_gadgets.unk18 = 0;
+        D_800F51E0_gadgets.unk6 = 0x400;
         break;
     case 1:
         break;

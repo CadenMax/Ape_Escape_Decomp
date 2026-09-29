@@ -13,15 +13,15 @@ typedef struct {
     s32 unk50;
 } Struct800F51E0;
 
-extern Struct800F51E0 D_800F51E0;
+extern Struct800F51E0 D_800F51E0_gadgets;
 
 void func_8007AAC4(void) {
-    D_800F51E0.unk48 = -1;
-    D_800F51E0.unk24 = 0;
-    D_800F51E0.unk28 = 0;
-    D_800F51E0.unk2A = 0;
-    D_800F51E0.unk2C = 0;
-    D_800F51E0.unk4A = 0x1000;
-    D_800F51E0.unk4C = 0;
-    D_800F51E0.unk50 = 0;
+    D_800F51E0_gadgets.unk48 = -1;
+    D_800F51E0_gadgets.unk24 = 0;
+    D_800F51E0_gadgets.unk28 = 0;
+    D_800F51E0_gadgets.unk2A = 0;
+    D_800F51E0_gadgets.unk2C = 0;
+    D_800F51E0_gadgets.unk4A = 0x1000;
+    D_800F51E0_gadgets.unk4C = 0;
+    D_800F51E0_gadgets.unk50 = 0;
 }

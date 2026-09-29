@@ -34,7 +34,7 @@ extern GlobalC410 D_800EC410;
 
 extern s16 func_800879B8(s32 a, s32 b);
 extern void func_80087C0C(s32 a, s32 b, s32 c, Slot38 *d);
-extern void func_80088144(s32 a, s32 b);
+extern void Sound_StopSE_80088144(s32 a, s32 b);
 extern void func_80143E94(Slot38 *a, SoundObj *b);
 
 s32 func_80143CC0(SoundObj *arg0, s32 arg1) {
@@ -86,7 +86,7 @@ s32 func_80143CC0(SoundObj *arg0, s32 arg1) {
             func_80087C0C(0x7F, arg0->unk14, 0x1800, sp);
         }
     } else if (arg0->unk14 >= 0) {
-        func_80088144(0x7F, arg0->unk14);
+        Sound_StopSE_80088144(0x7F, arg0->unk14);
         arg0->unk14 = -1;
     }
     func_80143E94(sp, arg0);

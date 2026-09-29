@@ -26,7 +26,7 @@ typedef struct UnkEC410 {
     UnkEC410Entry unk80[1];
 } UnkEC410;
 
-extern Unk51E0 D_800F51E0;
+extern Unk51E0 D_800F51E0_gadgets;
 extern u16 D_800EC2FE;
 extern UnkArg80039E70 D_800EC180;
 extern UnkArg80039E70 D_800EC240;
@@ -37,7 +37,7 @@ extern UnkEC410 D_800EC410;
 extern void func_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
 extern void func_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
 extern s32 func_800879B8(s16, s16);
-extern void func_80088144(s32, s16);
+extern void Sound_StopSE_80088144(s32, s16);
 extern void func_8006CF50(void);
 
 void func_8009B2A0(void) {
@@ -45,21 +45,21 @@ void func_8009B2A0(void) {
     s16 id;
     s32 v;
 
-    switch (D_800F51E0.unk8) {
+    switch (D_800F51E0_gadgets.unk8) {
     case 0:
         v = D_800EC2FE;
         if (v >= 0x80) {
             if (v < 0x83) {
                 id = func_800879B8(0, 0x1D);
-                D_800F51E0.unk4 = id;
+                D_800F51E0_gadgets.unk4 = id;
                 if (id != -1) {
-                    D_800F51E0.unk8 = 1;
+                    D_800F51E0_gadgets.unk8 = 1;
                 }
             } else if (v < 0x85) {
                 id = func_800879B8(0, 0x1E);
-                D_800F51E0.unk6 = id;
+                D_800F51E0_gadgets.unk6 = id;
                 if (id != -1) {
-                    D_800F51E0.unk8 = 2;
+                    D_800F51E0_gadgets.unk8 = 2;
                 }
             }
         }
@@ -71,11 +71,11 @@ void func_8009B2A0(void) {
                 break;
             }
         }
-        id = D_800F51E0.unk4;
+        id = D_800F51E0_gadgets.unk4;
         if (id != -1) {
-            func_80088144(0x1D, id);
+            Sound_StopSE_80088144(0x1D, id);
         }
-        D_800F51E0.unk8 = 0;
+        D_800F51E0_gadgets.unk8 = 0;
         break;
     case 2:
         v = D_800EC2FE;
@@ -84,11 +84,11 @@ void func_8009B2A0(void) {
                 break;
             }
         }
-        id = D_800F51E0.unk6;
+        id = D_800F51E0_gadgets.unk6;
         if (id != -1) {
-            func_80088144(0x1E, id);
+            Sound_StopSE_80088144(0x1E, id);
         }
-        D_800F51E0.unk8 = 0;
+        D_800F51E0_gadgets.unk8 = 0;
         break;
     }
 

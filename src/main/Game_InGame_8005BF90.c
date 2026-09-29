@@ -49,7 +49,7 @@ extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern s32 D_800A8B38_demoPlaying;
 extern u8 D_800AFC40[];
-extern u32 D_800F51E0;
+extern u32 D_800F51E0_gadgets;
 extern void (*D_800B4E8C)(s32);
 extern void (*D_800B4E90)(s32);
 extern s32 D_800F5B50;
@@ -180,8 +180,8 @@ s32 Game_InGame_8005BF90(void) {
             } else {
                 Player_Update_800607E0();
             }
-            if (D_800F51E0 & 0xC) {
-                if (D_800F51E0 & 8) {
+            if (D_800F51E0_gadgets & 0xC) {
+                if (D_800F51E0_gadgets & 8) {
                     if (D_800EC410.unk8158 != 3) {
                         D_800B4E8C(0);
                         func_8009B7A8();

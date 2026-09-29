@@ -3,7 +3,9 @@
 extern void func_800A337C(s32);
 extern void func_800882E4(s16, s16);
 
-s32 func_80088144(s32 arg0, s32 arg1) {
+/* Stops voice `arg1` (as returned by Sound_PlaySE for sound `arg0`); a negative
+ * voice is ignored. */
+s32 Sound_StopSE_80088144(s32 arg0, s32 arg1) {
     s16 id;
 
     if (arg1 < 0) {

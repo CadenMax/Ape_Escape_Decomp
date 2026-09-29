@@ -41,7 +41,7 @@ extern Globals D_800EC410;
 
 extern s32 func_800879B8(s32, s32);
 extern s32 func_80087C0C(s32, s32, s32, ElemA *);
-extern s32 func_80088144(s32, s32);
+extern s32 Sound_StopSE_80088144(s32, s32);
 typedef struct { u8 pad0[0x12]; s16 y; u8 pad14[0x20-0x14]; } Entry;
 extern Entry *D_800B4E24;
 
@@ -105,7 +105,7 @@ s32 func_80140D60(Ctl *arg0) {
         }
     } else {
         if (arg0->unk16 >= 0) {
-            func_80088144(0x7F, arg0->unk16);
+            Sound_StopSE_80088144(0x7F, arg0->unk16);
             arg0->unk16 = -1;
         }
     }

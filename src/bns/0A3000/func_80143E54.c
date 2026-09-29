@@ -36,7 +36,7 @@ extern Entity *D_800EC410[];
 extern Slot *D_800B4E24;
 
 extern void func_80087AF8(s32, Entity *);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern s32 func_800879B8(s32, s32);
 extern void func_80094C4C(s32, Entity *, s16 *);
 
@@ -63,7 +63,7 @@ case1:
         ent->unk2 = ent->unk26 + arg0->unkA;
         if (arg0->unk16 >= 0) {
             func_80087AF8(0xC1, ent);
-            func_80088144(0xBF, arg0->unk16);
+            Sound_StopSE_80088144(0xBF, arg0->unk16);
             arg0->unk16 = -1;
         }
         goto tail;
@@ -76,7 +76,7 @@ case2:
         ent->unk2 = ent->unk26;
         if (arg0->unk16 >= 0) {
             func_80087AF8(0xC1, ent);
-            func_80088144(0xBF, arg0->unk16);
+            Sound_StopSE_80088144(0xBF, arg0->unk16);
             arg0->unk16 = -1;
         }
         goto tail;

@@ -16,7 +16,7 @@ typedef struct UnkEC2A0 {
 
 extern UnkEC2A0 D_800EC2A0_player;
 
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80087C7C(s32, s32, s32, s32);
 extern s32 func_800879B8(s32, s32);
 
@@ -27,7 +27,7 @@ s32 func_801417DC(Actor801417DC *arg0) {
     temp_a1 = arg0->unk16;
     if (temp_a1 >= 0) {
         if ((arg0->unkA < D_800EC2A0_player.unk28) || (D_800EC2A0_player.unk2C >= 0xE01)) {
-            func_80088144(0xB0, temp_a1);
+            Sound_StopSE_80088144(0xB0, temp_a1);
             arg0->unk16 = -1;
         } else if (D_800EC2A0_player.unk2C < 0x600) {
             func_80087C7C(0xB0, temp_a1, 0x800, 0x800);
@@ -40,7 +40,7 @@ s32 func_801417DC(Actor801417DC *arg0) {
     temp_a1_2 = arg0->unk14;
     if (temp_a1_2 >= 0) {
         if ((D_800EC2A0_player.unk2C >= 0xE00) || (D_800EC2A0_player.unk28 < -0xB00)) {
-            func_80088144(0x7C, temp_a1_2);
+            Sound_StopSE_80088144(0x7C, temp_a1_2);
             arg0->unk14 = -1;
         } else if (D_800EC2A0_player.unk2C < 0x600) {
             func_80087C7C(0x7C, temp_a1_2, 0x800, 0x800);

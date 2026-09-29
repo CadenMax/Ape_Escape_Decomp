@@ -42,7 +42,7 @@ typedef struct Struct800F51E0 {
 extern Struct800EC2C4 D_800EC2C4;
 extern u8 D_800EC2BC;
 extern Struct800EC410 D_800EC410;
-extern Struct800F51E0 D_800F51E0;
+extern Struct800F51E0 D_800F51E0_gadgets;
 extern u8 D_800E69D6;
 
 extern Vec3s16 *func_8007CE5C(void *, Vec3s16 *, s32);
@@ -57,20 +57,20 @@ void func_8007AAF8(void) {
     Struct800EC2A0 *p;
 
     mode = 1;
-    switch (D_800F51E0.unkA0) {
+    switch (D_800F51E0_gadgets.unkA0) {
     case 1:
-        if (D_800F51E0.unkA1 != 0) {
+        if (D_800F51E0_gadgets.unkA1 != 0) {
             mode = 2;
             if (D_800EC410.unk812C != 0x20 && D_800EC410.unk8128 != 0x13) {
-                D_800F51E0.unkA1--;
+                D_800F51E0_gadgets.unkA1--;
             }
         }
         break;
     case 2:
-        if (D_800F51E0.unkA2 != 0) {
+        if (D_800F51E0_gadgets.unkA2 != 0) {
             mode = 3;
             if (D_800EC410.unk812C != 0x20 && D_800EC410.unk8128 != 0x13) {
-                D_800F51E0.unkA2--;
+                D_800F51E0_gadgets.unkA2--;
             }
         }
         break;

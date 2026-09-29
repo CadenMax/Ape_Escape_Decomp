@@ -138,7 +138,7 @@ extern SVECTOR D_800F4BF0[];
 extern s32 D_800E7980_viewMatrix[];
 extern s32 D_800E7DC0[];
 extern s8 D_800EC392_heldGadget;
-extern St51E0 D_800F51E0;
+extern St51E0 D_800F51E0_gadgets;
 extern St5290 D_800F5290;
 extern s16 D_800F4E8E;
 extern s16 D_800EC388;
@@ -168,13 +168,13 @@ extern void func_8006E614(SVECTOR *, s32, s32, s32);
 extern void func_80015D78(s32, s32, s32, s32);
 extern u8 func_800463C4(s32, s32, s32);
 extern void func_80017CF4(Entry *, s32 *, void *);
-extern void func_8007A1E0(s32);
+extern void Gadget_StopSounds_8007A1E0(s32);
 extern s32 func_80068BDC(void);
 extern void func_800161E0(void *, void *, s32 *);
 extern void func_8007C678(void);
 extern void func_8007C72C(void);
 extern void func_80068C20(void);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_800987C0(void);
 extern void func_8009AE40(void);
 extern void func_800990CC(void);
@@ -301,10 +301,10 @@ void func_80063688(void) {
     }
 
     if (D_800E6990.unk32 == 1) {
-        if (D_800EC392_heldGadget == 4 && D_800F51E0.unk4 == 1) {
-            D_800F51E0.unk4 = 0;
-            D_800F51E0.unk8 = 0;
-            func_8007A1E0(4);
+        if (D_800EC392_heldGadget == 4 && D_800F51E0_gadgets.unk4 == 1) {
+            D_800F51E0_gadgets.unk4 = 0;
+            D_800F51E0_gadgets.unk8 = 0;
+            Gadget_StopSounds_8007A1E0(4);
         }
     } else if (func_80068BDC() != 0) {
         func_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
@@ -320,7 +320,7 @@ void func_80063688(void) {
     } else {
         r = &D_800F5290;
         if (r->unk18 != -1) {
-            func_80088144(r->unk1A, r->unk18);
+            Sound_StopSE_80088144(r->unk1A, r->unk18);
             r->unk18 = -1;
             r->unk1A = -1;
         }

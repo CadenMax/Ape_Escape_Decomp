@@ -27,14 +27,14 @@ typedef struct {
 } Cur;
 
 extern Game D_800EC410;
-extern State D_800F51E0;
+extern State D_800F51E0_gadgets;
 extern Cur D_800F5290;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800F5283;
 extern void func_8007CA38(void);
 extern void func_8007CA70(void);
 extern s32 func_8007B024(s32);
-extern void func_8007ACC4(s32, s32);
+extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void func_80081A10(void);
 
 void func_8007B1CC(void) {
@@ -46,11 +46,11 @@ void func_8007B1CC(void) {
     case 7:
     case 8:
         r = 0;
-        D_800F51E0.unk89 = -1;
-        D_800F51E0.unk8A = -1;
-        D_800F51E0.unk8B = 1;
-        D_800F51E0.unk88 = 0;
-        D_800F51E0.unkA4 = 3;
+        D_800F51E0_gadgets.unk89 = -1;
+        D_800F51E0_gadgets.unk8A = -1;
+        D_800F51E0_gadgets.unk8B = 1;
+        D_800F51E0_gadgets.unk88 = 0;
+        D_800F51E0_gadgets.unkA4 = 3;
         func_8007CA38();
         break;
     case 1:
@@ -63,14 +63,14 @@ void func_8007B1CC(void) {
             break;
         case 3:
             func_8007CA38();
-            D_800F51E0.unk88 = -1;
-            D_800F51E0.unk89 = -1;
-            D_800F51E0.unk8A = -1;
+            D_800F51E0_gadgets.unk88 = -1;
+            D_800F51E0_gadgets.unk89 = -1;
+            D_800F51E0_gadgets.unk8A = -1;
             if (D_800EC410.unk812E == 19) {
-                D_800F51E0.unk8B = -1;
+                D_800F51E0_gadgets.unk8B = -1;
                 r = 9;
             } else {
-                D_800F51E0.unk8B = 6;
+                D_800F51E0_gadgets.unk8B = 6;
                 r = 6;
             }
             break;
@@ -94,6 +94,6 @@ void func_8007B1CC(void) {
     D_800F5290.unk18 = -1;
     D_800F5290.unk1A = -1;
     D_800F5283 = 1;
-    func_8007ACC4(r, -1);
+    Gadget_Switch_8007ACC4(r, -1);
     func_80081A10();
 }

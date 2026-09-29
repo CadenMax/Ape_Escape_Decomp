@@ -27,7 +27,7 @@ typedef struct Globals {
 extern Globals D_800EC410;
 
 extern s32 func_800879B8(s32, s32);
-extern s32 func_80088144(s32, s32);
+extern s32 Sound_StopSE_80088144(s32, s32);
 
 s32 func_801413AC(Actor *arg0) {
     Slot *slot;
@@ -42,7 +42,7 @@ s32 func_801413AC(Actor *arg0) {
         if (slot->unk32 >= (arg0->unkC * 2) + 1) {
             slot->unk18 = (slot->unk18 & 0xFFF0) | 1;
             arg0->unk2 = 2;
-            func_80088144(0x7C, arg0->unk8);
+            Sound_StopSE_80088144(0x7C, arg0->unk8);
         }
     }
     return 0;

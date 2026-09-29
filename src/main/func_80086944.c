@@ -54,7 +54,7 @@ extern u8 D_800E69C8;
 extern s32 func_80087D64(SVECTOR *, s16, s16 *);
 extern s32 func_80087FB8(Unk800BF430 *, s16 *);
 extern s16 func_800879B8(s32, s16);
-extern void func_80088144(s16, s16);
+extern void Sound_StopSE_80088144(s16, s16);
 extern void func_800A3650(s16, s16, s16);
 extern void func_8008772C(void);
 
@@ -92,7 +92,7 @@ s32 func_80086944(void) {
                 if (e->unk12 == 0) {
                     continue;
                 }
-                func_80088144(e->unk0, e->unk2);
+                Sound_StopSE_80088144(e->unk0, e->unk2);
                 e->unk12 = 0;
                 e->unk2 = neg;
                 continue;
@@ -113,7 +113,7 @@ s32 func_80086944(void) {
                 if (e->unk12 == 0) {
                     continue;
                 }
-                func_80088144(e->unk0, e->unk2);
+                Sound_StopSE_80088144(e->unk0, e->unk2);
                 e->unk12 = 0;
                 e->unk2 = neg;
                 continue;
@@ -153,7 +153,7 @@ s32 func_80086944(void) {
                 if (e->unk12 == 0) {
                     continue;
                 }
-                func_80088144(e->unk0, e->unk2);
+                Sound_StopSE_80088144(e->unk0, e->unk2);
                 e->unk12 = 0;
                 e->unk2 = neg;
                 continue;

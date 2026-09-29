@@ -114,7 +114,7 @@ typedef struct {
 extern Gfx D_800EC410;
 extern Unk4E70 D_800F4E70;
 extern Cam D_800EC2A0_player;
-extern Unk51E0 D_800F51E0;
+extern Unk51E0 D_800F51E0_gadgets;
 extern Ent *D_800B4E84;
 extern s16 D_800F5234;
 extern Unk4E30 *D_800B4E30;
@@ -127,7 +127,7 @@ extern s16 D_800EC3A0;
 
 extern void func_8004B5B0(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8007ACC4(s32, s32);
+extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void func_8006BFE4(void);
 extern void func_80064268(s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -171,9 +171,9 @@ void func_8007B3D4(s32 arg0) {
         D_800EC2A0_player.unk30 = 0;
         D_800EC2A0_player.unk34 = 0;
         D_800EC2A0_player.unk38 = 0;
-        if (D_800EC2A0_player.unkF2 == 4 && D_800F51E0.unk4 != 0) {
-            D_800F51E0.unk4 = 0;
-            D_800F51E0.unk8 = 0;
+        if (D_800EC2A0_player.unkF2 == 4 && D_800F51E0_gadgets.unk4 != 0) {
+            D_800F51E0_gadgets.unk4 = 0;
+            D_800F51E0_gadgets.unk8 = 0;
         }
         return;
     }
@@ -198,7 +198,7 @@ void func_8007B3D4(s32 arg0) {
             if (D_800EC410.unk812E != 0x52) {
                 Sound_PlaySE_800878D0(0xAC);
             }
-            func_8007ACC4(9, c4->unkF2);
+            Gadget_Switch_8007ACC4(9, c4->unkF2);
             func_8006BFE4();
             break;
         case 3:
@@ -214,7 +214,7 @@ void func_8007B3D4(s32 arg0) {
             c5->unk38 = 0;
             D_800EC410.unk8158 = 3;
             Sound_PlaySE_800878D0(0xAF);
-            func_8007ACC4(9, c5->unkF2);
+            Gadget_Switch_8007ACC4(9, c5->unkF2);
             break;
         case 8:
             D_800EC410.unk8158 = 8;
@@ -246,7 +246,7 @@ void func_8007B3D4(s32 arg0) {
             D_800EC410.unk8158 = arg0;
             c9 = &D_800EC2A0_player;
             D_800B4E30->unk84 = c9->unkF2;
-            func_8007ACC4(9, c9->unkF2);
+            Gadget_Switch_8007ACC4(9, c9->unkF2);
             c9->unk5E = 0x80;
             c9->unk5C = 0;
             if (D_800E6990.unk46 == 1) {
@@ -321,7 +321,7 @@ void func_8007B3D4(s32 arg0) {
         if (D_800E69D6 == 1) {
             func_8004B530();
         }
-        func_8007ACC4(c16->unkF3, c16->unkF2);
+        Gadget_Switch_8007ACC4(c16->unkF3, c16->unkF2);
         break;
     case 3:
         D_800EC410.unk8158 = arg0;
@@ -341,7 +341,7 @@ void func_8007B3D4(s32 arg0) {
         c17->unk28 -= 2;
         c17->unk60.vx = -c17->unk60.vx;
         c17->unk60.vz = -c17->unk60.vz;
-        func_8007ACC4(c17->unkF3, c17->unkF2);
+        Gadget_Switch_8007ACC4(c17->unkF3, c17->unkF2);
         break;
     case 8:
         switch (arg0) {
@@ -373,7 +373,7 @@ void func_8007B3D4(s32 arg0) {
         break;
     case 10:
         D_800EC410.unk8158 = arg0;
-        func_8007ACC4(D_800B4E30->unk84, -1);
+        Gadget_Switch_8007ACC4(D_800B4E30->unk84, -1);
         func_8008C144((void *)D_800B4E30->unk80);
         func_8008C144(D_800B4E30);
         func_80032AFC(0);

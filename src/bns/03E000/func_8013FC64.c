@@ -50,7 +50,7 @@ extern u8 D_80141240[];
 extern s32 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
 extern void func_8006974C(s32, SVECTOR *, void *, s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_8002FCE0(SVECTOR *, s32);
 
 #define RAND0() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 8)
@@ -112,7 +112,7 @@ s32 func_8013FC64(Ctrl *c) {
             spd = 0;
             c->unk6 = 0;
             c->state = 0;
-            func_80088144(0xAD, D_801413E8);
+            Sound_StopSE_80088144(0xAD, D_801413E8);
             D_801413E8 = -1;
             break;
         }

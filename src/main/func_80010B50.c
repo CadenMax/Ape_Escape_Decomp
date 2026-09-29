@@ -18,7 +18,7 @@ extern u8 D_800E55C0_monkeys[];
 extern u8 D_800E6A20[];
 extern u8 D_800E6990[];
 extern u8 D_800E6980[];
-extern u8 D_800F51E0[];
+extern u8 D_800F51E0_gadgets[];
 extern u8 D_800EC2A0_player[];
 
 s32 func_80010B50(s32 arg0) {
@@ -47,6 +47,6 @@ s32 func_80010B50(s32 arg0) {
     }
     func_80032728(D_800E6990, 0x1F);
     func_80032728(D_800E6980, 4);
-    func_80032728(D_800F51E0, 0x2A);
+    func_80032728(D_800F51E0_gadgets, 0x2A);
     return 0;
 }

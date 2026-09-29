@@ -37,7 +37,7 @@ extern Foo D_800EC410;
 extern void func_8004D3BC(s32);
 extern s32 func_800879B8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 
 s32 func_80141C38(Actor *p) {
     s16 idx;
@@ -70,7 +70,7 @@ s32 func_80141C38(Actor *p) {
         tmr = p->unk6 + 1;
         p->unk6 = tmr;
         if (tmr >= 0x59) {
-            func_80088144(0x7C, p->unk16);
+            Sound_StopSE_80088144(0x7C, p->unk16);
             p->unk2 = 2;
         }
     }

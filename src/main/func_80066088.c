@@ -7,14 +7,14 @@ typedef struct {
     s16 adjustment;
 } State;
 
-extern State D_800F51E0;
+extern State D_800F51E0_gadgets;
 extern s32 func_80065138(void);
 
 void func_80066088(void) {
-    if (func_80065138() && D_800F51E0.threshold < 8192) {
+    if (func_80065138() && D_800F51E0_gadgets.threshold < 8192) {
         s16 value = *(s16 *)0x1F800078;
 
-        D_800F51E0.adjustment = -64;
-        D_800F51E0.accumulated += __builtin_abs(value);
+        D_800F51E0_gadgets.adjustment = -64;
+        D_800F51E0_gadgets.accumulated += __builtin_abs(value);
     }
 }

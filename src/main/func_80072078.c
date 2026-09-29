@@ -20,7 +20,7 @@ extern Struct800BBE60 *D_800B21B8;
 extern Struct800BBE60 *D_800B21BC;
 extern s16 D_800F5B38;
 
-extern void func_80088144(s32, s16);
+extern void Sound_StopSE_80088144(s32, s16);
 
 s32 func_80072078(void *arg0) {
     Struct800BBE60 *found;
@@ -42,7 +42,7 @@ s32 func_80072078(void *arg0) {
     if (found->unk0 == 2) {
         D_800F5B38 = -1;
         if (D_800B21B0.unk2 != 0) {
-            func_80088144(0x16, D_800B21B0.unk0);
+            Sound_StopSE_80088144(0x16, D_800B21B0.unk0);
             D_800B21B0.unk2 = 0;
         }
     }

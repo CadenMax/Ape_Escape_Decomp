@@ -64,7 +64,7 @@ extern s16 D_800EC2F8;
 extern s32 D_80144630;
 extern s32 func_800879B8(s32, s32);
 extern s32 func_80094B28(s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80094C4C(s32, Entry38 *, s16 *);
 
 s32 func_8013E774(Arg *arg0) {
@@ -92,7 +92,7 @@ s32 func_8013E774(Arg *arg0) {
     } else if (arg0->unk2 != 4) {
         arg0->unk2 = 3;
         if (D_80144630 >= 0) {
-            func_80088144(0xB1, D_80144630);
+            Sound_StopSE_80088144(0xB1, D_80144630);
             D_80144630 = -1;
         }
     }
@@ -105,7 +105,7 @@ s32 func_8013E774(Arg *arg0) {
         if (th->unk2 < th->unk26) {
             th->unk2 = th->unk26;
             if (D_80144630 >= 0) {
-                func_80088144(0xB1, D_80144630);
+                Sound_StopSE_80088144(0xB1, D_80144630);
                 D_80144630 = -1;
             }
         }
@@ -117,7 +117,7 @@ s32 func_8013E774(Arg *arg0) {
         if (th->unk26 + arg0->unkA < th->unk2) {
             th->unk2 = th->unk26 + arg0->unkA;
             if (D_80144630 >= 0) {
-                func_80088144(0xB1, D_80144630);
+                Sound_StopSE_80088144(0xB1, D_80144630);
                 D_80144630 = -1;
             }
         }
@@ -133,7 +133,7 @@ s32 func_8013E774(Arg *arg0) {
         if (th->unk2 < th->unk26) {
             th->unk2 = th->unk26;
             if (D_80144630 >= 0) {
-                func_80088144(0xB1, D_80144630);
+                Sound_StopSE_80088144(0xB1, D_80144630);
                 D_80144630 = -1;
             }
         }

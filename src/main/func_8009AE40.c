@@ -73,7 +73,7 @@ typedef struct {
 extern GfxCtx D_800EC410;
 extern Pad D_800E53E0;
 extern u16 D_800EC2FE;
-extern Cam D_800F51E0;
+extern Cam D_800F51E0_gadgets;
 extern u8 D_800E69D6;
 extern Obj D_800EC150;
 extern MATRIX D_800E9F00;
@@ -86,7 +86,7 @@ extern SVECTOR D_800F51E4;
 extern SVECTOR D_800F51EC;
 extern SVECTOR D_800F51F4;
 
-extern void func_8007ACC4(s32, s32);
+extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void func_8007A38C(void);
 extern void func_8007A364(void);
 extern void func_800161E0(void *, void *, void *);
@@ -104,10 +104,10 @@ void func_8009AE40(void) {
     LineG3 *p;
 
     if (D_800EC410.buf[1].unk4062 != 0xB && (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x400)) {
-        func_8007ACC4(3, 3);
+        Gadget_Switch_8007ACC4(3, 3);
     }
     if (D_800EC2FE == 0x83) {
-        if (D_800F51E0.unkA0 + 1 == 3 && D_800F51E0.unkA2 != 0) {
+        if (D_800F51E0_gadgets.unkA0 + 1 == 3 && D_800F51E0_gadgets.unkA2 != 0) {
             func_8007A38C();
         }
     } else {
@@ -125,23 +125,23 @@ void func_8009AE40(void) {
     gte_rtv0tr();
     gte_ReadIR1(ax);
     gte_ReadIR2(ay);
-    D_800F51E0.a.vx = ax;
+    D_800F51E0_gadgets.a.vx = ax;
     gte_ReadIR3(ax);
-    D_800F51E0.a.vy = ay;
-    D_800F51E0.a.vz = ax;
+    D_800F51E0_gadgets.a.vy = ay;
+    D_800F51E0_gadgets.a.vz = ax;
     gte_ldv0(D_800EC150.unkC + 0x28);
     gte_rtv0tr();
     gte_ReadIR1(bx);
     gte_ReadIR2(by);
-    D_800F51E0.b.vx = bx;
+    D_800F51E0_gadgets.b.vx = bx;
     gte_ReadIR3(bx);
-    D_800F51E0.b.vy = by;
-    D_800F51E0.b.vz = bx;
-    if (D_800F51E0.flag == 0) {
-        D_800F51E0.c.vy = (D_800F51E0.b.vy + D_800F51E0.a.vy) >> one;
-        D_800F51E0.c.vz = (D_800F51E0.b.vz + D_800F51E0.a.vz) >> one;
-        D_800F51E0.flag = one;
-        D_800F51E0.c.vx = (D_800F51E0.b.vx + D_800F51E0.a.vx) >> one;
+    D_800F51E0_gadgets.b.vy = by;
+    D_800F51E0_gadgets.b.vz = bx;
+    if (D_800F51E0_gadgets.flag == 0) {
+        D_800F51E0_gadgets.c.vy = (D_800F51E0_gadgets.b.vy + D_800F51E0_gadgets.a.vy) >> one;
+        D_800F51E0_gadgets.c.vz = (D_800F51E0_gadgets.b.vz + D_800F51E0_gadgets.a.vz) >> one;
+        D_800F51E0_gadgets.flag = one;
+        D_800F51E0_gadgets.c.vx = (D_800F51E0_gadgets.b.vx + D_800F51E0_gadgets.a.vx) >> one;
     } else {
         switch (D_800EC2A0_player.unk5E) {
         case 0x81:
@@ -155,15 +155,15 @@ void func_8009AE40(void) {
             gte_rtv0tr();
             gte_ReadIR1(a);
             gte_ReadIR2(b);
-            D_800F51E0.c.vx = a;
+            D_800F51E0_gadgets.c.vx = a;
             gte_ReadIR3(a);
-            D_800F51E0.c.vy = b;
-            D_800F51E0.c.vz = a;
+            D_800F51E0_gadgets.c.vy = b;
+            D_800F51E0_gadgets.c.vz = a;
             break;
         default:
-            D_800F51E0.c.vx = (D_800F51E0.c.vx + ((D_800F51E0.b.vx + D_800F51E0.a.vx) >> 1)) >> 1;
-            D_800F51E0.c.vy = (D_800F51E0.c.vy + ((D_800F51E0.b.vy + 0x40 + D_800F51E0.a.vy) >> 1)) >> 1;
-            D_800F51E0.c.vz = (D_800F51E0.c.vz + ((D_800F51E0.b.vz + D_800F51E0.a.vz) >> 1)) >> 1;
+            D_800F51E0_gadgets.c.vx = (D_800F51E0_gadgets.c.vx + ((D_800F51E0_gadgets.b.vx + D_800F51E0_gadgets.a.vx) >> 1)) >> 1;
+            D_800F51E0_gadgets.c.vy = (D_800F51E0_gadgets.c.vy + ((D_800F51E0_gadgets.b.vy + 0x40 + D_800F51E0_gadgets.a.vy) >> 1)) >> 1;
+            D_800F51E0_gadgets.c.vz = (D_800F51E0_gadgets.c.vz + ((D_800F51E0_gadgets.b.vz + D_800F51E0_gadgets.a.vz) >> 1)) >> 1;
             break;
         }
         D_800F5204 = 1;

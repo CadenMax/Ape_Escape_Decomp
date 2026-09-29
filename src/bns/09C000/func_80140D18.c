@@ -58,7 +58,7 @@ extern s16 D_801434C8[2];
 
 extern s32 func_800879B8(s32, s32);
 extern s32 func_80088590(s32, s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_801402D8(Sub *);
 extern void func_801402F8(void);
 extern void func_8007B3D4(s32);
@@ -99,7 +99,7 @@ s32 func_80140D18(Ent *e) {
     case 1:
         e->unk6 = e->unk6 + 1;
         if ((s16)e->unk6 >= 0x21) {
-            func_80088144(0xAC, D_801434C8[0]);
+            Sound_StopSE_80088144(0xAC, D_801434C8[0]);
             D_801434C8[1] = 0;
             D_801434C8[0] = -1;
             e->unk2 = 2;

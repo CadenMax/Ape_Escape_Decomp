@@ -39,7 +39,7 @@ extern u16 D_800AE9D0;
 extern Plr D_800EC2A0_player;
 extern s16 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80069918(s32, SVECTOR *);
 extern u32 func_800303E0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -117,7 +117,7 @@ s32 func_801409B0(Ent *ent) {
             ent->timer = 0;
             ent->state = 0;
             ent->unk14 = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 7) * 30;
-            func_80088144(0xB2, ent->unk12);
+            Sound_StopSE_80088144(0xB2, ent->unk12);
             break;
         }
         func_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);

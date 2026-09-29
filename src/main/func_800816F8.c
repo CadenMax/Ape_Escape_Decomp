@@ -49,7 +49,7 @@ typedef struct {
 extern Gfx D_800EC410;
 extern Spr *D_800EC414;
 extern Unk800EC2A0 D_800EC2A0_player;
-extern Unk800F51E0 D_800F51E0;
+extern Unk800F51E0 D_800F51E0_gadgets;
 extern Pos D_800B2314[];
 extern Icon D_800B2334[];
 extern s32 func_80068BDC(void);
@@ -83,21 +83,21 @@ void func_800816F8(void) {
     cx = 0;
     cy = 0;
     for (i = 0; i < 4; i++) {
-        if (D_800F51E0.unk88[i] != -1) {
+        if (D_800F51E0_gadgets.unk88[i] != -1) {
             p->mode = 0xE100021E;
             p->len = 5;
             p->code = 0x65;
-            p->clut = D_800B2334[D_800F51E0.unk88[i]].clut;
+            p->clut = D_800B2334[D_800F51E0_gadgets.unk88[i]].clut;
             p->x = D_800B2314[i].x - 0x10;
             d = -0x11;
-            if (D_800F51E0.unk88[i] == sel) {
+            if (D_800F51E0_gadgets.unk88[i] == sel) {
                 d = -0xE;
             }
             p->y = D_800B2314[i].y + d;
             p->w = 0x20;
             p->h = 0x20;
-            p->u = D_800B2334[D_800F51E0.unk88[i]].u;
-            p->v = D_800B2334[D_800F51E0.unk88[i]].v;
+            p->u = D_800B2334[D_800F51E0_gadgets.unk88[i]].u;
+            p->v = D_800B2334[D_800F51E0_gadgets.unk88[i]].v;
             addPrim24(ot, p);
             p++;
         }
@@ -110,28 +110,28 @@ void func_800816F8(void) {
         p->w = 0x20;
         p->h = 0x20;
         p->v = (i / 2) * 32 + 0x40;
-        if (D_800F51E0.unk88[i] == sel) {
+        if (D_800F51E0_gadgets.unk88[i] == sel) {
             p->u = ((i % 2) << 6) + 0x20;
         } else {
             p->u = (i % 2) << 6;
         }
         addPrim24(ot, p);
         p++;
-        if (D_800F51E0.unk88[i] == sel) {
+        if (D_800F51E0_gadgets.unk88[i] == sel) {
             cx = D_800B2314[i].x - 0x18;
             cy = D_800B2314[i].y - 0x17;
         }
     }
     if (cx != 0 && cy != 0) {
-        cx = (D_800F51E0.unk94 + cx) >> 1;
-        cy = (D_800F51E0.unk96 + cy) >> 1;
+        cx = (D_800F51E0_gadgets.unk94 + cx) >> 1;
+        cy = (D_800F51E0_gadgets.unk96 + cy) >> 1;
         p->len = 5;
         p->mode = 0xE100023D;
         p->code = 0x67;
         p->x = cx;
         p->y = cy;
-        D_800F51E0.unk94 = cx;
-        D_800F51E0.unk96 = cy;
+        D_800F51E0_gadgets.unk94 = cx;
+        D_800F51E0_gadgets.unk96 = cy;
         *(u16 *)&p->u = 0x50C0;
         *(u32 *)&p->w = 0x300030;
         p->clut = 0x363F;

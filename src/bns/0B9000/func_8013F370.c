@@ -60,7 +60,7 @@ extern void func_8006F2D4(SVec *, SVec *, s32);
 extern s32 func_80046638(s32, s32, s32);
 extern s16 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 
 s32 func_8013F370(Ctrl *p) {
     Unk56 *sp;
@@ -103,7 +103,7 @@ s32 func_8013F370(Ctrl *p) {
             func_80087C0C(0x66, p->unk16, 0x1000, &st);
         }
     } else if (p->unk16 >= 0) {
-        func_80088144(0x66, p->unk16);
+        Sound_StopSE_80088144(0x66, p->unk16);
         p->unk16 = -1;
     }
     return 0;

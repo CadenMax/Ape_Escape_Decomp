@@ -27,7 +27,7 @@ extern s32 D_800B2218;
 
 extern void func_80087AF8(s32, Vec16_3 *);
 extern s32 func_800879B8(s16, s16);
-extern void func_80088144(s32, s16);
+extern void Sound_StopSE_80088144(s32, s16);
 extern void func_80087C0C(s32, s16, s32, Vec16_3 *);
 extern void func_80087D00(s32, s16, s16);
 
@@ -48,7 +48,7 @@ s32 func_80072A74(Struct80072A74 *arg0) {
     }
     if ((s16) (dx + dz) < 3) {
         if (D_800B21B0.unk2 != 0) {
-            func_80088144(0x16, D_800B21B0.unk0);
+            Sound_StopSE_80088144(0x16, D_800B21B0.unk0);
             sp10.x = arg0->unk0;
             sp10.y = arg0->unk4;
             sp10.z = arg0->unk8;

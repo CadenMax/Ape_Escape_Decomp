@@ -8,10 +8,10 @@ typedef struct Unk8013E034 {
 } Unk8013E034;
 
 extern s32 D_80142728;
-extern s32 func_80088144(Unk8013E034 *arg0, s32 arg1);
+extern s32 Sound_StopSE_80088144(Unk8013E034 *arg0, s32 arg1);
 
 s32 func_8013DF60(Unk8013E034 *arg0) {
     if (D_80142728 != -1) {
-        func_80088144(arg0, D_80142728);
+        Sound_StopSE_80088144(arg0, D_80142728);
     }
 }

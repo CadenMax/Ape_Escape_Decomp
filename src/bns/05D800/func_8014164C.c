@@ -37,7 +37,7 @@ extern Glob D_800EC410;
 extern s16 D_800EC2F8;
 
 extern s32 func_800879B8(s32, s32);
-extern void func_80088144(s32, s32);
+extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80087C0C(s32, s32, s32, Ent *);
 
 s32 func_8014164C(Obj *arg0) {
@@ -65,7 +65,7 @@ s32 func_8014164C(Obj *arg0) {
         if (ent->unk32 >= ((arg0->unkC * 2) + 1)) {
             ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
             arg0->state = 2;
-            func_80088144(0xB5, arg0->unk8);
+            Sound_StopSE_80088144(0xB5, arg0->unk8);
             arg0->unk6 = (D_800EC2F8 == arg0->index);
         } else {
             func_80087C0C(0xB5, arg0->unk8, 0x1000, ent);
@@ -88,7 +88,7 @@ s32 func_8014164C(Obj *arg0) {
         if (ent->unk32 == 1) {
             ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
             arg0->state = 0;
-            func_80088144(0xB5, arg0->unk8);
+            Sound_StopSE_80088144(0xB5, arg0->unk8);
             arg0->unk6 = (D_800EC2F8 == arg0->index);
         } else {
             func_80087C0C(0xB5, arg0->unk8, 0x1000, ent);
