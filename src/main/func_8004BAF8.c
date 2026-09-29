@@ -26,14 +26,14 @@ typedef struct Unk800E6990 {
     Unk28 *unk5C;
 } Unk800E6990;
 
-extern Unk8004BAF8 *D_800B4E00;
+extern Unk8004BAF8 *D_800B4E00_cameras;
 extern Unk800E6990 D_800E6990_cameraCtl;
 
 void func_8004BAF8(s32 arg0, s32 arg1, s8 arg2, s32 arg3) {
     Unk8004BAF8 *p;
     s32 var;
 
-    p = &D_800B4E00[arg0];
+    p = &D_800B4E00_cameras[arg0];
     p->unk8E = arg2;
     p->unk8A = 0;
     p->unk88 = 0;

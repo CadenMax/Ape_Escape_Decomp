@@ -54,7 +54,7 @@ typedef struct Actor {
 extern StructB8D80 D_800B8D80;
 extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
-extern Actor *D_800B4E00;
+extern Actor *D_800B4E00_cameras;
 extern u8 D_800E69A8;
 
 extern void func_800A3820(void *, s32, s32);
@@ -83,13 +83,13 @@ void func_8004D42C(void) {
                     D_800B8D80.unk22 = 0;
                 } else {
                     D_800EC410.unk8100 = 0;
-                    func_80048D30((Actor *)((u8 *)D_800B4E00 + D_800E69A8 * 176), (u16 *)&sp18, 0x333);
+                    func_80048D30((Actor *)((u8 *)D_800B4E00_cameras + D_800E69A8 * 176), (u16 *)&sp18, 0x333);
                     func_8005DD48();
                     return;
                 }
             } else if (D_800B8D80.unk24 == 0) {
                 D_800EC410.unk8100 = 0;
-                func_80048D30((Actor *)((u8 *)D_800B4E00 + D_800E69A8 * 176), (u16 *)&sp18, 0x333);
+                func_80048D30((Actor *)((u8 *)D_800B4E00_cameras + D_800E69A8 * 176), (u16 *)&sp18, 0x333);
                 return;
             }
         }

@@ -13,10 +13,10 @@ typedef struct {
 } UnkStruct_800E6990;
 
 extern UnkStruct_800E6990 D_800E6990_cameraCtl;
-extern UnkStruct_800B4E00 *D_800B4E00;
+extern UnkStruct_800B4E00 *D_800B4E00_cameras;
 
 void func_80046DCC(s32 arg0) {
     D_800E6990_cameraCtl.unk4 = arg0;
-    D_800E6990_cameraCtl.unk6 = D_800B4E00[arg0].unk0;
-    D_800E6990_cameraCtl.unk8 = &D_800B4E00[arg0];
+    D_800E6990_cameraCtl.unk6 = D_800B4E00_cameras[arg0].unk0;
+    D_800E6990_cameraCtl.unk8 = &D_800B4E00_cameras[arg0];
 }

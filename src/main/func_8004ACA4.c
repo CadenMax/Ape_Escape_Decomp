@@ -69,7 +69,7 @@ extern Struct800E6990 D_800E6990_cameraCtl;
 extern Struct800E53E0 D_800E53E0;
 extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800EC410 D_800EC410;
-extern Actor *D_800B4E00;
+extern Actor *D_800B4E00_cameras;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80048D30(Actor *, u16 *, s32);
@@ -156,7 +156,7 @@ void func_8004ACA4(Actor *actor) {
     func_80047484(actor, 4, 3, 4);
 
     D_800E6990_cameraCtl.unk33 = 0;
-    func_80048D30(&D_800B4E00[D_800E6990_cameraCtl.unk18], &sp->unk10, 0x333);
+    func_80048D30(&D_800B4E00_cameras[D_800E6990_cameraCtl.unk18], &sp->unk10, 0x333);
 
     if (D_800EC410.unk8158 == 1) {
         func_8004B5B0(2, actor);

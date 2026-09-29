@@ -23,7 +23,7 @@ typedef struct Unk800E6990 {
     u16 unk2;
 } Unk800E6990;
 
-extern UnkB4E00 *D_800B4E00;
+extern UnkB4E00 *D_800B4E00_cameras;
 extern Unk800E6990 D_800E6990_cameraCtl;
 
 extern void func_80047124(UnkB4E00 *, s32);
@@ -32,7 +32,7 @@ s32 func_80047204(s32 arg0, Vec4s *arg1) {
     UnkB4E00 *base;
     s32 i;
 
-    base = D_800B4E00;
+    base = D_800B4E00_cameras;
     for (i = 0; i < 12; i++) {
         if (base[i].unk0 == 0) {
             base[i].unk0 = arg0;

@@ -55,7 +55,7 @@ extern Unk800E53E0 D_800E53E0;
 extern Unk800E6990 D_800E6990_cameraCtl;
 extern Unk800EC2A0 D_800EC2A0_player;
 extern Unk800EC410 D_800EC410;
-extern Entity *D_800B4E00;
+extern Entity *D_800B4E00_cameras;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80048768(void);
@@ -136,7 +136,7 @@ void func_80048474(Actor *arg0) {
             } else if (D_800E6990_cameraCtl.unk32 != 1 && D_800E6990_cameraCtl.unk3E == 0 &&
                        D_800E6990_cameraCtl.unk41 == 0 && D_800EC410.unk8158 != 1 &&
                        func_8005DCA8() != 0) {
-                ent = &D_800B4E00[D_800E6990_cameraCtl.unk18];
+                ent = &D_800B4E00_cameras[D_800E6990_cameraCtl.unk18];
                 if (ent->unk32 < 0xF) {
                     func_80047674(ent);
                     ent->unk81 = 0;

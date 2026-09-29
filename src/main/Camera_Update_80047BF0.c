@@ -25,7 +25,7 @@ typedef struct {
 
 extern Unk800E6990 D_800E6990_cameraCtl;
 extern SVECTOR D_800E69A0;
-extern Actor *D_800B4E00;
+extern Actor *D_800B4E00_cameras;
 extern SVECTOR D_800F4670_cameraEye[2];
 extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800EC3F0[];
@@ -46,7 +46,12 @@ extern void func_8004CED4(void);
 extern void Camera_LookAt_80046690(SVECTOR *, SVECTOR *, void *, void *, s32);
 extern void func_80046A98(void);
 
-void func_80047BF0(void) {
+// Per-frame camera update (Game_InGame). D_800B4E00_cameras holds 12 camera
+// actors: types 4 and 5 run camera scripts (CameraScript_Run, event cameras),
+// type 1 goes to func_800482E0, type 2 to func_80048474 (handles the shoulder
+// buttons; Slingshot / radar aware), type 3 to func_8004877C. It then produces the
+// final D_800F4670_cameraEye / D_800F4678_cameraAt.
+void Camera_Update_80047BF0(void) {
     Actor *p;
     s32 i;
     s16 dx, dy, dz;
@@ -60,7 +65,7 @@ void func_80047BF0(void) {
     }
     func_80046E08();
     i = 11;
-    p = D_800B4E00;
+    p = D_800B4E00_cameras;
     D_800E6990_cameraCtl.unk47 = 0;
     for (; i >= 0; i--, p++) {
         if ((u32)(p->type - 4) < 2) {
@@ -69,7 +74,7 @@ void func_80047BF0(void) {
         }
     }
     i = 11;
-    p = D_800B4E00;
+    p = D_800B4E00_cameras;
     for (; i >= 0; i--, p++) {
         if (p->type != 0) {
             switch (p->type) {

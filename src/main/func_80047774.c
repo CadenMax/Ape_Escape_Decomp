@@ -78,7 +78,7 @@ typedef struct {
 extern Unk800E6990 D_800E6990_cameraCtl;
 extern UnkEC410 D_800EC410;
 extern Hdr D_800AF200;
-extern u8 *D_800B4E00;
+extern u8 *D_800B4E00_cameras;
 extern s32 D_800B4E04;
 extern s32 D_800A4DA0;
 extern SVECTOR D_800F4670_cameraEye[2];
@@ -209,9 +209,9 @@ void func_80047774(void) {
         }
     }
     D_800E6990_cameraCtl.unk2 = 0;
-    D_800B4E00 = func_8008C298(0x840);
+    D_800B4E00_cameras = func_8008C298(0x840);
     for (k = 0; k < 12; k++) {
-        D_800B4E00[k * 0xB0] = 0;
+        D_800B4E00_cameras[k * 0xB0] = 0;
     }
     sv = D_800EC410.unk8260;
     e2 = D_800E6990_cameraCtl.entries;

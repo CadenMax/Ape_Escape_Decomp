@@ -29,13 +29,13 @@ typedef struct Unk6990 {
     UnkSlot *unk4C;
 } Unk6990;
 
-extern Unk4E00 *D_800B4E00;
+extern Unk4E00 *D_800B4E00_cameras;
 extern Unk6990 D_800E6990_cameraCtl;
 
 void func_800472B0(s32 arg0) {
     Unk4E00 *p;
 
-    p = &D_800B4E00[arg0];
+    p = &D_800B4E00_cameras[arg0];
     if (D_800E6990_cameraCtl.unk41 != 0) {
         D_800E6990_cameraCtl.unk41 = 0;
     }

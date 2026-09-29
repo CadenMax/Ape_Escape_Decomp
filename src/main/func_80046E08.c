@@ -65,7 +65,7 @@ typedef struct {
 } StructEC410;
 
 extern Struct6990 D_800E6990_cameraCtl;
-extern Entity *D_800B4E00;
+extern Entity *D_800B4E00_cameras;
 extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern void func_80046DCC(s32);
@@ -87,7 +87,7 @@ void func_80046E08(void) {
     if (D_800E6990_cameraCtl.unk1B != 0xFF) {
         var_s1 = D_800E6990_cameraCtl.unk1B;
         var_s2 = 4;
-        if (D_800B4E00[var_s1].unk8E == 1) {
+        if (D_800B4E00_cameras[var_s1].unk8E == 1) {
             var_s2 = 5;
         }
     }
@@ -118,8 +118,8 @@ void func_80046E08(void) {
     } else if (var_s2 == 3 || D_800E6990_cameraCtl.unkF == 3) {
         var_s3 = 3;
     } else if (var_s2 == 5) {
-        other = &D_800B4E00[cur];
-        ent = &D_800B4E00[var_s1];
+        other = &D_800B4E00_cameras[cur];
+        ent = &D_800B4E00_cameras[var_s1];
         if (ent->unk33 != 0) {
             var_s3 = 3;
         } else {

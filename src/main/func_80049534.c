@@ -44,7 +44,7 @@ typedef struct {
 } UnkEC410;
 
 extern u8 D_800E69A8;
-extern UnkB4E00 *D_800B4E00;
+extern UnkB4E00 *D_800B4E00_cameras;
 extern UnkEC2A0 D_800EC2A0_player;
 extern UnkEC410 D_800EC410;
 
@@ -55,7 +55,7 @@ void func_80049534(void) {
     UnkVec4s sp10;
     UnkB4E00 *p;
 
-    p = &D_800B4E00[D_800E69A8];
+    p = &D_800B4E00_cameras[D_800E69A8];
     p->unk33 = 1;
     p->unk32 = 0;
     p->unkA = D_800EC410.unk8260;

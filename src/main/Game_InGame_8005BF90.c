@@ -70,7 +70,7 @@ extern void func_8009B8DC(void);
 extern void func_8008C470(void);
 extern s32 func_80079B70(void);
 extern void func_8008231C(void *, s32, s32, s32);
-extern void func_80047BF0(void);
+extern void Camera_Update_80047BF0(void);
 extern void func_80015D78(s32, s32, s32, s32);
 extern void func_80063688(void);
 extern void Player_Update_800607E0(void);
@@ -173,7 +173,7 @@ s32 Game_InGame_8005BF90(void) {
             if (D_800A8B38_demoPlaying != 0 && (D_800EC410.unk0 & 0x10)) {
                 func_8008231C(D_800AFC40, 0x12C, 0xD2, 2);
             }
-            func_80047BF0();
+            Camera_Update_80047BF0();
             func_80015D78(1, 0, 0, 0);
             if (D_800EC410.unk8100 & 1) {
                 func_80063688();
