@@ -29,7 +29,7 @@ typedef struct {
 extern UnkEC410 D_800EC410;
 extern s32 D_800AEC3C;
 extern u32 D_800AEC40;
-extern s16 D_800AEC46;
+extern s16 D_800AEC46_aliveMonkeys;
 extern s16 D_800AECF0;
 extern s16 D_800AECF2;
 extern u8 D_800B4DB4;
@@ -76,10 +76,10 @@ s32 Monkeys_Update_80042E38(void) {
         Monkeys_UpdateNear_80042B88();
         func_8003A354();
         func_800337E4();
-        if (D_800AECF0 != D_800EC410.unk818C || D_800AECF2 != D_800AEC46 || D_800AEC40 % 30 == 0) {
+        if (D_800AECF0 != D_800EC410.unk818C || D_800AECF2 != D_800AEC46_aliveMonkeys || D_800AEC40 % 30 == 0) {
             Monkeys_SelectNearest_800426E4();
         }
         D_800AECF0 = D_800EC410.unk818C;
-        D_800AECF2 = D_800AEC46;
+        D_800AECF2 = D_800AEC46_aliveMonkeys;
     }
 }

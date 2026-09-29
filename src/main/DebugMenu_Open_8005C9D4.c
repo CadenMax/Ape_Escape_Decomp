@@ -12,7 +12,9 @@ extern s32 D_800B0254;
 
 // Opens the developer menu: D_800B00EC_debugMenuMain (KAKERU, MON xN, MON PRM,
 // MON COL, ZAKO, SOUND, COLTEST, RESET) and a "PAUSE" window. Nothing calls it
-// in the retail build, and the item value pointers are all 0.
+// in the retail build. The item value pointers are 0 in the EXE but filled in at
+// runtime; forcing a call in PCSX-Redux (control.py debug-menu) shows live
+// values, e.g. Spike's GRAVT 173 and RUNSP 1010 at 0x800EC0D4 / 0x800EC0F4.
 void DebugMenu_Open_8005C9D4(void) {
     Struct8005C9D4 sp10;
 

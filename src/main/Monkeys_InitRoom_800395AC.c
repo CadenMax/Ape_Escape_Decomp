@@ -65,7 +65,7 @@ extern s32 D_800B4DD0;
 extern Hdr *D_800B4DD4;
 extern u8 *D_800B4DB0;
 extern Gfx D_800EC410;
-extern s16 D_800AEC46;
+extern s16 D_800AEC46_aliveMonkeys;
 extern s16 D_800AEC44;
 extern u8 D_800B4DB4;
 extern char D_800A4A10[];
@@ -121,16 +121,16 @@ void Monkeys_InitRoom_800395AC(void) {
     }
     if (D_800B4DD4->unk0 != 0x11) {
         D_800EC410.unk818C = 0;
-        D_800AEC46 = 0;
+        D_800AEC46_aliveMonkeys = 0;
         D_800B4DB4 = 1;
         return;
     }
     D_800B4DB4 = 0;
     if (D_800B4DD4->unk28 >= 5) {
         func_800A3800(D_800A4A10, 4);
-        D_800AEC46 = 4;
+        D_800AEC46_aliveMonkeys = 4;
     } else {
-        D_800AEC46 = D_800B4DD4->unk28;
+        D_800AEC46_aliveMonkeys = D_800B4DD4->unk28;
     }
     base = D_800EC410.unk8248;
     D_800EC410.unk81AC = base + D_800B4DD4->unk8;
@@ -139,7 +139,7 @@ void Monkeys_InitRoom_800395AC(void) {
     D_800EC410.unk81B8 = base + D_800B4DD4->unk14;
     D_800EC410.unk81BC = base + D_800B4DD4->unk20;
     D_800EC410.unk81C0 = base + D_800B4DD4->unk24;
-    D_800AEC44 = D_800AEC46;
+    D_800AEC44 = D_800AEC46_aliveMonkeys;
     p = (Tbl *)(base + D_800B4DD4->unk4);
     if (p != 0) {
         D_800B4DCC = p;
@@ -196,7 +196,7 @@ void Monkeys_InitRoom_800395AC(void) {
             func_8003A434(i, 0, 0);
         }
         func_80033318();
-        D_800AEC46 = D_800EC410.unk818C > D_800AEC46 ? D_800AEC46 : D_800EC410.unk818C;
+        D_800AEC46_aliveMonkeys = D_800EC410.unk818C > D_800AEC46_aliveMonkeys ? D_800AEC46_aliveMonkeys : D_800EC410.unk818C;
         Monkeys_SelectNearest_800426E4();
     }
 }

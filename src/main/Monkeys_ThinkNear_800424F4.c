@@ -30,7 +30,7 @@ extern u8 D_800F5B04[];
 extern void *D_800B4DB8;
 extern s8 D_800B4DC4;
 extern u32 D_800AEC40;
-extern s16 D_800AEC46;
+extern s16 D_800AEC46_aliveMonkeys;
 
 extern s32 Vec_Distance_800346A4(VECTOR *, VECTOR *);
 extern s32 func_80033A0C(void);
@@ -60,7 +60,7 @@ s32 Monkeys_ThinkNear_800424F4(void) {
             if (D_800B4DC8_curMonkey != 0 && D_800B4DC8_curMonkey->unk7A != 2) {
                 if (D_800B4DC8_curMonkey->unkEA > 0xA8C) {
                     func_8003ADBC();
-                } else if (D_800AEC40 % D_800AEC46 == D_800B4DC8_curMonkey->unk7B % D_800AEC46 && func_80033A0C() == 0) {
+                } else if (D_800AEC40 % D_800AEC46_aliveMonkeys == D_800B4DC8_curMonkey->unk7B % D_800AEC46_aliveMonkeys && func_80033A0C() == 0) {
                     func_8004088C();
                 }
                 func_80039B50();

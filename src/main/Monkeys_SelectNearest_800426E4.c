@@ -24,7 +24,7 @@ typedef struct Monkey {
 } Monkey;
 
 extern s16 D_800AEC48;
-extern s16 D_800AEC46;
+extern s16 D_800AEC46_aliveMonkeys;
 extern Monkey *D_800B4DC8_curMonkey;
 extern Room *D_800B4DC0;
 extern Monkey *D_800E55B0_nearMonkeys[4];
@@ -39,7 +39,7 @@ extern void func_80040810(void);
 
 // Measures each uncaught monkey's distance to Spike (+0x210, via
 // Vec_Distance_800346A4(&monkey->pos, &player pos)) and keeps the nearest ones (up to
-// D_800AEC46, at most 4) in D_800E55B0_nearMonkeys; a monkey pushed out of the
+// D_800AEC46_aliveMonkeys, at most 4) in D_800E55B0_nearMonkeys; a monkey pushed out of the
 // set drops to state 1. The near set then gets its full per-frame update
 // (Monkeys_UpdateNear_80042B88).
 void Monkeys_SelectNearest_800426E4(void) {
@@ -57,7 +57,7 @@ void Monkeys_SelectNearest_800426E4(void) {
     s32 d8;
 
     save = D_800B4DC8_curMonkey;
-    if (D_800AEC48 == 0 || D_800AEC46 == 0) {
+    if (D_800AEC48 == 0 || D_800AEC46_aliveMonkeys == 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
@@ -86,7 +86,7 @@ void Monkeys_SelectNearest_800426E4(void) {
         if ((u8)(D_800B4DC8_curMonkey->unk7A - 2) < 2) {
             continue;
         }
-        for (i = 0; i < D_800AEC46; i++) {
+        for (i = 0; i < D_800AEC46_aliveMonkeys; i++) {
             if (D_800E55B0_nearMonkeys[i] == 0) {
                 D_800E55B0_nearMonkeys[i] = D_800B4DC8_curMonkey;
                 found = 1;
@@ -104,7 +104,7 @@ void Monkeys_SelectNearest_800426E4(void) {
             D_800E55B0_nearMonkeys[best] = D_800B4DC8_curMonkey;
         }
     }
-    for (i = 0; i < D_800AEC46; i++) {
+    for (i = 0; i < D_800AEC46_aliveMonkeys; i++) {
         D_800B4DC8_curMonkey = D_800E55B0_nearMonkeys[i];
         if (D_800B4DC8_curMonkey != 0) {
             k = D_800B4DC8_curMonkey->unk7A;
@@ -114,7 +114,7 @@ void Monkeys_SelectNearest_800426E4(void) {
             }
         }
     }
-    for (i = 0; i < D_800AEC46; i++) {
+    for (i = 0; i < D_800AEC46_aliveMonkeys; i++) {
         m = D_800E55B0_nearMonkeys[i];
         if (m != 0 && sv[i] != m->unk7C) {
             e6 = m->unkE6;
