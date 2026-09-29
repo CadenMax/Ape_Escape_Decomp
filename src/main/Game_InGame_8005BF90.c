@@ -64,7 +64,7 @@ extern void func_80013254(s32);
 extern void func_8005D8C0(void);
 extern s32 Pause_Update_80082268(void);
 extern void func_8005DF78(void);
-extern void func_8007D590(void);
+extern void DebugMenu_Run_8007D590(void);
 extern void func_8008E02C(void);
 extern void func_8009B8DC(void);
 extern void func_8008C470(void);
@@ -162,7 +162,7 @@ s32 Game_InGame_8005BF90(void) {
                 break;
             }
             func_8005DF78();
-            func_8007D590();
+            DebugMenu_Run_8007D590();
             func_8008E02C();
             func_8009B8DC();
             D_800EC410.unk0++;

@@ -119,8 +119,8 @@ typedef struct {
 
 extern Gfx D_800EC410;
 extern Pad D_800E53E0;
-extern Win D_800F5330[];
-extern u16 D_800BF020;
+extern Win D_800F5330_debugWindows[];
+extern u16 D_800BF020_debugWindowCount;
 extern u16 D_800BF022;
 extern u16 D_800BF024;
 extern s8 D_800A6194[];
@@ -150,7 +150,7 @@ extern void func_8005D8C0(void);
 extern void func_8005DF78(void);
 extern s32 func_8007D178(void *, s32);
 extern void func_8007D1E8(void *, s32, s32);
-extern s32 func_8007D338(Hdr *);
+extern s32 DebugMenu_AddWindow_8007D338(Hdr *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8008C470(void);
 extern void func_8008C4A0(s32, s32);
@@ -170,7 +170,13 @@ typedef struct {
 #define FT4 ((PFT4 *) D_800EC410.prim)
 #define SP ((SPR *) D_800EC410.prim)
 
-void func_8007D590(void) {
+/* Developer value-editor menu (docs/debug-menus.md). Called every in-game frame
+ * by Game_InGame; does nothing unless windows were opened
+ * (D_800BF020_debugWindowCount). Then it runs its own loop until Cross or Select:
+ * items {flags, name, value, callback, min, max, step, type} are edited with
+ * the d-pad; flag 0x8003 opens a sub-window, 0x8004 ("RESET") starts exit
+ * reason 7. */
+void DebugMenu_Run_8007D590(void) {
     s32 st;
     Win *win;
     Item *it;
@@ -190,7 +196,7 @@ void func_8007D590(void) {
     s32 quit;
 
     quit = 0;
-    if (D_800BF020 == 0) {
+    if (D_800BF020_debugWindowCount == 0) {
         return;
     }
     saved = D_800EC410.unk82C2;
@@ -214,11 +220,11 @@ void func_8007D590(void) {
             break;
         }
         D_800EC410.frame++;
-        win = D_800F5330;
+        win = D_800F5330_debugWindows;
         func_8005DF78();
         func_8008C470();
         func_8005D8C0();
-        for (i = 0; i < D_800BF020; i++, win++) {
+        for (i = 0; i < D_800BF020_debugWindowCount; i++, win++) {
             if (win->unkC == 0) {
                 continue;
             }
@@ -509,8 +515,8 @@ void func_8007D590(void) {
                     }
                 }
                 if (win->unk1E != -1) {
-                    D_800F5330[win->unk1E].unk1F = 1;
-                    D_800F5330[win->unk1E].unk28 = win->items[win->unkF].unk18;
+                    D_800F5330_debugWindows[win->unk1E].unk1F = 1;
+                    D_800F5330_debugWindows[win->unk1E].unk28 = win->items[win->unkF].unk18;
                 }
             }
             {
@@ -548,15 +554,15 @@ void func_8007D590(void) {
                         h.x = win->x + win->w + 4;
                         h.y = win->y - 4;
                         h.items = win->items[win->unkF].value;
-                        n = func_8007D338(&h);
+                        n = DebugMenu_AddWindow_8007D338(&h);
                         if (win->items[win->unkF].flags == 0x8003) {
                             h.x = win->x + 4;
                             h.y = win->y + win->h + 8;
                             h.items = D_800B22B0;
-                            D_800F5330[n].unk1E = m = func_8007D338(&h);
-                            D_800F5330[(s8) m].unk1F = 1;
-                            D_800F5330[D_800F5330[n].unk1E].unk28 =
-                                D_800F5330[n].items->unk18;
+                            D_800F5330_debugWindows[n].unk1E = m = DebugMenu_AddWindow_8007D338(&h);
+                            D_800F5330_debugWindows[(s8) m].unk1F = 1;
+                            D_800F5330_debugWindows[D_800F5330_debugWindows[n].unk1E].unk28 =
+                                D_800F5330_debugWindows[n].items->unk18;
                         }
                         if (win->items[win->unkF].cb != 0) {
                             win->items[win->unkF].cb(0);
@@ -625,7 +631,7 @@ void func_8007D590(void) {
         func_80028F1C(&D_800EC410.buf[idx].px);
         func_80028CE0(D_800EC410.ot + 0xFFF);
     }
-    D_800BF020 = 0;
+    D_800BF020_debugWindowCount = 0;
     D_800BF022 = 0;
     D_800EC410.unk82C2 = saved;
     func_80013254(0);

@@ -37,12 +37,13 @@ typedef struct {
     s32 unk28;
 } Struct800F5330;
 
-extern u16 D_800BF020;
+extern u16 D_800BF020_debugWindowCount;
 extern u16 D_800BF022;
-extern Struct800F5330 D_800F5330[];
+extern Struct800F5330 D_800F5330_debugWindows[];
 extern s32 func_8007D30C(void *);
 
-s32 func_8007D338(Struct8005C9D4 *arg0) {
+/* Opens a debug-menu window {x, y, items} and returns its index. */
+s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *arg0) {
     Struct800F5330 *p;
     Struct7D338Item *item;
     s32 max;
@@ -52,10 +53,10 @@ s32 func_8007D338(Struct8005C9D4 *arg0) {
 
     item = arg0->unk4;
     max = 0;
-    if (D_800BF020 >= 6) {
+    if (D_800BF020_debugWindowCount >= 6) {
         return -1;
     }
-    p = &D_800F5330[D_800BF020];
+    p = &D_800F5330_debugWindows[D_800BF020_debugWindowCount];
     p->hdr = *arg0;
     p->unkC = 1;
     p->unkD = 2;
@@ -86,7 +87,7 @@ s32 func_8007D338(Struct8005C9D4 *arg0) {
         p->unkC = 2;
     } else {
         p->unk18 += 0x12;
-        D_800BF022 = D_800BF020;
+        D_800BF022 = D_800BF020_debugWindowCount;
     }
     p->unk22 = p->hdr.unk0 + p->unk18;
     p->unk24 = p->hdr.unk2 + p->unk1A;
@@ -102,6 +103,6 @@ s32 func_8007D338(Struct8005C9D4 *arg0) {
     if (q < 0x10) {
         p->unk16 = 0x10;
     }
-    D_800BF020++;
-    return D_800BF020 - 1;
+    D_800BF020_debugWindowCount++;
+    return D_800BF020_debugWindowCount - 1;
 }

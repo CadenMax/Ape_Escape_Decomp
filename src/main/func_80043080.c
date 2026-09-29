@@ -7,7 +7,7 @@ typedef struct UnkStruct800B00EC {
     void *unk50;
 } UnkStruct800B00EC;
 
-extern UnkStruct800B00EC D_800B00EC;
+extern UnkStruct800B00EC D_800B00EC_debugMenuMain;
 extern u8 D_800AED00[];
 extern u8 D_800AED6C[];
 extern u8 D_800AEC46[];
@@ -19,7 +19,7 @@ extern void func_8007D2F0(void *, s32, s32);
 void func_80043080(void) {
     UnkStruct800B00EC *p;
 
-    p = &D_800B00EC;
+    p = &D_800B00EC_debugMenuMain;
     p->unk2C = D_800AED00;
     p->unk50 = D_800AED6C;
     func_8007D240(D_800AED00, D_800F459C, 1);
