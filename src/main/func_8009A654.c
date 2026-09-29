@@ -41,7 +41,7 @@ extern s32 D_800E7DC0[];
 extern MATRIX D_800E7980_viewMatrix;
 
 extern void func_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
-extern void func_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
+extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
 extern void func_8002FB20(s32);
 extern void func_8002FB50(s32);
 extern void func_80031250(s32, SVECTOR *, SVECTOR *);
@@ -66,7 +66,7 @@ void func_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 arg3) {
 
     entry = &D_800EC410.unk80[D_800EC410.unkC];
     func_800161E0((UnkArg80039E70 *)&D_800EC140, (UnkE9D20 *)arg0, D_800E7DC0);
-    func_80017CF4(entry, D_800E7DC0, (UnkArg80039E70 *)&D_800EC140);
+    Model_Draw_80017CF4(entry, D_800E7DC0, (UnkArg80039E70 *)&D_800EC140);
     func_8002FB20(arg1);
     func_8002FB50(arg1);
     func_80031250(D_800EC140.unkC + 0x140, &sp10, &sp58);
@@ -78,7 +78,7 @@ void func_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 arg3) {
     func_800308B0(0x400, &sp18);
     func_8002FF70(arg0, &sp18, &sp18);
     func_800161E0(&D_800EC140.unk10[13], (UnkE9D20 *)&sp18, D_800E7DC0);
-    func_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[13]);
+    Model_Draw_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[13]);
     Matrix_Identity_8004639C(&sp18);
     sp18.t[0] = 4;
     sp18.t[1] = 0x80;
@@ -87,7 +87,7 @@ void func_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 arg3) {
     func_800308B0(-0x400, &sp18);
     func_8002FF70(arg0, &sp18, &sp18);
     func_800161E0(&D_800EC140.unk10[13], (UnkE9D20 *)&sp18, D_800E7DC0);
-    func_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[13]);
+    Model_Draw_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[13]);
     x = sp10.vx;
     y = sp10.vy;
     z = sp10.vz;
@@ -105,6 +105,6 @@ void func_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 arg3) {
     sp18.t[2] = z;
     func_8002FF70(&D_800E7980_viewMatrix, &sp18, &sp18);
     func_800161E0(&D_800EC140.unk10[12], (UnkE9D20 *)&sp18, D_800E7DC0);
-    func_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[12]);
+    Model_Draw_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[12]);
     func_800161E0(&D_800EC140.unk10[14], (UnkE9D20 *)&sp18, D_800E7DC0);
 }

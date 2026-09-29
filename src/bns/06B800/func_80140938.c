@@ -20,8 +20,8 @@ extern Big80EC410 D_800EC410;
 extern s32 func_80051430(void *, s32, s32);
 extern void func_8001486C(void *, s32);
 extern void func_80030E80(s32, void *);
-extern void func_800157A0(void *, s32);
-extern void func_80016A80(void *);
+extern void Model_PoseBones_800157A0(void *, s32);
+extern void Model_ProjectVerts_80016A80(void *);
 extern void func_80016EDC(void *, void *, void *);
 
 void func_80140938(s32 arg0, s32 arg1) {
@@ -35,8 +35,8 @@ void func_80140938(s32 arg0, s32 arg1) {
         sp10[0] = arg1 << 8;
         func_8001486C((u8 *)ptr + 0x60, ptr->unk14);
         func_80030E80(ptr->unk14, sp10);
-        func_800157A0(ptr, 3);
-        func_80016A80(ptr);
+        Model_PoseBones_800157A0(ptr, 3);
+        Model_ProjectVerts_80016A80(ptr);
         func_80016EDC(D_800EC410.entries[D_800EC410.unkC], D_800E7DC0, ptr);
     }
 }

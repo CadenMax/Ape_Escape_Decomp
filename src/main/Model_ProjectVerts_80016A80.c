@@ -33,7 +33,9 @@ typedef struct {
 
 extern Vert D_800E7DC0[];
 
-void func_80016A80(Model *arg0) {
+// Projects the model's vertices to the screen with the GTE (RTPT), one bone
+// group at a time with that bone's matrix, into D_800E7DC0.
+void Model_ProjectVerts_80016A80(Model *arg0) {
     s32 i;
     s32 j;
     s32 n;

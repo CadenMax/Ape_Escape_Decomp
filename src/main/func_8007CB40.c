@@ -29,7 +29,7 @@ extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_80031960(SVECTOR *, VECTOR *, VECTOR *);
 extern void func_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
-extern void func_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
+extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
 
 extern StructF51E0 D_800F51E0_gadgets;
 extern MATRIX D_800E7980_viewMatrix;
@@ -73,7 +73,7 @@ void func_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
     }
     func_8002FF70(&D_800E7980_viewMatrix, &m1, &m1);
     func_800161E0(&D_800EC170, (UnkE9D20 *)&m1, D_800E7DC0);
-    func_80017CF4(D_800EC418, D_800E7DC0, &D_800EC170);
+    Model_Draw_80017CF4(D_800EC418, D_800E7DC0, &D_800EC170);
     temp = arg1 * 3;
     val = temp < 0x1000 ? 0x1000 : (temp > 0x2000 ? 0x2000 : temp);
     temp = val;
@@ -83,5 +83,5 @@ void func_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
     func_8002FF70(&D_800E7980_viewMatrix, &m2, &m2);
     func_80030E80(&m2, &scale);
     func_800161E0(&D_800EC1C0, (UnkE9D20 *)&m2, D_800E7DC0);
-    func_80017CF4(D_800EC418, D_800E7DC0, &D_800EC1C0);
+    Model_Draw_80017CF4(D_800EC418, D_800E7DC0, &D_800EC1C0);
 }

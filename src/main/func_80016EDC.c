@@ -11,7 +11,7 @@ typedef struct UnkArg80039E70 {
 } UnkArg80039E70;
 
 extern void func_80016BB4(UnkArg80039E70 *);
-extern void func_80017CF4(void *, void *, UnkArg80039E70 *);
+extern void Model_Draw_80017CF4(void *, void *, UnkArg80039E70 *);
 extern void func_8001CE74(void *, void *, UnkArg80039E70 *);
 
 void func_80016EDC(void *arg0, void *arg1, UnkArg80039E70 *arg2) {
@@ -19,6 +19,6 @@ void func_80016EDC(void *arg0, void *arg1, UnkArg80039E70 *arg2) {
         func_80016BB4(arg2);
         func_8001CE74(arg0, arg1, arg2);
     } else {
-        func_80017CF4(arg0, arg1, arg2);
+        Model_Draw_80017CF4(arg0, arg1, arg2);
     }
 }

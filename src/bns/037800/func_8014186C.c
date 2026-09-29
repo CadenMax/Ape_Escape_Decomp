@@ -104,8 +104,8 @@ extern s32 func_8002FC40(s32);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_80015524(Obj *, s32);
-extern void func_80016A80(Obj *);
-extern void func_80017CF4(void *, s32 *, Obj *);
+extern void Model_ProjectVerts_80016A80(Obj *);
+extern void Model_Draw_80017CF4(void *, s32 *, Obj *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800669FC(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -314,8 +314,8 @@ void func_8014186C(void) {
     D_800F4BF0[2].vy = 0;
     D_800F4BF0[2].vz = (a->unkA0.b0 << 2) - 0x380;
     func_80015524(a, 3);
-    func_80016A80(a);
-    func_80017CF4(&D_800EC410.buf[D_800EC410.unkC], &D_800E7DC0, a);
+    Model_ProjectVerts_80016A80(a);
+    Model_Draw_80017CF4(&D_800EC410.buf[D_800EC410.unkC], &D_800E7DC0, a);
     if (++D_800EC2A0_player.unk5C >= 0x1E) {
         D_800EC2A0_player.unk5C = 0;
     }
@@ -332,8 +332,8 @@ void func_8014186C(void) {
     D_800F4BF0[8].vy += a->unkA0.y << 2;
     D_800F4BF0[9].vy -= a->unkA0.x << 2;
     func_80015524(&D_800EC2A0_player, 1);
-    func_80016A80(&D_800EC2A0_player);
-    func_80017CF4(&D_800EC410.buf[D_800EC410.unkC], &D_800E7DC0, &D_800EC2A0_player);
+    Model_ProjectVerts_80016A80(&D_800EC2A0_player);
+    Model_Draw_80017CF4(&D_800EC410.buf[D_800EC410.unkC], &D_800E7DC0, &D_800EC2A0_player);
     if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0xA) {
         func_8007B3D4(0);
         func_8004B85C();

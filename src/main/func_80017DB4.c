@@ -29,7 +29,7 @@ typedef struct UnkEC060 {
 } UnkEC060;
 
 extern UnkEC060 D_800EC060;
-extern void func_800180D8(void *, void *, void *, s32);
+extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
 
 void func_80017DB4(void *arg0, void *arg1, UnkA17DB4 *arg2, s32 arg3) {
     Scratch17DB4 *s;
@@ -53,5 +53,5 @@ void func_80017DB4(void *arg0, void *arg1, UnkA17DB4 *arg2, s32 arg3) {
         gte_cc();
         gte_strgb(&s->cols[i]);
     }
-    func_800180D8(arg0, p, arg1, n);
+    Model_EmitPrims_800180D8(arg0, p, arg1, n);
 }

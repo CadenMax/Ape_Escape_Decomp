@@ -35,7 +35,7 @@ typedef struct UnkEC060 {
 } UnkEC060;
 
 extern UnkEC060 D_800EC060;
-extern void func_800180D8(void *, void *, void *);
+extern void Model_EmitPrims_800180D8(void *, void *, void *);
 
 void func_8013BA20(void *arg0, void *arg1, UnkBA20 *arg2, UnkBA20Arg3 *arg3) {
     ScratchBA20 *s;
@@ -59,5 +59,5 @@ void func_8013BA20(void *arg0, void *arg1, UnkBA20 *arg2, UnkBA20Arg3 *arg3) {
     s->unk3C6 = arg3->unk0;
     s->unk3C4 = arg3->unk2;
     s->unk3F4 = arg3->unk4;
-    func_800180D8(arg0, p, arg1);
+    Model_EmitPrims_800180D8(arg0, p, arg1);
 }

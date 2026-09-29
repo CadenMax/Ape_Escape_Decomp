@@ -87,7 +87,7 @@ extern void Collision_Set_80071EA4(s32, Eff *, Cam *);
 extern void func_8001486C(s16 *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_800161E0(Model *, MATRIX *, s32 *);
-extern void func_80017CF4(DrawBuf *, s32 *, Model *);
+extern void Model_Draw_80017CF4(DrawBuf *, s32 *, Model *);
 
 void func_800857CC(void) {
     MATRIX m;
@@ -219,7 +219,7 @@ void func_800857CC(void) {
             func_8002FF70(&m, &m2, &m);
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
             { Model *mp; s32 k; k = D_800B2A2C[e->unk12]; mp = D_800F4CF0; func_800161E0(&mp[k], &m, D_800E7DC0); }
-            { func_80017CF4(&D_800EC410.u.unk80[D_800EC410.unkC], D_800E7DC0, &D_800F4CF0[D_800B2A2C[e->unk12]]); }
+            { Model_Draw_80017CF4(&D_800EC410.u.unk80[D_800EC410.unkC], D_800E7DC0, &D_800F4CF0[D_800B2A2C[e->unk12]]); }
         }
     }
 }

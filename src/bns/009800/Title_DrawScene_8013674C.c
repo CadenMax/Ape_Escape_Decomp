@@ -59,9 +59,9 @@ extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void Camera_LookAt_80046690(void *, void *, void *, void *, s32);
 extern void func_80014824(SVECTOR *, MATRIX *);
-extern void func_800157A0(Actor *, s32);
-extern void func_80016A80(Actor *);
-extern void func_80017CF4(void *, MATRIX *, void *);
+extern void Model_PoseBones_800157A0(Actor *, s32);
+extern void Model_ProjectVerts_80016A80(Actor *);
+extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
 extern void func_80017DB4(void *, MATRIX *, void *, s32);
 extern void func_8001F624(s32 *, s32, s32, s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
@@ -97,9 +97,9 @@ void Title_DrawScene_8013674C(void) {
         a->unk5C = a->unk74[(s16)a->unk70].unk0;
         a->unk5E = a->unk70;
     }
-    func_800157A0(a, 1);
-    func_80016A80(a);
-    func_80017CF4(D_800EC410.unk8, &D_800E7DC0, a);
+    Model_PoseBones_800157A0(a, 1);
+    Model_ProjectVerts_80016A80(a);
+    Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, a);
     func_8001F624(&a->unk24, a->unk28, 0x60, 0);
     a++;
 
@@ -112,7 +112,7 @@ void Title_DrawScene_8013674C(void) {
     m.t[2] = 0;
     func_8002FF70(&D_800E9D20[D_801379C0[0].unk0->unk4], &m, &m);
     func_800161E0(&D_801379C0[0], &m, &D_800E7DC0);
-    func_80017CF4(D_800EC410.unk8, &D_800E7DC0, &D_801379C0[0]);
+    Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, &D_801379C0[0]);
 
     a->unk24 = 0;
     a->unk28 = 0;
@@ -123,11 +123,11 @@ void Title_DrawScene_8013674C(void) {
         a->unk5C = a->unk74[(s16)a->unk70].unk0;
         a->unk5E = a->unk70;
     }
-    func_800157A0(a, 3);
-    func_80016A80(a);
+    Model_PoseBones_800157A0(a, 3);
+    Model_ProjectVerts_80016A80(a);
     func_80017DB4(D_800EC410.unk8, &D_800E7DC0, a, 0x400);
     func_800161E0(&D_801379C0[1], &D_800E9D20[D_801379C0[1].unk0->unk4], &D_800E7DC0);
-    func_80017CF4(D_800EC410.unk8, &D_800E7DC0, &D_801379C0[1]);
+    Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, &D_801379C0[1]);
     func_8001F624(&a->unk24, a->unk28, 0x40, 0);
 
     v.vx = 0;

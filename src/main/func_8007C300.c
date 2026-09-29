@@ -61,8 +61,8 @@ extern s32 D_800F5194[];
 extern void func_80014AA4(s32 *, s32 *, UnkB *, s32);
 extern void func_80014D90(MainStruct *);
 extern void func_80015524(MainStruct *, s32);
-extern void func_80016A80(MainStruct *);
-extern void func_80017CF4(UnkEC410Entry *, s32 *, MainStruct *);
+extern void Model_ProjectVerts_80016A80(MainStruct *);
+extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, MainStruct *);
 extern void func_8007BD98(void);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_800689CC(s32);
@@ -79,8 +79,8 @@ void func_8007C300(void) {
     func_80014AA4(base, D_800EC300.unk8, p->unk14, 0);
     func_80014D90(p);
     func_80015524(p, 3);
-    func_80016A80(p);
-    func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, p);
+    Model_ProjectVerts_80016A80(p);
+    Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, p);
     func_8007BD98();
     if (D_800F5234 >= 13) {
         if ((D_800F5234 % 5) == 0) {

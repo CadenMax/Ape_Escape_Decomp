@@ -30,7 +30,7 @@ extern void func_8013C3A8(Item *);
 extern void func_8013C630(Item *);
 extern void func_80138390(s32);
 extern void func_801383A8(s32, s32, u8 *, s32);
-extern void func_80017CF4(u32 *, MATRIX *, Item *);
+extern void Model_Draw_80017CF4(u32 *, MATRIX *, Item *);
 extern void func_80017F1C(u32 *, MATRIX *, Item *, s32);
 
 void func_8013D948(void) {
@@ -77,7 +77,7 @@ void func_8013D948(void) {
         }
         switch (it->unk50) {
         case 0:
-            func_80017CF4(D_800EC410.ot, &D_800E7DC0, it);
+            Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, it);
             break;
         case 1:
             func_80017F1C(D_800EC410.ot, &D_800E7DC0, it, 6);

@@ -82,7 +82,7 @@ extern Joint D_800B2220[];
 
 extern s32 func_80068BDC(void);
 extern void func_800161E0(void *, MATRIX *, s32 *);
-extern void func_80017CF4(UnkEC410Entry *, s32 *, void *);
+extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, void *);
 extern void func_8001486C(SVECTOR *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -94,7 +94,7 @@ extern void func_800305D0(MATRIX *, VECTOR *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_80014F10(Main *, Range *);
 extern void func_80015524(Main *, s32);
-extern void func_80016A80(Main *);
+extern void Model_ProjectVerts_80016A80(Main *);
 extern s32 func_80032E78(void);
 extern void func_80017DB4(UnkEC410Entry *, s32 *, Main *, s32);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
@@ -124,7 +124,7 @@ void func_8007BD98(void) {
 
     if (func_80068BDC() != 0) {
         func_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
-        func_80017CF4(D_800EC418, D_800E7DC0, &D_800EC1A0);
+        Model_Draw_80017CF4(D_800EC418, D_800E7DC0, &D_800EC1A0);
         i1 = 0xC;
         i2 = 0xB;
         func_8001486C(&D_800F5290.rot, &m);
@@ -182,12 +182,12 @@ void func_8007BD98(void) {
         }
         func_80014F10(&D_800F5170, &D_800B4E60[D_800F5170.unk5E]);
         func_80015524(&D_800F5170, 1);
-        func_80016A80(&D_800F5170);
+        Model_ProjectVerts_80016A80(&D_800F5170);
         t = func_80032E78();
         func_80017DB4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800F5170, t);
         mdl2 = &D_800F46F0[D_800AECD8[t >> 6]];
         func_800161E0(mdl2, &D_800E9D20[mdl2->unk0->unk4], D_800E7DC0);
-        func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, mdl2);
+        Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, mdl2);
     }
     if (func_80068BDC() != 0) {
         mdl = &D_800EC200;
@@ -198,7 +198,7 @@ void func_8007BD98(void) {
     }
     if (D_800F5234 < 9) {
         func_800161E0(mdl, &m, D_800E7DC0);
-        func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, mdl);
+        Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, mdl);
     } else {
         func_800161E0(mdl, &m, D_800E7DC0);
         for (i = 0; i < 6; i++) {
@@ -206,6 +206,6 @@ void func_8007BD98(void) {
             func_8002FB50(&D_800E9D20[j[i].unk0]);
             func_80031350(&j[i].unk4, &D_800E7DC0[j[i].unk2 * 2], &flag, &flag);
         }
-        func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, mdl);
+        Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, mdl);
     }
 }

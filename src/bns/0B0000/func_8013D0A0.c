@@ -31,7 +31,7 @@ typedef struct Unk800EC060 {
 } Unk800EC060;
 
 extern Unk800EC060 D_800EC060;
-extern void func_800180D8(s32 *, s32, s32 *);
+extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
 
 void func_8013D0A0(s32 *arg0, s32 *arg1, Actor *arg2, s32 arg3) {
     Scratch *sp = (Scratch *)0x1F800000;
@@ -65,5 +65,5 @@ void func_8013D0A0(s32 *arg0, s32 *arg1, Actor *arg2, s32 arg3) {
     sp->unk3F4 = 6;
     sp->unk3C0 = D_800EC060.unk24;
     sp->unk3C2 = D_800EC060.unk28;
-    func_800180D8(arg0, temp, arg1);
+    Model_EmitPrims_800180D8(arg0, temp, arg1);
 }

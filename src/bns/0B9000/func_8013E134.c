@@ -18,7 +18,7 @@ typedef struct Obj {
 extern Entry D_8013FC50[];
 
 extern void func_80014824(void *, s32);
-extern void func_800157A0(Obj *, s32);
+extern void Model_PoseBones_800157A0(Obj *, s32);
 extern void func_80051640(Obj *, s32, s32, Entry *);
 
 s32 func_8013E134(Obj *arg0) {
@@ -26,7 +26,7 @@ s32 func_8013E134(Obj *arg0) {
 
     if (((arg0->unkE0 >> 2) & 1) == 0) {
         func_80014824(&arg0->unk60, arg0->unk14);
-        func_800157A0(arg0, 3);
+        Model_PoseBones_800157A0(arg0, 3);
         for (i = 4; i >= 0; i--) {
             func_80051640(arg0, D_8013FC50[i].unk8, D_8013FC50[i].unkA, &D_8013FC50[i]);
         }

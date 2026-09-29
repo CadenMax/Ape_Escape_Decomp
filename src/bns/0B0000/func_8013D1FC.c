@@ -30,8 +30,8 @@ extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
 extern void func_8001486C(SVECTOR *, MATRIX *);
 extern void func_80030E80(MATRIX *, void *);
-extern void func_800157A0(Actor *, s32);
-extern void func_80016A80(Actor *);
+extern void Model_PoseBones_800157A0(Actor *, s32);
+extern void Model_ProjectVerts_80016A80(Actor *);
 extern void func_8013D0A0(Buffer *, MATRIX *, Actor *, s32);
 
 s32 func_8013D1FC(Actor *arg0, void *arg1, s32 arg2) {
@@ -56,8 +56,8 @@ s32 func_8013D1FC(Actor *arg0, void *arg1, s32 arg2) {
     }
     func_8001486C(&arg0->unk60, arg0->unk14);
     func_80030E80(arg0->unk14, arg1);
-    func_800157A0(arg0, 3);
-    func_80016A80(arg0);
+    Model_PoseBones_800157A0(arg0, 3);
+    Model_ProjectVerts_80016A80(arg0);
     func_8013D0A0(&D_800EC410.buffers[D_800EC410.index], &D_800E7DC0, arg0, arg2);
     return 0;
 }

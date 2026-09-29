@@ -158,7 +158,7 @@ extern void func_800A3820(void *, s32, s32);
 extern s32 func_8002FB70(s32);
 extern void func_80030E80(s32, VECTOR *);
 extern void func_80015524(Player *, s32);
-extern void func_80016A80(Player *);
+extern void Model_ProjectVerts_80016A80(Player *);
 extern void func_8002FB20(s32 *);
 extern void func_8002FB50(s32 *);
 extern void func_8001F454(s32 *, s32, s32);
@@ -167,7 +167,7 @@ extern void func_8001CE74(Entry *, s32 *, Player *);
 extern void func_8006E614(SVECTOR *, s32, s32, s32);
 extern void func_80015D78(s32, s32, s32, s32);
 extern u8 func_800463C4(s32, s32, s32);
-extern void func_80017CF4(Entry *, s32 *, void *);
+extern void Model_Draw_80017CF4(Entry *, s32 *, void *);
 extern void Gadget_StopSounds_8007A1E0(s32);
 extern s32 func_80068BDC(void);
 extern void func_800161E0(void *, void *, s32 *);
@@ -268,7 +268,7 @@ void func_80063688(void) {
         D_800F4BF0[3].vz -= D_800E53E0.unkA3 * 4;
     }
     func_80015524(q, D_800EC410.unk8158 == 6 ? 7 : 3);
-    func_80016A80(q);
+    Model_ProjectVerts_80016A80(q);
     if ((q->unk138 >> 12) == 1 && (D_800EC410.unk8284 >> 12) != 1) {
         x = q->unk24;
         y = q->unk13C;
@@ -295,7 +295,7 @@ void func_80063688(void) {
                 w->unkF5 = func_800463C4(w->unkF5, w->unkF9, 4);
                 w->unkF6 = func_800463C4(w->unkF6, w->unkFA, 4);
             }
-            func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, w);
+            Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, w);
             func_80015D78(3, 0, 0, 0);
         }
     }
@@ -308,7 +308,7 @@ void func_80063688(void) {
         }
     } else if (func_80068BDC() != 0) {
         func_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
-        func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800EC1A0);
+        Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800EC1A0);
         if (D_800E6990_cameraCtl.unk32 != 1 && (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x400) &&
             D_800EC388 > 0 && D_800F52A0 == 0) {
             func_8007C678();
@@ -328,7 +328,7 @@ void func_80063688(void) {
         default:
             e = &D_800EC120[D_800EC392_heldGadget];
             func_800161E0(e, &D_800E9D20[e->unk0->unk4], D_800E7DC0);
-            func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, e);
+            Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, e);
             break;
         case 4:
             func_800987C0();

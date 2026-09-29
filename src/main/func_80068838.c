@@ -87,11 +87,11 @@ extern Struct800EC410 D_800EC410;
 extern u8 D_800E7DC0[];
 
 extern void Player_CheckTransitions_80064A38(s32);
-extern void func_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
+extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
 extern void func_80014AA4(s32 *, s32 *, UnkB *, s32);
-extern void func_80016A80(Unk6A20 *);
+extern void Model_ProjectVerts_80016A80(Unk6A20 *);
 extern void func_8002022C(s32 *, s32 *, s32, s32);
-extern void func_800157A0(Unk6A20 *, s32);
+extern void Model_PoseBones_800157A0(Unk6A20 *, s32);
 
 void func_80068838(void) {
     Scratch *scr;
@@ -114,9 +114,9 @@ void func_80068838(void) {
     D_800B4E30->unk3C = D_800EC2A0_player.unk2C;
     D_800B4E30->unk6C = D_800EC2A0_player.unk5C;
     func_80014AA4(&D_800EC2A0_player.unk60, &D_800EC2A0_player.unk68, D_800B4E30->unk24, 1);
-    func_800157A0((Unk6A20 *)((u8 *)D_800B4E30 + 0x10), 1);
-    func_80016A80((Unk6A20 *)((u8 *)D_800B4E30 + 0x10));
-    func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], (s32 *)D_800E7DC0,
+    Model_PoseBones_800157A0((Unk6A20 *)((u8 *)D_800B4E30 + 0x10), 1);
+    Model_ProjectVerts_80016A80((Unk6A20 *)((u8 *)D_800B4E30 + 0x10));
+    Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], (s32 *)D_800E7DC0,
                   (UnkArg80039E70 *)((u8 *)D_800B4E30 + 0x10));
     if (D_800B4E30->unk86 == 5) {
         temp = D_800EC410.unk0 & 0x1F;

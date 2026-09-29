@@ -39,7 +39,7 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80014770(s32, MATRIX *);
 extern void func_8002FF70(s32 *, MATRIX *, MATRIX *);
 extern void func_800161E0(UnkArg80039E70 *, MATRIX *, s32 *);
-extern void func_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
+extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
 
 void func_800846B0(s32 arg0, Unk800847A8 *arg1) {
     MATRIX sp10;
@@ -59,5 +59,5 @@ void func_800846B0(s32 arg0, Unk800847A8 *arg1) {
         ptr = D_800E7DC0;
     }
     func_800161E0(entry, &sp10, ptr);
-    func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], ptr, entry);
+    Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], ptr, entry);
 }

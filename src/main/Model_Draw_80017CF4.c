@@ -29,9 +29,11 @@ typedef struct UnkEC060 {
 } UnkEC060;
 
 extern UnkEC060 D_800EC060;
-extern void func_800180D8(void *, void *, void *, s32);
+extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
 
-void func_80017CF4(void *arg0, void *arg1, UnkA17CF4 *arg2) {
+// Lights the model's vertex colours (GTE colour calc into the scratchpad) and
+// emits its polygons into ordering table `arg0` via Model_EmitPrims.
+void Model_Draw_80017CF4(void *arg0, void *arg1, UnkA17CF4 *arg2) {
     Scratch17CF4 *s;
     CVECTOR *src;
     void *p;
@@ -53,5 +55,5 @@ void func_80017CF4(void *arg0, void *arg1, UnkA17CF4 *arg2) {
     s->unk3F4 = 2;
     s->unk3C0 = D_800EC060.unk24;
     s->unk3C2 = D_800EC060.unk28;
-    func_800180D8(arg0, p, arg1, n);
+    Model_EmitPrims_800180D8(arg0, p, arg1, n);
 }

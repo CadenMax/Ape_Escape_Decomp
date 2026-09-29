@@ -42,10 +42,10 @@ extern void func_80030200(s32 *, s32 *);
 extern s16 func_80056C78(void *, s32, s32, s32);
 extern void func_8001F624(s32 *, s32, s32, s32);
 extern void func_800518CC(Actor *);
-extern void func_800157A0(Actor *, s32);
+extern void Model_PoseBones_800157A0(Actor *, s32);
 extern void func_800516F8(Actor *);
 extern void func_80051760(Actor *);
-extern void func_80016A80(Actor *);
+extern void Model_ProjectVerts_80016A80(Actor *);
 extern void func_8001D4C8(s32 *, u16);
 extern void func_8001D550(s32 *, s32 *, Actor *);
 extern void func_80051AC4(s32 *, s32 *, Actor *, s32);
@@ -60,14 +60,14 @@ void func_80051C20(Actor *arg0) {
         func_8001F624(&arg0->unk24, func_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
     }
     func_800518CC(arg0);
-    func_800157A0(arg0, 3);
+    Model_PoseBones_800157A0(arg0, 3);
     if ((arg0->unkE0 >> 0xD) & 1) {
         func_800516F8(arg0);
     }
     if (arg0->unk70 != 0xFFFF) {
         func_80051760(arg0);
     }
-    func_80016A80(arg0);
+    Model_ProjectVerts_80016A80(arg0);
     if ((arg0->unkE0 >> 0x1A) & 1) {
         func_8001D4C8(D_800E7DC0, arg0->unk0->unk6);
         func_8001D550((s32 *)&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, arg0);

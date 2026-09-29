@@ -57,7 +57,10 @@ extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 
-void func_800157A0(Model *arg0, s32 flags) {
+// Builds a model's bone matrices for its current animation frame (+0x5C):
+// per-bone rotation (type 1) and translation (type 2) keys, identity where a bone
+// has none; bone 0 is placed at the model position (+0x24) in view space.
+void Model_PoseBones_800157A0(Model *arg0, s32 flags) {
     SVECTOR r;
     VECTOR s;
     Anim *a;

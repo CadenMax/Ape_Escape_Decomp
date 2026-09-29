@@ -36,7 +36,7 @@ extern s16 func_8002FB70(s32);
 extern s16 func_8002FC40(s32);
 extern void func_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
 extern void func_800161E0(Dobj *, MATRIX *, s32 *);
-extern void func_80017CF4(void *, s32 *, Dobj *);
+extern void Model_Draw_80017CF4(void *, s32 *, Dobj *);
 extern void func_80030A50(s32, MATRIX *);
 
 void func_801380D4(void) {
@@ -71,12 +71,12 @@ void func_801380D4(void) {
     case 7:
         m.t[2] = 0x200;
         func_800161E0(&D_800EC190[0], &m, &D_800E7DC0);
-        func_80017CF4(elem, &D_800E7DC0, &D_800EC190[0]);
+        Model_Draw_80017CF4(elem, &D_800E7DC0, &D_800EC190[0]);
         m.t[0] += 0x40;
         m.t[1] += 0x40;
         func_80030A50(0x800, &m);
         func_800161E0(&D_800EC190[4], &m, &D_800E7DC0);
-        func_80017CF4(elem, &D_800E7DC0, &D_800EC190[4]);
+        Model_Draw_80017CF4(elem, &D_800E7DC0, &D_800EC190[4]);
         return;
     case 5:
         Matrix_Identity_8004639C(&m2);
@@ -90,7 +90,7 @@ void func_801380D4(void) {
         return;
     default:
         func_800161E0(&D_800EC120[state], &m, &D_800E7DC0);
-        func_80017CF4(elem, &D_800E7DC0, &D_800EC120[state]);
+        Model_Draw_80017CF4(elem, &D_800E7DC0, &D_800EC120[state]);
         break;
     }
 }

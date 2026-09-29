@@ -83,9 +83,9 @@ extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_80030E80(s32, VECTOR *);
 extern void func_80015524(Obj *, s32);
-extern void func_80016A80(Obj *);
+extern void Model_ProjectVerts_80016A80(Obj *);
 extern s32 func_80033A0C(void);
-extern void func_80017CF4(void *, s32 *, Obj *);
+extern void Model_Draw_80017CF4(void *, s32 *, Obj *);
 extern void func_80017DB4(void *, s32 *, Obj *, s32);
 extern void func_80039C58(void);
 extern void func_80039E70(Snd *);
@@ -123,9 +123,9 @@ void Monkey_Draw_80039EF4(void) {
             }
         }
         func_80015524(D_800B4DC8_curMonkey, 3);
-        func_80016A80(D_800B4DC8_curMonkey);
+        Model_ProjectVerts_80016A80(D_800B4DC8_curMonkey);
         if (func_80033A0C() != 0) {
-            func_80017CF4(&D_800EC410.entries[D_800EC410.unkC], &D_800E7DC0, D_800B4DC8_curMonkey);
+            Model_Draw_80017CF4(&D_800EC410.entries[D_800EC410.unkC], &D_800E7DC0, D_800B4DC8_curMonkey);
         } else if (D_800B4DC8_curMonkey->unkD5 == 3) {
             func_80017DB4(&D_800EC410.entries[D_800EC410.unkC], &D_800E7DC0, D_800B4DC8_curMonkey, 0);
         } else {

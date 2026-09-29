@@ -36,7 +36,7 @@ typedef struct {
 } UnkEC060;
 
 extern UnkEC060 D_800EC060;
-extern void func_800180D8(void *, u8 *, void *);
+extern void Model_EmitPrims_800180D8(void *, u8 *, void *);
 
 /* SWC2 RGB2 through a register operand, no memory clobber */
 
@@ -101,5 +101,5 @@ void func_80017F1C(void *arg0, void *arg1, Model *m, s32 arg3) {
         }
         }
     }
-    func_800180D8(arg0, prims, arg1);
+    Model_EmitPrims_800180D8(arg0, prims, arg1);
 }

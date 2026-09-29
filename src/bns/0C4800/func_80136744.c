@@ -134,8 +134,8 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_80014824(Model *, void *);
 extern void func_80015524(Body *, s32);
-extern void func_80016A80(Body *);
-extern void func_80017CF4(u32 *, u8 *, Body *);
+extern void Model_ProjectVerts_80016A80(Body *);
+extern void Model_Draw_80017CF4(u32 *, u8 *, Body *);
 extern void func_80136610(void);
 
 void func_80136744(void) {
@@ -182,8 +182,8 @@ void func_80136744(void) {
             D_800F4BF0[2].vy = -f << 6;
             D_800F4BF0[2].vz = 0;
             func_80015524(p, 1);
-            func_80016A80(p);
-            func_80017CF4((u32 *)D_800EC410.unk8, D_800E7DC0, p);
+            Model_ProjectVerts_80016A80(p);
+            Model_Draw_80017CF4((u32 *)D_800EC410.unk8, D_800E7DC0, p);
         }
         D_8013F020 = 0;
         func_80137974();

@@ -45,7 +45,7 @@ extern void func_80014D90(MainStruct *);
 extern void func_80014AA4(s32 *, s32 *, UnkB *, s32);
 extern void func_800305D0(UnkB *, Vec3 *);
 extern void func_80015524(MainStruct *, s32);
-extern void func_80016A80(MainStruct *);
+extern void Model_ProjectVerts_80016A80(MainStruct *);
 extern void func_8001D4C8(s32 *, u16);
 extern void func_8001D550(s32 *, s32 *, MainStruct *);
 
@@ -67,7 +67,7 @@ void func_80068A50(void) {
         D_800EC2A0_player.unk14->unk18 = temp << 5;
         D_800EC2A0_player.unk14->unk1C = 0;
         func_80015524(&D_800EC2A0_player, 7);
-        func_80016A80(&D_800EC2A0_player);
+        Model_ProjectVerts_80016A80(&D_800EC2A0_player);
         func_8001D4C8(&D_800E7DC0, D_800EC2A0_player.unk0->unk6);
         func_8001D550(D_800EC418, &D_800E7DC0, &D_800EC2A0_player);
     }

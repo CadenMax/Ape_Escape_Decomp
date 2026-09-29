@@ -12,7 +12,7 @@ typedef struct Unk6A20 {
     u32 unkE0;
 } Unk6A20;
 
-extern void func_800157A0(void *, s32);
+extern void Model_PoseBones_800157A0(void *, s32);
 extern void func_800518CC(void *);
 extern void func_800516F8(void *);
 extern void func_80051760(void *);
@@ -20,7 +20,7 @@ extern void func_80051760(void *);
 void func_80051A48(Unk6A20 *arg0) {
     if (((arg0->unkE0 >> 13) & 1) && (arg0->unkC8 != 0)) {
         func_800518CC(arg0);
-        func_800157A0(arg0, 3);
+        Model_PoseBones_800157A0(arg0, 3);
         func_800516F8(arg0);
     }
     if (arg0->unk70 != 0xFFFF) {

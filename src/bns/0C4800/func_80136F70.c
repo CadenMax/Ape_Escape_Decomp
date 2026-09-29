@@ -92,8 +92,8 @@ extern void func_80137974(void);
 extern s32 func_8002FB70(s32);
 extern void func_80014824(void *, s32);
 extern void func_80015524(Obj *, s32);
-extern void func_80016A80(Obj *);
-extern void func_80017CF4(void *, s32 *, Obj *);
+extern void Model_ProjectVerts_80016A80(Obj *);
+extern void Model_Draw_80017CF4(void *, s32 *, Obj *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80138390(s32);
 extern void func_801383A8(s32, s32, u8 *, s32);
@@ -170,8 +170,8 @@ s32 func_80136F70(void) {
             D_800F4BF0[2].vy = -D_800EC410.unk00 * 64;
             D_800F4BF0[2].vz = 0;
             func_80015524(&D_8013FDB0[i], 1);
-            func_80016A80(&D_8013FDB0[i]);
-            func_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_8013FDB0[i]);
+            Model_ProjectVerts_80016A80(&D_8013FDB0[i]);
+            Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_8013FDB0[i]);
         }
         if (pad & 0x4000) {
             sel++;

@@ -19,7 +19,7 @@ typedef struct {
     u8 unk3F4;
 } Scratch;
 
-extern void func_800180D8(void *arg0, s32 arg1, MATRIX *arg2);
+extern void Model_EmitPrims_800180D8(void *arg0, s32 arg1, MATRIX *arg2);
 
 void func_80017E7C(void *arg0, MATRIX *mtx, Model *model) {
     Scratch *scr;
@@ -44,5 +44,5 @@ void func_80017E7C(void *arg0, MATRIX *mtx, Model *model) {
         gte_cc();
         gte_strgb(&dst[i]);
     }
-    func_800180D8(arg0, tmp, mtx);
+    Model_EmitPrims_800180D8(arg0, tmp, mtx);
 }

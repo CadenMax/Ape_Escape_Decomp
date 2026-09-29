@@ -76,7 +76,7 @@ extern void func_8001F624(VECTOR *, s32, s32, s32);
 extern void func_8001486C(s16 *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_800161E0(Model *, MATRIX *, s32 *);
-extern void func_80017CF4(DrawBuf *, s32 *, Model *);
+extern void Model_Draw_80017CF4(DrawBuf *, s32 *, Model *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, Out *, s32 *, s32 *);
@@ -121,7 +121,7 @@ void func_80059B74(void) {
             m.t[2] = e->z;
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
             func_800161E0(&D_800F4CF0[e->model], &m, &D_800E7DC0);
-            func_80017CF4(&D_800EC410.buf[D_800EC410.index], &D_800E7DC0, &D_800F4CF0[e->model]);
+            Model_Draw_80017CF4(&D_800EC410.buf[D_800EC410.index], &D_800E7DC0, &D_800F4CF0[e->model]);
             continue;
         }
         func_8002FB20(&D_800E7980_viewMatrix);

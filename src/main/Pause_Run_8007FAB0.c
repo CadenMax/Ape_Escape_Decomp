@@ -106,7 +106,7 @@ extern void Cd_Manage_800125B8(void);
 extern void func_80012C70(u8 *, s32, s32);
 extern void func_80013254(s32);
 extern void func_800161E0(Model *, MATRIX *, s32 *);
-extern void func_80017CF4(u32 *, s32 *, Model *);
+extern void Model_Draw_80017CF4(u32 *, s32 *, Model *);
 extern void func_8001C938(u32 *, s32 *, Model *);
 extern void func_800286EC(s32);
 extern void func_800289F8(Rect16 *, void *);
@@ -527,11 +527,11 @@ s32 Pause_Run_8007FAB0(void) {
                         break;
                     case 7:
                         func_800161E0(&D_800EC190[0], &m, D_800E7DC0);
-                        func_80017CF4(ot, D_800E7DC0, &D_800EC190[0]);
+                        Model_Draw_80017CF4(ot, D_800E7DC0, &D_800EC190[0]);
                         m.t[0] += 0x40;
                         func_80030A50(0x800, &m);
                         func_800161E0(&D_800EC190[4], &m, D_800E7DC0);
-                        func_80017CF4(ot, D_800E7DC0, &D_800EC190[4]);
+                        Model_Draw_80017CF4(ot, D_800E7DC0, &D_800EC190[4]);
                         break;
                     case 5:
                         Matrix_Identity_8004639C(&m3);
@@ -545,7 +545,7 @@ s32 Pause_Run_8007FAB0(void) {
                         break;
                     default:
                         func_800161E0(&D_800EC120[i], &m, D_800E7DC0);
-                        func_80017CF4(ot, D_800E7DC0, &D_800EC120[i]);
+                        Model_Draw_80017CF4(ot, D_800E7DC0, &D_800EC120[i]);
                         break;
                     }
                 } else {

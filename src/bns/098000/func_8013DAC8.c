@@ -38,8 +38,8 @@ extern void func_80014824(void *, s32);
 extern void func_80030A50(s32, Mat32 *);
 extern void func_8002FF70(s32, Mat32 *, s32);
 extern void func_80030E80(s32, s32 *);
-extern void func_800157A0(Obj *, s32);
-extern void func_80016A80(Obj *);
+extern void Model_PoseBones_800157A0(Obj *, s32);
+extern void Model_ProjectVerts_80016A80(Obj *);
 extern void func_80051AC4(void *, void *, Obj *, s32);
 
 void func_8013DAC8(Obj *obj, s32 arg1, s8 *arg2) {
@@ -73,7 +73,7 @@ void func_8013DAC8(Obj *obj, s32 arg1, s8 *arg2) {
     sp10[1] = temp;
     sp10[0] = temp;
     func_80030E80(obj->unk14, sp10);
-    func_800157A0(obj, 3);
-    func_80016A80(obj);
+    Model_PoseBones_800157A0(obj, 3);
+    Model_ProjectVerts_80016A80(obj);
     func_80051AC4(&D_800EC410.arr[D_800EC410.unk0C], D_800E7DC0, obj, var_s3);
 }

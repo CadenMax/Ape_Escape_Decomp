@@ -53,7 +53,7 @@ extern void func_8002FF70(Mat *, Mat *, Mat *);
 extern void func_800161E0(UnkEC1D0 *, Mat *, u8 *);
 extern void func_8001D4C8(u8 *, s32);
 extern void func_8001D550(GfxBuf *, u8 *, UnkEC1D0 *);
-extern void func_80017CF4(GfxBuf *, u8 *, UnkEC1D0 *);
+extern void Model_Draw_80017CF4(GfxBuf *, u8 *, UnkEC1D0 *);
 extern void func_8006D0A4(void);
 
 // Draws the RC Car (D_800F5AE0_rcCar) when it is active (+0x70); called right
@@ -91,7 +91,7 @@ void RCCar_Draw_80099BC0(void) {
             func_8001D550(&D_800EC410.buf[D_800EC410.bufIdx], w, o);
         } while (0);
     } else {
-        func_80017CF4(&D_800EC410.buf[D_800EC410.bufIdx], w, o);
+        Model_Draw_80017CF4(&D_800EC410.buf[D_800EC410.bufIdx], w, o);
     }
     if (D_800EC392_heldGadget != 7) {
         D_800F5AE0_rcCar.unk30 = 0;

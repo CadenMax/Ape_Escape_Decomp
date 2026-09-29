@@ -40,8 +40,8 @@ extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_80139508(s32 *, SVECTOR *, s32);
 extern void func_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void func_800305D0(MATRIX *, VECTOR *);
-extern void func_800157A0(Item *, s32);
-extern void func_80016A80(Item *);
+extern void Model_PoseBones_800157A0(Item *, s32);
+extern void Model_ProjectVerts_80016A80(Item *);
 
 void func_8013BE9C(Item *it) {
     AnimRange *a;
@@ -102,6 +102,6 @@ void func_8013BE9C(Item *it) {
     scale.vz = s;
     func_800305D0(it->mtx, &scale);
     it->unk44 = (s * 3) >> 7;
-    func_800157A0(it, 1);
-    func_80016A80(it);
+    Model_PoseBones_800157A0(it, 1);
+    Model_ProjectVerts_80016A80(it);
 }

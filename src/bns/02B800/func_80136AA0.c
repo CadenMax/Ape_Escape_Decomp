@@ -55,9 +55,9 @@ extern UnkC D_800EC410;
 extern void func_80030200(s32 *, UnkD *);
 extern void func_80014824(UnkD *, s32);
 extern s32 func_800463C4(s32, s32, s32);
-extern void func_800157A0(UnkA *, s32);
-extern void func_80016A80(UnkA *);
-extern void func_80017CF4(void *, void *, UnkA *);
+extern void Model_PoseBones_800157A0(UnkA *, s32);
+extern void Model_ProjectVerts_80016A80(UnkA *);
+extern void Model_Draw_80017CF4(void *, void *, UnkA *);
 
 void func_80136AA0(void) {
     UnkD sp10;
@@ -87,8 +87,8 @@ void func_80136AA0(void) {
             p->unk2C = -0x12C;
             p->unk28 = (p->unk28 + D_80137060 + 0x30) >> 1;
         }
-        func_800157A0(p, 1);
-        func_80016A80(p);
-        func_80017CF4((u8 *) &D_800EC410 + 0x80 + D_800EC410.unkC * 0x4078, &D_800E7DC0, p);
+        Model_PoseBones_800157A0(p, 1);
+        Model_ProjectVerts_80016A80(p);
+        Model_Draw_80017CF4((u8 *) &D_800EC410 + 0x80 + D_800EC410.unkC * 0x4078, &D_800E7DC0, p);
     }
 }

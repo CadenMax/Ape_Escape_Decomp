@@ -41,8 +41,8 @@ extern Entry D_80145280[20];
 extern s32 func_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
 extern void func_80030E80(s32, s32 *);
-extern void func_800157A0(Entry *, s32);
-extern void func_80016A80(Entry *);
+extern void Model_PoseBones_800157A0(Entry *, s32);
+extern void Model_ProjectVerts_80016A80(Entry *);
 extern void func_80016EDC(Big *, u8 *, Entry *);
 
 void func_8013F4B4(void) {
@@ -71,8 +71,8 @@ void func_8013F4B4(void) {
                 sp10[1] = t;
                 sp10[0] = t;
                 func_80030E80(e->unk14, sp10);
-                func_800157A0(e, 3);
-                func_80016A80(e);
+                Model_PoseBones_800157A0(e, 3);
+                Model_ProjectVerts_80016A80(e);
                 func_80016EDC(&D_800EC410.arr[D_800EC410.unk0C], D_800E7DC0, e);
             }
         }

@@ -62,7 +62,7 @@ extern void func_800302F0(MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
 extern void func_80016D80(Model *);
 extern void func_8001CE74(void *, void *, Model *);
-extern void func_800180D8(void *, s32, void *);
+extern void Model_EmitPrims_800180D8(void *, s32, void *);
 
 void func_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale) {
     MATRIX mt;
@@ -110,5 +110,5 @@ void func_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale) {
     s->unk3F4 = 7;
     s->unk3C0 = D_800EC060.unk24;
     s->unk3C2 = D_800EC060.unk28;
-    func_800180D8(D_800EC410.buf[D_800EC410.index].pad, p, &D_800E7DC0);
+    Model_EmitPrims_800180D8(D_800EC410.buf[D_800EC410.index].pad, p, &D_800E7DC0);
 }

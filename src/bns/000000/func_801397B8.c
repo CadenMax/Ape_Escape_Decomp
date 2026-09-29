@@ -18,7 +18,7 @@ extern Unk20 D_800E9D40[];
 
 extern void func_801396E4(Unk20 *, s16 *, s32);
 extern void func_8002FF70(Unk20 *, Unk20 *, Unk20 *);
-extern void func_80016A80(Arg1 *);
+extern void Model_ProjectVerts_80016A80(Arg1 *);
 
 void func_801397B8(s16 *arg0, Arg1 *arg1, s32 arg2) {
     s32 i;
@@ -28,5 +28,5 @@ void func_801397B8(s16 *arg0, Arg1 *arg1, s32 arg2) {
         func_801396E4(&D_800E9D40[i], arg0, arg2);
         func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D40[i], &D_800E9D40[i]);
     }
-    func_80016A80(arg1);
+    Model_ProjectVerts_80016A80(arg1);
 }

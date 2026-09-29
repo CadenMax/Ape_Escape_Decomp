@@ -39,8 +39,8 @@ extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
 extern void func_8001486C(SVECTOR *, MATRIX *);
 extern void func_80030E80(MATRIX *, void *);
-extern void func_800157A0(Actor *, s32);
-extern void func_80016A80(Actor *);
+extern void Model_PoseBones_800157A0(Actor *, s32);
+extern void Model_ProjectVerts_80016A80(Actor *);
 extern void func_8013D290(Buffer *, MATRIX *, Actor *, s32);
 
 s32 func_8013E9C8(Actor *arg0, void *arg1, s32 arg2, s32 arg3) {
@@ -66,7 +66,7 @@ s32 func_8013E9C8(Actor *arg0, void *arg1, s32 arg2, s32 arg3) {
     if (arg3 == 0) {
         func_8001486C(&arg0->unk60, arg0->unk14);
         func_80030E80(arg0->unk14, arg1);
-        func_800157A0(arg0, 3);
+        Model_PoseBones_800157A0(arg0, 3);
     } else {
         Actor *other = &D_80143D70;
         Matrix_Identity_8004639C((MATRIX *)0x1F800018);
@@ -74,11 +74,11 @@ s32 func_8013E9C8(Actor *arg0, void *arg1, s32 arg2, s32 arg3) {
         func_8001486C(&arg0->unk60, arg0->unk14);
         func_8002FF70(arg0->unk14, (MATRIX *)0x1F800018, arg0->unk14);
         func_80030E80(arg0->unk14, arg1);
-        func_800157A0(other, 3);
+        Model_PoseBones_800157A0(other, 3);
         func_80014770(D_800EC410.count * 773, &D_800E9F80[0]);
         func_80014770(D_800EC410.count * 773, &D_800E9F80[1]);
     }
-    func_80016A80(arg0);
+    Model_ProjectVerts_80016A80(arg0);
     func_8013D290(&D_800EC410.buffers[D_800EC410.index], &D_800E7DC0, arg0, arg2);
     return 0;
 }

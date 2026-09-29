@@ -62,7 +62,7 @@ extern void func_80031850(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_800161E0(void *, void *, void *);
 extern void func_80015D78(s32, s32, s32, s32);
-extern void func_80017CF4(void *, void *, void *);
+extern void Model_Draw_80017CF4(void *, void *, void *);
 extern s32 func_80079858(s32, s32, s32);
 extern s32 func_80043420(s32, s32, s32);
 extern Unk8005815CSub *func_80072280(void);
@@ -110,7 +110,7 @@ void func_8007C72C(void) {
     func_80015D78(2, col, col, col);
 
     if (var_s4 < 0x10 || (var_s4 & 1)) {
-        func_80017CF4(D_800EC418, D_800E7DC0, D_800EC1F0);
+        Model_Draw_80017CF4(D_800EC418, D_800E7DC0, D_800EC1F0);
     }
     func_80015D78(3, 0, 0, 0);
 

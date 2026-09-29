@@ -76,7 +76,7 @@ extern s32 func_8007CAA8(s32);
 extern void func_80066CF0(void *, void *, s32);
 extern s32 func_8009A284(void);
 extern void func_80020A40(void *, s32, s32, s32, s32);
-extern void func_800180D8(void *, s32, void *);
+extern void Model_EmitPrims_800180D8(void *, s32, void *);
 extern void Sound_StopSE_80088144(s32, s16);
 extern s16 func_800879B8(s32, s32);
 extern void func_80087D00(s32, s16, s32);
@@ -112,7 +112,7 @@ void func_80099E50(void) {
             }
             c = c | (((c >> 1) << 16) | ((c >> 1) << 8));
             func_80020A40(&D_800EC230, (D_800EC410.unk0 & 0x1F) << 8, 0, 6, c);
-            func_800180D8(&D_800EC410.unk80[D_800EC410.unkC], D_800EC230.unk8, &D_800E7DC0);
+            Model_EmitPrims_800180D8(&D_800EC410.unk80[D_800EC410.unkC], D_800EC230.unk8, &D_800E7DC0);
             p = D_800EC410.prim;
             if (D_800EC410.unk0 % (0x28 - n) < 10) {
                 ((Sprt *)p)->len = 5;
@@ -139,7 +139,7 @@ void func_80099E50(void) {
             }
         } else {
             func_80020A40(&D_800EC230, ((D_800EC410.unk0 & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
-            func_800180D8(&D_800EC410.unk80[D_800EC410.unkC], D_800EC230.unk8, &D_800E7DC0);
+            Model_EmitPrims_800180D8(&D_800EC410.unk80[D_800EC410.unkC], D_800EC230.unk8, &D_800E7DC0);
 
             if (D_800F51E0_gadgets.unk16 != -1) {
                 Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.unk16);

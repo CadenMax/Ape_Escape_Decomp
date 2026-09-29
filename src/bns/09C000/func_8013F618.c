@@ -41,8 +41,8 @@ extern u8 D_800E7DC0;
 extern s32 func_80051430(void *, s32, s32);
 extern void func_80030FC0(void *, void *);
 extern void func_80030E80(void *, VECTOR *);
-extern void func_800157A0(Particle *, s32);
-extern void func_80016A80(Particle *);
+extern void Model_PoseBones_800157A0(Particle *, s32);
+extern void Model_ProjectVerts_80016A80(Particle *);
 extern void func_80016EDC(BigElem *, u8 *, Particle *);
 
 void func_8013F618(void) {
@@ -81,8 +81,8 @@ void func_8013F618(void) {
             sp10.vy = v;
             sp10.vx = v;
             func_80030E80(p->unk14, &sp10);
-            func_800157A0(p, 3);
-            func_80016A80(p);
+            Model_PoseBones_800157A0(p, 3);
+            Model_ProjectVerts_80016A80(p);
             func_80016EDC(&D_800EC410.elems[D_800EC410.unkC], &D_800E7DC0, p);
         }
     }

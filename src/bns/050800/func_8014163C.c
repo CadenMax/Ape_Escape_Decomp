@@ -38,8 +38,8 @@ extern s32 func_80079858(s32, s32, s32);
 extern void func_80014824(s32 *, s32);
 extern s32 func_8002FB70(s32);
 extern void func_80015524(Obj *, s32);
-extern void func_80016A80(Obj *);
-extern void func_80017CF4(void *, s32 *, Obj *);
+extern void Model_ProjectVerts_80016A80(Obj *);
+extern void Model_Draw_80017CF4(void *, s32 *, Obj *);
 
 void func_8014163C(void) {
     Obj *obj;
@@ -82,7 +82,7 @@ void func_8014163C(void) {
     D_800F4BF0[2].vz = -0x380;
 
     func_80015524(obj, 1);
-    func_80016A80(obj);
-    func_80017CF4(D_800EC410.unk8, &D_800E7DC0, obj);
+    Model_ProjectVerts_80016A80(obj);
+    Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, obj);
     obj->unk28 = saved;
 }

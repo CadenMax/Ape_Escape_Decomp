@@ -48,9 +48,9 @@ extern s32 D_800E7DC0;
 
 extern void func_80030200(s16 *, void *);
 extern void func_80014824(void *, s32);
-extern void func_800157A0(Item *, s32);
-extern void func_80016A80(Item *);
-extern void func_80017CF4(void *, s32 *, Item *);
+extern void Model_PoseBones_800157A0(Item *, s32);
+extern void Model_ProjectVerts_80016A80(Item *);
+extern void Model_Draw_80017CF4(void *, s32 *, Item *);
 
 void func_80137DEC(Item *arr) {
     u8 m[8];
@@ -89,8 +89,8 @@ void func_80137DEC(Item *arr) {
             p->unk5C = tbl[p->unk70].unk0;
             p->unk5E = p->unk70;
         }
-        func_800157A0(p, 1);
-        func_80016A80(p);
-        func_80017CF4(&D_800EC410.elems[D_800EC410.unkC], &D_800E7DC0, p);
+        Model_PoseBones_800157A0(p, 1);
+        Model_ProjectVerts_80016A80(p);
+        Model_Draw_80017CF4(&D_800EC410.elems[D_800EC410.unkC], &D_800E7DC0, p);
     }
 }

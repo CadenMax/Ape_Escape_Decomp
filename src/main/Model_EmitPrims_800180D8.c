@@ -35,7 +35,8 @@ extern u8 *func_80019DFC(void *, u8 *, void *);
 extern u8 *func_80018624(void *, u8 *, void *);
 extern u8 *func_8001B3EC(void *, u8 *, void *);
 
-void func_800180D8(void *arg0, u8 *p, void *arg2) {
+// Emits a model's polygons from projected vertices into an ordering table.
+void Model_EmitPrims_800180D8(void *arg0, u8 *p, void *arg2) {
     s32 code;
 
     code = p[3] & 0xFC;

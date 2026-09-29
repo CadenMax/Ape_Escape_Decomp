@@ -33,9 +33,9 @@ extern MATRIX D_800E7DC0;
 extern u8 *D_800B4E24;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_800157A0(Actor *, s32);
-extern void func_80016A80(Actor *);
-extern void func_80017CF4(void *, MATRIX *, Actor *);
+extern void Model_PoseBones_800157A0(Actor *, s32);
+extern void Model_ProjectVerts_80016A80(Actor *);
+extern void Model_Draw_80017CF4(void *, MATRIX *, Actor *);
 extern void func_8001610C(void *, MATRIX *, MATRIX *);
 extern void func_80017F1C(void *, MATRIX *, void *, s32);
 extern s32 func_8002FB70(s32);
@@ -61,9 +61,9 @@ void func_801368CC(void) {
         D_80136F00.unk5C = D_80136F00.unk74[(s16)D_80136F00.unk70].unk0;
         D_80136F00.unk5E = D_80136F00.unk70;
     }
-    func_800157A0(&D_80136F00, 1);
-    func_80016A80(&D_80136F00);
-    func_80017CF4(D_800EC410.unk8, &D_800E7DC0, &D_80136F00);
+    Model_PoseBones_800157A0(&D_80136F00, 1);
+    Model_ProjectVerts_80016A80(&D_80136F00);
+    Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, &D_80136F00);
     func_8001610C(D_800B4E24, D_80136F00.unk14, &D_800E7DC0);
     func_80017F1C(D_800EC410.unk8, &D_800E7DC0, D_800B4E24, 0);
 

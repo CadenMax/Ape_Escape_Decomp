@@ -32,8 +32,8 @@ extern s32 func_80079858(s32, s32, s32);
 extern void func_80014824(s32 *, s32);
 extern s32 func_8002FB70(s32);
 extern void func_80015524(Actor *, s32);
-extern void func_80016A80(Actor *);
-extern void func_80017CF4(s32, void *, Actor *);
+extern void Model_ProjectVerts_80016A80(Actor *);
+extern void Model_Draw_80017CF4(s32, void *, Actor *);
 
 void func_801423AC(void) {
     Actor *p;
@@ -69,7 +69,7 @@ void func_801423AC(void) {
     D_800F4BF0[2].vy = 0;
     D_800F4BF0[2].vz = -0x380;
     func_80015524(p, 1);
-    func_80016A80(p);
-    func_80017CF4(D_800EC410[2], &D_800E7DC0, p);
+    Model_ProjectVerts_80016A80(p);
+    Model_Draw_80017CF4(D_800EC410[2], &D_800E7DC0, p);
     p->unk28 = saved;
 }

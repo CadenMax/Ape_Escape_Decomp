@@ -62,8 +62,8 @@ extern s32 D_800E7DC0[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_80014824(void *, s32);
-extern void func_800157A0(Obj *, s32);
-extern void func_80016A80(Obj *);
+extern void Model_PoseBones_800157A0(Obj *, s32);
+extern void Model_ProjectVerts_80016A80(Obj *);
 extern void func_80017DB4(void *, s32 *, Obj *, s32);
 extern void func_8001F624(s32 *, s32, s32, s32);
 extern s32 func_8007165C(void);
@@ -157,8 +157,8 @@ void func_80071A58(void) {
                 o->y = e->pos.vy;
                 o->z = e->pos.vz;
                 func_80014824(&e->rot, o->unk14);
-                func_800157A0(o, 1);
-                func_80016A80(o);
+                Model_PoseBones_800157A0(o, 1);
+                Model_ProjectVerts_80016A80(o);
                 func_80017DB4(D_800EC410.unk8, D_800E7DC0, o, flag);
                 func_8001F624(&o->x, e->pos.vy, 0x40, 0);
             }

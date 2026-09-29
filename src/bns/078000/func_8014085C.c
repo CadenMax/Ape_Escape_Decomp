@@ -106,8 +106,8 @@ extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s16 func_800463C4(s32, s32, s32);
 extern void func_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void func_80015524(Obj *, s32);
-extern void func_80016A80(Obj *);
-extern void func_80017CF4(void *, MATRIX *, void *);
+extern void Model_ProjectVerts_80016A80(Obj *);
+extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_800161E0(void *, MATRIX *, MATRIX *);
@@ -215,14 +215,14 @@ void func_8014085C(void) {
         D_800F4BF0[1].vy = 0;
         D_800F4BF0[1].vz = 0;
         func_80015524(a, 3);
-        func_80016A80(a);
-        func_80017CF4(D_800EC410.unk8 + 0x80, &D_800E7DC0, a);
+        Model_ProjectVerts_80016A80(a);
+        Model_Draw_80017CF4(D_800EC410.unk8 + 0x80, &D_800E7DC0, a);
         Matrix_Identity_8004639C(&m);
         m.t[2] = 0x20;
         m.t[1] = -0xC8;
         func_8002FF70(&D_800E9D20, &m, &m);
         func_800161E0(a->unk90, &m, &D_800E7DC0);
-        func_80017CF4(D_800EC410.unk8, &D_800E7DC0, a->unk90);
+        Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, a->unk90);
     }
     if (a->unk8E < 5 && D_800E6990_cameraCtl.unk46 != 1) {
         r.vx = a->unk1C + ((RAND() >> 8) + 0xFF80); r.vy = a->unk1E - (RAND() >> 9); r.vz = a->unk20 + ((RAND() >> 8) + 0xFF80);

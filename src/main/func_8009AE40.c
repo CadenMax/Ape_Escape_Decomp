@@ -90,7 +90,7 @@ extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void func_8007A38C(void);
 extern void func_8007A364(void);
 extern void func_800161E0(void *, void *, void *);
-extern void func_80017CF4(void *, void *, void *);
+extern void Model_Draw_80017CF4(void *, void *, void *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
@@ -118,7 +118,7 @@ void func_8009AE40(void) {
         return;
     }
     func_800161E0(&D_800EC150, &D_800E9F00, D_800E7DC0);
-    func_80017CF4(D_800EC410.buf[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC150);
+    Model_Draw_80017CF4(D_800EC410.buf[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC150);
     func_8002FB20(&D_800F49D0[0]);
     func_8002FB50(&D_800F49D0[0]);
     gte_ldv0(D_800EC150.unkC + 8);

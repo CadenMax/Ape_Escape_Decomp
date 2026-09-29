@@ -44,8 +44,8 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_800A3820(void *, s32, s32);
-extern void func_800157A0(Actor *, s32);
-extern void func_80016A80(Actor *);
+extern void Model_PoseBones_800157A0(Actor *, s32);
+extern void Model_ProjectVerts_80016A80(Actor *);
 extern void func_8001D4C8(MATRIX *, s32);
 extern void func_8001D550(u32 *, MATRIX *, Actor *);
 extern void func_8013D0A0(u32 *, MATRIX *, Actor *, s32);
@@ -89,8 +89,8 @@ s32 func_8013DB94(Actor *arg0, void *arg1, s32 arg2) {
             func_800300D0(&m, &arg0->unk60, &arg0->unk60);
         }
     }
-    func_800157A0(arg0, 3);
-    func_80016A80(arg0);
+    Model_PoseBones_800157A0(arg0, 3);
+    Model_ProjectVerts_80016A80(arg0);
     if ((u8)(D_80142320.unk1 - 2) < 3 || D_80142320.unk8 != 0) {
         func_8001D4C8(&D_800E7DC0, D_800EC2A0_player.unk0->unk6);
         func_8001D550(D_800EC418, &D_800E7DC0, arg0);

@@ -20,8 +20,8 @@ extern u8 D_800E7DC0[];
 
 extern void func_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void func_80015524(Thing *, s32);
-extern void func_80016A80(Thing *);
-extern void func_80017CF4(void *, u8 *, Thing *);
+extern void Model_ProjectVerts_80016A80(Thing *);
+extern void Model_Draw_80017CF4(void *, u8 *, Thing *);
 
 void func_8013AF54(Thing *arg0) {
     s32 x;
@@ -38,6 +38,6 @@ void func_8013AF54(Thing *arg0) {
     D_800F4BF0[2].vy = -x * 64;
     D_800F4BF0[2].vz = 0;
     func_80015524(arg0, 1);
-    func_80016A80(arg0);
-    func_80017CF4(D_800EC410.unk08, D_800E7DC0, arg0);
+    Model_ProjectVerts_80016A80(arg0);
+    Model_Draw_80017CF4(D_800EC410.unk08, D_800E7DC0, arg0);
 }

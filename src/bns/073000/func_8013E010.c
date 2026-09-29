@@ -40,8 +40,8 @@ extern s32 Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 extern s32 func_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
-extern void func_800157A0(Obj *, s32);
-extern void func_80016A80(Obj *);
+extern void Model_PoseBones_800157A0(Obj *, s32);
+extern void Model_ProjectVerts_80016A80(Obj *);
 extern void func_80016EDC(u8 *, u8 *, Obj *);
 extern void func_8006D5A8(SVECTOR *);
 
@@ -76,8 +76,8 @@ void func_8013E010(Actor *arg0) {
         o->rz = (o->rz + o->rvz) % 0x1000;
         if (func_80051430(&o->x, 0, 0) == 0) {
             func_80030FC0(&o->rx, o->unk14);
-            func_800157A0(o, 3);
-            func_80016A80(o);
+            Model_PoseBones_800157A0(o, 3);
+            Model_ProjectVerts_80016A80(o);
             func_80016EDC(D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, o);
             Effect_Spawn_80069918(7, &sp10);
             func_8006D5A8(&sp10);

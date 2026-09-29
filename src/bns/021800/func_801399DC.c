@@ -77,9 +77,9 @@ extern s32 D_800E7DC0;
 
 extern void func_80030200(s16 *, void *);
 extern void func_80014824(void *, s32);
-extern void func_800157A0(Item *, s32);
-extern void func_80016A80(Item *);
-extern void func_80017CF4(void *, s32 *, Item *);
+extern void Model_PoseBones_800157A0(Item *, s32);
+extern void Model_ProjectVerts_80016A80(Item *);
+extern void Model_Draw_80017CF4(void *, s32 *, Item *);
 
 void func_801399DC(Item *arr) {
     u8 m[8];
@@ -123,8 +123,8 @@ void func_801399DC(Item *arr) {
                 p->unk5C--;
             }
         }
-        func_800157A0(p, 1);
-        func_80016A80(p);
+        Model_PoseBones_800157A0(p, 1);
+        Model_ProjectVerts_80016A80(p);
         if (p->unk72 & 2) {
             if (D_800EC410.unk8128 == 0x17) {
                 continue;
@@ -135,12 +135,12 @@ void func_801399DC(Item *arr) {
                 k = func_8002FB70(D_800EC410.frame << 4) / 50 + 0x8C;
             }
             func_80139F18(1, p->unk0->unk6, k);
-            func_80017CF4(D_800EC410.unk8, &D_800EA120, p);
+            Model_Draw_80017CF4(D_800EC410.unk8, &D_800EA120, p);
             func_80139F18(0, p->unk0->unk6, k);
             func_8001C938(D_800EC410.unk8, &D_800EA120, p);
             func_80139E44(k);
         } else {
-            func_80017CF4(&D_800EC410.elems[D_800EC410.unkC], &D_800E7DC0, p);
+            Model_Draw_80017CF4(&D_800EC410.elems[D_800EC410.unkC], &D_800E7DC0, p);
             if (D_8013B9D8_textCursor.unk48 != 0) {
                 func_8001610C(D_800B4E24 + 0x80, &D_800E9D40, &D_800E7DC0);
                 func_80017F1C(D_800EC410.unk8, &D_800E7DC0, D_800B4E24 + 0x80, 0);

@@ -22,8 +22,8 @@ extern u8 D_800E7DC0[];
 extern s32 func_80051430(void *, s32, s32);
 extern void func_8001486C(void *, s32);
 extern void func_80030E80(s32, s32 *);
-extern void func_800157A0(Thing *, s32);
-extern void func_80016A80(Thing *);
+extern void Model_PoseBones_800157A0(Thing *, s32);
+extern void Model_ProjectVerts_80016A80(Thing *);
 extern void func_80016EDC(void *, void *, Thing *);
 
 void func_80140024(s32 arg0, s32 arg1) {
@@ -37,8 +37,8 @@ void func_80140024(s32 arg0, s32 arg1) {
         sp10[0] = arg1 << 8;
         func_8001486C(thing->unk60, thing->unk14);
         func_80030E80(thing->unk14, sp10);
-        func_800157A0(thing, 3);
-        func_80016A80(thing);
+        Model_PoseBones_800157A0(thing, 3);
+        Model_ProjectVerts_80016A80(thing);
         func_80016EDC(D_800EC410.items[D_800EC410.unkC], D_800E7DC0, thing);
     }
 }

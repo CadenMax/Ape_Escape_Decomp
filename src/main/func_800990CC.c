@@ -51,8 +51,8 @@ extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_800302F0(MATRIX *, MATRIX *);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_80017CF4(UnkEC410Entry *, s32 *, MainStruct *);
-extern void func_80016A80(MainStruct *);
+extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, MainStruct *);
+extern void Model_ProjectVerts_80016A80(MainStruct *);
 
 void func_800990CC(void) {
     SVECTOR sp10;
@@ -129,6 +129,6 @@ void func_800990CC(void) {
     func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890.unk14->unk40, &D_800E0890.unk14->unk40);
     func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890.unk14->unk60, &D_800E0890.unk14->unk60);
 
-    func_80016A80(&D_800E0890);
-    func_80017CF4(D_800EC418, &D_800E7DC0, &D_800E0890);
+    Model_ProjectVerts_80016A80(&D_800E0890);
+    Model_Draw_80017CF4(D_800EC418, &D_800E7DC0, &D_800E0890);
 }

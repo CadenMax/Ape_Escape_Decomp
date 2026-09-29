@@ -132,7 +132,7 @@ extern s32 D_800E7DC0[];
 
 extern void func_80013254(s32);
 extern void func_800161E0(void *, MATRIX *, s32 *);
-extern void func_80017CF4(u32 *, s32 *, void *);
+extern void Model_Draw_80017CF4(u32 *, s32 *, void *);
 extern void func_8001F3C0(u32 *);
 extern void func_800286EC(s32);
 extern void func_80028C84(void *);
@@ -598,7 +598,7 @@ void DebugMenu_Run_8007D590(void) {
                 vv.vx = vv.vy = vv.vz = win->unk1C;
                 func_80030E80(&m, &vv);
                 func_800161E0(D_800F4D10, &m, D_800E7DC0);
-                func_80017CF4(D_800EC410.buf[D_800EC410.index].ot, D_800E7DC0, D_800F4D10);
+                Model_Draw_80017CF4(D_800EC410.buf[D_800EC410.index].ot, D_800E7DC0, D_800F4D10);
             }
             G4->len = 8;
             G4->code = 0x38;

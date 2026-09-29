@@ -31,7 +31,7 @@ extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *c);
 extern void func_8001610C(void *a, MATRIX *m, MATRIX *n);
 typedef struct { u8 pad[0xE]; u16 count; } Header;
 typedef struct { Header *header; CVECTOR *colors; void *data; } Model;
-extern void func_800180D8(void *a, void *b, MATRIX *c);
+extern void Model_EmitPrims_800180D8(void *a, void *b, MATRIX *c);
 
 // Draws a lit model at `pos` with rotation `arg1`; arg3 scales its vertex
 // colours through the GTE (0x1000 = full, the level select passes 0x200 to dim
@@ -64,5 +64,5 @@ void func_8013759C(SVECTOR *pos, void *arg1, Model *arg2, s32 arg3) {
         gte_cc();
         gte_strgb(&dst[i]);
     }
-    func_800180D8(&D_800EC410.unk_80[D_800EC410.unk_0C], data, &D_800E7DC0);
+    Model_EmitPrims_800180D8(&D_800EC410.unk_80[D_800EC410.unk_0C], data, &D_800E7DC0);
 }

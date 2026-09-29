@@ -54,8 +54,8 @@ extern void func_80014D90();
 extern void func_800315A0();
 extern void func_80014770();
 extern void func_80015524();
-extern void func_80016A80();
-extern void func_80017CF4();
+extern void Model_ProjectVerts_80016A80();
+extern void Model_Draw_80017CF4();
 
 void func_80142808(void) {
     SVECTOR sv;
@@ -83,7 +83,7 @@ void func_80142808(void) {
     }
     func_80014770(0x400, D_800EC2A0_player.unk14);
     func_80015524(&D_800EC2A0_player, 7);
-    func_80016A80(&D_800EC2A0_player);
-    func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800EC2A0_player);
+    Model_ProjectVerts_80016A80(&D_800EC2A0_player);
+    Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800EC2A0_player);
     D_800EC2A0_player.unkE0 = 0;
 }
