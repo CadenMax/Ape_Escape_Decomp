@@ -46,8 +46,8 @@ typedef struct Actor {
 
 extern Actor D_800E6A20_zako[];
 
-extern void func_80055424(Actor *, s32);
-extern s32 func_800558AC(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_80058154(Actor *, s16);
 extern void func_8013DEEC(Actor *, s32);
 extern void func_8013E05C(Actor *);
@@ -72,8 +72,8 @@ void func_8013E52C(Actor *a) {
         a->unkAA = 0;
         a->unk60 = D_800E6A20_zako[a->unkCA].unk60;
         a->unkAC = D_800E6A20_zako[a->unkCA].unkAC;
-        func_80055424(a, 0xB5);
-        func_800558AC(a, 0x14);
+        Obj_PlaySE_80055424(a, 0xB5);
+        Obj_Countdown_800558AC(a, 0x14);
         a->unk7F = 2;
         a->unk80 = 1;
         a->unk5C = a->unk88[2].unk0;
@@ -83,9 +83,9 @@ void func_8013E52C(Actor *a) {
     switch (a->unk80) {
     case 1:
         func_8013DEEC(a, 2);
-        if (func_800558AC(a, -1) == 0) {
+        if (Obj_Countdown_800558AC(a, -1) == 0) {
             a->unk80 = 4;
-            func_800558AC(a, 0xF0);
+            Obj_Countdown_800558AC(a, 0xF0);
         }
         break;
     case 4:
@@ -93,7 +93,7 @@ void func_8013E52C(Actor *a) {
         func_8013DEEC(a, 2);
         if (func_8013DFEC(a) == 0) {
             a->unkB4 = func_80058240(a, 0xAA, a->unk24, a->unk28, a->unk2C, 1, 0x201);
-            if (func_800558AC(a, -1) == 0) {
+            if (Obj_Countdown_800558AC(a, -1) == 0) {
                 func_80051EB8(a, 0);
             }
         }

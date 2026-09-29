@@ -45,7 +45,7 @@ extern u16 D_800AE9D2;
 
 extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_80056BE4(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_80057114(s32, s32, s16);
+extern s32 Player_WithinXZ_80057114(s32, s32, s16);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 
@@ -81,9 +81,9 @@ void func_80057CD0(void) {
                 rnd = D_800AE9D2 * 5 + 1;
                 var_s1 = (rnd >> 8) + 0x320;
                 D_800AE9D2 = rnd;
-            } else if (func_80057114((s16) var_s3, (s16) var_s4, m->unkA6) != 0) {
+            } else if (Player_WithinXZ_80057114((s16) var_s3, (s16) var_s4, m->unkA6) != 0) {
                 var_s1 = m->unkA6;
-            } else if (func_80057114(m->unk9A, m->unk9E, m->unkA4) != 0) {
+            } else if (Player_WithinXZ_80057114(m->unk9A, m->unk9E, m->unkA4) != 0) {
                 var_s3 = D_800EC2A0_player.unk24;
                 var_s4 = D_800EC2A0_player.unk2C;
                 rnd = D_800AE9D2 * 5 + 1;

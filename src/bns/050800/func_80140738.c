@@ -46,7 +46,7 @@ typedef struct Box {
 
 extern u8 D_800EC410[];
 
-void func_80087AF8(s32, Thing *);
+void Sound_PlaySEAt_80087AF8(s32, Thing *);
 void func_80091E04(s32, Box *, s32);
 
 s32 func_80140738(Arg *arg0) {
@@ -59,7 +59,7 @@ s32 func_80140738(Arg *arg0) {
     ent = &(*(Thing **)(base + 0x8214))[arg0->unk4];
     ent->unk18 |= 0x8000;
     if (ent->unk22 == 0x64) {
-        func_80087AF8(0xB7, ent);
+        Sound_PlaySEAt_80087AF8(0xB7, ent);
     }
     temp_v1 = arg0->unk8;
     if (temp_v1 >= 0) {

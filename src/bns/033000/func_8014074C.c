@@ -35,7 +35,7 @@ typedef struct Obj8014074C {
     s32 unkE0;
 } Obj8014074C;
 
-extern void func_800558AC(Obj8014074C *, s32);
+extern void Obj_Countdown_800558AC(Obj8014074C *, s32);
 extern void func_80051E54(Obj8014074C *);
 
 void func_8014074C(Obj8014074C *obj) {
@@ -54,6 +54,6 @@ void func_8014074C(Obj8014074C *obj) {
     obj->unk48 = 0;
     obj->unkE0 &= ~0x1000;
     obj->unk5C = obj->unk88->unk4;
-    func_800558AC(obj, (s16)(temp % 60) + 60);
+    Obj_Countdown_800558AC(obj, (s16)(temp % 60) + 60);
     func_80051E54(obj);
 }

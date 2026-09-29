@@ -34,7 +34,7 @@ typedef struct Actor {
 extern Actor D_800EC2A0_player;
 
 extern void func_8005687C(Actor *, s16, s16, s32, s32);
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_80052058(Actor *, s32);
 
 void func_8013FF1C(Actor *arg0) {
@@ -60,7 +60,7 @@ clear:
         }
     }
 
-    if (func_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA4) == 0) {
+    if (Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA4) == 0) {
         arg0->unk80 = 7;
         if (arg0->unk7F != 0) {
             arg0->unk7F = 3;

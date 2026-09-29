@@ -56,7 +56,7 @@ extern u16 D_800AE9D0;
 
 extern s32 func_80057160(Obj *, s32, s32);
 extern void func_8013F144(Obj *);
-extern s32 func_800558AC(Obj *, s32);
+extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern void func_8013F26C(Obj *);
 extern void func_8013F484(Obj *);
 extern void func_8013F100(Obj *);
@@ -87,7 +87,7 @@ void func_8013F694(Obj *obj) {
     switch (obj->unk80) {
     case 1:
         func_8013F144(obj);
-        if (func_800558AC(obj, -1) == 0) {
+        if (Obj_Countdown_800558AC(obj, -1) == 0) {
             func_8013F26C(obj);
         }
         break;

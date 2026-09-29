@@ -24,7 +24,7 @@ typedef struct Ent {
 
 extern void func_8013E2A4(Ent *, s32);
 extern void func_8013E980(Ent *);
-extern void func_80055424(Ent *, s32);
+extern void Obj_PlaySE_80055424(Ent *, s32);
 
 void func_8013EE4C(Ent *arg0) {
     switch (arg0->unk7F) {
@@ -35,7 +35,7 @@ void func_8013EE4C(Ent *arg0) {
         arg0->unkDD = 1;
         arg0->unk8F = 0;
         func_8013E2A4(arg0, 1);
-        func_80055424(arg0, 0x14);
+        Obj_PlaySE_80055424(arg0, 0x14);
         break;
     case 8:
         arg0->unk8F++;

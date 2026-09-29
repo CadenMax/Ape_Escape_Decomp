@@ -24,7 +24,7 @@ extern Entity D_800EC2A0_player;
 extern void func_8005687C(Entity *, s16, s16, s32, s32);
 extern void func_800573C0(Entity *, s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013DF40(Entity *arg0) {
     arg0->unk80 = 6;
@@ -34,5 +34,5 @@ void func_8013DF40(Entity *arg0) {
     func_800573C0(arg0, 0, 0, 0);
     Sound_PlaySE_800878D0(0x5F);
     Sound_PlaySE_800878D0(0x15);
-    func_80055424(arg0, 0xB6);
+    Obj_PlaySE_80055424(arg0, 0xB6);
 }

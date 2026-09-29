@@ -6,12 +6,12 @@ typedef struct Struct800539D4 {
     s16 unkAA;
 } Struct800539D4;
 
-extern void func_80055424(Struct800539D4 *, s32);
+extern void Obj_PlaySE_80055424(Struct800539D4 *, s32);
 
 void func_800539D4(Struct800539D4 *arg0) {
     if (arg0->unkA8 > 0) {
         if (arg0->unkAA == 0) {
-            func_80055424(arg0, 0xA1);
+            Obj_PlaySE_80055424(arg0, 0xA1);
             arg0->unkAA = 1;
         }
     } else if (arg0->unkAA != 0) {

@@ -27,7 +27,7 @@ extern Big D_800E6A20_zako[];
 extern u8 D_800B1D08[];
 extern u16 D_800AE9D0;
 
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void func_80051E54(Obj *);
 extern void func_8013F354(Obj *, Big *);
 extern void func_800A3820(void *, s32, s32);
@@ -47,7 +47,7 @@ void func_8013F020(Obj *obj) {
         }
         obj->unk84 = 0x14;
         D_80143168 = 10;
-        func_80055424(obj, 0xB7);
+        Obj_PlaySE_80055424(obj, 0xB7);
         func_80051E54(obj);
         func_8013F354(obj, &D_800E6A20_zako[obj->unkCA]);
         func_800A3820(&r, 0, 8);

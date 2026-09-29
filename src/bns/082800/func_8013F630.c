@@ -41,7 +41,7 @@ extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_80046638(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 
 void func_8013F630(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
     SVECTOR v;
@@ -112,5 +112,5 @@ void func_8013F630(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
         }
     }
     b->unkE = o->unkCB;
-    func_80055424(o, 0x77);
+    Obj_PlaySE_80055424(o, 0x77);
 }

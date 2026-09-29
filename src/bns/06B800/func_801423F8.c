@@ -39,7 +39,7 @@ extern BigStruct D_800EC410;
 extern Obj20 *D_800B4E24;
 extern s32 D_800EC2CC;
 
-extern void func_80087AF8(s32, Entry38 *);
+extern void Sound_PlaySEAt_80087AF8(s32, Entry38 *);
 extern s32 func_801426D4(Entry38 *, s16 *);
 
 s32 func_801423F8(Actor *arg0) {
@@ -56,7 +56,7 @@ s32 func_801423F8(Actor *arg0) {
     case 1:
     case 5:
         if (arg0->unk6 == 0) {
-            func_80087AF8(0xAD, entry);
+            Sound_PlaySEAt_80087AF8(0xAD, entry);
         }
         arg0->unk6 += 0x40;
         if (entry->unk8 < arg0->unk6) {
@@ -89,7 +89,7 @@ s32 func_801423F8(Actor *arg0) {
         break;
     case 3:
         if (arg0->unk6 == entry->unk8) {
-            func_80087AF8(0xAD, entry);
+            Sound_PlaySEAt_80087AF8(0xAD, entry);
         }
         arg0->unk6 -= 0x40;
         if (arg0->unk6 < 0) {

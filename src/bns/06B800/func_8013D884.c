@@ -34,8 +34,8 @@ extern void func_8005868C(Entity *, s32);
 extern void func_8013D72C(Entity *);
 extern void func_8013D7FC(Entity *);
 extern u8 func_8008850C(s32, s32, void *);
-extern s32 func_800558AC(Entity *, s32);
-extern s32 func_80057114(u32, u32, s32);
+extern s32 Obj_Countdown_800558AC(Entity *, s32);
+extern s32 Player_WithinXZ_80057114(u32, u32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013D884(Entity *arg0) {
@@ -64,12 +64,12 @@ void func_8013D884(Entity *arg0) {
             arg0->unk80 = 3;
             arg0->unk7F = 2;
             arg0->unk5C = arg0->unk88[2].unk0;
-            func_800558AC(arg0, 0xF0);
+            Obj_Countdown_800558AC(arg0, 0xF0);
         }
         break;
     case 3:
-        if (func_800558AC(arg0, -1) == 0) {
-            if (func_80057114(D_80142CA0[0], D_80142CA0[2], 0x600) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
+            if (Player_WithinXZ_80057114(D_80142CA0[0], D_80142CA0[2], 0x600) == 0) {
                 arg0->unk80 = 4;
                 arg0->unk7F = 1;
                 arg0->unk5C = arg0->unk88[1].unk2 - 2;

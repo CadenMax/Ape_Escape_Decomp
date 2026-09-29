@@ -15,11 +15,11 @@ typedef struct EntityA {
     SubB *unk88;
 } EntityA;
 
-extern void func_80055424(EntityA *, s32);
+extern void Obj_PlaySE_80055424(EntityA *, s32);
 
 void func_8013D7D4(EntityA *arg0) {
     arg0->unk80 = 2;
     arg0->unk7F = 2;
     arg0->unk5C = arg0->unk88->unk8;
-    func_80055424(arg0, 0xAE);
+    Obj_PlaySE_80055424(arg0, 0xAE);
 }

@@ -17,7 +17,7 @@ typedef struct Struct80053284 {
     u8 unkE3;
 } Struct80053284;
 
-extern void func_80055424(Struct80053284 *, s32);
+extern void Obj_PlaySE_80055424(Struct80053284 *, s32);
 extern void func_800573C0(Struct80053284 *, s32, s32, s32);
 
 void func_80052884(Struct80053284 *arg0) {
@@ -27,14 +27,14 @@ void func_80052884(Struct80053284 *arg0) {
     temp_v1 = arg0->unkE3 & 3;
     switch (temp_v1) {
     case 1:
-        func_80055424(arg0, 0x60);
+        Obj_PlaySE_80055424(arg0, 0x60);
         break;
     case 2:
-        func_80055424(arg0, 0x6A);
+        Obj_PlaySE_80055424(arg0, 0x6A);
         break;
     default:
-        func_80055424(arg0, 0x5F);
+        Obj_PlaySE_80055424(arg0, 0x5F);
         break;
     }
-    func_80055424(arg0, 0x15);
+    Obj_PlaySE_80055424(arg0, 0x15);
 }

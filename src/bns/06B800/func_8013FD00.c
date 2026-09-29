@@ -16,7 +16,7 @@ typedef struct {
 } Actor;
 
 extern void func_8006B42C(SVECTOR *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void *func_800721D0(s32);
 extern s32 func_800525C0(Actor *, void *);
 extern void func_8013FC78(Actor *);
@@ -36,8 +36,8 @@ s32 func_8013FD00(Actor *arg0) {
     pos.vy = entry->unk4;
     pos.vz = entry->unk8;
     func_8006B42C(&pos);
-    func_80055424(arg0, 0x15);
-    func_80055424(arg0, 0xB9);
+    Obj_PlaySE_80055424(arg0, 0x15);
+    Obj_PlaySE_80055424(arg0, 0xB9);
     arg0->unk84 = 0x14;
     if (func_800525C0(arg0, func_800721D0((u16)entry->unk2C & 0xFFF))) {
         func_8013FC78(arg0);

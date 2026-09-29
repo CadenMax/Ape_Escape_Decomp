@@ -31,7 +31,7 @@ extern Spark D_801421D0[];
 extern s32 func_8013E128(void);
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 
 void func_8013E164(Actor *actor, s32 arg1, s16 arg2) {
     Spark *sp;
@@ -52,6 +52,6 @@ void func_8013E164(Actor *actor, s32 arg1, s16 arg2) {
         sp->unk8 = -0x28;
         sp->unkC++;
         sp->unkE = actor->unkCB;
-        func_80055424(actor, 0x77);
+        Obj_PlaySE_80055424(actor, 0x77);
     }
 }

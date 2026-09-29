@@ -26,7 +26,7 @@ typedef struct Vec3s {
 
 extern s16 func_80056C78(Obj8013D144 *, s32, s32, s32);
 extern void func_800702E4(Vec3s *, void *, s32, s32, s32);
-extern void func_80055424(Obj8013D144 *, s32);
+extern void Obj_PlaySE_80055424(Obj8013D144 *, s32);
 extern u8 D_80141850[];
 
 void func_8013D144(Obj8013D144 *arg0) {
@@ -37,6 +37,6 @@ void func_8013D144(Obj8013D144 *arg0) {
         sp18.y = func_80056C78(arg0, 0, 0, 0);
         sp18.z = arg0->unk2C;
         func_800702E4(&sp18, D_80141850, 1, 0, 0);
-        func_80055424(arg0, 0x4B);
+        Obj_PlaySE_80055424(arg0, 0x4B);
     }
 }

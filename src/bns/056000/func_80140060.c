@@ -15,11 +15,11 @@ typedef struct Obj {
     Sub *unk88;
 } Obj;
 
-extern void func_80055424(Obj *, int);
+extern void Obj_PlaySE_80055424(Obj *, int);
 
 void func_80140060(Obj *arg0) {
     arg0->unk80 = 2;
     arg0->unk7F = 2;
     arg0->unk5C = arg0->unk88->unk8;
-    func_80055424(arg0, 0x62);
+    Obj_PlaySE_80055424(arg0, 0x62);
 }

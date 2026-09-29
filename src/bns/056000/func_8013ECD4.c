@@ -69,9 +69,9 @@ extern u16 D_800AE9D0;
 #define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
 
 extern void func_80058154(Actor *, s16);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_8013EC2C(Actor *);
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8013EA88(Actor *);
 extern void func_8013EBE8(Actor *);
 extern void func_8013E8FC(Actor *);
@@ -92,7 +92,7 @@ void func_8013ECD4(Actor *arg0) {
         arg0->unkA8 = 0;
         arg0->unkE0 &= ~0x1000;
         arg0->unk5C = arg0->unk88[0].unk0;
-        func_800558AC(arg0, RND() >> 9);
+        Obj_Countdown_800558AC(arg0, RND() >> 9);
         arg0->unkE0 |= 8;
     }
     func_8013EC2C(arg0);
@@ -103,19 +103,19 @@ void func_8013ECD4(Actor *arg0) {
     }
     switch (arg0->unk80) {
     case 1:
-        if (func_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA4) != 0) {
+        if (Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA4) != 0) {
             arg0->unk80 = 2;
             arg0->unk7F = 2;
             arg0->unk5C = arg0->unk88[2].unk0;
         }
-        if (func_800558AC(arg0, -1) == 0 && arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0 && arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             if (arg0->unk7F == 0) {
                 arg0->unk7F = 1;
                 arg0->unk5C = arg0->unk88[1].unk0;
             } else {
                 arg0->unk7F = 0;
                 arg0->unk5C = arg0->unk88[0].unk0;
-                func_800558AC(arg0, (RND() >> 9) + 10);
+                Obj_Countdown_800558AC(arg0, (RND() >> 9) + 10);
             }
         }
         break;
@@ -131,7 +131,7 @@ void func_8013ECD4(Actor *arg0) {
         break;
     case 4:
         func_8013EBE8(arg0);
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->unk80 = 3;
         }
         break;
@@ -140,7 +140,7 @@ void func_8013ECD4(Actor *arg0) {
             arg0->unk80 = 1;
             arg0->unk7F = 0;
             arg0->unk5C = arg0->unk88[0].unk0;
-            func_800558AC(arg0, RND() >> 9);
+            Obj_Countdown_800558AC(arg0, RND() >> 9);
         }
         break;
     }

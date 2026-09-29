@@ -11,8 +11,8 @@ typedef struct ActorD210 {
     s16 unkA6;
 } ActorD210;
 
-extern s32 func_80057114(s16, s16, s16);
+extern s32 Player_WithinXZ_80057114(s16, s16, s16);
 
 s32 func_8013D210(ActorD210 *arg0) {
-    return func_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA6);
+    return Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA6);
 }

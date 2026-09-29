@@ -15,11 +15,11 @@ typedef struct Actor {
     Unk88 *unk88;
 } Actor;
 
-extern void func_800558AC(Actor *arg0, s32 arg1);
+extern void Obj_Countdown_800558AC(Actor *arg0, s32 arg1);
 
 void func_8013EB00(Actor *arg0) {
     arg0->unk80 = 4;
     arg0->unk7F = 2;
     arg0->unk5C = arg0->unk88->unk8;
-    func_800558AC(arg0, 0x3C);
+    Obj_Countdown_800558AC(arg0, 0x3C);
 }

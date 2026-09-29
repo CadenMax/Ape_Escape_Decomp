@@ -21,7 +21,7 @@ typedef struct Entity {
 
 extern void func_80051DEC(void);
 extern s32 func_8005830C(Entity *, s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_80051E54(Entity *);
 extern s32 func_80058240(Entity *, s32, s32, s32, s32, s32, s32);
 
@@ -37,7 +37,7 @@ void func_8013EAD4(Entity *arg0) {
         return;
     }
     if (func_8005830C(arg0, 0) == 6) {
-        func_80055424(arg0, 0x1C);
+        Obj_PlaySE_80055424(arg0, 0x1C);
         arg0->unk8F = 0x1E;
         arg0->unk80 = 7;
         arg0->unkB0 = 0x38;

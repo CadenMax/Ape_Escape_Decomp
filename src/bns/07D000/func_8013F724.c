@@ -7,10 +7,10 @@ typedef struct Entity {
     u32 unkE0;
 } Entity;
 
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013F724(Entity *arg0, s32 arg1) {
     arg0->unkA8 = (s16) (arg1 * 8);
     arg0->unkE0 &= 0xFFFEFFFF;
-    func_80055424(arg0, 0xA8);
+    Obj_PlaySE_80055424(arg0, 0xA8);
 }

@@ -16,7 +16,7 @@ typedef struct Ent {
 } Ent;
 
 extern u16 D_800AE9D0;
-extern void func_800558AC(Ent *, int);
+extern void Obj_Countdown_800558AC(Ent *, int);
 
 void func_8013E7EC(Ent *arg0) {
     u16 temp;
@@ -26,5 +26,5 @@ void func_8013E7EC(Ent *arg0) {
     temp = (D_800AE9D0 * 5) + 1;
     D_800AE9D0 = temp;
     arg0->unk5C = arg0->unk88->unk4;
-    func_800558AC(arg0, (temp >> 0xA) + 0x1E);
+    Obj_Countdown_800558AC(arg0, (temp >> 0xA) + 0x1E);
 }

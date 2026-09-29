@@ -16,7 +16,7 @@ typedef struct Entity {
 
 extern u16 D_800AE9D2;
 extern void func_8013D080(Entity *, s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013D0EC(Entity *e) {
     s32 flags;
@@ -31,7 +31,7 @@ void func_8013D0EC(Entity *e) {
             } else {
                 func_8013D080(e, 5);
             }
-            func_80055424(e, 0xB9);
+            Obj_PlaySE_80055424(e, 0xB9);
             e->unkCF = 0;
             return;
         }

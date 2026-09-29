@@ -29,7 +29,7 @@ typedef struct {
 } Arg8009184C;
 
 extern Struct800EC410 D_800EC410;
-extern void func_80087AF8(s32, Vec16_3 *);
+extern void Sound_PlaySEAt_80087AF8(s32, Vec16_3 *);
 
 s32 func_8009184C(Arg8009184C *arg0) {
     Item *item;
@@ -40,14 +40,14 @@ s32 func_8009184C(Arg8009184C *arg0) {
     if (state == 1) {
         if (item->unk32 == state) {
             if ((D_800EC410.unk812C != 6) && (D_800EC410.unk812E != 0x65)) {
-                func_80087AF8(0x9B, (Vec16_3 *) item);
+                Sound_PlaySEAt_80087AF8(0x9B, (Vec16_3 *) item);
             }
         }
         if (item->unk32 >= arg0->unkC) {
             item->unk18 = (item->unk18 & 0xFFF0) | 1;
             arg0->unk2 = 2;
             if ((D_800EC410.unk812C != 6) && (D_800EC410.unk812E != 0x65)) {
-                func_80087AF8(0x9B, (Vec16_3 *) item);
+                Sound_PlaySEAt_80087AF8(0x9B, (Vec16_3 *) item);
             }
         }
     }

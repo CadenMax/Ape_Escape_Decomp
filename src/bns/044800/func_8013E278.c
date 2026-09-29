@@ -31,7 +31,7 @@ typedef struct UnkGlobal {
 typedef struct { u8 pad[0x24]; s32 unk24; s32 unk28; s32 unk2C; } Camera;
 extern Camera D_800EC2A0_player;
 extern UnkGlobal D_800EC410;
-extern void func_80087AF8(s32, Entry *);
+extern void Sound_PlaySEAt_80087AF8(s32, Entry *);
 extern s16 func_80092404(Arg0 *, Entry *);
 extern void func_80091CE4(s32, s32, s32);
 
@@ -54,7 +54,7 @@ s32 func_8013E278(Arg0 *arg0) {
         if (arg0->unk12 < arg0->unk6) {
             arg0->unk2 = 2;
             if (D_800EC2A0_player.unk24 >= 0 || D_800EC2A0_player.unk2C < -0x7FF) {
-                func_80087AF8(0xB2, e);
+                Sound_PlaySEAt_80087AF8(0xB2, e);
             }
         }
         break;

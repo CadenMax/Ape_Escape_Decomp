@@ -20,8 +20,8 @@ extern void func_80141A38(Entity *);
 extern void func_8014198C(Entity *);
 extern void func_8014194C(Entity *);
 extern void func_8014183C(Entity *);
-extern s32 func_800558AC(Entity *, s32);
-extern void func_80055424(Entity *, s32);
+extern s32 Obj_Countdown_800558AC(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_80141AE0(Entity *arg0) {
     u16 temp;
@@ -48,10 +48,10 @@ void func_80141AE0(Entity *arg0) {
         if (D_80145D20 == 0) {
             arg0->unk80 = 1;
         }
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->unk80 = 3;
-            func_800558AC(arg0, 4);
-            func_80055424(arg0, 0x78);
+            Obj_Countdown_800558AC(arg0, 4);
+            Obj_PlaySE_80055424(arg0, 0x78);
             func_8014183C(arg0);
         }
         break;

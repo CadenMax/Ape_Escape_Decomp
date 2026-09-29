@@ -42,7 +42,7 @@ typedef struct {
 extern GameState D_800EC410;
 extern Snd *D_800B4E24;
 
-extern void func_80087AF8(s32, Dev *);
+extern void Sound_PlaySEAt_80087AF8(s32, Dev *);
 extern void func_8008FD10(s32, Obj *);
 extern void func_80015CE8(Snd *, s32);
 extern void func_8013D358(s32, s32, s32);
@@ -65,13 +65,13 @@ s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         if (o->type == 0x2B) {
             if (o->state == 4) {
                 o->state = 5;
-                func_80087AF8(0xB0, d);
+                Sound_PlaySEAt_80087AF8(0xB0, d);
             }
         } else if (o->state == 0) {
             func_8008FD10(o->unkC, o);
             o->state = 1;
             d->unk18 |= 0x8000;
-            func_80087AF8(0x75, d);
+            Sound_PlaySEAt_80087AF8(0x75, d);
             if (o->unk10 >= 0 && d->unkE >= 0)
                 func_80015CE8(&D_800B4E24[d->unkE], o->unk10);
         }
@@ -81,10 +81,10 @@ s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
             o->state = 1;
             o->unk6 = o->unkA;
             if (D_800EC410.unk812E == 0x29) {
-                func_80087AF8(0xAC, d);
+                Sound_PlaySEAt_80087AF8(0xAC, d);
                 func_8013D358(d->unk0, d->unk2, d->unk4);
             } else {
-                func_80087AF8(0xAF, d);
+                Sound_PlaySEAt_80087AF8(0xAF, d);
             }
             func_80048A20(0);
             func_80052D0C(1);

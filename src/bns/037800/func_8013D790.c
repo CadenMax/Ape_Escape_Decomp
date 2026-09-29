@@ -30,7 +30,7 @@ typedef struct Camera {
 extern Camera D_800EC2A0_player;
 extern u16 D_800AE9D0;
 
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_800555F8(Entity *, s32);
 extern void func_80056364(Entity *, s32);
 extern s16 func_80056030(Entity *, s32, s32, s32);
@@ -54,7 +54,7 @@ void func_8013D790(Entity *this) {
         this->unk5C = frame;
         if (frame >= entry->unk2) {
             this->unk5C = entry->unk0;
-            func_80055424(this, 0xBB);
+            Obj_PlaySE_80055424(this, 0xBB);
         }
         func_800555F8(this, 0x13);
         func_80056364(this, 0x40);

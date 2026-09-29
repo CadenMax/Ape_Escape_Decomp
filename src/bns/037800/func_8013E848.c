@@ -17,7 +17,7 @@ typedef struct Obj8013E848 {
 
 extern s32 D_80143160;
 extern void func_8013E7EC(Obj8013E848 *);
-extern void func_800558AC(Obj8013E848 *, s32);
+extern void Obj_Countdown_800558AC(Obj8013E848 *, s32);
 
 void func_8013E848(Obj8013E848 *arg0) {
     if ((u32) (arg0->unk7F - 2) < 2U) {
@@ -26,7 +26,7 @@ void func_8013E848(Obj8013E848 *arg0) {
         arg0->unk80 = 9;
         arg0->unk7F = 9;
         arg0->unk5C = arg0->unk88->unk24;
-        func_800558AC(arg0, 0x3C);
+        Obj_Countdown_800558AC(arg0, 0x3C);
     }
     D_80143160 = 0;
 }

@@ -21,9 +21,9 @@ extern UnkD_80140B80 D_80140B80;
 extern s32 func_800721D0(s32);
 extern s32 func_800525C0(Unk8013D870 *, s32);
 extern void func_8013D16C(Unk8013D870 *);
-extern void func_80055424(Unk8013D870 *, s32);
+extern void Obj_PlaySE_80055424(Unk8013D870 *, s32);
 extern void func_8013D81C(Unk8013D870 *);
-extern void func_800558AC(Unk8013D870 *, s32);
+extern void Obj_Countdown_800558AC(Unk8013D870 *, s32);
 
 void func_8013D870(Unk8013D870 *arg0) {
     if (arg0->unk81 != 0) {
@@ -32,13 +32,13 @@ void func_8013D870(Unk8013D870 *arg0) {
         if ((p->unk2C.w >> 0x1C) == 0xB) {
             if (func_800525C0(arg0, func_800721D0(p->unk2C.h & 0xFFF)) != 0) {
                 func_8013D16C(arg0);
-                func_80055424(arg0, 0x4D);
+                Obj_PlaySE_80055424(arg0, 0x4D);
                 func_8013D81C(arg0);
                 return;
             }
             arg0->unk80 = 4;
-            func_800558AC(arg0, 0x1E);
-            func_80055424(arg0, 0x6A);
+            Obj_Countdown_800558AC(arg0, 0x1E);
+            Obj_PlaySE_80055424(arg0, 0x6A);
         }
     }
 }

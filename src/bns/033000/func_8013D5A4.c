@@ -10,7 +10,7 @@ typedef struct Unk8013D5A4 {
 } Unk8013D5A4;
 
 extern void func_800553EC(Unk8013D5A4 *, s32);
-extern void func_80055424(Unk8013D5A4 *, s32);
+extern void Obj_PlaySE_80055424(Unk8013D5A4 *, s32);
 
 void func_8013D5A4(Unk8013D5A4 *arg0) {
     u16 *ptr;
@@ -21,9 +21,9 @@ void func_8013D5A4(Unk8013D5A4 *arg0) {
         ptr = (u16 *)((s32)arg0->unk7F * 4 + (s32)arg0->unk88);
         diff = arg0->unk5C - ptr[0];
         if (diff == 5) {
-            func_80055424(arg0, 0xAC);
+            Obj_PlaySE_80055424(arg0, 0xAC);
         } else if (diff == ((s32)(ptr[1] - ptr[0]) / 2) + 5) {
-            func_80055424(arg0, 0xAD);
+            Obj_PlaySE_80055424(arg0, 0xAD);
         }
     }
 }

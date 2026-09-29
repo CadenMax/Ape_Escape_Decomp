@@ -77,10 +77,10 @@ extern void func_8013FD8C(Actor *);
 extern void func_80058154(Actor *, s16);
 extern s32 func_80140298(Actor *);
 extern void func_8014020C(Actor *);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_80140670(Actor *);
 extern void func_800570F4(Actor *, s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8006B450(s16, s16, s16);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void func_80070BD0(void *, s32, s32, s32);
@@ -134,7 +134,7 @@ void func_801407DC(Actor *a) {
                 a->unk80 = 3;
                 a->unk7F = 0;
                 a->unk5C = a->unk88[0].unk0;
-                func_800558AC(a, 0);
+                Obj_Countdown_800558AC(a, 0);
             }
             break;
         case 6:
@@ -148,7 +148,7 @@ void func_801407DC(Actor *a) {
             if (a->unk9C + 100 < a->unk28) {
                 a->unk28 = a->unk9C + 100;
                 a->unk80 = 7;
-                func_80055424(a, 0x4D);
+                Obj_PlaySE_80055424(a, 0x4D);
                 func_8006B450(a->unk24, a->unk28, a->unk2C);
             }
             break;
@@ -162,7 +162,7 @@ void func_801407DC(Actor *a) {
                 Effect_Spawn_80069918(7, &v);
                 func_80070BD0(&a->unk24, 1, 0, 0x100);
                 if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0xF) == 0) {
-                    func_80055424(a, 0x5B);
+                    Obj_PlaySE_80055424(a, 0x5B);
                 }
             }
             break;
@@ -181,13 +181,13 @@ void func_801407DC(Actor *a) {
                 a->unk80 = 3;
                 a->unk7F = 0;
                 a->unk5C = a->unk88[0].unk0;
-                func_800558AC(a, 0xF);
+                Obj_Countdown_800558AC(a, 0xF);
             }
             break;
         case 3:
             func_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
             func_801404A4(a, 0);
-            if (func_800558AC(a, -1) == 0) {
+            if (Obj_Countdown_800558AC(a, -1) == 0) {
                 if (func_800567D8(a, 0x5A, 0xB50, 0x1200) != 0) {
                     a->unk80 = 4;
                     a->unk7F = 3;
@@ -205,7 +205,7 @@ void func_801407DC(Actor *a) {
                 a->unk80 = 3;
                 a->unk7F = 0;
                 a->unk5C = a->unk88[0].unk0;
-                func_800558AC(a, func_801404EC(a));
+                Obj_Countdown_800558AC(a, func_801404EC(a));
             }
             break;
         }

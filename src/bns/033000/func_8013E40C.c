@@ -56,8 +56,8 @@ extern void func_8013E1C4(Obj *);
 extern void func_8013E010(Obj *);
 extern void func_8013DDF8(Obj *);
 extern void func_8013E284(Obj *);
-extern void func_80055424(Obj *, s32);
-extern s32 func_800558AC(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
+extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern void func_80056258(Obj *, s32, s32, s32, s32);
 extern void func_8013E214(Obj *);
 extern void func_8013DE98(Obj *);
@@ -88,19 +88,19 @@ void func_8013E40C(Obj *obj) {
         break;
     case 2:
         if (obj->unk5C == obj->unk88[obj->unk7F].unk0 + 0x1E) {
-            func_80055424(obj, 0xAF);
+            Obj_PlaySE_80055424(obj, 0xAF);
         }
         if (obj->unk5C >= obj->unk88[obj->unk7F].unk2) {
             obj->unk80 = 3;
             obj->unk7F = 1;
             obj->unk5C = obj->unk88[1].unk0;
-            func_800558AC(obj, 0xB4);
+            Obj_Countdown_800558AC(obj, 0xB4);
         }
         break;
     case 3:
         func_80056258(obj, obj->unk9A, obj->unk9E, D_8014115C, 7);
         func_8013E214(obj);
-        if (func_800558AC(obj, -1) == 0 && obj->unk5C >= obj->unk88[obj->unk7F].unk2) {
+        if (Obj_Countdown_800558AC(obj, -1) == 0 && obj->unk5C >= obj->unk88[obj->unk7F].unk2) {
             obj->unk80 = 4;
             obj->unk7F = 4;
             obj->unk5C = obj->unk88[4].unk0;
@@ -125,7 +125,7 @@ void func_8013E40C(Obj *obj) {
             break;
         case 7:
             if (obj->unk5C == obj->unk88[7].unk0 + 0xA) {
-                func_80055424(obj, 0xAF);
+                Obj_PlaySE_80055424(obj, 0xAF);
             }
             break;
         }

@@ -12,8 +12,8 @@ extern u16 D_800AE9D0;
 
 extern void func_80052058(Obj *, s32);
 extern void func_80070BD0(s32 *, s32, s32, s32);
-extern s32 func_80057114(s32, s32, s32);
-extern void func_80055424(Obj *, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 
 void func_8013F7F8(Obj *arg0, s32 arg1) {
     if (arg1 != 0) {
@@ -22,13 +22,13 @@ void func_8013F7F8(Obj *arg0, s32 arg1) {
         func_80052058(arg0, 0xA7);
     }
     func_80070BD0(&arg0->unk24, 1, 0, 0xC8);
-    if (func_80057114(arg0->unk24, arg0->unk2C, 0x600) != 0) {
+    if (Player_WithinXZ_80057114(arg0->unk24, arg0->unk2C, 0x600) != 0) {
         if (D_800EC410 == (D_800EC410 / 5) * 5) {
-            func_80055424(arg0, 0x5B);
+            Obj_PlaySE_80055424(arg0, 0x5B);
         } else {
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             if (((D_800AE9D0 >> 8) & 3) == 0) {
-                func_80055424(arg0, 0x5B);
+                Obj_PlaySE_80055424(arg0, 0x5B);
             }
         }
     }

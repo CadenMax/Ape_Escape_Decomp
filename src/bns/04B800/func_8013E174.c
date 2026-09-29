@@ -39,8 +39,8 @@ extern void func_8013DED0(Unk8013E1C4 *);
 extern void func_8005687C(Unk8013E1C4 *, s32, s32, s32, s32);
 extern void func_8013DEFC(Unk8013E1C4 *, s32);
 extern void func_8005698C(Unk8013E1C4 *);
-extern void func_80055424(Unk8013E1C4 *, s32);
-extern s32 func_800558AC(Unk8013E1C4 *, s32);
+extern void Obj_PlaySE_80055424(Unk8013E1C4 *, s32);
+extern s32 Obj_Countdown_800558AC(Unk8013E1C4 *, s32);
 extern void func_8013DF80(Unk8013E1C4 *);
 
 void func_8013E174(Unk8013E1C4 *arg0, s32 arg1, s32 arg2) {
@@ -73,7 +73,7 @@ void func_8013E174(Unk8013E1C4 *arg0, s32 arg1, s32 arg2) {
             arg0->unk7F = 1;
             arg0->unk5C = arg0->unk88[2];
             func_8005698C(arg0);
-            func_80055424(arg0, 0x54);
+            Obj_PlaySE_80055424(arg0, 0x54);
         }
         break;
     case 2:
@@ -82,14 +82,14 @@ void func_8013E174(Unk8013E1C4 *arg0, s32 arg1, s32 arg2) {
             arg0->unk80 = 3;
             arg0->unk7F = temp_s1;
             arg0->unk5C = arg0->unk88[4];
-            func_800558AC(arg0, 0x1E);
+            Obj_Countdown_800558AC(arg0, 0x1E);
         }
         break;
     case 3:
         func_8005698C(arg0);
         func_8013DF80(arg0);
         func_8013DEFC(arg0, 1);
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->unk80 = 1;
             arg0->unk7F = 0;
             arg0->unk5C = arg0->unk88[0];

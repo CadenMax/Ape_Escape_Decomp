@@ -18,7 +18,7 @@ extern Struct80053C34Sub *func_800721D0(s32 arg0);
 extern void func_80052600(Struct80053C34 *);
 extern void func_80052884(Struct80053C34 *);
 extern void func_8005746C(Struct80053C34 *, s32, s32, s32);
-extern void func_80055424(Struct80053C34 *, s32);
+extern void Obj_PlaySE_80055424(Struct80053C34 *, s32);
 
 s32 func_80053C34(Struct80053C34 *arg0) {
     if ((arg0->unk50 >> 28) == 0xB) {
@@ -28,7 +28,7 @@ s32 func_80053C34(Struct80053C34 *arg0) {
             return 1;
         }
         func_8005746C(arg0, 0, 0x72, 0);
-        func_80055424(arg0, 0x67);
+        Obj_PlaySE_80055424(arg0, 0x67);
         arg0->unkA8 = -0x140;
         arg0->unk8F++;
         return 0;

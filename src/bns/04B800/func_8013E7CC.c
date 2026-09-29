@@ -40,7 +40,7 @@ extern void func_8013E4FC(Entity *);
 extern void func_8013E778(Entity *);
 extern s32 func_800572EC(Entity *);
 extern s32 func_8005830C(Entity *, s32);
-extern void func_800558AC(Entity *, s32);
+extern void Obj_Countdown_800558AC(Entity *, s32);
 extern void func_8013E5E8(Entity *);
 
 void func_8013E7CC(Entity *arg0) {
@@ -71,7 +71,7 @@ void func_8013E7CC(Entity *arg0) {
     }
     if (func_8005830C(arg0, 0) == 6) {
         arg0->unk80 = 4;
-        func_800558AC(arg0, 0x1E);
+        Obj_Countdown_800558AC(arg0, 0x1E);
     } else {
         func_8013E5E8(arg0);
     }

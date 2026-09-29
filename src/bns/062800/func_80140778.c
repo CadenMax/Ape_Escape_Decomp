@@ -27,11 +27,11 @@ extern s32 D_80145D24;
 extern void func_801405BC(Actor *, s32);
 extern void func_80140610(Actor *, s32);
 extern s32 func_8005830C(Actor *, s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern s32 func_80058240(Actor *, s32, s16, s16, s32, s32, s32);
 extern void func_80140554(Actor *);
 extern void func_80052058(Actor *, s32);
-extern void func_800558AC(Actor *, s32);
+extern void Obj_Countdown_800558AC(Actor *, s32);
 
 void func_80140778(Actor *arg0) {
     u8 temp_v1;
@@ -47,7 +47,7 @@ void func_80140778(Actor *arg0) {
                     arg0->unk80 = 8;
                     arg0->unk7F = 0xA;
                     arg0->unk5C = arg0->unk88->unk28;
-                    func_80055424(arg0, 0xB5);
+                    Obj_PlaySE_80055424(arg0, 0xB5);
                 }
             } else {
                 arg0->unkB4 = func_80058240(arg0, 0xFA, arg0->unk24, (s16)(arg0->unk28 - 0x15E), arg0->unk2C, 0x401, 0x203);
@@ -61,6 +61,6 @@ void func_80140778(Actor *arg0) {
             }
         }
         func_80052058(arg0, 0x1E);
-        func_800558AC(arg0, 0x78);
+        Obj_Countdown_800558AC(arg0, 0x78);
     }
 }

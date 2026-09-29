@@ -19,8 +19,8 @@ typedef struct Actor {
     u32 flags;
 } Actor;
 extern void func_8013FA0C(Actor*),func_8013F89C(Actor*),func_8013F8C8(Actor*),func_8013F6D4(Actor*),func_8013F958(Actor*),func_8013F9E8(Actor*);
-extern void func_80058154(Actor*,s32),func_80055C9C(Actor*,s32),func_80055480(Actor*),func_80051DEC(Actor*),func_80055424(Actor*,s32),func_8005698C(Actor*),func_80051E54(Actor*),func_80055D48(Actor*,s32,s32);
-extern s32 func_800558AC(Actor*,s32),func_800567D8(Actor*,s32,s32,s32),func_80057084(Actor*,s32);
+extern void func_80058154(Actor*,s32),func_80055C9C(Actor*,s32),func_80055480(Actor*),func_80051DEC(Actor*),Obj_PlaySE_80055424(Actor*,s32),func_8005698C(Actor*),func_80051E54(Actor*),func_80055D48(Actor*,s32,s32);
+extern s32 Obj_Countdown_800558AC(Actor*,s32),func_800567D8(Actor*,s32,s32,s32),func_80057084(Actor*,s32);
 void func_8013FAEC(Actor *a) {
     if(!((a->flags>>3)&1)) {
         func_8013FA0C(a);
@@ -39,7 +39,7 @@ void func_8013FAEC(Actor *a) {
         a->frame=a->frames[a->anim].start;
         func_80055C9C(a,60);
         func_80055480(a);
-        if(!func_800558AC(a,-1)) {
+        if(!Obj_Countdown_800558AC(a,-1)) {
             func_8013F958(a);
             func_80051DEC(a);
         }
@@ -57,7 +57,7 @@ void func_8013FAEC(Actor *a) {
             a->state=7;
             a->anim=4;
             a->frame=a->frames[4].start;
-            func_80055424(a,0x61);
+            Obj_PlaySE_80055424(a,0x61);
         }
         else {
             if(func_800567D8(a,180,0,0x300)) {
@@ -125,7 +125,7 @@ void func_8013FAEC(Actor *a) {
         func_80051E54(a);
         if((u32)a->frame>=(u32)a->frames[a->anim].end) {
             a->distance=0;
-            func_800558AC(a,45);
+            Obj_Countdown_800558AC(a,45);
             a->state=1;
             a->anim=1;
             a->frame=a->frames[1].start;

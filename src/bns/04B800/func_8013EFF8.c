@@ -15,11 +15,11 @@ typedef struct Actor8013EFF8 {
     Sub88 *unk88;
 } Actor8013EFF8;
 
-extern void func_80055424(Actor8013EFF8 *, int);
+extern void Obj_PlaySE_80055424(Actor8013EFF8 *, int);
 
 void func_8013EFF8(Actor8013EFF8 *arg0) {
     arg0->unk80 = 2;
     arg0->unk7F = 2;
     arg0->unk5C = arg0->unk88->unk8;
-    func_80055424(arg0, 0x62);
+    Obj_PlaySE_80055424(arg0, 0x62);
 }

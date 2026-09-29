@@ -18,7 +18,7 @@ typedef struct Entity {
 
 extern s32 func_8013D224(void);
 extern s32 func_8013D1C4(Entity *);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013D294(Entity *e) {
     if (e->unkE0 & 1) {
@@ -39,7 +39,7 @@ void func_8013D294(Entity *e) {
 
     if (e->unk7F == 1) {
         if (e->unk5C == e->unk88[e->unk7F].start + 0xF) {
-            func_80055424(e, 0xAD);
+            Obj_PlaySE_80055424(e, 0xAD);
         } else if (e->unk5C == e->unk88[e->unk7F].end) {
             e->unk7F = 0;
             e->unk5C = e->unk88[0].start;

@@ -43,7 +43,7 @@ typedef struct Unk8013EA8C {
 extern Unk8013EA8C D_800E6A20_zako[];
 
 extern void func_8013E934(Unk8013EA8C *, Unk8013EA8C *);
-extern void func_800558AC(Unk8013EA8C *, s32);
+extern void Obj_Countdown_800558AC(Unk8013EA8C *, s32);
 
 void func_8013EA8C(Unk8013EA8C *arg0) {
     Unk8013EA8C *ptr;
@@ -63,7 +63,7 @@ void func_8013EA8C(Unk8013EA8C *arg0) {
     func_8013E934(arg0, ptr);
     arg0->unk60 = ptr->unk60;
     arg0->unkC8 = 0;
-    func_800558AC(arg0, 0x23);
+    Obj_Countdown_800558AC(arg0, 0x23);
     arg0->unk80 = 1;
     arg0->unk7F = 0;
     arg0->unk5C = *arg0->unk88;

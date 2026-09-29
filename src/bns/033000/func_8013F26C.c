@@ -33,16 +33,16 @@ typedef struct UnkD {
 } UnkD;
 
 extern UnkD D_800EC2A0_player;
-extern s32 func_80057114(s16 a, s16 b, s16 c);
-extern void func_80055424(Entity *e, s32 b);
+extern s32 Player_WithinXZ_80057114(s16 a, s16 b, s16 c);
+extern void Obj_PlaySE_80055424(Entity *e, s32 b);
 
 void func_8013F26C(Entity *e) {
     if ((u32) (e->unk80 - 2) >= 2U) {
-        if (func_80057114(e->unk9A, e->unk9E, e->unkA6) != 0) {
+        if (Player_WithinXZ_80057114(e->unk9A, e->unk9E, e->unkA6) != 0) {
             e->unk80 = 2;
             e->unk7F = 2;
             e->unk5C = e->unk88->unk8;
-            func_80055424(e, 0xB3);
+            Obj_PlaySE_80055424(e, 0xB3);
             e->unkC2 = D_800EC2A0_player.unk24;
             e->unkC6 = D_800EC2A0_player.unk2C;
         }

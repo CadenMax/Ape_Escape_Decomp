@@ -22,7 +22,7 @@ typedef struct {
 
 extern void func_8013D430(Obj *, s32, s32, s32);
 extern void func_8013D4C8(Obj *);
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 s32 func_8013D520(Obj *obj) {
     if (!((obj->unkE0 >> 11) & 1)) {
         switch (obj->unk80) {
@@ -33,7 +33,7 @@ s32 func_8013D520(Obj *obj) {
             break;
         case 1:
             func_8013D4C8(obj);
-            if (func_80057114(obj->unk24, obj->unk2C, 0x400)) {
+            if (Player_WithinXZ_80057114(obj->unk24, obj->unk2C, 0x400)) {
                 func_8013D430(obj, 0, 0xB01, 0x200);
             }
             break;

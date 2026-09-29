@@ -42,7 +42,7 @@ extern void func_8005868C(Entity *, s32);
 extern void func_80058154(Entity *, s32);
 extern void func_80056BE4(s32, s32 *, s32);
 extern void func_80056E70(Entity *, s32, s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013DCE4(Entity *arg0) {
     s32 sp10[3];
@@ -71,7 +71,7 @@ void func_8013DCE4(Entity *arg0) {
             func_80056BE4(0x6F, sp10, arg0->unkCB);
         }
         func_80056E70(arg0, 2, 4);
-        func_80055424(arg0, 0x77);
+        Obj_PlaySE_80055424(arg0, 0x77);
         break;
     case 3:
         if (arg0->unk80 != 1) {

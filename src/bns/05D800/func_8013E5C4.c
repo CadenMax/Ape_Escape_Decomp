@@ -12,12 +12,12 @@ typedef struct Actor {
     s16 unkB0;
 } Actor;
 
-extern void func_800558AC(Actor *, int);
+extern void Obj_Countdown_800558AC(Actor *, int);
 
 void func_8013E5C4(Actor *arg0) {
     arg0->unk80 = 1;
     arg0->unk7F = 0;
     arg0->unk5C = *arg0->unk88;
     arg0->unkB0 = 0x5B;
-    func_800558AC(arg0, 0x3C);
+    Obj_Countdown_800558AC(arg0, 0x3C);
 }

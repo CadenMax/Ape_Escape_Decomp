@@ -27,8 +27,8 @@ typedef struct Struct80052E1C {
 } Struct80052E1C;
 
 extern s8 D_800E78AD;
-extern void func_80055424(Struct80052E1C *, s32);
-extern void func_800558AC(Struct80052E1C *, s32);
+extern void Obj_PlaySE_80055424(Struct80052E1C *, s32);
+extern void Obj_Countdown_800558AC(Struct80052E1C *, s32);
 extern s32 func_8005830C(Struct80052E1C *, s32);
 extern s32 func_80058240(Struct80052E1C *, s32, s32, s32, s32, s32, s32);
 
@@ -43,12 +43,12 @@ void func_80052E1C(Struct80052E1C *arg0) {
         arg0->unk5C = *arg0->unk88;
         arg0->unkE0 &= ~0x10000;
         arg0->unkA8 = 0x140;
-        func_80055424(arg0, 0x5F);
+        Obj_PlaySE_80055424(arg0, 0x5F);
         var_a1 = 0x32;
         if (D_800E78AD != 0) {
             var_a1 = D_800E78AD;
         }
-        func_800558AC(arg0, var_a1);
+        Obj_Countdown_800558AC(arg0, var_a1);
     }
     arg0->unkB4 = func_80058240(arg0, 0x78, arg0->unk24, (s16) (arg0->unk28 - (arg0->unk46 >> 1)), arg0->unk2C, arg0->unk48, arg0->unk4A);
 }

@@ -26,7 +26,7 @@ typedef struct Entity {
 extern void func_8013D274(void);
 extern void func_80058154(Entity *, s16);
 extern void func_8013D0EC(Entity *);
-extern s32 func_80057114(s16, s16, s32);
+extern s32 Player_WithinXZ_80057114(s16, s16, s32);
 extern void func_8013D080(Entity *, s32);
 
 void func_8013D300(Entity *arg0) {
@@ -41,7 +41,7 @@ void func_8013D300(Entity *arg0) {
     switch (arg0->unk80) {
     case 1:
         if (arg0->unk7F == 0) {
-            if (func_80057114(arg0->unk9A, arg0->unk9E, 0x400) == 0) {
+            if (Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, 0x400) == 0) {
                 func_8013D080(arg0, 1);
             }
         }

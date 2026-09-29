@@ -17,7 +17,7 @@ typedef struct Unk80140380 {
 extern u16 D_800AE9D0;
 extern void func_80140380(Actor *, Unk80140380 *, s32);
 extern void func_80140274(Unk80140380 *, SVECTOR *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8006E614(void *, s32, s32, s32);
 
 void func_801403E8(Actor *arg0) {
@@ -40,7 +40,7 @@ void func_801403E8(Actor *arg0) {
         if (arg0->unkC9 >= 0x4B) {
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             if (((D_800AE9D0 >> 8) & 3) == 0) {
-                func_80055424(arg0, 0x5B);
+                Obj_PlaySE_80055424(arg0, 0x5B);
             }
         }
     } else {
@@ -48,7 +48,7 @@ void func_801403E8(Actor *arg0) {
 
         d = 0x40 - c;
         if (c == 0x40) {
-            func_80055424(arg0, 0x8E);
+            Obj_PlaySE_80055424(arg0, 0x8E);
         }
         func_8006E614(&arg0->unk94, arg0->unkC9 * 24, 4, (d << 16) | (d << 8) | d);
         arg0->unkC9 = arg0->unkC9 * 3 / 4;

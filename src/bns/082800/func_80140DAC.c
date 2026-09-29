@@ -41,7 +41,7 @@ typedef struct EntityA {
 extern EntityB *func_800721D0(int);
 extern void func_80052600(EntityA *);
 extern void func_80052884(EntityA *);
-extern void func_80055424(EntityA *, int);
+extern void Obj_PlaySE_80055424(EntityA *, int);
 extern void func_8005746C(EntityA *, s16, s16, s16);
 
 void func_80140DAC(EntityA *arg0) {
@@ -57,7 +57,7 @@ void func_80140DAC(EntityA *arg0) {
             func_80052884(arg0);
             return;
         }
-        func_80055424(arg0, 0x67);
+        Obj_PlaySE_80055424(arg0, 0x67);
         func_8005746C(arg0, (s16) (temp->unk00 - arg0->unk24), (s16) (arg0->unk28 - temp->unk04), (s16) (temp->unk08 - arg0->unk2C));
     }
 }

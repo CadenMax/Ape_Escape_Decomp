@@ -16,14 +16,14 @@ typedef struct Foo {
     s16 unk4A;
 } Foo;
 
-extern void func_80055424(Foo *, s32);
+extern void Obj_PlaySE_80055424(Foo *, s32);
 extern void func_80058240(Foo *, s16, s16, s16, s32, s32, s32);
 
 s32 func_8013EC28(Foo *arg0, s32 arg1, s32 arg2) {
     Vec3s rot;
 
     if (arg2 == 2) {
-        func_80055424(arg0, 0x79);
+        Obj_PlaySE_80055424(arg0, 0x79);
     }
     rot.x = arg0->unk1C;
     rot.y = arg0->unk1E;

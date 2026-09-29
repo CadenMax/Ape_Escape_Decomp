@@ -25,7 +25,7 @@ extern StructB21B0 D_800B21B0;
 extern s32 D_800B2214;
 extern s32 D_800B2218;
 
-extern void func_80087AF8(s32, Vec16_3 *);
+extern void Sound_PlaySEAt_80087AF8(s32, Vec16_3 *);
 extern s32 func_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 extern void func_80087C0C(s32, s16, s32, Vec16_3 *);
@@ -52,7 +52,7 @@ s32 func_80072A74(Struct80072A74 *arg0) {
             sp10.x = arg0->unk0;
             sp10.y = arg0->unk4;
             sp10.z = arg0->unk8;
-            func_80087AF8(0x17, &sp10);
+            Sound_PlaySEAt_80087AF8(0x17, &sp10);
             D_800B2214 = 0xD00;
             D_800B21B0.unk2 = 0;
             D_800B2218 = 0;

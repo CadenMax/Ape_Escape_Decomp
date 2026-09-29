@@ -76,13 +76,13 @@ extern s32 func_8013F760(Actor *, s32);
 extern void func_8013EEA8(Actor *);
 extern void func_8013ED7C(Actor *);
 extern void func_80055C20(Actor *, s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_800553EC(Actor *, s32);
 extern s32 func_80055390(Actor *, s32);
 extern s32 func_8013F9C0(Actor *, s32);
 extern void func_80055AC0(Actor *, s32, s32, s32);
 extern s32 func_800567D8(Actor *, s32, s32, s32);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_8005698C(Actor *);
 extern void func_8013EB94(Actor *, s32);
 extern void func_8013EE38(Actor *, s32);
@@ -162,7 +162,7 @@ void func_8013FB34(Actor *a) {
         break;
     case 4:
         if ((a->unk5C - a->unk88[a->unk7F].unk0) % ((a->unk88[a->unk7F].unk2 - a->unk88[a->unk7F].unk0) / 2) == 2) {
-            func_80055424(a, 0xA9);
+            Obj_PlaySE_80055424(a, 0xA9);
             func_800553EC(a, 0);
         }
         if (func_80055390(a, -0x64) != 0) {
@@ -182,14 +182,14 @@ void func_8013FB34(Actor *a) {
                     a->unk7F = 0xA;
                     a->unk5C = a->unk88[0xA].unk2 - 1;
                     a->unkB0 = 0x5B;
-                    func_800558AC(a, 0x3C);
+                    Obj_Countdown_800558AC(a, 0x3C);
                 } else if (func_800567D8(a, 0x78, 0x804, 0x200) != 0) {
                     a->unk80 = 9;
                     a->unk7F = 6;
                     a->unkAE = 0;
                     a->unkE0 &= ~1;
                     a->unk5C = a->unk88[6].unk0;
-                    func_80055424(a, 0x53);
+                    Obj_PlaySE_80055424(a, 0x53);
                 }
             }
         }
@@ -202,13 +202,13 @@ void func_8013FB34(Actor *a) {
             if (a->unk5C < a->unk88[a->unk7F].unk0 + 0x14) {
                 a->unk7F = 9;
                 a->unk5C = a->unk88[9].unk0;
-                func_80055424(a, 0x37);
+                Obj_PlaySE_80055424(a, 0x37);
             }
         } else {
             if (a->unkC9 >= 0x15) {
                 func_8005698C(a);
             }
-            if (func_800558AC(a, -1) == 0) {
+            if (Obj_Countdown_800558AC(a, -1) == 0) {
                 a->unk80 = 0x11;
                 func_8013F724(a, 0x82);
                 a->unkAE = 0;
@@ -219,14 +219,14 @@ void func_8013FB34(Actor *a) {
         if (func_80055390(a, 0) != 0 || func_8013F760(a, -0x1E) != 0) {
             a->unk80 = 0x12;
             a->unk44 = 0xC8;
-            func_800558AC(a, 0x5A);
+            Obj_Countdown_800558AC(a, 0x5A);
         }
         break;
     case 18:
         switch (a->unk7F) {
         case 9:
             func_8013ED7C(a);
-            if (func_800558AC(a, -1) == 0) {
+            if (Obj_Countdown_800558AC(a, -1) == 0) {
                 if (func_8013F9C0(a, 0) != 0) {
                     a->unk7F = 0xA;
                     a->unk5C = a->unk88[0xA].unk0;
@@ -290,7 +290,7 @@ void func_8013FB34(Actor *a) {
             a->unk80 = 0xE;
             a->unk7F = 4;
             a->unk5C = a->unk88[4].unk0;
-            func_80055424(a, 0x8D);
+            Obj_PlaySE_80055424(a, 0x8D);
             func_8013E884(a);
         }
         break;
@@ -300,7 +300,7 @@ void func_8013FB34(Actor *a) {
         func_80055510(a);
         a->unk96 += 2;
         if (a->unk96 >= 0) {
-            func_800558AC(a, 0x2D);
+            Obj_Countdown_800558AC(a, 0x2D);
             a->unk80 = 0xD;
             a->unk98 = 0;
             a->unk96 = 0;
@@ -321,7 +321,7 @@ void func_8013FB34(Actor *a) {
         } else {
             func_8013E8C4(a);
         }
-        if (func_800558AC(a, -1) == 0) {
+        if (Obj_Countdown_800558AC(a, -1) == 0) {
             a->unk96 += 7;
             y = func_80056C78(a, 0, 0, 0);
             if (y < a->unk28 + a->unk96) {
@@ -329,7 +329,7 @@ void func_8013FB34(Actor *a) {
                 a->unk80 = 8;
                 a->unk7F = 5;
                 a->unk5C = a->unk88[5].unk0;
-                func_80055424(a, 0x95);
+                Obj_PlaySE_80055424(a, 0x95);
                 func_800553EC(a, 0);
             } else {
                 a->unk28 += a->unk96;
@@ -351,7 +351,7 @@ void func_8013FB34(Actor *a) {
             a->unk80 = 7;
             a->unk7F = 4;
             a->unk5C = a->unk88[4].unk0;
-            func_80055424(a, 0x8D);
+            Obj_PlaySE_80055424(a, 0x8D);
             a->unk44 = 1;
         }
         break;
@@ -364,7 +364,7 @@ void func_8013FB34(Actor *a) {
             a->unk80 = 8;
             a->unk7F = 5;
             a->unk5C = a->unk88[5].unk0;
-            func_80055424(a, 0x95);
+            Obj_PlaySE_80055424(a, 0x95);
             func_800553EC(a, 0);
             func_80055480(a);
             func_8013E908(a);
@@ -382,7 +382,7 @@ void func_8013FB34(Actor *a) {
         u0 = a->unk88[a->unk7F].unk0;
         if (a->unk5C > u0 + 0x14 && a->unk5C < u0 + 0x18) {
             if (a->unk5C == u0 + 0x15) {
-                func_80055424(a, 0x6D);
+                Obj_PlaySE_80055424(a, 0x6D);
             }
             a->unk44 = 1;
             if (func_8005830C(a, 0) == 6) {
@@ -437,7 +437,7 @@ void func_8013FB34(Actor *a) {
         }
         break;
     case 15:
-        if (func_800558AC(a, -1) == 0) {
+        if (Obj_Countdown_800558AC(a, -1) == 0) {
             func_80055510(a);
             func_8013E9D8(a);
             if (a->unk28 < a->unk9C - 0x400) {
@@ -448,7 +448,7 @@ void func_8013FB34(Actor *a) {
         break;
     case 16:
         func_800570F4(a, a->unk88[a->unk7F].unk2);
-        if (func_800558AC(a, -1) == 0) {
+        if (Obj_Countdown_800558AC(a, -1) == 0) {
             a->unk96 += 7;
             t = func_80056C78(a, 0, 0, 0);
             if (t < a->unk28 + a->unk96) {
@@ -456,7 +456,7 @@ void func_8013FB34(Actor *a) {
                 a->unk80 = 8;
                 a->unk7F = 5;
                 a->unk5C = a->unk88[5].unk0;
-                func_80055424(a, 0x95);
+                Obj_PlaySE_80055424(a, 0x95);
                 func_800553EC(a, 0);
             } else {
                 func_80055AC0(a, a->unk9A, a->unk9E, 0x50);
@@ -477,13 +477,13 @@ void func_8013FB34(Actor *a) {
                 a->unk5C = a->unk88[2].unk0;
             }
         }
-        if (func_800558AC(a, -1) == 0) {
+        if (Obj_Countdown_800558AC(a, -1) == 0) {
             func_8013EADC(a);
         }
         break;
     case 21:
         func_8013E674(a);
-        if (func_800558AC(a, -1) == 0) {
+        if (Obj_Countdown_800558AC(a, -1) == 0) {
             func_80051EB8(a, 1);
         }
         break;

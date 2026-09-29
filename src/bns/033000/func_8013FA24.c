@@ -33,7 +33,7 @@ typedef struct Obj {
 extern u16 D_800AE9D2;
 extern void func_80058154(Obj *, s32);
 extern void func_80056E70(Obj *, s32, s32);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 
 void func_8013FA24(Obj *obj) {
     u16 t;
@@ -55,7 +55,7 @@ void func_8013FA24(Obj *obj) {
     if ((obj->unk50 >> 28) == 0xB && obj->unk7F != 4) {
         obj->unkE0 &= ~1;
         func_80056E70(obj, 2, 4);
-        func_80055424(obj, 0x15);
+        Obj_PlaySE_80055424(obj, 0x15);
     }
     if (obj->unk80 == 1) {
         switch (obj->unkCF) {

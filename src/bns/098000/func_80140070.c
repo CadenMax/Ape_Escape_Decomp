@@ -36,7 +36,7 @@ extern void func_80051EB8(Obj *, s32);
 extern void func_80058154(Obj *, s32);
 extern void func_8014001C(Obj *);
 extern void func_8005698C(Obj *);
-extern s32 func_800558AC(Obj *, s32);
+extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern s32 func_8013FE5C(Obj *, s32);
 extern void func_8013FEF0(Obj *);
 extern void func_80055E8C(Obj *, s32);
@@ -77,7 +77,7 @@ void func_80140070(Obj *obj) {
         break;
     case 2:
         func_8005698C(obj);
-        if (func_800558AC(obj, -1) == 0) {
+        if (Obj_Countdown_800558AC(obj, -1) == 0) {
             if (func_8013FE5C(obj, 0) != 0) {
                 obj->unk80 = 3;
                 obj->unk7F = 2;

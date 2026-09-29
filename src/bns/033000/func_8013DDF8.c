@@ -22,7 +22,7 @@ typedef struct Entity8013DDF8 {
 extern s32 D_80141158;
 extern s32 D_80141160;
 
-extern void func_80055424(Entity8013DDF8 *, s32);
+extern void Obj_PlaySE_80055424(Entity8013DDF8 *, s32);
 
 void func_8013DDF8(Entity8013DDF8 *arg0) {
     Unk88 *p;
@@ -41,7 +41,7 @@ void func_8013DDF8(Entity8013DDF8 *arg0) {
             arg0->unk81 = next;
             if (next == 0) {
                 D_80141160 = (arg0->unkAA + 0x800) % 0x1000;
-                func_80055424(arg0, 0x4E);
+                Obj_PlaySE_80055424(arg0, 0x4E);
             }
         }
     }

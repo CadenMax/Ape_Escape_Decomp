@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern void func_80070BD0(void *, s32, s32, s32);
-extern void func_80055424(void *, s32);
+extern void Obj_PlaySE_80055424(void *, s32);
 extern u16 D_800AE9D0;
 
 void func_8013F01C(u8 *arg0) {
@@ -11,6 +11,6 @@ void func_8013F01C(u8 *arg0) {
     temp = (D_800AE9D0 * 5) + 1;
     D_800AE9D0 = temp;
     if (((temp >> 8) & 0xF) == 0) {
-        func_80055424(arg0, 0x5B);
+        Obj_PlaySE_80055424(arg0, 0x5B);
     }
 }

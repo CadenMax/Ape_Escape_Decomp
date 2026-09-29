@@ -18,14 +18,14 @@ typedef struct EntityA {
 } EntityA;
 
 extern s32 func_801423E4(EntityA *);
-extern void func_80055424(EntityA *, s32);
+extern void Obj_PlaySE_80055424(EntityA *, s32);
 
 void func_80142418(EntityA *arg0) {
     if (func_801423E4(arg0) != 0) {
         arg0->unk80 = 2;
         arg0->unk7F = 1;
         arg0->unk5C = arg0->unk88->unk04;
-        func_80055424(arg0, 0x62);
+        Obj_PlaySE_80055424(arg0, 0x62);
         arg0->unk8F = 0;
     }
 }

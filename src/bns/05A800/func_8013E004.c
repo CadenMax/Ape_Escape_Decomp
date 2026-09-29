@@ -14,13 +14,13 @@ typedef struct Actor {
     Anim *unk88;
 } Actor;
 
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 
 void func_8013E004(Actor *arg0) {
     s32 temp;
 
     temp = arg0->unk5C - arg0->unk88[arg0->unk7F].unk0;
     if ((temp == 2) || (temp == 8)) {
-        func_80055424(arg0, 0xB4);
+        Obj_PlaySE_80055424(arg0, 0xB4);
     }
 }

@@ -20,8 +20,8 @@ typedef struct Obj {
 } Obj;
 
 extern void func_800553EC(Obj *, s32, s32, s32);
-extern void func_80055424(Obj *, s32);
-extern void func_800558AC(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
+extern void Obj_Countdown_800558AC(Obj *, s32);
 
 void func_8013D80C(Obj *p) {
     s32 n;
@@ -37,7 +37,7 @@ void func_8013D80C(Obj *p) {
     p->unk98 = p->unk98 / 2;
     p->unk5C = temp;
     func_800553EC(p, n, v94, temp);
-    func_80055424(p, 0x98);
-    func_80055424(p, 0xB4);
-    func_800558AC(p, 0x1F);
+    Obj_PlaySE_80055424(p, 0x98);
+    Obj_PlaySE_80055424(p, 0xB4);
+    Obj_Countdown_800558AC(p, 0x1F);
 }

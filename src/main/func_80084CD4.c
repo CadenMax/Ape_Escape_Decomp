@@ -15,18 +15,18 @@ typedef struct {
 } Struct80084CD4;
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern void func_80087AF8(s32, Vec16_3 *);
+extern void Sound_PlaySEAt_80087AF8(s32, Vec16_3 *);
 
 void func_80084CD4(Struct80084CD4 *arg0, s32 arg1) {
     if (arg1 != 2) {
         Effect_Spawn_80069918(arg0->unk32, arg0->unk10);
         if (arg1 == 0) {
             if (arg0->unk26 != 0xFF) {
-                func_80087AF8(arg0->unk26, arg0->unk10);
+                Sound_PlaySEAt_80087AF8(arg0->unk26, arg0->unk10);
             }
         } else {
             if (arg0->unk27 != 0xFF) {
-                func_80087AF8(arg0->unk27, arg0->unk10);
+                Sound_PlaySEAt_80087AF8(arg0->unk27, arg0->unk10);
             }
         }
     }

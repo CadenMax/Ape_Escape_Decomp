@@ -29,7 +29,7 @@ typedef struct {
 extern Ent *D_800EC410[];
 extern s16 D_800EC2F8;
 
-extern void func_80087AF8(s32, Ent *);
+extern void Sound_PlaySEAt_80087AF8(s32, Ent *);
 
 s32 func_80141874(Arg *arg0) {
     Ent *ent;
@@ -47,13 +47,13 @@ s32 func_80141874(Arg *arg0) {
             arg0->unk12 = ent->unk0;
             arg0->unk14 = ent->unk2;
             arg0->unk16 = ent->unk4;
-            func_80087AF8(0x9C, ent);
+            Sound_PlaySEAt_80087AF8(0x9C, ent);
             break;
         }
         goto block_17;
     case 1:
         if (ent->unk32 == 0xB5) {
-            func_80087AF8(0x9C, ent);
+            Sound_PlaySEAt_80087AF8(0x9C, ent);
         }
         if (ent->unk32 >= ((arg0->unkC * 2) + 1)) {
             ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
@@ -78,12 +78,12 @@ block_17:
         break;
     case 3:
         if (ent->unk32 == 0xDD) {
-            func_80087AF8(0x9C, ent);
+            Sound_PlaySEAt_80087AF8(0x9C, ent);
         }
         if (ent->unk32 == 1) {
             ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
             arg0->unk2 = 0;
-            func_80087AF8(0x9C, ent);
+            Sound_PlaySEAt_80087AF8(0x9C, ent);
 block_24:
             arg0->unk6 = (D_800EC2F8 == arg0->unk4);
         }

@@ -18,7 +18,7 @@ typedef struct {
 } Unk8013DA9C;
 
 extern s32 func_800567D8(Unk8013DA9C *, s32, s32, s32);
-extern void func_80055424(Unk8013DA9C *, s32);
+extern void Obj_PlaySE_80055424(Unk8013DA9C *, s32);
 
 s32 func_8013DA9C(Unk8013DA9C *arg0) {
     if (func_800567D8(arg0, 0x5A, 0xB50, 0x300) != 0) {
@@ -28,7 +28,7 @@ s32 func_8013DA9C(Unk8013DA9C *arg0) {
             arg0->unk5C = arg0->unk88[3].unk0;
         }
         arg0->unkAE = 0;
-        func_80055424(arg0, 0xB4);
+        Obj_PlaySE_80055424(arg0, 0xB4);
         return 1;
     }
     return 0;

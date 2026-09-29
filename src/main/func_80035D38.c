@@ -29,7 +29,7 @@ extern UnkB4DC8 *D_800B4DC8_curMonkey;
 
 extern s32 func_80033240(s32 a);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
-extern void func_80087AF8(s32, Vec16_3 *);
+extern void Sound_PlaySEAt_80087AF8(s32, Vec16_3 *);
 
 void func_80035D38(void) {
     Vec16_3 sp10;
@@ -46,7 +46,7 @@ void func_80035D38(void) {
         sp10.x = D_800B4DC8_curMonkey->unk24;
         sp10.y = D_800B4DC8_curMonkey->unk28;
         sp10.z = D_800B4DC8_curMonkey->unk2C;
-        func_80087AF8(0x4E, &sp10);
+        Sound_PlaySEAt_80087AF8(0x4E, &sp10);
         p->unk158 = 0x32;
         p->unk248 |= 0x200000;
     }

@@ -37,7 +37,7 @@ extern void func_80051EB8(Entity *, s32);
 extern s32 func_800567D8(Entity *, s32, s32, s32);
 extern s32 func_80056BE4(s32, s32, s32);
 extern void func_8013E934(s32, Entity *);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013EED0(Entity *e) {
     Entity *other;
@@ -72,7 +72,7 @@ void func_8013EED0(Entity *e) {
                 e->unk80 = 2;
                 e->unk7F = 9;
                 e->unk5C = e->unk88[e->unk7F].unk0;
-                func_80055424(e, 0x53);
+                Obj_PlaySE_80055424(e, 0x53);
             }
         }
         break;

@@ -18,7 +18,7 @@ extern u8 D_8014416C[];
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
 extern void func_80059324(void *a, Obj *b, int c, SVECTOR *d);
 extern void func_800702E4(void *a, u8 *b, int c, int d, void *e);
-extern void func_80055424(Obj *a, int b);
+extern void Obj_PlaySE_80055424(Obj *a, int b);
 
 void func_80140598(Obj *arg0) {
     SVECTOR sp18;
@@ -51,5 +51,5 @@ void func_80140598(Obj *arg0) {
     sp18.vz = z >> 4;
     func_80059324(temp_s0, arg0, 2, &sp18);
     func_800702E4(temp_s0, D_8014416C, 1, 0, &arg0->unk60);
-    func_80055424(arg0, 0xA0);
+    Obj_PlaySE_80055424(arg0, 0xA0);
 }

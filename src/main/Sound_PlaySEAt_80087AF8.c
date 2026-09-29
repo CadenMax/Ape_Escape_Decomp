@@ -28,7 +28,9 @@ extern s32 func_800886D4(s32, s16, Struct80087AF8 *);
 extern s16 func_800A3298(s16, s16, s16, s16, s32, s32);
 extern void func_800A3800(u8 *, s32, s16, s16);
 
-s32 func_80087AF8(s32 arg0, Vec16_3 *arg1) {
+// Positional Sound_PlaySE: plays sound `arg0` only if position `arg1` is within
+// hearing range (func_80087D64, range 0x2000), with the volume / pan that gives.
+s32 Sound_PlaySEAt_80087AF8(s32 arg0, Vec16_3 *arg1) {
     Struct80087AF8 sp18;
     s16 *tbl;
     SoundEntry *base;

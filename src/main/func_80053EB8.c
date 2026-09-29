@@ -38,7 +38,7 @@ extern void func_80058154(Actor *, s32);
 extern s32 func_80053C34(Actor *);
 extern s32 func_80055738(Actor *, s32, s32, s32, s32);
 extern void func_80055480(Actor *);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern s32 func_80053D08(Actor *, s32);
 extern void func_80053CD4(Actor *);
 extern void func_80057524(Actor *, s32, s32, s32, s32);
@@ -84,7 +84,7 @@ void func_80053EB8(Actor *o) {
             o->unk5C = t;
             r = D_800AE9D0 * 5 + 1;
             D_800AE9D0 = r;
-            func_800558AC(o, r >> 8);
+            Obj_Countdown_800558AC(o, r >> 8);
             break;
         }
         if (func_80053D08(o, 1) != 0)
@@ -95,9 +95,9 @@ void func_80053EB8(Actor *o) {
             o->unk8F = 0;
             r = D_800AE9D0 * 5 + 1;
             D_800AE9D0 = r;
-            func_800558AC(o, r >> 8);
+            Obj_Countdown_800558AC(o, r >> 8);
         }
-        if (func_800558AC(o, -1) == 0)
+        if (Obj_Countdown_800558AC(o, -1) == 0)
             o->unk8F = 1;
         break;
     case 2:

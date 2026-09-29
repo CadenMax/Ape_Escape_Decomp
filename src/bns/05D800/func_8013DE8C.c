@@ -13,7 +13,7 @@ typedef struct {
     unsigned short *animation;
 } Actor;
 
-extern int func_80057114(int, int, int);
+extern int Player_WithinXZ_80057114(int, int, int);
 extern void func_80058240(Actor *, int, int, int, int, int, int);
 
 void func_8013DE8C(Actor *actor)
@@ -23,7 +23,7 @@ void func_8013DE8C(Actor *actor)
             actor->state = 2;
             actor->frame = actor->animation[4];
         }
-    } else if (func_80057114(actor->x, actor->z, 200)) {
+    } else if (Player_WithinXZ_80057114(actor->x, actor->z, 200)) {
         actor->state = 4;
         actor->frame = actor->animation[8];
     }

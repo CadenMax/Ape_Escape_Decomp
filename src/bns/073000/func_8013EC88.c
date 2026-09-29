@@ -22,7 +22,7 @@ typedef struct Entity {
 } Entity;
 
 extern void func_80058240(Entity *, s32, s32, s32, s32, s32, s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013EC88(Entity *arg0) {
     SVECTOR sp20;
@@ -55,6 +55,6 @@ void func_8013EC88(Entity *arg0) {
     func_80058240(arg0, 0xC8, sp28.vx, sp28.vy, sp28.vz, 1, 0x203);
 
     if (arg0->unk5C == ((arg0->unk88[arg0->unk7F].unk0 + arg0->unk88[arg0->unk7F].unk2) >> 1)) {
-        func_80055424(arg0, 0x14);
+        Obj_PlaySE_80055424(arg0, 0x14);
     }
 }

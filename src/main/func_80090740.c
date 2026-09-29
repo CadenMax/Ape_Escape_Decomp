@@ -23,7 +23,7 @@ typedef struct {
 
 extern UnkEC41080090740 D_800EC410;
 
-extern void func_80087AF8(s32, UnkB80090740 *);
+extern void Sound_PlaySEAt_80087AF8(s32, UnkB80090740 *);
 extern void func_8008FD10(s16, UnkA80090740 *);
 extern void func_80090F34(s16, s16, s16, s32);
 extern s32 func_80090834(s32, UnkB80090740 *);
@@ -37,7 +37,7 @@ s32 func_80090740(UnkA80090740 *arg0) {
         if (func_80090834(1, sp) != 0) {
             func_8008FD10(arg0->unkC, arg0);
             arg0->unk2 = 1;
-            func_80087AF8(0x75, sp);
+            Sound_PlaySEAt_80087AF8(0x75, sp);
             func_80090F34(sp->unkE, arg0->unk10, arg0->unkE, arg0->unk10);
         }
         break;

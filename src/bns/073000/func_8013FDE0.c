@@ -14,8 +14,8 @@ typedef struct Entity {
     /* 0x88 */ u16 *unk88;
 } Entity;
 
-extern s32 func_80057114(s32, s32, s32);
-extern void func_80055424(Entity *, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_80057524(Entity *, s32, s32, s32, s32);
 
 void func_8013FDE0(Entity *arg0) {
@@ -24,8 +24,8 @@ void func_8013FDE0(Entity *arg0) {
     if (arg0->unk80 != 2) {
         temp_s1 = arg0->unk5C - arg0->unk88[arg0->unk7F * 2];
         if (temp_s1 == 6) {
-            if (func_80057114(arg0->unk24, arg0->unk2C, 0x800) != 0) {
-                func_80055424(arg0, 0x68);
+            if (Player_WithinXZ_80057114(arg0->unk24, arg0->unk2C, 0x800) != 0) {
+                Obj_PlaySE_80055424(arg0, 0x68);
                 return;
             }
         }

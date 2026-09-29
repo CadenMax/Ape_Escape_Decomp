@@ -62,14 +62,14 @@ extern void func_80051E54(Actor *);
 extern void func_80058658(Actor *, s32);
 extern void func_8005868C(Actor *, s32);
 extern void func_80058154(Actor *, s32);
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_80051DEC(Actor *);
 extern s32 func_800585F0(Actor *, s32, s32, s32);
 extern void func_8013D2B0(Actor *);
 extern void func_80055480(Actor *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_80056220(Actor *, s32);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern s32 func_80055390(Actor *, s32);
 extern void func_80056364(Actor *, s32);
 extern s16 func_8002FC40(s32);
@@ -105,7 +105,7 @@ void func_8013D368(Actor *arg0) {
     func_80058154(arg0, arg0->unk44);
     switch (arg0->unk80) {
     case 1:
-        if (func_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA4) != 0) {
+        if (Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA4) != 0) {
             arg0->unk80 = 2;
             arg0->unkC8 = 6;
             arg0->unk8F = 0;
@@ -123,15 +123,15 @@ void func_8013D368(Actor *arg0) {
         break;
     case 3:
         if (arg0->unk5C == arg0->unk88[arg0->unk7F].unk0) {
-            func_80055424(arg0, D_8013F7F4[((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 1]);
+            Obj_PlaySE_80055424(arg0, D_8013F7F4[((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 1]);
         }
         func_80056220(arg0, 0x28);
         func_80055480(arg0);
-        if (func_800558AC(arg0, -1) == 0 && func_80055390(arg0, -0x1F4) != 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0 && func_80055390(arg0, -0x1F4) != 0) {
             arg0->unk80 = 4;
             arg0->unk7F = 1;
             arg0->unk5C = arg0->unk88[1].unk0;
-            func_80055424(arg0, 0x98);
+            Obj_PlaySE_80055424(arg0, 0x98);
             arg0->unkA8 = 0x140;
         }
         break;
@@ -151,7 +151,7 @@ void func_8013D368(Actor *arg0) {
             func_8013D2B0(arg0);
             arg0->unk60 = func_8002FC40(arg0->unkAC);
             arg0->unk64 = func_8002FB70(arg0->unkAC);
-            func_800558AC(arg0, 0x1E);
+            Obj_Countdown_800558AC(arg0, 0x1E);
         }
         break;
     }

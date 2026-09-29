@@ -43,7 +43,7 @@ extern void func_80016A80(Thing *);
 extern void func_80016EDC(void *, void *, Thing *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8006D5A8(SVECTOR *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 
 void func_8013ECCC(Actor *arg0) {
     SVECTOR sp10;
@@ -68,7 +68,7 @@ void func_8013ECCC(Actor *arg0) {
             p->flag = 0;
             sp10.vy = arg0->unk9C - 0x32;
             Effect_Spawn_80069918(0x102, &sp10);
-            func_80055424(arg0, 0x6E);
+            Obj_PlaySE_80055424(arg0, 0x6E);
             continue;
         }
         p->rx = (p->rx + p->unk76) % 4096;

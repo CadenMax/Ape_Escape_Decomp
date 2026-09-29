@@ -15,10 +15,10 @@ typedef struct Actor {
     /* 0xE0 */ s32 unkE0;
 } Actor;
 
-extern s32 func_80057114(s32 a, s32 b, s32 c);
+extern s32 Player_WithinXZ_80057114(s32 a, s32 b, s32 c);
 
 void func_8013FDF0(Actor *arg0) {
-    if (func_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA4) != 0) {
+    if (Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA4) != 0) {
         arg0->unk80 = 2;
         arg0->unkA8 = 0x280;
         arg0->unkE0 = arg0->unkE0 & 0xFFFEFFFF;

@@ -16,14 +16,14 @@ typedef struct Actor {
     s16 unk4A;
 } Actor;
 
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_80058240(Actor *, s16, s16, s16, s32, s32, s32);
 
 s32 func_8013ED9C(Actor *actor, s32 arg1, s32 arg2) {
     Vec3u v;
 
     if (arg2 == 2) {
-        func_80055424(actor, 0x79);
+        Obj_PlaySE_80055424(actor, 0x79);
     }
     v.x = actor->unk1C;
     v.y = actor->unk1E;

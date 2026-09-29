@@ -17,13 +17,13 @@ typedef struct Actor {
     Unk88 *unk88;
 } Actor;
 
-extern void func_80055424(Actor *, int);
+extern void Obj_PlaySE_80055424(Actor *, int);
 
 int func_801401F8(Actor *arg0) {
     if ((arg0->unk50 >> 0x1C) == 6) {
         arg0->unk80 = 8;
         arg0->unk7F = 0xA;
         arg0->unk5C = arg0->unk88->unk28;
-        func_80055424(arg0, 0xB5);
+        Obj_PlaySE_80055424(arg0, 0xB5);
     }
 }

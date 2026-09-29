@@ -18,7 +18,7 @@ typedef struct Pos3 {
 } Pos3;
 
 extern void Effect_Spawn_80069918(int, Pos3 *);
-extern void func_80055424(Entity *, int);
+extern void Obj_PlaySE_80055424(Entity *, int);
 
 void func_8013DF04(Entity *arg0) {
     Pos3 sp10;
@@ -27,5 +27,5 @@ void func_8013DF04(Entity *arg0) {
     sp10.z = -0x8E4;
     sp10.y = arg0->unk2C + ((s32) (arg0->unk64 * 0x19) >> 9);
     Effect_Spawn_80069918(0x100, &sp10);
-    func_80055424(arg0, 0xA3);
+    Obj_PlaySE_80055424(arg0, 0xA3);
 }

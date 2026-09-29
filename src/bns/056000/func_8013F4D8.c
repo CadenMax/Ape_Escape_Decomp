@@ -30,7 +30,7 @@ extern Slot D_801412E0[];
 extern s32 func_8013F49C(void);
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
-extern void func_80055424(Ent *, s32);
+extern void Obj_PlaySE_80055424(Ent *, s32);
 
 void func_8013F4D8(Ent *arg0, s32 arg1, s16 arg2) {
     Slot *sp;
@@ -51,6 +51,6 @@ void func_8013F4D8(Ent *arg0, s32 arg1, s16 arg2) {
         sp->unk8 = -0x28;
         sp->unkC = sp->unkC + 1;
         sp->unkE = (s8)arg0->unkCB;
-        func_80055424(arg0, 0x77);
+        Obj_PlaySE_80055424(arg0, 0x77);
     }
 }

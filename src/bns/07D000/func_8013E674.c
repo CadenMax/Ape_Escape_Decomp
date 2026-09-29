@@ -37,7 +37,7 @@ extern Ctrl D_800EC410;
 extern u8 D_800E7DC0[];
 
 extern s32 Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern s32 func_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
 extern void func_800157A0(Obj *, s32);
@@ -68,7 +68,7 @@ void func_8013E674(Actor *arg0) {
             o->active = 0;
             sp10.vy = arg0->unk9C - 0x32;
             Effect_Spawn_80069918(0x102, &sp10);
-            func_80055424(arg0, 0x6E);
+            Obj_PlaySE_80055424(arg0, 0x6E);
             continue;
         }
         o->rx = (o->rx + o->rvx) % 0x1000;

@@ -35,7 +35,7 @@ typedef struct Entity {
 extern u8 D_800E7860[];
 
 extern void func_80058154(Entity *, s16);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern s32 func_80058240(Entity *, s32, s32, s32, s32, s32, s32);
 extern void func_8013D3BC(s32, s32, s32);
 extern s32 func_8005830C(Entity *, s32);
@@ -67,7 +67,7 @@ void func_8013DC64(Entity *e) {
             e->unk80 = 2;
             e->unk7F = state;
             e->unk5C = e->unk88[1].unk0;
-            func_80055424(e, 0x79);
+            Obj_PlaySE_80055424(e, 0x79);
             e->unkE0 &= ~1;
             e->unkB4 = func_80058240(e, 0xFA, e->unk24, e->unk28, e->unk2C, 0xA01, 0x203);
             func_8013D3BC(e->unk24, e->unk28, e->unk2C);

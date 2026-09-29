@@ -14,7 +14,7 @@ typedef struct Entity {
     SubEntry *unk88;
 } Entity;
 
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013DEA8(Entity *arg0) {
     s32 temp;
@@ -23,11 +23,11 @@ void func_8013DEA8(Entity *arg0) {
     temp = arg0->unk5C - arg0->unk88[arg0->unk7F].unk0;
     if (temp == 0x14) {
         var_a1 = 0xB4;
-        func_80055424(arg0, var_a1);
+        Obj_PlaySE_80055424(arg0, var_a1);
         return;
     }
     var_a1 = 0x69;
     if (temp == 0x19) {
-        func_80055424(arg0, var_a1);
+        Obj_PlaySE_80055424(arg0, var_a1);
     }
 }

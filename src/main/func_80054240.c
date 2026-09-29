@@ -14,7 +14,7 @@ typedef struct Struct80054240 {
     Struct80054240Entry *unk88;
 } Struct80054240;
 
-extern void func_80055424(Struct80054240 *, s32);
+extern void Obj_PlaySE_80055424(Struct80054240 *, s32);
 extern s32 Spike_IsWithinBoxXYZ_80056ECC(Struct80054240 *arg0, s32 arg1);
 extern u16 D_800AE9D0;
 
@@ -27,9 +27,9 @@ void func_80054240(Struct80054240 *arg0) {
                 temp_v0 = (D_800AE9D0 * 5) + 1;
                 D_800AE9D0 = temp_v0;
                 if ((temp_v0 >> 8) & 1) {
-                    func_80055424(arg0, 0x70);
+                    Obj_PlaySE_80055424(arg0, 0x70);
                 } else {
-                    func_80055424(arg0, 0x71);
+                    Obj_PlaySE_80055424(arg0, 0x71);
                 }
             }
         }

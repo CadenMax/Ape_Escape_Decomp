@@ -11,8 +11,8 @@ typedef struct Entity {
     s16 unkA6;
 } Entity;
 
-extern void func_80057114(s16 a, s16 b, s16 c);
+extern void Player_WithinXZ_80057114(s16 a, s16 b, s16 c);
 
 void func_8013E9C8(Entity *arg0) {
-    func_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA6);
+    Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA6);
 }

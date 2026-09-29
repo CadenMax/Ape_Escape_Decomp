@@ -18,7 +18,7 @@ typedef struct Thing {
 extern Thing D_800E6A20_zako[];
 extern s32 D_800EC2C8;
 
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8005815C(Thing *, s32, s32, s32, s32, s32, s32);
 
 void func_8013DD24(Particle *p) {
@@ -27,7 +27,7 @@ void func_8013DD24(Particle *p) {
     s32 d;
 
     t = &D_800E6A20_zako[p->index];
-    if (func_80057114(p->x, p->flags, 0xC8) != 0) {
+    if (Player_WithinXZ_80057114(p->x, p->flags, 0xC8) != 0) {
         temp = p->y;
         d = (temp - D_800EC2C8) + 0x7D;
         if (d < 0) {

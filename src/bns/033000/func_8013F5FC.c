@@ -13,7 +13,7 @@ typedef struct Actor {
 } Actor;
 
 extern s16 func_8013D000(void);
-extern void func_800558AC(Actor *, s32);
+extern void Obj_Countdown_800558AC(Actor *, s32);
 extern void func_8013F368(Actor *);
 
 void func_8013F5FC(Actor *arg0) {
@@ -23,7 +23,7 @@ void func_8013F5FC(Actor *arg0) {
             arg0->unk7F = 0;
             arg0->unkE0 &= ~1;
             arg0->unk5C = *arg0->unk88;
-            func_800558AC(arg0, 0x3C);
+            Obj_Countdown_800558AC(arg0, 0x3C);
             return;
         }
         func_8013F368(arg0);

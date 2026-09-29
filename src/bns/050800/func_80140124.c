@@ -61,7 +61,7 @@ extern u8 *D_800EC414;
 extern MATRIX D_800E7980_viewMatrix;
 extern Puff D_801422E8[];
 extern u8 D_801426E8;
-extern void func_80087AF8(s32, void *);
+extern void Sound_PlaySEAt_80087AF8(s32, void *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
@@ -129,7 +129,7 @@ s32 func_80140124(void) {
                         e->tick = 0;
                         *(u32 *)&e->u = 0x070F20B0;
                         e->phase++;
-                        func_80087AF8(0xB3, e);
+                        Sound_PlaySEAt_80087AF8(0xB3, e);
                     }
                 }
                 break;

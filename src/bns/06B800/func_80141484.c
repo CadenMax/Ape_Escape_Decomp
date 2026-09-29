@@ -17,12 +17,12 @@ typedef struct Obj80141484 {
     s32 unkE0;
 } Obj80141484;
 
-extern void func_80055424(Obj80141484 *, s32);
+extern void Obj_PlaySE_80055424(Obj80141484 *, s32);
 
 void func_80141484(Obj80141484 *obj) {
     obj->unk80 = 2;
     obj->unk7F = 2;
     obj->unk5C = obj->unk88->unk8;
-    func_80055424(obj, 0x62);
+    Obj_PlaySE_80055424(obj, 0x62);
     obj->unkE0 &= ~1;
 }

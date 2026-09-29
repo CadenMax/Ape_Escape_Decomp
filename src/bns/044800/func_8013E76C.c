@@ -28,7 +28,7 @@ typedef struct Struct800EC410 {
 extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800EC410 D_800EC410;
 
-extern void func_80087AF8(s32 arg0, Entry *arg1);
+extern void Sound_PlaySEAt_80087AF8(s32 arg0, Entry *arg1);
 
 s32 func_8013E76C(Arg *arg0) {
     Entry *e;
@@ -45,6 +45,6 @@ s32 func_8013E76C(Arg *arg0) {
     if (v != 2 && v != 0x3C && v != 0x66 && v != 0xA0) {
         return 0;
     }
-    func_80087AF8(0x9C, e);
+    Sound_PlaySEAt_80087AF8(0x9C, e);
     return 0;
 }

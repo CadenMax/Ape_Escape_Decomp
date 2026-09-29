@@ -31,7 +31,7 @@ typedef struct Entity {
 extern void func_80051E54(Entity *);
 extern void func_80051DEC(Entity *);
 extern void func_80052058(Entity *, s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_80058154(Entity *, s32);
 extern void func_8013F92C(Entity *);
 extern void func_8013F96C(Entity *);
@@ -60,7 +60,7 @@ void func_8013FA2C(Entity *arg0) {
         arg0->unk5C = arg0->unk88[1].unk0;
         func_80051DEC(arg0);
         func_80052058(arg0, 0x84);
-        func_80055424(arg0, 0x5C);
+        Obj_PlaySE_80055424(arg0, 0x5C);
     }
     arg0->unkCF = 0;
     func_80058154(arg0, arg0->unk44);
@@ -86,7 +86,7 @@ void func_8013FA2C(Entity *arg0) {
             arg0->unk7F = state;
             arg0->unk5C = arg0->unk88[3].unk0;
             func_8013F96C(arg0);
-            func_80055424(arg0, 0x5E);
+            Obj_PlaySE_80055424(arg0, 0x5E);
         }
         break;
     case 4:

@@ -20,11 +20,11 @@ extern u32 D_800EC410;
 extern Cam D_800EC2A0_player;
 extern u16 D_800AE9D0;
 
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void func_8013F984(SVECTOR *, SVECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_8005830C(Obj *, s32);
-extern void func_800558AC(Obj *, s32);
+extern void Obj_Countdown_800558AC(Obj *, s32);
 extern s32 func_80058240(Obj *, s32, s16, s16, s16, s32, s32);
 
 void func_8013FAF4(Obj *obj, SVECTOR *pos) {
@@ -34,7 +34,7 @@ void func_8013FAF4(Obj *obj, SVECTOR *pos) {
     u16 t;
 
     if (D_800EC410 % 5 == 0 || (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, ((t >> 8) & 3) == 0)) {
-        func_80055424(obj, 0x5B);
+        Obj_PlaySE_80055424(obj, 0x5B);
     }
     if (!(obj->unkE0 & 1) && D_800EC410 % 3 == 0) {
         v.vx = D_800EC2A0_player.unk24;
@@ -64,7 +64,7 @@ void func_8013FAF4(Obj *obj, SVECTOR *pos) {
     if (!(obj->unkE0 & 1)) {
         if (func_8005830C(obj, 0) == 6) {
             obj->unkE0 |= 1;
-            func_800558AC(obj, 0x1E);
+            Obj_Countdown_800558AC(obj, 0x1E);
         } else {
             obj->unkB4 = func_80058240(obj, 0x400, pos->vx, pos->vy, pos->vz, 0x401, 0x103);
         }

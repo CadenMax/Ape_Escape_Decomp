@@ -46,7 +46,7 @@ typedef struct {
 extern Counter D_800E7860;
 extern u8 D_80140AC8[];
 
-extern s32 func_800558AC(Obj *, s32);
+extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern s32 func_80056C78(Obj *, s32, s32, s32);
 extern s32 func_80057014(Obj *, s32);
 extern s32 func_80058240(Obj *, s32, s16, s16, s16, s32, s32);
@@ -70,7 +70,7 @@ void func_8013ED00(Obj *obj) {
         obj->unk8F = 0;
         obj->unkE0 &= ~0x1000;
         obj->unk9C = obj->unk28;
-        func_800558AC(obj, 0x32);
+        Obj_Countdown_800558AC(obj, 0x32);
         obj->unk7F = 0;
         obj->unk5C = obj->unk88[0].unk0;
         obj->unkE0 |= 8;
@@ -79,7 +79,7 @@ void func_8013ED00(Obj *obj) {
     case 1:
         obj->unkC8 = 0;
         obj->unkA0 += 6;
-        if (func_800558AC(obj, -1) == 0) {
+        if (Obj_Countdown_800558AC(obj, -1) == 0) {
             obj->unkC8 = 10;
             obj->unk80 = 2;
         }

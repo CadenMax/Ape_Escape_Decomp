@@ -11,7 +11,7 @@ typedef struct {
 
 extern s32 func_8005BBB8(s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80087AF8(s32, Vec16_3 *);
+extern void Sound_PlaySEAt_80087AF8(s32, Vec16_3 *);
 extern u32 D_800EC410[];
 
 s32 func_8008EBC4(UnkStruct8008EBC4 *arg0) {
@@ -22,7 +22,7 @@ s32 func_8008EBC4(UnkStruct8008EBC4 *arg0) {
         if (D_800EC410[0x2040] & 1) {
             Sound_PlaySE_800878D0(v);
         } else {
-            func_80087AF8(v, (Vec16_3 *)arg0);
+            Sound_PlaySEAt_80087AF8(v, (Vec16_3 *)arg0);
         }
     }
     return 0;

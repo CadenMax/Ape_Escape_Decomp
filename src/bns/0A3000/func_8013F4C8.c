@@ -17,7 +17,7 @@ typedef struct {
 } Obj;
 
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void func_80059324(s16 *, Obj *, s32, SVECTOR *);
 void func_8013F4C8(Obj *obj) {
     SVECTOR v;
@@ -38,10 +38,10 @@ void func_8013F4C8(Obj *obj) {
             v.vx /= 48;
             v.vy /= 48;
             v.vz /= 48;
-            func_80055424(obj, 0x58);
+            Obj_PlaySE_80055424(obj, 0x58);
             func_80059324(a, obj, 1, &v);
         } else if (t == 2) {
-            func_80055424(obj, 0x58);
+            Obj_PlaySE_80055424(obj, 0x58);
         }
     }
 }

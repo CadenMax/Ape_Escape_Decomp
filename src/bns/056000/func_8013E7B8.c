@@ -25,7 +25,7 @@ typedef struct Ent {
 
 extern Ent D_800EC2A0_player;
 extern s32 func_80046638(s32, s32, s32);
-extern void func_80055424(Ent *, s32);
+extern void Obj_PlaySE_80055424(Ent *, s32);
 
 void func_8013E7B8(Ent *arg0) {
     s32 var_v1;
@@ -41,5 +41,5 @@ void func_8013E7B8(Ent *arg0) {
     arg0->unkE0 = (arg0->unkE0 | 0x400) & ~0x20;
     arg0->unk94 = (s16) ((arg0->unk60 * var_v1) >> 12);
     arg0->unk98 = (s16) ((arg0->unk64 * var_v1) >> 12);
-    func_80055424(arg0, 0x68);
+    Obj_PlaySE_80055424(arg0, 0x68);
 }

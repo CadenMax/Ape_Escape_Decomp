@@ -41,7 +41,7 @@ extern void func_8005698C(Entity *);
 extern void func_8005687C(Entity *, s16, s16, s32, s32);
 extern s32 func_800572EC(Entity *);
 extern s32 func_8005830C(Entity *, s32);
-extern void func_800558AC(Entity *, s32);
+extern void Obj_Countdown_800558AC(Entity *, s32);
 
 void func_8013D2D0(Entity *arg0) {
     if (func_8013D1E0(arg0) != 0) {
@@ -71,7 +71,7 @@ void func_8013D2D0(Entity *arg0) {
     }
     if (func_8005830C(arg0, 0) == 6) {
         arg0->unk80 = 4;
-        func_800558AC(arg0, 30);
+        Obj_Countdown_800558AC(arg0, 30);
     } else {
         func_8013D0EC(arg0);
     }

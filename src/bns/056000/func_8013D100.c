@@ -42,7 +42,7 @@ extern s32 func_80046360(s32 x, s32 y);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_8013D000(Obj *, s32, s32, s32);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_8013D100(Obj *o) {
@@ -61,7 +61,7 @@ s32 func_8013D100(Obj *o) {
     o->unk64 = func_8002FB70(o->unkAC);
     o->unkAE = 0;
     func_8013D000(o, 0, -200, 0);
-    func_80055424(o, 0xB4);
+    Obj_PlaySE_80055424(o, 0xB4);
     Sound_PlaySE_800878D0(0x5F);
     Sound_PlaySE_800878D0(0x15);
     return 1;

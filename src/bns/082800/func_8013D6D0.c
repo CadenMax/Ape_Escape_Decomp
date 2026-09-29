@@ -44,7 +44,7 @@ typedef struct Node {
 extern Big D_800EC410;
 extern s16 D_800EC2F8;
 extern Node *D_800B4E24;
-extern void func_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 
 s32 func_8013D6D0(Ctrl *c) {
     Obj *obj = &D_800EC410.objs[c->index];
@@ -64,21 +64,21 @@ s32 func_8013D6D0(Ctrl *c) {
             if (obj->unkE >= 0) {
                 D_800B4E24[obj->unkE].unk16 = 0xFFFF;
             }
-            func_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, obj);
         } else if (D_800EC2F8 < 0 && c->unk6 != 0) {
             c->unk6 = 0;
         }
         break;
     case 2:
         if (obj->unk32 == ((c->unkC / 2) * 2 | 1)) {
-            func_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
         if (obj->unk32 >= c->unkC * 2 + 1) {
             obj->unk18 = (obj->unk18 & 0xFFF0) | 1;
             e = &D_800EC410.ents[c->unkE];
             e->unk2 = 5;
             c->state = 1;
-            func_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, obj);
             c->unk6 = (D_800EC2F8 == c->index);
         }
         break;

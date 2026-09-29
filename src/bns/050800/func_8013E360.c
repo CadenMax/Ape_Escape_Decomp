@@ -38,7 +38,7 @@ extern void func_8013E320(Shot *);
 extern s32 func_8013E2A4(Shot *);
 extern void func_8013E018(s32, s32);
 extern s32 func_8005830C(Actor *, s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_8005815C(Actor *, s32, s16, s16, s16, s32, s32);
 
@@ -60,7 +60,7 @@ void func_8013E360(Actor *self) {
             if (func_8013E2A4(p) != 0 || self->unk28 + 0x600 < p->y || res == 6) {
                 p->timer = 0;
                 func_8013E320(p);
-                func_80055424(self, 0x4D);
+                Obj_PlaySE_80055424(self, 0x4D);
             } else {
                 D_80142270.unk24 = p->x;
                 D_80142270.unk28 = p->y;

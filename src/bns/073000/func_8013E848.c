@@ -30,7 +30,7 @@ typedef struct Thing {
     u32 unkE0;
 } Thing;
 
-extern void func_800558AC(Thing *, s32);
+extern void Obj_Countdown_800558AC(Thing *, s32);
 extern void func_8013E804(Thing *);
 extern Obj *func_800721D0(s32);
 extern s32 func_80072214(s32);
@@ -49,7 +49,7 @@ s32 func_8013E848(Thing *arg0) {
             arg0->unk80 = 0xC;
             arg0->unk7F = 4;
             arg0->unk5C = arg0->unk88[4].unk0;
-            func_800558AC(arg0, 0x1E);
+            Obj_Countdown_800558AC(arg0, 0x1E);
             return 0;
         }
         func_8013E804(arg0);

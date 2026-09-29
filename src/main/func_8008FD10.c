@@ -51,7 +51,7 @@ extern Big D_800EC410;
 extern Node *D_800B4E24;
 
 extern void func_8008EDDC(Thing *, s16, s32);
-extern void func_80087AF8(s32, Thing *);
+extern void Sound_PlaySEAt_80087AF8(s32, Thing *);
 extern void func_80090F34(s32, s32, s32, s32);
 extern void func_80090310(Arg *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -120,7 +120,7 @@ s32 func_8008FD10(s16 idx, Arg *other) {
         break;
     case 2:
         if ((u32)(s->unk8 - 0x2E) < 4) {
-            func_80087AF8(0x75, e);
+            Sound_PlaySEAt_80087AF8(0x75, e);
             if (s->unk2 == 2) {
                 y = 0;
                 x = s->unkE;
@@ -154,7 +154,7 @@ s32 func_8008FD10(s16 idx, Arg *other) {
         break;
     case 22:
         if (D_800EC410.unk812C == 6 || D_800EC410.unk812E == 0x65) {
-            func_80087AF8(0xB0, e);
+            Sound_PlaySEAt_80087AF8(0xB0, e);
         }
     case 6:
         s->unk2 = 1;
@@ -199,7 +199,7 @@ s32 func_8008FD10(s16 idx, Arg *other) {
             s->unk2 = 2;
         }
         if (D_800EC410.unk812E == 0x15) {
-            func_80087AF8(0x9B, e);
+            Sound_PlaySEAt_80087AF8(0x9B, e);
         }
         break;
     case 36:

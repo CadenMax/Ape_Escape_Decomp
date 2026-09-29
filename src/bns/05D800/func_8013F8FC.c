@@ -37,7 +37,7 @@ typedef struct Ctrl {
 extern Big D_800EC410;
 extern Node *D_800B4E24;
 
-extern void func_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 extern void func_8013FC68(s32, s16 *, s32, s32);
 extern void func_800147F0(SVECTOR *, s32);
 
@@ -94,7 +94,7 @@ s32 func_8013F8FC(Ctrl *c) {
             c->state = (c->unk14 == 3) ? 1 : 3;
             c->unk6 = 0x1000;
             c->unk12 = 0x199;
-            func_80087AF8(0xAD, obj);
+            Sound_PlaySEAt_80087AF8(0xAD, obj);
         }
         break;
     case 6:

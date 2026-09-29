@@ -26,7 +26,7 @@ typedef struct Struct80052900 {
 } Struct80052900;
 
 extern void func_80051DEC(Struct80052900 *);
-extern void func_80055424(Struct80052900 *, s32);
+extern void Obj_PlaySE_80055424(Struct80052900 *, s32);
 extern void func_80051F3C(Struct80052900 *);
 extern s8 D_800E78A8;
 
@@ -41,7 +41,7 @@ void func_80052900(Struct80052900 *arg0) {
         if ((arg0->unkE0 >> 21) & 1) {
             func_80051DEC(arg0);
         } else {
-            func_80055424(arg0, 0x15);
+            Obj_PlaySE_80055424(arg0, 0x15);
             if (D_800E78A8 != 0) {
                 func_80051F3C(arg0);
             }

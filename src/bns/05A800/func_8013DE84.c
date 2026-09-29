@@ -27,7 +27,7 @@ typedef struct Entity {
 
 extern s32 D_800EC2C8;
 extern void func_8013D8F8(s32, Vec3s *, Vec3s *);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013DE84(Entity *e) {
     Vec3s a;
@@ -42,6 +42,6 @@ void func_8013DE84(Entity *e) {
         b.z = (e->unk64 * 5) >> 8;
         func_8013D8F8(e->unkCB, &a, &b);
         e->unk8F++;
-        func_80055424(e, 0xB2);
+        Obj_PlaySE_80055424(e, 0xB2);
     }
 }

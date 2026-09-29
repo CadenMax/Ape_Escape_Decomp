@@ -19,7 +19,7 @@ typedef struct Vec8 {
 extern void *func_800A3820(void *, s32, s32);
 extern void func_80051EB8(Struct80051F3C *, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern void func_80055424(Struct80051F3C *, s32);
+extern void Obj_PlaySE_80055424(Struct80051F3C *, s32);
 extern void func_8005218C(Struct80051F3C *);
 
 void func_80051F3C(Struct80051F3C *arg0) {
@@ -34,7 +34,7 @@ void func_80051F3C(Struct80051F3C *arg0) {
     func_80051EB8(arg0, 1);
     if ((arg0->unkE3 & 3) == 2) {
         Effect_Spawn_80069918(0x102, &sp10);
-        func_80055424(arg0, 0x6E);
+        Obj_PlaySE_80055424(arg0, 0x6E);
     } else {
         Effect_Spawn_80069918(0x106, &sp10);
     }

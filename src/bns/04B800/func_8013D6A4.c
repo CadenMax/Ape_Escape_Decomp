@@ -19,7 +19,7 @@ extern u8 D_80140A68[];
 extern void func_800702E4(s16 *pos, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void func_80070310(s16 *pos, void *arg1);
 extern void func_800553EC(Entity *e, s32 arg1);
-extern void func_80055424(Entity *e, s32 arg1);
+extern void Obj_PlaySE_80055424(Entity *e, s32 arg1);
 
 void func_8013D6A4(Entity *e) {
     s16 sp[3];
@@ -31,5 +31,5 @@ void func_8013D6A4(Entity *e) {
     func_800702E4(sp, D_801409C0 + 0x54, 1, 0, 0);
     func_80070310(sp, D_80140A68);
     func_800553EC(e, 2);
-    func_80055424(e, 0x79);
+    Obj_PlaySE_80055424(e, 0x79);
 }

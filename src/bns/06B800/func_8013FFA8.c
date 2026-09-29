@@ -26,10 +26,10 @@ extern void func_8013D0AC(void);
 extern void func_8013D0BC(void);
 extern void func_8013FCB4(Actor *);
 extern void func_8013FDD0(Actor *);
-extern s32 func_80057114(s32, s32, s32);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern s32 func_8013FD00(Actor *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_80048A20(s32);
 extern void func_8005B8A0(s32, s32, s32);
 
@@ -47,7 +47,7 @@ void func_8013FFA8(Actor *a) {
     } else {
         switch (a->state) {
         case 1:
-            if (func_80057114(a->x, a->z, 0x800)) {
+            if (Player_WithinXZ_80057114(a->x, a->z, 0x800)) {
                 func_8013D0AC();
                 a->state = 5;
             }
@@ -65,14 +65,14 @@ void func_8013FFA8(Actor *a) {
                 a->y = a->homeY;
                 a->speed = 0;
                 a->state = 4;
-                func_800558AC(a, 150);
-                func_80055424(a, 0xB7);
+                Obj_Countdown_800558AC(a, 150);
+                Obj_PlaySE_80055424(a, 0xB7);
                 func_8013D0AC();
                 func_80048A20(1);
             }
             break;
         case 4:
-            if (!func_8013FD00(a) && !func_800558AC(a, -1)) {
+            if (!func_8013FD00(a) && !Obj_Countdown_800558AC(a, -1)) {
                 a->state = 5;
             }
             break;

@@ -43,7 +43,7 @@ extern Model92BEC *D_800B4E24;
 extern s32 func_8002FC40(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_80087AF8(s32, Struct92BEC_Out *);
+extern void Sound_PlaySEAt_80087AF8(s32, Struct92BEC_Out *);
 extern void func_80091E04(s16, Struct92BEC_Out *, s32);
 
 s32 func_80092BEC(Struct92BEC *arg0) {
@@ -102,10 +102,10 @@ s32 func_80092BEC(Struct92BEC *arg0) {
         if (arg0->unk6 == arg0->unkA / 2) {
             if (D_800EC410.unk812E == 0x3C) {
                 if (D_800EC2C8 < -0xB00) {
-                    func_80087AF8(0xB4, &sp40);
+                    Sound_PlaySEAt_80087AF8(0xB4, &sp40);
                 }
             } else if (D_800EC410.unk812E == 0x17) {
-                func_80087AF8(0xB2, &sp40);
+                Sound_PlaySEAt_80087AF8(0xB2, &sp40);
             }
         }
     }

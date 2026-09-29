@@ -34,7 +34,7 @@ typedef struct Unk800EC2A0 {
 } Unk800EC2A0;
 
 extern Unk800EC2A0 D_800EC2A0_player;
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_80046638(s32, s32, s32);
 
 void func_801412C4(Entity *arg0) {
@@ -44,7 +44,7 @@ void func_801412C4(Entity *arg0) {
 
     arg0->unk96 = -0x62;
     arg0->unk80 = 3;
-    if (func_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA6) != 0) {
+    if (Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA6) != 0) {
         dx = D_800EC2A0_player.unk24 - arg0->unk24;
         dz = D_800EC2A0_player.unk2C - arg0->unk2C;
     } else {

@@ -41,7 +41,7 @@ extern Node *D_800B4E24;
 extern Anim D_801414C8[];
 
 extern void func_80070310(Actor *, Anim *);
-extern void func_80087AF8(s32, Actor *);
+extern void Sound_PlaySEAt_80087AF8(s32, Actor *);
 
 s32 func_80140ED4(Msg *arg0) {
     Msg *msg;
@@ -67,8 +67,8 @@ s32 func_80140ED4(Msg *arg0) {
     case 1:
         if (actor->unk32 == ((msg->unkC * 2) + 1)) {
             func_80070310(actor, &D_801414C8[msg->unkA]);
-            func_80087AF8(0x4D, actor);
-            func_80087AF8(0x5F, actor);
+            Sound_PlaySEAt_80087AF8(0x4D, actor);
+            Sound_PlaySEAt_80087AF8(0x5F, actor);
         }
         break;
     }

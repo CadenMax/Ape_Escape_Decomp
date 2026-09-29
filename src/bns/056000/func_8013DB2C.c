@@ -32,7 +32,7 @@ extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_800A3820(SVECTOR *, s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013DB2C(Entity *p) {
     SVECTOR sp10;
@@ -73,7 +73,7 @@ void func_8013DB2C(Entity *p) {
         p->unk94 = 0;
         p->unk80 = 7;
         p->unkE0 = p->unkE0 & 0xFFFEFFFF;
-        func_80055424(p, 0x2B);
+        Obj_PlaySE_80055424(p, 0x2B);
         if (p->unk7F != 7) {
             p->unk7F = 7;
             p->unk5C = *(u16 *)(p->unk88 + p->unk7F * 4);

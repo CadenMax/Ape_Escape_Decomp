@@ -40,7 +40,7 @@ extern Glob D_800EC410;
 extern Ent20 *D_800B4E24;
 
 extern void func_8013DC70(s32, s32);
-extern void func_80087AF8(s32, Ent38 *);
+extern void Sound_PlaySEAt_80087AF8(s32, Ent38 *);
 
 s32 func_8013DAFC(Obj *arg0) {
     Ent38 *ent;
@@ -75,7 +75,7 @@ s32 func_8013DAFC(Obj *arg0) {
         if (ent->unk32 >= arg0->unk10 * 2) {
             ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
             if (arg0->unk12 >= 0) {
-                func_80087AF8(arg0->unk12, ent);
+                Sound_PlaySEAt_80087AF8(arg0->unk12, ent);
             }
             arg0->unk2 = 3;
         }

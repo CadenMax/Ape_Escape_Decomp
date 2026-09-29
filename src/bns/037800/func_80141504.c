@@ -15,12 +15,12 @@ typedef struct Entity {
     s16 unkB0;
 } Entity;
 
-extern s32 func_80057114(s16, s16, s16);
+extern s32 Player_WithinXZ_80057114(s16, s16, s16);
 extern void func_8005698C(Entity *);
 extern void func_8005687C(Entity *, s16, s16, s32, s32);
 
 void func_80141504(Entity *arg0) {
-    if (func_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA6) != 0) {
+    if (Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA6) != 0) {
         func_8005698C(arg0);
         return;
     }

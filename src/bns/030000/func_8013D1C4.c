@@ -9,7 +9,7 @@ typedef struct {
 
 extern Position D_800E7860;
 extern s32 D_800EC2C8;
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern s32 abs(s32);
 
 s32 func_8013D1C4(void)
@@ -20,7 +20,7 @@ s32 func_8013D1C4(void)
     distance = abs(D_800E7860.y - D_800EC2C8);
     result = 0;
     if (distance < 50) {
-        result = func_80057114(D_800E7860.x, D_800E7860.z, 200) != 0;
+        result = Player_WithinXZ_80057114(D_800E7860.x, D_800E7860.z, 200) != 0;
     }
     return result;
 }

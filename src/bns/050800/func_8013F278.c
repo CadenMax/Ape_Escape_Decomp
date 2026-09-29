@@ -35,7 +35,7 @@ typedef struct {
 } Unk8013F278;
 
 extern s32 func_8005830C(Unk8013F278 *, s32);
-extern void func_80055424(Unk8013F278 *, s32);
+extern void Obj_PlaySE_80055424(Unk8013F278 *, s32);
 extern void func_80056DE4(Unk8013F278 *, s32, s32, s32);
 extern s32 func_80055738(Unk8013F278 *, s32, s32, s32, s32);
 extern void func_8013F0EC(Unk8013F278 *);
@@ -46,7 +46,7 @@ void func_8013F278(Unk8013F278 *arg0) {
     s16 *dst;
 
     if (func_8005830C(arg0, 0) == 6) {
-        func_80055424(arg0, 0x5F);
+        Obj_PlaySE_80055424(arg0, 0x5F);
         func_8013F0EC(arg0);
         return;
     }

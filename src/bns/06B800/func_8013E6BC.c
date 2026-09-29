@@ -64,7 +64,7 @@ extern void func_80055E8C(Actor *, s32);
 extern void func_80055510(Actor *);
 extern s16 func_80056C78(Actor *, s32, s32, s32);
 extern s32 func_800567D8(Actor *, s32, s32, s32);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_80055C20(Actor *, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8005830C(Actor *, s32);
@@ -106,7 +106,7 @@ void func_8013E6BC(Actor *a) {
                     a->unk80 = 2;
                     a->unkB0 = 0x71;
                     D_800AE9D2 = D_800AE9D2 * 5 + 1;
-                    func_800558AC(a, ((u32)(((D_800AE9D2 & 0xFFFF) >> 8) * 5) >> 6) + 0x28);
+                    Obj_Countdown_800558AC(a, ((u32)(((D_800AE9D2 & 0xFFFF) >> 8) * 5) >> 6) + 0x28);
                 }
             }
         }
@@ -132,7 +132,7 @@ void func_8013E6BC(Actor *a) {
         if (func_80056C78(a, 0, 0, 0) < a->unk28) {
             a->unk80 = 3;
         }
-        if (func_800558AC(a, -1) == 0) {
+        if (Obj_Countdown_800558AC(a, -1) == 0) {
             a->unk80 = 3;
         }
         break;

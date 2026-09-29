@@ -18,14 +18,14 @@ typedef struct Obj8013D6F0 {
 } Obj8013D6F0;
 
 extern s32 func_8013D6BC(Obj8013D6F0 *);
-extern void func_80055424(Obj8013D6F0 *, s32);
+extern void Obj_PlaySE_80055424(Obj8013D6F0 *, s32);
 
 void func_8013D6F0(Obj8013D6F0 *arg0) {
     if (func_8013D6BC(arg0) != 0) {
         arg0->unk80 = 2;
         arg0->unk7F = 1;
         arg0->unk5C = arg0->unk88->unk4;
-        func_80055424(arg0, 0x62);
+        Obj_PlaySE_80055424(arg0, 0x62);
         arg0->unk8F = 0;
     }
 }

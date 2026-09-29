@@ -27,7 +27,7 @@ extern void func_800525C0(Actor *, Entry *);
 extern void func_8013E26C(Actor *);
 extern void func_80052884(Actor *);
 extern void func_80051E54(Actor *);
-extern void func_800558AC(Actor *, s32);
+extern void Obj_Countdown_800558AC(Actor *, s32);
 
 void func_8013EB3C(Actor *arg0) {
     Entry *entry;
@@ -55,7 +55,7 @@ void func_8013EB3C(Actor *arg0) {
                 arg0->unk7F = 1;
                 arg0->unk5C = arg0->unk88[2];
                 func_80051E54(arg0);
-                func_800558AC(arg0, 0x3C);
+                Obj_Countdown_800558AC(arg0, 0x3C);
             }
         }
     }

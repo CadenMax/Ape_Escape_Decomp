@@ -54,10 +54,10 @@ extern void func_80058154(Actor *, s16);
 extern void func_8013E1B4(Actor *);
 extern void func_8005698C(Actor *);
 extern s32 func_8005656C(Actor *, s32, s32, s32, s32);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_8013DEEC(Actor *, s32);
 extern void func_80051DEC(Actor *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8013E05C(Actor *);
 extern s32 func_8013DFEC(Actor *);
 extern s32 func_80058240(Actor *, s32, s16, s16, s16, s32, s32);
@@ -89,7 +89,7 @@ void func_8013E214(Actor *a) {
         if (!(a->unkE0 & 1)) {
             if (func_8005656C(a, a->unk9A, a->unk28, a->unk9E, a->unkA4) == 0) {
                 a->unk80 = 2;
-                func_800558AC(a, 0x28);
+                Obj_Countdown_800558AC(a, 0x28);
                 a->unkE0 |= 1;
             }
         }
@@ -100,7 +100,7 @@ void func_8013E214(Actor *a) {
         if (a->unkC9 != 0) {
             if (--a->unkC9 == 1) {
                 a->unk80 = 3;
-                func_800558AC(a, 8);
+                Obj_Countdown_800558AC(a, 8);
             }
         }
         break;
@@ -108,15 +108,15 @@ void func_8013E214(Actor *a) {
         func_8005698C(a);
         func_8013DEEC(a, 2);
         a->unkC8 = (8 - a->unkC9) / 2;
-        if (func_800558AC(a, -1) == 0) {
+        if (Obj_Countdown_800558AC(a, -1) == 0) {
             a->unk80 = 4;
             a->unkC8 = 4;
             func_80051DEC(a);
             a->unkA8 = 0;
             a->unkAA = 0;
             a->unkE0 |= 0x10000;
-            func_80055424(a, 0xB5);
-            func_800558AC(a, 0xF0);
+            Obj_PlaySE_80055424(a, 0xB5);
+            Obj_Countdown_800558AC(a, 0xF0);
         }
         break;
     case 4:
@@ -124,9 +124,9 @@ void func_8013E214(Actor *a) {
         func_8013DEEC(a, 2);
         if (func_8013DFEC(a) == 0) {
             a->unkB4 = func_80058240(a, 0xAA, a->unk24, a->unk28, a->unk2C, 1, 0x201);
-            if (func_800558AC(a, -1) == 0) {
+            if (Obj_Countdown_800558AC(a, -1) == 0) {
                 a->unk80 = 1;
-                func_800558AC(a, 0x28);
+                Obj_Countdown_800558AC(a, 0x28);
                 a->unkC8 = 0;
                 a->unk24 = a->unk9A;
                 a->unk28 = a->unk9C;

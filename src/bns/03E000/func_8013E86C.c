@@ -67,9 +67,9 @@ extern void func_8005868C(Obj *, s32);
 extern void func_80058154(Obj *, s32);
 extern void func_8013E680(Obj *);
 extern s32 func_8005656C(Obj *, s32, s32, s32, s32);
-extern s32 func_800558AC(Obj *, s32);
+extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern void func_8013E810(Obj *);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void func_8013E57C(Obj *);
 extern void func_8013DF08(void);
 
@@ -107,11 +107,11 @@ void func_8013E86C(Obj *obj) {
     case 1:
         if (func_8005656C(obj, obj->unk24, obj->unk28, obj->unk2C, 0x300) == 0) {
             obj->unk80 = 2;
-            func_800558AC(obj, 0x1E);
+            Obj_Countdown_800558AC(obj, 0x1E);
         }
         break;
     case 2:
-        if (func_800558AC(obj, -1) == 0) {
+        if (Obj_Countdown_800558AC(obj, -1) == 0) {
             obj->unk80 = 3;
             func_8013E57C(obj);
         }
@@ -124,17 +124,17 @@ void func_8013E86C(Obj *obj) {
         if (D_800EC410.frame % 5 == 0) {
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             if ((D_800AE9D0 >> 8) & 1) {
-                func_80055424(obj, 0xB1);
+                Obj_PlaySE_80055424(obj, 0xB1);
             }
         }
-        if (func_800558AC(obj, -1) == 0) {
+        if (Obj_Countdown_800558AC(obj, -1) == 0) {
             D_801413F0.unk0 = 0;
             obj->unk80 = 3;
             func_8013E57C(obj);
         }
         break;
     case 5:
-        if (func_800558AC(obj, -1) == 0) {
+        if (Obj_Countdown_800558AC(obj, -1) == 0) {
             if (D_800E7860.unk1 != 0) {
                 D_801413F0.unk8 += 4;
                 D_801413F0.unkC += D_801413F0.unk8;
@@ -142,7 +142,7 @@ void func_8013E86C(Obj *obj) {
                     obj->unk8F++;
                     D_801413F0.unkC = 0x118;
                     if (D_800E7860.unk1 != 0) {
-                        func_80055424(obj, 0xB1);
+                        Obj_PlaySE_80055424(obj, 0xB1);
                     }
                     if (obj->unk8F >= 4) {
                         D_801413F0.unk0 = 0;

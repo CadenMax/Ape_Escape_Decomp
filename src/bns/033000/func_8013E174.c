@@ -14,7 +14,7 @@ typedef struct Entity {
     Node *unk88;
 } Entity;
 
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013E174(Entity *arg0, s32 arg1, s32 arg2) {
     s32 temp;
@@ -27,5 +27,5 @@ void func_8013E174(Entity *arg0, s32 arg1, s32 arg2) {
     } else {
         return;
     }
-    func_80055424(arg0, arg1);
+    Obj_PlaySE_80055424(arg0, arg1);
 }

@@ -35,7 +35,7 @@ extern void func_8013EA38(Actor8013 *);
 extern void func_8013E994(Actor8013 *);
 extern void func_8013E7D8(Actor8013 *);
 extern void func_8013EB8C(Actor8013 *);
-extern s32 func_800558AC(Actor8013 *, s32);
+extern s32 Obj_Countdown_800558AC(Actor8013 *, s32);
 extern s32 func_8013EBE8(Actor8013 *, Unk800E6A20 *);
 extern void func_8013E934(Actor8013 *, Unk800E6A20 *);
 extern void func_8013E82C(Actor8013 *);
@@ -67,7 +67,7 @@ void func_8013EC54(Actor8013 *arg0) {
     func_8013EB8C(arg0);
     switch (arg0->unk80) {
     case 2:
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             func_8013E994(arg0);
         }
         break;

@@ -19,7 +19,7 @@ typedef struct Actor {
 
 extern void func_80051DEC(void);
 extern s32 func_8005830C(Actor *, s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_80051E54(Actor *);
 extern s32 func_80058240(Actor *, s32, s32, s32, s32, s32, s32);
 
@@ -32,7 +32,7 @@ void func_8013F37C(Actor *arg0) {
         return;
     }
     if (func_8005830C(arg0, 0) == 6) {
-        func_80055424(arg0, 0x1C);
+        Obj_PlaySE_80055424(arg0, 0x1C);
         arg0->unk8F = 0x1E;
         func_80051E54(arg0);
         arg0->unkC9 = 0;

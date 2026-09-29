@@ -28,7 +28,7 @@ typedef struct Big {
 
 extern Big D_800EC410;
 extern s16 D_800EC2F8;
-extern void func_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 
 s32 func_801416D8(Actor *arg0) {
     Obj *obj;
@@ -46,7 +46,7 @@ s32 func_801416D8(Actor *arg0) {
                 obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
                 arg0->unk6 = 1;
                 arg0->state = 3;
-                func_80087AF8(0x9C, obj);
+                Sound_PlaySEAt_80087AF8(0x9C, obj);
             }
         } else {
             arg0->unk6 = 0;
@@ -55,12 +55,12 @@ s32 func_801416D8(Actor *arg0) {
     case 3:
         tmp = obj->unk32;
         if ((tmp == (arg0->unk10 * 2) + 1) || (tmp == (arg0->unk12 * 2) + 1)) {
-            func_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
         if (obj->unk32 >= (arg0->unkE * 2) + 1) {
             obj->unk18 = (obj->unk18 & 0xFFF0) | 1;
             arg0->state = 0;
-            func_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, obj);
             arg0->unk6 = (D_800EC2F8 == arg0->index);
         }
         break;

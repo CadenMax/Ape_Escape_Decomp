@@ -35,7 +35,7 @@ typedef struct Actor {
     s32 unkE0;
 } Actor;
 
-extern void func_800558AC(Actor *, s32);
+extern void Obj_Countdown_800558AC(Actor *, s32);
 extern void func_80051E54(Actor *);
 
 void func_80141038(Actor *arg0) {
@@ -54,6 +54,6 @@ void func_80141038(Actor *arg0) {
     arg0->unk48 = 0;
     arg0->unkE0 = arg0->unkE0 & ~0x1000;
     arg0->unk5C = arg0->unk88->unk4;
-    func_800558AC(arg0, (s16) (temp % 60) + 0x3C);
+    Obj_Countdown_800558AC(arg0, (s16) (temp % 60) + 0x3C);
     func_80051E54(arg0);
 }

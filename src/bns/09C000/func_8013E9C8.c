@@ -28,7 +28,7 @@ typedef struct EntityF {
 } EntityF;
 
 extern s32 func_8005830C(EntityF *arg0, s32 arg1);
-extern void func_80055424(EntityF *arg0, s32 arg1);
+extern void Obj_PlaySE_80055424(EntityF *arg0, s32 arg1);
 extern s32 func_80058240(EntityF *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 void func_8013E9C8(EntityF *arg0) {
@@ -36,7 +36,7 @@ void func_8013E9C8(EntityF *arg0) {
         arg0->unk80 = 4;
         arg0->unk7F = 3;
         arg0->unk5C = arg0->unk88->unkC;
-        func_80055424(arg0, 0x51);
+        Obj_PlaySE_80055424(arg0, 0x51);
     } else {
         arg0->unkB4 = func_80058240(arg0, 0x96, arg0->unk24,
             (s16)(arg0->unk28 - ((s16)arg0->unk46 >> 1)),

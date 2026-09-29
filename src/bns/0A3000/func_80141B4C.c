@@ -42,7 +42,7 @@ typedef struct Big {
 
 extern Big D_800EC410;
 extern Spr *D_800B4E24;
-extern void func_80087AF8(s32);
+extern void Sound_PlaySEAt_80087AF8(s32);
 
 s32 func_80141B4C(Msg *arg0) {
     Obj *obj;
@@ -72,7 +72,7 @@ s32 func_80141B4C(Msg *arg0) {
         break;
     case 1:
         if (obj->unk32 == arg0->unkE) {
-            func_80087AF8(0x9B);
+            Sound_PlaySEAt_80087AF8(0x9B);
         }
         break;
     case 2:

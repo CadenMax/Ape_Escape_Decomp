@@ -23,7 +23,7 @@ typedef struct Entity {
 extern s32 func_8005830C(Entity *, s32);
 extern void func_8013D168(Entity *);
 extern s32 func_80058240(Entity *, s32, s32, s32, s32, s32, s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_8005746C(Entity *, s32, s32, s32);
 extern void func_80052600(Entity *);
 extern void func_80052884(Entity *);
@@ -50,7 +50,7 @@ void func_8013D1BC(Entity *arg0) {
     }
 normal:
     if ((arg0->unk50 >> 28) == 0xB) {
-        func_80055424(arg0, 0x67);
+        Obj_PlaySE_80055424(arg0, 0x67);
         func_8005746C(arg0, 0, 0, 0);
         func_8013D168(arg0);
     }

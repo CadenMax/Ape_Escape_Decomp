@@ -19,16 +19,16 @@ typedef struct Unk8013E034 {
 } Unk8013E034;
 
 extern void func_8013DC70(s16, s16, s16);
-extern void func_80055424(Unk8013E034 *, s32);
-extern s32 func_800558AC(Unk8013E034 *, s32);
+extern void Obj_PlaySE_80055424(Unk8013E034 *, s32);
+extern s32 Obj_Countdown_800558AC(Unk8013E034 *, s32);
 extern void func_80052058(Unk8013E034 *, s32);
 extern void func_80052154(Unk8013E034 *, s32);
 
 void func_8013DF60(Unk8013E034 *arg0) {
     func_8013DC70(arg0->unk24, arg0->unk28, arg0->unk2C);
-    func_80055424(arg0, 0xB1);
+    Obj_PlaySE_80055424(arg0, 0xB1);
     arg0->unk80 = 0xB;
-    func_800558AC(arg0, 0x3C);
+    Obj_Countdown_800558AC(arg0, 0x3C);
     func_80052058(arg0, 0x6E);
     func_80052154(arg0, 0x6E);
     arg0->unkD4 = 0xC00;

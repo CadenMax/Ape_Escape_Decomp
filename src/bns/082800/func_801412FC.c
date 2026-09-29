@@ -77,7 +77,7 @@ extern Player D_800EC2A0_player;
 extern void func_80058658(Actor *, s32);
 extern void func_80058154(Actor *, s16);
 extern s32 func_800585F0(Actor *, s32, s32, s32);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_80055510(Actor *);
 extern s32 func_80140FD4(Actor *);
 extern void func_8005687C(Actor *, s16, s16, s32, s32);
@@ -129,7 +129,7 @@ void func_801412FC(Actor *arg0) {
         }
         break;
     case 2:
-        if (func_80140FD4(arg0) == 0 && func_800558AC(arg0, -1) == 0) {
+        if (func_80140FD4(arg0) == 0 && Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->unk80 = 4;
             func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, arg0->unkB0);
         }
@@ -167,7 +167,7 @@ void func_801412FC(Actor *arg0) {
         arg0->unk8F ^= 1;
         func_8014102C(arg0, arg0->unk8F);
         func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0xB6);
-        if (func_801412BC(arg0) == 0 && func_800558AC(arg0, -1) == 0) {
+        if (func_801412BC(arg0) == 0 && Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->unk80 = 7;
             func_80141214(arg0);
             func_80141290(arg0);
@@ -176,11 +176,11 @@ void func_801412FC(Actor *arg0) {
     case 7:
         if ((arg0->unk50 >> 28) == 6) {
             arg0->unk80 = 1;
-            func_800558AC(arg0, 0x2D);
+            Obj_Countdown_800558AC(arg0, 0x2D);
         } else if (func_800585F0(arg0, 0x28, 1, 0) != 0) {
         start:
             arg0->unk80 = 2;
-            func_800558AC(arg0, 0x28);
+            Obj_Countdown_800558AC(arg0, 0x28);
             arg0->unkAE = 0;
         } else {
         idle:

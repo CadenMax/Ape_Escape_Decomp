@@ -24,7 +24,7 @@ typedef struct Blk80140714 {
 } Blk80140714;
 
 extern Blk80140714 D_800EC410;
-extern void func_80087AF8(s32, Entity80140714 *);
+extern void Sound_PlaySEAt_80087AF8(s32, Entity80140714 *);
 extern void func_80094C4C(s32, Entity80140714 *, void *);
 
 s32 func_80140714(Arg80140714 *arg0) {
@@ -38,7 +38,7 @@ s32 func_80140714(Arg80140714 *arg0) {
         if (type == 1) {
             kind = ent->unk32;
             if (kind == 0x55 || kind == 0xBD) {
-                func_80087AF8(0x9C, ent);
+                Sound_PlaySEAt_80087AF8(0x9C, ent);
             }
             func_80094C4C(arg0->unkA, ent, &arg0->unkE);
         }

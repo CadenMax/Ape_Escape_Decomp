@@ -9,7 +9,7 @@ typedef struct Entity {
     u16 *unk88;
 } Entity;
 
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_80048A20(s32);
 
 void func_8013DD04(Entity *arg0, s32 arg1, s32 arg2) {
@@ -17,7 +17,7 @@ void func_8013DD04(Entity *arg0, s32 arg1, s32 arg2) {
 
     temp = arg0->unk5C - arg0->unk88[arg0->unk7F * 2];
     if ((temp == arg1) || (temp == arg2)) {
-        func_80055424(arg0, 0x43);
+        Obj_PlaySE_80055424(arg0, 0x43);
         func_80048A20(0);
     }
 }

@@ -44,7 +44,7 @@ extern s16 D_800EC2F8;
 extern Tbl *D_800B4E24;
 
 extern s32 func_80094F3C(Thing *);
-extern void func_80087AF8(s32, Thing *);
+extern void Sound_PlaySEAt_80087AF8(s32, Thing *);
 extern s32 func_80094A9C(s16, s16);
 extern s32 func_80094C4C(s16, Thing *, s16 *);
 extern s32 func_80094B28(s32);
@@ -63,7 +63,7 @@ s32 func_800944C0(Arg *a) {
                 a->unk12 = e->unk0;
                 a->unk14 = e->unk2;
                 a->unk16 = e->unk4;
-                func_80087AF8(0x9C, e);
+                Sound_PlaySEAt_80087AF8(0x9C, e);
                 if (a->unkA >= 0) {
                     func_80094A9C(a->unkA, 1);
                 }
@@ -83,7 +83,7 @@ s32 func_800944C0(Arg *a) {
         }
         e->unk18 = (e->unk18 & 0xFFF0) | 1;
         a->unk2 = 2;
-        func_80087AF8(0x9C, e);
+        Sound_PlaySEAt_80087AF8(0x9C, e);
         a->unk6 = D_800EC2F8 == a->unk4;
         break;
     case 2:
@@ -95,7 +95,7 @@ s32 func_800944C0(Arg *a) {
                 a->unk12 = e->unk0;
                 a->unk14 = e->unk2;
                 a->unk16 = e->unk4;
-                func_80087AF8(0x9C, e);
+                Sound_PlaySEAt_80087AF8(0x9C, e);
                 if (a->unkA >= 0) {
                     func_80094A9C(a->unkA, 3);
                 }
@@ -115,7 +115,7 @@ s32 func_800944C0(Arg *a) {
         }
         e->unk18 = (e->unk18 & 0xFFF0) | 1;
         a->unk2 = 0;
-        func_80087AF8(0x9C, e);
+        Sound_PlaySEAt_80087AF8(0x9C, e);
         a->unk6 = D_800EC2F8 == a->unk4;
         break;
     }
@@ -138,7 +138,7 @@ s32 func_8009476C(Arg *a) {
                 a->unkE = e->unk0;
                 a->unk10 = e->unk2;
                 a->unk12 = e->unk4;
-                func_80087AF8(0x9C, e);
+                Sound_PlaySEAt_80087AF8(0x9C, e);
                 break;
             }
         }
@@ -153,7 +153,7 @@ s32 func_8009476C(Arg *a) {
         }
         e->unk18 = (e->unk18 & 0xFFF0) | 1;
         a->unk2 = 0;
-        func_80087AF8(0x9C, e);
+        Sound_PlaySEAt_80087AF8(0x9C, e);
         if (a->unkA >= 0) {
             r = func_80094B28(a->unkA);
         }

@@ -28,7 +28,7 @@ typedef struct Sub {
 } Sub;
 
 extern s32 func_8005830C(Entity *, s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern s32 func_80058240(Entity *, s32, s32, s32, s32, s32, s32);
 
 void func_8013DA94(Entity *arg0) {
@@ -36,7 +36,7 @@ void func_8013DA94(Entity *arg0) {
         arg0->unk80 = 4;
         arg0->unk7F = 3;
         arg0->unk5C = arg0->unk88->unkC;
-        func_80055424(arg0, 0x51);
+        Obj_PlaySE_80055424(arg0, 0x51);
         return;
     }
     arg0->unkB4 = func_80058240(arg0, 0x96, arg0->unk24, (s16) (arg0->unk28 - (arg0->unk46 >> 1)), arg0->unk2C, arg0->unk48, arg0->unk4A);

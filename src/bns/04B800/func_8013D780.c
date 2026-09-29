@@ -17,7 +17,7 @@ extern Entity D_800EC2A0_player;
 
 extern s32 func_80056E9C(s32, s32, s32);
 extern void func_800553EC(Entity *, s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013D780(Entity *arg0) {
     s32 temp_s1;
@@ -25,6 +25,6 @@ void func_8013D780(Entity *arg0) {
     temp_s1 = arg0->unk_5C - arg0->unk_88[arg0->unk_7F * 2];
     if ((func_80056E9C(arg0->unk_24 - D_800EC2A0_player.unk_24, arg0->unk_2C - D_800EC2A0_player.unk_2C, 0xFA0) != 0) && ((temp_s1 == 0xF) || (temp_s1 == 0x31))) {
         func_800553EC(arg0, 1);
-        func_80055424(arg0, 0xAC);
+        Obj_PlaySE_80055424(arg0, 0xAC);
     }
 }

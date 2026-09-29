@@ -20,10 +20,10 @@ typedef struct Entity {
     u32 unkE0;
 } Entity;
 
-extern s32 func_80057114(s32 x, s32 z, s32 r);
+extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 r);
 
 void func_801402BC(Entity *e) {
-    if (func_80057114(e->unk9A, e->unk9E, 0xA00) == 0) {
+    if (Player_WithinXZ_80057114(e->unk9A, e->unk9E, 0xA00) == 0) {
         if ((e->unkE0 >> 2) & 1) {
             u16 tmp;
 

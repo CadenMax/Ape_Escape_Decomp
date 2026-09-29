@@ -25,7 +25,7 @@ typedef struct Unk800EC2A0 {
 extern Unk800EC2A0 D_800EC2A0_player;
 extern s32 func_80046638(s32, s32, s32, s32);
 extern void func_80056258(Actor *, s16, s16, s16, s16);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern int abs(int);
 
 void func_8013EE70(Actor *actor) {
@@ -40,7 +40,7 @@ void func_8013EE70(Actor *actor) {
     var = (dist > range + 0x600) ? 8 : ((dist < range) ? 0x20 : (((0x600 - dist) / 64) + 8));
     func_80056258(actor, actor->unk9A, actor->unk9E, actor->unkA6, var);
     if (abs(actor->unkAA - actor->unkD4) > 0x800) {
-        func_80055424(actor, 0x2B);
+        Obj_PlaySE_80055424(actor, 0x2B);
     }
     actor->unkD4 = actor->unkAA;
 }

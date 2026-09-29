@@ -29,7 +29,7 @@ typedef struct UnkGlobal {
 } UnkGlobal;
 
 extern UnkGlobal D_800EC410;
-extern void func_80087AF8(s32, Entry *);
+extern void Sound_PlaySEAt_80087AF8(s32, Entry *);
 extern s16 func_80092404(Arg0 *, Entry *);
 extern void func_80091CE4(s32, s32, s32);
 
@@ -52,7 +52,7 @@ s32 func_801409D8(Arg0 *arg0) {
 
 state1:
     if (arg0->unk16 == arg0->unkE) {
-        func_80087AF8(0xAF, e);
+        Sound_PlaySEAt_80087AF8(0xAF, e);
     }
     arg0->unk16 += arg0->unkE;
     if (arg0->unkA < arg0->unk16) {

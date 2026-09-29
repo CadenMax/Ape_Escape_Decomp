@@ -15,7 +15,7 @@ typedef struct Struct80052F48 {
     Struct80052F48Entry *unk88;
 } Struct80052F48;
 
-extern void func_80055424(Struct80052F48 *, s32);
+extern void Obj_PlaySE_80055424(Struct80052F48 *, s32);
 extern void func_80057524(Struct80052F48 *, s32, s32, s32, s32);
 
 void func_80052F48(Struct80052F48 *arg0) {
@@ -32,7 +32,7 @@ void func_80052F48(Struct80052F48 *arg0) {
         var_a1 = 3;
     }
     if ((temp < 0xD) && ((temp % var_v1) == var_a1)) {
-        func_80055424(arg0, 0x45);
+        Obj_PlaySE_80055424(arg0, 0x45);
         func_80057524(arg0, 4, 0, 0, 0);
     }
 }

@@ -32,7 +32,7 @@ typedef struct Unk800EC410 {
 extern Unk800EC410 D_800EC410;
 
 extern void func_8008FD10(s16, Arg0 *);
-extern void func_80087AF8(s32, Entry *);
+extern void Sound_PlaySEAt_80087AF8(s32, Entry *);
 extern void func_80140404(s16, s16, s16, s16);
 extern void func_80140454(Arg0 *, Entry *, s32);
 
@@ -45,7 +45,7 @@ s32 func_80140350(Arg0 *arg0) {
         func_8008FD10(arg0->unkC, arg0);
         arg0->unk2 = 1;
         func_80140454(arg0, temp_s0, 0x100);
-        func_80087AF8(0x75, temp_s0);
+        Sound_PlaySEAt_80087AF8(0x75, temp_s0);
         temp = arg0->unk10;
         func_80140404(temp_s0->unkE, temp, arg0->unkE, temp);
     }

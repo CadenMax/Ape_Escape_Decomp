@@ -12,7 +12,7 @@ typedef struct Entity {
 } Entity;
 
 extern void func_80055480(void);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_8013EA38(Entity *arg0) {
     u16 *p;
@@ -22,6 +22,6 @@ void func_8013EA38(Entity *arg0) {
     }
     p = (u16 *)(arg0->unk7F * 4 + arg0->unk88);
     if ((arg0->unk5C == p[0]) || (arg0->unk5C == ((s32)(p[0] + p[1]) >> 1))) {
-        func_80055424(arg0, 0x4B);
+        Obj_PlaySE_80055424(arg0, 0x4B);
     }
 }

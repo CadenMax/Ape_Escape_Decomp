@@ -50,7 +50,7 @@ extern s16 func_8002FC40(s32);
 extern s16 func_8002FB70(s32);
 extern s32 func_80046638(s32, s32, s32);
 extern void func_80030200(Vec3s *, Vec3s *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 
 void func_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5) {
     Vec3s v;
@@ -130,5 +130,5 @@ void func_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5
     }
     p->unkE = (s8)arg0->unkCB;
     p->unk12 = arg5;
-    func_80055424(arg0, 0x77);
+    Obj_PlaySE_80055424(arg0, 0x77);
 }

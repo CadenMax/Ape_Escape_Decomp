@@ -17,7 +17,7 @@ typedef struct Big {
 } Big;
 
 extern Big D_800EC410;
-extern void func_80087AF8(s32, void *, s32);
+extern void Sound_PlaySEAt_80087AF8(s32, void *, s32);
 extern void func_8014019C(Ent *);
 
 s32 func_801400B8(Ent *arg0) {
@@ -34,7 +34,7 @@ s32 func_801400B8(Ent *arg0) {
         if (arg0->y >= 0x4AB) {
             arg0->y = 0x4AA;
             arg0->state = 2;
-            func_80087AF8(0xB1, sp, 2);
+            Sound_PlaySEAt_80087AF8(0xB1, sp, 2);
         }
     } else {
         arg0->y -= arg0->velDown;

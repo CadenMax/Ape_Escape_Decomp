@@ -15,7 +15,7 @@ typedef struct Entity {
 
 extern s16 func_80056C78(Entity *, s32, s32, s32);
 extern void func_800702E4(void *, void *, s32, s32, s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern u8 D_80140A74[];
 
 void func_8013E640(Entity *arg0) {
@@ -27,7 +27,7 @@ void func_8013E640(Entity *arg0) {
             sp[1] = func_80056C78(arg0, 0, 0, 0);
             sp[2] = arg0->unk2C;
             func_800702E4(sp, D_80140A74, 1, 0, 0);
-            func_80055424(arg0, 0x4B);
+            Obj_PlaySE_80055424(arg0, 0x4B);
         }
     }
 }

@@ -15,7 +15,7 @@ typedef struct UnkE6A20 {
 extern UnkE6A20 D_800E6A20_zako[];
 extern s32 D_800EC2C8;
 
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8005815C(UnkE6A20 *, s32, s32, s32, s32, s32, s32);
 
 void func_8013F018(Unk8013F018 *arg0) {
@@ -24,7 +24,7 @@ void func_8013F018(Unk8013F018 *arg0) {
     s32 var_v0;
 
     temp_s1 = &D_800E6A20_zako[arg0->unk12];
-    if (func_80057114(arg0->unk00, arg0->unk04, 0xC8) != 0) {
+    if (Player_WithinXZ_80057114(arg0->unk00, arg0->unk04, 0xC8) != 0) {
         temp_a3 = arg0->unk02;
         var_v0 = (temp_a3 - D_800EC2C8) + 0x7D;
         if (var_v0 < 0) {

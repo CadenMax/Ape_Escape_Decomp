@@ -19,7 +19,7 @@ typedef struct Big {
 } Big;
 
 extern Big D_800EC410;
-extern void func_80087AF8(s32, Entity *);
+extern void Sound_PlaySEAt_80087AF8(s32, Entity *);
 
 s32 func_80140E40(Actor *arg0) {
     Entity *e;
@@ -28,7 +28,7 @@ s32 func_80140E40(Actor *arg0) {
     e = &D_800EC410.entities[arg0->unk4];
     id = e->unk32;
     if ((id == 1) || (id == 0x3D) || (id == 0xA1) || (id == 0xDD)) {
-        func_80087AF8(0x9C, e);
+        Sound_PlaySEAt_80087AF8(0x9C, e);
     }
     return 0;
 }

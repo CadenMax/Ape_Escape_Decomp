@@ -25,12 +25,12 @@ typedef struct Ent {
     s32 unkE0;
 } Ent;
 
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8013E670(Ent *, s32);
 extern void func_8013E22C(Ent *);
 
 void func_8013E8A0(Ent *e) {
-    if (func_80057114(e->unk24, e->unk2C, 0x800) != 0) {
+    if (Player_WithinXZ_80057114(e->unk24, e->unk2C, 0x800) != 0) {
         func_8013E670(e, 1);
         e->unk7F = 7;
         e->unkE0 |= 0x40;

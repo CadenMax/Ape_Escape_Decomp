@@ -31,7 +31,7 @@ typedef struct Entity8013D0D0 {
     /* 0xE0 */ u32 unkE0;
 } Entity8013D0D0;
 
-extern void func_80055424(Entity8013D0D0 *, s32);
+extern void Obj_PlaySE_80055424(Entity8013D0D0 *, s32);
 
 void func_8013D0D0(Entity8013D0D0 *arg0) {
     if (((arg0->unkE0 >> 2) & 1) == 0) {
@@ -43,7 +43,7 @@ void func_8013D0D0(Entity8013D0D0 *arg0) {
             arg0->unkBC = arg0->unk24 + (arg0->unk94 * 2);
             arg0->unkBE = arg0->unk28 + (arg0->unk96 * 2);
             arg0->unkC0 = arg0->unk2C + (arg0->unk98 * 2);
-            func_80055424(arg0, 0x4D);
+            Obj_PlaySE_80055424(arg0, 0x4D);
             arg0->unk8F = 1;
             arg0->unkE0 |= 1;
         }

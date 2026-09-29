@@ -13,15 +13,15 @@ typedef struct Entity {
 } Entity;
 
 extern void func_80051E54(Entity *);
-extern void func_80055424(Entity *, s32);
-extern void func_800558AC(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
+extern void Obj_Countdown_800558AC(Entity *, s32);
 
 void func_8013D608(Entity *arg0) {
     arg0->unk80 = 7;
     arg0->unk7F = 0;
     arg0->unk5C = *arg0->unk88;
     func_80051E54(arg0);
-    func_80055424(arg0, 0x9A);
-    func_800558AC(arg0, 0xC);
+    Obj_PlaySE_80055424(arg0, 0x9A);
+    Obj_Countdown_800558AC(arg0, 0xC);
     arg0->unkAE = 0;
 }

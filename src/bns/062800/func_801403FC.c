@@ -31,7 +31,7 @@ extern s32 D_80145D38;
 
 extern void func_80140398(s32 arg0, s32 arg1);
 extern void func_80058240(Actor *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-extern void func_80055424(Actor *arg0, s32 arg1);
+extern void Obj_PlaySE_80055424(Actor *arg0, s32 arg1);
 extern void func_801400B4(Actor *arg0, s32 arg1);
 extern u8 func_8013D54C(s32 arg0, s32 arg1, Vec3s *arg2, Vec3s *arg3, s32 arg4);
 
@@ -50,7 +50,7 @@ void func_801403FC(Actor *arg0) {
     if ((u32) (temp_s3 - 0x30) < 0x1DU) {
         func_80058240(arg0, 0xFA, (temp_s2->x + temp_s1->x) >> 1, (temp_s2->y + temp_s1->y) >> 1, (temp_s2->z + temp_s1->z) >> 1, 1, 0x203);
         if (temp_s3 == 0x37) {
-            func_80055424(arg0, 0x1A);
+            Obj_PlaySE_80055424(arg0, 0x1A);
         }
         if (temp_s3 == 0x41) {
             func_801400B4(arg0, D_80145D38);

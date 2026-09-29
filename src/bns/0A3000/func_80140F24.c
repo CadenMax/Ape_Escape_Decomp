@@ -68,7 +68,7 @@ extern Player D_800EC2A0_player;
 extern Player D_800F5AE0_rcCar;
 extern u16 D_800AE9D0;
 
-extern void func_80087AF8(s32, void *);
+extern void Sound_PlaySEAt_80087AF8(s32, void *);
 
 s32 func_80140F24(Ctrl *p) {
     Unk56 *e;
@@ -108,7 +108,7 @@ s32 func_80140F24(Ctrl *p) {
                     }
                     p->unk2 = 2;
                 }
-                func_80087AF8(0xB6, e);
+                Sound_PlaySEAt_80087AF8(0xB6, e);
                 p->unk6 = 0;
                 break;
             }
@@ -123,7 +123,7 @@ s32 func_80140F24(Ctrl *p) {
                 p->unk14 = v - 0x220;
             }
             p->unk14 += 0x80;
-            func_80087AF8(0xB5, &e->unk24);
+            Sound_PlaySEAt_80087AF8(0xB5, &e->unk24);
         }
         break;
     case 1:
@@ -160,7 +160,7 @@ s32 func_80140F24(Ctrl *p) {
             }
             p->unk2 = 0;
             p->unk14 += 0x80;
-            func_80087AF8(0xB5, &e->unk24);
+            Sound_PlaySEAt_80087AF8(0xB5, &e->unk24);
         }
         break;
     }

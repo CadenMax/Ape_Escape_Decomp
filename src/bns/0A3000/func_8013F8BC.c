@@ -46,13 +46,13 @@ typedef struct Thing {
     u32 unkE0;
 } Thing;
 
-extern void func_800558AC(Thing *, s32);
+extern void Obj_Countdown_800558AC(Thing *, s32);
 extern Obj *func_800721D0(s32);
 extern s32 func_80072214(s32);
 extern void func_80052600(Thing *);
 extern void func_80052884(Thing *);
 extern void func_8013F1B0();
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8013F800(Thing *);
 extern void func_8013F1F4(Thing *, s32);
 extern void func_8013F170(Thing *, s32);
@@ -65,7 +65,7 @@ s32 func_8013F8BC(Thing *arg0) {
     if (arg0->unk82 != 0) {
         func_8013F1B0();
         if (arg0->unk81 != 0) {
-            if (func_80057114(arg0->unk24, arg0->unk2C, 1000) != 0) {
+            if (Player_WithinXZ_80057114(arg0->unk24, arg0->unk2C, 1000) != 0) {
                 Part *a = arg0->unk74;
                 Part *b = arg0->unk78;
                 b->unk8 = 0x10;
@@ -88,7 +88,7 @@ s32 func_8013F8BC(Thing *arg0) {
     if ((temp >> 20) & 1) {
         arg0->unkE0 = temp & 0xFFEFFFFF;
         if (arg0->unk81 != 0) {
-            if (func_80057114(arg0->unk24, arg0->unk2C, 1000) != 0) {
+            if (Player_WithinXZ_80057114(arg0->unk24, arg0->unk2C, 1000) != 0) {
                 arg0->unk80 = 0xA;
                 func_8013F1F4(arg0, 5);
                 func_8013F170(arg0, 0x65);
@@ -101,7 +101,7 @@ s32 func_8013F8BC(Thing *arg0) {
             arg0->unk80 = 0xC;
             arg0->unk7F = 9;
             arg0->unk5C = arg0->unk88[9].unk0;
-            func_800558AC(arg0, 0x1E);
+            Obj_Countdown_800558AC(arg0, 0x1E);
             arg0->unkDD = 0;
         }
     } else if (arg0->unkDD != 0) {

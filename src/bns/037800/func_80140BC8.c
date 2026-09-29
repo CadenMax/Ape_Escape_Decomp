@@ -59,7 +59,7 @@ extern void func_800A3820(void *, s32, s32);
 extern void func_80070310(SVECTOR *, void *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_800881F8(s32);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void func_80051EB8(Obj *, s32);
 void func_80140BC8(Obj *obj) {
     SVECTOR b;
@@ -120,7 +120,7 @@ void func_80140BC8(Obj *obj) {
             Effect_Spawn_80069918(6, &b);
         }
         func_800881F8(obj->unk7C);
-        func_80055424(obj, 0x4D);
+        Obj_PlaySE_80055424(obj, 0x4D);
         D_800E7860.unk1--;
         func_80051EB8(obj, 0);
         break;

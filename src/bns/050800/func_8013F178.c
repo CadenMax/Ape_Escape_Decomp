@@ -15,11 +15,11 @@ typedef struct Entity8013F178 {
     Unk88 *unk88;
 } Entity8013F178;
 
-extern void func_80055424(Entity8013F178 *, s32);
+extern void Obj_PlaySE_80055424(Entity8013F178 *, s32);
 
 void func_8013F178(Entity8013F178 *arg0) {
     arg0->unk80 = 2;
     arg0->unk7F = 2;
     arg0->unk5C = arg0->unk88->unk8;
-    func_80055424(arg0, 0x62);
+    Obj_PlaySE_80055424(arg0, 0x62);
 }

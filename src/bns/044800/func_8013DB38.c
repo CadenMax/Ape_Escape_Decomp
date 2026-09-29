@@ -43,7 +43,7 @@ extern void func_80058154(Obj *, s32);
 extern s32 func_8013D8C0(Obj *);
 extern s32 func_80058240(Obj *, s32, s16, s16, s16, s16, s16);
 extern s16 func_80056400(Obj *, s32);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void func_8013DA94(Obj *);
 extern void func_8013D938(Obj *);
 extern void func_8013DA14(Obj *);
@@ -79,7 +79,7 @@ void func_8013DB38(Obj *obj) {
             obj->unk80 = 3;
             obj->unk7F = 2;
             obj->unk5C = obj->unk88[2].a;
-            func_80055424(obj, 0xA2);
+            Obj_PlaySE_80055424(obj, 0xA2);
         }
         obj->unk96 += 6;
         if (obj->unk7F == 1 && obj->unk5C == obj->unk88[obj->unk7F].b) {

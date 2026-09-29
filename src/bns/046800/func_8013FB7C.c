@@ -54,7 +54,7 @@ extern void func_80058154(Obj *, s32);
 extern void func_8013FB40(Obj *);
 extern void func_8005698C(Obj *);
 extern s32 func_8013FA50(Obj *);
-extern s32 func_800558AC(Obj *, s32);
+extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern s32 func_8005656C(Obj *, s32, s32, s32, s32);
 extern void func_8013F878(Obj *, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -88,7 +88,7 @@ void func_8013FB7C(Obj *obj) {
     switch (obj->unk80) {
     case 1:
         func_8005698C(obj);
-        if (func_8013FA50(obj) == 0 && func_800558AC(obj, -1) == 0 &&
+        if (func_8013FA50(obj) == 0 && Obj_Countdown_800558AC(obj, -1) == 0 &&
             func_8005656C(obj, obj->unk24, obj->unk28, obj->unk2C, 0xC00) == 0) {
             obj->unk80 = 4;
             D_80141868 = 0;
@@ -111,7 +111,7 @@ void func_8013FB7C(Obj *obj) {
                 obj->unk80 = 1;
                 obj->unk7F = 0;
                 obj->unk5C = obj->unk88[0].unk0;
-                func_800558AC(obj, 0x5A);
+                Obj_Countdown_800558AC(obj, 0x5A);
             }
         }
         break;

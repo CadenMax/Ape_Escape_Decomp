@@ -45,7 +45,7 @@ extern void func_8005687C(Actor *, s16, s16, s32, s32);
 extern s32 func_800721D0(s32);
 extern s32 func_800525C0(Actor *, s32);
 extern void func_8006B42C(SVECTOR *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 
 s32 func_8013EE1C(Actor *arg0) {
     SVECTOR sp18;
@@ -82,7 +82,7 @@ s32 func_8013EE1C(Actor *arg0) {
     sp18.vy = temp_s1->y;
     sp18.vz = temp_s1->z;
     func_8006B42C(&sp18);
-    func_80055424(arg0, 0x15);
-    func_80055424(arg0, 0xB8);
+    Obj_PlaySE_80055424(arg0, 0x15);
+    Obj_PlaySE_80055424(arg0, 0xB8);
     arg0->unk84 = 0x14;
 }

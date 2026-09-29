@@ -17,7 +17,7 @@ extern Obj D_800EC2A0_player;
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_80030200(s16 *, s16 *, s32);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void func_80059324(s16 *, Obj *, s32, s16 *);
 
 void func_8013DF80(Obj *arg0) {
@@ -39,9 +39,9 @@ void func_8013DF80(Obj *arg0) {
         sp10[0] = arg0->x + (sp18[0] * 3);
         sp10[1] = (arg0->y + (sp18[1] * 2)) - 100;
         sp10[2] = arg0->z + (sp18[2] * 3);
-        func_80055424(arg0, 0x58);
+        Obj_PlaySE_80055424(arg0, 0x58);
         func_80059324(sp10, arg0, 1, sp18);
     } else if (phase == 2) {
-        func_80055424(arg0, 0x58);
+        Obj_PlaySE_80055424(arg0, 0x58);
     }
 }

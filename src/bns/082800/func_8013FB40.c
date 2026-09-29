@@ -45,7 +45,7 @@ extern void func_8013FB00(Shot *);
 extern s32 func_8013FA7C(Shot *);
 extern void func_8013F550(s32);
 extern s32 func_8005830C(Actor *, s32);
-extern void func_80087AF8(s32, Vec3s *);
+extern void Sound_PlaySEAt_80087AF8(s32, Vec3s *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_8005815C(Actor *, s32, s16, s16, s16, s32, s32);
 
@@ -74,7 +74,7 @@ void func_8013FB40(void) {
                 tmp.y = p->y;
                 tmp.z = p->z;
                 pos = tmp;
-                func_80087AF8(0x4D, &pos);
+                Sound_PlaySEAt_80087AF8(0x4D, &pos);
                 p->timer = 0;
                 func_8013FB00(p);
             } else {

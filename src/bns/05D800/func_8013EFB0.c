@@ -33,7 +33,7 @@ typedef struct Slot {
 extern u8 D_800EC410[];
 extern Slot *D_800B4E24;
 
-extern void func_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 extern void func_80048A20(s32);
 extern void func_8013D358(s32, s32, s32);
 extern void func_80052D0C(s32);
@@ -55,7 +55,7 @@ s32 func_8013EFB0(Ctrl *arg0) {
         if (sp->unk1E >= 0) {
             arg0->unk2 = 1;
             arg0->unk6 = arg0->unkA;
-            func_80087AF8(0xAC, sp);
+            Sound_PlaySEAt_80087AF8(0xAC, sp);
             func_80048A20(0);
             func_8013D358(sp->unk0, sp->unk2, sp->unk4);
             func_80052D0C(1);

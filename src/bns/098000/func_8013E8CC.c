@@ -31,7 +31,7 @@ extern s32 D_80140D44;
 
 extern void func_80052600(Obj *);
 extern void func_80052884(Obj *);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void func_80052058(Obj *, s32);
 extern void func_8013E83C(Obj *);
 extern void func_8013E88C(Obj *);
@@ -41,7 +41,7 @@ void func_8013E8CC(Obj *obj) {
         obj->unk50 = D_80140D2C;
         func_80052600(obj);
         func_80052884(obj);
-        func_80055424(obj, 0xAD);
+        Obj_PlaySE_80055424(obj, 0xAD);
         obj->unk50 = 0;
         if (obj->unk81 < 13) {
             D_80140CF4 = 5;

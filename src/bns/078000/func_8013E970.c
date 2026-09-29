@@ -37,7 +37,7 @@ extern Entity D_800EC2A0_player;
 extern void func_800A3820(void *, s32, s32);
 extern s32 func_8013E864(void);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_80057524(Entity *, s32, s32, s32, s32);
 extern void func_80052058(Entity *, s32);
 extern void func_8005687C(Entity *, s32, s32, s32, s32);
@@ -62,11 +62,11 @@ s32 func_8013E970(Entity *e) {
                 e->unk80 = 5;
                 e->unk7F = 4;
                 e->unk5C = e->unk88->unk10;
-                func_80055424(e, 0x78);
+                Obj_PlaySE_80055424(e, 0x78);
             } else {
                 e->unk81 = 0;
                 func_80057524(e, 0x102, 0, 0x12C, 0);
-                func_80055424(e, 0x79);
+                Obj_PlaySE_80055424(e, 0x79);
                 e->unk5E = 2;
                 e->unk96 = -0x5A;
                 e->unk80 = 6;
@@ -81,7 +81,7 @@ s32 func_8013E970(Entity *e) {
             func_8005687C(e, (s16)(D_800EC2A0_player.unk24 - e->unk24), (s16)(D_800EC2A0_player.unk2C - e->unk2C), 0, 0x1000);
             return 1;
         }
-        func_80055424(e, 0x60);
+        Obj_PlaySE_80055424(e, 0x60);
         return 1;
     }
     return 0;

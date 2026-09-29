@@ -11,7 +11,7 @@ typedef struct Unk800E6840 {
 
 extern Unk800E6840 D_800E6840[16];
 
-extern void func_80087AF8(s32, SVECTOR *);
+extern void Sound_PlaySEAt_80087AF8(s32, SVECTOR *);
 
 void func_800337E4(void) {
     SVECTOR pos;
@@ -23,7 +23,7 @@ void func_800337E4(void) {
                 pos.vx = D_800E6840[i].unk8;
                 pos.vy = D_800E6840[i].unkC;
                 pos.vz = D_800E6840[i].unk10;
-                func_80087AF8(D_800E6840[i].unk0, &pos);
+                Sound_PlaySEAt_80087AF8(D_800E6840[i].unk0, &pos);
             }
         }
         if (D_800E6840[i].unk4 >= 0) {

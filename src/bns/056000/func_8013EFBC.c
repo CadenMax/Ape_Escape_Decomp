@@ -35,10 +35,10 @@ typedef struct Obj {
     u32 unkE0;
 } Obj;
 
-extern s32 func_800558AC(Obj *, s32);
+extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern void func_80058154(Obj *, s32);
-extern s32 func_80057114(s32, s32, s32);
-extern void func_80055424(Obj *, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_80058240(Obj *, s32, s16, s16, s16, s32, s32);
@@ -69,16 +69,16 @@ void func_8013EFBC(Obj *obj) {
         } else {
             obj->unkE0 &= ~0x80000;
         }
-        func_800558AC(obj, 0);
+        Obj_Countdown_800558AC(obj, 0);
         obj->unkE0 |= 8;
     }
     func_80058154(obj, obj->unk44);
     if (obj->unkC9 != 0) {
         obj->unkC9--;
     } else {
-        func_800558AC(obj, 0x16);
-        if (func_80057114(obj->unk9A, obj->unk9E, 0x800) != 0) {
-            func_80055424(obj, 0x81);
+        Obj_Countdown_800558AC(obj, 0x16);
+        if (Player_WithinXZ_80057114(obj->unk9A, obj->unk9E, 0x800) != 0) {
+            Obj_PlaySE_80055424(obj, 0x81);
         }
     }
     if ((obj->unkE0 >> 19) & 1) {

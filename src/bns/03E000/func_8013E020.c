@@ -47,7 +47,7 @@ extern Target *func_800721D0(s32);
 extern void func_800525C0(Actor *, Target *);
 extern void func_8005242C(Actor *, Target *);
 extern void func_800573C0(Actor *, s32, s32, s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 
 void func_8013E020(Actor *arg0) {
     Target *t;
@@ -83,6 +83,6 @@ void func_8013E020(Actor *arg0) {
     D_801413F0.unk14 = 1;
     arg0->unk84 = 0x14;
     func_800573C0(arg0, (s16)(t->unk0 - arg0->unk24), (s16)(t->unk4 - arg0->unk28), (s16)(t->unk8 - arg0->unk2C));
-    func_80055424(arg0, 0x15);
-    func_80055424(arg0, 0xB1);
+    Obj_PlaySE_80055424(arg0, 0x15);
+    Obj_PlaySE_80055424(arg0, 0xB1);
 }

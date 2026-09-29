@@ -28,7 +28,7 @@ typedef struct Unk8013D670 {
 } Unk8013D670;
 
 extern s32 func_8005830C(Unk8013D670 *, s32);
-extern void func_80055424(Unk8013D670 *, s32);
+extern void Obj_PlaySE_80055424(Unk8013D670 *, s32);
 extern s32 func_80058240(Unk8013D670 *, s32, s32, s32, s32, s32, s32);
 
 void func_8013D670(Unk8013D670 *self) {
@@ -36,7 +36,7 @@ void func_8013D670(Unk8013D670 *self) {
         self->unk80 = 4;
         self->unk7F = 3;
         self->unk5C = self->unk88->unkC;
-        func_80055424(self, 0x51);
+        Obj_PlaySE_80055424(self, 0x51);
         return;
     }
     self->unkB4 = func_80058240(self, 0x96, self->unk24,

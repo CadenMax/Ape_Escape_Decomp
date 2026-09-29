@@ -24,7 +24,7 @@ extern Entity D_800E6A20_zako[];
 extern s32 D_80141868;
 
 extern s32 func_80057160(Entity *, s32, s32);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_80051EB8(Entity *, s32);
 extern void func_8013FF44(Entity *, Entity *);
 extern void func_8013FEF8(Entity *);
@@ -54,7 +54,7 @@ void func_8013FF9C(Entity *arg0) {
             arg0->unk80 = 2;
             arg0->unk7F = 2;
             arg0->unk5C = arg0->unk88[4];
-            func_80055424(arg0, 0x52);
+            Obj_PlaySE_80055424(arg0, 0x52);
         }
         break;
     case 2:

@@ -49,7 +49,7 @@ typedef struct StructEC410 {
 
 extern StructEC410 D_800EC410;
 
-extern void func_80087AF8(s32, Struct80091950_Item *);
+extern void Sound_PlaySEAt_80087AF8(s32, Struct80091950_Item *);
 extern void func_80091BD0(Struct80091950_Item *, Struct80091AF8 *);
 
 s32 func_800919DC(Struct80091AF8 *arg0) {
@@ -63,13 +63,13 @@ s32 func_800919DC(Struct80091AF8 *arg0) {
         break;
     case 1:
         if (arg0->unk6 == 0) {
-            func_80087AF8(0x9B, item);
+            Sound_PlaySEAt_80087AF8(0x9B, item);
         }
         arg0->unk6 += arg0->unkA;
         if (arg0->unk6 > 0x1000) {
             arg0->unk6 = 0x1000;
             arg0->unk2 = 2;
-            func_80087AF8(0x9B, item);
+            Sound_PlaySEAt_80087AF8(0x9B, item);
         }
         break;
     case 2:

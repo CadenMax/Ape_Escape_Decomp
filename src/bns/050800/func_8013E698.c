@@ -24,7 +24,7 @@ typedef struct {
     unsigned int flags;
 } Actor;
 
-extern void func_800558AC(Actor *, int);
+extern void Obj_Countdown_800558AC(Actor *, int);
 extern void func_8013E0E0(Actor *);
 extern void func_80051E54(Actor *);
 
@@ -43,7 +43,7 @@ void func_8013E698(Actor *actor)
     actor->field48 = 0;
     actor->flags &= ~0x1000;
     actor->frame = actor->animation[2];
-    func_800558AC(actor, (short)(x % 60) + 60);
+    Obj_Countdown_800558AC(actor, (short)(x % 60) + 60);
     func_8013E0E0(actor);
     func_80051E54(actor);
 }

@@ -17,12 +17,12 @@ typedef struct Entity {
     s32 unkE0;
 } Entity;
 
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 
 void func_801406A8(Entity *arg0) {
     arg0->unk80 = 2;
     arg0->unk7F = 2;
     arg0->unk5C = arg0->unk88->unk8;
-    func_80055424(arg0, 0x62);
+    Obj_PlaySE_80055424(arg0, 0x62);
     arg0->unkE0 &= ~1;
 }

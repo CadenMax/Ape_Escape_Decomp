@@ -51,7 +51,7 @@ extern s32 func_80046638(s32, s32, s32);
 extern s32 func_80098400(void);
 extern s32 func_80078CFC(s32, s32 *, s16 *);
 extern s32 func_80078868(s16, s16);
-extern void func_80087AF8(s32, SVECTOR *);
+extern void Sound_PlaySEAt_80087AF8(s32, SVECTOR *);
 
 extern int abs(int);
 static inline u32 mkB(s16 id) { return (id & 0xFFF) | 0xB0000000; }
@@ -208,7 +208,7 @@ s32 func_800780E8(s32 type, Node *self) {
             if (hit != 0) {
                 k = func_80078868(kind, r);
                 if (k != 0x29) {
-                    func_80087AF8(k, &sv);
+                    Sound_PlaySEAt_80087AF8(k, &sv);
                 }
             }
         }

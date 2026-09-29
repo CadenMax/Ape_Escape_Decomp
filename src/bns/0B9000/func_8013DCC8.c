@@ -30,7 +30,7 @@ extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void func_80048A20(s32);
-extern void func_80055424(void *, s32);
+extern void Obj_PlaySE_80055424(void *, s32);
 extern s16 func_80043420(s32, s32, s32);
 extern void func_8013DB34(Spark *, void *, s32, s32);
 extern void func_8006F430(SVECTOR *, s32, void *, s32);
@@ -59,7 +59,7 @@ void func_8013DCC8(void) {
             Effect_Spawn_80069918(0x114, &e->b);
             func_800702E4(&e->b, D_800B1D08, 1, 0, e->vel);
             func_80048A20(0);
-            func_80055424(e->unk14, e->unk2C);
+            Obj_PlaySE_80055424(e->unk14, e->unk2C);
             break;
         case 2:
             e->unk1E++;

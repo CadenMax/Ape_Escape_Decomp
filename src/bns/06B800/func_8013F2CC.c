@@ -26,8 +26,8 @@ typedef struct Actor {
 } Actor;
 extern s32 D_80143898,D_8014389C;
 extern u16 D_800AE9D0;
-extern void func_8013F1D0(Actor*),func_8005698C(Actor*),func_80055424(Actor*,s32),func_8013F010(Actor*),func_80052058(Actor*,s32),func_800570F4(Actor*,s32),func_8013EB6C(Actor*),func_80051EB8(Actor*,s32),func_8005B8A0(s32,s32,s32),func_8013ECF8(Actor*),func_8013F138(Actor*);
-extern s32 func_8013EE1C(Actor*),func_800558AC(Actor*,s32),func_80057114(s32,s32,s32);
+extern void func_8013F1D0(Actor*),func_8005698C(Actor*),Obj_PlaySE_80055424(Actor*,s32),func_8013F010(Actor*),func_80052058(Actor*,s32),func_800570F4(Actor*,s32),func_8013EB6C(Actor*),func_80051EB8(Actor*,s32),func_8005B8A0(s32,s32,s32),func_8013ECF8(Actor*),func_8013F138(Actor*);
+extern s32 func_8013EE1C(Actor*),Obj_Countdown_800558AC(Actor*,s32),Player_WithinXZ_80057114(s32,s32,s32);
 void func_8013F2CC(Actor *a) {
     if(!((a->flags>>3)&1)) {
         func_8013F1D0(a);
@@ -36,7 +36,7 @@ void func_8013F2CC(Actor *a) {
     switch(a->state) {
     case 1:
         func_8005698C(a);
-        if(!func_8013EE1C(a) && !func_800558AC(a,-1) && func_80057114(a->homeX,a->homeZ,0x400)) a->state=2;
+        if(!func_8013EE1C(a) && !Obj_Countdown_800558AC(a,-1) && Player_WithinXZ_80057114(a->homeX,a->homeZ,0x400)) a->state=2;
         break;
     case 2:
         if(!a->anim) {
@@ -46,12 +46,12 @@ void func_8013F2CC(Actor *a) {
             a->frame=a->frames[1].start;
         }
         if(!func_8013EE1C(a)) {
-            if(a->frame==a->frames[a->anim].start+16) func_80055424(a,0x1A);
+            if(a->frame==a->frames[a->anim].start+16) Obj_PlaySE_80055424(a,0x1A);
             if((u32)a->frame>=(u32)a->frames[a->anim].end) {
                 a->state=1;
                 a->anim=0;
                 a->frame=a->frames[0].start;
-                func_800558AC(a,60);
+                Obj_Countdown_800558AC(a,60);
             }
         }
         break;
@@ -101,7 +101,7 @@ void func_8013F2CC(Actor *a) {
             a->state=1;
             a->anim=0;
             a->frame=a->frames[0].start;
-            func_80055424(a,0xB7);
+            Obj_PlaySE_80055424(a,0xB7);
         }
         break;
     case 8:
@@ -109,15 +109,15 @@ void func_8013F2CC(Actor *a) {
         if((u32)a->frame>=(u32)a->frames[a->anim].end) {
             func_80052058(a,0xA6);
             a->state=9;
-            func_80055424(a,0x3B);
-            func_800558AC(a,40);
+            Obj_PlaySE_80055424(a,0x3B);
+            Obj_Countdown_800558AC(a,40);
             a->frame--;
         }
         break;
     case 9:
         func_800570F4(a,a->frames[a->anim].end);
         if(a->damage>20) func_8013EB6C(a);
-        if(!func_800558AC(a,-1)) {
+        if(!Obj_Countdown_800558AC(a,-1)) {
             a->state=10;
             a->speed=0;
         }

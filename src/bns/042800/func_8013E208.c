@@ -42,7 +42,7 @@ extern void func_8006AAC0(Obj *arg0, s16 arg1, s32 arg2);
 extern void func_8006AB70(void);
 extern void func_80070310(Obj *, void *);
 extern void func_8006B450(s32, s32, s32);
-extern void func_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 extern u8 D_8013E980[];
 extern void func_80091678(Obj *arg0, Arg *arg1);
 
@@ -71,7 +71,7 @@ s32 func_8013E208(Arg *arg0) {
                     func_80048A20(2);
                     func_80070310(obj, D_8013E980);
                     func_8006B450(obj->x, obj->y, obj->z);
-                    func_80087AF8(0x6C, obj);
+                    Sound_PlaySEAt_80087AF8(0x6C, obj);
                     Pad_Vibrate_8001418C(1, 0xA0, 7);
                 } else {
                     Pad_Vibrate_8001418C(0, 1, 3);

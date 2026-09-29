@@ -23,7 +23,7 @@ extern u8 D_80142A64[];
 extern void *func_800A3820(void *dst, s32 c, s32 n);
 extern void func_80070310(Vec3s *v, u8 *arg1);
 extern void func_800881F8(s32 arg0);
-extern void func_80055424(Entity801404FC *arg0, s32 arg1);
+extern void Obj_PlaySE_80055424(Entity801404FC *arg0, s32 arg1);
 
 void func_801404FC(Entity801404FC *arg0) {
     Vec3s sp10;
@@ -36,5 +36,5 @@ void func_801404FC(Entity801404FC *arg0) {
     sp10 = sp18;
     func_80070310(&sp10, D_80142A64);
     func_800881F8(arg0->unk7C);
-    func_80055424(arg0, 0x4D);
+    Obj_PlaySE_80055424(arg0, 0x4D);
 }

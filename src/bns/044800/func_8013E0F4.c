@@ -14,7 +14,7 @@ extern struct {
 extern u8 D_800E69C8;
 extern s16 D_800EC2C4;
 extern s16 D_8013E9A4, D_8013E9A6;
-extern s32 func_80087AF8(s32, SVECTOR *);
+extern s32 Sound_PlaySEAt_80087AF8(s32, SVECTOR *);
 
 s32 func_8013E0F4(void) {
     SVECTOR pos;
@@ -32,13 +32,13 @@ s32 func_8013E0F4(void) {
 
     if (D_8013E9A4 == 0) {
         if (D_8013E9A6 == 120) {
-            func_80087AF8(172, &pos);
+            Sound_PlaySEAt_80087AF8(172, &pos);
             D_8013E9A4 = 1;
             D_8013E9A6 = 0;
         }
     } else {
         if (D_8013E9A6 == 70) {
-            func_80087AF8(173, &pos);
+            Sound_PlaySEAt_80087AF8(173, &pos);
             D_8013E9A4 = 0;
             D_8013E9A6 = 0;
         }

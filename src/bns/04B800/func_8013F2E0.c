@@ -66,12 +66,12 @@ extern void func_8013F26C(Actor *);
 extern void func_80055E8C(Actor *, s32);
 extern void func_80055BBC(Actor *, s32);
 extern void func_80056400(Actor *, s32);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern s32 func_800567D8(Actor *, s32, s32, s32);
 extern void func_8013EFF8(Actor *);
 extern void func_8005687C(Actor *, s16, s16, s32, s32);
 extern void func_8013F21C(Actor *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8013F0F8(Actor *);
 extern s16 func_80056C78(Actor *, s32, s32, s32);
 extern void func_8013EF6C(Actor *);
@@ -111,7 +111,7 @@ void func_8013F2E0(Actor *arg0) {
         func_80055E8C(arg0, 8);
         func_80055BBC(arg0, 8);
         func_80056400(arg0, 0x14);
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             if (func_800567D8(arg0, 0x168, -0x1000, 0x400) != 0) {
                 func_8013EFF8(arg0);
             }
@@ -127,7 +127,7 @@ void func_8013F2E0(Actor *arg0) {
         if (arg0->unk8F < 3) {
             arg0->unk8F++;
             if (arg0->unk8F == 3) {
-                func_80055424(arg0, 0xA6);
+                Obj_PlaySE_80055424(arg0, 0xA6);
             }
         }
         func_8013F0F8(arg0);

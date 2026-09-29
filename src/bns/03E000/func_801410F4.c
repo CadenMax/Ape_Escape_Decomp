@@ -15,14 +15,14 @@ typedef struct Arg {
 } Arg;
 
 extern Entity *D_800EC410[];
-extern void func_80087AF8(s32 arg0, Entity *arg1);
+extern void Sound_PlaySEAt_80087AF8(s32 arg0, Entity *arg1);
 
 s32 func_801410F4(Arg *arg0) {
     Entity *e;
 
     e = D_800EC410[0x2085] + arg0->unk04;
     if (e->unk32 == arg0->unk08) {
-        func_80087AF8(0xAE, e);
+        Sound_PlaySEAt_80087AF8(0xAE, e);
     }
     return 0;
 }

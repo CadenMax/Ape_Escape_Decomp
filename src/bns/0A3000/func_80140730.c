@@ -27,7 +27,7 @@ extern Ent80140730 *func_800721D0(int);
 extern void func_80052600(Obj80140730 *);
 extern void func_80052884(Obj80140730 *);
 extern void func_8005746C(Obj80140730 *, s16, s16, s16);
-extern void func_80055424(Obj80140730 *, int);
+extern void Obj_PlaySE_80055424(Obj80140730 *, int);
 
 s32 func_80140730(Obj80140730 *arg0) {
     Ent80140730 *temp;
@@ -40,7 +40,7 @@ s32 func_80140730(Obj80140730 *arg0) {
             return 1;
         }
         func_8005746C(arg0, (s16)(temp->unk0 - arg0->unk24), (s16)(arg0->unk28 - temp->unk4), (s16)(temp->unk8 - arg0->unk2C));
-        func_80055424(arg0, 0x67);
+        Obj_PlaySE_80055424(arg0, 0x67);
         return 0;
     }
     return 0;

@@ -32,8 +32,8 @@ typedef struct Entity {
     s16 unk240;
 } Entity;
 
-extern void func_80055424(Entity *, int);
+extern void Obj_PlaySE_80055424(Entity *, int);
 
 void func_8013E15C(Entity *entity) {
-    func_80055424(entity, 0x60);
+    Obj_PlaySE_80055424(entity, 0x60);
 }

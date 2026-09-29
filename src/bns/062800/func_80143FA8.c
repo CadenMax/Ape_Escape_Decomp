@@ -32,7 +32,7 @@ extern Node *D_800B4E24;
 
 extern void func_80048A20(s32);
 extern void func_80052D0C(s32);
-extern void func_80087AF8(s32, Ent *);
+extern void Sound_PlaySEAt_80087AF8(s32, Ent *);
 extern s32 func_8002FB70(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 
@@ -53,7 +53,7 @@ s32 func_80143FA8(Actor *arg0) {
             arg0->timer = arg0->unkA;
             func_80048A20(0);
             func_80052D0C(1);
-            func_80087AF8(0xAF, ent);
+            Sound_PlaySEAt_80087AF8(0xAF, ent);
         }
         break;
     case 1:
@@ -63,7 +63,7 @@ s32 func_80143FA8(Actor *arg0) {
             arg0->timer = 0;
         }
         if (arg0->timer * 2 == arg0->unkA) {
-            func_80087AF8(0xAF, ent);
+            Sound_PlaySEAt_80087AF8(0xAF, ent);
         }
         val = (-(arg0->timer << 9) / arg0->unkA) * func_8002FB70((arg0->timer << 13) / arg0->unkA);
         var_s2 = val / 0x1000;

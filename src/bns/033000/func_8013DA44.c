@@ -48,7 +48,7 @@ extern void func_8013D5A4(Obj *);
 extern void func_8013D1B0(Obj *);
 extern void func_800585F0(Obj *, s32, s32, s32);
 extern void func_80055510(Obj *);
-extern s32 func_800558AC(Obj *, s32);
+extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern void func_8013D8AC(Obj *);
 extern void func_8013D7D4(Obj *);
 extern s16 func_8013D6C4(Obj *, s32, s32, s32);
@@ -79,7 +79,7 @@ void func_8013DA44(Obj *obj) {
     case 1:
         func_800585F0(obj, 0x14, 0, 1);
         func_80055510(obj);
-        if (func_800558AC(obj, -1) == 0) {
+        if (Obj_Countdown_800558AC(obj, -1) == 0) {
             func_8013D8AC(obj);
         }
         break;
@@ -134,7 +134,7 @@ void func_8013DA44(Obj *obj) {
             obj->unk5C = obj->unk88[0].unk0;
             if (D_80141154 != 0) {
                 D_80141154 = 0;
-                func_800558AC(obj, 0x5A);
+                Obj_Countdown_800558AC(obj, 0x5A);
             }
         }
         break;

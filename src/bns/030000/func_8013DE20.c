@@ -35,7 +35,7 @@ typedef struct Entity {
     s32 unkE0;
 } Entity;
 
-extern void func_800558AC(Entity *, s32);
+extern void Obj_Countdown_800558AC(Entity *, s32);
 extern void func_80051E54(Entity *);
 
 void func_8013DE20(Entity *arg0) {
@@ -54,6 +54,6 @@ void func_8013DE20(Entity *arg0) {
     arg0->unk48 = 0;
     arg0->unkE0 &= ~0x1000;
     arg0->unk5C = arg0->unk88->unk4;
-    func_800558AC(arg0, (s16) (temp % 60) + 0x3C);
+    Obj_Countdown_800558AC(arg0, (s16) (temp % 60) + 0x3C);
     func_80051E54(arg0);
 }

@@ -45,7 +45,7 @@ extern void func_80055DE0(Entity *, s32, s32);
 extern void func_80055480(Entity *);
 extern s32 func_8005830C(Entity *, s32);
 extern void func_8013FD44(Entity *);
-extern s32 func_800558AC(Entity *, s32);
+extern s32 Obj_Countdown_800558AC(Entity *, s32);
 extern s32 func_80058240(Entity *, s32, s32, s32, s32, s32, s32);
 extern void func_80056148(Entity *, s32);
 extern s32 func_800572EC(Entity *);
@@ -82,7 +82,7 @@ void func_8013FE8C(Entity *arg0) {
                 func_8013FD44(arg0);
             } else {
                 arg0->unk80 = 3;
-                func_800558AC(arg0, 0x3C);
+                Obj_Countdown_800558AC(arg0, 0x3C);
             }
         } else {
             arg0->unkB4 = func_80058240(arg0, (s16) (arg0->unk44 + 0x32), (s16) arg0->unk24,
@@ -93,7 +93,7 @@ void func_8013FE8C(Entity *arg0) {
     case 3:
         func_80056148(arg0, 0xE);
         func_80055480(arg0);
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->unk80 = 1;
         }
         break;

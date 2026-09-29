@@ -39,7 +39,7 @@ extern void func_8013D890(Shot *, s32);
 extern s32 func_8013D7CC(Shot *);
 extern void func_8013D208(s32);
 extern s32 func_8005830C(Actor *, s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_8005815C(Actor *, s32, s16, s16, s16, s32, s32);
 

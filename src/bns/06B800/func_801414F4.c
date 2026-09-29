@@ -18,7 +18,7 @@ typedef struct Entity {
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_80055738(Entity *, s16, s16, s16, s32);
-extern void func_800558AC(Entity *, s32);
+extern void Obj_Countdown_800558AC(Entity *, s32);
 extern void func_80055BBC(Entity *, s32);
 extern void func_801414D4(Entity *);
 
@@ -30,7 +30,7 @@ void func_801414F4(Entity *arg0) {
     z = arg0->unk9E + ((func_8002FB70(arg0->unkAA) * arg0->unkA6) >> 12);
     if (func_80055738(arg0, x, arg0->unk28, z, 0x14) != 0) {
         arg0->unk80 = 1;
-        func_800558AC(arg0, 0x1E);
+        Obj_Countdown_800558AC(arg0, 0x1E);
     }
     func_80055BBC(arg0, 8);
     func_801414D4(arg0);

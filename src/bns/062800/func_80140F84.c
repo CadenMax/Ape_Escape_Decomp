@@ -57,7 +57,7 @@ extern void func_801401F8(Actor *);
 extern void func_800570F4(Actor *, s32);
 extern void func_80140EE0(Actor *);
 extern void func_80140B40(Actor *);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_80140C54(Actor *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80140088(Actor *, s32);
@@ -68,7 +68,7 @@ extern void func_801409AC(Actor *, s32);
 extern void func_8014095C(Actor *, s32, s32);
 extern s32 func_80140244(Actor *);
 extern void func_8005698C(Actor *);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8013D54C(s32, s32, s32, s32, s32);
 extern void func_80140554(Actor *);
 extern void func_80052058(Actor *, s32);
@@ -109,11 +109,11 @@ void func_80140F84(Actor *arg0) {
         break;
     case 11:
         func_80140B40(arg0);
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->unk80 = 10;
             arg0->unk7F = 6;
             arg0->unk5C = arg0->unk88[arg0->unk7F].unk0;
-            func_800558AC(arg0, 0x1E);
+            Obj_Countdown_800558AC(arg0, 0x1E);
             arg0->unkC8 = 0xFF;
             arg0->unkE0 |= 0x4000000;
             func_80140C54(arg0);
@@ -124,7 +124,7 @@ void func_80140F84(Actor *arg0) {
     case 10:
         func_800570F4(arg0, arg0->unk88[arg0->unk7F].unk0);
         func_80140C54(arg0);
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             func_80140088(arg0, 1);
             arg0->unkC8 = 15;
             arg0->unkE0 &= ~0x4000000;
@@ -163,7 +163,7 @@ void func_80140F84(Actor *arg0) {
             func_8005698C(arg0);
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             if (((D_800AE9D0 >> 8) & 3) == 0) {
-                func_80055424(arg0, 0x5B);
+                Obj_PlaySE_80055424(arg0, 0x5B);
                 if (arg0->unk5C < arg0->unk88[arg0->unk7F].unk0 + 0x18) {
                     p = arg0->unk74;
                     func_8013D54C(2, arg0->unkCB, p, p, 0);
@@ -196,7 +196,7 @@ void func_80140F84(Actor *arg0) {
                     arg0->unk80 = 3;
                     arg0->unk7F = 7;
                     arg0->unk5C = arg0->unk88[arg0->unk7F].unk0;
-                    func_800558AC(arg0, 0x3C);
+                    Obj_Countdown_800558AC(arg0, 0x3C);
                     D_80145D28 = 0;
                 }
             }
@@ -215,7 +215,7 @@ void func_80140F84(Actor *arg0) {
                 func_8014095C(arg0, arg0->unk88[arg0->unk7F].unk2 - arg0->unk88[arg0->unk7F].unk0, 0);
             }
         }
-        if (func_800558AC(arg0, -1) == 0 && arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0 && arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             switch (arg0->unk7F) {
             case 7:
                 arg0->unk7F = 8;
@@ -227,7 +227,7 @@ void func_80140F84(Actor *arg0) {
                 break;
             case 9:
                 func_8014006C(arg0);
-                func_800558AC(arg0, 0x78);
+                Obj_Countdown_800558AC(arg0, 0x78);
                 D_80145D20 = 0;
                 break;
             }
@@ -240,7 +240,7 @@ void func_80140F84(Actor *arg0) {
         }
         if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             func_8014006C(arg0);
-            func_800558AC(arg0, 0x78);
+            Obj_Countdown_800558AC(arg0, 0x78);
             D_80145D20 = 0;
             if (D_80145D24 != 0) {
                 D_80145D24 = 0;

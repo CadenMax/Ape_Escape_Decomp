@@ -31,7 +31,7 @@ extern Entity *D_80140D4C;
 extern void func_80055F3C(Entity *, s32);
 extern void func_8013FEF0(Entity *);
 extern s32 func_80046360(s32, s32);
-extern void func_800558AC(Entity *, s32);
+extern void Obj_Countdown_800558AC(Entity *, s32);
 
 void func_8013FF58(Entity *arg0) {
     s32 temp;
@@ -46,5 +46,5 @@ void func_8013FF58(Entity *arg0) {
     arg0->unk80 = 2;
     arg0->unk7F = 3;
     arg0->unk5C = arg0->unk88->unkC;
-    func_800558AC(arg0, 0x14);
+    Obj_Countdown_800558AC(arg0, 0x14);
 }

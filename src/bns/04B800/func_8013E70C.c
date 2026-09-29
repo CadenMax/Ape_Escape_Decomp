@@ -11,8 +11,8 @@ typedef struct {
     short unkA6;
 } Entity8013E70C;
 
-extern void func_80057114(int, int, int);
+extern void Player_WithinXZ_80057114(int, int, int);
 
 void func_8013E70C(Entity8013E70C *arg0) {
-    func_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA6);
+    Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, arg0->unkA6);
 }

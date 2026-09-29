@@ -23,7 +23,7 @@ extern u16 D_800AE9D0;
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void Effect_Spawn_80069918(s32, s16 *);
-extern void func_80055424(Unk8013E730 *, s32);
+extern void Obj_PlaySE_80055424(Unk8013E730 *, s32);
 
 void func_8013D9A8(Unk8013E730 *arg0) {
     s16 sp10[3];
@@ -40,6 +40,6 @@ void func_8013D9A8(Unk8013E730 *arg0) {
     sp10[1] = arg0->unk28 - ((D_800AE9D0 >> 9) + 0xFA);
     sp10[2] = arg0->unk2C + ((func_8002FB70(angle) << 8) >> 12);
     Effect_Spawn_80069918(0x102, sp10);
-    func_80055424(arg0, 0x6C);
-    func_80055424(arg0, 0x4D);
+    Obj_PlaySE_80055424(arg0, 0x6C);
+    Obj_PlaySE_80055424(arg0, 0x4D);
 }

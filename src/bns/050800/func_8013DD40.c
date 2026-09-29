@@ -61,7 +61,7 @@ extern void func_80055510(Obj *);
 extern s32 func_80058240(Obj *, s32, s16, s16, s16, s32, s32);
 extern void func_8013D89C(Obj *);
 extern void func_800881F8(s32);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void func_80051EB8(Obj *, s32);
 
 void func_8013DD40(Obj *obj) {
@@ -111,7 +111,7 @@ void func_8013DD40(Obj *obj) {
     case 3:
         func_8013D89C(obj);
         func_800881F8(obj->unk7C);
-        func_80055424(obj, 0xBD);
+        Obj_PlaySE_80055424(obj, 0xBD);
         D_800E7860.unk1--;
         func_80051EB8(obj, 0);
         break;

@@ -46,7 +46,7 @@ extern void *D_80142320;
 extern void func_80094C4C(s32, Actor *, s16 *);
 extern void func_8014173C(s32, s32);
 extern void *func_800879B8(s32, s32);
-extern void func_80087AF8(s32, Actor *);
+extern void Sound_PlaySEAt_80087AF8(s32, Actor *);
 extern void Sound_StopSE_80088144(s32, void *);
 extern void func_80087C0C(s32, void *, s32, Actor *);
 
@@ -84,7 +84,7 @@ s32 func_80141494(Ctrl *arg0) {
             act->unk18 = (act->unk18 & 0xFFF0) | 1;
             arg0->unk02 = 2;
             if (arg0->unk08 >= 0) {
-                func_80087AF8(arg0->unk08, act);
+                Sound_PlaySEAt_80087AF8(arg0->unk08, act);
             }
             arg0->unk06 = (D_800EC2F8 == arg0->unk04);
             Sound_StopSE_80088144(0xB3, D_80142320);
@@ -116,7 +116,7 @@ s32 func_80141494(Ctrl *arg0) {
             act->unk18 = (act->unk18 & 0xFFF0) | 1;
             arg0->unk02 = 0;
             if (arg0->unk08 >= 0) {
-                func_80087AF8(arg0->unk08, act);
+                Sound_PlaySEAt_80087AF8(arg0->unk08, act);
             }
             arg0->unk06 = (D_800EC2F8 == arg0->unk04);
             Sound_StopSE_80088144(0xB3, D_80142320);

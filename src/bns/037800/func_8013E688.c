@@ -30,7 +30,7 @@ typedef struct UnkObj {
 
 extern Unk8013E688 *func_800721D0(int);
 extern void func_8006B42C(u16 *);
-extern void func_80055424(UnkObj *, int);
+extern void Obj_PlaySE_80055424(UnkObj *, int);
 extern void func_800525C0(UnkObj *, Unk8013E688 *);
 extern void func_80052058(UnkObj *, int);
 
@@ -44,7 +44,7 @@ void func_8013E688(UnkObj *arg0) {
         sp10[1] = temp->unk4;
         sp10[2] = temp->unk8;
         func_8006B42C(sp10);
-        func_80055424(arg0, 0xB7);
+        Obj_PlaySE_80055424(arg0, 0xB7);
         func_800525C0(arg0, func_800721D0((u16) arg0->unk50 & 0xFFF));
         arg0->unk84 = 0x14;
         if (arg0->unk81 == 0) {
@@ -52,9 +52,9 @@ void func_8013E688(UnkObj *arg0) {
             arg0->unk7F = 4;
             arg0->unk5C = arg0->unk88->unk10;
             func_80052058(arg0, 0x78);
-            func_80055424(arg0, 0xB8);
+            Obj_PlaySE_80055424(arg0, 0xB8);
         } else {
-            func_80055424(arg0, 0xB6);
+            Obj_PlaySE_80055424(arg0, 0xB6);
         }
     }
 }

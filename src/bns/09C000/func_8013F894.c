@@ -47,7 +47,7 @@ extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
 extern void func_8013F380(void);
 extern void func_80058154(Entity *, s16);
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_80056BE4(s32, s32, s32);
 extern void func_8013F818(Entity *);
 
@@ -79,7 +79,7 @@ void func_8013F894(Entity *arg0) {
     state = arg0->unk80;
     switch (state) {
     case 1:
-        if (func_80057114(arg0->unk24, arg0->unk2C, 0x600) != 0) {
+        if (Player_WithinXZ_80057114(arg0->unk24, arg0->unk2C, 0x600) != 0) {
             arg0->unk80 = 2;
             arg0->unk7F = state;
             arg0->unk5C = arg0->unk88[1].unk0;

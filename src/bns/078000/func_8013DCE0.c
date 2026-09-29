@@ -8,7 +8,7 @@ typedef struct Actor {
 
 extern u16 D_800AE9D0;
 extern void func_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_80055424(Actor *arg0, s32 arg1);
+extern void Obj_PlaySE_80055424(Actor *arg0, s32 arg1);
 
 void func_8013DCE0(Actor *arg0) {
     u16 temp;
@@ -19,6 +19,6 @@ void func_8013DCE0(Actor *arg0) {
     temp = (D_800AE9D0 * 5) + 1;
     D_800AE9D0 = temp;
     if (!((temp >> 8) & 0xF)) {
-        func_80055424(arg0, 0x5B);
+        Obj_PlaySE_80055424(arg0, 0x5B);
     }
 }

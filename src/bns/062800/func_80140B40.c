@@ -16,7 +16,7 @@ extern u32 D_800EC410;
 extern u8 D_801449E4;
 
 extern void func_800A3820(void *, s32, s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8013D54C(s32, s32, SVECTOR *, SVECTOR *, s32);
 extern void func_8006B5D0(s32, s32, s32);
 extern void func_80070310(SVECTOR *, u8 *);
@@ -34,7 +34,7 @@ void func_80140B40(Actor *arg0) {
     sp20.vz = arg0->unk2C;
     sp18 = sp20;
     if (((temp >> 8) & 0xF) == 0) {
-        func_80055424(arg0, 0x5B);
+        Obj_PlaySE_80055424(arg0, 0x5B);
         func_8013D54C(2, arg0->unkCB, &sp18, &sp18, 0);
     }
     if (D_800EC410 % 10 == 0) {

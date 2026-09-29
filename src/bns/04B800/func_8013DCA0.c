@@ -33,10 +33,10 @@ extern void func_80058154(Entity *, s16);
 extern void func_8013D81C(Entity *);
 extern void func_8013D870(Entity *);
 extern void func_8013DC58(Entity *);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_8013D6A4(Entity *);
 extern void func_80052058(Entity *, s32);
-extern s32 func_800558AC(Entity *, s32);
+extern s32 Obj_Countdown_800558AC(Entity *, s32);
 extern void func_8013D918(Entity *);
 
 void func_8013DCA0(Entity *e) {
@@ -73,7 +73,7 @@ void func_8013DCA0(Entity *e) {
             start = e->unk88[e->unk7F].start;
             frame = e->unk5C;
             if (frame == start + 0x20) {
-                func_80055424(e, 0xAE);
+                Obj_PlaySE_80055424(e, 0xAE);
             } else if (frame == start + 0x41) {
                 func_8013D6A4(e);
             }
@@ -97,7 +97,7 @@ void func_8013DCA0(Entity *e) {
             func_80052058(e, 0x81);
         }
         func_8013DC58(e);
-        if (func_800558AC(e, -1) == 0) {
+        if (Obj_Countdown_800558AC(e, -1) == 0) {
             func_80052058(e, 7);
             e->unk80 = 1;
         }

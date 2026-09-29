@@ -31,7 +31,7 @@ typedef struct UnkEnt {
 extern Unk800EC410 *D_800EC410[];
 extern UnkEnt *D_800B4E24;
 
-extern void func_80087AF8(s32, Unk800EC410 *);
+extern void Sound_PlaySEAt_80087AF8(s32, Unk800EC410 *);
 
 s32 func_8014090C(UnkArg *arg0) {
     Unk800EC410 *sp;
@@ -55,7 +55,7 @@ s32 func_8014090C(UnkArg *arg0) {
         if (arg0->unkC < (s16) arg0->unk6) {
             arg0->unk6 = 0x1000;
             arg0->unk2 = 2;
-            func_80087AF8(0xB4, sp);
+            Sound_PlaySEAt_80087AF8(0xB4, sp);
         }
         sp->unk8 = 0;
         if (sp->unkE >= 0) {
@@ -79,7 +79,7 @@ s32 func_8014090C(UnkArg *arg0) {
         if (arg0->unk10 < (s16) arg0->unk6) {
             arg0->unk6 = 0;
             arg0->unk2 = 0;
-            func_80087AF8(0xB5, sp);
+            Sound_PlaySEAt_80087AF8(0xB5, sp);
         }
         sp->unk8 = sp->unk34;
         if (sp->unkE >= 0) {

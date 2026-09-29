@@ -37,7 +37,7 @@ extern int func_80056734(Actor *, int, int, int);
 extern void func_80052600(Actor *);
 extern void func_80052884(Actor *);
 extern void func_8013E8C4(Actor *);
-extern void func_800558AC(Actor *, int);
+extern void Obj_Countdown_800558AC(Actor *, int);
 extern void func_8005687C(Actor *, s16, s16, s16, int);
 extern void Sound_PlaySE_800878D0(int);
 extern void func_8005746C(Actor *, s16, s16, s16);
@@ -68,7 +68,7 @@ void func_8013F4B4(Actor *arg0) {
             arg0->unkCE = arg0->unk7F;
         } else {
             arg0->unk80 = 5;
-            func_800558AC(arg0, 0x1E);
+            Obj_Countdown_800558AC(arg0, 0x1E);
             arg0->unk82 = 0;
         }
         func_8005687C(arg0, (s16)(arg0->unk24 - D_800EC2A0_player.unk24), (s16)(arg0->unk2C - D_800EC2A0_player.unk2C), 0, 0x1000);

@@ -15,7 +15,7 @@ typedef struct Struct80052EF4 {
 } Struct80052EF4;
 
 extern s8 D_800E78AD[];
-extern void func_800558AC(Struct80052EF4 *, s32);
+extern void Obj_Countdown_800558AC(Struct80052EF4 *, s32);
 
 void func_80052EF4(Struct80052EF4 *arg0) {
     s32 var;
@@ -27,5 +27,5 @@ void func_80052EF4(Struct80052EF4 *arg0) {
     if (D_800E78AD[0] != 0) {
         var = D_800E78AD[0];
     }
-    func_800558AC(arg0, var);
+    Obj_Countdown_800558AC(arg0, var);
 }

@@ -51,7 +51,7 @@ extern Mgr D_800EC410;
 extern s16 D_800EC2F8;
 extern Player D_800EC2A0_player;
 extern Node *D_800B4E24;
-extern void func_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 extern s32 func_800303E0(s32);
 
 extern s32 func_80141034(Obj *);

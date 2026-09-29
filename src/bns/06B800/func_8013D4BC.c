@@ -50,7 +50,7 @@ extern u8 D_800E78A2;
 
 extern void func_80058658(Obj *, s32);
 extern void func_8005868C(Obj *, s32);
-extern s32 func_800558AC(Obj *, s32);
+extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern s16 func_8013D2B8(Obj *, s32, s32);
 extern s32 func_800585F0(Obj *, s32, s32, s32);
 extern void func_8013D454(Obj *);
@@ -84,11 +84,11 @@ void func_8013D4BC(Obj *obj) {
     case 1:
         if (D_800E78A2 == 1) {
             obj->unk80 = 2;
-            func_800558AC(obj, 0x28);
+            Obj_Countdown_800558AC(obj, 0x28);
         }
         break;
     case 2:
-        if (func_800558AC(obj, -1) == 0) {
+        if (Obj_Countdown_800558AC(obj, -1) == 0) {
             if (func_800585F0(obj, func_8013D2B8(obj, 0x34, 8), 0, 0) != 0 && obj->unk8E == 3) {
                 obj->unk80 = 3;
                 func_8013D454(obj);
@@ -99,11 +99,11 @@ void func_8013D4BC(Obj *obj) {
     case 3:
         if (func_8013D3FC(obj) != 0) {
             obj->unk80 = 4;
-            func_800558AC(obj, 0x1E);
+            Obj_Countdown_800558AC(obj, 0x1E);
         }
         break;
     case 4:
-        if (func_800558AC(obj, -1) == 0) {
+        if (Obj_Countdown_800558AC(obj, -1) == 0) {
             obj->unk80 = 5;
         }
         break;

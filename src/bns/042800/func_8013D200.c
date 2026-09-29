@@ -18,14 +18,14 @@ typedef struct Unk8013D200 {
 } Unk8013D200;
 
 extern s32 func_8013D1CC(Unk8013D200 *);
-extern void func_80055424(Unk8013D200 *, s32);
+extern void Obj_PlaySE_80055424(Unk8013D200 *, s32);
 
 void func_8013D200(Unk8013D200 *arg0) {
     if (func_8013D1CC(arg0) != 0) {
         arg0->unk80 = 2;
         arg0->unk7F = 1;
         arg0->unk5C = arg0->unk88->unk4;
-        func_80055424(arg0, 0x62);
+        Obj_PlaySE_80055424(arg0, 0x62);
         arg0->unk8F = 0;
     }
 }

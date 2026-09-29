@@ -14,10 +14,10 @@ typedef struct Actor {
     AnimEntry *unk88;
 } Actor;
 
-extern void func_80055424(Actor *, int);
+extern void Obj_PlaySE_80055424(Actor *, int);
 
 void func_8013F100(Actor *arg0) {
     if (arg0->unk5C == arg0->unk88[arg0->unk7F].unk0 + 5) {
-        func_80055424(arg0, 0xB2);
+        Obj_PlaySE_80055424(arg0, 0xB2);
     }
 }

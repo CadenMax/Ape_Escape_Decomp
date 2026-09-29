@@ -50,7 +50,7 @@ extern s32 func_80058240(Actor *, s32, s16, s16, s16, s32, s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern s16 func_80056C78(Actor *, s32, s32, s32);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_8013FC44(Actor *, s32);
 
 void func_8013FC98(Actor *arg0) {
@@ -98,7 +98,7 @@ void func_8013FC98(Actor *arg0) {
             arg0->unk94 = 0;
             arg0->y = arg0->unk9C;
             arg0->unk96 = -0x78 - (s32)((((D_800AE9D2 = D_800AE9D2 * 5 + 1) >> 8) * 5U) >> 5);
-            func_800558AC(arg0, 0x1E);
+            Obj_Countdown_800558AC(arg0, 0x1E);
             func_8013FC44(arg0, 0x94);
             func_8013FC44(arg0, 0x43);
         }

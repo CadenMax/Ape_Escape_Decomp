@@ -48,7 +48,7 @@ extern void func_8005868C(Obj *, s32);
 extern void func_80051F3C(Obj *);
 extern void func_800A3820(void *, s32, s32);
 extern void func_80083B78(s32, void *, s32, s32);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 
 void func_80055194(Obj *o) {
     Vec8 sp10;
@@ -90,7 +90,7 @@ void func_80055194(Obj *o) {
         sp18.vz = o->unk2C;
         sp10 = sp18;
         func_80083B78(2, &sp10, 2, 0);
-        func_80055424(o, 0x69);
-        func_80055424(o, 0x7A);
+        Obj_PlaySE_80055424(o, 0x69);
+        Obj_PlaySE_80055424(o, 0x7A);
     }
 }

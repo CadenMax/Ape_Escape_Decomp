@@ -55,7 +55,7 @@ extern void func_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void EventCam_Start_8004D3BC(s32);
 extern void func_8006AAC0(Obj *, s32, s32);
-extern void func_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 
 s32 func_8013FD2C(Ctrl *c) {
     Obj *obj;
@@ -83,7 +83,7 @@ s32 func_8013FD2C(Ctrl *c) {
             }
         } else if (D_800EC410.frame % 10 == 0) {
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            func_80087AF8(((D_800AE9D0 >> 8) & 3) + 0xB5, obj);
+            Sound_PlaySEAt_80087AF8(((D_800AE9D0 >> 8) & 3) + 0xB5, obj);
         }
         break;
     case 1:

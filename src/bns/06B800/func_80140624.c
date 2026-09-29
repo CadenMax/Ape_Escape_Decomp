@@ -44,13 +44,13 @@ extern u8 D_800E7860[];
 
 extern void func_80140590(Entity *);
 extern void func_80058154(Entity *, s16);
-extern void func_80055424(Entity *, s32);
+extern void Obj_PlaySE_80055424(Entity *, s32);
 extern u8 func_8008850C(s32, s32, void *);
 extern void func_800585F0(Entity *, s32, s32, s32);
 extern void func_80055510(Entity *);
 extern void func_8014045C(Entity *);
 extern void func_801404FC(Entity *);
-extern s32 func_800558AC(Entity *, s32);
+extern s32 Obj_Countdown_800558AC(Entity *, s32);
 extern void func_80051E54(Entity *);
 extern void func_80051DEC(Entity *);
 
@@ -84,7 +84,7 @@ void func_80140624(Entity *arg0) {
         if (arg0->unk9C < arg0->unk28) {
             arg0->unk8F++;
             arg0->unk28 = arg0->unk9C;
-            func_80055424(arg0, 0x4D);
+            Obj_PlaySE_80055424(arg0, 0x4D);
             if (arg0->unk8F >= 4) {
                 arg0->unk80 = 2;
                 arg0->unk7C = func_8008850C(0x707C, 0x1000, &arg0->unk24);
@@ -102,13 +102,13 @@ void func_80140624(Entity *arg0) {
         D_800E7860[1]--;
         func_801404FC(arg0);
         arg0->unk80 = 4;
-        func_800558AC(arg0, 0xF0);
+        Obj_Countdown_800558AC(arg0, 0xF0);
         func_80051E54(arg0);
         arg0->unkC8 = 0;
         break;
     case 4:
         arg0->unk5E = 1;
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             func_80051DEC(arg0);
             arg0->unkC8 = 0xA;
             func_80140590(arg0);

@@ -64,7 +64,7 @@ extern void func_8013D7AC(Actor *, s32);
 extern s32 func_8008850C(s32, s32, void *);
 extern s32 func_80057084(Actor *, s32);
 extern void func_800881F8(s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8013DD04(Actor *, s32, s32);
 extern void func_80055C20(Actor *, s32);
 extern void func_80055510(Actor *);
@@ -83,7 +83,7 @@ extern void func_8013D4B8(Actor *);
 extern s32 func_8013D520(Actor *);
 extern void func_80055AC0(Actor *, s16, s16, s32);
 extern s32 func_80056E9C(s32, s32, s32);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_8013D904(Actor *);
 extern void Effect_SpawnFrom_8006974C(s32, Vec3s *, void *, s32);
 
@@ -116,7 +116,7 @@ void func_8013DE5C(Actor *arg0) {
                 func_800881F8(arg0->unk7C);
             }
             arg0->unk7C = -1;
-            func_80055424(arg0, 0xB4);
+            Obj_PlaySE_80055424(arg0, 0xB4);
         }
         break;
     case 2:
@@ -165,7 +165,7 @@ void func_8013DE5C(Actor *arg0) {
             } else {
                 d = arg0->unk5C - arg0->unk88[arg0->unk7F].unk0;
                 if (d == 20 || d == 33) {
-                    func_80055424(arg0, 0x6D);
+                    Obj_PlaySE_80055424(arg0, 0x6D);
                 }
                 if (d == 24 || d == 37) {
                     func_80058240(arg0, 200, arg0->unk24 + ((arg0->unk60 * 125) >> 10), arg0->unk28 - arg0->unk46 / 2,
@@ -273,16 +273,16 @@ void func_8013DE5C(Actor *arg0) {
             arg0->unk80 = 13;
             arg0->unk7F = 12;
             arg0->unk5C = arg0->unk88[arg0->unk7F].unk0;
-            func_800558AC(arg0, 0x78);
+            Obj_Countdown_800558AC(arg0, 0x78);
         }
         break;
     case 13:
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->unk80 = 17;
             arg0->unk7F = 13;
             arg0->unk5C = arg0->unk88[arg0->unk7F].unk0;
             arg0->unk81 = 3;
-            func_80055424(arg0, 0xB4);
+            Obj_PlaySE_80055424(arg0, 0xB4);
         }
         break;
     case 17:

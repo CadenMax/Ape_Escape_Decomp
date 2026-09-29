@@ -20,12 +20,12 @@ typedef struct Actor {
     u32 unkE0;
 } Actor;
 
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 
 void func_8013E948(Actor *arg0) {
     u16 temp;
 
-    if ((func_80057114(arg0->unk9A, arg0->unk9E, 0xA00) == 0) && ((arg0->unkE0 >> 2) & 1)) {
+    if ((Player_WithinXZ_80057114(arg0->unk9A, arg0->unk9E, 0xA00) == 0) && ((arg0->unkE0 >> 2) & 1)) {
         arg0->unk80 = 1;
         arg0->unk7F = 0;
         temp = *arg0->unk88;

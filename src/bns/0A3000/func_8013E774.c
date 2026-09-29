@@ -31,7 +31,7 @@ typedef struct Actor {
 extern void func_80051E54(Actor *);
 extern void func_80051DEC(Actor *);
 extern void func_80052058(Actor *, s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_80058154(Actor *, s32);
 extern void func_8013E674(Actor *);
 extern void func_8013E6F8(Actor *);
@@ -60,7 +60,7 @@ void func_8013E774(Actor *arg0) {
         arg0->unk5C = arg0->unk88[1].unk0;
         func_80051DEC(arg0);
         func_80052058(arg0, 0x84);
-        func_80055424(arg0, 0x5C);
+        Obj_PlaySE_80055424(arg0, 0x5C);
     }
     arg0->unkCF = 0;
     func_80058154(arg0, arg0->unk44);
@@ -99,7 +99,7 @@ case3:
     arg0->unk7F = state;
     arg0->unk5C = arg0->unk88[3].unk0;
     func_8013E6B4(arg0);
-    func_80055424(arg0, 0x5E);
+    Obj_PlaySE_80055424(arg0, 0x5E);
     goto done;
 
 case4:

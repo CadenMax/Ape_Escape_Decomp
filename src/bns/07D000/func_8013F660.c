@@ -33,7 +33,7 @@ typedef struct Obj8013F660 {
 extern void func_80052058(Obj8013F660 *, s32);
 extern void func_8013EB94(Obj8013F660 *, s32);
 extern void func_8005687C(Obj8013F660 *, s16, s16, s32, s32);
-extern void func_800558AC(Obj8013F660 *, s32);
+extern void Obj_Countdown_800558AC(Obj8013F660 *, s32);
 
 void func_8013F660(Obj8013F660 *arg0) {
     if (arg0->unk80 != 0xF) {
@@ -49,6 +49,6 @@ void func_8013F660(Obj8013F660 *arg0) {
         arg0->unk28 = arg0->unk9C + 0x538;
         func_8013EB94(arg0, 5);
         func_8005687C(arg0, arg0->unk9A - arg0->unk24, arg0->unk9E - arg0->unk2C, 0, arg0->unkB0);
-        func_800558AC(arg0, 0x14);
+        Obj_Countdown_800558AC(arg0, 0x14);
     }
 }

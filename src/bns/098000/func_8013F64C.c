@@ -16,7 +16,7 @@ typedef struct {
 } Actor;
 
 extern int D_80140D40;
-extern int func_80057114(int, int, int);
+extern int Player_WithinXZ_80057114(int, int, int);
 extern int func_800721D0(int);
 extern void func_800525C0(Actor *, int);
 extern void func_8013F5F8(Actor *);
@@ -26,7 +26,7 @@ extern void func_8013D180(Actor *, int, int, int);
 void func_8013F64C(Actor *actor)
 {
     if (D_80140D40 && (actor->field50 >> 28) == 11 &&
-        func_80057114(actor->field9A, actor->field9E, actor->fieldA6)) {
+        Player_WithinXZ_80057114(actor->field9A, actor->field9E, actor->fieldA6)) {
         func_800525C0(actor, func_800721D0((unsigned short)actor->field50 & 0xFFF));
         func_8013F5F8(actor);
         D_80140D40 = 0;

@@ -52,8 +52,8 @@ extern void func_8013E358(Actor *);
 extern void func_80055E8C(Actor *, s32);
 extern void func_8013E51C(Actor *, s32);
 extern void func_80055510(Actor *);
-extern s32 func_800558AC(Actor *, s32);
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern s16 func_80056C78(Actor *, s32, s32, s32);
 extern void func_8013E6F8(Actor *);
 extern s32 func_8013E604(Actor *);
@@ -86,8 +86,8 @@ void func_8013E7E8(Actor *actor) {
         func_80055E8C(actor, 0xC);
         func_8013E51C(actor, actor->unk9C);
         func_80055510(actor);
-        if (func_800558AC(actor, -1) == 0) {
-            if (func_80057114(actor->unk24, actor->unk2C, 0x500) != 0) {
+        if (Obj_Countdown_800558AC(actor, -1) == 0) {
+            if (Player_WithinXZ_80057114(actor->unk24, actor->unk2C, 0x500) != 0) {
                 ptr = &D_800EC2A0_player;
                 if (func_80056C78(actor, 0, 0, 0) >= ptr->unk28) {
                     if (actor->unk28 < ptr->unk28) {
@@ -109,7 +109,7 @@ void func_8013E7E8(Actor *actor) {
         func_8013E51C(actor, D_800EC2C8 - 0x200);
         func_80055510(actor);
         if (func_8013E604(actor) == 0) {
-            if (func_800558AC(actor, -1) == 0) {
+            if (Obj_Countdown_800558AC(actor, -1) == 0) {
                 if (actor->unk7F == 1) {
                     if (actor->unk5C == actor->unk88[actor->unk7F].unk0 + 0x13) {
                         func_8013E3AC(actor);

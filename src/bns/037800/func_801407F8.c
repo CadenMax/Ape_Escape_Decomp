@@ -35,7 +35,7 @@ extern void func_80140760(void);
 extern void func_80055E8C(Entity *, s32);
 extern void func_80055510(Entity *);
 extern s32 func_800567D8(Entity *, s32, s32, s32);
-extern s32 func_800558AC(Entity *, s32);
+extern s32 Obj_Countdown_800558AC(Entity *, s32);
 extern void func_80140684(Entity *);
 extern s32 func_8005830C(Entity *, s32);
 extern void func_8014055C(Entity *);
@@ -64,7 +64,7 @@ void func_801407F8(Entity *arg0) {
             arg0->unkB0 = 0x71;
             temp = (D_800AE9D2 * 5) + 1;
             D_800AE9D2 = temp;
-            func_800558AC(arg0, ((((u32) temp >> 8) * 5) >> 6) + 0x28);
+            Obj_Countdown_800558AC(arg0, ((((u32) temp >> 8) * 5) >> 6) + 0x28);
         }
         break;
     case 2:
@@ -75,7 +75,7 @@ void func_801407F8(Entity *arg0) {
         }
         arg0->unkB4 = func_80058240(arg0, 0x32, (s16) arg0->unk24, (s16) arg0->unk28,
                                     (s16) arg0->unk2C, arg0->unk48, arg0->unk4A);
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->unk80 = 3;
         }
         break;

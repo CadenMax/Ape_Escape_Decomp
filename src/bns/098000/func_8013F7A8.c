@@ -62,10 +62,10 @@ extern void func_8013F528(Actor *);
 extern void func_80058154(Actor *, s16);
 extern void func_8013F37C(Actor *);
 extern void func_8013F6FC(Actor *);
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8013F64C(Actor *);
 extern void func_8013F5F8(Actor *);
-extern s32 func_800558AC(Actor *, s32);
+extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_8005687C(Actor *, s16, s16, s32, s32);
 extern void func_8013F450(Actor *);
 extern void func_8005698C(Actor *);
@@ -73,7 +73,7 @@ extern void func_80056220(Actor *, s32);
 extern s32 func_80055390(Actor *, s32);
 extern void func_800553EC(Actor *, s32);
 extern void func_80052058(Actor *, s32);
-extern void func_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8013F490(Actor *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
@@ -101,7 +101,7 @@ void func_8013F7A8(Actor *arg0) {
     case 1:
         func_8013F6FC(arg0);
         if (((D_800EC2C8 - arg0->unk28) < 0 ? -(D_800EC2C8 - arg0->unk28) : (D_800EC2C8 - arg0->unk28)) < 30 &&
-            func_80057114(arg0->unk24, arg0->unk2C, 0x600) == 0) {
+            Player_WithinXZ_80057114(arg0->unk24, arg0->unk2C, 0x600) == 0) {
             func_8013F5F8(arg0);
         } else {
             func_8013F64C(arg0);
@@ -110,7 +110,7 @@ void func_8013F7A8(Actor *arg0) {
     case 2:
         func_8013F6FC(arg0);
         func_8013F64C(arg0);
-        if (func_800558AC(arg0, -1) == 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             func_8013F5F8(arg0);
         }
         break;
@@ -121,7 +121,7 @@ void func_8013F7A8(Actor *arg0) {
                 arg0->unk80 = 4;
                 arg0->unk7F = 0;
                 arg0->unk5C = arg0->unk88[arg0->unk7F].unk0;
-                func_800558AC(arg0, 0x1E);
+                Obj_Countdown_800558AC(arg0, 0x1E);
                 func_8013F450(arg0);
             } else {
                 arg0->unk80 = 6;
@@ -145,7 +145,7 @@ void func_8013F7A8(Actor *arg0) {
             arg0->unkAE = 0;
             func_800553EC(arg0, 1);
             func_80052058(arg0, 0x39);
-            func_80055424(arg0, 0xB2);
+            Obj_PlaySE_80055424(arg0, 0xB2);
             func_8013F490(arg0);
             D_80140D50 = 1;
             Sound_PlaySE_800878D0(0x79);
@@ -180,7 +180,7 @@ void func_8013F7A8(Actor *arg0) {
             arg0->unk80 = 2;
             arg0->unk7F = 3;
             arg0->unk5C = arg0->unk88[arg0->unk7F].unk0;
-            func_800558AC(arg0, 0x3C);
+            Obj_Countdown_800558AC(arg0, 0x3C);
             D_80140D40 = 1;
             func_8013F4D4(arg0, 0xB1);
         }

@@ -60,14 +60,14 @@ extern void func_80053008(Obj *);
 extern void func_80052E1C(Obj *);
 extern void func_80052EF4(Obj *);
 extern void func_80052D90(Obj *);
-extern s32 func_800558AC(Obj *, s32);
+extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern void func_80056DE4(Obj *, s32, s32, s32);
 extern s16 func_80056C78(Obj *, s32, s32, s32);
 extern void func_80056148(Obj *, s32);
 extern void func_80056364(Obj *, s32);
 extern void func_8005698C(Obj *);
 extern s32 func_800564AC(Obj *);
-extern void func_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Obj *, s32);
 extern void func_8005327C(Obj *, s32);
 extern void func_800530F0(Obj *);
 extern void func_800570F4(Obj *, s32);
@@ -110,7 +110,7 @@ void func_80053570(Obj *p) {
         break;
     case 5:
         func_80052D90(p);
-        if (func_800558AC(p, -1) != 0) {
+        if (Obj_Countdown_800558AC(p, -1) != 0) {
             break;
         }
     common:
@@ -138,7 +138,7 @@ void func_80053570(Obj *p) {
     case 7:
         func_80056148(p, 8);
         func_80056364(p, 0x40);
-        if (func_800558AC(p, -1) == 0) {
+        if (Obj_Countdown_800558AC(p, -1) == 0) {
             p->unkB0 = 0x5B;
             p->unk80 = 1;
         }
@@ -147,7 +147,7 @@ void func_80053570(Obj *p) {
         func_8005698C(p);
         if (func_800564AC(p) != 0) {
             p->unk8F++;
-            func_80055424(p, 0x45);
+            Obj_PlaySE_80055424(p, 0x45);
             if (p->unk8F < 2) {
                 func_8005327C(p, -0x34);
             } else {
@@ -176,7 +176,7 @@ void func_80053570(Obj *p) {
             p->unk5C = a;
             p->unkE0 &= ~0x10000;
             func_80051DEC(p);
-            func_80055424(p, 0x45);
+            Obj_PlaySE_80055424(p, 0x45);
             func_80057524(p, 4, 0, 0, 0);
             p->unk44 = 0x5A;
             p->unk46 = 0xE4;

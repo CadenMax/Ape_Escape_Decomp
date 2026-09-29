@@ -16,7 +16,7 @@ typedef struct Actor {
 extern Actor D_800EC2A0_player;
 
 extern void func_8013E6A8(u16 *, s32, s32);
-extern void func_800558AC(Actor *, s32);
+extern void Obj_Countdown_800558AC(Actor *, s32);
 extern void func_8005687C(Actor *, s16, s16, s32, s32);
 extern void func_80056220(Actor *, s32);
 
@@ -32,7 +32,7 @@ void func_8013E6F8(Actor *arg0) {
         func_8013E6A8(&arg0->unkC6, 0x14, 0);
         if (arg0->unk80 != 5) {
             arg0->unk80 = 5;
-            func_800558AC(arg0, 0x3C);
+            Obj_Countdown_800558AC(arg0, 0x3C);
         }
     } else {
         func_8013E6A8(&arg0->unkC6, 0x14, 1);

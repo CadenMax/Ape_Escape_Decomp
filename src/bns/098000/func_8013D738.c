@@ -36,11 +36,11 @@ extern s32 D_800EC2C8;
 
 extern void func_8013D684(void);
 extern void func_80058154(Unk8013D738 *, s16);
-extern s32 func_80057114(s32, s32, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8013D4D8(Unk8013D738 *);
 extern void func_80056258(Unk8013D738 *, s16, s16, s16, s32);
 extern s32 func_8005656C(Unk8013D738 *, s32, s32, s32, s32);
-extern void func_800558AC(Unk8013D738 *, s32);
+extern void Obj_Countdown_800558AC(Unk8013D738 *, s32);
 extern void func_8013D374(Unk8013D738 *);
 extern void func_800570F4(Unk8013D738 *, s32);
 extern void func_8013D43C(Unk8013D738 *);
@@ -53,7 +53,7 @@ void func_8013D738(Unk8013D738 *arg0) {
         arg0->unkE0 |= 8;
     }
     func_80058154(arg0, arg0->unk44);
-    if (func_80057114(arg0->unk24, arg0->unk2C, 0x800) != 0) {
+    if (Player_WithinXZ_80057114(arg0->unk24, arg0->unk2C, 0x800) != 0) {
         arg0->unkC8 = 5;
     } else {
         arg0->unkC8 = 0;
@@ -70,7 +70,7 @@ void func_8013D738(Unk8013D738 *arg0) {
             arg0->unk80 = 2;
             arg0->unk7F = 1;
             arg0->unk5C = arg0->unk88[1].unk00;
-            func_800558AC(arg0, 0x46);
+            Obj_Countdown_800558AC(arg0, 0x46);
             func_8013D374(arg0);
             arg0->unkE0 |= 0x2000;
         }
