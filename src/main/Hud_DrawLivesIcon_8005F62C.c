@@ -27,7 +27,9 @@ extern Gfx D_800EC410;
 
 static inline void addp1(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
-void func_8005F62C(s32 x, s32 y) {
+/* Spike's 32x32 head icon of the lives counter; the pause screen follows it
+ * with Hud_DrawDigit(-1) and Hud_DrawNumber(lives - 1). */
+void Hud_DrawLivesIcon_8005F62C(s32 x, s32 y) {
     Gfx *g = &D_800EC410;
     Packet *p = g->prim;
     u32 *ot = &D_800EC410.buf[0].term + D_800EC410.index * (sizeof(DrawBuf) / 4);

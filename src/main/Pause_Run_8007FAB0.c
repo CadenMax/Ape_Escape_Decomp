@@ -128,13 +128,13 @@ extern void func_80046BE4(void);
 extern void func_8005DD48(void);
 extern void func_8005DD58(void);
 extern s32 func_8005DD64(void);
-extern void func_8005E4D8(void);
-extern void func_8005F310(s32, s32);
-extern void func_8005F62C(s32, s32);
-extern void func_8005F7A0(s32, s32, s32);
-extern void func_8005F8AC(s32, s32, s32);
+extern void Hud_DrawCookies_8005E4D8(void);
+extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
+extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
+extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
+extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
-extern void func_8005FCC4(s32, s32, s32);
+extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
 extern s32 func_8005FDA0(void);
 extern void func_8005FFF4(s32);
 extern s32 func_80066FB0(void);
@@ -684,7 +684,7 @@ s32 Pause_Run_8007FAB0(void) {
         D_800EC410.prim = p;
         if (Stage_IsTimed_80097758() != 0) {
             s32 k;
-            func_8005FCC4(0x90, 0x20, D_800EC410.unk8148);
+            Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410.unk8148);
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.unk8148);
             k = func_8005DD64();
             if (k != 0) {
@@ -698,12 +698,12 @@ s32 Pause_Run_8007FAB0(void) {
         case 12:
             break;
         default:
-            func_8005F310(0x136, 0xD0);
+            Hud_DrawMonkeyIcons_8005F310(0x136, 0xD0);
             D_800F4E70.unk1C = 0x14;
-            func_8005E4D8();
-            func_8005F62C(0x14, 0xD0);
-            func_8005F7A0(0x34, 0xD8, -1);
-            func_8005F8AC(0x4C, 0xD8, D_800EC410.unk8144 - 1);
+            Hud_DrawCookies_8005E4D8();
+            Hud_DrawLivesIcon_8005F62C(0x14, 0xD0);
+            Hud_DrawDigit_8005F7A0(0x34, 0xD8, -1);
+            Hud_DrawNumber_8005F8AC(0x4C, 0xD8, D_800EC410.unk8144 - 1);
             if (Stage_IsTimed_80097758() == 0) {
                 D_800F4E70.unk0 = 0x51;
                 func_8005FDA0();

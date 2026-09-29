@@ -18,9 +18,9 @@ typedef struct {
 
 extern UnkEC410 D_800EC410;
 extern UnkF4E70 D_800F4E70;
-extern void func_8005F7A0(s32, s32, s32);
-extern void func_8005F8AC(s32, s32, s32);
-extern void func_8005F62C(s32, s32);
+extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
+extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
+extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
 
 s32 func_80095770(void) {
     s16 vol;
@@ -75,7 +75,7 @@ s32 func_80095770(void) {
         D_800F4E70.unk20 &= ~8;
         return 0;
     }
-    func_8005F7A0(0x34, vol + 0xD8, -1);
+    Hud_DrawDigit_8005F7A0(0x34, vol + 0xD8, -1);
     f = 1;
     pitch = vol + 0xD8;
     base = D_800EC410.unk8144;
@@ -93,9 +93,9 @@ s32 func_80095770(void) {
         }
     }
     if (f) {
-        func_8005F8AC(0x4C, pitch, lim);
+        Hud_DrawNumber_8005F8AC(0x4C, pitch, lim);
     }
-    func_8005F62C(0x14, vol + 0xD0);
+    Hud_DrawLivesIcon_8005F62C(0x14, vol + 0xD0);
     p = &D_800F4E70;
     if (vol < 0x1C) {
         p->unk4 = vol - 0x1C;

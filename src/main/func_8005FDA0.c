@@ -34,7 +34,7 @@ extern Unk800A5AF0 D_800A5AF0;
 extern s32 D_800F4DE0;
 
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8005F7A0(s32, s32, s32);
+extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void func_800207D4(void *, void *, void *, void *);
 
@@ -83,8 +83,8 @@ s32 func_8005FDA0(void) {
 
     tens = sec / 10;
     var_s4++;
-    func_8005F7A0(0xA6, var_s3 + 8, tens);
-    func_8005F7A0(0xBA, var_s2 + 8, sec - (tens * 10));
+    Hud_DrawDigit_8005F7A0(0xA6, var_s3 + 8, tens);
+    Hud_DrawDigit_8005F7A0(0xBA, var_s2 + 8, sec - (tens * 10));
 
     func_800A3820(&sp10, 0, 8);
     sp10.unk0 = 0x96;

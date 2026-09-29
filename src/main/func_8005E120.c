@@ -42,11 +42,11 @@ extern u8 D_800E69C8;
 extern Flags D_800F4E70;
 extern s32 func_8009B880(void);
 extern s32 Stage_IsTimed_80097758(void);
-extern void func_8005FCC4(s32, s32, s32);
+extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern s32 func_8005DD64(void);
 extern void func_8005FFF4(s32);
-extern void func_8005E4D8(void);
+extern void Hud_DrawCookies_8005E4D8(void);
 extern void func_800816F8(void);
 extern void func_80095770(void);
 extern void func_80046BE4(void);
@@ -112,7 +112,7 @@ void func_8005E120(void) {
             break;
         }
         if (Stage_IsTimed_80097758() != 0) {
-            func_8005FCC4(0x90, 0x20, D_800EC410.unk8148);
+            Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410.unk8148);
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.unk8148);
             r = func_8005DD64();
             if (r != 0) {
@@ -120,7 +120,7 @@ void func_8005E120(void) {
             }
         }
         if (D_800F4E70.unk20 & 0x10) {
-            func_8005E4D8();
+            Hud_DrawCookies_8005E4D8();
         }
         if (D_800F4E70.unk20 & 0x20) {
             func_800816F8();

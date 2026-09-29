@@ -17,7 +17,7 @@ typedef struct {
 
 extern UnkEC410 D_800EC410;
 extern UnkF4E70 D_800F4E70;
-extern void func_8005F310(s32, s32);
+extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
 
 s32 func_8009537C(void) {
     s16 vol;
@@ -70,7 +70,7 @@ s32 func_8009537C(void) {
         return 0;
     }
     if (D_800EC410.unk818E > 0) {
-        func_8005F310(0x136, vol + 0xD0);
+        Hud_DrawMonkeyIcons_8005F310(0x136, vol + 0xD0);
     }
     return 0;
 }

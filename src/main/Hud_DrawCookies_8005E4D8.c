@@ -31,7 +31,10 @@ typedef struct {
 extern s16 D_800EC388;
 extern Pos D_800B02C0[];
 
-void func_8005E4D8(void) {
+/* The cookie (health) display: one 32x32 cookie per point of the halfword
+ * D_800EC388 at positions D_800B02C0[i], plus the arc frame at top left.
+ * D_800EC388 is the value the damage routine func_8005E720 subtracts from. */
+void Hud_DrawCookies_8005E4D8(void) {
     s32 i;
     Packet *p = D_800EC410.prim;
     u32 *ot = (u32 *)((u8 *)&D_800EC410.buf[D_800EC410.index] + 0x4000);
