@@ -58,7 +58,7 @@ extern void Minigame_Run_80011A2C(s32);
 extern void Cd_ReadFile_800112E4(s32, s32);
 extern void func_8001256C(s32);
 extern void func_80136074(s32);
-extern void func_80137694(void);
+extern void GalaxyMonkey_Main_80137694(void);
 extern void func_80010B50(u16, u16);
 extern void func_80011104(s32, u16);
 extern s32 func_800116C0(void);
@@ -114,7 +114,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         case 2:
             Cd_ReadFile_800112E4(0x1AB, 0x80136000);
             func_8001256C(0);
-            func_80137694();
+            GalaxyMonkey_Main_80137694();
             D_800EC410.unk8128 = 3;
             break;
         case 4:
