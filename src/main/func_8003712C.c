@@ -60,7 +60,7 @@ typedef struct {
 extern StructMain *D_800B4DC8_curMonkey;
 extern Slot *D_800B4DB0;
 extern Struct8 D_800AEC94[];
-extern Struct8 D_800AEA20[];
+extern Struct8 D_800AEA20_monkeyActionInfo[];
 
 extern int func_80032EA4(void);
 extern s32 func_80033764(s32 a, s32 b);
@@ -101,7 +101,7 @@ s32 func_8003712C(s16 arg0) {
         }
         if (func_800339EC() == 0) {
             D_800B4DC8_curMonkey->unk78 = cfg->unk1;
-            if (((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 2) & 1) == 0) {
+            if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 2) & 1) == 0) {
                 D_800B4DC8_curMonkey->unk96 = 0;
                 D_800B4DC8_curMonkey->unk128 = 0xC;
             }

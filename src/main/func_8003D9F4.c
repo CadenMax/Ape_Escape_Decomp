@@ -38,7 +38,7 @@ typedef struct Unk4DC8 {
 
 extern Unk4DC8 *D_800B4DC8_curMonkey;
 extern u32 D_800AEC40;
-extern UnkAEA20 D_800AEA20[];
+extern UnkAEA20 D_800AEA20_monkeyActionInfo[];
 
 extern s32 func_80033764(s32 a, s32 b);
 extern void func_80034F18(u16 arg0, VECTOR *arg1);
@@ -64,7 +64,7 @@ void func_8003D9F4(void) {
 
     temp = D_800AEC40 + D_800B4DC8_curMonkey->unk7C;
     if ((temp % 3) == 0 && func_800405E4(1) != 0) {
-        if (func_800339AC() != 0 || ((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 6) & 1) == 0) {
+        if (func_800339AC() != 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 6) & 1) == 0) {
             func_80033764(func_800356E0(), 0);
             func_80037570();
         } else {

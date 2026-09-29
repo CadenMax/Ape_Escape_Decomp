@@ -109,7 +109,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern Entry18 *D_800B4DC0;
 extern Entry88 *D_800B4DB0;
 extern Hdr *D_800B4DD4;
-extern StateInfo D_800AEA20[];
+extern StateInfo D_800AEA20_monkeyActionInfo[];
 extern Gfx D_800EC410;
 extern u32 D_800AEC40;
 extern u16 D_800AEC3A;
@@ -173,7 +173,13 @@ extern s32 func_800361D4(void);
 extern s32 func_80034A14(s16);
 extern int func_80032EA4(void);
 
-void func_800412D0(void) {
+/* AI step for D_800B4DC8_curMonkey (a near monkey). A caught monkey (state 3)
+ * only counts down +0x90 (the capture flash). Otherwise it dispatches on the
+ * current action +0x78 to behaviour routines (e.g. actions 2/3/8/9/10/12/...
+ * -> func_8003C6F4 or func_8003D9F4, 0/1/11/22/... -> func_8003DC9C,
+ * 13/16/19/58 -> func_8003F1AC). D_800AEA20_monkeyActionInfo[action] holds
+ * per-action flag bits (+4) consulted along the way. */
+void Monkey_Think_800412D0(void) {
     VECTOR v;
     MATRIX m;
     SVECTOR sv2;
@@ -187,7 +193,7 @@ void func_800412D0(void) {
     if (D_800B4DC8_curMonkey->unk174 != 0) {
         D_800B4DC8_curMonkey->unk174--;
     }
-    flag = D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 5;
+    flag = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 5;
     flag &= 1;
     D_800B4DC8_curMonkey->unk248.w &= ~0x100000;
     if (D_800B4DC8_curMonkey->unk7A == 0 || D_800B4DC8_curMonkey->unk7A == 2) {
@@ -208,7 +214,7 @@ void func_800412D0(void) {
     if (D_800B4DC8_curMonkey->unk7A == 3) {
         D_800B4DC8_curMonkey->unk90--;
     } else {
-        if ((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 2) & 1) {
+        if ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 2) & 1) {
             func_800330E8();
         }
         switch (D_800B4DC8_curMonkey->unk78) {
@@ -452,10 +458,10 @@ void func_800412D0(void) {
     if (D_800B4DC8_curMonkey->unk22C != 0) {
         D_800B4DC8_curMonkey->unk22C--;
     }
-    if (!flag && ((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 5) & 1) && !((D_800B4DC8_curMonkey->unk24C >> 1) & 1) &&
+    if (!flag && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 5) & 1) && !((D_800B4DC8_curMonkey->unk24C >> 1) & 1) &&
         !((D_800B4DC8_curMonkey->unk248.w >> 30) & 1)) {
         func_80033028();
-    } else if (flag && !((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 5) & 1)) {
+    } else if (flag && !((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 5) & 1)) {
         func_80033088();
     }
     if (D_800B4DC8_curMonkey->unkE2 != 0) {
@@ -485,7 +491,7 @@ void func_800412D0(void) {
                     goto skip;
                 }
             }
-            t = D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 & 3;
+            t = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 & 3;
             if (t == 1) {
                 func_80033240(0x40);
             } else if (t >= 2) {
@@ -526,7 +532,7 @@ skip:
     D_800B4DC8_curMonkey->unk3C = D_800B4DC8_curMonkey->unk60;
     if (((D_800B4DC8_curMonkey->unk248.h[1] & 3) == 1 || (D_800B4DC8_curMonkey->unk248.h[1] & 3) == 2) && D_800B4DC8_curMonkey->unkF0 <= 0) {
         D_800B4DC8_curMonkey->unkF0++;
-    } else if (D_800B4DC8_curMonkey->unk79 == 0 && ((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 6) & 1) && func_800361D4()) {
+    } else if (D_800B4DC8_curMonkey->unk79 == 0 && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 6) & 1) && func_800361D4()) {
         if (!func_80034A14(D_800B4DC8_curMonkey->unkF4) ||
             ((D_800B4DC0[D_800B4DC8_curMonkey->unkF4].unk0 & 4) && D_800B4DC8_curMonkey->unk22C == 0) ||
             ((D_800B4DC0[D_800B4DC8_curMonkey->unkF4].unk0 & 8) && !func_80033A0C() &&
@@ -542,7 +548,7 @@ skip:
         D_800B4DC8_curMonkey->unk248.w &= ~0x80000;
     }
     D_800B4DC8_curMonkey->unk5E = func_80032EA4();
-    if (((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 4) & 1) && !func_80033A0C()) {
+    if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 4) & 1) && !func_80033A0C()) {
         D_800B4DC8_curMonkey->unk46 = -0x100;
     } else {
         D_800B4DC8_curMonkey->unk46 = 0x100;

@@ -18,7 +18,7 @@ typedef struct Player {
 } Player;
 
 extern Player *D_800B4DC8_curMonkey;
-extern AnimEntry D_800AEA20[];
+extern AnimEntry D_800AEA20_monkeyActionInfo[];
 extern int func_80032EA4(void);
 
 void func_800331D0(void) {
@@ -28,7 +28,7 @@ void func_800331D0(void) {
     idx = func_80032EA4();
     p = D_800B4DC8_curMonkey;
     p->unk5C = p->unk16C[idx].unk0;
-    if (((D_800AEA20[p->unk78].unk4 >> 2) & 1) == 0) {
+    if (((D_800AEA20_monkeyActionInfo[p->unk78].unk4 >> 2) & 1) == 0) {
         p->unk96 = 0;
     }
 }

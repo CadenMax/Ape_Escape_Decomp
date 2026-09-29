@@ -38,7 +38,7 @@ extern Monkey D_800E55C0_monkeys[];
 
 extern s32 func_80033A0C(void);
 extern s32 func_80033CA0(void);
-extern void func_800424F4(void);
+extern void Monkeys_ThinkNear_800424F4(void);
 extern void Monkeys_UpdateNear_80042B88(void);
 extern void func_8003A354(void);
 extern void func_800337E4(void);
@@ -71,7 +71,7 @@ s32 Monkeys_Update_80042E38(void) {
     }
     if (D_800B4DB4 == 0 && D_800EC410.unk818C > 0) {
         if (!(D_800EC410.unk8100 & 2)) {
-            func_800424F4();
+            Monkeys_ThinkNear_800424F4();
         }
         Monkeys_UpdateNear_80042B88();
         func_8003A354();

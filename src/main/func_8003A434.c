@@ -115,7 +115,7 @@ extern s16 D_800B4DD8;
 extern s16 D_800AEC48;
 extern Tbl *D_800B4DCC;
 extern Entry18 *D_800B4DC0;
-extern Unk8 D_800AEA20[];
+extern Unk8 D_800AEA20_monkeyActionInfo[];
 
 extern u16 func_80032E50(void);
 extern void func_80033028(void);
@@ -217,7 +217,7 @@ void func_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     D_800B4DC8_curMonkey->unk30 = 0;
     D_800B4DC8_curMonkey->unk34 = 0;
     D_800B4DC8_curMonkey->unk38 = 0;
-    if (((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 4) & 1) && func_80033A0C() == 0) {
+    if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 4) & 1) && func_80033A0C() == 0) {
         D_800B4DC8_curMonkey->unk46 = -0x100;
     } else {
         D_800B4DC8_curMonkey->unk46 = 0x100;

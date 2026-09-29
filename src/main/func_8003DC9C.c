@@ -102,7 +102,7 @@ typedef struct {
 extern Player *D_800B4DC8_curMonkey;
 extern Surface *D_800B4DC0;
 extern Zone *D_800B4DB0;
-extern StateInfo D_800AEA20[];
+extern StateInfo D_800AEA20_monkeyActionInfo[];
 extern u32 D_800AEC40;
 extern s32 D_800AEC3C;
 extern Gfx D_800EC410;
@@ -139,7 +139,7 @@ extern s32 func_80034A14(s16 index);
 extern void func_800378E0(void);
 extern void func_8003CC5C(s32);
 
-#define FLAG3(st) ((D_800AEA20[st].unk4 >> 3) & 1)
+#define FLAG3(st) ((D_800AEA20_monkeyActionInfo[st].unk4 >> 3) & 1)
 
 void func_8003DC9C(void) {
     VECTOR sp10;
@@ -335,7 +335,7 @@ void func_8003DC9C(void) {
         }
         st4 = D_800B4DC8_curMonkey->unk78;
         if (st4 == 1 && (D_800AEC40 + D_800B4DC8_curMonkey->unk7C) % 3 == 0 && func_800405E4(1) != 0) {
-            if (func_800339AC() != 0 || !((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 6) & 1)) {
+            if (func_800339AC() != 0 || !((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 6) & 1)) {
                 func_80033764(func_800356E0(), 0);
                 func_80037570();
             } else {

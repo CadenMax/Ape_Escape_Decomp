@@ -41,7 +41,7 @@ typedef struct {
 
 extern UnkB4DC8 *D_800B4DC8_curMonkey;
 extern UnkB4DB0 *D_800B4DB0;
-extern UnkAEA20 D_800AEA20[];
+extern UnkAEA20 D_800AEA20_monkeyActionInfo[];
 
 extern void func_800331D0(void);
 extern s32 func_80033240(s32 a);
@@ -78,7 +78,7 @@ void func_80037928(void) {
     }
     D_800B4DC8_curMonkey->unk79 = 0;
     p = D_800B4DC8_curMonkey;
-    if (((D_800AEA20[p->unk78].unk4 >> 3) & 1) && p->unk222 > 0) {
+    if (((D_800AEA20_monkeyActionInfo[p->unk78].unk4 >> 3) & 1) && p->unk222 > 0) {
         func_800331D0();
     } else if (func_80036CF0() == 0) {
         p = D_800B4DC8_curMonkey;

@@ -25,14 +25,14 @@ typedef struct Struct4DC8 {
 } Struct4DC8;
 
 extern Struct4DC8 *D_800B4DC8_curMonkey;
-extern StructAEA20 D_800AEA20[];
+extern StructAEA20 D_800AEA20_monkeyActionInfo[];
 extern int func_80032EA4(void);
 
 s32 func_80033A5C(void) {
     Struct4DC8 *p;
 
     p = D_800B4DC8_curMonkey;
-    if (((D_800AEA20[p->unk78].unk4 >> 2) & 1) != 0) {
+    if (((D_800AEA20_monkeyActionInfo[p->unk78].unk4 >> 2) & 1) != 0) {
         return D_800B4DC8_curMonkey->unk5C <= D_800B4DC8_curMonkey->unk16C[func_80032EA4()].unk2;
     }
     return p->unk96 <= (s32)p->unk128;

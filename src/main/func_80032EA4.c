@@ -22,7 +22,7 @@ typedef struct StructAEA20 {
 
 extern Struct4DC8 *D_800B4DC8_curMonkey;
 extern Struct4DB0 *D_800B4DB0;
-extern StructAEA20 D_800AEA20[];
+extern StructAEA20 D_800AEA20_monkeyActionInfo[];
 
 s32 func_80032EA4(void) {
     Struct4DC8 *p;
@@ -35,5 +35,5 @@ s32 func_80032EA4(void) {
     if ((p->unk78 >= 0x32) && (p->unk78 <= 0x34)) {
         return p->unk242;
     }
-    return D_800AEA20[p->unk78].unk0;
+    return D_800AEA20_monkeyActionInfo[p->unk78].unk0;
 }

@@ -34,7 +34,7 @@ typedef struct UnkEC410 {
 } UnkEC410;
 
 extern UnkB4DC8 *D_800B4DC8_curMonkey;
-extern UnkAEA20 D_800AEA20[];
+extern UnkAEA20 D_800AEA20_monkeyActionInfo[];
 extern UnkEC410 D_800EC410;
 
 extern void func_800331D0(void);
@@ -79,7 +79,7 @@ void func_80037570(void) {
         func_800331D0();
     } else if (((D_800B4DC8_curMonkey->unk248.w >> 26) & 1) && cond != 0) {
         func_80033240(0xB);
-    } else if (((D_800AEA20[D_800B4DC8_curMonkey->unk78].unk4 >> 3) & 1) &&
+    } else if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 3) & 1) &&
                D_800B4DC8_curMonkey->unk222 > 0) {
         func_800331D0();
     } else {
