@@ -71,7 +71,7 @@ extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800EC410 D_800EC410;
 extern Actor *D_800B4E00;
 
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80048D30(Actor *, u16 *, s32);
 extern void func_8004B5B0(s32, Actor *);
 extern void func_80047578(Actor *, s32, s32, s32);
@@ -116,7 +116,7 @@ void func_8004ACA4(Actor *actor) {
         rot += 0x18;
     }
 
-    func_8004639C(&sp10);
+    Matrix_Identity_8004639C(&sp10);
     func_800308B0(rot, &sp10);
     func_800300D0(&sp10, &D_800EC2A0_player.unk60, &D_800EC2A0_player.unk60);
     func_80030200(&D_800EC2A0_player.unk60, &D_800EC2A0_player.unk60);

@@ -108,7 +108,7 @@ extern void func_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void func_80015524(Obj *, s32);
 extern void func_80016A80(Obj *);
 extern void func_80017CF4(void *, MATRIX *, void *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_800161E0(void *, MATRIX *, MATRIX *);
 extern void func_80069918(s32, SVECTOR *);
@@ -217,7 +217,7 @@ void func_801428E4(void) {
         func_80015524(a, 3);
         func_80016A80(a);
         func_80017CF4(D_800EC410.unk8 + 0x80, &D_800E7DC0, a);
-        func_8004639C(&m);
+        Matrix_Identity_8004639C(&m);
         m.t[2] = 0x20;
         m.t[1] = -0xC8;
         func_8002FF70(&D_800E9D20, &m, &m);

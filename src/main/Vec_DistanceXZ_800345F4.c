@@ -4,7 +4,10 @@ extern void func_800A3820(void *, int, int);
 extern void func_800144B8(VECTOR *a, VECTOR *b);
 extern void func_800303E0(int);
 
-void func_800345F4(VECTOR *a, SVECTOR *b) {
+/* Horizontal (XZ-plane) distance from a VECTOR to an SVECTOR; declared void in
+ * this matched source but the result is left in v0 and used by callers (e.g.
+ * Monkey_SelectLOD with the camera eye). */
+void Vec_DistanceXZ_800345F4(VECTOR *a, SVECTOR *b) {
     VECTOR sp10;
     VECTOR sp20;
 

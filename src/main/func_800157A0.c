@@ -54,7 +54,7 @@ extern MATRIX D_800E7980_viewMatrix;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 
 void func_800157A0(Model *arg0, s32 flags) {
@@ -88,7 +88,7 @@ void func_800157A0(Model *arg0, s32 flags) {
             k++;
             d++;
         } else {
-            func_8004639C(&m[i + 1]);
+            Matrix_Identity_8004639C(&m[i + 1]);
         }
         if (k->bone == i + 1 && k->type == 2) {
             m[i + 1].t[0] = d->x;

@@ -130,7 +130,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
 extern u8 D_800E7DC0[];
 extern DrawBuf D_800EC490[];
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_80014824(Model *, void *);
 extern void func_80015524(Body *, s32);
@@ -157,7 +157,7 @@ void func_80136744(void) {
         m = mb;
         func_8005DF78();
         func_8008C470();
-        func_8004639C(&D_800E7980_viewMatrix);
+        Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
         func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         for (x = -0xFA; i < 2; i++) {
             f = 0;

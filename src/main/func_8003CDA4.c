@@ -85,7 +85,7 @@ extern void func_800350A0(s16);
 extern void func_80034854(void);
 extern void func_8003B9E0(void);
 extern void func_80038FF8(void);
-extern s32 func_800346A4(s32 *, s32 *);
+extern s32 Vec_Distance_800346A4(s32 *, s32 *);
 extern void func_800881A8(s32, s32);
 extern void func_8003B094(s16, s16);
 extern s32 func_80033A0C(void);
@@ -150,7 +150,7 @@ void func_8003CDA4(void) {
         func_80034854();
         func_8003B9E0();
         func_80038FF8();
-        if (func_800346A4(&D_800B4DC8_curMonkey->unkBC, &D_800B4DC8_curMonkey->unk24) < D_800B4DC8_curMonkey->unk220) {
+        if (Vec_Distance_800346A4(&D_800B4DC8_curMonkey->unkBC, &D_800B4DC8_curMonkey->unk24) < D_800B4DC8_curMonkey->unk220) {
             func_800881A8(0x6050, D_800B4DC8_curMonkey->unk15C);
             func_8003B094(1, 1);
             if (func_80033A0C() != 0) {

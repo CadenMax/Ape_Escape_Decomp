@@ -27,7 +27,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void func_8006974C(s32, s16 *, void *, s32);
 extern void func_800702E4(s16 *, void *, s32, s32, s32);
 extern void func_8013D9DC(void);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FCE0(s16 *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8001610C(void *, MATRIX *, void *);
@@ -65,7 +65,7 @@ void func_80142A48(void) {
             p->rot[0] += p->rotvel[0];
             p->rot[1] += p->rotvel[1];
             p->rot[2] += p->rotvel[2];
-            func_8004639C(&m);
+            Matrix_Identity_8004639C(&m);
             func_8002FCE0(p->rot, &m);
             m.t[0] = p->pos[0];
             m.t[1] = p->pos[1];

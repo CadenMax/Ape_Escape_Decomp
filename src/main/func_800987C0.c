@@ -93,7 +93,7 @@ extern Player D_800EC2A0_player;
 
 extern void func_80098EAC(void);
 extern void func_80088144(s32, s32);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern s32 func_8007CAA8(s32);
 extern s16 func_800879B8(s32, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -177,7 +177,7 @@ void func_800987C0(void) {
             func_80088144(0x2D, f->unk22);
             f->unk22 = -1;
         }
-        func_8004639C(&sc->m);
+        Matrix_Identity_8004639C(&sc->m);
         f->unk6 = 0;
         if (func_8007CAA8(4)) {
             f->unk18 = (D_800E53E0.unk19C * sc->unk66) >> 13;

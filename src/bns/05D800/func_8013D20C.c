@@ -33,7 +33,7 @@ extern Unk800EC2A0 D_800EC2A0_player;
 extern void func_8004B914(MyActor *, s32, UVec *);
 extern void func_80047578(MyActor *, s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_80047484(MyActor *, s32, s32, s32);
@@ -53,7 +53,7 @@ void func_8013D20C(MyActor *arg0) {
     vec.vx = sp[2].vz - pos.vz;
     vec.vz = pos.vx - sp[2].vx;
     func_80030200(&vec, &vec);
-    func_8004639C(&mtx);
+    Matrix_Identity_8004639C(&mtx);
     func_800308B0(0x5B, &mtx);
     func_800300D0(&mtx, &vec, &vec);
     r = 0x514;

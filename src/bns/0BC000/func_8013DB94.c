@@ -40,7 +40,7 @@ extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
 extern void func_8001486C(SVECTOR *, MATRIX *);
 extern void func_80030E80(MATRIX *, void *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_800A3820(void *, s32, s32);
@@ -76,7 +76,7 @@ s32 func_8013DB94(Actor *arg0, void *arg1, s32 arg2) {
     func_8001486C(&arg0->unk60, arg0->unk14);
     func_80030E80(arg0->unk14, arg1);
     if (D_80142320.unk8 != 0) {
-        func_8004639C(&m);
+        Matrix_Identity_8004639C(&m);
         func_800308B0(0x71, &m);
         func_800300D0(&m, &arg0->unk60, &arg0->unk60);
         if (D_80142320.unk9 == 0) {

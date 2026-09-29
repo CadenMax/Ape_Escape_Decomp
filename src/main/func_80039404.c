@@ -28,7 +28,7 @@ typedef struct {
 extern Unk800B4DC8 *D_800B4DC8_curMonkey;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800E7980_viewMatrix[];
-extern s32 func_800345F4(void *, void *);
+extern s32 Vec_DistanceXZ_800345F4(void *, void *);
 extern void func_8002FB20(void *);
 extern void func_8002FB50(void *);
 extern s32 func_80031350(Vec3s16 *, Out *, s32 *, s32 *);
@@ -46,7 +46,7 @@ s32 func_80039404(void) {
     if (t == 0 || t == 2) {
         return 1;
     }
-    if (func_800345F4(&D_800B4DC8_curMonkey->unk24, D_800F4670_cameraEye) >= 0x1771) {
+    if (Vec_DistanceXZ_800345F4(&D_800B4DC8_curMonkey->unk24, D_800F4670_cameraEye) >= 0x1771) {
         return 1;
     }
     func_8002FB20(D_800E7980_viewMatrix);

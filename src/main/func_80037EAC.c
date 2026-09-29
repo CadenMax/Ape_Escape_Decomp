@@ -24,7 +24,7 @@ extern UnkB4DC0 *D_800B4DC0;
 extern s32 func_8003B8A0(s16, s16, s32 *);
 extern s32 func_800335F0(s32);
 extern void func_80034F18(u16, VECTOR *);
-extern s32 func_800346A4(VECTOR *, VECTOR *);
+extern s32 Vec_Distance_800346A4(VECTOR *, VECTOR *);
 extern s32 func_80052C6C(s16);
 
 s32 func_80037EAC(s16 arg0, s32 arg1) {
@@ -41,7 +41,7 @@ s32 func_80037EAC(s16 arg0, s32 arg1) {
           sp20.vy = D_800B4DC8_curMonkey->unk28,
           sp20.vz = D_800B4DC8_curMonkey->unk2C,
           func_80034F18((u16)arg1, &sp10),
-          sp30 < func_800346A4(&sp20, &sp10)))) {
+          sp30 < Vec_Distance_800346A4(&sp20, &sp10)))) {
         return 0;
     }
     if ((flags & 0x1000) && D_800B4DC8_curMonkey->unk7C != sp30) {

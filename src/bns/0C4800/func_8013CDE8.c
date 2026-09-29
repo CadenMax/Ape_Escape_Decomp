@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern void func_8004639C(MATRIX *m);
+extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void func_80030E80(MATRIX *m, VECTOR *v);
 extern void func_8002FF70(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 extern void func_8001610C(void *a, MATRIX *m, void *c);
@@ -21,7 +21,7 @@ void func_8013CDE8(void) {
     s32 t;
 
     if ((u32)D_800EC410[0] < 0x781) {
-        func_8004639C(&sp10);
+        Matrix_Identity_8004639C(&sp10);
         sp10.t[0] = -0x30;
         t = D_800EC410[0];
         if ((u32)t < 0x680) {
@@ -38,7 +38,7 @@ void func_8013CDE8(void) {
         func_8001610C(D_80140260, &sp10, D_800E7DC0);
         func_80017F1C(D_800EC410[2] + 0x100, D_800E7DC0, D_80140260, 0);
 
-        func_8004639C(&sp30);
+        Matrix_Identity_8004639C(&sp30);
         sp60.vz = 0;
         sp60.vx = D_8013FC38[0x23] * 4;
         sp60.vy = -(D_8013FC38[0x22] * 4);
@@ -48,7 +48,7 @@ void func_8013CDE8(void) {
         func_8001610C(D_80140260 - 0x20, &sp30, D_800E7DC0);
         func_80017F1C(D_800EC410[2], D_800E7DC0, D_80140260 - 0x20, 0);
 
-        func_8004639C(&sp10);
+        Matrix_Identity_8004639C(&sp10);
         sp10.t[0] = 0x30;
         t = D_800EC410[0];
         if ((u32)t < 0x680) {
@@ -65,7 +65,7 @@ void func_8013CDE8(void) {
         func_8001610C(D_80140260, &sp10, D_800E7DC0);
         func_80017F1C(D_800EC410[2] + 0x100, D_800E7DC0, D_80140260, 0);
 
-        func_8004639C(&sp30);
+        Matrix_Identity_8004639C(&sp30);
         sp60.vz = 0;
         sp60.vx = D_8013FC38[0x21] * 4;
         sp60.vy = -(D_8013FC38[0x20] * 4);

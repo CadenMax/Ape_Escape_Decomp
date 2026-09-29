@@ -87,7 +87,7 @@ extern void func_8006E614(SVECTOR *, s32, s32, s32);
 extern void func_80070BD0(SVECTOR *, s32, s32, s32);
 extern s32 func_80140020(void);
 extern void func_80069918(s32, SVECTOR *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_800721D0(s32);
@@ -292,7 +292,7 @@ void func_80140FFC(void) {
         } else {
             ang = 0x71;
         }
-        func_8004639C(&m);
+        Matrix_Identity_8004639C(&m);
         func_800308B0(ang, &m);
         func_800300D0(&m, &v20, &o->unk60);
         func_80030200(&o->unk60, &o->unk60);

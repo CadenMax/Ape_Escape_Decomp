@@ -32,7 +32,7 @@ extern u8 D_800E7DC0[];
 
 extern void func_801368E8(SVECTOR *, SVECTOR *);
 extern void func_8002FB10(s32);
-extern void func_8004639C(Mat *);
+extern void Matrix_Identity_8004639C(Mat *);
 extern void func_80030710(s32, Mat *);
 extern void func_800308B0(s32, Mat *);
 extern void func_80030A50(s32, Mat *);
@@ -55,7 +55,7 @@ s32 func_80138978(void) {
     a.vx = 0;
     func_801368E8(&a, &b);
     func_8002FB10(0xA4);
-    func_8004639C(&m);
+    Matrix_Identity_8004639C(&m);
     func_80030710(D_801391C0 / 8, &m);
     func_800308B0(D_801391C0 / 8, &m);
     func_80030A50(D_801391C0 / 8, &m);

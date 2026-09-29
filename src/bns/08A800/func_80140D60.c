@@ -123,7 +123,7 @@ extern s32 func_8002FC40(s32);
 extern void func_80140A18(Obj *);
 extern u32 func_800303E0(s32);
 extern void func_8013F1B4(SVECTOR *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_8013EBC8(void);
@@ -821,7 +821,7 @@ void func_80140D60(void) {
             m = (MATRIX *)(sc + 3);
             tc = (o->unk60.vz * v58.vx - o->unk60.vx * v58.vz) >> 12;
             a = o->unkA8;
-            func_8004639C(m);
+            Matrix_Identity_8004639C(m);
             if (tc < 0) {
                 a = -a;
             }

@@ -106,7 +106,7 @@ extern void func_800308B0(s32, MATRIX *);
 extern void func_80015524(Obj *, s32);
 extern void func_80016A80(Obj *);
 extern void func_80017CF4(void *, s32 *, Obj *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800669FC(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007B3D4(s32);
@@ -279,7 +279,7 @@ void func_801433F0(void) {
                 a->unk8D = 0;
             }
         }
-        func_8004639C(&m);
+        Matrix_Identity_8004639C(&m);
         func_800308B0(dx, &m);
         func_800300D0(&m, &D_800EC2A0_player.unk60, &D_800EC2A0_player.unk60);
         D_800EC2A0_player.unk108 += (D_800EC2A0_player.unk60.vx * dz) >> 2;

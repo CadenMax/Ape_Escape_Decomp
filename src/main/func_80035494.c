@@ -54,7 +54,7 @@ extern Unk4DC0 *D_800B4DC0;
 
 extern void func_80034F18(u16 arg0, UVec *arg1);
 extern s32 func_8003475C(VECTOR *, VECTOR *);
-extern s32 func_800346A4(VECTOR *, VECTOR *);
+extern s32 Vec_Distance_800346A4(VECTOR *, VECTOR *);
 
 void func_80035494(void) {
     VECTOR sp10;
@@ -77,5 +77,5 @@ void func_80035494(void) {
         }
     }
     D_800B4DC8_curMonkey->unk214 = func_8003475C(&sp20, &D_800B4DC8_curMonkey->unkBC);
-    D_800B4DC8_curMonkey->unk218 = func_800346A4(&sp20, &D_800B4DC8_curMonkey->unkBC);
+    D_800B4DC8_curMonkey->unk218 = Vec_Distance_800346A4(&sp20, &D_800B4DC8_curMonkey->unkBC);
 }

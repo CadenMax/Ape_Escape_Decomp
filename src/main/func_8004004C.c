@@ -26,7 +26,7 @@ extern s16 D_800B4DD8;
 extern s32 func_80033A5C(void);
 extern s32 func_8003388C(s16, s16);
 extern void func_80034F18(u16, Vec3i *);
-extern u16 func_800346A4(s32 *, Vec3i *);
+extern u16 Vec_Distance_800346A4(s32 *, Vec3i *);
 extern void func_800350A0(s16);
 extern void func_8003B694(s16, s16);
 extern s32 func_80040DB0(s16);
@@ -44,7 +44,7 @@ void func_8004004C(void) {
         for (i = 0; i < D_800B4DD8; i++) {
             if (D_800B4DC0[i].unk0 & 0x2000) {
                 func_80034F18(i, &pos);
-                d = func_800346A4(&D_800B4DC8_curMonkey->unk24, &pos);
+                d = Vec_Distance_800346A4(&D_800B4DC8_curMonkey->unk24, &pos);
                 if (min > d) {
                     best = i;
                     min = d;

@@ -83,7 +83,7 @@ extern void func_80064268(s32);
 extern void func_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007CD6C(s32);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8007CB40(MATRIX *, s32, s32);
 extern Eff *func_80072280(void);
@@ -209,7 +209,7 @@ void func_8007A574(void) {
     func_8007CD6C(1);
     mm = &sc->m;
     if ((D_800EC310 & 0xF0) == 0x80) {
-        func_8004639C(mm);
+        Matrix_Identity_8004639C(mm);
         sc->m.t[2] = -0x30;
         sc->m.t[1] = 0x20;
         func_8002FF70(&D_800F4810, mm, mm);

@@ -45,7 +45,7 @@ extern void func_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
 extern void func_8002FB20(s32);
 extern void func_8002FB50(s32);
 extern void func_80031250(s32, SVECTOR *, SVECTOR *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030A50(s32, MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -70,7 +70,7 @@ void func_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 arg3) {
     func_8002FB20(arg1);
     func_8002FB50(arg1);
     func_80031250(D_800EC140.unkC + 0x140, &sp10, &sp58);
-    func_8004639C(&sp18);
+    Matrix_Identity_8004639C(&sp18);
     sp18.t[0] = 4;
     sp18.t[1] = 0x80;
     sp18.t[2] = 4;
@@ -79,7 +79,7 @@ void func_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 arg3) {
     func_8002FF70(arg0, &sp18, &sp18);
     func_800161E0(&D_800EC140.unk10[13], (UnkE9D20 *)&sp18, D_800E7DC0);
     func_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[13]);
-    func_8004639C(&sp18);
+    Matrix_Identity_8004639C(&sp18);
     sp18.t[0] = 4;
     sp18.t[1] = 0x80;
     sp18.t[2] = -0x40;

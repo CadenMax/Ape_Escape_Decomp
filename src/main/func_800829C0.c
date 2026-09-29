@@ -22,7 +22,7 @@ extern SVECTOR D_800E7DC0;
 extern s32 D_800F4DC0;
 extern s32 D_800AF180;
 
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
@@ -40,7 +40,7 @@ void func_800829C0(s32 x, s32 y) {
     mdl = &D_800F4DC0;
 
     gte_ldOFXY(x << 16, y << 16);
-    func_8004639C(&m);
+    Matrix_Identity_8004639C(&m);
     m.t[0] = 0;
     m.t[1] = 0;
     m.t[2] = 0x800;

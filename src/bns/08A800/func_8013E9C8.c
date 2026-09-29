@@ -27,7 +27,7 @@ typedef struct {
 
 extern Actor D_80143D70;
 extern MATRIX D_800E9F80[2];
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030710(void *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_80014770(s32, MATRIX *);
@@ -69,7 +69,7 @@ s32 func_8013E9C8(Actor *arg0, void *arg1, s32 arg2, s32 arg3) {
         func_800157A0(arg0, 3);
     } else {
         Actor *other = &D_80143D70;
-        func_8004639C((MATRIX *)0x1F800018);
+        Matrix_Identity_8004639C((MATRIX *)0x1F800018);
         func_80030710(other->unkA4, (MATRIX *)0x1F800018);
         func_8001486C(&arg0->unk60, arg0->unk14);
         func_8002FF70(arg0->unk14, (MATRIX *)0x1F800018, arg0->unk14);

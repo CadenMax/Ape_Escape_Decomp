@@ -26,7 +26,7 @@ extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800E7DC0[];
 extern void *D_800EC418;
 
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80014770(s32, MATRIX *);
 extern void func_8002FF70(u8 *, MATRIX *, MATRIX *);
 extern void func_800161E0(UnkF4 *, MATRIX *, u8 *);
@@ -38,7 +38,7 @@ void func_80139304(s32 arg0, UnkArg *arg1) {
     UnkF4 *ptr;
     u8 *var_s0;
 
-    func_8004639C(&sp10);
+    Matrix_Identity_8004639C(&sp10);
     sp10.t[0] = arg1->unk4;
     sp10.t[1] = arg1->unk6;
     sp10.t[2] = arg1->unk8;

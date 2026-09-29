@@ -127,7 +127,7 @@ extern void func_8008C0FC(void);
 extern void func_8008C138(s32);
 extern s32 func_80010CA4(s32);
 extern s32 func_80010CC0(s32);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8007B018(void);
 extern void func_80069148(void *);
 extern void func_800433A0(void *);
@@ -228,11 +228,11 @@ s32 func_80031B80(s32 level, s32 arg1) {
     D_800EC410.unk8270 = 0;
     D_800F4E90[0] = 0x32;
     for (i = 0; i < 32; i++) {
-        func_8004639C(&D_800E9D20[i]);
-        func_8004639C(&D_800F47F0[i]);
+        Matrix_Identity_8004639C(&D_800E9D20[i]);
+        Matrix_Identity_8004639C(&D_800F47F0[i]);
     }
-    func_8004639C(&D_800E7980_viewMatrix);
-    func_8004639C(&D_800EC3F0);
+    Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
+    Matrix_Identity_8004639C(&D_800EC3F0);
     func_8007B018();
     func_80069148(0);
     func_800433A0(0);

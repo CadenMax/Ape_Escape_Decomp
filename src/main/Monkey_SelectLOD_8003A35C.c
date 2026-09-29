@@ -21,7 +21,7 @@ extern u8 D_800E69C8;
 extern u8 D_800F4670_cameraEye[];
 
 extern void func_80015AE0(void *, s32);
-extern s32 func_800345F4(void *, void *);
+extern s32 Vec_DistanceXZ_800345F4(void *, void *);
 
 /* Level of detail for D_800B4DC8_curMonkey: distance to the camera position
  * D_800F4670_cameraEye < 1000 -> 0, < 2000 -> 1, else 2 (0 whenever D_800E69C8 == 1);
@@ -40,7 +40,7 @@ void Monkey_SelectLOD_8003A35C(void) {
         mode = 3;
         D_800B4DC8_curMonkey->unk46 = 0x100;
     } else {
-        temp = func_800345F4(D_800B4DC8_curMonkey->unk24, D_800F4670_cameraEye);
+        temp = Vec_DistanceXZ_800345F4(D_800B4DC8_curMonkey->unk24, D_800F4670_cameraEye);
         if ((D_800E69C8 == 1) || (temp < 0x3E8)) {
             mode = 0;
         } else if (temp < 0x7D0) {

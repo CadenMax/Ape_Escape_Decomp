@@ -5,7 +5,7 @@ typedef struct {
     s32 unk4;
 } Unk800F5150;
 
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, void *, SVECTOR *);
 extern s32 func_80085324(s32, void *, s32, s32);
@@ -28,7 +28,7 @@ s32 func_80085700(s32 arg0, void *arg1, s32 arg2) {
     var_s1 = D_800F5150;
     var_s0 = D_800B2A20;
     do {
-        func_8004639C(&sp10);
+        Matrix_Identity_8004639C(&sp10);
         func_800308B0(*var_s0, &sp10);
         var_s0++;
         i++;

@@ -54,7 +54,7 @@ extern Gfx D_800EC410;
 extern UnkEC060 D_800EC060;
 extern s32 D_800E7DC0;
 
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 extern void func_800161E0(Model *, MATRIX *, void *);
@@ -73,7 +73,7 @@ void func_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale) {
     u32 *src;
 
     p = m->unk8;
-    func_8004639C(&mt);
+    Matrix_Identity_8004639C(&mt);
     mt.t[0] = pos->vx - 0xC0;
     mt.t[1] = pos->vy - 0x80;
     mt.t[2] = pos->vz;

@@ -27,7 +27,7 @@ extern s32 D_800E7DC0;
 
 extern void func_80030710(s32, MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8007CB40(MATRIX *, s32, s32);
@@ -79,7 +79,7 @@ void func_801380D4(void) {
         func_80017CF4(elem, &D_800E7DC0, &D_800EC190[4]);
         return;
     case 5:
-        func_8004639C(&m2);
+        Matrix_Identity_8004639C(&m2);
         m2.t[1] = -0xC8;
         v.vx = 0x400;
         v.vy = 0;

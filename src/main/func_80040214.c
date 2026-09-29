@@ -29,7 +29,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern void func_800154FC(Obj *, SVECTOR *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
-extern s32 func_800345F4(s32 *, SVECTOR *);
+extern s32 Vec_DistanceXZ_800345F4(s32 *, SVECTOR *);
 extern s32 func_800303E0(s32);
 extern s32 func_80043420(s32, s32, s32);
 
@@ -72,7 +72,7 @@ s32 func_80040214(s32 mode) {
     }
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    dist = func_800345F4(&D_800B4DC8_curMonkey->unk24, &tp);
+    dist = Vec_DistanceXZ_800345F4(&D_800B4DC8_curMonkey->unk24, &tp);
     if (dist == 0) {
         return 1;
     }

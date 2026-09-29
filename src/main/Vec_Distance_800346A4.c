@@ -4,7 +4,9 @@ extern void func_800A3820(void *, s32, s32);
 extern void func_800144B8(VECTOR *a, VECTOR *b);
 extern s32 func_800303E0(s32);
 
-s32 func_800346A4(VECTOR *a, VECTOR *b) {
+/* Straight-line distance between two VECTORs (Monkeys_SelectNearest uses it for
+ * monkey-to-Spike distance). */
+s32 Vec_Distance_800346A4(VECTOR *a, VECTOR *b) {
     VECTOR sp10;
     VECTOR sp20;
 

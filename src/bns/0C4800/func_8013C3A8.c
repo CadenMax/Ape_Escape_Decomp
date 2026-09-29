@@ -25,7 +25,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 
 extern void func_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, int);
-extern void func_8004639C(Scratch *);
+extern void Matrix_Identity_8004639C(Scratch *);
 extern void func_80030A50(s32, Scratch *);
 extern void func_80031490(MATRIX *, Scratch *);
 extern void func_800305D0(MATRIX *, VECTOR *);
@@ -51,7 +51,7 @@ void func_8013C3A8(Obj *arg0) {
     sc->scale.vy = 0;
     sc->scale.vz = 0x1000;
     func_80014AA4(&sc->rot, &sc->scale, &D_800E9D20, 0);
-    func_8004639C(sc);
+    Matrix_Identity_8004639C(sc);
     func_80030A50(D_800EC410 * 32, sc);
     func_80031490(&D_800E9D20, sc);
     D_800E9D20.t[0] = arg0->unk24;

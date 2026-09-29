@@ -22,7 +22,7 @@ typedef struct StructF51E0 {
     s16 unk10;
 } StructF51E0;
 
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 extern void func_8002FB20(MATRIX *);
@@ -47,7 +47,7 @@ void func_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
     s32 temp;
     s32 val;
 
-    func_8004639C(&m1);
+    Matrix_Identity_8004639C(&m1);
     m1.t[1] = -0x10;
     m1.t[2] = -0x40;
     func_8002FF70(arg0, &m1, &m1);

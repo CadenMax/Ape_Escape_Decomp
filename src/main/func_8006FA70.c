@@ -65,7 +65,7 @@ typedef struct {
 
 extern GfxCtx D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030710(s32, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
@@ -89,7 +89,7 @@ void func_8006FA70(Ring *t) {
     u32 clut;
     u32 v2;
 
-    func_8004639C(&scr->m);
+    Matrix_Identity_8004639C(&scr->m);
     func_80030710(t->angle, &scr->m);
     func_8002FF70(&t->m, &scr->m, &scr->m);
     scr->m.t[0] = t->x;

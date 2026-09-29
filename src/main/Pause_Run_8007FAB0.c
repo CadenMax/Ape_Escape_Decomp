@@ -123,7 +123,7 @@ extern void func_80030710(s32, MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_80030A50(s32, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80046BE4(void);
 extern void func_8005DD48(void);
 extern void func_8005DD58(void);
@@ -429,7 +429,7 @@ s32 Pause_Run_8007FAB0(void) {
                 s32 col;
                 s32 row;
                 Help *hp;
-                func_8004639C(&m);
+                Matrix_Identity_8004639C(&m);
                 col = (i % 4) * 3;
                 row = (i / 4) * 3;
                 m.t[0] = col * 32 - 0x100;
@@ -534,7 +534,7 @@ s32 Pause_Run_8007FAB0(void) {
                         func_80017CF4(ot, D_800E7DC0, &D_800EC190[4]);
                         break;
                     case 5:
-                        func_8004639C(&m3);
+                        Matrix_Identity_8004639C(&m3);
                         m3.t[1] = -0xC8;
                         r.vx = 0x400;
                         r.vy = 0;

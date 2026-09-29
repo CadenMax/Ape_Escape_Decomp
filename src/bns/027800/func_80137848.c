@@ -25,7 +25,7 @@ extern Ctrl D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 
-extern void func_8004639C(MATRIX *m);
+extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void func_80030BF0(void *a, MATRIX *m);
 extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *c);
 extern void func_800161E0(void *a, MATRIX *m, MATRIX *n);
@@ -41,7 +41,7 @@ void func_80137848(SVECTOR *pos, void *arg1, void *arg2) {
     sp->unk_3F4 = 1;
     sp->unk_3C6 = 0;
     sp->unk_3C4 = 0;
-    func_8004639C(&m);
+    Matrix_Identity_8004639C(&m);
     m.t[2] = pos->vz;
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;

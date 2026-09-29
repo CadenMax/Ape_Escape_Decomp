@@ -38,7 +38,7 @@ extern void func_8004B914(Actor *, s32, SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern void func_80047578(Actor *, s32, s32, s32);
 extern void func_80047484(Actor *, s32, s32, s32);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 void func_8013D000(Actor *actor) {
@@ -67,7 +67,7 @@ void func_8013D000(Actor *actor) {
         sc->unkC = sc->unk14;
         func_80047578(actor, 2, 0x14, 2);
         do { k = (s32)&m; } while (0);
-        func_8004639C((MATRIX *)k);
+        Matrix_Identity_8004639C((MATRIX *)k);
         func_800308B0(0x2D, (MATRIX *)k);
         func_800300D0((MATRIX *)k, &d, &d);
         k = 0x12E0;

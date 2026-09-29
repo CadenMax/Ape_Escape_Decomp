@@ -62,7 +62,7 @@ extern u8 D_800A49C0[];
 extern Obj *func_8008C298(s32);
 extern void func_80015C54(Obj *, void *);
 extern s16 func_8004628C(s16, s16, s16, s32);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800A3800(u8 *);
 extern void func_800A37E0(s32);
@@ -102,7 +102,7 @@ s32 func_8003246C(void) {
             D_800B4E24[i].unk1C = D_800EC410.unk8230[i].unk2;
         } else {
             D_800B4E24[i].unk1C = (s32)&D_800E79C0[cnt];
-            func_8004639C(&D_800E79C0[cnt]);
+            Matrix_Identity_8004639C(&D_800E79C0[cnt]);
             func_800308B0(D_800EC410.unk8230[i].unk2, &D_800E79C0[cnt]);
             if (++cnt > 0x20) {
                 func_800A3800(D_800A49C0);

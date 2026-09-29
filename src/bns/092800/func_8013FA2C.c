@@ -114,7 +114,7 @@ extern void func_8013DE44(void);
 extern void func_8006D5A8(SVECTOR *);
 extern void func_8013EFCC(Obj *);
 extern void func_8013EF44(Obj *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern Hit *func_800721D0(s32);
@@ -649,7 +649,7 @@ void func_8013FA2C(void) {
         }
     } else {
         func_8013EF44(o);
-        func_8004639C(&mA0);
+        Matrix_Identity_8004639C(&mA0);
         func_800308B0(o->unk7C, &mA0);
         func_800300D0(&mA0, &o->unk60, &o->unk60);
         func_80030200(&o->unk60, &o->unk60);

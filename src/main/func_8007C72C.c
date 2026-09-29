@@ -54,7 +54,7 @@ extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern void *D_800EC418;
 
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030A50(s32, MATRIX *);
 extern void func_8001486C(Vec8 *, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
@@ -88,7 +88,7 @@ void func_8007C72C(void) {
     sp50.vz = temp;
     D_800F5290.unk6 = temp;
 
-    func_8004639C(&sp30);
+    Matrix_Identity_8004639C(&sp30);
     func_80030A50(0x400, &sp30);
     func_8001486C(&D_800F5290.unk8, &sp10);
     func_80030E80(&sp10, &sp50);

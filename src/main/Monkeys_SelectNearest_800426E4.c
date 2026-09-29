@@ -31,14 +31,14 @@ extern Monkey *D_800E55B0_nearMonkeys[4];
 extern Monkey D_800E55C0_monkeys[];
 extern VECTOR D_800EC2C4;
 
-extern s32 func_800346A4(VECTOR *, VECTOR *);
+extern s32 Vec_Distance_800346A4(VECTOR *, VECTOR *);
 extern void func_80033088(void);
 extern void func_8003A434(s32, s32, s32);
 extern void func_8003ADBC(void);
 extern void func_80040810(void);
 
 /* Measures each uncaught monkey's distance to Spike (+0x210, via
- * func_800346A4(&monkey->pos, &player pos)) and keeps the nearest ones (up to
+ * Vec_Distance_800346A4(&monkey->pos, &player pos)) and keeps the nearest ones (up to
  * D_800AEC46, at most 4) in D_800E55B0_nearMonkeys; a monkey pushed out of the
  * set drops to state 1. The near set then gets its full per-frame update
  * (Monkeys_UpdateNear_80042B88). */
@@ -69,7 +69,7 @@ void Monkeys_SelectNearest_800426E4(void) {
             continue;
         }
         D_800B4DC8_curMonkey = mk;
-        D_800B4DC8_curMonkey->unk210 = func_800346A4(&mk->unk24, &D_800EC2C4);
+        D_800B4DC8_curMonkey->unk210 = Vec_Distance_800346A4(&mk->unk24, &D_800EC2C4);
         if (D_800B4DC8_curMonkey->unk7A == 4) {
             D_800B4DC8_curMonkey->unk7A = 1;
             func_80033088();

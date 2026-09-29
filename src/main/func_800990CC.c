@@ -50,7 +50,7 @@ extern void func_80031250(SVECTOR *, SVECTOR *, SVECTOR *);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_800302F0(MATRIX *, MATRIX *);
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80017CF4(UnkEC410Entry *, s32 *, MainStruct *);
 extern void func_80016A80(MainStruct *);
 
@@ -112,7 +112,7 @@ void func_800990CC(void) {
     D_800E0890.unk14->unk40.m[2][0] += D_800F51E0.unk6C;
 
     func_800302F0(&D_800E0890.unk14->unk40, &D_800E0890.unk14->unk40);
-    func_8004639C(&D_800E0890.unk14->unk60);
+    Matrix_Identity_8004639C(&D_800E0890.unk14->unk60);
 
     D_800E0890.unk14->unk60.t[0] = 0x60;
     D_800E0890.unk14->unk60.t[1] = 0;

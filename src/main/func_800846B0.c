@@ -35,7 +35,7 @@ extern s32 D_800E7DC0[];
 extern UnkArg80039E70 D_800F4CF0[];
 extern UnkEC410 D_800EC410;
 
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80014770(s32, MATRIX *);
 extern void func_8002FF70(s32 *, MATRIX *, MATRIX *);
 extern void func_800161E0(UnkArg80039E70 *, MATRIX *, s32 *);
@@ -46,7 +46,7 @@ void func_800846B0(s32 arg0, Unk800847A8 *arg1) {
     UnkArg80039E70 *entry;
     s32 *ptr;
 
-    func_8004639C(&sp10);
+    Matrix_Identity_8004639C(&sp10);
     sp10.t[0] = arg1->unk4;
     sp10.t[1] = arg1->unk6;
     sp10.t[2] = arg1->unk8;

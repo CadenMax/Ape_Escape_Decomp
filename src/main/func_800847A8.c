@@ -19,7 +19,7 @@ typedef struct Unk800847A8 {
     u8 unkB;
 } Unk800847A8;
 
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80014770(s32, MATRIX *);
 extern void func_8002FF70(void *, MATRIX *, MATRIX *);
 extern void func_800161E0(UnkArg80039E70 *, MATRIX *, void *);
@@ -36,7 +36,7 @@ void func_800847A8(s32 arg0, Unk800847A8 *arg1) {
     UnkArg80039E70 *entry;
     void *ptr;
 
-    func_8004639C(&sp10);
+    Matrix_Identity_8004639C(&sp10);
     sp10.t[0] = arg1->unk4;
     sp10.t[1] = arg1->unk6;
     sp10.t[2] = arg1->unk8;

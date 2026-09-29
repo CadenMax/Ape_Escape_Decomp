@@ -74,7 +74,7 @@ extern u16 D_800AE9D0;
 extern MATRIX D_800E7980_viewMatrix;
 extern DrawBuf D_800EC490[];
 
-extern void func_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030710(s32, MATRIX *);
 extern void func_80069918(s32, s16 *);
 extern void func_80085700(s16 *, s16 *, s32);
@@ -100,7 +100,7 @@ void func_800857CC(void) {
     Eff *p;
     u16 k;
 
-    func_8004639C(&m2);
+    Matrix_Identity_8004639C(&m2);
     func_80030710((D_800EC410.unk0 & 0xF) << 8, &m2);
     e = D_800BF3C0;
     for (i = 3; i >= 0; i--, e++) {

@@ -27,7 +27,7 @@ extern Ctrl D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 
-extern void func_8004639C(MATRIX *m);
+extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void func_80030BF0(void *a, MATRIX *m);
 extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *c);
 extern void func_8001610C(void *a, MATRIX *m, MATRIX *n);
@@ -48,7 +48,7 @@ void func_8013A81C(SVECTOR *pos, void *arg1, Model *arg2, s32 arg3) {
     sp->unk_3F4 = 0;
     sp->unk_3C6 = 0;
     sp->unk_3C4 = 0;
-    func_8004639C(&m);
+    Matrix_Identity_8004639C(&m);
     func_80030BF0(arg1, &m);
     scale = D_8013ADF8;
     func_80030E80(&m, &scale);
