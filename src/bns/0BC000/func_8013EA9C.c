@@ -44,7 +44,7 @@ typedef struct {
 
 extern State D_80142320;
 extern Obj D_80142338;
-extern Obj D_800EC2A0;
+extern Obj D_800EC2A0_player;
 extern Off D_801422F8[];
 extern u8 D_80142250[];
 extern Main D_800EC410;
@@ -67,9 +67,9 @@ void func_8013EA9C(Cam *c) {
     Obj *o = &D_80142338;
 
     if (D_80142320.unkA == 16) {
-        o->unk24 = D_800EC2A0.unk24 + ((D_800EC2A0.unk60 << 16) >> 20);
-        o->unk28 = D_800EC2A0.unk28;
-        o->unk2C = D_800EC2A0.unk2C + ((D_800EC2A0.unk64 << 16) >> 20);
+        o->unk24 = D_800EC2A0_player.unk24 + ((D_800EC2A0_player.unk60 << 16) >> 20);
+        o->unk28 = D_800EC2A0_player.unk28;
+        o->unk2C = D_800EC2A0_player.unk2C + ((D_800EC2A0_player.unk64 << 16) >> 20);
         sv.vx = o->unk24;
         sv.vy = o->unk28;
         sv.vz = o->unk2C;
@@ -100,9 +100,9 @@ void func_8013EA9C(Cam *c) {
         D_80142320.unkA = 16;
         if (--D_80142320.unk9 == 0) {
             func_800A3820(&va, 0, 16);
-            va.vx = D_800EC2A0.unk24 + (s16)D_800EC2A0.unk60 / 16;
-            va.vy = D_800EC2A0.unk28;
-            va.vz = D_800EC2A0.unk2C + (s16)D_800EC2A0.unk64 / 16;
+            va.vx = D_800EC2A0_player.unk24 + (s16)D_800EC2A0_player.unk60 / 16;
+            va.vy = D_800EC2A0_player.unk28;
+            va.vz = D_800EC2A0_player.unk2C + (s16)D_800EC2A0_player.unk64 / 16;
             vb = va;
             func_8004BCBC();
             func_8006C704(&vb);

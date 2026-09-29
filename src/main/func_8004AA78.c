@@ -35,7 +35,7 @@ typedef struct {
 } Actor;
 
 extern Unk800F5AE0 D_800F5AE0;
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 extern u8 D_800E7980[];
 extern u16 D_800E5562;
 extern u16 D_800E6996;
@@ -74,8 +74,8 @@ void func_8004AA78(Actor *a) {
     if (d <= 0) {
         d = 1;
     }
-    dx = x - D_800EC2A0.x;
-    dz = z - D_800EC2A0.z;
+    dx = x - D_800EC2A0_player.x;
+    dz = z - D_800EC2A0_player.z;
     q = 0x2900 / d;
     r = func_800303E0(dx * dx + dz * dz);
     a->unk80 = 0;
@@ -104,9 +104,9 @@ void func_8004AA78(Actor *a) {
         a->unk81 = 1;
     }
     if (D_800E6996 == 1 && a->unk81 != 0) {
-        sp->v40.vx = x - D_800EC2A0.x;
-        sp->v40.vy = y - D_800EC2A0.y;
-        sp->v40.vz = z - D_800EC2A0.z;
+        sp->v40.vx = x - D_800EC2A0_player.x;
+        sp->v40.vy = y - D_800EC2A0_player.y;
+        sp->v40.vz = z - D_800EC2A0_player.z;
         func_80030200(&sp->v40, &sp->v40);
     }
     func_80049614(a, 0);

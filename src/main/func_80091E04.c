@@ -28,7 +28,7 @@ typedef struct Effect {
     s16 unk26;
 } Effect;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Effect *func_80072280(void);
@@ -42,21 +42,21 @@ s32 func_80091E04(s16 arg0, Box *arg1, s16 arg2) {
     s32 size;
 
     mode = arg0;
-    if (arg1->unk0 - arg1->unk6 < D_800EC2A0.unk24 && D_800EC2A0.unk24 < arg1->unk0 + arg1->unk6 &&
-        arg1->unk2 > D_800EC2A0.unk28 && arg1->unk2 - arg1->unk8 < D_800EC2A0.unk28 &&
-        arg1->unk4 - arg1->unkA < D_800EC2A0.unk2C && D_800EC2A0.unk2C < arg1->unk4 + arg1->unkA) {
+    if (arg1->unk0 - arg1->unk6 < D_800EC2A0_player.unk24 && D_800EC2A0_player.unk24 < arg1->unk0 + arg1->unk6 &&
+        arg1->unk2 > D_800EC2A0_player.unk28 && arg1->unk2 - arg1->unk8 < D_800EC2A0_player.unk28 &&
+        arg1->unk4 - arg1->unkA < D_800EC2A0_player.unk2C && D_800EC2A0_player.unk2C < arg1->unk4 + arg1->unkA) {
         if (arg0 == 5) {
-            mode = D_800EC2A0.unk24 < arg1->unk0;
+            mode = D_800EC2A0_player.unk24 < arg1->unk0;
         } else if (arg0 == 6) {
-            if (D_800EC2A0.unk2C < arg1->unk4) {
+            if (D_800EC2A0_player.unk2C < arg1->unk4) {
                 mode = 3;
             } else {
                 mode = 2;
             }
         }
-        pos.vx = D_800EC2A0.unk24;
-        pos.vy = D_800EC2A0.unk28;
-        pos.vz = D_800EC2A0.unk2C;
+        pos.vx = D_800EC2A0_player.unk24;
+        pos.vy = D_800EC2A0_player.unk28;
+        pos.vz = D_800EC2A0_player.unk2C;
         size = arg2;
         dir.vz = 0;
         dir.vy = 0;
@@ -79,9 +79,9 @@ s32 func_80091E04(s16 arg0, Box *arg1, s16 arg2) {
             pos.vz += 0x40;
             break;
         case 4:
-            dir.vx = D_800EC2A0.unk24 - arg1->unk0;
-            dir.vy = D_800EC2A0.unk28 - arg1->unk2;
-            dir.vz = D_800EC2A0.unk2C - arg1->unk4;
+            dir.vx = D_800EC2A0_player.unk24 - arg1->unk0;
+            dir.vy = D_800EC2A0_player.unk28 - arg1->unk2;
+            dir.vz = D_800EC2A0_player.unk2C - arg1->unk4;
             func_80030200(&dir, &dir);
             pos.vx = arg1->unk0;
             pos.vy = arg1->unk2;

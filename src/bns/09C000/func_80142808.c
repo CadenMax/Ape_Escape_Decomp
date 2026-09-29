@@ -43,7 +43,7 @@ typedef struct {
     UnkElem unk80[1];
 } UnkEC410;
 
-extern Actor D_800EC2A0;
+extern Actor D_800EC2A0_player;
 extern UnkF4EA0 D_800F4EA0;
 extern UnkE53E0 D_800E53E0;
 extern s32 D_800EC2D4;
@@ -60,30 +60,30 @@ extern void func_80017CF4();
 void func_80142808(void) {
     SVECTOR sv;
 
-    D_800EC2A0.unk5E = 0;
-    D_800EC2A0.unk8C = 0;
-    D_800EC2A0.unk5C++;
-    D_800EC2A0.unk18 = D_800F4EA0.unk0;
-    if ((D_800F4EA0.unk4->unk2 < D_800EC2A0.unk5C) ||
-        (D_800EC2A0.unk5C < D_800F4EA0.unk4->unk0)) {
-        D_800EC2A0.unk5C = D_800F4EA0.unk4->unk0;
+    D_800EC2A0_player.unk5E = 0;
+    D_800EC2A0_player.unk8C = 0;
+    D_800EC2A0_player.unk5C++;
+    D_800EC2A0_player.unk18 = D_800F4EA0.unk0;
+    if ((D_800F4EA0.unk4->unk2 < D_800EC2A0_player.unk5C) ||
+        (D_800EC2A0_player.unk5C < D_800F4EA0.unk4->unk0)) {
+        D_800EC2A0_player.unk5C = D_800F4EA0.unk4->unk0;
     }
     if ((D_800E53E0.unk158 & D_800E53E0.unk160) & 0xA) {
         D_800EC2D4 = -1;
     } else {
         D_800EC2D4 = 0;
     }
-    func_80014D90(&D_800EC2A0);
-    if (D_800EC2A0.unkE0 & 1) {
-        *D_800EC2A0.unk14 = D_800EC2A0.unk94;
-        sv.vx = D_800EC2A0.unk94.t[0];
-        sv.vy = D_800EC2A0.unk94.t[1];
-        sv.vz = D_800EC2A0.unk94.t[2];
-        func_800315A0(D_800EC2A0.unk14, &sv, &D_800EC2A0.unk14->t[0]);
+    func_80014D90(&D_800EC2A0_player);
+    if (D_800EC2A0_player.unkE0 & 1) {
+        *D_800EC2A0_player.unk14 = D_800EC2A0_player.unk94;
+        sv.vx = D_800EC2A0_player.unk94.t[0];
+        sv.vy = D_800EC2A0_player.unk94.t[1];
+        sv.vz = D_800EC2A0_player.unk94.t[2];
+        func_800315A0(D_800EC2A0_player.unk14, &sv, &D_800EC2A0_player.unk14->t[0]);
     }
-    func_80014770(0x400, D_800EC2A0.unk14);
-    func_80015524(&D_800EC2A0, 7);
-    func_80016A80(&D_800EC2A0);
-    func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800EC2A0);
-    D_800EC2A0.unkE0 = 0;
+    func_80014770(0x400, D_800EC2A0_player.unk14);
+    func_80015524(&D_800EC2A0_player, 7);
+    func_80016A80(&D_800EC2A0_player);
+    func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800EC2A0_player);
+    D_800EC2A0_player.unkE0 = 0;
 }

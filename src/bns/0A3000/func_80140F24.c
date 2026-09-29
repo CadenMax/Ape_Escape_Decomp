@@ -64,7 +64,7 @@ typedef struct {
 
 extern Main D_800EC410;
 extern Model *D_800B4E24;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Player D_800F5AE0;
 extern u16 D_800AE9D0;
 
@@ -141,9 +141,9 @@ s32 func_80140F24(Ctrl *p) {
             D_800B4E24[e->unkE].unk10 = e->x;
             D_800B4E24[e->unkE].unk14 = e->z;
         }
-        if (D_800EC2A0.unk58 == p->unk4) {
-            D_800EC2A0.unk24 += e->x - ox;
-            D_800EC2A0.unk2C += e->z - oz;
+        if (D_800EC2A0_player.unk58 == p->unk4) {
+            D_800EC2A0_player.unk24 += e->x - ox;
+            D_800EC2A0_player.unk2C += e->z - oz;
         }
         if (D_800F5AE0.unk58 == p->unk4) {
             D_800F5AE0.unk24 += e->x - ox;

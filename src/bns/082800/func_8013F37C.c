@@ -29,7 +29,7 @@ typedef struct LocalVec {
     s16 z;
 } LocalVec;
 
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 extern u16 D_800E698A;
 
 extern void func_8004B914(s32, s32, LocalVec *);
@@ -41,13 +41,13 @@ void func_8013F37C(s32 arg0) {
     LocalVec vec;
 
     sp = (ScratchPad *)0x1F800000;
-    sp->unk10 = D_800EC2A0.unk24;
-    sp->unk12 = D_800EC2A0.unk28;
-    sp->unk14 = D_800EC2A0.unk2C;
+    sp->unk10 = D_800EC2A0_player.unk24;
+    sp->unk12 = D_800EC2A0_player.unk28;
+    sp->unk14 = D_800EC2A0_player.unk2C;
     func_8004B914(arg0, 2, &vec);
     vec.y += D_800E698A;
     sp->unk08 = (vec.x + (s16)sp->unk10) / 2;
-    sp->unk0A = D_800EC2A0.unk28 - 0x190;
+    sp->unk0A = D_800EC2A0_player.unk28 - 0x190;
     sp->unk0C = (vec.z + (s16)sp->unk14) / 2;
     func_80047578(arg0, 6, 6, 6);
     sp->unk00 = sp->unk10 + 0x800;

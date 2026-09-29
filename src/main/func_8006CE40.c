@@ -26,7 +26,7 @@ typedef struct Struct800EC2A0 {
 
 extern Struct800E6990 D_800E6990;
 extern Struct800B4E48 D_800B4E48;
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 
 extern void func_80069918(s32 arg0, void *arg1);
 
@@ -34,9 +34,9 @@ void func_8006CE40(void) {
     s16 sp10[3];
 
     if (D_800E6990.unk32 != 1 && D_800E6990.unk46 != 1) {
-        sp10[0] = D_800B4E48.unk0 + D_800EC2A0.unk60 / 64 + D_800EC2A0.unk30 * 4;
-        sp10[1] = D_800B4E48.unk2 + D_800EC2A0.unk34 * 4;
-        sp10[2] = D_800B4E48.unk4 + D_800EC2A0.unk64 / 64 + D_800EC2A0.unk38 * 4;
+        sp10[0] = D_800B4E48.unk0 + D_800EC2A0_player.unk60 / 64 + D_800EC2A0_player.unk30 * 4;
+        sp10[1] = D_800B4E48.unk2 + D_800EC2A0_player.unk34 * 4;
+        sp10[2] = D_800B4E48.unk4 + D_800EC2A0_player.unk64 / 64 + D_800EC2A0_player.unk38 * 4;
         func_80069918(0x115, sp10);
     }
 }

@@ -43,7 +43,7 @@ typedef struct Cam {
 extern Entry D_800BF3C0[];
 extern Cfg D_800E6990;
 extern Cam D_800F4410;
-extern u8 D_800EC2A0[];
+extern u8 D_800EC2A0_player[];
 
 extern Obj *func_80084B98(void);
 extern void func_80084C88(Obj *, s32);
@@ -162,7 +162,7 @@ s32 func_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
         if (D_800E6990.unk46 != 1) {
             func_80084C44(o, 0);
         }
-        o->unk8 = D_800EC2A0;
+        o->unk8 = D_800EC2A0_player;
         o->unk3 = 2;
         return 1;
     }

@@ -37,7 +37,7 @@ typedef struct {
 
 extern StructB4E84 *D_800B4E84;
 extern StructEC410 D_800EC410;
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructE53E0 D_800E53E0;
 extern u8 D_800B1E04[];
 
@@ -54,8 +54,8 @@ void func_8006C018(void) {
     sp18.y = p->unk28 + 0x20;
     if (!(D_800EC410.unk0 & 1)) {
         mask = ((D_800E53E0.unk180 | D_800E53E0.unk182) != 0) * 8;
-        sp18.x = p->unk24 - (D_800EC2A0.unk60 / 64);
-        sp18.z = p->unk2C - (D_800EC2A0.unk64 / 64);
+        sp18.x = p->unk24 - (D_800EC2A0_player.unk60 / 64);
+        sp18.z = p->unk2C - (D_800EC2A0_player.unk64 / 64);
         func_8006EF68(&sp18);
         if (!(D_800EC410.unk0 & (mask + 7))) {
             sp18.x = p->unk24;
@@ -65,14 +65,14 @@ void func_8006C018(void) {
     }
     sp18.y = p->unk28;
     if (D_800B4E84->unk8D & 0x10) {
-        sp18.x = p->unk24 - (D_800EC2A0.unk64 / 20);
-        sp18.z = p->unk2C + (D_800EC2A0.unk60 / 20);
+        sp18.x = p->unk24 - (D_800EC2A0_player.unk64 / 20);
+        sp18.z = p->unk2C + (D_800EC2A0_player.unk60 / 20);
         func_800702E4(&sp18, D_800B1E04, 1, 0, 0);
         func_80069918(0x10F, &sp18);
     }
     if (D_800B4E84->unk8C & 0x10) {
-        sp18.x = p->unk24 + (D_800EC2A0.unk64 / 20);
-        sp18.z = p->unk2C - (D_800EC2A0.unk60 / 20);
+        sp18.x = p->unk24 + (D_800EC2A0_player.unk64 / 20);
+        sp18.z = p->unk2C - (D_800EC2A0_player.unk60 / 20);
         func_800702E4(&sp18, D_800B1E04, 1, 0, 0);
         func_80069918(0x10F, &sp18);
     }

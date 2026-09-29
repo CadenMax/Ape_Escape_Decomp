@@ -34,7 +34,7 @@ typedef struct ScratchVec {
     /* 0x14 */ s16 vz;
 } ScratchVec;
 
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800E6E94 D_800E6E94;
 extern s32 D_80142A60;
 
@@ -50,12 +50,12 @@ void func_8013D0C8(Unk8013D0C8 *arg0) {
 
     p = &D_800E6E94;
 
-    ((ScratchVec *)0x1F800000)->vx = D_800EC2A0.unk24;
-    ((ScratchVec *)0x1F800000)->vy = D_800EC2A0.unk28;
-    ((ScratchVec *)0x1F800000)->vz = D_800EC2A0.unk2C;
-    sp10[0] = D_800EC2A0.unk24 - 0x4C4;
-    sp10[1] = D_800EC2A0.unk28 + 0x10D6;
-    sp10[2] = D_800EC2A0.unk2C - 0xA4F;
+    ((ScratchVec *)0x1F800000)->vx = D_800EC2A0_player.unk24;
+    ((ScratchVec *)0x1F800000)->vy = D_800EC2A0_player.unk28;
+    ((ScratchVec *)0x1F800000)->vz = D_800EC2A0_player.unk2C;
+    sp10[0] = D_800EC2A0_player.unk24 - 0x4C4;
+    sp10[1] = D_800EC2A0_player.unk28 + 0x10D6;
+    sp10[2] = D_800EC2A0_player.unk2C - 0xA4F;
 
     func_80030200(sp10, sp10);
 

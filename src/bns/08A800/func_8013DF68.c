@@ -46,7 +46,7 @@ typedef struct {
 } GfxCtx;
 
 extern Obj D_801442D0[];
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Ctl D_80143EF8;
 extern u16 D_800AE9D0;
 extern VECTOR T_80143250;
@@ -95,9 +95,9 @@ void func_8013DF68(void *arg0) {
             }
             break;
         case 1:
-            d.vx = D_800EC2A0.unk24 - p->pos.vx;
-            d.vy = D_800EC2A0.unk28 - p->pos.vy;
-            d.vz = D_800EC2A0.unk2C - p->pos.vz;
+            d.vx = D_800EC2A0_player.unk24 - p->pos.vx;
+            d.vy = D_800EC2A0_player.unk28 - p->pos.vy;
+            d.vz = D_800EC2A0_player.unk2C - p->pos.vz;
             func_80030200(&d, &d);
             if (p->timer == 0) {
                 p->state = 2;

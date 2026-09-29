@@ -70,7 +70,7 @@ typedef struct Scratch {
 extern SVECTOR D_800A5FD0;
 extern Cam D_800F51E0;
 extern s16 D_800F51E6;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Game53E0 D_800E53E0;
 extern u16 D_800E555A;
 extern u16 D_800E5562;
@@ -118,9 +118,9 @@ void func_8007A574(void) {
             func_80064268(1);
         }
     } else {
-        switch (D_800EC2A0.unk5E) {
+        switch (D_800EC2A0_player.unk5E) {
         case 0x80:
-            switch (D_800EC2A0.unk5C) {
+            switch (D_800EC2A0_player.unk5C) {
             case 0:
                 if (D_800E53E0.unk182 < 0x79) {
                     pa->unk8 = 0;
@@ -135,7 +135,7 @@ void func_8007A574(void) {
                     pa->unk8 = 0;
                     pa->unk4 = (D_800E53E0.unk182 << 3) + 0x400;
                     if (D_800E53E0.unk17A != 0) {
-                        D_800EC2A0.unk5C--;
+                        D_800EC2A0_player.unk5C--;
                     }
                 }
                 break;
@@ -146,7 +146,7 @@ void func_8007A574(void) {
             pa->unk4 = (D_800E5562 << 3) + 0x400;
             break;
         case 0x81:
-            t = D_800EC2A0.unk5C - 0x13;
+            t = D_800EC2A0_player.unk5C - 0x13;
             if (t == 0) {
                 pa->unk8 = 1;
                 pa->unk4 = 0x1000;
@@ -221,10 +221,10 @@ void func_8007A574(void) {
     if (p->unk8 == 1 || (D_800EC2FE == 0x82 && D_800E53E0.unk182 >= 0x79 && D_800E53E0.unk1AC < 0xE10)) {
         o = func_80072280();
         if (o != 0) {
-            o->unk18 = D_800EC2A0.unk60;
+            o->unk18 = D_800EC2A0_player.unk60;
             o->unk0 = p->unkC;
             y = p->unkE;
-            if (D_800EC2A0.unk5E == 0x81) {
+            if (D_800EC2A0_player.unk5E == 0x81) {
                 y -= 0x40;
             }
             o->unk4 = y;
@@ -234,23 +234,23 @@ void func_8007A574(void) {
             o->unk24 = 0x836;
             o->unk26 = 0x202;
             p->unk14 = (Obj *)o;
-            func_80071EA4(0xD, o, &D_800EC2A0);
+            func_80071EA4(0xD, o, &D_800EC2A0_player);
         }
         o = func_80072280();
         if (o != 0) {
-            o->unk18 = D_800EC2A0.unk60;
-            o->unk0 = (D_800EC2A0.unk24 + D_800F51E0.unkC) >> 1;
+            o->unk18 = D_800EC2A0_player.unk60;
+            o->unk0 = (D_800EC2A0_player.unk24 + D_800F51E0.unkC) >> 1;
             y = D_800F51E0.unkE;
-            if (D_800EC2A0.unk5E == 0x81) {
+            if (D_800EC2A0_player.unk5E == 0x81) {
                 y -= 0x40;
             }
             o->unk4 = y;
-            o->unk8 = (D_800EC2A0.unk2C + D_800F51E0.unk10) >> 1;
+            o->unk8 = (D_800EC2A0_player.unk2C + D_800F51E0.unk10) >> 1;
             o->unk20 = 0x96;
             o->unk24 = 0x836;
             o->unk26 = 0x202;
             D_800F51E0.unk18 = (Obj *)o;
-            func_80071EA4(0xC, o, &D_800EC2A0);
+            func_80071EA4(0xC, o, &D_800EC2A0_player);
         }
     }
 }

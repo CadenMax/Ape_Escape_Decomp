@@ -7,11 +7,11 @@ typedef struct {
     s32 unk2C;
 } UnkStruct800EC2A0;
 
-extern UnkStruct800EC2A0 D_800EC2A0;
+extern UnkStruct800EC2A0 D_800EC2A0_player;
 extern s32 func_800909FC(SVECTOR *, s32, s32, s32);
 
 s32 func_80093928(s16 arg0, SVECTOR *arg1, SVECTOR *arg2) {
-    UnkStruct800EC2A0 *p = &D_800EC2A0;
+    UnkStruct800EC2A0 *p = &D_800EC2A0_player;
 
     if (func_800909FC(arg1, p->unk24, p->unk28, p->unk2C) == 0) {
         return 0;

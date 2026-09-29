@@ -23,7 +23,7 @@ typedef struct Struct800EC2A0 {
     u16 unk3A;
 } Struct800EC2A0;
 
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern u8 D_800B1F54[];
 
 extern void func_800A3820(void *a0, s32 a1, s32 a2);
@@ -37,14 +37,14 @@ void func_8006C5EC(void) {
     s32 i;
 
     func_800A3820(&sp20, 0, 8);
-    sp20.vx = D_800EC2A0.unk24;
-    sp20.vy = D_800EC2A0.unk28 - 0x50;
-    sp20.vz = D_800EC2A0.unk2C;
+    sp20.vx = D_800EC2A0_player.unk24;
+    sp20.vy = D_800EC2A0_player.unk28 - 0x50;
+    sp20.vz = D_800EC2A0_player.unk2C;
     sp18 = sp20;
     func_800A3820(&sp28, 0, 8);
-    sp28.vx = D_800EC2A0.unk30;
-    sp28.vy = D_800EC2A0.unk34;
-    sp28.vz = D_800EC2A0.unk38;
+    sp28.vx = D_800EC2A0_player.unk30;
+    sp28.vy = D_800EC2A0_player.unk34;
+    sp28.vz = D_800EC2A0_player.unk38;
     sp20 = sp28;
     func_800702E4(&sp18, D_800B1F54, 1, 0, &sp20);
     i = 0;

@@ -41,7 +41,7 @@ typedef struct {
     s16 unk4;
 } StructArg80091060;
 
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern void func_8009B490(s32);
 
@@ -56,17 +56,17 @@ s32 func_80091060(StructArg80091060 *arg0) {
     if (e->unk18 & 0x8000) {
         return 0;
     }
-    dx = e->unk0 - D_800EC2A0.unk24;
-    dz = e->unk4 - D_800EC2A0.unk2C;
+    dx = e->unk0 - D_800EC2A0_player.unk24;
+    dz = e->unk4 - D_800EC2A0_player.unk2C;
     r = e->unk6;
     if (((dx * dx) + (dz * dz)) >= (r * r)) {
         return 0;
     }
     y = e->unk2;
-    if (D_800EC2A0.unk28 < (y - e->unk8)) {
+    if (D_800EC2A0_player.unk28 < (y - e->unk8)) {
         return 0;
     }
-    if (y < D_800EC2A0.unk28) {
+    if (y < D_800EC2A0_player.unk28) {
         return 0;
     }
     func_8009B490(0);

@@ -40,7 +40,7 @@ typedef struct {
 } Game;
 
 extern Node *D_800B21B8;
-extern Owner D_800EC2A0;
+extern Owner D_800EC2A0_player;
 extern Owner D_800F5AE0;
 extern Game D_800EC410;
 extern s16 D_800B21AC;
@@ -99,9 +99,9 @@ s32 func_800780E8(s32 type, Node *self) {
             f = node->unk4->unk2C;
             if (f != 0 && (f >> 28) >= 6 && (f >> 28) != 10) continue;
             if (node->unk0 == 1 && owner != 0 && (owner->unk50 >> 28) == 8) continue;
-            if (node->unk8 == &D_800EC2A0 && owner == &D_800F5AE0) continue;
-            if (node->unk0 == 3 && owner != &D_800EC2A0 && owner != &D_800F5AE0) continue;
-            if (node->unk0 == 4 && kind != 5 && owner != &D_800EC2A0 && owner != &D_800F5AE0) continue;
+            if (node->unk8 == &D_800EC2A0_player && owner == &D_800F5AE0) continue;
+            if (node->unk0 == 3 && owner != &D_800EC2A0_player && owner != &D_800F5AE0) continue;
+            if (node->unk0 == 4 && kind != 5 && owner != &D_800EC2A0_player && owner != &D_800F5AE0) continue;
             if (!canHit(owner, node)) continue;
             obj = node->unk4;
             func_80077C88(node->unk0, obj, pos);
@@ -117,7 +117,7 @@ s32 func_800780E8(s32 type, Node *self) {
             }
             dist = func_80046638(d->vx, 0, d->vz);
             h = obj->unk22;
-            if ((sh = node->unk0) == 1 && (D_800EC2A0.unk70 & 0xF0) == 0x80) {
+            if ((sh = node->unk0) == 1 && (D_800EC2A0_player.unk70 & 0xF0) == 0x80) {
                 h = h / 3;
             }
             do { if (dist >= obj->unk20 + self->unk4->unk20) goto cont; } while (0);

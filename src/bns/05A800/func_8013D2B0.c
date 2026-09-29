@@ -15,13 +15,13 @@ typedef struct Entity {
     s16 unkAC;
 } Entity;
 
-extern Entity D_800EC2A0;
+extern Entity D_800EC2A0_player;
 extern s32 func_80057114(s32 x, s32 z, s32 y);
 extern s32 func_80046360(s32 x, s32 z);
 
 void func_8013D2B0(Entity *e) {
     if (func_80057114(e->unk9A, e->unk9E, e->unkA6 - 0x32) != 0) {
-        e->unkAC = (func_80046360(D_800EC2A0.unk24 - e->unk24, D_800EC2A0.unk2C - e->unk2C) + 0x1000) % 0x1000;
+        e->unkAC = (func_80046360(D_800EC2A0_player.unk24 - e->unk24, D_800EC2A0_player.unk2C - e->unk2C) + 0x1000) % 0x1000;
     } else {
         e->unkAC = (func_80046360(e->unk9A - e->unk24, e->unk9E - e->unk2C) + 0x1100) % 0x1000;
     }

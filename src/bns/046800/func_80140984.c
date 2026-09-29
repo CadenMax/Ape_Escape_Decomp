@@ -54,7 +54,7 @@ typedef struct Target {
     /* 0x2C */ u16 unk2C;
 } Target;
 
-extern Target D_800EC2A0;
+extern Target D_800EC2A0_player;
 
 extern void func_80055F3C(Entity *, s32);
 extern void func_80058154(Entity *, s16);
@@ -109,14 +109,14 @@ void func_80140984(Entity *arg0) {
         }
         break;
     case 2:
-        func_8005687C(arg0, (s16) (D_800EC2A0.unk24 - arg0->unk24), (s16) (D_800EC2A0.unk2C - arg0->unk2C), 0, 0x1000);
+        func_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24), (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
         if ((s32) arg0->unk5C >= (s32) (arg0->unk88[arg0->unk7F].unk2 - 0xA)) {
             arg0->unk80 = 3;
             arg0->unkA8 = 0;
             arg0->unkE0 |= 0x10000;
-            arg0->unkBC = D_800EC2A0.unk24;
-            arg0->unkC0 = D_800EC2A0.unk2C;
-            arg0->unkBE = D_800EC2A0.unk28 - 0xC8;
+            arg0->unkBC = D_800EC2A0_player.unk24;
+            arg0->unkC0 = D_800EC2A0_player.unk2C;
+            arg0->unkBE = D_800EC2A0_player.unk28 - 0xC8;
             arg0->unk8F = 0;
         }
         break;

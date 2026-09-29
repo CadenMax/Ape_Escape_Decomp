@@ -20,7 +20,7 @@ typedef struct {
     s16 unk1A;
 } Snd;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern GameState D_800EC410;
 extern s32 D_800E5538;
 extern Snd D_800F5290;
@@ -32,14 +32,14 @@ extern s16 func_800879B8(s32, s32);
 void func_80068C20(void) {
     s32 id = 0;
 
-    if (D_800EC2A0.unk5E == 0x47) {
+    if (D_800EC2A0_player.unk5E == 0x47) {
         if (D_800EC410.unk815A != 0xB) {
             id = 0x73;
             if (D_800E5538 & 0xA)
                 id = 0x3F;
         }
     } else {
-        if (abs(D_800EC2A0.unk30) + abs(D_800EC2A0.unk34) + abs(D_800EC2A0.unk38) >= 9)
+        if (abs(D_800EC2A0_player.unk30) + abs(D_800EC2A0_player.unk34) + abs(D_800EC2A0_player.unk38) >= 9)
             id = 0x73;
     }
     if (id == 0) {

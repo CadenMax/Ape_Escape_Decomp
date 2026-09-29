@@ -20,7 +20,7 @@ typedef struct {
 } Cam;
 
 extern Spark D_801418A0[8];
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern u16 D_800AE9D0[];
 extern u8 D_80141640[];
 extern void func_8006974C(s32, s16 *, void *, s32);
@@ -38,7 +38,7 @@ void func_8013F5A8(s16 *pos) {
     Spark *p = D_801418A0;
     for (i = 0; i < 8; i++, p++) {
         if (p->unk84 == 0) {
-            cam = &D_800EC2A0;
+            cam = &D_800EC2A0_player;
             p->unk84 = 1;
             p->x = pos[0];
             p->y = pos[1];

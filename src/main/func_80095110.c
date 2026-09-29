@@ -22,7 +22,7 @@ typedef struct {
 
 extern s16 D_800B38A4;
 extern u16 D_800B38A6;
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 
 extern void func_8007B3D4(s32 arg0);
@@ -42,21 +42,21 @@ s32 func_80095110(void) {
 
     switch (D_800B38A4) {
     case 0:
-        temp_v0 = D_800EC2A0.unk100.u - 1;
-        D_800EC2A0.unk100.u = temp_v0;
+        temp_v0 = D_800EC2A0_player.unk100.u - 1;
+        D_800EC2A0_player.unk100.u = temp_v0;
         if ((s16) temp_v0 <= 0) {
             D_800B38A4 = 3;
         }
         break;
     case 2:
-        temp_s0 = D_800EC2A0.unk100.s;
+        temp_s0 = D_800EC2A0_player.unk100.s;
         if (temp_s0 > 0) {
             temp_s0--;
             if (temp_s0 == 0) {
                 func_8007B3D4(0);
                 func_8007B3D4(0xB);
             }
-            D_800EC2A0.unk100.s = temp_s0;
+            D_800EC2A0_player.unk100.s = temp_s0;
         }
         /* fallthrough */
     case 1:

@@ -18,7 +18,7 @@ typedef struct Cam8013D2A0 {
     s32 unk2C;
 } Cam8013D2A0;
 
-extern Cam8013D2A0 D_800EC2A0;
+extern Cam8013D2A0 D_800EC2A0_player;
 extern u8 *D_800B4E24;
 extern void func_80015CE8(void *, s16);
 
@@ -31,17 +31,17 @@ s32 func_8013D2A0(Obj8013D2A0 *arg0) {
     temp = arg0->unk2;
     switch (temp) {
     case 0:
-        x = D_800EC2A0.unk24 - 0x620;
+        x = D_800EC2A0_player.unk24 - 0x620;
         if (x < 0) {
             x = -x;
         }
         if (x < 0x3A0) {
-            y = D_800EC2A0.unk28 + 0xA00;
+            y = D_800EC2A0_player.unk28 + 0xA00;
             if (y < 0) {
                 y = -y;
             }
             if (y < 0x100) {
-                z = D_800EC2A0.unk2C + 0xDC0;
+                z = D_800EC2A0_player.unk2C + 0xDC0;
                 if (z < 0) {
                     z = -z;
                 }
@@ -53,17 +53,17 @@ s32 func_8013D2A0(Obj8013D2A0 *arg0) {
         }
         break;
     case 1:
-        x = D_800EC2A0.unk24 - 0x620;
+        x = D_800EC2A0_player.unk24 - 0x620;
         if (x < 0) {
             x = -x;
         }
         if (x < 0x3A0) {
-            y = D_800EC2A0.unk28 + 0xA00;
+            y = D_800EC2A0_player.unk28 + 0xA00;
             if (y < 0) {
                 y = -y;
             }
             if (y < 0x100) {
-                z = D_800EC2A0.unk2C + 0xDC0;
+                z = D_800EC2A0_player.unk2C + 0xDC0;
                 if (z < 0) {
                     z = -z;
                 }

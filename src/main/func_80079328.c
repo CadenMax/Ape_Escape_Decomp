@@ -39,7 +39,7 @@ typedef struct GameState {
     u16 unk828C;
 } GameState;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern GameState D_800EC410;
 extern s32 *D_800B2194;
 extern s32 func_8004FFE8(s16, s16 *, s32 *, s32 *);
@@ -58,10 +58,10 @@ s32 func_80079328(Pos *pos, s16 mode) {
     s32 k;
 
     if (mode == 1) {
-        if ((D_800EC2A0.unk70 & 0xF0) == 0xE0) {
+        if ((D_800EC2A0_player.unk70 & 0xF0) == 0xE0) {
             return 0;
         }
-        if (D_800EC2A0.unk5E == 0x23 || D_800EC2A0.unk5E == 0x4A || D_800EC2A0.unk5E == 0x2D) {
+        if (D_800EC2A0_player.unk5E == 0x23 || D_800EC2A0_player.unk5E == 0x4A || D_800EC2A0_player.unk5E == 0x2D) {
             return 0;
         }
     }

@@ -46,7 +46,7 @@ typedef struct {
 extern Model *D_800B4E24;
 extern s32 D_800EC2C4;
 extern s32 D_800EC2CC;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_8002FB70(s32);
@@ -139,15 +139,15 @@ s32 func_801420E8(Door *o) {
     if (ABS(D_800EC2CC - D_800B4E24[o->unkC].unk14) < 0x80) {
         if (ABS(D_800EC2C4 - D_800B4E24[o->unkC].unk10) < abs(out.vx)) {
             h = D_800B4E24[o->unkC].unk12 - (out.vy * ABS(D_800EC2C4 - D_800B4E24[o->unkC].unk10)) / abs(out.vx);
-            if (D_800EC2A0.unk28 < h) {
+            if (D_800EC2A0_player.unk28 < h) {
                 return 0;
             }
-            if (D_800EC2A0.unk28 - D_800EC2A0.unk46 > h + 0x200) {
+            if (D_800EC2A0_player.unk28 - D_800EC2A0_player.unk46 > h + 0x200) {
                 return 0;
             }
             rot.vy = 0;
             rot.vx = 0;
-            if (D_800B4E24[o->unkC].unk14 < D_800EC2A0.unk2C) {
+            if (D_800B4E24[o->unkC].unk14 < D_800EC2A0_player.unk2C) {
                 rot.vz = 0x1000;
                 off = -0x80;
             } else {
@@ -157,9 +157,9 @@ s32 func_801420E8(Door *o) {
             e = func_80072280();
             if (e != 0) {
                 e->rot = rot;
-                e->x = D_800EC2A0.unk24;
-                e->y = D_800EC2A0.unk28;
-                e->z = D_800EC2A0.unk2C + off;
+                e->x = D_800EC2A0_player.unk24;
+                e->y = D_800EC2A0_player.unk28;
+                e->z = D_800EC2A0_player.unk2C + off;
                 e->unk20 = 0x100;
                 e->unk24 = 1;
                 e->unk26 = 0x202;

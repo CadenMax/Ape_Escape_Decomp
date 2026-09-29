@@ -24,14 +24,14 @@ typedef struct Unk800EC2A0 {
     u16 unk2C;
 } Unk800EC2A0;
 
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 
 void func_8013F39C(Entity *arg0) {
     arg0->unk80 = 3;
     arg0->unkA8 = 0;
     arg0->unkE0 |= 0x10000;
-    arg0->unkBC = D_800EC2A0.unk24;
-    arg0->unkC0 = D_800EC2A0.unk2C;
-    arg0->unkBE = D_800EC2A0.unk28 - 0xC8;
+    arg0->unkBC = D_800EC2A0_player.unk24;
+    arg0->unkC0 = D_800EC2A0_player.unk2C;
+    arg0->unkBE = D_800EC2A0_player.unk28 - 0xC8;
     arg0->unk8F = 0;
 }

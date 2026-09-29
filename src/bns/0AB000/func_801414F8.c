@@ -38,7 +38,7 @@ typedef struct Player {
 } Player;
 
 extern Glob D_800EC410;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
 extern u16 D_800E6A7E;
 
@@ -93,9 +93,9 @@ s32 func_801414F8(Obj *arg0) {
                 e = &list[i];
                 if (e->type == 3) {
                     e->type = 0;
-                    e->x = D_800EC2A0.x;
-                    e->y = D_800EC2A0.y;
-                    e->z = D_800EC2A0.z;
+                    e->x = D_800EC2A0_player.x;
+                    e->y = D_800EC2A0_player.y;
+                    e->z = D_800EC2A0_player.z;
                     e->unk10 = 0x800;
                     e->unk14 = 0x200;
                     e->unk18 = 0x200;

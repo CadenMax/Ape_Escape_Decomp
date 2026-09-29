@@ -55,7 +55,7 @@ extern State D_80142320;
 extern u8 D_80142321;
 extern SVECTOR D_80142310;
 extern Start D_80141CC0[];
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern u8 D_80142100[];
 extern u8 D_801420AC[];
@@ -113,9 +113,9 @@ void func_8013F464(void) {
     D_80142310.vy = o->unk28 - 0x24E;
     D_80142310.vz = o->unk2C;
     if (D_80142320.state != 0x13) {
-        v18.vx = D_800EC2A0.unk24 - D_80142310.vx;
+        v18.vx = D_800EC2A0_player.unk24 - D_80142310.vx;
         v18.vy = 0;
-        v18.vz = D_800EC2A0.unk2C - D_80142310.vz;
+        v18.vz = D_800EC2A0_player.unk2C - D_80142310.vz;
         func_80030200(&v18, &o->unk60);
     }
     switch (D_80142320.state) {

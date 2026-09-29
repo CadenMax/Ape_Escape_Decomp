@@ -1,7 +1,7 @@
 /* Investigation: Archipelago's USA SPIKE_INVINCIBILITY_ADDR (0x8005E748)
  * maps to PAL 0x8005E778, inside this function, not to its entry. The retail
  * instruction is sh v0,0xE8(v1); the randomiser changes its offset to 0xE0.
- * This body subtracts arg0 from the signed halfword at D_800EC2A0+0xE8,
+ * This body subtracts arg0 from the signed halfword at D_800EC2A0_player+0xE8,
  * clamps negative results to zero, then makes a call and writes other state.
  * Archipelago labels the low byte cookieAddress and the next byte
  * instakillAddress. PAL runtime: a Fossil Field enemy hit called this with 1
@@ -34,7 +34,7 @@ typedef struct {
 } Struct800F4E70;
 
 extern Struct800EC410 D_800EC410;
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800F4E70 D_800F4E70;
 
 extern void func_8005E45C(s32);
@@ -43,16 +43,16 @@ void func_8005E720(s32 arg0) {
     s32 temp;
 
     if ((arg0 != 0) && (D_800EC410.unk812C != 0x20) && (D_800EC410.unk812C != 0x1F)) {
-        temp = D_800EC2A0.unkE8 - arg0;
+        temp = D_800EC2A0_player.unkE8 - arg0;
         if (temp >= 0) {
-            D_800EC2A0.unkE8 = temp;
+            D_800EC2A0_player.unkE8 = temp;
         } else {
-            D_800EC2A0.unkE8 = 0;
+            D_800EC2A0_player.unkE8 = 0;
         }
         func_8005E45C(1);
         D_800F4E70.unk14 = arg0;
         D_800F4E70.unk16 = 0xC;
-        D_800EC2A0.unkEA = 0x3C;
-        D_800EC2A0.unkF0 = 1;
+        D_800EC2A0_player.unkEA = 0x3C;
+        D_800EC2A0_player.unkF0 = 1;
     }
 }

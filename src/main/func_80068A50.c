@@ -37,7 +37,7 @@ typedef struct MainStruct {
     /* 0x100 */ s16 unk100;
 } MainStruct;
 
-extern MainStruct D_800EC2A0;
+extern MainStruct D_800EC2A0_player;
 extern s32 D_800E7DC0;
 extern s32 *D_800EC418;
 
@@ -54,21 +54,21 @@ void func_80068A50(void) {
     s16 temp;
     s32 t;
 
-    temp = D_800EC2A0.unk100;
+    temp = D_800EC2A0_player.unk100;
     if (temp < 8) {
-        func_80014D90(&D_800EC2A0);
-        func_80014AA4(D_800EC2A0.unk60, D_800EC2A0.unk68, D_800EC2A0.unk14, 0);
+        func_80014D90(&D_800EC2A0_player);
+        func_80014AA4(D_800EC2A0_player.unk60, D_800EC2A0_player.unk68, D_800EC2A0_player.unk14, 0);
         t = 0x1000 - (temp << 9);
         sp10.x = t;
         sp10.y = (temp << 11) + 0x1000;
         sp10.z = t;
-        func_800305D0(D_800EC2A0.unk14, &sp10);
-        D_800EC2A0.unk14->unk14 = 0;
-        D_800EC2A0.unk14->unk18 = temp << 5;
-        D_800EC2A0.unk14->unk1C = 0;
-        func_80015524(&D_800EC2A0, 7);
-        func_80016A80(&D_800EC2A0);
-        func_8001D4C8(&D_800E7DC0, D_800EC2A0.unk0->unk6);
-        func_8001D550(D_800EC418, &D_800E7DC0, &D_800EC2A0);
+        func_800305D0(D_800EC2A0_player.unk14, &sp10);
+        D_800EC2A0_player.unk14->unk14 = 0;
+        D_800EC2A0_player.unk14->unk18 = temp << 5;
+        D_800EC2A0_player.unk14->unk1C = 0;
+        func_80015524(&D_800EC2A0_player, 7);
+        func_80016A80(&D_800EC2A0_player);
+        func_8001D4C8(&D_800E7DC0, D_800EC2A0_player.unk0->unk6);
+        func_8001D550(D_800EC418, &D_800E7DC0, &D_800EC2A0_player);
     }
 }

@@ -18,7 +18,7 @@ typedef struct UnkAF040 {
     s16 unkE;
 } UnkAF040;
 
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern UnkAF040 D_800AF040[];
 extern s32 func_80064B68(void);
 extern int abs(int);
@@ -27,12 +27,12 @@ s32 func_80065A84(void) {
     s32 lim;
 
     if (func_80064B68() != 0) {
-        if (((D_800EC2A0.unk138 >> 12) == 1) && ((D_800EC2A0.unk50 >> 28) == 0xA)) {
+        if (((D_800EC2A0_player.unk138 >> 12) == 1) && ((D_800EC2A0_player.unk50 >> 28) == 0xA)) {
             return 1;
         }
-        if (D_800EC2A0.unkEC >= 0) {
-            lim = D_800AF040[D_800EC2A0.unkEC].unkC;
-            return (abs(D_800EC2A0.unk106) <= lim) && (abs(D_800EC2A0.unk104) <= lim);
+        if (D_800EC2A0_player.unkEC >= 0) {
+            lim = D_800AF040[D_800EC2A0_player.unkEC].unkC;
+            return (abs(D_800EC2A0_player.unk106) <= lim) && (abs(D_800EC2A0_player.unk104) <= lim);
         }
     }
     return 0;

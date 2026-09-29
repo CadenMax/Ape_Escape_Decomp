@@ -7,13 +7,13 @@ typedef struct {
     s32 unk2C;
 } Struct_800EC2A0;
 
-extern Struct_800EC2A0 D_800EC2A0;
+extern Struct_800EC2A0 D_800EC2A0_player;
 
 s32 func_80057114(s32 arg0, s32 arg1, s32 arg2) {
     s32 dx;
     s32 dz;
 
-    dx = D_800EC2A0.unk24 - arg0;
-    dz = D_800EC2A0.unk2C - arg1;
+    dx = D_800EC2A0_player.unk24 - arg0;
+    dz = D_800EC2A0_player.unk2C - arg1;
     return ((dx * dx) + (dz * dz)) < (arg2 * arg2);
 }

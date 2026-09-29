@@ -9,7 +9,7 @@ typedef struct UnkStruct800EC2A0 {
     u16 unk2C;
 } UnkStruct800EC2A0;
 
-extern UnkStruct800EC2A0 D_800EC2A0;
+extern UnkStruct800EC2A0 D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern void func_80069918(s32 arg0, void *arg1);
 
@@ -19,7 +19,7 @@ void func_8006C264(void) {
     s16 sp[3];
 
     i = 0;
-    p = &D_800EC2A0;
+    p = &D_800EC2A0_player;
     do {
         D_800AE9D0 = (D_800AE9D0 * 5) + 1;
         sp[0] = (p->unk24 + ((D_800AE9D0 >> 8) & 0x7F)) - 0x40;

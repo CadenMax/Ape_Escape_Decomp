@@ -5,12 +5,12 @@ typedef struct {
     SVECTOR vector;
 } State;
 
-extern State D_800EC2A0;
+extern State D_800EC2A0_player;
 
 void func_8004B8A0(s32 unused, s32 mode, SVECTOR *out) {
     switch (mode) {
     case 0:
-        *out = D_800EC2A0.vector;
+        *out = D_800EC2A0_player.vector;
         break;
     case 1:
         out->vx = 0;

@@ -62,7 +62,7 @@ extern Main D_800EC410;
 extern u16 D_800AE9D0;
 extern s32 D_800EC2C4;
 extern s32 D_800EC2CC;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 
 extern void func_8004D3BC(s32);
 extern void func_80088144(s32, s32);
@@ -107,9 +107,9 @@ s32 func_80143158(Ctrl *p) {
             s.rot.vy = 0;
             s.rot.vx = 0;
             s.rot.vz = -0x1000;
-            s.x = D_800EC2A0.unk24;
-            s.y = D_800EC2A0.unk28;
-            s.z = D_800EC2A0.unk2C + 0x40;
+            s.x = D_800EC2A0_player.unk24;
+            s.y = D_800EC2A0_player.unk28;
+            s.z = D_800EC2A0_player.unk2C + 0x40;
             e = func_80072280();
             if (e != 0) {
                 e->rot = s.rot;

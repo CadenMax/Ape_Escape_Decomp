@@ -19,7 +19,7 @@ extern u8 D_800E6A20[];
 extern u8 D_800E6990[];
 extern u8 D_800E6980[];
 extern u8 D_800F51E0[];
-extern u8 D_800EC2A0[];
+extern u8 D_800EC2A0_player[];
 
 s32 func_80010B50(s32 arg0) {
     void *temp;
@@ -37,7 +37,7 @@ s32 func_80010B50(s32 arg0) {
         i++;
         p += 0x250;
     }
-    func_80032728(D_800EC2A0, 0x53);
+    func_80032728(D_800EC2A0_player, 0x53);
     i = 0;
     q = D_800E6A20;
     while (i < 0x10) {

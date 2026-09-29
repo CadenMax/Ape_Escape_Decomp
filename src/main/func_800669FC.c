@@ -10,7 +10,7 @@ typedef struct {
     s32 unk128;
 } Struct800EC2A0;
 
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern s32 func_80046638(s32 arg0, s32 arg1, s32 arg2);
 
 s32 func_800669FC(s32 arg0) {
@@ -18,12 +18,12 @@ s32 func_800669FC(s32 arg0) {
     s32 dz;
     s32 len;
 
-    dx = (D_800EC2A0.unk120 - D_800EC2A0.unk114) / 64;
-    dz = (D_800EC2A0.unk128 - D_800EC2A0.unk11C) / 64;
+    dx = (D_800EC2A0_player.unk120 - D_800EC2A0_player.unk114) / 64;
+    dz = (D_800EC2A0_player.unk128 - D_800EC2A0_player.unk11C) / 64;
     len = func_80046638(dx, 0, dz) * 64;
     if (arg0 < len) {
-        D_800EC2A0.unk120 = D_800EC2A0.unk114 + (dx * arg0) / (len / 64);
-        D_800EC2A0.unk128 = D_800EC2A0.unk11C + (dz * arg0) / (len / 64);
+        D_800EC2A0_player.unk120 = D_800EC2A0_player.unk114 + (dx * arg0) / (len / 64);
+        D_800EC2A0_player.unk128 = D_800EC2A0_player.unk11C + (dz * arg0) / (len / 64);
         return len;
     }
     return 0;

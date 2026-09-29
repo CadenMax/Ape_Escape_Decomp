@@ -9,9 +9,9 @@ typedef struct {
     s16 unk2C;
 } Struct_800EC2A0;
 
-extern Struct_800EC2A0 D_800EC2A0;
+extern Struct_800EC2A0 D_800EC2A0_player;
 extern void func_8006B5D0(s16 a0, s16 a1, s16 a2);
 
 void func_8006BFE4(void) {
-    func_8006B5D0(D_800EC2A0.unk24, D_800EC2A0.unk28, D_800EC2A0.unk2C);
+    func_8006B5D0(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C);
 }

@@ -113,7 +113,7 @@ extern Game D_800E6990;
 extern s32 D_800E7980[];
 extern Gfx D_800EC410;
 extern Pad D_800E53E0;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern s8 D_800EC392;
 extern u8 D_800E69D6;
 extern u16 D_800EC2FE;
@@ -188,7 +188,7 @@ void func_80049614(Cam *cam, s32 mode) {
         if (D_800E6990.unk40 != 0) {
             dist = D_800E6990.unk36;
         }
-        if ((D_800EC2A0.unk70 & 0xF0) == 0x80) {
+        if ((D_800EC2A0_player.unk70 & 0xF0) == 0x80) {
             ofsB = -0xDC;
             dist = 0x26C;
         }
@@ -258,7 +258,7 @@ skip:
             cam->unk34 = 0;
         }
     }
-    if (cam->unk32 != 0 && (D_800EC2A0.unk70 & 0xF0) != 0x80) {
+    if (cam->unk32 != 0 && (D_800EC2A0_player.unk70 & 0xF0) != 0x80) {
         cam->unk38 += dist - 0x80;
         cam->unk38 /= 2;
     } else if (D_800EC410.unk8158 == 10) {
@@ -352,8 +352,8 @@ skip:
     if (flg == 0) {
         s16 e = sc->unk1A - cam->unk1C;
         if (e != 0 && abs(e) < 0x60 &&
-            ((D_800EC2A0.unk70 & 0xF0) == 0x20 || (D_800EC2A0.unk70 & 0xF0) == 0x30 ||
-             (D_800EC2A0.unk70 & 0xF0) == 0xA0 || D_800EC2A0.unk5E == 6)) {
+            ((D_800EC2A0_player.unk70 & 0xF0) == 0x20 || (D_800EC2A0_player.unk70 & 0xF0) == 0x30 ||
+             (D_800EC2A0_player.unk70 & 0xF0) == 0xA0 || D_800EC2A0_player.unk5E == 6)) {
             if (sc->unk78 > 0 && e < 0) {
                 e = -e * 4;
             }
@@ -381,10 +381,10 @@ skip:
         k = dx;
         m = dz;
     }
-    if ((D_800EC2A0.unk70 & 0xF0) == 0x50 && (r = sc->unk6C) > 0) {
+    if ((D_800EC2A0_player.unk70 & 0xF0) == 0x50 && (r = sc->unk6C) > 0) {
         sc->unkA += r << 6;
     }
-    if (sc->unk64 > 0xE0 && sc->unk6C > 0x20 && (D_800EC2A0.unk70 & 0xF0) != 0x40 && sc->unk78 < 0) {
+    if (sc->unk64 > 0xE0 && sc->unk6C > 0x20 && (D_800EC2A0_player.unk70 & 0xF0) != 0x40 && sc->unk78 < 0) {
         cam->unk38 = cam->unk38 * 7 / 8;
         if (cam->unk38 < 0x200) {
             cam->unk38 = 0x200;
@@ -425,7 +425,7 @@ skip:
         sc->unk0 += sc->unk68 * 3 / 2;
         sc->unk4 += sc->unk70 * 3 / 2;
     }
-    if ((D_800EC2A0.unk70 & 0xF0) == 0x50 && (r = sc->unk6C) > 0) {
+    if ((D_800EC2A0_player.unk70 & 0xF0) == 0x50 && (r = sc->unk6C) > 0) {
         sc->unk2 -= r << 6;
     }
     if ((s16)sc->unk2 > 0) {
@@ -442,12 +442,12 @@ skip:
     }
     cam->unk12 = ((s16)sc->unk8 + cam->unk12 * 31) / 32;
     cam->unk16 = ((s16)sc->unkC + cam->unk16 * 31) / 32;
-    if ((D_800EC2A0.unk70 & 0xF0) == 0x40) {
+    if ((D_800EC2A0_player.unk70 & 0xF0) == 0x40) {
         cam->unk14 = ((s16)sc->unkA + cam->unk14 * 31) / 32;
     } else {
         cam->unk14 = ((s16)sc->unkA + cam->unk14 * 15) / 16;
     }
-    if (sc->unk64 < ((D_800EC2A0.unk70 & 0xF0) == 0x50 ? 0x30 : 0x20)) {
+    if (sc->unk64 < ((D_800EC2A0_player.unk70 & 0xF0) == 0x50 ? 0x30 : 0x20)) {
         if (sc->unk6C < 0) {
             cam->unk5A = sc->unk6C - 8;
         }
@@ -470,7 +470,7 @@ skip:
     } else {
         cam->unkA = ((s16)sc->unk0 + cam->unkA) / 2;
         cam->unkE = ((s16)sc->unk4 + cam->unkE) / 2;
-        if ((D_800EC2A0.unk70 & 0xF0) == 0x40) {
+        if ((D_800EC2A0_player.unk70 & 0xF0) == 0x40) {
             cam->unkC = ((s16)sc->unk2 + cam->unkC * 63) / 64;
         } else {
             cam->unkC = ((s16)sc->unk2 + cam->unkC * 31) / 32;

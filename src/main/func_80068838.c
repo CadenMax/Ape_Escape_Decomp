@@ -82,7 +82,7 @@ typedef struct Struct800EC410 {
 } Struct800EC410;
 
 extern Struct800B4E30 *D_800B4E30;
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800EC410 D_800EC410;
 extern u8 D_800E7DC0[];
 
@@ -103,17 +103,17 @@ void func_80068838(void) {
     arg = D_800B4E30->unk8;
     scr->unk4C = arg;
     scr->unk50 = D_800B4E30->unkC;
-    D_800EC2A0.unk18 = D_800B4E30->unk0;
-    D_800EC2A0.unk5C++;
-    D_800EC2A0.unk120 = 0;
-    D_800EC2A0.unk124 = 0;
-    D_800EC2A0.unk128 = 0;
+    D_800EC2A0_player.unk18 = D_800B4E30->unk0;
+    D_800EC2A0_player.unk5C++;
+    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.unk124 = 0;
+    D_800EC2A0_player.unk128 = 0;
     func_80064A38(arg);
-    D_800B4E30->unk34 = D_800EC2A0.unk24;
-    D_800B4E30->unk38 = D_800EC2A0.unk28;
-    D_800B4E30->unk3C = D_800EC2A0.unk2C;
-    D_800B4E30->unk6C = D_800EC2A0.unk5C;
-    func_80014AA4(&D_800EC2A0.unk60, &D_800EC2A0.unk68, D_800B4E30->unk24, 1);
+    D_800B4E30->unk34 = D_800EC2A0_player.unk24;
+    D_800B4E30->unk38 = D_800EC2A0_player.unk28;
+    D_800B4E30->unk3C = D_800EC2A0_player.unk2C;
+    D_800B4E30->unk6C = D_800EC2A0_player.unk5C;
+    func_80014AA4(&D_800EC2A0_player.unk60, &D_800EC2A0_player.unk68, D_800B4E30->unk24, 1);
     func_800157A0((Unk6A20 *)((u8 *)D_800B4E30 + 0x10), 1);
     func_80016A80((Unk6A20 *)((u8 *)D_800B4E30 + 0x10));
     func_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], (s32 *)D_800E7DC0,

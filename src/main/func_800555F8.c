@@ -18,7 +18,7 @@ typedef struct Vec8 {
     s16 unk6;
 } Vec8;
 
-extern Struct80055D48 D_800EC2A0;
+extern Struct80055D48 D_800EC2A0_player;
 
 extern void *func_800A3820(void *, s32, s32);
 extern void func_80055544(Struct80055D48 *, Vec8 *, s32, s32);
@@ -28,8 +28,8 @@ void func_800555F8(Struct80055D48 *arg0, s32 arg1) {
     Vec8 sp18;
 
     func_800A3820(&sp18, 0, 8);
-    sp18.unk0 = D_800EC2A0.unk24 - arg0->unk24;
-    sp18.unk4 = D_800EC2A0.unk2C - arg0->unk2C;
+    sp18.unk0 = D_800EC2A0_player.unk24 - arg0->unk24;
+    sp18.unk4 = D_800EC2A0_player.unk2C - arg0->unk2C;
     sp10 = sp18;
     func_80055544(arg0, &sp10, arg1, 0);
 }

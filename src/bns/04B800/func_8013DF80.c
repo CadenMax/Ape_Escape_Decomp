@@ -12,7 +12,7 @@ typedef struct Obj {
 } Obj;
 
 extern u32 D_800EC410;
-extern Obj D_800EC2A0;
+extern Obj D_800EC2A0_player;
 
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
@@ -28,10 +28,10 @@ void func_8013DF80(Obj *arg0) {
 
     phase = arg0->unkC9 % 5;
     if (phase == 0) {
-        sp18[0] = (D_800EC2A0.x + ((func_8002FC40((D_800EC410 << 12) / 100) * 400) / 4096)) - arg0->x;
+        sp18[0] = (D_800EC2A0_player.x + ((func_8002FC40((D_800EC410 << 12) / 100) * 400) / 4096)) - arg0->x;
         dz = (func_8002FB70((D_800EC410 << 12) / 100) * 400) / 4096;
-        sp18[2] = (D_800EC2A0.z + dz) - arg0->z;
-        sp18[1] = D_800EC2A0.y - (arg0->y + 0x7D);
+        sp18[2] = (D_800EC2A0_player.z + dz) - arg0->z;
+        sp18[1] = D_800EC2A0_player.y - (arg0->y + 0x7D);
         func_80030200(sp18, sp18, dz);
         sp18[0] = sp18[0] / 32;
         sp18[1] = sp18[1] / 32;

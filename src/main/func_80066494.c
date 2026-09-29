@@ -27,19 +27,19 @@ typedef struct {
     Vec8 unk19C;
 } Struct800E53E0;
 
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800E53E0 D_800E53E0;
 extern void func_8007B3D4(s32 arg0);
 
 void func_80066494(void) {
     Struct800E53E0 *src = &D_800E53E0;
 
-    D_800EC2A0.unk124 = 0;
-    D_800EC2A0.unk118 = 0;
-    D_800EC2A0.unk28 += 0x10;
-    D_800EC2A0.unk120 = D_800EC2A0.unk60.h[0] * 16;
-    D_800EC2A0.unk128 = D_800EC2A0.unk60.h[2] * 16;
-    D_800EC2A0.unk74 = src->unk19C;
-    D_800EC2A0.unk60 = D_800EC2A0.unk74;
+    D_800EC2A0_player.unk124 = 0;
+    D_800EC2A0_player.unk118 = 0;
+    D_800EC2A0_player.unk28 += 0x10;
+    D_800EC2A0_player.unk120 = D_800EC2A0_player.unk60.h[0] * 16;
+    D_800EC2A0_player.unk128 = D_800EC2A0_player.unk60.h[2] * 16;
+    D_800EC2A0_player.unk74 = src->unk19C;
+    D_800EC2A0_player.unk60 = D_800EC2A0_player.unk74;
     func_8007B3D4(0);
 }

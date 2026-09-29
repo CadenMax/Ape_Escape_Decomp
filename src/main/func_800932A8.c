@@ -83,7 +83,7 @@ typedef struct Struct932A8 {
 } Struct932A8;
 
 extern Model *D_800B4E24;
-extern Camera D_800EC2A0;
+extern Camera D_800EC2A0_player;
 
 extern void func_8002FCE0(Vec8 *, void *);
 extern void func_80030200(Vec8 *, Vec8 *);
@@ -116,25 +116,25 @@ s32 func_800932A8(Struct932A8 *arg0) {
     sp10.unk2 = arg0->unk6;
     func_8002FCE0(&sp10, D_800B4E24[arg0->unkC].unk1C);
 
-    if (D_800B4E24[arg0->unkC].unk12 < D_800EC2A0.unk28 - D_800EC2A0.unk46) {
+    if (D_800B4E24[arg0->unkC].unk12 < D_800EC2A0_player.unk28 - D_800EC2A0_player.unk46) {
         return 0;
     }
-    if (D_800EC2A0.unk28 < D_800B4E24[arg0->unkC].unk12) {
+    if (D_800EC2A0_player.unk28 < D_800B4E24[arg0->unkC].unk12) {
         return 0;
     }
 
     sp28.x = D_800B4E24[arg0->unkC].unk10;
     sp28.z = D_800B4E24[arg0->unkC].unk14;
-    sp30.x = D_800EC2A0.unk24;
-    sp30.z = D_800EC2A0.unk2C;
+    sp30.x = D_800EC2A0_player.unk24;
+    sp30.z = D_800EC2A0_player.unk2C;
     if (func_800934D8(&sp28, &sp30, -arg0->unk6, &sp18) > arg0->unk10) {
         return 0;
     }
 
     if (sp18.d < arg0->unkE) {
-        sp10.unk0 = D_800EC2A0.unk24 - sp18.x;
-        sp10.unk2 = D_800EC2A0.unk28 - D_800B4E24[arg0->unkC].unk12;
-        sp10.unk4 = D_800EC2A0.unk2C - sp18.z;
+        sp10.unk0 = D_800EC2A0_player.unk24 - sp18.x;
+        sp10.unk2 = D_800EC2A0_player.unk28 - D_800B4E24[arg0->unkC].unk12;
+        sp10.unk4 = D_800EC2A0_player.unk2C - sp18.z;
         func_80030200(&sp10, &sp10);
         p = func_80072280();
         if (p != 0) {

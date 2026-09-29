@@ -13,14 +13,14 @@ typedef struct Struct53E0 {
     s32 unk170;
 } Struct53E0;
 
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern Struct53E0 D_800E53E0;
 
 s32 func_80065624(void) {
     u16 *ptr;
 
     ptr = *(u16 **)0x1F800048;
-    if (D_800EC2A0.unk5C == ptr[(D_800EC2A0.unk5E & 0x7F) * 4] + 1) {
+    if (D_800EC2A0_player.unk5C == ptr[(D_800EC2A0_player.unk5E & 0x7F) * 4] + 1) {
         if (((Struct53E0 *)((D_800E53E0.unk170 * 2) + (u8 *)&D_800E53E0))->unkA4 == 0x10) {
             return 1;
         }

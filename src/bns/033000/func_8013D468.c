@@ -13,7 +13,7 @@ typedef struct Entity {
     u16 *unk88;
 } Entity;
 
-extern u16 D_800EC2A0[];
+extern u16 D_800EC2A0_player[];
 
 extern void func_8013D208(Entity *, s32);
 extern s32 func_80046360(s32, s32);
@@ -34,9 +34,9 @@ void func_8013D468(Entity *arg0) {
         ang = func_80046360(arg0->unk60, arg0->unk64);
         ang = (ang + 0x1638) % 4096;
         func_8005815C(arg0, 300,
-                      (s16) (D_800EC2A0[0x12] - ((func_8002FC40(ang) * 100) >> 12)),
-                      (s16) (D_800EC2A0[0x14] + 100),
-                      (s16) (D_800EC2A0[0x16] - ((func_8002FB70(ang) * 100) >> 12)),
+                      (s16) (D_800EC2A0_player[0x12] - ((func_8002FC40(ang) * 100) >> 12)),
+                      (s16) (D_800EC2A0_player[0x14] + 100),
+                      (s16) (D_800EC2A0_player[0x16] - ((func_8002FB70(ang) * 100) >> 12)),
                       0, 0x100);
     }
 }

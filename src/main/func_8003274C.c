@@ -64,7 +64,7 @@ typedef struct {
     u16 unk8246;
 } StructEC410;
 
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern s32 D_800EC0D0[18];
 extern Struct16 D_800EC120[];
@@ -104,33 +104,33 @@ s32 func_8003274C(void) {
     func_80032AFC(0);
 
     D_800EC410.unk8246 = 6;
-    D_800EC2A0.unk18 = D_800EC410.unk81A8;
-    func_80015B50(&D_800EC2A0, D_800EC410.unk81A4);
+    D_800EC2A0_player.unk18 = D_800EC410.unk81A8;
+    func_80015B50(&D_800EC2A0_player, D_800EC410.unk81A4);
 
-    D_800EC2A0.unk66 = 1;
-    D_800EC2A0.unk46 = 0x100;
-    D_800EC2A0.unkE8 = 5;
+    D_800EC2A0_player.unk66 = 1;
+    D_800EC2A0_player.unk46 = 0x100;
+    D_800EC2A0_player.unkE8 = 5;
     D_800F4E84 = 0;
-    D_800EC2A0.unk8E = 0x1000;
-    D_800EC2A0.unk30 = 0;
-    D_800EC2A0.unk34 = 0;
-    D_800EC2A0.unk38 = 0;
-    D_800EC2A0.unk120 = 0;
-    D_800EC2A0.unk124 = 0;
-    D_800EC2A0.unk128 = 0;
-    D_800EC2A0.unk114 = 0;
-    D_800EC2A0.unk118 = 0;
-    D_800EC2A0.unk11C = 0;
-    D_800EC2A0.unk50 = 0;
-    D_800EC2A0.unkE0 = 0;
-    D_800EC2A0.unkEC = 0;
-    D_800EC2A0.unk148 = 0;
-    D_800EC2A0.unkFE = 0;
-    D_800EC2A0.unk12C = 0;
-    D_800EC2A0.unk138 = 0;
-    D_800EC2A0.unk70 = 0;
-    D_800EC2A0.unkF4 = 0xFFFFFF;
-    D_800EC2A0.unkF8 = 0xFFFFFF;
+    D_800EC2A0_player.unk8E = 0x1000;
+    D_800EC2A0_player.unk30 = 0;
+    D_800EC2A0_player.unk34 = 0;
+    D_800EC2A0_player.unk38 = 0;
+    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.unk124 = 0;
+    D_800EC2A0_player.unk128 = 0;
+    D_800EC2A0_player.unk114 = 0;
+    D_800EC2A0_player.unk118 = 0;
+    D_800EC2A0_player.unk11C = 0;
+    D_800EC2A0_player.unk50 = 0;
+    D_800EC2A0_player.unkE0 = 0;
+    D_800EC2A0_player.unkEC = 0;
+    D_800EC2A0_player.unk148 = 0;
+    D_800EC2A0_player.unkFE = 0;
+    D_800EC2A0_player.unk12C = 0;
+    D_800EC2A0_player.unk138 = 0;
+    D_800EC2A0_player.unk70 = 0;
+    D_800EC2A0_player.unkF4 = 0xFFFFFF;
+    D_800EC2A0_player.unkF8 = 0xFFFFFF;
 
     D_800EC0D0[0] = 0;
     D_800EC0D0[1] = 0xAD;

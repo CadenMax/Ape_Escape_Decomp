@@ -12,7 +12,7 @@ typedef struct Entity {
 } Entity;
 
 extern s32 D_800EC2C8;
-extern Entity D_800EC2A0;
+extern Entity D_800EC2A0_player;
 extern void func_8013E098(Entity *, s16, s16);
 extern int abs(int);
 
@@ -31,7 +31,7 @@ void func_8013E1A4(Entity *arg0) {
             arg0->unk28 = base - 0xC;
         }
     }
-    func_8013E098(arg0, (s16) (D_800EC2A0.unk24 - arg0->unk24), (s16) (D_800EC2A0.unk2C - arg0->unk2C));
+    func_8013E098(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24), (s16) (D_800EC2A0_player.unk2C - arg0->unk2C));
     arg0->unk24 += (arg0->unk60 * 5) >> 9;
     arg0->unk2C += (arg0->unk64 * 5) >> 9;
 }

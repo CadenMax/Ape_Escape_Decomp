@@ -59,7 +59,7 @@ typedef struct Player {
 } Player;
 
 extern Game D_800EC410;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Save D_800E3950;
 extern s32 D_800E3958;
 extern s32 D_800E3960;
@@ -108,7 +108,7 @@ extern void func_8013EA24(void);
  *   1 enter a room, 3 playing, 7 leave to the level select (Time Station pad,
  *   pause QUIT), 0x13 -> 0x14 -> 8 reached the stage exit/goal, 10 death
  *   (takes a life; at 0 lives -> 9, game over), 0xB respawn, 0x18/0x19 stage
- *   arrival, 0x1C pause Retry, 0x20 / 0x22 attract demo ended / interrupted.
+ *   arrival, 16 monkey caught (+0x816E++), 0x1C pause Retry, 0x20 / 0x22 attract demo ended / interrupted.
  * While the reason is 0x20 or 0x22 further requests are ignored. */
 s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
     Rect8 r;
@@ -221,9 +221,9 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         func_80096718(D_800EC410.unk812C);
     case 22:
         D_800EC410.unk8100 = -1;
-        D_800EC2A0.unk38 = 0;
-        D_800EC2A0.unk34 = 0;
-        D_800EC2A0.unk30 = 0;
+        D_800EC2A0_player.unk38 = 0;
+        D_800EC2A0_player.unk34 = 0;
+        D_800EC2A0_player.unk30 = 0;
         func_800876E4();
         D_800EC410.unk8138 = 2;
         D_800EC410.unk813A = 0;
@@ -264,7 +264,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         func_80011208();
         D_800EC410.unk813A = 0;
         if (D_800EC410.unk8158 == 1) {
-            D_800EC2A0.unkF2 = D_800EC2A0.unkF3;
+            D_800EC2A0_player.unkF2 = D_800EC2A0_player.unkF3;
         }
         func_8005DEBC();
         D_800EC410.unk813E = 1;

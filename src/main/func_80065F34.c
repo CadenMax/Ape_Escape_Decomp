@@ -25,7 +25,7 @@ typedef struct {
 } Struct800E53E0;
 
 extern Struct800EC0D0 D_800EC0D0;
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800E53E0 D_800E53E0;
 
 extern void func_8001418C(s32, s32, s32);
@@ -33,17 +33,17 @@ extern void func_8001418C(s32, s32, s32);
 void func_80065F34(void) {
     s32 temp;
 
-    if ((s16) D_800EC2A0.unk100++ < D_800EC0D0.unk18) {
-        D_800EC2A0.unk124 += D_800EC0D0.unk34 << 7;
+    if ((s16) D_800EC2A0_player.unk100++ < D_800EC0D0.unk18) {
+        D_800EC2A0_player.unk124 += D_800EC0D0.unk34 << 7;
         func_8001418C(1, 0x8C, 5);
     } else {
         temp = 0;
-        D_800EC2A0.unk124 += D_800EC0D0.unk40 << 7;
+        D_800EC2A0_player.unk124 += D_800EC0D0.unk40 << 7;
         if ((u16) (D_800E53E0.unk1B4 + 7) >= 0xF || D_800E53E0.unk1BC >= 0x321) {
             temp = D_800EC0D0.unk44 << 5;
         }
-        if (temp < D_800EC2A0.unk124) {
-            D_800EC2A0.unk124 = temp;
+        if (temp < D_800EC2A0_player.unk124) {
+            D_800EC2A0_player.unk124 = temp;
         }
         func_8001418C(1, 0x50, 5);
     }

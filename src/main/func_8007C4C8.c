@@ -38,7 +38,7 @@ typedef struct UnkF51E0 {
     Unk8005815CSub *unk50;
 } UnkF51E0;
 
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern UnkF51E0 D_800F51E0;
 
 extern Unk8005815CSub *func_80072280(void);
@@ -53,11 +53,11 @@ void func_8007C4C8(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
         p->unk4 = (D_800F51E0.unk36 + D_800F51E0.unk3E * 7) >> 3;
         p->unk8 = (D_800F51E0.unk38 + D_800F51E0.unk40 * 7) >> 3;
         p->unk20 = arg1 + 0x20;
-        p->unk18 = D_800EC2A0.unk60;
+        p->unk18 = D_800EC2A0_player.unk60;
         p->unk24 = arg2;
         p->unk26 = arg3;
         D_800F51E0.unk4C = p;
-        func_80071EA4(6, p, &D_800EC2A0);
+        func_80071EA4(6, p, &D_800EC2A0_player);
     }
     p = func_80072280();
     if (p != 0) {
@@ -65,10 +65,10 @@ void func_8007C4C8(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
         p->unk4 = (D_800F51E0.unk36 * 5 + D_800F51E0.unk3E * 3) >> 3;
         p->unk8 = (D_800F51E0.unk38 * 5 + D_800F51E0.unk40 * 3) >> 3;
         p->unk20 = arg1;
-        p->unk18 = D_800EC2A0.unk60;
+        p->unk18 = D_800EC2A0_player.unk60;
         p->unk24 = arg2;
         p->unk26 = arg3;
         D_800F51E0.unk50 = p;
-        func_80071EA4(6, p, &D_800EC2A0);
+        func_80071EA4(6, p, &D_800EC2A0_player);
     }
 }

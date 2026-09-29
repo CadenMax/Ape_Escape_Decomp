@@ -13,15 +13,15 @@ typedef struct Thing {
     s16 unk64;
 } Thing;
 
-extern Thing D_800EC2A0;
+extern Thing D_800EC2A0_player;
 extern void func_80030200(s16 *a, s16 *b);
 
 void func_8013D254(Thing *arg0) {
     s16 *temp;
 
-    arg0->unk60 = D_800EC2A0.unk24 - arg0->unk24;
-    arg0->unk62 = D_800EC2A0.unk28 - arg0->unk28;
-    arg0->unk64 = D_800EC2A0.unk2C - arg0->unk2C;
+    arg0->unk60 = D_800EC2A0_player.unk24 - arg0->unk24;
+    arg0->unk62 = D_800EC2A0_player.unk28 - arg0->unk28;
+    arg0->unk64 = D_800EC2A0_player.unk2C - arg0->unk2C;
     temp = &arg0->unk60;
     func_80030200(temp, temp);
 }

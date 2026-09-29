@@ -48,7 +48,7 @@ typedef struct Table {
 
 extern Node *D_800B4E24;
 extern Table D_800EC410;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern void func_8008FD10(s16, Actor *);
 
 s32 func_8013DFAC(Actor *arg0) {
@@ -60,12 +60,12 @@ s32 func_8013DFAC(Actor *arg0) {
     obj = &D_800EC410.unk8214[arg0->unk04];
     switch (arg0->unk02) {
     case 0:
-        if (D_800EC2A0.unk24 >= obj->unk00 - obj->unk06 &&
-            obj->unk00 + obj->unk06 >= D_800EC2A0.unk24 &&
-            D_800EC2A0.unk2C >= obj->unk04 - obj->unk0A &&
-            obj->unk04 + obj->unk0A >= D_800EC2A0.unk2C &&
-            D_800EC2A0.unk28 >= obj->unk02 - obj->unk08 &&
-            obj->unk02 >= D_800EC2A0.unk28) {
+        if (D_800EC2A0_player.unk24 >= obj->unk00 - obj->unk06 &&
+            obj->unk00 + obj->unk06 >= D_800EC2A0_player.unk24 &&
+            D_800EC2A0_player.unk2C >= obj->unk04 - obj->unk0A &&
+            obj->unk04 + obj->unk0A >= D_800EC2A0_player.unk2C &&
+            D_800EC2A0_player.unk28 >= obj->unk02 - obj->unk08 &&
+            obj->unk02 >= D_800EC2A0_player.unk28) {
             idx = obj->unk0E;
             if (idx >= 0) {
                 D_800B4E24[idx].unk16 = 0;

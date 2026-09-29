@@ -45,7 +45,7 @@ typedef struct St {
     s16 unk4;
 } St;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Ent D_80143D70;
 extern Ent2 D_80144598;
 extern s8 D_800EC392;
@@ -67,13 +67,13 @@ void func_801402D8(void *arg0) {
     St *st;
     u8 k;
 
-    if (D_800EC2A0.z < -0xA5A) {
+    if (D_800EC2A0_player.z < -0xA5A) {
         func_80049614(arg0, 0);
         return;
     }
-    e->px = D_800EC2A0.x;
-    e->py = D_800EC2A0.y - 0x80;
-    e->pz = D_800EC2A0.z;
+    e->px = D_800EC2A0_player.x;
+    e->py = D_800EC2A0_player.y - 0x80;
+    e->pz = D_800EC2A0_player.z;
     e->tx = (o->x + e->px * 3) / 4;
     e->ty = -0x1200;
     e->tz = (o->z + e->pz * 3) / 4;

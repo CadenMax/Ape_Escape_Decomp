@@ -27,7 +27,7 @@ typedef struct Camera {
     s32 unk2C;
 } Camera;
 
-extern Camera D_800EC2A0;
+extern Camera D_800EC2A0_player;
 extern u16 D_800AE9D0;
 
 extern void func_80055424(Entity *, s32);
@@ -45,8 +45,8 @@ void func_8013D790(Entity *this) {
     s16 ret;
     u32 tmp;
 
-    dx = this->unk9A - D_800EC2A0.unk24;
-    dy = this->unk9E - D_800EC2A0.unk2C;
+    dx = this->unk9A - D_800EC2A0_player.unk24;
+    dy = this->unk9E - D_800EC2A0_player.unk2C;
     dist = (dx * dx) + (dy * dy);
     if (dist < (s32) (this->unkA6 * this->unkA6)) {
         frame = this->unk5C + 3;

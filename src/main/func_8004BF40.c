@@ -76,7 +76,7 @@ extern Struct6980 D_800E6980;
 extern Struct6990 D_800E6990;
 extern u8 D_800E699D;
 extern Entity *D_800B4E00;
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 
 extern void func_800A3820(void *, s32, s32);
@@ -97,9 +97,9 @@ void func_8004BF40(void) {
     u16 flags;
 
     func_800A3820(&sp18, 0, 8);
-    sp18.unk0 = D_800EC2A0.unk24;
-    sp18.unk2 = D_800EC2A0.unk28 - 0x80;
-    sp18.unk4 = D_800EC2A0.unk2C;
+    sp18.unk0 = D_800EC2A0_player.unk24;
+    sp18.unk2 = D_800EC2A0_player.unk28 - 0x80;
+    sp18.unk4 = D_800EC2A0_player.unk2C;
     sp10 = sp18;
     nodes = D_800E6990.unk4C;
     if (D_800E6990.unkC != 0) {

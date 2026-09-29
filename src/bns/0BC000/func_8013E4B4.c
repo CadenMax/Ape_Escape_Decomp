@@ -20,7 +20,7 @@ typedef struct {
 } Scratch;
 
 extern Pos D_80142338;
-extern Pos D_800EC2A0;
+extern Pos D_800EC2A0_player;
 extern State D_80142320;
 extern s8 D_800EC392;
 extern u8 D_800E69D6;
@@ -43,12 +43,12 @@ s32 func_8013E4B4(s32 arg0) {
     if (st->unk1 >= 20) {
         return func_8013E8A8(arg0);
     }
-    if (st->unk0 != 0 && D_800EC2A0.y < -0xA20) {
+    if (st->unk0 != 0 && D_800EC2A0_player.y < -0xA20) {
         t = st->unkE;
         ang = (t * 48 + 0x400) % 0x1000;
-        sp->tx = D_800EC2A0.x;
-        sp->ty = D_800EC2A0.y - 0x40;
-        sp->tz = D_800EC2A0.x;
+        sp->tx = D_800EC2A0_player.x;
+        sp->ty = D_800EC2A0_player.y - 0x40;
+        sp->tz = D_800EC2A0_player.x;
         r = (t << 5) + 0x320;
         sp->x = sp->tx + ((func_8002FC40(ang) * r) >> 12);
         sp->y = sp->ty - (s16)((t << 5) + 0x1F4);
@@ -63,19 +63,19 @@ s32 func_8013E4B4(s32 arg0) {
         }
         return 1;
     }
-    v[0] = obj->x - D_800EC2A0.x;
-    v[1] = obj->y - D_800EC2A0.y;
-    v[2] = obj->z - D_800EC2A0.z;
+    v[0] = obj->x - D_800EC2A0_player.x;
+    v[1] = obj->y - D_800EC2A0_player.y;
+    v[2] = obj->z - D_800EC2A0_player.z;
     func_80030200(v, v);
-    sp->x = D_800EC2A0.x - ((v[0] * 45) >> 8);
-    sp->y = D_800EC2A0.y - 0x104;
-    sp->z = D_800EC2A0.z - ((v[2] * 45) >> 8);
+    sp->x = D_800EC2A0_player.x - ((v[0] * 45) >> 8);
+    sp->y = D_800EC2A0_player.y - 0x104;
+    sp->z = D_800EC2A0_player.z - ((v[2] * 45) >> 8);
     sp->tx = obj->x;
     sp->ty = obj->y;
     sp->tz = obj->z;
     if ((u8)(D_80142320.unk1 - 0xC) < 2) {
-        sp->x = D_800EC2A0.x - v[0] / 4;
-        sp->z = D_800EC2A0.z - v[2] / 4;
+        sp->x = D_800EC2A0_player.x - v[0] / 4;
+        sp->z = D_800EC2A0_player.z - v[2] / 4;
         if (D_80142320.unk1 == 0xC) {
             sp->x = obj->x - ((v[0] * 225) >> 10);
             sp->y = obj->y - 0x5F4;
@@ -85,9 +85,9 @@ s32 func_8013E4B4(s32 arg0) {
             sp->tz = obj->z;
         } else {
             sp->y -= 0x978;
-            sp->tx = (obj->x + D_800EC2A0.x * 3) / 4;
+            sp->tx = (obj->x + D_800EC2A0_player.x * 3) / 4;
             sp->ty += 0x960;
-            sp->tz = (obj->z + D_800EC2A0.z * 3) / 4;
+            sp->tz = (obj->z + D_800EC2A0_player.z * 3) / 4;
         }
     }
     if (D_800EC392 == 3 && D_800E69D6 != 1) {

@@ -22,7 +22,7 @@ typedef struct {
 
 extern StructB D_801408C0;
 extern Camera D_80140470;
-extern Camera D_800EC2A0;
+extern Camera D_800EC2A0_player;
 
 extern s32 func_800303E0(s32);
 extern void func_80047578(Actor *, s32, s32, s32);
@@ -41,16 +41,16 @@ s32 func_8013D57C(Actor *arg0) {
 
     arg0->unk2C = (D_801408C0.unk10 << 12) / 360;
 
-    p[2].vx = D_800EC2A0.pos.vx;
-    p[2].vy = D_800EC2A0.pos.vy - 0x80;
-    p[2].vz = D_800EC2A0.pos.vz;
-    p[1].vx = D_800EC2A0.pos.vx;
-    p[1].vy = D_800EC2A0.pos.vy - 0x80;
-    p[1].vz = D_800EC2A0.pos.vz;
+    p[2].vx = D_800EC2A0_player.pos.vx;
+    p[2].vy = D_800EC2A0_player.pos.vy - 0x80;
+    p[2].vz = D_800EC2A0_player.pos.vz;
+    p[1].vx = D_800EC2A0_player.pos.vx;
+    p[1].vy = D_800EC2A0_player.pos.vy - 0x80;
+    p[1].vz = D_800EC2A0_player.pos.vz;
 
-    d.vx = D_800EC2A0.pos.vx - obj->pos.vx;
+    d.vx = D_800EC2A0_player.pos.vx - obj->pos.vx;
     d.vy = 0;
-    d.vz = D_800EC2A0.pos.vz - obj->pos.vz;
+    d.vz = D_800EC2A0_player.pos.vz - obj->pos.vz;
 
     dist = func_800303E0(d.vx * d.vx + d.vz * d.vz);
 

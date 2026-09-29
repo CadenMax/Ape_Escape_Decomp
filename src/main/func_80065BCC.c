@@ -15,7 +15,7 @@ typedef struct {
     u16 unk6;
 } UnkStruct8;
 
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 
 s32 func_80065BCC(void) {
     UnkStruct8 *base;
@@ -24,10 +24,10 @@ s32 func_80065BCC(void) {
     s32 v0;
     s32 v1;
 
-    a1 = 0 < D_800EC2A0.unk8A;
-    idx = D_800EC2A0.unk5E & 0x7F;
+    a1 = 0 < D_800EC2A0_player.unk8A;
+    idx = D_800EC2A0_player.unk5E & 0x7F;
     base = *(UnkStruct8 **)0x1F800048;
-    v0 = D_800EC2A0.unk5C;
+    v0 = D_800EC2A0_player.unk5C;
     v1 = base[idx].unk2;
     return v1 < (v0 + a1);
 }

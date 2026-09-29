@@ -33,7 +33,7 @@ typedef struct UnkEC2A0 {
 } UnkEC2A0;
 
 extern UnkB4E30 *D_800B4E30;
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern void *D_800F4EA0[];
 
 extern void func_80015AE0(void *, void *);
@@ -43,9 +43,9 @@ void func_80032AFC(UnkHeader *arg0) {
 
     if (arg0 == 0) {
         D_800B4E30 = 0;
-        D_800EC2A0.unk14A = 0;
-        D_800EC2A0.unk14B = 0;
-        D_800EC2A0.unk148 = 0;
+        D_800EC2A0_player.unk14A = 0;
+        D_800EC2A0_player.unk14B = 0;
+        D_800EC2A0_player.unk148 = 0;
         return;
     }
 

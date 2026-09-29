@@ -83,7 +83,7 @@ typedef struct Unk800EC410 {
 } Unk800EC410;
 
 extern Unk800F5AE0 D_800F5AE0;
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 extern Unk800E53E0 D_800E53E0;
 extern Unk800EC410 D_800EC410;
 extern s32 D_800F5B10;
@@ -130,8 +130,8 @@ void func_80099588(void) {
     D_800F5AE0.unk34 += 7;
     if (D_800F5AE0.unk78 > 0) {
         D_800F5AE0.unk78--;
-        D_800F5AE0.unk30 = (s16)D_800EC2A0.unk60 >> 8;
-        D_800F5AE0.unk38 = (s16)D_800EC2A0.unk64 >> 8;
+        D_800F5AE0.unk30 = (s16)D_800EC2A0_player.unk60 >> 8;
+        D_800F5AE0.unk38 = (s16)D_800EC2A0_player.unk64 >> 8;
         return;
     }
 
@@ -157,7 +157,7 @@ void func_80099588(void) {
         }
     }
 
-    if (func_8007CAA8(7) != 0 && D_800EC2A0.unkF2 == 7 && D_800EC2A0.unkE8 > 0) {
+    if (func_8007CAA8(7) != 0 && D_800EC2A0_player.unkF2 == 7 && D_800EC2A0_player.unkE8 > 0) {
         if (D_800F5AE0.unk28 >= y) {
             state = D_800EC410.unk8158;
             if (state < 4) {

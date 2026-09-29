@@ -48,7 +48,7 @@ typedef struct {
 } Scratch;
 
 extern Unk53E0 D_800E53E0;
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern UnkEC0D0 D_800EC0D0;
 extern s32 D_800EC0E0;
 
@@ -61,15 +61,15 @@ void func_80066234(void) {
     if (D_800E53E0.unk178 != 0) {
         x = D_800E53E0.unk194;
         z = D_800E53E0.unk198;
-        D_800EC2A0.unk74.v.y = 0;
-        D_800EC2A0.unk74.v.x = x;
-        D_800EC2A0.unk74.v.z = z;
-        D_800EC2A0.unk114 = ((x * p->unk64 >> 7) * D_800EC0D0.unk24 * D_800EC0D0.unk30) >> 12;
-        D_800EC2A0.unk11C = ((z * p->unk64 >> 7) * D_800EC0D0.unk24 * D_800EC0D0.unk30) >> 12;
+        D_800EC2A0_player.unk74.v.y = 0;
+        D_800EC2A0_player.unk74.v.x = x;
+        D_800EC2A0_player.unk74.v.z = z;
+        D_800EC2A0_player.unk114 = ((x * p->unk64 >> 7) * D_800EC0D0.unk24 * D_800EC0D0.unk30) >> 12;
+        D_800EC2A0_player.unk11C = ((z * p->unk64 >> 7) * D_800EC0D0.unk24 * D_800EC0D0.unk30) >> 12;
     } else {
-        D_800EC2A0.unk74.raw = D_800EC2A0.unk60.raw;
+        D_800EC2A0_player.unk74.raw = D_800EC2A0_player.unk60.raw;
     }
-    D_800EC2A0.unk124 = D_800EC0E0 << 7;
-    D_800EC2A0.unk120 = D_800EC2A0.unk114;
-    D_800EC2A0.unk128 = D_800EC2A0.unk11C;
+    D_800EC2A0_player.unk124 = D_800EC0E0 << 7;
+    D_800EC2A0_player.unk120 = D_800EC2A0_player.unk114;
+    D_800EC2A0_player.unk128 = D_800EC2A0_player.unk11C;
 }

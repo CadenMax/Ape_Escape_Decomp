@@ -21,7 +21,7 @@ typedef struct {
     s16 unk18, unk1A;
 } OtherState;
 
-extern State D_800EC2A0;
+extern State D_800EC2A0_player;
 extern OtherState D_800F5290;
 extern u8 D_800E69D6;
 extern void func_8007A1E0(s32);
@@ -30,21 +30,21 @@ extern void func_8004B530(void);
 extern void func_80099E00(void);
 
 s32 func_80065850(void) {
-    if ((D_800EC2A0.flags & 0xF0) == 0xC0 ||
-        (D_800EC2A0.flags & 0xF0) == 0xE0)
+    if ((D_800EC2A0_player.flags & 0xF0) == 0xC0 ||
+        (D_800EC2A0_player.flags & 0xF0) == 0xE0)
         return 0;
 
-    if ((D_800EC2A0.status >> 12) == 1 && !(D_800EC2A0.status & 15)) {
-        func_8007A1E0(D_800EC2A0.mode);
+    if ((D_800EC2A0_player.status >> 12) == 1 && !(D_800EC2A0_player.status & 15)) {
+        func_8007A1E0(D_800EC2A0_player.mode);
         D_800F5290.unk10 = 0;
-        D_800EC2A0.unk7C = 0;
-        D_800EC2A0.saved = D_800EC2A0.current;
+        D_800EC2A0_player.unk7C = 0;
+        D_800EC2A0_player.saved = D_800EC2A0_player.current;
         func_8006B8A8();
         D_800F5290.unk18 = -1;
         D_800F5290.unk1A = -1;
         if (D_800E69D6 == 1)
             func_8004B530();
-        if (D_800EC2A0.mode == 2)
+        if (D_800EC2A0_player.mode == 2)
             func_80099E00();
         return 1;
     }

@@ -17,7 +17,7 @@ typedef struct Cam {
 } Cam;
 
 extern u32 D_800EC410;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern u16 D_800AE9D0;
 
 extern void func_80055424(Obj *, s32);
@@ -37,9 +37,9 @@ void func_8013FAF4(Obj *obj, SVECTOR *pos) {
         func_80055424(obj, 0x5B);
     }
     if (!(obj->unkE0 & 1) && D_800EC410 % 3 == 0) {
-        v.vx = D_800EC2A0.unk24;
-        v.vy = D_800EC2A0.unk28;
-        v.vz = D_800EC2A0.unk2C;
+        v.vx = D_800EC2A0_player.unk24;
+        v.vy = D_800EC2A0_player.unk28;
+        v.vz = D_800EC2A0_player.unk2C;
         func_8013F984(pos, &v);
     }
     for (i = 8; i > 0; i--) {

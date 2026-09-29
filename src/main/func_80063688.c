@@ -129,7 +129,7 @@ typedef struct Scratch {
     u8 unk3F4;
 } Scratch;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Gfx D_800EC410;
 extern Game D_800E6990;
 extern u8 D_800E69C2;
@@ -231,7 +231,7 @@ void func_80063688(void) {
     if (D_800EC410.unk8158 == 0xC) {
         return;
     }
-    p = &D_800EC2A0;
+    p = &D_800EC2A0_player;
     if ((p->unk70 & 0xF0) == 0x20 || p->unk8C == 0xFFFF) {
         p->unk88 = p->unk5C + 1;
         func_80014FC0(p, p->unk5C, p->unk88, p->unk8A);
@@ -243,22 +243,22 @@ void func_80063688(void) {
         func_80014D90(p);
     }
 
-    if (D_800EC2A0.unkE0 & 1) {
-        func_80015F44(D_800EC2A0.unk14, D_800EC2A0.unk94);
+    if (D_800EC2A0_player.unkE0 & 1) {
+        func_80015F44(D_800EC2A0_player.unk14, D_800EC2A0_player.unk94);
     } else {
-        switch (D_800EC2A0.unk5E) {
+        switch (D_800EC2A0_player.unk5E) {
         case 0x46:
         case 0x47:
         case 0x4C:
-            func_80014AA4(D_800EC2A0.unk80, D_800EC2A0.unk68, D_800EC2A0.unk14, 1);
+            func_80014AA4(D_800EC2A0_player.unk80, D_800EC2A0_player.unk68, D_800EC2A0_player.unk14, 1);
             break;
         default:
-            func_80014AA4(&D_800EC2A0.unk60, D_800EC2A0.unk68, D_800EC2A0.unk14, 0);
+            func_80014AA4(&D_800EC2A0_player.unk60, D_800EC2A0_player.unk68, D_800EC2A0_player.unk14, 0);
             break;
         }
     }
 
-    q = &D_800EC2A0;
+    q = &D_800EC2A0_player;
     if (q->unkFE > 0) {
         squash(q);
     }
@@ -281,10 +281,10 @@ void func_80063688(void) {
         gte_ldv0(&sc->unk10);
         gte_rtps();
         gte_ReadSXY2(sxy);
-        func_8001F454(D_800E7DC0, D_800EC2A0.unk0->unk6, sxy >> 16);
+        func_8001F454(D_800E7DC0, D_800EC2A0_player.unk0->unk6, sxy >> 16);
     }
 
-    w = &D_800EC2A0;
+    w = &D_800EC2A0_player;
     if (w->unk102 != 0) {
         shadow(w, sc);
     } else if (D_800E6990.unk32 != 1 && D_800E6990.unk46 != 1) {
@@ -360,7 +360,7 @@ void func_80063688(void) {
     }
     func_8005E030(1, 0xFFFFFF);
 
-    u = &D_800EC2A0;
+    u = &D_800EC2A0_player;
     sc->unk18 = u->unk1C;
     sc->unk1C = u->unk1E;
     sc->unk20 = u->unk20;

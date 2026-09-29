@@ -39,7 +39,7 @@ typedef struct {
 
 extern State D_800F51E0;
 extern s32 D_800F51E8;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern s8 D_800EC392;
 extern u8 D_800E69C2;
 extern u8 D_800E69D6;
@@ -104,8 +104,8 @@ s32 func_8007ACC4(s32 a, s32 b) {
         }
         break;
     case 7:
-        if ((D_800EC2A0.unk70 & 0xF0) != 0xC0 && b == a) {
-            func_80099440(D_800EC2A0.unk24, D_800EC2A0.unk28, D_800EC2A0.unk2C);
+        if ((D_800EC2A0_player.unk70 & 0xF0) != 0xC0 && b == a) {
+            func_80099440(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C);
             func_8004AA44();
             Sound_PlaySE_800878D0(0x2E);
         }
@@ -138,8 +138,8 @@ s32 func_8007ACC4(s32 a, s32 b) {
     case 1:
         break;
     }
-    D_800EC2A0.unkF2 = a;
-    D_800EC2A0.unkF3 = b;
+    D_800EC2A0_player.unkF2 = a;
+    D_800EC2A0_player.unkF3 = b;
     if (a != 3 && D_800E69D6 == 1) {
         func_8004B530();
     }
@@ -147,8 +147,8 @@ s32 func_8007ACC4(s32 a, s32 b) {
         if (b != -1 && a != 9) {
             Sound_PlaySE_800878D0(0x24);
         }
-        if (D_800EC2A0.unk5E >= 0x80) {
-            func_80064268(D_800EC2A0.unk12C > D_800EC2A0.unk28 ? 0x24 : 0);
+        if (D_800EC2A0_player.unk5E >= 0x80) {
+            func_80064268(D_800EC2A0_player.unk12C > D_800EC2A0_player.unk28 ? 0x24 : 0);
         }
         func_80067A7C();
         if (func_8007F634() == 0) {

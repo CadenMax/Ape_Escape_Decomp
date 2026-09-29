@@ -21,7 +21,7 @@ typedef struct Shake {
 
 extern u16 D_800AE9D0;
 extern u8 D_80143718[];
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Shake D_80143EF8;
 extern void func_8006974C(s32, SVECTOR *, u8 *, s32);
 
@@ -42,13 +42,13 @@ void func_80140BF0(Obj *o, s32 n, s32 flag) {
             func_8006974C(n + 0xCA, &v, D_80143718, 0);
         }
     }
-    if (0xA8C - (n << 9) < D_800EC2A0.unk2C) {
+    if (0xA8C - (n << 9) < D_800EC2A0_player.unk2C) {
         D_80143EF8.amp = n * 16 + 0x50;
         D_80143EF8.time = 10;
     }
     if (D_80143EF8.time != 0) {
         D_80143EF8.time--;
-        D_800EC2A0.unk38 = -D_80143EF8.amp;
+        D_800EC2A0_player.unk38 = -D_80143EF8.amp;
         D_80143EF8.amp = D_80143EF8.amp * 3 / 4;
     }
 }

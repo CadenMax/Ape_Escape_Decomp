@@ -68,7 +68,7 @@ typedef struct Cam {
 
 extern UnkEC410 D_800EC410;
 extern Unk4E24 *D_800B4E24;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 
 extern void func_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -93,7 +93,7 @@ s32 func_80093A6C(Node *arg0) {
     item = &D_800EC410.items[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
-        c = &D_800EC2A0;
+        c = &D_800EC2A0_player;
         if (c->unk58 == arg0->unk4) {
             if (arg0->unkC > 0) {
                 arg0->unk2 = 3;
@@ -143,7 +143,7 @@ s32 func_80093A6C(Node *arg0) {
         arg0->unk8 = 0x300;
         arg0->unkA = 0;
         func_8001418C(0, 1, 5);
-        c2 = &D_800EC2A0;
+        c2 = &D_800EC2A0_player;
         sp10.vx = c2->unk24 + c2->unk30 - item->unk0;
         sp10.vy = 0;
         sp10.vz = c2->unk2C + c2->unk38 - item->unk4;

@@ -58,7 +58,7 @@ typedef struct Actor {
     /* 0xE0 */ u32 unkE0;
 } Actor;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 
 extern void func_80055F3C(Actor *, s32);
 extern void func_80058154(Actor *, s16);
@@ -118,7 +118,7 @@ void func_8013F2E0(Actor *arg0) {
         }
         break;
     case 2:
-        func_8005687C(arg0, D_800EC2A0.unk24 - arg0->unk24, D_800EC2A0.unk2C - arg0->unk2C, 0, 0x1000);
+        func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
         if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2 - 0xA) {
             func_8013F21C(arg0);
         }
@@ -144,7 +144,7 @@ void func_8013F2E0(Actor *arg0) {
         func_8013F030(arg0);
         break;
     case 5:
-        func_8005687C(arg0, D_800EC2A0.unk24 - arg0->unk24, D_800EC2A0.unk2C - arg0->unk2C, 0, 0x1000);
+        func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
         if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             if (++arg0->unk8F == 3) {
                 if (func_800567D8(arg0, 0x168, -0x1000, 0x400) != 0) {

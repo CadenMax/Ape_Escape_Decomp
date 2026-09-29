@@ -33,7 +33,7 @@ typedef struct {
 extern MATRIX D_800E7980;
 extern MATRIX D_800E7DC0;
 extern State D_80142320;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern u32 *D_800EC418;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -92,7 +92,7 @@ s32 func_8013DB94(Actor *arg0, void *arg1, s32 arg2) {
     func_800157A0(arg0, 3);
     func_80016A80(arg0);
     if ((u8)(D_80142320.unk1 - 2) < 3 || D_80142320.unk8 != 0) {
-        func_8001D4C8(&D_800E7DC0, D_800EC2A0.unk0->unk6);
+        func_8001D4C8(&D_800E7DC0, D_800EC2A0_player.unk0->unk6);
         func_8001D550(D_800EC418, &D_800E7DC0, arg0);
         return 0;
     }

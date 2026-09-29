@@ -36,7 +36,7 @@ typedef struct {
 } StructEC2A0;
 
 extern Gfx D_800EC410;
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern MATRIX D_800E7980;
 
 extern void func_8002FB20(MATRIX *);
@@ -58,14 +58,14 @@ void func_80020030(void) {
     p->r = 0xFF;
     p->g = 0;
     p->b = 0;
-    v.vx = D_800EC2A0.unk24;
-    v.vy = D_800EC2A0.unk28;
-    v.vz = D_800EC2A0.unk2C;
+    v.vx = D_800EC2A0_player.unk24;
+    v.vy = D_800EC2A0_player.unk28;
+    v.vz = D_800EC2A0_player.unk2C;
     gte_ldv0(&v);
     gte_rtps();
     gte_stsxy(&p->x0);
-    v.vx += (s16)D_800EC2A0.unk74 >> 3;
-    v.vz += (s16)D_800EC2A0.unk78 >> 3;
+    v.vx += (s16)D_800EC2A0_player.unk74 >> 3;
+    v.vz += (s16)D_800EC2A0_player.unk78 >> 3;
     gte_ldv0(&v);
     gte_rtps();
     gte_stsxy(&p->x1);
@@ -77,14 +77,14 @@ void func_80020030(void) {
     p->r = 0xFF;
     p->g = 0xFF;
     p->b = 0;
-    v.vx = D_800EC2A0.unk24;
-    v.vy = D_800EC2A0.unk28;
-    v.vz = D_800EC2A0.unk2C;
+    v.vx = D_800EC2A0_player.unk24;
+    v.vy = D_800EC2A0_player.unk28;
+    v.vz = D_800EC2A0_player.unk2C;
     gte_ldv0(&v);
     gte_rtps();
     gte_stsxy(&p->x0);
-    v.vx += (s16)D_800EC2A0.unk60 >> 3;
-    v.vz += (s16)D_800EC2A0.unk64 >> 3;
+    v.vx += (s16)D_800EC2A0_player.unk60 >> 3;
+    v.vz += (s16)D_800EC2A0_player.unk64 >> 3;
     gte_ldv0(&v);
     gte_rtps();
     gte_stsxy(&p->x1);

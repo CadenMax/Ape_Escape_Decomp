@@ -24,7 +24,7 @@ typedef struct {
     u8 b[8];
 } Bytes8;
 
-extern UnkStruct D_800EC2A0;
+extern UnkStruct D_800EC2A0_player;
 
 extern void func_8004B914(Entity *, s32, SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -43,9 +43,9 @@ void func_80140B0C(Entity *arg0) {
     s32 scale;
     s32 len;
 
-    sc[2].vx = D_800EC2A0.unk24;
-    sc[2].vy = D_800EC2A0.unk28;
-    sc[2].vz = D_800EC2A0.unk2C;
+    sc[2].vx = D_800EC2A0_player.unk24;
+    sc[2].vy = D_800EC2A0_player.unk28;
+    sc[2].vz = D_800EC2A0_player.unk2C;
     func_8004B914(arg0, 2, &pos);
     dir.vy = 0;
     dir.vx = pos.vx - sc[2].vx;

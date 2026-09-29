@@ -67,7 +67,7 @@ typedef struct {
 
 extern Struct800E6990 D_800E6990;
 extern Struct800E53E0 D_800E53E0;
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800EC410 D_800EC410;
 extern Actor *D_800B4E00;
 
@@ -103,7 +103,7 @@ void func_8004ACA4(Actor *actor) {
     }
 
     var_s6 = 0;
-    if ((D_800EC2A0.unk70 & 0xF0) == 0x80) {
+    if ((D_800EC2A0_player.unk70 & 0xF0) == 0x80) {
         var_s6 = 0x50;
     }
 
@@ -118,14 +118,14 @@ void func_8004ACA4(Actor *actor) {
 
     func_8004639C(&sp10);
     func_800308B0(rot, &sp10);
-    func_800300D0(&sp10, &D_800EC2A0.unk60, &D_800EC2A0.unk60);
-    func_80030200(&D_800EC2A0.unk60, &D_800EC2A0.unk60);
+    func_800300D0(&sp10, &D_800EC2A0_player.unk60, &D_800EC2A0_player.unk60);
+    func_80030200(&D_800EC2A0_player.unk60, &D_800EC2A0_player.unk60);
 
-    temp = D_800EC2A0.unk24 + D_800EC2A0.unk60.vx / 2;
+    temp = D_800EC2A0_player.unk24 + D_800EC2A0_player.unk60.vx / 2;
     actor->unk12 = temp;
     sp->unk8 = temp;
 
-    temp = D_800EC2A0.unk2C + D_800EC2A0.unk60.vz / 2;
+    temp = D_800EC2A0_player.unk2C + D_800EC2A0_player.unk60.vz / 2;
     actor->unk16 = temp;
     sp->unkC = temp;
 
@@ -149,9 +149,9 @@ void func_8004ACA4(Actor *actor) {
         sp->unkA = actor->unkC - 0xABC;
     }
 
-    sp->unk0 = D_800EC2A0.unk24;
-    sp->unk2 = D_800EC2A0.unk28 + (var_s6 - 0xC8);
-    sp->unk4 = D_800EC2A0.unk2C;
+    sp->unk0 = D_800EC2A0_player.unk24;
+    sp->unk2 = D_800EC2A0_player.unk28 + (var_s6 - 0xC8);
+    sp->unk4 = D_800EC2A0_player.unk2C;
     func_80047578(actor, 4, 3, 4);
     func_80047484(actor, 4, 3, 4);
 

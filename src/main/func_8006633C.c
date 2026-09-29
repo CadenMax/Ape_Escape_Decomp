@@ -15,15 +15,15 @@ typedef struct UnkStruct800EC2A0 {
     s32 unk128;
 } UnkStruct800EC2A0;
 
-extern UnkStruct800EC2A0 D_800EC2A0;
+extern UnkStruct800EC2A0 D_800EC2A0_player;
 extern void func_800661F8(void);
 
 void func_8006633C(void) {
-    D_800EC2A0.unk24 -= D_800EC2A0.unk60 / 32;
-    D_800EC2A0.unk2C -= D_800EC2A0.unk64 / 32;
-    D_800EC2A0.unk120 = 0;
-    D_800EC2A0.unk128 = 0;
-    D_800EC2A0.unk124 = 0;
-    D_800EC2A0.unk28 += 0x100;
+    D_800EC2A0_player.unk24 -= D_800EC2A0_player.unk60 / 32;
+    D_800EC2A0_player.unk2C -= D_800EC2A0_player.unk64 / 32;
+    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.unk128 = 0;
+    D_800EC2A0_player.unk124 = 0;
+    D_800EC2A0_player.unk28 += 0x100;
     func_800661F8();
 }

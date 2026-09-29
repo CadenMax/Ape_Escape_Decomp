@@ -66,7 +66,7 @@ typedef struct Ctrl {
 
 extern Big D_800EC410;
 extern Node *D_800B4E24;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 
 extern void func_80088144(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -137,24 +137,24 @@ s32 func_80140484(Ctrl *c) {
     v.vy = c->unk6;
     func_8002FCE0(&v, D_800B4E24[c->unkC].unk1C);
     node = (Node *)((c->unkC << 5) + (u32)D_800B4E24);
-    if (node->unk12 < D_800EC2A0.unk28 - D_800EC2A0.unk46) {
+    if (node->unk12 < D_800EC2A0_player.unk28 - D_800EC2A0_player.unk46) {
         return 0;
     }
-    if (D_800EC2A0.unk28 < node->unk12) {
+    if (D_800EC2A0_player.unk28 < node->unk12) {
         return 0;
     }
     a.x = node->unk10;
     a.z = D_800B4E24[c->unkC].unk14;
-    b.x = D_800EC2A0.unk24;
-    b.z = D_800EC2A0.unk2C;
+    b.x = D_800EC2A0_player.unk24;
+    b.z = D_800EC2A0_player.unk2C;
     r = func_800934D8(&a, &b, -c->unk6, &w);
     if (c->unk10 < r) {
         return 0;
     }
     if (w.vz < c->unkE) {
         v.vy = 0;
-        v.vx = D_800EC2A0.unk24 - w.vx;
-        v.vz = D_800EC2A0.unk2C - w.vy;
+        v.vx = D_800EC2A0_player.unk24 - w.vx;
+        v.vz = D_800EC2A0_player.unk2C - w.vy;
         func_80030200(&v, &v);
         sp = func_80072280();
         if (sp != 0) {

@@ -40,7 +40,7 @@ typedef struct Player {
 } Player;
 
 extern Glob D_800EC410;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
 
 extern s32 func_800879B8(s32, s32);
@@ -57,7 +57,7 @@ s32 func_801400E4(Obj *arg0) {
 
     switch (arg0->state) {
     case 0:
-        if (D_800EC2A0.y >= -0xBFF && D_800EC2A0.z >= -0x1FFF) {
+        if (D_800EC2A0_player.y >= -0xBFF && D_800EC2A0_player.z >= -0x1FFF) {
             arg0->state = 2;
             while (ent->unk32 < arg0->unkC * 2 + 1) {
                 func_80140368(ent);

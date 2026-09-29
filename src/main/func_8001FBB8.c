@@ -24,7 +24,7 @@ typedef struct {
 } UnkE7DC0;
 
 extern u32 D_800EC410;
-extern s8 D_800EC2A0[];
+extern s8 D_800EC2A0_player[];
 extern UnkEC120 D_800EC120[];
 extern MATRIX D_800F47F0[];
 extern SVECTOR D_800B8D28[];
@@ -46,12 +46,12 @@ void func_8001FBB8(void) {
     s32 prev;
 
     cur = D_800EC410 & 1;
-    func_8002FB20(&D_800F47F0[D_800EC120[D_800EC2A0[0xF2]].unk0->unk4]);
+    func_8002FB20(&D_800F47F0[D_800EC120[D_800EC2A0_player[0xF2]].unk0->unk4]);
     prev = cur ^ 1;
-    func_8002FB50(&D_800F47F0[D_800EC120[D_800EC2A0[0xF2]].unk0->unk4]);
+    func_8002FB50(&D_800F47F0[D_800EC120[D_800EC2A0_player[0xF2]].unk0->unk4]);
 
     for (i = 0; i < 6; i++) {
-        func_80031250(&D_800EC120[D_800EC2A0[0xF2]].unkC[D_800AE9C0[i]], &D_800B8D28[i], &tmp);
+        func_80031250(&D_800EC120[D_800EC2A0_player[0xF2]].unkC[D_800AE9C0[i]], &D_800B8D28[i], &tmp);
     }
 
     for (i = 0; i < 6; i++) {

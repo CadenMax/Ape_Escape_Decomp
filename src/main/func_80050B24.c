@@ -29,7 +29,7 @@ typedef struct {
 } Unk800EC2A0;
 
 extern Unk800E7890 D_800E7890;
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 
 extern s32 func_80050CD0();
 extern void func_800508D8(s32, Entry *, s32);
@@ -44,8 +44,8 @@ void func_80050B24(void) {
     s32 r;
 
     e = D_800E7890.unk4;
-    x = D_800EC2A0.unk24;
-    z = D_800EC2A0.unk2C;
+    x = D_800EC2A0_player.unk24;
+    z = D_800EC2A0_player.unk2C;
     for (i = 0; i < D_800E7890.unkC; i++) {
         if (e[i].unk16 == 0 && e[i].unk10 != 0) {
             dx = e[i].unk2 - x;

@@ -65,7 +65,7 @@ typedef struct {
 } Model;
 
 extern Gfx D_800EC410;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Fx D_800BF3C0[];
 extern u8 D_800B2A2C[];
 extern Model D_800F4CF0[];
@@ -112,9 +112,9 @@ void func_800857CC(void) {
             case 5:
                 e->unk12 = 0;
                 func_80069918(0x10D, &e->unkC);
-                v.vx = D_800EC2A0.unk24 - e->unkC;
+                v.vx = D_800EC2A0_player.unk24 - e->unkC;
                 v.vy = 0;
-                v.vz = D_800EC2A0.unk2C - e->unk10;
+                v.vz = D_800EC2A0_player.unk2C - e->unk10;
                 do { k = D_800EC410.u.s.unk812E; } while (0);
                 if (k == 0x42) {
                     func_8014263C(&e->unkC, &v);
@@ -207,7 +207,7 @@ void func_800857CC(void) {
                 e->unk0->unk20 = e->unk13 * 48;
                 e->unk0->unk24 = 0xE36;
                 e->unk0->unk26 = 0x203;
-                func_80071EA4(0x11, e->unk0, &D_800EC2A0);
+                func_80071EA4(0x11, e->unk0, &D_800EC2A0_player);
             }
             break;
         }

@@ -7,8 +7,8 @@ typedef struct {
     s32 unk124;
 } Struct_800EC2A0;
 
-extern Struct_800EC2A0 D_800EC2A0;
+extern Struct_800EC2A0 D_800EC2A0_player;
 
 void func_8006677C(void) {
-    D_800EC2A0.unk124 = -D_800EC2A0.unk118 / 2;
+    D_800EC2A0_player.unk124 = -D_800EC2A0_player.unk118 / 2;
 }

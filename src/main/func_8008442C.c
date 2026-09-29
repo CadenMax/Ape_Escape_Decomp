@@ -29,7 +29,7 @@ typedef struct {
     s32 unk2C;
 } Unk800EC2A0;
 
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 extern s32 D_800EC088;
 extern Struct800BF060 D_800BF060[];
 extern Struct800BF360 D_800BF360;
@@ -115,9 +115,9 @@ void func_8008442C(void) {
         q = &D_800BF360;
         n = D_800B2972;
         q->unkB = n * 4;
-        sp10.x = D_800EC2A0.unk24;
-        sp10.y = D_800EC2A0.unk28 + (s16)(n * 8 - 0x200);
-        sp10.z = D_800EC2A0.unk2C;
+        sp10.x = D_800EC2A0_player.unk24;
+        sp10.y = D_800EC2A0_player.unk28 + (s16)(n * 8 - 0x200);
+        sp10.z = D_800EC2A0_player.unk2C;
         if ((n & 7) == 0) {
             func_80069918(0x104, &sp10);
         }

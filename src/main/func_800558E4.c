@@ -28,7 +28,7 @@ typedef struct StructEC2A0 {
     u16 unk2C;
 } StructEC2A0;
 
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern s32 func_8005656C(Struct800558E4 *, s32, s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 
@@ -40,9 +40,9 @@ s32 func_800558E4(Struct800558E4 *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     arg0->unkA2 = (arg1 << 12) / 360;
-    sp18.vx = D_800EC2A0.unk24 - arg0->unk24;
-    sp18.vy = D_800EC2A0.unk28 - (u16) arg0->unk28;
-    sp18.vz = D_800EC2A0.unk2C - arg0->unk2C;
+    sp18.vx = D_800EC2A0_player.unk24 - arg0->unk24;
+    sp18.vy = D_800EC2A0_player.unk28 - (u16) arg0->unk28;
+    sp18.vz = D_800EC2A0_player.unk2C - arg0->unk2C;
     func_80030200(&sp18, &sp18);
     temp = (sp18.vx * arg0->unk60) + (sp18.vy * arg0->unk62) + (sp18.vz * arg0->unk64);
     return arg2 < (temp / 4096);

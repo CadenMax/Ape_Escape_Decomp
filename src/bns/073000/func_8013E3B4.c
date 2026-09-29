@@ -17,7 +17,7 @@ typedef struct {
 } World;
 
 extern Effect D_801418F8;
-extern World D_800EC2A0;
+extern World D_800EC2A0_player;
 extern void func_80030200(SVECTOR *, SVECTOR *);
 
 void func_8013E3B4(Actor *actor)
@@ -34,9 +34,9 @@ void func_8013E3B4(Actor *actor)
     z = (a->vz + b->vz) / 2;
     D_801418F8.z = z;
     y += 125;
-    D_801418F8.direction.vx = D_800EC2A0.x - x;
-    D_801418F8.direction.vy = D_800EC2A0.y - y;
-    D_801418F8.direction.vz = D_800EC2A0.z - z;
+    D_801418F8.direction.vx = D_800EC2A0_player.x - x;
+    D_801418F8.direction.vy = D_800EC2A0_player.y - y;
+    D_801418F8.direction.vz = D_800EC2A0_player.z - z;
     func_80030200(&D_801418F8.direction, &D_801418F8.direction);
     step = (D_801418F8.direction.vx * 15) >> 10;
     D_801418F8.direction.vx = step;

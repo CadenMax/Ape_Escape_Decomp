@@ -58,7 +58,7 @@ typedef struct {
 extern s32 D_800AEC3C;
 extern Monkey D_800E55C0[8];
 extern void *D_800B4DB8;
-extern u8 D_800EC2A0[];
+extern u8 D_800EC2A0_player[];
 extern s32 D_800E55B0[4];
 extern s32 D_800A8B38_demoPlaying;
 extern s32 D_800B4DD0;
@@ -99,7 +99,7 @@ void func_800395AC(void) {
 
     D_800AEC3C = 0;
     func_80033728();
-    D_800B4DB8 = D_800EC2A0;
+    D_800B4DB8 = D_800EC2A0_player;
     for (i = 0; i < 8; i++) {
         func_80032728(&D_800E55C0[i], 0x94);
     }

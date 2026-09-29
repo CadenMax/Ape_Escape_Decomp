@@ -44,7 +44,7 @@ typedef struct {
 
 extern Ctl D_80144BE8;
 extern Obj D_80144460;
-extern Obj D_800EC2A0;
+extern Obj D_800EC2A0_player;
 extern s8 D_800EC392;
 extern u8 D_800E69D6;
 extern u16 D_800AE9D0;
@@ -68,9 +68,9 @@ s32 func_80143854(Entity *a) {
         return 0;
     }
     v.vy = 0;
-    sp->unk10 = D_800EC2A0.unk24;
-    sp->unk12 = D_800EC2A0.unk28 - 0x80;
-    sp->unk14 = D_800EC2A0.unk2C;
+    sp->unk10 = D_800EC2A0_player.unk24;
+    sp->unk12 = D_800EC2A0_player.unk28 - 0x80;
+    sp->unk14 = D_800EC2A0_player.unk2C;
     sp->unk8 = o->unk24;
     sp->unkC = o->unk2C;
     v.vx = sp->unk8 - sp->unk10;

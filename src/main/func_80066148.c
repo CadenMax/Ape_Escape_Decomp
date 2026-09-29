@@ -11,9 +11,9 @@ typedef struct {
     s32 unk110;
 } UnkStruct_800EC2A0;
 
-extern UnkStruct_800EC2A0 D_800EC2A0;
+extern UnkStruct_800EC2A0 D_800EC2A0_player;
 
 void func_80066148(void) {
-    D_800EC2A0.unk108 = D_800EC2A0.unk108 + (D_800EC2A0.unk60 << 5);
-    D_800EC2A0.unk110 = D_800EC2A0.unk110 + (D_800EC2A0.unk64 << 5);
+    D_800EC2A0_player.unk108 = D_800EC2A0_player.unk108 + (D_800EC2A0_player.unk60 << 5);
+    D_800EC2A0_player.unk110 = D_800EC2A0_player.unk110 + (D_800EC2A0_player.unk64 << 5);
 }

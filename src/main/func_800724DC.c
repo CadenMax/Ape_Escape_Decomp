@@ -59,7 +59,7 @@ typedef struct {
     s16 y;
 } Lim;
 
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Game D_800EC410;
 extern Node *D_800B21B8;
 extern s16 D_800B21A4;
@@ -99,10 +99,10 @@ s32 func_800724DC(void) {
     s32 i;
     s32 t;
 
-    if (D_800EC2A0.unk5E == 0x2D) {
-        D_800EC2A0.unk24 += D_800EC2A0.unk30;
-        D_800EC2A0.unk28 += D_800EC2A0.unk34;
-        D_800EC2A0.unk2C += D_800EC2A0.unk38;
+    if (D_800EC2A0_player.unk5E == 0x2D) {
+        D_800EC2A0_player.unk24 += D_800EC2A0_player.unk30;
+        D_800EC2A0_player.unk28 += D_800EC2A0_player.unk34;
+        D_800EC2A0_player.unk2C += D_800EC2A0_player.unk38;
         return 0;
     }
     n = D_800B21B8;

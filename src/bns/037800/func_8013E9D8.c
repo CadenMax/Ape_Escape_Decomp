@@ -40,7 +40,7 @@ typedef struct Actor {
 } Actor;
 
 extern GameState D_800EC410;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern s32 D_800EC2D8;
 extern s32 D_80143168;
 extern s32 D_80143164;
@@ -73,8 +73,8 @@ void func_8013E9D8(Actor *arg0) {
     if (arg0->unkA8 != 0) {
         arg0->unkA8 -= 10;
         if (D_800EC410.unk812E == 9) {
-            D_800EC2A0.unk30 = -arg0->unkA8 / 2;
-            D_800EC2A0.unk38 = -arg0->unkA8 / 2 - 10;
+            D_800EC2A0_player.unk30 = -arg0->unkA8 / 2;
+            D_800EC2A0_player.unk38 = -arg0->unkA8 / 2 - 10;
         } else {
             D_800EC2D8 = arg0->unkA8;
         }

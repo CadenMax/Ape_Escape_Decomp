@@ -42,7 +42,7 @@ typedef struct Actor {
 } Actor;
 
 extern Shot D_80141DF0[];
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern u8 D_800E78B0;
 
 extern s32 func_8013D2AC(void);
@@ -81,7 +81,7 @@ void func_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5
     { s32 p3 = c * arg3 >> 12; s32 p4 = -(s * arg1) >> 12;
     p->unk4 = p4 + (arg0->unk2C + p3); }
     p->unkC++;
-    pl = &D_800EC2A0;
+    pl = &D_800EC2A0_player;
     dist = func_80046638(pl->unk24 - p->unk0, 0, pl->unk2C - p->unk4);
     if (arg4 != 0) {
         if (dist > 0x400) {

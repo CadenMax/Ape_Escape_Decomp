@@ -36,7 +36,7 @@ typedef struct {
     s32 unk70;
 } Scratch;
 
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern UnkE6990 D_800E6990;
 
 extern void func_800154FC(UnkEC2A0 *, SVECTOR *);
@@ -44,16 +44,16 @@ extern void func_800154FC(UnkEC2A0 *, SVECTOR *);
 void func_80047DC4(void) {
     Scratch *sp;
 
-    func_800154FC(&D_800EC2A0, (SVECTOR *)0x1F800010);
-    *(SVECTOR *)0x1F800040 = D_800EC2A0.unk60;
+    func_800154FC(&D_800EC2A0_player, (SVECTOR *)0x1F800010);
+    *(SVECTOR *)0x1F800040 = D_800EC2A0_player.unk60;
     sp = (Scratch *)0x1F800000;
-    sp->x = D_800EC2A0.unk24;
-    sp->y = D_800EC2A0.unk28;
-    sp->z = D_800EC2A0.unk2C;
-    sp->unk68 = D_800EC2A0.unk30;
-    sp->unk6C = D_800EC2A0.unk34;
-    sp->unk70 = D_800EC2A0.unk38;
-    sp->unk2C = D_800EC2A0.unk12C;
+    sp->x = D_800EC2A0_player.unk24;
+    sp->y = D_800EC2A0_player.unk28;
+    sp->z = D_800EC2A0_player.unk2C;
+    sp->unk68 = D_800EC2A0_player.unk30;
+    sp->unk6C = D_800EC2A0_player.unk34;
+    sp->unk70 = D_800EC2A0_player.unk38;
+    sp->unk2C = D_800EC2A0_player.unk12C;
     D_800E6990.unk6C = *(SVECTOR *)0x1F800010;
     D_800E6990.unk74 = *(SVECTOR *)0x1F800040;
 }

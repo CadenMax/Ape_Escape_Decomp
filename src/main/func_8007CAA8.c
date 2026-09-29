@@ -13,13 +13,13 @@ typedef struct {
     u16 unk815A;
 } StructEC410;
 
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 
 s32 func_8007CAA8(s32 arg0) {
     u16 v;
 
-    if (D_800EC2A0.unkE8 <= 0) {
+    if (D_800EC2A0_player.unkE8 <= 0) {
         return 0;
     }
     if (D_800EC410.unk8158 == 5) {
@@ -31,7 +31,7 @@ s32 func_8007CAA8(s32 arg0) {
     if (D_800EC410.unk815A == 0xB) {
         return 0;
     }
-    v = D_800EC2A0.unk5E;
+    v = D_800EC2A0_player.unk5E;
     if ((u32) (v - 0xE) < 2U) {
         return 0;
     }

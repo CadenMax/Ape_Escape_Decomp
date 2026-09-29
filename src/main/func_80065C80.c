@@ -27,7 +27,7 @@ typedef struct {
     s32 unk8;
 } StructF51E0;
 
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructEC0D0 D_800EC0D0;
 extern StructF51E0 D_800F51E0;
 
@@ -35,21 +35,21 @@ extern void func_80048450(void);
 
 void func_80065C80(void) {
     s32 x, z, m;
-    if (D_800EC2A0.unkF2 == 4) {
+    if (D_800EC2A0_player.unkF2 == 4) {
         if (D_800F51E0.unk4 == 1) {
-            D_800EC2A0.unk114 >>= 1;
-            D_800EC2A0.unk11C >>= 1;
+            D_800EC2A0_player.unk114 >>= 1;
+            D_800EC2A0_player.unk11C >>= 1;
         }
         D_800F51E0.unk4 = 0;
         D_800F51E0.unk8 = 0;
     }
     func_80048450();
-    x = D_800EC2A0.unk114 * D_800EC0D0.unk28 / 100;
+    x = D_800EC2A0_player.unk114 * D_800EC0D0.unk28 / 100;
     m = D_800EC0D0.unk8;
-    z = D_800EC2A0.unk11C * D_800EC0D0.unk28 / 100;
-    D_800EC2A0.unk124 = (D_800EC0D0.unk4 + m) << 7;
-    D_800EC2A0.unk114 = x;
-    D_800EC2A0.unk120 = x;
-    D_800EC2A0.unk11C = z;
-    D_800EC2A0.unk128 = z;
+    z = D_800EC2A0_player.unk11C * D_800EC0D0.unk28 / 100;
+    D_800EC2A0_player.unk124 = (D_800EC0D0.unk4 + m) << 7;
+    D_800EC2A0_player.unk114 = x;
+    D_800EC2A0_player.unk120 = x;
+    D_800EC2A0_player.unk11C = z;
+    D_800EC2A0_player.unk128 = z;
 }

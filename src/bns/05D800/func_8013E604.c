@@ -19,7 +19,7 @@ typedef struct UnkStruct800EC2A0 {
     s32 unk2C;
 } UnkStruct800EC2A0;
 
-extern UnkStruct800EC2A0 D_800EC2A0;
+extern UnkStruct800EC2A0 D_800EC2A0_player;
 
 extern s32 func_80056E9C(s32, s32, s32);
 extern s16 func_80056C78(Entity *, s32, s32, s32);
@@ -29,7 +29,7 @@ s32 func_8013E604(Entity *arg0) {
     UnkStruct800EC2A0 *p;
 
     if (func_80056E9C(arg0->unk24 - arg0->unk9A, arg0->unk2C - arg0->unk9E, arg0->unkA6 + 0x400) != 0) {
-        p = &D_800EC2A0;
+        p = &D_800EC2A0_player;
         if (func_80056C78(arg0, 0, 0, 0) >= p->unk28) {
             if (arg0->unk9C < p->unk28) {
                 return 0;

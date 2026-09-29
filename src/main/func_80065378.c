@@ -11,7 +11,7 @@ typedef struct UnkEC2A0 {
     /* 0x136 */ s16 unk136;
 } UnkEC2A0;
 
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern s16 func_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 s32 func_80065378(void) {
@@ -19,9 +19,9 @@ s32 func_80065378(void) {
     s16 temp;
 
     ret = 0;
-    if (D_800EC2A0.unk136 != 0) {
-        temp = func_80043420(D_800EC2A0.unk24, D_800EC2A0.unk28 + D_800EC2A0.unk124 / 4096, D_800EC2A0.unk2C);
-        if (temp < D_800EC2A0.unk28 + (D_800EC2A0.unk124 / 4096) * 3) {
+    if (D_800EC2A0_player.unk136 != 0) {
+        temp = func_80043420(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28 + D_800EC2A0_player.unk124 / 4096, D_800EC2A0_player.unk2C);
+        if (temp < D_800EC2A0_player.unk28 + (D_800EC2A0_player.unk124 / 4096) * 3) {
             ret = 1;
         }
     }

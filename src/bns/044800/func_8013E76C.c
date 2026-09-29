@@ -25,7 +25,7 @@ typedef struct Struct800EC410 {
     Entry *unk8214;
 } Struct800EC410;
 
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800EC410 D_800EC410;
 
 extern void func_80087AF8(s32 arg0, Entry *arg1);
@@ -34,10 +34,10 @@ s32 func_8013E76C(Arg *arg0) {
     Entry *e;
     s16 v;
 
-    if (D_800EC2A0.unk24 >= 0) {
+    if (D_800EC2A0_player.unk24 >= 0) {
         return 0;
     }
-    if (D_800EC2A0.unk2C < -0x7FF) {
+    if (D_800EC2A0_player.unk2C < -0x7FF) {
         return 0;
     }
     e = &D_800EC410.unk8214[arg0->unk04];

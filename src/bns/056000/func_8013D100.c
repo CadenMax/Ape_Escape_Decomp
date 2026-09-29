@@ -36,7 +36,7 @@ typedef struct Player {
     s32 unk2C;
 } Player;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 
 extern s32 func_80046360(s32 x, s32 y);
 extern s32 func_8002FC40(s32);
@@ -55,7 +55,7 @@ s32 func_8013D100(Obj *o) {
     o->unk96 = -0x78;
     o->unkE0 &= ~0x10000;
     o->unkA8 = 0xF0;
-    o->unkAA = func_80046360(o->unk24 - D_800EC2A0.unk24, o->unk2C - D_800EC2A0.unk2C) % 0x1000;
+    o->unkAA = func_80046360(o->unk24 - D_800EC2A0_player.unk24, o->unk2C - D_800EC2A0_player.unk2C) % 0x1000;
     o->unkAC = (o->unkAA + 0x800) % 0x1000;
     o->unk60 = func_8002FC40(o->unkAC);
     o->unk64 = func_8002FB70(o->unkAC);

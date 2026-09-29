@@ -39,7 +39,7 @@ typedef struct {
 extern Unk800E7860 D_800E7860;
 extern Unk800E7890 D_800E7890;
 extern Unk800E6A20 D_800E6A20[];
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 
@@ -84,8 +84,8 @@ void func_80057CD0(void) {
             } else if (func_80057114((s16) var_s3, (s16) var_s4, m->unkA6) != 0) {
                 var_s1 = m->unkA6;
             } else if (func_80057114(m->unk9A, m->unk9E, m->unkA4) != 0) {
-                var_s3 = D_800EC2A0.unk24;
-                var_s4 = D_800EC2A0.unk2C;
+                var_s3 = D_800EC2A0_player.unk24;
+                var_s4 = D_800EC2A0_player.unk2C;
                 rnd = D_800AE9D2 * 5 + 1;
                 var_s1 = (rnd >> 8) + 0x64;
                 D_800AE9D2 = rnd;

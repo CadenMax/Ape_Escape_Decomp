@@ -25,10 +25,10 @@ typedef struct {
 } Struct_800EC2A0;
 
 extern Struct_800EC0D0 D_800EC0D0;
-extern Struct_800EC2A0 D_800EC2A0;
+extern Struct_800EC2A0 D_800EC2A0_player;
 
 void func_80065E78(void) {
-    D_800EC2A0.unk124 = D_800EC0D0.unk10 << 7;
-    D_800EC2A0.unk114 = (D_800EC2A0.unk114 * D_800EC0D0.unk2C) / 100;
-    D_800EC2A0.unk11C = (D_800EC2A0.unk11C * D_800EC0D0.unk2C) / 100;
+    D_800EC2A0_player.unk124 = D_800EC0D0.unk10 << 7;
+    D_800EC2A0_player.unk114 = (D_800EC2A0_player.unk114 * D_800EC0D0.unk2C) / 100;
+    D_800EC2A0_player.unk11C = (D_800EC2A0_player.unk11C * D_800EC0D0.unk2C) / 100;
 }

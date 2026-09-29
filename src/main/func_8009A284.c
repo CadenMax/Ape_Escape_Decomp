@@ -49,7 +49,7 @@ typedef struct Big {
 } Big;
 
 extern Monkey D_800E55C0[];
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Info D_800F51E0;
 extern Big D_800EC410;
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -81,9 +81,9 @@ s32 func_8009A284(void) {
         if ((u32)(m->unk7A - 2) < 2 || m->unk7A == 0) {
             continue;
         }
-        v.vx = m->unk24 - D_800EC2A0.unk24 + ((s16)D_800EC2A0.unk60 >> 5);
+        v.vx = m->unk24 - D_800EC2A0_player.unk24 + ((s16)D_800EC2A0_player.unk60 >> 5);
         v.vy = 0;
-        v.vz = m->unk2C - D_800EC2A0.unk2C + ((s16)D_800EC2A0.unk64 >> 5);
+        v.vz = m->unk2C - D_800EC2A0_player.unk2C + ((s16)D_800EC2A0_player.unk64 >> 5);
         d = func_800465A4(func_80030200(&v, &v));
         dot = (v.vx * D_800F51E0.unk4 + v.vz * D_800F51E0.unk8) >> 12;
         cnt++;
@@ -118,9 +118,9 @@ s32 func_8009A284(void) {
                 }
             }
             if (k < n) {
-                v.vx = o->unk4 - D_800EC2A0.unk24;
+                v.vx = o->unk4 - D_800EC2A0_player.unk24;
                 v.vy = 0;
-                v.vz = o->unkC - D_800EC2A0.unk2C;
+                v.vz = o->unkC - D_800EC2A0_player.unk2C;
                 d = func_800465A4(func_80030200(&v, &v));
                 dot = (v.vx * D_800F51E0.unk4 + v.vz * D_800F51E0.unk8) >> 12;
                 if (dot >= 0xDDC) {

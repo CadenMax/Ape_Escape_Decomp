@@ -16,7 +16,7 @@ typedef struct {
     s16 unk58;
 } StructPlayer;
 
-extern StructPlayer D_800EC2A0;
+extern StructPlayer D_800EC2A0_player;
 extern StructPlayer D_800F5AE0;
 
 extern void func_8008ADF4(Struct8008AC90 *, SVECTOR *, SVECTOR *, s16 *);
@@ -30,17 +30,17 @@ s32 func_8008AC90(Struct8008AC90 *arg0, SVECTOR *arg1, s16 arg2) {
     if ((arg0->unk10 & 0xF000) != 0x3000) {
         return 0;
     }
-    if (D_800EC2A0.unk58 == arg2) {
-        sp10.vx = D_800EC2A0.unk24 - arg1->vx;
-        sp10.vy = D_800EC2A0.unk28 - arg1->vy;
-        sp10.vz = D_800EC2A0.unk2C - arg1->vz;
-        sp20.vx = D_800EC2A0.unk24;
-        sp20.vy = D_800EC2A0.unk28;
-        sp20.vz = D_800EC2A0.unk2C;
-        func_8008ADF4(arg0, arg1, &sp10, &D_800EC2A0.unk24);
-        sp18.vx = D_800EC2A0.unk24 - sp20.vx;
-        sp18.vy = D_800EC2A0.unk28 - sp20.vy;
-        sp18.vz = D_800EC2A0.unk2C - sp20.vz;
+    if (D_800EC2A0_player.unk58 == arg2) {
+        sp10.vx = D_800EC2A0_player.unk24 - arg1->vx;
+        sp10.vy = D_800EC2A0_player.unk28 - arg1->vy;
+        sp10.vz = D_800EC2A0_player.unk2C - arg1->vz;
+        sp20.vx = D_800EC2A0_player.unk24;
+        sp20.vy = D_800EC2A0_player.unk28;
+        sp20.vz = D_800EC2A0_player.unk2C;
+        func_8008ADF4(arg0, arg1, &sp10, &D_800EC2A0_player.unk24);
+        sp18.vx = D_800EC2A0_player.unk24 - sp20.vx;
+        sp18.vy = D_800EC2A0_player.unk28 - sp20.vy;
+        sp18.vz = D_800EC2A0_player.unk2C - sp20.vz;
         func_800476B0(sp18.vx, sp18.vy, sp18.vz);
     }
     if (D_800F5AE0.unk58 != arg2) {

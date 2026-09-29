@@ -11,15 +11,15 @@ typedef struct Entity {
     SVECTOR unk60;
 } Entity;
 
-extern Entity D_800EC2A0;
+extern Entity D_800EC2A0_player;
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
 
 void func_80140694(Entity *arg0) {
     SVECTOR *sp;
 
-    arg0->unk60.vx = D_800EC2A0.unk24 - arg0->unk24;
-    arg0->unk60.vy = D_800EC2A0.unk28 - arg0->unk28;
-    arg0->unk60.vz = D_800EC2A0.unk2C - arg0->unk2C;
+    arg0->unk60.vx = D_800EC2A0_player.unk24 - arg0->unk24;
+    arg0->unk60.vy = D_800EC2A0_player.unk28 - arg0->unk28;
+    arg0->unk60.vz = D_800EC2A0_player.unk2C - arg0->unk2C;
     sp = &arg0->unk60;
     func_80030200(sp, sp);
 }

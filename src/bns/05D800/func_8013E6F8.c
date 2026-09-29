@@ -13,7 +13,7 @@ typedef struct Actor {
     u16 unkC6;
 } Actor;
 
-extern Actor D_800EC2A0;
+extern Actor D_800EC2A0_player;
 
 extern void func_8013E6A8(u16 *, s32, s32);
 extern void func_800558AC(Actor *, s32);
@@ -26,8 +26,8 @@ void func_8013E6F8(Actor *arg0) {
     s32 limit;
 
     limit = 0x9C3F;
-    dx = D_800EC2A0.unk24 - arg0->unk24;
-    dy = D_800EC2A0.unk2C - arg0->unk2C;
+    dx = D_800EC2A0_player.unk24 - arg0->unk24;
+    dy = D_800EC2A0_player.unk2C - arg0->unk2C;
     if (((dx * dx) + (dy * dy)) <= limit) {
         func_8013E6A8(&arg0->unkC6, 0x14, 0);
         if (arg0->unk80 != 5) {

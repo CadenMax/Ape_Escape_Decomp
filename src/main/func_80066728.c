@@ -19,15 +19,15 @@ typedef struct {
 } StructEC2A0;
 
 extern StructE53E0 D_800E53E0;
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 
 void func_80066728(void) {
     u16 temp;
 
     temp = D_800E53E0.unkA4[D_800E53E0.unk170];
     if ((temp == 0x10) || (temp == 0x20)) {
-        D_800EC2A0.unk76 = 0;
-        D_800EC2A0.unk74 = D_800E53E0.unk19C;
-        D_800EC2A0.unk78 = D_800E53E0.unk1A0;
+        D_800EC2A0_player.unk76 = 0;
+        D_800EC2A0_player.unk74 = D_800E53E0.unk19C;
+        D_800EC2A0_player.unk78 = D_800E53E0.unk1A0;
     }
 }

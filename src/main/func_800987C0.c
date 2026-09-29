@@ -89,7 +89,7 @@ extern s32 D_800F51E8;
 extern Mdl *D_800EC160;
 extern MATRIX D_800F47F0[];
 extern u16 D_800EC2FE;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 
 extern void func_80098EAC(void);
 extern void func_80088144(s32, s32);
@@ -121,13 +121,13 @@ static inline Obj *spawn(s32 ang) {
         o->unk18 = cs;
         o->unk1A = 0;
         o->unk1C = sn;
-        o->unk0 = D_800EC2A0.unk24 + ((cs * m) >> 14);
-        o->unk4 = D_800EC2A0.unk28 - 0x80;
-        o->unk8 = D_800EC2A0.unk2C + ((sn * m) >> 14);
+        o->unk0 = D_800EC2A0_player.unk24 + ((cs * m) >> 14);
+        o->unk4 = D_800EC2A0_player.unk28 - 0x80;
+        o->unk8 = D_800EC2A0_player.unk2C + ((sn * m) >> 14);
         o->unk20 = 0x80;
         o->unk24 = 0x12;
         o->unk26 = 0x201;
-        func_80071EA4(6, o, &D_800EC2A0);
+        func_80071EA4(6, o, &D_800EC2A0_player);
     }
     return o;
 }
@@ -220,7 +220,7 @@ void func_800987C0(void) {
         if (D_800EC2FE == 0x8D && f->unk22 == -1) {
             f->unk22 = func_800879B8(0, 0x2D);
         }
-        p = &D_800EC2A0;
+        p = &D_800EC2A0_player;
         v.vx = p->unk24;
         v.vy = p->unk28;
         v.vz = p->unk2C;
@@ -235,17 +235,17 @@ void func_800987C0(void) {
         o = D_800F51E0.unk10;
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
-            do { D_800EC2A0.unk120 -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0.unk8; s32 t = o->unk1C; D_800F51E0.unk8 = u - 0x3C; D_800EC2A0.unk128 -= t << 5; }
+            do { D_800EC2A0_player.unk120 -= o->unk18 << 5; } while (0);
+            { s32 u = D_800F51E0.unk8; s32 t = o->unk1C; D_800F51E0.unk8 = u - 0x3C; D_800EC2A0_player.unk128 -= t << 5; }
         }
         o = D_800F51E0.unk14;
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
-            do { D_800EC2A0.unk120 -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0.unk8; s32 t = o->unk1C; D_800F51E0.unk8 = u - 0x3C; D_800EC2A0.unk128 -= t << 5; }
+            do { D_800EC2A0_player.unk120 -= o->unk18 << 5; } while (0);
+            { s32 u = D_800F51E0.unk8; s32 t = o->unk1C; D_800F51E0.unk8 = u - 0x3C; D_800EC2A0_player.unk128 -= t << 5; }
         }
         if (flag) {
-            D_800EC2A0.unk124 += -0x8000;
+            D_800EC2A0_player.unk124 += -0x8000;
             func_80064268(0x24);
         }
         switch (D_800EC2FE) {

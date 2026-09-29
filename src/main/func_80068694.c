@@ -45,7 +45,7 @@ typedef struct {
     s16 unk1BE;
 } Stats;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Level D_800F4EA0[];
 extern Stats D_800E53E0;
 
@@ -60,24 +60,24 @@ void func_80068694(void) {
     u16 v;
     s32 t;
 
-    if (D_800EC2A0.unk5E < 0x80)
+    if (D_800EC2A0_player.unk5E < 0x80)
         t = D_800F4EA0[0].unk4;
     else
-        t = D_800F4EA0[D_800EC2A0.unkF2 + 1].unk4;
+        t = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unk4;
     sc->unk48 = t;
-    sc->unk4C = D_800F4EA0[D_800EC2A0.unkF2 + 1].unk8;
-    sc->unk50 = D_800F4EA0[D_800EC2A0.unkF2 + 1].unkC;
-    D_800EC2A0.unk128 = 0;
-    D_800EC2A0.unk120 = 0;
-    D_800EC2A0.unk124 = 0;
-    D_800EC2A0.unk5C += (D_800E53E0.unk1BC + D_800E53E0.unk1BE > 100) ? 2 : 1;
-    if ((D_800EC2A0.unk50 >> 28) == 0xB) {
-        sp = func_800721D0(*(u16 *)&D_800EC2A0.unk50 & 0xFFF);
+    sc->unk4C = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unk8;
+    sc->unk50 = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unkC;
+    D_800EC2A0_player.unk128 = 0;
+    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.unk124 = 0;
+    D_800EC2A0_player.unk5C += (D_800E53E0.unk1BC + D_800E53E0.unk1BE > 100) ? 2 : 1;
+    if ((D_800EC2A0_player.unk50 >> 28) == 0xB) {
+        sp = func_800721D0(*(u16 *)&D_800EC2A0_player.unk50 & 0xFFF);
         if ((sp->unk24 & 0xFF00) == 0xB00) {
-            D_800EC2A0.x = sp->x;
-            D_800EC2A0.y = sp->y;
-            D_800EC2A0.z = sp->z;
-            D_800EC2A0.rot = sp->rot;
+            D_800EC2A0_player.x = sp->x;
+            D_800EC2A0_player.y = sp->y;
+            D_800EC2A0_player.z = sp->z;
+            D_800EC2A0_player.rot = sp->rot;
             func_80064A38(D_800F4EA0[0].unk8);
             func_80064A38(sc->unk4C);
             return;

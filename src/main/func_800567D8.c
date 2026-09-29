@@ -25,13 +25,13 @@ typedef struct Struct80057084 {
 
 extern s32 func_8005656C(Struct80057084 *, s32, s32, s32, s32);
 extern s32 func_800565E4(Struct80056694 *, s32, s32, s32, s32);
-extern Struct80056694 D_800EC2A0;
+extern Struct80056694 D_800EC2A0_player;
 
 s32 func_800567D8(Struct80057084 *arg0, s32 arg1, s32 arg2, s16 arg3) {
     if (func_8005656C(arg0, arg0->unk24, arg0->unk28, arg0->unk2C, arg3) != 0) {
         return 0;
     }
     return func_800565E4((Struct80056694 *)arg0, arg1, arg2,
-                         (s16)(D_800EC2A0.unk24 - ((Struct80056694 *)arg0)->unk24),
-                         (s16)(D_800EC2A0.unk2C - ((Struct80056694 *)arg0)->unk2C));
+                         (s16)(D_800EC2A0_player.unk24 - ((Struct80056694 *)arg0)->unk24),
+                         (s16)(D_800EC2A0_player.unk2C - ((Struct80056694 *)arg0)->unk2C));
 }

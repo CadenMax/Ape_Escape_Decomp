@@ -54,7 +54,7 @@ typedef struct {
 
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern SVECTOR D_800B4E40;
 extern SVECTOR D_800B4E48;
 extern s16 D_800B4E50;
@@ -98,12 +98,12 @@ void func_80069C4C(void) {
     s32 t30;
 
     seed = D_800AE9D0;
-    D_800B4E40.vx = D_800EC2A0.unk24;
-    D_800B4E40.vy = D_800EC2A0.unk28;
-    D_800B4E40.vz = D_800EC2A0.unk2C;
-    D_800B4E48.vx = D_800EC2A0.unk24;
-    D_800B4E48.vy = D_800EC2A0.unk28 - 0x80;
-    D_800B4E48.vz = D_800EC2A0.unk2C;
+    D_800B4E40.vx = D_800EC2A0_player.unk24;
+    D_800B4E40.vy = D_800EC2A0_player.unk28;
+    D_800B4E40.vz = D_800EC2A0_player.unk2C;
+    D_800B4E48.vx = D_800EC2A0_player.unk24;
+    D_800B4E48.vy = D_800EC2A0_player.unk28 - 0x80;
+    D_800B4E48.vz = D_800EC2A0_player.unk2C;
     func_80069980();
     p = D_800B99C0;
     for (i = 99; i >= 0; i--, p++) {
@@ -350,10 +350,10 @@ void func_80069C4C(void) {
                 p->tpage = ((a49 + 0x1F0) << 6) | 0x2C;
                 break;
             case 51:
-                if (D_800EC2A0.unk12C < p->pos.vy) {
+                if (D_800EC2A0_player.unk12C < p->pos.vy) {
                     func_800A3820(&s20, 0, 8);
                     s20.vx = p->pos.vx;
-                    s20.vy = D_800EC2A0.unk12C;
+                    s20.vy = D_800EC2A0_player.unk12C;
                     s20.vz = p->pos.vz;
                     s18 = s20;
                     func_80069918(0x107, &s18);

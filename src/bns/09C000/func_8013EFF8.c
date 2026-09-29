@@ -34,7 +34,7 @@ typedef struct Actor {
 } Actor;
 
 extern Actor D_800E6A20[];
-extern Actor D_800EC2A0;
+extern Actor D_800EC2A0_player;
 
 extern void func_80052058(Actor *, s32);
 extern void func_8005687C(Actor *, s32, s32, s32, s32);
@@ -69,8 +69,8 @@ void func_8013EFF8(Actor *actor) {
         actor->unk8F = 0;
         actor->unkC8 = 0xA;
         func_8005687C(actor,
-                      (s16) ((u16) D_800EC2A0.unk24 - (u16) actor->unk24),
-                      (s16) ((u16) D_800EC2A0.unk2C - (u16) actor->unk2C),
+                      (s16) ((u16) D_800EC2A0_player.unk24 - (u16) actor->unk24),
+                      (s16) ((u16) D_800EC2A0_player.unk2C - (u16) actor->unk2C),
                       0, 0x1000);
         func_80055424(actor, 0xB6);
         actor->unkE0 |= 8;

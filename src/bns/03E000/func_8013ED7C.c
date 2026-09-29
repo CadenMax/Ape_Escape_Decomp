@@ -38,7 +38,7 @@ extern struct {
     u16 unk24;
     char pad26[0x2C - 0x26];
     u16 unk2C;
-} D_800EC2A0;
+} D_800EC2A0_player;
 
 extern u8 D_800B1D08[];
 
@@ -57,7 +57,7 @@ void func_8013ED7C(Actor *arg0) {
     temp = arg0->unkE0 & 0xFFEFFFFF;
     arg0->unkE0 = temp & 0xFFFFEFFF;
     arg0->unk8F = 0;
-    func_8005687C(arg0, (s16) (D_800EC2A0.unk24 - arg0->unk24), (s16) (D_800EC2A0.unk2C - arg0->unk2C), 0, 0x1000);
+    func_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24), (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
     sp18.x = arg0->unk24;
     sp18.y = arg0->unk28;
     sp18.z = arg0->unk2C;

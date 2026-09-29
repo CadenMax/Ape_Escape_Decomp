@@ -23,7 +23,7 @@ typedef struct {
     SVECTOR unk2C;
 } Unk1408C0;
 
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern SVECTOR D_801408EC;
 extern u16 D_800AE9D0;
 
@@ -40,9 +40,9 @@ void func_8013F520(void) {
     s16 b;
     s16 cc;
 
-    a = D_800EC2A0.unk24;
-    b = D_800EC2A0.unk28;
-    cc = D_800EC2A0.unk2C;
+    a = D_800EC2A0_player.unk24;
+    b = D_800EC2A0_player.unk28;
+    cc = D_800EC2A0_player.unk2C;
     D_801408EC.vx = a;
     D_801408EC.vy = b - 0x80;
     D_801408EC.vz = cc;
@@ -53,8 +53,8 @@ void func_8013F520(void) {
         c = u - 1;
         t = (s16) p->unk1C;
         p->unk1A = c;
-        D_800EC2A0.unk30 = t / 2;
-        D_800EC2A0.unk38 = p->unk20;
+        D_800EC2A0_player.unk30 = t / 2;
+        D_800EC2A0_player.unk38 = p->unk20;
         p->unk1C = t * 7 / 8;
         p->unk1E = p->unk1E * 7 / 8;
         p->unk20 = p->unk20 * 7 / 8;

@@ -36,7 +36,7 @@ typedef struct {
 } Obj;
 
 extern u16 D_800AE9D0;
-extern Plr D_800EC2A0;
+extern Plr D_800EC2A0_player;
 extern s16 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
 extern void func_80088144(s32, s32);
@@ -88,14 +88,14 @@ s32 func_801409B0(Ent *ent) {
             sp10.vz = ent->z + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
             func_80069918(5, &sp10);
         }
-        dx = D_800EC2A0.x - ent->x;
-        dz = D_800EC2A0.z - ent->z;
+        dx = D_800EC2A0_player.x - ent->x;
+        dz = D_800EC2A0_player.z - ent->z;
         if (func_800303E0(dx * dx + dz * dz) < 0xC0) {
             y = ent->y;
-            if (D_800EC2A0.y < y + 0x40 && (y - (ent->timer << 7)) < D_800EC2A0.y) {
-                sp18.vx = D_800EC2A0.x - ent->x;
-                sp18.vy = D_800EC2A0.y - ent->y;
-                sp18.vz = D_800EC2A0.z - ent->z;
+            if (D_800EC2A0_player.y < y + 0x40 && (y - (ent->timer << 7)) < D_800EC2A0_player.y) {
+                sp18.vx = D_800EC2A0_player.x - ent->x;
+                sp18.vy = D_800EC2A0_player.y - ent->y;
+                sp18.vz = D_800EC2A0_player.z - ent->z;
                 func_80030200(&sp18, &sp18);
                 obj = func_80072280();
                 if (obj != 0) {
@@ -127,20 +127,20 @@ s32 func_801409B0(Ent *ent) {
             sp10.vz = ent->z + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
             func_80069918(5, &sp10);
         }
-        dx = D_800EC2A0.x - ent->x;
-        dz = D_800EC2A0.z - ent->z;
+        dx = D_800EC2A0_player.x - ent->x;
+        dz = D_800EC2A0_player.z - ent->z;
         if (func_800303E0(dx * dx + dz * dz) < 0xC0) {
             y = ent->y;
-            if (D_800EC2A0.y < y + 0x40 && (y - (ent->timer << 7)) < D_800EC2A0.y) {
-                sp18.vx = D_800EC2A0.x - ent->x;
-                sp18.vy = D_800EC2A0.y - ent->y;
-                sp18.vz = D_800EC2A0.z - ent->z;
+            if (D_800EC2A0_player.y < y + 0x40 && (y - (ent->timer << 7)) < D_800EC2A0_player.y) {
+                sp18.vx = D_800EC2A0_player.x - ent->x;
+                sp18.vy = D_800EC2A0_player.y - ent->y;
+                sp18.vz = D_800EC2A0_player.z - ent->z;
                 func_80030200(&sp18, &sp18);
                 obj = func_80072280();
                 if (obj != 0) {
                     obj->unk18 = sp18;
                     obj->unk00 = ent->x;
-                    obj->unk04 = D_800EC2A0.y;
+                    obj->unk04 = D_800EC2A0_player.y;
                     obj->unk08 = ent->z;
                     obj->unk20 = 0xC4;
                     obj->unk24 = 1;

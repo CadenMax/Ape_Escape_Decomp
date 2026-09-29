@@ -23,7 +23,7 @@ typedef struct Obj {
     /* 0x98 */ s16 unk98;
 } Obj;
 
-extern Obj D_800EC2A0;
+extern Obj D_800EC2A0_player;
 
 extern void func_8013F89C(Obj *);
 extern void func_8005687C(Obj *, s16, s16, s16, s32);
@@ -36,5 +36,5 @@ void func_8013F958(Obj *arg0) {
     arg0->unk96 = 0;
     arg0->unk94 = 0;
     func_8013F89C(arg0);
-    func_8005687C(arg0, (s16)(D_800EC2A0.unk24 - arg0->unk24), (s16)(D_800EC2A0.unk2C - arg0->unk2C), 0, 0x1000);
+    func_8005687C(arg0, (s16)(D_800EC2A0_player.unk24 - arg0->unk24), (s16)(D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
 }

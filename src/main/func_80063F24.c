@@ -48,7 +48,7 @@ typedef struct {
     s32 unk14;
 } Box;
 
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800EC410 D_800EC410;
 extern s16 D_800EC300;
 extern s16 D_800EC304;
@@ -67,10 +67,10 @@ void func_80063F24(void) {
     s32 h;
     u16 id;
 
-    if (D_800EC2A0.unkE8 <= 0) {
+    if (D_800EC2A0_player.unkE8 <= 0) {
         return;
     }
-    if ((D_800EC2A0.unk50 >> 28) == 8) {
+    if ((D_800EC2A0_player.unk50 >> 28) == 8) {
         return;
     }
     switch (D_800EC410.unk8158) {
@@ -98,27 +98,27 @@ void func_80063F24(void) {
     }
     func_80030200(&dir, &dir);
 
-    if (D_800EC2A0.unk34 <= 0) {
+    if (D_800EC2A0_player.unk34 <= 0) {
         return;
     }
-    if (D_800EC2A0.unk28 >= (s16)func_80043420(D_800EC2A0.unk24, D_800EC2A0.unk28, D_800EC2A0.unk2C)) {
+    if (D_800EC2A0_player.unk28 >= (s16)func_80043420(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C)) {
         return;
     }
-    if ((D_800EC2A0.unk70 & 0xF0) == 0xC0) {
+    if ((D_800EC2A0_player.unk70 & 0xF0) == 0xC0) {
         return;
     }
     D_800EC410.unk829E = 1;
-    h = func_800433D0(D_800EC2A0.unk24 + dir.vx / 32, D_800EC2A0.unk28 - 0x100,
-                      D_800EC2A0.unk2C + dir.vz / 32, &D_800EC2A0.unk104);
-    box.x = D_800EC2A0.unk24 + dir.vx / 32;
-    box.y = D_800EC2A0.unk28 - 0x100;
-    box.z = D_800EC2A0.unk2C + dir.vz / 32;
-    box.w = D_800EC2A0.unk44;
-    box.h = D_800EC2A0.unk46;
-    if (D_800EC2A0.unk28 - h < 0x81 || D_800EC2A0.unk28 - h >= 0x100) {
+    h = func_800433D0(D_800EC2A0_player.unk24 + dir.vx / 32, D_800EC2A0_player.unk28 - 0x100,
+                      D_800EC2A0_player.unk2C + dir.vz / 32, &D_800EC2A0_player.unk104);
+    box.x = D_800EC2A0_player.unk24 + dir.vx / 32;
+    box.y = D_800EC2A0_player.unk28 - 0x100;
+    box.z = D_800EC2A0_player.unk2C + dir.vz / 32;
+    box.w = D_800EC2A0_player.unk44;
+    box.h = D_800EC2A0_player.unk46;
+    if (D_800EC2A0_player.unk28 - h < 0x81 || D_800EC2A0_player.unk28 - h >= 0x100) {
         return;
     }
-    if (D_800EC2A0.unk104 != 0) {
+    if (D_800EC2A0_player.unk104 != 0) {
         return;
     }
     if (sp->unk0 < 0) {
@@ -146,12 +146,12 @@ void func_80063F24(void) {
     if (func_80078CFC(0, &box, &sp30) >= 0) {
         return;
     }
-    D_800EC2A0.unk24 += dir.vx / 32;
-    D_800EC2A0.unk2C += dir.vz / 32;
-    D_800EC2A0.unk28 = h;
-    D_800EC2A0.unk30 = 0;
-    D_800EC2A0.unk34 = 0;
-    D_800EC2A0.unk38 = 0;
+    D_800EC2A0_player.unk24 += dir.vx / 32;
+    D_800EC2A0_player.unk2C += dir.vz / 32;
+    D_800EC2A0_player.unk28 = h;
+    D_800EC2A0_player.unk30 = 0;
+    D_800EC2A0_player.unk34 = 0;
+    D_800EC2A0_player.unk38 = 0;
     func_80064268(0xE);
-    D_800EC2A0.unk60 = dir;
+    D_800EC2A0_player.unk60 = dir;
 }

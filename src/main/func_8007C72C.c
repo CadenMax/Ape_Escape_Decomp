@@ -50,7 +50,7 @@ extern s32 D_800F52A0;
 extern MATRIX D_800E7980;
 extern s32 D_800E7DC0[];
 extern s32 D_800EC1F0[];
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern void *D_800EC418;
 
@@ -126,7 +126,7 @@ void func_8007C72C(void) {
         } else if (func_80043420(x, y, z) < y) {
             var_s4 = 0x10;
         } else if (D_800EC410.unk815A != 0xB) {
-            if (D_800EC2A0.unkE8 > 0) {
+            if (D_800EC2A0_player.unkE8 > 0) {
                 p = func_80072280();
                 if (p != 0) {
                     p->unk18 = D_800F5290.unk8;
@@ -134,7 +134,7 @@ void func_8007C72C(void) {
                     p->unk4 = D_800F5290.y;
                     p->unk8 = D_800F5290.z;
                     p->unk20 = D_800F5290.unk10.h << 4;
-                    func_80071EA4(8, p, &D_800EC2A0);
+                    func_80071EA4(8, p, &D_800EC2A0_player);
                     p->unk24 = 0x100;
                     p->unk26 = 0;
                 }

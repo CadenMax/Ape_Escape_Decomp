@@ -21,7 +21,7 @@ typedef struct Unk800EC2A0 {
 } Unk800EC2A0;
 
 extern u8 D_800E69D6;
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 extern u8 D_800EC2C4[];
 extern u8 D_800E7980[];
 extern Unk8007A38C D_800F5150[];
@@ -44,12 +44,12 @@ void func_8007A38C(void) {
 
     if (D_800E69D6 == 1) {
         func_8004B56C(&sp10);
-        sp10.x -= D_800EC2A0.unk24;
-        sp10.y -= D_800EC2A0.unk28;
-        sp10.z -= D_800EC2A0.unk2C;
+        sp10.x -= D_800EC2A0_player.unk24;
+        sp10.y -= D_800EC2A0_player.unk28;
+        sp10.z -= D_800EC2A0_player.unk2C;
         func_80030200(&sp10, &sp10);
     } else {
-        sp10 = D_800EC2A0.unk60;
+        sp10 = D_800EC2A0_player.unk60;
     }
     temp = func_8007CE5C(D_800EC2C4, &sp10, 0x190);
     if (temp != 0) {

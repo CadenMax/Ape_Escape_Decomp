@@ -45,7 +45,7 @@ typedef struct Player {
 } Player;
 
 extern Glob D_800EC410;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern u8 D_800E69C8;
 
 extern s32 func_80046638(s32, s32, s32);
@@ -78,9 +78,9 @@ s32 func_8013EDD0(Obj *arg0) {
     if (D_800EC410.unk8134 == 0x18 || D_800E69C8 == 1) {
         pos = D_800EC410.unk8260;
     } else {
-        pos.vx = D_800EC2A0.unk24;
-        pos.vy = D_800EC2A0.unk28;
-        pos.vz = D_800EC2A0.unk2C;
+        pos.vx = D_800EC2A0_player.unk24;
+        pos.vy = D_800EC2A0_player.unk28;
+        pos.vz = D_800EC2A0_player.unk2C;
     }
     if (func_80046638(pos.vx - ent->unk0, pos.vy - ent->unk2, pos.vz - ent->unk4) < 0x1800) {
         if (arg0->unk16 < 0) {

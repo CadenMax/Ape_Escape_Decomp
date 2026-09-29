@@ -66,7 +66,7 @@ typedef struct Payload {
     u16 unkA;
 } Payload;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Game4410 D_800F4410;
 extern Cam D_800F51E0;
 extern MATRIX D_800F47F0;
@@ -102,7 +102,7 @@ void func_800644B4(AnimEntry *tbl, u8 *script) {
     s32 id;
     signed long long matrixBase;
 
-    pl = &D_800EC2A0;
+    pl = &D_800EC2A0_player;
     tb = D_800B035C;
     m = &D_800F47F0;
     g = &D_800F4410;

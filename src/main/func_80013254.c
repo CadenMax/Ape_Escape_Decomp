@@ -80,7 +80,7 @@ extern PadBuf D_800E53B2;
 extern s32 D_800E5554;
 extern s32 D_800A8B38_demoPlaying;
 extern Game D_800EC410;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern u8 D_800EC3F0[];
 extern u8 D_800E5564[];
 
@@ -380,9 +380,9 @@ void func_80013254(s32 arg0) {
         if (arg0 & 1) {
             func_800300D0(D_800EC3F0, &D_800E53E0.unk184, &D_800E53E0.unk194);
             func_800300D0(D_800EC3F0, &D_800E53E0.unk18C, &D_800E53E0.unk19C);
-            sv.vx = D_800EC2A0.unk60;
+            sv.vx = D_800EC2A0_player.unk60;
             sv.vy = 0;
-            sv.vz = D_800EC2A0.unk64;
+            sv.vz = D_800EC2A0_player.unk64;
             func_80030200(&sv, &sv);
             D_800E53E0.unk1B2 = (sv.vx * D_800E53E0.unk194.vz - sv.vz * D_800E53E0.unk194.vx) / 4096;
             D_800E53E0.unk1B0 = (sv.vx * D_800E53E0.unk194.vx + sv.vz * D_800E53E0.unk194.vz) / 4096;

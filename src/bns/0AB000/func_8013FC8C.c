@@ -12,7 +12,7 @@ typedef struct {
 
 extern Actor D_801407F0[];
 extern u8 D_80140458[];
-extern Actor D_800EC2A0;
+extern Actor D_800EC2A0_player;
 
 extern s32 func_8013D43C(Actor *, void *, s32);
 extern void func_8013F694(Actor *, s32);
@@ -30,8 +30,8 @@ void func_8013FC8C(void) {
     }
     o = D_801407F0;
     v.vy = 0;
-    v.vx = D_800EC2A0.unk24 - o->unk24;
-    v.vz = D_800EC2A0.unk2C - o->unk2C;
+    v.vx = D_800EC2A0_player.unk24 - o->unk24;
+    v.vz = D_800EC2A0_player.unk2C - o->unk2C;
     if (v.vx * v.vx + v.vz * v.vz <= 0x19C98F) {
         func_8013F694(o, 0x14);
     }

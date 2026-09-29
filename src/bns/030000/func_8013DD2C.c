@@ -23,7 +23,7 @@ typedef struct Entity {
     s16 unk98;
 } Entity;
 
-extern Entity D_800EC2A0;
+extern Entity D_800EC2A0_player;
 
 extern void func_8013DC70(Entity *);
 extern void func_8005687C(Entity *, s16, s16, s32, s32);
@@ -39,5 +39,5 @@ void func_8013DD2C(Entity *arg0) {
     arg0->unk94 = 0;
     arg0->unk5C = temp;
     func_8013DC70(arg0);
-    func_8005687C(arg0, (s16)(D_800EC2A0.unk24 - arg0->unk24), (s16)(D_800EC2A0.unk2C - arg0->unk2C), 0, 0x1000);
+    func_8005687C(arg0, (s16)(D_800EC2A0_player.unk24 - arg0->unk24), (s16)(D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
 }

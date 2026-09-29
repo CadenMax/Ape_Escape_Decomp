@@ -63,7 +63,7 @@ typedef struct {
 } Scr;
 
 extern GfxCtx D_800EC410;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Spark D_800BAF60[8];
 extern MATRIX D_800E7980;
 extern void func_800A3820(void *, s32, s32);
@@ -82,15 +82,15 @@ void func_8006E220(void) {
     s32 i, j;
     s32 s;
 
-    if (D_800EC2A0.unk5E == 6) {
+    if (D_800EC2A0_player.unk5E == 6) {
         func_800A3820(&sp18, 0, 8);
-        sp18.vx = D_800EC2A0.unk24;
-        sp18.vy = D_800EC2A0.unk28;
-        sp18.vz = D_800EC2A0.unk2C;
+        sp18.vx = D_800EC2A0_player.unk24;
+        sp18.vy = D_800EC2A0_player.unk28;
+        sp18.vz = D_800EC2A0_player.unk2C;
         sp10 = sp18;
         func_800A3820(&sp20, 0, 8);
-        sp20.vx = -D_800EC2A0.unk30;
-        sp20.vz = -D_800EC2A0.unk38;
+        sp20.vx = -D_800EC2A0_player.unk30;
+        sp20.vz = -D_800EC2A0_player.unk38;
         sp18 = sp20;
         func_8006E13C(&sp10, &sp18, 0);
     }

@@ -72,7 +72,7 @@ extern Ctrl D_80141880;
 extern u8 D_80141881;
 extern s32 D_8014188C;
 extern s32 D_80141890;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern s32 D_800EC2C4;
 extern u16 D_800AE9D0;
 extern s16 D_800E6A7E;
@@ -162,7 +162,7 @@ void func_8013FA2C(void) {
     if (o->unk84 == 0) {
         return;
     }
-    if (D_80141880.unk0 == 0 && D_800EC2A0.z >= -0x11F7 && D_800EC2A0.x >= -0x180
+    if (D_80141880.unk0 == 0 && D_800EC2A0_player.z >= -0x11F7 && D_800EC2A0_player.x >= -0x180
         && (D_80141880.state == 1 || D_80141880.state == 0xC)) {
         D_80141880.unk10++;
     } else {
@@ -347,7 +347,7 @@ void func_8013FA2C(void) {
         }
         o->x += o->unk88;
         o->z += o->unk8C - (5 - o->unk86) * 2;
-        d = (D_800EC2A0.x - o->x) / 256;
+        d = (D_800EC2A0_player.x - o->x) / 256;
         if ((s16)d >= -3) {
             if ((s16)d > 3) {
                 d = 3;
@@ -714,8 +714,8 @@ void func_8013FA2C(void) {
             func_800702E4(&v90, D_8014175C, 1, 0, 0);
             if ((h->unk24 & 0xFF00) != 0xD00 && (h->unk24 & 0xFF00) != 0xE00 && (h->unk24 & 0xFF00) != 0xF00 && k != 2) {
                 v98.vy = 0;
-                v98.vx = D_800EC2A0.x - o->x;
-                v98.vz = D_800EC2A0.z - o->z;
+                v98.vx = D_800EC2A0_player.x - o->x;
+                v98.vz = D_800EC2A0_player.z - o->z;
                 func_80030200(&v98, &v98);
                 D_80141880.unk2 = 0x14;
                 D_80141880.unk4 = v98.vx / 32;

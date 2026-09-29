@@ -76,7 +76,7 @@ typedef struct {
 extern Obj D_80143D70;
 extern Ctl D_80143EF8;
 extern u8 D_80143F04;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern s16 D_800E6A7E;
 extern SVECTOR D_80143AC4[];
@@ -182,8 +182,8 @@ void func_80140D60(void) {
         o->unkBB = 0;
     }
     sc[0].vy = 0;
-    sc[0].vx = D_800EC2A0.x - o->x;
-    sc[0].vz = D_800EC2A0.z - o->z;
+    sc[0].vx = D_800EC2A0_player.x - o->x;
+    sc[0].vz = D_800EC2A0_player.z - o->z;
     func_80030200((SVECTOR *)0x1F800000, (SVECTOR *)0x1F800000);
     sc[1].vy = 0;
     sc[1].vx = o->unk88.vx - o->x;
@@ -209,13 +209,13 @@ void func_80140D60(void) {
             func_8013D554(&v18);
             func_80048A20(1);
             func_800A3820(&v28, 0, 8);
-            v28.vx = D_800EC2A0.unk60.vx;
-            v28.vz = D_800EC2A0.unk60.vz;
+            v28.vx = D_800EC2A0_player.unk60.vx;
+            v28.vz = D_800EC2A0_player.unk60.vz;
             v20 = v28;
             func_800702E4(&v18, D_80143850, 1, 0, &v20);
             v18.vy = 0;
-            v18.vx = D_800EC2A0.x - o->x;
-            v18.vz = D_800EC2A0.z - o->z;
+            v18.vx = D_800EC2A0_player.x - o->x;
+            v18.vz = D_800EC2A0_player.z - o->z;
             func_80030200(&v18, &v18);
             o->unkB4 = -v18.vx / 16;
             o->unkB6 = 0;
@@ -652,17 +652,17 @@ void func_80140D60(void) {
             o->unkB6 = 0;
         }
         if (func_80140794(o, 0x5F4)) {
-            o->unk90.vx = D_800EC2A0.x;
-            o->unk90.vy = D_800EC2A0.y;
-            o->unk90.vz = D_800EC2A0.z;
+            o->unk90.vx = D_800EC2A0_player.x;
+            o->unk90.vy = D_800EC2A0_player.y;
+            o->unk90.vz = D_800EC2A0_player.z;
         }
         if (func_80140794(o, 0x60)) {
             o->state = 0xB;
             o->unk73 = 1;
             o->unkB0 = 8;
-            o->unk88.vx = D_800EC2A0.x;
-            o->unk88.vy = D_800EC2A0.y;
-            o->unk88.vz = D_800EC2A0.z;
+            o->unk88.vx = D_800EC2A0_player.x;
+            o->unk88.vy = D_800EC2A0_player.y;
+            o->unk88.vz = D_800EC2A0_player.z;
         }
         break;
     case 11:
@@ -675,7 +675,7 @@ void func_80140D60(void) {
         }
         break;
     case 12:
-        pl = &D_800EC2A0;
+        pl = &D_800EC2A0_player;
         o->unkA8 = 4;
         o->unk88.vx = pl->x;
         o->unk88.vy = pl->y - 0x100;

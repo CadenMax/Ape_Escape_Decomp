@@ -15,14 +15,14 @@ typedef struct {
     u16 unk64;
 } Struct800EC2A0;
 
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 
 void func_8006BF70(void) {
     s16 buf[3];
 
-    buf[0] = D_800EC2A0.unk24 - ((s32)(D_800EC2A0.unk60 << 16) >> 22);
-    buf[1] = D_800EC2A0.unk28 - 0x30;
-    buf[2] = D_800EC2A0.unk2C - ((s32)(D_800EC2A0.unk64 << 16) >> 22);
+    buf[0] = D_800EC2A0_player.unk24 - ((s32)(D_800EC2A0_player.unk60 << 16) >> 22);
+    buf[1] = D_800EC2A0_player.unk28 - 0x30;
+    buf[2] = D_800EC2A0_player.unk2C - ((s32)(D_800EC2A0_player.unk64 << 16) >> 22);
     func_80069918(0x14, buf);
     func_80069918(0x15, buf);
 }

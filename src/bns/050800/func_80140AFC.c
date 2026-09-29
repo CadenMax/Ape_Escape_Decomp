@@ -84,7 +84,7 @@ typedef struct PadInfo {
 } PadInfo;
 
 extern Obj *D_800B4E84;
-extern Obj D_800EC2A0;
+extern Obj D_800EC2A0_player;
 extern Stick D_800E5480;
 extern s32 D_800E5584;
 extern s32 D_800E5588;
@@ -127,46 +127,46 @@ void func_80140AFC(void) {
     s32 t;
 
     a = D_800B4E84;
-    D_800EC2A0.unk12C = func_800433D0(D_800EC2A0.unk24, D_800EC2A0.unk28, D_800EC2A0.unk2C, &D_800EC2A0.unk104);
+    D_800EC2A0_player.unk12C = func_800433D0(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C, &D_800EC2A0_player.unk104);
     pad = &D_800E5480;
     a->unkA0 = *pad;
-    D_800EC2A0.unk13A = D_800EC2A0.unk138;
-    D_800EC2A0.unk138 = func_80079858(D_800EC2A0.unk24, D_800EC2A0.unk28, D_800EC2A0.unk2C);
-    D_800EC2A0.unk128 = 0;
-    D_800EC2A0.unk120 = 0;
-    D_800EC2A0.unk70 = 1;
-    if ((D_800EC2A0.unk138 >> 12) == 1) {
-        D_800EC2A0.unk13E = ((HwBlk *)0x1F8003D4)->unkA;
-        D_800EC2A0.unk13C = ((HwBlk *)0x1F8003D4)->unkA - ((HwBlk *)0x1F8003D4)->unk10;
-        if (D_800EC2A0.unk28 - D_800EC2A0.unk13C > 0x20) {
-            D_800EC2A0.unk10C -= 0x3000;
-        } else if (D_800EC2A0.unk34 < 0) {
-            D_800EC2A0.unk34 = 0;
-            D_800EC2A0.unk10C = 0;
+    D_800EC2A0_player.unk13A = D_800EC2A0_player.unk138;
+    D_800EC2A0_player.unk138 = func_80079858(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C);
+    D_800EC2A0_player.unk128 = 0;
+    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.unk70 = 1;
+    if ((D_800EC2A0_player.unk138 >> 12) == 1) {
+        D_800EC2A0_player.unk13E = ((HwBlk *)0x1F8003D4)->unkA;
+        D_800EC2A0_player.unk13C = ((HwBlk *)0x1F8003D4)->unkA - ((HwBlk *)0x1F8003D4)->unk10;
+        if (D_800EC2A0_player.unk28 - D_800EC2A0_player.unk13C > 0x20) {
+            D_800EC2A0_player.unk10C -= 0x3000;
+        } else if (D_800EC2A0_player.unk34 < 0) {
+            D_800EC2A0_player.unk34 = 0;
+            D_800EC2A0_player.unk10C = 0;
         }
-        a->unk78 = D_800EC2A0.unk24;
-        a->unk7A = D_800EC2A0.unk28;
-        a->unk7C = D_800EC2A0.unk2C;
+        a->unk78 = D_800EC2A0_player.unk24;
+        a->unk7A = D_800EC2A0_player.unk28;
+        a->unk7C = D_800EC2A0_player.unk2C;
     } else {
-        if (D_800EC2A0.unk12C <= D_800EC2A0.unk28) {
-            D_800EC2A0.unk24 = a->unk78;
-            D_800EC2A0.unk28 = a->unk7A;
-            D_800EC2A0.unk2C = a->unk7C;
-            D_800EC2A0.unk30 = -D_800EC2A0.unk114;
-            D_800EC2A0.unk38 = -D_800EC2A0.unk11C;
-            D_800EC2A0.unk34 = 0;
+        if (D_800EC2A0_player.unk12C <= D_800EC2A0_player.unk28) {
+            D_800EC2A0_player.unk24 = a->unk78;
+            D_800EC2A0_player.unk28 = a->unk7A;
+            D_800EC2A0_player.unk2C = a->unk7C;
+            D_800EC2A0_player.unk30 = -D_800EC2A0_player.unk114;
+            D_800EC2A0_player.unk38 = -D_800EC2A0_player.unk11C;
+            D_800EC2A0_player.unk34 = 0;
         }
-        D_800EC2A0.unk10C += D_800EC0D4 << 7;
+        D_800EC2A0_player.unk10C += D_800EC0D4 << 7;
     }
-    D_800EC2A0.unk30 = CLAMP(D_800EC2A0.unk30, -0x20, 0x20);
-    D_800EC2A0.unk38 = CLAMP(D_800EC2A0.unk38, -0x20, 0x20);
-    D_800EC2A0.unk114 = (D_800EC2A0.unk30 << 12) + D_800EC2A0.unk108;
-    D_800EC2A0.unk11C = (D_800EC2A0.unk38 << 12) + D_800EC2A0.unk110;
-    D_800EC2A0.unk124 = D_800EC2A0.unk118 = (D_800EC2A0.unk34 << 12) + D_800EC2A0.unk10C;
-    D_800EC2A0.unk110 = 0;
-    D_800EC2A0.unk10C = 0;
-    D_800EC2A0.unk108 = 0;
-    D_800EC2A0.unk124 = CLAMP(D_800EC2A0.unk124, -0x1E000, 0x1E000);
+    D_800EC2A0_player.unk30 = CLAMP(D_800EC2A0_player.unk30, -0x20, 0x20);
+    D_800EC2A0_player.unk38 = CLAMP(D_800EC2A0_player.unk38, -0x20, 0x20);
+    D_800EC2A0_player.unk114 = (D_800EC2A0_player.unk30 << 12) + D_800EC2A0_player.unk108;
+    D_800EC2A0_player.unk11C = (D_800EC2A0_player.unk38 << 12) + D_800EC2A0_player.unk110;
+    D_800EC2A0_player.unk124 = D_800EC2A0_player.unk118 = (D_800EC2A0_player.unk34 << 12) + D_800EC2A0_player.unk10C;
+    D_800EC2A0_player.unk110 = 0;
+    D_800EC2A0_player.unk10C = 0;
+    D_800EC2A0_player.unk108 = 0;
+    D_800EC2A0_player.unk124 = CLAMP(D_800EC2A0_player.unk124, -0x1E000, 0x1E000);
 
     dx = 0;
     if (D_800E69C2 != 1) {
@@ -281,29 +281,29 @@ void func_80140AFC(void) {
         }
         func_8004639C(&m);
         func_800308B0(dx, &m);
-        func_800300D0(&m, &D_800EC2A0.unk60, &D_800EC2A0.unk60);
-        D_800EC2A0.unk108 += (D_800EC2A0.unk60.vx * dz) >> 2;
-        D_800EC2A0.unk110 += (D_800EC2A0.unk60.vz * dz) >> 2;
+        func_800300D0(&m, &D_800EC2A0_player.unk60, &D_800EC2A0_player.unk60);
+        D_800EC2A0_player.unk108 += (D_800EC2A0_player.unk60.vx * dz) >> 2;
+        D_800EC2A0_player.unk110 += (D_800EC2A0_player.unk60.vz * dz) >> 2;
     }
-    D_800EC2A0.unk120 += D_800EC2A0.unk108;
-    D_800EC2A0.unk124 += D_800EC2A0.unk10C;
-    D_800EC2A0.unk128 += D_800EC2A0.unk110;
-    D_800EC2A0.unk120 = CLAMP(D_800EC2A0.unk120, -0x14000, 0x14000);
-    D_800EC2A0.unk128 = CLAMP(D_800EC2A0.unk128, -0x14000, 0x14000);
+    D_800EC2A0_player.unk120 += D_800EC2A0_player.unk108;
+    D_800EC2A0_player.unk124 += D_800EC2A0_player.unk10C;
+    D_800EC2A0_player.unk128 += D_800EC2A0_player.unk110;
+    D_800EC2A0_player.unk120 = CLAMP(D_800EC2A0_player.unk120, -0x14000, 0x14000);
+    D_800EC2A0_player.unk128 = CLAMP(D_800EC2A0_player.unk128, -0x14000, 0x14000);
     func_800669FC(dz == 0 ? 0x2AA : 0x3000);
-    D_800EC2A0.unk30 = D_800EC2A0.unk120 / 4096;
-    D_800EC2A0.unk34 = D_800EC2A0.unk124 / 4096;
-    D_800EC2A0.unk38 = D_800EC2A0.unk128 / 4096;
-    D_800EC2A0.unk108 = D_800EC2A0.unk120 - (D_800EC2A0.unk30 << 12);
-    D_800EC2A0.unk10C = D_800EC2A0.unk124 - (D_800EC2A0.unk34 << 12);
-    D_800EC2A0.unk110 = D_800EC2A0.unk128 - (D_800EC2A0.unk38 << 12);
-    D_800EC2A0.unk114 = D_800EC2A0.unk30;
-    D_800EC2A0.unk11C = D_800EC2A0.unk38;
-    D_800EC2A0.unk118 = D_800EC2A0.unk34;
-    func_80014824(&D_800EC2A0.unk60, a->unk14);
-    a->unk24 = D_800EC2A0.unk24;
-    a->unk28 = D_800EC2A0.unk28 + (func_8002FB70(D_800EC410.unk0 << 6) >> 9);
-    a->unk2C = D_800EC2A0.unk2C;
+    D_800EC2A0_player.unk30 = D_800EC2A0_player.unk120 / 4096;
+    D_800EC2A0_player.unk34 = D_800EC2A0_player.unk124 / 4096;
+    D_800EC2A0_player.unk38 = D_800EC2A0_player.unk128 / 4096;
+    D_800EC2A0_player.unk108 = D_800EC2A0_player.unk120 - (D_800EC2A0_player.unk30 << 12);
+    D_800EC2A0_player.unk10C = D_800EC2A0_player.unk124 - (D_800EC2A0_player.unk34 << 12);
+    D_800EC2A0_player.unk110 = D_800EC2A0_player.unk128 - (D_800EC2A0_player.unk38 << 12);
+    D_800EC2A0_player.unk114 = D_800EC2A0_player.unk30;
+    D_800EC2A0_player.unk11C = D_800EC2A0_player.unk38;
+    D_800EC2A0_player.unk118 = D_800EC2A0_player.unk34;
+    func_80014824(&D_800EC2A0_player.unk60, a->unk14);
+    a->unk24 = D_800EC2A0_player.unk24;
+    a->unk28 = D_800EC2A0_player.unk28 + (func_8002FB70(D_800EC410.unk0 << 6) >> 9);
+    a->unk2C = D_800EC2A0_player.unk2C;
     D_800F4BF0[0].vx = 0;
     D_800F4BF0[0].vy = 0x800;
     D_800F4BF0[0].vz = 0;
@@ -316,24 +316,24 @@ void func_80140AFC(void) {
     func_80015524(a, 3);
     func_80016A80(a);
     func_80017CF4(&D_800EC410.buf[D_800EC410.unkC], &D_800E7DC0, a);
-    if (++D_800EC2A0.unk5C >= 0x1E) {
-        D_800EC2A0.unk5C = 0;
+    if (++D_800EC2A0_player.unk5C >= 0x1E) {
+        D_800EC2A0_player.unk5C = 0;
     }
-    func_80014824(&D_800EC2A0.unk60, D_800EC2A0.unk14);
-    func_800308B0(0x800, (MATRIX *)D_800EC2A0.unk14);
-    saved = D_800EC2A0.unk18;
-    D_800EC2A0.unk18 = a->unk18;
-    func_80014D90(&D_800EC2A0);
-    D_800EC2A0.unk18 = saved;
+    func_80014824(&D_800EC2A0_player.unk60, D_800EC2A0_player.unk14);
+    func_800308B0(0x800, (MATRIX *)D_800EC2A0_player.unk14);
+    saved = D_800EC2A0_player.unk18;
+    D_800EC2A0_player.unk18 = a->unk18;
+    func_80014D90(&D_800EC2A0_player);
+    D_800EC2A0_player.unk18 = saved;
     D_800F4BF0[4].vz -= a->unkA0.b2 << 2;
     D_800F4BF0[5].vz += a->unkA0.b0 << 2;
     D_800F4BF0[8].vz -= a->unkA0.b2 << 1;
     D_800F4BF0[9].vz += a->unkA0.b0 << 1;
     D_800F4BF0[8].vy += a->unkA0.y << 2;
     D_800F4BF0[9].vy -= a->unkA0.x << 2;
-    func_80015524(&D_800EC2A0, 1);
-    func_80016A80(&D_800EC2A0);
-    func_80017CF4(&D_800EC410.buf[D_800EC410.unkC], &D_800E7DC0, &D_800EC2A0);
+    func_80015524(&D_800EC2A0_player, 1);
+    func_80016A80(&D_800EC2A0_player);
+    func_80017CF4(&D_800EC410.buf[D_800EC410.unkC], &D_800E7DC0, &D_800EC2A0_player);
     if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0xA) {
         func_8007B3D4(0);
         func_8004B85C();

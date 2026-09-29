@@ -52,7 +52,7 @@ typedef struct Actor {
 } Actor;
 
 extern StructB8D80 D_800B8D80;
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern Actor *D_800B4E00;
 extern u8 D_800E69A8;
@@ -69,9 +69,9 @@ void func_8004D42C(void) {
     Vec4h sp20;
 
     func_800A3820(&sp20, 0, 8);
-    sp20.x = D_800EC2A0.unk24;
-    sp20.y = D_800EC2A0.unk28;
-    sp20.z = D_800EC2A0.unk2C;
+    sp20.x = D_800EC2A0_player.unk24;
+    sp20.y = D_800EC2A0_player.unk28;
+    sp20.z = D_800EC2A0_player.unk2C;
     sp18 = sp20;
 
     if (D_800B8D80.unk20 != 0) {

@@ -39,7 +39,7 @@ typedef struct Eff {
 } Eff;
 
 extern Glob D_800EC410;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern s32 D_800EC2C4;
 extern s32 D_800EC2C8;
 extern s32 D_800EC2CC;
@@ -98,9 +98,9 @@ s32 func_80142508(Anim *arg0) {
                         rot.vx = -0x1000;
                         rot.vy = 0;
                         rot.vz = 0;
-                        pos.vx = D_800EC2A0.x + 0x40;
-                        pos.vy = D_800EC2A0.y;
-                        pos.vz = D_800EC2A0.z;
+                        pos.vx = D_800EC2A0_player.x + 0x40;
+                        pos.vy = D_800EC2A0_player.y;
+                        pos.vz = D_800EC2A0_player.z;
                         e = func_80072280();
                         if (e != 0) {
                             e->rot = rot;

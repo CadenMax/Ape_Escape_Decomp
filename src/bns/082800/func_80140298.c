@@ -39,7 +39,7 @@ typedef struct Vec3u {
     u16 w;
 } Vec3u;
 
-extern Entity D_800EC2A0;
+extern Entity D_800EC2A0_player;
 
 extern s32 func_8014018C(void);
 extern void *func_800A3820(void *, s32, s32);
@@ -88,7 +88,7 @@ s32 func_80140298(Entity *arg0) {
                 arg0->unk5C = arg0->unk88->unk4;
                 func_80052058(arg0, 0x8D);
             }
-            func_8005687C(arg0, D_800EC2A0.unk24 - arg0->unk24, D_800EC2A0.unk2C - arg0->unk2C, 0, 0x1000);
+            func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
             return 1;
         }
         func_80055424(arg0, 0x60);

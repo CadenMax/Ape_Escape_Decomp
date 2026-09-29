@@ -24,7 +24,7 @@ typedef struct {
 } Struct800EC2A0;
 
 extern Struct800BAE38 D_800BAE38;
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern u32 D_800EC398;
 extern u16 D_800BAE3E;
@@ -48,7 +48,7 @@ void func_8006C394(void) {
     switch (D_800BAE38.unk2) {
     case 1:
         i = 0;
-        p = &D_800EC2A0;
+        p = &D_800EC2A0_player;
         for (; i < 2; i++) {
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             sp10.x = (p->unk24 + ((D_800AE9D0 >> 8) & 0x7F)) - 0x40;
@@ -62,11 +62,11 @@ void func_8006C394(void) {
         break;
     case 2:
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        sp10.x = (D_800EC2A0.unk24 + ((D_800AE9D0 >> 8) & 0x3F)) - 0x20;
+        sp10.x = (D_800EC2A0_player.unk24 + ((D_800AE9D0 >> 8) & 0x3F)) - 0x20;
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        sp10.y = D_800EC2A0.unk28 - (((D_800AE9D0 >> 8) & 0x3F) + 0x20);
+        sp10.y = D_800EC2A0_player.unk28 - (((D_800AE9D0 >> 8) & 0x3F) + 0x20);
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        sp10.z = (D_800EC2A0.unk2C + ((D_800AE9D0 >> 8) & 0x3F)) - 0x20;
+        sp10.z = (D_800EC2A0_player.unk2C + ((D_800AE9D0 >> 8) & 0x3F)) - 0x20;
         func_80069918(2, &sp10);
         id = 0x1C;
         if (D_800BAE38.unk6 & 1) {

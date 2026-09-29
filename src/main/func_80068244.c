@@ -81,7 +81,7 @@ typedef struct {
     u8 unk194[4];
 } Unk53E0;
 
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern u16 D_800EC2FE;
 extern AnimSet D_800F4EA0[];
 extern AnimEntry *D_800F4EA4;
@@ -106,12 +106,12 @@ void func_80068244(void) {
     s32 x;
     s32 s;
 
-    if (D_800EC2A0.unk5E < 0x80) {
+    if (D_800EC2A0_player.unk5E < 0x80) {
         p = D_800F4EA4;
     } else {
-        p = D_800F4EA0[D_800EC2A0.unkF2 + 1].unk4;
+        p = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unk4;
     }
-    c = &D_800EC2A0;
+    c = &D_800EC2A0_player;
     sp->unk48 = p;
     sp->unk4C = D_800F4EA0[c->unkF2 + 1].unk8;
     sp->unk50 = D_800F4EA0[c->unkF2 + 1].unkC;
@@ -143,8 +143,8 @@ void func_80068244(void) {
         break;
     case 0x40:
     case 0x41:
-        s = D_800EC2A0.unk60 * D_800EC2A0.unkD0 + D_800EC2A0.unk64 * D_800EC2A0.unkD4;
-        s = s / D_800EC2A0.unkCE;
+        s = D_800EC2A0_player.unk60 * D_800EC2A0_player.unkD0 + D_800EC2A0_player.unk64 * D_800EC2A0_player.unkD4;
+        s = s / D_800EC2A0_player.unkCE;
         s = (s * sp->unk64) >> 15;
         break;
     case 0x3F:
@@ -161,11 +161,11 @@ void func_80068244(void) {
         func_80064268(0x3D);
         break;
     }
-    D_800EC2A0.unkCC -= s;
-    D_800EC2A0.unkCC = (D_800EC2A0.unkCC < 0) ? 0 : ((D_800EC2A0.unkCC > 0x1000) ? 0x1000 : D_800EC2A0.unkCC);
+    D_800EC2A0_player.unkCC -= s;
+    D_800EC2A0_player.unkCC = (D_800EC2A0_player.unkCC < 0) ? 0 : ((D_800EC2A0_player.unkCC > 0x1000) ? 0x1000 : D_800EC2A0_player.unkCC);
     func_80064A38(D_800F4EA8);
     func_80064A38(sp->unk4C);
-    if ((sp->unk54 & sp->unk58 & 0xA) && (d = &D_800EC2A0)->unk5E != 0x3D) {
+    if ((sp->unk54 & sp->unk58 & 0xA) && (d = &D_800EC2A0_player)->unk5E != 0x3D) {
         func_80064268(0x35);
         if (D_800E5558 == 0) {
             d->unk120 = 0;
@@ -174,13 +174,13 @@ void func_80068244(void) {
             d->unk120 = d->unk60 << 4;
             d->unk128 = d->unk64 << 4;
         }
-        D_800EC2A0.unk124 = 0xFFFC0000;
-        D_800EC2A0.unk118 = 0xFFFC0000;
-        D_800EC2A0.unk74 = *(s32 *)&D_800EC2A0.unk60;
-        D_800EC2A0.unk78 = *(s32 *)&D_800EC2A0.unk64;
+        D_800EC2A0_player.unk124 = 0xFFFC0000;
+        D_800EC2A0_player.unk118 = 0xFFFC0000;
+        D_800EC2A0_player.unk74 = *(s32 *)&D_800EC2A0_player.unk60;
+        D_800EC2A0_player.unk78 = *(s32 *)&D_800EC2A0_player.unk64;
         func_8007B3D4(0);
     } else {
-        d = &D_800EC2A0;
+        d = &D_800EC2A0_player;
         if (!(d->unkE0 & 4)) {
             func_8007B3D4(0);
             func_80064268(0x24);

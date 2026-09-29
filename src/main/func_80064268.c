@@ -35,7 +35,7 @@ typedef struct {
     s8 unkF2;
 } StructEC2A0;
 
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern u16 D_800EC2FE;
 extern s16 D_800EC32C;
 extern s8 D_800EC392;
@@ -50,22 +50,22 @@ void func_80064268(s32 arg0) {
     s32 state;
     u32 temp;
 
-    D_800EC2A0.unk8E = 0x1000;
-    D_800EC2A0.unk8A = 0;
-    if (D_800EC2A0.unk5E < 0x80) {
+    D_800EC2A0_player.unk8E = 0x1000;
+    D_800EC2A0_player.unk8A = 0;
+    if (D_800EC2A0_player.unk5E < 0x80) {
         p = D_800F4EA4;
     } else {
-        p = D_800F4EA0[D_800EC2A0.unkF2 + 1].unk4;
+        p = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unk4;
     }
     sp->unk48 = p;
 
-    if ((arg0 == 0 && D_800EC2A0.unk5E != 0 &&
-         D_800EC2A0.unk5C != p[D_800EC2A0.unk5E & 0x7F].unk2 + 1) ||
+    if ((arg0 == 0 && D_800EC2A0_player.unk5E != 0 &&
+         D_800EC2A0_player.unk5C != p[D_800EC2A0_player.unk5E & 0x7F].unk2 + 1) ||
         (arg0 == 0x24 && (state = D_800EC2FE) != arg0 && state != 0xE && state != 0x8D) ||
         (D_800EC2FE == 0x46 && arg0 == 0x47) ||
         (D_800EC2FE == 0x47 && arg0 == 0x46)) {
-        D_800EC2A0.unk8C = 5;
-        D_800EC2A0.unk90 = func_80015260(&D_800EC2A0, D_800EC2A0.unk5C);
+        D_800EC2A0_player.unk8C = 5;
+        D_800EC2A0_player.unk90 = func_80015260(&D_800EC2A0_player, D_800EC2A0_player.unk5C);
     } else if (arg0 != 0x24 || D_800EC2FE != arg0) {
         D_800EC32C = 0;
     }
@@ -76,15 +76,15 @@ void func_80064268(s32 arg0) {
         sp->unk48 = D_800F4EA0[D_800EC392 + 1].unk4;
     }
 
-    D_800EC2A0.unk5E = arg0;
-    D_800EC2A0.unk5C = sp->unk48[arg0 % 0x80].unk0;
+    D_800EC2A0_player.unk5E = arg0;
+    D_800EC2A0_player.unk5C = sp->unk48[arg0 % 0x80].unk0;
 
     if (arg0 < 0x80) {
-        D_800EC2A0.unk18 = D_800F4EA0[0].unk0;
+        D_800EC2A0_player.unk18 = D_800F4EA0[0].unk0;
     } else {
-        D_800EC2A0.unk18 = D_800F4EA0[D_800EC2A0.unkF2 + 1].unk0;
+        D_800EC2A0_player.unk18 = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unk0;
     }
 
-    temp = sp->unk48[D_800EC2A0.unk5E & 0x7F].unk4;
-    D_800EC2A0.unk70 = ((temp >> 24) & 0xF) | ((temp >> 28) << 4);
+    temp = sp->unk48[D_800EC2A0_player.unk5E & 0x7F].unk4;
+    D_800EC2A0_player.unk70 = ((temp >> 24) & 0xF) | ((temp >> 28) << 4);
 }

@@ -57,7 +57,7 @@ typedef struct {
 extern Main D_800EC410;
 extern Base D_800E7940;
 extern Model *D_800B4E24;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern s16 D_801434CC;
 extern s16 D_801434CE;
 extern s16 D_801434D0;
@@ -95,9 +95,9 @@ s32 func_8013FE4C(Obj *o) {
         D_800B4E24[o->unkE].unk14 = z;
         if ((*D_800B4E24[o->unkE].unk0 & 0xF) == 3) {
             if (o->unk36 != 4) {
-                D_800EC2A0.unk24 = (s16)x;
-                D_800EC2A0.unk28 = (s16)y;
-                D_800EC2A0.unk2C = (s16)z;
+                D_800EC2A0_player.unk24 = (s16)x;
+                D_800EC2A0_player.unk28 = (s16)y;
+                D_800EC2A0_player.unk2C = (s16)z;
             }
             rot.vx = ((-t->rx / 100) << 12) / 360;
             rot.vy = ((-t->ry / 100) << 12) / 360;

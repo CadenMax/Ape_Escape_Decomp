@@ -33,7 +33,7 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-extern Entity D_800EC2A0;
+extern Entity D_800EC2A0_player;
 extern u8 D_800B1D08;
 
 extern void func_8005687C(Entity *, s16, s16, s32, s32);
@@ -50,7 +50,7 @@ void func_8013F644(Entity *arg0) {
     arg0->unkE0 &= 0xFFEFFFFF;
     arg0->unkE0 &= ~0x1000;
     arg0->unk8F = 0;
-    func_8005687C(arg0, (s16)(D_800EC2A0.unk24 - arg0->unk24), (s16)(D_800EC2A0.unk2C - arg0->unk2C), 0, 0x1000);
+    func_8005687C(arg0, (s16)(D_800EC2A0_player.unk24 - arg0->unk24), (s16)(D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
     sp18.x = arg0->unk24;
     sp18.y = arg0->unk28;
     sp18.z = arg0->unk2C;

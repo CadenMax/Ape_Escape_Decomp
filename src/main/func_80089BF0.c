@@ -25,7 +25,7 @@ typedef struct {
     s16 unk58;
 } Unk800EC2A0;
 
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 
 extern s32 func_800145F0(s32 arg0, s32 arg1);
 extern s32 func_80046638(s32 arg0, s32 arg1, s32 arg2);
@@ -41,7 +41,7 @@ s32 func_80089BF0(Unk80089BF0 *arg0, s16 arg1) {
     s16 dy;
     s16 dz;
 
-    ang = func_800145F0(D_800EC2A0.unk2C - arg0->unk4, D_800EC2A0.unk24 - arg0->unk0);
+    ang = func_800145F0(D_800EC2A0_player.unk2C - arg0->unk4, D_800EC2A0_player.unk24 - arg0->unk0);
     if (ang < 0) {
         ang += 0x1000;
     }
@@ -52,7 +52,7 @@ s32 func_80089BF0(Unk80089BF0 *arg0, s16 arg1) {
         sc = arg0->unk1C;
         ang2 = ((((ang * sc) / 4096) - arg0->unkC) << 12) / sc;
     }
-    dist = func_80046638(D_800EC2A0.unk24 - arg0->unk0, 0, D_800EC2A0.unk2C - arg0->unk4);
+    dist = func_80046638(D_800EC2A0_player.unk24 - arg0->unk0, 0, D_800EC2A0_player.unk2C - arg0->unk4);
     dx = ((dist * func_8002FC40(ang)) / 4096) - ((dist * func_8002FC40(ang2)) / 4096);
     dz = ((dist * func_8002FB70(ang)) / 4096) - ((dist * func_8002FB70(ang2)) / 4096);
     dy = 0;
@@ -61,10 +61,10 @@ s32 func_80089BF0(Unk80089BF0 *arg0, s16 arg1) {
     } else {
         arg0->unkC = 1;
     }
-    if (D_800EC2A0.unk58 == arg1) {
-        D_800EC2A0.unk24 += dx;
-        D_800EC2A0.unk28 += dy;
-        D_800EC2A0.unk2C += dz;
+    if (D_800EC2A0_player.unk58 == arg1) {
+        D_800EC2A0_player.unk24 += dx;
+        D_800EC2A0_player.unk28 += dy;
+        D_800EC2A0_player.unk2C += dz;
     }
     return 0;
 }

@@ -14,7 +14,7 @@ typedef struct Thing {
 } Thing;
 
 extern s8 D_800E78AC;
-extern Thing D_800EC2A0;
+extern Thing D_800EC2A0_player;
 
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
 extern void func_80059324(SVECTOR *a, Thing *b, s32 c, SVECTOR *d);
@@ -31,10 +31,10 @@ void func_8014105C(Thing *arg0, s32 arg1, s32 arg2) {
     if (D_800E78AC != 0) {
         var_s1 = D_800E78AC;
     }
-    sp18.vx = D_800EC2A0.unk24 - arg0->unk24;
+    sp18.vx = D_800EC2A0_player.unk24 - arg0->unk24;
     p = &sp18;
-    sp18.vy = arg1 + (D_800EC2A0.unk28 - (arg0->unk28 + 0x80));
-    sp18.vz = D_800EC2A0.unk2C - arg0->unk2C;
+    sp18.vy = arg1 + (D_800EC2A0_player.unk28 - (arg0->unk28 + 0x80));
+    sp18.vz = D_800EC2A0_player.unk2C - arg0->unk2C;
     func_80030200(p, p);
     sp18.vx = sp18.vx / var_s1;
     sp18.vy = sp18.vy / var_s1;

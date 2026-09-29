@@ -13,7 +13,7 @@ typedef struct UnkEC2A0 {
     s16 unk13C;
 } UnkEC2A0;
 
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern void func_8006B9B0(void);
 
 #define SCRATCH ((Scratch *)0x1F800000)
@@ -21,7 +21,7 @@ extern void func_8006B9B0(void);
 s32 func_80065A0C(void) {
     if (((SCRATCH->unk58 & SCRATCH->unk54) & 0xA) != 0) {
         if ((SCRATCH->unk54 & 0x200) == 0) {
-            if ((D_800EC2A0.unk28 - D_800EC2A0.unk13C) < 0xC8) {
+            if ((D_800EC2A0_player.unk28 - D_800EC2A0_player.unk13C) < 0xC8) {
                 func_8006B9B0();
                 return 1;
             }

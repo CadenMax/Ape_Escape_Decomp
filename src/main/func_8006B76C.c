@@ -27,7 +27,7 @@ typedef struct {
 } Struct_EC2A0;
 
 extern Struct_EC410 D_800EC410;
-extern Struct_EC2A0 D_800EC2A0;
+extern Struct_EC2A0 D_800EC2A0_player;
 
 extern void func_8013F0C0(void);
 extern void func_800A3820(void *arg0, s32 arg1, s32 arg2);
@@ -43,9 +43,9 @@ void func_8006B76C(void) {
     }
     if (D_800EC410.unk0 & 1) {
         func_800A3820(&sp18, 0, 8);
-        sp18.x = D_800EC2A0.unk24 - (D_800EC2A0.unk30 * 2);
-        sp18.y = D_800EC2A0.unk28 - 0x20;
-        sp18.z = D_800EC2A0.unk2C - (D_800EC2A0.unk38 * 2);
+        sp18.x = D_800EC2A0_player.unk24 - (D_800EC2A0_player.unk30 * 2);
+        sp18.y = D_800EC2A0_player.unk28 - 0x20;
+        sp18.z = D_800EC2A0_player.unk2C - (D_800EC2A0_player.unk38 * 2);
         sp10 = sp18;
         func_80069918(4, &sp10);
     }

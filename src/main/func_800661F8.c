@@ -17,12 +17,12 @@ typedef struct UnkStruct800EC2A0 {
 } UnkStruct800EC2A0;
 
 extern UnkStruct800E53E0 D_800E53E0;
-extern UnkStruct800EC2A0 D_800EC2A0;
+extern UnkStruct800EC2A0 D_800EC2A0_player;
 
 void func_800661F8(void) {
     if (D_800E53E0.unk182 >= 0x41U) {
-        D_800EC2A0.unk76 = 0;
-        D_800EC2A0.unk74 = D_800E53E0.unk19C;
-        D_800EC2A0.unk78 = D_800E53E0.unk1A0;
+        D_800EC2A0_player.unk76 = 0;
+        D_800EC2A0_player.unk74 = D_800E53E0.unk19C;
+        D_800EC2A0_player.unk78 = D_800E53E0.unk1A0;
     }
 }

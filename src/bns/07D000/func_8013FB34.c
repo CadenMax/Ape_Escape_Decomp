@@ -62,7 +62,7 @@ typedef struct GameState {
     u16 unk8158;
 } GameState;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern GameState D_800EC410;
 
 extern void func_8013FA24(Actor *);
@@ -132,7 +132,7 @@ void func_8013FB34(Actor *a) {
     switch (a->unk80) {
     case 1:
         func_80055480(a);
-        if (func_8005656C(a, a->unk9A, a->unk28, a->unk9E, a->unkA6) == 0 && D_800EC2A0.unk28 - a->unk28 < 0xC8) {
+        if (func_8005656C(a, a->unk9A, a->unk28, a->unk9E, a->unkA6) == 0 && D_800EC2A0_player.unk28 - a->unk28 < 0xC8) {
             a->unk80 = 2;
             a->unk7F = 9;
             a->unk5C = a->unk88[9].unk0;
@@ -284,7 +284,7 @@ void func_8013FB34(Actor *a) {
             func_80055510(a);
             func_8013E9D8(a);
             a->unk96 += 2;
-            func_8005687C(a, D_800EC2A0.unk24 - a->unk24, D_800EC2A0.unk2C - a->unk2C, 0, a->unkB0);
+            func_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
         }
         if (a->unk5C >= a->unk88[a->unk7F].unk2) {
             a->unk80 = 0xE;
@@ -295,7 +295,7 @@ void func_8013FB34(Actor *a) {
         }
         break;
     case 14:
-        func_8005687C(a, D_800EC2A0.unk24 - a->unk24, D_800EC2A0.unk2C - a->unk2C, 0, a->unkB0);
+        func_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
         func_8013E9D8(a);
         func_80055510(a);
         a->unk96 += 2;
@@ -312,7 +312,7 @@ void func_8013FB34(Actor *a) {
         if (a->unkC9 != 0) {
             func_8013E9D8(a);
             if (a->unkC9 >= 0xB) {
-                func_8005687C(a, D_800EC2A0.unk24 - a->unk24, D_800EC2A0.unk2C - a->unk2C, 0, a->unkB0);
+                func_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
             } else if (a->unkC9 == 0xA) {
                 func_8013EE38(a, 0x1A4);
             } else if (a->unkC9 >= 6) {

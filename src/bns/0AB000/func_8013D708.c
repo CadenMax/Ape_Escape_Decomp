@@ -25,7 +25,7 @@ typedef struct Cam {
     s32 z;
 } Cam;
 
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 
 extern Obj *func_80072280(void);
 extern void func_80071EA4(s32, Obj *, s32);
@@ -35,8 +35,8 @@ void func_8013D708(Thing *arg0, s32 arg1, s16 arg2) {
     s32 dz;
     Obj *obj;
 
-    dx = D_800EC2A0.x - arg0->x;
-    dz = D_800EC2A0.z - arg0->z;
+    dx = D_800EC2A0_player.x - arg0->x;
+    dz = D_800EC2A0_player.z - arg0->z;
     if (((dx * dx) + (dz * dz)) > 0x24000) {
         arg0->obj = 0;
         return;

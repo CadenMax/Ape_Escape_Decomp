@@ -33,7 +33,7 @@ typedef struct {
     s32 z;
 } Unk800EC2A0;
 
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 extern u8 D_800AF211;
 
 extern void func_8004D8A0(Actor *, s32);
@@ -80,21 +80,21 @@ void func_8004CA90(Actor *o) {
         break;
     case 8:
         h = b.vy + 0x80;
-        a.vx = D_800EC2A0.x - b.vx;
-        a.vy = D_800EC2A0.y - h;
-        a.vz = D_800EC2A0.z - b.vz;
+        a.vx = D_800EC2A0_player.x - b.vx;
+        a.vy = D_800EC2A0_player.y - h;
+        a.vz = D_800EC2A0_player.z - b.vz;
         func_80030200(&a, &a);
-        b.vx = o->tgt.vx + (D_800EC2A0.x - o->tgt.vx) / 4;
-        b.vz = o->tgt.vz + (D_800EC2A0.z - o->tgt.vz) / 4;
+        b.vx = o->tgt.vx + (D_800EC2A0_player.x - o->tgt.vx) / 4;
+        b.vz = o->tgt.vz + (D_800EC2A0_player.z - o->tgt.vz) / 4;
         a.vx = b.vx + (a.vx + o->ofs.vx) / 2;
         a.vy = b.vy + (a.vy + o->ofs.vy) / 2;
         a.vz = b.vz + (a.vz + o->ofs.vz) / 2;
         break;
     case 9:
         h = b.vy + 0x80;
-        a.vx = D_800EC2A0.x - b.vx;
-        a.vy = D_800EC2A0.y - h;
-        a.vz = D_800EC2A0.z - b.vz;
+        a.vx = D_800EC2A0_player.x - b.vx;
+        a.vy = D_800EC2A0_player.y - h;
+        a.vz = D_800EC2A0_player.z - b.vz;
         func_80030200(&a, &a);
         b = o->tgt;
         a.vx = b.vx + (a.vx + o->ofs.vx) / 2;

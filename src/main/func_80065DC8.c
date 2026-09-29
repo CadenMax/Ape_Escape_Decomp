@@ -16,11 +16,11 @@ typedef struct {
     s32 unk124;
 } UnkC2A0;
 
-extern UnkC2A0 D_800EC2A0;
+extern UnkC2A0 D_800EC2A0_player;
 extern UnkC0D0 D_800EC0D0;
 
 void func_80065DC8(void) {
-    D_800EC2A0.unk124 = D_800EC0D0.unk10 << 7;
-    D_800EC2A0.unk114 = (D_800EC2A0.unk114 * D_800EC0D0.unk30) / 100;
-    D_800EC2A0.unk11C = (D_800EC2A0.unk11C * D_800EC0D0.unk30) / 100;
+    D_800EC2A0_player.unk124 = D_800EC0D0.unk10 << 7;
+    D_800EC2A0_player.unk114 = (D_800EC2A0_player.unk114 * D_800EC0D0.unk30) / 100;
+    D_800EC2A0_player.unk11C = (D_800EC2A0_player.unk11C * D_800EC0D0.unk30) / 100;
 }

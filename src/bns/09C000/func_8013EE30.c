@@ -24,10 +24,10 @@ typedef struct Actor {
     u32 unkE0;
 } Actor;
 
-extern Actor D_800EC2A0;
+extern Actor D_800EC2A0_player;
 
 void func_8013EE30(Actor *arg0, Actor *arg1) {
-    Actor *pl = &D_800EC2A0;
+    Actor *pl = &D_800EC2A0_player;
     s32 dx, dz, d, near;
 
     dx = pl->unk24 - arg0->unk24;

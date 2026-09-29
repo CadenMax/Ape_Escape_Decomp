@@ -52,7 +52,7 @@ typedef struct Obj {
     s16 unk8;
 } Obj;
 
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Big D_800EC410;
 
 extern s32 func_8002FB70(s32);
@@ -87,7 +87,7 @@ s32 func_800936D0(Trig *t) {
     s16 k;
     s32 d;
 
-    c = &D_800EC2A0;
+    c = &D_800EC2A0_player;
     d = func_80046638(c->unk24 - t->unk8, c->unk28 - t->unkA, c->unk2C - t->unkC);
     if (t->unkE < d) {
         return 0;

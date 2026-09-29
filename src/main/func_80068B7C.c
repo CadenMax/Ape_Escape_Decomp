@@ -9,18 +9,18 @@ typedef struct UnkStruct_800EC2A0 {
     s16 unk100;
 } UnkStruct_800EC2A0;
 
-extern UnkStruct_800EC2A0 D_800EC2A0;
+extern UnkStruct_800EC2A0 D_800EC2A0_player;
 
 extern void func_80068A50(void);
 extern void func_8006CC88(void);
 
 void func_80068B7C(void) {
-    D_800EC2A0.unk38 = 0;
-    D_800EC2A0.unk34 = 0;
-    D_800EC2A0.unk30 = 0;
+    D_800EC2A0_player.unk38 = 0;
+    D_800EC2A0_player.unk34 = 0;
+    D_800EC2A0_player.unk30 = 0;
     func_80068A50();
-    if (D_800EC2A0.unk100 < 0x10) {
+    if (D_800EC2A0_player.unk100 < 0x10) {
         func_8006CC88();
     }
-    D_800EC2A0.unk100++;
+    D_800EC2A0_player.unk100++;
 }

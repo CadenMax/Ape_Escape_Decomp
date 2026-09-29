@@ -41,7 +41,7 @@ typedef struct Big90834 {
     s16 unk828C;
 } Big90834;
 
-extern Cam90834 D_800EC2A0;
+extern Cam90834 D_800EC2A0_player;
 extern Cam90834 D_800F5AE0;
 extern Big90834 D_800EC410;
 extern Struct250_90834 D_800E55C0[8];
@@ -55,7 +55,7 @@ s32 func_80090834(s32 arg0, Box90834 *arg1) {
     s32 dx;
     s32 dz;
 
-    if (func_800909FC(arg1, D_800EC2A0.unk24, D_800EC2A0.unk28, D_800EC2A0.unk2C) != 0) {
+    if (func_800909FC(arg1, D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C) != 0) {
         return 1;
     }
     if (D_800F5AE0.unk70 != 0) {

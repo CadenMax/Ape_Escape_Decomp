@@ -10,13 +10,13 @@ typedef struct {
     s32 unk128;
 } Struct_800EC2A0;
 
-extern Struct_800EC2A0 D_800EC2A0;
+extern Struct_800EC2A0 D_800EC2A0_player;
 extern s32 D_800EC0E4;
 
 void func_80065E4C(void) {
-    D_800EC2A0.unk120 = 0;
-    D_800EC2A0.unk114 = 0;
-    D_800EC2A0.unk128 = 0;
-    D_800EC2A0.unk11C = 0;
-    D_800EC2A0.unk124 = D_800EC0E4 << 7;
+    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.unk114 = 0;
+    D_800EC2A0_player.unk128 = 0;
+    D_800EC2A0_player.unk11C = 0;
+    D_800EC2A0_player.unk124 = D_800EC0E4 << 7;
 }

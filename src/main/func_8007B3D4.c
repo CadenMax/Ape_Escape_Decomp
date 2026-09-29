@@ -113,7 +113,7 @@ typedef struct {
 
 extern Gfx D_800EC410;
 extern Unk4E70 D_800F4E70;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Unk51E0 D_800F51E0;
 extern Ent *D_800B4E84;
 extern s16 D_800F5234;
@@ -138,7 +138,7 @@ extern void func_80032AFC(s32);
 extern void func_80048450(void);
 extern void func_8006B450(s16, s16, s16);
 extern void Game_Transition_8005D130(s32, s32, s32);
-extern s32 func_80097B40(void);
+extern s32 Stage_CaptureGoalMet_80097B40(void);
 extern void func_80095324(s32);
 extern void func_8008C144(void *);
 
@@ -168,10 +168,10 @@ void func_8007B3D4(s32 arg0) {
         if (arg0 == 0xB) {
             D_800EC410.unk8100 = 0xE;
         }
-        D_800EC2A0.unk30 = 0;
-        D_800EC2A0.unk34 = 0;
-        D_800EC2A0.unk38 = 0;
-        if (D_800EC2A0.unkF2 == 4 && D_800F51E0.unk4 != 0) {
+        D_800EC2A0_player.unk30 = 0;
+        D_800EC2A0_player.unk34 = 0;
+        D_800EC2A0_player.unk38 = 0;
+        if (D_800EC2A0_player.unkF2 == 4 && D_800F51E0.unk4 != 0) {
             D_800F51E0.unk4 = 0;
             D_800F51E0.unk8 = 0;
         }
@@ -184,7 +184,7 @@ void func_8007B3D4(s32 arg0) {
         switch (arg0) {
         case 1:
             e4 = D_800B4E84;
-            c4 = &D_800EC2A0;
+            c4 = &D_800EC2A0_player;
             c4->unk24 = e4->unk24;
             c4->unk28 = e4->unk28;
             c4->unk2C = e4->unk2C;
@@ -203,7 +203,7 @@ void func_8007B3D4(s32 arg0) {
             break;
         case 3:
             e5 = D_800B4E84;
-            c5 = &D_800EC2A0;
+            c5 = &D_800EC2A0_player;
             c5->unk24 = e5->unk24;
             c5->unk28 = e5->unk28;
             c5->unk2C = e5->unk2C;
@@ -223,7 +223,7 @@ void func_8007B3D4(s32 arg0) {
         case 5:
             D_800EC410.unk8158 = arg0;
             func_80064268(0x38);
-            c7 = &D_800EC2A0;
+            c7 = &D_800EC2A0_player;
             c7->unk74.vy = 0;
             c7->unk74.vx = c7->unkB4 - c7->unk24;
             c7->unk74.vz = c7->unkB8 - c7->unk2C;
@@ -232,7 +232,7 @@ void func_8007B3D4(s32 arg0) {
         case 6:
             D_800EC410.unk8158 = arg0;
             func_80064268(0x3D);
-            c8 = &D_800EC2A0;
+            c8 = &D_800EC2A0_player;
             d1 = func_80046638(c8->unk24 - c8->unkC0, 0, c8->unk2C - c8->unkC4);
             d2 = func_80046638(c8->unk24 - c8->unkC6, 0, c8->unk2C - c8->unkCA);
             t = (d2 << 12) / (d1 + d2);
@@ -244,7 +244,7 @@ void func_8007B3D4(s32 arg0) {
             break;
         case 10:
             D_800EC410.unk8158 = arg0;
-            c9 = &D_800EC2A0;
+            c9 = &D_800EC2A0_player;
             D_800B4E30->unk84 = c9->unkF2;
             func_8007ACC4(9, c9->unkF2);
             c9->unk5E = 0x80;
@@ -260,7 +260,7 @@ void func_8007B3D4(s32 arg0) {
         case 9:
             D_800EC410.unk8158 = arg0;
             func_80064268(0x48);
-            c10 = &D_800EC2A0;
+            c10 = &D_800EC2A0_player;
             c10->unk11C = 0;
             c10->unk114 = 0;
             c10->unk38 = 0;
@@ -271,7 +271,7 @@ void func_8007B3D4(s32 arg0) {
             break;
         case 12:
             D_800EC410.unk8158 = arg0;
-            c11 = &D_800EC2A0;
+            c11 = &D_800EC2A0_player;
             c11->unk100 = 0x1E;
             c11->unk28 -= 0x200;
             func_80064268(0x24);
@@ -304,15 +304,15 @@ void func_8007B3D4(s32 arg0) {
             D_800B4E90(1);
         } else {
             e16->unk70->unk18 &= 0x7FFF;
-            e16->unk70->unk0 = D_800EC2A0.unk24;
-            e16->unk70->unk2 = D_800EC2A0.unk28;
-            e16->unk70->unk4 = D_800EC2A0.unk2C;
-            e16->unk60 = D_800EC2A0.unk60;
-            e16->unk68 = D_800EC2A0.unk68;
+            e16->unk70->unk0 = D_800EC2A0_player.unk24;
+            e16->unk70->unk2 = D_800EC2A0_player.unk28;
+            e16->unk70->unk4 = D_800EC2A0_player.unk2C;
+            e16->unk60 = D_800EC2A0_player.unk60;
+            e16->unk68 = D_800EC2A0_player.unk68;
         }
         e16->unk8F = 10;
         func_80064268(8);
-        c16 = &D_800EC2A0;
+        c16 = &D_800EC2A0_player;
         c16->unk34 = -0x1E;
         c16->unk124 = 0xFFFE2000;
         c16->unk118 = 0xFFFE2000;
@@ -327,7 +327,7 @@ void func_8007B3D4(s32 arg0) {
         D_800EC410.unk8158 = arg0;
         func_80064268(8);
         e17 = D_800B4E84;
-        c17 = &D_800EC2A0;
+        c17 = &D_800EC2A0_player;
         e17->unk70->unk0 = c17->unk24;
         e17->unk70->unk2 = c17->unk28 + 0x80;
         e17->unk70->unk4 = c17->unk2C;
@@ -351,7 +351,7 @@ void func_8007B3D4(s32 arg0) {
             if (D_800EC410.unk812C == 0x20) {
                 Game_Transition_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
                 D_800EC410.unk8158 = arg0;
-            } else if (func_80097B40() != 0) {
+            } else if (Stage_CaptureGoalMet_80097B40() != 0) {
                 Game_Transition_8005D130(0x12, D_800EC410.unk812E, D_800EC410.unk8132);
             } else {
                 Game_Transition_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
@@ -362,7 +362,7 @@ void func_8007B3D4(s32 arg0) {
         case 9:
             D_800EC410.unk8158 = arg0;
             func_80064268(0x48);
-            c21 = &D_800EC2A0;
+            c21 = &D_800EC2A0_player;
             c21->unk11C = 0;
             c21->unk114 = 0;
             c21->unk38 = 0;

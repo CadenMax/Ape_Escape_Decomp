@@ -9,14 +9,14 @@ typedef struct {
     s16 unk136;
 } UnkStruct_800EC2A0;
 
-extern UnkStruct_800EC2A0 D_800EC2A0;
+extern UnkStruct_800EC2A0 D_800EC2A0_player;
 
 s32 func_80065344(void) {
     s32 ret;
 
     ret = 0;
-    if (D_800EC2A0.unk12C <= D_800EC2A0.unk28) {
-        ret = D_800EC2A0.unk136 != 0;
+    if (D_800EC2A0_player.unk12C <= D_800EC2A0_player.unk28) {
+        ret = D_800EC2A0_player.unk136 != 0;
     }
     return ret;
 }

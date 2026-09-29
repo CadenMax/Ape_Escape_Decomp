@@ -52,7 +52,7 @@ typedef struct Scale {
 
 extern Bank D_800EC410;
 extern s16 D_800EC2F8;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Ent *D_800B4E24;
 
 extern s16 func_800879B8(s32, s32);
@@ -113,8 +113,8 @@ s32 func_80141CB4(Anim *arg0) {
     }
 
     obj->unk8 = obj->unk26 + (arg0->unkA * arg0->unk12) / arg0->unk8;
-    if (D_800EC2A0.unk58 == arg0->id) {
-        D_800EC2A0.unk28 += arg0->unk14 - obj->unk8;
+    if (D_800EC2A0_player.unk58 == arg0->id) {
+        D_800EC2A0_player.unk28 += arg0->unk14 - obj->unk8;
         func_800476B0(0, (s16)(arg0->unk14 - obj->unk8), 0);
     }
     arg0->unk14 = obj->unk8;

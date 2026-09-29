@@ -53,7 +53,7 @@ typedef struct {
     s32 unk28;
 } Player;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern s32 D_800EC2C8;
 extern u16 D_800AE9D2;
 
@@ -100,8 +100,8 @@ void func_8013E6BC(Actor *a) {
         func_80055E8C(a, 0x32);
         a->unk96 = 0;
         func_80055510(a);
-        if (a->unk9C < D_800EC2A0.unk28 && D_800EC2A0.unk28 - a->unk9C < 0x800) {
-            if (func_80056C78(a, 0, 0, 0) >= D_800EC2A0.unk28) {
+        if (a->unk9C < D_800EC2A0_player.unk28 && D_800EC2A0_player.unk28 - a->unk9C < 0x800) {
+            if (func_80056C78(a, 0, 0, 0) >= D_800EC2A0_player.unk28) {
                 if (func_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
                     a->unk80 = 2;
                     a->unkB0 = 0x71;

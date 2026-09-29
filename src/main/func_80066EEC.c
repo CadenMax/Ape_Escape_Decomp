@@ -18,17 +18,17 @@ typedef struct {
     s32 unkE0;
 } UnkStructEC2A0;
 
-extern UnkStructEC2A0 D_800EC2A0;
+extern UnkStructEC2A0 D_800EC2A0_player;
 
 void func_80066EEC(UnkStruct80066EEC *arg0, UnkStruct80066EEC *arg1) {
     u16 tmp;
 
-    D_800EC2A0.unkC0 = arg0->unk0;
-    D_800EC2A0.unkC2 = (s16) (arg0->unk2 + 0x100);
-    D_800EC2A0.unkC4 = arg0->unk4;
-    D_800EC2A0.unkC6 = arg1->unk0;
-    D_800EC2A0.unkC8 = (s16) (arg1->unk2 + 0x100);
+    D_800EC2A0_player.unkC0 = arg0->unk0;
+    D_800EC2A0_player.unkC2 = (s16) (arg0->unk2 + 0x100);
+    D_800EC2A0_player.unkC4 = arg0->unk4;
+    D_800EC2A0_player.unkC6 = arg1->unk0;
+    D_800EC2A0_player.unkC8 = (s16) (arg1->unk2 + 0x100);
     tmp = arg1->unk4;
-    D_800EC2A0.unkE0 |= 4;
-    D_800EC2A0.unkCA = tmp;
+    D_800EC2A0_player.unkE0 |= 4;
+    D_800EC2A0_player.unkCA = tmp;
 }

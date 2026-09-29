@@ -64,7 +64,7 @@ typedef struct {
 
 extern StructB D_801408C0;
 extern Actor D_80140470;
-extern Actor D_800EC2A0;
+extern Actor D_800EC2A0_player;
 extern MATRIX D_800E7980;
 extern u16 D_800AE9D0;
 extern s16 D_800E6A7E;
@@ -110,20 +110,20 @@ void func_8013FD74(void) {
         func_8013FC8C();
         return;
     }
-    v.vx = D_800EC2A0.x;
+    v.vx = D_800EC2A0_player.x;
     v.vy = 0;
-    v.vz = D_800EC2A0.z - 0x1000;
+    v.vz = D_800EC2A0_player.z - 0x1000;
     if (func_80030200(&v, &v) > 0xE10000) {
-        D_800EC2A0.x = (v.vx * 15) >> 4;
-        D_800EC2A0.z = ((v.vz * 15) >> 4) + 0x1000;
+        D_800EC2A0_player.x = (v.vx * 15) >> 4;
+        D_800EC2A0_player.z = ((v.vz * 15) >> 4) + 0x1000;
     }
     func_8002FB20(&D_800E7980);
     func_8002FB50(&D_800E7980);
-    tx = D_800EC2A0.x;
+    tx = D_800EC2A0_player.x;
     gte_li12(0x1F800020);
     scr->v.vx = tx;
-    scr->v.vy = D_800EC2A0.y - 0x80;
-    scr->v.vz = D_800EC2A0.z;
+    scr->v.vy = D_800EC2A0_player.y - 0x80;
+    scr->v.vz = D_800EC2A0_player.z;
     gte_ldv0_12();
     gte_rtps();
     gte_stsxy_li(0x1F80002C);
@@ -131,7 +131,7 @@ void func_8013FD74(void) {
     b->unk14 = sx;
     sy = scr->sxy >> 16;
     b->unk16 = sy;
-    if (b->unk4 == 0 && b->unk14 > 0xA0 && b->unk14 < 0xE0 && b->unk16 > 0x68 && b->unk16 < 0x98 && D_800EC2A0.z > 0) {
+    if (b->unk4 == 0 && b->unk14 > 0xA0 && b->unk14 < 0xE0 && b->unk16 > 0x68 && b->unk16 < 0x98 && D_800EC2A0_player.z > 0) {
         func_8013E8E4();
         b->unk4 = 0xF;
     }
@@ -168,14 +168,14 @@ void func_8013FD74(void) {
         t = D_801408C0.unkC - 0x14;
         D_801408C0.unk10 = t * ((t & 2) - 1);
     }
-    v.vx = D_800EC2A0.x - obj->x;
+    v.vx = D_800EC2A0_player.x - obj->x;
     v.vy = 0;
-    v.vz = D_800EC2A0.z - obj->z;
+    v.vz = D_800EC2A0_player.z - obj->z;
     func_80030200(&v, &v);
     D_801408C0.unk26 = obj->y + D_801408C0.unk38;
-    w.vx = D_800EC2A0.x - obj->x;
+    w.vx = D_800EC2A0_player.x - obj->x;
     w.vy = 0;
-    w.vz = D_800EC2A0.z - obj->z;
+    w.vz = D_800EC2A0_player.z - obj->z;
     D_801408C0.unk24 = obj->x + v.vx / 22;
     D_801408C0.unk28 = obj->z + v.vz / 22;
     D_801408C0.unk34 = func_800303E0(w.vx * w.vx + w.vz * w.vz);

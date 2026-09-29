@@ -75,7 +75,7 @@ typedef struct Cam {
     s32 x, y, z;
 } Cam;
 
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern s32 D_800EC410;
 extern s32 D_80144850;
 
@@ -138,7 +138,7 @@ void func_80141CFC(Actor *arg0) {
             arg0->unk80 = 5;
             func_800558AC(arg0, 0xA);
         } else {
-            func_80141AF8(arg0, D_800EC2A0.x, D_800EC2A0.y, D_800EC2A0.z);
+            func_80141AF8(arg0, D_800EC2A0_player.x, D_800EC2A0_player.y, D_800EC2A0_player.z);
             if (func_801418D8(arg0, 0x96) != 0) {
                 arg0->unk80 = 4;
                 arg0->unk7F = 1;

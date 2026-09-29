@@ -20,7 +20,7 @@ typedef struct UnkBAE38 {
     u8 unk1;
 } UnkBAE38;
 
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern UnkBAE38 D_800BAE38;
 extern u16 D_800BAE3C;
 
@@ -32,16 +32,16 @@ void func_8006B9B0(void) {
     s32 var_v0;
     s32 var_a0;
 
-    sp10.vx = D_800EC2A0.unk24;
+    sp10.vx = D_800EC2A0_player.unk24;
     sp10.vy = D_800BAE3C;
-    sp10.vz = D_800EC2A0.unk2C;
+    sp10.vz = D_800EC2A0_player.unk2C;
     func_80069918(0x101, &sp10);
-    var_v0 = D_800EC2A0.unk34;
+    var_v0 = D_800EC2A0_player.unk34;
     if (var_v0 < 0) {
         var_v0 = -var_v0;
     }
     var_a0 = 0x74;
-    if ((var_v0 >= 0x11) && ((D_800EC2A0.unk12C - D_800EC2A0.unk28) < 0xC0)) {
+    if ((var_v0 >= 0x11) && ((D_800EC2A0_player.unk12C - D_800EC2A0_player.unk28) < 0xC0)) {
         var_a0 = 0x9D;
     }
     Sound_PlaySE_800878D0(var_a0);

@@ -9,10 +9,10 @@ typedef struct {
     u16 unk8C;
 } Struct800EC2A0;
 
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 
 void func_800661A0(void) {
-    D_800EC2A0.unk8C = 0;
-    D_800EC2A0.unk60 = (u16) -(s32) D_800EC2A0.unk60;
-    D_800EC2A0.unk64 = (u16) -(s32) D_800EC2A0.unk64;
+    D_800EC2A0_player.unk8C = 0;
+    D_800EC2A0_player.unk60 = (u16) -(s32) D_800EC2A0_player.unk60;
+    D_800EC2A0_player.unk64 = (u16) -(s32) D_800EC2A0_player.unk64;
 }

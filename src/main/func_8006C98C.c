@@ -17,7 +17,7 @@ typedef struct {
 } Cam;
 
 extern u16 D_800AE9D0;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Vec8 D_800BAE20;
 extern Vec8 D_800B4E48;
 extern s32 D_800B1B6C;
@@ -38,12 +38,12 @@ void func_8006C98C(void) {
     Vec8 *p;
 
     D_800AE9D0 = D_800AE9D0 * 5 + 1;
-    t = D_800EC2A0.unk100;
-    D_800BAE20.vx = D_800EC2A0.unk24 + ((D_800AE9D0 >> 8) - 0x80) / 4;
+    t = D_800EC2A0_player.unk100;
+    D_800BAE20.vx = D_800EC2A0_player.unk24 + ((D_800AE9D0 >> 8) - 0x80) / 4;
     D_800AE9D0 = D_800AE9D0 * 5 + 1;
-    D_800BAE20.vy = D_800EC2A0.unk28 - ((D_800AE9D0 >> 11) + 0x60);
+    D_800BAE20.vy = D_800EC2A0_player.unk28 - ((D_800AE9D0 >> 11) + 0x60);
     D_800AE9D0 = D_800AE9D0 * 5 + 1;
-    D_800BAE20.vz = D_800EC2A0.unk2C + ((D_800AE9D0 >> 8) - 0x80) / 4;
+    D_800BAE20.vz = D_800EC2A0_player.unk2C + ((D_800AE9D0 >> 8) - 0x80) / 4;
     p = &D_800B4E48;
     if (t == 29) {
         Sound_PlaySE_800878D0(8);

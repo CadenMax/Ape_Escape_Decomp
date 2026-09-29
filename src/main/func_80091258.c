@@ -37,7 +37,7 @@ typedef struct {
 } Arg91258;
 
 extern UnkEC410 D_800EC410;
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern s32 func_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void func_80071814(s32 arg0, s32 arg1);
 extern void func_80069944(s32 arg0, s16 arg1, s16 arg2, s16 arg3);
@@ -53,7 +53,7 @@ s32 func_80091258(Arg91258 *arg0) {
     }
 
     ent = &D_800EC410.unk8214[arg0->unk4];
-    angle = func_80046638(D_800EC2A0.unk24 - ent->unk0, D_800EC2A0.unk28 - ent->unk2, D_800EC2A0.unk2C - ent->unk4);
+    angle = func_80046638(D_800EC2A0_player.unk24 - ent->unk0, D_800EC2A0_player.unk28 - ent->unk2, D_800EC2A0_player.unk2C - ent->unk4);
     switch (arg0->unk2) {
     case 0:
         if (angle < arg0->unkE) {

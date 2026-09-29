@@ -25,7 +25,7 @@ typedef struct Entity {
     u32 unkE0;
 } Entity;
 
-extern Entity D_800EC2A0;
+extern Entity D_800EC2A0_player;
 extern void func_8005687C(Entity *, s32, s32, s32, s32);
 extern void func_80055424(Entity *, s32);
 extern void func_8013E384(Entity *, s32, s32);
@@ -37,8 +37,8 @@ s32 func_8013E500(Entity *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v1;
 
     if (((s32) arg0->unk5C < (s32) (arg0->unk88[arg0->unk7F].unk0 + arg1)) || (arg1 == 0)) {
-        func_8005687C(arg0, (s16) (D_800EC2A0.unk24 - arg0->unk24),
-                      (s16) (D_800EC2A0.unk2C - arg0->unk2C), 0, (s32) arg0->unkB0);
+        func_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24),
+                      (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, (s32) arg0->unkB0);
     }
     temp_a0 = arg0->unk88[arg0->unk7F].unk0;
     temp_v1 = arg0->unk5C;

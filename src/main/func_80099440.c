@@ -26,7 +26,7 @@ typedef struct Struct5AE0 {
 } Struct5AE0;
 
 extern Struct5AE0 D_800F5AE0;
-extern Struct5AE0 D_800EC2A0;
+extern Struct5AE0 D_800EC2A0_player;
 
 extern s32 func_8007CAA8(s32);
 extern void func_8009954C(void);
@@ -50,8 +50,8 @@ void func_80099440(s32 arg0, s32 arg1, s32 arg2) {
         p->unk30 = 0;
         p->unk34 = 0;
         p->unk38 = 0;
-        p->unk60 = D_800EC2A0.unk60;
-        p->unk68 = D_800EC2A0.unk68;
+        p->unk60 = D_800EC2A0_player.unk60;
+        p->unk68 = D_800EC2A0_player.unk68;
         p->unk44 = 0x40;
         p->unk46 = 0x40;
         p->unk50 = 0;

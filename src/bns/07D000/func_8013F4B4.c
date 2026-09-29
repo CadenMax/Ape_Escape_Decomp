@@ -30,7 +30,7 @@ typedef struct Actor {
     u8 unkCE;
 } Actor;
 
-extern Actor D_800EC2A0;
+extern Actor D_800EC2A0_player;
 extern Pos3 *func_800721D0(int);
 extern int func_80072214(int);
 extern int func_80056734(Actor *, int, int, int);
@@ -71,7 +71,7 @@ void func_8013F4B4(Actor *arg0) {
             func_800558AC(arg0, 0x1E);
             arg0->unk82 = 0;
         }
-        func_8005687C(arg0, (s16)(arg0->unk24 - D_800EC2A0.unk24), (s16)(arg0->unk2C - D_800EC2A0.unk2C), 0, 0x1000);
+        func_8005687C(arg0, (s16)(arg0->unk24 - D_800EC2A0_player.unk24), (s16)(arg0->unk2C - D_800EC2A0_player.unk2C), 0, 0x1000);
         return;
     }
     Sound_PlaySE_800878D0(0x67);

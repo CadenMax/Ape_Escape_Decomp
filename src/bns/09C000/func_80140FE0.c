@@ -5,7 +5,7 @@ typedef struct { char pad[0x8214]; Entry* entries; } Engine;
 typedef struct { char pad[0x24]; s32 x,y,z,vx,vy,vz; } Player;
 typedef struct { char pad[0x16]; s16 state; char tail[8]; } Item;
 extern Engine D_800EC410;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8, D_801434C0, D_801434C4;
 extern Item* D_800B4E24;
 extern void func_801402D8(Entry*);
@@ -22,12 +22,12 @@ s32 func_80140FE0(Actor* actor) {
         func_801402D8(entry);
         func_801402F8();
         func_8007B3D4(0);
-        D_800EC2A0.x=entry->x;
-        D_800EC2A0.y=entry->y-entry->height;
-        D_800EC2A0.z=entry->z;
-        D_800EC2A0.vx=0;
-        D_800EC2A0.vy=0;
-        D_800EC2A0.vz=0;
+        D_800EC2A0_player.x=entry->x;
+        D_800EC2A0_player.y=entry->y-entry->height;
+        D_800EC2A0_player.z=entry->z;
+        D_800EC2A0_player.vx=0;
+        D_800EC2A0_player.vy=0;
+        D_800EC2A0_player.vz=0;
         break;
     case 1:
         if (D_800EC2F8 == actor->index) break;

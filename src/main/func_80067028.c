@@ -74,7 +74,7 @@ typedef struct {
 } Pair;
 
 extern s16 D_800EC38A;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern s16 D_800F4E8E;
 extern u8 D_800EC390;
 extern Gfx D_800EC410;
@@ -137,22 +137,22 @@ s32 func_80067028(void) {
     } else {
         n = 0;
     }
-    D_800EC2A0.unkEA = n;
-    if (D_800EC2A0.unk5E == 0x4D) {
-        if (--D_800EC2A0.unkF1 == 0) {
-            D_800EC2A0.unk124 = 0xFFF80000;
+    D_800EC2A0_player.unkEA = n;
+    if (D_800EC2A0_player.unk5E == 0x4D) {
+        if (--D_800EC2A0_player.unkF1 == 0) {
+            D_800EC2A0_player.unk124 = 0xFFF80000;
             func_80064268(0x2B);
             func_800689CC(0xB);
             func_8006BFE4();
         }
         return 0;
     }
-    if ((D_800EC2A0.unk70 & 0xF0) == 0xD0 || D_800EC2A0.unk5E == 0x4C || D_800EC2A0.unk5E == 0x22 || D_800F4E8E > 0) {
+    if ((D_800EC2A0_player.unk70 & 0xF0) == 0xD0 || D_800EC2A0_player.unk5E == 0x4C || D_800EC2A0_player.unk5E == 0x22 || D_800F4E8E > 0) {
         D_800EC390 = 0;
         goto ret0;
     }
     if (D_800EC410.unk8158 == 0xA) {
-        switch (D_800EC2A0.unk50 >> 28) {
+        switch (D_800EC2A0_player.unk50 >> 28) {
         case 4:
         case 5:
         case 11:
@@ -160,7 +160,7 @@ s32 func_80067028(void) {
             break;
         }
     }
-    c = &D_800EC2A0;
+    c = &D_800EC2A0_player;
     if (c->unkE8 <= 0) {
         return 0;
     }
@@ -249,7 +249,7 @@ s32 func_80067028(void) {
     if ((s5 & 0x3FFF) != 0x100) {
         func_8006C320();
     }
-    c = &D_800EC2A0;
+    c = &D_800EC2A0_player;
     if (c->unkF0 == 0) {
         func_8005E720(s6 & 0xF);
     }
@@ -281,7 +281,7 @@ s32 func_80067028(void) {
         break;
     }
     {
-    Cam *cc = &D_800EC2A0;
+    Cam *cc = &D_800EC2A0_player;
     scr->v18.vx = o->unk0 - cc->unk24;
     scr->v18.vy = 0;
     scr->v18.vz = o->unk8 - cc->unk2C;
@@ -311,7 +311,7 @@ s32 func_80067028(void) {
             { s32 *t = D_800B0344;
             k2 = s5 & 0xFF;
             s3 = t[k2]; }
-            cc = &D_800EC2A0;
+            cc = &D_800EC2A0_player;
             if ((cc->unk70 & 0xF0) == 0xC0) {
                 func_80064268(0x4C);
                 func_8006C264();
@@ -334,13 +334,13 @@ s32 func_80067028(void) {
                 }
                 a_g3 = -scr->v10.vx * s3;
                 b_g3 = -scr->v10.vz * s3;
-                D_800EC2A0.unk114 = a_g3;
-                D_800EC2A0.unk120 = a_g3;
-                D_800EC2A0.unk11C = b_g3;
-                D_800EC2A0.unk128 = b_g3;
+                D_800EC2A0_player.unk114 = a_g3;
+                D_800EC2A0_player.unk120 = a_g3;
+                D_800EC2A0_player.unk11C = b_g3;
+                D_800EC2A0_player.unk128 = b_g3;
             }
-            D_800EC2A0.unk60 = scr->v10.vx;
-            D_800EC2A0.unk64 = scr->v10.vz;
+            D_800EC2A0_player.unk60 = scr->v10.vx;
+            D_800EC2A0_player.unk64 = scr->v10.vz;
             if (s3 == 0) {
                 Sound_PlaySE_800878D0(0x5B);
             }
@@ -350,7 +350,7 @@ s32 func_80067028(void) {
             s1 = D_800B0330[s5 & 0xFF].unk2;
             s2 = D_800B0330[s5 & 0xFF].unk0;
             a = scr->v10.vx * func_8002FC40(s1);
-            c = &D_800EC2A0;
+            c = &D_800EC2A0_player;
             c->unk114 = -(a / 4096) * s2;
             c->unk11C = -(scr->v10.vz * func_8002FC40(s1) / 4096) * s2;
             a_g4 = -s2 * func_8002FB70(s1);
@@ -368,7 +368,7 @@ s32 func_80067028(void) {
             Sound_PlaySE_800878D0(0x5F);
             goto end;
         default:
-            c = &D_800EC2A0;
+            c = &D_800EC2A0_player;
             if ((c->unk70 & 0xF0) == 0xC0) {
                 func_80064268(0x4C);
                 func_8006C264();

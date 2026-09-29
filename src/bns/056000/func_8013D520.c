@@ -17,15 +17,15 @@ typedef struct Camera {
     s32 unk2C;
 } Camera;
 
-extern Camera D_800EC2A0;
+extern Camera D_800EC2A0_player;
 
 s32 func_8013D520(Actor *arg0) {
     s32 dx;
     s32 dz;
     s32 r;
 
-    dx = D_800EC2A0.unk24 - arg0->unk9A;
-    dz = D_800EC2A0.unk2C - arg0->unk9E;
+    dx = D_800EC2A0_player.unk24 - arg0->unk9A;
+    dz = D_800EC2A0_player.unk2C - arg0->unk9E;
     r = arg0->unkA4 + 0xC8;
     return (r * r) < ((dx * dx) + (dz * dz));
 }

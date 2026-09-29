@@ -14,7 +14,7 @@ typedef struct Struct80056694 {
     s16 unkA4;
 } Struct80056694;
 
-extern Struct80056694 D_800EC2A0;
+extern Struct80056694 D_800EC2A0_player;
 
 extern s32 func_8005656C(Struct80056694 *, s32, s32, s32, s32);
 extern s32 func_800565E4(Struct80056694 *, s32, s32, s32, s32);
@@ -23,5 +23,5 @@ s32 func_80056694(Struct80056694 *arg0, s32 arg1, s32 arg2) {
     if (func_8005656C(arg0, arg0->unk9A, arg0->unk28, arg0->unk9E, arg0->unkA4) != 0) {
         return 0;
     }
-    return func_800565E4(arg0, arg1, arg2, (s16) (D_800EC2A0.unk24 - arg0->unk24), (s16) (D_800EC2A0.unk2C - arg0->unk2C));
+    return func_800565E4(arg0, arg1, arg2, (s16) (D_800EC2A0_player.unk24 - arg0->unk24), (s16) (D_800EC2A0_player.unk2C - arg0->unk2C));
 }

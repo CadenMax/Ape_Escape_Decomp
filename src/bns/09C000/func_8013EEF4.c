@@ -21,7 +21,7 @@ typedef struct Camera {
     /* 0x2C */ s16 unk2C;
 } Camera;
 
-extern Camera D_800EC2A0;
+extern Camera D_800EC2A0_player;
 
 extern void func_80056DE4(Actor *, s32, s32, s32);
 extern void func_80055AC0(Actor *, s32, s32, s32);
@@ -32,8 +32,8 @@ void func_8013EEF4(Actor *arg0, s32 arg1, s32 arg2) {
         func_80056DE4(arg0, 0x32, 0xA, 0);
     }
     if (arg2 != 0) {
-        func_80055AC0(arg0, D_800EC2A0.unk24, D_800EC2A0.unk2C, (s32) (arg0->unkA8 << 0x10) >> 0x13);
-        arg0->unk96 = (s16) ((D_800EC2A0.unk28 - arg0->unk28) >> 2);
+        func_80055AC0(arg0, D_800EC2A0_player.unk24, D_800EC2A0_player.unk2C, (s32) (arg0->unkA8 << 0x10) >> 0x13);
+        arg0->unk96 = (s16) ((D_800EC2A0_player.unk28 - arg0->unk28) >> 2);
     } else {
         arg0->unk96 = 0;
         arg0->unkAE = 0;

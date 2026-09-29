@@ -47,7 +47,7 @@ typedef struct {
     s32 unk2C;
 } Unk800EC2A0;
 
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 extern Unk800F4410 D_800F4410;
 extern s32 func_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8008BA60(Arg *, Node *, s32, s16);
@@ -62,7 +62,7 @@ s32 func_8008B8D8(Arg *arg0, s16 arg1) {
         return 0;
     }
     {
-        dist = func_80046638(D_800EC2A0.unk24 - arg0->unk0, D_800EC2A0.unk28 - arg0->unk2, D_800EC2A0.unk2C - arg0->unk4);
+        dist = func_80046638(D_800EC2A0_player.unk24 - arg0->unk0, D_800EC2A0_player.unk28 - arg0->unk2, D_800EC2A0_player.unk2C - arg0->unk4);
         arg0->unk18 &= ~0x100;
         do {
             node = &D_800F4410.unk220[idx];

@@ -15,9 +15,9 @@ typedef struct {
 } Struct_800EC2A0;
 
 extern Struct_800EC0D0 D_800EC0D0;
-extern Struct_800EC2A0 D_800EC2A0;
+extern Struct_800EC2A0 D_800EC2A0_player;
 
 void func_80066050(void) {
-    D_800EC2A0.unk100 = D_800EC0D0.unk18;
-    D_800EC2A0.unk124 = D_800EC0D0.unk3C << 5;
+    D_800EC2A0_player.unk100 = D_800EC0D0.unk18;
+    D_800EC2A0_player.unk124 = D_800EC0D0.unk3C << 5;
 }

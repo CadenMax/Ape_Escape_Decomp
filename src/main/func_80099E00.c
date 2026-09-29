@@ -21,11 +21,11 @@ typedef struct {
     s32 unk1C;
 } Struct800F51E0;
 
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern Struct800F51E0 D_800F51E0;
 
 void func_80099E00(void) {
-    D_800F51E0.unk4 = D_800EC2A0.unk60;
+    D_800F51E0.unk4 = D_800EC2A0_player.unk60;
     D_800F51E0.unkC = 0;
     D_800F51E0.unk10 = 0;
     D_800F51E0.unk14 = -1;

@@ -18,14 +18,14 @@ typedef struct {
     u16 unk5C;
 } Struct80053BF8;
 
-extern UnkStructArg0 D_800EC2A0;
+extern UnkStructArg0 D_800EC2A0_player;
 extern void func_8005687C(UnkStructArg0 *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
 extern void func_80056220(UnkStructArg0 *arg0, s16 arg1);
 extern s32 func_80055390(UnkStructArg0 *arg0, s32 arg1);
 extern void func_80055694(Struct80053BF8 *a0, s32 a1, s32 a2);
 
 s32 func_80055C9C(UnkStructArg0 *arg0, s16 arg1) {
-    func_8005687C(arg0, arg0->unk24 - D_800EC2A0.unk24, arg0->unk2C - D_800EC2A0.unk2C, 0, arg0->unkB0);
+    func_8005687C(arg0, arg0->unk24 - D_800EC2A0_player.unk24, arg0->unk2C - D_800EC2A0_player.unk2C, 0, arg0->unkB0);
     func_80056220(arg0, arg1);
     if (func_80055390(arg0, 0) != 0) {
         func_80055694((Struct80053BF8 *)arg0, arg1, 0);

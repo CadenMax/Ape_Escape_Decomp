@@ -65,7 +65,7 @@ typedef struct {
     s16 x, y, z;
 } Vec3s;
 
-extern Actor D_800EC2A0;
+extern Actor D_800EC2A0_player;
 extern u32 D_800EC410;
 extern u16 D_800AE9D2;
 extern u16 D_800AE9D0;
@@ -185,7 +185,7 @@ void func_801407DC(Actor *a) {
             }
             break;
         case 3:
-            func_8005687C(a, D_800EC2A0.unk24 - a->unk24, D_800EC2A0.unk2C - a->unk2C, 0, a->unkB0);
+            func_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
             func_801404A4(a, 0);
             if (func_800558AC(a, -1) == 0) {
                 if (func_800567D8(a, 0x5A, 0xB50, 0x1200) != 0) {
@@ -196,7 +196,7 @@ void func_801407DC(Actor *a) {
             }
             break;
         case 4:
-            func_8005687C(a, D_800EC2A0.unk24 - a->unk24, D_800EC2A0.unk2C - a->unk2C, 0, a->unkB0);
+            func_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
             if (a->unk5C == a->unk88[a->unk7F].unk0 + 15) {
                 func_8013F630(a, 0, 0xC8, 0x1C2, 0);
             }

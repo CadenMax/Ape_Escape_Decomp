@@ -28,7 +28,7 @@ typedef struct Unk800EC2A0 {
     u16 unk2C;
 } Unk800EC2A0;
 
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 
 extern void func_8004B914(MyActor *, s32, UVec *);
 extern void func_80047578(MyActor *, s32, s32, s32);
@@ -44,9 +44,9 @@ void func_8013D000(MyActor *arg0) {
     SVECTOR vec;
     MATRIX mtx;
 
-    sp[2].vx = D_800EC2A0.unk24;
-    sp[2].vy = D_800EC2A0.unk28;
-    sp[2].vz = D_800EC2A0.unk2C;
+    sp[2].vx = D_800EC2A0_player.unk24;
+    sp[2].vy = D_800EC2A0_player.unk28;
+    sp[2].vz = D_800EC2A0_player.unk2C;
     func_8004B914(arg0, 2, &pos);
     sp[1].vx = sp[2].vx;
     sp[1].vy = sp[2].vy - 0x190;

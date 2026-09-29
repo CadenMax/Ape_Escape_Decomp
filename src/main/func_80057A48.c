@@ -38,7 +38,7 @@ typedef struct {
 
 extern Struct7860 D_800E7860;
 extern Struct6A20 D_800E6A20[];
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
@@ -55,7 +55,7 @@ void func_80057A48(void) {
     }
     if (D_800E7860.unk1 < 3 && D_800E7860.unk6 == 0) {
         p = &D_800E6A20[D_800E7860.unk2];
-        angle = func_80046638(D_800EC2A0.unk24 - p->unk9A, 0, D_800EC2A0.unk2C - p->unk9E);
+        angle = func_80046638(D_800EC2A0_player.unk24 - p->unk9A, 0, D_800EC2A0_player.unk2C - p->unk9E);
         if (p->unk7E == 0x2E && func_80056BE4(p->unk7E, 0, D_800E7860.unk2) != 0) {
             D_800AE9D2 = D_800AE9D2 * 5 + 1;
             D_800E7860.unk6 = (((D_800AE9D2 >> 8) * 15) >> 7) + 0x1E;

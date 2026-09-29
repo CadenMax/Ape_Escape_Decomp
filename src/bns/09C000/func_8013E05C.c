@@ -19,7 +19,7 @@ typedef struct Obj {
     u16 unkE2;
 } Obj;
 
-extern Obj D_800EC2A0;
+extern Obj D_800EC2A0_player;
 extern s32 func_80046360(s32, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
@@ -35,7 +35,7 @@ void func_8013E05C(Obj *arg0) {
     s32 scale;
     s32 base;
 
-    dist = func_80046360(arg0->x.l - D_800EC2A0.x.l, arg0->z.l - D_800EC2A0.z.l);
+    dist = func_80046360(arg0->x.l - D_800EC2A0_player.x.l, arg0->z.l - D_800EC2A0_player.z.l);
     ang = func_8002FB70(arg0->unkAA) / 32;
     if (arg0->unkE2 & 1) {
         func_80056DE4(arg0, 0x28, 0x14, 0);
@@ -43,11 +43,11 @@ void func_8013E05C(Obj *arg0) {
     rad = (dist + 0x200) % 4096;
     scale = ang + 0x12C;
     func_80055AC0(arg0,
-                  D_800EC2A0.x.h[0] + ((func_8002FC40(rad) * scale) >> 12),
-                  D_800EC2A0.z.h[0] + ((func_8002FB70(rad) * scale) >> 12),
+                  D_800EC2A0_player.x.h[0] + ((func_8002FC40(rad) * scale) >> 12),
+                  D_800EC2A0_player.z.h[0] + ((func_8002FB70(rad) * scale) >> 12),
                   (s16) arg0->unkA8 >> 3);
     func_80055A08(arg0, 0x10);
     base = arg0->y + 0xB4;
-    arg0->unk96 = (D_800EC2A0.y - base - ang) >> 3;
+    arg0->unk96 = (D_800EC2A0_player.y - base - ang) >> 3;
     func_80055510(arg0);
 }

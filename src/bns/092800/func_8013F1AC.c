@@ -35,7 +35,7 @@ typedef struct {
 
 extern PlayerState D_80141880;
 extern CamCtx D_80142260;
-extern ObjPos D_800EC2A0;
+extern ObjPos D_800EC2A0_player;
 extern s32 D_800EC2C4;
 extern u16 D_800AE9D0;
 extern s8 D_800EC392;
@@ -69,23 +69,23 @@ s32 func_8013F1AC(s32 arg0) {
         return 0;
     }
 
-    scr->unk10.vx = D_800EC2A0.unk24;
-    scr->unk10.vy = D_800EC2A0.unk28 - 0x80;
-    scr->unk10.vz = D_800EC2A0.unk2C;
-    if (ctx->unk2C < D_800EC2A0.unk2C) {
+    scr->unk10.vx = D_800EC2A0_player.unk24;
+    scr->unk10.vy = D_800EC2A0_player.unk28 - 0x80;
+    scr->unk10.vz = D_800EC2A0_player.unk2C;
+    if (ctx->unk2C < D_800EC2A0_player.unk2C) {
         scr->unk10.vz = ctx->unk2C;
     }
     scr->unk08.vy = -0xA00;
-    scr->unk00.vx = ((D_800EC2A0.unk24 - 0x600) * 3) / 2 + 0x600;
+    scr->unk00.vx = ((D_800EC2A0_player.unk24 - 0x600) * 3) / 2 + 0x600;
     scr->unk00.vy = ctx->unk28 - 0x44C;
     scr->unk00.vz = scr->unk10.vz - 0x640;
-    scr->unk08.vx = (D_800EC2A0.unk24 - 0x600) / 2 + 0x600;
+    scr->unk08.vx = (D_800EC2A0_player.unk24 - 0x600) / 2 + 0x600;
     scr->unk08.vz = scr->unk00.vz + 0xBB8;
 
     if (D_80141880.unk01 == 0xD) {
         scr->unk00.vz = scr->unk00.vz + 0x320;
     } else if (((D_80141880.unk01 == 4) || (D_80141880.unk01 == 8)) &&
-               (ctx->unk2C < D_800EC2A0.unk2C)) {
+               (ctx->unk2C < D_800EC2A0_player.unk2C)) {
         scr->unk00.vz = scr->unk00.vz + 0x400;
         scr->unk08.vz = scr->unk08.vz + 0x400;
         scr->unk08.vy = scr->unk08.vy + 0x258;

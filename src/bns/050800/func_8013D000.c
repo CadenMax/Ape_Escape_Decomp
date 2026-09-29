@@ -23,7 +23,7 @@ typedef struct Unk8013D000 {
     /* 0xE0 */ s32 unkE0;
 } Unk8013D000;
 
-extern Unk8013D000 D_800EC2A0;
+extern Unk8013D000 D_800EC2A0_player;
 extern s32 func_80046638(s32, s32, s32);
 extern void func_80055424(Unk8013D000 *, s32);
 
@@ -32,7 +32,7 @@ void func_8013D000(Unk8013D000 *arg0) {
 
     arg0->unk96 = -(arg0->unkA8 + 7) * 11;
     if (arg0->unkA8 != 0) {
-        var_v1 = func_80046638(D_800EC2A0.unk24 - arg0->unk24, 0, D_800EC2A0.unk2C - arg0->unk2C) / 22;
+        var_v1 = func_80046638(D_800EC2A0_player.unk24 - arg0->unk24, 0, D_800EC2A0_player.unk2C - arg0->unk2C) / 22;
     } else {
         var_v1 = 17;
     }

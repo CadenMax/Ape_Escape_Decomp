@@ -34,7 +34,7 @@ typedef struct Player {
 } Player;
 
 extern Bullet D_80141738[];
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 
 extern s32 func_8013D4C0(void);
 extern s32 func_8002FC40(s32);
@@ -70,12 +70,12 @@ void func_8013D4FC(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
     p4 = -(cs * ox) >> 12;
     b->z = p4 + (o->z + p3);
     b->unkC++;
-    d = func_80046638(D_800EC2A0.x - b->x, 0, D_800EC2A0.z - b->z);
+    d = func_80046638(D_800EC2A0_player.x - b->x, 0, D_800EC2A0_player.z - b->z);
     if (mode != 0) {
         if (d > 0x400) {
-            v.vx = D_800EC2A0.x - b->x;
+            v.vx = D_800EC2A0_player.x - b->x;
             v.vy = 0;
-            v.vz = D_800EC2A0.z - b->z;
+            v.vz = D_800EC2A0_player.z - b->z;
             func_80030200(&v, &v);
             b->vx = v.vx / 72;
             b->vz = v.vz / 72;
@@ -84,12 +84,12 @@ void func_8013D4FC(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
             if (t == 0) {
                 b->vy = 0;
             } else {
-                { s32 _k = 0x80; b->vy = (D_800EC2A0.y - (b->y + _k)) / t - t / 2; }
+                { s32 _k = 0x80; b->vy = (D_800EC2A0_player.y - (b->y + _k)) / t - t / 2; }
             }
         } else {
-            v.vx = D_800EC2A0.x - b->x;
-            { s32 _k = 0x80; v.vy = D_800EC2A0.y - (b->y + _k); }
-            v.vz = D_800EC2A0.z - b->z;
+            v.vx = D_800EC2A0_player.x - b->x;
+            { s32 _k = 0x80; v.vy = D_800EC2A0_player.y - (b->y + _k); }
+            v.vz = D_800EC2A0_player.z - b->z;
             func_80030200(&v, &v);
             b->vx = v.vx / 72;
             b->vy = v.vy / 72;
@@ -104,7 +104,7 @@ void func_8013D4FC(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
         if (t == 0) {
             b->vy = 0;
         } else {
-            { s32 _k = 0x80; dy = D_800EC2A0.y - (b->y + _k); }
+            { s32 _k = 0x80; dy = D_800EC2A0_player.y - (b->y + _k); }
             if (dy < -0x64) {
                 dy = -0x64;
             }

@@ -18,7 +18,7 @@ typedef struct Cam {
     s32 unk2C;
 } Cam;
 
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 
 extern s32 func_80046638(s32, s32, s32, s32);
 extern void func_80056258(Actor *, s32, s32, s32, s32);
@@ -28,7 +28,7 @@ void func_8013EFE4(Actor *arg0) {
     s16 h;
     s16 res;
 
-    dist = func_80046638(D_800EC2A0.unk24 - arg0->unk9A, 0, D_800EC2A0.unk2C - arg0->unk9E, arg0->unk9A);
+    dist = func_80046638(D_800EC2A0_player.unk24 - arg0->unk9A, 0, D_800EC2A0_player.unk2C - arg0->unk9E, arg0->unk9A);
     h = arg0->unkA6;
     if (h + 0x600 < dist) {
         res = 8;

@@ -59,7 +59,7 @@ extern void func_8013E6F8(Actor *);
 extern s32 func_8013E604(Actor *);
 extern void func_8013E3AC(Actor *);
 
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 extern s32 D_800EC2C8;
 
 void func_8013E7E8(Actor *actor) {
@@ -88,7 +88,7 @@ void func_8013E7E8(Actor *actor) {
         func_80055510(actor);
         if (func_800558AC(actor, -1) == 0) {
             if (func_80057114(actor->unk24, actor->unk2C, 0x500) != 0) {
-                ptr = &D_800EC2A0;
+                ptr = &D_800EC2A0_player;
                 if (func_80056C78(actor, 0, 0, 0) >= ptr->unk28) {
                     if (actor->unk28 < ptr->unk28) {
                         actor->unk80 = 2;

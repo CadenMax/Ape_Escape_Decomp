@@ -56,7 +56,7 @@ typedef struct {
 } Cam;
 
 extern Elem D_800B8DF0[];
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Tbl D_800AF8E0[];
 
 extern s32 func_80043420(s32, s32, s32);
@@ -127,9 +127,9 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             if (k8 >= 5) {
                 k8 = 0;
             }
-            v.vx = D_800EC2A0.unk24 - pos->vx;
+            v.vx = D_800EC2A0_player.unk24 - pos->vx;
             v.vy = 0;
-            v.vz = D_800EC2A0.unk2C - pos->vz;
+            v.vz = D_800EC2A0_player.unk2C - pos->vz;
             tb = &D_800AF8E0[k8];
             func_80030200(&v, &v);
             func_80014824(&v, &m);
@@ -144,7 +144,7 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             break;
         case 7:
             e->unk10 = 3;
-            t16 = (D_800EC2A0.unk28 - pos->vy) / 3;
+            t16 = (D_800EC2A0_player.unk28 - pos->vy) / 3;
             if (t16 < -0x400) {
                 c = -0x400;
             } else if (t16 > 0x400) {
@@ -152,9 +152,9 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             } else {
                 c = t16;
             }
-            t.vx = D_800EC2A0.unk24 + D_800EC2A0.unk30 * 16 - pos->vx;
+            t.vx = D_800EC2A0_player.unk24 + D_800EC2A0_player.unk30 * 16 - pos->vx;
             t.vy = 0;
-            t.vz = D_800EC2A0.unk2C + D_800EC2A0.unk38 * 16 - pos->vz;
+            t.vz = D_800EC2A0_player.unk2C + D_800EC2A0_player.unk38 * 16 - pos->vz;
             t.vx = t.vx * (0x400 - c) >> 10;
             t.vz = t.vz * (0x400 - c) >> 10;
             e->unk24 = t.vx / 24;
@@ -164,8 +164,8 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
         case 8:
             e->unk10 = 4;
             func_800A3820(&u, 0, 8);
-            u.vx = D_800EC2A0.unk24 - pos->vx;
-            u.vz = D_800EC2A0.unk2C - pos->vz;
+            u.vx = D_800EC2A0_player.unk24 - pos->vx;
+            u.vz = D_800EC2A0_player.unk2C - pos->vz;
             t = u;
             e->unk24 = t.vx / 128;
             e->unk28 = t.vz / 128;
@@ -174,8 +174,8 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
         case 9:
             e->unk10 = 4;
             func_800A3820(&u, 0, 8);
-            u.vx = D_800EC2A0.unk24 - pos->vx;
-            u.vz = D_800EC2A0.unk2C - pos->vz;
+            u.vx = D_800EC2A0_player.unk24 - pos->vx;
+            u.vz = D_800EC2A0_player.unk2C - pos->vz;
             t = u;
             e->unk24 = t.vx / 32;
             e->unk28 = t.vz / 32;
@@ -208,8 +208,8 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
         case 10:
             e->unk10 = 0xC;
             func_800A3820(&u, 0, 8);
-            u.vx = D_800EC2A0.unk24 - e->x;
-            u.vz = D_800EC2A0.unk2C - e->z;
+            u.vx = D_800EC2A0_player.unk24 - e->x;
+            u.vz = D_800EC2A0_player.unk2C - e->z;
             t = u;
             func_80030200(&t, &t);
             switch (arg3) {

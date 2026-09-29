@@ -37,7 +37,7 @@ typedef struct Actor {
     SubB4 *unkB4;
 } Actor;
 
-extern Actor D_800EC2A0;
+extern Actor D_800EC2A0_player;
 extern s32 D_8014389C;
 extern s32 D_80143898;
 
@@ -58,7 +58,7 @@ s32 func_8013EE1C(Actor *arg0) {
     if ((temp_s1->unk2C >> 0x1C) != 0xB) {
         return 0;
     }
-    func_8005687C(arg0, (s16) (D_800EC2A0.unk24 - arg0->unk24), (s16) (D_800EC2A0.unk2C - arg0->unk2C), 0, 0x1000);
+    func_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24), (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
     if (func_800525C0(arg0, func_800721D0((u16) temp_s1->unk2C & 0xFFF)) != 0) {
         if (arg0->unk7E == 0x2C) {
             arg0->unk80 = 8;

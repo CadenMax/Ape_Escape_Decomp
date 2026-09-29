@@ -45,7 +45,7 @@ typedef struct {
 
 extern u8 D_800E69A8;
 extern UnkB4E00 *D_800B4E00;
-extern UnkEC2A0 D_800EC2A0;
+extern UnkEC2A0 D_800EC2A0_player;
 extern UnkEC410 D_800EC410;
 
 extern s32 func_80030200(UnkVec4s *arg0, UnkVec4s *arg1);
@@ -62,9 +62,9 @@ void func_80049534(void) {
     p->unk30 = 0;
     p->unk38 = 0x460;
     p->unk4 = 0x460;
-    sp10.x = D_800EC2A0.unk24 - p->unkA.x;
+    sp10.x = D_800EC2A0_player.unk24 - p->unkA.x;
     sp10.y = 0;
-    sp10.z = D_800EC2A0.unk2C - p->unkA.z;
+    sp10.z = D_800EC2A0_player.unk2C - p->unkA.z;
     func_80030200(&sp10, &sp10);
     p->unk40 = func_80046360(-sp10.x, -sp10.z);
 }

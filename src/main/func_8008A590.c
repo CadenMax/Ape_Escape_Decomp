@@ -46,7 +46,7 @@ typedef struct {
     u16 unk812E;
 } Unk800EC410;
 
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Player D_800F5AE0;
 extern Unk800EC410 D_800EC410;
 extern void func_8013FC18(s16, s16);
@@ -75,10 +75,10 @@ s32 func_8008A590(Thing *a) {
         dz = a->unk2E * a->unk1C;
     }
     off = 0;
-    if (kind == 0x300 && (D_800EC2A0.unk70 & 0xF0) == 0x60) {
-        off = D_800EC2A0.unk46;
+    if (kind == 0x300 && (D_800EC2A0_player.unk70 & 0xF0) == 0x60) {
+        off = D_800EC2A0_player.unk46;
     }
-    p = &D_800EC2A0;
+    p = &D_800EC2A0_player;
     if (p->unk24 < a->unk0 - a->unk6 || a->unk0 + a->unk6 < p->unk24 ||
         p->unk2C < a->unk4 - a->unkA || a->unk4 + a->unkA < p->unk2C ||
         p->unk28 + off < a->unk2 - a->unk8 || a->unk2 < p->unk28 + off) {
@@ -102,7 +102,7 @@ s32 func_8008A590(Thing *a) {
             p->unk38 += dz;
         }
         func_800476B0(dx, 0, dz);
-        p = &D_800EC2A0;
+        p = &D_800EC2A0_player;
         if ((p->unk70 & 0xF0) == 0x60) {
             if (func_80043420(p->unk24 + p->unk30, p->unk28 + p->unk34, p->unk2C + p->unk38) > p->unk28 + p->unk34) {
                 func_80064268(8);
@@ -114,9 +114,9 @@ s32 func_8008A590(Thing *a) {
             break;
         }
     default:
-        D_800EC2A0.unk24 += dx;
-        D_800EC2A0.unk28 += dy;
-        D_800EC2A0.unk2C += dz;
+        D_800EC2A0_player.unk24 += dx;
+        D_800EC2A0_player.unk28 += dy;
+        D_800EC2A0_player.unk2C += dz;
         func_800476B0(dx, dy, dz);
         break;
     }

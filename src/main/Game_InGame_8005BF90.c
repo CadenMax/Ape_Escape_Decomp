@@ -73,7 +73,7 @@ extern void func_8008231C(void *, s32, s32, s32);
 extern void func_80047BF0(void);
 extern void func_80015D78(s32, s32, s32, s32);
 extern void func_80063688(void);
-extern void func_800607E0(void);
+extern void Player_Update_800607E0(void);
 extern void func_8009B7A8(void);
 extern void func_80099588(void);
 extern void func_80099BC0(void);
@@ -178,7 +178,7 @@ s32 Game_InGame_8005BF90(void) {
             if (D_800EC410.unk8100 & 1) {
                 func_80063688();
             } else {
-                func_800607E0();
+                Player_Update_800607E0();
             }
             if (D_800F51E0 & 0xC) {
                 if (D_800F51E0 & 8) {

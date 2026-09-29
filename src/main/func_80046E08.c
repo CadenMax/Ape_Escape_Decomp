@@ -66,7 +66,7 @@ typedef struct {
 
 extern Struct6990 D_800E6990;
 extern Entity *D_800B4E00;
-extern StructEC2A0 D_800EC2A0;
+extern StructEC2A0 D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern void func_80046DCC(s32);
 extern s32 func_8004A960(void);
@@ -123,9 +123,9 @@ void func_80046E08(void) {
         if (ent->unk33 != 0) {
             var_s3 = 3;
         } else {
-            sp10.x = D_800EC2A0.unk24 - other->unkA;
+            sp10.x = D_800EC2A0_player.unk24 - other->unkA;
             sp10.y = 0;
-            sp10.z = D_800EC2A0.unk2C - other->unkE;
+            sp10.z = D_800EC2A0_player.unk2C - other->unkE;
             func_80030200(&sp10, &sp10);
             if (ent->unk94 * sp10.x + ent->unk98 * sp10.z < 0) {
                 return;

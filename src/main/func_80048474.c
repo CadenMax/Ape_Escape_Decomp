@@ -53,7 +53,7 @@ extern u8 D_800E69C2;
 extern u8 D_800E69D6;
 extern Unk800E53E0 D_800E53E0;
 extern Unk800E6990 D_800E6990;
-extern Unk800EC2A0 D_800EC2A0;
+extern Unk800EC2A0 D_800EC2A0_player;
 extern Unk800EC410 D_800EC410;
 extern Entity *D_800B4E00;
 
@@ -90,12 +90,12 @@ void func_80048474(Actor *arg0) {
                 if (state != 1) {
                     if (state != 0 && state < 4) {
                         func_800489AC();
-                    } else if (D_800EC2A0.unkF2 != 2) {
-                        if (D_800EC2A0.unkF2 == 3) {
+                    } else if (D_800EC2A0_player.unkF2 != 2) {
+                        if (D_800EC2A0_player.unkF2 == 3) {
                             if (D_800E69D6 == 1) {
                                 func_8004B530();
                             } else {
-                                anim = D_800EC2A0.unk5E;
+                                anim = D_800EC2A0_player.unk5E;
                                 switch (anim) {
                                 case 0:
                                 case 3:
@@ -119,7 +119,7 @@ void func_80048474(Actor *arg0) {
                                 }
                             }
                         } else {
-                            anim = D_800EC2A0.unk5E;
+                            anim = D_800EC2A0_player.unk5E;
                             if (anim < 0 || (anim >= 2 && anim != 0x46)) {
                                 func_800489AC();
                             } else {

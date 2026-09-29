@@ -52,7 +52,7 @@ typedef struct Obj {
     s16 unk8;
 } Obj;
 
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Big D_800EC410;
 
 extern s32 func_8002FB70(s32);

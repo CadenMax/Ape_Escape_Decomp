@@ -49,7 +49,7 @@ typedef struct Ctrl {
 
 extern Mgr D_800EC410;
 extern s16 D_800EC2F8;
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern Node *D_800B4E24;
 extern void func_80087AF8(s32, Obj *);
 extern s32 func_800303E0(s32);
@@ -118,9 +118,9 @@ s32 func_80140D4C(Ctrl *ctrl) {
         }
         break;
     case 3:
-        dx = D_800EC2A0.x - o->unk0;
-        dy = D_800EC2A0.y - o->unk2;
-        dz = D_800EC2A0.z - o->unk4;
+        dx = D_800EC2A0_player.x - o->unk0;
+        dy = D_800EC2A0_player.y - o->unk2;
+        dz = D_800EC2A0_player.z - o->unk4;
         d = func_800303E0(dx * dx + dy * dy + dz * dz);
         if (ctrl->unkE < d) {
             ctrl->state = 0;

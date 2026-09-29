@@ -41,7 +41,7 @@ typedef struct Eff {
 } Eff;
 
 extern Glob D_800EC410;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Eff *func_80072280(void);
 extern void func_80071EA4(s32, Eff *, s32);
 #define ABS(x) __builtin_abs(x)
@@ -54,20 +54,20 @@ s32 func_80144280(Actor *arg0) {
     Eff *p;
 
     ent = &D_800EC410.unk8214[arg0->unk4];
-    if (ent->unk6 >= ABS(D_800EC2A0.x - ent->x)) {
-        if (ent->unkA >= ABS(D_800EC2A0.z - ent->z)) {
-            if (ABS((D_800EC2A0.y - D_800EC2A0.unk46 / 2) - (ent->y - ent->unk8 / 2)) <= ent->unk8 / 2 + D_800EC2A0.unk46 / 2) {
+    if (ent->unk6 >= ABS(D_800EC2A0_player.x - ent->x)) {
+        if (ent->unkA >= ABS(D_800EC2A0_player.z - ent->z)) {
+            if (ABS((D_800EC2A0_player.y - D_800EC2A0_player.unk46 / 2) - (ent->y - ent->unk8 / 2)) <= ent->unk8 / 2 + D_800EC2A0_player.unk46 / 2) {
                 rot.vy = 0;
                 rot.vz = 0;
-                if (D_800EC2A0.x < ent->x) {
+                if (D_800EC2A0_player.x < ent->x) {
                     rot.vx = -0x1000;
-                    pos.vx = D_800EC2A0.x + 0x40;
+                    pos.vx = D_800EC2A0_player.x + 0x40;
                 } else {
                     rot.vx = 0x1000;
-                    pos.vx = D_800EC2A0.x - 0x40;
+                    pos.vx = D_800EC2A0_player.x - 0x40;
                 }
-                pos.vy = D_800EC2A0.y;
-                pos.vz = D_800EC2A0.z;
+                pos.vy = D_800EC2A0_player.y;
+                pos.vz = D_800EC2A0_player.z;
                 p = func_80072280();
                 if (p != 0) {
                     p->rot = rot;

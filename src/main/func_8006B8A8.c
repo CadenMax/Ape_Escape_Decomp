@@ -32,7 +32,7 @@ typedef struct {
 } UnkStruct1F8003D4;
 
 extern UnkStruct800BAE38 D_800BAE38;
-extern UnkStruct800EC2A0 D_800EC2A0;
+extern UnkStruct800EC2A0 D_800EC2A0_player;
 extern s16 D_800B4E50;
 
 extern void func_80079858(s32, s32, s32);
@@ -47,19 +47,19 @@ void func_8006B8A8(void) {
     s16 temp;
 
     if (D_800BAE38.unk0 == 0) {
-        func_80079858(D_800EC2A0.unk24, D_800EC2A0.unk28, D_800EC2A0.unk2C);
+        func_80079858(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C);
         temp = p->unkA - p->unk10;
         D_800BAE38.unk4 = temp;
         D_800B4E50 = temp;
         func_800A3820(&sp18, 0, 8);
-        sp18.vx = D_800EC2A0.unk24;
+        sp18.vx = D_800EC2A0_player.unk24;
         sp18.vy = D_800BAE38.unk4;
-        sp18.vz = D_800EC2A0.unk2C;
+        sp18.vz = D_800EC2A0_player.unk2C;
         sp10 = sp18;
         func_80069918(0x100, &sp10);
         Sound_PlaySE_800878D0(0x72);
         D_800BAE38.unk1 = 0;
-        D_800BAE38.unk0 = D_800EC2A0.unk34 / 2;
+        D_800BAE38.unk0 = D_800EC2A0_player.unk34 / 2;
         if (D_800BAE38.unk0 >= 0x15) {
             D_800BAE38.unk0 = 0x14;
         }

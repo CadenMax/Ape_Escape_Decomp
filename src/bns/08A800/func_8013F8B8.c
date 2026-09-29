@@ -55,7 +55,7 @@ typedef struct {
 } Flags;
 
 extern Obj D_80143AF0[];
-extern Player D_800EC2A0;
+extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern Flags D_80143EF8;
 extern u8 D_80143718[];
@@ -156,9 +156,9 @@ void func_8013F8B8(void) {
                     o->state = 4;
                     func_80069918(0x113, &v);
                     o->vel.pad = 0x14;
-                    o->vel.vx = o->pos.vx - D_800EC2A0.x;
+                    o->vel.vx = o->pos.vx - D_800EC2A0_player.x;
                     o->vel.vy = 0;
-                    o->vel.vz = o->pos.vz - D_800EC2A0.z;
+                    o->vel.vz = o->pos.vz - D_800EC2A0_player.z;
                     func_80030200(&o->vel, &o->vel);
                     o->vel.vy = -0x20;
                     o->vel.vx >>= 5;
@@ -183,9 +183,9 @@ void func_8013F8B8(void) {
             if (o->vel.pad < 2) {
                 switch (o->mode) {
                 case 0:
-                    d.vx = D_800EC2A0.x - o->pos.vx;
-                    d.vy = D_800EC2A0.y - o->pos.vy;
-                    d.vz = D_800EC2A0.z - o->pos.vz;
+                    d.vx = D_800EC2A0_player.x - o->pos.vx;
+                    d.vy = D_800EC2A0_player.y - o->pos.vy;
+                    d.vz = D_800EC2A0_player.z - o->pos.vz;
                     if (func_80030200(&d, &d) > 0x100000 && o->limit == 0xFF) {
                         o->limit = 0xF0;
                     }
@@ -238,7 +238,7 @@ void func_8013F8B8(void) {
         o->cur.vy = o->pos.vy;
         o->cur.vz = o->pos.vz;
         if (o->state == 2) {
-            if (ABS(D_800EC2A0.x - o->pos.vx) < 0x200 && ABS(D_800EC2A0.z - o->pos.vz) < 0x200) {
+            if (ABS(D_800EC2A0_player.x - o->pos.vx) < 0x200 && ABS(D_800EC2A0_player.z - o->pos.vz) < 0x200) {
                 func_8013D500((u8 *)o + 0x70, o, 0x50, 0x200);
             }
         }

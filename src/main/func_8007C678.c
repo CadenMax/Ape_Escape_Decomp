@@ -33,7 +33,7 @@ typedef struct {
 } Struct800F47F0;
 
 extern Struct800F5290 D_800F5290;
-extern Struct800EC2A0 D_800EC2A0;
+extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800F47F0 D_800F47F0;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -42,7 +42,7 @@ extern void func_8001418C(s32, s32, s32, Struct800F5290 *);
 void func_8007C678(void) {
     s32 shift = 1;
 
-    D_800F5290.unk8 = D_800EC2A0.unk80;
+    D_800F5290.unk8 = D_800EC2A0_player.unk80;
     D_800F5290.unk10 = shift;
     D_800F5290.unk6 = 0x200;
     D_800F5290.x = (D_800F47F0.unk1F4 + D_800F47F0.unk214) >> shift;

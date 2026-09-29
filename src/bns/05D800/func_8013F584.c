@@ -69,7 +69,7 @@ typedef struct Cam {
 } Cam;
 
 extern Bss D_800EC410;
-extern Cam D_800EC2A0;
+extern Cam D_800EC2A0_player;
 extern Ent *D_800B4E24;
 
 extern void func_8004BD2C(void);
@@ -93,9 +93,9 @@ s32 func_8013F584(Arg0 *arg0) {
         }
         node = &D_800EC410.unk8228[idx];
         obj = &D_800EC410.unk8214[node->unk4];
-        dx = obj->unk0 - D_800EC2A0.unk24;
+        dx = obj->unk0 - D_800EC2A0_player.unk24;
         y = obj->unk4;
-        dy = y - D_800EC2A0.unk2C;
+        dy = y - D_800EC2A0_player.unk2C;
         dist = (dx * dx) + (dy * dy);
         if (arg0->unk6 == 0) {
             r = arg0->unk10;
@@ -105,7 +105,7 @@ s32 func_8013F584(Arg0 *arg0) {
         } else {
             r = arg0->unk10;
             if ((r * r) < dist) {
-                if (y < D_800EC2A0.unk2C) {
+                if (y < D_800EC2A0_player.unk2C) {
                     node->unk2 = 2;
                     if (obj->unkE >= 0) {
                         D_800B4E24[obj->unkE].unk16 = 0xFFFF;
