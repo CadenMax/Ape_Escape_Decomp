@@ -25,7 +25,7 @@ typedef struct Struct5AE0 {
     /* 0x78 */ s16 unk78;
 } Struct5AE0;
 
-extern Struct5AE0 D_800F5AE0;
+extern Struct5AE0 D_800F5AE0_rcCar;
 extern Struct5AE0 D_800EC2A0_player;
 
 extern s32 func_8007CAA8(s32);
@@ -36,7 +36,7 @@ void func_80099440(s32 arg0, s32 arg1, s32 arg2) {
     Struct5AE0 *p;
 
     if (func_8007CAA8(7) != 0) {
-        p = &D_800F5AE0;
+        p = &D_800F5AE0_rcCar;
         if (p->unk70 != 0) {
             if (p->unk78 > 0) {
                 return;

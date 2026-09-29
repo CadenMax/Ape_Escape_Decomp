@@ -58,7 +58,7 @@ extern GfxCtx D_800EC410;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69C2;
 extern Emitter D_800BAE50;
-extern Player D_800F5AE0;
+extern Player D_800F5AE0_rcCar;
 extern u16 D_800AE9D0;
 extern u8 D_800B1C80[];
 extern MATRIX D_800E7980_viewMatrix;
@@ -105,7 +105,7 @@ void func_8006D0A4(void) {
     frame = D_800EC410.frame;
     e->unk9 = (k + 1) % 12;
     if (frame & 1) {
-        pl = &D_800F5AE0;
+        pl = &D_800F5AE0_rcCar;
         for (j = 0; j < 2; j++) {
             SVECTOR *w = v;
             Player *q = pl;

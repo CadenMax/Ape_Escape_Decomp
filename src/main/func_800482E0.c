@@ -10,7 +10,7 @@ extern u8 D_800E69C8;
 
 extern void func_8004B61C(void);
 extern void func_8004B5B0(s32, s32);
-extern s32 func_8004A998(void);
+extern s32 RCCar_CameraFollows_8004A998(void);
 extern void func_8004AA78(s32);
 extern s32 func_8004A960(void);
 extern void func_8013D000(s32);
@@ -26,7 +26,7 @@ void func_800482E0(s32 arg0) {
         func_8004B5B0(1, arg0);
         return;
     }
-    if (func_8004A998() != 0) {
+    if (RCCar_CameraFollows_8004A998() != 0) {
         func_8004AA78(arg0);
         return;
     }

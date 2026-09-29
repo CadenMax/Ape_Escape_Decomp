@@ -85,7 +85,7 @@ extern void func_8008AB4C(Struct8008A9FC *, Vec3s16 *, s16);
 extern s16 func_80088ACC(Struct8008A9FC *);
 
 extern Cam D_800EC2A0_player;
-extern Cam D_800F5AE0;
+extern Cam D_800F5AE0_rcCar;
 extern s16 D_800EC2F8;
 extern void func_80066EEC(Struct8008A9FC *, s16 *);
 extern void func_80066E88(s32, s32, s32, s32, s32, s32);
@@ -154,7 +154,7 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
                     c->unk24 = D_800B4E24[arg0->unkE].unk10;
                     c->unk2C = D_800B4E24[arg0->unkE].unk14;
                 }
-                c2 = &D_800F5AE0;
+                c2 = &D_800F5AE0_rcCar;
                 if (c2->unk58 == cid) {
                     c2->unk60 = func_8002FC40(-r.vy);
                     c2->unk64 = func_8002FB70(-r.vy);
@@ -171,10 +171,10 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
                     D_800EC2A0_player.unk24 = (D_800EC2A0_player.unk24 < (s16)arg0->unk0) ? D_800EC2A0_player.unk24 + (arg0->unk6 - node->unk6) : D_800EC2A0_player.unk24 - (arg0->unk6 - node->unk6);
                     D_800EC2A0_player.unk2C = (D_800EC2A0_player.unk2C < arg0->unk4) ? D_800EC2A0_player.unk2C + (arg0->unkA - node->unkA) : D_800EC2A0_player.unk2C - (arg0->unkA - node->unkA);
                 }
-                if (D_800F5AE0.unk58 == arg1) {
-                    D_800F5AE0.unk28 += arg0->unk8 - node->unk8;
-                    D_800F5AE0.unk24 = (D_800F5AE0.unk24 < (s16)arg0->unk0) ? D_800F5AE0.unk24 + (arg0->unk6 - node->unk6) : D_800F5AE0.unk24 - (arg0->unk6 - node->unk6);
-                    D_800F5AE0.unk2C = (D_800F5AE0.unk2C < arg0->unk4) ? D_800F5AE0.unk2C + (arg0->unkA - node->unkA) : D_800F5AE0.unk2C - (arg0->unkA - node->unkA);
+                if (D_800F5AE0_rcCar.unk58 == arg1) {
+                    D_800F5AE0_rcCar.unk28 += arg0->unk8 - node->unk8;
+                    D_800F5AE0_rcCar.unk24 = (D_800F5AE0_rcCar.unk24 < (s16)arg0->unk0) ? D_800F5AE0_rcCar.unk24 + (arg0->unk6 - node->unk6) : D_800F5AE0_rcCar.unk24 - (arg0->unk6 - node->unk6);
+                    D_800F5AE0_rcCar.unk2C = (D_800F5AE0_rcCar.unk2C < arg0->unk4) ? D_800F5AE0_rcCar.unk2C + (arg0->unkA - node->unkA) : D_800F5AE0_rcCar.unk2C - (arg0->unkA - node->unkA);
                 }
             }
         }

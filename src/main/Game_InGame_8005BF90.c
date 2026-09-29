@@ -75,8 +75,8 @@ extern void func_80015D78(s32, s32, s32, s32);
 extern void func_80063688(void);
 extern void Player_Update_800607E0(void);
 extern void func_8009B7A8(void);
-extern void func_80099588(void);
-extern void func_80099BC0(void);
+extern void RCCar_Update_80099588(void);
+extern void RCCar_Draw_80099BC0(void);
 extern void func_80084B70(void);
 extern void Zako_Update_80050C54(void);
 extern void Monkeys_Update_80042E38(void);
@@ -195,9 +195,9 @@ s32 Game_InGame_8005BF90(void) {
             }
             if (D_800F5B50 != 0) {
                 if (!(D_800EC410.unk8100 & 1)) {
-                    func_80099588();
+                    RCCar_Update_80099588();
                 }
-                func_80099BC0();
+                RCCar_Draw_80099BC0();
             }
             func_80084B70();
             Zako_Update_80050C54();

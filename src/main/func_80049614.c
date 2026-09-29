@@ -124,7 +124,7 @@ extern void func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
 extern s32 func_8006BA58(void);
 extern void func_80048DF0(Cam *);
 extern void func_8004925C(Cam *);
-extern s32 func_8004A998(void);
+extern s32 RCCar_CameraFollows_8004A998(void);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s16 func_80043420(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
@@ -223,7 +223,7 @@ void func_80049614(Cam *cam, s32 mode) {
         cam->unk32 == 0) {
         cam->unk4C = cam->unk4C * 63 / 64;
     }
-    if (cam->unk80 != 0 && func_8004A998() != 0) {
+    if (cam->unk80 != 0 && RCCar_CameraFollows_8004A998() != 0) {
         k = cam->unk80;
         if (k > 0) {
             if (k < 0x31) {

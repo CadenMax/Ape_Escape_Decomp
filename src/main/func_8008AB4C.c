@@ -43,7 +43,7 @@ typedef struct Camera8008AB4C {
 } Camera8008AB4C;
 
 extern Camera8008AB4C D_800EC2A0_player;
-extern Camera8008AB4C D_800F5AE0;
+extern Camera8008AB4C D_800F5AE0_rcCar;
 
 extern void func_800476B0(s16, s16, s16);
 extern int abs(int);
@@ -67,10 +67,10 @@ s32 func_8008AB4C(Struct8008A9FC *arg0, Vec3s16 *arg1, s16 arg2) {
         D_800EC2A0_player.unk2C += arg1->vz;
         func_800476B0(arg1->vx, arg1->vy, arg1->vz);
     }
-    if (D_800F5AE0.unk58 == arg2) {
-        D_800F5AE0.unk24 += arg1->vx;
-        D_800F5AE0.unk28 += arg1->vy;
-        D_800F5AE0.unk2C += arg1->vz;
+    if (D_800F5AE0_rcCar.unk58 == arg2) {
+        D_800F5AE0_rcCar.unk24 += arg1->vx;
+        D_800F5AE0_rcCar.unk28 += arg1->vy;
+        D_800F5AE0_rcCar.unk2C += arg1->vz;
     }
     return 0;
 }

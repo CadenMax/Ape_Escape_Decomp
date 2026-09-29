@@ -47,7 +47,7 @@ typedef struct {
 } Unk800EC410;
 
 extern Player D_800EC2A0_player;
-extern Player D_800F5AE0;
+extern Player D_800F5AE0_rcCar;
 extern Unk800EC410 D_800EC410;
 extern void func_8013FC18(s16, s16);
 extern void func_800476B0(s16, s16, s16);
@@ -121,7 +121,7 @@ s32 func_8008A590(Thing *a) {
         break;
     }
 next:
-    q = &D_800F5AE0;
+    q = &D_800F5AE0_rcCar;
     if (q->unk70 == 0) {
         return 0;
     }

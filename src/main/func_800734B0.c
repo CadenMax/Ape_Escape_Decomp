@@ -78,7 +78,7 @@ extern s16 D_800B21A6;
 extern s32 (*D_800B21C0[])(Ent *, s32 *, s32 *);
 extern s32 (*D_800B21E8[])(Thing *, s32 *, s32 *);
 extern Game D_800EC410;
-extern Pos3 D_800F5AE0;
+extern Pos3 D_800F5AE0_rcCar;
 extern s32 func_80073A5C(s16, s16, s16, s16);
 extern void func_8009954C(void);
 extern void Sound_PlaySE_800878D0(s32);
@@ -192,9 +192,9 @@ s32 func_800734B0(s32 arg0, Mover *o) {
             acc[0] = 0;
             func_8009954C();
             Sound_PlaySE_800878D0(0x79);
-            sv.vx = D_800F5AE0.unk24;
-            sv.vy = D_800F5AE0.unk28;
-            sv.vz = D_800F5AE0.unk2C;
+            sv.vx = D_800F5AE0_rcCar.unk24;
+            sv.vy = D_800F5AE0_rcCar.unk28;
+            sv.vz = D_800F5AE0_rcCar.unk2C;
             Effect_Spawn_80069918(0x102, &sv);
         }
         o->unk2C = flags;

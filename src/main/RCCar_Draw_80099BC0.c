@@ -41,7 +41,7 @@ typedef struct {
     GfxBuf buf[2];
 } Gfx;
 
-extern UnkF5AE0 D_800F5AE0;
+extern UnkF5AE0 D_800F5AE0_rcCar;
 extern Mat D_800E7980_viewMatrix;
 extern UnkEC1D0 D_800EC1D0;
 extern u8 D_800E7DC0[];
@@ -56,14 +56,16 @@ extern void func_8001D550(GfxBuf *, u8 *, UnkEC1D0 *);
 extern void func_80017CF4(GfxBuf *, u8 *, UnkEC1D0 *);
 extern void func_8006D0A4(void);
 
-void func_80099BC0(void) {
+// Draws the RC Car (D_800F5AE0_rcCar) when it is active (+0x70); called right
+// after RCCar_Update.
+void RCCar_Draw_80099BC0(void) {
     Mat m;
     UnkF5AE0 *p;
     UnkEC1D0 *o;
     u8 *w;
     s32 tt;
 
-    p = &D_800F5AE0;
+    p = &D_800F5AE0_rcCar;
     do { do { do { tt = p->unk70; } while (0); } while (0); } while (0);
     if (tt == 0) {
         return;
@@ -92,9 +94,9 @@ void func_80099BC0(void) {
         func_80017CF4(&D_800EC410.buf[D_800EC410.bufIdx], w, o);
     }
     if (D_800EC392_heldGadget != 7) {
-        D_800F5AE0.unk30 = 0;
-        D_800F5AE0.unk38 = 0;
-        D_800F5AE0.unk34 += 7;
+        D_800F5AE0_rcCar.unk30 = 0;
+        D_800F5AE0_rcCar.unk38 = 0;
+        D_800F5AE0_rcCar.unk34 += 7;
     }
     func_8006D0A4();
 }

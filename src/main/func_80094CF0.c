@@ -60,7 +60,7 @@ typedef struct {
 
 extern Struct20 *D_800B4E24;
 extern StructEC2A0 D_800EC2A0_player;
-extern StructF5AE0 D_800F5AE0;
+extern StructF5AE0 D_800F5AE0_rcCar;
 extern StructEC410 D_800EC410;
 
 extern s32 func_800909FC(Struct38 *, s32, s32, s32);
@@ -91,11 +91,11 @@ s32 func_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
         func_800476B0(arg1, arg2, arg3);
     }
 
-    if (D_800F5AE0.unk70 != 0) {
-        if (func_800909FC(p, D_800F5AE0.unk24, D_800F5AE0.unk28, D_800F5AE0.unk2C) != 0) {
-            D_800F5AE0.unk24 += arg1;
-            D_800F5AE0.unk28 += arg2;
-            D_800F5AE0.unk2C += arg3;
+    if (D_800F5AE0_rcCar.unk70 != 0) {
+        if (func_800909FC(p, D_800F5AE0_rcCar.unk24, D_800F5AE0_rcCar.unk28, D_800F5AE0_rcCar.unk2C) != 0) {
+            D_800F5AE0_rcCar.unk24 += arg1;
+            D_800F5AE0_rcCar.unk28 += arg2;
+            D_800F5AE0_rcCar.unk2C += arg3;
         }
     }
 

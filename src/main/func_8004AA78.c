@@ -34,7 +34,7 @@ typedef struct {
     u8 unk81;
 } Actor;
 
-extern Unk800F5AE0 D_800F5AE0;
+extern Unk800F5AE0 D_800F5AE0_rcCar;
 extern Unk800EC2A0 D_800EC2A0_player;
 extern u8 D_800E7980_viewMatrix[];
 extern u16 D_800E5562;
@@ -62,12 +62,12 @@ void func_8004AA78(Actor *a) {
     s32 u;
     s32 r;
 
-    x = D_800F5AE0.x;
-    y = D_800F5AE0.y;
-    v.vx = x + D_800F5AE0.vx * 4;
+    x = D_800F5AE0_rcCar.x;
+    y = D_800F5AE0_rcCar.y;
+    v.vx = x + D_800F5AE0_rcCar.vx * 4;
     v.vy = y;
-    z = D_800F5AE0.z;
-    v.vz = z + D_800F5AE0.vz * 4;
+    z = D_800F5AE0_rcCar.z;
+    v.vz = z + D_800F5AE0_rcCar.vz * 4;
     func_8002FB20(D_800E7980_viewMatrix);
     func_8002FB50(D_800E7980_viewMatrix);
     d = func_80031350(&v, &o, &o.a, &o.a);
