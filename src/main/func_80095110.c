@@ -28,7 +28,7 @@ extern StructEC410 D_800EC410;
 extern void func_8007B3D4(s32 arg0);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8005E45C(s32);
-extern void func_8005D130(s32 a0, s32 a1, s32 a2);
+extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
 extern void func_80098410(s32);
 extern void func_8005DD48(void);
 extern s32 func_80097700(void);
@@ -74,7 +74,7 @@ s32 func_80095110(void) {
         break;
     case 3:
         func_8005DD48();
-        func_8005D130((D_800EC410.unk8134 & 0x6000) | 3, D_800EC410.unk812E, D_800EC410.unk8132);
+        Game_Transition_8005D130((D_800EC410.unk8134 & 0x6000) | 3, D_800EC410.unk812E, D_800EC410.unk8132);
         func_8007B3D4(0);
         if (func_80097700() != 0) {
             func_800956E0(0, 0);

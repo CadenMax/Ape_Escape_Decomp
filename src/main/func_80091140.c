@@ -40,7 +40,7 @@ typedef struct Unk800EC410 {
 } Unk800EC410;
 
 extern Unk800EC410 D_800EC410;
-extern s32 func_80097758(void);
+extern s32 Stage_IsTimed_80097758(void);
 extern s16 func_8007174C(s16, Vec3s80091140 *, s16);
 
 s32 func_80091140(UnkA80091140 *arg0) {
@@ -49,7 +49,7 @@ s32 func_80091140(UnkA80091140 *arg0) {
 
     ent = &D_800EC410.unk8214[arg0->unk4];
     ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
-    if (func_80097758() != 0) {
+    if (Stage_IsTimed_80097758() != 0) {
         arg0->unk2 = 2;
         ent->unk18 |= 0x8000;
     } else {

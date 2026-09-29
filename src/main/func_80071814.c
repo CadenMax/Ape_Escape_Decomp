@@ -70,7 +70,7 @@ extern StructBBDF4 D_800BBDF4[];
 extern u8 D_800E3994[];
 extern StructF4E70 D_800F4E70;
 
-extern void func_8005D130(s32 a0, s32 a1, s32 a2);
+extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007B3D4(s32 arg0);
 extern void func_80012C0C(Struct10 *arg0, u16 arg1);
@@ -118,7 +118,7 @@ void func_80071814(s32 arg0, s32 arg1) {
         func_80012360(2, &sp18, D_800E3994, 0);
         func_80012360(0x20, &sp18, D_800E3994, (u8 *)D_800BBDF4 + 0x66);
         g->unk149 = 1;
-        func_8005D130(3, 0, 0);
+        Game_Transition_8005D130(3, 0, 0);
         h = (StructE3950 *)((u8 *)D_800E3994 - 0x44);
         h->unk8 = 0;
         h->unk10 = -1;

@@ -88,7 +88,7 @@ extern s32 func_8002B54C(s32);
 extern s32 func_8002B618(s32, s32, s32);
 extern void func_80012CA0(s32);
 extern s32 Demo_NextInput_80013120(void);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_800130D8(PadBuf *);
 extern s32 func_800140D8(s32);
 extern s32 func_80030200(SVECTOR *, void *);
@@ -164,7 +164,7 @@ void func_80013254(s32 arg0) {
     if (D_800A8B38_demoPlaying != 0) {
         r = Demo_NextInput_80013120();
         if (r != 0) {
-            func_8005D130(r, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(r, D_800EC410.unk812E, D_800EC410.unk8132);
         }
     }
     pb = &D_800E53B2;

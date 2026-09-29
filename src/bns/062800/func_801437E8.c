@@ -12,7 +12,7 @@ extern s32 func_8009B880(void);
 extern void func_80087534(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8004D3BC(s32);
-extern void func_8005D130(s32,s32,s32);
+extern void Game_Transition_8005D130(s32,s32,s32);
 s32 func_801437E8(Actor* actor) {
     if (D_800EC410.stage == 0x13) return 0;
     switch (actor->state) {
@@ -56,7 +56,7 @@ s32 func_801437E8(Actor* actor) {
         D_800EC410.mode=7;
         if (actor->timer > actor->limit) {
             actor->state=5;
-            func_8005D130(0x12,D_800EC410.a,D_800EC410.b);
+            Game_Transition_8005D130(0x12,D_800EC410.a,D_800EC410.b);
         }
         break;
     case 5: break;

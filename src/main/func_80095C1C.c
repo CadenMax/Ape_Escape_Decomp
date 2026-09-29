@@ -39,7 +39,7 @@ extern s32 D_800DFE8C;
 extern s32 D_800DFEB8;
 extern s32 D_800DFEBC;
 
-extern s32 func_80097758(void);
+extern s32 Stage_IsTimed_80097758(void);
 extern s32 func_8009772C(s32);
 extern void func_80095E24(void);
 extern void func_80095DCC(void);
@@ -57,7 +57,7 @@ s32 func_80095C1C(void) {
         D_800E00D8.unk68[i] = D_800DFC30[i];
     }
 
-    if (func_80097758() != 0) {
+    if (Stage_IsTimed_80097758() != 0) {
         for (i = 0; i < 0x20; i++) {
             D_800E00D8.unk690[i] = D_800DFE00[i];
         }

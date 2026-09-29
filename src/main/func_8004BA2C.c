@@ -22,7 +22,7 @@ typedef struct StructEC410 {
 
 extern void func_80069918(s32 arg0, Vec3sA *arg1);
 extern void func_8001418C(s32, s32, s32);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 extern s32 func_8004BB88(s32, s32, s32);
 
 extern StructEC410 D_800EC410;
@@ -35,7 +35,7 @@ void func_8004BA2C(s32 arg0) {
     case 1:
         break;
     case 2:
-        func_8005D130(0x13, D_800EC410.unk812E, D_800EC410.unk8132);
+        Game_Transition_8005D130(0x13, D_800EC410.unk812E, D_800EC410.unk8132);
         func_8004BB88(1, 0, 0);
         D_800E6990.unk41 = 1;
         D_800E6990.unk30 = 0;

@@ -314,7 +314,7 @@ extern void func_80012C0C(Struct10 *arg0, u16 arg1);
 extern s32 func_80025D84(Struct10 *arg0);
 extern void func_80025C80(s32, u8 *);
 extern void func_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_8008C144(void *);
 extern void func_80032AFC(s32);
 extern s16 func_800433D0(s32 x, s32 y, s32 z, void *p);
@@ -414,7 +414,7 @@ void func_800607E0(void) {
                     func_80012360(2, &s28, D_800E3950.unk44, 0);
                     func_80012360(0x20, &s28, D_800E3950.unk44, (s32)&D_800EC2A0.unk14B);
                     D_800EC2A0.unk14A = 1;
-                    func_8005D130(3, 0, 0);
+                    Game_Transition_8005D130(3, 0, 0);
                     D_800E3950.unk8 = 0;
                     D_800E3950.unk10 = -1;
                 }
@@ -506,9 +506,9 @@ void func_800607E0(void) {
         s28.vz = t->unk8;
         if (func_8005DD14()) {
             if (D_800EC410.unk812E == 0x57) {
-                func_8005D130(0x21, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0x21, D_800EC410.unk812E, D_800EC410.unk8132);
             } else {
-                func_8005D130(0x10, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0x10, D_800EC410.unk812E, D_800EC410.unk8132);
             }
         }
         D_800EC2A0.unk50 = 0;

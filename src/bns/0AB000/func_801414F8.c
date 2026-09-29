@@ -47,7 +47,7 @@ extern void func_8009B890(s32);
 extern s32 func_8009B880(void);
 extern void func_8013FC74(void);
 extern void func_8007B3D4(s32);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 
 s32 func_801414F8(Obj *arg0) {
     Effect *e;
@@ -79,7 +79,7 @@ s32 func_801414F8(Obj *arg0) {
         if (D_800E6A7E == 1) {
             arg0->state = 5;
             func_8007B3D4(0xB);
-            func_8005D130(0x1F, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(0x1F, D_800EC410.unk812E, D_800EC410.unk8132);
         }
         break;
     case 4:

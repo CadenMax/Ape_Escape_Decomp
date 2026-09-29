@@ -23,7 +23,7 @@ extern void func_80087534(void);
 extern s32 func_8009B880(void);
 extern void func_8009B890(s32);
 extern void func_80140760(void);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 
 s32 func_8013D014(Arg *arg0) {
     if (D_800EC410.unk8128 == 0x13) {
@@ -61,7 +61,7 @@ s32 func_8013D014(Arg *arg0) {
         if (func_8009B880() == 0) {
             arg0->unk2 = 5;
             func_80087534();
-            func_8005D130(0x12, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(0x12, D_800EC410.unk812E, D_800EC410.unk8132);
         }
         break;
     case 5:

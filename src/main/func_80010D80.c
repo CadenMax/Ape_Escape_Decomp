@@ -36,7 +36,7 @@ typedef struct Player {
 extern UnkEC410 D_800EC410;
 extern Player D_800EC2A0;
 
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 extern u32 func_80046638(s32, s32, s32);
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
@@ -61,7 +61,7 @@ s32 func_80010D80(s32 arg0) {
             if (z->type == 2 && D_800EC410.unk8128 == 0x11) {
                 if (ABSDIFF(D_800EC2A0.x, z->x) < z->hx && ABSDIFF(D_800EC2A0.y, z->y) < z->hy &&
                     ABSDIFF(D_800EC2A0.z, z->z) < z->hz) {
-                    func_8005D130(0x16, D_800EC410.unk812E, D_800EC410.unk8132);
+                    Game_Transition_8005D130(0x16, D_800EC410.unk812E, D_800EC410.unk8132);
                     return -1;
                 }
             } else {
@@ -86,7 +86,7 @@ s32 func_80010D80(s32 arg0) {
         } else if (ABSDIFF(D_800EC2A0.x, z->x) < z->hx && ABSDIFF(D_800EC2A0.y, z->y) < z->hy &&
                    ABSDIFF(D_800EC2A0.z, z->z) < z->hz) {
             if (z->type == 4) {
-                func_8005D130(0x1B, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0x1B, D_800EC410.unk812E, D_800EC410.unk8132);
                 return -1;
             }
             return (z->unk20 << 8) | z->unk24;

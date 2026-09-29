@@ -60,7 +60,7 @@ extern s32 func_8005DCA8(Glob *);
 extern void func_8001418C(s32, s32, s32);
 extern void func_80048A20(s32);
 extern void func_8005E720(s32);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_80011F6C(s32);
 extern void func_800881A8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -80,7 +80,7 @@ s32 func_801415E0(Arg *arg0) {
             if (D_800EC388 <= 0) {
                 arg0->unk2 = 1;
                 arg0->unk6 = 0;
-                func_8005D130(0xA, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0xA, D_800EC410.unk812E, D_800EC410.unk8132);
                 if (D_800EC410.unk0 & 1) {
                     func_80011F6C(0xD);
                 } else {

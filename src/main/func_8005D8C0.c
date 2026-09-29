@@ -39,7 +39,7 @@ extern u16 D_800EC2FE;
 extern Card D_800E3950;
 extern Player D_800EC2A0;
 
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_800125B8(void);
 extern s32 func_80010D80(s32);
 extern s32 func_80010D04(s32);
@@ -60,7 +60,7 @@ s32 func_8005D8C0(void) {
     st = D_800EC410.unk8134 & 0xFF;
     if (st >= 3 && st <= 5) {
         if (D_800EC2FE == 0x23 || D_800EC2FE == 0x4A || D_800EC2FE == 0x2D)
-            func_8005D130(10, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(10, D_800EC410.unk812E, D_800EC410.unk8132);
     }
     func_800125B8();
     st = D_800EC410.unk8134;
@@ -79,9 +79,9 @@ s32 func_8005D8C0(void) {
                 D_800E3950.unk4 = 0;
                 D_800E3950.unk14 = r;
                 if (D_800E3950.unk10 == func_80010D04(r >> 8))
-                    func_8005D130(flags | 5, r >> 8, r & 0xFF);
+                    Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
                 else
-                    func_8005D130(flags | 4, r >> 8, r & 0xFF);
+                    Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
             }
         } else {
             D_800E3950.unk4 = -1;
@@ -102,10 +102,10 @@ s32 func_8005D8C0(void) {
         if (D_800E3950.unk68 == D_800E3950.unk18) {
             D_800E3950.unk8 = 0;
             D_800E3950.unk10 = func_80010D04(r >> 8);
-            func_8005D130(flags | 5, r >> 8, r & 0xFF);
+            Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
         } else {
             D_800E3950.unk4 = 0;
-            func_8005D130(flags | 4, r >> 8, r & 0xFF);
+            Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
         }
         break;
     case 5:
@@ -113,14 +113,14 @@ s32 func_8005D8C0(void) {
         if (r < 0 || D_800E3950.unk14 != r) {
         fail:
             D_800E3950.unk4 = -1;
-            func_8005D130(flags | 3, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(flags | 3, D_800EC410.unk812E, D_800EC410.unk8132);
             break;
         }
         r = func_80010D80(1);
         if (r < 0)
             break;
         D_800E3950.unkC = r;
-        func_8005D130(6, r >> 8, r & 0xFF);
+        Game_Transition_8005D130(6, r >> 8, r & 0xFF);
         break;
     case 6:
         D_800EC410.unk813A++;
@@ -133,7 +133,7 @@ s32 func_8005D8C0(void) {
             break;
         case 2:
             t = D_800E3950.unkC;
-            func_8005D130(2, t >> 8, t & 0xFF);
+            Game_Transition_8005D130(2, t >> 8, t & 0xFF);
             D_800E3950.unk4 = -1;
             D_800E3950.unk8 = 0;
             D_800E3950.unk10 = -1;

@@ -21,7 +21,7 @@ extern u8 D_800DF8E0[][8];
 extern u8 D_800DFD58[];
 extern u8 D_800DFD70;
 
-extern s32 func_80097758(void);
+extern s32 Stage_IsTimed_80097758(void);
 extern void func_800334E8(void);
 extern s32 func_8009772C(s32);
 
@@ -30,7 +30,7 @@ s32 func_80096EEC(void) {
     s32 j;
     s32 idx;
 
-    if (func_80097758() != 0) {
+    if (Stage_IsTimed_80097758() != 0) {
         return 0;
     }
     func_800334E8();

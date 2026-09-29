@@ -58,7 +58,7 @@ extern u32 D_800EC2F0;
 extern PadInfo D_800E53E0;
 
 extern void func_8005BF10(void);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_8005DE10(void);
 extern void func_80013254(s32);
 extern void func_8005D8C0(void);
@@ -114,7 +114,7 @@ extern void func_800964BC(s32, s32);
 extern void func_80087534(void);
 extern void func_800962B0(void);
 extern void func_80095C1C(void);
-extern s32 func_80097758(void);
+extern s32 Stage_IsTimed_80097758(void);
 extern void func_80095DCC(void);
 extern void func_80011A2C(s32);
 extern void func_80095E24(void);
@@ -128,13 +128,20 @@ extern void func_80011104(s32, s32);
 extern s32 func_800116C0(void);
 extern void func_800125B8(void);
 
-s32 func_8005BF90(void) {
+/* Handler for every in-game mode (0xB stage, 0xD Time Station, 0x11, 0x13 time
+ * attack, 0x18 race briefing follow-up, 0x22, 0x24 demo). Enters room
+ * D_800EC410+0x812E, runs frames (pause via Pause_Update / Pause_Open on Start
+ * or Select) until the transition started by Game_Transition_8005D130 ends,
+ * then turns the exit reason into the next game mode, e.g. 8 -> results
+ * (0xC, or 0x19 / 0x14 when Stage_IsTimed), 7 -> level select 9, 9 -> game
+ * over 0xF. */
+s32 Game_InGame_8005BF90(void) {
     s32 t;
     u32 pad;
     u16 id;
 
     func_8005BF10();
-    func_8005D130(1, D_800EC410.unk812E, 0);
+    Game_Transition_8005D130(1, D_800EC410.unk812E, 0);
     func_8005DE10();
     for (;;) {
         func_80013254(1);
@@ -148,10 +155,10 @@ s32 func_8005BF90(void) {
             case 0:
                 break;
             case 3:
-                func_8005D130(7, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(7, D_800EC410.unk812E, D_800EC410.unk8132);
                 break;
             case 2:
-                func_8005D130(0x1C, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0x1C, D_800EC410.unk812E, D_800EC410.unk8132);
                 break;
             }
             func_8005DF78();
@@ -266,7 +273,7 @@ s32 func_8005BF90(void) {
         }
         func_800962B0();
         func_80095C1C();
-        if (func_80097758() != 0) {
+        if (Stage_IsTimed_80097758() != 0) {
             if (D_800EC410.unk8128 == 0x13) {
                 if (D_800EC410.unk812A != 3) {
                     D_800EC410.unk8128 = 0x14;

@@ -8,7 +8,7 @@ extern u8 D_800B2974[];
 extern u8 D_800BF3B8;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
-extern s32 func_80097758(void);
+extern s32 Stage_IsTimed_80097758(void);
 extern s32 func_8008380C(void);
 extern s32 func_80083860(void);
 extern void func_80083914(s32, void *, s32, s32);
@@ -28,7 +28,7 @@ void func_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
     count = 1;
     if (mode == 0) {
         kind = type;
-        if (D_800B2971 == 0 && func_80097758() != 0) {
+        if (D_800B2971 == 0 && Stage_IsTimed_80097758() != 0) {
             kind = 3;
         }
     } else {
@@ -64,7 +64,7 @@ void func_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
         if (D_800B2970 != 0) {
             D_800B2970--;
         }
-        if (func_80097758() != 0) {
+        if (Stage_IsTimed_80097758() != 0) {
             kind = 3;
             count = 2;
         }

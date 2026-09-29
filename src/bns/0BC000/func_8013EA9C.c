@@ -58,7 +58,7 @@ extern void func_8001418C(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void func_8004BCBC(void);
 extern void func_8006C704(VECTOR *);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 
 void func_8013EA9C(Cam *c) {
     SVECTOR sv;
@@ -115,7 +115,7 @@ void func_8013EA9C(Cam *c) {
     if (D_80142320.unk9 == 0) {
         D_80142320.unkC++;
         if (D_80142320.unkA == 0xFFD3) {
-            func_8005D130(0x1D, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(0x1D, D_800EC410.unk812E, D_800EC410.unk8132);
         } else if (D_80142320.unkA == 0xFFD5) {
             D_800E6A7E = 1;
         } else if (D_80142320.unkA == 0xFFDF) {

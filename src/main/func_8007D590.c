@@ -145,7 +145,7 @@ extern void func_8002B430(void *, s32, s32, s32);
 extern void func_8002E540(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_8005D8C0(void);
 extern void func_8005DF78(void);
 extern s32 func_8007D178(void *, s32);
@@ -521,7 +521,7 @@ void func_8007D590(void) {
             if (D_800E53E0.unk160 & D_800E53E0.unk158 & 0x8A0) {
                 switch (win->items[win->unkF].flags) {
                 case 0x8004:
-                    func_8005D130(7, D_800EC410.unk812E, D_800EC410.unk8132);
+                    Game_Transition_8005D130(7, D_800EC410.unk812E, D_800EC410.unk8132);
                     Sound_PlaySE_800878D0(3);
                     break;
                 case 0x8007:

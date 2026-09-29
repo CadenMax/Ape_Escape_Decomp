@@ -50,7 +50,7 @@ typedef struct Gfx {
 extern u8 D_800B2972;
 extern Fade D_800E0880;
 extern Gfx D_800EC410;
-extern s32 func_80097758(void);
+extern s32 Stage_IsTimed_80097758(void);
 
 void func_800984C8(void) {
     Fade *f;
@@ -68,7 +68,7 @@ void func_800984C8(void) {
     flag = 0;
     if (D_800B2972 != 0) {
         flag = 1;
-    } else if (func_80097758() == 0) {
+    } else if (Stage_IsTimed_80097758() == 0) {
         return;
     }
     if (D_800E0880.unk0 == 0) {

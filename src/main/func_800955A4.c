@@ -11,7 +11,7 @@ extern Unk800EC410 D_800EC410;
 extern s16 D_800B38A0;
 extern s16 D_800B38A2;
 
-extern void func_8005D130(s32 a0, s32 a1, s32 a2);
+extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
 extern void func_80032D58(s32 arg0, s32 arg1, s32 arg2);
 
 s32 func_800955A4(void) {
@@ -31,7 +31,7 @@ s32 func_800955A4(void) {
         }
         break;
     case 4:
-        func_8005D130(0x14, (u16) D_800EC410.unk812E, (u16) D_800EC410.unk8132);
+        Game_Transition_8005D130(0x14, (u16) D_800EC410.unk812E, (u16) D_800EC410.unk8132);
         break;
     }
     return 0;

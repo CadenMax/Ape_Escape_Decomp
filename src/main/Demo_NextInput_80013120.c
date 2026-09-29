@@ -34,7 +34,7 @@ extern s32 D_800A8B38_demoPlaying;
  * D_800A8B38_demoPlaying is set (the title's idle timeout starts a demo, mode
  * 0x24). Feeds the next recorded pad word from D_800A8B30 (at most 0xE0F
  * frames) into the controller buffer D_800E53E0. Returns an exit reason for
- * func_8005D130: 0x22 when a real button is pressed, 0x20 when the recording
+ * Game_Transition_8005D130: 0x22 when a real button is pressed, 0x20 when the recording
  * ends, else 0. */
 s32 Demo_NextInput_80013120(void) {
     u32 idx;

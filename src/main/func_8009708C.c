@@ -23,7 +23,7 @@ extern Unk800DFEC0 D_800DFFE0[];
 extern u8 D_800DF8E0[][8];
 extern u8 D_800DFD70;
 
-extern s32 func_80097758(void);
+extern s32 Stage_IsTimed_80097758(void);
 extern void func_800334E8(void);
 extern s32 func_8009772C(s32);
 extern void func_8005AE18(void);
@@ -39,7 +39,7 @@ s32 func_8009708C(s32 arg0) {
     func_8005AE18();
     func_8005B4A0();
     if (D_800EC410.unk812E == 0x45 && D_800EC410.unk8134 == 6) {
-        if (func_80097758() == 0) {
+        if (Stage_IsTimed_80097758() == 0) {
             D_800DFD70 = D_800EC410.unk816E;
         }
         return 0;
@@ -52,7 +52,7 @@ s32 func_8009708C(s32 arg0) {
         D_800DFEC0[idx].unk0[i] = D_800EC410.unk8174[i];
     }
     if (arg0 == 0x45 && func_8009772C(D_800EC410.unk812C) == D_800EC410.unk812E && D_800EC410.unk8134 == 6) {
-        if (func_80097758() != 0) {
+        if (Stage_IsTimed_80097758() != 0) {
             if (D_800EC410.unk812C == 0x1C) {
                 for (j = 0; j < 8; j++) {
                     D_800DFFE0[0].unk0[j] = D_800DFEC0[0].unk0[j];

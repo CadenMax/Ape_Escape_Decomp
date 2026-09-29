@@ -24,8 +24,8 @@ extern Game D_800EC410;
 extern Vec8 D_800A5FB0;
 extern s32 D_800E3950;
 extern void func_80079ED8(void);
-extern s32 func_80097758(void);
-extern void func_8005D130(s32, s32, s32);
+extern s32 Stage_IsTimed_80097758(void);
+extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_800956E0(s32, s32);
 extern void func_80095324(s32);
 extern void func_8005E45C(s32);
@@ -60,20 +60,20 @@ s32 func_80079B70(void) {
         D_800EC410.unk8138 = 0;
         switch (D_800EC410.unk8134) {
         case 1:
-            if (func_80097758() == 0 && D_800EC410.unk812C != 33) {
-                func_8005D130(0x18, D_800EC410.unk812E, D_800EC410.unk8132);
+            if (Stage_IsTimed_80097758() == 0 && D_800EC410.unk812C != 33) {
+                Game_Transition_8005D130(0x18, D_800EC410.unk812E, D_800EC410.unk8132);
             } else {
-                func_8005D130(0x19, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0x19, D_800EC410.unk812E, D_800EC410.unk8132);
             }
             break;
         case 13:
-            func_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
             func_800956E0(0, 0);
             func_80095324(0);
             func_8005E45C(0);
             return 0;
         default:
-            func_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
             break;
         }
         break;
@@ -84,7 +84,7 @@ s32 func_80079B70(void) {
         }
         D_800EC410.unk813A = 0;
         D_800EC410.unk8138 = 0;
-        func_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
+        Game_Transition_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
         break;
     case 2:
         func_80079ED8();
@@ -116,7 +116,7 @@ s32 func_80079B70(void) {
             func_800125B8();
             func_8002E540(2);
         }
-        func_8005D130(0xD, D_800EC410.unk812E, D_800EC410.unk8132);
+        Game_Transition_8005D130(0xD, D_800EC410.unk812E, D_800EC410.unk8132);
         break;
     }
     return 0;

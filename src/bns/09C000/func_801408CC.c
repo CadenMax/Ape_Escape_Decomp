@@ -25,7 +25,7 @@ extern StructE7940 D_800E7940;
 extern u8 D_800EC410[];
 
 extern void func_8001418C(s32, s32, s32);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 
 s32 func_801408CC(Struct801408CC *arg0) {
     EntryEC410 *e;
@@ -39,7 +39,7 @@ s32 func_801408CC(Struct801408CC *arg0) {
     if (D_800E7940.unk08 >= 0x801) {
         base = D_800EC410;
         e = (EntryEC410 *)(base + 0x8000);
-        func_8005D130(0xA, e->unk12E, e->unk132);
+        Game_Transition_8005D130(0xA, e->unk12E, e->unk132);
         arg0->unk36 = 2;
     }
     return 0;

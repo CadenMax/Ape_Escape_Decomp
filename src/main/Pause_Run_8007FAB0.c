@@ -170,7 +170,7 @@ extern s32 func_8008DF48(u8 *, u16);
 extern void func_80095324(s32);
 extern void func_800956E0(s32, s32);
 extern s32 func_800959A0(s32);
-extern s32 func_80097758(void);
+extern s32 Stage_IsTimed_80097758(void);
 extern void func_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
 extern void func_8009ACD4(MATRIX *, MATRIX *, s16);
 extern void func_800A3800(u8 *, ...);
@@ -185,12 +185,12 @@ static inline u32 mk(u32 a, u32 b) { return a | b; }
  * D_800BF034_pause.state (screens checked in PCSX-Redux, 2026-09-29):
  *   1  ring of four buttons spins in      2  ring idle, pick a button
  *   3  ring spins out, then exits          4  QUIT: "Exit this stage?" Yes / No
- *                                             (+ Retry when func_80097758())
+ *                                             (+ Retry when Stage_IsTimed_80097758())
  *  10  SELECT GADGET (Triangle, or Select from gameplay)
  *  11  STATUS (Circle): stage number and name, best time, monkeys
  *  12  OPTIONS (Cross): vibration, stereo/mono, music, SFX volume
- * Returns 3 for QUIT/Yes and 2 for Retry; the in-game loop func_8005BF90 then
- * calls func_8005D130 with 7 or 0x1C.
+ * Returns 3 for QUIT/Yes and 2 for Retry; the in-game loop Game_InGame_8005BF90 then
+ * calls Game_Transition_8005D130 with 7 or 0x1C.
  * Gadget ids 0-7: Stun Club, Time Net, Monkey Radar, Slingshot, Dash Hoop,
  * Magic Punch, Propeller, RC Car (from D_800B2678_gadgetHelp).
  * D_800F51E0+0x88[4] is the gadget on Triangle / Square / Circle / Cross and
@@ -234,7 +234,7 @@ s32 Pause_Run_8007FAB0(void) {
     D_800F4E70.unk20 |= 0x10;
     func_80095324(1);
     func_800956E0(1, 0);
-    if (func_80097758() == 0) {
+    if (Stage_IsTimed_80097758() == 0) {
         func_800959A0(1);
     }
     func_80081C30(0);
@@ -367,7 +367,7 @@ s32 Pause_Run_8007FAB0(void) {
             func_8008231C(D_800B2768, (0x180 - func_800822C4(D_800B2768)) >> 1, 0x78, 2);
             func_8008231C(D_800B276C, (0x180 - func_800822C4(D_800B276C)) >> 1, 0x8C, 2);
             func_8008231C(D_800B2770, (0x180 - func_800822C4(D_800B2770)) >> 1, 0xA0, 2);
-            if (func_80097758() != 0) {
+            if (Stage_IsTimed_80097758() != 0) {
                 func_8008231C(D_800B2794, (0x180 - func_800822C4(D_800B2794)) >> 1, 0xB4, 2);
             }
             b = D_800E53E0.unk168;
@@ -379,7 +379,7 @@ s32 Pause_Run_8007FAB0(void) {
                     cur++;
                 }
             }
-            if (func_80097758() != 0) {
+            if (Stage_IsTimed_80097758() != 0) {
                 cur = (cur + 3) % 3;
             } else {
                 cur = (cur + 2) & 1;
@@ -398,7 +398,7 @@ s32 Pause_Run_8007FAB0(void) {
             }
             func_800821B0(0xC0, cur * 20 + 0x8C, w);
             p = ((volatile Gfx *)&D_800EC410)->prim;
-            func_80081FAC(0x5C, 0x50, 0xC0, func_80097758() ? 0x80 : 0x70);
+            func_80081FAC(0x5C, 0x50, 0xC0, Stage_IsTimed_80097758() ? 0x80 : 0x70);
             func_80081DE8();
             p = D_800EC410.prim;
             if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x8F0) {
@@ -682,7 +682,7 @@ s32 Pause_Run_8007FAB0(void) {
             break;
         }
         D_800EC410.prim = p;
-        if (func_80097758() != 0) {
+        if (Stage_IsTimed_80097758() != 0) {
             s32 k;
             func_8005FCC4(0x90, 0x20, D_800EC410.unk8148);
             func_8005F9A8(0xA0, 0x20, D_800EC410.unk8148);
@@ -704,7 +704,7 @@ s32 Pause_Run_8007FAB0(void) {
             func_8005F62C(0x14, 0xD0);
             func_8005F7A0(0x34, 0xD8, -1);
             func_8005F8AC(0x4C, 0xD8, D_800EC410.unk8144 - 1);
-            if (func_80097758() == 0) {
+            if (Stage_IsTimed_80097758() == 0) {
                 D_800F4E70.unk0 = 0x51;
                 func_8005FDA0();
             }

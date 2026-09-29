@@ -137,7 +137,7 @@ extern void func_8004B530(void);
 extern void func_80032AFC(s32);
 extern void func_80048450(void);
 extern void func_8006B450(s16, s16, s16);
-extern void func_8005D130(s32, s32, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
 extern s32 func_80097B40(void);
 extern void func_80095324(s32);
 extern void func_8008C144(void *);
@@ -349,12 +349,12 @@ void func_8007B3D4(s32 arg0) {
         default:
             D_800EC410.unk8100 = 0;
             if (D_800EC410.unk812C == 0x20) {
-                func_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
                 D_800EC410.unk8158 = arg0;
             } else if (func_80097B40() != 0) {
-                func_8005D130(0x12, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0x12, D_800EC410.unk812E, D_800EC410.unk8132);
             } else {
-                func_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
                 func_80095324(0);
                 D_800EC410.unk8158 = arg0;
             }
