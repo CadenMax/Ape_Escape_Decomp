@@ -336,14 +336,14 @@ extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern void func_8006BFE4(void);
 extern s32 func_80079858(s32, s32, s32);
-extern void func_8005E720(s32);
+extern void Player_Damage_8005E720(s32);
 extern void func_80066CF0(void *, void *, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_80014824(void *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_80067A7C(void);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_8006BF70(void);
 extern void func_80066B3C(s32);
 extern s32 func_800669FC(s32);
@@ -680,7 +680,7 @@ L613A4:
             D_800F4E70.unk18 = t;
             D_800F4E70.unk1A = 1;
             if (t <= 0) {
-                func_8005E720(5);
+                Player_Damage_8005E720(5);
             }
         }
     }
@@ -944,7 +944,7 @@ L613A4:
                 if ((sc->unk58 & 0xA) && D_800F5290.unk14 == 0) {
                     D_800F5290.unk14 = 0x1E;
                 } else {
-                    func_8001418C(1, 0x4A, 2);
+                    Pad_Vibrate_8001418C(1, 0x4A, 2);
                 }
             } else {
                 D_800EC2A0_player.unk120 = D_800EC2A0_player.unk80.vx * 21;
@@ -955,7 +955,7 @@ L613A4:
                 St5290 *r = &D_800F5290;
                 s32 t = r->unk14;
                 if (t > 0) {
-                    func_8001418C(1, t * 8, 1);
+                    Pad_Vibrate_8001418C(1, t * 8, 1);
                     if (t == 0x1C) {
                         Sound_PlaySE_800878D0(0x3E);
                     }
@@ -1015,9 +1015,9 @@ L613A4:
                     if (s2 < 4 && D_800EC2A0_player.unk5E != 0x4D) {
                         Player_SetState_80064268(0x4D);
                         func_8006C348(s2);
-                        func_8001418C(1, 0x96, 0xC);
+                        Pad_Vibrate_8001418C(1, 0x96, 0xC);
                         D_800EC2A0_player.unkF1 = 0xF;
-                        func_8005E720(1);
+                        Player_Damage_8005E720(1);
                         if (D_800E6990.unk32 == 1) {
                             func_80048450();
                         }
@@ -1037,7 +1037,7 @@ L613A4:
                         }
                     }
                 } else {
-                    func_8005E720(5);
+                    Player_Damage_8005E720(5);
                     Player_SetState_80064268(0x2D);
                     func_800689CC(10);
                     if (D_800EC2A0_player.unkF2 == 4) {
@@ -1268,10 +1268,10 @@ L62CC8:
     }
     if (D_800EC2A0_player.unkF2 == 0) {
         if (D_800F51E0_gadgets.unk4C && D_800F51E0_gadgets.unk4C->unk2C) {
-            func_8001418C(0, 1, 1);
+            Pad_Vibrate_8001418C(0, 1, 1);
         }
         if (D_800F51E0_gadgets.unk50 && D_800F51E0_gadgets.unk50->unk2C) {
-            func_8001418C(0, 1, 1);
+            Pad_Vibrate_8001418C(0, 1, 1);
         }
         D_800F51E0_gadgets.unk4C = 0;
         D_800F51E0_gadgets.unk50 = 0;

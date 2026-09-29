@@ -25,7 +25,7 @@ extern s16 D_800B221C;
 extern s16 D_800B221E;
 extern u32 D_800E5480;
 
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern s32 func_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 
@@ -55,7 +55,7 @@ play:
         D_800B21B4.unk2 = 1;
     }
     if (D_800B221C > 0) {
-        func_8001418C(1, D_800B221C, D_800B221E);
+        Pad_Vibrate_8001418C(1, D_800B221C, D_800B221E);
     }
     return 0;
 }

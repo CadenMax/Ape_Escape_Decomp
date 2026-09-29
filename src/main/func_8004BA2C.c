@@ -21,7 +21,7 @@ typedef struct StructEC410 {
 } StructEC410;
 
 extern void func_80069918(s32 arg0, Vec3sA *arg1);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern s32 func_8004BB88(s32, s32, s32);
 
@@ -42,7 +42,7 @@ void func_8004BA2C(s32 arg0) {
         break;
     case 3:
         func_80069918(0x119, &D_800B4E48);
-        func_8001418C(1, 0xB4, 9);
+        Pad_Vibrate_8001418C(1, 0xB4, 9);
         break;
     case 4:
         D_800AF211 = 1;

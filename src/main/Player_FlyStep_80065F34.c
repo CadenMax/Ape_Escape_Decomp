@@ -28,7 +28,7 @@ extern Struct800EC0D0 D_800EC0D0_kakeruParams;
 extern Struct800EC2A0 D_800EC2A0_player;
 extern Struct800E53E0 D_800E53E0;
 
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 
 // One frame of flying ("tobu"): for the first flyT frames the vertical velocity
 // (player +0x124) rises by tobup, then falls by tobdm, capped at toblt (tighter
@@ -38,7 +38,7 @@ void Player_FlyStep_80065F34(void) {
 
     if ((s16) D_800EC2A0_player.unk100++ < D_800EC0D0_kakeruParams.flyT) {
         D_800EC2A0_player.unk124 += D_800EC0D0_kakeruParams.tobup << 7;
-        func_8001418C(1, 0x8C, 5);
+        Pad_Vibrate_8001418C(1, 0x8C, 5);
     } else {
         temp = 0;
         D_800EC2A0_player.unk124 += D_800EC0D0_kakeruParams.tobdm << 7;
@@ -48,6 +48,6 @@ void Player_FlyStep_80065F34(void) {
         if (temp < D_800EC2A0_player.unk124) {
             D_800EC2A0_player.unk124 = temp;
         }
-        func_8001418C(1, 0x50, 5);
+        Pad_Vibrate_8001418C(1, 0x50, 5);
     }
 }

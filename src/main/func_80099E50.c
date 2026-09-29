@@ -80,7 +80,7 @@ extern void func_800180D8(void *, s32, void *);
 extern void Sound_StopSE_80088144(s32, s16);
 extern s16 func_800879B8(s32, s32);
 extern void func_80087D00(s32, s16, s32);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern s32 func_8009A25C(s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -135,7 +135,7 @@ void func_80099E50(void) {
                 D_800F51E0_gadgets.unk16 = func_800879B8(0, 0x26);
             } else {
                 func_80087D00(0x26, D_800F51E0_gadgets.unk16, n * 80 + 0x1000);
-                func_8001418C(1, n * 4 + 0x28, 2);
+                Pad_Vibrate_8001418C(1, n * 4 + 0x28, 2);
             }
         } else {
             func_80020A40(&D_800EC230, ((D_800EC410.unk0 & 0x1F) << 8) | 0x20, 0, 6, 0x202020);

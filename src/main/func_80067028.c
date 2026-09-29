@@ -94,8 +94,8 @@ extern void func_80048768(void);
 extern void func_8004B530(void);
 extern void func_80048450(void);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8001418C(s32, s32, s32);
-extern void func_8005E720(s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
+extern void Player_Damage_8005E720(s32);
 extern void func_800663B8(void);
 extern void func_80066494(void);
 extern void func_80066078(void);
@@ -212,15 +212,15 @@ s32 func_80067028(void) {
     case 0x600:
         Player_SetState_80064268(0x2F);
         Sound_PlaySE_800878D0(0x4A);
-        func_8001418C(0, 1, 5);
+        Pad_Vibrate_8001418C(0, 1, 5);
         goto r2;
     case 0xA00:
         if ((c->unk70 & 0xF0) == 0xD0 || c->unk5E == 0x4C) {
             return 1;
         }
         c->unkFE = 0x3C;
-        func_8005E720(1);
-        func_8001418C(1, 0xF0, 5);
+        Player_Damage_8005E720(1);
+        Pad_Vibrate_8001418C(1, 0xF0, 5);
         switch (D_800EC410.unk8158) {
         case 6:
             if (c->unkE8 <= 0) {
@@ -251,7 +251,7 @@ s32 func_80067028(void) {
     }
     c = &D_800EC2A0_player;
     if (c->unkF0 == 0) {
-        func_8005E720(s6 & 0xF);
+        Player_Damage_8005E720(s6 & 0xF);
     }
     if ((k = c->unk5E) < 0x1D) {
         if (k >= 0x1B) {
@@ -408,7 +408,7 @@ s32 func_80067028(void) {
 call:
     func_800689CC(code);
 end:
-    func_8001418C(1, 0xF0, 5);
+    Pad_Vibrate_8001418C(1, 0xF0, 5);
     func_80048A20(0);
 r2:
     return 1;

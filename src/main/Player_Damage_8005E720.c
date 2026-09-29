@@ -39,7 +39,10 @@ extern Struct800F4E70 D_800F4E70;
 
 extern void func_8005E45C(s32);
 
-void func_8005E720(s32 arg0) {
+// Takes `arg0` cookies from Spike (the halfword D_800EC388). Traced on an enemy hit
+// in PCSX-Redux (docs/function-identification.md), and PlayerAct_Land calls it
+// with 1 for fall damage.
+void Player_Damage_8005E720(s32 arg0) {
     s32 temp;
 
     if ((arg0 != 0) && (D_800EC410.unk812C != 0x20) && (D_800EC410.unk812C != 0x1F)) {

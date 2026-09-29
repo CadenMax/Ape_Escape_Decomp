@@ -64,7 +64,7 @@ extern void func_80015524(MainStruct *, s32);
 extern void func_80016A80(MainStruct *);
 extern void func_80017CF4(UnkEC410Entry *, s32 *, MainStruct *);
 extern void func_8007BD98(void);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_800689CC(s32);
 extern void func_8004BCBC(void);
 extern void func_8006C704(void *);
@@ -84,10 +84,10 @@ void func_8007C300(void) {
     func_8007BD98();
     if (D_800F5234 >= 13) {
         if ((D_800F5234 % 5) == 0) {
-            func_8001418C(1, 0xC8, 3);
+            Pad_Vibrate_8001418C(1, 0xC8, 3);
         }
     } else if (D_800F5234 >= 4) {
-        func_8001418C(0, 1, 1);
+        Pad_Vibrate_8001418C(0, 1, 1);
     }
     switch (D_800F5234) {
     case 0x26:

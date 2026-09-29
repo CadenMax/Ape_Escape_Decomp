@@ -52,7 +52,7 @@ extern void func_80084C18(Obj *, void *, SVECTOR *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80069918(s32, void *);
 extern void func_80084D48(Obj *, s32, s32, s32);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_80048A20(s32);
 extern void func_8006EDD8(void *, s32, s32, s32);
 extern void func_80084C44(Obj *, s32);
@@ -116,21 +116,21 @@ s32 func_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
             o->unk2A = 0xD04;
             o->unk2C = 0x201;
             func_80084D48(o, 0x111, 0x5F, 0x22);
-            func_8001418C(1, 0x6E, 4);
+            Pad_Vibrate_8001418C(1, 0x6E, 4);
             break;
         default:
         case 1:
             o->unk2A = 0xD02;
             o->unk2C = 0x201;
             func_80084D48(o, 0x111, 0x5F, 0x22);
-            func_8001418C(1, 0x6E, 4);
+            Pad_Vibrate_8001418C(1, 0x6E, 4);
             break;
         case 5:
             o->unk2A = 0x836;
             o->unk2C = 0x203;
             Sound_PlaySE_800878D0(0x77);
             func_80048A20(0);
-            func_8001418C(1, 0xF0, 5);
+            Pad_Vibrate_8001418C(1, 0xF0, 5);
             func_80084D48(o, 4, 0x79, 0x79);
             func_80084C88(o, 0x1E);
             o->unk1E -= 0x20;
@@ -139,7 +139,7 @@ s32 func_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
             o->unk2A = 0xE36;
             o->unk2C = 0x203;
             func_80084D48(o, 4, 0x79, 0x79);
-            func_8001418C(1, 0x6E, 4);
+            Pad_Vibrate_8001418C(1, 0x6E, 4);
             break;
         case 3:
             o->unk2A = 0xF24;
@@ -149,7 +149,7 @@ s32 func_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
                 o->unk1E = -0x3C;
                 func_80084C88(o, 0x5A);
             }
-            func_8001418C(1, 0x6E, 4);
+            Pad_Vibrate_8001418C(1, 0x6E, 4);
             break;
         case 6:
             o->unk2A = 0xE36;

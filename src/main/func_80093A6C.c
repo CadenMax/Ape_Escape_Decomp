@@ -70,7 +70,7 @@ extern UnkEC410 D_800EC410;
 extern Unk4E24 *D_800B4E24;
 extern Cam D_800EC2A0_player;
 
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80066F94(void);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -102,7 +102,7 @@ s32 func_80093A6C(Node *arg0) {
             }
             arg0->unk8 = 0x300;
             arg0->unkA = 0;
-            func_8001418C(0, 1, 5);
+            Pad_Vibrate_8001418C(0, 1, 5);
             lvl = D_800EC410.unk812E;
             if (lvl == 7) {
                 Sound_PlaySE_800878D0(0xB5);
@@ -142,7 +142,7 @@ s32 func_80093A6C(Node *arg0) {
         }
         arg0->unk8 = 0x300;
         arg0->unkA = 0;
-        func_8001418C(0, 1, 5);
+        Pad_Vibrate_8001418C(0, 1, 5);
         c2 = &D_800EC2A0_player;
         sp10.vx = c2->unk24 + c2->unk30 - item->unk0;
         sp10.vy = 0;

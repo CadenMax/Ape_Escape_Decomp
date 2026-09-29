@@ -41,7 +41,7 @@ extern Blob D_800EC410;
 extern Node32 *D_800B4E24;
 
 extern void func_80048A20(s32);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_8006AAC0(Entity *, s32, s32);
 
 s32 func_8013FA8C(Pair *arg0) {
@@ -74,7 +74,7 @@ s32 func_8013FA8C(Pair *arg0) {
 
         arg0->unk02 = 1;
         func_80048A20(0);
-        func_8001418C(0, 1, 3);
+        Pad_Vibrate_8001418C(0, 1, 3);
 
         a->unk18 |= 0x8000;
         if (a->unk0E >= 0) {

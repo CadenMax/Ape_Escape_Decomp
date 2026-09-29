@@ -101,7 +101,7 @@ extern void func_8007CD6C(s32);
 extern void func_80069918(s32, SVECTOR *);
 extern void Player_SetState_80064268(s32);
 extern void func_80087C7C(s32, s32, s32, s32);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern Obj *func_80072280(void);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
@@ -272,7 +272,7 @@ void func_800987C0(void) {
             if (cs > 0x78) {
                 cs = 0x78;
             }
-            func_8001418C(1, cs, 2);
+            Pad_Vibrate_8001418C(1, cs, 2);
         }
         g = &D_800F51E0_gadgets;
         g->unk8 = e;

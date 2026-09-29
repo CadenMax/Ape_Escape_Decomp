@@ -54,7 +54,7 @@ extern void func_80069918(s32, SVECTOR *);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void func_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void func_8004BCBC(void);
 extern void func_8006C704(VECTOR *);
@@ -94,7 +94,7 @@ void func_8013EA9C(Cam *c) {
         c->unkE = (c->unkE * 7 + c->unk16) / 8;
     }
     if (D_80142320.unkC < 0x32 && D_80142320.unkA % 5 == 4) {
-        func_8001418C(1, 0xC8, 3);
+        Pad_Vibrate_8001418C(1, 0xC8, 3);
     }
     if (--D_80142320.unkA == 0) {
         D_80142320.unkA = 16;

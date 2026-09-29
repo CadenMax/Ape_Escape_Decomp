@@ -80,7 +80,7 @@ extern s32 D_800F4EF4;
 extern MATRIX D_800F4810;
 
 extern void Player_SetState_80064268(s32);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007CD6C(s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -169,7 +169,7 @@ void func_8007A574(void) {
             snd = 0x1C;
             pb->unk4 = 0x400;
             pb->unk8 = 2;
-            func_8001418C(1, 0xC8, 4);
+            Pad_Vibrate_8001418C(1, 0xC8, 4);
         }
         pb->unk14 = 0;
     }
@@ -179,7 +179,7 @@ void func_8007A574(void) {
             snd = 0x1C;
             pc->unk4 = 0x400;
             pc->unk8 = 2;
-            func_8001418C(1, 0xC8, 4);
+            Pad_Vibrate_8001418C(1, 0xC8, 4);
         }
         pc->unk18 = 0;
     }

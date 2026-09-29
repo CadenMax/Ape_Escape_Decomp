@@ -34,7 +34,7 @@ typedef struct {
 extern StructEC410 D_800EC410;
 extern Elem *D_800B4E24;
 
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_80048A20(s32 arg0);
 extern void func_80015CE8(void *arg0, s32 arg1);
 extern void func_8006AAC0(Obj *arg0, s16 arg1, s32 arg2);
@@ -63,7 +63,7 @@ s32 func_800914CC(Arg *arg0) {
             if (idx >= 8 || (v = arg0->unk8[idx]) < 0) {
                 arg0->unk2 = 1;
                 obj->unk18 |= 0x8000;
-                func_8001418C(0, 1, 3);
+                Pad_Vibrate_8001418C(0, 1, 3);
                 if (obj->unkE >= 0) {
                     D_800B4E24[obj->unkE].unk16 = 0;
                     if (D_800EC410.unk812E == 0x1D) {

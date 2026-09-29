@@ -64,7 +64,7 @@ extern s16 func_80088590(s32, s32);
 extern void func_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 
 s32 func_80140430(Obj *o) {
     Node *cur;
@@ -160,7 +160,7 @@ s32 func_80140430(Obj *o) {
         D_800E7940.unk8 = 0;
     }
     if (D_80142C3C > 0 && D_800EC410.unk8158 == 2) {
-        func_8001418C(1, D_80142C3C, D_80142C3E);
+        Pad_Vibrate_8001418C(1, D_80142C3C, D_80142C3E);
     }
     if (o->unk36 != 4) {
         D_800EC2D4 = 0;

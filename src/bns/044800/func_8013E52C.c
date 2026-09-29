@@ -38,7 +38,7 @@ typedef struct UnkEnt {
 extern Ctx D_800EC410;
 extern UnkEnt *D_800B4E24;
 extern void func_80048A20(s32);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 
 s32 func_8013E52C(UnkArg *arg0) {
     Thing *a = &D_800EC410.unk8214[arg0->unk4];
@@ -48,7 +48,7 @@ s32 func_8013E52C(UnkArg *arg0) {
     case 0:
         if (a->unk1E >= 0 || b->unk1E >= 0) {
             func_80048A20(0);
-            func_8001418C(0, 1, 3);
+            Pad_Vibrate_8001418C(0, 1, 3);
             arg0->unk2 = 1;
             arg0->unk6 = 0;
         }
@@ -63,7 +63,7 @@ s32 func_8013E52C(UnkArg *arg0) {
     case 2:
         if (a->unk1E >= 0 || b->unk1E >= 0) {
             func_80048A20(0);
-            func_8001418C(0, 1, 3);
+            Pad_Vibrate_8001418C(0, 1, 3);
             arg0->unk2 = 3;
         }
         break;

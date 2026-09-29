@@ -17,7 +17,10 @@ extern Struct800EC410 D_800EC410;
 extern Struct800E53E0 D_800E53E0;
 extern s32 func_8002B54C(s32);
 
-void func_8001418C(s32 arg0, s32 arg1, s32 arg2) {
+// Controller vibration: (motor, power, frames). The title's debug OPTION MENU
+// "Vibration TEST" calls it with motor 1 and the power it prints as "VibPow";
+// motor 0 is the small on/off motor.
+void Pad_Vibrate_8001418C(s32 arg0, s32 arg1, s32 arg2) {
     if (D_800EC410.unk8140 != 0) {
         if (func_8002B54C(0) == 6) {
             switch (arg0) {

@@ -45,7 +45,7 @@ extern char D_80137808[];
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80087D3C(s32);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_8008CD40(s32, s32);
 extern void func_8008CCDC(char *, ...);
 extern void func_8005EF58(void);
@@ -103,12 +103,12 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
         break;
     case 3:
         if (D_800E53E0.stick[D_800E53E0.unk170].unk3 >= 0x29) {
-            func_8001418C(0, 1, 2);
+            Pad_Vibrate_8001418C(0, 1, 2);
         }
         if (D_800EC410.unk8140 != 0) {
             s = D_800E53E0.stick[D_800E53E0.unk170].unk1;
             if (s >= 11) {
-                func_8001418C(1, s * 2, 2);
+                Pad_Vibrate_8001418C(1, s * 2, 2);
                 func_8008CD40(200, 200);
                 func_8008CCDC(D_80137778, s * 2);
             }

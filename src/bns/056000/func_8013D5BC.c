@@ -37,7 +37,7 @@ extern u8 D_800B1DB0[];
 extern s32 func_8013D3B4(Thing *);
 extern void func_8005838C(Thing *, SVECTOR *, s32, s32);
 extern void func_800553EC(Thing *, s32);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80070310(SVECTOR *, u8 *);
 extern void func_80069918(int, SVECTOR *);
@@ -57,7 +57,7 @@ void func_8013D5BC(Thing *e) {
     pos.vz = e->unk2C;
     func_8005838C(e, &pos, 0x12C, 0x204);
     func_800553EC(e, 2);
-    func_8001418C(1, 0xF0, 5);
+    Pad_Vibrate_8001418C(1, 0xF0, 5);
     Sound_PlaySE_800878D0(0x80);
     Sound_PlaySE_800878D0(0x79);
     for (i = 0; i < 0x20; i++) {

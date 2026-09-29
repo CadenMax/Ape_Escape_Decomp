@@ -69,7 +69,7 @@ extern void func_80069918(s32 arg0, void *arg1);
 extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void func_80011F6C(s32);
 extern void func_8009954C(void);
-extern void func_8005E720(s32);
+extern void Player_Damage_8005E720(s32);
 
 s32 func_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
     ScratchB *spB = (ScratchB *)0x1F8003F0;
@@ -109,7 +109,7 @@ s32 func_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
                 D_800EC2A0_player.unk5E != 0x2D && var_a1 != 0x24 && var_a1 != 0x25 &&
                 D_800EC410.unk812E != 0x44) {
                 if (D_800EC410.unk812C != 0x20) {
-                    func_8005E720(5);
+                    Player_Damage_8005E720(5);
                 } else {
                     Player_SetState_80064268(0x22);
                     if (D_800EC410.unk0 & 1) {

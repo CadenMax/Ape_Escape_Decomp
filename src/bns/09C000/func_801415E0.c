@@ -57,9 +57,9 @@ extern s16 D_801434D0;
 extern Ent *D_800B4E24;
 
 extern s32 func_8005DCA8(Glob *);
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_80048A20(s32);
-extern void func_8005E720(s32);
+extern void Player_Damage_8005E720(s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_80011F6C(s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
@@ -74,9 +74,9 @@ s32 func_801415E0(Arg *arg0) {
     switch (arg0->unk2) {
     case 0:
         if ((obj->unk32 == arg0->unk8) && (D_800E7948 >= -0xFF) && (func_8005DCA8(&D_800EC410) != 0)) {
-            func_8001418C(0, 1, 3);
+            Pad_Vibrate_8001418C(0, 1, 3);
             func_80048A20(1);
-            func_8005E720(1);
+            Player_Damage_8005E720(1);
             if (D_800EC388 <= 0) {
                 arg0->unk2 = 1;
                 arg0->unk6 = 0;

@@ -8,10 +8,10 @@ typedef struct {
 } Struct_800EC2A0;
 
 extern Struct_800EC2A0 D_800EC2A0_player;
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 
 void func_80065EFC(void) {
     D_800EC2A0_player.unk100 = 0;
     D_800EC2A0_player.unk124 = 0;
-    func_8001418C(1, 0xFF, 0x14);
+    Pad_Vibrate_8001418C(1, 0xFF, 0x14);
 }

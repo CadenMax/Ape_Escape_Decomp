@@ -24,14 +24,14 @@ typedef struct EntryEC410 {
 extern StructE7940 D_800E7940;
 extern u8 D_800EC410[];
 
-extern void func_8001418C(s32, s32, s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
 s32 func_801408CC(Struct801408CC *arg0) {
     EntryEC410 *e;
     u8 *base;
 
-    func_8001418C(0, 1, 2);
+    Pad_Vibrate_8001418C(0, 1, 2);
     D_800E7940.unk14 += 0x10;
     D_800E7940.unk08 += D_800E7940.unk14;
     D_800E7940.unk00 += D_800E7940.unk0C / 2;
