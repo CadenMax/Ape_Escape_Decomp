@@ -6,9 +6,13 @@ typedef struct StageInfo {
 } StageInfo;
 
 extern s32 Level_FirstRoom_8009772C(s32);
-extern s32 func_800849D4(s32);
+extern s32 Save_RoomCoinTaken_800849D4(s32);
 
-s32 func_80098090(s32 arg0) {
+// Coins collected in level `arg0`: the level's rooms (first room +
+// room count from the per-level table at 0x80102400) that pass
+// Save_RoomCoinTaken. Levels 0x18..0x1D (Specter Land) count together.
+// LevelSelect_AllCoins compares this with the level's coin total.
+s32 Save_LevelCoins_80098090(s32 arg0) {
     StageInfo *tbl;
     s32 start;
     s32 total;
@@ -29,7 +33,7 @@ s32 func_80098090(s32 arg0) {
         count = 0;
     }
     for (i = start; i < start + total; i++) {
-        if (func_800849D4(i) != 0) {
+        if (Save_RoomCoinTaken_800849D4(i) != 0) {
             count++;
         }
     }

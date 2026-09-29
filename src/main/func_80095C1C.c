@@ -32,7 +32,7 @@ extern u16 D_800DFC30[];
 extern s32 D_800DFE90;
 extern s32 D_800DFE00[];
 extern u8 D_800DF8E0[];
-extern u8 D_800DFD30[];
+extern u8 D_800DFD30_levelStatus[];
 extern u8 D_800DFD58[];
 extern s32 D_800DFE98[];
 extern s32 D_800DFE8C;
@@ -70,7 +70,7 @@ s32 func_80095C1C(void) {
         D_800E00D8.unk2F4[i] = src[i];
     }
     for (i = 0; i < 0x20; i++) {
-        D_800E00D8.unk28[i] = D_800DFD30[i];
+        D_800E00D8.unk28[i] = D_800DFD30_levelStatus[i];
         D_800E00D8.unk48[i] = D_800DFD58[i];
     }
     for (i = 0; i < 8; i++) {

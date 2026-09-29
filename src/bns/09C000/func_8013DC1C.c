@@ -17,7 +17,7 @@ typedef struct Actor {
 
 extern u16 D_800EC410[];
 
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern s32 func_8005BB7C(s32);
 extern void func_80051EB8(Actor *, s32);
 extern void func_8005698C(Actor *);
@@ -31,7 +31,7 @@ void func_8013DC1C(Actor *self) {
         self->unk5C = *self->unk88;
         self->unkE0 |= 8;
     }
-    if ((func_8009648C(5) >= 5) ||
+    if ((Save_ProgressByte_8009648C(5) >= 5) ||
         ((func_8005BB7C(6) >= 5) && (D_800EC410[0x4097] == 0x4C))) {
         func_80051EB8(self, 0);
     } else {

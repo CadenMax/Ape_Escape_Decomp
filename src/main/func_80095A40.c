@@ -19,7 +19,7 @@ typedef struct {
 
 extern UnkE00D8 D_800E00D8;
 extern u8 D_800DF8E0[][8];
-extern u8 D_800DFD30[];
+extern u8 D_800DFD30_levelStatus[];
 extern u8 D_800DFD58[];
 extern s32 D_800DFE00[];
 extern s32 D_800DFD80[];
@@ -47,7 +47,7 @@ s32 func_80095A40(void) {
         }
     }
     for (i = 0; i < 0x23; i++) {
-        D_800DFD30[i] = 0;
+        D_800DFD30_levelStatus[i] = 0;
         D_800DFD58[i] = 0;
         D_800DFE00[i] = -1;
     }

@@ -38,7 +38,7 @@ extern GameState D_800EC410;
 extern Entry *D_800AF948[];
 
 extern s32 func_8009640C(s16);
-extern s16 func_8009648C(s16);
+extern s16 Save_ProgressByte_8009648C(s16);
 
 s32 func_8005B338(void) {
     Entry *e;
@@ -61,7 +61,7 @@ s32 func_8005B338(void) {
                         o->unk8 = 1;
                     break;
                 case 0x32:
-                    o->unk8 = func_8009648C(o->unkA);
+                    o->unk8 = Save_ProgressByte_8009648C(o->unkA);
                     break;
                 }
             }

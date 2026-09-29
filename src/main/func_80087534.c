@@ -23,7 +23,7 @@ extern Struct800EC410 D_800EC410;
 extern s32 D_800E3974;
 
 extern s32 func_800874E4(void);
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern void func_800A2508(s16, s16);
 extern void func_800A2BAC(s16);
 extern void func_800A2F1C(s16, s16, s16);
@@ -39,7 +39,7 @@ s32 func_80087534(void) {
         return 0;
     }
     if (func_800874E4() != 0) {
-        if (D_800E3974 == 0x46 && func_8009648C(8) == 5) {
+        if (D_800E3974 == 0x46 && Save_ProgressByte_8009648C(8) == 5) {
             func_800A2F1C(p->unk6, 0x5A, p->unkE / 3);
         } else {
             func_800A2F1C(D_800BF730_sound.unk6, 0x5A, D_800BF730_sound.unkE);

@@ -119,7 +119,7 @@ extern void func_80028CE0(void *);
 extern void Cd_Manage_800125B8(void);
 extern void func_8001231C(void);
 extern void func_800870A8(s32);
-extern s32 func_80096590(s32);
+extern s32 Save_RaceFlags_80096590(s32);
 extern s32 func_80096648(s32);
 
 // Stage results (modes 0xC, 0x14, 0x19; module bns.01D800). Identified from
@@ -255,7 +255,7 @@ s32 Results_Main_80136208(void) {
         }
         switch (D_800EC410.unk812C) {
         case 6:
-            if (func_80096590(0x13) & 1) {
+            if (Save_RaceFlags_80096590(0x13) & 1) {
                 return 0;
             }
             D_800EC410.unk812E = 0x13;
@@ -264,7 +264,7 @@ s32 Results_Main_80136208(void) {
             D_800EC410.unk82D5 = 0;
             break;
         case 13:
-            if (func_80096590(0x24) & 1) {
+            if (Save_RaceFlags_80096590(0x24) & 1) {
                 return 0;
             }
             D_800EC410.unk812E = 0x24;

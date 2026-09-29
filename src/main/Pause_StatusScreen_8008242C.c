@@ -46,10 +46,10 @@ extern u8 D_800B279C[];
 extern u8 D_800B27BC[];
 extern u8 D_800F4518[];
 
-extern s32 func_80096660(s32);
+extern s32 Save_LevelStatus_80096660(s32);
 extern void func_800829C0(s32, s32);
-extern s32 func_80096590(s32);
-extern s32 func_80098090(s32);
+extern s32 Save_RaceFlags_80096590(s32);
+extern s32 Save_LevelCoins_80098090(s32);
 extern void func_8008231C(u8 *, s32, s32, s32);
 extern void func_80081FAC(s32, s32, s32, s32);
 extern s32 func_800822C4(u8 *);
@@ -96,7 +96,7 @@ void Pause_StatusScreen_8008242C(void) {
             sp->v0 = v;
             sp->clut = 0x3A3F;
         } else {
-            if (i >= D_800EC410.unk8190 && (func_80096660(D_800EC410.unk812C) <= 0 || D_800EC410.unk8136 == 2)) {
+            if (i >= D_800EC410.unk8190 && (Save_LevelStatus_80096660(D_800EC410.unk812C) <= 0 || D_800EC410.unk8136 == 2)) {
                 *(u32 *)&sp->r0 = 0x101010;
                 ((u8 *)sp)[3] = 4;
                 sp->code = 0x64;
@@ -125,14 +125,14 @@ void Pause_StatusScreen_8008242C(void) {
     switch (D_800EC410.unk812C) {
     case 7:
         b = 5;
-        a = (func_80096590(0x13) & 0x10) ? b : 0;
+        a = (Save_RaceFlags_80096590(0x13) & 0x10) ? b : 0;
         break;
     case 0xE:
         b = 5;
-        a = (func_80096590(0x24) & 0x10) ? b : 0;
+        a = (Save_RaceFlags_80096590(0x24) & 0x10) ? b : 0;
         break;
     default:
-        a = func_80098090(D_800EC410.unk812C);
+        a = Save_LevelCoins_80098090(D_800EC410.unk812C);
         b = D_800EC410.unk8192;
         break;
     }

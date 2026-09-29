@@ -5,22 +5,22 @@ extern u32 D_800EC410;
 extern State D_80137010;
 extern Entry D_80136E4C[];
 extern u16 D_80136E3C;
-extern s32 func_80096660(s32);
-extern s32 func_8009648C(s32);
+extern s32 Save_LevelStatus_80096660(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 void func_80136C94(void) {
     s32 index = D_800EC410 % 14;
     switch (index) {
     case 0: case 1: case 2:
-        if (func_80096660(0x11) > 0 && func_8009648C(4) != 5) index += 6;
+        if (Save_LevelStatus_80096660(0x11) > 0 && Save_ProgressByte_8009648C(4) != 5) index += 6;
         break;
     case 3: case 4: case 5:
-        if (func_80096660(0x11) > 0 && func_8009648C(5) != 5) index += 3;
+        if (Save_LevelStatus_80096660(0x11) > 0 && Save_ProgressByte_8009648C(5) != 5) index += 3;
         break;
     case 9: case 10:
-        if (func_8009648C(8) == 5) index -= 2;
+        if (Save_ProgressByte_8009648C(8) == 5) index -= 2;
         break;
     case 11: case 12: case 13:
-        if (func_8009648C(0xC) == 5) index -= 5;
+        if (Save_ProgressByte_8009648C(0xC) == 5) index -= 5;
         break;
     case 6: case 7: case 8: break;
     }

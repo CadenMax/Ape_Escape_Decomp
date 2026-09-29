@@ -24,7 +24,7 @@ typedef struct Blah {
 extern Blah D_800EC410;
 extern s16 D_800EC2F8;
 
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern void func_8007B3D4(s32);
 
 s32 func_80142FB8(Actor *arg0) {
@@ -32,7 +32,7 @@ s32 func_80142FB8(Actor *arg0) {
     s16 state;
     Obj *obj;
 
-    if (func_8009648C(3) == 5) {
+    if (Save_ProgressByte_8009648C(3) == 5) {
         return 0;
     }
     idx = arg0->unk4;

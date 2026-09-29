@@ -48,7 +48,7 @@ extern Actor D_80142338[];
 extern Start D_80141CC0;
 extern State D_80142320;
 
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern void func_8013D000(s32, Actor *, u8 *);
 extern void func_8013F3A4(Actor *, s32);
 extern void Collision_Set_80071EA4(s32, s32 *, Actor *);
@@ -64,7 +64,7 @@ void func_8013DA10(void) {
     Actor *p;
 
     D_800E6A7E = 0;
-    if (func_8009648C(0xC) == 5) {
+    if (Save_ProgressByte_8009648C(0xC) == 5) {
         D_800AF920 = 1;
         return;
     }

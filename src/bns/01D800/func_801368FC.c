@@ -154,7 +154,7 @@ extern void Ground_SetData_800433A0(s32);
 extern Obj *Mem_Smalloc_8008C17C(s32);
 extern void func_80015C54(Obj *, void *);
 extern void func_80015AE0(Anim *, void *);
-extern s32 func_80096660(s32);
+extern s32 Save_LevelStatus_80096660(s32);
 extern void func_80138AF0(void);
 extern void func_80138E74(void);
 extern s16 D_80139848[];
@@ -232,7 +232,7 @@ s32 func_801368FC(void) {
         } else {
             switch (D_800EC410.h.unk8128) {
             case 0xC:
-                if (func_80096660(D_800EC410.h.unk812C) >= 2) {
+                if (Save_LevelStatus_80096660(D_800EC410.h.unk812C) >= 2) {
                     D_80139B70_textCursor.unk20 = D_80139678;
                     func_80138AF0();
                 } else {

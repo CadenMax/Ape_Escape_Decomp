@@ -15,12 +15,12 @@ typedef struct {
 } UnkEC410;
 
 extern UnkEC410 D_800EC410;
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 
 // True once enough monkeys are caught: +0x816E (caught) against +0x8190 (the
 // HUD's monkey count) in Time Attack, or against +0x8190 / +0x818E depending on
 // +0x8136 elsewhere; levels 0x11, 0x16 and 0x18..0x1D also need a story flag
-// (func_8009648C(n) == 5).
+// (Save_ProgressByte_8009648C(n) == 5).
 s32 Stage_CaptureGoalMet_80097B40(void) {
     UnkEC410 *g = &D_800EC410;
     UnkEC410 *h;
@@ -31,7 +31,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
     }
     switch (g->unk812C) {
     case 0x16:
-        if (func_8009648C(0) != 5) {
+        if (Save_ProgressByte_8009648C(0) != 5) {
             return 0;
         }
         if (g->unk816E >= g->unk8190) {
@@ -39,7 +39,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
         }
         return 0;
     case 0x11:
-        if (func_8009648C(1) != 5) {
+        if (Save_ProgressByte_8009648C(1) != 5) {
             return 0;
         }
         if (g->unk816E >= g->unk8190) {
@@ -52,7 +52,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
     case 0x1B:
     case 0x1C:
     case 0x1D:
-        if (func_8009648C(3) != 5) {
+        if (Save_ProgressByte_8009648C(3) != 5) {
             return 0;
         }
         if (D_800EC410.unk816E >= D_800EC410.unk8190) {

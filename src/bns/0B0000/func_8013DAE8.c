@@ -78,7 +78,7 @@ extern Actor2 D_80144888[];
 extern Ctrl D_80144BE8;
 extern s32 D_801444E4;
 
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern void func_8013D000(s32, Actor *, u8 *);
 extern void Collision_Set_80071EA4(s32, s32 *, void *);
 extern void func_801406F8(s32);
@@ -98,7 +98,7 @@ void func_8013DAE8(void) {
 
     D_800E6A7E = 0;
     hdr = D_800EC410.map;
-    if (func_8009648C(3) == 5) {
+    if (Save_ProgressByte_8009648C(3) == 5) {
         D_800AF920 = 1;
         return;
     }

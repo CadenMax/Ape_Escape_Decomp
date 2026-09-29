@@ -26,7 +26,7 @@ extern Glob D_800EC410;
 
 extern s32 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, s16 *);
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern void func_800A3650(s32, s32, s32);
 
 s32 func_80143AEC(Obj *arg0) {
@@ -51,7 +51,7 @@ s32 func_80143AEC(Obj *arg0) {
         sp10[2] = -0x2600;
         func_80087C0C(0x91, arg0->unk8, 0x1800, sp10);
     }
-    if (func_8009648C(0xD) != 5) {
+    if (Save_ProgressByte_8009648C(0xD) != 5) {
         func_800A3650(arg0->unkA, 0x1000, 0x1000);
         func_800A3650(arg0->unkC, 0x1000, 0x1000);
     }

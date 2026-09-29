@@ -82,7 +82,7 @@ extern F51E0 D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern s32 D_800E07EC;
 extern u8 D_800DF8E0[];
-extern u8 D_800DFD30[];
+extern u8 D_800DFD30_levelStatus[];
 extern u8 D_800DFD58[];
 extern s32 D_800DFE00[];
 extern u16 D_800DFC30[];

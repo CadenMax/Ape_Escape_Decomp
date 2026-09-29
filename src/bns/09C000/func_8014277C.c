@@ -27,12 +27,12 @@ typedef struct Struct800EC410 {
 
 extern Struct800EC410 D_800EC410;
 extern Slot *D_800B4E24;
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 
 s32 func_8014277C(Arg *arg0) {
     Item *temp;
 
-    if (func_8009648C(5) == 5) {
+    if (Save_ProgressByte_8009648C(5) == 5) {
         temp = &D_800EC410.unk8214[arg0->unk4];
         temp->unk18 |= 0x8000;
         if (temp->unkE >= 0) {

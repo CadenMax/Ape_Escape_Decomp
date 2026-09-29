@@ -17,14 +17,14 @@ typedef struct Obj80141D30 {
 } Obj80141D30;
 
 extern Entity *D_800B4E24;
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 
 s32 func_80141D30(Obj80141D30 *arg0) {
     s16 temp;
 
     arg0->unk6 = 0;
     arg0->unk2 = arg0->unk8;
-    if (func_8009648C(5) == 5) {
+    if (Save_ProgressByte_8009648C(5) == 5) {
         temp = arg0->unkC;
         if (temp >= 0) {
             D_800B4E24[temp].unk16 = 0;

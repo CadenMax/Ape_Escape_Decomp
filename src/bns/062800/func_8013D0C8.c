@@ -1,12 +1,12 @@
 #include "ctx.h"
 
-extern int func_8009648C(int);
+extern int Save_ProgressByte_8009648C(int);
 extern int func_8005BB7C(int);
 
 s32 func_8013D0C8(void) {
     s32 ret = 0;
 
-    if ((func_8009648C(1) >= 2) || (func_8005BB7C(1) >= 2)) {
+    if ((Save_ProgressByte_8009648C(1) >= 2) || (func_8005BB7C(1) >= 2)) {
         ret = 1;
     }
     return ret;

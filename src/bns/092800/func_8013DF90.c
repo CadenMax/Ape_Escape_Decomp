@@ -47,7 +47,7 @@ extern Unk2 D_80141880;
 extern s16 D_800E6A7E;
 extern u8 D_800AF920;
 
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern void func_8013D440(s32, Unk *, void *);
 extern void func_8013EF0C(Unk *, s32);
 extern void Collision_Set_80071EA4(s32, void *, void *);
@@ -61,7 +61,7 @@ void func_8013DF90(void) {
     s32 i;
     Unk *p;
 
-    if (func_8009648C(8) == 5) {
+    if (Save_ProgressByte_8009648C(8) == 5) {
         D_800AF920 = 1;
         return;
     }

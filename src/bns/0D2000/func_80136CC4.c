@@ -51,7 +51,7 @@ extern Save D_800F4410;
 extern Context D_800EC060;
 extern char D_800E7980_viewMatrix[];
 
-extern s32 func_80096660(s32);
+extern s32 Save_LevelStatus_80096660(s32);
 extern s32 func_80138ABC(void);
 extern s32 func_80096390(s32);
 extern s32 func_8013734C(s16, u8 *);
@@ -71,7 +71,7 @@ s32 func_80136CC4(void) {
     u8 key;
 
     D_801391AA = 0;
-    if (func_80096660(0x18) > 0) {
+    if (Save_LevelStatus_80096660(0x18) > 0) {
         D_801391AA = 1;
     }
     D_801391AC = func_80138ABC();
@@ -87,10 +87,10 @@ s32 func_80136CC4(void) {
     D_801391BC = 1;
     for (i = 1; i < 25; i++) {
         D_80139340[i] = 0;
-        if (func_80096660(i) >= 2) {
+        if (Save_LevelStatus_80096660(i) >= 2) {
             D_80139340[i] = 1;
         }
-        if (func_80096660(i) > 0) {
+        if (Save_LevelStatus_80096660(i) > 0) {
             D_801391BC = i;
         }
     }

@@ -43,7 +43,7 @@ extern Gfx D_800EC410;
 extern TextState D_8013B9D8_textCursor;
 extern void Briefing_DrawText_80139660(u8 *);
 extern s32 Room_Level_80010CC0(s32);
-extern s32 func_80098090(s32);
+extern s32 Save_LevelCoins_80098090(s32);
 
 #define FMT(buf, N, M)                                  \
     do {                                                \
@@ -102,7 +102,7 @@ void func_80138E04(void) {
     D_8013B9D8_textCursor.x = 0x40;
     D_8013B9D8_textCursor.y = 0xC8;
     Briefing_DrawText_80139660(buf);
-    FMT(buf, func_80098090(Room_Level_80010CC0(((Gfx2 *)&D_800EC410)->unk812E)), sc->unkE);
+    FMT(buf, Save_LevelCoins_80098090(Room_Level_80010CC0(((Gfx2 *)&D_800EC410)->unk812E)), sc->unkE);
     D_8013B9D8_textCursor.x = 0xB4;
     D_8013B9D8_textCursor.y = 0xC8;
     Briefing_DrawText_80139660(buf);

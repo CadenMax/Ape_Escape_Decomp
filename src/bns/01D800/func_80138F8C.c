@@ -24,8 +24,8 @@ extern Foo D_800EC410;
 extern Bar D_80139B70_textCursor;
 extern s32 D_80139BBC;
 
-extern s32 func_80096660(s32);
-extern s32 func_8009648C(s32);
+extern s32 Save_LevelStatus_80096660(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern s32 Room_Level_80010CC0(s32);
 extern s16 *TimeAttack_RankTimes_80097F40(s32);
 
@@ -38,13 +38,13 @@ void func_80138F8C(void) {
     D_80139B70_textCursor.unk4C = 0;
     D_80139B70_textCursor.unk50 = 0;
     if (D_800EC410.unk8128 == 0xC || D_800EC410.unk8128 == 0x14) {
-        if (func_80096660(0x11) > 0) {
-            if (func_8009648C(4) != 5) {
+        if (Save_LevelStatus_80096660(0x11) > 0) {
+            if (Save_ProgressByte_8009648C(4) != 5) {
                 D_80139B70_textCursor.unk48 |= 1;
             }
         }
-        if (func_80096660(0x11) > 0) {
-            if (func_8009648C(5) != 5) {
+        if (Save_LevelStatus_80096660(0x11) > 0) {
+            if (Save_ProgressByte_8009648C(5) != 5) {
                 D_80139B70_textCursor.unk48 |= 2;
             }
         }
@@ -52,7 +52,7 @@ void func_80138F8C(void) {
     switch (D_800EC410.unk8128) {
     case 0xC:
         if (!(D_80139B70_textCursor.unk48 & 2)) {
-            if (func_80096660(D_800EC410.unk812C) >= 2) {
+            if (Save_LevelStatus_80096660(D_800EC410.unk812C) >= 2) {
                 D_80139B70_textCursor.unk4C = 0x20;
             } else {
                 D_80139B70_textCursor.unk4C = 0x1F;

@@ -24,7 +24,7 @@ typedef struct {
 extern Gfx D_800EC410;
 extern TpSprt *D_800EC414;
 extern s32 D_80139B04;
-extern s32 func_80096660(s32);
+extern s32 Save_LevelStatus_80096660(s32);
 extern void func_80138254(s32, s32, s32, s32);
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -39,7 +39,7 @@ void func_80138368(void) {
         D_80139B04 = 1;
     }
     mode = D_800EC410.unk8128;
-    r = func_80096660(D_800EC410.unk812C);
+    r = Save_LevelStatus_80096660(D_800EC410.unk812C);
     p->len = 5;
     p->code = 0x67;
     p->x = 0x1E;

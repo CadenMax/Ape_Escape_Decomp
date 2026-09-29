@@ -24,7 +24,7 @@ typedef struct UnkRoot {
 extern UnkRoot D_800EC410;
 
 extern s16 func_800879B8(s32, s32);
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern s32 func_800864F0(void);
 extern void func_80087534(void);
 
@@ -37,7 +37,7 @@ s32 func_80143A1C(Actor *arg0) {
          p->unk02 != 0)) {
         arg0->unk08 = func_800879B8(1, 0x91);
     }
-    if (func_8009648C(0xD) == 5) {
+    if (Save_ProgressByte_8009648C(0xD) == 5) {
         if (func_800864F0() < 0) {
             func_80087534();
         }

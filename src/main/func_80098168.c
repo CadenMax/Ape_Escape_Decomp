@@ -14,7 +14,7 @@ typedef struct Unk8009824C {
 } Unk8009824C;
 
 extern u16 D_800DFC30[];
-extern u8 D_800DFD30[];
+extern u8 D_800DFD30_levelStatus[];
 extern u8 D_800DFD58[];
 extern s32 D_800DFE00[];
 extern s32 D_800DFE90;
@@ -32,7 +32,7 @@ void func_80098168(void) {
     }
     for (i = 0; i < 0x20; i++) {
         sp10.unk690[i] = D_800DFE00[i];
-        sp10.unk28[i] = D_800DFD30[i];
+        sp10.unk28[i] = D_800DFD30_levelStatus[i];
         sp10.unk48[i] = D_800DFD58[i];
     }
     for (i = 0; i < 8; i++) {

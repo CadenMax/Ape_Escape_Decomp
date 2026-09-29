@@ -24,7 +24,7 @@ extern u8 D_8013AF50_levelNames[];
 extern u8 D_800F4518[];
 
 extern void func_80136A1C(void);
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void Briefing_Screen_801375B4(void);
@@ -55,7 +55,7 @@ s32 Briefing_Main_8013683C(void) {
         D_8013BA20 = 0;
     }
     if (D_800EC410.unk812E == 6) {
-        if (func_8009648C(0xB) != 5) {
+        if (Save_ProgressByte_8009648C(0xB) != 5) {
             func_80028870(&sp10, 0, 0, 0);
             func_800286EC(0);
             D_800EC410.unk8128 = 0x1A;

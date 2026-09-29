@@ -41,7 +41,7 @@ extern u8 D_800DFD70;
 extern u8 D_800DFD58[];
 extern s32 func_80096694(s32);
 extern u16 func_800966CC(s32);
-extern s32 func_80096660(s32);
+extern s32 Save_LevelStatus_80096660(s32);
 
 s32 func_80097CDC(void) {
     if (D_800EC410.unk8128 != 0xB || D_800EC410.unk812A == 3) {
@@ -90,7 +90,7 @@ s32 func_80097DEC(u32 idx, Info *out) {
     out->unk8 = func_800966CC(idx);
     out->unkA = e[idx].unk4;
     out->unk6 = e[idx].unk2;
-    out->unk10 = func_80096660(idx);
+    out->unk10 = Save_LevelStatus_80096660(idx);
     if (idx - 0x18 < 6) {
         out->unkE = 0;
         for (i = 0x18; i < 0x1E; i++) {

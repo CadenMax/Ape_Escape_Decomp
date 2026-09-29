@@ -34,7 +34,7 @@ extern struct UnkBig {
 
 extern u16 D_800AFB04;
 extern Unk20 *D_800B4E24;
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 
 s32 func_80142ACC(Arg0 *arg0) {
     s16 flag;
@@ -43,7 +43,7 @@ s32 func_80142ACC(Arg0 *arg0) {
     if (D_800EC410.unk812E == 0x50) {
         flag = D_800AFB04;
     } else {
-        flag = func_8009648C(13) == 5;
+        flag = Save_ProgressByte_8009648C(13) == 5;
     }
     e = &D_800EC410.unk8214[arg0->unk4];
     if (arg0->unk8 == 0) {

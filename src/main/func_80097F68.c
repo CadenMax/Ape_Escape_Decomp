@@ -6,7 +6,7 @@ typedef struct Unk800DFEC0 {
 
 extern u16 D_800E00A0[];
 extern Unk800DFEC0 D_800DFEC0[];
-extern u8 D_800DFD30[];
+extern u8 D_800DFD30_levelStatus[];
 
 extern s32 Room_Level_80010CC0(s32);
 extern s32 Level_FirstRoom_8009772C(s32);
@@ -33,7 +33,7 @@ s32 func_8009800C(void) {
 
     for (i = 0; i < 25; i++) {
         if (i != 0 && i != 7 && i != 14 && i != 18 && i != 19 && i != 23) {
-            if (D_800DFD30[i] != 2) {
+            if (D_800DFD30_levelStatus[i] != 2) {
                 return 0;
             }
         }

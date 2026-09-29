@@ -19,7 +19,7 @@ extern s16 D_8013AF94;
 extern s32 D_8013AFA0;
 extern s16 D_80138388[];
 
-extern s32 func_80096660(s32);
+extern s32 Save_LevelStatus_80096660(s32);
 extern s16 func_80137424(void);
 extern s16 func_80096390(s32);
 extern void func_80137C9C(s16, Color3 *);
@@ -34,7 +34,7 @@ s32 func_8013730C(void) {
     s16 id;
     ColorPair *ptr;
 
-    flag = func_80096660(0x18) > 0;
+    flag = Save_LevelStatus_80096660(0x18) > 0;
     id = func_80137424();
     func_80137C9C(func_80096390(0), &sp10);
     if (flag != 0) {

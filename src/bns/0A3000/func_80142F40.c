@@ -18,14 +18,14 @@ typedef struct Unk80142F40Bank {
 } Unk80142F40Bank;
 
 extern Unk80142F40Bank D_800EC410;
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 
 s32 func_80142F40(Unk80142F40Arg *arg0) {
     Unk80142F40Entry *entry;
 
     entry = &D_800EC410.unk8214[arg0->unk04];
     entry->unk18 |= 0x8000;
-    if (func_8009648C(0xD) == 5) {
+    if (Save_ProgressByte_8009648C(0xD) == 5) {
         arg0->unk02 = 0;
     } else {
         arg0->unk02 = 3;

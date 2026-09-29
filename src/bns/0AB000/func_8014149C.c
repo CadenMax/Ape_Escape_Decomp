@@ -8,7 +8,7 @@ typedef struct Unk8014149C {
     u16 unk8;
 } Unk8014149C;
 
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 
 s32 func_8014149C(Unk8014149C *arg0) {
     s16 temp;
@@ -17,7 +17,7 @@ s32 func_8014149C(Unk8014149C *arg0) {
     arg0->unk6 = 0;
     temp = arg0->unk2;
     if (temp == 5) {
-        if (func_8009648C(3) != temp) {
+        if (Save_ProgressByte_8009648C(3) != temp) {
             arg0->unk2 = 2;
         }
     }

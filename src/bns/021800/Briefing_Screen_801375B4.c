@@ -106,7 +106,7 @@ extern void func_8008C470(void);
 extern s32 func_80137C88(void);
 extern void func_8013A82C(void);
 extern s32 Room_Level_80010CC0(u16);
-extern s32 func_80096660(s32);
+extern s32 Save_LevelStatus_80096660(s32);
 extern Range *TimeAttack_RankTimes_80097F40(s32);
 extern Range *func_80097DEC(s32, void *);
 extern void func_80067C68(s32);
@@ -156,7 +156,7 @@ s32 Briefing_Screen_801375B4(void) {
     case 0x3F:
     case 0x45:
     case 0x57:
-        if (D_800EC410.unk8128 == 0x12 || func_80096660(Room_Level_80010CC0(D_800EC410.unk812E)) > 0) {
+        if (D_800EC410.unk8128 == 0x12 || Save_LevelStatus_80096660(Room_Level_80010CC0(D_800EC410.unk812E)) > 0) {
             D_8013B9D8_textCursor.unk20 = D_8013B090;
         } else {
             D_8013AEE4.unk10 = 0x27;

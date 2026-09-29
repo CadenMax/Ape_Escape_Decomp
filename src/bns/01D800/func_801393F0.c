@@ -23,7 +23,7 @@ typedef struct {
 } UnkEC410;
 
 extern UnkEC410 D_800EC410;
-extern s32 func_80096590(s32);
+extern s32 Save_RaceFlags_80096590(s32);
 extern void func_80139304(s32, Unk80139304 *);
 
 void func_801393F0(void) {
@@ -32,12 +32,12 @@ void func_801393F0(void) {
 
     switch (D_800EC410.unk812E) {
     case 0x13:
-        if ((func_80096590(0x13) & 0x18) != 0x18) {
+        if ((Save_RaceFlags_80096590(0x13) & 0x18) != 0x18) {
             return;
         }
         break;
     case 0x24:
-        if ((func_80096590(0x24) & 0x18) != 0x18) {
+        if ((Save_RaceFlags_80096590(0x24) & 0x18) != 0x18) {
             return;
         }
         break;

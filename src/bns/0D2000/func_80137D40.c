@@ -38,7 +38,7 @@ typedef struct {
 extern Gfx D_800EC410;
 extern u8 D_80139200[];
 extern s16 D_801391BA;
-extern s32 func_80096660(s32);
+extern s32 Save_LevelStatus_80096660(s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -46,7 +46,7 @@ s32 func_80137D40(void) {
     Sprt *t;
 
     t = (Sprt *)D_800EC410.prim;
-    if (func_80096660(D_80139200[D_801391BA]) < 2) {
+    if (Save_LevelStatus_80096660(D_80139200[D_801391BA]) < 2) {
         return 0;
     }
     if (D_800EC410.flags % 40 > 20) {

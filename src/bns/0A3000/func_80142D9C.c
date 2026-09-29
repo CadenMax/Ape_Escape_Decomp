@@ -40,14 +40,14 @@ typedef struct Ctx {
 } Ctx;
 
 extern Ctx D_800EC410;
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 
 s32 func_80142D9C(Actor *arg0) {
     Entry18 *e;
     Entry38 *f;
 
     e = &D_800EC410.unk8228[arg0->unk8];
-    if ((e->unk2 == 1) || (func_8009648C(0xD) == 5)) {
+    if ((e->unk2 == 1) || (Save_ProgressByte_8009648C(0xD) == 5)) {
         arg0->unk2 = 2;
         e = &D_800EC410.unk8228[arg0->unkC];
         e->unk2 = 0;

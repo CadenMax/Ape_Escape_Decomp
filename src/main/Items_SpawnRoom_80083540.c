@@ -48,7 +48,7 @@ extern u8 D_800B29E0[];
 
 extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_800A3800(char *);
-extern s32 func_800849D4(s32);
+extern s32 Save_RoomCoinTaken_800849D4(s32);
 extern void func_80083914(s32, Vec3s16 *, s32, s32);
 
 // Spawns the room's pickups (the developers' "item.c") from its item file
@@ -96,7 +96,7 @@ void Items_SpawnRoom_80083540(void) {
         sp10.z = rec->z;
         if (!(bits & 1)) {
             if (rec->type == 4) {
-                if (func_800849D4(D_800EC410.unk812E) == 0) {
+                if (Save_RoomCoinTaken_800849D4(D_800EC410.unk812E) == 0) {
                     func_80083914(4, &sp10, 0, i);
                     D_800BF398[i] = 1;
                 }

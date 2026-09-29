@@ -9,7 +9,7 @@ extern Unk800EC410 D_800EC410;
 extern u8 D_800B27A8[];
 extern u8 D_800B2774[];
 extern void func_800829C0(s32, s32);
-extern s32 func_80096660(s32);
+extern s32 Save_LevelStatus_80096660(s32);
 extern void func_8008231C(u8 *, s32, s32, s32);
 extern void func_80081FAC(s32, s32, s32, s32);
 extern s32 func_80098168(void);
@@ -39,7 +39,7 @@ void func_80082ACC(void) {
     }
     d = (s16)(D_800EC410.unk8172 % 10);
     buf[1] = DIG(d);
-    if (func_80096660(0x18) > 0) {
+    if (Save_LevelStatus_80096660(0x18) > 0) {
         len += 3;
         buf[2] = 0x8D;
         buf[3] = 0x7A;

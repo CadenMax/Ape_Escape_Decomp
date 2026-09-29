@@ -70,7 +70,7 @@ extern u8 D_800AF920;
 extern s16 D_800E6A7E[];
 extern Obj D_80143D70[];
 
-extern s32 func_8009648C(s32);
+extern s32 Save_ProgressByte_8009648C(s32);
 extern void func_8013D1F0(s32, Obj *, u8 *);
 extern void func_80140948(Obj *, s32);
 extern void Collision_Set_80071EA4(s32, s32 *, Obj *);
@@ -91,7 +91,7 @@ void func_8013DC68(void) {
     st = &D_80143EF8;
     st->unkC = 1;
     hdr = D_800EC410.unk824C;
-    if (func_8009648C(0) == 5) {
+    if (Save_ProgressByte_8009648C(0) == 5) {
         D_800AF920 = 1;
         return;
     }

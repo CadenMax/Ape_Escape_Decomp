@@ -44,7 +44,7 @@ extern s32 D_801544CC;
 extern u16 D_800E00A0[];
 extern u8 D_800DFD48;
 extern u8 D_800DFD70;
-extern u8 D_800DFD30[];
+extern u8 D_800DFD30_levelStatus[];
 extern u8 D_800DFD58[];
 extern u16 D_800E00D0;
 extern u16 D_800B396C[];
@@ -155,7 +155,7 @@ s32 func_80096794(s32 arg0) {
             D_800EC410.unk8136 = D_800DFD48;
             D_800EC410.unk816E = D_800DFD70;
         } else {
-            D_800EC410.unk8136 = D_800DFD30[D_800EC410.unk812C];
+            D_800EC410.unk8136 = D_800DFD30_levelStatus[D_800EC410.unk812C];
             D_800EC410.unk816E = D_800DFD58[D_800EC410.unk812C];
         }
         D_800E00D0 = D_800EC410.unk8136;

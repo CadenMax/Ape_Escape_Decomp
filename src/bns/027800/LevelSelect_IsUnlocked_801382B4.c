@@ -5,7 +5,7 @@ typedef struct { StructPair pairs[4]; u8 pad; } StructA;
 typedef struct { s16 pad[150]; s16 roomIds[24]; } StructB;
 
 extern s32 Room_Level_80010CC0(s16);
-extern s32 func_80096660(s8);
+extern s32 Save_LevelStatus_80096660(s8);
 extern StructA D_801398F4[];
 extern StructB D_80138A00_eraTable[];
 extern s8 D_80139988[];
@@ -27,14 +27,14 @@ s32 LevelSelect_IsUnlocked_801382B4(s32 era, s32 level) {
         return 1;
     }
     // D_80139988[era][level] / D_801399B4 hold ids passed to main's
-    // func_80096660, which looks like per-level progress; unverified
+    // Save_LevelStatus_80096660, which looks like per-level progress; unverified
     if (era < 9) {
-        return func_80096660(D_80139988[level + (era * 4)]) > 0;
+        return Save_LevelStatus_80096660(D_80139988[level + (era * 4)]) > 0;
     }
     ret = 1;
     i = 0;
     while (D_801399B4[i] > 0) {
-        if (func_80096660(D_801399B4[i]) < 2) {
+        if (Save_LevelStatus_80096660(D_801399B4[i]) < 2) {
             ret = 0;
             break;
         }

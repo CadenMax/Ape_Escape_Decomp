@@ -79,7 +79,7 @@ extern F51E0 D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern s32 D_800E07EC;
 extern u8 D_800DF8E0[];
-extern u8 D_800DFD30[];
+extern u8 D_800DFD30_levelStatus[];
 extern u8 D_800DFD58[];
 extern s32 D_800DFE00[];
 extern u16 D_800DFC30[];
@@ -131,7 +131,7 @@ s32 func_80095F60(void) {
         dst[i] = D_800E00D8.unk2F4[i];
     }
     for (i = 0; i < 0x20; i++) {
-        D_800DFD30[i] = D_800E00D8.unk28[i];
+        D_800DFD30_levelStatus[i] = D_800E00D8.unk28[i];
         D_800DFD58[i] = D_800E00D8.unk48[i];
         D_800DFE00[i] = D_800E00D8.unk690[i];
     }
