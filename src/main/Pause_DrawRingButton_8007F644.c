@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 typedef struct {
-    s8 unk0;
-    s8 unk1;
-    s16 unk2;
+    s8 state;      /* pause screen, see Pause_Run_8007FAB0 */
+    s8 toGadgets;  /* open straight into gadget select */
+    s16 timer;
 } Struct800BF034;
 
 typedef struct {
@@ -17,7 +17,7 @@ typedef struct {
     s32 unk3C8;
 } ScratchPad7F644;
 
-extern Struct800BF034 D_800BF034;
+extern Struct800BF034 D_800BF034_pause;
 extern s16 D_800BF036;
 extern s32 D_800EC410;
 extern s32 D_800EC414;
@@ -28,7 +28,9 @@ extern s32 func_8002FB70(s32);
 extern s32 func_800820C4(s32);
 extern void func_800207D4(void *, void *, void *, void *);
 
-s32 func_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+/* Draws face-button i of the pause ring at (x, y); called four times per
+ * frame by Pause_Run. */
+s32 Pause_DrawRingButton_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     ScratchPad7F644 *scr = (ScratchPad7F644 *)0x1F800000;
     Vec3s16 sp10;
     Vec3s16 sp18;
@@ -47,9 +49,9 @@ s32 func_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         sp18.z = 0;
     }
 
-    switch (D_800BF034.unk0) {
+    switch (D_800BF034_pause.state) {
     case 1:
-        temp = 0x1000 - (D_800BF034.unk2 << 8);
+        temp = 0x1000 - (D_800BF034_pause.timer << 8);
         sp20[0] = temp;
         sp20[1] = temp;
         sp20[2] = temp;
@@ -65,7 +67,7 @@ s32 func_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         sp20[2] = temp2;
         break;
     case 2:
-        temp3 = 0x1000 - (D_800BF034.unk2 << 6);
+        temp3 = 0x1000 - (D_800BF034_pause.timer << 6);
         if (temp3 < 0x800) {
             temp3 = 0x800;
         }

@@ -64,7 +64,9 @@ extern void func_80086500(s32);
 extern void func_8008658C(void *);
 extern void func_80081DE8(void);
 
-s32 func_80082E3C(void) {
+/* Pause OPTIONS page (Vibration, Sound Stereo/Mono, Music, SFX, Default
+ * Settings). Returns -1 when the player backs out. */
+s32 Pause_OptionsScreen_80082E3C(void) {
     s32 sel = D_800BF050.sel;
     u32 *ot = D_800EC410.ot;
     u8 *p;

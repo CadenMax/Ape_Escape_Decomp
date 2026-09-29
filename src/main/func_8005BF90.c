@@ -62,7 +62,7 @@ extern void func_8005D130(s32, s32, s32);
 extern void func_8005DE10(void);
 extern void func_80013254(s32);
 extern void func_8005D8C0(void);
-extern s32 func_80082268(void);
+extern s32 Pause_Update_80082268(void);
 extern void func_8005DF78(void);
 extern void func_8007D590(void);
 extern void func_8008E02C(void);
@@ -99,7 +99,7 @@ extern s32 func_8002E540(s32);
 extern s32 func_8005DCA8(void);
 extern s32 func_8004D124(void);
 extern void func_8007298C(void);
-extern void func_8007F5CC(s32);
+extern void Pause_Open_8007F5CC(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_800286EC(s32);
 extern void func_80028F1C(void *);
@@ -143,7 +143,7 @@ s32 func_8005BF90(void) {
         if ((D_800EC410.unk8134 & 0xFF) == 6) {
             func_8005D8C0();
         } else {
-            switch (func_80082268()) {
+            switch (Pause_Update_80082268()) {
             case 1:
             case 0:
                 break;
@@ -223,11 +223,11 @@ s32 func_8005BF90(void) {
             pad = D_800E53E0.unk160 & D_800E53E0.unk158;
             if (pad & 0x800) {
                 func_8007298C();
-                func_8007F5CC(1);
+                Pause_Open_8007F5CC(1);
                 Sound_PlaySE_800878D0(2);
             } else if ((pad & 0x100) && D_800EC410.unk812C != 7 && D_800EC410.unk812C != 0xE) {
                 func_8007298C();
-                func_8007F5CC(0xA);
+                Pause_Open_8007F5CC(0xA);
                 Sound_PlaySE_800878D0(2);
             }
         }

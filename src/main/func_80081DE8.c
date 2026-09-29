@@ -38,7 +38,7 @@ typedef struct {
 
 extern Gfx D_800EC410;
 extern Unk800B2724 D_800B2724[];
-extern s8 D_800BF034;
+extern s8 D_800BF034_pause;
 extern s32 func_80097758(void);
 extern s32 func_800820C4(s32);
 
@@ -50,7 +50,7 @@ void func_80081DE8(void) {
     s32 i;
     u32 c;
 
-    if (func_80097758() != 0 && D_800BF034 != 2) {
+    if (func_80097758() != 0 && D_800BF034_pause != 2) {
         return;
     }
     for (i = 0; i < 4; i++) {

@@ -37,9 +37,9 @@ typedef struct {
 } Gfx;
 
 typedef struct {
-    s8 unk0;
-    s8 unk1;
-    s16 unk2;
+    s8 state;      /* pause screen, see Pause_Run_8007FAB0 */
+    s8 toGadgets;  /* open straight into gadget select */
+    s16 timer;
 } Menu;
 
 typedef struct {
@@ -63,9 +63,9 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x88];
-    s8 unk88[4];
+    s8 unk88[4];    /* gadget on Triangle, Square, Circle, Cross */
     u8 pad8C[0x18];
-    u32 unkA4;
+    u32 unkA4;      /* owned gadgets, bit per gadget id */
 } Save;
 
 typedef struct {
@@ -82,13 +82,13 @@ typedef struct {
 
 extern Gfx D_800EC410;
 extern OtBuf D_800EC490[];
-extern Menu D_800BF034;
+extern Menu D_800BF034_pause;
 extern Pad D_800E53E0;
 extern Hud D_800F4E70;
 extern Save D_800F51E0;
 extern s8 D_800EC392;
 extern u32 D_800F5284[];
-extern Help D_800B2678[];
+extern Help D_800B2678_gadgetHelp[];
 extern u8 D_800B2754[];
 extern u8 D_800B2768[];
 extern u8 D_800B276C[];
@@ -142,7 +142,7 @@ extern s32 func_80072A2C(void);
 extern void func_8007ACC4(s32, s32);
 extern void func_8007CB40(MATRIX *, s32, s32);
 extern void func_8007F46C(void);
-extern u8 *func_8007F644(s32, s32, s32, s32, u8 *, u32 *);
+extern u8 *Pause_DrawRingButton_8007F644(s32, s32, s32, s32, u8 *, u32 *);
 extern void func_8007F890(void);
 extern void func_8007F8A8(void);
 extern void func_8007FA30(void);
@@ -156,10 +156,10 @@ extern u8 *func_800821B0(s32, s32, s32);
 extern s32 func_800822C4(u8 *);
 extern void func_80082310(s32);
 extern void func_8008231C(u8 *, s32, s32, s32);
-extern void func_8008242C(void);
+extern void Pause_StatusScreen_8008242C(void);
 extern void func_80082ACC(void);
 extern void func_80082E10(void);
-extern s32 func_80082E3C(void);
+extern s32 Pause_OptionsScreen_80082E3C(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8008C144(u8 *);
 extern u8 *func_8008C17C(s32);
@@ -181,7 +181,21 @@ static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 
-s32 func_8007FAB0(void) {
+/* The in-game pause screens. Runs its own frame loop until state returns to 0.
+ * D_800BF034_pause.state (screens checked in PCSX-Redux, 2026-09-29):
+ *   1  ring of four buttons spins in      2  ring idle, pick a button
+ *   3  ring spins out, then exits          4  QUIT: "Exit this stage?" Yes / No
+ *                                             (+ Retry when func_80097758())
+ *  10  SELECT GADGET (Triangle, or Select from gameplay)
+ *  11  STATUS (Circle): stage number and name, best time, monkeys
+ *  12  OPTIONS (Cross): vibration, stereo/mono, music, SFX volume
+ * Returns 3 for QUIT/Yes and 2 for Retry; the in-game loop func_8005BF90 then
+ * calls func_8005D130 with 7 or 0x1C.
+ * Gadget ids 0-7: Stun Club, Time Net, Monkey Radar, Slingshot, Dash Hoop,
+ * Magic Punch, Propeller, RC Car (from D_800B2678_gadgetHelp).
+ * D_800F51E0+0x88[4] is the gadget on Triangle / Square / Circle / Cross and
+ * +0xA4 the owned-gadget mask (assigning an unowned one plays SE 0x30). */
+s32 Pause_Run_8007FAB0(void) {
     MATRIX m;
     MATRIX m2;
     u8 *bufs[2];
@@ -239,25 +253,25 @@ s32 func_8007FAB0(void) {
         D_800EC410.ot = ot;
         func_8008C470();
         p = D_800EC410.prim;
-        if (D_800BF034.unk1 != 0) {
-            D_800BF034.unk1 = 0;
+        if (D_800BF034_pause.toGadgets != 0) {
+            D_800BF034_pause.toGadgets = 0;
             if (func_800820C4(0) != 0) {
                 do { do { ret = 0; } while (0); } while (0);
                 cur = 0;
-                D_800BF034.unk0 = 10;
-                D_800BF034.unk2 = 0;
+                D_800BF034_pause.state = 10;
+                D_800BF034_pause.timer = 0;
                 func_80081C30(2);
                 func_8005DD48();
             } else {
-                D_800BF034.unk2 = 15;
-                D_800BF034.unk0 = 1;
+                D_800BF034_pause.timer = 15;
+                D_800BF034_pause.state = 1;
             }
         }
-        switch (D_800BF034.unk0) {
+        switch (D_800BF034_pause.state) {
         case 2:
             func_8007F46C();
-            if (D_800BF034.unk2 < 0x100) {
-                D_800BF034.unk2++;
+            if (D_800BF034_pause.timer < 0x100) {
+                D_800BF034_pause.timer++;
             }
             do { do { ret = 0; } while (0); } while (0);
             func_8008DE90(0x100, 0xAA);
@@ -266,13 +280,13 @@ s32 func_8007FAB0(void) {
             p = D_800EC410.prim;
             for (i = 0; i < 4; i++) {
                 a = func_8002FC40(i << 10) / 52;
-                p = func_8007F644(a, func_8002FB70(i << 10) / 74, i, D_800BF034.unk2, p, ot);
+                p = Pause_DrawRingButton_8007F644(a, func_8002FB70(i << 10) / 74, i, D_800BF034_pause.timer, p, ot);
             }
             if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x20) {
                 if (func_800820C4(2) != 0) {
                     Sound_PlaySE_800878D0(3);
-                    D_800BF034.unk0 = 11;
-                    D_800BF034.unk2 = 0;
+                    D_800BF034_pause.state = 11;
+                    D_800BF034_pause.timer = 0;
                     func_80081C30(3);
                 }
             }
@@ -280,8 +294,8 @@ s32 func_8007FAB0(void) {
                 if (func_800820C4(1) != 0) {
                     Sound_PlaySE_800878D0(3);
                     cur = 1;
-                    D_800BF034.unk0 = 4;
-                    D_800BF034.unk2 = 0;
+                    D_800BF034_pause.state = 4;
+                    D_800BF034_pause.timer = 0;
                     func_80081C30(4);
                 }
             }
@@ -289,8 +303,8 @@ s32 func_8007FAB0(void) {
                 if (func_800820C4(0) != 0) {
                     do { do { ret = 0; } while (0); } while (0);
                     cur = 0;
-                    D_800BF034.unk0 = 10;
-                    D_800BF034.unk2 = 0;
+                    D_800BF034_pause.state = 10;
+                    D_800BF034_pause.timer = 0;
                     func_80081C30(2);
                     Sound_PlaySE_800878D0(3);
                 }
@@ -299,8 +313,8 @@ s32 func_8007FAB0(void) {
                 if (func_800820C4(3) != 0) {
                     do { do { ret = 0; } while (0); } while (0);
                     cur = 0;
-                    D_800BF034.unk0 = 12;
-                    D_800BF034.unk2 = 0;
+                    D_800BF034_pause.state = 12;
+                    D_800BF034_pause.timer = 0;
                     func_80081C30(5);
                     Sound_PlaySE_800878D0(3);
                     func_80082E10();
@@ -308,41 +322,41 @@ s32 func_8007FAB0(void) {
             }
             if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0xC00) {
                 ret = 0;
-                D_800BF034.unk0 = 3;
-                D_800BF034.unk2 = 0;
+                D_800BF034_pause.state = 3;
+                D_800BF034_pause.timer = 0;
                 Sound_PlaySE_800878D0(1);
             }
             break;
         case 1:
             for (i = 0; i < 4; i++) {
-                a = func_8002FC40((D_800BF034.unk2 << 7) + (i << 10)) / (52 - D_800BF034.unk2 * 2);
-                p = func_8007F644(a, func_8002FB70((D_800BF034.unk2 << 7) + (i << 10)) / (74 - D_800BF034.unk2 * 2), i, 0, p, ot);
+                a = func_8002FC40((D_800BF034_pause.timer << 7) + (i << 10)) / (52 - D_800BF034_pause.timer * 2);
+                p = Pause_DrawRingButton_8007F644(a, func_8002FB70((D_800BF034_pause.timer << 7) + (i << 10)) / (74 - D_800BF034_pause.timer * 2), i, 0, p, ot);
             }
-            if (--D_800BF034.unk2 == 0) {
-                D_800BF034.unk0 = 2;
+            if (--D_800BF034_pause.timer == 0) {
+                D_800BF034_pause.state = 2;
             }
             if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x800) {
-                D_800BF034.unk0 = 3;
+                D_800BF034_pause.state = 3;
                 do { do { ret = 0; } while (0); } while (0);
                 Sound_PlaySE_800878D0(0x10);
             }
             break;
         case 3:
             for (i = 0; i < 4; i++) {
-                a = func_8002FC40((D_800BF034.unk2 << 7) + (i << 10)) / (52 - D_800BF034.unk2 * 2);
-                p = func_8007F644(a, func_8002FB70((D_800BF034.unk2 << 7) + (i << 10)) / (74 - D_800BF034.unk2 * 2), i, 0x20, p, ot);
+                a = func_8002FC40((D_800BF034_pause.timer << 7) + (i << 10)) / (52 - D_800BF034_pause.timer * 2);
+                p = Pause_DrawRingButton_8007F644(a, func_8002FB70((D_800BF034_pause.timer << 7) + (i << 10)) / (74 - D_800BF034_pause.timer * 2), i, 0x20, p, ot);
             }
-            if (++D_800BF034.unk2 >= 0x10) {
+            if (++D_800BF034_pause.timer >= 0x10) {
                 switch (ret) {
                 case 1:
-                    D_800BF034.unk0 = 11;
+                    D_800BF034_pause.state = 11;
                     break;
                 case 4:
-                    D_800BF034.unk0 = 10;
+                    D_800BF034_pause.state = 10;
                     cur = 0;
                     break;
                 default:
-                    D_800BF034.unk0 = 0;
+                    D_800BF034_pause.state = 0;
                     break;
                 }
             }
@@ -390,17 +404,17 @@ s32 func_8007FAB0(void) {
             if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x8F0) {
                 switch (cur) {
                 case 0:
-                    D_800BF034.unk0 = 3;
+                    D_800BF034_pause.state = 3;
                     ret = 3;
                     Sound_PlaySE_800878D0(3);
                     break;
                 case 1:
-                    D_800BF034.unk0 = 2;
-                    D_800BF034.unk2 = 0x100;
+                    D_800BF034_pause.state = 2;
+                    D_800BF034_pause.timer = 0x100;
                     Sound_PlaySE_800878D0(1);
                     break;
                 case 2:
-                    D_800BF034.unk0 = 3;
+                    D_800BF034_pause.state = 3;
                     ret = 2;
                     Sound_PlaySE_800878D0(3);
                     break;
@@ -465,7 +479,7 @@ s32 func_8007FAB0(void) {
                     if ((1 << i) & D_800F5284[0]) {
                         s32 t;
                         s32 ww;
-                        hp = &D_800B2678[i];
+                        hp = &D_800B2678_gadgetHelp[i];
                         ww = func_8008DF48(hp->s[0], 0) / 2 - 0x10;
                         t = x0 << 16;
                         t >>= 16;
@@ -627,16 +641,16 @@ s32 func_8007FAB0(void) {
             addp(ot + 0xFFE, p);
             p += 0xC;
             if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x800) {
-                D_800BF034.unk0 = 2;
-                D_800BF034.unk2 = 0x100;
+                D_800BF034_pause.state = 2;
+                D_800BF034_pause.timer = 0x100;
                 func_80081C30(1);
                 Sound_PlaySE_800878D0(1);
                 func_8005DD58();
             }
             if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x100) {
                 ret = 0;
-                D_800BF034.unk0 = 3;
-                D_800BF034.unk2 = 0;
+                D_800BF034_pause.state = 3;
+                D_800BF034_pause.timer = 0;
                 Sound_PlaySE_800878D0(1);
                 func_8005DD58();
             }
@@ -646,12 +660,12 @@ s32 func_8007FAB0(void) {
             if (D_800EC410.unk812A == 0xD) {
                 func_80082ACC();
             } else {
-                func_8008242C();
+                Pause_StatusScreen_8008242C();
             }
             func_80081DE8();
             if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x8F0) {
-                D_800BF034.unk0 = 2;
-                D_800BF034.unk2 = 0x100;
+                D_800BF034_pause.state = 2;
+                D_800BF034_pause.timer = 0x100;
                 func_80081C30(1);
                 Sound_PlaySE_800878D0(1);
             }
@@ -659,9 +673,9 @@ s32 func_8007FAB0(void) {
             break;
         case 12:
             D_800EC410.prim = p;
-            if (func_80082E3C() == -1) {
-                D_800BF034.unk0 = 2;
-                D_800BF034.unk2 = 0x100;
+            if (Pause_OptionsScreen_80082E3C() == -1) {
+                D_800BF034_pause.state = 2;
+                D_800BF034_pause.timer = 0x100;
                 func_80081C30(1);
             }
             p = D_800EC410.prim;
@@ -677,7 +691,7 @@ s32 func_8007FAB0(void) {
                 func_8005FFF4(k);
             }
         }
-        switch (D_800BF034.unk0) {
+        switch (D_800BF034_pause.state) {
         case 4:
         case 10:
         case 11:
@@ -717,9 +731,9 @@ s32 func_8007FAB0(void) {
         if ((u32)(bufs[D_800EC410.index] + 0x9000) < (u32)D_800EC410.prim) {
             func_800A3800(D_800A61C4);
         }
-        if (D_800BF034.unk0 == 0) {
+        if (D_800BF034_pause.state == 0) {
             gte_SetGeomScreen(h);
-            D_800BF034.unk0 = 0;
+            D_800BF034_pause.state = 0;
             func_800286EC(0);
             break;
         }
