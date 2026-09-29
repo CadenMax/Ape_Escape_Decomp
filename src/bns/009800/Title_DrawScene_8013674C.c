@@ -53,11 +53,11 @@ extern GameCtx D_800EC410;
 extern MATRIX D_800E7DC0;
 extern MATRIX D_800E9D20[];
 extern MATRIX D_800F47F0[];
-extern s32 D_800F4670, D_800F4678, D_800E7980, D_800EC3F0;
+extern s32 D_800F4670_cameraEye, D_800F4678_cameraAt, D_800E7980_viewMatrix, D_800EC3F0;
 
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
-extern void func_80046690(void *, void *, void *, void *, s32);
+extern void Camera_LookAt_80046690(void *, void *, void *, void *, s32);
 extern void func_80014824(SVECTOR *, MATRIX *);
 extern void func_800157A0(Actor *, s32);
 extern void func_80016A80(Actor *);
@@ -86,7 +86,7 @@ void Title_DrawScene_8013674C(void) {
     D_800EC410.unk8260 = func_8002FB70(D_800EC410.unk0 << 3) / 5;
     D_800EC410.unk8262 = (func_8002FB70(D_800EC410.unk0 << 2) >> 2) - 0x500;
     D_800EC410.unk8264 = func_8002FC40(D_800EC410.unk0 << 3) / 5;
-    func_80046690(&D_800F4670, &D_800F4678, &D_800E7980, &D_800EC3F0, 0);
+    Camera_LookAt_80046690(&D_800F4670_cameraEye, &D_800F4678_cameraAt, &D_800E7980_viewMatrix, &D_800EC3F0, 0);
 
     a->unk24 = 0;
     a->unk28 = 0;

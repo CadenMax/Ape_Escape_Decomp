@@ -13,7 +13,7 @@ typedef struct Unk20 {
     s32 unk0[8];
 } Unk20;
 
-extern Unk20 D_800E7980;
+extern Unk20 D_800E7980_viewMatrix;
 extern Unk20 D_800E9D40[];
 
 extern void func_801396E4(Unk20 *, s16 *, s32);
@@ -26,7 +26,7 @@ void func_801397B8(s16 *arg0, Arg1 *arg1, s32 arg2) {
 
     for (i = 0; i < arg1->unk0->unk4; i++, arg0 += n) {
         func_801396E4(&D_800E9D40[i], arg0, arg2);
-        func_8002FF70(&D_800E7980, &D_800E9D40[i], &D_800E9D40[i]);
+        func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D40[i], &D_800E9D40[i]);
     }
     func_80016A80(arg1);
 }

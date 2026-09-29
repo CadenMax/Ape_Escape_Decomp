@@ -44,7 +44,7 @@ typedef struct Struct800EC060 {
     u8 unk22;
 } Struct800EC060;
 
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 extern Struct8013C5C0 D_8013C5C0;
 extern Struct8013C5C8 D_8013C5C8;
@@ -67,7 +67,7 @@ void func_80137E34(StructArg0 *arg0, s16 *arg1) {
     D_8013C5C0.unk0 = (void *)func_80137E34;
     D_8013C5C0.unk4 = arg1;
     func_801396E4(&sp10, arg1, 1);
-    func_8002FF70(&D_800E7980, &sp10, &sp10);
+    func_8002FF70(&D_800E7980_viewMatrix, &sp10, &sp10);
     func_8001610C(temp, &sp10, &D_800E7DC0);
     D_8013C5C8.unk0 = 4;
     D_8013C5C8.unk4 = 1;

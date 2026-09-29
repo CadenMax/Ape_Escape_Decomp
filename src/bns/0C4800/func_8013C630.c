@@ -31,7 +31,7 @@ extern s16 D_8013F442;
 extern u16 D_800AE9D0;
 extern TableEnt *D_8013FC18[];
 extern MATRIX D_800E9D20;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern u8 D_800E7DC0[];
 
 extern void func_801395F8(s32 *, u16 *, s32);
@@ -81,6 +81,6 @@ void func_8013C630(Actor *actor) {
     D_800E9D20.t[0] = actor->x;
     D_800E9D20.t[1] = actor->y;
     D_800E9D20.t[2] = 0xA40;
-    func_8002FF70(&D_800E7980, &D_800E9D20, &D_800E9D20);
+    func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D20, &D_800E9D20);
     func_8001610C(actor, &D_800E9D20, D_800E7DC0);
 }

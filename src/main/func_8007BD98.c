@@ -66,7 +66,7 @@ extern MATRIX D_800E9F00;
 extern s32 D_800E7DC0[];
 extern UnkEC410Entry *D_800EC418;
 extern Pose D_800F5290;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800F49D0;
 extern MATRIX D_800E9D20[];
 extern SVECTOR *D_800EC13C;
@@ -133,7 +133,7 @@ void func_8007BD98(void) {
         m.t[2] = D_800F5290.z;
         func_8002FB20(&m);
         func_8002FB50(&m);
-        func_8002FF70(&D_800E7980, &m, &m);
+        func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
         pts = D_800EC1A0.unk6C;
         i0 = 2;
     } else {

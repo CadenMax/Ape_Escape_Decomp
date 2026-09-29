@@ -100,7 +100,7 @@ extern Model D_800EC120[];
 extern Model D_800EC190[];
 extern s32 D_800E7DC0[];
 extern MATRIX D_800AF180;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 
 extern void Cd_Manage_800125B8(void);
 extern void func_80012C70(u8 *, s32, s32);
@@ -522,7 +522,7 @@ s32 Pause_Run_8007FAB0(void) {
                         } else {
                             v.vy = 0x800;
                         }
-                        D_800E7980 = D_800AF180;
+                        D_800E7980_viewMatrix = D_800AF180;
                         func_8009A654(&m, &m2, &v, D_800EC410.frame << 7);
                         break;
                     case 7:

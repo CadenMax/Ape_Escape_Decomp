@@ -30,7 +30,7 @@ typedef struct UnkEC410 {
     UnkEC410Entry unk80[1];
 } UnkEC410;
 
-extern s32 D_800E7980[];
+extern s32 D_800E7980_viewMatrix[];
 extern s32 D_800E7DC0[];
 extern UnkArg80039E70 D_800F4CF0[];
 extern UnkEC410 D_800EC410;
@@ -51,7 +51,7 @@ void func_800846B0(s32 arg0, Unk800847A8 *arg1) {
     sp10.t[1] = arg1->unk6;
     sp10.t[2] = arg1->unk8;
     func_80014770(arg1->unkB << 6, &sp10);
-    func_8002FF70(D_800E7980, &sp10, &sp10);
+    func_8002FF70(D_800E7980_viewMatrix, &sp10, &sp10);
     entry = &D_800F4CF0[arg0];
     if (entry->unk0->unkA != 0) {
         ptr = (s32 *)0x1F800080;

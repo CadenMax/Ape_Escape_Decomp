@@ -65,7 +65,7 @@ typedef struct {
 extern GfxCtx D_800EC410;
 extern Player D_800EC2A0_player;
 extern Spark D_800BAF60[8];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern void func_800A3820(void *, s32, s32);
 extern void func_8006E13C(Vec8 *, Vec8 *, s32);
 extern void func_8002FB20(MATRIX *);
@@ -94,8 +94,8 @@ void func_8006E220(void) {
         sp18 = sp20;
         func_8006E13C(&sp10, &sp18, 0);
     }
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     p = (PolyG3T *)D_800EC410.prim;
     ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
     for (i = 7; i >= 0; i--) {

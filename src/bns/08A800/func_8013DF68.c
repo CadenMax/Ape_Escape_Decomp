@@ -50,7 +50,7 @@ extern Player D_800EC2A0_player;
 extern Ctl D_80143EF8;
 extern u16 D_800AE9D0;
 extern VECTOR T_80143250;
-extern u8 D_800E7980[];
+extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800F4D00[];
 extern u8 D_800E7DC0[];
 extern GfxCtx D_800EC410;
@@ -152,7 +152,7 @@ void func_8013DF68(void *arg0) {
             m.t[0] = p->pos.vx;
             m.t[1] = p->pos.vy;
             m.t[2] = p->pos.vz;
-            func_8002FF70(D_800E7980, &m, &m);
+            func_8002FF70(D_800E7980_viewMatrix, &m, &m);
             func_800161E0(D_800F4D00, &m, D_800E7DC0);
             func_80017CF4(&D_800EC410.buf[D_800EC410.bufIdx], D_800E7DC0, D_800F4D00);
         }

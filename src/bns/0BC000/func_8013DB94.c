@@ -30,7 +30,7 @@ typedef struct {
     CamInfo *unk0;
 } Cam;
 
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 extern State D_80142320;
 extern Cam D_800EC2A0_player;
@@ -61,8 +61,8 @@ s32 func_8013DB94(Actor *arg0, void *arg1, s32 arg2) {
     s16 y;
     s32 t;
 
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     pos.vx = arg0->unk24;
     pos.vy = arg0->unk28;
     pos.vz = arg0->unk2C;

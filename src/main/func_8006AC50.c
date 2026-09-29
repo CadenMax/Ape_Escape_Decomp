@@ -48,7 +48,7 @@ extern GfxCtx D_800EC410;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern u16 D_800B1970[];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern s32 func_8002FC40(s32);
@@ -72,8 +72,8 @@ void func_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
     u16 *uvt;
     u32 x0, x1, y0, y1, xy0, xy1, xy2, xy3;
 
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     gc = &D_800EC410;
     a = (gc->frame & 0xF) << 8;
     scr->c = func_8002FC40(a) * 48 >> 12;

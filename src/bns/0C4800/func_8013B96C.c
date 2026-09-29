@@ -31,7 +31,7 @@ typedef struct {
 
 extern GfxState D_800EC410;
 extern Particle D_8013FD30[5];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
@@ -41,8 +41,8 @@ void func_8013B96C(void) {
     u32 *ot = D_800EC410.ot;
     s32 i;
 
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     for (i = 0; i < 5; i++) {
         if (D_8013FD30[i].active) {
             s32 x = D_8013FD30[i].x + (D_8013FD30[i].vx >> 9);

@@ -58,7 +58,7 @@ typedef struct {
 } Scratch;
 
 extern GfxCtx D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern Chip D_80142860[];
 extern SVECTOR D_801426D8[];
 extern SVECTOR D_801426F0;
@@ -79,7 +79,7 @@ void func_8013E1E0(void) {
 
     prim = (PolyFT4 *)D_800EC410.prim;
     ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
-    sp->base = D_800E7980;
+    sp->base = D_800E7980_viewMatrix;
     for (i = 0, p = D_80142860; i < 64; i++, p++) {
         p->tick++;
         p->x += p->vx;

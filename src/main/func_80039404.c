@@ -26,8 +26,8 @@ typedef struct {
 } Unk800B4DC8;
 
 extern Unk800B4DC8 *D_800B4DC8_curMonkey;
-extern u8 D_800F4670[];
-extern u8 D_800E7980[];
+extern u8 D_800F4670_cameraEye[];
+extern u8 D_800E7980_viewMatrix[];
 extern s32 func_800345F4(void *, void *);
 extern void func_8002FB20(void *);
 extern void func_8002FB50(void *);
@@ -46,11 +46,11 @@ s32 func_80039404(void) {
     if (t == 0 || t == 2) {
         return 1;
     }
-    if (func_800345F4(&D_800B4DC8_curMonkey->unk24, D_800F4670) >= 0x1771) {
+    if (func_800345F4(&D_800B4DC8_curMonkey->unk24, D_800F4670_cameraEye) >= 0x1771) {
         return 1;
     }
-    func_8002FB20(D_800E7980);
-    func_8002FB50(D_800E7980);
+    func_8002FB20(D_800E7980_viewMatrix);
+    func_8002FB50(D_800E7980_viewMatrix);
     sp10.x = D_800B4DC8_curMonkey->unk24;
     sp10.y = D_800B4DC8_curMonkey->unk28;
     sp10.z = D_800B4DC8_curMonkey->unk2C;

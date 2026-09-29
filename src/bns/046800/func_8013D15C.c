@@ -58,7 +58,7 @@ typedef struct {
 
 extern GfxCtx D_800EC410;
 extern u8 *D_800EC414;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern Puff D_80141350[];
 extern u8 D_80141750;
 extern void func_8002FB20(MATRIX *);
@@ -141,8 +141,8 @@ s32 func_8013D15C(void) {
             e->tick++;
         }
     }
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     e = D_80141350;
     ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410.prim;

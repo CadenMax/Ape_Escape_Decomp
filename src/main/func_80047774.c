@@ -81,8 +81,8 @@ extern Hdr D_800AF200;
 extern u8 *D_800B4E00;
 extern s32 D_800B4E04;
 extern s32 D_800A4DA0;
-extern SVECTOR D_800F4670[2];
-extern u8 D_800E7980[];
+extern SVECTOR D_800F4670_cameraEye[2];
+extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800EC3F0[];
 
 extern void func_80046DA0(s32);
@@ -92,7 +92,7 @@ extern u8 *func_8008C298(s32);
 extern s32 func_80047204(s32, void *);
 extern void func_8004BAF8(s32, s32, s32, s32);
 extern void func_80046DCC(s32);
-extern void func_80046690(SVECTOR *, SVECTOR *, void *, void *, s32);
+extern void Camera_LookAt_80046690(SVECTOR *, SVECTOR *, void *, void *, s32);
 extern void func_80048A0C(void);
 extern void func_8004D110(void);
 
@@ -230,7 +230,7 @@ void func_80047774(void) {
     }
     D_800E6990.unkE = D_800E6990.unk18;
     func_80046DCC(D_800E6990.unk18);
-    func_80046690(&D_800F4670[0], &D_800F4670[1], D_800E7980, D_800EC3F0, 0);
+    Camera_LookAt_80046690(&D_800F4670_cameraEye[0], &D_800F4670_cameraEye[1], D_800E7980_viewMatrix, D_800EC3F0, 0);
     D_800B4E04 = 0;
     func_80048A0C();
     func_8004D110();

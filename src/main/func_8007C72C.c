@@ -47,7 +47,7 @@ typedef struct StructEC410 {
 
 extern Struct5290 D_800F5290;
 extern s32 D_800F52A0;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0[];
 extern s32 D_800EC1F0[];
 extern StructEC2A0 D_800EC2A0_player;
@@ -96,7 +96,7 @@ void func_8007C72C(void) {
     sp10.t[0] = D_800F5290.x;
     sp10.t[1] = D_800F5290.y;
     sp10.t[2] = D_800F5290.z;
-    func_8002FF70(&D_800E7980, &sp10, &sp10);
+    func_8002FF70(&D_800E7980_viewMatrix, &sp10, &sp10);
     func_800161E0(D_800EC1F0, &sp10, D_800E7DC0);
 
     col = 0xFF;

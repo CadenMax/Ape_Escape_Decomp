@@ -30,7 +30,7 @@ typedef struct {
 
 extern GfxCtx D_800EC410;
 extern MATRIX D_800EC3F0;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -60,7 +60,7 @@ void func_800590EC(VECTOR *pos, s32 w, s32 h) {
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;
     m.t[2] = pos->vz;
-    func_8002FF70(&D_800E7980, &m, &m);
+    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
     func_8002FB20(&m);
     func_8002FB50(&m);
     gte_ldv3c(v);

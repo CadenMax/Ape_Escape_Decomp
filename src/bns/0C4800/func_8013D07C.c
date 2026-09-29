@@ -19,7 +19,7 @@ typedef struct {
 
 extern Cursor D_8013FD70;
 extern Target D_8013FD30;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 
 extern s16 func_800463C4(s32, s32, s32);
 extern void func_8002FB20(MATRIX *);
@@ -51,8 +51,8 @@ void func_8013D07C(s32 state) {
             D_8013FD70.state = 0;
             return;
         }
-        func_8002FB20(&D_800E7980);
-        func_8002FB50(&D_800E7980);
+        func_8002FB20(&D_800E7980_viewMatrix);
+        func_8002FB50(&D_800E7980_viewMatrix);
         sp = (SVECTOR *)0x1F800000;
         sp[4].vz = 0xA40;
         sp[4].vx = D_8013FD30.x;

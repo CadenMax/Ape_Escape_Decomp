@@ -49,7 +49,7 @@ extern u8 *D_80139478;
 extern Model *D_8013947C;
 extern Save D_800F4410;
 extern Context D_800EC060;
-extern char D_800E7980[];
+extern char D_800E7980_viewMatrix[];
 
 extern s32 func_80096660(s32);
 extern s32 func_80138ABC(void);
@@ -126,7 +126,7 @@ s32 func_80136CC4(void) {
     D_800EC060.z = 4096;
     D_800EC060.flag = 0;
     func_80032418();
-    func_8004639C(D_800E7980);
+    func_8004639C(D_800E7980_viewMatrix);
     D_801391C0 = 0;
     D_801391C4 = 16;
     D_80139478 = func_8008C17C(0x4800);

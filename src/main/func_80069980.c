@@ -57,7 +57,7 @@ typedef struct {
 typedef union { Scr *p; u32 i; } SP;
 extern GfxCtx D_800EC410;
 extern u8 *D_800EC414;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern Spr D_800B99C0[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -77,8 +77,8 @@ void func_80069980(void) {
     s16 x0;
     s16 y0;
 
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     i = 99;
     e = D_800B99C0;
     ot = D_800EC410.buf[D_800EC410.bufIdx].ot;

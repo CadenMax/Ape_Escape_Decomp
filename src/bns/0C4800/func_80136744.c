@@ -47,8 +47,8 @@ typedef struct {
 extern MainStruct D_800EC410;
 extern PadStruct D_8013FC38;
 extern GameStruct D_8013F420;
-extern u8 D_800F4670[];
-extern u8 D_800F4678[];
+extern u8 D_800F4670_cameraEye[];
+extern u8 D_800F4678_cameraAt[];
 extern u8 D_800EC3F0[];
 extern u8 D_8013EE38[];
 extern u8 D_8013EE40[];
@@ -126,7 +126,7 @@ extern Body D_8013FDB0[];
 extern Model D_8013FE10[];
 extern SVECTOR D_800F4BF0[3];
 extern s32 D_8013F020;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
 extern u8 D_800E7DC0[];
 extern DrawBuf D_800EC490[];
@@ -157,8 +157,8 @@ void func_80136744(void) {
         m = mb;
         func_8005DF78();
         func_8008C470();
-        func_8004639C(&D_800E7980);
-        func_8002FF70(&D_800AF180, &D_800E7980, &D_800E7980);
+        func_8004639C(&D_800E7980_viewMatrix);
+        func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         for (x = -0xFA; i < 2; i++) {
             f = 0;
             p = &D_8013FDB0[i];

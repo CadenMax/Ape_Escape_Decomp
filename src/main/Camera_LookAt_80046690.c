@@ -19,7 +19,10 @@ extern void func_80030470(MATRIX *, VECTOR *, VECTOR *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern s32 func_80079858(s32, s32, s32);
 
-void func_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s16 roll) {
+/* Builds view matrix *m (translation -eye, yaw then pitch towards `at`) and a
+ * related matrix *m2, with `roll`. The in-game camera passes
+ * D_800F4670_cameraEye / D_800F4678_cameraAt and D_800E7980_viewMatrix. */
+void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s16 roll) {
     VECTOR d;
     VECTOR n;
     MATRIX rot;

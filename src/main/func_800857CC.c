@@ -71,7 +71,7 @@ extern u8 D_800B2A2C[];
 extern Model D_800F4CF0[];
 extern s32 D_800E7DC0[];
 extern u16 D_800AE9D0;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern DrawBuf D_800EC490[];
 
 extern void func_8004639C(MATRIX *);
@@ -217,7 +217,7 @@ void func_800857CC(void) {
             m.t[1] = e->unkE;
             m.t[2] = e->unk10;
             func_8002FF70(&m, &m2, &m);
-            func_8002FF70(&D_800E7980, &m, &m);
+            func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
             { Model *mp; s32 k; k = D_800B2A2C[e->unk12]; mp = D_800F4CF0; func_800161E0(&mp[k], &m, D_800E7DC0); }
             { func_80017CF4(&D_800EC410.u.unk80[D_800EC410.unkC], D_800E7DC0, &D_800F4CF0[D_800B2A2C[e->unk12]]); }
         }

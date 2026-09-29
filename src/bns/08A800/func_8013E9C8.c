@@ -31,7 +31,7 @@ extern void func_8004639C(MATRIX *);
 extern void func_80030710(void *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_80014770(s32, MATRIX *);
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 extern Engine D_800EC410;
 extern void func_8002FB20(MATRIX *);
@@ -51,8 +51,8 @@ s32 func_8013E9C8(Actor *arg0, void *arg1, s32 arg2, s32 arg3) {
     s16 x;
     s16 y;
 
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     pos.vx = arg0->unk24;
     pos.vy = arg0->unk28;
     pos.vz = arg0->unk2C;

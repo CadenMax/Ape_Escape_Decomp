@@ -19,7 +19,7 @@ extern void *D_800EC418;
 extern u16 D_800AE9D0;
 extern u8 D_80143F00[];
 extern u8 D_80144068[];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern u8 D_800E7DC0[];
 extern Particle D_80145458[];
 
@@ -70,7 +70,7 @@ void func_80142A48(void) {
             m.t[0] = p->pos[0];
             m.t[1] = p->pos[1];
             m.t[2] = p->pos[2];
-            func_8002FF70(&D_800E7980, &m, &m);
+            func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
             func_8001610C(p->unk00, &m, D_800E7DC0);
             func_80017E7C(D_800EC418, D_800E7DC0, p->unk00);
         }

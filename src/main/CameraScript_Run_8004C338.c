@@ -58,7 +58,7 @@ typedef struct {
 
 extern Unk6990 D_800E6990;
 extern Unk4410 D_800F4410;
-extern Vec3 D_800F4670;
+extern Vec3 D_800F4670_cameraEye;
 extern char D_800A4DE4[];
 
 extern void func_800A3800(char *, s32);
@@ -300,9 +300,9 @@ void CameraScript_Run_8004C338(Actor *o) {
             pc++;
             break;
         case 24:
-            D_800F4670.x = *pc++;
-            D_800F4670.y = *pc++;
-            D_800F4670.z = *pc++;
+            D_800F4670_cameraEye.x = *pc++;
+            D_800F4670_cameraEye.y = *pc++;
+            D_800F4670_cameraEye.z = *pc++;
             func_80049534();
             break;
         }

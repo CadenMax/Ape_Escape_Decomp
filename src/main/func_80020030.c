@@ -37,7 +37,7 @@ typedef struct {
 
 extern Gfx D_800EC410;
 extern StructEC2A0 D_800EC2A0_player;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -50,8 +50,8 @@ void func_80020030(void) {
     u32 *ot;
 
     p = D_800EC410.prim;
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
 
     p->len = 3;
     p->code = 0x40;

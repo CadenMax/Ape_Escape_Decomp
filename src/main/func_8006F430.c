@@ -58,7 +58,7 @@ typedef struct {
 } Scr;
 
 extern GfxCtx D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -90,8 +90,8 @@ void func_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     if (n > 16) {
         n = 16;
     }
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     k *= 164;
     {
     SVECTOR *vp;

@@ -26,8 +26,8 @@ typedef struct {
 extern Unk800E6990 D_800E6990;
 extern SVECTOR D_800E69A0;
 extern Actor *D_800B4E00;
-extern SVECTOR D_800F4670[2];
-extern u8 D_800E7980[];
+extern SVECTOR D_800F4670_cameraEye[2];
+extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800EC3F0[];
 
 extern void func_80047DC4(void);
@@ -43,7 +43,7 @@ extern void func_80048BDC(void);
 extern void func_8004D7C0(void);
 extern void func_8004D42C(void);
 extern void func_8004CED4(void);
-extern void func_80046690(SVECTOR *, SVECTOR *, void *, void *, s32);
+extern void Camera_LookAt_80046690(SVECTOR *, SVECTOR *, void *, void *, s32);
 extern void func_80046A98(void);
 
 void func_80047BF0(void) {
@@ -94,8 +94,8 @@ void func_80047BF0(void) {
     func_8004D7C0();
     func_8004D42C();
     func_8004CED4();
-    p0 = &D_800F4670[0];
-    p1 = &D_800F4670[1];
+    p0 = &D_800F4670_cameraEye[0];
+    p1 = &D_800F4670_cameraEye[1];
     t = p0->vx;
     dx = D_800E69A0.vx;
     dy = D_800E69A0.vy;
@@ -109,6 +109,6 @@ void func_80047BF0(void) {
     p1->vx += dx;
     p1->vy += dy;
     p1->vz += dz;
-    func_80046690(p0, p1, D_800E7980, D_800EC3F0, (*(Thing **)((u8 *)&D_800E69A0 - 8))->unk2C);
+    Camera_LookAt_80046690(p0, p1, D_800E7980_viewMatrix, D_800EC3F0, (*(Thing **)((u8 *)&D_800E69A0 - 8))->unk2C);
     func_80046A98();
 }

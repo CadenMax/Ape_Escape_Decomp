@@ -11,7 +11,7 @@ extern s32 D_800EC410[];
 extern s8 D_8013FC38[];
 extern u8 D_80140260[];
 extern u8 D_800E7DC0[];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 
 void func_8013CDE8(void) {
     MATRIX sp10;
@@ -34,7 +34,7 @@ void func_8013CDE8(void) {
         sp50.vy = 0x400;
         sp50.vz = 0x400;
         func_80030E80(&sp10, &sp50);
-        func_8002FF70(&sp10, &D_800E7980, &sp10);
+        func_8002FF70(&sp10, &D_800E7980_viewMatrix, &sp10);
         func_8001610C(D_80140260, &sp10, D_800E7DC0);
         func_80017F1C(D_800EC410[2] + 0x100, D_800E7DC0, D_80140260, 0);
 
@@ -61,7 +61,7 @@ void func_8013CDE8(void) {
         sp50.vy = 0x400;
         sp50.vz = 0x400;
         func_80030E80(&sp10, &sp50);
-        func_8002FF70(&sp10, &D_800E7980, &sp10);
+        func_8002FF70(&sp10, &D_800E7980_viewMatrix, &sp10);
         func_8001610C(D_80140260, &sp10, D_800E7DC0);
         func_80017F1C(D_800EC410[2] + 0x100, D_800E7DC0, D_80140260, 0);
 

@@ -24,7 +24,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern s32 D_800AEC40;
 extern u8 D_800B4DC4;
 extern Obj *D_800B4DB8;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 
 extern void func_800154FC(Obj *, SVECTOR *);
 extern void func_8002FB20(MATRIX *);
@@ -70,8 +70,8 @@ s32 func_80040214(s32 mode) {
         tp.vy = D_800B4DB8->unk28;
         tp.vz = D_800B4DB8->unk2C;
     }
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     dist = func_800345F4(&D_800B4DC8_curMonkey->unk24, &tp);
     if (dist == 0) {
         return 1;

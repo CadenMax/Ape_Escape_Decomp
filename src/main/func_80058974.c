@@ -73,7 +73,7 @@ typedef struct {
 extern GfxCtx D_800EC410;
 extern Unk7890 D_800E7890;
 extern Unk6A20 D_800E6A20[];
-extern u8 D_800E7980[];
+extern u8 D_800E7980_viewMatrix[];
 extern char D_800A53D8[];
 extern char D_800A53E0[];
 extern char D_800A53E4[];
@@ -134,8 +134,8 @@ void func_80058974(void) {
         func_8008CCDC(D_800A53E8, e->unk12);
         t = i; k = i;
     }
-    func_8002FB20(D_800E7980);
-    func_8002FB50(D_800E7980);
+    func_8002FB20(D_800E7980_viewMatrix);
+    func_8002FB50(D_800E7980_viewMatrix);
     p = D_800EC410.prim;
     b = &D_800EC410.buf[D_800EC410.bufIdx];
     for (i = 0; i < D_800E7890.unk10; i++) {

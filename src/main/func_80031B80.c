@@ -114,7 +114,7 @@ extern s32 D_800E39A4;
 extern s32 D_800F4E90[];
 extern MATRIX D_800E9D20[];
 extern MATRIX D_800F47F0[];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800EC3F0;
 extern u32 D_800F51E0;
 extern s32 D_80154240;
@@ -231,7 +231,7 @@ s32 func_80031B80(s32 level, s32 arg1) {
         func_8004639C(&D_800E9D20[i]);
         func_8004639C(&D_800F47F0[i]);
     }
-    func_8004639C(&D_800E7980);
+    func_8004639C(&D_800E7980_viewMatrix);
     func_8004639C(&D_800EC3F0);
     func_8007B018();
     func_80069148(0);

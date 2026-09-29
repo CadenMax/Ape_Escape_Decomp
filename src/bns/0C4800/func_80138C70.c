@@ -42,9 +42,9 @@ typedef struct {
 extern MainStruct D_800EC410;
 extern PadStruct D_8013FC38;
 extern GameStruct D_8013F420;
-extern u8 D_800F4670[];
-extern u8 D_800F4678[];
-extern u8 D_800E7980[];
+extern u8 D_800F4670_cameraEye[];
+extern u8 D_800F4678_cameraAt[];
+extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800EC3F0[];
 extern u8 D_8013EE38[];
 extern u8 D_8013EE40[];
@@ -52,7 +52,7 @@ extern u8 D_8013EE40[];
 extern void func_801388A0(void);
 extern void func_8013B8D0(void);
 extern void func_801380F4(void);
-extern void func_80046690(void *, void *, void *, void *, s32);
+extern void Camera_LookAt_80046690(void *, void *, void *, void *, s32);
 extern void func_8013B4F4(void);
 extern void func_801360F0(void);
 extern void func_801364EC(void);
@@ -98,7 +98,7 @@ void func_80138C70(void) {
     D_800EC410.unk8268 = 0;
     D_800EC410.unk826A = 0;
     D_800EC410.unk826C = 0x1000;
-    func_80046690(D_800F4670, D_800F4678, D_800E7980, D_800EC3F0, 0);
+    Camera_LookAt_80046690(D_800F4670_cameraEye, D_800F4678_cameraAt, D_800E7980_viewMatrix, D_800EC3F0, 0);
     func_8013B4F4();
 
     while (1) {

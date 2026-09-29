@@ -69,7 +69,7 @@ extern GfxCtx D_800EC410;
 extern Wind D_80141B38;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern Drop D_80141408[];
 
 extern s32 func_800303E0(s32);
@@ -117,8 +117,8 @@ s32 func_8013F678(void) {
     D_80141B38.unk0.s = -3;
     sp->seed0 = D_800AE9D0;
     sp->seed1 = D_800AE9D2;
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     i = 0xE5;
     p = (PolyFT4 *)D_800EC410.prim;
     ot = D_800EC410.buf[D_800EC410.bufIdx].ot;

@@ -110,7 +110,7 @@ typedef struct Player {
 } Player;
 
 extern Game D_800E6990;
-extern s32 D_800E7980[];
+extern s32 D_800E7980_viewMatrix[];
 extern Gfx D_800EC410;
 extern Pad D_800E53E0;
 extern Player D_800EC2A0_player;
@@ -173,8 +173,8 @@ void func_80049614(Cam *cam, s32 mode) {
     v.vx = sc->unk10;
     v.vy = sc->unk1A - 0x80;
     v.vz = sc->unk14;
-    func_8002FB20(D_800E7980);
-    func_8002FB50(D_800E7980);
+    func_8002FB20(D_800E7980_viewMatrix);
+    func_8002FB50(D_800E7980_viewMatrix);
     func_80031350(&v, &sxy, &flag, &flag);
     sc->unk60 = sxy & 0xFFFF;
     sc->unk64 = sxy >> 16;

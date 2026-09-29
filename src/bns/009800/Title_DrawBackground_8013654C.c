@@ -22,7 +22,7 @@ extern Gfx D_800EC410;
 extern ModeSprite *D_800EC414;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800E798E;
 extern u32 D_80137868;
 extern u8 D_80137980[];
@@ -44,8 +44,8 @@ void Title_DrawBackground_8013654C(void) {
     s16 t;
 
     v = (SVECTOR *)0x1F8003C8;
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     D_80137868 += 0x40;
     if (D_80137868 > 0x400) {
         D_80137868 -= 0x400;

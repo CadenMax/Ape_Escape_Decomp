@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
 extern void func_800301D0(VECTOR *, VECTOR *);
 extern int func_800303E0(int);
@@ -16,9 +16,9 @@ void func_801368E8(SVECTOR *a, SVECTOR *b)
     int ny;
     int r;
 
-    D_800E7980.t[0] = -a->vx;
-    D_800E7980.t[1] = -a->vy;
-    D_800E7980.t[2] = -a->vz;
+    D_800E7980_viewMatrix.t[0] = -a->vx;
+    D_800E7980_viewMatrix.t[1] = -a->vy;
+    D_800E7980_viewMatrix.t[2] = -a->vz;
 
     d.vx = b->vx - a->vx;
     d.vy = 0;
@@ -33,15 +33,15 @@ void func_801368E8(SVECTOR *a, SVECTOR *b)
     func_800301D0(&d, &n);
     ny = n.vy;
     r = func_800303E0(n.vz * n.vz + n.vx * n.vx);
-    D_800E7980.m[0][0] = cy;
-    D_800E7980.m[0][1] = 0;
-    D_800E7980.m[0][2] = sy;
-    D_800E7980.m[1][0] = (sy * ny) >> 12;
-    D_800E7980.m[1][1] = r;
-    D_800E7980.m[1][2] = (-(ny * cy)) >> 12;
-    D_800E7980.m[2][0] = (-(r * sy)) >> 12;
-    D_800E7980.m[2][1] = ny;
-    D_800E7980.m[2][2] = (r * cy) >> 12;
-    func_80030470(&D_800E7980, (VECTOR *)D_800E7980.t, (VECTOR *)D_800E7980.t);
-    func_8002FF70(&D_800AF180, &D_800E7980, &D_800E7980);
+    D_800E7980_viewMatrix.m[0][0] = cy;
+    D_800E7980_viewMatrix.m[0][1] = 0;
+    D_800E7980_viewMatrix.m[0][2] = sy;
+    D_800E7980_viewMatrix.m[1][0] = (sy * ny) >> 12;
+    D_800E7980_viewMatrix.m[1][1] = r;
+    D_800E7980_viewMatrix.m[1][2] = (-(ny * cy)) >> 12;
+    D_800E7980_viewMatrix.m[2][0] = (-(r * sy)) >> 12;
+    D_800E7980_viewMatrix.m[2][1] = ny;
+    D_800E7980_viewMatrix.m[2][2] = (r * cy) >> 12;
+    func_80030470(&D_800E7980_viewMatrix, (VECTOR *)D_800E7980_viewMatrix.t, (VECTOR *)D_800E7980_viewMatrix.t);
+    func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }

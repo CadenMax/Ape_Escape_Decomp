@@ -38,7 +38,7 @@ typedef struct Unk9A654 {
 extern UnkEC410 D_800EC410;
 extern UnkEC140 D_800EC140;
 extern s32 D_800E7DC0[];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 
 extern void func_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
 extern void func_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
@@ -103,7 +103,7 @@ void func_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 arg3) {
     sp18.t[0] = x;
     sp18.t[1] = y;
     sp18.t[2] = z;
-    func_8002FF70(&D_800E7980, &sp18, &sp18);
+    func_8002FF70(&D_800E7980_viewMatrix, &sp18, &sp18);
     func_800161E0(&D_800EC140.unk10[12], (UnkE9D20 *)&sp18, D_800E7DC0);
     func_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[12]);
     func_800161E0(&D_800EC140.unk10[14], (UnkE9D20 *)&sp18, D_800E7DC0);

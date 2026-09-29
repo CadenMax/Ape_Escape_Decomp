@@ -21,7 +21,7 @@ typedef struct {
 extern s16 D_8013F442;
 extern MATRIX D_800E9D20;
 extern s32 D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 
 extern void func_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, int);
@@ -63,6 +63,6 @@ void func_8013C3A8(Obj *arg0) {
         sc->sv.vz = 0x800;
         func_800305D0(&D_800E9D20, &sc->sv);
     }
-    func_8002FF70(&D_800E7980, &D_800E9D20, &D_800E9D20);
+    func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D20, &D_800E9D20);
     func_8001610C(arg0, &D_800E9D20, &D_800E7DC0);
 }

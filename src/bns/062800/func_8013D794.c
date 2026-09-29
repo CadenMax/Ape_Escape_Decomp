@@ -43,7 +43,7 @@ typedef struct {
 } Ring;
 
 extern GfxCtx D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern int func_8002FC40(int);
@@ -66,8 +66,8 @@ void func_8013D794(Ring *r) {
     Tpage *t;
     Tag *ot;
 
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     v.vx = r->x;
     v.vy = r->y;
     v.vz = r->z;

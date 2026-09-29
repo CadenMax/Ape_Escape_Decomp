@@ -69,7 +69,7 @@ extern s32 D_8013F020;
 extern SVECTOR D_800F4BF0[];
 extern Obj D_8013FDB0[];
 extern Obj2 D_8013FE10[];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
 extern s32 D_800E7DC0;
 extern u8 D_8013EBA0[];
@@ -134,8 +134,8 @@ s32 func_80136F70(void) {
         }
         D_800EC410.unk00++;
         func_8008C470();
-        func_8004639C(&D_800E7980);
-        func_8002FF70(&D_800AF180, &D_800E7980, &D_800E7980);
+        func_8004639C(&D_800E7980_viewMatrix);
+        func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         p = D_800EC410.prim;
         p->len = 5;
         p->code = 0x65;

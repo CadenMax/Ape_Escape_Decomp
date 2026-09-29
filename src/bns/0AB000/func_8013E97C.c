@@ -64,7 +64,7 @@ typedef union { Scr *p; u32 i; } SP;
 
 extern Spark D_80140D00[4];
 extern GfxCtx D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern StructB D_801408C0;
 extern u8 D_80140470[];
 extern u16 D_800AE9D0;
@@ -96,8 +96,8 @@ void func_8013E97C(void) {
     u8 c;
     Scr *scr = (Scr *)0x1F800000;
 
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     p = (PFT4 *)D_800EC410.prim;
     ot = D_800EC410.ob[D_800EC410.idx].ot;
     for (i = 3, e = D_80140D00; i >= 0; i--, e++) {

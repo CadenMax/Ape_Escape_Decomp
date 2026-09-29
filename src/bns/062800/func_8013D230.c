@@ -37,7 +37,7 @@ typedef struct {
 } Tpage;
 
 extern GfxCtx D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
@@ -52,8 +52,8 @@ void func_8013D230(SVECTOR *v, s32 a, s32 b, s32 n) {
     Tag *ot;
     s32 idx;
 
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     gte_ldv3c(v);
     gte_rtpt();
     gte_stsxy3c(sxy);

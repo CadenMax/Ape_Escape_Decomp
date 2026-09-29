@@ -7,7 +7,7 @@ typedef struct {
     s32 a;
 } Out;
 
-extern u8 D_800E7980[];
+extern u8 D_800E7980_viewMatrix[];
 extern s16 D_800B4E10;
 extern s16 D_800B4E12;
 extern void func_8002FB20(void *);
@@ -25,8 +25,8 @@ s32 func_80051430(VECTOR *arg0, s32 arg1, s32 arg2) {
     u16 y;
     s16 v;
 
-    func_8002FB20(D_800E7980);
-    func_8002FB50(D_800E7980);
+    func_8002FB20(D_800E7980_viewMatrix);
+    func_8002FB50(D_800E7980_viewMatrix);
     sp10.vx = arg0->vx;
     sp10.vy = arg0->vy - arg1;
     sp10.vz = arg0->vz;

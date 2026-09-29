@@ -22,7 +22,7 @@ typedef struct {
 } Ctrl;
 
 extern Ctrl D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 
 extern void func_8004639C(MATRIX *m);
@@ -46,7 +46,7 @@ void func_80137848(SVECTOR *pos, void *arg1, void *arg2) {
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;
     func_80030BF0(arg1, &m);
-    func_8002FF70(&D_800E7980, &m, &m);
+    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
     func_800161E0(arg2, &m, &D_800E7DC0);
     func_80016D80(arg2);
     func_8001CE74(&D_800EC410.unk_80[D_800EC410.unk_0C], &D_800E7DC0, arg2);

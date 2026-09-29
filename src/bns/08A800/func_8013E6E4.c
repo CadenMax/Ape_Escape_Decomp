@@ -39,7 +39,7 @@ typedef struct {
 
 extern GfxCtx D_800EC410;
 extern u8 *D_800EC414;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern Spark D_80144370[];
 extern u32 D_80143A9C[];
 extern u8 D_80143718[];
@@ -69,8 +69,8 @@ void func_8013E6E4(void) {
             }
         }
     }
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     prim = (LineG2T *)D_800EC410.prim;
     ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
     for (i = 31, p = D_80144370; i >= 0; i--, p++) {

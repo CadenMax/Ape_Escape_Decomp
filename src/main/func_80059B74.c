@@ -69,7 +69,7 @@ extern Elem D_800B8DF0[];
 extern Model D_800F4CF0[];
 extern s32 D_800E7DC0;
 extern Gfx D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 
 extern void *func_800A3820(void *, s32, s32);
 extern void func_8001F624(VECTOR *, s32, s32, s32);
@@ -119,13 +119,13 @@ void func_80059B74(void) {
             m.t[0] = e->x;
             m.t[1] = e->y;
             m.t[2] = e->z;
-            func_8002FF70(&D_800E7980, &m, &m);
+            func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
             func_800161E0(&D_800F4CF0[e->model], &m, &D_800E7DC0);
             func_80017CF4(&D_800EC410.buf[D_800EC410.index], &D_800E7DC0, &D_800F4CF0[e->model]);
             continue;
         }
-        func_8002FB20(&D_800E7980);
-        func_8002FB50(&D_800E7980);
+        func_8002FB20(&D_800E7980_viewMatrix);
+        func_8002FB50(&D_800E7980_viewMatrix);
         u.sv.vx = e->x;
         u.sv.vy = e->y;
         u.sv.vz = e->z;

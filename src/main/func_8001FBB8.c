@@ -32,7 +32,7 @@ extern s16 D_800AE9C0[];
 extern SVECTOR D_800B8C68[2][12];
 extern UnkAE990 D_800AE990[];
 extern UnkE7DC0 D_800E7DC0[];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -79,8 +79,8 @@ void func_8001FBB8(void) {
         D_800B8C68[cur][i].vz = ((D_800B8C68[cur][i].vz * 2) + avg.vz) / 3;
     }
 
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
 
     for (i = 0; i < 12; i++) {
         gte_ldv0(&D_800B8C68[cur][i]);

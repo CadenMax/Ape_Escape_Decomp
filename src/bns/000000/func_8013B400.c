@@ -52,7 +52,7 @@ typedef struct {
 
 extern GfxCtx D_800EC410;
 extern u8 *D_800EC414;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern u16 D_8013C800[];
@@ -95,7 +95,7 @@ void func_8013B400(Arg0 *arg0, s16 *arg1) {
     s32 xy3;
 
     func_801396E4(&m, arg1, 1);
-    func_8002FF70(&D_800E7980, &m, &m);
+    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
     func_8002FB20(&m);
     func_8002FB50(&m);
     fp = func_800315F0();

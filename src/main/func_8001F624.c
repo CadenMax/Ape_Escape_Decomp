@@ -69,7 +69,7 @@ typedef struct {
 } GfxEnv;
 
 extern GfxEnv D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern void func_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
@@ -110,7 +110,7 @@ void func_8001F624(s32 *arg0, s32 arg1, s32 size, s32 rot) {
     w->m.t[0] = arg0[0];
     w->m.t[1] = arg1;
     w->m.t[2] = arg0[2];
-    func_8002FF70(&D_800E7980, &w->m, &w->m);
+    func_8002FF70(&D_800E7980_viewMatrix, &w->m, &w->m);
     func_8002FB20(&w->m);
     func_8002FB50(&w->m);
     w->c.vx = 0;

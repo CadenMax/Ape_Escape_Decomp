@@ -27,7 +27,7 @@ typedef struct {
 extern Debris D_800BB9E0[12];
 extern Obj32 *D_800B4E24;
 extern MATRIX D_800E7DC0;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern EcStruct D_800EC410;
 
 extern void func_8002FCE0(SVECTOR *rot, MATRIX *m);
@@ -57,7 +57,7 @@ void func_800713D0(void) {
         sp10.t[1] = p->pos.y;
         sp10.t[2] = p->pos.z;
         func_80031850(&sp10, &p->mtx, &sp10);
-        func_8002FF70(&D_800E7980, &sp10, &sp10);
+        func_8002FF70(&D_800E7980_viewMatrix, &sp10, &sp10);
         func_8001610C(&D_800B4E24[p->index], &sp10, &D_800E7DC0);
         func_80017E7C(&D_800EC410.arr[D_800EC410.unkC], &D_800E7DC0, &D_800B4E24[p->index]);
 

@@ -31,7 +31,7 @@ typedef struct {
 extern UnkEC410 D_800EC410;
 extern PolyF3x *D_800EC414;
 extern void *D_800F52B0[32];
-extern u8 D_800E7980[];
+extern u8 D_800E7980_viewMatrix[];
 
 extern void func_8002FB20(void *);
 extern void func_8002FB50(void *);
@@ -47,8 +47,8 @@ void func_8007CFB4(void) {
     s32 y;
 
     poly = D_800EC410.unk4;
-    func_8002FB20(D_800E7980);
-    func_8002FB50(D_800E7980);
+    func_8002FB20(D_800E7980_viewMatrix);
+    func_8002FB50(D_800E7980_viewMatrix);
     for (i = 0; i < 0x20; i++) {
         if (D_800F52B0[i] != 0) {
             func_80031350(D_800F52B0[i], &sp10[0], &sp10[1], &sp10[1]);

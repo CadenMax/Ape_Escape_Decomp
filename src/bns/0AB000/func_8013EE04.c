@@ -102,7 +102,7 @@ typedef struct {
 } Scr;
 
 extern GfxCtx D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern StructB D_801408C0;
 extern s32 D_801408CC;
 extern Boom D_80140900;
@@ -125,8 +125,8 @@ void func_8013EE04(void) {
     s16 y;
     u16 sx;
 
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     i = D_801408C0.unk0 % 3;
     p = D_800EC410.prim;
     scr = (Scr *)0x1F800000;

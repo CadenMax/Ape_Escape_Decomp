@@ -42,7 +42,7 @@ typedef struct {
 } Gfx;
 
 extern UnkF5AE0 D_800F5AE0;
-extern Mat D_800E7980;
+extern Mat D_800E7980_viewMatrix;
 extern UnkEC1D0 D_800EC1D0;
 extern u8 D_800E7DC0[];
 extern Gfx D_800EC410;
@@ -72,7 +72,7 @@ void func_80099BC0(void) {
     m.t[0] = p->mat.t[0];
     m.t[1] = p->mat.t[1];
     m.t[2] = p->mat.t[2];
-    func_8002FF70(&D_800E7980, &m, &m);
+    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
     /* identical arms: the join stops cse turning o->unk0 into a %hi-based load */
     if (p) {
         o = &D_800EC1D0;

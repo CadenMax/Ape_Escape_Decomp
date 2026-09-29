@@ -61,7 +61,7 @@ extern Emitter D_800BAE50;
 extern Player D_800F5AE0;
 extern u16 D_800AE9D0;
 extern u8 D_800B1C80[];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern s32 func_8005DCA8(void);
 extern s32 func_80068BDC(void);
 extern void func_8006F430(SVECTOR *, s32, u8 *, s32);
@@ -123,8 +123,8 @@ void func_8006D0A4(void) {
     if (frame & 1) {
         return;
     }
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     gte_ldv0(e);
     gte_rtps();
     gte_stsxy(&scr->sxy);

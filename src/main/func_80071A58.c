@@ -57,7 +57,7 @@ extern Base D_800BBD10;
 extern Obj D_800BBD14;
 extern Obj D_800BBD84;
 extern Gfx D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -91,8 +91,8 @@ void func_80071A58(void) {
     }
     for (i = 0; i < n; i++) {
         e = &D_800BBD10.entries[i];
-        func_8002FB20(&D_800E7980);
-        func_8002FB50(&D_800E7980);
+        func_8002FB20(&D_800E7980_viewMatrix);
+        func_8002FB50(&D_800E7980_viewMatrix);
         gte_ldv0_m(&e->pos);
         gte_SetDQ40();
         gte_rtps();

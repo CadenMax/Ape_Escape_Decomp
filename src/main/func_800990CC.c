@@ -34,7 +34,7 @@ typedef struct Unk800E9D20 {
 } Unk800E9D20;
 
 extern MATRIX D_800F49D0;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern SVECTOR D_800A6910;
 extern SVECTOR D_800A6918;
 extern s16 D_800F5240;
@@ -126,8 +126,8 @@ void func_800990CC(void) {
 
     func_800302F0(&D_800E0890.unk14->unk60, &D_800E0890.unk14->unk60);
 
-    func_8002FF70(&D_800E7980, &D_800E0890.unk14->unk40, &D_800E0890.unk14->unk40);
-    func_8002FF70(&D_800E7980, &D_800E0890.unk14->unk60, &D_800E0890.unk14->unk60);
+    func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890.unk14->unk40, &D_800E0890.unk14->unk40);
+    func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890.unk14->unk60, &D_800E0890.unk14->unk60);
 
     func_80016A80(&D_800E0890);
     func_80017CF4(D_800EC418, &D_800E7DC0, &D_800E0890);

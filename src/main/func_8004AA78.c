@@ -36,7 +36,7 @@ typedef struct {
 
 extern Unk800F5AE0 D_800F5AE0;
 extern Unk800EC2A0 D_800EC2A0_player;
-extern u8 D_800E7980[];
+extern u8 D_800E7980_viewMatrix[];
 extern u16 D_800E5562;
 extern u16 D_800E6996;
 
@@ -68,8 +68,8 @@ void func_8004AA78(Actor *a) {
     v.vy = y;
     z = D_800F5AE0.z;
     v.vz = z + D_800F5AE0.vz * 4;
-    func_8002FB20(D_800E7980);
-    func_8002FB50(D_800E7980);
+    func_8002FB20(D_800E7980_viewMatrix);
+    func_8002FB50(D_800E7980_viewMatrix);
     d = func_80031350(&v, &o, &o.a, &o.a);
     if (d <= 0) {
         d = 1;

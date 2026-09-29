@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
 extern long func_800301D0(VECTOR *, VECTOR *);
 extern long func_800303E0(long);
@@ -17,9 +17,9 @@ void func_80136000(SVECTOR *arg0, SVECTOR *arg1)
     VECTOR scale;
     long a, b, c, r;
 
-    D_800E7980.t[0] = -arg0->vx;
-    D_800E7980.t[1] = -arg0->vy;
-    D_800E7980.t[2] = -arg0->vz;
+    D_800E7980_viewMatrix.t[0] = -arg0->vx;
+    D_800E7980_viewMatrix.t[1] = -arg0->vy;
+    D_800E7980_viewMatrix.t[2] = -arg0->vz;
 
     dir.vx = arg1->vx - arg0->vx;
     dir.vy = 0;
@@ -35,23 +35,23 @@ void func_80136000(SVECTOR *arg0, SVECTOR *arg1)
     b = out.vy;
     r = func_800303E0(out.vz * out.vz + out.vx * out.vx);
 
-    D_800E7980.m[0][0] = c;
-    D_800E7980.m[0][1] = 0;
-    D_800E7980.m[0][2] = a;
-    D_800E7980.m[1][0] = (a * b) >> 12;
-    D_800E7980.m[1][1] = r;
-    D_800E7980.m[1][2] = -(b * c) >> 12;
-    D_800E7980.m[2][0] = -(r * a) >> 12;
-    D_800E7980.m[2][1] = b;
-    D_800E7980.m[2][2] = (r * c) >> 12;
+    D_800E7980_viewMatrix.m[0][0] = c;
+    D_800E7980_viewMatrix.m[0][1] = 0;
+    D_800E7980_viewMatrix.m[0][2] = a;
+    D_800E7980_viewMatrix.m[1][0] = (a * b) >> 12;
+    D_800E7980_viewMatrix.m[1][1] = r;
+    D_800E7980_viewMatrix.m[1][2] = -(b * c) >> 12;
+    D_800E7980_viewMatrix.m[2][0] = -(r * a) >> 12;
+    D_800E7980_viewMatrix.m[2][1] = b;
+    D_800E7980_viewMatrix.m[2][2] = (r * c) >> 12;
 
-    func_80030470(&D_800E7980, (VECTOR *)&D_800E7980.t[0], (VECTOR *)&D_800E7980.t[0]);
-    func_8002FF70(&D_800AF180, &D_800E7980, &D_800E7980);
+    func_80030470(&D_800E7980_viewMatrix, (VECTOR *)&D_800E7980_viewMatrix.t[0], (VECTOR *)&D_800E7980_viewMatrix.t[0]);
+    func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 
     func_8004639C(&sp30);
     scale.vx = 0x2000;
     scale.vy = 0x2000;
     scale.vz = 0x2000;
     func_800305D0(&sp30, &scale);
-    func_8002FF70(&sp30, &D_800E7980, &D_800E7980);
+    func_8002FF70(&sp30, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }

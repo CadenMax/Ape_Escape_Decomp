@@ -23,7 +23,7 @@ typedef struct Unk800EC2A0 {
 extern u8 D_800E69D6;
 extern Unk800EC2A0 D_800EC2A0_player;
 extern u8 D_800EC2C4[];
-extern u8 D_800E7980[];
+extern u8 D_800E7980_viewMatrix[];
 extern Unk8007A38C D_800F5150[];
 
 extern void func_8004B56C(Vec3s16 *);
@@ -55,8 +55,8 @@ void func_8007A38C(void) {
     if (temp != 0) {
         func_8007A4EC(temp);
     }
-    func_8002FB20(D_800E7980);
-    func_8002FB50(D_800E7980);
+    func_8002FB20(D_800E7980_viewMatrix);
+    func_8002FB50(D_800E7980_viewMatrix);
     for (i = 0; i < 3; i++) {
         if (D_800F5150[i].unk0 != 0) {
             if (D_800F5150[i].unk4 > 0) {

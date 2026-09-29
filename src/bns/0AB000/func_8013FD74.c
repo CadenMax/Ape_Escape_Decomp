@@ -65,7 +65,7 @@ typedef struct {
 extern StructB D_801408C0;
 extern Actor D_80140470;
 extern Actor D_800EC2A0_player;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0;
 extern s16 D_800E6A7E;
 extern u8 D_801408EC[];
@@ -117,8 +117,8 @@ void func_8013FD74(void) {
         D_800EC2A0_player.x = (v.vx * 15) >> 4;
         D_800EC2A0_player.z = ((v.vz * 15) >> 4) + 0x1000;
     }
-    func_8002FB20(&D_800E7980);
-    func_8002FB50(&D_800E7980);
+    func_8002FB20(&D_800E7980_viewMatrix);
+    func_8002FB50(&D_800E7980_viewMatrix);
     tx = D_800EC2A0_player.x;
     gte_li12(0x1F800020);
     scr->v.vx = tx;

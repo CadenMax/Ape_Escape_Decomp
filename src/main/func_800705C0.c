@@ -72,7 +72,7 @@ typedef struct {
 
 extern GfxCtx D_800EC410;
 extern Chunk D_800BB500[32];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern SVECTOR D_800B20A4[];
 extern SVECTOR D_800B20BC[];
 extern SVECTOR D_800B20D4[];
@@ -102,7 +102,7 @@ void func_800705C0(void) {
     u32 uv0, uv1, uv2;
 
     flag = (((GfxCtx2 *)&D_800EC410)->unk812E == 0x23) << 25;
-    scr->cam = D_800E7980;
+    scr->cam = D_800E7980_viewMatrix;
     for (i = 31, e = D_800BB500; i >= 0; i--, e++) {
         if (e->life == 0) {
             continue;

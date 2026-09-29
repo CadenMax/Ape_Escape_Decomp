@@ -60,7 +60,7 @@ typedef struct {
 
 extern GfxCtx D_800EC410;
 extern u8 *D_800EC414;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern Spark D_801423D8[];
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -75,7 +75,7 @@ void func_8013D4CC(void) {
     s32 i;
     s32 v;
 
-    sp->base = D_800E7980;
+    sp->base = D_800E7980_viewMatrix;
     prim = (PolyG3 *)D_800EC410.prim;
     ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
     v = 0x18;

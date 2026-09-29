@@ -50,7 +50,7 @@ typedef struct {
 } Model;
 
 extern MATRIX D_800F47F0[];
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -78,7 +78,7 @@ void func_800157A0(Model *arg0, s32 flags) {
     m->t[1] = arg0->unk28;
     m->t[2] = arg0->unk2C;
     D_800F47F0[0] = *m;
-    func_8002FF70(&D_800E7980, m, m);
+    func_8002FF70(&D_800E7980_viewMatrix, m, m);
     for (i = 0; i < n; i++) {
         if (k->bone == i + 1 && k->type == 1) {
             r.vx = d->x * 4;

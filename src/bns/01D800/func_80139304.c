@@ -22,7 +22,7 @@ typedef struct UnkArg {
 } UnkArg;
 
 extern UnkF4 D_800F4CF0[];
-extern u8 D_800E7980[];
+extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800E7DC0[];
 extern void *D_800EC418;
 
@@ -43,7 +43,7 @@ void func_80139304(s32 arg0, UnkArg *arg1) {
     sp10.t[1] = arg1->unk6;
     sp10.t[2] = arg1->unk8;
     func_80014770(arg1->unk15 << 6, &sp10);
-    func_8002FF70(D_800E7980, &sp10, &sp10);
+    func_8002FF70(D_800E7980_viewMatrix, &sp10, &sp10);
     ptr = &D_800F4CF0[arg0];
     if (ptr->unk0->unkA != 0) {
         var_s0 = (u8 *)0x1F800080;

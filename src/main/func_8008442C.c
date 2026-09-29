@@ -34,7 +34,7 @@ extern s32 D_800EC088;
 extern Struct800BF060 D_800BF060[];
 extern Struct800BF360 D_800BF360;
 extern u8 D_800B2972;
-extern u8 D_800E7980[];
+extern u8 D_800E7980_viewMatrix[];
 
 extern void func_8002FB20(void *);
 extern void func_8002FB50(void *);
@@ -69,8 +69,8 @@ void func_8008442C(void) {
         if (e->unk17 >= 1 && e->unk17 <= 45 && !(e->unk17 & 1)) {
             continue;
         }
-        func_8002FB20(D_800E7980);
-        func_8002FB50(D_800E7980);
+        func_8002FB20(D_800E7980_viewMatrix);
+        func_8002FB50(D_800E7980_viewMatrix);
         r = func_80031350(&e->unk4, &sp18, &sp1C, &sp1C);
         if (r > max || r <= 0) {
             continue;

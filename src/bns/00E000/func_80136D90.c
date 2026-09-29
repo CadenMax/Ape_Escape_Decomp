@@ -24,7 +24,7 @@ typedef struct Context {
 
 extern Model *D_8013B234;
 extern Context D_800EC060;
-extern char D_800E7980[];
+extern char D_800E7980_viewMatrix[];
 extern s32 D_8013AF98, D_8013AF9C;
 extern s16 D_8013AF92, D_8013AF8E, D_8013AF90;
 extern void func_8008C0FC(void);
@@ -56,7 +56,7 @@ s32 func_80136D90(void) {
     D_800EC060.z = 4096;
     D_800EC060.flag = 0;
     func_80032418();
-    func_8004639C(D_800E7980);
+    func_8004639C(D_800E7980_viewMatrix);
     D_8013AF98 = 0;
     D_8013AF9C = 16;
     D_8013AF92 = -1;

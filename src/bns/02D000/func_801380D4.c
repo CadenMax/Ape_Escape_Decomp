@@ -17,7 +17,7 @@ typedef struct GlobalBlk {
 } GlobalBlk;
 
 extern GlobalBlk D_800EC410;
-extern MATRIX D_800E7980;
+extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
 extern MATRIX D_800AE920;
 extern s32 D_80138D28;
@@ -48,7 +48,7 @@ void func_801380D4(void) {
     BigElem *elem;
     s32 f;
 
-    D_800E7980 = D_800AF180;
+    D_800E7980_viewMatrix = D_800AF180;
     m = D_800AE920;
     m.t[0] = 0x40;
     m.t[1] = 0x10;
