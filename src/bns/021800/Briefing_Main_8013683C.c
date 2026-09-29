@@ -33,7 +33,13 @@ extern u8 *func_801361D8(u8 *, s32);
 extern void func_80097DEC(s32, void *);
 extern void func_8002E540(s32);
 
-s32 func_8013683C(void) {
+/* Stage briefing before a stage (modes 8, 0xA, 0x12, 0x17; module bns.021800).
+ * Seen in PCSX-Redux: 0xA "This stage has been COMPLETED" with monkeys and coin
+ * counts, 0x12 "TIME ATTACK! Capture N monkeys, Beat the best time", and mode 8
+ * after the NEW GAME intro (room 1). Mode 8 (first visit) first runs
+ * func_80136A1C, then carries on as 0xA. Next mode: 0x12 -> 0x13 (time attack
+ * play), 0x17 -> 0x18 (Buzz Attack race), otherwise 0xB (normal play). */
+s32 Briefing_Main_8013683C(void) {
     Buf8 sp10;
     s32 id;
     s8 c;
