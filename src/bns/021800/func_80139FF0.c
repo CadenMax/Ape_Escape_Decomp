@@ -41,7 +41,7 @@ typedef struct {
 } State;
 
 extern Gfx D_800EC410;
-extern State D_8013B9D8;
+extern State D_8013B9D8_textCursor;
 
 void func_80139FF0(s32 x, s32 y) {
     Poly *p = D_800EC410.prim;
@@ -57,7 +57,7 @@ void func_80139FF0(s32 x, s32 y) {
     p->y2 = 128+y;
     p->x3 = 192+x;
     p->y3 = 128+y;
-    p->tpage = D_8013B9D8.toggle ? 0x193 : 0x183;
+    p->tpage = D_8013B9D8_textCursor.toggle ? 0x193 : 0x183;
     p->u0 = 0;
     p->v0 = 0;
     p->u1 = 192;
@@ -79,7 +79,7 @@ void func_80139FF0(s32 x, s32 y) {
     p->y2 = 128+y;
     p->x3 = 192;
     p->y3 = 128+y;
-    p->tpage = D_8013B9D8.toggle ? 0x190 : 0x180;
+    p->tpage = D_8013B9D8_textCursor.toggle ? 0x190 : 0x180;
     p->u0 = 0;
     p->v0 = 0;
     p->u1 = 192;

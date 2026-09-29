@@ -26,7 +26,9 @@ typedef struct {
 
 extern Gfx D_800EC410;
 extern void func_8002B400(void *, s32);
-void func_80139748(void) {
+/* Full-screen black tile at the back of the ordering table, plus a draw-mode
+ * packet from main's func_8002B400. */
+void Briefing_DrawBlackBackground_80139748(void) {
     Tile *p = (Tile *)D_800EC410.prim;
 
     p->len = 3;

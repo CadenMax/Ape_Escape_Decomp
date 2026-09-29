@@ -48,7 +48,7 @@ typedef struct {
 } Pad;
 
 extern Gfx D_800EC410;
-extern State D_8013B9D8;
+extern State D_8013B9D8_textCursor;
 extern s32 D_8013AEE0;
 extern s16 D_8013B4B4;
 extern s16 D_8013B4B6;
@@ -100,21 +100,21 @@ s32 func_80137198(void) {
             n = 1;
         }
         func_80138138(n);
-        if (D_8013B9D8.unk48 != 0) {
+        if (D_8013B9D8_textCursor.unk48 != 0) {
             func_801380DC();
         }
         func_80138118();
         func_801385B0();
-        func_80136000(&D_8013B9D8.unk10, &D_8013B9D8.unk18);
+        func_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
         func_80016F54();
         func_801399DC(D_8013B730);
         D_8013AEE0 = 1;
-        D_8013B9D8.unk28 = 0;
-        D_8013B9D8.unk2A = 0;
+        D_8013B9D8_textCursor.unk28 = 0;
+        D_8013B9D8_textCursor.unk2A = 0;
         Sound_PlaySE_800878D0(0xAC);
         return 0;
     case 1:
-        y = D_8013B9D8.unk2A;
+        y = D_8013B9D8_textCursor.unk2A;
         if (y < 6) {
             x = y * 192 / 5;
             if (x > 0xC0) {
@@ -129,22 +129,22 @@ s32 func_80137198(void) {
             }
         }
         func_80139FF0(x, y);
-        if (++D_8013B9D8.unk2A >= 11) {
-            D_8013B9D8.unk28 = 2;
+        if (++D_8013B9D8_textCursor.unk2A >= 11) {
+            D_8013B9D8_textCursor.unk28 = 2;
         }
         return 0;
     case 2:
-        if ((D_800E53E0.unk158 & D_800E53E0.unk160 & 0x860) || *D_8013B9D8.unk20 == 0x3FC0) {
+        if ((D_800E53E0.unk158 & D_800E53E0.unk160 & 0x860) || *D_8013B9D8_textCursor.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_8013B4B4 = 1;
             D_8013AEE0 = 3;
-            D_8013B9D8.unk28 = 0;
-            D_8013B9D8.unk2A = 10;
+            D_8013B9D8_textCursor.unk28 = 0;
+            D_8013B9D8_textCursor.unk2A = 10;
         }
         break;
     case 3:
-        if (D_8013B9D8.unk28 < 2) {
-            y = D_8013B9D8.unk2A;
+        if (D_8013B9D8_textCursor.unk28 < 2) {
+            y = D_8013B9D8_textCursor.unk2A;
             if (y < 6) {
                 x = y * 192 / 5;
                 if (x > 0xC0) {
@@ -160,14 +160,14 @@ s32 func_80137198(void) {
             }
             func_8013A144(x, y);
         }
-        if (--D_8013B9D8.unk2A < 0) {
+        if (--D_8013B9D8_textCursor.unk2A < 0) {
             func_800870A8(1);
             return -1;
         }
         return 0;
     }
     func_801385B0();
-    func_80136000(&D_8013B9D8.unk10, &D_8013B9D8.unk18);
+    func_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
     func_80016F54();
     func_801399DC(D_8013B730);
     if (func_80010CA4(D_800EC410.u.s.unk812E) == 10) {

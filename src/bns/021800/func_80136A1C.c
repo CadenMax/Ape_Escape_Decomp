@@ -71,7 +71,7 @@ typedef struct {
 extern Unk8 D_8013AE30;
 extern GfxCtx D_800EC410;
 extern Unk800EC060 D_800EC060;
-extern Ctl D_8013B9D8;
+extern Ctl D_8013B9D8_textCursor;
 extern u8 D_8013B2B0[];
 extern u8 D_8013B2EC[];
 extern u8 D_8013B328[];
@@ -96,7 +96,7 @@ extern void func_8005DF78(void);
 extern void func_8008C470(void);
 extern s32 func_80137198(void);
 extern void func_8002E540(s32);
-extern void func_80139748(void);
+extern void Briefing_DrawBlackBackground_80139748(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
@@ -119,42 +119,42 @@ s32 func_80136A1C(void) {
     D_800EC060.unk2C = 0x1000;
     func_800286EC(0);
     func_8008C0FC();
-    D_8013B9D8.unk20 = D_8013B2B0;
-    D_8013B9D8.unk48 = 0;
+    D_8013B9D8_textCursor.unk20 = D_8013B2B0;
+    D_8013B9D8_textCursor.unk48 = 0;
     n = 0;
     switch (func_80010CA4(D_800EC410.unk812E)) {
     case 2:
         n = 2;
-        D_8013B9D8.unk20 = D_8013B2EC;
+        D_8013B9D8_textCursor.unk20 = D_8013B2EC;
         break;
     case 4:
         n = 4;
-        D_8013B9D8.unk20 = D_8013B328;
+        D_8013B9D8_textCursor.unk20 = D_8013B328;
         break;
     case 5:
         n = 6;
-        D_8013B9D8.unk20 = D_8013B364;
+        D_8013B9D8_textCursor.unk20 = D_8013B364;
         break;
     case 7:
         n = 8;
-        D_8013B9D8.unk20 = D_8013B3A0;
+        D_8013B9D8_textCursor.unk20 = D_8013B3A0;
         break;
     case 10:
         n = 0xA;
-        D_8013B9D8.unk20 = D_8013B3DC;
+        D_8013B9D8_textCursor.unk20 = D_8013B3DC;
         break;
     case 11:
         n = 0xC;
-        D_8013B9D8.unk20 = D_8013B450;
-        D_8013B9D8.unk48 = 1;
+        D_8013B9D8_textCursor.unk20 = D_8013B450;
+        D_8013B9D8_textCursor.unk48 = 1;
         break;
     }
     D_8013AF04.unk8 += n;
     D_8013AF04.unk10 += n;
     func_80011194(&D_8013AF04);
-    D_8013B9D8.unk4 = 0x3FDF;
-    D_8013B9D8.unk6 = 6;
-    D_8013B9D8.unkC = 0x10;
+    D_8013B9D8_textCursor.unk4 = 0x3FDF;
+    D_8013B9D8_textCursor.unk6 = 6;
+    D_8013B9D8_textCursor.unkC = 0x10;
     D_800EC410.buf[1].draw.isbg = 1;
     D_800EC410.buf[0].draw.isbg = 1;
     D_800EC410.buf[1].draw.r0 = 0;
@@ -174,21 +174,21 @@ s32 func_80136A1C(void) {
         func_8002E540(2);
         D_800EC410.unk0++;
         if (D_8013AEE0 == 1 || D_8013AEE0 == 3) {
-            k = D_8013B9D8.unk28;
+            k = D_8013B9D8_textCursor.unk28;
             if (k == 0) {
-                func_80139748();
+                Briefing_DrawBlackBackground_80139748();
                 func_80028F1C(&D_800EC410.buf[D_800EC410.unkC].disp);
                 func_80028D50(&D_800EC410.buf[D_800EC410.unkC].draw);
-                D_8013B9D8.unk28 = 1;
-                D_8013B9D8.unk2C = D_800EC410.unkC;
+                D_8013B9D8_textCursor.unk28 = 1;
+                D_8013B9D8_textCursor.unk2C = D_800EC410.unkC;
             } else if (k == 1) {
                 D_800EC410.buf[1].draw.isbg = 0;
                 D_800EC410.buf[0].draw.isbg = 0;
-                func_80028F1C(&D_800EC410.buf[D_8013B9D8.unk2C].disp);
-                func_80028D50(&D_800EC410.buf[(s16)(D_8013B9D8.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410.buf[D_8013B9D8_textCursor.unk2C].disp);
+                func_80028D50(&D_800EC410.buf[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
             } else if (k == 2) {
-                func_80028F1C(&D_800EC410.buf[D_8013B9D8.unk2C].disp);
-                func_80028D50(&D_800EC410.buf[(s16)(D_8013B9D8.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410.buf[D_8013B9D8_textCursor.unk2C].disp);
+                func_80028D50(&D_800EC410.buf[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
                 D_800EC410.buf[1].draw.isbg = 1;
                 D_800EC410.buf[0].draw.isbg = 1;
                 D_8013AEE0 = k;

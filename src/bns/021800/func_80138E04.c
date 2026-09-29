@@ -40,8 +40,8 @@ typedef struct {
 } Scratch;
 
 extern Gfx D_800EC410;
-extern TextState D_8013B9D8;
-extern void func_80139660(u8 *);
+extern TextState D_8013B9D8_textCursor;
+extern void Briefing_DrawText_80139660(u8 *);
 extern s32 func_80010CC0(s32);
 extern s32 func_80098090(s32);
 
@@ -99,13 +99,13 @@ void func_80138E04(void) {
     n = sc->unk4;
     buf = sc->buf;
     FMT2(buf, n, sc->unk8);
-    D_8013B9D8.x = 0x40;
-    D_8013B9D8.y = 0xC8;
-    func_80139660(buf);
+    D_8013B9D8_textCursor.x = 0x40;
+    D_8013B9D8_textCursor.y = 0xC8;
+    Briefing_DrawText_80139660(buf);
     FMT(buf, func_80098090(func_80010CC0(((Gfx2 *)&D_800EC410)->unk812E)), sc->unkE);
-    D_8013B9D8.x = 0xB4;
-    D_8013B9D8.y = 0xC8;
-    func_80139660(buf);
+    D_8013B9D8_textCursor.x = 0xB4;
+    D_8013B9D8_textCursor.y = 0xC8;
+    Briefing_DrawText_80139660(buf);
     p = D_800EC410.prim;
     p->len = 5;
     p->code = 0x65;
@@ -117,7 +117,7 @@ void func_80138E04(void) {
     p->clut = 0x7177;
     p->w = 0x20;
     p->h = 0x20;
-    addp(D_8013B9D8.ot, p);
+    addp(D_8013B9D8_textCursor.ot, p);
     p++;
     p->mode = 0xE100022F;
     p->u = 0xA0;
@@ -129,7 +129,7 @@ void func_80138E04(void) {
     p->clut = 0x3A7F;
     p->w = 0x20;
     p->h = 0x20;
-    addp(D_8013B9D8.ot, p);
+    addp(D_8013B9D8_textCursor.ot, p);
     p++;
     D_800EC410.prim = p;
 }

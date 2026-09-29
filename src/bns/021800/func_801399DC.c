@@ -60,7 +60,7 @@ typedef struct Ctl {
     s32 unk48;
 } Ctl;
 
-extern Ctl D_8013B9D8;
+extern Ctl D_8013B9D8_textCursor;
 extern u8 D_8013B090[];
 extern s32 D_800EA120;
 extern s32 D_800E9D40;
@@ -129,7 +129,7 @@ void func_801399DC(Item *arr) {
             if (D_800EC410.unk8128 == 0x17) {
                 continue;
             }
-            if (D_8013B9D8.unk20 == D_8013B090) {
+            if (D_8013B9D8_textCursor.unk20 == D_8013B090) {
                 k = func_8002FB70(D_800EC410.frame << 4) / 80 + 0x96;
             } else {
                 k = func_8002FB70(D_800EC410.frame << 4) / 50 + 0x8C;
@@ -141,7 +141,7 @@ void func_801399DC(Item *arr) {
             func_80139E44(k);
         } else {
             func_80017CF4(&D_800EC410.elems[D_800EC410.unkC], &D_800E7DC0, p);
-            if (D_8013B9D8.unk48 != 0) {
+            if (D_8013B9D8_textCursor.unk48 != 0) {
                 func_8001610C(D_800B4E24 + 0x80, &D_800E9D40, &D_800E7DC0);
                 func_80017F1C(D_800EC410.unk8, &D_800E7DC0, D_800B4E24 + 0x80, 0);
             }

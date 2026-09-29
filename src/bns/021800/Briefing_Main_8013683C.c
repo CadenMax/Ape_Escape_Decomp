@@ -19,17 +19,17 @@ extern GameState D_800EC410;
 extern Buf8 D_8013AE30;
 extern s32 D_8013AEE0;
 extern s32 D_8013BA20;
-extern s8 D_8013B48C[];
-extern u8 D_8013AF50[];
+extern s8 D_8013B48C_levelNameIndex[];
+extern u8 D_8013AF50_levelNames[];
 extern u8 D_800F4518[];
 
 extern void func_80136A1C(void);
 extern s32 func_8009648C(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_800286EC(s32);
-extern void func_801375B4(void);
+extern void Briefing_Screen_801375B4(void);
 extern s32 func_80010CC0(s32);
-extern u8 *func_801361D8(u8 *, s32);
+extern u8 *Briefing_NthString_801361D8(u8 *, s32);
 extern void func_80097DEC(s32, void *);
 extern void func_8002E540(s32);
 
@@ -49,7 +49,7 @@ s32 Briefing_Main_8013683C(void) {
     sp10 = D_8013AE30;
     D_8013AEE0 = 0;
     if (D_800EC410.unk8128 == 8) {
-        func_80136A1C();
+        func_80136A1C(); /* first visit only: an extra screen before the briefing */
         D_800EC410.unk8128 = 0xA;
         D_8013AEE0 = 0;
         D_8013BA20 = 0;
@@ -63,7 +63,7 @@ s32 Briefing_Main_8013683C(void) {
             return 0;
         }
     }
-    func_801375B4();
+    Briefing_Screen_801375B4();
     if (D_800EC410.unk8128 == 0x12) {
         D_800EC410.unk8128 = 0x13;
     } else if (D_800EC410.unk8128 == 0x17) {
@@ -71,10 +71,12 @@ s32 Briefing_Main_8013683C(void) {
     } else {
         D_800EC410.unk8128 = 0xB;
     }
+    /* copy the stage name into D_800EC410+0x8108 (the level select writes its
+     * chosen level's name there too) */
     id = func_80010CC0(D_800EC410.unk812E);
-    c = D_8013B48C[id];
+    c = D_8013B48C_levelNameIndex[id];
     if (c != -1) {
-        src = func_801361D8(D_8013AF50, c);
+        src = Briefing_NthString_801361D8(D_8013AF50_levelNames, c);
         dst = D_800F4518;
         while (*src != 0) {
             *dst++ = *src++;

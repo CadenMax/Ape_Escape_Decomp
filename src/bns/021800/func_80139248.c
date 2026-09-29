@@ -31,16 +31,16 @@ extern u8 D_8013B578[];
 extern u8 D_8013B5AE[];
 extern u8 D_8013B59C[];
 extern u8 D_8013B5C0[];
-extern u8 D_8013B4CC[];
+extern u8 D_8013B4CC_messages[];
 extern s16 D_8013B82A;
 
-extern void func_8013912C(u8 *, s32);
+extern void Briefing_DrawLines_8013912C(u8 *, s32);
 extern s32 func_80010CC0(s32);
 extern void func_80097DEC(s32, void *);
 extern void func_8013982C(s32, s32, s32);
 extern void func_80138E04(void);
 extern s32 func_80097F40(s32);
-extern s32 func_801361D8(u8 *, s32);
+extern s32 Briefing_NthString_801361D8(u8 *, s32);
 extern s32 func_800822C4(s32);
 extern void func_8005F9A8(s32, s32, s32);
 extern void func_8005F6BC(s32, s32, s32, s32);
@@ -56,7 +56,7 @@ void func_80139248(void) {
 
     m = D_800EC410.unk812E;
     if (m == 0x13 || m == 0x24) {
-        func_8013912C(D_8013B608, 3);
+        Briefing_DrawLines_8013912C(D_8013B608, 3);
         return;
     }
     sc = (Scratch *)0x1F800000;
@@ -67,14 +67,14 @@ void func_80139248(void) {
         switch ((s16)sc->unk10) {
         case 0:
             if (lvl == 0x11 || (u32)(lvl - 0x16) < 9) {
-                func_8013912C(D_8013B5D2, 2);
+                Briefing_DrawLines_8013912C(D_8013B5D2, 2);
             } else if ((s16)sc->unk4 > 0) {
                 v = (s16)sc->unk6 - (s16)sc->unk4;
-                func_8013912C(D_8013B58A, 3);
+                Briefing_DrawLines_8013912C(D_8013B58A, 3);
                 func_8013982C(0x30, 0x58, v);
             } else {
                 v = (s16)sc->unk6;
-                func_8013912C(D_8013B578, 3);
+                Briefing_DrawLines_8013912C(D_8013B578, 3);
                 func_8013982C(0x80, 0x58, v);
             }
             break;
@@ -82,15 +82,15 @@ void func_80139248(void) {
             func_80097DEC(0x18, sc->unk14);
             if ((s16)sc->unk24 > 0) {
                 v = (s16)sc->unk8 - (s16)sc->unk4;
-                func_8013912C(D_8013B5AE, 3);
+                Briefing_DrawLines_8013912C(D_8013B5AE, 3);
                 func_8013982C(0x90, 0x58, v);
             } else {
-                func_8013912C(D_8013B59C, 2);
+                Briefing_DrawLines_8013912C(D_8013B59C, 2);
                 D_8013B82A = 0;
             }
             break;
         case 2:
-            func_8013912C(D_8013B5C0, 2);
+            Briefing_DrawLines_8013912C(D_8013B5C0, 2);
             D_8013B82A = 0;
             break;
         }
@@ -100,14 +100,14 @@ void func_80139248(void) {
         break;
     case 0x12:
         v = (s16)sc->unkA;
-        func_8013912C(D_8013B578, 3);
+        Briefing_DrawLines_8013912C(D_8013B578, 3);
         func_8013982C(0x80, 0x58, v);
         r = func_80097F40(lvl);
         g = D_800EC410.unk8150;
         if (g != -1) {
             q = D_8013B578 + 0x7E;
-            func_8013912C(q, 1);
-            x = func_800822C4(func_801361D8(D_8013B4CC, *(s16 *)(D_8013B578 + 0x7E)));
+            Briefing_DrawLines_8013912C(q, 1);
+            x = func_800822C4(Briefing_NthString_801361D8(D_8013B4CC_messages, *(s16 *)(D_8013B578 + 0x7E)));
             func_8005F9A8(((s16 *)q)[1] + x + 0x18, 0xC0, g);
             func_8005F6BC(((s16 *)q)[1] + x, 0xB8, g, r);
         }

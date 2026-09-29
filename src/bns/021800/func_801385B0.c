@@ -74,7 +74,7 @@ typedef struct Gfx {
     u16 unk812E;
 } Gfx;
 
-extern Script D_8013B9D8;
+extern Script D_8013B9D8_textCursor;
 extern Obj D_8013B730[];
 extern Event D_8013AF24[];
 extern Sys D_800F4410;
@@ -102,7 +102,7 @@ void func_801385B0(void) {
     s32 w;
     s32 m;
 
-    s = &D_8013B9D8;
+    s = &D_8013B9D8_textCursor;
     pc = s->pc;
     if (s->unk58 & 1) {
         v = s->unk5C;
@@ -131,29 +131,29 @@ void func_801385B0(void) {
                 break;
             case 17:
                 pc++;
-                D_8013B9D8.unk10 = *pc++;
-                D_8013B9D8.unk12 = *pc++;
-                D_8013B9D8.unk14 = *pc;
+                D_8013B9D8_textCursor.unk10 = *pc++;
+                D_8013B9D8_textCursor.unk12 = *pc++;
+                D_8013B9D8_textCursor.unk14 = *pc;
                 break;
             case 16:
                 pc++;
-                D_8013B9D8.unk18 = *pc++;
-                D_8013B9D8.unk1A = *pc++;
-                D_8013B9D8.unk1C = *pc;
+                D_8013B9D8_textCursor.unk18 = *pc++;
+                D_8013B9D8_textCursor.unk1A = *pc++;
+                D_8013B9D8_textCursor.unk1C = *pc;
                 break;
             case 19:
                 pc++;
-                D_8013B9D8.unk34 = *pc++;
-                D_8013B9D8.unk36 = *pc++;
-                D_8013B9D8.unk38 = *pc++;
-                D_8013B9D8.unk3A = *pc;
+                D_8013B9D8_textCursor.unk34 = *pc++;
+                D_8013B9D8_textCursor.unk36 = *pc++;
+                D_8013B9D8_textCursor.unk38 = *pc++;
+                D_8013B9D8_textCursor.unk3A = *pc;
                 break;
             case 18:
                 pc++;
-                D_8013B9D8.unk3C = *pc++;
-                D_8013B9D8.unk3E = *pc++;
-                D_8013B9D8.unk40 = *pc++;
-                D_8013B9D8.unk42 = *pc;
+                D_8013B9D8_textCursor.unk3C = *pc++;
+                D_8013B9D8_textCursor.unk3E = *pc++;
+                D_8013B9D8_textCursor.unk40 = *pc++;
+                D_8013B9D8_textCursor.unk42 = *pc;
                 break;
             }
             break;
@@ -193,11 +193,11 @@ void func_801385B0(void) {
             break;
         case 0x1C0:
             pc++;
-            D_8013B9D8.unk44 = (s16)*pc;
+            D_8013B9D8_textCursor.unk44 = (s16)*pc;
             break;
         case 0x200:
-            if (D_8013B9D8.unk44 != 0) {
-                D_8013B9D8.unk44--;
+            if (D_8013B9D8_textCursor.unk44 != 0) {
+                D_8013B9D8_textCursor.unk44--;
                 goto done;
             }
             break;
@@ -206,22 +206,22 @@ void func_801385B0(void) {
             D_8013AF24[(s16)*pc].unk7 = 1;
             break;
         case 0x240:
-            D_8013B9D8.unk24 = pc + 1;
+            D_8013B9D8_textCursor.unk24 = pc + 1;
             break;
         case 0x280:
-            pc = D_8013B9D8.unk24;
+            pc = D_8013B9D8_textCursor.unk24;
             goto done;
         case 0x300:
-            D_8013B9D8.unk58 = 1;
+            D_8013B9D8_textCursor.unk58 = 1;
             break;
         case 0x340:
-            if (!(D_8013B9D8.unk58 & 2)) {
-                D_8013B9D8.unk44--;
+            if (!(D_8013B9D8_textCursor.unk58 & 2)) {
+                D_8013B9D8_textCursor.unk44--;
                 goto done;
             }
             break;
         case 0x380:
-            if (D_8013B9D8.unk5C < (s16)pc[1]) {
+            if (D_8013B9D8_textCursor.unk5C < (s16)pc[1]) {
                 goto done;
             }
             pc++;
@@ -259,35 +259,35 @@ void func_801385B0(void) {
         pc++;
     }
 done:
-    D_8013B9D8.pc = pc;
-    d = D_8013B9D8.unk3A;
+    D_8013B9D8_textCursor.pc = pc;
+    d = D_8013B9D8_textCursor.unk3A;
     if (d > 0) {
         s32 dx, dy, dz;
-        dx = (D_8013B9D8.unk34 - D_8013B9D8.unk10) / d;
-        dy = (D_8013B9D8.unk36 - D_8013B9D8.unk12) / d;
-        dz = (D_8013B9D8.unk38 - D_8013B9D8.unk14) / d;
-        D_8013B9D8.unk3A = --d;
-        D_8013B9D8.unk10 += dx;
-        D_8013B9D8.unk12 += dy;
-        D_8013B9D8.unk14 += dz;
+        dx = (D_8013B9D8_textCursor.unk34 - D_8013B9D8_textCursor.unk10) / d;
+        dy = (D_8013B9D8_textCursor.unk36 - D_8013B9D8_textCursor.unk12) / d;
+        dz = (D_8013B9D8_textCursor.unk38 - D_8013B9D8_textCursor.unk14) / d;
+        D_8013B9D8_textCursor.unk3A = --d;
+        D_8013B9D8_textCursor.unk10 += dx;
+        D_8013B9D8_textCursor.unk12 += dy;
+        D_8013B9D8_textCursor.unk14 += dz;
     }
-    d = D_8013B9D8.unk42;
+    d = D_8013B9D8_textCursor.unk42;
     if (d > 0) {
         s32 dx, dy, dz;
-        dx = (D_8013B9D8.unk3C - D_8013B9D8.unk18) / d;
-        dy = (D_8013B9D8.unk3E - D_8013B9D8.unk1A) / d;
-        dz = (D_8013B9D8.unk40 - D_8013B9D8.unk1C) / d;
-        D_8013B9D8.unk42 = --d;
-        D_8013B9D8.unk18 += dx;
-        D_8013B9D8.unk1A += dy;
-        D_8013B9D8.unk1C += dz;
+        dx = (D_8013B9D8_textCursor.unk3C - D_8013B9D8_textCursor.unk18) / d;
+        dy = (D_8013B9D8_textCursor.unk3E - D_8013B9D8_textCursor.unk1A) / d;
+        dz = (D_8013B9D8_textCursor.unk40 - D_8013B9D8_textCursor.unk1C) / d;
+        D_8013B9D8_textCursor.unk42 = --d;
+        D_8013B9D8_textCursor.unk18 += dx;
+        D_8013B9D8_textCursor.unk1A += dy;
+        D_8013B9D8_textCursor.unk1C += dz;
     }
     for (e = D_8013AF24; e->unk7 >= 0; e++) {
         if ((u8)e->unk7 == 0) {
             continue;
         }
-        D_8013B9D8.unk0 = e->unk0;
-        D_8013B9D8.unk2 = e->unk2;
+        D_8013B9D8_textCursor.unk0 = e->unk0;
+        D_8013B9D8_textCursor.unk2 = e->unk2;
         switch (e->unk6) {
         case 0:
             func_80139248();
