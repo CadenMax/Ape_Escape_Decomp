@@ -44,7 +44,7 @@ typedef struct Actor {
     u32 unkE0;
 } Actor;
 
-extern Actor D_800E6A20[];
+extern Actor D_800E6A20_zako[];
 
 extern void func_80055424(Actor *, s32);
 extern s32 func_800558AC(Actor *, s32);
@@ -70,8 +70,8 @@ void func_8013E52C(Actor *a) {
         a->unkE0 |= 0x10000;
         a->unkA8 = 0;
         a->unkAA = 0;
-        a->unk60 = D_800E6A20[a->unkCA].unk60;
-        a->unkAC = D_800E6A20[a->unkCA].unkAC;
+        a->unk60 = D_800E6A20_zako[a->unkCA].unk60;
+        a->unkAC = D_800E6A20_zako[a->unkCA].unkAC;
         func_80055424(a, 0xB5);
         func_800558AC(a, 0x14);
         a->unk7F = 2;

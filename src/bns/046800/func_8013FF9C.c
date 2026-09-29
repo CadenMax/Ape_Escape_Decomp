@@ -20,7 +20,7 @@ typedef struct Entity {
     u32 unkE0;
 } Entity;
 
-extern Entity D_800E6A20[];
+extern Entity D_800E6A20_zako[];
 extern s32 D_80141868;
 
 extern s32 func_80057160(Entity *, s32, s32);
@@ -32,7 +32,7 @@ extern void func_8013FEF8(Entity *);
 void func_8013FF9C(Entity *arg0) {
     Entity *e;
 
-    e = &D_800E6A20[arg0->unkCA];
+    e = &D_800E6A20_zako[arg0->unkCA];
     if (!((arg0->unkE0 >> 3) & 1)) {
         arg0->unkB0 = 0x44;
         arg0->unkA0 = 0;

@@ -44,9 +44,9 @@ typedef struct {
     u16 unk298;
 } Unk800F4410;
 
-extern Unk800E7890 D_800E7890;
+extern Unk800E7890 D_800E7890_zakoCtl;
 extern Unk800F4410 D_800F4410;
-extern Obj D_800E6A20[];
+extern Obj D_800E6A20_zako[];
 extern u8 D_800E7860;
 extern void (*D_800AF654[])(void);
 extern void (*D_800AF430[])(Obj *);
@@ -61,15 +61,17 @@ extern void func_80051F3C(Obj *);
 extern void func_8005762C(void);
 extern void func_80058974(void);
 
-void func_800511C4(void) {
+// Updates every active enemy in D_800E6A20_zako (count in D_800E7890_zakoCtl):
+// animation frame, turning, then its AI (func_80052BE8 / func_80052A44).
+void Zako_UpdateAll_800511C4(void) {
     Obj *p;
     s32 i;
     s32 t;
 
     i = 0;
     D_800AF654[D_800E7860]();
-    for (; i < D_800E7890.count; i++) {
-        p = &D_800E6A20[i];
+    for (; i < D_800E7890_zakoCtl.count; i++) {
+        p = &D_800E6A20_zako[i];
         if (!((p->flags >> 4) & 1)) {
             continue;
         }

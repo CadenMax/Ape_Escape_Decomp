@@ -6,7 +6,7 @@ typedef struct UnkAF670 {
 
 extern UnkAF670 D_800AF670[];
 extern UnkAF670 *D_800B0184;
-extern u8 D_800E78A4[];
+extern u8 D_800E78A4_zakoMask[];
 
 extern void func_8007D29C(void *, void *, s32);
 extern void func_8007D240(void *, void *, s32);
@@ -18,7 +18,7 @@ void func_8005880C(void) {
     u8 *t;
 
     p = D_800AF670;
-    t = D_800E78A4;
+    t = D_800E78A4_zakoMask;
     D_800B0184 = p;
     func_8007D29C(p++, &t[0], 0);
     func_8007D240(p++, &t[1], 0);

@@ -15,7 +15,7 @@ extern void func_80032728(void *, s32);
 extern void *D_800A8B30;
 extern Unk8290 D_800A8290[];
 extern u8 D_800E55C0_monkeys[];
-extern u8 D_800E6A20[];
+extern u8 D_800E6A20_zako[];
 extern u8 D_800E6990[];
 extern u8 D_800E6980[];
 extern u8 D_800F51E0_gadgets[];
@@ -39,7 +39,7 @@ s32 func_80010B50(s32 arg0) {
     }
     func_80032728(D_800EC2A0_player, 0x53);
     i = 0;
-    q = D_800E6A20;
+    q = D_800E6A20_zako;
     while (i < 0x10) {
         func_80032728(q, 0x39);
         i++;

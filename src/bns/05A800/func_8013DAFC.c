@@ -12,7 +12,7 @@ typedef struct {
 
 extern s32 D_8013F8B0;
 extern Entry *D_8013F8B4;
-extern Object D_800E6A20[];
+extern Object D_800E6A20_zako[];
 extern void func_8013D9C4(Object *, Entry *, s32);
 
 void func_8013DAFC(void) {
@@ -28,7 +28,7 @@ void func_8013DAFC(void) {
                     e->x += e->vx;
                     e->y += e->vy;
                     e->z += e->vz;
-                    func_8013D9C4(&D_800E6A20[e->object], e, e->timer);
+                    func_8013D9C4(&D_800E6A20_zako[e->object], e, e->timer);
                 }
             }
             i++;

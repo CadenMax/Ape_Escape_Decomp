@@ -28,10 +28,10 @@ typedef struct Obj {
     char padE4[0xE4 - 0xE4];
 } Obj;
 
-extern Obj D_800E6A20[];
+extern Obj D_800E6A20_zako[];
 
 void func_8013D1BC(Obj *obj) {
-    Obj *o = &D_800E6A20[obj->unkCA];
+    Obj *o = &D_800E6A20_zako[obj->unkCA];
 
     if (!((obj->unkE0 >> 3) & 1)) {
         obj->unkB0 = 0x44;

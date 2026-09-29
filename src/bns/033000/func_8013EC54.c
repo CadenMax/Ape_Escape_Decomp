@@ -27,7 +27,7 @@ typedef struct Actor8013 {
     u32 unkE0;
 } Actor8013;
 
-extern Unk800E6A20 D_800E6A20[];
+extern Unk800E6A20 D_800E6A20_zako[];
 
 extern void func_8013EA8C(Actor8013 *);
 extern void func_80058154(Actor8013 *, s16);
@@ -48,7 +48,7 @@ void func_8013EC54(Actor8013 *arg0) {
     s32 rem;
     u8 cnt;
 
-    ptr = &D_800E6A20[arg0->unkCA];
+    ptr = &D_800E6A20_zako[arg0->unkCA];
     if (!((arg0->unkE0 >> 3) & 1)) {
         func_8013EA8C(arg0);
         arg0->unkE0 |= 8;

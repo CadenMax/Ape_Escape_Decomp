@@ -28,13 +28,16 @@ typedef struct {
     u16 unk2C;
 } Unk800EC2A0;
 
-extern Unk800E7890 D_800E7890;
+extern Unk800E7890 D_800E7890_zakoCtl;
 extern Unk800EC2A0 D_800EC2A0_player;
 
 extern s32 func_80050CD0();
 extern void func_800508D8(s32, Entry *, s32);
 
-void func_80050B24(void) {
+// Enemy spawn points (list in D_800E7890_zakoCtl+4): each has a remaining count
+// (+0x10) and radius (+0x12); when the player is beyond that radius it spawns
+// (func_800508D8) and uses one up.
+void Zako_RunSpawners_80050B24(void) {
     Entry *e;
     s32 i;
     s16 x;
@@ -43,10 +46,10 @@ void func_80050B24(void) {
     s32 dz;
     s32 r;
 
-    e = D_800E7890.unk4;
+    e = D_800E7890_zakoCtl.unk4;
     x = D_800EC2A0_player.unk24;
     z = D_800EC2A0_player.unk2C;
-    for (i = 0; i < D_800E7890.unkC; i++) {
+    for (i = 0; i < D_800E7890_zakoCtl.unkC; i++) {
         if (e[i].unk16 == 0 && e[i].unk10 != 0) {
             dx = e[i].unk2 - x;
             dz = e[i].unk6 - z;

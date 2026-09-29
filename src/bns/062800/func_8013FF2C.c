@@ -33,7 +33,7 @@ typedef struct UnkE7890 {
     s8 unk1C;
 } UnkE7890;
 
-extern UnkE7890 D_800E7890;
+extern UnkE7890 D_800E7890_zakoCtl;
 
 extern void func_80058154(Entity *, s16);
 extern void func_80056258(Entity *, s16, s16, s16, s32);
@@ -60,7 +60,7 @@ void func_8013FF2C(Entity *arg0) {
         }
         break;
     case 2:
-        if (func_80056DE4(arg0, 0x14, (s16) (D_800E7890.unk1A + 0x50), (s16) (-6 - D_800E7890.unk1C)) != 0) {
+        if (func_80056DE4(arg0, 0x14, (s16) (D_800E7890_zakoCtl.unk1A + 0x50), (s16) (-6 - D_800E7890_zakoCtl.unk1C)) != 0) {
             arg0->unkA8 = 0;
             arg0->unk80 = 1;
         }

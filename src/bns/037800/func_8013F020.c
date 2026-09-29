@@ -23,7 +23,7 @@ typedef struct Big {
 
 extern s32 D_80143168;
 extern s32 D_80143160;
-extern Big D_800E6A20[];
+extern Big D_800E6A20_zako[];
 extern u8 D_800B1D08[];
 extern u16 D_800AE9D0;
 
@@ -49,7 +49,7 @@ void func_8013F020(Obj *obj) {
         D_80143168 = 10;
         func_80055424(obj, 0xB7);
         func_80051E54(obj);
-        func_8013F354(obj, &D_800E6A20[obj->unkCA]);
+        func_8013F354(obj, &D_800E6A20_zako[obj->unkCA]);
         func_800A3820(&r, 0, 8);
         r.vx = obj->unk24;
         r.vy = obj->unk28 - 0x80;

@@ -12,7 +12,7 @@ typedef struct {
 
 extern s32 D_80144F30;
 extern Entry *D_80144F34;
-extern Object D_800E6A20[];
+extern Object D_800E6A20_zako[];
 extern s32 (*D_80144950[])(Entry *);
 
 void func_8013DAFC(void) {
@@ -24,7 +24,7 @@ void func_8013DAFC(void) {
 
             if (entry->timer != 0) {
                 entry->timer--;
-                if (entry->timer != 0 && !((D_800E6A20[entry->object].flags >> 2) & 1)) {
+                if (entry->timer != 0 && !((D_800E6A20_zako[entry->object].flags >> 2) & 1)) {
                     D_80144950[entry->type](entry);
                 }
             }

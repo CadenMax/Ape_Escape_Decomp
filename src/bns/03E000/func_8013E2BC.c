@@ -46,7 +46,7 @@ typedef struct {
     s32 unk10;
 } State;
 
-extern Obj D_800E6A20[];
+extern Obj D_800E6A20_zako[];
 extern State D_801413F0;
 
 extern void func_8013E22C(Obj *, Obj *);
@@ -58,7 +58,7 @@ extern void func_8013E1A0(Obj *);
 extern void func_800570F4(Obj *, s32);
 
 void func_8013E2BC(Obj *obj) {
-    Obj *o = &D_800E6A20[obj->unkCA];
+    Obj *o = &D_800E6A20_zako[obj->unkCA];
     u32 f;
 
     if (!((obj->unkE0 >> 3) & 1)) {

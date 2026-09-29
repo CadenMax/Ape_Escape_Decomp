@@ -71,8 +71,8 @@ typedef struct {
 } GfxCtx;
 
 extern GfxCtx D_800EC410;
-extern Unk7890 D_800E7890;
-extern Unk6A20 D_800E6A20[];
+extern Unk7890 D_800E7890_zakoCtl;
+extern Unk6A20 D_800E6A20_zako[];
 extern u8 D_800E7980_viewMatrix[];
 extern char D_800A53D8[];
 extern char D_800A53E0[];
@@ -113,11 +113,11 @@ void func_80058974(void) {
     s32 rr;
     SVECTOR *pts;
 
-    if (D_800E7890.unk15 == 0) {
+    if (D_800E7890_zakoCtl.unk15 == 0) {
         return;
     }
-    ent = D_800E7890.unk4;
-    for (i = 0; i < D_800E7890.unkC; i++) {
+    ent = D_800E7890_zakoCtl.unk4;
+    for (i = 0; i < D_800E7890_zakoCtl.unkC; i++) {
         y = i * 10 + 100;
         e = &ent[i];
         func_8008C4A0(0x10, y);
@@ -138,15 +138,15 @@ void func_80058974(void) {
     func_8002FB50(D_800E7980_viewMatrix);
     p = D_800EC410.prim;
     b = &D_800EC410.buf[D_800EC410.bufIdx];
-    for (i = 0; i < D_800E7890.unk10; i++) {
-        m = &D_800E6A20[i];
+    for (i = 0; i < D_800E7890_zakoCtl.unk10; i++) {
+        m = &D_800E6A20_zako[i];
         if (!((m->unkE0 >> 4) & 1)) {
             continue;
         }
         a = m->unk9A;
         bb = m->unk9C;
         c = m->unk9E;
-        if (D_800E7890.unk15 == 1) {
+        if (D_800E7890_zakoCtl.unk15 == 1) {
             col = 0x5028F0;
             r = m->unkA4;
         } else {
@@ -194,7 +194,7 @@ void func_80058974(void) {
                 p->addr = b->ot[1].addr;
                 b->ot[1].addr = (u32)p;
                 p++;
-                ang = (ang + (0x1000 + D_800E6A20[i].unkA2)) % 0x1000;
+                ang = (ang + (0x1000 + D_800E6A20_zako[i].unkA2)) % 0x1000;
             }
         }
         if (m->unk8C == 0) {
@@ -208,7 +208,7 @@ void func_80058974(void) {
         v0.vz = pts[0].vz;
         func_80031350(&v0, xy0, &flag, &flag);
         first = xy0[0];
-        for (k = 1; k < D_800E6A20[i].unk8C; k++) {
+        for (k = 1; k < D_800E6A20_zako[i].unk8C; k++) {
             v1.vx = pts[k].vx;
             v1.vy = pts[k].vy;
             v1.vz = pts[k].vz;

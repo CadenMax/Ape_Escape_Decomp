@@ -31,7 +31,7 @@ typedef struct Unk8013E1C4 {
     u32 unkE0;
 } Unk8013E1C4;
 
-extern Unk800E6A20 D_800E6A20[];
+extern Unk800E6A20 D_800E6A20_zako[];
 
 extern s32 func_80057160(Unk8013E1C4 *, s32, s32);
 extern void func_80051EB8(Unk8013E1C4 *, s32);
@@ -47,7 +47,7 @@ void func_8013E174(Unk8013E1C4 *arg0, s32 arg1, s32 arg2) {
     Unk800E6A20 *temp_s2;
     s32 temp_s1;
 
-    temp_s2 = &D_800E6A20[arg0->unkCA];
+    temp_s2 = &D_800E6A20_zako[arg0->unkCA];
     if (!((arg0->unkE0 >> 3) & 1)) {
         arg0->unkA0 = 0;
         arg0->unkB0 = 0x1000;

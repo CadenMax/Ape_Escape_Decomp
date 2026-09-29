@@ -11,8 +11,8 @@ typedef struct Unk800E7890 {
     s16 unk10;
 } Unk800E7890;
 
-extern Unk800E6A20 D_800E6A20[];
-extern Unk800E7890 D_800E7890;
+extern Unk800E6A20 D_800E6A20_zako[];
+extern Unk800E7890 D_800E7890_zakoCtl;
 
 s32 func_800587BC(s32 arg0) {
     s32 i;
@@ -20,8 +20,8 @@ s32 func_800587BC(s32 arg0) {
     if (arg0 == 0) {
         return 0;
     }
-    for (i = 0; i < D_800E7890.unk10; i++) {
-        D_800E6A20[i].unk81 = arg0;
+    for (i = 0; i < D_800E7890_zakoCtl.unk10; i++) {
+        D_800E6A20_zako[i].unk81 = arg0;
     }
     return 0;
 }

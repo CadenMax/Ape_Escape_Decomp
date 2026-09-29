@@ -13,14 +13,14 @@ typedef struct Entity {
 } Entity;
 
 extern s16 D_800E78A0;
-extern Entity D_800E6A20[];
+extern Entity D_800E6A20_zako[];
 
 Entity *func_8013FB38(Entity *arg0, s32 arg1, s32 arg2) {
     s32 i;
     Entity *p;
 
     for (i = 0; i < D_800E78A0; i++) {
-        p = &D_800E6A20[i];
+        p = &D_800E6A20_zako[i];
         if (arg0->unkCB == i) continue;
         if (p->unk7E != arg1) continue;
         if (((p->unkE0 >> 4) & 1) != arg2) continue;

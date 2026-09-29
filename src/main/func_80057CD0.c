@@ -37,8 +37,8 @@ typedef struct {
 } Unk800EC2A0;
 
 extern Unk800E7860 D_800E7860;
-extern Unk800E7890 D_800E7890;
-extern Unk800E6A20 D_800E6A20[];
+extern Unk800E7890 D_800E7890_zakoCtl;
+extern Unk800E6A20 D_800E6A20_zako[];
 extern Unk800EC2A0 D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
@@ -58,7 +58,7 @@ void func_80057CD0(void) {
     u16 var_s4;
     u16 rnd;
 
-    if (D_800E7890.unk12 == 1) {
+    if (D_800E7890_zakoCtl.unk12 == 1) {
         if (D_800E7860.unk4 == 0) {
             rnd = D_800AE9D0 * 5 + 1;
             D_800E7860.unk6 = 0;
@@ -66,7 +66,7 @@ void func_80057CD0(void) {
             D_800AE9D0 = rnd;
             D_800E7860.unk3 = (rnd >> 8) % D_800E7860.unk4;
         }
-        D_800E7890.unk12 = 0;
+        D_800E7890_zakoCtl.unk12 = 0;
     }
 
     if (D_800E7860.unk4 != 0) {
@@ -74,7 +74,7 @@ void func_80057CD0(void) {
             rnd = D_800AE9D0 * 5 + 1;
             D_800AE9D0 = rnd;
             angle = (((rnd >> 8) << 12) / 255) % 4096;
-            m = &D_800E6A20[D_800E7860.unk2];
+            m = &D_800E6A20_zako[D_800E7860.unk2];
             var_s3 = m->unk9A;
             var_s4 = m->unk9E;
             if (D_800E7860.unk4 != D_800E7860.unk3) {

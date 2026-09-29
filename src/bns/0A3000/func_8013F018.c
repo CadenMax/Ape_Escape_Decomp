@@ -12,7 +12,7 @@ typedef struct UnkE6A20 {
     u8 unk00[0xE4];
 } UnkE6A20;
 
-extern UnkE6A20 D_800E6A20[];
+extern UnkE6A20 D_800E6A20_zako[];
 extern s32 D_800EC2C8;
 
 extern s32 func_80057114(s32, s32, s32);
@@ -23,7 +23,7 @@ void func_8013F018(Unk8013F018 *arg0) {
     s16 temp_a3;
     s32 var_v0;
 
-    temp_s1 = &D_800E6A20[arg0->unk12];
+    temp_s1 = &D_800E6A20_zako[arg0->unk12];
     if (func_80057114(arg0->unk00, arg0->unk04, 0xC8) != 0) {
         temp_a3 = arg0->unk02;
         var_v0 = (temp_a3 - D_800EC2C8) + 0x7D;

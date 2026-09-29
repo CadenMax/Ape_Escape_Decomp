@@ -12,7 +12,7 @@ typedef struct Struct6A20 {
 } Struct6A20;
 
 extern s16 D_800E78A0;
-extern Struct6A20 D_800E6A20[];
+extern Struct6A20 D_800E6A20_zako[];
 
 void func_80054A28(s32 *arg0) {
     s32 i;
@@ -20,9 +20,9 @@ void func_80054A28(s32 *arg0) {
     i = D_800E78A0 - 1;
     if (i >= 0) {
         do {
-            if (((D_800E6A20[i].unkE0 >> 4) & 1) &&
-                ((u32)(D_800E6A20[i].unk7E - 0x68) < 2U)) {
-                *arg0 &= ~(1 << D_800E6A20[D_800E6A20[i].unkCA].unkCC);
+            if (((D_800E6A20_zako[i].unkE0 >> 4) & 1) &&
+                ((u32)(D_800E6A20_zako[i].unk7E - 0x68) < 2U)) {
+                *arg0 &= ~(1 << D_800E6A20_zako[D_800E6A20_zako[i].unkCA].unkCC);
             }
             i--;
         } while (i >= 0);

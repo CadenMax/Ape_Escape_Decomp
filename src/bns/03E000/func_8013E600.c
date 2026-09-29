@@ -12,14 +12,14 @@ typedef struct {
 } Actor;
 
 extern s16 D_800E78A0;
-extern Actor D_800E6A20[];
+extern Actor D_800E6A20_zako[];
 
 void func_8013E600(void) {
     s32 i;
 
     for (i = D_800E78A0 - 1; i >= 0; i--) {
-        if (D_800E6A20[i].unk7E == 0x1A && ((D_800E6A20[i].unkE0 >> 4) & 1)) {
-            D_800E6A20[i].unk9C = D_800E6A20[i].unk28;
+        if (D_800E6A20_zako[i].unk7E == 0x1A && ((D_800E6A20_zako[i].unkE0 >> 4) & 1)) {
+            D_800E6A20_zako[i].unk9C = D_800E6A20_zako[i].unk28;
         }
     }
 }

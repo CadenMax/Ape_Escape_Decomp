@@ -18,7 +18,7 @@ typedef struct {
     s8 unk1C;
 } Struct800E7890;
 
-extern Struct800E7890 D_800E7890;
+extern Struct800E7890 D_800E7890_zakoCtl;
 
 extern void func_80055C20(Struct80053008 *arg0, s32 arg1);
 extern s16 func_80056364(Struct80053008 *arg0, s32 arg1);
@@ -43,7 +43,7 @@ void func_80053008(Struct80053008 *arg0) {
         }
         var_s1 = 0x14;
     }
-    if (func_80056DE4(arg0, var_s1, D_800E7890.unk1A + 0xA, -0x15 - D_800E7890.unk1C) != 0) {
+    if (func_80056DE4(arg0, var_s1, D_800E7890_zakoCtl.unk1A + 0xA, -0x15 - D_800E7890_zakoCtl.unk1C) != 0) {
         func_80052EF4(arg0);
     }
 }

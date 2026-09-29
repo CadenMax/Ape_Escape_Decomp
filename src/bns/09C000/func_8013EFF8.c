@@ -33,7 +33,7 @@ typedef struct Actor {
     u32 unkE0;
 } Actor;
 
-extern Actor D_800E6A20[];
+extern Actor D_800E6A20_zako[];
 extern Actor D_800EC2A0_player;
 
 extern void func_80052058(Actor *, s32);
@@ -55,7 +55,7 @@ void func_8013EFF8(Actor *actor) {
     s32 phase;
     s32 frame;
 
-    other = &D_800E6A20[actor->unkCA];
+    other = &D_800E6A20_zako[actor->unkCA];
     if (!((actor->unkE0 >> 3) & 1)) {
         actor->unkA0 = 0x32;
         actor->unkB0 = 0x44;

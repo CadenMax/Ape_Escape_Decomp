@@ -31,7 +31,7 @@ typedef struct Struct5242CB {
     u16 unk26;
 } Struct5242CB;
 
-extern Struct7890 D_800E7890;
+extern Struct7890 D_800E7890_zakoCtl;
 extern s8 D_800E78AF;
 extern StructAF410 D_800AF410[];
 
@@ -42,15 +42,15 @@ void func_8005242C(Struct5242C *arg0, Struct5242CB *arg1) {
     s16 var_a3;
     StructAF410 *entry;
 
-    switch (D_800E7890.unk19) {
+    switch (D_800E7890_zakoCtl.unk19) {
     case 1:
-        var_a2 = (s8) D_800E7890.unk1A;
-        var_a3 = ((s8) D_800E7890.unk1C << 12) / 360;
+        var_a2 = (s8) D_800E7890_zakoCtl.unk1A;
+        var_a3 = ((s8) D_800E7890_zakoCtl.unk1C << 12) / 360;
         arg0->unk82 = 4;
         break;
     case 2:
-        var_a2 = (s8) D_800E7890.unk1A;
-        var_a3 = (s8) D_800E7890.unk1C;
+        var_a2 = (s8) D_800E7890_zakoCtl.unk1A;
+        var_a3 = (s8) D_800E7890_zakoCtl.unk1C;
         arg0->unk82 = 5;
         break;
     default:

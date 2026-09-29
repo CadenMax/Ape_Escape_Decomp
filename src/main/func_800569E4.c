@@ -12,8 +12,8 @@ typedef struct {
     s16 count;
 } Manager;
 
-extern Manager D_800E7890;
-extern Entity D_800E6A20[];
+extern Manager D_800E7890_zakoCtl;
+extern Entity D_800E6A20_zako[];
 extern u16 D_800AE9D2;
 
 s32 func_800569E4(s16 arg0, s16 arg1) {
@@ -22,20 +22,20 @@ s32 func_800569E4(s16 arg0, s16 arg1) {
     u16 r;
     Entity *e;
 
-    if (D_800E7890.count == 0) {
+    if (D_800E7890_zakoCtl.count == 0) {
         return -1;
     }
-    count = D_800E7890.count;
+    count = D_800E7890_zakoCtl.count;
     r = (u16)(D_800AE9D2 * 5 + 1);
     idx = (r >> 8) % count;
     D_800AE9D2 = r;
     while (count > 0) {
-        e = &D_800E6A20[idx];
+        e = &D_800E6A20_zako[idx];
         if ((e->unk7E == arg0) && (((e->unkE0 >> 4) & 1) == arg1)) {
             return idx;
         }
         count--;
-        idx = (idx + 1) % D_800E7890.count;
+        idx = (idx + 1) % D_800E7890_zakoCtl.count;
     }
     return -1;
 }

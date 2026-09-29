@@ -24,7 +24,7 @@ typedef struct Vec3s {
     u16 unk4;
 } Vec3s;
 
-extern Unk6A20 D_800E6A20[];
+extern Unk6A20 D_800E6A20_zako[];
 extern Unk4810 D_800F4810[];
 
 extern void func_80014824(void *, s32);
@@ -35,7 +35,7 @@ s32 func_80034D50(s16 arg0, u16 arg1, u16 arg2, Vec3s *arg3) {
     Unk6A20 *a;
     Unk4810 *b;
 
-    a = &D_800E6A20[arg0];
+    a = &D_800E6A20_zako[arg0];
     b = &D_800F4810[arg1];
     if ((a == 0) || (((u32) a->unkE0 >> 4) & 1) == 0) {
         return 0;

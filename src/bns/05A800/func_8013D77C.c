@@ -19,7 +19,7 @@ typedef struct Obj {
 } Obj;
 
 extern s16 D_800E78A0;
-extern u8 D_800E6A20[];
+extern u8 D_800E6A20_zako[];
 extern s32 D_8013F8B0;
 extern Thing *D_8013F8B4;
 extern Obj D_8013F8B8;
@@ -32,7 +32,7 @@ extern void func_8013DAFC(void);
 void func_8013D77C(void) {
     s32 i;
 
-    D_8013F8B4 = (Thing *)&D_800E6A20[D_800E78A0 * 0xE4];
+    D_8013F8B4 = (Thing *)&D_800E6A20_zako[D_800E78A0 * 0xE4];
     D_8013F8B0 = (u32)((0x10 - D_800E78A0) * 0xE4) / 20;
     if (D_8013F8B0 >= 0x21) {
         D_8013F8B0 = 0x20;

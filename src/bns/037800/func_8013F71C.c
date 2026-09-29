@@ -17,7 +17,7 @@ typedef struct Actor {
     u32 unkE0;
 } Actor;
 
-extern Unk800E6A20 D_800E6A20[];
+extern Unk800E6A20 D_800E6A20_zako[];
 
 extern void func_8013F608(Actor *);
 extern void func_80058154(Actor *, s32);
@@ -30,7 +30,7 @@ extern void func_80051DEC(Actor *);
 void func_8013F71C(Actor *arg0) {
     Unk800E6A20 *p;
 
-    p = &D_800E6A20[arg0->unkCA];
+    p = &D_800E6A20_zako[arg0->unkCA];
     if (!((arg0->unkE0 >> 3) & 1)) {
         func_8013F608(arg0);
         arg0->unkE0 |= 8;

@@ -15,7 +15,7 @@ typedef struct Thing {
     u8 pad[0xE4];
 } Thing;
 
-extern Thing D_800E6A20[];
+extern Thing D_800E6A20_zako[];
 extern s32 D_800EC2C8;
 
 extern s32 func_80057114(s32, s32, s32);
@@ -26,7 +26,7 @@ void func_8013DD24(Particle *p) {
     s16 temp;
     s32 d;
 
-    t = &D_800E6A20[p->index];
+    t = &D_800E6A20_zako[p->index];
     if (func_80057114(p->x, p->flags, 0xC8) != 0) {
         temp = p->y;
         d = (temp - D_800EC2C8) + 0x7D;

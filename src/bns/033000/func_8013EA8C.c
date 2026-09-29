@@ -40,7 +40,7 @@ typedef struct Unk8013EA8C {
     /* 0xE0 */ u32 unkE0_22 : 10;
 } Unk8013EA8C;
 
-extern Unk8013EA8C D_800E6A20[];
+extern Unk8013EA8C D_800E6A20_zako[];
 
 extern void func_8013E934(Unk8013EA8C *, Unk8013EA8C *);
 extern void func_800558AC(Unk8013EA8C *, s32);
@@ -58,7 +58,7 @@ void func_8013EA8C(Unk8013EA8C *arg0) {
     arg0->unk81 = 0xA;
     arg0->unk8F = 0;
     arg0->unkE0_12 = 0;
-    ptr = &D_800E6A20[arg0->unkCA];
+    ptr = &D_800E6A20_zako[arg0->unkCA];
     arg0->unkE0_21 = 1;
     func_8013E934(arg0, ptr);
     arg0->unk60 = ptr->unk60;

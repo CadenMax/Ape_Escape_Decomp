@@ -38,7 +38,7 @@ typedef struct {
     u8 pad3;
 } Struct800AF410;
 
-extern Struct800E7890 D_800E7890;
+extern Struct800E7890 D_800E7890_zakoCtl;
 extern Struct800AF410 D_800AF410[];
 
 extern void func_800529C0(void);
@@ -68,8 +68,8 @@ u16 func_80052A44(Actor *obj) {
             if (func_800526A8(obj, ground) != 0)
                 obj->flags |= 0x100000;
             v = obj->unk96;
-            if (D_800E7890.unk19 == 1)
-                t = v + D_800E7890.unk1D;
+            if (D_800E7890_zakoCtl.unk19 == 1)
+                t = v + D_800E7890_zakoCtl.unk1D;
             else
                 t = v + D_800AF410[obj->unk83].unk2;
             obj->unk96 = t;

@@ -78,7 +78,7 @@ extern void func_8009B7A8(void);
 extern void func_80099588(void);
 extern void func_80099BC0(void);
 extern void func_80084B70(void);
-extern void func_80050C54(void);
+extern void Zako_Update_80050C54(void);
 extern void Monkeys_Update_80042E38(void);
 extern void func_8005AD08(void);
 extern void func_80043AAC(void);
@@ -200,7 +200,7 @@ s32 Game_InGame_8005BF90(void) {
                 func_80099BC0();
             }
             func_80084B70();
-            func_80050C54();
+            Zako_Update_80050C54();
             Monkeys_Update_80042E38();
             func_8005AD08();
             func_80043AAC();

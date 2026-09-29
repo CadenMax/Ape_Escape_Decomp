@@ -42,7 +42,7 @@ typedef struct GlobalBlk {
 
 extern GlobalBlk D_800EC410;
 extern Particle D_80140BC8[16];
-extern Obj D_800E6A20[];
+extern Obj D_800E6A20_zako[];
 extern u8 D_800E7DC0;
 
 extern s32 func_80051430(void *, s32, s32);
@@ -69,7 +69,7 @@ void func_8013D488(void) {
         p->unk28 += p->unk72;
         p->unk2C += p->unk74;
         p->unk72 += 7;
-        o = &D_800E6A20[p->unk82];
+        o = &D_800E6A20_zako[p->unk82];
         if (o->unk9C < p->unk28) {
             {
                 s16 v = -(*(volatile s16 *)&p->unk72 / 2);

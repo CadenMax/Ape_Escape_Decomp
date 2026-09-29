@@ -13,7 +13,7 @@ typedef struct Slot {
 } Slot;
 
 extern s16 D_800E78A0;
-extern Slot D_800E6A20[16];
+extern Slot D_800E6A20_zako[16];
 extern s32 D_80144F30;
 extern Entry *D_80144F34;
 
@@ -24,7 +24,7 @@ void func_8013D13C(void) {
     s32 i;
 
     D_80144F30 = (16 - D_800E78A0) * sizeof(Slot) / sizeof(Entry);
-    D_80144F34 = (Entry *)&D_800E6A20[D_800E78A0];
+    D_80144F34 = (Entry *)&D_800E6A20_zako[D_800E78A0];
     if (D_80144F30 > 32) {
         D_80144F30 = 32;
     }

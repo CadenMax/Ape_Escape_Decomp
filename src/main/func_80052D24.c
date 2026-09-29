@@ -15,7 +15,7 @@ typedef struct Vec3s32 {
 } Vec3s32;
 
 extern s8 D_800E7870[];
-extern Entry_800E6A20 D_800E6A20[];
+extern Entry_800E6A20 D_800E6A20_zako[];
 
 s32 func_80052D24(s32 arg0, Vec3s32 *arg1) {
     s32 idx;
@@ -24,8 +24,8 @@ s32 func_80052D24(s32 arg0, Vec3s32 *arg1) {
     if (idx == -1) {
         return 0;
     }
-    arg1->x = D_800E6A20[idx].unk9A;
-    arg1->y = D_800E6A20[idx].unk9C;
-    arg1->z = D_800E6A20[idx].unk9E;
+    arg1->x = D_800E6A20_zako[idx].unk9A;
+    arg1->y = D_800E6A20_zako[idx].unk9C;
+    arg1->z = D_800E6A20_zako[idx].unk9E;
     return 1;
 }

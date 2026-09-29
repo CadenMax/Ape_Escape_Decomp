@@ -12,13 +12,13 @@ typedef struct UnkArg {
     s8 unkCA;
 } UnkArg;
 
-extern Unk800E6A20 D_800E6A20[];
+extern Unk800E6A20 D_800E6A20_zako[];
 extern void func_80051EB8(s32, s32);
 
 s32 func_8013EBE8(s32 arg0, UnkArg *arg1) {
     Unk800E6A20 *p;
 
-    p = &D_800E6A20[arg1->unkCA];
+    p = &D_800E6A20_zako[arg1->unkCA];
     if (p->unk80 == 1 && p->unk81 != 0) {
         return 0;
     }

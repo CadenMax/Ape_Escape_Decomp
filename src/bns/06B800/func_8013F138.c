@@ -15,7 +15,7 @@ typedef struct Entity {
     u8 padCB[0xE4 - 0xCB];
 } Entity;
 
-extern Entity D_800E6A20[];
+extern Entity D_800E6A20_zako[];
 
 extern void func_80072078(void *);
 extern void func_8007CE24(void *);
@@ -24,7 +24,7 @@ void func_8013F138(Entity *arg0) {
     Entity *other;
     u8 temp;
 
-    other = &D_800E6A20[arg0->unkCA];
+    other = &D_800E6A20_zako[arg0->unkCA];
     temp = arg0->unk7E;
     if (((temp == 0x70) && (other->unk81 == 0)) || ((temp == 0x2C) && (arg0->unk81 == 0))) {
         func_80072078(arg0->unkB4);

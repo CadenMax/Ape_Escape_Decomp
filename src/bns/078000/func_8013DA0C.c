@@ -37,7 +37,7 @@ typedef struct ShotTarget {
 } ShotTarget;
 
 extern Shot D_80141738[];
-extern Actor D_800E6A20[];
+extern Actor D_800E6A20_zako[];
 extern ShotTarget D_801418D8;
 
 extern void func_8013D98C(Shot *);
@@ -63,7 +63,7 @@ void func_8013DA0C(void) {
         if (p->timer != 0) {
             p->timer++;
             p->vy += p->gravity;
-            owner = &D_800E6A20[p->owner];
+            owner = &D_800E6A20_zako[p->owner];
             func_8013D98C(p);
             p->x += p->vx;
             p->y += p->vy;

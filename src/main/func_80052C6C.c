@@ -7,7 +7,7 @@ typedef struct Unk800E6A20 {
 } Unk800E6A20;
 
 extern s8 D_800E7870[];
-extern Unk800E6A20 D_800E6A20[];
+extern Unk800E6A20 D_800E6A20_zako[];
 
 u16 func_80052C6C(s16 arg0) {
     s32 idx;
@@ -16,5 +16,5 @@ u16 func_80052C6C(s16 arg0) {
     if (idx == -1) {
         return 0;
     }
-    return D_800E6A20[idx].unk5E;
+    return D_800E6A20_zako[idx].unk5E;
 }
