@@ -56,10 +56,10 @@ typedef struct {
 } Struct800493F4;
 
 extern Struct800EC2A0 D_800EC2A0_player;
-extern s32 func_80046360(s32 arg0, s32 arg1);
+extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 
 void func_800493F4(Struct800493F4 *arg0) {
-    arg0->unk40 = func_80046360(-D_800EC2A0_player.unk60, -D_800EC2A0_player.unk64);
+    arg0->unk40 = Math_AngleXZ_80046360(-D_800EC2A0_player.unk60, -D_800EC2A0_player.unk64);
     arg0->unk38 = 0x460;
     arg0->unk6E = 0;
     arg0->unk30 = 0;

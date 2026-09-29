@@ -25,7 +25,7 @@ extern Camera D_800EC2A0_player;
 
 extern void func_80056DE4(Actor *, s32, s32, s32);
 extern void func_80055AC0(Actor *, s32, s32, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 
 void func_8013EEF4(Actor *arg0, s32 arg1, s32 arg2) {
     if ((arg0->unkE2 & 1) == arg1) {
@@ -38,5 +38,5 @@ void func_8013EEF4(Actor *arg0, s32 arg1, s32 arg2) {
         arg0->unk96 = 0;
         arg0->unkAE = 0;
     }
-    func_80055510(arg0);
+    Obj_ApplyVelocity_80055510(arg0);
 }

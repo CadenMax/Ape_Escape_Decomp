@@ -20,7 +20,7 @@ extern u8 D_80143718[];
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void func_8006D5A8(void *);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void func_8013D3EC(Elem *, void *, s32, s32, s32);
 
 void func_8013EE1C(void *arg0) {
@@ -57,7 +57,7 @@ void func_8013EE1C(void *arg0) {
             func_8006D5A8(&p->x);
             break;
         case 2:
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             if (p->z < -0x200) {
                 p->state = 0;
             }

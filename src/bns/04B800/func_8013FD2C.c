@@ -51,7 +51,7 @@ extern S16w D_800EC2F8;
 extern Node *D_800B4E24;
 extern u16 D_800AE9D0;
 
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void EventCam_Start_8004D3BC(s32);
 extern void func_8006AAC0(Obj *, s32, s32);
@@ -67,7 +67,7 @@ s32 func_8013FD2C(Ctrl *c) {
     switch (c->state) {
     case 0:
         if (obj->unk1E >= 0) {
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             if (c->unk16 < ++c->unk6) {
                 obj->unk18 |= 0x8000;
                 c->state = 1;

@@ -47,7 +47,7 @@ extern void Effect_Spawn_80069918(s32, Vec3u *);
 extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_80057524(Entity *, s32, s32, s32, s32);
 extern void func_80052058(Entity *, s32);
-extern void func_8005687C(Entity *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Entity *, s16, s16, s32, s32);
 
 s32 func_80140298(Entity *arg0) {
     Vec3u sp18;
@@ -88,7 +88,7 @@ s32 func_80140298(Entity *arg0) {
                 arg0->unk5C = arg0->unk88->unk4;
                 func_80052058(arg0, 0x8D);
             }
-            func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
+            Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
             return 1;
         }
         Obj_PlaySE_80055424(arg0, 0x60);

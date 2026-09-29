@@ -51,7 +51,7 @@ typedef struct Counter {
 
 extern Counter D_800E7860;
 
-extern s32 func_80046360(s32 x, s32 y);
+extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
 extern s16 func_8002FC40(s16 a);
 extern s16 func_8002FB70(s16 a);
 extern void func_80051E54(Actor *a);
@@ -75,7 +75,7 @@ void func_8013F608(Actor *arg0) {
     arg0->unk5C = *arg0->unk88;
     if (arg0->unk8C != 0) {
         p = arg0->unk90;
-        ang = func_80046360(p->x1 - p->x0, p->y1 - p->y0);
+        ang = Math_AngleXZ_80046360(p->x1 - p->x0, p->y1 - p->y0);
         arg0->unkAC = (ang + 0x1400) % 0x1000;
         arg0->unk60 = func_8002FC40(arg0->unkAC);
         arg0->unk64 = func_8002FB70(arg0->unkAC);

@@ -80,8 +80,8 @@ extern void func_8013DE84(Actor *);
 extern s32 func_80055C9C(Actor *, s32);
 extern void func_80055480(Actor *);
 extern void func_8013E004(Actor *);
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
-extern void func_80055510(Actor *);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern void func_80052058(Actor *, s32);
 extern void func_80052154(Actor *, s32);
 
@@ -200,7 +200,7 @@ void func_8013E134(Actor *arg0) {
             arg0->unk80 = 9;
             arg0->unk7F = 1;
             arg0->unk5C = arg0->unk88[arg0->unk7F].unk0;
-            func_8005687C(arg0, arg0->unk9A - arg0->unk24, arg0->unk9E - arg0->unk2C, 0, 0x1000);
+            Obj_TurnToward_8005687C(arg0, arg0->unk9A - arg0->unk24, arg0->unk9E - arg0->unk2C, 0, 0x1000);
             arg0->unk96 = arg0->unkA6 * -7 / 100;
         }
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
@@ -217,7 +217,7 @@ void func_8013E134(Actor *arg0) {
             func_800570F4(arg0, arg0->unk88[arg0->unk7F].unk2);
             if (arg0->unkAE == 0) {
                 arg0->unk96 += 7;
-                func_80055510(arg0);
+                Obj_ApplyVelocity_80055510(arg0);
                 y = func_80056C78(arg0, 0, 0, 0);
                 if (arg0->unk28 >= y) {
                     arg0->unk28 = y;

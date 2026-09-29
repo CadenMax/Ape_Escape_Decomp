@@ -95,7 +95,7 @@ extern void func_8013E1D0(SVECTOR *, s32, s32);
 extern void func_8013EE74(void);
 extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, void *);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void func_8013DF60(s32);
 extern void func_8013DF38(s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
@@ -300,7 +300,7 @@ void func_8013FA2C(void) {
             func_8013EF00(0xD);
             o->unk88 = 0;
             o->unk8C = 0x20;
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             D_8014188C = 0;
             func_8013EF0C(o, 4);
             func_8013DF60(0xB1);
@@ -315,7 +315,7 @@ void func_8013FA2C(void) {
             Effect_SpawnFrom_8006974C(0xC9, &v38, D_80141640, 0);
             v38.vx += 0x100;
         }
-        func_80048A20(0);
+        Camera_Shake_80048A20(0);
         break;
     case 13:
         D_80141880.unkC++;
@@ -363,7 +363,7 @@ void func_8013FA2C(void) {
         }
         if (o->z >= -0xE7F) {
             o->z = -0xE80;
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             func_8013EF00(0xE);
             D_8014188C = 0x28;
             v60.vx = o->x;
@@ -482,7 +482,7 @@ void func_8013FA2C(void) {
             }
             o->unk7C = 0x44;
             o->unk8C += 3;
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             if (o->unk78 != 0) {
                 Sound_PlaySE_800878D0(0xAF);
             }
@@ -522,7 +522,7 @@ void func_8013FA2C(void) {
         o->x += o->unk88;
         o->unk88 = o->unk88 * 3 / 4;
         if (o->unk88 != 0) {
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
         }
         if (--D_80141880.unkC == 0) {
             func_8013EF00(0x10);
@@ -612,10 +612,10 @@ void func_8013FA2C(void) {
             }
         }
         if (D_8014188C >= 0x1F) {
-            func_80048A20(2);
+            Camera_Shake_80048A20(2);
             func_8013DE6C();
         } else {
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             func_8013DE44();
         }
         break;
@@ -675,7 +675,7 @@ void func_8013FA2C(void) {
             v88.vz = q->z - 0x80;
             if ((D_80141880.state == 0xE || D_80141880.state == 0x10) && (hh->unk24 & 0xFF00) != 0xD00 && (hh->unk24 & 0xFF00) != 0xF00) {
                 func_8013D8E4(&v88);
-                func_80048A20(0);
+                Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(0x102, &v88);
                 func_8006EDD8(&v88, 0, 0x300, 0);
                 func_8013EF00(0x18);
@@ -697,7 +697,7 @@ void func_8013FA2C(void) {
                 }
             } else {
                 Effect_Spawn_80069918(0x117, &v88);
-                func_80048A20(0);
+                Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x60);
             }
             }
@@ -723,7 +723,7 @@ void func_8013FA2C(void) {
                 D_80141880.unk8 = v98.vz / 32;
                 Effect_Spawn_80069918(0x112, D_800B4E48);
             }
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             Sound_PlaySE_800878D0(0x82);
             Sound_PlaySE_800878D0(0x4B);
             func_8013DE1C();

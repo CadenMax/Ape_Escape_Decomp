@@ -38,7 +38,7 @@ typedef struct Blob {
 extern Blob D_800EC410;
 extern EntC *D_800B4E24;
 
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_8006AAC0(EntA *, s32, s32);
 
@@ -52,7 +52,7 @@ s32 func_801412C4(Arg0 *arg0) {
         temp_v1 = &D_800EC410.unk8228[arg0->unk8];
         temp_s1 = temp_v1->unk2;
         if (temp_s1 == 1) {
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             Pad_Vibrate_8001418C(0, 1, 3);
             arg0->unk2 = temp_s1;
             temp_s0->unk18 |= 0x8000;

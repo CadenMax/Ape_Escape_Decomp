@@ -57,7 +57,7 @@ extern void func_80058154(Obj *, s32);
 extern s8 func_8008850C(s32, s32, s32 *);
 extern void func_800585F0(Obj *, s32, s32, s32);
 extern s16 func_8005848C(Obj *, s32 *, s32, s32);
-extern void func_80055510(Obj *);
+extern void Obj_ApplyVelocity_80055510(Obj *);
 extern s32 func_80058240(Obj *, s32, s16, s16, s16, s32, s32);
 extern void func_8013D89C(Obj *);
 extern void func_800881F8(s32);
@@ -104,7 +104,7 @@ void func_8013DD40(Obj *obj) {
             obj->unk80 = 3;
             break;
         }
-        func_80055510(obj);
+        Obj_ApplyVelocity_80055510(obj);
         func_80058240(obj, 0x190, obj->unk24, obj->unk28 - 0x190, obj->unk2C, 0xA01, 0x200);
         obj->unkAE = 0;
         break;

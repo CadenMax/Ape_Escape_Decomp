@@ -26,7 +26,7 @@ typedef struct Actor {
 extern Actor D_800EC2A0_player;
 
 extern void func_8014059C(Actor *);
-extern void func_8005687C(Actor *, s16, s16, s16, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s16, s32);
 
 void func_80140658(Actor *arg0) {
     arg0->unk80 = 3;
@@ -36,5 +36,5 @@ void func_80140658(Actor *arg0) {
     arg0->unk96 = 0;
     arg0->unk94 = 0;
     func_8014059C(arg0);
-    func_8005687C(arg0, (s16)(D_800EC2A0_player.unk24 - arg0->unk24), (s16)(D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
+    Obj_TurnToward_8005687C(arg0, (s16)(D_800EC2A0_player.unk24 - arg0->unk24), (s16)(D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
 }

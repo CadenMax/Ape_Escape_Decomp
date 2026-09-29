@@ -36,7 +36,7 @@ extern Unk800E6A20 D_800E6A20_zako[];
 extern s32 func_80057160(Unk8013E1C4 *, s32, s32);
 extern void func_80051EB8(Unk8013E1C4 *, s32);
 extern void func_8013DED0(Unk8013E1C4 *);
-extern void func_8005687C(Unk8013E1C4 *, s32, s32, s32, s32);
+extern void Obj_TurnToward_8005687C(Unk8013E1C4 *, s32, s32, s32, s32);
 extern void func_8013DEFC(Unk8013E1C4 *, s32);
 extern void func_8005698C(Unk8013E1C4 *);
 extern void Obj_PlaySE_80055424(Unk8013E1C4 *, s32);
@@ -66,7 +66,7 @@ void func_8013E174(Unk8013E1C4 *arg0, s32 arg1, s32 arg2) {
     temp_s1 = arg0->unk80;
     switch (temp_s1) {
     case 1:
-        func_8005687C(arg0, temp_s2->unk60, temp_s2->unk64, 0, arg0->unkB0);
+        Obj_TurnToward_8005687C(arg0, temp_s2->unk60, temp_s2->unk64, 0, arg0->unkB0);
         func_8013DEFC(arg0, 0);
         if (temp_s2->unk80 == 4) {
             arg0->unk80 = 2;

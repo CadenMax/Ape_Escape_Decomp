@@ -61,7 +61,7 @@ extern u8 func_8008850C(s32, s32, void *);
 extern void func_80055F3C(Actor *, s32);
 extern void func_80058154(Actor *, s16);
 extern void func_80055E8C(Actor *, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern s16 func_80056C78(Actor *, s32, s32, s32);
 extern s32 func_800567D8(Actor *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Actor *, s32);
@@ -70,10 +70,10 @@ extern s32 func_8002FB70(s32);
 extern s32 func_8005830C(Actor *, s32);
 extern void func_8013E620(Actor *);
 extern s32 func_80058240(Actor *, s32, s16, s16, s16, s32, s32);
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 extern void func_80056220(Actor *, s32);
 extern s32 func_80056E9C(s32, s32, s32);
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void func_8013E670(Actor *);
 
 void func_8013E6BC(Actor *a) {
@@ -99,7 +99,7 @@ void func_8013E6BC(Actor *a) {
     case 1:
         func_80055E8C(a, 0x32);
         a->unk96 = 0;
-        func_80055510(a);
+        Obj_ApplyVelocity_80055510(a);
         if (a->unk9C < D_800EC2A0_player.unk28 && D_800EC2A0_player.unk28 - a->unk9C < 0x800) {
             if (func_80056C78(a, 0, 0, 0) >= D_800EC2A0_player.unk28) {
                 if (func_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
@@ -123,7 +123,7 @@ void func_8013E6BC(Actor *a) {
             d = (d > 0) ? 0x32 : -0x32;
         }
         a->unk96 = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
-        func_80055510(a);
+        Obj_ApplyVelocity_80055510(a);
         if (func_8005830C(a, 0) == 6) {
             func_8013E620(a);
             return;
@@ -139,7 +139,7 @@ void func_8013E6BC(Actor *a) {
     }
     case 3: {
         s32 d;
-        func_8005687C(a, a->unk9A - a->unk24, a->unk9E - a->unk2C, 0, a->unkB0);
+        Obj_TurnToward_8005687C(a, a->unk9A - a->unk24, a->unk9E - a->unk2C, 0, a->unkB0);
         func_80056220(a, 0x12);
         a->unkAA = (a->unkAA + 0xAA) % 0x1000;
         d = (a->unk9C - a->unk28) >> 2;
@@ -147,10 +147,10 @@ void func_8013E6BC(Actor *a) {
             d = (d > 0) ? 0x14 : -0x14;
         }
         a->unk96 = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
-        func_80055510(a);
+        Obj_ApplyVelocity_80055510(a);
         if (func_80056E9C(a->unk9A - a->unk24, a->unk9E - a->unk2C, a->unkA6) != 0) {
             if (ABS(a->unk9C - a->unk28) < 0x14) {
-                a->unkAA = (func_80046360(a->unk24 - a->unk9A, a->unk2C - a->unk9E) + 0x1400) % 0x1000;
+                a->unkAA = (Math_AngleXZ_80046360(a->unk24 - a->unk9A, a->unk2C - a->unk9E) + 0x1400) % 0x1000;
                 a->unk80 = 1;
                 a->unk96 = 0;
                 a->unkB0 = 0x7D;

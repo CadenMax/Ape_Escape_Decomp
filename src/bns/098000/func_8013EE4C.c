@@ -49,7 +49,7 @@ extern s32 func_8005656C(Actor *, s16, s32, s16, s16);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8013E7F0(Actor *);
 extern void func_80055C20(Actor *, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern s32 func_80055390(Actor *, s32);
 extern s32 func_80055AC0(Actor *, s16, s16, s32);
 extern void func_8005698C(Actor *);
@@ -115,7 +115,7 @@ void func_8013EE4C(Actor *arg0) {
         break;
     case 6:
         func_80055C20(arg0, 0xC);
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         if (func_80055390(arg0, 0) != 0) {
             arg0->unk80 = 7;
             arg0->unkB0 = 0x38;
@@ -132,7 +132,7 @@ void func_8013EE4C(Actor *arg0) {
                 func_8013E7C8(arg0);
             }
         } else {
-            func_80055510(arg0);
+            Obj_ApplyVelocity_80055510(arg0);
         }
         break;
     case 1:

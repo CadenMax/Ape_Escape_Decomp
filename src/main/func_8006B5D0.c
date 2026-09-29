@@ -12,7 +12,7 @@ extern s32 D_800B1CB4;
 
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern void func_80048A20(s32 arg0);
+extern void Camera_Shake_80048A20(s32 arg0);
 extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 void func_8006B5D0(s16 arg0, s16 arg1, s16 arg2) {
@@ -25,7 +25,7 @@ void func_8006B5D0(s16 arg0, s16 arg1, s16 arg2) {
     sp18.vy = y;
     sp18.vz = arg2;
     func_800702E4(&sp18, &D_800B1CB4, 1, 4, 0);
-    func_80048A20(1);
+    Camera_Shake_80048A20(1);
     i = 0x18;
     do {
         D_800AE9D0 = D_800AE9D0 * 5 + 1;

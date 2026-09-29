@@ -5,10 +5,10 @@ typedef struct Entity {
     u32 unkE0;
 } Entity;
 
-extern void func_80048A20(void *arg0);
+extern void Camera_Shake_80048A20(void *arg0);
 
 void func_800553EC(Entity *arg0, void *arg1) {
     if (!((arg0->unkE0 >> 2) & 1)) {
-        func_80048A20(arg1);
+        Camera_Shake_80048A20(arg1);
     }
 }

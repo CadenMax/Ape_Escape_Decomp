@@ -86,7 +86,7 @@ extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void func_80070BD0(void *, s32, s32, s32);
 extern void func_800881F8(s32);
 extern s32 func_8013E5C0(Actor *);
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 extern void func_8013EB7C(Actor *, s32);
 extern s32 func_800567D8(Actor *, s32, s32, s32);
 extern void func_8013D4FC(Actor *, s32, s32, s32, s32);
@@ -190,7 +190,7 @@ void func_8013EEB4(Actor *arg0) {
             }
             break;
         case 3:
-            func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, arg0->unkB0);
+            Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, arg0->unkB0);
             func_8013EB7C(arg0, 0);
             if (Obj_Countdown_800558AC(arg0, -1) == 0 && func_800567D8(arg0, 0x5A, 0xB50, 0x1200) != 0) {
                 arg0->unk80 = 4;
@@ -199,7 +199,7 @@ void func_8013EEB4(Actor *arg0) {
             }
             break;
         case 4:
-            func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, arg0->unkB0);
+            Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, arg0->unkB0);
             if (arg0->unk5C == arg0->unk88[arg0->unk7F].unk0 + 0xF) {
                 func_8013D4FC(arg0, 0, 0xC8, 0x1C2, 0);
             }

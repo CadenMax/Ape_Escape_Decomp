@@ -20,7 +20,7 @@ typedef struct Entity {
 } Entity;
 
 extern s16 func_80058420(Entity *, s32, s32, s32);
-extern void func_80055510(Entity *);
+extern void Obj_ApplyVelocity_80055510(Entity *);
 
 void func_8013DF50(Entity *arg0) {
     s32 temp_a0;
@@ -56,5 +56,5 @@ void func_8013DF50(Entity *arg0) {
 block_7:
         arg0->unk8E = var_v0;
     }
-    func_80055510(arg0);
+    Obj_ApplyVelocity_80055510(arg0);
 }

@@ -37,7 +37,7 @@ typedef struct UnkEnt {
 
 extern Ctx D_800EC410;
 extern UnkEnt *D_800B4E24;
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 
 s32 func_8013E52C(UnkArg *arg0) {
@@ -47,7 +47,7 @@ s32 func_8013E52C(UnkArg *arg0) {
     switch (arg0->unk2) {
     case 0:
         if (a->unk1E >= 0 || b->unk1E >= 0) {
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             Pad_Vibrate_8001418C(0, 1, 3);
             arg0->unk2 = 1;
             arg0->unk6 = 0;
@@ -62,7 +62,7 @@ s32 func_8013E52C(UnkArg *arg0) {
         goto common;
     case 2:
         if (a->unk1E >= 0 || b->unk1E >= 0) {
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             Pad_Vibrate_8001418C(0, 1, 3);
             arg0->unk2 = 3;
         }

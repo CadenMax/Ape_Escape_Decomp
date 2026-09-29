@@ -81,7 +81,7 @@ extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern s32 func_800567D8(Actor *, s32, s32, s32);
 extern void func_8013DD14(Actor *);
 extern void func_800570F4(Actor *, s32);
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 extern void func_8013DC3C(Actor *);
 extern void func_8013DBBC(Actor *);
 extern void func_8013DB34(Actor *);
@@ -132,7 +132,7 @@ void func_8013E02C(Actor *arg0) {
         break;
     case 2:
         func_800570F4(arg0, arg0->unk88[arg0->unk7F].unk2);
-        func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
+        Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
         func_8013DC3C(arg0);
         func_8013DBBC(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {

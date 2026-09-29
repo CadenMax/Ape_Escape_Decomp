@@ -93,7 +93,7 @@ extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_800721D0(s32);
 extern void func_80072214(s32);
 extern void func_8013D364(SVECTOR *);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void func_8006B450(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80072078(s32 *);
@@ -305,7 +305,7 @@ void func_80140FFC(void) {
         func_80072214(*(u16 *)&o->unk50 & 0xFFF);
         if (o->unk92 == 0) {
             func_8013D364(&D_80142318);
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             func_8006B450(D_80142318.vx, D_80142318.vy, D_80142318.vz);
             func_8013F398(0x16);
             func_8013F3A4(o, 1);

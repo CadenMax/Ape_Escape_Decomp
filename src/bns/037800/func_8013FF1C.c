@@ -33,7 +33,7 @@ typedef struct Actor {
 
 extern Actor D_800EC2A0_player;
 
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_80052058(Actor *, s32);
 
@@ -42,7 +42,7 @@ void func_8013FF1C(Actor *arg0) {
     s32 rem;
     s32 diff;
 
-    func_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24),
+    Obj_TurnToward_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24),
                   (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, arg0->unkB0);
 
     if (arg0->unkAE != 0) {

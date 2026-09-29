@@ -80,7 +80,7 @@ extern Obj24 *func_800721D0(s32);
 extern s32 func_80072214(s32);
 extern void func_8013E8C0(void);
 extern void func_8013F694(Actor *, s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013D000(void);
 extern void func_8013E500(SVECTOR *, void *, s32, s32, s32);
@@ -144,7 +144,7 @@ void func_8013FD74(void) {
             if ((o->unk24 & 0xFF00) != 0xE00) {
                 func_8013F694(obj, 0xC);
             }
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             Sound_PlaySE_800878D0(0x79);
             func_8013D000();
             if (--D_801408C0.unk3B == 0) {
@@ -182,7 +182,7 @@ void func_8013FD74(void) {
     if (D_801408C0.unk1A == 0 && D_801408C0.unk34 < 0x300) {
         func_8013F694(obj, 0x18);
         func_8013E8C0();
-        func_80048A20(0);
+        Camera_Shake_80048A20(0);
         w.vy = 0;
         w.vx = obj->x - 0x800;
         w.vz = obj->z - 0x384;

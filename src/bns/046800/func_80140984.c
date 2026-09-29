@@ -65,7 +65,7 @@ extern void func_801406F8(Entity *);
 extern s32 Obj_Countdown_800558AC(Entity *, s32);
 extern s32 func_800567D8(Entity *, s32, s32, s32);
 extern void func_801406A8(Entity *);
-extern void func_8005687C(Entity *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Entity *, s16, s16, s32, s32);
 extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_801407DC(Entity *);
 extern s16 func_80056C78(Entity *, s32, s32, s32);
@@ -109,7 +109,7 @@ void func_80140984(Entity *arg0) {
         }
         break;
     case 2:
-        func_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24), (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
+        Obj_TurnToward_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24), (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
         if ((s32) arg0->unk5C >= (s32) (arg0->unk88[arg0->unk7F].unk2 - 0xA)) {
             arg0->unk80 = 3;
             arg0->unkA8 = 0;

@@ -48,7 +48,7 @@ extern s32 D_801408C4;
 extern u8 D_80140394[];
 
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void func_8013E8C0(void);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern Eff *func_80072280(void);
@@ -90,7 +90,7 @@ void func_8013D860(void) {
             b->unk18 = 0x3F2F0008;
             b->unk1C = 0x909090;
             b->unk20 = D_800B1C90;
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             func_8013E8C0();
             D_801408C4 = 0x3C;
             Sound_PlaySE_800878D0(0x94);
@@ -102,7 +102,7 @@ void func_8013D860(void) {
                 v.vz = 0x10B8;
                 Effect_SpawnFrom_8006974C(j / 2 + 0xC9, &v, D_80140394, 0);
             }
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
         }
     }
     if (b->state == 3) {
@@ -148,7 +148,7 @@ void func_8013D860(void) {
         }
         if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x1F) == 0) {
             Sound_PlaySE_800878D0(0x95);
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
         }
         if (++b->timer >= 0x29) {
             b->state = 0;

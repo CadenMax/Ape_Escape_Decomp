@@ -30,7 +30,7 @@ extern u16 D_800AE9D0;
 extern void func_800A3820(void *, s32, s32);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, void *);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013DA54(void *);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
@@ -81,7 +81,7 @@ void func_8013F198(void) {
                 p->state = 3;
                 p->timer = 0x28;
                 Effect_Spawn_80069918(0x112, &p->pos);
-                func_80048A20(0);
+                Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
             }
             func_8013D450(p, D_80144460, 0x80, 0x200);

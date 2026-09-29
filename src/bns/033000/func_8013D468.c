@@ -16,7 +16,7 @@ typedef struct Entity {
 extern u16 D_800EC2A0_player[];
 
 extern void func_8013D208(Entity *, s32);
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_8005815C(Entity *, s32, s32, s32, s32, s32, s32);
@@ -31,7 +31,7 @@ void func_8013D468(Entity *arg0) {
         return;
     }
     if (arg0->unk5C == base + 0x2D) {
-        ang = func_80046360(arg0->unk60, arg0->unk64);
+        ang = Math_AngleXZ_80046360(arg0->unk60, arg0->unk64);
         ang = (ang + 0x1638) % 4096;
         func_8005815C(arg0, 300,
                       (s16) (D_800EC2A0_player[0x12] - ((func_8002FC40(ang) * 100) >> 12)),

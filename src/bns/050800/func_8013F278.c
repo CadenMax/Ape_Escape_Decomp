@@ -39,7 +39,7 @@ extern void Obj_PlaySE_80055424(Unk8013F278 *, s32);
 extern void func_80056DE4(Unk8013F278 *, s32, s32, s32);
 extern s32 func_80055738(Unk8013F278 *, s32, s32, s32, s32);
 extern void func_8013F0EC(Unk8013F278 *);
-extern void func_80055510(Unk8013F278 *);
+extern void Obj_ApplyVelocity_80055510(Unk8013F278 *);
 extern s32 func_80058240(Unk8013F278 *, s32, s32, s32, s32, s32, s32);
 
 void func_8013F278(Unk8013F278 *arg0) {
@@ -62,6 +62,6 @@ void func_8013F278(Unk8013F278 *arg0) {
     dst[1] = arg0->unk96;
     dst[2] = arg0->unk98;
     arg0->unkE0.w = (arg0->unkE0.w & 0xFF3FFFFF) | 0x800000;
-    func_80055510(arg0);
+    Obj_ApplyVelocity_80055510(arg0);
     arg0->unkB4 = func_80058240(arg0, (s16)(arg0->unk44 + 0x32), arg0->unk24, (s16)(arg0->unk28 - 0x1E), arg0->unk2C, 1, 0x103);
 }

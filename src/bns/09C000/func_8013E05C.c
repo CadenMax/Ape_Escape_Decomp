@@ -20,13 +20,13 @@ typedef struct Obj {
 } Obj;
 
 extern Obj D_800EC2A0_player;
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_80056DE4(Obj *, s32, s32, s32);
 extern void func_80055AC0(Obj *, s16, s16, s16);
 extern void func_80055A08(Obj *, s32);
-extern void func_80055510(Obj *);
+extern void Obj_ApplyVelocity_80055510(Obj *);
 
 void func_8013E05C(Obj *arg0) {
     s32 dist;
@@ -35,7 +35,7 @@ void func_8013E05C(Obj *arg0) {
     s32 scale;
     s32 base;
 
-    dist = func_80046360(arg0->x.l - D_800EC2A0_player.x.l, arg0->z.l - D_800EC2A0_player.z.l);
+    dist = Math_AngleXZ_80046360(arg0->x.l - D_800EC2A0_player.x.l, arg0->z.l - D_800EC2A0_player.z.l);
     ang = func_8002FB70(arg0->unkAA) / 32;
     if (arg0->unkE2 & 1) {
         func_80056DE4(arg0, 0x28, 0x14, 0);
@@ -49,5 +49,5 @@ void func_8013E05C(Obj *arg0) {
     func_80055A08(arg0, 0x10);
     base = arg0->y + 0xB4;
     arg0->unk96 = (D_800EC2A0_player.y - base - ang) >> 3;
-    func_80055510(arg0);
+    Obj_ApplyVelocity_80055510(arg0);
 }

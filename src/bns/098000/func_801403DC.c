@@ -40,7 +40,7 @@ extern Big D_800EC410;
 extern Pos D_800EC2A0_player;
 extern Obj *D_800B4E24;
 
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_8006AAC0(Entity *, s32, s32);
 extern s32 func_80046638(s32, s32, s32);
@@ -61,7 +61,7 @@ s32 func_801403DC(Arg *arg0) {
         break;
     case 1:
         arg0->unk2 = 3;
-        func_80048A20(0);
+        Camera_Shake_80048A20(0);
         Pad_Vibrate_8001418C(0, 1, 3);
         e->unk18 |= 0x8000;
         if (e->unkE >= 0) {

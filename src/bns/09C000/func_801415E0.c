@@ -58,7 +58,7 @@ extern Ent *D_800B4E24;
 
 extern s32 func_8005DCA8(Glob *);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Player_Damage_8005E720(s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_80011F6C(s32);
@@ -75,7 +75,7 @@ s32 func_801415E0(Arg *arg0) {
     case 0:
         if ((obj->unk32 == arg0->unk8) && (D_800E7948 >= -0xFF) && (func_8005DCA8(&D_800EC410) != 0)) {
             Pad_Vibrate_8001418C(0, 1, 3);
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             Player_Damage_8005E720(1);
             if (D_800EC388 <= 0) {
                 arg0->unk2 = 1;
@@ -118,7 +118,7 @@ s32 func_801415E0(Arg *arg0) {
         break;
     case 1:
         if ((++arg0->unk6 % 10) == 0) {
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             if (obj->unkE >= 0) {
                 Effect_Spawn_80069918(0x102, obj);
                 Sound_PlaySE_800878D0(0x4D);
@@ -143,7 +143,7 @@ s32 func_801415E0(Arg *arg0) {
         break;
     case 2:
         if ((++arg0->unk6 % 10) == 0) {
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             if (obj->unkE >= 0) {
                 Effect_Spawn_80069918(0x102, obj);
                 Sound_PlaySE_800878D0(0x4D);

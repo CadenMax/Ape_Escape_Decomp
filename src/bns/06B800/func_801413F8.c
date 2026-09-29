@@ -22,7 +22,7 @@ typedef struct Unk801413F8 {
     u32 unkE0;
 } Unk801413F8;
 
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 
 void func_801413F8(Unk801413F8 *arg0) {
     s32 temp;
@@ -31,6 +31,6 @@ void func_801413F8(Unk801413F8 *arg0) {
     arg0->unk7F = 0;
     arg0->unk5C = *arg0->unk88;
     arg0->unkE0 = arg0->unkE0 & 0xFF3FFFFF;
-    temp = func_80046360(arg0->unk9A - arg0->unk24, arg0->unk9E - arg0->unk2C);
+    temp = Math_AngleXZ_80046360(arg0->unk9A - arg0->unk24, arg0->unk9E - arg0->unk2C);
     arg0->unkAA = (temp + 0x1000) % 0x1000;
 }

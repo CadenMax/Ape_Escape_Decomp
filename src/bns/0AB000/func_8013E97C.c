@@ -73,7 +73,7 @@ extern SVECTOR T_80140280;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_8013DE38(void *, Spark *);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void func_8013D810(SVECTOR *);
 
 void func_8013E97C(void) {
@@ -164,7 +164,7 @@ void func_8013E97C(void) {
             b = &D_801408C0;
             e->active = 0;
             b->unk18 = 0x10;
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             c = ++b->unk3C;
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             if (c > ((D_800AE9D0 >> 8) & 7) + 0x11) {

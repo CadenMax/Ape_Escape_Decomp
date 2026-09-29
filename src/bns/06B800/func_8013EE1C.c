@@ -41,7 +41,7 @@ extern Actor D_800EC2A0_player;
 extern s32 D_8014389C;
 extern s32 D_80143898;
 
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 extern s32 func_800721D0(s32);
 extern s32 func_800525C0(Actor *, s32);
 extern void func_8006B42C(SVECTOR *);
@@ -58,7 +58,7 @@ s32 func_8013EE1C(Actor *arg0) {
     if ((temp_s1->unk2C >> 0x1C) != 0xB) {
         return 0;
     }
-    func_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24), (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
+    Obj_TurnToward_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24), (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
     if (func_800525C0(arg0, func_800721D0((u16) temp_s1->unk2C & 0xFFF)) != 0) {
         if (arg0->unk7E == 0x2C) {
             arg0->unk80 = 8;

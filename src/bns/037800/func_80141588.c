@@ -49,7 +49,7 @@ extern void func_801412C4(Obj *);
 extern void func_801413AC(Obj *, s32);
 extern s32 func_800572EC(Obj *);
 extern s32 func_80058240(Obj *, s32, s16, s16, s16, s32, s32);
-extern void func_80055510(Obj *);
+extern void Obj_ApplyVelocity_80055510(Obj *);
 void func_80141588(Obj *obj) {
     if (!((obj->unkE0 >> 3) & 1)) {
         obj->unkA0 = 100;
@@ -98,7 +98,7 @@ void func_80141588(Obj *obj) {
         }
         break;
     case 4:
-        func_80055510(obj);
+        Obj_ApplyVelocity_80055510(obj);
         if (obj->unk5C >= obj->unk88[obj->unk7F].unk2) {
             obj->unk80 = 1;
             obj->unk7F = 0;

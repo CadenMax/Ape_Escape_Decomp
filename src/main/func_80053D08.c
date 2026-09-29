@@ -43,7 +43,7 @@ typedef struct StructEC2A0 {
 
 extern StructEC2A0 D_800EC2A0_player;
 extern s32 func_8005656C(Struct80053D08 *, s32, s32, s32, s32);
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void Obj_PlaySE_80055424(Struct80053D08 *, s32);
 extern void func_80053CD4(Struct80053D08 *);
 extern s16 func_8002FC40(s16);
@@ -59,7 +59,7 @@ s32 func_80053D08(Struct80053D08 *arg0, s32 arg1) {
         arg0->unk5C = arg0->unk88->unk14;
     } else {
         func_80053CD4(arg0);
-        arg0->unkAC = func_80046360(D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C);
+        arg0->unkAC = Math_AngleXZ_80046360(D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C);
         arg0->unk60 = func_8002FC40(arg0->unkAC);
         arg0->unk64 = func_8002FB70(arg0->unkAC);
     }

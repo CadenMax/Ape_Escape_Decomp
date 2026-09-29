@@ -34,7 +34,7 @@ extern s32 func_8002FB70(s16);
 extern s32 func_8002FC40(s16);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_80014824(void *, MATRIX *);
-extern void func_8005687C(void *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4);
+extern void Obj_TurnToward_8005687C(void *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4);
 
 void func_800522C8(Struct800522C8 *arg0, void *arg1, s32 arg2, s16 arg3) {
     MATRIX sp18;
@@ -55,7 +55,7 @@ void func_800522C8(Struct800522C8 *arg0, void *arg1, s32 arg2, s16 arg3) {
     }
     func_80014824(arg1, &sp18);
     func_800300D0(&sp18, (SVECTOR *)&arg0->unk94, (SVECTOR *)&arg0->unk94);
-    func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
+    Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
     arg0->unk84 = 0x14;
     arg0->unk85 = 0;
     arg0->unkE0 = arg0->unkE0 & ~0x400;

@@ -51,7 +51,7 @@ extern void func_80058154(Actor *, s16);
 extern void func_8013E358(Actor *);
 extern void func_80055E8C(Actor *, s32);
 extern void func_8013E51C(Actor *, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern s16 func_80056C78(Actor *, s32, s32, s32);
@@ -85,7 +85,7 @@ void func_8013E7E8(Actor *actor) {
     case 1:
         func_80055E8C(actor, 0xC);
         func_8013E51C(actor, actor->unk9C);
-        func_80055510(actor);
+        Obj_ApplyVelocity_80055510(actor);
         if (Obj_Countdown_800558AC(actor, -1) == 0) {
             if (Player_WithinXZ_80057114(actor->unk24, actor->unk2C, 0x500) != 0) {
                 ptr = &D_800EC2A0_player;
@@ -101,13 +101,13 @@ void func_8013E7E8(Actor *actor) {
     case 2:
         func_8013E6F8(actor);
         func_8013E51C(actor, D_800EC2C8 - 0x200);
-        func_80055510(actor);
+        Obj_ApplyVelocity_80055510(actor);
         func_8013E604(actor);
         break;
     case 5:
         func_8013E6F8(actor);
         func_8013E51C(actor, D_800EC2C8 - 0x200);
-        func_80055510(actor);
+        Obj_ApplyVelocity_80055510(actor);
         if (func_8013E604(actor) == 0) {
             if (Obj_Countdown_800558AC(actor, -1) == 0) {
                 if (actor->unk7F == 1) {

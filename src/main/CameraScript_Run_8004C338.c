@@ -66,7 +66,7 @@ extern void func_8004BA2C(s32);
 extern void func_8004B914(Actor *, s32, SVECTOR *);
 extern void func_8004B8A0(Actor *, s32, SVECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_800472B0(s32);
@@ -167,7 +167,7 @@ void CameraScript_Run_8004C338(Actor *o) {
             d.vx = D_800F4410.unk260 - p10.vx;
             d.vz = D_800F4410.unk264 - p10.vz;
             func_80030200(&d, &d);
-            r = func_80046360(d.vx, d.vz);
+            r = Math_AngleXZ_80046360(d.vx, d.vz);
             pc++;
             if (o->unk91 == 0) {
                 o->unk40 = r;
@@ -185,7 +185,7 @@ void CameraScript_Run_8004C338(Actor *o) {
             func_8004B914(o, *(volatile u8 *)&o->unk91, &p20);
             func_8004B8A0(o, o->unk91, &p28);
             pc++;
-            r = func_80046360(p28.vx, p28.vz);
+            r = Math_AngleXZ_80046360(p28.vx, p28.vz);
             n2 = a + 0x1000;
             a = (r + n2) % 4096;
             if (o->unk91 == 0) {

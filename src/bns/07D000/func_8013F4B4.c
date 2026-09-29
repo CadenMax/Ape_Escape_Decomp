@@ -38,7 +38,7 @@ extern void func_80052600(Actor *);
 extern void func_80052884(Actor *);
 extern void func_8013E8C4(Actor *);
 extern void Obj_Countdown_800558AC(Actor *, int);
-extern void func_8005687C(Actor *, s16, s16, s16, int);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s16, int);
 extern void Sound_PlaySE_800878D0(int);
 extern void func_8005746C(Actor *, s16, s16, s16);
 
@@ -71,7 +71,7 @@ void func_8013F4B4(Actor *arg0) {
             Obj_Countdown_800558AC(arg0, 0x1E);
             arg0->unk82 = 0;
         }
-        func_8005687C(arg0, (s16)(arg0->unk24 - D_800EC2A0_player.unk24), (s16)(arg0->unk2C - D_800EC2A0_player.unk2C), 0, 0x1000);
+        Obj_TurnToward_8005687C(arg0, (s16)(arg0->unk24 - D_800EC2A0_player.unk24), (s16)(arg0->unk2C - D_800EC2A0_player.unk2C), 0, 0x1000);
         return;
     }
     Sound_PlaySE_800878D0(0x67);

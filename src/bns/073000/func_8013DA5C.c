@@ -33,7 +33,7 @@ extern u16 D_800AE9D2;
 
 extern void func_8013D9C4(void);
 extern void func_80055E8C(Entity *, s32);
-extern void func_80055510(Entity *);
+extern void Obj_ApplyVelocity_80055510(Entity *);
 extern s32 func_800567D8(Entity *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Entity *, s32);
 extern void func_8013D8E8(Entity *);
@@ -42,7 +42,7 @@ extern void func_8013D7C0(Entity *);
 extern s32 func_80058240(Entity *, s32, s32, s32, s32, s32, s32);
 extern void func_8013D93C(Entity *);
 extern s32 func_80056E9C(s32, s32, s32);
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void func_8013D810(Entity *);
 
 void func_8013DA5C(Entity *arg0) {
@@ -57,7 +57,7 @@ void func_8013DA5C(Entity *arg0) {
     case 1:
         func_80055E8C(arg0, 0x32);
         arg0->unk96 = 0;
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         if ((arg0->unk9C < D_800EC2C8) && ((D_800EC2C8 - arg0->unk9C) < 0x800) &&
             (func_800567D8(arg0, 0x168, -0x1000, 0x400) != 0)) {
             arg0->unk80 = 2;
@@ -95,7 +95,7 @@ void func_8013DA5C(Entity *arg0) {
                 goto end;
             }
         block21:
-            arg0->unkAA = (func_80046360(arg0->unk24 - arg0->unk9A, arg0->unk2C - arg0->unk9E) + 0x1400) % 0x1000;
+            arg0->unkAA = (Math_AngleXZ_80046360(arg0->unk24 - arg0->unk9A, arg0->unk2C - arg0->unk9E) + 0x1400) % 0x1000;
             arg0->unk80 = 1;
             arg0->unk96 = 0;
             arg0->unkB0 = 0x7D;

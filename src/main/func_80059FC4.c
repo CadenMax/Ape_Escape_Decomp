@@ -56,7 +56,7 @@ extern void Effect_Spawn_80069918(s32, void *);
 extern void func_80059A74(Obj *, s32, s32, s32);
 extern s32 func_80043420(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void *func_800A3820(void *, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_800303E0(s32);
@@ -143,7 +143,7 @@ void func_80059FC4(void) {
                 }
                 Effect_Spawn_80069918(0x102, &p->x);
                 Sound_PlaySE_800878D0(0x4D);
-                func_80048A20(1);
+                Camera_Shake_80048A20(1);
                 continue;
             }
             p->x += p->vx;
@@ -270,7 +270,7 @@ void func_80059FC4(void) {
             if (p->unk8[0] - 1 < 2U) {
                 p->unkC = 0;
                 Effect_Spawn_80069918(0x102, &p->x);
-                func_80048A20(0);
+                Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
             }
             continue;

@@ -31,7 +31,7 @@ extern void Obj_PlaySE_80055424(Entity *, s32);
 extern void func_80056DE4(Entity *, s32, s32, s32);
 extern s32 func_80055738(Entity *, s32, s32, s32, s32);
 extern void func_80030200(s16 *, s16 *);
-extern void func_80055510(Entity *);
+extern void Obj_ApplyVelocity_80055510(Entity *);
 extern s32 func_80058240(Entity *, s32, s32, s32, s32, s32, s32);
 extern s32 func_80056C78(Entity *, s32, s32, s32);
 extern void func_8013DCD0(Entity *);
@@ -55,7 +55,7 @@ void func_8013DE8C(Entity *e) {
         v[2] = e->unk98;
         e->unkE0.w = (e->unkE0.w & 0xFF3FFFFF) | 0x800000;
         func_80030200(v, v);
-        func_80055510(e);
+        Obj_ApplyVelocity_80055510(e);
         e->unkB4 = func_80058240(e, (s16) (e->unk44 + 0x32), e->unk24, (s16) (e->unk28.h - 0x1E), e->unk2C, 0x401, 0x103);
     }
     if ((s16) func_80056C78(e, 0, 0, 0) < e->unk28.w) {

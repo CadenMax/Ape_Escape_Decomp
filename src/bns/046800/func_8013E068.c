@@ -45,7 +45,7 @@ extern void func_8005868C(Obj *, s32);
 extern void func_8013D850(Obj *);
 extern s32 func_8013DC34(Obj *, s32);
 extern s32 func_8013D8BC(Obj *);
-extern void func_8005687C(Obj *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Obj *, s16, s16, s32, s32);
 extern s32 func_8013DDA8(Obj *, s16);
 extern void func_8013DE0C(Obj *, s32, s32);
 extern void func_8013DEA8(Obj *);
@@ -98,7 +98,7 @@ void func_8013E068(Obj *obj) {
         d = obj->unk88[obj->unk7F].unk2;
         if (obj->unk5C < d - 0x19) {
             if (obj->unk8C == 0) {
-                func_8005687C(obj, D_800EC2A0_player.unk24 - obj->unk24, D_800EC2A0_player.unk2C - obj->unk2C, 0, 0x5B);
+                Obj_TurnToward_8005687C(obj, D_800EC2A0_player.unk24 - obj->unk24, D_800EC2A0_player.unk2C - obj->unk2C, 0, 0x5B);
             }
         } else {
             k = obj->unk5C < d - 0xF ? (d - obj->unk5C) * 3 + 0x21 : 0x21;

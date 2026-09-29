@@ -37,7 +37,7 @@ extern Actor D_800E6A20_zako[];
 extern Actor D_800EC2A0_player;
 
 extern void func_80052058(Actor *, s32);
-extern void func_8005687C(Actor *, s32, s32, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8005698C(Actor *);
 extern void func_8013ECA8(Actor *, s32);
@@ -68,7 +68,7 @@ void func_8013EFF8(Actor *actor) {
         actor->unk28 = other->unk28 - 0x96;
         actor->unk8F = 0;
         actor->unkC8 = 0xA;
-        func_8005687C(actor,
+        Obj_TurnToward_8005687C(actor,
                       (s16) ((u16) D_800EC2A0_player.unk24 - (u16) actor->unk24),
                       (s16) ((u16) D_800EC2A0_player.unk2C - (u16) actor->unk2C),
                       0, 0x1000);

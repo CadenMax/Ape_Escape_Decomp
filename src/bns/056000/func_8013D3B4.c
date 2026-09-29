@@ -18,7 +18,7 @@ typedef struct Unk8013D3B4 {
 
 extern s32 func_8013D2FC(Unk8013D3B4 *, s32, s32);
 extern s32 func_80055390(Unk8013D3B4 *, s32);
-extern void func_80055510(Unk8013D3B4 *);
+extern void Obj_ApplyVelocity_80055510(Unk8013D3B4 *);
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
 
@@ -39,7 +39,7 @@ s32 func_8013D3B4(Unk8013D3B4 *arg0) {
         var_s1 = 1;
     }
     if (var_s1 == 0) {
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
     }
     temp_v1 = (arg0->unkAC + 0x16) % 0x1000;
     temp_v0 = arg0->unkAA - 0x1000;

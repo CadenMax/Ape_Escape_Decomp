@@ -52,7 +52,7 @@ extern s16 D_800E6A7E;
 
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
@@ -76,7 +76,7 @@ void func_8013EA9C(Cam *c) {
         Effect_Spawn_80069918(0x113, &sv);
         func_800702E4(&sv, D_80142250, 1, 0, 0);
         func_800702E4(&sv, D_80142250 + 0x54, 2, 3, 0);
-        func_80048A20(0);
+        Camera_Shake_80048A20(0);
         Sound_PlaySE_800878D0(0x36);
         Sound_PlaySE_800878D0(0x39);
         Sound_PlaySE_800878D0(0x3B);
@@ -107,7 +107,7 @@ void func_8013EA9C(Cam *c) {
             func_8004BCBC();
             func_8006C704(&vb);
             Sound_PlaySE_800878D0(0x6C);
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             D_80142320.unkA = 0xFFFF;
             D_80142320.unkC = 0;
         }

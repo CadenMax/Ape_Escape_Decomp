@@ -31,11 +31,11 @@ struct Unk88 {
 extern UnkStructArg0 D_800EC2A0_player;
 extern s8 D_800E78B1;
 
-extern void func_8005687C(UnkStructArg0 *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
+extern void Obj_TurnToward_8005687C(UnkStructArg0 *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
 extern s32 func_800564AC(UnkStructArg0 *arg0);
 
 void func_80053174(UnkStructArg0 *arg0) {
-    func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0xB6);
+    Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0xB6);
     if (func_800564AC(arg0) != 0) {
         arg0->unkA8 = 0;
         arg0->unkE0 = arg0->unkE0 | 0x10000;

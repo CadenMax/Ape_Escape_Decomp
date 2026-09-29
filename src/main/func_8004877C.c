@@ -46,7 +46,7 @@ extern Struct800E53E0 D_800E53E0;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern s16 func_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_80046360(s32 arg0, s32 arg1);
+extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern void func_80049614(Actor *, s32);
 extern void func_80048768(void);
 extern void func_80048450(void);
@@ -83,7 +83,7 @@ void func_8004877C(Actor *arg0) {
                 Sound_PlaySE_800878D0(4);
                 func_80047F00();
                 func_80048D30(arg0, &sp->unk10, 0x333);
-                arg0->unk40 = func_80046360(-(s16)sp->unk40, -(s16)sp->unk44);
+                arg0->unk40 = Math_AngleXZ_80046360(-(s16)sp->unk40, -(s16)sp->unk44);
                 arg0->unk33 = 1;
                 arg0->unk38 = 0x460;
                 arg0->unk4 = 0x460;

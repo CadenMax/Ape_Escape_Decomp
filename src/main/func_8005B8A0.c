@@ -46,7 +46,7 @@ extern void Sound_PlaySEAt_80087AF8(s32, Dev *);
 extern void func_8008FD10(s32, Obj *);
 extern void func_80015CE8(Snd *, s32);
 extern void func_8013D358(s32, s32, s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void func_80052D0C(s32);
 extern void EventCam_Start_8004D3BC(s32);
 
@@ -86,7 +86,7 @@ s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
             } else {
                 Sound_PlaySEAt_80087AF8(0xAF, d);
             }
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             func_80052D0C(1);
         }
         break;

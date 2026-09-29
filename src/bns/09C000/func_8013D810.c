@@ -61,7 +61,7 @@ extern s32 func_800567D8(Actor *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_80055C20(Actor *, s32);
 extern s32 func_8002FB70(s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern s32 func_8005830C(Actor *, s32);
 extern s32 func_80058240(Actor *, s32, s16, s16, s16, s32, s32);
 extern void Obj_PlaySE_80055424(Actor *, s32);
@@ -111,7 +111,7 @@ void func_8013D810(Actor *a) {
             d = (d > 0) ? 0x32 : -0x32;
         }
         a->unk96 = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
-        func_80055510(a);
+        Obj_ApplyVelocity_80055510(a);
         if (func_8005830C(a, 0) != 6) {
             a->unkB4 = func_80058240(a, 0x32, a->unk24, a->unk28, a->unk2C, a->unk48, a->unk4A);
             if (a->unk5C == a->unk88[a->unk7F].unk0) {
@@ -144,7 +144,7 @@ void func_8013D810(Actor *a) {
             d = (d > 0) ? 0x14 : -0x14;
         }
         a->unk96 = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
-        func_80055510(a);
+        Obj_ApplyVelocity_80055510(a);
         break;
     }
 }

@@ -17,7 +17,7 @@ extern Actor D_800EC2A0_player;
 
 extern void func_8013E6A8(u16 *, s32, s32);
 extern void Obj_Countdown_800558AC(Actor *, s32);
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 extern void func_80056220(Actor *, s32);
 
 void func_8013E6F8(Actor *arg0) {
@@ -36,7 +36,7 @@ void func_8013E6F8(Actor *arg0) {
         }
     } else {
         func_8013E6A8(&arg0->unkC6, 0x14, 1);
-        func_8005687C(arg0, dx, dy, 0, arg0->unkB0);
+        Obj_TurnToward_8005687C(arg0, dx, dy, 0, arg0->unkB0);
     }
     func_80056220(arg0, (s32) (arg0->unkC6 << 0x10) >> 0x13);
 }

@@ -91,7 +91,7 @@ extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern Hit *func_800721D0(s32);
 extern void func_8006B450(s16, s16, s16);
 extern void func_8013D554(SVECTOR *);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void *func_800A3820(void *, s32, s32);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void func_8013DA8C(void);
@@ -207,7 +207,7 @@ void func_80140D60(void) {
             }
             func_8006B450(v18.vx, v18.vy, v18.vz);
             func_8013D554(&v18);
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             func_800A3820(&v28, 0, 8);
             v28.vx = D_800EC2A0_player.unk60.vx;
             v28.vz = D_800EC2A0_player.unk60.vz;
@@ -234,7 +234,7 @@ void func_80140D60(void) {
             v18.vy = o->y - 0x100;
             func_8013DE24(&v18);
             func_8013DE24(&v18);
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             Sound_PlaySE_800878D0(0x22);
             Sound_PlaySE_800878D0(0x60);
             func_8013DA8C();
@@ -317,7 +317,7 @@ void func_80140D60(void) {
                 func_800702E4(&v20, D_80143754, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x4D);
             }
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
         }
         break;
     case 23:
@@ -374,12 +374,12 @@ void func_80140D60(void) {
             }
         }
         if (o->unkB2 < 0x50) {
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
         } else if (o->unkB2 < 0x78) {
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             func_8013DAB4();
         } else {
-            func_80048A20(2);
+            Camera_Shake_80048A20(2);
             func_8013DADC();
         }
         if (o->unkB2 > 0x50) {
@@ -427,7 +427,7 @@ void func_80140D60(void) {
             func_80140948(o, 2);
             Sound_PlaySE_800878D0(0x4D);
             Sound_PlaySE_800878D0(0x60);
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
         }
         if (--o->unkB2 == 0) {
             o->state = 2;
@@ -510,7 +510,7 @@ void func_80140D60(void) {
         }
         break;
     case 8:
-        func_80048A20(0);
+        Camera_Shake_80048A20(0);
         if (o->unkB2 != 0 && --o->unkB2 == 0) {
             o->unkB0 = 0x7530;
             o->unkBC = 0;
@@ -537,7 +537,7 @@ void func_80140D60(void) {
             v58.vz = o->z;
             v50 = v58;
             func_800702E4(&v50, D_80143754, 1, 0, 0);
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             Sound_PlaySE_800878D0(0x80);
             Sound_PlaySE_800878D0(0x79);
         }
@@ -638,7 +638,7 @@ void func_80140D60(void) {
             v58 = v60;
             func_800702E4(&v58, D_80143754, 1, 0, 0);
             func_8006B450(v58.vx, v58.vy, v58.vz);
-            func_80048A20(2);
+            Camera_Shake_80048A20(2);
             o->unkB6 = -0xF0;
             func_8013DBD0(0xBC);
             Sound_PlaySE_800878D0(0x80);
@@ -720,7 +720,7 @@ void func_80140D60(void) {
             Sound_PlaySE_800878D0(0x80);
             Sound_PlaySE_800878D0(0xBA);
         }
-        func_80048A20(1);
+        Camera_Shake_80048A20(1);
         break;
     case 14:
         func_801407FC(o, 0x50, 0, 0x50);
@@ -788,7 +788,7 @@ void func_80140D60(void) {
         }
         if (o->y >= -0xFFF) {
             o->y = -0x1000;
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             func_800A3820(&v60, 0, 8);
             v60.vy = -0x1020;
             v60.vx = o->x;

@@ -57,7 +57,7 @@ extern void func_8005868C(Obj *, s32);
 extern void func_80058154(Obj *, s32);
 extern s8 func_8008850C(s32, s32, s32 *);
 extern void func_800585F0(Obj *, s32, s32, s32);
-extern void func_80055510(Obj *);
+extern void Obj_ApplyVelocity_80055510(Obj *);
 extern s32 Obj_Countdown_800558AC(Obj *, s32);
 extern void func_8013D98C(Obj *);
 extern void func_800881F8(s32);
@@ -118,13 +118,13 @@ void func_8013D9D8(Obj *obj) {
             obj->unkAE = 0;
             Obj_Countdown_800558AC(obj, 0x14);
         } else {
-            func_80055510(obj);
+            Obj_ApplyVelocity_80055510(obj);
         }
         func_8013D98C(obj);
         break;
     case 4:
         obj->unk96 += 8;
-        func_80055510(obj);
+        Obj_ApplyVelocity_80055510(obj);
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             func_800881F8(obj->unk7C);
             D_800E7860.unk1--;

@@ -23,7 +23,7 @@ typedef struct Struct8005868C {
 } Struct8005868C;
 
 extern void func_80030200(s16 *a, s16 *b);
-extern s32 func_80046360(s32 arg0, s32 arg1);
+extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 
 void func_8005868C(Struct8005868C *arg0, s16 arg1) {
     Vec8 *pt;
@@ -36,6 +36,6 @@ void func_8005868C(Struct8005868C *arg0, s16 arg1) {
     arg0->unk62 = 0;
     arg0->unk64 = pt->unk4 - arg0->unk2C;
     func_80030200(vec, vec);
-    temp = func_80046360(arg0->unk60, arg0->unk64) + 0x1000;
+    temp = Math_AngleXZ_80046360(arg0->unk60, arg0->unk64) + 0x1000;
     arg0->unkAC = temp % 0x1000;
 }

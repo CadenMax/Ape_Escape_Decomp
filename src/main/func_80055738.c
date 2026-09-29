@@ -24,7 +24,7 @@ typedef struct Struct80055738 {
 
 extern void func_800A3820(void *, s32, s32);
 extern void func_80055544(Struct80055738 *, s16 *, s32, s32);
-extern void func_8005687C(Struct80055738 *, s16, s16, s32, s16);
+extern void Obj_TurnToward_8005687C(Struct80055738 *, s16, s16, s32, s16);
 
 s16 func_80055738(Struct80055738 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
     Vec8 sp18;
@@ -40,7 +40,7 @@ s16 func_80055738(Struct80055738 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) 
         arg0->unk96 = sp18.unk2;
         arg0->unk98 = sp18.unk4;
         if ((sp18.unk0 != 0) || (sp18.unk4 != 0)) {
-            func_8005687C(arg0, sp18.unk0, sp18.unk4, 0, arg0->unkB0);
+            Obj_TurnToward_8005687C(arg0, sp18.unk0, sp18.unk4, 0, arg0->unkB0);
         }
         return 1;
     }

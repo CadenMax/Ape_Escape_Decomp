@@ -104,7 +104,7 @@ extern void func_8006C348(s32);
 extern void func_8006C264(void);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 
 s32 func_80067028(void) {
     Scr *scr = (Scr *)0x1F800000;
@@ -409,7 +409,7 @@ call:
     func_800689CC(code);
 end:
     Pad_Vibrate_8001418C(1, 0xF0, 5);
-    func_80048A20(0);
+    Camera_Shake_80048A20(0);
 r2:
     return 1;
 ret0:

@@ -50,7 +50,7 @@ extern s32 func_8002FB70(s32);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void func_8006EDD8(void *, s32, s32, s32);
 extern void func_800702E4(void *, void *, s32, s32, s32);
@@ -138,7 +138,7 @@ void func_801400F4(void) {
             if (p->pos.vy >= -0xA20 || (p->unk0 != 0 && (p->unk0->unk2C >> 28) == 6)) {
                 p->state = 0;
                 p->pos.vy = -0xA20;
-                func_80048A20(0);
+                Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(0x112, &p->pos);
                 func_8006EDD8(&p->pos, 5, 0x12C, 0);
                 func_800702E4(&p->pos, D_801421FC, 1, 0, 0);

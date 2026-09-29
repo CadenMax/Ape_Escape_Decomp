@@ -22,7 +22,7 @@ typedef struct Ent {
 extern void func_8013F300(Ent *, s16 *);
 extern s16 func_80056C78(Ent *, s32, s32, s32);
 extern void func_80030200(s16 *, s16 *);
-extern void func_80055510(Ent *);
+extern void Obj_ApplyVelocity_80055510(Ent *);
 extern s32 func_8013F3A4(Ent *);
 extern void func_8013F100(Ent *);
 
@@ -52,7 +52,7 @@ void func_8013F484(Ent *arg0, s16 arg1, s16 arg2, s16 arg3) {
         arg0->unk94 = sp10[0];
         arg0->unk98 = sp10[2];
     }
-    func_80055510(arg0);
+    Obj_ApplyVelocity_80055510(arg0);
     if (func_8013F3A4(arg0) != 0) {
         arg0->unk80 = 4;
         arg0->unkAA = 0;

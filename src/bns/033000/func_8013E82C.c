@@ -14,7 +14,7 @@ typedef struct {
 } Actor;
 
 extern s32 func_80056C78(Actor *, s32, s32, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern void Obj_Countdown_800558AC(Actor *, s32);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 
@@ -23,7 +23,7 @@ void func_8013E82C(Actor *arg0) {
 
     height = func_80056C78(arg0, 0, 0, 0);
     arg0->unk96 += 7;
-    func_80055510(arg0);
+    Obj_ApplyVelocity_80055510(arg0);
     if (height < arg0->unk28) {
         arg0->unk28 = height;
         if (arg0->unk8F == 2) {

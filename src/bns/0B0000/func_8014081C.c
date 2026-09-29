@@ -8,7 +8,7 @@ extern Unk8 D_80143C7C;
 extern u8 D_80143F00[];
 
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 
 void func_8014081C(void) {
@@ -19,7 +19,7 @@ void func_8014081C(void) {
     for (i = 0; i < 20; i++) {
         Effect_SpawnFrom_8006974C(0xCA, &sp10, D_80143F00, 0);
     }
-    func_80048A20(1);
+    Camera_Shake_80048A20(1);
     Sound_PlaySE_800878D0(0x28);
     Sound_PlaySE_800878D0(0x80);
 }

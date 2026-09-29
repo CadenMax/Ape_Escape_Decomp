@@ -31,7 +31,7 @@ typedef struct {
     SVECTOR unk64;
 } Struct80048DF0;
 
-extern s32 func_80046360(s32 arg0, s32 arg1);
+extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 func_80047380(void *arg0);
 extern u32 D_800E5560;
 
@@ -39,7 +39,7 @@ void func_80048DF0(Struct80048DF0 *arg0) {
     ScratchStruct *sc;
 
     sc = (ScratchStruct *)0x1F800000;
-    arg0->unk48 = func_80046360(-(s16)sc->unk40, -(s16)sc->unk44);
+    arg0->unk48 = Math_AngleXZ_80046360(-(s16)sc->unk40, -(s16)sc->unk44);
     arg0->unk4C = (arg0->unk40 - arg0->unk48 + 0x1000) % 0x1000;
     if (arg0->unk4C > 0x800) {
         arg0->unk4C -= 0x1000;

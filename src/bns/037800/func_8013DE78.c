@@ -34,7 +34,7 @@ extern void func_80055F3C(Actor *, s32);
 extern void func_80058154(Actor *, s32);
 extern void func_80055E8C(Actor *, s32);
 extern void func_8013DE24(Actor *, s32, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 
 void func_8013DE78(Actor *actor) {
     if (((actor->unkE0 >> 3) & 1) == 0) {
@@ -54,6 +54,6 @@ void func_8013DE78(Actor *actor) {
     if (actor->unk80 == 1) {
         func_80055E8C(actor, 0x13);
         func_8013DE24(actor, actor->unk9C, 0x1C);
-        func_80055510(actor);
+        Obj_ApplyVelocity_80055510(actor);
     }
 }

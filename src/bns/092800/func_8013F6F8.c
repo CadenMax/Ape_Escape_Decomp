@@ -42,7 +42,7 @@ extern u8 D_80142260[];
 
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void func_8013D890(void *, void *, s32, s32);
 extern void func_80030200(void *, void *);
@@ -82,7 +82,7 @@ void func_8013F6F8(void) {
                 a.vz = p->z;
                 Effect_Spawn_80069918(0x102, &a);
                 Sound_PlaySE_800878D0(0x4D);
-                func_80048A20(0);
+                Camera_Shake_80048A20(0);
                 p->unk84 = 0;
             }
             b.vx = p->x;

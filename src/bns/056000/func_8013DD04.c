@@ -10,7 +10,7 @@ typedef struct Entity {
 } Entity;
 
 extern void Obj_PlaySE_80055424(Entity *, s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 
 void func_8013DD04(Entity *arg0, s32 arg1, s32 arg2) {
     s32 temp;
@@ -18,6 +18,6 @@ void func_8013DD04(Entity *arg0, s32 arg1, s32 arg2) {
     temp = arg0->unk5C - arg0->unk88[arg0->unk7F * 2];
     if ((temp == arg1) || (temp == arg2)) {
         Obj_PlaySE_80055424(arg0, 0x43);
-        func_80048A20(0);
+        Camera_Shake_80048A20(0);
     }
 }

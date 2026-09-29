@@ -37,7 +37,7 @@ typedef struct Actor {
 extern u16 D_800AE9D0;
 extern s32 D_80141BA8[];
 
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 extern s32 func_8013E044(Actor *);
 extern void func_8013DE8C(Actor *);
 extern void func_8013DF50(Actor *);
@@ -62,7 +62,7 @@ void func_8013E0D0(Actor *arg0) {
         arg0->unk28 = p[1];
         arg0->unk2C = p[2];
         q = arg0->unk90;
-        func_8005687C(arg0, q[4] - arg0->unk24, q[6] - arg0->unk2C, 0, arg0->unkB0);
+        Obj_TurnToward_8005687C(arg0, q[4] - arg0->unk24, q[6] - arg0->unk2C, 0, arg0->unkB0);
         arg0->unkE0 |= 8;
     }
     switch (arg0->unk80) {
@@ -94,7 +94,7 @@ void func_8013E0D0(Actor *arg0) {
             arg0->unk80 = 5;
             arg0->unk7F = 0;
             arg0->unk5C = arg0->unk88->unk0;
-            func_8005687C(arg0, -arg0->unk60, -arg0->unk64, 0, arg0->unkB0);
+            Obj_TurnToward_8005687C(arg0, -arg0->unk60, -arg0->unk64, 0, arg0->unkB0);
         }
         break;
     case 5:

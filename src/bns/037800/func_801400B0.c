@@ -19,7 +19,7 @@ typedef struct Entity {
 
 extern s32 func_80056DE4(Entity *, s32, s32, s32);
 extern s32 func_80140044(Entity *);
-extern void func_80055510(Entity *);
+extern void Obj_ApplyVelocity_80055510(Entity *);
 
 void func_801400B0(Entity *e) {
     if (func_80056DE4(e, 0x50, 0, -10) != 0 || func_80140044(e) != 0) {
@@ -29,5 +29,5 @@ void func_801400B0(Entity *e) {
     }
     e->unk94 = (e->unk60 * ((s32)(s16)e->unkA8 >> 3)) >> 12;
     e->unk98 = (e->unk64 * ((s32)(s16)e->unkA8 >> 3)) >> 12;
-    func_80055510(e);
+    Obj_ApplyVelocity_80055510(e);
 }

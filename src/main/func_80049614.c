@@ -133,7 +133,7 @@ extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_8004AF98(Cam *);
 extern void func_8004908C(Cam *, s32);
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void func_80048F8C(Cam *);
 extern int abs(int);
 
@@ -466,7 +466,7 @@ skip:
         n.vy = 0;
         n.vz = cam->unk16 - cam->unkE;
         func_80030200(&n, &n);
-        cam->unk40 = func_80046360(-n.vx, -n.vz);
+        cam->unk40 = Math_AngleXZ_80046360(-n.vx, -n.vz);
     } else {
         cam->unkA = ((s16)sc->unk0 + cam->unkA) / 2;
         cam->unkE = ((s16)sc->unk4 + cam->unkE) / 2;

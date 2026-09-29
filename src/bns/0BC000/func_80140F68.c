@@ -10,7 +10,7 @@ typedef struct Unk80140F68 {
 extern void func_80070BD0(void *, int, int, int);
 extern void func_8013DFB0(void *);
 extern void func_8013EEC0(Unk80140F68 *, int);
-extern void func_80048A20(int);
+extern void Camera_Shake_80048A20(int);
 extern void Sound_PlaySE_800878D0(int);
 
 void func_80140F68(Unk80140F68 *arg0, void *arg1) {
@@ -25,7 +25,7 @@ void func_80140F68(Unk80140F68 *arg0, void *arg1) {
     arg0->unk92 = 0xF;
     arg0->unk8E = 0x1E;
     func_8013EEC0(arg0, 0);
-    func_80048A20(1);
+    Camera_Shake_80048A20(1);
     Sound_PlaySE_800878D0(0x27);
     Sound_PlaySE_800878D0(0x92);
 }

@@ -24,7 +24,7 @@ extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_800465A4(s32);
 extern void func_80055544(Entity *, s16 *, s32, s32);
-extern void func_80055510(Entity *);
+extern void Obj_ApplyVelocity_80055510(Entity *);
 
 void func_8013F144(Entity *arg0) {
     s32 temp;
@@ -42,5 +42,5 @@ void func_8013F144(Entity *arg0) {
         dist = 0x14;
     }
     func_80055544(arg0, &arg0->unk94, dist, 0);
-    func_80055510(arg0);
+    Obj_ApplyVelocity_80055510(arg0);
 }

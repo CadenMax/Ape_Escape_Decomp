@@ -8,7 +8,7 @@ typedef struct Entity {
 } Entity;
 
 extern void func_8013D2FC(Entity *, s32, s32);
-extern void func_80055510(Entity *);
+extern void Obj_ApplyVelocity_80055510(Entity *);
 
 void func_8013D4B8(Entity *arg0) {
     if (!(arg0->unkE2 & 1)) {
@@ -17,6 +17,6 @@ void func_8013D4B8(Entity *arg0) {
         } else {
             func_8013D2FC(arg0, -0xA, 1);
         }
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
     }
 }

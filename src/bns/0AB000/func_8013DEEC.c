@@ -38,7 +38,7 @@ extern u8 D_80140448[];
 
 extern void func_8006E614(void *, s32, s32, s32);
 extern void func_800702E4(void *, void *, s32, s32, void *);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -81,7 +81,7 @@ void func_8013DEEC(void) {
                 q->state = 2;
                 q->count = 0;
                 func_800702E4(&q->trail[0], D_801403A0, 1, 0, &q->vx);
-                func_80048A20(0);
+                Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(4, &q->trail[0]);
                 for (k = 0; k < 5; k++) {
                     Effect_SpawnFrom_8006974C(0xC8, &q->trail[0], D_80140394, 0);

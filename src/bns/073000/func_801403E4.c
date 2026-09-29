@@ -44,7 +44,7 @@ extern void func_80056DE4(Entity *, s32, s32, s32);
 extern s32 func_80055738(Entity *, s32, s32, s32, s32);
 extern void func_80140228(Entity *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80055510(Entity *);
+extern void Obj_ApplyVelocity_80055510(Entity *);
 extern s32 func_80058240(Entity *, s32, s32, s32, s32, s32, s32);
 extern s16 func_80056C78(Entity *, s32, s32, s32);
 
@@ -68,7 +68,7 @@ void func_801403E4(Entity *arg0) {
         sp->vz = arg0->unk98;
         arg0->unkE0.w = (arg0->unkE0.w & 0xFF3FFFFF) | 0x800000;
         func_80030200(sp, sp);
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         arg0->unkB4 = func_80058240(arg0, (s16)(arg0->unk44 + 0x32), arg0->unk24, (s16)(arg0->unk28.h - 0x1E), arg0->unk2C, 0x401, 0x103);
     }
     if (func_80056C78(arg0, 0, 0, 0) < arg0->unk28.w) {

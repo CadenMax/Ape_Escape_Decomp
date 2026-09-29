@@ -75,7 +75,7 @@ extern s32 func_8013E888(Actor *);
 extern void func_8013E654(Actor *, s32, s32);
 extern s16 func_8013E308(Actor *);
 extern s32 func_800585F0(Actor *, s32, s32, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern void func_8013E814(Actor *);
 extern void func_8013E1F4(Actor *, s32);
 extern void func_8013E6A4(Actor *);
@@ -90,7 +90,7 @@ extern void func_8013DF2C(Actor *);
 extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern void func_8013E134(Actor *);
 extern void func_8013E8EC(Actor *);
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 
 void func_8013EA4C(Actor *arg0) {
     Vec3s v;
@@ -135,7 +135,7 @@ void func_8013EA4C(Actor *arg0) {
         if (func_800585F0(arg0, func_8013E308(arg0), 0, 1) != 0) {
             arg0->unk80 = 3;
         }
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         func_8013E654(arg0, 0, 0x12);
         break;
     case 3:
@@ -229,9 +229,9 @@ void func_8013EA4C(Actor *arg0) {
         func_8013E8EC(arg0);
         if (func_800585F0(arg0, func_8013E308(arg0), 0, 1) != 0) {
             arg0->unk80 = 8;
-            func_8005687C(arg0, arg0->unk90[1].x - arg0->unk24, arg0->unk90[1].z - arg0->unk2C, 0, arg0->unkB0);
+            Obj_TurnToward_8005687C(arg0, arg0->unk90[1].x - arg0->unk24, arg0->unk90[1].z - arg0->unk2C, 0, arg0->unkB0);
         }
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         func_8013E654(arg0, 0, 0x12);
         func_8013E1F4(arg0, 0);
         break;

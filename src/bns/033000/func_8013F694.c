@@ -62,7 +62,7 @@ extern void func_8013F484(Obj *);
 extern void func_8013F100(Obj *);
 extern s32 func_8013F3A4(Obj *);
 extern s32 func_80055738(Obj *, s32, s32, s32, s32);
-extern void func_80055510(Obj *);
+extern void Obj_ApplyVelocity_80055510(Obj *);
 extern void func_8013F5FC(Obj *);
 
 void func_8013F694(Obj *obj) {
@@ -144,7 +144,7 @@ void func_8013F694(Obj *obj) {
             obj->unkE0 &= ~1;
             obj->unk96 = 0x3E;
         } else {
-            func_80055510(obj);
+            Obj_ApplyVelocity_80055510(obj);
         }
         break;
     case 8:

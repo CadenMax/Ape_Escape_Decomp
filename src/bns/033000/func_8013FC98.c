@@ -45,7 +45,7 @@ extern u8 D_80140F10[];
 extern u8 D_800B1FFC[];
 
 extern void func_80056D00(Actor *, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern s32 func_80058240(Actor *, s32, s16, s16, s16, s32, s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern s16 func_80056C78(Actor *, s32, s32, s32);
@@ -71,7 +71,7 @@ void func_8013FC98(Actor *arg0) {
         arg0->unkE0 |= 8;
     }
     arg0->unk96 += 4;
-    func_80055510(arg0);
+    Obj_ApplyVelocity_80055510(arg0);
     if (((arg0->unkE0 >> 2) & 1) == 0) {
         v.vx = arg0->x;
         v.vy = arg0->y;

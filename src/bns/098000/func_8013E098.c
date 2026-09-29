@@ -7,7 +7,7 @@ typedef struct {
     s16 unk64;
 } Actor;
 
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 abs(s32);
@@ -21,8 +21,8 @@ void func_8013E098(Actor *arg0, s16 arg1, s16 arg2) {
     s32 base;
     s32 target;
 
-    angle = func_80046360(arg0->unk60, arg0->unk64);
-    target = func_80046360(arg1, arg2);
+    angle = Math_AngleXZ_80046360(arg0->unk60, arg0->unk64);
+    target = Math_AngleXZ_80046360(arg1, arg2);
     base = angle - 0x3000;
     delta = (target - base) % 0x1000;
     if (delta != 0) {

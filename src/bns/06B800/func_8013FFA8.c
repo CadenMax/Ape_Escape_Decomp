@@ -30,7 +30,7 @@ extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Actor *, s32);
 extern s32 func_8013FD00(Actor *);
 extern void Obj_PlaySE_80055424(Actor *, s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void func_8005B8A0(s32, s32, s32);
 
 void func_8013FFA8(Actor *a) {
@@ -68,7 +68,7 @@ void func_8013FFA8(Actor *a) {
                 Obj_Countdown_800558AC(a, 150);
                 Obj_PlaySE_80055424(a, 0xB7);
                 func_8013D0AC();
-                func_80048A20(1);
+                Camera_Shake_80048A20(1);
             }
             break;
         case 4:

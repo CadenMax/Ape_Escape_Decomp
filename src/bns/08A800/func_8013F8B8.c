@@ -61,7 +61,7 @@ extern Flags D_80143EF8;
 extern u8 D_80143718[];
 
 extern void func_8013F838(SVECTOR *);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Collision_Set_80071EA4(s32, VECTOR *, Obj *);
 extern void func_8007CDE8(SVECTOR *);
@@ -110,7 +110,7 @@ void func_8013F8B8(void) {
         sc.vz = 0x1000;
         if (o->state == 1) {
             func_8013F838(&v);
-            func_80048A20(1);
+            Camera_Shake_80048A20(1);
             Sound_PlaySE_800878D0(0x8F);
             o->state = 2;
             Collision_Set_80071EA4(5, &o->pos, o);

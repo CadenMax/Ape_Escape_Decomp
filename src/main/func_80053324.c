@@ -15,7 +15,7 @@ typedef struct {
 
 extern void func_80055DE0(UnkStructArg0 *arg0, s32 arg1, s32 arg2);
 extern s16 func_80056364(UnkStructArg0 *arg0, s32 arg1);
-extern void func_8005687C(UnkStructArg0 *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
+extern void Obj_TurnToward_8005687C(UnkStructArg0 *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
 
 void func_80053324(UnkStructArg0 *arg0) {
     s32 x, y;
@@ -26,6 +26,6 @@ void func_80053324(UnkStructArg0 *arg0) {
         y = arg0->unk98;
         arg0->unk94 = -x;
         arg0->unk98 = -y;
-        func_8005687C(arg0, arg0->unk94, -y, 0, arg0->unkB0);
+        Obj_TurnToward_8005687C(arg0, arg0->unk94, -y, 0, arg0->unkB0);
     }
 }

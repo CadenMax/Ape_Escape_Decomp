@@ -31,7 +31,7 @@ extern Tbl D_80143AA4[];
 extern Other D_80143EF8;
 extern u16 D_800AE9D0;
 
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 
 void func_8013ED18(s16 *arg0) {
@@ -59,7 +59,7 @@ void func_8013ED18(s16 *arg0) {
             e++;
             i--;
         } while (i >= 0);
-        func_80048A20(1);
+        Camera_Shake_80048A20(1);
         Sound_PlaySE_800878D0(0x8F);
         Sound_PlaySE_800878D0(0x95);
         D_80143EF8.unk4 = -0xBE;

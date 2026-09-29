@@ -87,9 +87,9 @@ extern void func_8005698C(Actor *);
 extern void func_8013EB94(Actor *, s32);
 extern void func_8013EE38(Actor *, s32);
 extern void func_8013ED10(Actor *, s16);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern void func_8013E9D8(Actor *);
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 extern void func_8013E884(Actor *);
 extern void func_800570F4(Actor *, s32);
 extern void func_8013E8C4(Actor *);
@@ -281,10 +281,10 @@ void func_8013FB34(Actor *a) {
         break;
     case 12:
         if (a->unk88[a->unk7F].unk2 - 5 < a->unk5C) {
-            func_80055510(a);
+            Obj_ApplyVelocity_80055510(a);
             func_8013E9D8(a);
             a->unk96 += 2;
-            func_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
+            Obj_TurnToward_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
         }
         if (a->unk5C >= a->unk88[a->unk7F].unk2) {
             a->unk80 = 0xE;
@@ -295,9 +295,9 @@ void func_8013FB34(Actor *a) {
         }
         break;
     case 14:
-        func_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
+        Obj_TurnToward_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
         func_8013E9D8(a);
-        func_80055510(a);
+        Obj_ApplyVelocity_80055510(a);
         a->unk96 += 2;
         if (a->unk96 >= 0) {
             Obj_Countdown_800558AC(a, 0x2D);
@@ -312,7 +312,7 @@ void func_8013FB34(Actor *a) {
         if (a->unkC9 != 0) {
             func_8013E9D8(a);
             if (a->unkC9 >= 0xB) {
-                func_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
+                Obj_TurnToward_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
             } else if (a->unkC9 == 0xA) {
                 func_8013EE38(a, 0x1A4);
             } else if (a->unkC9 >= 6) {
@@ -357,7 +357,7 @@ void func_8013FB34(Actor *a) {
         break;
     case 7:
         func_80055AC0(a, a->unk9A, a->unk9E, 0x1E);
-        func_80055510(a);
+        Obj_ApplyVelocity_80055510(a);
         a->unk96 += 5;
         func_8005815C(a, 0xC8, a->unk24, a->unk28 - 0x15E, a->unk2C, 0x801, 0x201);
         if (a->unk5C >= a->unk88[a->unk7F].unk2) {
@@ -413,7 +413,7 @@ void func_8013FB34(Actor *a) {
         }
         break;
     case 10:
-        func_8005687C(a, a->unk9A - a->unk24, a->unk9E - a->unk2C, 0, a->unkB0);
+        Obj_TurnToward_8005687C(a, a->unk9A - a->unk24, a->unk9E - a->unk2C, 0, a->unkB0);
         func_8013F80C(a);
         if (a->unk5C >= a->unk88[a->unk7F].unk2) {
             a->unk80 = 0xB;
@@ -438,7 +438,7 @@ void func_8013FB34(Actor *a) {
         break;
     case 15:
         if (Obj_Countdown_800558AC(a, -1) == 0) {
-            func_80055510(a);
+            Obj_ApplyVelocity_80055510(a);
             func_8013E9D8(a);
             if (a->unk28 < a->unk9C - 0x400) {
                 func_80055AC0(a, a->unk9A, a->unk9E, 0x50);
@@ -460,7 +460,7 @@ void func_8013FB34(Actor *a) {
                 func_800553EC(a, 0);
             } else {
                 func_80055AC0(a, a->unk9A, a->unk9E, 0x50);
-                func_80055510(a);
+                Obj_ApplyVelocity_80055510(a);
             }
         }
         break;

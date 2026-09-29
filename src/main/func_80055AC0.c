@@ -26,7 +26,7 @@ typedef struct {
     s32 unkE0;
 } UnkStructArg0;
 
-extern void func_8005687C(UnkStructArg0 *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
+extern void Obj_TurnToward_8005687C(UnkStructArg0 *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
 extern void func_80056220(UnkStructArg0 *arg0, s16 arg1);
 
 s32 func_80055AC0(UnkStructArg0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -35,7 +35,7 @@ s32 func_80055AC0(UnkStructArg0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     dx = arg1 - arg0->unk24;
     dy = arg2 - arg0->unk2C;
-    func_8005687C(arg0, dx, dy, 0, arg0->unkB0);
+    Obj_TurnToward_8005687C(arg0, dx, dy, 0, arg0->unkB0);
     if (((dx * dx) + (dy * dy)) < (arg3 * arg3)) {
         arg0->unk94 = dx;
         arg0->unk98 = dy;

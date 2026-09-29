@@ -22,7 +22,7 @@ typedef struct ObjB {
     /* 0x0E0 */ s32 unkE0;
 } ObjB;
 
-extern s32 func_80046360(s32 x, s32 y);
+extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
 
 void func_8013DDAC(ObjB *a, ObjB *b) {
     s32 temp;
@@ -31,6 +31,6 @@ void func_8013DDAC(ObjB *a, ObjB *b) {
     a->unk7F = 0;
     a->unk5C = *a->unk88;
     a->unkE0 = a->unkE0 & 0xFF3FFFFF;
-    temp = func_80046360(a->unk9A - a->unk24, a->unk9E - a->unk2C);
+    temp = Math_AngleXZ_80046360(a->unk9A - a->unk24, a->unk9E - a->unk2C);
     a->unkAA = (temp + 0x1000) % 0x1000;
 }

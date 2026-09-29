@@ -67,7 +67,7 @@ extern void func_800881F8(s32);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_8013DD04(Actor *, s32, s32);
 extern void func_80055C20(Actor *, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern s32 func_8013DA9C(Actor *);
 extern s32 func_8013D100(Actor *);
 extern void func_8013D578(Actor *);
@@ -130,7 +130,7 @@ void func_8013DE5C(Actor *arg0) {
     case 3:
         func_8013DD04(arg0, 0x10, 0x38);
         func_80055C20(arg0, 5);
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         if (func_8013DA9C(arg0) == 0 && func_8013D100(arg0) == 0 && arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             if (func_80057084(arg0, 0x600) != 0) {
                 arg0->unk80 = 18;
@@ -142,7 +142,7 @@ void func_8013DE5C(Actor *arg0) {
         break;
     case 18:
         func_80055C20(arg0, 5);
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         if (func_8013DA9C(arg0) == 0 && func_8013D100(arg0) == 0 && arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             arg0->unk80 = 4;
             arg0->unk7F = 2;
@@ -152,7 +152,7 @@ void func_8013DE5C(Actor *arg0) {
     case 4:
         func_8013DD04(arg0, 9, 0x10);
         func_80055C20(arg0, 0x1E);
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         func_8013DA9C(arg0);
         func_8013D100(arg0);
         func_8013D578(arg0);
@@ -237,14 +237,14 @@ void func_8013DE5C(Actor *arg0) {
         } else {
             func_80055AC0(arg0, arg0->unk9A, arg0->unk9E, 0x1E);
         }
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         if (func_80056E9C(arg0->unk9A - arg0->unk24, arg0->unk9E - arg0->unk2C, 200) != 0) {
             arg0->unk80 = 20;
         }
         func_8013D100(arg0);
         break;
     case 20:
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         func_8013D100(arg0);
         if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             if (func_8013D520(arg0) != 0) {

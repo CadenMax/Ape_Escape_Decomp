@@ -34,7 +34,7 @@ typedef struct Entity {
 extern void func_80058154(Entity *, s16);
 extern s16 func_80056030(Entity *, s32, s32, s32);
 extern void func_800585F0(Entity *, s16, s32, s32);
-extern void func_80055510(Entity *);
+extern void Obj_ApplyVelocity_80055510(Entity *);
 extern void func_80140DAC(Entity *);
 
 void func_80140E94(Entity *arg0) {
@@ -59,7 +59,7 @@ void func_80140E94(Entity *arg0) {
     if (arg0->unk80 == 1) {
         func_800585F0(arg0, func_80056030(arg0, 0x12, 2, 0), 0, 0);
         if (arg0->unkAE == 0) {
-            func_80055510(arg0);
+            Obj_ApplyVelocity_80055510(arg0);
         }
     }
     func_80140DAC(arg0);

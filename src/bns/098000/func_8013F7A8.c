@@ -66,7 +66,7 @@ extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8013F64C(Actor *);
 extern void func_8013F5F8(Actor *);
 extern s32 Obj_Countdown_800558AC(Actor *, s32);
-extern void func_8005687C(Actor *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 extern void func_8013F450(Actor *);
 extern void func_8005698C(Actor *);
 extern void func_80056220(Actor *, s32);
@@ -78,7 +78,7 @@ extern void func_8013F490(Actor *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void func_800702E4(Vec3s *, void *, s32, s32, void *);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern void func_8013F4D4(Actor *, s32);
 extern void func_8013E7A0();
 extern void func_80051EB8(Actor *, s32);
@@ -115,7 +115,7 @@ void func_8013F7A8(Actor *arg0) {
         }
         break;
     case 3:
-        func_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
+        Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
         if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             if (arg0->unk81 != 0) {
                 arg0->unk80 = 4;
@@ -166,7 +166,7 @@ void func_8013F7A8(Actor *arg0) {
             if (arg0->unk7F == 1) {
                 func_8013F450(arg0);
             }
-            func_80055510(arg0);
+            Obj_ApplyVelocity_80055510(arg0);
         }
         if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2 && arg0->unk7F == 0) {
             arg0->unk7F = 1;
@@ -175,7 +175,7 @@ void func_8013F7A8(Actor *arg0) {
         }
         break;
     case 5:
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             arg0->unk80 = 2;
             arg0->unk7F = 3;

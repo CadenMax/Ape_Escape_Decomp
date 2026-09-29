@@ -19,7 +19,7 @@ typedef struct Entity {
 
 extern s32 func_8013DBAC(Entity *, s16);
 extern void func_8013DB6C(Entity *);
-extern void func_80055510(Entity *);
+extern void Obj_ApplyVelocity_80055510(Entity *);
 extern s32 func_80055AC0(Entity *, s16, s16, s16);
 extern void func_8013DAD8(Entity *);
 
@@ -32,7 +32,7 @@ s32 func_8013DC34(Entity *arg0, s16 arg1) {
             func_8013DB6C(arg0);
             var_s1 = 1;
         }
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
     } else {
         if (func_80055AC0(arg0, arg0->unkBC, arg0->unkC0, arg1) != 0) {
             func_8013DB6C(arg0);

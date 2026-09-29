@@ -33,7 +33,7 @@ extern s32 func_8005830C(Actor *, s32);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 extern void func_80056DE4(Actor *, s32, s32, s32);
 extern s32 func_80055738(Actor *, s32, s32, s32, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 extern s32 func_80058240(Actor *, s32, s32, s32, s32, s32, s32);
 extern void func_8013F0A0(Actor *);
 
@@ -57,6 +57,6 @@ void func_8013F260(Actor *actor) {
     ptr[1] = actor->unk96;
     ptr[2] = actor->unk98;
     actor->unkE0 = (actor->unkE0 & 0xFF3FFFFF) | 0x800000;
-    func_80055510(actor);
+    Obj_ApplyVelocity_80055510(actor);
     actor->unkB4 = func_80058240(actor, (s16)(actor->unk44 + 0x32), actor->unk24, (s16)(actor->unk28 - 0x1E), actor->unk2C, 1, 0x103);
 }

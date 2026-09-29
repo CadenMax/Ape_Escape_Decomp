@@ -88,7 +88,7 @@ extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void func_80142310(s32);
 extern void func_8013D4A4(SVECTOR *);
 extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void func_8013DA2C(void);
 extern void func_8013DA04(void);
 extern void func_801420BC(Obj *);
@@ -323,10 +323,10 @@ void func_80142C40(void) {
             }
         }
         if (D_80144BE8.unk10 >= 0x1F) {
-            func_80048A20(2);
+            Camera_Shake_80048A20(2);
             func_8013DA2C();
         } else {
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
             func_8013DA04();
         }
         break;
@@ -358,7 +358,7 @@ void func_80142C40(void) {
             if ((h->unk24 & 0xFF00) == 0xD00 || (h->unk24 & 0xFF00) == 0xF00) {
                 D_80144BE8.unkD = 0x1E;
                 Effect_Spawn_80069918(0x109, &v20);
-                func_80048A20(0);
+                Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x60);
                 func_8013D9DC();
             } else {
@@ -368,7 +368,7 @@ void func_80142C40(void) {
                 Effect_Spawn_80069918(0x105, &v20);
                 func_8006EDD8(&v20, 0, 0x300, 0);
                 func_8013D4A4(&v20);
-                func_80048A20(1);
+                Camera_Shake_80048A20(1);
                 func_800A3820(&v30, 0, 8);
                 v30.vx = D_800EC2A0_player.unk24 - v20.vx;
                 v30.vy = D_800EC2A0_player.unk28 - v20.vy;

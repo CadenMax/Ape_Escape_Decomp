@@ -87,7 +87,7 @@ extern void func_8006E614(void *, s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern int func_800702E4(SVECTOR *, void *, s32, s32, void *);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void func_8013D450(void *, void *, s32, s16);
@@ -138,7 +138,7 @@ void func_8013E8D4(void)
       }
         Effect_Spawn_80069918(0x114 - s->idx, &s->pos2);
         func_800702E4(&s->pos2, D_80143F6C[s->idx], 1, 0, &s->vel);
-        func_80048A20(0);
+        Camera_Shake_80048A20(0);
         if (s->idx == 0)
       {
         D_80144BE8.unk1D = 0;

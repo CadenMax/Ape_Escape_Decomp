@@ -26,7 +26,7 @@ typedef struct {
 
 extern void func_8013FA8C(Obj **, Obj2 **);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_80014770(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
@@ -49,7 +49,7 @@ void func_8013D000(Cam *cam) {
     v.vy = a->ry;
     v.vz = a->rz;
     func_80030200(&v, &v);
-    t = func_80046360(-a->rx, -a->rz) + 0x1000;
+    t = Math_AngleXZ_80046360(-a->rx, -a->rz) + 0x1000;
     cam->unk40 = t % 0x1000;
     ang.vx = -(a->rx << 12) / 36000;
     ang.vy = -(a->ry << 12) / 36000;

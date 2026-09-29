@@ -16,7 +16,7 @@ typedef struct Actor {
 } Actor;
 
 extern void func_80055544(Actor *, SVECTOR *, s32, s32);
-extern void func_80055510(Actor *);
+extern void Obj_ApplyVelocity_80055510(Actor *);
 
 void func_80140150(Actor *self) {
     SVECTOR delta;
@@ -38,6 +38,6 @@ void func_80140150(Actor *self) {
         self->unk80 = 1;
     } else {
         func_80055544(self, &delta, 0x14, 0x800);
-        func_80055510(self);
+        Obj_ApplyVelocity_80055510(self);
     }
 }

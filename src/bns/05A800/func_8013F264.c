@@ -27,7 +27,7 @@ extern Node *D_800B4E24;
 
 extern s32 Pad_Vibrate_8001418C(s32, s32, s32, Arg *);
 extern void func_8006AAC0(Entity *, s16, s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 
 s32 func_8013F264(Arg *arg0) {
     Entity *e;
@@ -42,7 +42,7 @@ s32 func_8013F264(Arg *arg0) {
         if (idx >= 0) {
             D_800B4E24[idx].unk16 = 0;
             func_8006AAC0(e, e->unk0E, 1);
-            func_80048A20(0);
+            Camera_Shake_80048A20(0);
         }
     }
     return 0;

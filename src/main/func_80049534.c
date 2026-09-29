@@ -49,7 +49,7 @@ extern UnkEC2A0 D_800EC2A0_player;
 extern UnkEC410 D_800EC410;
 
 extern s32 func_80030200(UnkVec4s *arg0, UnkVec4s *arg1);
-extern s32 func_80046360(s32 arg0, s32 arg1);
+extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 
 void func_80049534(void) {
     UnkVec4s sp10;
@@ -66,5 +66,5 @@ void func_80049534(void) {
     sp10.y = 0;
     sp10.z = D_800EC2A0_player.unk2C - p->unkA.z;
     func_80030200(&sp10, &sp10);
-    p->unk40 = func_80046360(-sp10.x, -sp10.z);
+    p->unk40 = Math_AngleXZ_80046360(-sp10.x, -sp10.z);
 }

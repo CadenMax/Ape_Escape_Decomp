@@ -27,7 +27,7 @@ typedef struct Vec3s {
 extern u16 D_800AE9D0;
 extern u8 D_800B1CB4[];
 
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void func_800702E4(Vec3s *, u8 *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void Obj_PlaySE_80055424(ObjA *, s32);
@@ -36,7 +36,7 @@ void func_8013EEB8(ObjA *obj) {
     Vec3s sp18;
     s32 i;
 
-    func_80048A20(0);
+    Camera_Shake_80048A20(0);
     sp18.x = obj->unk24;
     sp18.y = obj->unk28;
     sp18.z = obj->unk2C;

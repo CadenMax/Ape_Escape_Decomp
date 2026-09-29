@@ -26,12 +26,12 @@ typedef struct {
 } UnkStructArg0;
 
 extern void func_80030200(s16 *);
-extern void func_8005687C(UnkStructArg0 *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
+extern void Obj_TurnToward_8005687C(UnkStructArg0 *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
 
 void func_80055544(Struct80055D48 *arg0, s16 *arg1, s32 arg2, s16 arg3) {
     func_80030200(arg1);
     arg0->unk94 = (arg1[0] * arg2) >> 12;
     arg0->unk96 = (arg1[1] * arg2) >> 12;
     arg0->unk98 = (arg1[2] * arg2) >> 12;
-    func_8005687C((UnkStructArg0 *)arg0, arg1[0], arg1[2], arg3, arg0->unkB0);
+    Obj_TurnToward_8005687C((UnkStructArg0 *)arg0, arg1[0], arg1[2], arg3, arg0->unkB0);
 }

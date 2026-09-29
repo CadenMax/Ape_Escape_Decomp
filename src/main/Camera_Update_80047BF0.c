@@ -39,7 +39,7 @@ extern void func_800482E0(Actor *);
 extern void func_80048474(Actor *);
 extern void func_8004877C(Actor *);
 extern void func_80048010(void);
-extern void func_80048BDC(void);
+extern void Camera_UpdateShake_80048BDC(void);
 extern void func_8004D7C0(void);
 extern void func_8004D42C(void);
 extern void func_8004CED4(void);
@@ -95,7 +95,7 @@ void Camera_Update_80047BF0(void) {
         }
     }
     func_80048010();
-    func_80048BDC();
+    Camera_UpdateShake_80048BDC();
     func_8004D7C0();
     func_8004D42C();
     func_8004CED4();

@@ -35,7 +35,7 @@ extern StructEC410 D_800EC410;
 extern Elem *D_800B4E24;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void func_80048A20(s32 arg0);
+extern void Camera_Shake_80048A20(s32 arg0);
 extern void func_80015CE8(void *arg0, s32 arg1);
 extern void func_8006AAC0(Obj *arg0, s16 arg1, s32 arg2);
 extern void func_80091678(Obj *arg0, Arg *arg1);
@@ -55,7 +55,7 @@ s32 func_800914CC(Arg *arg0) {
         if (arg0->unk8[0] == 1 && (t & 0xFF00) != 0x800) {
             return 0;
         }
-        func_80048A20(0);
+        Camera_Shake_80048A20(0);
         arg0->unk8[1]++;
         if (arg0->unk8[1] >= arg0->unk8[2]) {
             arg0->unk8[1] = 0;

@@ -49,7 +49,7 @@ extern StructC2A0 D_800EC2A0_player;
 extern StructC410 D_800EC410;
 extern Struct7860 D_800E7860;
 
-extern s32 func_80046360(s32 arg0, s32 arg1);
+extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 func_8002FC40(s32 arg0);
 extern s32 func_8002FB70(s32 arg0);
 
@@ -57,7 +57,7 @@ void func_80051760(StructArg *arg0) {
     s32 angle;
     s32 temp;
 
-    angle = func_80046360(D_800EC2A0_player.unk60, D_800EC2A0_player.unk64);
+    angle = Math_AngleXZ_80046360(D_800EC2A0_player.unk60, D_800EC2A0_player.unk64);
     if (arg0->unkAE != 0) {
         temp = angle + arg0->unkB2 + 0x1000;
         angle = temp % 0x1000;

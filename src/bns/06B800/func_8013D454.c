@@ -21,10 +21,10 @@ typedef struct Unk8013D454 {
     s16 unkB0;
 } Unk8013D454;
 
-extern void func_8005687C(Unk8013D454 *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Unk8013D454 *, s16, s16, s32, s32);
 
 void func_8013D454(Unk8013D454 *arg0) {
     Unk8013D454Sub *sub = arg0->unk90;
 
-    func_8005687C(arg0, sub->unk10 - sub->unk00, sub->unk14 - sub->unk04, 0, arg0->unkB0);
+    Obj_TurnToward_8005687C(arg0, sub->unk10 - sub->unk00, sub->unk14 - sub->unk04, 0, arg0->unkB0);
 }

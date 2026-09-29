@@ -20,15 +20,15 @@ typedef struct Actor {
     s16 unkB0;
 } Actor;
 
-extern void func_8005687C(Actor *, s32, s32, s32, s32);
+extern void Obj_TurnToward_8005687C(Actor *, s32, s32, s32, s32);
 
 void func_8013D730(Actor *actor, s32 arg1) {
     Node *node;
 
     node = &actor->nodes[actor->nodeIdx];
     if (arg1 != 0) {
-        func_8005687C(actor, (s16)(actor->x - node->x), (s16)(actor->y - node->y), 0, actor->unkB0);
+        Obj_TurnToward_8005687C(actor, (s16)(actor->x - node->x), (s16)(actor->y - node->y), 0, actor->unkB0);
     } else {
-        func_8005687C(actor, (s16)(node->x - actor->x), (s16)(node->y - actor->y), 0, actor->unkB0);
+        Obj_TurnToward_8005687C(actor, (s16)(node->x - actor->x), (s16)(node->y - actor->y), 0, actor->unkB0);
     }
 }

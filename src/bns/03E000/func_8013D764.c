@@ -34,7 +34,7 @@ typedef struct Entity {
 } Entity;
 
 extern s32 func_80055738(Entity *, s32, s32, s32, s32);
-extern void func_8005687C(Entity *, s32, s32, s32, s32);
+extern void Obj_TurnToward_8005687C(Entity *, s32, s32, s32, s32);
 extern void func_8013D738(Entity *);
 
 void func_8013D764(Entity *arg0) {
@@ -45,7 +45,7 @@ void func_8013D764(Entity *arg0) {
     temp = arg0->unk90;
     if (func_80055738(arg0, temp->unk0, temp->unk2, temp->unk4, 0xC) != 0) {
         temp = arg0->unk90;
-        func_8005687C(arg0, (s16)(temp->unk8 - arg0->unk24), (s16)(temp->unkC - arg0->unk2C), 0, arg0->unkB0);
+        Obj_TurnToward_8005687C(arg0, (s16)(temp->unk8 - arg0->unk24), (s16)(temp->unkC - arg0->unk2C), 0, arg0->unkB0);
         arg0->unk80 = 5;
     }
     func_8013D738(arg0);

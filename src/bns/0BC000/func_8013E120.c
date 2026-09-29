@@ -25,7 +25,7 @@ extern u8 D_80142338[];
 
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void func_8006EDD8(Pos *, s32, s32, s32);
-extern void func_80048A20(s32);
+extern void Camera_Shake_80048A20(s32);
 extern void func_800702E4(Pos *, void *, s32, s32, s32);
 extern void func_8013D364(Pos *);
 extern void func_8013DFB0(Pos *);
@@ -65,7 +65,7 @@ void func_8013E120(void) {
                 e->p.state = 2;
                 e->p.timer = 0x41;
                 func_8006EDD8(&e->p, 1, 0x400, 0);
-                func_80048A20(2);
+                Camera_Shake_80048A20(2);
                 func_800702E4(&e->p, D_80141FB0, 1, 0, 0);
                 func_8013D364(&e->p);
                 func_8013DFB0(&e->p);

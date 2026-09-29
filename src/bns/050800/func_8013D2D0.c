@@ -38,7 +38,7 @@ extern void func_8013D27C(Entity *);
 extern void func_8013D000(Entity *);
 extern void func_8013D0EC(Entity *);
 extern void func_8005698C(Entity *);
-extern void func_8005687C(Entity *, s16, s16, s32, s32);
+extern void Obj_TurnToward_8005687C(Entity *, s16, s16, s32, s32);
 extern s32 func_800572EC(Entity *);
 extern s32 func_8005830C(Entity *, s32);
 extern void Obj_Countdown_800558AC(Entity *, s32);
@@ -49,7 +49,7 @@ void func_8013D2D0(Entity *arg0) {
             func_8005698C(arg0);
             arg0->unkA8 = 1;
         } else {
-            func_8005687C(arg0, (s16)(arg0->unk9A - arg0->unk24), (s16)(arg0->unk9E - arg0->unk2C), 0, arg0->unkB0);
+            Obj_TurnToward_8005687C(arg0, (s16)(arg0->unk9A - arg0->unk24), (s16)(arg0->unk9E - arg0->unk2C), 0, arg0->unkB0);
             arg0->unkA8 = 0;
             if (func_8013D240(arg0) != 0) {
                 arg0->unk80 = 5;

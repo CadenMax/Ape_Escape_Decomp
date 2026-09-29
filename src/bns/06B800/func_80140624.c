@@ -47,7 +47,7 @@ extern void func_80058154(Entity *, s16);
 extern void Obj_PlaySE_80055424(Entity *, s32);
 extern u8 func_8008850C(s32, s32, void *);
 extern void func_800585F0(Entity *, s32, s32, s32);
-extern void func_80055510(Entity *);
+extern void Obj_ApplyVelocity_80055510(Entity *);
 extern void func_8014045C(Entity *);
 extern void func_801404FC(Entity *);
 extern s32 Obj_Countdown_800558AC(Entity *, s32);
@@ -95,7 +95,7 @@ void func_80140624(Entity *arg0) {
         break;
     case 2:
         func_800585F0(arg0, 0x28, 1, 1);
-        func_80055510(arg0);
+        Obj_ApplyVelocity_80055510(arg0);
         func_8014045C(arg0);
         break;
     case 3:

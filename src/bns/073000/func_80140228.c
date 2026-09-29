@@ -22,7 +22,7 @@ typedef struct Entity {
     /* 0xE0 */ u32 unkE0;
 } Entity;
 
-extern s32 func_80046360(s32, s32);
+extern s32 Math_AngleXZ_80046360(s32, s32);
 
 void func_80140228(Entity *arg0) {
     s32 temp_v0;
@@ -33,7 +33,7 @@ void func_80140228(Entity *arg0) {
     arg0->unk7F = 0;
     arg0->unk5C = *arg0->unk88;
     arg0->unkE0 = arg0->unkE0 & 0xFF3FFFFF;
-    temp_v0 = func_80046360(arg0->unk9A - arg0->unk24, arg0->unk9E - arg0->unk2C);
+    temp_v0 = Math_AngleXZ_80046360(arg0->unk9A - arg0->unk24, arg0->unk9E - arg0->unk2C);
     temp_v1 = temp_v0 + 0x1000;
     var_v0 = temp_v1;
     if (temp_v1 < 0) {
