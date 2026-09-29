@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern u16 D_800AE9D0;
-extern s32 func_80065BCC(void);
+extern s32 PlayerCond_AnimDone_80065BCC(void);
 
 s32 func_80064F0C(void) {
     s32 ret;
@@ -11,7 +11,7 @@ s32 func_80064F0C(void) {
     D_800AE9D0 = val;
     ret = 0;
     if ((val >> 8) & 1) {
-        ret = func_80065BCC() != 0;
+        ret = PlayerCond_AnimDone_80065BCC() != 0;
     }
     return ret;
 }

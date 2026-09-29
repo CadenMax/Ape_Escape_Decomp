@@ -9,7 +9,7 @@ typedef struct {
 } Struct800EC2A0;
 
 extern Struct800EC2A0 D_800EC2A0_player;
-extern s32 func_80065344(void);
+extern s32 PlayerCond_OnGround_80065344(void);
 
 s32 func_80065964(void) {
     s32 ret;
@@ -30,7 +30,7 @@ s32 func_80065964(void) {
         }
         x += y;
         if (x < 0x200) {
-            ret = func_80065344() != 0;
+            ret = PlayerCond_OnGround_80065344() != 0;
         }
     }
     return ret;

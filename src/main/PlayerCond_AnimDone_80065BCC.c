@@ -17,7 +17,9 @@ typedef struct {
 
 extern Struct800EC2A0 D_800EC2A0_player;
 
-s32 func_80065BCC(void) {
+// Player condition 30: the state's animation has reached its end (frame +0x5C vs
+// the state entry length). It closes every state's transition list.
+s32 PlayerCond_AnimDone_80065BCC(void) {
     UnkStruct8 *base;
     s32 idx;
     s32 a1;

@@ -11,7 +11,9 @@ typedef struct {
 
 extern UnkStruct_800EC2A0 D_800EC2A0_player;
 
-s32 func_80065344(void) {
+// Player condition 19: on the ground: floor height (player +0x12C) <= y (+0x28)
+// and the grounded flag (+0x136) set. Airborne (9) lands to idle (0) on it.
+s32 PlayerCond_OnGround_80065344(void) {
     s32 ret;
 
     ret = 0;

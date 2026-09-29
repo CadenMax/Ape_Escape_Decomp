@@ -320,7 +320,7 @@ extern void func_80032AFC(s32);
 extern s16 func_800433D0(s32 x, s32 y, s32 z, void *p);
 extern Unk721D0 *func_800721D0(s32 arg0);
 extern s32 func_8005DD14(void);
-extern s32 func_80065344(void);
+extern s32 PlayerCond_OnGround_80065344(void);
 extern void func_8007B3D4(s32);
 extern void func_80142808(void);
 extern void func_8007C300(void);
@@ -520,7 +520,7 @@ void Player_Update_800607E0(void) {
         D_800EC2A0_player.unk50 = 0;
     } else if (D_800EC410.unk8158 != 0xD && D_800EC2A0_player.unkE8 > 0) {
         if (D_800EC2A0_player.unkE0 & 2) {
-            if (func_80065344() == 0 || (D_800E53E0.unk158 & 0xA)) {
+            if (PlayerCond_OnGround_80065344() == 0 || (D_800E53E0.unk158 & 0xA)) {
                 func_8007B3D4(5);
             } else {
                 D_800EC2A0_player.unk34 = 0;
