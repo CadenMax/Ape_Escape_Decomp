@@ -49,7 +49,7 @@ extern void func_8005FFF4(s32);
 extern void Hud_DrawCookies_8005E4D8(void);
 extern void func_800816F8(void);
 extern void func_80095770(void);
-extern void func_80046BE4(void);
+extern void Hud_DrawButtonHints_80046BE4(void);
 extern void func_8009537C(void);
 extern void func_80095A04(void);
 extern void func_8013D424(s32);
@@ -131,7 +131,7 @@ void func_8005E120(void) {
         func_80095770();
     }
     if ((D_800F4E70.unk20 & 2) && D_800E69C8 != 1) {
-        func_80046BE4();
+        Hud_DrawButtonHints_80046BE4();
     }
     if (D_800F4E70.unk20 & 4) {
         func_8009537C();

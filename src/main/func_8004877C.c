@@ -50,7 +50,7 @@ extern s32 func_80046360(s32 arg0, s32 arg1);
 extern void func_80049614(Actor *, s32);
 extern void func_80048768(void);
 extern void func_80048450(void);
-extern s32 func_8004690C(void);
+extern s32 Radar_CloseUpAvailable_8004690C(void);
 extern s32 func_8009A25C(s32);
 extern void func_80047EAC(void);
 extern void func_8004B530(void);
@@ -64,13 +64,13 @@ void func_8004877C(Actor *arg0) {
     Scratch *sp = (Scratch *)0x1F800000;
 
     if (D_800E69C8 == 1) {
-        if ((func_8004690C() == 0) || (func_8009A25C(D_800B4E04) == 0)) {
+        if ((Radar_CloseUpAvailable_8004690C() == 0) || (func_8009A25C(D_800B4E04) == 0)) {
             func_80048768();
             return;
         }
     }
 
-    if (((D_800E53E0.unk160 & D_800E53E0.unk158) & 1) && (func_8004690C() != 0)) {
+    if (((D_800E53E0.unk160 & D_800E53E0.unk158) & 1) && (Radar_CloseUpAvailable_8004690C() != 0)) {
         func_80048450();
         switch (D_800E6990_cameraCtl.unk38) {
         case 0:

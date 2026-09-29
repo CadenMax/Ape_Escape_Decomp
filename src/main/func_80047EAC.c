@@ -8,10 +8,10 @@ typedef struct UnkStruct800F51E0 {
 
 extern UnkStruct800F51E0 D_800F51E0_gadgets;
 extern s32 D_800B4E04;
-extern s32 func_8004690C(void);
+extern s32 Radar_CloseUpAvailable_8004690C(void);
 
 void func_80047EAC(void) {
-    if ((func_8004690C() == 0) || (D_800F51E0_gadgets.unk1C == 0)) {
+    if ((Radar_CloseUpAvailable_8004690C() == 0) || (D_800F51E0_gadgets.unk1C == 0)) {
         D_800B4E04 = 0;
         return;
     }

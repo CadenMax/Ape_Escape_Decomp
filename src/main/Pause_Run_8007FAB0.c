@@ -124,7 +124,7 @@ extern void func_800308B0(s32, MATRIX *);
 extern void func_80030A50(s32, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_80046BE4(void);
+extern void Hud_DrawButtonHints_80046BE4(void);
 extern void func_8005DD48(void);
 extern void func_8005DD58(void);
 extern s32 func_8005DD64(void);
@@ -709,7 +709,7 @@ s32 Pause_Run_8007FAB0(void) {
                 func_8005FDA0();
             }
             D_800F4E70.unk4 = -0x1C;
-            func_80046BE4();
+            Hud_DrawButtonHints_80046BE4();
             break;
         }
         p = D_800EC410.prim;
