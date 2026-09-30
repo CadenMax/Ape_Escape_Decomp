@@ -1,9 +1,9 @@
 #include "ctx.h"
 
-extern s16 D_800BCED6;
-extern s16 D_800BCEA0;
+extern s16 D_800BCED6_propTextCount;
+extern s16 D_800BCEA0_textGlyphCount;
 
 void Ski_ResetTextCounts_80109F58(void) {
-    D_800BCED6 = 0;
-    D_800BCEA0 = 0;
+    D_800BCED6_propTextCount = 0;
+    D_800BCEA0_textGlyphCount = 0;
 }

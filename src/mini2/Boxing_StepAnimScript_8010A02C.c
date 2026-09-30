@@ -24,7 +24,7 @@ static __inline__ s32 seq_step(SeqObj *o) {
         }
         v = *o->unk3B8++;
     }
-    o->unk3B0 = D_800BCE80 + ((s32 *)D_800BCE80)[v];
+    o->unk3B0 = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[v];
     r = 0;
 out:
     return r;

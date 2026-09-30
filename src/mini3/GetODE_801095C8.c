@@ -22,8 +22,8 @@ typedef struct {
     u8 pad[0x38];
     u32 (*unk38)(void);
 } GpuFuncs;
-extern GpuFuncs *D_80116440;
+extern GpuFuncs *D_80116440_gpuJtbPtr;
 
 u32 GetODE_801095C8(void) {
-    return D_80116440->unk38() >> 31;
+    return D_80116440_gpuJtbPtr->unk38() >> 31;
 }

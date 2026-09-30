@@ -11,11 +11,11 @@ typedef struct Ent {
     u8 pad314[0x514];
 } Ent;
 
-extern SVECTOR D_800BCE3C;
-extern u16 D_800BCE04;
-extern MATRIX D_801360E0[];
+extern SVECTOR D_800BCE3C_camRot;
+extern u16 D_800BCE04_gameFlags;
+extern MATRIX D_801360E0_camMatrix[];
 extern MATRIX D_80147450[];
-extern Ent D_80146380[];
+extern Ent D_80146380_boxers[];
 extern void func_8011CF98(SVECTOR *, MATRIX *);
 extern void func_8011CB08(MATRIX *, SVECTOR *, SVECTOR *);
 
@@ -34,48 +34,48 @@ void Boxing_CameraFight_8010BE34(void) {
     s16 dz;
     s16 rx;
 
-    f = D_800BCE04;
-    e = D_80146380;
+    f = D_800BCE04_gameFlags;
+    e = D_80146380_boxers;
     if (f & 0x20) {
         if ((f & 0x10C0) == 0x10C0) {
             cnt = 2;
             k = 0;
             dz = 0x1388;
             rx = 0x300;
-            D_800BCE04 = f | 0x2000;
+            D_800BCE04_gameFlags = f | 0x2000;
         } else {
             cnt = 1;
             dz = 0xED8;
             rx = 0x380;
             k = f & 0x40;
             k = k == 0;
-            D_800BCE04 = f & ~0x2000;
+            D_800BCE04_gameFlags = f & ~0x2000;
         }
         for (i = 0; i < cnt; i++, k++) {
             if (i == 0) {
-                m = D_801360E0;
+                m = D_801360E0_camMatrix;
             } else {
                 m = D_80147450;
             }
-            e = &D_80146380[k];
-            D_800BCE3C.vx = rx;
-            D_800BCE3C.vy = 0;
-            D_800BCE3C.vz = 0;
-            func_8011CF98(&D_800BCE3C, m);
+            e = &D_80146380_boxers[k];
+            D_800BCE3C_camRot.vx = rx;
+            D_800BCE3C_camRot.vy = 0;
+            D_800BCE3C_camRot.vz = 0;
+            func_8011CF98(&D_800BCE3C_camRot, m);
             func_8011CB08(m, &e->unk30C, &v);
             m->t[0] = -v.vx;
             m->t[1] = -v.vy;
             m->t[2] = dz - v.vz;
         }
     } else {
-        m0 = D_801360E0;
-        D_800BCE3C.vx = 0x240;
-        D_800BCE3C.vy = -e->unk8;
-        D_800BCE3C.vz = 0;
+        m0 = D_801360E0_camMatrix;
+        D_800BCE3C_camRot.vx = 0x240;
+        D_800BCE3C_camRot.vy = -e->unk8;
+        D_800BCE3C_camRot.vz = 0;
         m0->t[1] = 0x46;
         m0->t[0] = 0;
         m0->t[2] = 0xFA0;
-        func_8011CF98(&D_800BCE3C, m0);
+        func_8011CF98(&D_800BCE3C_camRot, m0);
         m2 = D_80147450;
         *m2 = *m0;
         a.vx = (e[0].unk2 + e[1].unk2) / 2;
@@ -85,8 +85,8 @@ void Boxing_CameraFight_8010BE34(void) {
         m0->t[0] -= a.vx;
         m0->t[1] -= a.vy;
         m0->t[2] -= a.vz;
-        if (D_800BCE04 & 0x1000) {
-            r = D_800BCE3C;
+        if (D_800BCE04_gameFlags & 0x1000) {
+            r = D_800BCE3C_camRot;
             r.vy -= e[1].unk8 - e[0].unk8;
             func_8011CF98(&r, m2);
             r.vx = (e[0].unk2 + e[1].unk2) / 2;

@@ -18,23 +18,23 @@ typedef struct {
     u16 unk1A;
 } Obj;
 
-void RoomModel_Bind_80015C54(Obj *arg0, Hdr *arg1) {
+void RoomModel_Bind_80015C54(Obj *rm, Hdr *hdr) {
     u32 f;
 
-    arg0->unk0 = arg1;
-    f = arg0->unk0->flags;
+    rm->unk0 = hdr;
+    f = rm->unk0->flags;
     if (!(f & 0xF0)) {
-        arg0->unk4 = (u8 *)arg0->unk0 + 0x18;
-        arg0->unkC = (u32 *)arg0->unk0 + arg0->unk0->unk10;
-        arg0->unk8 = (u32 *)arg0->unk0 + arg0->unk0->unk14;
+        rm->unk4 = (u8 *)rm->unk0 + 0x18;
+        rm->unkC = (u32 *)rm->unk0 + rm->unk0->unk10;
+        rm->unk8 = (u32 *)rm->unk0 + rm->unk0->unk14;
         if (f & 0x300000) {
-            arg0->unk18 = 0;
-            arg0->unk1A = 0;
+            rm->unk18 = 0;
+            rm->unk1A = 0;
             if (f & 0x4000) {
-                arg0->unk1A = 1;
+                rm->unk1A = 1;
             }
             if (f & 0x8000) {
-                arg0->unk1A |= 2;
+                rm->unk1A |= 2;
             }
         }
     }

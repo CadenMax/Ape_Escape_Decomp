@@ -7,11 +7,11 @@ typedef struct {
     s16 str[17];
 } Msg;
 
-extern u8 *D_800BCE4C;
+extern u8 *D_800BCE4C_hudOt;
 extern u8 D_8012C518[];
-extern s16 D_800BCE2C;
+extern s16 D_800BCE2C_textClut;
 extern s16 D_800BCE18;
-extern u8 *D_8012F044[];
+extern u8 *D_8012F044_boxerNames[];
 extern void Boxing_DrawText_80102150(Msg *, u8 *, u8 *, s32, s32, s32);
 
 void Boxing_PrintBoxerName_80104BE4(s16 arg0, s16 arg1, s16 arg2) {
@@ -20,7 +20,7 @@ void Boxing_PrintBoxerName_80104BE4(s16 arg0, s16 arg1, s16 arg2) {
     s16 i;
     u8 c;
 
-    s = D_8012F044[arg2];
+    s = D_8012F044_boxerNames[arg2];
     i = 0;
     do {
         c = *s++;
@@ -35,6 +35,6 @@ done:
     m.unk0 = -0xFD;
     m.unk2 = arg0;
     m.unk4 = arg1;
-    Boxing_DrawText_80102150(&m, D_800BCE4C + 0x38, D_8012C518, 0, D_800BCE2C, D_800BCE18);
+    Boxing_DrawText_80102150(&m, D_800BCE4C_hudOt + 0x38, D_8012C518, 0, D_800BCE2C_textClut, D_800BCE18);
 }
 

@@ -4,15 +4,15 @@
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Target_Add_8007CDE8(void *);
 
-void Zako_EnableCollision_80051DEC(Zako *arg0) {
-    u32 temp;
+void Zako_EnableCollision_80051DEC(Zako *z) {
+    u32 flags;
 
-    if ((arg0->flags.w & 0x4002) == 0x4002) {
-        Collision_Set_80071EA4(4, &arg0->posX, arg0);
-        temp = arg0->flags.w & ~2;
-        arg0->flags.w = temp;
-        if ((temp >> 0x1B) & 1) {
-            Target_Add_8007CDE8(&arg0->rootTrans);
+    if ((z->flags.w & 0x4002) == 0x4002) {
+        Collision_Set_80071EA4(4, &z->posX, z);
+        flags = z->flags.w & ~2;
+        z->flags.w = flags;
+        if ((flags >> 0x1B) & 1) {
+            Target_Add_8007CDE8(&z->rootTrans);
         }
     }
 }

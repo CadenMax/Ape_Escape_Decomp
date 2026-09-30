@@ -60,9 +60,9 @@ typedef struct {
 
 #define E(o, i) ((Ent *)((u8 *)(o) + (i) * 11))
 
-extern u8 D_80118CD0[4];
-extern u8 D_80118CD4[4];
-extern s8 D_80118CD8[4];
+extern u8 D_80118CD0_armTurning[4];
+extern u8 D_80118CD4_armStill[4];
+extern s8 D_80118CD8_armShakeTimer[4];
 
 extern s32 func_801077B0(s32);
 extern s32 func_80107840(void);
@@ -113,13 +113,13 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
         s32 ex = o->ent[idx].x;
         s32 ey = o->ent[idx].y;
 
-        D_80118CD4[idx] = x >= ex - 2 && x <= ex + 2 && y >= ey - 2 && y <= ey + 2;
+        D_80118CD4_armStill[idx] = x >= ex - 2 && x <= ex + 2 && y >= ey - 2 && y <= ey + 2;
     }
     st = o->ent[idx].state;
     if (st < 5) if (st >= 2) {
-        if (D_80118CD4[idx]) {
-            if (--D_80118CD8[idx] < 0) {
-                D_80118CD8[idx] = 3;
+        if (D_80118CD4_armStill[idx]) {
+            if (--D_80118CD8_armShakeTimer[idx] < 0) {
+                D_80118CD8_armShakeTimer[idx] = 3;
                 o->ent[idx].prev = o->ent[idx].state;
                 o->ent[idx].state = 1;
                 o->ent[idx].flag = 0;
@@ -128,7 +128,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
                 o->ent[idx].cnt = 2;
             }
         } else {
-            D_80118CD8[idx] = 3;
+            D_80118CD8_armShakeTimer[idx] = 3;
         }
     }
     switch (o->ent[idx].state) {
@@ -142,16 +142,16 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
                 o->ent[idx].timer = 0;
                 o->ent[idx].cnt = 2;
             }
-        } else if (!D_80118CD4[idx]) {
+        } else if (!D_80118CD4_armStill[idx]) {
             o->ent[idx].state = 4;
             o->ent[idx].dir2 = dir;
             o->ent[idx].flag = 0;
         }
-        D_80118CD0[idx] = 0;
+        D_80118CD0_armTurning[idx] = 0;
         o->ent[idx].dir = dir;
         break;
     case 4:
-        D_80118CD0[idx] = 1;
+        D_80118CD0_armTurning[idx] = 1;
         if (dir != o->ent[idx].dir && mag > 0x1000) {
             u8 prev, next;
 
@@ -206,7 +206,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
         o->ent[idx].dir = dir;
         break;
     case 1:
-        if (!D_80118CD4[idx]) {
+        if (!D_80118CD4_armStill[idx]) {
             o->ent[idx].state = 4;
             o->ent[idx].dir2 = dir;
             o->ent[idx].flag = 0;
@@ -223,7 +223,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
                 SETUV(&o->prims[0][tbl[idx]], 0, 0x64, 0x1E, 0x1E);
                 SETUV(&o->prims[1][tbl[idx]], 0, 0x64, 0x1E, 0x1E);
             } else {
-                if (D_80118CD0[idx]) {
+                if (D_80118CD0_armTurning[idx]) {
                     Banana_PadMotorPulse_80101818(snd, 0, 0, 1);
                 }
                 if (--e->timer < 0) {
@@ -243,7 +243,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
         }
         break;
     }
-    if (!D_80118CD4[idx]) {
+    if (!D_80118CD4_armStill[idx]) {
         e = E(o, idx);
         d = (x - e->x) * (x - e->x) + (y - e->y) * (y - e->y);
         d /= 10;

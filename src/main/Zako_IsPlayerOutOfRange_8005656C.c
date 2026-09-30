@@ -4,14 +4,14 @@
 extern s32 Zako_IsPlayerOutOfRangeY_8005650C(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s16);
 
-s32 Zako_IsPlayerOutOfRange_8005656C(Zako *arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4) {
+s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius) {
     s32 ret;
 
     ret = 0;
-    if (Zako_IsPlayerOutOfRangeY_8005650C(arg0, arg2) != 0) {
+    if (Zako_IsPlayerOutOfRangeY_8005650C(z, y) != 0) {
         ret = 1;
-    } else if (arg4 != 0) {
-        if (Player_WithinXZ_80057114(arg1, arg3, arg4) == 0) {
+    } else if (radius != 0) {
+        if (Player_WithinXZ_80057114(x, zPos, radius) == 0) {
             ret = 1;
         }
     }

@@ -6,11 +6,11 @@ typedef struct {
     u8 pad22[6];
 } Ent;
 
-extern u16 D_800BCE04;
-extern u8 *D_800BCE8C;
-extern u8 *D_800BCE90;
-extern Ent D_80168970[];
-extern u8 D_801360E0[];
+extern u16 D_800BCE04_gameFlags;
+extern u8 *D_800BCE8C_curOt;
+extern u8 *D_800BCE90_curOt2;
+extern Ent D_80168970_particles[];
+extern u8 D_801360E0_camMatrix[];
 extern u8 D_80147450[];
 extern void func_8011CD18(s32);
 extern void func_8011CCF8(s32, s32);
@@ -24,13 +24,13 @@ void Boxing_DrawParticles_8010C420(void) {
     u8 *p;
     Ent *e;
 
-    f = D_800BCE04 & 0x1000;
+    f = D_800BCE04_gameFlags & 0x1000;
     func_8011CD18(0x800);
     func_8011CCF8(0xA0, 0x80);
-    func_8011CCA8(D_801360E0);
-    func_8011CCD8(D_801360E0);
-    e = D_80168970;
-    p = D_800BCE8C + 0xFFC;
+    func_8011CCA8(D_801360E0_camMatrix);
+    func_8011CCD8(D_801360E0_camMatrix);
+    e = D_80168970_particles;
+    p = D_800BCE8C_curOt + 0xFFC;
     for (i = 0; i < 8; i++) {
         if (e->unk21) {
             Boxing_DrawParticle_8010C1C8(e, p, f);
@@ -40,8 +40,8 @@ void Boxing_DrawParticles_8010C420(void) {
     if (f) {
         func_8011CCA8(D_80147450);
         func_8011CCD8(D_80147450);
-        e = D_80168970;
-        p = D_800BCE90 + 0xFFC;
+        e = D_80168970_particles;
+        p = D_800BCE90_curOt2 + 0xFFC;
         for (i = 0; i < 8; i++) {
             if (e->unk21) {
                 Boxing_DrawParticle_8010C1C8(e, p, f);

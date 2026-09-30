@@ -7,11 +7,11 @@ typedef struct {
     u8 *unk2C64;
 } Obj;
 
-extern u8 D_80100198[];
+extern u8 D_80100198_captionVtable[];
 extern void func_80111D40(void);
 
 void Banana_CaptionDestroy_80106610(Obj *obj, s32 arg1) {
-    obj->unk2C64 = D_80100198;
+    obj->unk2C64 = D_80100198_captionVtable;
     obj->unk2C54 = 0;
     if (arg1 & 1) {
         func_80111D40();

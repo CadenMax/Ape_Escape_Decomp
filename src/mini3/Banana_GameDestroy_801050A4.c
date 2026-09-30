@@ -21,7 +21,7 @@ typedef struct {
     u8 *unk85F0;
 } Obj;
 
-extern u8 D_80100174[];
+extern u8 D_80100174_gameVtable[];
 extern void Banana_CaptionDestroy_80106610(void *, s32);
 extern void Banana_DebugTextDestroy_801070B0(void *, s32);
 extern void Banana_DancerDestroy_80102300(Sub250 *, s32);
@@ -32,7 +32,7 @@ void Banana_GameDestroy_801050A4(Obj *obj, s32 flags) {
     Sub250 *p;
     Sub250 *base;
 
-    obj->unk85F0 = D_80100174;
+    obj->unk85F0 = D_80100174_gameVtable;
     Banana_CaptionDestroy_80106610(obj->unk596C, 2);
     Banana_DebugTextDestroy_801070B0(obj->pad924, 2);
     Banana_DancerDestroy_80102300(&obj->unk6D4, 2);

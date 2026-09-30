@@ -77,9 +77,9 @@ typedef struct {
     u8 prims740[2][2][0xC];
 } Obj;
 
-extern s32 *D_800BCE20;
-extern s16 D_800BCE94;
-extern u16 D_8012E354[];
+extern s32 *D_800BCE20_boneData;
+extern s16 D_800BCE94_bufIdx;
+extern u16 D_8012E354_sinTable[];
 
 extern void func_8011CD18(s32);
 extern void func_8011CCF8(s32, s32);
@@ -127,7 +127,7 @@ void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, 
     if (o->unk3BC == 0) {
         arg5 = 0;
     }
-    alt = (u8 *)D_800BCE20 + D_800BCE20[o->unk3BC - 1] + 4;
+    alt = (u8 *)D_800BCE20_boneData + D_800BCE20_boneData[o->unk3BC - 1] + 4;
     pc = o->unk3AC;
     mdl = o->mdl[idx];
     cnt = *pc;
@@ -173,9 +173,9 @@ void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, 
     }
     Boxing_DrawModelPrims_80100CC0(mdl, buf, (s16 *)0x1F800000, otz + 0xFFC);
     if (o->unk3A2 < 0x14 && (o->unk328 != 0 || o->unk4C < 0x1800)) {
-        c = ((s16)D_8012E354[(o->unk36E >> 2) & 0x3FF] >> 4) + 0x40;
+        c = ((s16)D_8012E354_sinTable[(o->unk36E >> 2) & 0x3FF] >> 4) + 0x40;
         c = c | (c << 8) | (c << 16);
-        q = o->prims6A0[D_800BCE94][which];
+        q = o->prims6A0[D_800BCE94_bufIdx][which];
         func_8011CCA8(mat);
         func_8011CCD8(mat);
         sv.vx = o->unk208;
@@ -203,7 +203,7 @@ void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, 
         ot1 *= 4;
         ot1 -= 0xFFC;
         ot1 = otz - ot1;
-        func_8011C3C8(ot1, o->prims740[D_800BCE94][which]);
+        func_8011C3C8(ot1, o->prims740[D_800BCE94_bufIdx][which]);
         func_8011C3C8(ot1, q);
     }
     func_8011CCA8(mat);
@@ -213,7 +213,7 @@ void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, 
         v.vx = x = o->pos[i].x;
         v.vz = y = o->pos[i].z;
         gte_ldv0(&v);
-        p = (u8 *)&o->p3C0[D_800BCE94][which * 4 + i * 2];
+        p = (u8 *)&o->p3C0[D_800BCE94_bufIdx][which * 4 + i * 2];
         gte_rtps_b();
         tx = x - 0x60;
         v.vx = tx - ((x - o->unk2DC) >> 1);
@@ -248,7 +248,7 @@ void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, 
         ot = z * 4;
         ot -= 0xFFC;
         ot = otz - ot;
-        func_8011C3C8(ot, o->prims640[D_800BCE94][which * 2 + i]);
+        func_8011C3C8(ot, o->prims640[D_800BCE94_bufIdx][which * 2 + i]);
         gte_stsxy(p + 0x20);
         gte_stsxy(p + 0x48);
         func_8011C3C8(ot, p);

@@ -31,13 +31,13 @@ extern void Snd_SetReverbDepth_800A21D4(u8, u8);
 extern void Snd_SetReverbFeedback_800A230C(u8);
 extern void Snd_SetReverbDelay_800A2264(u8);
 
-void Snd_CtlDataEntry_8009FBE8(u8 arg0) {
+void Snd_CtlDataEntry_8009FBE8(u8 seq) {
     SndSeq *p;
     SndVoice *e;
     u16 i;
 
     p = D_800F5B80_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     switch (p->nrpnParam) {
     case 0:
         p->nrpnParam = 0;
@@ -101,7 +101,7 @@ void Snd_CtlDataEntry_8009FBE8(u8 arg0) {
     }
     for (i = 0; i < 0x18; i++) {
         e = &D_800E08B0_sndVoices[i];
-        if (e->note == 1 && e->midiCh == (p->status & 0xF) && e->isSE == 0 && e->seq == arg0 &&
+        if (e->note == 1 && e->midiCh == (p->status & 0xF) && e->isSE == 0 && e->seq == seq &&
             (p->nrpnTone == 0xFF || e->tone == p->nrpnTone)) {
             D_800E1934_spuRegs->voice[i].unk8 = D_800B4EB0_sndTone->unk6;
             D_800E1934_spuRegs->voice[i].unkA = D_800B4EB0_sndTone->unk8;

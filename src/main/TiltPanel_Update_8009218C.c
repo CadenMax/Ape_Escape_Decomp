@@ -29,81 +29,81 @@ extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
 extern s16 TiltPanel_UpdateBox_80092404(StructArg *, RoomObj *);
 extern void RoomModel_RotateByDir_80091CE4(s16, s16, s16);
 
-s32 TiltPanel_Update_8009218C(StructArg *arg0) {
-    RoomObj *p;
+s32 TiltPanel_Update_8009218C(StructArg *panel) {
+    RoomObj *obj;
     SpawnEntry *e;
-    s32 var_a2;
-    u16 temp;
+    s32 weight;
+    u16 links;
     u32 idx;
     u16 cur;
     s16 tmp;
 
-    var_a2 = 0;
-    temp = arg0->unkA;
-    idx = temp & 0xFF;
-    p = &D_800EC410_game.roomObjs[arg0->unk4];
+    weight = 0;
+    links = panel->unkA;
+    idx = links & 0xFF;
+    obj = &D_800EC410_game.roomObjs[panel->unk4];
     if (idx != 0xFF) {
         e = &D_800EC410_game.spawnEntries[idx];
-        var_a2 = (s16)e->count / 2;
+        weight = (s16)e->count / 2;
     }
-    idx = temp >> 8;
+    idx = links >> 8;
     if (idx != 0xFF) {
         e = &D_800EC410_game.spawnEntries[idx];
-        var_a2 += (s16)e->count / 2;
+        weight += (s16)e->count / 2;
     }
 
-    switch (arg0->unk2) {
+    switch (panel->unk2) {
     case 0:
-        cur = arg0->unk16;
-        if (var_a2 < arg0->unk16) {
-            arg0->unk2 = 2;
-            arg0->unk16 = cur - arg0->unk12;
+        cur = panel->unk16;
+        if (weight < panel->unk16) {
+            panel->unk2 = 2;
+            panel->unk16 = cur - panel->unk12;
         } else {
-            arg0->unk16 = var_a2;
-            if ((s16)var_a2 >= arg0->unkE) {
-                arg0->unk16 = arg0->unkE;
-                arg0->unk6 = 0;
-                arg0->unk2 = 1;
+            panel->unk16 = weight;
+            if ((s16)weight >= panel->unkE) {
+                panel->unk16 = panel->unkE;
+                panel->unk6 = 0;
+                panel->unk2 = 1;
             }
         }
         break;
     case 1:
-        arg0->unk6 = arg0->unk6 + 1;
-        if (arg0->unk14 < arg0->unk6) {
-            arg0->unk2 = 2;
+        panel->unk6 = panel->unk6 + 1;
+        if (panel->unk14 < panel->unk6) {
+            panel->unk2 = 2;
         }
         break;
     case 2:
-        tmp = arg0->unk16 - arg0->unk12;
-        arg0->unk16 = tmp;
-        if (tmp < var_a2) {
-            arg0->unk16 = var_a2;
-            if (arg0->unkE < (s16)var_a2) {
-                arg0->unk16 = arg0->unkE;
-                arg0->unk6 = 0;
-                arg0->unk2 = 1;
+        tmp = panel->unk16 - panel->unk12;
+        panel->unk16 = tmp;
+        if (tmp < weight) {
+            panel->unk16 = weight;
+            if (panel->unkE < (s16)weight) {
+                panel->unk16 = panel->unkE;
+                panel->unk6 = 0;
+                panel->unk2 = 1;
             } else {
-                arg0->unk2 = 0;
+                panel->unk2 = 0;
             }
         } else if (tmp < 0) {
-            arg0->unk16 = 0;
-            arg0->unk2 = 0;
+            panel->unk16 = 0;
+            panel->unk2 = 0;
         }
         break;
     }
 
-    if (arg0->unk16 > 0) {
-        if (p->unk1C < 0) {
-            p->unk1C = Sound_PlayLooped_800879B8(1, 0x7F);
+    if (panel->unk16 > 0) {
+        if (obj->unk1C < 0) {
+            obj->unk1C = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, p->unk1C, 0x2000, (Vec16_3_8F61C *)&p->baseX);
+            Sound_SetSEPosVolume_80087C0C(0x7F, obj->unk1C, 0x2000, (Vec16_3_8F61C *)&obj->baseX);
         }
-    } else if (p->unk1C >= 0) {
-        Sound_StopSE_80088144(0x7F, p->unk1C);
-        p->unk1C = -1;
+    } else if (obj->unk1C >= 0) {
+        Sound_StopSE_80088144(0x7F, obj->unk1C);
+        obj->unk1C = -1;
     }
 
-    p->shape = TiltPanel_UpdateBox_80092404(arg0, p);
-    RoomModel_RotateByDir_80091CE4(arg0->unk8, arg0->unkC, arg0->unk16);
+    obj->shape = TiltPanel_UpdateBox_80092404(panel, obj);
+    RoomModel_RotateByDir_80091CE4(panel->unk8, panel->unkC, panel->unk16);
     return 0;
 }

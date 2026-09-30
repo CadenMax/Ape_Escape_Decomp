@@ -1,7 +1,7 @@
 #include "ctx.h"
 
-extern s16 D_801806F0;
-extern u16 D_8013FF40[];
+extern s16 D_801806F0_sndReverbType;
+extern u16 D_8013FF40_sndReverbTable[];
 
 void Snd_SetReverbType_80133808(s16 arg0) {
     u16 *spu;
@@ -11,17 +11,17 @@ void Snd_SetReverbType_80133808(s16 arg0) {
     s32 k;
 
     spu = (u16 *)0x1F801C00;
-    D_801806F0 = arg0;
+    D_801806F0_sndReverbType = arg0;
     if (arg0 != 0) {
         t = arg0 - 1;
         spu[0xCD] = 0;
         spu[0xCC] = 0;
         spu[0xD5] |= 0x80;
-        spu[0xD1] = D_8013FF40[t * 0x21];
+        spu[0xD1] = D_8013FF40_sndReverbTable[t * 0x21];
         for (i = 0; i < 0x20; i++) {
             dst = &spu[0xE0 + i];
             k = i + 1;
-            *dst = D_8013FF40[t * 0x21 + k];
+            *dst = D_8013FF40_sndReverbTable[t * 0x21 + k];
         }
         return;
     }

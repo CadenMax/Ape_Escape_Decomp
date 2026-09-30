@@ -14,11 +14,11 @@ typedef struct {
     u8 b[12];
 } E12;
 
-extern Glyph D_80140D30[][0x80];
-extern Sprt D_801420C8[][0x40];
+extern Glyph D_80140D30_textGlyphs[][0x80];
+extern Sprt D_801420C8_propTextSprites[][0x40];
 extern E12 D_8015F228[];
-extern s16 D_800BCE2E;
-extern s16 D_800BCE0C;
+extern s16 D_800BCE2E_textClut;
+extern s16 D_800BCE0C_textTpage;
 extern void func_80128078(Glyph *);
 extern void func_80127FD8(void *, s32);
 extern void func_80128008(void *, s32);
@@ -33,19 +33,19 @@ void Ski_InitTextSprites_801012E8(void) {
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 0x80; j++) {
-            g = &D_80140D30[i][j];
+            g = &D_80140D30_textGlyphs[i][j];
             func_80128078(g);
             func_80127FD8(g, 0);
             func_80128008(g, 1);
-            D_80140D30[i][j].unkE = D_800BCE2E;
+            D_80140D30_textGlyphs[i][j].unkE = D_800BCE2E_textClut;
         }
         for (j = 0; j < 0x40; j++) {
-            s = &D_801420C8[i][j];
+            s = &D_801420C8_propTextSprites[i][j];
             func_80128098(s);
             func_80127FD8(s, 0);
             func_80128008(s, 1);
-            D_801420C8[i][j].clut = 0x78E4;
+            D_801420C8_propTextSprites[i][j].clut = 0x78E4;
         }
-        func_80128148(&D_8015F228[i], 0, 0, D_800BCE0C, 0);
+        func_80128148(&D_8015F228[i], 0, 0, D_800BCE0C_textTpage, 0);
     }
 }

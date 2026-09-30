@@ -35,7 +35,7 @@ typedef struct {
     u32 code[2];
 } DrMode;
 
-extern Tex D_80135EA0[];
+extern Tex D_80135EA0_textures[];
 extern PolyG4 D_80168C20[];
 extern PolyG4 D_80168C68[];
 extern DrMode D_80168DF8[];
@@ -64,7 +64,7 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
     u32 tag;
 
     i = 0;
-    t = D_80135EA0;
+    t = D_80135EA0_textures;
     for (; i < 2; i++) {
         D_80168C20[i].code = 0x38;
         D_80168C20[i].tag = 0x08000000;

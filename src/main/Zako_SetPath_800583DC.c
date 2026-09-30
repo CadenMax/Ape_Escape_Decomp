@@ -11,10 +11,10 @@ extern EntryE7898 *D_800E7898;
 
 extern Game D_800EC410_game;
 
-void Zako_SetPath_800583DC(Zako *arg0, s32 arg1) {
+void Zako_SetPath_800583DC(Zako *z, s32 pathId) {
     EntryE7898 *entry;
 
-    entry = &D_800E7898[arg1 & 0xFFFF];
-    arg0->pathLen = entry->unk0;
-    arg0->path = (void *)((s32)D_800EC410_game.zakoData + entry->unk4);
+    entry = &D_800E7898[pathId & 0xFFFF];
+    z->pathLen = entry->unk0;
+    z->path = (void *)((s32)D_800EC410_game.zakoData + entry->unk4);
 }

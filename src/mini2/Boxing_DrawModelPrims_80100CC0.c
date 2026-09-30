@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s16 D_800BCE94;
+extern s16 D_800BCE94_bufIdx;
 extern s32 func_8011CF68(s32, s32, s32);
 extern s32 func_8011CE28(u16, u16, u16);
 extern void func_8011C3C8(u32 *, void *);
@@ -14,10 +14,10 @@ extern void func_8011C3C8(u32 *, void *);
         v1 = *(s32 *)(sxy + i1);                                                    \
         v2 = *(s32 *)(sxy + i2);                                                    \
         if (func_8011CF68(v0, v1, v2) >= 0) {                                       \
-            *(s32 *)(D_800BCE94 * (PSZ) + p + 8) = v0;                              \
-            *(s32 *)(D_800BCE94 * (PSZ) + p + (O1)) = v1;                           \
-            *(s32 *)(D_800BCE94 * (PSZ) + p + (O2)) = v2;                           \
-            func_8011C3C8(ot - func_8011CE28(*(u16 *)(zt + (i0 >> 1)), *(u16 *)(zt + (i1 >> 1)), *(u16 *)(zt + (i2 >> 1))), p + D_800BCE94 * (PSZ)); \
+            *(s32 *)(D_800BCE94_bufIdx * (PSZ) + p + 8) = v0;                              \
+            *(s32 *)(D_800BCE94_bufIdx * (PSZ) + p + (O1)) = v1;                           \
+            *(s32 *)(D_800BCE94_bufIdx * (PSZ) + p + (O2)) = v2;                           \
+            func_8011C3C8(ot - func_8011CE28(*(u16 *)(zt + (i0 >> 1)), *(u16 *)(zt + (i1 >> 1)), *(u16 *)(zt + (i2 >> 1))), p + D_800BCE94_bufIdx * (PSZ)); \
         }                                                                           \
         p += (STRIDE);                                                              \
     }                                                                               \
@@ -34,11 +34,11 @@ extern void func_8011C3C8(u32 *, void *);
         v2 = *(s32 *)(sxy + i2);                                                    \
         v3 = *(s32 *)(sxy + i3);                                                    \
         if (func_8011CF68(v0, v1, v2) >= 0 || func_8011CF68(v1, v3, v2) >= 0) {     \
-            *(s32 *)(D_800BCE94 * (PSZ) + p + 8) = v0;                                                \
-            *(s32 *)(D_800BCE94 * (PSZ) + p + (O1)) = v1;                                             \
-            *(s32 *)(D_800BCE94 * (PSZ) + p + (O2)) = v2;                                             \
-            *(s32 *)(D_800BCE94 * (PSZ) + p + (O3)) = v3;                                             \
-            func_8011C3C8(ot - ((*(u16 *)(zt + (i0 >> 1)) + *(u16 *)(zt + (i1 >> 1)) + *(u16 *)(zt + (i2 >> 1)) + *(u16 *)(zt + (i3 >> 1))) >> 4), D_800BCE94 * (PSZ) + p); \
+            *(s32 *)(D_800BCE94_bufIdx * (PSZ) + p + 8) = v0;                                                \
+            *(s32 *)(D_800BCE94_bufIdx * (PSZ) + p + (O1)) = v1;                                             \
+            *(s32 *)(D_800BCE94_bufIdx * (PSZ) + p + (O2)) = v2;                                             \
+            *(s32 *)(D_800BCE94_bufIdx * (PSZ) + p + (O3)) = v3;                                             \
+            func_8011C3C8(ot - ((*(u16 *)(zt + (i0 >> 1)) + *(u16 *)(zt + (i1 >> 1)) + *(u16 *)(zt + (i2 >> 1)) + *(u16 *)(zt + (i3 >> 1))) >> 4), D_800BCE94_bufIdx * (PSZ) + p); \
         }                                                                           \
         p += (STRIDE);                                                              \
     }                                                                               \

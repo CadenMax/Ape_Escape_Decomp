@@ -4,16 +4,16 @@ typedef struct {
     s16 x, y, w, h;
 } RECT;
 
-extern s16 D_800BCE5C;
-extern s16 D_800BCE5E;
-extern s16 D_800BCE5A;
-extern s16 D_800BCE52;
-extern s16 D_800BCE54;
-extern s16 D_800BCE56;
-extern s16 D_800BCE64;
-extern s16 D_800BCE66;
-extern s16 D_800BCE62;
-extern s16 D_800BCE60;
+extern s16 D_800BCE5C_timClutX;
+extern s16 D_800BCE5E_timClutY;
+extern s16 D_800BCE5A_timClutW;
+extern s16 D_800BCE52_timClutH;
+extern s16 D_800BCE54_timClut;
+extern s16 D_800BCE56_timImageH;
+extern s16 D_800BCE64_timImageX;
+extern s16 D_800BCE66_timImageY;
+extern s16 D_800BCE62_timImageW;
+extern s16 D_800BCE60_timTpage;
 extern s16 D_800BCE78;
 extern s16 D_800BCE7A;
 extern s16 D_800BCE7C;
@@ -55,13 +55,13 @@ s32 Boxing_LoadTim_801107AC(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
         p += 3;
         func_80119990(&r, p);
         p = (u32 *)((s16 *)q + (s32)*q / 2);
-        D_800BCE5C = cx;
-        D_800BCE5E = cy;
-        D_800BCE5A = w;
-        D_800BCE52 = h;
-        D_800BCE54 = func_8011C3A8(cx, cy);
+        D_800BCE5C_timClutX = cx;
+        D_800BCE5E_timClutY = cy;
+        D_800BCE5A_timClutW = w;
+        D_800BCE52_timClutH = h;
+        D_800BCE54_timClut = func_8011C3A8(cx, cy);
     } else {
-        D_800BCE5C = D_800BCE5E = D_800BCE5A = D_800BCE52 = D_800BCE54 = -1;
+        D_800BCE5C_timClutX = D_800BCE5E_timClutY = D_800BCE5A_timClutW = D_800BCE52_timClutH = D_800BCE54_timClut = -1;
     }
     if (ix < 0) {
         ix = ((u16 *)p)[2];
@@ -76,14 +76,14 @@ s32 Boxing_LoadTim_801107AC(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     func_80119990(&r, p + 3);
 
     x1 = D_8012D0F8[flags & 7] * (ix & 0x3F);
-    D_800BCE56 = ih;
+    D_800BCE56_timImageH = ih;
     dv = (ih - 1) << 8;
     x2 = iw * D_8012D0F8[flags & 7];
-    D_800BCE64 = ix;
-    D_800BCE66 = iy;
-    D_800BCE62 = iw;
+    D_800BCE64_timImageX = ix;
+    D_800BCE66_timImageY = iy;
+    D_800BCE62_timImageW = iw;
     x3 = iw * D_8012D0F8[flags & 7];
-    D_800BCE60 = ((flags & 3) << 7) | ((iy & 0x100) >> 4) | ((ix & 0x3FF) >> 6) | ((iy & 0x200) << 2);
+    D_800BCE60_timTpage = ((flags & 3) << 7) | ((iy & 0x100) >> 4) | ((ix & 0x3FF) >> 6) | ((iy & 0x200) << 2);
     u = ((iy & 0xFF) << 8) | x1;
     D_800BCE78 = u;
     w = u - 1;

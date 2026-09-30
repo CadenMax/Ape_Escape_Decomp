@@ -11,20 +11,20 @@ extern u8 D_800DFD30_levelStatus[];
 extern s32 Room_Level_80010CC0(s32);
 extern s32 Level_FirstRoom_8009772C(s32);
 
-Unk800DFEC0 *Room_MonkeyStates_80097F68(s32 arg0, s32 *arg1) {
+Unk800DFEC0 *Room_MonkeyStates_80097F68(s32 room, s32 *out) {
     s32 idx;
 
-    if (Room_Level_80010CC0(arg0) == 0x20) {
+    if (Room_Level_80010CC0(room) == 0x20) {
         return 0;
     }
-    if (Room_Level_80010CC0(arg0) == 0x1F) {
+    if (Room_Level_80010CC0(room) == 0x1F) {
         return 0;
     }
-    if (Room_Level_80010CC0(arg0) == 0x18) {
+    if (Room_Level_80010CC0(room) == 0x18) {
         return 0;
     }
-    idx = arg0 - Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0));
-    *arg1 = D_800E00A0[idx];
+    idx = room - Level_FirstRoom_8009772C(Room_Level_80010CC0(room));
+    *out = D_800E00A0[idx];
     return &D_800DFEC0_levelMonkeyStates[idx];
 }
 

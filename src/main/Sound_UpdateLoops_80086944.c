@@ -42,8 +42,8 @@ extern void Snd_SetSEVolScale_800A3650(s16, s16, s16);
 extern void Sound_UpdateBGMLayers_8008772C(void);
 
 s32 Sound_UpdateLoops_80086944(void) {
-    s16 sp10[2];
-    SVECTOR sp18;
+    s16 vol[2];
+    SVECTOR pos;
     Unk800BF430 *e;
     s16 i;
     s16 type;
@@ -70,7 +70,7 @@ s32 Sound_UpdateLoops_80086944(void) {
         }
         type = e->unk0 & 0xF000;
         if (type == 0x2000) {
-            r = Sound_CalcPosVolume_80087D64(&D_800BF430_soundLoops[i].unk4, e->unk10, sp10);
+            r = Sound_CalcPosVolume_80087D64(&D_800BF430_soundLoops[i].unk4, e->unk10, vol);
             if (r == 0) {
                 if (e->unk12 == 0) {
                     continue;
@@ -91,7 +91,7 @@ s32 Sound_UpdateLoops_80086944(void) {
             }
             continue;
         } else if (type == 0x3000 || type == 0x4000) {
-            r = Sound_CalcLoopVolume_80087FB8(e, sp10);
+            r = Sound_CalcLoopVolume_80087FB8(e, vol);
             if (r == 0) {
                 if (e->unk12 == 0) {
                     continue;
@@ -117,22 +117,22 @@ s32 Sound_UpdateLoops_80086944(void) {
             if (D_800F4410_gameHi.unk100 & 2) {
                 goto zero;
             }
-            sp18.vx = D_800E55C0_monkeys[e->unk10].posX;
-            sp18.vy = D_800E55C0_monkeys[e->unk10].posY;
-            sp18.vz = D_800E55C0_monkeys[e->unk10].posZ;
-            Sound_CalcPosVolume_80087D64(&sp18, 0x2000, sp10);
+            pos.vx = D_800E55C0_monkeys[e->unk10].posX;
+            pos.vy = D_800E55C0_monkeys[e->unk10].posY;
+            pos.vz = D_800E55C0_monkeys[e->unk10].posZ;
+            Sound_CalcPosVolume_80087D64(&pos, 0x2000, vol);
             goto play;
         } else if (type == 0x7000) {
             if (D_800F4410_gameHi.unk100 & 4) {
             zero:
-                sp10[1] = 0;
-                sp10[0] = 0;
+                vol[1] = 0;
+                vol[0] = 0;
                 goto play;
             }
-            sp18.vx = e->unk18->vx;
-            sp18.vy = e->unk18->vy;
-            sp18.vz = e->unk18->vz;
-            if (Sound_CalcPosVolume_80087D64(&sp18, e->unk10, sp10) == 0) {
+            pos.vx = e->unk18->vx;
+            pos.vy = e->unk18->vy;
+            pos.vz = e->unk18->vz;
+            if (Sound_CalcPosVolume_80087D64(&pos, e->unk10, vol) == 0) {
                 if (e->unk12 == 0) {
                     continue;
                 }
@@ -155,18 +155,18 @@ s32 Sound_UpdateLoops_80086944(void) {
             if (D_800F4410_gameHi.unk138 == 0) {
                 continue;
             }
-            sp10[0] = 0x1000;
-            sp10[1] = 0x1000;
+            vol[0] = 0x1000;
+            vol[1] = 0x1000;
         } else {
             continue;
         }
     play:
         if (D_800F4410_gameHi.unk138 - 1 < 4U) {
             k = 0x30 - D_800F4410_gameHi.unk13A;
-            sp10[0] = k * sp10[0] / 48;
-            sp10[1] = k * sp10[1] / 48;
+            vol[0] = k * vol[0] / 48;
+            vol[1] = k * vol[1] / 48;
         }
-        Snd_SetSEVolScale_800A3650(D_800BF430_soundLoops[i].unk2, sp10[0], sp10[1]);
+        Snd_SetSEVolScale_800A3650(D_800BF430_soundLoops[i].unk2, vol[0], vol[1]);
     }
     Sound_UpdateBGMLayers_8008772C();
     return 0;

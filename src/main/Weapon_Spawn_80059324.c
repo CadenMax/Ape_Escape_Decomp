@@ -63,7 +63,7 @@ extern void Projectile_SetTrail_80084C44(Fx *, s32);
 extern void Projectile_SetHitEffect_80084D48(Fx *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, s16 *);
 
-s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
+s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 type, s32 param) {
     SVECTOR v;
     MATRIX m;
     SVECTOR t;
@@ -78,7 +78,7 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
     u8 k8;
     s16 t16;
 
-    if (arg2 == 6) {
+    if (type == 6) {
         n = 0;
         i = 15;
         e = D_800B8DF0_weapons;
@@ -112,9 +112,9 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
         e->unk22 = 0;
         e->unkE = 0;
         e->unkF = 0;
-        switch (arg2) {
+        switch (type) {
         case 6:
-            k8 = arg3;
+            k8 = param;
             if (k8 >= 5) {
                 k8 = 0;
             }
@@ -183,9 +183,9 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             e->unk17 = 0x1F;
             break;
         case 1:
-            t.vx = ((SVECTOR *)arg3)->vx;
-            t.vy = ((SVECTOR *)arg3)->vy;
-            t.vz = ((SVECTOR *)arg3)->vz;
+            t.vx = ((SVECTOR *)param)->vx;
+            t.vy = ((SVECTOR *)param)->vy;
+            t.vz = ((SVECTOR *)param)->vz;
             if ((e->unk8 = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
@@ -203,7 +203,7 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             u.vz = D_800EC2A0_player.posZ - e->z;
             t = u;
             func_80030200(&t, &t);
-            switch (arg3) {
+            switch (param) {
             case 0:
             default:
                 t.vx /= 128;
@@ -230,9 +230,9 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             e->unk8->unk2A = 0xC01;
             break;
         case 2:
-            u.vx = ((SVECTOR *)arg3)->vx;
-            u.vy = ((SVECTOR *)arg3)->vy;
-            u.vz = ((SVECTOR *)arg3)->vz;
+            u.vx = ((SVECTOR *)param)->vx;
+            u.vy = ((SVECTOR *)param)->vy;
+            u.vz = ((SVECTOR *)param)->vz;
             if ((e->unk8 = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
@@ -249,7 +249,7 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             e->unk28 = 0;
             break;
         }
-        e->type = arg2;
+        e->type = type;
         return 0;
     }
     return 1;

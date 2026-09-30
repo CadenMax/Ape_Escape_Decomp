@@ -5,11 +5,11 @@ typedef struct {
     u8 unk2[4];
 } Digits;
 
-extern s16 D_800BCED2;
+extern s16 D_800BCED2_crowdFadeRate;
 extern s16 D_800BCD38[4];
 
 void Boxing_SetCrowdFade_8011057C(s16 arg0) {
-    D_800BCED2 = arg0;
+    D_800BCED2_crowdFadeRate = arg0;
 }
 
 void func_80110588(Digits *out, s16 v) {

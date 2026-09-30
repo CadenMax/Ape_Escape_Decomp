@@ -33,17 +33,17 @@ typedef struct Unk800EC060 {
 extern Unk800EC060 D_800EC060;
 extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
 
-void Zako_DrawModel_80051AC4(s32 *arg0, s32 *arg1, Actor *arg2, s32 arg3) {
+void Zako_DrawModel_80051AC4(s32 *ot, s32 *verts, Actor *obj, s32 tint) {
     Scratch *sp = (Scratch *)0x1F800000;
-    s32 temp = arg2->unk8;
+    s32 temp = obj->unk8;
     s32 i;
     u32 *src;
     u32 *dst;
 
-    if (arg3 == 0) {
+    if (tint == 0) {
         dst = sp->unk0;
-        src = arg2->unk0->unkC;
-        for (i = 0; i < arg2->unk0->unk8; i++) {
+        src = obj->unk0->unkC;
+        for (i = 0; i < obj->unk0->unk8; i++) {
             gte_ldirv(0x1000, 0, 0);
             gte_ldrgb(&src[i]);
             gte_cc();
@@ -51,13 +51,13 @@ void Zako_DrawModel_80051AC4(s32 *arg0, s32 *arg1, Actor *arg2, s32 arg3) {
         }
     } else {
         dst = sp->unk0;
-        src = arg2->unk0->unkC;
-        for (i = 0; i < arg2->unk0->unk8; i++) {
+        src = obj->unk0->unkC;
+        for (i = 0; i < obj->unk0->unk8; i++) {
             gte_ldirv(0x1000, 0, 0);
             gte_ldrgb(&src[i]);
             gte_cc();
             gte_strgb(&dst[i]);
-            dst[i] |= arg3;
+            dst[i] |= tint;
         }
     }
     sp->unk3C6 = 0;
@@ -65,5 +65,5 @@ void Zako_DrawModel_80051AC4(s32 *arg0, s32 *arg1, Actor *arg2, s32 arg3) {
     sp->unk3F4 = 2;
     sp->unk3C0 = D_800EC060.unk24;
     sp->unk3C2 = D_800EC060.unk28;
-    Model_EmitPrims_800180D8(arg0, temp, arg1);
+    Model_EmitPrims_800180D8(ot, temp, verts);
 }

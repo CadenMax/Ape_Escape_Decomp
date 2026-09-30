@@ -22,7 +22,7 @@ typedef struct {
     u8 pad[0x38];
     u32 (*unk38)(void);
 } GpuFuncs;
-extern GpuFuncs *D_80116440;
+extern GpuFuncs *D_80116440_gpuJtbPtr;
 
 void SetDrawOffset_801096B0(DR_X *p, s16 *ofs) {
     p->len = 2;

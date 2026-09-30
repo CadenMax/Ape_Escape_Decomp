@@ -30,33 +30,33 @@ typedef struct {
     u8 pad[0x1E];
 } Pad22;
 
-extern s32 *D_800BCE44;
-extern u8 *D_800BCE4C;
-extern s16 D_800BCE94;
-extern s16 D_800BCE16;
-extern s16 D_800BCDFC;
-extern s16 D_800BCE04;
-extern s32 D_800BCE1C;
-extern s16 D_800BCEBE;
-extern s16 D_800BCEC8;
-extern u8 *D_800BCE8C;
-extern u8 *D_800BCE24;
-extern s32 D_800BCE88;
-extern s32 D_800BCEA0;
-extern s16 D_800BCED0;
+extern s32 *D_800BCE44_models;
+extern u8 *D_800BCE4C_hudOt;
+extern s16 D_800BCE94_bufIdx;
+extern s16 D_800BCE16_sceneTimer;
+extern s16 D_800BCDFC_frameCount;
+extern s16 D_800BCE04_gameFlags;
+extern s32 D_800BCE1C_padHeld;
+extern s16 D_800BCEBE_bgmIndex;
+extern s16 D_800BCEC8_bgmVolume;
+extern u8 *D_800BCE8C_curOt;
+extern u8 *D_800BCE24_primCursor;
+extern s32 D_800BCE88_padPressed;
+extern s32 D_800BCEA0_pad1Pressed;
+extern s16 D_800BCED0_modeSelectCursor;
 extern s16 D_800BCE08;
 extern u8 *D_800BCD48[2];
 
 extern u8 D_80159FA0[];
-extern DrawEnv D_8016A4D0[];
+extern DrawEnv D_8016A4D0_drawEnvs[];
 extern u8 D_801473D0[];
-extern s16 D_8012CFFC[];
+extern s16 D_8012CFFC_carouselSpin[];
 extern Blk40 D_8016A3E8[];
-extern Txt D_8012F440[];
-extern u8 *D_8012D020[];
-extern s16 D_8012D02C[];
+extern Txt D_8012F440_noAnalogText[];
+extern u8 *D_8012D020_modeNames[];
+extern s16 D_8012D02C_modeActions[];
 extern s16 D_80135E2C[4] __attribute__((section(".data")));
-extern Pad22 D_8016A3A0[];
+extern Pad22 D_8016A3A0_padBufs[];
 
 extern void func_80118678(void *, void *, s32);
 extern void Boxing_ClearOTs_80117EC4(void);
@@ -112,7 +112,7 @@ s16 Boxing_ModeSelect_8010F348(s16 arg0) {
     cur = arg0;
     dst = D_80159FA0;
     for (i = 0; i < 3; i++) {
-        base = (u8 *)D_800BCE44;
+        base = (u8 *)D_800BCE44_models;
         src = base + ((s32 *)base)[i + 11];
         bufs[i] = src;
         bufs[i + 3] = dst;
@@ -123,37 +123,37 @@ s16 Boxing_ModeSelect_8010F348(s16 arg0) {
     Boxing_ClearOTs_80117EC4();
     spin = 0;
     zoom = (cur == 0) << 3;
-    sel = D_800BCED0;
-    D_800BCE4C = D_801473D0;
-    D_800BCE94 = 0;
-    D_800BCE16 = 0;
-    D_800BCDFC = 0;
-    D_800BCE04 = 0x100;
+    sel = D_800BCED0_modeSelectCursor;
+    D_800BCE4C_hudOt = D_801473D0;
+    D_800BCE94_bufIdx = 0;
+    D_800BCE16_sceneTimer = 0;
+    D_800BCDFC_frameCount = 0;
+    D_800BCE04_gameFlags = 0x100;
     func_8011964C(1);
-    D_800BCE1C = -1;
+    D_800BCE1C_padHeld = -1;
     func_801196E4(0);
     func_801209D8(0);
     do {
         do {
-            if (D_800BCEBE != 1 || D_800BCEC8 == 0) {
-                if (D_800BCEBE < 0 || D_800BCEC8 == 0) {
+            if (D_800BCEBE_bgmIndex != 1 || D_800BCEC8_bgmVolume == 0) {
+                if (D_800BCEBE_bgmIndex < 0 || D_800BCEC8_bgmVolume == 0) {
                     Boxing_PlayBgm_8011187C(1);
                 } else {
                     Boxing_FadeOutBgm_801121B4(0x32);
                 }
             }
             Boxing_BeginFrame_801135E8(1);
-            func_80119B08(D_800BCE8C, 0x400);
+            func_80119B08(D_800BCE8C_curOt, 0x400);
             ang = -0x100;
-            D_800BCDFC++;
-            Boxing_DrawSprite_80101F00(D_800BCE4C, 8, 0xC, 0x18);
+            D_800BCDFC_frameCount++;
+            Boxing_DrawSprite_80101F00(D_800BCE4C_hudOt, 8, 0xC, 0x18);
             Boxing_DrawBackdrop_8010CCCC();
             rot.vx = 0x28;
             rot.vz = 0;
             if (spin >= 0) {
-                ang += D_8012CFFC[spin];
+                ang += D_8012CFFC_carouselSpin[spin];
             } else {
-                ang -= D_8012CFFC[-spin];
+                ang -= D_8012CFFC_carouselSpin[-spin];
             }
             for (i = -1; i < 4; i++) {
                 k = (sel + i + 5) % 6;
@@ -175,34 +175,34 @@ s16 Boxing_ModeSelect_8010F348(s16 arg0) {
                 sc.vx = sc.vy = sc.vz = (v << 2) + 0xC00;
                 func_8011CB68(&m, &sc);
                 ang += 0x80;
-                Boxing_DrawModel_80104818(bufs[k], &m, D_800BCE8C, -0x7D0);
+                Boxing_DrawModel_80104818(bufs[k], &m, D_800BCE8C_curOt, -0x7D0);
             }
-            func_8011C408(D_800BCE4C + 0x10, D_800BCE8C, D_800BCE8C + 0xFFC);
-            r = D_8016A4D0[D_800BCE94].clip;
+            func_8011C408(D_800BCE4C_hudOt + 0x10, D_800BCE8C_curOt, D_800BCE8C_curOt + 0xFFC);
+            r = D_8016A4D0_drawEnvs[D_800BCE94_bufIdx].clip;
             r.x = 0x20;
             r.w = 0x100;
-            func_8011A470(D_800BCE24, &r);
-            func_8011C3C8(D_800BCE4C + 0x10, D_800BCE24);
-            D_800BCE24 += 0xC;
-            func_8011C3C8(D_800BCE4C + 0x14, &D_8016A3E8[D_800BCE94]);
+            func_8011A470(D_800BCE24_primCursor, &r);
+            func_8011C3C8(D_800BCE4C_hudOt + 0x10, D_800BCE24_primCursor);
+            D_800BCE24_primCursor += 0xC;
+            func_8011C3C8(D_800BCE4C_hudOt + 0x14, &D_8016A3E8[D_800BCE94_bufIdx]);
             if (cur >= 3) {
-                D_8012F440[0].unk2 = ((cur - 3) & 1) + 0x31;
-                Boxing_PrintText_80104BA4(D_8012F440);
-                Boxing_GetTextRect_80104CB4(D_8012F440, &b1);
+                D_8012F440_noAnalogText[0].unk2 = ((cur - 3) & 1) + 0x31;
+                Boxing_PrintText_80104BA4(D_8012F440_noAnalogText);
+                Boxing_GetTextRect_80104CB4(D_8012F440_noAnalogText, &b1);
                 func_80118290(&b1);
             }
             for (i = 0; i < 3; i++) {
                 if (i != 0) {
                     txt = D_800BCD48[i - 1];
                 } else {
-                    txt = D_8012D020[sel];
+                    txt = D_8012D020_modeNames[sel];
                 }
                 Boxing_PrintText_80104BA4(txt);
                 if (i == cur) {
                     Boxing_GetTextRect_80104CB4(txt, &b2);
-                    Boxing_DrawFrame_80114F98(&b2, D_800BCE4C + 0x34, 0xF);
-                    if (i == 0 && (D_800BCDFC & 8)) {
-                        Boxing_DrawArrows_80115334(&b2, D_800BCE4C + 0x34, 3);
+                    Boxing_DrawFrame_80114F98(&b2, D_800BCE4C_hudOt + 0x34, 0xF);
+                    if (i == 0 && (D_800BCDFC_frameCount & 8)) {
+                        Boxing_DrawArrows_80115334(&b2, D_800BCE4C_hudOt + 0x34, 3);
                     }
                 }
             }
@@ -214,11 +214,11 @@ s16 Boxing_ModeSelect_8010F348(s16 arg0) {
                 }
             }
             if (cur < 3) {
-                if ((D_800BCE88 & 0x1000) && cur > 0) {
+                if ((D_800BCE88_padPressed & 0x1000) && cur > 0) {
                     cur--;
                     Boxing_PlaySE_80112038(1);
                 }
-                if ((D_800BCE88 & 0x4000) && cur < 2) {
+                if ((D_800BCE88_padPressed & 0x4000) && cur < 2) {
                     cur++;
                     Boxing_PlaySE_80112038(1);
                 }
@@ -227,7 +227,7 @@ s16 Boxing_ModeSelect_8010F348(s16 arg0) {
                 if (zoom < 8) {
                     zoom++;
                 }
-                if (D_800BCE88 & 0x8000) {
+                if (D_800BCE88_padPressed & 0x8000) {
                     sel--;
                     spin = -0x10;
                     if (sel < 0) {
@@ -235,7 +235,7 @@ s16 Boxing_ModeSelect_8010F348(s16 arg0) {
                     }
                     Boxing_PlaySE_80112038(1);
                 }
-                if (D_800BCE88 & 0x2000) {
+                if (D_800BCE88_padPressed & 0x2000) {
                     sel++;
                     spin = 0x10;
                     if (sel >= 3) {
@@ -246,10 +246,10 @@ s16 Boxing_ModeSelect_8010F348(s16 arg0) {
             } else if (zoom != 0) {
                 zoom--;
             }
-        } while (!(D_800BCE88 & 0x860));
-        D_800BCE08 = !(D_800BCEA0 & 0x860);
+        } while (!(D_800BCE88_padPressed & 0x860));
+        D_800BCE08 = !(D_800BCEA0_pad1Pressed & 0x860);
         if (cur != 0) {
-            ret = D_8012D02C[cur - 1];
+            ret = D_8012D02C_modeActions[cur - 1];
         } else {
             ret = sel;
         }
@@ -257,7 +257,7 @@ s16 Boxing_ModeSelect_8010F348(s16 arg0) {
         if ((u16)ret < 3) {
             if (ret == 1) {
             for (k = 1; k >= 0; k--) {
-                t = D_8016A3A0[k].w & ~0xF00;
+                t = D_8016A3A0_padBufs[k].w & ~0xF00;
                 if (D_80135E2C[k] != 2 || t != 0x7000) {
                     cur = k + 3;
                     ret = -2;
@@ -273,6 +273,6 @@ s16 Boxing_ModeSelect_8010F348(s16 arg0) {
     } while (ret < -1);
     func_801196E4(0);
     func_801209D8(0);
-    D_800BCED0 = sel;
+    D_800BCED0_modeSelectCursor = sel;
     return ret;
 }

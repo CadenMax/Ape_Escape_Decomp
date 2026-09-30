@@ -10,10 +10,10 @@ extern volatile s32 *D_801179F8;
 extern volatile s32 *D_801179FC;
 extern s32 D_8011799C;
 extern u8 D_801179D0[];
-extern void (*D_801176F4)(u8, u8 *);
-extern void (*D_801176F0)(u8, u8 *);
-extern u8 D_8011A6B0[];
-extern u8 D_8011A6A8[];
+extern void (*D_801176F4_cdReadyCallback)(u8, u8 *);
+extern void (*D_801176F0_cdSyncCallback)(u8, u8 *);
+extern u8 D_8011A6B0_cdReadyResult[];
+extern u8 D_8011A6A8_cdSyncResult[];
 extern s32 func_8010E5C0(void);
 
 s32 CD_getsector2_8010FB50(s32 addr, s32 size) {
@@ -52,13 +52,13 @@ void func_8010FC48(void) {
             break;
         }
         if (st & 4) {
-            if (D_801176F4 != 0) {
-                D_801176F4(*p1, D_8011A6B0);
+            if (D_801176F4_cdReadyCallback != 0) {
+                D_801176F4_cdReadyCallback(*p1, D_8011A6B0_cdReadyResult);
             }
         }
         if (st & 2) {
-            if (D_801176F0 != 0) {
-                D_801176F0(*p0, D_8011A6A8);
+            if (D_801176F0_cdSyncCallback != 0) {
+                D_801176F0_cdSyncCallback(*p0, D_8011A6A8_cdSyncResult);
             }
         }
     }

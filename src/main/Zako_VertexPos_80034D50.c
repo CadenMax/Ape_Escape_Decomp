@@ -24,20 +24,20 @@ extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Zako *, s32);
 extern void func_800300D0(Unk4810 *, s32, Vec3s *);
 
-s32 Zako_VertexPos_80034D50(s16 arg0, u16 arg1, u16 arg2, Vec3s *arg3) {
-    Zako *a;
-    Unk4810 *b;
+s32 Zako_VertexPos_80034D50(s16 slot, u16 mtxIdx, u16 vert, Vec3s *out) {
+    Zako *z;
+    Unk4810 *mtx;
 
-    a = &D_800E6A20_zako[arg0];
-    b = &D_800F4810[arg1];
-    if ((a == 0) || (((u32) a->flags.w >> 4) & 1) == 0) {
+    z = &D_800E6A20_zako[slot];
+    mtx = &D_800F4810[mtxIdx];
+    if ((z == 0) || (((u32) z->flags.w >> 4) & 1) == 0) {
         return 0;
     }
-    Matrix_FromDirXZ_80014824(&a->dir, a->boneMats);
-    Model_PoseBones_800157A0(a, 3);
-    func_800300D0(b, (s32) a->verts + (arg2 << 3), arg3);
-    arg3->unk0 += b->unk14;
-    arg3->unk2 += b->unk18;
-    arg3->unk4 += b->unk1C;
+    Matrix_FromDirXZ_80014824(&z->dir, z->boneMats);
+    Model_PoseBones_800157A0(z, 3);
+    func_800300D0(mtx, (s32) z->verts + (vert << 3), out);
+    out->unk0 += mtx->unk14;
+    out->unk2 += mtx->unk18;
+    out->unk4 += mtx->unk1C;
     return 1;
 }

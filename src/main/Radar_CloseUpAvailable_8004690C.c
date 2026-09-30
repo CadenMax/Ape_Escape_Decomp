@@ -12,7 +12,7 @@ extern s32 Game_PlayerInControl_8005DCA8(void);
 // text: "The Monkey Radar tracks down those pesky monkeys, Press L1 button for a
 // close-up view".
 s32 Radar_CloseUpAvailable_8004690C(void) {
-    s32 var_a0;
+    s32 ok;
 
     if ((u32) (D_800EC410_game.room - 0x58) < 0xBU) {
         return 0;
@@ -23,9 +23,9 @@ s32 Radar_CloseUpAvailable_8004690C(void) {
     if (Player_IsSwimming_80068BDC() != 0) {
         return 0;
     }
-    var_a0 = 0;
+    ok = 0;
     if (D_800EC392_heldGadget == 2) {
-        var_a0 = Game_PlayerInControl_8005DCA8() != 0;
+        ok = Game_PlayerInControl_8005DCA8() != 0;
     }
-    return var_a0;
+    return ok;
 }

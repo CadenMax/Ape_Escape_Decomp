@@ -22,39 +22,39 @@ extern void Model_RainbowColours_8001D4C8(s32 *, u16);
 extern void Model_DrawRainbow_8001D550(s32 *, s32 *, Zako *);
 extern void Zako_DrawModel_80051AC4(s32 *, s32 *, Zako *, s32);
 
-void Zako_Draw_80051C20(Zako *arg0) {
-    s32 var_a3;
-    s32 t;
-    u8 temp;
+void Zako_Draw_80051C20(Zako *z) {
+    s32 tint;
+    s32 phase;
+    u8 flash;
 
-    func_80030200((s32 *)&arg0->dir, (s32 *)&arg0->dir);
-    if (arg0->shadowSize > 0) {
-        Shadow_Draw_8001F624(&arg0->posX, Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->shadowSize, arg0->groundTilt);
+    func_80030200((s32 *)&z->dir, (s32 *)&z->dir);
+    if (z->shadowSize > 0) {
+        Shadow_Draw_8001F624(&z->posX, Zako_GetGroundY_80056C78(z, 0, 0, 0), z->shadowSize, z->groundTilt);
     }
-    Zako_CalcMatrix_800518CC(arg0);
-    Model_PoseBones_800157A0(arg0, 3);
-    if ((arg0->flags.w >> 0xD) & 1) {
-        Zako_UpdateAttachPoints_800516F8(arg0);
+    Zako_CalcMatrix_800518CC(z);
+    Model_PoseBones_800157A0(z, 3);
+    if ((z->flags.w >> 0xD) & 1) {
+        Zako_UpdateAttachPoints_800516F8(z);
     }
-    if (arg0->roomObj != 0xFFFF) {
-        Zako_UpdateRoomObj_80051760(arg0);
+    if (z->roomObj != 0xFFFF) {
+        Zako_UpdateRoomObj_80051760(z);
     }
-    Model_ProjectVerts_80016A80(arg0);
-    if ((arg0->flags.w >> 0x1A) & 1) {
-        Model_RainbowColours_8001D4C8(D_800E7DC0_projVerts, ((UnkSub *)arg0->model)->unk6);
-        Model_DrawRainbow_8001D550((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, arg0);
+    Model_ProjectVerts_80016A80(z);
+    if ((z->flags.w >> 0x1A) & 1) {
+        Model_RainbowColours_8001D4C8(D_800E7DC0_projVerts, ((UnkSub *)z->model)->unk6);
+        Model_DrawRainbow_8001D550((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, z);
         return;
     }
-    temp = arg0->hitFlash;
-    if (temp != 0) {
-        t = D_800EC410_game.frame % 5;
-        if (t >= 3) {
-            t = 5 - t;
+    flash = z->hitFlash;
+    if (flash != 0) {
+        phase = D_800EC410_game.frame % 5;
+        if (phase >= 3) {
+            phase = 5 - phase;
         }
-        var_a3 = (t * 255) / 2;
-        arg0->hitFlash = temp - 1;
+        tint = (phase * 255) / 2;
+        z->hitFlash = flash - 1;
     } else {
-        var_a3 = 0;
+        tint = 0;
     }
-    Zako_DrawModel_80051AC4((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, arg0, var_a3);
+    Zako_DrawModel_80051AC4((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, z, tint);
 }

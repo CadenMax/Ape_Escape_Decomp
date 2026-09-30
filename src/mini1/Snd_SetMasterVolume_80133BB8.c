@@ -6,7 +6,7 @@ typedef struct UnkEBB4 {
     s16 unk182;
 } UnkEBB4;
 
-extern UnkEBB4 *D_8017EBB4;
+extern UnkEBB4 *D_8017EBB4_spuRegs;
 
 void Snd_SetMasterVolume_80133BB8(s32 arg0, s32 arg1) {
     s32 x;
@@ -22,6 +22,6 @@ void Snd_SetMasterVolume_80133BB8(s32 arg0, s32 arg1) {
     } else {
         y = arg1 << 7;
     }
-    D_8017EBB4->unk180 = x;
-    D_8017EBB4->unk182 = y;
+    D_8017EBB4_spuRegs->unk180 = x;
+    D_8017EBB4_spuRegs->unk182 = y;
 }

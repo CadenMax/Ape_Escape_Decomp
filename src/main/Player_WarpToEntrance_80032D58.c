@@ -19,33 +19,33 @@ extern void Room_GetEntrance_80010C3C(s16 arg0, s16 arg1, Struct80010C3C *arg2);
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void func_80030200(SVECTOR *arg0, SVECTOR *arg1);
 
-s32 Player_WarpToEntrance_80032D58(s16 arg0, s16 arg1, s16 arg2) {
-    Struct80010C3C sp10;
-    SVECTOR sp38;
+s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance) {
+    Struct80010C3C info;
+    SVECTOR dir;
     s32 x;
     s32 z;
     s32 temp;
 
-    if (arg1 == 0x3D) {
-        arg2 = 0;
+    if (room == 0x3D) {
+        entrance = 0;
     }
-    Room_GetEntrance_80010C3C(arg1, arg2, &sp10);
-    x = sp10.unk0;
-    z = sp10.unk8;
+    Room_GetEntrance_80010C3C(room, entrance, &info);
+    x = info.unk0;
+    z = info.unk8;
     D_800EC2A0_player.posX = x;
     D_800EC2A0_player.rootTrans[0] = x;
     D_800EC2A0_player.posZ = z;
     D_800EC2A0_player.rootTrans[2] = z;
-    temp = Ground_GetHeight_80043420(x, sp10.unk4, z);
+    temp = Ground_GetHeight_80043420(x, info.unk4, z);
     D_800EC2A0_player.posY = temp;
     D_800EC2A0_player.rootTrans[1] = temp;
     D_800EC2A0_player.groundY = temp;
-    sp38.vx = arg0 * sp10.unk18;
-    sp38.vy = arg0 * sp10.unk1C;
-    sp38.vz = arg0 * sp10.unk20;
-    func_80030200(&sp38, &sp38);
-    D_800EC2A0_player.dir.vx = sp38.vx;
-    D_800EC2A0_player.dir.vy = sp38.vy;
-    D_800EC2A0_player.dir.vz = sp38.vz;
+    dir.vx = dirSign * info.unk18;
+    dir.vy = dirSign * info.unk1C;
+    dir.vz = dirSign * info.unk20;
+    func_80030200(&dir, &dir);
+    D_800EC2A0_player.dir.vx = dir.vx;
+    D_800EC2A0_player.dir.vy = dir.vy;
+    D_800EC2A0_player.dir.vz = dir.vz;
     return 0;
 }

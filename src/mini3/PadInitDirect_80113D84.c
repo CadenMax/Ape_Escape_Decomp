@@ -23,8 +23,8 @@ extern void *D_80118C0C;
 extern void *D_80118C10;
 extern void *D_80118C14;
 extern void *D_80118C24;
-extern Pad *D_80118C34;
-extern Pad D_8011CBA0[];
+extern Pad *D_80118C34_padPorts;
+extern Pad D_8011CBA0_padPortBufs[];
 extern u8 D_8011CB10[][0x23];
 extern u8 D_8011CB58[][0x23];
 extern void func_801143E4(void);
@@ -47,7 +47,7 @@ void PadInitDirect_80113D84(u8 *arg0, u8 *arg1) {
     D_80118C38 = 0;
     D_80118C4C = 0;
     func_801143E4();
-    D_80118C34 = D_8011CBA0;
+    D_80118C34_padPorts = D_8011CBA0_padPortBufs;
     D_80118C00 = func_80113F4C;
     D_80118C04 = func_80113EE4;
     D_80118C08 = func_80114050;
@@ -55,10 +55,10 @@ void PadInitDirect_80113D84(u8 *arg0, u8 *arg1) {
     D_80118C10 = func_80114388;
     D_80118C14 = func_801143C0;
     D_80118C24 = func_80114040;
-    func_801077E0(D_8011CBA0, 0x1E0);
-    D_8011CBA0[0].unk30 = arg0;
-    D_8011CBA0[1].unk30 = arg1;
-    p = D_8011CBA0;
+    func_801077E0(D_8011CBA0_padPortBufs, 0x1E0);
+    D_8011CBA0_padPortBufs[0].unk30 = arg0;
+    D_8011CBA0_padPortBufs[1].unk30 = arg1;
+    p = D_8011CBA0_padPortBufs;
     for (i = 0; i < 2; i++, p++) {
         p->unkC = 0;
         p->unk10 = p;

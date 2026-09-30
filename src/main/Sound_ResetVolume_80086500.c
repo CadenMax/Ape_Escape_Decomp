@@ -19,10 +19,10 @@ extern Unk800BF730 D_800BF730_sound;
 extern void Snd_SetBankSEVolume_800A2720(s16, s16);
 extern void Snd_SetSeqVolume_800A2508(s16, s16);
 
-s32 Sound_ResetVolume_80086500(s32 arg0) {
+s32 Sound_ResetVolume_80086500(s32 apply) {
     D_800BF730_sound.unkE = 0x4B;
     D_800BF730_sound.unk10 = 0x7F;
-    if (arg0 != 0) {
+    if (apply != 0) {
         if (D_800BF730_sound.unk0 >= 0) {
             Snd_SetBankSEVolume_800A2720(D_800BF730_sound.unk0, 0x7F);
         }

@@ -31,24 +31,24 @@ typedef struct Txt {
     u8 pad4[0x14];
 } Txt;
 
-extern u16 D_80135EA0[];
+extern u16 D_80135EA0_textures[];
 extern Spr D_8012EFDC[];
 extern Ent D_801473D0[];
 extern Buf D_801477A0[];
-extern u8 *D_800BCE4C;
-extern u8 *D_800BCE8C;
-extern u8 *D_800BCE90;
-extern s16 D_800BCE94;
-extern u16 D_800BCE16;
-extern u16 D_800BCDFC;
-extern s32 D_800BCE1C;
+extern u8 *D_800BCE4C_hudOt;
+extern u8 *D_800BCE8C_curOt;
+extern u8 *D_800BCE90_curOt2;
+extern s16 D_800BCE94_bufIdx;
+extern u16 D_800BCE16_sceneTimer;
+extern u16 D_800BCDFC_frameCount;
+extern s32 D_800BCE1C_padHeld;
 extern s16 D_800BCF46;
-extern u16 D_800BCE04;
-extern u32 D_800BCE88;
-extern Obj D_80146380;
+extern u16 D_800BCE04_gameFlags;
+extern u32 D_800BCE88_padPressed;
+extern Obj D_80146380_boxers;
 extern u8 D_8012F02C[];
-extern Txt D_8012F0D8;
-extern Txt D_8012F0F0;
+extern Txt D_8012F0D8_championText;
+extern Txt D_8012F0F0_championRecordText;
 
 extern void Boxing_InitCrowdNoise_80110490(void);
 extern void Boxing_InitConfetti_801042F8(void);
@@ -86,52 +86,52 @@ void Boxing_ChampionEnding_801164FC(s16 arg0) {
     Boxing_InitCrowdNoise_80110490();
     Boxing_InitConfetti_801042F8();
     for (i = 0; i < 4; i++) {
-        (&D_8012EFDC[0].unkC)[i * 10] = D_80135EA0[172];
-        D_8012EFDC[i].unkE = D_80135EA0[169];
-        func_8011C468(&buf[i], 0, 0, (s16)D_80135EA0[168] + (i & 1), 0);
+        (&D_8012EFDC[0].unkC)[i * 10] = D_80135EA0_textures[172];
+        D_8012EFDC[i].unkE = D_80135EA0_textures[169];
+        func_8011C468(&buf[i], 0, 0, (s16)D_80135EA0_textures[168] + (i & 1), 0);
     }
     for (j = 0; j < 2; j++) {
         func_80119B08(&D_801473D0[j], 0x10);
         func_80119B08(D_801477A0[j].a, 0x400);
         func_80119B08(D_801477A0[j].b, 0x400);
     }
-    D_800BCE4C = (u8 *)D_801473D0;
-    D_800BCE8C = D_801477A0[0].a;
-    D_800BCE90 = D_801477A0[0].b;
-    D_800BCE94 = 0;
-    D_800BCE16 = 0;
-    D_800BCDFC = 0;
-    D_800BCE1C = -1;
+    D_800BCE4C_hudOt = (u8 *)D_801473D0;
+    D_800BCE8C_curOt = D_801477A0[0].a;
+    D_800BCE90_curOt2 = D_801477A0[0].b;
+    D_800BCE94_bufIdx = 0;
+    D_800BCE16_sceneTimer = 0;
+    D_800BCDFC_frameCount = 0;
+    D_800BCE1C_padHeld = -1;
     func_801196E4(0);
     func_801209D8(0);
     func_8011964C(1);
-    Boxing_StartAnimScript_8010A3CC(&D_80146380, D_8012F02C);
+    Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers, D_8012F02C);
     D_800BCF46 = 1;
     Boxing_StartCameraOrbit_80110364(0x80);
-    x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380.unk3A2) / 2;
-    D_8012F0F0.unk2 = arg0 + 0x30;
+    x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers.unk3A2) / 2;
+    D_8012F0F0_championRecordText.unk2 = arg0 + 0x30;
     for (j = 0; j < 0x5DC; j++) {
-        func_8011C3C8(D_800BCE4C + 0x38, &D_8012EFDC[D_800BCE94 * 2 + 1]);
-        func_8011C3C8(D_800BCE4C + 0x38, &buf[D_800BCE94 * 2 + 1]);
-        func_8011C3C8(D_800BCE4C + 0x38, &D_8012EFDC[D_800BCE94 * 2]);
-        func_8011C3C8(D_800BCE4C + 0x38, &buf[D_800BCE94 * 2]);
-        Boxing_PrintText_80104BA4(&D_8012F0D8);
-        Boxing_PrintText_80104BA4(&D_8012F0F0);
-        Boxing_DrawNameplate_80103F14(D_800BCE4C + 0x38, x, 0x70, D_80146380.unk3A2);
+        func_8011C3C8(D_800BCE4C_hudOt + 0x38, &D_8012EFDC[D_800BCE94_bufIdx * 2 + 1]);
+        func_8011C3C8(D_800BCE4C_hudOt + 0x38, &buf[D_800BCE94_bufIdx * 2 + 1]);
+        func_8011C3C8(D_800BCE4C_hudOt + 0x38, &D_8012EFDC[D_800BCE94_bufIdx * 2]);
+        func_8011C3C8(D_800BCE4C_hudOt + 0x38, &buf[D_800BCE94_bufIdx * 2]);
+        Boxing_PrintText_80104BA4(&D_8012F0D8_championText);
+        Boxing_PrintText_80104BA4(&D_8012F0F0_championRecordText);
+        Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, x, 0x70, D_80146380_boxers.unk3A2);
         Boxing_BeginFrame_801135E8(1);
-        func_80119B08(D_800BCE8C, 0x400);
-        func_80119B08(D_800BCE90, 0x400);
+        func_80119B08(D_800BCE8C_curOt, 0x400);
+        func_80119B08(D_800BCE90_curOt2, 0x400);
         {
-            u16 f = D_800BCE04;
-            u16 a = D_800BCDFC;
-            u16 b = D_800BCE16;
+            u16 f = D_800BCE04_gameFlags;
+            u16 a = D_800BCDFC_frameCount;
+            u16 b = D_800BCE16_sceneTimer;
             f &= 0xDFFF;
-            D_800BCE04 = f;
-            D_800BCDFC = a + 1;
-            D_800BCE16 = b + 1;
-            D_800BCE04 = f & 0xDFDF;
+            D_800BCE04_gameFlags = f;
+            D_800BCDFC_frameCount = a + 1;
+            D_800BCE16_sceneTimer = b + 1;
+            D_800BCE04_gameFlags = f & 0xDFDF;
         }
-        Boxing_StepAnimScript_8010A02C(&D_80146380);
+        Boxing_StepAnimScript_8010A02C(&D_80146380_boxers);
         Boxing_UpdateParticles_80110394();
         Boxing_UpdateVibration_80113188();
         Boxing_UpdateCrowdNoise_8010D8FC();
@@ -139,11 +139,11 @@ void Boxing_ChampionEnding_801164FC(s16 arg0) {
         Boxing_DrawScene_801027E0(1, 4);
         func_80104D08(1);
         Boxing_DrawHud_80103A20(1);
-        func_8011C408(D_800BCE4C + 0x10, D_800BCE8C, D_800BCE8C + 0xBFC);
+        func_8011C408(D_800BCE4C_hudOt + 0x10, D_800BCE8C_curOt, D_800BCE8C_curOt + 0xBFC);
         if (j == 0x514) {
             Boxing_SetCrowdFade_8011057C(-4);
         }
-        if (D_800BCE88 & 0x800) {
+        if (D_800BCE88_padPressed & 0x800) {
             break;
         }
     }

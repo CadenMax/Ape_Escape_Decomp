@@ -19,19 +19,19 @@ extern Struct800E1240 D_800E1240_sndBanks[];
 extern Struct800E1930 *D_800E1930_sndBankHeader;
 extern SndSeq D_800F5B80_sndSeqs[];
 
-void Snd_PlaySeq_800A2BAC(s16 arg0) {
+void Snd_PlaySeq_800A2BAC(s16 seq) {
     SndSeq *p;
-    Struct800E1930 *ptr;
+    Struct800E1930 *hdr;
     u8 mode;
     s32 tmp;
 
     p = D_800F5B80_sndSeqs;
-    p = &p[arg0];
-    ptr = D_800E1240_sndBanks[p->bank].unk4;
-    D_800E1930_sndBankHeader = ptr;
+    p = &p[seq];
+    hdr = D_800E1240_sndBanks[p->bank].unk4;
+    D_800E1930_sndBankHeader = hdr;
     mode = p->loaded;
     if (mode == 1) {
-        if (ptr->unk10 != -1) {
+        if (hdr->unk10 != -1) {
             tmp = D_800E1240_sndBanks[p->bank].unk0;
             if (tmp == mode) {
                 p->playing = tmp;

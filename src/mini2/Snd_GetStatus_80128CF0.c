@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_8016F3F8[];
-extern SndCtl D_80170F00;
+extern SndSeq D_8016F3F8_sndSeqs[];
+extern SndCtl D_80170F00_sndCtl;
 
 s16 Snd_GetStatus_80128CF0(s16 ch) {
     SndSeq *p;
@@ -11,13 +11,13 @@ s16 Snd_GetStatus_80128CF0(s16 ch) {
     s32 t;
     s16 u;
 
-    p = D_8016F3F8;
+    p = D_8016F3F8_sndSeqs;
     p = &p[ch];
     r = p->playing;
     u = r;
     u |= p->paused << 1;
     r = u;
-    ctrl = &D_80170F00;
+    ctrl = &D_80170F00_sndCtl;
     if (p->fading) {
         t = u;
         if (p->fadeStop == 0) {

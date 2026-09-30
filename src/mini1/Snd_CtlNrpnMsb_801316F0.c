@@ -1,12 +1,12 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_8017EBB8[];
+extern SndSeq D_8017EBB8_sndSeqs[];
 
 void Snd_CtlNrpnMsb_801316F0(u8 arg0) {
     SndSeq *p;
 
-    p = D_8017EBB8;
+    p = D_8017EBB8_sndSeqs;
     p = &p[arg0];
     switch (p->data2) {
     case 20:

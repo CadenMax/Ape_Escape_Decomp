@@ -46,18 +46,18 @@ extern Unk800F4410 D_800F4410_gameHi;
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void RoomObj_LinkTrigger_8008BA60(Arg *, Node *, s32, s16);
 
-s32 RoomObj_RunLinks_8008B8D8(Arg *arg0, s16 arg1) {
+s32 RoomObj_RunLinks_8008B8D8(Arg *obj, s16 id) {
     s16 idx;
     s32 dist;
     Node *node;
 
-    idx = arg0->unk30;
+    idx = obj->unk30;
     if (idx < 0) {
         return 0;
     }
     {
-        dist = Vec_Length_80046638(D_800EC2A0_player.posX - arg0->unk0, D_800EC2A0_player.posY - arg0->unk2, D_800EC2A0_player.posZ - arg0->unk4);
-        arg0->unk18 &= ~0x100;
+        dist = Vec_Length_80046638(D_800EC2A0_player.posX - obj->unk0, D_800EC2A0_player.posY - obj->unk2, D_800EC2A0_player.posZ - obj->unk4);
+        obj->unk18 &= ~0x100;
         do {
             node = &D_800F4410_gameHi.unk220[idx];
             switch (node->unk0) {
@@ -69,7 +69,7 @@ s32 RoomObj_RunLinks_8008B8D8(Arg *arg0, s16 arg1) {
             case 7:
                 break;
             case 3:
-                RoomObj_LinkTrigger_8008BA60(arg0, node, dist, arg1);
+                RoomObj_LinkTrigger_8008BA60(obj, node, dist, id);
                 break;
             case 5:
                 if (node->unk2 == 0x50 && node->unk4 >= 0 && node->unk6 >= 0) {

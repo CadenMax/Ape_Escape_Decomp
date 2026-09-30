@@ -5,7 +5,7 @@ typedef struct {
     s16 x, y, w, h;
 } RECT;
 
-extern u16 D_800BCE2E;
+extern u16 D_800BCE2E_textClut;
 extern void func_80125560(RECT *, s32, s32);
 extern void func_801251F4(s32);
 extern void func_80128098(Sprt *);
@@ -43,6 +43,6 @@ done:
         s->v0 = y;
         s->w = n * 8;
         s->h = 8;
-        s->clut = D_800BCE2E;
+        s->clut = D_800BCE2E_textClut;
     }
 }

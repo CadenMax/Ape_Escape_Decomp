@@ -5,14 +5,14 @@ typedef struct Block {
     s32 size;
 } Block;
 
-extern Block *D_800BCF08;
-extern u8 *D_800BCF0C;
+extern Block *D_800BCF08_heapHead;
+extern u8 *D_800BCF0C_heapEnd;
 typedef struct {
     s16 flag;
     s16 pad[5];
 } Panic;
 
-extern s16 D_801FFFFF __attribute__((section(".data")));
+extern s16 D_801FFFFF_heapPanic __attribute__((section(".data")));
 
 static inline void *heap_alloc(s32 size) {
     Block *cur;
@@ -21,13 +21,13 @@ static inline void *heap_alloc(s32 size) {
     u8 *limit;
 
     size = (size + 0xB) & ~3;
-    cur = D_800BCF08;
+    cur = D_800BCF08_heapHead;
     do {
         next = cur->next;
         blk = (Block *)((u8 *)cur + cur->size);
         limit = (u8 *)next;
         if (next == 0) {
-            limit = D_800BCF0C;
+            limit = D_800BCF0C_heapEnd;
         }
         if (!(limit - (u8 *)blk < size)) {
             blk->next = next;
@@ -65,7 +65,7 @@ u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
     } else {
         buf = heap_alloc(size);
         if (buf == 0) {
-            D_801FFFFF = 0;
+            D_801FFFFF_heapPanic = 0;
         }
     }
     in = src + 8;
@@ -100,7 +100,7 @@ u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
                     len |= *in++ << 8;
                 }
                 l1 = len + 1; if (size < count.i + l1) {
-                    D_801FFFFF = 0;
+                    D_801FFFFF_heapPanic = 0;
                 }
                 while (len >= 0) {
                     u8 c;

@@ -7,8 +7,8 @@ typedef struct Slot {
     s16 unk6;
 } Slot;
 
-extern s16 D_8012EDF8[];
-extern Slot D_80147770[];
+extern s16 D_8012EDF8_strengthTable[];
+extern Slot D_80147770_ladder[];
 extern s32 Boxing_Rand_80111D38(void);
 
 void Boxing_BuildLadder_80117648(s16 arg0) {
@@ -22,7 +22,7 @@ void Boxing_BuildLadder_80117648(s16 arg0) {
     Slot *p;
 
     for (i = 0; i < 20; i++) {
-        k = 0x100 - (D_8012EDF8[i] << 8) / 6;
+        k = 0x100 - (D_8012EDF8_strengthTable[i] << 8) / 6;
         ids[i] = i;
         r = Boxing_Rand_80111D38();
         r2 = Boxing_Rand_80111D38();
@@ -45,7 +45,7 @@ void Boxing_BuildLadder_80117648(s16 arg0) {
         if (ids[k] == arg0) {
             k -= (k != 0) ? 1 : -1;
         }
-        D_80147770[i].unk0 = ids[k];
+        D_80147770_ladder[i].unk0 = ids[k];
     }
     for (i = 0; i < 5; i++) {
         r = Boxing_Rand_80111D38();
@@ -58,7 +58,7 @@ void Boxing_BuildLadder_80117648(s16 arg0) {
         if (k >= 10) {
             k = 9;
         }
-        p = &D_80147770[i];
+        p = &D_80147770_ladder[i];
         p->unk2 = k;
         x = (k * (i + 4)) / 10 + (Boxing_Rand_80111D38() & 3) - 2;
         if (x < 0) {
@@ -79,8 +79,8 @@ void Boxing_BuildLadder_80117648(s16 arg0) {
         }
         p->unk4 = k;
     }
-    D_80147770[5].unk0 = arg0;
-    D_80147770[5].unk2 = 0;
-    D_80147770[5].unk4 = 0;
-    D_80147770[5].unk6 = 0;
+    D_80147770_ladder[5].unk0 = arg0;
+    D_80147770_ladder[5].unk2 = 0;
+    D_80147770_ladder[5].unk4 = 0;
+    D_80147770_ladder[5].unk6 = 0;
 }

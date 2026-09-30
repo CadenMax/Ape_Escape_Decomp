@@ -19,15 +19,15 @@ typedef struct StructF3F4 {
     /* 0x18E */ s16 unk18E;
 } StructF3F4;
 
-extern SndSeq D_8016F3F8[];
-extern SndVoice D_8016E370[];
-extern StructF3F4 *D_8016F3F4;
+extern SndSeq D_8016F3F8_sndSeqs[];
+extern SndVoice D_8016E370_sndVoices[];
+extern StructF3F4 *D_8016F3F4_spuRegs;
 
 extern s32 Snd_WaitTickIdle_80127024(void);
 extern void Snd_SpinDelay_80123490(s32);
 
 void Snd_StopSE_80128F40(s16 arg0) {
-    SndSeq *p = D_8016F3F8;
+    SndSeq *p = D_8016F3F8_sndSeqs;
     SndVoice *e;
     u8 i;
 
@@ -51,18 +51,18 @@ void Snd_StopSE_80128F40(s16 arg0) {
         p->loopJump = 0;
     }
     for (i = 0; i < 0x18; i++) {
-        e = &D_8016E370[i];
+        e = &D_8016E370_sndVoices[i];
         if (e->isSE != 0 && (e->seq == arg0 || e->seq == (arg0 & 0x7FFF))) {
             if (arg0 & 0x8000) {
-                D_8016F3F4->unk0[i].unk8 = 0;
-                D_8016F3F4->unk0[i].unkA = 0;
+                D_8016F3F4_spuRegs->unk0[i].unk8 = 0;
+                D_8016F3F4_spuRegs->unk0[i].unkA = 0;
                 e->active = 0;
             }
             e->released = 1;
             if (i < 0x10) {
-                D_8016F3F4->unk18C = 1 << i;
+                D_8016F3F4_spuRegs->unk18C = 1 << i;
             } else {
-                D_8016F3F4->unk18E = 1 << (i - 0x10);
+                D_8016F3F4_spuRegs->unk18E = 1 << (i - 0x10);
             }
             Snd_SpinDelay_80123490(2);
         }

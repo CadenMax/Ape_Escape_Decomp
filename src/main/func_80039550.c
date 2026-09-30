@@ -20,8 +20,8 @@ typedef struct {
 extern StructB4DD4 *D_800B4DD4_monkeyHeader;
 
 // Returns animTable of monkey 0 +0xC8/+0xCA and D_800EC410_game.monkeyData + header +0x20; no callers in main.
-void func_80039550(s32 *arg0, u16 *arg1, u16 *arg2) {
+void func_80039550(s32 *outData, u16 *arg1, u16 *arg2) {
     *arg1 = ((StructE55C0_16C *)D_800E55C0_monkeys[0].animTable)->unkC8;
     *arg2 = ((StructE55C0_16C *)D_800E55C0_monkeys[0].animTable)->unkCA;
-    *arg0 = D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->unk20;
+    *outData = D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->unk20;
 }

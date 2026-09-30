@@ -74,23 +74,23 @@ typedef struct {
     /* 0x788 */ u8 pad788[0x828 - 0x788];
 } Plr;
 
-extern Plr D_80146380[];
-extern Plr D_80146BA8;
-extern s16 D_8012E354[];
+extern Plr D_80146380_boxers[];
+extern Plr D_80146BA8_boxer2;
+extern s16 D_8012E354_sinTable[];
 extern u16 D_8012CD78[];
 extern u16 D_8012CD88[];
 extern u16 D_8012CD98[];
 
-extern u16 D_800BCE04;
-extern s16 D_800BCE06;
-extern s16 D_800BCE28;
-extern s16 D_800BCE2A;
-extern s16 D_800BCE68[2];
-extern s16 D_800BCE6C[2];
-extern s16 D_800BCE70[2];
-extern s16 D_800BCE74[2];
+extern u16 D_800BCE04_gameFlags;
+extern s16 D_800BCE06_playerFlags;
+extern s16 D_800BCE28_downTimer;
+extern s16 D_800BCE2A_downCount;
+extern s16 D_800BCE68_leftStickX[2];
+extern s16 D_800BCE6C_leftStickY[2];
+extern s16 D_800BCE70_rightStickX[2];
+extern s16 D_800BCE74_rightStickY[2];
 extern s16 D_800BCEB4;
-extern s16 D_800BCEC0;
+extern s16 D_800BCEC0_scoreBalance;
 
 extern void Boxing_CpuControl_80112378(Plr *);
 extern void Boxing_UpdateBoxer_80108468(Plr *);
@@ -137,14 +137,14 @@ void Boxing_UpdateBoxers_80108668(void) {
         D_800BCEB4--;
     }
     {
-    Plr *p0 = &D_80146380[0];
-    if (D_800BCE06 & 0x4000) {
+    Plr *p0 = &D_80146380_boxers[0];
+    if (D_800BCE06_playerFlags & 0x4000) {
         s32 k0, k1, k2, k3;
         idx = p0->unk786;
-        k0 = (D_8012E354[0x120] * D_800BCE68[idx] + D_8012E354[0x20] * D_800BCE6C[idx]) / 1024;
-        k1 = (D_8012E354[0x120] * D_800BCE6C[idx] - D_8012E354[0x20] * D_800BCE68[idx]) / 1024;
-        k2 = (D_8012E354[0xE0] * D_800BCE70[idx] + D_8012E354[0x3E0] * D_800BCE74[idx]) / 1024;
-        k3 = (D_8012E354[0xE0] * D_800BCE74[idx] - D_8012E354[0x3E0] * D_800BCE70[idx]) / 1024;
+        k0 = (D_8012E354_sinTable[0x120] * D_800BCE68_leftStickX[idx] + D_8012E354_sinTable[0x20] * D_800BCE6C_leftStickY[idx]) / 1024;
+        k1 = (D_8012E354_sinTable[0x120] * D_800BCE6C_leftStickY[idx] - D_8012E354_sinTable[0x20] * D_800BCE68_leftStickX[idx]) / 1024;
+        k2 = (D_8012E354_sinTable[0xE0] * D_800BCE70_rightStickX[idx] + D_8012E354_sinTable[0x3E0] * D_800BCE74_rightStickY[idx]) / 1024;
+        k3 = (D_8012E354_sinTable[0xE0] * D_800BCE74_rightStickY[idx] - D_8012E354_sinTable[0x3E0] * D_800BCE70_rightStickX[idx]) / 1024;
         p0->unk770 = k0;
         p0->unk772 = -k1;
         p0->unk774 = k2;
@@ -155,13 +155,13 @@ void Boxing_UpdateBoxers_80108668(void) {
     Boxing_UpdateBoxer_80108468(p0);
     }
     {
-    Plr *p1 = &D_80146BA8;
-    if (D_800BCE06 & 0x8000) {
+    Plr *p1 = &D_80146BA8_boxer2;
+    if (D_800BCE06_playerFlags & 0x8000) {
         s32 k0, k1, k2, k3;
-        k0 = (D_8012E354[0x120] * D_800BCE68[1] + D_8012E354[0x20] * D_800BCE6C[1]) / 1024;
-        k1 = (D_8012E354[0x120] * D_800BCE6C[1] - D_8012E354[0x20] * D_800BCE68[1]) / 1024;
-        k2 = (D_8012E354[0xE0] * D_800BCE70[1] + D_8012E354[0x3E0] * D_800BCE74[1]) / 1024;
-        k3 = (D_8012E354[0xE0] * D_800BCE74[1] - D_8012E354[0x3E0] * D_800BCE70[1]) / 1024;
+        k0 = (D_8012E354_sinTable[0x120] * D_800BCE68_leftStickX[1] + D_8012E354_sinTable[0x20] * D_800BCE6C_leftStickY[1]) / 1024;
+        k1 = (D_8012E354_sinTable[0x120] * D_800BCE6C_leftStickY[1] - D_8012E354_sinTable[0x20] * D_800BCE68_leftStickX[1]) / 1024;
+        k2 = (D_8012E354_sinTable[0xE0] * D_800BCE70_rightStickX[1] + D_8012E354_sinTable[0x3E0] * D_800BCE74_rightStickY[1]) / 1024;
+        k3 = (D_8012E354_sinTable[0xE0] * D_800BCE74_rightStickY[1] - D_8012E354_sinTable[0x3E0] * D_800BCE70_rightStickX[1]) / 1024;
         p1->unk770 = k0;
         p1->unk772 = -k1;
         p1->unk774 = k2;
@@ -172,37 +172,37 @@ void Boxing_UpdateBoxers_80108668(void) {
     Boxing_UpdateBoxer_80108468(p1);
     }
 
-    if (D_800BCE2A != 0) {
-        D_800BCE2A--;
-        if ((D_800BCE2A & 0xFF) == 0) {
-            D_800BCE2A = 0;
+    if (D_800BCE2A_downCount != 0) {
+        D_800BCE2A_downCount--;
+        if ((D_800BCE2A_downCount & 0xFF) == 0) {
+            D_800BCE2A_downCount = 0;
         }
     }
-    if (D_800BCE04 & 0xC0) {
-        if (D_800BCE28 != 0) {
-            D_800BCE28--;
+    if (D_800BCE04_gameFlags & 0xC0) {
+        if (D_800BCE28_downTimer != 0) {
+            D_800BCE28_downTimer--;
         }
     } else {
-        D_800BCE2A = 0;
-        D_800BCE28 = 0;
+        D_800BCE2A_downCount = 0;
+        D_800BCE28_downTimer = 0;
     }
-    if ((D_800BCE04 & 0xD20) == 0x20) {
-        c = D_800BCE28;
+    if ((D_800BCE04_gameFlags & 0xD20) == 0x20) {
+        c = D_800BCE28_downTimer;
         if (c >= 0) {
             if (c < 0x1C2) {
                 if ((s16)(c % 50) == 0x31) {
                     m = (Boxing_Rand_80111D38() & 0x1FF) + 0xB00;
                     Boxing_PlaySEPan_801120A0(D_8012CD78[Boxing_Rand_80111D38() & 7] + 0x10, 0x1000, 0x1000, m);
-                    D_800BCE2A = ((0x1C2 - D_800BCE28) / 50 << 8) + 0x32;
+                    D_800BCE2A_downCount = ((0x1C2 - D_800BCE28_downTimer) / 50 << 8) + 0x32;
                 }
             }
         }
     }
 
-    if ((D_800BCE04 & 0x500) != 0x100 && !(D_800BCE04 & 0x800)) {
+    if ((D_800BCE04_gameFlags & 0x500) != 0x100 && !(D_800BCE04_gameFlags & 0x800)) {
         {
-        Plr *p = &D_80146380[0];
-        Plr *q = &D_80146380[1];
+        Plr *p = &D_80146380_boxers[0];
+        Plr *q = &D_80146380_boxers[1];
         for (i = 0; i < 2; i++) {
             a = &p->seg[i + 1];
             for (j = 0; j < 2; j++) {
@@ -283,7 +283,7 @@ void Boxing_UpdateBoxers_80108668(void) {
         }
         }
         {
-        Plr *p = &D_80146380[0];
+        Plr *p = &D_80146380_boxers[0];
         if (p[0].unk40[0] != 0) {
             p[0].unk40[0]--;
         }
@@ -301,8 +301,8 @@ void Boxing_UpdateBoxers_80108668(void) {
         {
         Seg *sg;
         for (i = 0; i < 2; i++) {
-            Plr *p = &D_80146380[i];
-            Plr *q = &D_80146380[i ^ 1];
+            Plr *p = &D_80146380_boxers[i];
+            Plr *q = &D_80146380_boxers[i ^ 1];
             for (j = 0; j < 2; j++) {
                 sg = &p->seg[j + 1];
                 if (Boxing_Length3_801109D0(q->seg[0].a.vx - sg->a.vx, q->seg[0].a.vy - sg->a.vy, q->seg[0].a.vz - sg->a.vz) < 0x26) {
@@ -383,21 +383,21 @@ void Boxing_UpdateBoxers_80108668(void) {
                         s32 r;
                         s32 t;
                         c = g / 256 + 1;
-                        if ((D_800BCE06 >> i) & 0x4000) {
+                        if ((D_800BCE06_playerFlags >> i) & 0x4000) {
                             c += c >> 2;
                         }
                         if (i == 0) {
-                            D_800BCEC0 += c;
-                            if (D_800BCEC0 > 0x4000) {
-                                D_800BCEC0 = 0x4000;
+                            D_800BCEC0_scoreBalance += c;
+                            if (D_800BCEC0_scoreBalance > 0x4000) {
+                                D_800BCEC0_scoreBalance = 0x4000;
                             }
                         } else {
-                            D_800BCEC0 -= c;
-                            if (D_800BCEC0 < -0x4000) {
-                                D_800BCEC0 = -0x4000;
+                            D_800BCEC0_scoreBalance -= c;
+                            if (D_800BCEC0_scoreBalance < -0x4000) {
+                                D_800BCEC0_scoreBalance = -0x4000;
                             }
                         }
-                        if (D_800BCE04 & 0x10) {
+                        if (D_800BCE04_gameFlags & 0x10) {
                             Boxing_CountTrainingHit_80110650(g);
                         }
                         q->unk48++;
@@ -406,7 +406,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             q->unk4C -= g * 2;
                             q->unk32A += h * 16;
                         }
-                        if (!(D_800BCE04 & 0x200)) {
+                        if (!(D_800BCE04_gameFlags & 0x200)) {
                             if (q->unk50 < 0) {
                                 q->unk50 = 0;
                             }
@@ -420,7 +420,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             s16 an;
 
                             q->unk328 = 0x226;
-                            D_800BCE28 = 0x226;
+                            D_800BCE28_downTimer = 0x226;
                             do { do { do { do { r = g - h; } while (0); } while (0); } while (0); } while (0);
                             t = (u16)q->unk32A;
                             do { do { do { do { do { do { r *= 8; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
@@ -433,14 +433,14 @@ void Boxing_UpdateBoxers_80108668(void) {
                             q->unk32E = r + 1;
                             t = q->unk32A / 1024 + 0x50;
                             if (i == 0) {
-                                D_800BCEC0 += t;
-                                if (D_800BCEC0 > 0x4000) {
-                                    D_800BCEC0 = 0x4000;
+                                D_800BCEC0_scoreBalance += t;
+                                if (D_800BCEC0_scoreBalance > 0x4000) {
+                                    D_800BCEC0_scoreBalance = 0x4000;
                                 }
                             } else {
-                                D_800BCEC0 -= t;
-                                if (D_800BCEC0 < -0x4000) {
-                                    D_800BCEC0 = -0x4000;
+                                D_800BCEC0_scoreBalance -= t;
+                                if (D_800BCEC0_scoreBalance < -0x4000) {
+                                    D_800BCEC0_scoreBalance = -0x4000;
                                 }
                             }
                             if (q->unk36A * 2 < 0x6000) {
@@ -467,12 +467,12 @@ void Boxing_UpdateBoxers_80108668(void) {
                             }
                             q->unk368 = (s16)m * c / 2;
                             an = (q->unk362 >> 2) + (s16)((Boxing_Rand_80111D38() & 0x7F) + 0xC0);
-                            q->unk342 = q->unk33A * 3 / 4 + D_8012E354[an & 0x3FF] / 32;
-                            q->unk346 = q->unk33E * 3 / 4 + D_8012E354[(an + 0x100) & 0x3FF] / 32;
+                            q->unk342 = q->unk33A * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
+                            q->unk346 = q->unk33E * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
                             q->unk344 = ((-0xAF0 - (Boxing_Rand_80111D38() & 0x1FF)) * c) / 256;
                             an = (q->unk362 >> 2) - (s16)((Boxing_Rand_80111D38() & 0x7F) + 0xC0);
-                            q->unk34A = q->unk33A * 3 / 4 + D_8012E354[an & 0x3FF] / 32;
-                            q->unk34E = q->unk33E * 3 / 4 + D_8012E354[(an + 0x100) & 0x3FF] / 32;
+                            q->unk34A = q->unk33A * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
+                            q->unk34E = q->unk33E * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
                             q->unk34C = ((-0xAF0 - (Boxing_Rand_80111D38() & 0x1FF)) * c) / 256;
                             q->unk364 = -(c * 4000) / 256;
                             q->unk366 = -(c * 4400) / 256;
@@ -481,15 +481,15 @@ void Boxing_UpdateBoxers_80108668(void) {
                                 an = (q->unk362 >> 2) - rr;
                             }
                             e = c + 4;
-                            q->unk352 = D_8012E354[an & 0x3FF] * e / 256;
-                            q->unk356 = D_8012E354[(an + 0x100) & 0x3FF] * e / 256;
+                            q->unk352 = D_8012E354_sinTable[an & 0x3FF] * e / 256;
+                            q->unk356 = D_8012E354_sinTable[(an + 0x100) & 0x3FF] * e / 256;
                             q->unk354 = ((-0xAF0 - (Boxing_Rand_80111D38() & 0xFF)) * c) / 256;
                             {
                                 s32 rr = (Boxing_Rand_80111D38() & 0x7F) + 0x140;
                                 an = (q->unk362 >> 2) + rr;
                             }
-                            q->unk35A = D_8012E354[an & 0x3FF] * e / 256;
-                            q->unk35E = D_8012E354[(an + 0x100) & 0x3FF] * e / 256;
+                            q->unk35A = D_8012E354_sinTable[an & 0x3FF] * e / 256;
+                            q->unk35E = D_8012E354_sinTable[(an + 0x100) & 0x3FF] * e / 256;
                             q->unk35C = ((-0xAF0 - (Boxing_Rand_80111D38() & 0xFF)) * c) / 256;
                             {
                                 s32 x1 = g * 2 + 0x400;
@@ -522,7 +522,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                         }
                         if (g > 0x400) {
                             Boxing_PlaySEPan_801120A0(6, (g - 0x400) << 2, (g - 0x400) << 2, 0x1000);
-                            if (!(D_800BCE04 & 0x10)) {
+                            if (!(D_800BCE04_gameFlags & 0x10)) {
                                 f = Boxing_Rand_80111D38() & 0x3FF;
                                 f += 0xE00;
                                 Boxing_PlaySEPan_801120A0(D_8012CD98[Boxing_Rand_80111D38() & 7] + 0x10, ((g - 0x400) << 2) + 0x800, ((g - 0x400) << 2) + 0x800, f);
@@ -539,10 +539,10 @@ void Boxing_UpdateBoxers_80108668(void) {
     }
 
     for (i = 0; i < 2; i++) {
-        Plr *p = &D_80146380[i];
+        Plr *p = &D_80146380_boxers[i];
         inc = 0;
-        if (!(D_800BCE04 & 0x800)) {
-            if (D_800BCE04 & 0x1C0) {
+        if (!(D_800BCE04_gameFlags & 0x800)) {
+            if (D_800BCE04_gameFlags & 0x1C0) {
                 c = 0x4000 - p->unk50;
                 if (c > 0) {
                     j = c - 0x2800;
@@ -591,18 +591,18 @@ void Boxing_UpdateBoxers_80108668(void) {
                 }
             }
             if (p->unk328 != 0) {
-                if ((D_800BCE04 & 0xF00) == 0x200) {
+                if ((D_800BCE04_gameFlags & 0xF00) == 0x200) {
                     p->unk328--;
                     if (p->unk328 == 0) {
-                        D_800BCE2A = 0x932;
-                        D_800BCE04 |= 0x4000 << i;
+                        D_800BCE2A_downCount = 0x932;
+                        D_800BCE04_gameFlags |= 0x4000 << i;
                         p->unk328 = -1;
                         p->unk0 |= 0x10;
                     }
                 }
-                D_800BCE04 |= 0x40 << i;
+                D_800BCE04_gameFlags |= 0x40 << i;
             } else {
-                D_800BCE04 &= ~(0x40 << i);
+                D_800BCE04_gameFlags &= ~(0x40 << i);
             }
         }
     }

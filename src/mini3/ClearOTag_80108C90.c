@@ -30,18 +30,18 @@ typedef struct {
     u8 debug;
 } GEnv;
 
-extern GEnv D_80116448;
-extern GpuCw *D_80116440;
-extern s32 (*D_80116444)(char *, ...);
-extern char D_801003E4[];
-extern char D_801003FC[];
+extern GEnv D_80116448_gpuEnv;
+extern GpuCw *D_80116440_gpuJtbPtr;
+extern s32 (*D_80116444_gpuPrintf)(char *, ...);
+extern char D_801003E4_clearOTagFmt[];
+extern char D_801003FC_clearOTagRFmt[];
 extern u32 D_80116508;
 extern u32 D_801164F4;
 
 u32 *ClearOTag_80108C90(u32 *ot, s32 n) {
     u32 *t;
-    if (D_80116448.debug >= 2) {
-        D_80116444(D_801003E4, ot, n);
+    if (D_80116448_gpuEnv.debug >= 2) {
+        D_80116444_gpuPrintf(D_801003E4_clearOTagFmt, ot, n);
     }
     while (--n) {
         ((PTag *)ot)->len = 0;
@@ -56,10 +56,10 @@ u32 *ClearOTag_80108C90(u32 *ot, s32 n) {
 
 u32 *func_80108D58(u32 *ot, s32 n) {
     u32 *t;
-    if (D_80116448.debug >= 2) {
-        D_80116444(D_801003FC, ot, n);
+    if (D_80116448_gpuEnv.debug >= 2) {
+        D_80116444_gpuPrintf(D_801003FC_clearOTagRFmt, ot, n);
     }
-    D_80116440->otc(ot, n);
+    D_80116440_gpuJtbPtr->otc(ot, n);
     t = &D_80116508;
     *t = ((u32)&D_801164F4 & 0xFFFFFF) | 0x04000000;
     *ot = (u32)t & 0xFFFFFF;
@@ -68,6 +68,6 @@ u32 *func_80108D58(u32 *ot, s32 n) {
 
 void func_80108E04(u32 *p) {
     s32 len = ((PTag *)p)->len;
-    D_80116440->reset(0);
-    D_80116440->cwb(p + 1, len);
+    D_80116440_gpuJtbPtr->reset(0);
+    D_80116440_gpuJtbPtr->cwb(p + 1, len);
 }

@@ -10,7 +10,7 @@ typedef struct {
     u8 padE[0x12];
 } Entry;
 
-extern u16 D_800BCE04;
+extern u16 D_800BCE04_gameFlags;
 extern Entry func_8012EB84[];
 
 typedef struct {
@@ -24,7 +24,7 @@ typedef struct {
 
 void Boxing_InitCpuParams_8011311C(Obj *o, s32 arg1) {
     s16 i;
-    if (D_800BCE04 & 0x200) {
+    if (D_800BCE04_gameFlags & 0x200) {
         i = *(s16 *)0x80135E2A;
     } else {
         i = (arg1 & 1) + 1;

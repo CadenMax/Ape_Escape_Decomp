@@ -25,7 +25,7 @@ extern void func_800286EC(s32 arg0);
 
 // // Room_Enter (levelHeader unk2A set): StoreImages the rect and LoadImages 7 copies faded toward the header's colour (bytes 0x24-0x27) in 1/8 steps at x 0x240+, keeping the rect in D_800B9990_fadeTexRects[idx]; Room_DrawFadeTextures draws them.
 void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
-    Rect8 sp10;
+    Rect8 dstRect;
     u16 *src;
     u16 *dst;
     s32 i;
@@ -42,7 +42,7 @@ void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
     s32 cg;
     s32 cb;
 
-    sp10 = D_800A5AE0;
+    dstRect = D_800A5AE0;
     src = Mem_Smalloc_8008C17C(0x1000);
     dst = Mem_Smalloc_8008C17C(0x1000);
     func_800289F8(rect, src);
@@ -51,7 +51,7 @@ void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
     cb = col.b;
     D_800B9990_fadeTexRects[idx] = *rect;
     func_800286EC(0);
-    func_80028998(&sp10, src);
+    func_80028998(&dstRect, src);
 
     for (i = 1; i < 8; i++) {
         for (j = 0; j < rect->w * rect->h; j++) {
@@ -74,9 +74,9 @@ void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
             }
             dst[j] = (a << 15) | ((nb & 0xF8) << 7) | ((ng & 0xF8) << 2) | (((u32) nr & 0xF8) >> 3);
         }
-        sp10.x = (i % 4) * 16 + 0x240;
-        sp10.y = (i / 4) * 128 + 0x100;
-        func_80028998(&sp10, dst);
+        dstRect.x = (i % 4) * 16 + 0x240;
+        dstRect.y = (i / 4) * 128 + 0x100;
+        func_80028998(&dstRect, dst);
         func_800286EC(0);
     }
     Mem_Sfree_8008C144(src);

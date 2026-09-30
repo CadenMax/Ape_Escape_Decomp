@@ -947,8 +947,8 @@ typedef struct {
 } Blk88;
 
 extern s16 D_800BCEB4;
-extern u16 D_800BCE04;
-extern u16 D_800BCDFC;
+extern u16 D_800BCE04_gameFlags;
+extern u16 D_800BCDFC_frameCount;
 extern s16 D_80100020[];
 extern Blk88 D_8012CCF0;
 extern s16 Boxing_Atan2_80110B90(s16, s16);
@@ -1046,7 +1046,7 @@ void Boxing_UpdateBoxerControl_801067FC(Obj *o) {
         do { do { do { do { i += 2; } while (0); } while (0); } while (0); } while (0);
     } while (i < 8);
     o->unk39E = (o->unk39E + 1) & 7;
-    if (D_800BCE04 & 0xDC0) {
+    if (D_800BCE04_gameFlags & 0xDC0) {
         y1 = 0;
         x1 = 0;
         y2 = 0;
@@ -1377,7 +1377,7 @@ void Boxing_UpdateBoxerControl_801067FC(Obj *o) {
     o->unk28C += v * 8;
     v = o->unk326 - 0x32;
     if (v >= 0) {
-        if (D_800BCDFC & 1) {
+        if (D_800BCDFC_frameCount & 1) {
             o->unk236 += v * 2;
         } else {
             o->unk236 -= v * 2;

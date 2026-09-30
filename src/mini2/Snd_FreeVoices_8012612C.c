@@ -7,10 +7,10 @@ typedef struct {
     /* 0x0E */ u8 padE[2];
 } Unk8016F3F4;
 
-extern SndSeq D_8016F3F8[];
-extern u16 D_8016E370[][51];
-extern Unk8016F3F4 *D_8016F3F4;
-extern SndCtl D_80170F00;
+extern SndSeq D_8016F3F8_sndSeqs[];
+extern u16 D_8016E370_sndVoices[][51];
+extern Unk8016F3F4 *D_8016F3F4_spuRegs;
+extern SndCtl D_80170F00_sndCtl;
 
 void Snd_FreeVoices_8012612C(void) {
     SndCtl *g;
@@ -19,13 +19,13 @@ void Snd_FreeVoices_8012612C(void) {
     u16 i;
     u16 j;
 
-    g = &D_80170F00;
-    p = D_8016F3F8;
+    g = &D_80170F00_sndCtl;
+    p = D_8016F3F8_sndSeqs;
     for (i = 0; i < 0x18; i++, p++) {
         if (p->seDone == 1) {
             if (p->seActive == p->seDone) {
                 for (j = 0; j < 0x18; j++) {
-                    if (D_8016E370[j][3] == i) {
+                    if (D_8016E370_sndVoices[j][3] == i) {
                         goto next;
                     }
                 }
@@ -46,26 +46,26 @@ void Snd_FreeVoices_8012612C(void) {
     }
 
     for (i = 0; i < 0x18; i++) {
-        e = D_8016F3F4 + i;
+        e = D_8016F3F4_spuRegs + i;
         if ((e->unkC & 0x7FFF) < 0x10) {
-            if (D_8016E370[i][4] == 1) {
-                if (D_8016E370[i][0xD] != 0) {
+            if (D_8016E370_sndVoices[i][4] == 1) {
+                if (D_8016E370_sndVoices[i][0xD] != 0) {
                     g->seVoices -= (g->seVoices != 0);
                 }
                 for (j = 0; j < 0x18; j++) {
-                    if ((D_8016E370[i][5] < D_8016E370[j][5]) && (D_8016E370[j][5] != 0xFFFF)) {
-                        D_8016E370[j][5] = D_8016E370[j][5] - 1;
+                    if ((D_8016E370_sndVoices[i][5] < D_8016E370_sndVoices[j][5]) && (D_8016E370_sndVoices[j][5] != 0xFFFF)) {
+                        D_8016E370_sndVoices[j][5] = D_8016E370_sndVoices[j][5] - 1;
                     }
                 }
                 for (j = 0; j < 0x33; j++) {
-                    D_8016E370[i][j] = 0;
+                    D_8016E370_sndVoices[i][j] = 0;
                 }
-                D_8016E370[i][3] = 0xFFFF;
-                D_8016E370[i][0x13] = 0xFFFF;
-                D_8016E370[i][0x12] = 0xFFFF;
-                D_8016E370[i][0x11] = 0xFFFF;
-                D_8016E370[i][5] = 0xFFFF;
-                D_8016E370[i][0x27] = 0x78;
+                D_8016E370_sndVoices[i][3] = 0xFFFF;
+                D_8016E370_sndVoices[i][0x13] = 0xFFFF;
+                D_8016E370_sndVoices[i][0x12] = 0xFFFF;
+                D_8016E370_sndVoices[i][0x11] = 0xFFFF;
+                D_8016E370_sndVoices[i][5] = 0xFFFF;
+                D_8016E370_sndVoices[i][0x27] = 0x78;
                 g->voices -= (g->voices != 0);
             }
         }

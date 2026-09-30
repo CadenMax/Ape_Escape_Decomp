@@ -58,58 +58,58 @@ extern u32 Math_PointToLineXZ_800934D8(Vec2s *, Vec2s *, s16, Vec3l *);
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
-s32 SpinBar_Update_800932A8(Struct932A8 *arg0) {
-    Vec8 sp10;
-    Vec3l sp18;
-    Vec2s sp28;
-    Vec2s sp30;
+s32 SpinBar_Update_800932A8(Struct932A8 *bar) {
+    Vec8 v;
+    Vec3l hit;
+    Vec2s center;
+    Vec2s pt;
     Unk8005815CSub *p;
     s16 ang;
 
-    if (arg0->unkC < 0) {
+    if (bar->unkC < 0) {
         return 0;
     }
 
-    ang = arg0->unk6 + arg0->unkA;
-    arg0->unk6 = ang;
+    ang = bar->unk6 + bar->unkA;
+    bar->unk6 = ang;
     if (ang > 0x1000) {
-        arg0->unk6 = ang - 0x1000;
+        bar->unk6 = ang - 0x1000;
     } else if (ang < 0) {
-        arg0->unk6 = ang + 0x1000;
+        bar->unk6 = ang + 0x1000;
     }
 
-    sp10.unk4 = 0;
-    sp10.unk0 = 0;
-    sp10.unk2 = arg0->unk6;
-    func_8002FCE0(&sp10, (MATRIX *)D_800B4E24_roomModels[arg0->unkC].mtx);
+    v.unk4 = 0;
+    v.unk0 = 0;
+    v.unk2 = bar->unk6;
+    func_8002FCE0(&v, (MATRIX *)D_800B4E24_roomModels[bar->unkC].mtx);
 
-    if (D_800B4E24_roomModels[arg0->unkC].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
+    if (D_800B4E24_roomModels[bar->unkC].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
-    if (D_800EC2A0_player.posY < D_800B4E24_roomModels[arg0->unkC].posY) {
-        return 0;
-    }
-
-    sp28.x = D_800B4E24_roomModels[arg0->unkC].posX;
-    sp28.z = D_800B4E24_roomModels[arg0->unkC].posZ;
-    sp30.x = D_800EC2A0_player.posX;
-    sp30.z = D_800EC2A0_player.posZ;
-    if (Math_PointToLineXZ_800934D8(&sp28, &sp30, -arg0->unk6, &sp18) > arg0->unk10) {
+    if (D_800EC2A0_player.posY < D_800B4E24_roomModels[bar->unkC].posY) {
         return 0;
     }
 
-    if (sp18.d < arg0->unkE) {
-        sp10.unk0 = D_800EC2A0_player.posX - sp18.x;
-        sp10.unk2 = D_800EC2A0_player.posY - D_800B4E24_roomModels[arg0->unkC].posY;
-        sp10.unk4 = D_800EC2A0_player.posZ - sp18.z;
-        func_80030200(&sp10, &sp10);
+    center.x = D_800B4E24_roomModels[bar->unkC].posX;
+    center.z = D_800B4E24_roomModels[bar->unkC].posZ;
+    pt.x = D_800EC2A0_player.posX;
+    pt.z = D_800EC2A0_player.posZ;
+    if (Math_PointToLineXZ_800934D8(&center, &pt, -bar->unk6, &hit) > bar->unk10) {
+        return 0;
+    }
+
+    if (hit.d < bar->unkE) {
+        v.unk0 = D_800EC2A0_player.posX - hit.x;
+        v.unk2 = D_800EC2A0_player.posY - D_800B4E24_roomModels[bar->unkC].posY;
+        v.unk4 = D_800EC2A0_player.posZ - hit.z;
+        func_80030200(&v, &v);
         p = Collision_AllocShape_80072280();
         if (p != 0) {
-            p->unk18 = sp10;
-            p->unk0 = sp18.x;
-            p->unk4 = D_800B4E24_roomModels[arg0->unkC].posY;
-            p->unk8 = sp18.z;
-            p->unk20 = arg0->unkE;
+            p->unk18 = v;
+            p->unk0 = hit.x;
+            p->unk4 = D_800B4E24_roomModels[bar->unkC].posY;
+            p->unk8 = hit.z;
+            p->unk20 = bar->unkE;
             p->unk24 = 1;
             p->unk26 = 0x203;
             Collision_Set_80071EA4(6, p, 0);

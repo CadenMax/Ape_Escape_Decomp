@@ -3,16 +3,16 @@
 
 extern s16 Zako_GetGroundY_80056C78(Zako *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s16 Zako_WalkOnGround_80056364(Zako *arg0, s16 arg1) {
-    s16 temp;
+s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop) {
+    s16 groundY;
 
-    temp = Zako_GetGroundY_80056C78(arg0, arg0->velX, 0, arg0->velZ);
-    if (temp >= arg0->posY - arg1) {
-        arg0->posY = temp;
-        arg0->posX += arg0->velX;
-        arg0->posZ += arg0->velZ;
+    groundY = Zako_GetGroundY_80056C78(z, z->velX, 0, z->velZ);
+    if (groundY >= z->posY - maxDrop) {
+        z->posY = groundY;
+        z->posX += z->velX;
+        z->posZ += z->velZ;
         return 1;
     }
-    arg0->flags.w &= ~0x100;
+    z->flags.w &= ~0x100;
     return 0;
 }

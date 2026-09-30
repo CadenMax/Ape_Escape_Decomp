@@ -477,8 +477,8 @@ typedef struct {
     s16 unk3B6;
 } Obj;
 
-extern u8 *D_800BCE80;
-extern u16 D_800BCE04;
+extern u8 *D_800BCE80_anims;
+extern u16 D_800BCE04_gameFlags;
 extern s16 D_8012CCF0[];
 extern s16 D_8012CD10[];
 extern s16 D_8012CD12[];
@@ -565,12 +565,12 @@ void Boxing_UpdateDowned_8010559C(Obj *o) {
             o->unk3B4 += 0x73;
             if (o->unk3B4 >= k) {
                 if (!(o->unk0 & 0x40)) {
-                    if (o->unk3B0 == D_800BCE80 + ((s32 *)D_800BCE80)[4] || o->unk3B0 == D_800BCE80 + ((s32 *)D_800BCE80)[5]) {
-                        o->unk3B0 = D_800BCE80 + ((s32 *)D_800BCE80)[7];
-                    } else if (o->unk3B0 == D_800BCE80 + ((s32 *)D_800BCE80)[6]) {
-                        o->unk3B0 = D_800BCE80 + ((s32 *)D_800BCE80)[8];
+                    if (o->unk3B0 == D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[4] || o->unk3B0 == D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[5]) {
+                        o->unk3B0 = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[7];
+                    } else if (o->unk3B0 == D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[6]) {
+                        o->unk3B0 = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[8];
                     } else {
-                        o->unk3B0 = D_800BCE80 + ((s32 *)D_800BCE80)[1];
+                        o->unk3B0 = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[1];
                     }
                     o->unk3B4 = 0;
                     o->unk0 |= 0x40;
@@ -584,14 +584,14 @@ void Boxing_UpdateDowned_8010559C(Obj *o) {
             }
         } else {
             if (o->unk32C < 0x4268) {
-                q = D_800BCE80 + ((s32 *)D_800BCE80)[4];
+                q = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[4];
             } else {
-                q = D_800BCE80 + ((s32 *)D_800BCE80)[5];
+                q = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[5];
             }
-            q2 = D_800BCE80 + ((s32 *)D_800BCE80)[6];
+            q2 = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[6];
             a = *(u16 *)q;
             b = *(u16 *)q2;
-            if (D_800BCE04 & 0xD00) {
+            if (D_800BCE04_gameFlags & 0xD00) {
                 {
                     s32 z = o->unk32A;
                     t = (a + b + 8) << 7;
@@ -614,7 +614,7 @@ void Boxing_UpdateDowned_8010559C(Obj *o) {
                     o->unk3B4 = ((a + b + 8) << 7) - (s16)(k + 1);
                 }
             } else {
-                p = D_800BCE80 + ((s32 *)D_800BCE80)[2];
+                p = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[2];
                 o->unk3B0 = p;
                 k = o->unk334 + (o->unk334 >> 1);
                 k %= *(s16 *)p << 7;
@@ -622,7 +622,7 @@ void Boxing_UpdateDowned_8010559C(Obj *o) {
             }
         }
     } else {
-        o->unk3B0 = D_800BCE80 + ((s32 *)D_800BCE80)[1];
+        o->unk3B0 = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[1];
         s = o->unk32A >> 6;
         if (s > 0x100) {
             s = 0x100;

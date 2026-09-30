@@ -31,33 +31,33 @@ typedef struct Unk5339C {
     /* 0xE0 */ s32 unkE0;
 } Unk5339C;
 
-void ZakoAI_Type03Init_8005339C(Unk5339C *arg0) {
-    s32 temp;
+void ZakoAI_Type03Init_8005339C(Unk5339C *z) {
+    s32 type;
 
-    arg0->unkA0 = 0x32;
-    arg0->unkA8 = 8;
-    arg0->unkB0 = 0x5B;
-    arg0->unk48 = 1;
-    arg0->unk4A = -0x3EFD;
-    arg0->unk44 = 0x5A;
-    arg0->unk46 = 0xE4;
-    temp = arg0->unk7E;
-    arg0->unkCD = 2;
-    arg0->unkE0 |= 0x10000;
-    switch (temp) {
+    z->unkA0 = 0x32;
+    z->unkA8 = 8;
+    z->unkB0 = 0x5B;
+    z->unk48 = 1;
+    z->unk4A = -0x3EFD;
+    z->unk44 = 0x5A;
+    z->unk46 = 0xE4;
+    type = z->unk7E;
+    z->unkCD = 2;
+    z->unkE0 |= 0x10000;
+    switch (type) {
     case 0xE:
-        arg0->unk48 = 0;
-        arg0->unk4A = -0x3EFF;
+        z->unk48 = 0;
+        z->unk4A = -0x3EFF;
         break;
     case 0x49:
-        arg0->unkC8 = 5;
-        arg0->unk81 = 5;
-        arg0->unkDC = 2;
+        z->unkC8 = 5;
+        z->unk81 = 5;
+        z->unkDC = 2;
         break;
     case 0x3:
-        arg0->unkDC = 0;
+        z->unkDC = 0;
         break;
     }
-    arg0->unk7F = 0;
-    arg0->unk5C = *arg0->unk88;
+    z->unk7F = 0;
+    z->unk5C = *z->unk88;
 }

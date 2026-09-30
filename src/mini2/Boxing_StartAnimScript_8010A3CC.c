@@ -14,7 +14,7 @@ typedef struct {
     s16 unk3BC;
 } Obj;
 
-extern u8 *D_800BCE80;
+extern u8 *D_800BCE80_anims;
 
 void Boxing_StartAnimScript_8010A3CC(Obj *o, u16 *p) {
     u16 flags;
@@ -51,5 +51,5 @@ void Boxing_StartAnimScript_8010A3CC(Obj *o, u16 *p) {
         }
         v = *o->unk3B8++;
     }
-    o->unk3B0 = D_800BCE80 + ((s32 *)D_800BCE80)[v];
+    o->unk3B0 = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[v];
 }

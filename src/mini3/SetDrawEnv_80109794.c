@@ -13,8 +13,8 @@ typedef struct {
     u8 r0, g0, b0;
 } DrawEnv;
 
-extern s16 D_8011644C;
-extern s16 D_8011644E;
+extern s16 D_8011644C_vramWidth;
+extern s16 D_8011644E_vramHeight;
 extern u32 func_80109D68(RECT16 *);
 extern u32 func_80109C1C(s32, s32);
 extern u32 func_80109CB4(s32, s32);
@@ -38,8 +38,8 @@ void SetDrawEnv_80109794(u8 *dr, DrawEnv *env) {
         rect.y = env->clip.y;
         rect.w = env->clip.w;
         rect.h = env->clip.h;
-        rect.w = rect.w < 0 ? 0 : (rect.w > D_8011644C - 1 ? D_8011644C - 1 : rect.w);
-        rect.h = rect.h < 0 ? 0 : (rect.h > D_8011644E - 1 ? D_8011644E - 1 : rect.h);
+        rect.w = rect.w < 0 ? 0 : (rect.w > D_8011644C_vramWidth - 1 ? D_8011644C_vramWidth - 1 : rect.w);
+        rect.h = rect.h < 0 ? 0 : (rect.h > D_8011644E_vramHeight - 1 ? D_8011644E_vramHeight - 1 : rect.h);
         rect.x -= env->ofs[0];
         rect.y -= env->ofs[1];
         p[len++] = 0x60000000 | (env->b0 << 16) | (env->g0 << 8) | env->r0;

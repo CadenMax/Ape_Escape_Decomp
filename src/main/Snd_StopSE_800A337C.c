@@ -25,7 +25,7 @@ extern Struct1934 *D_800E1934_spuRegs;
 extern s32 Snd_WaitTickIdle_800A1478(void);
 extern void Snd_SpinDelay_8009D87C(s32);
 
-void Snd_StopSE_800A337C(s16 arg0) {
+void Snd_StopSE_800A337C(s16 seq) {
     SndSeq *p;
     SndVoice *e;
     u32 base;
@@ -36,8 +36,8 @@ void Snd_StopSE_800A337C(s16 arg0) {
 
     p = D_800F5B80_sndSeqs;
     if (Snd_WaitTickIdle_800A1478() == 0) {
-        if (((s32) arg0 & 0x7FFF) < 0x18 && arg0 < 0x18) {
-            p = &p[(s32) arg0 & 0x7FFF];
+        if (((s32) seq & 0x7FFF) < 0x18 && seq < 0x18) {
+            p = &p[(s32) seq & 0x7FFF];
             if (p->seActive != 0) {
                 p->wait = 0;
                 p->sePlaying = 0;
@@ -51,8 +51,8 @@ void Snd_StopSE_800A337C(s16 arg0) {
             }
             i = 0;
             base = (u32) D_800E08B0_sndVoices;
-            idx = (s32) arg0 & 0x7FFF;
-            id = arg0;
+            idx = (s32) seq & 0x7FFF;
+            id = seq;
             flag = id & 0x8000;
             for (; i < 0x18; i++) {
                 e = (SndVoice *) (i * sizeof(SndVoice) + base);

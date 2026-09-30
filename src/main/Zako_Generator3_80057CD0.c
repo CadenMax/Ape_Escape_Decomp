@@ -31,12 +31,12 @@ extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 
 void Zako_Generator3_80057CD0(void) {
-    s32 sp[3];
-    Zako *m;
+    s32 pos[3];
+    Zako *z;
     s16 angle;
-    u16 var_s1;
-    u16 var_s3;
-    u16 var_s4;
+    u16 dist;
+    u16 cx;
+    u16 cz;
     u16 rnd;
 
     if (D_800E7890_zakoCtl.unk12 == 1) {
@@ -55,30 +55,30 @@ void Zako_Generator3_80057CD0(void) {
             rnd = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = rnd;
             angle = (((rnd >> 8) << 12) / 255) % 4096;
-            m = &D_800E6A20_zako[D_800E7860_zakoGen.unk2];
-            var_s3 = m->homeX;
-            var_s4 = m->homeZ;
+            z = &D_800E6A20_zako[D_800E7860_zakoGen.unk2];
+            cx = z->homeX;
+            cz = z->homeZ;
             if (D_800E7860_zakoGen.unk4 != D_800E7860_zakoGen.unk3) {
                 rnd = D_800AE9D2_rand2 * 5 + 1;
-                var_s1 = (rnd >> 8) + 0x320;
+                dist = (rnd >> 8) + 0x320;
                 D_800AE9D2_rand2 = rnd;
-            } else if (Player_WithinXZ_80057114((s16) var_s3, (s16) var_s4, m->areaRadius) != 0) {
-                var_s1 = m->areaRadius;
-            } else if (Player_WithinXZ_80057114(m->homeX, m->homeZ, m->searchRadius) != 0) {
-                var_s3 = D_800EC2A0_player.posX;
-                var_s4 = D_800EC2A0_player.posZ;
+            } else if (Player_WithinXZ_80057114((s16) cx, (s16) cz, z->areaRadius) != 0) {
+                dist = z->areaRadius;
+            } else if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
+                cx = D_800EC2A0_player.posX;
+                cz = D_800EC2A0_player.posZ;
                 rnd = D_800AE9D2_rand2 * 5 + 1;
-                var_s1 = (rnd >> 8) + 0x64;
+                dist = (rnd >> 8) + 0x64;
                 D_800AE9D2_rand2 = rnd;
             } else {
-                var_s1 = (s16) m->searchRadius / 2;
+                dist = (s16) z->searchRadius / 2;
             }
-            sp[0] = (s16) var_s3 + ((func_8002FB70(angle) * (s16) var_s1) >> 12);
-            sp[2] = (s16) var_s4 + ((func_8002FC40(angle) * (s16) var_s1) >> 12);
-            sp[1] = Ground_GetHeight_80043420(sp[0], m->homeY, sp[2]);
-            m->groundY = sp[1];
-            m->flags.w |= 0x100;
-            if (Zako_SpawnType_80056BE4(0x3D, (s32) sp, D_800E7860_zakoGen.unk2) != 0) {
+            pos[0] = (s16) cx + ((func_8002FB70(angle) * (s16) dist) >> 12);
+            pos[2] = (s16) cz + ((func_8002FC40(angle) * (s16) dist) >> 12);
+            pos[1] = Ground_GetHeight_80043420(pos[0], z->homeY, pos[2]);
+            z->groundY = pos[1];
+            z->flags.w |= 0x100;
+            if (Zako_SpawnType_80056BE4(0x3D, (s32) pos, D_800E7860_zakoGen.unk2) != 0) {
                 D_800E7860_zakoGen.unk1++;
             }
             D_800E7860_zakoGen.unk6 = 10;

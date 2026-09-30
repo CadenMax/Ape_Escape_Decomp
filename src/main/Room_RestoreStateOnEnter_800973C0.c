@@ -12,19 +12,19 @@ extern void Level_EnterRoom_80096794(s32);
 extern void func_80084980(void);
 extern void func_80050B1C(void);
 
-s32 Room_RestoreStateOnEnter_800973C0(s32 arg0) {
+s32 Room_RestoreStateOnEnter_800973C0(s32 room) {
     s16 i;
-    s16 diff;
+    s16 roomIdx;
 
-    if (arg0 == 0x45) {
+    if (room == 0x45) {
         if (D_800EC410_game.exitReason.b == 2) {
             Gimmicks_ClearSavedStates_8005ADB0();
             return 0;
         }
     }
-    if (D_800EC410_game.room == 0x45 && Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0)) == arg0) {
+    if (D_800EC410_game.room == 0x45 && Level_FirstRoom_8009772C(Room_Level_80010CC0(room)) == room) {
         if (D_800EC410_game.exitReason.b == 2) {
-            Level_EnterRoom_80096794(arg0);
+            Level_EnterRoom_80096794(room);
             return 0;
         }
         D_800B3978_entryShowsHud = 1;
@@ -33,9 +33,9 @@ s32 Room_RestoreStateOnEnter_800973C0(s32 arg0) {
     } else {
         D_800B3978_entryShowsHud = 1;
     }
-    diff = arg0 - Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0));
+    roomIdx = room - Level_FirstRoom_8009772C(Room_Level_80010CC0(room));
     for (i = 0; i < 8; i++) {
-        D_800EC410_game.savedMonkeyStates[i] = D_800DFEC0_levelMonkeyStates[diff][i];
+        D_800EC410_game.savedMonkeyStates[i] = D_800DFEC0_levelMonkeyStates[roomIdx][i];
     }
     func_80084980();
     func_80050B1C();

@@ -49,52 +49,52 @@ extern struct StructEC410 {
 extern s32 RoomObj_ProbePoint_8008BF2C(Struct80088E58 *, SVECTOR *);
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
-s32 RoomObjKind00_Fall_80088E58(Struct80088E58 *arg0) {
+s32 RoomObjKind00_Fall_80088E58(Struct80088E58 *obj) {
     Regs *regs = (Regs *)0x1F8003F0;
-    SVECTOR sp10;
+    SVECTOR probe;
     s16 h;
     s16 d;
     s16 t;
 
-    if (arg0->unk2 >= 0xC01) {
-        if (arg0->unkE >= 0) {
-            D_800B4E24_roomModels[arg0->unkE].areaMask = 0;
+    if (obj->unk2 >= 0xC01) {
+        if (obj->unkE >= 0) {
+            D_800B4E24_roomModels[obj->unkE].areaMask = 0;
         }
         return 0;
     }
-    RoomObj_ProbePoint_8008BF2C(arg0, &sp10);
+    RoomObj_ProbePoint_8008BF2C(obj, &probe);
     D_800EC410_game.unk82A0 = 1;
-    h = Ground_GetHeight_80043420(sp10.vx, sp10.vy, sp10.vz);
+    h = Ground_GetHeight_80043420(probe.vx, probe.vy, probe.vz);
     if (regs->unk8 == 1 && regs->unk0 < 0) {
         h = 0x7FFF;
     }
-    if (arg0->unk32 > 0) {
-        if (arg0->unk2 >= h) {
-            arg0->unk1C = 0;
-            arg0->unk34 = 0;
+    if (obj->unk32 > 0) {
+        if (obj->unk2 >= h) {
+            obj->unk1C = 0;
+            obj->unk34 = 0;
             return 0;
         }
-        t = --arg0->unk32;
+        t = --obj->unk32;
         d = (1 - (s16)(t % 2) * 2) * 32;
-        if (arg0->unkE >= 0) {
-            D_800B4E24_roomModels[arg0->unkE].posY += d;
+        if (obj->unkE >= 0) {
+            D_800B4E24_roomModels[obj->unkE].posY += d;
         }
-        arg0->unk2 += d;
+        obj->unk2 += d;
         return 0;
     } else {
-        u16 e = arg0->unk1C + 8;
-        arg0->unk1C = e;
-        if (arg0->unk2 + (s16)e > h) {
-            d = h - arg0->unk2;
-            arg0->unk1C = 0;
-            arg0->unk34 = 0;
+        u16 e = obj->unk1C + 8;
+        obj->unk1C = e;
+        if (obj->unk2 + (s16)e > h) {
+            d = h - obj->unk2;
+            obj->unk1C = 0;
+            obj->unk34 = 0;
         } else {
             d = e;
         }
     }
-    if (arg0->unkE >= 0) {
-        D_800B4E24_roomModels[arg0->unkE].posY += d;
+    if (obj->unkE >= 0) {
+        D_800B4E24_roomModels[obj->unkE].posY += d;
     }
-    arg0->unk2 += d;
+    obj->unk2 += d;
     return 0;
 }

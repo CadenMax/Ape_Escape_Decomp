@@ -1,13 +1,13 @@
 #include "ctx.h"
 
-extern s16 D_800BCF22;
+extern s16 D_800BCF22_cpuThinkSlot;
 extern s16 D_800BCF20;
 extern s16 D_8014050A[];
 
 void Ski_StepCpuThinkSlot_8010ED98(void) {
-    D_800BCF22++;
-    if (D_800BCF22 >= 5) {
-        D_800BCF22 = 0;
+    D_800BCF22_cpuThinkSlot++;
+    if (D_800BCF22_cpuThinkSlot >= 5) {
+        D_800BCF22_cpuThinkSlot = 0;
     }
     if (D_800BCF20 != 0) {
         if (D_8014050A[0] == 0) {

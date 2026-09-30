@@ -29,31 +29,31 @@ typedef struct {
     u8 pad5E[0x22];
 } Obj;
 
-extern u16 D_800BCEC0;
-extern s32 D_800BCEFC;
-extern s16 D_800BCF58;
-extern s16 D_800BCF54;
-extern s16 D_800BCF66;
-extern s16 D_800BCF02;
+extern u16 D_800BCEC0_raceFlags;
+extern s32 D_800BCEFC_padPressed;
+extern s16 D_800BCF58_camRacer;
+extern s16 D_800BCF54_camMode;
+extern s16 D_800BCF66_camShotTimer;
+extern s16 D_800BCF02_course;
 extern Rec *D_800BCF3C;
 extern Pt *D_800BCF68;
-extern s16 D_800BCE2C;
-extern u16 D_800BCE70;
-extern u16 D_800BCE78;
-extern s32 D_800BCE30;
-extern s32 D_800BCF10;
-extern s16 D_800BCE66;
-extern s32 D_800BCE90;
-extern s32 D_800BCE94;
-extern s32 D_800BCE20;
-extern s32 D_800BCE24;
-extern s32 D_800BCE28;
+extern s16 D_800BCE2C_activePad;
+extern u16 D_800BCE70_pad1Held;
+extern u16 D_800BCE78_pad2Held;
+extern s32 D_800BCE30_camPitch;
+extern s32 D_800BCF10_camHeading;
+extern s16 D_800BCE66_geomScreen;
+extern s32 D_800BCE90_camHeight;
+extern s32 D_800BCE94_camDist;
+extern s32 D_800BCE20_camX;
+extern s32 D_800BCE24_camY;
+extern s32 D_800BCE28_camZ;
 extern s16 D_8014050A __attribute__((section(".data")));
 extern s16 D_801386D0[];
-extern Obj D_80141E30[];
+extern Obj D_80141E30_racers[];
 extern MATRIX D_80142C08;
 extern MATRIX D_80144E40;
-extern s16 D_8013906C[];
+extern s16 D_8013906C_sinTable[];
 extern VECTOR D_80173DA0;
 extern VECTOR D_80173DB0;
 
@@ -90,7 +90,7 @@ static inline void turn(Obj *obj) {
     s32 d;
     s32 a;
 
-    cur = D_800BCF10;
+    cur = D_800BCF10_camHeading;
     tgt = obj->unk18 - ((obj->unk24 + obj->unk26) << 6);
     d = tgt - cur;
     a = d & 0x3FFFF;
@@ -105,14 +105,14 @@ static inline void turn(Obj *obj) {
         a = 0x4000;
     }
     if (d & 0x20000) {
-        D_800BCF10 = cur - a;
-        if (!((tgt - D_800BCF10) & 0x20000)) {
-            D_800BCF10 = tgt;
+        D_800BCF10_camHeading = cur - a;
+        if (!((tgt - D_800BCF10_camHeading) & 0x20000)) {
+            D_800BCF10_camHeading = tgt;
         }
     } else {
-        D_800BCF10 = cur + a;
-        if ((tgt - D_800BCF10) & 0x20000) {
-            D_800BCF10 = tgt;
+        D_800BCF10_camHeading = cur + a;
+        if ((tgt - D_800BCF10_camHeading) & 0x20000) {
+            D_800BCF10_camHeading = tgt;
         }
     }
 }
@@ -142,34 +142,34 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
     s16 cmp;
     Rec *tbl;
 
-    if ((D_800BCEC0 & 0x10) && (D_800BCEFC & 1)) {
-        D_800BCF58 = (D_800BCF58 + 1) % 5;
+    if ((D_800BCEC0_raceFlags & 0x10) && (D_800BCEFC_padPressed & 1)) {
+        D_800BCF58_camRacer = (D_800BCF58_camRacer + 1) % 5;
     }
-    obj = &D_80141E30[D_800BCF58];
-    switch (D_800BCEC0 & 0x70) {
+    obj = &D_80141E30_racers[D_800BCF58_camRacer];
+    switch (D_800BCEC0_raceFlags & 0x70) {
     default:
         p = &tmp;
-        p->dx = D_8013906C[(obj->unk18 >> 8) & 0x3FF];
+        p->dx = D_8013906C_sinTable[(obj->unk18 >> 8) & 0x3FF];
         mode = 8;
-        p->dz = D_8013906C[((obj->unk18 >> 8) + 0x100) & 0x3FF];
+        p->dz = D_8013906C_sinTable[((obj->unk18 >> 8) + 0x100) & 0x3FF];
         break;
     case 0x20:
         tbl = D_800BCF3C;
         p = &D_800BCF68[tbl[obj->unk5C].idx];
         mode = p->flags & 0xF;
-        cmp = D_800BCF54;
+        cmp = D_800BCF54_camMode;
         if (cmp != mode) {
-            D_800BCF66++;
-            if (D_800BCF66 - D_800BCF02 >= 6) {
+            D_800BCF66_camShotTimer++;
+            if (D_800BCF66_camShotTimer - D_800BCF02_course >= 6) {
                 i = 0;
                 {
                     s16 lc = cmp;
                     s16 *ln = D_801386D0;
-                    Obj *lb = D_80141E30;
+                    Obj *lb = D_80141E30_racers;
                     Rec *lt = tbl;
                 for (; i < 5; i++) {
-                    D_800BCF58 = ln[D_800BCF58];
-                    obj = (Obj *)((D_800BCF58 << 7) + (s32)lb);
+                    D_800BCF58_camRacer = ln[D_800BCF58_camRacer];
+                    obj = (Obj *)((D_800BCF58_camRacer << 7) + (s32)lb);
                     p = &(*(Pt * volatile *)&D_800BCF68)[lt[obj->unk5C].idx];
                     do { mode = p->flags & 0xF; } while (0);
                     if (lc != mode) {
@@ -178,7 +178,7 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
                 }
                 }
                 if (i < 4) {
-                    D_800BCF66 = 0;
+                    D_800BCF66_camShotTimer = 0;
                 }
             }
         }
@@ -188,12 +188,12 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
         mode = p->flags & 0xF;
         break;
     }
-    if (D_800BCE2C == 0) {
-        i = D_800BCE70;
+    if (D_800BCE2C_activePad == 0) {
+        i = D_800BCE70_pad1Held;
     } else {
-        i = D_800BCE78;
+        i = D_800BCE78_pad2Held;
     }
-    if ((i & 0xC) == 0xC && (D_800BCEC0 & 0x40)) {
+    if ((i & 0xC) == 0xC && (D_800BCEC0_raceFlags & 0x40)) {
         {
             s32 ox;
             s32 oz;
@@ -203,13 +203,13 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
             ox = obj->unk0;
             p->z = oz >> 10;
             mode = 9;
-            p->dx = D_8013906C[(obj->unk18 >> 8) & 0x3FF];
-            d = D_8013906C[((obj->unk18 >> 8) + 0x100) & 0x3FF];
+            p->dx = D_8013906C_sinTable[(obj->unk18 >> 8) & 0x3FF];
+            d = D_8013906C_sinTable[((obj->unk18 >> 8) + 0x100) & 0x3FF];
             tmp.x = (ox >> 10) + 0x400;
             p->dz = d;
         }
     }
-    if ((D_800BCEC0 & 0xC70) == 0x810) {
+    if ((D_800BCEC0_raceFlags & 0xC70) == 0x810) {
         mode = 7;
     }
     switch (mode) {
@@ -224,19 +224,19 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
         if (h > 0x80) {
             h = 0x80;
         }
-        if (mode != D_800BCF54) {
-            do { D_800BCE30 = 0x3000; } while (0);
-            D_800BCF10 = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
+        if (mode != D_800BCF54_camMode) {
+            do { D_800BCE30_camPitch = 0x3000; } while (0);
+            D_800BCF10_camHeading = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
         }
-        D_800BCE66 = 0x1C0;
-        D_800BCE90 = 0x40;
+        D_800BCE66_geomScreen = 0x1C0;
+        D_800BCE90_camHeight = 0x40;
         x = obj->unk0;
         y = obj->unk8 * 4;
         z = obj->unk4;
         if (mode == 8) {
-            D_800BCE94 = (h << 5) + 0x200;
+            D_800BCE94_camDist = (h << 5) + 0x200;
         } else {
-            D_800BCE94 = (Ski_Dist2D_8011EDE0(p->dx, p->dz) >> 1) + (Ski_Dist2D_8011EDE0((x >> 10) - p->x, (z >> 10) - p->z) >> 3) - 0x80;
+            D_800BCE94_camDist = (Ski_Dist2D_8011EDE0(p->dx, p->dz) >> 1) + (Ski_Dist2D_8011EDE0((x >> 10) - p->x, (z >> 10) - p->z) >> 3) - 0x80;
         }
         if (arg0 << 16) {
             s32 t;
@@ -245,8 +245,8 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
 
             turn(obj);
             r.vz = 0;
-            r.vx = D_800BCE30 >> 8;
-            r.vy = (D_800BCF10 >> 6) & 0xFFF;
+            r.vx = D_800BCE30_camPitch >> 8;
+            r.vy = (D_800BCF10_camHeading >> 6) & 0xFFF;
             do { do { do { do { do { do { do { do { do { do { 
             if (mode & 1) {
                 r.vy ^= 0x800;
@@ -255,7 +255,7 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
             func_80128CD8(&r, &D_80142C08);
             r.vx = 0;
             r.vy = 0;
-            r.vz = D_800BCE94;
+            r.vz = D_800BCE94_camDist;
             func_801287C8(&D_80142C08, &r, &v);
             do { t = Ski_GetTerrainHeight_80117324((s16)(x / 1024 - v.vx), (s16)(z / 1024 - v.vz)); want = y - 0x1000; t = want - t; } while (0);
             if (t < 0) {
@@ -265,23 +265,23 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
                 t = 0x30000;
             }
             t = (t >> 1) + 0x3000;
-            k = D_800BCE30;
+            k = D_800BCE30_camPitch;
             do { do { want = t - k; } while (0); } while (0);
             if (want >= 0) {
-                D_800BCE30 = k + 0x20;
-                D_800BCE30 += want >> 4;
-                if (t - D_800BCE30 < 0) {
-                    D_800BCE30 = t;
+                D_800BCE30_camPitch = k + 0x20;
+                D_800BCE30_camPitch += want >> 4;
+                if (t - D_800BCE30_camPitch < 0) {
+                    D_800BCE30_camPitch = t;
                 }
             } else {
-                D_800BCE30 = k - 0x10;
-                D_800BCE30 += want >> 5;
-                if (t - D_800BCE30 >= 0) {
-                    D_800BCE30 = t;
+                D_800BCE30_camPitch = k - 0x10;
+                D_800BCE30_camPitch += want >> 5;
+                if (t - D_800BCE30_camPitch >= 0) {
+                    D_800BCE30_camPitch = t;
                 }
             }
         }
-        { s32 a = D_800BCE30 >> 8; s32 b = D_800BCF10 >> 6;
+        { s32 a = D_800BCE30_camPitch >> 8; s32 b = D_800BCF10_camHeading >> 6;
         r.vz = 0;
         r.vx = a + (h << 3);
         r.vy = (h << 4) - b; }
@@ -365,23 +365,23 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
         case 1:
         case 2:
             func_80128528(&D_80142C08, &v0, &v);
-            D_800BCE90 = v.vy / 1024;
-            D_800BCE94 = v.vz / 1024;
-            D_800BCE66 = 0x1C0;
+            D_800BCE90_camHeight = v.vy / 1024;
+            D_800BCE94_camDist = v.vz / 1024;
+            D_800BCE66_geomScreen = 0x1C0;
             break;
         case 6:
             v0.vx = vn.vx << 9;
             v0.vy = vn.vy << 9;
             v0.vz = vn.vz << 9;
             func_80128528(&D_80142C08, &v0, &v);
-            D_800BCE90 = v.vy / 1024;
-            D_800BCE94 = v.vz / 1024;
-            D_800BCE66 = 0x800;
+            D_800BCE90_camHeight = v.vy / 1024;
+            D_800BCE94_camDist = v.vz / 1024;
+            D_800BCE66_geomScreen = 0x800;
             break;
         case 3:
             func_80128528(&D_80142C08, &v0, &v);
-            D_800BCE90 = v.vy / 1024;
-            D_800BCE94 = v.vz / 1024;
+            D_800BCE90_camHeight = v.vy / 1024;
+            D_800BCE94_camDist = v.vz / 1024;
             hh = v.vz / 1024 - 0x340;
             goto clamp;
         case 4: {
@@ -394,25 +394,25 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
             }
             k = ((obj->unk0 - ex) >> 10) * (s16)((p->dx << 10) / t) + ((obj->unk4 - ez) >> 10) * (s16)((p->dz << 10) / t);
             func_80128528(&D_80142C08, &v0, &v);
-            D_800BCE90 = v.vy / 1024;
-            D_800BCE94 = v.vz / 1024;
+            D_800BCE90_camHeight = v.vy / 1024;
+            D_800BCE94_camDist = v.vz / 1024;
             hh = (k >> 11) - 0x40;
         }
         clamp:
-            D_800BCE66 = hh;
+            D_800BCE66_geomScreen = hh;
             if (hh < 0x1C0) {
-                D_800BCE66 = 0x1C0;
+                D_800BCE66_geomScreen = 0x1C0;
             }
-            if (D_800BCE66 >= 0x1000) {
-                D_800BCE66 = 0x1000;
+            if (D_800BCE66_geomScreen >= 0x1000) {
+                D_800BCE66_geomScreen = 0x1000;
             }
             break;
         }
         break;
     case 7:
-        if (mode != (u16)D_800BCF54) {
-            do { D_800BCE30 = 0x3000; } while (0);
-            D_800BCF10 = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
+        if (mode != (u16)D_800BCF54_camMode) {
+            do { D_800BCE30_camPitch = 0x3000; } while (0);
+            D_800BCF10_camHeading = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
         }
         if (arg0 << 16) {
             turn(obj);
@@ -420,7 +420,7 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
         x = obj->unk0;
         z = obj->unk4;
         y = obj->unk8 * 4;
-        D_800BCE66 = 0x140;
+        D_800BCE66_geomScreen = 0x140;
         ex7 = x;
         ey = y - 0x240000;
         ez7 = z;
@@ -452,8 +452,8 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
         v.vy = y - ey;
         v.vz = z - ez7;
         func_80128528(&D_80142C08, &v, &v);
-        D_800BCE90 = v.vy / 1024;
-        D_800BCE94 = v.vz / 1024;
+        D_800BCE90_camHeight = v.vy / 1024;
+        D_800BCE94_camDist = v.vz / 1024;
         break;
     }
     xa.vz = 0x2000;
@@ -465,20 +465,20 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
     v.vz = z;
     func_80128528(&D_80142C08, &v, &xa);
     D_80142C08.t[0] = -xa.vx / 1024;
-    D_80142C08.t[1] = -xa.vy / 1024 + D_800BCE90 * 2;
-    D_80142C08.t[2] = -xa.vz / 1024 + D_800BCE94 * 2;
+    D_80142C08.t[1] = -xa.vy / 1024 + D_800BCE90_camHeight * 2;
+    D_80142C08.t[2] = -xa.vz / 1024 + D_800BCE94_camDist * 2;
     D_80144E40.t[0] = -xa.vx / 512;
-    D_80144E40.t[1] = -xa.vy / 512 + D_800BCE90 * 4;
-    D_80144E40.t[2] = -xa.vz / 512 + D_800BCE94 * 4;
+    D_80144E40.t[1] = -xa.vy / 512 + D_800BCE90_camHeight * 4;
+    D_80144E40.t[2] = -xa.vz / 512 + D_800BCE94_camDist * 4;
     {
-    s32 k2 = D_800BCE66 + 0xC00;
-    s32 k = k2 - D_800BCE94;
-    D_800BCE20 = x + D_80142C08.m[2][0] * k / 8;
-    D_800BCE24 = y + D_80142C08.m[2][1] * k / 8;
-    D_800BCE28 = z + D_80142C08.m[2][2] * k / 8;
+    s32 k2 = D_800BCE66_geomScreen + 0xC00;
+    s32 k = k2 - D_800BCE94_camDist;
+    D_800BCE20_camX = x + D_80142C08.m[2][0] * k / 8;
+    D_800BCE24_camY = y + D_80142C08.m[2][1] * k / 8;
+    D_800BCE28_camZ = z + D_80142C08.m[2][2] * k / 8;
     }
-    if (mode != (u16)D_800BCF54) {
-        D_800BCEC0 |= 0x200;
+    if (mode != (u16)D_800BCF54_camMode) {
+        D_800BCEC0_raceFlags |= 0x200;
     }
-    D_800BCF54 = mode;
+    D_800BCF54_camMode = mode;
 }

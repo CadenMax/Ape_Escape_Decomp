@@ -13,13 +13,13 @@ extern Game D_800EC410_game;
 extern s32 Zako_FindEntryByType_80052008(s32);
 extern void Model_BindAuto_80015BC0(s32, s32);
 
-void Zako_LoadModel_80052058(s32 arg0, s32 arg1) {
+void Zako_LoadModel_80052058(s32 model, s32 type) {
     StructE7894 *table;
     s32 idx;
 
     table = D_800E7894;
-    idx = Zako_FindEntryByType_80052008(arg1);
+    idx = Zako_FindEntryByType_80052008(type);
     if (idx != -1) {
-        Model_BindAuto_80015BC0(arg0, (s32)D_800EC410_game.zakoData + table[idx].unk18);
+        Model_BindAuto_80015BC0(model, (s32)D_800EC410_game.zakoData + table[idx].unk18);
     }
 }

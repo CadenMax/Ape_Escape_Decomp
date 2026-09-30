@@ -18,16 +18,16 @@ typedef struct {
     s32 (*unk34)(s32);
 } GpuFuncs;
 
-extern GEnv D_80116448;
-extern void (*D_80116444)();
-extern GpuFuncs *D_80116440;
-extern u8 D_80116400[];
-extern s32 D_801164C8[];
-extern s32 D_801164D4[];
-extern char D_801002CC[];
-extern char D_801002EC[];
-extern char D_80100300[];
-extern char D_8010032C[];
+extern GEnv D_80116448_gpuEnv;
+extern void (*D_80116444_gpuPrintf)();
+extern GpuFuncs *D_80116440_gpuJtbPtr;
+extern u8 D_80116400_gpuJtb[];
+extern s32 D_801164C8_vramWidths[];
+extern s32 D_801164D4_vramHeights[];
+extern char D_801002CC_resetGraphJtbFmt[];
+extern char D_801002EC_resetGraphFmt[];
+extern char D_80100300_setGraphDebugFmt[];
+extern char D_8010032C_setGraphQueFmt[];
 extern void func_8010B550(char *, ...);
 extern void func_8010B4D4(void *, s32, s32);
 extern void func_801111C0(void);
@@ -36,11 +36,11 @@ extern s32 func_8010ABF0(s32);
 extern void func_80111220(s32, s32);
 
 s32 SetGraphDebug_80108664(s32 level) {
-    s32 old = D_80116448.debug;
+    s32 old = D_80116448_gpuEnv.debug;
 
-    D_80116448.debug = level;
-    if (D_80116448.debug) {
-        D_80116444(D_80100300, D_80116448.debug, D_80116448.version, D_80116448.reverse);
+    D_80116448_gpuEnv.debug = level;
+    if (D_80116448_gpuEnv.debug) {
+        D_80116444_gpuPrintf(D_80100300_setGraphDebugFmt, D_80116448_gpuEnv.debug, D_80116448_gpuEnv.version, D_80116448_gpuEnv.reverse);
     }
     return old;
 }

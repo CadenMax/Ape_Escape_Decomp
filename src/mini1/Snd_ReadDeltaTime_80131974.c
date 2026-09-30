@@ -1,9 +1,9 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_8017EBB8[];
-extern SndCtl D_801806C0;
-extern u8 *D_8017EB94;
+extern SndSeq D_8017EBB8_sndSeqs[];
+extern SndCtl D_801806C0_sndCtl;
+extern u8 *D_8017EB94_sndSeqData;
 
 void Snd_ReadDeltaTime_80131974(u8 arg0) {
     SndSeq *p;
@@ -17,10 +17,10 @@ void Snd_ReadDeltaTime_80131974(u8 arg0) {
     s32 r;
 
     i = 0;
-    p = D_8017EBB8;
-    cfg = &D_801806C0;
+    p = D_8017EBB8_sndSeqs;
+    cfg = &D_801806C0_sndCtl;
     p += arg0;
-    data = D_8017EB94;
+    data = D_8017EB94_sndSeqData;
     do {
         c = data[p->pos];
         p->pos++;

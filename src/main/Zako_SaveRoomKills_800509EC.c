@@ -27,36 +27,36 @@ extern s32 Zako_IsNotPlacedType_800505A0(s32);
 extern void Zako_UnmarkParentKills_80054A28(s32 *);
 
 void Zako_SaveRoomKills_800509EC(void) {
-    s32 sp10;
-    Unk509ECEntry *base;
+    s32 mask;
+    Unk509ECEntry *entries;
     s32 i;
-    s32 idx;
+    s32 roomIdx;
     s32 tmp;
 
-    base = D_800E7890_zakoCtl.unk4;
+    entries = D_800E7890_zakoCtl.unk4;
     if (D_800EC410_game.level == 0x20) {
         D_800EC410_game.zakoKills = 0;
         return;
     }
     if (D_800E7890_zakoCtl.unkC != 0) {
-        idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
-        if (idx >= 8) {
+        roomIdx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
+        if (roomIdx >= 8) {
             func_800A3800(&D_800A5040);
-            idx = 0;
+            roomIdx = 0;
         }
-        sp10 = 0;
+        mask = 0;
         if (D_800E7890_zakoCtl.unkC > 0) {
             for (i = D_800E7890_zakoCtl.unkC - 1; i >= 0; i--) {
-                if (Zako_IsNotPlacedType_800505A0(base[i].unk0) == 0) {
-                    tmp = sp10 * 2;
-                    sp10 = tmp;
-                    if (base[i].unk16 == 0) {
-                        sp10 = tmp | 1;
+                if (Zako_IsNotPlacedType_800505A0(entries[i].unk0) == 0) {
+                    tmp = mask * 2;
+                    mask = tmp;
+                    if (entries[i].unk16 == 0) {
+                        mask = tmp | 1;
                     }
                 }
             }
         }
-        Zako_UnmarkParentKills_80054A28(&sp10);
-        D_800B8DC0_zakoRoomKills[idx] = sp10;
+        Zako_UnmarkParentKills_80054A28(&mask);
+        D_800B8DC0_zakoRoomKills[roomIdx] = mask;
     }
 }

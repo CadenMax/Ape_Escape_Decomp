@@ -21,20 +21,20 @@ typedef struct {
     u8 unk249;
 } Obj;
 
-extern u8 D_80118CC8;
-extern u8 D_80115E0C[];
+extern u8 D_80118CC8_bobFrame;
+extern u8 D_80115E0C_bobTable[];
 
 void Banana_DancerBounce_80103E5C(Obj *o) {
     s32 i, j;
     switch (o->unk249) {
     case 0:
     case 1:
-        if (D_80118CC8 == 0) {
+        if (D_80118CC8_bobFrame == 0) {
             o->unk249 = 2;
         }
         break;
     case 2:
-        if (D_80118CC8 == 0) {
+        if (D_80118CC8_bobFrame == 0) {
             for (i = 0; i < 2; i++) {
                 ((Ent *)((u8 *)o + i * 0xB))->unk22D = 1;
                 ((Ent *)((u8 *)o + i * 0xB))->unk231 = 0;
@@ -42,10 +42,10 @@ void Banana_DancerBounce_80103E5C(Obj *o) {
             }
         }
         for (j = 2; j < 4; j++) {
-            { s8 *t = (s8 *)D_80115E0C; o->unk1F8[j].b = t[D_80118CC8]; }
+            { s8 *t = (s8 *)D_80115E0C_bobTable; o->unk1F8[j].b = t[D_80118CC8_bobFrame]; }
         }
         for (i = 4; i < 6; i++) {
-            { s8 *t = (s8 *)D_80115E0C; o->unk1F8[i].b += t[D_80118CC8]; }
+            { s8 *t = (s8 *)D_80115E0C_bobTable; o->unk1F8[i].b += t[D_80118CC8_bobFrame]; }
         }
         break;
     }

@@ -17,16 +17,16 @@ typedef struct {
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Sound_PlaySEAt_80087AF8(s32, Vec16_3 *);
 
-void Projectile_HitEffect_80084CD4(Struct80084CD4 *arg0, s32 arg1) {
-    if (arg1 != 2) {
-        Effect_Spawn_80069918(arg0->unk32, arg0->unk10);
-        if (arg1 == 0) {
-            if (arg0->unk26 != 0xFF) {
-                Sound_PlaySEAt_80087AF8(arg0->unk26, arg0->unk10);
+void Projectile_HitEffect_80084CD4(Struct80084CD4 *p, s32 reason) {
+    if (reason != 2) {
+        Effect_Spawn_80069918(p->unk32, p->unk10);
+        if (reason == 0) {
+            if (p->unk26 != 0xFF) {
+                Sound_PlaySEAt_80087AF8(p->unk26, p->unk10);
             }
         } else {
-            if (arg0->unk27 != 0xFF) {
-                Sound_PlaySEAt_80087AF8(arg0->unk27, arg0->unk10);
+            if (p->unk27 != 0xFF) {
+                Sound_PlaySEAt_80087AF8(p->unk27, p->unk10);
             }
         }
     }

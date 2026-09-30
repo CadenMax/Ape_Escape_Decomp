@@ -13,17 +13,17 @@ extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 // ZakoAI type 0x05 hit check: only a hit record with kind 0x800 hurts (func_80052600+80052884); other Spike hits spark (Zako_SpawnDeflectSparks_8005746C), SE 0x67, bounce back
-s32 ZakoAI_Type05_CheckHit_80053C34(Zako *arg0) {
-    if ((arg0->contact >> 28) == 0xB) {
-        if ((Collision_GetShape_800721D0((u16) arg0->contact & 0xFFF)->unk24 & 0xFF00) == 0x800) {
-            Zako_TakeHit_80052600(arg0);
-            Zako_PlayHitFX_80052884(arg0);
+s32 ZakoAI_Type05_CheckHit_80053C34(Zako *z) {
+    if ((z->contact >> 28) == 0xB) {
+        if ((Collision_GetShape_800721D0((u16) z->contact & 0xFFF)->unk24 & 0xFF00) == 0x800) {
+            Zako_TakeHit_80052600(z);
+            Zako_PlayHitFX_80052884(z);
             return 1;
         }
-        Zako_SpawnDeflectSparks_8005746C(arg0, 0, 0x72, 0);
-        Obj_PlaySE_80055424(arg0, 0x67);
-        arg0->unkA8 = -0x140;
-        arg0->unk8F++;
+        Zako_SpawnDeflectSparks_8005746C(z, 0, 0x72, 0);
+        Obj_PlaySE_80055424(z, 0x67);
+        z->unkA8 = -0x140;
+        z->unk8F++;
         return 0;
     }
     return 0;

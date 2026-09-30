@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern u16 D_8012DB10[];
+extern u16 D_8012DB10_atanTable[];
 
 s16 Boxing_Atan2_80110B90(s16 x, s16 y) {
     int ny;
@@ -11,24 +11,24 @@ s16 Boxing_Atan2_80110B90(s16 x, s16 y) {
                 if ((x | y) == 0) {
                     return 0;
                 }
-                return 0x400 - D_8012DB10[(y << 10) / x];
+                return 0x400 - D_8012DB10_atanTable[(y << 10) / x];
             }
-            return D_8012DB10[(x << 10) / y];
+            return D_8012DB10_atanTable[(x << 10) / y];
         }
         ny = -y;
         if (x >= ny) {
-            return D_8012DB10[(ny << 10) / x] + 0x400;
+            return D_8012DB10_atanTable[(ny << 10) / x] + 0x400;
         }
-        return 0x800 - D_8012DB10[(x << 10) / ny];
+        return 0x800 - D_8012DB10_atanTable[(x << 10) / ny];
     }
     if (y >= 0) {
         if (-x >= y) {
-            return D_8012DB10[(y << 10) / -x] + 0xC00;
+            return D_8012DB10_atanTable[(y << 10) / -x] + 0xC00;
         }
-        return (0x1000 - D_8012DB10[((-x) << 10) / y]) & 0xFFF;
+        return (0x1000 - D_8012DB10_atanTable[((-x) << 10) / y]) & 0xFFF;
     }
     if (-x >= -y) {
-        return 0xC00 - D_8012DB10[((-y) << 10) / -x];
+        return 0xC00 - D_8012DB10_atanTable[((-y) << 10) / -x];
     }
-    return D_8012DB10[((-x) << 10) / -y] + 0x800;
+    return D_8012DB10_atanTable[((-x) << 10) / -y] + 0x800;
 }

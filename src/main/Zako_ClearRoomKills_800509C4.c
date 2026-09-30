@@ -3,15 +3,15 @@
 extern s32 D_800B8DC0_zakoRoomKills[];
 
 void Zako_ClearRoomKills_800509C4(void) {
-    char *var_v0;
-    s32 var_v1;
+    char *p;
+    s32 i;
 
-    var_v1 = 7;
-    var_v0 = (char *) D_800B8DC0_zakoRoomKills;
-    var_v0 = var_v0 + 0x1C;
+    i = 7;
+    p = (char *) D_800B8DC0_zakoRoomKills;
+    p = p + 0x1C;
     do {
-        *(s32 *)var_v0 = 0;
-        var_v1 -= 1;
-        var_v0 -= 4;
-    } while (var_v1 >= 0);
+        *(s32 *)p = 0;
+        i -= 1;
+        p -= 4;
+    } while (i >= 0);
 }

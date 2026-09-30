@@ -3,10 +3,10 @@
 
 extern SndSeq D_800F5B80_sndSeqs[];
 
-s16 Snd_GetTempo_800A3100(s16 arg0) {
+s16 Snd_GetTempo_800A3100(s16 seq) {
     SndSeq *p;
 
     p = D_800F5B80_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     return p->tempo;
 }

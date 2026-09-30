@@ -11,23 +11,23 @@ typedef struct {
     s16 unk2;
 } Pair;
 
-extern s16 D_800BCE74;
-extern Unk1C D_80141D80[];
-extern Pair D_8016F258[];
+extern s16 D_800BCE74_listenerCount;
+extern Unk1C D_80141D80_listeners[];
+extern Pair D_8016F258_loopSEVoices[];
 extern s16 Ski_PlaySEPan_8011F358(s16, s16, s16, s16);
 
 void Ski_StartLoopSE_80112354(void) {
     s16 i;
 
-    for (i = 0; i < D_800BCE74; i++) {
-        D_80141D80[i].unkC = 0;
+    for (i = 0; i < D_800BCE74_listenerCount; i++) {
+        D_80141D80_listeners[i].unkC = 0;
     }
     for (i = 0; i < 4; i++) {
         do {
-            D_8016F258[i].unk0 = Ski_PlaySEPan_8011F358(0x14, 0, 0, 0x1000);
-        } while (D_8016F258[i].unk0 < 0);
+            D_8016F258_loopSEVoices[i].unk0 = Ski_PlaySEPan_8011F358(0x14, 0, 0, 0x1000);
+        } while (D_8016F258_loopSEVoices[i].unk0 < 0);
         do {
-            D_8016F258[i].unk2 = Ski_PlaySEPan_8011F358(0x15, 0, 0, 0x1000);
-        } while (D_8016F258[i].unk2 < 0);
+            D_8016F258_loopSEVoices[i].unk2 = Ski_PlaySEPan_8011F358(0x15, 0, 0, 0x1000);
+        } while (D_8016F258_loopSEVoices[i].unk2 < 0);
     }
 }

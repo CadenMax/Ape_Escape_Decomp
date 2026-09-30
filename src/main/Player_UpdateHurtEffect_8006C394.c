@@ -28,7 +28,7 @@ extern void Effect_SpawnZigzag_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3
 
 // // Runs the hurt effect started by func_8006C348 while unk6 counts down (kind 1 particles 0x24/3, kind 2 sparks + small smoke, kind 3 zigzags), then restores colourTarget to 0xFFFFFF.
 void Player_UpdateHurtEffect_8006C394(void) {
-    Vec3s16 sp10;
+    Vec3s16 pos;
     Player *p;
     s32 i;
     s32 id;
@@ -44,30 +44,30 @@ void Player_UpdateHurtEffect_8006C394(void) {
         p = &D_800EC2A0_player;
         for (; i < 2; i++) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp10.x = (p->posX + ((D_800AE9D0_rand1 >> 8) & 0x7F)) - 0x40;
+            pos.x = (p->posX + ((D_800AE9D0_rand1 >> 8) & 0x7F)) - 0x40;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp10.y = p->posY - ((D_800AE9D0_rand1 >> 10) + 0x40);
+            pos.y = p->posY - ((D_800AE9D0_rand1 >> 10) + 0x40);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp10.z = (p->posZ + ((D_800AE9D0_rand1 >> 8) & 0x7F)) - 0x40;
-            Effect_Spawn_80069918(0x24, &sp10);
-            Effect_Spawn_80069918(3, &sp10);
+            pos.z = (p->posZ + ((D_800AE9D0_rand1 >> 8) & 0x7F)) - 0x40;
+            Effect_Spawn_80069918(0x24, &pos);
+            Effect_Spawn_80069918(3, &pos);
         }
         break;
     case 2:
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        sp10.x = (D_800EC2A0_player.posX + ((D_800AE9D0_rand1 >> 8) & 0x3F)) - 0x20;
+        pos.x = (D_800EC2A0_player.posX + ((D_800AE9D0_rand1 >> 8) & 0x3F)) - 0x20;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        sp10.y = D_800EC2A0_player.posY - (((D_800AE9D0_rand1 >> 8) & 0x3F) + 0x20);
+        pos.y = D_800EC2A0_player.posY - (((D_800AE9D0_rand1 >> 8) & 0x3F) + 0x20);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        sp10.z = (D_800EC2A0_player.posZ + ((D_800AE9D0_rand1 >> 8) & 0x3F)) - 0x20;
-        Effect_Spawn_80069918(2, &sp10);
+        pos.z = (D_800EC2A0_player.posZ + ((D_800AE9D0_rand1 >> 8) & 0x3F)) - 0x20;
+        Effect_Spawn_80069918(2, &pos);
         id = 0x1C;
         if (D_800BAE38_waterFx.unk6 & 1) {
             id = 7;
         }
-        Effect_Spawn_80069918(id, &sp10);
+        Effect_Spawn_80069918(id, &pos);
         if ((D_800BAE3E & 3) == 0) {
-            Effect_SpawnSmokeSmall_8006D5E8(&sp10);
+            Effect_SpawnSmokeSmall_8006D5E8(&pos);
         }
         break;
     case 3:

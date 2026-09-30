@@ -8,16 +8,16 @@ typedef struct {
 extern Elem8 D_800F5150_slingLockOns[];
 
 void Slingshot_ClearLockOns_8007A364(void) {
-    s32 *var_v0;
-    s32 var_v1;
+    s32 *p;
+    s32 i;
     u8 *base;
 
-    var_v1 = 2;
+    i = 2;
     base = (u8 *)D_800F5150_slingLockOns;
-    var_v0 = (s32 *)(base + 0x10);
+    p = (s32 *)(base + 0x10);
     do {
-        *var_v0 = 0;
-        var_v1 -= 1;
-        var_v0 -= 2;
-    } while (var_v1 >= 0);
+        *p = 0;
+        i -= 1;
+        p -= 2;
+    } while (i >= 0);
 }

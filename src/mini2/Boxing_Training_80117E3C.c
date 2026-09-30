@@ -1,9 +1,9 @@
 #include "ctx.h"
 
-extern s16 D_800BCF1E;
-extern s16 D_800BCF1C;
-extern s16 D_800BCF44;
-extern u16 D_80146722[];
+extern s16 D_800BCF1E_loadedModelP2;
+extern s16 D_800BCF1C_loadedModel;
+extern s16 D_800BCF44_player1Boxer;
+extern u16 D_80146722_boxer1Id[];
 extern void Boxing_LoadHeads_80110464(void);
 extern s16 Boxing_SelectBoxer_8010CE00(s32, s32, s32);
 extern s16 Boxing_RunGame_80116FCC(s32);
@@ -12,14 +12,14 @@ extern void Boxing_PlaySE_80112038(s32);
 void Boxing_Training_80117E3C(void) {
     s16 r;
 
-    D_800BCF1E = -1;
-    D_800BCF1C = -1;
+    D_800BCF1E_loadedModelP2 = -1;
+    D_800BCF1C_loadedModel = -1;
     Boxing_LoadHeads_80110464();
-    r = Boxing_SelectBoxer_8010CE00(D_800BCF44, 0, 3);
+    r = Boxing_SelectBoxer_8010CE00(D_800BCF44_player1Boxer, 0, 3);
     if (r >= 0) {
-        D_800BCF44 = r;
+        D_800BCF44_player1Boxer = r;
     }
-    D_80146722[0] = D_800BCF44;
+    D_80146722_boxer1Id[0] = D_800BCF44_player1Boxer;
     while (Boxing_RunGame_80116FCC(0x800) == -2) {
         Boxing_PlaySE_80112038(3);
     }

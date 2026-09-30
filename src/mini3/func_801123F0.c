@@ -4,7 +4,7 @@ extern s32 D_80118C50;
 extern s32 D_80118C54;
 extern s32 D_80118C68;
 extern s32 D_80118C38;
-extern s32 D_80118C34;
+extern s32 D_80118C34_padPorts;
 extern s32 D_80118C40;
 extern s32 D_80118C44;
 extern s32 D_80118C48;
@@ -30,12 +30,12 @@ s32 func_801123F0(void) {
         if (D_80118C50 <= D_80118C54) {
             D_80118C44 = 0;
             D_80118C40 = D_80118C50;
-            if (func_80112680(D_80118C34 + D_80118C50 * 0xF0) == 0) {
+            if (func_80112680(D_80118C34_padPorts + D_80118C50 * 0xF0) == 0) {
                 D_80118C00(0xFFFF);
             }
             D_80118C48 = 0;
             while (D_80118C40 <= D_80118C54) {
-                func_80112894(D_80118C34 + D_80118C40 * 0xF0);
+                func_80112894(D_80118C34_padPorts + D_80118C40 * 0xF0);
             }
             D_80118C64->unkE = 0x88;
         }

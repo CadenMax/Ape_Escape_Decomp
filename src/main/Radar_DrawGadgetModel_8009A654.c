@@ -42,11 +42,11 @@ extern void Matrix_FromDirXZ_80014824(void *, MATRIX *);
 extern void func_800A3820(void *, s32, s32);
 extern void func_80030E80(MATRIX *, VECTOR *);
 
-void Radar_DrawGadgetModel_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 arg3) {
-    SVECTOR sp10;
-    MATRIX sp18;
-    VECTOR sp38;
-    VECTOR sp48;
+void Radar_DrawGadgetModel_8009A654(MATRIX *mat, s32 arg1, Unk9A654 *dir, s32 arg3) {
+    SVECTOR pos;
+    MATRIX m;
+    VECTOR scale;
+    VECTOR tmp;
     SVECTOR sp58;
     u32 *entry;
     s32 x;
@@ -54,46 +54,46 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 
     s32 z;
 
     entry = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    Model_ProjectRigid_800161E0((UnkArg80039E70 *)&D_800EC140_radarModel, (UnkE9D20 *)arg0, D_800E7DC0_projVerts);
+    Model_ProjectRigid_800161E0((UnkArg80039E70 *)&D_800EC140_radarModel, (UnkE9D20 *)mat, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, (UnkArg80039E70 *)&D_800EC140_radarModel);
     func_8002FB20(arg1);
     func_8002FB50(arg1);
-    func_80031250(D_800EC140_radarModel.unkC + 0x140, &sp10, &sp58);
-    Matrix_Identity_8004639C(&sp18);
-    sp18.t[0] = 4;
-    sp18.t[1] = 0x80;
-    sp18.t[2] = 4;
-    func_80030A50(arg3, &sp18);
-    func_800308B0(0x400, &sp18);
-    func_8002FF70(arg0, &sp18, &sp18);
-    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[13], (UnkE9D20 *)&sp18, D_800E7DC0_projVerts);
+    func_80031250(D_800EC140_radarModel.unkC + 0x140, &pos, &sp58);
+    Matrix_Identity_8004639C(&m);
+    m.t[0] = 4;
+    m.t[1] = 0x80;
+    m.t[2] = 4;
+    func_80030A50(arg3, &m);
+    func_800308B0(0x400, &m);
+    func_8002FF70(mat, &m, &m);
+    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[13], (UnkE9D20 *)&m, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel.unk10[13]);
-    Matrix_Identity_8004639C(&sp18);
-    sp18.t[0] = 4;
-    sp18.t[1] = 0x80;
-    sp18.t[2] = -0x40;
-    func_80030A50(arg3, &sp18);
-    func_800308B0(-0x400, &sp18);
-    func_8002FF70(arg0, &sp18, &sp18);
-    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[13], (UnkE9D20 *)&sp18, D_800E7DC0_projVerts);
+    Matrix_Identity_8004639C(&m);
+    m.t[0] = 4;
+    m.t[1] = 0x80;
+    m.t[2] = -0x40;
+    func_80030A50(arg3, &m);
+    func_800308B0(-0x400, &m);
+    func_8002FF70(mat, &m, &m);
+    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[13], (UnkE9D20 *)&m, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel.unk10[13]);
-    x = sp10.vx;
-    y = sp10.vy;
-    z = sp10.vz;
-    Matrix_FromDirXZ_80014824(arg2, &sp18);
-    if (arg2->unk2 > 0) {
-        func_800A3820(&sp48, 0, 0x10);
-        sp48.vx = arg2->unk2;
-        sp48.vy = arg2->unk2;
-        sp48.vz = arg2->unk2;
-        sp38 = sp48;
-        func_80030E80(&sp18, &sp38);
+    x = pos.vx;
+    y = pos.vy;
+    z = pos.vz;
+    Matrix_FromDirXZ_80014824(dir, &m);
+    if (dir->unk2 > 0) {
+        func_800A3820(&tmp, 0, 0x10);
+        tmp.vx = dir->unk2;
+        tmp.vy = dir->unk2;
+        tmp.vz = dir->unk2;
+        scale = tmp;
+        func_80030E80(&m, &scale);
     }
-    sp18.t[0] = x;
-    sp18.t[1] = y;
-    sp18.t[2] = z;
-    func_8002FF70(&D_800E7980_viewMatrix, &sp18, &sp18);
-    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[12], (UnkE9D20 *)&sp18, D_800E7DC0_projVerts);
+    m.t[0] = x;
+    m.t[1] = y;
+    m.t[2] = z;
+    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
+    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[12], (UnkE9D20 *)&m, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel.unk10[12]);
-    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[14], (UnkE9D20 *)&sp18, D_800E7DC0_projVerts);
+    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[14], (UnkE9D20 *)&m, D_800E7DC0_projVerts);
 }

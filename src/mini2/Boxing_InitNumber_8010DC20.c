@@ -23,7 +23,7 @@ typedef struct {
 } Num;
 
 extern s16 D_800BCD30[4];
-extern Tex D_80135EA0[];
+extern Tex D_80135EA0_textures[];
 
 void Boxing_InitNumber_8010DC20(Num *n, s16 v) {
     s16 i;
@@ -38,7 +38,7 @@ void Boxing_InitNumber_8010DC20(Num *n, s16 v) {
         for (j = 0; j < 8; j++) {
             n->spr[i][j].code = 0x65;
             n->spr[i][j].tag = 0x04000000;
-            n->spr[i][j].clut = D_80135EA0[15].unk2;
+            n->spr[i][j].clut = D_80135EA0_textures[15].unk2;
             n->spr[i][j].w = 0xC;
             n->spr[i][j].h = 0x10;
         }

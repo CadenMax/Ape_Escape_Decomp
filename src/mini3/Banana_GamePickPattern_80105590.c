@@ -17,7 +17,7 @@ typedef struct {
 } Obj;
 
 extern s32 func_80107840(void);
-extern u8 D_80116388[][10];
+extern u8 D_80116388_levelPatterns[][10];
 extern P64 D_80115E68[];
 extern P64 D_80115FA8[];
 extern P64 D_801160E8[];
@@ -30,7 +30,7 @@ void Banana_GamePickPattern_80105590(Obj *o) {
 
     r = func_80107840() % 10;
     h = &o->hi;
-    switch ((D_80116388[h->unk5EA])[r]) {
+    switch ((D_80116388_levelPatterns[h->unk5EA])[r]) {
     case 0:
         r = func_80107840();
         k = r % 4;

@@ -33,7 +33,7 @@ typedef struct Struct8008900C {
 
 extern s16 RoomObj_QuadrantBit_80088A94(s16, s16);
 
-s16 RoomObj_AreaMask_80088ACC(Struct8008900C *arg0) {
+s16 RoomObj_AreaMask_80088ACC(Struct8008900C *obj) {
     s16 x;
     s16 z;
     s16 dx;
@@ -42,10 +42,10 @@ s16 RoomObj_AreaMask_80088ACC(Struct8008900C *arg0) {
     s16 zp;
     s16 ret;
 
-    x = arg0->unk0;
-    dx = arg0->unk6;
-    z = arg0->unk4;
-    dz = arg0->unkA;
+    x = obj->unk0;
+    dx = obj->unk6;
+    z = obj->unk4;
+    dz = obj->unkA;
     xp = x + dx;
     zp = z + dz;
     ret = RoomObj_QuadrantBit_80088A94(xp, zp);

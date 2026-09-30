@@ -1,14 +1,14 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndCtl D_801806C0;
+extern SndCtl D_801806C0_sndCtl;
 
 extern s32 Snd_WaitTickIdle_80132B44(void);
 extern s16 Snd_ClampVolume_80132948(s32, s16);
 extern s32 Snd_StartSE_80130114(s32, s32, s32);
 
 s16 Snd_PlaySEEx_8013497C(u8 arg0, u8 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg5) {
-    SndCtl *p = &D_801806C0;
+    SndCtl *p = &D_801806C0_sndCtl;
     u8 id = arg0;
 
     if (Snd_WaitTickIdle_80132B44() != 0) {

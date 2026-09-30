@@ -32,7 +32,7 @@ typedef struct {
 extern Part D_80146100[];
 extern Tri D_80147470[];
 extern u32 D_8012CC50[];
-extern u8 *D_800BCE24;
+extern u8 *D_800BCE24_primCursor;
 
 extern void func_8011CD18(s32);
 extern void func_8011CCF8(s32, s32);
@@ -90,13 +90,13 @@ void Boxing_DrawConfetti_80104434(void *mat, u32 *ot) {
         t.v[2].vy += p->y;
         t.v[2].vz += p->z;
         gte_stszotz_b800(&otz);
-        prim = (PolyF3 *)D_800BCE24;
+        prim = (PolyF3 *)D_800BCE24_primCursor;
         prim->c0 = D_8012CC50[i & 7];
         prim->tag = 0x4000000;
         gte_stsxy3(&prim->xy0, &prim->xy1, &prim->xy2);
         if ((u16)otz < 0x400) {
-            func_8011C3C8(ot - otz, D_800BCE24);
-            D_800BCE24 += sizeof(PolyF3);
+            func_8011C3C8(ot - otz, D_800BCE24_primCursor);
+            D_800BCE24_primCursor += sizeof(PolyF3);
         }
         i++;
     } while (i < 0x50);

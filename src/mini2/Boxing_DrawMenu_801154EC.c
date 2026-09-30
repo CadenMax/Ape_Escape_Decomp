@@ -7,8 +7,8 @@ typedef struct Rect16 {
     s16 h;
 } Rect16;
 
-extern s16 D_800BCF30;
-extern u32 D_800BCE00;
+extern s16 D_800BCF30_menuCursor;
+extern u32 D_800BCE00_options;
 extern void Boxing_GetTextRect_80104CB4(s32, Rect16 *);
 extern void Boxing_PrintText_80104BA4(s16 *);
 
@@ -40,10 +40,10 @@ void Boxing_DrawMenu_801154EC(s32 *m, u16 flags, Rect16 *r) {
         } else {
             *r = rc;
         }
-        if (D_800BCF30 != i || (flags & 8)) {
+        if (D_800BCF30_menuCursor != i || (flags & 8)) {
             p = (s16 *)m[i + 1];
             k = m[i + m[0] + 1];
-            if ((k & ~0xFFF) == ~0xFFF && (D_800BCE00 & (1 << k))) {
+            if ((k & ~0xFFF) == ~0xFFF && (D_800BCE00_options & (1 << k))) {
                 while (*p++ != -1) {
                 }
             }

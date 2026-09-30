@@ -1,7 +1,7 @@
 #include "ctx.h"
 
-s32 RoomObj_SurfaceSoundId_8005BBB8(s32 arg0) {
-    switch ((s16)((arg0 & 0x1F) - 2)) {
+s32 RoomObj_SurfaceSoundId_8005BBB8(s32 surface) {
+    switch ((s16)((surface & 0x1F) - 2)) {
     case 8:  return 0x75;
     case 13: return 0x7E;
     case 7:  return 0x2A;

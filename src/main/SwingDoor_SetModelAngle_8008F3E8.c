@@ -18,52 +18,52 @@ typedef struct Vec3s {
 extern RoomModel *D_800B4E24_roomModels;
 extern void func_8002FCE0(Vec3s *, s32);
 
-s32 SwingDoor_SetModelAngle_8008F3E8(Unk8008F3E8_Obj *arg0, s32 arg1) {
-    Vec3s sp10;
+s32 SwingDoor_SetModelAngle_8008F3E8(Unk8008F3E8_Obj *e, s32 modelIdx) {
+    Vec3s rot;
     s32 kind;
     s32 val;
 
-    kind = *D_800B4E24_roomModels[arg1].model & 0xF;
+    kind = *D_800B4E24_roomModels[modelIdx].model & 0xF;
     if (kind != 3) {
         return 0;
     }
-    switch (arg0->unk0) {
+    switch (e->unk0) {
     case 1:
     case 0x65:
-        sp10.z = 0;
-        sp10.x = 0;
-        if (arg0->unk8 & 1) {
-            val = arg0->unk6;
+        rot.z = 0;
+        rot.x = 0;
+        if (e->unk8 & 1) {
+            val = e->unk6;
         } else {
-            val = -(s16) arg0->unk6;
+            val = -(s16) e->unk6;
         }
-        sp10.y = val;
+        rot.y = val;
         break;
     case 3:
     case 0x14:
-        if (((arg0->unk8 - 0x3C) & 1) == 0) {
-            sp10.z = 0;
-            sp10.y = 0;
-            if (arg0->unk8 == 0x3C) {
-                val = arg0->unk6;
+        if (((e->unk8 - 0x3C) & 1) == 0) {
+            rot.z = 0;
+            rot.y = 0;
+            if (e->unk8 == 0x3C) {
+                val = e->unk6;
             } else {
-                val = -(s16) arg0->unk6;
+                val = -(s16) e->unk6;
             }
-            sp10.x = val;
+            rot.x = val;
         } else {
-            sp10.x = 0;
-            sp10.y = 0;
-            if (arg0->unk8 == 0x3D) {
-                val = -(s16) arg0->unk6;
+            rot.x = 0;
+            rot.y = 0;
+            if (e->unk8 == 0x3D) {
+                val = -(s16) e->unk6;
             } else {
-                val = arg0->unk6;
+                val = e->unk6;
             }
-            sp10.z = val;
+            rot.z = val;
         }
         break;
     default:
         return 0;
     }
-    func_8002FCE0(&sp10, D_800B4E24_roomModels[arg1].mtx);
+    func_8002FCE0(&rot, D_800B4E24_roomModels[modelIdx].mtx);
     return 0;
 }

@@ -13,14 +13,14 @@ extern UnkEntry80051EB8 *D_800E7894;
 
 extern void Zako_DisableCollision_80051E54(Zako *);
 
-void Zako_Kill_80051EB8(Zako *arg0, s32 arg1) {
-    if (arg1 != 0) {
+void Zako_Kill_80051EB8(Zako *z, s32 countKill) {
+    if (countKill != 0) {
         D_800EC410_game.zakoKills++;
     }
-    arg0->status = 1;
-    arg0->flags.w &= ~0x10;
-    Zako_DisableCollision_80051E54(arg0);
-    if (arg0->spawner != 0xFF) {
-        D_800E7894[arg0->spawner].unk16 = 0;
+    z->status = 1;
+    z->flags.w &= ~0x10;
+    Zako_DisableCollision_80051E54(z);
+    if (z->spawner != 0xFF) {
+        D_800E7894[z->spawner].unk16 = 0;
     }
 }

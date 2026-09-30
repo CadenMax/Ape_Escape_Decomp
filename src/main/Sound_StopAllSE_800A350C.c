@@ -22,8 +22,8 @@ extern StructF3F4 *D_800E1934_spuRegs;
 extern SndSeq D_800F5B80_sndSeqs[];
 
 // Stops every active voice (24 = SPU voice count). The Sound Test binds it to
-// Select, labelled "Select  All Se Stop". Nonzero arg0 also clears state.
-void Sound_StopAllSE_800A350C(s16 arg0) {
+// Select, labelled "Select  All Se Stop". A nonzero `clear` also clears state.
+void Sound_StopAllSE_800A350C(s16 clear) {
     SndSeq *p = D_800F5B80_sndSeqs;
     u8 i;
 
@@ -33,7 +33,7 @@ void Sound_StopAllSE_800A350C(s16 arg0) {
     for (i = 0; i < 0x18; i++, p++) {
         if (D_800E08B0_sndVoices[i].isSE != 0) {
             D_800E08B0_sndVoices[i].released = 1;
-            if (arg0 != 0) {
+            if (clear != 0) {
                 D_800E1934_spuRegs->unk0[i].unk8 = 0;
                 D_800E1934_spuRegs->unk0[i].unkA = 0;
                 D_800E08B0_sndVoices[i].active = 0;

@@ -48,7 +48,7 @@ extern s32 Stage_CaptureGoalMet_80097B40(void);
 extern void Hud_ShowMonkeyPanel_80095324(s32);
 extern void Mem_Sfree_8008C144(void *);
 
-void Player_SetMode_8007B3D4(s32 arg0) {
+void Player_SetMode_8007B3D4(s32 mode) {
     SVECTOR v;
     Player *c10;
     Player *c11;
@@ -68,10 +68,10 @@ void Player_SetMode_8007B3D4(s32 arg0) {
     s32 d2;
     s32 t;
 
-    if (arg0 == 0xB || arg0 == 0xE) {
+    if (mode == 0xB || mode == 0xE) {
         D_800EC410_game.unk815A = 0xB;
         D_800F4E70_hudPanels.unk20 &= ~0x10;
-        if (arg0 == 0xB) {
+        if (mode == 0xB) {
             D_800EC410_game.freezeFlags = 0xE;
         }
         D_800EC2A0_player.moveX = 0;
@@ -87,7 +87,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
     case 0:
     case 5:
     case 6:
-        switch (arg0) {
+        switch (mode) {
         case 1:
             e4 = D_800B4E84_stageObj;
             c4 = &D_800EC2A0_player;
@@ -127,7 +127,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             D_800F5234_captureTimer = 0x26;
             break;
         case 5:
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
             Player_SetState_80064268(0x38);
             c7 = &D_800EC2A0_player;
             c7->targetDir.vy = 0;
@@ -136,7 +136,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             func_80030200(&c7->targetDir, &c7->targetDir);
             break;
         case 6:
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
             Player_SetState_80064268(0x3D);
             c8 = &D_800EC2A0_player;
             d1 = Vec_Length_80046638(c8->posX - c8->segAX, 0, c8->posZ - c8->segAZ);
@@ -149,7 +149,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             c8->segLen = Math_Sqrt_800465A4(func_80030200(&v, &c8->segDir));
             break;
         case 10:
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
             c9 = &D_800EC2A0_player;
             D_800B4E30_idleAnim->unk84 = c9->heldGadget;
             Gadget_Switch_8007ACC4(9, c9->heldGadget);
@@ -164,7 +164,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             Player_SetIdleAnim_80032AFC(D_800B4E30_idleAnim->unk80);
             break;
         case 9:
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
             Player_SetState_80064268(0x48);
             c10 = &D_800EC2A0_player;
             c10->prevVelZ = 0;
@@ -176,7 +176,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             Camera_ExitLook_80048450();
             break;
         case 12:
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
             c11 = &D_800EC2A0_player;
             c11->flyTimer = 0x1E;
             c11->posY -= 0x200;
@@ -184,25 +184,25 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             c11->blendTimer = 0;
             break;
         case 7:
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
             Player_SetState_80064268(0x2E);
             break;
         case 0:
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
             D_800EC410_game.unk815A = 0;
             D_800EC410_game.freezeFlags = 0;
             break;
         case 13:
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
             D_800EC3A0_playerFlyTimer = 0;
             break;
         default:
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
             break;
         }
         break;
     case 1:
-        D_800EC410_game.playerMode = arg0;
+        D_800EC410_game.playerMode = mode;
         e16 = D_800B4E84_stageObj;
         if (e16->hp <= 0) {
             Sound_PlaySE_800878D0(0x79);
@@ -230,7 +230,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         Gadget_Switch_8007ACC4(c16->prevGadget, c16->heldGadget);
         break;
     case 3:
-        D_800EC410_game.playerMode = arg0;
+        D_800EC410_game.playerMode = mode;
         Player_SetState_80064268(8);
         e17 = D_800B4E84_stageObj;
         c17 = &D_800EC2A0_player;
@@ -250,23 +250,23 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         Gadget_Switch_8007ACC4(c17->prevGadget, c17->heldGadget);
         break;
     case 8:
-        switch (arg0) {
+        switch (mode) {
         case 0:
         default:
             D_800EC410_game.freezeFlags = 0;
             if (D_800EC410_game.level == 0x20) {
                 Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
-                D_800EC410_game.playerMode = arg0;
+                D_800EC410_game.playerMode = mode;
             } else if (Stage_CaptureGoalMet_80097B40() != 0) {
                 Game_Transition_8005D130(0x12, D_800EC410_game.room, D_800EC410_game.entrance);
             } else {
                 Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
                 Hud_ShowMonkeyPanel_80095324(0);
-                D_800EC410_game.playerMode = arg0;
+                D_800EC410_game.playerMode = mode;
             }
             break;
         case 9:
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
             Player_SetState_80064268(0x48);
             c21 = &D_800EC2A0_player;
             c21->prevVelZ = 0;
@@ -278,7 +278,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         }
         break;
     case 10:
-        D_800EC410_game.playerMode = arg0;
+        D_800EC410_game.playerMode = mode;
         Gadget_Switch_8007ACC4(D_800B4E30_idleAnim->unk84, -1);
         Mem_Sfree_8008C144((void *)D_800B4E30_idleAnim->unk80);
         Mem_Sfree_8008C144(D_800B4E30_idleAnim);
@@ -287,11 +287,11 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         D_800EC32C_playerBlendTimer = 0;
         break;
     default:
-        if (arg0 == 0xD) {
-            D_800EC410_game.playerMode = arg0;
+        if (mode == 0xD) {
+            D_800EC410_game.playerMode = mode;
             D_800EC3A0_playerFlyTimer = 0;
         } else {
-            D_800EC410_game.playerMode = arg0;
+            D_800EC410_game.playerMode = mode;
         }
         break;
     }

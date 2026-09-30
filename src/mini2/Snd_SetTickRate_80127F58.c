@@ -1,12 +1,12 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndCtl D_80170F00;
-extern SndSeq D_8016F3F8[];
-extern SndVoice D_8016E370[];
+extern SndCtl D_80170F00_sndCtl;
+extern SndSeq D_8016F3F8_sndSeqs[];
+extern SndVoice D_8016E370_sndVoices[];
 
 void Snd_SetTickRate_80127F58(s16 mode) {
-    SndCtl *p = &D_80170F00;
+    SndCtl *p = &D_80170F00_sndCtl;
     switch (mode) {
     case 0:
         p->rate = 0x3C;
@@ -22,12 +22,12 @@ s32 func_80127F94(s16 mode) {
     u8 i;
     s32 bit;
     SndVoice *e;
-    SndSeq *p = D_8016F3F8;
+    SndSeq *p = D_8016F3F8_sndSeqs;
 
     for (i = 0; i < 24U; i++, p++) {
         switch (mode) {
         case 0:
-            e = &D_8016E370[i];
+            e = &D_8016E370_sndVoices[i];
             bit = 0;
             if (e->isSE == 1) {
                 bit = e->active == 1;
@@ -35,7 +35,7 @@ s32 func_80127F94(s16 mode) {
             mask |= bit << i;
             break;
         case 1:
-            e = &D_8016E370[i];
+            e = &D_8016E370_sndVoices[i];
             bit = 0;
             if (e->isSE == 0) {
                 bit = e->active == 1;

@@ -7,12 +7,12 @@ extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 // Player condition 20: on the ground and the ground height one velY step ahead is above posY + 3 * velY / 4096. Not used by the lists in the player data.
 s32 func_80065378(void) {
     s32 ret;
-    s16 temp;
+    s16 groundY;
 
     ret = 0;
     if (D_800EC2A0_player.onGround != 0) {
-        temp = Ground_GetHeight_80043420(D_800EC2A0_player.posX, D_800EC2A0_player.posY + D_800EC2A0_player.velY / 4096, D_800EC2A0_player.posZ);
-        if (temp < D_800EC2A0_player.posY + (D_800EC2A0_player.velY / 4096) * 3) {
+        groundY = Ground_GetHeight_80043420(D_800EC2A0_player.posX, D_800EC2A0_player.posY + D_800EC2A0_player.velY / 4096, D_800EC2A0_player.posZ);
+        if (groundY < D_800EC2A0_player.posY + (D_800EC2A0_player.velY / 4096) * 3) {
             ret = 1;
         }
     }

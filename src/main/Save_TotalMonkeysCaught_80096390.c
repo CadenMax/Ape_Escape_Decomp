@@ -2,12 +2,12 @@
 
 extern u8 D_800DFD58_levelMonkeysCaught[];
 
-s32 Save_TotalMonkeysCaught_80096390(u8 *arg0) {
+s32 Save_TotalMonkeysCaught_80096390(u8 *counts) {
     s32 sum;
     s32 i;
     u8 *p;
 
-    p = arg0;
+    p = counts;
     if (p == 0) {
         p = D_800DFD58_levelMonkeysCaught;
     }

@@ -7,7 +7,7 @@ typedef struct SpuRegs {
     s16 mvolR;
 } SpuRegs;
 
-extern SndCtl D_801806C0;
+extern SndCtl D_801806C0_sndCtl;
 extern s16 Snd_MonoMix_80132920(s16 arg0, s16 arg1);
 
 void Snd_SetReverbDepth_801338CC(s16 arg0, s16 arg1) {
@@ -15,10 +15,10 @@ void Snd_SetReverbDepth_801338CC(s16 arg0, s16 arg1) {
     s16 l;
     s16 r;
 
-    if (D_801806C0.reverbType != 0 && arg0 < 0x80 && arg1 < 0x80) {
+    if (D_801806C0_sndCtl.reverbType != 0 && arg0 < 0x80 && arg1 < 0x80) {
         l = arg0 << 8;
         r = arg1 << 8;
-        if (D_801806C0.mono != 0) {
+        if (D_801806C0_sndCtl.mono != 0) {
             r = Snd_MonoMix_80132920(l, r);
             l = r;
         }

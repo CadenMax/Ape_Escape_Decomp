@@ -6,7 +6,7 @@ typedef struct Unk8016F3F4 {
     s16 unk182;
 } Unk8016F3F4;
 
-extern Unk8016F3F4 *D_8016F3F4;
+extern Unk8016F3F4 *D_8016F3F4_spuRegs;
 
 void Snd_SetMasterVolume_80128098(s32 arg0, s32 arg1) {
     s32 var_a0;
@@ -22,6 +22,6 @@ void Snd_SetMasterVolume_80128098(s32 arg0, s32 arg1) {
     } else {
         var_v1 = arg1 << 7;
     }
-    D_8016F3F4->unk180 = var_a0;
-    D_8016F3F4->unk182 = var_v1;
+    D_8016F3F4_spuRegs->unk180 = var_a0;
+    D_8016F3F4_spuRegs->unk182 = var_v1;
 }

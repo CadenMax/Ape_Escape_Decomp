@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndVoice D_8016E370[24];
-extern SndCtl D_80170F00;
+extern SndVoice D_8016E370_sndVoices[24];
+extern SndCtl D_80170F00_sndCtl;
 
 u8 Snd_AllocSEVoice_80123964(u8 arg0, u8 arg1) {
     SndCtl *g;
@@ -16,14 +16,14 @@ u8 Snd_AllocSEVoice_80123964(u8 arg0, u8 arg1) {
     u8 idx;
 
     found = 0;
-    g = &D_80170F00;
+    g = &D_80170F00_sndCtl;
     min = 0x18;
     if (arg0 != 0) {
         for (i = 0; i < 0x18; i++) {
-            if (D_8016E370[i].isSE == 1 && D_8016E370[i].seGroup == arg0) {
+            if (D_8016E370_sndVoices[i].isSE == 1 && D_8016E370_sndVoices[i].seGroup == arg0) {
                 for (j = 0; j < 0x18; j++) {
-                    if (D_8016E370[i].age < D_8016E370[j].age && D_8016E370[i].age != 0x40) {
-                        D_8016E370[j].age = D_8016E370[j].age - 1;
+                    if (D_8016E370_sndVoices[i].age < D_8016E370_sndVoices[j].age && D_8016E370_sndVoices[i].age != 0x40) {
+                        D_8016E370_sndVoices[j].age = D_8016E370_sndVoices[j].age - 1;
                     }
                 }
                 arg0 = i;
@@ -35,18 +35,18 @@ u8 Snd_AllocSEVoice_80123964(u8 arg0, u8 arg1) {
     if (g->seVoices >= g->seVoiceMax) {
         for (j = 0; j < 0x18; j++) {
             for (i = 0; i < 0x18; i++) {
-                if (D_8016E370[i].isSE == 1) {
-                    if (D_8016E370[i].age >= j && D_8016E370[i].age < min) {
-                        min = D_8016E370[i].age;
+                if (D_8016E370_sndVoices[i].isSE == 1) {
+                    if (D_8016E370_sndVoices[i].age >= j && D_8016E370_sndVoices[i].age < min) {
+                        min = D_8016E370_sndVoices[i].age;
                         found = i;
                     }
                 }
             }
-            if (D_8016E370[found].sePriority <= arg1) {
+            if (D_8016E370_sndVoices[found].sePriority <= arg1) {
                 for (j = 0; j < 0x18; j++) {
-                    w = D_8016E370[j].age;
+                    w = D_8016E370_sndVoices[j].age;
                     if (min < w && w != 0xFFFF) {
-                        D_8016E370[j].age = w - 1;
+                        D_8016E370_sndVoices[j].age = w - 1;
                     }
                 }
                 arg0 = found;
@@ -65,17 +65,17 @@ u8 Snd_AllocSEVoice_80123964(u8 arg0, u8 arg1) {
             idx = 0;
         }
         g->allocCursor = idx;
-        if (D_8016E370[g->allocCursor].active == 0) {
+        if (D_8016E370_sndVoices[g->allocCursor].active == 0) {
             arg0 = *(volatile u8 *)&g->allocCursor;
             g->seVoices++;
             goto end;
         }
     }
     for (i = 0; i < 0x18; i++) {
-        if (D_8016E370[i].released == 1 && D_8016E370[i].isSE != 1) {
+        if (D_8016E370_sndVoices[i].released == 1 && D_8016E370_sndVoices[i].isSE != 1) {
             for (j = i; j < 0x18; j++) {
-                if (D_8016E370[j].released == 1 && D_8016E370[j].isSE != 1 && D_8016E370[j].age < min) {
-                    min = D_8016E370[j].age;
+                if (D_8016E370_sndVoices[j].released == 1 && D_8016E370_sndVoices[j].isSE != 1 && D_8016E370_sndVoices[j].age < min) {
+                    min = D_8016E370_sndVoices[j].age;
                     arg0 = j;
                 }
             }
@@ -83,16 +83,16 @@ u8 Snd_AllocSEVoice_80123964(u8 arg0, u8 arg1) {
         }
     }
     for (i = 0; i < 0x18; i++) {
-        if (D_8016E370[i].isSE != 1 && D_8016E370[i].age < min) {
-            min = D_8016E370[i].age;
+        if (D_8016E370_sndVoices[i].isSE != 1 && D_8016E370_sndVoices[i].age < min) {
+            min = D_8016E370_sndVoices[i].age;
             arg0 = i;
         }
     }
 shift:
     for (j = 0; j < 0x18; j++) {
-        y = D_8016E370[j].age;
+        y = D_8016E370_sndVoices[j].age;
         if (min < y && y != 0xFFFF) {
-            D_8016E370[j].age = y - 1;
+            D_8016E370_sndVoices[j].age = y - 1;
         }
     }
     g->seVoices++;

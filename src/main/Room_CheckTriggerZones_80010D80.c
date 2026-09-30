@@ -23,7 +23,7 @@ extern u32 Vec_Length_80046638(s32, s32, s32);
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
 
-s32 Room_CheckTriggerZones_80010D80(s32 arg0) {
+s32 Room_CheckTriggerZones_80010D80(s32 mode) {
     Zone *z;
     Zone *zones;
     s32 i;
@@ -39,7 +39,7 @@ s32 Room_CheckTriggerZones_80010D80(s32 arg0) {
     zones = D_800EC410_game.triggerZones;
     for (i = 0; i < D_800EC410_game.triggerZoneCount; i++) {
         z = zones + i;
-        if (arg0 == 0) {
+        if (mode == 0) {
             if (z->type == 2 && D_800EC410_game.gameMode == 0x11) {
                 if (ABSDIFF(D_800EC2A0_player.posX, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.posY, z->y) < z->hy &&
                     ABSDIFF(D_800EC2A0_player.posZ, z->z) < z->hz) {

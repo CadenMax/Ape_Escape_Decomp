@@ -20,13 +20,13 @@ typedef struct {
     /* 0x24 */ s32 unk24;
 } Unk80168970;
 
-extern Unk80168970 D_80168970[8];
+extern Unk80168970 D_80168970_particles[8];
 
 void Boxing_UpdateParticles_80110394(void) {
     Unk80168970 *p;
     s16 i;
 
-    p = D_80168970;
+    p = D_80168970_particles;
     for (i = 0; i < 8; p++, i++) {
         if (p->count != 0) {
             p->px += p->vx;

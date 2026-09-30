@@ -5,16 +5,16 @@ typedef struct Block {
     s32 size;
 } Block;
 
-extern Block *D_800BCF08;
-extern u8 *D_800BCF0C;
-extern s32 D_800BCF00;
+extern Block *D_800BCF08_heapHead;
+extern u8 *D_800BCF0C_heapEnd;
+extern s32 D_800BCF00_lastFileSize;
 typedef struct {
     s16 flag;
     s16 pad[5];
 } Panic;
 
-extern Panic D_801FFFFF;
-#define HEAP_PANIC() (D_801FFFFF.flag = 0)
+extern Panic D_801FFFFF_heapPanic;
+#define HEAP_PANIC() (D_801FFFFF_heapPanic.flag = 0)
 
 void Boxing_Free_80111EF0(void *ptr) {
     Block save[2];
@@ -26,7 +26,7 @@ void Boxing_Free_80111EF0(void *ptr) {
         return;
     }
     blk = (Block *)((u8 *)ptr - 8);
-    cur = D_800BCF08;
+    cur = D_800BCF08_heapHead;
 search:
     if (cur == blk) {
         if (cur->size == 0) {
@@ -41,7 +41,7 @@ search:
     }
     goto search;
 merge:
-    cur = D_800BCF08;
+    cur = D_800BCF08_heapHead;
 scan:
     next = cur->next;
     if (next == 0) {
@@ -56,7 +56,7 @@ scan:
 }
 
 s32 func_80111F90(void) {
-    return D_800BCF00;
+    return D_800BCF00_lastFileSize;
 }
 
 void func_80111F9C(void *ptr) {
@@ -66,7 +66,7 @@ void func_80111F9C(void *ptr) {
     Block *next;
 
     blk = (Block *)((u8 *)ptr - 8);
-    cur = D_800BCF08;
+    cur = D_800BCF08_heapHead;
 search:
     if (cur == blk) {
         if (cur->size == 0) {
@@ -81,7 +81,7 @@ search:
     }
     goto search;
 merge:
-    cur = D_800BCF08;
+    cur = D_800BCF08_heapHead;
 scan:
     next = cur->next;
     if (next == 0) {

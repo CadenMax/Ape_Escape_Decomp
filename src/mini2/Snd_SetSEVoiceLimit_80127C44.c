@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndVoice D_8016E370[];
-extern SndCtl D_80170F00;
+extern SndVoice D_8016E370_sndVoices[];
+extern SndCtl D_80170F00_sndCtl;
 
 s16 Snd_SetSEVoiceLimit_80127C44(s16 arg0) {
     SndCtl *p;
@@ -12,12 +12,12 @@ s16 Snd_SetSEVoiceLimit_80127C44(s16 arg0) {
 
     ret = arg0;
     count = 0;
-    p = &D_80170F00;
+    p = &D_80170F00_sndCtl;
     if (arg0 >= 0x19) {
         goto fail;
     }
     for (i = 0; i < 0x18; i++) {
-        if (D_8016E370[i].isSE != 0) {
+        if (D_8016E370_sndVoices[i].isSE != 0) {
             count++;
         }
     }

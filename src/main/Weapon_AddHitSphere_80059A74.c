@@ -27,18 +27,18 @@ typedef struct Unk80059A74 {
 extern Unk80059A74Sub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
-void Weapon_AddHitSphere_80059A74(Unk80059A74 *arg0, s16 arg1, s16 arg2, s16 arg3) {
+void Weapon_AddHitSphere_80059A74(Unk80059A74 *w, s16 arg1, s16 arg2, s16 arg3) {
     Unk80059A74Sub *p;
 
     p = Collision_AllocShape_80072280();
-    arg0->unk0 = p;
+    w->unk0 = p;
     if (p != 0) {
-        p->unk0 = arg0->unk1C;
-        arg0->unk0->unk4 = arg0->unk1E - 0x40;
-        arg0->unk0->unk8 = arg0->unk20;
-        arg0->unk0->unk20 = arg1;
-        arg0->unk0->unk24 = arg2;
-        arg0->unk0->unk26 = arg3;
-        Collision_Set_80071EA4(6, arg0->unk0, arg0->unk4);
+        p->unk0 = w->unk1C;
+        w->unk0->unk4 = w->unk1E - 0x40;
+        w->unk0->unk8 = w->unk20;
+        w->unk0->unk20 = arg1;
+        w->unk0->unk24 = arg2;
+        w->unk0->unk26 = arg3;
+        Collision_Set_80071EA4(6, w->unk0, w->unk4);
     }
 }

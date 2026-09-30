@@ -6,15 +6,15 @@ extern Zako D_800E6A20_zako[];
 extern s16 Zako_FindSlotByType_800569E4(s16 arg0, s32 arg1);
 extern void Zako_Respawn_80056B04(Zako *arg0, s32 arg1, s16 arg2);
 
-Zako *Zako_SpawnType_80056BE4(s16 arg0, s32 arg1, s16 arg2) {
-    s16 index;
-    Zako *entry;
+Zako *Zako_SpawnType_80056BE4(s16 type, s32 arg1, s16 arg2) {
+    s16 slot;
+    Zako *z;
 
-    index = Zako_FindSlotByType_800569E4(arg0, 0);
-    if (index == -1) {
+    slot = Zako_FindSlotByType_800569E4(type, 0);
+    if (slot == -1) {
         return (Zako *)0;
     }
-    entry = &D_800E6A20_zako[index];
-    Zako_Respawn_80056B04(entry, arg1, arg2);
-    return entry;
+    z = &D_800E6A20_zako[slot];
+    Zako_Respawn_80056B04(z, arg1, arg2);
+    return z;
 }

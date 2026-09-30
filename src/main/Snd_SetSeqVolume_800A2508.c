@@ -16,7 +16,7 @@ extern StructB4EA0 *D_800B4EA0_sndChannel;
 
 extern void Snd_UpdateVoiceVolume_800A09E0(u16, SndVoice *);
 
-s16 Snd_SetSeqVolume_800A2508(s16 arg0, s16 arg1) {
+s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol) {
     u16 ret;
     SndSeq *p;
     SndVoice *e;
@@ -26,22 +26,22 @@ s16 Snd_SetSeqVolume_800A2508(s16 arg0, s16 arg1) {
     s16 idx;
 
     p = D_800F5B80_sndSeqs;
-    if (arg0 < 0x18) {
-        if (arg1 < 0x80) {
-            p += arg0;
+    if (seq < 0x18) {
+        if (vol < 0x80) {
+            p += seq;
             if (p->loaded != 0) {
                 D_800B4EA4 = p->data;
                 ret = *D_800B4EA4;
-                *D_800B4EA4 = arg1;
+                *D_800B4EA4 = vol;
                 D_800B4EA0_sndChannel = (StructB4EA0 *) (p->data + 0x10);
                 for (i = 0; i < 0x10; i++) {
-                    D_800B4EA0_sndChannel->unkE = (D_800B4EA0_sndChannel->unk3 * arg1) >> 7;
+                    D_800B4EA0_sndChannel->unkE = (D_800B4EA0_sndChannel->unk3 * vol) >> 7;
                     D_800B4EA0_sndChannel++;
                 }
                 i = 0;
                 base = (u32) D_800E08B0_sndVoices;
                 state = 1;
-                idx = arg0;
+                idx = seq;
                 for (; i < 0x18; i++) {
                     e = (SndVoice *) (i * sizeof(SndVoice) + base);
                     if (e->active == state && e->bank == p->bank && e->isSE == 0 && e->seq == idx) {

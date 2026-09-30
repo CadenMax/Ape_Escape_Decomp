@@ -10,28 +10,28 @@ typedef struct Vec56B04 {
 extern void Collision_Set_80071EA4(s32, void *, s32);
 extern void Target_Add_8007CDE8(void *);
 
-void Zako_Respawn_80056B04(Zako *arg0, Vec56B04 *arg1, s16 arg2) {
-    arg0->flags.w |= 0x10;
-    if (arg1 != 0) {
-        arg0->posX = arg1->x;
-        arg0->posY = arg1->y;
-        arg0->posZ = arg1->z;
+void Zako_Respawn_80056B04(Zako *z, Vec56B04 *pos, s16 parent) {
+    z->flags.w |= 0x10;
+    if (pos != 0) {
+        z->posX = pos->x;
+        z->posY = pos->y;
+        z->posZ = pos->z;
     } else {
-        arg0->posX = arg0->homeX;
-        arg0->posY = arg0->homeY;
-        arg0->posZ = arg0->homeZ;
+        z->posX = z->homeX;
+        z->posY = z->homeY;
+        z->posZ = z->homeZ;
     }
-    arg0->state = 1;
-    arg0->life = 1;
-    arg0->parent = arg2;
-    arg0->flags.w &= ~8;
-    arg0->animFrame = 0;
-    arg0->anim = 0;
-    arg0->flags.w &= ~2;
-    if ((arg0->flags.w >> 14) & 1) {
-        Collision_Set_80071EA4(4, &arg0->posX, (s32) arg0);
-        if ((arg0->flags.w >> 27) & 1) {
-            Target_Add_8007CDE8(&arg0->rootTrans);
+    z->state = 1;
+    z->life = 1;
+    z->parent = parent;
+    z->flags.w &= ~8;
+    z->animFrame = 0;
+    z->anim = 0;
+    z->flags.w &= ~2;
+    if ((z->flags.w >> 14) & 1) {
+        Collision_Set_80071EA4(4, &z->posX, (s32) z);
+        if ((z->flags.w >> 27) & 1) {
+            Target_Add_8007CDE8(&z->rootTrans);
         }
     }
 }

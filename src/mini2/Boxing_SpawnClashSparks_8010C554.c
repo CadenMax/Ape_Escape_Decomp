@@ -24,11 +24,11 @@ typedef struct Part {
     Tex16 *unk24;
 } Part;
 
-extern Part D_80168970[];
+extern Part D_80168970_particles[];
 extern s16 D_8012CEC4[];
 extern s16 D_8012CED4[];
-extern Tex16 D_80135EA0[];
-extern s16 D_8012E354[];
+extern Tex16 D_80135EA0_textures[];
+extern s16 D_8012E354_sinTable[];
 extern s32 D_8012CEE4[];
 extern s32 D_8012CF04[];
 extern s32 Boxing_Rand_80111D38(void);
@@ -40,7 +40,7 @@ static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 arg4) {
     u8 c;
     s16 i;
 
-    p = D_80168970;
+    p = D_80168970_particles;
     for (i = 0; i < 8; i++, p++) {
         if (p->unk21 == 0) {
             break;
@@ -59,7 +59,7 @@ static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 arg4) {
     p->unkA = 0;
     p->unkC = 0;
     p->unk20 = type;
-    tex = &D_80135EA0[D_8012CED4[type]];
+    tex = &D_80135EA0_textures[D_8012CED4[type]];
     p->unk23 = 0;
     p->unk24 = tex;
     c = D_8012CEC4[type];
@@ -74,8 +74,8 @@ void Boxing_SpawnClashSparks_8010C554(s16 x, s16 y, s16 z) {
     Part *p;
 
     r = Boxing_Rand_80111D38();
-    v.vx = D_8012E354[r & 0x3FF] * 3;
-    v.vy = D_8012E354[(r + 0x100) & 0x3FF] * 3;
+    v.vx = D_8012E354_sinTable[r & 0x3FF] * 3;
+    v.vy = D_8012E354_sinTable[(r + 0x100) & 0x3FF] * 3;
     v.vz = 0;
     p = alloc_part(x, y, z, 5, 0x10);
     if (p == 0) {

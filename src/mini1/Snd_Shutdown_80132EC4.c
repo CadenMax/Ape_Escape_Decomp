@@ -12,10 +12,10 @@ typedef struct UnkStruct8017EBB4 {
     s16 unk1AC;
 } UnkStruct8017EBB4;
 
-extern UnkStruct8017EBB4 *D_8017EBB4;
-extern SndCtl D_801806C0;
-extern s16 D_8017DB30[24][51];
-extern s32 D_8017E4C0[127][3];
+extern UnkStruct8017EBB4 *D_8017EBB4_spuRegs;
+extern SndCtl D_801806C0_sndCtl;
+extern s16 D_8017DB30_sndVoices[24][51];
+extern s32 D_8017E4C0_sndBanks[127][3];
 
 extern void func_80129058(void);
 extern void func_80129068(void);
@@ -27,8 +27,8 @@ void Snd_Shutdown_80132EC4(void) {
     SndCtl *p;
     UnkStruct8017EBB4 *q;
 
-    p = &D_801806C0;
-    q = D_8017EBB4;
+    p = &D_801806C0_sndCtl;
+    q = D_8017EBB4_spuRegs;
     q->unk18C = 0;
     q->unk184 = 0;
     q->unk180 = 0;
@@ -40,13 +40,13 @@ void Snd_Shutdown_80132EC4(void) {
 
     for (j = 0; j < 24; j++) {
         for (i = 0; i < 50; i++) {
-            D_8017DB30[j][i] = 0;
+            D_8017DB30_sndVoices[j][i] = 0;
         }
     }
 
     for (j = 0; j < 127; j++) {
         for (i = 0; i < 3; i++) {
-            D_8017E4C0[j][i] = 0;
+            D_8017E4C0_sndBanks[j][i] = 0;
         }
     }
 }

@@ -27,12 +27,12 @@ typedef struct {
     Pos off[6];
 } Obj;
 
-extern u8 D_80118CC9;
-extern char D_80100078[];
-extern char D_80100084[];
-extern char D_80100090[];
-extern char D_8010009C[];
-extern char D_801000A8[];
+extern u8 D_80118CC9_partsLoaded;
+extern char D_80100078_headTimName[];
+extern char D_80100084_bodyTimName[];
+extern char D_80100090_ponponTimName[];
+extern char D_8010009C_leftTimName[];
+extern char D_801000A8_rightTimName[];
 
 extern void Banana_LoadTimFile_80101B8C(char *, s32, s32, s32, s32, s32);
 extern void Banana_DancerReset_801026C0(Obj *);
@@ -85,13 +85,13 @@ void Banana_DancerInit_80102334(Obj *o, s32 x, s32 y) {
     s32 j;
     PolyFT4 *p;
 
-    if (!D_80118CC9) {
-        D_80118CC9 = 1;
-        Banana_LoadTimFile_80101B8C(D_80100078, 0x140, 0x100, 0x300, 0x1F1, 0);
-        Banana_LoadTimFile_80101B8C(D_80100084, 0x140, 0x13C, 0x300, 0x1F2, 0);
-        Banana_LoadTimFile_80101B8C(D_80100090, 0x140, 0x164, 0x300, 0x1F3, 0);
-        Banana_LoadTimFile_80101B8C(D_8010009C, 0x140, 0x18C, 0x300, 0x1F4, 0);
-        Banana_LoadTimFile_80101B8C(D_801000A8, 0x140, 0x1AA, 0x300, 0x1F5, 0);
+    if (!D_80118CC9_partsLoaded) {
+        D_80118CC9_partsLoaded = 1;
+        Banana_LoadTimFile_80101B8C(D_80100078_headTimName, 0x140, 0x100, 0x300, 0x1F1, 0);
+        Banana_LoadTimFile_80101B8C(D_80100084_bodyTimName, 0x140, 0x13C, 0x300, 0x1F2, 0);
+        Banana_LoadTimFile_80101B8C(D_80100090_ponponTimName, 0x140, 0x164, 0x300, 0x1F3, 0);
+        Banana_LoadTimFile_80101B8C(D_8010009C_leftTimName, 0x140, 0x18C, 0x300, 0x1F4, 0);
+        Banana_LoadTimFile_80101B8C(D_801000A8_rightTimName, 0x140, 0x1AA, 0x300, 0x1F5, 0);
     }
     Banana_DancerReset_801026C0(o);
     o->pos[0].x = x + 10;

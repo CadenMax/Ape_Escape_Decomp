@@ -53,23 +53,23 @@ extern s16 RoomObj_AreaMask_80088ACC(Struct8008900C *);
 extern s32 RoomObj_ProbeGround_8008B484(Struct8008900C *, s16, s16, s16 *);
 
 // // D_800B3404_roomObjHandlers[1], the kind-1 push block: falls with gravity (+0x10 per frame) to RoomObj_ProbeGround; while player stateFlags & 0xF0 == 0x70 and unk32 (the pusher) >= 0 it moves by the player's moveX/moveZ instead, halving the step until clear, with SE 0xAE / 0xB1 by Game.unk812E every 0x18 frames.
-s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *arg0, s16 arg1) {
-    Vec3s16 sp10;
-    s16 sp18;
-    s16 sp1A;
+s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *obj, s16 id) {
+    Vec3s16 move;
+    s16 groundY;
+    s16 aheadY;
     s16 dx;
     s16 dz;
     s16 t;
 
-    sp10.z = 0;
-    sp10.y = 0;
-    sp10.x = 0;
+    move.z = 0;
+    move.y = 0;
+    move.x = 0;
 
-    if (arg0->unk2 >= 0xC01) {
-        if (arg0->unkE >= 0) {
-            D_800B4E24_roomModels[arg0->unkE].areaMask = 0;
+    if (obj->unk2 >= 0xC01) {
+        if (obj->unkE >= 0) {
+            D_800B4E24_roomModels[obj->unkE].areaMask = 0;
         }
-        arg0->unk18 = (arg0->unk18 & 0x8000) | 1;
+        obj->unk18 = (obj->unk18 & 0x8000) | 1;
         return 0;
     }
 
@@ -77,47 +77,47 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *arg0, s16 arg1) {
         D_800B3448--;
     }
 
-    if (arg0->unk32 < 0 || (D_800EC2A0_player.stateFlags & 0xF0) != 0x70) {
-        RoomObj_ProbeGround_8008B484(arg0, 0, 0, &sp18);
-        if ((arg0->unk34 != 0 || arg0->unk36 != 0) &&
-            (RoomObj_ProbeGround_8008B484(arg0, arg0->unk34, arg0->unk36, &sp1A), sp18 < sp1A)) {
-            sp10.x = arg0->unk34;
-            sp18 = sp1A;
-            sp10.z = arg0->unk36;
+    if (obj->unk32 < 0 || (D_800EC2A0_player.stateFlags & 0xF0) != 0x70) {
+        RoomObj_ProbeGround_8008B484(obj, 0, 0, &groundY);
+        if ((obj->unk34 != 0 || obj->unk36 != 0) &&
+            (RoomObj_ProbeGround_8008B484(obj, obj->unk34, obj->unk36, &aheadY), groundY < aheadY)) {
+            move.x = obj->unk34;
+            groundY = aheadY;
+            move.z = obj->unk36;
         } else {
-            sp10.z = 0;
-            sp10.x = 0;
+            move.z = 0;
+            move.x = 0;
         }
-        t = arg0->unk1C + 0x10;
-        arg0->unk1C = t;
-        sp10.y = t;
-        if (arg0->unk2 + t > sp18) {
-            sp10.y = sp18 - arg0->unk2;
-            if (sp10.y == 0) {
-                sp10.z = 0;
-                sp10.x = 0;
+        t = obj->unk1C + 0x10;
+        obj->unk1C = t;
+        move.y = t;
+        if (obj->unk2 + t > groundY) {
+            move.y = groundY - obj->unk2;
+            if (move.y == 0) {
+                move.z = 0;
+                move.x = 0;
             }
-            arg0->unk1C = 0;
+            obj->unk1C = 0;
         }
     } else {
-        sp10.x = D_800EC2A0_player.moveX;
-        sp10.z = D_800EC2A0_player.moveZ;
-        while (RoomObj_ProbeGround_8008B484(arg0, sp10.x, sp10.z, &sp18) != 0) {
-            dx = sp10.x / 2;
-            dz = sp10.z / 2;
+        move.x = D_800EC2A0_player.moveX;
+        move.z = D_800EC2A0_player.moveZ;
+        while (RoomObj_ProbeGround_8008B484(obj, move.x, move.z, &groundY) != 0) {
+            dx = move.x / 2;
+            dz = move.z / 2;
             if (dx == 0 && dz == 0) {
-                sp10.z = 0;
-                sp10.x = 0;
+                move.z = 0;
+                move.x = 0;
                 break;
             }
-            sp10.x -= dx;
-            sp10.z -= dz;
+            move.x -= dx;
+            move.z -= dz;
         }
-        arg0->unk1C = 0x20;
-        sp10.y = 0x20;
-        if (sp18 < arg0->unk2 + 0x20) {
-            sp10.y = sp18 - arg0->unk2;
-            arg0->unk1C = 0;
+        obj->unk1C = 0x20;
+        move.y = 0x20;
+        if (groundY < obj->unk2 + 0x20) {
+            move.y = groundY - obj->unk2;
+            obj->unk1C = 0;
         }
         if (D_800B3448 == 0) {
             D_800B3448 = 0x18;
@@ -129,17 +129,17 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *arg0, s16 arg1) {
         }
     }
 
-    if (arg0->unkE >= 0) {
-        D_800B4E24_roomModels[arg0->unkE].posX += sp10.x;
-        D_800B4E24_roomModels[arg0->unkE].posY += sp10.y;
-        D_800B4E24_roomModels[arg0->unkE].posZ += sp10.z;
+    if (obj->unkE >= 0) {
+        D_800B4E24_roomModels[obj->unkE].posX += move.x;
+        D_800B4E24_roomModels[obj->unkE].posY += move.y;
+        D_800B4E24_roomModels[obj->unkE].posZ += move.z;
     }
-    RoomObj_MoveRiders_8008AB4C(arg0, &sp10, arg1);
-    arg0->unk0 += sp10.x;
-    arg0->unk2 += sp10.y;
-    arg0->unk4 += sp10.z;
-    arg0->unk34 = sp10.x;
-    arg0->unk36 = sp10.z;
-    arg0->unk20 = RoomObj_AreaMask_80088ACC(arg0);
+    RoomObj_MoveRiders_8008AB4C(obj, &move, id);
+    obj->unk0 += move.x;
+    obj->unk2 += move.y;
+    obj->unk4 += move.z;
+    obj->unk34 = move.x;
+    obj->unk36 = move.z;
+    obj->unk20 = RoomObj_AreaMask_80088ACC(obj);
     return 0;
 }

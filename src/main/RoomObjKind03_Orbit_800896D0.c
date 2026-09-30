@@ -21,8 +21,8 @@ extern s16 RoomObj_AreaMask_80088ACC(RoomObj *);
 extern void RoomObj_StepSpin_8008B308(RoomObj *);
 
 s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
-    SVECTOR sp10;
-    Vec3s16 sp18;
+    SVECTOR rot;
+    Vec3s16 v;
     s16 type;
     s16 kind;
     s16 cx, cy, cz;
@@ -65,14 +65,14 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
         ny = cy + a->radius * func_8002FB70(ang) / 4096;
         nz = cz;
     }
-    sp18.x = nx - a->x;
-    sp18.y = ny - a->y;
-    sp18.z = nz - a->z;
-    RoomObj_MoveRiders_8008AB4C(a, &sp18, id);
-    sp18.x = nx;
-    sp18.y = ny;
-    sp18.z = nz;
-    RoomObj_RotateRiders_8008AC90(a, &sp18, id);
+    v.x = nx - a->x;
+    v.y = ny - a->y;
+    v.z = nz - a->z;
+    RoomObj_MoveRiders_8008AB4C(a, &v, id);
+    v.x = nx;
+    v.y = ny;
+    v.z = nz;
+    RoomObj_RotateRiders_8008AC90(a, &v, id);
     if (a->model >= 0) {
         if (kind == 0x100) {
             D_800B4E24_roomModels[a->model].posX = nx;
@@ -88,10 +88,10 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
             D_800B4E24_roomModels[a->model].posY -= a->sizeY;
         }
         if (RoomObj_SpinModel_8008B140(a) == 0 && kind == 0x100 && type == 3) {
-            sp10.vx = 0;
-            sp10.vy = ang;
-            sp10.vz = 0;
-            func_8002FCE0(&sp10, D_800B4E24_roomModels[a->model].mtx);
+            rot.vx = 0;
+            rot.vy = ang;
+            rot.vz = 0;
+            func_8002FCE0(&rot, D_800B4E24_roomModels[a->model].mtx);
         }
     }
     if (kind == 0x100) {

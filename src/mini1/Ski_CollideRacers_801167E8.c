@@ -22,11 +22,11 @@ typedef struct {
     E *unk7C;
 } Obj;
 
-extern u16 D_800BCEC0;
-extern s16 D_800BCE40;
-extern s16 D_800BCE48;
-extern s16 D_80179D58[];
-extern Obj D_80141E30[];
+extern u16 D_800BCEC0_raceFlags;
+extern s16 D_800BCE40_racerCount;
+extern s16 D_800BCE48_player1Char;
+extern s16 D_80179D58_gridOrder[];
+extern Obj D_80141E30_racers[];
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern void Ski_PlaySEPan_8011F358(s16, s16, s16, s32);
 extern void Ski_AddRumbleLarge_80123688(s32, s16);
@@ -50,24 +50,24 @@ void Ski_CollideRacers_801167E8(void) {
     s32 dot, px, pz;
     s32 m;
 
-    for (i = 0; i < D_800BCE40 - 1; i++) {
-        if (!(D_800BCEC0 & 0x400)) {
-            a = &D_80141E30[i];
-            pa = (i == D_800BCE48) ? 0 : -1;
+    for (i = 0; i < D_800BCE40_racerCount - 1; i++) {
+        if (!(D_800BCEC0_raceFlags & 0x400)) {
+            a = &D_80141E30_racers[i];
+            pa = (i == D_800BCE48_player1Char) ? 0 : -1;
         } else {
             pa = i;
-            a = &D_80141E30[D_80179D58[i]];
+            a = &D_80141E30_racers[D_80179D58_gridOrder[i]];
         }
         ax = a->unk0;
         ay = a->unk8;
         az = a->unk4;
-        for (j = i + 1; j < D_800BCE40; j++) {
-            if (!(D_800BCEC0 & 0x400)) {
-                b = &D_80141E30[j];
-                pb = (j == D_800BCE48) ? 0 : -1;
+        for (j = i + 1; j < D_800BCE40_racerCount; j++) {
+            if (!(D_800BCEC0_raceFlags & 0x400)) {
+                b = &D_80141E30_racers[j];
+                pb = (j == D_800BCE48_player1Char) ? 0 : -1;
             } else {
                 pb = j;
-                b = &D_80141E30[D_80179D58[j]];
+                b = &D_80141E30_racers[D_80179D58_gridOrder[j]];
             }
             {
                 s32 ex = b->unk0 - ax;
@@ -95,7 +95,7 @@ void Ski_CollideRacers_801167E8(void) {
             px = d * dx / 1024;
             pz = d * dz / 1024;
             if (a->unk4C == 0 || b->unk4C == 0) {
-                if (!(D_800BCEC0 & 0x400)) {
+                if (!(D_800BCEC0_raceFlags & 0x400)) {
                     E *ea = a->unk78;
                     E *eb = b->unk78;
                     s32 k = ((ea->unk0 + eb->unk0) >> 7) - 8;
@@ -128,7 +128,7 @@ void Ski_CollideRacers_801167E8(void) {
                     a->unkC = (a->unkC << 9) / d;
                     a->unk10 = (a->unk10 << 9) / d;
                 }
-                if ((D_800BCEC0 & 0x40) && pa >= 0) {
+                if ((D_800BCEC0_raceFlags & 0x40) && pa >= 0) {
                     m = abs(d);
                     {
                         s16 v = (m >> 5) + 0x200;
@@ -153,7 +153,7 @@ void Ski_CollideRacers_801167E8(void) {
                     b->unkC = (b->unkC << 9) / d;
                     b->unk10 = (b->unk10 << 9) / d;
                 }
-                if ((D_800BCEC0 & 0x40) && pb >= 0) {
+                if ((D_800BCEC0_raceFlags & 0x40) && pb >= 0) {
                     m = abs(d);
                     {
                         s16 v = (m >> 5) + 0x200;
@@ -173,8 +173,8 @@ void Ski_CollideRacers_801167E8(void) {
         }
     }
     for (i = 0; i < 5; i++) {
-        if (D_80141E30[i].unk4C != 0) {
-            D_80141E30[i].unk4C--;
+        if (D_80141E30_racers[i].unk4C != 0) {
+            D_80141E30_racers[i].unk4C--;
         }
     }
 }

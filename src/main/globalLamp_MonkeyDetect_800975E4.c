@@ -30,7 +30,7 @@ s32 globalLamp_MonkeyDetect_800975E4(void) {
     s32 i;
     s32 j;
     s32 base;
-    u8 *p;
+    u8 *states;
 
     count = 0;
     base = Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410_game.room));
@@ -42,9 +42,9 @@ s32 globalLamp_MonkeyDetect_800975E4(void) {
                 }
             }
         } else {
-            p = Room_MonkeyStates_80097F68(base + i, sp10);
+            states = Room_MonkeyStates_80097F68(base + i, sp10);
             for (j = 0; j < 8; j++) {
-                if ((u32) (p[j] - 2) < 2U) {
+                if ((u32) (states[j] - 2) < 2U) {
                     count++;
                 }
             }

@@ -58,18 +58,18 @@ typedef struct {
     u8 pad52[0x2E];
 } Player;
 
-extern u8 *D_800BCE6C;
-extern s16 D_800BCE2E;
-extern s16 D_800BCEA0;
-extern s16 D_800BCE98;
+extern u8 *D_800BCE6C_curOt;
+extern s16 D_800BCE2E_textClut;
+extern s16 D_800BCEA0_textGlyphCount;
+extern s16 D_800BCE98_bufIdx;
 extern u16 D_800BCD40[4];
 extern u16 D_800BCD48[4];
 extern s16 D_800BCE14[4];
-extern Glyph D_80140D30[][0x80];
-extern s16 D_8015DA08[];
-extern s16 D_80144E60[];
-extern s16 D_80144E70[];
-extern u8 *D_80155920[];
+extern Glyph D_80140D30_textGlyphs[][0x80];
+extern s16 D_8015DA08_messageTimers[];
+extern s16 D_80144E60_messageX[];
+extern s16 D_80144E70_messageY[];
+extern u8 *D_80155920_messageText[];
 extern Entry D_8013832C[];
 extern SubA D_80141D30[];
 extern SubB D_80140518[];
@@ -78,12 +78,12 @@ extern SubB D_8015F228[];
 extern SubA D_80141D58[];
 extern SubB D_80144E28[];
 extern Box D_801558D0[];
-extern s16 D_80179D58[];
-extern s16 D_80179D38[];
-extern Player D_80141E30[];
+extern s16 D_80179D58_gridOrder[];
+extern s16 D_80179D38_rankOrder[];
+extern Player D_80141E30_racers[];
 extern u8 D_80140270[];
 extern u8 D_80140268[];
-extern s16 D_8014050C __attribute__((section(".data")));
+extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 
 extern void Ski_DrawPropText_8010147C(s16, s16, u8 *, s16);
 extern void func_80127F58(void *, void *);
@@ -100,7 +100,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
     Glyph *g;
 
     x0 = x;
-    t = D_800BCE6C + 0x10F8;
+    t = D_800BCE6C_curOt + 0x10F8;
     for (;;) {
         c = *str++;
         if (c == 0) {
@@ -112,15 +112,15 @@ static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
                 y += 8;
             }
             if (c >= 0x10) {
-                arg3 = D_800BCE2E + c - 0x10;
+                arg3 = D_800BCE2E_textClut + c - 0x10;
             }
         } else {
             if (c != 0x20) {
                 c -= 0x20;
-                if (D_800BCEA0 >= 0x80) {
+                if (D_800BCEA0_textGlyphCount >= 0x80) {
                     return;
                 }
-                g = &D_80140D30[D_800BCE98][D_800BCEA0++];
+                g = &D_80140D30_textGlyphs[D_800BCE98_bufIdx][D_800BCEA0_textGlyphCount++];
                 g->unkC = (c & 0xF) << 3;
                 g->unkE = arg3;
                 g->unk8 = x;
@@ -154,50 +154,50 @@ void Ski_DrawHud2P_80103A88(s16 arg0) {
     Player *pl;
     Box *b;
 
-    ot = D_800BCE6C + 0x10F8;
+    ot = D_800BCE6C_curOt + 0x10F8;
     if (arg0 != 0) {
         for (i = 1; i >= 0; i--) {
-            if (D_8015DA08[i] == 0) {
+            if (D_8015DA08_messageTimers[i] == 0) {
                 continue;
             }
-            D_8015DA08[i]--;
-            if ((D_8015DA08[i] & 0x3FFF) == 0) {
-                D_8015DA08[i] = 0;
+            D_8015DA08_messageTimers[i]--;
+            if ((D_8015DA08_messageTimers[i] & 0x3FFF) == 0) {
+                D_8015DA08_messageTimers[i] = 0;
             }
-            if ((D_8015DA08[i] ^ 0x10) & 0x8010) {
-                p = D_80155920[i];
+            if ((D_8015DA08_messageTimers[i] ^ 0x10) & 0x8010) {
+                p = D_80155920_messageText[i];
                 if (p[0] == 0x18) {
-                    Ski_DrawPropText_8010147C(D_80144E60[i], i ? 0xB0 : 0x30, p + 1, 0);
+                    Ski_DrawPropText_8010147C(D_80144E60_messageX[i], i ? 0xB0 : 0x30, p + 1, 0);
                 } else if (p[0] == 0x1F && i == 0) {
-                    func_80127F58(ot, &D_801420B0[D_800BCE98]);
-                    func_80127F58(ot, &D_80141D30[D_800BCE98]);
-                    func_80127F58(ot, &D_80140518[D_800BCE98]);
+                    func_80127F58(ot, &D_801420B0[D_800BCE98_bufIdx]);
+                    func_80127F58(ot, &D_80141D30[D_800BCE98_bufIdx]);
+                    func_80127F58(ot, &D_80140518[D_800BCE98_bufIdx]);
                 }
             }
-            if (D_8015DA08[i] != 0) {
-                if (D_8015DA08[i + 2] == 0) {
+            if (D_8015DA08_messageTimers[i] != 0) {
+                if (D_8015DA08_messageTimers[i + 2] == 0) {
                     continue;
                 }
-                if ((D_8015DA08[i] & 0x3FFF) >= 0x41) {
+                if ((D_8015DA08_messageTimers[i] & 0x3FFF) >= 0x41) {
                     continue;
                 }
             }
             for (j = i; j < 6; j += 2) {
-                D_8015DA08[j] = D_8015DA08[j + 2];
-                D_80144E60[j] = D_80144E60[j + 2];
-                D_80144E70[j] = D_80144E70[j + 2];
-                D_80155920[j] = D_80155920[j + 2];
+                D_8015DA08_messageTimers[j] = D_8015DA08_messageTimers[j + 2];
+                D_80144E60_messageX[j] = D_80144E60_messageX[j + 2];
+                D_80144E70_messageY[j] = D_80144E70_messageY[j + 2];
+                D_80155920_messageText[j] = D_80155920_messageText[j + 2];
             }
-            D_8015DA08[j] = 0;
+            D_8015DA08_messageTimers[j] = 0;
 
-            q = D_80155920[i];
+            q = D_80155920_messageText[i];
             if (q[0] != 0x1F) {
                 continue;
             }
 
             e = &D_8013832C[q[1]];
-            D_80144E60[i] = e->unk0;
-            D_80144E70[i] = e->unk2;
+            D_80144E60_messageX[i] = e->unk0;
+            D_80144E70_messageY[i] = e->unk2;
 
             t0 = e->unk0;
             t2 = e->unk2;
@@ -231,9 +231,9 @@ void Ski_DrawHud2P_80103A88(s16 arg0) {
     for (j = 0; j < 2; j++) {
         y = (j != 0) << 7;
         y2 = y;
-        pl = &D_80141E30[D_80179D58[j]];
-        f = D_80179D38[j] != D_80179D58[0];
-        b = &D_801558D0[D_800BCE98 + j * 2];
+        pl = &D_80141E30_racers[D_80179D58_gridOrder[j]];
+        f = D_80179D38_rankOrder[j] != D_80179D58_gridOrder[0];
+        b = &D_801558D0[D_800BCE98_bufIdx + j * 2];
         if (pl->unk34 & 0x6000) {
             b->unk8 = 0x80;
             b->unkA = y + 0x30;
@@ -248,13 +248,13 @@ void Ski_DrawHud2P_80103A88(s16 arg0) {
             b->unk10 = 0x140020;
             b->unkE = D_800BCD48[f];
             func_80127F58(ot, b);
-            func_80124588(buf, D_80140270, pl->unk50 + 1, D_8014050C);
-            text(0x38, y + 0x5E, buf, D_800BCE2E);
+            func_80124588(buf, D_80140270, pl->unk50 + 1, D_8014050C_courseLaps);
+            text(0x38, y + 0x5E, buf, D_800BCE2E_textClut);
         }
         func_80124588(buf, D_80140268, D_800BCE14[j]);
-        text(0x30, y2 + 0x68, buf, D_800BCE2E);
+        text(0x30, y2 + 0x68, buf, D_800BCE2E_textClut);
     }
-    func_80127F58(ot, &D_8015F228[D_800BCE98]);
-    func_80127F58(ot, &D_80141D58[D_800BCE98]);
-    func_80127F58(ot, &D_80144E28[D_800BCE98]);
+    func_80127F58(ot, &D_8015F228[D_800BCE98_bufIdx]);
+    func_80127F58(ot, &D_80141D58[D_800BCE98_bufIdx]);
+    func_80127F58(ot, &D_80144E28[D_800BCE98_bufIdx]);
 }

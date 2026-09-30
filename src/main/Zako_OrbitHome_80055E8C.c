@@ -6,12 +6,12 @@ extern s32 func_8002FB70(s16);
 extern void Zako_StepOrbitAngle_80055A08(Zako *, s16);
 extern s32 Zako_WalkToXZ_80055AC0(Zako *, s16, s16, s16);
 
-void Zako_OrbitHome_80055E8C(Zako *arg0, s16 arg1) {
+void Zako_OrbitHome_80055E8C(Zako *z, s16 speed) {
     s16 x;
-    s16 y;
+    s16 zPos;
 
-    x = arg0->homeX + ((func_8002FC40(arg0->orbitAngle) * arg0->areaRadius) >> 12);
-    y = arg0->homeZ + ((func_8002FB70(arg0->orbitAngle) * arg0->areaRadius) >> 12);
-    Zako_StepOrbitAngle_80055A08(arg0, arg0->orbitStep);
-    Zako_WalkToXZ_80055AC0(arg0, x, y, arg1);
+    x = z->homeX + ((func_8002FC40(z->orbitAngle) * z->areaRadius) >> 12);
+    zPos = z->homeZ + ((func_8002FB70(z->orbitAngle) * z->areaRadius) >> 12);
+    Zako_StepOrbitAngle_80055A08(z, z->orbitStep);
+    Zako_WalkToXZ_80055AC0(z, x, zPos, speed);
 }

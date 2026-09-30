@@ -34,10 +34,10 @@ extern void func_80030200(Vec3s16 *, Vec3s16 *);
 extern void PlayerShot_Fire_80085700(void *, Vec3s16 *, s32);
 
 void Slingshot_Fire_8007AAF8(void) {
-    Vec3s16 sp10;
-    Vec3s16 sp18;
+    Vec3s16 toTarget;
+    Vec3s16 aimDir;
     s32 mode;
-    Vec3s16 *temp;
+    Vec3s16 *target;
     Struct800EC2A0 *p;
 
     mode = 1;
@@ -60,20 +60,20 @@ void Slingshot_Fire_8007AAF8(void) {
         break;
     }
     if (D_800E69D6_camSlingshotAim == 1) {
-        sp18.x = D_800EC410_game.cameraAt.vx - D_800EC410_game.cameraEye.vx;
-        sp18.y = D_800EC410_game.cameraAt.vy - D_800EC410_game.cameraEye.vy;
-        sp18.z = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
-        func_80030200(&sp18, &sp18);
-        PlayerShot_Fire_80085700(&D_800EC2BC, &sp18, mode);
+        aimDir.x = D_800EC410_game.cameraAt.vx - D_800EC410_game.cameraEye.vx;
+        aimDir.y = D_800EC410_game.cameraAt.vy - D_800EC410_game.cameraEye.vy;
+        aimDir.z = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
+        func_80030200(&aimDir, &aimDir);
+        PlayerShot_Fire_80085700(&D_800EC2BC, &aimDir, mode);
     } else {
-        temp = Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &D_800EC2C4_playerPosX.unk3C, 0x190);
-        if (temp != 0) {
+        target = Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &D_800EC2C4_playerPosX.unk3C, 0x190);
+        if (target != 0) {
             p = (Struct800EC2A0 *)((u8 *)&D_800EC2C4_playerPosX - 0x24);
-            sp10.x = temp->x - p->unk24;
-            sp10.y = temp->y - p->unk28;
-            sp10.z = temp->z - p->unk2C;
-            func_80030200(&sp10, &sp10);
-            PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &sp10, mode);
+            toTarget.x = target->x - p->unk24;
+            toTarget.y = target->y - p->unk28;
+            toTarget.z = target->z - p->unk2C;
+            func_80030200(&toTarget, &toTarget);
+            PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &toTarget, mode);
         } else {
             PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &D_800EC2C4_playerPosX.unk3C, mode);
         }

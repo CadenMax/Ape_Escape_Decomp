@@ -11,27 +11,27 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_Defeat_80051F3C(Zako *);
 extern s8 D_800E78A8;
 
-void Zako_EndKnockback_80052900(Zako *arg0) {
-    u8 temp_v1;
+void Zako_EndKnockback_80052900(Zako *z) {
+    u8 anim;
 
-    arg0->kbMode = 0;
-    arg0->velZ = 0;
-    arg0->velY = 0;
-    arg0->velX = 0;
-    if (arg0->life == 0) {
-        if ((arg0->flags.w >> 21) & 1) {
-            Zako_EnableCollision_80051DEC(arg0);
+    z->kbMode = 0;
+    z->velZ = 0;
+    z->velY = 0;
+    z->velX = 0;
+    if (z->life == 0) {
+        if ((z->flags.w >> 21) & 1) {
+            Zako_EnableCollision_80051DEC(z);
         } else {
-            Obj_PlaySE_80055424(arg0, 0x15);
+            Obj_PlaySE_80055424(z, 0x15);
             if (D_800E78A8 != 0) {
-                Zako_Defeat_80051F3C(arg0);
+                Zako_Defeat_80051F3C(z);
             }
         }
     } else {
-        temp_v1 = arg0->prevAnim;
-        if (temp_v1 != arg0->anim) {
-            arg0->anim = temp_v1;
-            arg0->animFrame = ((Struct80052900Entry *)arg0->animTable)[arg0->anim].unk0;
+        anim = z->prevAnim;
+        if (anim != z->anim) {
+            z->anim = anim;
+            z->animFrame = ((Struct80052900Entry *)z->animTable)[z->anim].unk0;
         }
     }
 }

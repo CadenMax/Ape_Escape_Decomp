@@ -35,10 +35,10 @@ typedef struct Unk84D64 {
     s16 unk32;
 } Unk84D64;
 
-void Projectile_End_80084C90(Unk84D64 *arg0, s32 arg1) {
-    if (arg0->unk4 != 0) {
-        arg0->unk4(arg0, arg1);
+void Projectile_End_80084C90(Unk84D64 *p, s32 reason) {
+    if (p->unk4 != 0) {
+        p->unk4(p, reason);
     }
-    arg0->unk0 = 1;
-    arg0->unkC = 0;
+    p->unk0 = 1;
+    p->unkC = 0;
 }

@@ -2,11 +2,11 @@
 
 extern void func_800301D0(VECTOR *, VECTOR *);
 
-s16 Vec_DotXZL_80034960(VECTOR *arg0, VECTOR *arg1) {
-    VECTOR sp10;
-    VECTOR sp20;
+s16 Vec_DotXZL_80034960(VECTOR *a, VECTOR *b) {
+    VECTOR na;
+    VECTOR nb;
 
-    func_800301D0(arg0, &sp10);
-    func_800301D0(arg1, &sp20);
-    return ((sp10.vx * sp20.vx) + (sp10.vz * sp20.vz)) / 4096;
+    func_800301D0(a, &na);
+    func_800301D0(b, &nb);
+    return ((na.vx * nb.vx) + (na.vz * nb.vz)) / 4096;
 }

@@ -11,12 +11,12 @@ extern UnkBAE38 D_800BAE38_waterFx;
 extern int D_800EC398_playerColourTarget;
 
 // // Starts the hurt effect of kind n (D_800BAE38_waterFx.unk2 = n, unk6 = 50 frames); kind 1 sets colourTarget D_800EC398_playerColourTarget to 0xFF0000, kinds 2/3 to 0. From Player_HandleContact (0x300 -> 1, 0x200 -> 2, 0x400 -> 3) and Player_Update's hazard surfaces 1-3.
-void Player_StartHurtEffect_8006C348(int arg0) {
+void Player_StartHurtEffect_8006C348(int kind) {
     UnkBAE38 *p = &D_800BAE38_waterFx;
 
-    p->unk2 = arg0;
+    p->unk2 = kind;
     p->unk6 = 0x32;
-    switch (arg0) {
+    switch (kind) {
     case 2:
     case 3:
         D_800EC398_playerColourTarget = 0;
@@ -25,7 +25,7 @@ void Player_StartHurtEffect_8006C348(int arg0) {
         D_800EC398_playerColourTarget = 0xFF0000;
         break;
     default:
-        arg0 = 0;
+        kind = 0;
         break;
     }
 }

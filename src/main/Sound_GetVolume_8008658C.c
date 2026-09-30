@@ -13,8 +13,8 @@ typedef struct {
     s32 unk4;
 } OutStruct;
 
-s32 Sound_GetVolume_8008658C(OutStruct *arg0) {
-    arg0->unk0 = (s32) D_800BF730_sound.unk10;
-    arg0->unk4 = (s32) D_800BF730_sound.unkE;
+s32 Sound_GetVolume_8008658C(OutStruct *out) {
+    out->unk0 = (s32) D_800BF730_sound.unk10;
+    out->unk4 = (s32) D_800BF730_sound.unkE;
     return 0;
 }

@@ -9,8 +9,8 @@ typedef struct {
 
 extern s32 func_80030200(u16 *, u16 *);
 
-// Pulls each 2D point (8-byte stride) outside radius arg3 of centre arg2 (packed x/y) back onto the circle. No callers.
-void Vec_ClampPointsToCircle_8001F4F4(u16 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+// Pulls each 2D point (8-byte stride) outside radius radius of centre center (packed x/y) back onto the circle. No callers.
+void Vec_ClampPointsToCircle_8001F4F4(u16 *pts, s32 count, s32 center, s32 radius) {
     Spad *sp;
     s32 sq;
     s32 i;
@@ -18,17 +18,17 @@ void Vec_ClampPointsToCircle_8001F4F4(u16 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 y;
 
     sp = (Spad *)0x1F800000;
-    x = (s16)arg2;
-    y = arg2 >> 16;
+    x = (s16)center;
+    y = center >> 16;
     sp->unk14 = 0;
-    sq = arg3 * arg3;
-    for (i = 0; i < arg1; i++) {
-        sp->unk10 = arg0[0] - x;
-        sp->unk12 = arg0[1] - y;
+    sq = radius * radius;
+    for (i = 0; i < count; i++) {
+        sp->unk10 = pts[0] - x;
+        sp->unk12 = pts[1] - y;
         if (sq < func_80030200(&sp->unk10, &sp->unk10)) {
-            arg0[0] = x + (((s16)sp->unk10 * arg3) >> 12);
-            arg0[1] = y + (((s16)sp->unk12 * arg3) >> 12);
+            pts[0] = x + (((s16)sp->unk10 * radius) >> 12);
+            pts[1] = y + (((s16)sp->unk12 * radius) >> 12);
         }
-        arg0 += 4;
+        pts += 4;
     }
 }

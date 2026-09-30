@@ -1,21 +1,21 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern s16 D_80170F1C;
-extern SndCtl D_80170F00;
-extern s32 D_80170EF8;
+extern s16 D_80170F1C_sndDmaBusy;
+extern SndCtl D_80170F00_sndCtl;
+extern s32 D_80170EF8_sndDmaCallback;
 
 s16 Snd_GetDmaBusy_801276D8(void) {
-    return D_80170F1C;
+    return D_80170F1C_sndDmaBusy;
 }
 
 void func_801276E8(s32 arg0) {
-    SndCtl *p = &D_80170F00;
+    SndCtl *p = &D_80170F00_sndCtl;
 
     if (arg0 == 0) {
         p->dmaCallbackOn = 0;
     } else {
-        D_80170EF8 = arg0;
+        D_80170EF8_sndDmaCallback = arg0;
         p->dmaCallbackOn = 1;
     }
 }

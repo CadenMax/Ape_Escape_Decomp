@@ -50,14 +50,14 @@ typedef struct {
     u16 pad2;
 } PolyFT4;
 
-extern u8 *D_800BCE24;
+extern u8 *D_800BCE24_primCursor;
 extern Tex D_80135FB0;
 extern Glyph D_8012C8F0[];
 extern void func_8011C3C8(void *, void *);
 extern void func_8011C468(void *, s32, s32, s32, s32);
 
-#define SP ((Sprt *)D_800BCE24)
-#define FT ((PolyFT4 *)D_800BCE24)
+#define SP ((Sprt *)D_800BCE24_primCursor)
+#define FT ((PolyFT4 *)D_800BCE24_primCursor)
 
 void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
     Tex *t = &D_80135FB0;
@@ -83,12 +83,12 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
         SP->h = p->e.s.h;
         SP->clut = t->unk2;
         func_8011C3C8(ot, SP);
-        D_800BCE24 += 0x14;
+        D_800BCE24_primCursor += 0x14;
         p++;
     }
-    func_8011C468(D_800BCE24, 0, 1, t->unk0, 0);
-    func_8011C3C8(ot, D_800BCE24);
-    D_800BCE24 += 0xC;
+    func_8011C468(D_800BCE24_primCursor, 0, 1, t->unk0, 0);
+    func_8011C3C8(ot, D_800BCE24_primCursor);
+    D_800BCE24_primCursor += 0xC;
 }
 
 void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
@@ -123,7 +123,7 @@ void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
         FT->tpage = t->unk0;
         FT->clut = t->unk2;
         func_8011C3C8(ot, FT);
-        D_800BCE24 += 0x28;
+        D_800BCE24_primCursor += 0x28;
         p++;
     }
 }

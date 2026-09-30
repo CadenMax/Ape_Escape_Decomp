@@ -5,13 +5,13 @@ typedef struct {
     u8 *unk16C;
 } Obj;
 
-extern u8 D_80100000[];
+extern u8 D_80100000_dispVtable[];
 extern void DrawSync_8010886C(s32);
 extern void ResetGraph_801084F0(s32);
 extern void func_80111D40(Obj *);
 
 void Banana_DispDestroy_80101060(Obj *obj, s32 arg1) {
-    obj->unk16C = D_80100000;
+    obj->unk16C = D_80100000_dispVtable;
     DrawSync_8010886C(0);
     ResetGraph_801084F0(3);
     if (arg1 & 1) {

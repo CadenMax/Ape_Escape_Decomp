@@ -19,11 +19,11 @@ typedef struct Prog {
     u8 unk4;
 } Prog;
 
-extern SndSeq D_8017EBB8[];
-extern SndCtl D_801806C0;
-extern SpuRegs *D_8017EBB4;
-extern u8 *D_8017EB94;
-extern Prog *D_8018070C;
+extern SndSeq D_8017EBB8_sndSeqs[];
+extern SndCtl D_801806C0_sndCtl;
+extern SpuRegs *D_8017EBB4_spuRegs;
+extern u8 *D_8017EB94_sndSeqData;
+extern Prog *D_8018070C_sndChannel;
 
 extern void Snd_TickLock_80132B24(s32);
 extern void Snd_FreeVoices_80131C4C(void);
@@ -57,8 +57,8 @@ void Snd_Tick_8012D298(void) {
     SndSeq *p;
     SndCtl *c;
 
-    p = D_8017EBB8;
-    c = &D_801806C0;
+    p = D_8017EBB8_sndSeqs;
+    c = &D_801806C0_sndCtl;
     Snd_TickLock_80132B24(1);
     Snd_FreeVoices_80131C4C();
     for (c->curSeq = 0; c->curSeq < 0x18; c->curSeq++, p++) {
@@ -102,7 +102,7 @@ void Snd_Tick_8012D298(void) {
                         case 10:
                             if (c->mono != 0) {
                                 if (p->playing != 0) {
-                                    D_8018070C->unk4 = D_8017EB94[p->pos + 2];
+                                    D_8018070C_sndChannel->unk4 = D_8017EB94_sndSeqData[p->pos + 2];
                                     p->pos += 3;
                                 } else {
                                     p->pos += 6;
@@ -176,18 +176,18 @@ void Snd_Tick_8012D298(void) {
         }
         Snd_StepFades_80132328(c->curSeq);
     }
-    D_8017EBB4->unk194 = c->noiseOnLo;
-    D_8017EBB4->unk196 = c->noiseOnHi;
-    D_8017EBB4->unk198 = c->reverbOnLo;
-    D_8017EBB4->unk19A = c->reverbOnHi;
+    D_8017EBB4_spuRegs->unk194 = c->noiseOnLo;
+    D_8017EBB4_spuRegs->unk196 = c->noiseOnHi;
+    D_8017EBB4_spuRegs->unk198 = c->reverbOnLo;
+    D_8017EBB4_spuRegs->unk19A = c->reverbOnHi;
     if (c->keyOffLo + c->keyOffHi != 0) {
-        D_8017EBB4->unk18C = c->keyOffLo;
-        D_8017EBB4->unk18E = c->keyOffHi;
+        D_8017EBB4_spuRegs->unk18C = c->keyOffLo;
+        D_8017EBB4_spuRegs->unk18E = c->keyOffHi;
         Snd_SpinDelay_8012EFB0(2);
     }
     if (c->keyOnLo + c->keyOnHi != 0) {
-        D_8017EBB4->unk188 = c->keyOnLo;
-        D_8017EBB4->unk18A = c->keyOnHi;
+        D_8017EBB4_spuRegs->unk188 = c->keyOnLo;
+        D_8017EBB4_spuRegs->unk18A = c->keyOnHi;
     }
     c->keyOnHi = 0;
     c->keyOnLo = 0;

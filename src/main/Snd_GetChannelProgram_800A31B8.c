@@ -7,14 +7,14 @@ typedef struct SlotEntry {
 
 extern SndSeq D_800F5B80_sndSeqs[];
 
-s16 Snd_GetChannelProgram_800A31B8(s16 arg0, s16 arg1, s16 arg2) {
+s16 Snd_GetChannelProgram_800A31B8(s16 seq, s16 ch, s16 arg2) {
     SndSeq *p;
     s16 ret;
 
     p = D_800F5B80_sndSeqs;
-    p = &p[arg0];
-    if (arg2 == 0 && p->loaded != 0 && arg1 >= 0 && arg1 < 0x10) {
-        ret = ((u8 *)&((SlotEntry *)p->data)[arg1])[0x12];
+    p = &p[seq];
+    if (arg2 == 0 && p->loaded != 0 && ch >= 0 && ch < 0x10) {
+        ret = ((u8 *)&((SlotEntry *)p->data)[ch])[0x12];
         if (ret == 0xFF) {
             ret = -1;
         }

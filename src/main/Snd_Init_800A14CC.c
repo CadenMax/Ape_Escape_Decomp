@@ -38,7 +38,7 @@ extern SpuRegs *D_800E1934_spuRegs;
 extern volatile u32 *D_800E1900_spuDmaMadr;
 extern volatile u32 *D_800E1904_spuDmaBcr;
 extern volatile u32 *D_800E1908_spuDmaChcr;
-extern volatile u32 *D_800E190C;
+extern volatile u32 *D_800E190C_dmaDpcr;
 extern volatile u32 *D_800E1910_spuDelayReg;
 extern Chan D_800E08B0_sndVoices[];
 extern s32 D_800E1240_sndBanks[0x7F][3];
@@ -68,7 +68,7 @@ void Snd_Init_800A14CC(void) {
     D_800E1900_spuDmaMadr = (volatile u32 *)0x1F8010C0;
     D_800E1904_spuDmaBcr = (volatile u32 *)0x1F8010C4;
     D_800E1908_spuDmaChcr = (volatile u32 *)0x1F8010C8;
-    D_800E190C = (volatile u32 *)0x1F8010F0;
+    D_800E190C_dmaDpcr = (volatile u32 *)0x1F8010F0;
     D_800E1910_spuDelayReg = (volatile u32 *)0x1F801014;
     D_800E1934_spuRegs->unk1AC = 4;
     func_8002F230();
@@ -76,7 +76,7 @@ void Snd_Init_800A14CC(void) {
     ctrl->spuEvent = (s32)func_8002F5D0(0xF0000009, 0x20, 0x2000, 0);
     func_8002F5E0((void *)ctrl->spuEvent);
     func_8002F250();
-    *D_800E190C |= 0xB0000;
+    *D_800E190C_dmaDpcr |= 0xB0000;
     ctrl->seVoiceMax = 8;
     ctrl->voices = 0;
     ctrl->seVoices = 0;

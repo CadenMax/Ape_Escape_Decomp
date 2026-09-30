@@ -7,10 +7,10 @@ typedef struct Struct80084990 {
 
 extern Struct80084990 *Save_GetCoinTable_800963C8(void);
 
-// True if room `arg0` is in the save's list of rooms whose coin has been taken
+// True if `room` is in the save's list of rooms whose coin has been taken
 // (up to 0x80 entries, 0xFF-terminated). Items_SpawnRoom skips item type 4 (the
 // Specter Coin) in those rooms.
-s32 Save_RoomCoinTaken_800849D4(s32 arg0) {
+s32 Save_RoomCoinTaken_800849D4(s32 room) {
     Struct80084990 *p;
     s32 i;
 
@@ -19,7 +19,7 @@ s32 Save_RoomCoinTaken_800849D4(s32 arg0) {
         if (p[i].unk0 == 0xFF) {
             break;
         }
-        if (p[i].unk0 == (arg0 & 0xFFFF)) {
+        if (p[i].unk0 == (room & 0xFFFF)) {
             return 1;
         }
     }

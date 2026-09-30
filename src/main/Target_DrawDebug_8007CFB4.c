@@ -30,7 +30,7 @@ extern void func_8002FB50(void *);
 extern void func_80031350(void *, DVECTOR *, DVECTOR *, DVECTOR *);
 
 void Target_DrawDebug_8007CFB4(void) {
-    DVECTOR sp10[2];
+    DVECTOR scr[2];
     PolyF3x *poly;
     UnkEntry *entries;
     s32 i;
@@ -43,14 +43,14 @@ void Target_DrawDebug_8007CFB4(void) {
     func_8002FB50(D_800E7980_viewMatrix);
     for (i = 0; i < 0x20; i++) {
         if (D_800F52B0_targets[i] != 0) {
-            func_80031350(D_800F52B0_targets[i], &sp10[0], &sp10[1], &sp10[1]);
+            func_80031350(D_800F52B0_targets[i], &scr[0], &scr[1], &scr[1]);
             poly->len = 4;
             poly->code = 0x20;
             poly->r0 = 0xFF;
             poly->g0 = 0;
             poly->b0 = 0;
-            x = sp10[0].vx;
-            y = sp10[0].vy;
+            x = scr[0].vx;
+            y = scr[0].vy;
             poly->x0 = x;
             poly->y0 = y;
             poly->x1 = x - 8;

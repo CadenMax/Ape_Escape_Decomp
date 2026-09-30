@@ -18,16 +18,16 @@ typedef struct {
     s32 (*unk34)(s32);
 } GpuFuncs;
 
-extern GEnv D_80116448;
-extern void (*D_80116444)();
-extern GpuFuncs *D_80116440;
-extern u8 D_80116400[];
-extern s32 D_801164C8[];
-extern s32 D_801164D4[];
-extern char D_801002CC[];
-extern char D_801002EC[];
-extern char D_80100300[];
-extern char D_8010032C[];
+extern GEnv D_80116448_gpuEnv;
+extern void (*D_80116444_gpuPrintf)();
+extern GpuFuncs *D_80116440_gpuJtbPtr;
+extern u8 D_80116400_gpuJtb[];
+extern s32 D_801164C8_vramWidths[];
+extern s32 D_801164D4_vramHeights[];
+extern char D_801002CC_resetGraphJtbFmt[];
+extern char D_801002EC_resetGraphFmt[];
+extern char D_80100300_setGraphDebugFmt[];
+extern char D_8010032C_setGraphQueFmt[];
 extern void func_8010B550(char *, ...);
 extern void func_8010B4D4(void *, s32, s32);
 extern void func_801111C0(void);
@@ -39,21 +39,21 @@ s32 ResetGraph_801084F0(s32 mode) {
     switch (mode & 7) {
     case 0:
     case 3:
-        func_8010B550(D_801002CC, D_80116400, &D_80116448);
+        func_8010B550(D_801002CC_resetGraphJtbFmt, D_80116400_gpuJtb, &D_80116448_gpuEnv);
     case 5:
-        func_8010B4D4(&D_80116448, 0, 0x80);
+        func_8010B4D4(&D_80116448_gpuEnv, 0, 0x80);
         func_801111C0();
-        func_8010B500((u32)D_80116440 & 0xFFFFFF);
-        D_80116448.version = func_8010ABF0(mode);
-        D_80116448.que = 1;
-        D_80116448.w = D_801164C8[D_80116448.version];
-        D_80116448.h = D_801164D4[D_80116448.version];
-        func_8010B4D4(D_80116448.draw, -1, 0x5C);
-        func_8010B4D4(D_80116448.disp, -1, 0x14);
-        return D_80116448.version;
+        func_8010B500((u32)D_80116440_gpuJtbPtr & 0xFFFFFF);
+        D_80116448_gpuEnv.version = func_8010ABF0(mode);
+        D_80116448_gpuEnv.que = 1;
+        D_80116448_gpuEnv.w = D_801164C8_vramWidths[D_80116448_gpuEnv.version];
+        D_80116448_gpuEnv.h = D_801164D4_vramHeights[D_80116448_gpuEnv.version];
+        func_8010B4D4(D_80116448_gpuEnv.draw, -1, 0x5C);
+        func_8010B4D4(D_80116448_gpuEnv.disp, -1, 0x14);
+        return D_80116448_gpuEnv.version;
     }
-    if (D_80116448.debug >= 2) {
-        D_80116444(D_801002EC, mode);
+    if (D_80116448_gpuEnv.debug >= 2) {
+        D_80116444_gpuPrintf(D_801002EC_resetGraphFmt, mode);
     }
-    return D_80116440->unk34(1);
+    return D_80116440_gpuJtbPtr->unk34(1);
 }

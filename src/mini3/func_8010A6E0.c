@@ -16,12 +16,12 @@ typedef struct {
     s32 unkC;
 } GEnv;
 
-extern GEnv D_80116448;
-extern volatile s32 D_80116570;
-extern volatile s32 D_80116574;
+extern GEnv D_80116448_gpuEnv;
+extern volatile s32 D_80116570_queueIn;
+extern volatile s32 D_80116574_queueOut;
 extern s32 D_80116578;
-extern volatile u32 *D_8011655C;
-extern volatile u32 *D_80116550;
+extern volatile u32 *D_8011655C_gpuDmaChcr;
+extern volatile u32 *D_80116550_gpuStatus;
 extern volatile Que D_80118E58[];
 extern void func_8010AE7C(void);
 extern s32 func_8010AEB0(void);
@@ -35,18 +35,18 @@ s32 func_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode) {
     GEnv *s;
 
     func_8010AE7C();
-    while (((D_80116570 + 1) & 0x3F) == D_80116574) {
+    while (((D_80116570_queueIn + 1) & 0x3F) == D_80116574_queueOut) {
         if (func_8010AEB0()) {
             return -1;
         }
         func_8010A990();
     }
     D_80116578 = func_8011133C(0);
-    s = &D_80116448;
+    s = &D_80116448_gpuEnv;
     s->unk8 = 1;
     if (s->intr == 0 ||
-        (D_80116570 == D_80116574 && !(*D_8011655C & 0x1000000) && s->unkC == 0)) {
-        while (!(*D_80116550 & 0x4000000)) {
+        (D_80116570_queueIn == D_80116574_queueOut && !(*D_8011655C_gpuDmaChcr & 0x1000000) && s->unkC == 0)) {
+        while (!(*D_80116550_gpuStatus & 0x4000000)) {
         }
         exec(param, mode);
         func_8011133C(D_80116578);
@@ -55,17 +55,17 @@ s32 func_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode) {
     func_80111220(2, func_8010A990);
     if (n) {
         for (i = 0; i < n / 4; i++) {
-            volatile u32 *d = D_80118E58[D_80116570].param;
+            volatile u32 *d = D_80118E58[D_80116570_queueIn].param;
             d[i] = param[i];
         }
-        D_80118E58[D_80116570].param_p = D_80118E58[D_80116570].param;
+        D_80118E58[D_80116570_queueIn].param_p = D_80118E58[D_80116570_queueIn].param;
     } else {
-        D_80118E58[D_80116570].param_p = param;
+        D_80118E58[D_80116570_queueIn].param_p = param;
     }
-    D_80118E58[D_80116570].mode = mode;
-    D_80118E58[D_80116570].exec = exec;
-    D_80116570 = (D_80116570 + 1) & 0x3F;
+    D_80118E58[D_80116570_queueIn].mode = mode;
+    D_80118E58[D_80116570_queueIn].exec = exec;
+    D_80116570_queueIn = (D_80116570_queueIn + 1) & 0x3F;
     func_8011133C(D_80116578);
     func_8010A990();
-    return (D_80116570 - D_80116574) & 0x3F;
+    return (D_80116570_queueIn - D_80116574_queueOut) & 0x3F;
 }

@@ -8,16 +8,16 @@ typedef struct {
 
 extern s8 D_800E78A8;
 
-s32 Zako_TakeDamage_800525C0(Zako *arg0, Hit *arg1) {
-    s32 value;
+s32 Zako_TakeDamage_800525C0(Zako *z, Hit *hit) {
+    s32 life;
 
     if (D_800E78A8 != 0) {
-        value = arg0->life - (arg1->unk24 & 0xF);
-        if (value <= 0) {
-            arg0->life = 0;
+        life = z->life - (hit->unk24 & 0xF);
+        if (life <= 0) {
+            z->life = 0;
             return 1;
         }
-        arg0->life = value;
+        z->life = life;
     }
     return 0;
 }

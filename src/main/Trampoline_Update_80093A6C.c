@@ -16,126 +16,126 @@ extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 extern s32 func_8002FB70(s32);
 extern void Matrix_FromScale_800147F0(SVECTOR *, s32);
 
-s32 Trampoline_Update_80093A6C(SpawnEntry *arg0) {
-    SVECTOR sp10;
-    SVECTOR sp18;
-    RoomObj *item;
+s32 Trampoline_Update_80093A6C(SpawnEntry *e) {
+    SVECTOR v;
+    SVECTOR push;
+    RoomObj *obj;
     Player *c;
     Player *c2;
     s32 dx;
     s32 dz;
     s32 r;
     s32 y;
-    u16 lvl;
+    u16 room;
 
-    item = &D_800EC410_game.roomObjs[arg0->roomObj];
-    switch (arg0->state) {
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    switch (e->state) {
     case 0:
         c = &D_800EC2A0_player;
-        if (c->floorObj == arg0->roomObj) {
-            if (arg0->unkC > 0) {
-                arg0->state = 3;
+        if (c->floorObj == e->roomObj) {
+            if (e->unkC > 0) {
+                e->state = 3;
             } else {
-                arg0->state = 1;
+                e->state = 1;
             }
-            arg0->unk8 = 0x300;
-            arg0->unkA = 0;
+            e->unk8 = 0x300;
+            e->unkA = 0;
             Pad_Vibrate_8001418C(0, 1, 5);
-            lvl = D_800EC410_game.room;
-            if (lvl == 7) {
+            room = D_800EC410_game.room;
+            if (room == 7) {
                 Sound_PlaySE_800878D0(0xB5);
-            } else if (lvl == 0x51 || lvl == 0x52 || lvl == 0x54) {
+            } else if (room == 0x51 || room == 0x52 || room == 0x54) {
                 Sound_PlaySE_800878D0(0xB3);
-            } else if (lvl == 0x32) {
+            } else if (room == 0x32) {
                 Sound_PlaySE_800878D0(0xB6);
-            } else if (lvl == 0x47) {
+            } else if (room == 0x47) {
                 Sound_PlaySE_800878D0(0xAE);
             }
             Player_SetBounce_80066F94();
             break;
         }
-        if (arg0->unk12 > 0) {
+        if (e->unk12 > 0) {
             break;
         }
-        dx = item->x - c->posX;
-        dz = item->z - c->posZ;
-        r = item->sizeX + c->radius + 0x20;
+        dx = obj->x - c->posX;
+        dz = obj->z - c->posZ;
+        r = obj->sizeX + c->radius + 0x20;
         if (dx * dx + dz * dz > r * r) {
             break;
         }
-        y = item->y;
+        y = obj->y;
         if (y < c->posY) {
             break;
         }
-        if (c->posY < y - item->sizeY) {
+        if (c->posY < y - obj->sizeY) {
             break;
         }
-        if (arg0->unkC > 0) {
-            arg0->state = 3;
+        if (e->unkC > 0) {
+            e->state = 3;
         } else {
-            arg0->state = 2;
+            e->state = 2;
         }
         if (D_800EC410_game.room == 0x19) {
             Sound_PlaySE_800878D0(0xBB);
         }
-        arg0->unk8 = 0x300;
-        arg0->unkA = 0;
+        e->unk8 = 0x300;
+        e->unkA = 0;
         Pad_Vibrate_8001418C(0, 1, 5);
         c2 = &D_800EC2A0_player;
-        sp10.vx = c2->posX + c2->moveX - item->x;
-        sp10.vy = 0;
-        sp10.vz = c2->posZ + c2->moveZ - item->z;
-        func_80030200(&sp10, &sp10);
-        sp18.vx = c2->moveX;
-        sp18.vy = 0;
-        sp18.vz = c2->moveZ;
-        func_80030200(&sp18, &sp18);
-        sp18.vx += sp10.vx;
-        sp18.vy = 0;
-        sp18.vz += sp10.vz;
-        func_80030200(&sp18, &sp18);
-        c2->dir.vx = sp18.vx;
-        c2->dir.vz = sp18.vz;
-        Player_SetPush_80066F4C(&sp18, 0x1E);
+        v.vx = c2->posX + c2->moveX - obj->x;
+        v.vy = 0;
+        v.vz = c2->posZ + c2->moveZ - obj->z;
+        func_80030200(&v, &v);
+        push.vx = c2->moveX;
+        push.vy = 0;
+        push.vz = c2->moveZ;
+        func_80030200(&push, &push);
+        push.vx += v.vx;
+        push.vy = 0;
+        push.vz += v.vz;
+        func_80030200(&push, &push);
+        c2->dir.vx = push.vx;
+        c2->dir.vz = push.vz;
+        Player_SetPush_80066F4C(&push, 0x1E);
         break;
     case 1:
-        sp10.vx = 0x1000;
-        sp10.vy = 0x1000;
-        sp10.vz = 0x1000;
-        if (arg0->unk8 < 0x80) {
-            arg0->state = 0;
+        v.vx = 0x1000;
+        v.vy = 0x1000;
+        v.vz = 0x1000;
+        if (e->unk8 < 0x80) {
+            e->state = 0;
             goto check;
         }
-        sp10.vy = 0x1000 - arg0->unk8 * func_8002FB70(arg0->unkA) / 4096;
+        v.vy = 0x1000 - e->unk8 * func_8002FB70(e->unkA) / 4096;
         goto step;
     case 2:
-        sp10.vx = 0x1000;
-        sp10.vy = 0x1000;
-        sp10.vz = 0x1000;
-        if (arg0->unk8 < 0x80) {
-            arg0->state = 0;
+        v.vx = 0x1000;
+        v.vy = 0x1000;
+        v.vz = 0x1000;
+        if (e->unk8 < 0x80) {
+            e->state = 0;
             goto check;
         }
-        sp10.vx = 0x1000 - arg0->unk8 * func_8002FB70(arg0->unkA) / 4096;
-        sp10.vz = 0x1000 - arg0->unk8 * func_8002FB70(arg0->unkA) / 4096;
+        v.vx = 0x1000 - e->unk8 * func_8002FB70(e->unkA) / 4096;
+        v.vz = 0x1000 - e->unk8 * func_8002FB70(e->unkA) / 4096;
     step:
-        arg0->unkA += 0x100;
-        if (arg0->unkA > 0x1000) {
-            arg0->unkA = 0;
-            arg0->unk8 /= 2;
+        e->unkA += 0x100;
+        if (e->unkA > 0x1000) {
+            e->unkA = 0;
+            e->unk8 /= 2;
         }
     check:
-        if ((*D_800B4E24_roomModels[item->model].model & 0xF) == 3) {
-            Matrix_FromScale_800147F0(&sp10, D_800B4E24_roomModels[item->model].mtx);
+        if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
+            Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[obj->model].mtx);
         }
         break;
     case 3:
-        arg0->unkA += arg0->unkE;
-        if (arg0->unkA >= arg0->unk10 << 12) {
-            arg0->unkA = 0;
-            arg0->state = 0;
+        e->unkA += e->unkE;
+        if (e->unkA >= e->unk10 << 12) {
+            e->unkA = 0;
+            e->state = 0;
         }
-        D_800B4E24_roomModels[item->model].frame = arg0->unkA;
+        D_800B4E24_roomModels[obj->model].frame = e->unkA;
         break;
     }
     return 0;

@@ -19,12 +19,12 @@ extern void Sound_StopAllSE_800A350C(s32);
 extern void Sound_ClearLoops_8008826C(void);
 extern void func_8002E540(s32);
 
-s32 Sound_StopAndUnload_800870A8(s32 arg0) {
+s32 Sound_StopAndUnload_800870A8(s32 mode) {
     if (D_800BF730_sound.unk6 >= 0) {
         Snd_SetSeqVolume_800A2508(D_800BF730_sound.unk6, 0);
         Snd_StopSeq_800A2C4C(D_800BF730_sound.unk6, 1);
     }
-    switch (arg0) {
+    switch (mode) {
     case 1:
         if (D_800BF730_sound.unk6 >= 0) {
             while (Snd_CloseSeq_800A201C(D_800BF730_sound.unk6) < 0) {

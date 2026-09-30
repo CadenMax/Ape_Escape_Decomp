@@ -15,15 +15,15 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Sound_PlaySEAt_80087AF8(s32, Vec16_3 *);
 extern Game D_800EC410_game;
 
-s32 RoomObj_PlaySurfaceSE_8008EBC4(UnkStruct8008EBC4 *arg0) {
-    s32 v;
+s32 RoomObj_PlaySurfaceSE_8008EBC4(UnkStruct8008EBC4 *obj) {
+    s32 se;
 
-    v = RoomObj_SurfaceSoundId_8005BBB8(arg0->unk16);
-    if (v >= 0) {
+    se = RoomObj_SurfaceSoundId_8005BBB8(obj->unk16);
+    if (se >= 0) {
         if (D_800EC410_game.freezeFlags & 1) {
-            Sound_PlaySE_800878D0(v);
+            Sound_PlaySE_800878D0(se);
         } else {
-            Sound_PlaySEAt_80087AF8(v, (Vec16_3 *)arg0);
+            Sound_PlaySEAt_80087AF8(se, (Vec16_3 *)obj);
         }
     }
     return 0;

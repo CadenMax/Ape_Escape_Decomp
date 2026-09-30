@@ -15,13 +15,13 @@ typedef struct CdFile {
     char name[16];
 } CdFile;
 
-extern Block *D_800BCF80;
-extern u8 *D_800BCF84;
-extern u8 *D_800BCF88;
-extern s32 D_800BCF78;
-extern Str17 D_80100340[];
-extern Str17 D_80178170[];
-extern char D_80100334[];
+extern Block *D_800BCF80_heapHead;
+extern u8 *D_800BCF84_heapEnd;
+extern u8 *D_800BCF88_heapHigh;
+extern s32 D_800BCF78_lastFileSize;
+extern Str17 D_80100340_cdPrefix[];
+extern Str17 D_80178170_pathBuf[];
+extern char D_80100334_errFmt[];
 extern u8 D_801793B8[];
 extern void func_80123998(char *, char *);
 extern s32 func_8012AFB8(CdFile *, char *);
@@ -38,13 +38,13 @@ typedef struct {
     s16 pad[5];
 } Panic;
 
-extern Panic D_801FFFFF;
-#define HEAP_PANIC() (D_801FFFFF.flag = 0)
+extern Panic D_801FFFFF_heapPanic;
+#define HEAP_PANIC() (D_801FFFFF_heapPanic.flag = 0)
 
 static inline char *make_path(char *name) {
-    D_80178170[0] = D_80100340[0];
-    func_80123998(D_80178170[0].s, name);
-    return D_80178170[0].s;
+    D_80178170_pathBuf[0] = D_80100340_cdPrefix[0];
+    func_80123998(D_80178170_pathBuf[0].s, name);
+    return D_80178170_pathBuf[0].s;
 }
 
 static inline void *heap_alloc(s32 size) {
@@ -54,13 +54,13 @@ static inline void *heap_alloc(s32 size) {
     u8 *limit;
 
     size = (size + 0xB) & ~3;
-    cur = D_800BCF80;
+    cur = D_800BCF80_heapHead;
     do {
         next = cur->next;
         blk = (Block *)((u8 *)cur + cur->size);
         limit = (u8 *)next;
         if (next == 0) {
-            limit = D_800BCF84;
+            limit = D_800BCF84_heapEnd;
         }
         if (!(limit - (u8 *)blk < size)) {
             blk->next = next;
@@ -68,8 +68,8 @@ static inline void *heap_alloc(s32 size) {
             if (cur != blk) {
                 cur->next = blk;
             }
-            if (D_800BCF88 < (u8 *)cur + size) {
-                D_800BCF88 = (u8 *)cur + size;
+            if (D_800BCF88_heapHigh < (u8 *)cur + size) {
+                D_800BCF88_heapHigh = (u8 *)cur + size;
             }
             return (u8 *)blk + 8;
         }
@@ -92,7 +92,7 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
     while (func_80129384(2, file.pos, 0) == 0) {
     }
     size = file.size;
-    D_800BCF78 = size;
+    D_800BCF78_lastFileSize = size;
     n = (size + 3) & ~3;
     if (dst != 0) {
         buf = dst;
@@ -100,7 +100,7 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
         buf = heap_alloc(n + 4);
         if (buf == 0) {
             if (name != 0) {
-                func_80123B78(D_80100334, name);
+                func_80123B78(D_80100334_errFmt, name);
             }
             *(s16 *)0x801FFFFF = 0;
         }

@@ -2,14 +2,14 @@
 extern char D_800B8DF0_weapons;
 
 void Weapons_Init_80059300(void) {
-    char *var_v0;
-    int var_v1;
+    char *p;
+    int i;
 
-    var_v1 = 0xF;
-    var_v0 = &D_800B8DF0_weapons;
+    i = 0xF;
+    p = &D_800B8DF0_weapons;
     do {
-        var_v0[0xC] = 0;
-        var_v1 -= 1;
-        var_v0 += 0x30;
-    } while (var_v1 >= 0);
+        p[0xC] = 0;
+        i -= 1;
+        p += 0x30;
+    } while (i >= 0);
 }

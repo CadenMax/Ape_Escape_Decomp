@@ -24,19 +24,19 @@ extern Player D_800EC2A0_player;
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Struct800558E4 *, s32, s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 
-// // No callers: 3D twin of Zako_SeesPlayerFromHome_80056694 - player within searchRadius of home and normalised (player - pos) . dir > arg2 (viewAngle = arg1 degrees)
-s32 Zako_SeesPlayerFromHome3D_800558E4(Struct800558E4 *arg0, s32 arg1, s32 arg2) {
-    SVECTOR sp18;
-    s32 temp;
+// // No callers: 3D twin of Zako_SeesPlayerFromHome_80056694 - player within searchRadius of home and normalised (player - pos) . dir > minDot (viewAngle = fovDeg degrees)
+s32 Zako_SeesPlayerFromHome3D_800558E4(Struct800558E4 *z, s32 fovDeg, s32 minDot) {
+    SVECTOR d;
+    s32 dot;
 
-    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->unk9A, arg0->unk28, arg0->unk9E, arg0->unkA4) != 0) {
+    if (Zako_IsPlayerOutOfRange_8005656C(z, z->unk9A, z->unk28, z->unk9E, z->unkA4) != 0) {
         return 0;
     }
-    arg0->unkA2 = (arg1 << 12) / 360;
-    sp18.vx = D_800EC2A0_player.posX - arg0->unk24;
-    sp18.vy = D_800EC2A0_player.posY - (u16) arg0->unk28;
-    sp18.vz = D_800EC2A0_player.posZ - arg0->unk2C;
-    func_80030200(&sp18, &sp18);
-    temp = (sp18.vx * arg0->unk60) + (sp18.vy * arg0->unk62) + (sp18.vz * arg0->unk64);
-    return arg2 < (temp / 4096);
+    z->unkA2 = (fovDeg << 12) / 360;
+    d.vx = D_800EC2A0_player.posX - z->unk24;
+    d.vy = D_800EC2A0_player.posY - (u16) z->unk28;
+    d.vz = D_800EC2A0_player.posZ - z->unk2C;
+    func_80030200(&d, &d);
+    dot = (d.vx * z->unk60) + (d.vy * z->unk62) + (d.vz * z->unk64);
+    return minDot < (dot / 4096);
 }

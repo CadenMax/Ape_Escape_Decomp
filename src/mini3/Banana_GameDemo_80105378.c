@@ -29,7 +29,7 @@ typedef struct {
     u16 unk64;
 } PadInfo;
 
-extern Tbl3 D_80118CDC;
+extern Tbl3 D_80118CDC_levelThresholds;
 extern void Banana_DancerReset_801026C0(Sub250 *);
 extern s32 func_80107840(void);
 extern void Banana_DancerSetMove_80104234(Sub250 *, u8);

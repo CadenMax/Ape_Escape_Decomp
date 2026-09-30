@@ -31,7 +31,7 @@ extern u8 *Model_EmitG4_80018624(void *, u8 *, void *);
 extern u8 *func_8001B3EC(void *, u8 *, void *);
 
 // Model draw with emit mode 7: lights the colours, then the Model_EmitPrims prim-code dispatch inlined as a loop. Callers: func_80016F54 (room drawing) and three BNS segments.
-void func_8001A434(void *arg0, void *arg1, Model *model) {
+void func_8001A434(void *ot, void *verts, Model *model) {
     u8 *p;
     Scratch *s;
     CVECTOR *src;
@@ -52,28 +52,28 @@ void func_8001A434(void *arg0, void *arg1, Model *model) {
     while (1) {
         switch (p[3] & 0xFC) {
         case 0x20:
-            p = Model_EmitF3_80018EC0(arg0, p, arg1);
+            p = Model_EmitF3_80018EC0(ot, p, verts);
             break;
         case 0x24:
-            p = Model_EmitFT3_8001980C(arg0, p, arg1);
+            p = Model_EmitFT3_8001980C(ot, p, verts);
             break;
         case 0x28:
-            p = Model_EmitF4_800191F8(arg0, p, arg1);
+            p = Model_EmitF4_800191F8(ot, p, verts);
             break;
         case 0x2C:
-            p = Model_EmitFT4_8001A5B8(arg0, p, arg1);
+            p = Model_EmitFT4_8001A5B8(ot, p, verts);
             break;
         case 0x30:
-            p = Model_EmitG3_80018270(arg0, p, arg1);
+            p = Model_EmitG3_80018270(ot, p, verts);
             break;
         case 0x34:
-            p = Model_EmitGT3_80019DFC(arg0, p, arg1);
+            p = Model_EmitGT3_80019DFC(ot, p, verts);
             break;
         case 0x38:
-            p = Model_EmitG4_80018624(arg0, p, arg1);
+            p = Model_EmitG4_80018624(ot, p, verts);
             break;
         case 0x3C:
-            p = func_8001B3EC(arg0, p, arg1);
+            p = func_8001B3EC(ot, p, verts);
             break;
         default:
             return;

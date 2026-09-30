@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s16 D_8013906C[];
+extern s16 D_8013906C_sinTable[];
 extern long long Ski_Sqrt_8011EECC(s32);
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
 int abs(int);
@@ -61,7 +61,7 @@ float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
         t = r1 + r0;
         d2 -= t * t;
         if (d2 <= 0) {
-            tbl = D_8013906C;
+            tbl = D_8013906C_sinTable;
             k = ang1 >> 2;
             v = -Ski_Atan2_8011DD7C(x1 + tbl[k & 0x3FF] * r1 / 1024 - x0,
                                z1 + tbl[(k + 0x100) & 0x3FF] * r1 / 1024 - z0) + 0x800;

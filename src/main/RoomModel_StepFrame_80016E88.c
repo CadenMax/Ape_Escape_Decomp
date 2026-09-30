@@ -21,25 +21,25 @@ typedef struct S16E88 {
     u16 unk1A;
 } S16E88;
 
-void RoomModel_StepFrame_80016E88(S16E88 *arg0) {
+void RoomModel_StepFrame_80016E88(S16E88 *rm) {
     S16E88_inner *inner;
     u16 *ptr;
-    u16 temp_a3;
-    u16 temp_a2;
-    u32 var_a1;
+    u16 frame;
+    u16 flags;
+    u32 next;
 
-    inner = arg0->unk0;
-    temp_a3 = arg0->unk18;
-    temp_a2 = arg0->unk1A;
+    inner = rm->unk0;
+    frame = rm->unk18;
+    flags = rm->unk1A;
     ptr = (u16 *)((u8 *)inner + inner->unkC * 4);
-    var_a1 = temp_a3 + 1;
-    if (!(temp_a2 & 1)) {
-        if (*ptr < var_a1) {
-            var_a1 = 1;
-            if (temp_a2 & 2) {
-                var_a1 = temp_a3;
+    next = frame + 1;
+    if (!(flags & 1)) {
+        if (*ptr < next) {
+            next = 1;
+            if (flags & 2) {
+                next = frame;
             }
         }
-        arg0->unk18 = var_a1;
+        rm->unk18 = next;
     }
 }

@@ -25,11 +25,11 @@ typedef struct {
     u8 unk249;
 } Obj;
 
-extern u8 D_80118CC8;
-extern s8 D_80115E0C[];
-extern s8 D_80115D8C[];
-extern s8 D_80115D64[];
-extern u8 D_80115DB4[];
+extern u8 D_80118CC8_bobFrame;
+extern s8 D_80115E0C_bobTable[];
+extern s8 D_80115D8C_jumpBodyTable[];
+extern s8 D_80115D64_jumpFeetTable[];
+extern u8 D_80115DB4_jumpRumble[];
 
 u8 Banana_DancerJump_80103F58(Obj *o, u8 flag, u8 *pkt) {
     u8 ret = o->unk248;
@@ -41,23 +41,23 @@ u8 Banana_DancerJump_80103F58(Obj *o, u8 flag, u8 *pkt) {
     switch (o->unk243) {
     case 1:
         o->unk243 = 2;
-        k = D_80115E0C[D_80118CC8];
+        k = D_80115E0C_bobTable[D_80118CC8_bobFrame];
         i = 0;
-        while (D_80115D8C[i] < k) {
+        while (D_80115D8C_jumpBodyTable[i] < k) {
             i++;
         }
         o->unk242 = i;
     case 2:
         for (k = 2; k < 4; k++) {
-            o->pts[k].x = D_80115D8C[o->unk242];
+            o->pts[k].x = D_80115D8C_jumpBodyTable[o->unk242];
         }
         for (j = 4; j < 6; j++) {
-            o->pts[j].x += D_80115D8C[o->unk242];
+            o->pts[j].x += D_80115D8C_jumpBodyTable[o->unk242];
         }
         for (k = 0; k < 2; k++) {
-            o->pts[k].x = D_80115D64[o->unk242];
+            o->pts[k].x = D_80115D64_jumpFeetTable[o->unk242];
         }
-        i = D_80115DB4[o->unk242];
+        i = D_80115DB4_jumpRumble[o->unk242];
         pkt[3] = 2;
         pkt[2] = i;
         if (++o->unk242 == 0x1F) {
@@ -65,7 +65,7 @@ u8 Banana_DancerJump_80103F58(Obj *o, u8 flag, u8 *pkt) {
                 o->unk242 = 1;
             }
         }
-        if (D_80115D8C[o->unk242] == 99 || D_80115D64[o->unk242] == 99) {
+        if (D_80115D8C_jumpBodyTable[o->unk242] == 99 || D_80115D64_jumpFeetTable[o->unk242] == 99) {
             o->unk242 = 0;
             o->unk243 = 0;
             for (v = 0; v < 2; v++) {

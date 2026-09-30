@@ -59,7 +59,7 @@ static inline void setvol(s16 val, s16 ch) {
     o->unk4 = val;
 }
 
-void Snd_EvSENoteOn_8009C0DC(u8 arg0) {
+void Snd_EvSENoteOn_8009C0DC(u8 seq) {
     SndSeq *c;
     SndCtl *g;
     SndVoice *v;
@@ -77,10 +77,10 @@ void Snd_EvSENoteOn_8009C0DC(u8 arg0) {
     u8 *q;
 
     c = D_800F5B80_sndSeqs;
-    c += arg0;
+    c += seq;
     g = &D_800F7680_sndCtl;
     if (c->data2 == 0) {
-        Snd_SENoteOff_8009E204(arg0);
+        Snd_SENoteOff_8009E204(seq);
         return;
     }
     n = c->data1 - D_800B4EA8_sndProgram[6];
@@ -110,7 +110,7 @@ void Snd_EvSENoteOn_8009C0DC(u8 arg0) {
     v->active = 1;
     v->note = c->data1;
     v->midiCh = c->status & 0xF;
-    v->seq = arg0;
+    v->seq = seq;
     v->age = g->voices;
     v->tone = n;
     v->vibPhase = 0;
@@ -154,8 +154,8 @@ void Snd_EvSENoteOn_8009C0DC(u8 arg0) {
     } else {
         v->vibOn = 0;
     }
-    a = Snd_CalcNoteVolume_8009E794(arg0, Snd_CalcPan_8009E864(4, 0), 0);
-    b = Snd_CalcNoteVolume_8009E794(arg0, Snd_CalcPan_8009E864(4, 0), 1);
+    a = Snd_CalcNoteVolume_8009E794(seq, Snd_CalcPan_8009E864(4, 0), 0);
+    b = Snd_CalcNoteVolume_8009E794(seq, Snd_CalcPan_8009E864(4, 0), 1);
     if (D_800B4EB0_sndTone->unkF & 0x10) {
         t = D_800B4EA8_sndProgram[4];
     } else {
@@ -186,7 +186,7 @@ void Snd_EvSENoteOn_8009C0DC(u8 arg0) {
     o->unk6 = D_800B4EB0_sndTone->unk4 + D_800E1240_sndBanks[c->bank].unk8;
     o->unk8 = D_800B4EB0_sndTone->unk6;
     o->unkA = D_800B4EB0_sndTone->unk8;
-    Snd_SetKeyOnBit_8009E514(arg0, id);
+    Snd_SetKeyOnBit_8009E514(seq, id);
     if (c->seReverb) {
         if (k < 0x10) {
             g->reverbOnLo |= 1 << k;
@@ -207,7 +207,7 @@ void Snd_EvSENoteOn_8009C0DC(u8 arg0) {
         }
     }
     if (D_800B4EB0_sndTone->unkF & 2) {
-        Snd_SetNoiseBit_8009E570(arg0, id);
+        Snd_SetNoiseBit_8009E570(seq, id);
         ((u16 *)D_800E1934_spuRegs)[0x1AA / 2] = (((u16 *)D_800E1934_spuRegs)[0x1AA / 2] & 0xC0FF) | (D_800B4EB0_sndTone->unk2 << 8);
     } else {
         if (id < 0x10) {

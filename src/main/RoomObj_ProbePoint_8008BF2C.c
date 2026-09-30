@@ -12,29 +12,29 @@ typedef struct Thing {
     /* 0x10 */ u16 unk10;
 } Thing;
 
-s32 RoomObj_ProbePoint_8008BF2C(Thing *arg0, SVECTOR *arg1) {
-    arg1->vx = arg0->unk0;
-    arg1->vy = arg0->unk2;
-    arg1->vz = arg0->unk4;
-    if ((arg0->unk10 & 0xF000) != 0x4000) {
+s32 RoomObj_ProbePoint_8008BF2C(Thing *obj, SVECTOR *out) {
+    out->vx = obj->unk0;
+    out->vy = obj->unk2;
+    out->vz = obj->unk4;
+    if ((obj->unk10 & 0xF000) != 0x4000) {
         return 0;
     }
-    switch (arg0->unk10 & 0xF00) {
+    switch (obj->unk10 & 0xF00) {
     case 0x000:
-        arg1->vx += arg0->unk6 / 2;
-        arg1->vz += arg0->unkA / 2;
+        out->vx += obj->unk6 / 2;
+        out->vz += obj->unkA / 2;
         break;
     case 0x400:
-        arg1->vx += arg0->unk6 / 2;
-        arg1->vz -= arg0->unkA / 2;
+        out->vx += obj->unk6 / 2;
+        out->vz -= obj->unkA / 2;
         break;
     case 0x800:
-        arg1->vx -= arg0->unk6 / 2;
-        arg1->vz -= arg0->unkA / 2;
+        out->vx -= obj->unk6 / 2;
+        out->vz -= obj->unkA / 2;
         break;
     case 0xC00:
-        arg1->vx -= arg0->unk6 / 2;
-        arg1->vz += arg0->unkA / 2;
+        out->vx -= obj->unk6 / 2;
+        out->vz += obj->unkA / 2;
         break;
     }
     return 0;

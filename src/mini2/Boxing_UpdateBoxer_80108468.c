@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "mini2_inline.h"
 
-extern u16 D_800BCE04;
-extern s16 D_800BCE28;
+extern u16 D_800BCE04_gameFlags;
+extern s16 D_800BCE28_downTimer;
 extern void Boxing_UpdateTrainingTarget_8010806C(void);
 extern void Boxing_UpdateBoxerControl_801067FC(SeqObj *);
 extern void Boxing_PoseFromAnim_8010A720(SeqObj *, s32, s32, s32, s32, s32);
@@ -21,7 +21,7 @@ void Boxing_UpdateBoxer_80108468(SeqObj *o) {
     } else {
         Boxing_UpdateBoxerControl_801067FC(o);
     }
-    if ((D_800BCE04 & 0x500) == 0x100) {
+    if ((D_800BCE04_gameFlags & 0x500) == 0x100) {
         o->unk220 = 0;
         o->unk21E = 0;
         o->unk21C = 0;
@@ -40,8 +40,8 @@ void Boxing_UpdateBoxer_80108468(SeqObj *o) {
         Boxing_UpdateBodyPoints_8010B960(o);
     } else {
         if (o->unk328 != 0) {
-            if (o->unk328 > 0 && o->unk328 < D_800BCE28) {
-                o->unk328 = D_800BCE28;
+            if (o->unk328 > 0 && o->unk328 < D_800BCE28_downTimer) {
+                o->unk328 = D_800BCE28_downTimer;
             }
             s = o->unk32A >> 9;
             if (s > 0x40) {
@@ -54,7 +54,7 @@ void Boxing_UpdateBoxer_80108468(SeqObj *o) {
             if (o->unk328 < 0x1F5) {
                 Boxing_PoseFromAnim_8010A720(o, o->unk2, 0, o->unk6, o->unk8, o->unk362);
                 Boxing_UpdateBodyPoints_8010B960(o);
-                D_800BCE04 |= 0x20;
+                D_800BCE04_gameFlags |= 0x20;
                 return;
             }
         }

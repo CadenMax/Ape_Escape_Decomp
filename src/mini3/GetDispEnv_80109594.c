@@ -22,7 +22,7 @@ typedef struct {
     u8 pad[0x38];
     u32 (*unk38)(void);
 } GpuFuncs;
-extern GpuFuncs *D_80116440;
+extern GpuFuncs *D_80116440_gpuJtbPtr;
 
 void *GetDispEnv_80109594(void *env) {
     func_8010B510(env, D_801164B4, 0x14);

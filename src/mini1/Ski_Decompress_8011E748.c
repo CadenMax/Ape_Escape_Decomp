@@ -5,15 +5,15 @@ typedef struct Block {
     s32 size;
 } Block;
 
-extern Block *D_800BCF80;
-extern u8 *D_800BCF84;
-extern u8 *D_800BCF88;
+extern Block *D_800BCF80_heapHead;
+extern u8 *D_800BCF84_heapEnd;
+extern u8 *D_800BCF88_heapHigh;
 typedef struct {
     s16 flag;
     s16 pad[5];
 } Panic;
 
-extern s16 D_801FFFFF __attribute__((section(".data")));
+extern s16 D_801FFFFF_heapPanic __attribute__((section(".data")));
 
 static inline void *heap_alloc(s32 size) {
     Block *cur;
@@ -22,13 +22,13 @@ static inline void *heap_alloc(s32 size) {
     u8 *limit;
 
     size = (size + 0xB) & ~3;
-    cur = D_800BCF80;
+    cur = D_800BCF80_heapHead;
     do {
         next = cur->next;
         blk = (Block *)((u8 *)cur + cur->size);
         limit = (u8 *)next;
         if (next == 0) {
-            limit = D_800BCF84;
+            limit = D_800BCF84_heapEnd;
         }
         if (!(limit - (u8 *)blk < size)) {
             blk->next = next;
@@ -36,8 +36,8 @@ static inline void *heap_alloc(s32 size) {
             if (cur != blk) {
                 cur->next = blk;
             }
-            if (D_800BCF88 < (u8 *)cur + size) {
-                D_800BCF88 = (u8 *)cur + size;
+            if (D_800BCF88_heapHigh < (u8 *)cur + size) {
+                D_800BCF88_heapHigh = (u8 *)cur + size;
             }
             return (u8 *)blk + 8;
         }
@@ -69,7 +69,7 @@ u8 *Ski_Decompress_8011E748(u8 *src, u8 *dst) {
     } else {
         buf = heap_alloc(size);
         if (buf == 0) {
-            D_801FFFFF = 0;
+            D_801FFFFF_heapPanic = 0;
         }
     }
     in = src + 8;
@@ -104,7 +104,7 @@ u8 *Ski_Decompress_8011E748(u8 *src, u8 *dst) {
                     len |= *in++ << 8;
                 }
                 l1 = len + 1; if (size < count.i + l1) {
-                    D_801FFFFF = 0;
+                    D_801FFFFF_heapPanic = 0;
                 }
                 while (len >= 0) {
                     u8 c;

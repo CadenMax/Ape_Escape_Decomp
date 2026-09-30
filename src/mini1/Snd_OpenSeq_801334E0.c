@@ -7,13 +7,13 @@ typedef struct E1240 {
     s32 unk8;
 } E1240;
 
-extern SndSeq D_8017EBB8[];
-extern E1240 D_8017E4C0[];
-extern SndVoice D_8017DB30[];
-extern u8 *D_8017EB94;
+extern SndSeq D_8017EBB8_sndSeqs[];
+extern E1240 D_8017E4C0_sndBanks[];
+extern SndVoice D_8017DB30_sndVoices[];
+extern u8 *D_8017EB94_sndSeqData;
 
 s16 Snd_OpenSeq_801334E0(s16 id, u8 *data) {
-    SndSeq *p = D_8017EBB8;
+    SndSeq *p = D_8017EBB8_sndSeqs;
     s16 i;
     u8 j;
     u16 *h;
@@ -41,29 +41,29 @@ loop2:
             goto next;
         }
         for (j = 0; j < 0x18; j++) {
-            if (D_8017DB30[j].seq == i && D_8017DB30[j].sustain == 1) {
+            if (D_8017DB30_sndVoices[j].seq == i && D_8017DB30_sndVoices[j].sustain == 1) {
                 goto next;
             }
         }
     }
 found:
-    if (D_8017E4C0[id].unk0 == 0) {
+    if (D_8017E4C0_sndBanks[id].unk0 == 0) {
         goto fail;
     }
     p->seActive = 0;
     p->sePlaying = 0;
-    D_8017EB94 = data;
+    D_8017EB94_sndSeqData = data;
     p->loaded = 1;
     p->wait = 0;
     p->data = data;
     p->pos = 0x110;
-    p->status = D_8017EB94[0x110];
-    p->data1 = D_8017EB94[p->pos + 1];
-    p->data2 = D_8017EB94[p->pos + 2];
+    p->status = D_8017EB94_sndSeqData[0x110];
+    p->data1 = D_8017EB94_sndSeqData[p->pos + 1];
+    p->data2 = D_8017EB94_sndSeqData[p->pos + 2];
     p->runStatus = p->status;
     p->bank = id;
     for (j = 0; j < 0x10; j++) {
-        D_8017EB94[j * 16 + 0x1E] = (D_8017EB94[0] * D_8017EB94[j * 16 + 0x13]) >> 8;
+        D_8017EB94_sndSeqData[j * 16 + 0x1E] = (D_8017EB94_sndSeqData[0] * D_8017EB94_sndSeqData[j * 16 + 0x13]) >> 8;
     }
     h = (u16 *)(data + 2);
     p->resolution = h[0];

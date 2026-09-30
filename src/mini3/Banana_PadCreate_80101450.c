@@ -14,7 +14,7 @@ typedef struct {
     u8 *unk70;
 } Obj;
 
-extern u8 D_80100010[];
+extern u8 D_80100010_padVtable[];
 extern void func_801077E0(void *, s32);
 /* C++ constructor: vtable, three bzero'd members, zeroed fields; returns this.
    The identical if/else arms (merged by cross-jumping) split the cse block so the
@@ -22,7 +22,7 @@ extern void func_801077E0(void *, s32);
 Obj *Banana_PadCreate_80101450(Obj *obj) {
     Obj *r;
 
-    obj->unk70 = D_80100010;
+    obj->unk70 = D_80100010_padVtable;
     func_801077E0(obj->unk64, 4);
     func_801077E0(obj->unk8, 0x44);
     func_801077E0(obj->unk50, 4);

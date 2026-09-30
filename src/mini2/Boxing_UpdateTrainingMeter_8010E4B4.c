@@ -6,17 +6,17 @@ typedef struct {
 } Num;
 
 extern s16 D_800BCD38[4];
-extern s16 D_800BCE50;
-extern s16 D_800BCE58;
+extern s16 D_800BCE50_bestTrainingHits;
+extern s16 D_800BCE58_bestPunchPower;
 extern s16 D_800BCECE;
-extern s16 D_800BCEE8;
+extern s16 D_800BCEE8_trainingHits;
 extern s16 D_800BCEEA;
-extern s16 D_800BCEEC;
+extern s16 D_800BCEEC_gaugeNeedle;
 extern s16 D_800BCEEE;
 extern s16 D_800BCEF0;
 extern s16 D_800BCEF2;
-extern s16 D_800BCEF4;
-extern s16 D_800BCEF6;
+extern s16 D_800BCEF4_sessionMaxPower;
+extern s16 D_800BCEF6_lastPunchPower;
 extern s16 D_800BCEF8;
 extern Num D_80168CB0[];
 extern Num D_80168AD8[];
@@ -50,7 +50,7 @@ void Boxing_UpdateTrainingMeter_8010E4B4(void) {
             D_800BCEEA = 0;
         }
     }
-    d = D_800BCEEA - D_800BCEEC;
+    d = D_800BCEEA - D_800BCEEC_gaugeNeedle;
     if (d >= 0) {
         s = ((d + 15) >> 3) + 8;
         if (s > 0x80) {
@@ -70,26 +70,26 @@ void Boxing_UpdateTrainingMeter_8010E4B4(void) {
     }
     t = D_800BCEF2 + s;
     D_800BCEF2 = t - (t >> 3);
-    if ((u16)(D_800BCEEA - D_800BCEEC + 0x20) < 0x42 && (u16)(D_800BCEF2 + 0x20) < 0x42) {
+    if ((u16)(D_800BCEEA - D_800BCEEC_gaugeNeedle + 0x20) < 0x42 && (u16)(D_800BCEF2 + 0x20) < 0x42) {
         D_800BCEF2 = 0;
-        D_800BCEEC = D_800BCEEA;
+        D_800BCEEC_gaugeNeedle = D_800BCEEA;
     } else {
-        D_800BCEEC += D_800BCEF2;
+        D_800BCEEC_gaugeNeedle += D_800BCEF2;
     }
-    if (D_800BCEEC > D_800BCEF4) {
-        D_800BCEF4 = D_800BCEEC;
+    if (D_800BCEEC_gaugeNeedle > D_800BCEF4_sessionMaxPower) {
+        D_800BCEF4_sessionMaxPower = D_800BCEEC_gaugeNeedle;
     }
-    if (D_800BCEEC > D_800BCEF6 && D_800BCEEE != 0) {
-        D_800BCEF6 = D_800BCEEC;
+    if (D_800BCEEC_gaugeNeedle > D_800BCEF6_lastPunchPower && D_800BCEEE != 0) {
+        D_800BCEF6_lastPunchPower = D_800BCEEC_gaugeNeedle;
         D_800BCEF8 = 0x5A;
     }
     if (D_800BCEF8 != 0) {
         D_800BCEF8--;
     } else {
-        D_800BCEF6 = D_800BCEEC;
+        D_800BCEF6_lastPunchPower = D_800BCEEC_gaugeNeedle;
     }
-    if (D_800BCEF4 > D_800BCE58) {
-        D_800BCE58 = D_800BCEF4;
+    if (D_800BCEF4_sessionMaxPower > D_800BCE58_bestPunchPower) {
+        D_800BCE58_bestPunchPower = D_800BCEF4_sessionMaxPower;
         D_800BCECE = 2;
     }
     if (D_800BCECE != 0) {
@@ -100,8 +100,8 @@ void Boxing_UpdateTrainingMeter_8010E4B4(void) {
     if (D_800BCEF0 != 0) {
         D_800BCEF0--;
     }
-    num_split(D_80168CB0, D_800BCEF6 >> 1);
-    num_split(D_80168AD8, D_800BCEE8);
-    num_split(D_801687C0, D_800BCE58 >> 1);
-    num_split(D_80168E88, D_800BCE50);
+    num_split(D_80168CB0, D_800BCEF6_lastPunchPower >> 1);
+    num_split(D_80168AD8, D_800BCEE8_trainingHits);
+    num_split(D_801687C0, D_800BCE58_bestPunchPower >> 1);
+    num_split(D_80168E88, D_800BCE50_bestTrainingHits);
 }

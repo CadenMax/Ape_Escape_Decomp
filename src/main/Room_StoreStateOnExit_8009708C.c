@@ -19,10 +19,10 @@ extern void Gimmicks_WriteSaveProgress_8005B4A0(void);
 extern void Items_StoreCollected_800848BC(void);
 extern void Zako_SaveRoomKills_800509EC(void);
 
-s32 Room_StoreStateOnExit_8009708C(s32 arg0) {
+s32 Room_StoreStateOnExit_8009708C(s32 next) {
     s16 i;
     s16 j;
-    s16 idx;
+    s16 roomIdx;
 
     Gimmicks_SaveRoomStates_8005AE18();
     Gimmicks_WriteSaveProgress_8005B4A0();
@@ -35,11 +35,11 @@ s32 Room_StoreStateOnExit_8009708C(s32 arg0) {
     Items_StoreCollected_800848BC();
     Zako_SaveRoomKills_800509EC();
     Monkeys_SaveStates_800334E8();
-    idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
+    roomIdx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
     for (i = 0; i < 8; i++) {
-        D_800DFEC0_levelMonkeyStates[idx].unk0[i] = D_800EC410_game.savedMonkeyStates[i];
+        D_800DFEC0_levelMonkeyStates[roomIdx].unk0[i] = D_800EC410_game.savedMonkeyStates[i];
     }
-    if (arg0 == 0x45 && Level_FirstRoom_8009772C(D_800EC410_game.level) == D_800EC410_game.room && D_800EC410_game.exitReason.b == 6) {
+    if (next == 0x45 && Level_FirstRoom_8009772C(D_800EC410_game.level) == D_800EC410_game.room && D_800EC410_game.exitReason.b == 6) {
         if (Stage_IsTimed_80097758() != 0) {
             if (D_800EC410_game.level == 0x1C) {
                 for (j = 0; j < 8; j++) {

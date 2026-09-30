@@ -45,15 +45,15 @@ typedef struct {
     s16 r0, g0, b0, r1, g1, b1;
 } ColPair;
 
-extern DispEnv D_80179C58[2];
-extern DrawEnv D_80179C80[2];
+extern DispEnv D_80179C58_dispEnvs[2];
+extern DrawEnv D_80179C80_drawEnvs[2];
 extern Tile D_8016F268[2];
 extern Tile D_80141E10[2];
 extern SprtSet D_8015EE68[2];
 extern DrMode D_8016F240[2];
 extern s32 D_801383C4[];
-extern u16 D_800BCED4;
-extern u16 D_800BCEC0;
+extern u16 D_800BCED4_options;
+extern u16 D_800BCEC0_raceFlags;
 
 extern void func_80127EB8(DispEnv *, s32, s32, s32, s32);
 extern void func_80127DF8(DrawEnv *, s32, s32, s32, s32);
@@ -87,12 +87,12 @@ void Ski_InitMenuBackground_80104C60(s16 arg0) {
     s32 g0;
     u32 b0;
 
-    func_80127EB8(&D_80179C58[0], 0, 0, 0x140, 0x100);
-    func_80127EB8(&D_80179C58[1], 0, 0x100, 0x140, 0x100);
-    func_80127DF8(&D_80179C80[0], 0, 0x100, 0x140, 0x100);
-    func_80127DF8(&D_80179C80[1], 0, 0, 0x140, 0x100);
-    D_80179C58[0].screen.y = D_80179C58[1].screen.y = 0x10;
-    D_80179C58[0].screen.h = D_80179C58[1].screen.h = 0x100;
+    func_80127EB8(&D_80179C58_dispEnvs[0], 0, 0, 0x140, 0x100);
+    func_80127EB8(&D_80179C58_dispEnvs[1], 0, 0x100, 0x140, 0x100);
+    func_80127DF8(&D_80179C80_drawEnvs[0], 0, 0x100, 0x140, 0x100);
+    func_80127DF8(&D_80179C80_drawEnvs[1], 0, 0, 0x140, 0x100);
+    D_80179C58_dispEnvs[0].screen.y = D_80179C58_dispEnvs[1].screen.y = 0x10;
+    D_80179C58_dispEnvs[0].screen.h = D_80179C58_dispEnvs[1].screen.h = 0x100;
     for (i = 0; i < 2; i++) {
         t = &D_8016F268[i];
         func_801280B8(t);
@@ -134,7 +134,7 @@ void Ski_InitMenuBackground_80104C60(s16 arg0) {
         }
         func_80128148(&D_8016F240[i], 0, 0, func_80127EF8(0, 0, 0x280, 0), 0);
     }
-    if ((D_800BCED4 & 0x4000) && !(D_800BCEC0 & 0x400)) {
+    if ((D_800BCED4_options & 0x4000) && !(D_800BCEC0_raceFlags & 0x400)) {
         arg0 += 2;
         r.x = 0x1A0;
     } else {

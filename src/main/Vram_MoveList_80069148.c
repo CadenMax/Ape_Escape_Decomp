@@ -31,7 +31,7 @@ extern void func_80028A58(Vec80069148 *, u16, u16);
 // Runs a list of VRAM rectangle copies (MoveImage); room-file section type 32
 // via Room_Enter, NULL clears the list (D_800B99B0_vramMoveList).
 void Vram_MoveList_80069148(Struct80069148 *p) {
-    Vec80069148 sp10;
+    Vec80069148 rect;
     s32 type;
     s32 one;
     s32 two;
@@ -58,11 +58,11 @@ void Vram_MoveList_80069148(Struct80069148 *p) {
             goto next;
         }
     caseB:
-        sp10.x = p->unk4;
-        sp10.y = p->unk6;
-        sp10.z = p->unkC;
-        sp10.w = p->unkD;
-        func_80028A58(&sp10, p->unk8, p->unkA);
+        rect.x = p->unk4;
+        rect.y = p->unk6;
+        rect.z = p->unkC;
+        rect.w = p->unkD;
+        func_80028A58(&rect, p->unk8, p->unkA);
     next:
         D_800B99B0_vramMoveList.count++;
         p++;

@@ -1,20 +1,20 @@
 #include "ctx.h"
 #include "zako.h"
 
-s32 Zako_KnockbackSlide_80052820(Zako *arg0) {
-    s32 rot;
-    s32 newD8;
-    s32 da;
-    s32 negUnk60;
+s32 Zako_KnockbackSlide_80052820(Zako *z) {
+    s32 speed;
+    s32 slide;
+    s32 decel;
+    s32 negDirX;
     s32 rotPart;
 
-    rotPart = (s32)((u16)arg0->kbSlide << 16);
-    negUnk60 = -arg0->dir.vx;
-    rot = rotPart >> 19;
-    arg0->velX = (s16)((negUnk60 * rot) >> 12);
-    arg0->velZ = (s16)((-arg0->dir.vz * rot) >> 12);
-    da = arg0->kbSlideDecel;
-    newD8 = (u16)arg0->kbSlide - da;
-    arg0->kbSlide = newD8;
-    return (s16)newD8 < 11;
+    rotPart = (s32)((u16)z->kbSlide << 16);
+    negDirX = -z->dir.vx;
+    speed = rotPart >> 19;
+    z->velX = (s16)((negDirX * speed) >> 12);
+    z->velZ = (s16)((-z->dir.vz * speed) >> 12);
+    decel = z->kbSlideDecel;
+    slide = (u16)z->kbSlide - decel;
+    z->kbSlide = slide;
+    return (s16)slide < 11;
 }

@@ -20,13 +20,13 @@ typedef struct {
     u32 unkC;
 } FileHeader;
 
-extern Unk8016ED00 D_8016ED00[];
-extern Unk8016F300 D_8016F300[];
-extern SndCtl D_80170F00;
+extern Unk8016ED00 D_8016ED00_sndBanks[];
+extern Unk8016F300 D_8016F300_sndDmaQueue[];
+extern SndCtl D_80170F00_sndCtl;
 extern void Snd_StartSpuDma_80126ED8(s32, u32, u32, u32);
 
 s16 Snd_OpenBank_80127710(u32 arg0, FileHeader *arg1, u32 arg2) {
-    SndCtl *p = &D_80170F00;
+    SndCtl *p = &D_80170F00_sndCtl;
     u32 sector;
     s32 i;
     s32 ret;
@@ -36,9 +36,9 @@ s16 Snd_OpenBank_80127710(u32 arg0, FileHeader *arg1, u32 arg2) {
         if (arg1->unkC == 0x64685353) {
             if (p->dmaBusy != 0) {
                 if (++p->dmaQueued <= 0x20) {
-                    D_8016F300[p->dmaQueued - 1].unk0 = arg0;
-                    D_8016F300[p->dmaQueued - 1].unk4 = sector;
-                    D_8016F300[p->dmaQueued - 1].unk8 = arg2;
+                    D_8016F300_sndDmaQueue[p->dmaQueued - 1].unk0 = arg0;
+                    D_8016F300_sndDmaQueue[p->dmaQueued - 1].unk4 = sector;
+                    D_8016F300_sndDmaQueue[p->dmaQueued - 1].unk8 = arg2;
                 } else {
                     p->dmaQueued--;
                     ret = -1;
@@ -51,10 +51,10 @@ s16 Snd_OpenBank_80127710(u32 arg0, FileHeader *arg1, u32 arg2) {
             }
 
             for (i = 0; (u8)i < 0x7F; i++) {
-                if (D_8016ED00[(u8)i].unk0 == 0) {
-                    D_8016ED00[(u8)i].unk0 = 1;
-                    D_8016ED00[(u8)i].unk4 = arg1;
-                    D_8016ED00[(u8)i].unk8 = arg2 >> 3;
+                if (D_8016ED00_sndBanks[(u8)i].unk0 == 0) {
+                    D_8016ED00_sndBanks[(u8)i].unk0 = 1;
+                    D_8016ED00_sndBanks[(u8)i].unk4 = arg1;
+                    D_8016ED00_sndBanks[(u8)i].unk8 = arg2 >> 3;
                     break;
                 }
             }

@@ -28,7 +28,7 @@ extern s16 Snd_PlaySEEx_800A3298(s32, s32, s32, s32, s32, s32);
 extern s16 Snd_PlaySE_800A3238(s32, s32, s32);
 extern void func_800A3800();
 
-s32 Sound_PlayLooped_800879B8(s32 arg0, s32 arg1) {
+s32 Sound_PlayLooped_800879B8(s32 arg0, s32 sound) {
     s16 *tbl;
     SoundEntry *base;
     SoundEntry *p;
@@ -38,7 +38,7 @@ s32 Sound_PlayLooped_800879B8(s32 arg0, s32 arg1) {
     s32 handle;
     UnkStruct8008850C *e;
 
-    idx = arg1 & 0xFFF;
+    idx = sound & 0xFFF;
     tbl = D_800BF730_sound;
     base = D_800B2DC8_seTable;
     p = &base[idx];
@@ -56,13 +56,13 @@ s32 Sound_PlayLooped_800879B8(s32 arg0, s32 arg1) {
         func_800A3800(D_800A6320, i, D_800B2DC8_seTable[i].unk2, D_800B2DC8_seTable[i].unk4);
         return -1;
     }
-    if ((arg1 & ~0xFFF) == 0) {
+    if ((sound & ~0xFFF) == 0) {
         e = Sound_AllocLoopSlot_800882A8();
         if (e == 0) {
             func_800A3800(D_800A633C);
             return -1;
         }
-        e->unk0 = arg1;
+        e->unk0 = sound;
         e->unk2 = handle;
         e->unk12 = 1;
         e->unk16 = arg0;

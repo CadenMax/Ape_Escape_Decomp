@@ -20,15 +20,15 @@ typedef struct Arc {
     s32 table[0x54];
 } Arc;
 
-extern Block *D_800BCF08;
-extern u8 *D_800BCF0C;
-extern s32 D_800BCF00;
-extern Str17 D_8010004C[];
-extern Str17 D_80168FD0[];
+extern Block *D_800BCF08_heapHead;
+extern u8 *D_800BCF0C_heapEnd;
+extern s32 D_800BCF00_lastFileSize;
+extern Str17 D_8010004C_cdPrefix[];
+extern Str17 D_80168FD0_pathBuf[];
 extern char D_80169010[];
 extern CdFile D_8016A238;
 extern s32 D_8016A250[];
-extern char D_80100040[];
+extern char D_80100040_errFmt[];
 extern s32 func_80118768(char *, char *);
 extern void func_801187D8(char *, char *);
 extern void func_801186B8(char *, char *);
@@ -42,9 +42,9 @@ extern void func_80120848(s32, u8 *);
 extern void func_80118958(char *, char *);
 
 static inline char *make_path(char *name) {
-    D_80168FD0[0] = D_8010004C[0];
-    func_801186B8(D_80168FD0[0].s, name);
-    return D_80168FD0[0].s;
+    D_80168FD0_pathBuf[0] = D_8010004C_cdPrefix[0];
+    func_801186B8(D_80168FD0_pathBuf[0].s, name);
+    return D_80168FD0_pathBuf[0].s;
 }
 
 static inline void *heap_alloc(s32 size) {
@@ -54,13 +54,13 @@ static inline void *heap_alloc(s32 size) {
     u8 *limit;
 
     size = (size + 0xB) & ~3;
-    cur = D_800BCF08;
+    cur = D_800BCF08_heapHead;
     do {
         next = cur->next;
         blk = (Block *)((u8 *)cur + cur->size);
         limit = (u8 *)next;
         if (next == 0) {
-            limit = D_800BCF0C;
+            limit = D_800BCF0C_heapEnd;
         }
         if (!(limit - (u8 *)blk < size)) {
             blk->next = next;
@@ -111,7 +111,7 @@ u8 *Boxing_LoadFile_801112FC(char *name, u8 *dst) {
     while (func_8011D8D4(2, file.pos, 0) == 0) {
     }
     size = file.size;
-    D_800BCF00 = size;
+    D_800BCF00_lastFileSize = size;
     n = (size + 3) & ~3;
     if (dst != 0) {
         buf = dst;
@@ -119,7 +119,7 @@ u8 *Boxing_LoadFile_801112FC(char *name, u8 *dst) {
         buf = heap_alloc(n + 4);
         if (buf == 0) {
             if (name != 0) {
-                func_80118958(D_80100040, name);
+                func_80118958(D_80100040_errFmt, name);
             }
             *(s16 *)0x801FFFFF = 0;
         }

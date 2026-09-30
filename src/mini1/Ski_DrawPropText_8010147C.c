@@ -1,12 +1,12 @@
 #include "ctx.h"
 #include "sprt.h"
 
-extern u8 *D_800BCE6C;
-extern s16 D_800BCED6;
-extern s16 D_800BCE98;
+extern u8 *D_800BCE6C_curOt;
+extern s16 D_800BCED6_propTextCount;
+extern s16 D_800BCE98_bufIdx;
 extern u16 D_80137F24[];
 extern volatile u8 D_80138024[];
-extern Sprt D_801420C8[][0x40];
+extern Sprt D_801420C8_propTextSprites[][0x40];
 extern void func_80127F58(void *, void *);
 
 void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut) {
@@ -57,7 +57,7 @@ done:
     }
     sh = 8;
     clut += 0x78E4;
-    ot = D_800BCE6C + 0x10F8;
+    ot = D_800BCE6C_curOt + 0x10F8;
     for (;;) {
         c = *str++;
         if (c == 0) {
@@ -71,7 +71,7 @@ done:
         }
         if (c >= 0x21) {
         c -= 0x20;
-        if (D_800BCED6 >= 0x40) {
+        if (D_800BCED6_propTextCount >= 0x40) {
             return;
         }
         if (c < 0x40) {
@@ -96,8 +96,8 @@ done:
             sp = 2;
         }
         ww = wh & 0xFF;
-        n = D_800BCED6++;
-        p = &D_801420C8[D_800BCE98][n];
+        n = D_800BCED6_propTextCount++;
+        p = &D_801420C8_propTextSprites[D_800BCE98_bufIdx][n];
         p->x0 = x + dx;
         p->y0 = y + dy;
         *(u16 *)&p->u0 = uv;

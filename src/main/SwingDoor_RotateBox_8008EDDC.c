@@ -13,92 +13,92 @@ typedef struct Thing {
     /* 0x18 */ u16 unk18;
 } Thing;
 
-s32 SwingDoor_RotateBox_8008EDDC(Thing *arg0, s16 arg1, s16 arg2) {
+s32 SwingDoor_RotateBox_8008EDDC(Thing *box, s16 dir, s16 mode) {
     s32 x;
     s32 z;
     s32 w;
     s32 d;
 
-    x = arg0->unk0;
-    z = arg0->unk4;
-    w = arg0->unk6;
-    d = arg0->unkA;
-    arg0->unk18 &= 0x7FFF;
-    switch (arg1) {
+    x = box->unk0;
+    z = box->unk4;
+    w = box->unk6;
+    d = box->unkA;
+    box->unk18 &= 0x7FFF;
+    switch (dir) {
     case 0:
-        if (arg2 == 2) {
-            arg0->unk0 = x + w - d;
-            arg0->unk4 = z - w - d;
+        if (mode == 2) {
+            box->unk0 = x + w - d;
+            box->unk4 = z - w - d;
         } else {
-            arg0->unk0 = x - d + w;
-            arg0->unk4 = z + d + w;
+            box->unk0 = x - d + w;
+            box->unk4 = z + d + w;
         }
         break;
     case 7:
-        if (arg2 == 2) {
-            arg0->unk0 = x + d + w;
-            arg0->unk4 = z - d + w;
+        if (mode == 2) {
+            box->unk0 = x + d + w;
+            box->unk4 = z - d + w;
         } else {
-            arg0->unk0 = x - w - d;
-            arg0->unk4 = z + w - d;
+            box->unk0 = x - w - d;
+            box->unk4 = z + w - d;
         }
         break;
     case 1:
-        if (arg2 == 2) {
-            arg0->unk0 = x - w + d;
-            arg0->unk4 = z - w - d;
+        if (mode == 2) {
+            box->unk0 = x - w + d;
+            box->unk4 = z - w - d;
         } else {
-            arg0->unk0 = x + d - w;
-            arg0->unk4 = z + d + w;
+            box->unk0 = x + d - w;
+            box->unk4 = z + d + w;
         }
         break;
     case 2:
-        if (arg2 == 2) {
-            arg0->unk0 = x - d - w;
-            arg0->unk4 = z - d + w;
+        if (mode == 2) {
+            box->unk0 = x - d - w;
+            box->unk4 = z - d + w;
         } else {
-            arg0->unk0 = x + w + d;
-            arg0->unk4 = z + w - d;
+            box->unk0 = x + w + d;
+            box->unk4 = z + w - d;
         }
         break;
     case 4:
-        if (arg2 == 2) {
-            arg0->unk0 = x - w + d;
-            arg0->unk4 = z + w + d;
+        if (mode == 2) {
+            box->unk0 = x - w + d;
+            box->unk4 = z + w + d;
         } else {
-            arg0->unk0 = x + d - w;
-            arg0->unk4 = z - d - w;
+            box->unk0 = x + d - w;
+            box->unk4 = z - d - w;
         }
         break;
     case 3:
-        if (arg2 == 2) {
-            arg0->unk0 = x - d - w;
-            arg0->unk4 = z + d - w;
+        if (mode == 2) {
+            box->unk0 = x - d - w;
+            box->unk4 = z + d - w;
         } else {
-            arg0->unk0 = x + w + d;
-            arg0->unk4 = z - w + d;
+            box->unk0 = x + w + d;
+            box->unk4 = z - w + d;
         }
         break;
     case 5:
-        if (arg2 == 2) {
-            arg0->unk0 = x + w - d;
-            arg0->unk4 = z + w + d;
+        if (mode == 2) {
+            box->unk0 = x + w - d;
+            box->unk4 = z + w + d;
         } else {
-            arg0->unk0 = x - d + w;
-            arg0->unk4 = z - d - w;
+            box->unk0 = x - d + w;
+            box->unk4 = z - d - w;
         }
         break;
     case 6:
-        if (arg2 == 2) {
-            arg0->unk0 = x + d + w;
-            arg0->unk4 = z + d - w;
+        if (mode == 2) {
+            box->unk0 = x + d + w;
+            box->unk4 = z + d - w;
         } else {
-            arg0->unk0 = x - w - d;
-            arg0->unk4 = z - w + d;
+            box->unk0 = x - w - d;
+            box->unk4 = z - w + d;
         }
         break;
     }
-    arg0->unk6 = d;
-    arg0->unkA = w;
+    box->unk6 = d;
+    box->unkA = w;
     return 0;
 }

@@ -60,22 +60,22 @@ typedef struct {
     u8 pad74[0x0C];
 } Player;
 
-extern u8 *D_800BCE6C;
-extern s16 D_800BCE2E;
-extern s16 D_800BCEA0;
-extern s16 D_800BCE98;
-extern u16 D_800BCEC0;
-extern s16 D_800BCF02;
-extern s16 D_800BCE48;
-extern s16 D_800BCE80;
-extern s16 D_800BCEF0[4];
-extern s16 D_800BCE0E;
+extern u8 *D_800BCE6C_curOt;
+extern s16 D_800BCE2E_textClut;
+extern s16 D_800BCEA0_textGlyphCount;
+extern s16 D_800BCE98_bufIdx;
+extern u16 D_800BCEC0_raceFlags;
+extern s16 D_800BCF02_course;
+extern s16 D_800BCE48_player1Char;
+extern s16 D_800BCE80_lapCount;
+extern s16 D_800BCEF0_lapFlash[4];
+extern s16 D_800BCE0E_curLap;
 extern s16 D_800BCE14;
-extern Glyph D_80140D30[][0x80];
-extern s16 D_8015DA08[];
-extern s16 D_80144E60[];
-extern s16 D_80144E70[];
-extern u8 *D_80155920[];
+extern Glyph D_80140D30_textGlyphs[][0x80];
+extern s16 D_8015DA08_messageTimers[];
+extern s16 D_80144E60_messageX[];
+extern s16 D_80144E70_messageY[];
+extern u8 *D_80155920_messageText[];
 extern Entry D_8013832C[];
 extern SubA D_80141D30[];
 extern SubB D_80140518[];
@@ -90,14 +90,14 @@ extern Box D_801558D0[];
 extern u16 D_801558DC[];
 extern SubA D_8015D940[];
 #define SPR2(i, b) (&((SubA (*)[2])D_8015D940)[i][b])
-extern s16 D_80179D38[];
-extern s16 D_80179C48[];
-extern Player D_80141E30[];
+extern s16 D_80179D38_rankOrder[];
+extern s16 D_80179C48_timeFlash[];
+extern Player D_80141E30_racers[];
 extern u8 D_80141E86[][0x80];
-extern u8 D_80179D68[][4];
-extern u8 D_80142B18[][4];
-extern u8 D_80179BB8[][4];
-extern u8 D_801383B0[][4];
+extern u8 D_80179D68_record1Times[][4];
+extern u8 D_80142B18_lapTimes[][4];
+extern u8 D_80179BB8_racerTimes[][4];
+extern u8 D_801383B0_rankLabels[][4];
 extern u16 D_8013838C[];
 extern u16 D_80138398[];
 extern u16 D_801383A4[];
@@ -105,7 +105,7 @@ extern u8 D_80140270[];
 extern u8 D_80140268[];
 extern u8 D_80140260[];
 extern s16 D_80140490 __attribute__((section(".data")));
-extern s16 D_8014050C __attribute__((section(".data")));
+extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 
 extern void Ski_DrawPropText_8010147C(s32, s32, u8 *, s32);
 extern void func_80127F58(void *, void *);
@@ -123,7 +123,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
     Glyph *g;
 
     x0 = x;
-    t = D_800BCE6C + 0x10F8;
+    t = D_800BCE6C_curOt + 0x10F8;
     for (;;) {
         c = *str++;
         if (c == 0) {
@@ -135,15 +135,15 @@ static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
                 y += 8;
             }
             if (c >= 0x10) {
-                arg3 = D_800BCE2E + c - 0x10;
+                arg3 = D_800BCE2E_textClut + c - 0x10;
             }
         } else {
             if (c != 0x20) {
                 c -= 0x20;
-                if (D_800BCEA0 >= 0x80) {
+                if (D_800BCEA0_textGlyphCount >= 0x80) {
                     return;
                 }
-                g = &D_80140D30[D_800BCE98][D_800BCEA0++];
+                g = &D_80140D30_textGlyphs[D_800BCE98_bufIdx][D_800BCEA0_textGlyphCount++];
                 g->unkC = (c & 0xF) << 3;
                 g->unkE = arg3;
                 g->unk8 = x;
@@ -181,51 +181,51 @@ void Ski_DrawHud_801028BC(s16 arg0) {
     Player *pl;
     SubA *sp;
 
-    ot = D_800BCE6C + 0x10F8;
+    ot = D_800BCE6C_curOt + 0x10F8;
     if (arg0 != 0) {
-        if (D_8015DA08[0] == 0) {
+        if (D_8015DA08_messageTimers[0] == 0) {
             goto next;
         }
-        D_8015DA08[0]--;
-        if ((D_8015DA08[0] & 0x3FFF) == 0) {
-            D_8015DA08[0] = 0;
+        D_8015DA08_messageTimers[0]--;
+        if ((D_8015DA08_messageTimers[0] & 0x3FFF) == 0) {
+            D_8015DA08_messageTimers[0] = 0;
         }
-        if ((D_8015DA08[0] ^ 0x10) & 0x8010) {
-            p = D_80155920[0];
+        if ((D_8015DA08_messageTimers[0] ^ 0x10) & 0x8010) {
+            p = D_80155920_messageText[0];
             if (p[0] == 0x18) {
-                Ski_DrawPropText_8010147C(D_80144E60[0], D_80144E70[0], p + 1, 0);
+                Ski_DrawPropText_8010147C(D_80144E60_messageX[0], D_80144E70_messageY[0], p + 1, 0);
             } else if (p[0] == 0x1F) {
-                func_80127F58(ot, &D_801420B0[D_800BCE98]);
-                func_80127F58(ot, &D_80141D30[D_800BCE98]);
-                func_80127F58(ot, &D_80140518[D_800BCE98]);
+                func_80127F58(ot, &D_801420B0[D_800BCE98_bufIdx]);
+                func_80127F58(ot, &D_80141D30[D_800BCE98_bufIdx]);
+                func_80127F58(ot, &D_80140518[D_800BCE98_bufIdx]);
             } else {
-                text(D_80144E60[0], D_80144E70[0], p, D_800BCE2E);
+                text(D_80144E60_messageX[0], D_80144E70_messageY[0], p, D_800BCE2E_textClut);
             }
         }
-        if (D_8015DA08[0] != 0) {
-            if (D_8015DA08[2] == 0) {
+        if (D_8015DA08_messageTimers[0] != 0) {
+            if (D_8015DA08_messageTimers[2] == 0) {
                 goto next;
             }
-            if ((D_8015DA08[0] & 0x3FFF) >= 0x41) {
+            if ((D_8015DA08_messageTimers[0] & 0x3FFF) >= 0x41) {
                 goto next;
             }
         }
         for (k = 0; k < 6; k++) {
-            D_8015DA08[k] = D_8015DA08[k + 2];
-            D_80144E60[k] = D_80144E60[k + 2];
-            D_80144E70[k] = D_80144E70[k + 2];
-            D_80155920[k] = D_80155920[k + 2];
+            D_8015DA08_messageTimers[k] = D_8015DA08_messageTimers[k + 2];
+            D_80144E60_messageX[k] = D_80144E60_messageX[k + 2];
+            D_80144E70_messageY[k] = D_80144E70_messageY[k + 2];
+            D_80155920_messageText[k] = D_80155920_messageText[k + 2];
         }
-        D_8015DA08[k] = 0;
+        D_8015DA08_messageTimers[k] = 0;
 
-        q = D_80155920[0];
+        q = D_80155920_messageText[0];
         if (q[0] != 0x1F) {
             goto next;
         }
 
         e = &D_8013832C[q[1]];
-        D_80144E60[0] = e->unk0;
-        D_80144E70[0] = e->unk2;
+        D_80144E60_messageX[0] = e->unk0;
+        D_80144E70_messageY[0] = e->unk2;
 
         t0 = e->unk0;
         t2 = e->unk2;
@@ -254,53 +254,53 @@ void Ski_DrawHud_801028BC(s16 arg0) {
 
         D_80141D30[1] = D_80141D30[0];
         D_80140518[1] = D_80140518[0];
-    } else if (D_8015DA08[0] & 0x4000) {
-        p = D_80155920[0];
+    } else if (D_8015DA08_messageTimers[0] & 0x4000) {
+        p = D_80155920_messageText[0];
         if (p[0] == 0x18) {
-            Ski_DrawPropText_8010147C(D_80144E60[0], D_80144E70[0], p + 1, 0);
+            Ski_DrawPropText_8010147C(D_80144E60_messageX[0], D_80144E70_messageY[0], p + 1, 0);
         } else if (p[0] == 0x1F) {
-            func_80127F58(ot, &D_801420B0[D_800BCE98]);
-            func_80127F58(ot, &D_80141D30[D_800BCE98]);
-            func_80127F58(ot, &D_80140518[D_800BCE98]);
+            func_80127F58(ot, &D_801420B0[D_800BCE98_bufIdx]);
+            func_80127F58(ot, &D_80141D30[D_800BCE98_bufIdx]);
+            func_80127F58(ot, &D_80140518[D_800BCE98_bufIdx]);
         } else {
-            text(D_80144E60[0], D_80144E70[0], p, D_800BCE2E);
+            text(D_80144E60_messageX[0], D_80144E70_messageY[0], p, D_800BCE2E_textClut);
         }
     }
 next:
-    func_80127F58(ot, &D_80142AC8[D_800BCE98]);
-    text(0x10, 0x48, Ski_FormatTime_8010198C(D_80179D68[D_800BCF02]), D_800BCE2E);
-    if (!(D_800BCEC0 & 0x80)) {
-        func_80127F58(ot, &D_80145898[D_800BCE98]);
-        text(0x10, 0x60, Ski_FormatTime_8010198C(D_80141E86[D_800BCE48]), D_800BCE2E);
+    func_80127F58(ot, &D_80142AC8[D_800BCE98_bufIdx]);
+    text(0x10, 0x48, Ski_FormatTime_8010198C(D_80179D68_record1Times[D_800BCF02_course]), D_800BCE2E_textClut);
+    if (!(D_800BCEC0_raceFlags & 0x80)) {
+        func_80127F58(ot, &D_80145898[D_800BCE98_bufIdx]);
+        text(0x10, 0x60, Ski_FormatTime_8010198C(D_80141E86[D_800BCE48_player1Char]), D_800BCE2E_textClut);
     }
-    func_80127F58(ot, &D_80142AF0[D_800BCE98]);
-    for (k = 0; k < D_800BCE80; k++) {
+    func_80127F58(ot, &D_80142AF0[D_800BCE98_bufIdx]);
+    for (k = 0; k < D_800BCE80_lapCount; k++) {
         if (arg0 != 0) {
-            v = D_800BCEF0[k];
+            v = D_800BCEF0_lapFlash[k];
             if (v != 0) {
-                D_800BCEF0[k] = v - 1;
+                D_800BCEF0_lapFlash[k] = v - 1;
             }
         } else {
             v = 0;
         }
         if (!(v & 0x10)) {
-            func_80124588(buf, D_80140260, k == D_800BCE0E ? 0x14 : 0x10, Ski_FormatTime_8010198C(D_80142B18[k]));
-            text(0x1C, k * 8 + 0x18, buf, D_800BCE2E);
+            func_80124588(buf, D_80140260, k == D_800BCE0E_curLap ? 0x14 : 0x10, Ski_FormatTime_8010198C(D_80142B18_lapTimes[k]));
+            text(0x1C, k * 8 + 0x18, buf, D_800BCE2E_textClut);
         }
     }
     func_80124588(buf, D_80140268, D_800BCE14);
-    text(0x10, 0xE0, buf, D_800BCE2E);
+    text(0x10, 0xE0, buf, D_800BCE2E_textClut);
     for (k = 0; k < 5; k++) {
-        id = D_80179D38[k];
+        id = D_80179D38_rankOrder[k];
         pd = D_801558DC;
-        if (id == D_80140490 && (D_80141E30[id].unk34 & 0x6000)) {
+        if (id == D_80140490 && (D_80141E30_racers[id].unk34 & 0x6000)) {
             Box *pv = D_801558D0;
-            *(u16 *)((u8 *)pd + D_800BCE98 * 20) = D_8013838C[k];
-            D_801558D0[D_800BCE98].unkE = D_80138398[k];
-            func_80127F58(ot, &D_801558D0[D_800BCE98]);
+            *(u16 *)((u8 *)pd + D_800BCE98_bufIdx * 20) = D_8013838C[k];
+            D_801558D0[D_800BCE98_bufIdx].unkE = D_80138398[k];
+            func_80127F58(ot, &D_801558D0[D_800BCE98_bufIdx]);
         }
         if (arg0 != 0) {
-            s16 *b = D_80179C48;
+            s16 *b = D_80179C48_timeFlash;
             s16 *c = (s16 *)((id << 1) + (u32)b);
             if (*c != 0) {
                 pn = D_80141E86;
@@ -313,36 +313,36 @@ next:
         if (!(v & 0x10)) {
             x = k * 8 + 0x78;
             y = k * 12 + 4;
-            col = D_800BCE2E;
-            sp = (SubA *)((u8 *)D_8015D940 + (D_800BCE98 * 20 + id * 40));
-            sp->unk8 = x + D_801383A4[D_80141E30[id].unk72];
+            col = D_800BCE2E_textClut;
+            sp = (SubA *)((u8 *)D_8015D940 + (D_800BCE98_bufIdx * 20 + id * 40));
+            sp->unk8 = x + D_801383A4[D_80141E30_racers[id].unk72];
             sp->unkA = y;
-            if (id == D_800BCE48) {
+            if (id == D_800BCE48_player1Char) {
                 col += 2;
-                func_80128008(SPR2(id, D_800BCE98), 1);
+                func_80128008(SPR2(id, D_800BCE98_bufIdx), 1);
             } else {
-                func_80128008(SPR2(id, D_800BCE98), 0);
+                func_80128008(SPR2(id, D_800BCE98_bufIdx), 0);
             }
-            func_80127F58(ot, SPR2(id, D_800BCE98));
+            func_80127F58(ot, SPR2(id, D_800BCE98_bufIdx));
             x += 0x18;
             y += 8;
-            if (D_800BCEC0 & 0x80) {
-                text(x, y, Ski_FormatTime_8010198C(D_80179BB8[id]), col);
+            if (D_800BCEC0_raceFlags & 0x80) {
+                text(x, y, Ski_FormatTime_8010198C(D_80179BB8_racerTimes[id]), col);
             } else {
-                if (D_80141E30[id].unk34 & 0x6000) {
-                    if (D_80141E30[id].unk34 & 0x4000) {
+                if (D_80141E30_racers[id].unk34 & 0x6000) {
+                    if (D_80141E30_racers[id].unk34 & 0x4000) {
                         text(x, y, Ski_FormatTime_8010198C((u8 *)((id << 7) + (u32)pn)), col);
                     } else {
-                        text(x + 8, y, D_801383B0[k], col);
+                        text(x + 8, y, D_801383B0_rankLabels[k], col);
                     }
                 } else {
-                    func_80124588(buf, D_80140270, D_80141E30[id].unk50 + 1, D_8014050C);
+                    func_80124588(buf, D_80140270, D_80141E30_racers[id].unk50 + 1, D_8014050C_courseLaps);
                     text(x + 8, y, buf, col);
                 }
             }
         }
     }
-    func_80127F58(ot, &D_8015F228[D_800BCE98]);
-    func_80127F58(ot, &D_80141D58[D_800BCE98]);
-    func_80127F58(ot, &D_80144E28[D_800BCE98]);
+    func_80127F58(ot, &D_8015F228[D_800BCE98_bufIdx]);
+    func_80127F58(ot, &D_80141D58[D_800BCE98_bufIdx]);
+    func_80127F58(ot, &D_80144E28[D_800BCE98_bufIdx]);
 }

@@ -21,9 +21,9 @@ typedef struct {
     FT4 prims[2][7];
 } Obj;
 
-extern u8 D_80118CC0[];
-extern u8 D_80100050[];
-extern u8 D_8010005C[];
+extern u8 D_80118CC0_bgTimName[];
+extern u8 D_80100050_bgBackName[];
+extern u8 D_8010005C_bgSideName[];
 extern void Banana_LoadTimFile_80101B8C(void *, s32, s32, s32, s32, s32);
 extern void func_8010D830(void *, s32);
 extern void func_8010D860(void *, s32);
@@ -98,9 +98,9 @@ void Banana_BgInit_80101E7C(Obj *o) {
     s32 j;
     FT4 *p;
 
-    Banana_LoadTimFile_80101B8C(D_80118CC0, 0, 0x100, 0x300, 0x1F6, 0);
-    Banana_LoadTimFile_80101B8C(D_80100050, 0xC0, 0x100, 0x300, 0x1F7, 0);
-    Banana_LoadTimFile_80101B8C(D_8010005C, 0xC0, 0x140, 0x300, 0x1F8, 0);
+    Banana_LoadTimFile_80101B8C(D_80118CC0_bgTimName, 0, 0x100, 0x300, 0x1F6, 0);
+    Banana_LoadTimFile_80101B8C(D_80100050_bgBackName, 0xC0, 0x100, 0x300, 0x1F7, 0);
+    Banana_LoadTimFile_80101B8C(D_8010005C_bgSideName, 0xC0, 0x140, 0x300, 0x1F8, 0);
     for (i = 0; ({ s32 t = i; t < 2; }); i++) {
         for (j = 0; j < 7; j++) {
             p = (FT4 *)(j * 0x28 + (i * 0x118 + (s32)o));

@@ -4,14 +4,14 @@ typedef struct {
     u8 pad[0x828];
 } G;
 
-extern s16 D_800BCE04;
-extern s16 D_800BCDFC;
-extern s16 D_800BCE16;
-extern u8 *D_800BCE8C;
-extern u8 *D_800BCE90;
-extern u8 *D_800BCE4C;
+extern s16 D_800BCE04_gameFlags;
+extern s16 D_800BCDFC_frameCount;
+extern s16 D_800BCE16_sceneTimer;
+extern u8 *D_800BCE8C_curOt;
+extern u8 *D_800BCE90_curOt2;
+extern u8 *D_800BCE4C_hudOt;
 extern s16 D_800BCF46;
-extern G D_80146380[];
+extern G D_80146380_boxers[];
 extern void Boxing_BeginFrame_801135E8(s32);
 extern void func_80119B08(u8 *, s32);
 extern void Boxing_UpdateBoxer_80108468(G *);
@@ -29,17 +29,17 @@ s32 Boxing_ResultFrame_80114E44(void) {
     s16 i;
 
     Boxing_BeginFrame_801135E8(1);
-    func_80119B08(D_800BCE8C, 0x400);
-    func_80119B08(D_800BCE90, 0x400);
-    D_800BCE04 &= 0xDFFF;
-    D_800BCDFC++;
-    D_800BCE16++;
-    D_800BCE04 &= 0xDFDF;
+    func_80119B08(D_800BCE8C_curOt, 0x400);
+    func_80119B08(D_800BCE90_curOt2, 0x400);
+    D_800BCE04_gameFlags &= 0xDFFF;
+    D_800BCDFC_frameCount++;
+    D_800BCE16_sceneTimer++;
+    D_800BCE04_gameFlags &= 0xDFDF;
     for (i = 0; i < 2; i++) {
-        if (!(D_800BCE04 & (0x4000 << i))) {
-            Boxing_StepAnimScript_8010A02C(&D_80146380[i]);
+        if (!(D_800BCE04_gameFlags & (0x4000 << i))) {
+            Boxing_StepAnimScript_8010A02C(&D_80146380_boxers[i]);
         } else {
-            Boxing_UpdateBoxer_80108468(&D_80146380[i]);
+            Boxing_UpdateBoxer_80108468(&D_80146380_boxers[i]);
         }
     }
     Boxing_UpdateParticles_80110394();
@@ -49,6 +49,6 @@ s32 Boxing_ResultFrame_80114E44(void) {
     Boxing_DrawScene_801027E0(D_800BCF46, 2);
     func_80104D08(D_800BCF46);
     Boxing_DrawHud_80103A20(D_800BCF46);
-    func_8011C408(D_800BCE4C + 0x10, D_800BCE8C, D_800BCE8C + 0xBFC);
+    func_8011C408(D_800BCE4C_hudOt + 0x10, D_800BCE8C_curOt, D_800BCE8C_curOt + 0xBFC);
     return 0;
 }

@@ -22,7 +22,7 @@ typedef struct {
     u8 pad[0x38];
     u32 (*unk38)(void);
 } GpuFuncs;
-extern GpuFuncs *D_80116440;
+extern GpuFuncs *D_80116440_gpuJtbPtr;
 
 void SetTexWindow_801095F8(DR_X *p, RECT16 *tw) {
     p->len = 2;

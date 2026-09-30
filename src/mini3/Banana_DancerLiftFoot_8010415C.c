@@ -17,8 +17,8 @@ typedef struct {
     u8 unk248;
 } Obj;
 
-extern s8 D_80115DDC[];
-extern u8 D_80115DF4[];
+extern s8 D_80115DDC_footLiftTable[];
+extern u8 D_80115DF4_footLiftRumble[];
 
 s32 Banana_DancerLiftFoot_8010415C(Obj *o, s32 i, u8 *out) {
     s32 map[2];
@@ -34,11 +34,11 @@ s32 Banana_DancerLiftFoot_8010415C(Obj *o, s32 i, u8 *out) {
         o->seq[i].pos = 0;
         o->seq[i].mode = 2;
     case 2:
-        c = *(o->seq[i].pos + D_80115DDC);
+        c = *(o->seq[i].pos + D_80115DDC_footLiftTable);
         if (c != 99) {
             o->unk1F8[*(map + i)].y = c;
             o->seq[i].pos++;
-            out[2] = D_80115DF4[o->seq[i].pos];
+            out[2] = D_80115DF4_footLiftRumble[o->seq[i].pos];
             out[3] = 2;
         } else {
             ret = 0;

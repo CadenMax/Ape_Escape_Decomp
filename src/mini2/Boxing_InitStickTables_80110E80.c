@@ -6,10 +6,10 @@ typedef struct {
     s16 y;
 } P;
 
-extern s16 D_800BCF04;
-extern s16 D_800BCF06;
-extern s16 D_8012E354[];
-extern s32 D_80169030[];
+extern s16 D_800BCF04_deadzoneInner;
+extern s16 D_800BCF06_deadzoneOuter;
+extern s16 D_8012E354_sinTable[];
+extern s32 D_80169030_deadzoneScale[];
 extern P D_80169238[];
 
 void Boxing_InitStickTables_80110E80(s16 a, s16 b) {
@@ -26,15 +26,15 @@ void Boxing_InitStickTables_80110E80(s16 a, s16 b) {
     if (b >= 0x400) {
         b = 0x400;
     }
-    D_800BCF04 = a;
-    D_800BCF06 = b;
+    D_800BCF04_deadzoneInner = a;
+    D_800BCF06_deadzoneOuter = b;
     for (i = 0; i < 0x81; i++) {
-        q = (D_8012E354[i] << 7) / D_8012E354[(i - 0x100) & 0x3FF];
+        q = (D_8012E354_sinTable[i] << 7) / D_8012E354_sinTable[(i - 0x100) & 0x3FF];
         w = dist2d(q, 0x80);
-        D_80169030[i] = (b * (w << 4)) / (w - a);
+        D_80169030_deadzoneScale[i] = (b * (w << 4)) / (w - a);
     }
     for (i = 0; i < 0x400; i++) {
-        D_80169238[i].x = (D_8012E354[i] * a) / 1024;
-        D_80169238[i].y = (D_8012E354[(i + 0x100) & 0x3FF] * a) / 1024;
+        D_80169238[i].x = (D_8012E354_sinTable[i] * a) / 1024;
+        D_80169238[i].y = (D_8012E354_sinTable[(i + 0x100) & 0x3FF] * a) / 1024;
     }
 }

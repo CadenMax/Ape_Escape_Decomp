@@ -4,14 +4,14 @@
 extern SndSeq D_800F5B80_sndSeqs[];
 extern u8 *D_800E1914_sndSeqData;
 
-void Snd_CtlSELoop_8009FB08(s32 arg0) {
+void Snd_CtlSELoop_8009FB08(s32 seq) {
     SndSeq *p;
     u8 *data;
     s32 off;
     u8 c;
 
     p = D_800F5B80_sndSeqs;
-    p = &p[arg0 & 0xFF];
+    p = &p[seq & 0xFF];
     p->loopJump = 1;
     p->seLoop = 1;
     off = p->pos;

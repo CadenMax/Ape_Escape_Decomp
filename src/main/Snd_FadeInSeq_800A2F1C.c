@@ -8,25 +8,25 @@ extern void Snd_SetSeqVolume_800A2508(s32, s32);
 extern void Snd_PlaySeq_800A2BAC(s32);
 extern s16 Snd_StartFade_800A0E90(s16, s16, u16, s16);
 
-s32 Snd_FadeInSeq_800A2F1C(s16 arg0, s16 arg1, s16 arg2) {
+s32 Snd_FadeInSeq_800A2F1C(s16 seq, s16 frames, s16 target) {
     s32 idx;
     SndSeq *p;
     u8 *ptr;
     s16 ret;
 
     p = D_800F5B80_sndSeqs;
-    idx = arg0;
+    idx = seq;
     p = &p[idx];
     ptr = p->data;
     D_800B4EA4 = ptr;
-    if (arg1 < 0x100) {
-        if (arg2 < 0x80) {
+    if (frames < 0x100) {
+        if (target < 0x80) {
             if (p->playing != 0) {
                 if (p->playing != 1) {
                     ret = -1;
                     goto done;
                 }
-                if (*ptr >= arg2) {
+                if (*ptr >= target) {
                     ret = -1;
                     goto done;
                 }
@@ -36,7 +36,7 @@ s32 Snd_FadeInSeq_800A2F1C(s16 arg0, s16 arg1, s16 arg2) {
                 Snd_PlaySeq_800A2BAC(idx);
                 p->fadeStop = 0;
             }
-            ret = Snd_StartFade_800A0E90(arg0, arg1, 0xFFFF, arg2);
+            ret = Snd_StartFade_800A0E90(seq, frames, 0xFFFF, target);
             goto done;
         }
     }

@@ -16,12 +16,12 @@ extern StructB *Collision_GetShape_800721D0(s32 arg0);
 extern void Zako_ApplyKnockback_8005242C(Zako *, StructB *);
 extern s32 Zako_TakeDamage_800525C0(Zako *, StructB *);
 
-void Zako_TakeHit_80052600(Zako *arg0) {
-    StructB *temp;
+void Zako_TakeHit_80052600(Zako *z) {
+    StructB *shape;
 
-    temp = Collision_GetShape_800721D0((u16)arg0->contact & 0xFFF);
-    Zako_ApplyKnockback_8005242C(arg0, temp);
-    if (Zako_TakeDamage_800525C0(arg0, temp) != 0) {
-        Zako_DisableCollision_80051E54(arg0);
+    shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
+    Zako_ApplyKnockback_8005242C(z, shape);
+    if (Zako_TakeDamage_800525C0(z, shape) != 0) {
+        Zako_DisableCollision_80051E54(z);
     }
 }

@@ -60,8 +60,8 @@ typedef struct {
     u8 pad786[0x828 - 0x786];
 } Player;
 
-extern Player D_80146380[];
-extern s16 D_8012E354[];
+extern Player D_80146380_boxers[];
+extern s16 D_8012E354_sinTable[];
 
 extern s32 Boxing_Atan2_80110B90(s16, s16);
 extern u16 Boxing_Rand_80111D38(void);
@@ -100,18 +100,18 @@ void Boxing_CpuControl_80112378(Player *o) {
     s16 sh;
     s32 tt;
 
-    other = &D_80146380[(s16)(o->unk3A0 ^ 1)];
+    other = &D_80146380_boxers[(s16)(o->unk3A0 ^ 1)];
     cfg = o->unk778;
     ang = o->unk770;
     if (o->unk328 != 0) {
         r = Boxing_Atan2_80110B90(ang[0][0], ang[0][1]);
         r = (r >> 2) + ((cfg->unk18 + (s16)(cfg->unk1A & Boxing_Rand_80111D38())) * 6) / 5;
-        ang[0][0] = D_8012E354[r & 0x3FF] >> 4;
-        ang[0][1] = D_8012E354[(r + 0x100) & 0x3FF] >> 4;
+        ang[0][0] = D_8012E354_sinTable[r & 0x3FF] >> 4;
+        ang[0][1] = D_8012E354_sinTable[(r + 0x100) & 0x3FF] >> 4;
         r = Boxing_Atan2_80110B90(ang[1][0], ang[1][1]);
         r = (r >> 2) + ((cfg->unk18 + (s16)(cfg->unk1A & Boxing_Rand_80111D38())) * 6) / 5;
-        ang[1][0] = D_8012E354[r & 0x3FF] >> 4;
-        ang[1][1] = D_8012E354[(r + 0x100) & 0x3FF] >> 4;
+        ang[1][0] = D_8012E354_sinTable[r & 0x3FF] >> 4;
+        ang[1][1] = D_8012E354_sinTable[(r + 0x100) & 0x3FF] >> 4;
         o->unk784 = o->unk778->unkC;
         return;
     }
@@ -164,7 +164,7 @@ void Boxing_CpuControl_80112378(Player *o) {
                 t = lim;
             }
         } else {
-            t = (D_8012E354[((o->unk784 & 0xFFF) * 6) & 0x3FE] >> 6) - 8;
+            t = (D_8012E354_sinTable[((o->unk784 & 0xFFF) * 6) & 0x3FE] >> 6) - 8;
         }
         ty = -cfg->unk8 - t;
     } else {
@@ -253,8 +253,8 @@ void Boxing_CpuControl_80112378(Player *o) {
                 }
                 q = (other->unk24 + other->unk2C + t * dv) * t / 512;
                 s1 = (s1 * 6 - (s16)q * 8) >> 5;
-                x0 = D_8012E354[s1 & 0x3FF] >> 4;
-                x1 = D_8012E354[(s1 + 0x100) & 0x3FF] >> 4;
+                x0 = D_8012E354_sinTable[s1 & 0x3FF] >> 4;
+                x1 = D_8012E354_sinTable[(s1 + 0x100) & 0x3FF] >> 4;
             } else {
                 if ((s16)(*p5 + *p6 * 4) < -0x2000 || *p5 < -0x3000) {
                     a.vx = other->unk2DC - other->unk2;
@@ -333,8 +333,8 @@ void Boxing_CpuControl_80112378(Player *o) {
                         s1 = (u32)(s1 - 0x80) >> 1;
                     }
                 }
-                x0 = -D_8012E354[s1 & 0x3FF] >> 4;
-                x1 = -D_8012E354[(s1 + 0x100) & 0x3FF] >> 4;
+                x0 = -D_8012E354_sinTable[s1 & 0x3FF] >> 4;
+                x1 = -D_8012E354_sinTable[(s1 + 0x100) & 0x3FF] >> 4;
             }
             sh = cfg->unk0;
             if (sh != 0) {

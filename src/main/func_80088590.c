@@ -19,19 +19,19 @@ extern char D_800A635C[];
 // Plays SE id with Sound_PlayLooped, then claims a second loop-table slot for the same id and handle; stage-module callers only.
 s32 func_80088590(s16 arg0, s16 arg1) {
     s32 idx;
-    UnkStruct8008850C *p;
+    UnkStruct8008850C *slot;
 
     idx = Sound_PlayLooped_800879B8(arg0, arg1);
     if (idx < 0) {
         return -1;
     }
-    p = Sound_AllocLoopSlot_800882A8();
-    if (p == 0) {
+    slot = Sound_AllocLoopSlot_800882A8();
+    if (slot == 0) {
         func_800A3800(D_800A635C, arg1);
         return -1;
     }
-    p->unk0 = arg1;
-    p->unk2 = idx;
-    p->unk12 = 1;
+    slot->unk0 = arg1;
+    slot->unk2 = idx;
+    slot->unk12 = 1;
     return idx;
 }

@@ -2,8 +2,8 @@
 
 extern u8 *Mem_Smalloc_8008C17C();
 
-// Unpacks 4-bit run-length data (count in the low nibble, value in the high nibble) into a new Mem_Smalloc buffer of arg1 bytes. Called by Tim_LoadList_80068D70.
-u8 *Tim_UnpackRle4A_80068F6C(u8 *arg0, u32 arg1) {
+// Unpacks 4-bit run-length data (count in the low nibble, value in the high nibble) into a new Mem_Smalloc buffer of size bytes. Called by Tim_LoadList_80068D70.
+u8 *Tim_UnpackRle4A_80068F6C(u8 *src, u32 size) {
     u8 *dst;
     u32 i;
     u32 j;
@@ -14,10 +14,10 @@ u8 *Tim_UnpackRle4A_80068F6C(u8 *arg0, u32 arg1) {
     u32 c;
 
     i = 0;
-    dst = Mem_Smalloc_8008C17C(arg1);
-    while ((i >> 1) < arg1) {
-        count = *arg0 & 0xF;
-        val = *arg0 >> 4;
+    dst = Mem_Smalloc_8008C17C(size);
+    while ((i >> 1) < size) {
+        count = *src & 0xF;
+        val = *src >> 4;
         hi = val << 4;
         j = 0;
         do {
@@ -34,7 +34,7 @@ u8 *Tim_UnpackRle4A_80068F6C(u8 *arg0, u32 arg1) {
             j++;
             i++;
         } while (count >= j);
-        arg0++;
+        src++;
     }
     return dst;
 }

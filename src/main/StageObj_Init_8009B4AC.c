@@ -35,20 +35,20 @@ extern StageObj *Mem_BumpAlloc_8008C298(s32);
 extern void Model_Bind_80015AE0(void *, void *);
 extern void Model_BindRigid_80015D30(void *, void *);
 
-void StageObj_Init_8009B4AC(void *arg0x, s32 arg1) {
-    UnkHeader *arg0 = arg0x;
+void StageObj_Init_8009B4AC(void *data, s32 arg1) {
+    UnkHeader *hdr = data;
     StageObj *o;
 
     o = Mem_BumpAlloc_8008C298(0xAC);
     D_800B4E84_stageObj = o;
-    Model_Bind_80015AE0(o, (u32 *)arg0 + arg0->unk4);
+    Model_Bind_80015AE0(o, (u32 *)hdr + hdr->unk4);
     o->dir.vy = 0;
     o->dir.vx = 0;
     o->dir.vz = 0x1000;
     o->up.vz = 0;
     o->up.vx = 0;
     o->up.vy = 0x1000;
-    o->animData = (s32)((u32 *)arg0 + (arg0->unk8 + 1));
+    o->animData = (s32)((u32 *)hdr + (hdr->unk8 + 1));
     o->boneMats = (s32)D_800E9D20_boneMats;
     o->remountDelay = 0;
     switch (D_800EC410_game.level) {
@@ -73,7 +73,7 @@ void StageObj_Init_8009B4AC(void *arg0x, s32 arg1) {
         break;
     }
     if (arg1 == 1) {
-        Model_BindRigid_80015D30(o->extra.subModel, (u32 *)arg0 + arg0->unkC);
+        Model_BindRigid_80015D30(o->extra.subModel, (u32 *)hdr + hdr->unkC);
         o->hp = 6;
     }
 }

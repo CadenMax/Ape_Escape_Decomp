@@ -14,7 +14,7 @@ typedef struct {
     u16 unk1BA;
 } SpuRegs;
 
-extern volatile SpuRegs *D_801179CC;
+extern volatile SpuRegs *D_801179CC_spuRegs;
 extern volatile u8 *D_801179B8;
 extern volatile u8 *D_801179BC;
 extern volatile u8 *D_801179C0;
@@ -23,13 +23,13 @@ extern volatile u8 *D_801179C4;
 s32 CD_initvol_8010F5CC(void) {
     u8 c[4];
 
-    if (D_801179CC->unk1B8 == 0 && D_801179CC->unk1BA == 0) {
-        D_801179CC->unk180 = 0x3FFF;
-        D_801179CC->unk182 = 0x3FFF;
+    if (D_801179CC_spuRegs->unk1B8 == 0 && D_801179CC_spuRegs->unk1BA == 0) {
+        D_801179CC_spuRegs->unk180 = 0x3FFF;
+        D_801179CC_spuRegs->unk182 = 0x3FFF;
     }
-    D_801179CC->unk1B0 = 0x3FFF;
-    D_801179CC->unk1B2 = 0x3FFF;
-    D_801179CC->unk1AA = 0xC001;
+    D_801179CC_spuRegs->unk1B0 = 0x3FFF;
+    D_801179CC_spuRegs->unk1B2 = 0x3FFF;
+    D_801179CC_spuRegs->unk1AA = 0xC001;
     c[2] = 0x80;
     c[0] = 0x80;
     c[3] = 0;

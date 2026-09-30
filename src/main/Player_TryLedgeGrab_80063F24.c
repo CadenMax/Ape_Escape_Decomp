@@ -34,7 +34,7 @@ void Player_TryLedgeGrab_80063F24(void) {
     ScratchB *sp = (ScratchB *)0x1F8003F0;
     SVECTOR dir;
     Box box;
-    SVECTOR sp30;
+    SVECTOR hit;
     s32 h;
     u16 id;
 
@@ -114,7 +114,7 @@ void Player_TryLedgeGrab_80063F24(void) {
     if ((sp->unk6 & 0xFF) == 0xA) {
         return;
     }
-    if (Collision_QuerySurface_80078CFC(0, &box, &sp30) >= 0) {
+    if (Collision_QuerySurface_80078CFC(0, &box, &hit) >= 0) {
         return;
     }
     D_800EC2A0_player.posX += dir.vx / 32;

@@ -1,7 +1,7 @@
 #include "ctx.h"
 
-extern s16 D_8015DA18[1000];
-extern s16 D_8015E1E8[1600];
+extern s16 D_8015DA18_secondsDigits[1000];
+extern s16 D_8015E1E8_ticksDigits[1600];
 
 void Ski_InitTimeDigitTables_801017A0(void) {
     s16 i;
@@ -25,12 +25,12 @@ void Ski_InitTimeDigitTables_801017A0(void) {
         }
         rem = rem + 1;
         val = code | rem;
-        D_8015DA18[i] = val;
+        D_8015DA18_secondsDigits[i] = val;
     }
     for (i = 0; i < 1600; i++) {
         t = (i * 1000) / 1600;
         h = t / 100;
         r = t % 100;
-        D_8015E1E8[i] = ((h * 256) + 0x100) | ((r / 10) * 16 + 0x10) | (r % 10 + 1);
+        D_8015E1E8_ticksDigits[i] = ((h * 256) + 0x100) | ((r / 10) * 16 + 0x10) | (r % 10 + 1);
     }
 }

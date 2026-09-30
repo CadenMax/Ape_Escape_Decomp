@@ -5,11 +5,11 @@ typedef struct {
     u8 *unk5044;
 } Obj;
 
-extern u8 D_801001A8[];
+extern u8 D_801001A8_debugTextVtable[];
 extern void func_80111D40(void);
 
 void Banana_DebugTextDestroy_801070B0(Obj *obj, s32 arg1) {
-    obj->unk5044 = D_801001A8;
+    obj->unk5044 = D_801001A8_debugTextVtable;
     if (arg1 & 1) {
         func_80111D40();
     }

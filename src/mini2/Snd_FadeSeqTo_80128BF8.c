@@ -1,14 +1,14 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_8016F3F8[];
+extern SndSeq D_8016F3F8_sndSeqs[];
 extern s16 Snd_StartFade_80126A54(s16, s16, u16, s16);
 
 s16 Snd_FadeSeqTo_80128BF8(s16 arg0, s16 arg1, s16 arg2) {
     SndSeq *p;
     s16 ret;
 
-    p = D_8016F3F8;
+    p = D_8016F3F8_sndSeqs;
     p = &p[arg0];
     if (arg1 < 0x100) {
         if (arg2 < 0x80) {

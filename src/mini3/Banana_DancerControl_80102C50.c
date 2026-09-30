@@ -26,9 +26,9 @@ typedef struct {
     Stick unk6C;
 } Pad;
 
-extern u16 D_80118CF0;
-extern u8 D_80118CCC;
-extern u8 D_80118CCD;
+extern u16 D_80118CF0_dancerButtons;
+extern u8 D_80118CCC_l1Held;
+extern u8 D_80118CCD_r1Held;
 
 extern void func_80107810(void *, s32, s32);
 extern s32 func_8010DA90(s32, s32);
@@ -58,8 +58,8 @@ void Banana_DancerControl_80102C50(Obj *o, Pad *pad) {
     cur = pad->unk64;
     stick[0] = pad->unk68;
     stick[1] = pad->unk6C;
-    prev = D_80118CF0;
-    D_80118CF0 = cur;
+    prev = D_80118CF0_dancerButtons;
+    D_80118CF0_dancerButtons = cur;
     for (i = 0; ; i++) {
 
         if (i >= 2) {
@@ -80,27 +80,27 @@ void Banana_DancerControl_80102C50(Obj *o, Pad *pad) {
             y -= func_8010D890(a) * 37 / 4096;
         }
         a = func_8010DA90(x, y);
-        Banana_DancerArmInput_80103064(o, pad, i, x, y, D_80118CF0, a);
+        Banana_DancerArmInput_80103064(o, pad, i, x, y, D_80118CF0_dancerButtons, a);
     }
 done:
-    if ((prev & 4) && (D_80118CF0 & 4)) {
-        D_80118CCC = 1;
+    if ((prev & 4) && (D_80118CF0_dancerButtons & 4)) {
+        D_80118CCC_l1Held = 1;
     } else {
-        D_80118CCC = 0;
+        D_80118CCC_l1Held = 0;
     }
-    if ((prev & 8) && (D_80118CF0 & 8)) {
-        D_80118CCD = 1;
+    if ((prev & 8) && (D_80118CF0_dancerButtons & 8)) {
+        D_80118CCD_r1Held = 1;
     } else {
-        D_80118CCD = 0;
+        D_80118CCD_r1Held = 0;
     }
-    flag = D_80118CCC && D_80118CCD;
+    flag = D_80118CCC_l1Held && D_80118CCD_r1Held;
     switch (o->unk248) {
     case 0:
-        if ((D_80118CF0 & 4) && o->b[0].unk245 == 0 && D_80118CCC != 1) {
+        if ((D_80118CF0_dancerButtons & 4) && o->b[0].unk245 == 0 && D_80118CCC_l1Held != 1) {
             o->b[0].unk245 = 1;
             o->unk248 = 1;
         }
-        if ((D_80118CF0 & 8) && o->b[1].unk245 == 0 && D_80118CCD != 1) {
+        if ((D_80118CF0_dancerButtons & 8) && o->b[1].unk245 == 0 && D_80118CCD_r1Held != 1) {
             o->b[1].unk245 = 1;
             o->unk248 = 2;
         }

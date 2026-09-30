@@ -40,7 +40,7 @@ typedef struct Bill {
     TexR *unk24;
 } Bill;
 
-extern FT4 *D_800BCE24;
+extern FT4 *D_800BCE24_primCursor;
 extern void func_8011C3C8(u32 *, void *);
 extern void func_8011C468(void *, s32, s32, s32, s32);
 
@@ -57,17 +57,17 @@ void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
     u8 unused[8];
 
     gte_ldv0(&o->pos);
-    dm = (u8 *)D_800BCE24;
-    D_800BCE24 = (FT4 *)(dm + 0xC);
+    dm = (u8 *)D_800BCE24_primCursor;
+    D_800BCE24_primCursor = (FT4 *)(dm + 0xC);
     gte_rtps_b();
-    D_800BCE24->len = 9;
+    D_800BCE24_primCursor->len = 9;
     t = o->unk21 * 16 + 0x20;
     if (t > 0x80) {
         c = 0x80;
     } else {
         c = t;
     }
-    D_800BCE24->rgbc = c | (c << 8) | (c << 16) | 0x2F000000;
+    D_800BCE24_primCursor->rgbc = c | (c << 8) | (c << 16) | 0x2F000000;
     gte_ReadSZ3SXY2(z, sxy);
     z = (u32)z >> 2;
     if (z > 0) {
@@ -85,18 +85,18 @@ void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
             e = ot - z;
             func_8011C3C8(e, dm);
             h = w << 16;
-            D_800BCE24->xy0 = sxy - w - h;
-            D_800BCE24->xy1 = sxy + w - h;
-            D_800BCE24->xy2 = sxy - w + h;
-            D_800BCE24->xy3 = sxy + w + h;
-            D_800BCE24->uv0 = o->unk24->uv0;
-            D_800BCE24->uv1 = o->unk24->uv1;
-            D_800BCE24->uv2 = o->unk24->uv2;
-            D_800BCE24->uv3 = o->unk24->uv3;
-            D_800BCE24->tpage = o->unk24->tpage;
-            D_800BCE24->clut = o->unk24->clut;
-            func_8011C3C8(e, D_800BCE24);
-            D_800BCE24 = (FT4 *)((u8 *)D_800BCE24 + 0x28);
+            D_800BCE24_primCursor->xy0 = sxy - w - h;
+            D_800BCE24_primCursor->xy1 = sxy + w - h;
+            D_800BCE24_primCursor->xy2 = sxy - w + h;
+            D_800BCE24_primCursor->xy3 = sxy + w + h;
+            D_800BCE24_primCursor->uv0 = o->unk24->uv0;
+            D_800BCE24_primCursor->uv1 = o->unk24->uv1;
+            D_800BCE24_primCursor->uv2 = o->unk24->uv2;
+            D_800BCE24_primCursor->uv3 = o->unk24->uv3;
+            D_800BCE24_primCursor->tpage = o->unk24->tpage;
+            D_800BCE24_primCursor->clut = o->unk24->clut;
+            func_8011C3C8(e, D_800BCE24_primCursor);
+            D_800BCE24_primCursor = (FT4 *)((u8 *)D_800BCE24_primCursor + 0x28);
         }
     }
 }

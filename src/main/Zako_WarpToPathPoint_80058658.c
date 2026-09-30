@@ -1,13 +1,13 @@
 /* Zako_WarpToPathPoint_80058658 - verified byte-identical */
-void Zako_WarpToPathPoint_80058658(int arg0, int arg1)
+void Zako_WarpToPathPoint_80058658(int z, int point)
 {
-    int temp;
+    int p;
 
-    arg1 <<= 16;
-    arg1 >>= 13;
-    temp = *(int *)(arg0 + 0x90);
-    temp += arg1;
-    *(int *)(arg0 + 0x24) = *(short *)temp;
-    *(int *)(arg0 + 0x28) = *(short *)(temp + 0x2);
-    *(int *)(arg0 + 0x2C) = *(short *)(temp + 0x4);
+    point <<= 16;
+    point >>= 13;
+    p = *(int *)(z + 0x90);
+    p += point;
+    *(int *)(z + 0x24) = *(short *)p;
+    *(int *)(z + 0x28) = *(short *)(p + 0x2);
+    *(int *)(z + 0x2C) = *(short *)(p + 0x4);
 }

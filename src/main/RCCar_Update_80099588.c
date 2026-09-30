@@ -67,9 +67,9 @@ extern void func_800A3820(void *, s32, s32);
 // D_800E53E0_pad+0x182, direction +0x19C), registers it for collision (type 6) and
 // spawns dust / plays sounds. From code; not yet seen at runtime.
 void RCCar_Update_80099588(void) {
-    Vec3s16 sp10;
-    Vec8 sp18;
-    Vec8 sp20;
+    Vec3s16 pos;
+    Vec8 shotPos;
+    Vec8 tmp;
     Scratch99588 *scr;
     Unk8005815CSub *p;
     s32 y;
@@ -107,10 +107,10 @@ void RCCar_Update_80099588(void) {
             idx = (scr->unk8 >> 1) & 7;
             if (idx < 4) {
                 if (idx >= 0) {
-                    sp10.x = D_800F5AE0_rcCar.posX;
-                    sp10.y = D_800F5AE0_rcCar.posY;
-                    sp10.z = D_800F5AE0_rcCar.posZ;
-                    Effect_Spawn_80069918(0x102, &sp10);
+                    pos.x = D_800F5AE0_rcCar.posX;
+                    pos.y = D_800F5AE0_rcCar.posY;
+                    pos.z = D_800F5AE0_rcCar.posZ;
+                    Effect_Spawn_80069918(0x102, &pos);
                     RCCar_Remove_8009954C();
                     Sound_PlaySE_800878D0(0x79);
                 }
@@ -167,17 +167,17 @@ dir_done:
     D_800F5AE0_rcCar.prevArea = D_800F5AE0_rcCar.area;
     D_800F5AE0_rcCar.area = Room_AreaAt_80079858(D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ);
     if ((D_800F5AE0_rcCar.area >> 12) == 1) {
-        sp10.x = D_800F5AE0_rcCar.posX;
-        sp10.y = D_800F5AE0_rcCar.posY;
-        sp10.z = D_800F5AE0_rcCar.posZ;
+        pos.x = D_800F5AE0_rcCar.posX;
+        pos.y = D_800F5AE0_rcCar.posY;
+        pos.z = D_800F5AE0_rcCar.posZ;
         if ((D_800F5AE0_rcCar.prevArea >> 12) != (D_800F5AE0_rcCar.area >> 12)) {
-            Effect_Spawn_80069918(0x100, &sp10);
+            Effect_Spawn_80069918(0x100, &pos);
             Sound_PlaySE_800878D0(0x72);
             D_800F5AE0_rcCar.areaTimer = 0;
         }
         D_800F5AE0_rcCar.areaTimer++;
         if ((s16)D_800F5AE0_rcCar.areaTimer >= 0x1F) {
-            Effect_Spawn_80069918(0x102, &sp10);
+            Effect_Spawn_80069918(0x102, &pos);
             Sound_PlaySE_800878D0(0x79);
             RCCar_Remove_8009954C();
         } else if ((D_800EC410_game.frame & 7) == 0) {
@@ -187,14 +187,14 @@ dir_done:
 
     if ((D_800F5AE0_rcCar.contact >> 28) == 0xB) {
         Sound_PlaySE_800878D0(0x79);
-        sp18.x = D_800F5AE0_rcCar.posX;
-        sp18.y = D_800F5AE0_rcCar.posY;
-        sp18.z = D_800F5AE0_rcCar.posZ;
-        Effect_Spawn_80069918(0x102, &sp18);
-        sp20.x = 0;
-        sp20.y = 0;
-        sp20.z = 0;
-        PlayerShot_Fire_80085700(&sp18, (Vec3s16 *)&sp20, 6);
+        shotPos.x = D_800F5AE0_rcCar.posX;
+        shotPos.y = D_800F5AE0_rcCar.posY;
+        shotPos.z = D_800F5AE0_rcCar.posZ;
+        Effect_Spawn_80069918(0x102, &shotPos);
+        tmp.x = 0;
+        tmp.y = 0;
+        tmp.z = 0;
+        PlayerShot_Fire_80085700(&shotPos, (Vec3s16 *)&tmp, 6);
         RCCar_Remove_8009954C();
     }
 
@@ -209,11 +209,11 @@ dir_done:
     D_800F5AE0_rcCar.moveX = nx;
     D_800F5AE0_rcCar.moveZ = nz;
     if (((nx != vx) | (nz != vz)) != 0 && (D_800EC410_game.frame & 1) == 0) {
-        func_800A3820(&sp20, 0, 8);
-        sp20.x = D_800F5AE0_rcCar.posX;
-        sp20.y = D_800F5AE0_rcCar.posY;
-        sp20.z = D_800F5AE0_rcCar.posZ;
-        sp18 = sp20;
-        Effect_Spawn_80069918(4, &sp18);
+        func_800A3820(&tmp, 0, 8);
+        tmp.x = D_800F5AE0_rcCar.posX;
+        tmp.y = D_800F5AE0_rcCar.posY;
+        tmp.z = D_800F5AE0_rcCar.posZ;
+        shotPos = tmp;
+        Effect_Spawn_80069918(4, &shotPos);
     }
 }

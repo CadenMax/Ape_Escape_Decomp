@@ -71,10 +71,10 @@ extern void Collision_Set_80071EA4(s32, void *, s32);
 extern void Effect_DrawStrip_8006F430(Vec8 *, s32, u8 *, s32);
 
 void Projectiles_Move_80084D64(void) {
-    Vec8 sp10;
-    Vec8 sp18;
-    Vec8 sp20;
-    Vec8 sp28;
+    Vec8 splash;
+    Vec8 tmp;
+    Vec8 trailEnd;
+    Vec8 prevPos;
     Scratch3D4 *sc;
     Unk84D64 *p;
     Vec8 *pos;
@@ -139,12 +139,12 @@ void Projectiles_Move_80084D64(void) {
         res = Room_AreaAt_80079858(pos->unk0, pos->unk2, pos->unk4);
         kind = res >> 12;
         if (kind == 1 && (p->unk28 >> 12) != kind) {
-            func_800A3820(&sp18, 0, 8);
-            sp18.unk0 = pos->unk0;
-            sp18.unk2 = sc->unkA - sc->unk10;
-            sp18.unk4 = pos->unk4;
-            sp10 = sp18;
-            Effect_Spawn_80069918(0x100, &sp10);
+            func_800A3820(&tmp, 0, 8);
+            tmp.unk0 = pos->unk0;
+            tmp.unk2 = sc->unkA - sc->unk10;
+            tmp.unk4 = pos->unk4;
+            splash = tmp;
+            Effect_Spawn_80069918(0x100, &splash);
             p->unk1C = p->unk1C / 2;
             p->unk1E = p->unk1E / 2;
             p->unk20 = p->unk20 / 2;
@@ -181,12 +181,12 @@ void Projectiles_Move_80084D64(void) {
             Collision_Set_80071EA4(7, p->unkC, p->unk8);
         }
         if (p->unk1 & 0x10) {
-            sp28 = *pos;
-            func_80030200(&p->unk1C, &sp20);
-            sp20.unk0 = pos->unk0 + ((-sp20.unk0 * p->unk25) >> 8);
-            sp20.unk2 = pos->unk2 + ((-sp20.unk2 * p->unk25) >> 8);
-            sp20.unk4 = pos->unk4 + ((-sp20.unk4 * p->unk25) >> 8);
-            Effect_DrawStrip_8006F430(&sp20, 2, &D_800B1C58[p->unk23 * 8], p->unk24);
+            prevPos = *pos;
+            func_80030200(&p->unk1C, &trailEnd);
+            trailEnd.unk0 = pos->unk0 + ((-trailEnd.unk0 * p->unk25) >> 8);
+            trailEnd.unk2 = pos->unk2 + ((-trailEnd.unk2 * p->unk25) >> 8);
+            trailEnd.unk4 = pos->unk4 + ((-trailEnd.unk4 * p->unk25) >> 8);
+            Effect_DrawStrip_8006F430(&trailEnd, 2, &D_800B1C58[p->unk23 * 8], p->unk24);
         }
     }
 }

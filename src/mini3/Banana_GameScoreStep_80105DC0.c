@@ -25,8 +25,8 @@ typedef struct {
     Row *unk85EC;
 } Obj;
 
-extern s8 D_801163B0[];
-extern s8 D_801163BC[];
+extern s8 D_801163B0_posePenalty[];
+extern s8 D_801163BC_turnPenalty[];
 extern u8 Banana_GameArmDirDistance_80105FE8(Obj *, s32, s32);
 
 void Banana_GameScoreStep_80105DC0(Obj *o) {
@@ -50,13 +50,13 @@ void Banana_GameScoreStep_80105DC0(Obj *o) {
             if (!(((u8 *)o + i)[0x85E3] & 4) || o->unk85EC[o->unk85DC].t[i].tgt == 0) {
                 goto penalty;
             }
-            o->unk85E8 -= D_801163B0[Banana_GameArmDirDistance_80105FE8(o, i, 1)];
+            o->unk85E8 -= D_801163B0_posePenalty[Banana_GameArmDirDistance_80105FE8(o, i, 1)];
             break;
         case 2:
             if (!(((u8 *)o + i)[0x85E3] & 4)) {
                 goto penalty;
             }
-            o->unk85E8 -= D_801163BC[Banana_GameArmDirDistance_80105FE8(o, i, -1)];
+            o->unk85E8 -= D_801163BC_turnPenalty[Banana_GameArmDirDistance_80105FE8(o, i, -1)];
             break;
         case 3:
             if (((u8 *)o + i)[0x85E3] & 4) {
@@ -66,7 +66,7 @@ void Banana_GameScoreStep_80105DC0(Obj *o) {
             o->unk85E8 -= 50;
             break;
         c3:
-            o->unk85E8 -= D_801163BC[Banana_GameArmDirDistance_80105FE8(o, i, 1)];
+            o->unk85E8 -= D_801163BC_turnPenalty[Banana_GameArmDirDistance_80105FE8(o, i, 1)];
             break;
         }
     }

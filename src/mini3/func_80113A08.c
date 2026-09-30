@@ -17,7 +17,7 @@ extern s32 D_80118C4C;
 extern s32 D_80118C78;
 extern s32 D_80118C40;
 extern s32 D_80118C58[];
-extern Port *D_80118C34;
+extern Port *D_80118C34_padPorts;
 extern s32 (*D_80118C20)();
 extern s32 (*D_80118C24)();
 extern s32 (*D_80118C08)(Port *, s32);
@@ -73,7 +73,7 @@ s32 func_80113A08(Port *p) {
                 goto out;
             }
             if (*st > 0) {
-                addr = D_80118C34[idx].unkC + *st * 0xF0 - 0xF0;
+                addr = D_80118C34_padPorts[idx].unkC + *st * 0xF0 - 0xF0;
                 D_80118C20(addr);
             }
             switch (*st) {
@@ -86,7 +86,7 @@ s32 func_80113A08(Port *p) {
                 break;
             case 0:
             case 1:
-                addr = (s32)&D_80118C34[idx];
+                addr = (s32)&D_80118C34_padPorts[idx];
                 D_80118C20(addr);
                 D_80118C24(addr);
                 *st = -1;

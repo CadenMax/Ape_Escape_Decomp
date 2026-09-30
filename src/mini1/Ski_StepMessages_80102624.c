@@ -42,10 +42,10 @@ typedef struct {
     /* 0x0E */ u16 unkE;
 } Entry;
 
-extern s16 D_8015DA08[];
-extern s16 D_80144E60[];
-extern s16 D_80144E70[];
-extern u8 *D_80155920[];
+extern s16 D_8015DA08_messageTimers[];
+extern s16 D_80144E60_messageX[];
+extern s16 D_80144E70_messageY[];
+extern u8 *D_80155920_messageText[];
 extern Entry D_8013832C[];
 extern StructA D_80141D30;
 extern StructB D_80140518;
@@ -70,38 +70,38 @@ void Ski_StepMessages_80102624(s16 arg0) {
     if (arg0 == 0) {
         return;
     }
-    if (D_8015DA08[0] == 0) {
+    if (D_8015DA08_messageTimers[0] == 0) {
         return;
     }
-    D_8015DA08[0]--;
-    if ((D_8015DA08[0] & 0x3FFF) == 0) {
-        D_8015DA08[0] = 0;
+    D_8015DA08_messageTimers[0]--;
+    if ((D_8015DA08_messageTimers[0] & 0x3FFF) == 0) {
+        D_8015DA08_messageTimers[0] = 0;
     }
-    if (D_8015DA08[0] != 0) {
-        if (D_8015DA08[2] == 0) {
+    if (D_8015DA08_messageTimers[0] != 0) {
+        if (D_8015DA08_messageTimers[2] == 0) {
             return;
         }
-        if ((D_8015DA08[0] & 0x3FFF) >= 0x41) {
+        if ((D_8015DA08_messageTimers[0] & 0x3FFF) >= 0x41) {
             return;
         }
     }
 
     for (i = 0; i < 6; i += 2) {
-        D_8015DA08[i] = D_8015DA08[i + 2];
-        D_80144E60[i] = D_80144E60[i + 2];
-        D_80144E70[i] = D_80144E70[i + 2];
-        D_80155920[i] = D_80155920[i + 2];
+        D_8015DA08_messageTimers[i] = D_8015DA08_messageTimers[i + 2];
+        D_80144E60_messageX[i] = D_80144E60_messageX[i + 2];
+        D_80144E70_messageY[i] = D_80144E70_messageY[i + 2];
+        D_80155920_messageText[i] = D_80155920_messageText[i + 2];
     }
-    D_8015DA08[i] = 0;
+    D_8015DA08_messageTimers[i] = 0;
 
-    p = D_80155920[0];
+    p = D_80155920_messageText[0];
     if (p[0] != 0x1F) {
         return;
     }
 
     e = &D_8013832C[p[1]];
-    D_80144E60[0] = e->unk0;
-    D_80144E70[0] = e->unk2;
+    D_80144E60_messageX[0] = e->unk0;
+    D_80144E70_messageY[0] = e->unk2;
 
     t0 = e->unk0;
     t2 = e->unk2;

@@ -6,13 +6,13 @@ typedef struct Struct80116440 {
 } Struct80116440;
 
 extern u8 D_8011644A;
-extern void (*D_80116444)(void *, s32);
-extern Struct80116440 *D_80116440;
-extern u8 D_80100370[];
+extern void (*D_80116444_gpuPrintf)(void *, s32);
+extern Struct80116440 *D_80116440_gpuJtbPtr;
+extern u8 D_80100370_drawSyncFmt[];
 
 void DrawSync_8010886C(s32 arg0) {
     if (D_8011644A >= 2) {
-        D_80116444(&D_80100370, arg0);
+        D_80116444_gpuPrintf(&D_80100370_drawSyncFmt, arg0);
     }
-    D_80116440->unk3C(arg0);
+    D_80116440_gpuJtbPtr->unk3C(arg0);
 }

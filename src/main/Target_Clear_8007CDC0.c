@@ -3,16 +3,16 @@
 extern s32 D_800F52B0_targets[];
 
 void Target_Clear_8007CDC0(void) {
-    s32 *var_v0;
-    s32 var_v1;
+    s32 *p;
+    s32 i;
     char *base;
 
-    var_v1 = 0x1F;
+    i = 0x1F;
     base = (char *)D_800F52B0_targets;
-    var_v0 = (s32 *)(base + 0x7C);
+    p = (s32 *)(base + 0x7C);
     do {
-        *var_v0 = 0;
-        var_v1 -= 1;
-        var_v0--;
-    } while (var_v1 >= 0);
+        *p = 0;
+        i -= 1;
+        p--;
+    } while (i >= 0);
 }

@@ -9,9 +9,9 @@ typedef struct Elem {
     u8 unk4[0xC];
 } Elem;
 
-extern SndSeq D_8016F3F8[];
+extern SndSeq D_8016F3F8_sndSeqs[];
 extern Elem *D_80170F48;
-extern Elem *D_80170F4C;
+extern Elem *D_80170F4C_sndChannel;
 
 extern u8 func_801267AC(u8, u8, u8, u8);
 extern void Snd_SetSeqVolume_801280E0(u8, u8);
@@ -24,7 +24,7 @@ void Snd_StepFades_80126808(u8 arg0) {
     u8 j;
     u8 count;
 
-    p = D_8016F3F8;
+    p = D_8016F3F8_sndSeqs;
     p = &p[arg0];
     count = 0;
     if (p->fading == 0) {
@@ -45,19 +45,19 @@ void Snd_StepFades_80126808(u8 arg0) {
         }
     }
 
-    D_80170F4C = (Elem *)p->data + 1;
+    D_80170F4C_sndChannel = (Elem *)p->data + 1;
     for (i = 0; i < 0x10; i++) {
-        if (D_80170F4C->unk3 != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
+        if (D_80170F4C_sndChannel->unk3 != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
             if (p->fade.f.left[i] != 0) {
-                D_80170F4C->unk3 = func_801267AC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
+                D_80170F4C_sndChannel->unk3 = func_801267AC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
                 p->fade.f.left[i]--;
             } else {
-                D_80170F4C->unk3 = p->fade.f.target[i];
+                D_80170F4C_sndChannel->unk3 = p->fade.f.target[i];
             }
-            Snd_SetChannelVolume_80126CB0(arg0, i, D_80170F4C->unk3);
+            Snd_SetChannelVolume_80126CB0(arg0, i, D_80170F4C_sndChannel->unk3);
             count++;
         }
-        D_80170F4C++;
+        D_80170F4C_sndChannel++;
     }
 
     if (count == 0) {

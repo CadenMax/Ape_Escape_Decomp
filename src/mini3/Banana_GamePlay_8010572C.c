@@ -41,8 +41,8 @@ typedef struct {
     u16 unk64;
 } Pad;
 
-extern Tbl3 D_80118CDC;
-extern u8 D_80116358[];
+extern Tbl3 D_80118CDC_levelThresholds;
+extern u8 D_80116358_captionText[];
 extern void Banana_DancerReset_801026C0(u8 *);
 extern void Banana_GamePickPattern_80105590(u8 *);
 extern void Banana_CaptionSetText_801069D8(u8 *, u8 *);
@@ -65,7 +65,7 @@ extern void Banana_BgDraw_80102268(u8 *, s32);
 static inline void Banana_GameCheckLevelUp_80105504(u8 *o) {
     Tbl3 t;
     Hi *h;
-    t = D_80118CDC;
+    t = D_80118CDC_levelThresholds;
     h = (Hi *)(o + 0x8000);
     if (h->unk5EA >= 3) {
         h->unk5DA++;
@@ -97,7 +97,7 @@ void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 arg2) {
             H->unk5EB = 4;
         }
         Banana_GamePickPattern_80105590(obj);
-        Banana_CaptionSetText_801069D8(obj + 0x596C, D_80116358);
+        Banana_CaptionSetText_801069D8(obj + 0x596C, D_80116358_captionText);
         H->unk5DC = 0;
         H->unk5DD = 0;
         H->unk5D5 = 0x30;

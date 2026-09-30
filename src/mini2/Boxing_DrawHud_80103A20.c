@@ -30,16 +30,16 @@ typedef struct {
     u8 pad828[0x828 - 0x828];
 } Obj;
 
-extern u8 *D_800BCE4C;
+extern u8 *D_800BCE4C_hudOt;
 extern u8 D_8012C518[];
-extern s16 D_800BCE2C;
+extern s16 D_800BCE2C_textClut;
 extern s16 D_800BCE18;
-extern u16 D_800BCE04;
-extern s16 D_800BCE0A;
-extern s32 D_800BCE0C;
-extern s16 D_800BCE94;
-extern u8 *D_8012F044[];
-extern Obj D_80146380[];
+extern u16 D_800BCE04_gameFlags;
+extern s16 D_800BCE0A_bannerTimer;
+extern s32 D_800BCE0C_bannerSprites;
+extern s16 D_800BCE94_bufIdx;
+extern u8 *D_8012F044_boxerNames[];
+extern Obj D_80146380_boxers[];
 extern void Boxing_DrawText_80102150(Msg *, u8 *, u8 *, s32, s32, s32);
 extern void func_8011C3C8(u8 *, void *);
 extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
@@ -51,7 +51,7 @@ static inline void text(s16 arg0, s16 arg1, s16 arg2) {
     s16 i;
     u8 c;
 
-    s = D_8012F044[arg2];
+    s = D_8012F044_boxerNames[arg2];
     i = 0;
     do {
         c = *s++;
@@ -66,7 +66,7 @@ done:
     m.unk0 = -0xFD;
     m.unk2 = arg0;
     m.unk4 = arg1;
-    Boxing_DrawText_80102150(&m, D_800BCE4C + 0x38, D_8012C518, 0, D_800BCE2C, D_800BCE18);
+    Boxing_DrawText_80102150(&m, D_800BCE4C_hudOt + 0x38, D_8012C518, 0, D_800BCE2C_textClut, D_800BCE18);
 }
 
 void Boxing_DrawHud_80103A20(s16 arg0) {
@@ -80,11 +80,11 @@ void Boxing_DrawHud_80103A20(s16 arg0) {
     s16 b;
     s32 f;
 
-    if ((D_800BCE04 & 0xB10) == 0x200) {
-        text(0x14, 0xD4, D_80146380[0].unk3A2);
-        text(0x412C, 0xD4, D_80146380[1].unk3A2);
+    if ((D_800BCE04_gameFlags & 0xB10) == 0x200) {
+        text(0x14, 0xD4, D_80146380_boxers[0].unk3A2);
+        text(0x412C, 0xD4, D_80146380_boxers[1].unk3A2);
         for (k = 0; k < 2; k++) {
-            o = &D_80146380[k];
+            o = &D_80146380_boxers[k];
             v = (o->unk4C << 3) >> 4;
             w = (o->unk50 << 3) >> 4;
             fa = v & 0x3F;
@@ -99,46 +99,46 @@ void Boxing_DrawHud_80103A20(s16 arg0) {
                 fb = 0;
                 b = 0;
             }
-            o->t[1][D_800BCE94].w = b - a;
-            o->t[0][D_800BCE94].w = a;
-            o->t[2][D_800BCE94].w = 0x80 - b;
+            o->t[1][D_800BCE94_bufIdx].w = b - a;
+            o->t[0][D_800BCE94_bufIdx].w = a;
+            o->t[2][D_800BCE94_bufIdx].w = 0x80 - b;
             if (k != 0) {
-                o->t[0][D_800BCE94].x = 0xB4;
-                o->t[1][D_800BCE94].x = a + 0xB4;
-                o->t[2][D_800BCE94].x = b + 0xB4;
-                o->t[3][D_800BCE94].x = a + 0xB4;
-                o->t[4][D_800BCE94].x = b + 0xB4;
+                o->t[0][D_800BCE94_bufIdx].x = 0xB4;
+                o->t[1][D_800BCE94_bufIdx].x = a + 0xB4;
+                o->t[2][D_800BCE94_bufIdx].x = b + 0xB4;
+                o->t[3][D_800BCE94_bufIdx].x = a + 0xB4;
+                o->t[4][D_800BCE94_bufIdx].x = b + 0xB4;
             } else {
-                o->t[0][D_800BCE94].x = 0x8C - a;
-                o->t[1][D_800BCE94].x = 0x8C - b;
-                o->t[2][D_800BCE94].x = 0xC;
-                o->t[3][D_800BCE94].x = 0x8B - a;
-                o->t[4][D_800BCE94].x = 0x8B - b;
+                o->t[0][D_800BCE94_bufIdx].x = 0x8C - a;
+                o->t[1][D_800BCE94_bufIdx].x = 0x8C - b;
+                o->t[2][D_800BCE94_bufIdx].x = 0xC;
+                o->t[3][D_800BCE94_bufIdx].x = 0x8B - a;
+                o->t[4][D_800BCE94_bufIdx].x = 0x8B - b;
             }
             f = fa;
             if (f != 0) {
-                (o->t[3] + D_800BCE94)->r = o->t[1][0].r - (((o->t[1][0].r - o->t[0][0].r) * f) >> 6);
-                (o->t[3] + D_800BCE94)->g = o->t[1][0].g - (((o->t[1][0].g - o->t[0][0].g) * f) >> 6);
-                (o->t[3] + D_800BCE94)->b = o->t[1][0].b - (((o->t[1][0].b - o->t[0][0].b) * f) >> 6);
-                func_8011C3C8(D_800BCE4C + 0x38, &o->t[3][D_800BCE94]);
+                (o->t[3] + D_800BCE94_bufIdx)->r = o->t[1][0].r - (((o->t[1][0].r - o->t[0][0].r) * f) >> 6);
+                (o->t[3] + D_800BCE94_bufIdx)->g = o->t[1][0].g - (((o->t[1][0].g - o->t[0][0].g) * f) >> 6);
+                (o->t[3] + D_800BCE94_bufIdx)->b = o->t[1][0].b - (((o->t[1][0].b - o->t[0][0].b) * f) >> 6);
+                func_8011C3C8(D_800BCE4C_hudOt + 0x38, &o->t[3][D_800BCE94_bufIdx]);
             }
             f = fb;
             if (f != 0) {
-                (o->t[4] + D_800BCE94)->r = o->t[2][0].r - (((o->t[2][0].r - o->t[1][0].r) * f) >> 6);
-                (o->t[4] + D_800BCE94)->g = o->t[2][0].g - (((o->t[2][0].g - o->t[1][0].g) * f) >> 6);
-                (o->t[4] + D_800BCE94)->b = o->t[2][0].b - (((o->t[2][0].b - o->t[1][0].b) * f) >> 6);
-                func_8011C3C8(D_800BCE4C + 0x38, &o->t[4][D_800BCE94]);
+                (o->t[4] + D_800BCE94_bufIdx)->r = o->t[2][0].r - (((o->t[2][0].r - o->t[1][0].r) * f) >> 6);
+                (o->t[4] + D_800BCE94_bufIdx)->g = o->t[2][0].g - (((o->t[2][0].g - o->t[1][0].g) * f) >> 6);
+                (o->t[4] + D_800BCE94_bufIdx)->b = o->t[2][0].b - (((o->t[2][0].b - o->t[1][0].b) * f) >> 6);
+                func_8011C3C8(D_800BCE4C_hudOt + 0x38, &o->t[4][D_800BCE94_bufIdx]);
             }
-            func_8011C3C8(D_800BCE4C + 0x38, &o->t[0][D_800BCE94]);
-            func_8011C3C8(D_800BCE4C + 0x38, &o->t[1][D_800BCE94]);
-            func_8011C3C8(D_800BCE4C + 0x38, &o->t[2][D_800BCE94]);
+            func_8011C3C8(D_800BCE4C_hudOt + 0x38, &o->t[0][D_800BCE94_bufIdx]);
+            func_8011C3C8(D_800BCE4C_hudOt + 0x38, &o->t[1][D_800BCE94_bufIdx]);
+            func_8011C3C8(D_800BCE4C_hudOt + 0x38, &o->t[2][D_800BCE94_bufIdx]);
         }
-        Boxing_DrawSprite_80101F00(D_800BCE4C + 0x38, -0x7F60, 0xE0, 0x1E);
+        Boxing_DrawSprite_80101F00(D_800BCE4C_hudOt + 0x38, -0x7F60, 0xE0, 0x1E);
     }
-    if (D_800BCE0A != 0) {
+    if (D_800BCE0A_bannerTimer != 0) {
         if (arg0 != 0) {
-            D_800BCE0A--;
+            D_800BCE0A_bannerTimer--;
         }
-        Boxing_DrawSpriteList_80101D1C(D_800BCE0C);
+        Boxing_DrawSpriteList_80101D1C(D_800BCE0C_bannerSprites);
     }
 }

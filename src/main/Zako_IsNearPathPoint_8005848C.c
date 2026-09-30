@@ -14,9 +14,9 @@ typedef struct {
     s32 z;
 } Vec32;
 
-s32 Zako_IsNearPathPoint_8005848C(Zako *arg0, Vec32 *arg1, s32 arg2, u8 arg3) {
-    Pos8 *p = &((Pos8 *)arg0->path)[arg3];
-    s32 dx = p->x - arg1->x;
-    s32 dz = p->z - arg1->z;
-    return (dx * dx + dz * dz) < (arg2 * arg2);
+s32 Zako_IsNearPathPoint_8005848C(Zako *z, Vec32 *pos, s32 radius, u8 point) {
+    Pos8 *p = &((Pos8 *)z->path)[point];
+    s32 dx = p->x - pos->x;
+    s32 dz = p->z - pos->z;
+    return (dx * dx + dz * dz) < (radius * radius);
 }

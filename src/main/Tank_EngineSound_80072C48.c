@@ -26,7 +26,7 @@ extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 
 // // Tank engine (twin of RCCar_EngineSound): in player mode 1 (riding the tank), keeps looping SE 0xAD while it moves or buttons are held and rumbles every third frame; stops the loop otherwise. Collision_Update type 1.
-s32 Tank_EngineSound_80072C48(Struct80072C48 *arg0) {
+s32 Tank_EngineSound_80072C48(Struct80072C48 *shape) {
     if (D_800EC410_game.playerMode == 1) {
         if (D_800B221E == 0) {
             D_800B221C = 0x6E;
@@ -35,7 +35,7 @@ s32 Tank_EngineSound_80072C48(Struct80072C48 *arg0) {
             D_800B221C = 0;
             D_800B221E = D_800B221E - 1;
         }
-        if (arg0->unkC != 0 || arg0->unk14 != 0 || (D_800E5480_padStick & 0xFF00FF00) != 0) {
+        if (shape->unkC != 0 || shape->unk14 != 0 || (D_800E5480_padStick & 0xFF00FF00) != 0) {
             goto play;
         }
     }

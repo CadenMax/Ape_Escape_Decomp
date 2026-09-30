@@ -8,20 +8,20 @@ typedef struct Unk800E1934 {
 
 extern Unk800E1934 *D_800E1934_spuRegs;
 
-void Snd_SetMasterVolume_800A24C0(s32 arg0, s32 arg1) {
-    s32 var_a0;
-    s16 var_v1;
+void Snd_SetMasterVolume_800A24C0(s32 left, s32 right) {
+    s32 volL;
+    s16 volR;
 
-    if (arg0 & 0x80) {
-        var_a0 = (arg0 << 7) + 0x7FFF;
+    if (left & 0x80) {
+        volL = (left << 7) + 0x7FFF;
     } else {
-        var_a0 = arg0 << 7;
+        volL = left << 7;
     }
-    if (arg1 & 0x80) {
-        var_v1 = (arg1 << 7) + 0x7FFF;
+    if (right & 0x80) {
+        volR = (right << 7) + 0x7FFF;
     } else {
-        var_v1 = arg1 << 7;
+        volR = right << 7;
     }
-    D_800E1934_spuRegs->unk180 = var_a0;
-    D_800E1934_spuRegs->unk182 = var_v1;
+    D_800E1934_spuRegs->unk180 = volL;
+    D_800E1934_spuRegs->unk182 = volR;
 }

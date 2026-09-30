@@ -9,12 +9,12 @@ typedef struct Unk800BF6D0 {
 
 extern Unk800BF6D0 D_800BF6D0_frameSEs[];
 
-s32 Sound_PlayedThisFrame_80088680(s16 arg0) {
+s32 Sound_PlayedThisFrame_80088680(s16 sound) {
     s32 i;
 
     for (i = 0; i < 0xC; i++) {
         if (D_800BF6D0_frameSEs[i].unk0 >= 0) {
-            if (D_800BF6D0_frameSEs[i].unk2 == arg0) {
+            if (D_800BF6D0_frameSEs[i].unk2 == sound) {
                 return 1;
             }
         }

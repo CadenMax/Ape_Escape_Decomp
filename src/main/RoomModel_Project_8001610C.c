@@ -47,15 +47,15 @@ typedef struct {
     Vert *verts;
 } Model;
 
-void RoomModel_Project_8001610C(Model *arg0, MATRIX *m, s32 *out) {
+void RoomModel_Project_8001610C(Model *model, MATRIX *m, s32 *out) {
     s32 i;
     s32 n;
     Vert *v;
     s32 xy0, xy1, xy2;
 
     i = 0;
-    n = arg0->hdr->count;
-    v = arg0->verts;
+    n = model->hdr->count;
+    v = model->verts;
     gte_SetRotMatrix(m);
     gte_SetTransMatrix(m);
     xy0 = v[0].xy;

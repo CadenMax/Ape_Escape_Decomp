@@ -22,7 +22,7 @@ typedef struct {
     u8 pad[0x38];
     u32 (*unk38)(void);
 } GpuFuncs;
-extern GpuFuncs *D_80116440;
+extern GpuFuncs *D_80116440_gpuJtbPtr;
 
 void SetDrawMode_80109740(DR_X *p, s32 dfe, s32 dtd, s32 tpage, RECT16 *tw) {
     p->len = 2;

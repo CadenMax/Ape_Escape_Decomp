@@ -77,7 +77,7 @@ static inline void addp(u32 *ot0, s32 z, void *p) {
     setaddr24m(p, t);
 }
 
-void Shadow_Draw_8001F624(s32 *arg0, s32 arg1, s32 size, s32 rot) {
+void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot) {
     Work *w;
     PolyFT4 *p;
     s32 d;
@@ -85,10 +85,10 @@ void Shadow_Draw_8001F624(s32 *arg0, s32 arg1, s32 size, s32 rot) {
     s32 otz;
 
     w = (Work *)0x1F800280;
-    if (arg1 < arg0[1]) {
+    if (floorY < pos[1]) {
         return;
     }
-    d = arg1 - arg0[1];
+    d = floorY - pos[1];
     if (d != 0) {
         size -= d / 20;
     }
@@ -102,9 +102,9 @@ void Shadow_Draw_8001F624(s32 *arg0, s32 arg1, s32 size, s32 rot) {
     w->b.vy = 0x200;
     w->b.vz = -(rot >> 16);
     Matrix_FromDirUp_80014AA4(&w->a, &w->b, &w->m, 0);
-    w->m.t[0] = arg0[0];
-    w->m.t[1] = arg1;
-    w->m.t[2] = arg0[2];
+    w->m.t[0] = pos[0];
+    w->m.t[1] = floorY;
+    w->m.t[2] = pos[2];
     func_8002FF70(&D_800E7980_viewMatrix, &w->m, &w->m);
     func_8002FB20(&w->m);
     func_8002FB50(&w->m);

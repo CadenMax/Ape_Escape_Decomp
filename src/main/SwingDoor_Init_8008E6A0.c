@@ -7,97 +7,97 @@ extern Game D_800EC410_game;
 extern void SwingDoor_RotateBox_8008EDDC(RoomObj *, s16, s32);
 extern void SwingDoor_SetModelAngle_8008F3E8(SpawnEntry *, s16);
 
-s32 SwingDoor_Init_8008E6A0(SpawnEntry *arg0) {
-    RoomObj *e;
+s32 SwingDoor_Init_8008E6A0(SpawnEntry *e) {
+    RoomObj *obj;
 
-    e = &D_800EC410_game.roomObjs[arg0->roomObj];
-    e->sizeX /= 2;
-    e->sizeZ /= 2;
-    switch (arg0->unk8) {
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    obj->sizeX /= 2;
+    obj->sizeZ /= 2;
+    switch (e->unk8) {
     case 0:
-        e->x -= e->sizeX;
-        e->z += e->sizeZ;
-        e->baseX = e->x - e->sizeX;
-        e->baseZ = e->z;
-        arg0->unkE = e->sizeX * 4;
-        arg0->unk10 = e->sizeZ + 0x600;
+        obj->x -= obj->sizeX;
+        obj->z += obj->sizeZ;
+        obj->baseX = obj->x - obj->sizeX;
+        obj->baseZ = obj->z;
+        e->unkE = obj->sizeX * 4;
+        e->unk10 = obj->sizeZ + 0x600;
         break;
     case 7:
-        e->x -= e->sizeX;
-        e->z += e->sizeZ;
-        e->baseX = e->x;
-        e->baseZ = e->z + e->sizeZ;
-        arg0->unkE = e->sizeX + 0x600;
-        arg0->unk10 = e->sizeZ * 4;
+        obj->x -= obj->sizeX;
+        obj->z += obj->sizeZ;
+        obj->baseX = obj->x;
+        obj->baseZ = obj->z + obj->sizeZ;
+        e->unkE = obj->sizeX + 0x600;
+        e->unk10 = obj->sizeZ * 4;
         break;
     case 1:
-        e->x += e->sizeX;
-        e->z += e->sizeZ;
-        e->baseX = e->x + e->sizeX;
-        e->baseZ = e->z;
-        arg0->unkE = e->sizeX * 4;
-        arg0->unk10 = e->sizeZ + 0x600;
+        obj->x += obj->sizeX;
+        obj->z += obj->sizeZ;
+        obj->baseX = obj->x + obj->sizeX;
+        obj->baseZ = obj->z;
+        e->unkE = obj->sizeX * 4;
+        e->unk10 = obj->sizeZ + 0x600;
         break;
     case 2:
-        e->x += e->sizeX;
-        e->z += e->sizeZ;
-        e->baseX = e->x;
-        e->baseZ = e->z + e->sizeZ;
-        arg0->unkE = e->sizeX + 0x600;
-        arg0->unk10 = e->sizeZ * 4;
+        obj->x += obj->sizeX;
+        obj->z += obj->sizeZ;
+        obj->baseX = obj->x;
+        obj->baseZ = obj->z + obj->sizeZ;
+        e->unkE = obj->sizeX + 0x600;
+        e->unk10 = obj->sizeZ * 4;
         break;
     case 4:
-        e->x += e->sizeX;
-        e->z -= e->sizeZ;
-        e->baseX = e->x + e->sizeX;
-        e->baseZ = e->z;
-        arg0->unkE = e->sizeX * 4;
-        arg0->unk10 = e->sizeZ + 0x600;
+        obj->x += obj->sizeX;
+        obj->z -= obj->sizeZ;
+        obj->baseX = obj->x + obj->sizeX;
+        obj->baseZ = obj->z;
+        e->unkE = obj->sizeX * 4;
+        e->unk10 = obj->sizeZ + 0x600;
         break;
     case 3:
-        e->x += e->sizeX;
-        e->z -= e->sizeZ;
-        e->baseX = e->x;
-        e->baseZ = e->z - e->sizeZ;
-        arg0->unkE = e->sizeX + 0x600;
-        arg0->unk10 = e->sizeZ * 4;
+        obj->x += obj->sizeX;
+        obj->z -= obj->sizeZ;
+        obj->baseX = obj->x;
+        obj->baseZ = obj->z - obj->sizeZ;
+        e->unkE = obj->sizeX + 0x600;
+        e->unk10 = obj->sizeZ * 4;
         break;
     case 5:
-        e->x -= e->sizeX;
-        e->z -= e->sizeZ;
-        e->baseX = e->x - e->sizeX;
-        e->baseZ = e->z;
-        arg0->unkE = e->sizeX * 4;
-        arg0->unk10 = e->sizeZ + 0x600;
+        obj->x -= obj->sizeX;
+        obj->z -= obj->sizeZ;
+        obj->baseX = obj->x - obj->sizeX;
+        obj->baseZ = obj->z;
+        e->unkE = obj->sizeX * 4;
+        e->unk10 = obj->sizeZ + 0x600;
         break;
     case 6:
-        e->x -= e->sizeX;
-        e->z -= e->sizeZ;
-        e->baseX = e->x;
-        e->baseZ = e->z - e->sizeZ;
-        arg0->unkE = e->sizeX + 0x600;
-        arg0->unk10 = e->sizeZ * 4;
+        obj->x -= obj->sizeX;
+        obj->z -= obj->sizeZ;
+        obj->baseX = obj->x;
+        obj->baseZ = obj->z - obj->sizeZ;
+        e->unkE = obj->sizeX + 0x600;
+        e->unk10 = obj->sizeZ * 4;
         break;
     }
-    e->baseY = e->y;
-    if (arg0->type == 1) {
-        if (arg0->unkC != 0) {
-            e->flags |= 0x8000;
-            arg0->state = 0;
-            arg0->unk6 = 0x400;
-            SwingDoor_SetModelAngle_8008F3E8(arg0, e->model);
+    obj->baseY = obj->y;
+    if (e->type == 1) {
+        if (e->unkC != 0) {
+            obj->flags |= 0x8000;
+            e->state = 0;
+            e->unk6 = 0x400;
+            SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
         } else {
-            arg0->state = 3;
-            arg0->unk6 = 0;
+            e->state = 3;
+            e->unk6 = 0;
         }
-    } else if (arg0->unkC == 0) {
-        arg0->state = 4;
-        arg0->unk6 = 0;
+    } else if (e->unkC == 0) {
+        e->state = 4;
+        e->unk6 = 0;
     } else {
-        SwingDoor_RotateBox_8008EDDC(e, arg0->unk8, 2);
-        arg0->state = 1;
-        arg0->unk6 = 0x400;
-        SwingDoor_SetModelAngle_8008F3E8(arg0, e->model);
+        SwingDoor_RotateBox_8008EDDC(obj, e->unk8, 2);
+        e->state = 1;
+        e->unk6 = 0x400;
+        SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
     }
     return 0;
 }

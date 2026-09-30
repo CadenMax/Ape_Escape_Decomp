@@ -7,15 +7,15 @@ typedef struct {
     u8 pad4[4];
 } Ch;
 
-extern u16 D_800BCEC0;
-extern u16 D_800BCE2C;
-extern s16 D_800BCED4;
-extern s32 D_800BCDCC[2];
-extern s16 D_800BCFBC[2];
-extern s16 D_800BCFB8[2];
+extern u16 D_800BCEC0_raceFlags;
+extern u16 D_800BCE2C_activePad;
+extern s16 D_800BCED4_options;
+extern s32 D_800BCDCC_vibrationBits[2];
+extern s16 D_800BCFBC_rumbleLarge[2];
+extern s16 D_800BCFB8_rumbleSmall[2];
 extern u16 D_800BCEAA;
-extern Ch D_80179C28[];
-extern u8 D_80139B38[][8];
+extern Ch D_80179C28_padAct[];
+extern u8 D_80139B38_rumblePatterns[][8];
 
 void Ski_UpdateRumble_8011F6B0(void) {
     s16 i;
@@ -30,14 +30,14 @@ void Ski_UpdateRumble_8011F6B0(void) {
     s16 t;
 
     sel = 0;
-    if (!(D_800BCEC0 & 0x400)) {
-        sel = D_800BCE2C;
+    if (!(D_800BCEC0_raceFlags & 0x400)) {
+        sel = D_800BCE2C_activePad;
     }
     for (i = 0; i < 2; i++) {
         ch = i ^ sel;
-        if (D_800BCED4 & D_800BCDCC[ch]) {
+        if (D_800BCED4_options & D_800BCDCC_vibrationBits[ch]) {
             vol = 0;
-            v = D_800BCFBC[i];
+            v = D_800BCFBC_rumbleLarge[i];
             att = 0;
             if (v != 0) {
                 att = v >> 2;
@@ -46,24 +46,24 @@ void Ski_UpdateRumble_8011F6B0(void) {
                 }
                 att += 0x40;
                 if (v < 0x400) {
-                    D_800BCFBC[i] = v - 0x80;
-                    if (D_800BCFBC[i] < 0) {
-                        D_800BCFBC[i] = 0;
+                    D_800BCFBC_rumbleLarge[i] = v - 0x80;
+                    if (D_800BCFBC_rumbleLarge[i] < 0) {
+                        D_800BCFBC_rumbleLarge[i] = 0;
                     }
                 } else {
-                    t = D_800BCFBC[i] - 0x80;
-                    D_800BCFBC[i] = t - ((v - 0x400) >> 3);
+                    t = D_800BCFBC_rumbleLarge[i] - 0x80;
+                    D_800BCFBC_rumbleLarge[i] = t - ((v - 0x400) >> 3);
                 }
             }
-            w = D_800BCFB8[i];
+            w = D_800BCFB8_rumbleSmall[i];
             if (w != 0) {
                 vol = w >> 2;
-                D_800BCFB8[i] = w - 0x80;
-                if (D_800BCFB8[i] < 0) {
-                    D_800BCFB8[i] = 0;
+                D_800BCFB8_rumbleSmall[i] = w - 0x80;
+                if (D_800BCFB8_rumbleSmall[i] < 0) {
+                    D_800BCFB8_rumbleSmall[i] = 0;
                 }
             }
-            mode = (D_800BCED4 >> (i * 2)) & 0x300;
+            mode = (D_800BCED4_options >> (i * 2)) & 0x300;
             switch (mode) {
             case 0x100:
                 vol = vol + (vol >> 2);
@@ -75,12 +75,12 @@ void Ski_UpdateRumble_8011F6B0(void) {
                 }
                 idx = vol >> 4;
                 if (idx != 0) {
-                    D_80179C28[i].unk2 = D_80139B38[idx][D_800BCEAA & 7];
+                    D_80179C28_padAct[i].unk2 = D_80139B38_rumblePatterns[idx][D_800BCEAA & 7];
                 }
                 if ((u16)(att - 1) < 0x7F) {
                     att = (att >> 1) + 0x40;
                 }
-                D_80179C28[i].unk3 = att;
+                D_80179C28_padAct[i].unk3 = att;
                 break;
             case 0x200:
                 vol = vol + ((vol + att) >> 1);
@@ -92,9 +92,9 @@ void Ski_UpdateRumble_8011F6B0(void) {
                 }
                 idx = vol >> 4;
                 if (idx != 0) {
-                    D_80179C28[i].unk2 = D_80139B38[idx][(D_800BCEAA >> 1) & 7];
+                    D_80179C28_padAct[i].unk2 = D_80139B38_rumblePatterns[idx][(D_800BCEAA >> 1) & 7];
                 }
-                D_80179C28[i].unk3 = 0;
+                D_80179C28_padAct[i].unk3 = 0;
                 break;
             }
         }

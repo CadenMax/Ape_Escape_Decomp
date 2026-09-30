@@ -11,8 +11,8 @@ typedef struct {
     Sub *unk78[2];
 } Obj;
 
-extern u16 D_800BCEC0;
-extern u16 D_800BCED4;
+extern u16 D_800BCEC0_raceFlags;
+extern u16 D_800BCED4_options;
 extern void Ski_PlaySEPan_8011F358(s16, s16, s16, s32);
 
 void Ski_PlayRacerSE_8010EE00(Obj *o, s16 arg1) {
@@ -24,7 +24,7 @@ void Ski_PlayRacerSE_8010EE00(Obj *o, s16 arg1) {
     s16 b;
     s32 d;
 
-    if (!(D_800BCEC0 & 0x400)) {
+    if (!(D_800BCEC0_raceFlags & 0x400)) {
         n = (o->unk78[0]->unk0 >> 6) - 8;
         d = o->unk78[0]->unk8;
         if (n < 0x10) {
@@ -42,7 +42,7 @@ void Ski_PlayRacerSE_8010EE00(Obj *o, s16 arg1) {
         }
     } else {
         for (i = 0; i < 2; i++) {
-            if (D_800BCED4 & 2) {
+            if (D_800BCED4_options & 2) {
                 if (i == 0) {
                     k = -0x40;
                 } else {

@@ -3,12 +3,12 @@
 
 extern SndSeq D_800F5B80_sndSeqs[];
 
-void Snd_CtlNrpnMsb_800A0018(u8 arg0) {
+void Snd_CtlNrpnMsb_800A0018(u8 seq) {
     SndSeq *p;
-    u8 temp;
+    u8 loops;
 
     p = D_800F5B80_sndSeqs;
-    p += arg0;
+    p += seq;
     switch (p->data2) {
     case 0x14:
         p->nrpnState = 0;
@@ -17,10 +17,10 @@ void Snd_CtlNrpnMsb_800A0018(u8 arg0) {
         p->loopPos = p->pos;
         break;
     case 0x1E:
-        temp = p->dataEntry;
-        if (temp == 0x7F) {
+        loops = p->dataEntry;
+        if (loops == 0x7F) {
             p->loopJump = 1;
-        } else if (p->loopCount >= temp) {
+        } else if (p->loopCount >= loops) {
             p->loopPos = 0;
             p->loopJump = 0;
             p->loopCount = 0;

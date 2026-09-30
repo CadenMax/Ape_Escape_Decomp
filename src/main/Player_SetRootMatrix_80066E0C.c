@@ -15,13 +15,13 @@ typedef struct UnkStruct800EC2A0 {
 
 extern UnkStruct80066E0C D_800EC334;
 
-void Player_SetRootMatrix_80066E0C(UnkStruct80066E0C *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void Player_SetRootMatrix_80066E0C(UnkStruct80066E0C *m, s32 tx, s32 ty, s32 tz) {
     UnkStruct800EC2A0 *temp;
 
-    D_800EC334 = *arg0;
+    D_800EC334 = *m;
     temp = (UnkStruct800EC2A0 *) ((u8 *) &D_800EC334 - 0x94);
-    temp->unkA8 = arg1;
-    temp->unkAC = arg2;
-    temp->unkB0 = arg3;
+    temp->unkA8 = tx;
+    temp->unkAC = ty;
+    temp->unkB0 = tz;
     temp->unkE0 |= 1;
 }

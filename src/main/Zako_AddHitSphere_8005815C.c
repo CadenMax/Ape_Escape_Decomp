@@ -18,20 +18,20 @@ typedef struct Unk8005815CSub {
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
-Unk8005815CSub *Zako_AddHitSphere_8005815C(Zako *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
-    Unk8005815CSub *p;
+Unk8005815CSub *Zako_AddHitSphere_8005815C(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags) {
+    Unk8005815CSub *shape;
 
-    p = Collision_AllocShape_80072280();
-    if (p != 0) {
-        p->unk18 = arg0->dir;
-        p->unk0 = arg2;
-        p->unk4 = arg3;
-        p->unk8 = arg4;
-        p->unk20 = arg1;
-        p->unk22 = 0;
-        p->unk24 = arg5;
-        p->unk26 = arg6;
-        Collision_Set_80071EA4(6, p, arg0);
+    shape = Collision_AllocShape_80072280();
+    if (shape != 0) {
+        shape->unk18 = z->dir;
+        shape->unk0 = px;
+        shape->unk4 = py;
+        shape->unk8 = pz;
+        shape->unk20 = radius;
+        shape->unk22 = 0;
+        shape->unk24 = attack;
+        shape->unk26 = collFlags;
+        Collision_Set_80071EA4(6, shape, z);
     }
-    return p;
+    return shape;
 }

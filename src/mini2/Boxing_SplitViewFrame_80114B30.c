@@ -13,12 +13,12 @@ typedef struct {
     u8 b[12];
 } Pair;
 
-extern u16 D_800BCE04;
-extern u8 *D_800BCE8C;
-extern u8 *D_800BCE90;
-extern u8 *D_800BCE4C;
+extern u16 D_800BCE04_gameFlags;
+extern u8 *D_800BCE8C_curOt;
+extern u8 *D_800BCE90_curOt2;
+extern u8 *D_800BCE4C_hudOt;
 extern s16 D_800BCF46;
-extern s16 D_800BCE94;
+extern s16 D_800BCE94_bufIdx;
 extern E16 D_8012ED0C[];
 extern E64 D_8016A3E8[];
 extern Pair D_8016A588[];
@@ -37,22 +37,22 @@ s32 Boxing_SplitViewFrame_80114B30(void) {
     u8 *p;
 
     Boxing_BeginFrame_801135E8(1);
-    func_80119B08(D_800BCE8C, 0x400);
-    func_80119B08(D_800BCE90, 0x400);
-    D_800BCE04 |= 0x2000;
+    func_80119B08(D_800BCE8C_curOt, 0x400);
+    func_80119B08(D_800BCE90_curOt2, 0x400);
+    D_800BCE04_gameFlags |= 0x2000;
     Boxing_UpdateFight_80114818();
     Boxing_CameraSweep_8010BD58();
     Boxing_DrawScene_801027E0(D_800BCF46, 1);
     func_80104D08(D_800BCF46);
     Boxing_DrawHud_80103A20(D_800BCF46);
-    p = D_800BCE4C + 0x10;
-    func_8011C3C8(p, &D_8012ED0C[D_800BCE94]);
-    func_8011C3C8(p, &D_8016A3E8[D_800BCE94]);
-    func_8011C408(p, D_800BCE90, D_800BCE90 + 0xFFC);
-    func_8011C3C8(p, D_8016A588[D_800BCE94].b);
-    func_8011C3C8(p, D_8016A4A0[D_800BCE94].b);
-    func_8011C408(p, D_800BCE8C, D_800BCE8C + 0xFFC);
-    func_8011C3C8(p, D_8016A588[D_800BCE94].a);
-    func_8011C3C8(p, D_8016A4A0[D_800BCE94].a);
+    p = D_800BCE4C_hudOt + 0x10;
+    func_8011C3C8(p, &D_8012ED0C[D_800BCE94_bufIdx]);
+    func_8011C3C8(p, &D_8016A3E8[D_800BCE94_bufIdx]);
+    func_8011C408(p, D_800BCE90_curOt2, D_800BCE90_curOt2 + 0xFFC);
+    func_8011C3C8(p, D_8016A588[D_800BCE94_bufIdx].b);
+    func_8011C3C8(p, D_8016A4A0[D_800BCE94_bufIdx].b);
+    func_8011C408(p, D_800BCE8C_curOt, D_800BCE8C_curOt + 0xFFC);
+    func_8011C3C8(p, D_8016A588[D_800BCE94_bufIdx].a);
+    func_8011C3C8(p, D_8016A4A0[D_800BCE94_bufIdx].a);
     return 0;
 }

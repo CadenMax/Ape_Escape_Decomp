@@ -36,7 +36,7 @@ typedef struct {
     E40 e[2];
 } Panel;
 
-extern u8 *D_800BCEC4;
+extern u8 *D_800BCEC4_skyBuf;
 extern Panel D_80177F00[];
 extern u8 *Ski_Alloc_8011F054(s32);
 extern void Ski_Fatal_8011F598(void);
@@ -57,9 +57,9 @@ void Ski_InitSky_80119E10(void) {
     Sprt *s;
     Sprt *e;
 
-    if (D_800BCEC4 == 0) {
-        D_800BCEC4 = Ski_Alloc_8011F054(0xA900);
-        if (D_800BCEC4 == 0) {
+    if (D_800BCEC4_skyBuf == 0) {
+        D_800BCEC4_skyBuf = Ski_Alloc_8011F054(0xA900);
+        if (D_800BCEC4_skyBuf == 0) {
             Ski_Fatal_8011F598();
         }
     }

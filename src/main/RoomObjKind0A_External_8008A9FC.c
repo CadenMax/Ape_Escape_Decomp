@@ -43,28 +43,28 @@ extern void RoomObj_MoveRiders_8008AB4C(Struct8008A9FC *, Vec3s16 *, s16);
 extern s16 RoomObj_AreaMask_80088ACC(Struct8008A9FC *);
 
 // D_800B3404_roomObjHandlers[10] room-object handler: carries riders by the move since last frame (x/y/z - baseX/Y/Z), copies the unk2A-2E facing to Spike while he stands on it, then syncs the model and base.
-s32 RoomObjKind0A_External_8008A9FC(Struct8008A9FC *arg0, s16 arg1) {
-    Vec3s16 sp10;
+s32 RoomObjKind0A_External_8008A9FC(Struct8008A9FC *obj, s16 id) {
+    Vec3s16 move;
 
-    sp10.x = arg0->unk0 - arg0->unk24;
-    sp10.y = arg0->unk2 - arg0->unk26;
-    sp10.z = arg0->unk4 - arg0->unk28;
-    RoomObj_MoveRiders_8008AB4C(arg0, &sp10, arg1);
-    if (D_800EC2F8_playerFloorObj == arg1) {
-        if ((arg0->unk2A != 0) || (arg0->unk2C != 0) || (arg0->unk2E != 0)) {
-            D_800EC2A0_player.dir.vx = arg0->unk2A;
-            D_800EC2A0_player.dir.vy = arg0->unk2C;
-            D_800EC2A0_player.dir.vz = arg0->unk2E;
+    move.x = obj->unk0 - obj->unk24;
+    move.y = obj->unk2 - obj->unk26;
+    move.z = obj->unk4 - obj->unk28;
+    RoomObj_MoveRiders_8008AB4C(obj, &move, id);
+    if (D_800EC2F8_playerFloorObj == id) {
+        if ((obj->unk2A != 0) || (obj->unk2C != 0) || (obj->unk2E != 0)) {
+            D_800EC2A0_player.dir.vx = obj->unk2A;
+            D_800EC2A0_player.dir.vy = obj->unk2C;
+            D_800EC2A0_player.dir.vz = obj->unk2E;
         }
     }
-    if (arg0->unkE >= 0) {
-        D_800B4E24_roomModels[arg0->unkE].posX = arg0->unk0;
-        D_800B4E24_roomModels[arg0->unkE].posY = arg0->unk2;
-        D_800B4E24_roomModels[arg0->unkE].posZ = arg0->unk4;
+    if (obj->unkE >= 0) {
+        D_800B4E24_roomModels[obj->unkE].posX = obj->unk0;
+        D_800B4E24_roomModels[obj->unkE].posY = obj->unk2;
+        D_800B4E24_roomModels[obj->unkE].posZ = obj->unk4;
     }
-    arg0->unk24 = arg0->unk0;
-    arg0->unk26 = arg0->unk2;
-    arg0->unk28 = arg0->unk4;
-    arg0->unk20 = RoomObj_AreaMask_80088ACC(arg0);
+    obj->unk24 = obj->unk0;
+    obj->unk26 = obj->unk2;
+    obj->unk28 = obj->unk4;
+    obj->unk20 = RoomObj_AreaMask_80088ACC(obj);
     return 0;
 }

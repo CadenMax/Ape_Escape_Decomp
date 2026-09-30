@@ -15,11 +15,11 @@ extern char D_800A635C[];
 extern UnkStruct8008850C *Sound_AllocLoopSlot_800882A8();
 extern void func_800A3800(char *, s32);
 
-s16 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, s32 arg2) {
+s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 arg1, s32 arg2) {
     UnkStruct8008850C *p;
     s32 id;
 
-    id = arg0 & 0xFFF;
+    id = sound & 0xFFF;
     p = Sound_AllocLoopSlot_800882A8();
     if (p == 0) {
         func_800A3800(D_800A635C, id);
@@ -27,7 +27,7 @@ s16 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, s32 arg2) {
     }
     p->unk2 = -1;
     p->unk12 = 0;
-    p->unk0 = arg0;
+    p->unk0 = sound;
     p->unk10 = arg1;
     p->unk18 = arg2;
     return p->unk14;

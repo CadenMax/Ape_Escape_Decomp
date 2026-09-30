@@ -58,15 +58,15 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             cl = clut + (c & 0xF);
             break;
         case 0xFF20:
-            ((Tile *)D_800BCE24)->len = 3;
-            *(s32 *)&D_800BCE24->r0 = 0x62000000;
-            ((Tile *)D_800BCE24)->x = s[0];
-            ((Tile *)D_800BCE24)->y = s[1];
-            ((Tile *)D_800BCE24)->w = s[2];
-            ((Tile *)D_800BCE24)->h = s[3];
+            ((Tile *)D_800BCE24_primCursor)->len = 3;
+            *(s32 *)&D_800BCE24_primCursor->r0 = 0x62000000;
+            ((Tile *)D_800BCE24_primCursor)->x = s[0];
+            ((Tile *)D_800BCE24_primCursor)->y = s[1];
+            ((Tile *)D_800BCE24_primCursor)->w = s[2];
+            ((Tile *)D_800BCE24_primCursor)->h = s[3];
             s += 4;
-            func_8011C3C8(ot, D_800BCE24);
-            D_800BCE24 = (Sprt *)((u8 *)D_800BCE24 + 0x10);
+            func_8011C3C8(ot, D_800BCE24_primCursor);
+            D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0x10);
             break;
         case 0xFF30:
             if ((s16)c == (s16)0xFF30) {
@@ -75,14 +75,14 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
                 D_800BCDFA = y;
                 D_800BCDF6 = y;
             } else {
-                ((Tile *)D_800BCE24)->len = 3;
-                *(s32 *)&D_800BCE24->r0 = 0x62000000;
-                ((Tile *)D_800BCE24)->x = D_800BCDF4;
-                ((Tile *)D_800BCE24)->y = D_800BCDF6;
-                ((Tile *)D_800BCE24)->w = D_800BCDF8 - D_800BCDF4;
-                ((Tile *)D_800BCE24)->h = D_800BCDFA - D_800BCDF6;
-                func_8011C3C8(ot, D_800BCE24);
-                D_800BCE24 = (Sprt *)((u8 *)D_800BCE24 + 0x10);
+                ((Tile *)D_800BCE24_primCursor)->len = 3;
+                *(s32 *)&D_800BCE24_primCursor->r0 = 0x62000000;
+                ((Tile *)D_800BCE24_primCursor)->x = D_800BCDF4;
+                ((Tile *)D_800BCE24_primCursor)->y = D_800BCDF6;
+                ((Tile *)D_800BCE24_primCursor)->w = D_800BCDF8 - D_800BCDF4;
+                ((Tile *)D_800BCE24_primCursor)->h = D_800BCDFA - D_800BCDF6;
+                func_8011C3C8(ot, D_800BCE24_primCursor);
+                D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0x10);
             }
             break;
         case 0xFF50:
@@ -99,16 +99,16 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             } else {
                 x0 = x + (s8)gl->unk0;
                 y0 = y + (s8)gl->unk1;
-                D_800BCE24->code = 0x65;
-                D_800BCE24->len = 4;
-                D_800BCE24->x0 = x0;
-                D_800BCE24->y0 = y0;
-                *(u16 *)&D_800BCE24->u0 = uv + gl->unk2;
-                D_800BCE24->w = gl->unk4;
-                D_800BCE24->h = gl->unk5;
-                D_800BCE24->clut = cl;
-                func_8011C3C8(ot, D_800BCE24);
-                D_800BCE24++;
+                D_800BCE24_primCursor->code = 0x65;
+                D_800BCE24_primCursor->len = 4;
+                D_800BCE24_primCursor->x0 = x0;
+                D_800BCE24_primCursor->y0 = y0;
+                *(u16 *)&D_800BCE24_primCursor->u0 = uv + gl->unk2;
+                D_800BCE24_primCursor->w = gl->unk4;
+                D_800BCE24_primCursor->h = gl->unk5;
+                D_800BCE24_primCursor->clut = cl;
+                func_8011C3C8(ot, D_800BCE24_primCursor);
+                D_800BCE24_primCursor++;
                 x = gl->unk4 + x0 + 1;
             }
             if (D_800BCDF6 > y - 1) {
@@ -127,7 +127,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
         }
         c = *s++;
     }
-    func_8011C468(D_800BCE24, 0, 1, tpage, 0);
-    func_8011C3C8(ot, D_800BCE24);
-    D_800BCE24 = (Sprt *)((u8 *)D_800BCE24 + 0xC);
+    func_8011C468(D_800BCE24_primCursor, 0, 1, tpage, 0);
+    func_8011C3C8(ot, D_800BCE24_primCursor);
+    D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0xC);
 }

@@ -17,9 +17,9 @@ typedef struct {
     s16 b;
 } P;
 
-extern s16 D_800BCE74;
-extern E D_80141D80[];
-extern P D_8016F258[];
+extern s16 D_800BCE74_listenerCount;
+extern E D_80141D80_listeners[];
+extern P D_8016F258_loopSEVoices[];
 extern void Snd_SetSEVolScale_80134D18(s32, s32, s32);
 extern void Snd_SetSEPitchScale_80134DA4(s32, s32);
 
@@ -36,12 +36,12 @@ void Ski_MixLoopSE_80112454(void) {
     for (k = 3; k >= 0; k--) {
         best = -1;
         bi = -1;
-        for (j = D_800BCE74 - 1; j >= 0; j--) {
+        for (j = D_800BCE74_listenerCount - 1; j >= 0; j--) {
             if ((mask >> j) & 1) {
                 continue;
             }
-            if (D_80141D80[j].unkC != 0 && (u16)D_80141D80[j].unkC < (u16)best) {
-                best = D_80141D80[j].unkC;
+            if (D_80141D80_listeners[j].unkC != 0 && (u16)D_80141D80_listeners[j].unkC < (u16)best) {
+                best = D_80141D80_listeners[j].unkC;
                 bi = j;
             }
         }
@@ -58,14 +58,14 @@ void Ski_MixLoopSE_80112454(void) {
         if (sel[k] < 0) {
             break;
         }
-        e = &D_80141D80[sel[k]];
-        Snd_SetSEVolScale_80134D18(D_8016F258[k].a, e->unkE, e->unk10);
-        Snd_SetSEPitchScale_80134DA4(D_8016F258[k].a, e->unk12);
-        Snd_SetSEVolScale_80134D18(D_8016F258[k].b, e->unk14, e->unk16);
-        Snd_SetSEPitchScale_80134DA4(D_8016F258[k].b, e->unk18);
+        e = &D_80141D80_listeners[sel[k]];
+        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].a, e->unkE, e->unk10);
+        Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].a, e->unk12);
+        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].b, e->unk14, e->unk16);
+        Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].b, e->unk18);
     }
     for (; k >= 0; k--) {
-        Snd_SetSEVolScale_80134D18(D_8016F258[k].a, 0, 0);
-        Snd_SetSEVolScale_80134D18(D_8016F258[k].b, 0, 0);
+        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].a, 0, 0);
+        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].b, 0, 0);
     }
 }

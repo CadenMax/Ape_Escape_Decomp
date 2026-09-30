@@ -21,22 +21,22 @@ extern void Zako_SetPath_800583DC(Zako *, s32);
 extern void func_80050D24(Zako *, s32);
 extern void Zako_InitGenerator_80057FF0(Zako *, s32, s32);
 
-void Zako_Spawn_800508D8(Zako *arg0, Arg800508D8 *arg1, s32 arg2) {
-    arg0->type = arg1->unk0;
-    arg0->posX = arg1->unk2;
-    arg0->posY = arg1->unk4;
-    arg0->posZ = arg1->unk6;
-    arg0->searchRadius = arg1->unk8;
-    arg0->areaRadius = arg1->unkA;
-    arg0->roomObj = arg1->unkC;
-    arg0->pathLen = 0;
-    arg0->flags.w &= ~8;
-    if (arg1->unkE != 0xFFFF) {
-        Zako_SetPath_800583DC(arg0, arg1->unkE);
+void Zako_Spawn_800508D8(Zako *z, Arg800508D8 *spawn, s32 spawnIdx) {
+    z->type = spawn->unk0;
+    z->posX = spawn->unk2;
+    z->posY = spawn->unk4;
+    z->posZ = spawn->unk6;
+    z->searchRadius = spawn->unk8;
+    z->areaRadius = spawn->unkA;
+    z->roomObj = spawn->unkC;
+    z->pathLen = 0;
+    z->flags.w &= ~8;
+    if (spawn->unkE != 0xFFFF) {
+        Zako_SetPath_800583DC(z, spawn->unkE);
     }
-    func_80050D24(arg0, arg0->type);
-    D_800E7870_zakoSpawnSlots[arg2] = arg0->slot;
-    Zako_InitGenerator_80057FF0(arg0, arg0->type, arg0->slot);
-    arg1->unk16 = 1;
-    arg0->spawner = arg2;
+    func_80050D24(z, z->type);
+    D_800E7870_zakoSpawnSlots[spawnIdx] = z->slot;
+    Zako_InitGenerator_80057FF0(z, z->type, z->slot);
+    spawn->unk16 = 1;
+    z->spawner = spawnIdx;
 }

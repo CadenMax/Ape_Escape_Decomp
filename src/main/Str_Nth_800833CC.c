@@ -1,15 +1,15 @@
 /* Str_Nth_800833CC - verified byte-identical */
-unsigned char *Str_Nth_800833CC(unsigned char *arg0, int arg1) {
-    int var_v1 = 0;
+unsigned char *Str_Nth_800833CC(unsigned char *s, int n) {
+    int count = 0;
 
-    if (arg1 <= 0) {
-        return arg0;
+    if (n <= 0) {
+        return s;
     }
     do {
-        if (*arg0 == 0) {
-            var_v1++;
+        if (*s == 0) {
+            count++;
         }
-        arg0++;
-    } while (var_v1 < arg1);
-    return arg0;
+        s++;
+    } while (count < n);
+    return s;
 }

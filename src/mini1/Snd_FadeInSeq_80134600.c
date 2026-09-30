@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_8017EBB8[];
+extern SndSeq D_8017EBB8_sndSeqs[];
 extern u8 *D_80180708;
 
 extern void Snd_SetSeqVolume_80133C00(s32, s32);
@@ -14,7 +14,7 @@ s32 Snd_FadeInSeq_80134600(s16 arg0, s16 arg1, s16 arg2) {
     u8 *ptr;
     s16 ret;
 
-    p = D_8017EBB8;
+    p = D_8017EBB8_sndSeqs;
     idx = arg0;
     p = &p[idx];
     ptr = p->data;

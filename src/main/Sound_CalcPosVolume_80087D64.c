@@ -7,10 +7,10 @@ extern s32 func_800303E0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 
 s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
-    SVECTOR sp10;
-    SVECTOR sp18;
-    SVECTOR sp20;
-    SVECTOR sp28;
+    SVECTOR v;
+    SVECTOR srcDir;
+    SVECTOR eye;
+    SVECTOR viewDir;
     s32 dist;
     s32 left;
     s32 right;
@@ -34,16 +34,16 @@ s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
         right = left;
     }
     if (D_800EC410_game.stereo != 0) {
-        sp20 = D_800EC410_game.cameraEye;
-        sp10.vx = pos->vx - sp20.vx;
-        sp10.vy = 0;
-        sp10.vz = pos->vz - sp20.vz;
-        func_80030200(&sp10, &sp18);
-        sp10.vy = 0;
-        sp10.vx = D_800EC410_game.cameraAt.vx - sp20.vx;
-        sp10.vz = D_800EC410_game.cameraAt.vz - sp20.vz;
-        func_80030200(&sp10, &sp28);
-        c = -sp28.vz * sp18.vx + sp28.vx * sp18.vz;
+        eye = D_800EC410_game.cameraEye;
+        v.vx = pos->vx - eye.vx;
+        v.vy = 0;
+        v.vz = pos->vz - eye.vz;
+        func_80030200(&v, &srcDir);
+        v.vy = 0;
+        v.vx = D_800EC410_game.cameraAt.vx - eye.vx;
+        v.vz = D_800EC410_game.cameraAt.vz - eye.vz;
+        func_80030200(&v, &viewDir);
+        c = -viewDir.vz * srcDir.vx + viewDir.vx * srcDir.vz;
         if (c > 0) {
             c >>= 12;
             right = right * (0x1000 - c) / 4096;

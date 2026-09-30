@@ -19,17 +19,17 @@ extern SndVoice D_800E08B0_sndVoices[];
 extern u32 D_800E1914_sndSeqData;
 extern UnkB4EA0 *D_800B4EA0_sndChannel;
 
-void Snd_CtlModulation_8009ED28(u8 arg0) {
+void Snd_CtlModulation_8009ED28(u8 seq) {
     SndSeq *p;
     SndVoice *q;
     SndVoice *q2;
     UnkAnim *r;
     u16 i;
-    s16 tmp;
-    s16 tmp2;
+    s16 depth;
+    s16 depth2;
 
     p = D_800F5B80_sndSeqs;
-    p += arg0;
+    p += seq;
     i = 0;
     if (p->sePlaying != 0) {
         do {
@@ -37,10 +37,10 @@ void Snd_CtlModulation_8009ED28(u8 arg0) {
             if (q->isSE == 1) {
                 r = (UnkAnim *)(p->pos + D_800E1914_sndSeqData);
                 if (q->tag == r->unk3 && q->note == r->unk4 &&
-                    q->bank == p->bank && q->seq == arg0 && q->active == 1) {
-                    tmp = r->unk2;
+                    q->bank == p->bank && q->seq == seq && q->active == 1) {
+                    depth = r->unk2;
                     q->vibOn = q->active;
-                    q->vibDepth = tmp;
+                    q->vibDepth = depth;
                 }
             }
             i++;
@@ -51,10 +51,10 @@ void Snd_CtlModulation_8009ED28(u8 arg0) {
         do {
             q2 = &D_800E08B0_sndVoices[i];
             if (q2->midiCh == (p->status & 0xF) && q2->bank == p->bank &&
-                q2->seq == arg0 && q2->active == 1) {
-                tmp2 = ((UnkAnim *)(p->pos + D_800E1914_sndSeqData))->unk2;
+                q2->seq == seq && q2->active == 1) {
+                depth2 = ((UnkAnim *)(p->pos + D_800E1914_sndSeqData))->unk2;
                 q2->vibOn = q2->active;
-                q2->vibDepth = tmp2;
+                q2->vibDepth = depth2;
             }
             i++;
         } while (i < 0x18);

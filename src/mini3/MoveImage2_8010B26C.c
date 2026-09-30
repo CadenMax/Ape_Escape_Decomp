@@ -7,19 +7,19 @@ typedef struct Struct80116440 {
     s32 (*unk20)(void *, void *);
 } Struct80116440;
 
-extern Struct80116440 *D_80116440;
+extern Struct80116440 *D_80116440_gpuJtbPtr;
 extern u8 D_8011644A;
-extern void (*D_80116444)(void *, s32);
-extern volatile u32 *D_8011654C;
-extern volatile u32 *D_80116550;
-extern volatile u32 *D_8011655C;
-extern s32 D_80116584;
-extern volatile s32 D_80116588;
+extern void (*D_80116444_gpuPrintf)(void *, s32);
+extern volatile u32 *D_8011654C_gpuData;
+extern volatile u32 *D_80116550_gpuStatus;
+extern volatile u32 *D_8011655C_gpuDmaChcr;
+extern s32 D_80116584_gpuTimeout;
+extern volatile s32 D_80116588_gpuTimeoutCount;
 extern u32 D_801164E0[];
-extern char D_801004A8[];
-extern char D_801003CC[];
-extern char D_801003D8[];
-extern char D_80100414[];
+extern char D_801004A8_loadImage2Str[];
+extern char D_801003CC_storeImageStr[];
+extern char D_801003D8_moveImageStr[];
+extern char D_80100414_drawOTagFmt[];
 extern void func_801088D4(char *, void *);
 extern s32 func_80110F90(s32);
 extern s32 func_8010AEB0(void);
@@ -33,15 +33,15 @@ typedef struct {
 extern void D_8010B4AC(void);
 static inline void set_alarm(void)
 {
-    D_80116584 = func_80110F90(-1) + 0xF0;
-    D_80116588 = 0;
+    D_80116584_gpuTimeout = func_80110F90(-1) + 0xF0;
+    D_80116588_gpuTimeoutCount = 0;
 }
 
 s32 MoveImage2_8010B26C(RECT16 *rect, s32 x, s32 y)
 {
-    func_801088D4(D_801003D8, rect);
+    func_801088D4(D_801003D8_moveImageStr, rect);
     set_alarm();
-    while ((*D_8011655C & 0x1000000) || !(*D_80116550 & 0x4000000)) {
+    while ((*D_8011655C_gpuDmaChcr & 0x1000000) || !(*D_80116550_gpuStatus & 0x4000000)) {
         if (func_8010AEB0()) {
             return -1;
         }
@@ -53,6 +53,6 @@ s32 MoveImage2_8010B26C(RECT16 *rect, s32 x, s32 y)
     D_801164E0[2] = *(u32 *)&rect->x;
     D_801164E0[3] = (y << 16) | (x & 0xFFFF);
     D_801164E0[4] = *(u32 *)&rect->w;
-    D_80116440->unk18(D_801164E0);
+    D_80116440_gpuJtbPtr->unk18(D_801164E0);
     return 0;
 }

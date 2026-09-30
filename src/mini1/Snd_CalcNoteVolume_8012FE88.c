@@ -1,12 +1,12 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern u8 *D_8018070C;
-extern u8 *D_80180700;
-extern u8 *D_80180704;
+extern u8 *D_8018070C_sndChannel;
+extern u8 *D_80180700_sndProgram;
+extern u8 *D_80180704_sndTone;
 extern u8 *D_8017EBA0;
-extern SndSeq D_8017EBB8[];
-extern u8 D_8013FF00[];
+extern SndSeq D_8017EBB8_sndSeqs[];
+extern u8 D_8013FF00_panTable[];
 
 u16 Snd_CalcNoteVolume_8012FE88(u8 arg0, u32 arg1, u8 arg2) {
     SndSeq *p;
@@ -14,12 +14,12 @@ u16 Snd_CalcNoteVolume_8012FE88(u8 arg0, u32 arg1, u8 arg2) {
     s32 tmp;
     s16 val;
 
-    p = D_8017EBB8;
+    p = D_8017EBB8_sndSeqs;
     p = &p[arg0];
-    tmp = D_8018070C[0xE] * D_80180700[1] * D_8017EBA0[p->data2 + 2];
-    q = D_80180704;
+    tmp = D_8018070C_sndChannel[0xE] * D_80180700_sndProgram[1] * D_8017EBA0[p->data2 + 2];
+    q = D_80180704_sndTone;
     tmp = tmp * q[0xB];
-    val = ((tmp >> 14) * D_8013FF00[arg2 + ((arg1 >> 1) & 0x7E)]) >> 7;
+    val = ((tmp >> 14) * D_8013FF00_panTable[arg2 + ((arg1 >> 1) & 0x7E)]) >> 7;
     if (q[0xA] != 0) {
         val = (val >> 7) | (q[0xA] << 8);
     }

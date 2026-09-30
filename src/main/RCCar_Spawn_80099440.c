@@ -9,7 +9,7 @@ extern s32 Gadget_CanUse_8007CAA8(s32);
 extern void RCCar_Remove_8009954C(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
-void RCCar_Spawn_80099440(s32 arg0, s32 arg1, s32 arg2) {
+void RCCar_Spawn_80099440(s32 x, s32 y, s32 z) {
     RCCar *p;
 
     if (Gadget_CanUse_8007CAA8(7) != 0) {
@@ -21,9 +21,9 @@ void RCCar_Spawn_80099440(s32 arg0, s32 arg1, s32 arg2) {
             RCCar_Remove_8009954C();
         }
         p->active = 1;
-        p->posX = arg0;
-        p->posZ = arg2;
-        p->posY = arg1;
+        p->posX = x;
+        p->posZ = z;
+        p->posY = y;
         p->moveX = 0;
         p->moveY = 0;
         p->moveZ = 0;

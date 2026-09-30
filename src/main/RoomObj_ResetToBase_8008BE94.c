@@ -20,21 +20,21 @@ typedef struct Arg0 {
 
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 RoomObj_ResetToBase_8008BE94(Arg0 *arg0) {
+s32 RoomObj_ResetToBase_8008BE94(Arg0 *obj) {
     s32 idx;
 
-    arg0->unk18 = (arg0->unk18 & 0x8000) | 1;
-    arg0->unk0 = arg0->unk24;
-    arg0->unk2 = arg0->unk26;
-    arg0->unk4 = arg0->unk28;
-    idx = arg0->unkE;
+    obj->unk18 = (obj->unk18 & 0x8000) | 1;
+    obj->unk0 = obj->unk24;
+    obj->unk2 = obj->unk26;
+    obj->unk4 = obj->unk28;
+    idx = obj->unkE;
     if (idx >= 0) {
-        D_800B4E24_roomModels[idx].posX = arg0->unk0;
-        D_800B4E24_roomModels[arg0->unkE].posY = arg0->unk2;
-        D_800B4E24_roomModels[arg0->unkE].posZ = arg0->unk4;
-        D_800B4E24_roomModels[arg0->unkE].areaMask = 0xFFFF;
+        D_800B4E24_roomModels[idx].posX = obj->unk0;
+        D_800B4E24_roomModels[obj->unkE].posY = obj->unk2;
+        D_800B4E24_roomModels[obj->unkE].posZ = obj->unk4;
+        D_800B4E24_roomModels[obj->unkE].areaMask = 0xFFFF;
     }
-    arg0->unk32 = 0;
-    arg0->unkC = 0;
+    obj->unk32 = 0;
+    obj->unkC = 0;
     return 0;
 }

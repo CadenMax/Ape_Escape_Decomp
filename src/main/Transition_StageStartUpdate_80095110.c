@@ -18,37 +18,37 @@ extern void Hud_ShowLivesPanel_800956E0(s32, s32);
 extern void Hud_ShowMonkeyPanel_80095324(s32);
 
 s32 Transition_StageStartUpdate_80095110(void) {
-    s32 temp_s0;
-    u16 temp_v0;
-    s16 val;
+    s32 fly;
+    u16 flyT;
+    s16 timer;
 
     switch (D_800B38A4_stageStartState) {
     case 0:
-        temp_v0 = D_800EC2A0_player.flyTimer - 1;
-        D_800EC2A0_player.flyTimer = temp_v0;
-        if ((s16) temp_v0 <= 0) {
+        flyT = D_800EC2A0_player.flyTimer - 1;
+        D_800EC2A0_player.flyTimer = flyT;
+        if ((s16) flyT <= 0) {
             D_800B38A4_stageStartState = 3;
         }
         break;
     case 2:
-        temp_s0 = D_800EC2A0_player.flyTimer;
-        if (temp_s0 > 0) {
-            temp_s0--;
-            if (temp_s0 == 0) {
+        fly = D_800EC2A0_player.flyTimer;
+        if (fly > 0) {
+            fly--;
+            if (fly == 0) {
                 Player_SetMode_8007B3D4(0);
                 Player_SetMode_8007B3D4(0xB);
             }
-            D_800EC2A0_player.flyTimer = temp_s0;
+            D_800EC2A0_player.flyTimer = fly;
         }
         /* fallthrough */
     case 1:
-        val = (s16) D_800B38A6_stageStartTimer;
-        if (val == 0) {
+        timer = (s16) D_800B38A6_stageStartTimer;
+        if (timer == 0) {
             Sound_PlaySE_800878D0(7);
             Countdown_SetDigit_80098410(1);
             D_800EC410_game.freezeFlags = 0;
             D_800B38A4_stageStartState = 3;
-        } else if ((s16) (val % 30) == 0) {
+        } else if ((s16) (timer % 30) == 0) {
             Sound_PlaySE_800878D0(6);
             Countdown_SetDigit_80098410((s16) ((s16) D_800B38A6_stageStartTimer / 30) + 1);
         }

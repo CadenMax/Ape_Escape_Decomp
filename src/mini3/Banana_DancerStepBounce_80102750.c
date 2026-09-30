@@ -1,11 +1,11 @@
 #include "ctx.h"
 
-extern u8 D_80118CC8;
-extern s8 D_80115E0C[];
+extern u8 D_80118CC8_bobFrame;
+extern s8 D_80115E0C_bobTable[];
 
 void Banana_DancerStepBounce_80102750(void) {
-    D_80118CC8++;
-    if (D_80115E0C[D_80118CC8] == 0x63) {
-        D_80118CC8 = 0;
+    D_80118CC8_bobFrame++;
+    if (D_80115E0C_bobTable[D_80118CC8_bobFrame] == 0x63) {
+        D_80118CC8_bobFrame = 0;
     }
 }

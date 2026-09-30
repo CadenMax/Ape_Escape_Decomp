@@ -21,14 +21,14 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-void Screen_Darken_800469B0(s32 arg0) {
+void Screen_Darken_800469B0(s32 shade) {
     Prim *p;
     DrawBuf *b;
 
     p = D_800EC410_game.prim;
     b = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p->len = 3;
-    p->code = (arg0 << 16 | arg0 << 8 | arg0) | 0x62000000;
+    p->code = (shade << 16 | shade << 8 | shade) | 0x62000000;
     p->xy = 0;
     p->wh = 0x01000180;
     p->addr = b->ot[0].addr;

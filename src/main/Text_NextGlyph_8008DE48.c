@@ -1,19 +1,19 @@
 #include "ctx.h"
 
-u8 *Text_NextGlyph_8008DE48(u8 *arg0, u16 *arg1) {
-    u16 temp;
-    u16 val;
+u8 *Text_NextGlyph_8008DE48(u8 *s, u16 *out) {
+    u16 ch;
+    u16 glyph;
 
-    val = *arg0;
-    arg0++;
-    temp = val;
-    if (temp == 0xA) {
-        val = *arg0 | 0x100;
-        arg0++;
-    } else if (temp == 0xB) {
-        val = *arg0 | 0x200;
-        arg0++;
+    glyph = *s;
+    s++;
+    ch = glyph;
+    if (ch == 0xA) {
+        glyph = *s | 0x100;
+        s++;
+    } else if (ch == 0xB) {
+        glyph = *s | 0x200;
+        s++;
     }
-    *arg1 = val;
-    return arg0;
+    *out = glyph;
+    return s;
 }

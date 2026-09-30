@@ -6,10 +6,10 @@ typedef struct {
     s16 y;
 } P;
 
-extern s16 D_800BCF7C;
-extern s16 D_800BCF7E;
-extern s16 D_8013906C[];
-extern s32 D_801781B0[];
+extern s16 D_800BCF7C_deadzoneInner;
+extern s16 D_800BCF7E_deadzoneOuter;
+extern s16 D_8013906C_sinTable[];
+extern s32 D_801781B0_deadzoneScale[];
 extern P D_801783B8[];
 
 void Ski_InitStickDeadzone_8011E064(s16 a, s16 b) {
@@ -26,15 +26,15 @@ void Ski_InitStickDeadzone_8011E064(s16 a, s16 b) {
     if (b >= 0x400) {
         b = 0x400;
     }
-    D_800BCF7C = a;
-    D_800BCF7E = b;
+    D_800BCF7C_deadzoneInner = a;
+    D_800BCF7E_deadzoneOuter = b;
     for (i = 0; i < 0x81; i++) {
-        q = (D_8013906C[i] << 7) / D_8013906C[(i - 0x100) & 0x3FF];
+        q = (D_8013906C_sinTable[i] << 7) / D_8013906C_sinTable[(i - 0x100) & 0x3FF];
         w = dist2d(q, 0x80);
-        D_801781B0[i] = (b * (w << 4)) / (w - a);
+        D_801781B0_deadzoneScale[i] = (b * (w << 4)) / (w - a);
     }
     for (i = 0; i < 0x400; i++) {
-        D_801783B8[i].x = (D_8013906C[i] * a) / 1024;
-        D_801783B8[i].y = (D_8013906C[(i - 0x100) & 0x3FF] * a) / 1024;
+        D_801783B8[i].x = (D_8013906C_sinTable[i] * a) / 1024;
+        D_801783B8[i].y = (D_8013906C_sinTable[(i - 0x100) & 0x3FF] * a) / 1024;
     }
 }

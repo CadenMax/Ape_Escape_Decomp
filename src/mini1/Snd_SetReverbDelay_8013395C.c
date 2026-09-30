@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern unsigned short D_801806F0;
+extern unsigned short D_801806F0_sndReverbType;
 
 void Snd_SetReverbDelay_8013395C(short value)
 {
@@ -8,7 +8,7 @@ void Snd_SetReverbDelay_8013395C(short value)
     int first;
     int second;
 
-    if (D_801806F0 == 7 || D_801806F0 == 8) {
+    if (D_801806F0_sndReverbType == 7 || D_801806F0_sndReverbType == 8) {
         if (value < 128) {
             first = value * 0x2000 / 127;
             second = value * 0x1000 / 127;

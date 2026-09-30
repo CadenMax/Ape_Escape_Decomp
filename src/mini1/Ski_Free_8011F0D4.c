@@ -5,16 +5,16 @@ typedef struct Block {
     s32 size;
 } Block;
 
-extern Block *D_800BCF80;
-extern u8 *D_800BCF84;
-extern s32 D_800BCF78;
+extern Block *D_800BCF80_heapHead;
+extern u8 *D_800BCF84_heapEnd;
+extern s32 D_800BCF78_lastFileSize;
 typedef struct {
     s16 flag;
     s16 pad[5];
 } Panic;
 
-extern Panic D_801FFFFF;
-#define HEAP_PANIC() (D_801FFFFF.flag = 0)
+extern Panic D_801FFFFF_heapPanic;
+#define HEAP_PANIC() (D_801FFFFF_heapPanic.flag = 0)
 
 void Ski_Free_8011F0D4(void *ptr) {
     Block save[2];
@@ -23,7 +23,7 @@ void Ski_Free_8011F0D4(void *ptr) {
     Block *next;
 
     blk = (Block *)((u8 *)ptr - 8);
-    cur = D_800BCF80;
+    cur = D_800BCF80_heapHead;
 search:
     if (cur == blk) {
         if (cur->size == 0) {
@@ -38,7 +38,7 @@ search:
     }
     goto search;
 merge:
-    cur = D_800BCF80;
+    cur = D_800BCF80_heapHead;
 scan:
     next = cur->next;
     if (next == 0) {

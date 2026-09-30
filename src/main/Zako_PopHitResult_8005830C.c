@@ -7,14 +7,14 @@ typedef struct UnkSub58 {
 
 #define SLOT(o, i) (*(UnkSub58 **)((u8 *)(o) + ((i) << 2) + 0xB4))
 
-u32 Zako_PopHitResult_8005830C(void *arg0, s32 arg1) {
-    u32 var_v1;
+u32 Zako_PopHitResult_8005830C(void *z, s32 slot) {
+    u32 result;
 
-    if (SLOT(arg0, arg1) != 0) {
-        var_v1 = SLOT(arg0, arg1)->unk2C >> 0x1C;
+    if (SLOT(z, slot) != 0) {
+        result = SLOT(z, slot)->unk2C >> 0x1C;
     } else {
-        var_v1 = 0;
+        result = 0;
     }
-    SLOT(arg0, arg1) = 0;
-    return var_v1;
+    SLOT(z, slot) = 0;
+    return result;
 }

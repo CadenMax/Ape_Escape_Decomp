@@ -8,17 +8,17 @@ typedef struct {
     u16 unk1AA;
 } SpuRegs;
 
-extern SpuRegs *D_8017EBB4;
-extern SndCtl D_801806C0;
-extern u32 *D_8017EB90;
-extern u32 *D_8017EB80;
-extern u32 *D_8017EB84;
-extern u32 *D_8017EB88;
+extern SpuRegs *D_8017EBB4_spuRegs;
+extern SndCtl D_801806C0_sndCtl;
+extern u32 *D_8017EB90_spuDelayReg;
+extern u32 *D_8017EB80_spuDmaMadr;
+extern u32 *D_8017EB84_spuDmaBcr;
+extern u32 *D_8017EB88_spuDmaChcr;
 extern void Snd_SpinDelay_8012EFB0(s32);
 
 s16 Snd_StartSpuDma_801329F8(u8 dir, u32 addr, u32 size, u32 spuAddr) {
     u32 v = 0;
-    SndCtl *st = &D_801806C0;
+    SndCtl *st = &D_801806C0_sndCtl;
     u16 ctl;
     u32 dpcr;
     s32 chcr;
@@ -34,21 +34,21 @@ s16 Snd_StartSpuDma_801329F8(u8 dir, u32 addr, u32 size, u32 spuAddr) {
         dpcr = 0x20000000;
         chcr = 1;
     }
-    v = D_8017EBB4->unk1AA;
-    D_8017EBB4->unk1A6 = spuAddr >> 3;
+    v = D_8017EBB4_spuRegs->unk1AA;
+    D_8017EBB4_spuRegs->unk1A6 = spuAddr >> 3;
     st->dmaBusy = 1;
     v &= 0xFFCF;
     v |= ctl;
     Snd_SpinDelay_8012EFB0(1);
-    D_8017EBB4->unk1AA = v;
+    D_8017EBB4_spuRegs->unk1AA = v;
     Snd_SpinDelay_8012EFB0(1);
-    *D_8017EB90 = (*D_8017EB90 & 0xF0FFFFFF) | dpcr;
+    *D_8017EB90_spuDelayReg = (*D_8017EB90_spuDelayReg & 0xF0FFFFFF) | dpcr;
     Snd_SpinDelay_8012EFB0(1);
-    *D_8017EB80 = addr;
+    *D_8017EB80_spuDmaMadr = addr;
     n = size & 0x3F;
     n = (size >> 6) + (n != 0);
-    *D_8017EB84 = (n << 16) | 0x10;
+    *D_8017EB84_spuDmaBcr = (n << 16) | 0x10;
     v = chcr | 0x01000200;
-    *D_8017EB88 = v;
+    *D_8017EB88_spuDmaChcr = v;
     return n;
 }

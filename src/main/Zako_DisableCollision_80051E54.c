@@ -4,15 +4,15 @@
 extern void Collision_Remove_80072078(void *);
 extern void Target_Remove_8007CE24(void *);
 
-void Zako_DisableCollision_80051E54(Zako *arg0) {
-    u32 temp_v0;
+void Zako_DisableCollision_80051E54(Zako *z) {
+    u32 flags;
 
-    if ((arg0->flags.w & 0x4002) == 0x4000) {
-        Collision_Remove_80072078(&arg0->posX);
-        temp_v0 = arg0->flags.w | 2;
-        arg0->flags.w = temp_v0;
-        if ((temp_v0 >> 0x1B) & 1) {
-            Target_Remove_8007CE24(arg0->rootTrans);
+    if ((z->flags.w & 0x4002) == 0x4000) {
+        Collision_Remove_80072078(&z->posX);
+        flags = z->flags.w | 2;
+        z->flags.w = flags;
+        if ((flags >> 0x1B) & 1) {
+            Target_Remove_8007CE24(z->rootTrans);
         }
     }
 }

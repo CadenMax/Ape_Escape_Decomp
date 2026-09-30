@@ -1,10 +1,10 @@
 #include "ctx.h"
 
-extern s32 D_800B44E4;
+extern s32 D_800B44E4_sndTickLock;
 
-s32 Snd_TickLock_800A1458(s32 arg0) {
-    if (arg0 < 2) {
-        D_800B44E4 = arg0;
+s32 Snd_TickLock_800A1458(s32 lock) {
+    if (lock < 2) {
+        D_800B44E4_sndTickLock = lock;
     }
-    return D_800B44E4;
+    return D_800B44E4_sndTickLock;
 }

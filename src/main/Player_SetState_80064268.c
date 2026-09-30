@@ -28,11 +28,11 @@ extern AnimEntry *D_800F4EA4_playerStateTable;
 
 extern s32 Anim_FramePtr_80015260(Player *, u16);
 
-// Switches Spike to state `arg0` and starts blending into its animation.
+// Switches Spike to state `newState` and starts blending into its animation.
 // States below 0x80 come from the common table D_800F4EA4_playerStateTable, 0x80 and above from
 // the held gadget's own table (D_800F4EA0_playerAnimSets[gadget + 1]); both are loaded from
 // the player data at 0x80103000 by Player_Init_8003274C.
-void Player_SetState_80064268(s32 arg0) {
+void Player_SetState_80064268(s32 newState) {
     Scratch64268 *sp = (Scratch64268 *)0x1F800000;
     AnimEntry *p;
     s32 state;
@@ -47,27 +47,27 @@ void Player_SetState_80064268(s32 arg0) {
     }
     sp->unk48 = p;
 
-    if ((arg0 == 0 && D_800EC2A0_player.state != 0 &&
+    if ((newState == 0 && D_800EC2A0_player.state != 0 &&
          D_800EC2A0_player.animFrame != p[D_800EC2A0_player.state & 0x7F].unk2 + 1) ||
-        (arg0 == 0x24 && (state = D_800EC2FE_playerState) != arg0 && state != 0xE && state != 0x8D) ||
-        (D_800EC2FE_playerState == 0x46 && arg0 == 0x47) ||
-        (D_800EC2FE_playerState == 0x47 && arg0 == 0x46)) {
+        (newState == 0x24 && (state = D_800EC2FE_playerState) != newState && state != 0xE && state != 0x8D) ||
+        (D_800EC2FE_playerState == 0x46 && newState == 0x47) ||
+        (D_800EC2FE_playerState == 0x47 && newState == 0x46)) {
         D_800EC2A0_player.blendTimer = 5;
         D_800EC2A0_player.blendPose = Anim_FramePtr_80015260(&D_800EC2A0_player, D_800EC2A0_player.animFrame);
-    } else if (arg0 != 0x24 || D_800EC2FE_playerState != arg0) {
+    } else if (newState != 0x24 || D_800EC2FE_playerState != newState) {
         D_800EC32C_playerBlendTimer = 0;
     }
 
-    if (arg0 < 0x80) {
+    if (newState < 0x80) {
         sp->unk48 = D_800F4EA4_playerStateTable;
     } else {
         sp->unk48 = D_800F4EA0_playerAnimSets[D_800EC392_heldGadget + 1].unk4;
     }
 
-    D_800EC2A0_player.state = arg0;
-    D_800EC2A0_player.animFrame = sp->unk48[arg0 % 0x80].unk0;
+    D_800EC2A0_player.state = newState;
+    D_800EC2A0_player.animFrame = sp->unk48[newState % 0x80].unk0;
 
-    if (arg0 < 0x80) {
+    if (newState < 0x80) {
         D_800EC2A0_player.animData = D_800F4EA0_playerAnimSets[0].unk0;
     } else {
         D_800EC2A0_player.animData = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk0;

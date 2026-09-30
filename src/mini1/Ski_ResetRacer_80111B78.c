@@ -59,7 +59,7 @@ typedef struct Obj {
     Sub *unk78[2];
 } Obj;
 
-extern s16 D_800BCE86;
+extern s16 D_800BCE86_sessionSeed;
 extern s32 Ski_ScrambleSeed_8011F004(s16);
 
 void Ski_ResetRacer_80111B78(Obj *o, s16 arg1) {
@@ -84,7 +84,7 @@ void Ski_ResetRacer_80111B78(Obj *o, s16 arg1) {
     o->unk6A = 0;
     o->unk6C = 0;
     t = arg1 << 8;
-    o->unk6E = (Ski_ScrambleSeed_8011F004(D_800BCE86 + t) & 0x1F) + 4;
+    o->unk6E = (Ski_ScrambleSeed_8011F004(D_800BCE86_sessionSeed + t) & 0x1F) + 4;
     o->unk2E = 0;
     o->unk32 = 0;
     o->unk30 = 0;

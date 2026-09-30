@@ -113,55 +113,55 @@ extern void func_801238EC(u32);
 extern void func_80134E74(void);
 extern void func_8012C80C(void);
 
-extern volatile u16 D_800BCFCA;
-extern s32 D_800BCFA8;
+extern volatile u16 D_800BCFCA_vsyncFlags;
+extern s32 D_800BCFA8_prevVSyncCallback;
 extern s16 D_800BCFCE;
 extern s16 D_800BCFCC;
-extern s16 D_800BCFAC;
-extern u16 D_800BCED4;
+extern s16 D_800BCFAC_vsyncCount;
+extern u16 D_800BCED4_options;
 extern s16 D_800BCF00;
-extern s32 D_800BCE88;
-extern s32 D_800BCF08;
-extern s32 D_800BCEC4;
-extern s16 D_800BCF02;
-extern s16 D_800BCFD0;
-extern s16 D_800BCE68;
-extern s16 D_800BCE48;
-extern s16 D_800BCE7E;
-extern s16 D_800BCFA6;
-extern u16 D_800BCDDC[4];
-extern u16 D_800BCDE4[4];
-extern s16 D_800BCF98[3];
-extern u16 D_800BCFA0[3];
-extern u16 D_800BCFB0[3];
-extern u16 D_800BCFC4[3];
-extern s32 *D_800BCFD8;
-extern s32 *D_800BCF04;
-extern s16 D_800BCE42;
-extern s16 D_800BCE38;
-extern s32 D_800BCE10;
-extern s16 D_800BCE0C;
-extern u16 D_800BCE2E;
+extern s32 D_800BCE88_models;
+extern s32 D_800BCF08_courseData;
+extern s32 D_800BCEC4_skyBuf;
+extern s16 D_800BCF02_course;
+extern s16 D_800BCFD0_loadedCourse;
+extern s16 D_800BCE68_player2Char;
+extern s16 D_800BCE48_player1Char;
+extern s16 D_800BCE7E_sameCharMode;
+extern s16 D_800BCFA6_replayReady;
+extern u16 D_800BCDDC_settingsToOptions[4];
+extern u16 D_800BCDE4_optionsToSettings[4];
+extern s16 D_800BCF98_courseRanks[3];
+extern u16 D_800BCFA0_record1Holders[3];
+extern u16 D_800BCFB0_record2Holders[3];
+extern u16 D_800BCFC4_record3Holders[3];
+extern s32 *D_800BCFD8_skfix;
+extern s32 *D_800BCF04_sndTables;
+extern s16 D_800BCE42_bgmBank;
+extern s16 D_800BCE38_seBank;
+extern s32 D_800BCE10_ot2Alloc;
+extern s16 D_800BCE0C_textTpage;
+extern u16 D_800BCE2E_textClut;
 
 extern s32 D_80140354 __attribute__((section(".data")));
 extern s32 D_8014038C __attribute__((section(".data")));
 extern s32 D_8014037C __attribute__((section(".data")));
 
-extern Pair8 D_80179C28[];
-extern u8 D_80179BD0[];
+extern Pair8 D_80179C28_padAct[];
+extern u8 D_80179BD0_padBufs[];
 extern u8 D_80179C2A[];
-extern DISPENV D_80179C58[];
-extern DRAWENV D_80179C80[];
-extern u8 D_8010044C[];
-extern u8 D_8010045C[];
-extern u8 D_80100468[];
-extern u8 D_80100474[];
+extern DISPENV D_80179C58_dispEnvs[];
+extern DRAWENV D_80179C80_drawEnvs[];
+extern u8 D_8010044C_skloadName[];
+extern u8 D_8010045C_sktimName[];
+extern u8 D_80100468_skfixName[];
+extern u8 D_80100474_sksndName[];
 extern PRIM14 D_80139B78[];
-extern Ent80 D_80141E30[];
-extern u8 D_801399F8[];
-extern XY D_80179D68[];
-extern XY D_80179C18[];
-extern XY D_80179C38[];
+extern Ent80 D_80141E30_racers[];
+extern u8 D_801399F8_saveSignature[];
+extern XY D_80179D68_record1Times[];
+extern XY D_80179C18_record2Times[];
+extern XY D_80179C38_record3Times[];
 extern s16 D_80139BB4[];
 
 s32 Ski_Main_801200C0(void) {
@@ -202,13 +202,13 @@ s32 Ski_Main_801200C0(void) {
     Ski_SeedRand_8011EF70();
     Ski_InitTimeDigitTables_801017A0();
     func_8012C4F8(0);
-    D_800BCFCA = 0;
-    D_800BCFA8 = func_8012C7A8(Ski_VSyncCallback_8011FDFC);
+    D_800BCFCA_vsyncFlags = 0;
+    D_800BCFA8_prevVSyncCallback = func_8012C7A8(Ski_VSyncCallback_8011FDFC);
     for (i = 0; i < 2; i++) {
-        ((s32 *)D_80179C28)[i * 2] = 0x4001;
-        ((s16 *)D_80179C28)[i * 4 + 2] = 0;
+        ((s32 *)D_80179C28_padAct)[i * 2] = 0x4001;
+        ((s16 *)D_80179C28_padAct)[i * 4 + 2] = 0;
     }
-    func_80137314(D_80179BD0, D_80179BD0 + 0x22);
+    func_80137314(D_80179BD0_padBufs, D_80179BD0_padBufs + 0x22);
     func_801352A0(0, D_80179C2A, 2);
     func_801352A0(0x10, D_80179C2A + 8, 2);
     func_80134E54();
@@ -217,13 +217,13 @@ s32 Ski_Main_801200C0(void) {
     D_800BCFCC = 0;
     Ski_InitStickDeadzone_8011E064(0x30, 0x7C);
     Ski_ClearVram_8011EB08();
-    func_80127EB8(&D_80179C58[0], 0, 0, 0x140, 0x100);
-    func_80127EB8(&D_80179C58[1], 0, 0x100, 0x140, 0x100);
-    func_80127DF8(&D_80179C80[0], 0, 0x100, 0x140, 0x100);
-    func_80127DF8(&D_80179C80[1], 0, 0, 0x140, 0x100);
-    D_80179C58[0].screen.y = D_80179C58[1].screen.y = 0x10;
-    D_80179C58[0].screen.h = D_80179C58[1].screen.h = 0x100;
-    p0 = Ski_LoadFile_8011E4E0(D_8010044C, 0);
+    func_80127EB8(&D_80179C58_dispEnvs[0], 0, 0, 0x140, 0x100);
+    func_80127EB8(&D_80179C58_dispEnvs[1], 0, 0x100, 0x140, 0x100);
+    func_80127DF8(&D_80179C80_drawEnvs[0], 0, 0x100, 0x140, 0x100);
+    func_80127DF8(&D_80179C80_drawEnvs[1], 0, 0, 0x140, 0x100);
+    D_80179C58_dispEnvs[0].screen.y = D_80179C58_dispEnvs[1].screen.y = 0x10;
+    D_80179C58_dispEnvs[0].screen.h = D_80179C58_dispEnvs[1].screen.h = 0x100;
+    p0 = Ski_LoadFile_8011E4E0(D_8010044C_skloadName, 0);
     Ski_LoadTim_8011EC00((u8 *)p0 + p0[0], 0x200, 0, 0x200, 0x1FE);
     Ski_LoadTim_8011EC00((u8 *)p0 + p0[1], 0x200, 0x100, 0x200, 0x1FF);
     func_801251F4(0);
@@ -233,7 +233,7 @@ s32 Ski_Main_801200C0(void) {
     func_80128148(&w.dm[2], 0, 0, 0x18, 0);
     for (i = 0; i < 2; i++) {
         func_8012C4F8(0);
-        func_80125858(&D_80179C80[i]);
+        func_80125858(&D_80179C80_drawEnvs[i]);
         func_8012578C(&w.dm[0]);
         func_8012578C(&D_80139B78[0]);
         func_8012578C(&w.dm[1]);
@@ -244,78 +244,78 @@ s32 Ski_Main_801200C0(void) {
         }
     }
     func_8012C4F8(0);
-    *(volatile s16 *)&D_800BCFAC = 0;
-    D_800BCFCA = 8;
+    *(volatile s16 *)&D_800BCFAC_vsyncCount = 0;
+    D_800BCFCA_vsyncFlags = 8;
     func_8012C4F8(0);
     i = 0;
     func_8012515C(1);
-    D_800BCED4 = 3;
+    D_800BCED4_options = 3;
     D_800BCF00 = 0;
-    D_800BCE88 = 0;
-    D_800BCF08 = 0;
-    D_800BCEC4 = 0;
+    D_800BCE88_models = 0;
+    D_800BCF08_courseData = 0;
+    D_800BCEC4_skyBuf = 0;
     D_80140354 = 0;
     D_8014038C = 0;
     D_8014037C = 0;
-    D_800BCF02 = 0;
-    D_800BCFD0 = -1;
-    D_800BCE68 = 0;
-    D_800BCE48 = 0;
-    D_800BCE7E = 0;
-    D_800BCFA6 = 0;
+    D_800BCF02_course = 0;
+    D_800BCFD0_loadedCourse = -1;
+    D_800BCE68_player2Char = 0;
+    D_800BCE48_player1Char = 0;
+    D_800BCE7E_sameCharMode = 0;
+    D_800BCFA6_replayReady = 0;
     Ski_ResetRecords_8012353C();
     for (; i < 5; i++) {
-        D_80141E30[i].id = i;
+        D_80141E30_racers[i].id = i;
     }
     s = (Save *)0x1F800002;
     sum = 0;
     i = *(u16 *)0x1F800000;
-    D_800BCED4 = D_800BCDDC[i & 3];
+    D_800BCED4_options = D_800BCDDC_settingsToOptions[i & 3];
     for (i = 0; i < 0x40;) {
         sum += ((u16 *)s)[i++];
     }
-    if (sum == 0 && func_80123A88(s, D_801399F8, 0xC) == 0) {
+    if (sum == 0 && func_80123A88(s, D_801399F8_saveSignature, 0xC) == 0) {
         for (i = 0; i < 3; i++) {
             Rec *rc = &s->rec[i];
-            D_800BCF98[i] = rc->w[0] >> 12;
-            D_80179D68[i].x = rc->w[0] & 0xFFF;
-            D_80179D68[i].y = rc->w[1] & 0xFFF;
-            D_800BCFA0[i] = (rc->w[1] >> 12) & 7;
-            D_80179C18[i].x = rc->w[2] & 0xFFF;
-            D_80179C18[i].y = rc->w[3] & 0xFFF;
-            D_800BCFB0[i] = (rc->w[3] >> 12) & 7;
-            D_80179C38[i].x = rc->w[4] & 0xFFF;
-            D_80179C38[i].y = rc->w[5] & 0xFFF;
-            D_800BCFC4[i] = (rc->w[5] >> 12) & 7;
+            D_800BCF98_courseRanks[i] = rc->w[0] >> 12;
+            D_80179D68_record1Times[i].x = rc->w[0] & 0xFFF;
+            D_80179D68_record1Times[i].y = rc->w[1] & 0xFFF;
+            D_800BCFA0_record1Holders[i] = (rc->w[1] >> 12) & 7;
+            D_80179C18_record2Times[i].x = rc->w[2] & 0xFFF;
+            D_80179C18_record2Times[i].y = rc->w[3] & 0xFFF;
+            D_800BCFB0_record2Holders[i] = (rc->w[3] >> 12) & 7;
+            D_80179C38_record3Times[i].x = rc->w[4] & 0xFFF;
+            D_80179C38_record3Times[i].y = rc->w[5] & 0xFFF;
+            D_800BCFC4_record3Holders[i] = (rc->w[5] >> 12) & 7;
         }
-        D_800BCED4 |= s->flags & 0x8080;
+        D_800BCED4_options |= s->flags & 0x8080;
         for (i = 0; i < 3; i++) {
-            if (D_800BCF98[i] >= 9) {
+            if (D_800BCF98_courseRanks[i] >= 9) {
                 break;
             }
         }
         if (i >= 3) {
-            D_800BCED4 |= 0xC000;
+            D_800BCED4_options |= 0xC000;
         }
         for (i = 0; i < 3; i++) {
-            if (D_800BCF98[i] > 0) {
+            if (D_800BCF98_courseRanks[i] > 0) {
                 break;
             }
         }
         if (i >= 3) {
-            D_800BCED4 |= 0x2000;
+            D_800BCED4_options |= 0x2000;
         }
-        if (D_800BCED4 & 0x4000) {
+        if (D_800BCED4_options & 0x4000) {
             for (i = 0; i < 3; i++) {
-                if (D_800BCF98[i] & 8) {
-                    D_800BCF98[i] = 4;
+                if (D_800BCF98_courseRanks[i] & 8) {
+                    D_800BCF98_courseRanks[i] = 4;
                 }
             }
         }
     } else {
-        D_800BCED4 &= ~0x80;
-        if (D_800BCED4 & 1) {
-            D_800BCED4 |= 0x80;
+        D_800BCED4_options &= ~0x80;
+        if (D_800BCED4_options & 1) {
+            D_800BCED4_options |= 0x80;
         }
     }
     Snd_Init_80132B98();
@@ -326,8 +326,8 @@ s32 Ski_Main_801200C0(void) {
     Snd_SetReverbDepth_801338CC(0, 0);
     Snd_SetReverbDelay_8013395C(0);
     Snd_SetReverbFeedback_80133A04(0);
-    D_800BCFCA |= 2;
-    p = Ski_LoadFile_8011E4E0(D_8010045C, 0);
+    D_800BCFCA_vsyncFlags |= 2;
+    p = Ski_LoadFile_8011E4E0(D_8010045C_sktimName, 0);
     for (i = 0; i < (p[0] >> 2) - 1; i++) {
         void *t = Ski_Decompress_8011E748((u8 *)p + p[i], 0);
         Ski_LoadTim_8011EC00(t, -1, -1, -1, -1);
@@ -335,34 +335,34 @@ s32 Ski_Main_801200C0(void) {
         Ski_Free_8011F244(t);
     }
     Ski_FreeIfSet_8011F198(p);
-    q = Ski_LoadFile_8011E4E0(D_80100468, 0);
-    D_800BCFD8 = q;
-    D_800BCE88 = (s32)q + q[0];
+    q = Ski_LoadFile_8011E4E0(D_80100468_skfixName, 0);
+    D_800BCFD8_skfix = q;
+    D_800BCE88_models = (s32)q + q[0];
     D_8014037C = (s32)q + q[1];
     D_8014038C = (s32)q + q[2];
     D_80140354 = (s32)q + q[3];
-    D_800BCF04 = (s32 *)((s32)q + q[4]);
-    p = Ski_LoadFile_8011E4E0(D_80100474, 0);
+    D_800BCF04_sndTables = (s32 *)((s32)q + q[4]);
+    p = Ski_LoadFile_8011E4E0(D_80100474_sksndName, 0);
     size = 0x1010;
-    while ((D_800BCE42 = Snd_OpenBank_80133230((u8 *)p + p[1], (u8 *)D_800BCF04 + D_800BCF04[1], size)) < 0) {
+    while ((D_800BCE42_bgmBank = Snd_OpenBank_80133230((u8 *)p + p[1], (u8 *)D_800BCF04_sndTables + D_800BCF04_sndTables[1], size)) < 0) {
     }
     while (Snd_IsDmaBusy_801333D8() != 0) {
     }
     size += p[2] - p[1];
-    while ((D_800BCE38 = Snd_OpenBank_80133230((u8 *)p + p[0], (u8 *)D_800BCF04 + D_800BCF04[0], size)) < 0) {
+    while ((D_800BCE38_seBank = Snd_OpenBank_80133230((u8 *)p + p[0], (u8 *)D_800BCF04_sndTables + D_800BCF04_sndTables[0], size)) < 0) {
     }
     while (Snd_IsDmaBusy_801333D8() != 0) {
     }
     Ski_FreeIfSet_8011F198(p);
     Snd_SetSEVoiceLimit_80133764(0x18);
-    Snd_SetBankSEVolume_80133E20(D_800BCE38, 0x7F);
+    Snd_SetBankSEVolume_80133E20(D_800BCE38_seBank, 0x7F);
     Ski_ApplySoundMode_8011F464();
     Ski_ResetBGM_8011F4E4();
-    if ((D_800BCE10 = Ski_Alloc_8011F054(0xB000)) == 0) {
+    if ((D_800BCE10_ot2Alloc = Ski_Alloc_8011F054(0xB000)) == 0) {
         Ski_Fatal_8011F598();
     }
-    D_800BCE0C = func_80127EF8(0, 0, 0x140, 0);
-    D_800BCE2E = 0x7818;
+    D_800BCE0C_textTpage = func_80127EF8(0, 0, 0x140, 0);
+    D_800BCE2E_textClut = 0x7818;
     w.rc0.x = 0x180;
     w.rc0.y = 0x1E0;
     w.rc0.w = 0x10;
@@ -491,13 +491,13 @@ s32 Ski_Main_801200C0(void) {
     }
     Ski_LoadCourse_8011FF38(-1, 0);
     func_8012C4F8(0);
-    D_800BCFCA &= ~8;
+    D_800BCFCA_vsyncFlags &= ~8;
     func_8012515C(0);
     Ski_ClearFrameBuffers_8011EB8C();
     Snd_SetReverbDepth_801338CC(0xF, 0xF);
     for (;;) {
-        if (D_800BCF08 != 0 && D_800BCFD0 >= 0) {
-            D_800BCF02 = D_800BCFD0 & 0xFF;
+        if (D_800BCF08_courseData != 0 && D_800BCFD0_loadedCourse >= 0) {
+            D_800BCF02_course = D_800BCFD0_loadedCourse & 0xFF;
         }
         r = Ski_RunMode_80121244(0);
         func_8012C4F8(0);
@@ -510,13 +510,13 @@ s32 Ski_Main_801200C0(void) {
         }
         if (t != 3) {
             a = 1;
-            D_800BCF02 = 0;
-            D_800BCE48 = 0;
+            D_800BCF02_course = 0;
+            D_800BCE48_player1Char = 0;
         } else {
             a = 2;
-            D_800BCF02 = 0;
-            D_800BCE48 = 0;
-            D_800BCE68 = t;
+            D_800BCF02_course = 0;
+            D_800BCE48_player1Char = 0;
+            D_800BCE68_player2Char = t;
         }
         Ski_RunMode_80121244(a);
         func_8012C4F8(0);
@@ -528,29 +528,29 @@ s32 Ski_Main_801200C0(void) {
     Ski_PlayBGM_8011E9FC(-1);
     func_8012C4F8(0x1E);
     Sound_StopAllSE_80134BE0(1);
-    D_800BCFCA = 0;
+    D_800BCFCA_vsyncFlags = 0;
     s = (Save *)0x1F800002;
-    Snd_CloseBank_801333FC(D_800BCE38);
-    Snd_CloseBank_801333FC(D_800BCE42);
+    Snd_CloseBank_801333FC(D_800BCE38_seBank);
+    Snd_CloseBank_801333FC(D_800BCE42_bgmBank);
     Snd_Shutdown_80132EC4();
     func_8012C4F8(0);
-    func_8012C7A8((void *)D_800BCFA8);
-    i = D_800BCDE4[D_800BCED4 & 3];
+    func_8012C7A8((void *)D_800BCFA8_prevVSyncCallback);
+    i = D_800BCDE4_optionsToSettings[D_800BCED4_options & 3];
     *(u16 *)0x1F800000 = i;
     for (i = 0; i < 0x40; i++) {
         ((u16 *)s)[i] = 0;
     }
-    func_80123B08(s, D_801399F8, 0xC);
-    s->flags = D_800BCED4 & 0xC080;
+    func_80123B08(s, D_801399F8_saveSignature, 0xC);
+    s->flags = D_800BCED4_options & 0xC080;
     for (i = 0; i < 3; i++) {
         Rec *rc = &s->rec[i];
-        rc->w[0] = D_80179D68[i].x & 0xFFF;
-        rc->w[1] = (D_80179D68[i].y & 0xFFF) | ((D_800BCFA0[i] & 7) << 12);
-        rc->w[2] = D_80179C18[i].x & 0xFFF;
-        rc->w[3] = (D_80179C18[i].y & 0xFFF) | ((D_800BCFB0[i] & 7) << 12);
-        rc->w[4] = D_80179C38[i].x & 0xFFF;
-        rc->w[5] = (D_80179C38[i].y & 0xFFF) | ((D_800BCFC4[i] & 7) << 12);
-        rc->w[0] |= (D_800BCF98[i] & 0xF) << 12;
+        rc->w[0] = D_80179D68_record1Times[i].x & 0xFFF;
+        rc->w[1] = (D_80179D68_record1Times[i].y & 0xFFF) | ((D_800BCFA0_record1Holders[i] & 7) << 12);
+        rc->w[2] = D_80179C18_record2Times[i].x & 0xFFF;
+        rc->w[3] = (D_80179C18_record2Times[i].y & 0xFFF) | ((D_800BCFB0_record2Holders[i] & 7) << 12);
+        rc->w[4] = D_80179C38_record3Times[i].x & 0xFFF;
+        rc->w[5] = (D_80179C38_record3Times[i].y & 0xFFF) | ((D_800BCFC4_record3Holders[i] & 7) << 12);
+        rc->w[0] |= (D_800BCF98_courseRanks[i] & 0xF) << 12;
         rc->w[6] = 0;
         rc->w[7] = 0;
     }

@@ -16,21 +16,21 @@ typedef struct {
 extern s32 D_800EC378;
 extern void Player_PushEffect_8006CEFC(s32 a0, s32 a1, s32 a2);
 
-void Player_SetPush_80066F4C(Arg0Struct *arg0, s32 arg1) {
+void Player_SetPush_80066F4C(Arg0Struct *dir, s32 timer) {
     u8 *v1;
     Struct1 *s1;
-    s32 temp_a2;
-    s32 temp_a0;
+    s32 dirXY;
+    s32 dirZ;
 
     v1 = (u8 *) &D_800EC378;
     v1 = v1 - 0xD8;
     s1 = (Struct1 *) v1;
 
-    temp_a2 = arg0->unk0;
-    temp_a0 = arg0->unk4;
-    s1->unkDE = arg1;
-    D_800EC378 = temp_a2;
-    s1->unkDC = temp_a0;
+    dirXY = dir->unk0;
+    dirZ = dir->unk4;
+    s1->unkDE = timer;
+    D_800EC378 = dirXY;
+    s1->unkDC = dirZ;
     s1->unkE0 |= 8;
-    Player_PushEffect_8006CEFC(temp_a0, arg1, temp_a2);
+    Player_PushEffect_8006CEFC(dirZ, timer, dirXY);
 }

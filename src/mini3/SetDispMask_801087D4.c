@@ -16,18 +16,18 @@ typedef struct {
     u8 disp[0x14];
 } GEnv;
 
-extern GEnv D_80116448;
-extern GpuCw *D_80116440;
-extern void (*D_80116444)(void *, s32);
-extern u8 D_8010035C[];
+extern GEnv D_80116448_gpuEnv;
+extern GpuCw *D_80116440_gpuJtbPtr;
+extern void (*D_80116444_gpuPrintf)(void *, s32);
+extern u8 D_8010035C_setDispMaskFmt[];
 extern void func_8010B4D4(void *, s32, s32);
 
 void SetDispMask_801087D4(s32 mask) {
-    if (D_80116448.debug >= 2) {
-        D_80116444(D_8010035C, mask);
+    if (D_80116448_gpuEnv.debug >= 2) {
+        D_80116444_gpuPrintf(D_8010035C_setDispMaskFmt, mask);
     }
     if (mask == 0) {
-        func_8010B4D4(D_80116448.disp, -1, 0x14);
+        func_8010B4D4(D_80116448_gpuEnv.disp, -1, 0x14);
     }
-    D_80116440->ctrl(mask ? 0x03000000 : 0x03000001);
+    D_80116440_gpuJtbPtr->ctrl(mask ? 0x03000000 : 0x03000001);
 }

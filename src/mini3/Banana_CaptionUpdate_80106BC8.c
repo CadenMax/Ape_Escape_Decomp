@@ -11,7 +11,7 @@ typedef struct {
     s8 unk2C60;
 } Obj;
 
-extern u16 D_80118CEC;
+extern u16 D_80118CEC_captionHighlightColor;
 extern void Banana_CaptionHighlight_80106A50(Obj *, u16);
 
 s32 Banana_CaptionUpdate_80106BC8(Obj *o) {
@@ -41,7 +41,7 @@ s32 Banana_CaptionUpdate_80106BC8(Obj *o) {
             o->unk2C5F = 0;
             return 0;
         }
-        Banana_CaptionHighlight_80106A50(o, D_80118CEC);
+        Banana_CaptionHighlight_80106A50(o, D_80118CEC_captionHighlightColor);
         break;
     }
     return 1;

@@ -107,12 +107,12 @@ extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
 extern void Room_BuildFadeTextures_8005E81C(Word8 *, s32, u32);
 extern void RCCar_Remove_8009954C(void);
 
-// Sets up room `level` (a room id) at entrance `arg1`: records its kind
+// Sets up room `level` (a room id) at `entrance`: records its kind
 // (D_800EC410_game+0x812A) and level number (+0x812C), walks the room file's sections,
 // restarts music when needed and runs the room initialisers (Monkeys_InitRoom,
 // pickups via Projectiles_Init_80084B30 / Items_SpawnRoom, ...). Game_Transition calls it for
 // reason 1 (enter a room) and 2.
-s32 Room_Enter_80031B80(s32 level, s32 arg1) {
+s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     Word8 buf;
     s32 *tbl;
     s32 *tbl2;
@@ -164,7 +164,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     D_800EC410_game.stageKind = Room_Kind_80010CA4(level);
     D_800EC410_game.level = Room_Level_80010CC0(level);
     D_800EC410_game.room = level;
-    D_800EC410_game.entrance = arg1;
+    D_800EC410_game.entrance = entrance;
     D_800EC410_game.playerMode = 0;
     D_800EC410_game.unk815A = 0;
     D_800EC410_game.unk82C0 = 0;

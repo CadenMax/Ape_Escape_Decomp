@@ -20,29 +20,29 @@ typedef struct {
 extern Game D_800EC410_game;
 extern s16 TiltPanel_UpdateBox_80092404(StructArg *, RoomObj *);
 
-s32 TiltPanel_Init_80092090(StructArg *arg0) {
-    RoomObj *ptr;
+s32 TiltPanel_Init_80092090(StructArg *panel) {
+    RoomObj *obj;
     SpawnEntry *slot;
 
-    ptr = &D_800EC410_game.roomObjs[arg0->unk4];
-    ptr->unk1C = -1;
-    ptr->baseX = ptr->x;
-    ptr->baseY = ptr->y;
-    ptr->baseZ = ptr->z;
-    ptr->unk32 = ptr->sizeX;
-    ptr->unk34 = ptr->sizeY;
-    ptr->unk36 = ptr->sizeZ;
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
-    arg0->unk16 = 0;
-    if ((arg0->unkA & 0xFF) != 0xFF) {
-        slot = D_800EC410_game.spawnEntries + (arg0->unkA & 0xFF);
-        slot->unk6 = arg0->unkE * 2;
+    obj = &D_800EC410_game.roomObjs[panel->unk4];
+    obj->unk1C = -1;
+    obj->baseX = obj->x;
+    obj->baseY = obj->y;
+    obj->baseZ = obj->z;
+    obj->unk32 = obj->sizeX;
+    obj->unk34 = obj->sizeY;
+    obj->unk36 = obj->sizeZ;
+    panel->unk2 = 0;
+    panel->unk6 = 0;
+    panel->unk16 = 0;
+    if ((panel->unkA & 0xFF) != 0xFF) {
+        slot = D_800EC410_game.spawnEntries + (panel->unkA & 0xFF);
+        slot->unk6 = panel->unkE * 2;
     }
-    if ((arg0->unkA >> 8) != 0xFF) {
-        slot = D_800EC410_game.spawnEntries + (arg0->unkA >> 8);
-        slot->unk6 = arg0->unkE * 2;
+    if ((panel->unkA >> 8) != 0xFF) {
+        slot = D_800EC410_game.spawnEntries + (panel->unkA >> 8);
+        slot->unk6 = panel->unkE * 2;
     }
-    ptr->shape = TiltPanel_UpdateBox_80092404(arg0, ptr);
+    obj->shape = TiltPanel_UpdateBox_80092404(panel, obj);
     return 0;
 }

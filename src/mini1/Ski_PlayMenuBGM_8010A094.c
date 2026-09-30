@@ -8,7 +8,7 @@ typedef struct {
     s16 h;
 } Rect;
 
-extern s16 D_800BCE3E;
+extern s16 D_800BCE3E_bgmIndex;
 extern void Ski_StopAllSE_8011F424(void);
 extern void func_8012C4F8(s32);
 extern void Ski_StartLoopSE_80112354(void);
@@ -20,7 +20,7 @@ extern void func_80125560(Rect *, s32, s32);
 extern void func_801251F4(s32);
 
 void Ski_PlayMenuBGM_8010A094(void) {
-    if (D_800BCE3E == 0) {
+    if (D_800BCE3E_bgmIndex == 0) {
         Ski_StopAllSE_8011F424();
         func_8012C4F8(0);
         Ski_StartLoopSE_80112354();

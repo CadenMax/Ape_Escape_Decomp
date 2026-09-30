@@ -58,7 +58,7 @@ static inline void setvol(s16 val, s16 ch) {
     o->unk4 = val;
 }
 
-void Snd_EvNoteOn_8009C85C(u8 arg0) {
+void Snd_EvNoteOn_8009C85C(u8 seq) {
     SndSeq *c;
     SndCtl *g;
     SndVoice *v;
@@ -74,10 +74,10 @@ void Snd_EvNoteOn_8009C85C(u8 arg0) {
     u8 *q;
 
     c = D_800F5B80_sndSeqs;
-    c += arg0;
+    c += seq;
     g = &D_800F7680_sndCtl;
     if (c->data2 == 0) {
-        Snd_EvNoteOff_8009E3BC(arg0);
+        Snd_EvNoteOff_8009E3BC(seq);
         return;
     }
     if (D_800B4EA0_sndChannel[3] != 0) {
@@ -114,7 +114,7 @@ void Snd_EvNoteOn_8009C85C(u8 arg0) {
             v->active = 1;
             v->note = c->data1;
             v->midiCh = c->status & 0xF;
-            v->seq = arg0;
+            v->seq = seq;
             v->age = g->voices;
             v->tone = i;
             v->vibPhase = 0;
@@ -164,8 +164,8 @@ void Snd_EvNoteOn_8009C85C(u8 arg0) {
                 t = D_800B4EB0_sndTone->unkD;
             }
             setvol(Snd_CalcPitch_8009E674(D_800B4EB0_sndTone->unk2, c->data1, (s8)D_800B4EB0_sndTone->unk3, D_800B4EA0_sndChannel[0xA], t), id);
-            l = Snd_CalcNoteVolume_8009E794(arg0, Snd_CalcPan_8009E864(0, 0), 0);
-            r = Snd_CalcNoteVolume_8009E794(arg0, Snd_CalcPan_8009E864(0, 0), 1);
+            l = Snd_CalcNoteVolume_8009E794(seq, Snd_CalcPan_8009E864(0, 0), 0);
+            r = Snd_CalcNoteVolume_8009E794(seq, Snd_CalcPan_8009E864(0, 0), 1);
             if (g->mono) {
                 l = r = Snd_MonoMix_800A1254(l, r);
             }
@@ -176,7 +176,7 @@ void Snd_EvNoteOn_8009C85C(u8 arg0) {
             o->unk6 = D_800B4EB0_sndTone->unk4 + D_800E1240_sndBanks[c->bank].unk8;
             o->unk8 = D_800B4EB0_sndTone->unk6;
             o->unkA = D_800B4EB0_sndTone->unk8;
-            Snd_SetKeyOnBit_8009E514(arg0, id);
+            Snd_SetKeyOnBit_8009E514(seq, id);
             if (D_800B4EB0_sndTone->unkF & 0x80) {
                 if (k < 0x10) {
                     g->reverbOnLo |= 1 << k;

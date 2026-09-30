@@ -1,13 +1,13 @@
 #include "ctx.h"
 
-extern u8 *D_800BCEC4;
-extern u8 *D_800BCF08;
+extern u8 *D_800BCEC4_skyBuf;
+extern u8 *D_800BCF08_courseData;
 extern u8 T_80100000[];
-extern s16 D_800BCEC0;
-extern s32 D_800BCE78;
-extern s32 D_800BCE70;
-extern s32 D_800BCE5C;
-extern s32 D_800BCEFC;
+extern s16 D_800BCEC0_raceFlags;
+extern s32 D_800BCE78_pad2Held;
+extern s32 D_800BCE70_pad1Held;
+extern s32 D_800BCE5C_padHeld;
+extern s32 D_800BCEFC_padPressed;
 extern s16 D_80179C2C[5];
 extern void Ski_PlayMenuBGM_8010A094(void);
 extern void Ski_Free_8011F0D4(u8 *);
@@ -31,21 +31,21 @@ void Ski_RefPagesScreen_80109DA0(void) {
     s32 prev;
 
     Ski_PlayMenuBGM_8010A094();
-    if (D_800BCEC4 != 0) {
-        Ski_Free_8011F0D4(D_800BCEC4);
-        D_800BCEC4 = 0;
+    if (D_800BCEC4_skyBuf != 0) {
+        Ski_Free_8011F0D4(D_800BCEC4_skyBuf);
+        D_800BCEC4_skyBuf = 0;
     }
-    if (D_800BCF08 != 0) {
-        Ski_FreeIfSet_8011F198(D_800BCF08);
-        D_800BCF08 = 0;
+    if (D_800BCF08_courseData != 0) {
+        Ski_FreeIfSet_8011F198(D_800BCF08_courseData);
+        D_800BCF08_courseData = 0;
     }
     m = Ski_LoadFile_8011E4E0(T_80100000, 0);
-    D_800BCEC0 = 0;
+    D_800BCEC0_raceFlags = 0;
     Ski_ResetOTs_80123760();
     sel = 0;
-    D_800BCE78 = -1;
-    D_800BCE70 = -1;
-    D_800BCE5C = -1;
+    D_800BCE78_pad2Held = -1;
+    D_800BCE70_pad1Held = -1;
+    D_800BCE5C_padHeld = -1;
     Ski_ShowRefPage_80109B60(m, 0);
     for (;;) {
         Ski_UpdatePads_8011F930();
@@ -54,23 +54,23 @@ void Ski_RefPagesScreen_80109DA0(void) {
         D_80179C2C[0] = 0;
         D_80179C2C[4] = 0;
         btn = Ski_ReadPadButtons_80123710(0) | Ski_ReadPadButtons_80123710(1);
-        prev = D_800BCE5C;
-        D_800BCE5C = btn;
-        D_800BCEFC = btn & ~prev;
+        prev = D_800BCE5C_padHeld;
+        D_800BCE5C_padHeld = btn;
+        D_800BCEFC_padPressed = btn & ~prev;
         old = sel;
-        if (D_800BCEFC & 0x8000) {
+        if (D_800BCEFC_padPressed & 0x8000) {
             sel--;
             if (sel < 0) {
                 sel = 3;
             }
         }
-        if (D_800BCEFC & 0x2000) {
+        if (D_800BCEFC_padPressed & 0x2000) {
             sel++;
             if (sel >= 4) {
                 sel = 0;
             }
         }
-        if (D_800BCEFC & 0x860) {
+        if (D_800BCEFC_padPressed & 0x860) {
             break;
         }
         if (old != sel) {

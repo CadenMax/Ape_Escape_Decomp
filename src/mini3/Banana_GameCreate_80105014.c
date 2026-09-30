@@ -13,7 +13,7 @@ typedef struct {
     u8 *unk85F0;
 } Obj;
 
-extern u8 D_80100174[];
+extern u8 D_80100174_gameVtable[];
 extern void Banana_BgCreate_80101E34(Obj *);
 extern void Banana_DancerCreate_801022EC(Sub250 *);
 extern void Banana_DebugTextCreate_8010709C(void *);
@@ -22,7 +22,7 @@ extern void Banana_CaptionCreate_801065F4(void *);
 Obj *Banana_GameCreate_80105014(Obj *obj) {
     Sub250 *p;
     s32 i;
-    obj->unk85F0 = D_80100174;
+    obj->unk85F0 = D_80100174_gameVtable;
     Banana_BgCreate_80101E34(obj);
     p = obj->unk234;
     for (i = 1; i != -1; i--) {

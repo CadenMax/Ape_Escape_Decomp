@@ -4,13 +4,13 @@
 extern SndSeq D_800F5B80_sndSeqs[];
 extern SndVoice D_800E08B0_sndVoices[];
 
-void Snd_EvEndOfTrack_8009EB8C(u8 arg0) {
+void Snd_EvEndOfTrack_8009EB8C(u8 seq) {
     SndSeq *p;
     SndVoice *q;
     s16 i;
 
     p = D_800F5B80_sndSeqs;
-    p += arg0;
+    p += seq;
     if (p->sePlaying != 0) {
         p->seDone = 1;
         p->wait = 0;
@@ -26,7 +26,7 @@ void Snd_EvEndOfTrack_8009EB8C(u8 arg0) {
     i = 0;
     do {
         q = &D_800E08B0_sndVoices[i];
-        if (q->seq == arg0 && q->isSE == 0) {
+        if (q->seq == seq && q->isSE == 0) {
             q->vibOn = 0;
             q->bend = 0x40;
         }

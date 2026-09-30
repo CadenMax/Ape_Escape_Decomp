@@ -10,57 +10,57 @@ extern s32 SlideDoor_Move_8008FBB0(RoomObj *, s16, s16);
 extern s32 Gimmick_ActorInBox_8008EC38(RoomObj *, s32, s16 *);
 extern void RoomObj_PlaySurfaceSE_8008EBC4(RoomObj *);
 
-s32 SlideDoor_Update_8008F9B4(SpawnEntry *arg0) {
-    RoomObj *e;
+s32 SlideDoor_Update_8008F9B4(SpawnEntry *e) {
+    RoomObj *obj;
 
-    e = &D_800EC410_game.roomObjs[arg0->roomObj];
-    switch (arg0->state) {
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    switch (e->state) {
     case 3:
-        if (Gimmick_ActorInBox_8008EC38(e, 2, &arg0->unkE) != 0) {
-            arg0->state = 5;
+        if (Gimmick_ActorInBox_8008EC38(obj, 2, &e->unkE) != 0) {
+            e->state = 5;
         }
         break;
     case 5:
-        arg0->unk6 += 0x20;
-        if (arg0->unk6 == 0x40) {
-            RoomObj_PlaySurfaceSE_8008EBC4(e);
+        e->unk6 += 0x20;
+        if (e->unk6 == 0x40) {
+            RoomObj_PlaySurfaceSE_8008EBC4(obj);
         }
-        if (arg0->unk6 > arg0->unk12) {
-            arg0->unk6 = arg0->unk12;
-            if (arg0->type == 1) {
-                arg0->state = 0;
+        if (e->unk6 > e->unk12) {
+            e->unk6 = e->unk12;
+            if (e->type == 1) {
+                e->state = 0;
             } else {
-                arg0->state = 1;
+                e->state = 1;
             }
-            if (e->model >= 0) {
-                D_800B4E24_roomModels[e->model].areaMask = 0;
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
         } else {
-            SlideDoor_Move_8008FBB0(e, arg0->unk8, 0x20);
+            SlideDoor_Move_8008FBB0(obj, e->unk8, 0x20);
         }
         break;
     case 0:
-        if (Gimmick_ActorInBox_8008EC38(e, 2, &arg0->unkE) == 0) {
-            arg0->state = 2;
-            if (e->model >= 0) {
-                D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
+        if (Gimmick_ActorInBox_8008EC38(obj, 2, &e->unkE) == 0) {
+            e->state = 2;
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
         }
         break;
     case 2:
-        arg0->unk6 -= 0x20;
-        if (arg0->unk6 == (arg0->unk12 / 32 - 2) * 32) {
-            RoomObj_PlaySurfaceSE_8008EBC4(e);
+        e->unk6 -= 0x20;
+        if (e->unk6 == (e->unk12 / 32 - 2) * 32) {
+            RoomObj_PlaySurfaceSE_8008EBC4(obj);
         }
-        if (arg0->unk6 < 0) {
-            arg0->unk6 = 0;
-            if (arg0->type == 1) {
-                arg0->state = 3;
+        if (e->unk6 < 0) {
+            e->unk6 = 0;
+            if (e->type == 1) {
+                e->state = 3;
             } else {
-                arg0->state = 4;
+                e->state = 4;
             }
         } else {
-            SlideDoor_Move_8008FBB0(e, arg0->unk8, -0x20);
+            SlideDoor_Move_8008FBB0(obj, e->unk8, -0x20);
         }
         break;
     case 1:

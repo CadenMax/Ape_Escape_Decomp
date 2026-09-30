@@ -45,19 +45,19 @@ extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, MainStruct *);
 extern void Model_ProjectVerts_80016A80(MainStruct *);
 
 void TimeNet_Draw_800990CC(void) {
-    SVECTOR sp10;
-    SVECTOR sp18;
+    SVECTOR pos;
+    SVECTOR rot;
     SVECTOR sp20;
     s32 x;
     s32 y;
     s32 z;
 
-    sp10 = D_800A6910;
+    pos = D_800A6910;
     func_8002FB20(&D_800F49D0);
     func_8002FB50(&D_800F49D0);
-    func_80031250(&sp10, &sp10, &sp20);
+    func_80031250(&pos, &pos, &sp20);
 
-    x = (D_800F5240 - sp10.vx) << 6;
+    x = (D_800F5240 - pos.vx) << 6;
     if (x < -0x1000) {
         x = -0x1000;
     } else if (x > 0x1000) {
@@ -65,7 +65,7 @@ void TimeNet_Draw_800990CC(void) {
     }
     D_800F51E0_gadgets.netSwing.vx = x;
 
-    y = (D_800F51E0_gadgets.netPos.vy - sp10.vy) << 6;
+    y = (D_800F51E0_gadgets.netPos.vy - pos.vy) << 6;
     y += 0x400;
     if (y < -0x1000) {
         y = -0x1000;
@@ -74,7 +74,7 @@ void TimeNet_Draw_800990CC(void) {
     }
     D_800F51E0_gadgets.netSwing.vy = y;
 
-    z = (D_800F51E0_gadgets.netPos.vz - sp10.vz) << 6;
+    z = (D_800F51E0_gadgets.netPos.vz - pos.vz) << 6;
     if (z < -0x1000) {
         z = -0x1000;
     } else if (z > 0x1000) {
@@ -82,14 +82,14 @@ void TimeNet_Draw_800990CC(void) {
     }
     D_800F51E0_gadgets.netSwing.vz = z;
 
-    D_800F51E0_gadgets.netPos.vx = sp10.vx;
-    D_800F51E0_gadgets.netPos.vy = sp10.vy;
-    D_800F51E0_gadgets.netPos.vz = sp10.vz;
+    D_800F51E0_gadgets.netPos.vx = pos.vx;
+    D_800F51E0_gadgets.netPos.vy = pos.vy;
+    D_800F51E0_gadgets.netPos.vz = pos.vz;
 
     D_800E0890_timeNetModel.unk14->unk20 = D_800E9D20_boneMats.unk1E0;
 
-    sp18 = D_800A6918;
-    func_8002FCE0(&sp18, &D_800E0890_timeNetModel.unk14->unk40);
+    rot = D_800A6918;
+    func_8002FCE0(&rot, &D_800E0890_timeNetModel.unk14->unk40);
 
     D_800E0890_timeNetModel.unk14->unk40.t[0] = 0x18;
     D_800E0890_timeNetModel.unk14->unk40.t[1] = 0xB8;

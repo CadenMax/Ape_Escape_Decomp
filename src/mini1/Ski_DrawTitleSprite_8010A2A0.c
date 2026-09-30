@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "sprt.h"
 
-extern u8 *D_800BCE6C;
-extern s16 D_800BCE98;
+extern u8 *D_800BCE6C_curOt;
+extern s16 D_800BCE98_bufIdx;
 extern Sprt D_80142BE0[];
 extern DrMode D_80142BC8[];
 extern u16 D_801404D0[];
@@ -14,9 +14,9 @@ extern void func_80128008(Sprt *, s32);
 void Ski_DrawTitleSprite_8010A2A0(void) {
     u8 *t;
 
-    t = D_800BCE6C + 0x10F8;
-    func_80127F58(t, &D_80142BE0[D_800BCE98]);
-    func_80127F58(t, &D_80142BC8[D_800BCE98]);
+    t = D_800BCE6C_curOt + 0x10F8;
+    func_80127F58(t, &D_80142BE0[D_800BCE98_bufIdx]);
+    func_80127F58(t, &D_80142BC8[D_800BCE98_bufIdx]);
 }
 
 void func_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {
@@ -43,6 +43,6 @@ void func_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {
         o->y0 = y;
         o->h = 0x20;
         o->clut = clut;
-        func_80127F58(D_800BCE6C + 0x10F8, o);
+        func_80127F58(D_800BCE6C_curOt + 0x10F8, o);
     }
 }

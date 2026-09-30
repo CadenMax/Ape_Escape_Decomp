@@ -3,13 +3,13 @@
 
 extern SndSeq D_800F5B80_sndSeqs[];
 
-void Snd_CtlNrpnLsb_8009FF94(s32 arg0) {
+void Snd_CtlNrpnLsb_8009FF94(s32 seq) {
     SndSeq *p;
     SndSeq *base;
 
     base = D_800F5B80_sndSeqs;
     p = base;
-    p += (arg0 & 0xFF);
+    p += (seq & 0xFF);
 
     switch (p->nrpnState) {
     case 0:

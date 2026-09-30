@@ -26,23 +26,23 @@ typedef struct {
     s16 unk3BC;
 } Obj;
 
-extern G D_80146380;
+extern G D_80146380_boxers;
 extern s16 D_80146BB0[];
-extern u8 *D_800BCE80;
+extern u8 *D_800BCE80_anims;
 
 void Boxing_ResetBoxerPositions_8010A298(void) {
-    D_80146380.unk6 = -0x80;
-    D_80146380.unk3A0 = 0;
-    D_80146380.unk2 = 0;
-    D_80146380.unk4 = 0;
-    D_80146380.unk8 = 0;
-    D_80146380.unkBC8 = 1;
-    D_80146380.unk82A = 0;
-    D_80146380.unk82C = 0;
-    if (D_80146380.unkBCA >= 0x14) {
-        D_80146380.unk82E = 0x78;
+    D_80146380_boxers.unk6 = -0x80;
+    D_80146380_boxers.unk3A0 = 0;
+    D_80146380_boxers.unk2 = 0;
+    D_80146380_boxers.unk4 = 0;
+    D_80146380_boxers.unk8 = 0;
+    D_80146380_boxers.unkBC8 = 1;
+    D_80146380_boxers.unk82A = 0;
+    D_80146380_boxers.unk82C = 0;
+    if (D_80146380_boxers.unkBCA >= 0x14) {
+        D_80146380_boxers.unk82E = 0x78;
     } else {
-        D_80146380.unk82E = 0x80;
+        D_80146380_boxers.unk82E = 0x80;
     }
     D_80146BB0[0] = 0x800;
 }
@@ -77,6 +77,6 @@ s32 func_8010A31C(Obj *o) {
         }
         v = *o->unk3B8++;
     }
-    o->unk3B0 = D_800BCE80 + ((s32 *)D_800BCE80)[v];
+    o->unk3B0 = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[v];
     return 0;
 }

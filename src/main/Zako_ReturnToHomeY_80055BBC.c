@@ -3,21 +3,21 @@
 
 extern int abs(int);
 
-s32 Zako_ReturnToHomeY_80055BBC(Zako *arg0, s16 arg1) {
+s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed) {
     s32 diff;
     s32 magnitude;
 
-    diff = (s16)(arg0->posY - arg0->homeY);
+    diff = (s16)(z->posY - z->homeY);
     magnitude = abs(diff);
-    if (arg1 >= magnitude) {
-        arg0->velY = 0;
-        arg0->posY = arg0->homeY;
+    if (speed >= magnitude) {
+        z->velY = 0;
+        z->posY = z->homeY;
         return 1;
     }
     if (diff > 0) {
-        arg0->velY = -arg1;
+        z->velY = -speed;
     } else {
-        arg0->velY = arg1;
+        z->velY = speed;
     }
     return 0;
 }

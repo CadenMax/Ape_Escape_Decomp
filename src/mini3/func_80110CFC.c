@@ -15,7 +15,7 @@ typedef struct {
     s32 unk30;
 } CdState;
 
-extern CdState D_80117A2C;
+extern CdState D_80117A2C_cdReadState;
 extern void CdDataSync_8010E41C(s32);
 extern void CdSyncCallback_8010DFB4(s32);
 extern void CdReadyCallback_8010DFC8(s32);
@@ -25,16 +25,16 @@ extern s32 CdControlF_8010E118(s32, s32);
 // Psy-Q LIBCD cdread.obj: restores the saved sync/ready/data callbacks and issues CdControlF(CdlPause); no named twin in main.
 void func_80110CFC(void) {
     CdState *p;
-    if (D_80117A2C.unk30 & 1) {
+    if (D_80117A2C_cdReadState.unk30 & 1) {
         CdDataSync_8010E41C(0);
     }
-    p = &D_80117A2C;
+    p = &D_80117A2C_cdReadState;
     p->unk14 = 0;
     do {
-        CdSyncCallback_8010DFB4(D_80117A2C.unk24);
-        CdReadyCallback_8010DFC8(D_80117A2C.unk28);
+        CdSyncCallback_8010DFB4(D_80117A2C_cdReadState.unk24);
+        CdReadyCallback_8010DFC8(D_80117A2C_cdReadState.unk28);
     } while (0);
-    if (D_80117A2C.unk30 & 1) {
+    if (D_80117A2C_cdReadState.unk30 & 1) {
         CdDataCallback_8010E3F8(p->unk2C);
     }
     CdControlF_8010E118(9, 0);

@@ -7,7 +7,7 @@ extern void CdReadCallback_80110F58(void *);
 extern void CdReadMode_80110F6C(s32);
 extern void func_8010B550(char *);
 extern void func_8010DE20(u32, s32);
-extern char D_80100818[];
+extern char D_80100818_cdInitFailedStr[];
 
 static void D_8010DDA4(u8 intr, u8 *result);
 static void D_8010DDCC(u8 intr, u8 *result);
@@ -20,7 +20,7 @@ s32 CdInit_8010DD20(void) {
 loop:
     if (CdReset_8010DE6C(1) != 1) {
         if (--i != -1) goto loop;
-        func_8010B550(D_80100818);
+        func_8010B550(D_80100818_cdInitFailedStr);
         return 0;
     }
     CdSyncCallback_8010DFB4(D_8010DDA4);

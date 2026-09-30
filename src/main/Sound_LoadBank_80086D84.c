@@ -49,14 +49,14 @@ extern void func_8002E540(s32);
 extern void Sound_OpenBGM_80087460(void);
 extern void Sound_StartBGM_80087534(void);
 
-// Transfers sound bank `arg0` from the buffer at 0x80154000 and records its
+// Transfers sound bank `bank` from the buffer at 0x80154000 and records its
 // handle (+0 for bank 1, +4 for bank 3 in D_800BF730_sound), then applies the
 // effects volume (+0x10).
-s32 Sound_LoadBank_80086D84(s32 arg0) {
+s32 Sound_LoadBank_80086D84(s32 bank) {
     s16 handle;
     Overlay *ov;
 
-    if (arg0 == 1) {
+    if (bank == 1) {
         handle = Snd_OpenBank_800A1B3C(0x80154000, 0x80100000, 0x1010);
         while (Snd_IsDmaBusy_800A1D88() != 0) {
         }
@@ -66,7 +66,7 @@ s32 Sound_LoadBank_80086D84(s32 arg0) {
         }
         return 0;
     }
-    if (arg0 == 3) {
+    if (bank == 3) {
         handle = Snd_OpenBank_800A1B3C(0x80154000, 0x80146000, 0x41810);
         while (Snd_IsDmaBusy_800A1D88() != 0) {
         }
@@ -78,7 +78,7 @@ s32 Sound_LoadBank_80086D84(s32 arg0) {
         }
         return 0;
     }
-    if (arg0 == 2) {
+    if (bank == 2) {
         Sound_StopAllSE_800A350C(1);
         func_8002E540(0);
         ov = (Overlay *)0x80146000;

@@ -31,7 +31,7 @@ extern u8 D_80155940[128][256];
 extern u8 D_80177E00[64][4];
 extern Col D_801386DC[];
 extern u32 D_800BCF50;
-extern u8 *D_800BCF08;
+extern u8 *D_800BCF08_courseData;
 extern u8 *D_800BCF44;
 extern u8 *D_800BCF5C;
 extern u8 *D_800BCF48;
@@ -46,10 +46,10 @@ extern u16 D_800BCF3A;
 extern u16 D_800BCF38;
 extern u16 D_800BCF64;
 extern s16 *D_800BCF3C;
-extern s16 D_80173DD0[];
-extern s16 D_80173DF0[];
-extern s16 D_80173DE0[];
-extern s16 D_80173DC0[];
+extern s16 D_80173DD0_gridX[];
+extern s16 D_80173DF0_gridZ[];
+extern s16 D_80173DE0_gridY[];
+extern s16 D_80173DC0_gridAngle[];
 extern s32 Ski_GetTerrainHeight_80117324(s32, s32);
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
 
@@ -86,7 +86,7 @@ void Ski_InitCourseData_8011A034(s16 idx) {
         d[1] = v;
         d[2] = v;
     }
-    h = D_800BCF08 + *(s32 *)D_800BCF08;
+    h = D_800BCF08_courseData + *(s32 *)D_800BCF08_courseData;
     D_800BCF44 = h + 4;
     D_800BCF5C = h;
     D_800BCF48 = h + 0x4004;
@@ -98,17 +98,17 @@ void Ski_InitCourseData_8011A034(s16 idx) {
         for (;;) {
         }
     }
-    q1 = (Hdr *)(D_800BCF08 + ((s32 *)D_800BCF08)[2]);
+    q1 = (Hdr *)(D_800BCF08_courseData + ((s32 *)D_800BCF08_courseData)[2]);
     D_800BCF70 = q1;
     D_800BCF40 = q1->unk20;
     D_800BCF42 = q1->unk22;
     D_800BCF4C = q1->unk24;
     D_800BCF4E = q1->unk26;
     for (i = 0; i < 5; i++) {
-        D_80173DD0[i] = ((Hdr *)((u8 *)D_800BCF70 + i * 4))->pt[0].x;
-        D_80173DF0[i] = ((Hdr *)((u8 *)D_800BCF70 + i * 4))->pt[0].y;
-        D_80173DE0[i] = Ski_GetTerrainHeight_80117324(D_80173DD0[i], D_80173DF0[i]) >> 10;
-        D_80173DC0[i] = -Ski_Atan2_8011DD7C(D_800BCF40 + D_800BCF4C / 2 - D_80173DD0[i], D_800BCF42 + D_800BCF4E / 2 - D_80173DF0[i]) + 0x800;
+        D_80173DD0_gridX[i] = ((Hdr *)((u8 *)D_800BCF70 + i * 4))->pt[0].x;
+        D_80173DF0_gridZ[i] = ((Hdr *)((u8 *)D_800BCF70 + i * 4))->pt[0].y;
+        D_80173DE0_gridY[i] = Ski_GetTerrainHeight_80117324(D_80173DD0_gridX[i], D_80173DF0_gridZ[i]) >> 10;
+        D_80173DC0_gridAngle[i] = -Ski_Atan2_8011DD7C(D_800BCF40 + D_800BCF4C / 2 - D_80173DD0_gridX[i], D_800BCF42 + D_800BCF4E / 2 - D_80173DF0_gridZ[i]) + 0x800;
     }
     q2 = D_800BCF70;
     D_800BCF6C = q2->unk6;

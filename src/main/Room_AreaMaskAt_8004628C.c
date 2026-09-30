@@ -18,7 +18,7 @@ typedef struct {
 
 extern Unk800B4DF0 D_800B4DF0_ground;
 
-s32 Room_AreaMaskAt_8004628C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 arg3) {
     s32 i;
     s32 result;
     s32 dx;
@@ -31,9 +31,9 @@ s32 Room_AreaMaskAt_8004628C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     count = D_800B4DF0_ground.count;
     p = D_800B4DF0_ground.items;
     for (i = 0; i < count; i++) {
-        dx = p->x - arg0;
-        dy = p->y - arg1;
-        dz = p->z - arg2;
+        dx = p->x - x;
+        dy = p->y - y;
+        dz = p->z - z;
         if (dx < 0) {
             dx = -dx;
         }

@@ -59,32 +59,32 @@ typedef struct {
     u8 pad[0x40];
 } DrawEnv;
 
-extern s32 D_800BCEC4;
-extern s32 D_800BCF08;
-extern s32 *D_800BCE54;
-extern s32 D_800BCE5C;
-extern u8 *D_800BCE6C;
-extern s16 D_800BCE98;
-extern s16 D_800BCEAE;
-extern s16 D_800BCE9C;
-extern s16 D_800BCED0;
+extern s32 D_800BCEC4_skyBuf;
+extern s32 D_800BCF08_courseData;
+extern s32 *D_800BCE54_courseSelectPack;
+extern s32 D_800BCE5C_padHeld;
+extern u8 *D_800BCE6C_curOt;
+extern s16 D_800BCE98_bufIdx;
+extern s16 D_800BCEAE_timTpage;
+extern s16 D_800BCE9C_timClut;
+extern s16 D_800BCED0_rightStickY;
 extern s16 D_800BCED2;
-extern s16 D_800BCED6;
-extern s16 D_800BCEA0;
-extern u16 D_800BCE2E;
-extern s32 D_800BCEFC;
-extern s16 D_800BCF02;
+extern s16 D_800BCED6_propTextCount;
+extern s16 D_800BCEA0_textGlyphCount;
+extern u16 D_800BCE2E_textClut;
+extern s32 D_800BCEFC_padPressed;
+extern s16 D_800BCF02_course;
 extern u16 D_801384B4[];
 extern s16 D_801404D0[];
 extern MATRIX D_80142C08;
-extern DrawEnv D_80179C80[];
+extern DrawEnv D_80179C80_drawEnvs[];
 extern u8 D_8015F228[][12];
-extern Spr8 D_80140D30[][0x80];
-extern u8 D_80139904[];
-extern u8 D_80139914[];
-extern u8 D_80179C18[][4];
-extern u8 D_80179C38[][4];
-extern u8 D_80179D68[][4];
+extern Spr8 D_80140D30_textGlyphs[][0x80];
+extern u8 D_80139904_recordTimeStr[];
+extern u8 D_80139914_fastestLapStr[];
+extern u8 D_80179C18_record2Times[][4];
+extern u8 D_80179C38_record3Times[][4];
+extern u8 D_80179D68_record1Times[][4];
 
 extern void Ski_PlayMenuBGM_8010A094();
 extern void Ski_Free_8011F0D4(s32);
@@ -143,13 +143,13 @@ static inline void drawicon(Spr *s, s16 x, s16 y, s16 m) {
     s16 k = D_801404D0[m] & 7;
     if (k < 3) {
         setspr(s, x, y, 0x28, 0x20, k * 0x28 + 0x80, 0xC0, k + 0x78E0);
-        func_80127F58(D_800BCE6C + 0x10F8, s);
+        func_80127F58(D_800BCE6C_curOt + 0x10F8, s);
     }
 }
 
 static inline void puttext(s16 x, s16 y, u8 *s, u16 clut) {
     s16 x0 = x;
-    u8 *ot = D_800BCE6C + 0x10F8;
+    u8 *ot = D_800BCE6C_curOt + 0x10F8;
     s16 t;
     s16 n;
     Spr8 *p;
@@ -165,18 +165,18 @@ static inline void puttext(s16 x, s16 y, u8 *s, u16 clut) {
                 y += 8;
             }
             if (c >= 0x10) {
-                clut = D_800BCE2E + c - 0x10;
+                clut = D_800BCE2E_textClut + c - 0x10;
             }
             continue;
         }
         if (c != ' ') {
-            n = D_800BCEA0;
+            n = D_800BCEA0_textGlyphCount;
             t = c - 0x20;
             if (n >= 0x80) {
                 break;
             }
-            D_800BCEA0++;
-            p = &D_80140D30[D_800BCE98][n];
+            D_800BCEA0_textGlyphCount++;
+            p = &D_80140D30_textGlyphs[D_800BCE98_bufIdx][n];
             p->u = (t & 0xF) * 8;
             p->clut = clut;
             p->x = x;
@@ -235,31 +235,31 @@ s16 Ski_CourseSelect_8010560C(u16 arg0) {
     u8 *w;
     PolyG4 *pg;
 
-    cur = D_800BCF02;
+    cur = D_800BCF02_course;
     Ski_PlayMenuBGM_8010A094();
-    if (D_800BCEC4 != 0) {
-        Ski_Free_8011F0D4(D_800BCEC4);
-        D_800BCEC4 = 0;
+    if (D_800BCEC4_skyBuf != 0) {
+        Ski_Free_8011F0D4(D_800BCEC4_skyBuf);
+        D_800BCEC4_skyBuf = 0;
     }
-    if (D_800BCF08 != 0) {
-        Ski_FreeIfSet_8011F198(D_800BCF08);
-        D_800BCF08 = 0;
+    if (D_800BCF08_courseData != 0) {
+        Ski_FreeIfSet_8011F198(D_800BCF08_courseData);
+        D_800BCF08_courseData = 0;
     }
-    for (i = (*D_800BCE54 >> 2) - 2; i > 0; i--) {
-        p = (s32 *)((u8 *)D_800BCE54 + D_800BCE54[i]);
+    for (i = (*D_800BCE54_courseSelectPack >> 2) - 2; i > 0; i--) {
+        p = (s32 *)((u8 *)D_800BCE54_courseSelectPack + D_800BCE54_courseSelectPack[i]);
         if (*p > 0x5480) {
             Ski_Fatal_8011F598();
         }
         p = (s32 *)Ski_Decompress_8011E748(p, 0);
         Ski_LoadTim_8011EC00((s32)p, -1, -1, -1, -1);
         if (i - 1 < 3) {
-            ma[i - 1] = D_800BCEAE;
-            mb[i - 1] = D_800BCE9C;
+            ma[i - 1] = D_800BCEAE_timTpage;
+            mb[i - 1] = D_800BCE9C_timClut;
         }
         func_801251F4(0);
         Ski_Free_8011F244((s32)p);
     }
-    model = (s32 *)Ski_Decompress_8011E748((s32 *)((u8 *)D_800BCE54 + *D_800BCE54), 0);
+    model = (s32 *)Ski_Decompress_8011E748((s32 *)((u8 *)D_800BCE54_courseSelectPack + *D_800BCE54_courseSelectPack), 0);
     buf0 = Ski_Alloc_8011F054(0x9C04);
     if (buf0 == 0) {
         Ski_Fatal_8011F598();
@@ -308,64 +308,64 @@ s16 Ski_CourseSelect_8010560C(u16 arg0) {
     func_8012515C(1);
     Ski_ResetOTs_80123760();
     rot.vx = rot.vy = rot.vz = 0;
-    D_800BCE5C = -1;
+    D_800BCE5C_padHeld = -1;
     for (;;) {
         Ski_UpdatePads_8011F930();
         Ski_StartFrame_8011FADC(1);
         Ski_DrawMenuBackground_80105118();
-        func_80127F58(D_800BCE6C + 4, &sa[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 4, &tb[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 4, &mc[D_800BCE98]);
+        func_80127F58(D_800BCE6C_curOt + 4, &sa[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 4, &tb[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 4, &mc[D_800BCE98_bufIdx]);
         v = abs(scroll) - 8;
         if (v <= 0) {
-            sd[D_800BCE98].x = 0xCC;
-            sd[D_800BCE98].y = 0x50;
-            se[D_800BCE98].x = 0xCF;
-            se[D_800BCE98].y = 0x53;
-            sf[D_800BCE98].x = 0x104;
-            sf[D_800BCE98].y = 0x84;
-            sg[D_800BCE98].x = 0x107;
-            sg[D_800BCE98].y = 0x87;
-            sh[D_800BCE98].x = 0x104;
-            sh[D_800BCE98].y = 0x92;
-            si[D_800BCE98].x = 0x107;
-            si[D_800BCE98].y = 0x95;
-            sj[D_800BCE98].x = 0xCC;
-            sj[D_800BCE98].y = 0x68;
-            sk[D_800BCE98].x = 0xD1;
-            sk[D_800BCE98].y = 0x6D;
+            sd[D_800BCE98_bufIdx].x = 0xCC;
+            sd[D_800BCE98_bufIdx].y = 0x50;
+            se[D_800BCE98_bufIdx].x = 0xCF;
+            se[D_800BCE98_bufIdx].y = 0x53;
+            sf[D_800BCE98_bufIdx].x = 0x104;
+            sf[D_800BCE98_bufIdx].y = 0x84;
+            sg[D_800BCE98_bufIdx].x = 0x107;
+            sg[D_800BCE98_bufIdx].y = 0x87;
+            sh[D_800BCE98_bufIdx].x = 0x104;
+            sh[D_800BCE98_bufIdx].y = 0x92;
+            si[D_800BCE98_bufIdx].x = 0x107;
+            si[D_800BCE98_bufIdx].y = 0x95;
+            sj[D_800BCE98_bufIdx].x = 0xCC;
+            sj[D_800BCE98_bufIdx].y = 0x68;
+            sk[D_800BCE98_bufIdx].x = 0xD1;
+            sk[D_800BCE98_bufIdx].y = 0x6D;
         } else {
             d = v / 3;
-            sd[D_800BCE98].x = d + 0xCC;
-            sd[D_800BCE98].y = d + 0x50;
-            se[D_800BCE98].x = 0xCF - d;
-            se[D_800BCE98].y = 0x53 - d;
-            sf[D_800BCE98].x = d + 0x104;
-            sf[D_800BCE98].y = d + 0x84;
-            sg[D_800BCE98].x = 0x107 - d;
-            sg[D_800BCE98].y = 0x87 - d;
-            sh[D_800BCE98].x = d + 0x104;
-            sh[D_800BCE98].y = d + 0x92;
-            si[D_800BCE98].x = 0x107 - d;
-            si[D_800BCE98].y = 0x95 - d;
-            sj[D_800BCE98].x = d + 0xCC;
-            sj[D_800BCE98].y = d + 0x68;
-            sk[D_800BCE98].x = 0xD1 - v / 2;
-            sk[D_800BCE98].y = 0x6D - v / 2;
+            sd[D_800BCE98_bufIdx].x = d + 0xCC;
+            sd[D_800BCE98_bufIdx].y = d + 0x50;
+            se[D_800BCE98_bufIdx].x = 0xCF - d;
+            se[D_800BCE98_bufIdx].y = 0x53 - d;
+            sf[D_800BCE98_bufIdx].x = d + 0x104;
+            sf[D_800BCE98_bufIdx].y = d + 0x84;
+            sg[D_800BCE98_bufIdx].x = 0x107 - d;
+            sg[D_800BCE98_bufIdx].y = 0x87 - d;
+            sh[D_800BCE98_bufIdx].x = d + 0x104;
+            sh[D_800BCE98_bufIdx].y = d + 0x92;
+            si[D_800BCE98_bufIdx].x = 0x107 - d;
+            si[D_800BCE98_bufIdx].y = 0x95 - d;
+            sj[D_800BCE98_bufIdx].x = d + 0xCC;
+            sj[D_800BCE98_bufIdx].y = d + 0x68;
+            sk[D_800BCE98_bufIdx].x = 0xD1 - v / 2;
+            sk[D_800BCE98_bufIdx].y = 0x6D - v / 2;
         }
-        sd[D_800BCE98].v = se[D_800BCE98].v = cur * 12 + 0xB8;
-        sf[D_800BCE98].v = sg[D_800BCE98].v = cur * 12 + 0xB8;
-        sh[D_800BCE98].v = si[D_800BCE98].v = cur < 2 ? 0xB8 : 0xC4;
-        sj[D_800BCE98].v = sk[D_800BCE98].v = (cur << 4) - 0x30;
-        func_80127F58(D_800BCE6C + 4, &sd[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 4, &se[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 4, &sf[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 4, &sg[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 4, &sh[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 4, &si[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 4, &sj[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 4, &sk[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 4, &mm[D_800BCE98]);
+        sd[D_800BCE98_bufIdx].v = se[D_800BCE98_bufIdx].v = cur * 12 + 0xB8;
+        sf[D_800BCE98_bufIdx].v = sg[D_800BCE98_bufIdx].v = cur * 12 + 0xB8;
+        sh[D_800BCE98_bufIdx].v = si[D_800BCE98_bufIdx].v = cur < 2 ? 0xB8 : 0xC4;
+        sj[D_800BCE98_bufIdx].v = sk[D_800BCE98_bufIdx].v = (cur << 4) - 0x30;
+        func_80127F58(D_800BCE6C_curOt + 4, &sd[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 4, &se[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 4, &sf[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 4, &sg[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 4, &sh[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 4, &si[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 4, &sj[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 4, &sk[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 4, &mm[D_800BCE98_bufIdx]);
         rot.vy += 8;
         if (scroll >= 0) {
             h2 = D_801384B4[scroll];
@@ -387,10 +387,10 @@ s16 Ski_CourseSelect_8010560C(u16 arg0) {
                     x = 0x100;
                 }
                 ya[j] -= (s16)t;
-                func_80127DF8(&env, 0x18, ((D_800BCE98 ^ 1) << 8) + (s16)t, 0xA0, x - (s16)t);
+                func_80127DF8(&env, 0x18, ((D_800BCE98_bufIdx ^ 1) << 8) + (s16)t, 0xA0, x - (s16)t);
                 env.isbg = 0;
-                func_80126040(&pb[D_800BCE98][j], &env);
-                pg = &pc[D_800BCE98][j];
+                func_80126040(&pb[D_800BCE98_bufIdx][j], &env);
+                pg = &pc[D_800BCE98_bufIdx][j];
                 pg->len[3] = 8;
                 pg->rgbc0 = 0x38000000;
                 pg->rgb1 = 0x400000;
@@ -412,7 +412,7 @@ s16 Ski_CourseSelect_8010560C(u16 arg0) {
         D_80142C08.t[1] = 0;
         D_80142C08.t[0] = 0;
         D_80142C08.t[2] = 0x800;
-        if (D_800BCE98 != 0) {
+        if (D_800BCE98_bufIdx != 0) {
             buf = buf0 + 0x4E00;
         }
 
@@ -422,15 +422,15 @@ s16 Ski_CourseSelect_8010560C(u16 arg0) {
         func_801289E8(&D_80142C08);
         func_80128A28(0x1C0);
         func_80128A08(0x50, ya[0] + 0x3C);
-        w = wb[D_800BCE98][0];
+        w = wb[D_800BCE98_bufIdx][0];
         m = (cur + idx + 2) % 3;
         func_80125618(w, 0x100);
         r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), buf, ma[m], mb[m]);
-        func_80127F98(D_800BCE6C + 0x1070, w, w + 0x3FC);
-        func_80127F58(D_800BCE6C + 0x1070, &pc[D_800BCE98][0]);
-        func_80127F58(D_800BCE6C + 0x1070, &pb[D_800BCE98][0]);
+        func_80127F98(D_800BCE6C_curOt + 0x1070, w, w + 0x3FC);
+        func_80127F58(D_800BCE6C_curOt + 0x1070, &pc[D_800BCE98_bufIdx][0]);
+        func_80127F58(D_800BCE6C_curOt + 0x1070, &pb[D_800BCE98_bufIdx][0]);
         if (arg0 & 1) {
-            drawicon(&sl[0][D_800BCE98], 0x1C, yb[0] + 0x4C, m);
+            drawicon(&sl[0][D_800BCE98_bufIdx], 0x1C, yb[0] + 0x4C, m);
         }
 
         if (timer != 0) {
@@ -440,22 +440,22 @@ s16 Ski_CourseSelect_8010560C(u16 arg0) {
             }
             rot.vx = i * 0x30 + 0x200;
         } else {
-            rot.vx = 0x200 - (D_800BCED0 + D_800BCED2) * 2;
+            rot.vx = 0x200 - (D_800BCED0_rightStickY + D_800BCED2) * 2;
         }
         func_80128CD8(&rot, &D_80142C08);
         func_801289B8(&D_80142C08);
         func_801289E8(&D_80142C08);
         func_80128A28(0x1C0);
         func_80128A08(0x50, ya[1] + 0x3C);
-        w = wb[D_800BCE98][1];
+        w = wb[D_800BCE98_bufIdx][1];
         m = (cur + idx + 3) % 3;
         func_80125618(w, 0x100);
         r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), r, ma[m], mb[m]);
-        func_80127F98(D_800BCE6C + 0x106C, w, w + 0x3FC);
-        func_80127F58(D_800BCE6C + 0x106C, &pc[D_800BCE98][1]);
-        func_80127F58(D_800BCE6C + 0x106C, &pb[D_800BCE98][1]);
+        func_80127F98(D_800BCE6C_curOt + 0x106C, w, w + 0x3FC);
+        func_80127F58(D_800BCE6C_curOt + 0x106C, &pc[D_800BCE98_bufIdx][1]);
+        func_80127F58(D_800BCE6C_curOt + 0x106C, &pb[D_800BCE98_bufIdx][1]);
         if (arg0 & 1) {
-            drawicon(&sl[1][D_800BCE98], 0x1C, yb[1] + 0x4C, m);
+            drawicon(&sl[1][D_800BCE98_bufIdx], 0x1C, yb[1] + 0x4C, m);
         }
 
         rot.vx = 0x200;
@@ -464,47 +464,47 @@ s16 Ski_CourseSelect_8010560C(u16 arg0) {
         func_801289E8(&D_80142C08);
         func_80128A28(0x1C0);
         func_80128A08(0x50, ya[2] + 0x3C);
-        w = wb[D_800BCE98][2];
+        w = wb[D_800BCE98_bufIdx][2];
         m = (cur + idx + 4) % 3;
         func_80125618(w, 0x100);
         r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), r, ma[m], mb[m]);
-        func_80127F98(D_800BCE6C + 0x1068, w, w + 0x3FC);
-        func_80127F58(D_800BCE6C + 0x1068, &pc[D_800BCE98][2]);
-        func_80127F58(D_800BCE6C + 0x1068, &pb[D_800BCE98][2]);
+        func_80127F98(D_800BCE6C_curOt + 0x1068, w, w + 0x3FC);
+        func_80127F58(D_800BCE6C_curOt + 0x1068, &pc[D_800BCE98_bufIdx][2]);
+        func_80127F58(D_800BCE6C_curOt + 0x1068, &pb[D_800BCE98_bufIdx][2]);
         if (arg0 & 1) {
-            drawicon(&sl[2][D_800BCE98], 0x1C, yb[2] + 0x4C, m);
+            drawicon(&sl[2][D_800BCE98_bufIdx], 0x1C, yb[2] + 0x4C, m);
         }
-        func_80126040(&pa[D_800BCE98], &D_80179C80[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 0x1074, &pa[D_800BCE98]);
-        func_80127F58(D_800BCE6C + 0x10F8, &mn[D_800BCE98]);
+        func_80126040(&pa[D_800BCE98_bufIdx], &D_80179C80_drawEnvs[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 0x1074, &pa[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 0x10F8, &mn[D_800BCE98_bufIdx]);
         if (r - buf >= 0x4E00) {
             Ski_Fatal_8011F598();
         }
-        D_800BCED6 = 0;
-        D_800BCEA0 = 0;
+        D_800BCED6_propTextCount = 0;
+        D_800BCEA0_textGlyphCount = 0;
         if (arg0 & 1) {
-            puttext(0xD0, 0xC4, D_80139904, D_800BCE2E);
-            puttext(0xD8, 0xCC, Ski_FormatTime_8010198C(D_80179C38[cur]), D_800BCE2E);
-            puttext(0xD0, 0xDC, D_80139914, D_800BCE2E);
-            puttext(0xD8, 0xE4, Ski_FormatTime_8010198C(D_80179D68[cur]), D_800BCE2E);
-            if (Ski_CompareTime_8011ED9C(D_80179D68[cur], D_80179C18[cur]) > 0) {
-                puttext(0xD8, 0xEC, Ski_FormatTime_8010198C(D_80179C18[cur]), D_800BCE2E + 5);
+            puttext(0xD0, 0xC4, D_80139904_recordTimeStr, D_800BCE2E_textClut);
+            puttext(0xD8, 0xCC, Ski_FormatTime_8010198C(D_80179C38_record3Times[cur]), D_800BCE2E_textClut);
+            puttext(0xD0, 0xDC, D_80139914_fastestLapStr, D_800BCE2E_textClut);
+            puttext(0xD8, 0xE4, Ski_FormatTime_8010198C(D_80179D68_record1Times[cur]), D_800BCE2E_textClut);
+            if (Ski_CompareTime_8011ED9C(D_80179D68_record1Times[cur], D_80179C18_record2Times[cur]) > 0) {
+                puttext(0xD8, 0xEC, Ski_FormatTime_8010198C(D_80179C18_record2Times[cur]), D_800BCE2E_textClut + 5);
             }
         }
-        func_80127F58(D_800BCE6C + 0x10F8, D_8015F228[D_800BCE98]);
+        func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228[D_800BCE98_bufIdx]);
         if (timer == 0) {
-            if (D_800BCEFC & 0x860) {
+            if (D_800BCEFC_padPressed & 0x860) {
                 timer = 1;
                 Ski_PlaySE_8011F2E0(0);
             }
-            if (D_800BCEFC & 0x1000) {
+            if (D_800BCEFC_padPressed & 0x1000) {
                 if (--cur < 0) {
                     cur = 2;
                 }
                 scroll = -0x10;
                 Ski_PlaySE_8011F2E0(1);
             }
-            if (D_800BCEFC & 0x4000) {
+            if (D_800BCEFC_padPressed & 0x4000) {
                 if (++cur >= 3) {
                     cur = 0;
                 }
@@ -531,7 +531,7 @@ s16 Ski_CourseSelect_8010560C(u16 arg0) {
     Ski_Free_8011F0D4(buf0);
     Ski_Free_8011F244((s32)model);
     if (cur >= 0) {
-        D_800BCF02 = cur;
+        D_800BCF02_course = cur;
     }
     return cur;
 }

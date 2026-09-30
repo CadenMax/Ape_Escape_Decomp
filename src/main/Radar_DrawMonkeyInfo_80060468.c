@@ -38,7 +38,7 @@ extern s32 Font_StringWidth_800822C4(char *);
 extern void Radar_DrawStatPips_80060244(s32, s32);
 extern void Radar_DrawFrame_80060354(s32, s32, s32, s32);
 
-void Radar_DrawMonkeyInfo_80060468(Actor *arg0) {
+void Radar_DrawMonkeyInfo_80060468(Actor *a) {
     Rec *r;
     Prim *p;
     u32 *ot;
@@ -49,11 +49,11 @@ void Radar_DrawMonkeyInfo_80060468(Actor *arg0) {
     s32 h;
     s32 t;
 
-    if (arg0 == 0) {
+    if (a == 0) {
         return;
     }
     func_80082310(0);
-    r = &D_800B4DB0_monParams[arg0->unk7C];
+    r = &D_800B4DB0_monParams[a->unk7C];
     Font_DrawString_8008231C(D_800B02F4, 0x38, 0x18, 2);
     Font_DrawString_8008231C(r->unk5E, 0x20, 0x30, 2);
     n = r->unk1C / 1000;

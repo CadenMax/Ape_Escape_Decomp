@@ -20,8 +20,8 @@ extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void ZakoAI_Type3A_80055194(Zako *o) {
-    Vec8 sp10;
-    Vec8 sp18;
+    Vec8 pos;
+    Vec8 v;
     void (*fn)(s32, s32, s32);
 
     if (!((o->flags.w >> 3) & 1)) {
@@ -53,12 +53,12 @@ void ZakoAI_Type3A_80055194(Zako *o) {
         }
         fn((s16)o->posX, (s16)o->posY, (s16)o->posZ);
         Zako_Defeat_80051F3C(o);
-        func_800A3820(&sp18, 0, 8);
-        sp18.vx = o->posX;
-        sp18.vy = o->posY - 0x40;
-        sp18.vz = o->posZ;
-        sp10 = sp18;
-        Items_Drop_80083B78(2, &sp10, 2, 0);
+        func_800A3820(&v, 0, 8);
+        v.vx = o->posX;
+        v.vy = o->posY - 0x40;
+        v.vz = o->posZ;
+        pos = v;
+        Items_Drop_80083B78(2, &pos, 2, 0);
         Obj_PlaySE_80055424(o, 0x69);
         Obj_PlaySE_80055424(o, 0x7A);
     }

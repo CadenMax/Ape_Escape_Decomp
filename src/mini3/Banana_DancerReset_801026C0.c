@@ -26,14 +26,14 @@ typedef struct {
     u8 unk249;
 } Obj;
 
-extern u8 D_80118CC8;
+extern u8 D_80118CC8_bobFrame;
 
 void Banana_DancerReset_801026C0(Obj *obj) {
     s32 i;
 
     obj->unk248 = 0;
     obj->unk249 = 0;
-    D_80118CC8 = 0;
+    D_80118CC8_bobFrame = 0;
     obj->unk243 = 0;
     obj->unk245 = 0;
     obj->unk247 = 0;

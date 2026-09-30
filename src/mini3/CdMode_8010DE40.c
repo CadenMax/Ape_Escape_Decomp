@@ -1,12 +1,12 @@
 #include "ctx.h"
 
-extern u8 D_80117710;
-extern u8 D_80117711;
+extern u8 D_80117710_cdMode;
+extern u8 D_80117711_cdLastCom;
 
 u8 CdMode_8010DE40(void) {
-    return D_80117710;
+    return D_80117710_cdMode;
 }
 
 u8 func_8010DE50(void) {
-    return D_80117711;
+    return D_80117711_cdLastCom;
 }

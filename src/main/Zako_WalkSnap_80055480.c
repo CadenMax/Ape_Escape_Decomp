@@ -3,15 +3,15 @@
 
 extern s16 Zako_GetGroundY_80056C78(Zako *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void Zako_WalkSnap_80055480(Zako *arg0) {
-    s16 temp;
+void Zako_WalkSnap_80055480(Zako *z) {
+    s16 groundY;
 
-    temp = Zako_GetGroundY_80056C78(arg0, arg0->velX, 0, arg0->velZ);
-    if (temp >= (arg0->posY - 0x40)) {
-        arg0->posX += arg0->velX;
-        arg0->posZ += arg0->velZ;
+    groundY = Zako_GetGroundY_80056C78(z, z->velX, 0, z->velZ);
+    if (groundY >= (z->posY - 0x40)) {
+        z->posX += z->velX;
+        z->posZ += z->velZ;
     } else {
-        arg0->flags.w &= ~0x100;
+        z->flags.w &= ~0x100;
     }
-    arg0->posY = temp;
+    z->posY = groundY;
 }

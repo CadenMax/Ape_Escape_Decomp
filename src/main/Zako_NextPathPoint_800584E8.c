@@ -1,32 +1,32 @@
 #include "ctx.h"
 #include "zako.h"
 
-void Zako_NextPathPoint_800584E8(Zako *arg0, s8 arg1) {
-    u32 temp_v1;
-    u8 temp_v0;
+void Zako_NextPathPoint_800584E8(Zako *z, s8 pingPong) {
+    u32 flags;
+    u8 idx;
 
-    if (arg1 == 0) {
-        if ((arg0->flags.w >> 6) & 1) {
-            arg0->pathIdx = ((arg0->pathIdx + arg0->pathLen) - 1) % (s32) arg0->pathLen;
+    if (pingPong == 0) {
+        if ((z->flags.w >> 6) & 1) {
+            z->pathIdx = ((z->pathIdx + z->pathLen) - 1) % (s32) z->pathLen;
         } else {
-            arg0->pathIdx = (arg0->pathIdx + 1) % (s32) arg0->pathLen;
+            z->pathIdx = (z->pathIdx + 1) % (s32) z->pathLen;
         }
         return;
     }
-    temp_v1 = arg0->flags.w;
-    if ((temp_v1 >> 6) & 1) {
-        temp_v0 = arg0->pathIdx;
-        if (temp_v0 == 0) {
-            arg0->flags.w = temp_v1 & ~0x40;
-            arg0->pathIdx = 1;
+    flags = z->flags.w;
+    if ((flags >> 6) & 1) {
+        idx = z->pathIdx;
+        if (idx == 0) {
+            z->flags.w = flags & ~0x40;
+            z->pathIdx = 1;
             return;
         }
-        arg0->pathIdx = temp_v0 - 1;
+        z->pathIdx = idx - 1;
         return;
     }
-    arg0->pathIdx++;
-    if (arg0->pathIdx == arg0->pathLen) {
-        arg0->flags.w |= 0x40;
-        arg0->pathIdx = (u8) arg0->pathLen - 2;
+    z->pathIdx++;
+    if (z->pathIdx == z->pathLen) {
+        z->flags.w |= 0x40;
+        z->pathIdx = (u8) z->pathLen - 2;
     }
 }

@@ -20,8 +20,8 @@ typedef struct {
     u32 code[15];
 } DrEnv;
 
-extern s16 D_8011644C;
-extern s16 D_8011644E;
+extern s16 D_8011644C_vramWidth;
+extern s16 D_8011644E_vramHeight;
 extern u32 func_80109C1C(s16, s16);
 extern u32 func_80109CB4(s16, s16);
 extern u32 func_80109D4C(s16, s16);
@@ -48,8 +48,8 @@ void func_8010998C(u8 *d, DrawEnv *env) {
         r.y = env->clip.y;
         r.w = env->clip.w;
         r.h = env->clip.h;
-        r.w = LIMIT(r.w, D_8011644C);
-        r.h = LIMIT(r.h, D_8011644E);
+        r.w = LIMIT(r.w, D_8011644C_vramWidth);
+        r.h = LIMIT(r.h, D_8011644E_vramHeight);
         if ((r.x & 0x3F) || (r.w & 0x3F)) {
             r.x -= env->ofs[0];
             r.y -= env->ofs[1];

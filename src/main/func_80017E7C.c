@@ -22,15 +22,15 @@ typedef struct {
 extern void Model_EmitPrims_800180D8(void *arg0, s32 arg1, MATRIX *arg2);
 
 // Like RoomModel_Draw's non-animated path: lights header +0xE vertex colours into the scratchpad with emit mode 0, then Model_EmitPrims. Callers: Effect_UpdateDebris, bns.0B0000.
-void func_80017E7C(void *arg0, MATRIX *mtx, Model *model) {
+void func_80017E7C(void *ot, MATRIX *mtx, Model *model) {
     Scratch *scr;
     u32 *src;
     u32 *dst;
     s32 i;
     s32 n;
-    s32 tmp;
+    s32 prims;
 
-    tmp = model->unk8;
+    prims = model->unk8;
     scr = (Scratch *)0x1F800000;
     scr->unk3F4 = 0;
     scr->unk3C6 = 0;
@@ -45,5 +45,5 @@ void func_80017E7C(void *arg0, MATRIX *mtx, Model *model) {
         gte_cc();
         gte_strgb(&dst[i]);
     }
-    Model_EmitPrims_800180D8(arg0, tmp, mtx);
+    Model_EmitPrims_800180D8(ot, prims, mtx);
 }

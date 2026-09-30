@@ -3,11 +3,11 @@
 extern u8 D_800DFD30_levelStatus[];
 extern u8 D_800DFD48;
 
-// Clear status of level `arg0` (D_800DFD30_levelStatus): 2 shows "All Clear" in the
+// Clear status of `level` (D_800DFD30_levelStatus): 2 shows "All Clear" in the
 // level select; the six Specter Land levels (0x18..0x1D) share one byte.
-u8 Save_LevelStatus_80096660(s32 arg0) {
-    if ((u32)(arg0 - 0x18) < 6) {
+u8 Save_LevelStatus_80096660(s32 level) {
+    if ((u32)(level - 0x18) < 6) {
         return D_800DFD48;
     }
-    return D_800DFD30_levelStatus[arg0];
+    return D_800DFD30_levelStatus[level];
 }

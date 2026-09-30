@@ -42,15 +42,15 @@ typedef struct {
     /* 0x0E */ u16 unkE;
 } Entry;
 
-extern s16 D_8015DA08[];
-extern s16 D_80144E60[];
-extern s16 D_80144E70[];
-extern u8 *D_80155920[];
+extern s16 D_8015DA08_messageTimers[];
+extern s16 D_80144E60_messageX[];
+extern s16 D_80144E70_messageY[];
+extern u8 *D_80155920_messageText[];
 extern Entry D_8013832C[];
 extern StructA D_80141D30;
 extern StructB D_80140518;
 
-extern s16 D_801558C0[];
+extern s16 D_801558C0_messagePrio[];
 extern u8 D_80137F24[];
 extern u8 D_80138024[];
 extern void func_80128098(StructA *);
@@ -76,10 +76,10 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 prio) {
         return;
     }
     for (; slot < 8; slot += 2) {
-        if (D_8015DA08[slot] == 0) {
+        if (D_8015DA08_messageTimers[slot] == 0) {
             break;
         }
-        if (prio != 0 && D_801558C0[slot] == prio) {
+        if (prio != 0 && D_801558C0_messagePrio[slot] == prio) {
             break;
         }
     }
@@ -88,18 +88,18 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 prio) {
     }
     if (time == 0) {
         for (; slot < 6; slot += 2) {
-            D_8015DA08[slot] = D_8015DA08[slot + 2];
-            D_80144E60[slot] = D_80144E60[slot + 2];
-            D_80144E70[slot] = D_80144E70[slot + 2];
-            D_80155920[slot] = D_80155920[slot + 2];
+            D_8015DA08_messageTimers[slot] = D_8015DA08_messageTimers[slot + 2];
+            D_80144E60_messageX[slot] = D_80144E60_messageX[slot + 2];
+            D_80144E70_messageY[slot] = D_80144E70_messageY[slot + 2];
+            D_80155920_messageText[slot] = D_80155920_messageText[slot + 2];
         }
-        D_8015DA08[slot] = 0;
+        D_8015DA08_messageTimers[slot] = 0;
         return;
     }
     if (msg[0] == 0x1F) {
         e = &D_8013832C[msg[1]];
-        D_80144E60[slot] = e->unk0;
-        D_80144E70[slot] = e->unk2;
+        D_80144E60_messageX[slot] = e->unk0;
+        D_80144E70_messageY[slot] = e->unk2;
         if (slot == 0) {
             t0 = e->unk0;
             t2 = e->unk2;
@@ -155,10 +155,10 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 prio) {
                 i++;
             } while (msg[i] != 0);
         }
-        D_80144E60[slot] = 0xA0 - w / 2;
-        D_80144E70[slot] = 0x70 - flag * 4;
+        D_80144E60_messageX[slot] = 0xA0 - w / 2;
+        D_80144E70_messageY[slot] = 0x70 - flag * 4;
     }
-    D_80155920[slot] = msg;
-    D_801558C0[slot] = prio;
-    D_8015DA08[slot] = time;
+    D_80155920_messageText[slot] = msg;
+    D_801558C0_messagePrio[slot] = prio;
+    D_8015DA08_messageTimers[slot] = time;
 }

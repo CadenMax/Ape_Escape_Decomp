@@ -12,9 +12,9 @@ typedef struct Struct8017E4C0 {
     s32 unk8;
 } Struct8017E4C0;
 
-extern SndSeq D_8017EBB8[];
-extern Struct8017E4C0 D_8017E4C0[];
-extern Struct8017EBB0 *D_8017EBB0;
+extern SndSeq D_8017EBB8_sndSeqs[];
+extern Struct8017E4C0 D_8017E4C0_sndBanks[];
+extern Struct8017EBB0 *D_8017EBB0_sndBankHeader;
 
 void Snd_PlaySeq_801342A0(s16 arg0) {
     SndSeq *p;
@@ -22,13 +22,13 @@ void Snd_PlaySeq_801342A0(s16 arg0) {
     u8 t;
     s32 v;
 
-    p = D_8017EBB8;
+    p = D_8017EBB8_sndSeqs;
     p += arg0;
-    q = D_8017E4C0[p->bank].unk4;
-    D_8017EBB0 = q;
+    q = D_8017E4C0_sndBanks[p->bank].unk4;
+    D_8017EBB0_sndBankHeader = q;
     t = p->loaded;
     if (t == 1 && q->unk10 != -1) {
-        v = D_8017E4C0[p->bank].unk0;
+        v = D_8017E4C0_sndBanks[p->bank].unk0;
         if (v == t) {
             p->playing = v;
             p->paused = 0;

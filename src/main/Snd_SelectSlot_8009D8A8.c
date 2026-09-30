@@ -14,14 +14,14 @@ extern u8 *D_800E1928[];
 extern u8 *D_800E1920[];
 extern u8 *D_800E1918[];
 extern u8 *D_800E191C[];
-Hdr *Snd_SelectSlot_8009D8A8(u32 arg0) {
+Hdr *Snd_SelectSlot_8009D8A8(u32 seq) {
     SndSeq *p;
     E1240 *e;
     Hdr *h;
     s32 *q;
 
     p = D_800F5B80_sndSeqs;
-    p += arg0 & 0xFF;
+    p += seq & 0xFF;
     e = D_800E1240_sndBanks;
     h = e[p->bank].unk4;
     D_800F7688_sndBank[0] = h;

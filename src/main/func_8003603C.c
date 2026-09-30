@@ -10,14 +10,14 @@ extern void Monkey_FindEdge_8003B8A0(s16, s16, s16 *);
 
 // // Starts action 9 (edge flag 4): turnSteps = 0, avoidNode = nodeHistory[1], faces one of 8 directions from the edge parameter; posY += 0xC8 when leaving 0x1A/0x35 with climbDir 2 (down).
 void func_8003603C(void) {
-    s16 sp10;
+    s16 edgeDir;
 
     D_800B4DC8_curMonkey->turnSteps = 0;
     D_800B4DC8_curMonkey->avoidNode = D_800B4DC8_curMonkey->nodeHistory[1];
-    Monkey_FindEdge_8003B8A0(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0], &sp10);
+    Monkey_FindEdge_8003B8A0(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0], &edgeDir);
     if ((((D_800B4DC8_curMonkey->action == 0x1A) && (func_80033A0C() == 0)) || (D_800B4DC8_curMonkey->action == 0x35)) && (D_800B4DC8_curMonkey->climbDir == 2)) {
         D_800B4DC8_curMonkey->posY += 0xC8;
     }
     Monkey_SetAction_80033240(9);
-    Monkey_SetDir8_80036BF0(sp10);
+    Monkey_SetDir8_80036BF0(edgeDir);
 }
