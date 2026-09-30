@@ -1,0 +1,24 @@
+#include "ctx.h"
+#include "zako.h"
+
+// the two attach points at 0x74/0x78 (Zako unk74/unk78)
+typedef struct AttachPoints {
+    SVECTOR *p[2];
+} AttachPoints;
+
+void ZakoAI_Type50_FollowParent_8013F56C(Zako *actor, Zako *parent)
+{
+    int side = actor->unk8F;
+    SVECTOR *position = ((AttachPoints *)&parent->unk74)->p[side];
+    int x = (parent->dir.vz * 95) >> 11;
+    int z = -((parent->dir.vx * 95) >> 11);
+
+    if (side) {
+        actor->posX = position->vx - x;
+        actor->posZ = position->vz - z;
+    } else {
+        actor->posX = position->vx + x;
+        actor->posZ = position->vz + z;
+    }
+    actor->posY = position->vy + 300;
+}

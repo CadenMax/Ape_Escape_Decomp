@@ -1,0 +1,69 @@
+#include "ctx.h"
+#include "zako.h"
+
+typedef struct AnimEntry {
+    u16 unk0;
+    u16 unk2;
+} AnimEntry;
+
+extern Zako D_800E6A20_zako[];
+
+extern void ZakoAI_Type30_CopyMountPose_8013EE80(Zako *, Zako *);
+extern void ZakoAI_Type30_DrawMarker_8013EE34(Zako *);
+extern s32 func_80057160(Zako *, s32, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
+extern s32 Zako_SpawnType_80056BE4(s32, s32, s32);
+extern void ZakoAI_Type4F_PlaceAtThrower_8013E934(s32, Zako *);
+extern void Obj_PlaySE_80055424(Zako *, s32);
+
+void ZakoAI_Type30_Update_8013EED0(Zako *e) {
+    Zako *other;
+
+    other = &D_800E6A20_zako[e->unkCA];
+    if (!(((u32) e->flags.w >> 3) & 1)) {
+        e->unkA0 = 0x32;
+        e->turnSpeed = 0x5B;
+        ZakoAI_Type30_CopyMountPose_8013EE80(e, other);
+        e->flags.w |= 0x2000;
+        e->unk74 = func_80057160(e, 0x12, -1);
+        e->unk78 = func_80057160(e, 6, 0x45);
+        e->state = 1;
+        e->anim = 4;
+        e->animFrame = ((AnimEntry *)e->animTable)[4].unk0;
+        e->flags.w |= 8;
+    }
+    ZakoAI_Type30_CopyMountPose_8013EE80(e, other);
+    ZakoAI_Type30_DrawMarker_8013EE34(e);
+    if (other->life == 0) {
+        Zako_Kill_80051EB8(e, 0);
+    }
+    switch (e->state) {
+    case 1:
+        if (e->anim != other->anim + 4) {
+            e->anim = other->anim + 4;
+            e->animFrame = ((AnimEntry *)e->animTable)[e->anim].unk0;
+        }
+        if (other->animFrame == 0) {
+            if (Zako_SeesPlayer_800567D8(e, 0x5A, 0xB50, 0x600) != 0) {
+                ZakoAI_Type4F_PlaceAtThrower_8013E934(Zako_SpawnType_80056BE4(0x4F, 0, e->slot), e);
+                e->state = 2;
+                e->anim = 9;
+                e->animFrame = ((AnimEntry *)e->animTable)[e->anim].unk0;
+                Obj_PlaySE_80055424(e, 0x53);
+            }
+        }
+        break;
+    case 2:
+        if (other->state != 1) {
+            e->state = 1;
+        } else if (e->animFrame >= ((AnimEntry *)e->animTable)[e->anim].unk2) {
+            e->state = other->state;
+        } else {
+            break;
+        }
+        e->anim = other->anim + 4;
+        e->animFrame = other->animFrame + ((AnimEntry *)e->animTable)[4].unk0;
+        break;
+    }
+}

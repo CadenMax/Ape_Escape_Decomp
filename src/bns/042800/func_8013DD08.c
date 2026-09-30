@@ -5,6 +5,7 @@
 extern Game D_800EC410;
 extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 
+// // Room 0x10 gimmick init (table 0x8013E8C0, update func_8013DDD8): box mode 1; unk8 == 0 -> state 0, colFlags 0, kind axis bits cleared; else colFlags = unkA, kind axis 0x400 (unkA & 0xE) or 0x500, Gimmick_Trigger(unkC), state 2.
 s32 func_8013DD08(SpawnEntry *arg0) {
     RoomObj *e;
     u16 tmp;
