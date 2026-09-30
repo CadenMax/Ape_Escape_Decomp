@@ -29,6 +29,11 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
 
     hit = Zako_PopHitResult_8005830C(z, 0);
     switch (hit) {
+    // Hit result 0xA: stop, take a life (SE 0x4E at 0) and play the smash (anim 6, chunks,
+    // Camera_Shake(2)). Probably the T-Rex hitting its head on the rocks: its letter (PAL .bin 0x2AB590 /
+    // 0x2AB5E4) says to run to the rocks and that if he hits his head hard enough he might drop that
+    // monkey. At life 0 ZakoAI_Type04_Update sets status 1, and MonkeyAct_InPlace_8003DC9C tests
+    // Zako_GetStatusBySpawn == 1.
     case 0xA:
         z->velZ = 0;
         z->velY = 0;

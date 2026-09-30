@@ -34,7 +34,7 @@ typedef struct {
     u8 pad85DD[3];
     u8 unk85E0;
     u8 unk85E1[2];
-    u8 unk85E3[2];
+    u8 match[2];
     u8 pad85E5[7];
     Rec *unk85EC;
 } Obj;
@@ -68,36 +68,36 @@ void Banana_GameCheckStep_80106090(Obj *o) {
         if (o->unk85E1[i] == 1) {
             continue;
         }
-        o->unk85E3[i] = 0;
+        o->match[i] = 0;
         s = &o->sub;
         e = &s->ent[i];
         e2 = e;
         if (e->v2 == o->unk85EC[o->unk85DC].s[i].a) {
-            o->unk85E3[i] = 1;
+            o->match[i] = 1;
         }
         if (e->v1 == 1) {
-            o->unk85E3[i] |= 2;
+            o->match[i] |= 2;
         }
         switch (e2->v0) {
         case 1:
             break;
         case 2:
             if (o->unk85EC[o->unk85DC].s[i].b == 2) {
-                o->unk85E3[i] |= 4;
+                o->match[i] |= 4;
             }
             break;
         case 3:
             if (o->unk85EC[o->unk85DC].s[i].b == 3) {
-                o->unk85E3[i] |= 4;
+                o->match[i] |= 4;
             }
             break;
         case 4:
             if (o->unk85EC[o->unk85DC].s[i].b == 1) {
-                o->unk85E3[i] |= 4;
+                o->match[i] |= 4;
             }
             break;
         }
-        if (o->unk85E3[i] == 7) {
+        if (o->match[i] == 7) {
             o->unk85E1[i] = 1;
         }
     }

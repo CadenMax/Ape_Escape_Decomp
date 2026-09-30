@@ -37,7 +37,7 @@ typedef struct Player {
     SVECTOR up;                 // 0x68 up vector: (0, 0x1000, 0) at spawn, else the ground normal (-slopeX, 0x200, -slopeZ) normalised and blended per state; second vector of Matrix_FromDirUp
     s32 stateFlags;         // 0x70
     SVECTOR targetDir;          // 0x74 direction dir turns toward (Vec_TurnTowardXZ, 0x155 per step) in turn mode 7 and while climbing; set from the stick by the aim / jump-off actions
-    s32 swimPitch;              // 0x7C swim pitch angle: steps by 0x20 toward the stick's up/down target; 0 on entering water
+    s32 swimPitch;              // 0x7C swim pitch angle: steps by 0x20 toward a target (Player_Update_800607E0): 0x300 while L3 is held, -0x300 with R1/R2 and no left stick, 0 with neither, else leftMag * 6 - 0x300; 0 on entering water. The help text: dive by pushing the left stick in (PAL .bin 0x29FD88 / 0x2A9A0A)
     SVECTOR swimDir;            // 0x80 3D swim direction (dir pitched by swimPitch): the velocity in swim states and the model facing in states 0x46/0x47/0x4C
     u16 blendFrame;             // 0x88 second frame blended with animFrame by animFrac (animFrame + 1, or the Time Net aim pose)
     u16 animFrac;               // 0x8A sub-frame position 0..0xFFF: animSpeed accumulates here and carries into animFrame; also the blend weight toward blendFrame

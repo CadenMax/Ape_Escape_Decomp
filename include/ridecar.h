@@ -8,9 +8,10 @@
 // SpecterLand_RideInit_8013FC00 clears it and SpecterLand_RideReadMarkers_801409E8 fills
 // the marker fields. Two fields have absolute aliases, which stay as they are:
 // D_800E7948 = offY, D_800E7958 = pitch. Not related to the RC car (include/rccar.h).
-// Probably the ride the game's help text calls the "Terror Coaster" (PAL .bin 0x2A5967): its letter says to
-// jump with the jump button or crash (0x2A59B0), and here a jump press while riding makes the car hop; the
-// letter's room is not pinned. Evidence: docs/specter-land.md.
+// The ride the game's help text calls the "Terror Coaster" (PAL .bin 0x2A5967): its letter (message 27) is
+// the MessageObj of room 0x48, the ride's first room (Gimmick_RideTrip boarding). The letter says to jump off
+// with the jump button or crash (0x2A59A3 / 0x2A59D3); here a jump press while riding makes the car hop, and
+// SpecterLand_RideFall_801408CC ends in Game_Transition(0xA). Evidence: docs/specter-land.md.
 typedef struct RideCar {
     s32 offX;               // 0x00 x offset from the path node (RideUpdate adds the low 16 bits)
     s32 offZ;               // 0x04 z offset

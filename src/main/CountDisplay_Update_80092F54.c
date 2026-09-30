@@ -18,6 +18,9 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
 
+// Of the unk8 models starting at model unkC, rebinds the first spawnEntries[unkA].count from table unkE. In room
+// 0x14 entry 5 reads CaughtTrigger entry 4, with 3 models from 0x54 (table 0x61): probably the lamps of that room's
+// letter (message 25, the number of monkeys written on the lamp).
 s32 CountDisplay_Update_80092F54(Arg80092F54 *self) {
     s16 idx;
     s32 count;

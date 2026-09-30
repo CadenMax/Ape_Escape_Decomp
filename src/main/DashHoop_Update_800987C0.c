@@ -47,7 +47,7 @@ extern MATRIX D_800F47F0_poseMats[];
 extern u16 D_800EC2FE_playerState;
 extern Player D_800EC2A0_player;
 
-extern void func_80098EAC(void);
+extern void DashHoop_Draw_80098EAC(void);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern s32 Gadget_CanUse_8007CAA8(s32);
@@ -109,7 +109,7 @@ void DashHoop_Update_800987C0(void) {
 
     sc = (Scr *)0x1F800000;
     if (D_800EC410_game.freezeFlags & 1) {
-        func_80098EAC();
+        DashHoop_Draw_80098EAC();
         return;
     }
     if (D_800EC410_game.unk815A == 0xB || D_800EC388_playerCookies == 0) {
@@ -168,7 +168,7 @@ void DashHoop_Update_800987C0(void) {
             break;
         default:
             Gadget_SetShown_8007CD6C(1);
-            func_80098EAC();
+            DashHoop_Draw_80098EAC();
             break;
         }
         break;
@@ -213,7 +213,7 @@ void DashHoop_Update_800987C0(void) {
             break;
         default:
             Gadget_SetShown_8007CD6C(1);
-            func_80098EAC();
+            DashHoop_Draw_80098EAC();
             break;
         }
         e = D_800F51E0_gadgets.u.dashHoop.charge;

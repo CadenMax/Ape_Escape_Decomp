@@ -137,7 +137,7 @@ s32 Briefing_Screen_801375B4(void) {
     D_800EC410_game.db[0].draw.g0 = 0;
     D_800EC410_game.db[1].draw.b0 = 8;
     D_800EC410_game.db[0].draw.b0 = 8;
-    D_800EC410_game.unk8154 = -1;
+    D_800EC410_game.ultraTime = -1;
     if (D_800EC410_game.gameMode == 0x12) {
         a = Room_Level_80010CC0(D_800EC410_game.room);
         r = TimeAttack_RankTimes_80097F40(a);
@@ -147,7 +147,7 @@ s32 Briefing_Screen_801375B4(void) {
         if (v != -1) {
             if (r->unk4 >= v) {
                 D_800EC410_game.nextRankTime = -1;
-                D_800EC410_game.unk8154 = r->unk6;
+                D_800EC410_game.ultraTime = r->unk6;
             } else if (r->unk2 >= v) {
                 D_800EC410_game.nextRankTime = r->unk4;
             } else if (r->unk0 >= v) {

@@ -15,13 +15,13 @@ typedef struct {
     u8 unk85D4;
     s8 unk85D5;
     u8 pad85D6[0x85DA - 0x85D6];
-    u16 unk85DA;
+    u16 loop;
     u8 pad85DC[0x85DF - 0x85DC];
     u8 unk85DF;
     u8 pad85E0[0x85E6 - 0x85E0];
-    s16 unk85E6;
+    s16 sum;
     u8 pad85E8[2];
-    u8 unk85EA;
+    u8 level;
 } Obj;
 
 typedef struct {

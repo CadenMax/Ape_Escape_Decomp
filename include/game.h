@@ -106,8 +106,8 @@ typedef struct Game {
     u16 pad8146;
     s32 stageClock;                 // 0x8148 PAL frames (Hud_DrawTime)
     s32 bestTime;                   // 0x814C for the current level
-    s32 nextRankTime;           // 0x8150 Time Attack: the next rank time to beat (TimeAttack_RankTimes entry), -1 outside mode 0x12 or once every rank is beaten
-    s32 unk8154;                // 0x8154 Time Attack: the rank table's fourth time (+6), set only when every rank is beaten; else -1. Shown by the pause STATUS page instead of unk8150
+    s32 nextRankTime;           // 0x8150 Time Attack: the next rank time to beat (TimeAttack_RankTimes entry), -1 outside mode 0x12 or once every rank is beaten. The pause STATUS page draws it under "Target Time" (D_800B279C_targetTimeLabel, SCES_015.64 file 0xA2F9C)
+    s32 ultraTime;              // 0x8154 Time Attack: the rank table's fourth time (+6), set only when every rank is beaten; else -1. The pause STATUS page draws it under "Ultra time" (D_800B27BC_ultraTimeLabel, SCES_015.64 file 0xA2FBC) when nextRankTime is -1
     u16 playerMode;             // 0x8158 Spike's mode (Player_SetMode argument): 0 normal, 1/3 riding a stage object, 2 riding (Specter Land), 5 climb, 6 segment, 7 grabbed, 8 capture, 10 idle anim, 12/13 flying
     u16 unk815A;                    // 0x815A
     u16 slingFlashMax;              // 0x815C cap on slingAmmoFlash (Item_Collect_80078A78)

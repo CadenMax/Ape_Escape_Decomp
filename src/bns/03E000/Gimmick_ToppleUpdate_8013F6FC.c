@@ -5,6 +5,11 @@
 extern Game D_800EC410_game;
 extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
+// Tips its room object over by 90 degrees once unk34 / unk36 (a kind-1 box's last push step x / z) become
+// non-zero, and re-lays the collision box on its side. Probably the pushable block of room 0x0B's letter
+// (message 79, PAL .bin 0x2C3735 / 0x2C3777, "Try pushing a block that looks out of place"): in room 0x0B its
+// box (object 0x50) is kind 1, 0x100 x 0x200 x 0x100, and the BreakOnContact entry (box 0x3C, unkA = 0x50)
+// breaks when that object enters its box.
 s32 Gimmick_ToppleUpdate_8013F6FC(SpawnEntry *g) {
     RoomObj *e;
     u16 oldSize;

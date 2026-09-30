@@ -22,6 +22,10 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 func_800303E0(s32);
 
+// Once Spike stands on its object it waits unk8 frames (SE 0xB1), falls (speed unk6 grows by unkA per frame until it passes unkC),
+// then hides; it comes back once Spike is further than unkE away. In room 0x21 its 17 entries (unk8 = 2,
+// unkE = 0x19CE-0x1D52) are the ice bridge of that room's letter (message 62, PAL .bin 0x2B9AF5 / 0x2B9B42):
+// get over quickly before the ice breaks under your feet.
 s32 Gimmick_FallingFloorUpdate_80140730(Ctrl *ctrl) {
     RoomObj *o = &D_800EC410_game.roomObjs[ctrl->unk4];
     s32 dx, dy, dz;

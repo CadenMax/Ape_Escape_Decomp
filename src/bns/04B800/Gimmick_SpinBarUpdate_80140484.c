@@ -53,6 +53,8 @@ extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Spawn *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Spawn *, s32);
 
+// Probably the "Propeller" of room 0x1D's letter (message 30, PAL .bin 0x2A7508), which the HitBreak machine
+// (entry 4, unk14 = 5 = this entry) keeps moving; its bar hits Spike through Collision_Set(6, ...).
 s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
     SVECTOR v;
     VECTOR w;

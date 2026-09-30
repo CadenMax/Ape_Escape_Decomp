@@ -19,6 +19,9 @@ extern s32 Lamp_RoomCaughtCheck_80097534(s32 *);
 extern s32 func_800975E4(void);
 extern void Gimmick_Trigger_8008FD10(s16, Unk80090E74 *);
 
+// Triggers entry unkC once the caught-monkey count reaches unkA, and keeps the count in unk16. Probably the lamp
+// door of room 0x14's letter (message 25, PAL .bin 0x2A46FA: catch the number of monkeys written on the lamp and
+// the door will open): there entry 4 has unkA = 3 and unkC = 3 (a DropDoor), and CountDisplay entry 5 shows its count.
 s32 CaughtTrigger_Update_80090E74(Unk80090E74 *trig) {
     s32 count;
     s32 caught;

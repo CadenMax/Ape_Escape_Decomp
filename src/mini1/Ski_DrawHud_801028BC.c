@@ -85,7 +85,7 @@ extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179C48_timeFlash[];
 extern SkiRacer D_80141E30_racers[];
 extern u8 D_80141E86[][0x80];
-extern u8 D_80179D68_record1Times[][4];
+extern u8 D_80179D68_fastestLapTimes[][4];
 extern u8 D_80142B18_lapTimes[][4];
 extern u8 D_80179BB8_racerTimes[][4];
 extern u8 D_801383B0_rankLabels[][4];
@@ -259,7 +259,7 @@ void Ski_DrawHud_801028BC(s16 active) {
     }
 next:
     func_80127F58(ot, &D_80142AC8_fastestLapLabelSprites[D_800BCE98_bufIdx]);
-    text(0x10, 0x48, Ski_FormatTime_8010198C(D_80179D68_record1Times[D_800BCF02_course]), D_800BCE2E_textClut);
+    text(0x10, 0x48, Ski_FormatTime_8010198C(D_80179D68_fastestLapTimes[D_800BCF02_course]), D_800BCE2E_textClut);
     if (!(D_800BCEC0_raceFlags & 0x80)) {
         func_80127F58(ot, &D_80145898_totalTimeLabelSprites[D_800BCE98_bufIdx]);
         text(0x10, 0x60, Ski_FormatTime_8010198C(D_80141E86[D_800BCE48_player1Char]), D_800BCE2E_textClut);

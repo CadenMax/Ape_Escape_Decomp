@@ -19,6 +19,8 @@ extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Effect_Break_8006AAC0(RoomObj *, s32, s32);
 
+// Breaks two room objects once object unkA enters object unk04's box. In room 0x0B unkA is the
+// Gimmick_ToppleUpdate_8013F6FC block (object 0x50), so probably it breaks when the pushed block topples into it.
 s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *g) {
     s16 idx;
     RoomObj *a;

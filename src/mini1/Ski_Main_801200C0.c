@@ -127,9 +127,9 @@ extern s16 D_800BCFA6_replayReady;
 extern u16 D_800BCDDC_settingsToOptions[4];
 extern u16 D_800BCDE4_optionsToSettings[4];
 extern s16 D_800BCF98_courseRanks[3];
-extern u16 D_800BCFA0_record1Holders[3];
+extern u16 D_800BCFA0_fastestLapHolders[3];
 extern u16 D_800BCFB0_record2Holders[3];
-extern u16 D_800BCFC4_record3Holders[3];
+extern u16 D_800BCFC4_recordTimeHolders[3];
 extern s32 *D_800BCFD8_skfix;
 extern s32 *D_800BCF04_sndTables;
 extern s16 D_800BCE42_bgmBank;
@@ -154,9 +154,12 @@ extern u8 D_80100474_sksndName[];
 extern PRIM14 D_80139B78_loadScreenSprites[];
 extern SkiRacer D_80141E30_racers[];
 extern u8 D_801399F8_saveSignature[];
-extern XY D_80179D68_record1Times[];
+// Printed under "FASTEST LAP" (MINI1.EXE D_80139914); save words 0/1.
+extern XY D_80179D68_fastestLapTimes[];
+// Second lap-time slot (save words 2/3), meaning not settled: see Ski_CourseSelect_8010560C.
 extern XY D_80179C18_record2Times[];
-extern XY D_80179C38_record3Times[];
+// Printed under "RECORD TIME" (MINI1.EXE D_80139904): the whole-race record; save words 4/5.
+extern XY D_80179C38_recordTimes[];
 extern s16 D_80139BB4[];
 
 s32 Ski_Main_801200C0(void) {
@@ -273,15 +276,15 @@ s32 Ski_Main_801200C0(void) {
         for (i = 0; i < 3; i++) {
             Rec *rc = &s->rec[i];
             D_800BCF98_courseRanks[i] = rc->w[0] >> 12;
-            D_80179D68_record1Times[i].x = rc->w[0] & 0xFFF;
-            D_80179D68_record1Times[i].y = rc->w[1] & 0xFFF;
-            D_800BCFA0_record1Holders[i] = (rc->w[1] >> 12) & 7;
+            D_80179D68_fastestLapTimes[i].x = rc->w[0] & 0xFFF;
+            D_80179D68_fastestLapTimes[i].y = rc->w[1] & 0xFFF;
+            D_800BCFA0_fastestLapHolders[i] = (rc->w[1] >> 12) & 7;
             D_80179C18_record2Times[i].x = rc->w[2] & 0xFFF;
             D_80179C18_record2Times[i].y = rc->w[3] & 0xFFF;
             D_800BCFB0_record2Holders[i] = (rc->w[3] >> 12) & 7;
-            D_80179C38_record3Times[i].x = rc->w[4] & 0xFFF;
-            D_80179C38_record3Times[i].y = rc->w[5] & 0xFFF;
-            D_800BCFC4_record3Holders[i] = (rc->w[5] >> 12) & 7;
+            D_80179C38_recordTimes[i].x = rc->w[4] & 0xFFF;
+            D_80179C38_recordTimes[i].y = rc->w[5] & 0xFFF;
+            D_800BCFC4_recordTimeHolders[i] = (rc->w[5] >> 12) & 7;
         }
         D_800BCED4_options |= s->flags & 0x8080;
         for (i = 0; i < 3; i++) {
@@ -539,12 +542,12 @@ s32 Ski_Main_801200C0(void) {
     s->flags = D_800BCED4_options & 0xC080;
     for (i = 0; i < 3; i++) {
         Rec *rc = &s->rec[i];
-        rc->w[0] = D_80179D68_record1Times[i].x & 0xFFF;
-        rc->w[1] = (D_80179D68_record1Times[i].y & 0xFFF) | ((D_800BCFA0_record1Holders[i] & 7) << 12);
+        rc->w[0] = D_80179D68_fastestLapTimes[i].x & 0xFFF;
+        rc->w[1] = (D_80179D68_fastestLapTimes[i].y & 0xFFF) | ((D_800BCFA0_fastestLapHolders[i] & 7) << 12);
         rc->w[2] = D_80179C18_record2Times[i].x & 0xFFF;
         rc->w[3] = (D_80179C18_record2Times[i].y & 0xFFF) | ((D_800BCFB0_record2Holders[i] & 7) << 12);
-        rc->w[4] = D_80179C38_record3Times[i].x & 0xFFF;
-        rc->w[5] = (D_80179C38_record3Times[i].y & 0xFFF) | ((D_800BCFC4_record3Holders[i] & 7) << 12);
+        rc->w[4] = D_80179C38_recordTimes[i].x & 0xFFF;
+        rc->w[5] = (D_80179C38_recordTimes[i].y & 0xFFF) | ((D_800BCFC4_recordTimeHolders[i] & 7) << 12);
         rc->w[0] |= (D_800BCF98_courseRanks[i] & 0xF) << 12;
         rc->w[6] = 0;
         rc->w[7] = 0;

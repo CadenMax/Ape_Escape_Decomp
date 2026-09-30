@@ -91,7 +91,7 @@ typedef struct Gadgets {
     s16 ammoBlink;              // 0x9A 28 when the ammo type cycles, counts down
     s16 ammoPanelIn;            // 0x9C 1 slides the ammo panel in
     s16 unk9E;
-    u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row: 0 normal (never used up), 1 flash, 2 guided. The game help text (PAL .bin 0x29860A, game font) lists "normal bullets", "flash bullets", "guided bullets" and says only normal bullets are endless; Slingshot_Fire_8007AAF8 never spends row 0, and only row 2 turns on the lock-ons (Slingshot_UpdateGadget_8009AE40 -> Slingshot_UpdateLockOn_8007A38C, PlayerShot_Spawn mode 3 homes on lockOn)
+    u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row: 0 normal (never used up), 1 flash, 2 guided. The game help text (PAL .bin 0x29860A, game font) lists "normal bullets", "flash bullets", "guided bullets" and says only normal bullets are endless; Slingshot_Fire_8007AAF8 never spends row 0, and only row 2 turns on the lock-ons (Slingshot_UpdateGadget_8009AE40 -> Slingshot_UpdateLockOn_8007A38C, PlayerShot_Spawn mode 3 homes on lockOn). R3 cycles it (Slingshot_UpdateGadget_8009AE40 -> Gadget_Switch_8007ACC4(3, 3): +1 mod 3, ammoBlink 28, SE 3); the help text: change the bullets by pushing the right stick in (PAL .bin 0x29874C)
     u8 slingAmmoFlash;          // 0xA1 flash bullets left (row 1)
     u8 slingAmmoGuided;         // 0xA2 guided bullets left (row 2)
     u8 shown;                   // 0xA3 held gadget shown (Gadget_SetShown)
@@ -111,7 +111,9 @@ typedef struct RigidModelHdr {
 // bound by Player_Init_8003274C with Model_BindRigid_80015D30 from the gadget model file. Entries 0..7
 // are the gadgets by id (0 Stun Club ... 7 RC Car); later entries have their own aliases:
 // 8 D_800EC1A0_waterNetModel, 9 the Stun Club's stretched part (StunClub_DrawModel), 10 D_800EC1C0_magicPunchFistModel,
-// 11 D_800EC1D0_rcCarModel, 13 D_800EC1F0_waterNetShotModel. Also D_800EC130 / D_800EC13C = [1] / [1].verts,
+// 11 D_800EC1D0_rcCarModel, 12 the dash shield (the help text's name, PAL .bin 0x298F8E / 0xC9E44: drawn by
+// DashHoop_Draw_80098EAC only while u.dashHoop.dashing = 1, spun by the frame counter and scaled by
+// (charge << 2) + 0x1000), 13 D_800EC1F0_waterNetShotModel. Also D_800EC130 / D_800EC13C = [1] / [1].verts,
 // D_800EC140_radarModel, D_800EC150_slingshotModel, D_800EC160_dashHoopModel, D_800EC170_magicPunchArmModel,
 // D_800EC180_propellerModel, D_800EC190_rcRemoteModel. Evidence: docs/gadgets.md.
 typedef struct GadgetModel {

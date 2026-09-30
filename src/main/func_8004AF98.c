@@ -131,7 +131,7 @@ extern s8 D_800E5483_padStickLeftY;
 extern Cam D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 extern Gfx D_800EC410_game;
-extern u8 D_800B8D70;
+extern u8 D_800B8D70; // frame counter for the marker's size: & 0x1F as a triangle wave in the target view, else reset to 0x13
 extern s32 EventCam_IsPlaying_8004D124(void);
 extern s32 StageActor_RoomId_8005AB20(void);
 extern void func_8002FB20(MATRIX *);
@@ -139,6 +139,11 @@ extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, void *, s32 *, s32 *);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 typedef struct { u32 addr : 24; u32 len : 8; } Tag;
+// Slingshot aim marker (callers run it only with the Slingshot held). In the target view (camSlingshotAim) it
+// draws a textured sprite at the screen centre (0xC0, 0x80), pulsing in player states 0x82-0x84 / 0x86.
+// Otherwise, only in those states, pad input turns o->unk40 and the left stick Y moves scratchpad[1], and the
+// sprite is drawn at half size at a point ahead of Spike, with a short line at the ground below it. Probably the
+// "blue cursor" of the help text ("the bullet will be aimed at the blue cursor", PAL .bin 0x297464).
 void func_8004AF98(Obj *o)
 {
   s16 *scr = (s16 *) 0x1F800000;

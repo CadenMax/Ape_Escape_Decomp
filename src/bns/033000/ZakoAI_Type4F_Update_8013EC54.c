@@ -16,8 +16,8 @@ extern void ZakoAI_Type4F_Bounce_8013E82C(Zako *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
-// The bomb the type 0x30 rider throws; Spike can knock it back into the type 0x01 mount (probably the
-// Triceratops of the game's help text, PAL .bin 0x2C24D5).
+// The bomb the type 0x30 rider throws; Spike can knock it back into the type 0x01 mount, the
+// Triceratops of the game's help text (PAL .bin 0x2C24D5; the letter is room 0x05's, whose .ZED is 01 30 4F 4F 4F).
 void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
     Zako *thrower;
     s16 ang;

@@ -71,7 +71,7 @@ typedef struct CameraCtl {
     u8 unk43;                   // 0x43 only cleared (Camera_InitRoom); nothing reads it
     u8 unk44;                   // 0x44 only cleared (Camera_InitRoom); nothing reads it
     u8 pad45;
-    u8 slingshotAim;            // 0x46 1 = Slingshot targeting view (Camera_StartSlingshotAim_8004B4D8; D_800E69D6_camSlingshotAim)
+    u8 slingshotAim;            // 0x46 1 = Slingshot targeting view (Camera_StartSlingshotAim_8004B4D8; D_800E69D6_camSlingshotAim), toggled by L2 with the Slingshot held (Camera_UpdateLook_80048474); the game calls it the "target view" (PAL .bin 0x297D4E, "Press L2 button for targeting" 0xC9DF4)
     u8 followDone;              // 0x47 the follow camera already ran this frame (Camera_FollowStep_80049614; Camera_Update clears)
     u8 unk48;                   // 0x48 1 = the radar target's height (+0x46) is negative: its focus is 0x180 lower, and the radar follow step uses eye offset 0 / look-at offset -0x8C (Camera_FocusRadarTarget, Camera_FollowStep)
     u8 pad49[3];

@@ -8,12 +8,12 @@ typedef struct {
 extern u16 D_800BCED4_options;
 extern s16 D_800BCF02_course;
 extern s16 D_800BCE48_player1Char;
-extern s16 D_800BCFA0_record1Holders[4];
+extern s16 D_800BCFA0_fastestLapHolders[4];
 extern s16 D_80139AB4_rivalOrderHard[];
 extern s16 D_80139A94_rivalOrder[][5];
 extern Pair D_80139AC0_rivalTimes[][10];
 extern Pair D_80179BB8_racerTimes[];
-extern Pair D_80179D68_record1Times[];
+extern Pair D_80179D68_fastestLapTimes[];
 extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179C48_timeFlash[];
 extern s16 D_80179D58_gridOrder[];
@@ -64,9 +64,9 @@ void Ski_RollRivalTimes_80122FD0(void) {
                 } while ((u16)q->b >= 0x640);
             }
         }
-        if ((s16)Ski_CompareTime_8011ED9C(&D_80179D68_record1Times[D_800BCF02_course], &D_80179BB8_racerTimes[i]) > 0) {
-            D_80179D68_record1Times[D_800BCF02_course] = D_80179BB8_racerTimes[i];
-            D_800BCFA0_record1Holders[D_800BCF02_course] = i;
+        if ((s16)Ski_CompareTime_8011ED9C(&D_80179D68_fastestLapTimes[D_800BCF02_course], &D_80179BB8_racerTimes[i]) > 0) {
+            D_80179D68_fastestLapTimes[D_800BCF02_course] = D_80179BB8_racerTimes[i];
+            D_800BCFA0_fastestLapHolders[D_800BCF02_course] = i;
         }
         D_80179D38_rankOrder[i] = i;
         D_80179C48_timeFlash[i] = 0;

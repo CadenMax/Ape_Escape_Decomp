@@ -144,9 +144,9 @@ void Pause_StatusScreen_8008242C(void) {
         Font_DrawString_8008231C(D_800B279C_targetTimeLabel, 0x112 - (Font_StringWidth_800822C4(D_800B279C_targetTimeLabel) >> 1), 0x72, 2);
         Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->nextRankTime);
         Hud_DrawRankIcon_8005F6BC(0xDE, 0x84, g->nextRankTime, TimeAttack_RankTimes_80097F40(g->level));
-    } else if (g->unk8154 != -1) {
+    } else if (g->ultraTime != -1) {
         Font_DrawString_8008231C(D_800B27BC_ultraTimeLabel, 0x112 - (Font_StringWidth_800822C4(D_800B27BC_ultraTimeLabel) >> 1), 0x72, 2);
-        Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->unk8154);
+        Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->ultraTime);
     }
     Font_DrawString_8008231C(D_800F4518_stageName, 0x36, 0x52, 1);
     g2 = &D_800EC410_game;
