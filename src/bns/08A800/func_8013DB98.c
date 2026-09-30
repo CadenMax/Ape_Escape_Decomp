@@ -1,7 +1,0 @@
-#include "ctx.h"
-
-extern s32 D_801442C8;
-
-void func_8013DB98(void) {
-    D_801442C8 = -1;
-}

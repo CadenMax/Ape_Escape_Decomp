@@ -1,0 +1,56 @@
+#include "ctx.h"
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 pad;
+} Vec4sT;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 unk6;
+    s8 unk8;
+    s8 unk9;
+    s8 unkA;
+    u8 unkB;
+} Particle;
+
+extern Particle D_80141880[16];
+extern u16 D_800AE9D0;
+extern s16 Ground_GetHeight_80043420(s16 x, s16 y, s16 z);
+
+#define RND ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8)
+
+void Gimmick_DebrisSpawn_80140D88(Vec4sT *p, s32 arg1) {
+    s32 i;
+    s32 count;
+    s16 v;
+    u16 x;
+    u16 y;
+    u16 z;
+
+    count = arg1;
+    x = p->x;
+    y = p->y;
+    z = p->z;
+    v = Ground_GetHeight_80043420(p->x, p->y, p->z);
+
+    for (i = 15; i >= 0; i--) {
+        if (D_80141880[i].unkB == 0) {
+            D_80141880[i].unkB = (RND & 0x1F) + 0x28;
+            D_80141880[i].unk6 = v;
+            D_80141880[i].x = x + ((s32)(RND - 0x80) / 4);
+            D_80141880[i].y = y - ((s32)(RND - 0x80) / 4);
+            D_80141880[i].z = z + ((s32)(RND - 0x80) / 4);
+            D_80141880[i].unk8 = (s8)((s32)(RND - 0x80) / 8);
+            D_80141880[i].unk9 = (s8)(-(RND & 0x1F) - 0x18);
+            D_80141880[i].unkA = (s8)((s32)(RND - 0x80) / 8);
+            if (--count == 0) {
+                break;
+            }
+        }
+    }
+}

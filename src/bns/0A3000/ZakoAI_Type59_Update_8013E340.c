@@ -1,0 +1,76 @@
+#include "ctx.h"
+#include "zako.h"
+
+typedef struct Entry {
+    u16 unk0;
+    u16 unk2;
+} Entry;
+
+extern s32 Obj_Countdown_800558AC(Zako *, s32);
+extern void func_80058154(Zako *, s32);
+extern s32 Player_WithinXZ_80057114(s32, s32, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
+extern s32 func_8002FC40(s32);
+extern s32 func_8002FB70(s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern s16 Ground_GetHeight_80043420(s32, s32, s32);
+extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
+// // The zako model itself is not drawn here: only a hit sphere and a shadow that circle it, 797 units out, in step with its animation.
+void ZakoAI_Type59_Update_8013E340(Zako *obj) {
+    VECTOR v;
+    Entry *e;
+    s32 a;
+    s32 s;
+    s32 c;
+    s32 t;
+
+    if (!((obj->flags.w >> 3) & 1)) {
+        obj->unkA0 = 0x3C;
+        obj->turnSpeed = 0x5B;
+        obj->unk44 = 100;
+        obj->unk4A = -0x3EFF;
+        obj->unk48 = 0;
+        obj->posY = obj->homeY - 0xD7;
+        obj->flags.w |= 0x200;
+        obj->anim = 0;
+        obj->flags.w &= ~0x1000;
+        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        if ((u8)(obj->type - 0x59) < 3) {
+            obj->flags.w |= 0x80000;
+            obj->animFrame = (((Entry *)obj->animTable)[obj->anim].unk0 + ((Entry *)obj->animTable)[obj->anim].unk2) >> 1;
+        } else {
+            obj->flags.w &= ~0x80000;
+        }
+        Obj_Countdown_800558AC(obj, 0);
+        obj->flags.w |= 8;
+    }
+    func_80058154(obj, obj->unk44);
+    if (obj->countdown != 0) {
+        obj->countdown--;
+    } else {
+        Obj_Countdown_800558AC(obj, 0x16);
+        if (Player_WithinXZ_80057114(obj->homeX, obj->homeZ, 0x800) != 0) {
+            Obj_PlaySE_80055424(obj, 0x81);
+        }
+    }
+    if ((obj->flags.w >> 19) & 1) {
+        t = obj->animFrame - 2;
+        if (t < obj->animTable[obj->anim * 2]) {
+            s32 d = obj->animTable[obj->anim * 2] - t;
+            s32 n = obj->animTable[obj->anim * 2 + 1] + 1;
+            t = n - d;
+        }
+        obj->animFrame = t;
+    }
+    if (!((obj->flags.w >> 2) & 1)) {
+        a = ((obj->animFrame - obj->animTable[obj->anim * 2]) << 12) / (obj->animTable[obj->anim * 2 + 1] - obj->animTable[obj->anim * 2] + 1);
+        a = (a + 0x5FA) % 4096;
+        s = (func_8002FC40(a) * 797) >> 12;
+        c = (func_8002FB70(a) * 797) >> 12;
+        Zako_AddHitSphereNear_80058240(obj, 0x78, obj->posX + s, obj->posY, obj->posZ + c, 1, 0x203);
+        v.vx = obj->posX + s;
+        v.vy = obj->posY;
+        v.vz = obj->posZ + c;
+        Shadow_Draw_8001F624(&v, Ground_GetHeight_80043420(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
+    }
+}

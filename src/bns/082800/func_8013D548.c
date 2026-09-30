@@ -9,6 +9,7 @@ typedef struct {
 
 extern Game D_800EC410;
 
+// Room 0x41 gimmick update: when entry unk8's state becomes 1, clears its room object's motion bits (kind &= 0xFF) and sets flag 0x8000 on the room objects of entries unkC / unkE.
 int func_8013D548(Task *task)
 {
     RoomObj *object = &D_800EC410.roomObjs[task->object];

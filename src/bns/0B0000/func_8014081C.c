@@ -11,6 +11,7 @@ extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 
+// // Burst of 20 effect-0xCA particles (D_80143F00 template) at the fixed point D_80143C7C, Camera_Shake(1), SE 0x28 and 0x80. Used at attack starts and in the arm-exposed state.
 void func_8014081C(void) {
     Unk8 sp10;
     s32 i;

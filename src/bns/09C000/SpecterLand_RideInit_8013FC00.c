@@ -1,0 +1,105 @@
+#include "ctx.h"
+#include "game.h"
+#include "roomobj.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+} Pair;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+} Sub;
+
+extern Game D_800EC410;
+extern Sub D_800E7940;
+extern Pair D_800B4E70;
+extern Pair D_801434C0;
+extern Pair D_801434C4;
+extern Pair D_801434C8;
+extern s16 D_801434CC;
+extern s16 D_801434CE;
+extern s16 D_801434D0;
+extern s16 D_801434D2;
+
+extern s32 Sound_FindLoopHandle_80088358(s32);
+extern s32 func_80088590(s32, s32);
+extern void SpecterLand_RideReadMarkers_801409E8(RoomObj *, s32 *, Sub *, void *);
+
+// Kind-13 room object setup (from RoomObjs_Init). Rooms 0x49, 0x4A and 0x4B (entrance 0) start already riding. Clears the ride state block D_800E7940 and reads the 'P'/'S'/'E' markers.
+s32 SpecterLand_RideInit_8013FC00(s32 arg0) {
+    s16 temp;
+
+    if (D_800EC410.exitReason.b == 1) {
+        D_801434C0.unk0 = -1;
+        D_801434C0.unk2 = 0;
+        D_801434C4.unk0 = -1;
+        D_801434C4.unk2 = 0;
+        D_800B4E70.unk0 = 0x1000;
+        D_800B4E70.unk2 = 0x1000;
+        D_800E7940.unk34 = 0;
+        D_800E7940.unk38 = 0;
+    } else {
+        temp = Sound_FindLoopHandle_80088358(0x50AD);
+        D_801434C0.unk0 = temp;
+        if (temp >= 0) {
+            D_801434C0.unk2 = 1;
+        } else {
+            D_801434C0.unk2 = 0;
+        }
+        temp = Sound_FindLoopHandle_80088358(0x50AE);
+        D_801434C4.unk0 = temp;
+        if (temp >= 0) {
+            D_801434C4.unk2 = 1;
+        } else {
+            D_801434C4.unk2 = 0;
+        }
+    }
+    D_801434C8.unk0 = -1;
+    D_801434C8.unk2 = 0;
+    if ((D_800EC410.room == 0x49) || (D_800EC410.room == 0x4A) ||
+        ((D_800EC410.room == 0x4B) && (D_800EC410.entrance == 0))) {
+        D_800EC410.unk8158 = 2;
+        if (D_801434C0.unk0 < 0) {
+            D_801434C0.unk0 = func_80088590(0, 0x50AD);
+            D_801434C0.unk2 = 1;
+        }
+        if (D_801434C4.unk0 < 0) {
+            D_801434C4.unk0 = func_80088590(0, 0x50AE);
+            D_801434C4.unk2 = 1;
+        }
+    }
+    D_801434CC = 0;
+    D_801434CE = 0;
+    D_800EC410.roomObjs[arg0].unk32 = D_800EC410.roomObjs[arg0].unkC;
+    D_801434D0 = 0;
+    D_800EC410.roomObjs[arg0].unk34 = 0;
+    D_801434D2 = 0;
+    D_800EC410.roomObjs[arg0].unk36 = 0;
+    D_800E7940.unk0 = 0;
+    D_800E7940.unk8 = 0;
+    D_800E7940.unk4 = 0;
+    D_800E7940.unkC = 0;
+    D_800E7940.unk14 = 0;
+    D_800E7940.unk10 = 0;
+    D_800E7940.unk18 = 0;
+    D_800E7940.unk2C = 0;
+    D_800E7940.unk30 = 0xFFFF;
+    D_800E7940.unk1C = -1;
+    SpecterLand_RideReadMarkers_801409E8(&D_800EC410.roomObjs[arg0], &D_800E7940.unk20, &D_800E7940, (u8 *)&D_800EC410 + 0x8000);
+    return 0;
+}

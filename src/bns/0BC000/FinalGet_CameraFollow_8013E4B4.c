@@ -1,0 +1,101 @@
+#include "ctx.h"
+#include "player.h"
+
+typedef struct {
+    u8 pad0[0x24];
+    s32 x;
+    s32 y;
+    s32 z;
+} Pos;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 pad2[0xC];
+    u16 unkE;
+} State;
+
+typedef struct {
+    s16 x, y, z, pad;
+    s16 tx, ty, tz;
+} Scratch;
+
+extern Pos D_80142338;
+extern Player D_800EC2A0_player;
+extern State D_80142320;
+extern s8 D_800EC392_heldGadget;
+extern u8 D_800E69D6;
+extern s32 FinalGet_CameraPhase2_8013E8A8(s32);
+extern void func_80030200(s16 *, s16 *);
+extern s32 func_8002FC40(s32);
+extern s32 func_8002FB70(s32);
+extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
+extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
+extern void func_8004CEC8(s32);
+extern void func_8004AF98(s32);
+
+// // The intro orbit writes Spike's posX into the target z (sp->tz), which looks like a bug in the original code.
+s32 FinalGet_CameraFollow_8013E4B4(s32 arg0) {
+    Scratch *sp = (Scratch *)0x1F800000;
+    Pos *obj = &D_80142338;
+    State *st = &D_80142320;
+    s16 v[4];
+    s32 t, ang, r;
+
+    if (st->unk1 >= 20) {
+        return FinalGet_CameraPhase2_8013E8A8(arg0);
+    }
+    if (st->unk0 != 0 && D_800EC2A0_player.posY < -0xA20) {
+        t = st->unkE;
+        ang = (t * 48 + 0x400) % 0x1000;
+        sp->tx = D_800EC2A0_player.posX;
+        sp->ty = D_800EC2A0_player.posY - 0x40;
+        sp->tz = D_800EC2A0_player.posX;
+        r = (t << 5) + 0x320;
+        sp->x = sp->tx + ((func_8002FC40(ang) * r) >> 12);
+        sp->y = sp->ty - (s16)((t << 5) + 0x1F4);
+        sp->z = sp->tz + ((func_8002FB70(ang) * r) >> 12);
+        Camera_EaseAt_80047578(arg0, 2, 2, 2);
+        Camera_EaseEye_80047484(arg0, 2, 2, 2);
+        if (st->unkE != 0) {
+            st->unkE--;
+        }
+        if (st->unkE < 0x33) {
+            func_8004CEC8(4);
+        }
+        return 1;
+    }
+    v[0] = obj->x - D_800EC2A0_player.posX;
+    v[1] = obj->y - D_800EC2A0_player.posY;
+    v[2] = obj->z - D_800EC2A0_player.posZ;
+    func_80030200(v, v);
+    sp->x = D_800EC2A0_player.posX - ((v[0] * 45) >> 8);
+    sp->y = D_800EC2A0_player.posY - 0x104;
+    sp->z = D_800EC2A0_player.posZ - ((v[2] * 45) >> 8);
+    sp->tx = obj->x;
+    sp->ty = obj->y;
+    sp->tz = obj->z;
+    if ((u8)(D_80142320.unk1 - 0xC) < 2) {
+        sp->x = D_800EC2A0_player.posX - v[0] / 4;
+        sp->z = D_800EC2A0_player.posZ - v[2] / 4;
+        if (D_80142320.unk1 == 0xC) {
+            sp->x = obj->x - ((v[0] * 225) >> 10);
+            sp->y = obj->y - 0x5F4;
+            sp->z = obj->z - ((v[2] * 225) >> 10);
+            sp->tx = obj->x;
+            sp->ty = obj->y - 0x12C;
+            sp->tz = obj->z;
+        } else {
+            sp->y -= 0x978;
+            sp->tx = (obj->x + D_800EC2A0_player.posX * 3) / 4;
+            sp->ty += 0x960;
+            sp->tz = (obj->z + D_800EC2A0_player.posZ * 3) / 4;
+        }
+    }
+    if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
+        func_8004AF98(arg0);
+    }
+    Camera_EaseAt_80047578(arg0, 8, 0x10, 8);
+    Camera_EaseEye_80047484(arg0, 8, 0x10, 8);
+    return 1;
+}

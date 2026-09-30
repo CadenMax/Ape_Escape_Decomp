@@ -1,0 +1,20 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[0x0];
+} Entry;
+
+extern Entry D_80144AD0[];
+
+s32 ZakoAI_Type08_FindFreeBolt_80140238(void) {
+    s32 i;
+
+    for (i = 5; i >= 0; i--) {
+        if (D_80144AD0[i].unk10 == 0) {
+            return i;
+        }
+    }
+    return -1;
+}

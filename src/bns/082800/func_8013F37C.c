@@ -28,6 +28,7 @@ extern void Camera_GetAimPoint_8004B914(s32, s32, LocalVec *);
 extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
+// No caller found. Camera step: at = midpoint of Spike and the camera aim point, 0x190 above Spike; eye 0x800 to Spike's +x, another 0x190 up.
 void func_8013F37C(s32 arg0) {
     ScratchPad *sp;
     LocalVec vec;

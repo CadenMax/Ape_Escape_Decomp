@@ -1,5 +1,6 @@
 #include "ctx.h"
 
+// Empty gimmick init (D_800AF948[0x47] entry 3); returns 0.
 s32 func_801403BC(void) {
     return 0;
 }
