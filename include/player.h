@@ -66,7 +66,7 @@ typedef struct Player {
     s16 cookies;            // 0xE8 health (D_800EC388_playerCookies)
     s16 hurtTimer;          // 0xEA 60 frames of invulnerability after a hit
     s16 surface;                // 0xEC ground surface kind ((ground cell flags >> 1) & 7), index into the D_800AF040_surfaceGrip grip table; -1 in the air
-    u8 unkEE;                   // 0xEE 1 once the velocity has settled on the current surface (func_800669FC reached its target); while 0 the slope keeps adding to the velocity
+    u8 velSettled;              // 0xEE 1 once the velocity has settled on the current surface (Player_LimitVelChangeXZ_800669FC did not clamp); while 0 the slope keeps adding to the velocity. Verified in PCSX-Redux: 0 while Spike speeds up or slows down, 1 when running steadily or standing
     u8 unkEF;                   // 0xEF hits taken while already knocked back (states 0x1B/0x1C); from the 7th the hit becomes the strong knockback 0x202; reset otherwise
     u8 hurtLatch;               // 0xF0 1 after Player_Damage; Player_HandleContact skips Player_Damage while set and clears it when nothing touches Spike (or contacts are ignored)
     u8 hazardTimer;             // 0xF1 frames on a damaging floor (0xF when state 0x4D starts); at 0 Spike is bounced off (velY -0x80000, state 0x2B)

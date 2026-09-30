@@ -682,7 +682,7 @@ L613A4:
         case 1:
             D_800EC2A0_player.velX = D_800EC2A0_player.prevVelX * 4000 / 4096;
             D_800EC2A0_player.velZ = D_800EC2A0_player.prevVelZ * 4000 / 4096;
-            D_800EC2A0_player.unkEE = 0;
+            D_800EC2A0_player.velSettled = 0;
             D_800EC2A0_player.animFrame++;
             break;
         case 2:
@@ -723,7 +723,7 @@ L613A4:
             D_800EC2A0_player.animFrac += D_800EC2A0_player.animSpeed;
             D_800EC2A0_player.velX = 0;
             D_800EC2A0_player.velZ = 0;
-            D_800EC2A0_player.unkEE = 0;
+            D_800EC2A0_player.velSettled = 0;
             D_800EC2A0_player.blendTimer = 0xFFFF;
             D_800EC2A0_player.animFrame += D_800EC2A0_player.animFrac / 4096;
             D_800EC2A0_player.animFrac %= 4096;
@@ -736,7 +736,7 @@ L613A4:
         case 8:
             D_800EC2A0_player.velX = 0;
             D_800EC2A0_player.velZ = 0;
-            D_800EC2A0_player.unkEE = 0;
+            D_800EC2A0_player.velSettled = 0;
             D_800EC2A0_player.animFrame++;
             break;
         case 9:
@@ -896,10 +896,10 @@ L613A4:
             } else {
             lim_block:
                 lim = D_800AF040_surfaceGrip[s2].unkE;
-                if (!D_800EC2A0_player.unkEE || D_800EC2A0_player.slopeX > lim || D_800EC2A0_player.slopeX < -lim ||
+                if (!D_800EC2A0_player.velSettled || D_800EC2A0_player.slopeX > lim || D_800EC2A0_player.slopeX < -lim ||
                     D_800EC2A0_player.slopeZ > lim || D_800EC2A0_player.slopeZ < -lim) {
                     Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].unk4);
-                    D_800EC2A0_player.unkEE = 0;
+                    D_800EC2A0_player.velSettled = 0;
                     D_800EC2A0_player.velX += D_800EC2A0_player.slopeX * 56;
                     D_800EC2A0_player.velZ += D_800EC2A0_player.slopeZ * 56;
                 }
@@ -912,9 +912,9 @@ L613A4:
                         }
                     }
                 }
-                if (D_800EC2A0_player.unkEE) {
+                if (D_800EC2A0_player.velSettled) {
                     if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].unk0)) {
-                        D_800EC2A0_player.unkEE = 0;
+                        D_800EC2A0_player.velSettled = 0;
                         if (s2 == 5 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 && (D_800EC410_game.frame & 0x20)) {
                             Sound_PlaySE_800878D0(0x83);
                         }
@@ -926,7 +926,7 @@ L613A4:
                         D_800EC2A0_player.prevVelZ = D_800EC2A0_player.velZ >> 1;
                     }
                     if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].unk4) == 0) {
-                        D_800EC2A0_player.unkEE = 1;
+                        D_800EC2A0_player.velSettled = 1;
                     }
                 }
             }
