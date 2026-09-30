@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct UnkArg801382D4 {
     u8 unk0;
@@ -6,17 +7,6 @@ typedef struct UnkArg801382D4 {
     u8 unk2;
     u8 unk3;
 } UnkArg801382D4;
-
-typedef struct UnkEntryEC410 {
-    u8 unk0[0x4078];
-} UnkEntryEC410;
-
-typedef struct StructEC410 {
-    u8 unk0[0xC];
-    s32 unkC;
-    u8 unk10[0x70];
-    UnkEntryEC410 entries[1];
-} StructEC410;
 
 typedef struct Struct8013C5C0 {
     void (*unk0)();
@@ -30,7 +20,7 @@ typedef struct Struct8013C5C8 {
     s16 unk6;
 } Struct8013C5C8;
 
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E7DC0[];
 extern Struct8013C5C0 D_8013C5C0;
 extern Struct8013C5C8 D_8013C5C8;
@@ -50,5 +40,5 @@ void func_801382D4(UnkArg801382D4 *arg0, s32 arg1) {
     D_8013C5C8.unk2 = 0;
     D_8013C5C8.unk4 = 2;
     D_8013C5C8.unk6 = 0;
-    func_8013BA20(&D_800EC410.entries[D_800EC410.unkC], &D_800E7DC0, temp, &D_8013C5C8);
+    func_8013BA20(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, temp, &D_8013C5C8);
 }

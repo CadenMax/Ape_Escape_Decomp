@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -10,25 +11,14 @@ typedef struct {
     u32 wh;
 } TpSprt;
 
-typedef struct {
-    u32 flags;
-    TpSprt *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x8118];
-    u16 unk8128;
-    u16 pad812A[2];
-    u16 unk812E;
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern TpSprt *D_800EC414;
 void func_80139508(void) {
     TpSprt *p = D_800EC410.prim;
     u32 *ot = D_800EC410.ot;
 
     p->xy = 0x1E001E;
-    switch (D_800EC410.unk812E) {
+    switch (D_800EC410.room) {
     case 0x13:
         p->xy = 0x1E003E;
         p->len = 5;
@@ -53,7 +43,7 @@ void func_80139508(void) {
         p->code = 0x65;
         p->wh = 0x200100;
         p->xy = 0x1E001E;
-        switch (D_800EC410.unk8128) {
+        switch (D_800EC410.gameMode) {
         case 0xA:
             p->uv = 0;
             p->clut = 0x3C37;

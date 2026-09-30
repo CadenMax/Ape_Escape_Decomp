@@ -1,24 +1,11 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
     u32 addr:24;
     u32 len:8;
 } Tag;
-
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     u8 tag[3];
@@ -52,7 +39,7 @@ typedef struct {
     u8 pad15;
 } Ent;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern u8 *D_800EC414;
 extern s32 D_8013F2B8;
 extern s16 D_8013AF7E;
@@ -88,7 +75,7 @@ s32 func_8013E458(void) {
         ((Sprt *)p)->u = D_8013F2CC[i].unk12;
         ((Sprt *)p)->v = D_8013F2CC[i].unk14;
         {
-            Tag *ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+            Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
             u32 t = getaddr24(ot);
             setaddr24(ot, (u32)p << 8);
             setaddr24(p, t);
@@ -98,7 +85,7 @@ s32 func_8013E458(void) {
         t = D_8013F2CC[i].unk4 & 0x100;
         ((Tpage *)p)->code = (t >> 4) | ((D_8013F2CC[i].unk2 & 0x3FF) >> 6) | ((D_8013F2CC[i].unk4 & 0x200) << 2) | 0xE1000200;
         {
-            Tag *ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+            Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
             u32 t = getaddr24(ot);
             setaddr24(ot, (u32)p << 8);
             setaddr24(p, t);

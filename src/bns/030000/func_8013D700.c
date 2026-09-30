@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Entry {
     s32 unk_00[5];
@@ -6,19 +7,8 @@ typedef struct Entry {
     s32 unk_18[22];
 } Entry;
 
-typedef struct Item {
-    char unk_00[0x4078];
-} Item;
-
-typedef struct Table {
-    s32 unk_00[3];
-    s32 unk_0C;
-    s32 unk_10[28];
-    Item unk_80[1];
-} Table;
-
 extern Entry D_8013F340[];
-extern Table D_800EC410;
+extern Game D_800EC410;
 extern char D_800E7DC0[];
 
 extern s32 func_80051430(void *, s32, s32);
@@ -41,6 +31,6 @@ void func_8013D700(s32 arg0, s32 arg1) {
         func_80030E80(e->unk_14, sp10);
         Model_PoseBones_800157A0(e, 3);
         Model_ProjectVerts_80016A80(e);
-        func_80016EDC(&D_800EC410.unk_80[D_800EC410.unk_0C], D_800E7DC0, e);
+        func_80016EDC(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
     }
 }

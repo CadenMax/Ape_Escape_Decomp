@@ -1,18 +1,12 @@
 #include "ctx.h"
 #include "tag24.h"
+#include "game.h"
 
 typedef struct {
     s16 x, y, w, h;
 } Rect;
 
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 *ot;
-    s32 bufIdx;
-} GfxCtx;
-
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern s32 D_80138CD0;
 extern u16 D_800AE9D0;
 extern void func_8002B3A0(void *, Rect *, s32, s32);
@@ -43,7 +37,7 @@ void func_8013848C(void) {
     func_8002B3A0(p, &r, 0, 0xFF);
     addp(ot, p);
     p += 0x18;
-    c = 0x104 - D_800EC410.unk0 % 300;
+    c = 0x104 - D_800EC410.frame % 300;
     for (i = 1; i < 0x100; i += 2) {
         d = c - i;
         if (d < 0) {

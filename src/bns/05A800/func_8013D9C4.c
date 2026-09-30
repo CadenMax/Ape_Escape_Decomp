@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 unk00[0x14];
@@ -17,15 +18,8 @@ typedef struct {
     u8 unk00[0x4078];
 } UnkElem;
 
-typedef struct {
-    u8 unk00[0xC];
-    s32 unk0C;
-    u8 unk10[0x70];
-    UnkElem unk80[1];
-} UnkB;
-
 extern UnkA D_8013F8B8;
-extern UnkB D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E7DC0[];
 
 extern s32 func_80051430(s32 *, s32, s32);
@@ -54,6 +48,6 @@ void func_8013D9C4(s32 arg0, SVECTOR *arg1, s16 arg2) {
     func_80014824(&D_8013F8B8.unk60, D_8013F8B8.unk14);
     Model_PoseBones_800157A0(&D_8013F8B8, 3);
     Model_ProjectVerts_80016A80(&D_8013F8B8);
-    func_80016EDC(&D_800EC410.unk80[D_800EC410.unk0C], D_800E7DC0, &D_8013F8B8);
+    func_80016EDC((UnkElem *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_8013F8B8);
     func_80058240(arg0, 0x32, arg1->vx, arg1->vy, arg1->vz, 1, 0x202);
 }

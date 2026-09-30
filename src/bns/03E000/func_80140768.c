@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Entry {
+typedef struct RoomObj {
     /* 0x00 */ u8 pad0[0x10];
     /* 0x10 */ s16 unk10;
     /* 0x12 */ s16 unk12;
@@ -23,12 +24,7 @@ typedef struct Arg0 {
     /* 0x16 */ s16 unk16;
 } Arg0;
 
-typedef struct UnkGlobal {
-    u8 pad0[0x8214];
-    Entry *unk8214;
-} UnkGlobal;
-
-extern UnkGlobal D_800EC410;
+extern Game D_800EC410;
 extern void Sound_PlaySEAt_80087AF8(s32, Entry *);
 extern s16 func_80092404(Arg0 *, Entry *);
 extern void func_80091CE4(s32, s32, s32);
@@ -37,7 +33,7 @@ s32 func_80140768(Arg0 *arg0) {
     Entry *e;
     s32 state;
 
-    e = D_800EC410.unk8214 + arg0->unk4;
+    e = D_800EC410.roomObjs + arg0->unk4;
     switch (arg0->unk2) {
     case 0:
         arg0->unk16 -= arg0->unk14;

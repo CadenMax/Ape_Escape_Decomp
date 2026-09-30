@@ -1,24 +1,18 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     u8 pad0[0x1C];
     s16 unk1C;
     u8 pad1E[0x38 - 0x1E];
 } Obj;
 
-typedef struct Ent {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x14];
 } Ent;
-
-typedef struct Big {
-    u8 pad[0x8214];
-    Obj *objs;
-    u8 pad8218[0x10];
-    Ent *ents;
-} Big;
 
 typedef struct Ctrl {
     s16 unk0;
@@ -35,7 +29,7 @@ typedef struct Ctrl {
     s16 unk16;
 } Ctrl;
 
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern s32 D_801413E8;
 extern RoomModel *D_800B4E24;
 extern u16 D_800AE9D0;
@@ -58,12 +52,12 @@ s32 func_8013FC64(Ctrl *c) {
     s32 spd;
     u16 t;
 
-    obj = &D_800EC410.objs[c->unk4];
+    obj = &D_800EC410.roomObjs[c->unk4];
     if (c->unk8 >= 0) {
-        a = D_800EC410.ents[c->unk8].unk2;
+        a = D_800EC410.spawnEntries[c->unk8].unk2;
     }
     if (c->unkA >= 0) {
-        b = D_800EC410.ents[c->unkA].unk2;
+        b = D_800EC410.spawnEntries[c->unkA].unk2;
     }
     if (a == 1 || b == 1) {
         if (c->state == 2) {

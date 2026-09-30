@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u16 unk0;
@@ -21,14 +22,8 @@ typedef struct {
     AnimEntry *unk74;
 } Actor;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    void *unk8;
-} GameCtx;
-
 extern Actor D_80136F00;
-extern GameCtx D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7DC0;
 extern u8 *D_800B4E24;
 
@@ -50,7 +45,7 @@ void func_801368CC(void) {
 
     sp30.vx = 0;
     sp30.vz = 0;
-    sp30.vy = D_800EC410.unk0 * 12;
+    sp30.vy = D_800EC410.frame * 12;
     func_8002FCE0(&sp30, D_80136F00.unk14);
 
     D_80136F00.unk24 = 0;
@@ -63,16 +58,16 @@ void func_801368CC(void) {
     }
     Model_PoseBones_800157A0(&D_80136F00, 1);
     Model_ProjectVerts_80016A80(&D_80136F00);
-    Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, &D_80136F00);
+    Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_80136F00);
     func_8001610C(D_800B4E24, D_80136F00.unk14, &D_800E7DC0);
-    func_80017F1C(D_800EC410.unk8, &D_800E7DC0, D_800B4E24, 0);
+    func_80017F1C(D_800EC410.ot, &D_800E7DC0, D_800B4E24, 0);
 
     sp30.vx = 0;
     sp30.vz = 0;
-    sp30.vy = -(D_800EC410.unk0 * 64);
+    sp30.vy = -(D_800EC410.frame * 64);
     func_8002FCE0(&sp30, &sp10);
 
-    temp = func_8002FB70(D_800EC410.unk0 * 128) >> 3;
+    temp = func_8002FB70(D_800EC410.frame * 128) >> 3;
     sp38.vx = 0x1000 - temp;
     sp38.vz = 0x1000 - temp;
     sp38.vy = temp + 0x1000;
@@ -84,5 +79,5 @@ void func_801368CC(void) {
     func_8002FF70(D_80136F00.unk14, &sp10, &sp10);
 
     func_8001610C(D_800B4E24 + 0x20, &sp10, &D_800E7DC0);
-    func_80017F1C(D_800EC410.unk8, &D_800E7DC0, D_800B4E24 + 0x20, 0);
+    func_80017F1C(D_800EC410.ot, &D_800E7DC0, D_800B4E24 + 0x20, 0);
 }

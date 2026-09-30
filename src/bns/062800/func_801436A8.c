@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Entry801436A8 {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -12,7 +13,7 @@ typedef struct Entry801436A8 {
     s32 unk14;
 } Entry801436A8;
 
-typedef struct Obj801436A8 {
+typedef struct RoomObj {
     s8 pad0[0xE];
     s16 unkE;
     s8 pad10[0x8];
@@ -30,16 +31,7 @@ typedef struct Arg801436A8 {
     s16 unkC;
 } Arg801436A8;
 
-typedef struct Glob801436A8 {
-    s8 pad0[0x8128];
-    u16 unk8128;
-    s8 pad812A[0x8214 - 0x812A];
-    Obj801436A8 *unk8214;
-    s8 pad8218[0x10];
-    Entry801436A8 *unk8228;
-} Glob801436A8;
-
-extern Glob801436A8 D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_801436A8(Arg801436A8 *arg0) {
@@ -50,12 +42,12 @@ s32 func_801436A8(Arg801436A8 *arg0) {
     s32 st;
     u16 raw;
 
-    if (D_800EC410.unk8128 == 0x13) {
-        ent = &D_800EC410.unk8228[arg0->unkC];
+    if (D_800EC410.gameMode == 0x13) {
+        ent = &D_800EC410.spawnEntries[arg0->unkC];
         if (ent->unk2 == 4) {
             ent->unk2 = 5;
         }
-        obj = &D_800EC410.unk8214[ent->unk4];
+        obj = &D_800EC410.roomObjs[ent->unk4];
         idx = obj->unkE;
         obj->unk18 |= 0x8000;
         if (idx >= 0) {
@@ -69,11 +61,11 @@ s32 func_801436A8(Arg801436A8 *arg0) {
     arg0->unk2 = raw;
     st = (s16) raw;
     if (st == 5) {
-        ent = &D_800EC410.unk8228[arg0->unkC];
+        ent = &D_800EC410.spawnEntries[arg0->unkC];
         if (ent->unk2 == 4) {
             ent->unk2 = st;
         }
-        obj = &D_800EC410.unk8214[ent->unk4];
+        obj = &D_800EC410.roomObjs[ent->unk4];
         idx2 = obj->unkE;
         obj->unk18 |= 0x8000;
         if (idx2 >= 0) {

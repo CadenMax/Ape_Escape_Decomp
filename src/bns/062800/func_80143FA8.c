@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -12,18 +13,13 @@ typedef struct Actor {
     s16 unkE;
 } Actor;
 
-typedef struct Ent {
+typedef struct RoomObj {
     u8 pad0[0x1E];
     s16 unk1E;
     u8 pad20[0x18];
 } Ent;
 
-typedef struct Root {
-    u8 pad0[0x8214];
-    Ent *ents;
-} Root;
-
-extern Root D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Camera_Shake_80048A20(s32);
@@ -40,7 +36,7 @@ s32 func_80143FA8(Actor *arg0) {
     s32 val;
 
     var_s2 = 0;
-    ent = &D_800EC410.ents[arg0->idx];
+    ent = &D_800EC410.roomObjs[arg0->idx];
 
     switch (arg0->state) {
     case 0:

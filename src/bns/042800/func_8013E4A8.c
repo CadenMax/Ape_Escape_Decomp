@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Entity {
+typedef struct RoomObj {
     /* 0x00 */ u8 pad00[0x18];
     /* 0x18 */ u16 unk18;
     /* 0x1A */ u8 pad1A[0x18];
@@ -23,18 +24,13 @@ typedef struct Task {
     /* 0x16 */ s16 unk16;
 } Task;
 
-typedef struct Blk {
-    /* 0x0000 */ u8 pad[0x8214];
-    /* 0x8214 */ Entity *p;
-} Blk;
-
-extern Blk D_800EC410;
+extern Game D_800EC410;
 extern void Sound_PlaySE_800878D0(s32 arg0, Task *arg1);
 
 s32 func_8013E4A8(Task *arg0) {
     Entity *ent;
 
-    ent = D_800EC410.p + arg0->unk04;
+    ent = D_800EC410.roomObjs + arg0->unk04;
     if (arg0->unk02 == 1) {
         if (ent->unk32 >= (s32)(arg0->unk0C * 2)) {
             ent->unk18 = (ent->unk18 & 0xFFF0) | 1;

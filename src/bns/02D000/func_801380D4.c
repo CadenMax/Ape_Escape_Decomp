@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Dobj {
     u32 unk[4];
@@ -8,15 +9,7 @@ typedef struct BigElem {
     u8 pad[0x4078];
 } BigElem;
 
-typedef struct GlobalBlk {
-    u32 frame;
-    u8 pad04[8];
-    s32 unkC;
-    u8 pad10[0x70];
-    BigElem elems[1];
-} GlobalBlk;
-
-extern GlobalBlk D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
 extern MATRIX D_800AE920;
@@ -54,7 +47,7 @@ void func_801380D4(void) {
     m.t[1] = 0x10;
     m.t[2] = 0x148;
     state = D_80138D28;
-    elem = &D_800EC410.elems[D_800EC410.unkC];
+    elem = (BigElem *)D_800EC410.db[D_800EC410.bufIdx].ot;
     func_80030710(0x8C8, &m);
     func_800308B0(D_800EC410.frame << 4, &m);
     switch (state) {

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Entry {
     u8 pad00[0x14];
@@ -27,14 +28,7 @@ typedef struct Big {
     u8 pad[0x4078];
 } Big;
 
-typedef struct Glob {
-    u8 pad00[0xC];
-    s32 unk0C;
-    u8 pad10[0x70];
-    Big arr[1];
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E7DC0[];
 extern Entry D_80145280[20];
 
@@ -73,7 +67,7 @@ void func_8013F4B4(void) {
                 func_80030E80(e->unk14, sp10);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
-                func_80016EDC(&D_800EC410.arr[D_800EC410.unk0C], D_800E7DC0, e);
+                func_80016EDC((Big *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
             }
         }
     }

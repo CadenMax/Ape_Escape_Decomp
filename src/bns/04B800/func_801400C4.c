@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Unk56 {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     u8  pad4[0x8];
@@ -12,7 +13,7 @@ typedef struct Unk56 {
     u8  pad28[0x10];
 } Unk56;
 
-typedef struct Unk24 {
+typedef struct SpawnEntry {
     u8  pad0[0x8];
     s16 unk8;
     s16 unkA;
@@ -20,13 +21,6 @@ typedef struct Unk24 {
     u8  padE[0x8];
     s16 unk16;
 } Unk24;
-
-typedef struct GlobalTable {
-    u8 pad0[0x8214];
-    Unk56 *unk8214;
-    u8 pad8218[0x10];
-    Unk24 *unk8228;
-} GlobalTable;
 
 typedef struct Ctrl {
     s16 unk0;
@@ -43,7 +37,7 @@ typedef struct Ctrl {
     s16 unk16;
 } Ctrl;
 
-extern GlobalTable D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern s16 D_80141B3C;
 
@@ -59,9 +53,9 @@ s32 func_801400C4(Ctrl *p) {
     u16 t;
 
     val = 0;
-    sp = &D_800EC410.unk8214[p->unk4];
+    sp = &D_800EC410.roomObjs[p->unk4];
     if (p->unk8 >= 0) {
-        ep = &D_800EC410.unk8228[p->unk8];
+        ep = &D_800EC410.spawnEntries[p->unk8];
         val = ep->unk16;
     }
 
@@ -124,7 +118,7 @@ s32 func_801400C4(Ctrl *p) {
         D_800B4E24[idx].posY = p->unk14 + p->unk10 * p->unk12;
     }
     if (p->unk16 >= 0) {
-        ep = &D_800EC410.unk8228[p->unk16];
+        ep = &D_800EC410.spawnEntries[p->unk16];
         idx = ep->unkC;
         if (idx >= 0) {
             D_800B4E24[idx].posY = ep->unk8 + p->unk10 * p->unk12;

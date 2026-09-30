@@ -1,19 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
-
-typedef struct SubStruct {
-    s32 unk00[23];
-    s32 unk5C;
-    s32 unk60[4102];
-} SubStruct;
-
-typedef struct Unk800EC410 {
-    s32 unk00[3];
-    s32 unkC;
-    SubStruct unk10[2];
-    s32 unk8100[98];
-    s32 unk8288;
-} Unk800EC410;
+#include "game.h"
 
 typedef struct Unk800EC060 {
     s32 unk00[9];
@@ -23,7 +10,7 @@ typedef struct Unk800EC060 {
 } Unk800EC060;
 
 extern RoomModel *D_800B4E24;
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Unk800EC060 D_800EC060;
 extern s32 D_8013C4FC;
 extern s32 D_8013C218;
@@ -49,7 +36,7 @@ void func_80137950(s32 arg0, u8 *arg1) {
     u32 *p;
 
     if (arg1 != 0) {
-        i = D_800EC410.unk8288 - 1;
+        i = D_800EC410.modelCount - 1;
         if (i >= 0) {
             e = (RoomModel *)((i * sizeof(RoomModel)) + (u32)D_800B4E24);
             do {
@@ -71,8 +58,8 @@ void func_80137950(s32 arg0, u8 *arg1) {
     func_8005D00C();
     func_800286EC(0);
     func_8002E540(D_8013C524);
-    func_80028F1C(&D_800EC410.unk10[D_800EC410.unkC].unk5C);
-    func_80028D50(&D_800EC410.unk10[D_800EC410.unkC]);
+    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
     D_800EC060.unk24 = D_8013C510;
     D_800EC060.unk28 = D_8013C514;
     D_800EC060.unk2C = (D_8013C514 * 4) + 0x400;

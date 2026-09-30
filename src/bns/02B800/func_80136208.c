@@ -1,15 +1,10 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
     s16 x, y, w, h;
 } Rect16;
-
-typedef struct Elem {
-    u8 unk00[0x5C];
-    u8 unk5C[0x70 - 0x5C];
-    u8 unk70[0x4078 - 0x70];
-} Elem;
 
 typedef struct {
     u8 tag[3];
@@ -35,16 +30,6 @@ typedef struct {
     u32 wh;
 } TileP;
 
-typedef struct Main {
-    s32 unk00;
-    u8 *prim;
-    u32 *ot;
-    s32 unk0C;
-    Elem elems[2];
-    u8 unk8100[0x28];
-    s16 unk8128;
-} Main;
-
 typedef struct {
     s32 unk0[9];
     s32 unk24;
@@ -63,7 +48,7 @@ typedef struct {
     s32 frame;
 } Cam;
 
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern Unk800EC060 D_800EC060;
 extern Rect16 D_80136DF0;
 extern s16 D_80136E30;
@@ -113,9 +98,9 @@ s32 func_80136208(void) {
     func_8005D00C();
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
-    D_800EC410.unk0C = 0;
-    func_80028F1C(D_800EC410.elems[D_800EC410.unk0C].unk5C);
-    func_80028D50(&D_800EC410.elems[D_800EC410.unk0C]);
+    D_800EC410.bufIdx = 0;
+    func_80028F1C(D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(D_800EC410.db[D_800EC410.bufIdx].draw);
     func_8002E540(0);
     D_80136E30 = 0;
     func_80136C94();
@@ -172,7 +157,7 @@ s32 func_80136208(void) {
         t->u.c.code = 0x60;
         t->xy = 0;
         t->wh = 0x1000180;
-        ot2 = (u32 *)&D_800EC410.elems[D_800EC410.unk0C].unk70[0x3FFC];
+        ot2 = &D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF];
         addp(ot2, t);
         D_800EC410.prim = (u8 *)(t + 1);
         if (func_80136724() < 0 && D_800E3950 == 0) {
@@ -180,10 +165,10 @@ s32 func_80136208(void) {
         }
         func_800286EC(0);
         func_8002E540(0);
-        D_800EC410.unk00++;
-        func_80028F1C(D_800EC410.elems[D_800EC410.unk0C].unk5C);
-        func_80028D50(&D_800EC410.elems[D_800EC410.unk0C]);
-        func_80028CE0(&D_800EC410.elems[D_800EC410.unk0C].unk70[0x3FFC]);
+        D_800EC410.frame++;
+        func_80028F1C(D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028D50(D_800EC410.db[D_800EC410.bufIdx].draw);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
         n = D_80137010.steps;
         if (n > 0) {
@@ -199,15 +184,15 @@ s32 func_80136208(void) {
         func_80136000(&D_80137010.pos, &D_80137010.tgt);
         D_80137010.frame++;
     }
-    D_800EC410.unk8128 = 0xD;
+    D_800EC410.gameMode = 0xD;
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
     func_8002E540(0);
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
     func_8005D00C();
-    func_80028F1C(D_800EC410.elems[D_800EC410.unk0C].unk5C);
-    func_80028D50(&D_800EC410.elems[D_800EC410.unk0C]);
+    func_80028F1C(D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(D_800EC410.db[D_800EC410.bufIdx].draw);
     func_8002E540(0);
     return 0;
 }

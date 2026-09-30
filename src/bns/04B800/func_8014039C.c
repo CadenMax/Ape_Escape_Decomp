@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     char pad0[0x18];
     u16 unk18;
     char pad1A[0x38 - 0x1A];
@@ -22,12 +23,7 @@ typedef struct Thing {
     s16 unk16;
 } Thing;
 
-typedef struct Big {
-    char pad0[0x8214];
-    Obj *unk8214;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void func_8004BD2C(Obj *);
@@ -37,7 +33,7 @@ s32 func_8014039C(Thing *arg0) {
     s32 temp;
     Obj *obj;
 
-    obj = D_800EC410.unk8214 + arg0->unk4;
+    obj = D_800EC410.roomObjs + arg0->unk4;
     temp = arg0->unkC;
     arg0->unk2 = 0;
     arg0->unk6 = 0;

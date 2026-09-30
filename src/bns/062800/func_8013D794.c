@@ -1,23 +1,10 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
     u32 len:8;
 } Tag;
-
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     Tag tag;
@@ -42,7 +29,7 @@ typedef struct {
     s8 size;
 } Ring;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -84,7 +71,7 @@ void func_8013D794(Ring *r) {
         r1 = r->size << 4;
         r2 = r1 + 16;
         p = (PolyG4 *)D_800EC410.prim;
-        ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+        ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
         do {
             b = (i - 1) << 8;
             a = i << 8;
@@ -110,7 +97,7 @@ void func_8013D794(Ring *r) {
             p++;
             i--;
         } while (i > 0);
-        { Tag *o2 = D_800EC410.buf[D_800EC410.bufIdx].ot;
+        { Tag *o2 = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
         D_800EC410.prim = (u8 *)p;
         t = (Tpage *)D_800EC410.prim;
         t->tag.len = 1;

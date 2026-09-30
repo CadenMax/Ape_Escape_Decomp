@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Entity {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -24,19 +25,14 @@ typedef struct Cmd {
     s16 unk8;
 } Cmd;
 
-typedef struct Big {
-    u8 pad0[0x8214];
-    Entity *ents;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_801405C4(Cmd *arg0) {
     Entity *ent;
     s16 idx;
 
-    ent = &D_800EC410.ents[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->unk4];
     idx = ent->unkE;
     if (idx >= 0) {
         *D_800B4E24[idx].model |= 0x2000;

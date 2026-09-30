@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct AnimEntry {
     u16 unk0;
@@ -17,7 +18,7 @@ typedef struct Sprite {
 } Sprite;
 
 extern Sprite D_801418F8;
-extern u16 D_800EC410;
+extern Game D_800EC410;
 
 extern void func_8013E3B4(Zako *);
 extern s32 func_8005830C(Zako *, s32);
@@ -37,5 +38,5 @@ void func_8013E49C(Zako *arg0, void *arg1) {
         arg0->flags.w |= 1;
     }
     func_8013E310(arg0, &D_801418F8, 0x78, 0x78);
-    func_8006F2D4(arg1, &D_801418F8, D_800EC410);
+    func_8006F2D4(arg1, &D_801418F8, (u16)D_800EC410.frame);
 }

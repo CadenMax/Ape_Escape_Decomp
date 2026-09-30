@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Ent {
     s16 unk0;
@@ -11,12 +12,7 @@ typedef struct Ent {
     s16 velDown;
 } Ent;
 
-typedef struct Big {
-    u8 pad[0x8214];
-    u8 *ptr;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern void Sound_PlaySEAt_80087AF8(s32, void *, s32);
 extern void func_8014019C(Ent *);
 
@@ -24,7 +20,7 @@ s32 func_801400B8(Ent *arg0) {
     u8 *sp;
     s16 st;
 
-    sp = D_800EC410.ptr + arg0->id * 0x38;
+    sp = (u8 *)D_800EC410.roomObjs + arg0->id * 0x38;
     st = arg0->state;
     if (st != 2) {
         if ((st < 3) || (st == 4) || (st != 5)) {

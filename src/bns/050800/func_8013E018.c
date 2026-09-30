@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Obj {
     u8 unk00[0x14];
@@ -6,19 +7,8 @@ typedef struct Obj {
     u8 unk18[0x58];
 } Obj;
 
-typedef struct Big {
-    u8 unk00[0x4078];
-} Big;
-
-typedef struct Ctrl {
-    u8 unk00[0xC];
-    s32 unkC;
-    u8 unk10[0x70];
-    Big arr[1];
-} Ctrl;
-
 extern Obj D_80142270[];
-extern Ctrl D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E7DC0[];
 
 extern s32 func_80051430(void *, s32, s32);
@@ -39,6 +29,6 @@ void func_8013E018(s32 arg0, s32 arg1) {
         func_80030E80(obj->unk14, sp10);
         Model_PoseBones_800157A0(obj, 3);
         Model_ProjectVerts_80016A80(obj);
-        func_80016EDC(&D_800EC410.arr[D_800EC410.unkC], D_800E7DC0, obj);
+        func_80016EDC(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, obj);
     }
 }

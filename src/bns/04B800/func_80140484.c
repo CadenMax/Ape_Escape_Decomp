@@ -1,19 +1,15 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     u8 pad0[0x18];
     u16 unk18;
     u8 pad1A[0x2C - 0x1A];
     s16 unk2C;
     u8 pad2E[0x38 - 0x2E];
 } Obj;
-
-typedef struct Big {
-    u8 pad[0x8214];
-    Obj *objs;
-} Big;
 
 typedef struct XZ {
     s16 x;
@@ -47,7 +43,7 @@ typedef struct Ctrl {
     s16 unk16;
 } Ctrl;
 
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 
@@ -81,7 +77,7 @@ s32 func_80140484(Ctrl *c) {
     if (c->state != 0) {
         return 0;
     }
-    obj = &D_800EC410.objs[c->unk4];
+    obj = &D_800EC410.roomObjs[c->unk4];
     if (c->unkA == 0) {
         Sound_StopSE_80088144(0xB1, c->unk14);
         Sound_StopSE_80088144(0xB2, c->unk16);

@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -23,7 +24,7 @@ typedef struct {
 } Vec3s;
 
 extern u16 D_800AE9D0;
-extern void *D_800EC410[];
+extern Game D_800EC410;
 extern void Effect_Spawn_80069918(s32, Vec3s *);
 
 s32 func_80142810(Arg0 *arg0) {
@@ -32,7 +33,7 @@ s32 func_80142810(Arg0 *arg0) {
     s32 step;
     s32 i;
 
-    sd = (SpawnData *)D_800EC410[8325] + arg0->unk4;
+    sd = D_800EC410.roomObjs + arg0->unk4;
     step = -0x900 - sd->unk2;
     if (step > 0x6E8) {
         step = 0x6E8;

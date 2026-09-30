@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u16 unk0;
@@ -14,16 +15,7 @@ typedef struct {
     u16 unk24;
 } Scratch;
 
-typedef struct {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u8 pad812A[4];
-    u16 unk812E;
-    u8 pad8130[0x20];
-    s32 unk8150;
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern u8 D_8013B608[];
 extern u8 D_8013B5D2[];
 extern u8 D_8013B58A[];
@@ -54,7 +46,7 @@ void func_80139248(void) {
     u8 *q;
     u16 m;
 
-    m = D_800EC410.unk812E;
+    m = D_800EC410.room;
     if (m == 0x13 || m == 0x24) {
         Briefing_DrawLines_8013912C(D_8013B608, 3);
         return;
@@ -62,7 +54,7 @@ void func_80139248(void) {
     sc = (Scratch *)0x1F800000;
     lvl = Room_Level_80010CC0(m);
     func_80097DEC(lvl, sc);
-    switch (D_800EC410.unk8128) {
+    switch (D_800EC410.gameMode) {
     case 0xA:
         switch ((s16)sc->unk10) {
         case 0:

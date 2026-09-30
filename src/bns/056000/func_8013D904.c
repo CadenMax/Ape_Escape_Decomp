@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern void func_80052058(Zako *, s32);
 
 void func_8013D904(Zako *e) {
@@ -9,7 +10,7 @@ void func_8013D904(Zako *e) {
 
     if (e->anim == 4) {
         anim = 0x9D;
-    } else if ((e->anim == 0xA) && ((D_800EC410 % 6) < 3) &&
+    } else if ((e->anim == 0xA) && ((D_800EC410.frame % 6) < 3) &&
                ((*(u16 *)((u8 *)e->animTable + e->anim * 4) + 0x14) < e->animFrame)) {
         anim = 0x9D;
     } else if ((e->anim == 6) || (e->anim == 0xC) || (e->anim == 8)) {

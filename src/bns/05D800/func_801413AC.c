@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Actor {
     /* 0x00 */ s16 unk0;
@@ -11,7 +12,7 @@ typedef struct Actor {
     /* 0x0E */ s16 unkE;
 } Actor;
 
-typedef struct Slot {
+typedef struct RoomObj {
     /* 0x00 */ u8 unk0[0x18];
     /* 0x18 */ u16 unk18;
     /* 0x1A */ u8 unk1A[0x18];
@@ -19,12 +20,7 @@ typedef struct Slot {
     /* 0x34 */ u8 unk34[4];
 } Slot;
 
-typedef struct Globals {
-    /* 0x0000 */ u8 pad0[0x8214];
-    /* 0x8214 */ Slot *unk8214;
-} Globals;
-
-extern Globals D_800EC410;
+extern Game D_800EC410;
 
 extern s32 func_800879B8(s32, s32);
 extern s32 Sound_StopSE_80088144(s32, s32);
@@ -33,7 +29,7 @@ s32 func_801413AC(Actor *arg0) {
     Slot *slot;
     s16 state;
 
-    slot = &D_800EC410.unk8214[arg0->unk4];
+    slot = &D_800EC410.roomObjs[arg0->unk4];
     state = arg0->unk2;
     if (state == 1) {
         if (slot->unk32 == state) {

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Entry {
     u16 unk0;
@@ -68,17 +69,11 @@ typedef struct Sys {
     u16 unk12E;
 } Sys;
 
-typedef struct Gfx {
-    u32 unk0;
-    u8 pad4[0x812E - 4];
-    u16 unk812E;
-} Gfx;
-
 extern Script D_8013B9D8_textCursor;
 extern Obj D_8013B730[];
 extern Event D_8013AF24[];
 extern Sys D_800F4410;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 
 extern s32 Room_Kind_80010CA4(s32);
 extern void func_80011F6C(s32);
@@ -227,7 +222,7 @@ void func_801385B0(void) {
             pc++;
             break;
         case 0x3C0:
-            w = D_800EC410.unk812E;
+            w = D_800EC410.room;
             if (w == 0x13 || w == 0x24) {
                 func_80011F6C(0x28);
             } else {
@@ -295,9 +290,9 @@ done:
         case 1:
             break;
         case 2:
-            if (D_800EC410.unk0 % 30 < 15) {
+            if (D_800EC410.frame % 30 < 15) {
                 func_80139508();
-                if (D_800F4410.unk12E != 0x13 && D_800F4410.unk12E != 0x24 && D_800EC410.unk0 % 30 == 0) {
+                if (D_800F4410.unk12E != 0x13 && D_800F4410.unk12E != 0x24 && D_800EC410.frame % 30 == 0) {
                     Sound_PlaySE_800878D0(0xAF);
                 }
             }

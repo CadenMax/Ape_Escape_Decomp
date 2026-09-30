@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Slot {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -16,7 +17,7 @@ typedef struct Slot {
     s16 unk16;
 } Slot;
 
-typedef struct Obj {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -28,15 +29,8 @@ typedef struct Obj {
     u8 pad[0x38 - 0x10];
 } Obj;
 
-typedef struct Big {
-    u8 pad0[0x8214];
-    Obj *unk8214;
-    u8 pad1[0x10];
-    Slot *unk8228;
-} Big;
-
 extern s32 D_800EC2CC;
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8014061C(Slot *arg0) {
@@ -49,8 +43,8 @@ s32 func_8014061C(Slot *arg0) {
         idx = arg0->unkA;
         arg0->unk2 = 1;
         if (idx >= 0) {
-            slot = &D_800EC410.unk8228[idx];
-            obj = &D_800EC410.unk8214[slot->unk4];
+            slot = &D_800EC410.spawnEntries[idx];
+            obj = &D_800EC410.roomObjs[slot->unk4];
             if (slot->unk2 == 1) {
                 slot->unk2 = 2;
                 idx2 = obj->unkE;

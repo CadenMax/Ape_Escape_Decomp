@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -7,26 +8,12 @@ typedef struct {
 } Tag;
 
 typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
-
-typedef struct {
     u8 tag[3];
     u8 len;
     u32 code;
 } Tpage;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern s32 D_8013FB50;
 extern u8 D_8013FB54[];
 extern s16 D_8013AF8E;
@@ -47,7 +34,7 @@ s32 func_8013F838(void) {
     ((Tpage *)D_800EC410.prim)->len = 1;
     ((Tpage *)D_800EC410.prim)->code = 0xE1000217;
     {
-        Tag *ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24m(ot, (u32)D_800EC410.prim << 8);
         setaddr24(D_800EC410.prim, t);

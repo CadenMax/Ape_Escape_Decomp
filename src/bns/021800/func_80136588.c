@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24, len:8;
@@ -15,16 +16,7 @@ typedef struct {
     s16 x, y, w, h;
 } Tile;
 
-typedef struct {
-    u32 flags;
-    Tile *prim;
-    Tag *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s16 D_8013AF4C;
 
 #define TILE_HEAD(p) \
@@ -49,7 +41,7 @@ s32 func_80136588(s16 d) {
     p->y = off + (D_8013AF4C + 0x6A);
     p->h = 0x88 - D_8013AF4C;
     {
-        DrawBuf *buf = &D_800EC410.buf[D_800EC410.index];
+        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }
@@ -60,7 +52,7 @@ s32 func_80136588(s16 d) {
     p->w = 0x180;
     p->h = 0x6A - D_8013AF4C;
     {
-        DrawBuf *buf = &D_800EC410.buf[D_800EC410.index];
+        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }
@@ -71,7 +63,7 @@ s32 func_80136588(s16 d) {
     p->h = 0x100;
     p->w = 0xC0 - (D_8013AF4C * 384) / 152;
     {
-        DrawBuf *buf = &D_800EC410.buf[D_800EC410.index];
+        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }
@@ -83,7 +75,7 @@ s32 func_80136588(s16 d) {
     p->x = q + 0xC0;
     p->w = 0xC0 - q;
     {
-        DrawBuf *buf = &D_800EC410.buf[D_800EC410.index];
+        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Item {
     s16 x;
@@ -7,7 +8,7 @@ typedef struct Item {
 } Item;
 
 extern Item D_801404A0[];
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern void func_80136000(u8 *, s32, s32, s32);
 
 s32 func_8013FF2C(s32 arg0) {
@@ -20,7 +21,7 @@ s32 func_8013FF2C(s32 arg0) {
         base = 0;
     }
     for (i = 0; i < 3; i++) {
-        if (D_801404A0[base + i].x != -2 || D_800EC410 % 20 < 11) {
+        if (D_801404A0[base + i].x != -2 || D_800EC410.frame % 20 < 11) {
             func_80136000(D_801404A0[base + i].data, D_801404A0[base + i].x, D_801404A0[base + i].y, 0);
         }
     }

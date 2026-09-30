@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Actor {
     u8 pad0[4];
@@ -47,12 +48,7 @@ typedef struct SndSlot {
     /* 0x1C */ s8 pad1C[4];
 } SndSlot;
 
-typedef struct Unk800EC410 {
-    /* 0x0000 */ u8 pad0[0x8254];
-    /* 0x8254 */ SndHeader *unk8254;
-} Unk800EC410;
-
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_801418F0;
 extern SndSlot D_801414F0[];
 
@@ -65,7 +61,7 @@ s32 func_8013D000(Actor *arg0) {
     s16 tmp;
 
     D_801418F0 = 0;
-    hdr = D_800EC410.unk8254;
+    hdr = D_800EC410.soundHeader;
     ent = hdr->unk8;
     if ((hdr->unk0 != 0x452E) || (hdr->unk2 != 0x46)) {
         return 1;

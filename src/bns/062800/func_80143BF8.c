@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct EntityA {
+typedef struct SpawnEntry {
     /* 0x00 */ s16 unk0;
     /* 0x02 */ s16 unk2;
     /* 0x04 */ s16 unk4;
@@ -15,7 +16,7 @@ typedef struct EntityA {
     /* 0x16 */ s16 unk16;
 } EntityA;
 
-typedef struct EntityB {
+typedef struct RoomObj {
     /* 0x00 */ s16 unk0;
     /* 0x02 */ s16 unk2;
     /* 0x04 */ s16 unk4;
@@ -36,14 +37,7 @@ typedef struct EntityB {
     /* 0x36 */ s16 unk36;
 } EntityB;
 
-typedef struct Globals {
-    /* 0x0000 */ u8 unk0[0x8214];
-    /* 0x8214 */ EntityB *unk8214;
-    /* 0x8218 */ u8 unk8218[0x10];
-    /* 0x8228 */ EntityA *unk8228;
-} Globals;
-
-extern Globals D_800EC410;
+extern Game D_800EC410;
 
 extern void func_80143E94(EntityB *, EntityA *);
 
@@ -52,7 +46,7 @@ s32 func_80143BF8(EntityA *arg0) {
     EntityA *temp_b;
     s16 temp_v1;
 
-    temp_a2 = &D_800EC410.unk8214[arg0->unk4];
+    temp_a2 = &D_800EC410.roomObjs[arg0->unk4];
     temp_a2->unk18 = (temp_a2->unk18 & 0xFFF0) | 1;
     arg0->unk2 = 0;
     arg0->unk12 = 0;
@@ -63,7 +57,7 @@ s32 func_80143BF8(EntityA *arg0) {
     temp_a2->unk36 = temp_a2->unkA;
     temp_v1 = arg0->unkA;
     if (temp_v1 >= 0) {
-        temp_b = D_800EC410.unk8228 + temp_v1;
+        temp_b = D_800EC410.spawnEntries + temp_v1;
         temp_b->unk6 = 0x1000;
     }
     if (temp_a2->unkE >= 0) {

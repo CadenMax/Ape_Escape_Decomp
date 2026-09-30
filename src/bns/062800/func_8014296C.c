@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -15,7 +16,7 @@ typedef struct Actor {
     s16 unk14;
 } Actor;
 
-typedef struct Ent {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -28,20 +29,13 @@ typedef struct Ent {
     u8 pad30[0x38 - 0x30];
 } Ent;
 
-typedef struct SubB {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x18 - 0x04];
 } SubB;
 
-typedef struct Globals {
-    u8 pad0[0x8214];
-    Ent *unk8214;
-    u8 pad8218[0x8228 - 0x8218];
-    SubB *unk8228;
-} Globals;
-
-extern Globals D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern s16 func_800879B8(s32, s32);
@@ -58,11 +52,11 @@ s32 func_8014296C(Actor *p) {
     s16 pos;
     s16 pos2;
 
-    ent = &D_800EC410.unk8214[p->unk4];
+    ent = &D_800EC410.roomObjs[p->unk4];
 
     switch (p->unk2) {
     case 0:
-        sb = &D_800EC410.unk8228[p->unk8];
+        sb = &D_800EC410.spawnEntries[p->unk8];
         state = sb->unk2;
         if (state == 1) {
             p->unk2 = state;
@@ -80,7 +74,7 @@ s32 func_8014296C(Actor *p) {
             Sound_PlaySE_800878D0(0x6B);
             ent->unk4 = ent->unk28 + p->unkC;
             ent->unk28 = ent->unk4;
-            ent = &D_800EC410.unk8214[p->unk4 + 1];
+            ent = &D_800EC410.roomObjs[p->unk4 + 1];
             pos = ent->unk28 + p->unkC;
             idx = ent->unkE;
             ent->unk4 = pos;
@@ -90,7 +84,7 @@ s32 func_8014296C(Actor *p) {
             ent->unk28 = ent->unk4;
         } else {
             ent->unk4 = ent->unk28 + p->unk6 * p->unkC / lim;
-            ent = &D_800EC410.unk8214[p->unk4 + 1];
+            ent = &D_800EC410.roomObjs[p->unk4 + 1];
             pos2 = ent->unk28 + p->unk6 * p->unkC / p->unkA;
             idx2 = ent->unkE;
             ent->unk4 = pos2;
@@ -106,7 +100,7 @@ s32 func_8014296C(Actor *p) {
             p->unk6 = p->unk10;
         }
         ent->unk2E = 0x168 - p->unk6 * (0x168 - p->unkE) / p->unk10;
-        ent = &D_800EC410.unk8214[p->unk4 + 1];
+        ent = &D_800EC410.roomObjs[p->unk4 + 1];
         ent->unk2E = 0x168 - p->unk6 * (0x168 - p->unkE) / p->unk10;
         break;
     }

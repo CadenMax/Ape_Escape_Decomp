@@ -1,17 +1,13 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     u8 pad0[0x18];
     u16 flags;
     u8 pad1A[0x1E - 0x1A];
     s16 unk1E;
     u8 pad20[0x38 - 0x20];
 } Obj;
-
-typedef struct Mgr {
-    u8 pad0[0x8214];
-    Obj *objs;
-} Mgr;
 
 typedef struct Ctrl {
     s16 unk0;
@@ -28,7 +24,7 @@ typedef struct Ctrl {
     s16 unk16;
 } Ctrl;
 
-extern Mgr D_800EC410;
+extern Game D_800EC410;
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80091CE4(s32, s32, s32);
 
@@ -37,11 +33,11 @@ s32 func_80140EF8(Ctrl *ctrl) {
 
     switch (ctrl->state) {
     case 0:
-        obj = &D_800EC410.objs[ctrl->unk10];
+        obj = &D_800EC410.roomObjs[ctrl->unk10];
         if (obj->unk1E >= 0) {
             ctrl->state = 1;
             obj->flags |= 0x8000;
-            obj = &D_800EC410.objs[ctrl->unkC];
+            obj = &D_800EC410.roomObjs[ctrl->unkC];
             obj->flags |= 0x8000;
             ctrl->unk6 = 0;
             Sound_PlaySE_800878D0(0x80);
@@ -53,18 +49,18 @@ s32 func_80140EF8(Ctrl *ctrl) {
         ctrl->unk6 += 0x20;
         if (ctrl->unk6 >= 0x401) {
             ctrl->state = 2;
-            obj = &D_800EC410.objs[ctrl->unkE];
+            obj = &D_800EC410.roomObjs[ctrl->unkE];
             obj->flags &= 0x7FFF;
-            obj = &D_800EC410.objs[ctrl->unk12];
+            obj = &D_800EC410.roomObjs[ctrl->unk12];
             obj->flags &= 0x7FFF;
         }
         break;
     case 2:
-        obj = &D_800EC410.objs[ctrl->unk12];
+        obj = &D_800EC410.roomObjs[ctrl->unk12];
         if (obj->unk1E >= 0) {
             ctrl->state = 3;
             obj->flags |= 0x8000;
-            obj = &D_800EC410.objs[ctrl->unkE];
+            obj = &D_800EC410.roomObjs[ctrl->unkE];
             obj->flags |= 0x8000;
             ctrl->unk6 = 0x400;
             Sound_PlaySE_800878D0(0x80);
@@ -76,9 +72,9 @@ s32 func_80140EF8(Ctrl *ctrl) {
         ctrl->unk6 -= 0x20;
         if (ctrl->unk6 < 0) {
             ctrl->state = 0;
-            obj = &D_800EC410.objs[ctrl->unkC];
+            obj = &D_800EC410.roomObjs[ctrl->unkC];
             obj->flags &= 0x7FFF;
-            obj = &D_800EC410.objs[ctrl->unk10];
+            obj = &D_800EC410.roomObjs[ctrl->unk10];
             obj->flags &= 0x7FFF;
         }
         break;

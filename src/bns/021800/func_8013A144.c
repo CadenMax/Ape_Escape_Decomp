@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -33,25 +34,16 @@ typedef struct {
 } DrawBuf;
 
 typedef struct {
-    u32 flags;
-    Poly *prim;
-    Tag *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-typedef struct {
     u8 pad[0x2C];
     s16 toggle;
 } State;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern State D_8013B9D8_textCursor;
 
 void func_8013A144(s32 x, s32 y) {
     Poly *p = D_800EC410.prim;
-    DrawBuf *buf = &D_800EC410.buf[D_800EC410.index];
+    DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
     Tag *ot;
     Tile *t;
     p->len = 9;

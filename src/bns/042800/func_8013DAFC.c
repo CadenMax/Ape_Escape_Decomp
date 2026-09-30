@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Obj {
     u8 pad0[2];
@@ -14,7 +15,7 @@ typedef struct Obj {
     s16 unk12;
 } Obj;
 
-typedef struct Ent38 {
+typedef struct RoomObj {
     u8 pad0[0xE];
     s16 unkE;
     u8 pad10[0x18 - 0x10];
@@ -26,12 +27,7 @@ typedef struct Ent38 {
     u8 pad34[0x38 - 0x34];
 } Ent38;
 
-typedef struct Glob {
-    u8 pad0[0x8214];
-    Ent38 *unk8214;
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void func_8013DC70(s32, s32);
@@ -41,7 +37,7 @@ s32 func_8013DAFC(Obj *arg0) {
     Ent38 *ent;
     s32 idx;
 
-    ent = &D_800EC410.unk8214[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         if (arg0->unkA == 1 && ent->unk1E >= 0) {

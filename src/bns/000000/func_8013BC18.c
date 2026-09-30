@@ -1,10 +1,6 @@
 #include "ctx.h"
 #include "tag24.h"
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
+#include "game.h"
 
 typedef struct {
     s16 x, y, w, h;
@@ -16,22 +12,14 @@ typedef struct {
     u8 pad[0x5C - 0xC];
 } DrawEnv;
 
+// The draw buffers seen from the start of D_800EC410, down to the DRAWENV.
 typedef struct {
+    u8 pad[0x10];
     DrawEnv draw;
-    u8 disp[0x14];
-    Tag ot[0x1000];
-    u8 pad[8];
-} DrawBuf;
+    u8 pad6C[0x400C];
+} DrawView;
 
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    DrawBuf buf[2];
-} GfxCtx;
-
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Rect D_8013C810;
 extern Rect D_8013C820[];
 extern s32 D_8013C850;
@@ -47,14 +35,14 @@ void func_8013BC18(void) {
 
     prim = D_800EC410.prim;
     r = D_8013C810;
-    r.y = D_800EC410.buf[D_800EC410.bufIdx].draw.ofs[1];
+    r.y = ((DrawView *)&D_800EC410)[D_800EC410.bufIdx].draw.ofs[1];
     for (i = 0; i < D_8013C850; i++) {
         r.x = i << 6;
         func_8002B3A0(prim, &r, D_8013C820[i].x, D_8013C820[i].y);
-        addp(D_800EC410.buf[D_800EC410.bufIdx].ot, prim);
+        addp(D_800EC410.db[D_800EC410.bufIdx].ot, prim);
         prim += 0x18;
     }
     func_8002B400(prim, 1);
-    addp(D_800EC410.buf[D_800EC410.bufIdx].ot, prim);
+    addp(D_800EC410.db[D_800EC410.bufIdx].ot, prim);
     D_800EC410.prim = prim + 0xC;
 }

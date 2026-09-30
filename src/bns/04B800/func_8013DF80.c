@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "zako.h"
 #include "player.h"
+#include "game.h"
 
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 
 extern s32 func_8002FC40(s32);
@@ -19,8 +20,8 @@ void func_8013DF80(Zako *arg0) {
 
     phase = arg0->countdown % 5;
     if (phase == 0) {
-        sp18[0] = (D_800EC2A0_player.posX + ((func_8002FC40((D_800EC410 << 12) / 100) * 400) / 4096)) - arg0->posX;
-        dz = (func_8002FB70((D_800EC410 << 12) / 100) * 400) / 4096;
+        sp18[0] = (D_800EC2A0_player.posX + ((func_8002FC40((D_800EC410.frame << 12) / 100) * 400) / 4096)) - arg0->posX;
+        dz = (func_8002FB70((D_800EC410.frame << 12) / 100) * 400) / 4096;
         sp18[2] = (D_800EC2A0_player.posZ + dz) - arg0->posZ;
         sp18[1] = D_800EC2A0_player.posY - ((u16)arg0->posY + 0x7D);
         func_80030200(sp18, sp18, dz);

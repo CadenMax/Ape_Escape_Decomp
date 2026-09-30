@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 x;
@@ -8,26 +9,11 @@ typedef struct {
 } Rect;
 
 typedef struct {
-    u8 unk0[0x5C];
-    s32 unk5C;
-    u8 unk60[0x4074 - 0x60];
-    s32 unk4074;
-} Elem;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    Elem arr[2];
-} Foo;
-
-typedef struct {
     u8 unk0[0x20];
     s32 unk20;
 } Bar;
 
-extern Foo D_800EC410;
+extern Game D_800EC410;
 extern Bar D_800E3950;
 
 extern void func_80028900(Rect *, s32, s32, s32);
@@ -61,12 +47,12 @@ s32 func_801362A8(void) {
     func_8002E540(0);
     Load_StartTable_80011104(0, 0);
 
-    D_800EC410.unkC = 1;
-    D_800EC410.unk4 = D_800EC410.arr[D_800EC410.unkC].unk4074;
-    func_80028F1C(&D_800EC410.arr[1].unk5C);
+    D_800EC410.bufIdx = 1;
+    D_800EC410.prim = (void *)D_800EC410.db[D_800EC410.bufIdx].ot[0x1001]; // the word after the OT
+    func_80028F1C(&D_800EC410.db[1].disp);
     var_s1 = -1;
     var_s2 = 1;
-    func_80028D50(&D_800EC410.arr[D_800EC410.unkC]);
+    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
 
     while (1) {
         func_80013254(0);

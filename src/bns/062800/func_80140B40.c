@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 extern u16 D_800AE9D0;
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_801449E4;
 
 extern void func_800A3820(void *, s32, s32);
@@ -27,7 +28,7 @@ void func_80140B40(Zako *arg0) {
         Obj_PlaySE_80055424(arg0, 0x5B);
         func_8013D54C(2, arg0->slot, &sp18, &sp18, 0);
     }
-    if (D_800EC410 % 10 == 0) {
+    if (D_800EC410.frame % 10 == 0) {
         func_8006B5D0(sp18.vx, sp18.vy, sp18.vz);
         func_80070310(&sp18, &D_801449E4);
     }

@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     s16 x;
     s16 y;
     s16 z;
@@ -9,11 +10,6 @@ typedef struct Obj {
     s16 unk8;
     u8 padA[0x38 - 0xA];
 } Obj;
-
-typedef struct Big {
-    u8 pad[0x8214];
-    Obj *objs;
-} Big;
 
 typedef struct Ctrl {
     s16 unk0;
@@ -25,7 +21,7 @@ typedef struct Ctrl {
     s16 unk14;
 } Ctrl;
 
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
@@ -37,7 +33,7 @@ s32 func_8013F8FC(Ctrl *c) {
     Obj *obj;
     s32 k;
 
-    obj = &D_800EC410.objs[c->unk4];
+    obj = &D_800EC410.roomObjs[c->unk4];
     D_800B4E24[c->arr[1]].posX = obj->x;
     D_800B4E24[c->arr[1]].posY = obj->y - obj->unk8;
     D_800B4E24[c->arr[1]].posZ = obj->z + obj->unk6;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Struct8013C5C8 {
     s16 unk0;
@@ -24,18 +25,6 @@ typedef struct StructInner {
     u16 unk2;
 } StructInner;
 
-typedef struct Struct16 {
-    u8 unk0[0x10];
-} Struct16;
-
-typedef struct Struct800EC410 {
-    u8 pad0[0xC];
-    s32 unkC;
-    u8 pad10[0x70];
-    Struct16 unk80[1023];
-    u8 pad4078[8];
-} Struct800EC410;
-
 typedef struct Struct800EC060 {
     u8 pad0[0x20];
     u8 unk20;
@@ -47,7 +36,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 extern Struct8013C5C0 D_8013C5C0;
 extern Struct8013C5C8 D_8013C5C8;
-extern Struct800EC410 D_800EC410[];
+extern Game D_800EC410;
 extern Struct800EC060 D_800EC060;
 
 extern StructInner **func_80139950(s32);
@@ -73,9 +62,9 @@ void func_80138484(StructArg0 *arg0, MATRIX *arg1) {
     D_8013C5C8.unk6 = 0;
     if (func_80139E64(arg0->unk3) & 1) {
         func_80031600(0xFF, 0xFF, 0xFF);
-        func_8013BA20(&D_800EC410[D_800EC410[0].unkC].unk80[(*temp)->unk2 & 0xF], &D_800E7DC0, temp, &D_8013C5C8);
+        func_8013BA20(&D_800EC410.db[D_800EC410.bufIdx].ot[((*temp)->unk2 & 0xF) * 4], &D_800E7DC0, temp, &D_8013C5C8);
         func_80031600(D_800EC060.unk20, D_800EC060.unk21, D_800EC060.unk22);
     } else {
-        func_8013BA20(&D_800EC410[D_800EC410[0].unkC].unk80[(*temp)->unk2 & 0xF], &D_800E7DC0, temp, &D_8013C5C8);
+        func_8013BA20(&D_800EC410.db[D_800EC410.bufIdx].ot[((*temp)->unk2 & 0xF) * 4], &D_800E7DC0, temp, &D_8013C5C8);
     }
 }

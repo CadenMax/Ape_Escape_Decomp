@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     unsigned int addr : 24;
@@ -8,13 +9,7 @@ typedef struct {
     u32 xy1;
 } LINE_F2;
 
-typedef struct {
-    s32 frame;
-    LINE_F2 *prim;
-    u32 *ot;
-} GfxEnv;
-
-extern GfxEnv D_800EC410;
+extern Game D_800EC410;
 extern LINE_F2 *D_800EC414;
 extern MATRIX D_800AF180;
 

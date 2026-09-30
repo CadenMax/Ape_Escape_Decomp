@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u16 unk0;
@@ -33,23 +34,9 @@ typedef struct {
     u8 pad4[0xC];
 } Obj;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    void *unk8;
-    u8 padC[0x8260 - 0xC];
-    s16 unk8260;
-    s16 unk8262;
-    s16 unk8264;
-    s16 pad8266;
-    s16 unk8268;
-    s16 unk826A;
-    s16 unk826C;
-} GameCtx;
-
 extern Actor D_80137870[2];
 extern Obj D_801379C0[2];
-extern GameCtx D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7DC0;
 extern MATRIX D_800E9D20[];
 extern MATRIX D_800F47F0[];
@@ -80,12 +67,12 @@ void Title_DrawScene_8013674C(void) {
     Actor *a;
 
     a = D_80137870;
-    D_800EC410.unk8268 = 0;
-    D_800EC410.unk826A = -0xDA;
-    D_800EC410.unk826C = 0;
-    D_800EC410.unk8260 = func_8002FB70(D_800EC410.unk0 << 3) / 5;
-    D_800EC410.unk8262 = (func_8002FB70(D_800EC410.unk0 << 2) >> 2) - 0x500;
-    D_800EC410.unk8264 = func_8002FC40(D_800EC410.unk0 << 3) / 5;
+    D_800EC410.cameraAt.vx = 0;
+    D_800EC410.cameraAt.vy = -0xDA;
+    D_800EC410.cameraAt.vz = 0;
+    D_800EC410.cameraEye.vx = func_8002FB70(D_800EC410.frame << 3) / 5;
+    D_800EC410.cameraEye.vy = (func_8002FB70(D_800EC410.frame << 2) >> 2) - 0x500;
+    D_800EC410.cameraEye.vz = func_8002FC40(D_800EC410.frame << 3) / 5;
     Camera_LookAt_80046690(&D_800F4670_cameraEye, &D_800F4678_cameraAt, &D_800E7980_viewMatrix, &D_800EC3F0, 0);
 
     a->unk24 = 0;
@@ -99,7 +86,7 @@ void Title_DrawScene_8013674C(void) {
     }
     Model_PoseBones_800157A0(a, 1);
     Model_ProjectVerts_80016A80(a);
-    Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, a);
+    Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, a);
     func_8001F624(&a->unk24, a->unk28, 0x60, 0);
     a++;
 
@@ -112,7 +99,7 @@ void Title_DrawScene_8013674C(void) {
     m.t[2] = 0;
     func_8002FF70(&D_800E9D20[D_801379C0[0].unk0->unk4], &m, &m);
     func_800161E0(&D_801379C0[0], &m, &D_800E7DC0);
-    Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, &D_801379C0[0]);
+    Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_801379C0[0]);
 
     a->unk24 = 0;
     a->unk28 = 0;
@@ -125,9 +112,9 @@ void Title_DrawScene_8013674C(void) {
     }
     Model_PoseBones_800157A0(a, 3);
     Model_ProjectVerts_80016A80(a);
-    func_80017DB4(D_800EC410.unk8, &D_800E7DC0, a, 0x400);
+    func_80017DB4(D_800EC410.ot, &D_800E7DC0, a, 0x400);
     func_800161E0(&D_801379C0[1], &D_800E9D20[D_801379C0[1].unk0->unk4], &D_800E7DC0);
-    Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, &D_801379C0[1]);
+    Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_801379C0[1]);
     func_8001F624(&a->unk24, a->unk28, 0x40, 0);
 
     v.vx = 0;

@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Sub38 {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -35,7 +36,7 @@ typedef struct Vec6 {
     s16 c;
 } Vec6;
 
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern s32 D_800EC2CC;
 extern void func_80087C0C(s32, s32, s32, Sub38 *);
@@ -43,14 +44,12 @@ extern void func_80091E04(s32, Vec6 *, s32);
 
 s32 func_8013F240(MyActor *arg0, s32 arg1) {
     Vec6 sp10;
-    u8 *p;
     Sub38 *base;
     Sub38 *sp;
     Sub38 *ap;
     s32 var;
 
-    p = D_800EC410;
-    base = *(Sub38 **)(p + 0x8214);
+    base = D_800EC410.roomObjs;
     sp = &base[arg0->unk4];
     ap = &base[arg0->unkA];
     sp->unk0 += ap->unk0 - arg0->unkC;

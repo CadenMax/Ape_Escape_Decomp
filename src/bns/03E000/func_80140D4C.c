@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -14,11 +15,6 @@ typedef struct Obj {
     s16 unk26;
     u8 pad28[0x38 - 0x28];
 } Obj;
-
-typedef struct Mgr {
-    u8 pad0[0x8214];
-    Obj *objs;
-} Mgr;
 
 typedef struct Ctrl {
     s16 unk0;
@@ -34,7 +30,7 @@ typedef struct Ctrl {
     s16 unk14;
 } Ctrl;
 
-extern Mgr D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern Player D_800EC2A0_player;
 extern RoomModel *D_800B4E24;
@@ -56,7 +52,7 @@ static inline void set_y(Obj *o, s16 y) {
 }
 
 s32 func_80140D4C(Ctrl *ctrl) {
-    Obj *o = &D_800EC410.objs[ctrl->unk4];
+    Obj *o = &D_800EC410.roomObjs[ctrl->unk4];
     s32 dx, dy, dz;
     s32 d;
     s16 v;

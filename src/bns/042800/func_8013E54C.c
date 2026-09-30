@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -11,11 +12,6 @@ typedef struct Anim {
     s16 unkC;
     s16 unkE;
 } Anim;
-
-typedef struct AnimCtx {
-    u8 pad0[0x821C];
-    Anim *anims;
-} AnimCtx;
 
 typedef struct Obj {
     s16 unk0;
@@ -34,7 +30,7 @@ typedef struct Obj {
     s16 unk32;
 } Obj;
 
-extern AnimCtx D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern s16 func_80088ACC(Obj *);
 
@@ -52,7 +48,7 @@ s32 func_8013E54C(Obj *arg0) {
         return 0;
     }
 
-    anim = &D_800EC410.anims[arg0->unk22];
+    anim = &((Anim *)D_800EC410.pathNodes)[arg0->unk22];
     t = arg0->unkC;
     denom = anim->unkC * 2;
     nx = (u16)arg0->unk24 + t * (anim->unk0 - arg0->unk24) / denom;
@@ -77,11 +73,11 @@ s32 func_8013E54C(Obj *arg0) {
     if (arg0->unkC >= anim->unkC * 2) {
         arg0->unkC = 0;
         arg0->unk22 = anim->unkE;
-        if (D_800EC410.anims[arg0->unk22].unkC <= 0) {
-            arg0->unk24 = D_800EC410.anims[arg0->unk22].unk0;
-            arg0->unk26 = D_800EC410.anims[arg0->unk22].unk2;
-            arg0->unk28 = D_800EC410.anims[arg0->unk22].unk4;
-            arg0->unk22 = D_800EC410.anims[arg0->unk22].unkE;
+        if (((Anim *)D_800EC410.pathNodes)[arg0->unk22].unkC <= 0) {
+            arg0->unk24 = ((Anim *)D_800EC410.pathNodes)[arg0->unk22].unk0;
+            arg0->unk26 = ((Anim *)D_800EC410.pathNodes)[arg0->unk22].unk2;
+            arg0->unk28 = ((Anim *)D_800EC410.pathNodes)[arg0->unk22].unk4;
+            arg0->unk22 = ((Anim *)D_800EC410.pathNodes)[arg0->unk22].unkE;
             arg0->unk32 = 0;
         } else {
             arg0->unk24 = anim->unk0;

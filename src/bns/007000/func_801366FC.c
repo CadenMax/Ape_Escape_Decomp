@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 x;
@@ -7,19 +8,7 @@ typedef struct {
     s16 h;
 } Rect16;
 
-typedef struct {
-    /* 0x0000 */ u8 draw[0x5C];
-    /* 0x005C */ u8 disp[0x14];
-    /* 0x0070 */ u32 ot[0x1002];
-} GfxBuf; /* 0x4078 */
-
-typedef struct {
-    /* 0x00 */ u8 unk00[0xC];
-    /* 0x0C */ s32 idx;
-    /* 0x10 */ GfxBuf buf[2];
-} GfxCtx;
-
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 
 extern void func_80028900(Rect16 *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -39,7 +28,7 @@ extern void func_80028CE0(void *);
 s32 func_801366FC(void) {
     Rect16 rect;
     s32 i;
-    GfxCtx *ctx;
+    Game *ctx;
     u32 dispBase;
     u32 drawBase;
     u32 otBase;
@@ -67,9 +56,9 @@ s32 func_801366FC(void) {
 
     i = 0;
     ctx = &D_800EC410;
-    dispBase = (u32)ctx->buf[0].disp;
-    drawBase = (u32)ctx->buf[0].draw;
-    otBase = (u32)ctx->buf[0].ot;
+    dispBase = (u32)ctx->db[0].disp;
+    drawBase = (u32)ctx->db[0].draw;
+    otBase = (u32)ctx->db[0].ot;
     while (1) {
         func_80013254(0);
         func_8005DF78();
@@ -82,8 +71,8 @@ s32 func_801366FC(void) {
         Cd_Manage_800125B8();
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C((void *)(ctx->idx * 0x4078 + dispBase));
-        func_80028D50((void *)(ctx->idx * 0x4078 + drawBase));
-        func_80028CE0((void *)(ctx->idx * 0x4078 + otBase + 0x3FFC));
+        func_80028F1C((void *)(ctx->bufIdx * 0x4078 + dispBase));
+        func_80028D50((void *)(ctx->bufIdx * 0x4078 + drawBase));
+        func_80028CE0((void *)(ctx->bufIdx * 0x4078 + otBase + 0x3FFC));
     }
 }

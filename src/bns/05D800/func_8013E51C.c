@@ -1,13 +1,14 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern s32 func_8002FB70(s32);
 extern void func_8013E46C(s16*, s16*, s32, s32, s32);
 
 void func_8013E51C(Zako* self, s32 arg1) {
     s32 d;
 
-    d = (func_8002FB70((s32) ((D_800EC410 % 60) * 4096 / 60)) * 50) >> 12;
+    d = (func_8002FB70((s32) ((D_800EC410.frame % 60) * 4096 / 60)) * 50) >> 12;
     func_8013E46C(&self->unkA8, &self->velY, arg1 - self->posY + d, 0x14, 4);
 }

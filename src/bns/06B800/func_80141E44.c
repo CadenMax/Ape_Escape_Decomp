@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Entry38 {
+typedef struct RoomObj {
     char pad0[2];
     s16 unk2;
     char pad4[4];
@@ -13,11 +14,6 @@ typedef struct Entry38 {
     char pad1A[0x1E];
 } Entry38;
 
-typedef struct BigStruct {
-    char pad0[0x8214];
-    Entry38 *unk8214;
-} BigStruct;
-
 typedef struct Actor {
     char pad0[2];
     s16 unk2;
@@ -27,7 +23,7 @@ typedef struct Actor {
     s16 unkA;
 } Actor;
 
-extern BigStruct D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Entry38 *);
@@ -38,7 +34,7 @@ s32 func_80141E44(Actor *arg0) {
     s16 div;
     s16 state;
 
-    entry = &D_800EC410.unk8214[arg0->unk4];
+    entry = &D_800EC410.roomObjs[arg0->unk4];
     state = arg0->unk2;
     if (state == 2) goto down;
     if (state < 3) goto end;

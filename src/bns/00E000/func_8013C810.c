@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 extern void func_8005D00C(void);
 extern void func_80028370(int);
@@ -11,7 +12,7 @@ extern s16 D_8013AF7E;
 extern s32 D_8013F2B0;
 extern s16 D_8013F2B4;
 extern s32 D_8013F2B8;
-extern s16 D_800EC410[];
+extern Game D_800EC410;
 
 s32 func_8013C810(void) {
     func_8005D00C();
@@ -38,6 +39,6 @@ s32 func_8013C810(void) {
         }
     }
 done:
-    D_800EC410[0x4094] = 0x15;
+    D_800EC410.gameMode = 0x15;
     return 0;
 }

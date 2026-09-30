@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Pair {
     u16 unk0;
@@ -32,18 +33,7 @@ typedef struct Item {
     s16 unk86;
 } Item;
 
-typedef struct BigElem {
-    u8 pad[0x4078];
-} BigElem;
-
-typedef struct GlobalBlk {
-    u8 pad00[0xC];
-    s32 unkC;
-    u8 pad10[0x70];
-    BigElem elems[1];
-} GlobalBlk;
-
-extern GlobalBlk D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800E7DC0;
 
 extern void func_80030200(s16 *, void *);
@@ -91,6 +81,6 @@ void func_80137DEC(Item *arr) {
         }
         Model_PoseBones_800157A0(p, 1);
         Model_ProjectVerts_80016A80(p);
-        Model_Draw_80017CF4(&D_800EC410.elems[D_800EC410.unkC], &D_800E7DC0, p);
+        Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
     }
 }

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 typedef struct Entry {
@@ -7,12 +8,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-typedef struct {
-    u8 pad[0x812E];
-    u16 unk812E;
-} Main;
-
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E78A2;
 extern s32 D_800EC2C8;
 extern u16 D_800AE9D0;
@@ -51,7 +47,7 @@ void func_8013FB20(Zako *a) {
     func_80058154(a, a->unk44);
     switch (a->state) {
     case 1:
-        if (D_800EC410.unk812E != 0x33 || D_800E78A2 == 1) {
+        if (D_800EC410.room != 0x33 || D_800E78A2 == 1) {
             if (a->homeY < D_800EC2C8 && D_800EC2C8 - a->homeY < 0x800) {
                 if (func_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
                     a->state = 2;

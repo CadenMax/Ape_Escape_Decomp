@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     u8 pad0[0xE];
     s16 unkE;
     u8 pad10[0x18 - 0x10];
@@ -14,21 +15,11 @@ typedef struct Obj {
     u8 pad2E[0x38 - 0x2E];
 } Obj;
 
-typedef struct Ent {
+typedef struct SpawnEntry {
     u8 pad0[0xA];
     s16 unkA;
     u8 padC[0xC];
 } Ent;
-
-typedef struct Big {
-    u32 frame;
-    u8 pad4[0x8100 - 4];
-    s32 unk8100;
-    u8 pad8104[0x8214 - 0x8104];
-    Obj *objs;
-    u8 pad8218[0x10];
-    Ent *ents;
-} Big;
 
 typedef struct Ctrl {
     s16 unk0;
@@ -40,7 +31,7 @@ typedef struct Ctrl {
     s16 unk16;
 } Ctrl;
 
-extern Big D_800EC410;
+extern Game D_800EC410;
 typedef struct { s16 v; } S16w;
 extern S16w D_800EC2F8;
 extern RoomModel *D_800B4E24;
@@ -58,7 +49,7 @@ s32 func_8013FD2C(Ctrl *c) {
     s32 i;
     Ent *e;
 
-    obj = &D_800EC410.objs[c->unk4];
+    obj = &D_800EC410.roomObjs[c->unk4];
     switch (c->state) {
     case 0:
         if (obj->unk1E >= 0) {
@@ -86,18 +77,18 @@ s32 func_8013FD2C(Ctrl *c) {
             c->state = 2;
             for (i = 1; i < 4; i++) {
                 if (c->list[i] >= 0) {
-                    o2 = &D_800EC410.objs[c->list[i]];
+                    o2 = &D_800EC410.roomObjs[c->list[i]];
                     o2->unk18 = (o2->unk18 & 0xFFF0) | 1;
                 }
             }
             if (c->unk14 >= 0) {
-                e = &D_800EC410.ents[c->unk14];
+                e = &D_800EC410.spawnEntries[c->unk14];
                 e->unkA = 0;
             }
         } else {
             for (i = 1; i < 4; i++) {
                 if (c->list[i] >= 0) {
-                    o2 = &D_800EC410.objs[c->list[i]];
+                    o2 = &D_800EC410.roomObjs[c->list[i]];
                     if (o2->unk2C > 0) {
                         o2->unk2C++;
                     } else {
@@ -109,7 +100,7 @@ s32 func_8013FD2C(Ctrl *c) {
                 }
             }
             if (c->unk14 >= 0) {
-                e = &D_800EC410.ents[c->unk14];
+                e = &D_800EC410.spawnEntries[c->unk14];
                 e->unkA = c->unk14 - c->unk14 * c->unk6 / 90;
             }
         }

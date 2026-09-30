@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D2;
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
@@ -17,7 +18,7 @@ void func_8013D7AC(Zako *o, SVECTOR *pos) {
     } else {
         n = 30;
     }
-    if (D_800EC410 % n < 5) {
+    if (D_800EC410.frame % n < 5) {
         D_800AE9D2 = D_800AE9D2 * 5 + 1;
         t = pos->vx + ((o->dir.vx * 75) >> 11) - 10;
         v.vx = t + (((u32)(D_800AE9D2 >> 8) * 5) >> 6);

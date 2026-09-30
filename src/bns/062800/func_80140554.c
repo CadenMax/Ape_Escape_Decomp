@@ -1,10 +1,11 @@
 #include "ctx.h"
+#include "game.h"
 
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern void func_80052058(s32 arg0, s32 arg1);
 
 void func_80140554(s32 arg0) {
-    switch (D_800EC410 & 3) {
+    switch (D_800EC410.frame & 3) {
     case 0:
         func_80052058(arg0, 0x1E);
         break;

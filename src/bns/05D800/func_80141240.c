@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Entity {
+typedef struct RoomObj {
     u8 unk00[0xE];
     s16 unkE;
     u8 unk10[8];
@@ -18,19 +19,14 @@ typedef struct Sub {
     s16 unkA;
 } Sub;
 
-typedef struct Table {
-    u8 unk0[0x8214];
-    Entity *unk8214;
-} Table;
-
 extern RoomModel *D_800B4E24;
-extern Table D_800EC410;
+extern Game D_800EC410;
 
 s32 func_80141240(Sub *arg0) {
     Entity *e;
     s16 idx;
 
-    e = &D_800EC410.unk8214[arg0->unk4];
+    e = &D_800EC410.roomObjs[arg0->unk4];
     if (arg0->unkA == 0) {
         arg0->unk2 = 0;
     } else {

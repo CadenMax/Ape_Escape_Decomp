@@ -1,35 +1,16 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 x, y, w, h;
 } GRECT;
 
 typedef struct {
-    u8 draw[0x5C];
-    u8 disp[0x4078 - 0x5C];
-} Elem;
-
-typedef struct {
-    s32 unk00;
-    u8 *prim;
-    u32 *ot;
-    s32 index;
-    Elem elems[2];
-    u8 pad[0x8128 - 0x10 - 0x80F0];
-    s16 unk8128;
-    u8 pad812A[0x8162 - 0x812A];
-    s16 unk8162;
-    s16 unk8164;
-    u8 pad8166[0x816C - 0x8166];
-    s16 unk816C;
-} Main;
-
-typedef struct {
     u8 b0;
     u8 b1;
 } Pad;
 
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern GRECT D_80136B40;
 extern u8 D_80136B50[];
 extern Pad D_800E5390;
@@ -115,15 +96,15 @@ s32 Boot_Main_80136000(void) {
     func_80028900(&r, 0, 0, 0);
     func_800286EC(0);
     func_8005D00C();
-    func_80028F1C(D_800EC410.elems[D_800EC410.index].disp);
-    func_80028D50(D_800EC410.elems[D_800EC410.index].draw);
+    func_80028F1C(D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(D_800EC410.db[D_800EC410.bufIdx].draw);
     Load_StartTable_80011104(0, 0xC);
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
         func_8002E540(2);
     }
-    D_800EC410.unk8128 = 0x1A;
-    D_800EC410.unk8162 = 2;
-    D_800EC410.unk8164 = 4;
+    D_800EC410.gameMode = 0x1A;
+    D_800EC410.cutscene = 2;
+    D_800EC410.demoIdx = 4;
     return 0;
 }

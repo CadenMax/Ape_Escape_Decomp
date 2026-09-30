@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -10,13 +11,7 @@ typedef struct {
     s16 w, h;
 } TpSprt;
 
-typedef struct {
-    u32 flags;
-    TpSprt *prim;
-    u32 *ot;
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s32 D_8013B71C;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }

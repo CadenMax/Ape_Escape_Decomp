@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -13,20 +14,13 @@ typedef struct Anim {
     s16 unk12;
 } Anim;
 
-typedef struct EntryB {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s8 pad4[0x14];
 } EntryB;
 
-typedef struct Glob {
-    s8 pad0[0x8100];
-    s32 unk8100;
-    s8 pad8104[0x8228 - 0x8104];
-    EntryB *unk8228;
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern void EventCam_Start_8004D3BC(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -37,7 +31,7 @@ s32 func_80143344(Anim *arg0) {
     if (arg0->unk8 >= 0) {
         switch (arg0->unk2) {
         case 0:
-            sub = &D_800EC410.unk8228[arg0->unk8];
+            sub = &D_800EC410.spawnEntries[arg0->unk8];
             v = sub->unk2;
             if (v == 1) {
                 EventCam_Start_8004D3BC(0);
@@ -54,9 +48,9 @@ s32 func_80143344(Anim *arg0) {
                 D_800EC410.unk8100 = 7;
                 arg0->unk2 = 2;
                 arg0->unk6 = 0;
-                sub = &D_800EC410.unk8228[arg0->unkE];
+                sub = &D_800EC410.spawnEntries[arg0->unkE];
                 sub->unk2 = 1;
-                sub = &D_800EC410.unk8228[arg0->unk10];
+                sub = &D_800EC410.spawnEntries[arg0->unk10];
                 sub->unk2 = 1;
             }
             return 0;
@@ -67,7 +61,7 @@ s32 func_80143344(Anim *arg0) {
                 D_800EC410.unk8100 = 7;
                 arg0->unk2 = 3;
                 arg0->unk6 = 0;
-                sub = &D_800EC410.unk8228[arg0->unk12];
+                sub = &D_800EC410.spawnEntries[arg0->unk12];
                 sub->unk2 = 5;
                 Sound_PlaySE_800878D0(0xB3);
             }

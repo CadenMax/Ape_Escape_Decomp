@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Pair {
     u16 unk0;
@@ -38,21 +39,6 @@ typedef struct Item {
     s16 unk86;
 } Item;
 
-typedef struct BigElem {
-    u8 pad[0x4078];
-} BigElem;
-
-typedef struct GlobalBlk {
-    u32 frame;
-    u8 pad04[4];
-    void *unk8;
-    s32 unkC;
-    u8 pad10[0x70];
-    BigElem elems[1];
-    u8 pad40F8[0x8128 - 0x40F8];
-    u16 unk8128;
-} GlobalBlk;
-
 typedef struct Ctl {
     u8 pad0[0x20];
     void *unk20;
@@ -72,7 +58,7 @@ extern void func_80139E44(s32);
 extern void func_8001610C(void *, s32 *, s32 *);
 extern void func_80017F1C(void *, s32 *, void *, s32);
 
-extern GlobalBlk D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800E7DC0;
 
 extern void func_80030200(s16 *, void *);
@@ -126,7 +112,7 @@ void func_801399DC(Item *arr) {
         Model_PoseBones_800157A0(p, 1);
         Model_ProjectVerts_80016A80(p);
         if (p->unk72 & 2) {
-            if (D_800EC410.unk8128 == 0x17) {
+            if (D_800EC410.gameMode == 0x17) {
                 continue;
             }
             if (D_8013B9D8_textCursor.unk20 == D_8013B090) {
@@ -135,15 +121,15 @@ void func_801399DC(Item *arr) {
                 k = func_8002FB70(D_800EC410.frame << 4) / 50 + 0x8C;
             }
             func_80139F18(1, p->unk0->unk6, k);
-            Model_Draw_80017CF4(D_800EC410.unk8, &D_800EA120, p);
+            Model_Draw_80017CF4(D_800EC410.ot, &D_800EA120, p);
             func_80139F18(0, p->unk0->unk6, k);
-            func_8001C938(D_800EC410.unk8, &D_800EA120, p);
+            func_8001C938(D_800EC410.ot, &D_800EA120, p);
             func_80139E44(k);
         } else {
-            Model_Draw_80017CF4(&D_800EC410.elems[D_800EC410.unkC], &D_800E7DC0, p);
+            Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
             if (D_8013B9D8_textCursor.unk48 != 0) {
                 func_8001610C(D_800B4E24 + 0x80, &D_800E9D40, &D_800E7DC0);
-                func_80017F1C(D_800EC410.unk8, &D_800E7DC0, D_800B4E24 + 0x80, 0);
+                func_80017F1C(D_800EC410.ot, &D_800E7DC0, D_800B4E24 + 0x80, 0);
             }
         }
     }

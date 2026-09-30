@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "tag24.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3];
@@ -13,21 +14,13 @@ typedef struct {
 } TSprt;
 
 typedef struct {
-    u32 frame;
-    TSprt *prim;
-    u32 *ot;
-    u8 pad[0x816C - 0xC];
-    u16 unk816C;
-} GfxCtx;
-
-typedef struct {
     u8 unk0[0x158];
     s32 unk158;
     s32 unk15C;
     s32 unk160;
 } UnkE53E0;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern UnkE53E0 D_800E53E0;
 extern s32 D_8013786C_cursor;
 extern s16 D_80137838_fadeState;
@@ -44,7 +37,7 @@ s32 Title_Menu_80136D00(void) {
     u32 *ot;
     s32 sel;
     s32 btn;
-    GfxCtx *g;
+    Game *g;
     u32 m;
 
     g = &D_800EC410;
@@ -98,7 +91,7 @@ s32 Title_Menu_80136D00(void) {
     sel = D_80137838_fadeState;
     g->prim = p;
     if (sel == 1) {
-        if (g->unk816C != 0) {
+        if ((u16)g->unk816C != 0) {
             return 0;
         }
         btn = D_800E53E0.unk160 & D_800E53E0.unk158;

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Particle {
     /* 0x00 */ u8 pad00[0x14];
@@ -26,14 +27,7 @@ typedef struct BigElem {
     u8 pad[0x4078];
 } BigElem;
 
-typedef struct GlobalBlk {
-    /* 0x00 */ u8 pad00[0xC];
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ u8 pad10[0x70];
-    /* 0x80 */ BigElem elems[1];
-} GlobalBlk;
-
-extern GlobalBlk D_800EC410;
+extern Game D_800EC410;
 extern Particle D_80140BC8[16];
 extern Zako D_800E6A20_zako[];
 extern u8 D_800E7DC0;
@@ -82,7 +76,7 @@ void func_8013D488(void) {
             func_80030FC0(&p->unk7C, p->unk14);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
-            func_80016EDC(&D_800EC410.elems[D_800EC410.unkC], &D_800E7DC0, p);
+            func_80016EDC((BigElem *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
         }
     }
 }

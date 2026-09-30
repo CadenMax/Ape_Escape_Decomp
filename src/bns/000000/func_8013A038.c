@@ -1,24 +1,9 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 x, y, w, h;
 } Rect;
-
-typedef struct {
-    u8 draw[0x5C];
-    Rect disp;
-    u8 dispPad[0xC];
-    u32 ot[0x1001];
-    u8 pad[4];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    s32 unk8;
-    s32 idx;
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     u8 tag[3];
@@ -48,7 +33,7 @@ typedef struct {
     s16 w, h;
 } Sprt;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern u8 D_8013C5F0;
 extern s16 D_8013C5F2;
 
@@ -68,7 +53,7 @@ void func_8013A038(void) {
         D_8013C5F2 = D_8013C5F0;
     }
     s = (Sprt *)D_800EC410.prim;
-    r = &D_800EC410.buf[D_800EC410.idx].disp;
+    r = (Rect *)D_800EC410.db[D_800EC410.bufIdx].disp;
     s->len = 4;
     s->code = 0x65;
     s->x0 = 0;
@@ -77,7 +62,7 @@ void func_8013A038(void) {
     s->h = 0x100;
     s->u0 = D_8013C5F0;
     s->v0 = 0;
-    addp(&D_800EC410.buf[D_800EC410.idx].ot[0], s);
+    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], s);
     D_800EC410.prim += 0x50;
     p = (PolyFT4 *)D_800EC410.prim;
     p->len = 9;
@@ -100,7 +85,7 @@ void func_8013A038(void) {
     p->u3 = D_8013C5F0 - (D_8013C5F2 + 0x30);
     p->v3 = 0x99;
     p->tpage = func_8002B460(2, 0, 0, r->y);
-    addp(&D_800EC410.buf[D_800EC410.idx].ot[0], p);
+    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
     D_800EC410.prim += 0xA0;
     s = (Sprt *)D_800EC410.prim;
     s->len = 4;
@@ -111,7 +96,7 @@ void func_8013A038(void) {
     s->w = 0xB0;
     s->v0 = 0;
     s->h = 0x100;
-    addp(&D_800EC410.buf[D_800EC410.idx].ot[0], s);
+    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], s);
     D_800EC410.prim += 0x50;
     p = (PolyFT4 *)D_800EC410.prim;
     p->len = 9;
@@ -134,7 +119,7 @@ void func_8013A038(void) {
     p->v3 = 0x67;
     tp = func_8002B460(2, 0, 0xC0, r->y);
     p->tpage = tp;
-    addp(&D_800EC410.buf[D_800EC410.idx].ot[0], p);
+    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
     D_800EC410.prim += 0xA0;
     p = (PolyFT4 *)D_800EC410.prim;
     p->len = 9;
@@ -156,6 +141,6 @@ void func_8013A038(void) {
     p->u3 = D_8013C5F2 - D_8013C5F0 + 0x10;
     p->v3 = 0;
     p->tpage = tp;
-    addp(&D_800EC410.buf[D_800EC410.idx].ot[0], p);
+    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
     D_800EC410.prim += 0xA0;
 }

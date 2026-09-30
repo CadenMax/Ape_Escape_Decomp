@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
     /* 0x04 */ s16 unk04;
@@ -28,13 +29,8 @@ typedef struct Actor {
     /* 0x10 */ s16 unk10;
 } Actor;
 
-typedef struct Table {
-    /* 0x0000 */ u8 unk0000[0x8214];
-    /* 0x8214 */ Obj *unk8214;
-} Table;
-
 extern RoomModel *D_800B4E24;
-extern Table D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern void func_8008FD10(s16, Actor *);
 
@@ -44,7 +40,7 @@ s32 func_8013DFAC(Actor *arg0) {
     s32 idx;
     s32 idx2;
 
-    obj = &D_800EC410.unk8214[arg0->unk04];
+    obj = &D_800EC410.roomObjs[arg0->unk04];
     switch (arg0->unk02) {
     case 0:
         if (D_800EC2A0_player.posX >= obj->unk00 - obj->unk06 &&

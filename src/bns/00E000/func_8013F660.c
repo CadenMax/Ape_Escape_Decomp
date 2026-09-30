@@ -1,32 +1,13 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-typedef struct Elem {
-    u8 unk00[0x18];
-    u8 unk18;
-    u8 unk19;
-    u8 unk1A;
-    u8 unk1B;
-    u8 unk1C[0x5C - 0x1C];
-    u8 unk5C[0x70 - 0x5C];
-    u8 unk70[0x4078 - 0x70];
-} Elem;
-
-typedef struct Main {
-    s32 unk00;
-    u8 unk04[8];
-    s32 unk0C;
-    Elem elems[2];
-    u8 unk8100[0x28];
-    s16 unk8128;
-} Main;
-
 extern s32 D_8013FB50, D_8013F2B0;
 extern s32 func_8013F838(void);
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern Unk8 D_8013FB40;
 extern s16 D_8013AF7E;
 extern s16 D_8013AF8E;
@@ -54,26 +35,26 @@ s32 func_8013F660(void) {
     s32 temp;
     s32 idx;
     s32 i;
-    Elem *p;
+    DrawBuffer *p;
 
     sp10 = D_8013FB40;
 
 
-    D_800EC410.elems[1].unk18 = 1;
-    D_800EC410.elems[0].unk18 = 1;
+    D_800EC410.db[1].draw[0x18] = 1;
+    D_800EC410.db[0].draw[0x18] = 1;
     i = 0;
-    p = &D_800EC410.elems[i];
-    p->unk19 = 0;
-    p->unk1A = 0;
-    p->unk1B = 0;
+    p = &D_800EC410.db[i];
+    p->draw[0x19] = 0;
+    p->draw[0x1A] = 0;
+    p->draw[0x1B] = 0;
     i = 1;
-    p = &D_800EC410.elems[i];
-    p->unk19 = 0;
-    p->unk1A = 0;
-    p->unk1B = 0;
+    p = &D_800EC410.db[i];
+    p->draw[0x19] = 0;
+    p->draw[0x1A] = 0;
+    p->draw[0x1B] = 0;
 
     D_8013AF90 = 0x1E;
-    D_800EC410.unk0C = 0;
+    D_800EC410.bufIdx = 0;
     D_8013AF8E = 0;
     D_8013FB50 = 2;
 
@@ -93,11 +74,11 @@ s32 func_8013F660(void) {
         }
         func_800286EC(0);
         func_8002E540(0);
-        idx = D_800EC410.unk0C;
-        D_800EC410.unk00 = D_800EC410.unk00 + 1;
-        func_80028F1C(D_800EC410.elems[idx].unk5C);
-        func_80028D50(&D_800EC410.elems[D_800EC410.unk0C]);
-        func_80028CE0(&D_800EC410.elems[D_800EC410.unk0C].unk70[0x3FFC]);
+        idx = D_800EC410.bufIdx;
+        D_800EC410.frame = D_800EC410.frame + 1;
+        func_80028F1C(D_800EC410.db[idx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx]);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     }
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);

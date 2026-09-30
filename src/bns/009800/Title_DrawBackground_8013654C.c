@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "tag24.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -11,14 +12,7 @@ typedef struct {
     u16 w, h;
 } ModeSprite;
 
-typedef struct {
-    u8 unk0;
-    u8 pad1[3];
-    ModeSprite *prim;
-    u32 *ot;
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern ModeSprite *D_800EC414;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -68,7 +62,7 @@ void Title_DrawBackground_8013654C(void) {
     }
     {
         s32 c;
-        c = D_800EC410.unk0;
+        c = *(u8 *)&D_800EC410.frame;
         p->len = 5;
         p->code = 0x65;
         p->clut = 0x3F58;

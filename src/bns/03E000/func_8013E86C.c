@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Entry {
     u16 unk0;
@@ -23,13 +24,9 @@ typedef struct {
     u8 unk1;
 } Counter;
 
-typedef struct {
-    u32 frame;
-} Gfx;
-
 extern State D_801413F0;
 extern Counter D_800E7860;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 
 extern void func_8013E74C(Zako *);

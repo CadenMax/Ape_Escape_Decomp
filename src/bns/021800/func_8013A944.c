@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Cell {
     s32 unk0;
@@ -9,7 +10,7 @@ typedef struct Cell {
 } Cell;
 
 extern Cell *D_8013BA38;
-extern s32 D_800EC410;
+extern Game D_800EC410;
 extern s32 func_8002FB70(s32);
 
 void func_8013A944(void) {
@@ -47,16 +48,16 @@ void func_8013A944(void) {
         c--;
     } while (i >= 0);
 
-    if (D_800EC410 & 0xFF) {
-        v = D_800EC410 << 5;
+    if (D_800EC410.frame & 0xFF) {
+        v = D_800EC410.frame << 5;
         for (i = 0; i < 16; i++) {
             p[i].col.w += (((func_8002FB70(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 8;
         }
-        v = (D_800EC410 << 5) + 0x555;
+        v = (D_800EC410.frame << 5) + 0x555;
         for (i = 0; i < 16; i++) {
             p[i].col.w += ((func_8002FB70(v + (i << 8)) + 0x1000) >> 6) & 0xFF;
         }
-        v = (D_800EC410 << 5) + 0xAAA;
+        v = (D_800EC410.frame << 5) + 0xAAA;
         for (i = 0; i < 16; i++) {
             p[i].col.w += ((((func_8002FB70(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 16);
         }

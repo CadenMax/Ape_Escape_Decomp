@@ -1,21 +1,16 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Unk8 {
     u8 b[8];
 } Unk8;
-
-typedef struct Main {
-    s32 unk00;
-    u8 unk04[0x8128 - 4];
-    u16 unk8128;
-} Main;
 
 typedef struct {
     u8 pad[0x22];
     u8 unk22;
 } Unk5390;
 
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern Unk8 D_8013A9EC;
 extern Unk5390 D_800E5390;
 extern s32 D_800E55A0;
@@ -77,9 +72,9 @@ s32 func_80136AB8(void) {
     func_800286EC(0);
     func_80086248();
     func_80136D90();
-if (D_800EC410.unk8128 == 0x15) { D_8013AF92 = 0x15; func_80136ED8(); } else if (D_800EC410.unk8128 == 0x23) { D_8013AF92 = 0x23; func_80137104(); }
+if (D_800EC410.gameMode == 0x15) { D_8013AF92 = 0x15; func_80136ED8(); } else if (D_800EC410.gameMode == 0x23) { D_8013AF92 = 0x23; func_80137104(); }
     while (1) {
-        switch (D_800EC410.unk8128) {
+        switch (D_800EC410.gameMode) {
         case 0:
         case 3:
         case 13:
@@ -107,7 +102,7 @@ end:
     func_8002F210(0);
     func_80012CA0(0);
     D_800E55A0 = 0;
-if (D_800EC410.unk8128 != 0x1C) { if (D_800EC410.unk8128 == 0) func_800870A8(0); else func_800870A8(1); }
+if (D_800EC410.gameMode != 0x1C) { if (D_800EC410.gameMode == 0) func_800870A8(0); else func_800870A8(1); }
     func_8002E7E0(D_8013B230);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);

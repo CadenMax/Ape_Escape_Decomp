@@ -1,17 +1,10 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 pad[0x110];
     s32 unk110[7];
 } Unk394C;
-
-typedef struct {
-    u8 pad[0x8144];
-    u16 unk8144;
-    u8 pad8146[0x815C - 0x8146];
-    u16 unk815C;
-    u16 unk815E;
-} Main;
 
 typedef struct {
     u8 pad[0xA1];
@@ -33,7 +26,7 @@ extern s32 D_8013F2C0;
 extern s16 D_8013AF82;
 extern s16 D_8013F2BC;
 extern s16 D_800E3944;
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern Unk51E0 D_800F51E0_gadgets;
 
 extern s32 func_8002E540(s32);
@@ -105,7 +98,7 @@ if (arg1 == 0) { q = D_800E1A50; D_8013F614[6] = q[6]; D_8013F614[7] = q[0]; D_8
     case 34:
         D_8013F2C4 = 0;
         if (D_8013F2B8 != 0) {
-            D_800EC410.unk8144 += D_8013F62C[1];
+            D_800EC410.lives += D_8013F62C[1];
             D_800EC410.unk815C += D_8013F62C[2];
             D_800EC410.unk815E += D_8013F62C[3];
             D_800F51E0_gadgets.unkA1 += D_8013F62C[4];

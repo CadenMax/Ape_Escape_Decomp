@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Unk8 {
     u8 b[8];
@@ -19,21 +20,6 @@ typedef struct {
     u32 ot[0x1001];
     u8 pad[4];
 } DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    DrawBuf buf[2];
-    u8 pad[0x8128 - 0x8100];
-    u16 unk8128;
-    u8 pad812A[4];
-    u16 unk812E;
-    u8 pad8130[0x20];
-    s32 unk8150;
-    s32 unk8154;
-} GfxCtx;
 
 typedef struct {
     u8 pad0[4];
@@ -80,7 +66,7 @@ typedef struct {
 } Range;
 
 extern Unk8 D_8013AE30;
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Unk800EC060 D_800EC060;
 extern Ctl D_8013B9D8_textCursor;
 extern u8 D_8013B090[];
@@ -118,7 +104,6 @@ extern void func_80028CE0(void *);
 extern void Cd_Manage_800125B8(void);
 extern void func_800965BC(u16);
 
-
 // The briefing screen loop (Natalie with a pointer). Runs for every briefing
 // mode; PCSX-Redux showed "This stage has been COMPLETED" with monkey and coin
 // counts (mode 0xA), "TIME ATTACK! Capture N monkeys, Beat the best time"
@@ -145,7 +130,7 @@ s32 Briefing_Screen_801375B4(void) {
     func_800286EC(0);
     func_8008C0FC();
     func_8013A82C();
-    switch (D_800EC410.unk812E) {
+    switch (D_800EC410.room) {
     case 0x13:
     case 0x24:
         D_8013AEE4.unk0 = 0x1B;
@@ -156,7 +141,7 @@ s32 Briefing_Screen_801375B4(void) {
     case 0x3F:
     case 0x45:
     case 0x57:
-        if (D_800EC410.unk8128 == 0x12 || Save_LevelStatus_80096660(Room_Level_80010CC0(D_800EC410.unk812E)) > 0) {
+        if (D_800EC410.gameMode == 0x12 || Save_LevelStatus_80096660(Room_Level_80010CC0(D_800EC410.room)) > 0) {
             D_8013B9D8_textCursor.unk20 = D_8013B090;
         } else {
             D_8013AEE4.unk10 = 0x27;
@@ -168,22 +153,23 @@ s32 Briefing_Screen_801375B4(void) {
         break;
     }
     Load_StartList_80011194(&D_8013AEE4);
-    D_800EC410.unkC = 0;
+    D_800EC410.bufIdx = 0;
     D_8013B9D8_textCursor.unk4 = 0x1B;
     D_8013B9D8_textCursor.unk6 = 0x26;
     D_8013B9D8_textCursor.unkC = 0x10;
     D_8013B9D8_textCursor.unk58 = 0;
-    D_800EC410.buf[1].draw.isbg = 1;
-    D_800EC410.buf[0].draw.isbg = 1;
-    D_800EC410.buf[1].draw.r0 = 0;
-    D_800EC410.buf[0].draw.r0 = 0;
-    D_800EC410.buf[1].draw.g0 = 0;
-    D_800EC410.buf[0].draw.g0 = 0;
-    D_800EC410.buf[1].draw.b0 = 8;
-    D_800EC410.buf[0].draw.b0 = 8;
+    // DRAWENV isbg (0x18) and r0/g0/b0 (0x19-0x1B)
+    D_800EC410.db[1].draw[0x18] = 1;
+    D_800EC410.db[0].draw[0x18] = 1;
+    D_800EC410.db[1].draw[0x19] = 0;
+    D_800EC410.db[0].draw[0x19] = 0;
+    D_800EC410.db[1].draw[0x1A] = 0;
+    D_800EC410.db[0].draw[0x1A] = 0;
+    D_800EC410.db[1].draw[0x1B] = 8;
+    D_800EC410.db[0].draw[0x1B] = 8;
     D_800EC410.unk8154 = -1;
-    if (D_800EC410.unk8128 == 0x12) {
-        a = Room_Level_80010CC0(D_800EC410.unk812E);
+    if (D_800EC410.gameMode == 0x12) {
+        a = Room_Level_80010CC0(D_800EC410.room);
         r = TimeAttack_RankTimes_80097F40(a);
         func_80097DEC(a, (void *)0x1F800000);
         D_800EC410.unk8150 = r->unk0;
@@ -206,8 +192,8 @@ s32 Briefing_Screen_801375B4(void) {
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
         D_800AE9D2 = D_800AE9D2 * 5 + 1;
         func_8005DF78();
-        D_8013B9D8_textCursor.unk8 = (u8 *)&D_800EC410 + D_800EC410.unkC * sizeof(DrawBuf) + 0x4080;
-        D_800EC410.unk0++;
+        D_8013B9D8_textCursor.unk8 = (u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf) + 0x4080;
+        D_800EC410.frame++;
         func_8008C470();
         func_80067C68(0);
         if (func_80137C88() < 0) {
@@ -220,47 +206,47 @@ s32 Briefing_Screen_801375B4(void) {
             k = D_8013B9D8_textCursor.unk28;
             if (k == 0) {
                 Briefing_DrawBlackBackground_80139748();
-                func_80028F1C(&D_800EC410.buf[D_800EC410.unkC].disp);
-                func_80028D50(&D_800EC410.buf[D_800EC410.unkC].draw);
+                func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+                func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
                 D_8013B9D8_textCursor.unk28 = 1;
-                D_8013B9D8_textCursor.unk2C = D_800EC410.unkC;
+                D_8013B9D8_textCursor.unk2C = D_800EC410.bufIdx;
             } else if (k == 1) {
-                D_800EC410.buf[1].draw.isbg = 0;
-                D_800EC410.buf[0].draw.isbg = 0;
-                func_80028F1C(&D_800EC410.buf[D_8013B9D8_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410.buf[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
+                D_800EC410.db[1].draw[0x18] = 0;
+                D_800EC410.db[0].draw[0x18] = 0;
+                func_80028F1C(&D_800EC410.db[D_8013B9D8_textCursor.unk2C].disp);
+                func_80028D50(&D_800EC410.db[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
             } else if (k == 2) {
-                func_80028F1C(&D_800EC410.buf[D_8013B9D8_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410.buf[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
-                D_800EC410.buf[1].draw.isbg = 1;
-                D_800EC410.buf[0].draw.isbg = 1;
+                func_80028F1C(&D_800EC410.db[D_8013B9D8_textCursor.unk2C].disp);
+                func_80028D50(&D_800EC410.db[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
+                D_800EC410.db[1].draw[0x18] = 1;
+                D_800EC410.db[0].draw[0x18] = 1;
                 D_8013AEE0 = k;
             }
             break;
         case 3:
             j = D_8013B9D8_textCursor.unk28;
             if (j == 0) {
-                func_80028F1C(&D_800EC410.buf[D_800EC410.unkC].disp);
-                func_80028D50(&D_800EC410.buf[D_800EC410.unkC].draw);
-                D_800EC410.buf[1].draw.isbg = 0;
-                D_800EC410.buf[0].draw.isbg = 0;
+                func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+                func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+                D_800EC410.db[1].draw[0x18] = 0;
+                D_800EC410.db[0].draw[0x18] = 0;
                 D_8013B9D8_textCursor.unk28 = 1;
-                D_8013B9D8_textCursor.unk2C = D_800EC410.unkC;
+                D_8013B9D8_textCursor.unk2C = D_800EC410.bufIdx;
             } else if (j == 1) {
-                func_80028F1C(&D_800EC410.buf[D_8013B9D8_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410.buf[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410.db[D_8013B9D8_textCursor.unk2C].disp);
+                func_80028D50(&D_800EC410.db[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
             } else if (j == 2) {
-                func_80028F1C(&D_800EC410.buf[D_8013B9D8_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410.buf[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410.db[D_8013B9D8_textCursor.unk2C].disp);
+                func_80028D50(&D_800EC410.db[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
             }
             break;
         default:
-            func_80028F1C(&D_800EC410.buf[D_800EC410.unkC].disp);
-            func_80028D50(&D_800EC410.buf[D_800EC410.unkC].draw);
+            func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+            func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
             break;
         }
-        func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410 + D_800EC410.unkC * sizeof(DrawBuf)))->ot[0xFFF + 4]);
-        func_80028CE0((u8 *)&D_800EC410 + D_800EC410.unkC * sizeof(DrawBuf) + 0x4080);
+        func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
+        func_80028CE0((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf) + 0x4080);
         Cd_Manage_800125B8();
     }
     func_800286EC(0);

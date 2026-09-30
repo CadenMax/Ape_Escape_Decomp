@@ -1,12 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 unk0[0x812C];
-    u16 unk812C;
-    u8 unk812E[0x1A];
-    s32 unk8148;
-    u32 unk814C;
-} StructEC410;
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -15,7 +8,7 @@ typedef struct {
     s32 unkC;
 } StructMenu;
 
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_80139B08_timeAttackText[];
 extern StructMenu D_80139B70_textCursor;
 
@@ -32,8 +25,8 @@ void Results_DrawTimeAttack_8013849C(void) {
     s16 *ptr;
     s32 val;
 
-    val = D_800EC410.unk8148;
-    ptr = TimeAttack_RankTimes_80097F40(D_800EC410.unk812C);
+    val = D_800EC410.stageClock;
+    ptr = TimeAttack_RankTimes_80097F40(D_800EC410.level);
     D_80139B70_textCursor.unkC = 0x10;
     D_80139B70_textCursor.unk0 = 0x20;
     D_80139B70_textCursor.unk2 = 0x4A;
@@ -42,8 +35,8 @@ void Results_DrawTimeAttack_8013849C(void) {
     D_80139B70_textCursor.unk0 = 0x20;
     D_80139B70_textCursor.unk2 = 0x6E;
     Results_DrawText_801372CC(Results_NthString_801361D8(D_80139B08_timeAttackText, 1));
-    Hud_DrawTime_8005F9A8(0x40, 0x80, D_800EC410.unk814C);
-    if (val < D_800EC410.unk814C) {
+    Hud_DrawTime_8005F9A8(0x40, 0x80, D_800EC410.bestTime);
+    if (val < (u32)D_800EC410.bestTime) {
         D_80139B70_textCursor.unk0 = 0x40;
         D_80139B70_textCursor.unk2 = 0xD0;
         Results_DrawText_801372CC(Results_NthString_801361D8(D_80139B08_timeAttackText, 6));

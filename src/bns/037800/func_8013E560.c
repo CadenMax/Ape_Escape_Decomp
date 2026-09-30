@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Pos8013E560 {
     s16 x;
@@ -7,12 +8,7 @@ typedef struct Pos8013E560 {
     s16 z;
 } Pos8013E560;
 
-typedef struct Blk8013E560 {
-    u8 pad00[0x812E];
-    u16 unk812E;
-} Blk8013E560;
-
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 extern u8 D_801426C0[];
 
 extern s32 func_800567D8(void *, s32, s32, s32);
@@ -21,7 +17,6 @@ extern s32 func_8008850C(s32, s32, void *);
 
 void func_8013E560(Zako *arg0) {
     Pos8013E560 pos;
-    Blk8013E560 *blk;
     s32 vx;
     s32 vz;
 
@@ -31,8 +26,7 @@ void func_8013E560(Zako *arg0) {
         pos.x = (u16)arg0->posX + ((vx * 15) >> 10);
         pos.y = (u16)arg0->posY - 0x2C6;
         pos.z = (u16)arg0->posZ + ((vz * 15) >> 10);
-        blk = (Blk8013E560 *)D_800EC410;
-        if (blk->unk812E == 9) {
+        if (D_800EC410.room == 9) {
             Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0, 0);
             Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0, 0);
         } else {

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -10,18 +11,7 @@ typedef struct {
     s16 w, h;
 } TpSprt;
 
-typedef struct {
-    u32 flags;
-    TpSprt *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x8118];
-    u16 unk8128;
-    u16 pad812A;
-    u16 unk812C;
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern TpSprt *D_800EC414;
 extern s32 D_80139B04;
 extern s32 Save_LevelStatus_80096660(s32);
@@ -38,8 +28,8 @@ void func_80138368(void) {
     if (D_80139B04 == 0) {
         D_80139B04 = 1;
     }
-    mode = D_800EC410.unk8128;
-    r = Save_LevelStatus_80096660(D_800EC410.unk812C);
+    mode = D_800EC410.gameMode;
+    r = Save_LevelStatus_80096660(D_800EC410.level);
     p->len = 5;
     p->code = 0x67;
     p->x = 0x1E;

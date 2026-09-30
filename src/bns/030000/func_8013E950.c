@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "inline_n.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -31,23 +32,6 @@ typedef struct {
 } LineG2M;
 
 typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad10[0x70];
-    DrawBuf buf[2];
-    u8 pad8170[0x8260 - 0x8170];
-    SVECTOR cam0;
-    SVECTOR cam1;
-} GfxCtx;
-
-typedef struct {
     u8 pad0[8];
     s32 sx;
     s32 sy;
@@ -74,7 +58,7 @@ typedef struct {
     H16 unk2;
 } Wind;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Wind D_8013FEE8;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
@@ -106,10 +90,10 @@ s32 func_8013E950(void) {
     u16 r0;
     u16 r1;
 
-    sp->cam = D_800EC410.cam0;
-    sp->pos.vx = D_800EC410.cam1.vx - sp->cam.vx;
-    sp->pos.vy = D_800EC410.cam1.vy - sp->cam.vy;
-    sp->pos.vz = D_800EC410.cam1.vz - sp->cam.vz;
+    sp->cam = D_800EC410.cameraEye;
+    sp->pos.vx = D_800EC410.cameraAt.vx - sp->cam.vx;
+    sp->pos.vy = D_800EC410.cameraAt.vy - sp->cam.vy;
+    sp->pos.vz = D_800EC410.cameraAt.vz - sp->cam.vz;
     wx = D_8013FEE8.unk0.u;
     wz = D_8013FEE8.unk2.u;
     func_80030200(&sp->pos, &sp->pos);
@@ -130,7 +114,7 @@ s32 func_8013E950(void) {
     func_8002FB50(&D_800E7980_viewMatrix);
     i = 0xE5;
     p = (PolyFT4 *)D_800EC410.prim;
-    ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
     d = D_8013F7B8;
     for (; i >= 0; i--, d++) {
         if (d->flag == 0) {

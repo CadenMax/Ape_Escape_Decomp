@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Entity {
     u8 pad0[0x14];
@@ -21,14 +22,7 @@ typedef struct Block {
     u8 data[0x4078];
 } Block;
 
-typedef struct Foo {
-    s32 pad0[3];
-    s32 unk0C;
-    s32 pad10[28];
-    Block blocks[1];
-} Foo;
-
-extern Foo D_800EC410;
+extern Game D_800EC410;
 extern Entity D_80144F38[7];
 extern u8 D_800E7DC0[];
 
@@ -70,7 +64,7 @@ void func_8013DF2C(Zako *obj) {
                 func_80014824(e->unk60, e->unk14);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
-                func_80016EDC(&D_800EC410.blocks[D_800EC410.unk0C], D_800E7DC0, e);
+                func_80016EDC((Block *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
                 func_8013DD40(e->unk1C);
             }
         }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "roommodel.h"
 
 typedef struct {
@@ -30,20 +31,6 @@ typedef struct {
     u32 ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-    u8 pad8170[0x822C - 0x8170];
-    Table *unk822C;
-    Rec *unk8230;
-    u8 pad8234[0x8288 - 0x8234];
-    s32 unk8288;
-} GfxCtx;
 
 typedef struct {
     u8 tag[3];
@@ -113,24 +100,7 @@ static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 extern s16 D_80139590;
 extern s16 D_80139A00;
 extern s16 D_80139A02;
-typedef struct {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u16 pad812A;
-    u16 unk812C;
-    u16 unk812E;
-    u8 pad8130[4];
-    u16 unk8134;
-    u8 pad8136[0x82D6 - 0x8136];
-    u8 unk82D6;
-} GfxHi;
-
-typedef union {
-    GfxCtx c;
-    GfxHi h;
-} GfxU;
-
-extern GfxU D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Anim D_80139BD0[];
 extern State D_80139B70_textCursor;
@@ -190,17 +160,17 @@ s32 func_801368FC(void) {
         Ground_SetData_800433A0(0);
         base = (Table *)0x80154000;
         pp = &D_800B4E24;
-        D_800EC410.c.unk822C = (Table *)((u8 *)base + base->ent[10].off * 4);
-        D_800EC410.c.unk8230 = (Rec *)((u8 *)base + base->ent[11].off * 4 + 4);
-        D_800EC410.c.unk8288 = *(s32 *)((u8 *)base + base->ent[11].off * 4);
-        *pp = Mem_Smalloc_8008C17C(D_800EC410.c.unk8288 << 5);
-        for (i = 0; i < D_800EC410.c.unk8288; i++) {
-            D_800B4E24[i].posX = D_800EC410.c.unk8230[i].unk4;
-            D_800B4E24[i].posZ = D_800EC410.c.unk8230[i].unk8;
-            D_800B4E24[i].posY = D_800EC410.c.unk8230[i].unk6;
+        D_800EC410.modelTable = (Table *)((u8 *)base + base->ent[10].off * 4);
+        D_800EC410.modelPlacements = (Rec *)((u8 *)base + base->ent[11].off * 4 + 4);
+        D_800EC410.modelCount = *(s32 *)((u8 *)base + base->ent[11].off * 4);
+        *pp = Mem_Smalloc_8008C17C(D_800EC410.modelCount << 5);
+        for (i = 0; i < D_800EC410.modelCount; i++) {
+            D_800B4E24[i].posX = ((Rec *)D_800EC410.modelPlacements)[i].unk4;
+            D_800B4E24[i].posZ = ((Rec *)D_800EC410.modelPlacements)[i].unk8;
+            D_800B4E24[i].posY = ((Rec *)D_800EC410.modelPlacements)[i].unk6;
             D_800B4E24[i].areaMask = 0;
-            func_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.c.unk822C + ((u16 *)D_800EC410.c.unk822C)[D_800EC410.c.unk8230[i].unk0 * 2 + 2] * 4);
-            D_800B4E24[i].mtx = D_800EC410.c.unk8230[i].unk2;
+            func_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.modelTable + ((u16 *)D_800EC410.modelTable)[((Rec *)D_800EC410.modelPlacements)[i].unk0 * 2 + 2] * 4);
+            D_800B4E24[i].mtx = ((Rec *)D_800EC410.modelPlacements)[i].unk2;
             o = &D_800B4E24[i];
             *o->model &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;
@@ -216,25 +186,25 @@ s32 func_801368FC(void) {
             t->unk70 = 0;
             t->unk72 = 0;
         }
-        if (D_800EC410.h.unk812E == 0xFF) {
+        if (D_800EC410.room == 0xFF) {
             D_80139B70_textCursor.unk20 = D_80139848;
             D_80139B70_textCursor.unk30 = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
         } else {
-            switch (D_800EC410.h.unk8128) {
+            switch (D_800EC410.gameMode) {
             case 0xC:
-                if (Save_LevelStatus_80096660(D_800EC410.h.unk812C) >= 2) {
+                if (Save_LevelStatus_80096660(D_800EC410.level) >= 2) {
                     D_80139B70_textCursor.unk20 = D_80139678;
                     func_80138AF0();
                 } else {
                     D_80139B70_textCursor.unk20 = D_801395EC;
-                    D_800EC410.h.unk82D6 = 1;
+                    D_800EC410.unk82D6 = 1;
                 }
                 break;
             case 0x14:
                 D_80139B70_textCursor.unk20 = D_801397C4;
                 break;
             case 0x19:
-                if (D_800EC410.h.unk8134 == 8) {
+                if (D_800EC410.exitReason.h == 8) {
                     D_80139B70_textCursor.unk20 = D_80139894;
                 } else {
                     D_80139B70_textCursor.unk20 = D_8013990C;
@@ -257,8 +227,8 @@ s32 func_801368FC(void) {
         DrawBuf *buf;
         PolyFT4 *p;
         s32 x, y;
-        buf = &D_800EC410.c.buf[D_800EC410.c.bufIdx];
-        p = (PolyFT4 *)D_800EC410.c.prim;
+        buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        p = (PolyFT4 *)D_800EC410.prim;
         if (D_80139B70_textCursor.unk2A < 6) {
             x = D_80139B70_textCursor.unk2A * 3 * 64 / 5;
             if (x > 0xC0) {
@@ -314,7 +284,7 @@ s32 func_801368FC(void) {
         p->v3 = 0xFF;
         addp(&buf->ot[0xFFF], p);
         p++;
-        D_800EC410.c.prim = (u8 *)p;
+        D_800EC410.prim = (u8 *)p;
         if (++D_80139B70_textCursor.unk2A >= 0xB) {
             D_80139B70_textCursor.unk28 = 2;
         }
@@ -325,7 +295,7 @@ s32 func_801368FC(void) {
         func_80136000(D_80139B70_textCursor.unk10, D_80139B70_textCursor.unk18);
         func_80016F54();
         func_80137F48(D_80139BD0);
-        if (D_800EC410.h.unk8128 == 0x19) {
+        if (D_800EC410.gameMode == 0x19) {
             func_80138E74();
         } else {
             func_801386B8();
@@ -342,8 +312,8 @@ s32 func_801368FC(void) {
         DrawBuf *buf;
         PolyFT4 *p;
         s32 x, y;
-        buf = &D_800EC410.c.buf[D_800EC410.c.bufIdx];
-        p = (PolyFT4 *)D_800EC410.c.prim;
+        buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        p = (PolyFT4 *)D_800EC410.prim;
         if (D_80139B70_textCursor.unk2A < 6) {
             x = D_80139B70_textCursor.unk2A * 3 * 64 / 5;
             if (x > 0xC0) {
@@ -435,7 +405,7 @@ s32 func_801368FC(void) {
         ((Tile *)p)->h = 0x100;
         addp(&buf->ot[0xFFF], p);
         p++;
-        D_800EC410.c.prim = (u8 *)p;
+        D_800EC410.prim = (u8 *)p;
         if (--D_80139B70_textCursor.unk2A < 0) {
             D_80139B70_textCursor.unk28 = 2;
         }

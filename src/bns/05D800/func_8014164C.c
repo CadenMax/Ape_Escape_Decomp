@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Ent {
+typedef struct RoomObj {
     /* 0x00 */ u16 unk0;
     /* 0x02 */ u16 unk2;
     /* 0x04 */ u16 unk4;
@@ -26,14 +27,7 @@ typedef struct Obj {
     /* 0x16 */ s16 unk16;
 } Obj;
 
-typedef struct Glob {
-    /* 0x0000 */ u8 pad0[0x8158];
-    /* 0x8158 */ u16 unk8158;
-    /* 0x815A */ u8 pad815A[0xBA];
-    /* 0x8214 */ Ent *unk8214;
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 
 extern s32 func_800879B8(s32, s32);
@@ -45,7 +39,7 @@ s32 func_8014164C(Obj *arg0) {
     s16 idx;
 
     idx = arg0->index;
-    ent = &D_800EC410.unk8214[idx];
+    ent = &D_800EC410.roomObjs[idx];
 
     switch (arg0->state) {
     case 0:

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Entry {
     u16 unk0;
@@ -19,20 +20,12 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-typedef struct Sub {
+typedef struct SpawnEntry {
     char pad0[0xA4];
     s16 unkA4;
 } Sub;
 
-typedef struct GameState {
-    u32 unk0;
-    u8 pad4[0x812E - 4];
-    u16 unk812E;
-    u8 pad8130[0x8228 - 0x8130];
-    Sub *unk8228;
-} GameState;
-
-extern GameState D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 
 extern void func_8013E930(Zako *);
@@ -83,7 +76,7 @@ void func_8013EA4C(Zako *arg0) {
     }
     switch (arg0->state) {
     case 1:
-        if (D_800EC410.unk812E == 0x32 && D_800EC410.unk8228->unkA4 != 0) {
+        if (D_800EC410.room == 0x32 && D_800EC410.spawnEntries->unkA4 != 0) {
             func_80051EB8(arg0, 0);
         } else if (func_8013E888(arg0) != 0) {
             arg0->state = 2;
@@ -166,7 +159,7 @@ void func_8013EA4C(Zako *arg0) {
         break;
     case 6:
         if (arg0->anim == 14) {
-            if (!(D_800EC410.unk0 & 1)) {
+            if (!(D_800EC410.frame & 1)) {
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
                 v.x = arg0->posX + ((D_800AE9D0 >> 8) - 0x80);
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;

@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Thing {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -44,7 +45,7 @@ typedef struct Box {
     s16 z1;
 } Box;
 
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 
 void Sound_PlaySEAt_80087AF8(s32, Thing *);
 void func_80091E04(s32, Box *, s32);
@@ -52,11 +53,9 @@ void func_80091E04(s32, Box *, s32);
 s32 func_80140738(Arg *arg0) {
     Box sp10;
     Thing *ent;
-    u8 *base;
     s16 temp_v1;
 
-    base = D_800EC410;
-    ent = &(*(Thing **)(base + 0x8214))[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->unk4];
     ent->unk18 |= 0x8000;
     if (ent->unk22 == 0x64) {
         Sound_PlaySEAt_80087AF8(0xB7, ent);

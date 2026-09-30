@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -11,7 +12,7 @@ typedef struct Ctrl {
     s16 unkC;
 } Ctrl;
 
-typedef struct Obj {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -20,7 +21,7 @@ typedef struct Obj {
     s16 pad2[12];
 } Obj;
 
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
@@ -35,11 +36,9 @@ s32 func_8013EFB0(Ctrl *arg0) {
     SVECTOR sp30;
     Obj *sp;
     s32 var_s2;
-    u8 *base;
 
-    base = D_800EC410;
     var_s2 = 0;
-    sp = &(*(Obj **) (base + 0x8214))[arg0->unk4];
+    sp = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         if (sp->unk1E >= 0) {

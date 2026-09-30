@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Actor {
     /* 0x00 */ char pad00[0x14];
@@ -23,7 +24,7 @@ typedef struct SpadCam {
 } SpadCam;
 
 extern Actor *D_800B4E84;
-extern s32 D_800EC410[];
+extern Game D_800EC410;
 extern SVECTOR D_800F4BF0[3];
 extern s32 D_800E7DC0;
 
@@ -33,7 +34,7 @@ extern void func_80014824(s32 *, s32);
 extern s32 func_8002FB70(s32);
 extern void func_80015524(Actor *, s32);
 extern void Model_ProjectVerts_80016A80(Actor *);
-extern void Model_Draw_80017CF4(s32, void *, Actor *);
+extern void Model_Draw_80017CF4(void *, void *, Actor *);
 
 void func_801423AC(void) {
     Actor *p;
@@ -58,7 +59,7 @@ void func_801423AC(void) {
     }
     func_80014824(&p->unk60, p->unk14);
     saved = p->unk28;
-    p->unk28 = p->unk28 + (func_8002FB70(D_800EC410[0] << 6) >> 9);
+    p->unk28 = p->unk28 + (func_8002FB70(D_800EC410.frame << 6) >> 9);
     D_800F4BF0[0].vx = 0;
     D_800F4BF0[0].vy = 0x800;
     D_800F4BF0[0].vz = 0;
@@ -70,6 +71,6 @@ void func_801423AC(void) {
     D_800F4BF0[2].vz = -0x380;
     func_80015524(p, 1);
     Model_ProjectVerts_80016A80(p);
-    Model_Draw_80017CF4(D_800EC410[2], &D_800E7DC0, p);
+    Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, p);
     p->unk28 = saved;
 }

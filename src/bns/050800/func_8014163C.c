@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Obj {
     /* 0x00 */ u8 pad00[0x14];
@@ -22,14 +23,8 @@ typedef struct HwBlk {
     /* 0x10 */ s16 unk10;
 } HwBlk;
 
-typedef struct GfxCtx {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ void *unk8;
-} GfxCtx;
-
 extern Obj *D_800B4E84;
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern SVECTOR D_800F4BF0[3];
 extern s32 D_800E7DC0;
 
@@ -69,7 +64,7 @@ void func_8014163C(void) {
 
     func_80014824(&obj->unk60, obj->unk14);
     saved = obj->unk28;
-    obj->unk28 += func_8002FB70(D_800EC410.unk0 << 6) >> 9;
+    obj->unk28 += func_8002FB70(D_800EC410.frame << 6) >> 9;
 
     D_800F4BF0[0].vx = 0;
     D_800F4BF0[0].vy = 0x800;
@@ -83,6 +78,6 @@ void func_8014163C(void) {
 
     func_80015524(obj, 1);
     Model_ProjectVerts_80016A80(obj);
-    Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, obj);
+    Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, obj);
     obj->unk28 = saved;
 }

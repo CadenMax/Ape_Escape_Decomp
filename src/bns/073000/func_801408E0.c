@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct EntA {
+typedef struct RoomObj {
     u16 unk00;
     u16 unk02;
     u16 unk04;
@@ -14,7 +15,7 @@ typedef struct EntA {
     u8  pad2A[0xE];
 } EntA;
 
-typedef struct EntB {
+typedef struct SpawnEntry {
     u8  pad00[6];
     s16 unk06;
     u8  pad08[0x10];
@@ -33,14 +34,7 @@ typedef struct Entity {
     s16 unk12;
 } Entity;
 
-typedef struct Ctx {
-    u8   pad0000[0x8214];
-    EntA *unk8214;
-    u8   pad8218[0x10];
-    EntB *unk8228;
-} Ctx;
-
-extern Ctx D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void func_8002FCE0(SVECTOR *arg0, s32 arg1);
@@ -50,11 +44,11 @@ s32 func_801408E0(Entity *arg0) {
     EntA *e;
     EntB *b;
 
-    e = &D_800EC410.unk8214[arg0->unk04];
+    e = &D_800EC410.roomObjs[arg0->unk04];
     e->unk24 = e->unk00;
     e->unk26 = e->unk02;
     e->unk28 = e->unk04;
-    b = D_800EC410.unk8228 + arg0->unk12;
+    b = D_800EC410.spawnEntries + arg0->unk12;
     if (b->unk06 != 0) {
         arg0->unk06 = 0x400;
         arg0->unk02 = 1;

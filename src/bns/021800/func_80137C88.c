@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -7,32 +8,6 @@ typedef struct {
     u32 xy;
     u32 wh;
 } TileW;
-
-typedef struct {
-    u32 ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 flags;
-    TileW *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad10[0x70];
-    union {
-        DrawBuf buf[2];
-        struct {
-            u8 pad[0x8128 - 0x80];
-            u16 unk8128;
-            u8 pad812A[2];
-            u16 unk812C;
-            u16 unk812E;
-            u8 pad8130[0x82D4 - 0x8130];
-            u8 unk82D4;
-            u8 unk82D5;
-        } s;
-    } u;
-} Gfx;
 
 typedef struct {
     u8 pad0[0x10];
@@ -64,7 +39,7 @@ typedef struct {
     u32 unk160;
 } Pad;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern State D_8013B9D8_textCursor;
 extern s32 D_8013AEE0;
 extern s16 D_8013B4BC;
@@ -113,7 +88,7 @@ s32 func_80137C88(void) {
         }
         D_8013B4BE = 0;
         func_80138138(2);
-        switch (D_800EC410.u.s.unk8128) {
+        switch (D_800EC410.gameMode) {
         case 0xB:
             break;
         case 0x12:
@@ -124,14 +99,14 @@ s32 func_80137C88(void) {
             D_8013AF24.unkC = 5;
             D_8013AF24.unk14 = 6;
             D_8013AF24.unk1E = -1;
-            switch (D_800EC410.u.s.unk812C) {
+            switch (D_800EC410.level) {
             case 7:
-                D_800EC410.u.s.unk82D4 = 2;
-                D_800EC410.u.s.unk82D5 = 0;
+                D_800EC410.selEra = 2;
+                D_800EC410.selLevel = 0;
                 break;
             case 0xE:
-                D_800EC410.u.s.unk82D4 = 5;
-                D_800EC410.u.s.unk82D5 = 0;
+                D_800EC410.selEra = 5;
+                D_800EC410.selLevel = 0;
                 break;
             }
             break;
@@ -195,9 +170,9 @@ s32 func_80137C88(void) {
             func_8013A144(x, y);
             if (--D_8013B9D8_textCursor.unk2A < 0) {
                 D_8013B9D8_textCursor.unk28 = 2;
-                Load_StartTable_80011104(1, D_800EC410.u.s.unk812E);
+                Load_StartTable_80011104(1, D_800EC410.room);
                 D_8013B4BC = 1;
-                if (D_800EC410.u.s.unk812E != 0x13 && D_800EC410.u.s.unk812E != 0x24) {
+                if (D_800EC410.room != 0x13 && D_800EC410.room != 0x24) {
                     func_800870A8(1);
                 }
             }

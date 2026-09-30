@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "roommodel.h"
 
 typedef struct Rec {
@@ -26,15 +27,7 @@ typedef struct Item {
     u8 pad78[0x88 - 0x78];
 } Item;
 
-typedef struct Main {
-    u8 pad0[0x822C];
-    u32 *unk822C;
-    Rec *unk8230;
-    u8 pad8234[0x8288 - 0x8234];
-    s32 unk8288;
-} Main;
-
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Item D_8013B730[];
 
@@ -50,19 +43,19 @@ s32 func_80138138(s32 n) {
     RoomModel *nd;
     RoomModel *arr;
 
-    D_800EC410.unk822C = base + (u16)base[11];
-    D_800EC410.unk8230 = (Rec *)(base + (u16)base[12] + 1);
-    D_800EC410.unk8288 = *(base + (u16)base[12]);
+    D_800EC410.modelTable = base + (u16)base[11];
+    D_800EC410.modelPlacements = base + (u16)base[12] + 1;
+    D_800EC410.modelCount = *(base + (u16)base[12]);
     Ground_SetData_800433A0(0);
-    D_800B4E24 = arr = Mem_Smalloc_8008C17C((D_800EC410.unk8288 + 1) << 5);
-    for (i = 0; i < D_800EC410.unk8288; i++) {
-        D_800B4E24[i].posX = D_800EC410.unk8230[i].unk4;
-        D_800B4E24[i].posZ = D_800EC410.unk8230[i].unk8;
-        D_800B4E24[i].posY = D_800EC410.unk8230[i].unk6;
+    D_800B4E24 = arr = Mem_Smalloc_8008C17C((D_800EC410.modelCount + 1) << 5);
+    for (i = 0; i < D_800EC410.modelCount; i++) {
+        D_800B4E24[i].posX = ((Rec *)D_800EC410.modelPlacements)[i].unk4;
+        D_800B4E24[i].posZ = ((Rec *)D_800EC410.modelPlacements)[i].unk8;
+        D_800B4E24[i].posY = ((Rec *)D_800EC410.modelPlacements)[i].unk6;
         D_800B4E24[i].areaMask = 0;
-        func_80015C54(&D_800B4E24[i], D_800EC410.unk822C + (u16)D_800EC410.unk822C[D_800EC410.unk8230[i].unk0 + 1]);
+        func_80015C54(&D_800B4E24[i], (u32 *)D_800EC410.modelTable + (u16)((u32 *)D_800EC410.modelTable)[((Rec *)D_800EC410.modelPlacements)[i].unk0 + 1]);
         nd = (RoomModel *)((i << 5) + (u32)D_800B4E24);
-        nd->mtx = D_800EC410.unk8230[i].unk2;
+        nd->mtx = ((Rec *)D_800EC410.modelPlacements)[i].unk2;
         *nd->model &= 0xFFFF1FFF;
         nd->areaMask = 0xFFFF;
     }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -11,16 +12,6 @@ typedef struct {
     u16 clut;
     s16 w, h;
 } TpSprt;
-
-typedef struct {
-    u32 flags;
-    TpSprt *prim;
-} Gfx;
-
-typedef struct {
-    u8 pad0[0x812E];
-    u16 unk812E;
-} Gfx2;
 
 typedef struct {
     s16 x;
@@ -39,7 +30,7 @@ typedef struct {
     u8 buf[8];
 } Scratch;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern TextState D_8013B9D8_textCursor;
 extern void Briefing_DrawText_80139660(u8 *);
 extern s32 Room_Level_80010CC0(s32);
@@ -102,7 +93,7 @@ void func_80138E04(void) {
     D_8013B9D8_textCursor.x = 0x40;
     D_8013B9D8_textCursor.y = 0xC8;
     Briefing_DrawText_80139660(buf);
-    FMT(buf, Save_LevelCoins_80098090(Room_Level_80010CC0(((Gfx2 *)&D_800EC410)->unk812E)), sc->unkE);
+    FMT(buf, Save_LevelCoins_80098090(Room_Level_80010CC0(D_800EC410.room)), sc->unkE);
     D_8013B9D8_textCursor.x = 0xB4;
     D_8013B9D8_textCursor.y = 0xC8;
     Briefing_DrawText_80139660(buf);

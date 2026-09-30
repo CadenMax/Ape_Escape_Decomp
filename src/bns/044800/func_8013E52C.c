@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Thing {
+typedef struct RoomObj {
     u8 pad0[8];
     s16 unk8;
     u8 padA[4];
@@ -15,11 +16,6 @@ typedef struct Thing {
     u8 pad28[0x10];
 } Thing;
 
-typedef struct Ctx {
-    u8 pad[0x8214];
-    Thing *unk8214;
-} Ctx;
-
 typedef struct UnkArg {
     s16 unk0;
     s16 unk2;
@@ -30,14 +26,14 @@ typedef struct UnkArg {
     u16 unkC;
 } UnkArg;
 
-extern Ctx D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 
 s32 func_8013E52C(UnkArg *arg0) {
-    Thing *a = &D_800EC410.unk8214[arg0->unk4];
-    Thing *b = &D_800EC410.unk8214[arg0->unkA];
+    Thing *a = &D_800EC410.roomObjs[arg0->unk4];
+    Thing *b = &D_800EC410.roomObjs[arg0->unkA];
 
     switch (arg0->unk2) {
     case 0:
@@ -68,7 +64,7 @@ s32 func_8013E52C(UnkArg *arg0) {
             arg0->unk6 = 0x2000;
             arg0->unk2 = 4;
             a->unk18 |= 0x8000;
-            a = &D_800EC410.unk8214[arg0->unkA];
+            a = &D_800EC410.roomObjs[arg0->unkA];
             a->unk18 |= 0x8000;
         }
     common:

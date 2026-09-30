@@ -1,16 +1,11 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
     u32 addr:24;
     u32 len:8;
 } Tag;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    Tag *unk8;
-} GfxCtx;
 
 typedef struct {
     u8 tag[3];
@@ -29,7 +24,7 @@ typedef struct {
     s16 h;
 } SprtT;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern u8 D_8013B04C[];
 extern s32 func_80136120(u8 *);
 
@@ -37,7 +32,7 @@ static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot
 
 void func_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
     u8 *prim = D_800EC410.prim;
-    Tag *ot = D_800EC410.unk8;
+    Tag *ot = (Tag *)D_800EC410.ot;
     SprtT *sprt;
     u8 c;
 

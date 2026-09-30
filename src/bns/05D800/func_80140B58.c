@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Entry {
     u8 pad0[0x18];
@@ -6,12 +7,7 @@ typedef struct Entry {
     u8 pad1A[0x1E];
 } Entry;
 
-typedef struct Globals {
-    u8 pad0[0x8214];
-    Entry *entries;
-} Globals;
-
-extern Globals D_800EC410;
+extern Game D_800EC410;
 
 typedef struct Arg {
     s16 unk0;
@@ -43,32 +39,32 @@ s32 func_80140B58(Arg *arg0) {
         arg0->unk2 = 0;
         t = c0;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + t * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
         t = c1;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + t * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
             e->unk18 |= 0x8000;
         }
         t = e0;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + t * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
         t = e1;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + t * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
         u = g0;
         if (u >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + u * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + u * 0x38);
             e->unk18 |= 0x8000;
         }
         u = g1;
         if (u >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + u * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + u * 0x38);
             e->unk18 |= 0x8000;
         }
         arg0->unk6 = 0;
@@ -76,32 +72,32 @@ s32 func_80140B58(Arg *arg0) {
         arg0->unk2 = 2;
         t = c0;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + t * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
             e->unk18 |= 0x8000;
         }
         t = c1;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + t * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
         t = e0;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + t * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
             e->unk18 |= 0x8000;
         }
         t = e1;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + t * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
             e->unk18 |= 0x8000;
         }
         u = g0;
         if (u >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + u * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + u * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
         u = g1;
         if (u >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.entries + u * 0x38);
+            e = (Entry *)((u8 *)D_800EC410.roomObjs + u * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
         arg0->unk6 = 0x400;

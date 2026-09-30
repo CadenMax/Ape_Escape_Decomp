@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Entity {
+typedef struct RoomObj {
     /* 0x00 */ u16 unk00;
     /* 0x02 */ s16 unk02;
     /* 0x04 */ s16 unk04;
@@ -24,7 +25,7 @@ typedef struct Entity {
     /* 0x26 */ s16 unk26[9];
 } Entity;
 
-typedef struct AnimEntry {
+typedef struct SpawnEntry {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
     /* 0x04 */ s16 unk04[10];
@@ -41,14 +42,7 @@ typedef struct Cmd {
     /* 0x0E */ u16 unk0E;
 } Cmd;
 
-typedef struct Work {
-    /* 0x0000 */ u8 unk0000[0x8214];
-    /* 0x8214 */ Entity *unk8214;
-    /* 0x8218 */ u8 unk8218[0x10];
-    /* 0x8228 */ AnimEntry *unk8228;
-} Work;
-
-extern Work D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8013F330(Cmd *arg0) {
@@ -57,9 +51,9 @@ s32 func_8013F330(Cmd *arg0) {
     s32 idx;
     u16 val;
 
-    ent = &D_800EC410.unk8214[arg0->unk04];
+    ent = &D_800EC410.roomObjs[arg0->unk04];
     ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
-    anim = &D_800EC410.unk8228[arg0->unk08];
+    anim = &D_800EC410.spawnEntries[arg0->unk08];
     if (anim->unk02 == 0) {
         arg0->unk02 = 0;
         arg0->unk06 = 0;

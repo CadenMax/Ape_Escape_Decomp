@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "inline_n.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -20,23 +21,6 @@ typedef struct {
     u16 uv3;
     u16 pad3;
 } PolyFT4;
-
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad10[0x70];
-    DrawBuf buf[2];
-    u8 pad8170[0x8260 - 0x8170];
-    SVECTOR cam0;
-    SVECTOR cam1;
-} GfxCtx;
 
 typedef struct {
     u8 pad0[8];
@@ -65,7 +49,7 @@ typedef struct {
     H16 unk2;
 } Wind;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Wind D_80141B38;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
@@ -99,7 +83,7 @@ s32 func_8013F678(void) {
 
     wx = D_80141B38.unk0.u;
     wz = D_80141B38.unk2.u;
-    sp->cam = D_800EC410.cam0;
+    sp->cam = D_800EC410.cameraEye;
     if ((s16)wx != -3 && (s16)wz != -3) {
         fall = func_800303E0((s16)wx * (s16)wx + (s16)wz * (s16)wz) * 2;
         if (fall < 0xC) {
@@ -109,7 +93,7 @@ s32 func_8013F678(void) {
         t = (s16)wx * 4; if (a >= -0x40) { if (a > 0x40) t = 0x40; } else t = -0x40; wx = t;
         b = (s16)wz * 4;
         t = (s16)wz * 4; if (b >= -0x40) { if (b > 0x40) t = 0x40; } else t = -0x40; wz = t;
-        sp->cam = D_800EC410.cam1;
+        sp->cam = D_800EC410.cameraAt;
     } else {
         fall = 0xC;
     }
@@ -121,7 +105,7 @@ s32 func_8013F678(void) {
     func_8002FB50(&D_800E7980_viewMatrix);
     i = 0xE5;
     p = (PolyFT4 *)D_800EC410.prim;
-    ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
     d = D_80141408;
     ox = (s16)wx << 3;
     oz = (s16)wz << 3;

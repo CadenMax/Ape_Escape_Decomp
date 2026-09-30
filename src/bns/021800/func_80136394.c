@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -26,16 +27,7 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 
-typedef struct {
-    u32 flags;
-    Poly *prim;
-    Tag *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Poly *D_800EC414;
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
@@ -64,7 +56,7 @@ s32 func_80136394(s32 x, s32 y, s32 n, s16 k) {
         p->y2 = y;
         p->x3 = xx + 0x18;
         p->y3 = y;
-        if ((D_800EC410.flags & 0xF) >= 9) {
+        if ((D_800EC410.frame & 0xF) >= 9) {
             p->u0 = (i < k) ? 0x80 : 0xA0;
             p->v0 = 0x20;
             p->u1 = (i < k) ? 0xA0 : 0xC0;
@@ -86,7 +78,7 @@ s32 func_80136394(s32 x, s32 y, s32 n, s16 k) {
         p->clut = 0x18B4;
         p->tpage = 0xD;
         {
-            DrawBuf *buf = &D_800EC410.buf[D_800EC410.index];
+            DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
             Tag *ot = buf->ot;
             addp(ot, p);
         }

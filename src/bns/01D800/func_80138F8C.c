@@ -1,17 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u16 pad812A;
-    u16 unk812C;
-    u16 unk812E;
-    u8 pad8130[4];
-    u16 unk8134;
-    u8 pad8136[0x12];
-    u32 unk8148;
-    u32 unk814C;
-} Foo;
+#include "game.h"
 
 typedef struct {
     u8 pad0[0x48];
@@ -20,7 +8,7 @@ typedef struct {
     s32 unk50;
 } Bar;
 
-extern Foo D_800EC410;
+extern Game D_800EC410;
 extern Bar D_80139B70_textCursor;
 extern s32 D_80139BBC;
 
@@ -37,7 +25,7 @@ void func_80138F8C(void) {
     D_80139B70_textCursor.unk48 = 0;
     D_80139B70_textCursor.unk4C = 0;
     D_80139B70_textCursor.unk50 = 0;
-    if (D_800EC410.unk8128 == 0xC || D_800EC410.unk8128 == 0x14) {
+    if (D_800EC410.gameMode == 0xC || D_800EC410.gameMode == 0x14) {
         if (Save_LevelStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(4) != 5) {
                 D_80139B70_textCursor.unk48 |= 1;
@@ -49,10 +37,10 @@ void func_80138F8C(void) {
             }
         }
     }
-    switch (D_800EC410.unk8128) {
+    switch (D_800EC410.gameMode) {
     case 0xC:
         if (!(D_80139B70_textCursor.unk48 & 2)) {
-            if (Save_LevelStatus_80096660(D_800EC410.unk812C) >= 2) {
+            if (Save_LevelStatus_80096660(D_800EC410.level) >= 2) {
                 D_80139B70_textCursor.unk4C = 0x20;
             } else {
                 D_80139B70_textCursor.unk4C = 0x1F;
@@ -60,35 +48,35 @@ void func_80138F8C(void) {
         }
         break;
     case 0x14:
-        p = TimeAttack_RankTimes_80097F40(Room_Level_80010CC0(D_800EC410.unk812E));
+        p = TimeAttack_RankTimes_80097F40(Room_Level_80010CC0(D_800EC410.room));
         a3 = 0;
         a1 = 0;
-        if (p[0] < D_800EC410.unk8148) {
+        if (p[0] < (u32)D_800EC410.stageClock) {
             D_80139B70_textCursor.unk50 = 4;
             if (!(D_80139B70_textCursor.unk48 & 2)) {
                 D_80139B70_textCursor.unk4C = 0x25;
             }
         } else {
-            if (p[0] >= D_800EC410.unk814C) {
+            if (p[0] >= (u32)D_800EC410.bestTime) {
                 a3 = 1;
-                if (p[1] >= D_800EC410.unk814C) {
+                if (p[1] >= (u32)D_800EC410.bestTime) {
                     a3 = 2;
-                    if (p[2] >= D_800EC410.unk814C) {
+                    if (p[2] >= (u32)D_800EC410.bestTime) {
                         a3 = 3;
                     }
                 }
             }
-            if (p[0] >= D_800EC410.unk8148) {
+            if (p[0] >= (u32)D_800EC410.stageClock) {
                 a1 = 1;
-                if (p[1] >= D_800EC410.unk8148) {
+                if (p[1] >= (u32)D_800EC410.stageClock) {
                     a1 = 2;
-                    if (p[2] >= D_800EC410.unk8148) {
+                    if (p[2] >= (u32)D_800EC410.stageClock) {
                         a1 = 3;
                     }
                 }
             }
             if (a3 >= a1) {
-                if (D_800EC410.unk8148 < D_800EC410.unk814C) {
+                if ((u32)D_800EC410.stageClock < D_800EC410.bestTime) {
                     if (!(D_80139B70_textCursor.unk48 & 2)) {
                         D_80139B70_textCursor.unk4C = 0x24;
                     }
@@ -119,7 +107,7 @@ void func_80138F8C(void) {
         }
         break;
     case 0x19:
-        if (D_800EC410.unk8134 == 8) {
+        if (D_800EC410.exitReason.h == 8) {
             D_80139BBC = 0x2A;
         } else {
             D_80139BBC = 0x29;

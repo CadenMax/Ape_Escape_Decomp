@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct { u8 unk0; u8 unk1; } StructPair;
 typedef struct { StructPair pairs[4]; u8 pad; } StructA;
@@ -7,20 +8,6 @@ typedef struct { s16 pad[150]; s16 roomIds[24]; } StructB;
 typedef struct {
     u8 unk_00[0x4078];
 } Obj4078;
-
-typedef struct {
-    s32 unk_00;
-    u8 *unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    u8 unk_10[0x70];
-    Obj4078 unk_80[1];
-    u8 pad40F8[0x4036];
-    u16 unk812E;
-    u8 pad8130[0x1A4];
-    u8 unk82D4;
-    u8 unk82D5;
-} Ctrl;
 
 typedef struct {
     s16 x, y;
@@ -68,7 +55,7 @@ extern u8 D_801389E8_debugTitle[];
 extern u8 D_801389F8[];
 extern u8 D_80139B08_eraTitles[];
 extern TextState D_80139CD0_textCursor;
-extern Ctrl D_800EC410;
+extern Game D_800EC410;
 
 extern void func_800870A8(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -118,7 +105,7 @@ s32 LevelSelect_Update_8013792C(void) {
     s32 idx;
     s32 u;
     Obj4078 *ot;
-    Ctrl *gc;
+    Game *gc;
 
     switch (D_80139BBC_menuState) {
     case 0:
@@ -184,31 +171,31 @@ draw:
             func_8008C4A0((i % 3) * 80 + (u = t / 2 + 0x82), (i / 3) * 15 + 0x1C);
             func_8008C7D0(D_801389F8, &D_80138A00_eraTable[i]);
         }
-        ((PolyG4 *)D_800EC410.unk_04)->len = 8;
-        ((PolyG4 *)D_800EC410.unk_04)->code = 0x38;
-        ((PolyG4 *)D_800EC410.unk_04)->code |= 2;
-        ((PolyG4 *)D_800EC410.unk_04)->x0 = (D_80139BA4_selEra % 3) * 80 + 0x7C;
-        ((PolyG4 *)D_800EC410.unk_04)->y0 = (D_80139BA4_selEra / 3) * 15 + 0x1E;
-        ((PolyG4 *)D_800EC410.unk_04)->x1 = (D_80139BA4_selEra % 3) * 80 + 0xBA;
-        ((PolyG4 *)D_800EC410.unk_04)->y1 = (D_80139BA4_selEra / 3) * 15 + 0x1E;
-        ((PolyG4 *)D_800EC410.unk_04)->x2 = (D_80139BA4_selEra % 3) * 80 + 0x7C;
-        ((PolyG4 *)D_800EC410.unk_04)->y2 = (D_80139BA4_selEra / 3) * 15 + 0x25;
-        ((PolyG4 *)D_800EC410.unk_04)->x3 = (D_80139BA4_selEra % 3) * 80 + 0xBA;
-        ((PolyG4 *)D_800EC410.unk_04)->y3 = (D_80139BA4_selEra / 3) * 15 + 0x25;
-        ((PolyG4 *)D_800EC410.unk_04)->r0 = 0xF5;
-        ((PolyG4 *)D_800EC410.unk_04)->g0 = 0xDC;
-        ((PolyG4 *)D_800EC410.unk_04)->b0 = 0xC8;
-        ((PolyG4 *)D_800EC410.unk_04)->r1 = 0xE6;
-        ((PolyG4 *)D_800EC410.unk_04)->g1 = 0x46;
-        ((PolyG4 *)D_800EC410.unk_04)->b1 = 0x28;
-        ((PolyG4 *)D_800EC410.unk_04)->r2 = 0xC4;
-        ((PolyG4 *)D_800EC410.unk_04)->g2 = 0x46;
-        ((PolyG4 *)D_800EC410.unk_04)->b2 = 0x3C;
-        ((PolyG4 *)D_800EC410.unk_04)->r3 = 0x5F;
-        ((PolyG4 *)D_800EC410.unk_04)->g3 = 0xA;
-        ((PolyG4 *)D_800EC410.unk_04)->b3 = 8;
-        addPrimX(&D_800EC410.unk_80[D_800EC410.unk_0C], D_800EC410.unk_04);
-        D_800EC410.unk_04 += 0x24;
+        ((PolyG4 *)D_800EC410.prim)->len = 8;
+        ((PolyG4 *)D_800EC410.prim)->code = 0x38;
+        ((PolyG4 *)D_800EC410.prim)->code |= 2;
+        ((PolyG4 *)D_800EC410.prim)->x0 = (D_80139BA4_selEra % 3) * 80 + 0x7C;
+        ((PolyG4 *)D_800EC410.prim)->y0 = (D_80139BA4_selEra / 3) * 15 + 0x1E;
+        ((PolyG4 *)D_800EC410.prim)->x1 = (D_80139BA4_selEra % 3) * 80 + 0xBA;
+        ((PolyG4 *)D_800EC410.prim)->y1 = (D_80139BA4_selEra / 3) * 15 + 0x1E;
+        ((PolyG4 *)D_800EC410.prim)->x2 = (D_80139BA4_selEra % 3) * 80 + 0x7C;
+        ((PolyG4 *)D_800EC410.prim)->y2 = (D_80139BA4_selEra / 3) * 15 + 0x25;
+        ((PolyG4 *)D_800EC410.prim)->x3 = (D_80139BA4_selEra % 3) * 80 + 0xBA;
+        ((PolyG4 *)D_800EC410.prim)->y3 = (D_80139BA4_selEra / 3) * 15 + 0x25;
+        ((PolyG4 *)D_800EC410.prim)->r0 = 0xF5;
+        ((PolyG4 *)D_800EC410.prim)->g0 = 0xDC;
+        ((PolyG4 *)D_800EC410.prim)->b0 = 0xC8;
+        ((PolyG4 *)D_800EC410.prim)->r1 = 0xE6;
+        ((PolyG4 *)D_800EC410.prim)->g1 = 0x46;
+        ((PolyG4 *)D_800EC410.prim)->b1 = 0x28;
+        ((PolyG4 *)D_800EC410.prim)->r2 = 0xC4;
+        ((PolyG4 *)D_800EC410.prim)->g2 = 0x46;
+        ((PolyG4 *)D_800EC410.prim)->b2 = 0x3C;
+        ((PolyG4 *)D_800EC410.prim)->r3 = 0x5F;
+        ((PolyG4 *)D_800EC410.prim)->g3 = 0xA;
+        ((PolyG4 *)D_800EC410.prim)->b3 = 8;
+        addPrimX(D_800EC410.db[D_800EC410.bufIdx].ot, D_800EC410.prim);
+        D_800EC410.prim = (u8 *)D_800EC410.prim + 0x24;
         D_80139BC4 >>= 1;
         break;
     case 1:
@@ -222,7 +209,7 @@ draw:
             D_80139CD0_textCursor.x = 0xC0 - LevelSelect_TextWidth_80138808(s) / 2;
             D_80139CD0_textCursor.y = 0x2B;
             D_80139CD0_textCursor.clut = 0x3FA3;
-            D_80139CD0_textCursor.ot = &D_800EC410.unk_80[D_800EC410.unk_0C];
+            D_80139CD0_textCursor.ot = D_800EC410.db[D_800EC410.bufIdx].ot;
             LevelSelect_DrawText_801386DC(s);
         }
         if (D_80139BB8 != 0) {
@@ -242,14 +229,14 @@ draw:
             }
             idx = D_801398F4[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].unk1;
             // room id of the chosen level's first room
-            D_800EC410.unk812E = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
+            D_800EC410.room = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
             D_80139BA8 = idx;
             r = func_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0.unk168);
             if (D_800E53E0.unk168 == 0x800) {
                 if (r != 3) {
                     break;
                 }
-                if (D_800EC410.unk812E == 0x57) {
+                if (D_800EC410.room == 0x57) {
                     break;
                 }
             }
@@ -257,8 +244,8 @@ draw:
             Sound_PlaySE_800878D0(3);
             // remembered cursor: func_8013606C restores it from the same
             // address (0x800F46E4 / 0x800F46E5) the next time it opens
-            D_800EC410.unk82D4 = D_80139BA4_selEra;
-            D_800EC410.unk82D5 = D_80139BAC_selLevel;
+            D_800EC410.selEra = D_80139BA4_selEra;
+            D_800EC410.selLevel = D_80139BAC_selLevel;
             // checked in PCSX-Redux on a completed stage: Cross -> -4 (mode 0xA,
             // briefing "This stage has been COMPLETED"), Start -> -8 (mode
             // 0x12, "TIME ATTACK!"); both load bns.021800

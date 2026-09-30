@@ -1,24 +1,11 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
     u32 addr:24;
     u32 len:8;
 } Tag;
-
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 frame;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     u8 tag[3];
@@ -51,7 +38,7 @@ typedef struct {
     u8 v;
 } TexEnt;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern UnkE53E0 D_800E53E0;
 extern s16 D_8013AF86;
 extern s16 D_800E3940[];
@@ -102,7 +89,7 @@ s32 func_801391C8(void) {
     P->u3 = D_8013AFD4[D_800E3940[3] + 0xB].u + 0x3F;
     P->v3 = D_8013AFD4[D_800E3940[3] + 0xB].v + 0x1F;
     {
-        Tag *ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24m(ot, (u32)D_800EC410.prim << 8);
         setaddr24(D_800EC410.prim, t);

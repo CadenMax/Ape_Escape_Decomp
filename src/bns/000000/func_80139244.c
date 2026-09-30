@@ -1,35 +1,9 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 x, y, w, h;
 } Rect;
-
-typedef struct {
-    u8 draw[0x5C];
-    Rect disp;
-    u8 dispPad[0xC];
-    u32 ot[0x1001];
-    u8 pad[4];
-} DrawBuf;
-
-typedef struct {
-    u32 ot[0x1000];
-    u8 pad[0x78];
-} OtBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    s32 unk8;
-    s32 idx;
-    union {
-        DrawBuf buf[2];
-        struct {
-            u8 pad[0x70];
-            OtBuf ob[2];
-        } s;
-    } u;
-} GfxCtx;
 
 typedef struct {
     u8 tag[3];
@@ -64,7 +38,14 @@ typedef struct {
     SVECTOR b[4];
 } Quad8;
 
-extern GfxCtx D_800EC410;
+// The draw buffers seen from the start of D_800EC410, down to DISPENV.disp.
+typedef struct {
+    u8 pad[0x6C];
+    Rect disp;
+    u8 pad74[0x4004];
+} DispView;
+
+extern Game D_800EC410;
 extern Quad8 D_8013C560;
 extern MATRIX D_800AF180;
 extern s32 D_8013C5A4;
@@ -87,7 +68,7 @@ void func_80139244(s32 arg0, s32 *arg1) {
     s32 s;
     s32 i;
     PolyFT4 *p;
-    GfxCtx *g;
+    Game *g;
 
     if (arg0) {
         s = *arg1;
@@ -95,7 +76,7 @@ void func_80139244(s32 arg0, s32 *arg1) {
         s = *arg1;
     }
     r.x = 0;
-    r.y = D_800EC410.u.buf[D_800EC410.idx].disp.y;
+    r.y = ((DispView *)&D_800EC410)[D_800EC410.bufIdx].disp.y;
     r.w = 0x180;
     r.h = 0x100;
     r2 = r;
@@ -137,8 +118,8 @@ void func_80139244(s32 arg0, s32 *arg1) {
     p->u3 = 0xBF;
     p->v3 = 0xE1;
     p->tpage = 0x10A;
-    g = (GfxCtx *)((u8 *)g - -(g->idx * sizeof(OtBuf)));
-    addp(&g->u.s.ob[0].ot[1], p);
+    g = (Game *)((u8 *)g - -(g->bufIdx * sizeof(OtBuf)));
+    addp(&g->db[0].ot[1], p);
     p++;
     for (i = 3; i >= 0; i--) {
         func_800300D0(&m, &q.b[i], &q.b[i]);
@@ -164,7 +145,7 @@ void func_80139244(s32 arg0, s32 *arg1) {
     p->u3 = 0xBF;
     p->v3 = 0xE1;
     p->tpage = 0x10D;
-    addb(&D_800EC410.u.s.ob[D_800EC410.idx], p);
+    addb((OtBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, p);
     p++;
     ((PolyF4 *)p)->len = 5;
     ((PolyF4 *)p)->code = 0x28;
@@ -179,11 +160,11 @@ void func_80139244(s32 arg0, s32 *arg1) {
     ((PolyF4 *)p)->y2 = 0x100;
     ((PolyF4 *)p)->x3 = 0x180;
     ((PolyF4 *)p)->y3 = 0x100;
-    addb(&D_800EC410.u.s.ob[D_800EC410.idx], p);
+    addb((OtBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, p);
     D_800EC410.prim = (u8 *)p + sizeof(PolyF4);
     if (D_8013C5A4 != 0) {
         D_8013C5A4 = 0;
         func_8002B3A0((u8 *)p + sizeof(PolyF4), &r2, 0x280, 0);
-        addb(&D_800EC410.u.s.ob[D_800EC410.idx], (u8 *)p + sizeof(PolyF4));
+        addb((OtBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, (u8 *)p + sizeof(PolyF4));
     }
 }

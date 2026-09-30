@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -10,7 +11,7 @@ typedef struct Anim {
     s16 unkC;
 } Anim;
 
-typedef struct EntryA {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -28,18 +29,13 @@ typedef struct EntryA {
     s16 unk36;
 } EntryA;
 
-typedef struct Glob {
-    s8 pad0[0x8214];
-    EntryA *unk8214;
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 s32 func_80143534(Anim *arg0) {
     EntryA *ent;
     s32 t;
     s32 u;
 
-    ent = &D_800EC410.unk8214[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         break;

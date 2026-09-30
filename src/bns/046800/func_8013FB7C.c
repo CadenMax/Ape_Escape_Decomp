@@ -1,16 +1,13 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Entry {
     u16 unk0;
     u16 unk2;
 } Entry;
 
-typedef struct {
-    u32 frame;
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s32 D_80141868;
 extern u16 D_800AE9D2;
 

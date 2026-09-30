@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Unk8013FA20 {
     /* 0x00 */ s32 unk00;
@@ -9,7 +10,7 @@ typedef struct Unk8013FA20 {
 } Unk8013FA20;
 
 extern Unk8013FA20 D_801431B0[];
-extern u16 D_800EC410;
+extern Game D_800EC410;
 
 extern void func_8006F2D4(Unk8013FA20 *, void *, u16);
 
@@ -21,7 +22,7 @@ void func_8013FA20(void) {
         p = &D_801431B0[i];
         if (*(s32 *)((u8 *)p + 0x10) != 0) {
             *(s32 *)((u8 *)p + 0x10) = *(s32 *)((u8 *)p + 0x10) - 1;
-            func_8006F2D4(p, (void *)((u8 *)p + 8), D_800EC410);
+            func_8006F2D4(p, (void *)((u8 *)p + 8), D_800EC410.frame);
         }
     }
 }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     unsigned int addr : 24;
@@ -23,14 +24,7 @@ typedef struct {
     u32 rgb;
 } MESH_POINT;
 
-typedef struct {
-    s32 unk0;
-    MESH_POLY_G4 *poly;
-    u32 *ot;
-} MESH_ENV;
-
-
-extern MESH_ENV D_800EC410;
+extern Game D_800EC410;
 extern MESH_POLY_G4 *D_800EC414;
 extern MESH_POINT *D_80139E78;
 
@@ -44,7 +38,7 @@ void func_80138E74(void) {
     s32 i;
     s32 j;
 
-    poly = D_800EC410.poly;
+    poly = D_800EC410.prim;
     src = D_80139E78;
     ot = D_800EC410.ot + 0xFFF;
     func_80138C78();

@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
-typedef struct Ent {
+typedef struct RoomObj {
     /* 0x00 */ s16 unk0;
     /* 0x02 */ s16 unk2;
     /* 0x04 */ s16 unk4;
@@ -27,16 +28,7 @@ typedef struct Obj {
     /* 0x16 */ s16 unk16;
 } Obj;
 
-typedef struct Glob {
-    /* 0x0000 */ u8 pad0[0x8134];
-    /* 0x8134 */ u8 unk8134;
-    /* 0x8135 */ u8 pad8135[0x8214 - 0x8135];
-    /* 0x8214 */ Ent *unk8214;
-    /* 0x8218 */ u8 pad8218[0x8260 - 0x8218];
-    /* 0x8260 */ SVECTOR unk8260;
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern u8 D_800E69C8;
 
@@ -50,7 +42,7 @@ s32 func_8013EDD0(Obj *arg0) {
     SVECTOR pos;
     s32 t;
 
-    ent = &D_800EC410.unk8214[arg0->index];
+    ent = &D_800EC410.roomObjs[arg0->index];
     switch (arg0->state) {
     case 0:
         if (ent->unk32 >= arg0->unkA * 2 + 1) {
@@ -67,8 +59,8 @@ s32 func_8013EDD0(Obj *arg0) {
         }
         break;
     }
-    if (D_800EC410.unk8134 == 0x18 || D_800E69C8 == 1) {
-        pos = D_800EC410.unk8260;
+    if (D_800EC410.exitReason.b == 0x18 || D_800E69C8 == 1) {
+        pos = D_800EC410.cameraEye;
     } else {
         pos.vx = D_800EC2A0_player.posX;
         pos.vy = D_800EC2A0_player.posY;

@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -25,7 +26,7 @@ typedef struct Obj {
     s32 unk34;
 } Obj;
 
-typedef struct Thing {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -48,14 +49,7 @@ typedef struct Node {
     s16 unk14;
 } Node;
 
-typedef struct Globals {
-    u8 pad0[0x8214];
-    Obj *unk8214;
-    u8 pad1[0x10];
-    Thing *unk8228;
-} Globals;
-
-extern Globals D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8013FC2C(Node *arg0) {
@@ -65,7 +59,7 @@ s32 func_8013FC2C(Node *arg0) {
     s16 tmp;
     s32 i;
 
-    obj = &D_800EC410.unk8214[arg0->unk4];
+    obj = &D_800EC410.roomObjs[arg0->unk4];
     if (arg0->unk8[0] == 0) {
         arg0->unk2 = 0;
         arg0->unk6 = 0;
@@ -79,13 +73,13 @@ s32 func_8013FC2C(Node *arg0) {
         for (i = 1; i < 4; i++) {
             tmp = arg0->unk8[i];
             if (tmp >= 0) {
-                obj2 = &D_800EC410.unk8214[tmp];
+                obj2 = &D_800EC410.roomObjs[tmp];
                 obj2->unk18 = (obj2->unk18 & 0xFFF0) | 1;
             }
         }
         tmp = arg0->unk14;
         if (tmp >= 0) {
-            thing = &D_800EC410.unk8228[tmp];
+            thing = &D_800EC410.spawnEntries[tmp];
             thing->unkA = 0;
         }
     }

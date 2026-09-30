@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 extern u8 D_801418F8[];
-extern u16 D_800EC410;
+extern Game D_800EC410;
 extern void func_8013E310(Zako *, void *, s32, s32);
 extern void func_8013E49C(Zako *, SVECTOR *);
 extern s32 func_8005830C(Zako *, s32);
@@ -32,7 +33,7 @@ void func_8013E580(Zako *o) {
         if (o->flags.w & 1) {
             if (func_8005830C(o, 0) == 6 && func_8013D770() == 0) {
                 func_8013E310(o, D_801418F8, 0x78, 0x78);
-                func_8006F2D4(&v, D_801418F8, D_800EC410);
+                func_8006F2D4(&v, D_801418F8, (u16)D_800EC410.frame);
                 break;
             }
             func_8013E260(o);

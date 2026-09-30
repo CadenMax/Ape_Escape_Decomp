@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -7,7 +8,7 @@ typedef struct Vec3s16 {
     s16 z;
 } Vec3s16;
 
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 
 extern s32 func_8002FC40(s32);
@@ -20,7 +21,7 @@ void func_8013F264(Zako *arg0) {
     s32 base;
     s32 ang;
 
-    if ((D_800EC410 % 5) == 0 || (D_800EC410 % 17) == 0) {
+    if ((D_800EC410.frame % 5) == 0 || (D_800EC410.frame % 17) == 0) {
         D_800AE9D0 = (D_800AE9D0 * 5) + 1;
         base = arg0->heading + ((((s32) (D_800AE9D0 >> 8)) << 12) / 510);
         ang = (base + 0xC00) % 0x1000;

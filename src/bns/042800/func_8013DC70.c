@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct UnkA {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -10,7 +11,7 @@ typedef struct UnkA {
     char padA[0x18 - 0xA];
 } UnkA;
 
-typedef struct UnkB {
+typedef struct RoomObj {
     char pad0[0xE];
     s16 unkE;
     char pad10[0x18 - 0x10];
@@ -18,14 +19,7 @@ typedef struct UnkB {
     char pad1A[0x38 - 0x1A];
 } UnkB;
 
-typedef struct Globals {
-    char pad0[0x8214];
-    UnkB *unk8214;
-    char pad8218[0x8228 - 0x8218];
-    UnkA *unk8228;
-} Globals;
-
-extern Globals D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8013DC70(s32 arg0, s16 arg1) {
@@ -33,8 +27,8 @@ s32 func_8013DC70(s32 arg0, s16 arg1) {
     UnkB *b;
     s16 idx;
 
-    a = &D_800EC410.unk8228[arg0];
-    b = &D_800EC410.unk8214[a->unk4];
+    a = &D_800EC410.spawnEntries[arg0];
+    b = &D_800EC410.roomObjs[a->unk4];
     b->unk18 = (b->unk18 & 0xFFF0) | 2;
     if (a->unk8 == 0) {
         idx = b->unkE;

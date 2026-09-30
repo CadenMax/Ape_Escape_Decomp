@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 unk00[0x14];
@@ -12,15 +13,8 @@ typedef struct {
     u8 pad[0x4078];
 } Item;
 
-typedef struct {
-    u8 unk00[0x0C];
-    s32 unk0C;
-    u8 unk10[0x70];
-    Item items[1];
-} Manager;
-
 extern Actor D_801417F8[];
-extern Manager D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E7DC0[];
 
 extern s32 func_80051430(void *, s32, s32);
@@ -41,6 +35,6 @@ void func_8013ECD8(s32 arg0, s32 arg1) {
         func_80030E80(self->unk14, sp10);
         Model_PoseBones_800157A0(self, 3);
         Model_ProjectVerts_80016A80(self);
-        func_80016EDC(&D_800EC410.items[D_800EC410.unk0C], D_800E7DC0, self);
+        func_80016EDC((Item *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, self);
     }
 }

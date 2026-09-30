@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
+typedef struct RoomObj {
     unsigned char pad0[6];
     short x;
     short y;
@@ -13,18 +14,11 @@ typedef struct {
     short savedZ;
 } Object;
 
-typedef struct {
+typedef struct SpawnEntry {
     unsigned char pad0[6];
     short value;
     unsigned char pad8[0x10];
 } Entry;
-
-typedef struct {
-    unsigned char pad0[0x8214];
-    Object *objects;
-    unsigned char pad8218[0x10];
-    Entry *entries;
-} Engine;
 
 typedef struct {
     short field0;
@@ -39,11 +33,11 @@ typedef struct {
     short field16;
 } Task;
 
-extern Engine D_800EC410;
+extern Game D_800EC410;
 
 int func_80140224(Task *task)
 {
-    Object *object = &D_800EC410.objects[task->index];
+    Object *object = &D_800EC410.roomObjs[task->index];
     short x;
     short y;
     short z;
@@ -61,7 +55,7 @@ int func_80140224(Task *task)
     object->savedY = y;
     object->savedZ = z;
     if (task->entry >= 0) {
-        entry = &D_800EC410.entries[task->entry];
+        entry = &D_800EC410.spawnEntries[task->entry];
         entry->value = task->value;
     }
     return 0;

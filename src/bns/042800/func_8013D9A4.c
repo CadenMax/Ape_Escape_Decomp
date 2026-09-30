@@ -1,17 +1,11 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct SubEntry {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x14];
 } SubEntry;
-
-typedef struct Big {
-    u8 pad0[0x8100];
-    s32 unk8100;
-    u8 pad8104[0x124];
-    SubEntry *unk8228;
-} Big;
 
 typedef struct Ent {
     s16 unk0;
@@ -21,7 +15,7 @@ typedef struct Ent {
     s16 unkA;
 } Ent;
 
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern void EventCam_Start_8004D3BC(s32, Ent *);
 
 s32 func_8013D9A4(Ent *arg0) {
@@ -37,7 +31,7 @@ s32 func_8013D9A4(Ent *arg0) {
     if (arg0->unk2 != 0) {
         return 0;
     }
-    p = D_800EC410.unk8228;
+    p = D_800EC410.spawnEntries;
     idx = temp_a0 * 24;
     p = (SubEntry *)((u8 *)p + idx);
     temp_v1 = p->unk2;

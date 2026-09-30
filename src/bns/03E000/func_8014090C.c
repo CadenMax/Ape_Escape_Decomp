@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -36,18 +37,16 @@ typedef struct Actor {
     s16 unk16;
 } Actor;
 
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 extern s16 func_80092404(Actor *, Obj *, s32, s32);
 extern void func_80091CE4(s32, s16, s16);
 
 s32 func_8014090C(Actor *arg0) {
-    u8 *base;
     Obj *obj;
     s32 tmp4;
     s32 tmp6;
 
-    base = D_800EC410;
-    obj = *(Obj **)(base + 0x8214) + arg0->unk4;
+    obj = D_800EC410.roomObjs + arg0->unk4;
     obj->unk24 = obj->unk0;
     obj->unk26 = obj->unk2;
     tmp4 = obj->unk4;

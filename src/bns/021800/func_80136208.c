@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -20,21 +21,12 @@ typedef struct {
     u32 code;
 } Mode;
 
-typedef struct {
-    u32 flags;
-    u8 *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 s32 func_80136208(void) {
-    Gfx *g = &D_800EC410;
+    Game *g = &D_800EC410;
     u8 *p = g->prim;
     u8 *q;
 
@@ -48,11 +40,11 @@ s32 func_80136208(void) {
     ((Sprt *)p)->w = 0xFF;
     ((Sprt *)p)->h = 0xF0;
     ((Sprt *)p)->clut = 0x3C5C;
-    { DrawBuf *bb = g->buf; u32 *ot = &bb[g->index].ot[0xFFF]; addPrim24(ot, p); }
+    { DrawBuf *bb = (DrawBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[0xFFF]; addPrim24(ot, p); }
     q = p + sizeof(Sprt); p = 0;
     ((Mode *)q)->len = 1;
     ((Mode *)q)->code = 0xE1000307;
-    { DrawBuf *bb = g->buf; u32 *ot = &bb[g->index].ot[0xFFF]; addPrim24(ot, q); }
+    { DrawBuf *bb = (DrawBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[0xFFF]; addPrim24(ot, q); }
     p = q + sizeof(Mode); q = 0;
     *(u32 *)&((Sprt *)p)->r = 0x808080;
     ((Sprt *)p)->len = 4;
@@ -64,11 +56,11 @@ s32 func_80136208(void) {
     ((Sprt *)p)->w = 0x80;
     ((Sprt *)p)->h = 0xF0;
     ((Sprt *)p)->clut = 0x3C5C;
-    { DrawBuf *bb = g->buf; u32 *ot = &bb[g->index].ot[0xFFF]; addPrim24(ot, p); }
+    { DrawBuf *bb = (DrawBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[0xFFF]; addPrim24(ot, p); }
     q = p + sizeof(Sprt); p = 0;
     ((Mode *)q)->len = 1;
     ((Mode *)q)->code = 0xE100030B;
-    { DrawBuf *bb = g->buf; u32 *ot = &bb[g->index].ot[0xFFF]; addPrim24(ot, q); }
+    { DrawBuf *bb = (DrawBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[0xFFF]; addPrim24(ot, q); }
     p = q + sizeof(Mode); q = 0;
     g->prim = p;
     return 0;

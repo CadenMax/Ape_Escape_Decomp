@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Actor38 {
+typedef struct RoomObj {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
     /* 0x04 */ s16 unk04;
@@ -31,14 +32,14 @@ typedef struct Ctrl {
     /* 0x10 */ s16 unk10;
 } Ctrl;
 
-extern Actor38 *D_800EC410[];
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_801422FC(Ctrl *arg0) {
     Actor38 *sp;
     s16 idx;
 
-    sp = &D_800EC410[0x2085][arg0->unk04];
+    sp = &D_800EC410.roomObjs[arg0->unk04];
     sp->unk24 = sp->unk00;
     sp->unk26 = sp->unk02;
     sp->unk28 = sp->unk04;

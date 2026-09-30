@@ -1,18 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 draw[0x70];
-    u32 ot[0x1000];
-    u8 pad[8];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    s32 unk8;
-    s32 idx;
-    DrawBuf buf[2];
-} GfxCtx;
+#include "game.h"
 
 typedef struct {
     u8 taD_8013F5C4[3];
@@ -48,7 +35,7 @@ typedef struct {
     s16 w;
 } Glyph;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Item D_8013F484[];
 extern Glyph D_8013F5C4[];
 extern u16 D_8013F614[];
@@ -91,7 +78,7 @@ s32 func_8013E628(void) {
             p->v0 = D_8013F484[i].unk14 + D_8013F5C4[10].v;
         }
         p->y0 += 0x10;
-        addp(&D_800EC410.buf[D_800EC410.idx].ot[0], p);
+        addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
         p++;
         v = D_8013F614[i];
         if (i == 1) {
@@ -137,14 +124,14 @@ s32 func_8013E628(void) {
             p->h = 0xF;
             p->u0 = D_8013F484[i].unk12 + D_8013F5C4[d[j]].u;
             p->v0 = D_8013F484[i].unk14 + D_8013F5C4[d[j]].v;
-            addp(&D_800EC410.buf[D_800EC410.idx].ot[0], p);
+            addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
             p++;
             { s32 t = x - 2; x = t - D_8013F5C4[d[j]].w; }
         }
     }
     ((u8 *)p)[3] = 1;
     ((u32 *)p)[1] = 0xE1000209;
-    addp(&D_800EC410.buf[D_800EC410.idx].ot[0], p);
+    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
     p = (Sprt *)((u8 *)p + 8);
     D_800EC410.prim = (u8 *)p;
     return 0;

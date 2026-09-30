@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "player.h"
 #include "zako.h"
+#include "game.h"
 
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 
@@ -19,10 +20,10 @@ void func_8013FAF4(Zako *obj, SVECTOR *pos) {
     s32 scale;
     u16 t;
 
-    if (D_800EC410 % 5 == 0 || (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, ((t >> 8) & 3) == 0)) {
+    if (D_800EC410.frame % 5 == 0 || (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, ((t >> 8) & 3) == 0)) {
         Obj_PlaySE_80055424(obj, 0x5B);
     }
-    if (!(obj->flags.w & 1) && D_800EC410 % 3 == 0) {
+    if (!(obj->flags.w & 1) && D_800EC410.frame % 3 == 0) {
         v.vx = D_800EC2A0_player.posX;
         v.vy = D_800EC2A0_player.posY;
         v.vz = D_800EC2A0_player.posZ;

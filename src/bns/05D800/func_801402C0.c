@@ -1,20 +1,14 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct ElemA {
+typedef struct RoomObj {
     u8 pad[0x38];
 } ElemA;
 
-typedef struct ElemB {
+typedef struct SpawnEntry {
     u8 pad[0x16];
     s16 unk16;
 } ElemB;
-
-typedef struct Globals {
-    u8 pad0[0x8214];
-    ElemA *unk8214;
-    u8 pad1[0x10];
-    ElemB *unk8228;
-} Globals;
 
 typedef struct Ctl {
     s16 unk0;
@@ -30,7 +24,7 @@ typedef struct Ctl {
     s16 unk14;
 } Ctl;
 
-extern Globals D_800EC410;
+extern Game D_800EC410;
 
 extern s32 func_800879B8(s32, s32);
 extern s32 func_80087C0C(s32, s32, s32, ElemA *);
@@ -44,9 +38,9 @@ s32 func_801402C0(Ctl *arg0) {
     u16 temp;
 
     var_a1 = 0;
-    sp = &D_800EC410.unk8214[arg0->unk4];
+    sp = &D_800EC410.roomObjs[arg0->unk4];
     if (arg0->unk8 >= 0) {
-        pb = &D_800EC410.unk8228[arg0->unk8];
+        pb = &D_800EC410.spawnEntries[arg0->unk8];
         var_a1 = pb->unk16;
     }
 

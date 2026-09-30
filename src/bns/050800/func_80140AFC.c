@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Stick {
     s8 b0;
@@ -64,19 +65,6 @@ typedef struct HwBlk {
     /* 0x10 */ u16 unk10;
 } HwBlk;
 
-typedef struct DrawBuf {
-    u8 data[0x4078];
-} DrawBuf;
-
-typedef struct GfxCtx {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ void *unk8;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ u8 pad10[0x70];
-    /* 0x80 */ DrawBuf buf[2];
-} GfxCtx;
-
 typedef struct PadInfo {
     u8 pad[0x158];
     s32 unk158;
@@ -91,7 +79,7 @@ extern s32 D_800E5584;
 extern s32 D_800E5588;
 extern s32 D_800EC0D4_gravt;
 extern u8 D_800E69C2;
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern SVECTOR D_800F4BF0[];
 extern s32 D_800E7DC0;
 extern PadInfo D_800E53E0;
@@ -303,7 +291,7 @@ void func_80140AFC(void) {
     D_800EC2A0_player.unk118 = D_800EC2A0_player.moveY;
     func_80014824(&D_800EC2A0_player.dir, a->unk14);
     a->unk24 = D_800EC2A0_player.posX;
-    a->unk28 = D_800EC2A0_player.posY + (func_8002FB70(D_800EC410.unk0 << 6) >> 9);
+    a->unk28 = D_800EC2A0_player.posY + (func_8002FB70(D_800EC410.frame << 6) >> 9);
     a->unk2C = D_800EC2A0_player.posZ;
     D_800F4BF0[0].vx = 0;
     D_800F4BF0[0].vy = 0x800;
@@ -316,7 +304,7 @@ void func_80140AFC(void) {
     D_800F4BF0[2].vz = (a->unkA0.b0 << 2) - 0x380;
     func_80015524(a, 3);
     Model_ProjectVerts_80016A80(a);
-    Model_Draw_80017CF4(&D_800EC410.buf[D_800EC410.unkC], &D_800E7DC0, a);
+    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, a);
     if (++D_800EC2A0_player.animFrame >= 0x1E) {
         D_800EC2A0_player.animFrame = 0;
     }
@@ -334,7 +322,7 @@ void func_80140AFC(void) {
     D_800F4BF0[9].vy -= a->unkA0.x << 2;
     func_80015524(&D_800EC2A0_player, 1);
     Model_ProjectVerts_80016A80(&D_800EC2A0_player);
-    Model_Draw_80017CF4(&D_800EC410.buf[D_800EC410.unkC], &D_800E7DC0, &D_800EC2A0_player);
+    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800EC2A0_player);
     if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0xA) {
         func_8007B3D4(0);
         func_8004B85C();

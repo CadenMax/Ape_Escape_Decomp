@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -7,7 +8,7 @@ typedef struct Actor {
     s16 unk4;
 } Actor;
 
-typedef struct Ent38 {
+typedef struct RoomObj {
     s16 x;
     s16 y;
     s16 z;
@@ -16,11 +17,6 @@ typedef struct Ent38 {
     s16 unkA;
     u8 padC[0x38 - 0xC];
 } Ent38;
-
-typedef struct Glob {
-    u8 pad0[0x8214];
-    Ent38 *unk8214;
-} Glob;
 
 typedef struct Eff {
     VECTOR pos;
@@ -32,7 +28,7 @@ typedef struct Eff {
     s16 unk26;
 } Eff;
 
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern Eff *func_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
@@ -45,7 +41,7 @@ s32 func_80144280(Actor *arg0) {
     Ent38 *ent;
     Eff *p;
 
-    ent = &D_800EC410.unk8214[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->unk4];
     if (ent->unk6 >= ABS(D_800EC2A0_player.posX - ent->x)) {
         if (ent->unkA >= ABS(D_800EC2A0_player.posZ - ent->z)) {
             if (ABS((D_800EC2A0_player.posY - D_800EC2A0_player.height / 2) - (ent->y - ent->unk8 / 2)) <= ent->unk8 / 2 + D_800EC2A0_player.height / 2) {

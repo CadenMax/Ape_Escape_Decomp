@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct {
     u16 off;
@@ -20,7 +21,6 @@ typedef struct {
     u16 unkA;
 } Rec;
 
-
 typedef struct {
     u32 addr : 24;
     u32 len : 8;
@@ -30,20 +30,6 @@ typedef struct {
     u32 ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-    u8 pad8170[0x822C - 0x8170];
-    Table *unk822C;
-    Rec *unk8230;
-    u8 pad8234[0x8288 - 0x8234];
-    s32 unk8288;
-} GfxCtx;
 
 typedef struct {
     u8 tag[3];
@@ -109,7 +95,7 @@ static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 extern s16 D_801389F0;
 extern s16 D_80138BCC;
 extern s16 D_80138BCE;
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Anim D_80138D40[];
 extern State D_80138CE0;
@@ -163,17 +149,17 @@ s32 func_80136954(void) {
         Ground_SetData_800433A0(0);
         base = (Table *)0x80154000;
         pp = &D_800B4E24;
-        D_800EC410.unk822C = (Table *)((u8 *)base + base->ent[4].off * 4);
-        D_800EC410.unk8230 = (Rec *)((u8 *)base + base->ent[5].off * 4 + 4);
-        D_800EC410.unk8288 = *(s32 *)((u8 *)base + base->ent[5].off * 4);
-        *pp = Mem_Smalloc_8008C17C(D_800EC410.unk8288 << 5);
-        for (i = 0; i < D_800EC410.unk8288; i++) {
-            D_800B4E24[i].posX = D_800EC410.unk8230[i].unk4;
-            D_800B4E24[i].posZ = D_800EC410.unk8230[i].unk8;
-            D_800B4E24[i].posY = D_800EC410.unk8230[i].unk6;
+        D_800EC410.modelTable = ((u8 *)base + base->ent[4].off * 4);
+        D_800EC410.modelPlacements = ((u8 *)base + base->ent[5].off * 4 + 4);
+        D_800EC410.modelCount = *(s32 *)((u8 *)base + base->ent[5].off * 4);
+        *pp = Mem_Smalloc_8008C17C(D_800EC410.modelCount << 5);
+        for (i = 0; i < D_800EC410.modelCount; i++) {
+            D_800B4E24[i].posX = ((Rec *)D_800EC410.modelPlacements)[i].unk4;
+            D_800B4E24[i].posZ = ((Rec *)D_800EC410.modelPlacements)[i].unk8;
+            D_800B4E24[i].posY = ((Rec *)D_800EC410.modelPlacements)[i].unk6;
             D_800B4E24[i].areaMask = 0;
-            func_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.unk822C + ((u16 *)D_800EC410.unk822C)[D_800EC410.unk8230[i].unk0 * 2 + 2] * 4);
-            D_800B4E24[i].mtx = D_800EC410.unk8230[i].unk2;
+            func_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.modelTable + ((u16 *)D_800EC410.modelTable)[((Rec *)D_800EC410.modelPlacements)[i].unk0 * 2 + 2] * 4);
+            D_800B4E24[i].mtx = ((Rec *)D_800EC410.modelPlacements)[i].unk2;
             o = &D_800B4E24[i];
             *o->model &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;
@@ -209,7 +195,7 @@ s32 func_80136954(void) {
         DrawBuf *buf;
         PolyFT4 *p;
         s32 x, y;
-        buf = &D_800EC410.buf[D_800EC410.bufIdx];
+        buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
         p = (PolyFT4 *)D_800EC410.prim;
         if (D_80138CE0.unk2A < 6) {
             x = D_80138CE0.unk2A * 3 * 64 / 5;
@@ -290,7 +276,7 @@ s32 func_80136954(void) {
         DrawBuf *buf;
         PolyFT4 *p;
         s32 x, y;
-        buf = &D_800EC410.buf[D_800EC410.bufIdx];
+        buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
         p = (PolyFT4 *)D_800EC410.prim;
         if (D_80138CE0.unk2A < 6) {
             x = D_80138CE0.unk2A * 3 * 64 / 5;

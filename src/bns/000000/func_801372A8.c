@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct {
     s32 unk0;
@@ -15,18 +16,6 @@ typedef struct {
     u32 ot[0x1001];
     u8 pad[4];
 } DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    DrawBuf buf[2];
-    u8 pad8100[0x812E - 0x8100];
-    u16 unk812E;
-    u8 pad8130[0x8288 - 0x8130];
-    s32 unk8288;
-} GfxCtx;
 
 typedef struct {
     u8 pad[0x158];
@@ -49,7 +38,7 @@ typedef struct {
     s32 unk10;
 } Unk800F5B60;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern PadCtx D_800E53E0;
 extern Unk800EC060 D_800EC060;
 extern Unk800F5B60 D_800F5B60;
@@ -140,8 +129,8 @@ s32 func_801372A8(s32 arg0) {
         D_800F5B60.unkC = D_800F5B60.unk10;
         break;
     case 12:
-        buf = Mem_Smalloc_8008C17C(D_800EC410.unk8288);
-        for (i = D_800EC410.unk8288 - 1; i >= 0; i--) {
+        buf = Mem_Smalloc_8008C17C(D_800EC410.modelCount);
+        for (i = D_800EC410.modelCount - 1; i >= 0; i--) {
             buf[i] = (*D_800B4E24[i].model & 0xF0000) >> 16;
             *D_800B4E24[i].model |= 0xF0000;
         }
@@ -175,7 +164,7 @@ s32 func_801372A8(s32 arg0) {
     func_80137AC4();
     D_8013C524 = 2;
     t = func_8002E540(-1);
-    D_800EC410.unk0 = 1;
+    D_800EC410.frame = 1;
     while (1) {
         func_8005DF78();
         p = sp10;
@@ -185,7 +174,7 @@ s32 func_801372A8(s32 arg0) {
         }
         func_80016F54();
         func_8005E120();
-        if (D_800EC410.unk812E != 0x46) {
+        if (D_800EC410.room != 0x46) {
             func_8005AD08();
         }
         Effects_Update_80069C4C();
@@ -194,11 +183,11 @@ s32 func_801372A8(s32 arg0) {
         if (p[1] == 0xFFFF) {
             break;
         }
-        if (D_8013C2C0 != 0 && D_800EC410.unk0 >= D_8013C2C0) {
+        if (D_8013C2C0 != 0 && D_800EC410.frame >= D_8013C2C0) {
             goto fail;
         }
         func_80025ED0(sp10);
-        D_800EC410.unk0++;
+        D_800EC410.frame++;
         while (func_80136E68(&sp10, &sp14) != 0) {
         }
         if (flag) {
@@ -217,14 +206,14 @@ s32 func_801372A8(s32 arg0) {
         func_800286EC(0);
         n = t;
         func_8002E540(D_8013C524);
-        func_80028F1C(&D_800EC410.buf[D_800EC410.unkC].disp);
-        func_80028D50(&D_800EC410.buf[D_800EC410.unkC].draw);
+        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
         t = func_8002E540(-1);
         cnt += t - n;
         if (cnt >= 3) {
             flag = 1;
         }
-        func_80028CE0(&D_800EC410.buf[D_800EC410.unkC].ot[0xFFF]);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
         func_80013254(0);
         prev = pad;
         pad = D_800E53E0.unk158 | (D_800E53E0.unk15C << 16);
@@ -236,10 +225,10 @@ fail:
     }
     func_800286EC(0);
     func_8002E540(D_8013C524);
-    func_80028F1C(&D_800EC410.buf[D_800EC410.unkC].disp);
-    func_80028D50(&D_800EC410.buf[D_800EC410.unkC].draw);
-    func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410 + D_800EC410.unkC * sizeof(DrawBuf)))->ot[0xFFF + 4]);
-    D_800EC410.unkC ^= 1;
+    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
+    D_800EC410.bufIdx ^= 1;
     func_80137950(x, buf);
     func_8005DF78();
     return 0;

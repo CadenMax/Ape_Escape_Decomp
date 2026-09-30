@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Ent {
+typedef struct RoomObj {
     u8 pad0[0x12];
     u16 unk12;
     s16 unk14;
@@ -18,7 +19,7 @@ typedef struct Msg {
     s16 unkE;
 } Msg;
 
-extern void *D_800EC410[];
+extern Game D_800EC410;
 extern void func_8008FD10(s16, Msg *);
 
 s32 func_8013DDD8(Msg *arg0) {
@@ -27,7 +28,7 @@ s32 func_8013DDD8(Msg *arg0) {
     u16 f;
     u16 v;
 
-    e = (Ent *)((u8 *)D_800EC410[0x2085] + arg0->idx * 0x38);
+    e = (Ent *)((u8 *)D_800EC410.roomObjs + arg0->idx * 0x38);
     st = arg0->state;
     if (st != 1) {
         if (st < 2) {

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -42,13 +43,7 @@ typedef struct {
     Src items[1];
 } Hdr;
 
-typedef struct {
-    u8 unk0[0x254];
-    Hdr *unk254;
-    u8 unk258[0x8000 - 0x258];
-} Chunk;
-
-extern Chunk D_800EC410[];
+extern Game D_800EC410;
 extern u8 D_8013F7B0[1];
 extern Dst D_8013F3B0[];
 extern s16 func_80043420(s32, s32, s32);
@@ -60,7 +55,7 @@ s32 func_8013E1E0(void) {
     s16 r;
     s16 t;
 
-    hdr = D_800EC410[1].unk254;
+    hdr = D_800EC410.soundHeader;
     D_8013F7B0[0] = 0;
     items = hdr->items;
     if (hdr->magic != 0x452E) {

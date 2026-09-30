@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -13,7 +14,7 @@ typedef struct Actor {
     s16 unk12;
 } Actor;
 
-typedef struct Obj {
+typedef struct RoomObj {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -24,12 +25,7 @@ typedef struct Obj {
     u8 unk34[4];
 } Obj;
 
-typedef struct Big {
-    u8 pad[0x8214];
-    Obj *ptr;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 typedef struct { s16 v; } S16w;
 extern S16w D_800EC2F8;
 extern s16 func_800879B8(s32, s32);
@@ -43,7 +39,7 @@ s32 func_801446D4(Actor *arg0) {
 
     idx = arg0->index;
     state = arg0->state;
-    obj = D_800EC410.ptr + idx;
+    obj = D_800EC410.roomObjs + idx;
     switch (state) {
     case 0:
         if (arg0->unk6 == 0 && D_800EC2F8.v == idx) {

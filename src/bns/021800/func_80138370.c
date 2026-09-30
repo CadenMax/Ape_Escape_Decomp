@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -25,16 +26,7 @@ typedef struct {
     u32 mode;
 } DrMode;
 
-typedef struct {
-    u32 flags;
-    u8 *prim;
-    Tag *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s16 D_8013B4C8;
 extern s16 D_8013B4C6;
 extern u16 D_8013B4C0[];
@@ -75,7 +67,7 @@ s32 func_80138370(void) {
     ((Sprt *)p)->u = 0;
     ((Sprt *)p)->clut = 0x5B;
     {
-        DrawBuf *buf = &D_800EC410.buf[D_800EC410.index];
+        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }
@@ -83,7 +75,7 @@ s32 func_80138370(void) {
     ((DrMode *)p)->len = 1;
     ((DrMode *)p)->mode = 0xE100020D;
     {
-        DrawBuf *buf = &D_800EC410.buf[D_800EC410.index];
+        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -15,16 +16,7 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 
-typedef struct {
-    u32 flags;
-    Dot *prim;
-    Tag *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Dot *D_800EC414;
 
 // Draws 300 white dots at pseudo-random screen positions (a starfield or
@@ -32,7 +24,7 @@ extern Dot *D_800EC414;
 void func_80138848(void) {
     s32 state = 0, i = 0;
     Dot *p = D_800EC410.prim;
-    DrawBuf *buf = &D_800EC410.buf[D_800EC410.index];
+    DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
     Tag *ot = &buf->ot[4095];
 
     do {

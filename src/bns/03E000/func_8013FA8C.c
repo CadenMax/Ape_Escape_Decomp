@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Entity {
+typedef struct RoomObj {
     s16 unk00;
     s16 unk02;
     s16 unk04;
@@ -27,12 +28,7 @@ typedef struct Pair {
     s16 unk0A;
 } Pair;
 
-typedef struct Blob {
-    u8 unk00[0x8214];
-    Entity *unk8214;
-} Blob;
-
-extern Blob D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Camera_Shake_80048A20(s32);
@@ -49,8 +45,8 @@ s32 func_8013FA8C(Pair *arg0) {
 
     idx = arg0->unk0A;
     if (idx >= 0 &&
-        (a = D_800EC410.unk8214 + arg0->unk04,
-         b = D_800EC410.unk8214 + idx,
+        (a = D_800EC410.roomObjs + arg0->unk04,
+         b = D_800EC410.roomObjs + idx,
          arg0->unk02 == 0)) {
         dx = b->unk00 - a->unk00;
         if (((dx < 0) ? -dx : dx) >= a->unk06) {

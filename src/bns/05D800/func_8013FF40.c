@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Ent {
+typedef struct RoomObj {
     u8 pad0[0x18];
     u16 unk18;
     u8 pad1A[0x18];
@@ -8,7 +9,7 @@ typedef struct Ent {
     u8 pad34[4];
 } Ent;
 
-typedef struct Obj {
+typedef struct SpawnEntry {
     u8 pad0[0x16];
     s16 unk16;
 } Obj;
@@ -24,18 +25,7 @@ typedef struct Arg {
     s16 unkE;
 } Arg;
 
-typedef struct Big {
-    u8 pad0[0x8100];
-    s32 unk8100;
-    u8 pad8104[0x54];
-    u16 unk8158;
-    u8 pad815A[0xBA];
-    Ent *unk8214;
-    u8 pad8218[0x10];
-    Obj *unk8228;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 
 extern void Sound_PlaySE_800878D0(s32, Ent *);
 extern void EventCam_Start_8004D3BC(s32);
@@ -45,10 +35,10 @@ s32 func_8013FF40(Arg *arg0) {
     Obj *obj;
     s16 temp;
 
-    ent = D_800EC410.unk8214 + arg0->unk4;
+    ent = D_800EC410.roomObjs + arg0->unk4;
     switch (arg0->unk2) {
     case 0:
-        obj = D_800EC410.unk8228 + arg0->unkA;
+        obj = D_800EC410.spawnEntries + arg0->unkA;
         if ((obj->unk16 >= arg0->unkC) && (D_800EC410.unk8158 == 8)) {
             arg0->unk2 = 1;
         }

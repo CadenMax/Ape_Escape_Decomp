@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Ent {
     s16 unk0;
@@ -10,7 +11,7 @@ typedef struct Ent {
     s16 unkA;
 } Ent;
 
-typedef struct ObjA {
+typedef struct RoomObj {
     u8 pad0[0xA];
     s16 unkA;
     u8 padC[2];
@@ -21,20 +22,11 @@ typedef struct ObjA {
     s16 unk36;
 } ObjA;
 
-typedef struct ObjB {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x14];
 } ObjB;
-
-typedef struct Glob {
-    u8 pad0[0x8100];
-    s32 unk8100;
-    u8 pad8104[0x110];
-    ObjA *unk8214;
-    u8 pad8218[0x10];
-    ObjB *unk8228;
-} Glob;
 
 typedef struct Scale {
     s16 x;
@@ -42,7 +34,7 @@ typedef struct Scale {
     s16 z;
 } Scale;
 
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -58,12 +50,12 @@ s32 func_801444E4(Ent *arg0) {
     s32 idx;
     s32 state;
 
-    obj = &D_800EC410.unk8214[arg0->unk4];
+    obj = &D_800EC410.roomObjs[arg0->unk4];
     state = arg0->unk2;
     if (state != 1) {
         if (state < 2) {
             if (state == 0) {
-                sub = &D_800EC410.unk8228[arg0->unk8];
+                sub = &D_800EC410.spawnEntries[arg0->unk8];
                 if (sub->unk2 == 1) {
                     arg0->unk2 = 1;
                     arg0->unk6 = 0;

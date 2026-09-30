@@ -1,17 +1,13 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     u8 pad0[0x18];
     u16 flags;
     u8 pad1A[0x1E - 0x1A];
     s16 unk1E;
     u8 pad20[0x38 - 0x20];
 } Obj;
-
-typedef struct Mgr {
-    u8 pad0[0x8214];
-    Obj *objs;
-} Mgr;
 
 typedef struct Ctrl {
     s16 unk0;
@@ -26,7 +22,7 @@ typedef struct Ctrl {
     s16 unk12;
 } Ctrl;
 
-extern Mgr D_800EC410;
+extern Game D_800EC410;
 extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 extern void func_80091CE4(s32, s32, s32);
 
@@ -43,13 +39,13 @@ s32 func_80140EB0(Ctrl *ctrl) {
 
     switch (ctrl->state) {
     case 0:
-        a = &D_800EC410.objs[e0];
-        b = &D_800EC410.objs[e1];
+        a = &D_800EC410.roomObjs[e0];
+        b = &D_800EC410.roomObjs[e1];
         if (a->unk1E >= 0 || b->unk1E >= 0) {
             ctrl->state = 1;
             a->flags |= 0x8000;
             b->flags |= 0x8000;
-            a = &D_800EC410.objs[c0];
+            a = &D_800EC410.roomObjs[c0];
             a->flags |= 0x8000;
             ctrl->unk6 = 0;
             if (a->unk1E >= 0) {
@@ -64,22 +60,22 @@ s32 func_80140EB0(Ctrl *ctrl) {
         ctrl->unk6 += 0x20;
         if (ctrl->unk6 > 0x400) {
             ctrl->state = 2;
-            a = &D_800EC410.objs[g0];
+            a = &D_800EC410.roomObjs[g0];
             a->flags &= 0x7FFF;
-            b = &D_800EC410.objs[g1];
+            b = &D_800EC410.roomObjs[g1];
             b->flags &= 0x7FFF;
-            a = &D_800EC410.objs[c1];
+            a = &D_800EC410.roomObjs[c1];
             a->flags &= 0x7FFF;
         }
         break;
     case 2:
-        a = &D_800EC410.objs[g0];
-        b = &D_800EC410.objs[g1];
+        a = &D_800EC410.roomObjs[g0];
+        b = &D_800EC410.roomObjs[g1];
         if (a->unk1E >= 0 || b->unk1E >= 0) {
             ctrl->state = 3;
             a->flags |= 0x8000;
             b->flags |= 0x8000;
-            a = &D_800EC410.objs[c1];
+            a = &D_800EC410.roomObjs[c1];
             a->flags |= 0x8000;
             ctrl->unk6 = 0x400;
             if (a->unk1E >= 0) {
@@ -94,11 +90,11 @@ s32 func_80140EB0(Ctrl *ctrl) {
         ctrl->unk6 += 0x20;
         if (ctrl->unk6 > 0x800) {
             ctrl->state = 0;
-            a = &D_800EC410.objs[e0];
+            a = &D_800EC410.roomObjs[e0];
             a->flags &= 0x7FFF;
-            b = &D_800EC410.objs[e1];
+            b = &D_800EC410.roomObjs[e1];
             b->flags &= 0x7FFF;
-            a = &D_800EC410.objs[c0];
+            a = &D_800EC410.roomObjs[c0];
             a->flags &= 0x7FFF;
         }
         break;

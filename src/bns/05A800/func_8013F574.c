@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Entity {
     s16 unk0;
@@ -14,18 +15,13 @@ typedef struct Entity {
     s16 unk14;
 } Entity;
 
-typedef struct Slot {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 pad[10];
 } Slot;
 
-typedef struct Globals {
-    u8 pad[0x8228];
-    Slot *slots;
-} Globals;
-
-extern Globals D_800EC410;
+extern Game D_800EC410;
 
 s32 func_8013F574(Entity *arg0) {
     Entity *e = arg0;
@@ -36,7 +32,7 @@ s32 func_8013F574(Entity *arg0) {
         e->unk14 = 0;
     } else {
         e->unk2 = 1;
-        p = &D_800EC410.slots[e->unk8];
+        p = &D_800EC410.spawnEntries[e->unk8];
         p->unk2 = 5;
     }
     e->unk6 = 0;

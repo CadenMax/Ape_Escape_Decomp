@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -11,15 +12,6 @@ typedef struct {
 } DrawBuf;
 
 typedef struct {
-    u32 frame;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
-
-typedef struct {
     s16 m[3][3];
     s32 t[3];
 } Mat;
@@ -28,7 +20,7 @@ typedef struct {
     u8 pad[0x20];
 } Mdl;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern s32 D_8013AF98;
 extern s32 D_8013AF9C;
 extern s32 D_8013AFA0;
@@ -60,7 +52,7 @@ s32 func_80139A80(void) {
     s32 lim;
     s32 i;
     DrawBuf *buf;
-    GfxCtx *g;
+    Game *g;
 
     b.vy = 0;
     b.vx = 0;
@@ -75,10 +67,10 @@ s32 func_80139A80(void) {
     func_800308B0(D_8013AF98 / 8, &m);
     func_80030A50(D_8013AF98 / 8, &m);
     func_8001610C(D_8013B234, &m, D_800E7DC0);
-    buf = &D_800EC410.buf[D_800EC410.bufIdx];
+    buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
     g = &D_800EC410;
     func_8001A434(&buf->ot[0xFFF], D_800E7DC0, D_8013B234);
-    if (*(u16 *)((u8 *)g + 0x8128) == 0x15) {
+    if (g->gameMode == 0x15) {
         lim = -D_8013AF7A << 9;
         if (D_8013AFA0 < lim - 0x80) {
             D_8013AFA0 += 0x80;

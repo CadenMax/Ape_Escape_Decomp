@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8  pad_00[0x3C4];
@@ -8,20 +9,7 @@ typedef struct {
     u8  unk_3F4;
 } Scratch;
 
-typedef struct {
-    u8 unk_00[0x4078];
-} Obj4078;
-
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    u8  unk_10[0x70];
-    Obj4078 unk_80[1];
-} Ctrl;
-
-extern Ctrl D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 
@@ -49,5 +37,5 @@ void func_80137848(SVECTOR *pos, void *arg1, void *arg2) {
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
     func_800161E0(arg2, &m, &D_800E7DC0);
     func_80016D80(arg2);
-    func_8001CE74(&D_800EC410.unk_80[D_800EC410.unk_0C], &D_800E7DC0, arg2);
+    func_8001CE74(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, arg2);
 }

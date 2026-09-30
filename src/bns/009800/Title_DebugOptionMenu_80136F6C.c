@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Stick {
     u8 unk0;
@@ -18,15 +19,8 @@ typedef struct PadState {
     s32 unk1C0;
 } PadState;
 
-typedef struct GameState {
-    u8 pad0[0x8140];
-    u8 unk8140;
-    u8 unk8141;
-    u16 unk8142;
-} GameState;
-
 extern PadState D_800E53E0;
-extern GameState D_800EC410;
+extern Game D_800EC410;
 extern s32 D_80137830_subState;
 extern s32 D_80137834_optionRow;
 extern s32 D_800E55A0;

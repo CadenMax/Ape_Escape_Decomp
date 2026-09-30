@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -19,22 +20,13 @@ typedef struct {
 } DrawBuf;
 
 typedef struct {
-    u32 flags;
-    PolyG4 *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-typedef struct {
     u8 pad[0x158];
     u32 held;
     u32 pad15C;
     u32 pressed;
 } Pad;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Pad D_800E53E0;
 extern s32 D_80146770;
 extern s32 D_80146774;
@@ -74,32 +66,32 @@ s32 func_80146230(void) {
     for (i = 0; i < 12; i++) {
         func_8014666C(D_80146910[i], 0x6E, i * 20 + 0x46, 1);
     }
-    D_800EC410.prim->len = 8;
-    D_800EC410.prim->code = 0x38;
-    D_800EC410.prim->code |= 2;
-    D_800EC410.prim->x0 = 0x6E;
-    D_800EC410.prim->y0 = D_80146774 * 20 + 0x46;
-    D_800EC410.prim->x1 = 0x104;
-    D_800EC410.prim->y1 = D_80146774 * 20 + 0x46;
-    D_800EC410.prim->x2 = 0x6E;
-    D_800EC410.prim->y2 = D_80146774 * 20 + 0x56;
-    D_800EC410.prim->x3 = 0x104;
-    D_800EC410.prim->y3 = D_80146774 * 20 + 0x56;
-    D_800EC410.prim->r0 = 0xF5;
-    D_800EC410.prim->g0 = 0xDC;
-    D_800EC410.prim->b0 = 0xC8;
-    D_800EC410.prim->r1 = 0xE6;
-    D_800EC410.prim->g1 = 0x46;
-    D_800EC410.prim->b1 = 0x28;
-    D_800EC410.prim->r2 = 0xC4;
-    D_800EC410.prim->g2 = 0x46;
-    D_800EC410.prim->b2 = 0x3C;
-    D_800EC410.prim->r3 = 0x5F;
-    D_800EC410.prim->g3 = 0xA;
-    D_800EC410.prim->b3 = 8;
-    buf = &D_800EC410.buf[D_800EC410.index];
+    ((PolyG4 *)D_800EC410.prim)->len = 8;
+    ((PolyG4 *)D_800EC410.prim)->code = 0x38;
+    ((PolyG4 *)D_800EC410.prim)->code |= 2;
+    ((PolyG4 *)D_800EC410.prim)->x0 = 0x6E;
+    ((PolyG4 *)D_800EC410.prim)->y0 = D_80146774 * 20 + 0x46;
+    ((PolyG4 *)D_800EC410.prim)->x1 = 0x104;
+    ((PolyG4 *)D_800EC410.prim)->y1 = D_80146774 * 20 + 0x46;
+    ((PolyG4 *)D_800EC410.prim)->x2 = 0x6E;
+    ((PolyG4 *)D_800EC410.prim)->y2 = D_80146774 * 20 + 0x56;
+    ((PolyG4 *)D_800EC410.prim)->x3 = 0x104;
+    ((PolyG4 *)D_800EC410.prim)->y3 = D_80146774 * 20 + 0x56;
+    ((PolyG4 *)D_800EC410.prim)->r0 = 0xF5;
+    ((PolyG4 *)D_800EC410.prim)->g0 = 0xDC;
+    ((PolyG4 *)D_800EC410.prim)->b0 = 0xC8;
+    ((PolyG4 *)D_800EC410.prim)->r1 = 0xE6;
+    ((PolyG4 *)D_800EC410.prim)->g1 = 0x46;
+    ((PolyG4 *)D_800EC410.prim)->b1 = 0x28;
+    ((PolyG4 *)D_800EC410.prim)->r2 = 0xC4;
+    ((PolyG4 *)D_800EC410.prim)->g2 = 0x46;
+    ((PolyG4 *)D_800EC410.prim)->b2 = 0x3C;
+    ((PolyG4 *)D_800EC410.prim)->r3 = 0x5F;
+    ((PolyG4 *)D_800EC410.prim)->g3 = 0xA;
+    ((PolyG4 *)D_800EC410.prim)->b3 = 8;
+    buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
     ot = buf->ot;
     addPrim24(ot, D_800EC410.prim);
-    D_800EC410.prim++;
+    D_800EC410.prim = (PolyG4 *)D_800EC410.prim + 1;
     return 0;
 }

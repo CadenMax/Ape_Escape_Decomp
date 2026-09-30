@@ -1,24 +1,11 @@
 #include "ctx.h"
 #include "tag24.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
     u32 len:8;
 } Tag;
-
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    Tag *unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     u8 tag[3];
@@ -33,7 +20,7 @@ typedef struct {
     u32 code;
 } Mode;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern s16 D_8013783A_fadeLevel;
 extern s16 D_80137838_fadeState;
 
@@ -51,7 +38,7 @@ s32 Title_DrawFade_801375DC(void) {
     ((Tile *)prim)->h = 0x100;
     ((Tile *)prim)->r0 = ((Tile *)prim)->g0 = ((Tile *)prim)->b0 = c;
     {
-        Tag *ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
@@ -65,7 +52,7 @@ s32 Title_DrawFade_801375DC(void) {
         ((Mode *)prim)->code = 0xE1000240;
     }
     {
-        Tag *ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);

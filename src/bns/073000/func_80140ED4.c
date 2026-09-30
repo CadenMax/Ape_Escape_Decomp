@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Actor {
+typedef struct RoomObj {
     /* 0x00 */ s8 pad0[0xE];
     /* 0x0E */ s16 unkE;
     /* 0x10 */ s8 pad10[8];
@@ -25,13 +26,7 @@ typedef struct Anim {
     /* 0x00 */ s8 pad0[0xC];
 } Anim;
 
-typedef struct Heap {
-    /* 0x0000 */ s8 pad0[0x8214];
-    /* 0x8214 */ Actor *actors;
-    /* 0x8218 */ s8 pad8218[4];
-} Heap;
-
-extern Heap D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Anim D_801414C8[];
 
@@ -45,7 +40,7 @@ s32 func_80140ED4(Msg *arg0) {
     u16 count;
 
     msg = arg0;
-    actor = &D_800EC410.actors[msg->unk4];
+    actor = &D_800EC410.roomObjs[msg->unk4];
     switch (msg->unk2) {
     case 0:
         count = msg->unk6 + 1;

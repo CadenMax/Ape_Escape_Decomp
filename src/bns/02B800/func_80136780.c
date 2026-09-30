@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u16 off;
@@ -11,11 +12,6 @@ typedef struct {
     Ent t[2];
     Ent s[1];
 } Hdr;
-
-typedef struct {
-    u8 pad0[0x8288];
-    s32 unk8288;
-} Gfx;
 
 typedef struct {
     u8 pad0[0x18];
@@ -33,7 +29,7 @@ typedef struct {
     u8 pad78[0x10];
 } Model;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern u32 *D_800B4E24;
 extern Model D_80136F00[2];
 extern void *Mem_Smalloc_8008C17C(s32);
@@ -44,9 +40,9 @@ s32 func_80136780(void) {
     u32 *q;
     s32 i;
 
-    D_800EC410.unk8288 = 2;
+    D_800EC410.modelCount = 2;
     D_800B4E24 = Mem_Smalloc_8008C17C(0x40);
-    for (i = 0; i < D_800EC410.unk8288; i++) {
+    for (i = 0; i < D_800EC410.modelCount; i++) {
         func_80015C54(D_800B4E24 + i * 8, (u32 *)hdr + hdr->s[i].off);
     }
     for (i = 0; i < 2; i++) {

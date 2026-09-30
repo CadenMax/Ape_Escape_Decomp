@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct {
+typedef struct RoomObj {
     s16 x, y, z;
     u8 pad6[8];
     s16 unkE;
@@ -20,14 +21,7 @@ typedef struct {
     s16 unk8[8];
 } Arg;
 
-typedef struct {
-    u8 pad0[0x812E];
-    u16 unk812E;
-    u8 pad130[0x8214 - 0x8130];
-    Obj *unk8214;
-} StructEC410;
-
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -47,7 +41,7 @@ s32 func_8013E208(Arg *arg0) {
     s16 v;
     s32 idx;
 
-    obj = &D_800EC410.unk8214[arg0->unk4];
+    obj = &D_800EC410.roomObjs[arg0->unk4];
     if (arg0->unk2 != 0) {
         goto end;
     }

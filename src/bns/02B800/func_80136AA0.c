@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct AnimKey {
     u16 unk0;
@@ -34,13 +35,6 @@ typedef struct UnkB {
     u32 unk5C;
 } UnkB;
 
-typedef struct UnkC {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-} UnkC;
-
 typedef struct UnkD {
     s32 unk0;
     s32 unk4;
@@ -50,7 +44,7 @@ extern UnkA D_80136F88;
 extern UnkB D_80137010;
 extern s32 D_80137060;
 extern u8 D_800E7DC0;
-extern UnkC D_800EC410;
+extern Game D_800EC410;
 
 extern void func_80030200(s32 *, UnkD *);
 extern void func_80014824(UnkD *, s32);
@@ -89,6 +83,6 @@ void func_80136AA0(void) {
         }
         Model_PoseBones_800157A0(p, 1);
         Model_ProjectVerts_80016A80(p);
-        Model_Draw_80017CF4((u8 *) &D_800EC410 + 0x80 + D_800EC410.unkC * 0x4078, &D_800E7DC0, p);
+        Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
     }
 }

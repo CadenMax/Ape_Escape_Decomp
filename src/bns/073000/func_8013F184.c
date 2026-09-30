@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern void func_8013EF18(Zako *);
 extern void func_8013F084(Zako *);
 extern void func_8013F01C(Zako *);
@@ -12,7 +13,7 @@ void func_8013F184(Zako *arg0) {
     if (arg0->state == 0xD) {
         return;
     }
-    if ((D_800EC410 & 1) == 0) {
+    if ((D_800EC410.frame & 1) == 0) {
         return;
     }
     temp_v1 = arg0->life;

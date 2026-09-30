@@ -1,20 +1,10 @@
 #include "ctx.h"
 #include "tag24.h"
+#include "game.h"
 
 typedef struct {
     s16 x, y, w, h;
 } Rect16;
-
-typedef struct Elem {
-    u8 unk00[0x18];
-    u8 unk18;
-    u8 unk19;
-    u8 unk1A;
-    u8 unk1B;
-    u8 unk1C[0x5C - 0x1C];
-    u8 unk5C[0x70 - 0x5C];
-    u8 unk70[0x4078 - 0x70];
-} Elem;
 
 typedef struct {
     u8 tag[3];
@@ -27,21 +17,6 @@ typedef struct {
     u32 wh;
 } SprtT;
 
-typedef struct Main {
-    s32 unk00;
-    SprtT *prim;
-    u32 unk08;
-    s32 unk0C;
-    Elem elems[2];
-    u8 unk8100[0x28];
-    s16 unk8128;
-    u8 pad812A[4];
-    u16 unk812E;
-    u8 pad8130[0x32];
-    s16 unk8162;
-    u16 unk8164;
-} Main;
-
 typedef struct {
     s32 unk0[7];
     s32 unk1C;
@@ -51,7 +26,7 @@ typedef struct {
     s32 unk2C;
 } Unk800EC060;
 
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern Unk800EC060 D_800EC060;
 extern u8 D_80137848[];
 extern s32 D_80137830_subState;
@@ -113,9 +88,9 @@ s32 Title_Main_80136000(void) {
     func_8002FB10(0x148);
     func_80028870(&r, 0xFF, 0xFF, 0xFF);
     func_800286EC(0);
-    D_800EC410.elems[1].unk18 = 1;
-    D_800EC410.elems[0].unk18 = 1;
-    D_800EC410.unk0C = 0;
+    D_800EC410.db[1].draw[0x18] = 1;
+    D_800EC410.db[0].draw[0x18] = 1;
+    D_800EC410.bufIdx = 0;
     Load_StartList_80011194(D_80137848);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
@@ -157,7 +132,7 @@ s32 Title_Main_80136000(void) {
             Sound_FadeOutBGM_800876E4();
         }
         p = D_800EC410.prim;
-        ot = (u32 *)D_800EC410.elems[D_800EC410.unk0C].unk70;
+        ot = D_800EC410.db[D_800EC410.bufIdx].ot;
         p->len = 5;
         p->tpage = 0xE1000229;
         p->code = 0x65;
@@ -180,11 +155,11 @@ s32 Title_Main_80136000(void) {
         Title_DrawScene_8013674C();
         func_800286EC(0);
         func_8002E540(2);
-        idx = D_800EC410.unk0C;
-        D_800EC410.unk00 = D_800EC410.unk00 + 1;
-        func_80028F1C(D_800EC410.elems[idx].unk5C);
-        func_80028D50(&D_800EC410.elems[D_800EC410.unk0C]);
-        func_80028CE0(&D_800EC410.elems[D_800EC410.unk0C].unk70[0x3FFC]);
+        idx = D_800EC410.bufIdx;
+        D_800EC410.frame = D_800EC410.frame + 1;
+        func_80028F1C(D_800EC410.db[idx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     }
     func_800286EC(0);
     func_8002E540(0);
@@ -197,42 +172,42 @@ s32 Title_Main_80136000(void) {
     func_800286EC(0);
     switch (ret) {
     case -1:
-        D_800EC410.unk8128 = 0xD;
+        D_800EC410.gameMode = 0xD;
         break;
     case -2:
-        D_800EC410.unk8128 = 0xB;
+        D_800EC410.gameMode = 0xB;
         break;
     case -3:
-        D_800EC410.unk8128 = 0x1A;
-        D_800EC410.unk8162 = 0;
+        D_800EC410.gameMode = 0x1A;
+        D_800EC410.cutscene = 0;
         break;
     case -4:
-        D_800EC410.unk8128 = 6;
+        D_800EC410.gameMode = 6;
         break;
     case -5:
-        D_800EC410.unk8128 = 5;
+        D_800EC410.gameMode = 5;
         break;
     case -6:
-        D_800EC410.unk8128 = 0xE;
+        D_800EC410.gameMode = 0xE;
         break;
     case -8:
-        D_800EC410.unk8128 = 0x1B;
+        D_800EC410.gameMode = 0x1B;
         break;
     case -9:
-        k = D_800EC410.unk8164 + 1;
+        k = D_800EC410.demoIdx + 1;
         k %= 5;
-        D_800EC410.unk812E = k + 0x63;
-        D_800EC410.unk8128 = 0x24;
-        D_800EC410.unk8164 = k;
-        func_80010B50(D_800EC410.unk812E);
-        Load_StartTable_80011104(1, D_800EC410.unk812E);
+        D_800EC410.room = k + 0x63;
+        D_800EC410.gameMode = 0x24;
+        D_800EC410.demoIdx = k;
+        func_80010B50(D_800EC410.room);
+        Load_StartTable_80011104(1, D_800EC410.room);
         while (Load_Poll_800116C0() == 0) {
             Cd_Manage_800125B8();
             func_8002E540(2);
         }
         break;
     case -10:
-        D_800EC410.unk8128 = 0x22;
+        D_800EC410.gameMode = 0x22;
         break;
     }
     return 0;

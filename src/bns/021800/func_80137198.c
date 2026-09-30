@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -12,21 +13,6 @@ typedef struct {
     u32 ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
-
-typedef struct {
-    u32 flags;
-    TileW *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad10[0x70];
-    union {
-        DrawBuf buf[2];
-        struct {
-            u8 pad[0x812E - 0x80];
-            u16 unk812E;
-        } s;
-    } u;
-} Gfx;
 
 typedef struct {
     u8 pad0[0x10];
@@ -47,7 +33,7 @@ typedef struct {
     u32 unk160;
 } Pad;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern State D_8013B9D8_textCursor;
 extern s32 D_8013AEE0;
 extern s16 D_8013B4B4;
@@ -94,7 +80,7 @@ s32 func_80137198(void) {
             return 0;
         }
         D_8013B4B6 = 0;
-        if (Room_Kind_80010CA4(D_800EC410.u.s.unk812E) == 10) {
+        if (Room_Kind_80010CA4(D_800EC410.room) == 10) {
             n = 2;
         } else {
             n = 1;
@@ -170,7 +156,7 @@ s32 func_80137198(void) {
     func_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
     func_80016F54();
     func_801399DC(D_8013B730);
-    if (Room_Kind_80010CA4(D_800EC410.u.s.unk812E) == 10) {
+    if (Room_Kind_80010CA4(D_800EC410.room) == 10) {
         func_80136EAC();
     }
     t = D_800EC410.prim;
@@ -179,7 +165,7 @@ s32 func_80137198(void) {
     ((u8 *)t)[7] = 0x60;
     t->xy = 0;
     t->wh = 0x1000180;
-    { DrawBuf *b = &D_800EC410.u.buf[D_800EC410.index]; addp(&b->ot[0xFFF], t); }
+    { DrawBuf *b = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot; addp(&b->ot[0xFFF], t); }
     t++;
     D_800EC410.prim = t;
     func_8013A3F4();
