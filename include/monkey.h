@@ -13,7 +13,7 @@
 // monkeys notice Spike (PAL .bin 0x2C52D1 / 0x2C52E8 / 0x2C5304 / 0x2C5340). Red is the alerted value.
 #define LAMP_BLUE 0         // calm
 #define LAMP_YELLOW 0x1C0   // on guard: flags bit 19, or alerted with fewer than 2 lost-sight checks
-#define LAMP_RED 0x380      // alerted (chasing Spike)
+#define LAMP_RED 0x380      // alerted
 
 typedef struct Monkey {
     s32 model;              // 0x00 model header (bone count at +4)

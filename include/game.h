@@ -68,9 +68,9 @@ typedef struct Bytes4 {
 // What Item_Collect does with each, and the game's help-text name where there is one:
 #define ITEM_COOKIE 1           // Player_AddCookies(1); "cookies ... show your health" (PAL .bin 0x2B91C4)
 #define ITEM_LIFE 2             // lives + 1 (capped at 100); name from the code, no help text
-#define ITEM_ENERGY_CHIP 3      // energyChips + 1; "Energy Chips" (0x2BA44B)
-#define ITEM_SPECTER_COIN 4     // coins + 1 (capped at 60) and Save_AddRoomCoin; "Specter Coins" (0x2BB686)
-#define ITEM_ENERGY_CHIP_5 5    // energyChips + 5
+#define ITEM_ENERGY_CHIP 3      // energyChips + 1 ("Energy Chips", 0x2BA44B); in Time Attack (game mode 0x13) adds clock-freeze time instead
+#define ITEM_COIN 4             // coins + 1 (capped at 60) and Save_AddRoomCoin; probably the "Specter Coins" of the help text (0x2BB686), not tied by code
+#define ITEM_ENERGY_CHIP_5 5    // energyChips + 5; in Time Attack adds clock-freeze time instead
 #define ITEM_FLASH_BULLET 6     // slingAmmoFlash + 1 (up to slingFlashMax); help text 0x2986E7: other bullets are refilled from items
 #define ITEM_GUIDED_BULLET 7    // slingAmmoGuided + 1 (up to slingGuidedMax)
 
@@ -94,7 +94,7 @@ typedef struct Game {
         u8 b;
         u16 h;
     } exitReason;                   // 0x8134 set by Game_Transition_8005D130 (read as a byte or a halfword)
-    u16 clearStatus;            // 0x8136 level clear status (CLEAR_STATUS_*): 0 not cleared, 1 required monkeys caught (CLEARED), 2 every monkey caught (COMPLETED) (D_800DFD30_levelStatus[level])
+    u16 clearStatus;            // 0x8136 level clear status (CLEAR_STATUS_*): 0 not cleared, 1 CLEARED, 2 COMPLETED (D_800DFD30_levelStatus[level]). In Level_UpdateClearStatus_80097CDC's default case 1 = required monkeys caught and 2 = every monkey caught; levels 0x11, 0x16 and 0x18-0x1D give 1 without the required monkeys, and level 0x1E always gives 2
     u16 transitionKind;             // 0x8138 transition kind (1-4), set by Game_Transition, run by Transition_Update. Verified in PCSX-Redux: kind 1 = fade in from black when a stage starts (timer 0x30 counting down one per game frame)
     s16 transitionTimer;            // 0x813A transition timer
     u16 savedBufIdx;                // 0x813C bufIdx saved during a transition
@@ -120,7 +120,7 @@ typedef struct Game {
     s16 unk816A;                // 0x816A Monkey Book level cursor on exit (D_801391BA); no reader found
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
     s16 monkeysCaught;              // 0x816E this stage
-    s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Name from the game help text on the disc ("The triangular chips scattered around are called Energy Chips", byte 0x2BA44B of the PAL .bin); verified in PCSX-Redux: pickups raise it by 1 and 5 and the HUD chip counter shows it
+    s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Named "Energy Chips" in the game help text (PAL .bin 0x2BA44B); verified in PCSX-Redux: pickups raise it by 1 and 5 and the HUD chip counter shows it
     s16 coins;                  // 0x8172 Specter Coins collected, capped at 60 (Item_Collect item 4). The game's help text: Specter Coins "open up the mini games" (PAL .bin 0x2BB686)
     u8 savedMonkeyStates[8];        // 0x8174 copied back to D_800E55C0_monkeys[i].state
     u8 pad817C[0x10];
