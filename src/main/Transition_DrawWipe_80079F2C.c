@@ -32,10 +32,10 @@ s32 Transition_DrawWipe_80079F2C(void) {
     u32 *ot;
 
     p = D_800EC410_game.prim;
-    if (D_800EC410_game.unk813A >= 25) {
-        D_800EC410_game.unk813A = 24;
+    if (D_800EC410_game.transitionTimer >= 25) {
+        D_800EC410_game.transitionTimer = 24;
     }
-    a = 0x2000 - (D_800EC410_game.unk813A << 13) / 24;
+    a = 0x2000 - (D_800EC410_game.transitionTimer << 13) / 24;
     s = func_8002FB70(a);
     c = func_8002FC40(a) * 320 / 384;
     r = a * 384 / 8192;

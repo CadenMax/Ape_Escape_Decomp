@@ -76,8 +76,8 @@ typedef struct Game {
         u16 h;
     } exitReason;                   // 0x8134 set by Game_Transition_8005D130 (read as a byte or a halfword)
     u16 clearStatus;            // 0x8136 level clear status: 0 not cleared, 1 required monkeys caught, 2 every monkey caught (D_800DFD30_levelStatus[level])
-    u16 unk8138;                    // 0x8138 transition kind (1-4)
-    s16 unk813A;                    // 0x813A transition timer
+    u16 transitionKind;             // 0x8138 transition kind (1-4), set by Game_Transition, run by Transition_Update. Verified in PCSX-Redux: kind 1 = fade in from black when a stage starts (timer 0x30 counting down one per game frame)
+    s16 transitionTimer;            // 0x813A transition timer
     u16 savedBufIdx;                // 0x813C bufIdx saved during a transition
     u16 unk813E;                    // 0x813E keep-last-frame flag during a transition
     u8 vibration;               // 0x8140 vibration option (1 = on)

@@ -92,7 +92,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
         Game_Transition_8005D130(6, r >> 8, r & 0xFF);
         break;
     case 6:
-        D_800EC410_game.unk813A++;
+        D_800EC410_game.transitionTimer++;
         Transition_SwapAndWipe_8007A1AC();
         switch (D_800E3950_cd.loadPhase) {
         case 0:
