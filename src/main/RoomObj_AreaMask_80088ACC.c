@@ -31,7 +31,7 @@ typedef struct Struct8008900C {
     s16 unk36;
 } Struct8008900C;
 
-extern s16 func_80088A94(s16, s16);
+extern s16 RoomObj_QuadrantBit_80088A94(s16, s16);
 
 s16 RoomObj_AreaMask_80088ACC(Struct8008900C *arg0) {
     s16 x;
@@ -48,9 +48,9 @@ s16 RoomObj_AreaMask_80088ACC(Struct8008900C *arg0) {
     dz = arg0->unkA;
     xp = x + dx;
     zp = z + dz;
-    ret = func_80088A94(xp, zp);
-    ret |= func_80088A94((s16)(x - dx), zp);
-    ret |= func_80088A94((s16)(x - dx), (s16)(z - dz));
-    ret |= func_80088A94(xp, (s16)(z - dz));
+    ret = RoomObj_QuadrantBit_80088A94(xp, zp);
+    ret |= RoomObj_QuadrantBit_80088A94((s16)(x - dx), zp);
+    ret |= RoomObj_QuadrantBit_80088A94((s16)(x - dx), (s16)(z - dz));
+    ret |= RoomObj_QuadrantBit_80088A94(xp, (s16)(z - dz));
     return ret;
 }

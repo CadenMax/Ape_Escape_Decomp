@@ -29,21 +29,21 @@ extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69C2;
 extern u8 D_800E69D6;
 extern void Gadget_StopSounds_8007A1E0(s32);
-extern void func_8007AAC4(void);
+extern void StunClub_ResetState_8007AAC4(void);
 extern void Trail_Clear_8001F8A4(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Slingshot_ClearLockOns_8007A364(void);
 extern void Camera_StartSlingshotAim_8004B4D8(void);
 extern void RCCar_Spawn_80099440(s32, s32, s32);
-extern void func_8004AA44(void);
+extern void Camera_AimAtRCCar_8004AA44(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
-extern void func_8006DB28(void);
+extern void DashHoop_ClearSparks_8006DB28(void);
 extern void Radar_ResetGadget_80099E00(void);
 extern void Player_SetState_80064268(s32);
 extern void Player_SwapStateForGadget_80067A7C(void);
 extern s32 Pause_GetState_8007F634(void);
-extern void func_8006CE40(void);
-extern void func_8006D004(void);
+extern void Player_GadgetPuff_8006CE40(void);
+extern void RCCar_ResetSignal_8006D004(void);
 
 // Switches from gadget `b` to gadget `a`: releases what `b` had running
 // (Gadget_StopSounds) and sets up `a`. The gadget screen calls it when the
@@ -66,7 +66,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
     switch (a) {
     case 0:
         if (b != 0) {
-            func_8007AAC4();
+            StunClub_ResetState_8007AAC4();
             Trail_Clear_8001F8A4();
         }
         break;
@@ -94,7 +94,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
     case 7:
         if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xC0 && b == a) {
             RCCar_Spawn_80099440(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
-            func_8004AA44();
+            Camera_AimAtRCCar_8004AA44();
             Sound_PlaySE_800878D0(0x2E);
         }
         if (D_800E69D6 == 1) {
@@ -109,7 +109,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         D_800F51E0_gadgets.unk14 = 0;
         D_800F51E0_gadgets.unk20 = -1;
         D_800F51E0_gadgets.unk22 = -1;
-        func_8006DB28();
+        DashHoop_ClearSparks_8006DB28();
         break;
     case 2:
         if (b != 2) {
@@ -140,10 +140,10 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         }
         Player_SwapStateForGadget_80067A7C();
         if (Pause_GetState_8007F634() == 0) {
-            func_8006CE40();
+            Player_GadgetPuff_8006CE40();
         }
         if (a == 7) {
-            func_8006D004();
+            RCCar_ResetSignal_8006D004();
         }
         return 1;
     }

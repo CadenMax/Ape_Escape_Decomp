@@ -87,8 +87,8 @@ extern void func_800308B0(s32, MATRIX *);
 extern void Anim_SampleEntry_80014F10(Main *, Range *);
 extern void Model_BuildBoneMats_80015524(Main *, s32);
 extern void Model_ProjectVerts_80016A80(Main *);
-extern s32 func_80032E78(void);
-extern void func_80017DB4(UnkEC410Entry *, s32 *, Main *, s32);
+extern s32 Monkey_CaughtVariant_80032E78(void);
+extern void Model_DrawWithClut_80017DB4(UnkEC410Entry *, s32 *, Main *, s32);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
 
 void Capture_Draw_8007BD98(void) {
@@ -175,8 +175,8 @@ void Capture_Draw_8007BD98(void) {
         Anim_SampleEntry_80014F10(&D_800F5170, &D_800B4E60[D_800F5170.unk5E]);
         Model_BuildBoneMats_80015524(&D_800F5170, 1);
         Model_ProjectVerts_80016A80(&D_800F5170);
-        t = func_80032E78();
-        func_80017DB4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800F5170, t);
+        t = Monkey_CaughtVariant_80032E78();
+        Model_DrawWithClut_80017DB4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800F5170, t);
         mdl2 = &D_800F46F0[D_800AECD8[t >> 6]];
         Model_ProjectRigid_800161E0(mdl2, &D_800E9D20[mdl2->unk0->unk4], D_800E7DC0);
         Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, mdl2);

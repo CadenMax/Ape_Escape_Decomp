@@ -1,13 +1,13 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 func_80056DE4(Zako *, s32, s32, s16);
+extern s32 Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s16);
 extern void ZakoAI_Type3F_EffectPair_8013EC78(Zako *, s32, s32, s32, s32);
 
 s32 ZakoAI_Type3F_Dash_8013F760(Zako *arg0, s16 arg1) {
     s32 temp_a0;
 
-    if (func_80056DE4(arg0, 0, 0, arg1) != 0) {
+    if (Zako_StepSpeedRamp_80056DE4(arg0, 0, 0, arg1) != 0) {
         return 1;
     }
     temp_a0 = (s32) ((u16)arg0->unkA8 << 0x10) >> 0x13;

@@ -38,13 +38,13 @@ extern void ZakoAI_Type09_BlendToAnim_8013D9EC(Zako *, s32);
 extern void Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Effect_SpawnChunks_80070310(void *, void *);
 extern void Effect_Spawn_80069918(s32, void *);
-extern void func_800702E4(void *, void *, s32, s32, void *);
+extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, void *);
 extern void ZakoAI_Type09_Knockback_8013DB2C(Zako *);
 extern void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *);
 extern void ZakoAI_Type09_Skid_8013D4B8(Zako *);
 extern s32 ZakoAI_Type09_PlayerOutOfRange_8013D520(Zako *);
 extern void Zako_WalkToXZ_80055AC0(Zako *, s16, s16, s32);
-extern s32 func_80056E9C(s32, s32, s32);
+extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type09_SelectModel_8013D904(Zako *);
 extern void Effect_SpawnFrom_8006974C(s32, Vec3s *, void *, s32);
@@ -137,7 +137,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *arg0) {
                 if ((d == 25 || d == 38) && (arg0->contact >> 28) == 6 && (D_800EC2FE_playerState < 0x1D0 || D_800EC2FE_playerState > 0x210)) {
                     Effect_SpawnChunks_80070310(D_800B4E48, D_80141158);
                     Effect_Spawn_80069918(0x112, D_800B4E48);
-                    func_800702E4(D_800B4E48, D_800B1CB4, 1, 0, &arg0->dir);
+                    Effect_SpawnRings_800702E4(D_800B4E48, D_800B1CB4, 1, 0, &arg0->dir);
                 }
                 if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
                     arg0->state = 14;
@@ -201,7 +201,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *arg0) {
             Zako_WalkToXZ_80055AC0(arg0, arg0->homeX, arg0->homeZ, 0x1E);
         }
         Obj_ApplyVelocity_80055510(arg0);
-        if (func_80056E9C(arg0->homeX - arg0->posX, arg0->homeZ - arg0->posZ, 200) != 0) {
+        if (Math_InSquareXZ_80056E9C(arg0->homeX - arg0->posX, arg0->homeZ - arg0->posZ, 200) != 0) {
             arg0->state = 20;
         }
         ZakoAI_Type09_CheckHit_8013D100(arg0);

@@ -27,7 +27,7 @@ extern void Camera_FollowStep_80049614(CameraActor *, s32);
 extern void Camera_EndRadarView_80048768(void);
 extern void Camera_ExitLook_80048450(void);
 extern s32 Radar_CloseUpAvailable_8004690C(void);
-extern s32 func_8009A25C(s32);
+extern s32 Radar_CanTrackMonkey_8009A25C(s32);
 extern void Camera_SetRadarTarget_80047EAC(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
 extern void Camera_StartFlash_80046998(s32, s32, s32);
@@ -40,7 +40,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *arg0) {
     Scratch *sp = (Scratch *)0x1F800000;
 
     if (D_800E69C8 == 1) {
-        if ((Radar_CloseUpAvailable_8004690C() == 0) || (func_8009A25C(D_800B4E04) == 0)) {
+        if ((Radar_CloseUpAvailable_8004690C() == 0) || (Radar_CanTrackMonkey_8009A25C(D_800B4E04) == 0)) {
             Camera_EndRadarView_80048768();
             return;
         }

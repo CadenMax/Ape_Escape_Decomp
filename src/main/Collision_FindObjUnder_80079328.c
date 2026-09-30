@@ -15,7 +15,7 @@ extern Player D_800EC2A0_player;
 extern Game D_800EC410;
 extern s32 *D_800B2194;
 extern s32 Ground_ShapeHalfCylinder_8004FFE8(s16, s16 *, s32 *, s32 *);
-extern s32 func_800500F8(s16, s16 *, s32 *, s32 *);
+extern s32 Ground_LyingTubeHeight_800500F8(s16, s16 *, s32 *, s32 *);
 extern s32 Collision_DiagonalDistance_80077518(s32, s32 *, RoomObj *, s32 *);
 extern s32 Ground_TestShape_8004F8A4(s32, RoomObj *, s32 *, s32 *);
 
@@ -76,7 +76,7 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
                 d[0] = pos->x - e->x;
                 d[1] = pos->y - e->y;
                 d[2] = pos->z - e->z;
-                if (func_800500F8(k, &e->sizeX, d, r) == 0) {
+                if (Ground_LyingTubeHeight_800500F8(k, &e->sizeX, d, r) == 0) {
                     continue;
                 }
                 if (pos->y < e->y - *r) {

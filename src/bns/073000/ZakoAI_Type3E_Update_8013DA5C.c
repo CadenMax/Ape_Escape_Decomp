@@ -14,7 +14,7 @@ extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void ZakoAI_Type3E_Die_8013D7C0(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 extern void ZakoAI_Type3E_ReturnHome_8013D93C(Zako *);
-extern s32 func_80056E9C(s32, s32, s32);
+extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void ZakoAI_Type3E_CheckHit_8013D810(Zako *);
 
@@ -54,7 +54,7 @@ void ZakoAI_Type3E_Update_8013DA5C(Zako *arg0) {
         break;
     case 3:
         ZakoAI_Type3E_ReturnHome_8013D93C(arg0);
-        if (func_80056E9C(arg0->homeX - arg0->posX, arg0->homeZ - arg0->posZ, arg0->areaRadius) != 0) {
+        if (Math_InSquareXZ_80056E9C(arg0->homeX - arg0->posX, arg0->homeZ - arg0->posZ, arg0->areaRadius) != 0) {
             temp_v0 = arg0->homeY - arg0->posY;
             if (temp_v0 < 0) {
                 goto neg;

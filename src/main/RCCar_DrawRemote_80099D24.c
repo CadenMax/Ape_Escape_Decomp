@@ -24,14 +24,14 @@ extern s32 D_800E7DC0;
 extern Game D_800EC410;
 
 extern void Model_ProjectRigid_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
-extern void func_8006D01C(UnkE9D20 *);
+extern void RCCar_SetSignalOrigin_8006D01C(UnkE9D20 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, UnkArg80039E70 *);
 
 void RCCar_DrawRemote_80099D24(void) {
     Model_ProjectRigid_800161E0(&D_800EC120[D_800EC2A0_player.heldGadget],
                   &D_800E9D20[D_800EC120[D_800EC2A0_player.heldGadget].unk0->unk4],
                   &D_800E7DC0);
-    func_8006D01C(&D_800F47F0[D_800EC120[D_800EC2A0_player.heldGadget].unk0->unk4]);
+    RCCar_SetSignalOrigin_8006D01C(&D_800F47F0[D_800EC120[D_800EC2A0_player.heldGadget].unk0->unk4]);
     Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0,
                   &D_800EC120[D_800EC2A0_player.heldGadget]);
 }

@@ -17,7 +17,7 @@ extern RoomModel *D_800B4E24;
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32 arg0);
 extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
-extern void func_8006AAC0(RoomObj *arg0, s16 arg1, s32 arg2);
+extern void Effect_Break_8006AAC0(RoomObj *arg0, s16 arg1, s32 arg2);
 extern void Gimmick_FallToGround_80091678(RoomObj *arg0, Arg *arg1);
 
 s32 Breakable_Update_800914CC(Arg *arg0) {
@@ -47,10 +47,10 @@ s32 Breakable_Update_800914CC(Arg *arg0) {
                 if (obj->model >= 0) {
                     D_800B4E24[obj->model].areaMask = 0;
                     if (D_800EC410.room == 0x1D) {
-                        func_8006AAC0(obj, obj->model, 2);
+                        Effect_Break_8006AAC0(obj, obj->model, 2);
                         return 0;
                     }
-                    func_8006AAC0(obj, obj->model, 1);
+                    Effect_Break_8006AAC0(obj, obj->model, 1);
                     return 0;
                 }
                 return 0;

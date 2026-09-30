@@ -17,7 +17,7 @@ typedef struct Particle {
 
 extern Particle D_80144A28[];
 
-extern void func_8006D5C8(Particle *);
+extern void Effect_SpawnSmokeStill_8006D5C8(Particle *);
 extern void ZakoAI_Type6B_PuffHitTest_8013F018(Particle *);
 
 void ZakoAI_Type6B_UpdatePuffs_8013F0CC(void) {
@@ -31,7 +31,7 @@ void ZakoAI_Type6B_UpdatePuffs_8013F0CC(void) {
             p->x = p->x + p->vx;
             p->y = p->y + p->vy;
             p->z = p->z + p->vz;
-            func_8006D5C8(p);
+            Effect_SpawnSmokeStill_8006D5C8(p);
             if (p->unk13 != 0) {
                 ZakoAI_Type6B_PuffHitTest_8013F018(p);
             }

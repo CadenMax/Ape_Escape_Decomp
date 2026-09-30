@@ -30,10 +30,10 @@ typedef struct {
 extern StructB *D_800B2194;
 extern StructB *D_800B2198;
 extern Dirs D_800A5E64;
-extern s32 func_800504B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern s32 Collision_OverlapsHeight_800504B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 Collision_InsideBoxXZ_80073BC4(StructB *arg0, StructA *arg1);
 extern s32 Collision_DiagonalDistance_80077518(s32, StructB *, StructA *, s32 *);
-extern s32 func_800777AC(s32);
+extern s32 Collision_DiagonalOrient_800777AC(s32);
 
 s32 Collision_ShapeDiagonal_800744FC(StructA *arg0, StructC *arg1, s32 *arg2) {
     Dirs dirs;
@@ -61,7 +61,7 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *arg0, StructC *arg1, s32 *arg2) {
         D_800B2194->unk8 > arg0->unk4 + d || arg0->unk4 - d > D_800B2194->unk8) {
         return 0;
     }
-    if (func_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
+    if (Collision_OverlapsHeight_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
         return 0;
     }
     r = Collision_DiagonalDistance_80077518(arg1->unk4, D_800B2194, arg0, pos);
@@ -70,7 +70,7 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *arg0, StructC *arg1, s32 *arg2) {
     }
     e1 = ABS(pos[0] - arg0->unk0);
     if (arg0->unk6 + arg0->unkA >= (e3 = e1 + ABS(pos[2] - arg0->unk4))) {
-        side = func_800777AC(arg1->unk4);
+        side = Collision_DiagonalOrient_800777AC(arg1->unk4);
         dx = D_800B2194->unk0 - arg0->unk0;
         dz = D_800B2194->unk8 - arg0->unk4;
         q = ((dx * arg0->unkA / arg0->unk6 < dz) << 1) | (dx * -arg0->unkA / arg0->unk6 < dz);

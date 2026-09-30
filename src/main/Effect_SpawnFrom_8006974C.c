@@ -14,8 +14,8 @@ extern u16 D_800AE9D0;
 extern Struct800B1CB4 D_800B1CB4[];
 
 extern void Effect_SpawnOne_8006968C(s32 a0, void *a1, void *a2);
-extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
-extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
+extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
+extern void Effect_SpawnGlow_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 
 // Effect ids < 0x100 start one particle (Effect_SpawnOne); ids >= 0x100 are
 // composites from arg3: a list of {particle, height offset, count + random count}.
@@ -60,13 +60,13 @@ void Effect_SpawnFrom_8006974C(s32 arg0, Vec3s16_80069944 *arg1, void *arg2, s16
             idx = *p++;
             b = *p++;
             c = *p++;
-            func_800702E4(&sp, &D_800B1CB4[idx], b, c, 0);
+            Effect_SpawnRings_800702E4(&sp, &D_800B1CB4[idx], b, c, 0);
             break;
         case 0x33:
             a = *p++;
             b = *p++;
             c = *p++;
-            func_8006EDD8(&sp, a, b, c);
+            Effect_SpawnGlow_8006EDD8(&sp, a, b, c);
             break;
         }
         cmd = *p++;

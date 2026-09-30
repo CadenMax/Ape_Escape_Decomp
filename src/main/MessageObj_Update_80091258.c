@@ -6,7 +6,7 @@
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern void func_80071814(s32 arg0, s32 arg1);
+extern void MessageObj_Activate_80071814(s32 arg0, s32 arg1);
 extern void Effect_SpawnXYZ_80069944(s32 arg0, s16 arg1, s16 arg2, s16 arg3);
 
 s32 MessageObj_Update_80091258(SpawnEntry *arg0) {
@@ -24,7 +24,7 @@ s32 MessageObj_Update_80091258(SpawnEntry *arg0) {
     switch (arg0->state) {
     case 0:
         if (angle < arg0->unkE) {
-            func_80071814(arg0->unk14, arg0->unk12);
+            MessageObj_Activate_80071814(arg0->unk14, arg0->unk12);
             if ((u32) (D_800EC410.room - 0x5C) < 7U) {
                 arg0->state = 3;
             } else {
@@ -34,7 +34,7 @@ s32 MessageObj_Update_80091258(SpawnEntry *arg0) {
         break;
     case 1:
         if (angle < arg0->unkE && ent->contact >= 0 && arg0->unk10 == 0) {
-            func_80071814(arg0->unk14, arg0->unk12);
+            MessageObj_Activate_80071814(arg0->unk14, arg0->unk12);
             Effect_SpawnXYZ_80069944(0x112, ent->x, ent->y - 0xBE, ent->z);
         }
         break;
@@ -44,7 +44,7 @@ s32 MessageObj_Update_80091258(SpawnEntry *arg0) {
         if (arg0->unkE < angle) {
             arg0->state = 0;
         } else if (ent->contact >= 0) {
-            func_80071814(arg0->unk14, arg0->unk12);
+            MessageObj_Activate_80071814(arg0->unk14, arg0->unk12);
             Effect_SpawnXYZ_80069944(0x112, ent->x, ent->y - 0xBE, ent->z);
         }
         break;

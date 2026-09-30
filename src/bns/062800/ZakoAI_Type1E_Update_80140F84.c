@@ -47,7 +47,7 @@ extern void ZakoAI_Type1E_StartChase_8014006C(Zako *);
 extern void ZakoAI_Type1E_HandSparks_801403C0(Zako *);
 extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
-extern void func_800702E4(Vec3s *, void *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(Vec3s *, void *, s32, s32, s32);
 extern void ZakoAI_Type1E_SignalDefeat_80140F5C();
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void ZakoAI_Type1E_UpdatePower_80140778(Zako *);
@@ -243,7 +243,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *arg0) {
             v.x = arg0->posX;
             v.y = arg0->posY - 0x20;
             v.z = arg0->posZ;
-            func_800702E4(&v, D_800B1DB0, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&v, D_800B1DB0, 1, 0, 0);
         }
         if (arg0->animFrame >= ((Entry *) arg0->animTable)[arg0->anim].unk2) {
             ZakoAI_Type1E_SignalDefeat_80140F5C();

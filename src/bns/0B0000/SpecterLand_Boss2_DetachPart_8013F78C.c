@@ -14,8 +14,8 @@ typedef struct Thing {
 extern u16 D_800AE9D0;
 extern u8 D_80144068[];
 
-extern void func_8006EDD8(void *, s32, s32, s32);
-extern void func_800702E4(void *, void *, s32, s32, s16 *);
+extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, s16 *);
 extern void Effect_Spawn_80069918(s32, void *);
 
 void SpecterLand_Boss2_DetachPart_8013F78C(Thing *arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -28,10 +28,10 @@ void SpecterLand_Boss2_DetachPart_8013F78C(Thing *arg0, s16 arg1, s16 arg2, s16 
     arg0->unk94 = arg3;
     arg0->unk8C = 2;
     arg0->unk96 = 0;
-    func_8006EDD8(temp_s0, 0, 0x300, 0);
+    Effect_SpawnGlow_8006EDD8(temp_s0, 0, 0x300, 0);
     sp18[0] = ((D_800AE9D0 = (D_800AE9D0 * 5) + 1) >> 4) & 0xFF0;
     sp18[1] = ((D_800AE9D0 = (D_800AE9D0 * 5) + 1) >> 4) & 0xFF0;
     sp18[2] = ((D_800AE9D0 = (D_800AE9D0 * 5) + 1) >> 4) & 0xFF0;
-    func_800702E4(temp_s0, D_80144068, 1, 0, sp18);
+    Effect_SpawnRings_800702E4(temp_s0, D_80144068, 1, 0, sp18);
     Effect_Spawn_80069918(0x109, temp_s0);
 }

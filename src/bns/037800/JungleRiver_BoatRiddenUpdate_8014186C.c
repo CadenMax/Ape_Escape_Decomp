@@ -36,11 +36,11 @@ extern void Model_BuildBoneMats_80015524(void *, s32);
 extern void Model_ProjectVerts_80016A80(void *);
 extern void Model_Draw_80017CF4(void *, s32 *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_800669FC(s32);
+extern void Player_LimitVelChangeXZ_800669FC(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SetMode_8007B3D4(s32);
-extern void func_8004B85C(void);
-extern void func_8006C018(void);
+extern void Camera_ClearFollowTimers_8004B85C(void);
+extern void Boat_UpdateSplashes_8006C018(void);
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
@@ -220,7 +220,7 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
     D_800EC2A0_player.velZ += D_800EC2A0_player.accelZ;
     D_800EC2A0_player.velX = CLAMP(D_800EC2A0_player.velX, -0x14000, 0x14000);
     D_800EC2A0_player.velZ = CLAMP(D_800EC2A0_player.velZ, -0x14000, 0x14000);
-    func_800669FC(dz == 0 ? 0x2AA : 0x3000);
+    Player_LimitVelChangeXZ_800669FC(dz == 0 ? 0x2AA : 0x3000);
     D_800EC2A0_player.moveX = D_800EC2A0_player.velX / 4096;
     D_800EC2A0_player.moveY = D_800EC2A0_player.velY / 4096;
     D_800EC2A0_player.moveZ = D_800EC2A0_player.velZ / 4096;
@@ -266,7 +266,7 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
     Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800EC2A0_player);
     if (D_800E53E0.held & D_800E53E0.changed & 0xA) {
         Player_SetMode_8007B3D4(0);
-        func_8004B85C();
+        Camera_ClearFollowTimers_8004B85C();
     }
-    func_8006C018();
+    Boat_UpdateSplashes_8006C018();
 }

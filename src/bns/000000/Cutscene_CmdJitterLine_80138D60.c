@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern u16 D_800AE9D0[];
-extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
+extern void Effect_DrawBolt_8006F2D4(SVECTOR *, SVECTOR *, s32);
 
 void Cutscene_CmdJitterLine_80138D60(s32 arg0, s16 *arg1) {
     SVECTOR a;
@@ -14,5 +14,5 @@ void Cutscene_CmdJitterLine_80138D60(s32 arg0, s16 *arg1) {
     b.vy = arg1[4];
     b.vz = arg1[5];
     D_800AE9D0[0] = D_800AE9D0[0] * 5 + 1;
-    func_8006F2D4(&a, &b, (D_800AE9D0[0] >> 4) & 0xFF0);
+    Effect_DrawBolt_8006F2D4(&a, &b, (D_800AE9D0[0] >> 4) & 0xFF0);
 }

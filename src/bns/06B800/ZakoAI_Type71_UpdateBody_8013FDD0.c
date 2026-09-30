@@ -11,7 +11,7 @@ typedef struct {
 extern SVECTOR D_801438A8;
 extern unsigned char D_800E78A5;
 extern void DextersIsland_DrawShadow_8013EC9C(Effect *, int);
-extern void func_800590EC(VECTOR *, short, short);
+extern void Zako_DebugDrawBox_800590EC(VECTOR *, short, short);
 
 void ZakoAI_Type71_UpdateBody_8013FDD0(Zako *actor)
 {
@@ -27,6 +27,6 @@ void ZakoAI_Type71_UpdateBody_8013FDD0(Zako *actor)
         position.vx = effect->x;
         position.vy = effect->y;
         position.vz = effect->z;
-        func_800590EC(&position, effect->field20, effect->field22);
+        Zako_DebugDrawBox_800590EC(&position, effect->field20, effect->field22);
     }
 }

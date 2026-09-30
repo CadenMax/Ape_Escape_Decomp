@@ -13,9 +13,9 @@ extern u8 D_800B1E04;
 
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
-extern void func_800702E4(Vec3s *, u8 *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(Vec3s *, u8 *, s32, s32, s32);
 
-// // Type0A height (called by ZakoAI_Type0A_Bob_8013DAD8 with the clamped player-height step and a target y): if Room_AreaAt(x, y, z) >> 12 == 1 and the step is small, posY = min(ground - 0x96, target + 0x12C); otherwise every 30 frames (frame % 30 == 0 or 5) spawns func_800702E4(D_800B1E04) at (x, -0x8E4, z). -0x8E4 is also the height ZakoAI_Type0A_FrontFx uses, probably the water surface.
+// // Type0A height (called by ZakoAI_Type0A_Bob_8013DAD8 with the clamped player-height step and a target y): if Room_AreaAt(x, y, z) >> 12 == 1 and the step is small, posY = min(ground - 0x96, target + 0x12C); otherwise every 30 frames (frame % 30 == 0 or 5) spawns Effect_SpawnRings_800702E4(D_800B1E04) at (x, -0x8E4, z). -0x8E4 is also the height ZakoAI_Type0A_FrontFx uses, probably the water surface.
 void func_8013D9A4(Zako *actor, s32 arg1, s32 arg2) {
     Vec3s sp18;
     s32 temp;
@@ -47,7 +47,7 @@ void func_8013D9A4(Zako *actor, s32 arg1, s32 arg2) {
             sp18.x = actor->posX;
             sp18.y = -0x8E4;
             sp18.z = actor->posZ;
-            func_800702E4(&sp18, &D_800B1E04, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&sp18, &D_800B1E04, 1, 0, 0);
         }
     }
 }

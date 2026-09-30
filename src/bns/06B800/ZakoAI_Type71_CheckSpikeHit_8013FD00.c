@@ -9,7 +9,7 @@ typedef struct {
     u32 unk2C;
 } Entry;
 
-extern void func_8006B42C(SVECTOR *);
+extern void Effect_Hit_8006B42C(SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void *Collision_GetShape_800721D0(s32);
 extern s32 Zako_TakeDamage_800525C0(Zako *, void *);
@@ -29,7 +29,7 @@ s32 ZakoAI_Type71_CheckSpikeHit_8013FD00(Zako *arg0) {
     pos.vx = entry->unk0;
     pos.vy = entry->unk4;
     pos.vz = entry->unk8;
-    func_8006B42C(&pos);
+    Effect_Hit_8006B42C(&pos);
     Obj_PlaySE_80055424(arg0, 0x15);
     Obj_PlaySE_80055424(arg0, 0xB9);
     arg0->hitFlash = 0x14;

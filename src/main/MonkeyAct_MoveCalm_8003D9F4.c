@@ -12,7 +12,7 @@ extern UnkAEA20 D_800AEA20_monkeyActionInfo[];
 
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void Monkey_NodePos_80034F18(u16 arg0, VECTOR *arg1);
-extern s32 func_80033C20(void);
+extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Monkey_DecideAlert_80037570(void);
 extern void Monkey_DecideCalm_80037928(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
@@ -65,7 +65,7 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
     }
 
     if (Monkey_ActionRunning_80033A5C() != 0) {
-        if (func_80033C20() != 0) {
+        if (Monkey_IsSwimming_80033C20() != 0) {
             if (D_800B4DC8_curMonkey->turnLeft > 0) {
                 Monkey_StepTurnLerp_8003C588();
             }

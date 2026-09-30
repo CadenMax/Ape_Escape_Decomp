@@ -37,7 +37,7 @@ extern s32 func_8002E540(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern void Cutscene_ClearObjectFlags_80139E80(void);
 extern void Effects_Update_80069C4C(void);
-extern void func_8006AA58(void);
+extern void Effects_UpdatePools_8006AA58(void);
 extern void func_80025ED0(u16 *);
 extern void func_80025F80(s16 *, s16 *);
 extern void func_800286EC(s32);
@@ -88,7 +88,7 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
         }
         Cutscene_ClearObjectFlags_80139E80();
         Effects_Update_80069C4C();
-        func_8006AA58();
+        Effects_UpdatePools_8006AA58();
         if (p[1] == 0xFFFF) {
             break;
         }

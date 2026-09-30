@@ -28,7 +28,7 @@ extern u8 D_80144460[];
 extern u16 D_800AE9D0;
 
 extern void func_800A3820(void *, s32, s32);
-extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -63,7 +63,7 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
                 sp20.vy = -0x3020;
                 sp20.vz = p->pos.vz;
                 sp18 = sp20;
-                func_800702E4(&sp18, D_80144260, 2, 0x14, 0);
+                Effect_SpawnRings_800702E4(&sp18, D_80144260, 2, 0x14, 0);
             }
             break;
         case 2:

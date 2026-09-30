@@ -16,8 +16,8 @@ extern void func_80035FAC(void);
 extern s32 Monkey_SetAction_80033240(s32 a);
 extern void func_8003603C(void);
 extern u16 Monkey_Rand_80032E50(void);
-extern void func_80035F3C(void);
-extern void func_80035F74(void);
+extern void Monkey_StartSwim_80035F3C(void);
+extern void Monkey_StartSwimTurning_80035F74(void);
 extern void Monkey_StartJump_80035A9C(void);
 extern void Monkey_StartJumpPhased_80036984(void);
 extern void Monkey_StartDash_800360F8(void);
@@ -57,12 +57,12 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
             if (p->turnSteps <= 0) {
                 rnd = Monkey_Rand_80032E50() % 100;
                 if (rnd < 100) {
-                    func_80035F3C();
+                    Monkey_StartSwim_80035F3C();
                 } else {
-                    func_80035F74();
+                    Monkey_StartSwimTurning_80035F74();
                 }
             } else {
-                func_80035F74();
+                Monkey_StartSwimTurning_80035F74();
             }
         } else if (flags & 1) {
             Monkey_StartJump_80035A9C();

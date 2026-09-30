@@ -1,0 +1,23 @@
+#include "ctx.h"
+#include "player.h"
+
+typedef struct ScratchPad {
+    s16 unk0;
+    s16 unk2;
+    u16 unk4;
+} ScratchPad;
+
+extern Player D_800EC2A0_player;
+
+// Player condition 21: touching a contact of kind 0xA (sub-kinds 3 and 9 excluded) while the blocked movement (scratch 0x1F800000, move - vel) points against the facing. Walk/run states 3/4/5/7 -> 0x26 with action 10.
+s32 PlayerCond_PushingObject_80065420(void) {
+    ScratchPad *sp;
+    u32 val;
+
+    sp = (ScratchPad *)0x1F800000;
+    val = D_800EC2A0_player.contact;
+    return ((val >> 28) == 0xA) && ((val & 0xF000) != 0x3000) &&
+           ((val & 0xF000) != 0x9000) &&
+           (((sp->unk0 * D_800EC2A0_player.dir.vx) +
+             ((s16)sp->unk4 * D_800EC2A0_player.dir.vz)) < (s32)0xFF225000);
+}

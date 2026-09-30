@@ -29,7 +29,7 @@ extern u8 D_800E69C8;
 extern Player D_800EC2A0_player;
 
 extern void Gimmick_ShockFenceHit_8013F6BC(s32, St *, s32);
-extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
+extern void Effect_DrawBolt_8006F2D4(SVECTOR *, SVECTOR *, s32);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
@@ -59,8 +59,8 @@ s32 Gimmick_ShockFenceUpdate_8013F370(Ctrl *p) {
         v1.vx = sp->x + p->unkA;
         v1.vy = sp->y - ((p->unkC - 0x100) * i) / 6;
         v1.vz = sp->z;
-        func_8006F2D4(&v0, &v1, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
-        func_8006F2D4(&v0, &v1, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+        Effect_DrawBolt_8006F2D4(&v0, &v1, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+        Effect_DrawBolt_8006F2D4(&v0, &v1, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
     }
     if (D_800EC410.exitReason.b == 0x18 || D_800E69C8 == 1) {
         v0 = D_800EC410.cameraEye;

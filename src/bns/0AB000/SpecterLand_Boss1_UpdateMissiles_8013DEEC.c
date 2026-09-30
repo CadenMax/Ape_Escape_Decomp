@@ -37,7 +37,7 @@ extern u8 D_80140470[];
 extern u8 D_80140448[];
 
 extern void func_8006E614(void *, s32, s32, s32);
-extern void func_800702E4(void *, void *, s32, s32, void *);
+extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, void *);
 extern void Camera_Shake_80048A20(s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
@@ -46,7 +46,7 @@ extern s32 func_80030200(USVEC *, USVEC *);
 extern void SpecterLand_Boss1_AddHitSphere_8013D708(Rocket *, void *, s32);
 extern void Shadow_Draw_8001F624(Vec3i *, s32, s32, s32);
 extern void SpecterLand_Boss1_DropItem_8013D078(void *);
-extern void func_8006F430(void *, s32, void *, s32);
+extern void Effect_DrawStrip_8006F430(void *, s32, void *, s32);
 
 void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
     USVEC d;
@@ -80,7 +80,7 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
                 q->vz = -((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) / 4;
                 q->state = 2;
                 q->count = 0;
-                func_800702E4(&q->trail[0], D_801403A0, 1, 0, &q->vx);
+                Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0, 1, 0, &q->vx);
                 Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(4, &q->trail[0]);
                 for (k = 0; k < 5; k++) {
@@ -104,7 +104,7 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
                 q->state = 3;
                 q->timer = q->count;
                 Effect_Spawn_80069918(0x113, &q->trail[0]);
-                func_800702E4(&q->trail[0], D_801403A0, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0, 1, 0, 0);
             } else {
                 SpecterLand_Boss1_AddHitSphere_8013D708(q, D_80140470, 0x80);
             }
@@ -141,7 +141,7 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
     }
     for (i = 3, q = D_80140948; i >= 0; i--, q++) {
         if (q->state != 0) {
-            func_8006F430(&q->trail[0], 7, D_80140448, q->size);
+            Effect_DrawStrip_8006F430(&q->trail[0], 7, D_80140448, q->size);
         }
     }
 }

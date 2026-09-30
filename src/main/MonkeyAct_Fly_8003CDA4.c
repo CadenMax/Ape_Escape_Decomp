@@ -28,13 +28,13 @@ extern s16 D_800AECE0[];
 extern s16 D_800B8D60;
 extern s16 D_800B8D62;
 
-extern void func_80039118(void);
+extern void Monkey_SpawnSpark_80039118(void);
 extern u16 Monkey_Rand_80032E50(void);
 extern s32 Monkey_NodeLink_8003388C(s16, s32);
 extern void Monkey_PushNode_800350A0(s16);
 extern void Monkey_FaceDest_80034854(void);
 extern void Monkey_UpdateSpeed_8003B9E0(void);
-extern void func_80038FF8(void);
+extern void Monkey_SpawnSparks_80038FF8(void);
 extern s32 Vec_Distance_800346A4(s32 *, s32 *);
 extern void Sound_StopLoop_800881A8(s32, s32);
 extern void Monkey_SelectNode_8003B094(s16, s16);
@@ -78,7 +78,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
     }
     D_800B4DC8_curMonkey->flags.w &= 0x7FFFFFFF;
     if (D_800B4DC8_curMonkey->hp < 1000) {
-        func_80039118();
+        Monkey_SpawnSpark_80039118();
     }
     if (D_800B4DC8_curMonkey->hp <= 400) {
         if (!(D_800B4DC8_curMonkey->flags.b[3] & 1)) {
@@ -99,7 +99,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
         }
         Monkey_FaceDest_80034854();
         Monkey_UpdateSpeed_8003B9E0();
-        func_80038FF8();
+        Monkey_SpawnSparks_80038FF8();
         if (Vec_Distance_800346A4((s32 *)&D_800B4DC8_curMonkey->dest, &D_800B4DC8_curMonkey->posX) < D_800B4DC8_curMonkey->speed) {
             Sound_StopLoop_800881A8(0x6050, D_800B4DC8_curMonkey->loopSnd0);
             Monkey_SelectNode_8003B094(1, 1);
@@ -122,7 +122,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
         goto end;
     }
     if (D_800B4DC8_curMonkey->action == 0x20) {
-        func_80038FF8();
+        Monkey_SpawnSparks_80038FF8();
         if (Monkey_ActionRunning_80033A5C() == 0) {
             D_800B4DC8_curMonkey->action = 30;
         }

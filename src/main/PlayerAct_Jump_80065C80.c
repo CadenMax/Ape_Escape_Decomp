@@ -24,7 +24,7 @@ extern void Camera_ExitLook_80048450(void);
 
 // Player action 1 (D_800B048C_playerActions[1]). Starts a jump (checked in
 // PCSX-Redux: the R1 jump's velocity matches): vertical velocity (player +0x124) = (gravt + jump1) << 7,
-// horizontal velocity (+0x114 / +0x11C) scaled by jusp1 percent.
+// horizontal velocity (velX/velZ +0x120 / +0x128, and prevVelX/prevVelZ) scaled by jusp1 percent.
 void PlayerAct_Jump_80065C80(void) {
     s32 x, z, m;
     if (D_800EC2A0_player.heldGadget == 4) {

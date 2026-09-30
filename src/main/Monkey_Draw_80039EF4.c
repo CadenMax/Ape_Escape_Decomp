@@ -36,7 +36,7 @@ extern Snd D_800F4770;
 extern Snd D_800EC240;
 extern Snd D_800EC180;
 
-extern s32 func_80033C20(void);
+extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Matrix_FromDir_8001486C(void *, s32);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern s32 func_8002FC40(s32);
@@ -46,8 +46,8 @@ extern void Model_BuildBoneMats_80015524(Monkey *, s32);
 extern void Model_ProjectVerts_80016A80(Monkey *);
 extern s32 func_80033A0C(void);
 extern void Model_Draw_80017CF4(void *, s32 *, Monkey *);
-extern void func_80017DB4(void *, s32 *, Monkey *, s32);
-extern void func_80039C58(void);
+extern void Model_DrawWithClut_80017DB4(void *, s32 *, Monkey *, s32);
+extern void Monkey_UpdateLamp_80039C58(void);
 extern void Monkey_DrawAttached_80039E70(Snd *);
 extern s32 Sound_StartLoop_8008839C(s32, s32, s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
@@ -66,7 +66,7 @@ void Monkey_Draw_80039EF4(void) {
     u8 *a;
 
     if (D_800B4DC8_curMonkey->state == 4 || (D_800B4DC8_curMonkey->state == 3 && (D_800B4DC8_curMonkey->catchFlash % 3) == 0)) {
-        if (func_80033C20() != 0) {
+        if (Monkey_IsSwimming_80033C20() != 0) {
             Matrix_FromDir_8001486C(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
         } else {
             Matrix_FromDirXZ_80014824(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
@@ -87,11 +87,11 @@ void Monkey_Draw_80039EF4(void) {
         if (func_80033A0C() != 0) {
             Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, D_800B4DC8_curMonkey);
         } else if (D_800B4DC8_curMonkey->lod == 3) {
-            func_80017DB4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, D_800B4DC8_curMonkey, 0);
+            Model_DrawWithClut_80017DB4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, D_800B4DC8_curMonkey, 0);
         } else {
-            func_80039C58();
+            Monkey_UpdateLamp_80039C58();
             a = (u8 *)D_800EC410.db[D_800EC410.bufIdx].ot;
-            func_80017DB4(a + 0x10, &D_800E7DC0, D_800B4DC8_curMonkey,
+            Model_DrawWithClut_80017DB4(a + 0x10, &D_800E7DC0, D_800B4DC8_curMonkey,
                           D_800B4DC8_curMonkey->lampTex + D_800B4DB0[D_800B4DC8_curMonkey->id].unk0);
         }
         if (D_800EC410.room == 0x46) {

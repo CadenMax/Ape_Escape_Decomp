@@ -14,11 +14,11 @@ extern s32 D_800AEC40;
 
 extern s32 Monkey_IsJumping_80033C54(void);
 extern void *func_800A3820(void *, s32, s32);
-extern void func_8006E13C(SVECTOR *, SVECTOR *, s32);
+extern void Effect_SpawnStreak_8006E13C(SVECTOR *, SVECTOR *, s32);
 extern s32 func_80033A0C(void);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
-extern s32 func_80033C20(void);
+extern s32 Monkey_IsSwimming_80033C20(void);
 
 void Monkey_UpdateSpeed_8003B9E0(void) {
     SVECTOR b;
@@ -65,7 +65,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         w.vx = -D_800B4DC8_curMonkey->dir.vx / 16;
         w.vz = -D_800B4DC8_curMonkey->dir.vz / 16;
         a = w;
-        func_8006E13C(&b, &a, 0);
+        Effect_SpawnStreak_8006E13C(&b, &a, 0);
         goto apply;
     }
     if (m1->action == 0x3D) {
@@ -125,7 +125,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         }
     }
 post:
-    if (func_80033C20() != 0) {
+    if (Monkey_IsSwimming_80033C20() != 0) {
         spd = D_800B4DB0[D_800B4DC8_curMonkey->id].unk2 * 2;
     } else if (D_800B4DC8_curMonkey->action == 9) {
         t16 = D_800B4DB0[D_800B4DC8_curMonkey->id].unk4;

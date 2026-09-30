@@ -179,7 +179,7 @@
         : "r"( r0 ) )
 #endif
 
-/* Far colour (ctc2 $21-$23) from registers, one component each (main func_800180D8). */
+/* Far colour (ctc2 $21-$23) from registers, one component each (main Model_EmitPrims_800180D8). */
 #ifndef gte_ldRFC
 #define gte_ldRFC( r0 ) __asm__ volatile ( \
         "ctc2   %0, $21"                    \
@@ -199,8 +199,8 @@
         : "r"( r0 ) )
 #endif
 
-/* Register reads with no vendored equivalent: LZCR (data reg 31, main func_800465A4)
- * and H, the projection-plane distance (control reg 26, main func_800207D4; the
+/* Register reads with no vendored equivalent: LZCR (data reg 31, main Math_Sqrt_800465A4)
+ * and H, the projection-plane distance (control reg 26, main Model_DrawScreen_800207D4; the
  * vendored gte_ReadGeomScreen stores through a pointer). */
 #ifndef gte_ReadLzcr
 #define gte_ReadLzcr( r0 ) __asm__ volatile ( \
@@ -215,7 +215,7 @@
 
 /* Memory-operand vertex loads and SXY stores, the same idea as gte_ldv0_m /
  * gte_stsxy_m above: the offset is folded into lwc2/swc2 instead of materialising
- * the element address (main func_8001F624, func_8001F974). */
+ * the element address (main Shadow_Draw_8001F624, Trail_Draw_8001F974). */
 #ifndef gte_ldv2_m
 #define gte_ldv2_m( r0 ) __asm__ volatile (                     \
         "lwc2   $4, %0;"                                        \
@@ -273,7 +273,7 @@
 
 /* VXY0/1/2 from registers with the hazard nops between the writes, VZ0/1/2 from a
  * 24-byte-stride vertex array, and SXY/SZ of all three stored interleaved into one
- * record (main func_8001610C, func_800161E0). */
+ * record (main RoomModel_Project_8001610C, Model_ProjectRigid_800161E0). */
 #ifndef gte_ldVXY012
 #define gte_ldVXY012( r0, r1, r2 ) __asm__ volatile ( \
         "mtc2   %0, $0;"                              \

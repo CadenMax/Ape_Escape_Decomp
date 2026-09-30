@@ -83,9 +83,9 @@ typedef struct Player {
     s32 accelX;                 // 0x108 velocity added this frame (pushes, knockback); between frames it holds the sub-unit remainder of velX
     s32 accelY;                 // 0x10C vertical velocity added this frame (gravity gravt << 7, buoyancy); between frames the sub-unit remainder of velY
     s32 accelZ;                 // 0x110 z counterpart of accelX
-    s32 prevVelX;               // 0x114 last frame's x velocity (<< 12): the base the new velX is eased from (func_800669FC limits velX - prevVelX); jump/landing actions scale it. NOTE rename collides with 0x120's new name: land as a swap
+    s32 prevVelX;               // 0x114 last frame's x velocity (<< 12): the base the new velX is eased from (func_800669FC limits velX - prevVelX); jump/landing actions scale it
     s32 prevVelY;               // 0x118 last frame's y velocity (pairs with velY at 0x124)
-    s32 prevVelZ;               // 0x11C last frame's z velocity (swap with 0x128, see prevVelX)
+    s32 prevVelZ;               // 0x11C last frame's z velocity (see prevVelX)
     s32 velX;                   // 0x120 this frame's x velocity (<< 12): set by the state code, eased from prevVelX, + accelX, clamped +-0x40000; moveX = velX / 4096
     s32 velY;                   // 0x124 this frame's y velocity (<< 12): prevVelY + gravity, clamped +-0x80000; moveY = velY / 4096
     s32 velZ;                   // 0x128 this frame's z velocity (<< 12), as velX; moveZ = velZ / 4096

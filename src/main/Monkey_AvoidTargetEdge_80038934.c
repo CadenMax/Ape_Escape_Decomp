@@ -4,7 +4,7 @@
 extern Monkey *D_800B4DC8_curMonkey;
 extern s32 Monkey_HasLink_80038628(s16, s16);
 extern u16 Monkey_Rand_80032E50(void);
-extern s32 func_8003B554(s16 *, s16 *);
+extern s32 Monkey_TargetEdgeDots_8003B554(s16 *, s16 *);
 extern s32 func_8002FC40(s32);
 extern void Monkey_ReverseEdge_800386B4(void);
 
@@ -37,7 +37,7 @@ void Monkey_AvoidTargetEdge_80038934(void) {
     if ((u16) (Monkey_Rand_80032E50() % 10) < 7) {
         return;
     }
-    if (func_8003B554(&sp10, &sp12) == 0) {
+    if (Monkey_TargetEdgeDots_8003B554(&sp10, &sp12) == 0) {
         return;
     }
     if (sp10 > func_8002FC40(0x2AA)) {

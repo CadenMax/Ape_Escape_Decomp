@@ -1,8 +1,0 @@
-#include "ctx.h"
-
-extern s32 D_800F5B70;
-
-// Room_Enter: stores the room file's chunk-50 pointer in D_800F5B70 (D_800F5B60 +0x10); the cutscene module copies it to +0xC for scenes 1, 3 and 8.
-void func_8009B8D0(s32 arg0) {
-    D_800F5B70 = arg0;
-}

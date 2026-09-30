@@ -73,8 +73,8 @@ extern void func_80016F54(void);
 extern void Hud_Draw_8005E120(void);
 extern void StageActor_Update_8005AD08(void);
 extern void Effects_Update_80069C4C(void);
-extern void func_8006AA58(void);
-extern void func_80069258(void);
+extern void Effects_UpdatePools_8006AA58(void);
+extern void Vram_AnimateTextures_80069258(void);
 extern void func_80025ED0(u16 *);
 extern void func_80025F80(s16 *, s16 *);
 extern void func_800286EC(s32);
@@ -174,8 +174,8 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
             StageActor_Update_8005AD08();
         }
         Effects_Update_80069C4C();
-        func_8006AA58();
-        func_80069258();
+        Effects_UpdatePools_8006AA58();
+        Vram_AnimateTextures_80069258();
         if (p[1] == 0xFFFF) {
             break;
         }

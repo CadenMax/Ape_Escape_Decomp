@@ -36,7 +36,7 @@ extern Player D_800EC2A0_player;
 
 extern void EventCam_Start_8004D3BC(s32);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
+extern void Effect_DrawBolt_8006F2D4(SVECTOR *, SVECTOR *, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
@@ -66,8 +66,8 @@ s32 Gimmick_ZapBarrierUpdate_80143158(Ctrl *p) {
         a.vy = b.vy = sp->y - sp->sizeY + 0x80;
         a.vx = sp->x + (sp->sizeX - 0xC0);
         b.vx = sp->x - (sp->sizeX - 0xC0);
-        func_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
-        func_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+        Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+        Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
         s.rot.vx = sp->x;
         s.rot.vy = sp->y - sp->sizeY + 0x80;
         s.rot.vz = sp->z;
@@ -107,8 +107,8 @@ s32 Gimmick_ZapBarrierUpdate_80143158(Ctrl *p) {
             a.vz = -0x600;
             b.vz = -0xA00;
             a.vy = b.vy = -0x5A00 - ((i + 1) << 10) / 9;
-            func_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
-            func_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+            Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+            Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
         }
         break;
     case 2:

@@ -34,7 +34,7 @@ extern Struct3950 D_800E3950;
 extern StructEntry D_800A8290_rooms[];
 extern Game D_800EC410;
 
-extern s32 func_800115F4(s16, s16);
+extern s32 Load_StartsAtFirstFile_800115F4(s16, s16);
 extern void Cd_FilePos_80012C0C(Struct10 *arg0, u16 arg1);
 extern s32 func_80025D84(Struct10 *arg0);
 extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
@@ -51,7 +51,7 @@ s32 Load_SeekRoom_800114D8(s32 arg0) {
     item = D_800A8290_rooms[arg0].unk0;
     p->unk24 = arg0;
     p->unk1C = item;
-    if (func_800115F4(c->room, (s16)arg0) != 0) {
+    if (Load_StartsAtFirstFile_800115F4(c->room, (s16)arg0) != 0) {
         p->unk20 = 0;
         Cd_FilePos_80012C0C(&sp10, item->unk0);
     } else {

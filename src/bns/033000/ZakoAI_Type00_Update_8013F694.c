@@ -8,7 +8,7 @@ typedef struct Entry {
 
 extern u16 D_800AE9D0;
 
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void ZakoAI_Type00_Circle_8013F144(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type00_CheckSwoop_8013F26C(Zako *);
@@ -34,7 +34,7 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
         obj->flags.w &= ~0x1000;
         obj->size = 0x1E;
         obj->flags.w |= 0x2000;
-        obj->attach0 = func_80057160(obj, 0x11, 0xA1);
+        obj->attach0 = Zako_AllocAttachPoint_80057160(obj, 0x11, 0xA1);
         obj->anim = 0;
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
         obj->flags.w |= 8;

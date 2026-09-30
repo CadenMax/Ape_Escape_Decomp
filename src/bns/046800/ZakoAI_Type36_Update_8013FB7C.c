@@ -11,7 +11,7 @@ extern Game D_800EC410;
 extern s32 D_80141868;
 extern u16 D_800AE9D2;
 
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 extern void func_80058154(Zako *, s32);
 extern void ZakoAI_Type36_CheckSignal_8013FB40(Zako *);
@@ -38,7 +38,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         obj->flags.w &= ~0x1000;
         obj->life = 0x14;
         obj->flags.w |= 0x2000;
-        obj->attach0 = func_80057160(obj, 1, 1);
+        obj->attach0 = Zako_AllocAttachPoint_80057160(obj, 1, 1);
         Zako_SpawnType_80056BE4(0x3B, 0, obj->slot);
         obj->state = 1;
         obj->anim = 0;

@@ -13,7 +13,7 @@ typedef union UE0 {
 
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80056DE4(Zako *, s32, s32, s32);
+extern void Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s32);
 extern s32 Zako_MoveToPoint_80055738(Zako *, s32, s32, s32, s32);
 extern void ZakoAI_Type10_StartReturn_80140228(Zako *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -30,7 +30,7 @@ void ZakoAI_Type10_Dive_801403E4(Zako *arg0) {
         return;
     }
     if (arg0->flags.h[1] & 1) {
-        func_80056DE4(arg0, 0x53, 0x37, 0);
+        Zako_StepSpeedRamp_80056DE4(arg0, 0x53, 0x37, 0);
     }
     if (Zako_MoveToPoint_80055738(arg0, arg0->unkBC, arg0->unkBE, arg0->unkC0, (s16)arg0->unkA8 >> 3) != 0) {
         ZakoAI_Type10_StartReturn_80140228(arg0);

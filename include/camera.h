@@ -5,8 +5,8 @@
 //
 // D_800E6990_cameraCtl (CameraCtl, 0x7C bytes) picks which camera actor drives the
 // view and blends between them. D_800B4E00_cameras is a POINTER to 12 camera actors
-// (CameraActor, 0xB0 bytes each) that func_80047774 allocates with
-// func_8008C298(0x840) when a room loads. Camera_Update_80047BF0 runs them each frame
+// (CameraActor, 0xB0 bytes each) that Camera_InitRoom_80047774 allocates with
+// Mem_BumpAlloc_8008C298(0x840) when a room loads. Camera_Update_80047BF0 runs them each frame
 // and writes Game.cameraEye / Game.cameraAt.
 //
 // Several CameraCtl fields also have their own alias symbols (D_800E6996,
@@ -14,9 +14,9 @@
 // they are: changing the symbol can change how the compiler shares address loads.
 
 // A camera zone: an axis-aligned box in the room's camera data (0x30 bytes).
-// Spike standing inside it (func_8004BDB8) starts its camera script (func_8004BF40).
+// Spike standing inside it (Camera_FindZone_8004BDB8) starts its camera script (Camera_UpdateZone_8004BF40).
 typedef struct CameraZone {
-    s16 script;             // 0x00 index into the script list whose name matches (func_80047774)
+    s16 script;             // 0x00 index into the script list whose name matches (Camera_InitRoom_80047774)
     u16 flags;              // 0x02 bits 0-3 camera actor running it, 13-14 mode (3 = disabled), 15 entered
     s16 x, y, z;            // 0x04 box centre
     s16 w, h, d;            // 0x0A box size
@@ -24,9 +24,9 @@ typedef struct CameraZone {
 } CameraZone;
 
 // A camera script list entry (0x28 bytes). A script's address is the list's
-// base plus `offset` (func_8004BAF8).
+// base plus `offset` (Camera_SetScript_8004BAF8).
 typedef struct CameraScriptRef {
-    u16 flags;              // 0x00 copied into the matching zone's flags (func_80047774)
+    u16 flags;              // 0x00 copied into the matching zone's flags (Camera_InitRoom_80047774)
     u16 offset;             // 0x02 script offset from the list base
     u8 pad4[4];
     s32 name[8];            // 0x08 32-byte name
@@ -89,9 +89,9 @@ typedef struct CameraCtl {
 } CameraCtl;                // 0x7C: func_80010B50 clears 0x1F words; D_800E6A10_camShake is at +0x80
 
 // A camera actor: D_800B4E00_cameras[12], 0xB0 bytes each.
-// Types: 1 follow (func_800482E0), 2 look/aim (func_80048474), 3 radar close-up
-// (func_8004877C), 4/5 zone and event cameras that run camera scripts
-// (CameraScript_Run_8004C338, moved by func_8004CA90).
+// Types: 1 follow (Camera_UpdateFollow_800482E0), 2 look/aim (Camera_UpdateLook_80048474), 3 radar close-up
+// (Camera_UpdateRadar_8004877C), 4/5 zone and event cameras that run camera scripts
+// (CameraScript_Run_8004C338, moved by Camera_MoveScripted_8004CA90).
 typedef struct CameraActor {
     u8 type;                // 0x00 0 = free
     u8 unk1;                // 0x01

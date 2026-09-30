@@ -11,7 +11,7 @@ extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, u8 *);
 extern void Effect_Spawn_80069918(int, SVECTOR *);
-extern void func_800702E4(SVECTOR *, u8 *, int, int, s16 *);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, u8 *, int, int, s16 *);
 
 void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *e) {
     SVECTOR pos;
@@ -36,7 +36,7 @@ void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *e) {
         p2.vz = pos.vz + ((((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1)) >> 8) - 0x80) * 2;
         Effect_Spawn_80069918(6, &p2);
     }
-    func_800702E4(&pos, D_800B1DB0, 1, 0, &e->dir.vx);
+    Effect_SpawnRings_800702E4(&pos, D_800B1DB0, 1, 0, &e->dir.vx);
     Effect_SpawnChunks_80070310(&pos, D_80141164);
     Effect_SpawnChunks_80070310(&pos, D_80141164 + 0xC);
     e->state = 8;

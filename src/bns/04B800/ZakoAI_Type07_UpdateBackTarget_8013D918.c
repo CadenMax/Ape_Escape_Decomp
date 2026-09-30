@@ -13,7 +13,7 @@ typedef struct Obj80140B80 {
 extern Obj80140B80 D_80140B80;
 extern SVECTOR D_80140BB8;
 extern u8 D_800E78A5;
-extern void func_800590EC(Obj80140B80 *, s32, s32);
+extern void Zako_DebugDrawBox_800590EC(Obj80140B80 *, s32, s32);
 
 void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *arg0) {
     u32 flags;
@@ -43,6 +43,6 @@ void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *arg0) {
     D_80140B80.z = D_80140BB8.vz;
 
     if (D_800E78A5 >= 2) {
-        func_800590EC(&D_80140B80, 0x96, 0x12C);
+        Zako_DebugDrawBox_800590EC(&D_80140B80, 0x96, 0x12C);
     }
 }

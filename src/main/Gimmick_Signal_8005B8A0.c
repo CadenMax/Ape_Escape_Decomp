@@ -11,7 +11,7 @@ extern void Gimmick_Trigger_8008FD10(s32, SpawnEntry *);
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 extern void func_8013D358(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
-extern void func_80052D0C(s32);
+extern void Zako_TriggerGenerator_80052D0C(s32);
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 Gimmick_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
@@ -51,7 +51,7 @@ s32 Gimmick_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
                 Sound_PlaySEAt_80087AF8(0xAF, d);
             }
             Camera_Shake_80048A20(0);
-            func_80052D0C(1);
+            Zako_TriggerGenerator_80052D0C(1);
         }
         break;
     case 3:

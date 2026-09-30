@@ -29,12 +29,12 @@ extern s32 D_800AF3CC;
 extern s32 D_800AF3D0;
 extern ColFn D_800AF260[];
 
-extern s32 func_80079A88(s16, s16);
-extern s32 func_8004FF40(Obj *, Pos *);
+extern s32 Collision_ShapeFilter_80079A88(s16, s16);
+extern s32 Ground_HalfPlaneGate_8004FF40(Obj *, Pos *);
 extern s32 Ground_RingObjHeight_8004F458(Obj *, Pos *, s32 *);
 extern s32 Ground_CurvedRampHeight_8004F9A4(Obj *, Pos *, Pos *, SVECTOR *);
 extern s32 Ground_ShapeHalfCylinder_8004FFE8(s32, Box *, Pos *, s32 *);
-extern s32 func_800500F8(s32, Box *, Pos *, s32 *);
+extern s32 Ground_LyingTubeHeight_800500F8(s32, Box *, Pos *, s32 *);
 extern s32 Ground_RampObjTest_8004F534(Obj *, Pos *, s32 *);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 
@@ -46,7 +46,7 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
     s16 k;
     s32 r;
 
-    if (func_80079A88(o->type, o->flags & 0x8000) == 0) {
+    if (Collision_ShapeFilter_80079A88(o->type, o->flags & 0x8000) == 0) {
         return 0;
     }
     switch (o->type & 0xF000) {
@@ -60,7 +60,7 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             v.unk0 = x;
             v.unk4 = y;
             v.unk8 = z;
-            if ((k >= 0x4E && k < 0x52) && func_8004FF40(o, &v) == 0) {
+            if ((k >= 0x4E && k < 0x52) && Ground_HalfPlaneGate_8004FF40(o, &v) == 0) {
                 return 0;
             }
             if (Ground_RingObjHeight_8004F458(o, &v, out) == 0) {
@@ -98,7 +98,7 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             v.unk0 = x - o->x;
             v.unk8 = z - o->z;
             v.unk4 = y - o->y;
-            if (func_800500F8(k, &o->box, &v, out) == 0) {
+            if (Ground_LyingTubeHeight_800500F8(k, &o->box, &v, out) == 0) {
                 return 0;
             }
             return out[0];

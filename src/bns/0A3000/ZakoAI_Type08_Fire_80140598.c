@@ -7,7 +7,7 @@ extern u8 D_8014416C[];
 
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
 extern void Weapon_Spawn_80059324(void *a, Zako *b, int c, SVECTOR *d);
-extern void func_800702E4(void *a, u8 *b, int c, int d, void *e);
+extern void Effect_SpawnRings_800702E4(void *a, u8 *b, int c, int d, void *e);
 extern void Obj_PlaySE_80055424(Zako *a, int b);
 
 void ZakoAI_Type08_Fire_80140598(Zako *arg0) {
@@ -40,6 +40,6 @@ void ZakoAI_Type08_Fire_80140598(Zako *arg0) {
     temp_s0 = &arg0->velX;
     sp18.vz = z >> 4;
     Weapon_Spawn_80059324(temp_s0, arg0, 2, &sp18);
-    func_800702E4(temp_s0, D_8014416C, 1, 0, &arg0->dir);
+    Effect_SpawnRings_800702E4(temp_s0, D_8014416C, 1, 0, &arg0->dir);
     Obj_PlaySE_80055424(arg0, 0xA0);
 }

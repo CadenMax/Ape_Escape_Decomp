@@ -10,7 +10,7 @@ extern RoomModel *D_800B4E24;
 
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void func_8006AAC0(RoomObj *, s32, s32);
+extern void Effect_Break_8006AAC0(RoomObj *, s32, s32);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 
 // Breaks its room object away (debris, shake, rumble) when type 0x56 is defeated.
@@ -35,7 +35,7 @@ s32 Gimmick_BreakAwayUpdate_801403DC(SpawnEntry *arg0) {
         e->flags |= 0x8000;
         if (e->model >= 0) {
             D_800B4E24[e->model].areaMask = 0;
-            func_8006AAC0(e, e->model, 1);
+            Effect_Break_8006AAC0(e, e->model, 1);
         }
         break;
     case 2:

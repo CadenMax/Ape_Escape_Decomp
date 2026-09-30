@@ -30,7 +30,7 @@ extern u8 *D_800B21A0;
 extern ColFn D_800B21C0[];
 extern ColFn D_800B21E8[];
 extern Game D_800EC410;
-extern s32 func_80079A88(s32, s16);
+extern s32 Collision_ShapeFilter_80079A88(s32, s16);
 extern s32 Collision_MemoIsNew_800723E0(s32, void *);
 extern void Collision_MemoAdd_80072394(s32, void *);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
@@ -72,7 +72,7 @@ s32 Collision_QuerySurface_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
         if (mode == 2 && (D_800B2190[i].unkC->unkC & 0x2000)) {
             continue;
         }
-        if (func_80079A88(D_800B2190[i].unkC->unk12, D_800B2190[i].unkC->unkC & 0x8000) == 0) {
+        if (Collision_ShapeFilter_80079A88(D_800B2190[i].unkC->unk12, D_800B2190[i].unkC->unkC & 0x8000) == 0) {
             continue;
         }
         res = D_800B2190[i].unkC->unkE;
@@ -101,7 +101,7 @@ s32 Collision_QuerySurface_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
         if (D_800B21E8[(k2 & 0xF000) >> 12](D_800B219C, d, r) == 0) {
             continue;
         }
-        if (func_80079A88(((s16)D_800B219C->shape), D_800B219C->colFlags & 0x8000) == 0) {
+        if (Collision_ShapeFilter_80079A88(((s16)D_800B219C->shape), D_800B219C->colFlags & 0x8000) == 0) {
             continue;
         }
         if (mode == 2 && (D_800B219C->colFlags & 0x2000)) {

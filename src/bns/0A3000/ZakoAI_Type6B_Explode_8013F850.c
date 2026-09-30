@@ -6,7 +6,7 @@ extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Zako_DropItems_8005218C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_8006B450(s32, s32, s32);
+extern void Effect_Explosion_8006B450(s32, s32, s32);
 
 void ZakoAI_Type6B_Explode_8013F850(Zako *arg0) {
     arg0->state = 0xD;
@@ -16,5 +16,5 @@ void ZakoAI_Type6B_Explode_8013F850(Zako *arg0) {
     Zako_DisableCollision_80051E54(arg0);
     Zako_DropItems_8005218C(arg0);
     Obj_PlaySE_80055424(arg0, 0x4D);
-    func_8006B450((s16)arg0->posX, (s16)arg0->posY, (s16)arg0->posZ);
+    Effect_Explosion_8006B450((s16)arg0->posX, (s16)arg0->posY, (s16)arg0->posZ);
 }

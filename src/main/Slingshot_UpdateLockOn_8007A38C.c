@@ -20,7 +20,7 @@ extern void Slingshot_AddLockOn_8007A4EC(s32);
 extern void func_8002FB20(void *);
 extern void func_8002FB50(void *);
 extern void func_80031350(void *, void *, void *, void *);
-extern void func_80085ED8(s32, s32, s32);
+extern void Slingshot_DrawLockOnRing_80085ED8(s32, s32, s32);
 
 void Slingshot_UpdateLockOn_8007A38C(void) {
     SVECTOR sp10;
@@ -50,7 +50,7 @@ void Slingshot_UpdateLockOn_8007A38C(void) {
                 D_800F5150[i].unk4--;
             }
             func_80031350(D_800F5150[i].unk0, &sp18, &sp1C, &sp1C);
-            func_80085ED8(sp18 & 0xFFFF, sp18 >> 16, D_800F5150[i].unk4);
+            Slingshot_DrawLockOnRing_80085ED8(sp18 & 0xFFFF, sp18 >> 16, D_800F5150[i].unk4);
         }
     }
 }

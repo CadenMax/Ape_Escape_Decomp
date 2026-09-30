@@ -34,9 +34,9 @@ extern void Items_SetCollider_800837B0(Ent *);
 extern s32 Collision_Set_80071EA4(s32, Obj *, s32);
 extern void Collision_FreeShape_80072334(Obj *);
 extern void Collision_Remove_80072078(Obj *);
-extern void func_8006EDD8(void *, s32, s32, s32);
+extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, void *);
-extern void func_80098478(void);
+extern void Countdown_SetCoin_80098478(void);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
 #define ABSLT(a, b) (((d = (a) - (b)) >= 0) ? (d < 0x200) : ((b) - (a) < 0x200))
@@ -107,7 +107,7 @@ void Items_Update_80083D88(void) {
                 e->count = 10;
                 e->timer = 0;
                 if (t == 2 || t == 4) {
-                    func_8006EDD8(&e->x, 4, 0x200, 0);
+                    Effect_SpawnGlow_8006EDD8(&e->x, 4, 0x200, 0);
                     Effect_Spawn_80069918(0x113, &e->x);
                     Effect_Spawn_80069918(0x109, &e->x);
                     for (j = 0; j < 0x14; j++) {
@@ -116,7 +116,7 @@ void Items_Update_80083D88(void) {
                     if (e->type == 4) {
                         D_800B2972 = 0x20;
                         e->type = 0;
-                        func_80098478();
+                        Countdown_SetCoin_80098478();
                     }
                 } else {
                     Effect_Spawn_80069918(0x103, &e->x);

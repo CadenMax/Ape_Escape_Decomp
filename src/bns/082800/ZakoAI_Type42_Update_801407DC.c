@@ -18,7 +18,7 @@ extern Game D_800EC410;
 extern u16 D_800AE9D2;
 extern u16 D_800AE9D0;
 
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void ZakoAI_Type42_LoadParts_8013FD8C(Zako *);
@@ -29,7 +29,7 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type42_DeathBursts_80140670(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_8006B450(s16, s16, s16);
+extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void Effect_SpawnZigzag_80070BD0(void *, s32, s32, s32);
 extern void Sound_FreeLoopSlot_800881F8(s32);
@@ -59,7 +59,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
         a->attack = 0;
         a->size = 0;
         a->flags.bits.hasAttach = 1;
-        a->attach0 = func_80057160(a, 7, 0xD9);
+        a->attach0 = Zako_AllocAttachPoint_80057160(a, 7, 0xD9);
         Zako_DisableCollision_80051E54(a);
         a->unkDE = 0;
         if (a->pathLen != 0) {
@@ -97,7 +97,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
                 a->posY = a->homeY + 100;
                 a->state = 7;
                 Obj_PlaySE_80055424(a, 0x4D);
-                func_8006B450(a->posX, a->posY, a->posZ);
+                Effect_Explosion_8006B450(a->posX, a->posY, a->posZ);
             }
             break;
         case 7:

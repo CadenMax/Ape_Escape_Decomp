@@ -16,9 +16,9 @@ extern void Model_BuildBoneMats_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
 extern void Model_Draw_80017CF4(void *, u8 *, StageObj *);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8006B450(s16, s16, s16);
+extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void Effect_Spawn_80069918(s32, s16 *);
-extern void func_8006D5A8(s16 *);
+extern void Effect_SpawnSmoke_8006D5A8(s16 *);
 
 void TVTower_TankIdle_801431B0(s32 arg0) {
     s16 sp[3];
@@ -68,7 +68,7 @@ void TVTower_TankIdle_801431B0(s32 arg0) {
     Model_Draw_80017CF4(D_800EC418, D_800E7DC0, e);
     if (e->hp <= 0) {
         Sound_PlaySE_800878D0(0x79);
-        func_8006B450(e->rootTrans[0], e->rootTrans[1], e->rootTrans[2]);
+        Effect_Explosion_8006B450(e->rootTrans[0], e->rootTrans[1], e->rootTrans[2]);
         TVTower_TankReset_8014283C();
         return;
     }
@@ -78,7 +78,7 @@ void TVTower_TankIdle_801431B0(s32 arg0) {
         sp[2] = e->rootTrans[2] + (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80);
         Effect_Spawn_80069918(7, sp);
         if (e->hp < 3) {
-            func_8006D5A8(sp);
+            Effect_SpawnSmoke_8006D5A8(sp);
         }
     }
 }

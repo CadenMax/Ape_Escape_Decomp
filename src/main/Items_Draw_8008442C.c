@@ -35,7 +35,7 @@ extern void func_8002FB50(void *);
 extern s32 func_80031350(void *, s32 *, s32 *, s32 *);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Items_DrawModel_800846B0(s32, void *);
-extern void func_800847A8(s32, void *);
+extern void Items_DrawEnvModel_800847A8(s32, void *);
 
 void Items_Draw_8008442C(void) {
     Vec3s16 sp10;
@@ -83,13 +83,13 @@ void Items_Draw_8008442C(void) {
         }
         switch (e->unkA) {
         case 4:
-            func_800847A8(0xD, e);
+            Items_DrawEnvModel_800847A8(0xD, e);
             break;
         case 1:
             Items_DrawModel_800846B0(0xE, e);
             break;
         case 3:
-            func_800847A8(0xF, e);
+            Items_DrawEnvModel_800847A8(0xF, e);
             break;
         case 6:
             Items_DrawModel_800846B0(0x12, e);
@@ -101,7 +101,7 @@ void Items_Draw_8008442C(void) {
             Items_DrawModel_800846B0(0x11, e);
             break;
         case 5:
-            func_800847A8(0x10, e);
+            Items_DrawEnvModel_800847A8(0x10, e);
             break;
         }
     }
@@ -118,7 +118,7 @@ void Items_Draw_8008442C(void) {
         q->unk4 = sp10.x;
         q->unk6 = sp10.y;
         q->unk8 = sp10.z;
-        func_800847A8(0xD, q);
+        Items_DrawEnvModel_800847A8(0xD, q);
         D_800B2972--;
     }
 }

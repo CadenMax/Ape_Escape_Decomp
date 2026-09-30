@@ -45,7 +45,7 @@ extern Game D_800EC410;
 extern s32 Monkey_DetectTarget_800405E4(s32 a);
 extern s32 Monkey_AlertVoice_800356E0(void);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
-extern s32 func_80033020(void);
+extern s32 Monkey_LostSightLimit_80033020(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
 extern void Monkey_RestartAnim_800331D0(void);
 extern s32 Monkey_SetAction_80033240(s32 a);
@@ -57,12 +57,12 @@ extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern s32 Monkey_PickAttack_800373AC(void);
 extern u16 Monkey_Rand_80032E50(void);
-extern s32 func_80035770(void);
+extern s32 Monkey_LookVoice_80035770(void);
 extern s32 func_80033A0C(void);
 extern void Monkey_DecideAlert_80037570(void);
 extern s32 func_800339AC(void);
 extern void Monkey_StartNotice_80035800(void);
-extern void func_80052CC0(s16, s32);
+extern void Zako_SignalBySpawn_80052CC0(s16, s32);
 extern void Monkey_FireMissile_80033E10(void);
 extern void Monkey_FireGun_80033E6C(s16 arg0);
 extern int Monkey_AnimId_80032EA4(void);
@@ -70,7 +70,7 @@ extern void Monkey_ThrowStone_800343D0(void);
 extern void Monkey_ThrowCoconut_8003442C(void);
 extern void Monkey_SpawnWeapon_80033CEC(s32 arg0);
 extern void Monkey_DecideCalm_80037928(void);
-extern s32 func_80034A14(s16 index);
+extern s32 Monkey_NodeHasTrigger_80034A14(s16 index);
 extern void Monkey_Decide_800378E0(void);
 extern void Monkey_TurnToTarget_8003CC5C(s32);
 
@@ -108,7 +108,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
             D_800B4DC8_curMonkey->flags.b[1] = 0;
         } else {
             n = p->flags.b[1];
-            if (n >= func_80033020()) {
+            if (n >= Monkey_LostSightLimit_80033020()) {
                 D_800B4DC8_curMonkey->alerted = 0;
                 D_800B4DC8_curMonkey->flags.b[1] = 0;
             } else if (D_800AEC40 % 300 == 0 && Monkey_DetectTarget_800405E4(1) == 0) {
@@ -223,7 +223,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
             Monkey *p7 = D_800B4DC8_curMonkey;
             a = p7->targetAngle;
             if ((p7->flags.w >> 19) & 1) {
-                Monkey_QueueVoice_80033764(func_80035770(), 0);
+                Monkey_QueueVoice_80033764(Monkey_LookVoice_80035770(), 0);
             }
             if ((u32)(a - 0x156) < 0x555) {
                 D_800B4DC8_curMonkey->action = 0xD;
@@ -288,7 +288,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 goto call7570;
             }
             if ((D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && (u16)(Monkey_Rand_80032E50() % 20) == 0) {
-                func_80052CC0(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10, 3);
+                Zako_SignalBySpawn_80052CC0(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10, 3);
             }
             goto tail;
         }
@@ -436,17 +436,17 @@ void MonkeyAct_InPlace_8003DC9C(void) {
     if ((fl9 & 0x10000) && Zako_GetStatusBySpawn_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10) == 2) {
         goto f0e0;
     }
-    if (D_800B4DC8_curMonkey->alerted == 1 && !FLAG3(D_800B4DC8_curMonkey->action) && func_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0) {
+    if (D_800B4DC8_curMonkey->alerted == 1 && !FLAG3(D_800B4DC8_curMonkey->action) && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0) {
         goto f0e0;
     }
     if (D_800B4DC8_curMonkey->action == 0x37) {
         goto tail31d0;
     }
-    if (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && func_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0 &&
+    if (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0 &&
         (D_800AEC40 + D_800B4DC8_curMonkey->id + 3) % 150 == 0 && Monkey_DetectTarget_800405E4(1) == 0) {
         goto f0e0;
     }
-    if (D_800B4DC8_curMonkey->action == 0x37 || func_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) != 0 || D_800B4DC8_curMonkey->targetDist >= 200) {
+    if (D_800B4DC8_curMonkey->action == 0x37 || Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) != 0 || D_800B4DC8_curMonkey->targetDist >= 200) {
         goto tail31d0;
     }
 f0e0:

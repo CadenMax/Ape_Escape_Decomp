@@ -3,13 +3,13 @@
 #include "roomobj.h"
 
 extern Game D_800EC410;
-extern s32 func_80088A84(void);
+extern s32 RoomObj_Kind13Index_80088A84(void);
 
 s32 SpecterLand_RideGetNode_8013FA8C(void **arg0, void **arg1) {
     RoomObj *e;
     s16 t;
 
-    e = &D_800EC410.roomObjs[func_80088A84()];
+    e = &D_800EC410.roomObjs[RoomObj_Kind13Index_80088A84()];
     if (((u8)e->kind) != 0xD) {
         return 0;
     }

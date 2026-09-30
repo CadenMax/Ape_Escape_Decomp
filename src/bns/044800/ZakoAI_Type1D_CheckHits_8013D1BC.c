@@ -5,7 +5,7 @@ extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void ZakoAI_Type1D_EnterHitState_8013D168(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_8005746C(Zako *, s32, s32, s32);
+extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s32, s32, s32);
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
 
@@ -32,7 +32,7 @@ void ZakoAI_Type1D_CheckHits_8013D1BC(Zako *arg0) {
 normal:
     if ((arg0->contact >> 28) == 0xB) {
         Obj_PlaySE_80055424(arg0, 0x67);
-        func_8005746C(arg0, 0, 0, 0);
+        Zako_SpawnDeflectSparks_8005746C(arg0, 0, 0, 0);
         ZakoAI_Type1D_EnterHitState_8013D168(arg0);
     }
     return;

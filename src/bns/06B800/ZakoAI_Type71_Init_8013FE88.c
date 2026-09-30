@@ -13,7 +13,7 @@ extern s32 D_801438A0;
 extern s32 D_801438A8;
 
 extern void DextersIsland_AddBodyBox_8013EF98(Zako *, s32);
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Target_Add_8007CDE8(s32 *);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 
@@ -34,7 +34,7 @@ void ZakoAI_Type71_Init_8013FE88(Zako *arg0) {
     ((SubB4 *)arg0->hit[0])->unk20 = 0x10E;
     ((SubB4 *)arg0->hit[0])->unk22 = 0x1D6;
     arg0->flags.w |= 0x2000;
-    arg0->attach0 = func_80057160(arg0, 9, -1);
+    arg0->attach0 = Zako_AllocAttachPoint_80057160(arg0, 9, -1);
     Target_Add_8007CDE8(&D_801438A8);
     for (i = 0; i < 4; i++) {
         Zako_SpawnType_80056BE4(0x70, 0, arg0->slot);

@@ -33,7 +33,7 @@ extern void Model_ProjectRigid_800161E0(UnkEC1D0 *, Mat *, u8 *);
 extern void Model_RainbowColours_8001D4C8(u8 *, s32);
 extern void Model_DrawRainbow_8001D550(GfxBuf *, u8 *, UnkEC1D0 *);
 extern void Model_Draw_80017CF4(GfxBuf *, u8 *, UnkEC1D0 *);
-extern void func_8006D0A4(void);
+extern void RCCar_DrawSignal_8006D0A4(void);
 
 // Draws the RC Car (D_800F5AE0_rcCar) when it is active; called right
 // after RCCar_Update.
@@ -77,5 +77,5 @@ void RCCar_Draw_80099BC0(void) {
         D_800F5AE0_rcCar.moveZ = 0;
         D_800F5AE0_rcCar.moveY += 7;
     }
-    func_8006D0A4();
+    RCCar_DrawSignal_8006D0A4();
 }

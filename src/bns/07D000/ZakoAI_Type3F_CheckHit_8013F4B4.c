@@ -15,7 +15,7 @@ extern void ZakoAI_Type3F_StopLoopSE_8013E8C4(Zako *);
 extern void Obj_Countdown_800558AC(Zako *, int);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s16, int);
 extern void Sound_PlaySE_800878D0(int);
-extern void func_8005746C(Zako *, s16, s16, s16);
+extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
 
 void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *arg0) {
     Pos3 *sp;
@@ -50,5 +50,5 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *arg0) {
         return;
     }
     Sound_PlaySE_800878D0(0x67);
-    func_8005746C(arg0, (s16)(sp->unk0 - arg0->posX), (s16)(arg0->posY - sp->unk4), (s16)(sp->unk8 - arg0->posZ));
+    Zako_SpawnDeflectSparks_8005746C(arg0, (s16)(sp->unk0 - arg0->posX), (s16)(arg0->posY - sp->unk4), (s16)(sp->unk8 - arg0->posZ));
 }

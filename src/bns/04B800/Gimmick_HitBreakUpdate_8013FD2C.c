@@ -22,7 +22,7 @@ extern u16 D_800AE9D0;
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void EventCam_Start_8004D3BC(s32);
-extern void func_8006AAC0(RoomObj *, s32, s32);
+extern void Effect_Break_8006AAC0(RoomObj *, s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 // // Breaking it winds down the linked Gimmick_SpinBar entry (spawnEntries[unk14].unkA is the bar's speed) over 90 frames.
@@ -47,7 +47,7 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
                 D_800EC2F8.v = -1;
                 if (obj->model >= 0) {
                     D_800B4E24[obj->model].areaMask = 0;
-                    func_8006AAC0(obj, obj->model, 1);
+                    Effect_Break_8006AAC0(obj, obj->model, 1);
                 }
             }
         } else if (D_800EC410.frame % 10 == 0) {

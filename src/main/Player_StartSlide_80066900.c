@@ -1,0 +1,37 @@
+#include "ctx.h"
+#include "player.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+} Struct80066900;
+
+extern Player D_800EC2A0_player;
+extern u8 D_800EC38E;
+
+extern void Sound_PlaySE_800878D0(s32);
+extern void Player_SetState_80064268(s32 arg0);
+
+// // Starts a slide down a slope too steep for the surface (Player_Update, |slope| > D_800AF040[surface].unkA): with cookies left, SE 0x2B, upward velY clamped to 0, state 0x2F (slope along the facing, speed / 4) or 0x42 (against it, / 2).
+void Player_StartSlide_80066900(Struct80066900 *arg0) {
+    s32 temp;
+
+    if (D_800EC2A0_player.cookies > 0) {
+        temp = (D_800EC2A0_player.dir.vx * arg0->unk0) + (D_800EC2A0_player.dir.vz * arg0->unk4);
+        if (D_800EC2A0_player.velY < 0) {
+            D_800EC2A0_player.velY = 0;
+        }
+        Sound_PlaySE_800878D0(0x2B);
+        if (temp > 0) {
+            Player_SetState_80064268(0x2F);
+            D_800EC2A0_player.velX = D_800EC2A0_player.velX / 4;
+            D_800EC2A0_player.velZ = D_800EC2A0_player.velZ / 4;
+        } else {
+            Player_SetState_80064268(0x42);
+            D_800EC2A0_player.velX = D_800EC2A0_player.velX / 2;
+            D_800EC2A0_player.velZ = D_800EC2A0_player.velZ / 2;
+        }
+        D_800EC38E = 0;
+    }
+}

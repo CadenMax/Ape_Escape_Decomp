@@ -11,7 +11,7 @@ extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_800303E0(s32);
 extern void func_800301D0(VECTOR *, VECTOR *);
-extern void func_80038F20(void);
+extern void Monkey_SpawnFootEffect_80038F20(void);
 
 int abs(int);
 #define ABS(x) abs(x)
@@ -91,5 +91,5 @@ void Monkey_SolveJump_800364DC(void) {
             D_800B4DC8_curMonkey->moveLen = func_800303E0(t * 100 / (c * 300)) * 110 / 100;
         }
     }
-    func_80038F20();
+    Monkey_SpawnFootEffect_80038F20();
 }

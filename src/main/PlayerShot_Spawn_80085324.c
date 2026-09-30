@@ -51,7 +51,7 @@ extern void Effect_Spawn_80069918(s32, void *);
 extern void Projectile_SetHitEffect_80084D48(Obj *, s32, s32, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
-extern void func_8006EDD8(void *, s32, s32, s32);
+extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
 extern void Projectile_SetTrail_80084C44(Obj *, s32);
 
 s32 PlayerShot_Spawn_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
@@ -153,7 +153,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
             o->unk2C = 0x203;
             Projectile_SetHitEffect_80084D48(o, 0, 0xFF, 0xFF);
             e->unk13 = 0;
-            func_8006EDD8(arg0, 0, 0x1D6, 0);
+            Effect_SpawnGlow_8006EDD8(arg0, 0, 0x1D6, 0);
             break;
         }
         if (D_800E6990_cameraCtl.slingshotAim != 1) {

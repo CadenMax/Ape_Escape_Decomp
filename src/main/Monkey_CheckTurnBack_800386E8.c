@@ -46,9 +46,9 @@ extern s32 func_800339AC(void);
 extern s32 Monkey_HasLink_80038628(s16, s16);
 extern s32 Monkey_ReverseEdge_800386B4(void);
 extern s16 Vec_DotXZ_800348EC(Vec3s2 *a, Vec3s2 *b);
-extern s32 func_80037D8C(void);
-extern s32 func_80037E0C(void);
-extern s32 func_80032F44(Monkey *arg0);
+extern s32 Monkey_RoomConeAngle_80037D8C(void);
+extern s32 Monkey_AvoidConeAngle_80037E0C(void);
+extern s32 Monkey_IgnoreTargetDir_80032F44(Monkey *arg0);
 extern s32 func_8002FC40(s32 arg0);
 
 s32 Monkey_CheckTurnBack_800386E8(void) {
@@ -79,9 +79,9 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
         return Monkey_ReverseEdge_800386B4();
     }
     if (func_800339AC() != 0) {
-        var_s0 = func_80037D8C();
+        var_s0 = Monkey_RoomConeAngle_80037D8C();
     } else {
-        var_s0 = func_80037E0C();
+        var_s0 = Monkey_AvoidConeAngle_80037E0C();
     }
     sp10.x = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->posX;
     sp10.y = 0;
@@ -94,7 +94,7 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
         sp18.x = sp20.vx - D_800B4DC8_curMonkey->posX;
         sp18.y = 0;
         sp18.z = sp20.vz - D_800B4DC8_curMonkey->posZ;
-        if (func_80032F44(D_800B4DC8_curMonkey) != 0) {
+        if (Monkey_IgnoreTargetDir_80032F44(D_800B4DC8_curMonkey) != 0) {
             Monkey_ReverseEdge_800386B4();
             return 1;
         }
@@ -107,7 +107,7 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
         sp18.x = sp20.vx - D_800B4DC8_curMonkey->posX;
         sp18.y = 0;
         sp18.z = sp20.vz - D_800B4DC8_curMonkey->posZ;
-        if (func_80032F44(D_800B4DC8_curMonkey) != 0 || Vec_DotXZ_800348EC(&sp10, &sp18) < func_8002FC40(var_s0)) {
+        if (Monkey_IgnoreTargetDir_80032F44(D_800B4DC8_curMonkey) != 0 || Vec_DotXZ_800348EC(&sp10, &sp18) < func_8002FC40(var_s0)) {
             return 1;
         }
     }

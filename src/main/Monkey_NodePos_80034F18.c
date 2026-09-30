@@ -18,7 +18,7 @@ typedef struct {
 extern StructB4DC0 *D_800B4DC0;
 extern Game D_800EC410;
 
-extern void func_80034B94(s16 arg0, s16 *arg1, u16 *arg2, u16 *arg3);
+extern void Monkey_NodeAttachment_80034B94(s16 arg0, s16 *arg1, u16 *arg2, u16 *arg3);
 extern s32 Zako_VertexPos_80034D50(s32 arg0, s32 arg1, s32 arg2, s16 *arg3);
 
 void Monkey_NodePos_80034F18(u16 arg0, VECTOR *arg1) {
@@ -28,7 +28,7 @@ void Monkey_NodePos_80034F18(u16 arg0, VECTOR *arg1) {
     u16 sp1C;
 
     if (D_800B4DC0[arg0].unk0 & 0x400) {
-        func_80034B94((s16)arg0, &sp18, &sp1A, &sp1C);
+        Monkey_NodeAttachment_80034B94((s16)arg0, &sp18, &sp1A, &sp1C);
         if (Zako_VertexPos_80034D50(sp18, sp1A, sp1C, sp10) != 0) {
             arg1->vx = sp10[0];
             arg1->vy = sp10[1];

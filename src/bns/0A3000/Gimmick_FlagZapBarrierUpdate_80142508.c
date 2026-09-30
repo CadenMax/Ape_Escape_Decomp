@@ -23,7 +23,7 @@ extern s16 D_800AFB02;
 extern u16 D_800AE9D0;
 
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
+extern void Effect_DrawBolt_8006F2D4(SVECTOR *, SVECTOR *, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, SVECTOR *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
@@ -61,9 +61,9 @@ s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *arg0) {
                 c = (u8)D_800EC410.frame;
                 t = D_800AE9D0 * 5 + 1;
                 D_800AE9D0 = t;
-                func_8006F2D4(&p0, pp, c * (t >> 8));
+                Effect_DrawBolt_8006F2D4(&p0, pp, c * (t >> 8));
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                func_8006F2D4(&p0, pp, (u8)D_800EC410.frame * (D_800AE9D0 >> 8));
+                Effect_DrawBolt_8006F2D4(&p0, pp, (u8)D_800EC410.frame * (D_800AE9D0 >> 8));
             }
             rot.vx = -0x1400;
             rot.vy = -0x1A00;

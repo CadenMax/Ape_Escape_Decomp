@@ -24,7 +24,7 @@ typedef struct {
 
 extern Struct800BB900 D_800BB900[8];
 extern u8 D_800B1C58[][8];
-extern void func_8006F430(SVECTOR *, s32, void *, s32);
+extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
 
 void Effect_UpdateZigzags_80070DF4(void) {
     SVECTOR pts[8];
@@ -70,7 +70,7 @@ void Effect_UpdateZigzags_80070DF4(void) {
             }
         }
         if (p->unk18 & 1) {
-            func_8006F430(pts, p->unk18 + 1, D_800B1C58[p->unk0->unk0], p->unk0->unk1);
+            Effect_DrawStrip_8006F430(pts, p->unk18 + 1, D_800B1C58[p->unk0->unk0], p->unk0->unk1);
         }
         p->unk18--;
     }

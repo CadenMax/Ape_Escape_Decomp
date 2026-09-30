@@ -58,7 +58,7 @@ extern void Collision_MemoClearSeen_800724B4(void);
 extern void Collision_FreeShape_80072334(Body *);
 extern s32 Collision_Remove_80072078(Body *);
 extern s32 Collision_GatherNearby_800730AC(s16, Body *);
-extern void func_80072C48(Body *);
+extern void Tank_EngineSound_80072C48(Body *);
 extern void RCCar_EngineSound_80072A74(Body *);
 extern void Collision_ClampFallToGround_80072D88(Body *);
 extern void func_80072E24(Body *);
@@ -137,7 +137,7 @@ s32 Collision_Update_800724DC(void) {
                 o->unkC = 0;
             }
             o->unk34 = -1;
-            func_80072C48(o);
+            Tank_EngineSound_80072C48(o);
             Collision_ClampFallToGround_80072D88(o);
             func_80072E24(o);
             Collision_GatherNearby_800730AC(1, o);

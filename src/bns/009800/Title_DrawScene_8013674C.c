@@ -49,13 +49,13 @@ extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void Model_PoseBones_800157A0(Actor *, s32);
 extern void Model_ProjectVerts_80016A80(Actor *);
 extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
-extern void func_80017DB4(void *, MATRIX *, void *, s32);
+extern void Model_DrawWithClut_80017DB4(void *, MATRIX *, void *, s32);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(Obj *, MATRIX *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_8006AC50(SVECTOR *, s32, s32);
+extern void Effect_DrawGlow_8006AC50(SVECTOR *, s32, s32);
 extern void Title_DrawBackground_8013654C(void);
 
 // Animates and draws the title's two characters either side of centre (the
@@ -112,7 +112,7 @@ void Title_DrawScene_8013674C(void) {
     }
     Model_PoseBones_800157A0(a, 3);
     Model_ProjectVerts_80016A80(a);
-    func_80017DB4(D_800EC410.ot, &D_800E7DC0, a, 0x400);
+    Model_DrawWithClut_80017DB4(D_800EC410.ot, &D_800E7DC0, a, 0x400);
     Model_ProjectRigid_800161E0(&D_801379C0[1], &D_800E9D20[D_801379C0[1].unk0->unk4], &D_800E7DC0);
     Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_801379C0[1]);
     Shadow_Draw_8001F624(&a->unk24, a->unk28, 0x40, 0);
@@ -124,6 +124,6 @@ void Title_DrawScene_8013674C(void) {
     v.vx += D_800F47F0[6].t[0];
     v.vy += 0xDC + D_800F47F0[6].t[1];
     v.vz += D_800F47F0[6].t[2];
-    func_8006AC50(&v, 2, 1);
+    Effect_DrawGlow_8006AC50(&v, 2, 1);
     Title_DrawBackground_8013654C();
 }

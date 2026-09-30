@@ -10,7 +10,7 @@ typedef struct Unk8013E688 {
 } Unk8013E688;
 
 extern Unk8013E688 *Collision_GetShape_800721D0(int);
-extern void func_8006B42C(u16 *);
+extern void Effect_Hit_8006B42C(u16 *);
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void Zako_TakeDamage_800525C0(Zako *, Unk8013E688 *);
 extern void Zako_LoadModel_80052058(Zako *, int);
@@ -24,7 +24,7 @@ void ZakoAI_Type4E_CheckHit_8013E688(Zako *arg0) {
         sp10[0] = temp->unk0;
         sp10[1] = temp->unk4;
         sp10[2] = temp->unk8;
-        func_8006B42C(sp10);
+        Effect_Hit_8006B42C(sp10);
         Obj_PlaySE_80055424(arg0, 0xB7);
         Zako_TakeDamage_800525C0(arg0, Collision_GetShape_800721D0((u16) arg0->contact & 0xFFF));
         arg0->hitFlash = 0x14;

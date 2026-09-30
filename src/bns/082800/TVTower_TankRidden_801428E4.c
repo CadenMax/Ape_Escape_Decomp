@@ -41,7 +41,7 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(void *, MATRIX *, MATRIX *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_8006D5A8(SVECTOR *);
+extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_80031250(void *, void *, void *);
@@ -49,7 +49,7 @@ extern void PlayerShot_Fire_80085700(void *, SVECTOR *, s32);
 extern Unk721D0 *Collision_GetShape_800721D0(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SetMode_8007B3D4(s32);
-extern void func_8004B85C(void);
+extern void Camera_ClearFollowTimers_8004B85C(void);
 extern void Camera_StartSlingshotAim_8004B4D8(void);
 extern void Camera_EndRadarView_80048768(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
@@ -158,7 +158,7 @@ void TVTower_TankRidden_801428E4(void) {
         r.vx = a->rootTrans[0] + ((RAND() >> 8) + 0xFF80); r.vy = a->rootTrans[1] - (RAND() >> 9); r.vz = a->rootTrans[2] + ((RAND() >> 8) + 0xFF80);
         Effect_Spawn_80069918(7, &r);
         if (a->hp < 3) {
-            func_8006D5A8(&r);
+            Effect_SpawnSmoke_8006D5A8(&r);
         }
     }
     if (D_800EC410.unk815A != 0xB) {
@@ -218,7 +218,7 @@ void TVTower_TankRidden_801428E4(void) {
         msk = D_800E53E0.held & D_800E53E0.changed;
         if (msk & 0xA) {
             Player_SetMode_8007B3D4(0);
-            func_8004B85C();
+            Camera_ClearFollowTimers_8004B85C();
         } else if (msk & 1) {
             Camera_StartSlingshotAim_8004B4D8();
             Camera_EndRadarView_80048768();

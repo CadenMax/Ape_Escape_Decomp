@@ -33,7 +33,7 @@ extern void GalaxyMonkey_ClearEnemies_8013A2DC(void);
 extern void GalaxyMonkey_ClearPlayerShots_801394C0(void);
 extern void GalaxyMonkey_ClearEnemyShots_801394E4(void);
 extern void Effects_Init_80069560(void);
-extern void func_8006AA10(void);
+extern void Effects_ClearPools_8006AA10(void);
 extern void GalaxyMonkey_ClearEdgeWarnings_8013C830(void);
 
 void GalaxyMonkey_ResetRound_801388A0(void) {
@@ -52,7 +52,7 @@ void GalaxyMonkey_ResetRound_801388A0(void) {
     GalaxyMonkey_ClearPlayerShots_801394C0();
     GalaxyMonkey_ClearEnemyShots_801394E4();
     Effects_Init_80069560();
-    func_8006AA10();
+    Effects_ClearPools_8006AA10();
     GalaxyMonkey_ClearEdgeWarnings_8013C830();
     for (i = 0; i < 2; i++) {
         p = D_8013FDB0;

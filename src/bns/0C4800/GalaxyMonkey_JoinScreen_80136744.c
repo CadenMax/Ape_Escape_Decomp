@@ -44,7 +44,7 @@ extern void GalaxyMonkey_SetEnemyTargets_8013A70C(void);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void Effects_Update_80069C4C(void);
-extern void func_8006AA58(void);
+extern void Effects_UpdatePools_8006AA58(void);
 extern void GalaxyMonkey_UpdateShips_80139C38(void);
 extern void GalaxyMonkey_UpdateEnemies_8013A588(void);
 extern void GalaxyMonkey_UpdatePlayerShots_801398C8(void);

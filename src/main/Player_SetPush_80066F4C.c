@@ -14,7 +14,7 @@ typedef struct {
 } Struct1;
 
 extern s32 D_800EC378;
-extern void func_8006CEFC(s32 a0, s32 a1, s32 a2);
+extern void Player_PushEffect_8006CEFC(s32 a0, s32 a1, s32 a2);
 
 void Player_SetPush_80066F4C(Arg0Struct *arg0, s32 arg1) {
     u8 *v1;
@@ -32,5 +32,5 @@ void Player_SetPush_80066F4C(Arg0Struct *arg0, s32 arg1) {
     D_800EC378 = temp_a2;
     s1->unkDC = temp_a0;
     s1->unkE0 |= 8;
-    func_8006CEFC(temp_a0, arg1, temp_a2);
+    Player_PushEffect_8006CEFC(temp_a0, arg1, temp_a2);
 }

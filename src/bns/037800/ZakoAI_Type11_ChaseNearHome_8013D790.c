@@ -13,7 +13,7 @@ extern u16 D_800AE9D0;
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_MoveTowardPlayer_800555F8(Zako *, s32);
 extern void Zako_WalkOnGround_80056364(Zako *, s32);
-extern s16 func_80056030(Zako *, s32, s32, s32);
+extern s16 Zako_AnimPhaseWave_80056030(Zako *, s32, s32, s32);
 extern void Zako_MoveToPoint_80055738(Zako *, s32, s32, s32, s32);
 
 void ZakoAI_Type11_ChaseNearHome_8013D790(Zako *this) {
@@ -41,7 +41,7 @@ void ZakoAI_Type11_ChaseNearHome_8013D790(Zako *this) {
         return;
     }
     if (dist >= 0x641) {
-        ret = func_80056030(this, 0x28, 2, 0);
+        ret = Zako_AnimPhaseWave_80056030(this, 0x28, 2, 0);
         Zako_MoveToPoint_80055738(this, this->homeX, 0, this->homeZ, ret);
         Zako_WalkOnGround_80056364(this, 0x40);
         if (this->animFrame == ((AnimEntry *)this->animTable + this->anim)->unk2 - 1) {

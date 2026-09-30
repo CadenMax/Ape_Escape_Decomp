@@ -25,7 +25,7 @@ extern void (*D_800AF430[])(Zako *);
 
 extern s16 func_8002FC40(s32);
 extern s16 func_8002FB70(s32);
-extern void func_80052BE8(Zako *);
+extern void Zako_UpdateSpikeContact_80052BE8(Zako *);
 extern s16 Zako_UpdateKnockback_80052A44(Zako *);
 extern void Zako_EndKnockback_80052900(Zako *);
 extern void func_8013F660(Zako *);
@@ -34,7 +34,7 @@ extern void Zako_RunFrameHooks_8005762C(void);
 extern void Zako_DebugDrawAreas_80058974(void);
 
 // Updates every active enemy in D_800E6A20_zako (count in D_800E7890_zakoCtl):
-// animation frame, turning, then its AI (func_80052BE8 / Zako_UpdateKnockback_80052A44).
+// animation frame, turning, then its AI (Zako_UpdateSpikeContact_80052BE8 / Zako_UpdateKnockback_80052A44).
 void Zako_UpdateAll_800511C4(void) {
     Zako *p;
     s32 i;
@@ -62,7 +62,7 @@ void Zako_UpdateAll_800511C4(void) {
             p->dir.vx = func_8002FC40(p->heading);
             p->dir.vz = func_8002FB70(p->heading);
         }
-        func_80052BE8(p);
+        Zako_UpdateSpikeContact_80052BE8(p);
         if (Zako_UpdateKnockback_80052A44(p) == 2) {
             Zako_EndKnockback_80052900(p);
             continue;

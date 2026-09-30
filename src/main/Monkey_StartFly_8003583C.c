@@ -3,7 +3,7 @@
 
 extern Monkey *D_800B4DC8_curMonkey;
 
-extern void func_80038F20(s32);
+extern void Monkey_SpawnFootEffect_80038F20(s32);
 extern s32 Monkey_SetAction_80033240(s32 a);
 extern void Monkey_NodePos_80034F18(u16 arg0, VECTOR *arg1);
 extern void Monkey_FindEdge_8003B8A0(s16, s16, s16 *, Monkey *);
@@ -33,7 +33,7 @@ s32 Monkey_StartFly_8003583C(void) {
     temp = sp10.vz;
     D_800B4DC8_curMonkey->flyRadius = angle;
     D_800B4DC8_curMonkey->flyCenterZ = temp;
-    func_80038F20(temp);
+    Monkey_SpawnFootEffect_80038F20(temp);
 
     if ((prev == 0x1E) || (prev == 0x20)) {
         return 1;

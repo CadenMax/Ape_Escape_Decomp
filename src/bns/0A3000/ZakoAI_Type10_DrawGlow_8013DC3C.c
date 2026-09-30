@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_8006AC50(SVECTOR *, int, int);
+extern void Effect_DrawGlow_8006AC50(SVECTOR *, int, int);
 
 void ZakoAI_Type10_DrawGlow_8013DC3C(Zako *arg0) {
     SVECTOR sp10;
@@ -11,5 +11,5 @@ void ZakoAI_Type10_DrawGlow_8013DC3C(Zako *arg0) {
     sp10.vx = p->vx;
     sp10.vy = p->vy + 0xDC;
     sp10.vz = p->vz;
-    func_8006AC50(&sp10, 2, 1);
+    Effect_DrawGlow_8006AC50(&sp10, 2, 1);
 }

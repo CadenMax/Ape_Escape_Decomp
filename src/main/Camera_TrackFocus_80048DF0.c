@@ -15,7 +15,7 @@ typedef struct {
 } ScratchStruct;
 
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
-extern s32 func_80047380(void *arg0);
+extern s32 Camera_FocusFacing_80047380(void *arg0);
 extern u32 D_800E5560;
 
 void Camera_TrackFocus_80048DF0(CameraActor *arg0) {
@@ -27,7 +27,7 @@ void Camera_TrackFocus_80048DF0(CameraActor *arg0) {
     if (arg0->yawDiff > 0x800) {
         arg0->yawDiff -= 0x1000;
     }
-    func_80047380(arg0);
+    Camera_FocusFacing_80047380(arg0);
     if ((u16)D_800E5560 >= 0x65) {
         arg0->moveFrames += (arg0->moveFrames < 0xFF);
     } else {

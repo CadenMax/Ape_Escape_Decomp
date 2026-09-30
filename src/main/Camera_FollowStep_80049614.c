@@ -46,7 +46,7 @@ extern u16 D_800EC2FE_playerState;
 extern void func_8002FB20(s32 *);
 extern void func_8002FB50(s32 *);
 extern void func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
-extern s32 func_8006BA58(void);
+extern s32 Player_IsUnderwater_8006BA58(void);
 extern void Camera_TrackFocus_80048DF0(CameraActor *);
 extern void Camera_ReadDpad_8004925C(CameraActor *);
 extern s32 RCCar_CameraFollows_8004A998(void);
@@ -57,7 +57,7 @@ extern s32 func_800303E0(s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_8004AF98(CameraActor *);
-extern void func_8004908C(CameraActor *, s32);
+extern void Camera_ProbeGroundDrop_8004908C(CameraActor *, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void Camera_KeepEyeAboveGround_80048F8C(CameraActor *);
 extern int abs(int);
@@ -121,7 +121,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             dist = 0x2F8;
             ofsA = -0x32;
             ofsB = -0x64;
-        } else if (func_8006BA58() != 0) {
+        } else if (Player_IsUnderwater_8006BA58() != 0) {
             dist = 0x294;
             {
                 s32 q = sc->unk6C;
@@ -327,7 +327,7 @@ skip:
     if (cam->blockHold != 0) {
         cam->blockHold--;
     }
-    func_8004908C(cam, 0);
+    Camera_ProbeGroundDrop_8004908C(cam, 0);
     if (cam->blockHold != 0) {
         if (cam->blockFrames >= 5) {
             cam->dist -= 0x30;
@@ -341,7 +341,7 @@ skip:
         }
         sc->unk0 = cam->at.vx + (func_8002FC40(cam->yaw) * cam->dist >> 12);
         sc->unk4 = cam->at.vz + (func_8002FB70(cam->yaw) * cam->dist >> 12);
-        func_8004908C(cam, 1);
+        Camera_ProbeGroundDrop_8004908C(cam, 1);
     }
     if (cam->swingTimer == 0 && cam->baseDist < 0x460 && cam->clearFrames >= 0xD) {
         cam->baseDist = (cam->baseDist * 3 + 0x460) / 4;

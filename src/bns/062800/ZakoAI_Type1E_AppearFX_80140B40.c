@@ -9,7 +9,7 @@ extern u8 D_801449E4;
 extern void func_800A3820(void *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void TrickCastle_AddFx_8013D54C(s32, s32, SVECTOR *, SVECTOR *, s32);
-extern void func_8006B5D0(s32, s32, s32);
+extern void Effect_GroundImpact_8006B5D0(s32, s32, s32);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, u8 *);
 
 void ZakoAI_Type1E_AppearFX_80140B40(Zako *arg0) {
@@ -29,7 +29,7 @@ void ZakoAI_Type1E_AppearFX_80140B40(Zako *arg0) {
         TrickCastle_AddFx_8013D54C(2, arg0->slot, &sp18, &sp18, 0);
     }
     if (D_800EC410.frame % 10 == 0) {
-        func_8006B5D0(sp18.vx, sp18.vy, sp18.vz);
+        Effect_GroundImpact_8006B5D0(sp18.vx, sp18.vy, sp18.vz);
         Effect_SpawnChunks_80070310(&sp18, &D_801449E4);
     }
 }

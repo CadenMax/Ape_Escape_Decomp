@@ -26,7 +26,7 @@ extern CameraActor *D_800B4E00_cameras;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, u16 *, s32);
-extern void func_8004B5B0(s32, CameraActor *);
+extern void Camera_CallStageObjHook_8004B5B0(s32, CameraActor *);
 extern void Camera_EaseAt_80047578(CameraActor *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(CameraActor *, s32, s32, s32);
 extern void func_800308B0(s32, MATRIX *);
@@ -112,7 +112,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E6990_cameraCtl.followCam], &sp->unk10, 0x333);
 
     if (D_800EC410.playerMode == 1) {
-        func_8004B5B0(2, actor);
+        Camera_CallStageObjHook_8004B5B0(2, actor);
         return;
     }
     if (D_800E6990_cameraCtl.slingshotAim == 1) {

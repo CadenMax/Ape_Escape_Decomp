@@ -36,7 +36,7 @@ extern s32 D_800DFEBC;
 extern s32 Stage_IsTimed_80097758(void);
 extern s32 Level_FirstRoom_8009772C(s32);
 extern void Save_PackHeader_80095E24(void);
-extern void func_80095DCC(void);
+extern void Save_StoreFlags_80095DCC(void);
 
 s32 Save_Commit_80095C1C(void) {
     s32 i;
@@ -58,7 +58,7 @@ s32 Save_Commit_80095C1C(void) {
         return 0;
     }
 
-    func_80095DCC();
+    Save_StoreFlags_80095DCC();
     src = D_800DF8E0;
     for (i = 0; i < 0x2F0; i++) {
         D_800E00D8.unk2F4[i] = src[i];

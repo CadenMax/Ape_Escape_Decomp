@@ -9,7 +9,7 @@ typedef struct Vec3s {
 } Vec3s;
 
 extern void *func_800A3820(void *dst, s32 val, s32 len);
-extern void func_8006B37C(Vec3s *arg0);
+extern void Effect_BigBurst_8006B37C(Vec3s *arg0);
 
 void ZakoAI_Type19_BurstFx_8013DDF8(Zako *arg0) {
     Vec3s sp10;
@@ -20,5 +20,5 @@ void ZakoAI_Type19_BurstFx_8013DDF8(Zako *arg0) {
     sp18.y = arg0->posY;
     sp18.z = arg0->posZ;
     sp10 = sp18;
-    func_8006B37C(&sp10);
+    Effect_BigBurst_8006B37C(&sp10);
 }

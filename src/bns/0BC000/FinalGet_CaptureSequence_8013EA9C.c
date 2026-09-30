@@ -46,13 +46,13 @@ extern Game D_800EC410;
 extern s16 D_800E6A7E;
 
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
-extern void func_8004BCBC(void);
-extern void func_8006C704(VECTOR *);
+extern void Camera_StartCaptureShot_8004BCBC(void);
+extern void Capture_StartEffects_8006C704(VECTOR *);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
 void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
@@ -69,8 +69,8 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
         sv.vy = o->unk28;
         sv.vz = o->unk2C;
         Effect_Spawn_80069918(0x113, &sv);
-        func_800702E4(&sv, D_80142250, 1, 0, 0);
-        func_800702E4(&sv, D_80142250 + 0x54, 2, 3, 0);
+        Effect_SpawnRings_800702E4(&sv, D_80142250, 1, 0, 0);
+        Effect_SpawnRings_800702E4(&sv, D_80142250 + 0x54, 2, 3, 0);
         Camera_Shake_80048A20(0);
         Sound_PlaySE_800878D0(0x36);
         Sound_PlaySE_800878D0(0x39);
@@ -99,8 +99,8 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
             va.vy = D_800EC2A0_player.posY;
             va.vz = D_800EC2A0_player.posZ + (s16)D_800EC2A0_player.dir.vz / 16;
             vb = va;
-            func_8004BCBC();
-            func_8006C704(&vb);
+            Camera_StartCaptureShot_8004BCBC();
+            Capture_StartEffects_8006C704(&vb);
             Sound_PlaySE_800878D0(0x6C);
             Camera_Shake_80048A20(1);
             D_80142320.unkA = 0xFFFF;

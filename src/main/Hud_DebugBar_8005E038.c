@@ -1,0 +1,45 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct {
+    u32 tag;
+    u8 r0, g0, b0, code;
+    s16 x0, y0;
+    s16 w, h;
+} TILE;
+
+extern Game D_800EC410;
+extern TILE *D_800EC414;
+
+// Debug bar at y 0xE6, width = arg; blue under 200, yellow under 400, red above (probably a load meter). No C caller.
+void Hud_DebugBar_8005E038(s32 arg0) {
+    TILE *p;
+    u32 *ot;
+
+    p = D_800EC410.prim;
+    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
+
+    ((u8 *)p)[3] = 3;
+    p->code = 0x60;
+    p->y0 = 0xE6;
+    p->h = 4;
+    p->r0 = 0;
+    p->g0 = 0;
+    p->b0 = 0;
+    p->x0 = 0;
+    p->w = arg0;
+
+    if (arg0 < 200) {
+        p->b0 = 255;
+    } else if (arg0 < 400) {
+        p->r0 = 255;
+        p->g0 = 255;
+    } else {
+        p->r0 = 255;
+    }
+
+    p->tag = (p->tag & 0xFF000000) | (*ot & 0x00FFFFFF);
+    *ot = (*ot & 0xFF000000) | ((u32)p & 0x00FFFFFF);
+    p++;
+    D_800EC414 = p;
+}

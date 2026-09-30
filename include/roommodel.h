@@ -1,9 +1,9 @@
 #ifndef ROOMMODEL_H
 #define ROOMMODEL_H
 
-// One placed room model: D_800B4E24[D_800EC410.unk8288], 0x20 bytes each,
+// One placed room model: D_800B4E24[D_800EC410.modelCount], 0x20 bytes each,
 // allocated by Room_SetupModels_8003246C and filled from the room's
-// placement records (D_800EC410.unk8230) by func_80015C54. The first 0x10 bytes
+// placement records (D_800EC410.modelPlacements) by RoomModel_Bind_80015C54. The first 0x10 bytes
 // are the same model words the object header starts with (include/player.h).
 // Evidence: docs/room-models.md.
 typedef struct RoomModel {
@@ -14,7 +14,7 @@ typedef struct RoomModel {
     s16 posX;               // 0x10
     s16 posY;               // 0x12
     s16 posZ;               // 0x14
-    u16 areaMask;           // 0x16 areas it is drawn in (func_8004628C); 0 = hidden, 0xFFFF = always
+    u16 areaMask;           // 0x16 areas it is drawn in (Room_AreaMaskAt_8004628C); 0 = hidden, 0xFFFF = always
     s16 frame;                  // 0x18 animation frame: func_80016F54 steps it each frame (RoomModel_StepFrame) unless the header has 0x2000, in which case the code writes it directly as 4.12 (key << 12 | blend)
     u16 animFlags;              // 0x1A bit 0 (header 0x4000) = frame not stepped, bit 1 (header 0x8000) = hold the last frame instead of wrapping to 1
     s32 mtx;                // 0x1C MATRIX * for model type 3, else the placement rotation

@@ -33,7 +33,7 @@ extern void func_80030FC0(s16 *, s32);
 extern void Model_PoseBones_800157A0(Obj *, s32);
 extern void Model_ProjectVerts_80016A80(Obj *);
 extern void Model_DrawEnvOrLit_80016EDC(u8 *, u8 *, Obj *);
-extern void func_8006D5A8(SVECTOR *);
+extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
 
 void ZakoAI_Type3F_UpdateDebris_8013E674(Zako *arg0) {
     SVECTOR sp10;
@@ -70,7 +70,7 @@ void ZakoAI_Type3F_UpdateDebris_8013E674(Zako *arg0) {
             Model_ProjectVerts_80016A80(o);
             Model_DrawEnvOrLit_80016EDC((u8 *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, o);
             Effect_Spawn_80069918(7, &sp10);
-            func_8006D5A8(&sp10);
+            Effect_SpawnSmoke_8006D5A8(&sp10);
         }
     }
 }

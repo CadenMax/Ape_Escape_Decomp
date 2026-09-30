@@ -25,7 +25,7 @@ typedef struct SubB4 {
 extern u8 D_800E78A5;
 extern void Zako_AddHitSphere_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
 extern void DextersIsland_DrawShadow_8013EC9C(SubB4 *, s32);
-extern void func_800590EC(Vec3i *, s32, s32);
+extern void Zako_DebugDrawBox_800590EC(Vec3i *, s32, s32);
 
 void ZakoAI_Type2C_UpdateBody_8013ECF8(Zako *arg0) {
     Vec3i sp20;
@@ -51,6 +51,6 @@ void ZakoAI_Type2C_UpdateBody_8013ECF8(Zako *arg0) {
         sp20.x = out->x;
         sp20.y = out->y;
         sp20.z = out->z;
-        func_800590EC(&sp20, out->unk20, out->unk22);
+        Zako_DebugDrawBox_800590EC(&sp20, out->unk20, out->unk22);
     }
 }

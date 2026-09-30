@@ -57,9 +57,9 @@ extern void Model_ProjectVerts_80016A80(MainStruct *);
 extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, MainStruct *);
 extern void Capture_Draw_8007BD98(void);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void func_800689CC(s32);
-extern void func_8004BCBC(void);
-extern void func_8006C704(void *);
+extern void Player_PlaySE_800689CC(s32);
+extern void Camera_StartCaptureShot_8004BCBC(void);
+extern void Capture_StartEffects_8006C704(void *);
 extern void Player_SetMode_8007B3D4(s32);
 
 void Capture_Update_8007C300(void) {
@@ -83,15 +83,15 @@ void Capture_Update_8007C300(void) {
     }
     switch (D_800F5234) {
     case 0x26:
-        func_800689CC(5);
-        func_8004BCBC();
-        func_8006C704(D_800F5194);
+        Player_PlaySE_800689CC(5);
+        Camera_StartCaptureShot_8004BCBC();
+        Capture_StartEffects_8006C704(D_800F5194);
         break;
     case 0x25:
         D_800EC410.freezeFlags |= 0xE;
         break;
     case 9:
-        func_800689CC(6);
+        Player_PlaySE_800689CC(6);
         break;
     }
     D_800F51E0_gadgets.unk54--;

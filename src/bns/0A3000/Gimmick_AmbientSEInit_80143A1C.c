@@ -14,7 +14,7 @@ extern Game D_800EC410;
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern s32 Save_ProgressByte_8009648C(s32);
-extern s32 func_800864F0(void);
+extern s32 Sound_GetStartedBGMSeq_800864F0(void);
 extern void Sound_StartBGM_80087534(void);
 
 s32 Gimmick_AmbientSEInit_80143A1C(Actor *arg0) {
@@ -27,7 +27,7 @@ s32 Gimmick_AmbientSEInit_80143A1C(Actor *arg0) {
         arg0->unk08 = Sound_PlayLooped_800879B8(1, 0x91);
     }
     if (Save_ProgressByte_8009648C(0xD) == 5) {
-        if (func_800864F0() < 0) {
+        if (Sound_GetStartedBGMSeq_800864F0() < 0) {
             Sound_StartBGM_80087534();
         }
     } else {

@@ -17,7 +17,7 @@ extern s32 D_80143898;
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern s32 Collision_GetShape_800721D0(s32);
 extern s32 Zako_TakeDamage_800525C0(Zako *, s32);
-extern void func_8006B42C(SVECTOR *);
+extern void Effect_Hit_8006B42C(SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako *arg0) {
@@ -54,7 +54,7 @@ s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako *arg0) {
     sp18.vx = temp_s1->x;
     sp18.vy = temp_s1->y;
     sp18.vz = temp_s1->z;
-    func_8006B42C(&sp18);
+    Effect_Hit_8006B42C(&sp18);
     Obj_PlaySE_80055424(arg0, 0x15);
     Obj_PlaySE_80055424(arg0, 0xB8);
     arg0->hitFlash = 0x14;

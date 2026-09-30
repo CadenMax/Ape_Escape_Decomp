@@ -2,8 +2,8 @@
 #define PAD_H
 
 // D_800E53E0: the controller block (0x1D0 bytes; D_800E55B0_nearMonkeys follows).
-// Filled once a frame by func_80013254 from the two libpad receive buffers
-// (D_800E5390 port 1, D_800E53B2 port 2; PadInitDirect in func_8005CD70).
+// Filled once a frame by Pad_Update_80013254 from the two libpad receive buffers
+// (D_800E5390 port 1, D_800E53B2 port 2; PadInitDirect in Game_InitSystem_8005CD70).
 //   0x000-0x143  a 40-frame ring of analog stick samples plus per-sample analysis
 //   0x144-0x157  pad ids and the DualShock actuator (vibration) buffers
 //   0x158-0x177  buttons: held / changed / repeat for both ports, ring head, init flags
@@ -14,7 +14,7 @@
 
 // Button bits of held / changed / repeat: ~((recv[2] << 8) | recv[3]) of the
 // libpad receive buffer, so the upper 16 bits are always set. Verified in code:
-// the d-pad (func_800140D8 maps the left stick onto 0x1000-0x8000, menus step
+// the d-pad (Pad_StickToDpad_800140D8 maps the left stick onto 0x1000-0x8000, menus step
 // rows on 0x1000/0x4000), START 0x800 and SELECT 0x100 (Pause_Run_8007FAB0),
 // the shoulders 1/2/4/8 (LevelSelect_Update_8013792C). The face buttons follow
 // the libpad order.
@@ -37,14 +37,14 @@
 
 // A libpad receive buffer (PadInitDirect): D_800E5390 (port 1), D_800E53B2 (port 2).
 typedef struct PadRecv {
-    u8 status;              // 0x00 0xFF = no controller (func_800130D8)
-    u8 id;                  // 0x01 terminal type, 0x73 = analog (func_8001300C)
+    u8 status;              // 0x00 0xFF = no controller (Pad_FixRecv_800130D8)
+    u8 id;                  // 0x01 terminal type, 0x73 = analog (Pad_ReadSticks_8001300C)
     u8 btn[2];              // 0x02 active-low button bytes
     u8 rx, ry, lx, ly;      // 0x04 analog sticks, 0x80 = centre
     u8 pad08[0x1A];
 } PadRecv;
 
-// One stick sample, written by func_8001300C from the receive buffer:
+// One stick sample, written by Pad_ReadSticks_8001300C from the receive buffer:
 // b[0] right X, b[1] right Y, b[2] left X, b[3] left Y, signed around 0,
 // + = right / up (x = raw - 0x80, y = 0x7F - raw). Demos record whole words.
 typedef union PadSample {
@@ -71,12 +71,12 @@ typedef struct Pad {
                             //       (rightFwd / rightSide past +-2896), 0x10 / 0x20 turning (rightTurn past +-2845)
     u8 rightMagHist[40];    // 0x0F4 per sample: rightMag
     u8 rightStateHist[40];  // 0x11C per sample: state.s.right
-    u16 id;                 // 0x144 port 1 (status << 8) | terminal type (s16 in func_80012CA0)
+    u16 id;                 // 0x144 port 1 (status << 8) | terminal type (s16 in Pad_Setup_80012CA0)
     u16 id2;                // 0x146 port 2
     u8 motor[2];            // 0x148 PadSetAct buffer, port 1: [0] small motor, [1] large motor power (D_800E5528 / D_800E5529)
-    u8 motorTime[2];        // 0x14A frames left per motor; func_8001422C(n) clears motor[n] at 0
+    u8 motorTime[2];        // 0x14A frames left per motor; Pad_StopVibrate_8001422C(n) clears motor[n] at 0
     u8 act2[4];             // 0x14C PadSetAct buffer, port 2 (length 0)
-    u8 actAlign[6];         // 0x150 PadSetActAlign table (func_80012CA0)
+    u8 actAlign[6];         // 0x150 PadSetActAlign table (Pad_Setup_80012CA0)
     u8 actAligned;          // 0x156 PadSetActAlign done
     u8 pad157;
     s32 held;               // 0x158 port 1 buttons down, PAD_* bits (alias D_800E5538)
@@ -102,7 +102,7 @@ typedef struct Pad {
     s16 rightSide;          // 0x1AE right stick across the player's facing
     s16 leftFwd;            // 0x1B0 left stick along the player's facing
     s16 leftSide;           // 0x1B2 left stick across the player's facing
-    u16 rightSpin;          // 0x1B4 spin score over 30 samples, signed: >7 = 0x10, <-7 = 0x20 (alias D_800E5594; s16 in func_80013254)
+    u16 rightSpin;          // 0x1B4 spin score over 30 samples, signed: >7 = 0x10, <-7 = 0x20 (alias D_800E5594; s16 in Pad_Update_80013254)
     u16 unk1B6;             // 0x1B6 only copied to the scratchpad by Player_Update
     s16 repeatTimer;        // 0x1B8 frames without a new press; past 16, repeat = held & 0xF000 every 4th frame
     s16 repeatTimer2;       // 0x1BA port 2

@@ -20,7 +20,7 @@ extern void Zako_DisableCollision_80051E54(Zako *);
 extern void ZakoAI_Type6A_ScatterParts_8013DD24(Zako *);
 extern void Zako_DropItems_8005218C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_8006B450(s16, s16, s16);
+extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void ZakoAI_Type6A_UpdateParts_8013E010(Zako *);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s16, s16, s16);
@@ -72,7 +72,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *arg0) {
             arg0->size = 0;
             Zako_DropItems_8005218C(arg0);
             Obj_PlaySE_80055424(arg0, 0x4D);
-            func_8006B450(arg0->posX, arg0->posY, arg0->posZ);
+            Effect_Explosion_8006B450(arg0->posX, arg0->posY, arg0->posZ);
         }
         break;
     case 13:

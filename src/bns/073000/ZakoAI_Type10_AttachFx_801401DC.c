@@ -7,7 +7,7 @@ typedef struct Pos3 {
     s16 z;
 } Pos3;
 
-extern void func_8006AC50(Pos3 *, s32, s32);
+extern void Effect_DrawGlow_8006AC50(Pos3 *, s32, s32);
 
 void ZakoAI_Type10_AttachFx_801401DC(Zako *arg0) {
     Pos3 sp10;
@@ -17,5 +17,5 @@ void ZakoAI_Type10_AttachFx_801401DC(Zako *arg0) {
     sp10.x = temp->x;
     sp10.y = temp->y + 0xDC;
     sp10.z = temp->z;
-    func_8006AC50(&sp10, 2, 1);
+    Effect_DrawGlow_8006AC50(&sp10, 2, 1);
 }

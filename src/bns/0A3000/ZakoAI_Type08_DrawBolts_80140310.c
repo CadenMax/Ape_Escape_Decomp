@@ -10,7 +10,7 @@ extern Entry D_80144AD0[6];
 extern struct {
     u16 frame;
 } D_800EC410;
-extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
+extern void Effect_DrawBolt_8006F2D4(SVECTOR *, SVECTOR *, s32);
 
 void ZakoAI_Type08_DrawBolts_80140310(void)
 {
@@ -21,7 +21,7 @@ void ZakoAI_Type08_DrawBolts_80140310(void)
         entry = (Entry *)((u8 *)D_80144AD0 + i * sizeof(Entry));
         if (entry->timer != 0) {
             entry->timer--;
-            func_8006F2D4(&entry->start, &entry->end, D_800EC410.frame);
+            Effect_DrawBolt_8006F2D4(&entry->start, &entry->end, D_800EC410.frame);
         }
     }
 }

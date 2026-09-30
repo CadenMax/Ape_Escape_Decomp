@@ -36,8 +36,8 @@ extern s32 D_800B0344[];
 extern Pair D_800B0330[];
 
 extern void Player_SetState_80064268(s32);
-extern void func_800689CC(s32);
-extern void func_8006BFE4(void);
+extern void Player_PlaySE_800689CC(s32);
+extern void Player_GroundImpact_8006BFE4(void);
 extern void Player_SetMode_8007B3D4(s32);
 extern Obj *Collision_GetShape_800721D0(s32);
 extern void func_800301BC(VECTOR *, SVECTOR *);
@@ -50,8 +50,8 @@ extern void Player_Damage_8005E720(s32);
 extern void PlayerAct_ClimbJumpOff_800663B8(void);
 extern void PlayerAct_SegmentLetGo_80066494(void);
 extern void PlayerAct_StartBlink_80066078(void);
-extern void func_8006C320(void);
-extern void func_8006C348(s32);
+extern void Player_HitBurst_8006C320(void);
+extern void Player_StartHurtEffect_8006C348(s32);
 extern void func_8006C264(void);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
@@ -93,8 +93,8 @@ s32 Player_HandleContact_80067028(void) {
         if (--D_800EC2A0_player.hazardTimer == 0) {
             D_800EC2A0_player.velY = 0xFFF80000;
             Player_SetState_80064268(0x2B);
-            func_800689CC(0xB);
-            func_8006BFE4();
+            Player_PlaySE_800689CC(0xB);
+            Player_GroundImpact_8006BFE4();
         }
         return 0;
     }
@@ -184,13 +184,13 @@ s32 Player_HandleContact_80067028(void) {
             }
         J:
             PlayerAct_StartBlink_80066078();
-            func_800689CC(8);
+            Player_PlaySE_800689CC(8);
             goto r2;
         }
-        func_8006BFE4();
+        Player_GroundImpact_8006BFE4();
         Player_SetState_80064268(0x4B);
         Sound_PlaySE_800878D0(0x42);
-        func_800689CC(9);
+        Player_PlaySE_800689CC(9);
         goto r1;
     case 0xB00:
         Player_SetMode_8007B3D4(7);
@@ -198,7 +198,7 @@ s32 Player_HandleContact_80067028(void) {
         return 1;
     }
     if ((s5 & 0x3FFF) != 0x100) {
-        func_8006C320();
+        Player_HitBurst_8006C320();
     }
     c = &D_800EC2A0_player;
     if (c->hurtLatch == 0) {
@@ -217,17 +217,17 @@ s32 Player_HandleContact_80067028(void) {
     }
     switch (s6 & 0xFF00) {
     case 0x300:
-        func_8006C348(1);
-        func_800689CC(0xB);
+        Player_StartHurtEffect_8006C348(1);
+        Player_PlaySE_800689CC(0xB);
         Sound_PlaySE_800878D0(0x34);
         break;
     case 0x200:
-        func_8006C348(2);
-        func_800689CC(0xB);
+        Player_StartHurtEffect_8006C348(2);
+        Player_PlaySE_800689CC(0xB);
         Sound_PlaySE_800878D0(0x33);
         break;
     case 0x400:
-        func_8006C348(3);
+        Player_StartHurtEffect_8006C348(3);
         Sound_PlaySE_800878D0(0x35);
         break;
     }
@@ -246,14 +246,14 @@ s32 Player_HandleContact_80067028(void) {
             PlayerAct_SegmentLetGo_80066494();
         }
         PlayerAct_StartBlink_80066078();
-        func_800689CC(8);
+        Player_PlaySE_800689CC(8);
         goto end;
     case 5:
         if (D_800EC388 <= 0) {
             PlayerAct_ClimbJumpOff_800663B8();
         }
         PlayerAct_StartBlink_80066078();
-        func_800689CC(8);
+        Player_PlaySE_800689CC(8);
         goto end;
     default:
         switch (s5 & 0x3F00) {
@@ -274,14 +274,14 @@ s32 Player_HandleContact_80067028(void) {
                 cc->velZ = b_g2;
                 PlayerAct_StartBlink_80066078();
                 if (s6 & 0xF) {
-                    func_800689CC(8);
+                    Player_PlaySE_800689CC(8);
                 }
             } else {
                 if (k2 < 2) {
                     Player_SetState_80064268(0x1C);
                 } else {
                     Player_SetState_80064268(0x1B);
-                    func_800689CC(8);
+                    Player_PlaySE_800689CC(8);
                 }
                 a_g3 = -scr->v10.vx * s3;
                 b_g3 = -scr->v10.vz * s3;
@@ -357,7 +357,7 @@ s32 Player_HandleContact_80067028(void) {
         break;
     }
 call:
-    func_800689CC(code);
+    Player_PlaySE_800689CC(code);
 end:
     Pad_Vibrate_8001418C(1, 0xF0, 5);
     Camera_Shake_80048A20(0);

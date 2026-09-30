@@ -13,7 +13,7 @@
  * statements the compiler schedules around, not one block. No compiler in the
  * toolchain (native GCC 2.7.2 / 2.8.1, original PsyQ 4.1 / 4.3 / 4.4 CC1PSX) emits
  * lwl/swl for the SDK's `addr:24` bitfield -- that compiles to and/or masks, which
- * is what src/main/func_800469B0.c matches -- so the game's headers carried a
+ * is what src/main/Screen_Darken_800469B0.c matches -- so the game's headers carried a
  * hand-written macro, and this is the form that reproduces it. Added 2026-09-15.
  *
  * The operand kinds are fixed by two functions and cannot be changed freely:
@@ -42,7 +42,7 @@
 #define addPrim24(ot, prim) do { u32 _t = getaddr24(ot); setaddr24(ot, (u32)(prim) << 8); setaddr24(prim, _t); } while (0)
 
 /* The same store WITHOUT the pointer as an extra register input. Some of the main
- * EXE's packet builders (func_80060354) keep the OT address in the register the
+ * EXE's packet builders (Radar_DrawFrame_80060354) keep the OT address in the register the
  * plain memory operand gives it, and flip it with the extra input -- the opposite
  * of func_80138B48 above. Two call sites, two source spellings of one macro; use
  * this form only where it is what the target's register roles say.

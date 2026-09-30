@@ -11,7 +11,7 @@ typedef struct {
 extern Monkey *D_800B4DC8_curMonkey;
 
 extern void Monkey_NodePos_80034F18(u16 arg0, VECTOR *arg1);
-extern s32 func_80033C20(void);
+extern s32 Monkey_IsSwimming_80033C20(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
 extern s32 Monkey_SelectNode_8003B094(s32, s32);
 extern int Monkey_AnimId_80032EA4(void);
@@ -61,7 +61,7 @@ s32 MonkeyAct_Jump_8003F550(void) {
             Monkey_Decide_800378E0();
         } else if (func_80033A0C() == 0) {
             c = D_800B4DC8_curMonkey->action;
-            if (c != 9 && c != 0x3D && c != 0x1A && c != 0x35 && func_80033C20() == 0) {
+            if (c != 9 && c != 0x3D && c != 0x1A && c != 0x35 && Monkey_IsSwimming_80033C20() == 0) {
                 Monkey_SetAction_80033240(0);
             }
         }

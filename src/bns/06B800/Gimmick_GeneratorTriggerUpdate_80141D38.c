@@ -17,7 +17,7 @@ typedef struct {
 } Context;
 
 extern u8 D_800EC410[];
-extern void func_80052D0C(s8);
+extern void Zako_TriggerGenerator_80052D0C(s8);
 
 s32 Gimmick_GeneratorTriggerUpdate_80141D38(Object *obj) {
     u32 base = (u32)D_800EC410;
@@ -28,7 +28,7 @@ s32 Gimmick_GeneratorTriggerUpdate_80141D38(Object *obj) {
         Entry *entry = ctx->entries + obj->index;
         s32 state = entry->state;
         if (state == 1) {
-            func_80052D0C(1);
+            Zako_TriggerGenerator_80052D0C(1);
             obj->state = state;
         }
     }

@@ -21,7 +21,7 @@ extern EntityB *Collision_GetShape_800721D0(int);
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, int);
-extern void func_8005746C(Zako *, s16, s16, s16);
+extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
 
 void ZakoAI_Type48_CheckHit_80140DAC(Zako *arg0) {
     EntityB *temp;
@@ -37,6 +37,6 @@ void ZakoAI_Type48_CheckHit_80140DAC(Zako *arg0) {
             return;
         }
         Obj_PlaySE_80055424(arg0, 0x67);
-        func_8005746C(arg0, (s16) (temp->unk00 - arg0->posX), (s16) (arg0->posY - temp->unk04), (s16) (temp->unk08 - arg0->posZ));
+        Zako_SpawnDeflectSparks_8005746C(arg0, (s16) (temp->unk00 - arg0->posX), (s16) (arg0->posY - temp->unk04), (s16) (temp->unk08 - arg0->posZ));
     }
 }

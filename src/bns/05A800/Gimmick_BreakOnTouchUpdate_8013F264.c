@@ -13,7 +13,7 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern s32 Pad_Vibrate_8001418C(s32, s32, s32, Arg *);
-extern void func_8006AAC0(RoomObj *, s16, s32);
+extern void Effect_Break_8006AAC0(RoomObj *, s16, s32);
 extern void Camera_Shake_80048A20(s32);
 
 s32 Gimmick_BreakOnTouchUpdate_8013F264(Arg *arg0) {
@@ -28,7 +28,7 @@ s32 Gimmick_BreakOnTouchUpdate_8013F264(Arg *arg0) {
         idx = e->model;
         if (idx >= 0) {
             D_800B4E24[idx].areaMask = 0;
-            func_8006AAC0(e, e->model, 1);
+            Effect_Break_8006AAC0(e, e->model, 1);
             Camera_Shake_80048A20(0);
         }
     }

@@ -9,7 +9,7 @@ typedef struct AnimFrame {
 extern Zako D_800E6A20_zako[];
 extern u16 D_800AE9D0;
 
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void ZakoAI_Type30_FollowParent_80140234(Zako *, Zako *);
@@ -27,7 +27,7 @@ void ZakoAI_Type30_Update_80140264(Zako *arg0) {
         arg0->shadowSize = 0;
         arg0->size = 0xC;
         arg0->flags.w |= 0x42000;
-        arg0->attach0 = func_80057160(arg0, 6, 0x45);
+        arg0->attach0 = Zako_AllocAttachPoint_80057160(arg0, 6, 0x45);
         arg0->anim = 0;
         arg0->animFrame = ((AnimFrame *)arg0->animTable)->unk0;
         arg0->flags.w |= 8;

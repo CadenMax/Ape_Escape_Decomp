@@ -37,7 +37,7 @@ extern void Cd_ReadFile_800112E4(s32, s32);
 extern void Cd_Sync_8001256C(s32);
 extern void func_80136074(s32);
 extern void GalaxyMonkey_Main_80137694(void);
-extern void func_80010B50(u16, u16);
+extern void Game_ResetActors_80010B50(u16, u16);
 extern void Load_StartTable_80011104(s32, u16);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
@@ -100,7 +100,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
             { s32 a = D_800EC410.room;
             do { D_800EC410.gameMode = 0x24; } while (0);
             D_800EC410.demoIdx = v;
-            func_80010B50(a, v); }
+            Game_ResetActors_80010B50(a, v); }
             Load_StartTable_80011104(1, D_800EC410.room);
             for (;;) {
                 r = Load_Poll_800116C0();

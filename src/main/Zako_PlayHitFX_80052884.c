@@ -2,12 +2,12 @@
 #include "zako.h"
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_800573C0(Zako *, s32, s32, s32);
+extern void Zako_SpawnHitEffect_800573C0(Zako *, s32, s32, s32);
 
 void Zako_PlayHitFX_80052884(Zako *arg0) {
     s32 temp_v1;
 
-    func_800573C0(arg0, 0, 0, 0);
+    Zako_SpawnHitEffect_800573C0(arg0, 0, 0, 0);
     temp_v1 = arg0->flags.b[3] & 3;
     switch (temp_v1) {
     case 1:

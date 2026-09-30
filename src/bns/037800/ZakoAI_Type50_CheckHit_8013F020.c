@@ -12,7 +12,7 @@ extern void Zako_DisableCollision_80051E54(Zako *);
 extern void ZakoAI_Type50_SpawnChipBurst_8013F354(Zako *, Zako *);
 extern void func_800A3820(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
     SVECTOR pos;
     SVECTOR r;
@@ -46,7 +46,7 @@ void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
             t = D_800AE9D0 * 5 + 1;
             D_800AE9D0 = t;
             r.vz = (t >> 4) & 0xFF0;
-            func_800702E4(&pos, D_800B1D08, 1, i, &r);
+            Effect_SpawnRings_800702E4(&pos, D_800B1D08, 1, i, &r);
         }
     }
 }

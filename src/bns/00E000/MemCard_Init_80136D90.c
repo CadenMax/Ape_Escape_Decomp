@@ -32,7 +32,7 @@ extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(Model *, void *);
 extern void func_8002FB10(s32);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
-extern void func_80032418(void);
+extern void Room_ApplyFog_80032418(void);
 extern void Matrix_Identity_8004639C(void *);
 
 s32 MemCard_Init_80136D90(void) {
@@ -55,7 +55,7 @@ s32 MemCard_Init_80136D90(void) {
     D_800EC060.y = 4096;
     D_800EC060.z = 4096;
     D_800EC060.flag = 0;
-    func_80032418();
+    Room_ApplyFog_80032418();
     Matrix_Identity_8004639C(D_800E7980_viewMatrix);
     D_8013AF98 = 0;
     D_8013AF9C = 16;

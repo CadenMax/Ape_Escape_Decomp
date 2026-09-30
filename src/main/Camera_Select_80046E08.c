@@ -14,7 +14,7 @@ extern CameraActor *D_800B4E00_cameras;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
 extern void Camera_SetCurrent_80046DCC(s32);
-extern s32 func_8004A960(void);
+extern s32 Camera_IsSpecterLandRide_8004A960(void);
 extern s32 Camera_ResetFollowToEye_80049534(void);
 extern void func_80030200(Vec3s *, Vec3s *);
 
@@ -44,7 +44,7 @@ void Camera_Select_80046E08(void) {
         var_s1 = D_800E6990_cameraCtl.radarCam;
         var_s2 = 3;
     }
-    if ((D_800E6990_cameraCtl.lookMode == 1 || D_800E6990_cameraCtl.slingshotAim == 1) && func_8004A960() == 0) {
+    if ((D_800E6990_cameraCtl.lookMode == 1 || D_800E6990_cameraCtl.slingshotAim == 1) && Camera_IsSpecterLandRide_8004A960() == 0) {
         var_s1 = D_800E6990_cameraCtl.lookCam;
         var_s2 = 2;
     }

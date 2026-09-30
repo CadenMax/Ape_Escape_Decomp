@@ -22,7 +22,7 @@ extern void ZakoAI_Type27_Die_8013E620(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void Zako_SetForwardVel_80056220(Zako *, s32);
-extern s32 func_80056E9C(s32, s32, s32);
+extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void ZakoAI_Type27_CheckSpikeHit_8013E670(Zako *);
 
@@ -98,7 +98,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         }
         a->velY = d + ((func_8002FB70(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
-        if (func_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, a->areaRadius) != 0) {
+        if (Math_InSquareXZ_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, a->areaRadius) != 0) {
             if (ABS(a->homeY - a->posY) < 0x14) {
                 a->orbitAngle = (Math_AngleXZ_80046360(a->posX - a->homeX, a->posZ - a->homeZ) + 0x1400) % 0x1000;
                 a->state = 1;

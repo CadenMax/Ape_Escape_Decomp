@@ -24,9 +24,9 @@ extern u8 D_80142004[];
 extern u8 D_80142338[];
 
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern void func_8006EDD8(Pos *, s32, s32, s32);
+extern void Effect_SpawnGlow_8006EDD8(Pos *, s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
-extern void func_800702E4(Pos *, void *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(Pos *, void *, s32, s32, s32);
 extern void FinalGet_ChunksBurst_8013D364(Pos *);
 extern void FinalGet_EffectBurst_8013DFB0(Pos *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -64,9 +64,9 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 e->p.y = -0xA80;
                 e->p.state = 2;
                 e->p.timer = 0x41;
-                func_8006EDD8(&e->p, 1, 0x400, 0);
+                Effect_SpawnGlow_8006EDD8(&e->p, 1, 0x400, 0);
                 Camera_Shake_80048A20(2);
-                func_800702E4(&e->p, D_80141FB0, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&e->p, D_80141FB0, 1, 0, 0);
                 FinalGet_ChunksBurst_8013D364(&e->p);
                 FinalGet_EffectBurst_8013DFB0(&e->p);
                 Sound_PlaySE_800878D0(0xB1);
@@ -89,7 +89,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 for (k = 16; k > 0; k--) {
                     Effect_SpawnFrom_8006974C(0xCA, (SVECTOR *)&e->p, D_80141F88, 0);
                 }
-                func_800702E4(&e->p, &D_80142004[e->p.idx * 84], 1, 0, 0);
+                Effect_SpawnRings_800702E4(&e->p, &D_80142004[e->p.idx * 84], 1, 0, 0);
                 e->p.idx = 1;
                 Sound_PlaySE_800878D0(0xB1);
             }

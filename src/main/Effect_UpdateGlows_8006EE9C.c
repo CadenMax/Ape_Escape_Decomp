@@ -1,0 +1,37 @@
+#include "ctx.h"
+
+typedef struct Struct8006EE9C {
+    u8 unk0[8];
+    u16 unk8;
+    u8 unkA;
+    u8 unkB;
+    u16 unkC;
+    u16 unkE;
+} Struct8006EE9C;
+
+extern Struct8006EE9C D_800F50D0[8];
+extern void func_8006E614(Struct8006EE9C *arg0, s32 arg1, s32 arg2, s32 arg3);
+
+// Updates the D_800F50D0 rings, drawing each with func_8006E614 in a fading grey. Called by Effects_UpdatePools_8006AA58.
+void Effect_UpdateGlows_8006EE9C(void) {
+    s32 i;
+    s32 temp;
+    u8 c;
+
+    for (i = 0; i < 8; i++) {
+        if (D_800F50D0[i].unkA != 0) {
+            if (D_800F50D0[i].unkB != 0) {
+                D_800F50D0[i].unkB = D_800F50D0[i].unkB - 1;
+            } else {
+                c = D_800F50D0[i].unkA * 6;
+                D_800F50D0[i].unkA = D_800F50D0[i].unkA - 1;
+                func_8006E614(&D_800F50D0[i], D_800F50D0[i].unkC, D_800F50D0[i].unk8, (c << 16) | (c << 8) | c);
+                temp = D_800F50D0[i].unkC * 7 + D_800F50D0[i].unkE;
+                if (temp < 0) {
+                    temp += 7;
+                }
+                D_800F50D0[i].unkC = temp >> 3;
+            }
+        }
+    }
+}

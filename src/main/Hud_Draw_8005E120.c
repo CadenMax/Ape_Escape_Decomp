@@ -32,7 +32,7 @@ extern s32 Stage_IsTimed_80097758(void);
 extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern s32 StageClock_GetFreeze_8005DD64(void);
-extern void func_8005FFF4(s32);
+extern void Hud_DrawFreezeGauge_8005FFF4(s32);
 extern void Hud_DrawCookies_8005E4D8(void);
 extern void Hud_DrawGadgets_800816F8(void);
 extern void Hud_DrawLivesPanel_80095770(void);
@@ -40,7 +40,7 @@ extern void Hud_DrawButtonHints_80046BE4(void);
 extern void Hud_DrawMonkeyPanel_8009537C(void);
 extern void Hud_DrawItemCounter_80095A04(void);
 extern void func_8013D424(s32);
-extern void func_8005EAE0(s32);
+extern void Room_DrawFadeTextures_8005EAE0(s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -103,7 +103,7 @@ void Hud_Draw_8005E120(void) {
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.stageClock);
             r = StageClock_GetFreeze_8005DD64();
             if (r != 0) {
-                func_8005FFF4(r);
+                Hud_DrawFreezeGauge_8005FFF4(r);
             }
         }
         if (D_800F4E70.unk20 & 0x10) {
@@ -132,6 +132,6 @@ void Hud_Draw_8005E120(void) {
         func_8013D424(1);
     }
     if (env->unk2A != 0) {
-        func_8005EAE0(0);
+        Room_DrawFadeTextures_8005EAE0(0);
     }
 }

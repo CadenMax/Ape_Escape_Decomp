@@ -102,8 +102,8 @@ extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
 extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
-extern s32 func_8005FDA0(void);
-extern void func_8005FFF4(s32);
+extern s32 Hud_DrawItemCount_8005FDA0(void);
+extern void Hud_DrawFreezeGauge_8005FFF4(s32);
 extern s32 Gadget_CanSwitch_80066FB0(void);
 extern s32 Pause_ResumeSounds_80072A2C(void);
 extern void Gadget_Switch_8007ACC4(s32, s32);
@@ -655,7 +655,7 @@ s32 Pause_Run_8007FAB0(void) {
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.stageClock);
             k = StageClock_GetFreeze_8005DD64();
             if (k != 0) {
-                func_8005FFF4(k);
+                Hud_DrawFreezeGauge_8005FFF4(k);
             }
         }
         switch (D_800BF034_pause.state) {
@@ -673,7 +673,7 @@ s32 Pause_Run_8007FAB0(void) {
             Hud_DrawNumber_8005F8AC(0x4C, 0xD8, D_800EC410.lives - 1);
             if (Stage_IsTimed_80097758() == 0) {
                 D_800F4E70.unk0 = 0x51;
-                func_8005FDA0();
+                Hud_DrawItemCount_8005FDA0();
             }
             D_800F4E70.unk4 = -0x1C;
             Hud_DrawButtonHints_80046BE4();

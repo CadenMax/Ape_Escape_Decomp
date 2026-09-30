@@ -24,7 +24,7 @@ extern void ZakoAI_Type10_Dive_8013F260(Zako *);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void ZakoAI_Type10_StartReturn_8013F0A0(Zako *);
 extern void ZakoAI_Type10_Return_8013F19C(Zako *);
-extern void func_80054240(Zako *);
+extern void Zako_PlayCycleSE_80054240(Zako *);
 
 // ZAKO type 0x10 (level 5): flier that orbits home, locks Spike's position and dives at it.
 void ZakoAI_Type10_Update_8013F408(Zako *actor) {
@@ -100,6 +100,6 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
             ZakoAI_Type10_Return_8013F19C(actor);
             break;
         }
-        func_80054240(actor);
+        Zako_PlayCycleSE_80054240(actor);
     }
 }

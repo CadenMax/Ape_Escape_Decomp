@@ -4,7 +4,7 @@
 extern u16 D_800AE9D0;
 extern u8 D_800B1D08[];
 extern void Effect_Spawn_80069918(int, SVECTOR *);
-extern void func_800702E4(SVECTOR *, u8 *, int, int, SVECTOR *);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, u8 *, int, int, SVECTOR *);
 
 void SpecterLand_BurstDebris_8013D180(Zako *e, s32 dx, s32 dy, s32 dz) {
     SVECTOR pos;
@@ -19,6 +19,6 @@ void SpecterLand_BurstDebris_8013D180(Zako *e, s32 dx, s32 dy, s32 dz) {
         rot.vx = ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 4) & 0xFF0;
         rot.vy = ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 4) & 0xFF0;
         rot.vz = ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 4) & 0xFF0;
-        func_800702E4(&pos, D_800B1D08, 1, i * 2, &rot);
+        Effect_SpawnRings_800702E4(&pos, D_800B1D08, 1, i * 2, &rot);
     }
 }

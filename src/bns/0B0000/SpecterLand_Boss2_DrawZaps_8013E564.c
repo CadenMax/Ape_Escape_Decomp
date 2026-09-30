@@ -24,7 +24,7 @@ typedef struct {
 
 extern Ribbon D_801451D8[16];
 extern u8 D_800B1C70[];
-extern void func_8006F430(Vec3u *, s32, u8 *, s32);
+extern void Effect_DrawStrip_8006F430(Vec3u *, s32, u8 *, s32);
 
 void SpecterLand_Boss2_DrawZaps_8013E564(void) {
     Vec3u buf[9];
@@ -69,7 +69,7 @@ void SpecterLand_Boss2_DrawZaps_8013E564(void) {
                     p->z += rz / 2;
                 }
             }
-            func_8006F430(buf, e->count, D_800B1C70, 10);
+            Effect_DrawStrip_8006F430(buf, e->count, D_800B1C70, 10);
             e->count = e->count - 1;
         }
     }

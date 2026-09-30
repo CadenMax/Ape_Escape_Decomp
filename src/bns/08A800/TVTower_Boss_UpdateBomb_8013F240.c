@@ -32,10 +32,10 @@ extern Q D_80143260;
 
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
+extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void TVTower_DrawActorModel_8013E9C8(Entry *, Q *, s32, s32);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 
@@ -71,7 +71,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
                 for (j = 0; j < 30; j++) {
                     Effect_SpawnFrom_8006974C(0xD6, &v, D_80143718, 0);
                 }
-                func_800702E4(&v, D_800B1CB4, 1, 4, 0);
+                Effect_SpawnRings_800702E4(&v, D_800B1CB4, 1, 4, 0);
                 Camera_Shake_80048A20(1);
                 Sound_PlaySE_800878D0(0x9C);
             }
@@ -105,10 +105,10 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
                 for (j = 0; j < 60; j++) {
                     Effect_SpawnFrom_8006974C(0xD5, &v, D_80143718, 0);
                 }
-                func_8006EDD8(&v, 0, 0x578, 0);
-                func_8006EDD8(&v, 0, 0x384, 4);
-                func_800702E4(&v, D_801439F4, 1, 6, 0);
-                func_800702E4(&v, D_801439F4 + 0x54, 1, 0, 0);
+                Effect_SpawnGlow_8006EDD8(&v, 0, 0x578, 0);
+                Effect_SpawnGlow_8006EDD8(&v, 0, 0x384, 4);
+                Effect_SpawnRings_800702E4(&v, D_801439F4, 1, 6, 0);
+                Effect_SpawnRings_800702E4(&v, D_801439F4 + 0x54, 1, 0, 0);
                 Effect_Spawn_80069918(0x109, &v);
                 Sound_PlaySE_800878D0(0x80);
                 Sound_PlaySE_800878D0(0x6C);

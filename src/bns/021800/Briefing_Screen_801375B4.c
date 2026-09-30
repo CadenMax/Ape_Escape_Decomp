@@ -95,7 +95,7 @@ extern s32 Room_Level_80010CC0(u16);
 extern s32 Save_LevelStatus_80096660(s32);
 extern Range *TimeAttack_RankTimes_80097F40(s32);
 extern Range *func_80097DEC(s32, void *);
-extern void func_80067C68(s32);
+extern void Player_SetEyeTexture_80067C68(s32);
 extern void func_8002E540(s32);
 extern void Briefing_DrawBlackBackground_80139748(void);
 extern void func_80028F1C(void *);
@@ -195,7 +195,7 @@ s32 Briefing_Screen_801375B4(void) {
         D_8013B9D8_textCursor.unk8 = (u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf) + 0x4080;
         D_800EC410.frame++;
         DebugText_Reset_8008C470();
-        func_80067C68(0);
+        Player_SetEyeTexture_80067C68(0);
         if (Briefing_ScreenUpdate_80137C88() < 0) {
             break;
         }

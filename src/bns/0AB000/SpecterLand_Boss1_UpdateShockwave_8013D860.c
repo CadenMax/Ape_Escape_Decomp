@@ -53,7 +53,7 @@ extern void SpecterLand_Boss1_ClearLockOns_8013E8C0(void);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
-extern void func_8006FA70(Boom *);
+extern void Effect_DrawRing_8006FA70(Boom *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
@@ -128,14 +128,14 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
                 Collision_Set_80071EA4(0x10, (Eff *)b->unk40, 0);
             }
         }
-        func_8006FA70(p);
+        Effect_DrawRing_8006FA70(p);
         sw = p->unk10;
         sh = p->unk12;
         sc = p->unk1C;
         p->unk10 += (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
         p->unk1C = (p->unk1C & 0xFEFEFE) >> 1;
         p->unk12 += (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
-        func_8006FA70(p);
+        Effect_DrawRing_8006FA70(p);
         p->unk10 = sw;
         p->unk12 = sh;
         p->unk1C = sc;

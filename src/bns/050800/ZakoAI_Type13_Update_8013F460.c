@@ -25,7 +25,7 @@ extern void ZakoAI_Type13_Dive_8013F278(Zako *);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void ZakoAI_Type13_StartReturn_8013F0EC(Zako *);
 extern void ZakoAI_Type13_ReturnHome_8013F1B0(Zako *);
-extern void func_80054240(Zako *);
+extern void Zako_PlayCycleSE_80054240(Zako *);
 
 void ZakoAI_Type13_Update_8013F460(Zako *arg0) {
     s16 temp;
@@ -106,5 +106,5 @@ void ZakoAI_Type13_Update_8013F460(Zako *arg0) {
         }
         break;
     }
-    func_80054240(arg0);
+    Zako_PlayCycleSE_80054240(arg0);
 }

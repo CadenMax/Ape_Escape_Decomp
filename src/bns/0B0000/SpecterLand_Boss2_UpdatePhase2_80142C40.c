@@ -71,17 +71,17 @@ extern void func_8006E614(SVECTOR *, s32, s32, s32);
 extern void SpecterLand_Boss2_SpawnChargeSparks_8013E098(SVECTOR *);
 extern s32 SpecterLand_Boss2_FloorSectionAt_801424A0(s16, s16);
 extern void SpecterLand_Boss2_FireBeam_8013E81C(Obj *, s32);
-extern void func_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void SpecterLand_Boss2_DronesAttack_8013F964(void);
-extern void func_8006D5A8(SVECTOR *);
+extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_8006B450(s32, s32, s32);
+extern void Effect_Explosion_8006B450(s32, s32, s32);
 extern void SpecterLand_Boss2_ExplodeDrones_8013F9FC(void);
 extern void *func_800A3820(void *, s32, s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void SpecterLand_Boss2_DrawScreenFlash_80142310(s32);
 extern void SpecterLand_Boss2_SpawnShardBurst_8013D4A4(SVECTOR *);
-extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
+extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void SpecterLand_Boss2_RumbleMid_8013DA2C(void);
 extern void SpecterLand_Boss2_RumbleWeak_8013DA04(void);
@@ -198,7 +198,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             v18.vx = 0;
             v18.vy = -0x3300;
             v18.vz = 0xEB8;
-            func_800702E4(&v18, D_80143F18, 1, 0, &o->unk60);
+            Effect_SpawnRings_800702E4(&v18, D_80143F18, 1, 0, &o->unk60);
             D_80144BE8.unkC = 5;
             SpecterLand_Boss2_SetAnim_801406F8(5);
             func_8014081C();
@@ -246,7 +246,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             v20.vx = o->unk24 + (((RND() >> 8) - 0x80) * 4);
             v20.vy = -0x3000 - (RND() >> 8) * 3;
             v20.vz = o->unk2C - (RND() >> 8);
-            func_8006D5A8(&v20);
+            Effect_SpawnSmoke_8006D5A8(&v20);
             Effect_Spawn_80069918(7, &v20);
             if ((D_80144BE8.unk10 & 7) == 0) {
                 Effect_Spawn_80069918(0x109, &v20);
@@ -254,7 +254,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
         }
         if (D_80144BE8.unk10 == 0xAA) {
             Sound_PlaySE_800878D0(0xBA);
-            func_8006B450((s16)o->unk24, -0x3100, (s16)o->unk2C);
+            Effect_Explosion_8006B450((s16)o->unk24, -0x3100, (s16)o->unk2C);
         }
         if (D_80144BE8.unk10 == 0xA4) {
             Sound_PlaySE_800878D0(0xBA);
@@ -262,7 +262,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
         }
         if (D_80144BE8.unk10 == 0xA0) {
             Sound_PlaySE_800878D0(0xBA);
-            func_8006B450((s16)o->unk24, -0x3400, (s16)o->unk2C);
+            Effect_Explosion_8006B450((s16)o->unk24, -0x3400, (s16)o->unk2C);
         }
         if (D_80144BE8.unk10 == 0x8C) {
             func_800A3820(&v30, 0, 8);
@@ -296,15 +296,15 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
                 Effect_SpawnFrom_8006974C(0xCD, &v30, D_80143F00, 0);
             }
             SpecterLand_Boss2_SpawnShardBurst_8013D4A4(&v30);
-            func_8006EDD8(&v30, 0, 0x800, 5);
-            func_8006EDD8(&v30, 0, 0x400, 0xC);
-            func_800702E4(&v30, D_801442B4 + 0x54, 3, 0, 0);
+            Effect_SpawnGlow_8006EDD8(&v30, 0, 0x800, 5);
+            Effect_SpawnGlow_8006EDD8(&v30, 0, 0x400, 0xC);
+            Effect_SpawnRings_800702E4(&v30, D_801442B4 + 0x54, 3, 0, 0);
             v30.vy = -0x3040;
-            func_800702E4(&v30, D_801442B4, 1, 6, 0);
+            Effect_SpawnRings_800702E4(&v30, D_801442B4, 1, 6, 0);
             v30.vy = -0x31A4;
-            func_800702E4(&v30, D_801442B4, 1, 0xD, 0);
+            Effect_SpawnRings_800702E4(&v30, D_801442B4, 1, 0xD, 0);
             v30.vy = -0x3320;
-            func_800702E4(&v30, D_801442B4, 1, 0x16, 0);
+            Effect_SpawnRings_800702E4(&v30, D_801442B4, 1, 0x16, 0);
             Sound_PlaySE_800878D0(0x6C);
             Sound_PlaySE_800878D0(0x82);
             Sound_PlaySE_800878D0(0xBA);
@@ -361,7 +361,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
                 D_80144BE8.unkC = 7;
                 SpecterLand_Boss2_SetAnim_801406F8(8);
                 Effect_Spawn_80069918(0x105, &v20);
-                func_8006EDD8(&v20, 0, 0x300, 0);
+                Effect_SpawnGlow_8006EDD8(&v20, 0, 0x300, 0);
                 SpecterLand_Boss2_SpawnShardBurst_8013D4A4(&v20);
                 Camera_Shake_80048A20(1);
                 func_800A3820(&v30, 0, 8);
@@ -369,7 +369,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
                 v30.vy = D_800EC2A0_player.posY - v20.vy;
                 v30.vz = D_800EC2A0_player.posZ - v20.vz;
                 v28 = v30;
-                func_800702E4(&v20, D_80144014, 1, 0, &v28);
+                Effect_SpawnRings_800702E4(&v20, D_80144014, 1, 0, &v28);
                 Sound_PlaySE_800878D0(0x6C);
                 Sound_PlaySE_800878D0(0x82);
                 SpecterLand_Boss2_SetPaletteFlash_80140630(0x32);

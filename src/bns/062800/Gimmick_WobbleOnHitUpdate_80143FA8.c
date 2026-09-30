@@ -18,7 +18,7 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Camera_Shake_80048A20(s32);
-extern void func_80052D0C(s32);
+extern void Zako_TriggerGenerator_80052D0C(s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 func_8002FB70(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
@@ -39,7 +39,7 @@ s32 Gimmick_WobbleOnHitUpdate_80143FA8(Actor *arg0) {
             arg0->state = 1;
             arg0->timer = arg0->unkA;
             Camera_Shake_80048A20(0);
-            func_80052D0C(1);
+            Zako_TriggerGenerator_80052D0C(1);
             Sound_PlaySEAt_80087AF8(0xAF, ent);
         }
         break;

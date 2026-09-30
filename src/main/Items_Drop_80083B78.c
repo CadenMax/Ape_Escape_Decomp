@@ -9,8 +9,8 @@ extern u8 D_800BF3B8;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern s32 Stage_IsTimed_80097758(void);
-extern s32 func_8008380C(void);
-extern s32 func_80083860(void);
+extern s32 Items_RollAmmoDrop_8008380C(void);
+extern s32 Items_RollLifeDrop_80083860(void);
 extern void Items_Spawn_80083914(s32, void *, s32, s32);
 
 void Items_Drop_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
@@ -55,9 +55,9 @@ void Items_Drop_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
             }
         }
         if (kind == 7) {
-            kind = func_8008380C();
+            kind = Items_RollAmmoDrop_8008380C();
         } else if (kind == 2) {
-            kind = func_80083860();
+            kind = Items_RollLifeDrop_80083860();
         } else if (kind == 3) {
             count = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 1) + 2;
         }

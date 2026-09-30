@@ -8,8 +8,8 @@ typedef struct Unk800B99C0 {
 extern Unk800B99C0 D_800B99C0_effects[100];
 extern s8 D_800BAE10;
 
-extern void func_8006AA10(void);
-extern void func_8006B83C(void);
+extern void Effects_ClearPools_8006AA10(void);
+extern void Player_ResetEffects_8006B83C(void);
 
 void Effects_Init_80069560(void) {
     s32 i;
@@ -23,6 +23,6 @@ void Effects_Init_80069560(void) {
         p++;
     } while (i >= 0);
     D_800BAE10 = 0;
-    func_8006AA10();
-    func_8006B83C();
+    Effects_ClearPools_8006AA10();
+    Player_ResetEffects_8006B83C();
 }

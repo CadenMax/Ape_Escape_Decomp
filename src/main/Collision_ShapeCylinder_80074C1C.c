@@ -31,11 +31,11 @@ extern s16 D_800B21AC;
 extern s16 D_800EC2F8;
 
 extern s32 func_800303E0(s32);
-extern s32 func_800504B0(s32, s32, s32, s32);
+extern s32 Collision_OverlapsHeight_800504B0(s32, s32, s32, s32);
 extern s32 Collision_InsideBoxXZ_80073BC4(StructB *, StructA *);
-extern s32 func_8004FF40(StructA *, StructB *);
+extern s32 Ground_HalfPlaneGate_8004FF40(StructA *, StructB *);
 extern void Player_SetClimb_80066E88(s32, s32, s32, s32, s32, s32);
-extern s32 func_80076B28(StructA *, StructC *, s32 *);
+extern s32 Collision_ShapeCurvedRamp_80076B28(StructA *, StructC *, s32 *);
 extern s32 Collision_ShapeLyingCylinder_80075690(StructA *, StructC *, s32 *);
 extern s32 func_80075AA0(StructA *, StructC *, s32 *);
 extern s32 Collision_ShapeSegment_80076EE0(StructA *, StructC *, s32 *);
@@ -79,7 +79,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *arg0, StructC *arg1, s32 *arg2) {
             return 0;
         }
         if ((u32)((arg1->unk4 & 0xFF) - 0x4E) < 4) {
-            if (func_8004FF40(arg0, D_800B2194) == 0) {
+            if (Ground_HalfPlaneGate_8004FF40(arg0, D_800B2194) == 0) {
                 return 0;
             }
         }
@@ -109,7 +109,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *arg0, StructC *arg1, s32 *arg2) {
         if (!(dist < r + arg0->unk6)) {
             return 0;
         }
-        if (func_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
+        if (Collision_OverlapsHeight_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
             break;
         }
         if (D_800B21AC == 1) {
@@ -136,7 +136,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *arg0, StructC *arg1, s32 *arg2) {
     case 0x47:
     case 0x48:
     case 0x49:
-        return func_80076B28(arg0, arg1, arg2);
+        return Collision_ShapeCurvedRamp_80076B28(arg0, arg1, arg2);
     case 0x24:
     case 0x25:
         w = arg0->unk6 + arg1->unk0;
@@ -174,7 +174,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *arg0, StructC *arg1, s32 *arg2) {
         if (!(dist < r + arg0->unk6)) {
             return 0;
         }
-        if (func_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
+        if (Collision_OverlapsHeight_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
             return 0;
         }
         l = r + arg0->unk6;

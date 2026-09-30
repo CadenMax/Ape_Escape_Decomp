@@ -13,7 +13,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void Monkey_RestartAnim_800331D0();
 extern int Monkey_AnimId_80032EA4(void);
-extern void func_80038F20(void);
+extern void Monkey_SpawnFootEffect_80038F20(void);
 extern s32 func_800303E0(s32 a);
 
 void Monkey_StartJumpUp_80036A54(void) {
@@ -37,5 +37,5 @@ void Monkey_StartJumpUp_80036A54(void) {
     D_800B4DC8_curMonkey->moveLen = temp / 10;
     D_800B4DC8_curMonkey->jumpVel.vy = D_800B4DC8_curMonkey->moveLen * 4;
     Monkey_QueueVoice_80033764(0x47, 3);
-    func_80038F20();
+    Monkey_SpawnFootEffect_80038F20();
 }

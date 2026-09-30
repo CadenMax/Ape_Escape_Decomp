@@ -4,7 +4,7 @@
 extern Monkey *D_800B4DC8_curMonkey;
 
 extern void Monkey_FaceDest_80034854(void);
-extern s32 func_80033C20(void);
+extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Monkey_NodePos_80034F18(s32, VECTOR *);
 extern s32 Vec_DotXZL_80034960(VECTOR *, VECTOR *);
 extern void func_800301D0(VECTOR *, VECTOR *);
@@ -40,7 +40,7 @@ void Monkey_PlanTurn_8003C224(void) {
     }
     save = D_800B4DC8_curMonkey->dir;
     Monkey_FaceDest_80034854();
-    if (func_80033C20() != 0) {
+    if (Monkey_IsSwimming_80033C20() != 0) {
         D_800B4DC8_curMonkey->turnFrom.vx = save.vx;
         D_800B4DC8_curMonkey->turnFrom.vy = save.vy;
         D_800B4DC8_curMonkey->turnFrom.vz = save.vz;

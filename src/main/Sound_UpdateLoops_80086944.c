@@ -39,7 +39,7 @@ extern s32 Sound_CalcLoopVolume_80087FB8(Unk800BF430 *, s16 *);
 extern s16 Sound_PlayLooped_800879B8(s32, s16);
 extern void Sound_StopSE_80088144(s16, s16);
 extern void Snd_SetSEVolScale_800A3650(s16, s16, s16);
-extern void func_8008772C(void);
+extern void Sound_UpdateBGMLayers_8008772C(void);
 
 s32 Sound_UpdateLoops_80086944(void) {
     s16 sp10[2];
@@ -168,6 +168,6 @@ s32 Sound_UpdateLoops_80086944(void) {
         }
         Snd_SetSEVolScale_800A3650(D_800BF430[i].unk2, sp10[0], sp10[1]);
     }
-    func_8008772C();
+    Sound_UpdateBGMLayers_8008772C();
     return 0;
 }

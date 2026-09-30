@@ -30,7 +30,7 @@ extern u8 D_801403F4;
 
 extern void func_80030200(Vec3s *, Vec3s *);
 extern void Effect_Spawn_80069918(s32, Vec3s *, s32, s32);
-extern void func_800702E4(Vec3s *, u8 *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(Vec3s *, u8 *, s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void SpecterLand_Boss1_RumbleStrong_8013D000(void);
@@ -64,7 +64,7 @@ void SpecterLand_Boss1_KnockbackPlayer_8013F694(Unk8013F694_Obj *arg0, s32 arg1)
         sp18.x = arg0->unk24;
         sp18.y = D_800EC2A0_player.posY;
         sp18.z = arg0->unk2C;
-        func_800702E4(&sp18, &D_801403F4, 1, 0, 0);
+        Effect_SpawnRings_800702E4(&sp18, &D_801403F4, 1, 0, 0);
         Camera_Shake_80048A20(0);
         Sound_PlaySE_800878D0(0x82);
         Sound_PlaySE_800878D0(0x4B);

@@ -10,7 +10,7 @@ typedef struct {
 extern void func_800A3820(void *, s32, s32);
 extern void SpecterLand_AddDebris_8013D028(Struct8013D6B8 *, s32);
 extern void Effect_Spawn_80069918(s32, Struct8013D6B8 *);
-extern void func_8006EDD8(Struct8013D6B8 *, s32, s32, s32);
+extern void Effect_SpawnGlow_8006EDD8(Struct8013D6B8 *, s32, s32, s32);
 
 // // Main's type 0x3A handler calls this address in room 0x52 only. bns.0B9000 (room 0x51) has the same function at the same address, and bns.0AB000 has it at 0x80141418.
 void ZakoAI_Type3A_DefeatBurst_8013D6B8(s16 arg0, s32 arg1, s16 arg2) {
@@ -22,5 +22,5 @@ void ZakoAI_Type3A_DefeatBurst_8013D6B8(s16 arg0, s32 arg1, s16 arg2) {
     sp10.unk4 = arg2;
     SpecterLand_AddDebris_8013D028(&sp10, 0x10);
     Effect_Spawn_80069918(0x112, &sp10);
-    func_8006EDD8(&sp10, 5, 0x80, 0);
+    Effect_SpawnGlow_8006EDD8(&sp10, 5, 0x80, 0);
 }

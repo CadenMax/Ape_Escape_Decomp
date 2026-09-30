@@ -10,7 +10,7 @@ extern u16 D_800AE9D0;
 extern u8 D_80141B00[];
 
 extern s16 Ground_GetHeight_80043420(s16, s16, s16);
-extern void func_800702E4(Vec3s *, void *, int, int, int);
+extern void Effect_SpawnRings_800702E4(Vec3s *, void *, int, int, int);
 extern void Effect_Spawn_80069918(int, Vec3s *);
 
 void ZakoAI_Type3D_EmergeDust_8013D3BC(s16 x, s16 y, s16 z) {
@@ -22,7 +22,7 @@ void ZakoAI_Type3D_EmergeDust_8013D3BC(s16 x, s16 y, s16 z) {
     pos.x = x;
     pos.y = by;
     pos.z = z;
-    func_800702E4(&pos, D_80141B00, 1, 4, 0);
+    Effect_SpawnRings_800702E4(&pos, D_80141B00, 1, 4, 0);
     for (i = 0x18; i >= 0; i--) {
         D_800AE9D0 = (D_800AE9D0 * 5) + 1;
         pos.x = x + (((D_800AE9D0 >> 8) - 0x80) * 2);

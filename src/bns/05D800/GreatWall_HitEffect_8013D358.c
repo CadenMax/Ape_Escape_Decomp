@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern u8 D_80141B54[];
-extern void func_800702E4(s16 *, u8 *, s32, s32, s16 *);
+extern void Effect_SpawnRings_800702E4(s16 *, u8 *, s32, s32, s16 *);
 extern void Effect_Spawn_80069918(s32, s16 *);
 
 // Also called by main Gimmick_Signal_8005B8A0 (cmd 2) when the room is 0x29.
@@ -15,6 +15,6 @@ void GreatWall_HitEffect_8013D358(s16 arg0, s32 arg1, s16 arg2) {
     sp18[2] = arg2;
     sp20[0] = 0;
     sp20[1] = 0;
-    func_800702E4(sp18, D_80141B54, 1, 4, sp20);
+    Effect_SpawnRings_800702E4(sp18, D_80141B54, 1, 4, sp20);
     Effect_Spawn_80069918(0x112, sp18);
 }

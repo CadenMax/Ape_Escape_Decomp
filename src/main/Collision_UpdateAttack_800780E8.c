@@ -48,7 +48,7 @@ extern s32 Collision_GetCenter_80077C88(s16, Obj *, s16 *);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s32 func_80098400(void);
 extern s32 Collision_QuerySurface_80078CFC(s32, s32 *, s16 *);
-extern s32 func_80078868(s16, s16);
+extern s32 Collision_HitSurfaceSE_80078868(s16, s16);
 extern void Sound_PlaySEAt_80087AF8(s32, SVECTOR *);
 
 extern int abs(int);
@@ -204,7 +204,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, Node *self) {
                 self->unk4->unk2C = 0xA0000000;
             }
             if (hit != 0) {
-                k = func_80078868(kind, r);
+                k = Collision_HitSurfaceSE_80078868(kind, r);
                 if (k != 0x29) {
                     Sound_PlaySEAt_80087AF8(k, &sv);
                 }

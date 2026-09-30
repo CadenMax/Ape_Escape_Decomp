@@ -61,7 +61,7 @@ extern s32 D_800A5040;
 
 extern void Zako_ClearFrameHooks_80057578(void);
 extern void Zako_InitDebugMenu_8005880C(void);
-extern s32 func_800505A0(s32);
+extern s32 Zako_IsNotPlacedType_800505A0(s32);
 extern void Zako_Spawn_800508D8(Zako *, Entry *, s32);
 extern void Zako_ClearRoomKills_800509C4(void);
 extern s32 Level_FirstRoom_8009772C(s32);
@@ -123,7 +123,7 @@ void Zako_InitRoom_800505E8(void) {
     *(u8 *)hdr = 0x78;
     o2 = D_800E6A20_zako;
     for (i = 0; i < D_800E7890_zakoCtl.unkC; i++) {
-        if (e[i].unk0 < 0xB7 && func_800505A0(e[i].unk0) == 0) {
+        if (e[i].unk0 < 0xB7 && Zako_IsNotPlacedType_800505A0(e[i].unk0) == 0) {
             Zako_Spawn_800508D8(o2, &e[i], i);
             o2++;
             D_800E7890_zakoCtl.unk10++;

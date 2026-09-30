@@ -24,7 +24,7 @@ extern s32 D_80140BC0;
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Collision_Set_80071EA4(s32, Thing *, Zako *);
 extern void Target_Add_8007CDE8(Thing2 *);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
@@ -42,8 +42,8 @@ void ZakoAI_Type07_Init_8013DA40(Zako *arg0) {
     arg0->anim = 0;
     arg0->animFrame = *arg0->animTable;
     arg0->flags.w |= 0x2000;
-    arg0->attach0 = func_80057160(arg0, 3, 0x2A);
-    arg0->attach1 = func_80057160(arg0, 3, 0x2D);
+    arg0->attach0 = Zako_AllocAttachPoint_80057160(arg0, 3, 0x2A);
+    arg0->attach1 = Zako_AllocAttachPoint_80057160(arg0, 3, 0x2D);
     arg0->flags.w = (arg0->flags.w & 0xFF3FFFFF) | 0x400000;
     arg0->unkBE = arg0->posY;
     D_80140B80.unk20 = 0x96;

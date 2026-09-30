@@ -20,7 +20,7 @@ extern Struct16 D_800F46F0[];
 extern Struct4Ptr D_800F4EA0[];
 extern s16 D_800F4E84;
 
-extern void func_80032AFC(s32);
+extern void Player_SetIdleAnim_80032AFC(s32);
 extern void Model_BindWide_80015B50(Player *, void *);
 extern void Model_BindRigid_80015D30(void *, void *);
 extern void TimeNet_InitModel_80099090(void *);
@@ -48,7 +48,7 @@ s32 Player_Init_8003274C(void) {
         i++;
     } while (i < 10);
 
-    func_80032AFC(0);
+    Player_SetIdleAnim_80032AFC(0);
 
     D_800EC410.unk8246 = 6;
     D_800EC2A0_player.animData = D_800EC410.playerAnim;

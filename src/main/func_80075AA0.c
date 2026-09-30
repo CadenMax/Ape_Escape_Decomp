@@ -17,7 +17,7 @@ typedef struct StructC {
 } StructC;
 
 extern s32 *D_800B2194;
-extern void func_800500F8(s16 arg0, s16 *arg1, s32 *arg2, s32 *arg3);
+extern void Ground_LyingTubeHeight_800500F8(s16 arg0, s16 *arg1, s32 *arg2, s32 *arg3);
 extern s32 func_800303E0(s32 arg0);
 extern s32 Collision_ShapeLyingCylinder_80075690(s16 *arg0, StructC *arg1, s32 *arg2);
 extern int abs(int);
@@ -39,11 +39,11 @@ s32 func_80075AA0(StructA *arg0, StructC *arg1, s32 *arg2) {
     d[0] = D_800B2194[0] - arg0->unk0;
     d[1] = D_800B2194[1] - arg1->unk8 - arg0->unk2;
     d[2] = D_800B2194[2] - arg0->unk4;
-    func_800500F8(type, &arg0->unk6, d, r1);
+    Ground_LyingTubeHeight_800500F8(type, &arg0->unk6, d, r1);
     d[0] = D_800B2194[0] - arg0->unk0;
     d[1] = D_800B2194[1] - arg0->unk2;
     d[2] = D_800B2194[2] - arg0->unk4;
-    func_800500F8(type, &arg0->unk6, d, r0);
+    Ground_LyingTubeHeight_800500F8(type, &arg0->unk6, d, r0);
     if (type == 0x53) {
         d[0] = D_800B2194[0] - arg0->unk0;
         d[1] = D_800B2194[1] - arg1->unk8 - arg0->unk2;

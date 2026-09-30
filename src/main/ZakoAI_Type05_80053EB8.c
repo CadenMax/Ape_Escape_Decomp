@@ -10,23 +10,23 @@ extern u16 D_800AE9D0;
 
 extern void ZakoAI_Type05Init_80053E1C(Zako *);
 extern void func_80058154(Zako *, s32);
-extern s32 func_80053C34(Zako *);
+extern s32 ZakoAI_Type05_CheckHit_80053C34(Zako *);
 extern s32 Zako_MoveToPoint_80055738(Zako *, s32, s32, s32, s32);
 extern void Zako_WalkSnap_80055480(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern s32 func_80053D08(Zako *, s32);
-extern void func_80053CD4(Zako *);
+extern s32 ZakoAI_Type05_SpotPlayer_80053D08(Zako *, s32);
+extern void ZakoAI_Type05_EnterCharge_80053CD4(Zako *);
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
-extern void func_80053A8C(Zako *);
+extern void ZakoAI_Type05_Accelerate_80053A8C(Zako *);
 extern void Zako_SetVelTowardPlayer_80053B64(Zako *, s32);
-extern void func_80053A3C(Zako *, s32);
-extern void func_800539D4(Zako *);
+extern void ZakoAI_Type05_Spin_80053A3C(Zako *, s32);
+extern void ZakoAI_Type05_ChargeSE_800539D4(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
-extern void func_80053E04(Zako *);
+extern void ZakoAI_Type05_EnterSpinDown_80053E04(Zako *);
 extern s16 Zako_WalkOnGround_80056364(Zako *, s32);
-extern void func_80053AE0(Zako *);
-extern void func_80053BF8(Zako *);
+extern void ZakoAI_Type05_UpdateHitSphere_80053AE0(Zako *);
+extern void ZakoAI_Type05_EnterReturnHome_80053BF8(Zako *);
 
 void ZakoAI_Type05_80053EB8(Zako *o) {
     u16 r;
@@ -37,7 +37,7 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
         o->flags.w |= 8;
     }
     func_80058154(o, o->radius);
-    if (func_80053C34(o) != 0)
+    if (ZakoAI_Type05_CheckHit_80053C34(o) != 0)
         return;
     switch (o->state) {
     case 1:
@@ -62,7 +62,7 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
             Obj_Countdown_800558AC(o, r >> 8);
             break;
         }
-        if (func_80053D08(o, 1) != 0)
+        if (ZakoAI_Type05_SpotPlayer_80053D08(o, 1) != 0)
             break;
         if (o->unk8F == 0) {
             o->animFrame = ((Anim *)o->animTable)[o->anim].unk0;
@@ -77,23 +77,23 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
         break;
     case 2:
         if (o->animFrame >= ((Anim *)o->animTable)[o->anim].unk2)
-            func_80053CD4(o);
+            ZakoAI_Type05_EnterCharge_80053CD4(o);
         break;
     case 3:
         Zako_SpawnEffect_80057524(o, 4, 0, 0, 0);
-        func_80053A8C(o);
+        ZakoAI_Type05_Accelerate_80053A8C(o);
         Zako_SetVelTowardPlayer_80053B64(o, o->unkA8 >> 3);
-        func_80053A3C(o, 1);
-        func_800539D4(o);
+        ZakoAI_Type05_Spin_80053A3C(o, 1);
+        ZakoAI_Type05_ChargeSE_800539D4(o);
         Zako_ClampAnimFrame_800570F4(o, ((Anim *)o->animTable)[o->anim].unk2);
         if (Zako_IsOutsideArea_80055390(o, 0x32) != 0)
-            func_80053E04(o);
+            ZakoAI_Type05_EnterSpinDown_80053E04(o);
         else if (Zako_WalkOnGround_80056364(o, 0x40) == 0)
             o->unkA8 *= -1;
-        func_80053AE0(o);
+        ZakoAI_Type05_UpdateHitSphere_80053AE0(o);
         break;
     case 8:
-        func_80053A3C(o, 0);
+        ZakoAI_Type05_Spin_80053A3C(o, 0);
         if (o->turnStep == 0) {
             o->state = 6;
             o->anim = 2;
@@ -103,7 +103,7 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
     case 6:
         o->animFrame -= 2;
         if (((Anim *)o->animTable)[o->anim].unk0 >= o->animFrame)
-            func_80053BF8(o);
+            ZakoAI_Type05_EnterReturnHome_80053BF8(o);
         break;
     }
 }

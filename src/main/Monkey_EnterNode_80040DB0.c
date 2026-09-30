@@ -12,9 +12,9 @@ extern UnkB4DC0 *D_800B4DC0;
 extern Monkey *D_800B4DC8_curMonkey;
 
 extern void Monkey_QueueVoice_80033764(s32, s32);
-extern void func_80052CC0(s16, s32);
+extern void Zako_SignalBySpawn_80052CC0(s16, s32);
 extern void Gimmick_Signal_8005B8A0(s32, s16, s32);
-extern void func_80034B94(s16, s16 *, s16 *, s16 *);
+extern void Monkey_NodeAttachment_80034B94(s16, s16 *, s16 *, s16 *);
 extern void Monkey_SetAction_80033240(s32);
 extern void Monkey_StartNodeAnim_80035938(s16);
 extern s32 func_80033A0C(void);
@@ -52,7 +52,7 @@ s32 Monkey_EnterNode_80040DB0(s16 arg0) {
         Monkey_QueueVoice_80033764(0x27, 0);
     }
     if (D_800B4DC0[(s16)arg0].unk0 & 0x4000) {
-        func_80052CC0(D_800B4DC0[(s16)arg0].unk10, 1);
+        Zako_SignalBySpawn_80052CC0(D_800B4DC0[(s16)arg0].unk10, 1);
     }
     if (D_800B4DC0[(s16)arg0].unk0 & 0x800) {
         Gimmick_Signal_8005B8A0(0, D_800B4DC0[(s16)arg0].unk10, 0);
@@ -64,7 +64,7 @@ s32 Monkey_EnterNode_80040DB0(s16 arg0) {
         Gimmick_Signal_8005B8A0(2, D_800B4DC0[(s16)arg0].unk10, 0);
     }
     if (D_800B4DC0[(s16)arg0].unk0 & 0x400) {
-        func_80034B94(arg0, &sp10, &sp12, &sp14);
+        Monkey_NodeAttachment_80034B94(arg0, &sp10, &sp12, &sp14);
         Monkey_SetAction_80033240(0x29);
         ret = 1;
     }

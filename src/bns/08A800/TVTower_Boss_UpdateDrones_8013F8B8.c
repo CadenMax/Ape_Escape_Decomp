@@ -69,7 +69,7 @@ extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void TVTower_AddAttackShapeFlat_8013D500(u8 *, Obj *, s32, s16);
 extern void func_800A3820(void *, s32, s32);
-extern void func_8006D5A8(SVECTOR *);
+extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
 extern s32 TVTower_DrawActorModel_8013E9C8(Obj *, VECTOR *, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 
@@ -246,7 +246,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
             r2.vz = o->pos.vz + t;
             r = r2;
             Effect_Spawn_80069918(7, &r);
-            func_8006D5A8(&r);
+            Effect_SpawnSmoke_8006D5A8(&r);
         }
         {
             Range *a = o->anim;

@@ -16,7 +16,7 @@ extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
-extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type2F_PlaySENearSpike_8013FC44(Zako *, s32);
 
@@ -56,8 +56,8 @@ void ZakoAI_Type2F_Update_8013FC98(Zako *arg0) {
             v.vx = arg0->posX;
             v.vy = t;
             v.vz = arg0->posZ;
-            func_800702E4(&v, D_80140F10, 1, 0, 0);
-            func_800702E4(&v, D_800B1FFC, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&v, D_80140F10, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&v, D_800B1FFC, 1, 0, 0);
             for (i = 0; i < 16; i++) {
                 Effect_SpawnFrom_8006974C(0xCA, &v, D_80141058, 0);
             }

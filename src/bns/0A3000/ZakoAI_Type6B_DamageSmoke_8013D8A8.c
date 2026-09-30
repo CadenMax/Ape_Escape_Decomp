@@ -4,7 +4,7 @@
 extern unsigned short D_800AE9D0, D_800AE9D2;
 extern int func_8002FC40(int);
 extern int func_8002FB70(int);
-extern void func_8006D5A8(SVECTOR *);
+extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
 
 void ZakoAI_Type6B_DamageSmoke_8013D8A8(Zako *actor)
 {
@@ -14,5 +14,5 @@ void ZakoAI_Type6B_DamageSmoke_8013D8A8(Zako *actor)
     position.vx = actor->posX + ((func_8002FC40(angle) * 256) >> 12);
     position.vy = actor->posY - ((D_800AE9D2 = D_800AE9D2 * 5 + 1) >> 9) - 200;
     position.vz = actor->posZ + ((func_8002FB70(angle) * 256) >> 12);
-    func_8006D5A8(&position);
+    Effect_SpawnSmoke_8006D5A8(&position);
 }

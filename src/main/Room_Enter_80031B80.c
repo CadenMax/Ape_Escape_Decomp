@@ -69,17 +69,17 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8007B018(void);
 extern void Vram_MoveList_80069148(void *);
 extern void Ground_SetData_800433A0(void *);
-extern void func_80071600(void);
+extern void MessageObj_ClearAll_80071600(void);
 extern void Cutscene_SetRoomData_8009B8A8(void *);
 extern void StageObj_Init_8009B4AC(void *, s32);
-extern void func_8007169C(void *);
-extern void func_800716F4(void *);
-extern void func_8009B8C4(void *);
-extern void func_8009B8D0(void *);
-extern s32 func_80086FD8(s32, s32);
+extern void MessageObj_BindModel_8007169C(void *);
+extern void MessageObj_BindType2Model_800716F4(void *);
+extern void Cutscene_SetRoomData49_8009B8C4(void *);
+extern void Cutscene_SetRoomData50_8009B8D0(void *);
+extern s32 Sound_RoomSwapsBGM_80086FD8(s32, s32);
 extern void Sound_OpenBGM_80087460(void);
 extern void Sound_StartBGM_80087534(void);
-extern void func_80032418(void);
+extern void Room_ApplyFog_80032418(void);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Sound_StartRoomLoops_80086618(void);
 extern void Room_SetupModels_8003246C(void);
@@ -103,7 +103,7 @@ extern void Gimmicks_StartRoom_8005B558(void);
 extern void StageActor_Init_8005ABB0(void);
 extern void Items_SpawnRoom_80083540(void);
 extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
-extern void func_8005E81C(Word8 *, s32, u32);
+extern void Room_BuildFadeTextures_8005E81C(Word8 *, s32, u32);
 extern void RCCar_Remove_8009954C(void);
 
 // Sets up room `level` (a room id) at entrance `arg1`: records its kind
@@ -179,7 +179,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     func_8007B018();
     Vram_MoveList_80069148(0);
     Ground_SetData_800433A0(0);
-    func_80071600();
+    MessageObj_ClearAll_80071600();
     Cutscene_SetRoomData_8009B8A8(0);
     for (i = 0; i < 8; i++) {
         t = p->unk34[i].b;
@@ -200,10 +200,10 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
             Vram_MoveList_80069148(a);
             break;
         case 16:
-            func_8007169C(a);
+            MessageObj_BindModel_8007169C(a);
             break;
         case 17:
-            func_800716F4(a);
+            MessageObj_BindType2Model_800716F4(a);
             break;
         case 8:
             Ground_SetData_800433A0(a);
@@ -212,10 +212,10 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
             Cutscene_SetRoomData_8009B8A8(a);
             break;
         case 49:
-            func_8009B8C4(a);
+            Cutscene_SetRoomData49_8009B8C4(a);
             break;
         case 50:
-            func_8009B8D0(a);
+            Cutscene_SetRoomData50_8009B8D0(a);
             break;
         }
     }
@@ -226,7 +226,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     D_800EC410.cameraData = base + tbl[5];
     D_800EC410.soundHeader = base + tbl[9];
     D_800EC410.monkeyData = (s32)(base + tbl[8]);
-    if (func_80086FD8(level, (s16)old) != 0) {
+    if (Sound_RoomSwapsBGM_80086FD8(level, (s16)old) != 0) {
         dst = (u32 *)D_800EC410.bgmSeq;
         src = (s32 *)(base + tbl[0]);
         for (i = 0; i < (u32)(*tbl2 + 3) >> 2; i++) {
@@ -289,7 +289,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     }
     D_800EC060.unk24 = 0xF000;
     D_800EC060.unk2C = D_800EC060.unk28 * 4 + 0x400;
-    func_80032418();
+    Room_ApplyFog_80032418();
     Light_SetMode_80015D78(0, 0, 0, 0);
     Sound_StartRoomLoops_80086618();
     Room_SetupModels_8003246C();
@@ -318,7 +318,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
         d = p->unk24 | (p->unk25 << 8);
         d |= p->unk26 << 16;
         d |= p->unk27 << 24;
-        func_8005E81C(&buf, 0, d);
+        Room_BuildFadeTextures_8005E81C(&buf, 0, d);
     }
     RCCar_Remove_8009954C();
     return 0;

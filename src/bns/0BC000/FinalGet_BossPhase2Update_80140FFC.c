@@ -85,12 +85,12 @@ extern void Collision_GetShape_800721D0(s32);
 extern void Collision_GetType_80072214(s32);
 extern void FinalGet_ChunksBurst_8013D364(SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
-extern void func_8006B450(s32, s32, s32);
+extern void Effect_Explosion_8006B450(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Collision_Remove_80072078(s32 *);
 extern void Collision_Set_80071EA4(s32, s32 *, Obj *);
 extern void FinalGet_RumbleStrong_8013D89C(void);
-extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
+extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void FinalGet_FloorDebrisSpawn_801407E4(SVECTOR *, s32);
 extern void FinalGet_RumbleMid_80140794(void);
 extern void FinalGet_ChunksUpdate_8013D4CC(void);
@@ -298,7 +298,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         if (o->unk92 == 0) {
             FinalGet_ChunksBurst_8013D364(&D_80142318);
             Camera_Shake_80048A20(0);
-            func_8006B450(D_80142318.vx, D_80142318.vy, D_80142318.vz);
+            Effect_Explosion_8006B450(D_80142318.vx, D_80142318.vy, D_80142318.vz);
             FinalGet_SetBossState_8013F398(0x16);
             FinalGet_SetBossAnim_8013F3A4(o, 1);
             o->unk7B = 1;
@@ -323,7 +323,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         } else {
             Effect_Spawn_80069918(0x112, &D_80142318);
             Effect_Spawn_80069918(0x109, &D_80142318);
-            func_8006EDD8(&D_80142318, 1, 0x200, 0);
+            Effect_SpawnGlow_8006EDD8(&D_80142318, 1, 0x200, 0);
             o->unk90 = 0x18;
             o->unk9C = -v10.vx / 32;
             o->unk9E = -v10.vz / 32;

@@ -24,7 +24,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern s32 Monkey_SetAction_80033240(s32 a);
 extern void Sound_PlaySEAt_80087AF8(s32, Vec16_3 *);
-extern void func_8006B42C(Vec16 *arg0);
+extern void Effect_Hit_8006B42C(Vec16 *arg0);
 extern s32 Monkey_IsJumping_80033C54(void);
 
 void Monkey_TakeHit_80035BF0(s16 arg0) {
@@ -56,5 +56,5 @@ void Monkey_TakeHit_80035BF0(s16 arg0) {
     sp18.x = D_800B4DC8_curMonkey->posX;
     sp18.y = D_800B4DC8_curMonkey->posY - 0x80;
     sp18.z = D_800B4DC8_curMonkey->posZ;
-    func_8006B42C(&sp18);
+    Effect_Hit_8006B42C(&sp18);
 }

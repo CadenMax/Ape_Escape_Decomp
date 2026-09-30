@@ -193,7 +193,7 @@ extern void func_80025C80(s32, u8 *);
 extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Mem_Sfree_8008C144(void *);
-extern void func_80032AFC(s32);
+extern void Player_SetIdleAnim_80032AFC(s32);
 extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, void *p);
 extern Unk721D0 *Collision_GetShape_800721D0(s32 arg0);
 extern s32 Game_NoQuitPending_8005DD14(void);
@@ -205,13 +205,13 @@ extern s32 Gadget_SwitchOnPress_800679D4(void);
 extern void Player_UpdateClimb_80067D0C(void);
 extern void Player_UpdateSegment_80068244(void);
 extern void Player_UpdateGrabbed_80068694(void);
-extern void func_80068838(void);
-extern void func_80068B3C(void);
-extern void func_80068B7C(void);
+extern void Player_UpdateIdleAnim_80068838(void);
+extern void Player_UpdateWarpIn_80068B3C(void);
+extern void Player_UpdateWarpOut_80068B7C(void);
 extern void Player_SetState_80064268(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern void func_8006BFE4(void);
+extern void Player_GroundImpact_8006BFE4(void);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Player_Damage_8005E720(s32);
 extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
@@ -221,22 +221,22 @@ extern void Matrix_FromDirXZ_80014824(void *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Player_SwapStateForGadget_80067A7C(void);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void func_8006BF70(void);
-extern void func_80066B3C(s32);
-extern s32 func_800669FC(s32);
+extern void Player_SwimBoostWake_8006BF70(void);
+extern void Player_LimitVelChange_80066B3C(s32);
+extern s32 Player_LimitVelChangeXZ_800669FC(s32);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern void func_8006C348(s32);
+extern void Player_StartHurtEffect_8006C348(s32);
 extern void Camera_ExitLook_80048450(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
-extern void func_800689CC(s32);
+extern void Player_PlaySE_800689CC(s32);
 extern void Gadget_Switch_8007ACC4(s32, s32);
-extern void func_80066900(SVECTOR *);
+extern void Player_StartSlide_80066900(SVECTOR *);
 extern void func_8006B76C(void);
 extern void func_800A3820(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 PlayerCond_EnterWater_80065850(void);
 extern void PlayerAct_ResetAir_80066640(void);
-extern void func_800660F4(void);
+extern void PlayerAct_DeathInWater_800660F4(void);
 extern void Cd_PlayXA_80011F6C(s32);
 extern void Player_CheckTransitions_80064A38(s32);
 extern void Player_HandleContact_80067028(void);
@@ -307,7 +307,7 @@ void Player_Update_800607E0(void) {
             if (D_800EC2A0_player.idleAnimReady) {
                 Mem_Sfree_8008C144((void *)D_800B4E30->unk80);
                 Mem_Sfree_8008C144(D_800B4E30);
-                func_80032AFC(0);
+                Player_SetIdleAnim_80032AFC(0);
             }
         }
     }
@@ -449,13 +449,13 @@ void Player_Update_800607E0(void) {
         Player_UpdateGrabbed_80068694();
         goto L62CC8;
     case 10:
-        func_80068838();
+        Player_UpdateIdleAnim_80068838();
         goto L62CC8;
     case 12:
-        func_80068B3C();
+        Player_UpdateWarpIn_80068B3C();
         return;
     case 13:
-        func_80068B7C();
+        Player_UpdateWarpOut_80068B7C();
         return;
     L610D8:
         D_800EC2A0_player.dir = D_800EC2A0_player.pushDir;
@@ -490,7 +490,7 @@ void Player_Update_800607E0(void) {
         D_800EC2A0_player.moveY = -0x6E;
         D_800EC2A0_player.posY = v;
         Player_SetState_80064268(0x2C);
-        func_8006BFE4();
+        Player_GroundImpact_8006BFE4();
         if (D_800E53E0.state.s.left != 0) {
             goto L61128;
         }
@@ -837,12 +837,12 @@ L613A4:
                         Sound_PlaySE_800878D0(0x3E);
                     }
                     if (t >= 0xB) {
-                        func_8006BF70();
+                        Player_SwimBoostWake_8006BF70();
                     }
                     r->unk14 = t - 1;
                 }
             }
-            func_80066B3C(0x1000);
+            Player_LimitVelChange_80066B3C(0x1000);
             D_800EC2A0_player.animFrame++;
             break;
         case 14:
@@ -854,7 +854,7 @@ L613A4:
         case 15:
             D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * D_800EC0F4_runsp >> 3;
             D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * D_800EC0F4_runsp >> 3;
-            func_800669FC(0x6000);
+            Player_LimitVelChangeXZ_800669FC(0x6000);
             D_800EC2A0_player.animFrame++;
             break;
         case 16:
@@ -891,7 +891,7 @@ L613A4:
                 if (s2 != 0) {
                     if (s2 < 4 && D_800EC2A0_player.state != 0x4D) {
                         Player_SetState_80064268(0x4D);
-                        func_8006C348(s2);
+                        Player_StartHurtEffect_8006C348(s2);
                         Pad_Vibrate_8001418C(1, 0x96, 0xC);
                         D_800EC2A0_player.hazardTimer = 0xF;
                         Player_Damage_8005E720(1);
@@ -916,7 +916,7 @@ L613A4:
                 } else {
                     Player_Damage_8005E720(5);
                     Player_SetState_80064268(0x2D);
-                    func_800689CC(10);
+                    Player_PlaySE_800689CC(10);
                     if (D_800EC2A0_player.heldGadget == 4) {
                         Gadget_Switch_8007ACC4(4, 4);
                     }
@@ -924,9 +924,9 @@ L613A4:
                 }
             } else if (s2 < 8) {
                 if (s2 >= 6) {
-                    func_800669FC(0);
+                    Player_LimitVelChangeXZ_800669FC(0);
                     if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xA0) {
-                        func_80066900(&sv10);
+                        Player_StartSlide_80066900(&sv10);
                     }
                     if (D_800EC2A0_player.moveY < 0) {
                         D_800EC2A0_player.prevVelX = D_800EC2A0_player.velX >> 1;
@@ -934,7 +934,7 @@ L613A4:
                     }
                     D_800EC2A0_player.velX += D_800EC2A0_player.slopeX * 56;
                     D_800EC2A0_player.velZ += D_800EC2A0_player.slopeZ * 56;
-                    func_800669FC(0x4000);
+                    Player_LimitVelChangeXZ_800669FC(0x4000);
                 } else {
                     goto lim_block;
                 }
@@ -943,7 +943,7 @@ L613A4:
                 lim = D_800AF040[s2].unkE;
                 if (!D_800EC2A0_player.unkEE || D_800EC2A0_player.slopeX > lim || D_800EC2A0_player.slopeX < -lim ||
                     D_800EC2A0_player.slopeZ > lim || D_800EC2A0_player.slopeZ < -lim) {
-                    func_800669FC(D_800AF040[s2].unk4);
+                    Player_LimitVelChangeXZ_800669FC(D_800AF040[s2].unk4);
                     D_800EC2A0_player.unkEE = 0;
                     D_800EC2A0_player.velX += D_800EC2A0_player.slopeX * 56;
                     D_800EC2A0_player.velZ += D_800EC2A0_player.slopeZ * 56;
@@ -953,12 +953,12 @@ L613A4:
                     if (t != 0xA0 && t != 0xC0) {
                         lim = D_800AF040[s2].unkA;
                         if (lim < abs(D_800EC2A0_player.slopeX) || lim < abs(D_800EC2A0_player.slopeZ)) {
-                            func_80066900(&sv10);
+                            Player_StartSlide_80066900(&sv10);
                         }
                     }
                 }
                 if (D_800EC2A0_player.unkEE) {
-                    if (func_800669FC(D_800AF040[s2].unk0)) {
+                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040[s2].unk0)) {
                         D_800EC2A0_player.unkEE = 0;
                         if (s2 == 5 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 && (D_800EC410.frame & 0x20)) {
                             Sound_PlaySE_800878D0(0x83);
@@ -970,7 +970,7 @@ L613A4:
                         D_800EC2A0_player.prevVelX = D_800EC2A0_player.velX >> 1;
                         D_800EC2A0_player.prevVelZ = D_800EC2A0_player.velZ >> 1;
                     }
-                    if (func_800669FC(D_800AF040[s2].unk4) == 0) {
+                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040[s2].unk4) == 0) {
                         D_800EC2A0_player.unkEE = 1;
                     }
                 }
@@ -1001,7 +1001,7 @@ L613A4:
             D_800EC2A0_player.surface = s2;
         } else {
             D_800EC2A0_player.surface = -1;
-            func_800669FC(D_800EC2A0_player.state == 0x2B ? 0x3000 : 0x1000);
+            Player_LimitVelChangeXZ_800669FC(D_800EC2A0_player.state == 0x2B ? 0x3000 : 0x1000);
         }
         if (PlayerCond_EnterWater_80065850()) {
             Player_SetState_80064268(0x46);
@@ -1021,7 +1021,7 @@ L613A4:
         }
     } else if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xE0) {
         Player_SetState_80064268(0x22);
-        func_800660F4();
+        PlayerAct_DeathInWater_800660F4();
         Cd_PlayXA_80011F6C((D_800EC410.frame & 1) ? 0xD : 0xF);
     }
     Player_CheckTransitions_80064A38(D_800F4EA8);

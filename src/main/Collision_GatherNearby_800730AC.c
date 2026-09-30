@@ -22,7 +22,7 @@ extern Ent *D_800B2190;
 extern u8 *D_800B21A0;
 extern Game D_800EC410;
 extern Obj *Ground_FindNode_8004F708(Ent *);
-extern void func_8007343C(s32, s32);
+extern void Collision_OffsetProbes_8007343C(s32, s32);
 extern s32 Collision_BoxOutOfRange_80073B00(RoomObj *, Pos *);
 
 s32 Collision_GatherNearby_800730AC(s16 arg0, Pos *arg1) {
@@ -54,16 +54,16 @@ s32 Collision_GatherNearby_800730AC(s16 arg0, Pos *arg1) {
     k = ((((arg1->vx + D_800EC410.gridHalfX) % 512 - 256) >> 31) & 2) | (((arg1->vz + D_800EC410.gridHalfZ) % 512 - 256) < 0);
     switch (k) {
     case 0:
-        func_8007343C(0x200, 0x200);
+        Collision_OffsetProbes_8007343C(0x200, 0x200);
         break;
     case 1:
-        func_8007343C(0x200, -0x200);
+        Collision_OffsetProbes_8007343C(0x200, -0x200);
         break;
     case 2:
-        func_8007343C(-0x200, 0x200);
+        Collision_OffsetProbes_8007343C(-0x200, 0x200);
         break;
     case 3:
-        func_8007343C(-0x200, -0x200);
+        Collision_OffsetProbes_8007343C(-0x200, -0x200);
         break;
     }
     for (i = 7; i >= 0; i--) {

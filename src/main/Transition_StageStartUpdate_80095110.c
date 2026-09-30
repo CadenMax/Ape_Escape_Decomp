@@ -13,7 +13,7 @@ extern void Hud_ShowCookies_8005E45C(s32);
 extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
 extern void Countdown_SetDigit_80098410(s32);
 extern void StageClock_Start_8005DD48(void);
-extern s32 func_80097700(void);
+extern s32 Room_EntryShowsHud_80097700(void);
 extern void Hud_ShowLivesPanel_800956E0(s32, s32);
 extern void Hud_ShowMonkeyPanel_80095324(s32);
 
@@ -58,7 +58,7 @@ s32 Transition_StageStartUpdate_80095110(void) {
         StageClock_Start_8005DD48();
         Game_Transition_8005D130((D_800EC410.exitReason.h & 0x6000) | 3, D_800EC410.room, D_800EC410.entrance);
         Player_SetMode_8007B3D4(0);
-        if (func_80097700() != 0) {
+        if (Room_EntryShowsHud_80097700() != 0) {
             Hud_ShowLivesPanel_800956E0(0, 0);
             Hud_ShowMonkeyPanel_80095324(0);
             Hud_ShowCookies_8005E45C(0);

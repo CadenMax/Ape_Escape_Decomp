@@ -12,7 +12,7 @@ extern Player D_800EC2A0_player;
 extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 extern void func_80058154(Zako *, s16);
 extern s32 ZakoAI_Type10_CheckHit_8013DFF0(Zako *);
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_OrbitHome_80055E8C(Zako *, s32);
 extern void Zako_ReturnToHomeY_80055BBC(Zako *, s32);
 extern void ZakoAI_Type10_KeepAboveGround_8013DDA8(Zako *);
@@ -50,8 +50,8 @@ void ZakoAI_Type10_Update_8013E074(Zako *arg0) {
         arg0->drops = 1;
         arg0->animFrame = ((Entry *)arg0->animTable)->unk0;
         arg0->flags.bits.hasAttach = 1;
-        arg0->attach0 = func_80057160(arg0, 0xA, 0x9C);
-        arg0->attach1 = func_80057160(arg0, 6, 0x70);
+        arg0->attach0 = Zako_AllocAttachPoint_80057160(arg0, 0xA, 0x9C);
+        arg0->attach1 = Zako_AllocAttachPoint_80057160(arg0, 6, 0x70);
         Zako_InitOrbit_80055F3C(arg0, 8);
         arg0->flags.bits.init = 1;
     }

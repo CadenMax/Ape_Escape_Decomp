@@ -14,13 +14,13 @@ extern Game D_800EC410;
 extern void Monkey_RestartAnim_800331D0(void);
 extern u16 Monkey_Rand_80032E50(void);
 extern s32 Monkey_SetAction_80033240(s32 a);
-extern s32 func_80033C20(void);
+extern s32 Monkey_IsSwimming_80033C20(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
 extern s32 func_80033A0C(void);
 extern s32 Monkey_StartEdgeAction_80036CF0(void);
 extern s32 Monkey_IsJumping_80033C54(void);
 extern s32 Monkey_PickAttack_800373AC(void);
-extern void func_80039268(void);
+extern void Monkey_Splash_80039268(void);
 
 void Monkey_DecideAlert_80037570(void) {
     u16 rnd;
@@ -90,7 +90,7 @@ void Monkey_DecideAlert_80037570(void) {
         }
     }
 flagcheck:
-    if (flag != 0 && func_80033C20() == 0) {
-        func_80039268();
+    if (flag != 0 && Monkey_IsSwimming_80033C20() == 0) {
+        Monkey_Splash_80039268();
     }
 }

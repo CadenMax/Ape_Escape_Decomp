@@ -16,7 +16,7 @@ extern s32 Monkey_NodeLink_8003388C(s32, s32);
 extern void Monkey_PushNode_800350A0(s32);
 extern void Monkey_RefreshNodeDest_800355FC(void);
 extern s32 func_800339AC(void);
-extern s32 func_80037D8C(void);
+extern s32 Monkey_RoomConeAngle_80037D8C(void);
 extern void Monkey_UpdateDest_80035494(void);
 extern s32 Monkey_ReachedDest_8003518C(void);
 extern void Monkey_AvoidTargetEdge_80038934(void);
@@ -47,7 +47,7 @@ s32 Monkey_RouteAway_80038ABC(s16 arg0, s16 arg1) {
         goto decide;
     }
     if (func_800339AC() != 0) {
-        lim = func_8002FC40((func_80037D8C() << 12) / 360);
+        lim = func_8002FC40((Monkey_RoomConeAngle_80037D8C() << 12) / 360);
     }
     Monkey_UpdateDest_80035494();
     if (arg0 == 0 && Monkey_ReachedDest_8003518C() == 0) {

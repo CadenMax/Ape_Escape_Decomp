@@ -3,7 +3,7 @@
 
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80056DE4(Zako *, s32, s32, s32);
+extern void Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s32);
 extern s32 Zako_MoveToPoint_80055738(Zako *, s32, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
@@ -18,7 +18,7 @@ void ZakoAI_Type10_Dive_8013F260(Zako *actor) {
         return;
     }
     if (actor->flags.h[1] & 1) {
-        func_80056DE4(actor, 0x53, 0x37, 0);
+        Zako_StepSpeedRamp_80056DE4(actor, 0x53, 0x37, 0);
     }
     if (Zako_MoveToPoint_80055738(actor, actor->unkBC, actor->unkBE, actor->unkC0, (s32)((s16)actor->unkA8) >> 3) != 0) {
         ZakoAI_Type10_StartReturn_8013F0A0(actor);

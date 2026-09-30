@@ -11,7 +11,7 @@ extern void ZakoAI_Type0D_AimAtPlayer_8013D5C8(Zako *);
 extern void ZakoAI_Type0D_CheckAttack_8013D574(Zako *);
 extern void ZakoAI_Type0D_FireShot_8013D444(Zako *);
 extern void ZakoAI_Type0D_MoveShot_8013D374(Zako *);
-extern void func_80054240(Zako *);
+extern void Zako_PlayCycleSE_80054240(Zako *);
 
 // ZAKO type 0x0D (level 27): sits 0xC8 above its spawn, aims at Spike and fires a shot (SE 0x62 windup, SE 0x4D) that lives 0x33 frames.
 void ZakoAI_Type0D_Update_8013D630(Zako *arg0) {
@@ -70,5 +70,5 @@ void ZakoAI_Type0D_Update_8013D630(Zako *arg0) {
         break;
     }
     ZakoAI_Type0D_MoveShot_8013D374(arg0);
-    func_80054240(arg0);
+    Zako_PlayCycleSE_80054240(arg0);
 }

@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_80056DE4(Zako *, s32, s32, s32);
+extern void Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_800A3820(SVECTOR *, s32, s32);
@@ -19,7 +19,7 @@ void ZakoAI_Type09_Knockback_8013DB2C(Zako *p) {
     s32 vz;
     s32 vx;
 
-    func_80056DE4(p, 0, 0, -1);
+    Zako_StepSpeedRamp_80056DE4(p, 0, 0, -1);
     vx = (func_8002FC40(p->orbitAngle) * ((s16)p->unkA8 >> 3)) >> 12;
     vz = (func_8002FB70(p->orbitAngle) * ((s16)p->unkA8 >> 3)) >> 12;
     x = p->posX + vx;

@@ -25,7 +25,7 @@ extern Particle D_80145458[];
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnFrom_8006974C(s32, s16 *, void *, s32);
-extern void func_800702E4(s16 *, void *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(s16 *, void *, s32, s32, s32);
 extern void SpecterLand_Boss2_RumbleStrong_8013D9DC(void);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FCE0(s16 *, MATRIX *);
@@ -57,7 +57,7 @@ void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
             for (j = 0; j < 16; j++) {
                 Effect_SpawnFrom_8006974C(0xCD, p->pos, D_80143F00, 0);
             }
-            func_800702E4(p->pos, D_80144068, 1, 0, 0);
+            Effect_SpawnRings_800702E4(p->pos, D_80144068, 1, 0, 0);
             Sound_PlaySE_800878D0(0xBA);
             SpecterLand_Boss2_RumbleStrong_8013D9DC();
             p->active = 0;

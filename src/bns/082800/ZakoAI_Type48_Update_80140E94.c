@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void func_80058154(Zako *, s16);
-extern s16 func_80056030(Zako *, s32, s32, s32);
+extern s16 Zako_AnimPhaseWave_80056030(Zako *, s32, s32, s32);
 extern void Zako_FollowPath_800585F0(Zako *, s16, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void ZakoAI_Type48_CheckHit_80140DAC(Zako *);
@@ -28,7 +28,7 @@ void ZakoAI_Type48_Update_80140E94(Zako *arg0) {
     }
     func_80058154(arg0, arg0->radius);
     if (arg0->state == 1) {
-        Zako_FollowPath_800585F0(arg0, func_80056030(arg0, 0x12, 2, 0), 0, 0);
+        Zako_FollowPath_800585F0(arg0, Zako_AnimPhaseWave_80056030(arg0, 0x12, 2, 0), 0, 0);
         if (arg0->turnLeft == 0) {
             Obj_ApplyVelocity_80055510(arg0);
         }

@@ -39,7 +39,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type39_StopLoopSE_8013F490(Zako *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
-extern void func_800702E4(Vec3s *, void *, s32, s32, void *);
+extern void Effect_SpawnRings_800702E4(Vec3s *, void *, s32, s32, void *);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void ZakoAI_Type39_SetLoopSE_8013F4D4(Zako *, s32);
 extern void ZakoAI_Type39_SignalFightEnd_8013E7A0();
@@ -124,7 +124,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *arg0) {
             v.x = arg0->posX + arg0->dir.vx / 16;
             v.y = arg0->posY - 0x100;
             v.z = arg0->posZ + arg0->dir.vz / 16;
-            func_800702E4(&v, D_800B1DB0, 1, 0, &arg0->dir.vx);
+            Effect_SpawnRings_800702E4(&v, D_800B1DB0, 1, 0, &arg0->dir.vx);
         } else {
             if (arg0->anim == 1) {
                 ZakoAI_Type39_Dust_8013F450(arg0);
@@ -164,7 +164,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *arg0) {
             v.x = arg0->posX;
             v.y = arg0->posY - 0x20;
             v.z = arg0->posZ;
-            func_800702E4(&v, D_800B1DB0, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&v, D_800B1DB0, 1, 0, 0);
             Sound_PlaySE_800878D0(0x79);
         }
         if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {

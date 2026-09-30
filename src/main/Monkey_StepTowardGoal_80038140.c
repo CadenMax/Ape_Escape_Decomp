@@ -25,12 +25,12 @@ extern Struct800B4DB8 *D_800B4DB8;
 extern s32 func_80033A0C(void);
 extern u16 Monkey_Rand_80032E50(void);
 extern s32 Monkey_NodeLink_8003388C(s16, s16);
-extern s32 func_80032F44(void);
+extern s32 Monkey_IgnoreTargetDir_80032F44(void);
 extern s32 func_800339AC(void);
-extern s32 func_80037D8C(void);
-extern s32 func_80037E0C(void);
+extern s32 Monkey_RoomConeAngle_80037D8C(void);
+extern s32 Monkey_AvoidConeAngle_80037E0C(void);
 extern s32 func_8002FC40(s32);
-extern s32 func_80033C20(void);
+extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Monkey_MarkBlockedLinks_80038074(s16);
 
 s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
@@ -50,16 +50,16 @@ s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
     if (func_80033A0C()) {
         return Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], Monkey_Rand_80032E50() % D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unkB);
     }
-    if (func_80032F44() != 0) {
+    if (Monkey_IgnoreTargetDir_80032F44() != 0) {
         speed = func_8002FC40(0);
     } else if (func_800339AC()) {
-        speed = func_8002FC40(func_80037D8C());
+        speed = func_8002FC40(Monkey_RoomConeAngle_80037D8C());
     } else if ((D_800B4DC8_curMonkey->flags.w >> 26) & 1) {
         speed = func_8002FC40(0x38);
     } else {
-        speed = func_8002FC40(func_80037E0C());
+        speed = func_8002FC40(Monkey_AvoidConeAngle_80037E0C());
     }
-    if (func_80033C20()) {
+    if (Monkey_IsSwimming_80033C20()) {
         speed <<= 1;
     }
     vec.vx = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->posX;

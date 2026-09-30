@@ -40,7 +40,7 @@ extern u8 D_80144384[];
 
 extern void SpecterLand_Boss2_SpawnZap_8013E4D0(SVECTOR *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_800702E4(SVECTOR *, void *, s32, s32, void *);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern void SpecterLand_Boss2_SetDroneAnim_8013F75C(Obj *, s32);
@@ -88,7 +88,7 @@ void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
                     Effect_Spawn_80069918(6, &o->cur);
                 }
                 Effect_Spawn_80069918(0x112, &o->cur);
-                func_800702E4(&o->cur, D_80144014, 1, 0, &o->dir);
+                Effect_SpawnRings_800702E4(&o->cur, D_80144014, 1, 0, &o->dir);
                 o->state = 2;
                 o->timer = 0;
                 Sound_PlaySE_800878D0(0x74);

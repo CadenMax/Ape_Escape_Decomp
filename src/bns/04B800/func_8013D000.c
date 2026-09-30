@@ -30,7 +30,7 @@ extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Camera_EaseEye_80047484(MyActor *, s32, s32, s32);
 
-// // Follow-camera hook: eases the camera target 0x190 above Spike and the eye 0x400 above him, behind the aim point (Camera_GetAimPoint_8004B914) rotated by 0x111. Nothing reaches it here: main calls the stage module's func_8013D000 only from Camera_UpdateFollow in rooms 0x48-0x4C (func_8004A960) and from func_8005BC30 in room 0x30.
+// // Follow-camera hook: eases the camera target 0x190 above Spike and the eye 0x400 above him, behind the aim point (Camera_GetAimPoint_8004B914) rotated by 0x111. Nothing reaches it here: main calls the stage module's func_8013D000 only from Camera_UpdateFollow in rooms 0x48-0x4C (Camera_IsSpecterLandRide_8004A960) and from Cutscene_EndRoomFixup_8005BC30 in room 0x30.
 void func_8013D000(MyActor *arg0) {
     UVec *sp = (UVec *)0x1F800000;
     UVec pos;

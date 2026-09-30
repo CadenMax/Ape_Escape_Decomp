@@ -15,7 +15,7 @@ extern void Monkey_RestartAnim_800331D0();
 extern int Monkey_AnimId_80032EA4(void);
 extern void Monkey_RefreshNodeDest_800355FC(void);
 extern void Monkey_SolveJump_800364DC(void);
-extern void func_80038F20(void);
+extern void Monkey_SpawnFootEffect_80038F20(void);
 extern s32 func_80033A0C(void);
 
 s32 Monkey_StartJump_80035A9C(void) {
@@ -30,7 +30,7 @@ s32 Monkey_StartJump_80035A9C(void) {
                           ((UnkEntry *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0) + 1;
     Monkey_RefreshNodeDest_800355FC();
     Monkey_SolveJump_800364DC();
-    func_80038F20();
+    Monkey_SpawnFootEffect_80038F20();
     if (func_80033A0C() != 0) {
         Monkey_QueueVoice_80033764(0xB1, 0);
         Monkey_QueueVoice_80033764(0x11, 0);

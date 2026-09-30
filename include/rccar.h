@@ -3,12 +3,12 @@
 
 // The RC Car (gadget 7): the single object D_800F5AE0_rcCar, 0x7C bytes (the
 // last field used is the u16 at 0x7A; the next symbol, D_800F5B60, starts at
-// +0x80). RCCar_Spawn is func_80099440, RCCar_Update_80099588 drives it,
-// RCCar_Draw_80099BC0 draws it and func_8009954C removes it. The first 0x60
+// +0x80). RCCar_Spawn_80099440 creates it, RCCar_Update_80099588 drives it,
+// RCCar_Draw_80099BC0 draws it and RCCar_Remove_8009954C removes it. The first 0x60
 // bytes are the object header shared with the player (include/player.h) and
 // the monkeys (include/monkey.h); the names there match. Several fields are
 // also reached through absolute aliases, which stay as they are:
-// D_800F5B04 = posX, D_800F5B10 = moveX, D_800F5B18 = moveZ, D_800F5B38 = unk58,
+// D_800F5B04 = posX, D_800F5B10 = moveX, D_800F5B18 = moveZ, D_800F5B38 = floorObj,
 // D_800F5B40 = dir, D_800F5B50 = active. Evidence: docs/rc-car.md.
 typedef struct RCCar {
     s32 model;              // 0x00 model header
@@ -21,7 +21,7 @@ typedef struct RCCar {
     s32 posX;               // 0x24 position (also the start of the collision shape, alias D_800F5B04)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    s32 moveX;              // 0x30 velocity: stick * dir, eased by func_800463C4 (alias D_800F5B10)
+    s32 moveX;              // 0x30 velocity: stick * dir, eased by Math_StepToward_800463C4 (alias D_800F5B10)
     s32 moveY;              // 0x34 +7 per frame (gravity), floored at -0xE
     s32 moveZ;              // 0x38 (alias D_800F5B18)
     SVECTOR prevDir;        // 0x3C facing direction last frame
@@ -41,7 +41,7 @@ typedef struct RCCar {
     SVECTOR up;             // 0x68 up vector: the ground normal (-slopeX, 0x200, -slopeZ) normalised
     s32 active;             // 0x70 1 while the car is out (alias D_800F5B50)
     u16 prevArea;           // 0x74 last frame's area
-    u16 area;               // 0x76 func_80079858(pos); area kind (>> 12) 1 = probably water
+    u16 area;               // 0x76 Room_AreaAt_80079858(pos); area kind (>> 12) 1 = water
     s16 spawnTimer;         // 0x78 10 at spawn; while > 0 the car is not driven and cannot be re-spawned
     u16 areaTimer;          // 0x7A frames in an area of kind 1; the car blows up at 0x1F
 } RCCar;

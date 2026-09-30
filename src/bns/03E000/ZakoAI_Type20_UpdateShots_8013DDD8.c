@@ -17,7 +17,7 @@ typedef struct Particle {
 
 extern Particle D_80141418[];
 
-extern void func_8006D5A8(Particle *);
+extern void Effect_SpawnSmoke_8006D5A8(Particle *);
 extern void ZakoAI_Type20_ShotHitTest_8013DD24(Particle *);
 
 void ZakoAI_Type20_UpdateShots_8013DDD8(void) {
@@ -30,7 +30,7 @@ void ZakoAI_Type20_UpdateShots_8013DDD8(void) {
             p->unk0 = p->unk0 + p->unk8;
             p->unk2 = p->unk2 + p->unkA;
             p->unk4 = p->unk4 + p->unkC;
-            func_8006D5A8(p);
+            Effect_SpawnSmoke_8006D5A8(p);
             ZakoAI_Type20_ShotHitTest_8013DD24(p);
         }
     }

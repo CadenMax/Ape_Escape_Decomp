@@ -19,7 +19,7 @@ extern u8 D_80143718[];
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
-extern void func_8006D5A8(void *);
+extern void Effect_SpawnSmoke_8006D5A8(void *);
 extern void Camera_Shake_80048A20(s32);
 extern void TVTower_AddAttackShape_8013D3EC(Elem *, void *, s32, s32, s32);
 
@@ -54,7 +54,7 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *arg0) {
                 Sound_PlaySE_800878D0(0x94);
             }
             Effect_SpawnFrom_8006974C(0xCF, &p->x, D_80143718, 0);
-            func_8006D5A8(&p->x);
+            Effect_SpawnSmoke_8006D5A8(&p->x);
             break;
         case 2:
             Camera_Shake_80048A20(0);

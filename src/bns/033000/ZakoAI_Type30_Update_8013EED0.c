@@ -10,7 +10,7 @@ extern Zako D_800E6A20_zako[];
 
 extern void ZakoAI_Type30_CopyMountPose_8013EE80(Zako *, Zako *);
 extern void ZakoAI_Type30_DrawMarker_8013EE34(Zako *);
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern s32 Zako_SpawnType_80056BE4(s32, s32, s32);
@@ -26,8 +26,8 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
         e->turnSpeed = 0x5B;
         ZakoAI_Type30_CopyMountPose_8013EE80(e, other);
         e->flags.w |= 0x2000;
-        e->attach0 = func_80057160(e, 0x12, -1);
-        e->attach1 = func_80057160(e, 6, 0x45);
+        e->attach0 = Zako_AllocAttachPoint_80057160(e, 0x12, -1);
+        e->attach1 = Zako_AllocAttachPoint_80057160(e, 6, 0x45);
         e->state = 1;
         e->anim = 4;
         e->animFrame = ((AnimEntry *)e->animTable)[4].unk0;

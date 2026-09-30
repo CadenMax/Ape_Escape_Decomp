@@ -3,7 +3,7 @@
 
 extern s32 D_80141154;
 extern s32 D_80141150;
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 
@@ -22,8 +22,8 @@ void ZakoAI_Type04_Init_8013D95C(Zako *obj) {
     obj->flags.w &= ~0x40;
     D_80141154 = 0;
     obj->flags.w |= 0x2200;
-    obj->attach0 = func_80057160(obj, 0xD, -1);
-    obj->attach1 = func_80057160(obj, 6, 0x3E);
+    obj->attach0 = Zako_AllocAttachPoint_80057160(obj, 0xD, -1);
+    obj->attach1 = Zako_AllocAttachPoint_80057160(obj, 6, 0x3E);
     Zako_WarpToPathPoint_80058658(obj, 0);
     Zako_FacePathPoint_8005868C(obj, 1);
     D_80141150 = 0;

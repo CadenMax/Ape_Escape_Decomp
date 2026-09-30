@@ -37,18 +37,18 @@ extern u8 D_800E69D6;
 extern s16 D_800EC32C;
 extern s16 D_800EC3A0;
 
-extern void func_8004B5B0(s32, s32);
+extern void Camera_CallStageObjHook_8004B5B0(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Gadget_Switch_8007ACC4(s32, s32);
-extern void func_8006BFE4(void);
+extern void Player_GroundImpact_8006BFE4(void);
 extern void Player_SetState_80064268(s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s32 Math_Sqrt_800465A4(s32);
 extern void Camera_EndSlingshotAim_8004B530(void);
-extern void func_80032AFC(s32);
+extern void Player_SetIdleAnim_80032AFC(s32);
 extern void Camera_ExitLook_80048450(void);
-extern void func_8006B450(s16, s16, s16);
+extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern s32 Stage_CaptureGoalMet_80097B40(void);
 extern void Hud_ShowMonkeyPanel_80095324(s32);
@@ -106,12 +106,12 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             c4->moveY = 0;
             c4->moveZ = 0;
             D_800EC410.playerMode = 1;
-            func_8004B5B0(0, 0);
+            Camera_CallStageObjHook_8004B5B0(0, 0);
             if (D_800EC410.room != 0x52) {
                 Sound_PlaySE_800878D0(0xAC);
             }
             Gadget_Switch_8007ACC4(9, c4->heldGadget);
-            func_8006BFE4();
+            Player_GroundImpact_8006BFE4();
             break;
         case 3:
             e5 = D_800B4E84;
@@ -167,7 +167,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             if (D_800E6990_cameraCtl.lookMode == 1) {
                 D_800E6990_cameraCtl.lookMode = 0;
             }
-            func_80032AFC(D_800B4E30->unk80);
+            Player_SetIdleAnim_80032AFC(D_800B4E30->unk80);
             break;
         case 9:
             D_800EC410.playerMode = arg0;
@@ -212,7 +212,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         e16 = D_800B4E84;
         if (e16->hp <= 0) {
             Sound_PlaySE_800878D0(0x79);
-            func_8006B450(e16->rootTrans[0], e16->rootTrans[1], e16->rootTrans[2]);
+            Effect_Explosion_8006B450(e16->rootTrans[0], e16->rootTrans[1], e16->rootTrans[2]);
             D_800B4E90(1);
         } else {
             e16->roomObj->flags &= 0x7FFF;
@@ -288,7 +288,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         Gadget_Switch_8007ACC4(D_800B4E30->unk84, -1);
         Mem_Sfree_8008C144((void *)D_800B4E30->unk80);
         Mem_Sfree_8008C144(D_800B4E30);
-        func_80032AFC(0);
+        Player_SetIdleAnim_80032AFC(0);
         Player_SetState_80064268(0);
         D_800EC32C = 0;
         break;

@@ -68,7 +68,7 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern s32 Gadget_CanUse_8007CAA8(s32);
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8007CD6C(s32);
+extern void Gadget_SetShown_8007CD6C(s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Player_SetState_80064268(s32);
 extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
@@ -179,10 +179,10 @@ void DashHoop_Update_800987C0(void) {
         case 0x31:
         case 0x32:
         case 0x33:
-            func_8007CD6C(0);
+            Gadget_SetShown_8007CD6C(0);
             break;
         default:
-            func_8007CD6C(1);
+            Gadget_SetShown_8007CD6C(1);
             func_80098EAC();
             break;
         }
@@ -223,11 +223,11 @@ void DashHoop_Update_800987C0(void) {
         case 0x31:
         case 0x32:
         case 0x33:
-            func_8007CD6C(0);
+            Gadget_SetShown_8007CD6C(0);
             D_800F51E8 = 0;
             break;
         default:
-            func_8007CD6C(1);
+            Gadget_SetShown_8007CD6C(1);
             func_80098EAC();
             break;
         }

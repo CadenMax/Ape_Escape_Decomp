@@ -33,7 +33,7 @@ extern void func_800286EC(s32);
 extern void StageClock_Start_8005DD48(void);
 extern void Room_RestoreStateOnEnter_800973C0(s32);
 extern void Sound_StopAndUnload_800870A8(s32);
-extern s32 func_80086FD8(s32, s32);
+extern s32 Sound_RoomSwapsBGM_80086FD8(s32, s32);
 extern void Sound_StartBGM_80087534(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Transition_ArrivalInit_80095000(void);
@@ -47,7 +47,7 @@ extern void Level_UpdateClearStatus_80097CDC(void);
 extern void Save_StoreLevelStatus_80096718(s32);
 extern void Load_SeekRoom_800114D8(s32);
 extern void Room_StoreStateOnExit_8009708C(s32);
-extern s32 func_800115F4(s16, s16);
+extern s32 Load_StartsAtFirstFile_800115F4(s16, s16);
 extern void Load_ReadCurrent_80011208(void);
 extern void Gfx_WaitFlip_8005DEBC(void);
 extern void StageClock_AddSeconds_8005DD74(s32);
@@ -114,7 +114,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         if (arg1 == 0x35 || arg1 == 0x18) {
             Sound_StopAndUnload_800870A8(2);
         }
-        if (func_80086FD8(arg1, D_800EC410.room)) {
+        if (Sound_RoomSwapsBGM_80086FD8(arg1, D_800EC410.room)) {
             Sound_StopAndUnload_800870A8(3);
         }
         if ((u32)(arg1 - 0x36) < 2 || arg1 == 0x19 || arg1 == 0x49) {
@@ -213,7 +213,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
     case 6:
         StageClock_Stop_8005DD58();
         Room_StoreStateOnExit_8009708C(arg1);
-        if (func_800115F4(D_800EC410.room, arg1)) {
+        if (Load_StartsAtFirstFile_800115F4(D_800EC410.room, arg1)) {
             Sound_StopAndUnload_800870A8(1);
         }
         Sound_PlaySE_800878D0(0x7B);

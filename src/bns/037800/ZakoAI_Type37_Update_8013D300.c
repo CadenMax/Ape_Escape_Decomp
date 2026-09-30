@@ -12,7 +12,7 @@ extern void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *);
 extern s32 Player_WithinXZ_80057114(s16, s16, s32);
 extern void ZakoAI_Type37_SetAnim_8013D080(Zako *, s32);
 
-// ZAKO type 0x37 (D_800AF430[0x37]): animation-only enemy driven by hits and by monkey signals in unkCF (func_80052CC0).
+// ZAKO type 0x37 (D_800AF430[0x37]): animation-only enemy driven by hits and by monkey signals in unkCF (Zako_SignalBySpawn_80052CC0).
 void ZakoAI_Type37_Update_8013D300(Zako *arg0) {
     u8 t;
 

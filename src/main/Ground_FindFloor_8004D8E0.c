@@ -48,7 +48,7 @@ extern Plat *D_800AF3C8;
 extern s32 (*D_800AF260[])(s32, s16 *, Pos *, s32 *);
 
 extern void func_80071D80(void);
-extern s32 func_80088A94(s16, s16);
+extern s32 RoomObj_QuadrantBit_80088A94(s16, s16);
 extern s32 Ground_RoomObjHeight_8004DF58(RoomObj *, s32, s32, s32);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 
@@ -160,7 +160,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         y = floor;
     }
     bestObj = -1;
-    mask = func_80088A94(x, z);
+    mask = RoomObj_QuadrantBit_80088A94(x, z);
     for (;;) {
         for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
             o = (RoomObj *)(i * 0x38 + (s32)D_800EC410.roomObjs);

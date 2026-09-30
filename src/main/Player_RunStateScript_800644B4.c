@@ -53,7 +53,7 @@ extern s32 (*D_800B035C[])(void);
 extern void (*D_800B048C_playerActions[])(void);
 
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_800689CC(s32);
+extern void Player_PlaySE_800689CC(s32);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void func_800300D0(MATRIX *, void *, void *);
 extern s32 func_8002FB70(s32);
@@ -102,7 +102,7 @@ loop:
                 Sound_PlaySE_800878D0(p[3]);
                 break;
             case 8:
-                func_800689CC(p[3]);
+                Player_PlaySE_800689CC(p[3]);
                 break;
             case 2:
                 o = Collision_AllocShape_80072280();

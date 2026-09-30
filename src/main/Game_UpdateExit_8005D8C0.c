@@ -22,12 +22,12 @@ extern Player D_800EC2A0_player;
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Cd_Manage_800125B8(void);
 extern s32 Room_CheckTriggerZones_80010D80(s32);
-extern s32 func_80010D04(s32);
-extern void func_8007A1AC(void);
+extern s32 Load_RoomStartSector_80010D04(s32);
+extern void Transition_SwapAndWipe_8007A1AC(void);
 extern s32 Load_Poll_800116C0(void);
-extern void func_80095020(void);
+extern void Transition_ArrivalUpdate_80095020(void);
 extern void Transition_StageStartUpdate_80095110(void);
-extern void func_80095544(void);
+extern void Transition_StageClearUpdate_80095544(void);
 extern void Transition_LeaveStageUpdate_800955A4(void);
 extern void Transition_LeaveStageEnd_800956A8(void);
 
@@ -58,7 +58,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
             if (D_800E3950.unk4 < 0) {
                 D_800E3950.unk4 = 0;
                 D_800E3950.unk14 = r;
-                if (D_800E3950.unk10 == func_80010D04(r >> 8))
+                if (D_800E3950.unk10 == Load_RoomStartSector_80010D04(r >> 8))
                     Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
                 else
                     Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
@@ -81,7 +81,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
             break;
         if (D_800E3950.unk68 == D_800E3950.unk18) {
             D_800E3950.unk8 = 0;
-            D_800E3950.unk10 = func_80010D04(r >> 8);
+            D_800E3950.unk10 = Load_RoomStartSector_80010D04(r >> 8);
             Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
         } else {
             D_800E3950.unk4 = 0;
@@ -104,7 +104,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
         break;
     case 6:
         D_800EC410.unk813A++;
-        func_8007A1AC();
+        Transition_SwapAndWipe_8007A1AC();
         switch (D_800E3950.unk8) {
         case 0:
         case 1:
@@ -121,13 +121,13 @@ s32 Game_UpdateExit_8005D8C0(void) {
         }
         break;
     case 24:
-        func_80095020();
+        Transition_ArrivalUpdate_80095020();
         break;
     case 25:
         Transition_StageStartUpdate_80095110();
         break;
     case 18:
-        func_80095544();
+        Transition_StageClearUpdate_80095544();
         break;
     case 19:
         Transition_LeaveStageUpdate_800955A4();

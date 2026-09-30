@@ -11,7 +11,7 @@ extern u16 D_800AE9D0;
 extern u8 D_800B1CB4[];
 
 extern void Camera_Shake_80048A20(s32);
-extern void func_800702E4(Vec3s *, u8 *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(Vec3s *, u8 *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
@@ -23,7 +23,7 @@ void ZakoAI_Type50_Slam_8013EEB8(Zako *obj) {
     sp18.x = (s16)obj->posX;
     sp18.y = (s16)obj->posY;
     sp18.z = (s16)obj->posZ;
-    func_800702E4(&sp18, D_800B1CB4, 1, 4, 0);
+    Effect_SpawnRings_800702E4(&sp18, D_800B1CB4, 1, 4, 0);
     for (i = 0x14; i >= 0; i--) {
         sp18.x = (s16)obj->posX + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) + 0xFF80);
         sp18.y = (s16)obj->posY + ((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 10);

@@ -12,7 +12,7 @@ extern void ZakoAI_Type0D_AimAtPlayer_8014246C(Zako *);
 extern void ZakoAI_Type0D_StartAttack_80142418(Zako *);
 extern void ZakoAI_Type0D_FireShot_801422E8(Zako *);
 extern void ZakoAI_Type0D_MoveShot_80142218(Zako *);
-extern void func_80054240(Zako *);
+extern void Zako_PlayCycleSE_80054240(Zako *);
 
 void ZakoAI_Type0D_Update_801424D4(Zako *arg0) {
     s32 temp_s1;
@@ -70,5 +70,5 @@ void ZakoAI_Type0D_Update_801424D4(Zako *arg0) {
         break;
     }
     ZakoAI_Type0D_MoveShot_80142218(arg0);
-    func_80054240(arg0);
+    Zako_PlayCycleSE_80054240(arg0);
 }

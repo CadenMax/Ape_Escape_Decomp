@@ -53,8 +53,8 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
 extern void Effect_Spawn_80069918(s32, void *);
-extern void func_8006EDD8(void *, s32, s32, s32);
-extern void func_800702E4(void *, void *, s32, s32, s32);
+extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, s32);
 extern void FinalGet_OrbDropItem_8013D914(void *);
 extern void FinalGet_OrbHitSphere_8013D310(Spark *, Obj *, s32, s32);
 extern void func_8006E614(void *, s32, s32, s32);
@@ -141,8 +141,8 @@ void FinalGet_OrbsUpdate_801400F4(void) {
                 p->pos.vy = -0xA20;
                 Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(0x112, &p->pos);
-                func_8006EDD8(&p->pos, 5, 0x12C, 0);
-                func_800702E4(&p->pos, D_801421FC, 1, 0, 0);
+                Effect_SpawnGlow_8006EDD8(&p->pos, 5, 0x12C, 0);
+                Effect_SpawnRings_800702E4(&p->pos, D_801421FC, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x93);
                 if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 7) == 0) {
                     FinalGet_OrbDropItem_8013D914(&p->pos);

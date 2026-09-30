@@ -13,7 +13,7 @@ extern u16 D_800AE9D0;
 
 extern s32 func_8002FC40(s32 angle);
 extern s32 func_8002FB70(s32 angle);
-extern void func_8006D5A8(Pos3 *pos);
+extern void Effect_SpawnSmoke_8006D5A8(Pos3 *pos);
 
 void ZakoAI_Type3F_DamageFire_8013F240(Zako *arg0, s32 arg1) {
     Pos3 sp10;
@@ -30,5 +30,5 @@ void ZakoAI_Type3F_DamageFire_8013F240(Zako *arg0, s32 arg1) {
     D_800AE9D2 = D_800AE9D2 * 5 + 1;
     sp10.y = arg0->posY - (D_800AE9D2 >> 9) - 0x12C;
     sp10.z = arg0->posZ + ((func_8002FB70(ang) << 8) >> 12);
-    func_8006D5A8(&sp10);
+    Effect_SpawnSmoke_8006D5A8(&sp10);
 }

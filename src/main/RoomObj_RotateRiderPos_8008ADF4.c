@@ -9,7 +9,7 @@ typedef struct {
     s16 unk36;
 } Struct8008ADF4;
 
-extern s32 func_8008B078(s32, s32);
+extern s32 RoomObj_SpinDelta_8008B078(s32, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
@@ -20,13 +20,13 @@ s32 RoomObj_RotateRiderPos_8008ADF4(Struct8008ADF4 *arg0, SVECTOR *arg1, SVECTOR
     s32 tmp;
 
     if (arg0->unk2C != 0) {
-        ang = func_8008B078(arg0->unk2C, arg0->unk36);
+        ang = RoomObj_SpinDelta_8008B078(arg0->unk2C, arg0->unk36);
         c = func_8002FC40(ang);
         s = func_8002FB70(ang);
         arg3[0] = arg1->vx + (((arg2->vx * c) - (arg2->vz * s)) / 4096);
         arg3[2] = arg1->vz + (((arg2->vx * s) + (arg2->vz * c)) / 4096);
     } else if (arg0->unk2A != 0) {
-        ang = func_8008B078(arg0->unk2A, arg0->unk36);
+        ang = RoomObj_SpinDelta_8008B078(arg0->unk2A, arg0->unk36);
         c = func_8002FC40(ang);
         s = func_8002FB70(ang);
         tmp = arg1->vz + (((arg2->vz * c) - (arg2->vy * s)) / 4096);
@@ -40,7 +40,7 @@ s32 RoomObj_RotateRiderPos_8008ADF4(Struct8008ADF4 *arg0, SVECTOR *arg1, SVECTOR
         }
         arg3[1] = arg1->vy + (((arg2->vz * s) + (arg2->vy * c)) / 4096);
     } else if (arg0->unk2E != 0) {
-        ang = func_8008B078(arg0->unk2E, arg0->unk36);
+        ang = RoomObj_SpinDelta_8008B078(arg0->unk2E, arg0->unk36);
         c = func_8002FC40(ang);
         s = func_8002FB70(ang);
         tmp = arg1->vx + (((arg2->vx * c) - (arg2->vy * s)) / 4096);

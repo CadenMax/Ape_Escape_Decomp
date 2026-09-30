@@ -6,7 +6,7 @@ extern void func_80058154(Zako *, s16);
 extern void Zako_OrbitHome_80055E8C(Zako *, s32);
 extern void Zako_ReturnToHomeY_80055BBC(Zako *, s32);
 extern void Zako_MoveAboveGround_80056400(Zako *, s32);
-extern void func_80054240(Zako *);
+extern void Zako_PlayCycleSE_80054240(Zako *);
 
 void ZakoAI_Type4D_800542E0(Zako *arg0) {
     if (!((arg0->flags.w >> 3) & 1)) {
@@ -30,5 +30,5 @@ void ZakoAI_Type4D_800542E0(Zako *arg0) {
         Zako_ReturnToHomeY_80055BBC(arg0, 8);
         Zako_MoveAboveGround_80056400(arg0, 0x14);
     }
-    func_80054240(arg0);
+    Zako_PlayCycleSE_80054240(arg0);
 }

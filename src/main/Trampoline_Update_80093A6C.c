@@ -10,7 +10,7 @@ extern Player D_800EC2A0_player;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80066F94(void);
+extern void Player_SetBounce_80066F94(void);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 extern s32 func_8002FB70(s32);
@@ -51,7 +51,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *arg0) {
             } else if (lvl == 0x47) {
                 Sound_PlaySE_800878D0(0xAE);
             }
-            func_80066F94();
+            Player_SetBounce_80066F94();
             break;
         }
         if (arg0->unk12 > 0) {

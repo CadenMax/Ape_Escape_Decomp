@@ -68,7 +68,7 @@ extern void func_800A3820(void *, s32, s32);
 extern void func_80030200(void *, void *);
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
-extern void func_8006F430(Vec8 *, s32, u8 *, s32);
+extern void Effect_DrawStrip_8006F430(Vec8 *, s32, u8 *, s32);
 
 void Projectiles_Move_80084D64(void) {
     Vec8 sp10;
@@ -186,7 +186,7 @@ void Projectiles_Move_80084D64(void) {
             sp20.unk0 = pos->unk0 + ((-sp20.unk0 * p->unk25) >> 8);
             sp20.unk2 = pos->unk2 + ((-sp20.unk2 * p->unk25) >> 8);
             sp20.unk4 = pos->unk4 + ((-sp20.unk4 * p->unk25) >> 8);
-            func_8006F430(&sp20, 2, &D_800B1C58[p->unk23 * 8], p->unk24);
+            Effect_DrawStrip_8006F430(&sp20, 2, &D_800B1C58[p->unk23 * 8], p->unk24);
         }
     }
 }

@@ -26,14 +26,14 @@ extern Spark D_8013FB90[];
 extern u8 D_800B1D08[];
 extern u8 D_8013F990[];
 
-extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
+extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_800702E4(SVECTOR *, void *, s32, s32, void *);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void Camera_Shake_80048A20(s32);
 extern void Obj_PlaySE_80055424(void *, s32);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 extern void ZakoAI_Type6C_BeamHitSphere_8013DB34(Spark *, void *, s32, s32);
-extern void func_8006F430(SVECTOR *, s32, void *, s32);
+extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
 
 void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
     SVECTOR pts[16];
@@ -52,12 +52,12 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
         case 1:
             e->b = *e->src;
             e->a = e->b;
-            func_8006EDD8(&e->b, 3, 0x300, 0);
+            Effect_SpawnGlow_8006EDD8(&e->b, 3, 0x300, 0);
             e->state = 2;
             e->unk1E = 0;
             e->unk1A = 0xC;
             Effect_Spawn_80069918(0x114, &e->b);
-            func_800702E4(&e->b, D_800B1D08, 1, 0, e->vel);
+            Effect_SpawnRings_800702E4(&e->b, D_800B1D08, 1, 0, e->vel);
             Camera_Shake_80048A20(0);
             Obj_PlaySE_80055424(e->unk14, e->unk2C);
             break;
@@ -77,7 +77,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
                 e->state = 3;
                 e->timer = e->unk1E;
                 Effect_Spawn_80069918(0x114, &e->a);
-                func_800702E4(&e->a, D_800B1D08, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&e->a, D_800B1D08, 1, 0, 0);
             } else {
                 ZakoAI_Type6C_BeamHitSphere_8013DB34(e, e->unk14, 0x80, 0x200);
             }
@@ -106,7 +106,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
                 q->vz = (e->b.vz * k + e->a.vz * (16 - k)) / 16;
                 q++;
             }
-            func_8006F430(pts, 16, D_8013F990, e->unk1A);
+            Effect_DrawStrip_8006F430(pts, 16, D_8013F990, e->unk1A);
             Effect_Spawn_80069918(0x2F, &e->a);
         }
     }

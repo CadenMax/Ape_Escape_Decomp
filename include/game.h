@@ -39,8 +39,8 @@ typedef struct DrawBuffer {
     PsxDrawEnv draw;        // 0x00
     PsxDispEnv disp;        // 0x5C
     u32 ot[0x1000];         // 0x70
-    u32 otTerm;             // 0x4070 terminator packet: 0xFFFFFF, ot[0] links to it (func_8005DF78)
-    void *primBase;         // 0x4074 set by bns/007000 func_80136A38, loaded by func_801362A8
+    u32 otTerm;             // 0x4070 terminator packet: 0xFFFFFF, ot[0] links to it (Gfx_SwapBuffers_8005DF78)
+    void *primBase;         // 0x4074 set by Gfx_InitBuffers_8005D00C (and bns/000000 Cutscene_EndScene_80136A38), loaded into prim by Gfx_SwapBuffers_8005DF78 (and bns/007000 Boot_ShowScreen1_801362A8)
 } DrawBuffer;
 
 // The same buffer seen from its ordering table (the tag24.h `&buf->ot[0xFFF]` idiom):
@@ -147,7 +147,7 @@ typedef struct Game {
     SVECTOR cameraAt;               // 0x8268 D_800F4678_cameraAt
     u16 unk8270;                    // 0x8270
     u8 pad8272[0x12];
-    u32 cameraArea;                 // 0x8284 func_80079858(eye)
+    u32 cameraArea;                 // 0x8284 Room_AreaAt_80079858(eye)
     s32 modelCount;                 // 0x8288 D_800B4E24 entries
     s16 roomObjCount;               // 0x828C
     u16 pad828E;

@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
@@ -22,8 +22,8 @@ void ZakoAI_Type3C_Init_8013E930(Zako *arg0) {
     arg0->flags.w = (arg0->flags.w & 0xFCFFFFFF) | 0x01000000;
     arg0->drops = 6;
     arg0->flags.w = arg0->flags.w | 0x202000;
-    arg0->attach0 = func_80057160(arg0, 0x12, 0xE7);
-    arg0->attach1 = func_80057160(arg0, 0x12, 0xD2);
+    arg0->attach0 = Zako_AllocAttachPoint_80057160(arg0, 0x12, 0xE7);
+    arg0->attach1 = Zako_AllocAttachPoint_80057160(arg0, 0x12, 0xD2);
     arg0->collFlags = -0x4000;
     arg0->flags.w &= ~0x1000;
     arg0->pathIdx = 1;

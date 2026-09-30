@@ -46,7 +46,7 @@ extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
 extern void Title_LoadModels_80136AC0(s32);
 extern void Effects_Init_80069560(void);
-extern void func_80032418(void);
+extern void Room_ApplyFog_80032418(void);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
@@ -59,7 +59,7 @@ extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void Sound_StopAndUnload_800870A8(s32);
-extern void func_80010B50(u16);
+extern void Game_ResetActors_80010B50(u16);
 extern void Load_StartTable_80011104(s32, u16);
 
 // Title screen (game mode 3, module bns.009800): LOAD GAME / NEW GAME.
@@ -102,7 +102,7 @@ s32 Title_Main_80136000(void) {
     D_800EC060.unk28 = 0x600;
     D_800EC060.unk2C = 0x4000;
     D_800EC060.unk1C = 0;
-    func_80032418();
+    Room_ApplyFog_80032418();
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_80137830_subState = 0;
     D_8013783A_fadeLevel = 0x1E;
@@ -199,7 +199,7 @@ s32 Title_Main_80136000(void) {
         D_800EC410.room = k + 0x63;
         D_800EC410.gameMode = 0x24;
         D_800EC410.demoIdx = k;
-        func_80010B50(D_800EC410.room);
+        Game_ResetActors_80010B50(D_800EC410.room);
         Load_StartTable_80011104(1, D_800EC410.room);
         while (Load_Poll_800116C0() == 0) {
             Cd_Manage_800125B8();

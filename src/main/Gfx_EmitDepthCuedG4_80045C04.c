@@ -1,0 +1,125 @@
+#include "ctx.h"
+#include "tag24.h"
+#include "game.h"
+
+/* SXY0, SXY2, SXY1 from general registers with hazard nops between */
+
+typedef struct {
+    s32 sxy;
+    s16 z;
+    s16 pad;
+} SV;
+
+typedef struct {
+    CVECTOR cols[0x80];
+    SV v[4];
+    u8 pad220[0x88];
+    s32 n0;
+    s32 n1;
+    s32 z;
+    u8 ci[4];
+} Scr;
+
+typedef struct {
+    u8 tag[3], len;
+    u8 r0, g0, b0, code;
+    s32 xy0;
+    u32 c1;
+    s32 xy1;
+    u32 c2;
+    s32 xy2;
+    u32 c3;
+    s32 xy3;
+} PolyG4;
+
+typedef struct {
+    u8 pad[0x24];
+    s32 unk24;
+    s32 unk28;
+} Fog;
+
+extern Game D_800EC410;
+extern Fog D_800EC060;
+
+/* IR0 load after the lwc2 $6 of gte_ldrgb3 -- the original's assembler put a
+ * hazard nop between the two when nothing was scheduled there */
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) >= (hi) + 1 ? (hi) : (x)))
+
+// emits a POLY_G4 (or a POLY_G3 when one half is back-facing, NCLIP) from 4 scratchpad screen vertices, colours from the scratchpad CLUT, depth-cued (DPCT) by D_800EC060 +0x24/+0x28; called 3 times from func_80043AAC
+void Gfx_EmitDepthCuedG4_80045C04(void) {
+    Scr *s = (Scr *)0x1F800000;
+    u32 *ot;
+    s32 k;
+
+    gte_ldsxy3_n(s->v[0].sxy, s->v[1].sxy, s->v[2].sxy);
+    gte_nclip();
+    gte_stopz(&s->n0);
+    gte_ldsxy0(s->v[3].sxy);
+    gte_nclip();
+    gte_stopz(&s->n1);
+    k = ((s->n0 >> 31) & 2) | (s->n1 > 0);
+    switch (k) {
+    case 0:
+        s->z = MAX(s->v[0].z, s->v[1].z);
+        s->z = MAX(s->z, s->v[2].z);
+        s->z = s->z > s->v[3].z ? s->z >> 2 : s->v[3].z >> 2;
+        ((PolyG4 *)D_800EC410.prim)->xy0 = s->v[0].sxy;
+        ((PolyG4 *)D_800EC410.prim)->xy1 = s->v[1].sxy;
+        ((PolyG4 *)D_800EC410.prim)->xy2 = s->v[2].sxy;
+        ((PolyG4 *)D_800EC410.prim)->xy3 = s->v[3].sxy;
+        s->z = CLAMP(s->z, 0, 0xFFF);
+        { u32 *o = D_800EC410.db[D_800EC410.bufIdx].ot; addPrim24m(&o[s->z], D_800EC410.prim); }
+        s->z = ((s->z - D_800EC060.unk28) * D_800EC060.unk24) >> 12;
+        s->z = CLAMP(s->z, 0, 0x1000);
+        gte_ldrgb3(&s->cols[s->ci[0]], &s->cols[s->ci[1]], &s->cols[s->ci[2]]);
+        gte_lddp_n(s->z);
+        gte_dpct();
+        gte_strgb3(&((PolyG4 *)D_800EC410.prim)->r0, &((PolyG4 *)D_800EC410.prim)->c1, &((PolyG4 *)D_800EC410.prim)->c2);
+        gte_ldrgb(&s->cols[s->ci[3]]);
+        gte_dpcs();
+        gte_strgb(&((PolyG4 *)D_800EC410.prim)->c3);
+        ((PolyG4 *)D_800EC410.prim)->len = 8;
+        ((PolyG4 *)D_800EC410.prim)->code = 0x38;
+        D_800EC410.prim = (PolyG4 *)D_800EC410.prim + 1;
+        return;
+    case 1:
+        s->z = MAX(s->v[0].z, s->v[1].z);
+        s->z = s->z > s->v[2].z ? s->z >> 2 : s->v[2].z >> 2;
+        ((PolyG4 *)D_800EC410.prim)->xy0 = s->v[0].sxy;
+        ((PolyG4 *)D_800EC410.prim)->xy1 = s->v[1].sxy;
+        ((PolyG4 *)D_800EC410.prim)->xy2 = s->v[2].sxy;
+        s->z = CLAMP(s->z, 0, 0xFFF);
+        { u32 *o = D_800EC410.db[D_800EC410.bufIdx].ot; addPrim24m(&o[s->z], D_800EC410.prim); }
+        s->z = ((s->z - D_800EC060.unk28) * D_800EC060.unk24) >> 12;
+        s->z = CLAMP(s->z, 0, 0x1000);
+        gte_ldrgb3(&s->cols[s->ci[0]], &s->cols[s->ci[1]], &s->cols[s->ci[2]]);
+        gte_lddp_n(s->z);
+        gte_dpct();
+        gte_strgb3(&((PolyG4 *)D_800EC410.prim)->r0, &((PolyG4 *)D_800EC410.prim)->c1, &((PolyG4 *)D_800EC410.prim)->c2);
+        ((PolyG4 *)D_800EC410.prim)->len = 6;
+        ((PolyG4 *)D_800EC410.prim)->code = 0x30;
+        D_800EC410.prim = (PolyG4 *)((u8 *)D_800EC410.prim + 0x1C);
+        return;
+
+    case 2:
+        s->z = MAX(s->v[1].z, s->v[2].z);
+        s->z = s->z > s->v[3].z ? s->z >> 2 : s->v[3].z >> 2;
+        ((PolyG4 *)D_800EC410.prim)->xy0 = s->v[1].sxy;
+        ((PolyG4 *)D_800EC410.prim)->xy1 = s->v[2].sxy;
+        ((PolyG4 *)D_800EC410.prim)->xy2 = s->v[3].sxy;
+        s->z = CLAMP(s->z, 0, 0xFFF);
+        { u32 *o = D_800EC410.db[D_800EC410.bufIdx].ot; { u32 _t = getaddr24(&o[s->z]); setaddr24m(&o[s->z], (u32)D_800EC410.prim << 8); setaddr24(D_800EC410.prim, _t); } }
+        gte_ldrgb3(&s->cols[s->ci[1]], &s->cols[s->ci[2]], &s->cols[s->ci[3]]);
+        s->z = ((s->z - D_800EC060.unk28) * D_800EC060.unk24) >> 12;
+        s->z = CLAMP(s->z, 0, 0x1000);
+        gte_lddp(s->z);
+        gte_dpct();
+        gte_strgb3(&((PolyG4 *)D_800EC410.prim)->r0, &((PolyG4 *)D_800EC410.prim)->c1, &((PolyG4 *)D_800EC410.prim)->c2);
+        ((PolyG4 *)D_800EC410.prim)->len = 6;
+        ((PolyG4 *)D_800EC410.prim)->code = 0x30;
+        D_800EC410.prim = (PolyG4 *)((u8 *)D_800EC410.prim + 0x1C);
+        return;
+
+    }
+}

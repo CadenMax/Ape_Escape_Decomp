@@ -85,7 +85,7 @@ extern void Model_BuildBoneMats_80015524(Player *, s32);
 extern void Model_ProjectVerts_80016A80(Player *);
 extern void func_8002FB20(s32 *);
 extern void func_8002FB50(s32 *);
-extern void func_8001F454(s32 *, s32, s32);
+extern void Model_WobbleBelowWater_8001F454(s32 *, s32, s32);
 extern void Model_EnvMapUVs_80016BB4(Player *);
 extern void Model_DrawEnvMap_8001CE74(Entry *, s32 *, Player *);
 extern void func_8006E614(SVECTOR *, s32, s32, s32);
@@ -205,7 +205,7 @@ void Player_Draw_80063688(void) {
         gte_ldv0(&sc->unk10);
         gte_rtps();
         gte_ReadSXY2(sxy);
-        func_8001F454(D_800E7DC0, ((Sub0 *)D_800EC2A0_player.model)->unk6, sxy >> 16);
+        Model_WobbleBelowWater_8001F454(D_800E7DC0, ((Sub0 *)D_800EC2A0_player.model)->unk6, sxy >> 16);
     }
 
     w = &D_800EC2A0_player;

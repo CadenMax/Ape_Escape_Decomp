@@ -12,7 +12,7 @@ typedef struct Zako {
     u8 pad04[0xC];
     u8 *verts;              // 0x10 vertex array
     s32 boneMats;           // 0x14 MATRIX * per bone
-    s32 animData;           // 0x18 animation data (func_800520C8)
+    s32 animData;           // 0x18 animation data (Zako_LoadAnims_800520C8)
     s16 rootTrans[3];       // 0x1C root-bone translation
     u16 pad22;
     s32 posX;               // 0x24 position
@@ -28,7 +28,7 @@ typedef struct Zako {
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C
-    s16 status;                 // 0x5E status seen by others through Zako_GetStatusBySpawn: 1 = killed/down, 2 = touched by Spike this frame
+    s16 status;                 // 0x5E status seen by others through Zako_GetStatusBySpawn: 1 = killed/down (some types also set 1 while reacting to a hit, e.g. type 0x54), 2 = touched by Spike this frame
     SVECTOR dir;            // 0x60 facing (sin/cos of heading)
     u8 pad68[8];
     u16 roomObj;                // 0x70 room object carried by this zako (D_800EC410.roomObjs index from the spawn entry, 0xFFFF = none)
@@ -106,7 +106,7 @@ typedef struct Zako {
             u32 kbWall : 1;     // bit 5: knockback hit a step and reversed
             u32 pathBack : 1;   // bit 6: walking the patrol path backwards
             u32 b7 : 1;
-            u32 groundValid : 1; // bit 8: groundY/unkD0 cached this frame
+            u32 groundValid : 1; // bit 8: groundY/groundTilt cached this frame
             u32 wideCull : 1;   // bit 9: use the wide off-screen margin (+500, far limit)
             u32 bounced : 1;    // bit 10: knockback/leap already bounced once, next landing ends it
             u32 b11 : 1;
@@ -121,7 +121,7 @@ typedef struct Zako {
             u32 kbDone : 1;     // bit 20: knockback motion finished
             u32 b21 : 1;
             u32 rotMode : 2;    // bits 22-23 (1 = rotX/rotZ Euler)
-            u32 b24 : 2;        // bits 24-25, read as a pair (func_80051F3C, func_80052884)
+            u32 b24 : 2;        // bits 24-25, read as a pair (Zako_Defeat_80051F3C, Zako_PlayHitFX_80052884)
             u32 rainbow : 1;    // bit 26: draw with the rainbow colour cycle
             u32 lockOn : 1;     // bit 27: registered as a lock-on target with its collider
             u32 b28 : 1;

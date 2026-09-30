@@ -44,7 +44,7 @@ extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
-extern void func_8006AAC0(SVECTOR *, s32, s32);
+extern void Effect_Break_8006AAC0(SVECTOR *, s32, s32);
 extern void Camera_DisableAllZones_8004BD2C(void);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern void func_8002FCE0(SVECTOR *, s32);
@@ -84,10 +84,10 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
         v.vx = D_800B4E24[c->unkC].posX + dx;
         v.vz = D_800B4E24[c->unkC].posZ + dz;
         v.vy = D_800B4E24[c->unkC].posY;
-        func_8006AAC0(&v, c->unkC, 1);
+        Effect_Break_8006AAC0(&v, c->unkC, 1);
         v.vx = D_800B4E24[c->unkC].posX - dx;
         v.vz = D_800B4E24[c->unkC].posZ - dz;
-        func_8006AAC0(&v, c->unkC, 1);
+        Effect_Break_8006AAC0(&v, c->unkC, 1);
         Camera_DisableAllZones_8004BD2C();
         return 0;
     }

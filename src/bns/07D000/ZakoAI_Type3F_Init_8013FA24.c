@@ -2,7 +2,7 @@
 #include "zako.h"
 
 
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void ZakoAI_Type3F_LoadShotModel_8013F9F4(Zako *);
@@ -24,7 +24,7 @@ void ZakoAI_Type3F_Init_8013FA24(Zako *arg0) {
     arg0->drops = 6;
     arg0->flags.bits.b24 = 1;
     arg0->flags.w |= 0x2000;
-    arg0->attach0 = func_80057160(arg0, 0x16, 0x14E);
+    arg0->attach0 = Zako_AllocAttachPoint_80057160(arg0, 0x16, 0x14E);
     arg0->searchRadius = 0x320;
     arg0->loopSE = -1;
     arg0->pathIdx = 1;

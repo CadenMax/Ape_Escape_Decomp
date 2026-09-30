@@ -8,7 +8,7 @@ extern void Obj_PlaySE_80055424(Zako *, int);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, u8 *);
 extern void Camera_Shake_80048A20(int);
 extern void Effect_Spawn_80069918(int, SVECTOR *);
-extern void func_800702E4(SVECTOR *, u8 *, int, int, s16 *);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, u8 *, int, int, s16 *);
 
 void ZakoAI_Type04_SmashEffect_8013D040(Zako *e) {
     SVECTOR pos;
@@ -28,5 +28,5 @@ void ZakoAI_Type04_SmashEffect_8013D040(Zako *e) {
         Effect_Spawn_80069918(6, &p2);
     }
     Effect_Spawn_80069918(0x113, &pos);
-    func_800702E4(&pos, D_800B1DB0, 2, 0, &e->dir.vx);
+    Effect_SpawnRings_800702E4(&pos, D_800B1DB0, 2, 0, &e->dir.vx);
 }

@@ -31,7 +31,7 @@ extern Lives D_800E7860;
 extern Target *Collision_GetShape_800721D0(s32);
 extern void Zako_TakeDamage_800525C0(Zako *, Target *);
 extern void Zako_ApplyKnockback_8005242C(Zako *, Target *);
-extern void func_800573C0(Zako *, s32, s32, s32);
+extern void Zako_SpawnHitEffect_800573C0(Zako *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void ZakoAI_Type1A_CheckHit_8013E020(Zako *arg0) {
@@ -67,7 +67,7 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *arg0) {
     D_801413F0.unk04 = 0x14;
     D_801413F0.unk14 = 1;
     arg0->hitFlash = 0x14;
-    func_800573C0(arg0, (s16)(t->unk0 - arg0->posX), (s16)(t->unk4 - arg0->posY), (s16)(t->unk8 - arg0->posZ));
+    Zako_SpawnHitEffect_800573C0(arg0, (s16)(t->unk0 - arg0->posX), (s16)(t->unk4 - arg0->posY), (s16)(t->unk8 - arg0->posZ));
     Obj_PlaySE_80055424(arg0, 0x15);
     Obj_PlaySE_80055424(arg0, 0xB1);
 }

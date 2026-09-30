@@ -13,7 +13,7 @@ extern UnkE7890 D_800E7890_zakoCtl;
 extern void func_80058154(Zako *, s16);
 extern void Zako_OrbitPoint_80056258(Zako *, s16, s16, s16, s32);
 extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
-extern s32 func_80056DE4(Zako *, s32, s16, s16);
+extern s32 Zako_StepSpeedRamp_80056DE4(Zako *, s32, s16, s16);
 
 void ZakoAI_Type32_Update_8013FF2C(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
@@ -35,7 +35,7 @@ void ZakoAI_Type32_Update_8013FF2C(Zako *arg0) {
         }
         break;
     case 2:
-        if (func_80056DE4(arg0, 0x14, (s16) (D_800E7890_zakoCtl.unk1A + 0x50), (s16) (-6 - D_800E7890_zakoCtl.unk1C)) != 0) {
+        if (Zako_StepSpeedRamp_80056DE4(arg0, 0x14, (s16) (D_800E7890_zakoCtl.unk1A + 0x50), (s16) (-6 - D_800E7890_zakoCtl.unk1C)) != 0) {
             arg0->unkA8 = 0;
             arg0->state = 1;
         }

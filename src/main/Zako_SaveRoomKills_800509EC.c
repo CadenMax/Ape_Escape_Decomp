@@ -23,8 +23,8 @@ extern s32 D_800A5040;
 
 extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_800A3800(s32 *);
-extern s32 func_800505A0(s32);
-extern void func_80054A28(s32 *);
+extern s32 Zako_IsNotPlacedType_800505A0(s32);
+extern void Zako_UnmarkParentKills_80054A28(s32 *);
 
 void Zako_SaveRoomKills_800509EC(void) {
     s32 sp10;
@@ -47,7 +47,7 @@ void Zako_SaveRoomKills_800509EC(void) {
         sp10 = 0;
         if (D_800E7890_zakoCtl.unkC > 0) {
             for (i = D_800E7890_zakoCtl.unkC - 1; i >= 0; i--) {
-                if (func_800505A0(base[i].unk0) == 0) {
+                if (Zako_IsNotPlacedType_800505A0(base[i].unk0) == 0) {
                     tmp = sp10 * 2;
                     sp10 = tmp;
                     if (base[i].unk16 == 0) {
@@ -56,7 +56,7 @@ void Zako_SaveRoomKills_800509EC(void) {
                 }
             }
         }
-        func_80054A28(&sp10);
+        Zako_UnmarkParentKills_80054A28(&sp10);
         D_800B8DC0[idx] = sp10;
     }
 }

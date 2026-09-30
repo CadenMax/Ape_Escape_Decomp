@@ -29,7 +29,7 @@ extern void Model_ProjectRigid_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, UnkArg80039E70 *);
 extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
-extern void func_8006CF50(void);
+extern void Propeller_FlightParticles_8006CF50(void);
 
 void Propeller_Update_8009B2A0(void) {
     UnkArg80039E70 *p;
@@ -96,6 +96,6 @@ void Propeller_Update_8009B2A0(void) {
     Model_ProjectRigid_800161E0(p, &D_800E9F00, &D_800E7DC0);
     Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
     if (D_800EC2FE_playerState >= 0x83 && D_800EC2FE_playerState < 0x85) {
-        func_8006CF50();
+        Propeller_FlightParticles_8006CF50();
     }
 }

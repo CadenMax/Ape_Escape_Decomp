@@ -14,7 +14,7 @@ typedef struct Ent80140730 {
 extern Ent80140730 *Collision_GetShape_800721D0(int);
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
-extern void func_8005746C(Zako *, s16, s16, s16);
+extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
 extern void Obj_PlaySE_80055424(Zako *, int);
 
 s32 ZakoAI_Type08_CheckHit_80140730(Zako *arg0) {
@@ -27,7 +27,7 @@ s32 ZakoAI_Type08_CheckHit_80140730(Zako *arg0) {
             Zako_PlayHitFX_80052884(arg0);
             return 1;
         }
-        func_8005746C(arg0, (s16)(temp->unk0 - arg0->posX), (s16)(arg0->posY - temp->unk4), (s16)(temp->unk8 - arg0->posZ));
+        Zako_SpawnDeflectSparks_8005746C(arg0, (s16)(temp->unk0 - arg0->posX), (s16)(arg0->posY - temp->unk4), (s16)(temp->unk8 - arg0->posZ));
         Obj_PlaySE_80055424(arg0, 0x67);
         return 0;
     }

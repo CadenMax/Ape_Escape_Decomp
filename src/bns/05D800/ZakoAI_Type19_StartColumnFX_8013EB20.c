@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void func_800A3820(void *, int, int);
-extern void func_8006B37C(SVECTOR *);
+extern void Effect_BigBurst_8006B37C(SVECTOR *);
 
 void ZakoAI_Type19_StartColumnFX_8013EB20(Zako *arg0) {
     SVECTOR sp10;
@@ -13,5 +13,5 @@ void ZakoAI_Type19_StartColumnFX_8013EB20(Zako *arg0) {
     sp18.vy = arg0->posY;
     sp18.vz = arg0->posZ;
     sp10 = sp18;
-    func_8006B37C(&sp10);
+    Effect_BigBurst_8006B37C(&sp10);
 }

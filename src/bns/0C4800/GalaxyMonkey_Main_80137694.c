@@ -37,7 +37,7 @@ extern void GalaxyMonkey_ClearPlayerShots_801394C0(void);
 extern void GalaxyMonkey_ClearEnemyShots_801394E4(void);
 extern void GalaxyMonkey_ClearEnemies_8013A2DC(void);
 extern void Effects_Init_80069560(void);
-extern void func_8006AA10(void);
+extern void Effects_ClearPools_8006AA10(void);
 extern void GalaxyMonkey_SetupPadActuators_8013628C(s32, s32, s32);
 extern void func_8002E540(s32);
 extern void Load_StartList_80011194(void *);
@@ -74,7 +74,7 @@ void GalaxyMonkey_Main_80137694(void) {
     GalaxyMonkey_ClearEnemyShots_801394E4();
     GalaxyMonkey_ClearEnemies_8013A2DC();
     Effects_Init_80069560();
-    func_8006AA10();
+    Effects_ClearPools_8006AA10();
     GalaxyMonkey_SetupPadActuators_8013628C(0, 0, 0);
     GalaxyMonkey_SetupPadActuators_8013628C(0, 1, 0x10);
     D_800EC060.unk24 = 0;

@@ -24,7 +24,7 @@ extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 func_80056E9C(s32, s32, s32);
+extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern void Zako_WalkToXZ_80055AC0(Zako *, s32, s32, s32);
 
 // ZAKO type 0x47 (level 27): hovers above home; when it sees Spike it chases him with a sine bob for a random 40+ frames (SE 0x70/0x71), then returns home. The room 0x33 test is shared with Trick Castle's copy.
@@ -90,7 +90,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
         break;
     case 3:
         d = (a->homeY - a->posY) >> 2;
-        if (func_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, 0x32) != 0 && ABS(d) < 0x14) {
+        if (Math_InSquareXZ_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, 0x32) != 0 && ABS(d) < 0x14) {
             a->state = 1;
             a->anim = 1;
             a->velY = 0;

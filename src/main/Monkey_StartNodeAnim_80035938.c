@@ -11,7 +11,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern UnkB4DD4 *D_800B4DD4;
 extern Game D_800EC410;
 
-extern void func_80034C28(s16, s16 *, s16 *, s16 *, s16 *);
+extern void Monkey_NodeAnimParams_80034C28(s16, s16 *, s16 *, s16 *, s16 *);
 extern void Monkey_SetDir8_80036BF0(s16);
 extern void Monkey_RestartAnim_800331D0(void);
 
@@ -20,7 +20,7 @@ void Monkey_StartNodeAnim_80035938(s16 arg0) {
     Monkey *p;
 
     D_800B4DC8_curMonkey->action = 0x32;
-    func_80034C28(arg0, &D_800B4DC8_curMonkey->nodeAnim, &sp18, &D_800B4DC8_curMonkey->unk244, &D_800B4DC8_curMonkey->nodeAnimLoops);
+    Monkey_NodeAnimParams_80034C28(arg0, &D_800B4DC8_curMonkey->nodeAnim, &sp18, &D_800B4DC8_curMonkey->unk244, &D_800B4DC8_curMonkey->nodeAnimLoops);
     p = D_800B4DC8_curMonkey;
     p->animData = D_800EC410.monkeyAnimB;
     p->animTable = (void *)(D_800EC410.monkeyData + D_800B4DD4->unk1C);

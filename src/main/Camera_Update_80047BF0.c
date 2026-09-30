@@ -25,7 +25,7 @@ extern void Camera_Blend_80048010(void);
 extern void Camera_UpdateShake_80048BDC(void);
 extern void EventCam_UpdateSequence_8004D7C0(void);
 extern void EventCam_Update_8004D42C(void);
-extern void func_8004CED4(void);
+extern void Camera_DrawZoomBlur_8004CED4(void);
 extern void Camera_LookAt_80046690(SVECTOR *, SVECTOR *, void *, void *, s32);
 extern void Camera_UpdateFlash_80046A98(void);
 
@@ -81,7 +81,7 @@ void Camera_Update_80047BF0(void) {
     Camera_UpdateShake_80048BDC();
     EventCam_UpdateSequence_8004D7C0();
     EventCam_Update_8004D42C();
-    func_8004CED4();
+    Camera_DrawZoomBlur_8004CED4();
     p0 = &D_800F4670_cameraEye[0];
     p1 = &D_800F4670_cameraEye[1];
     t = p0->vx;

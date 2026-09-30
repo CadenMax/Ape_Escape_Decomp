@@ -4,7 +4,7 @@
 extern u16 D_800AE9D0;
 extern u8 D_8013F1C0[];
 
-extern void func_800702E4(SVECTOR *, u8 *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, u8 *, s32, s32, s32);
 
 void ZakoAI_Type0B_EmitBehind_8013D000(Zako *arg0) {
     SVECTOR sp18;
@@ -16,6 +16,6 @@ void ZakoAI_Type0B_EmitBehind_8013D000(Zako *arg0) {
         sp18.vx = arg0->posX - ((arg0->dir.vx * 25) >> 9);
         sp18.vy = arg0->posY;
         sp18.vz = arg0->posZ - ((arg0->dir.vz * 25) >> 9);
-        func_800702E4(&sp18, D_8013F1C0, 1, 0, 0);
+        Effect_SpawnRings_800702E4(&sp18, D_8013F1C0, 1, 0, 0);
     }
 }

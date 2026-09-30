@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern s32 D_801438A0;
-extern s32 func_80057160(Zako *, s32, s32);
+extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void DextersIsland_AddBodyBox_8013EF98(Zako *, s32);
 extern void Target_Add_8007CDE8(s32);
 extern void ZakoAI_Type2C_RandomizeFacing_8013F010(Zako *);
@@ -27,7 +27,7 @@ void ZakoAI_Type2C_Init_8013F1D0(Zako *arg0) {
     arg0->anim = 0;
     arg0->animFrame = *arg0->animTable;
     arg0->flags.w = arg0->flags.w | 0x2000;
-    arg0->attach0 = func_80057160(arg0, 0xB, -1);
+    arg0->attach0 = Zako_AllocAttachPoint_80057160(arg0, 0xB, -1);
     DextersIsland_AddBodyBox_8013EF98(arg0, D_801438A0);
     D_801438A0 += 1;
     Target_Add_8007CDE8(arg0->attach0);

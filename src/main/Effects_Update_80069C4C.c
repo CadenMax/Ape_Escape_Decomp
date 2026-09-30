@@ -62,8 +62,8 @@ extern void Effects_Draw_80069980(void);
 extern void func_800A3800();
 extern void func_800A3820(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32, void *);
-extern void func_800702E4(void *, void *, s32, s32, void *);
-extern void func_8006F430(SVECTOR *, s32, void *, s32);
+extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, void *);
+extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
 
 #define RAND(n) ((u16)((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8))
 #define RANDS(n) ((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8)
@@ -364,7 +364,7 @@ void Effects_Update_80069C4C(void) {
                     s28.vy = D_800B4E50;
                     s28.vz = p->pos.vz;
                     s20 = s28;
-                    func_800702E4(&s20, D_800B1F00, 1, 0, 0);
+                    Effect_SpawnRings_800702E4(&s20, D_800B1F00, 1, 0, 0);
                     p->active = 0;
                 }
                 break;
@@ -373,7 +373,7 @@ void Effects_Update_80069C4C(void) {
                 s38.vx = p->pos.vx + p->vx * 3;
                 s38.vy = p->pos.vy + p->vy * 3;
                 s38.vz = p->pos.vz + p->vz * 3;
-                func_8006F430(&s30, 2, D_800B1C58 + *pc++ * 8, p->unk12);
+                Effect_DrawStrip_8006F430(&s30, 2, D_800B1C58 + *pc++ * 8, p->unk12);
                 break;
             case 4:
                 p->active = 0;
