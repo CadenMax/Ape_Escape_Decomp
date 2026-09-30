@@ -35,7 +35,7 @@ typedef struct {
 
 extern u8 *D_800EC414_gamePrim;
 extern TexPos D_8013C820_savedVramRects[];
-extern s32 D_8013C850;
+extern s32 D_8013C850_savedVramRectCount;
 
 static inline void addq(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -53,7 +53,7 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
     c = (fade & 0xFF) * 2 - 0xFF;
     p = D_800EC414_gamePrim;
     tx = D_8013C820_savedVramRects;
-    for (i = 0; i < D_8013C850; i++) {
+    for (i = 0; i < D_8013C850_savedVramRectCount; i++) {
         sp = (Sprt *)p;
         sp->len = 4;
         sp->code = 0x66;

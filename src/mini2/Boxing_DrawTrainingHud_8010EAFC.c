@@ -15,14 +15,14 @@ typedef struct {
 extern s16 D_800BCE94_bufIdx;
 extern s16 D_800BCEEC_gaugeNeedle;
 extern s16 D_800BCE58_bestPunchPower;
-extern s16 D_800BCEF0;
+extern s16 D_800BCEF0_newRecordBlink;
 extern u8 *D_800BCE4C_hudOt;
-extern u16 D_80135F98[];
-extern u8 D_80135C44[];
-extern u8 D_80135C48[];
-extern E36 D_80168C20[];
-extern E36 D_80168C68[];
-extern E20 D_80168AB0[];
+extern u16 D_80135F98_digitTexUv[];
+extern u8 D_80135C44_powerDigitWidths[];
+extern u8 D_80135C48_hitsDigitWidths[];
+extern E36 D_80168C20_gaugeNeedlePoly[];
+extern E36 D_80168C68_bestPowerNeedlePoly[];
+extern E20 D_80168AB0_newRecordSprites[];
 extern E20 D_80168948[];
 extern E20 D_80168920[];
 extern E20 D_80168E38[];
@@ -30,10 +30,10 @@ extern E20 D_80168E60[];
 extern E20 D_80168E10[];
 extern E12 D_80168908[];
 extern E12 D_80168DF8[];
-extern u8 D_801687C0[];
-extern u8 D_80168E88[];
-extern u8 D_80168CB0[];
-extern u8 D_80168AD8[];
+extern u8 D_801687C0_bestPowerNum[];
+extern u8 D_80168E88_bestHitsNum[];
+extern u8 D_80168CB0_lastPowerNum[];
+extern u8 D_80168AD8_hitsNum[];
 extern void Boxing_SetGaugeNeedle_8010E9E8(void *, s16);
 extern void func_8011C3C8(u8 *, void *);
 
@@ -42,7 +42,7 @@ static inline void draw_num(u8 *base, s16 x, s16 y, u8 *widths) {
     u8 *p;
     u16 tp;
 
-    tp = D_80135F98[0];
+    tp = D_80135F98_digitTexUv[0];
     p = base + (D_800BCE94_bufIdx * 0xA0 + 8);
     for (i = 0; i < 4; i++) {
         *(s16 *)(p + 8) = x;
@@ -57,14 +57,14 @@ static inline void draw_num(u8 *base, s16 x, s16 y, u8 *widths) {
 void Boxing_DrawTrainingHud_8010EAFC(void) {
     E36 *e;
 
-    e = &D_80168C20[D_800BCE94_bufIdx];
+    e = &D_80168C20_gaugeNeedlePoly[D_800BCE94_bufIdx];
     Boxing_SetGaugeNeedle_8010E9E8(e, D_800BCEEC_gaugeNeedle);
     func_8011C3C8(D_800BCE4C_hudOt + 0x34, e);
-    e = &D_80168C68[D_800BCE94_bufIdx];
+    e = &D_80168C68_bestPowerNeedlePoly[D_800BCE94_bufIdx];
     Boxing_SetGaugeNeedle_8010E9E8(e, D_800BCE58_bestPunchPower);
     func_8011C3C8(D_800BCE4C_hudOt + 0x34, e);
-    if (D_800BCEF0 & 8) {
-        func_8011C3C8(D_800BCE4C_hudOt + 0x34, &D_80168AB0[D_800BCE94_bufIdx]);
+    if (D_800BCEF0_newRecordBlink & 8) {
+        func_8011C3C8(D_800BCE4C_hudOt + 0x34, &D_80168AB0_newRecordSprites[D_800BCE94_bufIdx]);
     }
     func_8011C3C8(D_800BCE4C_hudOt + 0x34, &D_80168948[D_800BCE94_bufIdx]);
     func_8011C3C8(D_800BCE4C_hudOt + 0x34, &D_80168920[D_800BCE94_bufIdx]);
@@ -72,9 +72,9 @@ void Boxing_DrawTrainingHud_8010EAFC(void) {
     func_8011C3C8(D_800BCE4C_hudOt + 0x34, &D_80168E60[D_800BCE94_bufIdx]);
     func_8011C3C8(D_800BCE4C_hudOt + 0x34, &D_80168E10[D_800BCE94_bufIdx]);
     func_8011C3C8(D_800BCE4C_hudOt + 0x34, &D_80168908[D_800BCE94_bufIdx]);
-    draw_num(D_801687C0, 0xEC, 0xC8, D_80135C44);
-    draw_num(D_80168E88, 0xEC, 0xE4, D_80135C48);
-    draw_num(D_80168CB0, 0x14, 0xC8, D_80135C44);
-    draw_num(D_80168AD8, 0x14, 0xE4, D_80135C48);
+    draw_num(D_801687C0_bestPowerNum, 0xEC, 0xC8, D_80135C44_powerDigitWidths);
+    draw_num(D_80168E88_bestHitsNum, 0xEC, 0xE4, D_80135C48_hitsDigitWidths);
+    draw_num(D_80168CB0_lastPowerNum, 0x14, 0xC8, D_80135C44_powerDigitWidths);
+    draw_num(D_80168AD8_hitsNum, 0x14, 0xE4, D_80135C48_hitsDigitWidths);
     func_8011C3C8(D_800BCE4C_hudOt + 0x34, &D_80168DF8[D_800BCE94_bufIdx]);
 }

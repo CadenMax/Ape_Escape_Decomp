@@ -27,25 +27,25 @@ typedef struct Hdr {
     u16 unk3C;
 } Hdr;
 
-extern u8 D_80155940[128][256];
+extern u8 D_80155940_terrainFogColors[128][256];
 extern u8 D_80177E00[64][4];
 extern Col D_801386DC[];
 extern u32 D_800BCF50;
 extern u8 *D_800BCF08_courseData;
-extern u8 *D_800BCF44;
-extern u8 *D_800BCF5C;
-extern u8 *D_800BCF48;
+extern u8 *D_800BCF44_cellIndex;
+extern u8 *D_800BCF5C_cellGrid;
+extern u8 *D_800BCF48_cellShapes;
 extern Hdr *D_800BCF70;
-extern s16 D_800BCF40;
-extern s16 D_800BCF42;
-extern s16 D_800BCF4C;
-extern s16 D_800BCF4E;
+extern s16 D_800BCF40_gridAimX;
+extern s16 D_800BCF42_gridAimZ;
+extern s16 D_800BCF4C_gridAimW;
+extern s16 D_800BCF4E_gridAimD;
 extern u16 D_800BCF6C;
-extern s16 *D_800BCF68;
+extern s16 *D_800BCF68_camPoints;
 extern u16 D_800BCF3A;
 extern u16 D_800BCF38;
 extern u16 D_800BCF64;
-extern s16 *D_800BCF3C;
+extern s16 *D_800BCF3C_nodeCamIdx;
 extern s16 D_80173DD0_gridX[];
 extern s16 D_80173DF0_gridZ[];
 extern s16 D_80173DE0_gridY[];
@@ -70,7 +70,7 @@ void Ski_InitCourseData_8011A034(s16 idx) {
             r = j * 41 * 4 / 64 + 0x48;
             g = j * 17 * 8 / 64 + 0x60;
             b = j * 15 * 4 / 64 + 0xB4;
-            { u8 *p = (u8 *)D_80155940 + (j * 4 + (i << 8));
+            { u8 *p = (u8 *)D_80155940_terrainFogColors + (j * 4 + (i << 8));
             p[0] = r + (0x90 - r) * i / 128;
             p[1] = g + (0xA0 - g) * i / 128;
             p[2] = b + (0xC4 - b) * i / 128;
@@ -87,36 +87,36 @@ void Ski_InitCourseData_8011A034(s16 idx) {
         d[2] = v;
     }
     h = D_800BCF08_courseData + *(s32 *)D_800BCF08_courseData;
-    D_800BCF44 = h + 4;
-    D_800BCF5C = h;
-    D_800BCF48 = h + 0x4004;
+    D_800BCF44_cellIndex = h + 4;
+    D_800BCF5C_cellGrid = h;
+    D_800BCF48_cellShapes = h + 0x4004;
     if (*(s16 *)h != 0x40) {
         for (;;) {
         }
     }
-    if (((s16 *)D_800BCF5C)[1] != 0x40) {
+    if (((s16 *)D_800BCF5C_cellGrid)[1] != 0x40) {
         for (;;) {
         }
     }
     q1 = (Hdr *)(D_800BCF08_courseData + ((s32 *)D_800BCF08_courseData)[2]);
     D_800BCF70 = q1;
-    D_800BCF40 = q1->unk20;
-    D_800BCF42 = q1->unk22;
-    D_800BCF4C = q1->unk24;
-    D_800BCF4E = q1->unk26;
+    D_800BCF40_gridAimX = q1->unk20;
+    D_800BCF42_gridAimZ = q1->unk22;
+    D_800BCF4C_gridAimW = q1->unk24;
+    D_800BCF4E_gridAimD = q1->unk26;
     for (i = 0; i < 5; i++) {
         D_80173DD0_gridX[i] = ((Hdr *)((u8 *)D_800BCF70 + i * 4))->pt[0].x;
         D_80173DF0_gridZ[i] = ((Hdr *)((u8 *)D_800BCF70 + i * 4))->pt[0].y;
         D_80173DE0_gridY[i] = Ski_GetTerrainHeight_80117324(D_80173DD0_gridX[i], D_80173DF0_gridZ[i]) >> 10;
-        D_80173DC0_gridAngle[i] = -Ski_Atan2_8011DD7C(D_800BCF40 + D_800BCF4C / 2 - D_80173DD0_gridX[i], D_800BCF42 + D_800BCF4E / 2 - D_80173DF0_gridZ[i]) + 0x800;
+        D_80173DC0_gridAngle[i] = -Ski_Atan2_8011DD7C(D_800BCF40_gridAimX + D_800BCF4C_gridAimW / 2 - D_80173DD0_gridX[i], D_800BCF42_gridAimZ + D_800BCF4E_gridAimD / 2 - D_80173DF0_gridZ[i]) + 0x800;
     }
     q2 = D_800BCF70;
     D_800BCF6C = q2->unk6;
     D_800BCF3A = q2->unk3C;
     D_800BCF38 = q2->unkA;
     D_800BCF64 = q2->unkE;
-    D_800BCF68 = (s16 *)q2 + q2->unkC;
-    D_800BCF3C = (s16 *)q2 + q2->unk8;
+    D_800BCF68_camPoints = (s16 *)q2 + q2->unkC;
+    D_800BCF3C_nodeCamIdx = (s16 *)q2 + q2->unk8;
     D_800BCF70 = (Hdr *)((s16 *)q2 + q2->unk4);
 }
 

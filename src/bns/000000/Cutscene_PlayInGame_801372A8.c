@@ -43,7 +43,7 @@ extern u8 D_8013C0EC_strDemoError[];
 extern s32 D_8013C510_inGameSavedDepthCue24;
 extern s32 D_8013C514_inGameSavedDepthCue28;
 extern s32 D_8013C524_vsyncRate;
-extern u32 D_8013C2C0;
+extern u32 D_8013C2C0_frameLimit;
 extern void *D_8013C228_cmdSetCameraHandler;
 extern RoomModel *D_800B4E24_roomModels;
 extern void (*D_8013C21C_cmdHandlers[])(u16 *, u16 *);
@@ -179,7 +179,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         if (p[1] == 0xFFFF) {
             break;
         }
-        if (D_8013C2C0 != 0 && D_800EC410_game.frame >= D_8013C2C0) {
+        if (D_8013C2C0_frameLimit != 0 && D_800EC410_game.frame >= D_8013C2C0_frameLimit) {
             goto fail;
         }
         func_80025ED0(cmds);

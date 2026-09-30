@@ -25,9 +25,9 @@ extern u8 *D_800BCF0C_heapEnd;
 extern s32 D_800BCF00_lastFileSize;
 extern Str17 D_8010004C_cdPrefix[];
 extern Str17 D_80168FD0_pathBuf[];
-extern char D_80169010[];
-extern CdFile D_8016A238;
-extern s32 D_8016A250[];
+extern char D_80169010_packName[];
+extern CdFile D_8016A238_packFile;
+extern s32 D_8016A250_packToc[];
 extern char D_80100040_errFmt[];
 extern s32 func_80118768(char *, char *);
 extern void func_801187D8(char *, char *);
@@ -88,21 +88,21 @@ u8 *Boxing_LoadFile_801112FC(char *name, u8 *dst) {
 
     if (name[0] == 0) {
         idx = name[1] * 2;
-        if (func_80118768(D_80169010, name + 2) != 0) {
-            func_801187D8(D_80169010, name + 2);
+        if (func_80118768(D_80169010_packName, name + 2) != 0) {
+            func_801187D8(D_80169010_packName, name + 2);
             name = make_path(name + 2);
-            while (func_8011F508(&D_8016A238, name) == 0) {
+            while (func_8011F508(&D_8016A238_packFile, name) == 0) {
             }
-            while (func_8011D8D4(2, D_8016A238.pos, 0) == 0) {
+            while (func_8011D8D4(2, D_8016A238_packFile.pos, 0) == 0) {
             }
             while (func_80120578(1, sector, 0x80) == 0) {
             }
             while (func_80120714(1, result) > 0) {
             }
-            func_80118638(sector, D_8016A250, 0x150);
+            func_80118638(sector, D_8016A250_packToc, 0x150);
         }
-        func_80120848(func_8012094C(D_8016A238.pos) + D_8016A250[idx] / 2048, file.pos);
-        file.size = D_8016A250[idx + 1];
+        func_80120848(func_8012094C(D_8016A238_packFile.pos) + D_8016A250_packToc[idx] / 2048, file.pos);
+        file.size = D_8016A250_packToc[idx + 1];
     } else {
         name = make_path(name);
         while (func_8011F508(&file, name) == 0) {

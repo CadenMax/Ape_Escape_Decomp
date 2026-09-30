@@ -25,7 +25,7 @@ extern s16 D_800BCEE2_orbitYawStep;
 extern s16 D_800BCEE4_orbitPitch;
 extern s16 D_800BCEE6_orbitYawBase;
 extern Cfg D_801360E0_camMatrix[];
-extern Cfg D_80147450[];
+extern Cfg D_80147450_camMatrix2[];
 extern Ent D_80146380_boxers[];
 extern void func_8011CF98(s16 *, Cfg *);
 extern void func_8011CB08(Cfg *, SVECTOR *, SVECTOR *);
@@ -43,7 +43,7 @@ void Boxing_CameraOrbit_8010BC14(void) {
     D_800BCE3C_camRot = D_800BCEE4_orbitPitch;
     D_800BCE3E_camRotY = D_800BCEE6_orbitYawBase + D_800BCEE2_orbitYawStep;
     func_8011CF98(&D_800BCE3C_camRot, m);
-    D_80147450[0] = *m;
+    D_80147450_camMatrix2[0] = *m;
     v.vy = 0;
     v.vx = (D_80146380_boxers[0].unk2 + D_80146380_boxers[1].unk2) / 2;
     v.vz = (D_80146380_boxers[0].unk6 + D_80146380_boxers[1].unk6) / 2;

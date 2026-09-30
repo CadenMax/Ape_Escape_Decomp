@@ -42,11 +42,11 @@ extern s32 D_801391C0_spinAngle;
 extern s32 D_801391C4_spinSpeed;
 extern u8 D_80139200_levelOrder[];
 extern u8 D_80139214_selToLevel[];
-extern u8 D_80139340[];
-extern u8 D_80139468[];
-extern u8 D_80139470[];
-extern u8 *D_80139478;
-extern Model *D_8013947C;
+extern u8 D_80139340_levelCleared[];
+extern u8 D_80139468_caughtDigits[];
+extern u8 D_80139470_totalDigits[];
+extern u8 *D_80139478_monkeyData;
+extern Model *D_8013947C_models;
 extern Save D_800F4410_gameHi;
 extern Context D_800EC060_roomGrid;
 extern char D_800E7980_viewMatrix[];
@@ -76,19 +76,19 @@ s32 MonkeyBook_Init_80136CC4(void) {
     }
     D_801391AC_totalMonkeys = MonkeyBook_TotalMonkeys_80138ABC();
     D_801391AE_caughtMonkeys = Save_TotalMonkeysCaught_80096390(0);
-    MonkeyBook_FormatNumber3_8013734C(D_801391AE_caughtMonkeys, D_80139468);
+    MonkeyBook_FormatNumber3_8013734C(D_801391AE_caughtMonkeys, D_80139468_caughtDigits);
     if (D_801391AA_showTotal != 0) {
-        MonkeyBook_FormatNumber3_8013734C(D_801391AC_totalMonkeys, D_80139470);
+        MonkeyBook_FormatNumber3_8013734C(D_801391AC_totalMonkeys, D_80139470_totalDigits);
     } else {
-        D_80139470[0] = 0x7F;
-        D_80139470[1] = 0x7F;
-        D_80139470[2] = 0;
+        D_80139470_totalDigits[0] = 0x7F;
+        D_80139470_totalDigits[1] = 0x7F;
+        D_80139470_totalDigits[2] = 0;
     }
     D_801391BC_furthestLevel = 1;
     for (i = 1; i < 25; i++) {
-        D_80139340[i] = 0;
+        D_80139340_levelCleared[i] = 0;
         if (Save_LevelStatus_80096660(i) >= 2) {
-            D_80139340[i] = 1;
+            D_80139340_levelCleared[i] = 1;
         }
         if (Save_LevelStatus_80096660(i) > 0) {
             D_801391BC_furthestLevel = i;
@@ -112,10 +112,10 @@ s32 MonkeyBook_Init_80136CC4(void) {
     MonkeyBook_BuildMonkeyList_80136FF0();
     Mem_Init_8008C0FC();
     count = archive->count;
-    D_8013947C = (Model *)Mem_Smalloc_8008C17C(count * 32);
+    D_8013947C_models = (Model *)Mem_Smalloc_8008C17C(count * 32);
     for (i = 1; i <= count; i++) {
         if (((SourceEntry *)archive)[i].type == 2) {
-            RoomModel_Bind_80015C54(&D_8013947C[i - 1],
+            RoomModel_Bind_80015C54(&D_8013947C_models[i - 1],
                          (u32 *)archive + ((SourceEntry *)archive)[i].offset);
         }
     }
@@ -129,6 +129,6 @@ s32 MonkeyBook_Init_80136CC4(void) {
     Matrix_Identity_8004639C(D_800E7980_viewMatrix);
     D_801391C0_spinAngle = 0;
     D_801391C4_spinSpeed = 16;
-    D_80139478 = Mem_Smalloc_8008C17C(0x4800);
+    D_80139478_monkeyData = Mem_Smalloc_8008C17C(0x4800);
     return 0;
 }

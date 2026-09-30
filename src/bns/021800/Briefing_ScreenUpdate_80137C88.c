@@ -39,7 +39,7 @@ extern State D_8013B9D8_textCursor;
 extern s32 D_8013AEE0_state;
 extern s16 D_8013B4BC_loading;
 extern s16 D_8013B4BE_waitTimer;
-extern u8 D_8013B730[];
+extern u8 D_8013B730_models[];
 extern Pad D_800E53E0_pad;
 
 extern s32 Load_Poll_800116C0(void);
@@ -108,7 +108,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
         }
         Briefing_RunScript_801385B0();
         Briefing_LookAt_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
-        Briefing_UpdateModels_801399DC(D_8013B730);
+        Briefing_UpdateModels_801399DC(D_8013B730_models);
         D_8013AEE0_state = 1;
         D_8013B9D8_textCursor.unk28 = 0;
         D_8013B9D8_textCursor.unk2A = 0;
@@ -180,7 +180,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
     }
     Briefing_RunScript_801385B0();
     Briefing_LookAt_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
-    Briefing_UpdateModels_801399DC(D_8013B730);
+    Briefing_UpdateModels_801399DC(D_8013B730_models);
     Briefing_DrawTunnel_8013AB40();
     return 0;
 }

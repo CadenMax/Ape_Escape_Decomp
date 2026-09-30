@@ -5,7 +5,7 @@ typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-extern s16 D_8013AF7A_actionCursor, D_8013AF78, D_8013AF7C_choosingSlot, D_8013AF88, D_8013AF8A;
+extern s16 D_8013AF7A_actionCursor, D_8013AF78_fileListMode, D_8013AF7C_choosingSlot, D_8013AF88, D_8013AF8A;
 extern void MemCard_StartCheck_80137DC0(s32);
 extern void MemCard_CardThread_801382B4(void);
 extern void MemCard_ThreadStart_80141A40(void (*)(void));
@@ -62,7 +62,7 @@ s32 MemCard_RunFileScreen_8013758C(s32 caller) {
     p->draw.b0 = 0;
 
     D_8013AF7A_actionCursor = 0;
-    D_8013AF78 = 5;
+    D_8013AF78_fileListMode = 5;
     D_8013AF7C_choosingSlot = 0;
     D_8013AF88 = 0;
     D_800EC410_game.bufIdx = 0;

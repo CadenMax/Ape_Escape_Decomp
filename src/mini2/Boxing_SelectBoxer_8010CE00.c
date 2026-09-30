@@ -32,17 +32,17 @@ extern s32 D_800BCEA4_pad2Pressed;
 extern s16 D_80135E78_roster[];
 extern s16 D_80135E50_bestKoTimes[];
 extern s32 D_8014B7A0_boxerModelBufs[];
-extern u8 D_8015DBA0[][0x2A00];
-extern u8 D_801473D0[];
+extern u8 D_8015DBA0_headModelBufs[][0x2A00];
+extern u8 D_801473D0_hudOts[];
 extern MATRIX D_801360E0_camMatrix;
-extern s16 D_8012CF24[];
-extern s16 D_8012CF48[];
-extern s16 D_8012CF70[];
+extern s16 D_8012CF24_carouselOffsets[];
+extern s16 D_8012CF48_selectNameText[];
+extern s16 D_8012CF70_bestKoTimeText[];
 extern u8 *D_8012F044_boxerNames[];
 extern u8 D_8012F110_player1Text[];
 extern u8 D_8012F128_player2Text[];
 extern DrawEnv D_8016A4D0_drawEnvs[];
-extern Blk40 D_8016A3E8[];
+extern Blk40 D_8016A3E8_drawEnvPrims[];
 
 extern void Boxing_Decompress_801116E0(void *, void *);
 extern void Boxing_ClearOTs_80117EC4(void);
@@ -98,13 +98,13 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
     base = 0;
     dir = 0;
     for (i = 0; i < 4; i++) {
-        bufs[i] = D_8015DBA0[i];
+        bufs[i] = D_8015DBA0_headModelBufs[i];
         d = D_80135E78_roster[(sel + D_800BCE14_rosterCount + (m = i - 1)) % D_800BCE14_rosterCount];
         Boxing_Decompress_801116E0(D_8014B7A0_boxerModelBufs + D_8014B7A0_boxerModelBufs[d] / 4, bufs[(base + i) & 3]);
     }
     Boxing_ClearOTs_80117EC4();
     D_800BCE94_bufIdx = 0;
-    D_800BCE4C_hudOt = D_801473D0;
+    D_800BCE4C_hudOt = D_801473D0_hudOts;
     D_800BCE16_sceneTimer = 0;
     D_800BCDFC_frameCount = 0;
     Boxing_ClearScreen_801119F4();
@@ -182,9 +182,9 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         D_801360E0_camMatrix.t[2] = 0xAF0;
         D_801360E0_camMatrix.t[0] = 0;
         if (dir >= 0) {
-            d = D_8012CF24[dir];
+            d = D_8012CF24_carouselOffsets[dir];
         } else {
-            d = -D_8012CF24[-dir];
+            d = -D_8012CF24_carouselOffsets[-dir];
         }
         ofs = d;
         D_801360E0_camMatrix.t[0] = ofs - 0x80;
@@ -227,17 +227,17 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         }
         name = D_8012F044_boxerNames[D_80135E78_roster[d]];
         for (i = 0; i < 0xF; i++) {
-            D_8012CF48[i + 3] = c = name[i];
+            D_8012CF48_selectNameText[i + 3] = c = name[i];
             if (c == 0) {
                 break;
             }
         }
-        D_8012CF48[i + 3] = -1;
+        D_8012CF48_selectNameText[i + 3] = -1;
         if (flags & 8) {
             Boxing_PrintText_80104BA4(player ? D_8012F128_player2Text : D_8012F110_player1Text);
         }
-        Boxing_PrintText_80104BA4(D_8012CF48);
-        Boxing_GetTextRect_80104CB4(D_8012CF48, &r);
+        Boxing_PrintText_80104BA4(D_8012CF48_selectNameText);
+        Boxing_GetTextRect_80104CB4(D_8012CF48_selectNameText, &r);
         Boxing_DrawFrame_80114F98(&r, D_800BCE4C_hudOt + 0x34, 0xF);
         if (D_800BCDFC_frameCount & 8) {
             Boxing_DrawArrows_80115334(&r, D_800BCE4C_hudOt + 0x34, 3);
@@ -245,11 +245,11 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         if ((D_800BCE30_pad1Held & 0xC) && (flags & 4)) {
             s = D_80135E50_bestKoTimes[sel];
             if (s < 0x300) {
-                D_8012CF70[4] = (s >> 8) + 0x31;
+                D_8012CF70_bestKoTimeText[4] = (s >> 8) + 0x31;
                 lo = (u8)D_80135E50_bestKoTimes[sel];
-                D_8012CF70[6] = lo / 10 + 0x30;
-                D_8012CF70[7] = lo % 10 + 0x30;
-                Boxing_PrintText_80104BA4(D_8012CF70);
+                D_8012CF70_bestKoTimeText[6] = lo / 10 + 0x30;
+                D_8012CF70_bestKoTimeText[7] = lo % 10 + 0x30;
+                Boxing_PrintText_80104BA4(D_8012CF70_bestKoTimeText);
             }
         }
         func_8011C408(D_800BCE4C_hudOt + 0x10, D_800BCE8C_curOt, D_800BCE8C_curOt + 0xFFC);
@@ -259,7 +259,7 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         func_8011A470(D_800BCE24_primCursor, &r);
         func_8011C3C8(D_800BCE4C_hudOt + 0x10, D_800BCE24_primCursor);
         D_800BCE24_primCursor += 0xC;
-        func_8011C3C8(D_800BCE4C_hudOt + 0x14, &D_8016A3E8[D_800BCE94_bufIdx]);
+        func_8011C3C8(D_800BCE4C_hudOt + 0x14, &D_8016A3E8_drawEnvPrims[D_800BCE94_bufIdx]);
     } while (!(pad & 0x860));
     func_801196E4(0);
     func_801209D8(0);

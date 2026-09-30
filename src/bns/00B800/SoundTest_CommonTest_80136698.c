@@ -9,9 +9,9 @@ extern char D_80136AE4_strExit[];
 extern char D_80136AF8_strSeStatus[];
 extern s32 D_80136B44_seId;
 extern s32 D_80136B4C_page;
-extern s32 D_80136FD0;
-extern s32 D_80136FD4;
-extern s32 D_80136FD8;
+extern s32 D_80136FD0_commonSeB;
+extern s32 D_80136FD4_commonSeNo;
+extern s32 D_80136FD8_commonSeV;
 
 extern void DebugText_SetPos_8008C4A0(s32, s32);
 extern void DebugText_Printf_8008C7D0(char *, ...);
@@ -51,14 +51,14 @@ s32 SoundTest_CommonTest_80136698(void) {
             D_80136B44_seId = 0;
         }
     } else if (D_800E53E0_pad.repeat & 0x80) {
-        D_80136FD8 = Sound_PlaySE_800878D0(D_80136B44_seId);
+        D_80136FD8_commonSeV = Sound_PlaySE_800878D0(D_80136B44_seId);
     } else if (D_800E53E0_pad.repeat & 0x20) {
-        D_80136FD8 = Sound_PlaySE_800878D0(D_80136B44_seId);
+        D_80136FD8_commonSeV = Sound_PlaySE_800878D0(D_80136B44_seId);
     } else if (D_800E53E0_pad.repeat & 0x100) {
         Sound_StopAllSE_800A350C(0);
     }
-    Sound_GetSEInfo_80088620(D_80136B44_seId, &D_80136FD0, &D_80136FD4);
+    Sound_GetSEInfo_80088620(D_80136B44_seId, &D_80136FD0_commonSeB, &D_80136FD4_commonSeNo);
     DebugText_SetPos_8008C4A0(0x82, 0x82);
-    DebugText_Printf_8008C7D0(D_80136AF8_strSeStatus, D_80136B44_seId, D_80136FD0, D_80136FD4, D_80136FD8);
+    DebugText_Printf_8008C7D0(D_80136AF8_strSeStatus, D_80136B44_seId, D_80136FD0_commonSeB, D_80136FD4_commonSeNo, D_80136FD8_commonSeV);
     return 0;
 }

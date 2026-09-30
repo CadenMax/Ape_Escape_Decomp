@@ -25,7 +25,7 @@ extern s8 D_80139180_levelNameIndex[];
 extern u8 D_80139108_eraNames[];
 extern u8 D_80138FC8_levelNames[];
 extern Label D_80138F80_listLabels[];
-extern Slot D_80139368[];
+extern Slot D_80139368_monkeyList[];
 extern Pad D_800E53E0_pad;
 extern s32 D_800E5548_padRepeat;
 
@@ -78,7 +78,7 @@ s32 MonkeyBook_ListPage_801374DC(void) {
         return -1;
     }
     if (pad & 0x20) {
-        if (D_80139368[D_801391B0_cursor].active == 1) {
+        if (D_80139368_monkeyList[D_801391B0_cursor].active == 1) {
             Sound_PlaySE_800878D0(3);
             MonkeyBook_LoadMonkeyData_80137308(D_801391B0_cursor);
             return 0;

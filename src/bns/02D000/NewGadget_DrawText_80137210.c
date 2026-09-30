@@ -25,14 +25,14 @@ typedef struct {
 } TextState;
 
 extern PolyFT4 *D_800EC414_gamePrim;
-extern TextState D_80138CE0;
+extern TextState D_80138CE0_textCursor;
 extern u8 D_80138BD0_glyphWidths[];
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void NewGadget_DrawText_80137210(u8 *text) {
     PolyFT4 *p = D_800EC414_gamePrim;
-    s32 x = D_80138CE0.x, y = D_80138CE0.y;
-    s32 scale = D_80138CE0.scale;
+    s32 x = D_80138CE0_textCursor.x, y = D_80138CE0_textCursor.y;
+    s32 scale = D_80138CE0_textCursor.scale;
     u32 ch;
 
     for (; (ch = *text) != 0; text++) {
@@ -59,12 +59,12 @@ void NewGadget_DrawText_80137210(u8 *text) {
         p->u3 = u + 15;
         p->v2 = v + 15;
         p->v3 = v + 15;
-        p->clut = D_80138CE0.clut;
-        p->tpage = D_80138CE0.tpage;
-        addp(D_80138CE0.ot, p);
+        p->clut = D_80138CE0_textCursor.clut;
+        p->tpage = D_80138CE0_textCursor.tpage;
+        addp(D_80138CE0_textCursor.ot, p);
         p++;
         x += (D_80138BD0_glyphWidths[ch] * scale) / 16;
     }
-    D_80138CE0.x = x;
+    D_80138CE0_textCursor.x = x;
     D_800EC414_gamePrim = p;
 }

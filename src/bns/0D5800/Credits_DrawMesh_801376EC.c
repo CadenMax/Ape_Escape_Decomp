@@ -30,7 +30,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern MESH_POLY_G4 *D_800EC414_gamePrim;
-extern MESH_POINT *D_80138568;
+extern MESH_POINT *D_80138568_mesh;
 
 extern void Credits_UpdateMeshColours_8013748C(void);
 
@@ -43,7 +43,7 @@ void Credits_DrawMesh_801376EC(void) {
     s32 j;
 
     poly = D_800EC410_game.prim;
-    src = D_80138568;
+    src = D_80138568_mesh;
     ot = D_800EC410_game.ot + 0xFFF;
     Credits_UpdateMeshColours_8013748C();
 

@@ -21,7 +21,7 @@ extern void MemCard_SetState_8013784C(s32, s16);
 extern Entry D_800E1940_cardFile[];
 extern Ctrl D_800E3940_card;
 extern u8 D_8013C5E0_name[];
-extern s16 D_8013C5D4;
+extern s16 D_8013C5D4_savedFileListMode;
 
 s32 MemCard_ConfirmName_8013B49C(void) {
     s32 temp;
@@ -42,7 +42,7 @@ s32 MemCard_ConfirmName_8013B49C(void) {
         MemCard_SetState_8013784C(0x11, 0);
         break;
     default:
-        MemCard_SetState_8013784C(1, D_8013C5D4);
+        MemCard_SetState_8013784C(1, D_8013C5D4_savedFileListMode);
         break;
     }
     return 0;

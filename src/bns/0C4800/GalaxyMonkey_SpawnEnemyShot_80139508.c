@@ -19,16 +19,16 @@ typedef struct Entry {
     Vec2U unk8;
 } Entry;
 
-extern s32 D_8013F430;
-extern Entry *D_8013FD24;
+extern s32 D_8013F430_level;
+extern Entry *D_8013FD24_enemyShots;
 
 void GalaxyMonkey_SpawnEnemyShot_80139508(u16 *pos, Vec2 *dir, s8 kind) {
     Entry *shot;
     s32 i;
     s32 n;
 
-    shot = D_8013FD24;
-    n = (D_8013F430 * 32) / 100;
+    shot = D_8013FD24_enemyShots;
+    n = (D_8013F430_level * 32) / 100;
     if (n > 32) {
         n = 32;
     }

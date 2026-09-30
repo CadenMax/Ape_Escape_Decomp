@@ -25,12 +25,12 @@ typedef struct Part {
 } Part;
 
 extern Part D_80168970_particles[];
-extern s16 D_8012CEC4[];
-extern s16 D_8012CED4[];
+extern s16 D_8012CEC4_particleLife[];
+extern s16 D_8012CED4_particleTex[];
 extern Tex16 D_80135EA0_textures[];
 extern s16 D_8012E354_sinTable[];
-extern s32 D_8012CEE4[];
-extern s32 D_8012CF04[];
+extern s32 D_8012CEE4_sparkSpreadMatrixA[];
+extern s32 D_8012CF04_sparkSpreadMatrixB[];
 extern s32 Boxing_Rand_80111D38(void);
 extern void func_8011CB08(void *, SVECTOR *, void *);
 
@@ -59,10 +59,10 @@ static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 arg4) {
     p->unkA = 0;
     p->unkC = 0;
     p->unk20 = type;
-    tex = &D_80135EA0_textures[D_8012CED4[type]];
+    tex = &D_80135EA0_textures[D_8012CED4_particleTex[type]];
     p->unk23 = 0;
     p->unk24 = tex;
-    c = D_8012CEC4[type];
+    c = D_8012CEC4_particleLife[type];
     p->unk22 = arg4;
     p->unk21 = c;
     return p;
@@ -97,7 +97,7 @@ void Boxing_SpawnHitSparks_8010C88C(s16 x, s16 y, s16 z, s16 n, SVECTOR *dir) {
     if (p == 0) {
         return;
     }
-    func_8011CB08(D_8012CEE4, &v, &p->unk8);
+    func_8011CB08(D_8012CEE4_sparkSpreadMatrixA, &v, &p->unk8);
     if (n < 0x60) {
         return;
     }
@@ -105,5 +105,5 @@ void Boxing_SpawnHitSparks_8010C88C(s16 x, s16 y, s16 z, s16 n, SVECTOR *dir) {
     if (p == 0) {
         return;
     }
-    func_8011CB08(D_8012CF04, &v, &p->unk8);
+    func_8011CB08(D_8012CF04_sparkSpreadMatrixB, &v, &p->unk8);
 }

@@ -18,13 +18,13 @@ typedef struct {
 } Rect;
 
 extern u8 *D_800BCE24_primCursor;
-extern u32 D_8012EEB8[];
+extern u32 D_8012EEB8_frameColors[];
 extern void func_8011C3C8(void *, void *);
 extern void func_8011C448(void *);
 extern void func_8011C468(void *, s32, s32, s32, s32);
 
 void Boxing_DrawFrame_80114F98(Rect *r, void *ot, u16 flags) {
-    u32 col = D_8012EEB8[(flags >> 8) & 0xF];
+    u32 col = D_8012EEB8_frameColors[(flags >> 8) & 0xF];
     u32 c2;
     Tile *t;
     LineF3 *l;

@@ -21,7 +21,7 @@ typedef struct Point16 {
     s16 pad6;
 } Point16;
 
-extern Particle *D_8013FD20;
+extern Particle *D_8013FD20_playerShots;
 
 void GalaxyMonkey_SpawnPlayerShot_801396AC(Point16 *pos, Vec16 *dir, u8 player)
 {
@@ -29,7 +29,7 @@ void GalaxyMonkey_SpawnPlayerShot_801396AC(Point16 *pos, Vec16 *dir, u8 player)
     s32 i;
     s32 vel;
 
-    shot = D_8013FD20;
+    shot = D_8013FD20_playerShots;
     i = 0;
     do {
         i++;

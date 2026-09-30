@@ -6,10 +6,10 @@ typedef struct {
     s32 unk4;
 } UnkStruct8013FD98;
 
-extern UnkStruct8013FD98 D_8013FD98;
+extern UnkStruct8013FD98 D_8013FD98_gameOverState;
 
 void GalaxyMonkey_ResetGameOver_8013E738(void) {
-    D_8013FD98.unk0 = 0;
-    D_8013FD98.unk4 = -1;
-    D_8013FD98.unk2 = 0;
+    D_8013FD98_gameOverState.unk0 = 0;
+    D_8013FD98_gameOverState.unk4 = -1;
+    D_8013FD98_gameOverState.unk2 = 0;
 }

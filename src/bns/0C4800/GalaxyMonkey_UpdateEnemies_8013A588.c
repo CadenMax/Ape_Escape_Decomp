@@ -15,7 +15,7 @@ typedef struct {
     Item item;
 } Entry;
 
-extern Entry D_8013F458[16];
+extern Entry D_8013F458_enemies[16];
 extern Game D_800EC410_game;
 extern MATRIX D_800E7DC0_projVerts;
 
@@ -31,7 +31,7 @@ extern void RoomModel_Draw_80017F1C(u32 *, MATRIX *, Item *, s32);
 
 void GalaxyMonkey_UpdateEnemies_8013A588(void) {
     s32 i;
-    Entry *e = D_8013F458;
+    Entry *e = D_8013F458_enemies;
 
     for (i = 0; i < 16; i++, e++) {
         if (e->active) {

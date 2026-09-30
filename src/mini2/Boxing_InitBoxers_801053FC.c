@@ -25,13 +25,13 @@ typedef struct {
 
 extern Player D_80146380_boxers[];
 extern u8 D_8014B7A0_boxerModelBufs[];
-extern u8 D_80159FA0[];
-extern u8 D_801613A0[];
+extern u8 D_80159FA0_boxerModelCopies[];
+extern u8 D_801613A0_boxer2ModelCopy[];
 extern u8 *D_800BCE80_anims;
 extern s16 D_800BCE2A_downCount;
 extern s16 D_800BCE28_downTimer;
 extern u16 D_800BCE04_gameFlags;
-extern u16 D_800BCE08;
+extern u16 D_800BCE08_menuPadPort;
 extern void Boxing_InitBoxerPrims_80104FF0(Player *, s32);
 extern void Boxing_ResetBoxerState_80104DC8(Player *, s32);
 extern void Boxing_InitCpuParams_8011311C(Player *, s32);
@@ -61,12 +61,12 @@ void Boxing_InitBoxers_801053FC(void) {
     d = D_8014B7A0_boxerModelBufs;
     q[0].unk3AC = d + ((s32 *)d)[1];
     q[0].unk3A4 = d + ((s32 *)d)[0];
-    d = D_80159FA0;
+    d = D_80159FA0_boxerModelCopies;
     q[0].unk3A8 = d + ((s32 *)d)[0];
     d -= 0x7400;
     q[1].unk3AC = d + ((s32 *)d)[1];
     q[1].unk3A4 = d + ((s32 *)d)[0];
-    d = D_801613A0;
+    d = D_801613A0_boxer2ModelCopy;
     q[1].unk3A8 = d + ((s32 *)d)[0];
     Boxing_InitBoxerPrims_80104FF0(&q[0], 0);
     Boxing_ResetBoxerState_80104DC8(&q[0], 0);
@@ -85,7 +85,7 @@ void Boxing_InitBoxers_801053FC(void) {
     Boxing_InitCpuParams_8011311C(r, 0);
     D_800BCE28_downTimer = D_800BCE2A_downCount = 0;
     if (!(D_800BCE04_gameFlags & 0x1000)) {
-        v = D_800BCE08;
+        v = D_800BCE08_menuPadPort;
         q[0].unk786 = v;
         v ^= 1;
     } else {

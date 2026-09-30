@@ -22,7 +22,7 @@ extern s32 D_800BCF78_lastFileSize;
 extern Str17 D_80100340_cdPrefix[];
 extern Str17 D_80178170_pathBuf[];
 extern char D_80100334_errFmt[];
-extern u8 D_801793B8[];
+extern u8 D_801793B8_loadSectorBuf[];
 extern void func_80123998(char *, char *);
 extern s32 func_8012AFB8(CdFile *, char *);
 extern s32 func_80129384(s32, u8 *, u8 *);
@@ -118,11 +118,11 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
             while (func_80129384(2, file.pos, 0) == 0) {
             }
         }
-        while (func_8012C098(1, D_801793B8, 0x80) == 0) {
+        while (func_8012C098(1, D_801793B8_loadSectorBuf, 0x80) == 0) {
         }
         while (func_8012C234(1, result) > 0) {
         }
-        func_80123958(D_801793B8, buf + (size - rem), rem + 1);
+        func_80123958(D_801793B8_loadSectorBuf, buf + (size - rem), rem + 1);
     }
     return buf;
 }

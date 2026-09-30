@@ -3,7 +3,7 @@
 extern volatile s32 D_80118C38;
 extern u8 D_8011CAE0[];
 extern s32 D_8011CAF0[];
-extern volatile s32 *D_80118C60;
+extern volatile s32 *D_80118C60_intrStat;
 extern s32 D_80118C34_padPorts;
 extern void (*D_80118C04)(s32);
 extern void func_8010DD00(void);
@@ -20,7 +20,7 @@ void LibPad_padStartCom_80112570(void) {
     func_8010DD00();
     func_80112E34(2, D_8011CAE0);
     func_80112E24(2, D_8011CAE0);
-    p = D_80118C60;
+    p = D_80118C60_intrStat;
     p[0] = -2;
     p[1] |= 1;
     func_801111B0(3, 0);

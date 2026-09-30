@@ -55,7 +55,7 @@ typedef struct Obj {
     /* 0x776 */ s16 unk776;
 } Obj;
 
-extern MATRIX D_8012CC88;
+extern MATRIX D_8012CC88_identityMatrix;
 
 void Boxing_ResetBoxerState_80104DC8(Obj *o) {
     s16 i;
@@ -70,8 +70,8 @@ void Boxing_ResetBoxerState_80104DC8(Obj *o) {
     o->unk3A = o->unk3C = o->unk3E = 0;
     o->unk40 = o->unk42 = 0;
     o->unk44 = o->unk46 = 0;
-    o->unk29C = D_8012CC88;
-    o->unk2BC = D_8012CC88;
+    o->unk29C = D_8012CC88_identityMatrix;
+    o->unk2BC = D_8012CC88_identityMatrix;
 
     for (i = 0; i < 2; i++) {
         o->unk2DC[i].vx = o->unk2DC[i].vy = o->unk2DC[i].vz = 0;

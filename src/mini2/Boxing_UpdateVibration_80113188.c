@@ -15,7 +15,7 @@ typedef struct Vib {
 
 extern Ent D_80146380_boxers[];
 extern Vib D_8016A468_padAct[];
-extern u8 D_8012EE20[];
+extern u8 D_8012EE20_vibPatterns[];
 extern u32 D_800BCE00_options;
 extern u32 D_800BCD58_vibrationBits[2];
 extern s16 D_800BCE06_playerFlags;
@@ -85,7 +85,7 @@ void Boxing_UpdateVibration_80113188(void) {
                     k = 7;
                 }
                 if (on && k) {
-                    D_8016A468_padAct[n].unk2 = D_8012EE20[((D_800BCDFC_frameCount >> 1) & 7) + k * 8];
+                    D_8016A468_padAct[n].unk2 = D_8012EE20_vibPatterns[((D_800BCDFC_frameCount >> 1) & 7) + k * 8];
                 }
                 break;
             }

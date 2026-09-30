@@ -24,7 +24,7 @@ extern void GalaxyMonkey_VSyncCallback_801365E8(void);
 extern void D_8005CF54(void);
 extern Cam D_800EC060_roomGrid;
 extern Game D_800EC410_game;
-extern State D_8013F420;
+extern State D_8013F420_playState;
 extern u8 D_8013F024_loadList[];
 extern Unk8 D_8013EC18_clearRect;
 
@@ -96,12 +96,12 @@ void GalaxyMonkey_Main_80137694(void) {
         }
         GalaxyMonkey_JoinScreen_80136744();
         GalaxyMonkey_Play_80138C70();
-        switch (D_8013F420.unk22) {
+        switch (D_8013F420_playState.unk22) {
         case 2:
-            D_8013F420.unk2C = D_8013F420.unk28;
+            D_8013F420_playState.unk2C = D_8013F420_playState.unk28;
             break;
         case 3:
-            D_8013F420.unk30 = D_8013F420.unk28;
+            D_8013F420_playState.unk30 = D_8013F420_playState.unk28;
             break;
         }
     }

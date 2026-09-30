@@ -13,7 +13,7 @@ extern s16 D_800BCE3C_camRot;
 extern s16 D_800BCE3E_camRotY;
 extern s16 D_800BCE40_camRotZ;
 extern Cfg D_801360E0_camMatrix;
-extern Cfg D_80147450;
+extern Cfg D_80147450_camMatrix2;
 extern void func_8011CF98(s16 *, Cfg *);
 
 void Boxing_CameraSweep_8010BD58(void) {
@@ -32,11 +32,11 @@ void Boxing_CameraSweep_8010BD58(void) {
     D_800BCE40_camRotZ = 0;
     func_8011CF98(p, &D_801360E0_camMatrix);
     D_800BCE3E_camRotY = half - 0x7D;
-    func_8011CF98(p, &D_80147450);
-    D_80147450.unk14 = 0;
+    func_8011CF98(p, &D_80147450_camMatrix2);
+    D_80147450_camMatrix2.unk14 = 0;
     D_801360E0_camMatrix.unk14 = 0;
-    D_80147450.unk18 = 0x90;
+    D_80147450_camMatrix2.unk18 = 0x90;
     D_801360E0_camMatrix.unk18 = 0x90;
-    D_80147450.unk1C = 0x11F4 - w * 2;
+    D_80147450_camMatrix2.unk1C = 0x11F4 - w * 2;
     D_801360E0_camMatrix.unk1C = 0x11F4 - w * 2;
 }

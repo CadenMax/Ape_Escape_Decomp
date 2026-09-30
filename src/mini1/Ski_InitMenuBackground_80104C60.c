@@ -49,9 +49,9 @@ extern DispEnv D_80179C58_dispEnvs[2];
 extern DrawEnv D_80179C80_drawEnvs[2];
 extern Tile D_8016F268[2];
 extern Tile D_80141E10[2];
-extern SprtSet D_8015EE68[2];
-extern DrMode D_8016F240[2];
-extern s32 D_801383C4[];
+extern SprtSet D_8015EE68_menuBgSprites[2];
+extern DrMode D_8016F240_menuBgDrawModes[2];
+extern s32 D_801383C4_menuBgColors[];
 extern u16 D_800BCED4_options;
 extern u16 D_800BCEC0_raceFlags;
 
@@ -106,7 +106,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         t->b0 = 0x60;
         func_801280B8(t2);
         func_80127FD8(t2, 1);
-        s = D_8015EE68[i].s;
+        s = D_8015EE68_menuBgSprites[i].s;
         t2->x0 = 0xC4;
         t2->w = 6;
         t2->g0 = 0x40;
@@ -132,7 +132,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
                 }
             }
         }
-        func_80128148(&D_8016F240[i], 0, 0, func_80127EF8(0, 0, 0x280, 0), 0);
+        func_80128148(&D_8016F240_menuBgDrawModes[i], 0, 0, func_80127EF8(0, 0, 0x280, 0), 0);
     }
     if ((D_800BCED4_options & 0x4000) && !(D_800BCEC0_raceFlags & 0x400)) {
         theme += 2;
@@ -148,7 +148,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
     func_80125560(&r, 0x230, 0x1E3);
     func_801251F4(0);
     for (i = 0; i < 5; i++) {
-        { s32 *tb = D_801383C4; s32 k = i * 3; c = (ColPair *)&tb[theme * 15 + k]; }
+        { s32 *tb = D_801383C4_menuBgColors; s32 k = i * 3; c = (ColPair *)&tb[theme * 15 + k]; }
         r0 = c->r0;
         g0 = (u16)c->g0;
         b0 = (u16)c->b0;

@@ -4,8 +4,8 @@
 extern u8 *D_800BCE6C_curOt;
 extern s16 D_800BCED6_propTextCount;
 extern s16 D_800BCE98_bufIdx;
-extern u16 D_80137F24[];
-extern volatile u8 D_80138024[];
+extern u16 D_80137F24_propGlyphs[];
+extern volatile u8 D_80138024_propGlyphsExt[];
 extern Sprt D_801420C8_propTextSprites[][0x40];
 extern void func_80127F58(void *, void *);
 
@@ -38,13 +38,13 @@ void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut) {
             if (c >= 0x21) {
                 c -= 0x20;
                 if (c < 0x40) {
-                    wh = D_80137F24[c * 2 + 1];
+                    wh = D_80137F24_propGlyphs[c * 2 + 1];
                     a = 0;
                     e = 2;
                 } else {
                     k = (u8)(c - 0x40) * 8;
-                    a = (s8)D_80138024[k];
-                    wh = (D_80138024[k + 5] << 8) | D_80138024[k + 4];
+                    a = (s8)D_80138024_propGlyphsExt[k];
+                    wh = (D_80138024_propGlyphsExt[k + 5] << 8) | D_80138024_propGlyphsExt[k + 4];
                     e = 2;
                 }
                 w += e + (a + (wh & 0xFF));
@@ -75,11 +75,11 @@ done:
             return;
         }
         if (c < 0x40) {
-            uv = D_80137F24[c * 2] + 0x4000;
-            wh = D_80137F24[c * 2 + 1];
+            uv = D_80137F24_propGlyphs[c * 2] + 0x4000;
+            wh = D_80137F24_propGlyphs[c * 2 + 1];
             if (uv & 1) {
                 dx = -1;
-                uv = D_80137F24[c * 2] + 0x3FFF;
+                uv = D_80137F24_propGlyphs[c * 2] + 0x3FFF;
                 wh++;
             } else {
                 dx = 0;
@@ -89,10 +89,10 @@ done:
         } else {
             c -= 0x40;
             k = c * 8;
-            dx = (s8)D_80138024[k];
-            dy = (s8)D_80138024[k + 1];
-            uv = ((D_80138024[k + 3] << sh) + D_80138024[k + 2]) - 0x8000;
-            wh = (D_80138024[k + 5] << 8) | D_80138024[k + 4];
+            dx = (s8)D_80138024_propGlyphsExt[k];
+            dy = (s8)D_80138024_propGlyphsExt[k + 1];
+            uv = ((D_80138024_propGlyphsExt[k + 3] << sh) + D_80138024_propGlyphsExt[k + 2]) - 0x8000;
+            wh = (D_80138024_propGlyphsExt[k + 5] << 8) | D_80138024_propGlyphsExt[k + 4];
             sp = 2;
         }
         ww = wh & 0xFF;

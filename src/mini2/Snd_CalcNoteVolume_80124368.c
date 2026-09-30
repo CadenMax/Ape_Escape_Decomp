@@ -21,7 +21,7 @@ extern Unk0F4C *D_80170F4C_sndChannel;
 extern Unk0F40 *D_80170F40_sndProgram;
 extern Unk0F44 *D_80170F44_sndTone;
 extern SndSeq D_8016F3F8_sndSeqs[];
-extern u8 *D_8016F3E0;
+extern u8 *D_8016F3E0_sndVelocityTable;
 extern u8 D_801358CC_panTable[];
 
 u16 Snd_CalcNoteVolume_80124368(u8 seq, u8 arg1, u8 arg2) {
@@ -33,7 +33,7 @@ u16 Snd_CalcNoteVolume_80124368(u8 seq, u8 arg1, u8 arg2) {
     p = D_8016F3F8_sndSeqs;
     p += seq;
     temp = D_80170F4C_sndChannel->unkE * D_80170F40_sndProgram->unk1 *
-           D_8016F3E0[p->data2 + 2] * D_80170F44_sndTone->unkB;
+           D_8016F3E0_sndVelocityTable[p->data2 + 2] * D_80170F44_sndTone->unkB;
     tmp = ((temp >> 14) * D_801358CC_panTable[arg2 + ((arg1 >> 1) & 0x7E)]) >> 7;
     val = tmp;
     if (D_80170F44_sndTone->unkA != 0) {

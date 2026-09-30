@@ -21,7 +21,7 @@ extern s16 D_801391B2_nextMonkey;
 extern s16 D_801391B4_monkeyCount;
 extern s16 D_801391BA_levelIdx;
 extern u8 D_80139200_levelOrder[];
-extern Slot D_80139368[];
+extern Slot D_80139368_monkeyList[];
 extern s32 Level_FirstRoom_8009772C(s32);
 extern u8 *Save_GetRoomMonkeyStates_80096384(void);
 
@@ -38,9 +38,9 @@ s32 MonkeyBook_BuildMonkeyList_80136FF0(void) {
     D_801391B2_nextMonkey = 0;
     D_801391B4_monkeyCount = 0;
     for (i = 0; i < 32; i++) {
-        D_80139368[i].ptr = 0;
-        D_80139368[i].active = 0;
-        D_80139368[i].id = 0;
+        D_80139368_monkeyList[i].ptr = 0;
+        D_80139368_monkeyList[i].active = 0;
+        D_80139368_monkeyList[i].id = 0;
     }
     lv = (Level *)0x80102400;
     id = D_80139200_levelOrder[D_801391BA_levelIdx];
@@ -60,10 +60,10 @@ s32 MonkeyBook_BuildMonkeyList_80136FF0(void) {
                 break;
             }
             if ((u8)(types[k] - 2) < 2) {
-                D_80139368[D_801391B4_monkeyCount].active = 1;
+                D_80139368_monkeyList[D_801391B4_monkeyCount].active = 1;
             }
-            D_80139368[D_801391B4_monkeyCount].id = base[k].unk0;
-            D_80139368[D_801391B4_monkeyCount].ptr = &base[k];
+            D_80139368_monkeyList[D_801391B4_monkeyCount].id = base[k].unk0;
+            D_80139368_monkeyList[D_801391B4_monkeyCount].ptr = &base[k];
             if (++D_801391B4_monkeyCount >= 0x19) {
                 D_801391B4_monkeyCount = 0x18;
             }

@@ -20,10 +20,10 @@ typedef struct Pad {
     u8 unkE8;
 } Pad;
 
-extern SioRegs *D_80118C64;
-extern volatile s32 *D_80118C60;
-extern u32 D_8011CD80;
-extern u32 D_8011CD84;
+extern SioRegs *D_80118C64_sioRegs;
+extern volatile s32 *D_80118C60_intrStat;
+extern u32 D_8011CD80_sioTimerStart;
+extern u32 D_8011CD84_sioTimeout;
 extern s32 D_80118C44;
 extern void func_80114864(s32);
 extern s32 func_80114884(void);
@@ -41,19 +41,19 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
     } else {
         baud = 0x88;
     }
-    while (!(D_80118C64->stat & 2)) {
+    while (!(D_80118C64_sioRegs->stat & 2)) {
     }
     func_80114864(400);
-    in = D_80118C64->data & 0xFF;
+    in = D_80118C64_sioRegs->data & 0xFF;
     if (p->unk44 != 0 || (in >> 4) != 8) {
-        D_80118C64->baud = baud;
+        D_80118C64_sioRegs->baud = baud;
     } else {
-        D_80118C64->baud = 0x22;
+        D_80118C64_sioRegs->baud = 0x22;
     }
-    if (!(*D_80118C60 & 0x80)) {
+    if (!(*D_80118C60_intrStat & 0x80)) {
         do {
             u32 t = *(volatile u16 *)0x1F801120;
-            if (t < D_8011CD80) {
+            if (t < D_8011CD80_sioTimerStart) {
                 if (*(volatile u16 *)0x1F801128 != 0) {
                     t += *(volatile u16 *)0x1F801128;
                 } else {
@@ -61,21 +61,21 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
                 }
             }
             if (*(volatile u16 *)0x1F801124 & 0x200) {
-                if (t - D_8011CD80 >= D_8011CD84) {
+                if (t - D_8011CD80_sioTimerStart >= D_8011CD84_sioTimeout) {
                     return -2;
                 }
             }
-            if ((t - D_8011CD80) >> 3 >= D_8011CD84) {
+            if ((t - D_8011CD80_sioTimerStart) >> 3 >= D_8011CD84_sioTimeout) {
                 return -2;
             }
-        } while (!(*D_80118C60 & 0x80));
+        } while (!(*D_80118C60_intrStat & 0x80));
     }
     if (p->unkE8 != 8 && D_80118C44 == 2) {
         func_80114864(0x3C);
         while (!func_80114884()) {
         }
     }
-    D_80118C64->data = out;
+    D_80118C64_sioRegs->data = out;
     p->unk45++;
     if (*(volatile u8 *)&p->unk44 != 0xFF) {
 

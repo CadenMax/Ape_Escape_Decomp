@@ -17,8 +17,8 @@ typedef struct {
     u16 unk78;
 } StructB;
 
-extern StructA D_8013F420;
-extern StructB D_8013FC38;
+extern StructA D_8013F420_playState;
+extern StructB D_8013FC38_players;
 
 extern void GalaxyMonkey_DrawSegmentDigit_8013CAD4(s32, s32, s32, s32);
 
@@ -26,11 +26,11 @@ void GalaxyMonkey_UpdateClock_8013CC30(void) {
     s32 frames;
     s32 val;
 
-    frames = D_8013F420.unk18;
+    frames = D_8013F420_playState.unk18;
     if (frames < 0) {
         return;
     }
-    if (D_8013F420.unk1C > 0) {
+    if (D_8013F420_playState.unk1C > 0) {
         return;
     }
 
@@ -44,17 +44,17 @@ void GalaxyMonkey_UpdateClock_8013CC30(void) {
     GalaxyMonkey_DrawSegmentDigit_8013CAD4(val % 10, 0x140, 0xC4, 2);
 
     if (frames > 0) {
-        D_8013F420.unk18 = frames - 1;
+        D_8013F420_playState.unk18 = frames - 1;
         return;
     }
 
-    D_8013F420.unk18 = -1;
-    if (D_8013FC38.unk1D != 0) {
-        D_8013FC38.unk40 = D_8013FC38.unk40 + 1;
+    D_8013F420_playState.unk18 = -1;
+    if (D_8013FC38_players.unk1D != 0) {
+        D_8013FC38_players.unk40 = D_8013FC38_players.unk40 + 1;
     }
-    if (D_8013FC38.unk55 != 0) {
-        D_8013FC38.unk78 = D_8013FC38.unk78 + 1;
+    if (D_8013FC38_players.unk55 != 0) {
+        D_8013FC38_players.unk78 = D_8013FC38_players.unk78 + 1;
     }
-    D_8013FC38.unk1D = 0;
-    D_8013FC38.unk55 = 0;
+    D_8013FC38_players.unk1D = 0;
+    D_8013FC38_players.unk55 = 0;
 }

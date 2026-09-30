@@ -54,10 +54,10 @@ typedef struct {
     Body b;
 } Obj;
 
-extern Score D_8013FC38[];
+extern Score D_8013FC38_players[];
 extern Award D_8013F19C_enemyAwards[];
-extern Counter D_8013FC18;
-extern Particle *D_8013FD20;
+extern Counter D_8013FC18_enemyTargets;
+extern Particle *D_8013FD20_playerShots;
 
 extern void GalaxyMonkey_SpawnScorePopup_8013829C(s32, s32, void *, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -84,7 +84,7 @@ void GalaxyMonkey_CheckEnemyHits_8013A308(Obj *o) {
         return;
     }
     r = b->radius;
-    p = D_8013FD20;
+    p = D_8013FD20_playerShots;
     for (i = 0; i < 24; i++, p++) {
         if (p->active == 0) {
             continue;
@@ -97,20 +97,20 @@ void GalaxyMonkey_CheckEnemyHits_8013A308(Obj *o) {
         if (dx + dy < m3) {
             p->active = 0;
             b->hit = 1;
-            D_8013FC38[p->owner - 1].unk0[14]++;
+            D_8013FC38_players[p->owner - 1].unk0[14]++;
             if (o->state == 1) {
                 b->vx += p->vx >> 9;
                 b->vy += p->vy >> 9;
             }
             if (--b->hits <= 0) {
-                D_8013FC38[p->owner - 1].unk0[14] += D_8013F19C_enemyAwards[o->state - 1].pts;
+                D_8013FC38_players[p->owner - 1].unk0[14] += D_8013F19C_enemyAwards[o->state - 1].pts;
                 GalaxyMonkey_SpawnScorePopup_8013829C((b->x >> 3) + 0xC0, (b->y >> 3) + 0x80, D_8013F19C_enemyAwards[o->state - 1].str, p->owner - 1);
                 o->state = 0;
                 v.vx = b->x >> 1;
                 v.vy = b->y >> 1;
                 v.vz = b->z >> 1;
                 Effect_Spawn_80069918(0x105, &v);
-                c = D_8013FC18.unk18++;
+                c = D_8013FC18_enemyTargets.unk18++;
                 if ((c & 7) == 0) {
                     GalaxyMonkey_SpawnPowerUp_8013B8F8(1, &b->x, &p->vx);
                 }

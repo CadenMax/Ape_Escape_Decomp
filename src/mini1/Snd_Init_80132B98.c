@@ -29,7 +29,7 @@ typedef struct {
 } Struct101134;
 
 extern SndCtl D_801806C0_sndCtl;
-extern Struct101134 D_80101134;
+extern Struct101134 D_80101134_spuSilentBlock;
 extern SpuRegs *D_8017EBB4_spuRegs;
 extern void *D_8017EB80_spuDmaMadr;
 extern void *D_8017EB84_spuDmaBcr;
@@ -58,7 +58,7 @@ void Snd_Init_80132B98(void) {
 
     ctl = &D_801806C0_sndCtl;
     p = (u16 *)0x1F801C00;
-    sp10 = D_80101134;
+    sp10 = D_80101134_spuSilentBlock;
     for (i = 0; i < 0x100; i++) {
         p[i] = 0;
     }

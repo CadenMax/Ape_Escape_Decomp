@@ -6,14 +6,14 @@ typedef struct Unk801380E8 {
     u8 unk5[7];
 } Unk801380E8;
 
-extern Unk801380E8 D_801380E8[];
+extern Unk801380E8 D_801380E8_particles[];
 
 void Credits_ClearParticles_80136E58(void) {
     s32 i;
     Unk801380E8 *p;
 
     i = 0x5F;
-    p = D_801380E8;
+    p = D_801380E8_particles;
     do {
         p->unk4 = 0;
         i--;

@@ -22,7 +22,7 @@ typedef struct {
     Sprt spr[2][8];
 } Num;
 
-extern s16 D_800BCD30[4];
+extern s16 D_800BCD30_digitDivisors[4];
 extern Tex D_80135EA0_textures[];
 
 void Boxing_InitNumber_8010DC20(Num *n, s16 v) {
@@ -31,8 +31,8 @@ void Boxing_InitNumber_8010DC20(Num *n, s16 v) {
 
     n->val = v;
     for (i = 0; i < 4; i++) {
-        n->d[i] = v / D_800BCD30[i];
-        v = v % D_800BCD30[i];
+        n->d[i] = v / D_800BCD30_digitDivisors[i];
+        v = v % D_800BCD30_digitDivisors[i];
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {

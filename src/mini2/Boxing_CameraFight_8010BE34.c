@@ -14,7 +14,7 @@ typedef struct Ent {
 extern SVECTOR D_800BCE3C_camRot;
 extern u16 D_800BCE04_gameFlags;
 extern MATRIX D_801360E0_camMatrix[];
-extern MATRIX D_80147450[];
+extern MATRIX D_80147450_camMatrix2[];
 extern Ent D_80146380_boxers[];
 extern void func_8011CF98(SVECTOR *, MATRIX *);
 extern void func_8011CB08(MATRIX *, SVECTOR *, SVECTOR *);
@@ -55,7 +55,7 @@ void Boxing_CameraFight_8010BE34(void) {
             if (i == 0) {
                 m = D_801360E0_camMatrix;
             } else {
-                m = D_80147450;
+                m = D_80147450_camMatrix2;
             }
             e = &D_80146380_boxers[k];
             D_800BCE3C_camRot.vx = rx;
@@ -76,7 +76,7 @@ void Boxing_CameraFight_8010BE34(void) {
         m0->t[0] = 0;
         m0->t[2] = 0xFA0;
         func_8011CF98(&D_800BCE3C_camRot, m0);
-        m2 = D_80147450;
+        m2 = D_80147450_camMatrix2;
         *m2 = *m0;
         a.vx = (e[0].unk2 + e[1].unk2) / 2;
         a.vy = (e[0].unk4 + e[1].unk4) / 2;

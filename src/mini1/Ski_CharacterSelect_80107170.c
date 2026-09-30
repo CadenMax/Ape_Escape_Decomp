@@ -58,15 +58,15 @@ extern u8 *D_800BCE6C_curOt;
 extern s16 D_800BCE98_bufIdx;
 extern s16 D_800BCE66_geomScreen[1];
 extern s16 D_800BCED0_rightStickY;
-extern s16 D_800BCED2;
+extern s16 D_800BCED2_rightStickYP2;
 extern s16 D_800BCED6_propTextCount;
 extern s16 D_800BCEA0_textGlyphCount;
 extern s32 D_800BCF18_pad1Pressed;
 extern s32 D_800BCF1C_pad2Pressed;
-extern s16 D_801384D8[];
+extern s16 D_801384D8_charSelectOrder[];
 extern SVECTOR D_801384E4[2][11];
-extern u16 D_801384B4[];
-extern MATRIX D_80142C08;
+extern u16 D_801384B4_menuScrollCurve[];
+extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40;
 extern u8 D_80144E98[][2][0x100];
 extern DrawEnv D_80179C80_drawEnvs[];
@@ -175,7 +175,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
     u8 *w;
 
     for (i = 0; i < 4; i++) {
-        if (D_801384D8[i] == chr) {
+        if (D_801384D8_charSelectOrder[i] == chr) {
             break;
         }
     }
@@ -267,7 +267,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             se[D_800BCE98_bufIdx].x = 0xE5 - v / 2;
             se[D_800BCE98_bufIdx].y = 0x5B - v / 2;
         }
-        sd[D_800BCE98_bufIdx].v = se[D_800BCE98_bufIdx].v = (u8)D_801384D8[cur] * 16;
+        sd[D_800BCE98_bufIdx].v = se[D_800BCE98_bufIdx].v = (u8)D_801384D8_charSelectOrder[cur] * 16;
         func_80127F58(D_800BCE6C_curOt + 4, &sd[D_800BCE98_bufIdx]);
         func_80127F58(D_800BCE6C_curOt + 4, &se[D_800BCE98_bufIdx]);
         func_80127F58(D_800BCE6C_curOt + 4, &mf[D_800BCE98_bufIdx]);
@@ -281,8 +281,8 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             sg[D_800BCE98_bufIdx][i].x = x0;
             sh[D_800BCE98_bufIdx][i].x = x1;
             sh[D_800BCE98_bufIdx][i].y = y1 + yo;
-            sh[D_800BCE98_bufIdx][i].u = sg[D_800BCE98_bufIdx][i].u = (D_801384D8[cur] / 3) * 0x60;
-            sh[D_800BCE98_bufIdx][i].v = sg[D_800BCE98_bufIdx][i].v = (D_801384D8[cur] % 3) * 60 + i * 12;
+            sh[D_800BCE98_bufIdx][i].u = sg[D_800BCE98_bufIdx][i].u = (D_801384D8_charSelectOrder[cur] / 3) * 0x60;
+            sh[D_800BCE98_bufIdx][i].v = sg[D_800BCE98_bufIdx][i].v = (D_801384D8_charSelectOrder[cur] % 3) * 60 + i * 12;
             func_80127F58(D_800BCE6C_curOt + 4, &sg[D_800BCE98_bufIdx][i]);
             func_80127F58(D_800BCE6C_curOt + 4, &sh[D_800BCE98_bufIdx][i]);
         }
@@ -304,16 +304,16 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             if (timer != 0) {
                 j = 0x208 - (timer << 3);
             }
-            if (D_801384D8[cur] == i) {
+            if (D_801384D8_charSelectOrder[cur] == i) {
                 rnd[i] += j + (j >> 2);
             } else {
                 rnd[i] += 10;
             }
         }
         if (scroll >= 0) {
-            h2 = D_801384B4[scroll];
+            h2 = D_801384B4_menuScrollCurve[scroll];
         } else {
-            h2 = -D_801384B4[-scroll];
+            h2 = -D_801384B4_menuScrollCurve[-scroll];
         }
         idx = -1;
         for (i = j = 0; i < 5; i++) {
@@ -353,20 +353,20 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
                 vb = 0;
             }
         }
-        D_80142C08.t[0] = 0;
+        D_80142C08_viewMatrix.t[0] = 0;
         D_80144E40.t[0] = 0;
-        D_80142C08.t[1] = 0x2C;
+        D_80142C08_viewMatrix.t[1] = 0x2C;
         D_80144E40.t[1] = 0xB0;
-        D_80142C08.t[2] = 0x190;
+        D_80142C08_viewMatrix.t[2] = 0x190;
         D_80144E40.t[2] = 0x640;
         Ski_ResetModelPrims_80117240();
         base = cur + idx;
-        m = D_801384D8[(base + 4) % 5];
+        m = D_801384D8_charSelectOrder[(base + 4) % 5];
         D_800BCE66_geomScreen[0] = 0x1A0;
         rot.vy = rnd[m];
         rot.vx = 0x80;
-        func_80128CD8(&rot, &D_80142C08);
-        func_80128878(&D_80142C08, &scale);
+        func_80128CD8(&rot, &D_80142C08_viewMatrix);
+        func_80128878(&D_80142C08_viewMatrix, &scale);
         func_80128A28(D_800BCE66_geomScreen[0]);
         func_80128A08(0x50, ya[0] + 0x3C);
         w = D_80144E98[m][D_800BCE98_bufIdx];
@@ -375,11 +375,11 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         func_80127F98(D_800BCE6C_curOt + 0x1070, w, w + 0xFC);
         func_80127F58(D_800BCE6C_curOt + 0x1070, &pc[D_800BCE98_bufIdx][0]);
         func_80127F58(D_800BCE6C_curOt + 0x1070, &pb[D_800BCE98_bufIdx][0]);
-        base2 = D_801384D8[(base + 5) % 5];
+        base2 = D_801384D8_charSelectOrder[(base + 5) % 5];
         rot.vy = rnd[base2];
-        rot.vx = 0x80 - (D_800BCED0_rightStickY + D_800BCED2) * 2;
-        func_80128CD8(&rot, &D_80142C08);
-        func_80128878(&D_80142C08, &scale);
+        rot.vx = 0x80 - (D_800BCED0_rightStickY + D_800BCED2_rightStickYP2) * 2;
+        func_80128CD8(&rot, &D_80142C08_viewMatrix);
+        func_80128878(&D_80142C08_viewMatrix, &scale);
         func_80128A28(D_800BCE66_geomScreen[0]);
         func_80128A08(0x50, ya[1] + 0x3C);
         w = D_80144E98[base2][D_800BCE98_bufIdx];
@@ -388,11 +388,11 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         func_80127F98(D_800BCE6C_curOt + 0x106C, w, w + 0xFC);
         func_80127F58(D_800BCE6C_curOt + 0x106C, &pc[D_800BCE98_bufIdx][1]);
         func_80127F58(D_800BCE6C_curOt + 0x106C, &pb[D_800BCE98_bufIdx][1]);
-        pad = D_801384D8[(base + 6) % 5];
+        pad = D_801384D8_charSelectOrder[(base + 6) % 5];
         rot.vy = rnd[pad];
         rot.vx = 0x80;
-        func_80128CD8(&rot, &D_80142C08);
-        func_80128878(&D_80142C08, &scale);
+        func_80128CD8(&rot, &D_80142C08_viewMatrix);
+        func_80128878(&D_80142C08_viewMatrix, &scale);
         func_80128A28(D_800BCE66_geomScreen[0]);
         func_80128A08(0x50, ya[2] + 0x3C);
         w = D_80144E98[pad][D_800BCE98_bufIdx];
@@ -455,5 +455,5 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
     }
     Ski_StartFrame_8011FADC(0);
     func_801251F4(0);
-    return cur >= 0 ? D_801384D8[cur] : -1;
+    return cur >= 0 ? D_801384D8_charSelectOrder[cur] : -1;
 }

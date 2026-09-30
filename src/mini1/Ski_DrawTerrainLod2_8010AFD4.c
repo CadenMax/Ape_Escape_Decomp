@@ -75,7 +75,7 @@ typedef struct {
 
 extern s8 D_8015F240_heightMap[256][256];
 extern u8 D_801458C0_terrainShades[256][256];
-extern u32 D_80155940[][64];
+extern u32 D_80155940_terrainFogColors[][64];
 extern s16 D_800BCE66_geomScreen;
 extern s32 D_800BCE60_terrainPrimIdx;
 extern u32 *D_800BCE50_terrainPrims;
@@ -171,10 +171,10 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                     pk->xy1 = *(u32 *)&e[1].sx;
                     pk->xy2 = *(u32 *)&e[5].sx;
                     pk->xy3 = *(u32 *)&e[6].sx;
-                    pk->rgb0 = *(D_80155940[e[0].z >> 3] + row0[xi & 0xFF]);
-                    pk->rgb1 = *(D_80155940[e[1].z >> 3] + row0[(xi + 2) & 0xFF]);
-                    pk->rgb2 = *(D_80155940[e[5].z >> 3] + row2[xi & 0xFF]);
-                    pk->rgb3 = *(D_80155940[e[6].z >> 3] + row2[(xi + 2) & 0xFF]);
+                    pk->rgb0 = *(D_80155940_terrainFogColors[e[0].z >> 3] + row0[xi & 0xFF]);
+                    pk->rgb1 = *(D_80155940_terrainFogColors[e[1].z >> 3] + row0[(xi + 2) & 0xFF]);
+                    pk->rgb2 = *(D_80155940_terrainFogColors[e[5].z >> 3] + row2[xi & 0xFF]);
+                    pk->rgb3 = *(D_80155940_terrainFogColors[e[6].z >> 3] + row2[(xi + 2) & 0xFF]);
                     pk->clut = 0x7827;
                     pk->tpage = 0x15;
                     uv = (i << 3) | (j << 11);
@@ -193,11 +193,11 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                     ot = t - zz * 4;
                     xy0 = *(u32 *)&e[0].sx;
                     mid = ((xy0 + *(s32 *)&e[5].sx + *(s32 *)&e[1].sx + *(s32 *)&e[6].sx) >> 2) & 0x3FFF3FFF;
-                    c0 = *(D_80155940[e[0].z >> 3] + row0[xi & 0xFF]);
-                    c1 = *(D_80155940[e[1].z >> 3] + row0[(xi + 2) & 0xFF]);
-                    c2 = *(D_80155940[e[5].z >> 3] + row2[xi & 0xFF]);
-                    c3 = *(D_80155940[e[6].z >> 3] + row2[(xi + 2) & 0xFF]);
-                    cm = *(D_80155940[(e[0].z + e[6].z) >> 4] + row1[xi & 0xFF]);
+                    c0 = *(D_80155940_terrainFogColors[e[0].z >> 3] + row0[xi & 0xFF]);
+                    c1 = *(D_80155940_terrainFogColors[e[1].z >> 3] + row0[(xi + 2) & 0xFF]);
+                    c2 = *(D_80155940_terrainFogColors[e[5].z >> 3] + row2[xi & 0xFF]);
+                    c3 = *(D_80155940_terrainFogColors[e[6].z >> 3] + row2[(xi + 2) & 0xFF]);
+                    cm = *(D_80155940_terrainFogColors[(e[0].z + e[6].z) >> 4] + row1[xi & 0xFF]);
                     pq->xy0 = xy0;
                     pq->xy1 = *(u32 *)&e[1].sx;
                     pq->xy2 = mid;
@@ -268,9 +268,9 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                 pt->xy0 = *(u32 *)&e[0].sx;
                 pt->xy1 = *(u32 *)&e[1].sx;
                 pt->xy2 = *(u32 *)&e[2].sx;
-                *(u32 *)&pt->r0 = *(D_80155940[e[0].z >> 3] + row0[(x + i + 0x80) & 0xFF]);
-                pt->rgb1 = *(D_80155940[e[1].z >> 3] + row0[(x + i + 0x82) & 0xFF]);
-                pt->rgb2 = *(D_80155940[e[2].z >> 3] + row0[(x + i + 0x84) & 0xFF]);
+                *(u32 *)&pt->r0 = *(D_80155940_terrainFogColors[e[0].z >> 3] + row0[(x + i + 0x80) & 0xFF]);
+                pt->rgb1 = *(D_80155940_terrainFogColors[e[1].z >> 3] + row0[(x + i + 0x82) & 0xFF]);
+                pt->rgb2 = *(D_80155940_terrainFogColors[e[2].z >> 3] + row0[(x + i + 0x84) & 0xFF]);
                 pt->clut = 0x7827;
                 pt->tpage = 0x15;
                 pt->uv0 = (i << 3) + 0x88;
@@ -305,9 +305,9 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                 pt->xy0 = *(u32 *)&e[0].sx;
                 pt->xy1 = *(u32 *)&e[5].sx;
                 pt->xy2 = *(u32 *)&e[10].sx;
-                *(u32 *)&pt->r0 = *(D_80155940[e[0].z >> 3] + row0[((y + j + 0x80) & 0xFF) << 8]);
-                pt->rgb1 = *(D_80155940[e[5].z >> 3] + row0[((y + j + 0x82) & 0xFF) << 8]);
-                pt->rgb2 = *(D_80155940[e[10].z >> 3] + row0[((y + j + 0x84) & 0xFF) << 8]);
+                *(u32 *)&pt->r0 = *(D_80155940_terrainFogColors[e[0].z >> 3] + row0[((y + j + 0x80) & 0xFF) << 8]);
+                pt->rgb1 = *(D_80155940_terrainFogColors[e[5].z >> 3] + row0[((y + j + 0x82) & 0xFF) << 8]);
+                pt->rgb2 = *(D_80155940_terrainFogColors[e[10].z >> 3] + row0[((y + j + 0x84) & 0xFF) << 8]);
                 pt->clut = 0x7827;
                 pt->tpage = 0x15;
                 pt->uv0 = (j << 3) + 0x88;

@@ -56,10 +56,10 @@ typedef struct {
     u8 pad4A[0x78 - 0x4A];
 } Obj;
 
-extern Player D_8013FDB0[];
-extern Particle *D_8013FD20;
-extern Particle *D_8013FD24;
-extern Obj D_8013F458[];
+extern Player D_8013FDB0_ships[];
+extern Particle *D_8013FD20_playerShots;
+extern Particle *D_8013FD24_enemyShots;
+extern Obj D_8013F458_enemies[];
 
 extern void Effect_Spawn_80069918(s32, void *);
 extern void GalaxyMonkey_Vibrate_8013E8AC(s32, s32, s32, s32);
@@ -75,7 +75,7 @@ void GalaxyMonkey_CheckShipHits_80139FC0(s32 idx) {
     s32 i;
     s32 dx, dy, r;
 
-    pl = &D_8013FDB0[idx];
+    pl = &D_8013FDB0_ships[idx];
     if (pl->timer != 0) {
         pl->timer--;
         return;
@@ -104,7 +104,7 @@ tail:
     GalaxyMonkey_RespawnShip_8013AEA4(idx);
     return;
 start:
-    p = D_8013FD20;
+    p = D_8013FD20_playerShots;
     x = pl->x;
     y = pl->y;
     for (i = 0; i < 24; i++, p++) {
@@ -126,7 +126,7 @@ start:
         Effect_Spawn_80069918(0x10A, p);
         GalaxyMonkey_Vibrate_8013E8AC(idx, 0, 1, 1);
     }
-    p = D_8013FD24;
+    p = D_8013FD24_enemyShots;
     for (i = 0; i < 32; i++, p++) {
         if (p->active == 0) {
             continue;
@@ -140,7 +140,7 @@ start:
             goto hit2;
         }
     }
-    o = D_8013F458;
+    o = D_8013F458_enemies;
     for (i = 0; i < 16; i++, o++) {
         if (o->state == 0) {
             continue;

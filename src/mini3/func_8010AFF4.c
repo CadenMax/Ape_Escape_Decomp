@@ -8,7 +8,7 @@ typedef struct Struct80116440 {
 } Struct80116440;
 
 extern Struct80116440 *D_80116440_gpuJtbPtr;
-extern u8 D_8011644A;
+extern u8 D_8011644A_gpuDebugLevel;
 extern void (*D_80116444_gpuPrintf)(void *, s32);
 extern volatile u32 *D_8011654C_gpuData;
 extern volatile u32 *D_80116550_gpuStatus;

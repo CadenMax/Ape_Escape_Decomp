@@ -24,8 +24,8 @@ typedef struct Pad {
     u8 unkE8;
 } Pad;
 
-extern SioRegs *D_80118C64;
-extern volatile s32 *D_80118C60;
+extern SioRegs *D_80118C64_sioRegs;
+extern volatile s32 *D_80118C60_intrStat;
 extern s32 D_80118C40;
 extern s32 D_80118C58[];
 extern void (*D_80118C20)(void *);
@@ -37,12 +37,12 @@ extern void LibPad_padWaitRXready_80112DF8(void);
 s32 LibPad_padInitSioMode_80112680(Pad *p) {
     s32 n;
 
-    D_80118C64->ctrl = 0x40;
-    D_80118C64->ctrl = 0;
-    D_80118C64->mode = 0xD;
-    D_80118C64->baud = 0x88;
+    D_80118C64_sioRegs->ctrl = 0x40;
+    D_80118C64_sioRegs->ctrl = 0;
+    D_80118C64_sioRegs->mode = 0xD;
+    D_80118C64_sioRegs->baud = 0x88;
     func_80114864(p->unkE8 == 8 ? 0x50 : 0x91);
-    D_80118C64->ctrl = D_80118C40 ? 0x3003 : 0x1003;
+    D_80118C64_sioRegs->ctrl = D_80118C40 ? 0x3003 : 0x1003;
     if (D_80118C58[D_80118C40] >= 0) {
         while (D_80118C58[D_80118C40] > 0) {
             n = --D_80118C58[D_80118C40];
@@ -54,15 +54,15 @@ s32 LibPad_padInitSioMode_80112680(Pad *p) {
             D_80118C24(p);
         }
     }
-    if (D_80118C64->stat & 0x200) {
-        D_80118C64->ctrl |= 0x10;
-        if (D_80118C64->stat & 0x200) {
-            D_80118C64->data = 1;
+    if (D_80118C64_sioRegs->stat & 0x200) {
+        D_80118C64_sioRegs->ctrl |= 0x10;
+        if (D_80118C64_sioRegs->stat & 0x200) {
+            D_80118C64_sioRegs->data = 1;
             LibPad_padWaitRXready_80112DF8();
-            D_80118C64->data;
+            D_80118C64_sioRegs->data;
             return 0;
         }
-        *D_80118C60 = ~0x80;
+        *D_80118C60_intrStat = ~0x80;
     }
     do { do { do {
     if (p->unk50 != 0 && p->unk36 != 0) {

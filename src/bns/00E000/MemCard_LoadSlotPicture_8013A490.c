@@ -19,7 +19,7 @@ typedef struct {
 
 extern TRect4 D_8013ADC8_slotPictureRects;
 extern u8 D_8013B01C_levelPicture[];
-#define D_80170000 ((TimSlot *)0x80170000)
+#define D_80170000_slotPictureTims ((TimSlot *)0x80170000)
 extern char D_8013ADE8_strTimPmode[];
 
 extern s32 MemCard_SlotLastLevel_801399FC(s32);
@@ -43,7 +43,7 @@ s32 MemCard_LoadSlotPicture_8013A490(s32 slotNo) {
     rect2.w = 0x100;
     rect2.h = 1;
 
-    p = &D_80170000[slot].id;
+    p = &D_80170000_slotPictureTims[slot].id;
     if (*p == 0x10) {
         p++;
         type = *p & 0xF;

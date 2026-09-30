@@ -35,7 +35,7 @@ typedef struct {
 } Label;
 
 extern s16 D_801391B0_cursor;
-extern Slot D_80139368[];
+extern Slot D_80139368_monkeyList[];
 extern Label D_80138EF0_statLabels[];
 extern u8 D_801391E0_digitGlyphs[];
 extern Game D_800EC410_game;
@@ -60,7 +60,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
     s32 c;
     s32 c2;
 
-    obj = D_80139368[D_801391B0_cursor].ptr;
+    obj = D_80139368_monkeyList[D_801391B0_cursor].ptr;
     v = (s16)obj->unk1C;
     k = v / 1000;
     MonkeyBook_DrawText_80136000(obj->unk5E, 0x10B - MonkeyBook_TextWidth_80136120(obj->unk5E) / 2, 0x50, 0);

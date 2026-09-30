@@ -39,15 +39,15 @@ typedef struct {
     s32 unk30;
 } State;
 
-extern Item D_8013FDB0[];
+extern Item D_8013FDB0_ships[];
 extern Item D_8013FEA0[];
-extern Obj20 D_80140240[];
+extern Obj20 D_80140240_stickModels[];
 extern Pair D_8013F188[];
-extern s32 *D_8013FDA0;
+extern s32 *D_8013FDA0_highScores;
 extern u8 D_8013EE24_strDataInit[];
 extern Game D_800EC410_game;
-extern Pad D_8013FC38[];
-extern State D_8013F420;
+extern Pad D_8013FC38_players[];
+extern State D_8013F420_playState;
 
 extern void Model_Bind_80015AE0(Item *, u32 *);
 extern void GalaxyMonkey_BindStaticModel_801385F8(Item *, u32 *);
@@ -64,9 +64,9 @@ void GalaxyMonkey_InitAssets_80138634(void) {
     s32 t;
 
     for (i = 0; i < 2; i++) {
-        Model_Bind_80015AE0(&D_8013FDB0[i], base + (u16)base[i + 1]);
-        D_8013FDB0[i].unk5C = 0;
-        D_8013FDB0[i].unk5E = 0;
+        Model_Bind_80015AE0(&D_8013FDB0_ships[i], base + (u16)base[i + 1]);
+        D_8013FDB0_ships[i].unk5C = 0;
+        D_8013FDB0_ships[i].unk5E = 0;
     }
     for (i = 0; i < 3; i++) {
         Model_Bind_80015AE0(&D_8013FEA0[i], base + (u16)base[i * 2 + 3]);
@@ -86,20 +86,20 @@ void GalaxyMonkey_InitAssets_80138634(void) {
         D_8013FEA0[i].unk50 = 1;
     }
     for (i = 0; i < 2; i++) {
-        RoomModel_Bind_80015C54(&D_80140240[i], base + (u16)base[i + 11]);
+        RoomModel_Bind_80015C54(&D_80140240_stickModels[i], base + (u16)base[i + 11]);
     }
     r = Save_MinigameData_800119F4(2);
     t = *r;
-    D_8013FDA0 = r;
+    D_8013FDA0_highScores = r;
     if (t == 0) {
         func_800A3800(D_8013EE24_strDataInit);
-        *D_8013FDA0 = 1;
+        *D_8013FDA0_highScores = 1;
         GalaxyMonkey_ResetHighScores_8013609C();
     }
     if (D_800EC410_game.vibration) {
-        D_8013FC38[1].unkA = 1;
-        D_8013FC38[2].unkA = 1;
+        D_8013FC38_players[1].unkA = 1;
+        D_8013FC38_players[2].unkA = 1;
     }
-    D_8013F420.unk2C = D_8013FDA0[1];
-    D_8013F420.unk30 = D_8013FDA0[2];
+    D_8013F420_playState.unk2C = D_8013FDA0_highScores[1];
+    D_8013F420_playState.unk30 = D_8013FDA0_highScores[2];
 }

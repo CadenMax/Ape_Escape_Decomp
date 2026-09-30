@@ -26,7 +26,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern MESH_POLY_G4 *D_800EC414_gamePrim;
-extern MESH_POINT *D_8013BA38;
+extern MESH_POINT *D_8013BA38_tunnelMesh;
 
 extern void Briefing_UpdateTunnelColors_8013A944(void);
 
@@ -39,7 +39,7 @@ void Briefing_DrawTunnel_8013AB40(void) {
     s32 j;
 
     poly = D_800EC410_game.prim;
-    src = D_8013BA38;
+    src = D_8013BA38_tunnelMesh;
     ot = D_800EC410_game.ot + 0xFFF;
     Briefing_UpdateTunnelColors_8013A944();
 

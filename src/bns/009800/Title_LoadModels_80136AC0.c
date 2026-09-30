@@ -35,8 +35,8 @@ typedef struct ObjC {
     s32 unk1C;
 } ObjC;
 
-extern ObjA D_80137870[];
-extern ObjB D_80137980[];
+extern ObjA D_80137870_actors[];
+extern ObjB D_80137980_groundModel[];
 extern ObjC D_801378C0[];
 
 extern void Mem_Init_8008C0FC(void);
@@ -46,7 +46,7 @@ extern void Model_BindRigid_80015D30(ObjB *, u32 *);
 extern void RoomModel_Bind_80015C54(ObjC *, u32 *);
 
 // Sets up the title scene's models from the pack loaded at 0x80154000: two
-// animated characters (D_80137870) plus the extra models.
+// animated characters (D_80137870_actors) plus the extra models.
 void Title_LoadModels_80136AC0(Hdr *h0) {
     Hdr *h = h0;
     ObjA *o;
@@ -55,7 +55,7 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
 
     Mem_Init_8008C0FC();
     for (i = 0; i < 4; i += 2) {
-        o = &D_80137870[i >> 1];
+        o = &D_80137870_actors[i >> 1];
         if (i == 0) {
             Model_BindWide_80015B50(o, (u32 *)h + h->e[0].ofs);
         } else {
@@ -73,7 +73,7 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
         o->unk64 = -0x1000;
     }
     for (i = 4; i < 6; i++) {
-        Model_BindRigid_80015D30(&D_80137980[i], (u32 *)h + h->e[i].ofs);
+        Model_BindRigid_80015D30(&D_80137980_groundModel[i], (u32 *)h + h->e[i].ofs);
     }
     for (i = 6; i < 7; i++) {
         RoomModel_Bind_80015C54(&D_801378C0[i], (u32 *)h + h->e[i].ofs);

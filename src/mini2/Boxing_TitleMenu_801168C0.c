@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "mini2_inline.h"
 
-extern u16 *D_8012EDE4[];
+extern u16 *D_8012EDE4_titleMenus[];
 extern s32 D_800BCE00_options;
 extern s16 D_800BCDFC_frameCount;
 extern MenuTxt D_8012F094_pressStartText;
@@ -13,7 +13,7 @@ s16 Boxing_TitleMenu_801168C0(s16 arg) {
     s32 x;
 
     if (arg != 0) {
-        tbl = D_8012EDE4[arg - 1];
+        tbl = D_8012EDE4_titleMenus[arg - 1];
         if (menu_step(tbl, 1)) {
             if ((u16)D_800BCF30_menuCursor < tbl[0]) {
                 x = ((s32 *)tbl)[D_800BCF30_menuCursor + *(s32 *)tbl + 1];

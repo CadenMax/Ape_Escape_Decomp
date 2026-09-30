@@ -41,9 +41,9 @@ typedef struct {
     s16 unk22;
 } Struct8013F420;
 
-extern Pad D_8013FC38[];
-extern Player D_8013FDB0[];
-extern Struct8013F420 D_8013F420;
+extern Pad D_8013FC38_players[];
+extern Player D_8013FDB0_ships[];
+extern Struct8013F420 D_8013F420_playState;
 extern Game D_800EC410_game;
 
 extern void GalaxyMonkey_RespawnShip_8013AEA4(s32);
@@ -72,7 +72,7 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
     s32 ex, ey;
 
     for (i = 0; i < 2; i++) {
-        e = &D_8013FC38[i].e;
+        e = &D_8013FC38_players[i].e;
         switch (e->state) {
         case 0:
             continue;
@@ -82,17 +82,17 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
             GalaxyMonkey_ShipFlyIn_8013B000(i);
             continue;
         default:
-            D_8013FC38[i].w[15] = D_8013F420.unk10;
+            D_8013FC38_players[i].w[15] = D_8013F420_playState.unk10;
             GalaxyMonkey_CheckShipHits_80139FC0(i);
             GalaxyMonkey_CollectPowerUps_8013BB00(i);
             break;
         }
-        pl = &D_8013FDB0[i];
+        pl = &D_8013FDB0_ships[i];
         dx = e->dx >> 2;
         dy = e->dy >> 2;
         x = pl->x + dx;
         y = pl->y + dy;
-        if (D_8013F420.unk22 != 1) {
+        if (D_8013F420_playState.unk22 != 1) {
             x = (x < -0x540) ? -0x540 : (x > 0x540) ? 0x540 : x;
             y = (y < -0x400) ? -0x400 : (y > 0x400) ? 0x400 : y;
         }
@@ -118,12 +118,12 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
             Sound_PlaySE_800878D0(0x4F);
         }
     }
-    if (D_8013FC38[0].e.state >= 3 && D_8013FC38[1].e.state >= 3) {
+    if (D_8013FC38_players[0].e.state >= 3 && D_8013FC38_players[1].e.state >= 3) {
         v = (VECTOR *)0x1F800000;
-        x0 = D_8013FDB0[0].x;
-        y0 = D_8013FDB0[0].y;
-        x1 = D_8013FDB0[1].x;
-        y1 = D_8013FDB0[1].y;
+        x0 = D_8013FDB0_ships[0].x;
+        y0 = D_8013FDB0_ships[0].y;
+        x1 = D_8013FDB0_ships[1].x;
+        y1 = D_8013FDB0_ships[1].y;
         ex = x0 - x1;
         gte_ldir1(ex);
         ey = y0 - y1;
@@ -142,10 +142,10 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
             y0 = (y0 + y1) >> 1;
             x1 = (v->vx * 0xC0) >> 12;
             y1 = (v->vy * 0xC0) >> 12;
-            D_8013FDB0[0].x = x0 + x1;
-            D_8013FDB0[0].y = y0 + y1;
-            D_8013FDB0[1].x = x0 - x1;
-            D_8013FDB0[1].y = y0 - y1;
+            D_8013FDB0_ships[0].x = x0 + x1;
+            D_8013FDB0_ships[0].y = y0 + y1;
+            D_8013FDB0_ships[1].x = x0 - x1;
+            D_8013FDB0_ships[1].y = y0 - y1;
         }
     }
 }

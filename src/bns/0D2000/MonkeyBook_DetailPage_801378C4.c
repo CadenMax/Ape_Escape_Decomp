@@ -19,7 +19,7 @@ extern u8 D_801391EC_levelEra[];
 extern s8 D_80139180_levelNameIndex[];
 extern u8 D_80139108_eraNames[];
 extern u8 D_80138FC8_levelNames[];
-extern Slot D_80139368[];
+extern Slot D_80139368_monkeyList[];
 extern Pad D_800E53E0_pad;
 
 extern s32 MonkeyBook_NthString_80136A88(u8 *, s32);
@@ -57,7 +57,7 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
         i = D_801391B0_cursor + 1;
         D_801391B2_nextMonkey = D_801391B4_monkeyCount;
         for (; i < D_801391B4_monkeyCount; i++) {
-            if (D_80139368[i].active == 1) {
+            if (D_80139368_monkeyList[i].active == 1) {
                 D_801391B2_nextMonkey = i;
                 break;
             }
@@ -80,7 +80,7 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
     } else if (pad & 0x8000) {
         D_801391B2_nextMonkey = -1;
         for (i = D_801391B0_cursor - 1; i >= 0; i--) {
-            if (D_80139368[i].active == 1) {
+            if (D_80139368_monkeyList[i].active == 1) {
                 D_801391B2_nextMonkey = i;
                 break;
             }

@@ -33,7 +33,7 @@ extern State D_8013B9D8_textCursor;
 extern s32 D_8013AEE0_state;
 extern s16 D_8013B4B4_introLoading;
 extern s16 D_8013B4B6_introWaitTimer;
-extern u8 D_8013B730[];
+extern u8 D_8013B730_models[];
 extern Pad D_800E53E0_pad;
 
 extern s32 Load_Poll_800116C0(void);
@@ -88,7 +88,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
         Briefing_RunScript_801385B0();
         Briefing_LookAt_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
         func_80016F54();
-        Briefing_UpdateModels_801399DC(D_8013B730);
+        Briefing_UpdateModels_801399DC(D_8013B730_models);
         D_8013AEE0_state = 1;
         D_8013B9D8_textCursor.unk28 = 0;
         D_8013B9D8_textCursor.unk2A = 0;
@@ -150,7 +150,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
     Briefing_RunScript_801385B0();
     Briefing_LookAt_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
     func_80016F54();
-    Briefing_UpdateModels_801399DC(D_8013B730);
+    Briefing_UpdateModels_801399DC(D_8013B730_models);
     if (Room_Kind_80010CA4(D_800EC410_game.room) == 10) {
         Briefing_AnimateCityTexture_80136EAC();
     }

@@ -19,7 +19,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern s32 D_801391C0_spinAngle;
 extern s32 D_801391C4_spinSpeed;
-extern s32 D_8013947C;
+extern s32 D_8013947C_models;
 extern u8 D_800E7DC0_projVerts[];
 
 extern void MonkeyBook_LookAt_801368E8(SVECTOR *, SVECTOR *);
@@ -51,9 +51,9 @@ s32 MonkeyBook_DrawSpinningModel_80138978(void) {
     func_80030710(D_801391C0_spinAngle / 8, &m);
     func_800308B0(D_801391C0_spinAngle / 8, &m);
     func_80030A50(D_801391C0_spinAngle / 8, &m);
-    RoomModel_Project_8001610C(D_8013947C, &m, D_800E7DC0_projVerts);
+    RoomModel_Project_8001610C(D_8013947C_models, &m, D_800E7DC0_projVerts);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    Model_DrawFlags7_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013947C);
+    Model_DrawFlags7_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013947C_models);
     t = Math_StepToward_800463C4(D_801391C4_spinSpeed, 0x10, 0x20);
     D_801391C4_spinSpeed = t;
     D_801391C0_spinAngle += t;

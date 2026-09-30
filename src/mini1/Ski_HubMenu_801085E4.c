@@ -63,7 +63,7 @@ typedef struct {
 } Work;
 
 extern s32 D_800BCEC4_skyBuf;
-extern s32 *D_800BCE1C;
+extern s32 *D_800BCE1C_hubMenuPack;
 extern u16 D_800BCEC0_raceFlags;
 extern s16 D_800BCE48_player1Char;
 extern s16 D_800BCE68_player2Char;
@@ -79,20 +79,20 @@ extern s32 D_800BCEFC_padPressed;
 extern s32 D_800BCF18_pad1Pressed;
 extern s16 D_800BCE2C_activePad;
 
-extern s16 D_801385AC[];
-extern u16 D_8013863C[];
+extern s16 D_801385AC_hubMenuLabelRows[];
+extern u16 D_8013863C_charNameU[];
 extern Player D_80141E30_racers[];
-extern u16 D_801384B4[];
-extern Pic D_801385DC[];
+extern u16 D_801384B4_menuScrollCurve[];
+extern Pic D_801385DC_hubMenuPics[];
 extern s16 D_80179D58_gridOrder[];
-extern u8 *D_80139948[];
-extern u8 *D_8013995C[];
+extern u8 *D_80139948_gridLabels[];
+extern u8 *D_8013995C_courseNames[];
 extern u8 D_801402BC_vsStr[];
 extern Glyph D_80140D30_textGlyphs[][0x80];
 extern u8 D_8015F228[][12];
 extern s16 D_80138594_hubMenuSE[];
 extern s16 D_801385C4_hubMenuActions[];
-extern s16 D_801404DE __attribute__((section(".data")));
+extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
 
 extern void Ski_Free_8011F0D4(s32);
 extern void Ski_Fatal_8011F598(void);
@@ -174,7 +174,7 @@ static inline void setspr(Spr *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 
     s->clut = clut;
 }
 
-// Returns D_801385C4_hubMenuActions[ofs + cur]: 1P rows 0,1,2,3,4,5,-1 and Match Race rows 0,1,6,5,-1 (ofs 7); the replay row (index 4) is skipped while D_801404DE is 0.
+// Returns D_801385C4_hubMenuActions[ofs + cur]: 1P rows 0,1,2,3,4,5,-1 and Match Race rows 0,1,6,5,-1 (ofs 7); the replay row (index 4) is skipped while D_801404DE_hasReplay is 0.
 s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     Spr sa[2];
     Tile tb[2];
@@ -231,8 +231,8 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         Ski_Free_8011F0D4(D_800BCEC4_skyBuf);
         D_800BCEC4_skyBuf = 0;
     }
-    for (i = (*D_800BCE1C >> 2) - 2; i >= 0; i--) {
-        p = (s32 *)((u8 *)D_800BCE1C + D_800BCE1C[i]);
+    for (i = (*D_800BCE1C_hubMenuPack >> 2) - 2; i >= 0; i--) {
+        p = (s32 *)((u8 *)D_800BCE1C_hubMenuPack + D_800BCE1C_hubMenuPack[i]);
         if (*p > 0x5480) {
             Ski_Fatal_8011F598();
         }
@@ -255,7 +255,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         (&tb[i])->b = 0x20;
         func_80128148(&mc[i], 0, 0, 0x8A, 0);
         for (j = 0; j < count; j++) {
-            setspr(&sd[i][j], 0, 0, 0x60, 0xC, 0, D_801385AC[ofs + j] * 12, 0x78D8);
+            setspr(&sd[i][j], 0, 0, 0x60, 0xC, 0, D_801385AC_hubMenuLabelRows[ofs + j] * 12, 0x78D8);
             se[i][j] = sd[i][j];
             func_80127FD8(&se[i][j], 1);
             se[i][j].clut = 0x78DC;
@@ -273,16 +273,16 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
             {
                 s32 id2 = D_80141E30_racers[D_800BCE48_player1Char].unk72;
                 t = id2 * 2;
-                setspr(&sn[0][i], D_8013863C[t + 1] + 0xD0, 0xDC, D_8013863C[t + 2] - D_8013863C[t], 0x14, D_8013863C[t], 0x20, (id = id2) + 0x7C58);
+                setspr(&sn[0][i], D_8013863C_charNameU[t + 1] + 0xD0, 0xDC, D_8013863C_charNameU[t + 2] - D_8013863C_charNameU[t], 0x14, D_8013863C_charNameU[t], 0x20, (id = id2) + 0x7C58);
             }
         } else {
             id = D_800BCE48_player1Char;
             t = id * 2;
-            setspr(&sn[0][i], D_8013863C[t + 1] + 0xD4, 0xC8, D_8013863C[t + 2] - D_8013863C[t], 0x14, D_8013863C[t], 0x20, id + 0x7C58);
+            setspr(&sn[0][i], D_8013863C_charNameU[t + 1] + 0xD4, 0xC8, D_8013863C_charNameU[t + 2] - D_8013863C_charNameU[t], 0x14, D_8013863C_charNameU[t], 0x20, id + 0x7C58);
             {
                 s32 id2 = D_800BCE68_player2Char;
                 t = id2 * 2;
-                setspr(&sn[1][i], D_8013863C[t + 1] + 0x104, 0xD0, D_8013863C[t + 2] - D_8013863C[t], 0x14, D_8013863C[t], 0x20, id2 + 0x7C58);
+                setspr(&sn[1][i], D_8013863C_charNameU[t + 1] + 0x104, 0xD0, D_8013863C_charNameU[t + 2] - D_8013863C_charNameU[t], 0x14, D_8013863C_charNameU[t], 0x20, id2 + 0x7C58);
             }
         }
     }
@@ -322,7 +322,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
             } else {
                 clut = 0x78D8;
             }
-            if (ofs + j == 4 && D_801404DE == 0) {
+            if (ofs + j == 4 && D_801404DE_hasReplay == 0) {
                 clut++;
             }
             sd[D_800BCE98_bufIdx][j].x = d + 0xD0;
@@ -335,9 +335,9 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         }
         func_80127F58(D_800BCE6C_curOt + 4, &mf[D_800BCE98_bufIdx]);
         if (scroll >= 0) {
-            h2 = D_801384B4[scroll];
+            h2 = D_801384B4_menuScrollCurve[scroll];
         } else {
-            h2 = -D_801384B4[-scroll];
+            h2 = -D_801384B4_menuScrollCurve[-scroll];
         }
         idx = -1;
         for (i = j = 0, vb = h2 - 0xBC; i < 5; i++) {
@@ -370,7 +370,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         s->y = yb[0] + 4;
         s->w = 0xA0;
         tl->w = 0xA0;
-        e = &D_801385DC[ofs + (base - 1) % n];
+        e = &D_801385DC_hubMenuPics[ofs + (base - 1) % n];
         s->h = e->h;
         tl->h = 0x70;
         s->u = e->u;
@@ -388,7 +388,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         s->y = yb[1] + 4;
         s->w = 0xA0;
         tl->w = 0xA0;
-        e = &D_801385DC[ofs + base % n];
+        e = &D_801385DC_hubMenuPics[ofs + base % n];
         s->h = e->h;
         tl->h = 0x70;
         s->u = e->u;
@@ -406,7 +406,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         s->y = yb[2] + 4;
         s->w = 0xA0;
         tl->w = 0xA0;
-        e = &D_801385DC[ofs + (base + 1) % n];
+        e = &D_801385DC_hubMenuPics[ofs + (base + 1) % n];
         s->h = e->h;
         tl->h = 0x70;
         s->u = e->u;
@@ -425,13 +425,13 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
                 }
             }
             func_80127F58(D_800BCE6C_curOt + 0x10F8, &sn[0][D_800BCE98_bufIdx]);
-            text(0xEC, 0xE8, D_80139948[i], D_800BCE2E_textClut + 3);
-            text(0xEC, 0xDC, D_8013995C[D_800BCF02_course], D_800BCE2E_textClut + 5);
+            text(0xEC, 0xE8, D_80139948_gridLabels[i], D_800BCE2E_textClut + 3);
+            text(0xEC, 0xDC, D_8013995C_courseNames[D_800BCF02_course], D_800BCE2E_textClut + 5);
         } else {
             func_80127F58(D_800BCE6C_curOt + 0x10F8, &sn[0][D_800BCE98_bufIdx]);
             func_80127F58(D_800BCE6C_curOt + 0x10F8, &sn[1][D_800BCE98_bufIdx]);
             text(0xEE, 0xD6, D_801402BC_vsStr, D_800BCE2E_textClut);
-            text(0xD4, 0xEC, D_8013995C[D_800BCF02_course], D_800BCE2E_textClut + 5);
+            text(0xD4, 0xEC, D_8013995C_courseNames[D_800BCF02_course], D_800BCE2E_textClut + 5);
         }
         func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228[D_800BCE98_bufIdx]);
         if (timer == 0) {
@@ -463,7 +463,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
                 Ski_PlaySE_8011F2E0(1);
                 dir = 1;
             }
-            if (ofs + cur == 4 && D_801404DE == 0) {
+            if (ofs + cur == 4 && D_801404DE_hasReplay == 0) {
                 cur += dir;
             }
         } else if (++timer >= 5) {

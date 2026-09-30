@@ -20,8 +20,8 @@ typedef struct {
     s32 hiscore;
 } State;
 
-extern Pads D_8013FC38;
-extern State D_8013F420;
+extern Pads D_8013FC38_players;
+extern State D_8013F420_playState;
 extern u8 D_8013EEFC_strPlayer1[];
 extern u8 D_8013EF08_strPlayer2[];
 extern u8 D_8013EF14_strHighScore[];
@@ -38,17 +38,17 @@ void GalaxyMonkey_DrawHud_8013B18C(void) {
     s32 i;
     s32 d;
 
-    if (D_8013FC38.score0 > 99999999) {
-        D_8013FC38.score0 = 99999999;
+    if (D_8013FC38_players.score0 > 99999999) {
+        D_8013FC38_players.score0 = 99999999;
     }
-    if (D_8013FC38.score1 > 99999999) {
-        D_8013FC38.score1 = 99999999;
+    if (D_8013FC38_players.score1 > 99999999) {
+        D_8013FC38_players.score1 = 99999999;
     }
     GalaxyMonkey_SetTextPalette_80138390(0);
-    t = D_8013FC38.score0;
+    t = D_8013FC38_players.score0;
     buf[8] = 0;
-    if (D_8013F420.hiscore < t) {
-        D_8013F420.hiscore = t;
+    if (D_8013F420_playState.hiscore < t) {
+        D_8013F420_playState.hiscore = t;
     }
     for (i = 7; i >= 0; i--) {
         d = t % 10;
@@ -59,10 +59,10 @@ void GalaxyMonkey_DrawHud_8013B18C(void) {
     GalaxyMonkey_SetTextPalette_80138390(1);
     GalaxyMonkey_DrawSmallText_8013850C(0x22, 0x12, D_8013EEFC_strPlayer1, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(1);
-    t = D_8013FC38.score1;
+    t = D_8013FC38_players.score1;
     buf[8] = 0;
-    if (D_8013F420.hiscore < t) {
-        D_8013F420.hiscore = t;
+    if (D_8013F420_playState.hiscore < t) {
+        D_8013F420_playState.hiscore = t;
     }
     for (i = 7; i >= 0; i--) {
         d = t % 10;
@@ -73,7 +73,7 @@ void GalaxyMonkey_DrawHud_8013B18C(void) {
     GalaxyMonkey_SetTextPalette_80138390(0);
     GalaxyMonkey_DrawSmallText_8013850C(0x118, 0x12, D_8013EF08_strPlayer2, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(2);
-    st = D_8013F420.hiscore;
+    st = D_8013F420_playState.hiscore;
     for (i = 7; i >= 0; i--) {
         d = st % 10;
         buf[i] = d + '0';
@@ -81,13 +81,13 @@ void GalaxyMonkey_DrawHud_8013B18C(void) {
     }
     GalaxyMonkey_DrawText_801383A8(0x90, 0x1A, buf, 0x808080);
     GalaxyMonkey_DrawSmallText_8013850C(0x98, 0x12, D_8013EF14_strHighScore, 0x808080);
-    if (D_8013FC38.unk1D) {
-        for (i = 0; i < D_8013FC38.n0; i++) {
+    if (D_8013FC38_players.unk1D) {
+        for (i = 0; i < D_8013FC38_players.n0; i++) {
             GalaxyMonkey_DrawLifeIcon_8013B484(0x10 + i * 0x18, 0x24);
         }
     }
-    if (D_8013FC38.unk55) {
-        for (i = 0; i < D_8013FC38.n1; i++) {
+    if (D_8013FC38_players.unk55) {
+        for (i = 0; i < D_8013FC38_players.n1; i++) {
             GalaxyMonkey_DrawLifeIcon_8013B484(0x150 - i * 0x18, 0x24);
         }
     }

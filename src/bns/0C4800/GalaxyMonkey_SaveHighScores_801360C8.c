@@ -12,10 +12,10 @@ typedef struct Src {
     s32 unk30;
 } Src;
 
-extern Dest *D_8013FDA0;
-extern Src D_8013F420;
+extern Dest *D_8013FDA0_highScores;
+extern Src D_8013F420_playState;
 
 void GalaxyMonkey_SaveHighScores_801360C8(void) {
-    D_8013FDA0->unk4 = D_8013F420.unk2C;
-    D_8013FDA0->unk8 = D_8013F420.unk30;
+    D_8013FDA0_highScores->unk4 = D_8013F420_playState.unk2C;
+    D_8013FDA0_highScores->unk8 = D_8013F420_playState.unk30;
 }

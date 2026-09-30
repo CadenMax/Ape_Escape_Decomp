@@ -53,7 +53,7 @@ extern Unk800EC060 D_800EC060_roomGrid;
 extern Rect16 D_80136DF0_clearRect;
 extern s16 D_80136E30_timer;
 extern u8 D_80136E34_loadList[];
-extern Cam D_80137010;
+extern Cam D_80137010_camera;
 extern s32 D_800E3950_cd;
 
 extern void Mem_Init_8008C0FC(void);
@@ -117,18 +117,18 @@ s32 GameOver_Main_80136208(void) {
     D_800EC060_roomGrid.unk28 = 0x1000;
     D_800EC060_roomGrid.unk2C = 0x1000;
     D_800EC060_roomGrid.unk24 = 0;
-    D_80137010.pos.vx = 0;
-    D_80137010.pos.vy = -0x100;
-    D_80137010.pos.vz = -0x200;
-    D_80137010.dx = 0;
-    D_80137010.dy = -0x100;
-    D_80137010.dz = -0x200;
-    D_80137010.steps = 0x3C;
-    D_80137010.tgt.vx = 0;
-    D_80137010.tgt.vy = -0x80;
-    D_80137010.tgt.vz = 0;
-    D_80137010.frame = 0;
-    GameOver_LookAt_80136000(&D_80137010.pos, &D_80137010.tgt);
+    D_80137010_camera.pos.vx = 0;
+    D_80137010_camera.pos.vy = -0x100;
+    D_80137010_camera.pos.vz = -0x200;
+    D_80137010_camera.dx = 0;
+    D_80137010_camera.dy = -0x100;
+    D_80137010_camera.dz = -0x200;
+    D_80137010_camera.steps = 0x3C;
+    D_80137010_camera.tgt.vx = 0;
+    D_80137010_camera.tgt.vy = -0x80;
+    D_80137010_camera.tgt.vz = 0;
+    D_80137010_camera.frame = 0;
+    GameOver_LookAt_80136000(&D_80137010_camera.pos, &D_80137010_camera.tgt);
     GameOver_StartCharacterAnim_80136C04();
     GameOver_PlayVoice_80136C6C();
     while (1) {
@@ -170,19 +170,19 @@ s32 GameOver_Main_80136208(void) {
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
-        n = D_80137010.steps;
+        n = D_80137010_camera.steps;
         if (n > 0) {
-            dx = (D_80137010.dx - D_80137010.pos.vx) / n;
-            dy = (D_80137010.dy - D_80137010.pos.vy) / n;
-            dz = (D_80137010.dz - D_80137010.pos.vz) / n;
+            dx = (D_80137010_camera.dx - D_80137010_camera.pos.vx) / n;
+            dy = (D_80137010_camera.dy - D_80137010_camera.pos.vy) / n;
+            dz = (D_80137010_camera.dz - D_80137010_camera.pos.vz) / n;
             n--;
-            D_80137010.steps = n;
-            D_80137010.pos.vx += dx;
-            D_80137010.pos.vy += dy;
-            D_80137010.pos.vz += dz;
+            D_80137010_camera.steps = n;
+            D_80137010_camera.pos.vx += dx;
+            D_80137010_camera.pos.vy += dy;
+            D_80137010_camera.pos.vz += dz;
         }
-        GameOver_LookAt_80136000(&D_80137010.pos, &D_80137010.tgt);
-        D_80137010.frame++;
+        GameOver_LookAt_80136000(&D_80137010_camera.pos, &D_80137010_camera.tgt);
+        D_80137010_camera.frame++;
     }
     D_800EC410_game.gameMode = 0xD;
     func_80028870(&r, 0, 0, 0);

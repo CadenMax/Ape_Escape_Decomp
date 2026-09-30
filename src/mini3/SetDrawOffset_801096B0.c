@@ -10,7 +10,7 @@ typedef struct {
     u32 code[2];
 } DR_X;
 
-extern u8 D_801164B4[];
+extern u8 D_801164B4_gpuDispEnv[];
 extern void func_8010B510(void *, void *, s32);
 extern u32 func_80109D68(RECT16 *);
 extern u32 func_80109C1C(s32, s32);

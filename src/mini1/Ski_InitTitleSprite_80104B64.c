@@ -15,8 +15,8 @@ typedef struct UnkStruct80142BC8 {
     u8 unk0[0xC];
 } UnkStruct80142BC8;
 
-extern UnkStruct80142BE0 D_80142BE0[];
-extern UnkStruct80142BC8 D_80142BC8[];
+extern UnkStruct80142BE0 D_80142BE0_titleSprites[];
+extern UnkStruct80142BC8 D_80142BC8_titleDrawModes[];
 
 extern void func_80128098(UnkStruct80142BE0 *);
 extern void func_80127FD8(UnkStruct80142BE0 *, s32);
@@ -28,7 +28,7 @@ void Ski_InitTitleSprite_80104B64(void) {
     UnkStruct80142BE0 *p;
 
     for (i = 0; i < 2; i++) {
-        p = &D_80142BE0[i];
+        p = &D_80142BE0_titleSprites[i];
         func_80128098(p);
         func_80127FD8(p, 0);
         func_80128008(p, 1);
@@ -39,6 +39,6 @@ void Ski_InitTitleSprite_80104B64(void) {
         p->unk10 = 0x80;
         p->unkC = 0;
         p->unk12 = 0x44;
-        func_80128148(&D_80142BC8[i], 0, 0, 0x99, 0);
+        func_80128148(&D_80142BC8_titleDrawModes[i], 0, 0, 0x99, 0);
     }
 }

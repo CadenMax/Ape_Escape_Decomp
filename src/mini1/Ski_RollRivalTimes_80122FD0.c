@@ -10,7 +10,7 @@ extern s16 D_800BCF02_course;
 extern s16 D_800BCE48_player1Char;
 extern s16 D_800BCFA0_record1Holders[4];
 extern s16 D_80139AB4_rivalOrderHard[];
-extern s16 D_80139A94[][5];
+extern s16 D_80139A94_rivalOrder[][5];
 extern Pair D_80139AC0_rivalTimes[][10];
 extern Pair D_80179BB8_racerTimes[];
 extern Pair D_80179D68_record1Times[];
@@ -36,7 +36,7 @@ void Ski_RollRivalTimes_80122FD0(void) {
     if (D_800BCED4_options & 0x4000) {
         tbl = D_80139AB4_rivalOrderHard;
     } else {
-        tbl = D_80139A94[D_800BCF02_course];
+        tbl = D_80139A94_rivalOrder[D_800BCF02_course];
     }
     for (i = 0; i < 5; i++) {
         if (i == D_800BCE48_player1Char) {

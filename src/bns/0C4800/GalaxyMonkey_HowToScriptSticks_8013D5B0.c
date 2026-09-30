@@ -20,12 +20,12 @@ typedef struct {
 } PadState;
 
 extern Game D_800EC410_game;
-extern Body D_8013FDB0;
-extern PadState D_8013FC38;
+extern Body D_8013FDB0_ships;
+extern PadState D_8013FC38_players;
 extern s8 D_8013F417_howToStickX;
-extern s8 D_8013F418;
-extern s8 D_8013F419;
-extern s8 D_8013F41A;
+extern s8 D_8013F418_howToStickY;
+extern s8 D_8013F419_howToAimX;
+extern s8 D_8013F41A_howToAimY;
 
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
@@ -58,8 +58,8 @@ void GalaxyMonkey_HowToScriptSticks_8013D5B0(void) {
     if (D_800EC410_game.frame < 0x380) goto D;
     if (D_800EC410_game.frame == 0x3A0 || D_800EC410_game.frame == 0x460) {
         SCR_V->vx = 0x600;
-        SCR_V->vy = D_8013FDB0.unk28;
-        SCR_V->vz = D_8013FDB0.unk2C;
+        SCR_V->vy = D_8013FDB0_ships.unk28;
+        SCR_V->vz = D_8013FDB0_ships.unk2C;
         SCR_SV->vx = 0x1000;
         SCR_SV->vy = 0;
         SCR_SV->vz = 0;
@@ -98,25 +98,25 @@ REST:
     ly = t;
     lx = CLAMP(lx);
     va = Math_StepToward_800463C4(D_8013F417_howToStickX, lx, 0x20);
-    D_8013FC38.unk22 = va;
+    D_8013FC38_players.unk22 = va;
     D_8013F417_howToStickX = va;
-    vb = Math_StepToward_800463C4(D_8013F418, ly, 0x20);
-    D_8013FC38.unk23 = vb;
-    D_8013F418 = vb;
+    vb = Math_StepToward_800463C4(D_8013F418_howToStickY, ly, 0x20);
+    D_8013FC38_players.unk23 = vb;
+    D_8013F418_howToStickY = vb;
     ry = CLAMP(ry);
     rx = CLAMP(rx);
-    vc = Math_StepToward_800463C4(D_8013F419, rx, 0x20);
-    D_8013FC38.unk20 = vc;
-    D_8013F419 = vc;
-    vd = Math_StepToward_800463C4(D_8013F41A, ry, 0x20);
-    D_8013FC38.unk21 = vd;
-    D_8013F41A = vd;
+    vc = Math_StepToward_800463C4(D_8013F419_howToAimX, rx, 0x20);
+    D_8013FC38_players.unk20 = vc;
+    D_8013F419_howToAimX = vc;
+    vd = Math_StepToward_800463C4(D_8013F41A_howToAimY, ry, 0x20);
+    D_8013FC38_players.unk21 = vd;
+    D_8013F41A_howToAimY = vd;
     SCR_SV->vy = vd;
     SCR_SV->vz = 0;
-    SCR_SV->vx = D_8013F419;
-    d = func_80030200(SCR_SV, &D_8013FC38.unk2C) / 128;
+    SCR_SV->vx = D_8013F419_howToAimX;
+    d = func_80030200(SCR_SV, &D_8013FC38_players.unk2C) / 128;
     d = d > 20 ? d - 21 : 0;
     d = d * 127 / 106;
     if (d < 128) e = d; else e = 127;
-    D_8013FC38.unk36 = e;
+    D_8013FC38_players.unk36 = e;
 }

@@ -46,13 +46,13 @@ extern s16 D_8015DA08_messageTimers[];
 extern s16 D_80144E60_messageX[];
 extern s16 D_80144E70_messageY[];
 extern u8 *D_80155920_messageText[];
-extern Entry D_8013832C[];
-extern StructA D_80141D30;
-extern StructB D_80140518;
+extern Entry D_8013832C_bannerTable[];
+extern StructA D_80141D30_bannerSprites;
+extern StructB D_80140518_bannerDrawMode;
 
 extern s16 D_801558C0_messagePrio[];
-extern u8 D_80137F24[];
-extern u8 D_80138024[];
+extern u8 D_80137F24_propGlyphs[];
+extern u8 D_80138024_propGlyphsExt[];
 extern void func_80128098(StructA *);
 extern void func_80127FD8(StructA *, s32);
 extern void func_80128008(StructA *, s32);
@@ -97,7 +97,7 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 prio) {
         return;
     }
     if (msg[0] == 0x1F) {
-        e = &D_8013832C[msg[1]];
+        e = &D_8013832C_bannerTable[msg[1]];
         D_80144E60_messageX[slot] = e->unk0;
         D_80144E70_messageY[slot] = e->unk2;
         if (slot == 0) {
@@ -109,25 +109,25 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 prio) {
             tA = e->unkA;
             tE = e->unkE;
 
-            func_80128098(&D_80141D30);
-            func_80127FD8(&D_80141D30, 0);
-            func_80128008(&D_80141D30, 1);
+            func_80128098(&D_80141D30_bannerSprites);
+            func_80127FD8(&D_80141D30_bannerSprites, 0);
+            func_80128008(&D_80141D30_bannerSprites, 1);
 
-            D_80141D30.unk0.unk4 = 0x80;
-            D_80141D30.unk0.unk5 = 0x80;
-            D_80141D30.unk0.unk6 = 0x80;
-            D_80141D30.unk0.unk8 = t0;
-            D_80141D30.unk0.unkA = t2;
-            D_80141D30.unk0.unk10 = t4;
-            D_80141D30.unk0.unk12 = t6;
-            D_80141D30.unk0.unkC = t8;
-            D_80141D30.unk0.unkD = tA;
-            D_80141D30.unk0.unkE = tE;
+            D_80141D30_bannerSprites.unk0.unk4 = 0x80;
+            D_80141D30_bannerSprites.unk0.unk5 = 0x80;
+            D_80141D30_bannerSprites.unk0.unk6 = 0x80;
+            D_80141D30_bannerSprites.unk0.unk8 = t0;
+            D_80141D30_bannerSprites.unk0.unkA = t2;
+            D_80141D30_bannerSprites.unk0.unk10 = t4;
+            D_80141D30_bannerSprites.unk0.unk12 = t6;
+            D_80141D30_bannerSprites.unk0.unkC = t8;
+            D_80141D30_bannerSprites.unk0.unkD = tA;
+            D_80141D30_bannerSprites.unk0.unkE = tE;
 
-            func_80128148(&D_80140518, 0, 0, e->unkC, 0);
+            func_80128148(&D_80140518_bannerDrawMode, 0, 0, e->unkC, 0);
 
-            D_80141D30.unk14 = D_80141D30.unk0;
-            D_80140518.unkC = D_80140518.unk0;
+            D_80141D30_bannerSprites.unk14 = D_80141D30_bannerSprites.unk0;
+            D_80140518_bannerDrawMode.unkC = D_80140518_bannerDrawMode.unk0;
         }
     } else {
         flag = 0;
@@ -140,10 +140,10 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 prio) {
                         if (c < 0x30) {
                             w += 12;
                         } else if (c < 0x60) {
-                            { s32 k = D_80137F24[((msg[i] - 0x20) * 4) | 2]; w += 2; w += k; }
+                            { s32 k = D_80137F24_propGlyphs[((msg[i] - 0x20) * 4) | 2]; w += 2; w += k; }
                         } else {
                             w += 2;
-                            w += (s8)D_80138024[(msg[i] - 0x60) * 8] + D_80138024[(msg[i] - 0x60) * 8 + 4];
+                            w += (s8)D_80138024_propGlyphsExt[(msg[i] - 0x60) * 8] + D_80138024_propGlyphsExt[(msg[i] - 0x60) * 8 + 4];
                         }
                     } else {
                         w += 8;

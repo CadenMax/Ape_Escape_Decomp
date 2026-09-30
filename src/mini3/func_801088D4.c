@@ -17,7 +17,7 @@ extern GEnv D_80116448_gpuEnv;
 extern s32 (*D_80116444_gpuPrintf)(char *, ...);
 extern char D_80100384_badRectFmt[];
 extern char D_80100390_rectFmt[];
-extern char D_801003A4[];
+extern char D_801003A4_funcNameFmt[];
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_3E4 (0x80028754): checks a RECT against the VRAM size and prints '%s:bad RECT' in debug mode.
 void func_801088D4(char *s, RECT16 *r) {
@@ -31,7 +31,7 @@ void func_801088D4(char *s, RECT16 *r) {
         }
         break;
     case 2:
-        D_80116444_gpuPrintf(D_801003A4, s);
+        D_80116444_gpuPrintf(D_801003A4_funcNameFmt, s);
         D_80116444_gpuPrintf(D_80100390_rectFmt, r->x, r->y, r->w, r->h);
         break;
     }

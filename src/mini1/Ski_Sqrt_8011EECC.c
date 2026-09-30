@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s32 D_8013902C[];
+extern s32 D_8013902C_sqrtTable[];
 
 s32 Ski_Sqrt_8011EECC(s32 n) {
     s32 *ptr;
@@ -17,10 +17,10 @@ s32 Ski_Sqrt_8011EECC(s32 n) {
         n = -n;
     }
     step = 0x1000;
-    val = D_8013902C[12];
+    val = D_8013902C_sqrtTable[12];
     res = 1;
     acc = 1;
-    ptr = &D_8013902C[12];
+    ptr = &D_8013902C_sqrtTable[12];
     delta = 0x2000 - val;
 
     while (1) {

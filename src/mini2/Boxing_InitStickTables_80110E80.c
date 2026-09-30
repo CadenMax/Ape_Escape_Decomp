@@ -10,7 +10,7 @@ extern s16 D_800BCF04_deadzoneInner;
 extern s16 D_800BCF06_deadzoneOuter;
 extern s16 D_8012E354_sinTable[];
 extern s32 D_80169030_deadzoneScale[];
-extern P D_80169238[];
+extern P D_80169238_deadzoneRing[];
 
 void Boxing_InitStickTables_80110E80(s16 a, s16 b) {
     s16 i;
@@ -34,7 +34,7 @@ void Boxing_InitStickTables_80110E80(s16 a, s16 b) {
         D_80169030_deadzoneScale[i] = (b * (w << 4)) / (w - a);
     }
     for (i = 0; i < 0x400; i++) {
-        D_80169238[i].x = (D_8012E354_sinTable[i] * a) / 1024;
-        D_80169238[i].y = (D_8012E354_sinTable[(i + 0x100) & 0x3FF] * a) / 1024;
+        D_80169238_deadzoneRing[i].x = (D_8012E354_sinTable[i] * a) / 1024;
+        D_80169238_deadzoneRing[i].y = (D_8012E354_sinTable[(i + 0x100) & 0x3FF] * a) / 1024;
     }
 }

@@ -82,8 +82,8 @@ typedef struct Sys {
     u16 unk128;
 } Sys;
 
-extern Script D_80138CE0;
-extern Obj D_80138D40[];
+extern Script D_80138CE0_textCursor;
+extern Obj D_80138D40_models[];
 extern Event D_80138BBC_textEvents[];
 extern u8 D_80138AEC_strings[];
 
@@ -112,7 +112,7 @@ void NewGadget_RunScript_801374CC(void) {
     s32 cnt;
     TEnt *t;
 
-    s = &D_80138CE0;
+    s = &D_80138CE0_textCursor;
     pc = s->pc;
     found = 0;
     if (s->unk58 & 1) {
@@ -127,9 +127,9 @@ void NewGadget_RunScript_801374CC(void) {
                 found = 1;
             }
         }
-        D_80138CE0.unk5C = v;
+        D_80138CE0_textCursor.unk5C = v;
         if (!found) {
-            D_80138CE0.unk58 |= 2;
+            D_80138CE0_textCursor.unk58 |= 2;
         }
     }
     while ((s16)*pc != 0x3FC0) {
@@ -144,36 +144,36 @@ void NewGadget_RunScript_801374CC(void) {
             case 3:
             case 4:
                 pc++;
-                D_80138D40[n].unk80 = *pc++;
-                D_80138D40[n].unk82 = *pc++;
-                D_80138D40[n].unk84 = *pc++;
-                D_80138D40[n].unk86 = *pc;
+                D_80138D40_models[n].unk80 = *pc++;
+                D_80138D40_models[n].unk82 = *pc++;
+                D_80138D40_models[n].unk84 = *pc++;
+                D_80138D40_models[n].unk86 = *pc;
                 break;
             case 17:
                 pc++;
-                D_80138CE0.unk10 = *pc++;
-                D_80138CE0.unk12 = *pc++;
-                D_80138CE0.unk14 = *pc;
+                D_80138CE0_textCursor.unk10 = *pc++;
+                D_80138CE0_textCursor.unk12 = *pc++;
+                D_80138CE0_textCursor.unk14 = *pc;
                 break;
             case 16:
                 pc++;
-                D_80138CE0.unk18 = *pc++;
-                D_80138CE0.unk1A = *pc++;
-                D_80138CE0.unk1C = *pc;
+                D_80138CE0_textCursor.unk18 = *pc++;
+                D_80138CE0_textCursor.unk1A = *pc++;
+                D_80138CE0_textCursor.unk1C = *pc;
                 break;
             case 19:
                 pc++;
-                D_80138CE0.unk34 = *pc++;
-                D_80138CE0.unk36 = *pc++;
-                D_80138CE0.unk38 = *pc++;
-                D_80138CE0.unk3A = *pc;
+                D_80138CE0_textCursor.unk34 = *pc++;
+                D_80138CE0_textCursor.unk36 = *pc++;
+                D_80138CE0_textCursor.unk38 = *pc++;
+                D_80138CE0_textCursor.unk3A = *pc;
                 break;
             case 18:
                 pc++;
-                D_80138CE0.unk3C = *pc++;
-                D_80138CE0.unk3E = *pc++;
-                D_80138CE0.unk40 = *pc++;
-                D_80138CE0.unk42 = *pc;
+                D_80138CE0_textCursor.unk3C = *pc++;
+                D_80138CE0_textCursor.unk3E = *pc++;
+                D_80138CE0_textCursor.unk40 = *pc++;
+                D_80138CE0_textCursor.unk42 = *pc;
                 break;
             }
             break;
@@ -181,24 +181,24 @@ void NewGadget_RunScript_801374CC(void) {
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_80138D40[n].unk78 = *pc++;
-                D_80138D40[n].unk7A = *pc++;
-                D_80138D40[n].unk7C = *pc++;
-                D_80138D40[n].unk7E = *pc;
+                D_80138D40_models[n].unk78 = *pc++;
+                D_80138D40_models[n].unk7A = *pc++;
+                D_80138D40_models[n].unk7C = *pc++;
+                D_80138D40_models[n].unk7E = *pc;
             }
             break;
         case 0x0:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_80138D40[n].unk72 = *pc;
+                D_80138D40_models[n].unk72 = *pc;
             }
             break;
         case 0x140:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_80138D40[n].unk70 = *pc;
+                D_80138D40_models[n].unk70 = *pc;
             }
             break;
         case 0x180:
@@ -206,18 +206,18 @@ void NewGadget_RunScript_801374CC(void) {
             if (n < 5) if (n >= 0) {
                 pc++;
                 k = (s16)*pc;
-                D_80138D40[n].unk5E = k;
-                D_80138D40[n].unk5C = D_80138D40[n].unk74[k].unk0;
-                D_80138D40[n].unk70 = k;
+                D_80138D40_models[n].unk5E = k;
+                D_80138D40_models[n].unk5C = D_80138D40_models[n].unk74[k].unk0;
+                D_80138D40_models[n].unk70 = k;
             }
             break;
         case 0x1C0:
             pc++;
-            D_80138CE0.unk44 = (s16)*pc;
+            D_80138CE0_textCursor.unk44 = (s16)*pc;
             break;
         case 0x200:
-            if (D_80138CE0.unk44 != 0) {
-                D_80138CE0.unk44--;
+            if (D_80138CE0_textCursor.unk44 != 0) {
+                D_80138CE0_textCursor.unk44--;
                 goto done;
             }
             break;
@@ -230,21 +230,21 @@ void NewGadget_RunScript_801374CC(void) {
             D_80138BBC_textEvents[(s16)*pc].unk7 = 0;
             break;
         case 0x240:
-            D_80138CE0.unk24 = pc + 1;
+            D_80138CE0_textCursor.unk24 = pc + 1;
             break;
         case 0x280:
-            pc = D_80138CE0.unk24;
+            pc = D_80138CE0_textCursor.unk24;
             goto done;
         case 0x2C0:
             pc++;
             NewGadget_CopyVramTile_80137D48((s16)*pc++);
             continue;
         case 0x300:
-            D_80138CE0.unk58 = 1;
+            D_80138CE0_textCursor.unk58 = 1;
             break;
         case 0x340:
-            if (!(D_80138CE0.unk58 & 2)) {
-                D_80138CE0.unk44--;
+            if (!(D_80138CE0_textCursor.unk58 & 2)) {
+                D_80138CE0_textCursor.unk44--;
                 goto done;
             }
             break;
@@ -255,39 +255,39 @@ void NewGadget_RunScript_801374CC(void) {
         pc++;
     }
 done:
-    D_80138CE0.pc = pc;
-    if (D_80138CE0.unk48 != 7) {
+    D_80138CE0_textCursor.pc = pc;
+    if (D_80138CE0_textCursor.unk48 != 7) {
         NewGadget_AnimateTexture_801373A0();
     }
-    d = D_80138CE0.unk3A;
+    d = D_80138CE0_textCursor.unk3A;
     if (d > 0) {
         s32 dx, dy, dz;
-        dx = (D_80138CE0.unk34 - D_80138CE0.unk10) / d;
-        dy = (D_80138CE0.unk36 - D_80138CE0.unk12) / d;
-        dz = (D_80138CE0.unk38 - D_80138CE0.unk14) / d;
-        D_80138CE0.unk3A = --d;
-        D_80138CE0.unk10 += dx;
-        D_80138CE0.unk12 += dy;
-        D_80138CE0.unk14 += dz;
+        dx = (D_80138CE0_textCursor.unk34 - D_80138CE0_textCursor.unk10) / d;
+        dy = (D_80138CE0_textCursor.unk36 - D_80138CE0_textCursor.unk12) / d;
+        dz = (D_80138CE0_textCursor.unk38 - D_80138CE0_textCursor.unk14) / d;
+        D_80138CE0_textCursor.unk3A = --d;
+        D_80138CE0_textCursor.unk10 += dx;
+        D_80138CE0_textCursor.unk12 += dy;
+        D_80138CE0_textCursor.unk14 += dz;
     }
-    d = D_80138CE0.unk42;
+    d = D_80138CE0_textCursor.unk42;
     if (d > 0) {
         s32 dx, dy, dz;
-        dx = (D_80138CE0.unk3C - D_80138CE0.unk18) / d;
-        dy = (D_80138CE0.unk3E - D_80138CE0.unk1A) / d;
-        dz = (D_80138CE0.unk40 - D_80138CE0.unk1C) / d;
-        D_80138CE0.unk42 = --d;
-        D_80138CE0.unk18 += dx;
-        D_80138CE0.unk1A += dy;
-        D_80138CE0.unk1C += dz;
+        dx = (D_80138CE0_textCursor.unk3C - D_80138CE0_textCursor.unk18) / d;
+        dy = (D_80138CE0_textCursor.unk3E - D_80138CE0_textCursor.unk1A) / d;
+        dz = (D_80138CE0_textCursor.unk40 - D_80138CE0_textCursor.unk1C) / d;
+        D_80138CE0_textCursor.unk42 = --d;
+        D_80138CE0_textCursor.unk18 += dx;
+        D_80138CE0_textCursor.unk1A += dy;
+        D_80138CE0_textCursor.unk1C += dz;
     }
     do {
     for (e = D_80138BBC_textEvents; e->unk7 >= 0; e++) {
         if ((u8)e->unk7 == 0) {
             continue;
         }
-        D_80138CE0.unk0 = e->unk0;
-        D_80138CE0.unk2 = e->unk2;
+        D_80138CE0_textCursor.unk0 = e->unk0;
+        D_80138CE0_textCursor.unk2 = e->unk2;
         switch (e->unk6) {
         case 0:
             NewGadget_DrawText_80137210(NewGadget_NthString_801361D8(D_80138AEC_strings, e->unk4));

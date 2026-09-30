@@ -51,8 +51,8 @@ typedef struct {
 } PolyFT4;
 
 extern u8 *D_800BCE24_primCursor;
-extern Tex D_80135FB0;
-extern Glyph D_8012C8F0[];
+extern Tex D_80135FB0_nameplateTex;
+extern Glyph D_8012C8F0_nameplateGlyphs[];
 extern void func_8011C3C8(void *, void *);
 extern void func_8011C468(void *, s32, s32, s32, s32);
 
@@ -60,8 +60,8 @@ extern void func_8011C468(void *, s32, s32, s32, s32);
 #define FT ((PolyFT4 *)D_800BCE24_primCursor)
 
 void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
-    Tex *t = &D_80135FB0;
-    Glyph *p = D_8012C8F0;
+    Tex *t = &D_80135FB0_nameplateTex;
+    Glyph *p = D_8012C8F0_nameplateGlyphs;
     u16 u = t->unk8 & 0xFF;
     u16 v = t->unk8 >> 8;
 
@@ -92,8 +92,8 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
 }
 
 void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
-    Tex *t = &D_80135FB0;
-    Glyph *p = D_8012C8F0;
+    Tex *t = &D_80135FB0_nameplateTex;
+    Glyph *p = D_8012C8F0_nameplateGlyphs;
     u16 u = t->unk8 & 0xFF;
     u16 v = t->unk8 >> 8;
     s32 a, b, c, d;

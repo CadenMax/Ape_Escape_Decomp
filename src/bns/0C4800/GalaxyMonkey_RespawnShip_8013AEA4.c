@@ -30,14 +30,14 @@ typedef struct Unk8013FDB0 {
 } Unk8013FDB0;
 
 extern Unk8013FC48 D_8013FC48[];
-extern Unk8013FDB0 D_8013FDB0[];
+extern Unk8013FDB0 D_8013FDB0_ships[];
 
 void GalaxyMonkey_RespawnShip_8013AEA4(s32 player) {
     s32 y;
     Unk8013FC48 *st;
     Unk8013FDB0 *ship;
 
-    ship = &D_8013FDB0[player];
+    ship = &D_8013FDB0_ships[player];
     st = &D_8013FC48[player];
     if (st->unk30 <= 0) {
         st->unk0D = 0;

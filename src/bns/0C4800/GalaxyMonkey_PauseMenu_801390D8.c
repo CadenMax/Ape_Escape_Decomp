@@ -21,8 +21,8 @@ typedef struct {
 } GameStruct;
 
 extern Game D_800EC410_game;
-extern PadStruct D_8013FC38;
-extern GameStruct D_8013F420;
+extern PadStruct D_8013FC38_players;
+extern GameStruct D_8013F420_playState;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800E7980_viewMatrix[];
@@ -73,7 +73,7 @@ typedef struct {
     u8 pad[0x28];
     s32 unk28;
 } Body;
-extern Body D_8013FDB0;
+extern Body D_8013FDB0_ships;
 extern void GalaxyMonkey_HowToInitShip_8013D560(void);
 extern void GalaxyMonkey_HowToMovePointer_8013D07C(s32);
 extern void GalaxyMonkey_HowToPlaceEnemies_8013D8F0(void);
@@ -135,7 +135,7 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
         GalaxyMonkey_ReadPads_801360F0();
         GalaxyMonkey_PollPadState_801364EC();
         Gfx_SwapBuffers_8005DF78();
-        pad = (D_8013FC38.unk0 & D_8013FC38.unk4) | (D_8013FC38.unk8 & D_8013FC38.unkC);
+        pad = (D_8013FC38_players.unk0 & D_8013FC38_players.unk4) | (D_8013FC38_players.unk8 & D_8013FC38_players.unkC);
         if (pad & 0x860) {
             Sound_PlaySE_800878D0(3);
             break;
@@ -157,9 +157,9 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
-    D_8013F420.unk20 = 0;
+    D_8013F420_playState.unk20 = 0;
     if (sel == 1) {
-        D_8013F420.unk22 = 4;
+        D_8013F420_playState.unk22 = 4;
     }
     return sel;
 }

@@ -73,15 +73,15 @@ typedef struct {
 
 extern E8 *D_8016F7B0_modelBones[6];
 extern s16 *D_8016F798_modelHeaders[6];
-extern s32 D_80173A88[6][32];
-extern MATRIX D_80142C08;
+extern s32 D_80173A88_modelBoneOrigins[6][32];
+extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40;
-extern u16 D_80138658[];
+extern u16 D_80138658_modelBoneLists[];
 extern s16 D_800BCE66_geomScreen;
 extern s32 D_800BCE94_camDist;
 extern s32 D_800BCF30;
 extern s32 D_800BCF34;
-extern s16 D_800BCF28;
+extern s16 D_800BCF28_modelPrimWords;
 extern u8 *D_800BCF2C_modelPrimCursor;
 
 extern void func_80128CD8(SVECTOR *, MATRIX *);
@@ -142,13 +142,13 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
 
     hdr = D_8016F798_modelHeaders[n];
     bones = D_8016F7B0_modelBones[n];
-    tab = D_80173A88[n];
+    tab = D_80173A88_modelBoneOrigins[n];
     h = (pose[8].vy + pose[9].vy) / 2;
     sv.vx = 0;
     sv.vy = ry;
     sv.vz = 0;
     func_80128CD8(&sv, &m138);
-    m158 = D_80142C08;
+    m158 = D_80142C08_viewMatrix;
     v20.vx = v20.vy = v20.vz = 0x800;
     func_80128878(&m158, &v20);
     func_801286B8(&m158, &m138);
@@ -158,7 +158,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     v20.vx = x * 2;
     v20.vy = (y - (h << 8)) * 2;
     v20.vz = z * 2;
-    func_80128528(&D_80142C08, &v20, &v20);
+    func_80128528(&D_80142C08_viewMatrix, &v20, &v20);
     func_80128528(&m158, (VECTOR *)&tab[1], &v10);
     mats[0].t[0] = t0 = D_80144E40.t[0] + (v10.vx + v20.vx) / 1024;
     mats[0].t[1] = t1 = D_80144E40.t[1] + (v10.vy + v20.vy) / 1024;
@@ -188,7 +188,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     ((SVECTOR *)(hdr + 2))[53].vx = ((SVECTOR *)(hdr + 2))[51].vx - i;
     clad = (pose[10].vz >> 4) - 8;
     key = 0x7C20;
-    p = D_80138658;
+    p = D_80138658_modelBoneLists;
     m = mats;
     for (i = 0; i < 8; i++, m++) {
         cnt = *p++;
@@ -264,8 +264,8 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             c0 = (u16)fl[3] | (fl[4] << 16);
             c1 = (u16)fl[5] | (fl[6] << 16);
             fl += 7;
-            D_800BCF28 += 5;
-            if (D_800BCF28 > 0x800) {
+            D_800BCF28_modelPrimWords += 5;
+            if (D_800BCF28_modelPrimWords > 0x800) {
                 break;
             }
             ((PF3 *)prim)->xy0 = sc->sxy;
@@ -290,8 +290,8 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             uva = (u16 *)&fl[5];
             uvb = (u16 *)&fl[8];
             fl += 11;
-            D_800BCF28 += 8;
-            if (D_800BCF28 > 0x800) {
+            D_800BCF28_modelPrimWords += 8;
+            if (D_800BCF28_modelPrimWords > 0x800) {
                 break;
             }
             ((PFT3 *)prim)->xy0 = sc->sxy;
@@ -321,8 +321,8 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             c0 = (u16)fl[4] | (fl[5] << 16);
             c1 = (u16)fl[6] | (fl[7] << 16);
             fl += 8;
-            D_800BCF28 += 6;
-            if (D_800BCF28 > 0x800) {
+            D_800BCF28_modelPrimWords += 6;
+            if (D_800BCF28_modelPrimWords > 0x800) {
                 break;
             }
             ((PF4 *)prim)->xy0 = sc->sxy;
@@ -353,8 +353,8 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             uva = (u16 *)&fl[6];
             uvb = (u16 *)&fl[10];
             fl += 14;
-            D_800BCF28 += 10;
-            if (D_800BCF28 > 0x800) {
+            D_800BCF28_modelPrimWords += 10;
+            if (D_800BCF28_modelPrimWords > 0x800) {
                 break;
             }
             ((PFT4 *)prim)->xy0 = sc->sxy;
@@ -384,8 +384,8 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             s1 = &SCR[fl[1]];
             c0 = (u16)fl[2] | (fl[3] << 16);
             fl += 4;
-            D_800BCF28 += 4;
-            if (D_800BCF28 > 0x800) {
+            D_800BCF28_modelPrimWords += 4;
+            if (D_800BCF28_modelPrimWords > 0x800) {
                 break;
             }
             ((PL2 *)prim)->xy0 = sc->sxy;

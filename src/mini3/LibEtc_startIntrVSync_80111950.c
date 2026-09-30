@@ -1,8 +1,8 @@
 #include "ctx.h"
 
-extern void (*D_80118B88[8])(void);
-extern s32 D_80118BA8;
-extern volatile u32 *D_80118BAC;
+extern void (*D_80118B88_vsyncCallbacks[8])(void);
+extern s32 D_80118BA8_vsyncCount;
+extern volatile u32 *D_80118BAC_rcnt1Mode;
 extern void func_80111A40(void *, s32);
 extern void func_801111F0(s32, void (*)(void));
 
@@ -11,25 +11,25 @@ void func_80111A14(s32, void (*)(void));
 
 // Psy-Q LIBETC startIntrVSync (op-for-op twin of mini1/mini2's): VSync callback table setup; same file holds its handler 801119A8 and the slot setter 80111A14.
 void *LibEtc_startIntrVSync_80111950(void) {
-    *D_80118BAC = 0x107;
-    D_80118BA8 = 0;
-    func_80111A40(D_80118B88, 8);
+    *D_80118BAC_rcnt1Mode = 0x107;
+    D_80118BA8_vsyncCount = 0;
+    func_80111A40(D_80118B88_vsyncCallbacks, 8);
     func_801111F0(0, func_801119A8);
     return func_80111A14;
 }
 
 void func_801119A8(void) {
     s32 i;
-    D_80118BA8++;
+    D_80118BA8_vsyncCount++;
     for (i = 0; i < 8; i++) {
-        if (D_80118B88[i]) {
-            D_80118B88[i]();
+        if (D_80118B88_vsyncCallbacks[i]) {
+            D_80118B88_vsyncCallbacks[i]();
         }
     }
 }
 
 void func_80111A14(s32 idx, void (*f)(void)) {
-    if (f != D_80118B88[idx]) {
-        D_80118B88[idx] = f;
+    if (f != D_80118B88_vsyncCallbacks[idx]) {
+        D_80118B88_vsyncCallbacks[idx] = f;
     }
 }

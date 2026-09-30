@@ -29,7 +29,7 @@ typedef struct Item {
 
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
-extern Item D_8013B730[];
+extern Item D_8013B730_models[];
 
 extern void Ground_SetData_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
@@ -60,17 +60,17 @@ s32 Briefing_LoadModels_80138138(s32 n) {
         nd->areaMask = 0xFFFF;
     }
     for (i = 0; i < n; i++) {
-        Model_Bind_80015AE0(&D_8013B730[i], base + (u16)base[i + 1]);
+        Model_Bind_80015AE0(&D_8013B730_models[i], base + (u16)base[i + 1]);
         q = (u32 *)(((u16)base[i + 6] << 2) + (u32)base);
-        D_8013B730[i].unk18 = q + *q + 1;
-        D_8013B730[i].unk74 = base + (u16)base[i + 6] + 1;
-        D_8013B730[i].unk5C = 0;
-        D_8013B730[i].unk5E = 0;
-        D_8013B730[i].unk70 = 0;
-        D_8013B730[i].unk72 = 0;
-        D_8013B730[i].unk60 = 0;
-        D_8013B730[i].unk62 = 0;
-        D_8013B730[i].unk64 = -0x1000;
+        D_8013B730_models[i].unk18 = q + *q + 1;
+        D_8013B730_models[i].unk74 = base + (u16)base[i + 6] + 1;
+        D_8013B730_models[i].unk5C = 0;
+        D_8013B730_models[i].unk5E = 0;
+        D_8013B730_models[i].unk70 = 0;
+        D_8013B730_models[i].unk72 = 0;
+        D_8013B730_models[i].unk60 = 0;
+        D_8013B730_models[i].unk62 = 0;
+        D_8013B730_models[i].unk64 = -0x1000;
     }
     return 0;
 }

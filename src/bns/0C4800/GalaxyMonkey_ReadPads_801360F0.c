@@ -21,7 +21,7 @@ typedef struct Ctrl {
     /* 0x14 */ s32 unk14[9];
 } Ctrl; /* size = 0x38 */
 
-extern Ctrl D_8013FC38[2];
+extern Ctrl D_8013FC38_players[2];
 extern PadBuf *D_8013FC48;
 extern PadBuf D_800E5390_padBufs[2];
 
@@ -39,7 +39,7 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
     s32 t1;
 
     for (i = 0; i < 2; i++) {
-        D_8013FC38[i].buf = &D_800E5390_padBufs[i];
+        D_8013FC38_players[i].buf = &D_800E5390_padBufs[i];
         if (D_800E5390_padBufs[i].type != 0x73) {
             D_800E5390_padBufs[i].status = 0xFF;
             D_800E5390_padBufs[i].btn0 = 0xFF;
@@ -63,11 +63,11 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
             val0 |= 0x1000;
         }
     }
-    old0 = D_8013FC38[0].unk00;
-    D_8013FC38[0].unk00 = val0;
-    D_8013FC38[0].unk04 = old0 ^ val0;
+    old0 = D_8013FC38_players[0].unk00;
+    D_8013FC38_players[0].unk00 = val0;
+    D_8013FC38_players[0].unk04 = old0 ^ val0;
 
-    p1 = D_8013FC38[1].buf;
+    p1 = D_8013FC38_players[1].buf;
     val1 = ~((p1->btn0 << 8) | p1->btn1);
     if (p1->status != 0xFF) {
         t1 = p1->anaX - 0x80;
@@ -83,9 +83,9 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
             val1 |= 0x1000;
         }
     }
-    old1 = D_8013FC38[0].unk08;
-    D_8013FC38[0].unk08 = val1;
-    D_8013FC38[0].unk0C = old1 ^ val1;
+    old1 = D_8013FC38_players[0].unk08;
+    D_8013FC38_players[0].unk08 = val1;
+    D_8013FC38_players[0].unk0C = old1 ^ val1;
 
     GalaxyMonkey_UpdateVibration_8013E908();
 }

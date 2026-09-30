@@ -6,8 +6,8 @@ extern s32 D_80116580;
 extern volatile u32 *D_8011655C_gpuDmaChcr;
 extern volatile u32 *D_8011656C_dmaDpcr;
 extern volatile u32 *D_80116550_gpuStatus;
-extern u8 D_80118D50[];
-extern u8 D_80118E58[];
+extern u8 D_80118D50_gpuCtlCache[];
+extern u8 D_80118E58_gpuQueue[];
 extern s32 func_8011133C(s32);
 extern void func_8010B4D4(void *, s32, s32);
 extern s32 func_8010AFF4(s32);
@@ -25,8 +25,8 @@ s32 LibGpu_reset_8010ABF0(s32 mode) {
         *D_8011655C_gpuDmaChcr = 0x401;
         *D_8011656C_dmaDpcr |= 0x800;
         *D_80116550_gpuStatus = 0;
-        func_8010B4D4(D_80118D50, 0, 0x100);
-        func_8010B4D4(D_80118E58, 0, 0x1800);
+        func_8010B4D4(D_80118D50_gpuCtlCache, 0, 0x100);
+        func_8010B4D4(D_80118E58_gpuQueue, 0, 0x1800);
         break;
     case 1:
     case 3:

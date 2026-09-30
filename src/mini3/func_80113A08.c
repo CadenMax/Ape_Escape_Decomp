@@ -22,7 +22,7 @@ extern s32 (*D_80118C20)();
 extern s32 (*D_80118C24)();
 extern s32 (*D_80118C08)(Port *, s32);
 extern void (*D_80118C00)(s32);
-extern u8 *D_80118C7C;
+extern u8 *D_80118C7C_sioData;
 extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 extern s32 LibPad_padSioRW_8011295C(Port *, s32);
 extern void func_80114864(s32);
@@ -118,7 +118,7 @@ out:
     }
     do { do { do { do { do { do { 
     LibPad_padWaitRXready_80112DF8();
-    p->unk3C[p->unk44++] = *D_80118C7C;
+    p->unk3C[p->unk44++] = *D_80118C7C_sioData;
     } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); 
 
     D_80118C00(0);

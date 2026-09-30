@@ -12,8 +12,8 @@ extern SndSeq D_8017EBB8_sndSeqs[];
 extern SndVoice D_8017DB30_sndVoices[];
 extern SndCtl D_801806C0_sndCtl;
 extern Out *D_8017EBB4_spuRegs;
-extern u16 *D_8017EBA4;
-extern u8 *D_8017EBA8;
+extern u16 *D_8017EBA4_sndVibWaveIndex;
+extern u8 *D_8017EBA8_sndVibWaveData;
 extern u8 D_8013FF00_panTable[][2];
 
 extern s16 Snd_CalcPitch_8012FD68(s32, s32, s32, s32, s32);
@@ -81,7 +81,7 @@ void Snd_UpdateVoices_8012E654(void) {
                         D_8017DB30_sndVoices[i].vibPhase = (D_8017DB30_sndVoices[i].vibRate & 0xFFF) >> 1;
                     }
                     note = D_8017DB30_sndVoices[i].pitchNote;
-                    t = D_8017EBA8[D_8017EBA4[D_8017DB30_sndVoices[i].vibWave + 1] + (D_8017DB30_sndVoices[i].vibPhase >> 2)];
+                    t = D_8017EBA8_sndVibWaveData[D_8017EBA4_sndVibWaveIndex[D_8017DB30_sndVoices[i].vibWave + 1] + (D_8017DB30_sndVoices[i].vibPhase >> 2)];
                     if (D_8017DB30_sndVoices[i].unk1C == 0) {
                         if (D_8017DB30_sndVoices[i].bend >= 0x40) {
                             q = (D_8017DB30_sndVoices[i].bend - 0x40) * D_8017DB30_sndVoices[i].bendRange / 64; note += q; fa = (D_8017DB30_sndVoices[i].bend - 0x40) * D_8017DB30_sndVoices[i].bendRange / 4; fb = q << 4;

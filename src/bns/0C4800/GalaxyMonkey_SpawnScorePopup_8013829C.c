@@ -8,13 +8,13 @@ typedef struct Entry {
     s16 unkA;
 } Entry;
 
-extern Entry D_8013FCD8[];
+extern Entry D_8013FCD8_scorePopups[];
 
 void GalaxyMonkey_SpawnScorePopup_8013829C(s16 x, s16 y, s32 text, s32 player) {
     Entry *popup;
     s32 i;
 
-    for (popup = D_8013FCD8, i = 0; i < 6; popup++, i++) {
+    for (popup = D_8013FCD8_scorePopups, i = 0; i < 6; popup++, i++) {
         if (popup->unk8 <= 0) {
             popup->unk0 = text;
             popup->unk4 = x;

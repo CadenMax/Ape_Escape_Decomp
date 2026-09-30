@@ -28,7 +28,7 @@ extern s16 D_801391BA_levelIdx;
 extern s16 D_801391BC_furthestLevel;
 extern s16 D_801391BE_levelSlide;
 extern u8 D_80139200_levelOrder[];
-extern Slot D_80139368[];
+extern Slot D_80139368_monkeyList[];
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 
@@ -65,7 +65,7 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
             s->y0 = i * 48 + 0x49;
             s->w = 0x20;
             s->h = 0x1E;
-            slot = &D_80139368[i * 8 + j];
+            slot = &D_80139368_monkeyList[i * 8 + j];
             if (slot->active == 0) {
                 s->u0 = (D_800EC410_game.frame & 1) * 32 + 0x40;
                 s->v0 = 0x3C;

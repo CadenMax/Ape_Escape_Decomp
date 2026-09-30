@@ -33,7 +33,7 @@ typedef struct {
 
 extern s8 D_8015F240_heightMap[256][256];
 extern u8 D_801458C0_terrainShades[256][256];
-extern u32 D_80155940[][64];
+extern u32 D_80155940_terrainFogColors[][64];
 extern s16 D_800BCE66_geomScreen;
 extern s32 D_800BCE60_terrainPrimIdx;
 extern u32 *D_800BCE50_terrainPrims;
@@ -111,10 +111,10 @@ void Ski_DrawTerrainLod1_8010BBA8(s16 x, s16 y) {
                 pk->xy1 = *(u32 *)&e[1].sx;
                 pk->xy2 = *(u32 *)&e[3].sx;
                 pk->xy3 = *(u32 *)&e[4].sx;
-                pk->rgb0 = *(D_80155940[e[0].z >> 3] + row0[xi & 0xFF]);
-                pk->rgb1 = *(D_80155940[e[1].z >> 3] + row0[(xi + 4) & 0xFF]);
-                pk->rgb2 = *(D_80155940[e[3].z >> 3] + row1[xi & 0xFF]);
-                pk->rgb3 = *(D_80155940[e[4].z >> 3] + row1[(xi + 4) & 0xFF]);
+                pk->rgb0 = *(D_80155940_terrainFogColors[e[0].z >> 3] + row0[xi & 0xFF]);
+                pk->rgb1 = *(D_80155940_terrainFogColors[e[1].z >> 3] + row0[(xi + 4) & 0xFF]);
+                pk->rgb2 = *(D_80155940_terrainFogColors[e[3].z >> 3] + row1[xi & 0xFF]);
+                pk->rgb3 = *(D_80155940_terrainFogColors[e[4].z >> 3] + row1[(xi + 4) & 0xFF]);
                 pk->clut = 0x7827;
                 pk->tpage = 0x15;
                 uv = (i << 3) | ((j << 11) + 0x88);

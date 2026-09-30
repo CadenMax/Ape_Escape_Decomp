@@ -11,7 +11,7 @@ extern u8 *D_800BCE8C_curOt;
 extern u8 *D_800BCE90_curOt2;
 extern Ent D_80168970_particles[];
 extern u8 D_801360E0_camMatrix[];
-extern u8 D_80147450[];
+extern u8 D_80147450_camMatrix2[];
 extern void func_8011CD18(s32);
 extern void func_8011CCF8(s32, s32);
 extern void func_8011CCA8(u8 *);
@@ -38,8 +38,8 @@ void Boxing_DrawParticles_8010C420(void) {
         e++;
     }
     if (f) {
-        func_8011CCA8(D_80147450);
-        func_8011CCD8(D_80147450);
+        func_8011CCA8(D_80147450_camMatrix2);
+        func_8011CCD8(D_80147450_camMatrix2);
         e = D_80168970_particles;
         p = D_800BCE90_curOt2 + 0xFFC;
         for (i = 0; i < 8; i++) {

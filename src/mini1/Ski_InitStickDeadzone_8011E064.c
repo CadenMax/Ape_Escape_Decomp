@@ -10,7 +10,7 @@ extern s16 D_800BCF7C_deadzoneInner;
 extern s16 D_800BCF7E_deadzoneOuter;
 extern s16 D_8013906C_sinTable[];
 extern s32 D_801781B0_deadzoneScale[];
-extern P D_801783B8[];
+extern P D_801783B8_deadzoneEdge[];
 
 void Ski_InitStickDeadzone_8011E064(s16 a, s16 b) {
     s16 i;
@@ -34,7 +34,7 @@ void Ski_InitStickDeadzone_8011E064(s16 a, s16 b) {
         D_801781B0_deadzoneScale[i] = (b * (w << 4)) / (w - a);
     }
     for (i = 0; i < 0x400; i++) {
-        D_801783B8[i].x = (D_8013906C_sinTable[i] * a) / 1024;
-        D_801783B8[i].y = (D_8013906C_sinTable[(i - 0x100) & 0x3FF] * a) / 1024;
+        D_801783B8_deadzoneEdge[i].x = (D_8013906C_sinTable[i] * a) / 1024;
+        D_801783B8_deadzoneEdge[i].y = (D_8013906C_sinTable[(i - 0x100) & 0x3FF] * a) / 1024;
     }
 }

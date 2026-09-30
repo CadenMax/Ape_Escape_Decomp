@@ -70,7 +70,7 @@ typedef struct Sys {
 } Sys;
 
 extern Script D_8013B9D8_textCursor;
-extern Obj D_8013B730[];
+extern Obj D_8013B730_models[];
 extern Event D_8013AF24_textEvents[];
 extern Sys D_800F4410_gameHi;
 extern Game D_800EC410_game;
@@ -120,10 +120,10 @@ void Briefing_RunScript_801385B0(void) {
             case 3:
             case 4:
                 pc++;
-                D_8013B730[n].unk80 = *pc++;
-                D_8013B730[n].unk82 = *pc++;
-                D_8013B730[n].unk84 = *pc++;
-                D_8013B730[n].unk86 = *pc;
+                D_8013B730_models[n].unk80 = *pc++;
+                D_8013B730_models[n].unk82 = *pc++;
+                D_8013B730_models[n].unk84 = *pc++;
+                D_8013B730_models[n].unk86 = *pc;
                 break;
             case 17:
                 pc++;
@@ -157,24 +157,24 @@ void Briefing_RunScript_801385B0(void) {
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_8013B730[n].unk78 = *pc++;
-                D_8013B730[n].unk7A = *pc++;
-                D_8013B730[n].unk7C = *pc++;
-                D_8013B730[n].unk7E = *pc;
+                D_8013B730_models[n].unk78 = *pc++;
+                D_8013B730_models[n].unk7A = *pc++;
+                D_8013B730_models[n].unk7C = *pc++;
+                D_8013B730_models[n].unk7E = *pc;
             }
             break;
         case 0x0:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_8013B730[n].unk72 = *pc;
+                D_8013B730_models[n].unk72 = *pc;
             }
             break;
         case 0x140:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_8013B730[n].unk70 = *pc;
+                D_8013B730_models[n].unk70 = *pc;
             }
             break;
         case 0x180:
@@ -182,9 +182,9 @@ void Briefing_RunScript_801385B0(void) {
             if (n < 5) if (n >= 0) {
                 pc++;
                 k = (s16)*pc;
-                D_8013B730[n].unk5E = k;
-                D_8013B730[n].unk5C = D_8013B730[n].unk74[k].unk0;
-                D_8013B730[n].unk70 = k;
+                D_8013B730_models[n].unk5E = k;
+                D_8013B730_models[n].unk5C = D_8013B730_models[n].unk74[k].unk0;
+                D_8013B730_models[n].unk70 = k;
             }
             break;
         case 0x1C0:

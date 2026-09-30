@@ -49,11 +49,11 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
-extern Star *D_8013FCB8;
+extern Star *D_8013FCB8_stars;
 extern s32 D_8013F020_bgScroll;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
-extern PadStruct D_8013FC38;
+extern PadStruct D_8013FC38_players;
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
@@ -82,7 +82,7 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
     s32 i;
 
     p = D_800EC410_game.prim;
-    s = D_8013FCB8;
+    s = D_8013FCB8_stars;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     sc = D_8013F020_bgScroll;
     x = sc >> 4;
@@ -150,7 +150,7 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
     addp(&buf->ot[0xFFF], p);
     p += sizeof(Tile);
     D_800EC414_gamePrim = p;
-    if (D_8013FC38.unk1D + D_8013FC38.unk55 > 0) {
+    if (D_8013FC38_players.unk1D + D_8013FC38_players.unk55 > 0) {
         sc++;
     } else {
         sc = Math_StepToward_800463C4(sc, 0, 8);

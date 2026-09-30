@@ -70,9 +70,9 @@ extern s16 D_8015DA08_messageTimers[];
 extern s16 D_80144E60_messageX[];
 extern s16 D_80144E70_messageY[];
 extern u8 *D_80155920_messageText[];
-extern Entry D_8013832C[];
-extern SubA D_80141D30[];
-extern SubB D_80140518[];
+extern Entry D_8013832C_bannerTable[];
+extern SubA D_80141D30_bannerSprites[];
+extern SubB D_80140518_bannerDrawMode[];
 extern SubB D_801420B0[];
 extern SubB D_8015F228[];
 extern SubA D_80141D58[];
@@ -81,7 +81,7 @@ extern Box D_801558D0[];
 extern s16 D_80179D58_gridOrder[];
 extern s16 D_80179D38_rankOrder[];
 extern Player D_80141E30_racers[];
-extern u8 D_80140270[];
+extern u8 D_80140270_strLapCountFmt[];
 extern u8 D_80140268[];
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 
@@ -170,8 +170,8 @@ void Ski_DrawHud2P_80103A88(s16 active) {
                     Ski_DrawPropText_8010147C(D_80144E60_messageX[i], i ? 0xB0 : 0x30, p + 1, 0);
                 } else if (p[0] == 0x1F && i == 0) {
                     func_80127F58(ot, &D_801420B0[D_800BCE98_bufIdx]);
-                    func_80127F58(ot, &D_80141D30[D_800BCE98_bufIdx]);
-                    func_80127F58(ot, &D_80140518[D_800BCE98_bufIdx]);
+                    func_80127F58(ot, &D_80141D30_bannerSprites[D_800BCE98_bufIdx]);
+                    func_80127F58(ot, &D_80140518_bannerDrawMode[D_800BCE98_bufIdx]);
                 }
             }
             if (D_8015DA08_messageTimers[i] != 0) {
@@ -195,7 +195,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
                 continue;
             }
 
-            e = &D_8013832C[q[1]];
+            e = &D_8013832C_bannerTable[q[1]];
             D_80144E60_messageX[i] = e->unk0;
             D_80144E70_messageY[i] = e->unk2;
 
@@ -207,25 +207,25 @@ void Ski_DrawHud2P_80103A88(s16 active) {
             tA = e->unkA;
             tE = e->unkE;
 
-            func_80128098(&D_80141D30[0]);
-            func_80127FD8(&D_80141D30[0], 0);
-            func_80128008(&D_80141D30[0], 1);
+            func_80128098(&D_80141D30_bannerSprites[0]);
+            func_80127FD8(&D_80141D30_bannerSprites[0], 0);
+            func_80128008(&D_80141D30_bannerSprites[0], 1);
 
-            D_80141D30[0].unk4 = 0x80;
-            D_80141D30[0].unk5 = 0x80;
-            D_80141D30[0].unk6 = 0x80;
-            D_80141D30[0].unk8 = t0;
-            D_80141D30[0].unkA = t2;
-            D_80141D30[0].unk10 = t4;
-            D_80141D30[0].unk12 = t6;
-            D_80141D30[0].unkC = t8;
-            D_80141D30[0].unkD = tA;
-            D_80141D30[0].unkE = tE;
+            D_80141D30_bannerSprites[0].unk4 = 0x80;
+            D_80141D30_bannerSprites[0].unk5 = 0x80;
+            D_80141D30_bannerSprites[0].unk6 = 0x80;
+            D_80141D30_bannerSprites[0].unk8 = t0;
+            D_80141D30_bannerSprites[0].unkA = t2;
+            D_80141D30_bannerSprites[0].unk10 = t4;
+            D_80141D30_bannerSprites[0].unk12 = t6;
+            D_80141D30_bannerSprites[0].unkC = t8;
+            D_80141D30_bannerSprites[0].unkD = tA;
+            D_80141D30_bannerSprites[0].unkE = tE;
 
-            func_80128148(&D_80140518[0], 0, 0, e->unkC, 0);
+            func_80128148(&D_80140518_bannerDrawMode[0], 0, 0, e->unkC, 0);
 
-            D_80141D30[1] = D_80141D30[0];
-            D_80140518[1] = D_80140518[0];
+            D_80141D30_bannerSprites[1] = D_80141D30_bannerSprites[0];
+            D_80140518_bannerDrawMode[1] = D_80140518_bannerDrawMode[0];
         }
     }
     for (j = 0; j < 2; j++) {
@@ -248,7 +248,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
             b->unk10 = 0x140020;
             b->unkE = D_800BCD48[f];
             func_80127F58(ot, b);
-            func_80124588(buf, D_80140270, pl->unk50 + 1, D_8014050C_courseLaps);
+            func_80124588(buf, D_80140270_strLapCountFmt, pl->unk50 + 1, D_8014050C_courseLaps);
             text(0x38, y + 0x5E, buf, D_800BCE2E_textClut);
         }
         func_80124588(buf, D_80140268, D_800BCE14[j]);

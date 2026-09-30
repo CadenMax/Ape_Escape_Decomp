@@ -25,7 +25,7 @@ typedef struct {
     s16 unk3B4;
 } Obj;
 
-extern s16 D_8012CDA8[];
+extern s16 D_8012CDA8_boneParents[];
 extern void func_8011CF98(SVECTOR *, MATRIX *);
 extern void func_8011D228(SVECTOR *, MATRIX *);
 extern void func_8011C9A8(MATRIX *, MATRIX *);
@@ -94,7 +94,7 @@ void Boxing_PoseFromAnim_8010A720(Obj *o, s16 x, s16 y, s16 z, s32 a4, s32 a5) {
             if (i == 0) {
                 src = &m3;
             } else {
-                src = &o->mats[D_8012CDA8[i]];
+                src = &o->mats[D_8012CDA8_boneParents[i]];
             }
         }
         if (frac == 0) {
@@ -138,7 +138,7 @@ void Boxing_PoseFromAnim_8010A720(Obj *o, s16 x, s16 y, s16 z, s32 a4, s32 a5) {
         } while (0);
     }
     dst = &o->mats[i];
-    src = &o->mats[D_8012CDA8[i]];
+    src = &o->mats[D_8012CDA8_boneParents[i]];
     func_8011CF98(&o->unk294, &mt);
     *dst = *src;
     func_8011C9A8(dst, &mt);

@@ -52,15 +52,15 @@ extern Prim *D_800BCE24_primCursor;
 extern SVECTOR D_800BCE3C_camRot;
 extern s32 D_800BCE88_padPressed;
 
-extern u8 D_80159FA0[];
+extern u8 D_80159FA0_boxerModelCopies[];
 extern DrawEnv D_8016A4D0_drawEnvs[];
 extern Ent D_80146380_boxers[];
-extern u8 D_801473D0[];
-extern s8 *D_8012D0E8[];
+extern u8 D_801473D0_hudOts[];
+extern s8 *D_8012D0E8_adviceDemoScripts[];
 extern u8 *D_8012D034_adviceText[];
 extern u8 D_8012F478_pressToReturnText[];
 extern MATRIX D_801360E0_camMatrix;
-extern Blk40 D_8016A3E8[];
+extern Blk40 D_8016A3E8_drawEnvPrims[];
 
 extern void func_80118678(void *, void *, s32);
 extern void func_8011A4F0(void *, DVec *);
@@ -109,7 +109,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     Prim *p;
     Ent *e;
 
-    dst = D_80159FA0;
+    dst = D_80159FA0_boxerModelCopies;
     for (i = 0; i < 2; i++) {
         base = (u8 *)D_800BCE44_models;
         src = base + ((s32 *)base)[i + 14];
@@ -128,7 +128,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     Boxing_ResetRound_8010A19C();
     D_80146380_boxers[0].unk6 = -0x20;
     Boxing_ClearOTs_80117EC4();
-    D_800BCE4C_hudOt = D_801473D0;
+    D_800BCE4C_hudOt = D_801473D0_hudOts;
     mark = 0;
     cnt = 0;
     D_800BCE94_bufIdx = 0;
@@ -146,7 +146,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     e->unk770[1] = 0;
     e->unk770[0] = 0;
     sel = 0;
-    seq = D_8012D0E8[0] - 5;
+    seq = D_8012D0E8_adviceDemoScripts[0] - 5;
     do {
         if (D_800BCEBE_bgmIndex != 1 || D_800BCEC8_bgmVolume == 0) {
             if (D_800BCEBE_bgmIndex < 0 || D_800BCEC8_bgmVolume == 0) {
@@ -198,7 +198,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
                     }
                     seq += 2;
                 } else {
-                    seq = D_8012D0E8[sel] + k;
+                    seq = D_8012D0E8_adviceDemoScripts[sel] + k;
                 }
                 cnt = seq[0];
             }
@@ -234,7 +234,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             func_8011CF98(&rot, &m);
             Boxing_DrawModel_80104818(bufs[i], &m, D_800BCE8C_curOt, 0);
         }
-        func_8011C3C8(D_800BCE4C_hudOt + 0x10, &D_8016A3E8[D_800BCE94_bufIdx]);
+        func_8011C3C8(D_800BCE4C_hudOt + 0x10, &D_8016A3E8_drawEnvPrims[D_800BCE94_bufIdx]);
         func_8011C408(D_800BCE4C_hudOt + 0x10, D_800BCE8C_curOt, D_800BCE8C_curOt + 0xFFC);
         func_8011C3C8(D_800BCE4C_hudOt + 0x10, &spr[D_800BCE94_bufIdx]);
         i = sel;
@@ -252,7 +252,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             Boxing_PlaySE_80112038(1);
             cnt = 0;
             mark = 0;
-            seq = D_8012D0E8[sel] - 5;
+            seq = D_8012D0E8_adviceDemoScripts[sel] - 5;
         }
     } while (!(D_800BCE88_padPressed & 0x860));
     func_801196E4(0);

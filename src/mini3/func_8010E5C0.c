@@ -1,26 +1,26 @@
 #include "ctx.h"
 
-extern volatile u8 *D_801179B8;
-extern volatile u8 *D_801179BC;
-extern volatile u8 *D_801179C0;
-extern volatile u8 *D_801179C4;
+extern volatile u8 *D_801179B8_cdReg0;
+extern volatile u8 *D_801179BC_cdReg1;
+extern volatile u8 *D_801179C0_cdReg2;
+extern volatile u8 *D_801179C4_cdReg3;
 extern u8 D_80117711_cdLastCom;
 extern s32 D_801178B8[];
 extern s32 D_801177B8[];
 extern s32 D_80117700_cdStatus;
-extern s32 D_80117704;
-extern s32 D_80117708;
+extern s32 D_80117704_cdErrorCode;
+extern s32 D_80117708_cdShellOpenCount;
 extern s32 D_801176FC_cdDebugLevel;
 extern char *D_80117718_cdComNames[];
 typedef struct { u8 s0; u8 s1; u8 s2; } IntrStat;
-extern volatile IntrStat D_801179D0[];
+extern volatile IntrStat D_801179D0_cdIntrStatus[];
 extern u8 D_8011A6A8_cdSyncResult[];
 extern u8 D_8011A6B0_cdReadyResult[];
-extern u8 D_8011A6B8[];
+extern u8 D_8011A6B8_cdDataEndResult[];
 extern char D_801009B0_diskErrorStr[];
 extern char D_801009BC_cdComErrorFmt[];
 extern char D_801009D8_cdUnknownIntrStr[];
-extern char D_801009EC[];
+extern char D_801009EC_cdUnknownIntrNumFmt[];
 extern void func_8010B550();
 extern void func_8010FD20();
 
@@ -44,56 +44,56 @@ s32 func_8010E5C0(void)
     s32 k;
 
     err = 0;
-    *D_801179B8 = 1;
-    intr = *D_801179C4 & 7;
+    *D_801179B8_cdReg0 = 1;
+    intr = *D_801179C4_cdReg3 & 7;
     if (intr == 0) {
         return 0;
     }
-    while (intr != (*D_801179C4 & 7)) {
-        intr = *D_801179C4 & 7;
+    while (intr != (*D_801179C4_cdReg3 & 7)) {
+        intr = *D_801179C4_cdReg3 & 7;
     }
     for (i = 0; i < 8; i++) {
-        if (!(*D_801179B8 & 0x20)) {
+        if (!(*D_801179B8_cdReg0 & 0x20)) {
             break;
         }
-        result[i] = *D_801179BC;
+        result[i] = *D_801179BC_cdReg1;
     }
     for (j = i; j < 8; j++) {
         result[j] = 0;
     }
-    *D_801179B8 = 1;
-    *D_801179C4 = 7;
-    *D_801179C0 = 7;
+    *D_801179B8_cdReg0 = 1;
+    *D_801179C4_cdReg3 = 7;
+    *D_801179C0_cdReg2 = 7;
     if (intr != 3 || D_801178B8[D_80117711_cdLastCom] != 0) {
         if (!(D_80117700_cdStatus & 0x10) && (result[0] & 0x10)) {
-            D_80117708++;
+            D_80117708_cdShellOpenCount++;
         }
         err = (D_80117700_cdStatus = result[0]) & 0x1D;
-        D_80117704 = result[1];
+        D_80117704_cdErrorCode = result[1];
     }
     if (intr == 5 && D_801176FC_cdDebugLevel > 0) {
         func_8010B550(D_801009B0_diskErrorStr);
         if (D_801176FC_cdDebugLevel > 0) {
-            func_8010B550(D_801009BC_cdComErrorFmt, D_80117718_cdComNames[D_80117711_cdLastCom], D_80117700_cdStatus, D_80117704);
+            func_8010B550(D_801009BC_cdComErrorFmt, D_80117718_cdComNames[D_80117711_cdLastCom], D_80117700_cdStatus, D_80117704_cdErrorCode);
         }
     }
     switch (intr) {
     case 3:
         if (err) {
-            D_801179D0->s0 = 5;
+            D_801179D0_cdIntrStatus->s0 = 5;
             cd_memcpy(D_8011A6A8_cdSyncResult, result, 8);
             return 2;
         }
         if (D_801177B8[D_80117711_cdLastCom]) {
-            D_801179D0->s0 = 3;
+            D_801179D0_cdIntrStatus->s0 = 3;
             cd_memcpy(D_8011A6A8_cdSyncResult, result, 8);
             return 1;
         }
-        D_801179D0->s0 = 2;
+        D_801179D0_cdIntrStatus->s0 = 2;
         cd_memcpy(D_8011A6A8_cdSyncResult, result, 8);
         return 2;
     case 2:
-        D_801179D0->s0 = err ? 5 : 2;
+        D_801179D0_cdIntrStatus->s0 = err ? 5 : 2;
         cd_memcpy(D_8011A6A8_cdSyncResult, result, 8);
         return 2;
     case 1:
@@ -105,24 +105,24 @@ s32 func_8010E5C0(void)
         } else {
             k = 1;
         }
-        D_801179D0->s1 = k;
+        D_801179D0_cdIntrStatus->s1 = k;
         cd_memcpy(D_8011A6B0_cdReadyResult, result, 8);
-        *D_801179B8 = 0;
-        *D_801179C4 = 0;
+        *D_801179B8_cdReg0 = 0;
+        *D_801179C4_cdReg3 = 0;
         return 4;
     case 4:
-        D_801179D0->s1 = D_801179D0->s2 = 4;
-        cd_memcpy(D_8011A6B8, result, 8);
+        D_801179D0_cdIntrStatus->s1 = D_801179D0_cdIntrStatus->s2 = 4;
+        cd_memcpy(D_8011A6B8_cdDataEndResult, result, 8);
         cd_memcpy(D_8011A6B0_cdReadyResult, result, 8);
         return 4;
     case 5:
-        D_801179D0->s0 = D_801179D0->s1 = 5;
+        D_801179D0_cdIntrStatus->s0 = D_801179D0_cdIntrStatus->s1 = 5;
         cd_memcpy(D_8011A6A8_cdSyncResult, result, 8);
         cd_memcpy(D_8011A6B0_cdReadyResult, result, 8);
         return 6;
     default:
         func_8010FD20(D_801009D8_cdUnknownIntrStr);
-        func_8010B550(D_801009EC, intr);
+        func_8010B550(D_801009EC_cdUnknownIntrNumFmt, intr);
         return 0;
     }
 }

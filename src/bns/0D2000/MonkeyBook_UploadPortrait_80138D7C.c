@@ -7,7 +7,7 @@ typedef struct {
     s16 h;
 } TRect;
 
-extern volatile u32 *D_80139478;
+extern volatile u32 *D_80139478_monkeyData;
 extern char D_80138EDC_strTimPmode[];
 
 extern void func_8002AE38(TRect *rect, volatile u32 *data);
@@ -29,7 +29,7 @@ s32 MonkeyBook_UploadPortrait_80138D7C(void) {
     rect1.w = 0x40;
     rect1.h = 0x80;
 
-    p = D_80139478;
+    p = D_80139478_monkeyData;
     if (*p == 0x10) {
         p++;
         type = *p & 0xF;

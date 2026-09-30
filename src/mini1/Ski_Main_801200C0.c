@@ -119,7 +119,7 @@ extern s16 D_800BCFCE;
 extern s16 D_800BCFCC;
 extern s16 D_800BCFAC_vsyncCount;
 extern u16 D_800BCED4_options;
-extern s16 D_800BCF00;
+extern s16 D_800BCF00_frameCount;
 extern s32 D_800BCE88_models;
 extern s32 D_800BCF08_courseData;
 extern s32 D_800BCEC4_skyBuf;
@@ -156,7 +156,7 @@ extern u8 D_8010044C_skloadName[];
 extern u8 D_8010045C_sktimName[];
 extern u8 D_80100468_skfixName[];
 extern u8 D_80100474_sksndName[];
-extern PRIM14 D_80139B78[];
+extern PRIM14 D_80139B78_loadScreenSprites[];
 extern Ent80 D_80141E30_racers[];
 extern u8 D_801399F8_saveSignature[];
 extern XY D_80179D68_record1Times[];
@@ -235,12 +235,12 @@ s32 Ski_Main_801200C0(void) {
         func_8012C4F8(0);
         func_80125858(&D_80179C80_drawEnvs[i]);
         func_8012578C(&w.dm[0]);
-        func_8012578C(&D_80139B78[0]);
+        func_8012578C(&D_80139B78_loadScreenSprites[0]);
         func_8012578C(&w.dm[1]);
-        func_8012578C(&D_80139B78[1]);
+        func_8012578C(&D_80139B78_loadScreenSprites[1]);
         if (i != 0) {
             func_8012578C(&w.dm[2]);
-            func_8012578C(&D_80139B78[2]);
+            func_8012578C(&D_80139B78_loadScreenSprites[2]);
         }
     }
     func_8012C4F8(0);
@@ -250,7 +250,7 @@ s32 Ski_Main_801200C0(void) {
     i = 0;
     func_8012515C(1);
     D_800BCED4_options = 3;
-    D_800BCF00 = 0;
+    D_800BCF00_frameCount = 0;
     D_800BCE88_models = 0;
     D_800BCF08_courseData = 0;
     D_800BCEC4_skyBuf = 0;

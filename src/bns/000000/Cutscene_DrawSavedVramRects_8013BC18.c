@@ -9,7 +9,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Rect D_8013C810_vramStripRect;
 extern Rect D_8013C820_savedVramRects[];
-extern s32 D_8013C850;
+extern s32 D_8013C850_savedVramRectCount;
 extern void func_8002B3A0(u8 *, Rect *, s32, s32);
 extern void func_8002B400(u8 *, s32);
 
@@ -24,7 +24,7 @@ void Cutscene_DrawSavedVramRects_8013BC18(void) {
     prim = D_800EC410_game.prim;
     r = D_8013C810_vramStripRect;
     r.y = D_800EC410_game.db[D_800EC410_game.bufIdx].draw.ofs[1];
-    for (i = 0; i < D_8013C850; i++) {
+    for (i = 0; i < D_8013C850_savedVramRectCount; i++) {
         r.x = i << 6;
         func_8002B3A0(prim, &r, D_8013C820_savedVramRects[i].x, D_8013C820_savedVramRects[i].y);
         addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, prim);

@@ -17,7 +17,7 @@ typedef struct {
 } StructB;
 
 extern StructA D_8013FC48[];
-extern StructB D_8013FDB0[];
+extern StructB D_8013FDB0_ships[];
 
 void GalaxyMonkey_ResetPlayer_8013AE5C(s32 player) {
     StructA *a;
@@ -25,7 +25,7 @@ void GalaxyMonkey_ResetPlayer_8013AE5C(s32 player) {
 
     a = &D_8013FC48[player];
     a->unkD = 0;
-    b = &D_8013FDB0[player];
+    b = &D_8013FDB0_ships[player];
     b->unk54 = 0;
     a->unk30 = 3;
     a->unk28 = 0;

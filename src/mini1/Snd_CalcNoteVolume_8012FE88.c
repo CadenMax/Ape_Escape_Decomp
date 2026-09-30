@@ -4,7 +4,7 @@
 extern u8 *D_8018070C_sndChannel;
 extern u8 *D_80180700_sndProgram;
 extern u8 *D_80180704_sndTone;
-extern u8 *D_8017EBA0;
+extern u8 *D_8017EBA0_sndVelocityTable;
 extern SndSeq D_8017EBB8_sndSeqs[];
 extern u8 D_8013FF00_panTable[];
 
@@ -16,7 +16,7 @@ u16 Snd_CalcNoteVolume_8012FE88(u8 seq, u32 arg1, u8 arg2) {
 
     p = D_8017EBB8_sndSeqs;
     p = &p[seq];
-    tmp = D_8018070C_sndChannel[0xE] * D_80180700_sndProgram[1] * D_8017EBA0[p->data2 + 2];
+    tmp = D_8018070C_sndChannel[0xE] * D_80180700_sndProgram[1] * D_8017EBA0_sndVelocityTable[p->data2 + 2];
     q = D_80180704_sndTone;
     tmp = tmp * q[0xB];
     val = ((tmp >> 14) * D_8013FF00_panTable[arg2 + ((arg1 >> 1) & 0x7E)]) >> 7;

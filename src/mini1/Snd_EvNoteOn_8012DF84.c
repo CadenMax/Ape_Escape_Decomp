@@ -40,7 +40,7 @@ extern Out *D_8017EBB4_spuRegs;
 extern u8 *D_80180700_sndProgram;
 extern Rec *D_80180704_sndTone;
 extern u8 *D_8018070C_sndChannel;
-extern u8 *D_8017EBA0;
+extern u8 *D_8017EBA0_sndVelocityTable;
 extern u8 D_8013FF00_panTable[][2];
 extern Tbl D_8017E4C0_sndBanks[];
 
@@ -125,7 +125,7 @@ void Snd_EvNoteOn_8012DF84(u8 seq) {
             v->bank = c->bank;
             v->volChan = D_8018070C_sndChannel[0xE];
             v->volProg = D_80180700_sndProgram[1];
-            v->volVel = D_8017EBA0[c->data2 + 2];
+            v->volVel = D_8017EBA0_sndVelocityTable[c->data2 + 2];
             v->volTone = D_80180704_sndTone->unkB;
             v->panL = D_8013FF00_panTable[Snd_CalcPan_8012FF58(0, 0) >> 2][0];
             v->panR = D_8013FF00_panTable[Snd_CalcPan_8012FF58(0, 0) >> 2][1];

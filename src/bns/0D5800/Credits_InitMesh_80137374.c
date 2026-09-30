@@ -9,7 +9,7 @@ typedef struct {
 extern void *Mem_Smalloc_8008C17C(s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern Foo *D_80138568;
+extern Foo *D_80138568_mesh;
 
 void Credits_InitMesh_80137374(void) {
     Foo *p;
@@ -19,8 +19,8 @@ void Credits_InitMesh_80137374(void) {
     s32 ang;
     s32 r;
 
-    D_80138568 = (Foo *)Mem_Smalloc_8008C17C(0x600);
-    p = D_80138568;
+    D_80138568_mesh = (Foo *)Mem_Smalloc_8008C17C(0x600);
+    p = D_80138568_mesh;
     base = 0;
     i = 0;
     do {

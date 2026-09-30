@@ -35,7 +35,7 @@ typedef struct {
     u16 unk142;
 } Opt;
 
-extern Struct8013FC38 D_8013FC38;
+extern Struct8013FC38 D_8013FC38_players;
 extern Game D_800EC410_game;
 extern Opt D_800F4410_gameHi;
 extern u8 D_8013EB04_strScoreReset[];
@@ -82,7 +82,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         Gfx_SwapBuffers_8005DF78();
         GalaxyMonkey_ReadPads_801360F0();
         GalaxyMonkey_PollPadState_801364EC();
-        pad = (D_8013FC38.pad0 & D_8013FC38.pad1) | (D_8013FC38.pad2 & D_8013FC38.pad3);
+        pad = (D_8013FC38_players.pad0 & D_8013FC38_players.pad1) | (D_8013FC38_players.pad2 & D_8013FC38_players.pad3);
         DebugText_Reset_8008C470();
         p = D_800EC410_game.prim;
         p->len = 5;
@@ -122,13 +122,13 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
                 col = 0x808080;
             }
             GalaxyMonkey_DrawText_801383A8(0x66, 0x94, s18, col);
-            GalaxyMonkey_DrawText_801383A8(0x10E, 0x94, D_8013FC38.pl[0].flag ? D_8013EB28_strOn : D_8013EB2C_strOff, col);
+            GalaxyMonkey_DrawText_801383A8(0x10E, 0x94, D_8013FC38_players.pl[0].flag ? D_8013EB28_strOn : D_8013EB2C_strOff, col);
             col = 0x202020;
             if (sel == 1) {
                 col = 0x808080;
             }
             GalaxyMonkey_DrawText_801383A8(0x66, 0xA2, D_8013EB30_str2PVibration, col);
-            GalaxyMonkey_DrawText_801383A8(0x10E, 0xA2, D_8013FC38.pl[1].flag ? D_8013EB28_strOn : D_8013EB2C_strOff, col);
+            GalaxyMonkey_DrawText_801383A8(0x10E, 0xA2, D_8013FC38_players.pl[1].flag ? D_8013EB28_strOn : D_8013EB2C_strOff, col);
             col = 0x202020;
             if (sel == 2) {
                 col = 0x808080;
@@ -153,13 +153,13 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         case 0:
             if (pad & 0xA060) {
                 Sound_PlaySE_800878D0(0);
-                D_8013FC38.pl[0].flag ^= 1;
+                D_8013FC38_players.pl[0].flag ^= 1;
             }
             break;
         case 1:
             if (pad & 0xA060) {
                 Sound_PlaySE_800878D0(0);
-                D_8013FC38.pl[1].flag ^= 1;
+                D_8013FC38_players.pl[1].flag ^= 1;
             }
             break;
         case 2:

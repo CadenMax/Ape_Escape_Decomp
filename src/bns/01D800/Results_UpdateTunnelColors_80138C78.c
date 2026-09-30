@@ -9,7 +9,7 @@ typedef struct Cell {
     } col;
 } Cell;
 
-extern Cell *D_80139E78;
+extern Cell *D_80139E78_tunnelMesh;
 extern Game D_800EC410_game;
 extern s32 func_8002FB70(s32);
 
@@ -23,7 +23,7 @@ void Results_UpdateTunnelColors_80138C78(void) {
     s32 v;
 
     i = 12;
-    p = D_80139E78 + 0xB0;
+    p = D_80139E78_tunnelMesh + 0xB0;
     do {
         x = 0;
         do {
@@ -39,7 +39,7 @@ void Results_UpdateTunnelColors_80138C78(void) {
         p -= 32;
     } while (i >= 2);
 
-    p = D_80139E78;
+    p = D_80139E78_tunnelMesh;
     c = p + 15;
     i = 15;
     do {

@@ -33,7 +33,7 @@ typedef struct {
     s16 unk64;
 } Chan;
 
-extern Buf16 D_80100C54;
+extern Buf16 D_80100C54_spuSilentBlock;
 extern SpuRegs *D_8016F3F4_spuRegs;
 extern volatile u32 *D_8016F3C0_spuDmaMadr;
 extern volatile u32 *D_8016F3C4_spuDmaBcr;
@@ -56,7 +56,7 @@ extern void func_8011D5B8(void);
 void Snd_Init_80127078(void) {
     SndCtl *ctrl = &D_80170F00_sndCtl;
     volatile u16 *spu = (volatile u16 *)0x1F801C00;
-    Buf16 buf = D_80100C54;
+    Buf16 buf = D_80100C54_spuSilentBlock;
     u16 i;
     u16 j;
 

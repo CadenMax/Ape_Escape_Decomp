@@ -13,7 +13,7 @@ extern s16 D_800BCED4_options;
 extern s32 D_800BCDCC_vibrationBits[2];
 extern s16 D_800BCFBC_rumbleLarge[2];
 extern s16 D_800BCFB8_rumbleSmall[2];
-extern u16 D_800BCEAA;
+extern u16 D_800BCEAA_raceFrame;
 extern Ch D_80179C28_padAct[];
 extern u8 D_80139B38_rumblePatterns[][8];
 
@@ -75,7 +75,7 @@ void Ski_UpdateRumble_8011F6B0(void) {
                 }
                 idx = vol >> 4;
                 if (idx != 0) {
-                    D_80179C28_padAct[i].unk2 = D_80139B38_rumblePatterns[idx][D_800BCEAA & 7];
+                    D_80179C28_padAct[i].unk2 = D_80139B38_rumblePatterns[idx][D_800BCEAA_raceFrame & 7];
                 }
                 if ((u16)(att - 1) < 0x7F) {
                     att = (att >> 1) + 0x40;
@@ -92,7 +92,7 @@ void Ski_UpdateRumble_8011F6B0(void) {
                 }
                 idx = vol >> 4;
                 if (idx != 0) {
-                    D_80179C28_padAct[i].unk2 = D_80139B38_rumblePatterns[idx][(D_800BCEAA >> 1) & 7];
+                    D_80179C28_padAct[i].unk2 = D_80139B38_rumblePatterns[idx][(D_800BCEAA_raceFrame >> 1) & 7];
                 }
                 D_80179C28_padAct[i].unk3 = 0;
                 break;

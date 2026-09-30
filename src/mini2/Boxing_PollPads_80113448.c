@@ -9,7 +9,7 @@ typedef struct {
 
 extern u16 D_800BCE06_playerFlags;
 extern s16 D_800BCF28_padState[2];
-extern s32 D_800BCD50;
+extern s32 D_800BCD50_padActAlign;
 extern E8 D_8016A468_padAct[];
 extern s16 func_801293C0(s32);
 extern void func_80129780(s32, u8 *, s32);
@@ -35,7 +35,7 @@ void Boxing_PollPads_80113448(void) {
             D_800BCE06_playerFlags |= 0x100 << (i * 2);
             switch (D_800BCF28_padState[i]) {
             case 0:
-                if (func_80129700(k, &D_800BCD50)) {
+                if (func_80129700(k, &D_800BCD50_padActAlign)) {
                     D_800BCF28_padState[i] = 1;
                 }
                 func_80129780(k, &D_8016A468_padAct[i].unk2, 2);

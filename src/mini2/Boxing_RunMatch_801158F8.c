@@ -39,14 +39,14 @@ extern s16 D_800BCF42_ladderPlace;
 extern void (*D_800BCF14_frameFunc)(void);
 extern u16 D_80135DC4 __attribute__((section(".data")));
 extern Ent D_80146380_boxers[];
-extern u16 D_8012EEE0[];
+extern u16 D_8012EEE0_introAnimScript[];
 extern u16 func_8012EF08[];
 extern Txt D_8012EEC0_roundClockText;
 extern u16 D_8012EF4C[];
 extern u16 D_8012EF68[];
 extern u16 D_8012EF84[];
-extern u16 D_8012EF2C[];
-extern u16 D_8012EFA0[];
+extern u16 D_8012EF2C_decisionWinScript[];
+extern u16 D_8012EFA0_koWinScript[];
 extern u16 D_8012EFB0[];
 extern u16 D_8012EFC0[];
 extern u16 D_8012EFD0[];
@@ -103,9 +103,9 @@ s16 Boxing_RunMatch_801158F8(void) {
     r = Boxing_Rand_80111D38() & 0x1FF;
     d = r - 0x100;
     k = d & 1;
-    D_8012EEE0[4] = r + 0x700;
+    D_8012EEE0_introAnimScript[4] = r + 0x700;
     func_8012EF08[4] = 0x800 - d;
-    Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[k], D_8012EEE0);
+    Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[k], D_8012EEE0_introAnimScript);
     k ^= 1;
     Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[k], func_8012EF08);
     D_800BCE16_sceneTimer = 0;
@@ -267,7 +267,7 @@ s16 Boxing_RunMatch_801158F8(void) {
                     p = D_8012EF84;
                 }
             } else {
-                p = D_8012EF2C;
+                p = D_8012EF2C_decisionWinScript;
             }
             Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[k], p);
         }
@@ -332,7 +332,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         for (k = 0; k < 2; k++) {
             f = D_800BCE04_gameFlags;
             if (!(f & (0x4000 << k))) {
-                p = D_8012EFA0;
+                p = D_8012EFA0_koWinScript;
                 m = D_80146380_boxers[k].unk36C;
                 if (m != 0) {
                     p = D_8012EFB0;

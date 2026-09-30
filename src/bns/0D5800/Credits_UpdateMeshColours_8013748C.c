@@ -9,7 +9,7 @@ typedef struct Cell {
     } col;
 } Cell;
 
-extern Cell *D_80138568;
+extern Cell *D_80138568_mesh;
 extern Game D_800EC410_game;
 extern s32 func_8002FB70(s32);
 
@@ -24,7 +24,7 @@ void Credits_UpdateMeshColours_8013748C(void) {
     s32 f;
 
     i = 12;
-    p = D_80138568 + 0xB0;
+    p = D_80138568_mesh + 0xB0;
     f = D_800EC410_game.gameMode == 0x1E;
     do {
         x = 0;
@@ -47,7 +47,7 @@ void Credits_UpdateMeshColours_8013748C(void) {
         p -= 32;
     } while (i >= 2);
 
-    p = D_80138568;
+    p = D_80138568_mesh;
     c = p + 15;
     i = 15;
     do {

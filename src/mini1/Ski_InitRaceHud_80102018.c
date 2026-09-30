@@ -58,12 +58,12 @@ extern SubB D_801420B0[];
 extern SubB D_8015F228[];
 extern Line D_80142B28[][5];
 extern SubA D_801558D0[];
-extern SubA D_80142AC8[];
-extern SubA D_80142AF0[];
-extern SubA D_80145898[];
-extern SubA D_8015D940[][2];
+extern SubA D_80142AC8_fastestLapLabelSprites[];
+extern SubA D_80142AF0_lapTimeLabelSprites[];
+extern SubA D_80145898_totalTimeLabelSprites[];
+extern SubA D_8015D940_rankIconSprites[][2];
 extern Obj D_80141E30_racers[];
-extern s16 D_8013837C[];
+extern s16 D_8013837C_charIconU[];
 extern u8 D_80139924_fastestLapLabel[];
 extern u8 D_80139930_lapTimeLabel[];
 extern u8 D_8013993C_totalTimeLabel[];
@@ -156,19 +156,19 @@ void Ski_InitRaceHud_80102018(void) {
         setspr(q2, 0x80, 0x80, 0x68, 0x40, 0x20, 0x80, 0);
     }
 
-    Ski_RenderTextToVram_801011A0(D_80142AC8, 0x80, 0x68, D_80139924_fastestLapLabel);
-    Ski_RenderTextToVram_801011A0(D_80142AF0, 0x80, 0x70, D_80139930_lapTimeLabel);
-    Ski_RenderTextToVram_801011A0(D_80145898, 0x80, 0x60, D_8013993C_totalTimeLabel);
+    Ski_RenderTextToVram_801011A0(D_80142AC8_fastestLapLabelSprites, 0x80, 0x68, D_80139924_fastestLapLabel);
+    Ski_RenderTextToVram_801011A0(D_80142AF0_lapTimeLabelSprites, 0x80, 0x70, D_80139930_lapTimeLabel);
+    Ski_RenderTextToVram_801011A0(D_80145898_totalTimeLabelSprites, 0x80, 0x60, D_8013993C_totalTimeLabel);
     for (i = 0; i < 2; i++) {
-        D_80142AF0[i].unk8 = 0x14;
-        D_80142AF0[i].unkA = 0x10;
-        D_80142AF0[i].unkE = D_800BCE2E_textClut + 5;
-        D_80142AC8[i].unk8 = 0x14;
-        D_80142AC8[i].unkA = 0x40;
-        D_80142AC8[i].unkE = D_800BCE2E_textClut + 5;
-        D_80145898[i].unk8 = 0x14;
-        D_80145898[i].unkA = 0x58;
-        D_80145898[i].unkE = D_800BCE2E_textClut + 5;
+        D_80142AF0_lapTimeLabelSprites[i].unk8 = 0x14;
+        D_80142AF0_lapTimeLabelSprites[i].unkA = 0x10;
+        D_80142AF0_lapTimeLabelSprites[i].unkE = D_800BCE2E_textClut + 5;
+        D_80142AC8_fastestLapLabelSprites[i].unk8 = 0x14;
+        D_80142AC8_fastestLapLabelSprites[i].unkA = 0x40;
+        D_80142AC8_fastestLapLabelSprites[i].unkE = D_800BCE2E_textClut + 5;
+        D_80145898_totalTimeLabelSprites[i].unk8 = 0x14;
+        D_80145898_totalTimeLabelSprites[i].unkA = 0x58;
+        D_80145898_totalTimeLabelSprites[i].unkE = D_800BCE2E_textClut + 5;
         j = 0;
         ii = i;
     loop3:
@@ -176,9 +176,9 @@ void Ski_InitRaceHud_80102018(void) {
             SubA *q3;
             k = D_80141E30_racers[j].unk72;
             q3 = (SubA *)(j * 40 + ii * 20);
-            q3 = (SubA *)((u8 *)q3 + (s32)D_8015D940);
-            u = (u16)D_8013837C[k + 1];
-            y = (u16)D_8013837C[k];
+            q3 = (SubA *)((u8 *)q3 + (s32)D_8015D940_rankIconSprites);
+            u = (u16)D_8013837C_charIconU[k + 1];
+            y = (u16)D_8013837C_charIconU[k];
             u -= y;
             c = (u16)D_80141E30_racers[j].unk72 + 0x7C58;
 
@@ -198,9 +198,9 @@ void Ski_InitRaceHud_80102018(void) {
             q3->unkC = y;
             q3->unkD = 0x20;
             q3->unkE = c;
-            (&D_8015D940[j][ii])->unk4 = 0x50;
-            (&D_8015D940[j][ii])->unk5 = 0x50;
-            (&D_8015D940[j][ii])->unk6 = 0x60;
+            (&D_8015D940_rankIconSprites[j][ii])->unk4 = 0x50;
+            (&D_8015D940_rankIconSprites[j][ii])->unk5 = 0x50;
+            (&D_8015D940_rankIconSprites[j][ii])->unk6 = 0x60;
         }
         if (++j < 5) goto loop3;
     }

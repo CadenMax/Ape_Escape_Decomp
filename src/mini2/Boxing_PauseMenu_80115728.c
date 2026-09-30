@@ -13,9 +13,9 @@ extern s16 D_800BCF30_menuCursor;
 extern s16 D_800BCF32_menuTimer;
 extern u16 D_800BCE04_gameFlags;
 extern u8 *D_800BCE4C_hudOt;
-extern u16 D_8012ED38[];
-extern u16 D_8012ED44[];
-extern u16 D_8012ED50[];
+extern u16 D_8012ED38_pauseMenu[];
+extern u16 D_8012ED44_pauseMenuTraining[];
+extern u16 D_8012ED50_pauseMenuVs[];
 extern u8 D_8012F198_pauseText[];
 extern void Boxing_PlaySE_80112038(s32);
 extern void Boxing_PrintText_80104BA4(u8 *);
@@ -52,13 +52,13 @@ s32 Boxing_PauseMenu_80115728(void) {
     old = D_800BCF30_menuCursor;
     switch (D_800BCE04_gameFlags & 0x1010) {
     default:
-        tbl = D_8012ED38;
+        tbl = D_8012ED38_pauseMenu;
         break;
     case 0x10:
-        tbl = D_8012ED44;
+        tbl = D_8012ED44_pauseMenuTraining;
         break;
     case 0x1000:
-        tbl = D_8012ED50;
+        tbl = D_8012ED50_pauseMenuVs;
         break;
     }
     n = tbl[0];

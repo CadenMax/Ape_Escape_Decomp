@@ -31,9 +31,9 @@ typedef struct {
 } Obj;
 
 extern u8 *D_800BCE4C_hudOt;
-extern u8 D_8012C518[];
+extern u8 D_8012C518_fontGlyphs[];
 extern s16 D_800BCE2C_textClut;
-extern s16 D_800BCE18;
+extern s16 D_800BCE18_textTpage;
 extern u16 D_800BCE04_gameFlags;
 extern s16 D_800BCE0A_bannerTimer;
 extern s32 D_800BCE0C_bannerSprites;
@@ -66,7 +66,7 @@ done:
     m.unk0 = -0xFD;
     m.unk2 = x;
     m.unk4 = y;
-    Boxing_DrawText_80102150(&m, D_800BCE4C_hudOt + 0x38, D_8012C518, 0, D_800BCE2C_textClut, D_800BCE18);
+    Boxing_DrawText_80102150(&m, D_800BCE4C_hudOt + 0x38, D_8012C518_fontGlyphs, 0, D_800BCE2C_textClut, D_800BCE18_textTpage);
 }
 
 void Boxing_DrawHud_80103A20(s16 advance) {

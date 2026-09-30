@@ -3,8 +3,8 @@
 
 extern u8 *D_800BCE6C_curOt;
 extern s16 D_800BCE98_bufIdx;
-extern Sprt D_80142BE0[];
-extern DrMode D_80142BC8[];
+extern Sprt D_80142BE0_titleSprites[];
+extern DrMode D_80142BC8_titleDrawModes[];
 extern u16 D_801404D0[];
 extern void func_80127F58(u8 *, void *);
 extern void func_80128098(Sprt *);
@@ -15,8 +15,8 @@ void Ski_DrawTitleSprite_8010A2A0(void) {
     u8 *t;
 
     t = D_800BCE6C_curOt + 0x10F8;
-    func_80127F58(t, &D_80142BE0[D_800BCE98_bufIdx]);
-    func_80127F58(t, &D_80142BC8[D_800BCE98_bufIdx]);
+    func_80127F58(t, &D_80142BE0_titleSprites[D_800BCE98_bufIdx]);
+    func_80127F58(t, &D_80142BC8_titleDrawModes[D_800BCE98_bufIdx]);
 }
 
 void func_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {

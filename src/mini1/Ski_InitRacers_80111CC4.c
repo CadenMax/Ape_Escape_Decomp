@@ -27,8 +27,8 @@ typedef struct {
 } Obj;
 
 extern Node *D_801404A8_courseNodes __attribute__((section(".data")));
-extern s16 D_80140472 __attribute__((section(".data")));
-extern s16 D_801404DE __attribute__((section(".data")));
+extern s16 D_80140472_courseNodeCount __attribute__((section(".data")));
+extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
 extern u16 D_800BCEC0_raceFlags;
 extern s16 D_800BCE7E_sameCharMode;
 extern s16 D_800BCE48_player1Char;
@@ -115,7 +115,7 @@ void Ski_InitRacers_80111CC4(void) {
             }
         } else {
             do {
-                r = (Ski_Rand_8011EF80() & 0xFFF) % D_80140472;
+                r = (Ski_Rand_8011EF80() & 0xFFF) % D_80140472_courseNodeCount;
                 for (j = 0; j < i; j++) {
                     if (D_80141E30_racers[j].unk5A == D_801404A8_courseNodes[r].next) {
                         break;
@@ -136,7 +136,7 @@ void Ski_InitRacers_80111CC4(void) {
         D_80141E30_racers[D_80179D58_gridOrder[i]].unk50 = -2;
     }
     D_800BCEAC = 0;
-    if (D_801404DE == 0) {
+    if (D_801404DE_hasReplay == 0) {
         D_800BCE9E = 0;
     }
     Ski_InitCpuThinkOrder_8010E91C();

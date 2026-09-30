@@ -46,9 +46,9 @@ extern s16 D_8015DA08_messageTimers[];
 extern s16 D_80144E60_messageX[];
 extern s16 D_80144E70_messageY[];
 extern u8 *D_80155920_messageText[];
-extern Entry D_8013832C[];
-extern StructA D_80141D30;
-extern StructB D_80140518;
+extern Entry D_8013832C_bannerTable[];
+extern StructA D_80141D30_bannerSprites;
+extern StructB D_80140518_bannerDrawMode;
 
 extern void func_80128098(StructA *);
 extern void func_80127FD8(StructA *, s32);
@@ -99,7 +99,7 @@ void Ski_StepMessages_80102624(s16 active) {
         return;
     }
 
-    e = &D_8013832C[p[1]];
+    e = &D_8013832C_bannerTable[p[1]];
     D_80144E60_messageX[0] = e->unk0;
     D_80144E70_messageY[0] = e->unk2;
 
@@ -111,23 +111,23 @@ void Ski_StepMessages_80102624(s16 active) {
     tA = e->unkA;
     tE = e->unkE;
 
-    func_80128098(&D_80141D30);
-    func_80127FD8(&D_80141D30, 0);
-    func_80128008(&D_80141D30, 1);
+    func_80128098(&D_80141D30_bannerSprites);
+    func_80127FD8(&D_80141D30_bannerSprites, 0);
+    func_80128008(&D_80141D30_bannerSprites, 1);
 
-    D_80141D30.unk0.unk4 = 0x80;
-    D_80141D30.unk0.unk5 = 0x80;
-    D_80141D30.unk0.unk6 = 0x80;
-    D_80141D30.unk0.unk8 = t0;
-    D_80141D30.unk0.unkA = t2;
-    D_80141D30.unk0.unk10 = t4;
-    D_80141D30.unk0.unk12 = t6;
-    D_80141D30.unk0.unkC = t8;
-    D_80141D30.unk0.unkD = tA;
-    D_80141D30.unk0.unkE = tE;
+    D_80141D30_bannerSprites.unk0.unk4 = 0x80;
+    D_80141D30_bannerSprites.unk0.unk5 = 0x80;
+    D_80141D30_bannerSprites.unk0.unk6 = 0x80;
+    D_80141D30_bannerSprites.unk0.unk8 = t0;
+    D_80141D30_bannerSprites.unk0.unkA = t2;
+    D_80141D30_bannerSprites.unk0.unk10 = t4;
+    D_80141D30_bannerSprites.unk0.unk12 = t6;
+    D_80141D30_bannerSprites.unk0.unkC = t8;
+    D_80141D30_bannerSprites.unk0.unkD = tA;
+    D_80141D30_bannerSprites.unk0.unkE = tE;
 
-    func_80128148(&D_80140518, 0, 0, e->unkC, 0);
+    func_80128148(&D_80140518_bannerDrawMode, 0, 0, e->unkC, 0);
 
-    D_80141D30.unk14 = D_80141D30.unk0;
-    D_80140518.unkC = D_80140518.unk0;
+    D_80141D30_bannerSprites.unk14 = D_80141D30_bannerSprites.unk0;
+    D_80140518_bannerDrawMode.unkC = D_80140518_bannerDrawMode.unk0;
 }

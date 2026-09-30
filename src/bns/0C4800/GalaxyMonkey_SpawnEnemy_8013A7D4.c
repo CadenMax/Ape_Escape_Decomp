@@ -16,8 +16,8 @@ typedef struct {
 } Entry;
 
 extern s32 D_8013F424;
-extern s32 D_8013F430;
-extern Entry D_8013F458[];
+extern s32 D_8013F430_level;
+extern Entry D_8013F458_enemies[];
 extern u8 D_8013FEA0[];
 extern void GalaxyMonkey_CopyWords_8013A7A0(void *dst, void *src, s32 len);
 
@@ -27,8 +27,8 @@ s32 GalaxyMonkey_SpawnEnemy_8013A7D4(s32 type, s16 *pos) {
     s32 n;
     s32 speed;
 
-    e = D_8013F458;
-    n = (D_8013F430 / 10) + 2;
+    e = D_8013F458_enemies;
+    n = (D_8013F430_level / 10) + 2;
     if (n > 0x10) {
         n = 0x10;
     }

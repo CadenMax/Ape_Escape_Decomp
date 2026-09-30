@@ -27,7 +27,7 @@ typedef struct {
 } StructB;
 
 extern StructA D_8013FC48[];
-extern StructB D_8013FDB0[];
+extern StructB D_8013FDB0_ships[];
 
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void GalaxyMonkey_DrawShip_8013AF54(StructB *);
@@ -40,7 +40,7 @@ void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
     s32 delta;
 
     st = &D_8013FC48[player];
-    ship = &D_8013FDB0[player];
+    ship = &D_8013FDB0_ships[player];
 
     switch (st->unkE) {
     case 0:

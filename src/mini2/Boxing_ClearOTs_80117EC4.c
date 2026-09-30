@@ -9,8 +9,8 @@ typedef struct {
     u8 b[0x1000];
 } Buf;
 
-extern Ent D_801473D0[];
-extern Buf D_801477A0[];
+extern Ent D_801473D0_hudOts[];
+extern Buf D_801477A0_ots[];
 extern s16 D_800BCF34_vibSmallTimer[2];
 extern s16 D_800BCF38_vibLevel[2];
 extern s16 D_800BCF3C_vibLargeTimer[2];
@@ -20,9 +20,9 @@ void Boxing_ClearOTs_80117EC4(void) {
     s16 i;
 
     for (i = 0; i < 2; i++) {
-        func_80119B08(&D_801473D0[i], 0x10);
-        func_80119B08(D_801477A0[i].a, 0x400);
-        func_80119B08(D_801477A0[i].b, 0x400);
+        func_80119B08(&D_801473D0_hudOts[i], 0x10);
+        func_80119B08(D_801477A0_ots[i].a, 0x400);
+        func_80119B08(D_801477A0_ots[i].b, 0x400);
     }
 }
 

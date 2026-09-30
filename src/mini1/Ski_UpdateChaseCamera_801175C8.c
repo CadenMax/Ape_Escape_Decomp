@@ -27,7 +27,7 @@ extern s32 D_800BCE94_camDist;
 extern s32 D_800BCE20_camX;
 extern s32 D_800BCE24_camY;
 extern s32 D_800BCE28_camZ;
-extern MATRIX D_80142C08;
+extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40;
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
 extern void func_80128CD8(SVECTOR *, MATRIX *);
@@ -123,11 +123,11 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
         if (tf) {
             r.vy ^= 0x800;
         }
-        func_80128CD8(&r, &D_80142C08);
+        func_80128CD8(&r, &D_80142C08_viewMatrix);
         r.vx = 0;
         r.vy = 0;
         r.vz = D_800BCE94_camDist;
-        func_801287C8(&D_80142C08, &r, &v);
+        func_801287C8(&D_80142C08_viewMatrix, &r, &v);
         { s32 q = py - 0x400; t = q - Ski_GetTerrainHeight_80117324((px >> 10) - v.vx, (pz >> 10) - v.vz); }
         if (t < 0) {
             t = 0;
@@ -157,23 +157,23 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     if (tf) {
         r.vy ^= 0x800;
     }
-    func_80128CD8(&r, &D_80142C08);
+    func_80128CD8(&r, &D_80142C08_viewMatrix);
     w.vx = 0x2400;
     w.vz = 0x2000;
     w.vy = 0x2400;
-    func_80128878(&D_80142C08, &w);
+    func_80128878(&D_80142C08_viewMatrix, &w);
     v.vx = px;
     v.vy = py;
     v.vz = pz;
-    func_80128528(&D_80142C08, &v, &w);
-    D_80142C08.t[0] = -w.vx / 1024;
-    D_80142C08.t[1] = -w.vy / 1024 + D_800BCE90_camHeight * 2;
-    D_80142C08.t[2] = -w.vz / 1024 + D_800BCE94_camDist * 2;
+    func_80128528(&D_80142C08_viewMatrix, &v, &w);
+    D_80142C08_viewMatrix.t[0] = -w.vx / 1024;
+    D_80142C08_viewMatrix.t[1] = -w.vy / 1024 + D_800BCE90_camHeight * 2;
+    D_80142C08_viewMatrix.t[2] = -w.vz / 1024 + D_800BCE94_camDist * 2;
     D_80144E40.t[0] = -w.vx / 512;
     D_80144E40.t[1] = -w.vy / 512 + D_800BCE90_camHeight * 4;
     D_80144E40.t[2] = -w.vz / 512 + D_800BCE94_camDist * 4;
     s = D_800BCE66_geomScreen + (0xC00 - D_800BCE94_camDist);
-    D_800BCE20_camX = px + D_80142C08.m[2][0] * s / 8;
-    D_800BCE24_camY = py + D_80142C08.m[2][1] * s / 8;
-    D_800BCE28_camZ = pz + D_80142C08.m[2][2] * s / 8;
+    D_800BCE20_camX = px + D_80142C08_viewMatrix.m[2][0] * s / 8;
+    D_800BCE24_camY = py + D_80142C08_viewMatrix.m[2][1] * s / 8;
+    D_800BCE28_camZ = pz + D_80142C08_viewMatrix.m[2][2] * s / 8;
 }

@@ -69,7 +69,7 @@ typedef struct Sys {
 } Sys;
 
 extern Script D_80139B70_textCursor;
-extern Obj D_80139BD0[];
+extern Obj D_80139BD0_models[];
 extern Event D_801399B0_textEvents[];
 extern u8 D_80139980_strings[];
 extern Sys D_800F4410_gameHi;
@@ -121,10 +121,10 @@ void Results_RunScript_801374C4(void) {
             case 3:
             case 4:
                 pc++;
-                D_80139BD0[n].unk80 = *pc++;
-                D_80139BD0[n].unk82 = *pc++;
-                D_80139BD0[n].unk84 = *pc++;
-                D_80139BD0[n].unk86 = *pc;
+                D_80139BD0_models[n].unk80 = *pc++;
+                D_80139BD0_models[n].unk82 = *pc++;
+                D_80139BD0_models[n].unk84 = *pc++;
+                D_80139BD0_models[n].unk86 = *pc;
                 break;
             case 17:
                 pc++;
@@ -158,30 +158,30 @@ void Results_RunScript_801374C4(void) {
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_80139BD0[n].unk78 = *pc++;
-                D_80139BD0[n].unk7A = *pc++;
-                D_80139BD0[n].unk7C = *pc++;
-                D_80139BD0[n].unk7E = *pc;
+                D_80139BD0_models[n].unk78 = *pc++;
+                D_80139BD0_models[n].unk7A = *pc++;
+                D_80139BD0_models[n].unk7C = *pc++;
+                D_80139BD0_models[n].unk7E = *pc;
             }
             break;
         case 0x0:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_80139BD0[n].unk72 = *pc;
+                D_80139BD0_models[n].unk72 = *pc;
             }
             break;
         case 0x140:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_80139BD0[n].unk70 = *pc;
+                D_80139BD0_models[n].unk70 = *pc;
             }
             break;
         case 0x400:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
-                D_80139BD0[n].unk70 = D_80139B70_textCursor.unk50;
+                D_80139BD0_models[n].unk70 = D_80139B70_textCursor.unk50;
             }
             break;
         case 0x180:
@@ -189,9 +189,9 @@ void Results_RunScript_801374C4(void) {
             if (n < 5) if (n >= 0) {
                 pc++;
                 k = (s16)*pc;
-                D_80139BD0[n].unk5E = k;
-                D_80139BD0[n].unk5C = D_80139BD0[n].unk74[k].unk0;
-                D_80139BD0[n].unk70 = k;
+                D_80139BD0_models[n].unk5E = k;
+                D_80139BD0_models[n].unk5C = D_80139BD0_models[n].unk74[k].unk0;
+                D_80139BD0_models[n].unk70 = k;
             }
             break;
         case 0x1C0:

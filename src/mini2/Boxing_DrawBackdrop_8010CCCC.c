@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "mini2_sprt.h"
 
-extern Tex D_80136000;
+extern Tex D_80136000_backdropTex;
 extern s32 D_800BCE4C_hudOt;
 
 void Boxing_DrawBackdrop_8010CCCC(void) {
@@ -9,7 +9,7 @@ void Boxing_DrawBackdrop_8010CCCC(void) {
     s16 y;
     Tex *t;
 
-    t = &D_80136000;
+    t = &D_80136000_backdropTex;
     for (y = -0x10; y < 0x100; y += 0x80) {
         for (x = -0x20 - (y & 0x80); x < 0x140; x += 0x100) {
             D_800BCE24_primCursor->code = 0x65;

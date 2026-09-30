@@ -24,8 +24,8 @@ typedef struct {
 } GameStruct;
 
 extern Game D_800EC410_game;
-extern PadStruct D_8013FC38;
-extern GameStruct D_8013F420;
+extern PadStruct D_8013FC38_players;
+extern GameStruct D_8013F420_playState;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800EC3F0_cameraRot[];
@@ -101,7 +101,7 @@ typedef struct {
     u32 ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
-extern Body D_8013FDB0[];
+extern Body D_8013FDB0_ships[];
 extern Model D_8013FE10[];
 extern SVECTOR D_800F4BF0_boneAngles[3];
 extern s32 D_8013F020_bgScroll;
@@ -140,7 +140,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
         func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         for (x = -0xFA; i < 2; i++) {
             f = 0;
-            p = &D_8013FDB0[i];
+            p = &D_8013FDB0_ships[i];
             q = m++;
             p->unk24 = x;
             x += 0x1F4;
@@ -173,29 +173,29 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         func_80028CE0((u32 *)(D_800EC410_game.bufIdx * 0x4078 + (u32)b + 0x3FFC));
         Cd_Manage_800125B8();
-        if ((D_8013FC38.unk0 & D_8013FC38.unk4) & 0x860) {
-            if (D_8013FC38.unk1D == 1) {
+        if ((D_8013FC38_players.unk0 & D_8013FC38_players.unk4) & 0x860) {
+            if (D_8013FC38_players.unk1D == 1) {
                 break;
             }
-            D_8013FC38.unk1D = 1;
+            D_8013FC38_players.unk1D = 1;
         }
-        if ((D_8013FC38.unk8 & D_8013FC38.unkC) & 0x860) {
-            if (D_8013FC38.unk55 == 1) {
+        if ((D_8013FC38_players.unk8 & D_8013FC38_players.unkC) & 0x860) {
+            if (D_8013FC38_players.unk55 == 1) {
                 break;
             }
-            D_8013FC38.unk55 = 1;
+            D_8013FC38_players.unk55 = 1;
         }
     }
-    D_8013F420.unk24 = 0;
-    if (D_8013FC38.unk1D) {
-        D_8013F420.unk24 = 1;
+    D_8013F420_playState.unk24 = 0;
+    if (D_8013FC38_players.unk1D) {
+        D_8013F420_playState.unk24 = 1;
     }
-    if (D_8013FC38.unk55) {
-        D_8013F420.unk24 |= 2;
+    if (D_8013FC38_players.unk55) {
+        D_8013F420_playState.unk24 |= 2;
     }
-    if (D_8013F420.unk22 == 2) {
-        D_8013F420.unk28 = D_8013F420.unk2C;
+    if (D_8013F420_playState.unk22 == 2) {
+        D_8013F420_playState.unk28 = D_8013F420_playState.unk2C;
     } else {
-        D_8013F420.unk28 = D_8013F420.unk30;
+        D_8013F420_playState.unk28 = D_8013F420_playState.unk30;
     }
 }

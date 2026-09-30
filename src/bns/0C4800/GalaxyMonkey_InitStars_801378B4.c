@@ -1,15 +1,15 @@
 #include "ctx.h"
 
-extern unsigned short *D_8013FCB8;
+extern unsigned short *D_8013FCB8_stars;
 extern unsigned short D_800AE9D0_rand1, D_800AE9D2_rand2;
 extern void *Mem_Smalloc_8008C17C(int);
 
 void GalaxyMonkey_InitStars_801378B4(void)
 {
     int i;
-    D_8013FCB8 = Mem_Smalloc_8008C17C(0x300);
+    D_8013FCB8_stars = Mem_Smalloc_8008C17C(0x300);
     for (i = 0; i < 64; i++) {
-        unsigned int base = (unsigned int)D_8013FCB8;
+        unsigned int base = (unsigned int)D_8013FCB8_stars;
         unsigned short *particle = (unsigned short *)(i * 12 + base);
         unsigned int random, random2;
         random2 = D_800AE9D2_rand2 * 5 + 1;

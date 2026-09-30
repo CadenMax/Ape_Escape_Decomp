@@ -37,8 +37,8 @@ typedef struct {
 } Obj;
 
 extern Game D_800EC410_game;
-extern Cursor D_8013FD70;
-extern Obj D_8013FD30;
+extern Cursor D_8013FD70_howToPointer;
+extern Obj D_8013FD30_powerUps;
 extern s32 D_8013FD74;
 extern s16 D_8013FD36;
 extern u8 D_8013EF30_strMove[];
@@ -61,9 +61,9 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
     s32 x, y;
     s32 s, c;
 
-    if (D_8013FD70.flag != 0) {
-        x = D_8013FD70.x;
-        y = D_8013FD70.y;
+    if (D_8013FD70_howToPointer.flag != 0) {
+        x = D_8013FD70_howToPointer.x;
+        y = D_8013FD70_howToPointer.y;
         for (i = 0; i < 3; i++) {
             LineF5 *p = (LineF5 *)prim;
             s = func_8002FB70((D_800EC410_game.frame + i * 2) << 5) >> 7;
@@ -89,11 +89,11 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
     if (D_800EC410_game.frame <= 0x680) {
         for (j = 0; j < 3; j++) {
             if (j == 2) {
-                if (D_8013FD30.unk6 == 0) {
+                if (D_8013FD30_powerUps.unk6 == 0) {
                     continue;
                 }
-                x = D_8013FD70.x2;
-                y = D_8013FD70.y2;
+                x = D_8013FD70_howToPointer.x2;
+                y = D_8013FD70_howToPointer.y2;
             } else {
                 y = 0xBE;
                 if (j == 0) {

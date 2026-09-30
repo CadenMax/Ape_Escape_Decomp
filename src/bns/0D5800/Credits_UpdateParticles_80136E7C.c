@@ -39,7 +39,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
-extern Snow D_801380E8[];
+extern Snow D_801380E8_particles[];
 extern u16 D_801380B0_particleCluts[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
@@ -58,7 +58,7 @@ void Credits_UpdateParticles_80136E7C(void) {
     s32 t;
 
     i = 0x5F;
-    p = D_801380E8;
+    p = D_801380E8_particles;
     do {
         if (p->active == 0) {
             if ((RND() >> 8) & 3) {
@@ -83,7 +83,7 @@ void Credits_UpdateParticles_80136E7C(void) {
     } while (i >= 0);
 
     i = 0x5F;
-    p = D_801380E8;
+    p = D_801380E8_particles;
     prim = D_800EC410_game.prim;
     b = (GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     do {

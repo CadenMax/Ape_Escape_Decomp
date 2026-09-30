@@ -31,8 +31,8 @@ typedef struct {
 typedef struct {
     s16 unk0;
 } State;
-extern State D_8013F442;
-extern s32 *D_8013FC18[];
+extern State D_8013F442_mode;
+extern s32 *D_8013FC18_enemyTargets[];
 
 extern s32 GalaxyMonkey_ClaimGridCell_80138998(s32, s32);
 extern u16 D_800AE9D0_rand1;
@@ -64,9 +64,9 @@ void GalaxyMonkey_UpdateEnemy2_8013BE9C(Item *it) {
     it->rot.vz = 0;
     it->trans.vx = 0;
     it->trans.vy = 0;
-    if (D_8013F442.unk0 != 1) {
+    if (D_8013F442_mode.unk0 != 1) {
         if ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8 < 8) {
-            s32 *p = D_8013FC18[it->unk4E];
+            s32 *p = D_8013FC18_enemyTargets[it->unk4E];
             sv.vx = p[0] - it->x;
             sv.vy = p[1] - it->y;
             sv.vz = 0;
@@ -74,7 +74,7 @@ void GalaxyMonkey_UpdateEnemy2_8013BE9C(Item *it) {
             GalaxyMonkey_SpawnEnemyShot_80139508(&it->x, &sv, 1);
         }
         if (GalaxyMonkey_ClaimGridCell_80138998(it->x + it->vx, it->y + it->vy)) {
-            t = D_8013FC18[it->unk4E];
+            t = D_8013FC18_enemyTargets[it->unk4E];
             it->x += it->vx;
             it->y += it->vy;
             it->vx += (it->x < t[0]) ? 1 : -1;
@@ -92,7 +92,7 @@ void GalaxyMonkey_UpdateEnemy2_8013BE9C(Item *it) {
     }
     it->z = 0xA40;
     Matrix_FromDirUp_80014AA4(&it->rot, &it->trans, it->mtx, 0);
-    if (D_8013F442.unk0 != 1) {
+    if (D_8013F442_mode.unk0 != 1) {
         s = 0x2000;
     } else {
         s = 0x1000;

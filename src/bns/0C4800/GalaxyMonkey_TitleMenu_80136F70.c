@@ -49,12 +49,12 @@ typedef struct {
     s16 unk22;
 } State;
 
-extern Struct8013FC38 D_8013FC38;
+extern Struct8013FC38 D_8013FC38_players;
 extern Game D_800EC410_game;
-extern State D_8013F420;
+extern State D_8013F420_playState;
 extern s32 D_8013F020_bgScroll;
 extern SVECTOR D_800F4BF0_boneAngles[];
-extern Obj D_8013FDB0[];
+extern Obj D_8013FDB0_ships[];
 extern Obj2 D_8013FE10[];
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
@@ -114,7 +114,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         Gfx_SwapBuffers_8005DF78();
         GalaxyMonkey_ReadPads_801360F0();
         GalaxyMonkey_PollPadState_801364EC();
-        pad = (D_8013FC38.pad0 & D_8013FC38.pad1) | (D_8013FC38.pad2 & D_8013FC38.pad3);
+        pad = (D_8013FC38_players.pad0 & D_8013FC38_players.pad1) | (D_8013FC38_players.pad2 & D_8013FC38_players.pad3);
         if (pad) {
             idle = 0;
         } else {
@@ -140,14 +140,14 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         D_8013F020_bgScroll = 0;
         GalaxyMonkey_DrawBackground_80137974();
         for (i = 0; i < 1; i++) {
-            D_8013FDB0[i].unk24 = func_8002FB70(D_800EC410_game.frame * 13) >> 3;
+            D_8013FDB0_ships[i].unk24 = func_8002FB70(D_800EC410_game.frame * 13) >> 3;
             t = func_8002FB70(D_800EC410_game.frame * 12);
-            D_8013FDB0[i].unk28 = t * func_8002FB70(D_800EC410_game.frame << 5) >> 15;
-            D_8013FDB0[i].unk2C = (func_8002FB70(D_800EC410_game.frame * 11) >> 4) + 0x3D8;
-            D_8013FDB0[i].unk60 = 0;
-            D_8013FDB0[i].unk62 = 0;
-            D_8013FDB0[i].unk64 = -0x1000;
-            Matrix_FromDirXZ_80014824(&D_8013FE10[i], D_8013FDB0[i].unk14);
+            D_8013FDB0_ships[i].unk28 = t * func_8002FB70(D_800EC410_game.frame << 5) >> 15;
+            D_8013FDB0_ships[i].unk2C = (func_8002FB70(D_800EC410_game.frame * 11) >> 4) + 0x3D8;
+            D_8013FDB0_ships[i].unk60 = 0;
+            D_8013FDB0_ships[i].unk62 = 0;
+            D_8013FDB0_ships[i].unk64 = -0x1000;
+            Matrix_FromDirXZ_80014824(&D_8013FE10[i], D_8013FDB0_ships[i].unk14);
             D_800F4BF0_boneAngles[0].vx = 0;
             D_800F4BF0_boneAngles[0].vy = D_800EC410_game.frame * 8;
             D_800F4BF0_boneAngles[0].vz = 0;
@@ -157,9 +157,9 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             D_800F4BF0_boneAngles[2].vx = 0;
             D_800F4BF0_boneAngles[2].vy = -D_800EC410_game.frame * 64;
             D_800F4BF0_boneAngles[2].vz = 0;
-            Model_BuildBoneMats_80015524(&D_8013FDB0[i], 1);
-            Model_ProjectVerts_80016A80(&D_8013FDB0[i]);
-            Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_8013FDB0[i]);
+            Model_BuildBoneMats_80015524(&D_8013FDB0_ships[i], 1);
+            Model_ProjectVerts_80016A80(&D_8013FDB0_ships[i]);
+            Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_8013FDB0_ships[i]);
         }
         if (pad & 0x4000) {
             sel++;
@@ -194,14 +194,14 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         switch (sel) {
         case 0:
             {
-                State *st = &D_8013F420;
+                State *st = &D_8013F420_playState;
                 st->unk22 = 2;
-                if ((D_8013FC38.pad0 & D_8013FC38.pad1) & 0x860) {
-                    D_8013FC38.b1D = 1;
+                if ((D_8013FC38_players.pad0 & D_8013FC38_players.pad1) & 0x860) {
+                    D_8013FC38_players.b1D = 1;
                     Sound_PlaySE_800878D0(0xA5);
                     st->unk18 = -1;
-                } else if ((D_8013FC38.pad2 & D_8013FC38.pad3) & 0x860) {
-                    D_8013FC38.b55 = 1;
+                } else if ((D_8013FC38_players.pad2 & D_8013FC38_players.pad3) & 0x860) {
+                    D_8013FC38_players.b55 = 1;
                     Sound_PlaySE_800878D0(0xA5);
                     st->unk18 = -1;
                 }
@@ -209,14 +209,14 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             break;
         case 1:
             {
-                State *st = &D_8013F420;
+                State *st = &D_8013F420_playState;
                 st->unk22 = 3;
-                if ((D_8013FC38.pad0 & D_8013FC38.pad1) & 0x860) {
-                    D_8013FC38.b1D = 1;
+                if ((D_8013FC38_players.pad0 & D_8013FC38_players.pad1) & 0x860) {
+                    D_8013FC38_players.b1D = 1;
                     Sound_PlaySE_800878D0(0xA5);
                     st->unk18 = 0x2328;
-                } else if ((D_8013FC38.pad2 & D_8013FC38.pad3) & 0x860) {
-                    D_8013FC38.b55 = 1;
+                } else if ((D_8013FC38_players.pad2 & D_8013FC38_players.pad3) & 0x860) {
+                    D_8013FC38_players.b55 = 1;
                     Sound_PlaySE_800878D0(0xA5);
                     st->unk18 = 0x2328;
                 }
@@ -254,10 +254,10 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             }
             break;
         }
-        if (D_8013FC38.b1D) {
+        if (D_8013FC38_players.b1D) {
             return 0;
         }
-        if (D_8013FC38.b55) {
+        if (D_8013FC38_players.b55) {
             return 0;
         }
     } while (idle < 601);

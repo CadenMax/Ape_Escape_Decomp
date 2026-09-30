@@ -32,7 +32,7 @@ typedef struct {
 } Box;
 
 extern Spr *D_800BCE24_primCursor;
-extern Tex D_80136060;
+extern Tex D_80136060_arrowTex;
 extern void func_8011C3C8(s32, Spr *);
 extern void func_8011C468(Spr *, s32, s32, s32, s32);
 
@@ -40,7 +40,7 @@ void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
     Tex *t;
     s32 y;
 
-    t = &D_80136060;
+    t = &D_80136060_arrowTex;
     y = o->unk2 + (o->unk6 >> 1) - 9;
     if (flags & 1) {
         D_800BCE24_primCursor->rgbc = 0x64008070;

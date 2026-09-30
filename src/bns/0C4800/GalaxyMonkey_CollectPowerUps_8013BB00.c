@@ -31,9 +31,9 @@ typedef struct {
     u8 pad4[0x34];
 } Score;
 
-extern Score D_8013FC38[];
-extern Pickup D_8013FD30[];
-extern Player D_8013FDB0[];
+extern Score D_8013FC38_players[];
+extern Pickup D_8013FD30_powerUps[];
+extern Player D_8013FDB0_ships[];
 extern u8 D_8013EF2C_str500[];
 
 extern void GalaxyMonkey_SpawnScorePopup_8013829C(s32, s32, void *, s32);
@@ -48,8 +48,8 @@ void GalaxyMonkey_CollectPowerUps_8013BB00(s32 player) {
     s32 i;
     Pickup *arr;
 
-    pl = &D_8013FDB0[player];
-    arr = D_8013FD30;
+    pl = &D_8013FDB0_ships[player];
+    arr = D_8013FD30_powerUps;
     px = pl->x;
     py = pl->y;
     for (i = 0; i < 5; i++) {
@@ -66,7 +66,7 @@ void GalaxyMonkey_CollectPowerUps_8013BB00(s32 player) {
                         pl->unk54++;
                     } else {
                         GalaxyMonkey_SpawnScorePopup_8013829C((pl->x >> 3) + 0xC0, (pl->y >> 3) + 0x80, D_8013EF2C_str500, player);
-                        sc = D_8013FC38;
+                        sc = D_8013FC38_players;
                         sc[player + 1].unk0 += 500;
                     }
                 }

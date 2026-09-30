@@ -41,7 +41,7 @@ typedef struct UnkD {
 } UnkD;
 
 extern UnkA D_80136F88;
-extern UnkB D_80137010;
+extern UnkB D_80137010_camera;
 extern s32 D_80137060;
 extern u8 D_800E7DC0_projVerts;
 extern Game D_800EC410_game;
@@ -60,7 +60,7 @@ void GameOver_DrawCharacter_80136AA0(void) {
 
     flag = 0;
     p = &D_80136F88;
-    if (D_80137010.unk5C >= D_80137010.unk54) {
+    if (D_80137010_camera.unk5C >= D_80137010_camera.unk54) {
         p->unk5C = p->unk5C + 1;
         if (p->unk74[p->unk5E].unk2 < (s32) p->unk5C) {
             if (p->unk70 < 0) {

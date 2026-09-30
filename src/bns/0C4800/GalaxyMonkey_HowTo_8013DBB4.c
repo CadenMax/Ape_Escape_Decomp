@@ -19,8 +19,8 @@ typedef struct {
 } GameStruct;
 
 extern Game D_800EC410_game;
-extern PadStruct D_8013FC38;
-extern GameStruct D_8013F420;
+extern PadStruct D_8013FC38_players;
+extern GameStruct D_8013F420_playState;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800E7980_viewMatrix[];
@@ -71,7 +71,7 @@ typedef struct {
     u8 pad[0x28];
     s32 unk28;
 } Body;
-extern Body D_8013FDB0;
+extern Body D_8013FDB0_ships;
 extern void GalaxyMonkey_HowToInitShip_8013D560(void);
 extern void GalaxyMonkey_HowToMovePointer_8013D07C(s32);
 extern void GalaxyMonkey_HowToPlaceEnemies_8013D8F0(void);
@@ -106,14 +106,14 @@ void GalaxyMonkey_HowTo_8013DBB4(void) {
         GalaxyMonkey_ReadSticks_80138A24();
         GalaxyMonkey_HowToScriptSticks_8013D5B0();
         D_800EC410_game.frame++;
-        pad = (D_8013FC38.unk0 & D_8013FC38.unk4) | (D_8013FC38.unk8 & D_8013FC38.unkC);
+        pad = (D_8013FC38_players.unk0 & D_8013FC38_players.unk4) | (D_8013FC38_players.unk8 & D_8013FC38_players.unkC);
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         Effects_Update_80069C4C();
         Effects_UpdatePools_8006AA58();
         if (D_800EC410_game.frame < 0x700) {
             if (D_800EC410_game.frame > 0x680) {
-                D_8013FDB0.unk28 -= 0x20;
+                D_8013FDB0_ships.unk28 -= 0x20;
             }
             GalaxyMonkey_UpdateShips_80139C38();
         } else if (D_800EC410_game.frame < 0xA40) {

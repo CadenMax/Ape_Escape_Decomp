@@ -3,7 +3,7 @@
 typedef struct { u16 a,b; s16 c,d; u16 e,f; } Entry;
 typedef struct { char pad[0x48]; s32 index,b,d,c; } State;
 extern Game D_800EC410_game;
-extern State D_80137010;
+extern State D_80137010_camera;
 extern Entry D_80136E4C_variants[];
 extern u16 D_80136E3C_modelLoadList;
 extern s32 Save_LevelStatus_80096660(s32);
@@ -26,9 +26,9 @@ void GameOver_PickVariant_80136C94(void) {
         break;
     case 6: case 7: case 8: break;
     }
-    D_80137010.index = index;
-    D_80137010.b = D_80136E4C_variants[index].b;
-    D_80137010.d = D_80136E4C_variants[index].d;
-    D_80137010.c = D_80136E4C_variants[index].c;
+    D_80137010_camera.index = index;
+    D_80137010_camera.b = D_80136E4C_variants[index].b;
+    D_80137010_camera.d = D_80136E4C_variants[index].d;
+    D_80137010_camera.c = D_80136E4C_variants[index].c;
     D_80136E3C_modelLoadList = D_80136E4C_variants[index].e;
 }

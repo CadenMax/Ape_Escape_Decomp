@@ -97,7 +97,7 @@ extern s16 D_80139A00_loading;
 extern s16 D_80139A02_waitTimer;
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
-extern Anim D_80139BD0[];
+extern Anim D_80139BD0_models[];
 extern State D_80139B70_textCursor;
 extern s16 D_80139894_scriptRaceWin[];
 extern s16 D_8013990C_scriptRaceLose[];
@@ -172,7 +172,7 @@ s32 Results_Update_801368FC(void) {
             o->areaMask = 0xFFFF;
         }
         for (i = 0; i < 2; i++) {
-            t = &D_80139BD0[i];
+            t = &D_80139BD0_models[i];
             Model_Bind_80015AE0(t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
             q = (s32 *)(((u16 *)base)[i * 2 + 12] * 4 + (u32)base);
             t->unk18 = (u8 *)q + *q * 4 + 4;
@@ -212,7 +212,7 @@ s32 Results_Update_801368FC(void) {
         Results_RunScript_801374C4();
         Results_LookAt_80136000(D_80139B70_textCursor.unk10, D_80139B70_textCursor.unk18);
         func_80016F54();
-        Results_UpdateModels_80137F48(D_80139BD0);
+        Results_UpdateModels_80137F48(D_80139BD0_models);
         D_80139590_state = 1;
         D_80139B70_textCursor.unk28 = 0;
         D_80139B70_textCursor.unk2A = 0;
@@ -290,7 +290,7 @@ s32 Results_Update_801368FC(void) {
         Results_RunScript_801374C4();
         Results_LookAt_80136000(D_80139B70_textCursor.unk10, D_80139B70_textCursor.unk18);
         func_80016F54();
-        Results_UpdateModels_80137F48(D_80139BD0);
+        Results_UpdateModels_80137F48(D_80139BD0_models);
         if (D_800EC410_game.gameMode == 0x19) {
             Results_DrawTunnel_80138E74();
         } else {

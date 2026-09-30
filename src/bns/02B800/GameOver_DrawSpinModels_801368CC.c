@@ -22,7 +22,7 @@ typedef struct {
     AnimEntry *unk74;
 } Actor;
 
-extern Actor D_80136F00;
+extern Actor D_80136F00_models;
 extern Game D_800EC410_game;
 extern MATRIX D_800E7DC0_projVerts;
 extern u8 *D_800B4E24_roomModels;
@@ -46,20 +46,20 @@ void GameOver_DrawSpinModels_801368CC(void) {
     rot.vx = 0;
     rot.vz = 0;
     rot.vy = D_800EC410_game.frame * 12;
-    func_8002FCE0(&rot, D_80136F00.unk14);
+    func_8002FCE0(&rot, D_80136F00_models.unk14);
 
-    D_80136F00.unk24 = 0;
-    D_80136F00.unk28 = 0;
-    D_80136F00.unk2C = 0;
-    D_80136F00.unk5C = D_80136F00.unk5C + 1;
-    if (D_80136F00.unk74[D_80136F00.unk5E].unk2 < D_80136F00.unk5C) {
-        D_80136F00.unk5C = D_80136F00.unk74[(s16)D_80136F00.unk70].unk0;
-        D_80136F00.unk5E = D_80136F00.unk70;
+    D_80136F00_models.unk24 = 0;
+    D_80136F00_models.unk28 = 0;
+    D_80136F00_models.unk2C = 0;
+    D_80136F00_models.unk5C = D_80136F00_models.unk5C + 1;
+    if (D_80136F00_models.unk74[D_80136F00_models.unk5E].unk2 < D_80136F00_models.unk5C) {
+        D_80136F00_models.unk5C = D_80136F00_models.unk74[(s16)D_80136F00_models.unk70].unk0;
+        D_80136F00_models.unk5E = D_80136F00_models.unk70;
     }
-    Model_PoseBones_800157A0(&D_80136F00, 1);
-    Model_ProjectVerts_80016A80(&D_80136F00);
-    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_80136F00);
-    RoomModel_Project_8001610C(D_800B4E24_roomModels, D_80136F00.unk14, &D_800E7DC0_projVerts);
+    Model_PoseBones_800157A0(&D_80136F00_models, 1);
+    Model_ProjectVerts_80016A80(&D_80136F00_models);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_80136F00_models);
+    RoomModel_Project_8001610C(D_800B4E24_roomModels, D_80136F00_models.unk14, &D_800E7DC0_projVerts);
     RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels, 0);
 
     rot.vx = 0;
@@ -76,7 +76,7 @@ void GameOver_DrawSpinModels_801368CC(void) {
     mtx.t[0] = 0;
     mtx.t[1] = -0x80;
     mtx.t[2] = 0x60;
-    func_8002FF70(D_80136F00.unk14, &mtx, &mtx);
+    func_8002FF70(D_80136F00_models.unk14, &mtx, &mtx);
 
     RoomModel_Project_8001610C(D_800B4E24_roomModels + 0x20, &mtx, &D_800E7DC0_projVerts);
     RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels + 0x20, 0);

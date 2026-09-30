@@ -27,9 +27,9 @@ typedef struct Scratch {
     SVECTOR vec;
 } Scratch;
 
-extern s16 D_8013F442;
+extern s16 D_8013F442_mode;
 extern u16 D_800AE9D0_rand1;
-extern TableEnt *D_8013FC18[];
+extern TableEnt *D_8013FC18_enemyTargets[];
 extern MATRIX D_800E9D20_boneMats;
 extern MATRIX D_800E7980_viewMatrix;
 extern u8 D_800E7DC0_projVerts[];
@@ -47,7 +47,7 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(Actor *actor) {
 
     sp = (Scratch *)0x1F800000;
     actor->unk2C = 0xA40;
-    if (D_8013F442 != 1) {
+    if (D_8013F442_mode != 1) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         if ((D_800AE9D0_rand1 >> 8) < 2) {
             GalaxyMonkey_SpawnEnemyShot3Way_801395F8(&actor->x, &actor->unk60, 1);
@@ -62,8 +62,8 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(Actor *actor) {
         sp->scl.vx = 0;
         sp->scl.vy = 0;
         sp->scl.vz = 0x1000;
-        sp->vec.vx = D_8013FC18[actor->unk4E]->unk0 - (u16)actor->x;
-        sp->vec.vy = D_8013FC18[actor->unk4E]->unk4 - (u16)actor->y;
+        sp->vec.vx = D_8013FC18_enemyTargets[actor->unk4E]->unk0 - (u16)actor->x;
+        sp->vec.vy = D_8013FC18_enemyTargets[actor->unk4E]->unk4 - (u16)actor->y;
         sp->vec.vz = 0;
         func_80030200(&sp->vec, &sp->vec);
         GalaxyMonkey_TurnToward_8013C514(&sp->vec, &sp->rot, 0xB);

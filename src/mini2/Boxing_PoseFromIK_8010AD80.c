@@ -23,8 +23,8 @@ typedef struct {
 
 extern void *memcpy(void *, const void *, unsigned int);
 extern s32 D_800BCD20[2];
-extern s16 D_8012CDC8[];
-extern s16 D_8012CDF4[];
+extern s16 D_8012CDC8_ikChain[];
+extern s16 D_8012CDF4_targetIkChain[];
 extern MATRIX D_8012CE14;
 extern void func_8011CF98(SVECTOR *, MATRIX *);
 extern void func_8011C9A8(MATRIX *, MATRIX *);
@@ -82,9 +82,9 @@ void Boxing_PoseFromIK_8010AD80(Obj *obj) {
     obj->mats[0].t[2] = obj->unk6 + v.vz;
     func_8011C9A8(&m2, &D_8012CE14);
     if (obj->unk3A2 >= 0x14) {
-        s = D_8012CDF4;
+        s = D_8012CDF4_targetIkChain;
     } else {
-        s = D_8012CDC8;
+        s = D_8012CDC8_ikChain;
     }
     dst = &obj->mats[1];
     ofs = (s16 *)(obj->unk3AC + 0x10);

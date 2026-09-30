@@ -37,7 +37,7 @@ typedef struct {
 } Panel;
 
 extern u8 *D_800BCEC4_skyBuf;
-extern Panel D_80177F00[];
+extern Panel D_80177F00_skyPanels[];
 extern u8 *Ski_Alloc_8011F054(s32);
 extern void Ski_Fatal_8011F598(void);
 extern void func_801280B8(Tile *);
@@ -64,7 +64,7 @@ void Ski_InitSky_80119E10(void) {
         }
     }
     for (i = 0; i < 4; i++) {
-        p = &D_80177F00[i];
+        p = &D_80177F00_skyPanels[i];
         func_801280B8(&p->t0);
         s = &p->spr;
         p->t0.x0 = 0;

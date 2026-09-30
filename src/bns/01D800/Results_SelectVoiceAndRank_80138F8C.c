@@ -10,7 +10,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Bar D_80139B70_textCursor;
-extern s32 D_80139BBC;
+extern s32 D_80139BBC_voiceTrack;
 
 extern s32 Save_LevelStatus_80096660(s32);
 extern s32 Save_ProgressByte_8009648C(s32);
@@ -109,9 +109,9 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         break;
     case 0x19:
         if (D_800EC410_game.exitReason.h == 8) {
-            D_80139BBC = 0x2A;
+            D_80139BBC_voiceTrack = 0x2A;
         } else {
-            D_80139BBC = 0x29;
+            D_80139BBC_voiceTrack = 0x29;
         }
         break;
     }

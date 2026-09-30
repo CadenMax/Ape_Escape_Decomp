@@ -7,10 +7,10 @@ typedef struct {
     s16 unk6;
 } E;
 
-extern E D_8012C8F0[];
+extern E D_8012C8F0_nameplateGlyphs[];
 
 s32 Boxing_NameplateWidth_80104D10(s16 n) {
-    E *p = D_8012C8F0;
+    E *p = D_8012C8F0_nameplateGlyphs;
     s16 max;
 
     while (n != 0) {

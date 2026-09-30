@@ -10,7 +10,7 @@ typedef struct {
     u32 code[2];
 } DR_X;
 
-extern u8 D_801164B4[];
+extern u8 D_801164B4_gpuDispEnv[];
 extern void func_8010B510(void *, void *, s32);
 extern u32 func_80109D68(RECT16 *);
 extern u32 func_80109C1C(s32, s32);
@@ -25,6 +25,6 @@ typedef struct {
 extern GpuFuncs *D_80116440_gpuJtbPtr;
 
 void *GetDispEnv_80109594(void *env) {
-    func_8010B510(env, D_801164B4, 0x14);
+    func_8010B510(env, D_801164B4_gpuDispEnv, 0x14);
     return env;
 }

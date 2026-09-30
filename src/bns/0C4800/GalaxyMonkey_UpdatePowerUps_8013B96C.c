@@ -25,7 +25,7 @@ typedef struct {
 } Packet;
 
 extern Game D_800EC410_game;
-extern Particle D_8013FD30[5];
+extern Particle D_8013FD30_powerUps[5];
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -39,12 +39,12 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     for (i = 0; i < 5; i++) {
-        if (D_8013FD30[i].active) {
-            s32 x = D_8013FD30[i].x + (D_8013FD30[i].vx >> 9);
-            s32 y = D_8013FD30[i].y + (D_8013FD30[i].vy >> 9);
+        if (D_8013FD30_powerUps[i].active) {
+            s32 x = D_8013FD30_powerUps[i].x + (D_8013FD30_powerUps[i].vx >> 9);
+            s32 y = D_8013FD30_powerUps[i].y + (D_8013FD30_powerUps[i].vy >> 9);
             s32 f;
             if (x < -0x600 || x > 0x600 || y > 0x500 || y < -0x500) {
-                D_8013FD30[i].active = 0;
+                D_8013FD30_powerUps[i].active = 0;
                 continue;
             }
             sp[4].vx = x - 0x80;
@@ -52,8 +52,8 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
             sp[4].vz = 0xA40;
             gte_ldv0_m(&sp[4]);
             gte_rtps();
-            D_8013FD30[i].x = x;
-            D_8013FD30[i].y = y;
+            D_8013FD30_powerUps[i].x = x;
+            D_8013FD30_powerUps[i].y = y;
             p->len = 5;
             p->mode = 0xE1000238;
             ((u8 *)&p->color)[3] = 0x65;

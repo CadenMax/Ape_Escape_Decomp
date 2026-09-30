@@ -44,14 +44,14 @@ extern u8 *D_800BCE24_primCursor;
 extern s32 D_800BCE88_padPressed;
 extern s32 D_800BCEA0_pad1Pressed;
 extern s16 D_800BCED0_modeSelectCursor;
-extern s16 D_800BCE08;
+extern s16 D_800BCE08_menuPadPort;
 extern u8 *D_800BCD48[2];
 
-extern u8 D_80159FA0[];
+extern u8 D_80159FA0_boxerModelCopies[];
 extern DrawEnv D_8016A4D0_drawEnvs[];
-extern u8 D_801473D0[];
+extern u8 D_801473D0_hudOts[];
 extern s16 D_8012CFFC_carouselSpin[];
-extern Blk40 D_8016A3E8[];
+extern Blk40 D_8016A3E8_drawEnvPrims[];
 extern Txt D_8012F440_noAnalogText[];
 extern u8 *D_8012D020_modeNames[];
 extern s16 D_8012D02C_modeActions[];
@@ -110,7 +110,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
     u8 *txt;
 
     cur = initial;
-    dst = D_80159FA0;
+    dst = D_80159FA0_boxerModelCopies;
     for (i = 0; i < 3; i++) {
         base = (u8 *)D_800BCE44_models;
         src = base + ((s32 *)base)[i + 11];
@@ -124,7 +124,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
     spin = 0;
     zoom = (cur == 0) << 3;
     sel = D_800BCED0_modeSelectCursor;
-    D_800BCE4C_hudOt = D_801473D0;
+    D_800BCE4C_hudOt = D_801473D0_hudOts;
     D_800BCE94_bufIdx = 0;
     D_800BCE16_sceneTimer = 0;
     D_800BCDFC_frameCount = 0;
@@ -184,7 +184,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             func_8011A470(D_800BCE24_primCursor, &r);
             func_8011C3C8(D_800BCE4C_hudOt + 0x10, D_800BCE24_primCursor);
             D_800BCE24_primCursor += 0xC;
-            func_8011C3C8(D_800BCE4C_hudOt + 0x14, &D_8016A3E8[D_800BCE94_bufIdx]);
+            func_8011C3C8(D_800BCE4C_hudOt + 0x14, &D_8016A3E8_drawEnvPrims[D_800BCE94_bufIdx]);
             if (cur >= 3) {
                 D_8012F440_noAnalogText[0].unk2 = ((cur - 3) & 1) + 0x31;
                 Boxing_PrintText_80104BA4(D_8012F440_noAnalogText);
@@ -247,7 +247,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                 zoom--;
             }
         } while (!(D_800BCE88_padPressed & 0x860));
-        D_800BCE08 = !(D_800BCEA0_pad1Pressed & 0x860);
+        D_800BCE08_menuPadPort = !(D_800BCEA0_pad1Pressed & 0x860);
         if (cur != 0) {
             ret = D_8012D02C_modeActions[cur - 1];
         } else {

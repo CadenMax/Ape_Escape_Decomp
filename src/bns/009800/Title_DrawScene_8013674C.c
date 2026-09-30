@@ -34,7 +34,7 @@ typedef struct {
     u8 pad4[0xC];
 } Obj;
 
-extern Actor D_80137870[2];
+extern Actor D_80137870_actors[2];
 extern Obj D_801379C0[2];
 extern Game D_800EC410_game;
 extern MATRIX D_800E7DC0_projVerts;
@@ -66,7 +66,7 @@ void Title_DrawScene_8013674C(void) {
     SVECTOR v;
     Actor *a;
 
-    a = D_80137870;
+    a = D_80137870_actors;
     D_800EC410_game.cameraAt.vx = 0;
     D_800EC410_game.cameraAt.vy = -0xDA;
     D_800EC410_game.cameraAt.vz = 0;

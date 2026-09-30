@@ -25,8 +25,8 @@ typedef struct Part {
 } Part;
 
 extern Part D_80168970_particles[];
-extern s16 D_8012CEC4[];
-extern s16 D_8012CED4[];
+extern s16 D_8012CEC4_particleLife[];
+extern s16 D_8012CED4_particleTex[];
 extern Tex16 D_80135EA0_textures[];
 
 void Boxing_ClearParticles_801101FC(void) {
@@ -62,10 +62,10 @@ Part *func_80110244(s16 x, s16 y, s16 z, s16 type, u16 arg4) {
     p->unkA = 0;
     p->unkC = 0;
     p->unk20 = type;
-    tex = &D_80135EA0_textures[D_8012CED4[type]];
+    tex = &D_80135EA0_textures[D_8012CED4_particleTex[type]];
     p->unk23 = 0;
     p->unk24 = tex;
-    c = D_8012CEC4[type];
+    c = D_8012CEC4_particleLife[type];
     p->unk22 = arg4;
     p->unk21 = c;
     return p;

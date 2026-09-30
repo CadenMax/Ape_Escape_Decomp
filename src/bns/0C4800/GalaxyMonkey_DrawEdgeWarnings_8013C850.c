@@ -13,7 +13,7 @@ typedef struct {
 } Packet;
 
 extern Game D_800EC410_game;
-extern u8 D_8013FD6C[4];
+extern u8 D_8013FD6C_edgeWarnings[4];
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -25,9 +25,9 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
     if (D_800EC410_game.frame & 1) {
         return;
     }
-    i = D_8013FD6C[0];
+    i = D_8013FD6C_edgeWarnings[0];
     if (i > 0) {
-        D_8013FD6C[0] = i - 1;
+        D_8013FD6C_edgeWarnings[0] = i - 1;
         for (i = 0; i < 0x180; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             p->len = 5;
@@ -41,9 +41,9 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             p++;
         }
     }
-    i = D_8013FD6C[1];
+    i = D_8013FD6C_edgeWarnings[1];
     if (i > 0) {
-        D_8013FD6C[1] = i - 1;
+        D_8013FD6C_edgeWarnings[1] = i - 1;
         for (i = 0; i < 0x180; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             p->len = 5;
@@ -57,9 +57,9 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             p++;
         }
     }
-    i = D_8013FD6C[2];
+    i = D_8013FD6C_edgeWarnings[2];
     if (i > 0) {
-        D_8013FD6C[2] = i - 1;
+        D_8013FD6C_edgeWarnings[2] = i - 1;
         for (i = 8; i < 0xE0; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             p->len = 5;
@@ -73,9 +73,9 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             p++;
         }
     }
-    i = D_8013FD6C[3];
+    i = D_8013FD6C_edgeWarnings[3];
     if (i > 0) {
-        D_8013FD6C[3] = i - 1;
+        D_8013FD6C_edgeWarnings[3] = i - 1;
         for (i = 8; i < 0xE0; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             p->len = 5;

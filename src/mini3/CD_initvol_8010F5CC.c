@@ -15,10 +15,10 @@ typedef struct {
 } SpuRegs;
 
 extern volatile SpuRegs *D_801179CC_spuRegs;
-extern volatile u8 *D_801179B8;
-extern volatile u8 *D_801179BC;
-extern volatile u8 *D_801179C0;
-extern volatile u8 *D_801179C4;
+extern volatile u8 *D_801179B8_cdReg0;
+extern volatile u8 *D_801179BC_cdReg1;
+extern volatile u8 *D_801179C0_cdReg2;
+extern volatile u8 *D_801179C4_cdReg3;
 
 s32 CD_initvol_8010F5CC(void) {
     u8 c[4];
@@ -34,12 +34,12 @@ s32 CD_initvol_8010F5CC(void) {
     c[0] = 0x80;
     c[3] = 0;
     c[1] = 0;
-    *D_801179B8 = 2;
-    *D_801179C0 = c[0];
-    *D_801179C4 = c[1];
-    *D_801179B8 = 3;
-    *D_801179BC = c[2];
-    *D_801179C0 = c[3];
-    *D_801179C4 = 0x20;
+    *D_801179B8_cdReg0 = 2;
+    *D_801179C0_cdReg2 = c[0];
+    *D_801179C4_cdReg3 = c[1];
+    *D_801179B8_cdReg0 = 3;
+    *D_801179BC_cdReg1 = c[2];
+    *D_801179C0_cdReg2 = c[3];
+    *D_801179C4_cdReg3 = 0x20;
     return 0;
 }

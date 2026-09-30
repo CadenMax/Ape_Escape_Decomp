@@ -1,10 +1,10 @@
 #include "ctx.h"
 
-extern s16 D_8012D90C[];
-extern s32 D_8012E314[];
+extern s16 D_8012D90C_sqrtOneMinusSqTable[];
+extern s32 D_8012E314_powersOf4[];
 
 s32 Boxing_TriangleLeg_80111C1C(s32 a, s32 b) {
-    return (D_8012D90C[(b << 8) / a] * a) >> 8;
+    return (D_8012D90C_sqrtOneMinusSqTable[(b << 8) / a] * a) >> 8;
 }
 
 s32 func_80111C74(s32 x) {
@@ -24,10 +24,10 @@ s32 func_80111C74(s32 x) {
     }
     i = 12;
     s = 0x1000;
-    t = D_8012E314[12];
+    t = D_8012E314_powersOf4[12];
     r = 1;
     sq = 1;
-    p = &D_8012E314[12];
+    p = &D_8012E314_powersOf4[12];
     d = 0x2000 - t;
     while (1) {
         if (sq >= x) {

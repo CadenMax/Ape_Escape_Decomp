@@ -15,7 +15,7 @@ extern Ent D_80146380_boxers[2];
 extern s32 *D_800BCE80_anims;
 extern s16 D_800BCE2A_downCount;
 extern s16 D_800BCE28_downTimer;
-extern s16 D_800BCEB4;
+extern s16 D_800BCEB4_getUpInputLock;
 extern s16 D_800BCEC0_scoreBalance;
 extern void Boxing_ResetBoxerState_80104DC8(Ent *, s32);
 extern void Boxing_ResetCpuTimer_80113174(Ent *, s32);
@@ -30,7 +30,7 @@ void Boxing_ResetRound_8010A19C(void) {
     Boxing_ResetCpuTimer_80113174(e, 0);
     D_800BCE2A_downCount = 0;
     D_800BCE28_downTimer = 0;
-    D_800BCEB4 = 0;
+    D_800BCEB4_getUpInputLock = 0;
     D_800BCEC0_scoreBalance = 0;
 }
 

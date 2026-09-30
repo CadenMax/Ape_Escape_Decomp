@@ -6,7 +6,7 @@ typedef struct {
 } Digits;
 
 extern s16 D_800BCED2_crowdFadeRate;
-extern s16 D_800BCD38[4];
+extern s16 D_800BCD38_digitDivisors2[4];
 
 void Boxing_SetCrowdFade_8011057C(s16 rate) {
     D_800BCED2_crowdFadeRate = rate;
@@ -22,7 +22,7 @@ void func_80110588(Digits *out, s16 v) {
     }
     out->unk0 = r;
     for (i = 0; i < 4; i++) {
-        out->unk2[i] = r / D_800BCD38[i];
-        r = r % D_800BCD38[i];
+        out->unk2[i] = r / D_800BCD38_digitDivisors2[i];
+        r = r % D_800BCD38_digitDivisors2[i];
     }
 }

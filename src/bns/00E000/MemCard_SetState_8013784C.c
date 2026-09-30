@@ -34,7 +34,7 @@ typedef struct {
 } Player;
 
 extern s16 D_8013AF7E_state;
-extern s16 D_8013AF78;
+extern s16 D_8013AF78_fileListMode;
 extern s16 D_8013AF7C_choosingSlot;
 extern s16 D_8013AF92_caller;
 extern s16 D_8013AF82_yesNoCursor;
@@ -66,7 +66,7 @@ s32 MemCard_SetState_8013784C(s32 state, s32 arg1) {
     switch (state) {
     case 1:
         j = 1;
-        D_8013AF78 = arg1;
+        D_8013AF78_fileListMode = arg1;
         D_8013AF7C_choosingSlot = 0;
         for (i = 4; i >= 0; i--) {
             D_8013B010_actionEnabled[i] = j;

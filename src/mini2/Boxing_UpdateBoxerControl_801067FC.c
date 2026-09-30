@@ -946,10 +946,10 @@ typedef struct {
     s32 w[0x22];
 } Blk88;
 
-extern s16 D_800BCEB4;
+extern s16 D_800BCEB4_getUpInputLock;
 extern u16 D_800BCE04_gameFlags;
 extern u16 D_800BCDFC_frameCount;
-extern s16 D_80100020[];
+extern s16 D_80100020_stickHistoryWeights[];
 extern Blk88 D_8012CCF0;
 extern s16 Boxing_Atan2_80110B90(s16, s16);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
@@ -994,7 +994,7 @@ void Boxing_UpdateBoxerControl_801067FC(Obj *o) {
     s16 v;
     int nv;
 
-    if (D_800BCEB4 != 0) {
+    if (D_800BCEB4_getUpInputLock != 0) {
         y2 = 0;
         x2 = 0;
         y1 = 0;
@@ -1035,11 +1035,11 @@ void Boxing_UpdateBoxerControl_801067FC(Obj *o) {
     j = o->unk39E;
     i = 1;
     do {
-        t = o->unk37E[(u16)(j - i) & 7] * D_80100020[i] >> 4;
+        t = o->unk37E[(u16)(j - i) & 7] * D_80100020_stickHistoryWeights[i] >> 4;
         if (abs(y1) < abs(t)) {
             y1 = t;
         }
-        t = o->unk38E[(u16)(j - i) & 7] * D_80100020[i] >> 4;
+        t = o->unk38E[(u16)(j - i) & 7] * D_80100020_stickHistoryWeights[i] >> 4;
         if (abs(y2) < abs(t)) {
             y2 = t;
         }
@@ -1195,7 +1195,7 @@ void Boxing_UpdateBoxerControl_801067FC(Obj *o) {
         if (o->unk32A < 0) {
             o->unk328 = 0;
             o->unk32A = 0;
-            D_800BCEB4 = 0x19;
+            D_800BCEB4_getUpInputLock = 0x19;
         }
     } else if (o->unk32A != 0) {
         o->unk32A -= (o->unk32A + 0x2B) >> 5;

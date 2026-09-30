@@ -76,7 +76,7 @@ extern s16 D_800BCF2A;
 extern s16 D_800BCF28_padState;
 extern s16 D_800BCE94_bufIdx;
 extern volatile u16 D_800BCF24_vsyncCount;
-extern s16 D_800BCE18;
+extern s16 D_800BCE18_textTpage;
 extern s16 D_800BCE2C_textClut;
 extern s32 D_800BCE00_options;
 extern s16 D_800BCE02;
@@ -96,14 +96,14 @@ extern u16 D_800BCE60_timTpage;
 extern u16 D_800BCE54_timClut;
 extern u16 D_800BCE62_timImageW;
 extern u16 D_800BCE56_timImageH;
-extern u16 D_800BCE78;
-extern u16 D_800BCE7A;
-extern u16 D_800BCE7C;
-extern u16 D_800BCE7E;
+extern u16 D_800BCE78_timUv0;
+extern u16 D_800BCE7A_timUv1;
+extern u16 D_800BCE7C_timUv2;
+extern u16 D_800BCE7E_timUv3;
 extern u16 D_800BCF44_player1Boxer;
 extern s16 D_800BCF48_player2Boxer;
 extern s16 D_800BCF26_cpuStrength;
-extern s16 D_800BCE08;
+extern s16 D_800BCE08_menuPadPort;
 extern s16 D_800BCEBE_bgmIndex;
 
 extern Pad8 D_8016A468_padAct[];
@@ -111,16 +111,16 @@ extern u8 D_8016A46A[];
 extern u8 D_8016A3A0_padBufs[];
 extern DispEnv D_8016A478_dispEnvs[];
 extern DrawEnv D_8016A4D0_drawEnvs[];
-extern u32 D_801473D0[][0x10];
-extern u32 D_801477A0[][2][0x400];
-extern Blk14 D_8012EE7C[];
-extern Blk40 D_8016A3E8[];
-extern Spr D_8016A4A0[][2];
-extern Spr D_8016A588[][2];
+extern u32 D_801473D0_hudOts[][0x10];
+extern u32 D_801477A0_ots[][2][0x400];
+extern Blk14 D_8012EE7C_loadScreenSprites[];
+extern Blk40 D_8016A3E8_drawEnvPrims[];
+extern Spr D_8016A4A0_splitDrawAreas[][2];
+extern Spr D_8016A588_splitDrawOffsets[][2];
 extern u8 D_8012ED2C_saveMagic[];
 extern s16 D_80135E78_roster[];
 extern s16 D_80135E50_bestKoTimes[];
-extern u16 D_8012ECA4[];
+extern u16 D_8012ECA4_texTpageBits[];
 extern Tex D_80135EA0_textures[];
 extern Ent D_80146380_boxers[];
 extern Msg D_8012EE60_bxsaruRecord[];
@@ -270,9 +270,9 @@ s32 Boxing_Main_80113A6C(void) {
     D_8016A4D0_drawEnvs[0].isbg = 0;
     D_800BCE94_bufIdx = 0;
     for (i = 0; i < 2; i++) {
-        func_80119B08(D_801473D0[i], 0x10);
-        func_80119B08(D_801477A0[i][0], 0x400);
-        func_80119B08(D_801477A0[i][1], 0x400);
+        func_80119B08(D_801473D0_hudOts[i], 0x10);
+        func_80119B08(D_801477A0_ots[i][0], 0x400);
+        func_80119B08(D_801477A0_ots[i][1], 0x400);
     }
     Boxing_ClearVram_80111970();
     p1 = (s32 *)Boxing_LoadFile_801112FC(D_80100060_bxloadName, 0);
@@ -287,12 +287,12 @@ s32 Boxing_Main_80113A6C(void) {
         func_801209D8(0);
         func_80119D48(&D_8016A4D0_drawEnvs[i]);
         func_80119C7C(&s[0]);
-        func_80119C7C(&D_8012EE7C[0]);
+        func_80119C7C(&D_8012EE7C_loadScreenSprites[0]);
         func_80119C7C(&s[1]);
-        func_80119C7C(&D_8012EE7C[1]);
+        func_80119C7C(&D_8012EE7C_loadScreenSprites[1]);
         if (i != 0) {
             func_80119C7C(&s[2]);
-            func_80119C7C(&D_8012EE7C[2]);
+            func_80119C7C(&D_8012EE7C_loadScreenSprites[2]);
         }
     }
     func_801209D8(0);
@@ -301,23 +301,23 @@ s32 Boxing_Main_80113A6C(void) {
     func_801209D8(0);
     i = 0;
     func_8011964C(1);
-    D_800BCE18 = 5;
+    D_800BCE18_textTpage = 5;
     D_800BCE2C_textClut = 0x783C;
     for (; i < 2; i++) {
         d = &D_8016A4D0_drawEnvs[i];
-        func_8011A530(&D_8016A3E8[i], d);
+        func_8011A530(&D_8016A3E8_drawEnvPrims[i], d);
         r.y = d->clip.y;
         r.h = d->clip.h;
         r.x = d->clip.x;
         r.w = d->clip.w / 2;
-        func_8011A470(&D_8016A4A0[i][0], &r);
+        func_8011A470(&D_8016A4A0_splitDrawAreas[i][0], &r);
         r.x += d->clip.w / 2;
-        func_8011A470(&D_8016A4A0[i][1], &r);
+        func_8011A470(&D_8016A4A0_splitDrawAreas[i][1], &r);
         v.x = d->ofs[0] - 0x50;
         v.y = d->ofs[1];
-        func_8011A4F0(&D_8016A588[i][0], &v);
+        func_8011A4F0(&D_8016A588_splitDrawOffsets[i][0], &v);
         v.x = d->ofs[0] + 0x50;
-        func_8011A4F0(&D_8016A588[i][1], &v);
+        func_8011A4F0(&D_8016A588_splitDrawOffsets[i][1], &v);
     }
     D_800BCE00_options = 0x10003;
     Boxing_ResetRecords_801139A4();
@@ -359,14 +359,14 @@ s32 Boxing_Main_80113A6C(void) {
         if (p[i] != p[i + 1]) {
             Boxing_LoadTim_801107AC((u8 *)p + p[i], -1, -1, -1, -1);
             if (i < 0x24) {
-                D_80135EA0_textures[i].h[0] = D_800BCE60_timTpage | D_8012ECA4[i];
+                D_80135EA0_textures[i].h[0] = D_800BCE60_timTpage | D_8012ECA4_texTpageBits[i];
                 D_80135EA0_textures[i].h[1] = D_800BCE54_timClut;
                 D_80135EA0_textures[i].h[2] = D_800BCE62_timImageW;
                 D_80135EA0_textures[i].h[3] = D_800BCE56_timImageH;
-                D_80135EA0_textures[i].h[4] = D_800BCE78;
-                D_80135EA0_textures[i].h[5] = D_800BCE7A;
-                D_80135EA0_textures[i].h[6] = D_800BCE7C;
-                D_80135EA0_textures[i].h[7] = D_800BCE7E;
+                D_80135EA0_textures[i].h[4] = D_800BCE78_timUv0;
+                D_80135EA0_textures[i].h[5] = D_800BCE7A_timUv1;
+                D_80135EA0_textures[i].h[6] = D_800BCE7C_timUv2;
+                D_80135EA0_textures[i].h[7] = D_800BCE7E_timUv3;
             }
         }
     }
@@ -405,7 +405,7 @@ s32 Boxing_Main_80113A6C(void) {
     D_800BCF44_player1Boxer = 0;
     D_800BCF48_player2Boxer = 1;
     D_800BCF26_cpuStrength = 0;
-    D_800BCE08 = 0;
+    D_800BCE08_menuPadPort = 0;
     func_801209D8(0);
     D_800BCF2C_vsyncFlags &= ~8;
     func_8011964C(0);

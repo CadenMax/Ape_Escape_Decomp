@@ -29,7 +29,7 @@ typedef struct {
 } PolyG4;
 
 extern Game D_800EC410_game;
-extern Particle *D_8013FD20;
+extern Particle *D_8013FD20_playerShots;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -44,7 +44,7 @@ void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
 
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    q = D_8013FD20;
+    q = D_8013FD20_playerShots;
     for (i = 0; i < 24; i++, q++) {
         if (q->active) {
             s32 x = q->x;

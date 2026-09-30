@@ -17,11 +17,11 @@ extern s16 D_8013C5CC_charPage;
 extern s16 D_8013C5CE_pageBase;
 extern s16 D_8013C5D0_pageSize;
 extern s16 D_8013C5D2_pageColumns;
-extern s16 D_8013C5D4;
+extern s16 D_8013C5D4_savedFileListMode;
 extern s16 D_8013C560_nameTabs[];
 extern s16 D_8013C5F0_buttonFlash[];
 extern u8 D_8013C5E0_name[];
-extern u16 D_8013AF78;
+extern u16 D_8013AF78_fileListMode;
 extern Struct800E1940 D_800E1940_cardFile[];
 extern Struct800E3940 D_800E3940_card;
 extern u8 *MemCard_GetDefaultName_8013FD74(void);
@@ -39,7 +39,7 @@ s32 MemCard_NameEntryInit_8013B570(void) {
     D_8013C560_nameTabs[2] = 1;
     D_8013C560_nameTabs[3] = -1;
     D_8013C560_nameTabs[4] = -1;
-    D_8013C5D4 = D_8013AF78;
+    D_8013C5D4_savedFileListMode = D_8013AF78_fileListMode;
     if (D_800E1940_cardFile[D_800E3940_card.unk6].unk198[0] == 0) {
         p = MemCard_GetDefaultName_8013FD74();
         p[4] = i + 0x6B;
