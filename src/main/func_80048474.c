@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "pad.h"
 
 typedef struct Actor {
     u8 pad0[4];
@@ -30,16 +31,9 @@ typedef struct Unk800E6990 {
     u8 unk46;
 } Unk800E6990;
 
-typedef struct Unk800E53E0 {
-    u8 pad0[0x158];
-    s32 unk158;
-    u8 pad15C[4];
-    s32 unk160;
-} Unk800E53E0;
-
 extern u8 D_800E69C2;
 extern u8 D_800E69D6;
-extern Unk800E53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern Unk800E6990 D_800E6990_cameraCtl;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
@@ -63,14 +57,14 @@ void func_80048474(Actor *arg0) {
     s32 anim;
 
     if (D_800E69C2 == 1) {
-        if (D_800E53E0.unk158 & D_800E53E0.unk160 & 5) {
+        if (D_800E53E0.held & D_800E53E0.changed & 5) {
             func_80048450();
             arg0->unk38 = arg0->unk4;
             func_80048768();
             Sound_PlaySE_800878D0(5);
         }
     } else if (func_8004D124() == 0) {
-        if (D_800E53E0.unk158 & D_800E53E0.unk160 & 1) {
+        if (D_800E53E0.held & D_800E53E0.changed & 1) {
             if (D_800EC410.room == 0x13 || D_800EC410.room == 0x24) {
                 func_800489AC();
             } else {
@@ -118,7 +112,7 @@ void func_80048474(Actor *arg0) {
                 }
             }
         }
-        if (D_800E53E0.unk158 & D_800E53E0.unk160 & 4) {
+        if (D_800E53E0.held & D_800E53E0.changed & 4) {
             if (D_800E6990_cameraCtl.unk46 == 1) {
                 func_8004B530();
             } else if (D_800E6990_cameraCtl.unk32 != 1 && D_800E6990_cameraCtl.unk3E == 0 &&

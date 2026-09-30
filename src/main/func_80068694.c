@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "player.h"
 
 typedef struct {
@@ -23,15 +24,9 @@ typedef struct {
     u16 unk24;
 } Spawn;
 
-typedef struct {
-    u8 pad0[0x1BC];
-    s16 unk1BC;
-    s16 unk1BE;
-} Stats;
-
 extern Player D_800EC2A0_player;
 extern Level D_800F4EA0[];
-extern Stats D_800E53E0;
+extern Pad D_800E53E0;
 
 extern Spawn *func_800721D0(s32);
 extern void Player_CheckTransitions_80064A38(s32);
@@ -54,7 +49,7 @@ void func_80068694(void) {
     D_800EC2A0_player.unk128 = 0;
     D_800EC2A0_player.unk120 = 0;
     D_800EC2A0_player.velY = 0;
-    D_800EC2A0_player.animFrame += (D_800E53E0.unk1BC + D_800E53E0.unk1BE > 100) ? 2 : 1;
+    D_800EC2A0_player.animFrame += (D_800E53E0.rightTravel + D_800E53E0.leftTravel > 100) ? 2 : 1;
     if ((D_800EC2A0_player.contact >> 28) == 0xB) {
         sp = func_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF);
         if ((sp->unk24 & 0xFF00) == 0xB00) {

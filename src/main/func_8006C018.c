@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "player.h"
 #include "game.h"
 
@@ -20,16 +21,10 @@ typedef struct {
     u8 unk8D;
 } StructB4E84;
 
-typedef struct {
-    u8 pad0[0x180];
-    u16 unk180;
-    u16 unk182;
-} StructE53E0;
-
 extern StructB4E84 *D_800B4E84;
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
-extern StructE53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern u8 D_800B1E04[];
 
 extern void func_8006EF68(Vec3h *arg0);
@@ -44,7 +39,7 @@ void func_8006C018(void) {
     p = D_800B4E84;
     sp18.y = p->unk28 + 0x20;
     if (!(D_800EC410.frame & 1)) {
-        mask = ((D_800E53E0.unk180 | D_800E53E0.unk182) != 0) * 8;
+        mask = ((D_800E53E0.leftMag | D_800E53E0.rightMag) != 0) * 8;
         sp18.x = p->unk24 - (D_800EC2A0_player.dir.vx / 64);
         sp18.z = p->unk2C - (D_800EC2A0_player.dir.vz / 64);
         func_8006EF68(&sp18);

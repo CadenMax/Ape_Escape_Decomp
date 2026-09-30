@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 #include "roommodel.h"
 
@@ -88,12 +89,6 @@ typedef struct {
     u8 pad78[0x88 - 0x78];
 } Anim;
 
-typedef struct PadInfo {
-    u8 pad[0x158];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-} PadInfo;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -106,7 +101,7 @@ extern Anim D_80139BD0[];
 extern State D_80139B70_textCursor;
 extern s16 D_80139894[];
 extern s16 D_8013990C[];
-extern PadInfo D_800E53E0;
+extern Pad D_800E53E0;
 
 extern s32 Load_Poll_800116C0(void);
 extern void func_80086248(void);
@@ -300,7 +295,7 @@ s32 func_801368FC(void) {
         } else {
             func_801386B8();
         }
-        if ((D_800E53E0.unk158 & D_800E53E0.unk160 & 0x860) || *D_80139B70_textCursor.unk20 == 0x3FC0) {
+        if ((D_800E53E0.held & D_800E53E0.changed & 0x860) || *D_80139B70_textCursor.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_80139590 = 3;
             D_80139B70_textCursor.unk28 = 0;

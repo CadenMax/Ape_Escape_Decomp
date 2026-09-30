@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "player.h"
 
 typedef struct Obj {
@@ -35,15 +36,6 @@ typedef struct Cam {
     Obj *unk18;
 } Cam;
 
-typedef struct Game53E0 {
-    u8 pad0[0x17A];
-    u16 unk17A;
-    u8 pad17C[0x182 - 0x17C];
-    volatile u16 unk182;
-    u8 pad184[0x1AC - 0x184];
-    s16 unk1AC;
-} Game53E0;
-
 typedef struct Scratch {
     u8 pad0[0x28];
     MATRIX m;
@@ -54,7 +46,7 @@ extern SVECTOR D_800A5FD0;
 extern Cam D_800F51E0_gadgets;
 extern s16 D_800F51E6;
 extern Player D_800EC2A0_player;
-extern Game53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern u16 D_800E555A;
 extern u16 D_800E5562;
 extern u16 D_800EC2FE_playerState;
@@ -105,19 +97,19 @@ void func_8007A574(void) {
         case 0x80:
             switch (D_800EC2A0_player.animFrame) {
             case 0:
-                if (D_800E53E0.unk182 < 0x79) {
+                if (D_800E53E0.rightMag < 0x79) {
                     pa->unk8 = 0;
                     pa->unk4 = 0x400;
                 } else {
                     pa->unk8 = 1;
-                    pa->unk4 = D_800E53E0.unk182 << 5;
+                    pa->unk4 = *(volatile u16 *)&D_800E53E0.rightMag << 5;
                 }
                 break;
             case 0xD:
                 if (st != 0) {
                     pa->unk8 = 0;
-                    pa->unk4 = (D_800E53E0.unk182 << 3) + 0x400;
-                    if (D_800E53E0.unk17A != 0) {
+                    pa->unk4 = (D_800E53E0.rightMag << 3) + 0x400;
+                    if (D_800E53E0.state.s.right != 0) {
                         D_800EC2A0_player.animFrame--;
                     }
                 }
@@ -201,7 +193,7 @@ void func_8007A574(void) {
         func_8007CB40(&D_800F4810, D_800F51E6, 1);
     }
     p = &D_800F51E0_gadgets;
-    if (p->unk8 == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0.unk182 >= 0x79 && D_800E53E0.unk1AC < 0xE10)) {
+    if (p->unk8 == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0.rightMag >= 0x79 && D_800E53E0.rightFwd < 0xE10)) {
         o = func_80072280();
         if (o != 0) {
             o->unk18 = D_800EC2A0_player.dir;

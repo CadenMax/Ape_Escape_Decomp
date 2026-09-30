@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "pad.h"
 
 typedef struct {
     s16 x, y, w, h;
@@ -42,13 +43,6 @@ typedef struct {
     u16 clut;
     s16 w, h;
 } SPR;
-
-typedef struct {
-    u8 pad[0x158];
-    u32 unk158;
-    u32 pad15C;
-    u32 unk160;
-} Pad;
 
 typedef struct {
     u16 flags;
@@ -191,7 +185,7 @@ void DebugMenu_Run_8007D590(void) {
     D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
     while (1) {
         func_80013254(0);
-        if (D_800E53E0.unk160 & D_800E53E0.unk158 & 0x140) {
+        if (D_800E53E0.changed & D_800E53E0.held & 0x140) {
             break;
         }
         if (D_800EC410.exitReason.b == 7 || quit) {
@@ -442,17 +436,17 @@ void DebugMenu_Run_8007D590(void) {
             if (win->unkC != 1) {
                 continue;
             }
-            if (!(D_800E53E0.unk158 & 0xF000)) {
+            if (!(D_800E53E0.held & 0xF000)) {
                 D_800BF024 = 1;
             } else if (--D_800BF024 == 0) {
                 u32 b;
                 Sound_PlaySE_800878D0(1);
-                if (!(D_800E53E0.unk160 & D_800E53E0.unk158)) {
+                if (!(D_800E53E0.changed & D_800E53E0.held)) {
                     D_800BF024 = 3;
                 } else {
                     D_800BF024 = 0x14;
                 }
-                b = D_800E53E0.unk158;
+                b = D_800E53E0.held;
                 if (b & 0x1000) {
                     do {
                         if (--win->unkF < 0) {
@@ -502,7 +496,7 @@ void DebugMenu_Run_8007D590(void) {
             SVECTOR sv;
             VECTOR vv;
             Hdr h;
-            if (D_800E53E0.unk160 & D_800E53E0.unk158 & 0x8A0) {
+            if (D_800E53E0.changed & D_800E53E0.held & 0x8A0) {
                 switch (win->items[win->unkF].flags) {
                 case 0x8004:
                     Game_Transition_8005D130(7, D_800EC410.room, D_800EC410.entrance);
@@ -516,7 +510,7 @@ void DebugMenu_Run_8007D590(void) {
                             win->unk1F = 1;
                             win->unkD = 1;
                         }
-                        if (!(D_800E53E0.unk158 & 0x80)) {
+                        if (!(D_800E53E0.held & 0x80)) {
                             Sound_PlaySE_800878D0(2);
                         }
                     }
@@ -552,7 +546,7 @@ void DebugMenu_Run_8007D590(void) {
                     break;
                 }
             }
-            if (D_800E53E0.unk160 & D_800E53E0.unk158 & 2) {
+            if (D_800E53E0.changed & D_800E53E0.held & 2) {
                 func_8007D1E8(win->items[win->unkF].value, win->items[win->unkF].unk18,
                               win->items[win->unkF].type);
             }

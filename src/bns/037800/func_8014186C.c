@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "player.h"
 #include "game.h"
 
@@ -65,12 +66,6 @@ typedef struct HwBlk {
     /* 0x10 */ u16 unk10;
 } HwBlk;
 
-typedef struct PadInfo {
-    u8 pad[0x158];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-} PadInfo;
 
 extern Obj *D_800B4E84;
 extern Player D_800EC2A0_player;
@@ -82,7 +77,7 @@ extern u8 D_800E69C2;
 extern Game D_800EC410;
 extern SVECTOR D_800F4BF0[];
 extern s32 D_800E7DC0;
-extern PadInfo D_800E53E0;
+extern Pad D_800E53E0;
 
 extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s32 *);
 extern s32 func_80079858(s32, s32, s32);
@@ -323,7 +318,7 @@ void func_8014186C(void) {
     func_80015524(&D_800EC2A0_player, 1);
     Model_ProjectVerts_80016A80(&D_800EC2A0_player);
     Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800EC2A0_player);
-    if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0xA) {
+    if (D_800E53E0.held & D_800E53E0.changed & 0xA) {
         func_8007B3D4(0);
         func_8004B85C();
     }

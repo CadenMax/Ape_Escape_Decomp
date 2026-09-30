@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 
 typedef struct {
@@ -20,17 +21,9 @@ typedef struct {
     s16 x3, y3;
 } F4T;
 
-typedef struct {
-    s8 v[40][4];
-    u8 pad[0x170 - 0xA0];
-    u32 unk170;
-    u8 pad174[0x1A4 - 0x174];
-    s32 unk1A4;
-} Unk53E0;
-
 extern Game D_800EC410;
 extern F4 *D_800EC414;
-extern Unk53E0 D_800E53E0;
+extern Pad D_800E53E0;
 
 #define QUAD(X, Y, R) { \
     p->len = 5; p->code = 0x28; p->r = R; p->g = 0; p->b = 0; \
@@ -49,16 +42,16 @@ void func_8005EF58(void) {
     s32 g, b;
 
     p = D_800EC410.prim;
-    x0 = D_800E53E0.v[D_800E53E0.unk170][2];
-    x1 = D_800E53E0.v[D_800E53E0.unk170][0];
-    y0 = -D_800E53E0.v[D_800E53E0.unk170][3];
-    y1 = -D_800E53E0.v[D_800E53E0.unk170][1];
+    x0 = D_800E53E0.samples[D_800E53E0.head].b[2];
+    x1 = D_800E53E0.samples[D_800E53E0.head].b[0];
+    y0 = -D_800E53E0.samples[D_800E53E0.head].b[3];
+    y1 = -D_800E53E0.samples[D_800E53E0.head].b[1];
     ot = D_800EC410.db[D_800EC410.bufIdx].ot;
     x0 /= 8;
     y0 /= 8;
     x1 /= 8;
     y1 /= 8;
-    v = D_800E53E0.unk1A4 / 128;
+    v = D_800E53E0.rightTurn / 128;
     v = (v < -0x7F) ? -0x7F : ((v >= 0x80) ? 0x7F : v);
     if (v > 0) {
         g = v * 2;
@@ -71,7 +64,7 @@ void func_8005EF58(void) {
     QUAD(x0 + 0xD7, y0 + 0x19, 0xFF);
     QUAD(x1 + 0xFB, y1 + 0x19, 0xFF);
 
-    e = D_800E53E0.v[(D_800E53E0.unk170 + 0x27) % 40];
+    e = D_800E53E0.samples[(D_800E53E0.head + 0x27) % 40].b;
     x0 = e[2];
     x1 = e[0];
     y0 = -e[3];

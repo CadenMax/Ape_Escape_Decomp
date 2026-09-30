@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "pad.h"
 
 typedef struct Scratch {
     u16 unk0;
@@ -89,11 +90,6 @@ typedef struct Unk800E6990 {
     u8 unk47;
     u8 unk48;
 } Unk800E6990;
-
-typedef struct Pad {
-    u8 pad0[0xA2];
-    s8 unkA2;
-} Pad;
 
 extern Unk800E6990 D_800E6990_cameraCtl;
 extern s32 D_800E7980_viewMatrix[];
@@ -281,12 +277,12 @@ skip:
     flg = 0;
     if (sc->unk78 < 0x3E8 && ABS(sc->unk2C - cam->unkC) < 0x800) {
         pd = &D_800E53E0;
-        if (abs(pd->unkA2) >= 0x33) {
+        if (abs(pd->stick.b[2]) >= 0x33) {
         n.vx = cam->unkA - sc->unk10;
         n.vy = 0;
         n.vz = cam->unkE - sc->unk14;
         func_80030200(&n, &n);
-        if (pd->unkA2 > 0) {
+        if (pd->stick.b[2] > 0) {
             s.vx = -n.vz;
             s.vz = n.vx;
         } else {

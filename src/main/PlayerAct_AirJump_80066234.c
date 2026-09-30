@@ -1,14 +1,6 @@
 #include "ctx.h"
 #include "player.h"
-
-typedef struct {
-    u8 unk0[0x178];
-    u16 unk178;
-    u8 unk17A[0x194 - 0x17A];
-    s16 unk194;
-    s16 unk196;
-    s16 unk198;
-} Unk53E0;
+#include "pad.h"
 
 typedef struct {
     u8 unk0[0x24];
@@ -22,7 +14,7 @@ typedef struct {
     u16 unk64;
 } Scratch;
 
-extern Unk53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern Player D_800EC2A0_player;
 extern UnkEC0D0 D_800EC0D0_kakeruParams;
 extern s32 D_800EC0E0_jump3;
@@ -36,9 +28,9 @@ void PlayerAct_AirJump_80066234(void) {
     s16 z;
 
     p = (Scratch *)0x1F800000;
-    if (D_800E53E0.unk178 != 0) {
-        x = D_800E53E0.unk194;
-        z = D_800E53E0.unk198;
+    if (D_800E53E0.state.s.left != 0) {
+        x = D_800E53E0.leftWorld.vx;
+        z = D_800E53E0.leftWorld.vz;
         D_800EC2A0_player.unk74.vy = 0;
         D_800EC2A0_player.unk74.vx = x;
         D_800EC2A0_player.unk74.vz = z;

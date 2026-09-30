@@ -1,19 +1,11 @@
 #include "ctx.h"
+#include "pad.h"
 
 typedef struct {
     s16 active;
     u16 id;
     void *ptr;
 } Slot;
-
-typedef struct {
-    u8 pad[0x158];
-    u32 unk158;
-    u8 pad15C[4];
-    u32 unk160;
-    u8 pad164[4];
-    s32 unk168;
-} Pad;
 
 typedef struct {
     s16 x;
@@ -80,7 +72,7 @@ s32 func_801374DC(void) {
         }
         return 0;
     }
-    pad = D_800E53E0.unk160 & D_800E53E0.unk158;
+    pad = D_800E53E0.changed & D_800E53E0.held;
     if (pad & 0x800) {
         Sound_PlaySE_800878D0(1);
         return -1;
@@ -94,7 +86,7 @@ s32 func_801374DC(void) {
         Sound_PlaySE_800878D0(0x30);
         return 0;
     }
-    if (D_800E53E0.unk168 == 4) {
+    if (D_800E53E0.repeat == 4) {
         if (--D_801391BA < 0) {
             D_801391BA = 0;
         } else {

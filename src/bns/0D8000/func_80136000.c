@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "pad.h"
 
 typedef struct Unk8 {
     u8 b[8];
@@ -15,8 +16,7 @@ extern void Cd_Manage_800125B8(void);
 extern void func_80136CC4(void);
 extern s32 func_80137470(void);
 extern s16 D_80136CF4;
-typedef struct { u8 pad[0x158]; s32 unk158; s32 unk15C; s32 unk160; } Input;
-extern Input D_800E53E0;
+extern Pad D_800E53E0;
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013690C(void);
 extern Game D_800EC410;
@@ -90,7 +90,7 @@ s32 func_80136000(void) {
             D_80136CF2 = 0;
             D_80136CF4 = 0x1E;
         }
-        if (D_80136CF2 == 1 && (D_800E53E0.unk160 & D_800E53E0.unk158 & 0x860)) {
+        if (D_80136CF2 == 1 && (D_800E53E0.changed & D_800E53E0.held & 0x860)) {
             Sound_PlaySE_800878D0(2);
             D_80136CF2 = 2;
             D_80136CF4 = 0;

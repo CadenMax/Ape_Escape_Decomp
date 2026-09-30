@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "player.h"
 #include "game.h"
 
@@ -46,19 +47,6 @@ typedef struct Fx {
     s16 unk22;
 } Fx;
 
-typedef struct Cam {
-    u8 pad0[0x182];
-    u16 unk182;
-    u8 pad184[0x18];
-    s16 unk19C;
-    u8 pad19E[2];
-    s16 unk1A0;
-    u8 pad1A2[0x12];
-    u16 unk1B4;
-    u8 pad1B6[6];
-    u16 unk1BC;
-} Cam;
-
 typedef struct Mdl {
     u8 pad0[4];
     u16 unk4;
@@ -66,7 +54,7 @@ typedef struct Mdl {
 
 extern Game D_800EC410;
 extern s16 D_800EC388;
-extern Cam D_800E53E0;
+extern Pad D_800E53E0;
 extern Fx D_800F51E0_gadgets;
 extern s32 D_800F51E8;
 extern Mdl *D_800EC160;
@@ -144,9 +132,9 @@ void func_800987C0(void) {
         sc->unk7C = 0;
         sc->unk78 = 0;
     } else {
-        sc->unk66 = D_800E53E0.unk182;
-        sc->unk78 = D_800E53E0.unk1B4;
-        sc->unk7C = D_800E53E0.unk1BC;
+        sc->unk66 = D_800E53E0.rightMag;
+        sc->unk78 = D_800E53E0.rightSpin;
+        sc->unk7C = D_800E53E0.rightTravel;
     }
     f = &D_800F51E0_gadgets;
     switch (f->unk4) {
@@ -163,9 +151,9 @@ void func_800987C0(void) {
         Matrix_Identity_8004639C(&sc->m);
         f->unk6 = 0;
         if (func_8007CAA8(4)) {
-            f->unk18 = (D_800E53E0.unk19C * sc->unk66) >> 13;
+            f->unk18 = (D_800E53E0.rightWorld.vx * sc->unk66) >> 13;
             sc->m.t[0] = f->unk18;
-            f->unk1C = (D_800E53E0.unk1A0 * sc->unk66) >> 13;
+            f->unk1C = (D_800E53E0.rightWorld.vz * sc->unk66) >> 13;
             sc->m.t[2] = f->unk1C;
             d = f->unk8;
             a = abs(sc->unk78);

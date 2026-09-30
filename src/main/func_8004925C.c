@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 
 typedef struct Struct4925C {
     u8 pad0[0xC];
@@ -17,21 +18,13 @@ typedef struct Struct4925C {
     s16 unk6E;
 } Struct4925C;
 
-typedef struct StructE53E0 {
-    u8 pad0[0xA2];
-    s8 unkA2;
-    s8 unkA3;
-    u8 padA4[0x180 - 0xA4];
-    u16 unk180;
-} StructE53E0;
-
 typedef struct StructE5538 {
     u32 unk0;
 } StructE5538;
 
 extern s32 func_8005DCA8(void);
 extern u8 D_800E69C8;
-extern StructE53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern StructE5538 D_800E5538;
 
 void func_8004925C(Struct4925C *arg0) {
@@ -44,9 +37,9 @@ void func_8004925C(Struct4925C *arg0) {
     var_s1 = 0;
     var_s2 = 0;
     if (func_8005DCA8() != 0) {
-        if ((D_800E69C8 == 1) && (D_800E53E0.unk180 >= 0x65)) {
-            var_s1 = D_800E53E0.unkA2;
-            var_s2 = D_800E53E0.unkA3;
+        if ((D_800E69C8 == 1) && (D_800E53E0.leftMag >= 0x65)) {
+            var_s1 = D_800E53E0.stick.b[2];
+            var_s2 = D_800E53E0.stick.b[3];
         }
         arg0->unk6E = 0;
         if ((var_s1 != 0) || ((arg0->unk34 == 0) && (arg0->unk32 == 0))) {

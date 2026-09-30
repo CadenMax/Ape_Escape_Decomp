@@ -1,16 +1,11 @@
 #include "ctx.h"
+#include "pad.h"
 
-typedef struct UnkE53E0 {
-    u8 unk0[0x158];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-} UnkE53E0;
 
 extern s16 D_8013AF8E;
 extern s32 D_800E5548;
 extern s32 D_8013F2B8;
-extern UnkE53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern s16 D_8013F614[];
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -40,7 +35,7 @@ s32 func_8013E32C(void) {
         }
     }
 
-    flags = D_800E53E0.unk160 & D_800E53E0.unk158;
+    flags = D_800E53E0.changed & D_800E53E0.held;
     if (flags & 0x800) {
         Sound_PlaySE_800878D0(1);
         return 1;

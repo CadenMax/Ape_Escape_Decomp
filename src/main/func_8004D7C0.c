@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 
 typedef struct UnkStructB8D80 {
     u8 unk0[0x20];
@@ -11,15 +12,8 @@ typedef struct UnkStructB8D80 {
     u8 unk28;
 } UnkStructB8D80;
 
-typedef struct UnkStructE53E0 {
-    u8 unk0[0x158];
-    u32 unk158;
-    u32 unk15C;
-    u32 unk160;
-} UnkStructE53E0;
-
 extern UnkStructB8D80 D_800B8D80;
-extern UnkStructE53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern u8 *D_800E69F4;
 
 extern void func_8004D714(void);
@@ -40,7 +34,7 @@ void func_8004D7C0(void) {
                 D_800B8D80.unk26 = D_800B8D80.unk25;
             }
         }
-        if ((D_800E53E0.unk158 & D_800E53E0.unk160) & 0x8E0) {
+        if ((D_800E53E0.held & D_800E53E0.changed) & 0x8E0) {
             func_8004D714();
         }
     }

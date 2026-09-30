@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "player.h"
 
 typedef struct {
@@ -27,20 +28,13 @@ typedef struct {
     s32 unk80;
 } Scratch;
 
-typedef struct {
-    u8 pad0[0x180];
-    u16 unk180;
-    u8 pad182[0x194 - 0x182];
-    u8 unk194[4];
-} Unk53E0;
-
 extern Player D_800EC2A0_player;
 extern u16 D_800EC2FE_playerState;
 extern AnimSet D_800F4EA0[];
 extern AnimEntry *D_800F4EA4;
 extern s32 D_800F4EA8;
 extern u8 D_800E69D6;
-extern Unk53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern u16 D_800E5558;
 
 extern void func_8004B530(void);
@@ -87,8 +81,8 @@ void func_80068244(void) {
     if (D_800E69D6 == 1) {
         func_8004B530();
     }
-    if (sp->unk80 == 0 && D_800E53E0.unk180 != 0) {
-        func_80066CF0(D_800E53E0.unk194, &c->dir, 0x155);
+    if (sp->unk80 == 0 && D_800E53E0.leftMag != 0) {
+        func_80066CF0(&D_800E53E0.leftWorld, &c->dir, 0x155);
     }
     s = 0;
     switch (D_800EC2FE_playerState) {

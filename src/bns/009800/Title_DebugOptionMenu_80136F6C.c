@@ -1,25 +1,10 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 
-typedef struct Stick {
-    u8 unk0;
-    s8 unk1;
-    u8 unk2;
-    s8 unk3;
-} Stick;
 
-typedef struct PadState {
-    Stick stick[0x56];
-    u32 unk158;
-    u32 pad15C;
-    u32 unk160;
-    u8 pad164[0x170 - 0x164];
-    s32 unk170;
-    u8 pad174[0x1C0 - 0x174];
-    s32 unk1C0;
-} PadState;
 
-extern PadState D_800E53E0;
+extern Pad D_800E53E0;
 extern Game D_800EC410;
 extern s32 D_80137830_subState;
 extern s32 D_80137834_optionRow;
@@ -45,7 +30,7 @@ extern void func_8008CCDC(char *, ...);
 extern void func_8005EF58(void);
 extern void func_8005ECCC(void);
 
-#define PRESSED(m) ((D_800E53E0.unk160 & D_800E53E0.unk158) & (m))
+#define PRESSED(m) ((D_800E53E0.changed & D_800E53E0.held) & (m))
 
 // "--- OPTION MENU ---" debug page printed with main's debug font: Action Stick
 // (Subjective/Objective), Stereo Type, VIBRATION, Vibration TEST (prints
@@ -71,10 +56,10 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
     case 0:
         if (PRESSED(0xA000)) {
             Sound_PlaySE_800878D0(1);
-            if (D_800E53E0.unk1C0 == 0) {
-                D_800E53E0.unk1C0 = 1;
+            if (D_800E53E0.actionStickMode == 0) {
+                D_800E53E0.actionStickMode = 1;
             } else {
-                D_800E53E0.unk1C0 = 0;
+                D_800E53E0.actionStickMode = 0;
             }
         }
         break;
@@ -96,11 +81,11 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
         }
         break;
     case 3:
-        if (D_800E53E0.stick[D_800E53E0.unk170].unk3 >= 0x29) {
+        if (D_800E53E0.samples[D_800E53E0.head].b[3] >= 0x29) {
             Pad_Vibrate_8001418C(0, 1, 2);
         }
         if (D_800EC410.unk8140 != 0) {
-            s = D_800E53E0.stick[D_800E53E0.unk170].unk1;
+            s = D_800E53E0.samples[D_800E53E0.head].b[1];
             if (s >= 11) {
                 Pad_Vibrate_8001418C(1, s * 2, 2);
                 func_8008CD40(200, 200);

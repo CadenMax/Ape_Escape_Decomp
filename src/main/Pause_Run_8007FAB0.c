@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "pad.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -16,15 +17,6 @@ typedef struct {
     s8 toGadgets; // open straight into gadget select
     s16 timer;
 } Menu;
-
-typedef struct {
-    u8 pad[0x158];
-    u32 unk158;
-    u32 pad15C;
-    u32 unk160;
-    u32 pad164;
-    u32 unk168;
-} Pad;
 
 typedef struct {
     s16 unk0;
@@ -257,7 +249,7 @@ s32 Pause_Run_8007FAB0(void) {
                 a = func_8002FC40(i << 10) / 52;
                 p = Pause_DrawRingButton_8007F644(a, func_8002FB70(i << 10) / 74, i, D_800BF034_pause.timer, p, ot);
             }
-            if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x20) {
+            if (D_800E53E0.held & D_800E53E0.changed & 0x20) {
                 if (func_800820C4(2) != 0) {
                     Sound_PlaySE_800878D0(3);
                     D_800BF034_pause.state = 11;
@@ -265,7 +257,7 @@ s32 Pause_Run_8007FAB0(void) {
                     func_80081C30(3);
                 }
             }
-            if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x80) {
+            if (D_800E53E0.held & D_800E53E0.changed & 0x80) {
                 if (func_800820C4(1) != 0) {
                     Sound_PlaySE_800878D0(3);
                     cur = 1;
@@ -274,7 +266,7 @@ s32 Pause_Run_8007FAB0(void) {
                     func_80081C30(4);
                 }
             }
-            if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x10) {
+            if (D_800E53E0.held & D_800E53E0.changed & 0x10) {
                 if (func_800820C4(0) != 0) {
                     do { do { ret = 0; } while (0); } while (0);
                     cur = 0;
@@ -284,7 +276,7 @@ s32 Pause_Run_8007FAB0(void) {
                     Sound_PlaySE_800878D0(3);
                 }
             }
-            if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x40) {
+            if (D_800E53E0.held & D_800E53E0.changed & 0x40) {
                 if (func_800820C4(3) != 0) {
                     do { do { ret = 0; } while (0); } while (0);
                     cur = 0;
@@ -295,7 +287,7 @@ s32 Pause_Run_8007FAB0(void) {
                     func_80082E10();
                 }
             }
-            if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0xC00) {
+            if (D_800E53E0.held & D_800E53E0.changed & 0xC00) {
                 ret = 0;
                 D_800BF034_pause.state = 3;
                 D_800BF034_pause.timer = 0;
@@ -310,7 +302,7 @@ s32 Pause_Run_8007FAB0(void) {
             if (--D_800BF034_pause.timer == 0) {
                 D_800BF034_pause.state = 2;
             }
-            if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x800) {
+            if (D_800E53E0.held & D_800E53E0.changed & 0x800) {
                 D_800BF034_pause.state = 3;
                 do { do { ret = 0; } while (0); } while (0);
                 Sound_PlaySE_800878D0(0x10);
@@ -345,7 +337,7 @@ s32 Pause_Run_8007FAB0(void) {
             if (Stage_IsTimed_80097758() != 0) {
                 func_8008231C(D_800B2794, (0x180 - func_800822C4(D_800B2794)) >> 1, 0xB4, 2);
             }
-            b = D_800E53E0.unk168;
+            b = D_800E53E0.repeat;
             if (b & 0x5000) {
                 Sound_PlaySE_800878D0(0);
                 if (b & 0x1000) {
@@ -376,7 +368,7 @@ s32 Pause_Run_8007FAB0(void) {
             func_80081FAC(0x5C, 0x50, 0xC0, Stage_IsTimed_80097758() ? 0x80 : 0x70);
             func_80081DE8();
             p = D_800EC410.prim;
-            if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x8F0) {
+            if (D_800E53E0.held & D_800E53E0.changed & 0x8F0) {
                 switch (cur) {
                 case 0:
                     D_800BF034_pause.state = 3;
@@ -530,7 +522,7 @@ s32 Pause_Run_8007FAB0(void) {
             }
             Text_SetPos_8008DE90(0x114, 0x8A);
             Text_Print_8008DEA8(D_800B2774);
-            b = D_800E53E0.unk158 & D_800E53E0.unk160;
+            b = D_800E53E0.held & D_800E53E0.changed;
             p = D_800EC410.prim;
             do {
                 if (b & 0xF000) {
@@ -615,14 +607,14 @@ s32 Pause_Run_8007FAB0(void) {
             func_80012C70(p, 0, 0);
             addp(ot + 0xFFE, p);
             p += 0xC;
-            if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x800) {
+            if (D_800E53E0.held & D_800E53E0.changed & 0x800) {
                 D_800BF034_pause.state = 2;
                 D_800BF034_pause.timer = 0x100;
                 func_80081C30(1);
                 Sound_PlaySE_800878D0(1);
                 func_8005DD58();
             }
-            if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x100) {
+            if (D_800E53E0.held & D_800E53E0.changed & 0x100) {
                 ret = 0;
                 D_800BF034_pause.state = 3;
                 D_800BF034_pause.timer = 0;
@@ -638,7 +630,7 @@ s32 Pause_Run_8007FAB0(void) {
                 Pause_StatusScreen_8008242C();
             }
             func_80081DE8();
-            if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x8F0) {
+            if (D_800E53E0.held & D_800E53E0.changed & 0x8F0) {
                 D_800BF034_pause.state = 2;
                 D_800BF034_pause.timer = 0x100;
                 func_80081C30(1);

@@ -1,8 +1,8 @@
 #include "ctx.h"
+#include "pad.h"
 typedef struct Pos {u8 m,s,f,pad[5];} Pos;
 typedef struct Params {u8 a,b;u16 c;} Params;
-typedef struct Input {char pad[0x158];u16 low;char pad15A[2];u32 high;} Input;
-extern Input D_800E53E0;
+extern Pad D_800E53E0;
 extern s32 func_80025D84(Pos*),func_800240AC(s32,void*,void*),func_80024044(s32,void*),func_80024064(s32,void*),func_8002431C(s32,void*,void*);
 extern void func_80013254(s32);
 void func_801364A8(Pos *start,Pos *end,s32 mode,s32 restart){
@@ -21,6 +21,6 @@ void func_801364A8(Pos *start,Pos *end,s32 mode,s32 restart){
  pos.m=result[0];pos.s=result[1];pos.f=result[2];
  if((u32)func_80025D84(&pos)>limit)restart=1;
  func_80013254(0);
- }while(!(D_800E53E0.low|(D_800E53E0.high<<16)));
+ }while(!((u16)D_800E53E0.held|(D_800E53E0.held2<<16)));
  func_8002431C(9,0,0);
 }

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad0[0x18];
@@ -11,16 +12,9 @@ typedef struct {
     s32 toblt;
 } Struct800EC0D0;
 
-typedef struct {
-    u8 pad0[0x1B4];
-    u16 unk1B4;
-    u8 pad1B6[0x1BC - 0x1B6];
-    s16 unk1BC;
-} Struct800E53E0;
-
 extern Struct800EC0D0 D_800EC0D0_kakeruParams;
 extern Player D_800EC2A0_player;
-extern Struct800E53E0 D_800E53E0;
+extern Pad D_800E53E0;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 
@@ -36,7 +30,7 @@ void Player_FlyStep_80065F34(void) {
     } else {
         temp = 0;
         D_800EC2A0_player.velY += D_800EC0D0_kakeruParams.tobdm << 7;
-        if ((u16) (D_800E53E0.unk1B4 + 7) >= 0xF || D_800E53E0.unk1BC >= 0x321) {
+        if ((u16) (D_800E53E0.rightSpin + 7) >= 0xF || D_800E53E0.rightTravel >= 0x321) {
             temp = D_800EC0D0_kakeruParams.toblt << 5;
         }
         if (temp < D_800EC2A0_player.velY) {

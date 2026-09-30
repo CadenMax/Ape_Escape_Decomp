@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "pad.h"
 
 typedef struct {
     u16 unk0;
@@ -12,16 +13,9 @@ typedef struct {
     AnimRange *unk4;
 } UnkF4EA0;
 
-typedef struct {
-    u8 pad0[0x158];
-    s32 unk158;
-    u8 pad15C[4];
-    s32 unk160;
-} UnkE53E0;
-
 extern Player D_800EC2A0_player;
 extern UnkF4EA0 D_800F4EA0;
-extern UnkE53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern s32 D_800EC2D4;
 extern Game D_800EC410;
 extern u8 D_800E7DC0[1];
@@ -44,7 +38,7 @@ void func_80142808(void) {
         (D_800EC2A0_player.animFrame < D_800F4EA0.unk4->unk0)) {
         D_800EC2A0_player.animFrame = D_800F4EA0.unk4->unk0;
     }
-    if ((D_800E53E0.unk158 & D_800E53E0.unk160) & 0xA) {
+    if ((D_800E53E0.held & D_800E53E0.changed) & 0xA) {
         D_800EC2D4 = -1;
     } else {
         D_800EC2D4 = 0;

@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "pad.h"
 
 typedef struct Vec8 {
     s16 x;
@@ -60,16 +61,9 @@ typedef struct Unk800F5AE0 {
     u16 unk7A;
 } Unk800F5AE0;
 
-typedef struct Unk800E53E0 {
-    u8 pad0[0x182];
-    u16 unk182;
-    u8 pad184[0x19C - 0x184];
-    u8 unk19C[4];
-} Unk800E53E0;
-
 extern Unk800F5AE0 D_800F5AE0_rcCar;
 extern Player D_800EC2A0_player;
-extern Unk800E53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern Game D_800EC410;
 extern s32 D_800F5B10;
 extern s32 D_800F5B18;
@@ -156,11 +150,11 @@ void RCCar_Update_80099588(void) {
                     goto dir_done;
                 }
             }
-            if (D_800E53E0.unk182 != 0) {
-                func_80066CF0(&D_800E53E0.unk19C, &D_800F5B40, 0x155);
+            if (D_800E53E0.rightMag != 0) {
+                func_80066CF0(&D_800E53E0.rightWorld, &D_800F5B40, 0x155);
             }
-            vx = D_800F5AE0_rcCar.unk60.x * D_800E53E0.unk182 / 12288;
-            vz = D_800F5AE0_rcCar.unk60.z * D_800E53E0.unk182 / 12288;
+            vx = D_800F5AE0_rcCar.unk60.x * D_800E53E0.rightMag / 12288;
+            vz = D_800F5AE0_rcCar.unk60.z * D_800E53E0.rightMag / 12288;
 dir_done:
             dx = (s16)((Scratch99588 *)0x1F8003F0)->unkC;
             dz = (s16)((Scratch99588 *)0x1F8003F0)->unkE;

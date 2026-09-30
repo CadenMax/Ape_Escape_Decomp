@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "roommodel.h"
 #include "game.h"
 
@@ -17,12 +18,6 @@ typedef struct {
     u8 pad[4];
 } DrawBuf;
 
-typedef struct {
-    u8 pad[0x158];
-    u16 unk158;
-    u16 pad15A;
-    s32 unk15C;
-} PadCtx;
 
 typedef struct {
     u8 pad[0x24];
@@ -39,7 +34,7 @@ typedef struct {
 } Unk800F5B60;
 
 extern Game D_800EC410;
-extern PadCtx D_800E53E0;
+extern Pad D_800E53E0;
 extern Unk800EC060 D_800EC060;
 extern Unk800F5B60 D_800F5B60;
 extern Movie D_8013C2B4[];
@@ -216,7 +211,7 @@ s32 func_801372A8(s32 arg0) {
         func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
         func_80013254(0);
         prev = pad;
-        pad = D_800E53E0.unk158 | (D_800E53E0.unk15C << 16);
+        pad = (u16)D_800E53E0.held | (D_800E53E0.held2 << 16);
         if (prev != pad && (pad & 0x860)) {
 fail:
             func_80137950(x, buf);

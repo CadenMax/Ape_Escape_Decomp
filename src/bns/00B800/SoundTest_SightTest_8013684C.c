@@ -1,15 +1,8 @@
 #include "ctx.h"
+#include "pad.h"
 
-typedef struct {
-    s32 unk000[0x56];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-    s32 unk164;
-    s32 unk168;
-} UnkPad;
 
-extern UnkPad D_800E53E0;
+extern Pad D_800E53E0;
 extern s32 D_80136B44_seId;
 extern s32 D_80136B48_bgmMuted;
 extern s32 D_80136B4C_page;
@@ -44,38 +37,38 @@ s32 SoundTest_SightTest_8013684C(void) {
     func_8008C7D0(D_80136ACC);
     func_8008C4A0(0x82, 0xD2);
     func_8008C7D0(D_80136AE4);
-    if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x800) {
+    if (D_800E53E0.held & D_800E53E0.changed & 0x800) {
         Sound_PlaySE_800878D0(2);
         D_80136B4C_page = 0;
         func_800870A8(1);
         return 0;
     }
-    if (D_800E53E0.unk168 & 0x1000) {
+    if (D_800E53E0.repeat & 0x1000) {
         Sound_PlaySE_800878D0(0);
         temp = D_80136B44_seId - 1;
         D_80136B44_seId = temp;
         if (temp < 0xAC) {
             D_80136B44_seId = 0xC4;
         }
-    } else if (D_800E53E0.unk168 & 0x4000) {
+    } else if (D_800E53E0.repeat & 0x4000) {
         Sound_PlaySE_800878D0(0);
         temp = D_80136B44_seId + 1;
         D_80136B44_seId = temp;
         if (temp >= 0xC5) {
             D_80136B44_seId = 0xAC;
         }
-    } else if (D_800E53E0.unk168 & 8) {
+    } else if (D_800E53E0.repeat & 8) {
         if (D_80136B48_bgmMuted != 0) {
             Sound_SetVolume_800863BC(0x7F, 0x30);
         } else {
             Sound_SetVolume_800863BC(0x7F, 0);
         }
         D_80136B48_bgmMuted = D_80136B48_bgmMuted == 0;
-    } else if (D_800E53E0.unk168 & 0x80) {
+    } else if (D_800E53E0.repeat & 0x80) {
         D_80136FE4 = Sound_PlaySE_800878D0(D_80136B44_seId);
-    } else if (D_800E53E0.unk168 & 0x20) {
+    } else if (D_800E53E0.repeat & 0x20) {
         D_80136FE4 = Sound_PlaySE_800878D0(D_80136B44_seId);
-    } else if (D_800E53E0.unk168 & 0x100) {
+    } else if (D_800E53E0.repeat & 0x100) {
         Sound_StopAllSE_800A350C(0);
     }
     Sound_GetSEInfo_80088620(D_80136B44_seId, &D_80136FDC, &D_80136FE0);

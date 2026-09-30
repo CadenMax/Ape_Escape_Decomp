@@ -1,12 +1,6 @@
 #include "ctx.h"
+#include "pad.h"
 #include "player.h"
-
-typedef struct Pad {
-    u8 pad0[0x158];
-    u32 unk158;
-    u8 pad15C[0x4];
-    u32 unk160;
-} Pad;
 
 typedef struct Unk800F4410 {
     u8 pad0[0x15C];
@@ -27,7 +21,7 @@ void func_8007F46C(void) {
     s32 code;
     s32 i;
 
-    pressed = D_800E53E0.unk158 & D_800E53E0.unk160;
+    pressed = D_800E53E0.held & D_800E53E0.changed;
     code = 0;
     if (pressed & 0x1000) {
         code = 1;

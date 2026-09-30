@@ -1,14 +1,9 @@
 #include "ctx.h"
+#include "pad.h"
 
-typedef struct PadInfo {
-    u8 pad[0x158];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-} PadInfo;
 
 extern s16 D_8013C5F0[];
-extern PadInfo D_800E53E0;
+extern Pad D_800E53E0;
 extern u8 D_8013C5E0[];
 extern u8 D_8013C570[];
 extern s16 D_8013C5C8;
@@ -33,7 +28,7 @@ s32 func_8013B6E4(void) {
             D_8013C5F0[i] = 0;
         }
     }
-    m = D_800E53E0.unk160 & D_800E53E0.unk158;
+    m = D_800E53E0.changed & D_800E53E0.held;
     if (m & 0x800) {
         Sound_PlaySE_800878D0(2);
         return 1;
@@ -44,7 +39,7 @@ s32 func_8013B6E4(void) {
         if (++D_8013C5CA >= 5) {
             D_8013C5CA = 4;
         }
-        if (D_800E53E0.unk160 & D_800E53E0.unk158 & 0x20) {
+        if (D_800E53E0.changed & D_800E53E0.held & 0x20) {
             D_8013C5F0[1] = 4;
         } else {
             D_8013C5F0[0] = 4;

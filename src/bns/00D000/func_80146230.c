@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 #include "tag24.h"
 
@@ -19,12 +20,6 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 
-typedef struct {
-    u8 pad[0x158];
-    u32 held;
-    u32 pad15C;
-    u32 pressed;
-} Pad;
 
 extern Game D_800EC410;
 extern Pad D_800E53E0;
@@ -41,7 +36,7 @@ s32 func_80146230(void) {
     DrawBuf *buf;
     u32 *ot;
 
-    t = D_800E53E0.pressed & D_800E53E0.held;
+    t = D_800E53E0.changed & D_800E53E0.held;
     if (t & 0x860) {
         Sound_PlaySE_800878D0(2);
         D_80146770 = 1;
@@ -56,7 +51,7 @@ s32 func_80146230(void) {
             D_80146774 = 0xB;
         }
     }
-    if ((D_800E53E0.pressed & D_800E53E0.held) & 0x4000) {
+    if ((D_800E53E0.changed & D_800E53E0.held) & 0x4000) {
         Sound_PlaySE_800878D0(0);
         if (++D_80146774 >= 0xC) {
             D_80146774 = 0;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 
 typedef struct {
     u8 unk00[0x180];
@@ -6,12 +7,6 @@ typedef struct {
     u8 unk182[0x61E];
 } Entity;
 
-typedef struct {
-    u8 unk00[0x158];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-} PadState;
 
 typedef struct {
     s16 unk0;
@@ -20,7 +15,7 @@ typedef struct {
     s16 unk6;
 } MenuState;
 
-extern PadState D_800E53E0;
+extern Pad D_800E53E0;
 extern MenuState D_800E3940;
 extern s16 D_800E3946;
 extern Entity D_800E1940[];
@@ -46,14 +41,14 @@ s32 func_80139FE0(void) {
     }
 
     D_8013AF86 = 0;
-    if (D_800E53E0.unk158 & 4) {
+    if (D_800E53E0.held & 4) {
         D_8013AF86 = 1;
-        if (D_800E53E0.unk160 & D_800E53E0.unk158 & 4) {
+        if (D_800E53E0.changed & D_800E53E0.held & 4) {
             Sound_PlaySE_800878D0(0xB);
         }
-    } else if (D_800E53E0.unk158 & 8) {
+    } else if (D_800E53E0.held & 8) {
         D_8013AF86 = 2;
-        if (D_800E53E0.unk160 & D_800E53E0.unk158 & 8) {
+        if (D_800E53E0.changed & D_800E53E0.held & 8) {
             Sound_PlaySE_800878D0(0xB);
         }
     }

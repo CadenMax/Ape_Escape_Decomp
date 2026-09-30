@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "pad.h"
 
 typedef struct {
     u32 addr:24;
@@ -18,13 +19,6 @@ typedef struct {
     u8 r3, g3, b3, pad3;
     s16 x3, y3;
 } PolyG4;
-
-typedef struct {
-    u8 pad[0x158];
-    u32 unk158;
-    u32 pad15C;
-    u32 unk160;
-} Pad;
 
 extern Game D_800EC410;
 extern Pad D_800E53E0;
@@ -83,7 +77,7 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
     ((PolyG4 *)D_800EC410.prim)->addr = ((Tag *)D_800EC410.db[D_800EC410.bufIdx].ot)->addr;
     ((Tag *)D_800EC410.db[D_800EC410.bufIdx].ot)->addr = (u32)D_800EC410.prim;
     D_800EC410.prim = (PolyG4 *)((u8 *)D_800EC410.prim + 0x24);
-    b0 = D_800E53E0.unk160 & D_800E53E0.unk158;
+    b0 = D_800E53E0.changed & D_800E53E0.held;
     if (b0 & 0x800) {
         Sound_PlaySE_800878D0(2);
         if (D_800B3690 < 2) {
@@ -107,7 +101,7 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
         for (i = 0; D_800B3694_debugSceneNames[i] != 0; i++) {
         }
         i--;
-        btn = D_800E53E0.unk160 & D_800E53E0.unk158;
+        btn = D_800E53E0.changed & D_800E53E0.held;
         if (btn & 0x8000) {
             D_800B36D8--;
         } else if (btn & 0x2000) {
@@ -124,7 +118,7 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
         for (i = 0; D_800B36C0_debugDemoNames[i] != 0; i++) {
         }
         i--;
-        btn = D_800E53E0.unk160 & D_800E53E0.unk158;
+        btn = D_800E53E0.changed & D_800E53E0.held;
         if (btn & 0x8000) {
             D_800B36DC--;
         } else if (btn & 0x2000) {

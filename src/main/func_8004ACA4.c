@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "pad.h"
 
 typedef struct Actor {
     u8 pad0[0xC];
@@ -41,16 +42,8 @@ typedef struct {
     u8 unk46;
 } Struct800E6990;
 
-typedef struct {
-    u8 pad0[0xA2];
-    s8 unkA2;
-    s8 unkA3;
-    u8 padA4[0x158 - 0xA4];
-    s32 unk158;
-} Struct800E53E0;
-
 extern Struct800E6990 D_800E6990_cameraCtl;
-extern Struct800E53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
 extern Actor *D_800B4E00_cameras;
@@ -91,12 +84,12 @@ void func_8004ACA4(Actor *actor) {
         var_s6 = 0x50;
     }
 
-    angle = D_800E53E0.unkA2 / 4;
-    if (D_800E53E0.unk158 & 0x8000) {
+    angle = D_800E53E0.stick.b[2] / 4;
+    if (D_800E53E0.held & 0x8000) {
         angle -= 0x18;
     }
     rot = angle;
-    if (D_800E53E0.unk158 & 0x2000) {
+    if (D_800E53E0.held & 0x2000) {
         rot += 0x18;
     }
 
@@ -113,11 +106,11 @@ void func_8004ACA4(Actor *actor) {
     actor->unk16 = temp;
     sp->unkC = temp;
 
-    pitch = actor->unk14 + D_800E53E0.unkA3 * 2;
-    if (D_800E53E0.unk158 & 0x1000) {
+    pitch = actor->unk14 + D_800E53E0.stick.b[3] * 2;
+    if (D_800E53E0.held & 0x1000) {
         pitch += 0x100;
     }
-    if (D_800E53E0.unk158 & 0x4000) {
+    if (D_800E53E0.held & 0x4000) {
         pitch -= 0x100;
     }
     sp->unkA = pitch;

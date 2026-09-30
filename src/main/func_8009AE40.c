@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "player.h"
 #include "game.h"
 
@@ -38,13 +39,6 @@ typedef struct {
 } Cam;
 
 typedef struct {
-    u8 pad0[0x158];
-    u32 unk158;
-    u8 pad15C[4];
-    u32 unk160;
-} Pad;
-
-typedef struct {
     u8 pad0[0xC];
     u8 *unkC;
 } Obj;
@@ -82,7 +76,7 @@ void func_8009AE40(void) {
     s32 y;
     LineG3 *p;
 
-    if (D_800EC410.unk815A != 0xB && (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x400)) {
+    if (D_800EC410.unk815A != 0xB && (D_800E53E0.held & D_800E53E0.changed & 0x400)) {
         Gadget_Switch_8007ACC4(3, 3);
     }
     if (D_800EC2FE_playerState == 0x83) {

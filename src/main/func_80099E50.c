@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "tag24.h"
 #include "game.h"
 
@@ -20,13 +21,6 @@ typedef struct F51E0 {
     s32 unk18;
     s32 unk1C;
 } F51E0;
-
-typedef struct E53E0 {
-    u8 pad0[0x17A];
-    u16 unk17A;
-    u8 pad17C[0x19C - 0x17C];
-    u8 unk19C[4];
-} E53E0;
 
 typedef struct EC230 {
     u8 pad0[8];
@@ -53,7 +47,7 @@ typedef struct Sprt {
 
 extern Game D_800EC410;
 extern F51E0 D_800F51E0_gadgets;
-extern E53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern s16 D_800EC388;
 extern EC230 D_800EC230;
 extern E7DC0 D_800E7DC0;
@@ -88,8 +82,8 @@ void func_80099E50(void) {
         func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.frame << 7);
         return;
     }
-    if (func_8007CAA8(2) != 0 && D_800E53E0.unk17A != 0 && D_800EC388 > 0) {
-        func_80066CF0(D_800E53E0.unk19C, D_800F51E0_gadgets.unk4, 0x155);
+    if (func_8007CAA8(2) != 0 && D_800E53E0.state.s.right != 0 && D_800EC388 > 0) {
+        func_80066CF0(&D_800E53E0.rightWorld, D_800F51E0_gadgets.unk4, 0x155);
         n = func_8009A284();
         func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.frame << 7);
         if (n > 0) {

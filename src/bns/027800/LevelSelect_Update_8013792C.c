@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 
 typedef struct { u8 unk0; u8 unk1; } StructPair;
@@ -15,14 +16,6 @@ typedef struct {
     void *ot;
 } TextState;
 
-typedef struct PadInfo {
-    u8 pad[0x158];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-    s32 unk164;
-    s32 unk168;
-} PadInfo;
 
 typedef struct {
     u8 tag[3];
@@ -46,7 +39,7 @@ extern s32 D_80139BB8;
 extern s32 D_80139BC0;
 extern u8 D_80139BC4;
 extern s32 D_80139BC8;
-extern PadInfo D_800E53E0;
+extern Pad D_800E53E0;
 extern u32 D_800E5548;
 extern StructB D_80138A00_eraTable[];
 extern StructA D_801398F4[];
@@ -69,7 +62,7 @@ extern s32 func_80097798(s32, s32);
 extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 
 #define addPrimX(ot, prim) ({ void *_o = (ot); u32 _t = getaddr24(_o); setaddr24m(_o, (u32)(prim) << 8); setaddr24(prim, _t); })
-#define PAD (D_800E53E0.unk160 & D_800E53E0.unk158)
+#define PAD (D_800E53E0.changed & D_800E53E0.held)
 
 // D_80138A00_eraTable: 11 records of 0x15C bytes. From the data: char name[12]
 // ("MESOZOIC", "CENOZOIC", ... "ETC"), then char rooms[24][12] (internal room
@@ -231,8 +224,8 @@ draw:
             // room id of the chosen level's first room
             D_800EC410.room = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
             D_80139BA8 = idx;
-            r = func_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0.unk168);
-            if (D_800E53E0.unk168 == 0x800) {
+            r = func_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0.repeat);
+            if (D_800E53E0.repeat == 0x800) {
                 if (r != 3) {
                     break;
                 }

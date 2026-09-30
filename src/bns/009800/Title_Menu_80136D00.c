@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "tag24.h"
 #include "game.h"
 
@@ -13,15 +14,9 @@ typedef struct {
     s16 w, h;
 } TSprt;
 
-typedef struct {
-    u8 unk0[0x158];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-} UnkE53E0;
 
 extern Game D_800EC410;
-extern UnkE53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern s32 D_8013786C_cursor;
 extern s16 D_80137838_fadeState;
 extern s32 D_80137830_subState;
@@ -94,7 +89,7 @@ s32 Title_Menu_80136D00(void) {
         if ((u16)g->unk816C != 0) {
             return 0;
         }
-        btn = D_800E53E0.unk160 & D_800E53E0.unk158;
+        btn = D_800E53E0.changed & D_800E53E0.held;
         if (btn & 0x860) {
             Sound_PlaySE_800878D0(2);
             if (D_8013786C_cursor == 0) {

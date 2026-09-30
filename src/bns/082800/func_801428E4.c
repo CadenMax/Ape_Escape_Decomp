@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "pad.h"
 
 typedef struct Obj {
     /* 0x000 */ u8 pad00[0x14];
@@ -45,17 +46,6 @@ typedef struct Obj {
     /* 0x13A */ u16 unk13A;
 } Obj;
 
-typedef struct PadInfo {
-    u8 pad[0xA1];
-    s8 unkA1;
-    u8 padA2;
-    s8 unkA3;
-    u8 padA4[0x158 - 0xA4];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-} PadInfo;
-
 typedef struct {
     u8 pad[0x46];
     u8 unk46;
@@ -72,7 +62,7 @@ extern Game D_800EC410;
 extern SVECTOR D_800F4BF0[];
 extern MATRIX D_800E7DC0;
 extern MATRIX D_800E9D20;
-extern PadInfo D_800E53E0;
+extern Pad D_800E53E0;
 extern Unk6990 D_800E6990_cameraCtl;
 extern u16 D_800AE9D0;
 extern s32 D_800E5538;
@@ -142,7 +132,7 @@ void func_801428E4(void) {
     D_800EC2A0_player.unk108 = 0;
 
     if (D_800E6990_cameraCtl.unk46 != 1 && D_800EC2A0_player.groundY <= D_800EC2A0_player.posY) {
-        ang = (-D_800E53E0.unkA3 + D_800E53E0.unkA1) / 4;
+        ang = (-D_800E53E0.stick.b[3] + D_800E53E0.stick.b[1]) / 4;
         m.m[0][0] = func_8002FC40(ang);
         m.m[0][1] = 0;
         m.m[0][2] = -func_8002FB70(ang);
@@ -158,7 +148,7 @@ void func_801428E4(void) {
         func_80014824(&D_800EC2A0_player.dir, &m);
         v.vy = 0;
         v.vx = 0;
-        v.vz = -(D_800E53E0.unkA3 + D_800E53E0.unkA1) / 2;
+        v.vz = -(D_800E53E0.stick.b[3] + D_800E53E0.stick.b[1]) / 2;
         func_800300D0(&m, &v, &v);
         if (D_800EC410.unk815A != 0xB) {
             D_800EC2A0_player.unk108 += v.vx << 10;
@@ -270,7 +260,7 @@ void func_801428E4(void) {
     if (a->unk8E <= 0) {
         func_8007B3D4(0);
     } else if (D_800E6990_cameraCtl.unk46 != 1 && D_800EC410.unk815A != 0xB) {
-        msk = D_800E53E0.unk158 & D_800E53E0.unk160;
+        msk = D_800E53E0.held & D_800E53E0.changed;
         if (msk & 0xA) {
             func_8007B3D4(0);
             func_8004B85C();
@@ -279,7 +269,7 @@ void func_801428E4(void) {
             func_80048768();
         }
     } else {
-        if (D_800E53E0.unk158 & D_800E53E0.unk160 & 1) {
+        if (D_800E53E0.held & D_800E53E0.changed & 1) {
             func_8004B530();
         }
     }

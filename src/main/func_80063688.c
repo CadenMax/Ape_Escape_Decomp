@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "player.h"
 #include "game.h"
 
@@ -17,16 +18,6 @@ typedef struct Unk800E6990 {
     u8 pad33[0x46 - 0x33];
     u8 unk46;
 } Unk800E6990;
-
-typedef struct Pad {
-    u8 pad0[0xA2];
-    s8 unkA2;
-    s8 unkA3;
-    u8 padA4[0x158 - 0xA4];
-    s32 unk158;
-    u8 pad15C[4];
-    s32 unk160;
-} Pad;
 
 typedef struct St51E0 {
     u8 pad0[4];
@@ -203,8 +194,8 @@ void func_80063688(void) {
     }
 
     if (D_800E69C2 == 1) {
-        D_800F4BF0[3].vy -= D_800E53E0.unkA2 * 4;
-        D_800F4BF0[3].vz -= D_800E53E0.unkA3 * 4;
+        D_800F4BF0[3].vy -= D_800E53E0.stick.b[2] * 4;
+        D_800F4BF0[3].vz -= D_800E53E0.stick.b[3] * 4;
     }
     func_80015524(q, D_800EC410.unk8158 == 6 ? 7 : 3);
     Model_ProjectVerts_80016A80(q);
@@ -248,7 +239,7 @@ void func_80063688(void) {
     } else if (func_80068BDC() != 0) {
         func_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
         Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC1A0);
-        if (D_800E6990_cameraCtl.unk32 != 1 && (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x400) &&
+        if (D_800E6990_cameraCtl.unk32 != 1 && (D_800E53E0.held & D_800E53E0.changed & 0x400) &&
             D_800EC388 > 0 && D_800F52A0 == 0) {
             func_8007C678();
         }

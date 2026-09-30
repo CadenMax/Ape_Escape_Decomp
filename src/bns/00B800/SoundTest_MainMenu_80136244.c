@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 
 typedef struct {
@@ -19,14 +20,6 @@ typedef struct {
     s16 x3, y3;
 } PolyG4;
 
-typedef struct {
-    u8 pad[0x158];
-    u32 unk158;
-    u32 pad15C;
-    u32 unk160;
-    u32 pad164;
-    u32 unk168;
-} Pad;
 
 typedef struct {
     u8 name[0x10]; // stage code, e.g. "AWORLD"
@@ -100,7 +93,7 @@ s32 SoundTest_MainMenu_80136244(void) {
     ((Tag *)D_800EC410.db[D_800EC410.bufIdx].ot)->addr = (u32)D_800EC410.prim;
     D_800EC410.prim = (PolyG4 *)((u8 *)D_800EC410.prim + 0x24);
     pad = &D_800E53E0;
-    b0 = pad->unk158 & pad->unk160;
+    b0 = pad->held & pad->changed;
     if (b0 & 0x800) {
         Sound_PlaySE_800878D0(2);
         if (D_80136B50_menuRow == 0) {
@@ -121,7 +114,7 @@ s32 SoundTest_MainMenu_80136244(void) {
             return 0;
         }
     } else {
-        btn = pad->unk168;
+        btn = pad->repeat;
         if (btn & 0x1000) {
             Sound_PlaySE_800878D0(0);
             if (--D_80136B50_menuRow < 0) {

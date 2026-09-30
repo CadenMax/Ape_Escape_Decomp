@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 
 typedef struct Unk8013C100 {
@@ -16,15 +17,9 @@ typedef struct {
     u8 pad[4];
 } DrawBuf;
 
-typedef struct {
-    u8 pad[0x158];
-    u16 unk158;
-    u16 pad15A;
-    s32 unk15C;
-} PadCtx;
 
 extern Game D_800EC410;
-extern PadCtx D_800E53E0;
+extern Pad D_800E53E0;
 extern s32 D_8013C4F0;
 extern Unk8013C100 *D_8013C4F4;
 extern s32 D_8013C520;
@@ -138,7 +133,7 @@ old = func_8002E540(-1); n = tp; t = old; cnt += t - n;
         func_80028CE0((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf) + 0x4080);
         func_80013254(0);
         prev = pad;
-        pad = D_800E53E0.unk158 | (D_800E53E0.unk15C << 16);
+        pad = (u16)D_800E53E0.held | (D_800E53E0.held2 << 16);
     }
     func_800286EC(0);
     func_8002E540(D_8013C524);

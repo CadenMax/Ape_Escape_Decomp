@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 #include "tag24.h"
 
@@ -25,12 +26,6 @@ typedef struct {
     u16 pad2;
 } PolyFT4;
 
-typedef struct {
-    u8 unk0[0x158];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-} UnkE53E0;
 
 typedef struct {
     u16 clut;
@@ -39,7 +34,7 @@ typedef struct {
 } TexEnt;
 
 extern Game D_800EC410;
-extern UnkE53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern s16 D_8013AF86;
 extern s16 D_800E3940[];
 extern TexEnt D_8013AFD4[];
@@ -53,16 +48,16 @@ extern s32 func_80139588(s32, s32);
 s32 func_801391C8(void) {
     s32 held;
 
-    held = D_800E53E0.unk158;
+    held = D_800E53E0.held;
     D_8013AF86 = 0;
     if (held & 4) {
         D_8013AF86 = 1;
-        if (D_800E53E0.unk160 & held & 4) {
+        if (D_800E53E0.changed & held & 4) {
             Sound_PlaySE_800878D0(4);
         }
     } else if (held & 8) {
         D_8013AF86 = 2;
-        if (D_800E53E0.unk160 & held & 8) {
+        if (D_800E53E0.changed & held & 8) {
             Sound_PlaySE_800878D0(4);
         }
     }

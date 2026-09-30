@@ -1,0 +1,115 @@
+#ifndef PAD_H
+#define PAD_H
+
+// D_800E53E0: the controller block (0x1D0 bytes; D_800E55B0_nearMonkeys follows).
+// Filled once a frame by func_80013254 from the two libpad receive buffers
+// (D_800E5390 port 1, D_800E53B2 port 2; PadInitDirect in func_8005CD70).
+//   0x000-0x143  a 40-frame ring of analog stick samples plus per-sample analysis
+//   0x144-0x157  pad ids and the DualShock actuator (vibration) buffers
+//   0x158-0x177  buttons: held / changed / repeat for both ports, ring head, init flags
+//   0x178-0x1C3  analog stick results read by the player code
+// The original code also reaches it through absolute alias symbols
+// (D_800E5480 = stick, D_800E5538 = held, ...); keep those as they are.
+// Evidence: docs/pad.md.
+
+// Button bits of held / changed / repeat: ~((recv[2] << 8) | recv[3]) of the
+// libpad receive buffer, so the upper 16 bits are always set. Verified in code:
+// the d-pad (func_800140D8 maps the left stick onto 0x1000-0x8000, menus step
+// rows on 0x1000/0x4000), START 0x800 and SELECT 0x100 (Pause_Run_8007FAB0),
+// the shoulders 1/2/4/8 (LevelSelect_Update_8013792C). The face buttons follow
+// the libpad order.
+#define PAD_L2       0x0001
+#define PAD_R2       0x0002
+#define PAD_L1       0x0004
+#define PAD_R1       0x0008
+#define PAD_TRIANGLE 0x0010
+#define PAD_CIRCLE   0x0020
+#define PAD_CROSS    0x0040
+#define PAD_SQUARE   0x0080
+#define PAD_SELECT   0x0100
+#define PAD_L3       0x0200
+#define PAD_R3       0x0400
+#define PAD_START    0x0800
+#define PAD_UP       0x1000
+#define PAD_RIGHT    0x2000
+#define PAD_DOWN     0x4000
+#define PAD_LEFT     0x8000
+
+// A libpad receive buffer (PadInitDirect): D_800E5390 (port 1), D_800E53B2 (port 2).
+typedef struct PadRecv {
+    u8 status;              // 0x00 0xFF = no controller (func_800130D8)
+    u8 id;                  // 0x01 terminal type, 0x73 = analog (func_8001300C)
+    u8 btn[2];              // 0x02 active-low button bytes
+    u8 rx, ry, lx, ly;      // 0x04 analog sticks, 0x80 = centre
+    u8 pad08[0x1A];
+} PadRecv;
+
+// One stick sample, written by func_8001300C from the receive buffer:
+// b[0] right X, b[1] right Y, b[2] left X, b[3] left Y, signed around 0,
+// + = right / up (x = raw - 0x80, y = 0x7F - raw). Demos record whole words.
+typedef union PadSample {
+    s32 w;
+    s8 b[4];
+    u8 ub[4];
+} PadSample;
+
+// The two stick classes. Player_Update_800607E0 also reads them as one word
+// (0 = both sticks idle), and only a union reproduces that load: a
+// `*(s32 *)&` cast builds the address in a register first.
+typedef union PadStickState {
+    s32 any;                // both at once
+    struct {
+        u16 left;           // 0x178 left stick: 0 idle, 2 / 4 / 8 by leftMag
+        u16 right;          // 0x17A right stick: 0 idle, 4 / 8 flick, 0x80 held, 0x10 / 0x20 spinning
+    } s;
+} PadStickState;
+
+typedef struct Pad {
+    PadSample samples[40];  // 0x000 ring of stick samples, newest at [head]
+    PadSample stick;        // 0x0A0 copy of samples[head] (alias D_800E5480; D_800E5483 = left Y)
+    u16 rightGesture[40];   // 0x0A4 per sample: 0 = not analysed yet, 1 = none; a flick 2 forward / 0x40 back / 4, 8 sideways
+                            //       (rightFwd / rightSide past +-2896), 0x10 / 0x20 turning (rightTurn past +-2845)
+    u8 rightMagHist[40];    // 0x0F4 per sample: rightMag
+    u8 rightStateHist[40];  // 0x11C per sample: state.s.right
+    u16 id;                 // 0x144 port 1 (status << 8) | terminal type (s16 in func_80012CA0)
+    u16 id2;                // 0x146 port 2
+    u8 motor[2];            // 0x148 PadSetAct buffer, port 1: [0] small motor, [1] large motor power (D_800E5528 / D_800E5529)
+    u8 motorTime[2];        // 0x14A frames left per motor; func_8001422C(n) clears motor[n] at 0
+    u8 act2[4];             // 0x14C PadSetAct buffer, port 2 (length 0)
+    u8 actAlign[6];         // 0x150 PadSetActAlign table (func_80012CA0)
+    u8 actAligned;          // 0x156 PadSetActAlign done
+    u8 pad157;
+    s32 held;               // 0x158 port 1 buttons down, PAD_* bits (alias D_800E5538)
+    s32 held2;              // 0x15C port 2
+    s32 changed;            // 0x160 held ^ last frame's held; (changed & held) = newly pressed
+    s32 changed2;           // 0x164 port 2
+    s32 repeat;             // 0x168 newly pressed, plus d-pad auto-repeat after 16 frames (alias D_800E5548)
+    s32 repeat2;            // 0x16C port 2
+    u32 head;               // 0x170 index of the newest sample (0-39); unsigned: `(head + i) % 40`
+    s32 flags;              // 0x174 bit 0 analog mode locked, bit 1 actuators aligned (alias D_800E5554)
+    PadStickState state;    // 0x178 stick classes (alias D_800E5558)
+    u16 unk17C;             // 0x17C only copied to the scratchpad by Player_Update
+    u16 rightFlick;         // 0x17E flick bits (4 / 8) raised this frame (alias D_800E555E)
+    u16 leftMag;            // 0x180 left stick deflection 0-127 after a dead zone of 21 (alias D_800E5560)
+    u16 rightMag;           // 0x182 right stick deflection 0-127 (alias D_800E5562)
+    SVECTOR leftDir;        // 0x184 left stick unit direction (func_80030200)
+    SVECTOR rightDir;       // 0x18C right stick unit direction
+    SVECTOR leftWorld;      // 0x194 leftDir rotated by the camera matrix D_800EC3F0
+    SVECTOR rightWorld;     // 0x19C rightDir rotated by the camera matrix
+    s32 rightTurn;          // 0x1A4 cross product of the last two right samples (alias D_800E5584)
+    s32 leftTurn;           // 0x1A8 same for the left stick (alias D_800E5588)
+    s16 rightFwd;           // 0x1AC right stick along the player's facing (raw Y in the subjective mode)
+    s16 rightSide;          // 0x1AE right stick across the player's facing
+    s16 leftFwd;            // 0x1B0 left stick along the player's facing
+    s16 leftSide;           // 0x1B2 left stick across the player's facing
+    u16 rightSpin;          // 0x1B4 spin score over 30 samples, signed: >7 = 0x10, <-7 = 0x20 (alias D_800E5594; s16 in func_80013254)
+    u16 unk1B6;             // 0x1B6 only copied to the scratchpad by Player_Update
+    s16 repeatTimer;        // 0x1B8 frames without a new press; past 16, repeat = held & 0xF000 every 4th frame
+    s16 repeatTimer2;       // 0x1BA port 2
+    s16 rightTravel;        // 0x1BC sum of |change| of the right stick over the ring (shaking)
+    s16 leftTravel;         // 0x1BE same for the left stick
+    s32 actionStickMode;    // 0x1C0 debug OPTION MENU "Action Stick": 0 Objective, 1 Subjective (alias D_800E55A0)
+    u8 pad1C4[0xC];
+} Pad;
+
+#endif

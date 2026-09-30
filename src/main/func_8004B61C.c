@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "pad.h"
 
 typedef struct {
     s16 unk0;
@@ -25,14 +26,9 @@ typedef struct {
     s32 unk40;
 } Unk8004B61C;
 
-typedef struct {
-    s32 pad0[86];
-    s32 unk158;
-} Unk53E0;
-
 extern Player D_800EC2A0_player;
 extern s32 D_800E5538;
-extern Unk53E0 D_800E53E0;
+extern Pad D_800E53E0;
 
 extern s32 func_80047380(void *arg0);
 extern s32 func_8002FC40(s32);
@@ -68,10 +64,10 @@ void func_8004B61C(Unk8004B61C *arg0) {
     sp->unk0 = sp->unk10 + ((func_8002FC40(arg0->unk40) * arg0->unk38) >> 12);
     sp->unk2 = sp->unk12 - 0x1E0;
     sp->unk4 = sp->unk14 + ((func_8002FB70(arg0->unk40) * arg0->unk38) >> 12);
-    if (D_800E53E0.unk158 & 0x4000) {
+    if (D_800E53E0.held & 0x4000) {
         sp->unk2 += 0x180;
     }
-    if (D_800E53E0.unk158 & 0x1000) {
+    if (D_800E53E0.held & 0x1000) {
         sp->unk2 -= 0x200;
         sp->unkA += 0x100;
     }

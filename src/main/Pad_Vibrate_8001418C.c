@@ -1,16 +1,9 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct {
-    u8 unk0[0x148];
-    u8 unk148;
-    u8 unk149;
-    u8 unk14A;
-    u8 unk14B;
-} Struct800E53E0;
+#include "pad.h"
 
 extern Game D_800EC410;
-extern Struct800E53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern s32 func_8002B54C(s32);
 
 // Controller vibration: (motor, power, frames). The title's debug OPTION MENU
@@ -21,12 +14,12 @@ void Pad_Vibrate_8001418C(s32 arg0, s32 arg1, s32 arg2) {
         if (func_8002B54C(0) == 6) {
             switch (arg0) {
             case 0:
-                D_800E53E0.unk148 = arg1;
-                D_800E53E0.unk14A = arg2;
+                D_800E53E0.motor[0] = arg1;
+                D_800E53E0.motorTime[0] = arg2;
                 break;
             case 1:
-                D_800E53E0.unk149 = arg1;
-                D_800E53E0.unk14B = arg2;
+                D_800E53E0.motor[1] = arg1;
+                D_800E53E0.motorTime[1] = arg2;
                 break;
             }
         }

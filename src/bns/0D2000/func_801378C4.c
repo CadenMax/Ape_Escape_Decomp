@@ -1,17 +1,11 @@
 #include "ctx.h"
+#include "pad.h"
 
 typedef struct {
     s16 active;
     u16 id;
     void *ptr;
 } Slot;
-
-typedef struct {
-    u8 pad[0x158];
-    u32 unk158;
-    u8 pad15C[4];
-    u32 unk160;
-} Pad;
 
 extern s16 D_801391A8;
 extern s16 D_801391B0;
@@ -58,7 +52,7 @@ s32 func_801378C4(void) {
     if (D_801391B6 != 1) {
         return 0;
     }
-    pad = D_800E53E0.unk160 & D_800E53E0.unk158;
+    pad = D_800E53E0.changed & D_800E53E0.held;
     if (pad & 0x2000) {
         i = D_801391B0 + 1;
         D_801391B2 = D_801391B4;

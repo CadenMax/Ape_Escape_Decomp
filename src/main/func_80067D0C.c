@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "player.h"
 
 typedef struct Range {
@@ -25,17 +26,12 @@ typedef struct Anim {
     s32 unkC;
 } Anim;
 
-typedef struct Game53E0 {
-    u8 pad0[0xA2];
-    s8 unkA2;
-} Game53E0;
-
 extern Player D_800EC2A0_player;
 extern Anim D_800F4EA0[];
 extern Range *D_800F4EA4;
 extern s32 D_800F4EA8;
 extern s8 D_800E5483;
-extern Game53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern MATRIX D_800AE880;
 extern MATRIX D_800AE860;
 
@@ -135,10 +131,10 @@ void func_80067D0C(void) {
     Player_CheckTransitions_80064A38(D_800F4EA8);
     Player_CheckTransitions_80064A38(sc->unk4C);
     if (sc->unk80 == 0) {
-        if (D_800E53E0.unkA2 >= 0x79) {
+        if (D_800E53E0.stick.b[2] >= 0x79) {
             func_800300D0(&D_800AE880, &D_800EC2A0_player.unk74, &D_800EC2A0_player.unk74);
         }
-        if (D_800E53E0.unkA2 < -0x78) {
+        if (D_800E53E0.stick.b[2] < -0x78) {
             func_800300D0(&D_800AE860, &D_800EC2A0_player.unk74, &D_800EC2A0_player.unk74);
         }
     }

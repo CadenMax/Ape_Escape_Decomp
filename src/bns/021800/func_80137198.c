@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 #include "tag24.h"
 
@@ -26,12 +27,6 @@ typedef struct {
     s32 unk48;
 } State;
 
-typedef struct {
-    u8 pad[0x158];
-    u32 unk158;
-    u8 pad15C[4];
-    u32 unk160;
-} Pad;
 
 extern Game D_800EC410;
 extern State D_8013B9D8_textCursor;
@@ -120,7 +115,7 @@ s32 func_80137198(void) {
         }
         return 0;
     case 2:
-        if ((D_800E53E0.unk158 & D_800E53E0.unk160 & 0x860) || *D_8013B9D8_textCursor.unk20 == 0x3FC0) {
+        if ((D_800E53E0.held & D_800E53E0.changed & 0x860) || *D_8013B9D8_textCursor.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_8013B4B4 = 1;
             D_8013AEE0 = 3;

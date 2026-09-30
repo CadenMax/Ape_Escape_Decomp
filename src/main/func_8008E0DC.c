@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 
 typedef struct Unk800F5AC0 {
     u8 unk0;
@@ -12,15 +13,8 @@ typedef struct Unk800F5AC0 {
     u16 unk14;
 } Unk800F5AC0;
 
-typedef struct {
-    u8 pad[0x158];
-    u32 unk158;
-    u32 pad15C;
-    u32 unk160;
-} Unk800E53E0;
-
 extern Unk800F5AC0 D_800F5AC0;
-extern Unk800E53E0 D_800E53E0;
+extern Pad D_800E53E0;
 extern void Text_SetPos_8008DE90(s32 arg0, s32 arg1);
 extern u8 *func_8008DE48(u8 *arg0, u16 *arg1);
 extern void func_8008DAB0(u16 arg0, s32 arg1, s32 arg2);
@@ -40,7 +34,7 @@ void func_8008E0DC(void) {
     }
     func_8008E060();
     st = D_800F5AC0.unk0;
-    btn = (D_800E53E0.unk158 & D_800E53E0.unk160 & 0xEA) != 0;
+    btn = (D_800E53E0.held & D_800E53E0.changed & 0xEA) != 0;
     if (st == 4) {
         Text_SetPos_8008DE90(0xB8, 0xA0);
         func_8008DAB0(0x104, 0x1F0, 1);
@@ -48,7 +42,7 @@ void func_8008E0DC(void) {
             goto skip;
         }
     }
-    if (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x800) {
+    if (D_800E53E0.held & D_800E53E0.changed & 0x800) {
     skip:
         D_800F5AC0.unk0 = 5;
         D_800F5AC0.unk10 = 0x80;

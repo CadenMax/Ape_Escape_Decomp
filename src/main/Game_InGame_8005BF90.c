@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct PadInfo {
-    u8 pad[0x158];
-    s32 unk158;
-    s32 unk15C;
-    s32 unk160;
-} PadInfo;
+#include "pad.h"
 
 extern Game D_800EC410;
 extern u16 D_800AE9D0;
@@ -19,7 +13,7 @@ extern void (*D_800B4E90)(s32);
 extern s32 D_800F5B50;
 extern s32 D_800B9870;
 extern u32 D_800EC2F0;
-extern PadInfo D_800E53E0;
+extern Pad D_800E53E0;
 
 extern void func_8005BF10(void);
 extern void Game_Transition_8005D130(s32, s32, s32);
@@ -191,7 +185,7 @@ s32 Game_InGame_8005BF90(void) {
             }
         }
         if (func_8005DCA8() != 0 && func_8004D124() == 0 && D_800EC410.unk815A != 0xB && (D_800EC2F0 >> 28) != 8) {
-            pad = D_800E53E0.unk160 & D_800E53E0.unk158;
+            pad = D_800E53E0.changed & D_800E53E0.held;
             if (pad & 0x800) {
                 func_8007298C();
                 Pause_Open_8007F5CC(1);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "pad.h"
 
 typedef struct Scratch {
     u8 pad0[0x10];
@@ -32,17 +33,10 @@ typedef struct Struct800E6990 {
     u8 unk38;
 } Struct800E6990;
 
-typedef struct Struct800E53E0 {
-    u8 pad0[0x158];
-    s32 unk158;
-    u8 pad15C[4];
-    s32 unk160;
-} Struct800E53E0;
-
 extern u8 D_800E69C8;
 extern s32 D_800B4E04;
 extern Struct800E6990 D_800E6990_cameraCtl;
-extern Struct800E53E0 D_800E53E0;
+extern Pad D_800E53E0;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern s16 func_80043420(s32 arg0, s32 arg1, s32 arg2);
@@ -70,7 +64,7 @@ void func_8004877C(Actor *arg0) {
         }
     }
 
-    if (((D_800E53E0.unk160 & D_800E53E0.unk158) & 1) && (Radar_CloseUpAvailable_8004690C() != 0)) {
+    if (((D_800E53E0.changed & D_800E53E0.held) & 1) && (Radar_CloseUpAvailable_8004690C() != 0)) {
         func_80048450();
         switch (D_800E6990_cameraCtl.unk38) {
         case 0:
