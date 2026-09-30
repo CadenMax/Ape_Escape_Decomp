@@ -1,62 +1,5 @@
 #include "ctx.h"
-
-typedef struct Chan {
-    u8 pad0[0xE8];
-    u16 unkE8;
-    u16 unkEA;
-    u16 unkEC;
-    u8 padEE[0x12];
-    u8 unk100;
-    u8 unk101;
-    u8 pad102[0x16];
-    u8 unk118;
-    u8 pad119[7];
-} Chan;
-
-typedef struct Voice {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 pad8[4];
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
-    u16 unk16;
-    u16 pad18;
-    u16 unk1A;
-    u16 unk1C;
-    u16 pad1E[7];
-    u16 unk2C;
-    u16 pad2E;
-    u16 unk30;
-    u16 unk32;
-    u16 pad34;
-    u16 unk36;
-    u16 unk38;
-    u16 unk3A;
-    u16 unk3C;
-    u16 pad3E;
-    u16 unk40;
-    u16 unk42;
-    u16 unk44;
-    u16 unk46;
-    u16 unk48;
-    u16 pad4A;
-    u16 unk4C;
-    u16 unk4E;
-    u16 unk50;
-    u16 unk52;
-    u16 unk54;
-    u16 unk56;
-    u16 unk58;
-    u16 unk5A;
-    u16 unk5C;
-    u16 unk5E;
-    u16 unk60;
-    u16 unk62;
-    u16 unk64;
-} Voice;
+#include "sound.h"
 
 typedef struct Out {
     s16 unk0;
@@ -65,16 +8,9 @@ typedef struct Out {
     u8 pad6[0xA];
 } Out;
 
-typedef struct Ctrl {
-    u8 pad0[0x32];
-    u16 unk32;
-    u8 pad34[0xA];
-    u16 unk3E;
-} Ctrl;
-
-extern Chan D_8016F3F8[];
-extern Voice D_8016E370[];
-extern Ctrl D_80170F00;
+extern SndSeq D_8016F3F8[];
+extern SndVoice D_8016E370[];
+extern SndCtl D_80170F00;
 extern Out *D_8016F3F4;
 extern u16 *D_8016F3E4;
 extern u8 *D_8016F3E8;
@@ -87,8 +23,8 @@ extern s16 func_80126E00(s16, s16);
 extern u8 func_801267AC(u8, u8, u8, u8);
 
 void func_80122B34(void) {
-    Chan *p;
-    Ctrl *c;
+    SndSeq *p;
+    SndCtl *c;
     u8 h;
     Out *tp;
     Out *tq;
@@ -114,55 +50,55 @@ void func_80122B34(void) {
     p = D_8016F3F8;
     c = &D_80170F00;
     for (i = 0; i < 0x18; i++) {
-        if (D_8016E370[i].unk0 != 1) {
+        if (D_8016E370[i].active != 1) {
             continue;
         }
-        p += D_8016E370[i].unk6;
-        if (D_8016E370[i].unk14 == 1 || D_8016E370[i].unk44 == 1 || p->unk100 == 1) {
-            fine = D_8016E370[i].unk36;
-            note = D_8016E370[i].unk2;
-            pan = D_8016E370[i].unk40;
-            vol = D_8016E370[i].unk38;
-            flag = D_8016E370[i].unk3A;
-            if (D_8016E370[i].unk14 == 1 || D_8016E370[i].unk44 == 1) {
+        p += D_8016E370[i].seq;
+        if (D_8016E370[i].vibOn == 1 || D_8016E370[i].portaOn == 1 || p->pitchScaleOn == 1) {
+            fine = D_8016E370[i].fine;
+            note = D_8016E370[i].note;
+            pan = D_8016E370[i].root;
+            vol = D_8016E370[i].bend;
+            flag = D_8016E370[i].bendRange;
+            if (D_8016E370[i].vibOn == 1 || D_8016E370[i].portaOn == 1) {
                 if (pan <= note) {
                     pan = 0x78 - (note - pan);
                 } else {
                     pan = pan - note + 0x78;
                 }
-                if (D_8016E370[i].unk14 != 0) {
-                    if (c->unk3E == 0x3C) {
-                        if (D_8016E370[i].unk3C & 0xF000) {
-                            h = (D_8016E370[i].unk3C >> 12) - 1; D_8016E370[i].unk3C = (D_8016E370[i].unk3C & 0xFFF) | (h << 12);
-                            D_8016E370[i].unk12 += D_8016E370[i].unk3C & 0xFFF;
+                if (D_8016E370[i].vibOn != 0) {
+                    if (c->rate == 0x3C) {
+                        if (D_8016E370[i].vibRate & 0xF000) {
+                            h = (D_8016E370[i].vibRate >> 12) - 1; D_8016E370[i].vibRate = (D_8016E370[i].vibRate & 0xFFF) | (h << 12);
+                            D_8016E370[i].vibPhase += D_8016E370[i].vibRate & 0xFFF;
                         } else {
-                            D_8016E370[i].unk3C |= 0x6000;
+                            D_8016E370[i].vibRate |= 0x6000;
                         }
                     } else {
-                        D_8016E370[i].unk12 += D_8016E370[i].unk3C & 0xFFF;
+                        D_8016E370[i].vibPhase += D_8016E370[i].vibRate & 0xFFF;
                     }
-                    if (D_8016E370[i].unk12 >= 0xF0) {
-                        D_8016E370[i].unk12 = (D_8016E370[i].unk3C & 0xFFF) >> 1;
+                    if (D_8016E370[i].vibPhase >= 0xF0) {
+                        D_8016E370[i].vibPhase = (D_8016E370[i].vibRate & 0xFFF) >> 1;
                     }
-                    note = D_8016E370[i].unk4E;
-                    t = D_8016F3E8[D_8016F3E4[D_8016E370[i].unk10 + 1] + (D_8016E370[i].unk12 >> 2)];
+                    note = D_8016E370[i].pitchNote;
+                    t = D_8016F3E8[D_8016F3E4[D_8016E370[i].vibWave + 1] + (D_8016E370[i].vibPhase >> 2)];
                     if (D_8016E370[i].unk1C == 0) {
-                        if (D_8016E370[i].unk38 >= 0x40) {
-                            q = (D_8016E370[i].unk38 - 0x40) * D_8016E370[i].unk3A / 64; note += q; fa = (D_8016E370[i].unk38 - 0x40) * D_8016E370[i].unk3A / 4; fb = q << 4;
+                        if (D_8016E370[i].bend >= 0x40) {
+                            q = (D_8016E370[i].bend - 0x40) * D_8016E370[i].bendRange / 64; note += q; fa = (D_8016E370[i].bend - 0x40) * D_8016E370[i].bendRange / 4; fb = q << 4;
                         } else {
-w = (0x40 - D_8016E370[i].unk38) * D_8016E370[i].unk3A / 64; note -= w; fb = (0x40 - D_8016E370[i].unk38) * D_8016E370[i].unk3A / 4; fa = w << 4;
+w = (0x40 - D_8016E370[i].bend) * D_8016E370[i].bendRange / 64; note -= w; fb = (0x40 - D_8016E370[i].bend) * D_8016E370[i].bendRange / 4; fa = w << 4;
                         }
 fine += fa - fb;
                         flag = 1;
                     }
-                    vol = (t * D_8016E370[i].unk16) / 255 - (((D_8016E370[i].unk16 + 1) >> 1) - 0x40);
+                    vol = (t * D_8016E370[i].vibDepth) / 255 - (((D_8016E370[i].vibDepth + 1) >> 1) - 0x40);
                 }
-                if (D_8016E370[i].unk44 != 0 && D_8016E370[i].unk62 != 0) {
-                    D_8016E370[i].unk62--;
-                    if (D_8016E370[i].unk60 & 0x80) {
-note = D_8016E370[i].unk4E - ((D_8016E370[i].unk64 - D_8016E370[i].unk62) * (0x100 - D_8016E370[i].unk60) / 10) / D_8016E370[i].unk64; fine -= ((D_8016E370[i].unk64 - D_8016E370[i].unk62) * (u8)-(u8)D_8016E370[i].unk60 * 192) / (D_8016E370[i].unk64 * 120) % 16;
+                if (D_8016E370[i].portaOn != 0 && D_8016E370[i].portaLeft != 0) {
+                    D_8016E370[i].portaLeft--;
+                    if (D_8016E370[i].portaAmount & 0x80) {
+note = D_8016E370[i].pitchNote - ((D_8016E370[i].portaLen - D_8016E370[i].portaLeft) * (0x100 - D_8016E370[i].portaAmount) / 10) / D_8016E370[i].portaLen; fine -= ((D_8016E370[i].portaLen - D_8016E370[i].portaLeft) * (u8)-(u8)D_8016E370[i].portaAmount * 192) / (D_8016E370[i].portaLen * 120) % 16;
                     } else {
-note = D_8016E370[i].unk4E + ((D_8016E370[i].unk64 - D_8016E370[i].unk62) * D_8016E370[i].unk60 / 10) / D_8016E370[i].unk64; fine += ((D_8016E370[i].unk64 - D_8016E370[i].unk62) * D_8016E370[i].unk60 * 192) / (D_8016E370[i].unk64 * 120) % 16;
+note = D_8016E370[i].pitchNote + ((D_8016E370[i].portaLen - D_8016E370[i].portaLeft) * D_8016E370[i].portaAmount / 10) / D_8016E370[i].portaLen; fine += ((D_8016E370[i].portaLen - D_8016E370[i].portaLeft) * D_8016E370[i].portaAmount * 192) / (D_8016E370[i].portaLen * 120) % 16;
                     }
                     if (note < 0xD) {
                         note = 0xC;
@@ -170,15 +106,15 @@ note = D_8016E370[i].unk4E + ((D_8016E370[i].unk64 - D_8016E370[i].unk62) * D_80
                     if (note > 0xF2) {
                         note = 0xF3;
                     }
-                    p->unk118 = note;
-                    if (D_8016E370[i].unk62 == 0) {
-                        D_8016E370[i].unk4E = note;
-                        D_8016E370[i].unk44 = 0;
+                    p->portaNote = note;
+                    if (D_8016E370[i].portaLeft == 0) {
+                        D_8016E370[i].pitchNote = note;
+                        D_8016E370[i].portaOn = 0;
                     }
                 }
             }
-            if (D_8016E370[i].unk42 == 1 || p->unk100 == 1) {
-                scale = p->unkE8;
+            if (D_8016E370[i].useScale == 1 || p->pitchScaleOn == 1) {
+                scale = p->pitchScale;
             } else {
                 scale = 0x1000;
             }
@@ -186,46 +122,46 @@ note = D_8016E370[i].unk4E + ((D_8016E370[i].unk64 - D_8016E370[i].unk62) * D_80
             tp = D_8016F3F4 + i;
             tp->unk4 = res;
         }
-        if (D_8016E370[i].unk46 == 1 || D_8016E370[i].unk48 == 1 || p->unk101 == 1) {
-            if (D_8016E370[i].unk46 != 0) {
-                if (D_8016E370[i].unk50 == D_8016E370[i].unk52) {
-                    D_8016E370[i].unk46 = 0;
-                } else if (D_8016E370[i].unk54 != 0) {
-                    D_8016E370[i].unk2C = func_801267AC(D_8016E370[i].unk50, D_8016E370[i].unk52, D_8016E370[i].unk56, D_8016E370[i].unk54);
-                    D_8016E370[i].unk54--;
+        if (D_8016E370[i].volSlideOn == 1 || D_8016E370[i].panSlideOn == 1 || p->volScaleOn == 1) {
+            if (D_8016E370[i].volSlideOn != 0) {
+                if (D_8016E370[i].volSlideTarget == D_8016E370[i].volSlideFrom) {
+                    D_8016E370[i].volSlideOn = 0;
+                } else if (D_8016E370[i].volSlideLeft != 0) {
+                    D_8016E370[i].volVel = func_801267AC(D_8016E370[i].volSlideTarget, D_8016E370[i].volSlideFrom, D_8016E370[i].volSlideLen, D_8016E370[i].volSlideLeft);
+                    D_8016E370[i].volSlideLeft--;
                 } else {
-                    D_8016E370[i].unk2C = D_8016E370[i].unk50;
-                    D_8016E370[i].unk46 = 0;
+                    D_8016E370[i].volVel = D_8016E370[i].volSlideTarget;
+                    D_8016E370[i].volSlideOn = 0;
                 }
             }
-            if (D_8016E370[i].unk48 != 0) {
-                if (D_8016E370[i].unk58 == D_8016E370[i].unk5A) {
-                    D_8016E370[i].unk48 = 0;
+            if (D_8016E370[i].panSlideOn != 0) {
+                if (D_8016E370[i].panSlideTarget == D_8016E370[i].panSlideFrom) {
+                    D_8016E370[i].panSlideOn = 0;
                 } else {
-                    if (D_8016E370[i].unk5C != 0) {
-                        D_8016E370[i].unk4C = func_801267AC(D_8016E370[i].unk58, D_8016E370[i].unk5A, D_8016E370[i].unk5E, D_8016E370[i].unk5C);
-                        D_8016E370[i].unk5C--;
+                    if (D_8016E370[i].panSlideLeft != 0) {
+                        D_8016E370[i].pan = func_801267AC(D_8016E370[i].panSlideTarget, D_8016E370[i].panSlideFrom, D_8016E370[i].panSlideLen, D_8016E370[i].panSlideLeft);
+                        D_8016E370[i].panSlideLeft--;
                     } else {
-                        D_8016E370[i].unk4C = D_8016E370[i].unk58;
-                        D_8016E370[i].unk48 = 0;
+                        D_8016E370[i].pan = D_8016E370[i].panSlideTarget;
+                        D_8016E370[i].panSlideOn = 0;
                     }
-                    D_8016E370[i].unk30 = D_801358CC[D_8016E370[i].unk4C >> 2][0];
-                    D_8016E370[i].unk32 = D_801358CC[D_8016E370[i].unk4C >> 2][1];
+                    D_8016E370[i].panL = D_801358CC[D_8016E370[i].pan >> 2][0];
+                    D_8016E370[i].panR = D_801358CC[D_8016E370[i].pan >> 2][1];
                 }
             }
             l = func_80126704(i, 0);
             r = func_80126704(i, 1);
-            if (D_8016E370[i].unk42 == 1 || p->unk101 == 1) {
-                l = func_80126E88(l, p->unkEA);
-                r = func_80126E88(r, p->unkEC);
+            if (D_8016E370[i].useScale == 1 || p->volScaleOn == 1) {
+                l = func_80126E88(l, p->volScaleL);
+                r = func_80126E88(r, p->volScaleR);
             }
-            if (c->unk32 != 0) {
+            if (c->mono != 0) {
                 l = r = func_80126E00(l, r);
             }
             tq = D_8016F3F4 + i;
             tq->unk0 = l;
             tq->unk2 = r;
         }
-        p -= D_8016E370[i].unk6;
+        p -= D_8016E370[i].seq;
     }
 }

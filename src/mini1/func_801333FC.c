@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct Struct8017E4C0 {
     s32 unk0;
@@ -6,25 +7,18 @@ typedef struct Struct8017E4C0 {
     s32 unk8;
 } Struct8017E4C0;
 
-typedef struct Struct8017DB30 {
-    u16 unk0;
-    u8 pad2[0x20];
-    u16 unk22;
-    u8 pad24[0x42];
-} Struct8017DB30;
-
 extern Struct8017E4C0 D_8017E4C0[];
-extern Struct8017DB30 D_8017DB30[];
+extern SndVoice D_8017DB30[];
 
 s32 func_801333FC(s16 arg0) {
-    Struct8017DB30 *q;
+    SndVoice *q;
     s16 i;
 
     if ((arg0 & 0xFF80) == 0) {
         if (D_8017E4C0[arg0].unk0 == 1) {
             for (i = 0; i < 0x18; i++) {
                 q = &D_8017DB30[i];
-                if (q->unk0 == 1 && q->unk22 == arg0) {
+                if (q->active == 1 && q->bank == arg0) {
                     return -1;
                 }
             }

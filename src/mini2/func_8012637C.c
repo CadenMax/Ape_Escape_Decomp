@@ -1,20 +1,13 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct {
     u8 pad0[0x1AA];
     u16 unk1AA;
 } SpuRegs;
 
-typedef struct SndCtrl {
-    u8 pad0[0x1C];
-    u16 unk1C;
-    u8 pad1E[0x34 - 0x1E];
-    u8 unk34;
-    u8 unk35;
-} SndCtrl;
-
 extern SpuRegs *D_8016F3F4;
-extern SndCtrl D_80170F00;
+extern SndCtl D_80170F00;
 extern u32 D_8016F300[][3];
 extern void (*D_80170EF8)(void);
 extern void func_80120C58(s32, void *);
@@ -25,22 +18,22 @@ void func_8012637C(void *arg0) {
 }
 
 void func_801263A0(void) {
-    SndCtrl *ctrl;
+    SndCtl *ctrl;
     u8 i;
     u8 j;
 
     D_8016F3F4->unk1AA &= 0xFFCF;
     ctrl = &D_80170F00;
-    ctrl->unk1C = 0;
+    ctrl->dmaBusy = 0;
 loop:
-    if (ctrl->unk35 != 0) {
+    if (ctrl->dmaQueued != 0) {
         if ((D_8016F300[0][1] & 0x7FFFFFFF) == 0) {
-            for (i = 0; i < ctrl->unk35 - 1; i++) {
+            for (i = 0; i < ctrl->dmaQueued - 1; i++) {
                 for (j = 0; j < 3; j++) {
                     D_8016F300[i][j] = D_8016F300[i + 1][j];
                 }
             }
-            ctrl->unk35--;
+            ctrl->dmaQueued--;
             goto loop;
         }
         if ((s32)D_8016F300[0][1] < 0) {
@@ -48,15 +41,15 @@ loop:
         } else {
             func_80126ED8(0, D_8016F300[0][0], D_8016F300[0][1], D_8016F300[0][2]);
         }
-        for (i = 0; i < ctrl->unk35 - 1; i++) {
+        for (i = 0; i < ctrl->dmaQueued - 1; i++) {
             for (j = 0; j < 3; j++) {
                 D_8016F300[i][j] = D_8016F300[i + 1][j];
             }
         }
-        ctrl->unk35--;
+        ctrl->dmaQueued--;
         return;
     }
-    if (ctrl->unk34 != 0) {
+    if (ctrl->dmaCallbackOn != 0) {
         D_80170EF8();
     }
 }

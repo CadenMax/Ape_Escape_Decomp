@@ -1,51 +1,5 @@
 #include "ctx.h"
-
-typedef struct Chan {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 pad3[9];
-    s32 unkC;
-    u8 pad10[0x15];
-    u8 unk25;
-    u8 pad26;
-    u8 unk27;
-    s32 unk28;
-    u8 pad2C[7];
-    u8 unk33;
-    u8 pad34;
-    u8 unk35;
-    u8 pad36[0xDA - 0x36];
-    u16 unkDA;
-    u16 unkDC;
-    u16 unkDE;
-    u16 unkE0;
-    u8 unkE2;
-    u8 padE3[0x104 - 0xE3];
-    u16 unk104;
-    u8 pad106[0x114 - 0x106];
-    s32 unk114;
-    u8 pad118[8];
-} Chan;
-
-typedef struct SndCtrl {
-    u8 pad0;
-    u8 unk1;
-    u8 pad2[2];
-    u8 unk4;
-    u8 pad5[0xB];
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
-    u16 unk16;
-    u8 pad18[0x32 - 0x18];
-    u16 unk32;
-    u8 pad34[2];
-    u16 unk36;
-    u16 unk38;
-    u16 unk3A;
-    u16 unk3C;
-} SndCtrl;
+#include "sound.h"
 
 typedef struct SpuRegs {
     u8 pad0[0x188];
@@ -65,8 +19,8 @@ typedef struct Prog {
     u8 unk4;
 } Prog;
 
-extern Chan D_8016F3F8[];
-extern SndCtrl D_80170F00;
+extern SndSeq D_8016F3F8[];
+extern SndCtl D_80170F00;
 extern SpuRegs *D_8016F3F4;
 extern u8 *D_8016F3D4;
 extern Prog *D_80170F4C;
@@ -100,145 +54,145 @@ extern void func_80122B34(void);
 extern void func_80126B28(void);
 
 void func_80121778(void) {
-    Chan *p;
-    SndCtrl *c;
+    SndSeq *p;
+    SndCtl *c;
 
     p = D_8016F3F8;
     c = &D_80170F00;
     func_80127004(1);
     func_8012612C();
-    for (c->unk1 = 0; c->unk1 < 0x18; c->unk1++, p++) {
-        if (p->unk25 == 1 || p->unk27 == 1) {
-            func_801234BC(c->unk1);
-            while (p->unk114 == 0) {
-                func_8012605C(c->unk1);
-                if (func_80123564(c->unk1) == 0) {
-                    p->unkC += 3;
-                    c->unk4 = 0;
+    for (c->curSeq = 0; c->curSeq < 0x18; c->curSeq++, p++) {
+        if (p->playing == 1 || p->sePlaying == 1) {
+            func_801234BC(c->curSeq);
+            while (p->wait == 0) {
+                func_8012605C(c->curSeq);
+                if (func_80123564(c->curSeq) == 0) {
+                    p->pos += 3;
+                    c->eventOk = 0;
                 } else {
-                    c->unk4 = 1;
-                    switch (p->unk0 & 0xF0) {
+                    c->eventOk = 1;
+                    switch (p->status & 0xF0) {
                     case 0xF0:
-                        switch (p->unk2) {
+                        switch (p->data1) {
                         case 0x2F:
-                            func_80124760(c->unk1);
+                            func_80124760(c->curSeq);
                             goto out;
                         case 0x51:
-                            func_80124838(c->unk1);
+                            func_80124838(c->curSeq);
                             break;
                         }
                         break;
                     case 0xC0:
-                        func_80124884(c->unk1);
+                        func_80124884(c->curSeq);
                         break;
                     case 0xB0:
-                        switch (p->unk2) {
+                        switch (p->data1) {
                         case 1:
-                            func_801248FC(c->unk1);
+                            func_801248FC(c->curSeq);
                             break;
                         case 2:
-                            func_80124ADC(c->unk1);
+                            func_80124ADC(c->curSeq);
                             break;
                         case 6:
-                            func_80125798(c->unk1);
+                            func_80125798(c->curSeq);
                             break;
                         case 7:
-                            func_80124EC8(c->unk1);
+                            func_80124EC8(c->curSeq);
                             break;
                         case 10:
-                            if (c->unk32 != 0) {
-                                if (p->unk25 != 0) {
-                                    D_80170F4C->unk4 = D_8016F3D4[p->unkC + 2];
-                                    p->unkC += 3;
+                            if (c->mono != 0) {
+                                if (p->playing != 0) {
+                                    D_80170F4C->unk4 = D_8016F3D4[p->pos + 2];
+                                    p->pos += 3;
                                 } else {
-                                    p->unkC += 6;
+                                    p->pos += 6;
                                 }
                             } else {
-                                func_80125214(c->unk1);
+                                func_80125214(c->curSeq);
                             }
                             break;
                         case 64:
-                            func_80125544(c->unk1);
+                            func_80125544(c->curSeq);
                             break;
                         case 65:
-                            func_80124D14(c->unk1);
+                            func_80124D14(c->curSeq);
                             break;
                         case 96:
-                            func_801256B8(c->unk1);
-                            func_80125E54(c->unk1);
+                            func_801256B8(c->curSeq);
+                            func_80125E54(c->curSeq);
                             goto out;
                         case 98:
-                            func_80125B4C(c->unk1);
+                            func_80125B4C(c->curSeq);
                             break;
                         case 99:
-                            func_80125BD0(c->unk1);
+                            func_80125BD0(c->curSeq);
                             break;
                         }
                         break;
                     case 0xE0:
-                        func_80125CE8(c->unk1);
+                        func_80125CE8(c->curSeq);
                         break;
                     case 0x80:
-                        func_80123F90(c->unk1);
+                        func_80123F90(c->curSeq);
                         break;
                     case 0xA0:
-                        func_80121CE4(c->unk1);
+                        func_80121CE4(c->curSeq);
                         break;
                     case 0x90:
-                        func_80122464(c->unk1);
+                        func_80122464(c->curSeq);
                         break;
                     }
                 }
-                func_80125E54(c->unk1);
+                func_80125E54(c->curSeq);
             }
         out:
-            if (c->unk4 != 0) {
-                c->unk36 |= p->unkDA;
-                c->unk38 |= p->unkDC;
-                c->unk3A |= p->unkDE;
-                c->unk3C |= p->unkE0;
-                p->unkDC = 0;
-                p->unkDA = 0;
-                p->unkE0 = 0;
-                p->unkDE = 0;
-                c->unk4 = 0;
+            if (c->eventOk != 0) {
+                c->keyOnLo |= p->keyOnLo;
+                c->keyOnHi |= p->keyOnHi;
+                c->keyOffLo |= p->keyOffLo;
+                c->keyOffHi |= p->keyOffHi;
+                p->keyOnHi = 0;
+                p->keyOnLo = 0;
+                p->keyOffHi = 0;
+                p->keyOffLo = 0;
+                c->eventOk = 0;
             }
-            if ((p->unk104 != 0 || p->unk27 == 1) && p->unk114 != 0) {
-                p->unk114--;
+            if ((p->tempo != 0 || p->sePlaying == 1) && p->wait != 0) {
+                p->wait--;
             }
-            if (p->unk33 != 0) {
-                p->unk0 = p->unk35;
-                p->unk1 = p->unk35;
-                p->unkC = p->unk28;
-                p->unk33 = 0;
-                if (p->unkE2 != 0) {
-                    p->unk27 = 1;
-                    p->unkE2 = 0;
+            if (p->loopJump != 0) {
+                p->status = p->loopStatus;
+                p->runStatus = p->loopStatus;
+                p->pos = p->loopPos;
+                p->loopJump = 0;
+                if (p->seLoop != 0) {
+                    p->sePlaying = 1;
+                    p->seLoop = 0;
                 } else {
-                    p->unk25 = 1;
-                    p->unk114 = 0;
+                    p->playing = 1;
+                    p->wait = 0;
                 }
             }
         }
-        func_80126808(c->unk1);
+        func_80126808(c->curSeq);
     }
-    D_8016F3F4->unk194 = c->unk14;
-    D_8016F3F4->unk196 = c->unk16;
-    D_8016F3F4->unk198 = c->unk10;
-    D_8016F3F4->unk19A = c->unk12;
-    if (c->unk3A + c->unk3C != 0) {
-        D_8016F3F4->unk18C = c->unk3A;
-        D_8016F3F4->unk18E = c->unk3C;
+    D_8016F3F4->unk194 = c->noiseOnLo;
+    D_8016F3F4->unk196 = c->noiseOnHi;
+    D_8016F3F4->unk198 = c->reverbOnLo;
+    D_8016F3F4->unk19A = c->reverbOnHi;
+    if (c->keyOffLo + c->keyOffHi != 0) {
+        D_8016F3F4->unk18C = c->keyOffLo;
+        D_8016F3F4->unk18E = c->keyOffHi;
         func_80123490(2);
     }
-    if (c->unk36 + c->unk38 != 0) {
-        D_8016F3F4->unk188 = c->unk36;
-        D_8016F3F4->unk18A = c->unk38;
+    if (c->keyOnLo + c->keyOnHi != 0) {
+        D_8016F3F4->unk188 = c->keyOnLo;
+        D_8016F3F4->unk18A = c->keyOnHi;
     }
-    c->unk38 = 0;
-    c->unk36 = 0;
-    c->unk3C = 0;
-    c->unk3A = 0;
+    c->keyOnHi = 0;
+    c->keyOnLo = 0;
+    c->keyOffHi = 0;
+    c->keyOffLo = 0;
     func_80122B34();
     func_80126B28();
     func_80127004(0);

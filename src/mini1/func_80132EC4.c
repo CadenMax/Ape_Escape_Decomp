@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct UnkStruct8017EBB4 {
     u8 pad0[0x180];
@@ -11,13 +12,8 @@ typedef struct UnkStruct8017EBB4 {
     s16 unk1AC;
 } UnkStruct8017EBB4;
 
-typedef struct UnkStruct801806C0 {
-    u8 pad0[0x18];
-    s32 unk18;
-} UnkStruct801806C0;
-
 extern UnkStruct8017EBB4 *D_8017EBB4;
-extern UnkStruct801806C0 D_801806C0;
+extern SndCtl D_801806C0;
 extern s16 D_8017DB30[24][51];
 extern s32 D_8017E4C0[127][3];
 
@@ -28,7 +24,7 @@ extern void func_80134E14(s32 arg0);
 void func_80132EC4(void) {
     s16 i;
     s16 j;
-    UnkStruct801806C0 *p;
+    SndCtl *p;
     UnkStruct8017EBB4 *q;
 
     p = &D_801806C0;
@@ -39,7 +35,7 @@ void func_80132EC4(void) {
     q->unk1AA = 0;
     q->unk1AC = 0;
     func_80129058();
-    func_80134E14(p->unk18);
+    func_80134E14(p->spuEvent);
     func_80129068();
 
     for (j = 0; j < 24; j++) {

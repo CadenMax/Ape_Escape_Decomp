@@ -1,43 +1,13 @@
 #include "ctx.h"
+#include "sound.h"
 
-typedef struct StructA {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    u8 padE[0xC];
-    u16 unk1A;
-    u8 pad1C[6];
-    u16 unk22;
-    u8 pad24[0x1A];
-    u16 unk3E;
-    u8 pad40[0x26];
-} StructA;
-
-typedef struct StructB {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u8 pad6[6];
-    s32 unkC;
-    u8 pad10[0x10];
-    u8 unk20;
-    u8 pad21[0xFF];
-} StructB;
-
-extern StructA D_8016E370[];
-extern StructB D_8016F3F8[];
+extern SndVoice D_8016E370[];
+extern SndSeq D_8016F3F8[];
 extern void func_8012418C(s32, s32);
 
 u8 func_80123DD8(u8 arg0) {
-    StructB *b;
-    StructA *a;
+    SndSeq *b;
+    SndVoice *a;
     u32 mask;
     u32 mask2;
     u8 i;
@@ -49,8 +19,8 @@ u8 func_80123DD8(u8 arg0) {
 
     for (i = 0; i < 0x18; i++) {
         a = &D_8016E370[i];
-        if (a->unk0 == 1 && a->unk1A == 1 && a->unk22 == b->unk20 && a->unk3E == b->unk5 && a->unk2 == b->unk2 && a->unkC == 1) {
-            if (a->unk6 == arg0) {
+        if (a->active == 1 && a->isSE == 1 && a->bank == b->bank && a->tag == b->data3 && a->note == b->data1 && a->sustain == 1) {
+            if (a->seq == arg0) {
                 mask |= 1 << i;
             } else {
                 mask2 |= 1 << i;
@@ -66,10 +36,10 @@ u8 func_80123DD8(u8 arg0) {
     for (; i < 0x18; i++) {
         if (mask & (1 << i)) {
             func_8012418C(arg0, i);
-            D_8016E370[i].unk8 = 1;
+            D_8016E370[i].released = 1;
         }
     }
 
-    b->unkC += 4;
+    b->pos += 4;
     return i;
 }

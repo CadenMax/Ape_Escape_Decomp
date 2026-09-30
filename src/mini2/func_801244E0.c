@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct {
     u8 pad0[0x14];
@@ -14,22 +15,15 @@ typedef struct {
     s32 unk8;
 } Ent;
 
-typedef struct {
-    u8 pad0[3];
-    u8 unk3;
-    s32 pad4;
-    Hdr *unk8;
-} State;
-
 extern Ent D_8016ED00[];
-extern State D_80170F00;
+extern SndCtl D_80170F00;
 extern Hdr *D_8016F3F0;
 extern u16 *D_8016F3EC;
 extern u8 *D_8016F3D8;
 extern u8 *D_8016F3E0;
 
 s32 func_801244E0(u8 id, u8 prog, u8 key) {
-    State *s;
+    SndCtl *s;
     Hdr *h;
     u16 *t;
     s32 off;
@@ -37,11 +31,11 @@ s32 func_801244E0(u8 id, u8 prog, u8 key) {
 
     s = &D_80170F00;
     h = D_8016ED00[id].unk4;
-    s->unk8 = h;
+    s->bank = (u8 *)h;
     D_8016F3F0 = h;
     off = h->unk20;
     D_8016F3EC = t = (u16 *)((u8 *)h + h->unk1C);
-    if (off != -1 && !(id & 0x80) && s->unk3 != 0 && D_8016ED00[id].unk0 == 1 && t[0] >= prog) {
+    if (off != -1 && !(id & 0x80) && s->seVoiceMax != 0 && D_8016ED00[id].unk0 == 1 && t[0] >= prog) {
         u32 sh = 1;
         u32 hf;
         if (t[prog + 1] != 0xFFFF && t[t[prog + 1] >> sh] >= key) {

@@ -1,17 +1,11 @@
 #include "ctx.h"
+#include "sound.h"
 
-typedef struct Unk80170F00 {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-} Unk80170F00;
-
-extern u16 D_8016E370[][0x33];
-extern Unk80170F00 D_80170F00;
+extern SndVoice D_8016E370[];
+extern SndCtl D_80170F00;
 
 s16 func_80127C44(s16 arg0) {
-    Unk80170F00 *p;
+    SndCtl *p;
     u8 count;
     u8 i;
     s16 ret;
@@ -23,14 +17,14 @@ s16 func_80127C44(s16 arg0) {
         goto fail;
     }
     for (i = 0; i < 0x18; i++) {
-        if (D_8016E370[i][0xD] != 0) {
+        if (D_8016E370[i].isSE != 0) {
             count++;
         }
     }
     if (count > ret) {
         goto fail;
     }
-    p->unk3 = ret;
+    p->seVoiceMax = ret;
     ret = 0;
     goto end;
 fail:

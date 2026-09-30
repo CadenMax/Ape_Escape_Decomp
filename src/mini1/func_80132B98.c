@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct {
     s16 unk0;
@@ -24,22 +25,10 @@ typedef struct {
 } SpuRegs;
 
 typedef struct {
-    u8 unk0;
-    u8 pad1[2];
-    u8 unk3;
-    u8 pad2[9];
-    u8 unkD;
-    u8 pad3[10];
-    void *unk18;
-    u8 pad4[0x22];
-    s16 unk3E;
-} Struct1806C0;
-
-typedef struct {
     u8 unk0[16];
 } Struct101134;
 
-extern Struct1806C0 D_801806C0;
+extern SndCtl D_801806C0;
 extern Struct101134 D_80101134;
 extern SpuRegs *D_8017EBB4;
 extern void *D_8017EB80;
@@ -60,7 +49,7 @@ extern void func_80133004(void *arg0, s32 arg1, s32 arg2);
 extern s16 func_801331F8(void);
 
 void func_80132B98(void) {
-    Struct1806C0 *ctl;
+    SndCtl *ctl;
     Struct101134 sp10;
     u16 *p;
     void *tmp;
@@ -85,15 +74,15 @@ void func_80132B98(void) {
     func_80129058();
     func_80131E9C((void *)((u8 *)func_80131E9C + 0x24));
     tmp = func_80134E04(0xF0000009, 0x20, 0x2000, 0);
-    ctl->unk18 = tmp;
+    ctl->spuEvent = tmp;
     func_80134E24(tmp);
     func_80129068();
 
     *D_8017EB8C |= 0xB0000;
-    ctl->unk3 = 8;
-    ctl->unk0 = 0;
-    ctl->unkD = 0;
-    ctl->unk3E = 0x3C;
+    ctl->seVoiceMax = 8;
+    ctl->voices = 0;
+    ctl->seVoices = 0;
+    ctl->rate = 0x3C;
     D_8017EBB4->unk1AA = 0xC000;
     func_8012EFB0(2);
 

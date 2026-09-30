@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct Hdr {
     u8 pad0[0x20];
@@ -19,25 +20,6 @@ typedef struct Prog {
     u8 padF;
 } Prog;
 
-typedef struct StructE {
-    u16 unk00;
-    u8 pad02[0x1A - 0x02];
-    u16 unk1A;
-    u8 pad1C[0x22 - 0x1C];
-    u16 unk22;
-    u8 pad24[0x66 - 0x24];
-} StructE;
-
-typedef struct SndCtrl {
-    u8 pad0[0x26];
-    u8 unk26;
-    u8 unk27;
-    s16 unk28;
-    s16 unk2A;
-    u16 unk2C;
-    u16 unk2E;
-} SndCtrl;
-
 typedef struct SpuRegs {
     u8 pad0[0x1AA];
     u16 unk1AA;
@@ -54,8 +36,8 @@ extern E1240 D_8016ED00[];
 extern Hdr *D_8016F3F0;
 extern u8 *D_80170F48;
 extern Prog *D_80170F4C;
-extern StructE D_8016E370[];
-extern SndCtrl D_80170F00;
+extern SndVoice D_8016E370[];
+extern SndCtl D_80170F00;
 extern SpuRegs *D_8016F3F4;
 extern u16 D_80170F32;
 extern void func_801265A0(u8);
@@ -97,8 +79,8 @@ s16 func_80128300(s16 id, s16 vol) {
         D_80170F4C++;
     }
     for (i = 0; i < 0x18; i++) {
-        t = D_8016E370[i].unk00;
-        if (t == 1 && D_8016E370[i].unk1A == t && D_8016E370[i].unk22 == id) {
+        t = D_8016E370[i].active;
+        if (t == 1 && D_8016E370[i].isSE == t && D_8016E370[i].bank == id) {
             func_801265A0(i);
         }
     }
@@ -110,19 +92,19 @@ end:
 }
 
 s16 func_801284A4(s16 a, s16 b) {
-    SndCtrl *ctrl = &D_80170F00;
+    SndCtl *ctrl = &D_80170F00;
     s16 ret;
 
     if (a >= 0x100) {
         goto fail;
     }
     ret = -1;
-    if (b < 0x80 && ctrl->unk27 == 0) {
+    if (b < 0x80 && ctrl->fadeOut == 0) {
         func_80128098(0, 0);
         ret = 0;
-        ctrl->unk26 = 1;
-        ctrl->unk28 = a;
-        ctrl->unk2A = b;
+        ctrl->fadeIn = 1;
+        ctrl->fadeLen = a;
+        ctrl->fadeInVol = b;
     }
     goto end;
 fail:
@@ -132,15 +114,15 @@ end:
 }
 
 s16 func_80128544(s16 a) {
-    SndCtrl *ctrl = &D_80170F00;
+    SndCtl *ctrl = &D_80170F00;
     s16 ret;
 
     ret = -1;
-    if (a < 0x100 && ctrl->unk26 == 0) {
-        ctrl->unk27 = 1;
-        ctrl->unk28 = a;
-        ctrl->unk2C = D_8016F3F4->unk1B8 >> 8;
-        ctrl->unk2E = D_8016F3F4->unk1BA >> 8;
+    if (a < 0x100 && ctrl->fadeIn == 0) {
+        ctrl->fadeOut = 1;
+        ctrl->fadeLen = a;
+        ctrl->fadeOutL = D_8016F3F4->unk1B8 >> 8;
+        ctrl->fadeOutR = D_8016F3F4->unk1BA >> 8;
         ret = 0;
     }
     return ret;

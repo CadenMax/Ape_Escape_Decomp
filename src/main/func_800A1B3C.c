@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct SndCtrl {
-    u8 pad0[0x1C];
-    u16 unk1C;
-    u8 pad1E[0x35 - 0x1E];
-    u8 unk35;
-} SndCtrl;
+#include "sound.h"
 
 typedef struct Xfer {
     u32 addr;
@@ -26,13 +20,13 @@ typedef struct E1240 {
     u32 unk8;
 } E1240;
 
-extern SndCtrl D_800F7680;
+extern SndCtl D_800F7680;
 extern Xfer D_800E1840[];
 extern E1240 D_800E1240[];
 extern s16 func_800A132C(u8, u32, u32, u32);
 
 s16 func_800A1B3C(u32 src, Bank *hdr, u32 spu) {
-    SndCtrl *ctrl = &D_800F7680;
+    SndCtl *ctrl = &D_800F7680;
     u32 size;
     u16 i;
     s16 ret;
@@ -53,19 +47,19 @@ s16 func_800A1B3C(u32 src, Bank *hdr, u32 spu) {
     if (hdr->unkC != 0x64685353) {
         goto fail;
     }
-    if (ctrl->unk1C != 0) {
-        if (++ctrl->unk35 <= 0x20) {
-            D_800E1840[ctrl->unk35 - 1].addr = src;
-            D_800E1840[ctrl->unk35 - 1].size = size;
-            D_800E1840[ctrl->unk35 - 1].spu = spu;
+    if (ctrl->dmaBusy != 0) {
+        if (++ctrl->dmaQueued <= 0x20) {
+            D_800E1840[ctrl->dmaQueued - 1].addr = src;
+            D_800E1840[ctrl->dmaQueued - 1].size = size;
+            D_800E1840[ctrl->dmaQueued - 1].spu = spu;
         } else {
-            ctrl->unk35--;
+            ctrl->dmaQueued--;
             goto fail;
         }
     } else if (size != 0) {
         func_800A132C(0, src, size, spu);
     } else {
-        ctrl->unk1C = 0;
+        ctrl->dmaBusy = 0;
     }
     for (i = 0; i < 0x7F; i++) {
         if (D_800E1240[i].unk0 == 0) {

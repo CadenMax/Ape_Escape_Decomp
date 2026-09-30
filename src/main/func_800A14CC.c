@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct {
     u16 unk0;
@@ -32,18 +33,6 @@ typedef struct {
     s16 unk64;
 } Chan;
 
-typedef struct {
-    u8 unk0;
-    u8 pad1[2];
-    u8 unk3;
-    u8 pad4[9];
-    u8 unkD;
-    u8 padE[0xA];
-    void *unk18;
-    u8 pad1C[0x22];
-    s16 unk3E;
-} SndCtrl;
-
 extern Buf16 D_800A6B80;
 extern SpuRegs *D_800E1934;
 extern volatile u32 *D_800E1900;
@@ -53,7 +42,7 @@ extern volatile u32 *D_800E190C;
 extern volatile u32 *D_800E1910;
 extern Chan D_800E08B0[];
 extern s32 D_800E1240[0x7F][3];
-extern SndCtrl D_800F7680;
+extern SndCtl D_800F7680;
 
 extern void func_800A1910(void *, s32, s32);
 extern s16 func_800A1B04(void);
@@ -65,7 +54,7 @@ extern void func_8002F5E0(void *);
 extern void func_8002F250(void);
 
 void func_800A14CC(void) {
-    SndCtrl *ctrl = &D_800F7680;
+    SndCtl *ctrl = &D_800F7680;
     volatile u16 *spu = (volatile u16 *)0x1F801C00;
     Buf16 buf = D_800A6B80;
     u16 i;
@@ -84,14 +73,14 @@ void func_800A14CC(void) {
     D_800E1934->unk1AC = 4;
     func_8002F230();
     func_800A07BC((void *)((u8 *)&func_800A07BC + 0x24));
-    ctrl->unk18 = func_8002F5D0(0xF0000009, 0x20, 0x2000, 0);
-    func_8002F5E0(ctrl->unk18);
+    ctrl->spuEvent = (s32)func_8002F5D0(0xF0000009, 0x20, 0x2000, 0);
+    func_8002F5E0((void *)ctrl->spuEvent);
     func_8002F250();
     *D_800E190C |= 0xB0000;
-    ctrl->unk3 = 8;
-    ctrl->unk0 = 0;
-    ctrl->unkD = 0;
-    ctrl->unk3E = 0x3C;
+    ctrl->seVoiceMax = 8;
+    ctrl->voices = 0;
+    ctrl->seVoices = 0;
+    ctrl->rate = 0x3C;
     D_800E1934->unk1AA = 0xC000;
     func_8009D87C(2);
     func_800A1910(&buf, 0x1010, 0x10);

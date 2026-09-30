@@ -1,31 +1,5 @@
 #include "ctx.h"
-
-typedef struct StructF3F8 {
-    /* 0x00 */ u8 unk0[0x26];
-    /* 0x26 */ u8 unk26;
-    /* 0x27 */ u8 unk27;
-    /* 0x28 */ u8 unk28[0x9];
-    /* 0x31 */ u8 unk31;
-    /* 0x32 */ u8 unk32;
-    /* 0x33 */ u8 unk33;
-    /* 0x34 */ u8 unk34[0xAE];
-    /* 0xE2 */ u8 unkE2;
-    /* 0xE3 */ u8 unkE3;
-    /* 0xE4 */ u8 unkE4[0x30];
-    /* 0x114 */ s32 unk114;
-    /* 0x118 */ u8 unk118[0x8];
-} StructF3F8;
-
-typedef struct StructE370 {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ u8 unkA[0x10];
-    /* 0x1A */ u16 unk1A;
-    /* 0x1C */ u8 unk1C[0x4A];
-} StructE370;
+#include "sound.h"
 
 typedef struct StructF3F4Elem {
     /* 0x00 */ s16 unk0;
@@ -45,16 +19,16 @@ typedef struct StructF3F4 {
     /* 0x18E */ s16 unk18E;
 } StructF3F4;
 
-extern StructF3F8 D_8017EBB8[];
-extern StructE370 D_8017DB30[];
+extern SndSeq D_8017EBB8[];
+extern SndVoice D_8017DB30[];
 extern StructF3F4 *D_8017EBB4;
 
 extern s32 func_80132B44(void);
 extern void func_8012EFB0(s32);
 
 void func_80134A60(s16 arg0) {
-    StructF3F8 *p = D_8017EBB8;
-    StructE370 *e;
+    SndSeq *p = D_8017EBB8;
+    SndVoice *e;
     u8 i;
 
     if (func_80132B44() != 0) {
@@ -67,24 +41,24 @@ void func_80134A60(s16 arg0) {
         return;
     }
     p += arg0 & 0x7FFF;
-    if (p->unk26 != 0) {
-        p->unk114 = 0;
-        p->unk27 = 0;
-        p->unk26 = 0;
-        p->unkE3 = 0;
-        p->unkE2 = 0;
-        p->unk31 = 0;
-        p->unk33 = 0;
+    if (p->seActive != 0) {
+        p->wait = 0;
+        p->sePlaying = 0;
+        p->seActive = 0;
+        p->seDone = 0;
+        p->seLoop = 0;
+        p->loopCount = 0;
+        p->loopJump = 0;
     }
     for (i = 0; i < 0x18; i++) {
         e = &D_8017DB30[i];
-        if (e->unk1A != 0 && (e->unk6 == arg0 || e->unk6 == (arg0 & 0x7FFF))) {
+        if (e->isSE != 0 && (e->seq == arg0 || e->seq == (arg0 & 0x7FFF))) {
             if (arg0 & 0x8000) {
                 D_8017EBB4->unk0[i].unk8 = 0;
                 D_8017EBB4->unk0[i].unkA = 0;
-                e->unk0 = 0;
+                e->active = 0;
             }
-            e->unk8 = 1;
+            e->released = 1;
             if (i < 0x10) {
                 D_8017EBB4->unk18C = 1 << i;
             } else {

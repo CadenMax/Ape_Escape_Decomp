@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct {
     u8 pad0[0x1A6];
@@ -7,13 +8,8 @@ typedef struct {
     u16 unk1AA;
 } SpuRegs;
 
-typedef struct {
-    u8 pad0[0x1C];
-    s16 unk1C;
-} SpuState;
-
 extern SpuRegs *D_800E1934;
-extern SpuState D_800F7680;
+extern SndCtl D_800F7680;
 extern u32 *D_800E1910;
 extern u32 *D_800E1900;
 extern u32 *D_800E1904;
@@ -22,7 +18,7 @@ extern void func_8009D87C(s32);
 
 s16 func_800A132C(u8 dir, u32 addr, u32 size, u32 spuAddr) {
     u32 v = 0;
-    SpuState *st = &D_800F7680;
+    SndCtl *st = &D_800F7680;
     u16 ctl;
     u32 dpcr;
     s32 chcr;
@@ -40,7 +36,7 @@ s16 func_800A132C(u8 dir, u32 addr, u32 size, u32 spuAddr) {
     }
     v = D_800E1934->unk1AA;
     D_800E1934->unk1A6 = spuAddr >> 3;
-    st->unk1C = 1;
+    st->dmaBusy = 1;
     v &= 0xFFCF;
     v |= ctl;
     func_8009D87C(1);

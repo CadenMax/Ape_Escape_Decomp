@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct Elem {
     u8 unk0;
@@ -8,19 +9,7 @@ typedef struct Elem {
     u8 unk4[0xC];
 } Elem;
 
-typedef struct Struct80126808 {
-    u8 unk0[0x10];
-    Elem *unk10;
-    u8 unk14[0x22];
-    u8 unk36;
-    u8 unk37;
-    u8 unk38;
-    u8 unk39;
-    u8 unk3A[10][0x10];
-    u8 unkDA[0x46];
-} Struct80126808;
-
-extern Struct80126808 D_8016F3F8[];
+extern SndSeq D_8016F3F8[];
 extern Elem *D_80170F48;
 extern Elem *D_80170F4C;
 
@@ -30,7 +19,7 @@ extern void func_80126CB0(s16, u8, u8);
 extern void func_80128820(u8, s32);
 
 void func_80126808(u8 arg0) {
-    Struct80126808 *p;
+    SndSeq *p;
     u8 i;
     u8 j;
     u8 count;
@@ -38,32 +27,32 @@ void func_80126808(u8 arg0) {
     p = D_8016F3F8;
     p = &p[arg0];
     count = 0;
-    if (p->unk38 == 0) {
+    if (p->fading == 0) {
         return;
     }
 
-    if (p->unk3A[5][0] != 0) {
-        D_80170F48 = p->unk10;
-        if (D_80170F48->unk0 != p->unk3A[6][0]) {
-            if (p->unk3A[7][0] != 0) {
-                D_80170F48->unk0 = func_801267AC(p->unk3A[6][0], p->unk3A[9][0], p->unk3A[8][0], p->unk3A[7][0]);
-                p->unk3A[7][0]--;
+    if (p->fade.f.mOn[0] != 0) {
+        D_80170F48 = (Elem *)p->data;
+        if (D_80170F48->unk0 != p->fade.f.mTarget[0]) {
+            if (p->fade.f.mLeft[0] != 0) {
+                D_80170F48->unk0 = func_801267AC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
+                p->fade.f.mLeft[0]--;
             } else {
-                D_80170F48->unk0 = p->unk3A[6][0];
+                D_80170F48->unk0 = p->fade.f.mTarget[0];
             }
             func_801280E0(arg0, D_80170F48->unk0);
             count++;
         }
     }
 
-    D_80170F4C = p->unk10 + 1;
+    D_80170F4C = (Elem *)p->data + 1;
     for (i = 0; i < 0x10; i++) {
-        if (D_80170F4C->unk3 != p->unk3A[1][i] && p->unk3A[0][i] == 1) {
-            if (p->unk3A[2][i] != 0) {
-                D_80170F4C->unk3 = func_801267AC(p->unk3A[1][i], p->unk3A[4][i], p->unk3A[3][i], p->unk3A[2][i]);
-                p->unk3A[2][i]--;
+        if (D_80170F4C->unk3 != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
+            if (p->fade.f.left[i] != 0) {
+                D_80170F4C->unk3 = func_801267AC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
+                p->fade.f.left[i]--;
             } else {
-                D_80170F4C->unk3 = p->unk3A[1][i];
+                D_80170F4C->unk3 = p->fade.f.target[i];
             }
             func_80126CB0(arg0, i, D_80170F4C->unk3);
             count++;
@@ -74,13 +63,13 @@ void func_80126808(u8 arg0) {
     if (count == 0) {
         for (i = 0; i < 10; i++) {
             for (j = 0; j < 0x10; j++) {
-                p->unk3A[i][j] = 0;
+                p->fade.rows[i][j] = 0;
             }
         }
-        if (p->unk36 != 0) {
-            p->unk36 = 0;
+        if (p->fadeStop != 0) {
+            p->fadeStop = 0;
             func_80128820(arg0, 1);
         }
-        p->unk38 = 0;
+        p->fading = 0;
     }
 }
