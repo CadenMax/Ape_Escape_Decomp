@@ -648,3 +648,37 @@
 #ifndef gte_stsxy3_sz3
 #define gte_stsxy3_sz3(r0, r1) __asm__ volatile ("swc2 $12, 0(%0); swc2 $13, 8(%0); swc2 $14, 16(%0); swc2 $17, 0(%1); swc2 $18, 4(%1); swc2 $19, 8(%1)" : : "r"(r0), "r"(r1) : "memory")
 #endif
+#ifndef gte_stsxy3_s8
+#define gte_stsxy3_s8( r0 ) __asm__ volatile ( \
+        "swc2   $12, 0( %0 );"                 \
+        "swc2   $13, 8( %0 );"                 \
+        "swc2   $14, 16( %0 )"                 \
+        :                                      \
+        : "r"( r0 )                            \
+        : "memory" )
+#endif
+#ifndef gte_stsz3_s8
+#define gte_stsz3_s8( r0 ) __asm__ volatile ( \
+        "swc2   $17, 0( %0 );"                \
+        "swc2   $18, 8( %0 );"                \
+        "swc2   $19, 16( %0 )"                \
+        :                                     \
+        : "r"( r0 )                           \
+        : "memory" )
+#endif
+#ifndef gte_ldsxy3_s8
+#define gte_ldsxy3_s8( r0 ) __asm__ volatile ( \
+        "lwc2   $12, 0( %0 );"                 \
+        "lwc2   $13, 8( %0 );"                 \
+        "lwc2   $14, 16( %0 )"                 \
+        :                                      \
+        : "r"( r0 ) )
+#endif
+#ifndef gte_ldfc1
+#define gte_ldfc1( r0 ) __asm__ volatile ( \
+        "ctc2   %0, $21;"                 \
+        "ctc2   %0, $22;"                 \
+        "ctc2   %0, $23"                  \
+        :                                 \
+        : "r"( r0 ) )
+#endif
