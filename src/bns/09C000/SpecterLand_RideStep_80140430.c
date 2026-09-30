@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ridecar.h"
 #include "game.h"
 
 typedef struct {
@@ -7,21 +8,6 @@ typedef struct {
     s16 unkC;
     s16 unkE;
 } Node;
-
-typedef struct {
-    u8 pad0[8];
-    s32 unk8;
-    u8 padC[8];
-    s32 unk14;
-    u8 pad18[4];
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    u8 pad2C[8];
-    s32 unk34;
-    s32 unk38;
-} Base;
 
 typedef struct {
     s16 handle;
@@ -43,7 +29,7 @@ typedef struct {
 } Obj;
 
 extern Game D_800EC410_game;
-extern Base D_800E7940_rideCar;
+extern RideCar D_800E7940_rideCar;
 extern s16 D_80142C3C_vibeStrength;
 extern s16 D_80142C3E_vibeLength;
 extern Snd D_801434C0_rollSEA;
@@ -79,31 +65,31 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
     cur = &((Node *)D_800EC410_game.pathNodes)[i];
     nxt = &((Node *)D_800EC410_game.pathNodes)[o->unk22 = cur->unkE];
     o->unk32++;
-    if (D_800E7940_rideCar.unk1C == -1) {
+    if (D_800E7940_rideCar.onBranch == -1) {
         if (nxt->unkC <= 0) {
             o->unk32 = 0;
-        } else if ((s16)o->unk32 >= D_800E7940_rideCar.unk20 && D_800E7940_rideCar.unk20 + 15 >= (s16)o->unk32 &&
-                   D_800E7940_rideCar.unk20 >= 0 && D_800E7940_rideCar.unk8 != 0) {
+        } else if ((s16)o->unk32 >= D_800E7940_rideCar.branchStart && D_800E7940_rideCar.branchStart + 15 >= (s16)o->unk32 &&
+                   D_800E7940_rideCar.branchStart >= 0 && D_800E7940_rideCar.offY != 0) {
             D_80142C3C_vibeStrength = 0xF0;
             D_80142C3E_vibeLength = 5;
-            o->unk22 = D_800E7940_rideCar.unk28;
-            D_800E7940_rideCar.unk1C = 0;
+            o->unk22 = D_800E7940_rideCar.branchNode;
+            D_800E7940_rideCar.onBranch = 0;
         }
     } else if (nxt->unkC <= 0) {
         D_80142C3C_vibeStrength = 0xF0;
-        o->unk22 = D_800E7940_rideCar.unk24;
-        D_800E7940_rideCar.unk1C = -1;
+        o->unk22 = D_800E7940_rideCar.branchReturn;
+        D_800E7940_rideCar.onBranch = -1;
         D_80142C3E_vibeLength = 5;
         d = (s16)(((Node *)D_800EC410_game.pathNodes)[o->unk22].y - ((Node *)D_800EC410_game.pathNodes)[i].y);
         if (d > 0) {
-            D_800E7940_rideCar.unk8 -= d;
+            D_800E7940_rideCar.offY -= d;
         }
     }
-    if (D_801434C0_rollSEA.active != 0 && D_800E7940_rideCar.unk8 == 0) {
+    if (D_801434C0_rollSEA.active != 0 && D_800E7940_rideCar.offY == 0) {
         n = func_800303E0((cur->x - nxt->x) * (cur->x - nxt->x) + (cur->y - nxt->y) * (cur->y - nxt->y) +
                           (cur->z - nxt->z) * (cur->z - nxt->z));
-        D_800E7940_rideCar.unk38 = n;
-        D_800B4E70.b = D_800B4E70.a + (n - D_800E7940_rideCar.unk34) * 12;
+        D_800E7940_rideCar.dist = n;
+        D_800B4E70.b = D_800B4E70.a + (n - D_800E7940_rideCar.prevDist) * 12;
         if (D_800B4E70.b >= 0x2000) {
             D_800B4E70.b = 0x1FFF;
         }
@@ -113,23 +99,23 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
         if (D_800B4E70.a != D_800B4E70.b) {
             Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rollSEA.handle, D_800B4E70.b);
         }
-        D_800E7940_rideCar.unk34 = D_800E7940_rideCar.unk38;
+        D_800E7940_rideCar.prevDist = D_800E7940_rideCar.dist;
         D_800B4E70.a = D_800B4E70.b;
     }
-    if (D_800E7940_rideCar.unk8 < 0) {
+    if (D_800E7940_rideCar.offY < 0) {
         D_80142C3C_vibeStrength = 0;
-        D_800E7940_rideCar.unk14 += 0x10;
-        D_800E7940_rideCar.unk8 += D_800E7940_rideCar.unk14;
-        if (D_800E7940_rideCar.unk8 >= 0) {
-            D_800E7940_rideCar.unk8 = 0;
-            D_800E7940_rideCar.unk14 = 0;
+        D_800E7940_rideCar.velY += 0x10;
+        D_800E7940_rideCar.offY += D_800E7940_rideCar.velY;
+        if (D_800E7940_rideCar.offY >= 0) {
+            D_800E7940_rideCar.offY = 0;
+            D_800E7940_rideCar.velY = 0;
             if (D_801434C0_rollSEA.active == 0) {
                 D_801434C0_rollSEA.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
                 Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rollSEA.handle, D_800B4E70.b);
                 D_801434C0_rollSEA.active = 1;
                 D_800B4E70.a = 0x1000;
                 D_800B4E70.b = 0x1000;
-                D_800E7940_rideCar.unk34 = 0;
+                D_800E7940_rideCar.prevDist = 0;
             }
             if (D_801434C4_rollSEB.active == 0) {
                 D_801434C4_rollSEB.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
@@ -141,8 +127,8 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
             D_80142C3E_vibeLength = 5;
         }
     } else if (D_800EC2D4_playerMoveY < 0 && D_801434D2_noHop == 0 && o->unk36 != 4) {
-        D_800E7940_rideCar.unk14 = -0x80;
-        D_800E7940_rideCar.unk8 = -0x80;
+        D_800E7940_rideCar.velY = -0x80;
+        D_800E7940_rideCar.offY = -0x80;
         if (D_801434C0_rollSEA.active != 0) {
             Sound_StopLoop_800881A8(0x50AD, D_801434C0_rollSEA.handle);
             D_801434C0_rollSEA.active = 0;
@@ -152,7 +138,7 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
             D_801434C4_rollSEB.active = 0;
         }
     } else {
-        D_800E7940_rideCar.unk8 = 0;
+        D_800E7940_rideCar.offY = 0;
     }
     if (D_80142C3C_vibeStrength > 0 && D_800EC410_game.playerMode == 2) {
         Pad_Vibrate_8001418C(1, D_80142C3C_vibeStrength, D_80142C3E_vibeLength);

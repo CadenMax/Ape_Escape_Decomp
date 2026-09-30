@@ -1,31 +1,12 @@
 #include "ctx.h"
-
-typedef struct Entry {
-    s32 unk00;
-    s16 unk04;
-    s16 unk06;
-    s16 unk08;
-    u8 unk0A;
-    u8 unk0B;
-    s16 unk0C;
-    s16 unk0E;
-    s16 unk10;
-    s16 unk12;
-} Entry;
-
-typedef struct Thing {
-    u8 unk00[0x7C];
-    u16 unk7C;
-    u16 unk7E;
-    u16 unk80;
-} Thing;
+#include "specterboss2.h"
 
 extern u16 D_800AE9D0_rand1;
-extern Entry D_80145390_mortars[];
+extern Boss2Mortar D_80145390_mortars[];
 extern void Effect_Spawn_80069918(s32 arg0, s16 *arg1);
 
-void SpecterLand_Boss2_LaunchMortar_8013F0A4(Thing *self) {
-    Entry *p;
+void SpecterLand_Boss2_LaunchMortar_8013F0A4(Boss2Part *self) {
+    Boss2Mortar *p;
     s32 i;
     u16 r;
     u16 off;
@@ -35,23 +16,23 @@ void SpecterLand_Boss2_LaunchMortar_8013F0A4(Thing *self) {
     i = 7;
     val = 1;
     for (; i >= 0; i--, p++) {
-        if (p->unk0A == 0) {
-            p->unk0A = val;
+        if (p->state == 0) {
+            p->state = val;
             r = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = r;
             off = (r >> 8) + 0xFF80;
-            p->unk04 = self->unk7C + off;
-            p->unk06 = self->unk7E;
+            p->x = self->tip.vx + off;
+            p->y = self->tip.vy;
             r = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = r;
             off = (r >> 8) + 0xFF80;
-            p->unk08 = self->unk80 + off;
-            p->unk0C = 0;
-            p->unk10 = 0;
+            p->z = self->tip.vz + off;
+            p->vx = 0;
+            p->vz = 0;
             r = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = r;
-            p->unk0E = 0xFFA0 - ((r >> 8) & 0x3F);
-            Effect_Spawn_80069918(0x112, &p->unk04);
+            p->vy = 0xFFA0 - ((r >> 8) & 0x3F);
+            Effect_Spawn_80069918(0x112, &p->x);
             return;
         }
     }

@@ -1,16 +1,10 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Unk8017EBB4 {
-    /* 0x00 */ u8  pad00[4];
-    /* 0x04 */ s16 unk04;
-    /* 0x06 */ u8  pad06[0x10 - 0x06];
-} Unk8017EBB4;
-
 extern SndVoice D_8017DB30_sndVoices[];
 extern SndSeq D_8017EBB8_sndSeqs[];
 extern SndChannel *D_8018070C_sndChannel;
-extern Unk8017EBB4 *D_8017EBB4_spuRegs;
+extern SpuRegs *D_8017EBB4_spuRegs;
 extern u8 *D_8017EB94_sndSeqData;
 
 extern s16 Snd_CalcPitch_8012FD68(u8, u8, s8, u8, s32);
@@ -18,7 +12,7 @@ extern s16 Snd_CalcPitch_8012FD68(u8, u8, s8, u8, s32);
 void Snd_EvPitchBend_80131808(u8 seq) {
     SndSeq *sp;
     SndVoice *e;
-    Unk8017EBB4 *q;
+    SpuVoiceRegs *q;
     s16 ret;
     u8 i;
 
@@ -32,9 +26,9 @@ void Snd_EvPitchBend_80131808(u8 seq) {
             e->seq == seq && e->active == 1) {
             ret = Snd_CalcPitch_8012FD68((u8)e->root, (u8)e->note, (s8)e->fine,
                                 D_8018070C_sndChannel->bend, (u8)e->bendRange);
-            q = D_8017EBB4_spuRegs;
+            q = D_8017EBB4_spuRegs->voice;
             q += i;
-            q->unk04 = ret;
+            q->pitch = ret;
             e->bend = D_8017EB94_sndSeqData[sp->pos + 1];
         }
     }

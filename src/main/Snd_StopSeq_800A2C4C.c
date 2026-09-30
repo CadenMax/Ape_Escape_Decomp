@@ -1,38 +1,9 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Hdr {
-    u8 pad0[0x10];
-    s32 unk10;
-} Hdr;
-
-typedef struct E1240 {
-    s32 unk0;
-    Hdr *unk4;
-    s32 unk8;
-} E1240;
-
-typedef struct Voice {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    u16 unkE;
-} Voice;
-
-typedef struct SpuRegs {
-    Voice voice[24];
-    u8 pad180[0xC];
-    u16 unk18C;
-    u16 unk18E;
-} SpuRegs;
-
 extern SndSeq D_800F5B80_sndSeqs[];
-extern E1240 D_800E1240_sndBanks[];
-extern Hdr *D_800E1930_sndBankHeader;
+extern SndBank D_800E1240_sndBanks[];
+extern SndBankHdr *D_800E1930_sndBankHeader;
 extern SndVoice D_800E08B0_sndVoices[];
 extern SpuRegs *D_800E1934_spuRegs;
 extern SndChannel *D_800B4EA0_sndChannel;
@@ -49,14 +20,14 @@ void Snd_StopSeq_800A2C4C(s16 ch, s16 mode) {
     flag = 0;
     p = D_800F5B80_sndSeqs;
     p = &p[ch];
-    D_800E1930_sndBankHeader = D_800E1240_sndBanks[p->bank].unk4;
+    D_800E1930_sndBankHeader = D_800E1240_sndBanks[p->bank].hdr;
     if (p->loaded != 1) {
         return;
     }
-    if (D_800E1930_sndBankHeader->unk10 == -1) {
+    if (D_800E1930_sndBankHeader->progOff == -1) {
         return;
     }
-    if ((t = D_800E1240_sndBanks[p->bank].unk0) != 1) {
+    if ((t = D_800E1240_sndBanks[p->bank].used) != 1) {
         return;
     }
     switch (mode) {
@@ -108,8 +79,8 @@ void Snd_StopSeq_800A2C4C(s16 ch, s16 mode) {
             e->vibDepth = 0;
             Snd_SetKeyOffBit_8009E5B8(ch, i);
             if (flag) {
-                D_800E1934_spuRegs->voice[i].unk8 = 0;
-                D_800E1934_spuRegs->voice[i].unkA = 0;
+                D_800E1934_spuRegs->voice[i].adsr1 = 0;
+                D_800E1934_spuRegs->voice[i].adsr2 = 0;
             }
         }
     }
@@ -118,9 +89,9 @@ void Snd_StopSeq_800A2C4C(s16 ch, s16 mode) {
         D_800B4EA0_sndChannel->modulation = 0;
         D_800B4EA0_sndChannel++;
     }
-    D_800E1934_spuRegs->unk18C = p->keyOffLo;
+    D_800E1934_spuRegs->keyOffLo = p->keyOffLo;
     Snd_SpinDelay_8009D87C(2);
-    D_800E1934_spuRegs->unk18E = p->keyOffHi;
+    D_800E1934_spuRegs->keyOffHi = p->keyOffHi;
     p->keyOffHi = 0;
     p->keyOffLo = 0;
 }

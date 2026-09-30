@@ -17,7 +17,7 @@ typedef struct {
 extern Monkey *D_800B4DC8_curMonkey;
 extern MonParams *D_800B4DB0_monParams;
 extern Struct8 D_800AEC94_monkeyAttackSlots[];
-extern Struct8 D_800AEA20_monkeyActionInfo[];
+extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
 
 extern int Monkey_AnimId_80032EA4(void);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
@@ -59,7 +59,7 @@ s32 Monkey_TryAttack_8003712C(s16 slot) {
         }
         if (Monkey_IsFlying_800339EC() == 0) {
             D_800B4DC8_curMonkey->action = cfg->unk1;
-            if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 2) & 1) == 0) {
+            if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 2) & 1) == 0) {
                 D_800B4DC8_curMonkey->moveTime = 0;
                 D_800B4DC8_curMonkey->moveLen = 0xC;
             }

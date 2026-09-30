@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 
-extern unsigned short *D_8013FCB8_stars;
+extern GalaxyStar *D_8013FCB8_stars;
 extern unsigned short D_800AE9D0_rand1, D_800AE9D2_rand2;
 extern void *Mem_Smalloc_8008C17C(int);
 

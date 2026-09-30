@@ -7,16 +7,11 @@ typedef struct {
 } Range;
 
 typedef struct {
-    u8 pad0[0x10];
-    s16 count;
-} Unk800E7890;
-
-typedef struct {
     u8 pad0[0x298];
     u16 unk298;
 } Unk800F4410;
 
-extern Unk800E7890 D_800E7890_zakoCtl;
+extern ZakoCtl D_800E7890_zakoCtl;
 extern Unk800F4410 D_800F4410_gameHi;
 extern Zako D_800E6A20_zako[];
 extern ZakoGen D_800E7860_zakoGen;

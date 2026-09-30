@@ -1,17 +1,7 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
 #include "tag24.h"
-
-typedef struct {
-    u32 pad0;
-    u32 pad1;
-    u32 pad2;
-    u32 pad3;
-    u8 pad10[0x1D - 0x10];
-    u8 b1D;
-    u8 pad1E[0x55 - 0x1E];
-    u8 b55;
-} Struct8013FC38;
 
 typedef struct {
     u8 tag[3];
@@ -25,36 +15,15 @@ typedef struct {
 } SprtT;
 
 typedef struct {
-    u8 pad0[0x14];
-    s32 unk14;
-    u8 pad18[0x24 - 0x18];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x60 - 0x30];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-    u8 pad66[0x74 - 0x66];
-} Obj;
-
-typedef struct {
     u8 pad0[0x74];
 } Obj2;
 
-typedef struct {
-    u8 pad0[0x18];
-    s32 unk18;
-    u8 pad1C[0x22 - 0x1C];
-    s16 unk22;
-} State;
-
-extern Struct8013FC38 D_8013FC38_players;
+extern GalaxyPlayers D_8013FC38_players;
 extern Game D_800EC410_game;
-extern State D_8013F420_playState;
+extern GalaxyPlayState D_8013F420_playState;
 extern s32 D_8013F020_bgScroll;
 extern SVECTOR D_800F4BF0_boneAngles[];
-extern Obj D_8013FDB0_ships[];
+extern GalaxyBody D_8013FDB0_ships[2];
 extern Obj2 D_8013FE10[];
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
@@ -78,9 +47,9 @@ extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void GalaxyMonkey_DrawBackground_80137974(void);
 extern s32 func_8002FB70(s32);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
-extern void Model_BuildBoneMats_80015524(Obj *, s32);
-extern void Model_ProjectVerts_80016A80(Obj *);
-extern void Model_Draw_80017CF4(void *, s32 *, Obj *);
+extern void Model_BuildBoneMats_80015524(GalaxyBody *, s32);
+extern void Model_ProjectVerts_80016A80(GalaxyBody *);
+extern void Model_Draw_80017CF4(void *, s32 *, GalaxyBody *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void GalaxyMonkey_SetTextPalette_80138390(s32);
 extern void GalaxyMonkey_DrawText_801383A8(s32, s32, u8 *, s32);
@@ -102,7 +71,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
     s32 pad;
     s32 i;
     s32 t;
-    Obj *o;
+    GalaxyBody *o;
     Obj2 *o2;
     SprtT *p;
 
@@ -114,7 +83,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         Gfx_SwapBuffers_8005DF78();
         GalaxyMonkey_ReadPads_801360F0();
         GalaxyMonkey_PollPadState_801364EC();
-        pad = (D_8013FC38_players.pad0 & D_8013FC38_players.pad1) | (D_8013FC38_players.pad2 & D_8013FC38_players.pad3);
+        pad = (D_8013FC38_players.held1 & D_8013FC38_players.changed1) | (D_8013FC38_players.held2 & D_8013FC38_players.changed2);
         if (pad) {
             idle = 0;
         } else {
@@ -140,14 +109,14 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         D_8013F020_bgScroll = 0;
         GalaxyMonkey_DrawBackground_80137974();
         for (i = 0; i < 1; i++) {
-            D_8013FDB0_ships[i].unk24 = func_8002FB70(D_800EC410_game.frame * 13) >> 3;
+            D_8013FDB0_ships[i].posX = func_8002FB70(D_800EC410_game.frame * 13) >> 3;
             t = func_8002FB70(D_800EC410_game.frame * 12);
-            D_8013FDB0_ships[i].unk28 = t * func_8002FB70(D_800EC410_game.frame << 5) >> 15;
-            D_8013FDB0_ships[i].unk2C = (func_8002FB70(D_800EC410_game.frame * 11) >> 4) + 0x3D8;
-            D_8013FDB0_ships[i].unk60 = 0;
-            D_8013FDB0_ships[i].unk62 = 0;
-            D_8013FDB0_ships[i].unk64 = -0x1000;
-            Matrix_FromDirXZ_80014824(&D_8013FE10[i], D_8013FDB0_ships[i].unk14);
+            D_8013FDB0_ships[i].posY = t * func_8002FB70(D_800EC410_game.frame << 5) >> 15;
+            D_8013FDB0_ships[i].posZ = (func_8002FB70(D_800EC410_game.frame * 11) >> 4) + 0x3D8;
+            D_8013FDB0_ships[i].dir.vx = 0;
+            D_8013FDB0_ships[i].dir.vy = 0;
+            D_8013FDB0_ships[i].dir.vz = -0x1000;
+            Matrix_FromDirXZ_80014824(&D_8013FE10[i], (s32)D_8013FDB0_ships[i].boneMats);
             D_800F4BF0_boneAngles[0].vx = 0;
             D_800F4BF0_boneAngles[0].vy = D_800EC410_game.frame * 8;
             D_800F4BF0_boneAngles[0].vz = 0;
@@ -194,31 +163,31 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         switch (sel) {
         case 0:
             {
-                State *st = &D_8013F420_playState;
-                st->unk22 = 2;
-                if ((D_8013FC38_players.pad0 & D_8013FC38_players.pad1) & 0x860) {
-                    D_8013FC38_players.b1D = 1;
+                GalaxyPlayState *st = &D_8013F420_playState;
+                st->mode = 2;
+                if ((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x860) {
+                    D_8013FC38_players.pl[0].state = 1;
                     Sound_PlaySE_800878D0(0xA5);
-                    st->unk18 = -1;
-                } else if ((D_8013FC38_players.pad2 & D_8013FC38_players.pad3) & 0x860) {
-                    D_8013FC38_players.b55 = 1;
+                    st->clock = -1;
+                } else if ((D_8013FC38_players.held2 & D_8013FC38_players.changed2) & 0x860) {
+                    D_8013FC38_players.pl[1].state = 1;
                     Sound_PlaySE_800878D0(0xA5);
-                    st->unk18 = -1;
+                    st->clock = -1;
                 }
             }
             break;
         case 1:
             {
-                State *st = &D_8013F420_playState;
-                st->unk22 = 3;
-                if ((D_8013FC38_players.pad0 & D_8013FC38_players.pad1) & 0x860) {
-                    D_8013FC38_players.b1D = 1;
+                GalaxyPlayState *st = &D_8013F420_playState;
+                st->mode = 3;
+                if ((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x860) {
+                    D_8013FC38_players.pl[0].state = 1;
                     Sound_PlaySE_800878D0(0xA5);
-                    st->unk18 = 0x2328;
-                } else if ((D_8013FC38_players.pad2 & D_8013FC38_players.pad3) & 0x860) {
-                    D_8013FC38_players.b55 = 1;
+                    st->clock = 0x2328;
+                } else if ((D_8013FC38_players.held2 & D_8013FC38_players.changed2) & 0x860) {
+                    D_8013FC38_players.pl[1].state = 1;
                     Sound_PlaySE_800878D0(0xA5);
-                    st->unk18 = 0x2328;
+                    st->clock = 0x2328;
                 }
             }
             break;
@@ -254,10 +223,10 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             }
             break;
         }
-        if (D_8013FC38_players.b1D) {
+        if (D_8013FC38_players.pl[0].state) {
             return 0;
         }
-        if (D_8013FC38_players.b55) {
+        if (D_8013FC38_players.pl[1].state) {
             return 0;
         }
     } while (idle < 601);

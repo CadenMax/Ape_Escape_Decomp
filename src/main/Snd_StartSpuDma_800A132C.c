@@ -1,13 +1,6 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct {
-    u8 pad0[0x1A6];
-    u16 unk1A6;
-    u16 pad1A8;
-    u16 unk1AA;
-} SpuRegs;
-
 extern SpuRegs *D_800E1934_spuRegs;
 extern SndCtl D_800F7680_sndCtl;
 extern u32 *D_800E1910_spuDelayReg;
@@ -34,13 +27,13 @@ s16 Snd_StartSpuDma_800A132C(u8 dir, u32 addr, u32 size, u32 spuAddr) {
         dpcr = 0x20000000;
         chcr = 1;
     }
-    v = D_800E1934_spuRegs->unk1AA;
-    D_800E1934_spuRegs->unk1A6 = spuAddr >> 3;
+    v = D_800E1934_spuRegs->ctrl;
+    D_800E1934_spuRegs->xferAddr = spuAddr >> 3;
     st->dmaBusy = 1;
     v &= 0xFFCF;
     v |= ctl;
     Snd_SpinDelay_8009D87C(1);
-    D_800E1934_spuRegs->unk1AA = v;
+    D_800E1934_spuRegs->ctrl = v;
     Snd_SpinDelay_8009D87C(1);
     *D_800E1910_spuDelayReg = (*D_800E1910_spuDelayReg & 0xF0FFFFFF) | dpcr;
     Snd_SpinDelay_8009D87C(1);

@@ -1,12 +1,7 @@
 #include "ctx.h"
+#include "sound.h"
 
-typedef struct UnkEBB4 {
-    u8 unk0[0x180];
-    s16 unk180;
-    s16 unk182;
-} UnkEBB4;
-
-extern UnkEBB4 *D_8017EBB4_spuRegs;
+extern SpuRegs *D_8017EBB4_spuRegs;
 
 void Snd_SetMasterVolume_80133BB8(s32 left, s32 right) {
     s32 x;
@@ -22,6 +17,6 @@ void Snd_SetMasterVolume_80133BB8(s32 left, s32 right) {
     } else {
         y = right << 7;
     }
-    D_8017EBB4_spuRegs->unk180 = x;
-    D_8017EBB4_spuRegs->unk182 = y;
+    D_8017EBB4_spuRegs->mainVolL = x;
+    D_8017EBB4_spuRegs->mainVolR = y;
 }

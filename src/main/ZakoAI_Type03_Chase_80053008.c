@@ -1,14 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-typedef struct {
-    u8 pad0[0x1A];
-    s8 unk1A;
-    u8 pad1B[1];
-    s8 unk1C;
-} Struct800E7890;
-
-extern Struct800E7890 D_800E7890_zakoCtl;
+extern ZakoCtl D_800E7890_zakoCtl;
 
 extern void Zako_ChasePlayer_80055C20(Zako *arg0, s32 arg1);
 extern s16 Zako_WalkOnGround_80056364(Zako *arg0, s32 arg1);
@@ -34,7 +27,7 @@ void ZakoAI_Type03_Chase_80053008(Zako *z) {
         }
         speed = 0x14;
     }
-    if (Zako_StepSpeedRamp_80056DE4(z, speed, D_800E7890_zakoCtl.unk1A + 0xA, -0x15 - D_800E7890_zakoCtl.unk1C) != 0) {
+    if (Zako_StepSpeedRamp_80056DE4(z, speed, D_800E7890_zakoCtl.value1 + 0xA, -0x15 - D_800E7890_zakoCtl.value2) != 0) {
         ZakoAI_Type03_EnterGoHome_80052EF4(z);
     }
 }

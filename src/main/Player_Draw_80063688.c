@@ -14,22 +14,6 @@ typedef struct Entry {
     s8 unk0[0x4078];
 } Entry;
 
-typedef struct St5290 {
-    u8 pad0[0x18];
-    s16 unk18;
-    s16 unk1A;
-} St5290;
-
-typedef struct Mdl {
-    u8 pad0[4];
-    u16 unk4;
-} Mdl;
-
-typedef struct Obj16 {
-    Mdl *unk0;
-    u8 pad4[0xC];
-} Obj16;
-
 typedef struct M32 {
     u8 pad[0x20];
 } M32;
@@ -57,13 +41,13 @@ extern s32 D_800E7980_viewMatrix[];
 extern s32 D_800E7DC0_projVerts[];
 extern s8 D_800EC392_heldGadget;
 extern Gadgets D_800F51E0_gadgets;
-extern St5290 D_800F5290_swim;
+extern SwimState D_800F5290_swim;
 extern s16 D_800F4E8E_playerBlink;
 extern s16 D_800EC388_playerCookies;
 extern s32 D_800F52A0_swimShotTimer;
-extern Obj16 D_800EC1A0_waterNetModel;
+extern GadgetModel D_800EC1A0_waterNetModel;
 extern M32 D_800E9F00_gadgetBoneMat;
-extern Obj16 D_800EC120_gadgetModels[];
+extern GadgetModel D_800EC120_gadgetModels[];
 extern M32 D_800E9D20_boneMats[];
 
 extern void Anim_BlendFrames_80014FC0(Player *, s32, s32, s32);
@@ -142,8 +126,8 @@ void Player_Draw_80063688(void) {
     Player *w;
     Player *u;
     s32 sxy;
-    Obj16 *e;
-    St5290 *r;
+    GadgetModel *e;
+    SwimState *r;
     s32 x, y, z;
 
     if (D_800EC410_game.playerMode == 0xC) {
@@ -237,15 +221,15 @@ void Player_Draw_80063688(void) {
         Player_SwimSound_80068C20();
     } else {
         r = &D_800F5290_swim;
-        if (r->unk18 != -1) {
-            Sound_StopSE_80088144(r->unk1A, r->unk18);
-            r->unk18 = -1;
-            r->unk1A = -1;
+        if (r->voice != -1) {
+            Sound_StopSE_80088144(r->voiceSe, r->voice);
+            r->voice = -1;
+            r->voiceSe = -1;
         }
         switch (D_800EC392_heldGadget) {
         default:
             e = &D_800EC120_gadgetModels[D_800EC392_heldGadget];
-            Model_ProjectRigid_800161E0(e, &D_800E9D20_boneMats[e->unk0->unk4], D_800E7DC0_projVerts);
+            Model_ProjectRigid_800161E0(e, &D_800E9D20_boneMats[e->model->bone], D_800E7DC0_projVerts);
             Model_Draw_80017CF4((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
             break;
         case 4:

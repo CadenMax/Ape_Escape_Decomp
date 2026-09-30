@@ -1,31 +1,10 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-    u8  pad10[0xD];
-    u8  unk1D;
-    u8  pad1E[0x37];
-    u8  unk55;
-} PadStruct;
-
-typedef struct {
-    u8  pad0[0x1C];
-    s32 unk1C;
-    s16 unk20;
-    s16 unk22;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-} GameStruct;
-
 extern Game D_800EC410_game;
-extern PadStruct D_8013FC38_players;
-extern GameStruct D_8013F420_playState;
+extern GalaxyPlayers D_8013FC38_players;
+extern GalaxyPlayState D_8013F420_playState;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800EC3F0_cameraRot[];
@@ -82,26 +61,13 @@ extern void GalaxyMonkey_HowToDrawLabels_8013D228(void);
 extern void GalaxyMonkey_DrawPressToSkip_8013DB28(s32, s32);
 
 typedef struct {
-    u8 pad0[0x14];
-    void *unk14;
-    u8 pad18[0x24 - 0x18];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x60 - 0x30];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-    u8 pad66[0x74 - 0x66];
-} Body;
-typedef struct {
     u8 pad[0x74];
 } Model;
 typedef struct {
     u32 ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
-extern Body D_8013FDB0_ships[];
+extern GalaxyBody D_8013FDB0_ships[2];
 extern Model D_8013FE10[];
 extern SVECTOR D_800F4BF0_boneAngles[3];
 extern s32 D_8013F020_bgScroll;
@@ -112,16 +78,16 @@ extern DrawBuf D_800EC490_gameDbOt[];
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void Matrix_FromDirXZ_80014824(Model *, void *);
-extern void Model_BuildBoneMats_80015524(Body *, s32);
-extern void Model_ProjectVerts_80016A80(Body *);
-extern void Model_Draw_80017CF4(u32 *, u8 *, Body *);
+extern void Model_BuildBoneMats_80015524(GalaxyBody *, s32);
+extern void Model_ProjectVerts_80016A80(GalaxyBody *);
+extern void Model_Draw_80017CF4(u32 *, u8 *, GalaxyBody *);
 extern void GalaxyMonkey_DrawJoinText_80136610(void);
 
 void GalaxyMonkey_JoinScreen_80136744(void) {
     s32 i;
     s32 x;
     DrawBuf *b = D_800EC490_gameDbOt;
-    Body *p;
+    GalaxyBody *p;
     Model *q;
     s32 f;
     Model *m;
@@ -142,14 +108,14 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
             f = 0;
             p = &D_8013FDB0_ships[i];
             q = m++;
-            p->unk24 = x;
+            p->posX = x;
             x += 0x1F4;
-            p->unk28 = 0xC0;
-            p->unk2C = 0x3D8;
-            p->unk60 = 0;
-            p->unk62 = 0;
-            p->unk64 = -0x1000;
-            Matrix_FromDirXZ_80014824(q, p->unk14);
+            p->posY = 0xC0;
+            p->posZ = 0x3D8;
+            p->dir.vx = 0;
+            p->dir.vy = 0;
+            p->dir.vz = -0x1000;
+            Matrix_FromDirXZ_80014824(q, p->boneMats);
             D_800F4BF0_boneAngles[0].vx = 0;
             f = D_800EC410_game.frame;
             D_800F4BF0_boneAngles[0].vy = f << 3;
@@ -173,29 +139,29 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         func_80028CE0((u32 *)(D_800EC410_game.bufIdx * 0x4078 + (u32)b + 0x3FFC));
         Cd_Manage_800125B8();
-        if ((D_8013FC38_players.unk0 & D_8013FC38_players.unk4) & 0x860) {
-            if (D_8013FC38_players.unk1D == 1) {
+        if ((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x860) {
+            if (D_8013FC38_players.pl[0].state == 1) {
                 break;
             }
-            D_8013FC38_players.unk1D = 1;
+            D_8013FC38_players.pl[0].state = 1;
         }
-        if ((D_8013FC38_players.unk8 & D_8013FC38_players.unkC) & 0x860) {
-            if (D_8013FC38_players.unk55 == 1) {
+        if ((D_8013FC38_players.held2 & D_8013FC38_players.changed2) & 0x860) {
+            if (D_8013FC38_players.pl[1].state == 1) {
                 break;
             }
-            D_8013FC38_players.unk55 = 1;
+            D_8013FC38_players.pl[1].state = 1;
         }
     }
-    D_8013F420_playState.unk24 = 0;
-    if (D_8013FC38_players.unk1D) {
-        D_8013F420_playState.unk24 = 1;
+    D_8013F420_playState.joined = 0;
+    if (D_8013FC38_players.pl[0].state) {
+        D_8013F420_playState.joined = 1;
     }
-    if (D_8013FC38_players.unk55) {
-        D_8013F420_playState.unk24 |= 2;
+    if (D_8013FC38_players.pl[1].state) {
+        D_8013F420_playState.joined |= 2;
     }
-    if (D_8013F420_playState.unk22 == 2) {
-        D_8013F420_playState.unk28 = D_8013F420_playState.unk2C;
+    if (D_8013F420_playState.mode == 2) {
+        D_8013F420_playState.hiScore = D_8013F420_playState.hiNormal;
     } else {
-        D_8013F420_playState.unk28 = D_8013F420_playState.unk30;
+        D_8013F420_playState.hiScore = D_8013F420_playState.hiTimeAttack;
     }
 }

@@ -2,13 +2,8 @@
 #include "monkey.h"
 #include "game.h"
 
-typedef struct UnkAEA20 {
-    s32 unk0;
-    u32 unk4;
-} UnkAEA20;
-
 extern Monkey *D_800B4DC8_curMonkey;
-extern UnkAEA20 D_800AEA20_monkeyActionInfo[];
+extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
 extern Game D_800EC410_game;
 
 extern void Monkey_RestartAnim_800331D0(void);
@@ -53,7 +48,7 @@ void Monkey_DecideAlert_80037570(void) {
         Monkey_RestartAnim_800331D0();
     } else if (((D_800B4DC8_curMonkey->flags.w >> 26) & 1) && cond != 0) {
         Monkey_SetAction_80033240(0xB);
-    } else if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 3) & 1) &&
+    } else if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 3) & 1) &&
                D_800B4DC8_curMonkey->shotsLeft > 0) {
         Monkey_RestartAnim_800331D0();
     } else {

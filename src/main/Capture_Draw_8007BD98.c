@@ -1,15 +1,10 @@
 #include "ctx.h"
+#include "player.h"
 #include "game.h"
 
 typedef struct UnkEC410Entry {
     s8 unk0[16504];
 } UnkEC410Entry;
-
-typedef struct {
-    s16 x, y, z;
-    s16 pad6;
-    SVECTOR rot;
-} Pose;
 
 typedef struct {
     u16 min;
@@ -57,7 +52,7 @@ extern Obj6C D_800EC1A0_waterNetModel;
 extern MATRIX D_800E9F00_gadgetBoneMat;
 extern s32 D_800E7DC0_projVerts[];
 extern UnkEC410Entry *D_800EC418_gameOt;
-extern Pose D_800F5290_swim;
+extern SwimState D_800F5290_swim;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800F49D0_gadgetPoseMat;
 extern MATRIX D_800E9D20_boneMats[];
@@ -119,7 +114,7 @@ void Capture_Draw_8007BD98(void) {
         Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC1A0_waterNetModel);
         i1 = 0xC;
         i2 = 0xB;
-        Matrix_FromDir_8001486C(&D_800F5290_swim.rot, &m);
+        Matrix_FromDir_8001486C(&D_800F5290_swim.dir, &m);
         m.t[0] = D_800F5290_swim.x;
         m.t[1] = D_800F5290_swim.y;
         m.t[2] = D_800F5290_swim.z;

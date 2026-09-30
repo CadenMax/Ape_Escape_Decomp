@@ -1,15 +1,6 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
-
-typedef struct {
-    char pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    char pad30[0x30];
-    u16 unk60;
-    u16 unk62;
-} Obj;
 
 typedef struct {
     char pad0[0x20];
@@ -31,17 +22,17 @@ extern void func_80030A50(s32, Scratch *);
 extern void func_80031490(MATRIX *, Scratch *);
 extern void func_800305D0(MATRIX *, VECTOR *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void RoomModel_Project_8001610C(Obj *, MATRIX *, MATRIX *);
+extern void RoomModel_Project_8001610C(GalaxyBody *, MATRIX *, MATRIX *);
 
-void GalaxyMonkey_UpdateEnemy4_8013C3A8(Obj *e) {
+void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
     Scratch *sc = (Scratch *)0x1F800000;
 
-    e->unk2C = 0xA40;
+    e->posZ = 0xA40;
     if (D_8013F442_mode != 1) {
-        e->unk24 += (s16)e->unk60 >> 8;
-        e->unk28 += (s16)e->unk62 >> 8;
-        sc->rot.vx = e->unk60;
-        sc->rot.vy = e->unk62;
+        e->posX += (s16)e->dir.vx >> 8;
+        e->posY += (s16)e->dir.vy >> 8;
+        sc->rot.vx = e->dir.vx;
+        sc->rot.vy = e->dir.vy;
         sc->rot.vz = 0;
     } else {
         sc->rot.vx = -0x1000;
@@ -55,8 +46,8 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(Obj *e) {
     Matrix_Identity_8004639C(sc);
     func_80030A50(D_800EC410_game.frame * 32, sc);
     func_80031490(&D_800E9D20_boneMats, sc);
-    D_800E9D20_boneMats.t[0] = e->unk24;
-    D_800E9D20_boneMats.t[1] = e->unk28;
+    D_800E9D20_boneMats.t[0] = e->posX;
+    D_800E9D20_boneMats.t[1] = e->posY;
     D_800E9D20_boneMats.t[2] = 0xA40;
     if (D_8013F442_mode == 1) {
         sc->sv.vx = 0x800;

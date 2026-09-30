@@ -1,14 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-typedef struct UnkE7890 {
-    char pad00[0x1A];
-    s8 unk1A;
-    char pad1B[1];
-    s8 unk1C;
-} UnkE7890;
-
-extern UnkE7890 D_800E7890_zakoCtl;
+extern ZakoCtl D_800E7890_zakoCtl;
 
 extern void func_80058154(Zako *, s16);
 extern void Zako_OrbitPoint_80056258(Zako *, s16, s16, s16, s32);
@@ -35,7 +28,7 @@ void ZakoAI_Type32_Update_8013FF2C(Zako *z) {
         }
         break;
     case 2:
-        if (Zako_StepSpeedRamp_80056DE4(z, 0x14, (s16) (D_800E7890_zakoCtl.unk1A + 0x50), (s16) (-6 - D_800E7890_zakoCtl.unk1C)) != 0) {
+        if (Zako_StepSpeedRamp_80056DE4(z, 0x14, (s16) (D_800E7890_zakoCtl.value1 + 0x50), (s16) (-6 - D_800E7890_zakoCtl.value2)) != 0) {
             z->unkA8 = 0;
             z->state = 1;
         }

@@ -1,10 +1,12 @@
 #include "ctx.h"
-extern s16 D_800E3940_card, D_800E3944_cardOp, D_8013F2B4_notPocketStation;
+#include "card.h"
+extern CardState D_800E3940_card;
+extern s16 D_800E3944_cardOp, D_8013F2B4_notPocketStation;
 extern void Card_Request_80010000(s32,s32);
 extern void MemCard_PocketCheckType_8013E0B8(void);
 extern void MemCard_PocketSetState_8013CD3C(s32,s32);
 s32 MemCard_PocketOnDownloadCheck_8013D854(void) {
-    switch ((s16)(D_800E3940_card + 8)) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
     case 3:
         MemCard_PocketCheckType_8013E0B8();
         if (D_8013F2B4_notPocketStation != 0) { MemCard_PocketSetState_8013CD3C(0x24,0); break; }

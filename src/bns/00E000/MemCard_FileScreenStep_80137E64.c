@@ -2,7 +2,7 @@
 #include "card.h"
 
 extern s16 D_8013AF7E_state;
-extern s16 D_800E3940_card[];
+extern CardState D_800E3940_card;
 extern s16 D_8013AF92_caller;
 extern s16 D_8013AF80;
 extern CardFile D_800E1940_cardFile;
@@ -32,7 +32,7 @@ s32 MemCard_FileScreenStep_80137E64(void) {
 
     switch (D_8013AF7E_state) {
     case 0:
-        if (D_800E3940_card[2] == 1) {
+        if (D_800E3940_card.op == 1) {
             MemCard_DrawChecking_8013FF2C(1);
         }
         MemCard_DrawMainWindow_80139A54(4);
@@ -48,20 +48,20 @@ s32 MemCard_FileScreenStep_80137E64(void) {
         }
         break;
     case 2:
-        if (D_800E3940_card[2] != 4) {
+        if (D_800E3940_card.op != 4) {
             MemCard_DrawChecking_8013FF2C(1);
         } else {
             func_8014019C();
         }
         MemCard_DrawMainWindow_80139A54(4);
         MemCard_DrawBackground_80139A80();
-        if (D_800E3940_card[2] == 4 && MemCard_ConfirmPressed_8013A418() != 0) {
+        if (D_800E3940_card.op == 4 && MemCard_ConfirmPressed_8013A418() != 0) {
             Sound_PlaySE_800878D0(3);
             return -4;
         }
         break;
     case 4:
-        if (D_800E3940_card[2] != 4 && D_800E3940_card[0] != 1) {
+        if (D_800E3940_card.op != 4 && D_800E3940_card.status != 1) {
             MemCard_DrawChecking_8013FF2C(1);
             r = 0;
         } else {
@@ -92,7 +92,7 @@ s32 MemCard_FileScreenStep_80137E64(void) {
     case 43:
     case 44:
     case 45:
-        if (D_800E3940_card[2] != 4 && D_800E3940_card[0] != 1) {
+        if (D_800E3940_card.op != 4 && D_800E3940_card.status != 1) {
             MemCard_DrawChecking_8013FF2C(1);
             r = 0;
         } else {
@@ -152,8 +152,8 @@ s32 MemCard_FileScreenStep_80137E64(void) {
             break;
         }
         if (r == 1) {
-            D_800E1940_cardFile.slot[D_800E3940_card[3]].room = -1;
-            D_800E1940_cardFile.slot[D_800E3940_card[3]].name[0] = 0;
+            D_800E1940_cardFile.slot[D_800E3940_card.slot].room = -1;
+            D_800E1940_cardFile.slot[D_800E3940_card.slot].name[0] = 0;
             Card_Request_80010000(2, 0);
             k = 0xC;
             goto L3;
@@ -179,7 +179,7 @@ s32 MemCard_FileScreenStep_80137E64(void) {
         }
         if (r == 1) {
             MemCard_SetState_8013784C(8, 0);
-            Card_StoreSave_8001078C(&D_800E1940_cardFile.slot[D_800E3940_card[3]].room);
+            Card_StoreSave_8001078C(&D_800E1940_cardFile.slot[D_800E3940_card.slot].room);
             k = 2;
             goto L2;
         }

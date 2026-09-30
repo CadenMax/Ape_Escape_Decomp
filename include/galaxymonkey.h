@@ -1,0 +1,224 @@
+#ifndef GALAXYMONKEY_H
+#define GALAXYMONKEY_H
+
+#include "pad.h"
+
+// Galaxy Monkey, the Time Station arcade shooter (KKIIDDZZ module bns.0C4800,
+// loaded at 0x80136000). Only this module uses these globals; other modules
+// load their own code and data at the same addresses. Several fields are also
+// reached through absolute aliases, which stay as they are:
+// D_8013F424 = playState.spawnDirX/Y as one word, D_8013F430_level = playState.level,
+// D_8013F442_mode = playState.mode, D_8013FC20 = enemyTargets.centre,
+// D_8013FC30 = enemyTargets.kills, D_8013FC48 = players.pl, D_8013FC55 = pl[0].state,
+// D_8013FCAC = pl[1].level, D_8013FCD8_scorePopups = text.popups,
+// D_8013FD36 = powerUps[0].kind, D_8013FD74 = howToPointer.state,
+// D_8013FDD4 / D_8013FE48 = ships[0] / ships[1] posX.
+// Evidence: docs/galaxy-monkey.md.
+
+// One entry of a model's animation range table (GalaxyBody.ranges): the
+// frames of animation `anim`. The update functions wrap animFrame from end to start.
+typedef struct GalaxyAnimRange {
+    u16 start;              // 0x0
+    s16 end;                // 0x2
+} GalaxyAnimRange;
+
+// A ship, an enemy or an enemy template: 0x74 bytes, the object header of
+// include/player.h (the names there match) plus two direction vectors.
+// Model_Bind_80015AE0 binds the skinned models (ships, enemy types 1-3);
+// GalaxyMonkey_BindStaticModel_801385F8 binds the static ones (types 4 and 5).
+typedef struct GalaxyBody {
+    u32 *model;             // 0x00 model header
+    u8 pad04[0x10];
+    MATRIX *boneMats;       // 0x14 MATRIX * per bone (Matrix_FromDirUp_80014AA4 writes the root)
+    u32 *animData;          // 0x18 animation data
+    u8 pad1C[8];
+    s32 posX;               // 0x24 position; x -0x540..0x540 and y -0x400..0x400 for a ship
+    s32 posY;               // 0x28
+    s32 posZ;               // 0x2C depth: 0xA40 for enemies, 0x3D8 for a respawned ship
+    s32 moveX;              // 0x30 enemy velocity, clamped to +-0x10 by types 1-3
+    s32 moveY;              // 0x34
+    s32 moveZ;              // 0x38
+    u8 pad3C[8];
+    s16 radius;             // 0x44 hit radius: GalaxyMonkey_CheckEnemyHits_8013A308; types 1-3 set it from their scale
+    s16 pad46;
+    s16 hits;               // 0x48 hit points (D_8013F188 per type); type 1 grows as it drops
+    u8 hit;                 // 0x4A set by a player shot; the next frame draws the white flash
+    u8 flashed;             // 0x4B the flash was drawn last frame
+    u16 timer;              // 0x4C ship: invulnerable frames, the ship blinks while it runs
+    u16 target;             // 0x4E enemy: index into D_8013FC18_enemyTargets.target
+    s32 drawKind;           // 0x50 0 = skinned (Model_Draw_80017CF4), 1 = static (RoomModel_Draw_80017F1C)
+    s32 power;              // 0x54 ship: 0 single shot, 1 twin, 2 3-way
+    u8 pad58[4];
+    u16 animFrame;          // 0x5C
+    u16 anim;               // 0x5E index into ranges
+    SVECTOR dir;            // 0x60 facing direction (Matrix_FromDirUp_80014AA4); types 4 / 5 move by dir.vx / dir.vy >> 8
+    SVECTOR up;             // 0x68 up vector; a ship tilts up.vx / up.vy with the stick
+    GalaxyAnimRange *ranges; // 0x70 animation range table
+} GalaxyBody;
+
+// D_8013F458_enemies: 16 slots, 0x78 bytes each. GalaxyMonkey_SpawnEnemy_8013A7D4
+// copies the type's template (D_8013FEA0[type]) into body.
+typedef struct GalaxyEnemy {
+    s32 type;               // 0x00 0 = free, else 1-5 (the update function and D_8013F19C_enemyAwards[type - 1])
+    GalaxyBody body;        // 0x04
+} GalaxyEnemy;
+
+// A player's state, D_8013FC38_players.pl[i] (alias D_8013FC48[i]), 0x38 bytes.
+typedef struct GalaxyPlayer {
+    PadRecv *recv;          // 0x00 libpad receive buffer (&D_800E5390_padBufs[i], GalaxyMonkey_ReadPads_801360F0)
+    u8 actAlign[6];         // 0x04 DualShock actuator alignment (func_8002B88C), 0xFF = unused
+    u8 motor[2];            // 0x0A actuator values: small / large motor (GalaxyMonkey_Vibrate_8013E8AC)
+    u8 padFlags;            // 0x0C bit 0 actuators set up, bit 1 alignment accepted (GalaxyMonkey_SetupPadActuators_8013628C)
+    u8 state;               // 0x0D 0 out, 1 respawn, 2 fly-in, 3+ playing; joined when non-zero
+    u8 flyIn;               // 0x0E fly-in phase (GalaxyMonkey_ShipFlyIn_8013B000): 0 slide to x 0, 1 turn and move to depth 0xA40
+    u8 pad0F;
+    s8 stick[4];            // 0x10 right X, right Y, left X, left Y (GalaxyMonkey_ReadSticks_80138A24), scaled to 0..0x7F magnitude
+    SVECTOR moveDir;        // 0x14 left stick direction
+    SVECTOR aimDir;         // 0x1C right stick direction: the shot direction
+    s16 moveMag;            // 0x24 left stick magnitude 0..0x7F
+    s16 aimMag;             // 0x26 right stick magnitude; fires at >= 0x79
+    u32 score;              // 0x28 capped at 99999999 by the HUD
+    s32 level;              // 0x2C the level counter while playing (playState.level); x 1000 in the time-attack bonus
+    s16 lives;              // 0x30 3 at start; x 10000 in the time-attack bonus
+    s16 vibration;          // 0x32 vibration option (1P / 2P VIBRATION)
+    s16 motorTime[2];       // 0x34 frames left on motor[0] / motor[1]
+} GalaxyPlayer;
+
+// D_8013FC38_players: the pad words and both players, 0x80 bytes (D_8013FCB8_stars follows).
+typedef struct GalaxyPlayers {
+    u32 held1;              // 0x00 port 1 buttons: ~((btn[0] << 8) | btn[1]) plus the left stick as d-pad (PAD_* bits)
+    u32 changed1;           // 0x04 held1 ^ last frame's; held & changed = pressed this frame
+    u32 held2;              // 0x08 port 2
+    u32 changed2;           // 0x0C
+    GalaxyPlayer pl[2];     // 0x10 alias D_8013FC48
+} GalaxyPlayers;
+
+// One byte-code command of the wave script (D_8013F1C4 onward).
+typedef struct GalaxyWaveCmd {
+    u8 op;                  // 0x0
+    u8 a;                   // 0x1
+    s8 b;                   // 0x2
+    s8 c;                   // 0x3
+} GalaxyWaveCmd;
+
+// D_8013F420_playState: the round state, 0x34 bytes (D_8013F458_enemies follows).
+typedef struct GalaxyPlayState {
+    GalaxyWaveCmd *pc;      // 0x00 wave script position (GalaxyMonkey_RunWaveScript_8013B570)
+    s16 spawnDirX;          // 0x04 dir.vx / dir.vy given to new enemies (script b / c << 6; alias D_8013F424 as a word)
+    s16 spawnDirY;          // 0x06 0x1000 at reset
+    s16 unk08;              // 0x08
+    s16 unk0A;
+    s32 wait;               // 0x0C script wait counter
+    s32 level;              // 0x10 level counter (alias D_8013F430_level): enemy slots level / 10 + 2, enemy shots level * 32 / 100
+    u8 *text;               // 0x14 the "LEVEL nnn" string (D_8013EF20_strLevel000)
+    s32 clock;              // 0x18 time-attack clock in frames, 9000 at start, -1 when out
+    s32 delay;              // 0x1C frames before the script runs (300 at reset); the play loop tests 0xF0 / 0x78
+    s16 paused;             // 0x20 set by START in the play loop, cleared by the pause menu
+    s16 mode;               // 0x22 1 how-to demo, 2 NORMAL PLAY, 3 TIME ATTACK, 4 EXIT from pause (alias D_8013F442_mode)
+    s32 joined;             // 0x24 bit 0 player 1, bit 1 player 2 (GalaxyMonkey_JoinScreen_80136744)
+    s32 hiScore;            // 0x28 the high score shown in the HUD (the current mode's)
+    s32 hiNormal;           // 0x2C NORMAL PLAY high score (save word 1)
+    s32 hiTimeAttack;       // 0x30 TIME ATTACK high score (save word 2)
+} GalaxyPlayState;
+
+// A shot: D_8013FD20_playerShots (24) and D_8013FD24_enemyShots (32) point to
+// pools from GalaxyMonkey_AllocShots_80139484 (0x120 and 0x180 bytes).
+typedef struct GalaxyShot {
+    s16 x;                  // 0x0
+    s16 y;                  // 0x2
+    s16 z;                  // 0x4 0xA40
+    u8 owner;               // 0x6 player shots: player + 1; enemy shots: the kind
+    u8 active;              // 0x7
+    union {
+        s32 w;              // copied as one word from the direction
+        struct {
+            s16 vx;
+            s16 vy;
+        } v;
+    } vel;                  // 0x8 direction, 4.12; moves by vel >> 5
+} GalaxyShot;
+
+// D_8013FD30_powerUps: 5 slots, 0xC bytes each (D_8013FD6C_edgeWarnings follows).
+typedef struct GalaxyPowerUp {
+    s16 x;                  // 0x0
+    s16 y;                  // 0x2
+    s16 z;                  // 0x4
+    s16 kind;               // 0x6 0 = free; only kind 1 is spawned (every 8th kill); collecting it raises the ship power
+    s16 vx;                 // 0x8
+    s16 vy;                 // 0xA
+} GalaxyPowerUp;
+
+// A score popup: D_8013FCC0_text.popups (alias D_8013FCD8_scorePopups), 6 of them.
+typedef struct GalaxyPopup {
+    u8 *text;               // 0x0 D_8013F19C_enemyAwards[].str
+    s16 x;                  // 0x4
+    s16 y;                  // 0x6
+    s16 timer;              // 0x8 0x3C at spawn
+    s16 clut;               // 0xA the player's palette
+} GalaxyPopup;
+
+// D_8013FCC0: the text palette, the typewriter message and the score popups, 0x60 bytes.
+typedef struct GalaxyText {
+    u16 clut;               // 0x00 palette for GalaxyMonkey_DrawText_801383A8 / DrawSmallText (GalaxyMonkey_SetTextPalette_80138390)
+    u16 pad02;
+    s32 unk04;
+    u8 *text;               // 0x08 message (GalaxyMonkey_ShowMessage_80138120)
+    s16 x;                  // 0x0C
+    s16 y;                  // 0x0E
+    s16 time;               // 0x10 frames to type before erasing
+    s16 frame;              // 0x12 characters shown = frame >> 3
+    s16 state;              // 0x14 1 typing out, -1 erasing (frame -= 4), 0 off
+    s16 msgClut;            // 0x16 clut at ShowMessage time
+    GalaxyPopup popups[6];  // 0x18 alias D_8013FCD8_scorePopups
+} GalaxyText;
+
+// D_8013FC18_enemyTargets: what enemies home on, 0x20 bytes.
+typedef struct GalaxyTargets {
+    s32 *target[2];         // 0x00 &posX of a joined ship, else &centre (GalaxyMonkey_SetEnemyTargets_8013A70C)
+    s32 centre[3];          // 0x08 (0, 0, 0xA40), alias D_8013FC20
+    s32 unk14;
+    u32 kills;              // 0x18 enemies destroyed; every 8th drops a power-up
+    s32 unk1C;
+} GalaxyTargets;
+
+// A background star: D_8013FCB8_stars points to 64 of them (GalaxyMonkey_InitStars_801378B4).
+typedef struct GalaxyStar {
+    s16 x;                  // 0x0 0..0x1FF
+    s16 y;                  // 0x2 scrolls down by vy; respawns at the top past 0x100
+    s16 vy;                 // 0x4 1..4
+    s16 pad6;
+    u32 color;              // 0x8 GPU tile colour word
+} GalaxyStar;
+
+// D_8013FD80_bonusTally: the time-attack bonus count-up (GalaxyMonkey_BonusTally_8013DFC0), 0x14 bytes.
+typedef struct GalaxyTally {
+    s16 step;               // 0x00 frame counter; GalaxyMonkey_ResetBonusTally_8013DFB4 clears it
+    s16 pad02;
+    s32 lives1;             // 0x04 player 1 lives x 10000, counted into the score
+    s32 level1;             // 0x08 player 1 level x 1000
+    s32 lives2;             // 0x0C player 2
+    s32 level2;             // 0x10
+} GalaxyTally;
+
+// D_8013FD70_howToPointer: the how-to screen's pointer (GalaxyMonkey_HowToMovePointer_8013D07C), 0xC bytes.
+typedef struct GalaxyPointer {
+    s16 x;                  // 0x0 screen position, stepped 8 per frame toward the target
+    s16 y;                  // 0x2
+    s32 state;              // 0x4 0 hidden, 1 left stick, 2 right stick, 3 the power-up; the labels draw while non-zero
+    union {
+        s32 w;
+        struct {
+            s16 x;
+            s16 y;
+        } v;
+    } powerUp;              // 0x8 state 3: the power-up's projected screen position (+2 in y)
+} GalaxyPointer;
+
+// D_8013FD98_gameOverState (GalaxyMonkey_GameOver_8013E754), 8 bytes.
+typedef struct GalaxyGameOver {
+    s16 timer;              // 0x0 frames since game over: "GAME OVER" slides in
+    s16 unk2;               // 0x2
+    s32 loopSe;             // 0x4 the looped SE 0x50 (Sound_PlayLooped_800879B8), -1 = none
+} GalaxyGameOver;
+
+#endif

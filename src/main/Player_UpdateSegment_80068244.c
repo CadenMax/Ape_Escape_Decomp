@@ -3,21 +3,8 @@
 #include "player.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u32 unk4;
-} AnimEntry;
-
-typedef struct {
-    s32 unk0;
-    AnimEntry *unk4;
-    s32 unk8;
-    s32 unkC;
-} AnimSet;
-
-typedef struct {
     u8 pad0[0x48];
-    AnimEntry *unk48;
+    PlayerAnimState *unk48;
     s32 unk4C;
     s32 unk50;
     s32 unk54;
@@ -30,8 +17,8 @@ typedef struct {
 
 extern Player D_800EC2A0_player;
 extern u16 D_800EC2FE_playerState;
-extern AnimSet D_800F4EA0_playerAnimSets[];
-extern AnimEntry *D_800F4EA4_playerStateTable;
+extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
+extern PlayerAnimState *D_800F4EA4_playerStateTable;
 extern s32 D_800F4EA8_playerTransitions;
 extern u8 D_800E69D6_camSlingshotAim;
 extern Pad D_800E53E0_pad;
@@ -47,7 +34,7 @@ void Player_UpdateSegment_80068244(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     Player *c;
     Player *d;
-    AnimEntry *p;
+    PlayerAnimState *p;
     s32 t;
     s32 u;
     s32 x;
@@ -56,12 +43,12 @@ void Player_UpdateSegment_80068244(void) {
     if (D_800EC2A0_player.state < 0x80) {
         p = D_800F4EA4_playerStateTable;
     } else {
-        p = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk4;
+        p = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states;
     }
     c = &D_800EC2A0_player;
     sp->unk48 = p;
-    sp->unk4C = D_800F4EA0_playerAnimSets[c->heldGadget + 1].unk8;
-    sp->unk50 = D_800F4EA0_playerAnimSets[c->heldGadget + 1].unkC;
+    sp->unk4C = D_800F4EA0_playerAnimSets[c->heldGadget + 1].transitions;
+    sp->unk50 = D_800F4EA0_playerAnimSets[c->heldGadget + 1].script;
     c->velZ = 0;
     c->velX = 0;
     c->velY = 0;

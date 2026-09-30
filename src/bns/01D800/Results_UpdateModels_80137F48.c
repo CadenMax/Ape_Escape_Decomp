@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "game.h"
 
 typedef struct Pair {
@@ -36,12 +37,7 @@ typedef struct Item {
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 
-typedef struct Flags {
-    u8 pad0[0x48];
-    s32 unk48;
-} Flags;
-
-extern Flags D_80139B70_textCursor;
+extern TextCursor D_80139B70_textCursor;
 
 extern void func_80030200(s16 *, void *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);

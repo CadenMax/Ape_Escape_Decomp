@@ -1,27 +1,7 @@
 #include "ctx.h"
+#include "player.h"
 
-typedef struct UnkStruct800EC0D0 {
-    s32 unk0;
-    s32 gravt;
-    s32 jump1;
-    s32 jump2;
-    s32 jump3;
-    s32 jump4;
-    s32 flyT;
-    s32 tobim;
-    s32 jumpm;
-    s32 runsp;
-    s32 jusp1;
-    s32 jusp2;
-    s32 jusp3;
-    s32 tobup;
-    s32 tobjp;
-    s32 tobnp;
-    s32 tobdm;
-    s32 toblt;
-} UnkStruct800EC0D0;
-
-extern UnkStruct800EC0D0 D_800EC0D0_kakeruParams;
+extern KakeruParams D_800EC0D0_kakeruParams;
 
 // Resets Spike's movement tuning D_800EC0D0_kakeruParams to its defaults
 // (gravt 173, jump1 -1650, ... toblt 2650). It is the callback of the "VRSN."

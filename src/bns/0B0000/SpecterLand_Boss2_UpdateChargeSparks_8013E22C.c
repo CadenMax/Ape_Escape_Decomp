@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "specterboss2.h"
 #include "game.h"
 
 typedef struct {
@@ -15,18 +16,10 @@ typedef struct {
     u32 xy1;
 } LineG2T;
 
-typedef struct {
-    s16 x, y, z;
-    u8 life;
-    u8 delay;
-    s16 vx, vy, vz;
-    s16 pad;
-} Spark;
-
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Spark D_80144FD8_chargeSparks[];
+extern Boss2Spark D_80144FD8_chargeSparks[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
@@ -35,7 +28,7 @@ void SpecterLand_Boss2_UpdateChargeSparks_8013E22C(void) {
     u32 sxy0[1];
     s32 otz;
     u32 sxy1[1];
-    Spark *p;
+    Boss2Spark *p;
     LineG2T *prim;
     Tag *ot;
     s32 i;

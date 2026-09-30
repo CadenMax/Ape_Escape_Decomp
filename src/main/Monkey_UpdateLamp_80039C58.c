@@ -1,13 +1,8 @@
 #include "ctx.h"
 #include "monkey.h"
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-} StructAEA20;
-
 extern Monkey *D_800B4DC8_curMonkey;
-extern StructAEA20 D_800AEA20_monkeyActionInfo[];
+extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
 extern MATRIX D_800F47F0_poseMats[];
 
 extern s32 Monkey_LampColour_80039BB0(void);
@@ -40,7 +35,7 @@ void Monkey_UpdateLamp_80039C58(void) {
         a = 0;
         break;
     }
-    if (D_800B4DC8_curMonkey->lampFlash > 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 3) & 1)) {
+    if (D_800B4DC8_curMonkey->lampFlash > 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 3) & 1)) {
         b = 1;
     } else if (Monkey_IsHitReacting_80033CA0() != 0 || Monkey_IsIdleOrLooking_80033B30() != 0) {
         b = 1;

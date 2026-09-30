@@ -7,19 +7,12 @@ typedef struct {
 } Anim;
 
 typedef struct {
-    u8 pad0[0x19];
-    s8 unk19;
-    u8 pad1A[3];
-    s8 unk1D;
-} Struct800E7890;
-
-typedef struct {
     u8 pad0[2];
     s8 unk2;
     u8 pad3;
 } Struct800AF410;
 
-extern Struct800E7890 D_800E7890_zakoCtl;
+extern ZakoCtl D_800E7890_zakoCtl;
 extern Struct800AF410 D_800AF410_knockbackTable[];
 
 extern void Zako_CheckHit_800529C0(void);
@@ -49,8 +42,8 @@ u16 Zako_UpdateKnockback_80052A44(Zako *obj) {
             if (Zako_KnockbackBounce_800526A8(obj, ground) != 0)
                 obj->flags.w |= 0x100000;
             v = obj->velY;
-            if (D_800E7890_zakoCtl.unk19 == 1)
-                t = v + D_800E7890_zakoCtl.unk1D;
+            if (D_800E7890_zakoCtl.kbMode == 1)
+                t = v + D_800E7890_zakoCtl.value3;
             else
                 t = v + D_800AF410_knockbackTable[obj->kbIndex].unk2;
             obj->velY = t;

@@ -1,31 +1,8 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Hdr {
-    u8 pad0[0x20];
-    s32 unk20;
-} Hdr;
-
-typedef struct E1240 {
-    s32 unk0;
-    u8 *unk4;
-    s32 unk8;
-} E1240;
-
-typedef struct SpuRegs {
-    u8 pad0[0x1AA];
-    u16 unk1AA;
-    u8 pad1AC[4];
-    s16 unk1B0;
-    s16 unk1B2;
-    s16 unk1B4;
-    s16 unk1B6;
-    u16 unk1B8;
-    u16 unk1BA;
-} SpuRegs;
-
-extern E1240 D_8016ED00_sndBanks[];
-extern Hdr *D_8016F3F0_sndBankHeader;
+extern SndBank D_8016ED00_sndBanks[];
+extern SndBankHdr *D_8016F3F0_sndBankHeader;
 extern u8 *D_80170F48;
 extern SndChannel *D_80170F4C_sndChannel;
 extern SndVoice D_8016E370_sndVoices[];
@@ -37,9 +14,9 @@ extern void Snd_SetMasterVolume_80128098(s32, s32);
 extern s16 Snd_MonoMix_80126E00(s16, s16);
 
 s16 Snd_SetBankSEVolume_80128300(s16 id, s16 vol) {
-    E1240 *e;
-    E1240 *base;
-    Hdr *h;
+    SndBank *e;
+    SndBank *base;
+    SndBankHdr *h;
     s32 off;
     u8 i;
     u16 t;
@@ -47,12 +24,12 @@ s16 Snd_SetBankSEVolume_80128300(s16 id, s16 vol) {
 
     base = D_8016ED00_sndBanks;
     e = &base[id];
-    h = (Hdr *)e->unk4;
+    h = e->hdr;
     D_8016F3F0_sndBankHeader = h;
-    if (e->unk0 != 1) {
+    if (e->used != 1) {
         goto fail;
     }
-    off = h->unk20;
+    off = h->seProgOff;
     if (off == -1) {
         goto fail;
     }
@@ -62,10 +39,10 @@ s16 Snd_SetBankSEVolume_80128300(s16 id, s16 vol) {
     if (vol >= 0x80) {
         goto fail;
     }
-    D_80170F48 = e->unk4 + off;
+    D_80170F48 = (u8 *)e->hdr + off;
     ret = *D_80170F48;
     *D_80170F48 = vol;
-    D_80170F4C_sndChannel = (SndChannel *)(e->unk4 + D_8016F3F0_sndBankHeader->unk20 + 0x10);
+    D_80170F4C_sndChannel = (SndChannel *)((u8 *)e->hdr + D_8016F3F0_sndBankHeader->seProgOff + 0x10);
     for (i = 0; i < 0x18; i++) {
         D_80170F4C_sndChannel->outVol = (D_80170F4C_sndChannel->volume * vol) >> 7;
         D_80170F4C_sndChannel++;
@@ -113,8 +90,8 @@ s16 func_80128544(s16 len) {
     if (len < 0x100 && ctrl->fadeIn == 0) {
         ctrl->fadeOut = 1;
         ctrl->fadeLen = len;
-        ctrl->fadeOutL = D_8016F3F4_spuRegs->unk1B8 >> 8;
-        ctrl->fadeOutR = D_8016F3F4_spuRegs->unk1BA >> 8;
+        ctrl->fadeOutL = D_8016F3F4_spuRegs->curVolL >> 8;
+        ctrl->fadeOutR = D_8016F3F4_spuRegs->curVolR >> 8;
         ret = 0;
     }
     return ret;
@@ -123,15 +100,15 @@ s16 func_80128544(s16 len) {
 void func_801285B0(s16 on, s16 arg1) {
     if (on != 0) {
         if (arg1 != 0) {
-            D_8016F3F4_spuRegs->unk1AA |= 1;
+            D_8016F3F4_spuRegs->ctrl |= 1;
         } else {
-            D_8016F3F4_spuRegs->unk1AA |= 2;
+            D_8016F3F4_spuRegs->ctrl |= 2;
         }
     } else {
         if (arg1 != 0) {
-            D_8016F3F4_spuRegs->unk1AA &= ~1;
+            D_8016F3F4_spuRegs->ctrl &= ~1;
         } else {
-            D_8016F3F4_spuRegs->unk1AA &= ~2;
+            D_8016F3F4_spuRegs->ctrl &= ~2;
         }
     }
 }
@@ -139,15 +116,15 @@ void func_801285B0(s16 on, s16 arg1) {
 void func_8012863C(s16 on, s16 arg1) {
     if (on != 0) {
         if (arg1 != 0) {
-            D_8016F3F4_spuRegs->unk1AA |= 4;
+            D_8016F3F4_spuRegs->ctrl |= 4;
         } else {
-            D_8016F3F4_spuRegs->unk1AA |= 8;
+            D_8016F3F4_spuRegs->ctrl |= 8;
         }
     } else {
         if (arg1 != 0) {
-            D_8016F3F4_spuRegs->unk1AA &= ~4;
+            D_8016F3F4_spuRegs->ctrl &= ~4;
         } else {
-            D_8016F3F4_spuRegs->unk1AA &= ~8;
+            D_8016F3F4_spuRegs->ctrl &= ~8;
         }
     }
 }
@@ -162,8 +139,8 @@ void func_801286C8(s16 l, s16 r) {
         volR = Snd_MonoMix_80126E00((s8) l << 8, (s8) r << 8);
         volL = volR;
     }
-    D_8016F3F4_spuRegs->unk1B0 = volL;
-    D_8016F3F4_spuRegs->unk1B2 = volR;
+    D_8016F3F4_spuRegs->cdVolL = volL;
+    D_8016F3F4_spuRegs->cdVolR = volR;
 }
 
 void func_80128724(s16 l, s16 r) {
@@ -176,6 +153,6 @@ void func_80128724(s16 l, s16 r) {
         volR = Snd_MonoMix_80126E00((s8) l << 8, (s8) r << 8);
         volL = volR;
     }
-    D_8016F3F4_spuRegs->unk1B4 = volL;
-    D_8016F3F4_spuRegs->unk1B6 = volR;
+    D_8016F3F4_spuRegs->extVolL = volL;
+    D_8016F3F4_spuRegs->extVolR = volR;
 }

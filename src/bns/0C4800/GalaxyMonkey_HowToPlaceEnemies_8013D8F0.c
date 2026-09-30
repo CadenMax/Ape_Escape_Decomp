@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 
 typedef struct Entity1 Entity1;
 
@@ -14,24 +15,17 @@ typedef struct Entity {
     s16 unkB0;
 } Entity;
 
-typedef struct Foo {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    u8 pad2C[0x74 - 0x2C];
-} Foo;
-
-extern Foo D_8013FEA0[];
+extern GalaxyBody D_8013FEA0[5];
 
 void GalaxyMonkey_HowToPlaceEnemies_8013D8F0(Entity *arg0, s32 arg1) {
-    D_8013FEA0[0].unk24 = 0x600;
-    D_8013FEA0[0].unk28 = -0x300;
-    D_8013FEA0[1].unk24 = 0x780;
-    D_8013FEA0[1].unk28 = -0x180;
-    D_8013FEA0[2].unk24 = 0x900;
-    D_8013FEA0[2].unk28 = 0;
-    D_8013FEA0[3].unk24 = 0xA80;
-    D_8013FEA0[3].unk28 = 0x180;
-    D_8013FEA0[4].unk24 = 0xC00;
-    D_8013FEA0[4].unk28 = 0x300;
+    D_8013FEA0[0].posX = 0x600;
+    D_8013FEA0[0].posY = -0x300;
+    D_8013FEA0[1].posX = 0x780;
+    D_8013FEA0[1].posY = -0x180;
+    D_8013FEA0[2].posX = 0x900;
+    D_8013FEA0[2].posY = 0;
+    D_8013FEA0[3].posX = 0xA80;
+    D_8013FEA0[3].posY = 0x180;
+    D_8013FEA0[4].posX = 0xC00;
+    D_8013FEA0[4].posY = 0x300;
 }

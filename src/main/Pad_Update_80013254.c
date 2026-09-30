@@ -5,17 +5,9 @@
 
 
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 pad4[0x1E];
-} PadBuf;
-
 extern Pad D_800E53E0_pad;
-extern PadBuf D_800E5390_padBufs[2];
-extern PadBuf D_800E53B2_padBufPort2;
+extern PadRecv D_800E5390_padBufs[2];
+extern PadRecv D_800E53B2_padBufPort2;
 extern s32 D_800E5554_padFlags;
 extern s32 D_800A8B38_demoPlaying;
 extern Game D_800EC410_game;
@@ -28,7 +20,7 @@ extern s32 func_8002B618(s32, s32, s32);
 extern void Pad_Setup_80012CA0(s32);
 extern s32 Demo_NextInput_80013120(void);
 extern void Game_Transition_8005D130(s32, s32, s32);
-extern void Pad_FixRecv_800130D8(PadBuf *);
+extern void Pad_FixRecv_800130D8(PadRecv *);
 extern s32 Pad_StickToDpad_800140D8(s32);
 extern s32 func_80030200(SVECTOR *, void *);
 extern s32 Math_Quadrant_80014160(s32, s32);
@@ -70,7 +62,7 @@ void Pad_Update_80013254(s32 mode) {
     s32 n8;
     s32 k8;
     s8 *o8;
-    PadBuf *pb;
+    PadRecv *pb;
     s32 *qw;
     s32 m;
     s32 v;
@@ -87,9 +79,9 @@ void Pad_Update_80013254(s32 mode) {
         }
         break;
     case 2:
-        if (D_800E5390_padBufs[0].unk1 != 0x73) {
-            D_800E5390_padBufs[0].unk0 = 0xFF;
-            D_800E5390_padBufs[0].unk1 = 0;
+        if (D_800E5390_padBufs[0].id != 0x73) {
+            D_800E5390_padBufs[0].status = 0xFF;
+            D_800E5390_padBufs[0].id = 0;
         }
         break;
     case 6:
@@ -107,16 +99,16 @@ void Pad_Update_80013254(s32 mode) {
         }
     }
     pb = &D_800E53B2_padBufPort2;
-    D_800E53E0_pad.id2 = (pb->unk0 << 8) | pb->unk1;
+    D_800E53E0_pad.id2 = (pb->status << 8) | pb->id;
     Pad_FixRecv_800130D8(pb);
-    a = ~((pb->unk2 << 8) | pb->unk3);
+    a = ~((pb->btn[0] << 8) | pb->btn[1]);
     D_800E53E0_pad.changed2 = D_800E53E0_pad.held2 ^ a;
     D_800E53E0_pad.held2 = a;
     if (D_800A8B38_demoPlaying == 0) {
         pb--;
-        D_800E53E0_pad.id = (pb->unk0 << 8) | pb->unk1;
+        D_800E53E0_pad.id = (pb->status << 8) | pb->id;
         Pad_FixRecv_800130D8(pb);
-        a2v = ~((pb->unk2 << 8) | pb->unk3);
+        a2v = ~((pb->btn[0] << 8) | pb->btn[1]);
         if (mode & 2) {
             a2v = Pad_StickToDpad_800140D8(a2v);
         }

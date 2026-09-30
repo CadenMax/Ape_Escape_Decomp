@@ -1,19 +1,15 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 
 typedef struct {
     s16 x, y, w, h;
 } GRECT;
 
-typedef struct {
-    u8 b0;
-    u8 b1;
-} Pad;
-
 extern Game D_800EC410_game;
 extern GRECT D_80136B40_clearRect;
 extern u8 D_80136B50_bootLoadList[];
-extern Pad D_800E5390_padBufs;
+extern PadRecv D_800E5390_padBufs[2];
 
 extern s32 func_8002E540(s32);
 extern void Load_StartList_80011194(void *);
@@ -87,7 +83,7 @@ s32 Boot_Main_80136000(void) {
     if (Boot_ShowScreen2_80136538() < 0) {
         return 0;
     }
-    if (D_800E5390_padBufs.b0 != 0 || (D_800E5390_padBufs.b1 >> 4) != 7) {
+    if (D_800E5390_padBufs[0].status != 0 || (D_800E5390_padBufs[0].id >> 4) != 7) {
         if (Boot_ShowPadNotice_801366FC() < 0) {
             return 0;
         }

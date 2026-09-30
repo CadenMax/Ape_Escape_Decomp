@@ -1,36 +1,12 @@
 #include "ctx.h"
+#include "specterboss2.h"
 #include "player.h"
-
-typedef struct {
-    u16 min;
-    u16 max;
-} Range;
 
 typedef struct {
     s32 a, b, c, d;
 } T4;
 
-typedef struct Obj {
-    u8 pad0[0x24];
-    VECTOR pos;
-    u8 pad34[0x28];
-    u16 frame;
-    u8 pad5E[2];
-    SVECTOR dir;
-    u8 pad68[0xC];
-    SVECTOR c74;
-    SVECTOR c7C;
-    SVECTOR cur;
-    Range *anims;
-    u16 animIdx;
-    u8 state;
-    u8 flag;
-    SVECTOR vel;
-    u16 timer;
-    u8 pad9E[2];
-} Obj;
-
-extern Obj D_80144AA8_drones[];
+extern Boss2Drone D_80144AA8_drones[];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern Player D_800EC2A0_player;
@@ -43,9 +19,9 @@ extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern void SpecterLand_Boss2_SetDroneAnim_8013F75C(Obj *, s32);
-extern void SpecterLand_Boss2_FireBeam_8013E81C(Obj *, s32);
-extern s32 SpecterLand_Boss2_DrawPart_8013D1FC(Obj *, void *, s32);
+extern void SpecterLand_Boss2_SetDroneAnim_8013F75C(Boss2Drone *, s32);
+extern void SpecterLand_Boss2_FireBeam_8013E81C(Boss2Drone *, s32);
+extern s32 SpecterLand_Boss2_DrawPart_8013D1FC(Boss2Drone *, void *, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
@@ -54,21 +30,21 @@ extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
     SVECTOR v;
     T4 t;
-    Obj *o;
-    Range *r;
+    Boss2Drone *o;
+    Boss2AnimRange *r;
     s32 i;
     s32 k;
     s32 x;
     u8 c;
 
     for (i = 0, o = D_80144AA8_drones; i < 2; i++, o++) {
-        o->cur.vx = o->pos.vx;
-        o->cur.vy = o->pos.vy;
-        o->cur.vz = o->pos.vz;
-        o->frame++;
-        r = (Range *)(o->animIdx * 4 + (s32)o->anims);
-        if (r->max < o->frame) {
-            o->frame = r->min;
+        o->cur.vx = o->posX;
+        o->cur.vy = o->posY;
+        o->cur.vz = o->posZ;
+        o->animFrame++;
+        r = (Boss2AnimRange *)(o->animIdx * 4 + (s32)o->anims);
+        if (r->end < o->animFrame) {
+            o->animFrame = r->start;
         }
         switch (o->state) {
         case 0:
@@ -117,23 +93,23 @@ void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
                 o->vel.vy = ((RAND() >> 8) - 0x80) / 2;
                 o->vel.vz = ((RAND() >> 8) - 0x80) / 2;
             }
-            o->pos.vx += o->vel.vx;
-            o->pos.vy += o->vel.vy;
-            o->pos.vz += o->vel.vz;
-            v.vx = o->vel.pad - o->pos.vx;
-            v.vy = -0x3300 - o->pos.vy;
-            v.vz = 0xBD2 - o->pos.vz;
+            o->posX += o->vel.vx;
+            o->posY += o->vel.vy;
+            o->posZ += o->vel.vz;
+            v.vx = o->vel.pad - o->posX;
+            v.vy = -0x3300 - o->posY;
+            v.vz = 0xBD2 - o->posZ;
             if (func_80030200(&v, &v) > 0x4000) {
-                o->pos.vx += v.vx / 128;
-                o->pos.vy += v.vy / 128;
-                o->pos.vz += v.vz / 128;
+                o->posX += v.vx / 128;
+                o->posY += v.vy / 128;
+                o->posZ += v.vz / 128;
             }
             o->vel.vx = o->vel.vx * 63 / 64;
             o->vel.vy = o->vel.vy * 63 / 64;
             o->vel.vz = o->vel.vz * 63 / 64;
             break;
         case 4:
-            if (o->flag == 0) {
+            if (o->culled == 0) {
                 o->state = 5;
                 SpecterLand_Boss2_SetDroneAnim_8013F75C(o, 1);
                 o->timer = 0;
@@ -163,44 +139,44 @@ void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
             break;
         }
         if ((u8)(o->state - 4) < 2) {
-            v.vx = D_800EC2A0_player.posX - o->pos.vx;
-            v.vy = -0x3320 - o->pos.vy;
-            v.vz = D_800EC2A0_player.posZ - o->pos.vz;
+            v.vx = D_800EC2A0_player.posX - o->posX;
+            v.vy = -0x3320 - o->posY;
+            v.vz = D_800EC2A0_player.posZ - o->posZ;
             func_80030200(&v, &v);
-            o->pos.vx += v.vx / 256;
-            o->pos.vy += v.vy / 256;
-            o->pos.vz += v.vz / 256;
+            o->posX += v.vx / 256;
+            o->posY += v.vy / 256;
+            o->posZ += v.vz / 256;
         }
-        v.vx = o->pos.vx - o->vel.pad;
-        v.vy = o->pos.vy + 0x3300;
-        v.vz = o->pos.vz - 0xBD2;
+        v.vx = o->posX - o->vel.pad;
+        v.vy = o->posY + 0x3300;
+        v.vz = o->posZ - 0xBD2;
         if (func_80030200(&v, &v) > 0x15F900) {
-            o->pos.vx = o->vel.pad + (v.vx * 75 >> 8);
-            o->pos.vy = (v.vy * 75 >> 8) - 0x3300;
-            o->pos.vz = (v.vz * 75 >> 8) + 0xBD2;
+            o->posX = o->vel.pad + (v.vx * 75 >> 8);
+            o->posY = (v.vy * 75 >> 8) - 0x3300;
+            o->posZ = (v.vz * 75 >> 8) + 0xBD2;
         }
-        if (o->pos.vy > -0x3080) {
-            o->pos.vy = -0x3080;
+        if (o->posY > -0x3080) {
+            o->posY = -0x3080;
         }
         if (o->state != 6) {
-            o->dir.vx = D_800EC2A0_player.posX - o->pos.vx;
-            o->dir.vy = D_800EC2A0_player.posY - o->pos.vy;
-            o->dir.vz = D_800EC2A0_player.posZ - o->pos.vz;
+            o->dir.vx = D_800EC2A0_player.posX - o->posX;
+            o->dir.vy = D_800EC2A0_player.posY - o->posY;
+            o->dir.vz = D_800EC2A0_player.posZ - o->posZ;
             func_80030200(&o->dir, &o->dir);
-            o->c74.vx = o->pos.vx;
-            o->c74.vy = o->pos.vy;
-            o->c74.vz = o->pos.vz;
-            o->c7C.vx = o->pos.vx + o->dir.vx / 64;
-            o->c7C.vy = o->pos.vy + o->dir.vy / 64;
-            o->c7C.vz = o->pos.vz + o->dir.vz / 64;
+            o->base.vx = o->posX;
+            o->base.vy = o->posY;
+            o->base.vz = o->posZ;
+            o->tip.vx = o->posX + o->dir.vx / 64;
+            o->tip.vy = o->posY + o->dir.vy / 64;
+            o->tip.vz = o->posZ + o->dir.vz / 64;
         }
         switch (o->state) {
         case 0:
         case 1:
             break;
         default:
-            o->flag = SpecterLand_Boss2_DrawPart_8013D1FC(o, D_80144384_droneScale, 0);
-            Shadow_Draw_8001F624(&o->pos, -0x3010, 0x80, 0);
+            o->culled = SpecterLand_Boss2_DrawPart_8013D1FC(o, D_80144384_droneScale, 0);
+            Shadow_Draw_8001F624((VECTOR *)&o->posX, -0x3010, 0x80, 0);
             break;
         case 2:
             c = (o->timer & 1) * 255;

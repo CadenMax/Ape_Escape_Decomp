@@ -15,11 +15,6 @@ typedef struct {
     s32 unk18;
 } Hdr;
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-} Unk8;
-
 extern Monkey *D_800B4DC8_curMonkey;
 extern Hdr *D_800B4DD4_monkeyHeader;
 extern Game D_800EC410_game;
@@ -27,7 +22,7 @@ extern s16 D_800B4DD8_monkeyNodeCount;
 extern s16 D_800AEC48_roomMonkeyCount;
 extern Tbl *D_800B4DCC_monkeyRoutes;
 extern MonkeyNode *D_800B4DC0_monkeyNodes;
-extern Unk8 D_800AEA20_monkeyActionInfo[];
+extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
 
 extern u16 Monkey_Rand_80032E50(void);
 extern void Monkey_CollisionOn_80033028(void);
@@ -130,7 +125,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     D_800B4DC8_curMonkey->moveX = 0;
     D_800B4DC8_curMonkey->moveY = 0;
     D_800B4DC8_curMonkey->moveZ = 0;
-    if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 4) & 1) && func_80033A0C() == 0) {
+    if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 4) & 1) && func_80033A0C() == 0) {
         D_800B4DC8_curMonkey->height = -0x100;
     } else {
         D_800B4DC8_curMonkey->height = 0x100;

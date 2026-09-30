@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "game.h"
 
 typedef struct Pair {
@@ -39,14 +40,7 @@ typedef struct Item {
     s16 unk86;
 } Item;
 
-typedef struct Ctl {
-    u8 pad0[0x20];
-    void *unk20;
-    u8 pad24[0x48 - 0x24];
-    s32 unk48;
-} Ctl;
-
-extern Ctl D_8013B9D8_textCursor;
+extern TextCursor D_8013B9D8_textCursor;
 extern u8 D_8013B090_script[];
 extern s32 D_800EA120;
 extern s32 D_800E9D40;
@@ -115,7 +109,7 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
             if (D_800EC410_game.gameMode == 0x17) {
                 continue;
             }
-            if (D_8013B9D8_textCursor.unk20 == D_8013B090_script) {
+            if (D_8013B9D8_textCursor.pc == (u16 *)D_8013B090_script) {
                 k = func_8002FB70(D_800EC410_game.frame << 4) / 80 + 0x96;
             } else {
                 k = func_8002FB70(D_800EC410_game.frame << 4) / 50 + 0x8C;

@@ -1,28 +1,11 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
 #include "tag24.h"
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-    u8  pad10[0xD];
-    u8  unk1D;
-    u8  pad1E[0x37];
-    u8  unk55;
-} PadStruct;
-
-typedef struct {
-    u8  pad0[0x1C];
-    s32 unk1C;
-    s16 unk20;
-    s16 unk22;
-} GameStruct;
-
 extern Game D_800EC410_game;
-extern PadStruct D_8013FC38_players;
-extern GameStruct D_8013F420_playState;
+extern GalaxyPlayers D_8013FC38_players;
+extern GalaxyPlayState D_8013F420_playState;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800E7980_viewMatrix[];
@@ -69,11 +52,7 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void Cd_Manage_800125B8(void);
 
-typedef struct {
-    u8 pad[0x28];
-    s32 unk28;
-} Body;
-extern Body D_8013FDB0_ships;
+extern GalaxyBody D_8013FDB0_ships[2];
 extern void GalaxyMonkey_HowToInitShip_8013D560(void);
 extern void GalaxyMonkey_HowToMovePointer_8013D07C(s32);
 extern void GalaxyMonkey_HowToPlaceEnemies_8013D8F0(void);
@@ -135,7 +114,7 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
         GalaxyMonkey_ReadPads_801360F0();
         GalaxyMonkey_PollPadState_801364EC();
         Gfx_SwapBuffers_8005DF78();
-        pad = (D_8013FC38_players.unk0 & D_8013FC38_players.unk4) | (D_8013FC38_players.unk8 & D_8013FC38_players.unkC);
+        pad = (D_8013FC38_players.held1 & D_8013FC38_players.changed1) | (D_8013FC38_players.held2 & D_8013FC38_players.changed2);
         if (pad & 0x860) {
             Sound_PlaySE_800878D0(3);
             break;
@@ -157,9 +136,9 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
-    D_8013F420_playState.unk20 = 0;
+    D_8013F420_playState.paused = 0;
     if (sel == 1) {
-        D_8013F420_playState.unk22 = 4;
+        D_8013F420_playState.mode = 4;
     }
     return sel;
 }

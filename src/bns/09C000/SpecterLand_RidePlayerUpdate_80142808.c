@@ -3,18 +3,8 @@
 #include "game.h"
 #include "pad.h"
 
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-} AnimRange;
-
-typedef struct {
-    s32 unk0;
-    AnimRange *unk4;
-} UnkF4EA0;
-
 extern Player D_800EC2A0_player;
-extern UnkF4EA0 D_800F4EA0_playerAnimSets;
+extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
 extern Pad D_800E53E0_pad;
 extern s32 D_800EC2D4_playerMoveY;
 extern Game D_800EC410_game;
@@ -34,10 +24,10 @@ void SpecterLand_RidePlayerUpdate_80142808(void) {
     D_800EC2A0_player.state = 0;
     D_800EC2A0_player.blendTimer = 0;
     D_800EC2A0_player.animFrame++;
-    D_800EC2A0_player.animData = D_800F4EA0_playerAnimSets.unk0;
-    if ((D_800F4EA0_playerAnimSets.unk4->unk2 < D_800EC2A0_player.animFrame) ||
-        (D_800EC2A0_player.animFrame < D_800F4EA0_playerAnimSets.unk4->unk0)) {
-        D_800EC2A0_player.animFrame = D_800F4EA0_playerAnimSets.unk4->unk0;
+    D_800EC2A0_player.animData = D_800F4EA0_playerAnimSets[0].frames;
+    if ((D_800F4EA0_playerAnimSets[0].states->end < D_800EC2A0_player.animFrame) ||
+        (D_800EC2A0_player.animFrame < D_800F4EA0_playerAnimSets[0].states->start)) {
+        D_800EC2A0_player.animFrame = D_800F4EA0_playerAnimSets[0].states->start;
     }
     if ((D_800E53E0_pad.held & D_800E53E0_pad.changed) & 0xA) {
         D_800EC2D4_playerMoveY = -1;

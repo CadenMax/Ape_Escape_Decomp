@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "pad.h"
 #include "game.h"
 #include "roommodel.h"
@@ -60,23 +61,6 @@ typedef struct {
 } Tile;
 
 typedef struct {
-    u8 pad0[0x10];
-    u8 unk10[8];
-    u8 unk18[8];
-    s16 *unk20;
-    u8 pad24[4];
-    s16 unk28;
-    s16 unk2A;
-    s16 unk2C;
-    u8 pad2E[0x30 - 0x2E];
-    void *unk30;
-    u8 pad34[0x48 - 0x34];
-    s32 unk48;
-    u8 pad4C[0x5C - 0x4C];
-    s32 unk5C;
-} State;
-
-typedef struct {
     u8 pad0[0x18];
     void *unk18;
     u8 pad1C[0x5C - 0x1C];
@@ -98,7 +82,7 @@ extern s16 D_80139A02_waitTimer;
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern Anim D_80139BD0_models[];
-extern State D_80139B70_textCursor;
+extern TextCursor D_80139B70_textCursor;
 extern s16 D_80139894_scriptRaceWin[];
 extern s16 D_8013990C_scriptRaceLose[];
 extern Pad D_800E53E0_pad;
@@ -183,39 +167,39 @@ s32 Results_Update_801368FC(void) {
             t->unk72 = 0;
         }
         if (D_800EC410_game.room == 0xFF) {
-            D_80139B70_textCursor.unk20 = D_80139848_scriptAllLevelsCleared;
+            D_80139B70_textCursor.pc = (u16 *)D_80139848_scriptAllLevelsCleared;
             D_80139B70_textCursor.unk30 = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
         } else {
             switch (D_800EC410_game.gameMode) {
             case 0xC:
                 if (Save_LevelStatus_80096660(D_800EC410_game.level) >= 2) {
-                    D_80139B70_textCursor.unk20 = D_80139678_scriptAllClear;
+                    D_80139B70_textCursor.pc = (u16 *)D_80139678_scriptAllClear;
                     Results_CheckAllCleared_80138AF0();
                 } else {
-                    D_80139B70_textCursor.unk20 = D_801395EC_scriptClear;
+                    D_80139B70_textCursor.pc = (u16 *)D_801395EC_scriptClear;
                     D_800EC410_game.selAdvance = 1;
                 }
                 break;
             case 0x14:
-                D_80139B70_textCursor.unk20 = D_801397C4_scriptTimeAttack;
+                D_80139B70_textCursor.pc = (u16 *)D_801397C4_scriptTimeAttack;
                 break;
             case 0x19:
                 if (D_800EC410_game.exitReason.h == 8) {
-                    D_80139B70_textCursor.unk20 = D_80139894_scriptRaceWin;
+                    D_80139B70_textCursor.pc = (u16 *)D_80139894_scriptRaceWin;
                 } else {
-                    D_80139B70_textCursor.unk20 = D_8013990C_scriptRaceLose;
+                    D_80139B70_textCursor.pc = (u16 *)D_8013990C_scriptRaceLose;
                 }
                 break;
             }
         }
-        D_80139B70_textCursor.unk5C = 0;
+        D_80139B70_textCursor.counter = 0;
         Results_RunScript_801374C4();
-        Results_LookAt_80136000(D_80139B70_textCursor.unk10, D_80139B70_textCursor.unk18);
+        Results_LookAt_80136000(&D_80139B70_textCursor.eye, &D_80139B70_textCursor.target);
         func_80016F54();
         Results_UpdateModels_80137F48(D_80139BD0_models);
         D_80139590_state = 1;
-        D_80139B70_textCursor.unk28 = 0;
-        D_80139B70_textCursor.unk2A = 0;
+        D_80139B70_textCursor.wipePhase = 0;
+        D_80139B70_textCursor.wipeStep = 0;
         Sound_PlaySE_800878D0(0xAC);
         return 0;
     case 1:
@@ -225,14 +209,14 @@ s32 Results_Update_801368FC(void) {
         s32 x, y;
         buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p = (PolyFT4 *)D_800EC410_game.prim;
-        if (D_80139B70_textCursor.unk2A < 6) {
-            x = D_80139B70_textCursor.unk2A * 3 * 64 / 5;
+        if (D_80139B70_textCursor.wipeStep < 6) {
+            x = D_80139B70_textCursor.wipeStep * 3 * 64 / 5;
             if (x > 0xC0) {
                 x = 0xC0;
             }
             y = 2;
         } else {
-            y = (D_80139B70_textCursor.unk2A - 5) * 30;
+            y = (D_80139B70_textCursor.wipeStep - 5) * 30;
             x = 0xC0;
             if (y > 0x80) {
                 y = 0x80;
@@ -248,7 +232,7 @@ s32 Results_Update_801368FC(void) {
         p->y2 = y + 0x80;
         p->x3 = x + 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80139B70_textCursor.unk2C ? 0x193 : 0x183;
+        p->tpage = D_80139B70_textCursor.wipeBuf ? 0x193 : 0x183;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -269,7 +253,7 @@ s32 Results_Update_801368FC(void) {
         p->y2 = y + 0x80;
         p->x3 = 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80139B70_textCursor.unk2C ? 0x190 : 0x180;
+        p->tpage = D_80139B70_textCursor.wipeBuf ? 0x190 : 0x180;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -281,14 +265,14 @@ s32 Results_Update_801368FC(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         D_800EC410_game.prim = (u8 *)p;
-        if (++D_80139B70_textCursor.unk2A >= 0xB) {
-            D_80139B70_textCursor.unk28 = 2;
+        if (++D_80139B70_textCursor.wipeStep >= 0xB) {
+            D_80139B70_textCursor.wipePhase = 2;
         }
         return 0;
         }
     case 2:
         Results_RunScript_801374C4();
-        Results_LookAt_80136000(D_80139B70_textCursor.unk10, D_80139B70_textCursor.unk18);
+        Results_LookAt_80136000(&D_80139B70_textCursor.eye, &D_80139B70_textCursor.target);
         func_80016F54();
         Results_UpdateModels_80137F48(D_80139BD0_models);
         if (D_800EC410_game.gameMode == 0x19) {
@@ -296,11 +280,11 @@ s32 Results_Update_801368FC(void) {
         } else {
             Results_DrawScanlines_801386B8();
         }
-        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || *D_80139B70_textCursor.unk20 == 0x3FC0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_80139B70_textCursor.pc == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_80139590_state = 3;
-            D_80139B70_textCursor.unk28 = 0;
-            D_80139B70_textCursor.unk2A = 10;
+            D_80139B70_textCursor.wipePhase = 0;
+            D_80139B70_textCursor.wipeStep = 10;
         }
         return 0;
     case 3:
@@ -310,15 +294,15 @@ s32 Results_Update_801368FC(void) {
         s32 x, y;
         buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p = (PolyFT4 *)D_800EC410_game.prim;
-        if (D_80139B70_textCursor.unk2A < 6) {
-            x = D_80139B70_textCursor.unk2A * 3 * 64 / 5;
+        if (D_80139B70_textCursor.wipeStep < 6) {
+            x = D_80139B70_textCursor.wipeStep * 3 * 64 / 5;
             if (x > 0xC0) {
                 x = 0xC0;
             }
             y = 2;
         } else {
             x = 0xC0;
-            y = (D_80139B70_textCursor.unk2A - 5) * 30;
+            y = (D_80139B70_textCursor.wipeStep - 5) * 30;
             if (y > 0x80) {
                 y = 0x80;
             }
@@ -333,7 +317,7 @@ s32 Results_Update_801368FC(void) {
         p->y2 = y + 0x80;
         p->x3 = 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80139B70_textCursor.unk2C ? 0x190 : 0x180;
+        p->tpage = D_80139B70_textCursor.wipeBuf ? 0x190 : 0x180;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -354,7 +338,7 @@ s32 Results_Update_801368FC(void) {
         p->y2 = y + 0x80;
         p->x3 = x + 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80139B70_textCursor.unk2C ? 0x193 : 0x183;
+        p->tpage = D_80139B70_textCursor.wipeBuf ? 0x193 : 0x183;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -402,8 +386,8 @@ s32 Results_Update_801368FC(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         D_800EC410_game.prim = (u8 *)p;
-        if (--D_80139B70_textCursor.unk2A < 0) {
-            D_80139B70_textCursor.unk28 = 2;
+        if (--D_80139B70_textCursor.wipeStep < 0) {
+            D_80139B70_textCursor.wipePhase = 2;
         }
         break;
         }

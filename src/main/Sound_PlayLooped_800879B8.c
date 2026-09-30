@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct SoundEntry {
     /* 0x0 */ s16 unk0;
@@ -18,7 +19,7 @@ typedef struct UnkStruct8008850C {
     /* 0x18 */ s32 unk18;
 } UnkStruct8008850C;
 
-extern s16 D_800BF730_sound[];
+extern SoundState D_800BF730_sound;
 extern SoundEntry D_800B2DC8_seTable[];
 extern char D_800A6320_strSndErrorOnLoop[];
 extern char D_800A633C_strSndLoopGetError[];
@@ -39,7 +40,7 @@ s32 Sound_PlayLooped_800879B8(s32 arg0, s32 sound) {
     UnkStruct8008850C *e;
 
     idx = sound & 0xFFF;
-    tbl = D_800BF730_sound;
+    tbl = D_800BF730_sound.bank;
     base = D_800B2DC8_seTable;
     p = &base[idx];
     id = tbl[p->unk0];

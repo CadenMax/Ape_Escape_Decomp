@@ -1,18 +1,12 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ u8 pad04[0xC];
-} StructQ;
-
 extern SndSeq D_8017EBB8_sndSeqs[];
 extern SndVoice D_8017DB30_sndVoices[];
 extern u8 *D_8017EB94_sndSeqData;
 extern SndCtl D_801806C0_sndCtl;
 extern SndChannel *D_8018070C_sndChannel;
-extern StructQ *D_8017EBB4_spuRegs;
+extern SpuRegs *D_8017EBB4_spuRegs;
 
 extern s32 Snd_CalcPan_8012FF58(s32, s32);
 extern s16 Snd_CalcNoteVolume_8012FE88(s32, s32, s32);
@@ -21,7 +15,7 @@ void Snd_CtlPan_80130D34(u8 seq) {
     SndSeq *p;
     SndVoice *e;
     SndVoice *f;
-    StructQ *q;
+    SpuVoiceRegs *q;
     SndCtl *g;
     s32 i;
     u16 t;
@@ -55,13 +49,13 @@ void Snd_CtlPan_80130D34(u8 seq) {
                 f->pan = D_8017EB94_sndSeqData[p->pos + 2];
                 p->data2 = (u8)f->volVel;
                 r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, (u8)f->tone) & 0xFF, 0);
-                q = D_8017EBB4_spuRegs;
+                q = D_8017EBB4_spuRegs->voice;
                 q += (u8)i;
-                q->unk00 = r;
+                q->volL = r;
                 r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, (u8)f->tone) & 0xFF, 1);
-                q = D_8017EBB4_spuRegs;
+                q = D_8017EBB4_spuRegs->voice;
                 q += (u8)i;
-                q->unk02 = r;
+                q->volR = r;
             }
         }
         p->pos += 3;

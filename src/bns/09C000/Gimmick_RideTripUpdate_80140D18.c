@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ridecar.h"
 #include "player.h"
 #include "game.h"
 #include "roomobj.h"
@@ -13,16 +14,10 @@ typedef struct Ent {
     s16 unkC;
 } Ent;
 
-typedef struct Blk {
-    char pad0[0x34];
-    s32 unk34;
-    s32 unk38;
-} Blk;
-
 extern Game D_800EC410_game;
 extern s16 D_800EC2F8_playerFloorObj;
 extern Player D_800EC2A0_player;
-extern Blk D_800E7940_rideCar;
+extern RideCar D_800E7940_rideCar;
 extern s16 D_800B4E70[2];
 extern s16 D_801434C0_rollSEA[2];
 extern s16 D_801434C4_rollSEB[2];
@@ -57,8 +52,8 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
             D_801434C4_rollSEB[1] = 1;
             D_800B4E70[0] = 0x1000;
             D_800B4E70[1] = 0x1000;
-            D_800E7940_rideCar.unk34 = 0;
-            D_800E7940_rideCar.unk38 = 0;
+            D_800E7940_rideCar.prevDist = 0;
+            D_800E7940_rideCar.dist = 0;
             e->unk6 = 0;
         }
         break;

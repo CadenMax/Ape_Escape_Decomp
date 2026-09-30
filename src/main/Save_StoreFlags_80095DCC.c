@@ -1,12 +1,8 @@
 #include "ctx.h"
-
-typedef struct {
-    s32 unk0[0x179];
-    s32 unk5E4[0x20];
-} Struct800E00D8;
+#include "card.h"
 
 extern s32 D_800DFD80_saveFlags[0x20];
-extern Struct800E00D8 D_800E00D8_save;
+extern CardSlot D_800E00D8_save;
 
 extern void Gimmicks_SaveRoomStates_8005AE18(void);
 extern void Gimmicks_WriteSaveProgress_8005B4A0(void);
@@ -18,7 +14,7 @@ s32 Save_StoreFlags_80095DCC(void) {
     Gimmicks_SaveRoomStates_8005AE18();
     Gimmicks_WriteSaveProgress_8005B4A0();
     for (i = 0; i < 0x20; i++) {
-        D_800E00D8_save.unk5E4[i] = D_800DFD80_saveFlags[i];
+        D_800E00D8_save.flags[i] = D_800DFD80_saveFlags[i];
     }
     return 0;
 }

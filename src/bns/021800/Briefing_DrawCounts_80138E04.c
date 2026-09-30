@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "game.h"
 #include "tag24.h"
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -14,13 +15,6 @@ typedef struct {
 } TpSprt;
 
 typedef struct {
-    s16 x;
-    s16 y;
-    u8 pad4[4];
-    u32 *ot;
-} TextState;
-
-typedef struct {
     u8 pad0[4];
     s16 unk4;
     u8 pad6[2];
@@ -31,7 +25,7 @@ typedef struct {
 } Scratch;
 
 extern Game D_800EC410_game;
-extern TextState D_8013B9D8_textCursor;
+extern TextCursor D_8013B9D8_textCursor;
 extern void Briefing_DrawText_80139660(u8 *);
 extern s32 Room_Level_80010CC0(s32);
 extern s32 Save_LevelCoins_80098090(s32);

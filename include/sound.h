@@ -230,4 +230,110 @@ typedef struct SndChannel {
     u8 pad0F;
 } SndChannel;
 
+// The SPU register block at 0x1F801C00. The driver keeps a pointer to it
+// (main D_800E1934_spuRegs, MINI1 D_8017EBB4_spuRegs, MINI2 D_8016F3F4_spuRegs), set by
+// Snd_Init_800A14CC. Register names follow the hardware (nocash psx-spx).
+typedef struct SpuVoiceRegs {
+    s16 volL;               // 0x00 left volume (Snd_VoiceSpuVolume_800A0B44 result)
+    s16 volR;               // 0x02 right volume
+    s16 pitch;              // 0x04 sample rate, 0x1000 = 44.1 kHz (Snd_CalcPitch_8009E674 result)
+    u16 addr;               // 0x06 sample start / 8: SndTone.addr + SndBank.spuAddr
+    u16 adsr1;              // 0x08 SndTone.adsr1; 0 at a hard stop (Snd_StopSeq_800A2C4C)
+    u16 adsr2;              // 0x0A SndTone.adsr2
+    u16 adsrVol;            // 0x0C current envelope level; 0 = the voice can be freed (Snd_FreeVoices_800A056C)
+    u16 repeatAddr;         // 0x0E loop address / 8 (not written by the driver)
+} SpuVoiceRegs;
+
+typedef struct SpuRegs {
+    SpuVoiceRegs voice[24]; // 0x000
+    s16 mainVolL;           // 0x180 (Snd_SetMasterVolume_800A24C0)
+    s16 mainVolR;           // 0x182
+    s16 reverbVolL;         // 0x184 cleared by Snd_Shutdown_800A17F8
+    s16 reverbVolR;         // 0x186
+    u16 keyOnLo;            // 0x188 KON, from SndCtl.keyOnLo each tick (Snd_Tick_8009BB70)
+    u16 keyOnHi;            // 0x18A
+    u16 keyOffLo;           // 0x18C KOFF, from SndCtl.keyOffLo
+    u16 keyOffHi;           // 0x18E
+    u16 pitchModLo;         // 0x190 PMON (not written by the driver)
+    u16 pitchModHi;         // 0x192
+    u16 noiseOnLo;          // 0x194 NON, from SndCtl.noiseOnLo
+    u16 noiseOnHi;          // 0x196
+    u16 reverbOnLo;         // 0x198 EON, from SndCtl.reverbOnLo
+    u16 reverbOnHi;         // 0x19A
+    u16 endxLo;             // 0x19C ENDX
+    u16 endxHi;             // 0x19E
+    u16 unk1A0;             // 0x1A0
+    u16 reverbAddr;         // 0x1A2 reverb work area start / 8
+    u16 irqAddr;            // 0x1A4
+    u16 xferAddr;           // 0x1A6 DMA transfer address / 8 (Snd_StartSpuDma_800A132C)
+    u16 xferFifo;           // 0x1A8
+    u16 ctrl;               // 0x1AA SPUCNT: bit 15 enable, bit 14 unmute, 8-13 noise clock, 4-5 transfer mode, 0-3 CD/ext input (Snd_SetInputEnable_800A29DC)
+    u16 xferCtrl;           // 0x1AC transfer control, 4 = normal (Snd_Init_800A14CC)
+    u16 stat;               // 0x1AE SPUSTAT
+    s16 cdVolL;             // 0x1B0 CD audio volume (Snd_SetCDVolume_800A2AF4)
+    s16 cdVolR;             // 0x1B2
+    s16 extVolL;            // 0x1B4 external input volume (Snd_SetExtVolume_800A2B50)
+    s16 extVolR;            // 0x1B6
+    u16 curVolL;            // 0x1B8 current main volume; the fade out starts from it (Snd_SetBankSEVolume_800A2720)
+    u16 curVolR;            // 0x1BA
+} SpuRegs;
+
+// A bank header ("SShd" data), passed to Snd_OpenBank_800A1B3C. The offsets are from the
+// header start. The driver keeps the current one in main D_800E1930_sndBankHeader,
+// MINI1 D_8017EBB0_sndBankHeader, MINI2 D_8016F3F0_sndBankHeader (Snd_SelectSlot_8009D8A8,
+// Snd_FindSETone_8009E90C) and in SndCtl.bank.
+typedef struct SndBankHdr {
+    s32 unk00;              // 0x00
+    s32 sampleSize;         // 0x04 bytes of sample data DMA'd to the SPU (Snd_OpenBank_800A1B3C)
+    s32 unk08;              // 0x08
+    s32 magic;              // 0x0C "SShd" (0x64685353)
+    s32 progOff;            // 0x10 program table for BGM sequences; -1 = none (Snd_LookupProgram_8009D950)
+    s32 velOff;             // 0x14 velocity curve (D_800E1920_sndVelocityTable)
+    s32 vibOff;             // 0x18 vibrato waveforms (D_800E1924_sndVibWaveIndex)
+    s32 seMapOff;           // 0x1C SE map: u16 count, then per program the offset of its key list (D_800E192C_sndSEProgramTable)
+    s32 seProgOff;          // 0x20 SE program table; its channel records start at +0x10; -1 = no SEs
+} SndBankHdr;
+
+// An open bank: main D_800E1240_sndBanks, MINI1 D_8017E4C0_sndBanks, MINI2 D_8016ED00_sndBanks,
+// 127 x 12 bytes. SndSeq.bank and SndVoice.bank index it.
+typedef struct SndBank {
+    s32 used;               // 0x00 1 = open (Snd_OpenBank_800A1B3C / Snd_CloseBank_800A1DAC)
+    SndBankHdr *hdr;        // 0x04
+    s32 spuAddr;            // 0x08 sample base in SPU RAM / 8; added to SndTone.addr at note on
+} SndBank;
+
+// A tone (one sample zone of a program), 16 bytes. The driver keeps a pointer to the
+// current program's tones (main D_800B4EB0_sndTone, MINI1 D_80180704_sndTone,
+// MINI2 D_80170F44_sndTone), set by Snd_LookupProgram_8009D950; note on steps it by the tone index.
+typedef struct SndTone {
+    u8 keyLo;               // 0x00 lowest key (Snd_ToneKeyInRange_8009E614); SE group for an SE tone (SndVoice.seGroup)
+    u8 keyHi;               // 0x01 highest key; SE priority for an SE tone (SndVoice.sePriority)
+    u8 root;                // 0x02 root key (SndVoice.root); the noise clock for a noise tone
+    u8 fine;                // 0x03 fine tune, read as s8 (SndVoice.fine)
+    u16 addr;               // 0x04 sample address / 8 within the bank (SpuVoiceRegs.addr)
+    u16 adsr1;              // 0x06 SpuVoiceRegs.adsr1; data entry params 4-7 edit it (Snd_CtlDataEntry_8009FBE8)
+    u16 adsr2;              // 0x08 SpuVoiceRegs.adsr2; params 8-11
+    u8 volMode;             // 0x0A SndVoice.volMode (SPU volume sweep bits)
+    u8 volume;              // 0x0B SndVoice.volTone
+    u8 pan;                 // 0x0C 0x40 = centre (Snd_CalcPan_8009E864)
+    u8 bendRange;           // 0x0D SndVoice.bendRange
+    u8 vibWave;             // 0x0E SndVoice.vibWave
+    u8 flags;               // 0x0F 0x01 sustain, 0x02 noise, 0x10 program bend range, 0x20 vibrato, 0x40 program vibrato wave, 0x80 reverb
+} SndTone;
+
+// Game-side sound state, main D_800BF730_sound (0x18 bytes). Aliases inside it:
+// D_800BF732_soundBgmBank = bank[1], D_800BF734_soundStageBank = bank[2].
+typedef struct SoundState {
+    s16 bank[3];            // 0x00 bank handles, -1 = none: [0] common SEs (Sound_LoadBank_80086D84 1), [1] stage bank with the BGM (2), [2] stage SEs (3, or the stage file's second bank); SE ids pick one by their first byte
+    s16 bgmSeq;             // 0x06 BGM sequence handle (Sound_OpenBGM_80087460), -1 = none
+    s16 layered;            // 0x08 the BGM crossfade layer is on (Sound_UpdateBGMLayers_8008772C)
+    s16 unkA;               // 0x0A 0x7F at init (Sound_Init_80086110), not read
+    s16 layerVol;           // 0x0C volume of the faded-in layer channels
+    s16 bgmVol;             // 0x0E BGM volume 0..0x7F, default 0x4B (Sound_ResetVolume_80086500)
+    s16 seVol;              // 0x10 SE volume 0..0x7F, default 0x7F
+    s16 savedBgmVol;        // 0x12 Sound_SaveVolume_800865B4 / Sound_RestoreVolume_800865D4
+    s16 savedSeVol;         // 0x14
+    s16 bgmPlaying;         // 0x16 sequence Sound_StartBGM_80087534 started, -1 = none
+} SoundState;
+
 #endif

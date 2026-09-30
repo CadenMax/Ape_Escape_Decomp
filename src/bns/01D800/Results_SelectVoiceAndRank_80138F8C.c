@@ -1,15 +1,9 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "game.h"
 
-typedef struct {
-    u8 pad0[0x48];
-    s32 unk48;
-    s32 unk4C;
-    s32 unk50;
-} Bar;
-
 extern Game D_800EC410_game;
-extern Bar D_80139B70_textCursor;
+extern TextCursor D_80139B70_textCursor;
 extern s32 D_80139BBC_voiceTrack;
 
 extern s32 Save_LevelStatus_80096660(s32);
@@ -24,7 +18,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     s32 a1;
 
     D_80139B70_textCursor.unk48 = 0;
-    D_80139B70_textCursor.unk4C = 0;
+    D_80139B70_textCursor.xaTrack = 0;
     D_80139B70_textCursor.unk50 = 0;
     if (D_800EC410_game.gameMode == 0xC || D_800EC410_game.gameMode == 0x14) {
         if (Save_LevelStatus_80096660(0x11) > 0) {
@@ -42,9 +36,9 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     case 0xC:
         if (!(D_80139B70_textCursor.unk48 & 2)) {
             if (Save_LevelStatus_80096660(D_800EC410_game.level) >= 2) {
-                D_80139B70_textCursor.unk4C = 0x20;
+                D_80139B70_textCursor.xaTrack = 0x20;
             } else {
-                D_80139B70_textCursor.unk4C = 0x1F;
+                D_80139B70_textCursor.xaTrack = 0x1F;
             }
         }
         break;
@@ -55,7 +49,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         if (p[0] < (u32)D_800EC410_game.stageClock) {
             D_80139B70_textCursor.unk50 = 4;
             if (!(D_80139B70_textCursor.unk48 & 2)) {
-                D_80139B70_textCursor.unk4C = 0x25;
+                D_80139B70_textCursor.xaTrack = 0x25;
             }
         } else {
             if (p[0] >= (u32)D_800EC410_game.bestTime) {
@@ -79,30 +73,30 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
             if (a3 >= a1) {
                 if ((u32)D_800EC410_game.stageClock < D_800EC410_game.bestTime) {
                     if (!(D_80139B70_textCursor.unk48 & 2)) {
-                        D_80139B70_textCursor.unk4C = 0x24;
+                        D_80139B70_textCursor.xaTrack = 0x24;
                     }
                     D_80139B70_textCursor.unk50 = 3;
                 } else {
-                    D_80139B70_textCursor.unk4C = 0;
+                    D_80139B70_textCursor.xaTrack = 0;
                     D_80139B70_textCursor.unk50 = 8;
                 }
             } else {
                 switch (a1) {
                 case 1:
-                    D_80139B70_textCursor.unk4C = 0x21;
+                    D_80139B70_textCursor.xaTrack = 0x21;
                     D_80139B70_textCursor.unk50 = 5;
                     break;
                 case 2:
-                    D_80139B70_textCursor.unk4C = 0x22;
+                    D_80139B70_textCursor.xaTrack = 0x22;
                     D_80139B70_textCursor.unk50 = 6;
                     break;
                 case 3:
-                    D_80139B70_textCursor.unk4C = 0x23;
+                    D_80139B70_textCursor.xaTrack = 0x23;
                     D_80139B70_textCursor.unk50 = 7;
                     break;
                 }
                 if (D_80139B70_textCursor.unk48 & 2) {
-                    D_80139B70_textCursor.unk4C = 0;
+                    D_80139B70_textCursor.xaTrack = 0;
                 }
             }
         }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cd.h"
 #include "hud.h"
 #include "pad.h"
 #include "player.h"
@@ -64,33 +65,12 @@ typedef struct Scratch {
     s32 unk80;
 } Scratch;
 
-typedef struct Tbl16 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-} Tbl16;
-
 typedef struct Snd {
     u8 pad0[0x80];
     s32 unk80;
     u8 pad84[2];
     u16 unk86;
 } Snd;
-
-typedef struct GlobalD {
-    u8 pad0[8];
-    s32 unk8;
-    u8 padC[4];
-    s32 unk10;
-    u8 pad14[0x44 - 0x14];
-    u8 unk44[0x2C];
-} GlobalD;
-
-typedef struct St5290 {
-    u8 pad0[0x14];
-    s16 unk14;
-} St5290;
 
 typedef struct Lim {
     s32 unk0;
@@ -147,14 +127,14 @@ extern Snd *D_800B4E30_idleAnim;
 extern StageObj *D_800B4E84_stageObj;
 extern void (*D_800B4E88_tankRiddenCb)(void);
 extern void (*D_800B4E80_boatRiddenCb)(void);
-extern GlobalD D_800E3950_cd;
-extern Tbl16 D_800F4EA0_playerAnimSets[];
+extern CdManager D_800E3950_cd;
+extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
 extern Gadgets D_800F51E0_gadgets;
 extern HudPanels D_800F4E70_hudPanels;
 extern s32 D_800EC0D4_gravt;
 extern s32 D_800EC0F4_runsp;
 extern s32 D_800EC0EC_tobim;
-extern St5290 D_800F5290_swim;
+extern SwimState D_800F5290_swim;
 extern Lim D_800AF040_surfaceGrip[];
 extern s32 D_800F4EA8_playerTransitions;
 extern void (*D_800B048C_playerActions[])(void);
@@ -266,15 +246,15 @@ void Player_Update_800607E0(void) {
                     D_800B4E30_idleAnim->unk86 = k;
                     func_80025C80(base + k * 20, (u8 *)&s28);
                     s50[0] = 0x80;
-                    Cd_Queue_80012360(0xE, s50, D_800E3950_cd.unk44, 0);
+                    Cd_Queue_80012360(0xE, s50, D_800E3950_cd.result, 0);
                     s28.unk4 = D_800B4E30_idleAnim->unk80;
                     s28.unk8 = 0x14;
-                    Cd_Queue_80012360(2, &s28, D_800E3950_cd.unk44, 0);
-                    Cd_Queue_80012360(0x20, &s28, D_800E3950_cd.unk44, (s32)&D_800EC2A0_player.idleAnimReady);
+                    Cd_Queue_80012360(2, &s28, D_800E3950_cd.result, 0);
+                    Cd_Queue_80012360(0x20, &s28, D_800E3950_cd.result, (s32)&D_800EC2A0_player.idleAnimReady);
                     D_800EC2A0_player.idleAnimQueued = 1;
                     Game_Transition_8005D130(3, 0, 0);
-                    D_800E3950_cd.unk8 = 0;
-                    D_800E3950_cd.unk10 = -1;
+                    D_800E3950_cd.loadPhase = 0;
+                    D_800E3950_cd.seekSector = -1;
                 }
             }
         } else {
@@ -346,9 +326,9 @@ void Player_Update_800607E0(void) {
         sc->unk7E = D_800E53E0_pad.leftTravel;
     }
 
-    sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].unk4 : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk4);
-    sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk8;
-    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unkC;
+    sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].states : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states);
+    sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
+    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
     D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
     if ((*(u16 *)0x1F8003F8 & 0xF) == 1) {
         D_800EC2A0_player.onGround = 0;
@@ -579,9 +559,9 @@ L613A4:
     D_800EC2A0_player.velY = D_800EC2A0_player.prevVelY = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.accelY;
     D_800EC2A0_player.accelX = D_800EC2A0_player.accelY = D_800EC2A0_player.accelZ = D_800EC2A0_player.velX = D_800EC2A0_player.velZ = 0;
     if (Gadget_SwitchOnPress_800679D4()) {
-        sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].unk4 : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk4);
-        sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk8;
-        sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unkC;
+        sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].states : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states);
+        sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
+        sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
         if (D_800EC2A0_player.state >= 0x80) {
             Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? 0x24 : 0);
         }
@@ -785,16 +765,16 @@ L613A4:
                 D_800EC2A0_player.velX = 0;
                 D_800EC2A0_player.velY = -0xA000;
                 D_800EC2A0_player.velZ = 0;
-                if ((sc->unk58 & 0xA) && D_800F5290_swim.unk14 == 0) {
-                    D_800F5290_swim.unk14 = 0x1E;
+                if ((sc->unk58 & 0xA) && D_800F5290_swim.boostTimer == 0) {
+                    D_800F5290_swim.boostTimer = 0x1E;
                 }
             } else if (sc->unk54 & 0xA) {
                 D_800EC2A0_player.velX = D_800EC2A0_player.swimDir.vx << 5;
                 D_800EC2A0_player.velY = D_800EC2A0_player.swimDir.vy << 5;
                 D_800EC2A0_player.velZ = D_800EC2A0_player.swimDir.vz << 5;
                 D_800EC2A0_player.animFrame++;
-                if ((sc->unk58 & 0xA) && D_800F5290_swim.unk14 == 0) {
-                    D_800F5290_swim.unk14 = 0x1E;
+                if ((sc->unk58 & 0xA) && D_800F5290_swim.boostTimer == 0) {
+                    D_800F5290_swim.boostTimer = 0x1E;
                 } else {
                     Pad_Vibrate_8001418C(1, 0x4A, 2);
                 }
@@ -804,8 +784,8 @@ L613A4:
                 D_800EC2A0_player.velZ = D_800EC2A0_player.swimDir.vz * 21;
             }
             {
-                St5290 *r = &D_800F5290_swim;
-                s32 t = r->unk14;
+                SwimState *r = &D_800F5290_swim;
+                s32 t = r->boostTimer;
                 if (t > 0) {
                     Pad_Vibrate_8001418C(1, t * 8, 1);
                     if (t == 0x1C) {
@@ -814,7 +794,7 @@ L613A4:
                     if (t >= 0xB) {
                         Player_SwimBoostWake_8006BF70();
                     }
-                    r->unk14 = t - 1;
+                    r->boostTimer = t - 1;
                 }
             }
             Player_LimitVelChange_80066B3C(0x1000);
@@ -1179,9 +1159,9 @@ L62CC8:
     D_800EC2A0_player.lastPos[0] = D_800EC2A0_player.posX;
     D_800EC2A0_player.lastPos[1] = D_800EC2A0_player.posY;
     D_800EC2A0_player.lastPos[2] = D_800EC2A0_player.posZ;
-    sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].unk4 : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk4);
-    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unkC;
-    Player_RunStateScript_800644B4((s32)sc->unk48, D_800F4EA0_playerAnimSets[0].unkC);
+    sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].states : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states);
+    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
+    Player_RunStateScript_800644B4((s32)sc->unk48, D_800F4EA0_playerAnimSets[0].script);
     if (D_800EC2A0_player.heldGadget != 9) {
         Player_RunStateScript_800644B4((s32)sc->unk48, sc->unk50);
     }

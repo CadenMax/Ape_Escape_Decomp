@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
 #include "tag24.h"
 
@@ -32,28 +33,13 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 vy;
-    s16 pad;
-    u32 color;
-} Star;
-
-typedef struct {
-    u8 pad0[0x1D];
-    u8 unk1D;
-    u8 pad1E[0x55 - 0x1E];
-    u8 unk55;
-} PadStruct;
-
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
-extern Star *D_8013FCB8_stars;
+extern GalaxyStar *D_8013FCB8_stars;
 extern s32 D_8013F020_bgScroll;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
-extern PadStruct D_8013FC38_players;
+extern GalaxyPlayers D_8013FC38_players;
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
@@ -72,7 +58,7 @@ static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 
 void GalaxyMonkey_DrawBackground_80137974(void) {
     u8 *p;
-    Star *s;
+    GalaxyStar *s;
     s32 sc;
     DrawBuf *buf;
     s32 x;
@@ -150,7 +136,7 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
     addp(&buf->ot[0xFFF], p);
     p += sizeof(Tile);
     D_800EC414_gamePrim = p;
-    if (D_8013FC38_players.unk1D + D_8013FC38_players.unk55 > 0) {
+    if (D_8013FC38_players.pl[0].state + D_8013FC38_players.pl[1].state > 0) {
         sc++;
     } else {
         sc = Math_StepToward_800463C4(sc, 0, 8);

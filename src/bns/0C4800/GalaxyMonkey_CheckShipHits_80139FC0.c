@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 
 #define gte_ldir12( r0, r1 ) __asm__ volatile ( \
         "mtc2   %0, $9;"                        \
@@ -27,39 +28,10 @@
         "mfc2   %2, $27"                            \
         : "=r"( r0 ), "=r"( r1 ), "=r"( r2 ) )
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-    u8 owner;
-    u8 active;
-    s16 vx;
-    s16 vy;
-} Particle;
-
-typedef struct {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    u8 pad2C[0x4C - 0x2C];
-    u16 timer;
-    u8 pad4E[0x74 - 0x4E];
-} Player;
-
-typedef struct {
-    s32 state;
-    u8 pad4[0x28 - 0x4];
-    s32 x;
-    s32 y;
-    u8 pad30[0x48 - 0x30];
-    s16 radius;
-    u8 pad4A[0x78 - 0x4A];
-} Obj;
-
-extern Player D_8013FDB0_ships[];
-extern Particle *D_8013FD20_playerShots;
-extern Particle *D_8013FD24_enemyShots;
-extern Obj D_8013F458_enemies[];
+extern GalaxyBody D_8013FDB0_ships[];
+extern GalaxyShot *D_8013FD20_playerShots;
+extern GalaxyShot *D_8013FD24_enemyShots;
+extern GalaxyEnemy D_8013F458_enemies[];
 
 extern void Effect_Spawn_80069918(s32, void *);
 extern void GalaxyMonkey_Vibrate_8013E8AC(s32, s32, s32, s32);
@@ -67,9 +39,9 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void GalaxyMonkey_RespawnShip_8013AEA4(s32);
 
 void GalaxyMonkey_CheckShipHits_80139FC0(s32 idx) {
-    Player *pl;
-    Particle *p;
-    Obj *o;
+    GalaxyBody *pl;
+    GalaxyShot *p;
+    GalaxyEnemy *o;
     SVECTOR *v;
     s32 x, y;
     s32 i;
@@ -105,8 +77,8 @@ tail:
     return;
 start:
     p = D_8013FD20_playerShots;
-    x = pl->x;
-    y = pl->y;
+    x = pl->posX;
+    y = pl->posY;
     for (i = 0; i < 24; i++, p++) {
         if (p->active == 0) {
             continue;
@@ -142,12 +114,12 @@ start:
     }
     o = D_8013F458_enemies;
     for (i = 0; i < 16; i++, o++) {
-        if (o->state == 0) {
+        if (o->type == 0) {
             continue;
         }
-        dx = o->x - x;
-        dy = o->y - y;
-        r = o->radius;
+        dx = o->body.posX - x;
+        dy = o->body.posY - y;
+        r = o->body.radius;
         gte_ldirv(dx, dy, r);
         gte_sqr0();
         gte_stmacv(dx, dy, r);

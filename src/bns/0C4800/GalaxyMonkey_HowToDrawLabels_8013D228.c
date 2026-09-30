@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
 #include "tag24.h"
 
@@ -25,20 +26,9 @@ typedef struct {
     u32 code;
 } Mode;
 
-typedef struct {
-    s16 x, y;
-    s32 flag;
-    s16 x2, y2;
-} Cursor;
-
-typedef struct {
-    u8 pad[6];
-    s16 unk6;
-} Obj;
-
 extern Game D_800EC410_game;
-extern Cursor D_8013FD70_howToPointer;
-extern Obj D_8013FD30_powerUps;
+extern GalaxyPointer D_8013FD70_howToPointer;
+extern GalaxyPowerUp D_8013FD30_powerUps[5];
 extern s32 D_8013FD74;
 extern s16 D_8013FD36;
 extern u8 D_8013EF30_strMove[];
@@ -61,7 +51,7 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
     s32 x, y;
     s32 s, c;
 
-    if (D_8013FD70_howToPointer.flag != 0) {
+    if (D_8013FD70_howToPointer.state != 0) {
         x = D_8013FD70_howToPointer.x;
         y = D_8013FD70_howToPointer.y;
         for (i = 0; i < 3; i++) {
@@ -89,11 +79,11 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
     if (D_800EC410_game.frame <= 0x680) {
         for (j = 0; j < 3; j++) {
             if (j == 2) {
-                if (D_8013FD30_powerUps.unk6 == 0) {
+                if (D_8013FD30_powerUps[0].kind == 0) {
                     continue;
                 }
-                x = D_8013FD70_howToPointer.x2;
-                y = D_8013FD70_howToPointer.y2;
+                x = D_8013FD70_howToPointer.powerUp.v.x;
+                y = D_8013FD70_howToPointer.powerUp.v.y;
             } else {
                 y = 0xBE;
                 if (j == 0) {

@@ -175,4 +175,13 @@ typedef struct MonParams {
     char radarText[30];     // 0x6A text line at the bottom of the radar card
 } MonParams;
 
+// Per-action info: D_800AEA20_monkeyActionInfo[Monkey.action], 8 bytes each (0x218 bytes, 67
+// entries, up to D_800AEC39). Evidence: docs/monkeys.md.
+typedef struct MonkeyActionInfo {
+    s32 anim;               // 0x00 animation clip for the action (Monkey_AnimId_80032EA4)
+    u32 flags;              // 0x04 bits 0-1 hit response (1 = a hit sets action 0x40, 2+ = damage + Monkey_TakeHit);
+                            //      bit 2 ends when the clip ends; bit 3 attack; bit 4 body below the position
+                            //      (height -0x100); bit 5 collision registered; bit 6 can react to Spike
+} MonkeyActionInfo;
+
 #endif

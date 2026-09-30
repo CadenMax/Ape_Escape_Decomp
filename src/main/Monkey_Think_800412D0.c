@@ -3,11 +3,6 @@
 #include "game.h"
 
 typedef struct {
-    u32 unk0;
-    u32 unk4;
-} StateInfo;
-
-typedef struct {
     u8 pad0[0x18];
     s32 unk18;
     s32 unk1C;
@@ -17,7 +12,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern MonParams *D_800B4DB0_monParams;
 extern Hdr *D_800B4DD4_monkeyHeader;
-extern StateInfo D_800AEA20_monkeyActionInfo[];
+extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
 extern Game D_800EC410_game;
 extern u32 D_800AEC40_monkeyClock;
 extern u16 D_800AEC3A_lastCaughtMonkey;
@@ -101,7 +96,7 @@ void Monkey_Think_800412D0(void) {
     if (D_800B4DC8_curMonkey->missileCooldown != 0) {
         D_800B4DC8_curMonkey->missileCooldown--;
     }
-    flag = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 5;
+    flag = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 5;
     flag &= 1;
     D_800B4DC8_curMonkey->flags.w &= ~0x100000;
     if (D_800B4DC8_curMonkey->state == 0 || D_800B4DC8_curMonkey->state == 2) {
@@ -122,7 +117,7 @@ void Monkey_Think_800412D0(void) {
     if (D_800B4DC8_curMonkey->state == 3) {
         D_800B4DC8_curMonkey->catchFlash--;
     } else {
-        if ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 2) & 1) {
+        if ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 2) & 1) {
             Monkey_StepAnim_800330E8();
         }
         switch (D_800B4DC8_curMonkey->action) {
@@ -366,10 +361,10 @@ void Monkey_Think_800412D0(void) {
     if (D_800B4DC8_curMonkey->nodeWait != 0) {
         D_800B4DC8_curMonkey->nodeWait--;
     }
-    if (!flag && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 5) & 1) && !((D_800B4DC8_curMonkey->unk24C >> 1) & 1) &&
+    if (!flag && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 5) & 1) && !((D_800B4DC8_curMonkey->unk24C >> 1) & 1) &&
         !((D_800B4DC8_curMonkey->flags.w >> 30) & 1)) {
         Monkey_CollisionOn_80033028();
-    } else if (flag && !((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 5) & 1)) {
+    } else if (flag && !((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 5) & 1)) {
         Monkey_CollisionOff_80033088();
     }
     if (D_800B4DC8_curMonkey->hitCooldown != 0) {
@@ -399,7 +394,7 @@ void Monkey_Think_800412D0(void) {
                     goto skip;
                 }
             }
-            t = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 & 3;
+            t = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags & 3;
             if (t == 1) {
                 Monkey_SetAction_80033240(0x40);
             } else if (t >= 2) {
@@ -440,7 +435,7 @@ skip:
     D_800B4DC8_curMonkey->prevDir = D_800B4DC8_curMonkey->dir;
     if (((D_800B4DC8_curMonkey->flags.h[1] & 3) == 1 || (D_800B4DC8_curMonkey->flags.h[1] & 3) == 2) && D_800B4DC8_curMonkey->popStep <= 0) {
         D_800B4DC8_curMonkey->popStep++;
-    } else if (D_800B4DC8_curMonkey->alerted == 0 && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 6) & 1) && Monkey_TargetNear_800361D4()) {
+    } else if (D_800B4DC8_curMonkey->alerted == 0 && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 6) & 1) && Monkey_TargetNear_800361D4()) {
         if (!Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) ||
             ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 4) && D_800B4DC8_curMonkey->nodeWait == 0) ||
             ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 8) && !func_80033A0C() &&
@@ -456,7 +451,7 @@ skip:
         D_800B4DC8_curMonkey->flags.w &= ~0x80000;
     }
     D_800B4DC8_curMonkey->animId = Monkey_AnimId_80032EA4();
-    if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 4) & 1) && !func_80033A0C()) {
+    if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 4) & 1) && !func_80033A0C()) {
         D_800B4DC8_curMonkey->height = -0x100;
     } else {
         D_800B4DC8_curMonkey->height = 0x100;

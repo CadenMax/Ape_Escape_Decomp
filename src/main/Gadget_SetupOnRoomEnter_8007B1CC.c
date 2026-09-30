@@ -1,16 +1,11 @@
 #include "ctx.h"
+#include "player.h"
 #include "game.h"
 #include "gadget.h"
 
-typedef struct {
-    u8 pad0[0x18];
-    s16 unk18;
-    s16 unk1A;
-} Cur;
-
 extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
-extern Cur D_800F5290_swim;
+extern SwimState D_800F5290_swim;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800F5283;
 extern void Gadget_SaveLoadout_8007CA38(void);
@@ -73,8 +68,8 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
         break;
     }
     D_800EC392_heldGadget = 9;
-    D_800F5290_swim.unk18 = -1;
-    D_800F5290_swim.unk1A = -1;
+    D_800F5290_swim.voice = -1;
+    D_800F5290_swim.voiceSe = -1;
     D_800F5283 = 1;
     Gadget_Switch_8007ACC4(r, -1);
     Hud_ResetGadgetCursor_80081A10();

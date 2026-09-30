@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 
 typedef struct Entry {
     u16 unk0;
@@ -23,38 +24,6 @@ typedef struct Obj {
     u16 unk86;
 } Obj;
 
-typedef struct Script {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0xC - 4];
-    s32 unkC;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 pad16;
-    s16 unk18;
-    s16 unk1A;
-    s16 unk1C;
-    s16 pad1E;
-    u16 *pc;
-    u16 *unk24;
-    u8 pad28[0x34 - 0x28];
-    s16 unk34;
-    s16 unk36;
-    s16 unk38;
-    s16 unk3A;
-    s16 unk3C;
-    s16 unk3E;
-    s16 unk40;
-    s16 unk42;
-    s32 unk44;
-    u8 pad48[0x50 - 0x48];
-    u16 unk50;
-    u8 pad52[0x58 - 0x52];
-    u32 unk58;
-    u32 unk5C;
-} Script;
-
 typedef struct Event {
     u16 unk0;
     u16 unk2;
@@ -68,7 +37,7 @@ typedef struct Sys {
     u16 unk128;
 } Sys;
 
-extern Script D_80139B70_textCursor;
+extern TextCursor D_80139B70_textCursor;
 extern Obj D_80139BD0_models[];
 extern Event D_801399B0_textEvents[];
 extern u8 D_80139980_strings[];
@@ -86,7 +55,7 @@ extern void Results_DrawTimeAttack_8013849C(void);
 
 // Runs the u16 results script (0x3FC0 ends a frame's run), steps the eye/target lerps, then draws every enabled text event.
 void Results_RunScript_801374C4(void) {
-    Script *s;
+    TextCursor *s;
     u16 *pc;
     u16 op;
     s16 n;
@@ -101,13 +70,13 @@ void Results_RunScript_801374C4(void) {
 
     s = &D_80139B70_textCursor;
     pc = s->pc;
-    if (s->unk58 & 1) {
-        v = s->unk5C;
+    if (s->counterFlags & 1) {
+        v = s->counter;
         if (v < 0xFFFF) {
             v++;
         }
-        s->unk5C = v;
-        s->unk58 |= 2;
+        s->counter = v;
+        s->counterFlags |= 2;
     }
     while ((s16)*pc != 0x3FC0) {
         op = *pc;
@@ -128,29 +97,29 @@ void Results_RunScript_801374C4(void) {
                 break;
             case 17:
                 pc++;
-                D_80139B70_textCursor.unk10 = *pc++;
-                D_80139B70_textCursor.unk12 = *pc++;
-                D_80139B70_textCursor.unk14 = *pc;
+                D_80139B70_textCursor.eye.vx = *pc++;
+                D_80139B70_textCursor.eye.vy = *pc++;
+                D_80139B70_textCursor.eye.vz = *pc;
                 break;
             case 16:
                 pc++;
-                D_80139B70_textCursor.unk18 = *pc++;
-                D_80139B70_textCursor.unk1A = *pc++;
-                D_80139B70_textCursor.unk1C = *pc;
+                D_80139B70_textCursor.target.vx = *pc++;
+                D_80139B70_textCursor.target.vy = *pc++;
+                D_80139B70_textCursor.target.vz = *pc;
                 break;
             case 19:
                 pc++;
-                D_80139B70_textCursor.unk34 = *pc++;
-                D_80139B70_textCursor.unk36 = *pc++;
-                D_80139B70_textCursor.unk38 = *pc++;
-                D_80139B70_textCursor.unk3A = *pc;
+                D_80139B70_textCursor.eyeToX = *pc++;
+                D_80139B70_textCursor.eyeToY = *pc++;
+                D_80139B70_textCursor.eyeToZ = *pc++;
+                D_80139B70_textCursor.eyeSteps = *pc;
                 break;
             case 18:
                 pc++;
-                D_80139B70_textCursor.unk3C = *pc++;
-                D_80139B70_textCursor.unk3E = *pc++;
-                D_80139B70_textCursor.unk40 = *pc++;
-                D_80139B70_textCursor.unk42 = *pc;
+                D_80139B70_textCursor.targetToX = *pc++;
+                D_80139B70_textCursor.targetToY = *pc++;
+                D_80139B70_textCursor.targetToZ = *pc++;
+                D_80139B70_textCursor.targetSteps = *pc;
                 break;
             }
             break;
@@ -181,7 +150,7 @@ void Results_RunScript_801374C4(void) {
         case 0x400:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
-                D_80139BD0_models[n].unk70 = D_80139B70_textCursor.unk50;
+                D_80139BD0_models[n].unk70 = (u16)D_80139B70_textCursor.unk50;
             }
             break;
         case 0x180:
@@ -196,16 +165,16 @@ void Results_RunScript_801374C4(void) {
             break;
         case 0x1C0:
             pc++;
-            D_80139B70_textCursor.unk44 = (s16)*pc;
+            D_80139B70_textCursor.wait = (s16)*pc;
             break;
         case 0x200:
-            if (D_80139B70_textCursor.unk44 != 0) {
-                D_80139B70_textCursor.unk44--;
+            if (D_80139B70_textCursor.wait != 0) {
+                D_80139B70_textCursor.wait--;
                 goto done;
             }
             break;
         case 0x380:
-            if (D_80139B70_textCursor.unk5C < (s16)pc[1]) {
+            if ((u32)D_80139B70_textCursor.counter < (s16)pc[1]) {
                 goto done;
             }
             pc++;
@@ -215,10 +184,10 @@ void Results_RunScript_801374C4(void) {
             D_801399B0_textEvents[(s16)*pc].unk7 = 1;
             break;
         case 0x240:
-            D_80139B70_textCursor.unk24 = pc + 1;
+            D_80139B70_textCursor.loopPc = pc + 1;
             break;
         case 0x280:
-            pc = D_80139B70_textCursor.unk24;
+            pc = D_80139B70_textCursor.loopPc;
             goto done;
         case 0x2C0:
             pc++;
@@ -229,44 +198,44 @@ void Results_RunScript_801374C4(void) {
             Results_PlayXA_80138660();
             continue;
         case 0x300:
-            D_80139B70_textCursor.unk58 = 1;
+            D_80139B70_textCursor.counterFlags = 1;
             break;
         }
         pc++;
     }
 done:
     D_80139B70_textCursor.pc = pc;
-    d = D_80139B70_textCursor.unk3A;
+    d = D_80139B70_textCursor.eyeSteps;
     if (d > 0) {
         s32 dx, dy, dz;
-        dx = (D_80139B70_textCursor.unk34 - D_80139B70_textCursor.unk10) / d;
-        dy = (D_80139B70_textCursor.unk36 - D_80139B70_textCursor.unk12) / d;
-        dz = (D_80139B70_textCursor.unk38 - D_80139B70_textCursor.unk14) / d;
-        D_80139B70_textCursor.unk3A = --d;
-        D_80139B70_textCursor.unk10 += dx;
-        D_80139B70_textCursor.unk12 += dy;
-        D_80139B70_textCursor.unk14 += dz;
+        dx = (D_80139B70_textCursor.eyeToX - D_80139B70_textCursor.eye.vx) / d;
+        dy = (D_80139B70_textCursor.eyeToY - D_80139B70_textCursor.eye.vy) / d;
+        dz = (D_80139B70_textCursor.eyeToZ - D_80139B70_textCursor.eye.vz) / d;
+        D_80139B70_textCursor.eyeSteps = --d;
+        D_80139B70_textCursor.eye.vx += dx;
+        D_80139B70_textCursor.eye.vy += dy;
+        D_80139B70_textCursor.eye.vz += dz;
     }
-    d = D_80139B70_textCursor.unk42;
+    d = D_80139B70_textCursor.targetSteps;
     if (d > 0) {
         s32 dx, dy, dz;
-        dx = (D_80139B70_textCursor.unk3C - D_80139B70_textCursor.unk18) / d;
-        dy = (D_80139B70_textCursor.unk3E - D_80139B70_textCursor.unk1A) / d;
-        dz = (D_80139B70_textCursor.unk40 - D_80139B70_textCursor.unk1C) / d;
-        D_80139B70_textCursor.unk42 = --d;
-        D_80139B70_textCursor.unk18 += dx;
-        D_80139B70_textCursor.unk1A += dy;
-        D_80139B70_textCursor.unk1C += dz;
+        dx = (D_80139B70_textCursor.targetToX - D_80139B70_textCursor.target.vx) / d;
+        dy = (D_80139B70_textCursor.targetToY - D_80139B70_textCursor.target.vy) / d;
+        dz = (D_80139B70_textCursor.targetToZ - D_80139B70_textCursor.target.vz) / d;
+        D_80139B70_textCursor.targetSteps = --d;
+        D_80139B70_textCursor.target.vx += dx;
+        D_80139B70_textCursor.target.vy += dy;
+        D_80139B70_textCursor.target.vz += dz;
     }
     for (e = D_801399B0_textEvents; e->unk7 >= 0; e++) {
         if ((u8)e->unk7 == 0) {
             continue;
         }
-        D_80139B70_textCursor.unk0 = e->unk0;
-        D_80139B70_textCursor.unk2 = e->unk2;
+        D_80139B70_textCursor.x = e->unk0;
+        D_80139B70_textCursor.y = e->unk2;
         switch (e->unk6) {
         case 0:
-            D_80139B70_textCursor.unkC = 0x20;
+            D_80139B70_textCursor.scale = 0x20;
             Results_DrawText_801372CC(Results_NthString_801361D8(D_80139980_strings, e->unk4));
             break;
         case 1:
@@ -279,7 +248,7 @@ done:
             Results_DrawBanner_80138368();
             break;
         case 4:
-            D_80139B70_textCursor.unkC = 0x10;
+            D_80139B70_textCursor.scale = 0x10;
             Results_DrawText_801372CC(Results_NthString_801361D8(D_80139980_strings, e->unk4));
             break;
         case 5:

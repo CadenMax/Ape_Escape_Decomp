@@ -1,12 +1,7 @@
 #include "ctx.h"
+#include "specterboss2.h"
 
-typedef struct Unk80145430 {
-    s8 unk0[9];
-    s8 unk9;
-    s8 unkA[2];
-} Unk80145430;
-
-extern Unk80145430 D_80145430_floorSections[];
+extern Boss2FloorSection D_80145430_floorSections[];
 extern u8 D_801441B8_breakFloorRing[];
 
 extern void SpecterLand_Boss2_SetFloorSectionState_80142508(s32, s32);
@@ -27,7 +22,7 @@ void SpecterLand_Boss2_BreakFloorAt_80142528(s16 *pos) {
         idx = 2;
     }
     SpecterLand_Boss2_SetFloorSectionState_80142508(idx, 2);
-    D_80145430_floorSections[idx].unk9 = 0x32;
+    D_80145430_floorSections[idx].blink = 0x32;
     Effect_SpawnRings_800702E4(pos, D_801441B8_breakFloorRing, 1, 0, 0);
     SpecterLand_Boss2_SpawnShardBurst_8013D4A4(pos);
     Camera_Shake_80048A20(2);

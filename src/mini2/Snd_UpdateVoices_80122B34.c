@@ -1,17 +1,10 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Out {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0xA];
-} Out;
-
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndVoice D_8016E370_sndVoices[];
 extern SndCtl D_80170F00_sndCtl;
-extern Out *D_8016F3F4_spuRegs;
+extern SpuRegs *D_8016F3F4_spuRegs;
 extern u16 *D_8016F3E4_sndVibWaveIndex;
 extern u8 *D_8016F3E8_sndVibWaveData;
 extern u8 D_801358CC_panTable[][2];
@@ -26,8 +19,8 @@ void Snd_UpdateVoices_80122B34(void) {
     SndSeq *p;
     SndCtl *c;
     u8 h;
-    Out *tp;
-    Out *tq;
+    SpuVoiceRegs *tp;
+    SpuVoiceRegs *tq;
     s16 res;
     s16 i;
     u8 note;
@@ -119,8 +112,8 @@ note = D_8016E370_sndVoices[i].pitchNote + ((D_8016E370_sndVoices[i].portaLen - 
                 scale = 0x1000;
             }
             res = ((u16)Snd_CalcPitch_80124248(pan, note, fine, vol, flag) * scale) >> 12;
-            tp = D_8016F3F4_spuRegs + i;
-            tp->unk4 = res;
+            tp = D_8016F3F4_spuRegs->voice + i;
+            tp->pitch = res;
         }
         if (D_8016E370_sndVoices[i].volSlideOn == 1 || D_8016E370_sndVoices[i].panSlideOn == 1 || p->volScaleOn == 1) {
             if (D_8016E370_sndVoices[i].volSlideOn != 0) {
@@ -158,9 +151,9 @@ note = D_8016E370_sndVoices[i].pitchNote + ((D_8016E370_sndVoices[i].portaLen - 
             if (c->mono != 0) {
                 l = r = Snd_MonoMix_80126E00(l, r);
             }
-            tq = D_8016F3F4_spuRegs + i;
-            tq->unk0 = l;
-            tq->unk2 = r;
+            tq = D_8016F3F4_spuRegs->voice + i;
+            tq->volL = l;
+            tq->volR = r;
         }
         p -= D_8016E370_sndVoices[i].seq;
     }

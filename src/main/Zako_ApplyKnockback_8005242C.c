@@ -1,14 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
 
-typedef struct Struct7890 {
-    u8 pad00[0x19];
-    s8 unk19;
-    u8 unk1A;
-    u8 unk1B;
-    u8 unk1C;
-} Struct7890;
-
 typedef struct StructAF410 {
     u8 unk0;
     s8 unk1;
@@ -22,7 +14,7 @@ typedef struct Struct5242CB {
     u16 unk26;
 } Struct5242CB;
 
-extern Struct7890 D_800E7890_zakoCtl;
+extern ZakoCtl D_800E7890_zakoCtl;
 extern s8 D_800E78AF_zakoWeight;
 extern StructAF410 D_800AF410_knockbackTable[];
 
@@ -33,15 +25,15 @@ void Zako_ApplyKnockback_8005242C(Zako *z, Struct5242CB *shape) {
     s16 var_a3;
     StructAF410 *entry;
 
-    switch (D_800E7890_zakoCtl.unk19) {
+    switch (D_800E7890_zakoCtl.kbMode) {
     case 1:
-        speed = (s8) D_800E7890_zakoCtl.unk1A;
-        var_a3 = ((s8) D_800E7890_zakoCtl.unk1C << 12) / 360;
+        speed = (s8) D_800E7890_zakoCtl.value1;
+        var_a3 = ((s8) D_800E7890_zakoCtl.value2 << 12) / 360;
         z->kbMode = 4;
         break;
     case 2:
-        speed = (s8) D_800E7890_zakoCtl.unk1A;
-        var_a3 = (s8) D_800E7890_zakoCtl.unk1C;
+        speed = (s8) D_800E7890_zakoCtl.value1;
+        var_a3 = (s8) D_800E7890_zakoCtl.value2;
         z->kbMode = 5;
         break;
     default:

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "sound.h"
 
 typedef struct {
     u16 x, y, z;
@@ -18,7 +19,7 @@ typedef struct {
     s16 unk6;
 } Struct80087AF8;
 
-extern s16 D_800BF730_sound[];
+extern SoundState D_800BF730_sound;
 extern SoundEntry D_800B2DC8_seTable[];
 extern u8 D_800A630C_strSndErrorOn[];
 
@@ -38,7 +39,7 @@ s32 Sound_PlaySEAt_80087AF8(s32 se, Vec16_3 *pos) {
     s16 idx;
     s16 handle;
 
-    tbl = D_800BF730_sound;
+    tbl = D_800BF730_sound.bank;
     base = D_800B2DC8_seTable;
     p = &base[se];
     if (tbl[p->unk0] < 0) {

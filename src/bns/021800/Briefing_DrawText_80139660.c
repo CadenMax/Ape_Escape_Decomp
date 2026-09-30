@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -8,14 +9,8 @@ typedef struct {
     u16 clut, w, h;
 } Packet;
 
-typedef struct {
-    s16 x, y;
-    u16 clut, tpage;
-    u32 *ot;
-} TextState;
-
 extern Packet *D_800EC414_gamePrim;
-extern TextState D_8013B9D8_textCursor;
+extern TextCursor D_8013B9D8_textCursor;
 extern u8 D_8013B61C_glyphWidths[];
 
 // Draws a glyph string (letters = ASCII - 0x31) at D_8013B9D8_textCursor with

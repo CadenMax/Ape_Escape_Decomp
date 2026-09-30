@@ -1,12 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-typedef struct {
-    u8 pad00[0x10];
-    s16 count;
-} Manager;
-
-extern Manager D_800E7890_zakoCtl;
+extern ZakoCtl D_800E7890_zakoCtl;
 extern Zako D_800E6A20_zako[];
 extern u16 D_800AE9D2_rand2;
 

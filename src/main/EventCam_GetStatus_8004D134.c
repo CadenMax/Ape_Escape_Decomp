@@ -1,20 +1,14 @@
 #include "ctx.h"
-
-typedef struct {
-    char pad0[0x20];
-    s16 unk20;
-    char pad22[4];
-    s8 unk26;
-} StructB8D80;
+#include "camera.h"
 
 typedef struct {
     s32 unk0;
     s32 unk4;
 } StructOut;
 
-extern StructB8D80 D_800B8D80_eventCam;
+extern EventCam D_800B8D80_eventCam;
 
 void EventCam_GetStatus_8004D134(StructOut *out) {
-    out->unk0 = (s32) D_800B8D80_eventCam.unk20;
-    out->unk4 = (s32) D_800B8D80_eventCam.unk26;
+    out->unk0 = (s32) D_800B8D80_eventCam.framesLeft;
+    out->unk4 = (s32) D_800B8D80_eventCam.id;
 }

@@ -2,15 +2,9 @@
 #include "pad.h"
 #include "player.h"
 
-typedef struct Range {
-    u16 lo;
-    u16 hi;
-    s32 pad;
-} Range;
-
 typedef struct Scratch {
     u8 pad0[0x48];
-    Range *unk48;
+    PlayerAnimState *unk48;
     s32 unk4C;
     s32 unk50;
     s32 unk54;
@@ -19,16 +13,9 @@ typedef struct Scratch {
     s32 unk80;
 } Scratch;
 
-typedef struct Anim {
-    s32 unk0;
-    Range *unk4;
-    s32 unk8;
-    s32 unkC;
-} Anim;
-
 extern Player D_800EC2A0_player;
-extern Anim D_800F4EA0_playerAnimSets[];
-extern Range *D_800F4EA4_playerStateTable;
+extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
+extern PlayerAnimState *D_800F4EA4_playerStateTable;
 extern s32 D_800F4EA8_playerTransitions;
 extern s8 D_800E5483_padStickLeftY;
 extern Pad D_800E53E0_pad;
@@ -47,16 +34,16 @@ void Player_UpdateClimb_80067D0C(void) {
     s32 t;
     s32 dy;
     s32 v;
-    Range *r;
+    PlayerAnimState *r;
 
     if (D_800EC2A0_player.state < 0x80) {
         r = D_800F4EA4_playerStateTable;
     } else {
-        r = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk4;
+        r = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states;
     }
     sc->unk48 = r;
-    sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk8;
-    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unkC;
+    sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
+    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
     t = D_800EC2A0_player.climbX - D_800EC2A0_player.targetDir.vx / 128;
     if (D_800EC2A0_player.posX != t) {
         D_800EC2A0_player.posX = (D_800EC2A0_player.posX + t) / 2;
@@ -118,7 +105,7 @@ void Player_UpdateClimb_80067D0C(void) {
             p->posY = p->climbY - p->climbHeight;
         }
         if (dy == 0) {
-            v = D_800EC2A0_player.animFrame - sc->unk48[D_800EC2A0_player.state].lo;
+            v = D_800EC2A0_player.animFrame - sc->unk48[D_800EC2A0_player.state].start;
             if (v == 5 || v == 0xF) {
                 Player_SetState_80064268(0x39);
             }
@@ -140,11 +127,11 @@ void Player_UpdateClimb_80067D0C(void) {
     }
     Vec_TurnTowardXZ_80066CF0(&D_800EC2A0_player.targetDir, &D_800EC2A0_player.dir, 0x155);
     p = &D_800EC2A0_player;
-    if (p->animFrame < sc->unk48[p->state].lo) {
-        p->animFrame = sc->unk48[p->state].hi;
+    if (p->animFrame < sc->unk48[p->state].start) {
+        p->animFrame = sc->unk48[p->state].end;
     }
-    if (p->animFrame > sc->unk48[p->state].hi) {
-        p->animFrame = sc->unk48[p->state].lo;
+    if (p->animFrame > sc->unk48[p->state].end) {
+        p->animFrame = sc->unk48[p->state].start;
     }
     if (p->posY < p->climbY - p->climbHeight) {
         p->posY = p->climbY - p->climbHeight;

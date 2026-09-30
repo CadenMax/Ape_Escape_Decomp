@@ -1,20 +1,12 @@
 #include "ctx.h"
-
-typedef struct Entry {
-    u8 unk00[0x92];
-    u8 unk92;
-    u8 unk93;
-    u8 unk94[0x8];
-    s16 unk9C;
-    u8 unk9E[0x2];
-} Entry;
+#include "specterboss2.h"
 
 extern u8 D_80144BF7;
 extern s32 D_800EC2C4_playerPosX;
-extern Entry D_80144AA8_drones[];
+extern Boss2Drone D_80144AA8_drones[];
 
 void SpecterLand_Boss2_DronesAttack_8013F964(void) {
-    Entry *p;
+    Boss2Drone *p;
     s32 i;
     u8 mode;
 
@@ -24,19 +16,19 @@ void SpecterLand_Boss2_DronesAttack_8013F964(void) {
         if (D_800EC2C4_playerPosX > 0) {
             p++;
         }
-        if (p->unk92 == 3) {
-            p->unk92 = 4;
-            p->unk9C = 0;
-            p->unk93 = mode;
+        if (p->state == 3) {
+            p->state = 4;
+            p->timer = 0;
+            p->culled = mode;
         }
     } else {
         i = 0;
         p = &D_80144AA8_drones[0];
         for (; i < 2; i++) {
-            if (p->unk92 == 3) {
-                p->unk92 = 4;
-                p->unk9C = 0;
-                p->unk93 = 1;
+            if (p->state == 3) {
+                p->state = 4;
+                p->timer = 0;
+                p->culled = 1;
             }
             p++;
         }

@@ -1,33 +1,25 @@
 #include "ctx.h"
+#include "gadget.h"
 #include "game.h"
-
-typedef struct UnkArgSub {
-    s8 unk0[16];
-} UnkArgSub;
-
-typedef struct UnkArg80039E70 {
-    UnkArgSub *unk0;
-    s8 unk4[0xC];
-} UnkArg80039E70;
 
 typedef struct UnkE9D20 {
     s32 unk0[8];
 } UnkE9D20;
 
 extern Game D_800EC410_game;
-extern UnkArg80039E70 D_800EC120_gadgetModels[];
+extern GadgetModel D_800EC120_gadgetModels[];
 extern s32 D_800E7DC0_projVerts[];
 extern MATRIX D_800F51E4;
 
-extern void Model_ProjectRigid_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
-extern void Model_Draw_80017CF4(u32 *, s32 *, UnkArg80039E70 *);
+extern void Model_ProjectRigid_800161E0(GadgetModel *, UnkE9D20 *, s32 *);
+extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
 
 void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *arg1, s16 stretch) {
     MATRIX clubMtx;
     u32 *ot;
-    UnkArg80039E70 *p;
+    GadgetModel *p;
     u32 glow;
 
     p = D_800EC120_gadgetModels;

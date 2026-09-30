@@ -1,20 +1,14 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct {
-    /* 0x00 */ u8 pad0[0xC];
-    /* 0x0C */ u16 unkC;
-    /* 0x0E */ u8 padE[2];
-} Unk8016F3F4;
-
 extern SndSeq D_800F5B80_sndSeqs[];
 extern u16 D_800E08B0_sndVoices[][51];
-extern Unk8016F3F4 *D_800E1934_spuRegs;
+extern SpuRegs *D_800E1934_spuRegs;
 extern SndCtl D_800F7680_sndCtl;
 
 void Snd_FreeVoices_800A056C(void) {
     SndCtl *g;
-    Unk8016F3F4 *e;
+    SpuVoiceRegs *e;
     SndSeq *p;
     u16 i;
     u16 j;
@@ -46,8 +40,8 @@ void Snd_FreeVoices_800A056C(void) {
     }
 
     for (i = 0; i < 0x18; i++) {
-        e = D_800E1934_spuRegs + i;
-        if ((e->unkC & 0x7FFF) < 0x10) {
+        e = D_800E1934_spuRegs->voice + i;
+        if ((e->adsrVol & 0x7FFF) < 0x10) {
             if (D_800E08B0_sndVoices[i][4] == 1) {
                 if (D_800E08B0_sndVoices[i][0xD] != 0) {
                     g->seVoices -= (g->seVoices != 0);

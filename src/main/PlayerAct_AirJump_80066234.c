@@ -3,20 +3,13 @@
 #include "pad.h"
 
 typedef struct {
-    u8 unk0[0x24];
-    s32 runsp;
-    u8 unk28[0x30 - 0x28];
-    s32 jusp3;
-} UnkEC0D0;
-
-typedef struct {
     u8 unk0[0x64];
     u16 unk64;
 } Scratch;
 
 extern Pad D_800E53E0_pad;
 extern Player D_800EC2A0_player;
-extern UnkEC0D0 D_800EC0D0_kakeruParams;
+extern KakeruParams D_800EC0D0_kakeruParams;
 extern s32 D_800EC0E0_jump3;
 
 // Player action 19, the mid-air second jump: vertical velocity = jump3, and a

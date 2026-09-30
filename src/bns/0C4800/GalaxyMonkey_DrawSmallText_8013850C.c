@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
 #include "tag24.h"
 
@@ -12,10 +13,7 @@ typedef struct {
 } Packet;
 
 extern Game D_800EC410_game;
-typedef struct {
-    u16 clut;
-} SparkState;
-extern SparkState D_8013FCC0;
+extern GalaxyText D_8013FCC0;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

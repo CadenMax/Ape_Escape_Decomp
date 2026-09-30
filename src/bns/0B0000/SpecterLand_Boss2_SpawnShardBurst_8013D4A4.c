@@ -1,15 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s8  unk8;
-    s8  unk9;
-    s8  unkA;
-    s8  unkB;
-} Particle;
+#include "specterboss2.h"
 
 typedef struct {
     u16 x;
@@ -18,7 +8,7 @@ typedef struct {
 } SrcPos;
 
 extern u16 D_800AE9D0_rand1;
-extern Particle D_80144C18_shards[80];
+extern Boss2Shard D_80144C18_shards[80];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -33,12 +23,12 @@ void SpecterLand_Boss2_SpawnShardBurst_8013D4A4(void *arg0) {
     y = src->y;
     z = src->z;
     for (i = 79; i >= 0; i--) {
-        D_80144C18_shards[i].unkA = ((RND() >> 8) & 0x1F) + 0x28;
-        D_80144C18_shards[i].unk0 = x + (((RND() >> 8) - 0x80) * 2);
-        D_80144C18_shards[i].unk2 = y - (((RND() >> 8) - 0x80) * 2);
-        D_80144C18_shards[i].unk4 = z + (((RND() >> 8) - 0x80) * 2);
-        D_80144C18_shards[i].unk8 = ((RND() >> 8) - 0x80) / 2;
-        D_80144C18_shards[i].unk6 = -((RND() >> 8) & 0x3F) - 0x20;
-        D_80144C18_shards[i].unk9 = ((RND() >> 8) - 0x80) / 2;
+        D_80144C18_shards[i].life = ((RND() >> 8) & 0x1F) + 0x28;
+        D_80144C18_shards[i].x = x + (((RND() >> 8) - 0x80) * 2);
+        D_80144C18_shards[i].y = y - (((RND() >> 8) - 0x80) * 2);
+        D_80144C18_shards[i].z = z + (((RND() >> 8) - 0x80) * 2);
+        D_80144C18_shards[i].vx = ((RND() >> 8) - 0x80) / 2;
+        D_80144C18_shards[i].vy = -((RND() >> 8) & 0x3F) - 0x20;
+        D_80144C18_shards[i].vz = ((RND() >> 8) - 0x80) / 2;
     }
 }

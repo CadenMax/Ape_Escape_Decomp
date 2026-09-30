@@ -1,12 +1,14 @@
 #include "ctx.h"
+#include "card.h"
 typedef struct { char data[0x7A0]; } Save;
-extern s16 D_800E3940_card, D_800E3946_cardSlot;
+extern CardState D_800E3940_card;
+extern s16 D_800E3946_cardSlot;
 extern Save D_800E1AC0_cardSaves[];
 extern void MemCard_SetState_8013784C(s32,s32);
 extern void Card_StoreSave_8001078C(Save*);
 extern void Card_Request_80010000(s32,s32);
 s32 MemCard_OnSaveCheck_8013853C(void) {
-    switch ((s16)(D_800E3940_card + 8)) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
     case 8:
         MemCard_SetState_8013784C(8,0);
         Card_StoreSave_8001078C(&D_800E1AC0_cardSaves[D_800E3946_cardSlot]);

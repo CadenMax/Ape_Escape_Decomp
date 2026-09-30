@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct {
-    u8 unk000[0x184];
-    s16 mvolL;
-    s16 mvolR;
-} SpuRegs;
-
 extern SndCtl D_80170F00_sndCtl;
 extern s16 Snd_MonoMix_80126E00(s16, s16);
 
@@ -22,7 +16,7 @@ void Snd_SetReverbDepth_80127DAC(s16 left, s16 right) {
             r = Snd_MonoMix_80126E00((s16)(left << 8), (s16)(right << 8));
             l = r;
         }
-        spu->mvolL = l;
-        spu->mvolR = r;
+        spu->reverbVolL = l;
+        spu->reverbVolR = r;
     }
 }

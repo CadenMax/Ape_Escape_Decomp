@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cd.h"
 #include "player.h"
 #include "game.h"
 
@@ -6,17 +7,9 @@ typedef struct Rect8 {
     s16 x, y, w, h;
 } Rect8;
 
-typedef struct Save {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} Save;
-
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern Save D_800E3950_cd;
+extern CdManager D_800E3950_cd;
 extern s32 D_800E3958;
 extern s32 D_800E3960_cdSeekSector;
 extern s16 D_800EC388_playerCookies;
@@ -79,9 +72,9 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
     D_800EC410_game.exitReason.h = mode;
     switch (mode & 0xFF) {
     case 1:
-        D_800E3950_cd.unk4 = -1;
-        D_800E3950_cd.unk8 = 0;
-        D_800E3950_cd.unk10 = -1;
+        D_800E3950_cd.exitStep = -1;
+        D_800E3950_cd.loadPhase = 0;
+        D_800E3950_cd.seekSector = -1;
         StageClock_Stop_8005DD58();
         D_800B02A2_clockHold = 0;
         D_800EC410_game.stageClock = 0;
@@ -203,8 +196,8 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         break;
     case 3:
     case 12:
-        D_800E3950_cd.unk4 = -1;
-        D_800E3950_cd.unk10 = -1;
+        D_800E3950_cd.exitStep = -1;
+        D_800E3950_cd.seekSector = -1;
         break;
     case 4:
         D_800E3960_cdSeekSector = -1;
@@ -253,9 +246,9 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         break;
     case 11:
         StageClock_Stop_8005DD58();
-        D_800E3950_cd.unk4 = -1;
-        D_800E3950_cd.unk8 = 0;
-        D_800E3950_cd.unk10 = -1;
+        D_800E3950_cd.exitStep = -1;
+        D_800E3950_cd.loadPhase = 0;
+        D_800E3950_cd.seekSector = -1;
         Room_StoreStateOnExit_8009708C(room);
         Sound_FadeOutBGM_800876E4();
         D_800EC388_playerCookies = 0;

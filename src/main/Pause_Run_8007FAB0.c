@@ -21,10 +21,6 @@ typedef struct {
 } Menu;
 
 typedef struct {
-    s32 unk0[4];
-} Model;
-
-typedef struct {
     u8 *s[5];
 } Help;
 
@@ -48,8 +44,8 @@ extern u8 D_800B2770_noLabel[];
 extern u8 D_800B2774_returnLabel[];
 extern u8 D_800B2794_retryLabel[];
 extern u8 D_800A61C4_strPacketFlow[];
-extern Model D_800EC120_gadgetModels[];
-extern Model D_800EC190_rcRemoteModel[];
+extern GadgetModel D_800EC120_gadgetModels[];
+extern GadgetModel D_800EC190_rcRemoteModel[];
 extern s32 D_800E7DC0_projVerts[];
 extern MATRIX D_800AF180_aspectMatrix;
 extern MATRIX D_800E7980_viewMatrix;
@@ -57,9 +53,9 @@ extern MATRIX D_800E7980_viewMatrix;
 extern void Cd_Manage_800125B8(void);
 extern void func_80012C70(u8 *, s32, s32);
 extern void Pad_Update_80013254(s32);
-extern void Model_ProjectRigid_800161E0(Model *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(u32 *, s32 *, Model *);
-extern void Model_DrawWireframe_8001C938(u32 *, s32 *, Model *);
+extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
+extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
+extern void Model_DrawWireframe_8001C938(u32 *, s32 *, GadgetModel *);
 extern void func_800286EC(s32);
 extern void func_800289F8(Rect16 *, void *);
 extern void func_80028BD8(u32 *, s32);

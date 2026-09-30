@@ -1,24 +1,11 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "inline_n.h"
 #include "gte_extra.h"
 
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s32 state;
-    s32 xy;
-} Cursor;
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 pad4;
-    s16 unk6;
-} Target;
-
-extern Cursor D_8013FD70_howToPointer;
-extern Target D_8013FD30_powerUps;
+extern GalaxyPointer D_8013FD70_howToPointer;
+extern GalaxyPowerUp D_8013FD30_powerUps[5];
 extern MATRIX D_800E7980_viewMatrix;
 
 extern s16 Math_StepToward_800463C4(s32, s32, s32);
@@ -47,7 +34,7 @@ void GalaxyMonkey_HowToMovePointer_8013D07C(s32 state) {
         D_8013FD70_howToPointer.state = state;
         break;
     case 3:
-        if (D_8013FD30_powerUps.unk6 == 0) {
+        if (D_8013FD30_powerUps[0].kind == 0) {
             D_8013FD70_howToPointer.state = 0;
             return;
         }
@@ -55,8 +42,8 @@ void GalaxyMonkey_HowToMovePointer_8013D07C(s32 state) {
         func_8002FB50(&D_800E7980_viewMatrix);
         sp = (SVECTOR *)0x1F800000;
         sp[4].vz = 0xA40;
-        sp[4].vx = D_8013FD30_powerUps.x;
-        sp[4].vy = D_8013FD30_powerUps.y;
+        sp[4].vx = D_8013FD30_powerUps[0].x;
+        sp[4].vy = D_8013FD30_powerUps[0].y;
         gte_ldv0_m(&sp[4]);
         gte_rtps();
         gte_stsxy_m(&sp[4]);
@@ -64,7 +51,7 @@ void GalaxyMonkey_HowToMovePointer_8013D07C(s32 state) {
         D_8013FD70_howToPointer.x = Math_StepToward_800463C4(D_8013FD70_howToPointer.x, sp[4].vx, 8);
         D_8013FD70_howToPointer.y = Math_StepToward_800463C4(D_8013FD70_howToPointer.y, sp[4].vy, 8);
         D_8013FD70_howToPointer.state = state;
-        D_8013FD70_howToPointer.xy = *(s32 *)&sp[4];
+        D_8013FD70_howToPointer.powerUp.w = *(s32 *)&sp[4];
         break;
     }
     if (state > 0 && prev != state) {

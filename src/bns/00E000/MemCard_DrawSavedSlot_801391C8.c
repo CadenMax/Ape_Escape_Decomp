@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "card.h"
 #include "pad.h"
 #include "game.h"
 #include "tag24.h"
@@ -36,7 +37,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
 extern s16 D_8013AF86_infoPage;
-extern s16 D_800E3940_card[];
+extern CardState D_800E3940_card;
 extern TexEnt D_8013AFD4_fileScreenTex[];
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -61,11 +62,11 @@ s32 MemCard_DrawSavedSlot_801391C8(void) {
             Sound_PlaySE_800878D0(4);
         }
     }
-    MemCard_DrawSlotInfo_80138DD8(1, D_800E3940_card[3]);
+    MemCard_DrawSlotInfo_80138DD8(1, D_800E3940_card.slot);
     MemCard_DrawSlotCursor_80139588(0x38, 0x48);
     P->len = 9;
     P->code = 0x2D;
-    P->clut = D_8013AFD4_fileScreenTex[D_800E3940_card[3] + 0xB].clut;
+    P->clut = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].clut;
     P->tpage = 0x87;
     P->x0 = 0xF8;
     P->y0 = 0x50;
@@ -75,14 +76,14 @@ s32 MemCard_DrawSavedSlot_801391C8(void) {
     P->y2 = 0x70;
     P->x3 = 0x138;
     P->y3 = 0x70;
-    P->u0 = D_8013AFD4_fileScreenTex[D_800E3940_card[3] + 0xB].u;
-    P->v0 = D_8013AFD4_fileScreenTex[D_800E3940_card[3] + 0xB].v;
-    P->u1 = D_8013AFD4_fileScreenTex[D_800E3940_card[3] + 0xB].u + 0x3F;
-    P->v1 = D_8013AFD4_fileScreenTex[D_800E3940_card[3] + 0xB].v;
-    P->u2 = D_8013AFD4_fileScreenTex[D_800E3940_card[3] + 0xB].u;
-    P->v2 = D_8013AFD4_fileScreenTex[D_800E3940_card[3] + 0xB].v + 0x1F;
-    P->u3 = D_8013AFD4_fileScreenTex[D_800E3940_card[3] + 0xB].u + 0x3F;
-    P->v3 = D_8013AFD4_fileScreenTex[D_800E3940_card[3] + 0xB].v + 0x1F;
+    P->u0 = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].u;
+    P->v0 = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].v;
+    P->u1 = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].u + 0x3F;
+    P->v1 = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].v;
+    P->u2 = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].u;
+    P->v2 = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].v + 0x1F;
+    P->u3 = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].u + 0x3F;
+    P->v3 = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].v + 0x1F;
     {
         Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);

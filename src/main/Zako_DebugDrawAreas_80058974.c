@@ -3,26 +3,6 @@
 #include "game.h"
 
 typedef struct {
-    u8 pad0[0x10];
-    u16 unk10;
-    u16 unk12;
-    u8 pad14[2];
-    u8 unk16;
-    u8 pad17[9];
-} Entry;
-
-typedef struct {
-    s32 unk0;
-    Entry *unk4;
-    s32 unk8;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    u8 pad12[3];
-    u8 unk15;
-} Unk7890;
-
-typedef struct {
     u32 addr : 24;
     u32 len : 8;
 } Tag;
@@ -41,7 +21,7 @@ typedef struct {
 } DrawBuf;
 
 extern Game D_800EC410_game;
-extern Unk7890 D_800E7890_zakoCtl;
+extern ZakoCtl D_800E7890_zakoCtl;
 extern Zako D_800E6A20_zako[];
 extern u8 D_800E7980_viewMatrix[];
 extern char D_800A53D8[];
@@ -64,8 +44,8 @@ void Zako_DebugDrawAreas_80058974(void) {
     s32 flag;
     s32 xy1[1];
     s32 i;
-    Entry *e;
-    Entry *ent;
+    ZakoSpawn *e;
+    ZakoSpawn *ent;
     s32 y;
     Line *p;
     DrawBuf *b;
@@ -83,32 +63,32 @@ void Zako_DebugDrawAreas_80058974(void) {
     s32 rr;
     SVECTOR *pts;
 
-    if (D_800E7890_zakoCtl.unk15 == 0) {
+    if (D_800E7890_zakoCtl.areaDisp == 0) {
         return;
     }
-    ent = D_800E7890_zakoCtl.unk4;
-    for (i = 0; i < D_800E7890_zakoCtl.unkC; i++) {
+    ent = D_800E7890_zakoCtl.spawns;
+    for (i = 0; i < D_800E7890_zakoCtl.spawnCount; i++) {
         y = i * 10 + 100;
         e = &ent[i];
         DebugText_SetPos_8008C4A0(0x10, y);
         DebugText_PrintfForced_8008CCDC(D_800A53D8, i);
         DebugText_SetPos_8008C4A0(0x3C, y);
-        if (e->unk16 == 1) {
+        if (e->spawned == 1) {
             DebugText_PrintfForced_8008CCDC(D_800A53E0);
         } else {
             DebugText_PrintfForced_8008CCDC(D_800A53E4);
         }
         DebugText_SetPos_8008C4A0(0x4C, y);
-        DebugText_PrintfForced_8008CCDC(D_800A53E8, e->unk10);
+        DebugText_PrintfForced_8008CCDC(D_800A53E8, e->spawnCount);
         DebugText_SetPos_8008C4A0(0x64, y);
-        DebugText_PrintfForced_8008CCDC(D_800A53E8, e->unk12);
+        DebugText_PrintfForced_8008CCDC(D_800A53E8, e->spawnRadius);
         t = i; k = i;
     }
     func_8002FB20(D_800E7980_viewMatrix);
     func_8002FB50(D_800E7980_viewMatrix);
     p = D_800EC410_game.prim;
     b = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    for (i = 0; i < D_800E7890_zakoCtl.unk10; i++) {
+    for (i = 0; i < D_800E7890_zakoCtl.count; i++) {
         m = &D_800E6A20_zako[i];
         if (!((m->flags.w >> 4) & 1)) {
             continue;
@@ -116,7 +96,7 @@ void Zako_DebugDrawAreas_80058974(void) {
         a = m->homeX;
         bb = m->homeY;
         c = m->homeZ;
-        if (D_800E7890_zakoCtl.unk15 == 1) {
+        if (D_800E7890_zakoCtl.areaDisp == 1) {
             col = 0x5028F0;
             r = m->searchRadius;
         } else {

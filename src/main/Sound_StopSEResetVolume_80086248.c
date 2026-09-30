@@ -1,14 +1,9 @@
 #include "ctx.h"
+#include "sound.h"
 #include "game.h"
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-} Struct800BF730;
-
 extern Game D_800EC410_game;
-extern Struct800BF730 D_800BF730_sound;
+extern SoundState D_800BF730_sound;
 extern u16 D_800BF740_soundSfxVolume;
 
 extern void Sound_StopAllSE_800A350C(s32);
@@ -29,11 +24,11 @@ s32 Sound_StopSEResetVolume_80086248(void) {
     } else {
         vol = 0x7F;
     }
-    if (D_800BF730_sound.unk0 >= 0) {
-        Snd_SetBankSEVolume_800A2720(D_800BF730_sound.unk0, vol);
+    if (D_800BF730_sound.bank[0] >= 0) {
+        Snd_SetBankSEVolume_800A2720(D_800BF730_sound.bank[0], vol);
     }
-    if (D_800BF730_sound.unk4 >= 0) {
-        Snd_SetBankSEVolume_800A2720(D_800BF730_sound.unk4, vol);
+    if (D_800BF730_sound.bank[2] >= 0) {
+        Snd_SetBankSEVolume_800A2720(D_800BF730_sound.bank[2], vol);
     }
     return 0;
 }

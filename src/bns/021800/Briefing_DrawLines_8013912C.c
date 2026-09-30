@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 
 typedef struct {
     s16 unk0;
@@ -6,12 +7,7 @@ typedef struct {
     s16 unk4;
 } TriEntry;
 
-typedef struct {
-    s16 x;
-    s16 y;
-} Pos2D;
-
-extern Pos2D D_8013B9D8_textCursor;
+extern TextCursor D_8013B9D8_textCursor;
 extern u8 D_8013B4CC_messages[];
 
 extern void *Briefing_NthString_801361D8(void *, s16);

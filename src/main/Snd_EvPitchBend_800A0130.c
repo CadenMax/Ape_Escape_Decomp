@@ -1,15 +1,9 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct StructE1934 {
-    u8 pad0[4];
-    s16 unk4;
-    u8 pad6[0xA];
-} StructE1934;
-
 extern SndSeq D_800F5B80_sndSeqs[];
 extern SndVoice D_800E08B0_sndVoices[];
-extern StructE1934 *D_800E1934_spuRegs;
+extern SpuRegs *D_800E1934_spuRegs;
 extern SndChannel *D_800B4EA0_sndChannel;
 extern u8 *D_800E1914_sndSeqData;
 
@@ -18,7 +12,7 @@ extern s16 Snd_CalcPitch_8009E674(s32, s32, s32, s32, s32);
 void Snd_EvPitchBend_800A0130(u8 seq) {
     SndSeq *sp;
     SndVoice *ep;
-    StructE1934 *tp;
+    SpuVoiceRegs *tp;
     s16 pitch;
     u16 i;
 
@@ -31,9 +25,9 @@ void Snd_EvPitchBend_800A0130(u8 seq) {
             ep->seq == seq && ep->active == 1) {
             pitch = Snd_CalcPitch_8009E674((u8)ep->root, (u8)ep->note, (s8)ep->fine,
                                 D_800B4EA0_sndChannel->bend, (u8)ep->bendRange);
-            tp = D_800E1934_spuRegs;
+            tp = D_800E1934_spuRegs->voice;
             tp += i;
-            tp->unk4 = pitch;
+            tp->pitch = pitch;
             ep->bend = D_800E1914_sndSeqData[sp->pos + 1];
         }
     }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "game.h"
 
 typedef struct {
@@ -15,12 +16,8 @@ typedef struct {
     u32 mode;
 } DrMode;
 
-typedef struct {
-    s16 x, y;
-} TextState;
-
 extern Game D_800EC410_game;
-extern TextState D_80139B70_textCursor;
+extern TextCursor D_80139B70_textCursor;
 extern Sprt *D_800EC414_gamePrim;
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 

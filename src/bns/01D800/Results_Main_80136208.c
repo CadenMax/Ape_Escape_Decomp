@@ -1,36 +1,11 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "roomgrid.h"
 #include "game.h"
 
 typedef struct Unk8 {
     u8 b[8];
 } Unk8;
-
-typedef struct {
-    u8 pad0[4];
-    s16 unk4;
-    s16 unk6;
-    void *unk8;
-    s32 unkC;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 pad16;
-    s16 unk18;
-    s16 unk1A;
-    s16 unk1C;
-    s16 pad1E;
-    void *unk20;
-    u8 pad24[4];
-    s16 unk28;
-    s16 pad2A;
-    s16 unk2C;
-    u8 pad2E[0x48 - 0x2E];
-    s32 unk48;
-    s32 unk4C;
-    u8 pad50[0x58 - 0x50];
-    s32 unk58;
-} Ctl;
 
 typedef struct {
     s16 unk0;
@@ -42,7 +17,7 @@ typedef struct {
 
 extern Unk8 D_801394C0_clearRect;
 extern Game D_800EC410_game;
-extern Ctl D_80139B70_textCursor;
+extern TextCursor D_80139B70_textCursor;
 extern s16 D_80139B74;
 extern u8 D_801395D4_loadListRace[];
 extern u8 D_801395B4_loadListAllCleared[];
@@ -116,15 +91,15 @@ s32 Results_Main_80136208(void) {
     D_800EC410_game.bufIdx = 0;
     Results_SelectVoiceAndRank_80138F8C();
     D_80139590_state = 0;
-    D_80139B70_textCursor.unk6 = 0x26;
-    D_80139B70_textCursor.unkC = 0x20;
-    D_80139B70_textCursor.unk14 = -0x1000;
-    D_80139B70_textCursor.unk10 = 0;
-    D_80139B70_textCursor.unk12 = 0;
-    D_80139B70_textCursor.unk18 = 0;
-    D_80139B70_textCursor.unk1A = 0;
-    D_80139B70_textCursor.unk1C = 0;
-    D_80139B70_textCursor.unk58 = 0;
+    D_80139B70_textCursor.tpage = 0x26;
+    D_80139B70_textCursor.scale = 0x20;
+    D_80139B70_textCursor.eye.vz = -0x1000;
+    D_80139B70_textCursor.eye.vx = 0;
+    D_80139B70_textCursor.eye.vy = 0;
+    D_80139B70_textCursor.target.vx = 0;
+    D_80139B70_textCursor.target.vy = 0;
+    D_80139B70_textCursor.target.vz = 0;
+    D_80139B70_textCursor.counterFlags = 0;
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.db[1].draw.r0 = 0;
@@ -138,7 +113,7 @@ s32 Results_Main_80136208(void) {
         Pad_Update_80013254(0);
         D_800EC410_game.frame++;
         Gfx_SwapBuffers_8005DF78();
-        D_80139B70_textCursor.unk8 = (u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuffer) + 0x4080;
+        D_80139B70_textCursor.ot = (u32 *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuffer) + 0x4080);
         if (Results_Update_801368FC() < 0) {
             break;
         }
@@ -146,41 +121,41 @@ s32 Results_Main_80136208(void) {
         func_8002E540(2);
         switch (D_80139590_state) {
         case 1:
-            k = D_80139B70_textCursor.unk28;
+            k = D_80139B70_textCursor.wipePhase;
             if (k == 0) {
                 Results_AddDrawStp_80137CA4();
                 func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
                 func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-                D_80139B70_textCursor.unk28 = 1;
-                D_80139B70_textCursor.unk2C = D_800EC410_game.bufIdx;
+                D_80139B70_textCursor.wipePhase = 1;
+                D_80139B70_textCursor.wipeBuf = D_800EC410_game.bufIdx;
             } else if (k == 1) {
                 D_800EC410_game.db[1].draw.isbg = 0;
                 D_800EC410_game.db[0].draw.isbg = 0;
-                func_80028F1C(&D_800EC410_game.db[D_80139B70_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_80139B70_textCursor.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410_game.db[D_80139B70_textCursor.wipeBuf].disp);
+                func_80028D50(&D_800EC410_game.db[(s16)(D_80139B70_textCursor.wipeBuf ^ 1)].draw);
             } else if (k == 2) {
-                func_80028F1C(&D_800EC410_game.db[D_80139B70_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_80139B70_textCursor.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410_game.db[D_80139B70_textCursor.wipeBuf].disp);
+                func_80028D50(&D_800EC410_game.db[(s16)(D_80139B70_textCursor.wipeBuf ^ 1)].draw);
                 D_800EC410_game.db[1].draw.isbg = 1;
                 D_800EC410_game.db[0].draw.isbg = 1;
                 D_80139590_state = k;
             }
             break;
         case 3:
-            j = D_80139B70_textCursor.unk28;
+            j = D_80139B70_textCursor.wipePhase;
             if (j == 0) {
                 func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
                 func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
                 D_800EC410_game.db[1].draw.isbg = 0;
                 D_800EC410_game.db[0].draw.isbg = 0;
-                D_80139B70_textCursor.unk28 = 1;
-                D_80139B70_textCursor.unk2C = D_800EC410_game.bufIdx;
+                D_80139B70_textCursor.wipePhase = 1;
+                D_80139B70_textCursor.wipeBuf = D_800EC410_game.bufIdx;
             } else if (j == 1) {
-                func_80028F1C(&D_800EC410_game.db[D_80139B70_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_80139B70_textCursor.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410_game.db[D_80139B70_textCursor.wipeBuf].disp);
+                func_80028D50(&D_800EC410_game.db[(s16)(D_80139B70_textCursor.wipeBuf ^ 1)].draw);
             } else if (j == 2) {
-                func_80028F1C(&D_800EC410_game.db[D_80139B70_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_80139B70_textCursor.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410_game.db[D_80139B70_textCursor.wipeBuf].disp);
+                func_80028D50(&D_800EC410_game.db[(s16)(D_80139B70_textCursor.wipeBuf ^ 1)].draw);
                 D_80139590_state = 4;
             }
             break;

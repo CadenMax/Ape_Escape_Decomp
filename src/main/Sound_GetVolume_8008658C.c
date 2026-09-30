@@ -1,12 +1,7 @@
 #include "ctx.h"
+#include "sound.h"
 
-typedef struct {
-    s8 pad[0xE];
-    s16 unkE;
-    s16 unk10;
-} Struct800BF730;
-
-extern Struct800BF730 D_800BF730_sound;
+extern SoundState D_800BF730_sound;
 
 typedef struct {
     s32 unk0;
@@ -14,7 +9,7 @@ typedef struct {
 } OutStruct;
 
 s32 Sound_GetVolume_8008658C(OutStruct *out) {
-    out->unk0 = (s32) D_800BF730_sound.unk10;
-    out->unk4 = (s32) D_800BF730_sound.unkE;
+    out->unk0 = (s32) D_800BF730_sound.seVol;
+    out->unk4 = (s32) D_800BF730_sound.bgmVol;
     return 0;
 }

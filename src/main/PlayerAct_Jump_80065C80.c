@@ -2,16 +2,8 @@
 #include "player.h"
 #include "gadget.h"
 
-typedef struct {
-    s32 unk0;
-    s32 gravt;
-    s32 jump1;
-    u8 padC[0x28 - 0xC];
-    s32 jusp1;
-} StructEC0D0;
-
 extern Player D_800EC2A0_player;
-extern StructEC0D0 D_800EC0D0_kakeruParams;
+extern KakeruParams D_800EC0D0_kakeruParams;
 extern Gadgets D_800F51E0_gadgets;
 
 extern void Camera_ExitLook_80048450(void);

@@ -1,35 +1,24 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Unk8016ED00Sub {
-    char unk0[0x10];
-    s32 unk10;
-} Unk8016ED00Sub;
-
-typedef struct Unk8016ED00 {
-    s32 unk0;
-    Unk8016ED00Sub *unk4;
-    s32 unk8;
-} Unk8016ED00;
-
 extern SndSeq D_8016F3F8_sndSeqs[];
-extern Unk8016ED00 D_8016ED00_sndBanks[];
-extern Unk8016ED00Sub *D_8016F3F0_sndBankHeader;
+extern SndBank D_8016ED00_sndBanks[];
+extern SndBankHdr *D_8016F3F0_sndBankHeader;
 
 void Snd_PlaySeq_80128780(s16 seq) {
     SndSeq *p;
-    Unk8016ED00Sub *hdr;
+    SndBankHdr *hdr;
     u8 mode;
     s32 tmp;
 
     p = D_8016F3F8_sndSeqs;
     p = &p[seq];
-    hdr = D_8016ED00_sndBanks[p->bank].unk4;
+    hdr = D_8016ED00_sndBanks[p->bank].hdr;
     D_8016F3F0_sndBankHeader = hdr;
     mode = p->loaded;
     if (mode == 1) {
-        if (hdr->unk10 != -1) {
-            tmp = D_8016ED00_sndBanks[p->bank].unk0;
+        if (hdr->progOff != -1) {
+            tmp = D_8016ED00_sndBanks[p->bank].used;
             if (tmp == mode) {
                 p->playing = tmp;
                 p->paused = 0;

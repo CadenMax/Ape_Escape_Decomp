@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ridecar.h"
 #include "game.h"
 #include "roomobj.h"
 
@@ -7,26 +8,8 @@ typedef struct {
     s16 unk2;
 } Pair;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-} Sub;
-
 extern Game D_800EC410_game;
-extern Sub D_800E7940_rideCar;
+extern RideCar D_800E7940_rideCar;
 extern Pair D_800B4E70;
 extern Pair D_801434C0_rollSEA;
 extern Pair D_801434C4_rollSEB;
@@ -38,7 +21,7 @@ extern s16 D_801434D2_noHop;
 
 extern s32 Sound_FindLoopHandle_80088358(s32);
 extern s32 Sound_PlayLoopedTracked_80088590(s32, s32);
-extern void SpecterLand_RideReadMarkers_801409E8(RoomObj *, s32 *, Sub *, void *);
+extern void SpecterLand_RideReadMarkers_801409E8(RoomObj *, s32 *, RideCar *, void *);
 
 // Kind-13 room object setup (from RoomObjs_Init). Rooms 0x49, 0x4A and 0x4B (entrance 0) start already riding. Clears the ride state block D_800E7940_rideCar and reads the 'P'/'S'/'E' markers.
 s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
@@ -51,8 +34,8 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
         D_801434C4_rollSEB.unk2 = 0;
         D_800B4E70.unk0 = 0x1000;
         D_800B4E70.unk2 = 0x1000;
-        D_800E7940_rideCar.unk34 = 0;
-        D_800E7940_rideCar.unk38 = 0;
+        D_800E7940_rideCar.prevDist = 0;
+        D_800E7940_rideCar.dist = 0;
     } else {
         handle = Sound_FindLoopHandle_80088358(0x50AD);
         D_801434C0_rollSEA.unk0 = handle;
@@ -90,16 +73,16 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
     D_800EC410_game.roomObjs[objIdx].unk34 = 0;
     D_801434D2_noHop = 0;
     D_800EC410_game.roomObjs[objIdx].unk36 = 0;
-    D_800E7940_rideCar.unk0 = 0;
-    D_800E7940_rideCar.unk8 = 0;
-    D_800E7940_rideCar.unk4 = 0;
-    D_800E7940_rideCar.unkC = 0;
-    D_800E7940_rideCar.unk14 = 0;
-    D_800E7940_rideCar.unk10 = 0;
-    D_800E7940_rideCar.unk18 = 0;
-    D_800E7940_rideCar.unk2C = 0;
-    D_800E7940_rideCar.unk30 = 0xFFFF;
-    D_800E7940_rideCar.unk1C = -1;
-    SpecterLand_RideReadMarkers_801409E8(&D_800EC410_game.roomObjs[objIdx], &D_800E7940_rideCar.unk20, &D_800E7940_rideCar, (u8 *)&D_800EC410_game + 0x8000);
+    D_800E7940_rideCar.offX = 0;
+    D_800E7940_rideCar.offY = 0;
+    D_800E7940_rideCar.offZ = 0;
+    D_800E7940_rideCar.driftX = 0;
+    D_800E7940_rideCar.velY = 0;
+    D_800E7940_rideCar.driftZ = 0;
+    D_800E7940_rideCar.pitch = 0;
+    D_800E7940_rideCar.markS = 0;
+    D_800E7940_rideCar.markE = 0xFFFF;
+    D_800E7940_rideCar.onBranch = -1;
+    SpecterLand_RideReadMarkers_801409E8(&D_800EC410_game.roomObjs[objIdx], &D_800E7940_rideCar.branchStart, &D_800E7940_rideCar, (u8 *)&D_800EC410_game + 0x8000);
     return 0;
 }

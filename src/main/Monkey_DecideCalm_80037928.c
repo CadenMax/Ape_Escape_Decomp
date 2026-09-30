@@ -1,14 +1,9 @@
 #include "ctx.h"
 #include "monkey.h"
 
-typedef struct {
-    s32 unk0;
-    u32 unk4;
-} UnkAEA20;
-
 extern Monkey *D_800B4DC8_curMonkey;
 extern MonParams *D_800B4DB0_monParams;
-extern UnkAEA20 D_800AEA20_monkeyActionInfo[];
+extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
 
 extern void Monkey_RestartAnim_800331D0(void);
 extern s32 Monkey_SetAction_80033240(s32 a);
@@ -45,7 +40,7 @@ void Monkey_DecideCalm_80037928(void) {
     }
     D_800B4DC8_curMonkey->alerted = 0;
     p = D_800B4DC8_curMonkey;
-    if (((D_800AEA20_monkeyActionInfo[p->action].unk4 >> 3) & 1) && p->shotsLeft > 0) {
+    if (((D_800AEA20_monkeyActionInfo[p->action].flags >> 3) & 1) && p->shotsLeft > 0) {
         Monkey_RestartAnim_800331D0();
     } else if (Monkey_StartEdgeAction_80036CF0() == 0) {
         p = D_800B4DC8_curMonkey;

@@ -1,9 +1,6 @@
 #include "ctx.h"
+#include "gadget.h"
 #include "game.h"
-
-typedef struct Dobj {
-    u32 unk[4];
-} Dobj;
 
 typedef struct BigElem {
     u8 pad[0x4078];
@@ -14,8 +11,8 @@ extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
 extern MATRIX D_800AE920;
 extern s32 D_80138D28;
-extern Dobj D_800EC120_gadgetModels[];
-extern Dobj D_800EC190_rcRemoteModel[];
+extern GadgetModel D_800EC120_gadgetModels[];
+extern GadgetModel D_800EC190_rcRemoteModel[];
 extern s32 D_800E7DC0_projVerts;
 
 extern void func_80030710(s32, MATRIX *);
@@ -28,8 +25,8 @@ extern void func_800A3820(void *, s32, s32);
 extern s16 func_8002FB70(s32);
 extern s16 func_8002FC40(s32);
 extern void Radar_DrawGadgetModel_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
-extern void Model_ProjectRigid_800161E0(Dobj *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(void *, s32 *, Dobj *);
+extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
+extern void Model_Draw_80017CF4(void *, s32 *, GadgetModel *);
 extern void func_80030A50(s32, MATRIX *);
 
 // Draws the gadget being handed over (id = ctl+0x48, from the room in NewGadget_Main).

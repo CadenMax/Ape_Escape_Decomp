@@ -1,19 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    /* 0x00 */ void *unk00;
-    /* 0x04 */ s16 pos[3];
-    /* 0x0A */ u8 active;
-    /* 0x0B */ u8 unk0B;
-    /* 0x0C */ s16 vel[3];
-    /* 0x12 */ s16 unk12;
-    /* 0x14 */ s16 rot[3];
-    /* 0x1A */ s16 unk1A;
-    /* 0x1C */ s16 rotvel[3];
-    /* 0x22 */ s16 unk22;
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ s32 unk28;
-} Particle;
+#include "specterboss2.h"
 
 extern void *D_800EC418_gameOt;
 extern u16 D_800AE9D0_rand1;
@@ -21,7 +7,7 @@ extern u8 D_80143F00_fxScripts[];
 extern u8 D_80144068_dustRing[];
 extern MATRIX D_800E7980_viewMatrix;
 extern u8 D_800E7DC0_projVerts[];
-extern Particle D_80145458_floorPieces[];
+extern Boss2FloorPiece D_80145458_floorPieces[];
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnFrom_8006974C(s32, s16 *, void *, s32);
@@ -35,7 +21,7 @@ extern void Model_DrawFlags0_80017E7C(void *, void *, void *);
 
 void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
     MATRIX m;
-    Particle *p;
+    Boss2FloorPiece *p;
     s32 i;
     s32 j;
     u16 r;
@@ -62,17 +48,17 @@ void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
             SpecterLand_Boss2_RumbleStrong_8013D9DC();
             p->active = 0;
         } else {
-            p->rot[0] += p->rotvel[0];
-            p->rot[1] += p->rotvel[1];
-            p->rot[2] += p->rotvel[2];
+            p->rot[0] += p->rotVel[0];
+            p->rot[1] += p->rotVel[1];
+            p->rot[2] += p->rotVel[2];
             Matrix_Identity_8004639C(&m);
             func_8002FCE0(p->rot, &m);
             m.t[0] = p->pos[0];
             m.t[1] = p->pos[1];
             m.t[2] = p->pos[2];
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-            RoomModel_Project_8001610C(p->unk00, &m, D_800E7DC0_projVerts);
-            Model_DrawFlags0_80017E7C(D_800EC418_gameOt, D_800E7DC0_projVerts, p->unk00);
+            RoomModel_Project_8001610C(p->model, &m, D_800E7DC0_projVerts);
+            Model_DrawFlags0_80017E7C(D_800EC418_gameOt, D_800E7DC0_projVerts, p->model);
         }
     }
 }

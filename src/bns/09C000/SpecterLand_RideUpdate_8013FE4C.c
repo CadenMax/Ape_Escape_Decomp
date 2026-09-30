@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ridecar.h"
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
@@ -8,17 +9,6 @@ typedef struct {
     s16 rx, ry, rz;
     u8 padC[4];
 } Node;
-
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u8 pad6[2];
-    u16 unk8;
-    u8 padA[0x14 - 0xA];
-    s32 unk14;
-    s32 unk18;
-} Base;
 
 typedef struct {
     u16 unk0;
@@ -36,7 +26,7 @@ typedef struct {
 } Obj;
 
 extern Game D_800EC410_game;
-extern Base D_800E7940_rideCar;
+extern RideCar D_800E7940_rideCar;
 extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 extern s16 D_801434CC_crashed;
@@ -68,9 +58,9 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
         return 0;
     }
     t = &((Node *)D_800EC410_game.pathNodes)[o->unk22];
-    x = t->x + D_800E7940_rideCar.unk0;
-    y = t->y + D_800E7940_rideCar.unk8;
-    z = t->z + D_800E7940_rideCar.unk4;
+    x = t->x + D_800E7940_rideCar.offX;
+    y = t->y + D_800E7940_rideCar.offY;
+    z = t->z + D_800E7940_rideCar.offZ;
     if (o->unkE >= 0) {
         D_800B4E24_roomModels[o->unkE].posX = x;
         D_800B4E24_roomModels[o->unkE].posY = y;
@@ -90,11 +80,11 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
             rot.vy = 0;
             rot.vz = 0;
             if (D_801434CC_crashed == 0) {
-                if (D_800E7940_rideCar.unk14 != 0) {
-                    rot.vz = ((D_800E7940_rideCar.unk14 * 30 / 128) << 12) / 360;
+                if (D_800E7940_rideCar.velY != 0) {
+                    rot.vz = ((D_800E7940_rideCar.velY * 30 / 128) << 12) / 360;
                 }
-                if (D_800E7940_rideCar.unk18 != 0) {
-                    rot.vx = D_800E7940_rideCar.unk18;
+                if (D_800E7940_rideCar.pitch != 0) {
+                    rot.vx = D_800E7940_rideCar.pitch;
                 }
             } else {
                 rot.vz = (D_801434D0_crashRoll << 12) / 360;

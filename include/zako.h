@@ -151,4 +151,63 @@ typedef struct ZakoGen {
     u16 pad0E;
 } ZakoGen;
 
+// One spawn entry of the room's .ZED enemy file (0x20 bytes), in the list at
+// ZakoCtl.spawns. Zako_Spawn_800508D8 fills a slot from it (type, position, radii,
+// room object, path); Zako_RunSpawners_80050B24 treats entries with a spawn count as
+// spawn points. Evidence: docs/zako.md.
+typedef struct ZakoSpawn {
+    u16 type;               // 0x00 enemy type (Zako_InitRoom places types below 0xB7 that Zako_IsNotPlacedType_800505A0 allows; Zako_FindEntryByType_80052008)
+    s16 x;                  // 0x02 position
+    s16 y;                  // 0x04
+    s16 z;                  // 0x06
+    u16 searchRadius;       // 0x08 -> Zako.searchRadius
+    u16 areaRadius;         // 0x0A -> Zako.areaRadius
+    u16 roomObj;            // 0x0C -> Zako.roomObj (0xFFFF = none)
+    u16 path;               // 0x0E patrol path index for Zako_SetPath_800583DC (0xFFFF = none)
+    u16 spawnCount;         // 0x10 spawn point: spawns left (Zako_RunSpawners, -1 per spawn; shown by Zako_DebugDrawAreas)
+    u16 spawnRadius;        // 0x12 spawn point: spawns once Spike is farther than this in x/z
+    u8 pad14[2];
+    u8 spawned;             // 0x16 1 once a zako was spawned from it (Zako_Spawn); Zako_SaveRoomKills_800509EC reads it
+    u8 pad17[9];
+} ZakoSpawn;
+
+// The ZAKO room and debug state: D_800E7890_zakoCtl, 0x30 bytes, ending at
+// D_800E78C0_zakoAttachPoints. Zako_InitRoom_800505E8 points it at the room's .ZED
+// file and resets it. Bytes 0x14-0x21 are the developer menu's ZAKO window
+// (Zako_InitDebugMenu_8005880C binds them; the names are its labels). Many fields
+// are also reached through absolute aliases, which stay as they are:
+// D_800E7894_zakoSpawnPoints = spawns, D_800E7898_zakoPaths = paths, D_800E78A0_zakoCount = count,
+// D_800E78A2_zakoGenTrigger = genTrigger, D_800E78A3 = unk13, D_800E78A4_zakoMask = mask,
+// D_800E78A5_zakoAreaDisp = areaDisp, D_800E78A8_zakoLife = life, D_800E78AB_zakoSearchLen = searchLen,
+// D_800E78AC_zakoValue = value2, D_800E78AD_zakoValue = value3, D_800E78AE_zakoSize = size,
+// D_800E78AF_zakoWeight = weight, D_800E78B0 = time, D_800E78B1_zakoHoming = homing.
+// Evidence: docs/zako.md.
+typedef struct ZakoCtl {
+    void *file;             // 0x00 the room's .ZED file (D_800EC410_game.zakoData, magic ".ZED")
+    ZakoSpawn *spawns;      // 0x04 spawn entries (file + header +8)
+    void *paths;            // 0x08 patrol paths (file + header +0xC; Zako_SetPath_800583DC)
+    s16 spawnCount;         // 0x0C number of spawn entries (header +4)
+    s16 unkE;               // 0x0E header +6 (probably the path count)
+    s16 count;              // 0x10 zako slots in use: one per placed entry (Zako_UpdateAll / Zako_DrawAll loop bound)
+    u8 genTrigger;          // 0x12 1 arms generator mode 3 (Zako_TriggerGenerator_80052D0C); Zako_Generator3_80057CD0 clears it
+    u8 unk13;               // 0x13 set by func_80052D18 (no callers), cleared per room
+    u8 mask;                // 0x14 "Mask": nonzero stops Zako_Update_80050C54
+    u8 areaDisp;            // 0x15 "AreaDisp": 1 or more draws spawn areas (Zako_DebugDrawAreas), 2 or more body boxes too
+    u8 walkSpd;             // 0x16 "Walk  spd"
+    u8 chaseSpd;            // 0x17 "Chase spd"
+    u8 life;                // 0x18 "Life" (1 per room; Zako_DebugSetLife_800587BC copies it to every slot)
+    s8 kbMode;              // 0x19 "dwn,hbk,jmp": knockback override in Zako_ApplyKnockback / Zako_UpdateKnockback
+    s8 value1;              // 0x1A "value 1 (+v)": added to speeds (Zako_StepSpeedRamp callers, knockback speed)
+    u8 searchLen;           // 0x1B "Search len"
+    s8 value2;              // 0x1C "value 2 (-v)": subtracted from speeds (knockback angle)
+    s8 value3;              // 0x1D "value 3(act)" (Zako_UpdateKnockback)
+    u8 size;                // 0x1E "Size(1/10)"
+    s8 weight;              // 0x1F "Weight   5+": subtracted from the knockback scale; 0 per room
+    u8 time;                // 0x20 "time"
+    u8 homing;              // 0x21 "Homing"
+    u8 unk22;               // 0x22
+    u8 attachCount;         // 0x23 D_800E78C0_zakoAttachPoints records handed out (Zako_AllocAttachPoint_80057160, max 10)
+    u8 pad24[0xC];
+} ZakoCtl;
+
 #endif

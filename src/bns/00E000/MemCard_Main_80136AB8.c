@@ -1,18 +1,14 @@
 #include "ctx.h"
+#include "pad.h"
 #include "game.h"
 
 typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-typedef struct {
-    u8 pad[0x22];
-    u8 unk22;
-} Unk5390;
-
 extern Game D_800EC410_game;
 extern Unk8 D_8013A9EC_clearRect;
-extern Unk5390 D_800E5390_padBufs;
+extern PadRecv D_800E5390_padBufs[2];
 extern s32 D_800E55A0_padActionStickMode;
 extern s16 D_8013AF92_caller;
 extern void *D_8013B230_savedVSyncCallback;
@@ -52,7 +48,7 @@ s32 MemCard_Main_80136AB8(void) {
     rect = D_8013A9EC_clearRect;
     func_8002B4E0();
     func_80141BC0();
-    func_8002B960(&D_800E5390_padBufs, &D_800E5390_padBufs.unk22);
+    func_8002B960(&D_800E5390_padBufs[0], &D_800E5390_padBufs[1]);
     func_8002B4C0();
     func_8002F210(0);
     Pad_Setup_80012CA0(0);
@@ -98,7 +94,7 @@ if (D_800EC410_game.gameMode == 0x15) { D_8013AF92_caller = 0x15; MemCard_RunMen
 end:
     func_8002B4E0();
     McxStopCom_80141C30();
-    func_8002B960(&D_800E5390_padBufs, &D_800E5390_padBufs.unk22);
+    func_8002B960(&D_800E5390_padBufs[0], &D_800E5390_padBufs[1]);
     func_8002B4C0();
     func_8002F210(0);
     Pad_Setup_80012CA0(0);

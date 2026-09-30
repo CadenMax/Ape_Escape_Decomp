@@ -153,4 +153,44 @@ typedef struct CameraActor {
     SVECTOR anchor;         // 0xA8 fixed point for modes 8/9
 } CameraActor;
 
+// One event camera (0x20 bytes): an entry of CameraCtl.eventCams (EventCam_Start_8004D3BC)
+// or CameraCtl.seqCams (EventCam_UpdateSequence_8004D7C0). EventCam_Load_8004D154 turns it
+// into the per-frame steps of D_800B8D80_eventCam. Evidence: docs/camera.md.
+typedef struct EventCamEntry {
+    SVECTOR eye;            // 0x00 start eye
+    s16 endX;               // 0x08 end eye
+    s16 endY;               // 0x0A
+    s16 endZ;               // 0x0C
+    s16 frames;             // 0x0E length in frames (0 -> 1)
+    s16 angles[3];          // 0x10 start view angles; the view direction is column 2 of their rotation matrix
+    u8 next;                // 0x16 event camera to chain to + 1 (0 = none)
+    u8 unk17;               // 0x17
+    s16 endAngles[3];       // 0x18 end view angles
+    s16 unk1E;              // 0x1E
+} EventCamEntry;
+
+// Event camera playback: the single object D_800B8D80_eventCam, 0x30 bytes (the next
+// symbol, D_800B8DB0_groundGrid, starts at +0x30; nothing past 0x29 is touched).
+// EventCam_Load_8004D154 fills it from an EventCamEntry and EventCam_Update_8004D42C plays
+// it each frame: Game.cameraEye = eye, Game.cameraAt = eye + dir, then both step.
+// framesLeft has the absolute alias D_800B8DA0_eventCamFramesLeft, which stays as it is.
+// Evidence: docs/camera.md.
+typedef struct EventCam {
+    SVECTOR eye;            // 0x00 eye position
+    SVECTOR eyeStep;        // 0x08 added to eye each frame ((end - start) / frames)
+    SVECTOR dir;            // 0x10 view direction; Game.cameraAt = eye + dir
+    SVECTOR dirStep;        // 0x18 added to dir each frame
+    s16 framesLeft;         // 0x20 frames + 1 at load, counts down; 0 = not playing (EventCam_IsPlaying_8004D124)
+    s16 fade;               // 0x22 fade-in counter (4 at load): Screen_Darken(fade * 31) while it runs
+    s8 seqLeft;             // 0x24 sequence cameras left + 1 (EventCam_StartSequence_8004D75C); 0 = no sequence
+    s8 seqIndex;            // 0x25 next seqCams index
+    s8 id;                  // 0x26 current camera id (EventCam_GetStatus_8004D134)
+    s8 unk27;               // 0x27
+    u8 next;                // 0x28 EventCamEntry.next: chained event camera + 1
+    u8 inSequence;          // 0x29 1 = playing the seqCams sequence, 0 = a single event camera
+    u8 unk2A;               // 0x2A
+    u8 unk2B;               // 0x2B
+    u8 pad2C[4];
+} EventCam;
+
 #endif

@@ -1,14 +1,8 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct E1240 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} E1240;
-
 extern SndSeq D_800F5B80_sndSeqs[];
-extern E1240 D_800E1240_sndBanks[];
+extern SndBank D_800E1240_sndBanks[];
 extern u8 *D_800E1914_sndSeqData;
 
 s16 Snd_OpenSeq_800A1E90(s16 id, u8 *data) {
@@ -22,7 +16,7 @@ s16 Snd_OpenSeq_800A1E90(s16 id, u8 *data) {
             i = 0;
             for (; i < 0x18; i++, p++) {
                 if ((*(s32 *)&p->loaded & 0xFF00FF) == 0) {
-                    if (D_800E1240_sndBanks[id].unk0 == 0) {
+                    if (D_800E1240_sndBanks[id].used == 0) {
                         break;
                     }
                     p->seActive = 0;

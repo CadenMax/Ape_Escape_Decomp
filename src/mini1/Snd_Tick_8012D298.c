@@ -1,19 +1,6 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct SpuRegs {
-    u8 pad0[0x188];
-    u16 unk188;
-    u16 unk18A;
-    u16 unk18C;
-    u16 unk18E;
-    u8 pad190[4];
-    u16 unk194;
-    u16 unk196;
-    u16 unk198;
-    u16 unk19A;
-} SpuRegs;
-
 extern SndSeq D_8017EBB8_sndSeqs[];
 extern SndCtl D_801806C0_sndCtl;
 extern SpuRegs *D_8017EBB4_spuRegs;
@@ -171,18 +158,18 @@ void Snd_Tick_8012D298(void) {
         }
         Snd_StepFades_80132328(c->curSeq);
     }
-    D_8017EBB4_spuRegs->unk194 = c->noiseOnLo;
-    D_8017EBB4_spuRegs->unk196 = c->noiseOnHi;
-    D_8017EBB4_spuRegs->unk198 = c->reverbOnLo;
-    D_8017EBB4_spuRegs->unk19A = c->reverbOnHi;
+    D_8017EBB4_spuRegs->noiseOnLo = c->noiseOnLo;
+    D_8017EBB4_spuRegs->noiseOnHi = c->noiseOnHi;
+    D_8017EBB4_spuRegs->reverbOnLo = c->reverbOnLo;
+    D_8017EBB4_spuRegs->reverbOnHi = c->reverbOnHi;
     if (c->keyOffLo + c->keyOffHi != 0) {
-        D_8017EBB4_spuRegs->unk18C = c->keyOffLo;
-        D_8017EBB4_spuRegs->unk18E = c->keyOffHi;
+        D_8017EBB4_spuRegs->keyOffLo = c->keyOffLo;
+        D_8017EBB4_spuRegs->keyOffHi = c->keyOffHi;
         Snd_SpinDelay_8012EFB0(2);
     }
     if (c->keyOnLo + c->keyOnHi != 0) {
-        D_8017EBB4_spuRegs->unk188 = c->keyOnLo;
-        D_8017EBB4_spuRegs->unk18A = c->keyOnHi;
+        D_8017EBB4_spuRegs->keyOnLo = c->keyOnLo;
+        D_8017EBB4_spuRegs->keyOnHi = c->keyOnHi;
     }
     c->keyOnHi = 0;
     c->keyOnLo = 0;

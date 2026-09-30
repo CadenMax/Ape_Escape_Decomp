@@ -1,18 +1,10 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
 #include "inline_n.h"
 #include "tag24.h"
 #include "gte_extra.h"
 
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 pad4;
-    s16 active;
-    s16 vx;
-    s16 vy;
-} Particle;
 
 typedef struct {
     u8 tag[3], len;
@@ -25,7 +17,7 @@ typedef struct {
 } Packet;
 
 extern Game D_800EC410_game;
-extern Particle D_8013FD30_powerUps[5];
+extern GalaxyPowerUp D_8013FD30_powerUps[5];
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -39,12 +31,12 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     for (i = 0; i < 5; i++) {
-        if (D_8013FD30_powerUps[i].active) {
+        if (D_8013FD30_powerUps[i].kind) {
             s32 x = D_8013FD30_powerUps[i].x + (D_8013FD30_powerUps[i].vx >> 9);
             s32 y = D_8013FD30_powerUps[i].y + (D_8013FD30_powerUps[i].vy >> 9);
             s32 f;
             if (x < -0x600 || x > 0x600 || y > 0x500 || y < -0x500) {
-                D_8013FD30_powerUps[i].active = 0;
+                D_8013FD30_powerUps[i].kind = 0;
                 continue;
             }
             sp[4].vx = x - 0x80;

@@ -2,17 +2,7 @@
 #include "player.h"
 #include "pad.h"
 
-typedef struct {
-    u8 pad0[0x18];
-    s32 flyT;
-    u8 pad1C[0x34 - 0x1C];
-    s32 tobup;
-    u8 pad38[0x40 - 0x38];
-    s32 tobdm;
-    s32 toblt;
-} Struct800EC0D0;
-
-extern Struct800EC0D0 D_800EC0D0_kakeruParams;
+extern KakeruParams D_800EC0D0_kakeruParams;
 extern Player D_800EC2A0_player;
 extern Pad D_800E53E0_pad;
 

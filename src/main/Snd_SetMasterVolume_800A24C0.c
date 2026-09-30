@@ -1,12 +1,7 @@
 #include "ctx.h"
+#include "sound.h"
 
-typedef struct Unk800E1934 {
-    u8 unk0[0x180];
-    s16 unk180;
-    s16 unk182;
-} Unk800E1934;
-
-extern Unk800E1934 *D_800E1934_spuRegs;
+extern SpuRegs *D_800E1934_spuRegs;
 
 void Snd_SetMasterVolume_800A24C0(s32 left, s32 right) {
     s32 volL;
@@ -22,6 +17,6 @@ void Snd_SetMasterVolume_800A24C0(s32 left, s32 right) {
     } else {
         volR = right << 7;
     }
-    D_800E1934_spuRegs->unk180 = volL;
-    D_800E1934_spuRegs->unk182 = volR;
+    D_800E1934_spuRegs->mainVolL = volL;
+    D_800E1934_spuRegs->mainVolR = volR;
 }

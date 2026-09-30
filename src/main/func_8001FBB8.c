@@ -1,19 +1,7 @@
 #include "ctx.h"
+#include "gadget.h"
 #include "player.h"
 #include "game.h"
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    u16 unk4;
-} Unk0;
-
-typedef struct {
-    Unk0 *unk0;
-    s32 unk4;
-    s32 unk8;
-    SVECTOR *unkC;
-} UnkEC120;
 
 typedef struct {
     s16 unk0;
@@ -27,7 +15,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern UnkEC120 D_800EC120_gadgetModels[];
+extern GadgetModel D_800EC120_gadgetModels[];
 extern MATRIX D_800F47F0_poseMats[];
 extern SVECTOR D_800B8D28[];
 extern s16 D_800AE9C0[];
@@ -49,12 +37,12 @@ void func_8001FBB8(void) {
     s32 prev;
 
     cur = D_800EC410_game.frame & 1;
-    func_8002FB20(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].unk0->unk4]);
+    func_8002FB20(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].model->bone]);
     prev = cur ^ 1;
-    func_8002FB50(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].unk0->unk4]);
+    func_8002FB50(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].model->bone]);
 
     for (i = 0; i < 6; i++) {
-        func_80031250(&D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].unkC[D_800AE9C0[i]], &D_800B8D28[i], &tmp);
+        func_80031250(&D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].verts[D_800AE9C0[i]], &D_800B8D28[i], &tmp);
     }
 
     for (i = 0; i < 6; i++) {

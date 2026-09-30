@@ -102,4 +102,68 @@ typedef struct Player {
     u8 idleAnimReady;           // 0x14B load-done flag for the idle animation (Cd_Queue writes it); when set Spike enters mode 10
 } Player;
 
+// Swimming state: D_800F5290_swim, 0x20 bytes (D_800F52B0_targets follows). The first 0x14
+// bytes are the swim capture shot (R3 under water, Swim_CaptureShotStart_8007C678 /
+// Swim_CaptureShotUpdate_8007C72C); its position is also passed as an effect / rumble origin.
+// Absolute aliases: D_800F52A0_swimShotTimer = shotTimer, D_800F52A4_swimBoostTimer = boostTimer.
+// Evidence: docs/player.md.
+typedef struct SwimState {
+    s16 x;                      // 0x00 capture-shot position, moved by dir >> 6 per frame
+    s16 y;                      // 0x02
+    s16 z;                      // 0x04
+    s16 scale;                  // 0x06 capture-shot model scale: 0x200 at the start, +0x400 per frame
+    SVECTOR dir;                // 0x08 capture-shot direction (swimDir at the start); also the collision shape's direction
+    s32 shotTimer;              // 0x10 capture-shot frame counter: 1 at the start, 0 = no shot (cleared on entering water and after frame 0x15); the hit radius is shotTimer << 4
+    s16 boostTimer;             // 0x14 swim boost: 0x1E on a jump press in the swim states, counts down in Player_Update (rumble, SE 0x3E at 0x1C, wake while >= 0xB)
+    s16 pad16;
+    s16 voice;                  // 0x18 looping swim SE voice (Sound_PlayLooped), -1 = none
+    s16 voiceSe;                // 0x1A SE id playing on voice, -1 = none
+    u8 pad1C[4];
+} SwimState;
+
+// One entry of a player state table: frame range and behaviour word of one state.
+typedef struct PlayerAnimState {
+    u16 start;                  // 0x00 first frame (Player_SetState sets animFrame to it)
+    u16 end;                    // 0x02 last frame
+    u32 flags;                  // 0x04 byte 0 / 1 / 2 read by Player_Update (byte 2 = D_800B048C_playerActions index); bits 24-31 become stateFlags
+} PlayerAnimState;
+
+// Spike's animation sets: D_800F4EA0_playerAnimSets[11], 0x10 bytes each. Entry 0 is the common
+// set (states below 0x80), entry heldGadget + 1 is the held gadget's (states 0x80 and up; entry 9 is
+// "gadget 8", docs/player.md), entry 10 is the idle animation installed by Player_SetIdleAnim_80032AFC. Player_Init_8003274C fills
+// entries 0..9 from the player file at 0x80103000. Aliases: D_800F4EA4_playerStateTable = [0].states,
+// D_800F4EA8_playerTransitions = [0].transitions.
+typedef struct PlayerAnimSet {
+    s32 frames;                 // 0x00 animation frame data (copied to Player.animData)
+    PlayerAnimState *states;    // 0x04 state table, indexed by state & 0x7F
+    s32 transitions;            // 0x08 transition table (Player_CheckTransitions_80064A38)
+    s32 script;                 // 0x0C state script table (Player_RunStateScript_800644B4)
+} PlayerAnimSet;
+
+// Spike's movement tuning: D_800EC0D0_kakeruParams, 18 words, 0x48 bytes. The field names are
+// the labels of the developer menu's KAKERU window (DebugMenu_SetupKakeru_8005CB3C binds the 18 items
+// in order); Player_Init_8003274C and Kakeru_DefaultParams_8005CAA4 write the defaults. tobu = fly.
+// Absolute aliases: D_800EC0D4_gravt, D_800EC0DC_jump2, D_800EC0E0_jump3, D_800EC0E4_jump4,
+// D_800EC0EC_tobim, D_800EC0F4_runsp. Evidence: docs/player.md, docs/debug-menus.md.
+typedef struct KakeruParams {
+    s32 vrsn;                   // 0x00 VRSN, 0 (the item whose callback resets the defaults)
+    s32 gravt;                  // 0x04 GRAVT 173: gravity, accelY += gravt << 7
+    s32 jump1;                  // 0x08 JUMP1 -1650: jump velocity, velY = (gravt + jump1) << 7 (PlayerAct_Jump)
+    s32 jump2;                  // 0x0C JUMP2 -670: added while the jump is held (PlayerAct_JumpBoost)
+    s32 jump3;                  // 0x10 JUMP3 -1680: velocity of the jusp2 / jusp3 jumps and the air jump
+    s32 jump4;                  // 0x14 JUMP4 1280: drop-down velocity (PlayerAct_DropDown)
+    s32 flyT;                   // 0x18 FLY_T 1: rising frames of a fly (Player_FlyStep compares flyTimer with it); the fly-start actions copy it into flyTimer
+    s32 tobim;                  // 0x1C TOBIM 200: fly steering, velocity = stick * tobim
+    s32 jumpm;                  // 0x20 JUMPM 1920 (no reader known)
+    s32 runsp;                  // 0x24 RUNSP 1010: run speed
+    s32 jusp1;                  // 0x28 JUSP1 100: percent of the horizontal velocity kept by PlayerAct_Jump
+    s32 jusp2;                  // 0x2C JUSP2 80: the same for PlayerAct_JumpJusp2
+    s32 jusp3;                  // 0x30 JUSP3 60: the same for PlayerAct_JumpJusp3 and the air jump
+    s32 tobup;                  // 0x34 TOBUP -1900: velY added per rising fly frame
+    s32 tobjp;                  // 0x38 TOBJP -5550: fly-start velocity from a jump
+    s32 tobnp;                  // 0x3C TOBNP -4440: fly-start velocity from an air jump
+    s32 tobdm;                  // 0x40 TOBDM -120: velY added per falling fly frame
+    s32 toblt;                  // 0x44 TOBLT 2650: fall speed cap (<< 5) while flying and the right stick spins; otherwise the cap is 0
+} KakeruParams;
+
 #endif

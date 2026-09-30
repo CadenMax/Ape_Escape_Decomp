@@ -1,18 +1,12 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct S704 {
-    u8 unk0[0xC];
-    u8 unkC;
-    u8 unkD[3];
-} S704;
-
 typedef struct S700 {
     u8 unk0[2];
     u8 unk2;
 } S700;
 
-extern S704 *D_80180704_sndTone;
+extern SndTone *D_80180704_sndTone;
 extern S700 *D_80180700_sndProgram;
 extern SndChannel *D_8018070C_sndChannel;
 extern u8 D_8013FB00_sndPanCurve[];
@@ -20,9 +14,9 @@ extern u8 D_8013FB00_sndPanCurve[];
 u8 Snd_CalcPan_8012FF58(u8 pan, u8 tone) {
     D_80180704_sndTone += tone;
     if (pan == 4) {
-        pan = D_80180704_sndTone->unkC;
+        pan = D_80180704_sndTone->pan;
     } else {
-        pan = D_8013FB00_sndPanCurve[(D_8013FB00_sndPanCurve[(D_80180704_sndTone->unkC >> 2) + ((D_80180700_sndProgram->unk2 >> 2) << 5)] >> 2) + ((D_8018070C_sndChannel->pan >> 2) << 5)];
+        pan = D_8013FB00_sndPanCurve[(D_8013FB00_sndPanCurve[(D_80180704_sndTone->pan >> 2) + ((D_80180700_sndProgram->unk2 >> 2) << 5)] >> 2) + ((D_8018070C_sndChannel->pan >> 2) << 5)];
     }
     D_80180704_sndTone -= tone;
     return pan;

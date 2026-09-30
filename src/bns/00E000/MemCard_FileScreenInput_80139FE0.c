@@ -3,15 +3,8 @@
 #include "pad.h"
 
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-} MenuState;
-
 extern Pad D_800E53E0_pad;
-extern MenuState D_800E3940_card;
+extern CardState D_800E3940_card;
 extern s16 D_800E3946_cardSlot;
 extern CardFile D_800E1940_cardFile;
 extern s32 D_800E5548_padRepeat;
@@ -135,15 +128,15 @@ bad:
 
     if (D_800E5548_padRepeat == 0x1000) {
         Sound_PlaySE_800878D0(0);
-        D_800E3940_card.unk6--;
-        if (D_800E3940_card.unk6 < 0) {
-            D_800E3940_card.unk6 = 3;
+        D_800E3940_card.slot--;
+        if (D_800E3940_card.slot < 0) {
+            D_800E3940_card.slot = 3;
         }
     } else if (D_800E5548_padRepeat == 0x4000) {
         Sound_PlaySE_800878D0(0);
-        D_800E3940_card.unk6++;
-        if (D_800E3940_card.unk6 >= 4) {
-            D_800E3940_card.unk6 = 0;
+        D_800E3940_card.slot++;
+        if (D_800E3940_card.slot >= 4) {
+            D_800E3940_card.slot = 0;
         }
     }
     return 0;

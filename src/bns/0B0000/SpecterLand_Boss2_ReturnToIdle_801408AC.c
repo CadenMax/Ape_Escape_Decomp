@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "specterboss2.h"
 
 typedef struct Actor {
     u8 pad0[4];
@@ -12,14 +13,7 @@ typedef struct Actor {
     s32 unk40;
 } Actor;
 
-typedef struct Unk80144BE8 {
-    u8 pad0[0xC];
-    u8 unkC;
-    u8 padD[3];
-    s16 unk10;
-} Unk80144BE8;
-
-extern Unk80144BE8 D_80144BE8_bossCtl;
+extern Boss2Ctl D_80144BE8_bossCtl;
 extern u16 D_800AE9D0_rand1;
 
 extern void SpecterLand_Boss2_SetAnim_801406F8(Actor *);
@@ -27,9 +21,9 @@ extern void SpecterLand_Boss2_SetAnim_801406F8(Actor *);
 void SpecterLand_Boss2_ReturnToIdle_801408AC(s32 base, s32 range) {
     u16 r;
 
-    D_80144BE8_bossCtl.unkC = 0;
+    D_80144BE8_bossCtl.state = 0;
     SpecterLand_Boss2_SetAnim_801406F8((Actor *)0);
     r = (D_800AE9D0_rand1 * 5) + 1;
-    D_80144BE8_bossCtl.unk10 = base + (((s32) ((u32) r >> 8) * range) >> 8);
+    D_80144BE8_bossCtl.timer = base + (((s32) ((u32) r >> 8) * range) >> 8);
     D_800AE9D0_rand1 = r;
 }

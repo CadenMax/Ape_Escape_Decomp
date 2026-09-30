@@ -4,11 +4,6 @@
 #include "roomobj.h"
 
 typedef struct {
-    u32 unk0;
-    u32 unk4;
-} StateInfo;
-
-typedef struct {
     u16 unk0;
     u16 pad2;
     u32 pad4;
@@ -17,7 +12,7 @@ typedef struct {
 extern Monkey *D_800B4DC8_curMonkey;
 extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern MonParams *D_800B4DB0_monParams;
-extern StateInfo D_800AEA20_monkeyActionInfo[];
+extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
 extern u32 D_800AEC40_monkeyClock;
 extern s32 D_800AEC3C_monkeyTick;
 extern Game D_800EC410_game;
@@ -54,7 +49,7 @@ extern s32 Monkey_NodeHasTrigger_80034A14(s16 index);
 extern void Monkey_Decide_800378E0(void);
 extern void Monkey_TurnToTarget_8003CC5C(s32);
 
-#define FLAG3(st) ((D_800AEA20_monkeyActionInfo[st].unk4 >> 3) & 1)
+#define FLAG3(st) ((D_800AEA20_monkeyActionInfo[st].flags >> 3) & 1)
 
 void MonkeyAct_InPlace_8003DC9C(void) {
     VECTOR pos0;
@@ -250,7 +245,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         }
         st4 = D_800B4DC8_curMonkey->action;
         if (st4 == 1 && (D_800AEC40_monkeyClock + D_800B4DC8_curMonkey->id) % 3 == 0 && Monkey_DetectTarget_800405E4(1) != 0) {
-            if (func_800339AC() != 0 || !((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 6) & 1)) {
+            if (func_800339AC() != 0 || !((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 6) & 1)) {
                 Monkey_QueueVoice_80033764(Monkey_AlertVoice_800356E0(), 0);
                 Monkey_DecideAlert_80037570();
             } else {

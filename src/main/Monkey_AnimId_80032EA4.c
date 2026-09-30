@@ -1,14 +1,9 @@
 #include "ctx.h"
 #include "monkey.h"
 
-typedef struct StructAEA20 {
-    s32 unk0;
-    s32 unk4;
-} StructAEA20;
-
 extern Monkey *D_800B4DC8_curMonkey;
 extern MonParams *D_800B4DB0_monParams;
-extern StructAEA20 D_800AEA20_monkeyActionInfo[];
+extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
 
 s32 Monkey_AnimId_80032EA4(void) {
     Monkey *p;
@@ -21,5 +16,5 @@ s32 Monkey_AnimId_80032EA4(void) {
     if ((p->action >= 0x32) && (p->action <= 0x34)) {
         return p->nodeAnim;
     }
-    return D_800AEA20_monkeyActionInfo[p->action].unk0;
+    return D_800AEA20_monkeyActionInfo[p->action].anim;
 }

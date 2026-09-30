@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "game.h"
 
 typedef struct {
@@ -27,13 +28,8 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 
-typedef struct {
-    u8 pad[0x2C];
-    s16 toggle;
-} State;
-
 extern Game D_800EC410_game;
-extern State D_8013B9D8_textCursor;
+extern TextCursor D_8013B9D8_textCursor;
 
 void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
     Poly *p = D_800EC410_game.prim;
@@ -49,7 +45,7 @@ void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
     p->y2 = 128+y;
     p->x3 = 192+x;
     p->y3 = 128+y;
-    p->tpage = D_8013B9D8_textCursor.toggle ? 0x193 : 0x183;
+    p->tpage = D_8013B9D8_textCursor.wipeBuf ? 0x193 : 0x183;
     p->u0 = 0;
     p->v0 = 0;
     p->u1 = 192;
@@ -71,7 +67,7 @@ void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
     p->y2 = 128+y;
     p->x3 = 192;
     p->y3 = 128+y;
-    p->tpage = D_8013B9D8_textCursor.toggle ? 0x190 : 0x180;
+    p->tpage = D_8013B9D8_textCursor.wipeBuf ? 0x190 : 0x180;
     p->u0 = 0;
     p->v0 = 0;
     p->u1 = 192;

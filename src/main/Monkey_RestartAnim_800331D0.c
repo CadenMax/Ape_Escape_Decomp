@@ -8,7 +8,7 @@ typedef struct AnimEntry {
 } AnimEntry;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern AnimEntry D_800AEA20_monkeyActionInfo[];
+extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
 extern int Monkey_AnimId_80032EA4(void);
 
 void Monkey_RestartAnim_800331D0(void) {
@@ -18,7 +18,7 @@ void Monkey_RestartAnim_800331D0(void) {
     idx = Monkey_AnimId_80032EA4();
     p = D_800B4DC8_curMonkey;
     p->animFrame = ((AnimEntry *)p->animTable)[idx].unk0;
-    if (((D_800AEA20_monkeyActionInfo[p->action].unk4 >> 2) & 1) == 0) {
+    if (((D_800AEA20_monkeyActionInfo[p->action].flags >> 2) & 1) == 0) {
         p->moveTime = 0;
     }
 }

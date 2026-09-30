@@ -2,29 +2,6 @@
 #include "sound.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-} SpuVoice;
-
-typedef struct {
-    SpuVoice voice[24];
-    u8 pad180[8];
-    u16 unk188;
-    u16 unk18A;
-    u16 unk18C;
-    u16 unk18E;
-    u8 pad190[0x1A];
-    u16 unk1AA;
-    u16 unk1AC;
-} SpuRegs;
-
-typedef struct {
     u8 unk0[16];
 } Struct101134;
 
@@ -37,6 +14,7 @@ extern void *D_8017EB88_spuDmaChcr;
 extern volatile u32 *D_8017EB8C_dmaDpcr;
 extern void *D_8017EB90_spuDelayReg;
 extern u16 D_8017DB30_sndVoices[0x18][0x33];
+// SndBank[0x7F] (sound.h), cleared word by word; the struct type changes the index arithmetic
 extern u32 D_8017E4C0_sndBanks[0x7F][3];
 
 extern void func_80129058(void);
@@ -69,7 +47,7 @@ void Snd_Init_80132B98(void) {
     D_8017EB88_spuDmaChcr = (void *)0x1F8010C8;
     D_8017EB8C_dmaDpcr = (volatile u32 *)0x1F8010F0;
     D_8017EB90_spuDelayReg = (void *)0x1F801014;
-    D_8017EBB4_spuRegs->unk1AC = 4;
+    D_8017EBB4_spuRegs->xferCtrl = 4;
 
     func_80129058();
     Snd_SetDmaCallback_80131E9C((void *)((u8 *)Snd_SetDmaCallback_80131E9C + 0x24));
@@ -83,7 +61,7 @@ void Snd_Init_80132B98(void) {
     ctl->voices = 0;
     ctl->seVoices = 0;
     ctl->rate = 0x3C;
-    D_8017EBB4_spuRegs->unk1AA = 0xC000;
+    D_8017EBB4_spuRegs->ctrl = 0xC000;
     Snd_SpinDelay_8012EFB0(2);
 
     Snd_QueueSpuWrite_80133004(&sp10, 0x1010, 0x10);
@@ -92,19 +70,19 @@ void Snd_Init_80132B98(void) {
     }
 
     for (i = 0; i < 0x18; i++) {
-        D_8017EBB4_spuRegs->voice[i].unk0 = 0;
-        D_8017EBB4_spuRegs->voice[i].unk2 = 0;
-        D_8017EBB4_spuRegs->voice[i].unk4 = 0x1000;
-        D_8017EBB4_spuRegs->voice[i].unk6 = 0x1010;
-        D_8017EBB4_spuRegs->voice[i].unk8 = 0;
-        D_8017EBB4_spuRegs->voice[i].unkA = 0;
+        D_8017EBB4_spuRegs->voice[i].volL = 0;
+        D_8017EBB4_spuRegs->voice[i].volR = 0;
+        D_8017EBB4_spuRegs->voice[i].pitch = 0x1000;
+        D_8017EBB4_spuRegs->voice[i].addr = 0x1010;
+        D_8017EBB4_spuRegs->voice[i].adsr1 = 0;
+        D_8017EBB4_spuRegs->voice[i].adsr2 = 0;
     }
 
-    D_8017EBB4_spuRegs->unk188 = 0xFFFF;
-    D_8017EBB4_spuRegs->unk18A = 0xFF;
+    D_8017EBB4_spuRegs->keyOnLo = 0xFFFF;
+    D_8017EBB4_spuRegs->keyOnHi = 0xFF;
     Snd_SpinDelay_8012EFB0(4);
-    D_8017EBB4_spuRegs->unk18C = 0xFFFF;
-    D_8017EBB4_spuRegs->unk18E = 0xFF;
+    D_8017EBB4_spuRegs->keyOffLo = 0xFFFF;
+    D_8017EBB4_spuRegs->keyOffHi = 0xFF;
 
     for (i = 0; i < 0x18; i++) {
         for (j = 0; j < 0x32; j++) {

@@ -1,19 +1,6 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct SpuRegs {
-    u8 pad0[0x188];
-    u16 unk188;
-    u16 unk18A;
-    u16 unk18C;
-    u16 unk18E;
-    u8 pad190[4];
-    u16 unk194;
-    u16 unk196;
-    u16 unk198;
-    u16 unk19A;
-} SpuRegs;
-
 extern SndSeq D_800F5B80_sndSeqs[];
 extern SndCtl D_800F7680_sndCtl;
 extern SpuRegs *D_800E1934_spuRegs;
@@ -171,18 +158,18 @@ void Snd_Tick_8009BB70(void) {
         }
         Snd_StepFades_800A0C44(c->curSeq);
     }
-    D_800E1934_spuRegs->unk194 = c->noiseOnLo;
-    D_800E1934_spuRegs->unk196 = c->noiseOnHi;
-    D_800E1934_spuRegs->unk198 = c->reverbOnLo;
-    D_800E1934_spuRegs->unk19A = c->reverbOnHi;
+    D_800E1934_spuRegs->noiseOnLo = c->noiseOnLo;
+    D_800E1934_spuRegs->noiseOnHi = c->noiseOnHi;
+    D_800E1934_spuRegs->reverbOnLo = c->reverbOnLo;
+    D_800E1934_spuRegs->reverbOnHi = c->reverbOnHi;
     if (c->keyOffLo + c->keyOffHi != 0) {
-        D_800E1934_spuRegs->unk18C = c->keyOffLo;
-        D_800E1934_spuRegs->unk18E = c->keyOffHi;
+        D_800E1934_spuRegs->keyOffLo = c->keyOffLo;
+        D_800E1934_spuRegs->keyOffHi = c->keyOffHi;
         Snd_SpinDelay_8009D87C(2);
     }
     if (c->keyOnLo + c->keyOnHi != 0) {
-        D_800E1934_spuRegs->unk188 = c->keyOnLo;
-        D_800E1934_spuRegs->unk18A = c->keyOnHi;
+        D_800E1934_spuRegs->keyOnLo = c->keyOnLo;
+        D_800E1934_spuRegs->keyOnHi = c->keyOnHi;
     }
     c->keyOnHi = 0;
     c->keyOnLo = 0;

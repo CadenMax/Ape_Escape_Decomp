@@ -1,20 +1,10 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Unk1934 {
-    char pad0[0x180];
-    s32 unk180;
-    s32 unk184;
-    s32 unk188;
-    s32 unk18C;
-    char pad190[0x1AA - 0x190];
-    s16 unk1AA;
-    s16 unk1AC;
-} Unk1934;
-
-extern Unk1934 *D_800E1934_spuRegs;
+extern SpuRegs *D_800E1934_spuRegs;
 extern SndCtl D_800F7680_sndCtl;
 extern s16 D_800E08B0_sndVoices[24][51];
+// SndBank[0x7F] (sound.h), cleared word by word like Snd_Init_800A14CC
 extern s32 D_800E1240_sndBanks[127][3];
 
 extern void func_8002F230(void);
@@ -27,11 +17,11 @@ void Snd_Shutdown_800A17F8(void) {
     u16 j;
 
     p = &D_800F7680_sndCtl;
-    D_800E1934_spuRegs->unk18C = 0;
-    D_800E1934_spuRegs->unk184 = 0;
-    D_800E1934_spuRegs->unk180 = 0;
-    D_800E1934_spuRegs->unk1AA = 0;
-    D_800E1934_spuRegs->unk1AC = 0;
+    *(s32 *)&D_800E1934_spuRegs->keyOffLo = 0;
+    *(s32 *)&D_800E1934_spuRegs->reverbVolL = 0;
+    *(s32 *)&D_800E1934_spuRegs->mainVolL = 0;
+    D_800E1934_spuRegs->ctrl = 0;
+    D_800E1934_spuRegs->xferCtrl = 0;
     func_8002F230();
     func_8002F5F0(p->spuEvent);
     func_8002F250();

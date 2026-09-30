@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "card.h"
 
-typedef struct {
-    s16 unk0[3];
-    s16 unk6;
-} Struct800E3940;
-
 extern s16 D_8013C5C8_gridCursor;
 extern s16 D_8013C5CA_namePos;
 extern s16 D_8013C5CC_charPage;
@@ -18,7 +13,7 @@ extern s16 D_8013C5F0_buttonFlash[];
 extern u8 D_8013C5E0_name[];
 extern u16 D_8013AF78_fileListMode;
 extern CardFile D_800E1940_cardFile;
-extern Struct800E3940 D_800E3940_card;
+extern CardState D_800E3940_card;
 extern u8 *MemCard_GetDefaultName_8013FD74(void);
 
 s32 MemCard_NameEntryInit_8013B570(void) {
@@ -35,7 +30,7 @@ s32 MemCard_NameEntryInit_8013B570(void) {
     D_8013C560_nameTabs[3] = -1;
     D_8013C560_nameTabs[4] = -1;
     D_8013C5D4_savedFileListMode = D_8013AF78_fileListMode;
-    if (D_800E1940_cardFile.slot[D_800E3940_card.unk6].name[0] == 0) {
+    if (D_800E1940_cardFile.slot[D_800E3940_card.slot].name[0] == 0) {
         p = MemCard_GetDefaultName_8013FD74();
         p[4] = i + 0x6B;
         for (i = 0; i < 16; i++) {
@@ -43,7 +38,7 @@ s32 MemCard_NameEntryInit_8013B570(void) {
         }
     } else {
         for (i = 0; i < 16; i++) {
-            D_8013C5E0_name[i] = D_800E1940_cardFile.slot[D_800E3940_card.unk6].name[i];
+            D_8013C5E0_name[i] = D_800E1940_cardFile.slot[D_800E3940_card.slot].name[i];
         }
     }
     for (i = 4; i >= 0; i--) {

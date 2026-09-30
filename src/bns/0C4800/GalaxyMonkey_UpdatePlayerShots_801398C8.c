@@ -1,19 +1,10 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
 #include "inline_n.h"
 #include "tag24.h"
 #include "gte_extra.h"
 
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 pad4;
-    u8 pad6;
-    u8 active;
-    s16 vx;
-    s16 vy;
-} Particle;
 
 typedef struct {
     u8 tag[3], len;
@@ -29,7 +20,7 @@ typedef struct {
 } PolyG4;
 
 extern Game D_800EC410_game;
-extern Particle *D_8013FD20_playerShots;
+extern GalaxyShot *D_8013FD20_playerShots;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -37,7 +28,7 @@ extern void func_8002FB50(MATRIX *);
 void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
     PolyG4 *p = D_800EC410_game.prim;
     u32 *ot = D_800EC410_game.ot;
-    Particle *q;
+    GalaxyShot *q;
     SVECTOR v;
     VECTOR unused;
     s32 i;
@@ -56,8 +47,8 @@ void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
             v.vx = x;
             v.vy = y;
             v.vz = 0xA40;
-            x += q->vx >> 5;
-            y += q->vy >> 5;
+            x += q->vel.v.vx >> 5;
+            y += q->vel.v.vy >> 5;
             q->x = x;
             q->y = y;
             gte_ldv0_m(&v);
@@ -72,8 +63,8 @@ void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
             p->tpage = 0x38;
             gte_stsxy_m(&v);
             {
-                s32 ax = q->vx >> 8;
-                s32 ay = q->vy >> 8;
+                s32 ax = q->vel.v.vx >> 8;
+                s32 ay = q->vel.v.vy >> 8;
                 sx = v.vx;
                 sy = v.vy;
                 p->x0 = sx + ax + (ay >> 1);

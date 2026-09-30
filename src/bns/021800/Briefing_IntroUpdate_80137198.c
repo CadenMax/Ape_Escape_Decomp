@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "pad.h"
 #include "game.h"
 #include "tag24.h"
@@ -15,21 +16,9 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 
-typedef struct {
-    u8 pad0[0x10];
-    SVECTOR unk10;
-    SVECTOR unk18;
-    s16 *unk20;
-    u8 pad24[4];
-    s16 unk28;
-    s16 unk2A;
-    u8 pad2C[0x48 - 0x2C];
-    s32 unk48;
-} State;
-
 
 extern Game D_800EC410_game;
-extern State D_8013B9D8_textCursor;
+extern TextCursor D_8013B9D8_textCursor;
 extern s32 D_8013AEE0_state;
 extern s16 D_8013B4B4_introLoading;
 extern s16 D_8013B4B6_introWaitTimer;
@@ -86,16 +75,16 @@ s32 Briefing_IntroUpdate_80137198(void) {
         }
         func_80138118();
         Briefing_RunScript_801385B0();
-        Briefing_LookAt_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
+        Briefing_LookAt_80136000(&D_8013B9D8_textCursor.eye, &D_8013B9D8_textCursor.target);
         func_80016F54();
         Briefing_UpdateModels_801399DC(D_8013B730_models);
         D_8013AEE0_state = 1;
-        D_8013B9D8_textCursor.unk28 = 0;
-        D_8013B9D8_textCursor.unk2A = 0;
+        D_8013B9D8_textCursor.wipePhase = 0;
+        D_8013B9D8_textCursor.wipeStep = 0;
         Sound_PlaySE_800878D0(0xAC);
         return 0;
     case 1:
-        y = D_8013B9D8_textCursor.unk2A;
+        y = D_8013B9D8_textCursor.wipeStep;
         if (y < 6) {
             x = y * 192 / 5;
             if (x > 0xC0) {
@@ -110,22 +99,22 @@ s32 Briefing_IntroUpdate_80137198(void) {
             }
         }
         Briefing_DrawOpenWipe_80139FF0(x, y);
-        if (++D_8013B9D8_textCursor.unk2A >= 11) {
-            D_8013B9D8_textCursor.unk28 = 2;
+        if (++D_8013B9D8_textCursor.wipeStep >= 11) {
+            D_8013B9D8_textCursor.wipePhase = 2;
         }
         return 0;
     case 2:
-        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || *D_8013B9D8_textCursor.unk20 == 0x3FC0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_8013B9D8_textCursor.pc == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_8013B4B4_introLoading = 1;
             D_8013AEE0_state = 3;
-            D_8013B9D8_textCursor.unk28 = 0;
-            D_8013B9D8_textCursor.unk2A = 10;
+            D_8013B9D8_textCursor.wipePhase = 0;
+            D_8013B9D8_textCursor.wipeStep = 10;
         }
         break;
     case 3:
-        if (D_8013B9D8_textCursor.unk28 < 2) {
-            y = D_8013B9D8_textCursor.unk2A;
+        if (D_8013B9D8_textCursor.wipePhase < 2) {
+            y = D_8013B9D8_textCursor.wipeStep;
             if (y < 6) {
                 x = y * 192 / 5;
                 if (x > 0xC0) {
@@ -141,14 +130,14 @@ s32 Briefing_IntroUpdate_80137198(void) {
             }
             Briefing_DrawCloseWipe_8013A144(x, y);
         }
-        if (--D_8013B9D8_textCursor.unk2A < 0) {
+        if (--D_8013B9D8_textCursor.wipeStep < 0) {
             Sound_StopAndUnload_800870A8(1);
             return -1;
         }
         return 0;
     }
     Briefing_RunScript_801385B0();
-    Briefing_LookAt_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
+    Briefing_LookAt_80136000(&D_8013B9D8_textCursor.eye, &D_8013B9D8_textCursor.target);
     func_80016F54();
     Briefing_UpdateModels_801399DC(D_8013B730_models);
     if (Room_Kind_80010CA4(D_800EC410_game.room) == 10) {

@@ -2,13 +2,8 @@
 #include "player.h"
 #include "zako.h"
 
-typedef struct {
-    u8 pad0[0x12];
-    u8 unk12;
-} Unk800E7890;
-
 extern ZakoGen D_800E7860_zakoGen;
-extern Unk800E7890 D_800E7890_zakoCtl;
+extern ZakoCtl D_800E7890_zakoCtl;
 extern Zako D_800E6A20_zako[];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
@@ -29,7 +24,7 @@ void Zako_Generator3_80057CD0(void) {
     u16 cz;
     u16 rnd;
 
-    if (D_800E7890_zakoCtl.unk12 == 1) {
+    if (D_800E7890_zakoCtl.genTrigger == 1) {
         if (D_800E7860_zakoGen.burstLeft == 0) {
             rnd = D_800AE9D0_rand1 * 5 + 1;
             D_800E7860_zakoGen.timer = 0;
@@ -37,7 +32,7 @@ void Zako_Generator3_80057CD0(void) {
             D_800AE9D0_rand1 = rnd;
             D_800E7860_zakoGen.unk3 = (rnd >> 8) % D_800E7860_zakoGen.burstLeft;
         }
-        D_800E7890_zakoCtl.unk12 = 0;
+        D_800E7890_zakoCtl.genTrigger = 0;
     }
 
     if (D_800E7860_zakoGen.burstLeft != 0) {

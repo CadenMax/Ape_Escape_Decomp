@@ -1,23 +1,17 @@
 #include "ctx.h"
+#include "gadget.h"
 #include "player.h"
 #include "game.h"
 
 typedef struct { u8 unk0[0x10]; } Struct16;
 
-typedef struct {
-    u8 *unk0;
-    u8 *unk4;
-    u8 *unk8;
-    u8 *unkC;
-} Struct4Ptr;
-
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
-extern s32 D_800EC0D0_kakeruParams[18];
-extern Struct16 D_800EC120_gadgetModels[];
+extern KakeruParams D_800EC0D0_kakeruParams;
+extern GadgetModel D_800EC120_gadgetModels[];
 extern Struct16 D_800F4CF0_itemModels[];
 extern Struct16 D_800F46F0_monkeyAttachModels[];
-extern Struct4Ptr D_800F4EA0_playerAnimSets[];
+extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
 extern s16 D_800F4E84;
 
 extern void Player_SetIdleAnim_80032AFC(s32);
@@ -41,10 +35,10 @@ s32 Player_Init_8003274C(void) {
     D_800EC410_game.playerAnim = (s32)((u8 *)hdr + hdr[10] * 4);
 
     do {
-        D_800F4EA0_playerAnimSets[i].unk0 = (u8 *)hdr + hdr[i * 8 + 10] * 4;
-        D_800F4EA0_playerAnimSets[i].unk4 = (u8 *)hdr + hdr[i * 8 + 12] * 4;
-        D_800F4EA0_playerAnimSets[i].unk8 = (u8 *)hdr + hdr[i * 8 + 14] * 4;
-        D_800F4EA0_playerAnimSets[i].unkC = (u8 *)hdr + hdr[i * 8 + 16] * 4;
+        D_800F4EA0_playerAnimSets[i].frames = (s32)((u8 *)hdr + hdr[i * 8 + 10] * 4);
+        D_800F4EA0_playerAnimSets[i].states = (PlayerAnimState *)((u8 *)hdr + hdr[i * 8 + 12] * 4);
+        D_800F4EA0_playerAnimSets[i].transitions = (s32)((u8 *)hdr + hdr[i * 8 + 14] * 4);
+        D_800F4EA0_playerAnimSets[i].script = (s32)((u8 *)hdr + hdr[i * 8 + 16] * 4);
         i++;
     } while (i < 10);
 
@@ -79,24 +73,24 @@ s32 Player_Init_8003274C(void) {
     *(s32 *)D_800EC2A0_player.colour = 0xFFFFFF;
     *(s32 *)D_800EC2A0_player.colourTarget = 0xFFFFFF;
 
-    D_800EC0D0_kakeruParams[0] = 0;
-    D_800EC0D0_kakeruParams[1] = 0xAD;
-    D_800EC0D0_kakeruParams[2] = -0x672;
-    D_800EC0D0_kakeruParams[3] = -0x29E;
-    D_800EC0D0_kakeruParams[4] = -0x690;
-    D_800EC0D0_kakeruParams[5] = 0x500;
-    D_800EC0D0_kakeruParams[6] = 1;
-    D_800EC0D0_kakeruParams[7] = 0xC8;
-    D_800EC0D0_kakeruParams[8] = 0x780;
-    D_800EC0D0_kakeruParams[9] = 0x3F2;
-    D_800EC0D0_kakeruParams[10] = 0x64;
-    D_800EC0D0_kakeruParams[11] = 0x50;
-    D_800EC0D0_kakeruParams[12] = 0x3C;
-    D_800EC0D0_kakeruParams[13] = -0x76C;
-    D_800EC0D0_kakeruParams[14] = -0x15AE;
-    D_800EC0D0_kakeruParams[15] = -0x1158;
-    D_800EC0D0_kakeruParams[16] = -0x78;
-    D_800EC0D0_kakeruParams[17] = 0xA5A;
+    D_800EC0D0_kakeruParams.vrsn = 0;
+    D_800EC0D0_kakeruParams.gravt = 0xAD;
+    D_800EC0D0_kakeruParams.jump1 = -0x672;
+    D_800EC0D0_kakeruParams.jump2 = -0x29E;
+    D_800EC0D0_kakeruParams.jump3 = -0x690;
+    D_800EC0D0_kakeruParams.jump4 = 0x500;
+    D_800EC0D0_kakeruParams.flyT = 1;
+    D_800EC0D0_kakeruParams.tobim = 0xC8;
+    D_800EC0D0_kakeruParams.jumpm = 0x780;
+    D_800EC0D0_kakeruParams.runsp = 0x3F2;
+    D_800EC0D0_kakeruParams.jusp1 = 0x64;
+    D_800EC0D0_kakeruParams.jusp2 = 0x50;
+    D_800EC0D0_kakeruParams.jusp3 = 0x3C;
+    D_800EC0D0_kakeruParams.tobup = -0x76C;
+    D_800EC0D0_kakeruParams.tobjp = -0x15AE;
+    D_800EC0D0_kakeruParams.tobnp = -0x1158;
+    D_800EC0D0_kakeruParams.tobdm = -0x78;
+    D_800EC0D0_kakeruParams.toblt = 0xA5A;
 
     D_800EC410_game.gadgetModelCount = D_800EC410_game.gadgetModels[0] - 1;
     for (i = 0; i < (s32)D_800EC410_game.gadgetModelCount; i++) {

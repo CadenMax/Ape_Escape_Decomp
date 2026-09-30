@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "card.h"
 
-typedef struct Ctrl {
-    u8 unk0[6];
-    s16 unk6;
-} Ctrl;
-
 extern void func_8014019C(void);
 extern s32 MemCard_YesNoInput_80139F20(void);
 extern void MemCard_DrawMainWindow_80139A54(s32);
@@ -14,7 +9,7 @@ extern void Card_Request_80010000(s32, s32);
 extern void MemCard_SetState_8013784C(s32, s16);
 
 extern CardFile D_800E1940_cardFile;
-extern Ctrl D_800E3940_card;
+extern CardState D_800E3940_card;
 extern u8 D_8013C5E0_name[];
 extern s16 D_8013C5D4_savedFileListMode;
 
@@ -31,7 +26,7 @@ s32 MemCard_ConfirmName_8013B49C(void) {
         return 0;
     case 1:
         for (i = 0; i < 0x10; i++) {
-            D_800E1940_cardFile.slot[D_800E3940_card.unk6].name[i] = D_8013C5E0_name[i];
+            D_800E1940_cardFile.slot[D_800E3940_card.slot].name[i] = D_8013C5E0_name[i];
         }
         Card_Request_80010000(2, 0);
         MemCard_SetState_8013784C(0x11, 0);

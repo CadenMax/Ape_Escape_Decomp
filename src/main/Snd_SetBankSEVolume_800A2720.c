@@ -1,25 +1,8 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Hdr {
-    u8 pad0[0x20];
-    s32 unk20;
-} Hdr;
-
-typedef struct E1240 {
-    s32 unk0;
-    u8 *unk4;
-    s32 unk8;
-} E1240;
-
-typedef struct SpuRegs {
-    u8 pad0[0x1B8];
-    u16 unk1B8;
-    u16 unk1BA;
-} SpuRegs;
-
-extern E1240 D_800E1240_sndBanks[];
-extern Hdr *D_800E1930_sndBankHeader;
+extern SndBank D_800E1240_sndBanks[];
+extern SndBankHdr *D_800E1930_sndBankHeader;
 extern u8 *D_800B4EA4;
 extern SndChannel *D_800B4EA0_sndChannel;
 extern SndVoice D_800E08B0_sndVoices[];
@@ -29,9 +12,9 @@ extern void Snd_UpdateVoiceVolume_800A09E0(u16);
 extern void Snd_SetMasterVolume_800A24C0(s32, s32);
 
 s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol) {
-    E1240 *e;
-    E1240 *base;
-    Hdr *h;
+    SndBank *e;
+    SndBank *base;
+    SndBankHdr *h;
     s32 off;
     u16 i;
     u16 t;
@@ -39,12 +22,12 @@ s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol) {
 
     base = D_800E1240_sndBanks;
     e = &base[id];
-    h = (Hdr *)e->unk4;
+    h = e->hdr;
     D_800E1930_sndBankHeader = h;
-    if (e->unk0 != 1) {
+    if (e->used != 1) {
         goto fail;
     }
-    off = h->unk20;
+    off = h->seProgOff;
     if (off == -1) {
         goto fail;
     }
@@ -54,10 +37,10 @@ s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol) {
     if (vol >= 0x80) {
         goto fail;
     }
-    D_800B4EA4 = e->unk4 + off;
+    D_800B4EA4 = (u8 *)e->hdr + off;
     ret = *D_800B4EA4;
     *D_800B4EA4 = vol;
-    D_800B4EA0_sndChannel = (SndChannel *)(e->unk4 + D_800E1930_sndBankHeader->unk20 + 0x10);
+    D_800B4EA0_sndChannel = (SndChannel *)((u8 *)e->hdr + D_800E1930_sndBankHeader->seProgOff + 0x10);
     for (i = 0; i < 0x18; i++) {
         D_800B4EA0_sndChannel->outVol = (D_800B4EA0_sndChannel->volume * vol) >> 7;
         D_800B4EA0_sndChannel++;
@@ -105,8 +88,8 @@ s16 func_800A2970(s16 a) {
     if (a < 0x100 && ctrl->fadeIn == 0) {
         ctrl->fadeOut = 1;
         ctrl->fadeLen = a;
-        ctrl->fadeOutL = D_800E1934_spuRegs->unk1B8 >> 8;
-        ctrl->fadeOutR = D_800E1934_spuRegs->unk1BA >> 8;
+        ctrl->fadeOutL = D_800E1934_spuRegs->curVolL >> 8;
+        ctrl->fadeOutR = D_800E1934_spuRegs->curVolR >> 8;
         ret = 0;
     }
     return ret;

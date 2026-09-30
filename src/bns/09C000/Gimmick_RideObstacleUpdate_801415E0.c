@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ridecar.h"
 #include "roommodel.h"
 #include "game.h"
 #include "roomobj.h"
@@ -8,16 +9,9 @@ typedef struct Snd {
     s16 unk2;
 } Snd;
 
-typedef struct Ctrl {
-    s8 pad0[8];
-    s32 unk8;
-    s8 padC[8];
-    s32 unk14;
-} Ctrl;
-
 extern Game D_800EC410_game;
 extern s16 D_800EC388_playerCookies;
-extern Ctrl D_800E7940_rideCar;
+extern RideCar D_800E7940_rideCar;
 extern s32 D_800E7948;
 extern Snd D_801434C0_rollSEA;
 extern Snd D_801434C4_rollSEB;
@@ -60,11 +54,11 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *self) {
                 D_801434CC_crashed = 1;
                 D_801434CE_crashPitch = 0;
                 D_801434D0_crashRoll = 0;
-                if (D_800E7940_rideCar.unk8 < 0) {
-                    D_800E7940_rideCar.unk14 -= 0x80;
+                if (D_800E7940_rideCar.offY < 0) {
+                    D_800E7940_rideCar.velY -= 0x80;
                 } else {
-                    D_800E7940_rideCar.unk14 = -0x80;
-                    D_800E7940_rideCar.unk8 = -0x80;
+                    D_800E7940_rideCar.velY = -0x80;
+                    D_800E7940_rideCar.offY = -0x80;
                     if (D_801434C0_rollSEA.unk2 != 0) {
                         Sound_StopLoop_800881A8(0x50AD, D_801434C0_rollSEA.unk0);
                         D_801434C0_rollSEA.unk2 = 0;
@@ -99,9 +93,9 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *self) {
         if (self->unk6 >= 0x1F) {
             self->state = 2;
         }
-        if (D_800E7940_rideCar.unk8 == 0) {
-            D_800E7940_rideCar.unk14 = -0x80;
-            D_800E7940_rideCar.unk8 = -0x80;
+        if (D_800E7940_rideCar.offY == 0) {
+            D_800E7940_rideCar.velY = -0x80;
+            D_800E7940_rideCar.offY = -0x80;
             if (D_801434C0_rollSEA.unk2 != 0) {
                 Sound_StopLoop_800881A8(0x50AD, D_801434C0_rollSEA.unk0);
                 D_801434C0_rollSEA.unk2 = 0;
@@ -121,9 +115,9 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *self) {
                 Sound_PlaySE_800878D0(0x5F);
             }
         }
-        if (D_800E7940_rideCar.unk8 == 0) {
-            D_800E7940_rideCar.unk14 = -0x80;
-            D_800E7940_rideCar.unk8 = -0x80;
+        if (D_800E7940_rideCar.offY == 0) {
+            D_800E7940_rideCar.velY = -0x80;
+            D_800E7940_rideCar.offY = -0x80;
             if (D_801434C0_rollSEA.unk2 != 0) {
                 Sound_StopLoop_800881A8(0x50AD, D_801434C0_rollSEA.unk0);
                 D_801434C0_rollSEA.unk2 = 0;

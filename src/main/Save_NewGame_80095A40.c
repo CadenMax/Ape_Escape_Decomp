@@ -1,23 +1,8 @@
 #include "ctx.h"
+#include "card.h"
 
-typedef struct {
-    s16 unk0;
-    u8 pad2[0x16];
-    u8 unk18[0x10];
-    u8 unk28[0x20];
-    u8 unk48[0x20];
-    u16 unk68[0x80];
-    s32 unk168[0x63];
-    u8 unk2F4[0x2F0];
-    u8 pad5E4[0x690 - 0x5E4];
-    s32 unk690[0x20];
-    s32 unk710;
-    s32 unk714;
-    u8 pad718[0x794 - 0x718];
-    s32 unk794;
-} UnkE00D8;
 
-extern UnkE00D8 D_800E00D8_save;
+extern CardSlot D_800E00D8_save;
 extern u8 D_800DF8E0_roomMonkeyStates[][8];
 extern u8 D_800DFD30_levelStatus[];
 extern u8 D_800DFD58_levelMonkeysCaught[];
@@ -52,27 +37,27 @@ s32 Save_NewGame_80095A40(void) {
         D_800DFE00_bestTimes[i] = -1;
     }
     Save_ClearCoins_80084990();
-    D_800E00D8_save.unk0 = 1;
+    D_800E00D8_save.room = 1;
     Save_PackHeader_80095E24();
     for (i = 0; i < 0x10; i++) {
-        D_800E00D8_save.unk18[i] = 0;
+        D_800E00D8_save.name[i] = 0;
     }
     for (i = 0; i < 0x2F0; i++) {
-        D_800E00D8_save.unk2F4[i] = 0;
+        D_800E00D8_save.roomMonkeyStates[i] = 0;
     }
     for (i = 0; i < 0x20; i++) {
-        D_800E00D8_save.unk28[i] = 0;
-        D_800E00D8_save.unk48[i] = 0;
-        D_800E00D8_save.unk690[i] = -1;
+        D_800E00D8_save.levelStatus[i] = 0;
+        D_800E00D8_save.monkeysCaught[i] = 0;
+        D_800E00D8_save.bestTimes[i] = -1;
     }
     for (i = 0; i < 0x80; i++) {
-        D_800E00D8_save.unk68[i] = 0xFFFF;
+        D_800E00D8_save.coinTable[i] = 0xFFFF;
     }
     for (i = 0; i < 0x63; i++) {
         D_800E00D8_save.unk168[i] = 0;
     }
-    D_800E00D8_save.unk710 = 0;
-    D_800E00D8_save.unk714 = 0;
+    ((CardSlotGameOverWord *)&D_800E00D8_save)->gameOvers = 0;
+    D_800E00D8_save.levelCursor = 0;
     D_800E00D8_save.unk794 = 0;
     for (i = 0; i < 0x20; i++) {
         D_800DFD80_saveFlags[i] = 0;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -17,15 +18,8 @@ typedef struct {
     u16 pad2;
 } PolyFT4;
 
-typedef struct {
-    s16 x, y;
-    u16 clut, tpage;
-    u32 *ot;
-    s32 scale;
-} TextState;
-
 extern PolyFT4 *D_800EC414_gamePrim;
-extern TextState D_80139B70_textCursor;
+extern TextCursor D_80139B70_textCursor;
 extern u8 D_80139A04_glyphWidths[];
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

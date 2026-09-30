@@ -1,19 +1,10 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
 #include "inline_n.h"
 #include "tag24.h"
 #include "gte_extra.h"
 
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 pad4;
-    u8 pad6;
-    u8 active;
-    s16 vx;
-    s16 vy;
-} Particle;
 
 typedef struct {
     u8 tag[3], len;
@@ -26,7 +17,7 @@ typedef struct {
 } Packet;
 
 extern Game D_800EC410_game;
-extern Particle *D_8013FD24_enemyShots;
+extern GalaxyShot *D_8013FD24_enemyShots;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -35,7 +26,7 @@ void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
     Packet *p = D_800EC410_game.prim;
     u32 *ot = D_800EC410_game.ot;
     u32 frame = D_800EC410_game.frame >> 2;
-    Particle *q;
+    GalaxyShot *q;
     SVECTOR v;
     VECTOR unused;
     s32 i;
@@ -53,8 +44,8 @@ void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
             v.vx = x - 0x40;
             v.vy = y - 0x40;
             v.vz = 0xA40;
-            x += q->vx >> 8;
-            y += q->vy >> 8;
+            x += q->vel.v.vx >> 8;
+            y += q->vel.v.vy >> 8;
             q->x = x;
             q->y = y;
             gte_ldv0_m(&v);

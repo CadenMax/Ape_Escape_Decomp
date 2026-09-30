@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "cd.h"
 #include "game.h"
+#include "roomgrid.h"
 #include "tag24.h"
 
 typedef struct {
@@ -32,13 +33,6 @@ typedef struct {
 } TileP;
 
 typedef struct {
-    s32 unk0[9];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Unk800EC060;
-
-typedef struct {
     u8 pad0[0x10];
     SVECTOR pos;
     SVECTOR tgt;
@@ -50,7 +44,6 @@ typedef struct {
 } Cam;
 
 extern Game D_800EC410_game;
-extern Unk800EC060 D_800EC060_roomGrid;
 extern Rect16 D_80136DF0_clearRect;
 extern s16 D_80136E30_timer;
 extern u8 D_80136E34_loadList[];
@@ -115,9 +108,9 @@ s32 GameOver_Main_80136208(void) {
     Sound_StopSEResetVolume_80086248();
     func_8002FB10(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
-    D_800EC060_roomGrid.unk28 = 0x1000;
+    D_800EC060_roomGrid.fogStart = 0x1000;
     D_800EC060_roomGrid.unk2C = 0x1000;
-    D_800EC060_roomGrid.unk24 = 0;
+    D_800EC060_roomGrid.fogScale = 0;
     D_80137010_camera.pos.vx = 0;
     D_80137010_camera.pos.vy = -0x100;
     D_80137010_camera.pos.vz = -0x200;

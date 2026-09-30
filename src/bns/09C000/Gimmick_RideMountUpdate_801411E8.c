@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ridecar.h"
 #include "game.h"
 #include "roomobj.h"
 
@@ -20,7 +21,7 @@ extern Pair D_801434C0_rollSEA;
 extern Pair D_801434C4_rollSEB;
 extern Pair D_800B4E70;
 extern s16 D_800EC2F8_playerFloorObj;
-extern s32 D_800E7940_rideCar[];
+extern RideCar D_800E7940_rideCar;
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern s16 Sound_PlayLoopedTracked_80088590(s32, s32);
@@ -51,8 +52,8 @@ s32 Gimmick_RideMountUpdate_801411E8(Arg0 *self) {
                     D_801434C4_rollSEB.unk2 = 1;
                     D_800B4E70.unk0 = 0x1000;
                     D_800B4E70.unk2 = 0x1000;
-                    D_800E7940_rideCar[13] = 0;
-                    D_800E7940_rideCar[14] = 0;
+                    D_800E7940_rideCar.prevDist = 0;
+                    D_800E7940_rideCar.dist = 0;
                     self->unk6 = 0;
                 }
             }

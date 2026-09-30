@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct {
-    u8 pad0[0x1AA];
-    u16 unk1AA;
-} SpuRegs;
-
 extern SpuRegs *D_800E1934_spuRegs;
 extern SndCtl D_800F7680_sndCtl;
 extern u32 D_800E1840_sndDmaQueue[][3];
@@ -22,7 +17,7 @@ void func_800A07E0(void) {
     u16 i;
     u16 j;
 
-    D_800E1934_spuRegs->unk1AA &= 0xFFCF;
+    D_800E1934_spuRegs->ctrl &= 0xFFCF;
     ctrl = &D_800F7680_sndCtl;
     ctrl->dmaBusy = 0;
 loop:

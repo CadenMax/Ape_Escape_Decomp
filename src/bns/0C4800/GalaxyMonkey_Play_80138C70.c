@@ -1,26 +1,10 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "game.h"
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-    u8  pad10[0xD];
-    u8  unk1D;
-    u8  pad1E[0x37];
-    u8  unk55;
-} PadStruct;
-
-typedef struct {
-    u8  pad0[0x1C];
-    s32 unk1C;
-    s16 unk20;
-} GameStruct;
-
 extern Game D_800EC410_game;
-extern PadStruct D_8013FC38_players;
-extern GameStruct D_8013F420_playState;
+extern GalaxyPlayers D_8013FC38_players;
+extern GalaxyPlayState D_8013F420_playState;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800E7980_viewMatrix[];
@@ -97,10 +81,10 @@ void GalaxyMonkey_Play_80138C70(void) {
         GalaxyMonkey_UpdatePlayerShots_801398C8();
         GalaxyMonkey_UpdateEnemyShots_80139AB4();
         GalaxyMonkey_UpdatePowerUps_8013B96C();
-        if (((D_8013FC38_players.unk0 & D_8013FC38_players.unk4) & 0x800) ||
-            ((D_8013FC38_players.unk8 & D_8013FC38_players.unkC) & 0x800)) {
-            if ((D_8013FC38_players.unk1D + D_8013FC38_players.unk55) > 0) {
-                D_8013F420_playState.unk20 = 1;
+        if (((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x800) ||
+            ((D_8013FC38_players.held2 & D_8013FC38_players.changed2) & 0x800)) {
+            if ((D_8013FC38_players.pl[0].state + D_8013FC38_players.pl[1].state) > 0) {
+                D_8013F420_playState.paused = 1;
             }
         }
         GalaxyMonkey_RunWaveScript_8013B570();
@@ -108,23 +92,23 @@ void GalaxyMonkey_Play_80138C70(void) {
         GalaxyMonkey_DrawHud_8013B18C();
         GalaxyMonkey_DrawEdgeWarnings_8013C850();
         GalaxyMonkey_SetTextPalette_80138390(2);
-        if (D_8013F420_playState.unk1C == 0xF0) {
+        if (D_8013F420_playState.delay == 0xF0) {
             GalaxyMonkey_ShowMessage_80138120(0x9C, 0x70, D_8013EE38_strReady, 0x64);
         }
-        if (D_8013F420_playState.unk1C == 0x78) {
+        if (D_8013F420_playState.delay == 0x78) {
             GalaxyMonkey_ShowMessage_80138120(0xA8, 0x70, D_8013EE40_strGo, 0x64);
         }
         GalaxyMonkey_UpdateMessage_80138150();
         GalaxyMonkey_DrawScorePopups_80138300();
         GalaxyMonkey_UpdateClock_8013CC30();
-        if ((D_8013FC38_players.unk1D + D_8013FC38_players.unk55) == 0) {
+        if ((D_8013FC38_players.pl[0].state + D_8013FC38_players.pl[1].state) == 0) {
             if (GalaxyMonkey_GameOver_8013E754()) {
                 break;
             }
         } else {
             GalaxyMonkey_ResetGameOver_8013E738();
         }
-        if (D_8013F420_playState.unk20 != 0) {
+        if (D_8013F420_playState.paused != 0) {
             Sound_PlaySE_800878D0(3);
             if (GalaxyMonkey_PauseMenu_801390D8()) {
                 break;

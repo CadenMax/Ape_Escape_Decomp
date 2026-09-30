@@ -46,7 +46,7 @@ typedef struct CardSlot {
     u8 levelStatus[0x20];   // 0x028 D_800DFD30_levelStatus (+0x40 = level 0x18)
     u8 monkeysCaught[0x20]; // 0x048 D_800DFD58_levelMonkeysCaught
     u16 coinTable[0x80];    // 0x068 D_800DFC30_coinTable
-    s32 unk168[0x63];       // 0x168 cleared by Save_NewGame_80095A40
+    s32 unk168[0x63];       // 0x168 cleared by Save_NewGame_80095A40; three 0x84-byte minigame records (Save_MinigameData_800119F4 returns +0x168 + idx*0x84)
     u8 roomMonkeyStates[0x2F0]; // 0x2F4 D_800DF8E0_roomMonkeyStates
     s32 flags[0x20];        // 0x5E4 D_800DFD80_saveFlags
     s32 trainingDone;       // 0x664 D_800DFE8C_trainingDone
@@ -63,9 +63,32 @@ typedef struct CardSlot {
     u8 pad798[8];
 } CardSlot;
 
+// The word at CardSlot+0x710 (gameOvers + pad712) seen as one s32. Save_NewGame_80095A40
+// and Save_Commit_80095C1C store gameOvers with sw (clearing pad712), Save_Load_80095F60
+// reads it back with lhu. Save_NewGame only matches through a struct member here, not a cast.
+typedef struct CardSlotGameOverWord {
+    u8 pad0[0x710];
+    s32 gameOvers;          // 0x710 CardSlot.gameOvers as a word
+} CardSlotGameOverWord;
+
 typedef struct CardFile {
     CardHeader hdr;         // 0x0000
     CardSlot slot[4];       // 0x0180
 } CardFile;
+
+// The card request state D_800E3940_card (0x10 bytes; D_800E3950_cd follows). Card_Request_80010000
+// sets `op` and `status` = 1, Card_Callback_800104E0 turns the libmcrd result into `status`, and
+// Card_Retry_800106C4 counts `retries`. The memory card module (bns.00E000) polls `status` every frame.
+// Absolute aliases stay as they are: D_800E3944_cardOp = op, D_800E3946_cardSlot = slot,
+// D_800E3948 = retries, D_800E394C_cardPocketImage = pktData. Evidence: docs/memory-card.md.
+typedef struct CardState {
+    s16 status;             // 0x00 1 busy, 0 done; -1 retries exhausted, -2 failed, -4 full, -5 no file, -6 file exists (create), -7 no card, -8 unformatted
+    u16 pad02;
+    s16 op;                 // 0x04 last op passed to Card_Request_80010000 (0 accept, 1 read SYS, 4 exist, 5 create, 13 write PKT, ...)
+    s16 slot;               // 0x06 selected save slot (0-3)
+    s16 retries;            // 0x08 Card_Retry_800106C4 gives up (status -1) after 6
+    u16 pad0A;
+    void *pktData;          // 0x0C PocketStation file data written by ops 13/14/15 (0x80158000, set by MemCard_PocketStartCheck_8013D1BC)
+} CardState;
 
 #endif

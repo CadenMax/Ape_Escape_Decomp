@@ -1,18 +1,10 @@
 #include "ctx.h"
+#include "specterboss2.h"
 
-typedef struct UnkStruct80145430 {
-    s32 unk0;
-    s32 unk4;
-    s8 unk8;
-    s8 unk9;
-    s8 unkA;
-    s8 unkB;
-} UnkStruct80145430;
-
-extern UnkStruct80145430 D_80145430_floorSections[];
+extern Boss2FloorSection D_80145430_floorSections[];
 
 void SpecterLand_Boss2_SetFloorSectionState_80142508(s32 idx, s8 state) {
-    UnkStruct80145430 *p;
+    Boss2FloorSection *p;
     p = D_80145430_floorSections + idx;
-    p->unk8 = state;
+    p->state = state;
 }

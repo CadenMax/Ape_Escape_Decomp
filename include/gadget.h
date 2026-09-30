@@ -98,4 +98,27 @@ typedef struct Gadgets {
     s32 owned;                  // 0xA4 owned-gadget mask, bit per id
 } Gadgets;
 
+// Model header of a rigid model (Model_BindRigid_80015D30).
+typedef struct RigidModelHdr {
+    u32 unk0;                   // 0x00
+    u16 bone;                   // 0x04 bone the model hangs on (D_800E9D20_boneMats / D_800F47F0_poseMats index)
+    u16 unk6;                   // 0x06 8-byte units between the vertex array and unk8 (probably the vertex count)
+    u16 unk8;                   // 0x08 words between the header (+0xC) and the vertex array
+    u16 unkA;                   // 0x0A
+} RigidModelHdr;
+
+// The gadget models: D_800EC120_gadgetModels[D_800EC410_game.gadgetModelCount], 0x10 bytes each,
+// bound by Player_Init_8003274C with Model_BindRigid_80015D30 from the gadget model file. Entries 0..7
+// are the gadgets by id (0 Stun Club ... 7 RC Car); later entries have their own aliases:
+// 8 D_800EC1A0_waterNetModel, 9 the Stun Club's stretched part (StunClub_DrawModel), 10 D_800EC1C0_magicPunchFistModel,
+// 11 D_800EC1D0_rcCarModel, 13 D_800EC1F0_swimShotModel. Also D_800EC130 / D_800EC13C = [1] / [1].verts,
+// D_800EC140_radarModel, D_800EC150_slingshotModel, D_800EC160_dashHoopModel, D_800EC170_magicPunchArmModel,
+// D_800EC180_propellerModel, D_800EC190_rcRemoteModel. Evidence: docs/gadgets.md.
+typedef struct GadgetModel {
+    RigidModelHdr *model;       // 0x00 model header
+    u8 *unk4;                   // 0x04 header + 0xC
+    u8 *unk8;                   // 0x08 data after the vertex array
+    SVECTOR *verts;             // 0x0C vertex array (header + 0xC + unk8 words), 8 bytes per vertex
+} GadgetModel;
+
 #endif

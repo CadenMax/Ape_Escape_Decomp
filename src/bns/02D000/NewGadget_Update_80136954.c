@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "pad.h"
 #include "roommodel.h"
 #include "game.h"
@@ -59,19 +60,6 @@ typedef struct {
 } Tile;
 
 typedef struct {
-    u8 pad0[0x10];
-    u8 unk10[8];
-    u8 unk18[8];
-    s16 *unk20;
-    u8 pad24[4];
-    s16 unk28;
-    s16 unk2A;
-    s16 unk2C;
-    u8 pad2E[0x48 - 0x2E];
-    s32 unk48;
-} State;
-
-typedef struct {
     u8 pad0[0x18];
     void *unk18;
     u8 pad1C[0x5C - 0x1C];
@@ -93,7 +81,7 @@ extern s16 D_80138BCE_waitTimer;
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern Anim D_80138D40_models[];
-extern State D_80138CE0_textCursor;
+extern TextCursor D_80138CE0_textCursor;
 extern s16 D_80138AA4_scriptGadget7[];
 extern s16 D_80138A14_script[];
 extern Pad D_800E53E0_pad;
@@ -172,17 +160,17 @@ s32 NewGadget_Update_80136954(void) {
         }
         func_801383B4();
         if (D_80138CE0_textCursor.unk48 == 7) {
-            D_80138CE0_textCursor.unk20 = D_80138AA4_scriptGadget7;
+            D_80138CE0_textCursor.pc = (u16 *)D_80138AA4_scriptGadget7;
         } else {
-            D_80138CE0_textCursor.unk20 = D_80138A14_script;
+            D_80138CE0_textCursor.pc = (u16 *)D_80138A14_script;
         }
         NewGadget_RunScript_801374CC();
-        NewGadget_LookAt_80136000(D_80138CE0_textCursor.unk10, D_80138CE0_textCursor.unk18);
+        NewGadget_LookAt_80136000(&D_80138CE0_textCursor.eye, &D_80138CE0_textCursor.target);
         func_80016F54();
         NewGadget_UpdateModels_80137DEC(D_80138D40_models);
         D_801389F0_state = 1;
-        D_80138CE0_textCursor.unk28 = 0;
-        D_80138CE0_textCursor.unk2A = 0;
+        D_80138CE0_textCursor.wipePhase = 0;
+        D_80138CE0_textCursor.wipeStep = 0;
         Sound_PlaySE_800878D0(0xAC);
         return 0;
     case 1:
@@ -192,14 +180,14 @@ s32 NewGadget_Update_80136954(void) {
         s32 x, y;
         buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p = (PolyFT4 *)D_800EC410_game.prim;
-        if (D_80138CE0_textCursor.unk2A < 6) {
-            x = D_80138CE0_textCursor.unk2A * 3 * 64 / 5;
+        if (D_80138CE0_textCursor.wipeStep < 6) {
+            x = D_80138CE0_textCursor.wipeStep * 3 * 64 / 5;
             if (x > 0xC0) {
                 x = 0xC0;
             }
             y = 2;
         } else {
-            y = (D_80138CE0_textCursor.unk2A - 5) * 30;
+            y = (D_80138CE0_textCursor.wipeStep - 5) * 30;
             x = 0xC0;
             if (y > 0x80) {
                 y = 0x80;
@@ -215,7 +203,7 @@ s32 NewGadget_Update_80136954(void) {
         p->y2 = y + 0x80;
         p->x3 = x + 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80138CE0_textCursor.unk2C ? 0x193 : 0x183;
+        p->tpage = D_80138CE0_textCursor.wipeBuf ? 0x193 : 0x183;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -236,7 +224,7 @@ s32 NewGadget_Update_80136954(void) {
         p->y2 = y + 0x80;
         p->x3 = 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80138CE0_textCursor.unk2C ? 0x190 : 0x180;
+        p->tpage = D_80138CE0_textCursor.wipeBuf ? 0x190 : 0x180;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -248,22 +236,22 @@ s32 NewGadget_Update_80136954(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         D_800EC410_game.prim = (u8 *)p;
-        if (++D_80138CE0_textCursor.unk2A >= 0xB) {
-            D_80138CE0_textCursor.unk28 = 2;
+        if (++D_80138CE0_textCursor.wipeStep >= 0xB) {
+            D_80138CE0_textCursor.wipePhase = 2;
         }
         return 0;
         }
     case 2:
         NewGadget_RunScript_801374CC();
-        NewGadget_LookAt_80136000(D_80138CE0_textCursor.unk10, D_80138CE0_textCursor.unk18);
+        NewGadget_LookAt_80136000(&D_80138CE0_textCursor.eye, &D_80138CE0_textCursor.target);
         func_80016F54();
         NewGadget_UpdateModels_80137DEC(D_80138D40_models);
         NewGadget_DrawScanlines_8013848C();
-        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || *D_80138CE0_textCursor.unk20 == 0x3FC0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_80138CE0_textCursor.pc == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_801389F0_state = 3;
-            D_80138CE0_textCursor.unk28 = 0;
-            D_80138CE0_textCursor.unk2A = 10;
+            D_80138CE0_textCursor.wipePhase = 0;
+            D_80138CE0_textCursor.wipeStep = 10;
         }
         return 0;
     case 3:
@@ -273,15 +261,15 @@ s32 NewGadget_Update_80136954(void) {
         s32 x, y;
         buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p = (PolyFT4 *)D_800EC410_game.prim;
-        if (D_80138CE0_textCursor.unk2A < 6) {
-            x = D_80138CE0_textCursor.unk2A * 3 * 64 / 5;
+        if (D_80138CE0_textCursor.wipeStep < 6) {
+            x = D_80138CE0_textCursor.wipeStep * 3 * 64 / 5;
             if (x > 0xC0) {
                 x = 0xC0;
             }
             y = 2;
         } else {
             x = 0xC0;
-            y = (D_80138CE0_textCursor.unk2A - 5) * 30;
+            y = (D_80138CE0_textCursor.wipeStep - 5) * 30;
             if (y > 0x80) {
                 y = 0x80;
             }
@@ -296,7 +284,7 @@ s32 NewGadget_Update_80136954(void) {
         p->y2 = y + 0x80;
         p->x3 = 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80138CE0_textCursor.unk2C ? 0x190 : 0x180;
+        p->tpage = D_80138CE0_textCursor.wipeBuf ? 0x190 : 0x180;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -317,7 +305,7 @@ s32 NewGadget_Update_80136954(void) {
         p->y2 = y + 0x80;
         p->x3 = x + 0xC0;
         p->y3 = y + 0x80;
-        p->tpage = D_80138CE0_textCursor.unk2C ? 0x193 : 0x183;
+        p->tpage = D_80138CE0_textCursor.wipeBuf ? 0x193 : 0x183;
         p->u0 = 0;
         p->v0 = 0;
         p->u1 = 0xC0;
@@ -365,8 +353,8 @@ s32 NewGadget_Update_80136954(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         D_800EC410_game.prim = (u8 *)p;
-        if (--D_80138CE0_textCursor.unk2A < 0) {
-            D_80138CE0_textCursor.unk28 = 2;
+        if (--D_80138CE0_textCursor.wipeStep < 0) {
+            D_80138CE0_textCursor.wipePhase = 2;
         }
         break;
         }

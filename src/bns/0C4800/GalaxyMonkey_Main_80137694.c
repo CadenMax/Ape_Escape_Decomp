@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "galaxymonkey.h"
 #include "roomgrid.h"
 #include "game.h"
 
@@ -6,19 +7,10 @@ typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-typedef struct {
-    u8 pad0[0x22];
-    s16 unk22;
-    u8 pad24[4];
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-} State;
-
 extern void GalaxyMonkey_VSyncCallback_801365E8(void);
 extern void D_8005CF54(void);
 extern Game D_800EC410_game;
-extern State D_8013F420_playState;
+extern GalaxyPlayState D_8013F420_playState;
 extern u8 D_8013F024_loadList[];
 extern Unk8 D_8013EC18_clearRect;
 
@@ -90,12 +82,12 @@ void GalaxyMonkey_Main_80137694(void) {
         }
         GalaxyMonkey_JoinScreen_80136744();
         GalaxyMonkey_Play_80138C70();
-        switch (D_8013F420_playState.unk22) {
+        switch (D_8013F420_playState.mode) {
         case 2:
-            D_8013F420_playState.unk2C = D_8013F420_playState.unk28;
+            D_8013F420_playState.hiNormal = D_8013F420_playState.hiScore;
             break;
         case 3:
-            D_8013F420_playState.unk30 = D_8013F420_playState.unk28;
+            D_8013F420_playState.hiTimeAttack = D_8013F420_playState.hiScore;
             break;
         }
     }

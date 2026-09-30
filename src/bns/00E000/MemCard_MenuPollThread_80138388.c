@@ -1,12 +1,13 @@
 #include "ctx.h"
+#include "card.h"
 
 extern void Card_Request_80010000(s32, s32);
-extern s16 D_800E3940_card[];
+extern CardState D_800E3940_card;
 extern s16 D_8013AF94_pocketEnabled;
 
 void MemCard_MenuPollThread_80138388(void) {
     for (;;) {
-        switch ((s16)(D_800E3940_card[0] + 8)) {
+        switch ((s16)(D_800E3940_card.status + 8)) {
         case 0:
         case 1:
         case 3:

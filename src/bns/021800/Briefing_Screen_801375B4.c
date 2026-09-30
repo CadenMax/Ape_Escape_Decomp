@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "textcursor.h"
 #include "roomgrid.h"
 #include "game.h"
 
@@ -23,22 +24,6 @@ typedef struct {
 } DrawBuf;
 
 typedef struct {
-    u8 pad0[4];
-    s16 unk4;
-    s16 unk6;
-    void *unk8;
-    s32 unkC;
-    u8 pad10[0x10];
-    void *unk20;
-    u8 pad24[4];
-    s16 unk28;
-    s16 pad2A;
-    s16 unk2C;
-    u8 pad2E[0x58 - 0x2E];
-    s32 unk58;
-} Ctl;
-
-typedef struct {
     s16 unk0;
     u8 pad2[0xE];
     s16 unk10;
@@ -53,7 +38,7 @@ typedef struct {
 
 extern Unk8 D_8013AE30_clearRect;
 extern Game D_800EC410_game;
-extern Ctl D_8013B9D8_textCursor;
+extern TextCursor D_8013B9D8_textCursor;
 extern u8 D_8013B090_script[];
 extern u8 D_8013B1D0_scriptRace[];
 extern u8 D_8013B130[];
@@ -120,29 +105,29 @@ s32 Briefing_Screen_801375B4(void) {
     case 0x24:
         D_8013AEE4_screenLoadList.unk0 = 0x1B;
         D_8013AEE4_screenLoadList.unk10 = 0x26;
-        D_8013B9D8_textCursor.unk20 = D_8013B1D0_scriptRace;
+        D_8013B9D8_textCursor.pc = (u16 *)D_8013B1D0_scriptRace;
         break;
     case 0x2D:
     case 0x3F:
     case 0x45:
     case 0x57:
         if (D_800EC410_game.gameMode == 0x12 || Save_LevelStatus_80096660(Room_Level_80010CC0(D_800EC410_game.room)) > 0) {
-            D_8013B9D8_textCursor.unk20 = D_8013B090_script;
+            D_8013B9D8_textCursor.pc = (u16 *)D_8013B090_script;
         } else {
             D_8013AEE4_screenLoadList.unk10 = 0x27;
-            D_8013B9D8_textCursor.unk20 = D_8013B130;
+            D_8013B9D8_textCursor.pc = (u16 *)D_8013B130;
         }
         break;
     default:
-        D_8013B9D8_textCursor.unk20 = D_8013B090_script;
+        D_8013B9D8_textCursor.pc = (u16 *)D_8013B090_script;
         break;
     }
     Load_StartList_80011194(&D_8013AEE4_screenLoadList);
     D_800EC410_game.bufIdx = 0;
-    D_8013B9D8_textCursor.unk4 = 0x1B;
-    D_8013B9D8_textCursor.unk6 = 0x26;
-    D_8013B9D8_textCursor.unkC = 0x10;
-    D_8013B9D8_textCursor.unk58 = 0;
+    D_8013B9D8_textCursor.clut = 0x1B;
+    D_8013B9D8_textCursor.tpage = 0x26;
+    D_8013B9D8_textCursor.scale = 0x10;
+    D_8013B9D8_textCursor.counterFlags = 0;
     // DRAWENV isbg (0x18) and r0/g0/b0 (0x19-0x1B)
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
@@ -177,7 +162,7 @@ s32 Briefing_Screen_801375B4(void) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
         Gfx_SwapBuffers_8005DF78();
-        D_8013B9D8_textCursor.unk8 = (u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf) + 0x4080;
+        D_8013B9D8_textCursor.ot = (u32 *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf) + 0x4080);
         D_800EC410_game.frame++;
         DebugText_Reset_8008C470();
         Player_SetEyeTexture_80067C68(0);
@@ -188,41 +173,41 @@ s32 Briefing_Screen_801375B4(void) {
         func_8002E540(2);
         switch (D_8013AEE0_state) {
         case 1:
-            k = D_8013B9D8_textCursor.unk28;
+            k = D_8013B9D8_textCursor.wipePhase;
             if (k == 0) {
                 Briefing_DrawBlackBackground_80139748();
                 func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
                 func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-                D_8013B9D8_textCursor.unk28 = 1;
-                D_8013B9D8_textCursor.unk2C = D_800EC410_game.bufIdx;
+                D_8013B9D8_textCursor.wipePhase = 1;
+                D_8013B9D8_textCursor.wipeBuf = D_800EC410_game.bufIdx;
             } else if (k == 1) {
                 D_800EC410_game.db[1].draw.isbg = 0;
                 D_800EC410_game.db[0].draw.isbg = 0;
-                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
+                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
             } else if (k == 2) {
-                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
+                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
                 D_800EC410_game.db[1].draw.isbg = 1;
                 D_800EC410_game.db[0].draw.isbg = 1;
                 D_8013AEE0_state = k;
             }
             break;
         case 3:
-            j = D_8013B9D8_textCursor.unk28;
+            j = D_8013B9D8_textCursor.wipePhase;
             if (j == 0) {
                 func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
                 func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
                 D_800EC410_game.db[1].draw.isbg = 0;
                 D_800EC410_game.db[0].draw.isbg = 0;
-                D_8013B9D8_textCursor.unk28 = 1;
-                D_8013B9D8_textCursor.unk2C = D_800EC410_game.bufIdx;
+                D_8013B9D8_textCursor.wipePhase = 1;
+                D_8013B9D8_textCursor.wipeBuf = D_800EC410_game.bufIdx;
             } else if (j == 1) {
-                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
+                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
             } else if (j == 2) {
-                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.unk2C].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
+                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
+                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
             }
             break;
         default:
