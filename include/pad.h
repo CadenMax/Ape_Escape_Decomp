@@ -71,7 +71,7 @@ typedef struct Pad {
     PadSample samples[40];  // 0x000 ring of stick samples, newest at [head]
     PadSample stick;        // 0x0A0 copy of samples[head] (alias D_800E5480_padStick; D_800E5483_padStickLeftY = left Y)
     u16 rightGesture[40];   // 0x0A4 per sample: 0 = not analysed yet, 1 = none; a flick 2 forward / 0x40 back / 4, 8 sideways
-                            //       (rightFwd / rightSide past +-2896), 0x10 / 0x20 turning (rightTurn past +-2845)
+                            //       (rightFwd / rightSide past +-2896), 0x10 / 0x20 turning clockwise / counter-clockwise (rightTurn past +-2845)
     u8 rightMagHist[40];    // 0x0F4 per sample: rightMag
     u8 rightStateHist[40];  // 0x11C per sample: state.s.right
     u16 id;                 // 0x144 port 1 (status << 8) | terminal type (s16 in Pad_Setup_80012CA0)
@@ -105,7 +105,7 @@ typedef struct Pad {
     s16 rightSide;          // 0x1AE right stick across the player's facing
     s16 leftFwd;            // 0x1B0 left stick along the player's facing
     s16 leftSide;           // 0x1B2 left stick across the player's facing
-    u16 rightSpin;          // 0x1B4 spin score over 30 samples, signed: >7 = 0x10, <-7 = 0x20 (alias D_800E5594_padRightSpin; s16 in Pad_Update_80013254)
+    u16 rightSpin;          // 0x1B4 spin score over 30 samples, signed: >7 = 0x10 (clockwise), <-7 = 0x20 (counter-clockwise), verified in PCSX-Redux (alias D_800E5594_padRightSpin; s16 in Pad_Update_80013254)
     u16 unk1B6;             // 0x1B6 only copied to the scratchpad by Player_Update
     s16 repeatTimer;        // 0x1B8 frames without a new press; past 16, repeat = held & 0xF000 every 4th frame
     s16 repeatTimer2;       // 0x1BA port 2
