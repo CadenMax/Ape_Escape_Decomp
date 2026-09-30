@@ -1,18 +1,6 @@
 #include "ctx.h"
+#include "zako.h"
 #include "player.h"
-
-typedef struct Obj {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad30[0xAC - 0x30];
-    s16 unkAC;
-    u8 padAE[0xB2 - 0xAE];
-    s16 unkB2;
-    u8 padB4[0xCB - 0xB4];
-    s8 unkCB;
-} Obj;
 
 typedef struct Bullet {
     s16 x;
@@ -35,9 +23,9 @@ extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_80046638(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void Obj_PlaySE_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void func_8013D4FC(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
+void func_8013D4FC(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) {
     SVECTOR v;
     Bullet *b;
     s32 idx;
@@ -53,16 +41,16 @@ void func_8013D4FC(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
         return;
     }
     b = &D_80141738[idx];
-    { s32 _k = 0x1000; ang = (o->unkAC + (o->unkB2 + _k)) % 0x1000; }
+    { s32 _k = 0x1000; ang = (o->heading + (o->turnStep + _k)) % 0x1000; }
     cs = func_8002FC40(ang);
     sn = func_8002FB70(ang);
     p1 = cs * oz >> 12;
     p2 = sn * ox >> 12;
-    b->x = p2 + (o->x + p1);
-    b->y = o->y - oy;
+    b->x = p2 + (o->posX + p1);
+    b->y = o->posY - oy;
     p3 = sn * oz >> 12;
     p4 = -(cs * ox) >> 12;
-    b->z = p4 + (o->z + p3);
+    b->z = p4 + (o->posZ + p3);
     b->unkC++;
     d = func_80046638(D_800EC2A0_player.posX - b->x, 0, D_800EC2A0_player.posZ - b->z);
     if (mode != 0) {
@@ -105,6 +93,6 @@ void func_8013D4FC(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
             b->vy = dy / t - t;
         }
     }
-    b->unkE = o->unkCB;
+    b->unkE = o->slot;
     Obj_PlaySE_80055424(o, 0x77);
 }

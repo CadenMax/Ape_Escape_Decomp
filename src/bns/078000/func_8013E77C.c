@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct UnkBuf8 {
     char b[8];
@@ -24,20 +25,20 @@ typedef struct Entity {
 extern Entity D_80141868;
 extern void func_8013D41C(s32);
 
-void func_8013E77C(Entity *arg0) {
+void func_8013E77C(Zako *arg0) {
     Entity *p = &D_80141868;
     u16 temp;
     s32 next;
 
-    if (arg0->unkC8 != 0 && (arg0->unkE0 & 1) && arg0->unk5E != 1) {
-        p->unk24 = arg0->unk24;
-        p->unk28 = arg0->unk28;
-        p->unk2C = arg0->unk2C;
-        p->unk60 = arg0->unk60;
+    if (arg0->size != 0 && (arg0->flags.w & 1) && (u16)arg0->unk5E != 1) {
+        p->unk24 = arg0->posX;
+        p->unk28 = arg0->posY;
+        p->unk2C = arg0->posZ;
+        p->unk60 = *(UnkBuf8 *)&arg0->dir;
         temp = p->unk5C;
         next = temp + 1;
         p->unk5C = next;
-        if (arg0->unk80 == 5) {
+        if (arg0->state == 5) {
             if ((u16)(temp - 2) >= 0x10) {
                 p->unk5C = 4;
             }

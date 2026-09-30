@@ -1,24 +1,16 @@
 #include "ctx.h"
+#include "zako.h"
 
-typedef struct {
-    unsigned char pad0[0x24];
-    int x;
-    int y;
-    int z;
-    unsigned char pad30[0x30];
-    SVECTOR rotation;
-} Actor;
-
-void func_8013EBF4(Actor *actor, SVECTOR *vector)
+void func_8013EBF4(Zako *actor, SVECTOR *vector)
 {
-    int sinZ = actor->rotation.vx * vector->vz;
-    int cosZ = actor->rotation.vz * vector->vz;
-    int cosX = actor->rotation.vz * vector->vx;
-    int sinX = -actor->rotation.vx * vector->vx;
+    int sinZ = actor->dir.vx * vector->vz;
+    int cosZ = actor->dir.vz * vector->vz;
+    int cosX = actor->dir.vz * vector->vx;
+    int sinX = -actor->dir.vx * vector->vx;
 
-    short x = actor->x;
-    short y = actor->y;
-    short z = actor->z;
+    short x = actor->posX;
+    short y = actor->posY;
+    short z = actor->posZ;
 
     vector->vy = y - vector->vy;
     x += (sinZ >> 12);

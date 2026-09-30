@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Obj {
     s8 unk00[0x14];
@@ -20,11 +21,6 @@ typedef struct Obj {
     s16 active;
 } Obj;
 
-typedef struct Actor {
-    s8 unk00[0x9C];
-    s16 unk9C;
-} Actor;
-
 typedef struct Ctrl {
     s8 unk00[0xC];
     s32 unkC;
@@ -37,7 +33,7 @@ extern Ctrl D_800EC410;
 extern u8 D_800E7DC0[];
 
 extern s32 Effect_Spawn_80069918(s32, SVECTOR *);
-extern void Obj_PlaySE_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 func_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
 extern void Model_PoseBones_800157A0(Obj *, s32);
@@ -45,7 +41,7 @@ extern void Model_ProjectVerts_80016A80(Obj *);
 extern void func_80016EDC(u8 *, u8 *, Obj *);
 extern void func_8006D5A8(SVECTOR *);
 
-void func_8013E010(Actor *arg0) {
+void func_8013E010(Zako *arg0) {
     SVECTOR sp10;
     s32 i;
     Obj *base;
@@ -64,9 +60,9 @@ void func_8013E010(Actor *arg0) {
         sp10.vx = o->x;
         sp10.vy = o->y;
         sp10.vz = o->z;
-        if (arg0->unk9C < o->y) {
+        if (arg0->homeY < o->y) {
             o->active = 0;
-            sp10.vy = arg0->unk9C - 0x32;
+            sp10.vy = arg0->homeY - 0x32;
             Effect_Spawn_80069918(0x102, &sp10);
             Obj_PlaySE_80055424(arg0, 0x6E);
             continue;

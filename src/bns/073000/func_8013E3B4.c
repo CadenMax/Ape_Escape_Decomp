@@ -1,11 +1,6 @@
 #include "ctx.h"
+#include "zako.h"
 #include "player.h"
-
-typedef struct {
-    unsigned char pad0[0x74];
-    SVECTOR *position1;
-    SVECTOR *position2;
-} Actor;
 
 typedef struct {
     short x, y, z;
@@ -16,10 +11,10 @@ extern Effect D_801418F8;
 extern Player D_800EC2A0_player;
 extern void func_80030200(SVECTOR *, SVECTOR *);
 
-void func_8013E3B4(Actor *actor)
+void func_8013E3B4(Zako *actor)
 {
-    SVECTOR *a = actor->position1;
-    SVECTOR *b = actor->position2;
+    SVECTOR *a = ((SVECTOR *)actor->unk74);
+    SVECTOR *b = ((SVECTOR *)actor->unk78);
     short x, y, z;
     short step;
 

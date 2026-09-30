@@ -1,24 +1,13 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct {
     u16 a, b;
 } Key;
 
-typedef struct {
-    u8 pad0[0x5C];
-    u16 unk5C;
-    u8 pad5E[0x16];
-    s16 *unk74;
-    s16 *unk78;
-    u8 pad7C[3];
-    u8 unk7F;
-    u8 pad80[8];
-    Key *unk88;
-} Obj;
-
 extern u16 D_800AE9D0;
-extern s32 func_80059324(SVECTOR *, Obj *, s32, s32);
-void func_8013F390(Obj *obj, s32 k, s32 frame) {
+extern s32 func_80059324(SVECTOR *, Zako *, s32, s32);
+void func_8013F390(Zako *obj, s32 k, s32 frame) {
     SVECTOR v;
     s16 *a;
     s16 *b;
@@ -27,9 +16,9 @@ void func_8013F390(Obj *obj, s32 k, s32 frame) {
     u16 t;
 
     frame++;
-    if (obj->unk5C == obj->unk88[obj->unk7F].a + frame) {
-        a = obj->unk74;
-        b = obj->unk78;
+    if (obj->animFrame == ((Key *)obj->animTable)[obj->anim].a + frame) {
+        a = (s16 *)obj->unk74;
+        b = (s16 *)obj->unk78;
         w = -(k * 2) + 12;
         dy = (k & 1) * 14 + 10;
         v.vx = (a[0] * w + b[0] * (16 - w)) / 16;

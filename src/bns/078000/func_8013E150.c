@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 #include "player.h"
 
 typedef struct Entry {
@@ -6,112 +7,59 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-typedef struct Actor {
-    /* 0x00 */ char pad0[0x24];
-    /* 0x24 */ u16 unk24;
-    /* 0x26 */ u16 unk26;
-    /* 0x28 */ s32 unk28;
-    /* 0x2C */ u16 unk2C;
-    /* 0x2E */ char pad2E[0x44 - 0x2E];
-    /* 0x44 */ s16 unk44;
-    /* 0x46 */ s16 unk46;
-    /* 0x48 */ s16 unk48;
-    /* 0x4A */ s16 unk4A;
-    /* 0x4C */ char pad4C[0x5C - 0x4C];
-    /* 0x5C */ u16 unk5C;
-    /* 0x5E */ char pad5E[0x74 - 0x5E];
-    /* 0x74 */ s32 unk74;
-    /* 0x78 */ s32 unk78;
-    /* 0x7C */ char pad7C[3];
-    /* 0x7F */ u8 unk7F;
-    /* 0x80 */ u8 unk80;
-    /* 0x81 */ char pad81[0x88 - 0x81];
-    /* 0x88 */ Entry *unk88;
-    /* 0x8C */ char pad8C[0x8F - 0x8C];
-    /* 0x8F */ u8 unk8F;
-    /* 0x90 */ char pad90[0x9C - 0x90];
-    /* 0x9C */ s16 unk9C;
-    /* 0x9E */ char pad9E[0xA0 - 0x9E];
-    /* 0xA0 */ s16 unkA0;
-    /* 0xA2 */ char padA2[0xA8 - 0xA2];
-    /* 0xA8 */ s16 unkA8;
-    /* 0xAA */ char padAA[0xB0 - 0xAA];
-    /* 0xB0 */ s16 unkB0;
-    /* 0xB2 */ char padB2[0xBC - 0xB2];
-    /* 0xBC */ s16 unkBC;
-    /* 0xBE */ s16 unkBE;
-    /* 0xC0 */ s16 unkC0;
-    /* 0xC2 */ char padC2[0xCD - 0xC2];
-    /* 0xCD */ u8 unkCD;
-    /* 0xCE */ char padCE[0xDC - 0xCE];
-    /* 0xDC */ u8 unkDC;
-    /* 0xDD */ char padDD[0xE0 - 0xDD];
-    /* 0xE0 */ struct {
-        u32 b0 : 3;
-        u32 b3 : 1;
-        u32 b4 : 8;
-        u32 b12 : 1;
-        u32 b13 : 1;
-        u32 b14 : 2;
-        u32 b16 : 1;
-        u32 b17 : 7;
-        u32 b24 : 2;
-        u32 b26 : 6;
-    } unkE0;
-} Actor;
 
 extern Player D_800EC2A0_player;
 
-extern void func_80055F3C(Actor *, s32);
-extern void func_80058154(Actor *, s16);
-extern s32 func_8013E0CC(Actor *);
-extern s32 func_80057160(Actor *, s32, s32);
-extern void func_80055E8C(Actor *, s32);
-extern void func_80055BBC(Actor *, s32);
-extern void func_8013DE84(Actor *);
-extern s32 Obj_Countdown_800558AC(Actor *, s32);
-extern s32 func_800567D8(Actor *, s32, s32, s32);
-extern void func_8013DE38(Actor *);
-extern void func_800570F4(Actor *, s32);
-extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
-extern void func_8013DD60(Actor *);
-extern void func_8013DCE0(Actor *);
-extern void func_8013DC58(Actor *);
-extern void Obj_PlaySE_80055424(Actor *, s32);
-extern void func_8013DF68(Actor *);
-extern void func_8013DC94(Actor *);
-extern void func_8013DEA4(Actor *);
+extern void func_80055F3C(Zako *, s32);
+extern void func_80058154(Zako *, s16);
+extern s32 func_8013E0CC(Zako *);
+extern s32 func_80057160(Zako *, s32, s32);
+extern void func_80055E8C(Zako *, s32);
+extern void func_80055BBC(Zako *, s32);
+extern void func_8013DE84(Zako *);
+extern s32 Obj_Countdown_800558AC(Zako *, s32);
+extern s32 func_800567D8(Zako *, s32, s32, s32);
+extern void func_8013DE38(Zako *);
+extern void func_800570F4(Zako *, s32);
+extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
+extern void func_8013DD60(Zako *);
+extern void func_8013DCE0(Zako *);
+extern void func_8013DC58(Zako *);
+extern void Obj_PlaySE_80055424(Zako *, s32);
+extern void func_8013DF68(Zako *);
+extern void func_8013DC94(Zako *);
+extern void func_8013DEA4(Zako *);
 
-void func_8013E150(Actor *arg0) {
+void func_8013E150(Zako *arg0) {
     s16 temp;
 
-    if (arg0->unkE0.b3 == 0) {
-        arg0->unkB0 = 0x5B;
-        temp = arg0->unk9C - 0xC8;
-        arg0->unk9C = temp;
-        arg0->unk28 = temp;
+    if (arg0->flags.bits.init == 0) {
+        arg0->turnSpeed = 0x5B;
+        temp = arg0->homeY - 0xC8;
+        arg0->homeY = temp;
+        arg0->posY = temp;
         arg0->unkA0 = 0x64;
-        arg0->unkE0.b12 = 0;
-        arg0->unkE0.b24 = 2;
+        arg0->flags.bits.b12 = 0;
+        arg0->flags.bits.b24 = 2;
         arg0->unk44 = 0x3C;
         arg0->unk48 = 0x201;
         arg0->unk4A = -0x7EFD;
-        arg0->unk46 = 0x64;
-        arg0->unk7F = 0;
+        arg0->viewRadius = 0x64;
+        arg0->anim = 0;
         arg0->unkCD = 1;
-        arg0->unkDC = 1;
-        arg0->unk5C = arg0->unk88->unk0;
-        arg0->unkE0.b13 = 1;
+        arg0->drops = 1;
+        arg0->animFrame = arg0->animTable[0];
+        arg0->flags.bits.b13 = 1;
         arg0->unk74 = func_80057160(arg0, 0xA, 0x9C);
         arg0->unk78 = func_80057160(arg0, 6, 0x70);
         func_80055F3C(arg0, 8);
-        arg0->unkE0.b3 = 1;
+        arg0->flags.bits.init = 1;
     }
     func_80058154(arg0, arg0->unk44);
     if (func_8013E0CC(arg0) != 0) {
         return;
     }
-    switch (arg0->unk80) {
+    switch (arg0->state) {
     case 1:
         func_80055E8C(arg0, 8);
         func_80055BBC(arg0, 8);
@@ -123,14 +71,14 @@ void func_8013E150(Actor *arg0) {
         }
         break;
     case 2:
-        func_800570F4(arg0, arg0->unk88[arg0->unk7F].unk2);
-        Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.posX - arg0->unk24, D_800EC2A0_player.posZ - arg0->unk2C, 0, 0x1000);
+        func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
+        Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.posX - arg0->posX, D_800EC2A0_player.posZ - arg0->posZ, 0, 0x1000);
         func_8013DD60(arg0);
         func_8013DCE0(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            arg0->unk80 = 3;
+            arg0->state = 3;
             arg0->unkA8 = 0;
-            arg0->unkE0.b16 = 1;
+            arg0->flags.bits.b16 = 1;
             arg0->unkBC = D_800EC2A0_player.posX;
             arg0->unkC0 = D_800EC2A0_player.posZ;
             arg0->unkBE = D_800EC2A0_player.posY - 0xC8;
@@ -139,7 +87,7 @@ void func_8013E150(Actor *arg0) {
         }
         break;
     case 3:
-        func_800570F4(arg0, arg0->unk88[arg0->unk7F].unk2);
+        func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
         if (arg0->unk8F < 3) {
             arg0->unk8F++;
             if (arg0->unk8F == 3) {

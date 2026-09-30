@@ -1,13 +1,5 @@
 #include "ctx.h"
-
-typedef struct Src {
-    char pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    char pad30[0xCB - 0x30];
-    u8 unkCB;
-} Src;
+#include "zako.h"
 
 typedef struct Particle {
     char pad0[0x24];
@@ -35,15 +27,15 @@ extern Particle D_80142C40[];
 
 #define RND() ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8)
 
-void func_8013F418(Src *s) {
+void func_8013F418(Zako *s) {
     Particle *p;
     s32 i;
 
     for (i = 0; i < 16; i++) {
         p = &D_80142C40[i];
-        p->unk24 = s->unk24;
-        p->unk28 = s->unk28;
-        p->unk2C = s->unk2C;
+        p->unk24 = s->posX;
+        p->unk28 = s->posY;
+        p->unk2C = s->posZ;
         p->unk70 = (RND() - 128) / 8;
         p->unk74 = (RND() - 128) / 8;
         p->unk72 = -RND() / 5 - 32;
@@ -54,8 +46,8 @@ void func_8013F418(Src *s) {
         p->unk7E = 0;
         p->unk7C = 0;
         p->unk83 = 30;
-        p->unk82 = s->unkCB;
-        p->unk86 = s->unk28 - 50;
+        p->unk82 = s->slot;
+        p->unk86 = s->posY - 50;
         p->unk84 = 4096 / (i % 4 + 1);
     }
 }

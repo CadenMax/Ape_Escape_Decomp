@@ -1,14 +1,10 @@
 #include "ctx.h"
+#include "zako.h"
 
-typedef struct Entity {
-    char pad[0x8F];
-    u8 unk8F;
-} Entity;
+extern void func_80140A90(Zako *, int, int);
+extern void Obj_PlaySE_80055424(Zako *, int);
 
-extern void func_80140A90(Entity *, int, int);
-extern void Obj_PlaySE_80055424(Entity *, int);
-
-void func_80140FD4(Entity *arg0) {
+void func_80140FD4(Zako *arg0) {
     u8 temp;
 
     temp = arg0->unk8F + 1;

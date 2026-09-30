@@ -1,17 +1,13 @@
 #include "ctx.h"
-
-typedef struct Entity {
-    char unk0[0x74];
-    SVECTOR *unk74;
-} Entity;
+#include "zako.h"
 
 extern void func_8006AC50(SVECTOR *, int, int);
 
-void func_8013DC3C(Entity *arg0) {
+void func_8013DC3C(Zako *arg0) {
     SVECTOR sp10;
     SVECTOR *p;
 
-    p = arg0->unk74;
+    p = (SVECTOR *)arg0->unk74;
     sp10.vx = p->vx;
     sp10.vy = p->vy + 0xDC;
     sp10.vz = p->vz;

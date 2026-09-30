@@ -1,28 +1,18 @@
 #include "ctx.h"
 #include "player.h"
-
-typedef struct Entity {
-    u8 pad0[0x9A];
-    s16 unk9A;
-    s16 unk9C;
-    s16 unk9E;
-    s16 unkA0;
-    s16 unkA2;
-    s16 unkA4;
-    s16 unkA6;
-} Entity;
+#include "zako.h"
 
 extern Player D_800EC2A0_player;
 
 extern s32 func_80046638(s32, s32, s32);
-extern void func_80056258(Entity *, s32, s32, s32, s32);
+extern void func_80056258(Zako *, s32, s32, s32, s32);
 
-void func_8013F738(Entity *arg0) {
+void func_8013F738(Zako *arg0) {
     s32 angle;
     s16 var;
     s32 t;
 
-    angle = func_80046638(D_800EC2A0_player.posX - arg0->unk9A, 0, D_800EC2A0_player.posZ - arg0->unk9E);
+    angle = func_80046638(D_800EC2A0_player.posX - arg0->homeX, 0, D_800EC2A0_player.posZ - arg0->homeZ);
     if ((arg0->unkA6 + 0x600) < angle) {
         var = 8;
     } else if (angle < arg0->unkA6) {
@@ -31,5 +21,5 @@ void func_8013F738(Entity *arg0) {
         t = 0x600 - angle;
         var = (t / 64) + 8;
     }
-    func_80056258(arg0, arg0->unk9A, arg0->unk9E, arg0->unkA6, var);
+    func_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6, var);
 }

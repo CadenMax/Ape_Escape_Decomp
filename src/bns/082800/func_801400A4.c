@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Blk8 {
     char b[8];
@@ -24,20 +25,20 @@ typedef struct Thing {
 extern Thing D_80144770;
 extern void func_8013F550(s32 arg0);
 
-void func_801400A4(Thing *arg0) {
+void func_801400A4(Zako *arg0) {
     Thing *p = &D_80144770;
     u16 old;
     s32 nw;
 
-    if ((arg0->unkC8 != 0) && (arg0->unkE0 & 1) && (arg0->unk5E != 1)) {
-        p->unk24 = arg0->unk24;
-        p->unk28 = arg0->unk28;
-        p->unk2C = arg0->unk2C;
-        p->unk60 = arg0->unk60;
+    if ((arg0->size != 0) && (arg0->flags.w & 1) && ((u16)arg0->unk5E != 1)) {
+        p->unk24 = arg0->posX;
+        p->unk28 = arg0->posY;
+        p->unk2C = arg0->posZ;
+        p->unk60 = *(Blk8 *)&arg0->dir;
         old = p->unk5C;
         nw = old + 1;
         p->unk5C = nw;
-        if (arg0->unk80 == 5) {
+        if (arg0->state == 5) {
             if ((u16)(old - 2) >= 0x10) {
                 p->unk5C = 4;
             }

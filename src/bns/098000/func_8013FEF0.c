@@ -1,32 +1,20 @@
 #include "ctx.h"
+#include "zako.h"
 
-typedef struct Entity {
-    char unk00[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    char unk30[0x6A];
-    s16 unk9A;
-    s16 unk9C;
-    s16 unk9E;
-    char unkA0[0x40];
-    s32 unkE0;
-} Entity;
+extern Zako *D_80140D4C;
 
-extern Entity *D_80140D4C;
-
-void func_8013FEF0(Entity *arg0) {
+void func_8013FEF0(Zako *arg0) {
     s32 h1;
     s32 x;
     s32 z;
     s32 dz;
-    Entity *o;
+    Zako *o;
 
-    h1 = arg0->unk9A;
-    x = arg0->unk24;
+    h1 = arg0->homeX;
+    x = arg0->posX;
     o = D_80140D4C;
-    z = arg0->unk2C;
-    dz = arg0->unk9E - z;
-    arg0->unkE0 = (arg0->unkE0 & 0xFFF7FFFF) |
-        ((u32) (((h1 - x) * (o->unk2C - z)) - ((o->unk24 - x) * dz)) >> 0x1F) << 0x13;
+    z = arg0->posZ;
+    dz = arg0->homeZ - z;
+    arg0->flags.w = (arg0->flags.w & 0xFFF7FFFF) |
+        ((u32) (((h1 - x) * (o->posZ - z)) - ((o->posX - x) * dz)) >> 0x1F) << 0x13;
 }

@@ -1,14 +1,10 @@
 #include "ctx.h"
-
-typedef struct Actor {
-    char pad[0x74];
-    s32 unk74;
-} Actor;
+#include "zako.h"
 
 extern void Effect_SpawnFrom_8006974C(s32, s32, void *, s32);
 extern u8 D_801409FC[];
 
-void func_8013D62C(Actor *arg0) {
+void func_8013D62C(Zako *arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0->unk74;

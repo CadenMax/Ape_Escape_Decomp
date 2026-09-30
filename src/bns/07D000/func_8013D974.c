@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Shot {
     s16 x;
@@ -13,14 +14,6 @@ typedef struct Shot {
     u8 pad12[2];
 } Shot;
 
-typedef struct Actor {
-    u8 pad0[0x28];
-    s32 unk28;
-    u8 pad2C[0x88];
-    s32 unkB4;
-    u8 padB8[0x2C];
-} Actor;
-
 typedef struct ShotTarget {
     u8 pad0[0x24];
     s32 unk24;
@@ -31,21 +24,21 @@ typedef struct ShotTarget {
 } ShotTarget;
 
 extern Shot D_80141DF0[];
-extern Actor D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[];
 extern ShotTarget D_80141F90;
 
 extern void func_8013D810(Shot *);
 extern void func_8013D890(Shot *, s32);
 extern s32 func_8013D7CC(Shot *);
 extern void func_8013D208(s32);
-extern s32 func_8005830C(Actor *, s32);
-extern void Obj_PlaySE_80055424(Actor *, s32);
+extern s32 func_8005830C(Zako *, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern s32 func_8005815C(Actor *, s32, s16, s16, s16, s32, s32);
+extern s32 func_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
 
 void func_8013D974(void) {
     Shot *p;
-    Actor *owner;
+    Zako *owner;
     s32 i;
     ShotTarget *g = &D_80141F90;
 
@@ -59,7 +52,7 @@ void func_8013D974(void) {
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
-            if (func_8005830C(owner, 0) == 6 || owner->unk28 + 0x600 < p->y) {
+            if (func_8005830C(owner, 0) == 6 || owner->posY + 0x600 < p->y) {
                 func_8013D890(p, 0);
             }
             if (func_8013D7CC(p) != 0) {
@@ -74,7 +67,7 @@ void func_8013D974(void) {
             g->unk60.vz = p->vz;
             func_80030200(&g->unk60, &g->unk60);
             func_8013D208(3);
-            owner->unkB4 = func_8005815C(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
+            owner->hit[0] = func_8005815C(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
         }
     }
 }

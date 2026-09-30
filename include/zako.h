@@ -121,8 +121,7 @@ typedef struct Zako {
             u32 b20 : 1;
             u32 b21 : 1;
             u32 rotMode : 2;    // bits 22-23 (1 = rotX/rotZ Euler)
-            u32 b24 : 1;
-            u32 b25 : 1;
+            u32 b24 : 2;        // bits 24-25, read as a pair (func_80051F3C, func_80052884)
             u32 b26 : 1;
             u32 b27 : 1;
             u32 b28 : 1;

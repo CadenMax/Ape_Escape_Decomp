@@ -1,26 +1,21 @@
 #include "ctx.h"
-
-typedef struct Actor {
-    u8 pad[0x80];
-    u8 unk80;
-    u8 unk81;
-} Actor;
+#include "zako.h"
 
 extern u32 D_800EC410;
-extern void func_8013EF18(Actor *);
-extern void func_8013F084(Actor *);
-extern void func_8013F01C(Actor *);
+extern void func_8013EF18(Zako *);
+extern void func_8013F084(Zako *);
+extern void func_8013F01C(Zako *);
 
-void func_8013F184(Actor *arg0) {
+void func_8013F184(Zako *arg0) {
     u8 temp_v1;
 
-    if (arg0->unk80 == 0xD) {
+    if (arg0->state == 0xD) {
         return;
     }
     if ((D_800EC410 & 1) == 0) {
         return;
     }
-    temp_v1 = arg0->unk81;
+    temp_v1 = arg0->life;
     if (temp_v1 < 5U) {
         func_8013EF18(arg0);
         func_8013EF18(arg0);

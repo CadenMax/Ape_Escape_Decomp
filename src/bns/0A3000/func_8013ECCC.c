@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Thing {
     /* 0x00 */ u8 pad00[0x14];
@@ -20,11 +21,6 @@ typedef struct Thing {
     /* 0x82 */ s16 flag;
 } Thing;
 
-typedef struct Actor {
-    /* 0x00 */ u8 pad00[0x9C];
-    /* 0x9C */ s16 unk9C;
-} Actor;
-
 typedef struct Foo {
     /* 0x00 */ u8 pad00[0x0C];
     /* 0x0C */ s32 unkC;
@@ -43,9 +39,9 @@ extern void Model_ProjectVerts_80016A80(Thing *);
 extern void func_80016EDC(void *, void *, Thing *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8006D5A8(SVECTOR *);
-extern void Obj_PlaySE_80055424(Actor *, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void func_8013ECCC(Actor *arg0) {
+void func_8013ECCC(Zako *arg0) {
     SVECTOR sp10;
     Thing *base;
     s32 i;
@@ -64,9 +60,9 @@ void func_8013ECCC(Actor *arg0) {
         sp10.vx = p->x;
         sp10.vy = p->y;
         sp10.vz = p->z;
-        if (arg0->unk9C < p->y) {
+        if (arg0->homeY < p->y) {
             p->flag = 0;
-            sp10.vy = arg0->unk9C - 0x32;
+            sp10.vy = arg0->homeY - 0x32;
             Effect_Spawn_80069918(0x102, &sp10);
             Obj_PlaySE_80055424(arg0, 0x6E);
             continue;
