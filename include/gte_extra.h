@@ -639,3 +639,12 @@
         "cop2 0x00180001;"                  \
         ".set reorder" )
 #endif
+#ifndef gte_stopz_io
+#define gte_stopz_io(r0) __asm__ volatile ("mfc2 %0, $24" : : "r"(r0))
+#endif
+#ifndef gte_ldsxy3_nr
+#define gte_ldsxy3_nr(r0, r1, r2) __asm__ volatile (".set noreorder; mtc2 %0, $12; mtc2 %2, $14; mtc2 %1, $13; .set reorder" : : "r"(r0), "r"(r1), "r"(r2))
+#endif
+#ifndef gte_stsxy3_sz3
+#define gte_stsxy3_sz3(r0, r1) __asm__ volatile ("swc2 $12, 0(%0); swc2 $13, 8(%0); swc2 $14, 16(%0); swc2 $17, 0(%1); swc2 $18, 4(%1); swc2 $19, 8(%1)" : : "r"(r0), "r"(r1) : "memory")
+#endif
