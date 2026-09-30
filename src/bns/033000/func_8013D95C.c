@@ -4,8 +4,8 @@
 extern s32 D_80141154;
 extern s32 D_80141150;
 extern s32 func_80057160(Zako *, s32, s32);
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 
 void func_8013D95C(Zako *obj) {
     obj->turnSpeed = 0x2D;
@@ -24,8 +24,8 @@ void func_8013D95C(Zako *obj) {
     obj->flags.w |= 0x2200;
     obj->unk74 = func_80057160(obj, 0xD, -1);
     obj->unk78 = func_80057160(obj, 6, 0x3E);
-    func_80058658(obj, 0);
-    func_8005868C(obj, 1);
+    Zako_WarpToPathPoint_80058658(obj, 0);
+    Zako_FacePathPoint_8005868C(obj, 1);
     D_80141150 = 0;
     obj->anim = 0;
     obj->animFrame = *obj->animTable;

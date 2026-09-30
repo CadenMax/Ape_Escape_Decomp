@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern Zako *func_8013D130(Zako *, s32, s32);
-extern void func_80056B04(Zako *, void *, s32);
+extern void Zako_Respawn_80056B04(Zako *, void *, s32);
 extern void func_8013D200(Zako *, s32, s32);
 extern void func_8013D000(Zako *);
 
@@ -15,7 +15,7 @@ void func_8013D228(Zako *arg0, s32 arg1) {
     s2 = (arg0->dir.vx * 15) >> 12;
     sp = func_8013D130(arg0, arg1, 0);
     if (sp != 0) {
-        func_80056B04(sp, &arg0->posX, arg0->slot);
+        Zako_Respawn_80056B04(sp, &arg0->posX, arg0->slot);
         func_8013D200(sp, s3, s2);
     }
     arg0->type = arg1;

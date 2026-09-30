@@ -20,8 +20,8 @@ typedef struct Part {
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern Obj *func_800721D0(s32);
 extern s32 func_80072214(s32);
-extern void func_80052600(Zako *);
-extern void func_80052884(Zako *);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitFX_80052884(Zako *);
 extern void func_8013F1B0();
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8013F800(Zako *);
@@ -83,8 +83,8 @@ s32 func_8013F8BC(Zako *arg0) {
                 arg0->prevAnim = arg0->anim;
                 arg0->anim = arg0->unkCD;
                 arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
-                func_80052600(arg0);
-                func_80052884(arg0);
+                Zako_TakeHit_80052600(arg0);
+                Zako_PlayHitFX_80052884(arg0);
                 return 1;
             }
         }

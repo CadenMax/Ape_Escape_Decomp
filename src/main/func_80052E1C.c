@@ -4,14 +4,15 @@
 extern s8 D_800E78AD;
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
-extern s32 func_8005830C(Zako *, s32);
-extern s32 func_80058240(Zako *, s32, s32, s32, s32, s32, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 
+// ZakoAI type 0x03: hit-sphere each frame; on result 6 enters state 6 (stunned, SE 0x5F, countdown from debug 'value 3' or 0x32)
 void func_80052E1C(Zako *arg0) {
     s32 temp;
     s32 var_a1;
 
-    temp = func_8005830C(arg0, 0);
+    temp = Zako_PopHitResult_8005830C(arg0, 0);
     if (temp == 6) {
         arg0->state = temp;
         arg0->anim = 0;
@@ -25,5 +26,5 @@ void func_80052E1C(Zako *arg0) {
         }
         Obj_Countdown_800558AC(arg0, var_a1);
     }
-    arg0->hit[0] = func_80058240(arg0, 0x78, (s16)arg0->posX, (s16) (arg0->posY - (arg0->viewRadius >> 1)), (s16)arg0->posZ, arg0->unk48, arg0->unk4A);
+    arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x78, (s16)arg0->posX, (s16) (arg0->posY - (arg0->viewRadius >> 1)), (s16)arg0->posZ, arg0->unk48, arg0->unk4A);
 }

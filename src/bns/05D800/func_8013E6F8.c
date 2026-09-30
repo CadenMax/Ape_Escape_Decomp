@@ -7,7 +7,7 @@ extern Player D_800EC2A0_player;
 extern void func_8013E6A8(u16 *, s32, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
-extern void func_80056220(Zako *, s32);
+extern void Zako_SetForwardVel_80056220(Zako *, s32);
 
 void func_8013E6F8(Zako *arg0) {
     s32 dx;
@@ -27,5 +27,5 @@ void func_8013E6F8(Zako *arg0) {
         func_8013E6A8((u16 *)&arg0->scaleZ, 0x14, 1);
         Obj_TurnToward_8005687C(arg0, dx, dy, 0, arg0->turnSpeed);
     }
-    func_80056220(arg0, (s32) ((u16)arg0->scaleZ << 0x10) >> 0x13);
+    Zako_SetForwardVel_80056220(arg0, (s32) ((u16)arg0->scaleZ << 0x10) >> 0x13);
 }

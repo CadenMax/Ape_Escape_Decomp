@@ -28,7 +28,7 @@ extern u8 D_800E7DC0[];
 
 extern s32 Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 func_80051430(s32 *, s32, s32);
+extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
 extern void Model_PoseBones_800157A0(Obj *, s32);
 extern void Model_ProjectVerts_80016A80(Obj *);
@@ -64,7 +64,7 @@ void func_8013E674(Zako *arg0) {
         o->rx = (o->rx + o->rvx) % 0x1000;
         o->ry = (o->ry + o->rvy) % 0x1000;
         o->rz = (o->rz + o->rvz) % 0x1000;
-        if (func_80051430(&o->x, 0, 0) == 0) {
+        if (Obj_IsOffscreen_80051430(&o->x, 0, 0) == 0) {
             func_80030FC0(&o->rx, o->unk14);
             Model_PoseBones_800157A0(o, 3);
             Model_ProjectVerts_80016A80(o);

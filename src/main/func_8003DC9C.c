@@ -49,7 +49,7 @@ extern s32 func_80033020(void);
 extern s32 func_80033A5C(void);
 extern void func_800331D0(void);
 extern s32 func_80033240(s32 a);
-extern s32 func_80052C6C(s16);
+extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
 extern void func_80036480(void);
 extern void func_800355FC(void);
 extern void func_80034F18(u16 arg0, VECTOR *arg1);
@@ -127,7 +127,7 @@ void func_8003DC9C(void) {
         Monkey *p2 = D_800B4DC8_curMonkey;
         s32 st2;
         if (p2->action == 0x29 || FLAG3(st2 = p2->action)) {
-            if (func_80052C6C(D_800B4DC0[p2->nodeHistory[0]].unk10 / 100) == 1) {
+            if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0[p2->nodeHistory[0]].unk10 / 100) == 1) {
                 u16 t;
                 Monkey *p3;
                 func_80036480();
@@ -281,10 +281,10 @@ void func_8003DC9C(void) {
         }
         fl5 = D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].flags;
         if (fl5 & 0x10000) {
-            if (func_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10) == 2) {
+            if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10) == 2) {
                 goto call7570;
             }
-            if (func_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10) == 1) {
+            if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10) == 1) {
                 goto call7570;
             }
             if ((D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && (u16)(func_80032E50() % 20) == 0) {
@@ -384,7 +384,7 @@ void func_8003DC9C(void) {
     pq = *pp;
     fl8 = (*ps)[pq->nodeHistory[1]].flags;
     if (fl8 & 0x10000) {
-        if (func_80052C6C((*ps)[pq->nodeHistory[1]].unk10) != 2) {
+        if (Zako_GetStatusBySpawn_80052C6C((*ps)[pq->nodeHistory[1]].unk10) != 2) {
             goto tail31d0;
         }
     call7570b:
@@ -433,7 +433,7 @@ void func_8003DC9C(void) {
     if ((fl9 & 0x8000) && D_800B4DC8_curMonkey->targetDist >= 0x5DD) {
         goto f0e0;
     }
-    if ((fl9 & 0x10000) && func_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10) == 2) {
+    if ((fl9 & 0x10000) && Zako_GetStatusBySpawn_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10) == 2) {
         goto f0e0;
     }
     if (D_800B4DC8_curMonkey->unk79 == 1 && !FLAG3(D_800B4DC8_curMonkey->action) && func_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0) {

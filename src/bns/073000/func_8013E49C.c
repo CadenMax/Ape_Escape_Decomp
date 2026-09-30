@@ -21,7 +21,7 @@ extern Sprite D_801418F8;
 extern Game D_800EC410;
 
 extern void func_8013E3B4(Zako *);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void func_8013E310(Zako *, Sprite *, s32, s32);
 extern void func_8006F2D4(void *, Sprite *, u16);
 
@@ -33,7 +33,7 @@ void func_8013E49C(Zako *arg0, void *arg1) {
     } else {
         func_8013E3B4(arg0);
     }
-    if (func_8005830C(arg0, 0) == 6) {
+    if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
         arg0->state = 2;
         arg0->flags.w |= 1;
     }

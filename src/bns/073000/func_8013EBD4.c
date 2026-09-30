@@ -7,17 +7,17 @@ typedef struct Sub8013EBD4 {
 } Sub8013EBD4;
 
 extern s32 func_80056030(Zako *, s32, s32, s32);
-extern void func_80055C20(Zako *, s16);
+extern void Zako_ChasePlayer_80055C20(Zako *, s16);
 extern void func_8013EA38(Zako *);
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern void func_8013E980(Zako *);
 
 void func_8013EBD4(Zako *arg0) {
     if (arg0->anim == 2) {
-        func_80055C20(arg0, (s16) func_80056030(arg0, 0x3C, 0, 0));
+        Zako_ChasePlayer_80055C20(arg0, (s16) func_80056030(arg0, 0x3C, 0, 0));
         func_8013EA38(arg0);
     }
-    if (func_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x200) == 0) {
+    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x200) == 0) {
         arg0->state = 3;
         arg0->anim = 3;
         arg0->animFrame = ((Sub8013EBD4 *)arg0->animTable)->unkC + 0x23;

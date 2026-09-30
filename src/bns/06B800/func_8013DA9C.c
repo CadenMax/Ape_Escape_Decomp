@@ -13,9 +13,9 @@ typedef struct Unk8013 {
 
 extern Unk8013 D_80142CE0[];
 extern void func_8013DE2C(void);
-extern s32 func_800575A8(void *);
-extern void func_80052058(Unk8013 *, s32);
-extern void func_800520C8(Unk8013 *, s32);
+extern s32 Zako_AddFrameHook_800575A8(void *);
+extern void Zako_LoadModel_80052058(Unk8013 *, s32);
+extern void Zako_LoadAnims_800520C8(Unk8013 *, s32);
 
 void func_8013DA9C(void) {
     s32 v;
@@ -23,15 +23,15 @@ void func_8013DA9C(void) {
     s32 scale;
     s32 mode;
 
-    if (func_800575A8(func_8013DE2C) == 1) {
+    if (Zako_AddFrameHook_800575A8(func_8013DE2C) == 1) {
         i = 0;
         scale = 0x1000;
         mode = 3;
         do {
             Unk8013 *p = &D_80142CE0[i];
             v = (i & 1) + 0xA1;
-            func_80052058(p, v);
-            func_800520C8(p, v);
+            Zako_LoadModel_80052058(p, v);
+            Zako_LoadAnims_800520C8(p, v);
             p->unk5C = 0;
             p->unk62 = 0;
             p->unk60 = 0;

@@ -21,14 +21,15 @@ typedef struct Struct800558E4 {
 } Struct800558E4;
 
 extern Player D_800EC2A0_player;
-extern s32 func_8005656C(Struct800558E4 *, s32, s32, s32, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Struct800558E4 *, s32, s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 
+// no callers: player within unkA4 of home and inside a view cone (unkA2 = arg1 degrees) of dir by dot > arg2 (3D version of func_80056694)
 s32 func_800558E4(Struct800558E4 *arg0, s32 arg1, s32 arg2) {
     SVECTOR sp18;
     s32 temp;
 
-    if (func_8005656C(arg0, arg0->unk9A, arg0->unk28, arg0->unk9E, arg0->unkA4) != 0) {
+    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->unk9A, arg0->unk28, arg0->unk9E, arg0->unkA4) != 0) {
         return 0;
     }
     arg0->unkA2 = (arg1 << 12) / 360;

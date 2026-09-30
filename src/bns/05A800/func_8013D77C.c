@@ -24,9 +24,9 @@ extern s32 D_8013F8B0;
 extern Thing *D_8013F8B4;
 extern Obj D_8013F8B8;
 
-extern void func_80052058(Obj *, int);
-extern void func_800520C8(Obj *, int);
-extern void func_800575A8(void *);
+extern void Zako_LoadModel_80052058(Obj *, int);
+extern void Zako_LoadAnims_800520C8(Obj *, int);
+extern void Zako_AddFrameHook_800575A8(void *);
 extern void func_8013DAFC(void);
 
 void func_8013D77C(void) {
@@ -42,10 +42,10 @@ void func_8013D77C(void) {
         D_8013F8B4[i].unk11 = 0;
         D_8013F8B4[i].unk12 = -1;
     }
-    func_80052058(&D_8013F8B8, 0x6D);
-    func_800520C8(&D_8013F8B8, 0x6D);
+    Zako_LoadModel_80052058(&D_8013F8B8, 0x6D);
+    Zako_LoadAnims_800520C8(&D_8013F8B8, 0x6D);
     D_8013F8B8.unk5C = 0;
     D_8013F8B8.unk66 = 3;
     D_8013F8B8.unk62 = 0;
-    func_800575A8(func_8013DAFC);
+    Zako_AddFrameHook_800575A8(func_8013DAFC);
 }

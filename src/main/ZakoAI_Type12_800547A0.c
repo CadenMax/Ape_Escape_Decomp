@@ -1,0 +1,22 @@
+#include "ctx.h"
+#include "game.h"
+
+extern Game D_800EC410;
+
+extern void func_8013FCE0(void);
+extern void func_80141CFC(void);
+extern void ZakoAI_Default_80055348(void);
+
+void ZakoAI_Type12_800547A0(void) {
+    switch (D_800EC410.level) {
+    case 12:
+        func_8013FCE0();
+        break;
+    case 22:
+        func_80141CFC();
+        break;
+    default:
+        ZakoAI_Default_80055348();
+        break;
+    }
+}

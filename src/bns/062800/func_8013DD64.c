@@ -25,8 +25,8 @@ extern s32 D_8014495C[];
 extern Unk80144F38 D_80144F38[];
 extern u16 D_800AE9D0;
 
-extern void func_80052058(Unk80144F38 *, s32);
-extern void func_800520C8(Unk80144F38 *, s32);
+extern void Zako_LoadModel_80052058(Unk80144F38 *, s32);
+extern void Zako_LoadAnims_800520C8(Unk80144F38 *, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
@@ -38,8 +38,8 @@ void func_8013DD64(Zako *arg0) {
     for (i = 0; i < 7; i++) {
         p = &D_80144F38[i];
         id = i + 0x79;
-        func_80052058(p, id);
-        func_800520C8(p, id);
+        Zako_LoadModel_80052058(p, id);
+        Zako_LoadAnims_800520C8(p, id);
         p->unk5C = 0;
         p->unk60 = *(Unk60 *)&arg0->dir;
         p->unk24 = arg0->posX;

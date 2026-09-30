@@ -32,7 +32,7 @@ extern Game D_800EC410;
 extern Entity D_80141950[16];
 extern u8 D_800E7DC0[];
 
-extern s32 func_80051430(s32 *, s32, s32);
+extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
 extern void func_80030E80(s32, VECTOR *);
 extern void Model_PoseBones_800157A0(Entity *, s32);
@@ -64,7 +64,7 @@ void func_8013DB40(void) {
             D_80141950[i].unk7E = (D_80141950[i].unk7E + D_80141950[i].unk78) % 4096;
             D_80141950[i].unk80 = (D_80141950[i].unk80 + D_80141950[i].unk7A) % 4096;
             e = &D_80141950[i];
-            if (func_80051430(&e->unk24, 0, 0) == 0) {
+            if (Obj_IsOffscreen_80051430(&e->unk24, 0, 0) == 0) {
                 func_80030FC0(&e->unk7C, e->unk14);
                 w = e->unk84;
                 scale.vz = w;

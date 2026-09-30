@@ -16,12 +16,12 @@ typedef struct Entity {
     /* 0x60 */ Blob8 unk60;
 } Entity;
 
-extern void func_80052058(Entity *, void *);
-extern void func_800520C8(Entity *, void *);
+extern void Zako_LoadModel_80052058(Entity *, void *);
+extern void Zako_LoadAnims_800520C8(Entity *, void *);
 
 void func_8013EC38(Zako *src, Entity *dst, void *arg2) {
-    func_80052058(dst, arg2);
-    func_800520C8(dst, arg2);
+    Zako_LoadModel_80052058(dst, arg2);
+    Zako_LoadAnims_800520C8(dst, arg2);
     dst->unk5C = 0;
     *(s16 *)((u8 *)dst + 0x66) = 3;
     dst->unk60 = *(Blob8 *)&src->dir;

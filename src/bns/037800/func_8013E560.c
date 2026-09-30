@@ -11,7 +11,7 @@ typedef struct Pos8013E560 {
 extern Game D_800EC410;
 extern u8 D_801426C0[];
 
-extern s32 func_800567D8(void *, s32, s32, s32);
+extern s32 Zako_SeesPlayer_800567D8(void *, s32, s32, s32);
 extern s32 Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern s32 func_8008850C(s32, s32, void *);
 
@@ -20,7 +20,7 @@ void func_8013E560(Zako *arg0) {
     s32 vx;
     s32 vz;
 
-    if ((arg0->unkA8 != 0) || (func_800567D8(arg0, 0x5A, 0xB50, 0x400) != 0)) {
+    if ((arg0->unkA8 != 0) || (Zako_SeesPlayer_800567D8(arg0, 0x5A, 0xB50, 0x400) != 0)) {
         vx = arg0->dir.vx;
         vz = arg0->dir.vz;
         pos.x = (u16)arg0->posX + ((vx * 15) >> 10);

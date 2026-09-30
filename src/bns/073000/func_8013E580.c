@@ -6,7 +6,7 @@ extern u8 D_801418F8[];
 extern Game D_800EC410;
 extern void func_8013E310(Zako *, void *, s32, s32);
 extern void func_8013E49C(Zako *, SVECTOR *);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s16 func_8013D770(void);
 extern void func_8006F2D4(SVECTOR *, u8 *, s32);
 extern void func_8013E260(Zako *);
@@ -31,7 +31,7 @@ void func_8013E580(Zako *o) {
         break;
     default:
         if (o->flags.w & 1) {
-            if (func_8005830C(o, 0) == 6 && func_8013D770() == 0) {
+            if (Zako_PopHitResult_8005830C(o, 0) == 6 && func_8013D770() == 0) {
                 func_8013E310(o, D_801418F8, 0x78, 0x78);
                 func_8006F2D4(&v, D_801418F8, (u16)D_800EC410.frame);
                 break;

@@ -16,7 +16,7 @@ extern Game D_800EC410;
 extern s32 D_80144850;
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern s32 func_80141840(Zako *, s32);
 extern void func_801419F0(Zako *);
 extern void func_80141C1C(Zako *);
@@ -38,7 +38,7 @@ void func_80141CFC(Zako *arg0) {
         arg0->flags.w = (arg0->flags.w & ~0xC00000) | 0x400000;
         arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
         arg0->animFrame = (((Entry *)arg0->animTable)[arg0->anim].unk2 * (RND() >> 8)) / 255;
-        func_80052058(arg0, 0xA9);
+        Zako_LoadModel_80052058(arg0, 0xA9);
         Obj_Countdown_800558AC(arg0, (RND() >> 9) + 0x40);
         arg0->flags.w |= 8;
     }

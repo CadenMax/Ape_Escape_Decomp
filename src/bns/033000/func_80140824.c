@@ -1,13 +1,13 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_8005698C(Zako *);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void func_8014059C(Zako *);
 
 s32 func_80140824(Zako *arg0) {
     u32 mode;
 
-    func_8005698C(arg0);
+    Zako_TurnToPlayer_8005698C(arg0);
     mode = arg0->contact >> 0x1C;
     if (mode == 6) {
         arg0->state = (s8) mode;

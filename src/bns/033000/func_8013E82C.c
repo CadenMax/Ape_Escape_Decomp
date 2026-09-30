@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 func_80056C78(Zako *, s32, s32, s32);
+extern s32 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -9,7 +9,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 void func_8013E82C(Zako *arg0) {
     s16 height;
 
-    height = func_80056C78(arg0, 0, 0, 0);
+    height = Zako_GetGroundY_80056C78(arg0, 0, 0, 0);
     arg0->velY += 7;
     Obj_ApplyVelocity_80055510(arg0);
     if (height < arg0->posY) {

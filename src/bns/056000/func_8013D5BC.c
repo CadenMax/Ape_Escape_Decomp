@@ -6,7 +6,7 @@ extern u8 D_80141164[];
 extern u8 D_800B1DB0[];
 extern s32 func_8013D3B4(Zako *);
 extern void func_8005838C(Zako *, SVECTOR *, s32, s32);
-extern void func_800553EC(Zako *, s32);
+extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80070310(SVECTOR *, u8 *);
@@ -26,7 +26,7 @@ void func_8013D5BC(Zako *e) {
     pos.vy = e->posY - e->viewRadius / 2;
     pos.vz = e->posZ;
     func_8005838C(e, &pos, 0x12C, 0x204);
-    func_800553EC(e, 2);
+    Zako_ShakeCamera_800553EC(e, 2);
     Pad_Vibrate_8001418C(1, 0xF0, 5);
     Sound_PlaySE_800878D0(0x80);
     Sound_PlaySE_800878D0(0x79);

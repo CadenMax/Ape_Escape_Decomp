@@ -6,8 +6,8 @@ typedef struct AnimFrame {
     /* 0x2 */ u16 unk2;
 } AnimFrame;
 
-extern void func_80056BE4(s32, s32, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_SpawnType_80056BE4(s32, s32, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern void func_8013D000(Zako *);
 
@@ -19,11 +19,11 @@ void func_8013D04C(Zako *obj) {
         obj->flags.w &= ~0x1000;
         obj->viewRadius = -0x12C;
         obj->flags.w = (obj->flags.w & 0xFCFFFFFF) | 0x01000000;
-        func_80056BE4(0x3B, 0, obj->slot);
+        Zako_SpawnType_80056BE4(0x3B, 0, obj->slot);
         obj->anim = 0;
         obj->animFrame = ((AnimFrame *)obj->animTable)->unk0;
         if (obj->pathLen != 0) {
-            func_8005868C(obj, 1);
+            Zako_FacePathPoint_8005868C(obj, 1);
         }
         obj->flags.w |= 8;
     }

@@ -12,7 +12,7 @@ extern void func_8013D95C(Zako *);
 extern void func_80058154(Zako *, s32);
 extern void func_8013D5A4(Zako *);
 extern void func_8013D1B0(Zako *);
-extern void func_800585F0(Zako *, s32, s32, s32);
+extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013D8AC(Zako *);
@@ -21,8 +21,8 @@ extern s16 func_8013D6C4(Zako *, s32, s32, s32);
 extern s32 func_8013D648(Zako *, s32, s32);
 extern void func_8013D80C(Zako *);
 extern void func_8013D260(Zako *);
-extern void func_80057524(Zako *, s32, s32, s32, s32);
-extern s16 func_8005848C(Zako *, s32 *, s32, s32);
+extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
+extern s16 Zako_IsNearPathPoint_8005848C(Zako *, s32 *, s32, s32);
 extern void func_8013D468(Zako *);
 
 void func_8013DA44(Zako *obj) {
@@ -43,7 +43,7 @@ void func_8013DA44(Zako *obj) {
     func_8013D1B0(obj);
     switch (obj->state) {
     case 1:
-        func_800585F0(obj, 0x14, 0, 1);
+        Zako_FollowPath_800585F0(obj, 0x14, 0, 1);
         Obj_ApplyVelocity_80055510(obj);
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             func_8013D8AC(obj);
@@ -76,12 +76,12 @@ void func_8013DA44(Zako *obj) {
     case 4:
         func_8013D260(obj);
         Obj_ApplyVelocity_80055510(obj);
-        func_80057524(obj, 6, 0, 0, 0);
+        Zako_SpawnEffect_80057524(obj, 6, 0, 0, 0);
         if (obj->anim == 8 && obj->animFrame == ((Entry *)obj->animTable)[obj->anim].unk2) {
             obj->anim = 3;
             obj->animFrame = ((Entry *)obj->animTable)[3].unk0;
         }
-        if (obj->countdown == 0 || --obj->countdown == 0 || func_8005848C(obj, &obj->posX, 0x32, obj->pathIdx) != 0) {
+        if (obj->countdown == 0 || --obj->countdown == 0 || Zako_IsNearPathPoint_8005848C(obj, &obj->posX, 0x32, obj->pathIdx) != 0) {
             obj->state = 5;
             obj->velZ = 0;
             obj->velY = 0;

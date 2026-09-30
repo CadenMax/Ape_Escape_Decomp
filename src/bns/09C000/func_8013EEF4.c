@@ -5,7 +5,7 @@
 extern Player D_800EC2A0_player;
 
 extern void func_80056DE4(Zako *, s32, s32, s32);
-extern void func_80055AC0(Zako *, s32, s32, s32);
+extern void Zako_WalkToXZ_80055AC0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 
 void func_8013EEF4(Zako *arg0, s32 arg1, s32 arg2) {
@@ -13,7 +13,7 @@ void func_8013EEF4(Zako *arg0, s32 arg1, s32 arg2) {
         func_80056DE4(arg0, 0x32, 0xA, 0);
     }
     if (arg2 != 0) {
-        func_80055AC0(arg0, (s16)D_800EC2A0_player.posX, (s16)D_800EC2A0_player.posZ, (s32) ((u16)arg0->unkA8 << 0x10) >> 0x13);
+        Zako_WalkToXZ_80055AC0(arg0, (s16)D_800EC2A0_player.posX, (s16)D_800EC2A0_player.posZ, (s32) ((u16)arg0->unkA8 << 0x10) >> 0x13);
         arg0->velY = (s16) ((D_800EC2A0_player.posY - arg0->posY) >> 2);
     } else {
         arg0->velY = 0;

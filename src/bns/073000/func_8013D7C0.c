@@ -4,5 +4,5 @@ void func_8013D7C0(s32 arg0) {
     func_8013D7B8();
     func_800573C0(arg0, 0, 0, 0);
     Obj_PlaySE_80055424(arg0, 0x5F);
-    func_80051EB8(arg0, 1);
+    Zako_Kill_80051EB8(arg0, 1);
 }

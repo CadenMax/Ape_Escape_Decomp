@@ -7,7 +7,7 @@ typedef struct Unk88Struct {
 } Unk88Struct;
 
 extern Zako *D_80140D4C;
-extern void func_80055F3C(Zako *, s32);
+extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 extern void func_8013FEF0(Zako *);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
@@ -18,7 +18,7 @@ void func_8013FF58(Zako *arg0) {
     arg0->unkA6 = D_80140D4C->unkA6 - 0x200;
     arg0->homeX = D_80140D4C->homeX;
     arg0->homeZ = D_80140D4C->homeZ;
-    func_80055F3C(arg0, 0x28);
+    Zako_InitOrbit_80055F3C(arg0, 0x28);
     func_8013FEF0(arg0);
     temp = Math_AngleXZ_80046360(arg0->posX - D_80140D4C->homeX, arg0->posZ - D_80140D4C->homeZ);
     arg0->unkAA = temp % 0x1000;

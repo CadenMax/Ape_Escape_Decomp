@@ -13,7 +13,7 @@ extern void func_800881F8(s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013FE00(Zako *, s32);
-extern void func_80051DEC(Zako *);
+extern void Zako_EnableCollision_80051DEC(Zako *);
 
 s32 func_8013FEE8(Zako *arg0) {
     Globals *g = &D_80144690;
@@ -36,7 +36,7 @@ s32 func_8013FEE8(Zako *arg0) {
             arg0->size = 0xA;
             arg0->unk8F = 1;
             arg0->unk7C = func_8008850C(0x70AE, 0x1000, &arg0->posX);
-            func_80051DEC(arg0);
+            Zako_EnableCollision_80051DEC(arg0);
             Obj_Countdown_800558AC(arg0, 0xD);
             return 0;
         }

@@ -29,8 +29,8 @@ typedef struct Deb {
 extern Deb D_80142008[6];
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
-extern s32 func_80052058(Deb *, s32);
-extern void func_800520C8(Deb *, s32);
+extern s32 Zako_LoadModel_80052058(Deb *, s32);
+extern void Zako_LoadAnims_800520C8(Deb *, s32);
 
 #define RAND0() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 8)
 #define RAND1() (t = D_800AE9D2 * 5 + 1, D_800AE9D2 = t, t >> 8)
@@ -41,8 +41,8 @@ void func_8013E388(Zako *obj) {
 
     for (i = 0; i < 6; i++) {
         p = &D_80142008[i];
-        func_80052058(p, i + 0x72);
-        func_800520C8(p, i + 0x72);
+        Zako_LoadModel_80052058(p, i + 0x72);
+        Zako_LoadAnims_800520C8(p, i + 0x72);
         p->unk64 = 0x1000;
         p->unk5C = 0;
         p->unk62 = 0;

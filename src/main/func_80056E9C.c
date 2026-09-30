@@ -2,6 +2,7 @@
 
 extern int abs(int);
 
+// returns |arg0| < arg2 && |arg1| < arg2 (square XZ test)
 s32 func_80056E9C(s32 arg0, s32 arg1, s32 arg2) {
     s32 ret;
 

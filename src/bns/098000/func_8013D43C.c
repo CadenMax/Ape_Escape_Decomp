@@ -3,8 +3,8 @@
 
 extern void Effect_Spawn_80069918(int, s16 *);
 extern void Obj_PlaySE_80055424(Zako *, int);
-extern void func_8005815C(Zako *, int, s16, s16, s32, s32, s32);
-extern void func_80051EB8(Zako *, int);
+extern void Zako_AddHitSphere_8005815C(Zako *, int, s16, s16, s32, s32, s32);
+extern void Zako_Kill_80051EB8(Zako *, int);
 extern void func_8013D3B4(Zako *);
 
 void func_8013D43C(Zako *arg0) {
@@ -15,7 +15,7 @@ void func_8013D43C(Zako *arg0) {
     sp[2] = arg0->posZ;
     Effect_Spawn_80069918(0x102, sp);
     Obj_PlaySE_80055424(arg0, 0x6E);
-    func_8005815C(arg0, 0x12C, arg0->rootTrans[0], arg0->rootTrans[1] - 0x64, arg0->rootTrans[2], 0x201, 0x201);
-    func_80051EB8(arg0, 1);
+    Zako_AddHitSphere_8005815C(arg0, 0x12C, arg0->rootTrans[0], arg0->rootTrans[1] - 0x64, arg0->rootTrans[2], 0x201, 0x201);
+    Zako_Kill_80051EB8(arg0, 1);
     func_8013D3B4(arg0);
 }

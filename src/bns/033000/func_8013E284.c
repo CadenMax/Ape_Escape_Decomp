@@ -3,10 +3,10 @@
 
 extern s32 D_8014115C;
 extern s32 func_80056030(Zako *, s32, s32, s32);
-extern void func_80056258(Zako *, s32, s32, s32, s32);
+extern void Zako_OrbitPoint_80056258(Zako *, s32, s32, s32, s32);
 
 void func_8013E284(Zako *arg0) {
     s32 tmp;
     tmp = (s16) func_80056030(arg0, 5, 2, 6);
-    func_80056258(arg0, arg0->homeX, arg0->homeZ, D_8014115C, tmp);
+    Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, D_8014115C, tmp);
 }

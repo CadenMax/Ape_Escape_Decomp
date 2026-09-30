@@ -8,8 +8,8 @@ typedef struct Frame {
 
 extern u32 D_80142CA0[];
 
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_8013D72C(Zako *);
 extern void func_8013D7FC(Zako *);
 extern u8 func_8008850C(s32, s32, void *);
@@ -26,8 +26,8 @@ void func_8013D884(Zako *arg0) {
         arg0->size = 0x19;
         arg0->unkA0 = 0;
         arg0->flags.w = (arg0->flags.w & ~0x1000) | 0x200;
-        func_80058658(arg0, 0);
-        func_8005868C(arg0, 1);
+        Zako_WarpToPathPoint_80058658(arg0, 0);
+        Zako_FacePathPoint_8005868C(arg0, 1);
         func_8013D72C(arg0);
         arg0->unk7C = func_8008850C(0x70B5, 0x1F40, D_80142CA0);
         arg0->anim = 0;

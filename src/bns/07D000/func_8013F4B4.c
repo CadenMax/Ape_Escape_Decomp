@@ -8,9 +8,9 @@ typedef struct Pos3 { u16 unk0; u16 unk2; u16 unk4; u16 unk6; u16 unk8; u16 unkA
 extern Player D_800EC2A0_player;
 extern Pos3 *func_800721D0(int);
 extern int func_80072214(int);
-extern int func_80056734(Zako *, int, int, int);
-extern void func_80052600(Zako *);
-extern void func_80052884(Zako *);
+extern int Zako_PlayerBehind_80056734(Zako *, int, int, int);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitFX_80052884(Zako *);
 extern void func_8013E8C4(Zako *);
 extern void Obj_Countdown_800558AC(Zako *, int);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s16, int);
@@ -30,11 +30,11 @@ void func_8013F4B4(Zako *arg0) {
         return;
     }
     sp = func_800721D0((u16)arg0->contact & 0xFFF);
-    if (func_80072214((u16)arg0->contact & 0xFFF) != 2 && func_80056734(arg0, 0xB4, 0, 0) != 0) {
+    if (func_80072214((u16)arg0->contact & 0xFFF) != 2 && Zako_PlayerBehind_80056734(arg0, 0xB4, 0, 0) != 0) {
         arg0->unk8F = 0;
         arg0->turnSpeed = 0x5B;
-        func_80052600(arg0);
-        func_80052884(arg0);
+        Zako_TakeHit_80052600(arg0);
+        Zako_PlayHitFX_80052884(arg0);
         func_8013E8C4(arg0);
         if (arg0->life != 0) {
             arg0->state = 0x14;

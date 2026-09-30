@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern s32 D_800EC2C8;
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 
 s32 func_8013D3FC(Zako *arg0) {
     s32 ret;
@@ -11,7 +11,7 @@ s32 func_8013D3FC(Zako *arg0) {
     ret = 0;
     limit = D_800EC2C8 + 0xAA;
     if ((u32) (arg0->rootTrans[1] - limit) < 0x32U) {
-        ret = func_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0xC8) == 0;
+        ret = Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0xC8) == 0;
     }
     return ret;
 }

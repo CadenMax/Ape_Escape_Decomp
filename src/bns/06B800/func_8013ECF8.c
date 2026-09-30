@@ -23,7 +23,7 @@ typedef struct SubB4 {
 } SubB4;
 
 extern u8 D_800E78A5;
-extern void func_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
+extern void Zako_AddHitSphere_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
 extern void func_8013EC9C(SubB4 *, s32);
 extern void func_800590EC(Vec3i *, s32, s32);
 
@@ -43,7 +43,7 @@ void func_8013ECF8(Zako *arg0) {
         t = arg0->animTable[arg0->anim * 2];
         cur = arg0->animFrame;
         if (t + 0x10 < cur && cur < t + 0x16) {
-            func_8005815C(arg0, 0xC8, pos->x, pos->y, pos->z, 1, 0x203);
+            Zako_AddHitSphere_8005815C(arg0, 0xC8, pos->x, pos->y, pos->z, 1, 0x203);
         }
     }
     func_8013EC9C(out, 0xB4);

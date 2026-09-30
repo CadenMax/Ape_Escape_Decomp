@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern s32 func_8013D2FC(Zako *, s32, s32);
-extern s32 func_80055390(Zako *, s32);
+extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
@@ -20,7 +20,7 @@ s32 func_8013D3B4(Zako *arg0) {
         arg0->velX = 0;
         arg0->velZ = 0;
     }
-    if (func_80055390(arg0, 0) != 0) {
+    if (Zako_IsOutsideArea_80055390(arg0, 0) != 0) {
         var_s1 = 1;
     }
     if (var_s1 == 0) {

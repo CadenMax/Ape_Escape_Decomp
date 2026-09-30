@@ -11,15 +11,15 @@ extern s32 D_80140D50;
 extern s32 D_80140D48;
 
 extern s32 func_8013D280(void);
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern void func_8014001C(Zako *);
-extern void func_8005698C(Zako *);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 func_8013FE5C(Zako *, s32);
 extern void func_8013FEF0(Zako *);
-extern void func_80055E8C(Zako *, s32);
-extern void func_80055480(Zako *);
+extern void Zako_OrbitHome_80055E8C(Zako *, s32);
+extern void Zako_WalkSnap_80055480(Zako *);
 extern void func_8013FEB0(Zako *);
 extern void func_8013FF58(Zako *);
 void func_80140070(Zako *obj) {
@@ -42,20 +42,20 @@ void func_80140070(Zako *obj) {
         obj->size = 0;
     }
     if (func_8013D280() != 0) {
-        func_80051EB8(obj, 0);
+        Zako_Kill_80051EB8(obj, 0);
         return;
     }
     func_80058154(obj, obj->unk44);
     func_8014001C(obj);
     switch (obj->state) {
     case 1:
-        func_8005698C(obj);
+        Zako_TurnToPlayer_8005698C(obj);
         if (D_80140D48 != 0) {
             func_8013FF58(obj);
         }
         break;
     case 2:
-        func_8005698C(obj);
+        Zako_TurnToPlayer_8005698C(obj);
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             if (func_8013FE5C(obj, 0) != 0) {
                 obj->state = 3;
@@ -67,8 +67,8 @@ void func_80140070(Zako *obj) {
     case 3:
         if (func_8013FE5C(obj, 0x12C) != 0) {
             func_8013FEF0(obj);
-            func_80055E8C(obj, 0x28);
-            func_80055480(obj);
+            Zako_OrbitHome_80055E8C(obj, 0x28);
+            Zako_WalkSnap_80055480(obj);
             func_8013FEB0(obj);
         } else {
             func_8013FF58(obj);

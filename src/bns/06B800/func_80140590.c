@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_80058658(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern u16 D_800AE9D0;
 
 void func_80140590(Zako *ent) {
@@ -12,7 +12,7 @@ void func_80140590(Zako *ent) {
     ent->velZ = 0;
     ent->velY = 0;
     ent->velX = 0;
-    func_80058658(ent, 0);
+    Zako_WarpToPathPoint_80058658(ent, 0);
     ent->homeY = (u16) ent->posY;
     temp = (D_800AE9D0 * 5) + 1;
     D_800AE9D0 = temp;

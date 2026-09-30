@@ -24,8 +24,8 @@ typedef struct Thing {
 
 extern Thing D_80140A60[];
 
-extern void func_80052058(Thing *, s32);
-extern s32 func_800520C8(Thing *, s32);
+extern void Zako_LoadModel_80052058(Thing *, s32);
+extern s32 Zako_LoadAnims_800520C8(Thing *, s32);
 extern void func_8013D8F0(Thing *, s32);
 
 void func_8013D910(void) {
@@ -44,8 +44,8 @@ void func_8013D910(void) {
             val = 0x63;
             break;
         }
-        func_80052058(&D_80140A60[i], val);
-        D_80140A60[i].unk74 = func_800520C8(&D_80140A60[i], 0x5F);
+        Zako_LoadModel_80052058(&D_80140A60[i], val);
+        D_80140A60[i].unk74 = Zako_LoadAnims_800520C8(&D_80140A60[i], 0x5F);
         D_80140A60[i].unk44 = 0x50;
         D_80140A60[i].unk46 = 0x82;
         D_80140A60[i].unk66 = 3;

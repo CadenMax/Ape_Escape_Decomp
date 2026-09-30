@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 func_80055390(Zako *, s32);
-extern s32 func_80056C78(Zako *, s32, s32, s32);
+extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
+extern s32 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 
 void func_8013D4AC(Zako *actor) {
     SVECTOR vel;
@@ -25,10 +25,10 @@ void func_8013D4AC(Zako *actor) {
             vel.vz = (actor->dir.vx * speed) >> 12;
         }
 
-        if (func_80055390(actor, 0) == 0) {
+        if (Zako_IsOutsideArea_80055390(actor, 0) == 0) {
             actor->posX += vel.vx;
             actor->posZ += vel.vz;
-            actor->posY = (s16)func_80056C78(actor, 0, 0, 0);
+            actor->posY = (s16)Zako_GetGroundY_80056C78(actor, 0, 0, 0);
         }
     } else {
         actor->state = 1;

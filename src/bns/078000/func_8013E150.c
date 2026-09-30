@@ -10,17 +10,17 @@ typedef struct Entry {
 
 extern Player D_800EC2A0_player;
 
-extern void func_80055F3C(Zako *, s32);
+extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 extern void func_80058154(Zako *, s16);
 extern s32 func_8013E0CC(Zako *);
 extern s32 func_80057160(Zako *, s32, s32);
-extern void func_80055E8C(Zako *, s32);
-extern void func_80055BBC(Zako *, s32);
+extern void Zako_OrbitHome_80055E8C(Zako *, s32);
+extern void Zako_ReturnToHomeY_80055BBC(Zako *, s32);
 extern void func_8013DE84(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern s32 func_800567D8(Zako *, s32, s32, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern void func_8013DE38(Zako *);
-extern void func_800570F4(Zako *, s32);
+extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void func_8013DD60(Zako *);
 extern void func_8013DCE0(Zako *);
@@ -52,7 +52,7 @@ void func_8013E150(Zako *arg0) {
         arg0->flags.bits.b13 = 1;
         arg0->unk74 = func_80057160(arg0, 0xA, 0x9C);
         arg0->unk78 = func_80057160(arg0, 6, 0x70);
-        func_80055F3C(arg0, 8);
+        Zako_InitOrbit_80055F3C(arg0, 8);
         arg0->flags.bits.init = 1;
     }
     func_80058154(arg0, arg0->unk44);
@@ -61,17 +61,17 @@ void func_8013E150(Zako *arg0) {
     }
     switch (arg0->state) {
     case 1:
-        func_80055E8C(arg0, 8);
-        func_80055BBC(arg0, 8);
+        Zako_OrbitHome_80055E8C(arg0, 8);
+        Zako_ReturnToHomeY_80055BBC(arg0, 8);
         func_8013DE84(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            if (func_800567D8(arg0, 0x168, -0x1000, 0x400) != 0) {
+            if (Zako_SeesPlayer_800567D8(arg0, 0x168, -0x1000, 0x400) != 0) {
                 func_8013DE38(arg0);
             }
         }
         break;
     case 2:
-        func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
         Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.posX - arg0->posX, D_800EC2A0_player.posZ - arg0->posZ, 0, 0x1000);
         func_8013DD60(arg0);
         func_8013DCE0(arg0);
@@ -87,7 +87,7 @@ void func_8013E150(Zako *arg0) {
         }
         break;
     case 3:
-        func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
         if (arg0->unk8F < 3) {
             arg0->unk8F++;
             if (arg0->unk8F == 3) {

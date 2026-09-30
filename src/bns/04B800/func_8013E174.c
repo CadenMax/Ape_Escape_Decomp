@@ -4,11 +4,11 @@
 extern Zako D_800E6A20_zako[];
 
 extern s32 func_80057160(Zako *, s32, s32);
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void func_8013DED0(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 extern void func_8013DEFC(Zako *, s32);
-extern void func_8005698C(Zako *);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013DF80(Zako *);
@@ -29,7 +29,7 @@ void func_8013E174(Zako *arg0, s32 arg1, s32 arg2) {
         arg0->flags.w |= 8;
     }
     if ((u16)temp_s2->unk5E == 1) {
-        func_80051EB8(arg0, 0);
+        Zako_Kill_80051EB8(arg0, 0);
         return;
     }
     func_8013DED0(arg0);
@@ -42,7 +42,7 @@ void func_8013E174(Zako *arg0, s32 arg1, s32 arg2) {
             arg0->state = 2;
             arg0->anim = 1;
             arg0->animFrame = arg0->animTable[2];
-            func_8005698C(arg0);
+            Zako_TurnToPlayer_8005698C(arg0);
             Obj_PlaySE_80055424(arg0, 0x54);
         }
         break;
@@ -56,7 +56,7 @@ void func_8013E174(Zako *arg0, s32 arg1, s32 arg2) {
         }
         break;
     case 3:
-        func_8005698C(arg0);
+        Zako_TurnToPlayer_8005698C(arg0);
         func_8013DF80(arg0);
         func_8013DEFC(arg0, 1);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {

@@ -20,7 +20,7 @@ extern void func_80035938(s16);
 extern s32 func_80033A0C(void);
 extern s32 func_80039304(Monkey *);
 extern void func_80036404(void);
-extern s32 func_80052C6C(s16);
+extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
 
 s32 func_80040DB0(s16 arg0) {
     s16 sp10;
@@ -111,7 +111,7 @@ s32 func_80040DB0(s16 arg0) {
             ret = 1;
             D_800B4DC8_curMonkey->unk79 = 0;
         } else if (D_800B4DC0[(s16)arg0].unk0 & 0x10000) {
-            if (func_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10 / 100) != 2) {
+            if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10 / 100) != 2) {
                 D_800B4DC8_curMonkey->flags.w |= 0x400000;
                 func_80033240(0);
                 ret = 1;

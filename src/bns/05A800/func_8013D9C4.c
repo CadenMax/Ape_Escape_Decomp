@@ -22,14 +22,14 @@ extern UnkA D_8013F8B8;
 extern Game D_800EC410;
 extern u8 D_800E7DC0[];
 
-extern s32 func_80051430(s32 *, s32, s32);
+extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern s16 func_8002FC40(s32);
 extern s16 func_8002FB70(s32);
 extern void func_80014824(s16 *, s32);
 extern void Model_PoseBones_800157A0(UnkA *, s32);
 extern void Model_ProjectVerts_80016A80(UnkA *);
 extern void func_80016EDC(UnkElem *, void *, UnkA *);
-extern void func_80058240(s32, s32, s32, s32, s32, s32, s32);
+extern void Zako_AddHitSphereNear_80058240(s32, s32, s32, s32, s32, s32, s32);
 
 void func_8013D9C4(s32 arg0, SVECTOR *arg1, s16 arg2) {
     s16 tmp;
@@ -38,7 +38,7 @@ void func_8013D9C4(s32 arg0, SVECTOR *arg1, s16 arg2) {
     D_8013F8B8.unk24 = arg1->vx;
     D_8013F8B8.unk28 = arg1->vy;
     D_8013F8B8.unk2C = arg1->vz;
-    if (func_80051430(&D_8013F8B8.unk24, 0, 0) != 0) {
+    if (Obj_IsOffscreen_80051430(&D_8013F8B8.unk24, 0, 0) != 0) {
         return;
     }
     tmp = arg2 % 8;
@@ -49,5 +49,5 @@ void func_8013D9C4(s32 arg0, SVECTOR *arg1, s16 arg2) {
     Model_PoseBones_800157A0(&D_8013F8B8, 3);
     Model_ProjectVerts_80016A80(&D_8013F8B8);
     func_80016EDC((UnkElem *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_8013F8B8);
-    func_80058240(arg0, 0x32, arg1->vx, arg1->vy, arg1->vz, 1, 0x202);
+    Zako_AddHitSphereNear_80058240(arg0, 0x32, arg1->vx, arg1->vy, arg1->vz, 1, 0x202);
 }

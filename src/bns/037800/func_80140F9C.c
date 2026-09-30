@@ -6,9 +6,9 @@ typedef struct AnimEntry {
     /* 0x02 */ u16 unk2;
 } AnimEntry;
 
-extern void func_80051E54(Zako *);
-extern void func_80051DEC(Zako *);
-extern void func_80052058(Zako *, s32);
+extern void Zako_DisableCollision_80051E54(Zako *);
+extern void Zako_EnableCollision_80051DEC(Zako *);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern void func_80140E9C(Zako *);
@@ -27,8 +27,8 @@ void func_80140F9C(Zako *p) {
         p->anim = 0;
         p->flags.w = p->flags.w & ~0x1000;
         p->animFrame = ((AnimEntry *)p->animTable)[0].unk0;
-        func_80051E54(p);
-        func_80052058(p, 0x84);
+        Zako_DisableCollision_80051E54(p);
+        Zako_LoadModel_80052058(p, 0x84);
         p->scaleX = 0;
         p->flags.w = p->flags.w | 8;
     }
@@ -36,8 +36,8 @@ void func_80140F9C(Zako *p) {
         p->state = 2;
         p->anim = 1;
         p->animFrame = ((AnimEntry *)p->animTable)[1].unk0;
-        func_80051DEC(p);
-        func_80052058(p, 0x84);
+        Zako_EnableCollision_80051DEC(p);
+        Zako_LoadModel_80052058(p, 0x84);
         Obj_PlaySE_80055424(p, 0x5C);
     }
     p->unkCF = 0;
@@ -85,8 +85,8 @@ state4:
         p->state = 1;
         p->anim = 0;
         p->animFrame = ((AnimEntry *)p->animTable)[0].unk0;
-        func_80052058(p, 0x19);
-        func_80051E54(p);
+        Zako_LoadModel_80052058(p, 0x19);
+        Zako_DisableCollision_80051E54(p);
     }
 end:
     ;

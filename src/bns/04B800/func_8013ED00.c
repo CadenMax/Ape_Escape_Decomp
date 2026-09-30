@@ -15,12 +15,12 @@ extern Counter D_800E7860;
 extern u8 D_80140AC8[];
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern s32 func_80056C78(Zako *, s32, s32, s32);
-extern s32 func_80057014(Zako *, s32);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern s32 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
+extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void func_80070310(SVECTOR *, void *);
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 
 void func_8013ED00(Zako *obj) {
     SVECTOR b;
@@ -55,16 +55,16 @@ void func_8013ED00(Zako *obj) {
     case 2:
         obj->velY += 6;
         obj->posY += obj->velY;
-        y = func_80056C78(obj, 0, 0, 0);
+        y = Zako_GetGroundY_80056C78(obj, 0, 0, 0);
         if (y < obj->posY) {
             obj->posY = y;
             obj->state = 3;
             obj->unk8F++;
         }
-        if (func_80057014(obj, 0x1F4) != 0) {
-            func_80058240(obj, 0x190, obj->posX, obj->posY + 0x64, obj->posZ, 0xA01, 0x203);
+        if (Zako_IsSpikeInBoxXYZ_80057014(obj, 0x1F4) != 0) {
+            Zako_AddHitSphereNear_80058240(obj, 0x190, obj->posX, obj->posY + 0x64, obj->posZ, 0xA01, 0x203);
         } else if (obj->posY < y - 0x2BC) {
-            func_80058240(obj, 0x190, obj->posX, obj->posY, obj->posZ, 1, 0x101);
+            Zako_AddHitSphereNear_80058240(obj, 0x190, obj->posX, obj->posY, obj->posZ, 1, 0x101);
         }
         break;
     case 3:
@@ -74,7 +74,7 @@ void func_8013ED00(Zako *obj) {
         a.vz = obj->posZ;
         b = a;
         func_80070310(&b, D_80140AC8);
-        func_80051EB8(obj, 0);
+        Zako_Kill_80051EB8(obj, 0);
         D_800E7860.unk1--;
         break;
     }

@@ -12,6 +12,7 @@ extern void *func_800A3820(void *dst, s32 val, s32 len);
 extern void func_8005740C(Vec8 *arg0);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
+// spawns effect 0x117 plus func_8005740C at pos + offset; func_80053C34 (deflected hit) + 5 BNS
 void func_8005746C(Zako *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Vec8 sp10;
     Vec8 sp18;

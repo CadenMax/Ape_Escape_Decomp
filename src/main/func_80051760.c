@@ -23,6 +23,7 @@ extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 func_8002FC40(s32 arg0);
 extern s32 func_8002FB70(s32 arg0);
 
+// moves the linked room object (unk70) to D_800E7860+8..C and orients it along the player's facing (+turnStep while turning)
 void func_80051760(Zako *arg0) {
     s32 angle;
     s32 temp;

@@ -2,7 +2,7 @@
 #include "zako.h"
 #include "game.h"
 
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void func_80070BD0(void *, s32, s32, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -14,13 +14,13 @@ void func_8014173C(Zako *e, s32 mode) {
 
     switch (mode) {
     case 0:
-        func_80052058(e, 0xA8);
+        Zako_LoadModel_80052058(e, 0xA8);
         break;
     case 1:
-        func_80052058(e, 0x17);
+        Zako_LoadModel_80052058(e, 0x17);
         break;
     case 2:
-        func_80052058(e, 0xA9);
+        Zako_LoadModel_80052058(e, 0xA9);
         break;
     }
     func_80070BD0(&e->posX, 1, 0, 0xC8);

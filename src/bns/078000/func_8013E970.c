@@ -15,8 +15,8 @@ extern void func_800A3820(void *, s32, s32);
 extern s32 func_8013E864(void);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80057524(Zako *, s32, s32, s32, s32);
-extern void func_80052058(Zako *, s32);
+extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 
 s32 func_8013E970(Zako *e) {
@@ -42,7 +42,7 @@ s32 func_8013E970(Zako *e) {
                 Obj_PlaySE_80055424(e, 0x78);
             } else {
                 e->life = 0;
-                func_80057524(e, 0x102, 0, 0x12C, 0);
+                Zako_SpawnEffect_80057524(e, 0x102, 0, 0x12C, 0);
                 Obj_PlaySE_80055424(e, 0x79);
                 e->unk5E = 2;
                 e->velY = -0x5A;
@@ -53,7 +53,7 @@ s32 func_8013E970(Zako *e) {
                 e->anim = 1;
                 e->flags.w = (e->flags.w & 0xFF3FFFFF) | 0x400000;
                 e->animFrame = ((Sub88 *)e->animTable)->unk4;
-                func_80052058(e, 0x8D);
+                Zako_LoadModel_80052058(e, 0x8D);
             }
             Obj_TurnToward_8005687C(e, (s16)(D_800EC2A0_player.posX - e->posX), (s16)(D_800EC2A0_player.posZ - e->posZ), 0, 0x1000);
             return 1;

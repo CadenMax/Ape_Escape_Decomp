@@ -26,15 +26,15 @@ extern void (*D_800AF430[])(Zako *);
 extern s16 func_8002FC40(s32);
 extern s16 func_8002FB70(s32);
 extern void func_80052BE8(Zako *);
-extern s16 func_80052A44(Zako *);
-extern void func_80052900(Zako *);
+extern s16 Zako_UpdateKnockback_80052A44(Zako *);
+extern void Zako_EndKnockback_80052900(Zako *);
 extern void func_8013F660(Zako *);
-extern void func_80051F3C(Zako *);
-extern void func_8005762C(void);
-extern void func_80058974(void);
+extern void Zako_Defeat_80051F3C(Zako *);
+extern void Zako_RunFrameHooks_8005762C(void);
+extern void Zako_DebugDrawAreas_80058974(void);
 
 // Updates every active enemy in D_800E6A20_zako (count in D_800E7890_zakoCtl):
-// animation frame, turning, then its AI (func_80052BE8 / func_80052A44).
+// animation frame, turning, then its AI (func_80052BE8 / Zako_UpdateKnockback_80052A44).
 void Zako_UpdateAll_800511C4(void) {
     Zako *p;
     s32 i;
@@ -63,15 +63,15 @@ void Zako_UpdateAll_800511C4(void) {
             p->dir.vz = func_8002FB70(p->heading);
         }
         func_80052BE8(p);
-        if (func_80052A44(p) == 2) {
-            func_80052900(p);
+        if (Zako_UpdateKnockback_80052A44(p) == 2) {
+            Zako_EndKnockback_80052900(p);
             continue;
         }
         if (!((p->flags.w >> 18) & 1) && p->homeY + 0x800 < p->posY) {
             if (p->type == 0x3F) {
                 func_8013F660(p);
             } else {
-                func_80051F3C(p);
+                Zako_Defeat_80051F3C(p);
             }
             continue;
         }
@@ -79,6 +79,6 @@ void Zako_UpdateAll_800511C4(void) {
             D_800AF430[p->type](p);
         }
     }
-    func_8005762C();
-    func_80058974();
+    Zako_RunFrameHooks_8005762C();
+    Zako_DebugDrawAreas_80058974();
 }

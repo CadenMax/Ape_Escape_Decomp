@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
+// ZakoAI type 0x05: accelerate unkA8 by 10 (+10*unk8F), cap 0x190
 void func_80053A8C(Zako *arg0) {
     s16 temp_a1;
 

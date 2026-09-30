@@ -9,20 +9,20 @@ typedef struct Entry {
 
 extern Player D_800EC2A0_player;
 
-extern void func_80055F3C(Zako *, s32);
+extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 extern void func_80058154(Zako *, s16);
 extern void func_8013F3EC(Zako *);
-extern void func_80055E8C(Zako *, s32);
-extern void func_80055BBC(Zako *, s32);
-extern void func_80056400(Zako *, s32);
+extern void Zako_OrbitHome_80055E8C(Zako *, s32);
+extern void Zako_ReturnToHomeY_80055BBC(Zako *, s32);
+extern void Zako_MoveAboveGround_80056400(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern s32 func_800567D8(Zako *, s32, s32, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern void func_8013F178(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void func_8013F39C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013F278(Zako *);
-extern s16 func_80056C78(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void func_8013F0EC(Zako *);
 extern void func_8013F1B0(Zako *);
 extern void func_80054240(Zako *);
@@ -46,7 +46,7 @@ void func_8013F460(Zako *arg0) {
         arg0->anim = 0;
         arg0->flags.w |= 0x200000;
         arg0->animFrame = ((Entry *)arg0->animTable)->unk0;
-        func_80055F3C(arg0, 8);
+        Zako_InitOrbit_80055F3C(arg0, 8);
         arg0->flags.w |= 8;
     }
     func_80058154(arg0, arg0->unk44);
@@ -57,11 +57,11 @@ void func_8013F460(Zako *arg0) {
     }
     switch (arg0->state) {
     case 1:
-        func_80055E8C(arg0, 8);
-        func_80055BBC(arg0, 8);
-        func_80056400(arg0, 0x14);
+        Zako_OrbitHome_80055E8C(arg0, 8);
+        Zako_ReturnToHomeY_80055BBC(arg0, 8);
+        Zako_MoveAboveGround_80056400(arg0, 0x14);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            if (func_800567D8(arg0, 0x168, -0x1000, 0x400) != 0) {
+            if (Zako_SeesPlayer_800567D8(arg0, 0x168, -0x1000, 0x400) != 0) {
                 func_8013F178(arg0);
             }
         }
@@ -80,7 +80,7 @@ void func_8013F460(Zako *arg0) {
             }
         }
         func_8013F278(arg0);
-        if (func_80056C78(arg0, 0, 0, 0) < arg0->posY) {
+        if (Zako_GetGroundY_80056C78(arg0, 0, 0, 0) < arg0->posY) {
             func_8013F0EC(arg0);
         } else if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
             if (arg0->anim != 4) {
@@ -96,7 +96,7 @@ void func_8013F460(Zako *arg0) {
         Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.posX - (u16)arg0->posX, D_800EC2A0_player.posZ - (u16)arg0->posZ, 0, 0x1000);
         if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
             if (++arg0->unk8F == 3) {
-                if (func_800567D8(arg0, 0x168, -0x1000, 0x400) != 0) {
+                if (Zako_SeesPlayer_800567D8(arg0, 0x168, -0x1000, 0x400) != 0) {
                     func_8013F178(arg0);
                 } else {
                     arg0->state = 1;

@@ -8,6 +8,7 @@ typedef struct UnkPair80056030 {
 
 extern s32 func_8002FB70(s16);
 
+// returns a sine wave between arg1 and arg2 driven by the current animation's frame phase (+arg3)
 s16 func_80056030(Zako *arg0, s16 arg1, s16 arg2, s32 arg3) {
     UnkPair80056030 *p;
     s32 len;

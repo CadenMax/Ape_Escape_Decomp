@@ -15,7 +15,7 @@ extern void func_8013D870(Zako *);
 extern void func_8013DC58(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013D6A4(Zako *);
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013D918(Zako *);
 
@@ -72,13 +72,13 @@ void func_8013DCA0(Zako *e) {
         break;
     case 4:
         if (e->countdown & 1) {
-            func_80052058(e, 7);
+            Zako_LoadModel_80052058(e, 7);
         } else {
-            func_80052058(e, 0x81);
+            Zako_LoadModel_80052058(e, 0x81);
         }
         func_8013DC58(e);
         if (Obj_Countdown_800558AC(e, -1) == 0) {
-            func_80052058(e, 7);
+            Zako_LoadModel_80052058(e, 7);
             e->state = 1;
         }
         break;

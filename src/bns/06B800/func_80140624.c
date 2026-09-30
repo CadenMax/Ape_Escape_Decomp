@@ -7,13 +7,13 @@ extern void func_80140590(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern u8 func_8008850C(s32, s32, void *);
-extern void func_800585F0(Zako *, s32, s32, s32);
+extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void func_8014045C(Zako *);
 extern void func_801404FC(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void func_80051E54(Zako *);
-extern void func_80051DEC(Zako *);
+extern void Zako_DisableCollision_80051E54(Zako *);
+extern void Zako_EnableCollision_80051DEC(Zako *);
 
 void func_80140624(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
@@ -55,7 +55,7 @@ void func_80140624(Zako *arg0) {
         }
         break;
     case 2:
-        func_800585F0(arg0, 0x28, 1, 1);
+        Zako_FollowPath_800585F0(arg0, 0x28, 1, 1);
         Obj_ApplyVelocity_80055510(arg0);
         func_8014045C(arg0);
         break;
@@ -64,13 +64,13 @@ void func_80140624(Zako *arg0) {
         func_801404FC(arg0);
         arg0->state = 4;
         Obj_Countdown_800558AC(arg0, 0xF0);
-        func_80051E54(arg0);
+        Zako_DisableCollision_80051E54(arg0);
         arg0->size = 0;
         break;
     case 4:
         arg0->unk5E = 1;
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            func_80051DEC(arg0);
+            Zako_EnableCollision_80051DEC(arg0);
             arg0->size = 0xA;
             func_80140590(arg0);
         }

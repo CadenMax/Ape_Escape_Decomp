@@ -27,19 +27,19 @@ extern u16 D_800AE9D0;
 extern void func_8013E930(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 extern s32 func_8013E888(Zako *);
 extern void func_8013E654(Zako *, s32, s32);
 extern s16 func_8013E308(Zako *);
-extern s32 func_800585F0(Zako *, s32, s32, s32);
+extern s32 Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void func_8013E814(Zako *);
 extern void func_8013E1F4(Zako *, s32);
 extern void func_8013E6A4(Zako *);
 extern void func_8013E7A8(Zako *);
-extern s32 func_8005830C(Zako *, s32);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
-extern void func_80051DEC(Zako *);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void func_8013E4C4(Zako *, s32);
 extern void func_8013D54C(s32, s32, Vec3s *, Vec3s *, s32);
 extern void func_8013E17C(Zako *);
@@ -73,7 +73,7 @@ void func_8013EA4C(Zako *arg0) {
     switch (arg0->state) {
     case 1:
         if (D_800EC410.room == 0x32 && D_800EC410.spawnEntries[6].unk14 != 0) {
-            func_80051EB8(arg0, 0);
+            Zako_Kill_80051EB8(arg0, 0);
         } else if (func_8013E888(arg0) != 0) {
             arg0->state = 2;
             arg0->anim = 4;
@@ -89,7 +89,7 @@ void func_8013EA4C(Zako *arg0) {
         }
         break;
     case 10:
-        if (func_800585F0(arg0, func_8013E308(arg0), 0, 1) != 0) {
+        if (Zako_FollowPath_800585F0(arg0, func_8013E308(arg0), 0, 1) != 0) {
             arg0->state = 3;
         }
         Obj_ApplyVelocity_80055510(arg0);
@@ -126,14 +126,14 @@ void func_8013EA4C(Zako *arg0) {
         break;
     case 11:
         if (arg0->animFrame < ((Entry *)arg0->animTable)[arg0->anim].unk0 + 3 && arg0->anim == 8 && !(arg0->flags.w & 1)) {
-            if (func_8005830C(arg0, 0) == 6) {
+            if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
                 arg0->flags.w |= 1;
             } else {
-                arg0->hit[0] = func_80058240(arg0, 0x1F4, arg0->posX, arg0->posY, arg0->posZ, 0, 0x100);
+                arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x1F4, arg0->posX, arg0->posY, arg0->posZ, 0, 0x100);
             }
         }
         if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
-            func_80051DEC(arg0);
+            Zako_EnableCollision_80051DEC(arg0);
             if (arg0->anim == 8) {
                 arg0->anim = 9;
                 arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
@@ -179,12 +179,12 @@ void func_8013EA4C(Zako *arg0) {
         func_8013DF2C(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             func_8013E134(arg0);
-            func_80051EB8(arg0, 1);
+            Zako_Kill_80051EB8(arg0, 1);
         }
         break;
     case 7:
         func_8013E8EC(arg0);
-        if (func_800585F0(arg0, func_8013E308(arg0), 0, 1) != 0) {
+        if (Zako_FollowPath_800585F0(arg0, func_8013E308(arg0), 0, 1) != 0) {
             arg0->state = 8;
             Obj_TurnToward_8005687C(arg0, ((Point *)arg0->path)[1].x - arg0->posX, ((Point *)arg0->path)[1].z - arg0->posZ, 0, arg0->turnSpeed);
         }

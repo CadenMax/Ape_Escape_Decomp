@@ -11,7 +11,7 @@ extern Entry D_8013F340[];
 extern Game D_800EC410;
 extern char D_800E7DC0[];
 
-extern s32 func_80051430(void *, s32, s32);
+extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void func_8001486C(void *, s32);
 extern void func_80030E80(s32, void *);
 extern void Model_PoseBones_800157A0(void *, s32);
@@ -23,7 +23,7 @@ void func_8013D700(s32 arg0, s32 arg1) {
     Entry *e;
 
     e = &D_8013F340[arg0];
-    if (func_80051430((char *)e + 0x24, 0, 0) == 0) {
+    if (Obj_IsOffscreen_80051430((char *)e + 0x24, 0, 0) == 0) {
         sp10[2] = arg1 << 8;
         sp10[1] = arg1 << 8;
         sp10[0] = arg1 << 8;

@@ -19,13 +19,13 @@ typedef struct Player {
 extern void func_8013D5FC(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80051F3C(Zako *);
+extern void Zako_Defeat_80051F3C(Zako *);
 extern void func_8013D1BC(Zako *);
 extern void func_8013D2E0(Zako *);
 extern void func_8013D4AC(Zako *);
 extern void func_8013D444(Zako *);
-extern s32 func_80057014(Zako *, s32);
-extern void func_80055694(Zako *, s16, s32);
+extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
+extern void Zako_MoveTowardHome_80055694(Zako *, s16, s32);
 
 void func_8013D67C(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
@@ -45,7 +45,7 @@ void func_8013D67C(Zako *arg0) {
     if ((arg0->flags.w >> 20) & 1) {
         arg0->flags.w &= ~0x100000;
         Obj_PlaySE_80055424(arg0, 0x15);
-        func_80051F3C(arg0);
+        Zako_Defeat_80051F3C(arg0);
     }
     func_8013D1BC(arg0);
     switch (arg0->state) {
@@ -64,7 +64,7 @@ void func_8013D67C(Zako *arg0) {
         break;
     case 4:
         func_8013D444(arg0);
-        if (func_80057014(arg0, 0x200) == 0) {
+        if (Zako_IsSpikeInBoxXYZ_80057014(arg0, 0x200) == 0) {
             arg0->state = 5;
             arg0->anim = 3;
             arg0->animFrame = ((Entry *)arg0->animTable)[3].unk0;
@@ -77,7 +77,7 @@ void func_8013D67C(Zako *arg0) {
             arg0->state = 1;
             arg0->anim = 0;
             arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
-            func_80055694(arg0, arg0->unkA8, 0x400);
+            Zako_MoveTowardHome_80055694(arg0, arg0->unkA8, 0x400);
         }
         break;
     }

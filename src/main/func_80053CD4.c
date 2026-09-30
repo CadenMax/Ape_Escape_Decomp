@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
+// ZakoAI type 0x05: enter state 3 (anim 2), reset turnStep/unkA8/unk8F/unkAA
 void func_80053CD4(Zako *arg0) {
     u16 temp;
     arg0->state = 3;

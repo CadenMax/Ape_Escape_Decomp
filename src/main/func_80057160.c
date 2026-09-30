@@ -18,6 +18,7 @@ typedef struct UnkE7890 {
 extern UnkE7890 D_800E7890_zakoCtl;
 extern UnkE78C0 D_800E78C0[];
 
+// takes the next of 10 D_800E78C0 records (count zakoCtl+0x23) with the enemy's position and arg1/arg2; BNS store it in unk74
 UnkE78C0 *func_80057160(Zako *arg0, s16 arg1, s16 arg2) {
     UnkE78C0 *p;
 

@@ -18,8 +18,8 @@ extern s32 D_80143160;
 extern void func_8013E8A8(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void func_800881F8(s32);
-extern void func_800570F4(Zako *, s32);
-extern void func_80052058(Zako *, s32);
+extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013E560(Zako *);
 extern s32 func_8013E768(Zako *);
@@ -56,12 +56,12 @@ void func_8013E9D8(Zako *arg0) {
     }
     switch (arg0->state) {
     case 1:
-        func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
         if (arg0->unkCF == 1) {
             arg0->state = 2;
             arg0->anim = 0;
             arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
-            func_80052058(arg0, 0x4E);
+            Zako_LoadModel_80052058(arg0, 0x4E);
             arg0->unkCF = 0;
         }
         break;
@@ -72,7 +72,7 @@ void func_8013E9D8(Zako *arg0) {
         }
         break;
     case 3:
-        func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             func_8013E7EC(arg0);
         }
@@ -142,7 +142,7 @@ void func_8013E9D8(Zako *arg0) {
         }
         break;
     case 6:
-        func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
         arg0->unk5E = 1;
         break;
     }

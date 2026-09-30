@@ -11,8 +11,8 @@ typedef struct UnkE7890 {
 extern UnkE7890 D_800E7890_zakoCtl;
 
 extern void func_80058154(Zako *, s16);
-extern void func_80056258(Zako *, s16, s16, s16, s32);
-extern s32 func_80057014(Zako *, s32);
+extern void Zako_OrbitPoint_80056258(Zako *, s16, s16, s16, s32);
+extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
 extern s32 func_80056DE4(Zako *, s32, s16, s16);
 
 void func_8013FF2C(Zako *arg0) {
@@ -27,10 +27,10 @@ void func_8013FF2C(Zako *arg0) {
         arg0->flags.w |= 8;
     }
     func_80058154(arg0, arg0->unk44);
-    func_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6, ((s32) (s16) arg0->unkA8 >> 3) + 4);
+    Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6, ((s32) (s16) arg0->unkA8 >> 3) + 4);
     switch (arg0->state) {
     case 1:
-        if (func_80057014(arg0, 0x15E) != 0) {
+        if (Zako_IsSpikeInBoxXYZ_80057014(arg0, 0x15E) != 0) {
             arg0->state = 2;
         }
         break;

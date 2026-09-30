@@ -2,8 +2,8 @@
 #include "zako.h"
 
 extern u16 D_800AE9D0;
-extern s16 func_80055DE0(Zako *, s16, s32);
-extern void func_80055480(Zako *);
+extern s16 Zako_Wander_80055DE0(Zako *, s16, s32);
+extern void Zako_WalkSnap_80055480(Zako *);
 
 void func_8013D2E0(Zako *arg0) {
     u16 temp;
@@ -12,7 +12,7 @@ void func_8013D2E0(Zako *arg0) {
     s32 nx;
     s32 nz;
 
-    if (func_80055DE0(arg0, arg0->unkA8, 0x400) != 0) {
+    if (Zako_Wander_80055DE0(arg0, arg0->unkA8, 0x400) != 0) {
         arg0->state = 2;
     }
     temp = (D_800AE9D0 * 5) + 1;
@@ -47,5 +47,5 @@ void func_8013D2E0(Zako *arg0) {
             }
         }
     }
-    func_80055480(arg0);
+    Zako_WalkSnap_80055480(arg0);
 }

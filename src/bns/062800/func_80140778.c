@@ -4,11 +4,11 @@
 extern s32 D_80145D24;
 extern void func_801405BC(Zako *, s32);
 extern void func_80140610(Zako *, s32);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 func_80058240(Zako *, s32, s16, s16, s32, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s32, s32, s32);
 extern void func_80140554(Zako *);
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 
 void func_80140778(Zako *arg0) {
@@ -19,7 +19,7 @@ void func_80140778(Zako *arg0) {
         func_80140610(arg0, D_80145D24 < 0x1E);
         D_80145D24 -= 1;
         if (arg0->state != 8) {
-            if (func_8005830C(arg0, 0) == 6) {
+            if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
                 if (arg0->state != 3) {
                     D_80145D24 = 0x1F;
                     arg0->state = 8;
@@ -28,7 +28,7 @@ void func_80140778(Zako *arg0) {
                     Obj_PlaySE_80055424(arg0, 0xB5);
                 }
             } else {
-                arg0->hit[0] = func_80058240(arg0, 0xFA, arg0->posX, (s16)(arg0->posY - 0x15E), (s16)arg0->posZ, 0x401, 0x203);
+                arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0xFA, arg0->posX, (s16)(arg0->posY - 0x15E), (s16)arg0->posZ, 0x401, 0x203);
             }
         }
         if (D_80145D24 != 0) {
@@ -38,7 +38,7 @@ void func_80140778(Zako *arg0) {
                 return;
             }
         }
-        func_80052058(arg0, 0x1E);
+        Zako_LoadModel_80052058(arg0, 0x1E);
         Obj_Countdown_800558AC(arg0, 0x78);
     }
 }

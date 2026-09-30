@@ -30,11 +30,11 @@ extern void func_8013F5F8(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void func_8013F450(Zako *);
-extern void func_8005698C(Zako *);
-extern void func_80056220(Zako *, s32);
-extern s32 func_80055390(Zako *, s32);
-extern void func_800553EC(Zako *, s32);
-extern void func_80052058(Zako *, s32);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
+extern void Zako_SetForwardVel_80056220(Zako *, s32);
+extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
+extern void Zako_ShakeCamera_800553EC(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013F490(Zako *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -43,7 +43,7 @@ extern void func_800702E4(Vec3s *, void *, s32, s32, void *);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void func_8013F4D4(Zako *, s32);
 extern void func_8013E7A0();
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 
 #define RAND8() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 8)
 #define RAND9() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 9)
@@ -95,18 +95,18 @@ void func_8013F7A8(Zako *arg0) {
     case 4:
         if (arg0->countdown != 0) {
             arg0->countdown--;
-            func_8005698C(arg0);
+            Zako_TurnToPlayer_8005698C(arg0);
         }
-        func_80056220(arg0, 0x2D);
-        if (func_80055390(arg0, 0) != 0) {
+        Zako_SetForwardVel_80056220(arg0, 0x2D);
+        if (Zako_IsOutsideArea_80055390(arg0, 0) != 0) {
             arg0->state = 5;
             arg0->anim = 2;
             arg0->animFrame = ((Entry *)arg0->animTable)[2].unk0;
             arg0->velX /= -2;
             arg0->velZ /= -2;
             arg0->turnLeft = 0;
-            func_800553EC(arg0, 1);
-            func_80052058(arg0, 0x39);
+            Zako_ShakeCamera_800553EC(arg0, 1);
+            Zako_LoadModel_80052058(arg0, 0x39);
             Obj_PlaySE_80055424(arg0, 0xB2);
             func_8013F490(arg0);
             D_80140D50 = 1;
@@ -149,7 +149,7 @@ void func_8013F7A8(Zako *arg0) {
         break;
     case 6:
         if (arg0->animFrame == ((Entry *)arg0->animTable)[arg0->anim].unk2 - 10) {
-            func_800553EC(arg0, 2);
+            Zako_ShakeCamera_800553EC(arg0, 2);
             for (i = 0; i < 24; i++) {
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
                 v.x = arg0->posX + (((D_800AE9D0 >> 8) - 0x80) * 4);
@@ -168,7 +168,7 @@ void func_8013F7A8(Zako *arg0) {
         }
         if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
             func_8013E7A0();
-            func_80051EB8(arg0, 0);
+            Zako_Kill_80051EB8(arg0, 0);
         }
         break;
     }

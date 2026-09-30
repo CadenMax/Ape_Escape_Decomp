@@ -6,7 +6,7 @@ typedef struct Sub {
     u16 unk20;
 } Sub;
 
-extern void func_800553EC(Zako *, s32, s32, s32);
+extern void Zako_ShakeCamera_800553EC(Zako *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 
@@ -23,7 +23,7 @@ void func_8013D80C(Zako *p) {
     p->velX = v94;
     p->velZ = p->velZ / 2;
     p->animFrame = temp;
-    func_800553EC(p, n, v94, temp);
+    Zako_ShakeCamera_800553EC(p, n, v94, temp);
     Obj_PlaySE_80055424(p, 0x98);
     Obj_PlaySE_80055424(p, 0xB4);
     Obj_Countdown_800558AC(p, 0x1F);

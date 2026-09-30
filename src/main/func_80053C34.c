@@ -7,16 +7,17 @@ typedef struct Struct80053C34Sub {
 } Struct80053C34Sub;
 
 extern Struct80053C34Sub *func_800721D0(s32 arg0);
-extern void func_80052600(Zako *);
-extern void func_80052884(Zako *);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitFX_80052884(Zako *);
 extern void func_8005746C(Zako *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
+// ZakoAI type 0x05 hit check: only a hit record with kind 0x800 hurts (func_80052600+80052884); other Spike hits spark (func_8005746C), SE 0x67, bounce back
 s32 func_80053C34(Zako *arg0) {
     if ((arg0->contact >> 28) == 0xB) {
         if ((func_800721D0((u16) arg0->contact & 0xFFF)->unk24 & 0xFF00) == 0x800) {
-            func_80052600(arg0);
-            func_80052884(arg0);
+            Zako_TakeHit_80052600(arg0);
+            Zako_PlayHitFX_80052884(arg0);
             return 1;
         }
         func_8005746C(arg0, 0, 0x72, 0);

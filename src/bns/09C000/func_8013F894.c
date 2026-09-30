@@ -11,7 +11,7 @@ extern s16 func_8002FB70(s16);
 extern void func_8013F380(void);
 extern void func_80058154(Zako *, s16);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern void func_80056BE4(s32, s32, s32);
+extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 extern void func_8013F818(Zako *);
 
 void func_8013F894(Zako *arg0) {
@@ -53,7 +53,7 @@ void func_8013F894(Zako *arg0) {
             arg0->state = 3;
             arg0->anim = 0;
             arg0->animFrame = ((AnimFrame *)arg0->animTable)[0].unk0;
-            func_80056BE4(0x18, 0, arg0->slot);
+            Zako_SpawnType_80056BE4(0x18, 0, arg0->slot);
             arg0->flags.w &= ~1;
         }
         break;

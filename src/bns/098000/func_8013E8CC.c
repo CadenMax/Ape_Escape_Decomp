@@ -11,18 +11,18 @@ extern u32 D_80140D2C;
 extern s32 D_80140CF4;
 extern s32 D_80140D44;
 
-extern void func_80052600(Zako *);
-extern void func_80052884(Zako *);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitFX_80052884(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void func_8013E83C(Zako *);
 extern void func_8013E88C(Zako *);
 extern void func_8013E7C8(Zako *);
 void func_8013E8CC(Zako *obj) {
     if (D_80140D40 != 0 && (D_80140D2C >> 28) == 0xB) {
         obj->contact = D_80140D2C;
-        func_80052600(obj);
-        func_80052884(obj);
+        Zako_TakeHit_80052600(obj);
+        Zako_PlayHitFX_80052884(obj);
         Obj_PlaySE_80055424(obj, 0xAD);
         obj->contact = 0;
         if (obj->life < 13) {
@@ -45,10 +45,10 @@ void func_8013E8CC(Zako *obj) {
             obj->prevAnim = 4;
         }
         D_80140D40 = 0;
-        func_80052058(obj, 0xA5);
+        Zako_LoadModel_80052058(obj, 0xA5);
     } else if ((obj->flags.w >> 20) & 1) {
         obj->flags.w &= 0xFFEFFFFF;
-        func_80052058(obj, 0x56);
+        Zako_LoadModel_80052058(obj, 0x56);
         if (obj->life == 0) {
             func_8013E83C(obj);
             func_8013E88C(obj);

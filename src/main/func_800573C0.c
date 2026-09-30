@@ -9,6 +9,7 @@ typedef struct {
 
 extern void func_8006B42C(Vec16 *arg0, s32 arg1);
 
+// calls func_8006B42C at pos + (arg1, -(arg2+0x80), arg3) (hit spark used by func_80052884)
 void func_800573C0(Zako *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Vec16 local;
     s32 temp_a2;

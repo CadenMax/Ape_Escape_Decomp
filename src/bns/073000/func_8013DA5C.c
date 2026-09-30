@@ -5,14 +5,14 @@ extern s32 D_800EC2C8;
 extern u16 D_800AE9D2;
 
 extern void func_8013D9C4(void);
-extern void func_80055E8C(Zako *, s32);
+extern void Zako_OrbitHome_80055E8C(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
-extern s32 func_800567D8(Zako *, s32, s32, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013D8E8(Zako *);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void func_8013D7C0(Zako *);
-extern s32 func_80058240(Zako *, s32, s32, s32, s32, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 extern void func_8013D93C(Zako *);
 extern s32 func_80056E9C(s32, s32, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
@@ -28,11 +28,11 @@ void func_8013DA5C(Zako *arg0) {
     }
     switch (arg0->state) {
     case 1:
-        func_80055E8C(arg0, 0x32);
+        Zako_OrbitHome_80055E8C(arg0, 0x32);
         arg0->velY = 0;
         Obj_ApplyVelocity_80055510(arg0);
         if ((arg0->homeY < D_800EC2C8) && ((D_800EC2C8 - arg0->homeY) < 0x800) &&
-            (func_800567D8(arg0, 0x168, -0x1000, 0x400) != 0)) {
+            (Zako_SeesPlayer_800567D8(arg0, 0x168, -0x1000, 0x400) != 0)) {
             arg0->state = 2;
             arg0->turnSpeed = 0x71;
             temp = (D_800AE9D2 * 5) + 1;
@@ -42,11 +42,11 @@ void func_8013DA5C(Zako *arg0) {
         break;
     case 2:
         func_8013D8E8(arg0);
-        if (func_8005830C(arg0, 0) == 6) {
+        if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
             func_8013D7C0(arg0);
             return;
         }
-        arg0->hit[0] = func_80058240(arg0, 0x32, (s16) arg0->posX, (s16) arg0->posY,
+        arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x32, (s16) arg0->posX, (s16) arg0->posY,
                                     (s16) arg0->posZ, arg0->unk48, arg0->unk4A);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->state = 3;

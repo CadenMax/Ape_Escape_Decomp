@@ -7,7 +7,7 @@ typedef struct SubEntity {
 } SubEntity;
 
 extern s32 D_80140D40;
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void func_8013F490(Zako *);
 
 void func_8013F5F8(Zako *arg0) {
@@ -15,6 +15,6 @@ void func_8013F5F8(Zako *arg0) {
     arg0->anim = 4;
     D_80140D40 = 0;
     arg0->animFrame = ((SubEntity *)arg0->animTable)->unk10;
-    func_80052058(arg0, 0x56);
+    Zako_LoadModel_80052058(arg0, 0x56);
     func_8013F490(arg0);
 }

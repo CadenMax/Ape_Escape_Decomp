@@ -6,20 +6,20 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern void func_80051E54(Zako *);
+extern void Zako_DisableCollision_80051E54(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void func_8013E1B4(Zako *);
-extern void func_8005698C(Zako *);
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013DEEC(Zako *, s32);
-extern void func_80051DEC(Zako *);
+extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013E05C(Zako *);
 extern s32 func_8013DFEC(Zako *);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
-extern void func_80051EB8(Zako *, s32);
-extern void func_8005218C(Zako *);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
+extern void Zako_DropItems_8005218C(Zako *);
 
 void func_8013E214(Zako *a) {
     if (((a->flags.w >> 3) & 1) == 0) {
@@ -32,7 +32,7 @@ void func_8013E214(Zako *a) {
         a->drops = 1;
         a->flags.w &= ~0x1000;
         a->flags.w &= ~1;
-        func_80051E54(a);
+        Zako_DisableCollision_80051E54(a);
         a->anim = 2;
         a->state = 1;
         a->animFrame = ((Entry *)a->animTable)[2].unk0;
@@ -42,9 +42,9 @@ void func_8013E214(Zako *a) {
     func_8013E1B4(a);
     switch (a->state) {
     case 1:
-        func_8005698C(a);
+        Zako_TurnToPlayer_8005698C(a);
         if (!(a->flags.w & 1)) {
-            if (func_8005656C(a, a->homeX, a->posY, a->homeZ, a->unkA4) == 0) {
+            if (Zako_IsPlayerOutOfRange_8005656C(a, a->homeX, a->posY, a->homeZ, a->unkA4) == 0) {
                 a->state = 2;
                 Obj_Countdown_800558AC(a, 0x28);
                 a->flags.w |= 1;
@@ -52,7 +52,7 @@ void func_8013E214(Zako *a) {
         }
         break;
     case 2:
-        func_8005698C(a);
+        Zako_TurnToPlayer_8005698C(a);
         func_8013DEEC(a, 1);
         if (a->countdown != 0) {
             if (--a->countdown == 1) {
@@ -62,13 +62,13 @@ void func_8013E214(Zako *a) {
         }
         break;
     case 3:
-        func_8005698C(a);
+        Zako_TurnToPlayer_8005698C(a);
         func_8013DEEC(a, 2);
         a->size = (8 - a->countdown) / 2;
         if (Obj_Countdown_800558AC(a, -1) == 0) {
             a->state = 4;
             a->size = 4;
-            func_80051DEC(a);
+            Zako_EnableCollision_80051DEC(a);
             a->unkA8 = 0;
             a->unkAA = 0;
             a->flags.w |= 0x10000;
@@ -80,7 +80,7 @@ void func_8013E214(Zako *a) {
         func_8013E05C(a);
         func_8013DEEC(a, 2);
         if (func_8013DFEC(a) == 0) {
-            a->hit[0] = func_80058240(a, 0xAA, a->posX, a->posY, a->posZ, 1, 0x201);
+            a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0xAA, a->posX, a->posY, a->posZ, 1, 0x201);
             if (Obj_Countdown_800558AC(a, -1) == 0) {
                 a->state = 1;
                 Obj_Countdown_800558AC(a, 0x28);
@@ -88,7 +88,7 @@ void func_8013E214(Zako *a) {
                 a->posX = a->homeX;
                 a->posY = a->homeY;
                 a->posZ = a->homeZ;
-                func_80051E54(a);
+                Zako_DisableCollision_80051E54(a);
             }
         }
         break;
@@ -97,8 +97,8 @@ void func_8013E214(Zako *a) {
     case 6:
         func_8013DEEC(a, 2);
         if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
-            func_80051EB8(a, 1);
-            func_8005218C(a);
+            Zako_Kill_80051EB8(a, 1);
+            Zako_DropItems_8005218C(a);
         }
         break;
     }

@@ -10,7 +10,7 @@ extern Unk8013F2A0 D_8013F2A0[];
 extern u8 D_8013F340[];
 
 extern void func_8013D660(s32 arg0, u8 *arg1, s32 arg2);
-extern void func_800575A8(void *arg0);
+extern void Zako_AddFrameHook_800575A8(void *arg0);
 extern void func_8013DA94(void);
 
 void func_8013D7C8(s32 arg0) {
@@ -22,5 +22,5 @@ void func_8013D7C8(s32 arg0) {
         D_8013F2A0[i].unkC = 0;
     }
 
-    func_800575A8(&func_8013DA94);
+    Zako_AddFrameHook_800575A8(&func_8013DA94);
 }

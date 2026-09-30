@@ -36,8 +36,8 @@ extern Deb D_80144688[7];
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 
-extern s32 func_80052058(Deb *, s32);
-extern void func_800520C8(Deb *, s32);
+extern s32 Zako_LoadModel_80052058(Deb *, s32);
+extern void Zako_LoadAnims_800520C8(Deb *, s32);
 
 #define RAND0() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 8)
 #define RAND1() (t = D_800AE9D2 * 5 + 1, D_800AE9D2 = t, t >> 8)
@@ -49,8 +49,8 @@ void func_8013E9E0(Obj *obj) {
 
     for (i = 0; i < 7; i++) {
         p = &D_80144688[i];
-        func_80052058(p, i + 0x96);
-        func_800520C8(p, i + 0x96);
+        Zako_LoadModel_80052058(p, i + 0x96);
+        Zako_LoadAnims_800520C8(p, i + 0x96);
         p->unk64 = 0x1000;
         p->unk5C = 0;
         p->unk62 = 0;

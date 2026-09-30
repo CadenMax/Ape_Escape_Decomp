@@ -7,7 +7,7 @@ typedef struct Sub88 {
 } Sub88;
 
 extern void Obj_Countdown_800558AC(Zako *, s32);
-extern void func_80051E54(Zako *);
+extern void Zako_DisableCollision_80051E54(Zako *);
 
 void func_8013DE20(Zako *arg0) {
     s16 temp;
@@ -26,5 +26,5 @@ void func_8013DE20(Zako *arg0) {
     arg0->flags.w &= ~0x1000;
     arg0->animFrame = ((Sub88 *)arg0->animTable)->unk4;
     Obj_Countdown_800558AC(arg0, (s16) (temp % 60) + 0x3C);
-    func_80051E54(arg0);
+    Zako_DisableCollision_80051E54(arg0);
 }

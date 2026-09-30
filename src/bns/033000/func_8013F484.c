@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void func_8013F300(Zako *, s16 *);
-extern s16 func_80056C78(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void func_80030200(s16 *, s16 *);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 func_8013F3A4(Zako *);
@@ -16,7 +16,7 @@ void func_8013F484(Zako *arg0, s16 arg1, s16 arg2, s16 arg3) {
     s32 dist;
 
     func_8013F300(arg0, sp18);
-    temp = func_80056C78(arg0, 0, 0, 0);
+    temp = Zako_GetGroundY_80056C78(arg0, 0, 0, 0);
     sum = temp + 0x1F4;
     dist = (sum - arg0->posY) >> 2;
     if (dist >= 0x33) {

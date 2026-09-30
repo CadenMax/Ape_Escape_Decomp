@@ -5,7 +5,7 @@
 extern Player D_800EC2A0_player;
 
 extern s32 func_80046638(s32, s32, s32, s32);
-extern void func_80056258(Zako *, s32, s32, s32, s32);
+extern void Zako_OrbitPoint_80056258(Zako *, s32, s32, s32, s32);
 
 void func_8013EFE4(Zako *arg0) {
     s32 dist;
@@ -21,5 +21,5 @@ void func_8013EFE4(Zako *arg0) {
     } else {
         res = ((0x600 - dist) / 64) + 8;
     }
-    func_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6, res);
+    Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6, res);
 }

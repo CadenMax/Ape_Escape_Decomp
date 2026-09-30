@@ -7,8 +7,8 @@ typedef struct Entry {
 } Entry;
 
 extern void func_800573C0(Zako *, int, int, int);
-extern void func_80052600(Zako *);
-extern void func_80052884(Zako *);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitFX_80052884(Zako *);
 
 void func_8013F8C8(Zako *a) {
     if (((a->contact >> 0x1C) == 0xB) && !((a->flags.w >> 1) & 1)) {
@@ -16,7 +16,7 @@ void func_8013F8C8(Zako *a) {
         a->anim = a->unkCD;
         a->animFrame = ((Entry *)a->animTable)[a->anim].unk0;
         func_800573C0(a, 0, 0, 0);
-        func_80052600(a);
-        func_80052884(a);
+        Zako_TakeHit_80052600(a);
+        Zako_PlayHitFX_80052884(a);
     }
 }

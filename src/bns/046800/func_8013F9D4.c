@@ -8,7 +8,7 @@ typedef struct Unk80141200 {
 extern Unk80141200 D_80141200[];
 
 extern void func_80070310(SVECTOR *, Unk80141200 *);
-extern void func_800553EC(Zako *, int);
+extern void Zako_ShakeCamera_800553EC(Zako *, int);
 extern void Obj_PlaySE_80055424(Zako *, int);
 
 void func_8013F9D4(Zako *arg0) {
@@ -19,6 +19,6 @@ void func_8013F9D4(Zako *arg0) {
     sp10.vz = arg0->posZ;
     func_80070310(&sp10, &D_80141200[0]);
     func_80070310(&sp10, &D_80141200[1]);
-    func_800553EC(arg0, 0);
+    Zako_ShakeCamera_800553EC(arg0, 0);
     Obj_PlaySE_80055424(arg0, 0x79);
 }

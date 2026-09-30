@@ -22,12 +22,12 @@ extern Thing D_80140B80;
 extern Thing2 D_80140BB8;
 extern s32 D_80140BC0;
 
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern s32 func_80057160(Zako *, s32, s32);
 extern void Collision_Set_80071EA4(s32, Thing *, Zako *);
 extern void func_8007CDE8(Thing2 *);
-extern void func_80056BE4(s32, s32, s32);
+extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 
 void func_8013DA40(Zako *arg0) {
     arg0->unkA0 = 0x258;
@@ -36,8 +36,8 @@ void func_8013DA40(Zako *arg0) {
     arg0->turnSpeed = 0xB;
     arg0->life = 0xA;
     arg0->flags.w = (arg0->flags.w & ~0x1000) | 0x200;
-    func_80058658(arg0, 0);
-    func_8005868C(arg0, 1);
+    Zako_WarpToPathPoint_80058658(arg0, 0);
+    Zako_FacePathPoint_8005868C(arg0, 1);
     arg0->state = 1;
     arg0->anim = 0;
     arg0->animFrame = *arg0->animTable;
@@ -58,6 +58,6 @@ void func_8013DA40(Zako *arg0) {
     D_80140B80.vz = D_80140BB8.z;
     Collision_Set_80071EA4(4, &D_80140B80, arg0);
     func_8007CDE8(&D_80140BB8);
-    func_80056BE4(0x1B, 0, arg0->slot);
+    Zako_SpawnType_80056BE4(0x1B, 0, arg0->slot);
     D_80140BC0 = 1;
 }

@@ -3,8 +3,8 @@
 
 extern s32 D_80142000;
 
-extern s32 func_8005830C(Zako *, s32);
-extern s32 func_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
+extern s32 Zako_AddHitSphere_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
 
 void func_8013EF34(Zako *arg0) {
     s32 var_t0;
@@ -14,7 +14,7 @@ void func_8013EF34(Zako *arg0) {
         D_80142000 -= 1;
         return;
     }
-    if (func_8005830C(arg0, 1) == 6) {
+    if (Zako_PopHitResult_8005830C(arg0, 1) == 6) {
         if (arg0->state != 0x11) {
             D_80142000 = 0xA;
         }
@@ -30,5 +30,5 @@ void func_8013EF34(Zako *arg0) {
     } else {
         var_v1 = 0x800;
     }
-    arg0->hit[1] = func_8005815C(arg0, 0x104, (s16)arg0->posX, (s16)(arg0->posY - 0x190), (s16)arg0->posZ, var_v1, var_t0);
+    arg0->hit[1] = Zako_AddHitSphere_8005815C(arg0, 0x104, (s16)arg0->posX, (s16)(arg0->posY - 0x190), (s16)arg0->posZ, var_v1, var_t0);
 }

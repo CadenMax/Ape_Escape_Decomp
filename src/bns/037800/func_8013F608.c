@@ -22,7 +22,7 @@ extern Counter D_800E7860;
 extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
 extern s16 func_8002FC40(s16 a);
 extern s16 func_8002FB70(s16 a);
-extern void func_80051E54(Zako *a);
+extern void Zako_DisableCollision_80051E54(Zako *a);
 
 void func_8013F608(Zako *arg0) {
     Pair *p;
@@ -49,5 +49,5 @@ void func_8013F608(Zako *arg0) {
         arg0->dir.vz = func_8002FB70(arg0->heading);
         arg0->dir.vy = 0;
     }
-    func_80051E54(arg0);
+    Zako_DisableCollision_80051E54(arg0);
 }

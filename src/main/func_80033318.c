@@ -15,7 +15,7 @@ extern Monkey D_800E55C0_monkeys[8];
 extern Game D_800EC410;
 
 extern void func_80052CC0(s16, s32);
-extern void func_80052D24(s16, s32 *);
+extern void Zako_GetHomeBySpawn_80052D24(s16, s32 *);
 extern void func_80033240(s32);
 
 void func_80033318(void) {
@@ -34,7 +34,7 @@ void func_80033318(void) {
             } else if (D_800B4DC8_curMonkey->state == 5) {
                 func_80052CC0((s16)D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10 / 100, 4);
                 D_800B4DC8_curMonkey->state = 0;
-                func_80052D24((s16)D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10 / 100, &D_800B4DC8_curMonkey->posX);
+                Zako_GetHomeBySpawn_80052D24((s16)D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10 / 100, &D_800B4DC8_curMonkey->posX);
                 func_80033240(0x2B);
             }
         }

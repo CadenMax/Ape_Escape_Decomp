@@ -12,7 +12,7 @@ extern Game D_800EC410;
 extern u8 D_800B1E04;
 
 extern s32 func_80079858(s32, s32, s32);
-extern s16 func_80056C78(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void func_800702E4(Vec3s *, u8 *, s32, s32, s32);
 
 void func_8013D9A4(Zako *actor, s32 arg1, s32 arg2) {
@@ -30,7 +30,7 @@ void func_8013D9A4(Zako *actor, s32 arg1, s32 arg2) {
             val = -val;
         }
         if (val < 0x300) {
-            res = func_80056C78(actor, 0, 0, 0) - 0x96;
+            res = Zako_GetGroundY_80056C78(actor, 0, 0, 0) - 0x96;
             lim = temp + 0x12C;
             if (res < lim) {
                 actor->posY = res;

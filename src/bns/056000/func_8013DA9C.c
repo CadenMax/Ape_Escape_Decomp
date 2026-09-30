@@ -6,11 +6,11 @@ typedef struct {
     u16 unk2;
 } Unk8013DA9C_Sub;
 
-extern s32 func_800567D8(Zako *, s32, s32, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 s32 func_8013DA9C(Zako *arg0) {
-    if (func_800567D8(arg0, 0x5A, 0xB50, 0x300) != 0) {
+    if (Zako_SeesPlayer_800567D8(arg0, 0x5A, 0xB50, 0x300) != 0) {
         arg0->state = 5;
         if (arg0->animFrame == ((Unk8013DA9C_Sub *)arg0->animTable)[arg0->anim].unk2) {
             arg0->anim = 3;

@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void func_80140504(void);
-extern void func_80055F3C(Zako *, s32);
+extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 
 void func_80140760(Zako *obj) {
     s32 n = 0x32;
@@ -19,7 +19,7 @@ void func_80140760(Zako *obj) {
     obj->drops = 0;
     obj->flags.w &= ~0x1000;
     func_80140504();
-    func_80055F3C(obj, n);
+    Zako_InitOrbit_80055F3C(obj, n);
     obj->anim = 0;
     obj->animFrame = *obj->animTable;
 }

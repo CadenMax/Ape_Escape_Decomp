@@ -5,12 +5,12 @@
 
 extern Game D_800EC410;
 
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_8013D3B8(Zako *);
 extern s16 func_8013D000(Zako *);
 extern s32 func_8013D0B0(Zako *, s32, s32);
-extern void func_800585F0(Zako *, s16, s16, s16);
+extern void Zako_FollowPath_800585F0(Zako *, s16, s16, s16);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void func_8013D294(Zako *);
 extern void func_8013D430(Zako *);
@@ -24,8 +24,8 @@ void func_8013D518(Zako *arg0) {
         arg0->flags.w &= ~0x1000;
         arg0->flags.w &= ~1;
         if (arg0->pathLen != 0) {
-            func_80058658(arg0, 0);
-            func_8005868C(arg0, 1);
+            Zako_WarpToPathPoint_80058658(arg0, 0);
+            Zako_FacePathPoint_8005868C(arg0, 1);
         }
         arg0->flags.w |= 0x40;
         D_800EC410.roomObjs[arg0->unk70].sizeX = 0xFA;
@@ -36,7 +36,7 @@ void func_8013D518(Zako *arg0) {
     }
     func_8013D3B8(arg0);
     func_8013D000(arg0);
-    func_800585F0(arg0, func_8013D0B0(arg0, 0x14, 8), 0, 0);
+    Zako_FollowPath_800585F0(arg0, func_8013D0B0(arg0, 0x14, 8), 0, 0);
     Obj_ApplyVelocity_80055510(arg0);
     func_8013D294(arg0);
     func_8013D430(arg0);

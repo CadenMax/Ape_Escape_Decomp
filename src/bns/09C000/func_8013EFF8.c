@@ -10,17 +10,17 @@ typedef struct AnimEntry {
 extern Zako D_800E6A20_zako[];
 extern Player D_800EC2A0_player;
 
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_8005698C(Zako *);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void func_8013ECA8(Zako *, s32);
 extern void func_8013EF94(Zako *);
 extern void Obj_Countdown_800558AC(Zako *, s32, s32);
 extern void func_8013EEF4(Zako *, s32, s32);
 extern void func_8013ED00(Zako *, Zako *);
 extern void func_8013EE30(Zako *, Zako *);
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 
 void func_8013EFF8(Zako *actor) {
     s32 state;
@@ -36,7 +36,7 @@ void func_8013EFF8(Zako *actor) {
         actor->state = 1;
         actor->anim = 0;
         actor->animFrame = ((AnimEntry *)actor->animTable)->unk0;
-        func_80052058(actor, 0xB2);
+        Zako_LoadModel_80052058(actor, 0xB2);
         actor->posX = other->posX;
         actor->posZ = other->posZ;
         actor->posY = other->posY - 0x96;
@@ -53,7 +53,7 @@ void func_8013EFF8(Zako *actor) {
     state = actor->state;
     switch (state) {
     case 1:
-        func_8005698C(actor);
+        Zako_TurnToPlayer_8005698C(actor);
         tmp = actor->unk8F;
         actor->unk8F = tmp + 2;
         func_8013ECA8(actor, (u8) (tmp + 1));
@@ -66,7 +66,7 @@ void func_8013EFF8(Zako *actor) {
             actor->flags.w |= 0x10000;
             actor->animFrame = frame;
             Obj_Countdown_800558AC(actor, 0x14, frame);
-            func_80052058(actor, 0xB0);
+            Zako_LoadModel_80052058(actor, 0xB0);
         }
         break;
     case 4:
@@ -78,7 +78,7 @@ void func_8013EFF8(Zako *actor) {
             func_8013EEF4(actor, 0,
                           actor->animFrame < ((AnimEntry *)actor->animTable)[actor->anim].unk0 + 0x2A);
         } else {
-            func_8005698C(actor);
+            Zako_TurnToPlayer_8005698C(actor);
         }
         func_8013ED00(actor, other);
         func_8013EE30(actor, other);
@@ -94,16 +94,16 @@ void func_8013EFF8(Zako *actor) {
         switch ((u8) phase) {
         case 0:
             actor->size = 0xA;
-            func_80052058(actor, 0xB0);
+            Zako_LoadModel_80052058(actor, 0xB0);
             break;
         case 1:
-            func_80052058(actor, 0xB1);
+            Zako_LoadModel_80052058(actor, 0xB1);
             break;
         case 2:
-            func_80052058(actor, 0xB2);
+            Zako_LoadModel_80052058(actor, 0xB2);
             break;
         case 3:
-            func_80051EB8(actor, 0);
+            Zako_Kill_80051EB8(actor, 0);
             other->flags.w |= 1;
             break;
         }

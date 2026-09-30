@@ -3,13 +3,13 @@
 #include "player.h"
 
 extern Player D_800EC2A0_player;
-extern s32 func_8005650C(Zako *, s32);
+extern s32 Zako_IsPlayerOutOfRangeY_8005650C(Zako *, s32);
 extern s32 func_80046638(s32, s32, s32);
 
 s32 func_8013F2A4(Zako *arg0) {
     s32 temp;
 
-    if (func_8005650C(arg0, arg0->posY) != 0) {
+    if (Zako_IsPlayerOutOfRangeY_8005650C(arg0, arg0->posY) != 0) {
         return -1;
     }
     temp = func_80046638(D_800EC2A0_player.posX - arg0->posX, 0, D_800EC2A0_player.posZ - arg0->posZ);

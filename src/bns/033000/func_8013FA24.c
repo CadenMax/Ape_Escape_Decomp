@@ -8,7 +8,7 @@ typedef struct Entry {
 
 extern u16 D_800AE9D2;
 extern void func_80058154(Zako *, s32);
-extern void func_80056E70(Zako *, s32, s32);
+extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void func_8013FA24(Zako *obj) {
@@ -30,7 +30,7 @@ void func_8013FA24(Zako *obj) {
     func_80058154(obj, obj->unk44);
     if ((obj->contact >> 28) == 0xB && obj->anim != 4) {
         obj->flags.w &= ~1;
-        func_80056E70(obj, 2, 4);
+        Zako_SetStateAnim_80056E70(obj, 2, 4);
         Obj_PlaySE_80055424(obj, 0x15);
     }
     if (obj->state == 1) {
@@ -38,16 +38,16 @@ void func_8013FA24(Zako *obj) {
         case 1:
             if (!(obj->flags.w & 1)) {
                 obj->flags.w |= 1;
-                func_80056E70(obj, 2, 6);
+                Zako_SetStateAnim_80056E70(obj, 2, 6);
             } else {
                 obj->flags.w &= ~1;
-                func_80056E70(obj, 2, 4);
+                Zako_SetStateAnim_80056E70(obj, 2, 4);
             }
             break;
         case 3:
             t = D_800AE9D2 * 5 + 1;
             D_800AE9D2 = t;
-            func_80056E70(obj, 2, (s32)(((t >> 8) * 5U) >> 7) < 5 ? 1 : 3);
+            Zako_SetStateAnim_80056E70(obj, 2, (s32)(((t >> 8) * 5U) >> 7) < 5 ? 1 : 3);
             break;
         }
     }

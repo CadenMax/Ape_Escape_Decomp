@@ -16,9 +16,9 @@ typedef struct Point {
 
 extern Player D_800EC2A0_player;
 
-extern void func_80058658(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void func_80058154(Zako *, s16);
-extern s32 func_800585F0(Zako *, s32, s32, s32);
+extern s32 Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 func_80140FD4(Zako *);
@@ -51,7 +51,7 @@ void func_801412FC(Zako *arg0) {
         arg0->flags.w &= ~0x1000;
         arg0->flags.w &= ~0x3000000;
         arg0->flags.w |= 0x2000000;
-        func_80058658(arg0, 0);
+        Zako_WarpToPathPoint_80058658(arg0, 0);
         arg0->anim = 0;
         arg0->posY = arg0->homeY - 0x1A4;
         arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
@@ -63,7 +63,7 @@ void func_801412FC(Zako *arg0) {
         if (arg0->countdown != 0) {
             arg0->countdown--;
         }
-        if (func_800585F0(arg0, 0x28, 1, 0) != 0 && arg0->countdown == 0) {
+        if (Zako_FollowPath_800585F0(arg0, 0x28, 1, 0) != 0 && arg0->countdown == 0) {
             goto start;
         }
         if (arg0->turnLeft == 0) {
@@ -119,7 +119,7 @@ void func_801412FC(Zako *arg0) {
         if ((arg0->contact >> 28) == 6) {
             arg0->state = 1;
             Obj_Countdown_800558AC(arg0, 0x2D);
-        } else if (func_800585F0(arg0, 0x28, 1, 0) != 0) {
+        } else if (Zako_FollowPath_800585F0(arg0, 0x28, 1, 0) != 0) {
         start:
             arg0->state = 2;
             Obj_Countdown_800558AC(arg0, 0x28);

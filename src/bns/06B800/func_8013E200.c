@@ -3,22 +3,22 @@
 
 extern u16 D_800AE9D0;
 
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_8013DA9C(Zako *);
 extern void func_80058154(Zako *, s32);
-extern void func_80057524(Zako *, s32, s32, s32, s32);
+extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_800553EC(Zako *, s32);
+extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
-extern s16 func_80056C78(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern s32 func_8008850C(s32, s32, void *);
-extern void func_80058240(Zako *, s32, s32, s32, s32, s32, s32);
-extern void func_800585F0(Zako *, s32, s32, s32);
-extern s16 func_8005848C(Zako *, void *, s32, s32);
+extern void Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
+extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
+extern s16 Zako_IsNearPathPoint_8005848C(Zako *, void *, s32, s32);
 extern void func_8013E11C(Zako *);
 extern void func_8013E02C(Zako *, s32, s32, s32);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013E19C(Zako *);
 
@@ -38,8 +38,8 @@ void func_8013E200(Zako *arg0) {
         arg0->unk4A = -0x7EFD;
         arg0->pathIdx = 1;
         arg0->flags.w = arg0->flags.w & ~0x40;
-        func_80058658(arg0, 0);
-        func_8005868C(arg0, 1);
+        Zako_WarpToPathPoint_80058658(arg0, 0);
+        Zako_FacePathPoint_8005868C(arg0, 1);
         arg0->size = 8;
         arg0->velY = 0;
         arg0->unk8F = 0;
@@ -63,9 +63,9 @@ void func_8013E200(Zako *arg0) {
     }
     arg0->unkA0 = 0x12C - (var_v0 >> 10);
     if ((arg0->unkDD == 0) && (arg0->animFrame == 0)) {
-        func_80057524(arg0, 6, 0, 0, 0);
+        Zako_SpawnEffect_80057524(arg0, 6, 0, 0, 0);
         Obj_PlaySE_80055424(arg0, 0xAF);
-        func_800553EC(arg0, 0);
+        Zako_ShakeCamera_800553EC(arg0, 0);
     }
     temp_s0 = arg0->state;
     switch (temp_s0) {
@@ -73,7 +73,7 @@ void func_8013E200(Zako *arg0) {
         var_s3 = 0;
         arg0->velY = arg0->velY + 7;
         Obj_ApplyVelocity_80055510(arg0);
-        temp_v0 = func_80056C78(arg0, 0, 0, 0);
+        temp_v0 = Zako_GetGroundY_80056C78(arg0, 0, 0, 0);
         if (temp_v0 < arg0->posY) {
             arg0->posY = temp_v0;
             temp_s2 = arg0->unkDD;
@@ -88,9 +88,9 @@ void func_8013E200(Zako *arg0) {
                 arg0->animFrame = arg0->animTable[0];
                 break;
             case 1:
-                func_80057524(arg0, 6, 0, 0, 0);
+                Zako_SpawnEffect_80057524(arg0, 6, 0, 0, 0);
                 Obj_PlaySE_80055424(arg0, 0xAF);
-                func_800553EC(arg0, 0);
+                Zako_ShakeCamera_800553EC(arg0, 0);
                 if (arg0->unk8F == 5) {
                     arg0->velZ = 0;
                     arg0->velY = 0;
@@ -106,11 +106,11 @@ void func_8013E200(Zako *arg0) {
                 break;
             }
         }
-        func_80058240(arg0, 0xC8, arg0->rootTrans[0], arg0->rootTrans[1], arg0->rootTrans[2], var_s3 | 1, 0x201);
+        Zako_AddHitSphereNear_80058240(arg0, 0xC8, arg0->rootTrans[0], arg0->rootTrans[1], arg0->rootTrans[2], var_s3 | 1, 0x201);
         break;
     case 2:
-        func_800585F0(arg0, 0x31, 0, 1);
-        if (func_8005848C(arg0, &arg0->posX, 0xC8, (u8)(arg0->pathLen - 1)) != 0) {
+        Zako_FollowPath_800585F0(arg0, 0x31, 0, 1);
+        if (Zako_IsNearPathPoint_8005848C(arg0, &arg0->posX, 0xC8, (u8)(arg0->pathLen - 1)) != 0) {
             func_8013E11C(arg0);
         } else {
             if (arg0->unkDD == 0) {
@@ -118,7 +118,7 @@ void func_8013E200(Zako *arg0) {
             }
             Obj_ApplyVelocity_80055510(arg0);
         }
-        if (func_8005830C(arg0, 0) == 6) {
+        if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
             Obj_Countdown_800558AC(arg0, 0xA);
         }
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {

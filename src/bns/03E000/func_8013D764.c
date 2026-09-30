@@ -16,7 +16,7 @@ typedef struct Unk90 {
     /* 0x0C */ u16 unkC;
 } Unk90;
 
-extern s32 func_80055738(Zako *, s32, s32, s32, s32);
+extern s32 Zako_MoveToPoint_80055738(Zako *, s32, s32, s32, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 extern void func_8013D738(Zako *);
 
@@ -26,7 +26,7 @@ void func_8013D764(Zako *arg0) {
     AnimFrame *anim;
 
     temp = (Unk90 *)arg0->path;
-    if (func_80055738(arg0, temp->unk0, temp->unk2, temp->unk4, 0xC) != 0) {
+    if (Zako_MoveToPoint_80055738(arg0, temp->unk0, temp->unk2, temp->unk4, 0xC) != 0) {
         temp = (Unk90 *)arg0->path;
         Obj_TurnToward_8005687C(arg0, (s16)(temp->unk8 - arg0->posX), (s16)(temp->unkC - arg0->posZ), 0, arg0->turnSpeed);
         arg0->state = 5;

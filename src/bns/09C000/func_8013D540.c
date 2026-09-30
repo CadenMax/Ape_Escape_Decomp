@@ -11,8 +11,8 @@ typedef struct Unk8013D540 {
     s16 unkA4;
 } Unk8013D540;
 
-extern s32 func_8005656C(Unk8013D540 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Unk8013D540 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 s32 func_8013D540(Unk8013D540 *arg0) {
-    return func_8005656C(arg0, arg0->unk9A, arg0->unk28, arg0->unk9E, arg0->unkA4) == 0;
+    return Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->unk9A, arg0->unk28, arg0->unk9E, arg0->unkA4) == 0;
 }

@@ -9,19 +9,19 @@ typedef struct AnimEntry {
 
 extern Player D_800EC2A0_player;
 
-extern void func_80055F3C(Zako *, s32);
+extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern s32 func_8013F384(Zako *);
-extern void func_80055E8C(Zako *, s32);
-extern void func_80055BBC(Zako *, s32);
+extern void Zako_OrbitHome_80055E8C(Zako *, s32);
+extern void Zako_ReturnToHomeY_80055BBC(Zako *, s32);
 extern void func_8013F17C(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern s32 func_800567D8(Zako *, s32, s32, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern void func_8013F12C(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013F260(Zako *);
-extern s16 func_80056C78(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void func_8013F0A0(Zako *);
 extern void func_8013F19C(Zako *);
 extern void func_80054240(Zako *);
@@ -45,7 +45,7 @@ void func_8013F408(Zako *actor) {
         actor->anim = 0;
         actor->flags.w &= ~0x1000;
         actor->animFrame = ((AnimEntry *)actor->animTable)->unk0;
-        func_80055F3C(actor, 8);
+        Zako_InitOrbit_80055F3C(actor, 8);
         actor->flags.w |= 8;
     }
     func_80058154(actor, actor->unk44);
@@ -53,11 +53,11 @@ void func_8013F408(Zako *actor) {
         state = actor->state;
         switch (state) {
         case 1:
-            func_80055E8C(actor, 8);
-            func_80055BBC(actor, 8);
+            Zako_OrbitHome_80055E8C(actor, 8);
+            Zako_ReturnToHomeY_80055BBC(actor, 8);
             func_8013F17C(actor);
             if (Obj_Countdown_800558AC(actor, -1) == 0) {
-                if (func_800567D8(actor, 0x168, -0x1000, 0x400) != 0) {
+                if (Zako_SeesPlayer_800567D8(actor, 0x168, -0x1000, 0x400) != 0) {
                     func_8013F12C(actor);
                 }
             }
@@ -83,7 +83,7 @@ void func_8013F408(Zako *actor) {
                 }
             }
             func_8013F260(actor);
-            if (func_80056C78(actor, 0, 0, 0) < actor->posY) {
+            if (Zako_GetGroundY_80056C78(actor, 0, 0, 0) < actor->posY) {
                 func_8013F0A0(actor);
             } else {
                 idx = actor->anim;

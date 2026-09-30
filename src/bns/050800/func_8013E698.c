@@ -3,7 +3,7 @@
 
 extern void Obj_Countdown_800558AC(Zako *, int);
 extern void func_8013E0E0(Zako *);
-extern void func_80051E54(Zako *);
+extern void Zako_DisableCollision_80051E54(Zako *);
 
 void func_8013E698(Zako *actor)
 {
@@ -22,5 +22,5 @@ void func_8013E698(Zako *actor)
     actor->animFrame = actor->animTable[2];
     Obj_Countdown_800558AC(actor, (short)(x % 60) + 60);
     func_8013E0E0(actor);
-    func_80051E54(actor);
+    Zako_DisableCollision_80051E54(actor);
 }

@@ -2,9 +2,9 @@
 #include "zako.h"
 
 extern s32 func_80057160(Zako *, s32, s32);
-extern void func_80051E54(Zako *);
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_DisableCollision_80051E54(Zako *);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_8013D13C(void);
 extern s32 D_80145D20;
 extern s32 D_80145D24;
@@ -29,8 +29,8 @@ void func_8013E930(Zako *arg0) {
     arg0->pathIdx = 1;
     arg0->flags.w &= ~0x40;
     if (arg0->pathLen != 0) {
-        func_80058658(arg0, 0);
-        func_8005868C(arg0, 1);
+        Zako_WarpToPathPoint_80058658(arg0, 0);
+        Zako_FacePathPoint_8005868C(arg0, 1);
     }
     func_8013D13C();
     arg0->unkDE = 0;

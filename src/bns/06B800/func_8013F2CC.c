@@ -5,7 +5,7 @@ typedef struct Anim {
 } Anim;
 extern s32 D_80143898,D_8014389C;
 extern u16 D_800AE9D0;
-extern void func_8013F1D0(Zako*),func_8005698C(Zako*),Obj_PlaySE_80055424(Zako*,s32),func_8013F010(Zako*),func_80052058(Zako*,s32),func_800570F4(Zako*,s32),func_8013EB6C(Zako*),func_80051EB8(Zako*,s32),func_8005B8A0(s32,s32,s32),func_8013ECF8(Zako*),func_8013F138(Zako*);
+extern void func_8013F1D0(Zako*),Zako_TurnToPlayer_8005698C(Zako*),Obj_PlaySE_80055424(Zako*,s32),func_8013F010(Zako*),Zako_LoadModel_80052058(Zako*,s32),Zako_ClampAnimFrame_800570F4(Zako*,s32),func_8013EB6C(Zako*),Zako_Kill_80051EB8(Zako*,s32),func_8005B8A0(s32,s32,s32),func_8013ECF8(Zako*),func_8013F138(Zako*);
 extern s32 func_8013EE1C(Zako*),Obj_Countdown_800558AC(Zako*,s32),Player_WithinXZ_80057114(s32,s32,s32);
 void func_8013F2CC(Zako *a) {
     if(!((a->flags.w>>3)&1)) {
@@ -14,7 +14,7 @@ void func_8013F2CC(Zako *a) {
     }
     switch(a->state) {
     case 1:
-        func_8005698C(a);
+        Zako_TurnToPlayer_8005698C(a);
         if(!func_8013EE1C(a) && !Obj_Countdown_800558AC(a,-1) && Player_WithinXZ_80057114(a->homeX,a->homeZ,0x400)) a->state=2;
         break;
     case 2:
@@ -86,7 +86,7 @@ void func_8013F2CC(Zako *a) {
     case 8:
         a->hitFlash=1;
         if((u32)a->animFrame>=(u32)((Anim *)a->animTable)[a->anim].end) {
-            func_80052058(a,0xA6);
+            Zako_LoadModel_80052058(a,0xA6);
             a->state=9;
             Obj_PlaySE_80055424(a,0x3B);
             Obj_Countdown_800558AC(a,40);
@@ -94,7 +94,7 @@ void func_8013F2CC(Zako *a) {
         }
         break;
     case 9:
-        func_800570F4(a,((Anim *)a->animTable)[a->anim].end);
+        Zako_ClampAnimFrame_800570F4(a,((Anim *)a->animTable)[a->anim].end);
         if(a->countdown>20) func_8013EB6C(a);
         if(!Obj_Countdown_800558AC(a,-1)) {
             a->state=10;
@@ -102,11 +102,11 @@ void func_8013F2CC(Zako *a) {
         }
         break;
     case 10:
-        func_800570F4(a,((Anim *)a->animTable)[a->anim].end);
+        Zako_ClampAnimFrame_800570F4(a,((Anim *)a->animTable)[a->anim].end);
         a->velY-=2;
         a->posY+=a->velY;
         if(a->posY<a->homeY-3120) {
-            func_80051EB8(a,1);
+            Zako_Kill_80051EB8(a,1);
             func_8005B8A0(12,2,0);
         }
         break;

@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_8013F904(void);
 extern void func_8013F8A4(Zako *);
 
@@ -21,8 +21,8 @@ void func_80140214(Zako *arg0) {
     arg0->flags.w &= ~0x40;
     arg0->pathIdx = 1;
     if (arg0->pathLen != 0) {
-        func_80058658(arg0, 0);
-        func_8005868C(arg0, 1);
+        Zako_WarpToPathPoint_80058658(arg0, 0);
+        Zako_FacePathPoint_8005868C(arg0, 1);
     }
     func_8013F904();
     arg0->state = 1;

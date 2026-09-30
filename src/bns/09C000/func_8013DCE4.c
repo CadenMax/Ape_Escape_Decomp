@@ -6,11 +6,11 @@ typedef struct AnimFrame {
     u16 unk2;
 } AnimFrame;
 
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_80058154(Zako *, s32);
-extern void func_80056BE4(s32, s32 *, s32);
-extern void func_80056E70(Zako *, s32, s32);
+extern void Zako_SpawnType_80056BE4(s32, s32 *, s32);
+extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void func_8013DCE4(Zako *arg0) {
@@ -22,8 +22,8 @@ void func_8013DCE4(Zako *arg0) {
         arg0->unk4A = -0x3EFF;
         arg0->unkA0 = 0;
         if (arg0->pathLen != 0) {
-            func_80058658(arg0, 0);
-            func_8005868C(arg0, 1);
+            Zako_WarpToPathPoint_80058658(arg0, 0);
+            Zako_FacePathPoint_8005868C(arg0, 1);
         }
         arg0->anim = 2;
         arg0->animFrame = ((AnimFrame *)arg0->animTable)[2].unk0;
@@ -37,14 +37,14 @@ void func_8013DCE4(Zako *arg0) {
             sp10[0] = arg0->posX + ((arg0->dir.vx * 25) >> 9);
             sp10[1] = arg0->posY - 0x190;
             sp10[2] = arg0->posZ + ((arg0->dir.vz * 25) >> 9);
-            func_80056BE4(0x6F, sp10, arg0->slot);
+            Zako_SpawnType_80056BE4(0x6F, sp10, arg0->slot);
         }
-        func_80056E70(arg0, 2, 4);
+        Zako_SetStateAnim_80056E70(arg0, 2, 4);
         Obj_PlaySE_80055424(arg0, 0x77);
         break;
     case 3:
         if (arg0->state != 1) {
-            func_80056E70(arg0, 2, 3);
+            Zako_SetStateAnim_80056E70(arg0, 2, 3);
         }
         break;
     }

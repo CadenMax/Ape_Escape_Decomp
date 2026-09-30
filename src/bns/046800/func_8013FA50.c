@@ -10,7 +10,7 @@ typedef struct Unk800721D0 {
 } Unk800721D0;
 
 extern Unk800721D0 *func_800721D0(s32);
-extern void func_800525C0(Zako *, Unk800721D0 *);
+extern void Zako_TakeDamage_800525C0(Zako *, Unk800721D0 *);
 extern void func_800573C0(Zako *, s16, s16, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013F984(Zako *);
@@ -23,7 +23,7 @@ s32 func_8013FA50(Zako *arg0) {
         return 0;
     }
     temp_v0 = func_800721D0((u16)arg0->contact & 0xFFF);
-    func_800525C0(arg0, temp_v0);
+    Zako_TakeDamage_800525C0(arg0, temp_v0);
     func_800573C0(arg0, (s16) (temp_v0->unk0 - arg0->posX), (s16) (arg0->posY - temp_v0->unk4), (s16) (temp_v0->unk8 - arg0->posZ));
     Obj_PlaySE_80055424(arg0, 0x60);
     if (arg0->life != 0) {

@@ -3,8 +3,8 @@
 
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void func_80070310(SVECTOR *, void *);
-extern void func_8005218C(Zako *);
-extern void func_80051EB8(Zako *, int);
+extern void Zako_DropItems_8005218C(Zako *);
+extern void Zako_Kill_80051EB8(Zako *, int);
 extern u8 D_80141248[];
 
 void func_8013D868(Zako *arg0) {
@@ -15,6 +15,6 @@ void func_8013D868(Zako *arg0) {
     sp10.vy = arg0->posY;
     sp10.vz = arg0->posZ;
     func_80070310(&sp10, D_80141248);
-    func_8005218C(arg0);
-    func_80051EB8(arg0, 1);
+    Zako_DropItems_8005218C(arg0);
+    Zako_Kill_80051EB8(arg0, 1);
 }

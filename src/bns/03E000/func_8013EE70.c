@@ -4,7 +4,7 @@
 
 extern Player D_800EC2A0_player;
 extern s32 func_80046638(s32, s32, s32, s32);
-extern void func_80056258(Zako *, s16, s16, s16, s16);
+extern void Zako_OrbitPoint_80056258(Zako *, s16, s16, s16, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern int abs(int);
 
@@ -18,7 +18,7 @@ void func_8013EE70(Zako *actor) {
     dist = func_80046638(D_800EC2A0_player.posX - temp_a3, 0, D_800EC2A0_player.posZ - actor->homeZ, temp_a3);
     range = actor->unkA6;
     var = (dist > range + 0x600) ? 8 : ((dist < range) ? 0x20 : (((0x600 - dist) / 64) + 8));
-    func_80056258(actor, actor->homeX, actor->homeZ, actor->unkA6, var);
+    Zako_OrbitPoint_80056258(actor, actor->homeX, actor->homeZ, actor->unkA6, var);
     if (abs(actor->unkAA - actor->rotX) > 0x800) {
         Obj_PlaySE_80055424(actor, 0x2B);
     }

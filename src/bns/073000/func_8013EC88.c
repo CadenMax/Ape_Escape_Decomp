@@ -6,7 +6,7 @@ typedef struct Unk88 {
     u16 unk2;
 } Unk88;
 
-extern void func_80058240(Zako *, s32, s32, s32, s32, s32, s32);
+extern void Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void func_8013EC88(Zako *arg0) {
@@ -34,10 +34,10 @@ void func_8013EC88(Zako *arg0) {
     sp28.vy = b->vy;
     sp28.vz = (arg0->posZ + b->vz) / 2;
 
-    func_80058240(arg0, 0xC8, a->vx, a->vy, a->vz, 1, 0x203);
-    func_80058240(arg0, 0xC8, b->vx, b->vy, b->vz, 1, 0x203);
-    func_80058240(arg0, 0xC8, sp20.vx, sp20.vy, sp20.vz, 1, 0x203);
-    func_80058240(arg0, 0xC8, sp28.vx, sp28.vy, sp28.vz, 1, 0x203);
+    Zako_AddHitSphereNear_80058240(arg0, 0xC8, a->vx, a->vy, a->vz, 1, 0x203);
+    Zako_AddHitSphereNear_80058240(arg0, 0xC8, b->vx, b->vy, b->vz, 1, 0x203);
+    Zako_AddHitSphereNear_80058240(arg0, 0xC8, sp20.vx, sp20.vy, sp20.vz, 1, 0x203);
+    Zako_AddHitSphereNear_80058240(arg0, 0xC8, sp28.vx, sp28.vy, sp28.vz, 1, 0x203);
 
     if (arg0->animFrame == ((((Unk88 *)arg0->animTable)[arg0->anim].unk0 + ((Unk88 *)arg0->animTable)[arg0->anim].unk2) >> 1)) {
         Obj_PlaySE_80055424(arg0, 0x14);

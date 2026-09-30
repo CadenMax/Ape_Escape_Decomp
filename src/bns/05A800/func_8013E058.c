@@ -2,10 +2,10 @@
 #include "zako.h"
 
 extern s32 func_800721D0(s32);
-extern void func_80051E54(Zako *);
-extern s32 func_800525C0(Zako *, s32);
-extern void func_8005242C(Zako *, s32);
-extern void func_80052884(Zako *);
+extern void Zako_DisableCollision_80051E54(Zako *);
+extern s32 Zako_TakeDamage_800525C0(Zako *, s32);
+extern void Zako_ApplyKnockback_8005242C(Zako *, s32);
+extern void Zako_PlayHitFX_80052884(Zako *);
 extern void func_8013DF60(Zako *);
 
 s32 func_8013E058(Zako *arg0) {
@@ -16,10 +16,10 @@ s32 func_8013E058(Zako *arg0) {
     }
     if ((arg0->contact >> 28) == 0xB) {
         t = func_800721D0((u16)arg0->contact & 0xFFF);
-        func_80051E54(arg0);
-        if (func_800525C0(arg0, t) != 0) {
-            func_8005242C(arg0, t);
-            func_80052884(arg0);
+        Zako_DisableCollision_80051E54(arg0);
+        if (Zako_TakeDamage_800525C0(arg0, t) != 0) {
+            Zako_ApplyKnockback_8005242C(arg0, t);
+            Zako_PlayHitFX_80052884(arg0);
             arg0->anim = 2;
             arg0->animFrame = arg0->animTable[4];
             arg0->contact = 0;

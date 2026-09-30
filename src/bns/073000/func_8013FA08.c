@@ -9,14 +9,14 @@ typedef struct SubB {
     /* 0x08 */ u16 unk8;
 } SubB;
 
-extern void func_80052058(Zako *, int);
-extern void func_80052154(Zako *, int);
+extern void Zako_LoadModel_80052058(Zako *, int);
+extern void Zako_SetAnimSet_80052154(Zako *, int);
 
 void func_8013FA08(Zako *arg0) {
     int temp;
 
-    func_80052058(arg0, 0x69);
-    func_80052154(arg0, 0x69);
+    Zako_LoadModel_80052058(arg0, 0x69);
+    Zako_SetAnimSet_80052154(arg0, 0x69);
     temp = arg0->type;
     arg0->turnSpeed = 0x5B;
     arg0->unkCD = 2;

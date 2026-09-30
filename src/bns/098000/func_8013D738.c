@@ -12,11 +12,11 @@ extern void func_8013D684(void);
 extern void func_80058154(Zako *, s16);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8013D4D8(Zako *);
-extern void func_80056258(Zako *, s16, s16, s16, s32);
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
+extern void Zako_OrbitPoint_80056258(Zako *, s16, s16, s16, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013D374(Zako *);
-extern void func_800570F4(Zako *, s32);
+extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void func_8013D43C(Zako *);
 extern void func_8013D538(Zako *);
 extern void func_8013D62C(Zako *);
@@ -36,8 +36,8 @@ void func_8013D738(Zako *arg0) {
     switch (arg0->state) {
     case 1:
         func_8013D4D8(arg0);
-        func_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6, 6);
-        if (func_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x400) != 0) {
+        Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6, 6);
+        if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x400) != 0) {
             return;
         }
         if ((((D_800EC2C8 - arg0->posY) < 0) ? (arg0->posY - D_800EC2C8) : (D_800EC2C8 - arg0->posY)) < 0x200) {
@@ -50,7 +50,7 @@ void func_8013D738(Zako *arg0) {
         }
         break;
     case 2:
-        func_800570F4(arg0, ((Unk8013D88 *)arg0->animTable)[arg0->anim].unk02);
+        Zako_ClampAnimFrame_800570F4(arg0, ((Unk8013D88 *)arg0->animTable)[arg0->anim].unk02);
         if (arg0->countdown != 0) {
             arg0->countdown = arg0->countdown - 1;
         } else {

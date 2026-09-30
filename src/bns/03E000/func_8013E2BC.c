@@ -23,7 +23,7 @@ extern void func_80058154(Zako *, s32);
 extern void func_8013E020(Zako *);
 extern void func_8013DF40(Zako *);
 extern void func_8013E1A0(Zako *);
-extern void func_800570F4(Zako *, s32);
+extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 
 void func_8013E2BC(Zako *obj) {
     Zako *o = &D_800E6A20_zako[obj->unkCA];
@@ -82,7 +82,7 @@ void func_8013E2BC(Zako *obj) {
         }
         break;
     case 4:
-        func_800570F4(obj, ((Entry *)obj->animTable)[obj->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(obj, ((Entry *)obj->animTable)[obj->anim].unk2);
         func_8013E22C(obj, o);
         func_8013DF40(obj);
         if (D_801413F0.unk0 != 1) {

@@ -13,10 +13,10 @@ extern s32 D_80141158;
 extern s32 D_8014115C;
 extern UnkStruct D_80141168;
 
-extern void func_80056D00(Zako *, s16);
+extern void Zako_PlaceRandomAroundHome_80056D00(Zako *, s16);
 extern void func_8013DE98(Zako *);
 extern void Collision_Set_80071EA4(s32, UnkStruct *, Zako *);
-extern void func_80056BE4(s32, void *, s32);
+extern void Zako_SpawnType_80056BE4(s32, void *, s32);
 
 void func_8013E320(Zako *arg0) {
     arg0->unkA0 = 0x12C;
@@ -28,7 +28,7 @@ void func_8013E320(Zako *arg0) {
     D_80141158 = 0;
     arg0->unk48 = 0;
     arg0->flags.w = (arg0->flags.w & ~0x1000) | 0x200;
-    func_80056D00(arg0, arg0->unkA6);
+    Zako_PlaceRandomAroundHome_80056D00(arg0, arg0->unkA6);
     D_8014115C = 0x3E8;
     arg0->unkA8 = 0;
     D_80141168.unk20 = 0xA0;
@@ -39,5 +39,5 @@ void func_8013E320(Zako *arg0) {
     Collision_Set_80071EA4(5, &D_80141168, arg0);
     arg0->anim = 0;
     arg0->animFrame = *arg0->animTable;
-    func_80056BE4(0x30, &arg0->posX, arg0->slot);
+    Zako_SpawnType_80056BE4(0x30, &arg0->posX, arg0->slot);
 }

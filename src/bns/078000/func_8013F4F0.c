@@ -8,7 +8,7 @@ typedef struct Vec3u {
 } Vec3u;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80058240(Zako *, s16, s32, s32, s32, s32, s32);
+extern void Zako_AddHitSphereNear_80058240(Zako *, s16, s32, s32, s32, s32, s32);
 
 s32 func_8013F4F0(Zako *arg0, s32 arg1, s32 arg2) {
     Vec3u sp20;
@@ -19,6 +19,6 @@ s32 func_8013F4F0(Zako *arg0, s32 arg1, s32 arg2) {
     sp20.x = arg0->rootTrans[0];
     sp20.y = arg0->rootTrans[1];
     sp20.z = arg0->rootTrans[2];
-    func_80058240(arg0, (s16) ((arg2 * 0x118) / arg1), (s16) sp20.x, (s16) sp20.y, (s16) sp20.z, arg0->unk48, arg0->unk4A);
+    Zako_AddHitSphereNear_80058240(arg0, (s16) ((arg2 * 0x118) / arg1), (s16) sp20.x, (s16) sp20.y, (s16) sp20.z, arg0->unk48, arg0->unk4A);
     return arg2 == arg1;
 }

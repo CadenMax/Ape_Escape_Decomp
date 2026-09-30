@@ -4,6 +4,7 @@
 extern s8 D_800E7870[];
 extern Zako D_800E6A20_zako[];
 
+// sets unkCF of the slot spawned from spawn entry arg0 (via D_800E7870)
 void func_80052CC0(s16 arg0, s8 arg1) {
     s32 idx;
 

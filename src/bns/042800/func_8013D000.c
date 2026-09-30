@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void func_8006D5C8(SVECTOR *);
-extern s32 func_80058240(Zako *, s32, s32, s32, s32, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 
 void func_8013D000(Zako *arg0) {
     SVECTOR sp20;
@@ -18,7 +18,7 @@ void func_8013D000(Zako *arg0) {
         sp20.vy = arg0->unkBE;
         sp20.vz = arg0->unkC0;
         func_8006D5C8(&sp20);
-        arg0->hit[0] = func_80058240(arg0, 0x50, sp20.vx, sp20.vy, sp20.vz, arg0->unk48, arg0->unk4A);
+        arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x50, sp20.vx, sp20.vy, sp20.vz, arg0->unk48, arg0->unk4A);
         if (arg0->unk8F >= 0x33) {
             arg0->unk8F = 0;
         }

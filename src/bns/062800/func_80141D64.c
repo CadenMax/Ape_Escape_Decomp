@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern s32 D_800EC2C8;
-extern s16 func_80056C78(void *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(void *, s32, s32, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 
 s32 func_80141D64(Zako *arg0) {
@@ -10,7 +10,7 @@ s32 func_80141D64(Zako *arg0) {
     s32 lim;
     s16 temp;
 
-    temp = func_80056C78(arg0, 0, 0, 0);
+    temp = Zako_GetGroundY_80056C78(arg0, 0, 0, 0);
     lim = D_800EC2C8;
     var_a0 = 0;
     if ((temp >= lim) && (arg0->posY < lim)) {

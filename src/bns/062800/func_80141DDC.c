@@ -3,8 +3,8 @@
 
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_80055544(Zako *, s16 *, s32, s32);
-extern void func_80056364(Zako *, s32);
+extern void Zako_SetMoveDir_80055544(Zako *, s16 *, s32, s32);
+extern void Zako_WalkOnGround_80056364(Zako *, s32);
 
 void func_80141DDC(Zako *arg0) {
     s16 angle;
@@ -14,6 +14,6 @@ void func_80141DDC(Zako *arg0) {
     arg0->velX = arg0->homeX + ((func_8002FC40(angle) * arg0->unkA6) >> 12) - arg0->posX;
     arg0->velZ = arg0->homeZ + ((func_8002FB70(arg0->unkAA) * arg0->unkA6) >> 12) - arg0->posZ;
     arg0->velY = arg0->homeY - arg0->posY;
-    func_80055544(arg0, &arg0->velX, 0x3C, 0);
-    func_80056364(arg0, 0x40);
+    Zako_SetMoveDir_80055544(arg0, &arg0->velX, 0x3C, 0);
+    Zako_WalkOnGround_80056364(arg0, 0x40);
 }

@@ -4,8 +4,8 @@
 extern s32 D_800EC2C8;
 extern s32 D_80144850;
 
-extern s32 func_80056694(Zako *, s32, s32);
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
+extern s32 Zako_SeesPlayerFromHome_80056694(Zako *, s32, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 
 s32 func_80141840(Zako *arg0, s32 arg1) {
     u32 var_s0;
@@ -16,13 +16,13 @@ s32 func_80141840(Zako *arg0, s32 arg1) {
     temp_s2 = temp_s1;
     if (arg1 != 0) {
         var_s0 = 0;
-        if (func_80056694(arg0, 0x5A, 0xB50) != 0) {
+        if (Zako_SeesPlayerFromHome_80056694(arg0, 0x5A, 0xB50) != 0) {
             var_s0 = var_s0 < temp_s1;
         }
         return var_s0;
     }
     var_s0 = 0;
-    if (func_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->unkA6) == 0) {
+    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->unkA6) == 0) {
         var_s0 = var_s0 < temp_s2;
     }
     return var_s0;

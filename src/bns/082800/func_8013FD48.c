@@ -16,7 +16,7 @@ typedef struct Unk80144640 {
 extern Unk80144640 D_80144640[4];
 
 extern void func_8013FB40(void);
-extern void func_800575A8(void (*arg0)(void));
+extern void Zako_AddFrameHook_800575A8(void (*arg0)(void));
 
 void func_8013FD48(void) {
     s32 i;
@@ -24,5 +24,5 @@ void func_8013FD48(void) {
     for (i = 3; i >= 0; i--) {
         D_80144640[i].unkC = 0;
     }
-    func_800575A8(func_8013FB40);
+    Zako_AddFrameHook_800575A8(func_8013FB40);
 }

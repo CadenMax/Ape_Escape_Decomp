@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_80052600(Zako *);
-extern void func_80052884(Zako *);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitFX_80052884(Zako *);
 
 s32 func_8013E0CC(Zako *arg0) {
     s32 ret;
@@ -14,8 +14,8 @@ s32 func_8013E0CC(Zako *arg0) {
         arg0->prevAnim = arg0->anim;
         arg0->anim = arg0->unkCD;
         arg0->animFrame = arg0->animTable[arg0->anim * 2];
-        func_80052600(arg0);
-        func_80052884(arg0);
+        Zako_TakeHit_80052600(arg0);
+        Zako_PlayHitFX_80052884(arg0);
         ret = 1;
     }
     return ret;

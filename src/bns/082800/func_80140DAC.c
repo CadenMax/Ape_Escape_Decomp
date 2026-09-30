@@ -18,8 +18,8 @@ typedef struct AnimEntry {
 } AnimEntry;
 
 extern EntityB *func_800721D0(int);
-extern void func_80052600(Zako *);
-extern void func_80052884(Zako *);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitFX_80052884(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void func_8005746C(Zako *, s16, s16, s16);
 
@@ -32,8 +32,8 @@ void func_80140DAC(Zako *arg0) {
             arg0->prevAnim = arg0->anim;
             arg0->anim = arg0->unkCD;
             arg0->animFrame = ((AnimEntry *)arg0->animTable)[arg0->anim].unk00;
-            func_80052600(arg0);
-            func_80052884(arg0);
+            Zako_TakeHit_80052600(arg0);
+            Zako_PlayHitFX_80052884(arg0);
             return;
         }
         Obj_PlaySE_80055424(arg0, 0x67);

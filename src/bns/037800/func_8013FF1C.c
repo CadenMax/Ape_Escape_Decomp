@@ -6,7 +6,7 @@ extern Player D_800EC2A0_player;
 
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 
 void func_8013FF1C(Zako *arg0) {
     s32 temp;
@@ -38,6 +38,6 @@ clear:
             arg0->animFrame = arg0->animTable[6];
         }
         arg0->turnSpeed = 0x16;
-        func_80052058(arg0, 0x52);
+        Zako_LoadModel_80052058(arg0, 0x52);
     }
 }

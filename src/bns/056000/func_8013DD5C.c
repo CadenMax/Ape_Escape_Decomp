@@ -4,8 +4,8 @@
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_80057160(Zako *, s32, s32);
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 
 void func_8013DD5C(Zako *obj) {
     obj->turnSpeed = 0x16;
@@ -25,8 +25,8 @@ void func_8013DD5C(Zako *obj) {
     obj->dir.vx = func_8002FC40(0);
     obj->dir.vz = func_8002FB70(obj->heading);
     if (obj->pathLen != 0) {
-        func_80058658(obj, 0);
-        func_8005868C(obj, 1);
+        Zako_WarpToPathPoint_80058658(obj, 0);
+        Zako_FacePathPoint_8005868C(obj, 1);
     }
     obj->flags.w |= 0x2000;
     obj->unk74 = func_80057160(obj, 9, 0);

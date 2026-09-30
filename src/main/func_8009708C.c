@@ -17,7 +17,7 @@ extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_8005AE18(void);
 extern void func_8005B4A0(void);
 extern void Items_StoreCollected_800848BC(void);
-extern void func_800509EC(void);
+extern void Zako_SaveRoomKills_800509EC(void);
 
 s32 func_8009708C(s32 arg0) {
     s16 i;
@@ -33,7 +33,7 @@ s32 func_8009708C(s32 arg0) {
         return 0;
     }
     Items_StoreCollected_800848BC();
-    func_800509EC();
+    Zako_SaveRoomKills_800509EC();
     func_800334E8();
     idx = D_800EC410.room - Level_FirstRoom_8009772C(D_800EC410.level);
     for (i = 0; i < 8; i++) {

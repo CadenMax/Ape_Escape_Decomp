@@ -15,7 +15,7 @@ extern u8 D_800E7861;
 
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80051E54(Zako *);
+extern void Zako_DisableCollision_80051E54(Zako *);
 extern void func_8013E600(void);
 extern void func_8013E5BC(Zako *);
 
@@ -32,7 +32,7 @@ void func_8013E680(Zako *arg0) {
             arg0->state = 5;
             if (D_800E7861 == 0) {
                 Obj_Countdown_800558AC(arg0, 0x50);
-                func_80051E54(arg0);
+                Zako_DisableCollision_80051E54(arg0);
             } else {
                 Obj_Countdown_800558AC(arg0, 5);
                 arg0->unk8F = 0;

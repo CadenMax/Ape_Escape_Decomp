@@ -6,16 +6,16 @@ typedef struct UnkSub {
     u16 unk18;
 } UnkSub;
 
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern void func_8013E804(Zako *);
 extern void func_8013E2A4(Zako *, s32);
 
 void func_8013E99C(Zako *arg0) {
-    if (func_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x400) == 0) {
+    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x400) == 0) {
         func_8013E804(arg0);
         return;
     }
-    if (func_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x800) == 0) {
+    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x800) == 0) {
         arg0->state = 5;
         arg0->anim = 6;
         arg0->animFrame = ((UnkSub *)arg0->animTable)->unk18;

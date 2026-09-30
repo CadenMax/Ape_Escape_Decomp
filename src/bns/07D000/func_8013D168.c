@@ -24,12 +24,12 @@ typedef struct Thing {
     Blob8U unk60;
 } Thing;
 
-extern void func_80052058(Thing *, void *);
-extern void func_800520C8(Thing *, void *);
+extern void Zako_LoadModel_80052058(Thing *, void *);
+extern void Zako_LoadAnims_800520C8(Thing *, void *);
 
 void func_8013D168(Zako *src, Thing *dst, void *arg2) {
-    func_80052058(dst, arg2);
-    func_800520C8(dst, arg2);
+    Zako_LoadModel_80052058(dst, arg2);
+    Zako_LoadAnims_800520C8(dst, arg2);
     dst->unk5C = 0;
     dst->unk60.f.unk6 = 3;
     dst->unk60.blob = *(Blob8 *)&src->dir;

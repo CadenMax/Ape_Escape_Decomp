@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_80055544(Zako *, SVECTOR *, s32, s32);
+extern void Zako_SetMoveDir_80055544(Zako *, SVECTOR *, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 
 void func_80140150(Zako *self) {
@@ -23,7 +23,7 @@ void func_80140150(Zako *self) {
         self->posZ = target->vz;
         self->state = 1;
     } else {
-        func_80055544(self, &delta, 0x14, 0x800);
+        Zako_SetMoveDir_80055544(self, &delta, 0x14, 0x800);
         Obj_ApplyVelocity_80055510(self);
     }
 }

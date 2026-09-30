@@ -15,7 +15,7 @@ extern void func_8013F26C(Zako *);
 extern void func_8013F484(Zako *);
 extern void func_8013F100(Zako *);
 extern s32 func_8013F3A4(Zako *);
-extern s32 func_80055738(Zako *, s32, s32, s32, s32);
+extern s32 Zako_MoveToPoint_80055738(Zako *, s32, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void func_8013F5FC(Zako *);
 
@@ -91,7 +91,7 @@ void func_8013F694(Zako *obj) {
         break;
     case 7:
         func_8013F100(obj);
-        if (func_80055738(obj, -0xEC2, obj->homeY, 0x731, 0x2C) != 0) {
+        if (Zako_MoveToPoint_80055738(obj, -0xEC2, obj->homeY, 0x731, 0x2C) != 0) {
             obj->state = 8;
             obj->anim = 1;
             obj->animFrame = ((Entry *)obj->animTable)[1].unk0;

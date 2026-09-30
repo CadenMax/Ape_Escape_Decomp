@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern int Player_WithinXZ_80057114(int, int, int);
-extern void func_80058240(Zako *, int, int, int, int, int, int);
+extern void Zako_AddHitSphereNear_80058240(Zako *, int, int, int, int, int, int);
 
 void func_8013DE8C(Zako *actor)
 {
@@ -15,6 +15,6 @@ void func_8013DE8C(Zako *actor)
         actor->anim = 4;
         actor->animFrame = actor->animTable[8];
     }
-    func_80058240(actor, 100, (short)actor->posX, actor->rootTrans[1],
+    Zako_AddHitSphereNear_80058240(actor, 100, (short)actor->posX, actor->rootTrans[1],
                   (short)actor->posZ, 1, 0x202);
 }

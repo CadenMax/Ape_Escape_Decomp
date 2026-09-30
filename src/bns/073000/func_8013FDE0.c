@@ -3,7 +3,7 @@
 
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80057524(Zako *, s32, s32, s32, s32);
+extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 
 void func_8013FDE0(Zako *arg0) {
     s32 temp_s1;
@@ -17,7 +17,7 @@ void func_8013FDE0(Zako *arg0) {
             }
         }
         if (temp_s1 == 0x15) {
-            func_80057524(arg0, 5, 0, 0, 0);
+            Zako_SpawnEffect_80057524(arg0, 5, 0, 0, 0);
         }
     }
 }

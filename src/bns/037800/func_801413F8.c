@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_80057524(Zako *, s32, s32, s32, s32);
+extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 extern void func_801413AC(Zako *, s32);
 
 void func_801413F8(Zako *arg0) {
@@ -25,7 +25,7 @@ void func_801413F8(Zako *arg0) {
     if ((state != base + 0xA) && (state != base + 0x11)) {
         return;
     }
-    func_80057524(arg0, 4, temp_s4 + temp_s2, 0x64, temp_s3 + temp_s1);
-    func_80057524(arg0, 4, temp_s4 - temp_s2, 0x64, temp_s3 - temp_s1);
+    Zako_SpawnEffect_80057524(arg0, 4, temp_s4 + temp_s2, 0x64, temp_s3 + temp_s1);
+    Zako_SpawnEffect_80057524(arg0, 4, temp_s4 - temp_s2, 0x64, temp_s3 - temp_s1);
     func_801413AC(arg0, 0xBA);
 }

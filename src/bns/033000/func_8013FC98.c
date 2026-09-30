@@ -11,11 +11,11 @@ extern u8 D_80141058[];
 extern u8 D_80140F10[];
 extern u8 D_800B1FFC[];
 
-extern void func_80056D00(Zako *, s32);
+extern void Zako_PlaceRandomAroundHome_80056D00(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern s16 func_80056C78(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013FC44(Zako *, s32);
@@ -30,7 +30,7 @@ void func_8013FC98(Zako *arg0) {
         arg0->turnSpeed = 0x5B;
         arg0->unk48 = 0x201;
         arg0->unk4A = -0x7DFE;
-        func_80056D00(arg0, 100);
+        Zako_PlaceRandomAroundHome_80056D00(arg0, 100);
         arg0->velY = -0x78 - (s32)((((D_800AE9D2 = D_800AE9D2 * 5 + 1) >> 8) * 5U) >> 5);
         arg0->posY += 100;
         arg0->anim = 0;
@@ -43,7 +43,7 @@ void func_8013FC98(Zako *arg0) {
         v.vx = arg0->posX;
         v.vy = arg0->posY;
         v.vz = arg0->posZ;
-        func_80058240(arg0, 100, arg0->posX, arg0->posY, arg0->posZ, arg0->unk48, arg0->unk4A);
+        Zako_AddHitSphereNear_80058240(arg0, 100, arg0->posX, arg0->posY, arg0->posZ, arg0->unk48, arg0->unk4A);
         Effect_SpawnFrom_8006974C(0xC8, &v, D_80141058, 0);
         Effect_SpawnFrom_8006974C(0xC8, &v, D_80141058, 0);
         if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 7) == 0) {
@@ -51,7 +51,7 @@ void func_8013FC98(Zako *arg0) {
         }
     }
     if (arg0->countdown == 0) {
-        if ((t = func_80056C78(arg0, 0, 0, 0)) < arg0->posY) {
+        if ((t = Zako_GetGroundY_80056C78(arg0, 0, 0, 0)) < arg0->posY) {
             v.vx = arg0->posX;
             v.vy = t;
             v.vz = arg0->posZ;
@@ -60,7 +60,7 @@ void func_8013FC98(Zako *arg0) {
             for (i = 0; i < 16; i++) {
                 Effect_SpawnFrom_8006974C(0xCA, &v, D_80141058, 0);
             }
-            func_80056D00(arg0, arg0->unkA6);
+            Zako_PlaceRandomAroundHome_80056D00(arg0, arg0->unkA6);
             arg0->velZ = 0;
             arg0->velX = 0;
             arg0->posY = arg0->homeY;

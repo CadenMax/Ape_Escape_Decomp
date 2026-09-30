@@ -3,21 +3,21 @@
 
 extern s32 func_8002FC40(s16);
 extern s32 func_8002FB70(s16);
-extern s32 func_80055738(Zako *, s16, s16, s16, s32);
+extern s32 Zako_MoveToPoint_80055738(Zako *, s16, s16, s16, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
-extern void func_80055BBC(Zako *, s32);
+extern void Zako_ReturnToHomeY_80055BBC(Zako *, s32);
 extern void func_8013DE84(Zako *);
 
 void func_8013DEA4(Zako *arg0) {
     u16 x;
 
     x = arg0->homeX + ((func_8002FC40(arg0->unkAA) * arg0->unkA6) >> 12);
-    if (func_80055738(arg0, (s16) x, arg0->posY,
+    if (Zako_MoveToPoint_80055738(arg0, (s16) x, arg0->posY,
                       (s16) (arg0->homeZ + ((func_8002FB70(arg0->unkAA) * arg0->unkA6) >> 12)),
                       0x14) != 0) {
         arg0->state = 1;
         Obj_Countdown_800558AC(arg0, 0x1E);
     }
-    func_80055BBC(arg0, 8);
+    Zako_ReturnToHomeY_80055BBC(arg0, 8);
     func_8013DE84(arg0);
 }

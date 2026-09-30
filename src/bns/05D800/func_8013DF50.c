@@ -6,7 +6,7 @@ typedef struct Unk88 {
     u16 unkC;
 } Unk88;
 
-extern s16 func_80058420(Zako *, s32, s32, s32);
+extern s16 Zako_MoveToPathPoint_80058420(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 
 void func_8013DF50(Zako *arg0) {
@@ -15,7 +15,7 @@ void func_8013DF50(Zako *arg0) {
     s32 temp_v1;
     s32 var_v0;
 
-    if (func_80058420(arg0, arg0->pathIdx, 1, 0x32) != 0) {
+    if (Zako_MoveToPathPoint_80058420(arg0, arg0->pathIdx, 1, 0x32) != 0) {
         if ((arg0->flags.w >> 6) & 1) {
             temp_v0 = arg0->pathIdx;
             if ((temp_v0 & 0xFF) == 0) {

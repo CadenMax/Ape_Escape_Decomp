@@ -15,7 +15,7 @@ extern Unk70 D_80141E40[];
 extern Game D_800EC410;
 extern s32 D_800E7DC0;
 
-extern s32 func_80051430(void *, s32, s32);
+extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void func_8001486C(void *, s32);
 extern void Model_PoseBones_800157A0(Unk70 *, s32);
 extern void Model_ProjectVerts_80016A80(Unk70 *);
@@ -25,7 +25,7 @@ void func_8013D208(s32 arg0) {
     Unk70 *sp;
 
     sp = &D_80141E40[arg0];
-    if (func_80051430(&sp->unk14 + 4, 0, 0) == 0) {
+    if (Obj_IsOffscreen_80051430(&sp->unk14 + 4, 0, 0) == 0) {
         func_8001486C(&sp->unk18[0x48], sp->unk14);
         Model_PoseBones_800157A0(sp, 3);
         Model_ProjectVerts_80016A80(sp);

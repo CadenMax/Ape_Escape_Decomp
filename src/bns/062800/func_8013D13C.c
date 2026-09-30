@@ -15,7 +15,7 @@ extern s32 D_80144F30;
 extern Entry *D_80144F34;
 
 extern void func_8013DAFC(void);
-extern void func_800575A8(void (*arg0)(void));
+extern void Zako_AddFrameHook_800575A8(void (*arg0)(void));
 
 void func_8013D13C(void) {
     s32 i;
@@ -30,5 +30,5 @@ void func_8013D13C(void) {
         D_80144F34[i].unk11 = 0;
         D_80144F34[i].unk12 = -1;
     }
-    func_800575A8(&func_8013DAFC);
+    Zako_AddFrameHook_800575A8(&func_8013DAFC);
 }

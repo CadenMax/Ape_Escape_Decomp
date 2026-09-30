@@ -13,7 +13,7 @@ extern s32 func_8003B8A0(s16, s16, s32 *);
 extern s32 func_800335F0(s32);
 extern void func_80034F18(u16, VECTOR *);
 extern s32 Vec_Distance_800346A4(VECTOR *, VECTOR *);
-extern s32 func_80052C6C(s16);
+extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
 
 s32 func_80037EAC(s16 arg0, s32 arg1) {
     VECTOR sp10;
@@ -41,7 +41,7 @@ s32 func_80037EAC(s16 arg0, s32 arg1) {
     if ((flags & 0x400000) && D_800B4DC8_curMonkey->unk79 == 1) {
         return 0;
     }
-    if ((flags & 0x40000) && func_80052C6C((s16)sp30) == 1) {
+    if ((flags & 0x40000) && Zako_GetStatusBySpawn_80052C6C((s16)sp30) == 1) {
         return 0;
     }
     if ((D_800B4DC0[arg1].unk0 & 0x100) && arg1 != D_800B4DC8_curMonkey->goalNode) {

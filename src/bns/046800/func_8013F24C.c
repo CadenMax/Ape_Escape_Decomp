@@ -7,8 +7,8 @@ typedef struct Unk88 {
 } Unk88;
 
 extern void func_800573C0(Zako *, int, int, int);
-extern void func_80052600(Zako *);
-extern void func_80052884(Zako *);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitFX_80052884(Zako *);
 
 void func_8013F24C(Zako *e) {
     if ((e->contact >> 28) == 0xB && ((e->flags.w >> 1) & 1) == 0) {
@@ -16,7 +16,7 @@ void func_8013F24C(Zako *e) {
         e->anim = e->unkCD;
         e->animFrame = ((Unk88 *)e->animTable)[e->anim].unk0;
         func_800573C0(e, 0, 0, 0);
-        func_80052600(e);
-        func_80052884(e);
+        Zako_TakeHit_80052600(e);
+        Zako_PlayHitFX_80052884(e);
     }
 }

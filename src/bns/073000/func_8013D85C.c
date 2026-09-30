@@ -1,12 +1,12 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_80055A08(Zako *, s32);
+extern void Zako_StepOrbitAngle_80055A08(Zako *, s32);
 extern s32 func_8002FB70(s32);
 extern int abs(int);
 
 void func_8013D85C(Zako *arg0, s32 arg1, s32 arg2) {
-    func_80055A08(arg0, 0x3C);
+    Zako_StepOrbitAngle_80055A08(arg0, 0x3C);
     if (arg2 < abs(arg1)) {
         arg1 = (arg1 > 0) ? arg2 : -arg2;
     }

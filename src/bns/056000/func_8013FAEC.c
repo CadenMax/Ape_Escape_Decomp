@@ -4,8 +4,8 @@ typedef struct Anim {
     u16 start,end;
 } Anim;
 extern void func_8013FA0C(Zako*),func_8013F89C(Zako*),func_8013F8C8(Zako*),func_8013F6D4(Zako*),func_8013F958(Zako*),func_8013F9E8(Zako*);
-extern void func_80058154(Zako*,s32),func_80055C9C(Zako*,s32),func_80055480(Zako*),func_80051DEC(Zako*),Obj_PlaySE_80055424(Zako*,s32),func_8005698C(Zako*),func_80051E54(Zako*),func_80055D48(Zako*,s32,s32);
-extern s32 Obj_Countdown_800558AC(Zako*,s32),func_800567D8(Zako*,s32,s32,s32),func_80057084(Zako*,s32);
+extern void func_80058154(Zako*,s32),Zako_FleePlayer_80055C9C(Zako*,s32),Zako_WalkSnap_80055480(Zako*),Zako_EnableCollision_80051DEC(Zako*),Obj_PlaySE_80055424(Zako*,s32),Zako_TurnToPlayer_8005698C(Zako*),Zako_DisableCollision_80051E54(Zako*),Zako_SetRandomDir_80055D48(Zako*,s32,s32);
+extern s32 Obj_Countdown_800558AC(Zako*,s32),Zako_SeesPlayer_800567D8(Zako*,s32,s32,s32),Zako_IsSpikeInBoxXZ_80057084(Zako*,s32);
 void func_8013FAEC(Zako *a) {
     if(!((a->flags.w>>3)&1)) {
         func_8013FA0C(a);
@@ -22,11 +22,11 @@ void func_8013FAEC(Zako *a) {
     switch(a->state) {
     case 1:
         a->animFrame=((Anim *)a->animTable)[a->anim].start;
-        func_80055C9C(a,60);
-        func_80055480(a);
+        Zako_FleePlayer_80055C9C(a,60);
+        Zako_WalkSnap_80055480(a);
         if(!Obj_Countdown_800558AC(a,-1)) {
             func_8013F958(a);
-            func_80051DEC(a);
+            Zako_EnableCollision_80051DEC(a);
         }
         break;
     case 3:
@@ -38,14 +38,14 @@ void func_8013FAEC(Zako *a) {
         }
         break;
     case 2:
-        if(func_800567D8(a,360,-0x1000,0x800)) {
+        if(Zako_SeesPlayer_800567D8(a,360,-0x1000,0x800)) {
             a->state=7;
             a->anim=4;
             a->animFrame=((Anim *)a->animTable)[4].start;
             Obj_PlaySE_80055424(a,0x61);
         }
         else {
-            if(func_800567D8(a,180,0,0x300)) {
+            if(Zako_SeesPlayer_800567D8(a,180,0,0x300)) {
                 a->state=8;
                 a->anim=4;
                 a->animFrame=((Anim *)a->animTable)[4].start;
@@ -58,7 +58,7 @@ void func_8013FAEC(Zako *a) {
         }
         break;
     case 8:
-        func_8005698C(a);
+        Zako_TurnToPlayer_8005698C(a);
         if((u32)a->animFrame>=(u32)((Anim *)a->animTable)[a->anim].end) {
             a->state=6;
             a->anim=0;
@@ -67,7 +67,7 @@ void func_8013FAEC(Zako *a) {
         }
         break;
     case 7:
-        func_8005698C(a);
+        Zako_TurnToPlayer_8005698C(a);
         if((u32)a->animFrame>=(u32)((Anim *)a->animTable)[a->anim].end) {
             a->state=4;
             a->anim=3;
@@ -75,8 +75,8 @@ void func_8013FAEC(Zako *a) {
         }
         break;
     case 4:
-        func_8005698C(a);
-        if((a->contact>>28)==6 || !func_800567D8(a,180,0,0x800) || func_800567D8(a,180,0,0x300)) {
+        Zako_TurnToPlayer_8005698C(a);
+        if((a->contact>>28)==6 || !Zako_SeesPlayer_800567D8(a,180,0,0x800) || Zako_SeesPlayer_800567D8(a,180,0,0x300)) {
             a->state=6;
             a->anim=0;
             a->animFrame=((Anim *)a->animTable)[0].start;
@@ -85,17 +85,17 @@ void func_8013FAEC(Zako *a) {
         else if(a->animFrame==((Anim *)a->animTable)[a->anim].start+20) func_8013F9E8(a);
         break;
     case 5:
-        if(func_800567D8(a,180,0,0x300) || !func_800567D8(a,180,0,0x800) || !func_80057084(a,0x600)) {
+        if(Zako_SeesPlayer_800567D8(a,180,0,0x300) || !Zako_SeesPlayer_800567D8(a,180,0,0x800) || !Zako_IsSpikeInBoxXZ_80057084(a,0x600)) {
             a->state=6;
             a->anim=0;
             a->animFrame=((Anim *)a->animTable)[0].start;
         }
         if((u32)a->animFrame>=(u32)((Anim *)a->animTable)[a->anim].end) {
-            if(func_800567D8(a,180,0,0x800)) {
+            if(Zako_SeesPlayer_800567D8(a,180,0,0x800)) {
                 a->state=4;
                 a->anim=3;
                 a->animFrame=((Anim *)a->animTable)[3].start;
-                func_8005698C(a);
+                Zako_TurnToPlayer_8005698C(a);
             }
             else {
                 a->state=6;
@@ -107,14 +107,14 @@ void func_8013FAEC(Zako *a) {
         break;
     case 6:
         if(a->unkA0) a->unkA0-=5;
-        func_80051E54(a);
+        Zako_DisableCollision_80051E54(a);
         if((u32)a->animFrame>=(u32)((Anim *)a->animTable)[a->anim].end) {
             a->unkA0=0;
             Obj_Countdown_800558AC(a,45);
             a->state=1;
             a->anim=1;
             a->animFrame=((Anim *)a->animTable)[1].start;
-            func_80055D48(a,60,0);
+            Zako_SetRandomDir_80055D48(a,60,0);
             func_8013F89C(a);
         }
         break;

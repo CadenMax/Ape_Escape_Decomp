@@ -8,8 +8,8 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8006B450(s16, s16, s16);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013E388(Zako *);
-extern void func_8005218C(Zako *);
-extern void func_80051E54(Zako *);
+extern void Zako_DropItems_8005218C(Zako *);
+extern void Zako_DisableCollision_80051E54(Zako *);
 
 void func_8013EADC(Zako *arg0) {
     SVECTOR sp10;
@@ -26,6 +26,6 @@ void func_8013EADC(Zako *arg0) {
     arg0->unk5E = 1;
     Obj_Countdown_800558AC(arg0, 0x3C);
     func_8013E388(arg0);
-    func_8005218C(arg0);
-    func_80051E54(arg0);
+    Zako_DropItems_8005218C(arg0);
+    Zako_DisableCollision_80051E54(arg0);
 }

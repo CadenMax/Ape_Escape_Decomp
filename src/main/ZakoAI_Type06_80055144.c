@@ -1,0 +1,15 @@
+#include "ctx.h"
+#include "game.h"
+
+extern Game D_800EC410;
+
+extern void func_801412FC(void);
+extern void ZakoAI_Default_80055348(void);
+
+void ZakoAI_Type06_80055144(void) {
+    if (D_800EC410.level == 0x16) {
+        func_801412FC();
+    } else {
+        ZakoAI_Default_80055348();
+    }
+}

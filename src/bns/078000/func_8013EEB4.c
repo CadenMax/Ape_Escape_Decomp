@@ -20,15 +20,15 @@ extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 
 extern s32 func_80057160(Zako *, s32, s32);
-extern void func_80051E54(Zako *);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_DisableCollision_80051E54(Zako *);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_8013E464(Zako *);
 extern void func_80058154(Zako *, s16);
 extern s32 func_8013E970(Zako *);
 extern void func_8013E8E4(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013ED48(Zako *);
-extern void func_800570F4(Zako *, s32);
+extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8006B450(s16, s16, s16);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
@@ -37,7 +37,7 @@ extern void func_800881F8(s32);
 extern s32 func_8013E5C0(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void func_8013EB7C(Zako *, s32);
-extern s32 func_800567D8(Zako *, s32, s32, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern void func_8013D4FC(Zako *, s32, s32, s32, s32);
 extern s32 func_8013EBC4(Zako *);
 extern void func_8013EC50(Zako *);
@@ -62,10 +62,10 @@ void func_8013EEB4(Zako *arg0) {
         arg0->size = 0;
         arg0->flags.w |= 0x2000;
         arg0->unk74 = func_80057160(arg0, 7, 0xD9);
-        func_80051E54(arg0);
+        Zako_DisableCollision_80051E54(arg0);
         arg0->unkDE = 0;
         if (arg0->pathLen != 0) {
-            func_8005868C(arg0, 1);
+            Zako_FacePathPoint_8005868C(arg0, 1);
         }
         arg0->anim = 2;
         arg0->posY = arg0->homeY;
@@ -94,7 +94,7 @@ void func_8013EEB4(Zako *arg0) {
             arg0->rotX += 5;
             arg0->rotZ += 5;
             func_8013ED48(arg0);
-            func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
+            Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
             if (arg0->homeY + 100 < arg0->posY) {
                 arg0->posY = arg0->homeY + 100;
                 arg0->state = 7;
@@ -104,7 +104,7 @@ void func_8013EEB4(Zako *arg0) {
             break;
         case 7:
             arg0->unk5E = 2;
-            func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
+            Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
             if (D_800EC410.frame % 20 < 5) {
                 D_800AE9D2 = D_800AE9D2 * 5 + 1;
                 sp18.x = arg0->posX + (((D_800AE9D2 >> 8) - 0x80) * 2);
@@ -124,7 +124,7 @@ void func_8013EEB4(Zako *arg0) {
             if (!(arg0->flags.w & 1)) {
                 arg0->size = 0;
                 arg0->posY = arg0->homeY + 0x68;
-                func_80051E54(arg0);
+                Zako_DisableCollision_80051E54(arg0);
                 arg0->unkDE = 0;
                 func_8013E464(arg0);
                 if (arg0->unk7C != -1) {
@@ -141,7 +141,7 @@ void func_8013EEB4(Zako *arg0) {
         case 3:
             Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.posX - arg0->posX, D_800EC2A0_player.posZ - arg0->posZ, 0, arg0->turnSpeed);
             func_8013EB7C(arg0, 0);
-            if (Obj_Countdown_800558AC(arg0, -1) == 0 && func_800567D8(arg0, 0x5A, 0xB50, 0x1200) != 0) {
+            if (Obj_Countdown_800558AC(arg0, -1) == 0 && Zako_SeesPlayer_800567D8(arg0, 0x5A, 0xB50, 0x1200) != 0) {
                 arg0->state = 4;
                 arg0->anim = 3;
                 arg0->animFrame = ((Entry *)arg0->animTable)[3].unk0;

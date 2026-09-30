@@ -32,7 +32,7 @@ extern Game D_800EC410;
 extern Particle D_80142C40[16];
 extern u8 D_800E7DC0;
 
-extern s32 func_80051430(void *, s32, s32);
+extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void func_80030FC0(void *, void *);
 extern void func_80030E80(void *, VECTOR *);
 extern void Model_PoseBones_800157A0(Particle *, s32);
@@ -68,7 +68,7 @@ void func_8013F618(void) {
         p->unk7C = (p->unk7C + p->unk76) % 4096;
         p->unk7E = (p->unk7E + p->unk78) % 4096;
         p->unk80 = (p->unk80 + p->unk7A) % 4096;
-        if (func_80051430(&p->unk24, 0, 0) == 0) {
+        if (Obj_IsOffscreen_80051430(&p->unk24, 0, 0) == 0) {
             func_80030FC0(&p->unk7C, p->unk14);
             v = p->unk84;
             sp10.vz = v;

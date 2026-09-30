@@ -8,20 +8,20 @@ extern s32 D_800EC2C8;
 extern u16 D_800AE9D2;
 
 extern u8 func_8008850C(s32, s32, void *);
-extern void func_80055F3C(Zako *, s32);
+extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 extern void func_80058154(Zako *, s16);
-extern void func_80055E8C(Zako *, s32);
+extern void Zako_OrbitHome_80055E8C(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
-extern s16 func_80056C78(Zako *, s32, s32, s32);
-extern s32 func_800567D8(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void func_80055C20(Zako *, s32);
+extern void Zako_ChasePlayer_80055C20(Zako *, s32);
 extern s32 func_8002FB70(s32);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void func_8013E620(Zako *);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
-extern void func_80056220(Zako *, s32);
+extern void Zako_SetForwardVel_80056220(Zako *, s32);
 extern s32 func_80056E9C(s32, s32, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void func_8013E670(Zako *);
@@ -39,7 +39,7 @@ void func_8013E6BC(Zako *a) {
         a->drops = 0;
         a->flags.w &= ~0x1000;
         a->unk7C = func_8008850C(0x70BA, 0x600, &a->posX);
-        func_80055F3C(a, 0x32);
+        Zako_InitOrbit_80055F3C(a, 0x32);
         a->anim = 0;
         a->animFrame = a->animTable[0];
         a->flags.w |= 8;
@@ -47,12 +47,12 @@ void func_8013E6BC(Zako *a) {
     func_80058154(a, a->unk44);
     switch (a->state) {
     case 1:
-        func_80055E8C(a, 0x32);
+        Zako_OrbitHome_80055E8C(a, 0x32);
         a->velY = 0;
         Obj_ApplyVelocity_80055510(a);
         if (a->homeY < D_800EC2A0_player.posY && D_800EC2A0_player.posY - a->homeY < 0x800) {
-            if (func_80056C78(a, 0, 0, 0) >= D_800EC2A0_player.posY) {
-                if (func_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
+            if (Zako_GetGroundY_80056C78(a, 0, 0, 0) >= D_800EC2A0_player.posY) {
+                if (Zako_SeesPlayer_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
                     a->state = 2;
                     a->turnSpeed = 0x71;
                     D_800AE9D2 = D_800AE9D2 * 5 + 1;
@@ -63,7 +63,7 @@ void func_8013E6BC(Zako *a) {
         break;
     case 2: {
         s32 d;
-        func_80055C20(a, 0x12);
+        Zako_ChasePlayer_80055C20(a, 0x12);
         a->unkAA = (a->unkAA + 0xAA) % 0x1000;
         {
             s32 t = a->posY + 0x100;
@@ -74,12 +74,12 @@ void func_8013E6BC(Zako *a) {
         }
         a->velY = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
-        if (func_8005830C(a, 0) == 6) {
+        if (Zako_PopHitResult_8005830C(a, 0) == 6) {
             func_8013E620(a);
             return;
         }
-        a->hit[0] = func_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->unk48, a->unk4A);
-        if (func_80056C78(a, 0, 0, 0) < a->posY) {
+        a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->unk48, a->unk4A);
+        if (Zako_GetGroundY_80056C78(a, 0, 0, 0) < a->posY) {
             a->state = 3;
         }
         if (Obj_Countdown_800558AC(a, -1) == 0) {
@@ -90,7 +90,7 @@ void func_8013E6BC(Zako *a) {
     case 3: {
         s32 d;
         Obj_TurnToward_8005687C(a, a->homeX - a->posX, a->homeZ - a->posZ, 0, a->turnSpeed);
-        func_80056220(a, 0x12);
+        Zako_SetForwardVel_80056220(a, 0x12);
         a->unkAA = (a->unkAA + 0xAA) % 0x1000;
         d = (a->homeY - a->posY) >> 2;
         if (ABS(d) > 0x14) {

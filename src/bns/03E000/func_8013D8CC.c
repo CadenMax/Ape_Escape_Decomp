@@ -6,18 +6,18 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern void func_8013D868(Zako *);
 extern void func_8013D834(Zako *);
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
-extern s32 func_800585F0(Zako *, s32, s32, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
+extern s32 Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void func_8013D6CC(Zako *);
 extern void func_8013D738(Zako *);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void func_8013D6EC(Zako *);
 extern void func_8013D764(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -39,8 +39,8 @@ void func_8013D8CC(Zako *obj) {
         obj->flags.w |= 0x200000;
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
         if (obj->pathLen != 0) {
-            func_80058658(obj, 0);
-            func_8005868C(obj, 1);
+            Zako_WarpToPathPoint_80058658(obj, 0);
+            Zako_FacePathPoint_8005868C(obj, 1);
         }
         obj->flags.w |= 8;
     }
@@ -58,7 +58,7 @@ void func_8013D8CC(Zako *obj) {
     func_8013D834(obj);
     switch (obj->state) {
     case 1:
-        if (func_8005656C(obj, obj->homeX, obj->posY, obj->homeZ, obj->unkA4) == 0) {
+        if (Zako_IsPlayerOutOfRange_8005656C(obj, obj->homeX, obj->posY, obj->homeZ, obj->unkA4) == 0) {
             obj->state = 2;
             obj->anim = 1;
             obj->animFrame = ((Entry *)obj->animTable)[obj->anim].unk0;
@@ -67,18 +67,18 @@ void func_8013D8CC(Zako *obj) {
         }
         break;
     case 2:
-        if (func_800585F0(obj, 0x32, 0, 1) != 0) {
+        if (Zako_FollowPath_800585F0(obj, 0x32, 0, 1) != 0) {
             func_8013D6CC(obj);
         } else {
             func_8013D738(obj);
         }
-        if (func_8005830C(obj, 0) == 6) {
+        if (Zako_PopHitResult_8005830C(obj, 0) == 6) {
             obj->state = 3;
             obj->anim = 2;
             obj->animFrame = ((Entry *)obj->animTable)[2].unk0;
             Obj_PlaySE_80055424(obj, 0xB1);
         } else {
-            obj->hit[0] = func_80058240(obj, 0x82, obj->posX, obj->posY - 0x64, obj->posZ, 1, 0x202);
+            obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 0x82, obj->posX, obj->posY - 0x64, obj->posZ, 1, 0x202);
         }
         break;
     case 3:

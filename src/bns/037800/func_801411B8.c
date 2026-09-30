@@ -2,8 +2,8 @@
 #include "zako.h"
 
 extern void func_80058154(Zako *, s32);
-extern void func_80056258(Zako *, s32, s32, s32, s32);
-extern s32 func_80057014(Zako *, s32);
+extern void Zako_OrbitPoint_80056258(Zako *, s32, s32, s32, s32);
+extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
 extern s32 func_80056DE4(Zako *, s32, s32, s32);
 
 void func_801411B8(Zako *arg0) {
@@ -18,11 +18,11 @@ void func_801411B8(Zako *arg0) {
         arg0->flags.w |= 8;
     }
     func_80058154(arg0, arg0->unk44);
-    func_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6,
+    Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6,
                   (((s32) (u16) arg0->unkA8 << 16) >> 19) + 4);
     switch (arg0->state) {
     case 1:
-        if (func_80057014(arg0, 0x15E) != 0) {
+        if (Zako_IsSpikeInBoxXYZ_80057014(arg0, 0x15E) != 0) {
             arg0->state = 2;
         }
         break;

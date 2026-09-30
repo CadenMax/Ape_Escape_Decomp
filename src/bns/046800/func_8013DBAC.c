@@ -9,7 +9,7 @@ typedef struct SubEntry {
 } SubEntry;
 
 extern void func_8013D968(s32 *, s32, s32);
-extern s32 func_80055AC0(Zako *, s32, s32, s32);
+extern s32 Zako_WalkToXZ_80055AC0(Zako *, s32, s32, s32);
 
 s32 func_8013DBAC(Zako *arg0, s16 arg1) {
     s32 sp10;
@@ -19,5 +19,5 @@ s32 func_8013DBAC(Zako *arg0, s16 arg1) {
     sp10 = temp_s0->unk2 - arg0->posY;
     func_8013D968(&sp10, 0xA, -0xA);
     arg0->velY = (s16) sp10;
-    return func_80055AC0(arg0, temp_s0->unk0, temp_s0->unk4, arg1) != 0;
+    return Zako_WalkToXZ_80055AC0(arg0, temp_s0->unk0, temp_s0->unk4, arg1) != 0;
 }

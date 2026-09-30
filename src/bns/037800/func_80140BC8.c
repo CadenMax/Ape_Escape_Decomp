@@ -14,19 +14,19 @@ typedef struct {
 extern Counter D_800E7860;
 extern u8 D_801426F8[];
 
-extern void func_80058658(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern s8 func_8008850C(s32, s32, s32 *);
-extern void func_800585F0(Zako *, s32, s32, s32);
+extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void func_80140A70(Zako *);
 extern void func_800A3820(void *, s32, s32);
 extern void func_80070310(SVECTOR *, void *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_800881F8(s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 void func_80140BC8(Zako *obj) {
     SVECTOR b;
     SVECTOR a;
@@ -46,7 +46,7 @@ void func_80140BC8(Zako *obj) {
         obj->flags.w &= ~0x1000;
         obj->pathIdx = 1;
         obj->flags.w &= ~0x40;
-        func_80058658(obj, 0);
+        Zako_WarpToPathPoint_80058658(obj, 0);
         obj->anim = 0;
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
         obj->flags.w |= 8;
@@ -59,7 +59,7 @@ void func_80140BC8(Zako *obj) {
             obj->state = 2;
         }
     case 2:
-        func_800585F0(obj, 0x3C, 0, 1);
+        Zako_FollowPath_800585F0(obj, 0x3C, 0, 1);
         if (obj->pathIdx >= 2 && obj->anim == 0 && obj->animFrame == ((Entry *)obj->animTable)[obj->anim].unk2) {
             obj->anim = 1;
             obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
@@ -69,7 +69,7 @@ void func_80140BC8(Zako *obj) {
             break;
         }
         Obj_ApplyVelocity_80055510(obj);
-        func_80058240(obj, 0x190, obj->posX, obj->posY - 0x190, obj->posZ, 0xA01, 0x200);
+        Zako_AddHitSphereNear_80058240(obj, 0x190, obj->posX, obj->posY - 0x190, obj->posZ, 0xA01, 0x200);
         if (!((obj->flags.w >> 2) & 1)) {
             func_80140A70(obj);
         }
@@ -88,7 +88,7 @@ void func_80140BC8(Zako *obj) {
         func_800881F8(obj->unk7C);
         Obj_PlaySE_80055424(obj, 0x4D);
         D_800E7860.unk1--;
-        func_80051EB8(obj, 0);
+        Zako_Kill_80051EB8(obj, 0);
         break;
     }
 }

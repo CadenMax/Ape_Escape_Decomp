@@ -31,10 +31,10 @@ extern u16 D_800AE9D0;
 
 extern void func_8013E74C(Zako *);
 extern void func_8013DBF8(void);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern void func_8013E680(Zako *);
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013E810(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -59,7 +59,7 @@ void func_8013E86C(Zako *obj) {
         D_801413F0.unk20 = 0;
         func_8013DBF8();
         if (obj->pathLen != 0) {
-            func_8005868C(obj, 1);
+            Zako_FacePathPoint_8005868C(obj, 1);
         }
         obj->state = 1;
         obj->anim = 0;
@@ -73,7 +73,7 @@ void func_8013E86C(Zako *obj) {
     func_8013E680(obj);
     switch (obj->state) {
     case 1:
-        if (func_8005656C(obj, obj->posX, obj->posY, obj->posZ, 0x300) == 0) {
+        if (Zako_IsPlayerOutOfRange_8005656C(obj, obj->posX, obj->posY, obj->posZ, 0x300) == 0) {
             obj->state = 2;
             Obj_Countdown_800558AC(obj, 0x1E);
         }

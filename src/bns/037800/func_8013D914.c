@@ -8,18 +8,18 @@ typedef struct Entry {
 
 extern void func_80058154(Zako *, s16);
 extern void func_8013D520(Zako *);
-extern void func_800570F4(Zako *, s32);
+extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void func_8013D790(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s16 func_8013D000(void);
 extern s16 func_8013D040(void);
 extern void func_8013D608(Zako *);
-extern void func_80051DEC(Zako *);
+extern void Zako_EnableCollision_80051DEC(Zako *);
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
 extern void func_8013D660(Zako *, s32);
-extern s16 func_80056C78(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void func_8001F624(void *, s16, s16, s32);
 
 void func_8013D914(Zako *arg0) {
@@ -41,7 +41,7 @@ void func_8013D914(Zako *arg0) {
     func_8013D520(arg0);
     switch (arg0->state) {
     case 1:
-        func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
         func_8013D790(arg0);
         break;
     case 2:
@@ -93,7 +93,7 @@ void func_8013D914(Zako *arg0) {
                 func_8013D608(arg0);
                 arg0->flags.w &= ~0x800;
             } else {
-                func_80051DEC(arg0);
+                Zako_EnableCollision_80051DEC(arg0);
                 arg0->state = 8;
                 arg0->anim = 0;
                 arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
@@ -126,7 +126,7 @@ void func_8013D914(Zako *arg0) {
     case 9:
         if (arg0->unkA0 != 0) {
             arg0->unkA0 -= 10;
-            func_8001F624(&arg0->posX, func_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
+            func_8001F624(&arg0->posX, Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
         }
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             if (++arg0->unk8F == 5) {
@@ -144,7 +144,7 @@ void func_8013D914(Zako *arg0) {
         arg0->size = 0x19 - arg0->countdown;
         arg0->unkA0 = (0x19 - arg0->countdown) * 8;
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            func_80051DEC(arg0);
+            Zako_EnableCollision_80051DEC(arg0);
             arg0->viewRadius = 0;
             arg0->size = 0x19;
             arg0->state = 1;

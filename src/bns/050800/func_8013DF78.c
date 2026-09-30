@@ -23,12 +23,12 @@ typedef struct Obj {
     } u60;
 } Obj;
 
-extern void func_80052058(Obj *, void *);
-extern void func_800520C8(Obj *, void *);
+extern void Zako_LoadModel_80052058(Obj *, void *);
+extern void Zako_LoadAnims_800520C8(Obj *, void *);
 
 void func_8013DF78(Obj *src, Obj *dst, void *arg2) {
-    func_80052058(dst, arg2);
-    func_800520C8(dst, arg2);
+    Zako_LoadModel_80052058(dst, arg2);
+    Zako_LoadAnims_800520C8(dst, arg2);
     dst->unk5C = 0;
     dst->u60.h.d = 3;
     dst->u60.blk = src->u60.blk;

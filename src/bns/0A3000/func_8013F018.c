@@ -13,7 +13,7 @@ extern Zako D_800E6A20_zako[];
 extern s32 D_800EC2C8;
 
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern void func_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
+extern void Zako_AddHitSphere_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
 
 void func_8013F018(Unk8013F018 *arg0) {
     Zako *temp_s1;
@@ -28,7 +28,7 @@ void func_8013F018(Unk8013F018 *arg0) {
             var_v0 = -var_v0;
         }
         if (var_v0 < 0xC9) {
-            func_8005815C(temp_s1, 0x64, arg0->unk00, temp_a3, arg0->unk04, 0x201, 0x202);
+            Zako_AddHitSphere_8005815C(temp_s1, 0x64, arg0->unk00, temp_a3, arg0->unk04, 0x201, 0x202);
         }
     }
 }

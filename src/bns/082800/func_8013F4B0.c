@@ -18,12 +18,12 @@ typedef struct UnkD80144690 {
     u8 unk6A[6];
 } UnkD80144690;
 
-extern void func_80052058(UnkD80144690 *, s32);
-extern void func_800520C8(UnkD80144690 *, s32);
+extern void Zako_LoadModel_80052058(UnkD80144690 *, s32);
+extern void Zako_LoadAnims_800520C8(UnkD80144690 *, s32);
 
 void func_8013F4B0(Zako *arg0, UnkD80144690 *arg1, s32 arg2) {
-    func_80052058(arg1, arg2);
-    func_800520C8(arg1, arg2);
+    Zako_LoadModel_80052058(arg1, arg2);
+    Zako_LoadAnims_800520C8(arg1, arg2);
     arg1->unk5C = 0;
     *(s16 *)&arg1->unk60.b[6] = 3;
     arg1->unk60 = *(UnkBytes8 *)&arg0->dir;

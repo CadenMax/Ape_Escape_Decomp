@@ -4,6 +4,7 @@
 extern s16 D_800E78A0;
 extern Zako D_800E6A20_zako[];
 
+// clears from a room-kill mask the spawn bits of parents (unkCA) whose active children are type 0x68/0x69; caller func_800509EC
 void func_80054A28(s32 *arg0) {
     s32 i;
 

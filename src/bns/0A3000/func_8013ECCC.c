@@ -26,7 +26,7 @@ extern Game D_800EC410;
 extern Thing D_80144688[];
 extern s32 D_800E7DC0;
 
-extern s32 func_80051430(s32 *, s32, s32);
+extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
 extern void Model_PoseBones_800157A0(Thing *, s32);
 extern void Model_ProjectVerts_80016A80(Thing *);
@@ -64,7 +64,7 @@ void func_8013ECCC(Zako *arg0) {
         p->rx = (p->rx + p->unk76) % 4096;
         p->ry = (p->ry + p->unk78) % 4096;
         p->rz = (p->rz + p->unk7A) % 4096;
-        if (func_80051430(&p->x, 0, 0) == 0) {
+        if (Obj_IsOffscreen_80051430(&p->x, 0, 0) == 0) {
             func_80030FC0(&p->rx, p->unk14);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);

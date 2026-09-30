@@ -6,7 +6,7 @@ extern s32 D_80141868;
 
 extern s32 func_80057160(Zako *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void func_8013FF44(Zako *, Zako *);
 extern void func_8013FEF8(Zako *);
 
@@ -25,7 +25,7 @@ void func_8013FF9C(Zako *arg0) {
         arg0->flags.w |= 8;
     }
     if (e->state == 3) {
-        func_80051EB8(arg0, 0);
+        Zako_Kill_80051EB8(arg0, 0);
     }
     func_8013FF44(arg0, e);
     func_8013FEF8(arg0);

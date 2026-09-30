@@ -4,6 +4,7 @@
 extern s8 D_800E78AD[];
 extern void Obj_Countdown_800558AC(Zako *, s32);
 
+// ZakoAI type 0x03: enter state 5 (return home) with countdown D_800E78AD or 0x32
 void func_80052EF4(Zako *arg0) {
     s32 var;
 

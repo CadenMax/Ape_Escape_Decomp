@@ -15,7 +15,7 @@ extern s32 D_801438A8;
 extern void func_8013EF98(Zako *, s32);
 extern s32 func_80057160(Zako *, s32, s32);
 extern void func_8007CDE8(s32 *);
-extern void func_80056BE4(s32, s32, s32);
+extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 
 void func_8013FE88(Zako *arg0) {
     s32 i;
@@ -37,9 +37,9 @@ void func_8013FE88(Zako *arg0) {
     arg0->unk74 = func_80057160(arg0, 9, -1);
     func_8007CDE8(&D_801438A8);
     for (i = 0; i < 4; i++) {
-        func_80056BE4(0x70, 0, arg0->slot);
+        Zako_SpawnType_80056BE4(0x70, 0, arg0->slot);
     }
-    func_80056BE4(0x30, 0, arg0->slot);
+    Zako_SpawnType_80056BE4(0x30, 0, arg0->slot);
     arg0->state = 1;
     arg0->anim = 0;
     arg0->animFrame = *arg0->animTable;

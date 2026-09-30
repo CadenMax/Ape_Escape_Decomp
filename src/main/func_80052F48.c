@@ -7,8 +7,9 @@ typedef struct Struct80052F48Entry {
 } Struct80052F48Entry;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80057524(Zako *, s32, s32, s32, s32);
+extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 
+// ZakoAI type 0x03: footstep SE 0x45 + dust effect on the first 13 frames of the chase anim
 void func_80052F48(Zako *arg0) {
     s32 temp;
     s32 var_v1;
@@ -24,6 +25,6 @@ void func_80052F48(Zako *arg0) {
     }
     if ((temp < 0xD) && ((temp % var_v1) == var_a1)) {
         Obj_PlaySE_80055424(arg0, 0x45);
-        func_80057524(arg0, 4, 0, 0, 0);
+        Zako_SpawnEffect_80057524(arg0, 4, 0, 0, 0);
     }
 }

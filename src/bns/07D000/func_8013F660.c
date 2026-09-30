@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void func_8013EB94(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
@@ -14,7 +14,7 @@ void func_8013F660(Zako *arg0) {
         arg0->velZ = 0;
         arg0->velY = 0;
         arg0->velX = 0;
-        func_80052058(arg0, 0x3F);
+        Zako_LoadModel_80052058(arg0, 0x3F);
         arg0->kbMode = 0;
         arg0->turnSpeed = 0x5B;
         arg0->posY = arg0->homeY + 0x538;

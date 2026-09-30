@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void func_8013DAD8(Zako *);
-extern s32 func_80055390(Zako *, s32);
+extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern void func_8013DB6C(Zako *);
 
 s32 func_8013DCF8(Zako *arg0, s32 arg1) {
@@ -18,7 +18,7 @@ s32 func_8013DCF8(Zako *arg0, s32 arg1) {
         hit = ((dx * dx) + (dz * dz)) < (arg1 * arg1);
     } else {
         func_8013DAD8(arg0);
-        hit = func_80055390(arg0, 0);
+        hit = Zako_IsOutsideArea_80055390(arg0, 0);
     }
     if (hit != 0) {
         func_8013DB6C(arg0);

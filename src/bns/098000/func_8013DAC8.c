@@ -28,7 +28,7 @@ extern void func_8002FF70(s32, Mat32 *, s32);
 extern void func_80030E80(s32, s32 *);
 extern void Model_PoseBones_800157A0(Obj *, s32);
 extern void Model_ProjectVerts_80016A80(Obj *);
-extern void func_80051AC4(void *, void *, Obj *, s32);
+extern void Zako_DrawModel_80051AC4(void *, void *, Obj *, s32);
 
 void func_8013DAC8(Obj *obj, s32 arg1, s8 *arg2) {
     s32 sp10[3];
@@ -63,5 +63,5 @@ void func_8013DAC8(Obj *obj, s32 arg1, s8 *arg2) {
     func_80030E80(obj->unk14, sp10);
     Model_PoseBones_800157A0(obj, 3);
     Model_ProjectVerts_80016A80(obj);
-    func_80051AC4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, obj, var_s3);
+    Zako_DrawModel_80051AC4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, obj, var_s3);
 }

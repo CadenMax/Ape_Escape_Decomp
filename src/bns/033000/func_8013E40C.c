@@ -19,7 +19,7 @@ extern void func_8013DDF8(Zako *);
 extern void func_8013E284(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void func_80056258(Zako *, s32, s32, s32, s32);
+extern void Zako_OrbitPoint_80056258(Zako *, s32, s32, s32, s32);
 extern void func_8013E214(Zako *);
 extern void func_8013DE98(Zako *);
 
@@ -59,7 +59,7 @@ void func_8013E40C(Zako *obj) {
         }
         break;
     case 3:
-        func_80056258(obj, obj->homeX, obj->homeZ, D_8014115C, 7);
+        Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C, 7);
         func_8013E214(obj);
         if (Obj_Countdown_800558AC(obj, -1) == 0 && obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
             obj->state = 4;
@@ -72,7 +72,7 @@ void func_8013E40C(Zako *obj) {
         if (obj->unkA8 != 0) {
             obj->unkA8--;
         }
-        func_80056258(obj, obj->homeX, obj->homeZ, D_8014115C, obj->unkA8 >> 3);
+        Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C, obj->unkA8 >> 3);
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
             obj->state = 1;
             obj->anim = 0;

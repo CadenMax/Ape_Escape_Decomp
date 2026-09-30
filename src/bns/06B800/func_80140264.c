@@ -10,8 +10,8 @@ extern Zako D_800E6A20_zako[];
 extern u16 D_800AE9D0;
 
 extern s32 func_80057160(Zako *, s32, s32);
-extern void func_80051EB8(Zako *, s32);
-extern void func_8005698C(Zako *);
+extern void Zako_Kill_80051EB8(Zako *, s32);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void func_80140234(Zako *, Zako *);
 extern void func_801401E8(Zako *);
 extern void Obj_Countdown_800558AC(Zako *, s32);
@@ -38,9 +38,9 @@ void func_80140264(Zako *arg0) {
         arg0->size = 0;
     }
     if (sp->state == 6) {
-        func_80051EB8(arg0, 0);
+        Zako_Kill_80051EB8(arg0, 0);
     }
-    func_8005698C(arg0);
+    Zako_TurnToPlayer_8005698C(arg0);
     func_80140234(arg0, sp);
     func_801401E8(arg0);
     if (arg0->countdown != 0) {

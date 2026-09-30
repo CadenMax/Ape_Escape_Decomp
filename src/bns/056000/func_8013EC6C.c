@@ -6,15 +6,15 @@ typedef struct SubStruct {
     u16 unk14;
 } SubStruct;
 
-extern void func_80052600(Zako *);
-extern void func_80052884(Zako *);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitFX_80052884(Zako *);
 
 void func_8013EC6C(Zako *arg0) {
     if ((arg0->state != 1) && ((arg0->contact >> 0x1C) == 0xB)) {
         arg0->prevAnim = 3;
         arg0->anim = 5;
         arg0->animFrame = ((SubStruct *)arg0->animTable)->unk14;
-        func_80052600(arg0);
-        func_80052884(arg0);
+        Zako_TakeHit_80052600(arg0);
+        Zako_PlayHitFX_80052884(arg0);
     }
 }

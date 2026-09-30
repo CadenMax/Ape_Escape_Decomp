@@ -37,14 +37,14 @@ typedef struct Obj {
 
 typedef struct Vec { s32 x, y, z; } Vec;
 extern Vec D_80143780;
-extern void func_800575A8(void *);
+extern void Zako_AddFrameHook_800575A8(void *);
 extern void func_8013FAB8();
 
 extern Deb D_801438B0[16];
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
-extern s32 func_80052058(Deb *, s32);
-extern void func_800520C8(Deb *, s32);
+extern s32 Zako_LoadModel_80052058(Deb *, s32);
+extern void Zako_LoadAnims_800520C8(Deb *, s32);
 
 #define RAND0() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 8)
 #define RAND1() (t = D_800AE9D2 * 5 + 1, D_800AE9D2 = t, t >> 8)
@@ -56,8 +56,8 @@ void func_8013F78C(Obj *obj) {
 
     for (i = 0; i < 16; i++) {
         p = &D_801438B0[i];
-        func_80052058(p, (i & 1) + 0xA3);
-        func_800520C8(p, (i & 1) + 0xA3);
+        Zako_LoadModel_80052058(p, (i & 1) + 0xA3);
+        Zako_LoadAnims_800520C8(p, (i & 1) + 0xA3);
         p->unk64 = 0x1000;
         p->unk5C = 0;
         p->unk62 = 0;
@@ -78,5 +78,5 @@ void func_8013F78C(Obj *obj) {
         p->unk83 = 0x3C;
         p->unk82 = obj->unkCB;
     }
-    func_800575A8(func_8013FAB8);
+    Zako_AddFrameHook_800575A8(func_8013FAB8);
 }

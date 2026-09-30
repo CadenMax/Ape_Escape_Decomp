@@ -12,8 +12,8 @@ extern void func_8013EBBC(Zako *, s16, s16, s16);
 extern void func_8013ED7C(Zako *);
 extern void func_8013EE70(Zako *);
 extern s32 func_8013EC28(Zako *, s32, s32);
-extern void func_80051EB8(Zako *, s32);
-extern void func_8005218C(Zako *);
+extern void Zako_Kill_80051EB8(Zako *, s32);
+extern void Zako_DropItems_8005218C(Zako *);
 
 void func_8013EF54(Zako *arg0) {
     u16 temp;
@@ -42,8 +42,8 @@ void func_8013EF54(Zako *arg0) {
             arg0->unk8F++;
             arg0->animFrame = temp - 1;
             if (func_8013EC28(arg0, 8, arg0->unk8F) != 0) {
-                func_80051EB8(arg0, 1);
-                func_8005218C(arg0);
+                Zako_Kill_80051EB8(arg0, 1);
+                Zako_DropItems_8005218C(arg0);
             }
         }
         return;

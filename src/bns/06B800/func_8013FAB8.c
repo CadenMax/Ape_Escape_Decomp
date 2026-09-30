@@ -26,7 +26,7 @@ extern Entity D_801438B0[16];
 extern Game D_800EC410;
 extern s32 D_800E7DC0;
 
-extern s32 func_80051430(void *, s32, s32);
+extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void func_80030FC0(void *, s32);
 extern void Model_PoseBones_800157A0(void *, s32);
 extern void Model_ProjectVerts_80016A80(void *);
@@ -53,7 +53,7 @@ void func_8013FAB8(void) {
             p->unk7C = (p->unk7C + p->unk76) % 0x1000;
             p->unk7E = (p->unk7E + p->unk78) % 0x1000;
             p->unk80 = (p->unk80 + p->unk7A) % 0x1000;
-            if (func_80051430(&p->unk24, 0, 0) == 0) {
+            if (Obj_IsOffscreen_80051430(&p->unk24, 0, 0) == 0) {
                 func_80030FC0(&p->unk7C, p->unk14);
                 Model_PoseBones_800157A0(p, 3);
                 Model_ProjectVerts_80016A80(p);

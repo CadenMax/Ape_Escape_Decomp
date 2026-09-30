@@ -12,8 +12,8 @@ typedef struct SubD {
 
 extern s32 D_80141154;
 
-extern s32 func_8005830C(Zako *, s32);
-extern s16 func_8005848C(Zako *, u16 *, s32, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
+extern s16 Zako_IsNearPathPoint_8005848C(Zako *, u16 *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013D040(Zako *);
 extern void func_8013D208(Zako *, s32);
@@ -27,7 +27,7 @@ void func_8013D260(Zako *arg0) {
     SVECTOR sp18;
     s32 temp;
 
-    temp = func_8005830C(arg0, 0);
+    temp = Zako_PopHitResult_8005830C(arg0, 0);
     switch (temp) {
     case 0xA:
         arg0->velZ = 0;
@@ -46,7 +46,7 @@ void func_8013D260(Zako *arg0) {
         D_80141154 = 1;
         break;
     case 6:
-        if (func_8005848C(arg0, (u16 *)&arg0->posX, 0x2BC, arg0->pathIdx) != 0) {
+        if (Zako_IsNearPathPoint_8005848C(arg0, (u16 *)&arg0->posX, 0x2BC, arg0->pathIdx) != 0) {
             arg0->state = 5;
             arg0->anim = 5;
             arg0->animFrame = ((SubD *)arg0->animTable)->unk14;

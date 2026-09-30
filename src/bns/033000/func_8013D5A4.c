@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_800553EC(Zako *, s32);
+extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void func_8013D5A4(Zako *arg0) {
@@ -9,7 +9,7 @@ void func_8013D5A4(Zako *arg0) {
     s32 diff;
 
     if (arg0->anim < 2) {
-        func_800553EC(arg0, 0);
+        Zako_ShakeCamera_800553EC(arg0, 0);
         ptr = (u16 *)((s32)arg0->anim * 4 + (s32)arg0->animTable);
         diff = arg0->animFrame - ptr[0];
         if (diff == 5) {

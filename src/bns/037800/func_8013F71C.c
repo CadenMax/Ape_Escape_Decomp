@@ -9,7 +9,7 @@ extern void func_8013F56C(Zako *, Zako *);
 extern void func_8013F448(Zako *, Zako *, s32, s32);
 extern void func_8013F020(Zako *);
 extern void func_8013EFDC(Zako *);
-extern void func_80051DEC(Zako *);
+extern void Zako_EnableCollision_80051DEC(Zako *);
 
 void func_8013F71C(Zako *arg0) {
     Zako *p;
@@ -34,7 +34,7 @@ void func_8013F71C(Zako *arg0) {
         func_8013F020(arg0);
         break;
     case 4:
-        func_80051DEC(arg0);
+        Zako_EnableCollision_80051DEC(arg0);
         func_8013F020(arg0);
         break;
     case 5:

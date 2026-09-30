@@ -8,20 +8,20 @@ typedef struct Frame {
 
 extern s32 func_8013E6DC(Zako *);
 extern s32 func_8013E70C(Zako *);
-extern void func_8005698C(Zako *);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern s32 func_8013E73C(Zako *);
 extern void func_8013E4FC(Zako *);
 extern void func_8013E778(Zako *);
-extern s32 func_800572EC(Zako *);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_UpdateLeap_800572EC(Zako *);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013E5E8(Zako *);
 
 void func_8013E7CC(Zako *arg0) {
     if (func_8013E6DC(arg0) != 0) {
         if (func_8013E70C(arg0) != 0) {
-            func_8005698C(arg0);
+            Zako_TurnToPlayer_8005698C(arg0);
             arg0->unkA8 = 1;
         } else {
             Obj_TurnToward_8005687C(arg0, (s16)(arg0->homeX - arg0->posX), (s16)(arg0->homeZ - arg0->posZ), 0, arg0->turnSpeed);
@@ -39,12 +39,12 @@ void func_8013E7CC(Zako *arg0) {
         arg0->velY = arg0->velY + arg0->unkA8;
         func_8013E778(arg0);
         if (arg0->unkDD == 0) {
-            if (func_800572EC(arg0) != 0) {
+            if (Zako_UpdateLeap_800572EC(arg0) != 0) {
                 arg0->unkDD = 1;
             }
         }
     }
-    if (func_8005830C(arg0, 0) == 6) {
+    if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
         arg0->state = 4;
         Obj_Countdown_800558AC(arg0, 0x1E);
     } else {

@@ -7,16 +7,16 @@ typedef struct AnimEntry {
     u16 unk2;
 } AnimEntry;
 
-extern void func_80055F3C(Zako *, s32);
+extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 extern void func_8013E5C4(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void func_8013E358(Zako *);
-extern void func_80055E8C(Zako *, s32);
+extern void Zako_OrbitHome_80055E8C(Zako *, s32);
 extern void func_8013E51C(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern s16 func_80056C78(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void func_8013E6F8(Zako *);
 extern s32 func_8013E604(Zako *);
 extern void func_8013E3AC(Zako *);
@@ -37,7 +37,7 @@ void func_8013E7E8(Zako *actor) {
         actor->unkCD = 2;
         actor->drops = 5;
         actor->unkA8 = 0;
-        func_80055F3C(actor, 0xC);
+        Zako_InitOrbit_80055F3C(actor, 0xC);
         func_8013E5C4(actor);
         actor->flags.w |= 8;
     }
@@ -45,13 +45,13 @@ void func_8013E7E8(Zako *actor) {
     func_8013E358(actor);
     switch (actor->state) {
     case 1:
-        func_80055E8C(actor, 0xC);
+        Zako_OrbitHome_80055E8C(actor, 0xC);
         func_8013E51C(actor, actor->homeY);
         Obj_ApplyVelocity_80055510(actor);
         if (Obj_Countdown_800558AC(actor, -1) == 0) {
             if (Player_WithinXZ_80057114(actor->posX, actor->posZ, 0x500) != 0) {
                 ptr = &D_800EC2A0_player;
-                if (func_80056C78(actor, 0, 0, 0) >= ptr->posY) {
+                if (Zako_GetGroundY_80056C78(actor, 0, 0, 0) >= ptr->posY) {
                     if (actor->posY < ptr->posY) {
                         actor->state = 2;
                         actor->scaleZ = 0;

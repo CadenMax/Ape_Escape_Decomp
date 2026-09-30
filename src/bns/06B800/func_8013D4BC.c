@@ -6,11 +6,11 @@
 extern Game D_800EC410;
 extern u8 D_800E78A2;
 
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s16 func_8013D2B8(Zako *, s32, s32);
-extern s32 func_800585F0(Zako *, s32, s32, s32);
+extern s32 Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void func_8013D454(Zako *);
 extern s32 func_8013D3FC(Zako *);
 extern void func_8013D4A8(Zako *);
@@ -26,8 +26,8 @@ void func_8013D4BC(Zako *obj) {
         obj->unk44 = 0;
         obj->unk48 = 0;
         if (obj->pathLen != 0) {
-            func_80058658(obj, 0);
-            func_8005868C(obj, 1);
+            Zako_WarpToPathPoint_80058658(obj, 0);
+            Zako_FacePathPoint_8005868C(obj, 1);
             obj->homeY = obj->posY -= 0x64;
         }
         obj->state = 1;
@@ -47,7 +47,7 @@ void func_8013D4BC(Zako *obj) {
         break;
     case 2:
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
-            if (func_800585F0(obj, func_8013D2B8(obj, 0x34, 8), 0, 0) != 0 && obj->pathIdx == 3) {
+            if (Zako_FollowPath_800585F0(obj, func_8013D2B8(obj, 0x34, 8), 0, 0) != 0 && obj->pathIdx == 3) {
                 obj->state = 3;
                 func_8013D454(obj);
             }
@@ -66,7 +66,7 @@ void func_8013D4BC(Zako *obj) {
         }
         break;
     case 5:
-        func_800585F0(obj, func_8013D2B8(obj, 0x34, 8), 0, 0);
+        Zako_FollowPath_800585F0(obj, func_8013D2B8(obj, 0x34, 8), 0, 0);
         if (obj->pathIdx == 0) {
             func_8013D4A8(obj);
         }

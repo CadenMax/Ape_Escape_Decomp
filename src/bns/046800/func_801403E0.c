@@ -7,8 +7,8 @@ typedef struct {
 
 extern void func_80058154(Zako *, s32);
 extern s32 func_80140168(Zako *);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s16, s16);
-extern s16 func_80056400(Zako *, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s16, s16);
+extern s16 Zako_MoveAboveGround_80056400(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8014033C(Zako *);
 extern void func_801401E0(Zako *);
@@ -37,11 +37,11 @@ void func_801403E0(Zako *obj) {
             obj->anim = 1;
             obj->animFrame = ((Key *)obj->animTable)[1].a;
             obj->velY = 4;
-            obj->hit[0] = func_80058240(obj, 1, obj->posX, obj->posY, obj->posZ, obj->unk48, obj->unk4A);
+            obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 1, obj->posX, obj->posY, obj->posZ, obj->unk48, obj->unk4A);
         }
         break;
     case 2:
-        if (func_80056400(obj, 0) == 0) {
+        if (Zako_MoveAboveGround_80056400(obj, 0) == 0) {
             obj->state = 3;
             obj->anim = 2;
             obj->animFrame = ((Key *)obj->animTable)[2].a;

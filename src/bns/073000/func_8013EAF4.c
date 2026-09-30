@@ -2,12 +2,12 @@
 #include "zako.h"
 
 extern s32 func_80056030(Zako *, s32, s32, s32);
-extern void func_80055AC0(Zako *, s16, s16, s16);
+extern void Zako_WalkToXZ_80055AC0(Zako *, s16, s16, s16);
 extern void func_8013EA38(Zako *);
 extern s32 func_8013EABC(Zako *);
 
 void func_8013EAF4(Zako *arg0) {
-    func_80055AC0(arg0, arg0->homeX, arg0->homeZ, (s16)func_80056030(arg0, 0x3C, 0, 0));
+    Zako_WalkToXZ_80055AC0(arg0, arg0->homeX, arg0->homeZ, (s16)func_80056030(arg0, 0x3C, 0, 0));
     func_8013EA38(arg0);
     if (func_8013EABC(arg0) != 0) {
         arg0->state = 0xA;

@@ -6,9 +6,9 @@ typedef struct Anim {
     u16 unk2;
 } Anim;
 
-extern void func_8005868C(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_80058154(Zako *, s32);
-extern void func_80056E70(Zako *, s32, s32);
+extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
 
 void func_8013EF7C(Zako *arg0) {
     int temp_a0;
@@ -22,19 +22,19 @@ void func_8013EF7C(Zako *arg0) {
         arg0->anim = 0;
         arg0->animFrame = ((Anim *)arg0->animTable)[0].unk0;
         if (arg0->pathLen != 0) {
-            func_8005868C(arg0, 1);
+            Zako_FacePathPoint_8005868C(arg0, 1);
         }
         arg0->flags.w |= 8;
     }
     func_80058154(arg0, arg0->unk44);
     if (arg0->unkCF == 1) {
-        func_80056E70(arg0, 2, 1);
+        Zako_SetStateAnim_80056E70(arg0, 2, 1);
         arg0->countdown = 0x32;
     }
     if (arg0->countdown != 0) {
         arg0->countdown--;
         if (arg0->countdown == 0) {
-            func_80056E70(arg0, 2, 3);
+            Zako_SetStateAnim_80056E70(arg0, 2, 3);
         }
     }
     temp_a0 = arg0->state;

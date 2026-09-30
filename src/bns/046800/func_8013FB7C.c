@@ -12,13 +12,13 @@ extern s32 D_80141868;
 extern u16 D_800AE9D2;
 
 extern s32 func_80057160(Zako *, s32, s32);
-extern void func_80056BE4(s32, s32, s32);
+extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 extern void func_80058154(Zako *, s32);
 extern void func_8013FB40(Zako *);
-extern void func_8005698C(Zako *);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern s32 func_8013FA50(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern void func_8013F878(Zako *, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8013F790(Zako *);
@@ -39,7 +39,7 @@ void func_8013FB7C(Zako *obj) {
         obj->life = 0x14;
         obj->flags.w |= 0x2000;
         obj->unk74 = func_80057160(obj, 1, 1);
-        func_80056BE4(0x3B, 0, obj->slot);
+        Zako_SpawnType_80056BE4(0x3B, 0, obj->slot);
         obj->state = 1;
         obj->anim = 0;
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
@@ -50,15 +50,15 @@ void func_8013FB7C(Zako *obj) {
     func_8013FB40(obj);
     switch (obj->state) {
     case 1:
-        func_8005698C(obj);
+        Zako_TurnToPlayer_8005698C(obj);
         if (func_8013FA50(obj) == 0 && Obj_Countdown_800558AC(obj, -1) == 0 &&
-            func_8005656C(obj, obj->posX, obj->posY, obj->posZ, 0xC00) == 0) {
+            Zako_IsPlayerOutOfRange_8005656C(obj, obj->posX, obj->posY, obj->posZ, 0xC00) == 0) {
             obj->state = 4;
             D_80141868 = 0;
         }
         break;
     case 4:
-        func_8005698C(obj);
+        Zako_TurnToPlayer_8005698C(obj);
         if (func_8013FA50(obj) == 0 && D_80141868 != 0) {
             obj->state = 2;
             obj->anim = 1;
@@ -67,7 +67,7 @@ void func_8013FB7C(Zako *obj) {
         }
         break;
     case 2:
-        func_8005698C(obj);
+        Zako_TurnToPlayer_8005698C(obj);
         func_8013F878(obj, obj->animFrame - ((Entry *)obj->animTable)[obj->anim].unk0 - 1);
         if (func_8013FA50(obj) == 0 && obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
             if (++obj->unk8F >= 3) {

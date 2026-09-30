@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern Zako D_800E6A20_zako[];
-extern void func_80051EB8(s32, s32);
+extern void Zako_Kill_80051EB8(s32, s32);
 
 s32 func_8013EBE8(s32 arg0, Zako *arg1) {
     Zako *p;
@@ -11,6 +11,6 @@ s32 func_8013EBE8(s32 arg0, Zako *arg1) {
     if (p->state == 1 && p->life != 0) {
         return 0;
     }
-    func_80051EB8(arg0, 0);
+    Zako_Kill_80051EB8(arg0, 0);
     return 1;
 }

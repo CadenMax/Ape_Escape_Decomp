@@ -10,21 +10,22 @@ typedef struct {
 
 extern Struct800E7890 D_800E7890_zakoCtl;
 
-extern void func_80055C20(Zako *arg0, s32 arg1);
-extern s16 func_80056364(Zako *arg0, s32 arg1);
+extern void Zako_ChasePlayer_80055C20(Zako *arg0, s32 arg1);
+extern s16 Zako_WalkOnGround_80056364(Zako *arg0, s32 arg1);
 extern void func_80052F48(Zako *arg0);
-extern s32 func_80055390(Zako *arg0, s32 arg1);
+extern s32 Zako_IsOutsideArea_80055390(Zako *arg0, s32 arg1);
 extern s32 func_80056DE4(Zako *arg0, s32 arg1, s16 arg2, s16 arg3);
 extern void func_80052EF4(Zako *arg0);
 
+// ZakoAI type 0x03 state 3: chase the player at unkA8, return home when outside area or speed ramp ends
 void func_80053008(Zako *arg0) {
     s32 var_s1;
 
     var_s1 = 0x28;
-    func_80055C20(arg0, arg0->unkA8 >> 3);
-    func_80056364(arg0, 0x40);
+    Zako_ChasePlayer_80055C20(arg0, arg0->unkA8 >> 3);
+    Zako_WalkOnGround_80056364(arg0, 0x40);
     func_80052F48(arg0);
-    if (func_80055390(arg0, 0) != 0) {
+    if (Zako_IsOutsideArea_80055390(arg0, 0) != 0) {
         arg0->state = 4;
     }
     if (arg0->type == 0x49) {

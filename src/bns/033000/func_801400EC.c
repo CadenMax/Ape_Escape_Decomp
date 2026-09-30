@@ -11,7 +11,7 @@ extern Unk801411A0 D_801411A0[];
 extern u8 D_80141240[];
 
 extern void func_8013FF84(s32 arg0, u8 *arg1, s32 arg2);
-extern void func_800575A8(void *arg0);
+extern void Zako_AddFrameHook_800575A8(void *arg0);
 extern void func_801403C0(void);
 
 void func_801400EC(s32 arg0) {
@@ -21,5 +21,5 @@ void func_801400EC(s32 arg0) {
     for (i = 7; i >= 0; i--) {
         D_801411A0[i].unkC = 0;
     }
-    func_800575A8(&func_801403C0);
+    Zako_AddFrameHook_800575A8(&func_801403C0);
 }

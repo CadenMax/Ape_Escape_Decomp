@@ -29,7 +29,7 @@ extern void func_8013E034(Unk8013E730 *, void *);
 extern void func_8013E3B8(Unk8013E730 *);
 extern void func_8013E1A4(Unk8013E730 *);
 extern void func_8013DD64(Unk8013E730 *);
-extern s32 func_80051430(void *, s32, s32);
+extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void func_8013DAC8(Unk8013E730 *, u8, void *);
 extern void func_8013DCC4(Unk8013E730 *);
 
@@ -63,7 +63,7 @@ void func_8013E4E0(void *arg0) {
             }
             func_8013DD64(sp);
             if (sp->unk73 != 0) {
-                if (func_80051430(&sp->unk24, 0, 0) == 0) {
+                if (Obj_IsOffscreen_80051430(&sp->unk24, 0, 0) == 0) {
                     func_8013DAC8(sp, sp->unk73, &sp->unk7C);
                     if (sp->unk72 == 2) {
                         func_8013DCC4(sp);

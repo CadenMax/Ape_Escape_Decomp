@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
+// ZakoAI type 0x05: spin-up (arg1!=0, +0x22 to 0x2AA) or spin-down (-0x16 to 0) of turnStep, keeps turnLeft=1
 void func_80053A3C(Zako *arg0, s32 arg1) {
     arg0->turnLeft = 1;
     if (arg1 != 0) {

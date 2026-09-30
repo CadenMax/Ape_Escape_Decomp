@@ -21,35 +21,35 @@ extern u8 D_800B1DB0[];
 
 extern void func_80140A18(Zako *);
 extern void func_80058154(Zako *, s16);
-extern s32 func_80055390(Zako *, s32);
+extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern void func_801402D8(Zako *);
 extern void func_801401F8(Zako *);
-extern void func_800570F4(Zako *, s32);
+extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void func_80140EE0(Zako *);
 extern void func_80140B40(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_80140C54(Zako *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80140088(Zako *, s32);
-extern void func_80051DEC(Zako *);
+extern void Zako_EnableCollision_80051DEC(Zako *);
 extern s32 func_80140358(Zako *);
-extern void func_800555F8(Zako *, s32);
+extern void Zako_MoveTowardPlayer_800555F8(Zako *, s32);
 extern void func_801409AC(Zako *, s32);
 extern void func_8014095C(Zako *, s32, s32);
 extern s32 func_80140244(Zako *);
-extern void func_8005698C(Zako *);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013D54C(s32, s32, s32, s32, s32);
 extern void func_80140554(Zako *);
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void func_801403FC(Zako *);
 extern void func_8014006C(Zako *);
 extern void func_801403C0(Zako *);
-extern void func_800553EC(Zako *, s32);
+extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void func_800702E4(Vec3s *, void *, s32, s32, s32);
 extern void func_80140F5C();
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void func_80140778(Zako *);
 
 void func_80140F84(Zako *arg0) {
@@ -64,7 +64,7 @@ void func_80140F84(Zako *arg0) {
     }
     func_80058154(arg0, arg0->unk44);
     if (arg0->kbMode != 0) {
-        if (func_80055390(arg0, 0) != 0) {
+        if (Zako_IsOutsideArea_80055390(arg0, 0) != 0) {
             arg0->velZ = 0;
             arg0->velX = 0;
         }
@@ -74,7 +74,7 @@ void func_80140F84(Zako *arg0) {
     func_801401F8(arg0);
     switch (arg0->state) {
     case 1:
-        func_800570F4(arg0, ((Entry *) arg0->animTable)[arg0->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(arg0, ((Entry *) arg0->animTable)[arg0->anim].unk2);
         func_80140EE0(arg0);
         break;
     case 11:
@@ -92,18 +92,18 @@ void func_80140F84(Zako *arg0) {
         }
         break;
     case 10:
-        func_800570F4(arg0, ((Entry *) arg0->animTable)[arg0->anim].unk0);
+        Zako_ClampAnimFrame_800570F4(arg0, ((Entry *) arg0->animTable)[arg0->anim].unk0);
         func_80140C54(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             func_80140088(arg0, 1);
             arg0->size = 15;
             arg0->flags.w &= ~0x4000000;
-            func_80051DEC(arg0);
+            Zako_EnableCollision_80051DEC(arg0);
             Sound_PlaySE_800878D0(0xC);
         }
         break;
     case 2:
-        func_800555F8(arg0, func_80140358(arg0));
+        Zako_MoveTowardPlayer_800555F8(arg0, func_80140358(arg0));
         func_801409AC(arg0, D_80145D24);
         func_8014095C(arg0, 0x17, 0x39);
         if (D_80145D24 != 0) {
@@ -130,7 +130,7 @@ void func_80140F84(Zako *arg0) {
             arg0->countdown--;
         }
         if (arg0->animFrame < ((Entry *) arg0->animTable)[arg0->anim].unk0 + 0x30) {
-            func_8005698C(arg0);
+            Zako_TurnToPlayer_8005698C(arg0);
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
             if (((D_800AE9D0 >> 8) & 3) == 0) {
                 Obj_PlaySE_80055424(arg0, 0x5B);
@@ -141,7 +141,7 @@ void func_80140F84(Zako *arg0) {
             }
             func_80140554(arg0);
         } else if (arg0->animFrame == ((Entry *) arg0->animTable)[arg0->anim].unk0 + 0x30) {
-            func_80052058(arg0, 0x1E);
+            Zako_LoadModel_80052058(arg0, 0x1E);
         }
         func_801403FC(arg0);
         if (func_80140244(arg0) == 0) {
@@ -153,7 +153,7 @@ void func_80140F84(Zako *arg0) {
         break;
     case 7:
         if (arg0->anim == 0) {
-            func_800555F8(arg0, func_80140358(arg0));
+            Zako_MoveTowardPlayer_800555F8(arg0, func_80140358(arg0));
             func_801409AC(arg0, 0);
             func_8014095C(arg0, 0x17, 0x39);
         }
@@ -177,7 +177,7 @@ void func_80140F84(Zako *arg0) {
         D_80145D24 = 0xF0;
         D_80145D20 = 1;
         if (arg0->anim == 9) {
-            func_800555F8(arg0, 0x14);
+            Zako_MoveTowardPlayer_800555F8(arg0, 0x14);
             func_801409AC(arg0, 0);
             arg0->animFrame++;
             if (arg0->animFrame >= ((Entry *) arg0->animTable)[arg0->anim].unk2) {
@@ -214,7 +214,7 @@ void func_80140F84(Zako *arg0) {
             D_80145D20 = 0;
             if (D_80145D24 != 0) {
                 D_80145D24 = 0;
-                func_80052058(arg0, 0x1E);
+                Zako_LoadModel_80052058(arg0, 0x1E);
             }
         }
         break;
@@ -227,7 +227,7 @@ void func_80140F84(Zako *arg0) {
         break;
     case 4:
         if (arg0->animFrame == ((Entry *) arg0->animTable)[arg0->anim].unk0 + 0x30) {
-            func_800553EC(arg0, 2);
+            Zako_ShakeCamera_800553EC(arg0, 2);
             Sound_PlaySE_800878D0(0x79);
             for (i = 0; i < 36; i++) {
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
@@ -246,7 +246,7 @@ void func_80140F84(Zako *arg0) {
         }
         if (arg0->animFrame >= ((Entry *) arg0->animTable)[arg0->anim].unk2) {
             func_80140F5C();
-            func_80051EB8(arg0, 1);
+            Zako_Kill_80051EB8(arg0, 1);
         }
         break;
     }

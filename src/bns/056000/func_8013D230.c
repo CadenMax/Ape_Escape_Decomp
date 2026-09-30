@@ -3,14 +3,14 @@
 
 extern int func_8002FC40(int);
 extern int func_8002FB70(int);
-extern short func_80056C78(Zako *, short, short, short);
+extern short Zako_GetGroundY_80056C78(Zako *, short, short, short);
 extern int abs(int);
 
 int func_8013D230(Zako *actor)
 {
     int x = (func_8002FC40(actor->unkAA) * 200) >> 12;
     int z = (func_8002FB70(actor->unkAA) * 200) >> 12;
-    short height = func_80056C78(actor, actor->velX + x, 0, actor->velZ + z);
+    short height = Zako_GetGroundY_80056C78(actor, actor->velX + x, 0, actor->velZ + z);
     if (abs(actor->homeY - height) > 200) {
         actor->velX = 0;
         actor->velZ = 0;

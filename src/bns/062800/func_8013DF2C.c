@@ -28,7 +28,7 @@ extern u8 D_800E7DC0[];
 
 extern void func_8013DC04(void *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 func_80051430(s32 *, s32, s32);
+extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void func_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Entity *, s32);
 extern void Model_ProjectVerts_80016A80(Entity *);
@@ -60,7 +60,7 @@ void func_8013DF2C(Zako *obj) {
                 pos.vy = D_80144F38[i].unk28;
                 pos.vz = D_80144F38[i].unk2C;
             }
-            if (func_80051430(&e->unk24, 0, 0) == 0) {
+            if (Obj_IsOffscreen_80051430(&e->unk24, 0, 0) == 0) {
                 func_80014824(e->unk60, e->unk14);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);

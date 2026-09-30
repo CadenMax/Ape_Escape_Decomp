@@ -13,23 +13,23 @@ extern Game D_800EC410;
 
 extern void func_8013FA24(Zako *);
 extern void func_80058154(Zako *, s16);
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void func_8013F010(Zako *);
-extern void func_80055480(Zako *);
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
+extern void Zako_WalkSnap_80055480(Zako *);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern void func_8013F724(Zako *, s32);
 extern s32 func_8013F760(Zako *, s32);
 extern void func_8013EEA8(Zako *);
 extern void func_8013ED7C(Zako *);
-extern void func_80055C20(Zako *, s32);
+extern void Zako_ChasePlayer_80055C20(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_800553EC(Zako *, s32);
-extern s32 func_80055390(Zako *, s32);
+extern void Zako_ShakeCamera_800553EC(Zako *, s32);
+extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern s32 func_8013F9C0(Zako *, s32);
-extern void func_80055AC0(Zako *, s32, s32, s32);
-extern s32 func_800567D8(Zako *, s32, s32, s32);
+extern void Zako_WalkToXZ_80055AC0(Zako *, s32, s32, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void func_8005698C(Zako *);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void func_8013EB94(Zako *, s32);
 extern void func_8013EE38(Zako *, s32);
 extern void func_8013ED10(Zako *, s16);
@@ -37,13 +37,13 @@ extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void func_8013E9D8(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void func_8013E884(Zako *);
-extern void func_800570F4(Zako *, s32);
+extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void func_8013E8C4(Zako *);
-extern s16 func_80056C78(Zako *, s32, s32, s32);
-extern void func_80052058(Zako *, s32);
-extern void func_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_AddHitSphere_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
 extern void func_8013E908(Zako *);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s32 func_8013F80C(Zako *);
 extern void func_8013F860(Zako *);
 extern void func_8013EADC(Zako *);
@@ -68,7 +68,7 @@ void func_8013FB34(Zako *a) {
     }
     func_80058154(a, a->unk44);
     if (a->unkCF == 4) {
-        func_80051EB8(a, 1);
+        Zako_Kill_80051EB8(a, 1);
         return;
     }
     if (a->kbMode != 0) {
@@ -77,8 +77,8 @@ void func_8013FB34(Zako *a) {
     }
     switch (a->state) {
     case 1:
-        func_80055480(a);
-        if (func_8005656C(a, a->homeX, a->posY, a->homeZ, a->unkA6) == 0 && D_800EC2A0_player.posY - a->posY < 0xC8) {
+        Zako_WalkSnap_80055480(a);
+        if (Zako_IsPlayerOutOfRange_8005656C(a, a->homeX, a->posY, a->homeZ, a->unkA6) == 0 && D_800EC2A0_player.posY - a->posY < 0xC8) {
             a->state = 2;
             a->anim = 9;
             a->animFrame = ((Entry *)a->animTable)[9].unk0;
@@ -98,8 +98,8 @@ void func_8013FB34(Zako *a) {
         break;
     case 3:
         func_8013ED7C(a);
-        func_80055C20(a, 8);
-        func_80055480(a);
+        Zako_ChasePlayer_80055C20(a, 8);
+        Zako_WalkSnap_80055480(a);
         if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
             a->state = 4;
             a->anim = 0;
@@ -109,11 +109,11 @@ void func_8013FB34(Zako *a) {
     case 4:
         if ((a->animFrame - ((Entry *)a->animTable)[a->anim].unk0) % ((((Entry *)a->animTable)[a->anim].unk2 - ((Entry *)a->animTable)[a->anim].unk0) / 2) == 2) {
             Obj_PlaySE_80055424(a, 0xA9);
-            func_800553EC(a, 0);
+            Zako_ShakeCamera_800553EC(a, 0);
         }
-        if (func_80055390(a, -0x64) != 0) {
+        if (Zako_IsOutsideArea_80055390(a, -0x64) != 0) {
             if (func_8013F9C0(a, 0) != 0) {
-                func_80055AC0(a, a->homeX, a->homeZ, 8);
+                Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 8);
             } else {
                 a->state = 0x17;
                 a->anim = 0xA;
@@ -121,15 +121,15 @@ void func_8013FB34(Zako *a) {
                 a->turnSpeed = 0x5B;
             }
         } else {
-            func_80055C20(a, 8);
-            if (func_800567D8(a, 0xB4, 0, 0) != 0) {
-                if (func_8005656C(a, a->posX, a->posY, a->posZ, 0x400) != 0) {
+            Zako_ChasePlayer_80055C20(a, 8);
+            if (Zako_SeesPlayer_800567D8(a, 0xB4, 0, 0) != 0) {
+                if (Zako_IsPlayerOutOfRange_8005656C(a, a->posX, a->posY, a->posZ, 0x400) != 0) {
                     a->state = 0x13;
                     a->anim = 0xA;
                     a->animFrame = ((Entry *)a->animTable)[0xA].unk2 - 1;
                     a->turnSpeed = 0x5B;
                     Obj_Countdown_800558AC(a, 0x3C);
-                } else if (func_800567D8(a, 0x78, 0x804, 0x200) != 0) {
+                } else if (Zako_SeesPlayer_800567D8(a, 0x78, 0x804, 0x200) != 0) {
                     a->state = 9;
                     a->anim = 6;
                     a->turnLeft = 0;
@@ -139,11 +139,11 @@ void func_8013FB34(Zako *a) {
                 }
             }
         }
-        func_80055480(a);
+        Zako_WalkSnap_80055480(a);
         break;
     case 19:
         if (a->anim == 0xA) {
-            func_8005698C(a);
+            Zako_TurnToPlayer_8005698C(a);
             a->animFrame -= 3;
             if (a->animFrame < ((Entry *)a->animTable)[a->anim].unk0 + 0x14) {
                 a->anim = 9;
@@ -152,7 +152,7 @@ void func_8013FB34(Zako *a) {
             }
         } else {
             if (a->countdown >= 0x15) {
-                func_8005698C(a);
+                Zako_TurnToPlayer_8005698C(a);
             }
             if (Obj_Countdown_800558AC(a, -1) == 0) {
                 a->state = 0x11;
@@ -162,7 +162,7 @@ void func_8013FB34(Zako *a) {
         }
         break;
     case 17:
-        if (func_80055390(a, 0) != 0 || func_8013F760(a, -0x1E) != 0) {
+        if (Zako_IsOutsideArea_80055390(a, 0) != 0 || func_8013F760(a, -0x1E) != 0) {
             a->state = 0x12;
             a->unk44 = 0xC8;
             Obj_Countdown_800558AC(a, 0x5A);
@@ -192,7 +192,7 @@ void func_8013FB34(Zako *a) {
         }
         break;
     case 23:
-        func_8005698C(a);
+        Zako_TurnToPlayer_8005698C(a);
         a->animFrame -= 3;
         if (a->animFrame < ((Entry *)a->animTable)[a->anim].unk0 + 0x14) {
             a->anim = 9;
@@ -201,7 +201,7 @@ void func_8013FB34(Zako *a) {
         }
         break;
     case 22:
-        func_8005698C(a);
+        Zako_TurnToPlayer_8005698C(a);
         switch (a->anim) {
         case 9:
             m = D_800EC410.frame % 60;
@@ -254,7 +254,7 @@ void func_8013FB34(Zako *a) {
         }
         break;
     case 13:
-        func_800570F4(a, ((Entry *)a->animTable)[a->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(a, ((Entry *)a->animTable)[a->anim].unk2);
         if (a->countdown != 0) {
             func_8013E9D8(a);
             if (a->countdown >= 0xB) {
@@ -269,21 +269,21 @@ void func_8013FB34(Zako *a) {
         }
         if (Obj_Countdown_800558AC(a, -1) == 0) {
             a->velY += 7;
-            y = func_80056C78(a, 0, 0, 0);
+            y = Zako_GetGroundY_80056C78(a, 0, 0, 0);
             if (y < a->posY + a->velY) {
                 a->posY = y;
                 a->state = 8;
                 a->anim = 5;
                 a->animFrame = ((Entry *)a->animTable)[5].unk0;
                 Obj_PlaySE_80055424(a, 0x95);
-                func_800553EC(a, 0);
+                Zako_ShakeCamera_800553EC(a, 0);
             } else {
                 a->posY += a->velY;
             }
         }
         break;
     case 20:
-        func_80052058(a, 0x3F);
+        Zako_LoadModel_80052058(a, 0x3F);
         func_8013EB94(a, 5);
         a->state = 6;
         a->contact = 0;
@@ -302,17 +302,17 @@ void func_8013FB34(Zako *a) {
         }
         break;
     case 7:
-        func_80055AC0(a, a->homeX, a->homeZ, 0x1E);
+        Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x1E);
         Obj_ApplyVelocity_80055510(a);
         a->velY += 5;
-        func_8005815C(a, 0xC8, a->posX, a->posY - 0x15E, a->posZ, 0x801, 0x201);
+        Zako_AddHitSphere_8005815C(a, 0xC8, a->posX, a->posY - 0x15E, a->posZ, 0x801, 0x201);
         if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
             a->state = 8;
             a->anim = 5;
             a->animFrame = ((Entry *)a->animTable)[5].unk0;
             Obj_PlaySE_80055424(a, 0x95);
-            func_800553EC(a, 0);
-            func_80055480(a);
+            Zako_ShakeCamera_800553EC(a, 0);
+            Zako_WalkSnap_80055480(a);
             func_8013E908(a);
         }
         break;
@@ -331,16 +331,16 @@ void func_8013FB34(Zako *a) {
                 Obj_PlaySE_80055424(a, 0x6D);
             }
             a->unk44 = 1;
-            if (func_8005830C(a, 0) == 6) {
+            if (Zako_PopHitResult_8005830C(a, 0) == 6) {
                 a->flags.w |= 1;
             }
             a->hit[0] = func_8013F80C(a);
         } else if (a->flags.w & 1) {
             func_8013F80C(a);
         }
-        d = func_80056C78(a, a->velX, 0, a->velZ);
+        d = Zako_GetGroundY_80056C78(a, a->velX, 0, a->velZ);
         if ((a->posY - d >= 0 ? a->posY - d : -(a->posY - d)) < 0xC8) {
-            func_80055480(a);
+            Zako_WalkSnap_80055480(a);
         }
         if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
             if ((a->flags.w & 1) && D_800EC410.unk8158 == 7) {
@@ -373,7 +373,7 @@ void func_8013FB34(Zako *a) {
         if (a->animFrame < u0 + 0x14) {
             func_8013F80C(a);
         } else if (a->animFrame == u0 + 0x20) {
-            func_8005815C(a, 0x12C, a->posX + ((a->dir.vx * 25) >> 9), a->posY - 0x190, a->posZ + ((a->dir.vz * 25) >> 9), 0x801, 0x204);
+            Zako_AddHitSphere_8005815C(a, 0x12C, a->posX + ((a->dir.vx * 25) >> 9), a->posY - 0x190, a->posZ + ((a->dir.vz * 25) >> 9), 0x801, 0x204);
         }
         if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
             a->unk44 = 0xC8;
@@ -387,25 +387,25 @@ void func_8013FB34(Zako *a) {
             Obj_ApplyVelocity_80055510(a);
             func_8013E9D8(a);
             if (a->posY < a->homeY - 0x400) {
-                func_80055AC0(a, a->homeX, a->homeZ, 0x50);
+                Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x50);
                 a->state = 0x10;
             }
         }
         break;
     case 16:
-        func_800570F4(a, ((Entry *)a->animTable)[a->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(a, ((Entry *)a->animTable)[a->anim].unk2);
         if (Obj_Countdown_800558AC(a, -1) == 0) {
             a->velY += 7;
-            t = func_80056C78(a, 0, 0, 0);
+            t = Zako_GetGroundY_80056C78(a, 0, 0, 0);
             if (t < a->posY + a->velY) {
                 a->posY = t;
                 a->state = 8;
                 a->anim = 5;
                 a->animFrame = ((Entry *)a->animTable)[5].unk0;
                 Obj_PlaySE_80055424(a, 0x95);
-                func_800553EC(a, 0);
+                Zako_ShakeCamera_800553EC(a, 0);
             } else {
-                func_80055AC0(a, a->homeX, a->homeZ, 0x50);
+                Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x50);
                 Obj_ApplyVelocity_80055510(a);
             }
         }
@@ -430,7 +430,7 @@ void func_8013FB34(Zako *a) {
     case 21:
         func_8013E674(a);
         if (Obj_Countdown_800558AC(a, -1) == 0) {
-            func_80051EB8(a, 1);
+            Zako_Kill_80051EB8(a, 1);
         }
         break;
     }

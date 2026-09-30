@@ -22,12 +22,12 @@ extern void func_8013E134(Zako *);
 extern void func_8013EB3C(Zako *);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void func_8013E22C(Zako *);
-extern void func_800570F4(Zako *, s32);
-extern void func_8005698C(Zako *);
+extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void func_8013E2B0(Zako *, s32);
 extern void func_8013E948(Zako *);
 extern void func_8013EB00(Zako *);
-extern void func_80051DEC(Zako *);
+extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void func_8013E994(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013E8A0(Zako *);
@@ -36,8 +36,8 @@ extern void func_8013E26C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013E740(Zako *);
 extern void func_8013DAC8(Zako *);
-extern void func_80051EB8(Zako *, s32);
-extern void func_8005218C(Zako *);
+extern void Zako_Kill_80051EB8(Zako *, s32);
+extern void Zako_DropItems_8005218C(Zako *);
 extern void func_8006EDD8(Vec3s *, s32, s32, s32);
 extern void func_800702E4(Vec3s *, void *, s32, s32, s32);
 extern void func_8013EC44(Zako *);
@@ -64,8 +64,8 @@ void func_8013EDBC(Zako *arg0) {
         }
         break;
     case 2:
-        func_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
-        func_8005698C(arg0);
+        Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
+        Zako_TurnToPlayer_8005698C(arg0);
         func_8013E2B0(arg0, 0);
         arg0->posY += arg0->velY;
         arg0->velY += 7;
@@ -80,16 +80,16 @@ void func_8013EDBC(Zako *arg0) {
     case 3:
         func_8013E948(arg0);
         func_8013E2B0(arg0, 1);
-        func_8005698C(arg0);
+        Zako_TurnToPlayer_8005698C(arg0);
         if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
             func_8013EB00(arg0);
-            func_80051DEC(arg0);
+            Zako_EnableCollision_80051DEC(arg0);
         }
         break;
     case 4:
         func_8013E948(arg0);
         func_8013E2B0(arg0, 1);
-        func_8005698C(arg0);
+        Zako_TurnToPlayer_8005698C(arg0);
         func_8013E994(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0 && arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
             arg0->state = 5;
@@ -100,7 +100,7 @@ void func_8013EDBC(Zako *arg0) {
     case 5:
         func_8013E948(arg0);
         func_8013E2B0(arg0, 1);
-        func_8005698C(arg0);
+        Zako_TurnToPlayer_8005698C(arg0);
         func_8013E8A0(arg0);
         break;
     case 6:
@@ -162,8 +162,8 @@ void func_8013EDBC(Zako *arg0) {
         }
         func_8013DAC8(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            func_80051EB8(arg0, 1);
-            func_8005218C(arg0);
+            Zako_Kill_80051EB8(arg0, 1);
+            Zako_DropItems_8005218C(arg0);
             Obj_PlaySE_80055424(arg0, 0x6E);
             v.x = arg0->posX;
             v.y = arg0->posY - 200;

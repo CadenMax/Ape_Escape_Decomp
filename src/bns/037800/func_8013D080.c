@@ -1,12 +1,12 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_80056E70(Zako *, s32, s32);
+extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
 
 void func_8013D080(Zako *arg0, s16 arg1) {
     s16 var_v0;
 
-    func_80056E70(arg0, 2, arg1);
+    Zako_SetStateAnim_80056E70(arg0, 2, arg1);
     if (arg1 == 5) {
         arg0->viewRadius = -0xA0;
         var_v0 = 0x78;

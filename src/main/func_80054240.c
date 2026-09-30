@@ -10,6 +10,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Spike_IsWithinBoxXYZ_80056ECC(Zako *arg0, s32 arg1);
 extern u16 D_800AE9D0;
 
+// plays a random SE 0x70/0x71 at frame start+8 of anim 0 while Spike is within the 0x600 box; func_800542E0 + 11 BNS handlers
 void func_80054240(Zako *arg0) {
     u16 temp_v0;
 

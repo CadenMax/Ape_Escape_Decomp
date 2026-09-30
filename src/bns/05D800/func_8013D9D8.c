@@ -13,16 +13,16 @@ typedef struct {
 
 extern Counter D_800E7860;
 
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern s8 func_8008850C(s32, s32, s32 *);
-extern void func_800585F0(Zako *, s32, s32, s32);
+extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_8013D98C(Zako *);
 extern void func_800881F8(s32);
-extern void func_80051EB8(Zako *, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 
 void func_8013D9D8(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
@@ -39,8 +39,8 @@ void func_8013D9D8(Zako *obj) {
         obj->flags.w &= ~0x1000;
         obj->pathIdx = 1;
         obj->flags.w &= ~0x40;
-        func_80058658(obj, 0);
-        func_8005868C(obj, 1);
+        Zako_WarpToPathPoint_80058658(obj, 0);
+        Zako_FacePathPoint_8005868C(obj, 1);
         obj->velY = 0x64;
         obj->homeY = obj->posY;
         obj->posY += 0x3E8;
@@ -72,7 +72,7 @@ void func_8013D9D8(Zako *obj) {
         }
         break;
     case 3:
-        func_800585F0(obj, 0x28, 0, 1);
+        Zako_FollowPath_800585F0(obj, 0x28, 0, 1);
         if (obj->pathIdx == 0) {
             obj->state = 4;
             obj->velY = 0;
@@ -89,7 +89,7 @@ void func_8013D9D8(Zako *obj) {
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             func_800881F8(obj->unk7C);
             D_800E7860.unk1--;
-            func_80051EB8(obj, 0);
+            Zako_Kill_80051EB8(obj, 0);
         }
         break;
     }

@@ -17,7 +17,7 @@ extern s32 D_80144650;
 extern Thing D_80144658[];
 
 extern void func_8013EEDC();
-extern void func_80051E54(Zako *);
+extern void Zako_DisableCollision_80051E54(Zako *);
 
 void func_8013FBDC(Zako *a) {
     SubThing *p;
@@ -55,7 +55,7 @@ void func_8013FBDC(Zako *a) {
     a->unkDE = 0;
     a->unk8F = 0;
     a->posY -= 0xBB8;
-    func_80051E54(a);
+    Zako_DisableCollision_80051E54(a);
     D_80144650 = 0;
     D_800E7860[1]++;
 }

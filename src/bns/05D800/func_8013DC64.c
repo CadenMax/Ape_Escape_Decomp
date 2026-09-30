@@ -10,12 +10,12 @@ extern u8 D_800E7860[];
 
 extern void func_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 func_80058240(Zako *, s32, s32, s32, s32, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 extern void func_8013D3BC(s32, s32, s32);
-extern s32 func_8005830C(Zako *, s32);
-extern void func_80051DEC(Zako *);
-extern void func_80051E54(Zako *);
-extern void func_80051EB8(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
+extern void Zako_EnableCollision_80051DEC(Zako *);
+extern void Zako_DisableCollision_80051E54(Zako *);
+extern void Zako_Kill_80051EB8(Zako *, s32);
 
 void func_8013DC64(Zako *e) {
     s32 state;
@@ -43,12 +43,12 @@ void func_8013DC64(Zako *e) {
             e->animFrame = ((AnimEntry *)e->animTable)[1].unk0;
             Obj_PlaySE_80055424(e, 0x79);
             e->flags.w &= ~1;
-            e->hit[0] = func_80058240(e, 0xFA, (s16)e->posX, (s16)e->posY, (s16)e->posZ, 0xA01, 0x203);
+            e->hit[0] = Zako_AddHitSphereNear_80058240(e, 0xFA, (s16)e->posX, (s16)e->posY, (s16)e->posZ, 0xA01, 0x203);
             func_8013D3BC((s16)e->posX, (s16)e->posY, (s16)e->posZ);
         }
         break;
     case 2:
-        if (func_8005830C(e, 0) == 6) {
+        if (Zako_PopHitResult_8005830C(e, 0) == 6) {
             e->flags.w |= 1;
         }
         flags = e->flags.w;
@@ -57,15 +57,15 @@ void func_8013DC64(Zako *e) {
             frame = e->animFrame;
             if (frame == base + 1) {
                 e->flags.w = flags | 0x4002;
-                func_80051DEC(e);
+                Zako_EnableCollision_80051DEC(e);
             } else if (frame == base + 0x2A) {
-                func_80051E54(e);
+                Zako_DisableCollision_80051E54(e);
                 e->flags.w &= ~0x4000;
                 e->flags.w &= ~2;
             }
         }
         if (e->animFrame >= ((AnimEntry *)e->animTable)[e->anim].unk2) {
-            func_80051EB8(e, 0);
+            Zako_Kill_80051EB8(e, 0);
             D_800E7860[1]--;
         }
         break;

@@ -1,13 +1,13 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 func_8005848C(Zako *, void *, s32, s32);
+extern s32 Zako_IsNearPathPoint_8005848C(Zako *, void *, s32, s32);
 
 s32 func_8013E7CC(Zako *arg0, s32 arg1) {
     s32 temp;
     u16 val;
 
-    if ((func_8005848C(arg0, &arg0->posX, arg1 * 2, arg0->pathIdx) << 16) != 0) {
+    if ((Zako_IsNearPathPoint_8005848C(arg0, &arg0->posX, arg1 * 2, arg0->pathIdx) << 16) != 0) {
         return 1;
     }
 

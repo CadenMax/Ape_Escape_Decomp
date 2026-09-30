@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void Obj_Countdown_800558AC(Zako *, s32);
-extern void func_80051E54(Zako *);
+extern void Zako_DisableCollision_80051E54(Zako *);
 
 void func_8014074C(Zako *obj) {
     s16 temp;
@@ -21,5 +21,5 @@ void func_8014074C(Zako *obj) {
     obj->flags.w &= ~0x1000;
     obj->animFrame = obj->animTable[2];
     Obj_Countdown_800558AC(obj, (s16)(temp % 60) + 60);
-    func_80051E54(obj);
+    Zako_DisableCollision_80051E54(obj);
 }

@@ -3,6 +3,7 @@
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
+// ZakoAI type 0x05: SE 0xA1 once each time unkA8 turns positive (unkAA latch)
 void func_800539D4(Zako *arg0) {
     if (arg0->unkA8 > 0) {
         if (arg0->unkAA == 0) {

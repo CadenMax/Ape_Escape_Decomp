@@ -8,9 +8,9 @@ typedef struct Anim {
 
 extern s32 func_8013D280(void);
 extern void func_8013E88C(Zako *);
-extern s32 func_80055390(Zako *, s32);
+extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern void func_8013EC24(Zako *);
-extern void func_80055A08(Zako *, s32);
+extern void Zako_StepOrbitAngle_80055A08(Zako *, s32);
 extern void func_8013EBC0(Zako *);
 extern void func_8013E4E0(Zako *);
 extern void func_8013E864(void);
@@ -24,12 +24,12 @@ s32 func_8013EC70(Zako *arg0) {
     }
     if (arg0->kbMode != 0) {
         temp_s1 = arg0->animFrame - ((Anim *)arg0->animTable)[arg0->anim].unk0;
-        if (func_80055390(arg0, 0) != 0) {
+        if (Zako_IsOutsideArea_80055390(arg0, 0) != 0) {
             arg0->velX = 0;
             arg0->velZ = 0;
         }
         func_8013EC24(arg0);
-        func_80055A08(arg0, 0x1C);
+        Zako_StepOrbitAngle_80055A08(arg0, 0x1C);
         func_8013EBC0(arg0);
         func_8013E4E0(arg0);
         if (arg0->life == 0 && temp_s1 == 0x20) {

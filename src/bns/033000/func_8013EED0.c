@@ -11,9 +11,9 @@ extern Zako D_800E6A20_zako[];
 extern void func_8013EE80(Zako *, Zako *);
 extern void func_8013EE34(Zako *);
 extern s32 func_80057160(Zako *, s32, s32);
-extern void func_80051EB8(Zako *, s32);
-extern s32 func_800567D8(Zako *, s32, s32, s32);
-extern s32 func_80056BE4(s32, s32, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
+extern s32 Zako_SpawnType_80056BE4(s32, s32, s32);
 extern void func_8013E934(s32, Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
@@ -36,7 +36,7 @@ void func_8013EED0(Zako *e) {
     func_8013EE80(e, other);
     func_8013EE34(e);
     if (other->life == 0) {
-        func_80051EB8(e, 0);
+        Zako_Kill_80051EB8(e, 0);
     }
     switch (e->state) {
     case 1:
@@ -45,8 +45,8 @@ void func_8013EED0(Zako *e) {
             e->animFrame = ((AnimEntry *)e->animTable)[e->anim].unk0;
         }
         if (other->animFrame == 0) {
-            if (func_800567D8(e, 0x5A, 0xB50, 0x600) != 0) {
-                func_8013E934(func_80056BE4(0x4F, 0, e->slot), e);
+            if (Zako_SeesPlayer_800567D8(e, 0x5A, 0xB50, 0x600) != 0) {
+                func_8013E934(Zako_SpawnType_80056BE4(0x4F, 0, e->slot), e);
                 e->state = 2;
                 e->anim = 9;
                 e->animFrame = ((AnimEntry *)e->animTable)[e->anim].unk0;

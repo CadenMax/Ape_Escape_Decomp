@@ -7,14 +7,14 @@ typedef struct Unk8013D088 {
     /* 0x08 */ u16 unk8;
 } Unk8013D088;
 
-extern void func_80052058(Zako *, s32);
-extern void func_80052154(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetAnimSet_80052154(Zako *, s32);
 
 void func_8013D000(Zako *arg0) {
     s32 temp;
 
-    func_80052058(arg0, 0x69);
-    func_80052154(arg0, 0x69);
+    Zako_LoadModel_80052058(arg0, 0x69);
+    Zako_SetAnimSet_80052154(arg0, 0x69);
     temp = arg0->type;
     arg0->turnSpeed = 0x5B;
     arg0->unkCD = 2;

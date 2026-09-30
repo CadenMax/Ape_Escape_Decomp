@@ -37,10 +37,10 @@ extern void func_8013FAC0(Shot *);
 extern void func_8013FB00(Shot *);
 extern s32 func_8013FA7C(Shot *);
 extern void func_8013F550(s32);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, Vec3s *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern s32 func_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
+extern s32 Zako_AddHitSphere_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
 
 void func_8013FB40(void) {
     Vec3s pos;
@@ -61,7 +61,7 @@ void func_8013FB40(void) {
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
-            res = func_8005830C(owner, 0);
+            res = Zako_PopHitResult_8005830C(owner, 0);
             if (func_8013FA7C(p) != 0 || owner->posY + 0x600 < p->y || res == 6) {
                 tmp.x = p->x;
                 tmp.y = p->y;
@@ -79,7 +79,7 @@ void func_8013FB40(void) {
                 g->unk60.vz = p->vz;
                 func_80030200(&g->unk60, &g->unk60);
                 func_8013F550(3);
-                owner->hit[0] = func_8005815C(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
+                owner->hit[0] = Zako_AddHitSphere_8005815C(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
             }
         }
     }

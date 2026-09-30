@@ -10,9 +10,9 @@ extern u16 D_800AE9D0;
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013F984(SVECTOR *, SVECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern s32 func_8005830C(Zako *, s32);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 
 void func_8013FAF4(Zako *obj, SVECTOR *pos) {
     SVECTOR v;
@@ -49,11 +49,11 @@ void func_8013FAF4(Zako *obj, SVECTOR *pos) {
         func_8013F984(pos, &v);
     }
     if (!(obj->flags.w & 1)) {
-        if (func_8005830C(obj, 0) == 6) {
+        if (Zako_PopHitResult_8005830C(obj, 0) == 6) {
             obj->flags.w |= 1;
             Obj_Countdown_800558AC(obj, 0x1E);
         } else {
-            obj->hit[0] = func_80058240(obj, 0x400, pos->vx, pos->vy, pos->vz, 0x401, 0x103);
+            obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 0x400, pos->vx, pos->vy, pos->vz, 0x401, 0x103);
         }
     }
 }

@@ -6,8 +6,8 @@ typedef struct {
     u16 unk2;
 } Unk88;
 
-extern void func_80052600(Zako *);
-extern void func_80052884(Zako *);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitFX_80052884(Zako *);
 
 s32 func_80140900(Zako *e) {
     if ((e->contact >> 28) == 0xB) {
@@ -15,8 +15,8 @@ s32 func_80140900(Zako *e) {
         e->prevAnim = e->anim;
         e->anim = e->unkCD;
         e->animFrame = ((Unk88 *)e->animTable)[e->anim].unk0;
-        func_80052600(e);
-        func_80052884(e);
+        Zako_TakeHit_80052600(e);
+        Zako_PlayHitFX_80052884(e);
         return 1;
     }
     return 0;

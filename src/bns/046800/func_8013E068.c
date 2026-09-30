@@ -8,8 +8,8 @@ typedef struct Entry {
 } Entry;
 
 extern Player D_800EC2A0_player;
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_8013D850(Zako *);
 extern s32 func_8013DC34(Zako *, s32);
 extern s32 func_8013D8BC(Zako *);
@@ -41,8 +41,8 @@ void func_8013E068(Zako *obj) {
         obj->unkA6 -= 0x190;
         obj->flags.w &= ~0x80000;
         if (obj->pathLen != 0) {
-            func_80058658(obj, 0);
-            func_8005868C(obj, 1);
+            Zako_WarpToPathPoint_80058658(obj, 0);
+            Zako_FacePathPoint_8005868C(obj, 1);
             obj->pathIdx = 0;
             obj->turnSpeed = 0x5B;
         }

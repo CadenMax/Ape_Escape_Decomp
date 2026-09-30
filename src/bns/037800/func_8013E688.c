@@ -12,8 +12,8 @@ typedef struct Unk8013E688 {
 extern Unk8013E688 *func_800721D0(int);
 extern void func_8006B42C(u16 *);
 extern void Obj_PlaySE_80055424(Zako *, int);
-extern void func_800525C0(Zako *, Unk8013E688 *);
-extern void func_80052058(Zako *, int);
+extern void Zako_TakeDamage_800525C0(Zako *, Unk8013E688 *);
+extern void Zako_LoadModel_80052058(Zako *, int);
 
 void func_8013E688(Zako *arg0) {
     u16 sp10[3];
@@ -26,13 +26,13 @@ void func_8013E688(Zako *arg0) {
         sp10[2] = temp->unk8;
         func_8006B42C(sp10);
         Obj_PlaySE_80055424(arg0, 0xB7);
-        func_800525C0(arg0, func_800721D0((u16) arg0->contact & 0xFFF));
+        Zako_TakeDamage_800525C0(arg0, func_800721D0((u16) arg0->contact & 0xFFF));
         arg0->hitFlash = 0x14;
         if (arg0->life == 0) {
             arg0->state = 6;
             arg0->anim = 4;
             arg0->animFrame = arg0->animTable[8];
-            func_80052058(arg0, 0x78);
+            Zako_LoadModel_80052058(arg0, 0x78);
             Obj_PlaySE_80055424(arg0, 0xB8);
         } else {
             Obj_PlaySE_80055424(arg0, 0xB6);

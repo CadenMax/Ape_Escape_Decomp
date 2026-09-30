@@ -3,15 +3,16 @@
 #include "zako.h"
 
 extern Player D_800EC2A0_player;
-extern s32 func_8005656C(Zako *, s32, s32, s32, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_80053CD4(Zako *);
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
 
+// ZakoAI type 0x05: if the player is inside the home area enter state 2 (arg1) or state 3 facing the player; SE 0x6F/0x63
 s32 func_80053D08(Zako *arg0, s32 arg1) {
-    if (func_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->unkA6) != 0) {
+    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->unkA6) != 0) {
         return 0;
     }
     if (arg1 != 0) {

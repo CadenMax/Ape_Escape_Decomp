@@ -1,12 +1,12 @@
 #include "ctx.h"
 
-extern s32 func_80055390(s32 arg0, s32 arg1);
-extern void func_80055480(s32 arg0);
+extern s32 Zako_IsOutsideArea_80055390(s32 arg0, s32 arg1);
+extern void Zako_WalkSnap_80055480(s32 arg0);
 extern s32 D_80145D24;
 
 void func_801409AC(s32 arg0, s32 arg1) {
-    if (func_80055390(arg0, 0) == 0) {
-        func_80055480(arg0);
+    if (Zako_IsOutsideArea_80055390(arg0, 0) == 0) {
+        Zako_WalkSnap_80055480(arg0);
         return;
     }
     if ((arg1 != 0) && (D_80145D24 >= 0x1E)) {

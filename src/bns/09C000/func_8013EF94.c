@@ -6,7 +6,7 @@ typedef struct AnimEntry {
     u16 unk2;
 } AnimEntry;
 
-extern void func_80052058(Zako *, s32);
+extern void Zako_LoadModel_80052058(Zako *, s32);
 
 void func_8013EF94(Zako *arg0) {
     s32 temp_v1;
@@ -15,10 +15,10 @@ void func_8013EF94(Zako *arg0) {
     temp_a1 = ((AnimEntry *)arg0->animTable)[arg0->anim].unk2;
     temp_v1 = arg0->animFrame;
     if (temp_v1 == temp_a1 - 0xA) {
-        func_80052058(arg0, 0xB1);
+        Zako_LoadModel_80052058(arg0, 0xB1);
     } else if (temp_v1 == temp_a1 - 8) {
-        func_80052058(arg0, 0x18);
+        Zako_LoadModel_80052058(arg0, 0x18);
     } else if (temp_v1 == temp_a1 - 2) {
-        func_80052058(arg0, 0xB3);
+        Zako_LoadModel_80052058(arg0, 0xB3);
     }
 }

@@ -14,9 +14,9 @@ extern void func_80058154(Zako *, s16);
 extern void func_8013DEEC(Zako *, s32);
 extern void func_8013E05C(Zako *);
 extern s32 func_8013DFEC(Zako *);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
-extern void func_80051EB8(Zako *, s32);
-extern void func_8005218C(Zako *);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern void Zako_Kill_80051EB8(Zako *, s32);
+extern void Zako_DropItems_8005218C(Zako *);
 
 void func_8013E52C(Zako *a) {
     if (((a->flags.w >> 3) & 1) == 0) {
@@ -54,17 +54,17 @@ void func_8013E52C(Zako *a) {
         func_8013E05C(a);
         func_8013DEEC(a, 2);
         if (func_8013DFEC(a) == 0) {
-            a->hit[0] = func_80058240(a, 0xAA, a->posX, a->posY, a->posZ, 1, 0x201);
+            a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0xAA, a->posX, a->posY, a->posZ, 1, 0x201);
             if (Obj_Countdown_800558AC(a, -1) == 0) {
-                func_80051EB8(a, 0);
+                Zako_Kill_80051EB8(a, 0);
             }
         }
         break;
     case 6:
         func_8013DEEC(a, 2);
         if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
-            func_80051EB8(a, 1);
-            func_8005218C(a);
+            Zako_Kill_80051EB8(a, 1);
+            Zako_DropItems_8005218C(a);
         }
         break;
     }

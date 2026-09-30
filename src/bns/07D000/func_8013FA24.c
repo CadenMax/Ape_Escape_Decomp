@@ -3,8 +3,8 @@
 
 
 extern s32 func_80057160(Zako *, s32, s32);
-extern void func_80058658(Zako *, s32);
-extern void func_8005868C(Zako *, s32);
+extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_8013F9F4(Zako *);
 extern s32 D_80142000;
 
@@ -33,8 +33,8 @@ void func_8013FA24(Zako *arg0) {
     t = arg0->pathLen;
     arg0->flags.w &= ~0x1000;
     if (t != 0) {
-        func_80058658(arg0, 0);
-        func_8005868C(arg0, 1);
+        Zako_WarpToPathPoint_80058658(arg0, 0);
+        Zako_FacePathPoint_8005868C(arg0, 1);
     }
     func_8013F9F4(arg0);
 }

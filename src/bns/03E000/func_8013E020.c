@@ -29,8 +29,8 @@ extern D_801413F0_s D_801413F0;
 extern Lives D_800E7860;
 
 extern Target *func_800721D0(s32);
-extern void func_800525C0(Zako *, Target *);
-extern void func_8005242C(Zako *, Target *);
+extern void Zako_TakeDamage_800525C0(Zako *, Target *);
+extern void Zako_ApplyKnockback_8005242C(Zako *, Target *);
 extern void func_800573C0(Zako *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
@@ -53,9 +53,9 @@ void func_8013E020(Zako *arg0) {
     if ((t->unk24 & 0xFF00) == 0xD00) {
         return;
     }
-    func_800525C0(arg0, t);
+    Zako_TakeDamage_800525C0(arg0, t);
     if (arg0->life == 0) {
-        func_8005242C(arg0, t);
+        Zako_ApplyKnockback_8005242C(arg0, t);
         D_801413F0.unk00 = 2;
         D_801413F0.unk08 = 0;
         D_801413F0.unk0C = 0;

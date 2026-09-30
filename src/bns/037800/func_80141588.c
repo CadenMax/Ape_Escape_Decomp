@@ -11,8 +11,8 @@ extern void func_801413F8(Zako *);
 extern void func_80141504(Zako *);
 extern void func_801412C4(Zako *);
 extern void func_801413AC(Zako *, s32);
-extern s32 func_800572EC(Zako *);
-extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern s32 Zako_UpdateLeap_800572EC(Zako *);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 void func_80141588(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
@@ -50,7 +50,7 @@ void func_80141588(Zako *obj) {
         if (++obj->unk8F == 2) {
             func_801413AC(obj, 0x68);
         }
-        if (func_800572EC(obj) != 0) {
+        if (Zako_UpdateLeap_800572EC(obj) != 0) {
             obj->state = 4;
             obj->velY = 0;
             obj->velX >>= 1;
@@ -58,7 +58,7 @@ void func_80141588(Zako *obj) {
             func_801413AC(obj, 0x47);
         }
         if (((Entry *)obj->animTable)[obj->anim].unk0 + 0x1E < obj->animFrame) {
-            func_80058240(obj, 0x6E, obj->posX, obj->posY - 0x50, obj->posZ, 0xA01, 0x203);
+            Zako_AddHitSphereNear_80058240(obj, 0x6E, obj->posX, obj->posY - 0x50, obj->posZ, 0xA01, 0x203);
         }
         break;
     case 4:
