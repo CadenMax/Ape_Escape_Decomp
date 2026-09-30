@@ -18,34 +18,34 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySEAt_80087AF8(s32);
 
-s32 Gimmick_AppearOnTriggerUpdate_80141B4C(Msg *arg0) {
+s32 Gimmick_AppearOnTriggerUpdate_80141B4C(Msg *self) {
     RoomObj *obj;
     SpawnEntry *slot;
     int mode;
     int idx;
     int st;
-    int e;
+    int mdl;
 
-    obj = &D_800EC410_game.roomObjs[arg0->unk4];
-    mode = arg0->unk2;
+    obj = &D_800EC410_game.roomObjs[self->unk4];
+    mode = self->unk2;
     switch (mode) {
     case 0:
-        idx = arg0->unkA;
+        idx = self->unkA;
         if (idx >= 0) {
             slot = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + idx * 24);
             st = slot->state;
             if (st == 1) {
-                e = obj->model;
-                if (e >= 0) {
-                    D_800B4E24_roomModels[e].areaMask = 0xFFFF;
+                mdl = obj->model;
+                if (mdl >= 0) {
+                    D_800B4E24_roomModels[mdl].areaMask = 0xFFFF;
                 }
                 obj->flags = (obj->flags & 0xFFF0) | 2;
-                arg0->unk2 = st;
+                self->unk2 = st;
             }
         }
         break;
     case 1:
-        if (obj->unk32 == arg0->unkE) {
+        if (obj->unk32 == self->unkE) {
             Sound_PlaySEAt_80087AF8(0x9B);
         }
         break;

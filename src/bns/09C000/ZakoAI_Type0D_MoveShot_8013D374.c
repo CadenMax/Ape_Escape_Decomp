@@ -4,21 +4,21 @@
 extern void Effect_SpawnSmokeStill_8006D5C8(SVECTOR *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 
-void ZakoAI_Type0D_MoveShot_8013D374(Zako *arg0) {
-    SVECTOR sp20;
+void ZakoAI_Type0D_MoveShot_8013D374(Zako *z) {
+    SVECTOR pos;
 
-    if (arg0->unk8F != 0) {
-        arg0->unk8F++;
-        arg0->unkBC += arg0->velX;
-        arg0->unkBE += arg0->velY;
-        arg0->unkC0 += arg0->velZ;
-        sp20.vx = arg0->unkBC;
-        sp20.vy = arg0->unkBE;
-        sp20.vz = arg0->unkC0;
-        Effect_SpawnSmokeStill_8006D5C8(&sp20);
-        arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x50, sp20.vx, sp20.vy, sp20.vz, arg0->attack, arg0->collFlags);
-        if (arg0->unk8F >= 0x33) {
-            arg0->unk8F = 0;
+    if (z->unk8F != 0) {
+        z->unk8F++;
+        z->unkBC += z->velX;
+        z->unkBE += z->velY;
+        z->unkC0 += z->velZ;
+        pos.vx = z->unkBC;
+        pos.vy = z->unkBE;
+        pos.vz = z->unkC0;
+        Effect_SpawnSmokeStill_8006D5C8(&pos);
+        z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x50, pos.vx, pos.vy, pos.vz, z->attack, z->collFlags);
+        if (z->unk8F >= 0x33) {
+            z->unk8F = 0;
         }
     }
 }

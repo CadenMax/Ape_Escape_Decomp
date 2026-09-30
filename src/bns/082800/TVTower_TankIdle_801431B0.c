@@ -21,7 +21,7 @@ extern void Effect_Spawn_80069918(s32, s16 *);
 extern void Effect_SpawnSmoke_8006D5A8(s16 *);
 
 void TVTower_TankIdle_801431B0(s32 arg0) {
-    s16 sp[3];
+    s16 pos[3];
     StageObj *e;
     s32 tgt;
     s32 cur;
@@ -73,12 +73,12 @@ void TVTower_TankIdle_801431B0(s32 arg0) {
         return;
     }
     if (e->hp < 5) {
-        sp[0] = e->rootTrans[0] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
-        sp[1] = e->rootTrans[1] - ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9);
-        sp[2] = e->rootTrans[2] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
-        Effect_Spawn_80069918(7, sp);
+        pos[0] = e->rootTrans[0] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
+        pos[1] = e->rootTrans[1] - ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9);
+        pos[2] = e->rootTrans[2] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
+        Effect_Spawn_80069918(7, pos);
         if (e->hp < 3) {
-            Effect_SpawnSmoke_8006D5A8(sp);
+            Effect_SpawnSmoke_8006D5A8(pos);
         }
     }
 }

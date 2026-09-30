@@ -66,12 +66,12 @@ void TVTower_TankRidden_801428E4(void) {
     SVECTOR r;
     SVECTOR d;
     s32 sp50[2];
-    StageObj *a;
+    StageObj *tank;
     s32 ang;
     s32 t0, t1, t2;
-    s32 msk;
+    s32 pressed;
 
-    a = D_800B4E84_stageObj;
+    tank = D_800B4E84_stageObj;
     D_800EC2A0_player.groundY = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
     D_800EC2A0_player.prevVelX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.accelX;
     D_800EC2A0_player.prevVelZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.accelZ;
@@ -131,95 +131,95 @@ void TVTower_TankRidden_801428E4(void) {
     D_800EC2A0_player.prevVelY = D_800EC2A0_player.moveY;
     func_80030200(&v, &D_800EC2A0_player.up);
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
-        Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.up, a->boneMats, 0);
-        a->posX = D_800EC2A0_player.posX;
-        a->posY = D_800EC2A0_player.posY;
-        a->posZ = D_800EC2A0_player.posZ;
-        D_800EC2A0_player.rootTrans[0] = a->rootTrans[0] = D_800EC2A0_player.posX;
-        D_800EC2A0_player.rootTrans[1] = a->rootTrans[1] = D_800EC2A0_player.posY - 0x80;
-        D_800EC2A0_player.rootTrans[2] = a->rootTrans[2] = D_800EC2A0_player.posZ;
+        Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.up, tank->boneMats, 0);
+        tank->posX = D_800EC2A0_player.posX;
+        tank->posY = D_800EC2A0_player.posY;
+        tank->posZ = D_800EC2A0_player.posZ;
+        D_800EC2A0_player.rootTrans[0] = tank->rootTrans[0] = D_800EC2A0_player.posX;
+        D_800EC2A0_player.rootTrans[1] = tank->rootTrans[1] = D_800EC2A0_player.posY - 0x80;
+        D_800EC2A0_player.rootTrans[2] = tank->rootTrans[2] = D_800EC2A0_player.posZ;
         D_800F4BF0_boneAngles[0].vx = 0;
         D_800F4BF0_boneAngles[0].vy = 0;
         D_800F4BF0_boneAngles[0].vz = 0;
         D_800F4BF0_boneAngles[1].vx = 0;
         D_800F4BF0_boneAngles[1].vy = 0;
         D_800F4BF0_boneAngles[1].vz = 0;
-        Model_BuildBoneMats_80015524(a, 3);
-        Model_ProjectVerts_80016A80(a);
-        Model_Draw_80017CF4((u8 *)D_800EC410_game.ot + 0x80, &D_800E7DC0_projVerts, a);
+        Model_BuildBoneMats_80015524(tank, 3);
+        Model_ProjectVerts_80016A80(tank);
+        Model_Draw_80017CF4((u8 *)D_800EC410_game.ot + 0x80, &D_800E7DC0_projVerts, tank);
         Matrix_Identity_8004639C(&m);
         m.t[2] = 0x20;
         m.t[1] = -0xC8;
         func_8002FF70(&D_800E9D20_boneMats, &m, &m);
-        Model_ProjectRigid_800161E0(a->extra.subModel, &m, &D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, a->extra.subModel);
+        Model_ProjectRigid_800161E0(tank->extra.subModel, &m, &D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, tank->extra.subModel);
     }
-    if (a->hp < 5 && D_800E6990_cameraCtl.slingshotAim != 1) {
-        r.vx = a->rootTrans[0] + ((RAND() >> 8) + 0xFF80); r.vy = a->rootTrans[1] - (RAND() >> 9); r.vz = a->rootTrans[2] + ((RAND() >> 8) + 0xFF80);
+    if (tank->hp < 5 && D_800E6990_cameraCtl.slingshotAim != 1) {
+        r.vx = tank->rootTrans[0] + ((RAND() >> 8) + 0xFF80); r.vy = tank->rootTrans[1] - (RAND() >> 9); r.vz = tank->rootTrans[2] + ((RAND() >> 8) + 0xFF80);
         Effect_Spawn_80069918(7, &r);
-        if (a->hp < 3) {
+        if (tank->hp < 3) {
             Effect_SpawnSmoke_8006D5A8(&r);
         }
     }
     if (D_800EC410_game.unk815A != 0xB) {
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
-            if ((D_800E5538_padHeld & 0x400) && a->unk8C >= 0x1F) {
+            if ((D_800E5538_padHeld & 0x400) && tank->unk8C >= 0x1F) {
                 func_8002FB20(&D_800F47F0_poseMats);
                 func_8002FB50(&D_800F47F0_poseMats);
                 func_80031250(D_80144610_shellMuzzle, &v, sp50);
                 func_800300D0(&D_800F47F0_poseMats, &D_80144620_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 5);
-                a->unk8C = 0;
+                tank->unk8C = 0;
             } else {
-                a->unk8C++;
+                tank->unk8C++;
             }
-            if ((D_800E5538_padHeld & 0x200) && a->unk8D >= 6) {
+            if ((D_800E5538_padHeld & 0x200) && tank->unk8D >= 6) {
                 func_8002FB20(&D_800F47F0_poseMats);
                 func_8002FB50(&D_800F47F0_poseMats);
                 func_80031250(D_80144618_gunMuzzle, &v, sp50);
                 func_800300D0(&D_800F47F0_poseMats, &D_80144620_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 4);
-                a->unk8D = 0;
+                tank->unk8D = 0;
             } else {
-                a->unk8D++;
+                tank->unk8D++;
             }
         } else {
             d.vx = D_800EC410_game.cameraAt.vx - D_800EC410_game.cameraEye.vx;
             d.vy = D_800EC410_game.cameraAt.vy - D_800EC410_game.cameraEye.vy;
             d.vz = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
             func_80030200(&d, &d);
-            if ((D_800E5538_padHeld & 0x400) && a->unk8C >= 0x1F) {
-                PlayerShot_Fire_80085700(&a->rootTrans[0], &d, 5);
-                a->unk8C = 0;
+            if ((D_800E5538_padHeld & 0x400) && tank->unk8C >= 0x1F) {
+                PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 5);
+                tank->unk8C = 0;
             } else {
-                a->unk8C++;
+                tank->unk8C++;
             }
-            if ((D_800E5538_padHeld & 0x200) && a->unk8D >= 6) {
-                PlayerShot_Fire_80085700(&a->rootTrans[0], &d, 4);
-                a->unk8D = 0;
+            if ((D_800E5538_padHeld & 0x200) && tank->unk8D >= 6) {
+                PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 4);
+                tank->unk8D = 0;
             } else {
-                a->unk8D++;
+                tank->unk8D++;
             }
         }
     }
     if (D_800EC2A0_player.posY >= D_800EC2A0_player.groundY) {
         u16 h = *(u16 *)0x1F8003F8; u16 k;
         k = h >> 1; h &= 1; k &= 7; if (h && k == 0) {
-            a->hp = 0;
+            tank->hp = 0;
         }
     }
     if ((D_800EC2A0_player.contact >> 28) == 0xB) {
-        { s32 n = Collision_GetShape_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; a->hp -= n; }
+        { s32 n = Collision_GetShape_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; tank->hp -= n; }
         Sound_PlaySE_800878D0(0x78);
     }
-    if (a->hp <= 0) {
+    if (tank->hp <= 0) {
         Player_SetMode_8007B3D4(0);
     } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410_game.unk815A != 0xB) {
-        msk = D_800E53E0_pad.held & D_800E53E0_pad.changed;
-        if (msk & 0xA) {
+        pressed = D_800E53E0_pad.held & D_800E53E0_pad.changed;
+        if (pressed & 0xA) {
             Player_SetMode_8007B3D4(0);
             Camera_ClearFollowTimers_8004B85C();
-        } else if (msk & 1) {
+        } else if (pressed & 1) {
             Camera_StartSlingshotAim_8004B4D8();
             Camera_EndRadarView_80048768();
         }

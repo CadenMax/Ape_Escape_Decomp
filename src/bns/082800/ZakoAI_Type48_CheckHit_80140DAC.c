@@ -23,20 +23,20 @@ extern void Zako_PlayHitFX_80052884(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
 
-void ZakoAI_Type48_CheckHit_80140DAC(Zako *arg0) {
-    EntityB *temp;
+void ZakoAI_Type48_CheckHit_80140DAC(Zako *z) {
+    EntityB *shape;
 
-    if ((arg0->contact >> 28) == 0xB) {
-        temp = Collision_GetShape_800721D0(((u16) arg0->contact) & 0xFFF);
-        if ((temp->unk24 & 0xFF00) == 0x800) {
-            arg0->prevAnim = arg0->anim;
-            arg0->anim = arg0->hitAnim;
-            arg0->animFrame = ((AnimEntry *)arg0->animTable)[arg0->anim].unk00;
-            Zako_TakeHit_80052600(arg0);
-            Zako_PlayHitFX_80052884(arg0);
+    if ((z->contact >> 28) == 0xB) {
+        shape = Collision_GetShape_800721D0(((u16) z->contact) & 0xFFF);
+        if ((shape->unk24 & 0xFF00) == 0x800) {
+            z->prevAnim = z->anim;
+            z->anim = z->hitAnim;
+            z->animFrame = ((AnimEntry *)z->animTable)[z->anim].unk00;
+            Zako_TakeHit_80052600(z);
+            Zako_PlayHitFX_80052884(z);
             return;
         }
-        Obj_PlaySE_80055424(arg0, 0x67);
-        Zako_SpawnDeflectSparks_8005746C(arg0, (s16) (temp->unk00 - arg0->posX), (s16) (arg0->posY - temp->unk04), (s16) (temp->unk08 - arg0->posZ));
+        Obj_PlaySE_80055424(z, 0x67);
+        Zako_SpawnDeflectSparks_8005746C(z, (s16) (shape->unk00 - z->posX), (s16) (z->posY - shape->unk04), (s16) (shape->unk08 - z->posZ));
     }
 }

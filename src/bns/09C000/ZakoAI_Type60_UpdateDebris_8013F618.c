@@ -40,12 +40,12 @@ extern void Model_ProjectVerts_80016A80(Particle *);
 extern void Model_DrawEnvOrLit_80016EDC(BigElem *, u8 *, Particle *);
 
 void ZakoAI_Type60_UpdateDebris_8013F618(void) {
-    VECTOR sp10;
-    SVECTOR sp20;
+    VECTOR scale;
+    SVECTOR pos;
     Particle *base;
     Particle *p;
     s32 i;
-    s16 v;
+    s16 s;
 
     base = D_80142C40_type60Debris;
     for (i = 0; i < 16; i++) {
@@ -61,20 +61,20 @@ void ZakoAI_Type60_UpdateDebris_8013F618(void) {
         if (p->unk86 < p->unk28) {
             p->unk28 = p->unk86;
             p->unk72 = -(p->unk72 / 2);
-            sp20.vx = p->unk24;
-            sp20.vy = p->unk28;
-            sp20.vz = p->unk2C;
+            pos.vx = p->unk24;
+            pos.vy = p->unk28;
+            pos.vz = p->unk2C;
         }
         p->unk7C = (p->unk7C + p->unk76) % 4096;
         p->unk7E = (p->unk7E + p->unk78) % 4096;
         p->unk80 = (p->unk80 + p->unk7A) % 4096;
         if (Obj_IsOffscreen_80051430(&p->unk24, 0, 0) == 0) {
             func_80030FC0(&p->unk7C, p->unk14);
-            v = p->unk84;
-            sp10.vz = v;
-            sp10.vy = v;
-            sp10.vx = v;
-            func_80030E80(p->unk14, &sp10);
+            s = p->unk84;
+            scale.vz = s;
+            scale.vy = s;
+            scale.vx = s;
+            func_80030E80(p->unk14, &scale);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
             Model_DrawEnvOrLit_80016EDC((BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);

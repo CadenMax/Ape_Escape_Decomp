@@ -4,12 +4,12 @@
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
 
-void ZakoAI_Type12_TurnStep_80141BB0(Zako *arg0) {
-    s16 temp;
+void ZakoAI_Type12_TurnStep_80141BB0(Zako *z) {
+    s16 h;
 
-    temp = (arg0->heading + arg0->turnSpeed) % 0x1000;
-    arg0->heading = temp;
-    arg0->dir.vx = func_8002FC40(temp);
-    arg0->dir.vz = func_8002FB70(arg0->heading);
-    arg0->turnLeft = 0;
+    h = (z->heading + z->turnSpeed) % 0x1000;
+    z->heading = h;
+    z->dir.vx = func_8002FC40(h);
+    z->dir.vz = func_8002FB70(z->heading);
+    z->turnLeft = 0;
 }

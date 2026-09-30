@@ -24,19 +24,19 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void TVTower_LoopSEBStart_8013DC10(s32);
 extern u8 D_80143F05;
 
-void TVTower_Boss_StartTakeoff_8014097C(Entity *arg0) {
-    arg0->unk71 = 8;
-    arg0->unk88.vy = -0x1480;
-    arg0->unk88.vz = 0x978;
-    arg0->unk88.vx = 0;
-    arg0->unk90 = arg0->unk88;
-    arg0->unk7C = 0x400;
-    arg0->unk84 = 0x578;
-    arg0->unkB2 = 0x28;
-    arg0->unkBC = 0;
-    arg0->unkB6 = -0x3C;
-    arg0->unk90.vy = arg0->unk28;
-    TVTower_SetActorAnim_80140948(arg0, 5);
+void TVTower_Boss_StartTakeoff_8014097C(Entity *self) {
+    self->unk71 = 8;
+    self->unk88.vy = -0x1480;
+    self->unk88.vz = 0x978;
+    self->unk88.vx = 0;
+    self->unk90 = self->unk88;
+    self->unk7C = 0x400;
+    self->unk84 = 0x578;
+    self->unkB2 = 0x28;
+    self->unkBC = 0;
+    self->unkB6 = -0x3C;
+    self->unk90.vy = self->unk28;
+    TVTower_SetActorAnim_80140948(self, 5);
     Sound_PlaySE_800878D0(0x8C);
     TVTower_LoopSEBStart_8013DC10(0xBB);
     D_80143F05 = 0;

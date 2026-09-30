@@ -8,33 +8,33 @@ extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void ZakoAI_Type3F_LoadShotModel_8013F9F4(Zako *);
 extern s32 D_80142000_hitSphereCooldown;
 
-void ZakoAI_Type3F_Init_8013FA24(Zako *arg0) {
+void ZakoAI_Type3F_Init_8013FA24(Zako *z) {
     s32 t;
 
-    arg0->shadowSize = 0xC8;
-    arg0->turnSpeed = 0x5B;
-    arg0->life = 0x14;
-    arg0->radius = 0xC8;
-    arg0->weight = 0xA;
-    arg0->viewRadius = 0x2BC;
-    arg0->attack = 0x800;
-    arg0->collFlags = -0x3EFF;
-    arg0->hitAnim = 1;
-    arg0->flags.w |= 0x200000;
-    arg0->drops = 6;
-    arg0->flags.bits.b24 = 1;
-    arg0->flags.w |= 0x2000;
-    arg0->attach0 = Zako_AllocAttachPoint_80057160(arg0, 0x16, 0x14E);
-    arg0->searchRadius = 0x320;
-    arg0->loopSE = -1;
-    arg0->pathIdx = 1;
+    z->shadowSize = 0xC8;
+    z->turnSpeed = 0x5B;
+    z->life = 0x14;
+    z->radius = 0xC8;
+    z->weight = 0xA;
+    z->viewRadius = 0x2BC;
+    z->attack = 0x800;
+    z->collFlags = -0x3EFF;
+    z->hitAnim = 1;
+    z->flags.w |= 0x200000;
+    z->drops = 6;
+    z->flags.bits.b24 = 1;
+    z->flags.w |= 0x2000;
+    z->attach0 = Zako_AllocAttachPoint_80057160(z, 0x16, 0x14E);
+    z->searchRadius = 0x320;
+    z->loopSE = -1;
+    z->pathIdx = 1;
     D_80142000_hitSphereCooldown = 0;
-    arg0->flags.w &= ~0x40;
-    t = arg0->pathLen;
-    arg0->flags.w &= ~0x1000;
+    z->flags.w &= ~0x40;
+    t = z->pathLen;
+    z->flags.w &= ~0x1000;
     if (t != 0) {
-        Zako_WarpToPathPoint_80058658(arg0, 0);
-        Zako_FacePathPoint_8005868C(arg0, 1);
+        Zako_WarpToPathPoint_80058658(z, 0);
+        Zako_FacePathPoint_8005868C(z, 1);
     }
-    ZakoAI_Type3F_LoadShotModel_8013F9F4(arg0);
+    ZakoAI_Type3F_LoadShotModel_8013F9F4(z);
 }

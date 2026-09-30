@@ -8,6 +8,6 @@ typedef struct Vec3s {
 
 extern s16 Ground_GetHeight_80043420(s16, s16, s16);
 
-s32 ZakoAI_Type42_ShotHitGround_8013FA7C(Vec3s *arg0) {
-    return Ground_GetHeight_80043420(arg0->x, arg0->y, arg0->z) < arg0->y;
+s32 ZakoAI_Type42_ShotHitGround_8013FA7C(Vec3s *pos) {
+    return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }

@@ -20,18 +20,18 @@ extern Game D_800EC410_game;
 
 extern s32 Camera_DisableAllZones_8004BD2C(s32, Thing *);
 
-s32 Gimmick_CamZonesOffInit_8013DE4C(Thing *arg0) {
-    s32 temp;
+s32 Gimmick_CamZonesOffInit_8013DE4C(Thing *g) {
+    s32 slot;
     s32 cond;
     Entry *p;
 
-    temp = arg0->unk8;
-    p = (Entry *)((s8 *)D_800EC410_game.spawnEntries + temp * 0x18);
-    cond = p->unk16 < arg0->unkA;
-    arg0->unk2 = 0;
+    slot = g->unk8;
+    p = (Entry *)((s8 *)D_800EC410_game.spawnEntries + slot * 0x18);
+    cond = p->unk16 < g->unkA;
+    g->unk2 = 0;
     if (!cond) {
-        arg0->unk2 = 2;
-        Camera_DisableAllZones_8004BD2C(temp, arg0);
+        g->unk2 = 2;
+        Camera_DisableAllZones_8004BD2C(slot, g);
     }
     return 0;
 }

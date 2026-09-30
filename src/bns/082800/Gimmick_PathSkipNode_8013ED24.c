@@ -25,19 +25,19 @@ typedef struct Entity {
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_PathSkipNode_8013ED24(Entity *arg0) {
+s32 Gimmick_PathSkipNode_8013ED24(Entity *obj) {
     Frame *frame;
     s16 next;
 
-    if (arg0->unk22 < 0) {
+    if (obj->unk22 < 0) {
         return 0;
     }
-    frame = &((Frame *)D_800EC410_game.pathNodes)[arg0->unk22];
-    arg0->unk06 = frame->unk6;
-    arg0->unk08 = frame->unk8;
-    arg0->unk0A = frame->unkA;
-    next = ((Frame *)D_800EC410_game.pathNodes)[arg0->unk22].unkE;
-    arg0->unk32 = arg0->unk32 + 1;
-    arg0->unk22 = next;
+    frame = &((Frame *)D_800EC410_game.pathNodes)[obj->unk22];
+    obj->unk06 = frame->unk6;
+    obj->unk08 = frame->unk8;
+    obj->unk0A = frame->unkA;
+    next = ((Frame *)D_800EC410_game.pathNodes)[obj->unk22].unkE;
+    obj->unk32 = obj->unk32 + 1;
+    obj->unk22 = next;
     return 0;
 }

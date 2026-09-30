@@ -1,13 +1,13 @@
 #include "ctx.h"
 
-void ZakoAI_Type6F_Trail_8013DEEC(s32 arg0, s32 arg1) {
-    s32 var_s0;
+void ZakoAI_Type6F_Trail_8013DEEC(s32 z, s32 count) {
+    s32 n;
 
-    var_s0 = arg1;
-    if (var_s0 > 0) {
+    n = count;
+    if (n > 0) {
         do {
-            Zako_SpawnEffect_80057524(arg0, 0x2B, 0, 0, 0);
-            var_s0 -= 1;
-        } while (var_s0 > 0);
+            Zako_SpawnEffect_80057524(z, 0x2B, 0, 0, 0);
+            n -= 1;
+        } while (n > 0);
     }
 }

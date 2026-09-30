@@ -4,17 +4,17 @@
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_ChainClearBusy_801407AC(s16 arg0, s16 arg1) {
-    RoomObj *a;
+s32 Gimmick_ChainClearBusy_801407AC(s16 entryIdx, s16 objIdx) {
+    RoomObj *obj;
 
-    if (arg1 >= 0) {
-        a = &D_800EC410_game.roomObjs[arg1];
-        a->flags &= 0x7FFF;
+    if (objIdx >= 0) {
+        obj = &D_800EC410_game.roomObjs[objIdx];
+        obj->flags &= 0x7FFF;
     }
-    if (arg0 < 0) {
+    if (entryIdx < 0) {
         return 0;
     }
-    Gimmick_ChainClearBusy_801407AC(D_800EC410_game.spawnEntries[arg0].unk8,
-                  D_800EC410_game.spawnEntries[arg0].unkA);
+    Gimmick_ChainClearBusy_801407AC(D_800EC410_game.spawnEntries[entryIdx].unk8,
+                  D_800EC410_game.spawnEntries[entryIdx].unkA);
     return 0;
 }

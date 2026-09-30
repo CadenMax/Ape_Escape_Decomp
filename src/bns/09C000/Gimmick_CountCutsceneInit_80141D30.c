@@ -14,15 +14,15 @@ typedef struct Obj80141D30 {
 extern RoomModel *D_800B4E24_roomModels;
 extern s32 Save_ProgressByte_8009648C(s32);
 
-s32 Gimmick_CountCutsceneInit_80141D30(Obj80141D30 *arg0) {
-    s16 temp;
+s32 Gimmick_CountCutsceneInit_80141D30(Obj80141D30 *self) {
+    s16 model;
 
-    arg0->unk6 = 0;
-    arg0->unk2 = arg0->unk8;
+    self->unk6 = 0;
+    self->unk2 = self->unk8;
     if (Save_ProgressByte_8009648C(5) == 5) {
-        temp = arg0->unkC;
-        if (temp >= 0) {
-            D_800B4E24_roomModels[temp].areaMask = 0;
+        model = self->unkC;
+        if (model >= 0) {
+            D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
     return 0;

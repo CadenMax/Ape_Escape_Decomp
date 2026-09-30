@@ -9,13 +9,13 @@ typedef struct Vec3s {
 
 extern void Effect_DrawGlow_8006AC50(Vec3s *, s32, s32);
 
-void ZakoAI_Type10_DrawGlow_8013DD60(Zako *arg0) {
-    Vec3s sp10;
-    Vec3s *temp;
+void ZakoAI_Type10_DrawGlow_8013DD60(Zako *self) {
+    Vec3s pos;
+    Vec3s *pt;
 
-    temp = (Vec3s *)arg0->attach0;
-    sp10.x = temp->x;
-    sp10.y = temp->y + 0xDC;
-    sp10.z = temp->z;
-    Effect_DrawGlow_8006AC50(&sp10, 2, 1);
+    pt = (Vec3s *)self->attach0;
+    pos.x = pt->x;
+    pos.y = pt->y + 0xDC;
+    pos.z = pt->z;
+    Effect_DrawGlow_8006AC50(&pos, 2, 1);
 }

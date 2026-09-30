@@ -25,20 +25,20 @@ typedef struct Thing {
 extern Thing D_80144770_type42AnimPart;
 extern void ZakoAI_Type42_DrawPart_8013F550(s32 arg0);
 
-void ZakoAI_Type42_DrawAnimPart_801400A4(Zako *arg0) {
+void ZakoAI_Type42_DrawAnimPart_801400A4(Zako *z) {
     Thing *p = &D_80144770_type42AnimPart;
     u16 old;
     s32 nw;
 
-    if ((arg0->size != 0) && (arg0->flags.w & 1) && ((u16)arg0->status != 1)) {
-        p->unk24 = arg0->posX;
-        p->unk28 = arg0->posY;
-        p->unk2C = arg0->posZ;
-        p->unk60 = *(Blk8 *)&arg0->dir;
+    if ((z->size != 0) && (z->flags.w & 1) && ((u16)z->status != 1)) {
+        p->unk24 = z->posX;
+        p->unk28 = z->posY;
+        p->unk2C = z->posZ;
+        p->unk60 = *(Blk8 *)&z->dir;
         old = p->unk5C;
         nw = old + 1;
         p->unk5C = nw;
-        if (arg0->state == 5) {
+        if (z->state == 5) {
             if ((u16)(old - 2) >= 0x10) {
                 p->unk5C = 4;
             }

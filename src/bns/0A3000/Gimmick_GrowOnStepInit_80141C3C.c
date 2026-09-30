@@ -6,23 +6,23 @@
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_GrowOnStepInit_80141C3C(SpawnEntry *arg0) {
-    RoomObj *e;
+s32 Gimmick_GrowOnStepInit_80141C3C(SpawnEntry *e) {
+    RoomObj *obj;
     int idx;
-    unsigned short tmp;
+    unsigned short sizeY;
 
-    e = &D_800EC410_game.roomObjs[arg0->roomObj];
-    tmp = e->sizeY;
-    idx = e->model;
-    e->baseY = tmp;
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    sizeY = obj->sizeY;
+    idx = obj->model;
+    obj->baseY = sizeY;
     if (idx >= 0) {
         D_800B4E24_roomModels[idx].areaMask = 0;
     }
-    arg0->unkE = -1;
-    arg0->state = 0;
-    arg0->unk6 = 0;
-    arg0->unk12 = 0;
-    arg0->unk14 = 0;
-    arg0->count = 0;
+    e->unkE = -1;
+    e->state = 0;
+    e->unk6 = 0;
+    e->unk12 = 0;
+    e->unk14 = 0;
+    e->count = 0;
     return 0;
 }

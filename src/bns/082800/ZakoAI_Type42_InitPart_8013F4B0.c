@@ -21,13 +21,13 @@ typedef struct UnkD80144690 {
 extern void Zako_LoadModel_80052058(UnkD80144690 *, s32);
 extern void Zako_LoadAnims_800520C8(UnkD80144690 *, s32);
 
-void ZakoAI_Type42_InitPart_8013F4B0(Zako *arg0, UnkD80144690 *arg1, s32 arg2) {
-    Zako_LoadModel_80052058(arg1, arg2);
-    Zako_LoadAnims_800520C8(arg1, arg2);
-    arg1->unk5C = 0;
-    *(s16 *)&arg1->unk60.b[6] = 3;
-    arg1->unk60 = *(UnkBytes8 *)&arg0->dir;
-    arg1->unk24 = arg0->posX;
-    arg1->unk28 = arg0->posY;
-    arg1->unk2C = arg0->posZ;
+void ZakoAI_Type42_InitPart_8013F4B0(Zako *z, UnkD80144690 *part, s32 model) {
+    Zako_LoadModel_80052058(part, model);
+    Zako_LoadAnims_800520C8(part, model);
+    part->unk5C = 0;
+    *(s16 *)&part->unk60.b[6] = 3;
+    part->unk60 = *(UnkBytes8 *)&z->dir;
+    part->unk24 = z->posX;
+    part->unk28 = z->posY;
+    part->unk2C = z->posZ;
 }

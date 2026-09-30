@@ -4,12 +4,12 @@
 extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *v);
 extern void Zako_AddHitSphereNear_80058240(Zako *o, s16 a, s16 b, s16 c, s32 d, s32 e, s32 f);
 
-void ZakoAI_Type14_AddBodyHitSphere_8013F484(Zako *arg0, s16 arg1, s16 arg2, s16 arg3) {
-    SVECTOR sp20;
+void ZakoAI_Type14_AddBodyHitSphere_8013F484(Zako *self, s16 x, s16 y, s16 z) {
+    SVECTOR pos;
 
-    sp20.vx = arg1;
-    sp20.vy = arg2;
-    sp20.vz = arg3;
-    Effect_SpawnSmoke_8006D5A8(&sp20);
-    Zako_AddHitSphereNear_80058240(arg0, (s16)(arg0->radius + 0x32), sp20.vx, sp20.vy, (s32)sp20.vz, (s32)arg0->attack, (s32)arg0->collFlags);
+    pos.vx = x;
+    pos.vy = y;
+    pos.vz = z;
+    Effect_SpawnSmoke_8006D5A8(&pos);
+    Zako_AddHitSphereNear_80058240(self, (s16)(self->radius + 0x32), pos.vx, pos.vy, (s32)pos.vz, (s32)self->attack, (s32)self->collFlags);
 }

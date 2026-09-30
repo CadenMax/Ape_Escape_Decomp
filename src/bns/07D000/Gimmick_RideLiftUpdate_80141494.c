@@ -29,76 +29,76 @@ extern void Sound_StopSE_80088144(s32, void *);
 extern void Sound_SetSEPosVolume_80087C0C(s32, void *, s32, RoomObj *);
 
 // Two-way path platform: each new step by Spike (D_800EC2F8_playerFloorObj = player.unk58) sends it to the other end (state 0 -> 1 -> 2 -> 3 -> 0).
-s32 Gimmick_RideLiftUpdate_80141494(Ctrl *arg0) {
+s32 Gimmick_RideLiftUpdate_80141494(Ctrl *e) {
     s16 idx;
-    RoomObj *act;
+    RoomObj *obj;
 
-    idx = arg0->unk04;
-    act = &D_800EC410_game.roomObjs[idx];
+    idx = e->unk04;
+    obj = &D_800EC410_game.roomObjs[idx];
 
-    switch (arg0->unk02) {
+    switch (e->unk02) {
     case 0:
-        if ((D_800EC2F8_playerFloorObj == idx) && (arg0->unk06 == 0)) {
-            act->flags = (act->flags & 0xFFF0) | 2;
-            arg0->unk06 = 1;
-            arg0->unk02 = 1;
-            arg0->unk12 = act->x;
-            arg0->unk14 = act->y;
-            arg0->unk16 = act->z;
-            if (arg0->unk0A >= 0) {
-                Gimmick_StartLinked_8014173C(arg0->unk0A, 1);
+        if ((D_800EC2F8_playerFloorObj == idx) && (e->unk06 == 0)) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            e->unk06 = 1;
+            e->unk02 = 1;
+            e->unk12 = obj->x;
+            e->unk14 = obj->y;
+            e->unk16 = obj->z;
+            if (e->unk0A >= 0) {
+                Gimmick_StartLinked_8014173C(e->unk0A, 1);
             }
             D_80142320_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk06 != 0)) {
-            arg0->unk06 = 0;
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (e->unk06 != 0)) {
+            e->unk06 = 0;
         }
         break;
     case 1:
-        if (arg0->unk10 >= 0) {
-            Gimmick_CarryLinked_80094C4C(arg0->unk10, act, &arg0->unk12);
+        if (e->unk10 >= 0) {
+            Gimmick_CarryLinked_80094C4C(e->unk10, obj, &e->unk12);
         }
-        if (act->unk32 >= ((arg0->unk0C * 2) + 1)) {
-            act->flags = (act->flags & 0xFFF0) | 1;
-            arg0->unk02 = 2;
-            if (arg0->unk08 >= 0) {
-                Sound_PlaySEAt_80087AF8(arg0->unk08, act);
+        if (obj->unk32 >= ((e->unk0C * 2) + 1)) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            e->unk02 = 2;
+            if (e->unk08 >= 0) {
+                Sound_PlaySEAt_80087AF8(e->unk08, obj);
             }
-            arg0->unk06 = (D_800EC2F8_playerFloorObj == arg0->unk04);
+            e->unk06 = (D_800EC2F8_playerFloorObj == e->unk04);
             Sound_StopSE_80088144(0xB3, D_80142320_liftLoopSE);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_liftLoopSE, 0x1000, act);
+            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_liftLoopSE, 0x1000, obj);
         }
         break;
     case 2:
-        if ((D_800EC2F8_playerFloorObj == idx) && (arg0->unk06 == 0)) {
-            act->flags = (act->flags & 0xFFF0) | 2;
-            arg0->unk02 = 3;
-            arg0->unk06 = 1;
-            arg0->unk12 = act->x;
-            arg0->unk14 = act->y;
-            arg0->unk16 = act->z;
-            if (arg0->unk0A >= 0) {
-                Gimmick_StartLinked_8014173C(arg0->unk0A, 3);
+        if ((D_800EC2F8_playerFloorObj == idx) && (e->unk06 == 0)) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            e->unk02 = 3;
+            e->unk06 = 1;
+            e->unk12 = obj->x;
+            e->unk14 = obj->y;
+            e->unk16 = obj->z;
+            if (e->unk0A >= 0) {
+                Gimmick_StartLinked_8014173C(e->unk0A, 3);
             }
             D_80142320_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk06 != 0)) {
-            arg0->unk06 = 0;
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (e->unk06 != 0)) {
+            e->unk06 = 0;
         }
         break;
     case 3:
-        if (arg0->unk10 >= 0) {
-            Gimmick_CarryLinked_80094C4C(arg0->unk10, act, &arg0->unk12);
+        if (e->unk10 >= 0) {
+            Gimmick_CarryLinked_80094C4C(e->unk10, obj, &e->unk12);
         }
-        if (act->unk32 == 1) {
-            act->flags = (act->flags & 0xFFF0) | 1;
-            arg0->unk02 = 0;
-            if (arg0->unk08 >= 0) {
-                Sound_PlaySEAt_80087AF8(arg0->unk08, act);
+        if (obj->unk32 == 1) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            e->unk02 = 0;
+            if (e->unk08 >= 0) {
+                Sound_PlaySEAt_80087AF8(e->unk08, obj);
             }
-            arg0->unk06 = (D_800EC2F8_playerFloorObj == arg0->unk04);
+            e->unk06 = (D_800EC2F8_playerFloorObj == e->unk04);
             Sound_StopSE_80088144(0xB3, D_80142320_liftLoopSE);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_liftLoopSE, 0x1000, act);
+            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_liftLoopSE, 0x1000, obj);
         }
         break;
     }

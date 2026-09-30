@@ -15,38 +15,38 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type42_EmergeFX_8013FE00(Zako *, s32);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 
-s32 ZakoAI_Type42_Emerge_8013FEE8(Zako *arg0) {
+s32 ZakoAI_Type42_Emerge_8013FEE8(Zako *z) {
     Globals *g = &D_80144690_type42Parts;
 
-    switch (arg0->unk8F) {
+    switch (z->unk8F) {
     case 0:
         g->unk5C++;
         if (g->unk5C == 1) {
-            arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &arg0->posX);
+            z->loopSE = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &z->posX);
         } else if (g->unk5C == 0x18) {
-            Sound_FreeLoopSlot_800881F8(arg0->loopSE);
-            Obj_PlaySE_80055424(arg0, 0x5C);
+            Sound_FreeLoopSlot_800881F8(z->loopSE);
+            Obj_PlaySE_80055424(z, 0x5C);
         }
         if (g->unk5C < 0x14) {
-            ZakoAI_Type42_EmergeFX_8013FE00(arg0, 0);
+            ZakoAI_Type42_EmergeFX_8013FE00(z, 0);
         } else {
-            ZakoAI_Type42_EmergeFX_8013FE00(arg0, 1);
+            ZakoAI_Type42_EmergeFX_8013FE00(z, 1);
         }
         if (g->unk5C >= 0x27) {
-            arg0->size = 0xA;
-            arg0->unk8F = 1;
-            arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &arg0->posX);
-            Zako_EnableCollision_80051DEC(arg0);
-            Obj_Countdown_800558AC(arg0, 0xD);
+            z->size = 0xA;
+            z->unk8F = 1;
+            z->loopSE = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &z->posX);
+            Zako_EnableCollision_80051DEC(z);
+            Obj_Countdown_800558AC(z, 0xD);
             return 0;
         }
         return 0;
     case 1:
-        ZakoAI_Type42_EmergeFX_8013FE00(arg0, 1);
-        arg0->posY -= 8;
-        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            Sound_FreeLoopSlot_800881F8(arg0->loopSE);
-            arg0->unk8F = 2;
+        ZakoAI_Type42_EmergeFX_8013FE00(z, 1);
+        z->posY -= 8;
+        if (Obj_Countdown_800558AC(z, -1) == 0) {
+            Sound_FreeLoopSlot_800881F8(z->loopSE);
+            z->unk8F = 2;
         }
         return 0;
     case 2:
@@ -55,7 +55,7 @@ s32 ZakoAI_Type42_Emerge_8013FEE8(Zako *arg0) {
         }
         g->unk5C++;
         if (g->unk5C == 0x18) {
-            Obj_PlaySE_80055424(arg0, 0x5E);
+            Obj_PlaySE_80055424(z, 0x5E);
         }
         return 0;
     }

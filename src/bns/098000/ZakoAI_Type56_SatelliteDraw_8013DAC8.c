@@ -30,38 +30,38 @@ extern void Model_PoseBones_800157A0(Obj *, s32);
 extern void Model_ProjectVerts_80016A80(Obj *);
 extern void Zako_DrawModel_80051AC4(void *, void *, Obj *, s32);
 
-void ZakoAI_Type56_SatelliteDraw_8013DAC8(Obj *obj, s32 arg1, s8 *arg2) {
-    s32 sp10[3];
-    Mat32 sp20;
-    s32 var_s3;
-    s32 var_a0;
+void ZakoAI_Type56_SatelliteDraw_8013DAC8(Obj *obj, s32 size, s8 *flash) {
+    s32 scale[3];
+    Mat32 mat;
+    s32 tint;
+    s32 phase;
     s32 temp;
     s32 temp2;
     s8 t;
 
     Shadow_Draw_8001F624(&obj->unk24, (s16)Ground_GetHeight_80043420(obj->unk24, obj->unk28, obj->unk2C), 100, *(s32 *)0x1F8003FC);
     Matrix_FromDirXZ_80014824(&obj->unk60, obj->unk14);
-    if (*arg2 != 0) {
-        sp20 = T_80140850;
-        var_a0 = D_800EC410_game.frame % 5;
-        if (var_a0 >= 3) {
-            var_a0 = 5 - var_a0;
+    if (*flash != 0) {
+        mat = T_80140850;
+        phase = D_800EC410_game.frame % 5;
+        if (phase >= 3) {
+            phase = 5 - phase;
         }
-        var_s3 = (var_a0 * 255) / 2;
-        t = *(u8 *)arg2 - 1;
-        *arg2 = t;
-        func_80030A50(0x1000 - t * 10, &sp20);
+        tint = (phase * 255) / 2;
+        t = *(u8 *)flash - 1;
+        *flash = t;
+        func_80030A50(0x1000 - t * 10, &mat);
         temp2 = obj->unk14;
-        func_8002FF70(temp2, &sp20, temp2);
+        func_8002FF70(temp2, &mat, temp2);
     } else {
-        var_s3 = 0;
+        tint = 0;
     }
-    temp = (arg1 << 12) / 10;
-    sp10[2] = temp;
-    sp10[1] = temp;
-    sp10[0] = temp;
-    func_80030E80(obj->unk14, sp10);
+    temp = (size << 12) / 10;
+    scale[2] = temp;
+    scale[1] = temp;
+    scale[0] = temp;
+    func_80030E80(obj->unk14, scale);
     Model_PoseBones_800157A0(obj, 3);
     Model_ProjectVerts_80016A80(obj);
-    Zako_DrawModel_80051AC4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, obj, var_s3);
+    Zako_DrawModel_80051AC4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, obj, tint);
 }

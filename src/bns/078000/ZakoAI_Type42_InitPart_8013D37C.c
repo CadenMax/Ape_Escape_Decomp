@@ -27,10 +27,10 @@ typedef struct UnkDst {
 extern void Zako_LoadModel_80052058(UnkDst *, s32);
 extern void Zako_LoadAnims_800520C8(UnkDst *, s32);
 
-void ZakoAI_Type42_InitPart_8013D37C(Zako *src, UnkDst *dst, s32 arg2)
+void ZakoAI_Type42_InitPart_8013D37C(Zako *src, UnkDst *dst, s32 id)
 {
-    Zako_LoadModel_80052058(dst, arg2);
-    Zako_LoadAnims_800520C8(dst, arg2);
+    Zako_LoadModel_80052058(dst, id);
+    Zako_LoadAnims_800520C8(dst, id);
     dst->unk5C = 0;
     dst->unk60.h.h6 = 3;
     dst->unk60.raw = *(Bytes8 *)&src->dir;

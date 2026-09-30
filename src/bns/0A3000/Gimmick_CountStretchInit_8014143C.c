@@ -23,34 +23,34 @@ extern RoomModel *D_800B4E24_roomModels;
 
 extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 
-s32 Gimmick_CountStretchInit_8014143C(Arg0 *arg0) {
-    SVECTOR sp10;
-    RoomObj *temp_s1;
-    SpawnEntry *temp_v1;
-    s32 temp_a0;
-    s32 var_v0;
+s32 Gimmick_CountStretchInit_8014143C(Arg0 *self) {
+    SVECTOR scale;
+    RoomObj *obj;
+    SpawnEntry *e;
+    s32 idx;
+    s32 size;
 
-    temp_s1 = &D_800EC410_game.roomObjs[arg0->unk4];
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
-    arg0->unk12 = arg0->unkC;
-    arg0->unk14 = temp_s1->sizeZ;
-    temp_a0 = arg0->unk8;
-    arg0->unk16 = -1;
-    if (temp_a0 >= 0) {
-        temp_v1 = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + (temp_a0 * 0x18));
-        temp_v1->unk6 = arg0->unkA;
+    obj = &D_800EC410_game.roomObjs[self->unk4];
+    self->unk2 = 0;
+    self->unk6 = 0;
+    self->unk12 = self->unkC;
+    self->unk14 = obj->sizeZ;
+    idx = self->unk8;
+    self->unk16 = -1;
+    if (idx >= 0) {
+        e = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + (idx * 0x18));
+        e->unk6 = self->unkA;
     }
-    if (temp_s1->model > 0) {
-        sp10.vy = 0x1000;
-        sp10.vx = 0x1000;
-        sp10.vz = arg0->unk12;
-        Matrix_FromScale_800147F0(&sp10, (MATRIX *)D_800B4E24_roomModels[temp_s1->model].mtx);
-        var_v0 = arg0->unk14 * arg0->unk12;
-        if (var_v0 < 0) {
-            var_v0 += 0xFFF;
+    if (obj->model > 0) {
+        scale.vy = 0x1000;
+        scale.vx = 0x1000;
+        scale.vz = self->unk12;
+        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
+        size = self->unk14 * self->unk12;
+        if (size < 0) {
+            size += 0xFFF;
         }
-        temp_s1->sizeZ = var_v0 >> 0xC;
+        obj->sizeZ = size >> 0xC;
     }
     return 0;
 }

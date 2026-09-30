@@ -4,16 +4,16 @@
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_TriggerLiftInit_80143DE8(SpawnEntry *arg0) {
-    RoomObj *e;
+s32 Gimmick_TriggerLiftInit_80143DE8(SpawnEntry *e) {
+    RoomObj *obj;
 
-    e = &D_800EC410_game.roomObjs[arg0->roomObj];
-    arg0->state = 0;
-    arg0->unk6 = 0;
-    arg0->unk10 = e->x;
-    arg0->unk12 = e->y;
-    arg0->unk14 = e->z;
-    arg0->count = -1;
-    e->baseY = e->y;
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    e->state = 0;
+    e->unk6 = 0;
+    e->unk10 = obj->x;
+    e->unk12 = obj->y;
+    e->unk14 = obj->z;
+    e->count = -1;
+    obj->baseY = obj->y;
     return 0;
 }

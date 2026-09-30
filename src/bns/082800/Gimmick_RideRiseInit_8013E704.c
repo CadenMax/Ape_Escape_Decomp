@@ -16,16 +16,16 @@ typedef struct Actor {
 extern Game D_800EC410_game;
 extern s32 D_80144630_liftLoopSE;
 
-s32 Gimmick_RideRiseInit_8013E704(Actor *arg0) {
-    RoomObj *entry;
+s32 Gimmick_RideRiseInit_8013E704(Actor *g) {
+    RoomObj *obj;
 
-    entry = D_800EC410_game.roomObjs + arg0->unk4;
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
-    arg0->unk10 = entry->x;
-    arg0->unk12 = entry->y;
-    arg0->unk14 = entry->z;
+    obj = D_800EC410_game.roomObjs + g->unk4;
+    g->unk2 = 0;
+    g->unk6 = 0;
+    g->unk10 = obj->x;
+    g->unk12 = obj->y;
+    g->unk14 = obj->z;
     D_80144630_liftLoopSE = -1;
-    entry->baseY = entry->y;
+    obj->baseY = obj->y;
     return 0;
 }

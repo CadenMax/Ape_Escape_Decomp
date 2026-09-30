@@ -12,7 +12,7 @@ extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 abs(s32);
 
-void ZakoAI_Type56_SatelliteTurnToward_8013E098(Actor *arg0, s16 arg1, s16 arg2) {
+void ZakoAI_Type56_SatelliteTurnToward_8013E098(Actor *sat, s16 dx, s16 dz) {
     s32 angle;
     s32 delta;
     s32 magnitude;
@@ -21,8 +21,8 @@ void ZakoAI_Type56_SatelliteTurnToward_8013E098(Actor *arg0, s16 arg1, s16 arg2)
     s32 base;
     s32 target;
 
-    angle = Math_AngleXZ_80046360(arg0->unk60, arg0->unk64);
-    target = Math_AngleXZ_80046360(arg1, arg2);
+    angle = Math_AngleXZ_80046360(sat->unk60, sat->unk64);
+    target = Math_AngleXZ_80046360(dx, dz);
     base = angle - 0x3000;
     delta = (target - base) % 0x1000;
     if (delta != 0) {
@@ -38,7 +38,7 @@ void ZakoAI_Type56_SatelliteTurnToward_8013E098(Actor *arg0, s16 arg1, s16 arg2)
         }
         step = angle + direction * step + 0x1000;
         angle = step % 0x1000;
-        arg0->unk60 = func_8002FC40(angle);
-        arg0->unk64 = func_8002FB70(angle);
+        sat->unk60 = func_8002FC40(angle);
+        sat->unk64 = func_8002FB70(angle);
     }
 }

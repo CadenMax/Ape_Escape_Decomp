@@ -12,26 +12,26 @@ extern void ZakoAI_Type6A_SetAttachPoints_8013E2A4(Zako *, s32);
 extern void ZakoAI_Type6A_ToIdle_8013E980(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type6A_SwingNextAnim_8013EE4C(Zako *arg0) {
-    switch (arg0->anim) {
+void ZakoAI_Type6A_SwingNextAnim_8013EE4C(Zako *z) {
+    switch (z->anim) {
     case 9:
-        arg0->anim = 8;
-        arg0->animFrame = ((Sub *)arg0->animTable)->unk20;
-        arg0->size = 0xC;
-        arg0->unkDD = 1;
-        arg0->unk8F = 0;
-        ZakoAI_Type6A_SetAttachPoints_8013E2A4(arg0, 1);
-        Obj_PlaySE_80055424(arg0, 0x14);
+        z->anim = 8;
+        z->animFrame = ((Sub *)z->animTable)->unk20;
+        z->size = 0xC;
+        z->unkDD = 1;
+        z->unk8F = 0;
+        ZakoAI_Type6A_SetAttachPoints_8013E2A4(z, 1);
+        Obj_PlaySE_80055424(z, 0x14);
         break;
     case 8:
-        arg0->unk8F++;
-        if (arg0->unk8F == 1) {
-            arg0->anim = 7;
-            arg0->animFrame = ((Sub *)arg0->animTable)->unk1C;
+        z->unk8F++;
+        if (z->unk8F == 1) {
+            z->anim = 7;
+            z->animFrame = ((Sub *)z->animTable)->unk1C;
         }
         break;
     case 7:
-        ZakoAI_Type6A_ToIdle_8013E980(arg0);
+        ZakoAI_Type6A_ToIdle_8013E980(z);
         break;
     }
 }

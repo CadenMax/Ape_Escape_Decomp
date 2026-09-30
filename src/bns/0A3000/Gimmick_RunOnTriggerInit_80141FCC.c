@@ -12,21 +12,21 @@ typedef struct Arg0 {
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_RunOnTriggerInit_80141FCC(Arg0 *arg0) {
-    RoomObj *a;
-    SpawnEntry *b;
-    s32 temp;
+s32 Gimmick_RunOnTriggerInit_80141FCC(Arg0 *self) {
+    RoomObj *obj;
+    SpawnEntry *e;
+    s32 state;
 
-    a = D_800EC410_game.roomObjs + arg0->unk4;
-    b = D_800EC410_game.spawnEntries + arg0->unk8;
-    temp = b->state;
-    if (temp == 1) {
-        arg0->unk2 = temp;
-        a->flags = (a->flags & 0xFFF0) | 2;
+    obj = D_800EC410_game.roomObjs + self->unk4;
+    e = D_800EC410_game.spawnEntries + self->unk8;
+    state = e->state;
+    if (state == 1) {
+        self->unk2 = state;
+        obj->flags = (obj->flags & 0xFFF0) | 2;
     } else {
-        arg0->unk2 = 0;
-        a->flags = (a->flags & 0xFFF0) | 1;
+        self->unk2 = 0;
+        obj->flags = (obj->flags & 0xFFF0) | 1;
     }
-    arg0->unk6 = 0;
+    self->unk6 = 0;
     return 0;
 }

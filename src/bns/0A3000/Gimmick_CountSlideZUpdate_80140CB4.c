@@ -25,37 +25,37 @@ extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern void Sound_StopSE_80088144(s32, s32);
 
-s32 Gimmick_CountSlideZUpdate_80140CB4(Arg0 *arg0) {
+s32 Gimmick_CountSlideZUpdate_80140CB4(Arg0 *self) {
     RoomObj *obj;
     SpawnEntry *n;
     s32 val;
     s32 c;
 
     val = 0;
-    obj = &D_800EC410_game.roomObjs[arg0->unk4];
-    if (arg0->unk8 >= 0) {
-        n = &D_800EC410_game.spawnEntries[arg0->unk8];
+    obj = &D_800EC410_game.roomObjs[self->unk4];
+    if (self->unk8 >= 0) {
+        n = &D_800EC410_game.spawnEntries[self->unk8];
         val = n->count;
     }
-    if (arg0->unkA >= 0) {
-        n = &D_800EC410_game.spawnEntries[arg0->unkA];
+    if (self->unkA >= 0) {
+        n = &D_800EC410_game.spawnEntries[self->unkA];
         val -= n->count;
     }
-    c = arg0->unkC;
+    c = self->unkC;
     if (val > c) {
         val = c;
     } else if (val < -c) {
         val = -c;
     }
     if (val != 0) {
-        if (arg0->unk16 < 0) {
-            arg0->unk16 = Sound_PlayLooped_800879B8(1, 0x7F);
+        if (self->unk16 < 0) {
+            self->unk16 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->unk16, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0x7F, self->unk16, 0x1000, obj);
         }
-    } else if (arg0->unk16 >= 0) {
-        Sound_StopSE_80088144(0x7F, arg0->unk16);
-        arg0->unk16 = -1;
+    } else if (self->unk16 >= 0) {
+        Sound_StopSE_80088144(0x7F, self->unk16);
+        self->unk16 = -1;
     }
     obj->z = obj->baseZ - val;
     if (obj->model >= 0) {

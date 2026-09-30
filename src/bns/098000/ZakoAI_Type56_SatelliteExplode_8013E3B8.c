@@ -22,15 +22,15 @@ extern void Zako_AddHitSphere_8005815C(Unk8013E730 *, s32, s32, s32, s32, s32, s
 extern void ZakoAI_Type56_SatelliteRemoveCollision_8013E27C(Unk8013E730 *);
 extern void ZakoAI_Type56_SatelliteStopLoopSE_8013DA84(Unk8013E730 *);
 
-void ZakoAI_Type56_SatelliteExplode_8013E3B8(Unk8013E730 *arg0) {
-    u16 sp20[3];
+void ZakoAI_Type56_SatelliteExplode_8013E3B8(Unk8013E730 *sat) {
+    u16 pos[3];
 
-    sp20[0] = arg0->unk24;
-    sp20[1] = arg0->unk28;
-    sp20[2] = arg0->unk2C;
-    Effect_Spawn_80069918(0x102, sp20);
+    pos[0] = sat->unk24;
+    pos[1] = sat->unk28;
+    pos[2] = sat->unk2C;
+    Effect_Spawn_80069918(0x102, pos);
     Sound_PlaySE_800878D0(0x6E);
-    Zako_AddHitSphere_8005815C(arg0, 0x12C, arg0->unk1C, (s16)(arg0->unk1E - 0x64), arg0->unk20, 0x201, 0x201);
-    ZakoAI_Type56_SatelliteRemoveCollision_8013E27C(arg0);
-    ZakoAI_Type56_SatelliteStopLoopSE_8013DA84(arg0);
+    Zako_AddHitSphere_8005815C(sat, 0x12C, sat->unk1C, (s16)(sat->unk1E - 0x64), sat->unk20, 0x201, 0x201);
+    ZakoAI_Type56_SatelliteRemoveCollision_8013E27C(sat);
+    ZakoAI_Type56_SatelliteStopLoopSE_8013DA84(sat);
 }

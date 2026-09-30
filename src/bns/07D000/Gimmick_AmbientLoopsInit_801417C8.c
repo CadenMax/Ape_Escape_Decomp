@@ -6,8 +6,8 @@ typedef struct Unk801417C8 {
     s16 unk16;
 } Unk801417C8;
 
-s32 Gimmick_AmbientLoopsInit_801417C8(Unk801417C8 *arg0) {
-    arg0->unk16 = -1;
-    arg0->unk14 = -1;
+s32 Gimmick_AmbientLoopsInit_801417C8(Unk801417C8 *e) {
+    e->unk16 = -1;
+    e->unk14 = -1;
     return 0;
 }

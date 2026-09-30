@@ -13,24 +13,24 @@ typedef struct {
     u16 unk4;
 } Pos;
 
-s32 Gimmick_SwitchOffsetPos_80140454(Input *arg0, Pos *arg1, s32 arg2) {
-    switch (arg0->unk8) {
+s32 Gimmick_SwitchOffsetPos_80140454(Input *e, Pos *pos, s32 delta) {
+    switch (e->unk8) {
     case 0x28:
-        if (arg0->unk2 == 0) {
-            arg1->unk4 -= arg2;
+        if (e->unk2 == 0) {
+            pos->unk4 -= delta;
         } else {
-            arg1->unk4 += arg2;
+            pos->unk4 += delta;
         }
         break;
     case 0x29:
-        if (arg0->unk2 == 0) {
-            arg1->unk0 -= arg2;
+        if (e->unk2 == 0) {
+            pos->unk0 -= delta;
         } else {
-            arg1->unk0 += arg2;
+            pos->unk0 += delta;
         }
         break;
     case 0x33:
-        arg1->unk2 = (arg0->unk2 == 0) ? arg1->unk2 - arg2 : arg1->unk2 + arg2;
+        pos->unk2 = (e->unk2 == 0) ? pos->unk2 - delta : pos->unk2 + delta;
         break;
     default:
         return 0;

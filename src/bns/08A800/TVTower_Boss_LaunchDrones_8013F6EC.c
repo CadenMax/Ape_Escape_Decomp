@@ -29,7 +29,7 @@ typedef struct Elem {
 extern u16 D_800AE9D0_rand1;
 extern Elem D_80143AF0_drones[];
 
-void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *arg0) {
+void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *pos) {
     Elem *p;
     s32 i;
     s32 type;
@@ -40,9 +40,9 @@ void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *arg0) {
         p->unk84 = 1;
         p->unk87 = i * 30;
         p->unk70 = 0;
-        p->unk24 = arg0->vx;
-        p->unk28 = arg0->vy;
-        p->unk2C = arg0->vz;
+        p->unk24 = pos->vx;
+        p->unk28 = pos->vy;
+        p->unk2C = pos->vz;
         p->unk92 = 0;
         p->unk90 = 0;
         p->unk85 = 0;

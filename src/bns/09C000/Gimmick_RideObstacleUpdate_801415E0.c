@@ -37,20 +37,20 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, RoomObj *);
 
 // An obstacle on the ride's track: passing its node without hopping costs a cookie; at none left it is the death transition. The obstacle model is destroyed either way.
-s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *arg0) {
+s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *self) {
     RoomObj *obj;
-    s16 e;
+    s16 mdl;
 
-    obj = &D_800EC410_game.roomObjs[arg0->roomObj];
-    switch (arg0->state) {
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
+    switch (self->state) {
     case 0:
-        if ((obj->unk32 == arg0->unk8) && (D_800E7948 >= -0xFF) && (Game_PlayerInControl_8005DCA8(&D_800EC410_game) != 0)) {
+        if ((obj->unk32 == self->unk8) && (D_800E7948 >= -0xFF) && (Game_PlayerInControl_8005DCA8(&D_800EC410_game) != 0)) {
             Pad_Vibrate_8001418C(0, 1, 3);
             Camera_Shake_80048A20(1);
             Player_Damage_8005E720(1);
             if (D_800EC388_playerCookies <= 0) {
-                arg0->state = 1;
-                arg0->unk6 = 0;
+                self->state = 1;
+                self->unk6 = 0;
                 Game_Transition_8005D130(0xA, D_800EC410_game.room, D_800EC410_game.entrance);
                 if (D_800EC410_game.frame & 1) {
                     Cd_PlayXA_80011F6C(0xD);
@@ -77,10 +77,10 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *arg0) {
             } else {
                 Sound_PlaySE_800878D0(0x8B);
             }
-            obj = &D_800EC410_game.roomObjs[arg0->unkA];
-            e = obj->model;
-            if (e >= 0) {
-                D_800B4E24_roomModels[e].areaMask = 0;
+            obj = &D_800EC410_game.roomObjs[self->unkA];
+            mdl = obj->model;
+            if (mdl >= 0) {
+                D_800B4E24_roomModels[mdl].areaMask = 0;
                 Effect_Spawn_80069918(0x102, obj);
                 Sound_PlaySE_800878D0(0x4D);
                 Sound_PlaySE_800878D0(0x5F);
@@ -88,7 +88,7 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *arg0) {
         }
         break;
     case 1:
-        if ((++arg0->unk6 % 10) == 0) {
+        if ((++self->unk6 % 10) == 0) {
             Camera_Shake_80048A20(1);
             if (obj->model >= 0) {
                 Effect_Spawn_80069918(0x102, obj);
@@ -96,8 +96,8 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *arg0) {
                 Sound_PlaySE_800878D0(0x5F);
             }
         }
-        if (arg0->unk6 >= 0x1F) {
-            arg0->state = 2;
+        if (self->unk6 >= 0x1F) {
+            self->state = 2;
         }
         if (D_800E7940_rideCar.unk8 == 0) {
             D_800E7940_rideCar.unk14 = -0x80;
@@ -113,7 +113,7 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *arg0) {
         }
         break;
     case 2:
-        if ((++arg0->unk6 % 10) == 0) {
+        if ((++self->unk6 % 10) == 0) {
             Camera_Shake_80048A20(1);
             if (obj->model >= 0) {
                 Effect_Spawn_80069918(0x102, obj);

@@ -17,22 +17,22 @@ extern Player D_800EC2A0_player;
 extern void ZakoAI_Type56_SatelliteTurnToward_8013E098(Entity *, s16, s16);
 extern int abs(int);
 
-void ZakoAI_Type56_SatelliteChase_8013E1A4(Entity *arg0) {
+void ZakoAI_Type56_SatelliteChase_8013E1A4(Entity *sat) {
     s32 now;
     s32 base;
     s32 diff;
 
     now = D_800EC2C8_playerPosY;
-    base = arg0->unk28;
+    base = sat->unk28;
     diff = (now - base) - 0x32;
     if (abs(diff) >= 0xD) {
         if (diff > 0) {
-            arg0->unk28 = base + 0xC;
+            sat->unk28 = base + 0xC;
         } else if (diff < 0) {
-            arg0->unk28 = base - 0xC;
+            sat->unk28 = base - 0xC;
         }
     }
-    ZakoAI_Type56_SatelliteTurnToward_8013E098(arg0, (s16) (D_800EC2A0_player.posX - arg0->unk24), (s16) (D_800EC2A0_player.posZ - arg0->unk2C));
-    arg0->unk24 += (arg0->unk60 * 5) >> 9;
-    arg0->unk2C += (arg0->unk64 * 5) >> 9;
+    ZakoAI_Type56_SatelliteTurnToward_8013E098(sat, (s16) (D_800EC2A0_player.posX - sat->unk24), (s16) (D_800EC2A0_player.posZ - sat->unk2C));
+    sat->unk24 += (sat->unk60 * 5) >> 9;
+    sat->unk2C += (sat->unk64 * 5) >> 9;
 }

@@ -21,14 +21,14 @@ extern void Model_PoseBones_800157A0(Unk70 *, s32);
 extern void Model_ProjectVerts_80016A80(Unk70 *);
 extern void Model_DrawEnvOrLit_80016EDC(UnkBig *, s32 *, Unk70 *);
 
-void ZakoAI_Type3F_DrawPart_8013D208(s32 arg0) {
-    Unk70 *sp;
+void ZakoAI_Type3F_DrawPart_8013D208(s32 i) {
+    Unk70 *part;
 
-    sp = &D_80141E40_type3FParts[arg0];
-    if (Obj_IsOffscreen_80051430(&sp->unk14 + 4, 0, 0) == 0) {
-        Matrix_FromDir_8001486C(&sp->unk18[0x48], sp->unk14);
-        Model_PoseBones_800157A0(sp, 3);
-        Model_ProjectVerts_80016A80(sp);
-        Model_DrawEnvOrLit_80016EDC((UnkBig *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, sp);
+    part = &D_80141E40_type3FParts[i];
+    if (Obj_IsOffscreen_80051430(&part->unk14 + 4, 0, 0) == 0) {
+        Matrix_FromDir_8001486C(&part->unk18[0x48], part->unk14);
+        Model_PoseBones_800157A0(part, 3);
+        Model_ProjectVerts_80016A80(part);
+        Model_DrawEnvOrLit_80016EDC((UnkBig *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, part);
     }
 }

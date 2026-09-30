@@ -9,29 +9,29 @@ extern u32 func_800303E0(s32);
 extern void Gimmick_ChainSetBusy_80140710(s32, s32);
 extern void Gimmick_ChainClearBusy_801407AC(s32, s32);
 
-s32 Gimmick_ZoneChainOffUpdate_80140574(SpawnEntry *arg0) {
-    RoomObj *ent;
+s32 Gimmick_ZoneChainOffUpdate_80140574(SpawnEntry *e) {
+    RoomObj *obj;
     s32 dx, dz;
 
-    switch (arg0->state) {
+    switch (e->state) {
     case 0:
-        ent = &D_800EC410_game.roomObjs[arg0->roomObj];
-        dx = D_800EC2A0_player.posX - ent->x;
-        dz = D_800EC2A0_player.posZ - ent->z;
-        if (func_800303E0(dx * dx + dz * dz) < ent->sizeX) {
-            if (D_800EC2A0_player.posY - D_800EC2A0_player.height > ent->y - ent->sizeY) {
-                Gimmick_ChainSetBusy_80140710(arg0->unk8, arg0->unkA);
-                arg0->state = 1;
+        obj = &D_800EC410_game.roomObjs[e->roomObj];
+        dx = D_800EC2A0_player.posX - obj->x;
+        dz = D_800EC2A0_player.posZ - obj->z;
+        if (func_800303E0(dx * dx + dz * dz) < obj->sizeX) {
+            if (D_800EC2A0_player.posY - D_800EC2A0_player.height > obj->y - obj->sizeY) {
+                Gimmick_ChainSetBusy_80140710(e->unk8, e->unkA);
+                e->state = 1;
             }
         }
         break;
     case 1:
-        ent = &D_800EC410_game.roomObjs[arg0->roomObj];
-        dx = D_800EC2A0_player.posX - ent->x;
-        dz = D_800EC2A0_player.posZ - ent->z;
-        if (func_800303E0(dx * dx + dz * dz) > ent->sizeX) {
-            Gimmick_ChainClearBusy_801407AC(arg0->unk8, arg0->unkA);
-            arg0->state = 0;
+        obj = &D_800EC410_game.roomObjs[e->roomObj];
+        dx = D_800EC2A0_player.posX - obj->x;
+        dz = D_800EC2A0_player.posZ - obj->z;
+        if (func_800303E0(dx * dx + dz * dz) > obj->sizeX) {
+            Gimmick_ChainClearBusy_801407AC(e->unk8, e->unkA);
+            e->state = 0;
         }
         break;
     }

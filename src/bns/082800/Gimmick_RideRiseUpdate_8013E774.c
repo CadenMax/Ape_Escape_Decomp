@@ -28,9 +28,9 @@ extern void Sound_StopSE_80088144(s32, s32);
 extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 
 // Lift that rises while Spike (or the chain unk8) rides it and sinks back 30 frames after he leaves. Shares one loop-SE handle (D_80144630_liftLoopSE) across all instances.
-s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
+s32 Gimmick_RideRiseUpdate_8013E774(Arg *g) {
     SpawnEntry *e;
-    RoomObj *th;
+    RoomObj *obj;
 
     if (D_800EC410_game.playerMode == 8) {
         return 0;
@@ -38,33 +38,33 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
     if (D_800EC410_game.spawnEntries[18].state == 1) {
         return 0;
     }
-    th = &D_800EC410_game.roomObjs[arg0->unk4];
-    e = &D_800EC410_game.spawnEntries[arg0->unk16];
+    obj = &D_800EC410_game.roomObjs[g->unk4];
+    e = &D_800EC410_game.spawnEntries[g->unk16];
     if (e->state == 1) {
-        arg0->unk2 = 1;
+        g->unk2 = 1;
         if (D_80144630_liftLoopSE < 0) {
             D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
-    } else if (D_800EC2F8_playerFloorObj == arg0->unk4 || Gimmick_ChainRidden_80094B28(arg0->unk8) != 0) {
-        arg0->unk2 = 2;
+    } else if (D_800EC2F8_playerFloorObj == g->unk4 || Gimmick_ChainRidden_80094B28(g->unk8) != 0) {
+        g->unk2 = 2;
         if (D_80144630_liftLoopSE < 0) {
             D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
-    } else if (arg0->unk2 != 4) {
-        arg0->unk2 = 3;
+    } else if (g->unk2 != 4) {
+        g->unk2 = 3;
         if (D_80144630_liftLoopSE >= 0) {
             Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
             D_80144630_liftLoopSE = -1;
         }
     }
-    switch (arg0->unk2) {
+    switch (g->unk2) {
     case 0:
         break;
     case 1:
-        arg0->unk6 = 0x1E;
-        th->y -= arg0->unkC;
-        if (th->y < th->baseY) {
-            th->y = th->baseY;
+        g->unk6 = 0x1E;
+        obj->y -= g->unkC;
+        if (obj->y < obj->baseY) {
+            obj->y = obj->baseY;
             if (D_80144630_liftLoopSE >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
                 D_80144630_liftLoopSE = -1;
@@ -72,11 +72,11 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
         }
         break;
     case 2:
-        arg0->unk6 = 0x1E;
-        D_800EC2A0_player.moveY += arg0->unkE;
-        th->y += arg0->unkE;
-        if (th->baseY + arg0->unkA < th->y) {
-            th->y = th->baseY + arg0->unkA;
+        g->unk6 = 0x1E;
+        D_800EC2A0_player.moveY += g->unkE;
+        obj->y += g->unkE;
+        if (obj->baseY + g->unkA < obj->y) {
+            obj->y = obj->baseY + g->unkA;
             if (D_80144630_liftLoopSE >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
                 D_80144630_liftLoopSE = -1;
@@ -84,15 +84,15 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
         }
         break;
     case 3:
-        arg0->unk6--;
-        if (arg0->unk6 < 0) {
-            arg0->unk2 = 4;
+        g->unk6--;
+        if (g->unk6 < 0) {
+            g->unk2 = 4;
         }
         break;
     case 4:
-        th->y -= arg0->unkC / 2;
-        if (th->y < th->baseY) {
-            th->y = th->baseY;
+        obj->y -= g->unkC / 2;
+        if (obj->y < obj->baseY) {
+            obj->y = obj->baseY;
             if (D_80144630_liftLoopSE >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
                 D_80144630_liftLoopSE = -1;
@@ -100,14 +100,14 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
         }
         break;
     }
-    if (arg0->unk2 == 0) {
+    if (g->unk2 == 0) {
         return 0;
     }
-    if (th->model >= 0) {
-        D_800B4E24_roomModels[th->model].posY = th->y;
+    if (obj->model >= 0) {
+        D_800B4E24_roomModels[obj->model].posY = obj->y;
     }
-    if (arg0->unk8 >= 0) {
-        Gimmick_CarryLinked_80094C4C(arg0->unk8, th, arg0->unk10);
+    if (g->unk8 >= 0) {
+        Gimmick_CarryLinked_80094C4C(g->unk8, obj, g->unk10);
     }
     return 0;
 }

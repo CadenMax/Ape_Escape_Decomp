@@ -17,10 +17,10 @@ typedef struct Unk801421C0 {
 
 extern Unk801421C0 D_801421C0_wreck;
 
-void SpecterLand_BossWreckLaunch_8013EC94(s16 arg0, s16 arg1, s16 arg2) {
+void SpecterLand_BossWreckLaunch_8013EC94(s16 x, s16 y, s16 z) {
     D_801421C0_wreck.unk78 = 0x14;
-    D_801421C0_wreck.unk24 = arg0;
-    D_801421C0_wreck.unk28 = arg1;
-    D_801421C0_wreck.unk2C = arg2;
+    D_801421C0_wreck.unk24 = x;
+    D_801421C0_wreck.unk28 = y;
+    D_801421C0_wreck.unk2C = z;
     D_801421C0_wreck.unk7A = -0x5A;
 }

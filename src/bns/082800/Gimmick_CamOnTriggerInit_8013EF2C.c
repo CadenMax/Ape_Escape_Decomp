@@ -12,16 +12,16 @@ typedef struct Obj {
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_CamOnTriggerInit_8013EF2C(Obj *arg0) {
+s32 Gimmick_CamOnTriggerInit_8013EF2C(Obj *g) {
     SpawnEntry *e;
-    s32 temp;
+    s32 state;
 
-    e = D_800EC410_game.spawnEntries + arg0->unk8;
-    temp = e->state;
-    if (temp == 1) {
-        arg0->unk2 = temp;
+    e = D_800EC410_game.spawnEntries + g->unk8;
+    state = e->state;
+    if (state == 1) {
+        g->unk2 = state;
     } else {
-        arg0->unk2 = 0;
+        g->unk2 = 0;
     }
     return 0;
 }

@@ -13,15 +13,15 @@ typedef struct Ent {
 extern Ent D_80144AD0_type08Bolts[];
 extern s32 ZakoAI_Type08_FindFreeBolt_80140238(void);
 
-void ZakoAI_Type08_SpawnBolt_80140274(Blk8 *arg0, Blk8 *arg1) {
+void ZakoAI_Type08_SpawnBolt_80140274(Blk8 *pos, Blk8 *vel) {
     s32 idx;
-    Ent *p;
+    Ent *bolt;
 
     idx = ZakoAI_Type08_FindFreeBolt_80140238();
     if (idx != -1) {
-        p = (Ent *)((u8 *)D_80144AD0_type08Bolts + idx * sizeof(Ent));
-        p->unk0 = *arg0;
-        p->unk8 = *arg1;
-        p->unk10 = 3;
+        bolt = (Ent *)((u8 *)D_80144AD0_type08Bolts + idx * sizeof(Ent));
+        bolt->unk0 = *pos;
+        bolt->unk8 = *vel;
+        bolt->unk10 = 3;
     }
 }

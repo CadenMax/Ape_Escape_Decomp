@@ -23,7 +23,7 @@ typedef struct Arg {
 
 extern Glob D_800F4410_gameHi;
 
-s32 SpecterLand_RideReadMarkers_801409E8(Arg *arg0, s32 *out) {
+s32 SpecterLand_RideReadMarkers_801409E8(Arg *obj, s32 *out) {
     s16 i;
     Node *n;
 
@@ -32,7 +32,7 @@ s32 SpecterLand_RideReadMarkers_801409E8(Arg *arg0, s32 *out) {
     out[2] = -1;
     out[3] = -1;
     out[4] = 0xFFFF;
-    i = arg0->unk30;
+    i = obj->unk30;
     if (i < 0) {
         return 0;
     }

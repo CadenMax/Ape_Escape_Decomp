@@ -15,14 +15,14 @@ typedef struct Actor8013EF0C {
     u8 unk7B;
 } Actor8013EF0C;
 
-void SpecterLand_BossSetAnim_8013EF0C(Actor8013EF0C *arg0, s32 arg1) {
-    if (arg0->unk78 != arg1) {
-        u16 temp;
+void SpecterLand_BossSetAnim_8013EF0C(Actor8013EF0C *self, s32 anim) {
+    if (self->unk78 != anim) {
+        u16 frame;
 
-        arg0->unk78 = arg1;
-        temp = arg0->unk74[arg1].unk0;
-        arg0->unk7A = 1;
-        arg0->unk7B = 0;
-        arg0->unk5C = temp;
+        self->unk78 = anim;
+        frame = self->unk74[anim].unk0;
+        self->unk7A = 1;
+        self->unk7B = 0;
+        self->unk5C = frame;
     }
 }

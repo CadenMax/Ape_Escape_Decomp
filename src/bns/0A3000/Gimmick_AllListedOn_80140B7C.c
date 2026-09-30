@@ -14,17 +14,17 @@ typedef struct Obj {
 
 extern u8 *D_800F4638;
 
-s32 Gimmick_AllListedOn_80140B7C(Obj *arg0) {
+s32 Gimmick_AllListedOn_80140B7C(Obj *self) {
     s16 i;
     s16 n;
     Entry *e;
 
-    n = arg0->count;
+    n = self->count;
     if (n <= 0) {
         return 0;
     }
     for (i = 0; i < n; i++) {
-        e = (Entry *) (D_800F4638 + *(s16 *) (i * 2 + (s32) arg0 + 0x10) * sizeof(Entry));
+        e = (Entry *) (D_800F4638 + *(s16 *) (i * 2 + (s32) self + 0x10) * sizeof(Entry));
         if (e->unk2 != 1) {
             return 0;
         }

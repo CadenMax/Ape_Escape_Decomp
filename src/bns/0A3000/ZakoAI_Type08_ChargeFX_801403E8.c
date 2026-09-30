@@ -12,27 +12,27 @@ extern void ZakoAI_Type08_SpawnBolt_80140274(Unk80140380 *, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8006E614(void *, s32, s32, s32);
 
-void ZakoAI_Type08_ChargeFX_801403E8(Zako *arg0) {
-    SVECTOR sp10;
-    Unk80140380 sp18;
+void ZakoAI_Type08_ChargeFX_801403E8(Zako *z) {
+    SVECTOR vel;
+    Unk80140380 muzzle;
     u8 c;
 
-    c = arg0->countdown;
+    c = z->countdown;
     if (c >= 0x41) {
         if ((c & 3) == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp10.vx = arg0->velX + ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
+            vel.vx = z->velX + ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp10.vy = arg0->velY - ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
+            vel.vy = z->velY - ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp10.vz = arg0->velZ + ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
-            ZakoAI_Type08_MuzzlePos_80140380(arg0, &sp18, 0x72);
-            ZakoAI_Type08_SpawnBolt_80140274(&sp18, &sp10);
+            vel.vz = z->velZ + ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
+            ZakoAI_Type08_MuzzlePos_80140380(z, &muzzle, 0x72);
+            ZakoAI_Type08_SpawnBolt_80140274(&muzzle, &vel);
         }
-        if (arg0->countdown >= 0x4B) {
+        if (z->countdown >= 0x4B) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             if (((D_800AE9D0_rand1 >> 8) & 3) == 0) {
-                Obj_PlaySE_80055424(arg0, 0x5B);
+                Obj_PlaySE_80055424(z, 0x5B);
             }
         }
     } else {
@@ -40,9 +40,9 @@ void ZakoAI_Type08_ChargeFX_801403E8(Zako *arg0) {
 
         d = 0x40 - c;
         if (c == 0x40) {
-            Obj_PlaySE_80055424(arg0, 0x8E);
+            Obj_PlaySE_80055424(z, 0x8E);
         }
-        func_8006E614(&arg0->velX, arg0->countdown * 24, 4, (d << 16) | (d << 8) | d);
-        arg0->countdown = arg0->countdown * 3 / 4;
+        func_8006E614(&z->velX, z->countdown * 24, 4, (d << 16) | (d << 8) | d);
+        z->countdown = z->countdown * 3 / 4;
     }
 }

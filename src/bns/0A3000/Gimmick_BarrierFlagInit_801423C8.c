@@ -13,19 +13,19 @@ typedef struct Obj {
 extern Game D_800EC410_game;
 extern s16 D_800AFB02_barrierFlag;
 
-s32 Gimmick_BarrierFlagInit_801423C8(Obj *arg0) {
-    s32 temp;
+s32 Gimmick_BarrierFlagInit_801423C8(Obj *self) {
+    s32 st;
     SpawnEntry *e;
 
-    e = (SpawnEntry *)((u32)D_800EC410_game.spawnEntries + arg0->unk8 * sizeof(SpawnEntry));
-    temp = e->state;
-    if (temp == 1) {
-        arg0->unk2 = temp;
-        D_800AFB02_barrierFlag = temp;
+    e = (SpawnEntry *)((u32)D_800EC410_game.spawnEntries + self->unk8 * sizeof(SpawnEntry));
+    st = e->state;
+    if (st == 1) {
+        self->unk2 = st;
+        D_800AFB02_barrierFlag = st;
     } else {
-        arg0->unk2 = 0;
+        self->unk2 = 0;
         D_800AFB02_barrierFlag = 0;
     }
-    arg0->unk6 = 0;
+    self->unk6 = 0;
     return 0;
 }

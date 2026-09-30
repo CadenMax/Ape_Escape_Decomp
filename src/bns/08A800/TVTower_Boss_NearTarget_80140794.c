@@ -11,13 +11,13 @@ typedef struct Entity {
     s16 unk8C;
 } Entity;
 
-s32 TVTower_Boss_NearTarget_80140794(Entity *arg0, s32 arg1) {
+s32 TVTower_Boss_NearTarget_80140794(Entity *self, s32 radius) {
     s32 dx;
     s32 dy;
     s32 dz;
 
-    dx = arg0->unk88 - arg0->unk24;
-    dy = arg0->unk8A - arg0->unk28;
-    dz = arg0->unk8C - arg0->unk2C;
-    return ((dx * dx) + (dy * dy) + (dz * dz)) < (arg1 * arg1);
+    dx = self->unk88 - self->unk24;
+    dy = self->unk8A - self->unk28;
+    dz = self->unk8C - self->unk2C;
+    return ((dx * dx) + (dy * dy) + (dz * dz)) < (radius * radius);
 }

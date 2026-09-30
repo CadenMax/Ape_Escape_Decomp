@@ -14,15 +14,15 @@ typedef struct Entity {
 extern RoomModel *D_800B4E24_roomModels;
 extern s32 Save_ProgressByte_8009648C(s32);
 
-s32 Gimmick_ZoneCutsceneInit_80141F08(Entity *arg0) {
-    s16 temp;
+s32 Gimmick_ZoneCutsceneInit_80141F08(Entity *self) {
+    s16 mdl;
 
-    arg0->unk6 = 0;
-    arg0->unk2 = arg0->unk8;
+    self->unk6 = 0;
+    self->unk2 = self->unk8;
     if (Save_ProgressByte_8009648C(5) == 5) {
-        temp = arg0->unkC;
-        if (temp >= 0) {
-            D_800B4E24_roomModels[temp].areaMask = 0;
+        mdl = self->unkC;
+        if (mdl >= 0) {
+            D_800B4E24_roomModels[mdl].areaMask = 0;
         }
     }
     return 0;

@@ -20,29 +20,29 @@ extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void Effect_Spawn_80069918(s32, s16 *);
 extern void Effect_SpawnSmoke_8006D5A8(s16 *);
 
-void SpecterFactory_TankIdle_80141128(s32 arg0) {
-    s16 sp[3];
-    StageObj *e;
-    s32 tgt;
+void SpecterFactory_TankIdle_80141128(s32 mode) {
+    s16 pos[3];
+    StageObj *tank;
+    s32 ground;
     s32 cur;
     u32 hw;
     u32 tmp;
 
-    e = D_800B4E84_stageObj;
-    if (arg0 == 1) {
+    tank = D_800B4E84_stageObj;
+    if (mode == 1) {
         SpecterFactory_TankReset_801407B4();
         return;
     }
-    D_800EC410_game.floorIgnoreObj = e->roomObjIdx;
-    tgt = Ground_GetHeight_80043420(e->posX, e->posY, e->posZ);
-    cur = e->posY;
-    if (cur < tgt) {
-        if ((tgt - cur) > 0x20) {
-            e->posY = cur + 0x20;
+    D_800EC410_game.floorIgnoreObj = tank->roomObjIdx;
+    ground = Ground_GetHeight_80043420(tank->posX, tank->posY, tank->posZ);
+    cur = tank->posY;
+    if (cur < ground) {
+        if ((ground - cur) > 0x20) {
+            tank->posY = cur + 0x20;
         } else {
-            e->posY = tgt;
+            tank->posY = ground;
         }
-        e->roomObj->y = e->posY;
+        tank->roomObj->y = tank->posY;
     } else {
         hw = *(u16 *)0x1F8003F8;
         tmp = hw >> 1;
@@ -50,35 +50,35 @@ void SpecterFactory_TankIdle_80141128(s32 arg0) {
         if (hw != 0) {
             tmp &= 7;
             if (tmp == 0) {
-                e->hp = 0;
+                tank->hp = 0;
             }
         }
-        e->posY = tgt;
-        e->roomObj->y = e->posY;
+        tank->posY = ground;
+        tank->roomObj->y = tank->posY;
     }
-    e->rootTrans[0] = e->posX;
-    e->rootTrans[1] = e->posY - 0x80;
-    e->rootTrans[2] = e->posZ;
-    Matrix_FromDirUp_80014AA4(&e->dir, &e->up, e->boneMats, 0);
+    tank->rootTrans[0] = tank->posX;
+    tank->rootTrans[1] = tank->posY - 0x80;
+    tank->rootTrans[2] = tank->posZ;
+    Matrix_FromDirUp_80014AA4(&tank->dir, &tank->up, tank->boneMats, 0);
     D_800F4BF0_boneAngles[0] = 0;
     D_800F4BF0_boneAngles[1] = 0;
     D_800F4BF0_boneAngles[2] = 0;
-    Model_BuildBoneMats_80015524(e, 1);
-    Model_ProjectVerts_80016A80(e);
-    Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, e);
-    if (e->hp <= 0) {
+    Model_BuildBoneMats_80015524(tank, 1);
+    Model_ProjectVerts_80016A80(tank);
+    Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, tank);
+    if (tank->hp <= 0) {
         Sound_PlaySE_800878D0(0x79);
-        Effect_Explosion_8006B450(e->rootTrans[0], e->rootTrans[1], e->rootTrans[2]);
+        Effect_Explosion_8006B450(tank->rootTrans[0], tank->rootTrans[1], tank->rootTrans[2]);
         SpecterFactory_TankReset_801407B4();
         return;
     }
-    if (e->hp < 5) {
-        sp[0] = e->rootTrans[0] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
-        sp[1] = e->rootTrans[1] - ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9);
-        sp[2] = e->rootTrans[2] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
-        Effect_Spawn_80069918(7, sp);
-        if (e->hp < 3) {
-            Effect_SpawnSmoke_8006D5A8(sp);
+    if (tank->hp < 5) {
+        pos[0] = tank->rootTrans[0] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
+        pos[1] = tank->rootTrans[1] - ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9);
+        pos[2] = tank->rootTrans[2] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
+        Effect_Spawn_80069918(7, pos);
+        if (tank->hp < 3) {
+            Effect_SpawnSmoke_8006D5A8(pos);
         }
     }
 }

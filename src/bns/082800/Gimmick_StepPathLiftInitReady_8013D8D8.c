@@ -15,15 +15,15 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_StepPathLiftInitReady_8013D8D8(Arg *arg0) {
-    RoomObj *a;
-    SpawnEntry *b;
+s32 Gimmick_StepPathLiftInitReady_8013D8D8(Arg *g) {
+    RoomObj *obj;
+    SpawnEntry *e;
 
-    a = &D_800EC410_game.roomObjs[arg0->unk4];
-    a->flags = (a->flags & 0xFFF0) | 1;
-    b = &D_800EC410_game.spawnEntries[arg0->unkE];
-    b->state = 5;
-    arg0->unk2 = 1;
-    arg0->unk6 = 0;
+    obj = &D_800EC410_game.roomObjs[g->unk4];
+    obj->flags = (obj->flags & 0xFFF0) | 1;
+    e = &D_800EC410_game.spawnEntries[g->unkE];
+    e->state = 5;
+    g->unk2 = 1;
+    g->unk6 = 0;
     return 0;
 }

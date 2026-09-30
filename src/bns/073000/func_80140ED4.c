@@ -25,32 +25,32 @@ extern void Effect_SpawnChunks_80070310(RoomObj *, Anim *);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 // Update paired with func_80140E68. After unk8 frames it shows the model and sets box mode 2 (state 1). Then, whenever the box's unk32 equals unkC*2+1, it spawns Effect_SpawnChunks(D_801414C8_boxChunks[unkA]) with SE 0x4D and 0x5F.
-s32 func_80140ED4(Msg *arg0) {
+s32 func_80140ED4(Msg *self) {
     Msg *msg;
-    RoomObj *actor;
-    s16 temp;
-    u16 count;
+    RoomObj *obj;
+    s16 model;
+    u16 timer;
 
-    msg = arg0;
-    actor = &D_800EC410_game.roomObjs[msg->unk4];
+    msg = self;
+    obj = &D_800EC410_game.roomObjs[msg->unk4];
     switch (msg->unk2) {
     case 0:
-        count = msg->unk6 + 1;
-        msg->unk6 = count;
-        if (msg->unk8 < (s16)count) {
+        timer = msg->unk6 + 1;
+        msg->unk6 = timer;
+        if (msg->unk8 < (s16)timer) {
             msg->unk2 = 1;
-            temp = actor->model;
-            if (temp >= 0) {
-                D_800B4E24_roomModels[temp].areaMask = 0xFFFF;
+            model = obj->model;
+            if (model >= 0) {
+                D_800B4E24_roomModels[model].areaMask = 0xFFFF;
             }
-            actor->flags = (actor->flags & 0xFFF0) | 2;
+            obj->flags = (obj->flags & 0xFFF0) | 2;
         }
         break;
     case 1:
-        if (actor->unk32 == ((msg->unkC * 2) + 1)) {
-            Effect_SpawnChunks_80070310(actor, &D_801414C8_boxChunks[msg->unkA]);
-            Sound_PlaySEAt_80087AF8(0x4D, actor);
-            Sound_PlaySEAt_80087AF8(0x5F, actor);
+        if (obj->unk32 == ((msg->unkC * 2) + 1)) {
+            Effect_SpawnChunks_80070310(obj, &D_801414C8_boxChunks[msg->unkA]);
+            Sound_PlaySEAt_80087AF8(0x4D, obj);
+            Sound_PlaySEAt_80087AF8(0x5F, obj);
         }
         break;
     }

@@ -16,19 +16,19 @@ typedef struct EntA {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_RiseAndHideInit_8013D19C(EntA *arg0) {
-    s16 temp;
-    SpawnEntry *ptr;
+s32 Gimmick_RiseAndHideInit_8013D19C(EntA *g) {
+    s16 model;
+    SpawnEntry *e;
 
-    arg0->unk6 = 0;
-    ptr = &D_800EC410_game.spawnEntries[arg0->unk8];
-    if (ptr->state == 0) {
-        arg0->unk2 = 0;
+    g->unk6 = 0;
+    e = &D_800EC410_game.spawnEntries[g->unk8];
+    if (e->state == 0) {
+        g->unk2 = 0;
     } else {
-        arg0->unk2 = 2;
-        temp = arg0->unkC;
-        if (temp >= 0) {
-            D_800B4E24_roomModels[temp].areaMask = 0;
+        g->unk2 = 2;
+        model = g->unkC;
+        if (model >= 0) {
+            D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
     return 0;

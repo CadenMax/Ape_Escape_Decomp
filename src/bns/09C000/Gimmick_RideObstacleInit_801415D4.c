@@ -7,7 +7,7 @@ typedef struct Unk801415D4 {
     s16 unk6;
 } Unk801415D4;
 
-s32 Gimmick_RideObstacleInit_801415D4(Unk801415D4 *arg0) {
-    arg0->unk6 = 0;
+s32 Gimmick_RideObstacleInit_801415D4(Unk801415D4 *self) {
+    self->unk6 = 0;
     return 0;
 }

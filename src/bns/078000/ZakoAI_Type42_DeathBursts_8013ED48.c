@@ -16,21 +16,21 @@ extern s32 func_8002FB70(s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type42_DeathBursts_8013ED48(Zako *arg0) {
-    Vec3s sp10;
+void ZakoAI_Type42_DeathBursts_8013ED48(Zako *self) {
+    Vec3s pos;
     s32 t;
     s32 ang;
 
     if ((D_800EC410_game.frame % 5 == 0) || (D_800EC410_game.frame % 17 == 0)) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        t = arg0->heading + ((s32) ((D_800AE9D0_rand1 >> 8) << 12) / 510);
+        t = self->heading + ((s32) ((D_800AE9D0_rand1 >> 8) << 12) / 510);
         ang = (t + 0xC00) % 0x1000;
-        sp10.x = arg0->posX + ((func_8002FC40(ang) << 8) >> 12);
+        pos.x = self->posX + ((func_8002FC40(ang) << 8) >> 12);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        sp10.y = arg0->posY - ((D_800AE9D0_rand1 >> 9) + 0xFA);
-        sp10.z = arg0->posZ + ((func_8002FB70(ang) << 8) >> 12);
-        Effect_Spawn_80069918(0x102, &sp10);
-        Obj_PlaySE_80055424(arg0, 0x4D);
-        Obj_PlaySE_80055424(arg0, 0x6C);
+        pos.y = self->posY - ((D_800AE9D0_rand1 >> 9) + 0xFA);
+        pos.z = self->posZ + ((func_8002FB70(ang) << 8) >> 12);
+        Effect_Spawn_80069918(0x102, &pos);
+        Obj_PlaySE_80055424(self, 0x4D);
+        Obj_PlaySE_80055424(self, 0x6C);
     }
 }

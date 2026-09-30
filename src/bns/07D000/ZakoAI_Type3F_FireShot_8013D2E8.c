@@ -46,7 +46,7 @@ extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void func_80030200(Vec3s *, Vec3s *);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 
-void ZakoAI_Type3F_FireShot_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5) {
+void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s32 aimed, s32 arg5) {
     Vec3s v;
     Shot *p;
     Player *pl;
@@ -66,18 +66,18 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, 
         return;
     }
     p = &D_80141DF0_type3FShots[idx];
-    { s32 _k = arg0->unkB2 + 0x1000; ang = (arg0->unkAC + _k) % 0x1000; }
+    { s32 _k = z->unkB2 + 0x1000; ang = (z->unkAC + _k) % 0x1000; }
     s = func_8002FC40(ang);
     c = func_8002FB70(ang);
-    { s32 p1 = s * arg3 >> 12; s32 p2 = c * arg1 >> 12;
-    p->unk0 = p2 + (arg0->unk24 + p1); }
-    p->unk2 = arg0->unk28 - arg2;
-    { s32 p3 = c * arg3 >> 12; s32 p4 = -(s * arg1) >> 12;
-    p->unk4 = p4 + (arg0->unk2C + p3); }
+    { s32 p1 = s * fwd >> 12; s32 p2 = c * side >> 12;
+    p->unk0 = p2 + (z->unk24 + p1); }
+    p->unk2 = z->unk28 - height;
+    { s32 p3 = c * fwd >> 12; s32 p4 = -(s * side) >> 12;
+    p->unk4 = p4 + (z->unk2C + p3); }
     p->unkC++;
     pl = &D_800EC2A0_player;
     dist = Vec_Length_80046638(pl->posX - p->unk0, 0, pl->posZ - p->unk4);
-    if (arg4 != 0) {
+    if (aimed != 0) {
         if (dist > 0x400) {
             speed = 100;
             if (((D_800E78B0 + 6) << 9) < dist) {
@@ -122,7 +122,7 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, 
             p->unk8 = d / n - n;
         }
     }
-    p->unkE = (s8)arg0->unkCB;
+    p->unkE = (s8)z->unkCB;
     p->unk12 = arg5;
-    Obj_PlaySE_80055424(arg0, 0x77);
+    Obj_PlaySE_80055424(z, 0x77);
 }

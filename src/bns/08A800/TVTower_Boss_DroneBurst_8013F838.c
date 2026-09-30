@@ -8,11 +8,11 @@ extern void Effect_SpawnRings_800702E4(s32 a, void *b, s32 c, s32 d, s32 e);
 extern u8 D_80143718_fxScripts[];
 extern u8 D_801438A4_droneBurstRing[];
 
-void TVTower_Boss_DroneBurst_8013F838(s32 arg0) {
-    TVTower_SpawnSmoke8_8013DE24(arg0);
-    TVTower_SpawnSmoke8_8013DE24(arg0);
-    Effect_Spawn_80069918(0x112, arg0);
-    Effect_SpawnFrom_8006974C(0xD4, arg0, D_80143718_fxScripts, 0);
-    Effect_SpawnGlow_8006EDD8(arg0, 1, 0x200, 0);
-    Effect_SpawnRings_800702E4(arg0, D_801438A4_droneBurstRing, 1, 0, 0);
+void TVTower_Boss_DroneBurst_8013F838(s32 pos) {
+    TVTower_SpawnSmoke8_8013DE24(pos);
+    TVTower_SpawnSmoke8_8013DE24(pos);
+    Effect_Spawn_80069918(0x112, pos);
+    Effect_SpawnFrom_8006974C(0xD4, pos, D_80143718_fxScripts, 0);
+    Effect_SpawnGlow_8006EDD8(pos, 1, 0x200, 0);
+    Effect_SpawnRings_800702E4(pos, D_801438A4_droneBurstRing, 1, 0, 0);
 }

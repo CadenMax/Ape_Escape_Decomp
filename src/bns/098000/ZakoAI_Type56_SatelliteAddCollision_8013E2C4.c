@@ -10,10 +10,10 @@ typedef struct Entity {
 extern void Collision_Set_80071EA4(int, void *, void *);
 extern void Target_Add_8007CDE8(void *);
 
-void ZakoAI_Type56_SatelliteAddCollision_8013E2C4(Entity *arg0) {
-    if (arg0->unk7A == 0) {
-        Collision_Set_80071EA4(4, &arg0->unk24, arg0);
-        Target_Add_8007CDE8(&arg0->unk1C);
-        arg0->unk7A = 1;
+void ZakoAI_Type56_SatelliteAddCollision_8013E2C4(Entity *sat) {
+    if (sat->unk7A == 0) {
+        Collision_Set_80071EA4(4, &sat->unk24, sat);
+        Target_Add_8007CDE8(&sat->unk1C);
+        sat->unk7A = 1;
     }
 }

@@ -19,20 +19,20 @@ typedef struct Actor {
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_SignalMoverInit_8013DF6C(Actor *arg0) {
-    RoomObj *temp;
-    SpawnEntry *temp2;
+s32 Gimmick_SignalMoverInit_8013DF6C(Actor *g) {
+    RoomObj *obj;
+    SpawnEntry *e;
 
-    temp = &D_800EC410_game.roomObjs[arg0->unk04];
-    temp2 = &D_800EC410_game.spawnEntries[arg0->unk08];
-    if (temp2->state == 2) {
-        arg0->unk02 = 1;
-        temp->flags = (temp->flags & 0xFFF0) | 2;
+    obj = &D_800EC410_game.roomObjs[g->unk04];
+    e = &D_800EC410_game.spawnEntries[g->unk08];
+    if (e->state == 2) {
+        g->unk02 = 1;
+        obj->flags = (obj->flags & 0xFFF0) | 2;
     } else {
-        arg0->unk02 = 0;
-        temp->flags = (temp->flags & 0xFFF0) | 1;
+        g->unk02 = 0;
+        obj->flags = (obj->flags & 0xFFF0) | 1;
     }
-    arg0->unk16 = -1;
-    arg0->unk06 = 0;
+    g->unk16 = -1;
+    g->unk06 = 0;
     return 0;
 }

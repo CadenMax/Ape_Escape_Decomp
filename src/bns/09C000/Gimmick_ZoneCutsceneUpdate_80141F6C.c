@@ -16,11 +16,11 @@ extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void func_8009B890(s32);
 
-s32 Gimmick_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *arg0) {
+s32 Gimmick_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *self) {
     s32 state;
 
     if (D_800EC410_game.gameMode != 0x13) {
-        state = arg0->unk2;
+        state = self->unk2;
         if (state != 4) {
             if (state >= 5) {
                 return 0;
@@ -35,8 +35,8 @@ s32 Gimmick_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *arg0) {
                 if (D_800EC2A0_player.posZ < -0x13FF) {
                     return 0;
                 }
-                arg0->unk2 = 4;
-                arg0->unk6 = 0;
+                self->unk2 = 4;
+                self->unk6 = 0;
                 Sound_SetBGMVolume_80086488(2, 0x28);
                 func_8009B890(4);
                 return 0;
@@ -45,7 +45,7 @@ s32 Gimmick_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *arg0) {
             if (Cutscene_IsActive_8009B880() != 0) {
                 return 0;
             }
-            arg0->unk2 = 5;
+            self->unk2 = 5;
             Sound_SetBGMVolume_80086488(0, 0);
         }
     }

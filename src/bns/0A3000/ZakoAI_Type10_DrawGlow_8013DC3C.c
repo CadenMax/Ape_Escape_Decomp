@@ -3,13 +3,13 @@
 
 extern void Effect_DrawGlow_8006AC50(SVECTOR *, int, int);
 
-void ZakoAI_Type10_DrawGlow_8013DC3C(Zako *arg0) {
-    SVECTOR sp10;
-    SVECTOR *p;
+void ZakoAI_Type10_DrawGlow_8013DC3C(Zako *z) {
+    SVECTOR pos;
+    SVECTOR *src;
 
-    p = (SVECTOR *)arg0->attach0;
-    sp10.vx = p->vx;
-    sp10.vy = p->vy + 0xDC;
-    sp10.vz = p->vz;
-    Effect_DrawGlow_8006AC50(&sp10, 2, 1);
+    src = (SVECTOR *)z->attach0;
+    pos.vx = src->vx;
+    pos.vy = src->vy + 0xDC;
+    pos.vz = src->vz;
+    Effect_DrawGlow_8006AC50(&pos, 2, 1);
 }

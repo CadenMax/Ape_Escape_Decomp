@@ -20,33 +20,33 @@ extern RoomModel *D_800B4E24_roomModels;
 
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s16, RoomObj *);
 
-s32 Gimmick_ModelOnTriggerInit_801437B4(Arg0 *arg0, s32 arg1, RoomObj *arg2) {
-    s32 temp_a0;
-    s32 temp_v1;
-    RoomObj *var_a2;
-    SpawnEntry *sp;
+s32 Gimmick_ModelOnTriggerInit_801437B4(Arg0 *self, s32 arg1, RoomObj *arg2) {
+    s32 idx;
+    s32 mode;
+    RoomObj *obj;
+    SpawnEntry *e;
 
-    var_a2 = arg2;
-    temp_a0 = arg0->unk4;
-    if (temp_a0 >= 0) {
-        var_a2 = D_800EC410_game.roomObjs + temp_a0;
+    obj = arg2;
+    idx = self->unk4;
+    if (idx >= 0) {
+        obj = D_800EC410_game.roomObjs + idx;
     }
-    sp = D_800EC410_game.spawnEntries + arg0->unk8;
-    if ((sp->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
-        temp_v1 = arg0->unkA;
-        arg0->unk2 = 1;
-        if (temp_v1 == 0) {
-            D_800B4E24_roomModels[arg0->unkC].areaMask = 0;
-            if (arg0->unk4 >= 0) {
-                var_a2->flags |= 0x8000;
+    e = D_800EC410_game.spawnEntries + self->unk8;
+    if ((e->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
+        mode = self->unkA;
+        self->unk2 = 1;
+        if (mode == 0) {
+            D_800B4E24_roomModels[self->unkC].areaMask = 0;
+            if (self->unk4 >= 0) {
+                obj->flags |= 0x8000;
             }
-        } else if (temp_v1 == 2) {
-            RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[arg0->unkC], arg0->unkE, var_a2);
+        } else if (mode == 2) {
+            RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[self->unkC], self->unkE, obj);
         }
     } else {
-        arg0->unk2 = 0;
-        if (arg0->unkA == 1) {
-            D_800B4E24_roomModels[arg0->unkC].areaMask = 0;
+        self->unk2 = 0;
+        if (self->unkA == 1) {
+            D_800B4E24_roomModels[self->unkC].areaMask = 0;
         }
     }
     return 0;

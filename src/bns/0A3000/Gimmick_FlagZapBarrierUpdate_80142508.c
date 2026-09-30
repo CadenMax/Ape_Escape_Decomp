@@ -29,7 +29,7 @@ extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
 // // The barrier position is hard-coded (x -0x1400, z -0x1A00 to -0x1E00). Room 0x54's Gimmick_BarrierFlag turns it off through D_800AFB02_barrierFlag.
-s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *arg0) {
+s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *self) {
     SVECTOR p0;
     SVECTOR p1;
     SVECTOR rot;
@@ -42,13 +42,13 @@ s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *arg0) {
     SVECTOR *pp;
     u16 t;
 
-    if (arg0->state == 0) {
+    if (self->state == 0) {
         if (D_800AFB02_barrierFlag == 1) {
             RoomObj *e;
-            arg0->state = 1;
-            e = &D_800EC410_game.roomObjs[arg0->roomObj];
+            self->state = 1;
+            e = &D_800EC410_game.roomObjs[self->roomObj];
             e->flags |= 0x8000;
-            Sound_StopSE_80088144(0x66, arg0->count);
+            Sound_StopSE_80088144(0x66, self->count);
         } else {
             for (i = 0; i < 8; i++) {
                 p1.vx = -0x1400;
@@ -68,7 +68,7 @@ s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *arg0) {
             rot.vx = -0x1400;
             rot.vy = -0x1A00;
             rot.vz = -0x1C00;
-            Sound_SetSEPosVolume_80087C0C(0x66, arg0->count, 0x1800, &rot);
+            Sound_SetSEPosVolume_80087C0C(0x66, self->count, 0x1800, &rot);
             if (ABS(D_800EC2C4_playerPosX - -0x1400) < 0x81) {
                 if (ABS(D_800EC2CC_playerPosZ - -0x1C00) < 0x201) {
                     if (ABS(D_800EC2C8_playerPosY - -0x1840) < 0x401) {

@@ -31,28 +31,28 @@ typedef struct Struct8014 {
 extern RoomModel *D_800B4E24_roomModels;
 extern S800F4410 D_800F4410_gameHi;
 
-s32 Gimmick_RevealSeqInit_80141790(Struct8014 *arg0) {
-    s16 sp[8];
+s32 Gimmick_RevealSeqInit_80141790(Struct8014 *self) {
+    s16 ids[8];
     s16 i;
     s16 count;
     Entry38 *e;
-    s16 v;
+    s16 id;
     u16 t;
 
-    sp[0] = arg0->unkC >> 8;
-    sp[1] = arg0->unkC & 0xFF;
-    sp[2] = arg0->unkE >> 8;
-    sp[3] = arg0->unkE & 0xFF;
-    sp[4] = arg0->unk10 >> 8;
-    sp[5] = arg0->unk10 & 0xFF;
-    sp[6] = arg0->unk12 >> 8;
-    sp[7] = arg0->unk12 & 0xFF;
+    ids[0] = self->unkC >> 8;
+    ids[1] = self->unkC & 0xFF;
+    ids[2] = self->unkE >> 8;
+    ids[3] = self->unkE & 0xFF;
+    ids[4] = self->unk10 >> 8;
+    ids[5] = self->unk10 & 0xFF;
+    ids[6] = self->unk12 >> 8;
+    ids[7] = self->unk12 & 0xFF;
     i = 0;
     count = 0;
     for (; i < 8; i++) {
-        v = sp[i];
-        if (v >= 0 && v != 0xFF) {
-            e = D_800F4410_gameHi.unk214 + v;
+        id = ids[i];
+        if (id >= 0 && id != 0xFF) {
+            e = D_800F4410_gameHi.unk214 + id;
             count++;
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
             t = e->unkE + i;
@@ -60,8 +60,8 @@ s32 Gimmick_RevealSeqInit_80141790(Struct8014 *arg0) {
             D_800B4E24_roomModels[(s16)t].areaMask = 0;
         }
     }
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
-    arg0->unk14 = arg0->unkA / count;
+    self->unk2 = 0;
+    self->unk6 = 0;
+    self->unk14 = self->unkA / count;
     return 0;
 }

@@ -46,24 +46,24 @@ extern Obj D_800E6980_camZoneBox;
 #define SP ((ScratchPad *)0x1F800000)
 
 // Unreferenced: a follow-camera step (at = Spike - 0x100 in y, eye eased toward Camera_GetAimPoint aim 2). Main's overlay func_8013D000 camera call (Camera_UpdateFollow) is for rooms 0x48-0x4C, bns.09C000.
-void func_8013D000(Obj *arg0) {
-    SVECTOR sp10;
+void func_8013D000(Obj *cam) {
+    SVECTOR aim;
 
     SP->unk10 = D_800EC2A0_player.posX;
     SP->unk12 = D_800EC2A0_player.posY;
     SP->unk14 = D_800EC2A0_player.posZ;
-    Camera_GetAimPoint_8004B914(arg0, 2, &sp10);
-    sp10.vy += D_800E6980_camZoneBox.unkA;
+    Camera_GetAimPoint_8004B914(cam, 2, &aim);
+    aim.vy += D_800E6980_camZoneBox.unkA;
     SP->unk08 = SP->unk10;
     SP->unk0A = D_800EC2A0_player.posY - 0x100;
     SP->unk0C = SP->unk14;
-    Camera_EaseAt_80047578(arg0, 6, 6, 6);
-    SP->unk00 = (sp10.vx * 7 + (s16) SP->unk10) / 8;
-    SP->unk02 = sp10.vy - D_800E6980_camZoneBox.unkA * 2;
-    SP->unk48 = SP->unk10 - arg0->unkA;
+    Camera_EaseAt_80047578(cam, 6, 6, 6);
+    SP->unk00 = (aim.vx * 7 + (s16) SP->unk10) / 8;
+    SP->unk02 = aim.vy - D_800E6980_camZoneBox.unkA * 2;
+    SP->unk48 = SP->unk10 - cam->unkA;
     SP->unk4A = 0;
-    SP->unk4C = SP->unk14 - arg0->unkE;
+    SP->unk4C = SP->unk14 - cam->unkE;
     func_80030200(&SP->unk48, &SP->unk48);
     SP->unk04 = SP->unk14 - (s16) SP->unk4C / 3;
-    Camera_EaseEye_80047484(arg0, 6, 6, 6);
+    Camera_EaseEye_80047484(cam, 6, 6, 6);
 }

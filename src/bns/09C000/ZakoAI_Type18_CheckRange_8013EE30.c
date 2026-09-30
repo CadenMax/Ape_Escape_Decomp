@@ -9,25 +9,25 @@ typedef struct {
 
 extern Player D_800EC2A0_player;
 
-void ZakoAI_Type18_CheckRange_8013EE30(Zako *arg0, Zako *arg1) {
+void ZakoAI_Type18_CheckRange_8013EE30(Zako *z, Zako *arg1) {
     Player *pl = &D_800EC2A0_player;
     s32 dx, dz, d, near;
 
-    dx = pl->posX - arg0->posX;
-    dz = pl->posZ - arg0->posZ;
+    dx = pl->posX - z->posX;
+    dz = pl->posZ - z->posZ;
     d = dx * dx + dz * dz;
     if (d > 0x240000 || arg1->life == 0) {
-        arg0->state = 5;
-        arg0->unk8F = 0;
+        z->state = 5;
+        z->unk8F = 0;
         return;
     }
     near = 0x40000;
-    if (arg0->state != 6 && d < near) {
-        arg0->state = 6;
-        arg0->anim = 2;
-        arg0->animFrame = ((Anim *)arg0->animTable)->unk8;
-        arg0->flags.w &= ~1;
-        arg0->flags.w &= ~0x10000;
+    if (z->state != 6 && d < near) {
+        z->state = 6;
+        z->anim = 2;
+        z->animFrame = ((Anim *)z->animTable)->unk8;
+        z->flags.w &= ~1;
+        z->flags.w &= ~0x10000;
     }
 }
 

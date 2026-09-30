@@ -13,17 +13,17 @@ typedef struct Arg0 {
 extern Game D_800EC410_game;
 extern s16 D_800AFB02_barrierFlag;
 
-s32 Gimmick_BarrierFlagUpdate_80142424(Arg0 *arg0) {
-    Arg0 *p = arg0;
+s32 Gimmick_BarrierFlagUpdate_80142424(Arg0 *self) {
+    Arg0 *p = self;
     SpawnEntry *e;
-    s32 temp;
+    s32 st;
 
     if (p->unk2 == 0) {
         e = D_800EC410_game.spawnEntries + p->unk8;
-        temp = e->state;
-        if (temp == 1) {
-            p->unk2 = temp;
-            D_800AFB02_barrierFlag = temp;
+        st = e->state;
+        if (st == 1) {
+            p->unk2 = st;
+            D_800AFB02_barrierFlag = st;
         }
     }
     return 0;

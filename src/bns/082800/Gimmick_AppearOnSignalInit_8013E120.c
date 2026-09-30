@@ -14,17 +14,17 @@ typedef struct ArgStruct {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_AppearOnSignalInit_8013E120(ArgStruct *arg0) {
+s32 Gimmick_AppearOnSignalInit_8013E120(ArgStruct *g) {
     RoomObj *obj;
     SpawnEntry *ent;
     int i;
     int j;
     int k;
 
-    obj = &D_800EC410_game.roomObjs[arg0->unk4];
-    ent = &D_800EC410_game.spawnEntries[arg0->unk8];
+    obj = &D_800EC410_game.roomObjs[g->unk4];
+    ent = &D_800EC410_game.spawnEntries[g->unk8];
     if (ent->state != 0) {
-        arg0->unk2 = 1;
+        g->unk2 = 1;
         if (obj->flags & 0x8000) {
             i = obj->model;
             if (i >= 0) {
@@ -38,13 +38,13 @@ s32 Gimmick_AppearOnSignalInit_8013E120(ArgStruct *arg0) {
             }
         }
     } else {
-        arg0->unk2 = 0;
+        g->unk2 = 0;
         obj->flags |= 0x8000;
         k = obj->model;
         if (k >= 0) {
             D_800B4E24_roomModels[k].areaMask = 0;
         }
     }
-    arg0->unk6 = 0;
+    g->unk6 = 0;
     return 0;
 }

@@ -53,7 +53,7 @@ extern void Camera_EaseAt_80047578(void *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(void *, s32, s32, s32);
 extern void Camera_AddShift_80047740(s32, s32, s32);
 
-void TVTower_Boss_Camera_801402D8(void *arg0) {
+void TVTower_Boss_Camera_801402D8(void *cam) {
     SVECTOR v;
     Cam *e = (Cam *)0x1F800000;
     Ent *o = &D_80143D70_bossActors;
@@ -62,7 +62,7 @@ void TVTower_Boss_Camera_801402D8(void *arg0) {
     u8 k;
 
     if (D_800EC2A0_player.posZ < -0xA5A) {
-        Camera_FollowStep_80049614(arg0, 0);
+        Camera_FollowStep_80049614(cam, 0);
         return;
     }
     e->px = D_800EC2A0_player.posX;
@@ -122,10 +122,10 @@ void TVTower_Boss_Camera_801402D8(void *arg0) {
         e->ty = -0x1200;
     }
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
-        func_8004AF98(arg0);
+        func_8004AF98(cam);
     }
-    Camera_EaseAt_80047578(arg0, 0x20, 0x18, 0x20);
-    Camera_EaseEye_80047484(arg0, 0x18, 0x18, 0x18);
+    Camera_EaseAt_80047578(cam, 0x20, 0x18, 0x20);
+    Camera_EaseEye_80047484(cam, 0x18, 0x18, 0x18);
     st = &D_80143EF8_bossCtl;
     if (st->unk3 != 0) {
         Camera_AddShift_80047740(0, 0, st->unk4);

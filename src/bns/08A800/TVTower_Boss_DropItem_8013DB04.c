@@ -8,20 +8,20 @@ extern u8 D_800F5281_slingAmmoA;
 
 extern void Items_Drop_80083B78(s32, s32, s32, s32);
 
-void TVTower_Boss_DropItem_8013DB04(s32 arg0) {
-    s32 var_a2;
-    u32 temp;
+void TVTower_Boss_DropItem_8013DB04(s32 pos) {
+    s32 item;
+    u32 r;
 
-    var_a2 = 1;
+    item = 1;
     if (D_800EC388_playerCookies >= 3) {
-        temp = (D_800AE9D0_rand1 * 5) + 1;
-        D_800AE9D0_rand1 = temp;
-        if ((temp >> 8) & 1) {
-            var_a2 = 6;
+        r = (D_800AE9D0_rand1 * 5) + 1;
+        D_800AE9D0_rand1 = r;
+        if ((r >> 8) & 1) {
+            item = 6;
             if (D_800EC410_game.unk815C == D_800F5281_slingAmmoA) {
-                var_a2 = 3;
+                item = 3;
             }
         }
     }
-    Items_Drop_80083B78(var_a2, arg0, 3, 0);
+    Items_Drop_80083B78(item, pos, 3, 0);
 }

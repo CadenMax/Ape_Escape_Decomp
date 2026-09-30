@@ -8,11 +8,11 @@ typedef struct {
 
 extern void Effect_Spawn_80069918(int, Struct8013D9CC *);
 
-void ZakoAI_Type42_ShotBurst_8013D9CC(Struct8013D9CC *arg0) {
-    Struct8013D9CC sp10;
+void ZakoAI_Type42_ShotBurst_8013D9CC(Struct8013D9CC *pos) {
+    Struct8013D9CC v;
 
-    sp10.unk0 = arg0->unk0;
-    sp10.unk2 = arg0->unk2;
-    sp10.unk4 = arg0->unk4;
-    Effect_Spawn_80069918(0x102, &sp10);
+    v.unk0 = pos->unk0;
+    v.unk2 = pos->unk2;
+    v.unk4 = pos->unk4;
+    Effect_Spawn_80069918(0x102, &v);
 }

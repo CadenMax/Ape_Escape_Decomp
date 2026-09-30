@@ -22,16 +22,16 @@ extern Particle D_80142368_debris[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-void SpecterLand_BossDebrisBurst_8013D8E4(Pos *arg0) {
+void SpecterLand_BossDebrisBurst_8013D8E4(Pos *pos) {
     s32 i;
     Particle *p;
     u16 x;
     u16 y;
     u16 z;
 
-    x = arg0->x;
-    y = arg0->y;
-    z = arg0->z;
+    x = pos->x;
+    y = pos->y;
+    z = pos->z;
     for (i = 0x4F; i >= 0; i--) {
         p = &D_80142368_debris[i];
         p->unkA = ((RND() >> 8) & 0x1F) + 0x28;

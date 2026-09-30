@@ -8,8 +8,8 @@ typedef struct Unk80140264 {
     /* 0x8 */ u16 unk8;
 } Unk80140264;
 
-s32 Gimmick_FightCutscenesInit_80140264(Unk80140264 *arg0) {
-    arg0->unk6 = 0;
-    arg0->unk2 = arg0->unk8;
+s32 Gimmick_FightCutscenesInit_80140264(Unk80140264 *e) {
+    e->unk6 = 0;
+    e->unk2 = e->unk8;
     return 0;
 }

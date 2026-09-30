@@ -27,26 +27,26 @@ extern Player D_800EC2A0_player;
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
-void TVTower_AddAttackShape_8013D3EC(Emitter *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
+void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     s32 dx;
     s32 dz;
     Obj *obj;
 
-    dx = D_800EC2A0_player.posX - arg0->x;
-    dz = D_800EC2A0_player.posZ - arg0->z;
+    dx = D_800EC2A0_player.posX - em->x;
+    dz = D_800EC2A0_player.posZ - em->z;
     if (((dx * dx) + (dz * dz)) > 0x24000) {
-        arg0->obj = 0;
+        em->obj = 0;
         return;
     }
     obj = Collision_AllocShape_80072280();
-    arg0->obj = obj;
+    em->obj = obj;
     if (obj != 0) {
-        obj->x = arg0->x;
-        arg0->obj->y = arg0->y;
-        arg0->obj->z = arg0->z;
-        arg0->obj->unk20 = arg2;
-        arg0->obj->unk24 = arg3 | 1;
-        arg0->obj->unk26 = arg4;
-        Collision_Set_80071EA4(7, arg0->obj, arg1);
+        obj->x = em->x;
+        em->obj->y = em->y;
+        em->obj->z = em->z;
+        em->obj->unk20 = arg2;
+        em->obj->unk24 = arg3 | 1;
+        em->obj->unk26 = arg4;
+        Collision_Set_80071EA4(7, em->obj, arg1);
     }
 }

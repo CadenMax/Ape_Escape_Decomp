@@ -15,16 +15,16 @@ typedef struct {
     u8 unk7B;
 } Actor;
 
-void SpecterLand_BossStepAnim_8013EF44(Actor *arg0) {
-    arg0->unk5C++;
-    if (arg0->unk5C == arg0->unk74[arg0->unk78].unk2) {
-        arg0->unk7A = 0;
+void SpecterLand_BossStepAnim_8013EF44(Actor *self) {
+    self->unk5C++;
+    if (self->unk5C == self->unk74[self->unk78].unk2) {
+        self->unk7A = 0;
     }
-    if (arg0->unk74[arg0->unk78].unk2 < arg0->unk5C) {
-        if (arg0->unk7B == 1) {
-            arg0->unk5C = arg0->unk5C - 1;
+    if (self->unk74[self->unk78].unk2 < self->unk5C) {
+        if (self->unk7B == 1) {
+            self->unk5C = self->unk5C - 1;
         } else {
-            arg0->unk5C = arg0->unk74[arg0->unk78].unk0;
+            self->unk5C = self->unk74[self->unk78].unk0;
         }
     }
 }

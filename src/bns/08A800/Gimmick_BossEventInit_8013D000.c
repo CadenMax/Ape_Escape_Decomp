@@ -8,8 +8,8 @@ typedef struct Unk8013D000 {
     /* 0x08 */ u16 unk8;
 } Unk8013D000;
 
-s32 Gimmick_BossEventInit_8013D000(Unk8013D000 *arg0) {
-    arg0->unk6 = 0;
-    arg0->unk2 = arg0->unk8;
+s32 Gimmick_BossEventInit_8013D000(Unk8013D000 *ev) {
+    ev->unk6 = 0;
+    ev->unk2 = ev->unk8;
     return 0;
 }

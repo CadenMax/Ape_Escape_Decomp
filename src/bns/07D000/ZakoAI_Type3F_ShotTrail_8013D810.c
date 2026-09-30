@@ -8,11 +8,11 @@ typedef struct {
     u16 unk4;
 } Unk8013D810;
 
-void ZakoAI_Type3F_ShotTrail_8013D810(Unk8013D810 *arg0) {
-    SVECTOR sp10;
+void ZakoAI_Type3F_ShotTrail_8013D810(Unk8013D810 *pos) {
+    SVECTOR v;
 
-    sp10.vx = arg0->unk0;
-    sp10.vy = arg0->unk2;
-    sp10.vz = arg0->unk4;
-    Effect_Spawn_80069918(4, &sp10);
+    v.vx = pos->unk0;
+    v.vy = pos->unk2;
+    v.vz = pos->unk4;
+    Effect_Spawn_80069918(4, &v);
 }

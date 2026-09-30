@@ -12,13 +12,13 @@ typedef struct Arg0 {
 extern Game D_800EC410_game;
 extern void Sound_PlaySE_800878D0(s32);
 
-s32 Gimmick_RideCueSE_80141CD4(Arg0 *arg0) {
+s32 Gimmick_RideCueSE_80141CD4(Arg0 *self) {
     s16 idx;
     RoomObj *e;
 
-    idx = arg0->unk04;
+    idx = self->unk04;
     e = &D_800EC410_game.roomObjs[idx];
-    if (e->unk32 == arg0->unk08) {
+    if (e->unk32 == self->unk08) {
         Sound_PlaySE_800878D0(0x78);
     }
     return 0;

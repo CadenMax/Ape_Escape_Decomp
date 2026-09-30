@@ -22,15 +22,15 @@ typedef struct Entity {
 extern void TVTower_SetActorAnim_80140948(Entity *arg0, s32 arg1);
 extern void Sound_PlaySE_800878D0(s32 arg0);
 
-void TVTower_Boss_StartRetreat_80140A18(Entity *arg0) {
-    arg0->unk71 = 0xF;
-    arg0->unk88.y = -0x1800;
-    arg0->unk88.z = 0x1400;
-    arg0->unk88.x = 0;
-    arg0->unk90 = arg0->unk88;
-    arg0->unk73 = 1;
-    arg0->unkB0 = 0;
-    TVTower_SetActorAnim_80140948(arg0, 9);
+void TVTower_Boss_StartRetreat_80140A18(Entity *self) {
+    self->unk71 = 0xF;
+    self->unk88.y = -0x1800;
+    self->unk88.z = 0x1400;
+    self->unk88.x = 0;
+    self->unk90 = self->unk88;
+    self->unk73 = 1;
+    self->unkB0 = 0;
+    TVTower_SetActorAnim_80140948(self, 9);
     Sound_PlaySE_800878D0(0x8C);
     Sound_PlaySE_800878D0(0x4D);
 }

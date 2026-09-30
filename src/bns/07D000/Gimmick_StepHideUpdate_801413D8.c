@@ -34,17 +34,17 @@ extern s16 D_800EC2F8_playerFloorObj;
 extern RoomModel *D_800B4E24_roomModels;
 extern BigStruct D_800F4410_gameHi;
 
-s32 Gimmick_StepHideUpdate_801413D8(ArgStruct *arg0) {
+s32 Gimmick_StepHideUpdate_801413D8(ArgStruct *e) {
     s32 i;
     SubC *c;
     SubB *b;
     s16 idx;
     s32 id;
 
-    id = arg0->unk4;
-    if ((arg0->unk2 == 0) && (D_800EC2F8_playerFloorObj == id)) {
+    id = e->unk4;
+    if ((e->unk2 == 0) && (D_800EC2F8_playerFloorObj == id)) {
         for (i = 0; i < 7; i++) {
-            idx = arg0->unk8[i];
+            idx = e->unk8[i];
             if (idx < 0) {
                 break;
             }
@@ -55,7 +55,7 @@ s32 Gimmick_StepHideUpdate_801413D8(ArgStruct *arg0) {
             }
             c->unk18 = (c->unk18 & 0xFFF1) | 0x8001;
         }
-        arg0->unk2 = 1;
+        e->unk2 = 1;
     }
     return 0;
 }

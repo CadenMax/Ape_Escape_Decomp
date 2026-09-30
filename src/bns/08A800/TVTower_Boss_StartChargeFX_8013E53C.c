@@ -28,8 +28,8 @@ typedef struct Particle {
 extern Particle D_80144370_chargeStreaks[];
 extern u16 D_800AE9D0_rand1;
 
-void TVTower_Boss_StartChargeFX_8013E53C(Entity *arg0, s32 arg1) {
-    Vec3s sp0;
+void TVTower_Boss_StartChargeFX_8013E53C(Entity *pos, s32 arg1) {
+    Vec3s d;
     Particle *p;
     s32 i;
     s32 life;
@@ -45,16 +45,16 @@ void TVTower_Boss_StartChargeFX_8013E53C(Entity *arg0, s32 arg1) {
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
         p->unk7 = (D_800AE9D0_rand1 >> 8) & 0xF;
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
-        p->unk0 = arg0->x + (((D_800AE9D0_rand1 >> 8) - 0x80) * 8);
+        p->unk0 = pos->x + (((D_800AE9D0_rand1 >> 8) - 0x80) * 8);
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
-        p->unk2 = arg0->y + (((D_800AE9D0_rand1 >> 8) - 0x80) * 8);
+        p->unk2 = pos->y + (((D_800AE9D0_rand1 >> 8) - 0x80) * 8);
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
-        p->unk4 = arg0->z - ((D_800AE9D0_rand1 >> 8) * 4);
-        sp0.x = arg0->x - p->unk0;
-        sp0.y = arg0->y - p->unk2;
-        sp0.z = arg0->z - p->unk4;
-        p->unk8 = (s16)sp0.x / 16;
-        p->unkA = (s16)sp0.y / 16;
-        p->unkC = (s16)sp0.z / 16;
+        p->unk4 = pos->z - ((D_800AE9D0_rand1 >> 8) * 4);
+        d.x = pos->x - p->unk0;
+        d.y = pos->y - p->unk2;
+        d.z = pos->z - p->unk4;
+        p->unk8 = (s16)d.x / 16;
+        p->unkA = (s16)d.y / 16;
+        p->unkC = (s16)d.z / 16;
     }
 }

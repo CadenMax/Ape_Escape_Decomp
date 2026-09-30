@@ -6,8 +6,8 @@ typedef struct SubStruct {
     u16 unk24;
 } SubStruct;
 
-void ZakoAI_Type6A_StartSwing_8013E804(Zako *arg0) {
-    arg0->state = 4;
-    arg0->anim = 9;
-    arg0->animFrame = ((SubStruct *)arg0->animTable)->unk24;
+void ZakoAI_Type6A_StartSwing_8013E804(Zako *z) {
+    z->state = 4;
+    z->anim = 9;
+    z->animFrame = ((SubStruct *)z->animTable)->unk24;
 }

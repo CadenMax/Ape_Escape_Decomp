@@ -15,10 +15,10 @@ typedef struct Obj {
     u8 unkBB;
 } Obj;
 
-void TVTower_SetActorAnim_80140948(Obj *obj, s32 arg1) {
-    if (obj->unk78 != arg1) {
-        obj->unk78 = arg1;
-        obj->unk5C = obj->unk74[arg1].unk0;
+void TVTower_SetActorAnim_80140948(Obj *obj, s32 anim) {
+    if (obj->unk78 != anim) {
+        obj->unk78 = anim;
+        obj->unk5C = obj->unk74[anim].unk0;
         obj->unkBB = 1;
     }
 }

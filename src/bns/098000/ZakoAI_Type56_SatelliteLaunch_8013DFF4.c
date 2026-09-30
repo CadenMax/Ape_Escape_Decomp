@@ -10,9 +10,9 @@ typedef struct Entity {
 extern void ZakoAI_Type56_SatelliteSetAnim_8013D8F0(Entity *, s32);
 extern void ZakoAI_Type56_SatelliteStartLoopSE_8013DA44(Entity *);
 
-void ZakoAI_Type56_SatelliteLaunch_8013DFF4(Entity *arg0) {
-    arg0->unk72 = 2;
-    arg0->unk7D = 0x46;
-    ZakoAI_Type56_SatelliteSetAnim_8013D8F0(arg0, 1);
-    ZakoAI_Type56_SatelliteStartLoopSE_8013DA44(arg0);
+void ZakoAI_Type56_SatelliteLaunch_8013DFF4(Entity *sat) {
+    sat->unk72 = 2;
+    sat->unk7D = 0x46;
+    ZakoAI_Type56_SatelliteSetAnim_8013D8F0(sat, 1);
+    ZakoAI_Type56_SatelliteStartLoopSE_8013DA44(sat);
 }

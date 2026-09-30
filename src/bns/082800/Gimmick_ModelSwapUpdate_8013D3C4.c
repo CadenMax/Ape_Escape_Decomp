@@ -18,20 +18,20 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 
-s32 Gimmick_ModelSwapUpdate_8013D3C4(Actor *arg0) {
+s32 Gimmick_ModelSwapUpdate_8013D3C4(Actor *g) {
     SpawnEntry *entry;
-    s32 temp;
+    s32 state;
     s32 idx;
     s32 sub;
 
-    entry = &D_800EC410_game.spawnEntries[arg0->unk8];
-    if (arg0->unk2 == 0) {
-        temp = entry->state;
-        if (temp == 1) {
-            arg0->unk2 = temp;
-            idx = arg0->unkC;
+    entry = &D_800EC410_game.spawnEntries[g->unk8];
+    if (g->unk2 == 0) {
+        state = entry->state;
+        if (state == 1) {
+            g->unk2 = state;
+            idx = g->unkC;
             if (idx >= 0) {
-                sub = arg0->unkE;
+                sub = g->unkE;
                 if (sub >= 0) {
                     RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[idx], sub);
                 } else {

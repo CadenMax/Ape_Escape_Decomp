@@ -8,30 +8,30 @@ extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void ZakoAI_Type48_CheckHit_80140DAC(Zako *);
 
 // ZAKO type 0x48 (D_800AF430_zakoHandlers direct): follows its path with 30 life; only hits whose shape has unk24 & 0xFF00 == 0x800 hurt it, others play SE 0x67 and push back.
-void ZakoAI_Type48_Update_80140E94(Zako *arg0) {
-    if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->turnSpeed = 0x5B;
-        arg0->shadowSize = 0xDC;
-        arg0->radius = 0xDC;
-        arg0->viewRadius = 0x1AE;
-        arg0->size = 0xD;
-        arg0->life = 0x1E;
-        arg0->hitAnim = 1;
-        arg0->drops = 1;
-        arg0->collFlags = -0x7EFF;
-        arg0->weight = 0xA;
-        arg0->attack = 0;
-        arg0->anim = 0;
-        arg0->flags.w &= ~0x1000;
-        arg0->animFrame = *arg0->animTable;
-        arg0->flags.w |= 8;
+void ZakoAI_Type48_Update_80140E94(Zako *z) {
+    if (!((z->flags.w >> 3) & 1)) {
+        z->turnSpeed = 0x5B;
+        z->shadowSize = 0xDC;
+        z->radius = 0xDC;
+        z->viewRadius = 0x1AE;
+        z->size = 0xD;
+        z->life = 0x1E;
+        z->hitAnim = 1;
+        z->drops = 1;
+        z->collFlags = -0x7EFF;
+        z->weight = 0xA;
+        z->attack = 0;
+        z->anim = 0;
+        z->flags.w &= ~0x1000;
+        z->animFrame = *z->animTable;
+        z->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->radius);
-    if (arg0->state == 1) {
-        Zako_FollowPath_800585F0(arg0, Zako_AnimPhaseWave_80056030(arg0, 0x12, 2, 0), 0, 0);
-        if (arg0->turnLeft == 0) {
-            Obj_ApplyVelocity_80055510(arg0);
+    func_80058154(z, z->radius);
+    if (z->state == 1) {
+        Zako_FollowPath_800585F0(z, Zako_AnimPhaseWave_80056030(z, 0x12, 2, 0), 0, 0);
+        if (z->turnLeft == 0) {
+            Obj_ApplyVelocity_80055510(z);
         }
     }
-    ZakoAI_Type48_CheckHit_80140DAC(arg0);
+    ZakoAI_Type48_CheckHit_80140DAC(z);
 }

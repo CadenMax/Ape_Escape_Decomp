@@ -19,15 +19,15 @@ extern void Sound_StartBGM_80087534(void);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void func_8009B890(s32);
 
-s32 Gimmick_FightCutscenesUpdate_80140278(Arg *arg0) {
+s32 Gimmick_FightCutscenesUpdate_80140278(Arg *e) {
     if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
-    switch (arg0->unk2) {
+    switch (e->unk2) {
     case 0:
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
-            arg0->unk2 = 1;
-            arg0->unk6 = 0;
+            e->unk2 = 1;
+            e->unk6 = 0;
             Sound_SetBGMVolume_80086488(2, 0x28);
             func_8009B890(2);
         }
@@ -35,26 +35,26 @@ s32 Gimmick_FightCutscenesUpdate_80140278(Arg *arg0) {
     case 1:
         if (Cutscene_IsActive_8009B880() == 0) {
             Sound_SetBGMVolume_80086488(0, 0);
-            arg0->unk2 = 3;
-            arg0->unkE = 0;
+            e->unk2 = 3;
+            e->unkE = 0;
         }
         break;
     case 2:
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
-            arg0->unk2 = 3;
-            arg0->unkE = 0;
+            e->unk2 = 3;
+            e->unkE = 0;
         }
         break;
     case 3:
-        if (arg0->unkE != 0) {
-            arg0->unk2 = 4;
+        if (e->unkE != 0) {
+            e->unk2 = 4;
             Sound_StopAndUnload_800870A8(2);
             func_8009B890(3);
         }
         break;
     case 4:
         if (Cutscene_IsActive_8009B880() == 0) {
-            arg0->unk2 = 5;
+            e->unk2 = 5;
             Sound_StartBGM_80087534();
         }
         break;

@@ -21,7 +21,7 @@ extern Game D_800EC410_game;
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
-s32 SpecterLand_RideFall_801408CC(Struct801408CC *arg0) {
+s32 SpecterLand_RideFall_801408CC(Struct801408CC *self) {
     Pad_Vibrate_8001418C(0, 1, 2);
     D_800E7940_rideCar.unk14 += 0x10;
     D_800E7940_rideCar.unk08 += D_800E7940_rideCar.unk14;
@@ -29,7 +29,7 @@ s32 SpecterLand_RideFall_801408CC(Struct801408CC *arg0) {
     D_800E7940_rideCar.unk04 += D_800E7940_rideCar.unk10 / 2;
     if (D_800E7940_rideCar.unk08 >= 0x801) {
         Game_Transition_8005D130(0xA, D_800EC410_game.room, D_800EC410_game.entrance);
-        arg0->unk36 = 2;
+        self->unk36 = 2;
     }
     return 0;
 }

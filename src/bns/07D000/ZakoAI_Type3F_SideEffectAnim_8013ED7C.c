@@ -4,14 +4,14 @@
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void ZakoAI_Type3F_EffectPair_8013EC78(Zako *, s16, s16, int, int);
 
-void ZakoAI_Type3F_SideEffectAnim_8013ED7C(Zako *arg0) {
-    s16 temp;
+void ZakoAI_Type3F_SideEffectAnim_8013ED7C(Zako *z) {
+    s16 frame;
 
-    temp = arg0->animFrame - arg0->animTable[arg0->anim * 2];
-    if (temp < 5) {
-        if (temp == 1) {
-            Obj_PlaySE_80055424(arg0, 0x82);
+    frame = z->animFrame - z->animTable[z->anim * 2];
+    if (frame < 5) {
+        if (frame == 1) {
+            Obj_PlaySE_80055424(z, 0x82);
         }
-        ZakoAI_Type3F_EffectPair_8013EC78(arg0, (s16)((temp * 0x32) + 0x104), (s16)(0x190 - (temp * 0xA)), -0x14, 5);
+        ZakoAI_Type3F_EffectPair_8013EC78(z, (s16)((frame * 0x32) + 0x104), (s16)(0x190 - (frame * 0xA)), -0x14, 5);
     }
 }

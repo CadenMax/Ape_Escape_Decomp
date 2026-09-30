@@ -1,22 +1,22 @@
 #include "ctx.h"
 #include "zako.h"
 
-void ZakoAI_Type42_HandleSignal_8014020C(Zako *arg0) {
-    if (arg0->life != 0) {
-        if (arg0->monkeySignal == 1) {
-            if (!(arg0->flags.w & 1)) {
-                arg0->flags.w |= 1;
-                arg0->state = 2;
-                arg0->anim = 0;
-                arg0->animFrame = arg0->animTable[0];
+void ZakoAI_Type42_HandleSignal_8014020C(Zako *z) {
+    if (z->life != 0) {
+        if (z->monkeySignal == 1) {
+            if (!(z->flags.w & 1)) {
+                z->flags.w |= 1;
+                z->state = 2;
+                z->anim = 0;
+                z->animFrame = z->animTable[0];
             } else {
-                arg0->flags.w &= ~1;
-                arg0->state = 2;
-                arg0->anim = 1;
-                arg0->animFrame = arg0->animTable[2];
+                z->flags.w &= ~1;
+                z->state = 2;
+                z->anim = 1;
+                z->animFrame = z->animTable[2];
             }
         }
     } else {
-        arg0->status = 2;
+        z->status = 2;
     }
 }

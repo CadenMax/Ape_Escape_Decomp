@@ -6,17 +6,17 @@
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_BossGateInit_8013D000(SpawnEntry *arg0) {
-    RoomObj *temp;
-    s16 idx;
+s32 Gimmick_BossGateInit_8013D000(SpawnEntry *e) {
+    RoomObj *obj;
+    s16 model;
 
-    arg0->unk6 = 0;
-    arg0->state = arg0->unk8;
-    temp = &D_800EC410_game.roomObjs[arg0->roomObj];
-    temp->flags |= 0x8000;
-    idx = arg0->unkC;
-    if (idx >= 0) {
-        D_800B4E24_roomModels[idx].areaMask = 0;
+    e->unk6 = 0;
+    e->state = e->unk8;
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    obj->flags |= 0x8000;
+    model = e->unkC;
+    if (model >= 0) {
+        D_800B4E24_roomModels[model].areaMask = 0;
     }
     return 0;
 }

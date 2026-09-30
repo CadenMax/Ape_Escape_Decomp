@@ -7,12 +7,12 @@ typedef struct Unk8013DA84 {
 
 extern void Sound_FreeLoopSlot_800881F8(s32);
 
-void ZakoAI_Type56_SatelliteStopLoopSE_8013DA84(Unk8013DA84 *arg0) {
-    s8 temp_a0;
+void ZakoAI_Type56_SatelliteStopLoopSE_8013DA84(Unk8013DA84 *sat) {
+    s8 slot;
 
-    temp_a0 = arg0->unk7E;
-    if (temp_a0 != -1) {
-        Sound_FreeLoopSlot_800881F8(temp_a0);
-        arg0->unk7E = -1;
+    slot = sat->unk7E;
+    if (slot != -1) {
+        Sound_FreeLoopSlot_800881F8(slot);
+        sat->unk7E = -1;
     }
 }

@@ -26,73 +26,73 @@ extern s32 Sound_StopSE_80088144(s32, s32);
 extern RoomModel *D_800B4E24_roomModels;
 
 // A lift whose height follows another entry's count: y = baseY + unk10 * level, level capped at unkA, held unkC frames, then sinks by unkE per frame.
-s32 Gimmick_CountLiftUpdate_80140D60(Ctl *arg0) {
-    RoomObj *sp;
+s32 Gimmick_CountLiftUpdate_80140D60(Ctl *e) {
+    RoomObj *obj;
     SpawnEntry *pb;
-    s32 var_a1;
-    u16 temp;
+    s32 count;
+    u16 level;
 
-    var_a1 = 0;
-    sp = &D_800EC410_game.roomObjs[arg0->unk4];
-    if (arg0->unk8 >= 0) {
-        pb = &D_800EC410_game.spawnEntries[arg0->unk8];
-        var_a1 = pb->count;
+    count = 0;
+    obj = &D_800EC410_game.roomObjs[e->unk4];
+    if (e->unk8 >= 0) {
+        pb = &D_800EC410_game.spawnEntries[e->unk8];
+        count = pb->count;
     }
 
-    switch (arg0->unk2) {
+    switch (e->unk2) {
     case 0:
-        temp = arg0->unk12;
-        if (var_a1 < arg0->unk12) {
-            arg0->unk2 = 2;
-            arg0->unk12 = temp - arg0->unkE;
+        level = e->unk12;
+        if (count < e->unk12) {
+            e->unk2 = 2;
+            e->unk12 = level - e->unkE;
         } else {
-            arg0->unk12 = var_a1;
-            if (var_a1 >= arg0->unkA) {
-                arg0->unk12 = arg0->unkA;
-                arg0->unk2 = 1;
-                arg0->unk6 = arg0->unkC;
+            e->unk12 = count;
+            if (count >= e->unkA) {
+                e->unk12 = e->unkA;
+                e->unk2 = 1;
+                e->unk6 = e->unkC;
             }
         }
         break;
     case 1:
-        arg0->unk6 = arg0->unk6 - 1;
-        if (arg0->unk6 < 0) {
-            arg0->unk2 = 2;
+        e->unk6 = e->unk6 - 1;
+        if (e->unk6 < 0) {
+            e->unk2 = 2;
         }
         break;
     case 2:
-        arg0->unk12 = arg0->unk12 - arg0->unkE;
-        if (arg0->unk12 < var_a1) {
-            arg0->unk12 = var_a1;
-            if (var_a1 >= arg0->unkA) {
-                arg0->unk12 = arg0->unkA;
-                arg0->unk2 = 1;
-                arg0->unk6 = arg0->unkC;
+        e->unk12 = e->unk12 - e->unkE;
+        if (e->unk12 < count) {
+            e->unk12 = count;
+            if (count >= e->unkA) {
+                e->unk12 = e->unkA;
+                e->unk2 = 1;
+                e->unk6 = e->unkC;
             } else {
-                arg0->unk2 = 0;
+                e->unk2 = 0;
             }
-        } else if (arg0->unk12 < 0) {
-            arg0->unk12 = 0;
-            arg0->unk2 = 0;
+        } else if (e->unk12 < 0) {
+            e->unk12 = 0;
+            e->unk2 = 0;
         }
         break;
     }
 
-    if (arg0->unk12 > 0) {
-        if (arg0->unk16 < 0) {
-            arg0->unk16 = Sound_PlayLooped_800879B8(1, 0x7F);
+    if (e->unk12 > 0) {
+        if (e->unk16 < 0) {
+            e->unk16 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->unk16, 0x1800, sp);
+            Sound_SetSEPosVolume_80087C0C(0x7F, e->unk16, 0x1800, obj);
         }
     } else {
-        if (arg0->unk16 >= 0) {
-            Sound_StopSE_80088144(0x7F, arg0->unk16);
-            arg0->unk16 = -1;
+        if (e->unk16 >= 0) {
+            Sound_StopSE_80088144(0x7F, e->unk16);
+            e->unk16 = -1;
         }
     }
-    sp->y = sp->baseY + (u16)arg0->unk10 * (u16)arg0->unk12;
-    if (sp->model >= 0) {
-        D_800B4E24_roomModels[sp->model].posY = sp->baseY + (u16)arg0->unk10 * (u16)arg0->unk12;
+    obj->y = obj->baseY + (u16)e->unk10 * (u16)e->unk12;
+    if (obj->model >= 0) {
+        D_800B4E24_roomModels[obj->model].posY = obj->baseY + (u16)e->unk10 * (u16)e->unk12;
     }
     return 0;
 }

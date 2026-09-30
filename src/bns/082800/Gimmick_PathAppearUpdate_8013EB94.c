@@ -23,45 +23,45 @@ extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
-s32 Gimmick_PathAppearUpdate_8013EB94(Obj8013EB94 *arg0) {
-    RoomObj *ent;
-    SpawnEntry *ent2;
+s32 Gimmick_PathAppearUpdate_8013EB94(Obj8013EB94 *g) {
+    RoomObj *obj;
+    SpawnEntry *e;
     s32 state;
     s32 idx;
 
-    ent = &D_800EC410_game.roomObjs[arg0->unk4];
-    switch (arg0->unk2) {
+    obj = &D_800EC410_game.roomObjs[g->unk4];
+    switch (g->unk2) {
     case 0:
-        if (arg0->unkA >= 0) {
-            ent2 = &D_800EC410_game.spawnEntries[arg0->unkA];
-            state = ent2->state;
+        if (g->unkA >= 0) {
+            e = &D_800EC410_game.spawnEntries[g->unkA];
+            state = e->state;
             if (state == 1) {
-                arg0->unk2 = state;
-                arg0->unk6 = 0;
+                g->unk2 = state;
+                g->unk6 = 0;
             }
         }
         break;
     case 1:
-        arg0->unk6 = arg0->unk6 + 1;
-        if (arg0->unk6 >= 0xB) {
-            idx = ent->model;
+        g->unk6 = g->unk6 + 1;
+        if (g->unk6 >= 0xB) {
+            idx = obj->model;
             if (idx >= 0) {
                 D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
             }
-            ent->flags = (ent->flags & 0xFFF0) | 2;
-            arg0->unk2 = 2;
-            if (arg0->unkE > 0) {
-                arg0->unk14 = Sound_PlayLooped_800879B8(0, 0xB1);
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            g->unk2 = 2;
+            if (g->unkE > 0) {
+                g->unk14 = Sound_PlayLooped_800879B8(0, 0xB1);
                 Sound_PlaySE_800878D0(0x9B);
             }
         }
         break;
     case 2:
-        if (ent->unk32 >= arg0->unkC) {
-            ent->flags = (ent->flags & 0xFFF0) | 1;
-            arg0->unk2 = 3;
-            if (arg0->unkE > 0) {
-                Sound_StopSE_80088144(0xB1, arg0->unk14);
+        if (obj->unk32 >= g->unkC) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            g->unk2 = 3;
+            if (g->unkE > 0) {
+                Sound_StopSE_80088144(0xB1, g->unk14);
                 Sound_PlaySE_800878D0(0x9B);
             }
         }

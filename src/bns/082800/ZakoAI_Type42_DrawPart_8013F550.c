@@ -19,10 +19,10 @@ extern void Model_PoseBones_800157A0(Obj70 *, s32);
 extern void Model_ProjectVerts_80016A80(Obj70 *);
 extern void Model_DrawEnvOrLit_80016EDC(OtBuf *, s32 *, Obj70 *);
 
-void ZakoAI_Type42_DrawPart_8013F550(s32 arg0) {
+void ZakoAI_Type42_DrawPart_8013F550(s32 idx) {
     Obj70 *obj;
 
-    obj = &D_80144690_type42Parts[arg0];
+    obj = &D_80144690_type42Parts[idx];
     if (Obj_IsOffscreen_80051430(obj->unk24, 0, 0) == 0) {
         Matrix_FromDir_8001486C(obj->unk60, obj->unk14);
         Model_PoseBones_800157A0(obj, 3);

@@ -14,12 +14,12 @@ typedef struct Ent {
     AnimStep *unk74;
 } Ent;
 
-void ZakoAI_Type56_SatelliteStepAnim_8013DD64(Ent *arg0) {
+void ZakoAI_Type56_SatelliteStepAnim_8013DD64(Ent *sat) {
     Ent *e;
     AnimStep *step;
     u16 frame;
 
-    e = arg0;
+    e = sat;
     frame = e->unk5C + 1;
     step = (AnimStep *)(e->unk71 * sizeof(AnimStep) + (u32)e->unk74);
     e->unk5C = frame;

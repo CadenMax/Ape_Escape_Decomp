@@ -27,10 +27,10 @@ extern void ZakoAI_Type56_SatelliteSetAnim_8013D8F0(Foo *, s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void ZakoAI_Type56_SatelliteAddCollision_8013E2C4(Foo *);
 
-void ZakoAI_Type56_SatelliteEmerge_8013E650(s32 arg0, s32 arg1) {
+void ZakoAI_Type56_SatelliteEmerge_8013E650(s32 boss, s32 arg1) {
     Foo *p;
     s32 idx;
-    Vec3s sp10;
+    Vec3s pos;
 
     idx = arg1 / 5;
     arg1 = 5 - (arg1 % 5);
@@ -39,10 +39,10 @@ void ZakoAI_Type56_SatelliteEmerge_8013E650(s32 arg0, s32 arg1) {
     p->unk72 = 1;
     ZakoAI_Type56_SatelliteSetAnim_8013D8F0(p, 0);
     if (arg1 == 5) {
-        sp10.x = p->unk24;
-        sp10.y = p->unk28;
-        sp10.z = p->unk2C;
-        Effect_Spawn_80069918(5, &sp10);
+        pos.x = p->unk24;
+        pos.y = p->unk28;
+        pos.z = p->unk2C;
+        Effect_Spawn_80069918(5, &pos);
         ZakoAI_Type56_SatelliteAddCollision_8013E2C4(p);
         p->unk7D = idx * 0x33;
     }

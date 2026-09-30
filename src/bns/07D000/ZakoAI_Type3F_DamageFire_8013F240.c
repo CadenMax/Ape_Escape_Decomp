@@ -15,20 +15,20 @@ extern s32 func_8002FC40(s32 angle);
 extern s32 func_8002FB70(s32 angle);
 extern void Effect_SpawnSmoke_8006D5A8(Pos3 *pos);
 
-void ZakoAI_Type3F_DamageFire_8013F240(Zako *arg0, s32 arg1) {
-    Pos3 sp10;
+void ZakoAI_Type3F_DamageFire_8013F240(Zako *z, s32 arg1) {
+    Pos3 pos;
     s32 ang;
 
     if (arg1 != 0) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        ang = (arg0->heading + (s32) ((D_800AE9D0_rand1 >> 8) << 12) / 1020 + 0x600) % 4096;
+        ang = (z->heading + (s32) ((D_800AE9D0_rand1 >> 8) << 12) / 1020 + 0x600) % 4096;
     } else {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        ang = (arg0->heading + (s32) ((D_800AE9D0_rand1 >> 8) << 12) / 510 + 0xC00) % 4096;
+        ang = (z->heading + (s32) ((D_800AE9D0_rand1 >> 8) << 12) / 510 + 0xC00) % 4096;
     }
-    sp10.x = arg0->posX + ((func_8002FC40(ang) << 8) >> 12);
+    pos.x = z->posX + ((func_8002FC40(ang) << 8) >> 12);
     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
-    sp10.y = arg0->posY - (D_800AE9D2_rand2 >> 9) - 0x12C;
-    sp10.z = arg0->posZ + ((func_8002FB70(ang) << 8) >> 12);
-    Effect_SpawnSmoke_8006D5A8(&sp10);
+    pos.y = z->posY - (D_800AE9D2_rand2 >> 9) - 0x12C;
+    pos.z = z->posZ + ((func_8002FB70(ang) << 8) >> 12);
+    Effect_SpawnSmoke_8006D5A8(&pos);
 }

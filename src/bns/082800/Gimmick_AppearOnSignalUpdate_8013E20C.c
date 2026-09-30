@@ -14,18 +14,18 @@ typedef struct {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_AppearOnSignalUpdate_8013E20C(Arg *arg0) {
-    RoomObj *a;
-    SpawnEntry *b;
+s32 Gimmick_AppearOnSignalUpdate_8013E20C(Arg *g) {
+    RoomObj *obj;
+    SpawnEntry *e;
     s32 idx;
 
-    a = D_800EC410_game.roomObjs + arg0->unk4;
-    if (arg0->unk2 == 0) {
-        b = D_800EC410_game.spawnEntries + arg0->unk8;
-        if (b->state != 0) {
-            arg0->unk2 = 1;
-            idx = a->model;
-            a->flags = a->flags & 0x7FFF;
+    obj = D_800EC410_game.roomObjs + g->unk4;
+    if (g->unk2 == 0) {
+        e = D_800EC410_game.spawnEntries + g->unk8;
+        if (e->state != 0) {
+            g->unk2 = 1;
+            idx = obj->model;
+            obj->flags = obj->flags & 0x7FFF;
             if (idx >= 0) {
                 D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
             }

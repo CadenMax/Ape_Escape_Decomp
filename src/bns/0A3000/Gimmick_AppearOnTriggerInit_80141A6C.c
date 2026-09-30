@@ -21,35 +21,35 @@ typedef struct Ctrl {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_AppearOnTriggerInit_80141A6C(Ctrl *arg0) {
-    s32 temp_a0;
-    s32 temp_a2;
-    s32 temp_v1;
-    RoomObj *temp_a1;
-    SpawnEntry *thing;
+s32 Gimmick_AppearOnTriggerInit_80141A6C(Ctrl *self) {
+    s32 mdl;
+    s32 st;
+    s32 idx;
+    RoomObj *obj;
+    SpawnEntry *trig;
 
-    temp_a1 = D_800EC410_game.roomObjs + arg0->unk4;
-    temp_a0 = temp_a1->model;
-    temp_a1->flags = (temp_a1->flags & 0xFFF0) | 1;
-    if (temp_a0 >= 0) {
-        D_800B4E24_roomModels[temp_a0].areaMask = 0;
+    obj = D_800EC410_game.roomObjs + self->unk4;
+    mdl = obj->model;
+    obj->flags = (obj->flags & 0xFFF0) | 1;
+    if (mdl >= 0) {
+        D_800B4E24_roomModels[mdl].areaMask = 0;
     }
-    temp_v1 = arg0->unkA;
-    arg0->unk6 = 0;
-    if (temp_v1 >= 0) {
-        thing = D_800EC410_game.spawnEntries + temp_v1;
-        temp_a2 = thing->state;
-        if (temp_a2 == 1) {
-            temp_a0 = temp_a1->model;
-            if (temp_a0 >= 0) {
-                D_800B4E24_roomModels[temp_a0].areaMask = 0xFFFF;
+    idx = self->unkA;
+    self->unk6 = 0;
+    if (idx >= 0) {
+        trig = D_800EC410_game.spawnEntries + idx;
+        st = trig->state;
+        if (st == 1) {
+            mdl = obj->model;
+            if (mdl >= 0) {
+                D_800B4E24_roomModels[mdl].areaMask = 0xFFFF;
             }
-            temp_a1->flags = (temp_a1->flags & 0xFFF0) | 2;
-            arg0->unk2 = temp_a2;
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            self->unk2 = st;
             return 0;
         }
     }
-    arg0->unk2 = 0;
-    arg0->unk16 = -1;
+    self->unk2 = 0;
+    self->unk16 = -1;
     return 0;
 }

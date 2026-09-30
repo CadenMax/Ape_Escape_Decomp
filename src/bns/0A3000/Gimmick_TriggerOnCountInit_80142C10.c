@@ -17,18 +17,18 @@ typedef struct Actor {
 extern Game D_800EC410_game;
 extern void Gimmick_Trigger_8008FD10(s32, Actor *);
 
-s32 Gimmick_TriggerOnCountInit_80142C10(Actor *arg0) {
+s32 Gimmick_TriggerOnCountInit_80142C10(Actor *self) {
     SpawnEntry *base;
     s32 off;
 
     base = D_800EC410_game.spawnEntries;
-    off = arg0->unk8 * sizeof(SpawnEntry);
-    if (((SpawnEntry *)((u8 *)base + off))->count > arg0->unkA) {
-        Gimmick_Trigger_8008FD10(arg0->unkE, arg0);
-        Gimmick_Trigger_8008FD10(arg0->unk10, arg0);
-        arg0->unk2 = 2;
+    off = self->unk8 * sizeof(SpawnEntry);
+    if (((SpawnEntry *)((u8 *)base + off))->count > self->unkA) {
+        Gimmick_Trigger_8008FD10(self->unkE, self);
+        Gimmick_Trigger_8008FD10(self->unk10, self);
+        self->unk2 = 2;
     } else {
-        arg0->unk2 = 0;
+        self->unk2 = 0;
     }
     return 0;
 }

@@ -22,38 +22,38 @@ extern void func_801426B0(s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
 
-s32 Gimmick_SpinEaseUpdate_8013E3A4(StructA *arg0) {
-    RoomObj *p;
-    SpawnEntry *q;
-    s16 idx;
+s32 Gimmick_SpinEaseUpdate_8013E3A4(StructA *g) {
+    RoomObj *obj;
+    SpawnEntry *e;
+    s16 slot;
 
-    if (arg0->unk2 != 1) {
-        if (arg0->unk2 < 2) {
-            if (arg0->unk2 == 0) {
-                idx = arg0->unk8;
-                q = D_800EC410_game.spawnEntries + idx;
-                if (q->state != 0) {
-                    arg0->unk2 = 1;
-                    arg0->unk6 = 0;
+    if (g->unk2 != 1) {
+        if (g->unk2 < 2) {
+            if (g->unk2 == 0) {
+                slot = g->unk8;
+                e = D_800EC410_game.spawnEntries + slot;
+                if (e->state != 0) {
+                    g->unk2 = 1;
+                    g->unk6 = 0;
                 }
-                func_801426B0(idx);
+                func_801426B0(slot);
             }
         }
     } else {
-        arg0->unk6++;
-        if (arg0->unk6 >= 30) {
-            arg0->unk2 = 2;
-            Sound_StopSE_80088144(0xB4, arg0->unk12);
-            p = D_800EC410_game.roomObjs + arg0->unk4;
-            p->unk2A = arg0->unkA;
-            p = &D_800EC410_game.roomObjs[arg0->unk4 + 1];
-            p->unk2A = arg0->unkA;
+        g->unk6++;
+        if (g->unk6 >= 30) {
+            g->unk2 = 2;
+            Sound_StopSE_80088144(0xB4, g->unk12);
+            obj = D_800EC410_game.roomObjs + g->unk4;
+            obj->unk2A = g->unkA;
+            obj = &D_800EC410_game.roomObjs[g->unk4 + 1];
+            obj->unk2A = g->unkA;
         } else {
-            Sound_ScaleSEVolume_80087C7C(0xB4, arg0->unk12, 30 - arg0->unk6, 30);
-            p = D_800EC410_game.roomObjs + arg0->unk4;
-            p->unk2A = arg0->unk14 + (arg0->unkA - arg0->unk14) * arg0->unk6 / 30;
-            p = &D_800EC410_game.roomObjs[arg0->unk4 + 1];
-            p->unk2A = arg0->unk16 + (arg0->unkA - arg0->unk16) * arg0->unk6 / 30;
+            Sound_ScaleSEVolume_80087C7C(0xB4, g->unk12, 30 - g->unk6, 30);
+            obj = D_800EC410_game.roomObjs + g->unk4;
+            obj->unk2A = g->unk14 + (g->unkA - g->unk14) * g->unk6 / 30;
+            obj = &D_800EC410_game.roomObjs[g->unk4 + 1];
+            obj->unk2A = g->unk16 + (g->unkA - g->unk16) * g->unk6 / 30;
         }
     }
     return 0;

@@ -42,7 +42,7 @@ extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
 // Room 0x46 stage-actor camera hook: frames Spike and the boss during the fight; returns 0 (normal camera) before it and after Spike leaves the arena.
-s32 SpecterLand_BossCamera_8013F1AC(s32 arg0) {
+s32 SpecterLand_BossCamera_8013F1AC(s32 cam) {
     CamScratch *scr = (CamScratch *)0x1F800000;
     CamCtx *ctx = &D_80142260_bossBody;
     s32 ofs;
@@ -109,9 +109,9 @@ s32 SpecterLand_BossCamera_8013F1AC(s32 arg0) {
     scr->unk00.vx = (scr->unk00.vx < 0x80) ? 0x80 : ((scr->unk00.vx > 0xB80) ? 0xB80 : scr->unk00.vx);
 
     if ((D_800EC392_heldGadget == 3) && (D_800E69D6_camSlingshotAim != 1)) {
-        func_8004AF98(arg0);
+        func_8004AF98(cam);
     }
-    Camera_EaseAt_80047578(arg0, 8, 0x18, 0x10);
-    Camera_EaseEye_80047484(arg0, 8, 0x18, 8);
+    Camera_EaseAt_80047578(cam, 8, 0x18, 0x10);
+    Camera_EaseEye_80047484(cam, 8, 0x18, 8);
     return 1;
 }

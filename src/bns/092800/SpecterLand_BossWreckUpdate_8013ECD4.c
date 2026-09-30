@@ -40,8 +40,8 @@ extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void SpecterLand_BossWreckUpdate_8013ECD4(void) {
     Struct16 sp10;
-    SVECTOR sp20;
-    SVECTOR sp28;
+    SVECTOR fxPos;
+    SVECTOR pos;
     s32 angle;
     u16 frame;
 
@@ -57,15 +57,15 @@ void SpecterLand_BossWreckUpdate_8013ECD4(void) {
         D_801421C0_wreck.unk62 = 0;
         D_801421C0_wreck.unk64 = func_8002FB70(angle);
         SpecterLand_DrawModel_8013D63C(&D_801421C0_wreck, &sp10, 0);
-        func_800A3820(&sp28, 0, 8);
-        sp28.vx = D_801421C0_wreck.pos.vx;
-        sp28.vy = D_801421C0_wreck.pos.vy - 0x40;
-        sp28.vz = D_801421C0_wreck.pos.vz;
-        sp20 = sp28;
-        Effect_Spawn_80069918(5, &sp20);
-        Effect_Spawn_80069918(5, &sp20);
-        Effect_Spawn_80069918(0x28, &sp20);
-        Effect_Spawn_80069918(0x30, &sp20);
+        func_800A3820(&pos, 0, 8);
+        pos.vx = D_801421C0_wreck.pos.vx;
+        pos.vy = D_801421C0_wreck.pos.vy - 0x40;
+        pos.vz = D_801421C0_wreck.pos.vz;
+        fxPos = pos;
+        Effect_Spawn_80069918(5, &fxPos);
+        Effect_Spawn_80069918(5, &fxPos);
+        Effect_Spawn_80069918(0x28, &fxPos);
+        Effect_Spawn_80069918(0x30, &fxPos);
         D_801421C0_wreck.pos.vy += D_801421C0_wreck.unk7A;
         D_801421C0_wreck.unk7A += 2;
         D_801421C0_wreck.unk78--;

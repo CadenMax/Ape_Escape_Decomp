@@ -34,7 +34,7 @@ extern u16 D_800AE9D0_rand1;
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 
-void TVTower_Boss_StartGroundWaves_8013ED18(s16 *arg0) {
+void TVTower_Boss_StartGroundWaves_8013ED18(s16 *pos) {
     Thing *e;
     Tbl *t;
     s32 i;
@@ -48,9 +48,9 @@ void TVTower_Boss_StartGroundWaves_8013ED18(s16 *arg0) {
         t = &D_80143AA4_groundWaveParams[(r * 3) >> 8];
         do {
             e->flag = 1;
-            e->x = arg0[0];
-            e->y = arg0[1];
-            e->z = arg0[2];
+            e->x = pos[0];
+            e->y = pos[1];
+            e->z = pos[2];
             e->a = t->f0;
             e->b = t->f1;
             e->c = t->f2;

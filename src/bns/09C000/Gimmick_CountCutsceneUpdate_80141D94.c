@@ -24,36 +24,36 @@ extern void func_8009B890(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void Camera_DisableAllZones_8004BD2C(void);
 
-s32 Gimmick_CountCutsceneUpdate_80141D94(Actor *arg0) {
+s32 Gimmick_CountCutsceneUpdate_80141D94(Actor *self) {
     s32 state;
-    s32 t1;
-    s32 t2;
+    s32 link;
+    s32 model;
     s32 t3;
-    SpawnEntry *a;
-    RoomObj *b;
+    SpawnEntry *e;
+    RoomObj *obj;
 
     if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
-    state = arg0->unk2;
+    state = self->unk2;
     if (state != 4) {
         if (state < 5) {
             if (state >= 0) {
-                a = &D_800EC410_game.spawnEntries[arg0->unk12];
-                if (a->count >= arg0->unkE && D_800EC410_game.playerMode == 0) {
-                    t1 = arg0->unk10;
-                    arg0->unk2 = 4;
-                    arg0->unk6 = 0;
-                    if (t1 >= 0) {
-                        a = &D_800EC410_game.spawnEntries[t1];
-                        b = &D_800EC410_game.roomObjs[a->roomObj];
-                        t2 = b->model;
-                        b->flags |= 0x8000;
-                        if (t2 >= 0) {
-                            D_800B4E24_roomModels[t2].areaMask = 0;
+                e = &D_800EC410_game.spawnEntries[self->unk12];
+                if (e->count >= self->unkE && D_800EC410_game.playerMode == 0) {
+                    link = self->unk10;
+                    self->unk2 = 4;
+                    self->unk6 = 0;
+                    if (link >= 0) {
+                        e = &D_800EC410_game.spawnEntries[link];
+                        obj = &D_800EC410_game.roomObjs[e->roomObj];
+                        model = obj->model;
+                        obj->flags |= 0x8000;
+                        if (model >= 0) {
+                            D_800B4E24_roomModels[model].areaMask = 0;
                         }
                     }
-                    t3 = arg0->unkC;
+                    t3 = self->unkC;
                     if (t3 >= 0) {
                         D_800B4E24_roomModels[t3].areaMask = 0;
                     }
@@ -64,7 +64,7 @@ s32 Gimmick_CountCutsceneUpdate_80141D94(Actor *arg0) {
         }
     } else {
         if (Cutscene_IsActive_8009B880() == 0) {
-            arg0->unk2 = 5;
+            self->unk2 = 5;
             Camera_DisableAllZones_8004BD2C();
             Sound_SetBGMVolume_80086488(0, 0);
         }

@@ -22,34 +22,34 @@ extern s16 Sound_PlayLooped_800879B8(s32 arg0, s32 arg1);
 extern void EventCam_Start_8004D3BC(s32 arg0);
 extern void Sound_StopSE_80088144(s32 arg0, s32 arg1);
 
-s32 Gimmick_TriggerCamSEUpdate_8013DC5C(Actor *arg0) {
-    s16 temp;
-    s32 v;
-    SpawnEntry *p;
+s32 Gimmick_TriggerCamSEUpdate_8013DC5C(Actor *g) {
+    s16 slot;
+    s32 state;
+    SpawnEntry *e;
 
-    temp = arg0->unk8;
-    if (temp < 0) {
+    slot = g->unk8;
+    if (slot < 0) {
         return 0;
     }
-    switch (arg0->unk2) {
+    switch (g->unk2) {
     case 0:
-        p = D_800EC410_game.spawnEntries;
-        p += temp;
-        v = p->state;
-        if (v == 1) {
-            arg0->unk12 = Sound_PlayLooped_800879B8(0, 0xB9);
-            EventCam_Start_8004D3BC(arg0->unkC - 1);
+        e = D_800EC410_game.spawnEntries;
+        e += slot;
+        state = e->state;
+        if (state == 1) {
+            g->unk12 = Sound_PlayLooped_800879B8(0, 0xB9);
+            EventCam_Start_8004D3BC(g->unkC - 1);
             D_800EC410_game.freezeFlags = 7;
             D_800EC2F8_playerFloorObj = -1;
-            arg0->unk2 = v;
-            arg0->unk6 = 0;
+            g->unk2 = state;
+            g->unk6 = 0;
         }
         break;
     case 1:
-        arg0->unk6 += 1;
-        if (arg0->unk6 >= 0x3D) {
-            Sound_StopSE_80088144(0xB9, arg0->unk12);
-            arg0->unk2 = 2;
+        g->unk6 += 1;
+        if (g->unk6 >= 0x3D) {
+            Sound_StopSE_80088144(0xB9, g->unk12);
+            g->unk2 = 2;
         }
         break;
     case 2:

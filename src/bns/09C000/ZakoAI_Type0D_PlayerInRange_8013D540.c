@@ -13,6 +13,6 @@ typedef struct Unk8013D540 {
 
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Unk8013D540 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 ZakoAI_Type0D_PlayerInRange_8013D540(Unk8013D540 *arg0) {
-    return Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->unk9A, arg0->unk28, arg0->unk9E, arg0->unkA4) == 0;
+s32 ZakoAI_Type0D_PlayerInRange_8013D540(Unk8013D540 *z) {
+    return Zako_IsPlayerOutOfRange_8005656C(z, z->unk9A, z->unk28, z->unk9E, z->unkA4) == 0;
 }

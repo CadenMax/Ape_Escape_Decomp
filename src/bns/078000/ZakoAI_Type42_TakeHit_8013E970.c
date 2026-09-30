@@ -20,17 +20,17 @@ extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 
 s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
-    SVECTOR sp18;
-    SVECTOR sp20;
+    SVECTOR pos;
+    SVECTOR v;
 
     if (e->state != 5 && e->state != 2 && ZakoAI_Type42_CheckValidHit_8013E864() != 0) {
-        func_800A3820(&sp20, 0, 8);
-        sp20.vx = e->posX;
-        sp20.vy = e->posY;
-        sp20.vz = e->posZ;
-        sp18 = sp20;
-        Effect_Spawn_80069918(5, &sp18);
-        Effect_Spawn_80069918(0x108, &sp18);
+        func_800A3820(&v, 0, 8);
+        v.vx = e->posX;
+        v.vy = e->posY;
+        v.vz = e->posZ;
+        pos = v;
+        Effect_Spawn_80069918(5, &pos);
+        Effect_Spawn_80069918(0x108, &pos);
 
         e->status = 0;
         if (e->life != 0) {

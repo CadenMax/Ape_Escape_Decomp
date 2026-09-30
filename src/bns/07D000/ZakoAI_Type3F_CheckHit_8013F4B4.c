@@ -17,38 +17,38 @@ extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s16, int);
 extern void Sound_PlaySE_800878D0(int);
 extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
 
-void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *arg0) {
-    Pos3 *sp;
+void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
+    Pos3 *shape;
 
-    if ((arg0->contact >> 28) != 0xB) {
+    if ((z->contact >> 28) != 0xB) {
         return;
     }
-    if (arg0->life == 0) {
+    if (z->life == 0) {
         return;
     }
-    if (arg0->state == 6) {
+    if (z->state == 6) {
         return;
     }
-    sp = Collision_GetShape_800721D0((u16)arg0->contact & 0xFFF);
-    if (Collision_GetType_80072214((u16)arg0->contact & 0xFFF) != 2 && Zako_PlayerBehind_80056734(arg0, 0xB4, 0, 0) != 0) {
-        arg0->unk8F = 0;
-        arg0->turnSpeed = 0x5B;
-        Zako_TakeHit_80052600(arg0);
-        Zako_PlayHitFX_80052884(arg0);
-        ZakoAI_Type3F_StopLoopSE_8013E8C4(arg0);
-        if (arg0->life != 0) {
-            arg0->state = 0x14;
-            arg0->anim = arg0->hitAnim;
-            arg0->animFrame = ((Anim *)arg0->animTable)[arg0->anim].unk0;
-            arg0->prevAnim = arg0->anim;
+    shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
+    if (Collision_GetType_80072214((u16)z->contact & 0xFFF) != 2 && Zako_PlayerBehind_80056734(z, 0xB4, 0, 0) != 0) {
+        z->unk8F = 0;
+        z->turnSpeed = 0x5B;
+        Zako_TakeHit_80052600(z);
+        Zako_PlayHitFX_80052884(z);
+        ZakoAI_Type3F_StopLoopSE_8013E8C4(z);
+        if (z->life != 0) {
+            z->state = 0x14;
+            z->anim = z->hitAnim;
+            z->animFrame = ((Anim *)z->animTable)[z->anim].unk0;
+            z->prevAnim = z->anim;
         } else {
-            arg0->state = 5;
-            Obj_Countdown_800558AC(arg0, 0x1E);
-            arg0->kbMode = 0;
+            z->state = 5;
+            Obj_Countdown_800558AC(z, 0x1E);
+            z->kbMode = 0;
         }
-        Obj_TurnToward_8005687C(arg0, (s16)(arg0->posX - D_800EC2A0_player.posX), (s16)(arg0->posZ - D_800EC2A0_player.posZ), 0, 0x1000);
+        Obj_TurnToward_8005687C(z, (s16)(z->posX - D_800EC2A0_player.posX), (s16)(z->posZ - D_800EC2A0_player.posZ), 0, 0x1000);
         return;
     }
     Sound_PlaySE_800878D0(0x67);
-    Zako_SpawnDeflectSparks_8005746C(arg0, (s16)(sp->unk0 - arg0->posX), (s16)(arg0->posY - sp->unk4), (s16)(sp->unk8 - arg0->posZ));
+    Zako_SpawnDeflectSparks_8005746C(z, (s16)(shape->unk0 - z->posX), (s16)(z->posY - shape->unk4), (s16)(shape->unk8 - z->posZ));
 }
