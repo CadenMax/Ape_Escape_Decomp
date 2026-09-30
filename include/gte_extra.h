@@ -682,3 +682,15 @@
         :                                 \
         : "r"( r0 ) )
 #endif
+#ifndef gte_SetTransVectorI
+#define gte_SetTransVectorI( r0 ) __asm__ volatile (            \
+        "lw     $12, 0( %0 );"                                  \
+        "lw     $13, 4( %0 );"                                  \
+        "ctc2   $12, $5;"                                       \
+        "lw     $14, 8( %0 );"                                  \
+        "ctc2   $13, $6;"                                       \
+        "ctc2   $14, $7"                                        \
+        :                                                       \
+        : "r"( r0 )                                             \
+        : "$12", "$13", "$14" )
+#endif
