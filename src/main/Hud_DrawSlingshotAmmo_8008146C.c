@@ -43,10 +43,10 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
         p++;
         switch (i) {
         case 1:
-            n = D_800F51E0_gadgets.slingAmmoA;
+            n = D_800F51E0_gadgets.slingAmmoFlash;
             break;
         case 2:
-            n = D_800F51E0_gadgets.slingAmmoB;
+            n = D_800F51E0_gadgets.slingAmmoGuided;
             break;
         default:
             n = -1;

@@ -3,7 +3,7 @@
 
 extern short D_800EC388_playerCookies;
 extern unsigned short D_800AE9D0_rand1;
-extern unsigned char D_800F5281_slingAmmoA;
+extern unsigned char D_800F5281_slingAmmoFlash;
 extern Game D_800EC410_game;
 
 extern void Items_Drop_80083B78(int, int, int, int);
@@ -18,7 +18,7 @@ void SpecterLand_SeekerDropItem_8013DE94(int pos) {
         D_800AE9D0_rand1 = temp;
         if ((temp >> 8) & 1) {
             item = 6;
-            if (D_800EC410_game.unk815C == D_800F5281_slingAmmoA) {
+            if (D_800EC410_game.slingFlashMax == D_800F5281_slingAmmoFlash) {
                 item = 3;
             }
         }

@@ -9,7 +9,7 @@
 // D_800F51E4 = the start of u (u.dashHoop.dashing, u.slingshot.forkL, u.stunClub.mat), D_800F51E6 = u.magicPunch.reach, D_800F51E8 = u.dashHoop.charge,
 // D_800F51EC/F4 = u.slingshot.forkR/pouch, D_800F5204 = u.slingshot.pouchSet,
 // D_800F5224 = u.stunClub.spinHold, D_800F5234_captureTimer = captureTimer, D_800F5240 = netPos.vx,
-// D_800F526B = buttons[3], D_800F527C = ammoPanelIn, D_800F5281_slingAmmoA = slingAmmoA,
+// D_800F526B = buttons[3], D_800F527C = ammoPanelIn, D_800F5281_slingAmmoFlash = slingAmmoFlash,
 // D_800F5283 = shown, D_800F5284 = owned. Evidence: docs/gadgets.md.
 
 struct Monkey;
@@ -91,9 +91,9 @@ typedef struct Gadgets {
     s16 ammoBlink;              // 0x9A 28 when the ammo type cycles, counts down
     s16 ammoPanelIn;            // 0x9C 1 slides the ammo panel in
     s16 unk9E;
-    u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row (0..2)
-    u8 slingAmmoA;              // 0xA1 ammo count for row 1
-    u8 slingAmmoB;              // 0xA2 ammo count for row 2
+    u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row: 0 normal (never used up), 1 flash, 2 guided. The game help text (PAL .bin 0x2985F0, game font) lists "normal bullets", "flash bullets", "guided bullets" and says only normal bullets are endless; Slingshot_Fire_8007AAF8 never spends row 0, and only row 2 turns on the lock-ons (Slingshot_UpdateGadget_8009AE40 -> Slingshot_UpdateLockOn_8007A38C, PlayerShot_Spawn mode 3 homes on lockOn)
+    u8 slingAmmoFlash;          // 0xA1 flash bullets left (row 1)
+    u8 slingAmmoGuided;         // 0xA2 guided bullets left (row 2)
     u8 shown;                   // 0xA3 held gadget shown (Gadget_SetShown)
     s32 owned;                  // 0xA4 owned-gadget mask, bit per id
 } Gadgets;

@@ -39,8 +39,8 @@ typedef struct CardSlot {
     u16 livesPacked;        // 0x002 low byte Game.lives, high byte Game.energyChips (Save_PackHeader_80095E24, split by Save_Load_80095F60)
     s32 gadgetsOwned;       // 0x004 Gadgets.owned
     s32 gadgetButtons;      // 0x008 Gadgets.buttons (4 bytes)
-    u32 ammo;               // 0x00C held gadget << 16 | slingAmmoA << 8 | slingAmmoB
-    s32 unk10;              // 0x010 Game+0x815C << 8 | Game+0x815E
+    u32 ammo;               // 0x00C held gadget << 16 | slingAmmoFlash << 8 | slingAmmoGuided
+    s32 unk10;              // 0x010 Game.slingFlashMax << 8 | Game.slingGuidedMax| Game+0x815E
     u32 options;            // 0x014 bit 0 stereo, bit 1 vibration, bits 16-23 / 24-31 the two volumes
     u8 name[0x10];          // 0x018 slot name ("File1" ... by default)
     u8 levelStatus[0x20];   // 0x028 D_800DFD30_levelStatus (+0x40 = level 0x18)

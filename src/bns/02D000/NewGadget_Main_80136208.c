@@ -91,8 +91,8 @@ s32 NewGadget_Main_80136208(void) {
     case 15:
         D_800EC410_game.room = 0x5D;
         D_80138CE0_textCursor.unk48 = 3;
-        D_800F51E0_gadgets.slingAmmoA = 7;
-        D_800F51E0_gadgets.slingAmmoB = 3;
+        D_800F51E0_gadgets.slingAmmoFlash = 7;
+        D_800F51E0_gadgets.slingAmmoGuided = 3;
         D_80138A04_gadgetFile = 0x31;
         D_80138CE0_textCursor.xaTrack = 0x1A;
         break;

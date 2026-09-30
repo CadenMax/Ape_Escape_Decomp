@@ -68,7 +68,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
         Gadget_Switch_8007ACC4(3, 3);
     }
     if (D_800EC2FE_playerState == 0x83) {
-        if (D_800F51E0_gadgets.slingAmmoType + 1 == 3 && D_800F51E0_gadgets.slingAmmoB != 0) {
+        if (D_800F51E0_gadgets.slingAmmoType + 1 == 3 && D_800F51E0_gadgets.slingAmmoGuided != 0) {
             Slingshot_UpdateLockOn_8007A38C();
         }
     } else {

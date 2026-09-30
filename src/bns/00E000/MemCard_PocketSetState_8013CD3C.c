@@ -94,10 +94,10 @@ if (arg1 == 0) { q = D_800E1A50; D_8013F614_counts[6] = q[6]; D_8013F614_counts[
         D_8013F2C4_countAnimFrame = 0;
         if (D_8013F2B8_transferRow != 0) {
             D_800EC410_game.lives += D_8013F62C_countDeltas[1];
-            D_800EC410_game.unk815C += D_8013F62C_countDeltas[2];
-            D_800EC410_game.unk815E += D_8013F62C_countDeltas[3];
-            D_800F51E0_gadgets.slingAmmoA += D_8013F62C_countDeltas[4];
-            D_800F51E0_gadgets.slingAmmoB += D_8013F62C_countDeltas[5];
+            D_800EC410_game.slingFlashMax += D_8013F62C_countDeltas[2];
+            D_800EC410_game.slingGuidedMax += D_8013F62C_countDeltas[3];
+            D_800F51E0_gadgets.slingAmmoFlash += D_8013F62C_countDeltas[4];
+            D_800F51E0_gadgets.slingAmmoGuided += D_8013F62C_countDeltas[5];
         }
         u = D_800E394C_cardPocketImage;
         p = u->unk110;

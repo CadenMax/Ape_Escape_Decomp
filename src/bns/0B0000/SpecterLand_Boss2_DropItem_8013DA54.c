@@ -3,7 +3,7 @@
 
 extern s16 D_800EC388_playerCookies;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_800F5281_slingAmmoA;
+extern u8 D_800F5281_slingAmmoFlash;
 extern Game D_800EC410_game;
 extern void Items_Drop_80083B78(s32, s32, s32, s32);
 
@@ -15,7 +15,7 @@ void SpecterLand_Boss2_DropItem_8013DA54(s32 pos) {
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
         if ((D_800AE9D0_rand1 >> 8) & 1) {
             item = 6;
-            if (D_800EC410_game.unk815C == D_800F5281_slingAmmoA) {
+            if (D_800EC410_game.slingFlashMax == D_800F5281_slingAmmoFlash) {
                 item = 3;
             }
         }

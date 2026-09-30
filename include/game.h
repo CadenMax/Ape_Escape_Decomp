@@ -91,8 +91,8 @@ typedef struct Game {
     s32 unk8154;                // 0x8154 Time Attack: the rank table's fourth time (+6), set only when every rank is beaten; else -1. Shown by the pause STATUS page instead of unk8150
     u16 playerMode;             // 0x8158 Spike's mode (Player_SetMode argument): 0 normal, 1/3 riding a stage object, 2 riding (Specter Land), 5 climb, 6 segment, 7 grabbed, 8 capture, 10 idle anim, 12/13 flying
     u16 unk815A;                    // 0x815A
-    u16 unk815C;                    // 0x815C
-    u16 unk815E;                    // 0x815E
+    u16 slingFlashMax;              // 0x815C cap on slingAmmoFlash (Item_Collect_80078A78)
+    u16 slingGuidedMax;             // 0x815E cap on slingAmmoGuided (Item_Collect_80078A78)
     u16 gameOvers;              // 0x8160 game-over count, saturating at 0xFF, kept in the save
     u16 cutscene;                   // 0x8162 scene for mode 0x1A
     u16 demoIdx;                    // 0x8164 attract demo

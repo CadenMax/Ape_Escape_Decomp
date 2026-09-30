@@ -77,18 +77,18 @@ void Item_Collect_80078A78(s16 type) {
         Save_AddRoomCoin_80084A34(D_800EC410_game.room);
         break;
     case 6:
-        ammo = D_800F51E0_gadgets.slingAmmoA;
-        if (ammo < D_800EC410_game.unk815C) {
+        ammo = D_800F51E0_gadgets.slingAmmoFlash;
+        if (ammo < D_800EC410_game.slingFlashMax) {
             ammo++;
         }
-        D_800F51E0_gadgets.slingAmmoA = ammo;
+        D_800F51E0_gadgets.slingAmmoFlash = ammo;
         break;
     case 7:
-        ammo = D_800F51E0_gadgets.slingAmmoB;
-        if (ammo < D_800EC410_game.unk815E) {
+        ammo = D_800F51E0_gadgets.slingAmmoGuided;
+        if (ammo < D_800EC410_game.slingGuidedMax) {
             ammo++;
         }
-        D_800F51E0_gadgets.slingAmmoB = ammo;
+        D_800F51E0_gadgets.slingAmmoGuided = ammo;
         break;
     }
 }

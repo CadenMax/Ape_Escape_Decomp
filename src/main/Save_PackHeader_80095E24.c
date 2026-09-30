@@ -53,7 +53,7 @@ s32 Save_PackHeader_80095E24(void) {
     D_800E00D8_save.livesPacked = D_800EC410_game.lives | (D_800EC410_game.energyChips << 8);
     D_800E00D8_save.gadgetsOwned = D_800F51E0_gadgets.owned;
     D_800E00D8_save.gadgetButtons = *(s32 *)D_800F51E0_gadgets.buttons;
-    D_800E00D8_save.ammo = ((D_800EC392_heldGadget << 16) & m) | (D_800F51E0_gadgets.slingAmmoA << 8) | D_800F51E0_gadgets.slingAmmoB;
-    D_800E00D8_save.unk10 = ((D_800EC410_game.unk815C << 8) & 0xFF00) | (u8)D_800EC410_game.unk815E;
+    D_800E00D8_save.ammo = ((D_800EC392_heldGadget << 16) & m) | (D_800F51E0_gadgets.slingAmmoFlash << 8) | D_800F51E0_gadgets.slingAmmoGuided;
+    D_800E00D8_save.unk10 = ((D_800EC410_game.slingFlashMax << 8) & 0xFF00) | (u8)D_800EC410_game.slingGuidedMax;
     return 0;
 }

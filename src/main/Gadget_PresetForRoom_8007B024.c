@@ -58,9 +58,9 @@ s32 Gadget_PresetForRoom_8007B024(s32 arg0) {
         D_800F51E0_gadgets.buttons[1] = 3;
         D_800F51E0_gadgets.buttons[2] = 7;
         D_800F51E0_gadgets.buttons[3] = 1;
-        D_800F51E0_gadgets.slingAmmoA = 9;
+        D_800F51E0_gadgets.slingAmmoFlash = 9;
         D_800F51E0_gadgets.buttons[0] = 0;
-        D_800F51E0_gadgets.slingAmmoB = 5;
+        D_800F51E0_gadgets.slingAmmoGuided = 5;
         break;
     case 0x66:
         ret = 0;
