@@ -60,61 +60,61 @@ extern u32 Math_PointToLineXZ_800934D8(Vec2s *, Vec2s *, s16, Vec3l *);
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
-s32 Gimmick_SpinBarXUpdate_80140B84(Struct932A8 *arg0) {
-    Vec8 sp10;
-    Vec3l sp18;
-    Vec2s sp28;
-    Vec2s sp30;
-    Unk8005815CSub *p;
+s32 Gimmick_SpinBarXUpdate_80140B84(Struct932A8 *bar) {
+    Vec8 rot;
+    Vec3l hit;
+    Vec2s barPos;
+    Vec2s playerPos;
+    Unk8005815CSub *shape;
     s16 ang;
     s16 i;
 
-    if (arg0->unkC < 0) {
+    if (bar->unkC < 0) {
         return 0;
     }
 
-    ang = arg0->unk6 + arg0->unkA;
-    arg0->unk6 = ang;
+    ang = bar->unk6 + bar->unkA;
+    bar->unk6 = ang;
     if (ang > 0x1000) {
-        arg0->unk6 = ang - 0x1000;
+        bar->unk6 = ang - 0x1000;
     } else if (ang < 0) {
-        arg0->unk6 = ang + 0x1000;
+        bar->unk6 = ang + 0x1000;
     }
 
-    sp10.unk4 = 0;
-    sp10.unk2 = 0;
-    sp10.unk0 = arg0->unk6;
-    func_8002FCE0(&sp10, (MATRIX *)D_800B4E24_roomModels[arg0->unkC].mtx);
+    rot.unk4 = 0;
+    rot.unk2 = 0;
+    rot.unk0 = bar->unk6;
+    func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[bar->unkC].mtx);
 
-    if (arg0->unk12 < (D_800B4E24_roomModels[arg0->unkC].posX - D_800EC2C4_playerPosX >= 0 ?
-        D_800B4E24_roomModels[arg0->unkC].posX - D_800EC2C4_playerPosX :
-        D_800EC2C4_playerPosX - D_800B4E24_roomModels[arg0->unkC].posX)) return 0;
+    if (bar->unk12 < (D_800B4E24_roomModels[bar->unkC].posX - D_800EC2C4_playerPosX >= 0 ?
+        D_800B4E24_roomModels[bar->unkC].posX - D_800EC2C4_playerPosX :
+        D_800EC2C4_playerPosX - D_800B4E24_roomModels[bar->unkC].posX)) return 0;
 
-    sp28.x = D_800B4E24_roomModels[arg0->unkC].posZ;
-    sp28.z = D_800B4E24_roomModels[arg0->unkC].posY;
-    sp30.x = D_800EC2A0_player.posZ;
-    sp30.z = D_800EC2A0_player.posY - D_800EC2A0_player.height / 2;
+    barPos.x = D_800B4E24_roomModels[bar->unkC].posZ;
+    barPos.z = D_800B4E24_roomModels[bar->unkC].posY;
+    playerPos.x = D_800EC2A0_player.posZ;
+    playerPos.z = D_800EC2A0_player.posY - D_800EC2A0_player.height / 2;
     for (i = 0; i < 2; i++) {
-        ang = arg0->unk6 + (i * 0x400);
+        ang = bar->unk6 + (i * 0x400);
         if (ang > 0x1000) ang -= 0x1000;
-        if (Math_PointToLineXZ_800934D8(&sp28, &sp30, -ang, &sp18) > arg0->unk10) continue;
-        if (sp18.d >= arg0->unkE) continue;
-        sp10.unk0 = D_800EC2A0_player.posX - D_800B4E24_roomModels[arg0->unkC].posX;
-        sp10.unk2 = D_800EC2A0_player.posY - sp18.z;
-        sp10.unk4 = D_800EC2A0_player.posZ - sp18.x;
-        func_80030200(&sp10, &sp10);
-        if (D_800B4E24_roomModels[arg0->unkC].posX < D_800EC2A0_player.posX) i = -1;
+        if (Math_PointToLineXZ_800934D8(&barPos, &playerPos, -ang, &hit) > bar->unk10) continue;
+        if (hit.d >= bar->unkE) continue;
+        rot.unk0 = D_800EC2A0_player.posX - D_800B4E24_roomModels[bar->unkC].posX;
+        rot.unk2 = D_800EC2A0_player.posY - hit.z;
+        rot.unk4 = D_800EC2A0_player.posZ - hit.x;
+        func_80030200(&rot, &rot);
+        if (D_800B4E24_roomModels[bar->unkC].posX < D_800EC2A0_player.posX) i = -1;
         else i = 1;
-        p = Collision_AllocShape_80072280();
-        if (p != 0) {
-            p->unk18 = sp10;
-            p->unk0 = D_800EC2A0_player.posX + (i << 6);
-            p->unk4 = D_800EC2A0_player.posY;
-            p->unk8 = D_800EC2A0_player.posZ;
-            p->unk20 = arg0->unkE;
-            p->unk24 = 1;
-            p->unk26 = 0x203;
-            Collision_Set_80071EA4(6, p, 0);
+        shape = Collision_AllocShape_80072280();
+        if (shape != 0) {
+            shape->unk18 = rot;
+            shape->unk0 = D_800EC2A0_player.posX + (i << 6);
+            shape->unk4 = D_800EC2A0_player.posY;
+            shape->unk8 = D_800EC2A0_player.posZ;
+            shape->unk20 = bar->unkE;
+            shape->unk24 = 1;
+            shape->unk26 = 0x203;
+            Collision_Set_80071EA4(6, shape, 0);
         }
         break;
     }

@@ -19,22 +19,22 @@ extern void Effect_Break_8006AAC0(RoomObj *, s16, s32);
 extern void Camera_Shake_80048A20(s32);
 
 // Not in any handler table or call: when spawn entry unkC reaches state 1 it hides its object's model, sets flags 0x8000, Pad_Vibrate, Effect_Break_8006AAC0(variant 1) debris and Camera_Shake(0) -- the same break as Gimmick_BreakOnTriggerUpdate_801412C4.
-s32 func_8013FDC8(Actor *arg0) {
-    RoomObj *e;
-    SpawnEntry *t;
-    s16 idx;
+s32 func_8013FDC8(Actor *a) {
+    RoomObj *obj;
+    SpawnEntry *entry;
+    s16 model;
 
-    if (arg0->unk2 == 0) {
-        t = D_800EC410_game.spawnEntries + arg0->unkC;
-        if (t->state == 1) {
-            e = &D_800EC410_game.roomObjs[arg0->unk4];
-            e->flags |= 0x8000;
-            arg0->unk2 = 2;
-            Pad_Vibrate_8001418C(0, 1, 3, arg0);
-            idx = e->model;
-            if (idx >= 0) {
-                D_800B4E24_roomModels[idx].areaMask = 0;
-                Effect_Break_8006AAC0(e, e->model, 1);
+    if (a->unk2 == 0) {
+        entry = D_800EC410_game.spawnEntries + a->unkC;
+        if (entry->state == 1) {
+            obj = &D_800EC410_game.roomObjs[a->unk4];
+            obj->flags |= 0x8000;
+            a->unk2 = 2;
+            Pad_Vibrate_8001418C(0, 1, 3, a);
+            model = obj->model;
+            if (model >= 0) {
+                D_800B4E24_roomModels[model].areaMask = 0;
+                Effect_Break_8006AAC0(obj, obj->model, 1);
                 Camera_Shake_80048A20(0);
             }
         }

@@ -10,73 +10,73 @@ extern s32 D_800EC2CC_playerPosZ;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 Gimmick_PlayerNearBase_801426D4(RoomObj *, s16 *);
 
-s32 Gimmick_ProximityRiseUpdate_801423F8(SpawnEntry *arg0) {
-    RoomObj *entry;
+s32 Gimmick_ProximityRiseUpdate_801423F8(SpawnEntry *e) {
+    RoomObj *obj;
 
-    entry = &D_800EC410_game.roomObjs[arg0->roomObj];
-    switch (arg0->state) {
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    switch (e->state) {
     case 0:
-        if (Gimmick_PlayerNearBase_801426D4(entry, &arg0->unkE) != 0) {
-            arg0->state = 1;
-            arg0->unk6 = 0;
+        if (Gimmick_PlayerNearBase_801426D4(obj, &e->unkE) != 0) {
+            e->state = 1;
+            e->unk6 = 0;
         }
         break;
     case 1:
     case 5:
-        if (arg0->unk6 == 0) {
-            Sound_PlaySEAt_80087AF8(0xAD, entry);
+        if (e->unk6 == 0) {
+            Sound_PlaySEAt_80087AF8(0xAD, obj);
         }
-        arg0->unk6 += 0x40;
-        if (entry->sizeY < arg0->unk6) {
-            arg0->unk6 = entry->sizeY;
-            arg0->unk8 = 0x2000;
-            if (arg0->state == 5) {
-                arg0->state = 6;
+        e->unk6 += 0x40;
+        if (obj->sizeY < e->unk6) {
+            e->unk6 = obj->sizeY;
+            e->unk8 = 0x2000;
+            if (e->state == 5) {
+                e->state = 6;
             } else {
-                arg0->state = 2;
+                e->state = 2;
             }
-            if (entry->model < 0) {
+            if (obj->model < 0) {
                 break;
             }
-            D_800B4E24_roomModels[entry->model].areaMask = 0;
+            D_800B4E24_roomModels[obj->model].areaMask = 0;
         } else {
-            entry->y -= 0x40;
-            arg0->unk8 += 0x2000 / (entry->sizeY / 64);
-            if (arg0->unk8 > 0x2000) {
-                arg0->unk8 = 0x2000;
+            obj->y -= 0x40;
+            e->unk8 += 0x2000 / (obj->sizeY / 64);
+            if (e->unk8 > 0x2000) {
+                e->unk8 = 0x2000;
             }
         }
         goto update;
     case 2:
-        if (Gimmick_PlayerNearBase_801426D4(entry, &arg0->unkE) == 0) {
-            if (entry->model >= 0) {
-                D_800B4E24_roomModels[entry->model].areaMask = 0xFFFF;
+        if (Gimmick_PlayerNearBase_801426D4(obj, &e->unkE) == 0) {
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
-            arg0->state = 3;
+            e->state = 3;
         }
         break;
     case 3:
-        if (arg0->unk6 == entry->sizeY) {
-            Sound_PlaySEAt_80087AF8(0xAD, entry);
+        if (e->unk6 == obj->sizeY) {
+            Sound_PlaySEAt_80087AF8(0xAD, obj);
         }
-        arg0->unk6 -= 0x40;
-        if (arg0->unk6 < 0) {
-            arg0->unk6 = 0;
-            if (entry->z < D_800EC2CC_playerPosZ) {
-                arg0->state = 4;
+        e->unk6 -= 0x40;
+        if (e->unk6 < 0) {
+            e->unk6 = 0;
+            if (obj->z < D_800EC2CC_playerPosZ) {
+                e->state = 4;
             } else {
-                arg0->state = 0;
+                e->state = 0;
             }
         } else {
-            entry->y += 0x40;
-            arg0->unk8 -= 0x2000 / (entry->sizeY / 64);
-            if (arg0->unk8 < 0) {
-                arg0->unk8 = 0;
+            obj->y += 0x40;
+            e->unk8 -= 0x2000 / (obj->sizeY / 64);
+            if (e->unk8 < 0) {
+                e->unk8 = 0;
             }
         }
     update:
-        if (entry->model >= 0) {
-            D_800B4E24_roomModels[entry->model].frame = arg0->unk8;
+        if (obj->model >= 0) {
+            D_800B4E24_roomModels[obj->model].frame = e->unk8;
         }
         break;
     case 4:

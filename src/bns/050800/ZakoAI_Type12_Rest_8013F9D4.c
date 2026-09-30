@@ -4,11 +4,11 @@
 extern u16 D_800AE9D0_rand1;
 extern void Obj_Countdown_800558AC(Zako *arg0, s32 arg1);
 
-void ZakoAI_Type12_Rest_8013F9D4(Zako *arg0) {
-    u16 temp;
+void ZakoAI_Type12_Rest_8013F9D4(Zako *z) {
+    u16 rnd;
 
-    arg0->state = 1;
-    temp = (D_800AE9D0_rand1 * 5) + 1;
-    D_800AE9D0_rand1 = temp;
-    Obj_Countdown_800558AC(arg0, (temp >> 9) + 0x40);
+    z->state = 1;
+    rnd = (D_800AE9D0_rand1 * 5) + 1;
+    D_800AE9D0_rand1 = rnd;
+    Obj_Countdown_800558AC(z, (rnd >> 9) + 0x40);
 }

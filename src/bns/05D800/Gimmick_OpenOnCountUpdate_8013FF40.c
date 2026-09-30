@@ -18,35 +18,35 @@ extern Game D_800EC410_game;
 extern void Sound_PlaySE_800878D0(s32, RoomObj *);
 extern void EventCam_Start_8004D3BC(s32);
 
-s32 Gimmick_OpenOnCountUpdate_8013FF40(Arg *arg0) {
-    RoomObj *ent;
-    SpawnEntry *obj;
-    s16 temp;
+s32 Gimmick_OpenOnCountUpdate_8013FF40(Arg *self) {
+    RoomObj *obj;
+    SpawnEntry *counter;
+    s16 camId;
 
-    ent = D_800EC410_game.roomObjs + arg0->unk4;
-    switch (arg0->unk2) {
+    obj = D_800EC410_game.roomObjs + self->unk4;
+    switch (self->unk2) {
     case 0:
-        obj = D_800EC410_game.spawnEntries + arg0->unkA;
-        if ((obj->count >= arg0->unkC) && (D_800EC410_game.playerMode == 8)) {
-            arg0->unk2 = 1;
+        counter = D_800EC410_game.spawnEntries + self->unkA;
+        if ((counter->count >= self->unkC) && (D_800EC410_game.playerMode == 8)) {
+            self->unk2 = 1;
         }
         break;
     case 1:
         if (D_800EC410_game.playerMode == 0) {
-            ent->flags = (u16) ((ent->flags & 0xFFF0) | 2);
-            arg0->unk2 = 2;
-            Sound_PlaySE_800878D0(0x9C, ent);
-            temp = arg0->unkE;
-            if (temp > 0) {
-                EventCam_Start_8004D3BC(temp - 1);
+            obj->flags = (u16) ((obj->flags & 0xFFF0) | 2);
+            self->unk2 = 2;
+            Sound_PlaySE_800878D0(0x9C, obj);
+            camId = self->unkE;
+            if (camId > 0) {
+                EventCam_Start_8004D3BC(camId - 1);
                 D_800EC410_game.freezeFlags = 7;
             }
         }
         break;
     case 2:
-        if (ent->unk32 >= ((arg0->unk8 * 2) + 1)) {
-            ent->flags = (u16) ((ent->flags & 0xFFF0) | 1);
-            arg0->unk2 = 3;
+        if (obj->unk32 >= ((self->unk8 * 2) + 1)) {
+            obj->flags = (u16) ((obj->flags & 0xFFF0) | 1);
+            self->unk2 = 3;
         }
         break;
     }

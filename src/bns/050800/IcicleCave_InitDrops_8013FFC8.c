@@ -50,16 +50,16 @@ extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 // // Room 0x20 only (SNOWYB3). Room 0x1E has no handler table and room 0x1F only the stage-object spawner.
 s32 IcicleCave_InitDrops_8013FFC8(void) {
     SndHdr *hdr;
-    SndEntry *ent;
+    SndEntry *entries;
     SndEntry *e;
     SndDst *d;
     s32 i;
-    s16 tmp;
+    s16 groundY;
     u16 t;
 
     D_801426E8_dripCount = 0;
     hdr = (SndHdr *)D_800EC410_game.soundHeader;
-    ent = (SndEntry *)((u8 *)hdr + 8);
+    entries = (SndEntry *)((u8 *)hdr + 8);
     if (hdr->magic != 0x452E || hdr->unk2 != 0x46) {
         return 1;
     }
@@ -69,7 +69,7 @@ s32 IcicleCave_InitDrops_8013FFC8(void) {
     }
     for (i = 0; i < (s32)D_801426E8_dripCount; i++) {
         d = &D_801422E8_dripSources[i];
-        e = &ent[i];
+        e = &entries[i];
         d->unkE = 0;
         t = e->unk2;
         d->unk0 = t;
@@ -80,9 +80,9 @@ s32 IcicleCave_InitDrops_8013FFC8(void) {
         t = e->unk6;
         d->unk4 = t;
         d->unkC = t;
-        tmp = Ground_GetHeight_80043420((s16)e->unk2, (s16)e->unk4 + 0x200, (s16)e->unk6);
-        d->unk6 = tmp;
-        if (tmp < (s16)e->unk4) {
+        groundY = Ground_GetHeight_80043420((s16)e->unk2, (s16)e->unk4 + 0x200, (s16)e->unk6);
+        d->unk6 = groundY;
+        if (groundY < (s16)e->unk4) {
             d->unk6 = Ground_GetHeight_80043420((s16)e->unk2, (s16)e->unk4 + 0x1000, (s16)e->unk6);
         }
         d->unk18 = 1;

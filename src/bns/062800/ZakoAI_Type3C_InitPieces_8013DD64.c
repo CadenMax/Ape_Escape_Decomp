@@ -30,7 +30,7 @@ extern void Zako_LoadAnims_800520C8(Unk80144F38 *, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
-void ZakoAI_Type3C_InitPieces_8013DD64(Zako *arg0) {
+void ZakoAI_Type3C_InitPieces_8013DD64(Zako *z) {
     s32 i;
     s32 id;
     Unk80144F38 *p;
@@ -41,10 +41,10 @@ void ZakoAI_Type3C_InitPieces_8013DD64(Zako *arg0) {
         Zako_LoadModel_80052058(p, id);
         Zako_LoadAnims_800520C8(p, id);
         p->unk5C = 0;
-        p->unk60 = *(Unk60 *)&arg0->dir;
-        p->unk24 = arg0->posX;
-        p->unk28 = arg0->posY;
-        p->unk2C = arg0->posZ;
+        p->unk60 = *(Unk60 *)&z->dir;
+        p->unk24 = z->posX;
+        p->unk28 = z->posY;
+        p->unk2C = z->posZ;
         if (id == 0x7B) {
             p->unk70 = 0;
             p->unk74 = 0;

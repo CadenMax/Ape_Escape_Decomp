@@ -8,57 +8,57 @@ extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
-s32 Gimmick_SinkRiseUpdate_8014066C(SpawnEntry *arg0) {
-    RoomObj *sp;
+s32 Gimmick_SinkRiseUpdate_8014066C(SpawnEntry *se) {
+    RoomObj *obj;
 
-    sp = &D_800EC410_game.roomObjs[arg0->roomObj];
-    switch (arg0->state) {
+    obj = &D_800EC410_game.roomObjs[se->roomObj];
+    switch (se->state) {
     case 0:
-        arg0->unk6 = arg0->unk6 + arg0->unkA;
-        if ((s16) arg0->unk6 > 0x1000) {
-            arg0->unk6 = 0;
-            arg0->state = 1;
+        se->unk6 = se->unk6 + se->unkA;
+        if ((s16) se->unk6 > 0x1000) {
+            se->unk6 = 0;
+            se->state = 1;
         } else {
-            sp->sizeY = sp->unk34 - (((s16) sp->unk34 * (s16) arg0->unk6) / 0x1000);
-            if (sp->model >= 0) {
-                D_800B4E24_roomModels[sp->model].frame = arg0->unk6;
+            obj->sizeY = obj->unk34 - (((s16) obj->unk34 * (s16) se->unk6) / 0x1000);
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].frame = se->unk6;
             }
         }
         break;
     case 1:
-        arg0->unk6 = arg0->unk6 + 1;
-        if (arg0->unkC < (s16) arg0->unk6) {
-            arg0->unk6 = 0x1000;
-            arg0->state = 2;
-            Sound_PlaySEAt_80087AF8(0xAE, sp);
+        se->unk6 = se->unk6 + 1;
+        if (se->unkC < (s16) se->unk6) {
+            se->unk6 = 0x1000;
+            se->state = 2;
+            Sound_PlaySEAt_80087AF8(0xAE, obj);
         }
-        sp->sizeY = 0;
-        if (sp->model >= 0) {
-            D_800B4E24_roomModels[sp->model].frame = 0x1000;
+        obj->sizeY = 0;
+        if (obj->model >= 0) {
+            D_800B4E24_roomModels[obj->model].frame = 0x1000;
         }
         break;
     case 2:
-        arg0->unk6 = arg0->unk6 - arg0->unkE;
-        if ((s16) arg0->unk6 < 0) {
-            arg0->unk6 = 0;
-            arg0->state = 3;
+        se->unk6 = se->unk6 - se->unkE;
+        if ((s16) se->unk6 < 0) {
+            se->unk6 = 0;
+            se->state = 3;
         } else {
-            sp->sizeY = sp->unk34 - (((s16) sp->unk34 * (s16) arg0->unk6) / 0x1000);
-            if (sp->model >= 0) {
-                D_800B4E24_roomModels[sp->model].frame = arg0->unk6;
+            obj->sizeY = obj->unk34 - (((s16) obj->unk34 * (s16) se->unk6) / 0x1000);
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].frame = se->unk6;
             }
         }
         break;
     case 3:
-        arg0->unk6 = arg0->unk6 + 1;
-        if (arg0->unk10 < (s16) arg0->unk6) {
-            arg0->unk6 = 0;
-            arg0->state = 0;
-            Sound_PlaySEAt_80087AF8(0xAF, sp);
+        se->unk6 = se->unk6 + 1;
+        if (se->unk10 < (s16) se->unk6) {
+            se->unk6 = 0;
+            se->state = 0;
+            Sound_PlaySEAt_80087AF8(0xAF, obj);
         }
-        sp->sizeY = sp->unk34;
-        if (sp->model >= 0) {
-            D_800B4E24_roomModels[sp->model].frame = 0;
+        obj->sizeY = obj->unk34;
+        if (obj->model >= 0) {
+            D_800B4E24_roomModels[obj->model].frame = 0;
         }
         break;
     }

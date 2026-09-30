@@ -14,15 +14,15 @@ extern void Target_Remove_8007CE24(u32 *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Sound_FreeLoopSlot_800881F8(s32);
 
-void ZakoAI_Type15_CheckSpikeHit_8013D7FC(Zako *arg0) {
+void ZakoAI_Type15_CheckSpikeHit_8013D7FC(Zako *z) {
     if ((D_80142CA0_type15BodyShape.unk2C >> 0x1C) == 0xB) {
         Collision_Remove_80072078(&D_80142CA0_type15BodyShape);
         Target_Remove_8007CE24(&D_80142CD8_type15Target);
-        arg0->state = 2;
-        arg0->anim = 1;
-        arg0->animFrame = arg0->animTable[2];
+        z->state = 2;
+        z->anim = 1;
+        z->animFrame = z->animTable[2];
         Sound_PlaySE_800878D0(0xAC);
         Sound_PlaySE_800878D0(0xAD);
-        Sound_FreeLoopSlot_800881F8(arg0->loopSE);
+        Sound_FreeLoopSlot_800881F8(z->loopSE);
     }
 }

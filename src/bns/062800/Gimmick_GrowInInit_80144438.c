@@ -14,26 +14,26 @@ typedef struct Task {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_GrowInInit_80144438(Task *arg0) {
-    RoomObj *ent;
-    SpawnEntry *slot;
-    s32 idx;
+s32 Gimmick_GrowInInit_80144438(Task *self) {
+    RoomObj *obj;
+    SpawnEntry *trigger;
+    s32 model;
 
-    ent = &D_800EC410_game.roomObjs[arg0->unk4];
-    slot = &D_800EC410_game.spawnEntries[arg0->unk8];
-    if (slot->state == 1) {
-        arg0->unk2 = 2;
+    obj = &D_800EC410_game.roomObjs[self->unk4];
+    trigger = &D_800EC410_game.spawnEntries[self->unk8];
+    if (trigger->state == 1) {
+        self->unk2 = 2;
     } else {
-        idx = ent->model;
-        ent->flags |= 0x8000;
-        if (idx >= 0) {
-            D_800B4E24_roomModels[idx].areaMask = 0;
+        model = obj->model;
+        obj->flags |= 0x8000;
+        if (model >= 0) {
+            D_800B4E24_roomModels[model].areaMask = 0;
         }
-        arg0->unk2 = 0;
-        arg0->unk6 = 0;
-        ent->unk32 = ent->sizeX;
-        ent->unk34 = ent->sizeY;
-        ent->unk36 = ent->sizeZ;
+        self->unk2 = 0;
+        self->unk6 = 0;
+        obj->unk32 = obj->sizeX;
+        obj->unk34 = obj->sizeY;
+        obj->unk36 = obj->sizeZ;
     }
     return 0;
 }

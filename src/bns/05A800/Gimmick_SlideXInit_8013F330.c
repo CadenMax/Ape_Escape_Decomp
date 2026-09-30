@@ -17,27 +17,27 @@ typedef struct Cmd {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_SlideXInit_8013F330(Cmd *arg0) {
-    RoomObj *ent;
-    SpawnEntry *anim;
+s32 Gimmick_SlideXInit_8013F330(Cmd *g) {
+    RoomObj *obj;
+    SpawnEntry *trigger;
     s32 idx;
-    u16 val;
+    u16 x;
 
-    ent = &D_800EC410_game.roomObjs[arg0->unk04];
-    ent->flags = (ent->flags & 0xFFF0) | 1;
-    anim = &D_800EC410_game.spawnEntries[arg0->unk08];
-    if (anim->state == 0) {
-        arg0->unk02 = 0;
-        arg0->unk06 = 0;
-        ent->baseX = ent->x;
+    obj = &D_800EC410_game.roomObjs[g->unk04];
+    obj->flags = (obj->flags & 0xFFF0) | 1;
+    trigger = &D_800EC410_game.spawnEntries[g->unk08];
+    if (trigger->state == 0) {
+        g->unk02 = 0;
+        g->unk06 = 0;
+        obj->baseX = obj->x;
     } else {
-        arg0->unk06 = 0;
-        arg0->unk02 = 2;
-        val = ent->x + (arg0->unk0A * arg0->unk0E);
-        idx = ent->model;
-        ent->x = val;
+        g->unk06 = 0;
+        g->unk02 = 2;
+        x = obj->x + (g->unk0A * g->unk0E);
+        idx = obj->model;
+        obj->x = x;
         if (idx >= 0) {
-            D_800B4E24_roomModels[idx].posX = val;
+            D_800B4E24_roomModels[idx].posX = x;
         }
     }
     return 0;

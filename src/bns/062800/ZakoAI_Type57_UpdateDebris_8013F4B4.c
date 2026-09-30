@@ -40,7 +40,7 @@ extern void Model_ProjectVerts_80016A80(Entry *);
 extern void Model_DrawEnvOrLit_80016EDC(Big *, u8 *, Entry *);
 
 void ZakoAI_Type57_UpdateDebris_8013F4B4(void) {
-    s32 sp10[3];
+    s32 scale[3];
     Entry *base;
     Entry *e;
     s32 i;
@@ -61,10 +61,10 @@ void ZakoAI_Type57_UpdateDebris_8013F4B4(void) {
             if (Obj_IsOffscreen_80051430(&e->unk24, 0, 0) == 0) {
                 func_80030FC0(&e->unk7C, e->unk14);
                 t = e->unk86;
-                sp10[2] = t;
-                sp10[1] = t;
-                sp10[0] = t;
-                func_80030E80(e->unk14, sp10);
+                scale[2] = t;
+                scale[1] = t;
+                scale[0] = t;
+                func_80030E80(e->unk14, scale);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
                 Model_DrawEnvOrLit_80016EDC((Big *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);

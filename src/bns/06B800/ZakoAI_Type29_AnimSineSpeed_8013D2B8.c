@@ -3,16 +3,16 @@
 
 extern s32 func_8002FB70(s16);
 
-s16 ZakoAI_Type29_AnimSineSpeed_8013D2B8(Zako *arg0, s16 arg1, s16 arg2) {
-    u16 *ptr;
+s16 ZakoAI_Type29_AnimSineSpeed_8013D2B8(Zako *z, s16 hi, s16 lo) {
+    u16 *frames;
     s32 range;
     s32 base;
     s32 phase;
 
-    ptr = (u16 *)((s32)arg0->anim * 4 + (s32)arg0->animTable);
-    range = ptr[1];
-    base = ptr[0];
+    frames = (u16 *)((s32)z->anim * 4 + (s32)z->animTable);
+    range = frames[1];
+    base = frames[0];
     range -= base;
-    phase = ((((s32)arg0->animFrame - base + 0x1A) % range) << 12) / range + 0xC00;
-    return (s16)((func_8002FB70((s16)(phase % 0x1000)) * (arg1 - arg2)) >> 13) + (arg1 + arg2) / 2;
+    phase = ((((s32)z->animFrame - base + 0x1A) % range) << 12) / range + 0xC00;
+    return (s16)((func_8002FB70((s16)(phase % 0x1000)) * (hi - lo)) >> 13) + (hi + lo) / 2;
 }

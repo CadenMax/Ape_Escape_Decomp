@@ -29,34 +29,34 @@ typedef struct Scale {
 extern RoomModel *D_800B4E24_roomModels;
 extern void Matrix_FromScale_800147F0(Scale *, s32);
 
-s32 GreatWall_CountGrowApply_801404B0(Elem *arg0, Ctl2 *arg1) {
-    Scale sp10;
+s32 GreatWall_CountGrowApply_801404B0(Elem *obj, Ctl2 *ctl) {
+    Scale scale;
     s32 val;
     s16 temp;
 
-    temp = arg1->unk10;
+    temp = ctl->unk10;
     if (temp == 0) {
-        val = (arg0->unk32 * arg1->unk12) / 0x1000;
-        arg0->unk6 = val;
-        sp10.x = arg1->unk12;
-        sp10.z = 0x1000;
-        sp10.y = 0x1000;
+        val = (obj->unk32 * ctl->unk12) / 0x1000;
+        obj->unk6 = val;
+        scale.x = ctl->unk12;
+        scale.z = 0x1000;
+        scale.y = 0x1000;
     } else if (temp == 1) {
-        sp10.y = 0x1000;
-        sp10.x = 0x1000;
-        sp10.z = arg1->unk12;
-        val = (arg0->unk36 * arg1->unk12) / 0x1000;
-        arg0->unkA = val;
+        scale.y = 0x1000;
+        scale.x = 0x1000;
+        scale.z = ctl->unk12;
+        val = (obj->unk36 * ctl->unk12) / 0x1000;
+        obj->unkA = val;
     } else {
-        sp10.z = 0x1000;
-        sp10.x = 0x1000;
-        sp10.y = arg1->unk12;
-        val = (arg0->unk34 * arg1->unk12) / 0x1000;
-        arg0->unk8 = val;
+        scale.z = 0x1000;
+        scale.x = 0x1000;
+        scale.y = ctl->unk12;
+        val = (obj->unk34 * ctl->unk12) / 0x1000;
+        obj->unk8 = val;
     }
-    temp = arg0->unkE;
+    temp = obj->unkE;
     if (temp >= 0) {
-        Matrix_FromScale_800147F0(&sp10, D_800B4E24_roomModels[temp].mtx);
+        Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[temp].mtx);
     }
     return 0;
 }

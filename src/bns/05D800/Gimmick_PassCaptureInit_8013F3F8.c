@@ -19,38 +19,38 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern void Camera_DisableAllZones_8004BD2C(void);
 
-s32 Gimmick_PassCaptureInit_8013F3F8(Arg0Struct *arg0) {
+s32 Gimmick_PassCaptureInit_8013F3F8(Arg0Struct *self) {
     s32 sub;
     s32 flag;
-    SpawnEntry *sp;
+    SpawnEntry *entry;
     s32 idx;
     RoomObj *obj;
 
-    sub = arg0->unk8;
+    sub = self->unk8;
     flag = 0;
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
+    self->unk2 = 0;
+    self->unk6 = 0;
     if (sub >= 0) {
-        sp = &D_800EC410_game.spawnEntries[sub];
-        flag = sp->unk6;
+        entry = &D_800EC410_game.spawnEntries[sub];
+        flag = entry->unk6;
     }
     if (flag != 0) {
-        idx = arg0->unkC;
+        idx = self->unkC;
         if (idx >= 0) {
-            sp = &D_800EC410_game.spawnEntries[idx];
-            sp->state = 1;
-            obj = &D_800EC410_game.roomObjs[sp->roomObj];
+            entry = &D_800EC410_game.spawnEntries[idx];
+            entry->state = 1;
+            obj = &D_800EC410_game.roomObjs[entry->roomObj];
             sub = obj->model;
             if (sub >= 0) {
                 D_800B4E24_roomModels[sub].areaMask = 0xFFFF;
             }
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
-        idx = arg0->unkE;
+        idx = self->unkE;
         if (idx >= 0) {
-            sp = &D_800EC410_game.spawnEntries[idx];
-            sp->state = 1;
-            obj = &D_800EC410_game.roomObjs[sp->roomObj];
+            entry = &D_800EC410_game.spawnEntries[idx];
+            entry->state = 1;
+            obj = &D_800EC410_game.roomObjs[entry->roomObj];
             sub = obj->model;
             if (sub >= 0) {
                 D_800B4E24_roomModels[sub].areaMask = 0xFFFF;
@@ -58,7 +58,7 @@ s32 Gimmick_PassCaptureInit_8013F3F8(Arg0Struct *arg0) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
         Camera_DisableAllZones_8004BD2C();
-        arg0->unk2 = 3;
+        self->unk2 = 3;
     }
     return 0;
 }

@@ -4,12 +4,12 @@
 
 extern Player D_800EC2A0_player;
 
-void ZakoAI_Type13_StartDive_80140284(Zako *arg0) {
-    arg0->state = 3;
-    arg0->unkA8 = 0;
-    arg0->flags.w |= 0x10000;
-    arg0->unkBC = D_800EC2A0_player.posX;
-    arg0->unkC0 = D_800EC2A0_player.posZ;
-    arg0->unkBE = D_800EC2A0_player.posY - 0xC8;
-    arg0->unk8F = 0;
+void ZakoAI_Type13_StartDive_80140284(Zako *z) {
+    z->state = 3;
+    z->unkA8 = 0;
+    z->flags.w |= 0x10000;
+    z->unkBC = D_800EC2A0_player.posX;
+    z->unkC0 = D_800EC2A0_player.posZ;
+    z->unkBE = D_800EC2A0_player.posY - 0xC8;
+    z->unk8F = 0;
 }

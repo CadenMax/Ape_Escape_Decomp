@@ -6,24 +6,24 @@
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_SinkRiseInit_80140864(SpawnEntry *arg0) {
-    RoomObj *ent;
+s32 Gimmick_SinkRiseInit_80140864(SpawnEntry *e) {
+    RoomObj *obj;
     s16 idx;
 
-    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
-    idx = ent->model;
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    idx = obj->model;
     if (idx >= 0) {
         *D_800B4E24_roomModels[idx].model |= 0x2000;
     }
-    ent->unk32 = ent->sizeX;
-    ent->unk34 = ent->sizeY;
-    ent->unk36 = ent->sizeZ;
-    if (arg0->unk8 == 0) {
-        arg0->state = 0;
-        arg0->unk6 = 0;
+    obj->unk32 = obj->sizeX;
+    obj->unk34 = obj->sizeY;
+    obj->unk36 = obj->sizeZ;
+    if (e->unk8 == 0) {
+        e->state = 0;
+        e->unk6 = 0;
     } else {
-        arg0->state = 2;
-        arg0->unk6 = 0x1000;
+        e->state = 2;
+        e->unk6 = 0x1000;
     }
     return 0;
 }

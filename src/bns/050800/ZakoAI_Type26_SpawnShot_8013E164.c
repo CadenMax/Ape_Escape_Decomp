@@ -33,25 +33,25 @@ extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 
-void ZakoAI_Type26_SpawnShot_8013E164(Actor *actor, s32 arg1, s16 arg2) {
-    Spark *sp;
+void ZakoAI_Type26_SpawnShot_8013E164(Actor *actor, s32 height, s16 dist) {
+    Spark *shot;
     s32 idx;
-    s16 a;
-    s16 b;
+    s16 sinA;
+    s16 cosA;
 
     idx = ZakoAI_Type26_FindFreeShot_8013E128();
     if (idx != -1) {
-        sp = &D_801421D0_type26Shots[idx];
-        a = func_8002FC40(actor->unkAC);
-        b = func_8002FB70(actor->unkAC);
-        sp->unk0 = actor->unk24 + ((a * arg2) >> 12);
-        sp->unk2 = actor->unk28 - arg1;
-        sp->unk4 = actor->unk2C + ((b * arg2) >> 12);
-        sp->unk6 = a / 48;
-        sp->unkA = b / 48;
-        sp->unk8 = -0x28;
-        sp->unkC++;
-        sp->unkE = actor->unkCB;
+        shot = &D_801421D0_type26Shots[idx];
+        sinA = func_8002FC40(actor->unkAC);
+        cosA = func_8002FB70(actor->unkAC);
+        shot->unk0 = actor->unk24 + ((sinA * dist) >> 12);
+        shot->unk2 = actor->unk28 - height;
+        shot->unk4 = actor->unk2C + ((cosA * dist) >> 12);
+        shot->unk6 = sinA / 48;
+        shot->unkA = cosA / 48;
+        shot->unk8 = -0x28;
+        shot->unkC++;
+        shot->unkE = actor->unkCB;
         Obj_PlaySE_80055424(actor, 0x77);
     }
 }

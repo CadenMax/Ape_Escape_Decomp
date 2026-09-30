@@ -5,13 +5,13 @@ extern void Weapon_Spawn_80059324(SVECTOR *, Zako *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
-void ZakoAI_Type25_Fire_8013E3AC(Zako *arg0) {
-    SVECTOR sp10;
+void ZakoAI_Type25_Fire_8013E3AC(Zako *z) {
+    SVECTOR pos;
 
-    sp10.vx = arg0->posX + ((arg0->dir.vx * 65) >> 10);
-    sp10.vy = arg0->posY + 0x64;
-    sp10.vz = arg0->posZ + ((arg0->dir.vz * 65) >> 10);
-    Weapon_Spawn_80059324(&sp10, arg0, 0xA, 1);
-    Obj_PlaySE_80055424(arg0, 0x64);
-    Effect_Spawn_80069918(7, &sp10);
+    pos.vx = z->posX + ((z->dir.vx * 65) >> 10);
+    pos.vy = z->posY + 0x64;
+    pos.vz = z->posZ + ((z->dir.vz * 65) >> 10);
+    Weapon_Spawn_80059324(&pos, z, 0xA, 1);
+    Obj_PlaySE_80055424(z, 0x64);
+    Effect_Spawn_80069918(7, &pos);
 }

@@ -3,9 +3,9 @@
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type13_StartAttack_8013F178(Zako *arg0) {
-    arg0->state = 2;
-    arg0->anim = 2;
-    arg0->animFrame = arg0->animTable[4];
-    Obj_PlaySE_80055424(arg0, 0x62);
+void ZakoAI_Type13_StartAttack_8013F178(Zako *z) {
+    z->state = 2;
+    z->anim = 2;
+    z->animFrame = z->animTable[4];
+    Obj_PlaySE_80055424(z, 0x62);
 }

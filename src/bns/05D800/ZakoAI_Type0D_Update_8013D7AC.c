@@ -14,59 +14,59 @@ extern void ZakoAI_Type0D_FireShot_8013D5C0(Zako *);
 extern void ZakoAI_Type0D_MoveShot_8013D4F0(Zako *);
 extern void Zako_PlayCycleSE_80054240(Zako *);
 
-void ZakoAI_Type0D_Update_8013D7AC(Zako *arg0) {
-    u16 temp;
+void ZakoAI_Type0D_Update_8013D7AC(Zako *z) {
+    u16 homeY;
     int state;
-    int frame;
+    int anim;
 
-    if (arg0->flags.bits.init == 0) {
-        arg0->shadowSize = 0x32;
-        arg0->turnSpeed = 0x5B;
-        arg0->radius = 0x3C;
-        arg0->attack = 0x201;
-        arg0->collFlags = -0x7DFE;
-        arg0->viewRadius = 0x64;
-        arg0->hitAnim = 3;
-        arg0->drops = 5;
-        arg0->countdown = 0;
-        arg0->anim = 0;
-        temp = arg0->homeY - 0xC8;
-        arg0->homeY = temp;
-        arg0->posY = (s16) temp;
-        arg0->flags.bits.rotMode = 2;
-        arg0->animFrame = ((AnimEntry *)arg0->animTable)[0].unk0;
-        arg0->flags.bits.init = 1;
+    if (z->flags.bits.init == 0) {
+        z->shadowSize = 0x32;
+        z->turnSpeed = 0x5B;
+        z->radius = 0x3C;
+        z->attack = 0x201;
+        z->collFlags = -0x7DFE;
+        z->viewRadius = 0x64;
+        z->hitAnim = 3;
+        z->drops = 5;
+        z->countdown = 0;
+        z->anim = 0;
+        homeY = z->homeY - 0xC8;
+        z->homeY = homeY;
+        z->posY = (s16) homeY;
+        z->flags.bits.rotMode = 2;
+        z->animFrame = ((AnimEntry *)z->animTable)[0].unk0;
+        z->flags.bits.init = 1;
     }
-    func_80058154(arg0, arg0->radius);
-    ZakoAI_Type0D_AimAtPlayer_8013D744(arg0);
-    state = arg0->state;
+    func_80058154(z, z->radius);
+    ZakoAI_Type0D_AimAtPlayer_8013D744(z);
+    state = z->state;
     switch (state) {
     case 1:
-        if (arg0->countdown == 0) {
-            ZakoAI_Type0D_StartAttack_8013D6F0(arg0);
+        if (z->countdown == 0) {
+            ZakoAI_Type0D_StartAttack_8013D6F0(z);
         }
-        if (arg0->animFrame >= ((AnimEntry *)arg0->animTable)[arg0->anim].unk2) {
-            if (arg0->countdown != 0) {
-                arg0->countdown = arg0->countdown - 1;
+        if (z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].unk2) {
+            if (z->countdown != 0) {
+                z->countdown = z->countdown - 1;
             }
         }
         break;
     case 2:
-        ZakoAI_Type0D_FireShot_8013D5C0(arg0);
-        frame = arg0->anim;
-        if (arg0->animFrame >= ((AnimEntry *)arg0->animTable)[frame].unk2) {
-            if (frame == state) {
-                arg0->state = 1;
-                arg0->anim = 0;
-                arg0->animFrame = ((AnimEntry *)arg0->animTable)[0].unk0;
-                arg0->countdown = 5;
+        ZakoAI_Type0D_FireShot_8013D5C0(z);
+        anim = z->anim;
+        if (z->animFrame >= ((AnimEntry *)z->animTable)[anim].unk2) {
+            if (anim == state) {
+                z->state = 1;
+                z->anim = 0;
+                z->animFrame = ((AnimEntry *)z->animTable)[0].unk0;
+                z->countdown = 5;
             } else {
-                arg0->anim = state;
-                arg0->animFrame = ((AnimEntry *)arg0->animTable)[2].unk0;
+                z->anim = state;
+                z->animFrame = ((AnimEntry *)z->animTable)[2].unk0;
             }
         }
         break;
     }
-    ZakoAI_Type0D_MoveShot_8013D4F0(arg0);
-    Zako_PlayCycleSE_80054240(arg0);
+    ZakoAI_Type0D_MoveShot_8013D4F0(z);
+    Zako_PlayCycleSE_80054240(z);
 }

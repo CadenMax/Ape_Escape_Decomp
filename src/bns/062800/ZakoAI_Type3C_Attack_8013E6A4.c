@@ -13,10 +13,10 @@ extern s32 TrickCastle_AddFx_8013D54C(s32, s32, s32, s32, s32);
 extern void ZakoAI_Type3C_CheckHit_8013E1F4(Zako *, s32);
 
 void ZakoAI_Type3C_Attack_8013E6A4(Zako *e) {
-    s32 var_s1;
+    s32 swinging;
 
     if (e->anim == 0xB) {
-        var_s1 = ZakoAI_Type3C_SwingFrame_8013E500(e, 0x14, 0x1F, 0x23, 0x14);
+        swinging = ZakoAI_Type3C_SwingFrame_8013E500(e, 0x14, 0x1F, 0x23, 0x14);
         if (e->animFrame == ((SubStruct *)e->animTable)[e->anim].unk0 + 0x23) {
             if (!(e->flags.w & 1)) {
                 Obj_PlaySE_80055424(e, 0x67);
@@ -24,10 +24,10 @@ void ZakoAI_Type3C_Attack_8013E6A4(Zako *e) {
         }
         ZakoAI_Type3C_StepSE_8013E654(e, -1, 0x1F);
     } else {
-        var_s1 = 1;
+        swinging = 1;
         ZakoAI_Type3C_SwingFrame_8013E500(e, 0, 0x24, 0x2B, 0x1A);
         ZakoAI_Type3C_StepSE_8013E654(e, 0x23, -1);
     }
     e->unkDE = TrickCastle_AddFx_8013D54C(0, e->slot, e->attach1, e->attach0, e->unkDE);
-    ZakoAI_Type3C_CheckHit_8013E1F4(e, var_s1);
+    ZakoAI_Type3C_CheckHit_8013E1F4(e, swinging);
 }

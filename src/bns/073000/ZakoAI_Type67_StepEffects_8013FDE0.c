@@ -5,19 +5,19 @@ extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 
-void ZakoAI_Type67_StepEffects_8013FDE0(Zako *arg0) {
-    s32 temp_s1;
+void ZakoAI_Type67_StepEffects_8013FDE0(Zako *z) {
+    s32 frame;
 
-    if (arg0->state != 2) {
-        temp_s1 = arg0->animFrame - arg0->animTable[arg0->anim * 2];
-        if (temp_s1 == 6) {
-            if (Player_WithinXZ_80057114(arg0->posX, arg0->posZ, 0x800) != 0) {
-                Obj_PlaySE_80055424(arg0, 0x68);
+    if (z->state != 2) {
+        frame = z->animFrame - z->animTable[z->anim * 2];
+        if (frame == 6) {
+            if (Player_WithinXZ_80057114(z->posX, z->posZ, 0x800) != 0) {
+                Obj_PlaySE_80055424(z, 0x68);
                 return;
             }
         }
-        if (temp_s1 == 0x15) {
-            Zako_SpawnEffect_80057524(arg0, 5, 0, 0, 0);
+        if (frame == 0x15) {
+            Zako_SpawnEffect_80057524(z, 5, 0, 0, 0);
         }
     }
 }

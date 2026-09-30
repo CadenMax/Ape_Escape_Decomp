@@ -16,26 +16,26 @@ extern Game D_800EC410_game;
 extern s16 D_800AFB00_slideZFlag;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_HideOnFlagInit_8014318C(Actor *arg0) {
-    Entry *p;
+s32 Gimmick_HideOnFlagInit_8014318C(Actor *self) {
+    Entry *zone;
     s32 i;
 
     if (D_800EC410_game.entrance == 0) {
         D_800AFB00_slideZFlag = 0;
     } else if (D_800AFB00_slideZFlag != 0) {
-        i = arg0->unkC;
+        i = self->unkC;
         if (i >= 0) {
             D_800B4E24_roomModels[i].areaMask = 0;
         }
-        p = D_800EC410_game.triggerZones;
-        if (p == 0) {
+        zone = D_800EC410_game.triggerZones;
+        if (zone == 0) {
             return 0;
         }
         for (i = 0; i < D_800EC410_game.triggerZoneCount; i++) {
-            if (p->unk0 == 3) {
-                p->unk0 = 0;
+            if (zone->unk0 == 3) {
+                zone->unk0 = 0;
             }
-            p++;
+            zone++;
         }
     }
     return 0;

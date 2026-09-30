@@ -6,6 +6,6 @@ typedef struct AnimEntry {
     u16 unk2;
 } AnimEntry;
 
-s32 ZakoAI_Type38_OnGround_8013E998(Zako *arg0) {
-    return ((u32)((u32)arg0->animFrame - ((AnimEntry *)arg0->animTable)[arg0->anim].unk0 - 9) < 0x17U) ^ 1;
+s32 ZakoAI_Type38_OnGround_8013E998(Zako *z) {
+    return ((u32)((u32)z->animFrame - ((AnimEntry *)z->animTable)[z->anim].unk0 - 9) < 0x17U) ^ 1;
 }

@@ -25,19 +25,19 @@ typedef struct Arg {
 
 extern void RoomModel_RotateByDir_80091CE4(s16, s16, s16);
 
-s32 Gimmick_RotateDoorInit_80140B58(Arg *arg0) {
+s32 Gimmick_RotateDoorInit_80140B58(Arg *self) {
     s32 t;
     s32 u;
-    s32 c0 = arg0->unkC >> 8;
-    s32 c1 = arg0->unkC & 0xFF;
-    s32 e0 = arg0->unkE >> 8;
-    s32 e1 = arg0->unkE & 0xFF;
-    s32 g0 = arg0->unk10 >> 8;
-    s32 g1 = arg0->unk10 & 0xFF;
+    s32 c0 = self->unkC >> 8;
+    s32 c1 = self->unkC & 0xFF;
+    s32 e0 = self->unkE >> 8;
+    s32 e1 = self->unkE & 0xFF;
+    s32 g0 = self->unk10 >> 8;
+    s32 g1 = self->unk10 & 0xFF;
     Entry *e;
 
-    if (arg0->unkA == 0) {
-        arg0->unk2 = 0;
+    if (self->unkA == 0) {
+        self->unk2 = 0;
         t = c0;
         if (t >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
@@ -68,9 +68,9 @@ s32 Gimmick_RotateDoorInit_80140B58(Arg *arg0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + u * 0x38);
             e->unk18 |= 0x8000;
         }
-        arg0->unk6 = 0;
+        self->unk6 = 0;
     } else {
-        arg0->unk2 = 2;
+        self->unk2 = 2;
         t = c0;
         if (t >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
@@ -101,8 +101,8 @@ s32 Gimmick_RotateDoorInit_80140B58(Arg *arg0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + u * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
-        arg0->unk6 = 0x400;
-        RoomModel_RotateByDir_80091CE4(arg0->unk8, arg0->unk12, 0x400);
+        self->unk6 = 0x400;
+        RoomModel_RotateByDir_80091CE4(self->unk8, self->unk12, 0x400);
     }
     return 0;
 }

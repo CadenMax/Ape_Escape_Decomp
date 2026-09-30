@@ -3,35 +3,35 @@
 #include "roomobj.h"
 
 extern Game D_800EC410_game;
-s32 Gimmick_SpinStartUpdate_80143534(SpawnEntry *arg0) {
-    RoomObj *ent;
-    s32 t;
-    s32 u;
+s32 Gimmick_SpinStartUpdate_80143534(SpawnEntry *e) {
+    RoomObj *obj;
+    s32 angle;
+    s32 spin;
 
-    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
-    switch (arg0->state) {
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    switch (e->state) {
     case 0:
         break;
     case 1:
-        arg0->state = 2;
-        arg0->unk6 = 0;
-        ent->unk1C = 2;
-        ent->unk36 = 0;
-        ent->kind |= 0x103;
-        ent->flags = (ent->flags & 0xFFF0) | 2;
-        t = ent->phase * 2;
-        ent->phase = t / 360;
+        e->state = 2;
+        e->unk6 = 0;
+        obj->unk1C = 2;
+        obj->unk36 = 0;
+        obj->kind |= 0x103;
+        obj->flags = (obj->flags & 0xFFF0) | 2;
+        angle = obj->phase * 2;
+        obj->phase = angle / 360;
         break;
     case 2:
-        arg0->unk6++;
-        if (arg0->unkA < arg0->unk6) {
-            arg0->state = 3;
-            arg0->unk6 = arg0->unkA;
+        e->unk6++;
+        if (e->unkA < e->unk6) {
+            e->state = 3;
+            e->unk6 = e->unkA;
         }
-        ent->unk2C = 360 - (arg0->unk6 * (360 - __builtin_abs(arg0->unk8))) / arg0->unkA;
-        if (arg0->unk8 < 0) {
-            u = ent->unk2C;
-            ent->unk2C = -u;
+        obj->unk2C = 360 - (e->unk6 * (360 - __builtin_abs(e->unk8))) / e->unkA;
+        if (e->unk8 < 0) {
+            spin = obj->unk2C;
+            obj->unk2C = -spin;
         }
         break;
     }

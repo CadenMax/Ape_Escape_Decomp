@@ -14,23 +14,23 @@ typedef struct Arg0 {
 extern Game D_800EC410_game;
 extern s32 TiltPanel_UpdateBox_80092404(Arg0 *, RoomObj *, s32, s32);
 
-s32 Gimmick_TiltOnceInit_80140FF4(Arg0 *arg0) {
-    RoomObj *e;
-    s32 temp6;
-    s32 temp8;
+s32 Gimmick_TiltOnceInit_80140FF4(Arg0 *g) {
+    RoomObj *obj;
+    s32 sizeX;
+    s32 sizeY;
 
-    e = D_800EC410_game.roomObjs + arg0->unk4;
-    e->baseX = e->x;
-    e->baseY = e->y;
-    e->baseZ = e->z;
-    temp6 = ((u16)e->sizeX);
-    temp8 = ((u16)e->sizeY);
-    e->unk32 = temp6;
-    e->unk34 = temp8;
-    e->unk36 = e->sizeZ;
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
-    arg0->unk16 = 0;
-    e->shape = TiltPanel_UpdateBox_80092404(arg0, e, temp6, temp8);
+    obj = D_800EC410_game.roomObjs + g->unk4;
+    obj->baseX = obj->x;
+    obj->baseY = obj->y;
+    obj->baseZ = obj->z;
+    sizeX = ((u16)obj->sizeX);
+    sizeY = ((u16)obj->sizeY);
+    obj->unk32 = sizeX;
+    obj->unk34 = sizeY;
+    obj->unk36 = obj->sizeZ;
+    g->unk2 = 0;
+    g->unk6 = 0;
+    g->unk16 = 0;
+    obj->shape = TiltPanel_UpdateBox_80092404(g, obj, sizeX, sizeY);
     return 0;
 }

@@ -9,26 +9,26 @@ extern void ZakoAI_Type13_StartReturn_8013F0EC(Zako *);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 
-void ZakoAI_Type13_Dive_8013F278(Zako *arg0) {
+void ZakoAI_Type13_Dive_8013F278(Zako *z) {
     s16 *dst;
 
-    if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
-        Obj_PlaySE_80055424(arg0, 0x5F);
-        ZakoAI_Type13_StartReturn_8013F0EC(arg0);
+    if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+        Obj_PlaySE_80055424(z, 0x5F);
+        ZakoAI_Type13_StartReturn_8013F0EC(z);
         return;
     }
-    if (arg0->flags.h[1] & 1) {
-        Zako_StepSpeedRamp_80056DE4(arg0, 0x53, 0x37, 0);
+    if (z->flags.h[1] & 1) {
+        Zako_StepSpeedRamp_80056DE4(z, 0x53, 0x37, 0);
     }
-    if (Zako_MoveToPoint_80055738(arg0, arg0->unkBC, arg0->unkBE, arg0->unkC0, (s32)((s32)((u16)arg0->unkA8 << 16) >> 19)) != 0) {
-        ZakoAI_Type13_StartReturn_8013F0EC(arg0);
+    if (Zako_MoveToPoint_80055738(z, z->unkBC, z->unkBE, z->unkC0, (s32)((s32)((u16)z->unkA8 << 16) >> 19)) != 0) {
+        ZakoAI_Type13_StartReturn_8013F0EC(z);
         return;
     }
-    dst = &arg0->dir.vx;
-    dst[0] = arg0->velX;
-    dst[1] = arg0->velY;
-    dst[2] = arg0->velZ;
-    arg0->flags.w = (arg0->flags.w & 0xFF3FFFFF) | 0x800000;
-    Obj_ApplyVelocity_80055510(arg0);
-    arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, (s16)(arg0->radius + 0x32), (s16)arg0->posX, (s16)((u16)arg0->posY - 0x1E), (s16)arg0->posZ, 1, 0x103);
+    dst = &z->dir.vx;
+    dst[0] = z->velX;
+    dst[1] = z->velY;
+    dst[2] = z->velZ;
+    z->flags.w = (z->flags.w & 0xFF3FFFFF) | 0x800000;
+    Obj_ApplyVelocity_80055510(z);
+    z->hit[0] = Zako_AddHitSphereNear_80058240(z, (s16)(z->radius + 0x32), (s16)z->posX, (s16)((u16)z->posY - 0x1E), (s16)z->posZ, 1, 0x103);
 }

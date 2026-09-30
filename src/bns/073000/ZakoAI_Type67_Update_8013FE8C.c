@@ -19,62 +19,62 @@ extern void Zako_RunFromPlayer_80056148(Zako *, s32);
 extern s32 Zako_UpdateLeap_800572EC(Zako *);
 extern void ZakoAI_Type67_StepEffects_8013FDE0(Zako *);
 
-void ZakoAI_Type67_Update_8013FE8C(Zako *arg0) {
-    u8 temp_v1;
+void ZakoAI_Type67_Update_8013FE8C(Zako *z) {
+    u8 state;
 
-    if (!((arg0->flags.w >> 3) & 1)) {
+    if (!((z->flags.w >> 3) & 1)) {
         if (ZakoAI_Type67_ParentAlive_8013FBD4() != 0) {
-            Zako_Kill_80051EB8(arg0, 0);
+            Zako_Kill_80051EB8(z, 0);
             return;
         }
-        ZakoAI_Type67_InitSize_8013FA08(arg0);
-        arg0->flags.w |= 8;
+        ZakoAI_Type67_InitSize_8013FA08(z);
+        z->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->radius);
-    if ((arg0->flags.w >> 0x14) & 1) {
-        ZakoAI_Type67_Split_8013FCE4(arg0);
-        arg0->flags.w &= 0xFFEFFFFF;
+    func_80058154(z, z->radius);
+    if ((z->flags.w >> 0x14) & 1) {
+        ZakoAI_Type67_Split_8013FCE4(z);
+        z->flags.w &= 0xFFEFFFFF;
     }
-    ZakoAI_Type67_UpdateViewRadius_8013FD80(arg0);
-    temp_v1 = arg0->state;
-    switch (temp_v1) {
+    ZakoAI_Type67_UpdateViewRadius_8013FD80(z);
+    state = z->state;
+    switch (state) {
     case 1:
-        if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->searchRadius) == 0) {
-            Zako_ChasePlayer_80055C20(arg0, 0xE);
+        if (Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->searchRadius) == 0) {
+            Zako_ChasePlayer_80055C20(z, 0xE);
         } else {
-            Zako_Wander_80055DE0(arg0, 0xE, 0);
+            Zako_Wander_80055DE0(z, 0xE, 0);
         }
-        Zako_WalkSnap_80055480(arg0);
-        if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
-            if (arg0->type == 0x69) {
-                ZakoAI_Type67_Die_8013FD44(arg0);
+        Zako_WalkSnap_80055480(z);
+        if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+            if (z->type == 0x69) {
+                ZakoAI_Type67_Die_8013FD44(z);
             } else {
-                arg0->state = 3;
-                Obj_Countdown_800558AC(arg0, 0x3C);
+                z->state = 3;
+                Obj_Countdown_800558AC(z, 0x3C);
             }
         } else {
-            arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, (s16) (arg0->radius + 0x32), (s16) arg0->posX,
-                                        (s16) (arg0->posY - ((s16) arg0->viewRadius >> 1)),
-                                        (s16) arg0->posZ, arg0->attack, arg0->collFlags);
+            z->hit[0] = Zako_AddHitSphereNear_80058240(z, (s16) (z->radius + 0x32), (s16) z->posX,
+                                        (s16) (z->posY - ((s16) z->viewRadius >> 1)),
+                                        (s16) z->posZ, z->attack, z->collFlags);
         }
         break;
     case 3:
-        Zako_RunFromPlayer_80056148(arg0, 0xE);
-        Zako_WalkSnap_80055480(arg0);
-        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            arg0->state = 1;
+        Zako_RunFromPlayer_80056148(z, 0xE);
+        Zako_WalkSnap_80055480(z);
+        if (Obj_Countdown_800558AC(z, -1) == 0) {
+            z->state = 1;
         }
         break;
     case 2:
-        if (Zako_UpdateLeap_800572EC(arg0) != 0) {
-            arg0->velZ = 0;
-            arg0->velY = 0;
-            arg0->velX = 0;
-            arg0->state = 1;
-            arg0->anim = 0;
-            arg0->animFrame = *arg0->animTable;
+        if (Zako_UpdateLeap_800572EC(z) != 0) {
+            z->velZ = 0;
+            z->velY = 0;
+            z->velX = 0;
+            z->state = 1;
+            z->anim = 0;
+            z->animFrame = *z->animTable;
         }
         break;
     }
-    ZakoAI_Type67_StepEffects_8013FDE0(arg0);
+    ZakoAI_Type67_StepEffects_8013FDE0(z);
 }

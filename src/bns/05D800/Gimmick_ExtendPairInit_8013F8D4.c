@@ -14,12 +14,12 @@ typedef struct Unk8013F8D4 {
     /* 0x14 */ s16 unk14;
 } Unk8013F8D4;
 
-s32 Gimmick_ExtendPairInit_8013F8D4(Unk8013F8D4 *arg0) {
-    arg0->unkE = 0x100;
-    arg0->unk10 = 0x100;
-    arg0->unk14 = 1;
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
-    arg0->unk12 = 0;
+s32 Gimmick_ExtendPairInit_8013F8D4(Unk8013F8D4 *self) {
+    self->unkE = 0x100;
+    self->unk10 = 0x100;
+    self->unk14 = 1;
+    self->unk2 = 0;
+    self->unk6 = 0;
+    self->unk12 = 0;
     return 0;
 }

@@ -16,38 +16,38 @@ extern Game D_800EC410_game;
 extern s16 D_800AFB00_slideZFlag;
 
 // D_800AFB00_slideZFlag (cleared by Gimmicks_ClearSavedStates) carries this across rooms: Gimmick_HideOnFlagInit (room 0x2D) and Gimmick_SpinOnFlagInit (room 0x2E) read it.
-s32 Gimmick_SlideZUpdate_80143068(Anim *arg0) {
-    RoomObj *ent;
-    SpawnEntry *sub;
-    s32 max;
-    s16 t;
-    s32 v;
-    s32 st;
+s32 Gimmick_SlideZUpdate_80143068(Anim *self) {
+    RoomObj *obj;
+    SpawnEntry *trigger;
+    s32 duration;
+    s16 timer;
+    s32 state;
+    s32 phase;
 
-    ent = &D_800EC410_game.roomObjs[arg0->unk4];
-    st = arg0->unk2;
-    if (st != 1) {
-        if (st < 2) {
-            if (st == 0) {
-                sub = &D_800EC410_game.spawnEntries[arg0->unk8];
-                v = sub->state;
-                if (v == 1) {
-                    arg0->unk2 = v;
-                    arg0->unk6 = 0;
-                    D_800AFB00_slideZFlag = v;
+    obj = &D_800EC410_game.roomObjs[self->unk4];
+    phase = self->unk2;
+    if (phase != 1) {
+        if (phase < 2) {
+            if (phase == 0) {
+                trigger = &D_800EC410_game.spawnEntries[self->unk8];
+                state = trigger->state;
+                if (state == 1) {
+                    self->unk2 = state;
+                    self->unk6 = 0;
+                    D_800AFB00_slideZFlag = state;
                 }
             }
         }
     } else {
-        max = arg0->unkA;
-        arg0->unk6 = arg0->unk6 + 1;
-        t = arg0->unk6;
-        if (max < t) {
-            arg0->unk2 = 2;
-            arg0->unk6 = 0;
-            ent->z = ent->baseZ + arg0->unkC;
+        duration = self->unkA;
+        self->unk6 = self->unk6 + 1;
+        timer = self->unk6;
+        if (duration < timer) {
+            self->unk2 = 2;
+            self->unk6 = 0;
+            obj->z = obj->baseZ + self->unkC;
         } else {
-            ent->z = ent->baseZ + (t * arg0->unkC) / max;
+            obj->z = obj->baseZ + (timer * self->unkC) / duration;
         }
     }
     return 0;

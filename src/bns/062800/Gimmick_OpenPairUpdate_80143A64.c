@@ -30,19 +30,19 @@ typedef struct Bank {
 extern u8 D_800EC410_game[];
 extern void EventCam_Start_8004D3BC(s32);
 
-s32 Gimmick_OpenPairUpdate_80143A64(Arg *arg0) {
+s32 Gimmick_OpenPairUpdate_80143A64(Arg *self) {
     u8 *base = D_800EC410_game;
     u32 off = 0x8000;
     Bank *g = (Bank *)(base + off);
     Entry *e;
 
-    if (arg0->unk2 == 1) {
-        arg0->unk2 = 2;
-        e = &g->unk228[arg0->unk8];
+    if (self->unk2 == 1) {
+        self->unk2 = 2;
+        e = &g->unk228[self->unk8];
         if (e->unk2 == 4) {
             e->unk2 = 5;
         }
-        e = &g->unk228[arg0->unkA];
+        e = &g->unk228[self->unkA];
         if (e->unk2 == 4) {
             e->unk2 = 5;
         }

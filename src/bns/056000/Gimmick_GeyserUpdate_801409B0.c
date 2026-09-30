@@ -41,8 +41,8 @@ extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
 s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
-    SVECTOR sp10;
-    SVECTOR sp18;
+    SVECTOR pos;
+    SVECTOR dir;
     s32 i;
     s32 dx;
     s32 dz;
@@ -64,10 +64,10 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
             ent->state = 2;
             ent->unk12 = Sound_PlayLooped_800879B8(1, 0xB2);
         }
-        sp10.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-        sp10.vy = ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20);
-        sp10.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-        Effect_Spawn_80069918(5, &sp10);
+        pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+        pos.vy = ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20);
+        pos.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+        Effect_Spawn_80069918(5, &pos);
         break;
     case 2:
         ent->timer++;
@@ -77,23 +77,23 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
         }
         Sound_SetSEPosVolume_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);
         for (i = 0; i < ent->timer; i++) {
-            sp10.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-            sp10.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
-            sp10.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-            Effect_Spawn_80069918(5, &sp10);
+            pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+            pos.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
+            pos.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+            Effect_Spawn_80069918(5, &pos);
         }
         dx = D_800EC2A0_player.posX - ent->x;
         dz = D_800EC2A0_player.posZ - ent->z;
         if (func_800303E0(dx * dx + dz * dz) < 0xC0) {
             y = ent->y;
             if (D_800EC2A0_player.posY < y + 0x40 && (y - (ent->timer << 7)) < D_800EC2A0_player.posY) {
-                sp18.vx = D_800EC2A0_player.posX - ent->x;
-                sp18.vy = D_800EC2A0_player.posY - ent->y;
-                sp18.vz = D_800EC2A0_player.posZ - ent->z;
-                func_80030200(&sp18, &sp18);
+                dir.vx = D_800EC2A0_player.posX - ent->x;
+                dir.vy = D_800EC2A0_player.posY - ent->y;
+                dir.vz = D_800EC2A0_player.posZ - ent->z;
+                func_80030200(&dir, &dir);
                 obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
-                    obj->unk18 = sp18;
+                    obj->unk18 = dir;
                     obj->unk00 = ent->x;
                     obj->unk04 = ent->y;
                     obj->unk08 = ent->z;
@@ -116,23 +116,23 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
         }
         Sound_SetSEPosVolume_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);
         for (i = 0; i < ent->timer; i++) {
-            sp10.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-            sp10.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
-            sp10.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-            Effect_Spawn_80069918(5, &sp10);
+            pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+            pos.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
+            pos.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+            Effect_Spawn_80069918(5, &pos);
         }
         dx = D_800EC2A0_player.posX - ent->x;
         dz = D_800EC2A0_player.posZ - ent->z;
         if (func_800303E0(dx * dx + dz * dz) < 0xC0) {
             y = ent->y;
             if (D_800EC2A0_player.posY < y + 0x40 && (y - (ent->timer << 7)) < D_800EC2A0_player.posY) {
-                sp18.vx = D_800EC2A0_player.posX - ent->x;
-                sp18.vy = D_800EC2A0_player.posY - ent->y;
-                sp18.vz = D_800EC2A0_player.posZ - ent->z;
-                func_80030200(&sp18, &sp18);
+                dir.vx = D_800EC2A0_player.posX - ent->x;
+                dir.vy = D_800EC2A0_player.posY - ent->y;
+                dir.vz = D_800EC2A0_player.posZ - ent->z;
+                func_80030200(&dir, &dir);
                 obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
-                    obj->unk18 = sp18;
+                    obj->unk18 = dir;
                     obj->unk00 = ent->x;
                     obj->unk04 = D_800EC2A0_player.posY;
                     obj->unk08 = ent->z;

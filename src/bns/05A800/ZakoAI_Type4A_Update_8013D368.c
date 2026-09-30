@@ -29,95 +29,95 @@ extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s16, s32, s32, s32, s32, s32);
 
-void ZakoAI_Type4A_Update_8013D368(Zako *arg0) {
-    if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->shadowSize = 0x32;
-        arg0->turnSpeed = 0x5B;
-        arg0->radius = 0x78;
-        arg0->viewRadius = 0x118;
-        arg0->hitAnim = 2;
-        arg0->life = 0xC;
-        arg0->drops = 0xA;
-        arg0->unkA8 = 0;
-        arg0->size = 0;
-        arg0->attack = 1;
-        arg0->collFlags = -0x7DFD;
-        arg0->state = 1;
-        arg0->anim = 0;
-        arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
-        Zako_DisableCollision_80051E54(arg0);
-        Zako_WarpToPathPoint_80058658(arg0, 0);
-        Zako_FacePathPoint_8005868C(arg0, 1);
-        arg0->pathIdx = 1;
-        arg0->flags.w &= ~0x40;
-        arg0->unk8F = 0;
-        arg0->flags.w |= 8;
+void ZakoAI_Type4A_Update_8013D368(Zako *z) {
+    if (((z->flags.w >> 3) & 1) == 0) {
+        z->shadowSize = 0x32;
+        z->turnSpeed = 0x5B;
+        z->radius = 0x78;
+        z->viewRadius = 0x118;
+        z->hitAnim = 2;
+        z->life = 0xC;
+        z->drops = 0xA;
+        z->unkA8 = 0;
+        z->size = 0;
+        z->attack = 1;
+        z->collFlags = -0x7DFD;
+        z->state = 1;
+        z->anim = 0;
+        z->animFrame = ((Entry *)z->animTable)[0].unk0;
+        Zako_DisableCollision_80051E54(z);
+        Zako_WarpToPathPoint_80058658(z, 0);
+        Zako_FacePathPoint_8005868C(z, 1);
+        z->pathIdx = 1;
+        z->flags.w &= ~0x40;
+        z->unk8F = 0;
+        z->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->radius);
-    switch (arg0->state) {
+    func_80058154(z, z->radius);
+    switch (z->state) {
     case 1:
-        if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->searchRadius) != 0) {
-            arg0->state = 2;
-            arg0->size = 6;
-            arg0->unk8F = 0;
-            Zako_EnableCollision_80051DEC(arg0);
+        if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
+            z->state = 2;
+            z->size = 6;
+            z->unk8F = 0;
+            Zako_EnableCollision_80051DEC(z);
         }
         break;
     case 2:
-        if (Zako_FollowPath_800585F0(arg0, 0x28, 0, 0) != 0) {
-            arg0->turnLeft = 0;
-            ZakoAI_Type4A_AimHeading_8013D2B0(arg0);
-            arg0->state = 3;
+        if (Zako_FollowPath_800585F0(z, 0x28, 0, 0) != 0) {
+            z->turnLeft = 0;
+            ZakoAI_Type4A_AimHeading_8013D2B0(z);
+            z->state = 3;
         } else {
-            Zako_WalkSnap_80055480(arg0);
+            Zako_WalkSnap_80055480(z);
         }
         break;
     case 3:
-        if (arg0->animFrame == ((Entry *)arg0->animTable)[arg0->anim].unk0) {
-            Obj_PlaySE_80055424(arg0, D_8013F7F4_type4AChargeSe[((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1]);
+        if (z->animFrame == ((Entry *)z->animTable)[z->anim].unk0) {
+            Obj_PlaySE_80055424(z, D_8013F7F4_type4AChargeSe[((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1]);
         }
-        Zako_SetForwardVel_80056220(arg0, 0x28);
-        Zako_WalkSnap_80055480(arg0);
-        if (Obj_Countdown_800558AC(arg0, -1) == 0 && Zako_IsOutsideArea_80055390(arg0, -0x1F4) != 0) {
-            arg0->state = 4;
-            arg0->anim = 1;
-            arg0->animFrame = ((Entry *)arg0->animTable)[1].unk0;
-            Obj_PlaySE_80055424(arg0, 0x98);
-            arg0->unkA8 = 0x140;
+        Zako_SetForwardVel_80056220(z, 0x28);
+        Zako_WalkSnap_80055480(z);
+        if (Obj_Countdown_800558AC(z, -1) == 0 && Zako_IsOutsideArea_80055390(z, -0x1F4) != 0) {
+            z->state = 4;
+            z->anim = 1;
+            z->animFrame = ((Entry *)z->animTable)[1].unk0;
+            Obj_PlaySE_80055424(z, 0x98);
+            z->unkA8 = 0x140;
         }
         break;
     case 4:
-        if (arg0->unkA8 != 0) {
-            arg0->unkA8 -= 10;
-            if (arg0->unkA8 < 0) {
-                arg0->unkA8 = 0;
+        if (z->unkA8 != 0) {
+            z->unkA8 -= 10;
+            if (z->unkA8 < 0) {
+                z->unkA8 = 0;
             }
-            Zako_SetForwardVel_80056220(arg0, arg0->unkA8 >> 3);
-            Zako_WalkOnGround_80056364(arg0, 0x64);
+            Zako_SetForwardVel_80056220(z, z->unkA8 >> 3);
+            Zako_WalkOnGround_80056364(z, 0x64);
         }
-        if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
-            arg0->state = 3;
-            arg0->anim = 0;
-            arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
-            ZakoAI_Type4A_AimHeading_8013D2B0(arg0);
-            arg0->dir.vx = func_8002FC40(arg0->heading);
-            arg0->dir.vz = func_8002FB70(arg0->heading);
-            Obj_Countdown_800558AC(arg0, 0x1E);
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+            z->state = 3;
+            z->anim = 0;
+            z->animFrame = ((Entry *)z->animTable)[0].unk0;
+            ZakoAI_Type4A_AimHeading_8013D2B0(z);
+            z->dir.vx = func_8002FC40(z->heading);
+            z->dir.vz = func_8002FB70(z->heading);
+            Obj_Countdown_800558AC(z, 0x1E);
         }
         break;
     }
-    if (arg0->state != 1) {
-        Zako_SpawnEffect_80057524(arg0, 5, -((arg0->dir.vx * 25) >> 9), 0, -((arg0->dir.vz * 25) >> 9));
-        if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
-            Zako_DisableCollision_80051E54(arg0);
-            arg0->unk8F = 0x3C;
+    if (z->state != 1) {
+        Zako_SpawnEffect_80057524(z, 5, -((z->dir.vx * 25) >> 9), 0, -((z->dir.vz * 25) >> 9));
+        if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+            Zako_DisableCollision_80051E54(z);
+            z->unk8F = 0x3C;
         }
-        if (arg0->unk8F != 0) {
-            if (--arg0->unk8F == 0) {
-                Zako_EnableCollision_80051DEC(arg0);
+        if (z->unk8F != 0) {
+            if (--z->unk8F == 0) {
+                Zako_EnableCollision_80051DEC(z);
             }
-        } else if (((arg0->flags.w >> 2) & 1) == 0) {
-            arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, arg0->radius + 0x32, arg0->rootTrans[0], arg0->rootTrans[1], arg0->rootTrans[2], arg0->attack, arg0->collFlags);
+        } else if (((z->flags.w >> 2) & 1) == 0) {
+            z->hit[0] = Zako_AddHitSphereNear_80058240(z, z->radius + 0x32, z->rootTrans[0], z->rootTrans[1], z->rootTrans[2], z->attack, z->collFlags);
         }
     }
 }

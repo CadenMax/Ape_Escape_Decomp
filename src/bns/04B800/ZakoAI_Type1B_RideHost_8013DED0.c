@@ -9,8 +9,8 @@ typedef struct {
 
 extern Vec3s32 D_80140B80_type07BackCollider;
 
-void ZakoAI_Type1B_RideHost_8013DED0(Zako *arg0) {
-    arg0->posX = D_80140B80_type07BackCollider.x;
-    arg0->posY = D_80140B80_type07BackCollider.y - 0x32;
-    arg0->posZ = D_80140B80_type07BackCollider.z;
+void ZakoAI_Type1B_RideHost_8013DED0(Zako *z) {
+    z->posX = D_80140B80_type07BackCollider.x;
+    z->posY = D_80140B80_type07BackCollider.y - 0x32;
+    z->posZ = D_80140B80_type07BackCollider.z;
 }

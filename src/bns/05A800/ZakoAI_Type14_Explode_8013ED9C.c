@@ -10,15 +10,15 @@ typedef struct Vec3u {
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_AddHitSphereNear_80058240(Zako *, s16, s16, s16, s32, s32, s32);
 
-s32 ZakoAI_Type14_Explode_8013ED9C(Zako *actor, s32 arg1, s32 arg2) {
-    Vec3u v;
+s32 ZakoAI_Type14_Explode_8013ED9C(Zako *actor, s32 frames, s32 frame) {
+    Vec3u pos;
 
-    if (arg2 == 2) {
+    if (frame == 2) {
         Obj_PlaySE_80055424(actor, 0x79);
     }
-    v.x = actor->rootTrans[0];
-    v.y = actor->rootTrans[1];
-    v.z = actor->rootTrans[2];
-    Zako_AddHitSphereNear_80058240(actor, (s16) (arg2 * 280 / arg1), (s16) v.x, (s16) v.y, (s16) v.z, actor->attack, actor->collFlags);
-    return arg2 == arg1;
+    pos.x = actor->rootTrans[0];
+    pos.y = actor->rootTrans[1];
+    pos.z = actor->rootTrans[2];
+    Zako_AddHitSphereNear_80058240(actor, (s16) (frame * 280 / frames), (s16) pos.x, (s16) pos.y, (s16) pos.z, actor->attack, actor->collFlags);
+    return frame == frames;
 }

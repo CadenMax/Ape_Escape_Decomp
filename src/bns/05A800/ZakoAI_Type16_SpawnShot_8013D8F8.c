@@ -16,17 +16,17 @@ typedef struct {
 extern Entry *D_8013F8B4_type16Shots;
 extern s32 ZakoAI_Type16_FindFreeShot_8013D8A4(void);
 
-s32 ZakoAI_Type16_SpawnShot_8013D8F8(s32 arg0, Bytes8 *arg1, Bytes8 *arg2) {
+s32 ZakoAI_Type16_SpawnShot_8013D8F8(s32 slot, Bytes8 *pos, Bytes8 *vel) {
     s32 idx;
-    s8 val;
+    s8 owner;
 
-    val = (s8)arg0;
+    owner = (s8)slot;
     idx = ZakoAI_Type16_FindFreeShot_8013D8A4();
     if (idx != -1) {
         D_8013F8B4_type16Shots[idx].unk10 = 0x14;
-        D_8013F8B4_type16Shots[idx].unk0 = *arg1;
-        D_8013F8B4_type16Shots[idx].unk8 = *arg2;
-        D_8013F8B4_type16Shots[idx].unk12 = val;
+        D_8013F8B4_type16Shots[idx].unk0 = *pos;
+        D_8013F8B4_type16Shots[idx].unk8 = *vel;
+        D_8013F8B4_type16Shots[idx].unk12 = owner;
         return idx;
     }
     return -1;

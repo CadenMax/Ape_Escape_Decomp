@@ -23,32 +23,32 @@ typedef struct Cmd {
 extern RoomModel *D_800B4E24_roomModels;
 extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 
-s32 TrickCastle_CountGrowApply_80143E94(Obj *arg0, Cmd *arg1) {
-    SVECTOR sp10;
-    s32 temp;
+s32 TrickCastle_CountGrowApply_80143E94(Obj *obj, Cmd *cmd) {
+    SVECTOR scale;
+    s32 size;
     s16 mode;
-    s16 idx;
+    s16 model;
 
-    mode = arg1->unk8;
+    mode = cmd->unk8;
     if (mode == 0) {
-        temp = (arg0->unk32 * arg1->unk6) / 4096;
-        arg0->unk6 = temp;
-        sp10.vx = arg1->unk6;
-        sp10.vy = sp10.vz = 0x1000;
+        size = (obj->unk32 * cmd->unk6) / 4096;
+        obj->unk6 = size;
+        scale.vx = cmd->unk6;
+        scale.vy = scale.vz = 0x1000;
     } else if (mode == 1) {
-        sp10.vx = sp10.vy = 0x1000;
-        sp10.vz = arg1->unk6;
-        temp = (arg0->unk36 * arg1->unk6) / 4096;
-        arg0->unkA = temp;
+        scale.vx = scale.vy = 0x1000;
+        scale.vz = cmd->unk6;
+        size = (obj->unk36 * cmd->unk6) / 4096;
+        obj->unkA = size;
     } else {
-        sp10.vx = sp10.vz = 0x1000;
-        sp10.vy = arg1->unk6;
-        temp = (arg0->unk34 * arg1->unk6) / 4096;
-        arg0->unk8 = temp;
+        scale.vx = scale.vz = 0x1000;
+        scale.vy = cmd->unk6;
+        size = (obj->unk34 * cmd->unk6) / 4096;
+        obj->unk8 = size;
     }
-    idx = arg0->unkE;
-    if (idx >= 0) {
-        Matrix_FromScale_800147F0(&sp10, (MATRIX *)D_800B4E24_roomModels[idx].mtx);
+    model = obj->unkE;
+    if (model >= 0) {
+        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[model].mtx);
     }
     return 0;
 }

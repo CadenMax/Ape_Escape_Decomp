@@ -6,10 +6,10 @@ typedef struct SubStruct {
     u16 unk2;
 } SubStruct;
 
-void ZakoAI_Type3C_StartAttack_8013E4C4(Zako *arg0, u8 arg1) {
-    arg0->anim = arg1;
-    arg0->state = 4;
-    arg0->animFrame = ((SubStruct *)arg0->animTable)[arg0->anim].unk0;
-    arg0->flags.w = arg0->flags.w & ~1;
-    arg0->unk8F = 0;
+void ZakoAI_Type3C_StartAttack_8013E4C4(Zako *z, u8 anim) {
+    z->anim = anim;
+    z->state = 4;
+    z->animFrame = ((SubStruct *)z->animTable)[z->anim].unk0;
+    z->flags.w = z->flags.w & ~1;
+    z->unk8F = 0;
 }

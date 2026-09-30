@@ -15,9 +15,9 @@ typedef struct Unk8013EDB8 {
     s16 unk16;
 } Unk8013EDB8;
 
-s32 Gimmick_ShuttleInit_8013EDB8(Unk8013EDB8 *arg0) {
-    arg0->unk16 = -1;
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
+s32 Gimmick_ShuttleInit_8013EDB8(Unk8013EDB8 *self) {
+    self->unk16 = -1;
+    self->unk2 = 0;
+    self->unk6 = 0;
     return 0;
 }

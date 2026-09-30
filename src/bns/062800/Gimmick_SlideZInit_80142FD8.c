@@ -14,19 +14,19 @@ typedef struct UnkArg {
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_SlideZInit_80142FD8(UnkArg *arg0) {
-    RoomObj *temp;
-    SpawnEntry *temp2;
+s32 Gimmick_SlideZInit_80142FD8(UnkArg *self) {
+    RoomObj *obj;
+    SpawnEntry *trigger;
 
-    temp = D_800EC410_game.roomObjs + arg0->unk4;
-    temp2 = D_800EC410_game.spawnEntries + arg0->unk8;
-    if (temp2->state == 1) {
-        arg0->unk2 = 2;
-        temp->z = temp->z + arg0->unkC;
+    obj = D_800EC410_game.roomObjs + self->unk4;
+    trigger = D_800EC410_game.spawnEntries + self->unk8;
+    if (trigger->state == 1) {
+        self->unk2 = 2;
+        obj->z = obj->z + self->unkC;
     } else {
-        arg0->unk2 = 0;
-        arg0->unk6 = 0;
-        temp->baseZ = temp->z;
+        self->unk2 = 0;
+        self->unk6 = 0;
+        obj->baseZ = obj->z;
     }
     return 0;
 }

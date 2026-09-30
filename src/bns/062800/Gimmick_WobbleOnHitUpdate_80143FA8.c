@@ -23,53 +23,53 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 func_8002FB70(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 
-s32 Gimmick_WobbleOnHitUpdate_80143FA8(Actor *arg0) {
+s32 Gimmick_WobbleOnHitUpdate_80143FA8(Actor *self) {
     MATRIX mtx;
     SVECTOR rot;
-    RoomObj *ent;
-    s32 var_s2;
+    RoomObj *obj;
+    s32 angle;
     s32 val;
 
-    var_s2 = 0;
-    ent = &D_800EC410_game.roomObjs[arg0->idx];
+    angle = 0;
+    obj = &D_800EC410_game.roomObjs[self->idx];
 
-    switch (arg0->state) {
+    switch (self->state) {
     case 0:
-        if (ent->contact >= 0) {
-            arg0->state = 1;
-            arg0->timer = arg0->unkA;
+        if (obj->contact >= 0) {
+            self->state = 1;
+            self->timer = self->unkA;
             Camera_Shake_80048A20(0);
             Zako_TriggerGenerator_80052D0C(1);
-            Sound_PlaySEAt_80087AF8(0xAF, ent);
+            Sound_PlaySEAt_80087AF8(0xAF, obj);
         }
         break;
     case 1:
-        arg0->timer = arg0->timer - 1;
-        if (arg0->timer < 0) {
-            arg0->state = 0;
-            arg0->timer = 0;
+        self->timer = self->timer - 1;
+        if (self->timer < 0) {
+            self->state = 0;
+            self->timer = 0;
         }
-        if (arg0->timer * 2 == arg0->unkA) {
-            Sound_PlaySEAt_80087AF8(0xAF, ent);
+        if (self->timer * 2 == self->unkA) {
+            Sound_PlaySEAt_80087AF8(0xAF, obj);
         }
-        val = (-(arg0->timer << 9) / arg0->unkA) * func_8002FB70((arg0->timer << 13) / arg0->unkA);
-        var_s2 = val / 0x1000;
+        val = (-(self->timer << 9) / self->unkA) * func_8002FB70((self->timer << 13) / self->unkA);
+        angle = val / 0x1000;
         break;
     }
 
-    if (arg0->unkA >= 0) {
+    if (self->unkA >= 0) {
         rot.vy = 0;
         rot.vz = 0;
-        rot.vx = var_s2;
+        rot.vx = angle;
         func_8002FCE0(&rot, &mtx);
-        *(MATRIX *)D_800B4E24_roomModels[arg0->unkA].mtx = mtx;
+        *(MATRIX *)D_800B4E24_roomModels[self->unkA].mtx = mtx;
     }
-    if (arg0->unkC >= 0) {
+    if (self->unkC >= 0) {
         rot.vy = 0;
         rot.vz = 0;
-        rot.vx = -var_s2;
+        rot.vx = -angle;
         func_8002FCE0(&rot, &mtx);
-        *(MATRIX *)D_800B4E24_roomModels[arg0->unkC].mtx = mtx;
+        *(MATRIX *)D_800B4E24_roomModels[self->unkC].mtx = mtx;
     }
     return 0;
 }

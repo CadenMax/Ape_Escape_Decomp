@@ -20,31 +20,31 @@ typedef struct Actor {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_RiseInit_80142088(Actor *arg0) {
-    RoomObj *e;
-    int temp;
+s32 Gimmick_RiseInit_80142088(Actor *self) {
+    RoomObj *obj;
+    int mode;
     int idx;
 
-    e = D_800EC410_game.roomObjs + arg0->unk4;
-    e->baseX = e->x;
-    e->baseY = e->y;
-    e->baseZ = e->z;
-    temp = arg0->unk14;
-    if (temp == 4) {
-        arg0->unk2 = temp;
-        arg0->unk6 = 0;
-        arg0->unkA = 0;
-        idx = e->model;
+    obj = D_800EC410_game.roomObjs + self->unk4;
+    obj->baseX = obj->x;
+    obj->baseY = obj->y;
+    obj->baseZ = obj->z;
+    mode = self->unk14;
+    if (mode == 4) {
+        self->unk2 = mode;
+        self->unk6 = 0;
+        self->unkA = 0;
+        idx = obj->model;
         if (idx >= 0) {
             *D_800B4E24_roomModels[idx].model |= 0x2000;
         }
     } else {
-        arg0->unk2 = 1;
-        idx = e->model;
+        self->unk2 = 1;
+        idx = obj->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
-        e->flags |= 0x8000;
+        obj->flags |= 0x8000;
     }
     return 0;
 }

@@ -27,73 +27,73 @@ extern void ZakoAI_Type38_Flee_8013D430(Zako *);
 extern void ZakoAI_Type38_LandFX_8013D144(Zako *);
 extern void ZakoAI_Type38_CheckHit_8013D4B4(Zako *);
 
-void ZakoAI_Type38_Update_8013D51C(Zako *arg0) {
-    if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->turnSpeed = 0x5B;
-        arg0->shadowSize = 0x64;
-        arg0->radius = 0x64;
-        arg0->collFlags = -0x4000;
-        arg0->life = 0xC;
-        arg0->weight = 7;
-        arg0->size = 6;
-        arg0->drops = 1;
-        arg0->unkDD = 1;
-        arg0->anim = 0;
-        arg0->unkA8 = 0;
-        arg0->flags.w &= ~0x1000;
-        arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
-        Obj_Countdown_800558AC(arg0, RND() >> 9);
-        arg0->flags.w |= 8;
+void ZakoAI_Type38_Update_8013D51C(Zako *z) {
+    if (((z->flags.w >> 3) & 1) == 0) {
+        z->turnSpeed = 0x5B;
+        z->shadowSize = 0x64;
+        z->radius = 0x64;
+        z->collFlags = -0x4000;
+        z->life = 0xC;
+        z->weight = 7;
+        z->size = 6;
+        z->drops = 1;
+        z->unkDD = 1;
+        z->anim = 0;
+        z->unkA8 = 0;
+        z->flags.w &= ~0x1000;
+        z->animFrame = ((Entry *)z->animTable)[0].unk0;
+        Obj_Countdown_800558AC(z, RND() >> 9);
+        z->flags.w |= 8;
     }
-    ZakoAI_Type38_SetViewRadius_8013D474(arg0);
-    func_80058154(arg0, arg0->radius);
-    if ((arg0->flags.w >> 20) & 1) {
-        arg0->flags.w &= ~0x100000;
-        arg0->state = 3;
+    ZakoAI_Type38_SetViewRadius_8013D474(z);
+    func_80058154(z, z->radius);
+    if ((z->flags.w >> 20) & 1) {
+        z->flags.w &= ~0x100000;
+        z->state = 3;
     }
-    switch (arg0->state) {
+    switch (z->state) {
     case 1:
-        if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->searchRadius) != 0) {
-            arg0->state = 2;
-            arg0->anim = 2;
-            arg0->animFrame = ((Entry *)arg0->animTable)[2].unk0;
+        if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
+            z->state = 2;
+            z->anim = 2;
+            z->animFrame = ((Entry *)z->animTable)[2].unk0;
         }
-        if (Obj_Countdown_800558AC(arg0, -1) == 0 && arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
-            if (arg0->anim == 0) {
-                arg0->anim = 1;
-                arg0->animFrame = ((Entry *)arg0->animTable)[1].unk0;
+        if (Obj_Countdown_800558AC(z, -1) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+            if (z->anim == 0) {
+                z->anim = 1;
+                z->animFrame = ((Entry *)z->animTable)[1].unk0;
             } else {
-                arg0->anim = 0;
-                arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
-                Obj_Countdown_800558AC(arg0, (RND() >> 9) + 10);
+                z->anim = 0;
+                z->animFrame = ((Entry *)z->animTable)[0].unk0;
+                Obj_Countdown_800558AC(z, (RND() >> 9) + 10);
             }
         }
         break;
     case 2:
-        if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
-            arg0->state = 3;
-            arg0->anim = 3;
-            arg0->animFrame = ((Entry *)arg0->animTable)[3].unk0;
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+            z->state = 3;
+            z->anim = 3;
+            z->animFrame = ((Entry *)z->animTable)[3].unk0;
         }
         break;
     case 3:
-        ZakoAI_Type38_Hop_8013D2D0(arg0);
+        ZakoAI_Type38_Hop_8013D2D0(z);
         break;
     case 4:
-        ZakoAI_Type38_Flee_8013D430(arg0);
-        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            arg0->state = 3;
+        ZakoAI_Type38_Flee_8013D430(z);
+        if (Obj_Countdown_800558AC(z, -1) == 0) {
+            z->state = 3;
         }
         break;
     case 5:
-        if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
-            arg0->state = 1;
-            arg0->anim = 0;
-            arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
-            Obj_Countdown_800558AC(arg0, RND() >> 9);
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+            z->state = 1;
+            z->anim = 0;
+            z->animFrame = ((Entry *)z->animTable)[0].unk0;
+            Obj_Countdown_800558AC(z, RND() >> 9);
         }
         break;
     }
-    ZakoAI_Type38_LandFX_8013D144(arg0);
-    ZakoAI_Type38_CheckHit_8013D4B4(arg0);
+    ZakoAI_Type38_LandFX_8013D144(z);
+    ZakoAI_Type38_CheckHit_8013D4B4(z);
 }

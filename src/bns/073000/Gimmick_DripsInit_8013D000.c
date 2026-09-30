@@ -54,7 +54,7 @@ extern SndSlot D_801414F0_drips[];
 
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
-s32 Gimmick_DripsInit_8013D000(Actor *arg0) {
+s32 Gimmick_DripsInit_8013D000(Actor *actor) {
     SndHeader *hdr;
     SndEntry *ent;
     s32 i;

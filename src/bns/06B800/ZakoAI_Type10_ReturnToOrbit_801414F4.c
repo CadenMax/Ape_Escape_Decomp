@@ -8,16 +8,16 @@ extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void Zako_ReturnToHomeY_80055BBC(Zako *, s32);
 extern void ZakoAI_Type10_KeepAboveGround_801414D4(Zako *);
 
-void ZakoAI_Type10_ReturnToOrbit_801414F4(Zako *arg0) {
+void ZakoAI_Type10_ReturnToOrbit_801414F4(Zako *self) {
     s16 x;
     s16 z;
 
-    x = arg0->homeX + ((func_8002FC40(arg0->orbitAngle) * arg0->areaRadius) >> 12);
-    z = arg0->homeZ + ((func_8002FB70(arg0->orbitAngle) * arg0->areaRadius) >> 12);
-    if (Zako_MoveToPoint_80055738(arg0, x, arg0->posY, z, 0x14) != 0) {
-        arg0->state = 1;
-        Obj_Countdown_800558AC(arg0, 0x1E);
+    x = self->homeX + ((func_8002FC40(self->orbitAngle) * self->areaRadius) >> 12);
+    z = self->homeZ + ((func_8002FB70(self->orbitAngle) * self->areaRadius) >> 12);
+    if (Zako_MoveToPoint_80055738(self, x, self->posY, z, 0x14) != 0) {
+        self->state = 1;
+        Obj_Countdown_800558AC(self, 0x1E);
     }
-    Zako_ReturnToHomeY_80055BBC(arg0, 8);
-    ZakoAI_Type10_KeepAboveGround_801414D4(arg0);
+    Zako_ReturnToHomeY_80055BBC(self, 8);
+    ZakoAI_Type10_KeepAboveGround_801414D4(self);
 }

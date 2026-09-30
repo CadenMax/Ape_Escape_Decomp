@@ -19,20 +19,20 @@ extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 #define ABS(x) __builtin_abs(x)
 
-s32 Gimmick_SideHazardUpdate_80144280(SpawnEntry *arg0) {
+s32 Gimmick_SideHazardUpdate_80144280(SpawnEntry *e) {
     u8 unused[16];
     SVECTOR rot;
     VECTOR pos;
-    RoomObj *ent;
-    Eff *p;
+    RoomObj *obj;
+    Eff *shape;
 
-    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
-    if (ent->sizeX >= ABS(D_800EC2A0_player.posX - ent->x)) {
-        if (ent->sizeZ >= ABS(D_800EC2A0_player.posZ - ent->z)) {
-            if (ABS((D_800EC2A0_player.posY - D_800EC2A0_player.height / 2) - (ent->y - ent->sizeY / 2)) <= ent->sizeY / 2 + D_800EC2A0_player.height / 2) {
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    if (obj->sizeX >= ABS(D_800EC2A0_player.posX - obj->x)) {
+        if (obj->sizeZ >= ABS(D_800EC2A0_player.posZ - obj->z)) {
+            if (ABS((D_800EC2A0_player.posY - D_800EC2A0_player.height / 2) - (obj->y - obj->sizeY / 2)) <= obj->sizeY / 2 + D_800EC2A0_player.height / 2) {
                 rot.vy = 0;
                 rot.vz = 0;
-                if (D_800EC2A0_player.posX < ent->x) {
+                if (D_800EC2A0_player.posX < obj->x) {
                     rot.vx = -0x1000;
                     pos.vx = D_800EC2A0_player.posX + 0x40;
                 } else {
@@ -41,16 +41,16 @@ s32 Gimmick_SideHazardUpdate_80144280(SpawnEntry *arg0) {
                 }
                 pos.vy = D_800EC2A0_player.posY;
                 pos.vz = D_800EC2A0_player.posZ;
-                p = Collision_AllocShape_80072280();
-                if (p != 0) {
-                    p->rot = rot;
-                    p->pos.vx = pos.vx;
-                    p->pos.vy = pos.vy;
-                    p->pos.vz = pos.vz;
-                    p->unk20 = 0x80;
-                    p->unk24 = 1;
-                    p->unk26 = 0x202;
-                    Collision_Set_80071EA4(6, p, 0);
+                shape = Collision_AllocShape_80072280();
+                if (shape != 0) {
+                    shape->rot = rot;
+                    shape->pos.vx = pos.vx;
+                    shape->pos.vy = pos.vy;
+                    shape->pos.vz = pos.vz;
+                    shape->unk20 = 0x80;
+                    shape->unk24 = 1;
+                    shape->unk26 = 0x202;
+                    Collision_Set_80071EA4(6, shape, 0);
                 }
             }
         }

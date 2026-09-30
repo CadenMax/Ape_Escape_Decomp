@@ -12,16 +12,16 @@ extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type38_LandFX_8013E8FC(Zako *arg0) {
-    s16 sp18[3];
+void ZakoAI_Type38_LandFX_8013E8FC(Zako *z) {
+    s16 pos[3];
 
-    if (arg0->anim == 3) {
-        if (arg0->animFrame == ((Unk88 *)arg0->animTable)[arg0->anim].unk0 + 0x1F) {
-            sp18[0] = arg0->posX;
-            sp18[1] = Zako_GetGroundY_80056C78(arg0, 0, 0, 0);
-            sp18[2] = arg0->posZ;
-            Effect_SpawnRings_800702E4(sp18, &D_8014117C_type38LandRings, 1, 0, 0);
-            Obj_PlaySE_80055424(arg0, 0x4B);
+    if (z->anim == 3) {
+        if (z->animFrame == ((Unk88 *)z->animTable)[z->anim].unk0 + 0x1F) {
+            pos[0] = z->posX;
+            pos[1] = Zako_GetGroundY_80056C78(z, 0, 0, 0);
+            pos[2] = z->posZ;
+            Effect_SpawnRings_800702E4(pos, &D_8014117C_type38LandRings, 1, 0, 0);
+            Obj_PlaySE_80055424(z, 0x4B);
         }
     }
 }

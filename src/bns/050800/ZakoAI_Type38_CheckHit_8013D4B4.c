@@ -9,12 +9,12 @@ typedef struct Unk88 {
 extern void Zako_TakeHit_80052600(void);
 extern void Zako_PlayHitFX_80052884(Zako *);
 
-void ZakoAI_Type38_CheckHit_8013D4B4(Zako *arg0) {
-    if (arg0->state != 1 && (arg0->contact >> 28) == 0xB) {
-        arg0->prevAnim = 3;
-        arg0->anim = 5;
-        arg0->animFrame = ((Unk88 *)arg0->animTable)->unk14;
+void ZakoAI_Type38_CheckHit_8013D4B4(Zako *z) {
+    if (z->state != 1 && (z->contact >> 28) == 0xB) {
+        z->prevAnim = 3;
+        z->anim = 5;
+        z->animFrame = ((Unk88 *)z->animTable)->unk14;
         Zako_TakeHit_80052600();
-        Zako_PlayHitFX_80052884(arg0);
+        Zako_PlayHitFX_80052884(z);
     }
 }

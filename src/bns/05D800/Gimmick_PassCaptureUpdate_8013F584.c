@@ -24,93 +24,93 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void Camera_DisableAllZones_8004BD2C(void);
 extern void EventCam_Start_8004D3BC(s32);
 
-s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *arg0) {
-    SpawnEntry *node;
+s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *self) {
+    SpawnEntry *entry;
     RoomObj *obj;
     s16 idx;
-    s16 y;
+    s16 objZ;
     s32 dx;
-    s32 dy;
+    s32 dz;
     s32 dist;
     s16 r;
 
-    switch (arg0->unk2) {
+    switch (self->unk2) {
     case 0:
-        idx = arg0->unkA;
+        idx = self->unkA;
         if (idx < 0) {
             break;
         }
-        node = &D_800EC410_game.spawnEntries[idx];
-        obj = &D_800EC410_game.roomObjs[node->roomObj];
+        entry = &D_800EC410_game.spawnEntries[idx];
+        obj = &D_800EC410_game.roomObjs[entry->roomObj];
         dx = obj->x - D_800EC2A0_player.posX;
-        y = obj->z;
-        dy = y - D_800EC2A0_player.posZ;
-        dist = (dx * dx) + (dy * dy);
-        if (arg0->unk6 == 0) {
-            r = arg0->unk10;
+        objZ = obj->z;
+        dz = objZ - D_800EC2A0_player.posZ;
+        dist = (dx * dx) + (dz * dz);
+        if (self->unk6 == 0) {
+            r = self->unk10;
             if (dist < (r * r)) {
-                arg0->unk6 = 1;
+                self->unk6 = 1;
             }
         } else {
-            r = arg0->unk10;
+            r = self->unk10;
             if ((r * r) < dist) {
-                if (y < D_800EC2A0_player.posZ) {
-                    node->state = 2;
+                if (objZ < D_800EC2A0_player.posZ) {
+                    entry->state = 2;
                     if (obj->model >= 0) {
                         D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
                     }
-                    arg0->unk2 = 1;
+                    self->unk2 = 1;
                 }
-                arg0->unk6 = 0;
+                self->unk6 = 0;
             }
         }
         break;
     case 1:
-        idx = arg0->unk8;
+        idx = self->unk8;
         if (idx < 0) {
             break;
         }
-        node = &D_800EC410_game.spawnEntries[idx];
-        if (node->unk6 == 0) {
+        entry = &D_800EC410_game.spawnEntries[idx];
+        if (entry->unk6 == 0) {
             break;
         }
         if (D_800EC410_game.playerMode != 8) {
             break;
         }
-        arg0->unk2 = 2;
-        arg0->unk6 = 0;
+        self->unk2 = 2;
+        self->unk6 = 0;
         break;
     case 2:
         if (D_800EC410_game.playerMode != 0) {
             break;
         }
-        idx = arg0->unkC;
+        idx = self->unkC;
         if (idx >= 0) {
-            node = &D_800EC410_game.spawnEntries[idx];
-            node->state = 1;
-            obj = &D_800EC410_game.roomObjs[node->roomObj];
+            entry = &D_800EC410_game.spawnEntries[idx];
+            entry->state = 1;
+            obj = &D_800EC410_game.roomObjs[entry->roomObj];
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
-        idx = arg0->unkE;
+        idx = self->unkE;
         if (idx >= 0) {
-            node = &D_800EC410_game.spawnEntries[idx];
-            node->state = 1;
-            obj = &D_800EC410_game.roomObjs[node->roomObj];
+            entry = &D_800EC410_game.spawnEntries[idx];
+            entry->state = 1;
+            obj = &D_800EC410_game.roomObjs[entry->roomObj];
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
-        idx = arg0->unkA;
+        idx = self->unkA;
         if (idx >= 0) {
-            node = &D_800EC410_game.spawnEntries[idx];
-            node->state = 5;
+            entry = &D_800EC410_game.spawnEntries[idx];
+            entry->state = 5;
         }
         Camera_DisableAllZones_8004BD2C();
-        arg0->unk2 = 3;
+        self->unk2 = 3;
         if (D_800EC410_game.gameMode != 0x13) {
             EventCam_Start_8004D3BC(0);
             D_800EC410_game.freezeFlags = 7;

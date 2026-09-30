@@ -1,14 +1,14 @@
 #include "ctx.h"
 
-void ZakoAI_Type25_RampSpeed_8013E6A8(s16 *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        if (*arg0 < arg1 * 8) {
-            *arg0 += 10;
+void ZakoAI_Type25_RampSpeed_8013E6A8(s16 *speed, s32 maxSpeed, s32 accel) {
+    if (accel != 0) {
+        if (*speed < maxSpeed * 8) {
+            *speed += 10;
         }
     } else {
-        *arg0 -= 5;
-        if (*arg0 < 0) {
-            *arg0 = 0;
+        *speed -= 5;
+        if (*speed < 0) {
+            *speed = 0;
         }
     }
 }

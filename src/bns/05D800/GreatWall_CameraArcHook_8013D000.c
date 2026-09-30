@@ -36,32 +36,32 @@ extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 // Camera motion hook through D_800AF220_camMotionHooks[1/4/5/6/10/12]; the same address is a different function in other modules (e.g. PrimitiveBeach_CameraHook_8013D000).
 void GreatWall_CameraArcHook_8013D000(s32 arg0) {
     SPad *sp = (SPad *)0x1F800000;
-    u16 v[3];
+    u16 aim[3];
     s32 angle;
-    s32 t;
+    s32 ofs;
     s32 max;
 
     sp->unk10 = D_800EC2A0_player.posX;
     sp->unk12 = D_800EC2A0_player.posY;
     sp->unk14 = D_800EC2A0_player.posZ;
-    Camera_GetAimPoint_8004B914(arg0, 2, v);
-    t = (D_800E6980_camZoneBox.unk0 - (s16)sp->unk10) + D_800E6980_camZoneBox.unk8;
+    Camera_GetAimPoint_8004B914(arg0, 2, aim);
+    ofs = (D_800E6980_camZoneBox.unk0 - (s16)sp->unk10) + D_800E6980_camZoneBox.unk8;
     max = D_800E6980_camZoneBox.unk8 * 2;
-    v[1] += D_800E6980_camZoneBox.unkA;
-    if (max < t) {
-        t = max - 1;
-    } else if (t < 0) {
-        t = 0;
+    aim[1] += D_800E6980_camZoneBox.unkA;
+    if (max < ofs) {
+        ofs = max - 1;
+    } else if (ofs < 0) {
+        ofs = 0;
     }
-    angle = (t << 11) / (D_800E6980_camZoneBox.unk8 * 2);
-    sp->unk8 = v[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.unk8) / 8 >> 12);
-    sp->unkC = v[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.unkC) / 8 >> 12);
+    angle = (ofs << 11) / (D_800E6980_camZoneBox.unk8 * 2);
+    sp->unk8 = aim[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.unk8) / 8 >> 12);
+    sp->unkC = aim[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.unkC) / 8 >> 12);
     sp->unk8 = D_800EC2A0_player.posX;
     sp->unkC = D_800EC2A0_player.posZ;
-    sp->unkA = v[1] - 0x1EA;
+    sp->unkA = aim[1] - 0x1EA;
     Camera_EaseAt_80047578(arg0, 4, 4, 4);
-    sp->unk0 = v[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.unk8) >> 12);
-    sp->unk4 = v[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.unkC) >> 12);
-    sp->unk2 = v[1] - 0x400;
+    sp->unk0 = aim[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.unk8) >> 12);
+    sp->unk4 = aim[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.unkC) >> 12);
+    sp->unk2 = aim[1] - 0x400;
     Camera_EaseEye_80047484(arg0, 4, 4, 4);
 }

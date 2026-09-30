@@ -18,18 +18,18 @@ typedef struct Arg {
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_StartOnStepInit_80143B14(Arg *arg0) {
-    RoomObj *e;
-    s32 t;
+s32 Gimmick_StartOnStepInit_80143B14(Arg *self) {
+    RoomObj *obj;
+    s32 startOn;
 
-    e = D_800EC410_game.roomObjs + arg0->unk4;
-    t = arg0->unk14;
-    if (t == 1) {
-        e->flags = (e->flags & 0xFFF0) | 2;
-        arg0->unk2 = t;
+    obj = D_800EC410_game.roomObjs + self->unk4;
+    startOn = self->unk14;
+    if (startOn == 1) {
+        obj->flags = (obj->flags & 0xFFF0) | 2;
+        self->unk2 = startOn;
     } else {
-        e->flags = (e->flags & 0xFFF0) | 1;
-        arg0->unk2 = 0;
+        obj->flags = (obj->flags & 0xFFF0) | 1;
+        self->unk2 = 0;
     }
     return 0;
 }

@@ -19,16 +19,16 @@ typedef struct Unk8013F1C0 {
 extern Game D_800EC410_game;
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 
-s32 Gimmick_CarriedHazardInit_8013F1C0(Unk8013F1C0 *arg0) {
-    RoomObj *ptr;
+s32 Gimmick_CarriedHazardInit_8013F1C0(Unk8013F1C0 *self) {
+    RoomObj *carrier;
 
-    ptr = D_800EC410_game.roomObjs;
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
-    ptr += arg0->unkA;
-    arg0->unkC = ptr->x;
-    arg0->unkE = ptr->y;
-    arg0->unk10 = ptr->z;
-    arg0->unk14 = Sound_PlayLooped_800879B8(1, 0xB2);
+    carrier = D_800EC410_game.roomObjs;
+    self->unk2 = 0;
+    self->unk6 = 0;
+    carrier += self->unkA;
+    self->unkC = carrier->x;
+    self->unkE = carrier->y;
+    self->unk10 = carrier->z;
+    self->unk14 = Sound_PlayLooped_800879B8(1, 0xB2);
     return 0;
 }

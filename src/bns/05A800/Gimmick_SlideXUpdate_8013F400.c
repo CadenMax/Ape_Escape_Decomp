@@ -18,33 +18,33 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySE_800878D0(s32);
 
-s32 Gimmick_SlideXUpdate_8013F400(EntityA *arg0) {
-    RoomObj *sp;
-    SpawnEntry *cp;
-    s16 t;
+s32 Gimmick_SlideXUpdate_8013F400(EntityA *g) {
+    RoomObj *obj;
+    SpawnEntry *trigger;
+    s16 x;
 
-    sp = &D_800EC410_game.roomObjs[arg0->unk4];
-    switch (arg0->state) {
+    obj = &D_800EC410_game.roomObjs[g->unk4];
+    switch (g->state) {
     case 0:
-        cp = &D_800EC410_game.spawnEntries[arg0->unk8];
-        if (cp->state == 1) {
-            arg0->state = 1;
-            arg0->unk6 = 0;
+        trigger = &D_800EC410_game.spawnEntries[g->unk8];
+        if (trigger->state == 1) {
+            g->state = 1;
+            g->unk6 = 0;
         }
         break;
     case 1:
-        if (arg0->unk6 % (arg0->limit / 4) == 0) {
+        if (g->unk6 % (g->limit / 4) == 0) {
             Sound_PlaySE_800878D0(0xAE);
         }
-        arg0->unk6 += arg0->step;
-        if (arg0->limit < arg0->unk6) {
-            arg0->state = 2;
-            arg0->unk6 = arg0->limit;
+        g->unk6 += g->step;
+        if (g->limit < g->unk6) {
+            g->state = 2;
+            g->unk6 = g->limit;
         }
-        t = sp->baseX + arg0->scale * (u16)arg0->unk6;
-        sp->x = t;
-        if (sp->model >= 0) {
-            D_800B4E24_roomModels[sp->model].posX = t;
+        x = obj->baseX + g->scale * (u16)g->unk6;
+        obj->x = x;
+        if (obj->model >= 0) {
+            D_800B4E24_roomModels[obj->model].posX = x;
         }
         break;
     case 2:

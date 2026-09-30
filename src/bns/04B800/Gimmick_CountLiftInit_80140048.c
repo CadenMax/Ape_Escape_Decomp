@@ -19,22 +19,22 @@ typedef struct Arg {
 extern Game D_800EC410_game;
 extern s16 D_80141B3C_countLiftSe;
 
-s32 Gimmick_CountLiftInit_80140048(Arg *arg0) {
-    RoomObj *sp;
-    SpawnEntry *sp2;
+s32 Gimmick_CountLiftInit_80140048(Arg *self) {
+    RoomObj *obj;
+    SpawnEntry *e;
     s32 idx;
 
-    sp = &D_800EC410_game.roomObjs[arg0->unk4];
-    sp->phase = 0;
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
-    arg0->unk12 = 0;
+    obj = &D_800EC410_game.roomObjs[self->unk4];
+    obj->phase = 0;
+    self->unk2 = 0;
+    self->unk6 = 0;
+    self->unk12 = 0;
     D_80141B3C_countLiftSe = -1;
-    arg0->unk14 = sp->y;
-    idx = arg0->unk8;
+    self->unk14 = obj->y;
+    idx = self->unk8;
     if (idx >= 0) {
-        sp2 = &D_800EC410_game.spawnEntries[idx];
-        sp2->unk6 = arg0->unkA;
+        e = &D_800EC410_game.spawnEntries[idx];
+        e->unk6 = self->unkA;
     }
     return 0;
 }

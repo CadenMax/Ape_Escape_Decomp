@@ -6,14 +6,14 @@ extern s32 func_8002FB70(s32);
 extern void Zako_SetMoveDir_80055544(Zako *, s16 *, s32, s32);
 extern void Zako_WalkOnGround_80056364(Zako *, s32);
 
-void ZakoAI_Type0F_Circle_80141DDC(Zako *arg0) {
+void ZakoAI_Type0F_Circle_80141DDC(Zako *z) {
     s16 angle;
 
-    angle = (arg0->orbitAngle + 0x22) % 0x1000;
-    arg0->orbitAngle = angle;
-    arg0->velX = arg0->homeX + ((func_8002FC40(angle) * arg0->areaRadius) >> 12) - arg0->posX;
-    arg0->velZ = arg0->homeZ + ((func_8002FB70(arg0->orbitAngle) * arg0->areaRadius) >> 12) - arg0->posZ;
-    arg0->velY = arg0->homeY - arg0->posY;
-    Zako_SetMoveDir_80055544(arg0, &arg0->velX, 0x3C, 0);
-    Zako_WalkOnGround_80056364(arg0, 0x40);
+    angle = (z->orbitAngle + 0x22) % 0x1000;
+    z->orbitAngle = angle;
+    z->velX = z->homeX + ((func_8002FC40(angle) * z->areaRadius) >> 12) - z->posX;
+    z->velZ = z->homeZ + ((func_8002FB70(z->orbitAngle) * z->areaRadius) >> 12) - z->posZ;
+    z->velY = z->homeY - z->posY;
+    Zako_SetMoveDir_80055544(z, &z->velX, 0x3C, 0);
+    Zako_WalkOnGround_80056364(z, 0x40);
 }

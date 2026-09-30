@@ -17,8 +17,8 @@ typedef struct Unk8013D454Sub {
 
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 
-void ZakoAI_Type29_FaceAlongPath_8013D454(Zako *arg0) {
-    Unk8013D454Sub *sub = arg0->path;
+void ZakoAI_Type29_FaceAlongPath_8013D454(Zako *z) {
+    Unk8013D454Sub *sub = z->path;
 
-    Obj_TurnToward_8005687C(arg0, sub->unk10 - sub->unk00, sub->unk14 - sub->unk04, 0, arg0->turnSpeed);
+    Obj_TurnToward_8005687C(z, sub->unk10 - sub->unk00, sub->unk14 - sub->unk04, 0, z->turnSpeed);
 }

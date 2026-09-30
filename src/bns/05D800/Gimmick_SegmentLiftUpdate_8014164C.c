@@ -24,58 +24,58 @@ extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 
-s32 Gimmick_SegmentLiftUpdate_8014164C(Obj *arg0) {
-    RoomObj *ent;
+s32 Gimmick_SegmentLiftUpdate_8014164C(Obj *self) {
+    RoomObj *obj;
     s16 idx;
 
-    idx = arg0->index;
-    ent = &D_800EC410_game.roomObjs[idx];
+    idx = self->index;
+    obj = &D_800EC410_game.roomObjs[idx];
 
-    switch (arg0->state) {
+    switch (self->state) {
     case 0:
-        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (arg0->unk6 == 0)) {
-            ent->flags = (ent->flags & 0xFFF0) | 2;
-            arg0->unk6 = 1;
-            arg0->state = 1;
-            arg0->unk12 = ent->x;
-            arg0->unk14 = ent->y;
-            arg0->unk16 = ent->z;
-            arg0->unk8 = Sound_PlayLooped_800879B8(1, 0xB5);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk6 != 0)) {
-            arg0->unk6 = 0;
+        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (self->unk6 == 0)) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            self->unk6 = 1;
+            self->state = 1;
+            self->unk12 = obj->x;
+            self->unk14 = obj->y;
+            self->unk16 = obj->z;
+            self->unk8 = Sound_PlayLooped_800879B8(1, 0xB5);
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (self->unk6 != 0)) {
+            self->unk6 = 0;
         }
         break;
     case 1:
-        if (ent->unk32 >= ((arg0->unkC * 2) + 1)) {
-            ent->flags = (ent->flags & 0xFFF0) | 1;
-            arg0->state = 2;
-            Sound_StopSE_80088144(0xB5, arg0->unk8);
-            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->index);
+        if (obj->unk32 >= ((self->unkC * 2) + 1)) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            self->state = 2;
+            Sound_StopSE_80088144(0xB5, self->unk8);
+            self->unk6 = (D_800EC2F8_playerFloorObj == self->index);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0xB5, arg0->unk8, 0x1000, ent);
+            Sound_SetSEPosVolume_80087C0C(0xB5, self->unk8, 0x1000, obj);
         }
         break;
     case 2:
-        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (arg0->unk6 == 0)) {
-            ent->flags = (ent->flags & 0xFFF0) | 2;
-            arg0->state = 3;
-            arg0->unk6 = 1;
-            arg0->unk12 = ent->x;
-            arg0->unk14 = ent->y;
-            arg0->unk16 = ent->z;
-            arg0->unk8 = Sound_PlayLooped_800879B8(1, 0xB5);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk6 != 0)) {
-            arg0->unk6 = 0;
+        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (self->unk6 == 0)) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            self->state = 3;
+            self->unk6 = 1;
+            self->unk12 = obj->x;
+            self->unk14 = obj->y;
+            self->unk16 = obj->z;
+            self->unk8 = Sound_PlayLooped_800879B8(1, 0xB5);
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (self->unk6 != 0)) {
+            self->unk6 = 0;
         }
         break;
     case 3:
-        if (ent->unk32 == 1) {
-            ent->flags = (ent->flags & 0xFFF0) | 1;
-            arg0->state = 0;
-            Sound_StopSE_80088144(0xB5, arg0->unk8);
-            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->index);
+        if (obj->unk32 == 1) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            self->state = 0;
+            Sound_StopSE_80088144(0xB5, self->unk8);
+            self->unk6 = (D_800EC2F8_playerFloorObj == self->index);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0xB5, arg0->unk8, 0x1000, ent);
+            Sound_SetSEPosVolume_80087C0C(0xB5, self->unk8, 0x1000, obj);
         }
         break;
     }

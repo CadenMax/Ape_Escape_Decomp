@@ -12,14 +12,14 @@ extern s32 func_8002FC40(s32 angle);
 extern s32 func_8002FB70(s32 angle);
 extern void Effect_Spawn_80069918(s32 arg0, Vec3s *arg1);
 
-void ZakoAI_Type2C_SinkEffects_8013EB6C(Zako *arg0) {
+void ZakoAI_Type2C_SinkEffects_8013EB6C(Zako *z) {
     Vec3s pos;
     Vec3s *base;
     s32 i;
     s32 angle;
     s32 radius;
 
-    base = (Vec3s *)arg0->attach0;
+    base = (Vec3s *)z->attach0;
     i = 8;
     do {
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;

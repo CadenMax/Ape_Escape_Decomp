@@ -15,31 +15,31 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySE_800878D0(s32);
 
-s32 Gimmick_LowerOnSignalUpdate_80141538(EntityA *arg0) {
-    RoomObj *sp;
-    SpawnEntry *cp;
-    s16 t;
+s32 Gimmick_LowerOnSignalUpdate_80141538(EntityA *self) {
+    RoomObj *obj;
+    SpawnEntry *signal;
+    s16 newY;
 
-    sp = &D_800EC410_game.roomObjs[arg0->unk4];
-    switch (arg0->state) {
+    obj = &D_800EC410_game.roomObjs[self->unk4];
+    switch (self->state) {
     case 0:
-        cp = &D_800EC410_game.spawnEntries[arg0->unk8];
-        if (cp->state == 2) {
-            arg0->state = 1;
-            arg0->unk6 = 0;
+        signal = &D_800EC410_game.spawnEntries[self->unk8];
+        if (signal->state == 2) {
+            self->state = 1;
+            self->unk6 = 0;
         }
         break;
     case 1:
-        arg0->unk6 += 0x20;
-        if (sp->sizeY < arg0->unk6) {
-            arg0->unk6 = sp->sizeY;
-            arg0->state = 2;
+        self->unk6 += 0x20;
+        if (obj->sizeY < self->unk6) {
+            self->unk6 = obj->sizeY;
+            self->state = 2;
             Sound_PlaySE_800878D0(0x81);
         }
-        t = sp->baseY - arg0->unk6;
-        sp->y = t;
-        if (sp->model >= 0) {
-            D_800B4E24_roomModels[sp->model].posY = t;
+        newY = obj->baseY - self->unk6;
+        obj->y = newY;
+        if (obj->model >= 0) {
+            D_800B4E24_roomModels[obj->model].posY = newY;
         }
         break;
     case 2:

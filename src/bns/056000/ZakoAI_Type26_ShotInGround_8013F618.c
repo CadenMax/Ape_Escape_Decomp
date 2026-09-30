@@ -8,6 +8,6 @@ typedef struct {
     s16 unk4;
 } Unk8013F618;
 
-s32 ZakoAI_Type26_ShotInGround_8013F618(Unk8013F618 *arg0) {
-    return Ground_GetHeight_80043420(arg0->unk0, arg0->unk2, arg0->unk4) < arg0->unk2;
+s32 ZakoAI_Type26_ShotInGround_8013F618(Unk8013F618 *shot) {
+    return Ground_GetHeight_80043420(shot->unk0, shot->unk2, shot->unk4) < shot->unk2;
 }

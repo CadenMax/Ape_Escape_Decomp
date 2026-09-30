@@ -18,35 +18,35 @@ extern s32 Collision_GetType_80072214(s32);
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
 
-s32 ZakoAI_Type6A_CheckHit_8013E848(Zako *arg0) {
-    u32 temp;
+s32 ZakoAI_Type6A_CheckHit_8013E848(Zako *z) {
+    u32 flags;
     Obj *obj;
     s32 kind;
 
-    temp = arg0->flags.w;
-    if ((temp >> 20) & 1) {
-        arg0->flags.w = temp & 0xFFEFFFFF;
-        if (arg0->life == 0) {
-            arg0->state = 0xC;
-            arg0->anim = 4;
-            arg0->animFrame = ((Entry *)arg0->animTable)[4].unk0;
-            Obj_Countdown_800558AC(arg0, 0x1E);
+    flags = z->flags.w;
+    if ((flags >> 20) & 1) {
+        z->flags.w = flags & 0xFFEFFFFF;
+        if (z->life == 0) {
+            z->state = 0xC;
+            z->anim = 4;
+            z->animFrame = ((Entry *)z->animTable)[4].unk0;
+            Obj_Countdown_800558AC(z, 0x1E);
             return 0;
         }
-        ZakoAI_Type6A_StartSwing_8013E804(arg0);
+        ZakoAI_Type6A_StartSwing_8013E804(z);
         return 0;
     }
-    if (arg0->unkDD != 0) {
-        if ((arg0->contact >> 28) == 0xB) {
-            obj = Collision_GetShape_800721D0((u16) arg0->contact & 0xFFF);
-            kind = Collision_GetType_80072214((u16) arg0->contact & 0xFFF);
+    if (z->unkDD != 0) {
+        if ((z->contact >> 28) == 0xB) {
+            obj = Collision_GetShape_800721D0((u16) z->contact & 0xFFF);
+            kind = Collision_GetType_80072214((u16) z->contact & 0xFFF);
             if (((obj->unk24 & 0xFF00) != 0xD00) && (kind != 2)) {
-                arg0->prevAnim = arg0->anim;
-                arg0->anim = arg0->hitAnim;
-                arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
-                Zako_TakeHit_80052600(arg0);
-                Zako_PlayHitFX_80052884(arg0);
-                arg0->unkDD = 0;
+                z->prevAnim = z->anim;
+                z->anim = z->hitAnim;
+                z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+                Zako_TakeHit_80052600(z);
+                Zako_PlayHitFX_80052884(z);
+                z->unkDD = 0;
                 return 1;
             }
             return 0;

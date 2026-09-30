@@ -18,29 +18,29 @@ extern Game D_800EC410_game;
 extern void Gimmick_Trigger_8008FD10(s32, Actor *);
 extern void EventCam_Start_8004D3BC(s32);
 
-s32 Gimmick_TriggerOnCountUpdate_80142740(Actor *arg0) {
-    SpawnEntry *entry;
-    s16 temp;
+s32 Gimmick_TriggerOnCountUpdate_80142740(Actor *self) {
+    SpawnEntry *counter;
+    s16 cam;
 
-    switch (arg0->unk2) {
+    switch (self->unk2) {
     case 0:
-        entry = D_800EC410_game.spawnEntries + arg0->unk8;
-        if (entry->count > arg0->unkA) {
+        counter = D_800EC410_game.spawnEntries + self->unk8;
+        if (counter->count > self->unkA) {
             if (D_800EC410_game.playerMode == 8) {
-                arg0->unk2 = 1;
+                self->unk2 = 1;
             }
         }
         break;
     case 1:
         if (D_800EC410_game.playerMode == 0) {
-            Gimmick_Trigger_8008FD10(arg0->unkE, arg0);
-            Gimmick_Trigger_8008FD10(arg0->unk10, arg0);
-            temp = arg0->unkC;
-            if (temp > 0) {
-                EventCam_Start_8004D3BC(temp - 1);
+            Gimmick_Trigger_8008FD10(self->unkE, self);
+            Gimmick_Trigger_8008FD10(self->unk10, self);
+            cam = self->unkC;
+            if (cam > 0) {
+                EventCam_Start_8004D3BC(cam - 1);
             }
             D_800EC410_game.freezeFlags = 7;
-            arg0->unk2 = 2;
+            self->unk2 = 2;
         }
         break;
     case 2:

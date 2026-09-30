@@ -15,16 +15,16 @@ extern void Effect_SpawnChunks_80070310(Vec3s *v, u8 *arg1);
 extern void Sound_FreeLoopSlot_800881F8(s32 arg0);
 extern void Obj_PlaySE_80055424(Zako *arg0, s32 arg1);
 
-void ZakoAI_Type1C_Shatter_801404FC(Zako *arg0) {
-    Vec3s sp10;
-    Vec3s sp18;
+void ZakoAI_Type1C_Shatter_801404FC(Zako *z) {
+    Vec3s pos;
+    Vec3s src;
 
-    func_800A3820(&sp18, 0, 8);
-    sp18.x = arg0->posX;
-    sp18.y = arg0->posY;
-    sp18.z = arg0->posZ;
-    sp10 = sp18;
-    Effect_SpawnChunks_80070310(&sp10, D_80142A64_shatterChunks);
-    Sound_FreeLoopSlot_800881F8(arg0->loopSE);
-    Obj_PlaySE_80055424(arg0, 0x4D);
+    func_800A3820(&src, 0, 8);
+    src.x = z->posX;
+    src.y = z->posY;
+    src.z = z->posZ;
+    pos = src;
+    Effect_SpawnChunks_80070310(&pos, D_80142A64_shatterChunks);
+    Sound_FreeLoopSlot_800881F8(z->loopSE);
+    Obj_PlaySE_80055424(z, 0x4D);
 }

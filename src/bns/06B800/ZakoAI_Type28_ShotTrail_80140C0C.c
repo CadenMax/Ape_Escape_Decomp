@@ -8,11 +8,11 @@ typedef struct Vec3s16 {
 
 extern void Effect_Spawn_80069918(s32 arg0, Vec3s16 *arg1);
 
-void ZakoAI_Type28_ShotTrail_80140C0C(Vec3s16 *arg0) {
-    Vec3s16 sp10;
+void ZakoAI_Type28_ShotTrail_80140C0C(Vec3s16 *shot) {
+    Vec3s16 pos;
 
-    sp10.x = arg0->x;
-    sp10.y = arg0->y;
-    sp10.z = arg0->z;
-    Effect_Spawn_80069918(4, &sp10);
+    pos.x = shot->x;
+    pos.y = shot->y;
+    pos.z = shot->z;
+    Effect_Spawn_80069918(4, &pos);
 }

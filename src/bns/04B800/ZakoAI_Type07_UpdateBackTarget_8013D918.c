@@ -15,22 +15,22 @@ extern SVECTOR D_80140BB8_type07BackTarget;
 extern u8 D_800E78A5;
 extern void Zako_DebugDrawBox_800590EC(Obj80140B80 *, s32, s32);
 
-void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *arg0) {
+void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *z) {
     u32 flags;
     SVECTOR *a;
     SVECTOR *b;
 
-    flags = arg0->flags.w;
-    a = (SVECTOR *)arg0->attach0;
-    b = (SVECTOR *)arg0->attach1;
+    flags = z->flags.w;
+    a = (SVECTOR *)z->attach0;
+    b = (SVECTOR *)z->attach1;
     if ((flags >> 2) & 1) {
-        arg0->flags.w = flags & ~0x2000;
-        a->vx = arg0->posX;
-        a->vz = arg0->posZ;
-        b->vx = arg0->posX;
-        b->vz = arg0->posZ;
+        z->flags.w = flags & ~0x2000;
+        a->vx = z->posX;
+        a->vz = z->posZ;
+        b->vx = z->posX;
+        b->vz = z->posZ;
     } else {
-        arg0->flags.w = flags | 0x2000;
+        z->flags.w = flags | 0x2000;
     }
 
     D_80140BB8_type07BackTarget.vx = (a->vx + b->vx) / 2;

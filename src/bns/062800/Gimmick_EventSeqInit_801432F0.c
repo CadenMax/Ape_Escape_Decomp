@@ -12,14 +12,14 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_EventSeqInit_801432F0(Actor *arg0) {
+s32 Gimmick_EventSeqInit_801432F0(Actor *self) {
     SpawnEntry *e;
-    arg0->unk6 = 0;
-    e = D_800EC410_game.spawnEntries + arg0->unk8;
+    self->unk6 = 0;
+    e = D_800EC410_game.spawnEntries + self->unk8;
     if (e->state == 1) {
-        arg0->unk2 = 3;
+        self->unk2 = 3;
     } else {
-        arg0->unk2 = 0;
+        self->unk2 = 0;
     }
     return 0;
 }

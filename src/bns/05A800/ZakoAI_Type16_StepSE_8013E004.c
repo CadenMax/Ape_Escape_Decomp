@@ -8,11 +8,11 @@ typedef struct Anim {
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type16_StepSE_8013E004(Zako *arg0) {
-    s32 temp;
+void ZakoAI_Type16_StepSE_8013E004(Zako *z) {
+    s32 frame;
 
-    temp = arg0->animFrame - ((Anim *)arg0->animTable)[arg0->anim].unk0;
-    if ((temp == 2) || (temp == 8)) {
-        Obj_PlaySE_80055424(arg0, 0xB4);
+    frame = z->animFrame - ((Anim *)z->animTable)[z->anim].unk0;
+    if ((frame == 2) || (frame == 8)) {
+        Obj_PlaySE_80055424(z, 0xB4);
     }
 }

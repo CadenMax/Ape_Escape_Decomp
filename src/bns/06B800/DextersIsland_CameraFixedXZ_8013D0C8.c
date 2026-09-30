@@ -33,8 +33,8 @@ extern s32 D_80142A60_type71CamFlag;
 extern void func_80030200(s16 *, s16 *);
 
 // 062800 also has a function at 0x8013D0C8. This one belongs with ZakoAI_Type71 because it reads the D_80142A60_type71CamFlag flag that Type71 sets. It assumes the type-0x71 zako is in slot 5 (D_800E6E94).
-void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *arg0) {
-    s16 sp10[3];
+void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *cam) {
+    s16 rel[3];
     Struct800E6E94 *p;
     s32 temp;
     s32 val;
@@ -46,35 +46,35 @@ void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *arg0) {
     ((ScratchVec *)0x1F800000)->vx = D_800EC2A0_player.posX;
     ((ScratchVec *)0x1F800000)->vy = D_800EC2A0_player.posY;
     ((ScratchVec *)0x1F800000)->vz = D_800EC2A0_player.posZ;
-    sp10[0] = D_800EC2A0_player.posX - 0x4C4;
-    sp10[1] = D_800EC2A0_player.posY + 0x10D6;
-    sp10[2] = D_800EC2A0_player.posZ - 0xA4F;
+    rel[0] = D_800EC2A0_player.posX - 0x4C4;
+    rel[1] = D_800EC2A0_player.posY + 0x10D6;
+    rel[2] = D_800EC2A0_player.posZ - 0xA4F;
 
-    func_80030200(sp10, sp10);
+    func_80030200(rel, rel);
 
-    arg0->unk14 = (arg0->unk14 * 7 + (arg0->unkC + (sp10[1] + 0xA3E) / 2)) / 8;
+    cam->unk14 = (cam->unk14 * 7 + (cam->unkC + (rel[1] + 0xA3E) / 2)) / 8;
 
     if (((p->unkE0 >> 4) & 1) && (D_80142A60_type71CamFlag != 0)) {
-        temp = arg0->unkC * 3 - 0x320;
-        arg0->unkC = (temp + p->unk28) / 4;
-        if (arg0->unkC < -0x1156) {
-            arg0->unkC = -0x1156;
+        temp = cam->unkC * 3 - 0x320;
+        cam->unkC = (temp + p->unk28) / 4;
+        if (cam->unkC < -0x1156) {
+            cam->unkC = -0x1156;
         }
-        val = arg0->unk14;
+        val = cam->unk14;
         base = p->unk28;
         if (base - 0x80 < val) {
             val2 = val - 0x80;
-            arg0->unk14 = (val2 + base) / 2;
+            cam->unk14 = (val2 + base) / 2;
         }
-        if (arg0->unk14 < -0x1256) {
-            arg0->unk14 = -0x1256;
+        if (cam->unk14 < -0x1256) {
+            cam->unk14 = -0x1256;
         }
     } else {
-        arg0->unkC = (arg0->unkC * 3 - 0x1156) / 4;
+        cam->unkC = (cam->unkC * 3 - 0x1156) / 4;
     }
 
-    arg0->unkA = 0x4C4;
-    arg0->unkE = 0xA4F;
-    arg0->unk12 = arg0->unkA + (sp10[0] - 0x7C2) / 2;
-    arg0->unk16 = arg0->unkE + (sp10[2] + 0x98B) / 2;
+    cam->unkA = 0x4C4;
+    cam->unkE = 0xA4F;
+    cam->unk12 = cam->unkA + (rel[0] - 0x7C2) / 2;
+    cam->unk16 = cam->unkE + (rel[2] + 0x98B) / 2;
 }

@@ -9,12 +9,12 @@ typedef struct Sub8013E9B0 {
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
 
-void ZakoAI_Type38_CheckHit_8013E9B0(Zako *arg0) {
-    if ((arg0->state != 1) && ((arg0->contact >> 0x1C) == 0xB)) {
-        arg0->prevAnim = 3;
-        arg0->anim = 5;
-        arg0->animFrame = ((Sub8013E9B0 *)arg0->animTable)->unk14;
-        Zako_TakeHit_80052600(arg0);
-        Zako_PlayHitFX_80052884(arg0);
+void ZakoAI_Type38_CheckHit_8013E9B0(Zako *z) {
+    if ((z->state != 1) && ((z->contact >> 0x1C) == 0xB)) {
+        z->prevAnim = 3;
+        z->anim = 5;
+        z->animFrame = ((Sub8013E9B0 *)z->animTable)->unk14;
+        Zako_TakeHit_80052600(z);
+        Zako_PlayHitFX_80052884(z);
     }
 }

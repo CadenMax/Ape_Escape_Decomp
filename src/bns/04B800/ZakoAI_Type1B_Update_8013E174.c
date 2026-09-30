@@ -14,56 +14,56 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type1B_Shoot_8013DF80(Zako *);
 
 // // The type-7 walker's rider, spawned by ZakoAI_Type07_Init with the host's slot in unkCA; removed when the host's back target is gone (host unk5E == 1).
-void ZakoAI_Type1B_Update_8013E174(Zako *arg0, s32 arg1, s32 arg2) {
-    Zako *temp_s2;
-    s32 temp_s1;
+void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 arg1, s32 arg2) {
+    Zako *host;
+    s32 state;
 
-    temp_s2 = &D_800E6A20_zako[arg0->parent];
-    if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->shadowSize = 0;
-        arg0->turnSpeed = 0x1000;
-        arg0->flags.w |= 0x2000;
-        arg0->attach0 = Zako_AllocAttachPoint_80057160(arg0, 6, 0x47);
-        arg0->state = 1;
-        arg0->anim = 0;
-        arg0->animFrame = arg0->animTable[0];
-        arg0->flags.w |= 8;
+    host = &D_800E6A20_zako[z->parent];
+    if (!((z->flags.w >> 3) & 1)) {
+        z->shadowSize = 0;
+        z->turnSpeed = 0x1000;
+        z->flags.w |= 0x2000;
+        z->attach0 = Zako_AllocAttachPoint_80057160(z, 6, 0x47);
+        z->state = 1;
+        z->anim = 0;
+        z->animFrame = z->animTable[0];
+        z->flags.w |= 8;
     }
-    if ((u16)temp_s2->status == 1) {
-        Zako_Kill_80051EB8(arg0, 0);
+    if ((u16)host->status == 1) {
+        Zako_Kill_80051EB8(z, 0);
         return;
     }
-    ZakoAI_Type1B_RideHost_8013DED0(arg0);
-    temp_s1 = arg0->state;
-    switch (temp_s1) {
+    ZakoAI_Type1B_RideHost_8013DED0(z);
+    state = z->state;
+    switch (state) {
     case 1:
-        Obj_TurnToward_8005687C(arg0, temp_s2->dir.vx, temp_s2->dir.vz, 0, arg0->turnSpeed);
-        ZakoAI_Type1B_DrawLight_8013DEFC(arg0, 0);
-        if (temp_s2->state == 4) {
-            arg0->state = 2;
-            arg0->anim = 1;
-            arg0->animFrame = arg0->animTable[2];
-            Zako_TurnToPlayer_8005698C(arg0);
-            Obj_PlaySE_80055424(arg0, 0x54);
+        Obj_TurnToward_8005687C(z, host->dir.vx, host->dir.vz, 0, z->turnSpeed);
+        ZakoAI_Type1B_DrawLight_8013DEFC(z, 0);
+        if (host->state == 4) {
+            z->state = 2;
+            z->anim = 1;
+            z->animFrame = z->animTable[2];
+            Zako_TurnToPlayer_8005698C(z);
+            Obj_PlaySE_80055424(z, 0x54);
         }
         break;
     case 2:
-        ZakoAI_Type1B_DrawLight_8013DEFC(arg0, 1);
-        if (temp_s2->state != 4) {
-            arg0->state = 3;
-            arg0->anim = temp_s1;
-            arg0->animFrame = arg0->animTable[4];
-            Obj_Countdown_800558AC(arg0, 0x1E);
+        ZakoAI_Type1B_DrawLight_8013DEFC(z, 1);
+        if (host->state != 4) {
+            z->state = 3;
+            z->anim = state;
+            z->animFrame = z->animTable[4];
+            Obj_Countdown_800558AC(z, 0x1E);
         }
         break;
     case 3:
-        Zako_TurnToPlayer_8005698C(arg0);
-        ZakoAI_Type1B_Shoot_8013DF80(arg0);
-        ZakoAI_Type1B_DrawLight_8013DEFC(arg0, 1);
-        if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            arg0->state = 1;
-            arg0->anim = 0;
-            arg0->animFrame = arg0->animTable[0];
+        Zako_TurnToPlayer_8005698C(z);
+        ZakoAI_Type1B_Shoot_8013DF80(z);
+        ZakoAI_Type1B_DrawLight_8013DEFC(z, 1);
+        if (Obj_Countdown_800558AC(z, -1) == 0) {
+            z->state = 1;
+            z->anim = 0;
+            z->animFrame = z->animTable[0];
         }
         break;
     }

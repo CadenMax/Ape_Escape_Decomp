@@ -22,61 +22,61 @@ extern s16 D_800EC2F8_playerFloorObj;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
-s32 Gimmick_StepLiftUpdate_80141874(Arg *arg0) {
-    RoomObj *ent;
+s32 Gimmick_StepLiftUpdate_80141874(Arg *self) {
+    RoomObj *obj;
     s16 idx;
 
-    idx = arg0->unk4;
-    ent = &D_800EC410_game.roomObjs[idx];
+    idx = self->unk4;
+    obj = &D_800EC410_game.roomObjs[idx];
 
-    switch (arg0->unk2) {
+    switch (self->unk2) {
     case 0:
-        if ((D_800EC2F8_playerFloorObj == idx) && (arg0->unk6 == 0)) {
-            ent->flags = (ent->flags & 0xFFF0) | 2;
-            arg0->unk6 = 1;
-            arg0->unk2 = 1;
-            arg0->unk12 = ent->x;
-            arg0->unk14 = ent->y;
-            arg0->unk16 = ent->z;
-            Sound_PlaySEAt_80087AF8(0x9C, ent);
+        if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            self->unk6 = 1;
+            self->unk2 = 1;
+            self->unk12 = obj->x;
+            self->unk14 = obj->y;
+            self->unk16 = obj->z;
+            Sound_PlaySEAt_80087AF8(0x9C, obj);
             break;
         }
         goto block_17;
     case 1:
-        if (ent->unk32 == 0xB5) {
-            Sound_PlaySEAt_80087AF8(0x9C, ent);
+        if (obj->unk32 == 0xB5) {
+            Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
-        if (ent->unk32 >= ((arg0->unkC * 2) + 1)) {
-            ent->flags = (ent->flags & 0xFFF0) | 1;
-            arg0->unk2 = 2;
+        if (obj->unk32 >= ((self->unkC * 2) + 1)) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            self->unk2 = 2;
             goto block_24;
         }
         break;
     case 2:
-        if ((D_800EC2F8_playerFloorObj == idx) && (arg0->unk6 == 0)) {
-            ent->flags = (ent->flags & 0xFFF0) | 2;
-            arg0->unk2 = 3;
-            arg0->unk6 = 1;
-            arg0->unk12 = ent->x;
-            arg0->unk14 = ent->y;
-            arg0->unk16 = ent->z;
+        if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            self->unk2 = 3;
+            self->unk6 = 1;
+            self->unk12 = obj->x;
+            self->unk14 = obj->y;
+            self->unk16 = obj->z;
             break;
         }
 block_17:
-        if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk6 != 0)) {
-            arg0->unk6 = 0;
+        if ((D_800EC2F8_playerFloorObj < 0) && (self->unk6 != 0)) {
+            self->unk6 = 0;
         }
         break;
     case 3:
-        if (ent->unk32 == 0xDD) {
-            Sound_PlaySEAt_80087AF8(0x9C, ent);
+        if (obj->unk32 == 0xDD) {
+            Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
-        if (ent->unk32 == 1) {
-            ent->flags = (ent->flags & 0xFFF0) | 1;
-            arg0->unk2 = 0;
-            Sound_PlaySEAt_80087AF8(0x9C, ent);
+        if (obj->unk32 == 1) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            self->unk2 = 0;
+            Sound_PlaySEAt_80087AF8(0x9C, obj);
 block_24:
-            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->unk4);
+            self->unk6 = (D_800EC2F8_playerFloorObj == self->unk4);
         }
         break;
     }

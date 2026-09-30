@@ -39,10 +39,10 @@ extern void Model_ProjectVerts_80016A80(Particle *);
 extern void Model_DrawEnvOrLit_80016EDC(BigElem *, u8 *, Particle *);
 
 void ZakoAI_Type07_UpdateDebris_8013D488(void) {
-    SVECTOR sp10;
+    SVECTOR pos;
     Particle *base;
     Particle *p;
-    Zako *o;
+    Zako *z;
     s32 i;
 
     base = D_80140BC8_type07Debris;
@@ -56,18 +56,18 @@ void ZakoAI_Type07_UpdateDebris_8013D488(void) {
         p->unk28 += p->unk72;
         p->unk2C += p->unk74;
         p->unk72 += 7;
-        o = &D_800E6A20_zako[p->unk82];
-        if (o->homeY < p->unk28) {
+        z = &D_800E6A20_zako[p->unk82];
+        if (z->homeY < p->unk28) {
             {
                 s16 v = -(*(volatile s16 *)&p->unk72 / 2);
-                s32 w = o->posY;
+                s32 w = z->posY;
                 s16 x = p->unk24;
                 p->unk72 = v;
                 p->unk28 = w;
-                sp10.vx = x;
+                pos.vx = x;
             }
-            sp10.vy = p->unk28;
-            sp10.vz = p->unk2C;
+            pos.vy = p->unk28;
+            pos.vz = p->unk2C;
         }
         p->unk7C = (p->unk7C + p->unk76) % 4096;
         p->unk7E = (p->unk7E + p->unk78) % 4096;

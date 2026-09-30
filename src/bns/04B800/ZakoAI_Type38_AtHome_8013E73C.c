@@ -1,11 +1,11 @@
 #include "ctx.h"
 #include "zako.h"
 
-s32 ZakoAI_Type38_AtHome_8013E73C(Zako *arg0) {
+s32 ZakoAI_Type38_AtHome_8013E73C(Zako *z) {
     s32 dx;
     s32 dz;
 
-    dx = arg0->homeX - arg0->posX;
-    dz = arg0->homeZ - arg0->posZ;
+    dx = z->homeX - z->posX;
+    dz = z->homeZ - z->posZ;
     return ((dx * dx) + (dz * dz)) < 0x121;
 }

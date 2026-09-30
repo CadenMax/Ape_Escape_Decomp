@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
 
-void ZakoAI_Type12_StartChase_8013FA20(Zako *arg0) {
-    arg0->state = 3;
-    arg0->unkA8 = 0;
-    arg0->flags.w |= 0x10000;
+void ZakoAI_Type12_StartChase_8013FA20(Zako *z) {
+    z->state = 3;
+    z->unkA8 = 0;
+    z->flags.w |= 0x10000;
 }

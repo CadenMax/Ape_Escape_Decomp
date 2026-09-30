@@ -17,21 +17,21 @@ extern Anim *D_80144F34_fxSlots;
 extern Zako D_800E6A20_zako[];
 extern void TrickCastle_DrawFadeQuad_8013D230(Half *, s32, s32, s32);
 
-void TrickCastle_FxRibbon_8013D628(Anim *arg0) {
-    Half sp[4];
+void TrickCastle_FxRibbon_8013D628(Anim *fx) {
+    Half quad[4];
     Anim *other;
     s32 mode;
 
-    other = &D_80144F34_fxSlots[arg0->unk11];
+    other = &D_80144F34_fxSlots[fx->unk11];
     mode = 4;
     if (other->unk10 != 0) {
-        sp[0] = arg0->h[0];
-        sp[1] = arg0->h[1];
-        sp[2] = other->h[0];
-        sp[3] = other->h[1];
-        if (D_800E6A20_zako[arg0->unk12].type == 0x3C) {
+        quad[0] = fx->h[0];
+        quad[1] = fx->h[1];
+        quad[2] = other->h[0];
+        quad[3] = other->h[1];
+        if (D_800E6A20_zako[fx->unk12].type == 0x3C) {
             mode = 8;
         }
-        TrickCastle_DrawFadeQuad_8013D230(sp, arg0->unk10 - 1, other->unk10 - 1, mode);
+        TrickCastle_DrawFadeQuad_8013D230(quad, fx->unk10 - 1, other->unk10 - 1, mode);
     }
 }

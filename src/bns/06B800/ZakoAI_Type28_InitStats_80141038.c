@@ -9,22 +9,22 @@ typedef struct UnkSub {
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void Zako_DisableCollision_80051E54(Zako *);
 
-void ZakoAI_Type28_InitStats_80141038(Zako *arg0) {
-    s16 temp;
+void ZakoAI_Type28_InitStats_80141038(Zako *z) {
+    s16 seed;
 
-    temp = (s16) arg0->homeX;
-    arg0->radius = 0xC8;
-    arg0->turnSpeed = 0x5B;
-    arg0->collFlags = -0x7EFD;
-    arg0->hitAnim = 5;
-    arg0->weight = 8;
-    arg0->size = 0xE;
-    arg0->drops = 1;
-    arg0->anim = 1;
-    arg0->shadowSize = 0;
-    arg0->attack = 0;
-    arg0->flags.w = arg0->flags.w & ~0x1000;
-    arg0->animFrame = ((UnkSub *)arg0->animTable)->unk4;
-    Obj_Countdown_800558AC(arg0, (s16) (temp % 60) + 0x3C);
-    Zako_DisableCollision_80051E54(arg0);
+    seed = (s16) z->homeX;
+    z->radius = 0xC8;
+    z->turnSpeed = 0x5B;
+    z->collFlags = -0x7EFD;
+    z->hitAnim = 5;
+    z->weight = 8;
+    z->size = 0xE;
+    z->drops = 1;
+    z->anim = 1;
+    z->shadowSize = 0;
+    z->attack = 0;
+    z->flags.w = z->flags.w & ~0x1000;
+    z->animFrame = ((UnkSub *)z->animTable)->unk4;
+    Obj_Countdown_800558AC(z, (s16) (seed % 60) + 0x3C);
+    Zako_DisableCollision_80051E54(z);
 }

@@ -17,30 +17,30 @@ extern Game D_800EC410_game;
 extern void Sound_PlaySEAt_80087AF8(s32, void *, s32);
 extern void GreatWall_RaiseTiltApply_8014019C(Ent *);
 
-s32 Gimmick_RaiseTiltUpdate_801400B8(Ent *arg0) {
-    u8 *sp;
+s32 Gimmick_RaiseTiltUpdate_801400B8(Ent *self) {
+    u8 *obj;
     s16 st;
 
-    sp = (u8 *)D_800EC410_game.roomObjs + arg0->id * 0x38;
-    st = arg0->state;
+    obj = (u8 *)D_800EC410_game.roomObjs + self->id * 0x38;
+    st = self->state;
     if (st != 2) {
         if ((st < 3) || (st == 4) || (st != 5)) {
             goto end;
         }
-        arg0->y += arg0->velUp;
-        if (arg0->y >= 0x4AB) {
-            arg0->y = 0x4AA;
-            arg0->state = 2;
-            Sound_PlaySEAt_80087AF8(0xB1, sp, 2);
+        self->y += self->velUp;
+        if (self->y >= 0x4AB) {
+            self->y = 0x4AA;
+            self->state = 2;
+            Sound_PlaySEAt_80087AF8(0xB1, obj, 2);
         }
     } else {
-        arg0->y -= arg0->velDown;
-        if (arg0->y < 0) {
-            arg0->y = 0;
-            arg0->state = 4;
+        self->y -= self->velDown;
+        if (self->y < 0) {
+            self->y = 0;
+            self->state = 4;
         }
     }
-    GreatWall_RaiseTiltApply_8014019C(arg0);
+    GreatWall_RaiseTiltApply_8014019C(self);
 end:
     return 0;
 }

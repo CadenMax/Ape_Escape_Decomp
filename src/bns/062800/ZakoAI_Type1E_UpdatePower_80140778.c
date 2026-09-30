@@ -11,34 +11,34 @@ extern void ZakoAI_Type1E_FlickerModel_80140554(Zako *);
 extern void Zako_LoadModel_80052058(Zako *, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 
-void ZakoAI_Type1E_UpdatePower_80140778(Zako *arg0) {
-    u8 temp_v1;
+void ZakoAI_Type1E_UpdatePower_80140778(Zako *z) {
+    u8 state;
 
     if (D_80145D24_type1EPowerTimer != 0) {
-        ZakoAI_Type1E_SparkSE_801405BC(arg0, 0xF);
-        ZakoAI_Type1E_PowerArcs_80140610(arg0, D_80145D24_type1EPowerTimer < 0x1E);
+        ZakoAI_Type1E_SparkSE_801405BC(z, 0xF);
+        ZakoAI_Type1E_PowerArcs_80140610(z, D_80145D24_type1EPowerTimer < 0x1E);
         D_80145D24_type1EPowerTimer -= 1;
-        if (arg0->state != 8) {
-            if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
-                if (arg0->state != 3) {
+        if (z->state != 8) {
+            if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+                if (z->state != 3) {
                     D_80145D24_type1EPowerTimer = 0x1F;
-                    arg0->state = 8;
-                    arg0->anim = 0xA;
-                    arg0->animFrame = arg0->animTable[0x14];
-                    Obj_PlaySE_80055424(arg0, 0xB5);
+                    z->state = 8;
+                    z->anim = 0xA;
+                    z->animFrame = z->animTable[0x14];
+                    Obj_PlaySE_80055424(z, 0xB5);
                 }
             } else {
-                arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0xFA, arg0->posX, (s16)(arg0->posY - 0x15E), (s16)arg0->posZ, 0x401, 0x203);
+                z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0xFA, z->posX, (s16)(z->posY - 0x15E), (s16)z->posZ, 0x401, 0x203);
             }
         }
         if (D_80145D24_type1EPowerTimer != 0) {
-            temp_v1 = arg0->state;
-            if ((temp_v1 == 3) || (temp_v1 == 8)) {
-                ZakoAI_Type1E_FlickerModel_80140554(arg0);
+            state = z->state;
+            if ((state == 3) || (state == 8)) {
+                ZakoAI_Type1E_FlickerModel_80140554(z);
                 return;
             }
         }
-        Zako_LoadModel_80052058(arg0, 0x1E);
-        Obj_Countdown_800558AC(arg0, 0x78);
+        Zako_LoadModel_80052058(z, 0x1E);
+        Obj_Countdown_800558AC(z, 0x78);
     }
 }

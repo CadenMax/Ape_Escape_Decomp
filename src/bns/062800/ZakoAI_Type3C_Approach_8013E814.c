@@ -8,11 +8,11 @@ extern void ZakoAI_Type3C_StartAttack_8013E4C4(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void ZakoAI_Type3C_StepSE_8013E654(Zako *, s32, s32);
 
-void ZakoAI_Type3C_Approach_8013E814(Zako *arg0) {
-    Zako_MoveTowardPlayer_800555F8(arg0, ZakoAI_Type3C_MoveSpeed_8013E308());
-    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x2BC) == 0) {
-        ZakoAI_Type3C_StartAttack_8013E4C4(arg0, 0xB);
+void ZakoAI_Type3C_Approach_8013E814(Zako *z) {
+    Zako_MoveTowardPlayer_800555F8(z, ZakoAI_Type3C_MoveSpeed_8013E308());
+    if (Zako_IsPlayerOutOfRange_8005656C(z, z->posX, z->posY, z->posZ, 0x2BC) == 0) {
+        ZakoAI_Type3C_StartAttack_8013E4C4(z, 0xB);
     }
-    Obj_ApplyVelocity_80055510(arg0);
-    ZakoAI_Type3C_StepSE_8013E654(arg0, 0, 0x12);
+    Obj_ApplyVelocity_80055510(z);
+    ZakoAI_Type3C_StepSE_8013E654(z, 0, 0x12);
 }

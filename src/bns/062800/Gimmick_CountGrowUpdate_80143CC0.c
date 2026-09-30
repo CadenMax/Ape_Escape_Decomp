@@ -23,58 +23,58 @@ extern void Sound_SetSEPosVolume_80087C0C(s32 a, s32 b, s32 c, RoomObj *d);
 extern void Sound_StopSE_80088144(s32 a, s32 b);
 extern void TrickCastle_CountGrowApply_80143E94(RoomObj *a, SoundObj *b);
 
-s32 Gimmick_CountGrowUpdate_80143CC0(SoundObj *arg0, s32 arg1) {
-    s32 var_a1;
-    RoomObj *sp;
+s32 Gimmick_CountGrowUpdate_80143CC0(SoundObj *self, s32 count) {
+    s32 cur;
+    RoomObj *obj;
     SpawnEntry *ent;
 
-    var_a1 = arg1;
-    sp = &D_800EC410_game.roomObjs[arg0->unk4];
-    if (arg0->unkA >= 0) {
-        ent = &D_800EC410_game.spawnEntries[arg0->unkA];
-        var_a1 = ent->count;
+    cur = count;
+    obj = &D_800EC410_game.roomObjs[self->unk4];
+    if (self->unkA >= 0) {
+        ent = &D_800EC410_game.spawnEntries[self->unkA];
+        cur = ent->count;
     }
 
-    switch (arg0->state) {
+    switch (self->state) {
     case 0:
-        if (var_a1 < arg0->unk6) {
-            arg0->state = 2;
+        if (cur < self->unk6) {
+            self->state = 2;
         } else {
-            arg0->unk6 = var_a1;
-            if (var_a1 >= 0x1000) {
-                arg0->unk6 = 0x1000;
-                arg0->state = 1;
-                arg0->unk12 = arg0->unkC;
+            self->unk6 = cur;
+            if (cur >= 0x1000) {
+                self->unk6 = 0x1000;
+                self->state = 1;
+                self->unk12 = self->unkC;
             }
         }
         break;
     case 1:
-        if (--arg0->unk12 < 0) {
-            arg0->state = 2;
+        if (--self->unk12 < 0) {
+            self->state = 2;
         }
         break;
     case 2:
-        arg0->unk6 -= arg0->unkE;
-        if (arg0->unk6 < var_a1) {
-            arg0->unk6 = var_a1;
-            arg0->state = 0;
-        } else if (arg0->unk6 < arg0->unk10) {
-            arg0->unk6 = arg0->unk10;
-            arg0->state = 0;
+        self->unk6 -= self->unkE;
+        if (self->unk6 < cur) {
+            self->unk6 = cur;
+            self->state = 0;
+        } else if (self->unk6 < self->unk10) {
+            self->unk6 = self->unk10;
+            self->state = 0;
         }
         break;
     }
 
-    if (arg0->unk6 != arg0->unk10) {
-        if (arg0->unk14 < 0) {
-            arg0->unk14 = Sound_PlayLooped_800879B8(1, 0x7F);
+    if (self->unk6 != self->unk10) {
+        if (self->unk14 < 0) {
+            self->unk14 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->unk14, 0x1800, sp);
+            Sound_SetSEPosVolume_80087C0C(0x7F, self->unk14, 0x1800, obj);
         }
-    } else if (arg0->unk14 >= 0) {
-        Sound_StopSE_80088144(0x7F, arg0->unk14);
-        arg0->unk14 = -1;
+    } else if (self->unk14 >= 0) {
+        Sound_StopSE_80088144(0x7F, self->unk14);
+        self->unk14 = -1;
     }
-    TrickCastle_CountGrowApply_80143E94(sp, arg0);
+    TrickCastle_CountGrowApply_80143E94(obj, self);
     return 0;
 }

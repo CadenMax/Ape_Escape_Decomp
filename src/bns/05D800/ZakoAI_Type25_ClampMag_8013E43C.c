@@ -2,18 +2,18 @@
 
 extern int abs(int);
 
-s32 ZakoAI_Type25_ClampMag_8013E43C(s32 arg0, s32 arg1) {
+s32 ZakoAI_Type25_ClampMag_8013E43C(s32 value, s32 limit) {
     s32 magnitude;
 
-    magnitude = abs(arg0);
-    if (arg1 >= magnitude) {
-        return arg0;
+    magnitude = abs(value);
+    if (limit >= magnitude) {
+        return value;
     }
-    if (arg0 <= 0) {
+    if (value <= 0) {
         goto negative;
     } else {
-        return arg1;
+        return limit;
     }
 negative:
-    return -arg1;
+    return -limit;
 }

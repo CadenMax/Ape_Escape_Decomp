@@ -7,11 +7,11 @@ typedef struct Unk80140234B {
     s16 unk4;
 } Unk80140234B;
 
-void ZakoAI_Type30_FollowParent_80140234(Zako *arg0, Zako *arg1) {
-    Unk80140234B *temp_v1;
+void ZakoAI_Type30_FollowParent_80140234(Zako *z, Zako *parent) {
+    Unk80140234B *attach;
 
-    temp_v1 = (Unk80140234B *)arg1->attach0;
-    arg0->posX = temp_v1->unk0;
-    arg0->posY = temp_v1->unk2 + 0xBE;
-    arg0->posZ = temp_v1->unk4;
+    attach = (Unk80140234B *)parent->attach0;
+    z->posX = attach->unk0;
+    z->posY = attach->unk2 + 0xBE;
+    z->posZ = attach->unk4;
 }

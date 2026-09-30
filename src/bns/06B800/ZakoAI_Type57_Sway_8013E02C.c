@@ -4,17 +4,17 @@
 extern s32 func_8002FB70(s32);
 extern void Zako_StepOrbitAngle_80055A08(Zako *, s16);
 
-void ZakoAI_Type57_Sway_8013E02C(Zako *arg0, s16 arg1, s32 arg2, s32 arg3) {
-    s32 temp_s4;
-    s32 temp_v0;
+void ZakoAI_Type57_Sway_8013E02C(Zako *z, s16 speed, s32 amp, s32 vertical) {
+    s32 prev;
+    s32 delta;
 
-    temp_s4 = (func_8002FB70(arg0->orbitAngle) * arg2) >> 0xC;
-    Zako_StepOrbitAngle_80055A08(arg0, arg1);
-    if (arg3 == 0) {
-        temp_v0 = ((func_8002FB70(arg0->orbitAngle) * arg2) >> 0xC) - temp_s4;
-        arg0->velX = arg0->velX + ((arg0->dir.vz * temp_v0) >> 0xC);
-        arg0->velZ = arg0->velZ - ((arg0->dir.vx * temp_v0) >> 0xC);
+    prev = (func_8002FB70(z->orbitAngle) * amp) >> 0xC;
+    Zako_StepOrbitAngle_80055A08(z, speed);
+    if (vertical == 0) {
+        delta = ((func_8002FB70(z->orbitAngle) * amp) >> 0xC) - prev;
+        z->velX = z->velX + ((z->dir.vz * delta) >> 0xC);
+        z->velZ = z->velZ - ((z->dir.vx * delta) >> 0xC);
     } else {
-        arg0->velY = (func_8002FB70(arg0->orbitAngle) * arg2) >> 0xC;
+        z->velY = (func_8002FB70(z->orbitAngle) * amp) >> 0xC;
     }
 }

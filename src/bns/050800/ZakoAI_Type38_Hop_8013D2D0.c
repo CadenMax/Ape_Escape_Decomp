@@ -18,36 +18,36 @@ extern s32 Zako_UpdateLeap_800572EC(Zako *);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 
-void ZakoAI_Type38_Hop_8013D2D0(Zako *arg0) {
-    if (ZakoAI_Type38_OnGround_8013D1E0(arg0) != 0) {
-        if (ZakoAI_Type38_PlayerNearHome_8013D210(arg0) != 0) {
-            Zako_TurnToPlayer_8005698C(arg0);
-            arg0->unkA8 = 1;
+void ZakoAI_Type38_Hop_8013D2D0(Zako *z) {
+    if (ZakoAI_Type38_OnGround_8013D1E0(z) != 0) {
+        if (ZakoAI_Type38_PlayerNearHome_8013D210(z) != 0) {
+            Zako_TurnToPlayer_8005698C(z);
+            z->unkA8 = 1;
         } else {
-            Obj_TurnToward_8005687C(arg0, (s16)(arg0->homeX - arg0->posX), (s16)(arg0->homeZ - arg0->posZ), 0, arg0->turnSpeed);
-            arg0->unkA8 = 0;
-            if (ZakoAI_Type38_AtHome_8013D240(arg0) != 0) {
-                arg0->state = 5;
-                arg0->anim = 4;
-                arg0->animFrame = ((AnimStep *)arg0->animTable)[4].unk0;
+            Obj_TurnToward_8005687C(z, (s16)(z->homeX - z->posX), (s16)(z->homeZ - z->posZ), 0, z->turnSpeed);
+            z->unkA8 = 0;
+            if (ZakoAI_Type38_AtHome_8013D240(z) != 0) {
+                z->state = 5;
+                z->anim = 4;
+                z->animFrame = ((AnimStep *)z->animTable)[4].unk0;
             }
         }
-        if (arg0->animFrame == ((AnimStep *)arg0->animTable)[arg0->anim].unk0 + 8) {
-            ZakoAI_Type38_Leap_8013D000(arg0);
+        if (z->animFrame == ((AnimStep *)z->animTable)[z->anim].unk0 + 8) {
+            ZakoAI_Type38_Leap_8013D000(z);
         }
     } else {
-        arg0->velY = arg0->velY + arg0->unkA8;
-        ZakoAI_Type38_SnapHome_8013D27C(arg0);
-        if (arg0->unkDD == 0) {
-            if (Zako_UpdateLeap_800572EC(arg0) != 0) {
-                arg0->unkDD = 1;
+        z->velY = z->velY + z->unkA8;
+        ZakoAI_Type38_SnapHome_8013D27C(z);
+        if (z->unkDD == 0) {
+            if (Zako_UpdateLeap_800572EC(z) != 0) {
+                z->unkDD = 1;
             }
         }
     }
-    if (Zako_PopHitResult_8005830C(arg0, 0) == 6) {
-        arg0->state = 4;
-        Obj_Countdown_800558AC(arg0, 30);
+    if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+        z->state = 4;
+        Obj_Countdown_800558AC(z, 30);
     } else {
-        ZakoAI_Type38_AddHitSphere_8013D0EC(arg0);
+        ZakoAI_Type38_AddHitSphere_8013D0EC(z);
     }
 }

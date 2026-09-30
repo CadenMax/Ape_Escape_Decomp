@@ -19,39 +19,39 @@ typedef struct Entity {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-extern void func_8002FCE0(SVECTOR *arg0, s32 arg1);
+extern void func_8002FCE0(SVECTOR *g, s32 arg1);
 extern void Sound_PlaySE_800878D0(s32);
 
-s32 Gimmick_TipUpUpdate_801409F8(Entity *arg0) {
-    SVECTOR sp10;
-    RoomObj *e;
-    SpawnEntry *b;
+s32 Gimmick_TipUpUpdate_801409F8(Entity *g) {
+    SVECTOR rot;
+    RoomObj *obj;
+    SpawnEntry *spawn;
 
-    e = &D_800EC410_game.roomObjs[arg0->unk04];
-    switch (arg0->unk02) {
+    obj = &D_800EC410_game.roomObjs[g->unk04];
+    switch (g->unk02) {
     case 4:
-        b = D_800EC410_game.spawnEntries + arg0->unk12;
-        if (b->unk6 != 0) {
-            arg0->unk02 = 5;
+        spawn = D_800EC410_game.spawnEntries + g->unk12;
+        if (spawn->unk6 != 0) {
+            g->unk02 = 5;
         }
         break;
     case 5:
-        arg0->unk06 += arg0->unk08;
-        if ((s16)arg0->unk06 == arg0->unk08 * 3) {
+        g->unk06 += g->unk08;
+        if ((s16)g->unk06 == g->unk08 * 3) {
             Sound_PlaySE_800878D0(0xB7);
         }
-        if ((s16)arg0->unk06 > 0x400) {
-            arg0->unk06 = 0x400;
-            arg0->unk02 = 1;
-            e->x = e->baseX - e->sizeX + 0x40;
-            e->sizeY = e->sizeY + e->sizeX * 2;
-            e->sizeX = 0x40;
-            e->flags &= 0x7FFF;
+        if ((s16)g->unk06 > 0x400) {
+            g->unk06 = 0x400;
+            g->unk02 = 1;
+            obj->x = obj->baseX - obj->sizeX + 0x40;
+            obj->sizeY = obj->sizeY + obj->sizeX * 2;
+            obj->sizeX = 0x40;
+            obj->flags &= 0x7FFF;
         }
-        sp10.vx = sp10.vy = 0;
-        sp10.vz = -arg0->unk06;
-        if (arg0->unk0C >= 0) {
-            func_8002FCE0(&sp10, D_800B4E24_roomModels[arg0->unk0C].mtx);
+        rot.vx = rot.vy = 0;
+        rot.vz = -g->unk06;
+        if (g->unk0C >= 0) {
+            func_8002FCE0(&rot, D_800B4E24_roomModels[g->unk0C].mtx);
         }
         break;
     case 3:

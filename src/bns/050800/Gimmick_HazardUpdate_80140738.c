@@ -16,34 +16,34 @@ extern Game D_800EC410_game;
 void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 void Gimmick_HazardBox_80091E04(s32, Box *, s32);
 
-s32 Gimmick_HazardUpdate_80140738(SpawnEntry *arg0) {
-    Box sp10;
-    RoomObj *ent;
-    s16 temp_v1;
+s32 Gimmick_HazardUpdate_80140738(SpawnEntry *e) {
+    Box box;
+    RoomObj *obj;
+    s16 kind;
 
-    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
-    ent->flags |= 0x8000;
-    if (ent->unk22 == 0x64) {
-        Sound_PlaySEAt_80087AF8(0xB7, ent);
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    obj->flags |= 0x8000;
+    if (obj->unk22 == 0x64) {
+        Sound_PlaySEAt_80087AF8(0xB7, obj);
     }
-    temp_v1 = arg0->unk8;
-    if (temp_v1 >= 0) {
-        if (temp_v1 < 2) {
-            if (ent->sizeX < 0x40) {
+    kind = e->unk8;
+    if (kind >= 0) {
+        if (kind < 2) {
+            if (obj->sizeX < 0x40) {
                 return 0;
             }
-        } else if (temp_v1 < 4) {
-            if (ent->sizeZ < 0x40) {
+        } else if (kind < 4) {
+            if (obj->sizeZ < 0x40) {
                 return 0;
             }
         }
     }
-    sp10.x0 = ent->x;
-    sp10.y0 = ent->y + 0x20;
-    sp10.z0 = ent->z;
-    sp10.x1 = ent->sizeX + 0x60;
-    sp10.y1 = ent->sizeY + 0x40;
-    sp10.z1 = ent->sizeZ + 0x60;
-    Gimmick_HazardBox_80091E04(arg0->unk8, &sp10, 0x80);
+    box.x0 = obj->x;
+    box.y0 = obj->y + 0x20;
+    box.z0 = obj->z;
+    box.x1 = obj->sizeX + 0x60;
+    box.y1 = obj->sizeY + 0x40;
+    box.z1 = obj->sizeZ + 0x60;
+    Gimmick_HazardBox_80091E04(e->unk8, &box, 0x80);
     return 0;
 }

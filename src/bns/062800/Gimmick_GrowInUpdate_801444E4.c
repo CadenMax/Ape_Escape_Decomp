@@ -25,27 +25,27 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void EventCam_Start_8004D3BC(s32);
 extern void Matrix_FromScale_800147F0(Scale *, s32);
 
-s32 Gimmick_GrowInUpdate_801444E4(Ent *arg0) {
-    Scale sp10;
+s32 Gimmick_GrowInUpdate_801444E4(Ent *self) {
+    Scale scale;
     RoomObj *obj;
-    SpawnEntry *sub;
-    s16 temp;
-    s32 lim;
-    s32 idx;
+    SpawnEntry *trigger;
+    s16 timer;
+    s32 duration;
+    s32 model;
     s32 state;
 
-    obj = &D_800EC410_game.roomObjs[arg0->unk4];
-    state = arg0->unk2;
+    obj = &D_800EC410_game.roomObjs[self->unk4];
+    state = self->unk2;
     if (state != 1) {
         if (state < 2) {
             if (state == 0) {
-                sub = &D_800EC410_game.spawnEntries[arg0->unk8];
-                if (sub->state == 1) {
-                    arg0->unk2 = 1;
-                    arg0->unk6 = 0;
-                    idx = obj->model;
-                    if (idx >= 0) {
-                        D_800B4E24_roomModels[idx].areaMask = 0xFFFFU;
+                trigger = &D_800EC410_game.spawnEntries[self->unk8];
+                if (trigger->state == 1) {
+                    self->unk2 = 1;
+                    self->unk6 = 0;
+                    model = obj->model;
+                    if (model >= 0) {
+                        D_800B4E24_roomModels[model].areaMask = 0xFFFFU;
                     }
                     obj->flags = obj->flags & 0x7FFF;
                     Sound_PlaySE_800878D0(0x9C);
@@ -55,22 +55,22 @@ s32 Gimmick_GrowInUpdate_801444E4(Ent *arg0) {
             }
         }
     } else {
-        lim = arg0->unkA;
-        temp = arg0->unk6 + 1;
-        arg0->unk6 = temp;
-        if (lim < temp) {
-            arg0->unk2 = 2;
+        duration = self->unkA;
+        timer = self->unk6 + 1;
+        self->unk6 = timer;
+        if (duration < timer) {
+            self->unk2 = 2;
             Sound_PlaySE_800878D0(0x9C);
             obj->sizeZ = obj->unk36;
         } else {
-            obj->sizeZ = obj->unk36 * temp / lim;
+            obj->sizeZ = obj->unk36 * timer / duration;
         }
-        sp10.y = 0x1000;
-        sp10.x = 0x1000;
-        sp10.z = (arg0->unk6 << 12) / arg0->unkA;
-        idx = obj->model;
-        if (idx >= 0) {
-            Matrix_FromScale_800147F0(&sp10, D_800B4E24_roomModels[idx].mtx);
+        scale.y = 0x1000;
+        scale.x = 0x1000;
+        scale.z = (self->unk6 << 12) / self->unkA;
+        model = obj->model;
+        if (model >= 0) {
+            Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[model].mtx);
         }
     }
     return 0;

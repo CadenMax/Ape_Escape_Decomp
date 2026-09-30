@@ -19,32 +19,32 @@ typedef struct Entity {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-extern void func_8002FCE0(SVECTOR *arg0, s32 arg1);
+extern void func_8002FCE0(SVECTOR *g, s32 arg1);
 
-s32 Gimmick_TipUpInit_801408E0(Entity *arg0) {
-    SVECTOR sp10;
-    RoomObj *e;
-    SpawnEntry *b;
+s32 Gimmick_TipUpInit_801408E0(Entity *g) {
+    SVECTOR rot;
+    RoomObj *obj;
+    SpawnEntry *spawn;
 
-    e = &D_800EC410_game.roomObjs[arg0->unk04];
-    e->baseX = e->x;
-    e->baseY = e->y;
-    e->baseZ = e->z;
-    b = D_800EC410_game.spawnEntries + arg0->unk12;
-    if (b->unk6 != 0) {
-        arg0->unk06 = 0x400;
-        arg0->unk02 = 1;
-        e->x = e->baseX - e->sizeX + 0x40;
-        e->sizeY = e->sizeY + e->sizeX * 2;
-        e->sizeX = 0x40;
-        sp10.vx = sp10.vy = 0;
-        sp10.vz = -arg0->unk06;
-        if (arg0->unk0C >= 0) {
-            func_8002FCE0(&sp10, D_800B4E24_roomModels[arg0->unk0C].mtx);
+    obj = &D_800EC410_game.roomObjs[g->unk04];
+    obj->baseX = obj->x;
+    obj->baseY = obj->y;
+    obj->baseZ = obj->z;
+    spawn = D_800EC410_game.spawnEntries + g->unk12;
+    if (spawn->unk6 != 0) {
+        g->unk06 = 0x400;
+        g->unk02 = 1;
+        obj->x = obj->baseX - obj->sizeX + 0x40;
+        obj->sizeY = obj->sizeY + obj->sizeX * 2;
+        obj->sizeX = 0x40;
+        rot.vx = rot.vy = 0;
+        rot.vz = -g->unk06;
+        if (g->unk0C >= 0) {
+            func_8002FCE0(&rot, D_800B4E24_roomModels[g->unk0C].mtx);
         }
     } else {
-        arg0->unk02 = 4;
-        arg0->unk06 = 0;
+        g->unk02 = 4;
+        g->unk06 = 0;
     }
     return 0;
 }

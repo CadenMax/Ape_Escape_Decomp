@@ -3,13 +3,13 @@
 
 extern s32 Math_AngleXZ_80046360(s32, s32);
 
-void ZakoAI_Type10_StartReturn_801413F8(Zako *arg0) {
-    s32 temp;
+void ZakoAI_Type10_StartReturn_801413F8(Zako *z) {
+    s32 angle;
 
-    arg0->state = 4;
-    arg0->anim = 0;
-    arg0->animFrame = *arg0->animTable;
-    arg0->flags.w = arg0->flags.w & 0xFF3FFFFF;
-    temp = Math_AngleXZ_80046360(arg0->homeX - arg0->posX, arg0->homeZ - arg0->posZ);
-    arg0->orbitAngle = (temp + 0x1000) % 0x1000;
+    z->state = 4;
+    z->anim = 0;
+    z->animFrame = *z->animTable;
+    z->flags.w = z->flags.w & 0xFF3FFFFF;
+    angle = Math_AngleXZ_80046360(z->homeX - z->posX, z->homeZ - z->posZ);
+    z->orbitAngle = (angle + 0x1000) % 0x1000;
 }

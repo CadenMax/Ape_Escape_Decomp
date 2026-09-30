@@ -12,17 +12,17 @@ typedef struct Actor {
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_TriggerCamInit_80141BE4(Actor *arg0) {
-    s32 temp_v1;
-    SpawnEntry *p;
+s32 Gimmick_TriggerCamInit_80141BE4(Actor *self) {
+    s32 state;
+    SpawnEntry *target;
 
-    arg0->unk6 = 0;
-    p = D_800EC410_game.spawnEntries + arg0->unk8;
-    temp_v1 = p->state;
-    if (temp_v1 == 1) {
-        arg0->unk2 = temp_v1;
+    self->unk6 = 0;
+    target = D_800EC410_game.spawnEntries + self->unk8;
+    state = target->state;
+    if (state == 1) {
+        self->unk2 = state;
     } else {
-        arg0->unk2 = 0;
+        self->unk2 = 0;
     }
     return 0;
 }

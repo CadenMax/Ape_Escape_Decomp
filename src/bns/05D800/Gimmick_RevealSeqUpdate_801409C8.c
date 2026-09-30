@@ -18,29 +18,29 @@ typedef struct Thing {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_RevealSeqUpdate_801409C8(Thing *arg0) {
-    s16 sp[8];
-    s32 num;
-    s32 den;
-    RoomObj *e;
+s32 Gimmick_RevealSeqUpdate_801409C8(Thing *self) {
+    s16 ids[8];
+    s32 elapsed;
+    s32 interval;
+    RoomObj *obj;
 
-    arg0->unk6 = arg0->unk6 + 1;
-    if ((s16)arg0->unk6 < (s16)arg0->unkA * 2) {
-        if ((s16)arg0->unk6 >= ((s16)arg0->unk14 / 2) * 2) {
-            sp[0] = arg0->unkC >> 8;
-            sp[1] = (u8)arg0->unkC;
-            sp[2] = arg0->unkE >> 8;
-            sp[3] = (u8)arg0->unkE;
-            sp[4] = arg0->unk10 >> 8;
-            sp[5] = (u8)arg0->unk10;
-            sp[6] = arg0->unk12 >> 8;
-            sp[7] = (u8)arg0->unk12;
-            num = (s16)arg0->unk6 - ((s16)arg0->unk14 / 2) * 2;
-            den = (s16)arg0->unk14 * 2;
-            if ((num % den) == 0) {
-                e = &D_800EC410_game.roomObjs[sp[num / den]];
-                e->flags = (e->flags & 0xFFF0) | 2;
-                D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
+    self->unk6 = self->unk6 + 1;
+    if ((s16)self->unk6 < (s16)self->unkA * 2) {
+        if ((s16)self->unk6 >= ((s16)self->unk14 / 2) * 2) {
+            ids[0] = self->unkC >> 8;
+            ids[1] = (u8)self->unkC;
+            ids[2] = self->unkE >> 8;
+            ids[3] = (u8)self->unkE;
+            ids[4] = self->unk10 >> 8;
+            ids[5] = (u8)self->unk10;
+            ids[6] = self->unk12 >> 8;
+            ids[7] = (u8)self->unk12;
+            elapsed = (s16)self->unk6 - ((s16)self->unk14 / 2) * 2;
+            interval = (s16)self->unk14 * 2;
+            if ((elapsed % interval) == 0) {
+                obj = &D_800EC410_game.roomObjs[ids[elapsed / interval]];
+                obj->flags = (obj->flags & 0xFFF0) | 2;
+                D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
         }
     }

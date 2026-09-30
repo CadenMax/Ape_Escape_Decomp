@@ -26,9 +26,9 @@ typedef struct Obj {
 extern void Zako_LoadModel_80052058(Obj *, void *);
 extern void Zako_LoadAnims_800520C8(Obj *, void *);
 
-void ZakoAI_Type26_BindShotModel_8013DF78(Obj *src, Obj *dst, void *arg2) {
-    Zako_LoadModel_80052058(dst, arg2);
-    Zako_LoadAnims_800520C8(dst, arg2);
+void ZakoAI_Type26_BindShotModel_8013DF78(Obj *src, Obj *dst, void *modelId) {
+    Zako_LoadModel_80052058(dst, modelId);
+    Zako_LoadAnims_800520C8(dst, modelId);
     dst->unk5C = 0;
     dst->u60.h.d = 3;
     dst->u60.blk = src->u60.blk;

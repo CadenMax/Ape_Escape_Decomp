@@ -8,14 +8,14 @@ extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_PlaySE_800878D0(s32, RoomObj *);
 
-s32 Gimmick_RiseUpdate_80142164(SpawnEntry *arg0) {
-    RoomObj *entry;
+s32 Gimmick_RiseUpdate_80142164(SpawnEntry *e) {
+    RoomObj *obj;
     s16 val;
     s16 div;
     s16 state;
 
-    entry = &D_800EC410_game.roomObjs[arg0->roomObj];
-    state = arg0->state;
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    state = e->state;
     if (state == 4) {
         goto end;
     }
@@ -25,29 +25,29 @@ s32 Gimmick_RiseUpdate_80142164(SpawnEntry *arg0) {
     if (state != 5) {
         goto end;
     }
-    if (arg0->unk6 == 0) {
-        Sound_PlaySE_800878D0(0xAD, entry);
+    if (e->unk6 == 0) {
+        Sound_PlaySE_800878D0(0xAD, obj);
     }
-    val = arg0->unk6 + 0x20;
-    arg0->unk6 = val;
-    if (entry->sizeY < val) {
-        arg0->unk6 = entry->sizeY;
-        arg0->state = 1;
-        arg0->unkA = 0x2000;
-        if (entry->model >= 0) {
-            D_800B4E24_roomModels[entry->model].areaMask = 0;
+    val = e->unk6 + 0x20;
+    e->unk6 = val;
+    if (obj->sizeY < val) {
+        e->unk6 = obj->sizeY;
+        e->state = 1;
+        e->unkA = 0x2000;
+        if (obj->model >= 0) {
+            D_800B4E24_roomModels[obj->model].areaMask = 0;
         }
-        entry->flags |= 0x8000;
+        obj->flags |= 0x8000;
     } else {
-        entry->y -= 0x20;
-        div = entry->sizeY / 32;
-        arg0->unkA += 0x2000 / div;
-        if (arg0->unkA > 0x2000) {
-            arg0->unkA = 0x2000;
+        obj->y -= 0x20;
+        div = obj->sizeY / 32;
+        e->unkA += 0x2000 / div;
+        if (e->unkA > 0x2000) {
+            e->unkA = 0x2000;
         }
     }
-    if (entry->model >= 0) {
-        D_800B4E24_roomModels[entry->model].frame = arg0->unkA;
+    if (obj->model >= 0) {
+        D_800B4E24_roomModels[obj->model].frame = e->unkA;
     }
 end:
     return 0;

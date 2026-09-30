@@ -8,19 +8,19 @@ typedef struct AnimEntry {
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type0D_FireShot_801422E8(Zako *arg0) {
-    if (((arg0->flags.w >> 2) & 1) == 0) {
-        if ((arg0->anim == 2) &&
-            (arg0->animFrame == ((AnimEntry *) arg0->animTable)[arg0->anim].unk0 + 7)) {
-            arg0->velX = (arg0->dir.vx * 15) >> 11;
-            arg0->velY = (arg0->dir.vy * 15) >> 11;
-            arg0->velZ = (arg0->dir.vz * 15) >> 11;
-            arg0->unkBC = arg0->posX + (arg0->velX * 2);
-            arg0->unkBE = arg0->posY + (arg0->velY * 2);
-            arg0->unkC0 = arg0->posZ + (arg0->velZ * 2);
-            Obj_PlaySE_80055424(arg0, 0x4D);
-            arg0->unk8F = 1;
-            arg0->flags.w |= 1;
+void ZakoAI_Type0D_FireShot_801422E8(Zako *z) {
+    if (((z->flags.w >> 2) & 1) == 0) {
+        if ((z->anim == 2) &&
+            (z->animFrame == ((AnimEntry *) z->animTable)[z->anim].unk0 + 7)) {
+            z->velX = (z->dir.vx * 15) >> 11;
+            z->velY = (z->dir.vy * 15) >> 11;
+            z->velZ = (z->dir.vz * 15) >> 11;
+            z->unkBC = z->posX + (z->velX * 2);
+            z->unkBE = z->posY + (z->velY * 2);
+            z->unkC0 = z->posZ + (z->velZ * 2);
+            Obj_PlaySE_80055424(z, 0x4D);
+            z->unk8F = 1;
+            z->flags.w |= 1;
         }
     }
 }

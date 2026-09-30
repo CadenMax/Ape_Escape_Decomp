@@ -14,46 +14,46 @@ typedef struct Anim {
 } Anim;
 
 extern Game D_800EC410_game;
-s32 Gimmick_SpinRampUpdate_80142DB0(Anim *arg0) {
-    RoomObj *ent;
-    SpawnEntry *sub;
-    s32 t;
-    s32 u;
+s32 Gimmick_SpinRampUpdate_80142DB0(Anim *self) {
+    RoomObj *obj;
+    SpawnEntry *trigger;
+    s32 angle;
+    s32 spin;
 
-    ent = &D_800EC410_game.roomObjs[arg0->unk4];
-    switch (arg0->unk2) {
+    obj = &D_800EC410_game.roomObjs[self->unk4];
+    switch (self->unk2) {
     case 0:
-        sub = &D_800EC410_game.spawnEntries[arg0->unk8];
-        if (sub->state == 2) {
-            arg0->unk2 = 1;
-            arg0->unk6 = 0;
-            if (arg0->unkA == 2) {
-                ent->unk1C = 2;
-                ent->unk36 = 0;
-                ent->kind |= 0x103;
-                ent->flags = (ent->flags & 0xFFF0) | 2;
-                t = ent->phase * 2;
-                ent->phase = t / 360;
+        trigger = &D_800EC410_game.spawnEntries[self->unk8];
+        if (trigger->state == 2) {
+            self->unk2 = 1;
+            self->unk6 = 0;
+            if (self->unkA == 2) {
+                obj->unk1C = 2;
+                obj->unk36 = 0;
+                obj->kind |= 0x103;
+                obj->flags = (obj->flags & 0xFFF0) | 2;
+                angle = obj->phase * 2;
+                obj->phase = angle / 360;
             }
         }
         break;
     case 1:
-        arg0->unk6++;
-        if (arg0->unkE < arg0->unk6) {
-            arg0->unk2 = 2;
-            arg0->unk6 = arg0->unkE;
+        self->unk6++;
+        if (self->unkE < self->unk6) {
+            self->unk2 = 2;
+            self->unk6 = self->unkE;
         }
-        if (arg0->unkA == 1) {
-            ent->unk2E = 360 - (arg0->unk6 * (360 - __builtin_abs(arg0->unkC))) / arg0->unkE;
-            if (arg0->unkC < 0) {
-                u = ent->unk2E;
-                ent->unk2E = -u;
+        if (self->unkA == 1) {
+            obj->unk2E = 360 - (self->unk6 * (360 - __builtin_abs(self->unkC))) / self->unkE;
+            if (self->unkC < 0) {
+                spin = obj->unk2E;
+                obj->unk2E = -spin;
             }
-        } else if (arg0->unkA == 2) {
-            ent->unk2C = 360 - (arg0->unk6 * (360 - __builtin_abs(arg0->unkC))) / arg0->unkE;
-            if (arg0->unkC < 0) {
-                u = ent->unk2C;
-                ent->unk2C = -u;
+        } else if (self->unkA == 2) {
+            obj->unk2C = 360 - (self->unk6 * (360 - __builtin_abs(self->unkC))) / self->unkE;
+            if (self->unkC < 0) {
+                spin = obj->unk2C;
+                obj->unk2C = -spin;
             }
         }
         break;

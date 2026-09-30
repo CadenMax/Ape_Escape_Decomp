@@ -31,35 +31,35 @@ extern s32 D_800EC2CC_playerPosZ;
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern void Gimmick_HazardBox_80091E04(s32, Vec6 *, s32);
 
-s32 Gimmick_CarriedHazardUpdate_8013F240(MyActor *arg0, s32 arg1) {
-    Vec6 sp10;
-    RoomObj *base;
-    RoomObj *sp;
-    RoomObj *ap;
-    s32 var;
+s32 Gimmick_CarriedHazardUpdate_8013F240(MyActor *self, s32 arg1) {
+    Vec6 box;
+    RoomObj *objs;
+    RoomObj *obj;
+    RoomObj *carrier;
+    s32 kind;
 
-    base = D_800EC410_game.roomObjs;
-    sp = &base[arg0->unk4];
-    ap = &base[arg0->unkA];
-    sp->x += ap->x - arg0->unkC;
-    sp->y += ap->y - arg0->unkE;
-    sp->z += ap->z - arg0->unk10;
-    if (sp->model >= 0) {
-        D_800B4E24_roomModels[sp->model].posX += ap->x - arg0->unkC;
-        D_800B4E24_roomModels[sp->model].posY += ap->y - arg0->unkE;
-        D_800B4E24_roomModels[sp->model].posZ += ap->z - arg0->unk10;
+    objs = D_800EC410_game.roomObjs;
+    obj = &objs[self->unk4];
+    carrier = &objs[self->unkA];
+    obj->x += carrier->x - self->unkC;
+    obj->y += carrier->y - self->unkE;
+    obj->z += carrier->z - self->unk10;
+    if (obj->model >= 0) {
+        D_800B4E24_roomModels[obj->model].posX += carrier->x - self->unkC;
+        D_800B4E24_roomModels[obj->model].posY += carrier->y - self->unkE;
+        D_800B4E24_roomModels[obj->model].posZ += carrier->z - self->unk10;
     }
-    Sound_SetSEPosVolume_80087C0C(0xB2, arg0->unk14, 0x1000, sp);
-    var = 3;
-    if (sp->z < D_800EC2CC_playerPosZ) {
-        var = 2;
+    Sound_SetSEPosVolume_80087C0C(0xB2, self->unk14, 0x1000, obj);
+    kind = 3;
+    if (obj->z < D_800EC2CC_playerPosZ) {
+        kind = 2;
     }
-    sp10.x = sp->x;
-    sp10.y = sp->y + sp->sizeY;
-    sp10.z = sp->z;
-    sp10.a = sp->sizeX + 0x60;
-    sp10.b = sp->sizeY * 2;
-    sp10.c = sp->sizeZ + 0x60;
-    Gimmick_HazardBox_80091E04(var, &sp10, 0x80);
+    box.x = obj->x;
+    box.y = obj->y + obj->sizeY;
+    box.z = obj->z;
+    box.a = obj->sizeX + 0x60;
+    box.b = obj->sizeY * 2;
+    box.c = obj->sizeZ + 0x60;
+    Gimmick_HazardBox_80091E04(kind, &box, 0x80);
     return 0;
 }

@@ -3,12 +3,12 @@
 
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 
-void ZakoAI_Type57_AddHitSphere_8013F6DC(Zako *arg0) {
-    s32 var_a0;
+void ZakoAI_Type57_AddHitSphere_8013F6DC(Zako *z) {
+    s32 hitFlags;
 
-    var_a0 = 0;
-    if (arg0->unkDD != 0) {
-        var_a0 = 0xA00;
+    hitFlags = 0;
+    if (z->unkDD != 0) {
+        hitFlags = 0xA00;
     }
-    arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0xC8, arg0->rootTrans[0], arg0->rootTrans[1], arg0->rootTrans[2], var_a0 | 1, 0x201);
+    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0xC8, z->rootTrans[0], z->rootTrans[1], z->rootTrans[2], hitFlags | 1, 0x201);
 }
