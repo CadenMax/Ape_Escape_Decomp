@@ -1594,6 +1594,16 @@
       ],
       "assembler": "gas",
       "evidence": "GCC 2.8.1 -O2 -G0 -mhard-float with GNU as matches all 287 instructions; the default soft-float hoisting threshold does not. A GNU C statement expression reads the count before publishing the entries pointer, then stores the count; nested scopes preserve register weighting and store order. Uses the existing hoist configuration without pipeline changes. Full main-image build verified byte-identical (SHA-1 b15a1e38c653524b800b9fb80b4ab17e26a06986), 2026-09-26."
+    },
+    "0x8001B3EC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-30."
     }
   },
   "mini3": {
