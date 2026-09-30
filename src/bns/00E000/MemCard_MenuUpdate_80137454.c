@@ -6,7 +6,7 @@ extern s16 D_8013AF94_pocketEnabled;
 extern s32 D_800E5548_padRepeat;
 
 extern void MemCard_DrawMenuTitle_8013FB60(s16);
-extern void func_80139D08(void);
+extern void MemCard_DrawMenuSprite_80139D08(void);
 extern void MemCard_DrawBackground_80139A80(void);
 extern s32 MemCard_CancelPressed_8013A454(void);
 extern s32 MemCard_ConfirmPressed_8013A418(void);
@@ -18,7 +18,7 @@ s16 MemCard_MenuUpdate_80137454(void) {
     s16 next;
 
     MemCard_DrawMenuTitle_8013FB60(D_8013AF7A_actionCursor);
-    func_80139D08();
+    MemCard_DrawMenuSprite_80139D08();
     MemCard_DrawBackground_80139A80();
     if (D_8013AF8E_fadeState == 1) {
         if (MemCard_CancelPressed_8013A454() != 0) {

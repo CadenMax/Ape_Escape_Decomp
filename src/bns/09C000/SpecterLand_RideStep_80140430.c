@@ -54,7 +54,7 @@ extern s16 D_801434D2_noHop;
 
 extern s32 func_800303E0(s32);
 extern void Sound_SetSEPitch_80087D00(s32, s32, s32);
-extern s16 func_80088590(s32, s32);
+extern s16 Sound_PlayLoopedTracked_80088590(s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
@@ -124,7 +124,7 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
             D_800E7940_rideCar.unk8 = 0;
             D_800E7940_rideCar.unk14 = 0;
             if (D_801434C0_rollSEA.active == 0) {
-                D_801434C0_rollSEA.handle = func_80088590(0, 0x50AD);
+                D_801434C0_rollSEA.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
                 Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rollSEA.handle, D_800B4E70.b);
                 D_801434C0_rollSEA.active = 1;
                 D_800B4E70.a = 0x1000;
@@ -132,7 +132,7 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
                 D_800E7940_rideCar.unk34 = 0;
             }
             if (D_801434C4_rollSEB.active == 0) {
-                D_801434C4_rollSEB.handle = func_80088590(0, 0x50AE);
+                D_801434C4_rollSEB.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
                 D_801434C4_rollSEB.active = 1;
             }
             Camera_Shake_80048A20(0);

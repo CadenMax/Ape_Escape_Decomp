@@ -25,7 +25,7 @@ extern Flag D_801434C0_rollSEA;
 extern Flag D_801434C4_rollSEB;
 
 extern void func_8002FCE0(SVECTOR *, void *);
-extern s16 func_80088590(s32, s32);
+extern s16 Sound_PlayLoopedTracked_80088590(s32, s32);
 
 s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *self) {
     SVECTOR rot;
@@ -66,11 +66,11 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *self) {
         obj->unk22 = self->unkC;
         D_800EC410_game.playerMode = 2;
         if (D_801434C0_rollSEA.unk0 < 0) {
-            D_801434C0_rollSEA.unk0 = func_80088590(0, 0x50AD);
+            D_801434C0_rollSEA.unk0 = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
             D_801434C0_rollSEA.unk2 = 1;
         }
         if (D_801434C4_rollSEB.unk0 < 0) {
-            D_801434C4_rollSEB.unk0 = func_80088590(0, 0x50AE);
+            D_801434C4_rollSEB.unk0 = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
             D_801434C4_rollSEB.unk2 = 1;
         }
     }

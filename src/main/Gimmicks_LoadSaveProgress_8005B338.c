@@ -18,7 +18,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Entry *D_800AF948_gimmickTables[];
 
-extern s32 func_8009640C(s16);
+extern s32 Save_GetFlag_8009640C(s16);
 extern s16 Save_ProgressByte_8009648C(s16);
 
 s32 Gimmicks_LoadSaveProgress_8005B338(void) {
@@ -38,7 +38,7 @@ s32 Gimmicks_LoadSaveProgress_8005B338(void) {
                 o = &D_800EC410_game.spawnEntries[grp->start + j];
                 switch (o->type) {
                 case 0x22:
-                    if (func_8009640C(o->unk12) != 0)
+                    if (Save_GetFlag_8009640C(o->unk12) != 0)
                         o->unk8 = 1;
                     break;
                 case 0x32:

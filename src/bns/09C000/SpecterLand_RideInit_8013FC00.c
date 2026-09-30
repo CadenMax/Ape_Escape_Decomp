@@ -37,7 +37,7 @@ extern s16 D_801434D0_crashRoll;
 extern s16 D_801434D2_noHop;
 
 extern s32 Sound_FindLoopHandle_80088358(s32);
-extern s32 func_80088590(s32, s32);
+extern s32 Sound_PlayLoopedTracked_80088590(s32, s32);
 extern void SpecterLand_RideReadMarkers_801409E8(RoomObj *, s32 *, Sub *, void *);
 
 // Kind-13 room object setup (from RoomObjs_Init). Rooms 0x49, 0x4A and 0x4B (entrance 0) start already riding. Clears the ride state block D_800E7940_rideCar and reads the 'P'/'S'/'E' markers.
@@ -75,11 +75,11 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
         ((D_800EC410_game.room == 0x4B) && (D_800EC410_game.entrance == 0))) {
         D_800EC410_game.playerMode = 2;
         if (D_801434C0_rollSEA.unk0 < 0) {
-            D_801434C0_rollSEA.unk0 = func_80088590(0, 0x50AD);
+            D_801434C0_rollSEA.unk0 = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
             D_801434C0_rollSEA.unk2 = 1;
         }
         if (D_801434C4_rollSEB.unk0 < 0) {
-            D_801434C4_rollSEB.unk0 = func_80088590(0, 0x50AE);
+            D_801434C4_rollSEB.unk0 = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
             D_801434C4_rollSEB.unk2 = 1;
         }
     }

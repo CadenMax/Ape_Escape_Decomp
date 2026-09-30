@@ -37,7 +37,7 @@ extern s32 Ground_HalfPlaneGate_8004FF40(StructA *, StructB *);
 extern void Player_SetClimb_80066E88(s32, s32, s32, s32, s32, s32);
 extern s32 Collision_ShapeCurvedRamp_80076B28(StructA *, StructC *, s32 *);
 extern s32 Collision_ShapeLyingCylinder_80075690(StructA *, StructC *, s32 *);
-extern s32 func_80075AA0(StructA *, StructC *, s32 *);
+extern s32 Collision_ShapeLyingTube_80075AA0(StructA *, StructC *, s32 *);
 extern s32 Collision_ShapeSegment_80076EE0(StructA *, StructC *, s32 *);
 
 s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
@@ -153,7 +153,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
             cyl->unk4 + d < D_800B2194_collisionPos->unk8 || D_800B2194_collisionPos->unk8 < cyl->unk4 - d) {
             return 0;
         }
-        return func_80075AA0(cyl, query, out);
+        return Collision_ShapeLyingTube_80075AA0(cyl, query, out);
     case 0x54:
         w = cyl->unk6 + (s16)(query->unk0 + 0x100);
         d = cyl->unkA + query->unk0;
@@ -162,7 +162,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
             cyl->unk4 + d < P->unk8 || D_800B2194_collisionPos->unk8 < cyl->unk4 - d) {
             return 0;
         }
-        return func_80075AA0(cyl, query, out);
+        return Collision_ShapeLyingTube_80075AA0(cyl, query, out);
     case 0x52:
         return Collision_ShapeSegment_80076EE0(cyl, query, out);
     default:

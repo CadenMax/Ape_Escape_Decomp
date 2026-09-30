@@ -36,7 +36,7 @@ extern void func_80030710(s32, Mat *);
 extern void func_800308B0(s32, Mat *);
 extern void func_80030A50(s32, Mat *);
 extern void RoomModel_Project_8001610C(Mdl *, Mat *, u8 *);
-extern void func_8001A434(Tag *, u8 *, Mdl *);
+extern void Model_DrawFlags7_8001A434(Tag *, u8 *, Mdl *);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
@@ -69,7 +69,7 @@ s32 MemCard_DrawBackground_80139A80(void) {
     RoomModel_Project_8001610C(D_8013B234_models, &m, D_800E7DC0_projVerts);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     g = &D_800EC410_game;
-    func_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013B234_models);
+    Model_DrawFlags7_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013B234_models);
     if (g->gameMode == 0x15) {
         lim = -D_8013AF7A_actionCursor << 9;
         if (D_8013AFA0_carouselAngle < lim - 0x80) {

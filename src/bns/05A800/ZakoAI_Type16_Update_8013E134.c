@@ -20,7 +20,7 @@ extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 ZakoAI_Type16_CheckAttack_8013DBF4(Zako *);
-extern void func_8013DE4C(Zako *);
+extern void ZakoAI_Type16_EndThrowOnContact_8013DE4C(Zako *);
 extern void ZakoAI_Type16_ThrowShot_8013DE84(Zako *);
 extern s32 Zako_FleePlayer_80055C9C(Zako *, s32);
 extern void Zako_WalkSnap_80055480(Zako *);
@@ -123,7 +123,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
         }
         break;
     case 4:
-        func_8013DE4C(z);
+        ZakoAI_Type16_EndThrowOnContact_8013DE4C(z);
         if (z->countdown % 10 == 0 && !((z->flags.w >> 2) & 1)) {
             ZakoAI_Type16_ThrowShot_8013DE84(z);
         }

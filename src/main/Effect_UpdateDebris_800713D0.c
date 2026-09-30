@@ -28,7 +28,7 @@ extern void func_8002FCE0(SVECTOR *rot, MATRIX *m);
 extern void func_80031850(MATRIX *a, MATRIX *b, MATRIX *out);
 extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *out);
 extern void RoomModel_Project_8001610C(RoomModel *a, MATRIX *b, MATRIX *c);
-extern void func_80017E7C(ObjBig *a, MATRIX *b, RoomModel *c);
+extern void Model_DrawFlags0_80017E7C(ObjBig *a, MATRIX *b, RoomModel *c);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void Effect_UpdateDebris_800713D0(void) {
@@ -53,7 +53,7 @@ void Effect_UpdateDebris_800713D0(void) {
         func_80031850(&m, &d->mtx, &m);
         func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
         RoomModel_Project_8001610C(&D_800B4E24_roomModels[d->index], &m, &D_800E7DC0_projVerts);
-        func_80017E7C((ObjBig *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[d->index]);
+        Model_DrawFlags0_80017E7C((ObjBig *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[d->index]);
 
         d->rot.vx += d->rotVel.vx;
         d->rot.vy += d->rotVel.vy;

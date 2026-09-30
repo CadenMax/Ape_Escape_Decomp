@@ -19,7 +19,7 @@ extern s32 D_80118C50;
 extern s32 D_80118C3C;
 extern void (*D_80118C30)(void);
 extern void (*D_80118C2C)(void);
-extern s32 func_80112B34(Port *, s32);
+extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 
 // Psy-Q LIBPAD padif.obj internal, same code as main's LIBPAD_PADIF_48 (0x8002DF58): port-interface helper.
 s32 func_801137E4(Port *p) {
@@ -32,7 +32,7 @@ s32 func_801137E4(Port *p) {
         D_80118C18(p->unkC + 0xF0);
     }
     if (p->unk36 != 0) {
-        return func_80112B34(p, p->unk36);
+        return LibPad_padSioRW2_80112B34(p, p->unk36);
     }
-    return func_80112B34(p, 0x42);
+    return LibPad_padSioRW2_80112B34(p, 0x42);
 }

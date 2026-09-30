@@ -29,7 +29,7 @@ extern s16 D_801434C4_rollSEB[2];
 extern s16 D_801434C8_boardSE[2];
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern s32 func_80088590(s32, s32);
+extern s32 Sound_PlayLoopedTracked_80088590(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void SpecterLand_RideStop_801402D8(RoomObj *);
 extern void SpecterLand_RideStopSounds_801402F8(void);
@@ -51,9 +51,9 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
             e->unk2 = 1;
             D_801434C8_boardSE[0] = Sound_PlayLooped_800879B8(0, 0xAC);
             D_801434C8_boardSE[1] = 1;
-            D_801434C0_rollSEA[0] = func_80088590(0, 0x50AD);
+            D_801434C0_rollSEA[0] = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
             D_801434C0_rollSEA[1] = 1;
-            D_801434C4_rollSEB[0] = func_80088590(0, 0x50AE);
+            D_801434C4_rollSEB[0] = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
             D_801434C4_rollSEB[1] = 1;
             D_800B4E70[0] = 0x1000;
             D_800B4E70[1] = 0x1000;

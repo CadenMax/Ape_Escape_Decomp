@@ -1,0 +1,19 @@
+#include "ctx.h"
+#include "game.h"
+#include "roomobj.h"
+
+extern Game D_800EC410_game;
+
+// Unreferenced: sets the room object's mode to 2, state 1, and saves its x/y/z in unkE/unk10/unk12 (the fields Gimmick_CarryLinkedUpdate reads).
+s32 Gimmick_CarryLinkedInit_801406A0(SpawnEntry *e) {
+    RoomObj *obj;
+
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    obj->flags = (obj->flags & 0xFFF0) | 2;
+    e->state = 1;
+    e->unk6 = 0;
+    e->unkE = obj->x;
+    e->unk10 = obj->y;
+    e->unk12 = obj->z;
+    return 0;
+}

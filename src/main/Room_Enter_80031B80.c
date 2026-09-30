@@ -67,7 +67,7 @@ extern void Mem_SetBumpPtr_8008C138(s32);
 extern s32 Room_Kind_80010CA4(s32);
 extern s32 Room_Level_80010CC0(s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_8007B018(void);
+extern void StageObj_ClearFlags_8007B018(void);
 extern void Vram_MoveList_80069148(void *);
 extern void Ground_SetData_800433A0(void *);
 extern void MessageObj_ClearAll_80071600(void);
@@ -84,7 +84,7 @@ extern void Room_ApplyFog_80032418(void);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Sound_StartRoomLoops_80086618(void);
 extern void Room_SetupModels_8003246C(void);
-extern s32 func_80043918(void);
+extern s32 Room_BuildHalfMap_80043918(void);
 extern void DebugMenu_Reset_8007D150(void);
 extern void DebugMenu_SetupKakeru_8005CB3C(void);
 extern void DebugMenu_SetupMonColor_8005CC78(void);
@@ -177,7 +177,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     }
     Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
     Matrix_Identity_8004639C(&D_800EC3F0_cameraRot);
-    func_8007B018();
+    StageObj_ClearFlags_8007B018();
     Vram_MoveList_80069148(0);
     Ground_SetData_800433A0(0);
     MessageObj_ClearAll_80071600();
@@ -294,7 +294,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     Light_SetMode_80015D78(0, 0, 0, 0);
     Sound_StartRoomLoops_80086618();
     Room_SetupModels_8003246C();
-    D_800EC060.unk18 = func_80043918();
+    D_800EC060.unk18 = Room_BuildHalfMap_80043918();
     DebugMenu_Reset_8007D150();
     DebugMenu_SetupKakeru_8005CB3C();
     DebugMenu_SetupMonColor_8005CC78();

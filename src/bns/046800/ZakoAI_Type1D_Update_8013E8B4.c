@@ -23,7 +23,7 @@ extern void Zako_Defeat_80051F3C(Zako *);
 extern void ZakoAI_Type1D_CheckHits_8013E3F4(Zako *);
 extern void ZakoAI_Type1D_Wander_8013E518(Zako *);
 extern void ZakoAI_Type1D_Strafe_8013E6E4(Zako *);
-extern void func_8013E67C(Zako *);
+extern void ZakoAI_Type1D_Guard_8013E67C(Zako *);
 extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
 extern void Zako_MoveTowardHome_80055694(Zako *, s16, s32);
 
@@ -63,7 +63,7 @@ void ZakoAI_Type1D_Update_8013E8B4(Zako *z) {
         }
         break;
     case 4:
-        func_8013E67C(z);
+        ZakoAI_Type1D_Guard_8013E67C(z);
         if (Zako_IsSpikeInBoxXYZ_80057014(z, 0x200) == 0) {
             z->state = 5;
             z->anim = 3;

@@ -23,7 +23,7 @@ extern s32 Monkey_IsNodeLooping_80035624(void);
 extern s32 Monkey_NodeLink_8003388C(s16, s16);
 extern u16 Monkey_Rand_80032E50(void);
 extern void Monkey_RefreshNodeDest_800355FC(void);
-extern void func_80036404(void);
+extern void Monkey_StartRandomCalm_80036404(void);
 extern void Monkey_PushNode_800350A0(s16);
 extern void Monkey_EnterNode_80040DB0(s16);
 extern void Monkey_SetEdge_8003B694(s16, s16);
@@ -99,7 +99,7 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
                         D_800B4DC8_curMonkey->nodeHistory[i] = saved[i];
                     }
                     ret = 0;
-                    func_80036404();
+                    Monkey_StartRandomCalm_80036404();
                 }
             }
         } else if (D_800B4DC8_curMonkey->action == 0x3D) {

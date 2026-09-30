@@ -20,7 +20,7 @@ extern s16 Snd_CalcPitch_80124248(s32, s32, s32, s32, s32);
 extern s16 Snd_VoiceSpuVolume_80126704(u8, u16);
 extern s16 Snd_ApplyVolScale_80126E88(u16, s32);
 extern s16 Snd_MonoMix_80126E00(s16, s16);
-extern u8 func_801267AC(u8, u8, u8, u8);
+extern u8 Snd_LerpU8_801267AC(u8, u8, u8, u8);
 
 void Snd_UpdateVoices_80122B34(void) {
     SndSeq *p;
@@ -127,7 +127,7 @@ note = D_8016E370_sndVoices[i].pitchNote + ((D_8016E370_sndVoices[i].portaLen - 
                 if (D_8016E370_sndVoices[i].volSlideTarget == D_8016E370_sndVoices[i].volSlideFrom) {
                     D_8016E370_sndVoices[i].volSlideOn = 0;
                 } else if (D_8016E370_sndVoices[i].volSlideLeft != 0) {
-                    D_8016E370_sndVoices[i].volVel = func_801267AC(D_8016E370_sndVoices[i].volSlideTarget, D_8016E370_sndVoices[i].volSlideFrom, D_8016E370_sndVoices[i].volSlideLen, D_8016E370_sndVoices[i].volSlideLeft);
+                    D_8016E370_sndVoices[i].volVel = Snd_LerpU8_801267AC(D_8016E370_sndVoices[i].volSlideTarget, D_8016E370_sndVoices[i].volSlideFrom, D_8016E370_sndVoices[i].volSlideLen, D_8016E370_sndVoices[i].volSlideLeft);
                     D_8016E370_sndVoices[i].volSlideLeft--;
                 } else {
                     D_8016E370_sndVoices[i].volVel = D_8016E370_sndVoices[i].volSlideTarget;
@@ -139,7 +139,7 @@ note = D_8016E370_sndVoices[i].pitchNote + ((D_8016E370_sndVoices[i].portaLen - 
                     D_8016E370_sndVoices[i].panSlideOn = 0;
                 } else {
                     if (D_8016E370_sndVoices[i].panSlideLeft != 0) {
-                        D_8016E370_sndVoices[i].pan = func_801267AC(D_8016E370_sndVoices[i].panSlideTarget, D_8016E370_sndVoices[i].panSlideFrom, D_8016E370_sndVoices[i].panSlideLen, D_8016E370_sndVoices[i].panSlideLeft);
+                        D_8016E370_sndVoices[i].pan = Snd_LerpU8_801267AC(D_8016E370_sndVoices[i].panSlideTarget, D_8016E370_sndVoices[i].panSlideFrom, D_8016E370_sndVoices[i].panSlideLen, D_8016E370_sndVoices[i].panSlideLeft);
                         D_8016E370_sndVoices[i].panSlideLeft--;
                     } else {
                         D_8016E370_sndVoices[i].pan = D_8016E370_sndVoices[i].panSlideTarget;

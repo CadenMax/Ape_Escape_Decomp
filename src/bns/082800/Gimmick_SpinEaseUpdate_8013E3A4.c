@@ -18,7 +18,7 @@ typedef struct {
 } StructA;
 
 extern Game D_800EC410_game;
-extern void func_801426B0(s32);
+extern void Gimmick_SpinEaseEffects_801426B0(s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
 
@@ -36,7 +36,7 @@ s32 Gimmick_SpinEaseUpdate_8013E3A4(StructA *g) {
                     g->unk2 = 1;
                     g->unk6 = 0;
                 }
-                func_801426B0(slot);
+                Gimmick_SpinEaseEffects_801426B0(slot);
             }
         }
     } else {

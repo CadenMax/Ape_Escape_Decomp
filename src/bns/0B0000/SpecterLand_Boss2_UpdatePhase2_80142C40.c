@@ -65,7 +65,7 @@ extern u8 D_80144014_blastRing[];
 extern void Camera_EndSlingshotAim_8004B530(void);
 extern void SpecterLand_Boss2_SetAnim_801406F8(s32);
 extern void SpecterLand_Boss2_SetPaletteFlash_80140630(s32);
-extern void func_8014081C(void);
+extern void SpecterLand_Boss2_FixedPointBurst_8014081C(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8006E614(SVECTOR *, s32, s32, s32);
 extern void SpecterLand_Boss2_SpawnChargeSparks_8013E098(SVECTOR *);
@@ -132,7 +132,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             D_80144BE8_bossCtl.unk10 = 0x40;
             D_80144BE8_bossCtl.unk21 = (o->unk8E < 2) ? 2 : 1;
             SpecterLand_Boss2_SetPaletteFlash_80140630(0x32);
-            func_8014081C();
+            SpecterLand_Boss2_FixedPointBurst_8014081C();
             Sound_PlaySE_800878D0(0x92);
         }
         break;
@@ -179,7 +179,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
                 D_80144BE8_bossCtl.unkC = 1;
                 SpecterLand_Boss2_SetAnim_801406F8(1);
                 D_80144BE8_bossCtl.unk10 = 0x40;
-                func_8014081C();
+                SpecterLand_Boss2_FixedPointBurst_8014081C();
             } else {
                 D_80144BE8_bossCtl.unk10 = 0x1E;
                 D_80144BE8_bossCtl.unkC = 3;
@@ -201,7 +201,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             Effect_SpawnRings_800702E4(&v18, D_80143F18_attackCueRing, 1, 0, &o->unk60);
             D_80144BE8_bossCtl.unkC = 5;
             SpecterLand_Boss2_SetAnim_801406F8(5);
-            func_8014081C();
+            SpecterLand_Boss2_FixedPointBurst_8014081C();
             D_80144BE8_bossCtl.unk10 = 0;
         }
         break;

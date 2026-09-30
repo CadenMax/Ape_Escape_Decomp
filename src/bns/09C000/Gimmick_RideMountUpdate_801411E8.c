@@ -23,7 +23,7 @@ extern s16 D_800EC2F8_playerFloorObj;
 extern s32 D_800E7940_rideCar[];
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
-extern s16 func_80088590(s32, s32);
+extern s16 Sound_PlayLoopedTracked_80088590(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 
 s32 Gimmick_RideMountUpdate_801411E8(Arg0 *self) {
@@ -45,9 +45,9 @@ s32 Gimmick_RideMountUpdate_801411E8(Arg0 *self) {
                     self->unk2 = 1;
                     D_801434C8_boardSE.unk0 = Sound_PlayLooped_800879B8(0, 0xAC);
                     D_801434C8_boardSE.unk2 = 1;
-                    D_801434C0_rollSEA.unk0 = func_80088590(0, 0x50AD);
+                    D_801434C0_rollSEA.unk0 = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
                     D_801434C0_rollSEA.unk2 = 1;
-                    D_801434C4_rollSEB.unk0 = func_80088590(0, 0x50AE);
+                    D_801434C4_rollSEB.unk0 = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
                     D_801434C4_rollSEB.unk2 = 1;
                     D_800B4E70.unk0 = 0x1000;
                     D_800B4E70.unk2 = 0x1000;

@@ -5,7 +5,7 @@ extern SndSeq D_800F5B80_sndSeqs[];
 extern u8 *D_800B4EA0_sndChannel;
 extern u8 *D_800B4EA4;
 
-extern u8 func_800A0BEC(u8, u8, u8, u8);
+extern u8 Snd_LerpU8_800A0BEC(u8, u8, u8, u8);
 extern void Snd_SetChannelVolume_800A10F8(s16, u8, u8);
 extern void Snd_SetSeqVolume_800A2508(s16, s16);
 extern void Snd_StopSeq_800A2C4C(s16, s16);
@@ -24,7 +24,7 @@ void Snd_StepFades_800A0C44(u8 seq) {
             D_800B4EA4 = p->data;
             if (*D_800B4EA4 != p->fade.f.mTarget[0]) {
                 if (p->fade.f.mLeft[0] != 0) {
-                    *D_800B4EA4 = func_800A0BEC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
+                    *D_800B4EA4 = Snd_LerpU8_800A0BEC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
                     p->fade.f.mLeft[0]--;
                 } else {
                     *D_800B4EA4 = p->fade.f.mTarget[0];
@@ -37,7 +37,7 @@ void Snd_StepFades_800A0C44(u8 seq) {
         for (i = 0; i < 16; i++) {
             if (D_800B4EA0_sndChannel[3] != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
                 if (p->fade.f.left[i] != 0) {
-                    D_800B4EA0_sndChannel[3] = func_800A0BEC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
+                    D_800B4EA0_sndChannel[3] = Snd_LerpU8_800A0BEC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
                     p->fade.f.left[i]--;
                 } else {
                     D_800B4EA0_sndChannel[3] = p->fade.f.target[i];

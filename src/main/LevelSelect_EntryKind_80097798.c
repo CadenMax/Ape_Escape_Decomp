@@ -11,7 +11,7 @@ extern s32 Save_LevelStatus_80096660(s32);
 extern s32 Room_Kind_80010CA4(s32);
 extern s32 Room_Level_80010CC0(s32);
 extern s32 Training_Pending_8009789C(s32);
-extern s32 func_800965F4(s32);
+extern s32 Save_EraBriefed_800965F4(s32);
 
 s32 LevelSelect_EntryKind_80097798(s32 room, s32 arg1) {
     s16 level;
@@ -30,7 +30,7 @@ s32 LevelSelect_EntryKind_80097798(s32 room, s32 arg1) {
     }
     level = D_800B38B0[Room_Kind_80010CA4(room)];
     if (level == Room_Level_80010CC0(room)) {
-        if (func_800965F4(room) == 0) {
+        if (Save_EraBriefed_800965F4(room) == 0) {
             return 0;
         }
     }

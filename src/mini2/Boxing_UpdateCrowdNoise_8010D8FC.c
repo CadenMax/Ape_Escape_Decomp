@@ -18,7 +18,7 @@ extern s16 D_8012E354_sinTable[];
 extern Obj D_80146380_boxers;
 extern s32 Boxing_Rand_80111D38(void);
 extern s16 Boxing_PlaySEPan_801120A0(s32, s32, s32, s32);
-extern void func_801291F8(s32, s16, s16);
+extern void Snd_SetSEVolScale_801291F8(s32, s16, s16);
 
 void Boxing_UpdateCrowdNoise_8010D8FC(void) {
     s16 i;
@@ -84,7 +84,7 @@ void Boxing_UpdateCrowdNoise_8010D8FC(void) {
             if (!(D_800BCE00_options & 1)) {
                 ax = ay = (ax + ay) >> 1;
             }
-            func_801291F8(D_800BCED8_crowdVoices[i], ax, ay);
+            Snd_SetSEVolScale_801291F8(D_800BCED8_crowdVoices[i], ax, ay);
         }
     }
 }

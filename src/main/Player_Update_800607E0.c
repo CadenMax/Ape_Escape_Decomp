@@ -213,7 +213,7 @@ extern void Camera_EndSlingshotAim_8004B530(void);
 extern void Player_PlaySE_800689CC(s32);
 extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void Player_StartSlide_80066900(SVECTOR *);
-extern void func_8006B76C(void);
+extern void Player_SpawnFootFx_8006B76C(void);
 extern void func_800A3820(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 PlayerCond_EnterWater_80065850(void);
@@ -947,7 +947,7 @@ L613A4:
                         }
                     }
                 } else {
-                    func_8006B76C();
+                    Player_SpawnFootFx_8006B76C();
                     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xA0 && D_800EC2A0_player.moveY < 0) {
                         D_800EC2A0_player.prevVelX = D_800EC2A0_player.velX >> 1;
                         D_800EC2A0_player.prevVelZ = D_800EC2A0_player.velZ >> 1;

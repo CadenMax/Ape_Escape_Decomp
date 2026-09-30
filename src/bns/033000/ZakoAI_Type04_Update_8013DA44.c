@@ -11,7 +11,7 @@ extern s32 D_80141154_type04SmashPending;
 extern void ZakoAI_Type04_Init_8013D95C(Zako *);
 extern void func_80058154(Zako *, s32);
 extern void ZakoAI_Type04_StepSounds_8013D5A4(Zako *);
-extern void func_8013D1B0(Zako *);
+extern void ZakoAI_Type04_Nop_8013D1B0(Zako *);
 extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -40,7 +40,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
     }
     obj->turnSpeed = 0x2D;
     ZakoAI_Type04_StepSounds_8013D5A4(obj);
-    func_8013D1B0(obj);
+    ZakoAI_Type04_Nop_8013D1B0(obj);
     switch (obj->state) {
     case 1:
         Zako_FollowPath_800585F0(obj, 0x14, 0, 1);

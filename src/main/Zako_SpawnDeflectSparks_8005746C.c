@@ -9,10 +9,10 @@ typedef struct {
 } Vec8;
 
 extern void *func_800A3820(void *dst, s32 val, s32 len);
-extern void func_8005740C(Vec8 *arg0);
+extern void Zako_SpawnDeflectSpark_8005740C(Vec8 *arg0);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// // Deflected-hit sparks: effect 0x117 plus the func_8005740C burst at pos + offset; every caller pairs it with SE 0x67 on a Spike hit that does no damage
+// // Deflected-hit sparks: effect 0x117 plus the Zako_SpawnDeflectSpark_8005740C burst at pos + offset; every caller pairs it with SE 0x67 on a Spike hit that does no damage
 void Zako_SpawnDeflectSparks_8005746C(Zako *z, s32 dx, s32 dy, s32 dz) {
     Vec8 burstPos;
     Vec8 pos;
@@ -22,6 +22,6 @@ void Zako_SpawnDeflectSparks_8005746C(Zako *z, s32 dx, s32 dy, s32 dz) {
     pos.vy = (u16)z->posY - dy;
     pos.vz = (u16)z->posZ + dz;
     burstPos = pos;
-    func_8005740C(&burstPos);
+    Zako_SpawnDeflectSpark_8005740C(&burstPos);
     Effect_Spawn_80069918(0x117, &burstPos);
 }

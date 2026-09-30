@@ -22,8 +22,8 @@ extern void (*D_80118C2C)(void);
 extern s32 D_80118C4C;
 extern s32 D_80118C78;
 extern s32 (*D_80118C08)(Port *, s32);
-extern s32 func_8011295C(Port *, s32);
-extern s32 func_80112B34(Port *, s32);
+extern s32 LibPad_padSioRW_8011295C(Port *, s32);
+extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 
 // Psy-Q LIBPAD padif.obj, main's LIBPAD_PADIF_1CC slot: one _padSioRW2 exchange, -9 on a bad reply.
 s32 func_8011397C(Port *p) {
@@ -34,7 +34,7 @@ s32 func_8011397C(Port *p) {
     if ((*p->unk3C >> 4) == 8) {
         a = p->unk36 == 0;
     }
-    r = func_80112B34(p, (u8)D_80118C08(p, a));
+    r = LibPad_padSioRW2_80112B34(p, (u8)D_80118C08(p, a));
     if (r == 0x5A || r == 0 || r < 0) {
         return r;
     }

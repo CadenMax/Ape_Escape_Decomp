@@ -90,7 +90,7 @@ extern void SpecterLand_Boss2_SetAnim_801406F8(s32);
 extern void SpecterLand_Boss2_SelectArm_801407B4(s32);
 extern void SpecterLand_Boss2_SetPaletteFlash_80140630(s32);
 extern void SpecterLand_Boss2_StartDroneAttack_8014092C(void);
-extern void func_8014081C(void);
+extern void SpecterLand_Boss2_FixedPointBurst_8014081C(void);
 extern void SpecterLand_Boss2_CopyClutRowBD_80140498(s32);
 extern void SpecterLand_Boss2_DronesAttack_8013F964(void);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -224,7 +224,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
                 break;
             }
             if ((RND() >> 8) & 1) {
-                func_8014081C();
+                SpecterLand_Boss2_FixedPointBurst_8014081C();
             }
             SpecterLand_Boss2_CopyClutRowBD_80140498(2);
         }
@@ -344,7 +344,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
             SpecterLand_Boss2_CopyClutRowBD_80140498(0);
         }
         if (D_80144BE8_bossCtl.unk10 == 0x14) {
-            func_8014081C();
+            SpecterLand_Boss2_FixedPointBurst_8014081C();
         }
         if (D_80144BE8_bossCtl.unk10 == 0) {
             SpecterLand_Boss2_SetAnim_801406F8(D_80144BE8_bossCtl.unk17 + 0xD);

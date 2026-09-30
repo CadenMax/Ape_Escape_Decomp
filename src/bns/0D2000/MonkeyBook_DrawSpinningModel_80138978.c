@@ -29,7 +29,7 @@ extern void func_80030710(s32, Mat *);
 extern void func_800308B0(s32, Mat *);
 extern void func_80030A50(s32, Mat *);
 extern void RoomModel_Project_8001610C(s32, Mat *, u8 *);
-extern void func_8001A434(Tag *, u8 *, s32);
+extern void Model_DrawFlags7_8001A434(Tag *, u8 *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 
 s32 MonkeyBook_DrawSpinningModel_80138978(void) {
@@ -53,7 +53,7 @@ s32 MonkeyBook_DrawSpinningModel_80138978(void) {
     func_80030A50(D_801391C0_spinAngle / 8, &m);
     RoomModel_Project_8001610C(D_8013947C, &m, D_800E7DC0_projVerts);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    func_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013947C);
+    Model_DrawFlags7_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013947C);
     t = Math_StepToward_800463C4(D_801391C4_spinSpeed, 0x10, 0x20);
     D_801391C4_spinSpeed = t;
     D_801391C0_spinAngle += t;

@@ -27,7 +27,7 @@ typedef struct Pad {
 
 extern void (*D_80118C04)(Pad *);
 extern s32 func_8011482C(Pad *);
-extern s32 func_80112EE4(Pad *);
+extern s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *);
 
 // Psy-Q LIBPAD padseqd.obj internal, same code as main's LIBPAD_PADSEQD_144 (0.78 op match): direct-mode sequence step.
 void func_801144EC(Pad *p) {
@@ -73,7 +73,7 @@ void func_801144EC(Pad *p) {
         case 0xFF:
             break;
         default:
-            if (p->unk18 != 0) { p->unk46 += p->unk18(p); } else { p->unk46 += func_80112EE4(p); }
+            if (p->unk18 != 0) { p->unk46 += p->unk18(p); } else { p->unk46 += LibPad_padRecvAtLoadInfo_80112EE4(p); }
 
             break;
         }

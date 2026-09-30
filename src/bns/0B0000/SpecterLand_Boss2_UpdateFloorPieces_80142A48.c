@@ -31,7 +31,7 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FCE0(s16 *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void RoomModel_Project_8001610C(void *, MATRIX *, void *);
-extern void func_80017E7C(void *, void *, void *);
+extern void Model_DrawFlags0_80017E7C(void *, void *, void *);
 
 void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
     MATRIX m;
@@ -72,7 +72,7 @@ void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
             m.t[2] = p->pos[2];
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
             RoomModel_Project_8001610C(p->unk00, &m, D_800E7DC0_projVerts);
-            func_80017E7C(D_800EC418_gameOt, D_800E7DC0_projVerts, p->unk00);
+            Model_DrawFlags0_80017E7C(D_800EC418_gameOt, D_800E7DC0_projVerts, p->unk00);
         }
     }
 }

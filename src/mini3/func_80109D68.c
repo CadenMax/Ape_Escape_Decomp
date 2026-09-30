@@ -20,8 +20,8 @@ extern u32 D_80118D30[];
 extern u8 D_80118D50[];
 extern void func_8010AE7C(void);
 extern s32 func_8010AEB0(void);
-extern u32 func_8010A68C(u32);
-extern void func_8010A644(u32 *);
+extern u32 LibGpu_param_8010A68C(u32);
+extern void LibGpu_cwc_8010A644(u32 *);
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_179C: returns the 0xE2 texture-window command for a RECT (0 when NULL).
 u32 func_80109D68(Rect *tw) {

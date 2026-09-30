@@ -7,7 +7,7 @@ typedef struct Entity {
     s16 unk36;
 } Entity;
 
-extern s16 func_80088590(s32 arg0, s32 arg1);
+extern s16 Sound_PlayLoopedTracked_80088590(s32 arg0, s32 arg1);
 extern s16 D_801434C0_rollSEA[2];
 extern s16 D_801434C4_rollSEB[2];
 extern s32 D_800E7940_rideCar[16];
@@ -16,9 +16,9 @@ extern s16 D_800B4E70[2];
 s16 SpecterLand_RideRunEmpty_80140374(Entity *e) {
     e->unk36 = 4;
     e->unk18 = (e->unk18 & 0xFFF0) | 2;
-    D_801434C0_rollSEA[0] = func_80088590(0, 0x50AD);
+    D_801434C0_rollSEA[0] = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
     D_801434C0_rollSEA[1] = 1;
-    D_801434C4_rollSEB[0] = func_80088590(0, 0x50AE);
+    D_801434C4_rollSEB[0] = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
     D_801434C4_rollSEB[1] = 1;
     D_800E7940_rideCar[0] = 0;
     D_800E7940_rideCar[2] = 0;

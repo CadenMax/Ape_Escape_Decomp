@@ -34,7 +34,7 @@ extern s32 Monkey_IsLookEnd_80033BBC(void);
 extern s32 Monkey_IsJumping_80033C54(void);
 extern s32 Monkey_StartEdgeAction_80036CF0(void);
 extern void Monkey_StartIdle_80036320(void);
-extern void func_8003643C(void);
+extern void Monkey_StartAction17_8003643C(void);
 extern void Monkey_Splash_80039268(void);
 
 void Monkey_DecideCalm_80037928(void) {
@@ -95,7 +95,7 @@ void Monkey_DecideCalm_80037928(void) {
             } else {
                 rnd = Monkey_Rand_80032E50() % 100;
                 if (rnd < 9) {
-                    func_8003643C();
+                    Monkey_StartAction17_8003643C();
                 } else {
                     Monkey_SetAction_80033240(2);
                 }

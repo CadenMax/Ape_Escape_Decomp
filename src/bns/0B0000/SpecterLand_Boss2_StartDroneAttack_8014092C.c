@@ -6,7 +6,7 @@ typedef struct Actor {
 } Actor;
 
 extern void SpecterLand_Boss2_SetAnim_801406F8(s32);
-extern void func_8014081C(void);
+extern void SpecterLand_Boss2_FixedPointBurst_8014081C(void);
 extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, void *);
 extern void Sound_PlaySE_800878D0(s32);
 extern u8 D_80144BF4_bossState;
@@ -20,7 +20,7 @@ void SpecterLand_Boss2_StartDroneAttack_8014092C(void) {
     p = D_80144460_bossParts;
     D_80144BF4_bossState = 2;
     SpecterLand_Boss2_SetAnim_801406F8(1);
-    func_8014081C();
+    SpecterLand_Boss2_FixedPointBurst_8014081C();
     sp[1] = -0x3300;
     sp[0] = 0;
     sp[2] = 0xEB8;

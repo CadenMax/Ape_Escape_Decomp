@@ -20,7 +20,7 @@ extern s16 Snd_CalcPitch_8009E674(s32, s32, s32, s32, s32);
 extern s16 Snd_VoiceSpuVolume_800A0B44(u16, u16);
 extern s16 Snd_ApplyVolScale_800A12DC(u16, s32);
 extern s16 Snd_MonoMix_800A1254(s16, s16);
-extern u8 func_800A0BEC(u8, u8, u8, u8);
+extern u8 Snd_LerpU8_800A0BEC(u8, u8, u8, u8);
 
 void Snd_UpdateVoices_8009CEF8(void) {
     SndSeq *p;
@@ -127,7 +127,7 @@ note = D_800E08B0_sndVoices[i].pitchNote + ((D_800E08B0_sndVoices[i].portaLen - 
                     if (D_800E08B0_sndVoices[i].volSlideTarget == D_800E08B0_sndVoices[i].volSlideFrom) {
                         D_800E08B0_sndVoices[i].volSlideOn = 0;
                     } else if (D_800E08B0_sndVoices[i].volSlideLeft != 0) {
-                        D_800E08B0_sndVoices[i].volVel = func_800A0BEC(D_800E08B0_sndVoices[i].volSlideTarget, D_800E08B0_sndVoices[i].volSlideFrom, D_800E08B0_sndVoices[i].volSlideLen, D_800E08B0_sndVoices[i].volSlideLeft);
+                        D_800E08B0_sndVoices[i].volVel = Snd_LerpU8_800A0BEC(D_800E08B0_sndVoices[i].volSlideTarget, D_800E08B0_sndVoices[i].volSlideFrom, D_800E08B0_sndVoices[i].volSlideLen, D_800E08B0_sndVoices[i].volSlideLeft);
                         D_800E08B0_sndVoices[i].volSlideLeft--;
                     } else {
                         D_800E08B0_sndVoices[i].volVel = D_800E08B0_sndVoices[i].volSlideTarget;
@@ -139,7 +139,7 @@ note = D_800E08B0_sndVoices[i].pitchNote + ((D_800E08B0_sndVoices[i].portaLen - 
                         D_800E08B0_sndVoices[i].panSlideOn = 0;
                     } else {
                         if (D_800E08B0_sndVoices[i].panSlideLeft != 0) {
-                            D_800E08B0_sndVoices[i].pan = func_800A0BEC(D_800E08B0_sndVoices[i].panSlideTarget, D_800E08B0_sndVoices[i].panSlideFrom, D_800E08B0_sndVoices[i].panSlideLen, D_800E08B0_sndVoices[i].panSlideLeft);
+                            D_800E08B0_sndVoices[i].pan = Snd_LerpU8_800A0BEC(D_800E08B0_sndVoices[i].panSlideTarget, D_800E08B0_sndVoices[i].panSlideFrom, D_800E08B0_sndVoices[i].panSlideLen, D_800E08B0_sndVoices[i].panSlideLeft);
                             D_800E08B0_sndVoices[i].panSlideLeft--;
                         } else {
                             D_800E08B0_sndVoices[i].pan = D_800E08B0_sndVoices[i].panSlideTarget;

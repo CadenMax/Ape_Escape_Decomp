@@ -19,7 +19,7 @@ extern void Monkey_SetAction_80033240(s32);
 extern void Monkey_StartNodeAnim_80035938(s16);
 extern s32 func_80033A0C(void);
 extern s32 Obj_ContactKind_80039304(Monkey *);
-extern void func_80036404(void);
+extern void Monkey_StartRandomCalm_80036404(void);
 extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
 
 s32 Monkey_EnterNode_80040DB0(s16 node) {
@@ -98,7 +98,7 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
                 goto end;
             }
             if ((D_800B4DC0_monkeyNodes[(s16)node].unk0 & 8) && D_800B4DC0_monkeyNodes[(s16)node].unk10 < D_800B4DC8_curMonkey->targetDist) {
-                func_80036404();
+                Monkey_StartRandomCalm_80036404();
                 ret = 1;
                 D_800B4DC8_curMonkey->flags.w |= 0x400000;
                 D_800B4DC8_curMonkey->alerted = 0;

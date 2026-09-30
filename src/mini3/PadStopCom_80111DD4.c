@@ -8,10 +8,10 @@ typedef struct {
 
 extern s32 D_80118C4C;
 extern Pad *D_80118C34_padPorts;
-extern void func_8011263C(void);
+extern void LibPad_padStopCom_8011263C(void);
 
 void PadStopCom_80111DD4(void) {
-    func_8011263C();
+    LibPad_padStopCom_8011263C();
 }
 
 s32 func_80111DF4(s32 port) {

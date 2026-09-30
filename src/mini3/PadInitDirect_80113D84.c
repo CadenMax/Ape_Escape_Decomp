@@ -27,9 +27,9 @@ extern Pad *D_80118C34_padPorts;
 extern Pad D_8011CBA0_padPortBufs[];
 extern u8 D_8011CB10[][0x23];
 extern u8 D_8011CB58[][0x23];
-extern void func_801143E4(void);
+extern void LibPad_padInitDirSeq_801143E4(void);
 extern void func_801077E0(void *, s32);
-extern void func_8011235C(void);
+extern void LibPad_padSetVsyncParam_8011235C(void);
 extern s32 func_80113F4C();
 extern s32 func_80113EE4();
 extern s32 func_80114050();
@@ -46,7 +46,7 @@ void PadInitDirect_80113D84(u8 *buf0, u8 *buf1) {
 
     D_80118C38 = 0;
     D_80118C4C = 0;
-    func_801143E4();
+    LibPad_padInitDirSeq_801143E4();
     D_80118C34_padPorts = D_8011CBA0_padPortBufs;
     D_80118C00 = func_80113F4C;
     D_80118C04 = func_80113EE4;
@@ -71,6 +71,6 @@ void PadInitDirect_80113D84(u8 *buf0, u8 *buf1) {
             *q++ = 0xFF;
         }
     }
-    func_8011235C();
+    LibPad_padSetVsyncParam_8011235C();
     D_80118C38 = 1;
 }

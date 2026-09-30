@@ -12,7 +12,7 @@ extern void ZakoAI_Type6A_Init_8013F3D0(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void ZakoAI_Type6A_DamageEffects_8013F184(Zako *);
 extern void ZakoAI_Type6A_StopLoopSE_8013E260(Zako *);
-extern void func_8013E824(Zako *);
+extern void ZakoAI_Type6A_SetKnockbackAnim_8013E824(Zako *);
 extern s32 ZakoAI_Type6A_CheckHit_8013E848(Zako *);
 extern void ZakoAI_Type6A_DyingBlasts_8013F264(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -52,7 +52,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
     ZakoAI_Type6A_DamageEffects_8013F184(z);
     if (z->kbMode != 0) {
         ZakoAI_Type6A_StopLoopSE_8013E260(z);
-        func_8013E824(z);
+        ZakoAI_Type6A_SetKnockbackAnim_8013E824(z);
         return;
     }
     if (ZakoAI_Type6A_CheckHit_8013E848(z) != 0) {

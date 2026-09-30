@@ -5,7 +5,7 @@ typedef struct {
 } Pad;
 
 extern s32 (*D_80118C14)(s32);
-extern void func_80112E44(s32, s32, s32);
+extern void LibPad_padSetAct_80112E44(s32, s32, s32);
 extern s32 D_80118C54;
 extern s32 D_80118C50;
 extern s32 D_80118C38;
@@ -15,5 +15,5 @@ extern Pad *D_80118C34_padPorts;
 extern void (*D_80118C04)(Pad *);
 
 void PadSetAct_801121F4(s32 port, s32 data, s32 len) {
-    func_80112E44(D_80118C14(port), data, len);
+    LibPad_padSetAct_80112E44(D_80118C14(port), data, len);
 }

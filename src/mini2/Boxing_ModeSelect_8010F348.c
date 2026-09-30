@@ -71,7 +71,7 @@ extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
 extern void Boxing_PrintText_80104BA4(void *);
 extern void Boxing_GetTextRect_80104CB4(void *, Box *);
-extern void func_80118290(Box *);
+extern void Boxing_DrawWindow_80118290(Box *);
 extern void Boxing_DrawFrame_80114F98(Box *, u8 *, s32);
 extern void Boxing_DrawArrows_80115334(Box *, u8 *, s32);
 extern void func_8011CF98(SVECTOR *, MATRIX *);
@@ -189,7 +189,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                 D_8012F440_noAnalogText[0].unk2 = ((cur - 3) & 1) + 0x31;
                 Boxing_PrintText_80104BA4(D_8012F440_noAnalogText);
                 Boxing_GetTextRect_80104CB4(D_8012F440_noAnalogText, &b1);
-                func_80118290(&b1);
+                Boxing_DrawWindow_80118290(&b1);
             }
             for (i = 0; i < 3; i++) {
                 if (i != 0) {

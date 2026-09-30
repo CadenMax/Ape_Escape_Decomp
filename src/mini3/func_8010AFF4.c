@@ -25,7 +25,7 @@ extern s32 func_80110F90(s32);
 extern s32 func_8010AEB0(void);
 extern void func_80111220(s32, void (*)(void));
 extern void func_8010A990(void);
-void func_8010B4AC(void);
+void LibGpu_GPU_ResetCallback_8010B4AC(void);
 
 typedef struct {
     s16 x, y, w, h;

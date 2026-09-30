@@ -32,7 +32,7 @@ extern void func_8010B550(char *, ...);
 extern void func_8010B4D4(void *, s32, s32);
 extern void func_801111C0(void);
 extern void func_8010B500(u32);
-extern s32 func_8010ABF0(s32);
+extern s32 LibGpu_reset_8010ABF0(s32);
 extern void func_80111220(s32, s32);
 
 s32 SetGraphQueue_801086C0(s32 mode) {

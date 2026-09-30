@@ -11,10 +11,10 @@ extern UnkB4DC0 *D_800B4DC0_monkeyNodes;
 
 extern void Monkey_StartHiddenMove_80035A10(void);
 extern void Monkey_StartFly_8003583C(void);
-extern void func_80035FDC(void);
-extern void func_80035FAC(void);
+extern void Monkey_StartEdgeMove1A_80035FDC(void);
+extern void Monkey_StartEdgeMove35_80035FAC(void);
 extern s32 Monkey_SetAction_80033240(s32 a);
-extern void func_8003603C(void);
+extern void Monkey_StartEdgeMove09_8003603C(void);
 extern u16 Monkey_Rand_80032E50(void);
 extern void Monkey_StartSwim_80035F3C(void);
 extern void Monkey_StartSwimTurning_80035F74(void);
@@ -46,13 +46,13 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
         p = D_800B4DC8_curMonkey;
         flags = p->edgeFlags;
         if (flags & 0x20) {
-            func_80035FDC();
+            Monkey_StartEdgeMove1A_80035FDC();
         } else if (flags & 0x20000) {
-            func_80035FAC();
+            Monkey_StartEdgeMove35_80035FAC();
         } else if (flags & 8) {
             Monkey_SetAction_80033240(10);
         } else if (flags & 4) {
-            func_8003603C();
+            Monkey_StartEdgeMove09_8003603C();
         } else if (flags & 0x10) {
             if (p->turnSteps <= 0) {
                 rnd = Monkey_Rand_80032E50() % 100;

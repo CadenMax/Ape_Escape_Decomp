@@ -47,7 +47,7 @@ extern u32 D_8013C5E0;
 extern Obj **Mem_Smalloc_8008C17C(s32);
 extern void Cutscene_BindRoomModel_80139EC4(Obj *, void *);
 extern void Cutscene_BindModel_80139F08(Obj *, void *);
-extern s32 func_80139FEC(u8 *, s32);
+extern s32 Cutscene_PrimListSpan_80139FEC(u8 *, s32);
 extern s32 Cutscene_PrimListSize_80139FB8(u8 *, s32);
 extern void func_800A3840(void *, void *, s32);
 extern s32 Cutscene_SetPrimFlags_8013B940(void *, s32, PrimSet *);
@@ -131,7 +131,7 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
                 o++;
                 size = src->unk0->unk16;
                 D_8013C5D4_objects[i]->unk8 = buf;
-                m = func_80139FEC(b, size);
+                m = Cutscene_PrimListSpan_80139FEC(b, size);
                 d = buf;
                 break;
             case 3:

@@ -22,8 +22,8 @@ extern void (*D_80118C2C)(void);
 extern s32 D_80118C4C;
 extern s32 D_80118C78;
 extern s32 (*D_80118C08)(Port *, s32);
-extern s32 func_8011295C(Port *, s32);
-extern s32 func_80112B34(Port *, s32);
+extern s32 LibPad_padSioRW_8011295C(Port *, s32);
+extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 
 // Psy-Q LIBPAD padcmd.obj internal, same code as main's LIBPAD_PADCMD_BE8 run: small command-setup helper.
 void func_80113784(Port *p) {

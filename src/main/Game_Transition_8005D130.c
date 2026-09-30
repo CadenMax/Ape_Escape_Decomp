@@ -54,7 +54,7 @@ extern void StageClock_AddSeconds_8005DD74(s32);
 extern void Transition_StageClearInit_8009551C(void);
 extern void Transition_LeaveStageInit_8009554C(void);
 extern void Cd_PlayXA_80011F6C(s32);
-extern void func_80095668(void);
+extern void Transition_LeaveStageEndInit_80095668(void);
 extern void func_8013EA24(void);
 
 // Starts a transition: stores `mode` as the exit reason D_800EC410_game+0x8134 and
@@ -281,7 +281,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         Cd_PlayXA_80011F6C(0x39);
         break;
     case 20:
-        func_80095668();
+        Transition_LeaveStageEndInit_80095668();
         break;
     case 33:
         func_8013EA24();

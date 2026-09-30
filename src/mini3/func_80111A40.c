@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-// Psy-Q LIBETC intr.obj internal, same code as main's mini1/mini2 LIBETC_INTR_DMA_278: clears n words.
+// Psy-Q LIBETC intr_vb.obj static at startIntrVSync+0xF0, same code as main's LIBETC_INTR_VB_F0 (LIBETC_INTR_DMA_278 in the next module is identical code): clears n words, probably the static memclr.
 void func_80111A40(s32 *dst, s32 n) {
     s32 *p;
     s32 left;
