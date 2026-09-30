@@ -1,0 +1,227 @@
+#include "ctx.h"
+#include "gte_extra.h"
+
+typedef struct {
+    s16 sx;
+    s16 sy;
+    s16 z;
+    u16 flag;
+} SPEnt;
+
+typedef struct {
+    u8 tag0;
+    u8 tag1;
+    u8 tag2;
+    u8 len;
+    u32 rgb0;
+    u32 xy0;
+    u16 uv0;
+    u16 clut;
+    u32 rgb1;
+    u32 xy1;
+    u16 uv1;
+    u16 tpage;
+    u32 rgb2;
+    u32 xy2;
+    u16 uv2;
+    u16 pad0;
+    u32 rgb3;
+    u32 xy3;
+    u16 uv3;
+    u16 pad1;
+} PolyGT4;
+
+typedef struct {
+    u8 tag0;
+    u8 tag1;
+    u8 tag2;
+    u8 len;
+    u8 r0, g0, b0, code;
+    u32 xy0;
+    u16 uv0;
+    u16 clut;
+    u32 rgb1;
+    u32 xy1;
+    u16 uv1;
+    u16 tpage;
+    u32 rgb2;
+    u32 xy2;
+    u16 uv2;
+    u16 pad0;
+} PolyGT3;
+
+extern s8 D_8015F240[256][256];
+extern u8 D_801458C0[256][256];
+extern u32 D_80159940[];
+extern s16 D_800BCE66;
+extern s32 D_800BCE60;
+extern u32 *D_800BCE50;
+extern u8 *D_800BCE6C;
+extern void func_80127F58(u8 *, void *);
+
+void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s16 bottom) {
+    SVECTOR v[4];
+    s16 i;
+    s16 j;
+    s32 z;
+    s32 zoff;
+    s8 *row;
+    u8 *row0;
+    u8 *row1;
+    SPEnt *e;
+    PolyGT4 *pk;
+    PolyGT3 *pt;
+    u8 *t;
+    u16 uv;
+    s16 xi;
+    s32 zz;
+    u32 *q;
+    s32 n;
+
+    e = (SPEnt *)0x1F800000 - 1;
+    zoff = (D_800BCE66 >> 1) - 0x80;
+    v[0].vz = y << 7;
+    j = 0;
+    do {
+        i = 0;
+        v[0].vx = x << 7;
+        row = D_8015F240[(y + j + 0x80) & 0xFF];
+        v[0].vy = row[(x + 0x80) & 0xFF] * 3;
+        do {
+            gte_ldv0(v);
+            e++;
+            gte_rtps_b();
+            *(u32 *)&e->z = 0;
+            v[0].vx += 0x200;
+            i += 4;
+            v[0].vy = row[(x + i + 0x80) & 0xFF] * 3;
+            gte_stsxy2(&e->sx);
+            if ((u16)e->sx >= 0x141) {
+                if (e->sx < 0) {
+                    e->flag = 1;
+                } else {
+                    e->flag = 2;
+                }
+            }
+            if (e->sy > 0x200) {
+                e->sy = 0x200;
+            }
+            gte_ReadSZ3_io(z);
+            z -= zoff;
+            if (z < 0x40) {
+                e->flag = 0xF;
+            } else {
+                e->z = z >> 4;
+                if (e->z >= 0x400) {
+                    e->z = 0x3FF;
+                }
+            }
+        } while (i < 9);
+        j += 4;
+        v[0].vz += 0x200;
+    } while (j < 9);
+    e = (SPEnt *)0x1F800000;
+    t = D_800BCE6C + 0x1004;
+    j = 0;
+    do {
+        row0 = D_801458C0[(y + j + 0x80) & 0xFF];
+        row1 = D_801458C0[(y + j + 0x84) & 0xFF];
+        i = 0;
+        do {
+            if (!(e[0].flag & e[1].flag & e[3].flag & e[4].flag)) {
+                xi = x + i + 0x80;
+                zz = (e[0].z + e[4].z) >> 1;
+                D_800BCE60 -= 0xD;
+                if (D_800BCE60 < 0) {
+                    return;
+                }
+                pk = (PolyGT4 *)&D_800BCE50[D_800BCE60];
+                pk->xy0 = *(u32 *)&e[0].sx;
+                pk->xy1 = *(u32 *)&e[1].sx;
+                pk->xy2 = *(u32 *)&e[3].sx;
+                pk->xy3 = *(u32 *)&e[4].sx;
+                pk->rgb0 = D_80159940[row0[xi & 0xFF]];
+                pk->rgb1 = D_80159940[row0[(xi + 4) & 0xFF]];
+                pk->rgb2 = D_80159940[row1[xi & 0xFF]];
+                pk->rgb3 = D_80159940[row1[(xi + 4) & 0xFF]];
+                pk->clut = 0x7827;
+                pk->tpage = 0x15;
+                uv = (i << 3) | ((j << 11) + 0x88);
+                pk->uv0 = uv;
+                pk->uv1 = uv + 0x20;
+                pk->uv2 = uv + 0x2000;
+                pk->uv3 = uv + 0x2020;
+                pk->len = 0xC;
+                func_80127F58(t - zz * 4, pk);
+            }
+            e++;
+            i += 4;
+        } while (i < 8);
+        e++;
+        j += 4;
+    } while (j < 8);
+    if (top > 0 || bottom > 0) {
+        if (top > 0) {
+            e = (SPEnt *)0x1F800000;
+            row0 = D_801458C0[(y + 0x80) & 0xFF];
+        } else {
+            e = (SPEnt *)0x1F800000 + 6;
+            row0 = D_801458C0[(y + 0x88) & 0xFF];
+        }
+        if (!(e[0].flag & e[1].flag & e[2].flag)) {
+            D_800BCE60 -= 0xA;
+            n = D_800BCE60 << 2;
+            if (D_800BCE60 < 0) {
+                return;
+            }
+            q = D_800BCE50;
+            pt = (PolyGT3 *)((u8 *)q + n);
+            pt->xy0 = *(u32 *)&e[0].sx;
+            pt->xy1 = *(u32 *)&e[1].sx;
+            pt->xy2 = *(u32 *)&e[2].sx;
+            *(u32 *)&pt->r0 = D_80159940[row0[(x + 0x80) & 0xFF]];
+            pt->rgb1 = D_80159940[row0[(x + 0x84) & 0xFF]];
+            pt->rgb2 = D_80159940[row0[(x + 0x88) & 0xFF]];
+            pt->clut = 0x7827;
+            pt->tpage = 0x15;
+            pt->uv0 = 0x88;
+            pt->uv1 = 0x4A8;
+            pt->uv2 = 0xC8;
+            pt->code = 0x34;
+            pt->len = 9;
+            func_80127F58(t - e[1].z * 4, pt);
+        }
+    }
+    if (left > 0 || right > 0) {
+        if (left > 0) {
+            e = (SPEnt *)0x1F800000;
+            row0 = &D_801458C0[0][(x + 0x80) & 0xFF];
+        } else {
+            e = (SPEnt *)0x1F800000 + 2;
+            row0 = &D_801458C0[0][(x + 0x88) & 0xFF];
+        }
+        if (!(e[0].flag & e[3].flag & e[6].flag)) {
+            D_800BCE60 -= 0xA;
+            n = D_800BCE60 << 2;
+            if (D_800BCE60 < 0) {
+                return;
+            }
+            q = D_800BCE50;
+            pt = (PolyGT3 *)((u8 *)q + n);
+            pt->xy0 = *(u32 *)&e[0].sx;
+            pt->xy1 = *(u32 *)&e[3].sx;
+            pt->xy2 = *(u32 *)&e[6].sx;
+            *(u32 *)&pt->r0 = D_80159940[*(u8 *)((u32)row0 + (((y + 0x80) & 0xFF) << 8))];
+            pt->rgb1 = D_80159940[*(u8 *)((u32)row0 + (((y + 0x84) & 0xFF) << 8))];
+            pt->rgb2 = D_80159940[*(u8 *)((u32)row0 + (((y + 0x88) & 0xFF) << 8))];
+            pt->clut = 0x7827;
+            pt->tpage = 0x15;
+            pt->uv0 = 0x88;
+            pt->uv1 = 0x208C;
+            pt->uv2 = 0x4088;
+            pt->code = 0x34;
+            pt->len = 9;
+            func_80127F58(t - e[3].z * 4, pt);
+        }
+    }
+}

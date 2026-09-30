@@ -1,0 +1,324 @@
+#include "ctx.h"
+#include "gte_extra.h"
+
+typedef struct {
+    s16 sx;
+    s16 sy;
+    s16 z;
+    u16 flag;
+} SPEnt;
+
+typedef struct {
+    u8 tag0;
+    u8 tag1;
+    u8 tag2;
+    u8 len;
+    u32 rgb0;
+    u32 xy0;
+    u8 u0, v0;
+    u16 clut;
+    u32 rgb1;
+    u32 xy1;
+    u8 u1, v1;
+    u16 tpage;
+    u32 rgb2;
+    u32 xy2;
+    u8 u2, v2;
+    u16 pad0;
+    u32 rgb3;
+    u32 xy3;
+    u8 u3, v3;
+    u16 pad1;
+} PolyGT4;
+
+typedef struct {
+    u8 tag0;
+    u8 tag1;
+    u8 tag2;
+    u8 len;
+    u32 rgb0;
+    u32 xy0;
+    u16 uv0;
+    u16 clut;
+    u32 rgb1;
+    u32 xy1;
+    u16 uv1;
+    u16 tpage;
+    u32 rgb2;
+    u32 xy2;
+    u16 uv2;
+    u16 pad0;
+    u32 rgb3;
+    u32 xy3;
+    u16 uv3;
+    u16 pad1;
+} PolyGT4w;
+
+typedef struct {
+    u8 tag0;
+    u8 tag1;
+    u8 tag2;
+    u8 len;
+    u8 r0, g0, b0, code;
+    u32 xy0;
+    u16 uv0;
+    u16 clut;
+    u32 rgb1;
+    u32 xy1;
+    u16 uv1;
+    u16 tpage;
+    u32 rgb2;
+    u32 xy2;
+    u16 uv2;
+    u16 pad0;
+} PolyGT3;
+
+extern s8 D_8015F240[256][256];
+extern u8 D_801458C0[256][256];
+extern u32 D_80155940[][64];
+extern s16 D_800BCE66;
+extern s32 D_800BCE60;
+extern u32 *D_800BCE50;
+extern u8 *D_800BCE6C;
+extern void func_80127F58(u8 *, void *);
+
+void Ski_DrawTerrainLod0_8010A3F8(s16 x, s16 y, s16 left, s16 right, s16 top, s16 bottom) {
+    SVECTOR v[4];
+    u8 *t;
+    s16 i;
+    s16 j;
+    s32 z;
+    s32 zoff;
+    s16 zmin;
+    s8 *row;
+    u8 *row0;
+    u8 *row1;
+    u8 *row2;
+    SPEnt *e;
+    PolyGT4w *pk;
+    PolyGT4 *pq;
+    PolyGT3 *pt;
+    u16 uv;
+    s16 xi;
+    s32 zz;
+    u8 *ot;
+    u32 c0, c1, c2, c3, cm;
+    s32 xy0, mid;
+    s32 n;
+    s32 n2;
+    s32 xs;
+
+    e = (SPEnt *)0x1F800000 - 1;
+    zmin = D_800BCE66 >> 3;
+    zoff = D_800BCE66 >> 1;
+    v[0].vz = y << 7;
+    j = 0;
+    do {
+        i = 0;
+        v[0].vx = x << 7;
+        row = D_8015F240[(y + j + 0x80) & 0xFF];
+        v[0].vy = row[(x + 0x80) & 0xFF] * 3;
+        do {
+            gte_ldv0(v);
+            e++;
+            gte_rtps_b();
+            *(u32 *)&e->z = 0;
+            v[0].vx += 0x100;
+            i += 2;
+            v[0].vy = row[(x + i + 0x80) & 0xFF] * 3;
+            gte_stsxy2(&e->sx);
+            gte_ReadSZ3_io(z);
+            if ((u16)e->sx >= 0x141) {
+                if (e->sx < 0) {
+                    e->flag = 1;
+                } else {
+                    e->flag = 2;
+                }
+            }
+            z -= zoff;
+            if (z < 0) {
+                e->flag = 0xF;
+            } else {
+                e->z = z >> 4;
+                if (e->z >= 0x400) {
+                    e->z = 0x3FF;
+                }
+            }
+        } while (i < 9);
+        j += 2;
+        v[0].vz += 0x100;
+    } while (j < 9);
+    e = (SPEnt *)0x1F800000;
+    t = D_800BCE6C + 0x1004;
+    j = 0;
+    do {
+        i = 0;
+        row0 = D_801458C0[(y + j + 0x80) & 0xFF];
+        row1 = D_801458C0[(y + j + 0x81) & 0xFF];
+        row2 = D_801458C0[(y + j + 0x82) & 0xFF];
+        do {
+            if (!(e[0].flag & e[1].flag & e[5].flag & e[6].flag)) {
+                xi = x + i + 0x80;
+                zz = (e[0].z + e[6].z) >> 1;
+                if (zz >= zmin) {
+                    D_800BCE60 -= 0xD;
+                    n = D_800BCE60 << 2;
+                    if (D_800BCE60 < 0) {
+                        return;
+                    }
+                    pk = (PolyGT4w *)((u8 *)D_800BCE50 + n);
+                    pk->xy0 = *(u32 *)&e[0].sx;
+                    pk->xy1 = *(u32 *)&e[1].sx;
+                    pk->xy2 = *(u32 *)&e[5].sx;
+                    pk->xy3 = *(u32 *)&e[6].sx;
+                    pk->rgb0 = *(D_80155940[e[0].z >> 3] + row0[xi & 0xFF]);
+                    pk->rgb1 = *(D_80155940[e[1].z >> 3] + row0[(xi + 2) & 0xFF]);
+                    pk->rgb2 = *(D_80155940[e[5].z >> 3] + row2[xi & 0xFF]);
+                    pk->rgb3 = *(D_80155940[e[6].z >> 3] + row2[(xi + 2) & 0xFF]);
+                    pk->clut = 0x7827;
+                    pk->tpage = 0x15;
+                    uv = (i << 4) | (j << 12);
+                    pk->uv0 = uv;
+                    pk->uv1 = uv + 0x20;
+                    pk->uv2 = uv + 0x2000;
+                    pk->uv3 = uv + 0x2020;
+                    pk->len = 0xC;
+                    func_80127F58(t - zz * 4, pk);
+                } else {
+                    D_800BCE60 -= 0x1A;
+                    if (D_800BCE60 < 0) {
+                        return;
+                    }
+                    pq = (PolyGT4 *)&D_800BCE50[D_800BCE60];
+                    ot = t - zz * 4;
+                    xy0 = *(u32 *)&e[0].sx;
+                    mid = ((xy0 + *(s32 *)&e[5].sx + *(s32 *)&e[1].sx + *(s32 *)&e[6].sx) >> 2) & 0x3FFF3FFF;
+                    c0 = *(D_80155940[e[0].z >> 3] + row0[xi & 0xFF]);
+                    c1 = *(D_80155940[e[1].z >> 3] + row0[(xi + 2) & 0xFF]);
+                    c2 = *(D_80155940[e[5].z >> 3] + row2[xi & 0xFF]);
+                    c3 = *(D_80155940[e[6].z >> 3] + row2[(xi + 2) & 0xFF]);
+                    cm = *(D_80155940[(e[0].z + e[6].z) >> 4] + row1[xi & 0xFF]);
+                    pq->xy0 = xy0;
+                    pq->xy1 = *(u32 *)&e[1].sx;
+                    pq->xy2 = mid;
+                    pq->xy3 = *(u32 *)&e[6].sx;
+                    pq->rgb0 = c0;
+                    pq->rgb1 = c1;
+                    pq->rgb2 = cm;
+                    pq->rgb3 = c3;
+                    pq->clut = 0x7827;
+                    pq->tpage = 0x15;
+                    pq->u0 = i << 4;
+                    pq->u2 = (i << 4) + 0x10;
+                    pq->u3 = (i << 4) + 0x20;
+                    pq->u1 = (i << 4) + 0x20;
+                    pq->v0 = j << 4;
+                    pq->v1 = j << 4;
+                    pq->v2 = (j << 4) + 0x10;
+                    pq->v3 = (j << 4) + 0x20;
+                    pq->len = 0xC;
+                    func_80127F58(ot, pq);
+                    pq++;
+                    pq->xy0 = *(u32 *)&e[0].sx;
+                    pq->xy1 = *(u32 *)&e[5].sx;
+                    pq->xy2 = mid;
+                    pq->xy3 = *(u32 *)&e[6].sx;
+                    pq->rgb0 = c0;
+                    pq->rgb1 = c2;
+                    pq->rgb2 = cm;
+                    pq->rgb3 = c3;
+                    pq->clut = 0x7827;
+                    pq->tpage = 0x15;
+                    pq->u0 = i << 4;
+                    pq->u1 = i << 4;
+                    pq->u2 = (i << 4) + 0x10;
+                    pq->u3 = (i << 4) + 0x20;
+                    pq->v0 = j << 4;
+                    pq->v2 = (j << 4) + 0x10;
+                    pq->v1 = (j << 4) + 0x20;
+                    pq->v3 = (j << 4) + 0x20;
+                    pq->len = 0xC;
+                    func_80127F58(ot, pq);
+                }
+            }
+            e++;
+            i += 2;
+        } while (i < 8);
+        e++;
+        j += 2;
+    } while (j < 8);
+    if (top > 0 || bottom > 0) {
+        if (top > 0) {
+            e = (SPEnt *)0x1F800000;
+            row0 = D_801458C0[(y + 0x80) & 0xFF];
+        } else {
+            e = (SPEnt *)0x1F800000 + 20;
+            row0 = D_801458C0[(y + 0x88) & 0xFF];
+        }
+        i = 0;
+        do {
+            if (!(e[0].flag & e[1].flag & e[2].flag)) {
+                D_800BCE60 -= 0xA;
+                n2 = D_800BCE60 << 2;
+                if (D_800BCE60 < 0) {
+                    return;
+                }
+                pt = (PolyGT3 *)D_800BCE50;
+                pt = (PolyGT3 *)((u8 *)pt + n2);
+                pt->xy0 = *(u32 *)&e[0].sx;
+                pt->xy1 = *(u32 *)&e[1].sx;
+                pt->xy2 = *(u32 *)&e[2].sx;
+                *(u32 *)&pt->r0 = *(D_80155940[e[0].z >> 3] + row0[(x + i + 0x80) & 0xFF]);
+                pt->rgb1 = *(D_80155940[e[1].z >> 3] + row0[(x + i + 0x82) & 0xFF]);
+                pt->rgb2 = *(D_80155940[e[2].z >> 3] + row0[(x + i + 0x84) & 0xFF]);
+                pt->clut = 0x7827;
+                pt->tpage = 0x15;
+                pt->uv0 = i << 4;
+                pt->uv1 = (i << 4) + 0x820;
+                pt->uv2 = (i << 4) + 0x40;
+                pt->code = 0x34;
+                pt->len = 9;
+                func_80127F58(t - e[1].z * 4, pt);
+            }
+            e += 2;
+            do { i += 4; } while (0);
+        } while (i < 8);
+    }
+    if (left > 0 || right > 0) {
+        if (left > 0) {
+            e = (SPEnt *)0x1F800000;
+            row0 = &D_801458C0[0][(x + 0x80) & 0xFF];
+        } else {
+            e = (SPEnt *)0x1F800000 + 4;
+            row0 = &D_801458C0[0][(x + 0x88) & 0xFF];
+        }
+        j = 0;
+        do {
+            if (!(e[0].flag & e[5].flag & e[10].flag)) {
+                D_800BCE60 -= 0xA;
+                n2 = D_800BCE60 << 2;
+                if (D_800BCE60 < 0) {
+                    return;
+                }
+                pt = (PolyGT3 *)D_800BCE50;
+                pt = (PolyGT3 *)((u8 *)pt + n2);
+                pt->xy0 = *(u32 *)&e[0].sx;
+                pt->xy1 = *(u32 *)&e[5].sx;
+                pt->xy2 = *(u32 *)&e[10].sx;
+                *(u32 *)&pt->r0 = *(D_80155940[e[0].z >> 3] + row0[((y + j + 0x80) & 0xFF) << 8]);
+                pt->rgb1 = *(D_80155940[e[5].z >> 3] + row0[((y + j + 0x82) & 0xFF) << 8]);
+                pt->rgb2 = *(D_80155940[e[10].z >> 3] + row0[((y + j + 0x84) & 0xFF) << 8]);
+                pt->clut = 0x7827;
+                pt->tpage = 0x15;
+                pt->uv0 = j << 4;
+                pt->uv2 = (j << 4) + 0x4000;
+                pt->uv1 = (j << 4) + 0x2008;
+                pt->code = 0x34;
+                pt->len = 9;
+                func_80127F58(t - e[5].z * 4, pt);
+            }
+            e += 10;
+            j += 4;
+        } while (j < 8);
+    }
+}

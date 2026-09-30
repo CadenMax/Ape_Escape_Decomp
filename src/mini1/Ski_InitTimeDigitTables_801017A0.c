@@ -1,0 +1,36 @@
+#include "ctx.h"
+
+extern s16 D_8015DA18[1000];
+extern s16 D_8015E1E8[1600];
+
+void Ski_InitTimeDigitTables_801017A0(void) {
+    s16 i;
+    s16 rem;
+    s16 val;
+    u16 code;
+    s16 t;
+    s16 h;
+    s16 r;
+
+    for (i = 0; i < 1000; i++) {
+        rem = i;
+        code = 0;
+        if (i >= 100) {
+            code = (i / 100) * 256 + 0x100;
+            rem = i % 100;
+        }
+        if (rem >= 10 || code != 0) {
+            code |= (rem / 10) * 16 + 0x10;
+            rem = rem % 10;
+        }
+        rem = rem + 1;
+        val = code | rem;
+        D_8015DA18[i] = val;
+    }
+    for (i = 0; i < 1600; i++) {
+        t = (i * 1000) / 1600;
+        h = t / 100;
+        r = t % 100;
+        D_8015E1E8[i] = ((h * 256) + 0x100) | ((r / 10) * 16 + 0x10) | (r % 10 + 1);
+    }
+}

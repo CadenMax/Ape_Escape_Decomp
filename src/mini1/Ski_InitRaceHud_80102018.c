@@ -1,0 +1,231 @@
+/* Initializes MINI1 drawing primitives and the associated display state. */
+#include "ctx.h"
+
+typedef struct {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ u8 unk4;
+    /* 0x05 */ u8 unk5;
+    /* 0x06 */ u8 unk6;
+    /* 0x07 */ u8 unk7;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ u8 unkC;
+    /* 0x0D */ u8 unkD;
+    /* 0x0E */ s16 unkE;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+} SubA;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} SubB;
+
+typedef struct {
+    u8 pad0[0xC];
+    s16 unkC;
+    s16 unkE;
+} Line;
+
+typedef struct {
+    s16 a;
+    s16 b;
+} P2;
+
+typedef struct {
+    u8 pad0[0x72];
+    s16 unk72;
+    u8 pad74[0xC];
+} Obj;
+
+extern u16 D_800BCEC0;
+extern s16 D_800BCE64;
+extern s16 D_800BCE58;
+extern s16 D_800BCE82;
+extern s16 D_800BCE84;
+extern s16 D_800BCE2E;
+extern s16 D_800BCE80;
+extern s16 D_800BCE0E;
+extern P2 D_800BCE4C;
+extern s16 D_800BCEF0[4];
+extern s16 D_800BCED6;
+extern s16 D_800BCEA0;
+extern s16 D_8014050C __attribute__((section(".data")));
+extern SubB D_80144E28[];
+extern SubA D_80141D58[];
+extern SubB D_801420B0[];
+extern SubB D_8015F228[];
+extern Line D_80142B28[][5];
+extern SubA D_801558D0[];
+extern SubA D_80142AC8[];
+extern SubA D_80142AF0[];
+extern SubA D_80145898[];
+extern SubA D_8015D940[][2];
+extern Obj D_80141E30[];
+extern s16 D_8013837C[];
+extern u8 D_80139924[];
+extern u8 D_80139930[];
+extern u8 D_8013993C[];
+extern P2 D_80142B18[];
+extern s16 D_80179C48[];
+extern P2 D_80144E80[];
+extern P2 D_80179BB8[];
+extern s16 D_8015DA08[];
+extern void func_80128148(SubB *, s32, s32, s32, s32);
+extern void func_80128098(SubA *);
+extern void func_80128008(void *, s32);
+extern void func_80127FD8(SubA *, s32);
+extern void func_801280B8(Line *);
+extern void Ski_RenderTextToVram_801011A0(SubA *, s32, s32, u8 *);
+
+static inline void setspr(SubA *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
+    q->unk4 = c;
+    q->unk5 = c;
+    q->unk6 = c;
+    q->unk8 = x;
+    q->unkA = y;
+    q->unk10 = w;
+    q->unk12 = h;
+    q->unkC = u;
+    q->unkD = v;
+    q->unkE = 0;
+}
+
+void Ski_InitRaceHud_80102018(void) {
+    s16 i;
+    s16 j;
+    SubA *q;
+    s16 x;
+    s32 k;
+    s16 u;
+    s32 c;
+    s16 w;
+    s16 h;
+    s32 y;
+    s32 ii;
+
+    for (i = 0; i < 2; i++) {
+        SubA *q1;
+        func_80128148(&D_80144E28[i], 0, 0, 6, 0);
+        q1 = &D_80141D58[i];
+        D_801420B0[i] = D_8015F228[i];
+        func_80128098(q1);
+        func_80128008(q1, 1);
+        {
+            s16 ua;
+            if (!(D_800BCEC0 & 0x400)) {
+                ua = 0xC;
+                x = 0x130;
+                q1->unkA = ua;
+            } else {
+                ua = 0xC;
+                x = 0x110;
+                q1->unkA = ua;
+            }
+        }
+        w = D_800BCE64;
+        h = D_800BCE58;
+        x -= w;
+        q1->unk8 = x;
+        D_800BCE82 = x + w / 2;
+        D_800BCE84 = h / 2 + 0xC;
+        do {} while (0);
+        j = 0;
+        {
+            s16 ww = *(volatile s16 *)&D_800BCE64;
+            s16 hh = *(volatile s16 *)&D_800BCE58;
+            D_80141D58[i].unkD = 0xA0;
+            D_80141D58[i].unkC = 0;
+            D_80141D58[i].unkE = 0x781F;
+            D_80141D58[i].unk10 = ww;
+            D_80141D58[i].unk12 = hh;
+        }
+        for (; j < 5; j++) {
+            func_801280B8(&D_80142B28[i][j]);
+            func_80128008(&D_80142B28[i][j], 1);
+            D_80142B28[i][j].unkC = 3;
+            D_80142B28[i][j].unkE = 3;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        SubA *q2 = &D_801558D0[i];
+        func_80128098(q2);
+        func_80127FD8(q2, 0);
+        func_80128008(q2, 1);
+        setspr(q2, 0x80, 0x80, 0x68, 0x40, 0x20, 0x80, 0);
+    }
+
+    Ski_RenderTextToVram_801011A0(D_80142AC8, 0x80, 0x68, D_80139924);
+    Ski_RenderTextToVram_801011A0(D_80142AF0, 0x80, 0x70, D_80139930);
+    Ski_RenderTextToVram_801011A0(D_80145898, 0x80, 0x60, D_8013993C);
+    for (i = 0; i < 2; i++) {
+        D_80142AF0[i].unk8 = 0x14;
+        D_80142AF0[i].unkA = 0x10;
+        D_80142AF0[i].unkE = D_800BCE2E + 5;
+        D_80142AC8[i].unk8 = 0x14;
+        D_80142AC8[i].unkA = 0x40;
+        D_80142AC8[i].unkE = D_800BCE2E + 5;
+        D_80145898[i].unk8 = 0x14;
+        D_80145898[i].unkA = 0x58;
+        D_80145898[i].unkE = D_800BCE2E + 5;
+        j = 0;
+        ii = i;
+    loop3:
+        {
+            SubA *q3;
+            k = D_80141E30[j].unk72;
+            q3 = (SubA *)(j * 40 + ii * 20);
+            q3 = (SubA *)((u8 *)q3 + (s32)D_8015D940);
+            u = (u16)D_8013837C[k + 1];
+            y = (u16)D_8013837C[k];
+            u -= y;
+            c = (u16)D_80141E30[j].unk72 + 0x7C58;
+
+            func_80128098(q3);
+            func_80127FD8(q3, 0);
+            func_80128008(q3, 1);
+            /* Both added terms below are zero: c is nonnegative, and each
+             * sprite occupies 20 bytes. Keep the expressions for the original
+             * compiler's register allocation across the three setup calls. */
+            q3->unk4 = 0x80 + ((u32)c >> 31);
+            q3->unk5 = 0x80;
+            q3->unk6 = 0x80;
+            q3->unk8 = (ii * 20) & 3;
+            q3->unkA = 0;
+            q3->unk10 = u;
+            q3->unk12 = 0x14;
+            q3->unkC = y;
+            q3->unkD = 0x20;
+            q3->unkE = c;
+            (&D_8015D940[j][ii])->unk4 = 0x50;
+            (&D_8015D940[j][ii])->unk5 = 0x50;
+            (&D_8015D940[j][ii])->unk6 = 0x60;
+        }
+        if (++j < 5) goto loop3;
+    }
+    if (D_800BCEC0 & 0x80) {
+        D_800BCE80 = 4;
+    } else {
+        D_800BCE80 = D_8014050C;
+    }
+    D_800BCE0E = 0;
+    D_800BCE4C.a = 0x3E8;
+    D_800BCE4C.b = 0;
+    for (i = 0; i < 4; i++) {
+        D_80142B18[i] = D_800BCE4C;
+        D_800BCEF0[i] = 0;
+    }
+    for (i = 0; i < 5; i++) {
+        D_80179C48[i] = 0;
+    }
+    for (i = 0; i < 5; i++) {
+        D_80144E80[i] = D_80179BB8[i];
+    }
+    for (i = 0; i < 8; i++) {
+        D_8015DA08[i] = 0;
+    }
+    D_800BCED6 = 0;
+    D_800BCEA0 = 0;
+    D_800BCE0E = 0;
+}

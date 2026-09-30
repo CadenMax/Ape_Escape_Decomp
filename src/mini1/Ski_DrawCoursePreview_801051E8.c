@@ -1,0 +1,102 @@
+#include "ctx.h"
+
+typedef struct {
+    u32 tag;
+    u8 r0, g0, b0, code;
+    s32 xy0;
+    u8 u0, v0;
+    u16 clut;
+    u8 r1, g1, b1, p1;
+    s32 xy1;
+    u8 u1, v1;
+    u16 tpage;
+    u8 r2, g2, b2, p2;
+    s32 xy2;
+    u8 u2, v2;
+    u16 pad2;
+    u8 r3, g3, b3, p3;
+    s32 xy3;
+    u8 u3, v3;
+    u16 pad3;
+} PGT4;
+
+extern s32 func_80128C48(SVECTOR *, s32 *, s32 *, s32 *);
+extern void func_80128058(PGT4 *);
+extern s32 func_80128CA8(s32, s32, s32);
+extern void func_80127F58(u32 *, PGT4 *);
+
+PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s16 clut) {
+    s32 pf[2];
+    SVECTOR *vp;
+    PGT4 *pk;
+    s16 z[256];
+    s16 i;
+    s16 k;
+    s16 j;
+    s16 w;
+    s16 h;
+    s16 v0;
+    s16 v1;
+    s32 *scr;
+    s16 *zp;
+    s16 d;
+
+    w = v[0].vx;
+    h = v[0].vy;
+    scr = (s32 *)0x1F800000;
+    zp = z;
+    vp = v + 1;
+    for (k = 0; k < 0x100; k++) {
+        d = func_80128C48(vp++, scr++, &pf[0], &pf[1]) - 0x180;
+        *zp = d;
+        if (d < 0 || d >= 0xFF) {
+            s16 t;
+            if (d >= 0) t = 0xFE; else t = 0;
+            *zp = t;
+        }
+        zp++;
+    }
+    scr = (s32 *)0x1F800000;
+    zp = z;
+    pk = p;
+    vp = v + 1;
+    for (j = 0; j < 15; j++) {
+        v0 = (j * (h - 1)) / 15;
+        v1 = ((j + 1) * (h - 1)) / 15;
+        for (i = 0; i < 15; i++) {
+            if (!(vp[0].pad & 0x8000)) {
+                func_80128058(pk);
+                pk->xy0 = scr[0];
+                pk->xy1 = scr[1];
+                pk->xy2 = scr[16];
+                pk->xy3 = scr[17];
+                if (func_80128CA8(scr[0], scr[1], scr[16]) >= 0) {
+                    pk->r0 = pk->g0 = pk->b0 = (vp[0].pad & 0x7F) + 0x60;
+                    pk->r1 = pk->g1 = pk->b1 = (vp[1].pad & 0x7F) + 0x60;
+                    pk->r2 = pk->g2 = pk->b2 = (vp[16].pad & 0x7F) + 0x60;
+                    pk->r3 = pk->g3 = pk->b3 = (vp[17].pad & 0x7F) + 0x60;
+                } else {
+                    pk->r0 = pk->g0 = pk->b0 = ((vp[0].pad >> 8) & 0x7F) + 0x60;
+                    pk->r1 = pk->g1 = pk->b1 = ((vp[1].pad >> 8) & 0x7F) + 0x60;
+                    pk->r2 = pk->g2 = pk->b2 = ((vp[16].pad >> 8) & 0x7F) + 0x60;
+                    pk->r3 = pk->g3 = pk->b3 = ((vp[17].pad >> 8) & 0x7F) + 0x60;
+                }
+                pk->tpage = tpage;
+                pk->clut = clut;
+                pk->u0 = pk->u2 = (i * (w - 1)) / 15;
+                pk->u1 = pk->u3 = ((i + 1) * (w - 1)) / 15;
+                pk->v0 = pk->v1 = v0;
+                pk->v2 = pk->v3 = v1;
+                func_80127F58(ot + (0xFE - *zp), pk);
+                pk++;
+            }
+            zp++;
+            vp++;
+            scr++;
+        }
+        vp++;
+        scr++;
+        zp++;
+    }
+    return pk;
+}
