@@ -15,11 +15,11 @@ extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern Monkey *D_800B4DC8_curMonkey;
 extern Struct800B4DB8 *D_800B4DB8_monkeyTarget;
 
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern u16 Monkey_Rand_80032E50(void);
 extern s32 Monkey_NodeLink_8003388C(s16, s16);
 extern s32 Monkey_IgnoreTargetDir_80032F44(void);
-extern s32 func_800339AC(void);
+extern s32 Monkey_InRoom29_35_43_800339AC(void);
 extern s32 Monkey_RoomConeAngle_80037D8C(void);
 extern s32 Monkey_AvoidConeAngle_80037E0C(void);
 extern s32 func_8002FC40(s32);
@@ -40,12 +40,12 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
     s16 own;
     s32 val;
 
-    if (func_80033A0C()) {
+    if (Monkey_StageKind368OrRoom46_80033A0C()) {
         return Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], Monkey_Rand_80032E50() % D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount);
     }
     if (Monkey_IgnoreTargetDir_80032F44() != 0) {
         speed = func_8002FC40(0);
-    } else if (func_800339AC()) {
+    } else if (Monkey_InRoom29_35_43_800339AC()) {
         speed = func_8002FC40(Monkey_RoomConeAngle_80037D8C());
     } else if ((D_800B4DC8_curMonkey->flags.w >> 26) & 1) {
         speed = func_8002FC40(0x38);
@@ -82,7 +82,7 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
     }
     if (own < best || (s16)force != 0) {
         if (bestIdx >= 0) {
-            if (D_800B4DC8_curMonkey->alerted == 0 || func_80033A0C() != 0 || D_800B4DC8_curMonkey->action == 0x3D ||
+            if (D_800B4DC8_curMonkey->alerted == 0 || Monkey_StageKind368OrRoom46_80033A0C() != 0 || D_800B4DC8_curMonkey->action == 0x3D ||
                 D_800B4DC8_curMonkey->nodeScore[bestIdx] < speed) {
                 return bestId;
             }

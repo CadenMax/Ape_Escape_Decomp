@@ -23,8 +23,8 @@ extern s32 D_80116578;
 extern volatile u32 *D_8011655C_gpuDmaChcr;
 extern volatile u32 *D_80116550_gpuStatus;
 extern volatile Que D_80118E58_gpuQueue[];
-extern void func_8010AE7C(void);
-extern s32 func_8010AEB0(void);
+extern void LibGpu_set_alarm_8010AE7C(void);
+extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern void func_8010A990(void);
 extern s32 func_8011133C(s32);
 extern void func_80111220(s32, void (*)(void));
@@ -34,9 +34,9 @@ s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode
     s32 i;
     GEnv *s;
 
-    func_8010AE7C();
+    LibGpu_set_alarm_8010AE7C();
     while (((D_80116570_queueIn + 1) & 0x3F) == D_80116574_queueOut) {
-        if (func_8010AEB0()) {
+        if (LibGpu_get_alarm_8010AEB0()) {
             return -1;
         }
         func_8010A990();

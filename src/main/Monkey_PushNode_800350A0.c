@@ -4,7 +4,7 @@
 extern Monkey *D_800B4DC8_curMonkey;
 
 extern s32 Monkey_RefreshNodeDest_800355FC();
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_IsJumping_80033C54(void);
 
 void Monkey_PushNode_800350A0(s16 node) {
@@ -20,7 +20,7 @@ void Monkey_PushNode_800350A0(s16 node) {
         act = D_800B4DC8_curMonkey->action;
         if ((act != 9) && (act != 0x1A) && (act != 0x35)) {
             if ((D_800B4DC8_curMonkey->edgeFlags & 0x200) == 0) {
-                if (func_80033A0C() == 0) {
+                if (Monkey_StageKind368OrRoom46_80033A0C() == 0) {
                     return;
                 }
             }

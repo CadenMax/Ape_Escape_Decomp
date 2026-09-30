@@ -16,7 +16,7 @@ extern void FinalGet_ChunksBurst_8013D364(FinalGetXYZ *);
 extern void FinalGet_EffectBurst_8013DFB0(FinalGetXYZ *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void FinalGet_RumbleStrong_8013D89C(void);
-extern void func_8006E614(FinalGetXYZ *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(FinalGetXYZ *, s32, s32, s32);
 extern void FinalGet_AddHitSphere_8013D1FC(FinalGetShockwave *, void *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, FinalGetXYZ *);
 extern void Effect_SpawnZigzag_80070BD0(FinalGetXYZ *, s32, s32, s32);
@@ -63,8 +63,8 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
             if (e->timer < 20) {
                 s = e->timer * 20;
             }
-            func_8006E614(&e->pos, s + 0x70, 5, 0x808080);
-            func_8006E614(&e->pos, s + ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9), 1, 0x808080);
+            Effect_DrawTexturedSphere_8006E614(&e->pos, s + 0x70, 5, 0x808080);
+            Effect_DrawTexturedSphere_8006E614(&e->pos, s + ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9), 1, 0x808080);
             FinalGet_AddHitSphere_8013D1FC(e, &D_80142338_boss, s, 0x400, 0x200);
             e->timer--;
             if (e->timer == 0) {

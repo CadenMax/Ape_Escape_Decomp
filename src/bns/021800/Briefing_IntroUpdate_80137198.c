@@ -33,7 +33,7 @@ extern void Briefing_BindExtraModel_801380DC(void);
 extern void func_80138118(void);
 extern void Briefing_RunScript_801385B0(void);
 extern void Briefing_LookAt_80136000(SVECTOR *, SVECTOR *);
-extern void func_80016F54(void);
+extern void RoomModels_Draw_80016F54(void);
 extern void Briefing_UpdateModels_801399DC(void *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Briefing_DrawOpenWipe_80139FF0(s32, s32);
@@ -76,7 +76,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
         func_80138118();
         Briefing_RunScript_801385B0();
         Briefing_LookAt_80136000(&D_8013B9D8_textCursor.eye, &D_8013B9D8_textCursor.target);
-        func_80016F54();
+        RoomModels_Draw_80016F54();
         Briefing_UpdateModels_801399DC(D_8013B730_models);
         D_8013AEE0_state = 1;
         D_8013B9D8_textCursor.wipePhase = 0;
@@ -138,7 +138,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
     }
     Briefing_RunScript_801385B0();
     Briefing_LookAt_80136000(&D_8013B9D8_textCursor.eye, &D_8013B9D8_textCursor.target);
-    func_80016F54();
+    RoomModels_Draw_80016F54();
     Briefing_UpdateModels_801399DC(D_8013B730_models);
     if (Room_Kind_80010CA4(D_800EC410_game.room) == 10) {
         Briefing_AnimateCityTexture_80136EAC();

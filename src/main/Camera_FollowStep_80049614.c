@@ -56,7 +56,7 @@ extern void func_800A3820(void *, s32, s32);
 extern s32 func_800303E0(s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_8004AF98(CameraActor *);
+extern void Slingshot_AimMarker_8004AF98(CameraActor *);
 extern void Camera_ProbeGroundDrop_8004908C(CameraActor *, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void Camera_KeepEyeAboveGround_80048F8C(CameraActor *);
@@ -322,7 +322,7 @@ skip:
     sc->unk4 = cam->at.vz + (func_8002FB70(cam->yaw) * cam->dist >> 12);
     sc->unk2 = sc->unk1A + (ofsB - 0x80);
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
-        func_8004AF98(cam);
+        Slingshot_AimMarker_8004AF98(cam);
     }
     if (cam->blockHold != 0) {
         cam->blockHold--;

@@ -55,7 +55,7 @@ extern s32 Cutscene_StreamNext_80136E68(void *, void *);
 extern void Cutscene_ClearScreens_80137AC4(void);
 extern s32 func_8002E540(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
-extern void func_80016F54(void);
+extern void RoomModels_Draw_80016F54(void);
 extern void Hud_Draw_8005E120(void);
 extern void StageActor_Update_8005AD08(void);
 extern void Effects_Update_80069C4C(void);
@@ -154,7 +154,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
             D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
             p += *p;
         }
-        func_80016F54();
+        RoomModels_Draw_80016F54();
         Hud_Draw_8005E120();
         if (D_800EC410_game.room != 0x46) {
             StageActor_Update_8005AD08();

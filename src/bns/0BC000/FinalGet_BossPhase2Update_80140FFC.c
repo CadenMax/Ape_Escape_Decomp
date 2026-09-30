@@ -24,7 +24,7 @@ extern void FinalGet_BossDrawScaled_8013DDC4(FinalGetBoss *);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void FinalGet_ShieldRestore_80140F68(FinalGetBoss *, SVECTOR *);
 extern void FinalGet_ShieldBreak_80140F08(FinalGetBoss *, SVECTOR *);
-extern void func_8006E614(SVECTOR *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(SVECTOR *, s32, s32, s32);
 extern void Effect_SpawnZigzag_80070BD0(SVECTOR *, s32, s32, s32);
 extern s32 FinalGet_OrbSpawn_80140020(void);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -191,8 +191,8 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             w = o->shield * 10 + 0x32;
             if (!(o->invuln & 1)) {
                 a = k * 4;
-                func_8006E614(&D_80142318_bossCenterP2, w + a, 1, ((a + 0x18) << 16) | ((c = (b = k * 2) + 0x18) << 8) | 0x18);
-                func_8006E614(&D_80142318_bossCenterP2, w + c, 5, ((b + 0x30) << 16) | ((a + 0x30) << 8) | 0x30);
+                Effect_DrawTexturedSphere_8006E614(&D_80142318_bossCenterP2, w + a, 1, ((a + 0x18) << 16) | ((c = (b = k * 2) + 0x18) << 8) | 0x18);
+                Effect_DrawTexturedSphere_8006E614(&D_80142318_bossCenterP2, w + c, 5, ((b + 0x30) << 16) | ((a + 0x30) << 8) | 0x30);
             }
             if (!(o->pulse & 2)) {
                 Effect_SpawnZigzag_80070BD0(&D_80142318_bossCenterP2, 0, 0, (w >> 1) + k * 4);

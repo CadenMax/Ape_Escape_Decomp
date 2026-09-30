@@ -13,7 +13,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern s32 Monkey_SetAction_80033240(s32 a);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern int Monkey_AnimId_80032EA4(void);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
 extern s32 Monkey_SelectNode_8003B094(s32, s32);
@@ -49,7 +49,7 @@ void MonkeyAct_JumpUp_8003FD9C(void) {
         D_800B4DC8_curMonkey->moveTime = D_800B4DC8_curMonkey->moveTime + 1;
     } else if (Monkey_SelectNode_8003B094(1, 0) != 0) {
         Monkey_Decide_800378E0();
-    } else if (func_80033A0C() == 0) {
+    } else if (Monkey_StageKind368OrRoom46_80033A0C() == 0) {
         c = D_800B4DC8_curMonkey->action;
         if (c != 9 && c != 0x3D && c != 0x1A && c != 0x35 && Monkey_IsSwimming_80033C20() == 0) {
             Monkey_SetAction_80033240(0);

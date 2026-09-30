@@ -25,7 +25,7 @@ extern s32 func_8002FB70(s32);
 extern void func_80030E80(s32, VECTOR *);
 extern void Model_BuildBoneMats_80015524(Monkey *, s32);
 extern void Model_ProjectVerts_80016A80(Monkey *);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern void Model_Draw_80017CF4(void *, s32 *, Monkey *);
 extern void Model_DrawWithClut_80017DB4(void *, s32 *, Monkey *, s32);
 extern void Monkey_UpdateLamp_80039C58(void);
@@ -65,7 +65,7 @@ void Monkey_Draw_80039EF4(void) {
         }
         Model_BuildBoneMats_80015524(D_800B4DC8_curMonkey, 3);
         Model_ProjectVerts_80016A80(D_800B4DC8_curMonkey);
-        if (func_80033A0C() != 0) {
+        if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
             Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey);
         } else if (D_800B4DC8_curMonkey->lod == 3) {
             Model_DrawWithClut_80017DB4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey, 0);
@@ -103,7 +103,7 @@ void Monkey_Draw_80039EF4(void) {
                 }
             }
         }
-        if (func_80033A0C() == 0 && D_800B4DC8_curMonkey->lod != 3) {
+        if (Monkey_StageKind368OrRoom46_80033A0C() == 0 && D_800B4DC8_curMonkey->lod != 3) {
             Monkey_DrawAttached_80039E70(&D_800F46F0_monkeyAttachModels[D_800AECD8_variantAttachModel[D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant >> 6]]);
         }
     }

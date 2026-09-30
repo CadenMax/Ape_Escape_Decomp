@@ -29,7 +29,7 @@ extern char D_801002EC_resetGraphFmt[];
 extern char D_80100300_setGraphDebugFmt[];
 extern char D_8010032C_setGraphQueFmt[];
 extern void func_8010B550(char *, ...);
-extern void func_8010B4D4(void *, s32, s32);
+extern void LibGpu_memset_8010B4D4(void *, s32, s32);
 extern void func_801111C0(void);
 extern void func_8010B500(u32);
 extern s32 LibGpu_reset_8010ABF0(s32);

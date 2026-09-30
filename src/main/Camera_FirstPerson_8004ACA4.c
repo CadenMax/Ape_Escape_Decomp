@@ -32,7 +32,7 @@ extern void Camera_EaseEye_80047484(CameraActor *, s32, s32, s32);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_8004AF98(CameraActor *);
+extern void Slingshot_AimMarker_8004AF98(CameraActor *);
 
 void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     MATRIX mat;
@@ -116,6 +116,6 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
         return;
     }
     if (D_800E6990_cameraCtl.slingshotAim == 1) {
-        func_8004AF98(actor);
+        Slingshot_AimMarker_8004AF98(actor);
     }
 }

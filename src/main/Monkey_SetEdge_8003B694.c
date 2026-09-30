@@ -12,7 +12,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern Pair *D_800B4DDC_monkeyEdges;
 extern s16 D_800B4DE0_monkeyEdgeCount;
 
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_HasLink_80038628(s16, s16);
 
 void Monkey_SetEdge_8003B694(s16 from, s16 to) {
@@ -55,7 +55,7 @@ void Monkey_SetEdge_8003B694(s16 from, s16 to) {
         }
     }
 
-    if (func_80033A0C() != 0 || (D_800B4DC8_curMonkey->edgeFlags & 0x2000000)) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0 || (D_800B4DC8_curMonkey->edgeFlags & 0x2000000)) {
         D_800B4DC8_curMonkey->collFlags = -0x4000;
     } else {
         D_800B4DC8_curMonkey->collFlags = -0x8000;

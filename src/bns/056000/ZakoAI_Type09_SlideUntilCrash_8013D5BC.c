@@ -5,7 +5,7 @@ extern u16 D_800AE9D0_rand1;
 extern u8 D_80141164_type09CrashChunks[];
 extern u8 D_800B1DB0[];
 extern s32 ZakoAI_Type09_SpinSlide_8013D3B4(Zako *);
-extern void func_8005838C(Zako *, SVECTOR *, s32, s32);
+extern void Zako_AddHitSphereAttack800_8005838C(Zako *, SVECTOR *, s32, s32);
 extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -25,7 +25,7 @@ void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *e) {
     pos.vx = e->posX;
     pos.vy = e->posY - e->viewRadius / 2;
     pos.vz = e->posZ;
-    func_8005838C(e, &pos, 0x12C, 0x204);
+    Zako_AddHitSphereAttack800_8005838C(e, &pos, 0x12C, 0x204);
     Zako_ShakeCamera_800553EC(e, 2);
     Pad_Vibrate_8001418C(1, 0xF0, 5);
     Sound_PlaySE_800878D0(0x80);

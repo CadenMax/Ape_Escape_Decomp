@@ -5,13 +5,13 @@ extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern Monkey *D_800B4DC8_curMonkey;
 extern u8 D_800A4A7C_strSelectNodeFailed[];
 
-extern void func_800339AC(void);
+extern void Monkey_InRoom29_35_43_800339AC(void);
 extern void Monkey_NextGoal_8003ADBC(void);
 extern void Monkey_MarkBlockedLinks_80038074(s16);
 extern void Monkey_ScoreLinks_8003AC74(s16);
 extern s32 Monkey_RouteGoal_80038A3C(s16, s16);
 extern s32 Monkey_RouteAway_80038ABC(s16, s16);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_IsNodeLooping_80035624(void);
 extern s32 Monkey_NodeLink_8003388C(s16, s16);
 extern u16 Monkey_Rand_80032E50(void);
@@ -43,7 +43,7 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
     }
     if (((D_800B4DC8_curMonkey->flags.w >> 27) & 1) &&
         D_800B4DC8_curMonkey->nodeHistory[0] == D_800B4DC8_curMonkey->goalNode) {
-        func_800339AC();
+        Monkey_InRoom29_35_43_800339AC();
         Monkey_NextGoal_8003ADBC();
     }
     Monkey_MarkBlockedLinks_80038074(D_800B4DC8_curMonkey->nodeHistory[0]);
@@ -53,11 +53,11 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
             Monkey_RouteAway_80038ABC(force, 1);
         }
     } else {
-        if (func_80033A0C() != 0) {
+        if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
             arg1 = 1;
         }
         if (Monkey_RouteGoal_80038A3C(force, arg1) != 0 ||
-            (func_80033A0C() == 0 && D_800B4DC8_curMonkey->action != 0x3D &&
+            (Monkey_StageKind368OrRoom46_80033A0C() == 0 && D_800B4DC8_curMonkey->action != 0x3D &&
              Monkey_RouteAway_80038ABC(force, 1) != 0)) {
             if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && arg1 != 1 &&
                 Monkey_IsNodeLooping_80035624() != 0) {

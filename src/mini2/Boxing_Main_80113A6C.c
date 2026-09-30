@@ -127,7 +127,7 @@ extern char D_8010008C_bxsndName[];
 extern char D_80100098_bxfixName[];
 
 extern void Boxing_VSyncCallback_80113888(void);
-extern void func_80100CB8(void);
+extern void Gcc_main_80100CB8(void);
 extern void func_80120BF8(void);
 extern void func_80119368(s32);
 extern void func_801194DC(s32);
@@ -228,7 +228,7 @@ s32 Boxing_Main_80113A6C(void) {
     s16 m;
     u32 m32;
 
-    func_80100CB8();
+    Gcc_main_80100CB8();
     func_80120BF8();
     func_80119368(0);
     func_801194DC(0);

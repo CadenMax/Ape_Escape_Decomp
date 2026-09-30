@@ -9,7 +9,7 @@ typedef struct Unk800AFB10 {
 extern Unk800AFB10 D_800AFB10_modeTable[];
 extern Game D_800EC410_game;
 
-extern void func_800143D0(void);
+extern void Gcc_main_800143D0(void);
 extern void func_8002EE10(s32);
 extern void Game_InitSystem_8005CD70(void);
 extern void Cd_ReadFile_800112E4(s32, s32);
@@ -28,7 +28,7 @@ s32 Game_Main_8005BDE0(void) {
     s32 unused[2];
     s32 temp;
 
-    func_800143D0();
+    Gcc_main_800143D0();
     func_8002EE10(1);
     Game_InitSystem_8005CD70();
     D_800EC410_game.gameMode = 0;

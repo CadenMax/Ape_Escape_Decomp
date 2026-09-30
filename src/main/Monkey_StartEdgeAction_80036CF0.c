@@ -17,7 +17,7 @@ extern void Monkey_StartJump_80035A9C(void);
 extern void Monkey_StartJumpPhased_80036984(void);
 extern void Monkey_StartDash_800360F8(void);
 extern void Monkey_StartDashBrake_8003614C(void);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_IsJumping_80033C54(void);
 
 u8 Monkey_StartEdgeAction_80036CF0(void) {
@@ -68,7 +68,7 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
         } else if ((flags & 0x1000000) && p->action == 0x3D) {
             Monkey_StartDashBrake_8003614C();
         } else {
-            if (D_800B4DC8_curMonkey->action == 3 && func_80033A0C() == 0) {
+            if (D_800B4DC8_curMonkey->action == 3 && Monkey_StageKind368OrRoom46_80033A0C() == 0) {
                 rnd = Monkey_Rand_80032E50() % 100;
                 if (rnd < 10 &&
                     (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 1) ||
@@ -86,7 +86,7 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
     if (ret != 0 && Monkey_IsJumping_80033C54() == 0) {
         c = D_800B4DC8_curMonkey->action;
         if (c != 9 && c != 0x1A && c != 0x35 &&
-            !(D_800B4DC8_curMonkey->edgeFlags & 0x200) && func_80033A0C() == 0) {
+            !(D_800B4DC8_curMonkey->edgeFlags & 0x200) && Monkey_StageKind368OrRoom46_80033A0C() == 0) {
             D_800B4DC8_curMonkey->avoidNode = -1;
         }
     }

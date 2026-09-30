@@ -16,7 +16,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void SpecterLand_Boss2_DropItem_8013DA54(void *);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(Boss2Mortar *, void *, s32, s32);
-extern void func_8006E614(void *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
 
 void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
     Boss2Mortar *p;
@@ -81,8 +81,8 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
             break;
         }
         if (p->state != 3) {
-            func_8006E614(&p->x, (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x7F) + 0x40, 5, 0x404040);
-            func_8006E614(&p->x, (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x30, 1, 0x404040);
+            Effect_DrawTexturedSphere_8006E614(&p->x, (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x7F) + 0x40, 5, 0x404040);
+            Effect_DrawTexturedSphere_8006E614(&p->x, (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x30, 1, 0x404040);
             if (p->y >= -0x39FF) {
                 p->y += 0x60;
                 Effect_SpawnFrom_8006974C(0xCB, &p->x, D_80143F00_fxScripts, 0);

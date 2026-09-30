@@ -11,7 +11,7 @@ extern u16 Monkey_Rand_80032E50(void);
 extern s32 Monkey_SetAction_80033240(s32 a);
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_StartEdgeAction_80036CF0(void);
 extern s32 Monkey_IsJumping_80033C54(void);
 extern s32 Monkey_PickAttack_800373AC(void);
@@ -34,7 +34,7 @@ void Monkey_DecideAlert_80037570(void) {
     if (D_800B4DC8_curMonkey->alerted == 0) {
         D_800B4DC8_curMonkey->flags.b[1] = 0;
     }
-    if (func_80033A0C() != 0 && D_800EC410_game.exitReason.b != 3) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800EC410_game.exitReason.b != 3) {
         if (D_800B4DC8_curMonkey->action == 0xB) {
             Monkey_RestartAnim_800331D0();
         } else {
@@ -44,7 +44,7 @@ void Monkey_DecideAlert_80037570(void) {
     }
     D_800B4DC8_curMonkey->alerted = 1;
     cond = (u32)(D_800B4DC8_curMonkey->targetDist - 300) < 1201;
-    if (func_80033A0C() == 0 && D_800B4DC8_curMonkey->action == 0xB && cond != 0) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() == 0 && D_800B4DC8_curMonkey->action == 0xB && cond != 0) {
         Monkey_RestartAnim_800331D0();
     } else if (((D_800B4DC8_curMonkey->flags.w >> 26) & 1) && cond != 0) {
         Monkey_SetAction_80033240(0xB);
@@ -80,7 +80,7 @@ void Monkey_DecideAlert_80037570(void) {
     if (Monkey_IsJumping_80033C54() == 0) {
         c = D_800B4DC8_curMonkey->action;
         if (c != 9 && c != 0x1A && c != 0x35 && !(D_800B4DC8_curMonkey->edgeFlags & 0x200) &&
-            func_80033A0C() == 0) {
+            Monkey_StageKind368OrRoom46_80033A0C() == 0) {
             D_800B4DC8_curMonkey->avoidNode = -1;
         }
     }

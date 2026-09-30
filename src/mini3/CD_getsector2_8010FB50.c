@@ -14,7 +14,7 @@ extern void (*D_801176F4_cdReadyCallback)(u8, u8 *);
 extern void (*D_801176F0_cdSyncCallback)(u8, u8 *);
 extern u8 D_8011A6B0_cdReadyResult[];
 extern u8 D_8011A6A8_cdSyncResult[];
-extern s32 func_8010E5C0(void);
+extern s32 LibCd_getintr_8010E5C0(void);
 
 s32 CD_getsector2_8010FB50(s32 addr, s32 size) {
     volatile s32 dummy;
@@ -47,7 +47,7 @@ void func_8010FC48(void) {
     p0 = &D_801179D0_cdIntrStatus[0];
     old = *D_801179B8_cdReg0 & 3;
     for (;;) {
-        st = func_8010E5C0();
+        st = LibCd_getintr_8010E5C0();
         if (st == 0) {
             break;
         }

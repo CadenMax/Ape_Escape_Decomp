@@ -19,7 +19,7 @@ extern s32 func_8002FB70(s32);
 extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 extern void Camera_StartZoomBlur_8004CEC8(s32);
-extern void func_8004AF98(s32);
+extern void Slingshot_AimMarker_8004AF98(s32);
 
 // The intro orbit writes Spike's posX into the target z (sp->tz), which looks like a bug in the original code.
 s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
@@ -80,7 +80,7 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
         }
     }
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
-        func_8004AF98(cam);
+        Slingshot_AimMarker_8004AF98(cam);
     }
     Camera_EaseAt_80047578(cam, 8, 0x10, 8);
     Camera_EaseEye_80047484(cam, 8, 0x10, 8);

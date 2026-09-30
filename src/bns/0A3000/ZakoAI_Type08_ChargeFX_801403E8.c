@@ -10,7 +10,7 @@ extern u16 D_800AE9D0_rand1;
 extern void ZakoAI_Type08_MuzzlePos_80140380(Zako *, Unk80140380 *, s32);
 extern void ZakoAI_Type08_SpawnBolt_80140274(Unk80140380 *, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_8006E614(void *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
 
 void ZakoAI_Type08_ChargeFX_801403E8(Zako *z) {
     SVECTOR vel;
@@ -42,7 +42,7 @@ void ZakoAI_Type08_ChargeFX_801403E8(Zako *z) {
         if (c == 0x40) {
             Obj_PlaySE_80055424(z, 0x8E);
         }
-        func_8006E614(&z->velX, z->countdown * 24, 4, (d << 16) | (d << 8) | d);
+        Effect_DrawTexturedSphere_8006E614(&z->velX, z->countdown * 24, 4, (d << 16) | (d << 8) | d);
         z->countdown = z->countdown * 3 / 4;
     }
 }

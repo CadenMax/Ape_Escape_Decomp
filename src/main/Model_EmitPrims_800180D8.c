@@ -26,7 +26,7 @@ extern u8 *Model_EmitFT4_8001A5B8(void *, u8 *, void *);
 extern u8 *Model_EmitG3_80018270(void *, u8 *, void *);
 extern u8 *Model_EmitGT3_80019DFC(void *, u8 *, void *);
 extern u8 *Model_EmitG4_80018624(void *, u8 *, void *);
-extern u8 *func_8001B3EC(void *, u8 *, void *);
+extern u8 *Model_EmitGT4_8001B3EC(void *, u8 *, void *);
 
 // Emits a model's polygons from projected vertices into an ordering table.
 void Model_EmitPrims_800180D8(void *ot, u8 *p, void *arg2) {
@@ -49,7 +49,7 @@ void Model_EmitPrims_800180D8(void *ot, u8 *p, void *arg2) {
         code = p[3] & 0xFC;
     }
     if (code == 0x3C) {
-        p = func_8001B3EC(ot, p, arg2);
+        p = Model_EmitGT4_8001B3EC(ot, p, arg2);
         code = p[3] & 0xFC;
     }
     gte_ldRFC(D_800EC060_roomGrid.fogColour.r);

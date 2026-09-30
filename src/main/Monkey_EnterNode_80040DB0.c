@@ -10,7 +10,7 @@ extern void Gimmick_Signal_8005B8A0(s32, s16, s32);
 extern void Monkey_NodeAttachment_80034B94(s16, s16 *, s16 *, s16 *);
 extern void Monkey_SetAction_80033240(s32);
 extern void Monkey_StartNodeAnim_80035938(s16);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Obj_ContactKind_80039304(Monkey *);
 extern void Monkey_StartRandomInPlace_80036404(void);
 extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
@@ -78,7 +78,7 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
         D_800B4DC8_curMonkey->alerted = savedAlert;
     } else {
         if (D_800B4DC0_monkeyNodes[(s16)node].flags & 8) {
-            if (func_80033A0C()) {
+            if (Monkey_StageKind368OrRoom46_80033A0C()) {
                 kind = D_800B4DC8_curMonkey->hitKind;
                 if (kind == Obj_ContactKind_80039304(D_800B4DC8_curMonkey)) {
                     Monkey_SetAction_80033240(0x26);

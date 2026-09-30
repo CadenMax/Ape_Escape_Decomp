@@ -30,7 +30,7 @@ extern s32 Monkey_EnterNode_80040DB0(s16);
 extern void Monkey_NodePos_80034F18(u16, VECTOR *);
 extern s32 Monkey_NodeLink_8003388C(s16, s16);
 extern void Monkey_RestartAnim_800331D0(void);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern void Monkey_UpdateTargetInfo_80039B50(void);
 extern u8 Monkey_SelectNode_8003B094(s16, s16);
 extern void Monkey_SetEdge_8003B694(s16, s16);
@@ -107,7 +107,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     for (i = 0; i < 6; i++) {
         D_800B4DC8_curMonkey->nodeHistory[i] = node;
     }
-    if (func_80033A0C() != 0) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         { u16 rnd = Monkey_Rand_80032E50();
         cur = D_800B4DC8_curMonkey->nodeHistory[0];
         k = rnd % D_800B4DC0_monkeyNodes[cur].openLinkCount; }
@@ -125,12 +125,12 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     D_800B4DC8_curMonkey->moveX = 0;
     D_800B4DC8_curMonkey->moveY = 0;
     D_800B4DC8_curMonkey->moveZ = 0;
-    if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 4) & 1) && func_80033A0C() == 0) {
+    if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 4) & 1) && Monkey_StageKind368OrRoom46_80033A0C() == 0) {
         D_800B4DC8_curMonkey->height = -0x100;
     } else {
         D_800B4DC8_curMonkey->height = 0x100;
     }
-    if (func_80033A0C() != 0 || (D_800B4DC8_curMonkey->edgeFlags & 0x2000000)) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0 || (D_800B4DC8_curMonkey->edgeFlags & 0x2000000)) {
         D_800B4DC8_curMonkey->collFlags = -0x4000;
     } else {
         D_800B4DC8_curMonkey->collFlags = -0x8000;
@@ -184,7 +184,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x40) {
         Monkey_SetAction_80033240(0xB);
     }
-    if (func_80033A0C() != 0) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         Monkey_SetAction_80033240(0xB);
     }
 }

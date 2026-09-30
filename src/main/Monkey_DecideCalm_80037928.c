@@ -10,7 +10,7 @@ extern s32 Monkey_SetAction_80033240(s32 a);
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Monkey_DecideAlert_80037570(void);
 extern u16 Monkey_Rand_80032E50(void);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_IsLookEnd_80033BBC(void);
 extern s32 Monkey_IsJumping_80033C54(void);
 extern s32 Monkey_StartEdgeAction_80036CF0(void);
@@ -34,7 +34,7 @@ void Monkey_DecideCalm_80037928(void) {
     if ((D_800B4DC8_curMonkey->flags.w >> 20) & 1) {
         return;
     }
-    if (func_80033A0C() != 0) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         Monkey_DecideAlert_80037570();
         return;
     }
@@ -86,7 +86,7 @@ void Monkey_DecideCalm_80037928(void) {
     if (Monkey_IsJumping_80033C54() == 0) {
         c = D_800B4DC8_curMonkey->action;
         if (c != 9 && c != 0x1A && c != 0x35 && !(D_800B4DC8_curMonkey->edgeFlags & 0x200) &&
-            func_80033A0C() == 0) {
+            Monkey_StageKind368OrRoom46_80033A0C() == 0) {
             D_800B4DC8_curMonkey->avoidNode = -1;
         }
     }

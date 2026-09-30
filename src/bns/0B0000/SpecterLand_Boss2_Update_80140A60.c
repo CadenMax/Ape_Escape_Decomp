@@ -42,7 +42,7 @@ extern void SpecterLand_Boss2_RumbleStrong_8013D9DC(void);
 extern void SpecterLand_Boss2_RumbleWeak_8013DA04(void);
 extern void SpecterLand_Boss2_FireBeam_8013E81C(Boss2Part *, s32);
 extern void SpecterLand_Boss2_ExposeArm_801409AC(void);
-extern void func_8006E614(SVECTOR *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(SVECTOR *, s32, s32, s32);
 extern void SpecterLand_Boss2_SpawnZap_8013E4D0(SVECTOR *, SVECTOR *);
 extern void SpecterLand_Boss2_LaunchMortar_8013F0A4(Boss2Part *);
 extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
@@ -236,7 +236,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
         D_80144BE8_bossCtl.timer++;
         pv6 = &a6->tip;
         if (D_80144BE8_bossCtl.timer & 1) {
-            { u8 cc = D_80144BE8_bossCtl.timer * 2 + 0x20; func_8006E614(pv6, D_80144BE8_bossCtl.timer * 24, 5, (cc << 16) | (cc << 8) | cc); }
+            { u8 cc = D_80144BE8_bossCtl.timer * 2 + 0x20; Effect_DrawTexturedSphere_8006E614(pv6, D_80144BE8_bossCtl.timer * 24, 5, (cc << 16) | (cc << 8) | cc); }
         }
         if (!(D_80144BE8_bossCtl.timer & 1)) {
             v->vx = pv6->vx + (((u16)RND() >> 8) - 0x80) * 16;
@@ -441,7 +441,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
                 Effect_Spawn_80069918(0x31, &s18);
             }
             if (D_80144BE8_bossCtl.frameCount & 1) {
-                func_8006E614(&q->stump, ((u16)RND() >> 9) | 0x80, 0, 0x303030);
+                Effect_DrawTexturedSphere_8006E614(&q->stump, ((u16)RND() >> 9) | 0x80, 0, 0x303030);
             }
         }
         if (o->hp != 0 && D_80144BE8_bossCtl.hitTimer == 0) {

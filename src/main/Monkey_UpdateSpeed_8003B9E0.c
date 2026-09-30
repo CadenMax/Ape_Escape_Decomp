@@ -8,7 +8,7 @@ extern s32 D_800AEC40_monkeyClock;
 extern s32 Monkey_IsJumping_80033C54(void);
 extern void *func_800A3820(void *, s32, s32);
 extern void Effect_SpawnStreak_8006E13C(SVECTOR *, SVECTOR *, s32);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern s32 Monkey_IsSwimming_80033C20(void);
@@ -74,7 +74,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         spd = (m1->moveLen - n2) * D_800B4DB0_monParams[m1->id].speed2 / m1->moveLen;
         goto apply;
     }
-    if (func_80033A0C() != 0) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
     } else {
         m2 = D_800B4DC8_curMonkey;
@@ -96,7 +96,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         l20:
             spd = func_8002FB70(D_800AEC40_monkeyClock * 6) * 50 / 4096 + 0xF0;
         } else if (m2->action == 0x1A || m2->action == 0x35) {
-            if (func_80033A0C() != 0) {
+            if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
                 spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2 * 2;
             } else {
                 spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed1 * 80 / 100;

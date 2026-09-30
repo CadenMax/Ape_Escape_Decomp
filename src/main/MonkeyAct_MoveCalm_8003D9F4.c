@@ -12,7 +12,7 @@ extern void Monkey_DecideAlert_80037570(void);
 extern void Monkey_DecideCalm_80037928(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
 extern s32 Monkey_DetectTarget_800405E4(s32 a);
-extern s32 func_800339AC(void);
+extern s32 Monkey_InRoom29_35_43_800339AC(void);
 extern s32 Monkey_AlertVoice_800356E0(void);
 extern void Monkey_StartNotice_80035800(void);
 extern void Monkey_SelectNode_8003B094(s32, s32);
@@ -29,7 +29,7 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
 
     clock = D_800AEC40_monkeyClock + D_800B4DC8_curMonkey->id;
     if ((clock % 3) == 0 && Monkey_DetectTarget_800405E4(1) != 0) {
-        if (func_800339AC() != 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 6) & 1) == 0) {
+        if (Monkey_InRoom29_35_43_800339AC() != 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 6) & 1) == 0) {
             Monkey_QueueVoice_80033764(Monkey_AlertVoice_800356E0(), 0);
             Monkey_DecideAlert_80037570();
         } else {

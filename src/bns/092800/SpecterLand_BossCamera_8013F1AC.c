@@ -18,7 +18,7 @@ extern u8 D_800E69D6_camSlingshotAim;
 
 extern void Camera_ResetFollowToEye_80049534(B1BossCtl *);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8004AF98(s32);
+extern void Slingshot_AimMarker_8004AF98(s32);
 extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
@@ -90,7 +90,7 @@ s32 SpecterLand_BossCamera_8013F1AC(s32 cam) {
     scr->unk00.vx = (scr->unk00.vx < 0x80) ? 0x80 : ((scr->unk00.vx > 0xB80) ? 0xB80 : scr->unk00.vx);
 
     if ((D_800EC392_heldGadget == 3) && (D_800E69D6_camSlingshotAim != 1)) {
-        func_8004AF98(cam);
+        Slingshot_AimMarker_8004AF98(cam);
     }
     Camera_EaseAt_80047578(cam, 8, 0x18, 0x10);
     Camera_EaseEye_80047484(cam, 8, 0x18, 8);

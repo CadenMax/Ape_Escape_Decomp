@@ -28,9 +28,9 @@ extern u8 *Model_EmitFT4_8001A5B8(void *, u8 *, void *);
 extern u8 *Model_EmitG3_80018270(void *, u8 *, void *);
 extern u8 *Model_EmitGT3_80019DFC(void *, u8 *, void *);
 extern u8 *Model_EmitG4_80018624(void *, u8 *, void *);
-extern u8 *func_8001B3EC(void *, u8 *, void *);
+extern u8 *Model_EmitGT4_8001B3EC(void *, u8 *, void *);
 
-// Model draw with emit mode 7: lights the colours, then the Model_EmitPrims prim-code dispatch inlined as a loop. Callers: func_80016F54 (room drawing) and three BNS segments.
+// Model draw with emit mode 7: lights the colours, then the Model_EmitPrims prim-code dispatch inlined as a loop. Callers: RoomModels_Draw_80016F54 (room drawing) and three BNS segments.
 void Model_DrawFlags7_8001A434(void *ot, void *verts, Model *model) {
     u8 *p;
     Scratch *s;
@@ -73,7 +73,7 @@ void Model_DrawFlags7_8001A434(void *ot, void *verts, Model *model) {
             p = Model_EmitG4_80018624(ot, p, verts);
             break;
         case 0x3C:
-            p = func_8001B3EC(ot, p, verts);
+            p = Model_EmitGT4_8001B3EC(ot, p, verts);
             break;
         default:
             return;

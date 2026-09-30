@@ -102,7 +102,7 @@ extern s16 D_80139678_scriptAllClear[];
 extern s16 D_801397C4_scriptTimeAttack[];
 extern void Results_RunScript_801374C4(void);
 extern void Results_LookAt_80136000(void *, void *);
-extern void func_80016F54(void);
+extern void RoomModels_Draw_80016F54(void);
 extern void Results_UpdateModels_80137F48(Anim *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Results_DrawScanlines_801386B8(void);
@@ -195,7 +195,7 @@ s32 Results_Update_801368FC(void) {
         D_80139B70_textCursor.counter = 0;
         Results_RunScript_801374C4();
         Results_LookAt_80136000(&D_80139B70_textCursor.eye, &D_80139B70_textCursor.target);
-        func_80016F54();
+        RoomModels_Draw_80016F54();
         Results_UpdateModels_80137F48(D_80139BD0_models);
         D_80139590_state = 1;
         D_80139B70_textCursor.wipePhase = 0;
@@ -273,7 +273,7 @@ s32 Results_Update_801368FC(void) {
     case 2:
         Results_RunScript_801374C4();
         Results_LookAt_80136000(&D_80139B70_textCursor.eye, &D_80139B70_textCursor.target);
-        func_80016F54();
+        RoomModels_Draw_80016F54();
         Results_UpdateModels_80137F48(D_80139BD0_models);
         if (D_800EC410_game.gameMode == 0x19) {
             Results_DrawTunnel_80138E74();

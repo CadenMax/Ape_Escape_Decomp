@@ -18,8 +18,8 @@ extern s16 D_8011644E_vramHeight;
 extern u32 D_80118D08[];
 extern u32 D_80118D30[];
 extern u8 D_80118D50_gpuCtlCache[];
-extern void func_8010AE7C(void);
-extern s32 func_8010AEB0(void);
+extern void LibGpu_set_alarm_8010AE7C(void);
+extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern u32 LibGpu_param_8010A68C(u32);
 extern void LibGpu_cwc_8010A644(u32 *);
 
@@ -30,9 +30,9 @@ s32 LibGpu_otc_80109E00(u32 *ot, s32 n) {
     *D_80116560_otcDmaMadr = (u32)&ot[n - 1];
     *D_80116564_otcDmaBcr = n;
     *D_80116568_otcDmaChcr = 0x11000002;
-    func_8010AE7C();
+    LibGpu_set_alarm_8010AE7C();
     while (*D_80116568_otcDmaChcr & 0x01000000) {
-        if (func_8010AEB0()) {
+        if (LibGpu_get_alarm_8010AEB0()) {
             return -1;
         }
     }

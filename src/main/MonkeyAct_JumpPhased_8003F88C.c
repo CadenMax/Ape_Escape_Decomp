@@ -14,7 +14,7 @@ extern s32 Monkey_SetAction_80033240(s32);
 extern void Monkey_RestartAnim_800331D0(void);
 extern void Monkey_StepAnim_800330E8(void);
 extern void Monkey_NodePos_80034F18(u16, VECTOR *);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
 extern s32 Monkey_SelectNode_8003B094(s32, s32);
@@ -64,7 +64,7 @@ s32 MonkeyAct_JumpPhased_8003F88C(void) {
         if (Monkey_ActionRunning_80033A5C() == 0) {
             if (Monkey_SelectNode_8003B094(1, 0) != 0) {
                 Monkey_Decide_800378E0();
-            } else if (func_80033A0C() == 0) {
+            } else if (Monkey_StageKind368OrRoom46_80033A0C() == 0) {
                 c = D_800B4DC8_curMonkey->action;
                 if (c != 9 && c != 0x3D && c != 0x1A && c != 0x35 && Monkey_IsSwimming_80033C20() == 0) {
                     Monkey_SetAction_80033240(0);

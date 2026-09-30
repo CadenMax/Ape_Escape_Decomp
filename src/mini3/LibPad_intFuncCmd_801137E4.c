@@ -1,0 +1,38 @@
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 pad10[0x2C - 0x10];
+    s32 unk2C;
+    u8 pad30[0x35 - 0x30];
+    u8 unk35;
+    u8 unk36;
+    u8 pad37[0x3C - 0x37];
+    u8 *unk3C;
+} Port;
+
+extern s32 (*D_80118C18)();
+extern s32 D_80118C80;
+extern s32 D_80118C40;
+extern s32 D_80118C50;
+extern s32 D_80118C3C;
+extern void (*D_80118C30)(void);
+extern void (*D_80118C2C)(void);
+extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
+
+// Psy-Q LIBPAD padif.obj internal, same code as main's LIBPAD_PADIF_48 (0x8002DF58): port-interface helper.
+s32 LibPad_intFuncCmd_801137E4(Port *p) {
+    if (D_80118C40 == D_80118C50 && D_80118C3C) {
+        D_80118C30();
+        D_80118C2C();
+    }
+    if (D_80118C80) {
+        D_80118C18(p->unkC);
+        D_80118C18(p->unkC + 0xF0);
+    }
+    if (p->unk36 != 0) {
+        return LibPad_padSioRW2_80112B34(p, p->unk36);
+    }
+    return LibPad_padSioRW2_80112B34(p, 0x42);
+}

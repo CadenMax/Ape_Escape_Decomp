@@ -11,7 +11,7 @@ extern MonParams *D_800B4DB0_monParams;
 extern Struct4DB8 *D_800B4DB8_monkeyTarget;
 extern u8 D_800B4DC4_monkeyTargetIsRcCar;
 
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_LineOfSight_80040214(s32);
 
 s32 Monkey_DetectTarget_800405E4(u32 sector) {
@@ -21,7 +21,7 @@ s32 Monkey_DetectTarget_800405E4(u32 sector) {
     s32 ok;
     u32 v;
 
-    if (func_80033A0C() != 0) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         D_800B4DC8_curMonkey->flags.w |= 0x10000000;
         return 1;
     }

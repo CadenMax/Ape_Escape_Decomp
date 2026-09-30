@@ -14,14 +14,14 @@ typedef struct {
 extern GpuCw *D_80116440_gpuJtbPtr;
 extern char D_801003A8_clearImageStr[];
 extern char D_801003B4_clearImage2Str[];
-extern void func_801088D4(char *, RECT16 *);
+extern void LibGpu_checkRECT_801088D4(char *, RECT16 *);
 
 s32 ClearImage_801089F0(RECT16 *rect, u8 r, u8 g, u8 b) {
-    func_801088D4(D_801003A8_clearImageStr, rect);
+    LibGpu_checkRECT_801088D4(D_801003A8_clearImageStr, rect);
     return D_80116440_gpuJtbPtr->addque2(D_80116440_gpuJtbPtr->clr, rect, 8, (b << 16) | (g << 8) | r);
 }
 
 s32 func_80108A80(RECT16 *rect, u8 r, u8 g, u8 b) {
-    func_801088D4(D_801003B4_clearImage2Str, rect);
+    LibGpu_checkRECT_801088D4(D_801003B4_clearImage2Str, rect);
     return D_80116440_gpuJtbPtr->addque2(D_80116440_gpuJtbPtr->clr, rect, 8, 0x80000000 | (b << 16) | (g << 8) | r);
 }

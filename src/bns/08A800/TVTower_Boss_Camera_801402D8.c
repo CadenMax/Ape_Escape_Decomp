@@ -25,7 +25,7 @@ extern TVBossCtl D_80143EF8_bossCtl;
 
 extern void Camera_FollowStep_80049614(void *, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_8004AF98(void *);
+extern void Slingshot_AimMarker_8004AF98(void *);
 extern void Camera_EaseAt_80047578(void *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(void *, s32, s32, s32);
 extern void Camera_AddShift_80047740(s32, s32, s32);
@@ -99,7 +99,7 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
         e->ty = -0x1200;
     }
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
-        func_8004AF98(cam);
+        Slingshot_AimMarker_8004AF98(cam);
     }
     Camera_EaseAt_80047578(cam, 0x20, 0x18, 0x20);
     Camera_EaseEye_80047484(cam, 0x18, 0x18, 0x18);

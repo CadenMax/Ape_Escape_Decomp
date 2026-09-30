@@ -20,9 +20,9 @@ extern char D_801004A8_loadImage2Str[];
 extern char D_801003CC_storeImageStr[];
 extern char D_801003D8_moveImageStr[];
 extern char D_80100414_drawOTagFmt[];
-extern void func_801088D4(char *, void *);
+extern void LibGpu_checkRECT_801088D4(char *, void *);
 extern s32 func_80110F90(s32);
-extern s32 func_8010AEB0(void);
+extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern void func_80111220(s32, void (*)(void));
 extern void func_8010A990(void);
 void LibGpu_GPU_dummy_8010B4AC(void);
@@ -44,7 +44,7 @@ s32 DrawOTag2_8010B3B0(void *ot)
     }
     set_alarm();
     while ((*D_8011655C_gpuDmaChcr & 0x1000000) || !(*D_80116550_gpuStatus & 0x4000000)) {
-        if (func_8010AEB0()) {
+        if (LibGpu_get_alarm_8010AEB0()) {
             return -1;
         }
     }

@@ -34,7 +34,7 @@ extern u16 D_800AE9D0_rand1;
 
 extern s32 func_80030200(MyVec *, MyVec *);
 extern s32 func_800303E0(s32);
-extern void func_8004AF98(Entity *);
+extern void Slingshot_AimMarker_8004AF98(Entity *);
 extern void Camera_EaseAt_80047578(Entity *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Entity *, s32, s32, s32);
 
@@ -118,7 +118,7 @@ s32 SpecterLand_Boss2_CameraHook_80143854(Entity *a) {
         }
     }
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
-        func_8004AF98(a);
+        Slingshot_AimMarker_8004AF98(a);
     }
     a->unk38 = (a->unk38 + (d - 0x12C)) / 2;
     Camera_EaseAt_80047578(a, 0x10, 0x18, 0x10);

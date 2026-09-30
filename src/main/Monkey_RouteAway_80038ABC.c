@@ -9,7 +9,7 @@ extern void Monkey_MarkBlockedLinks_80038074(s32);
 extern s32 Monkey_NodeLink_8003388C(s32, s32);
 extern void Monkey_PushNode_800350A0(s32);
 extern void Monkey_RefreshNodeDest_800355FC(void);
-extern s32 func_800339AC(void);
+extern s32 Monkey_InRoom29_35_43_800339AC(void);
 extern s32 Monkey_RoomConeAngle_80037D8C(void);
 extern void Monkey_UpdateDest_80035494(void);
 extern s32 Monkey_ReachedDest_8003518C(void);
@@ -40,7 +40,7 @@ s32 Monkey_RouteAway_80038ABC(s16 force, s16 arg1) {
         bestNode = link;
         goto decide;
     }
-    if (func_800339AC() != 0) {
+    if (Monkey_InRoom29_35_43_800339AC() != 0) {
         lim = func_8002FC40((Monkey_RoomConeAngle_80037D8C() << 12) / 360);
     }
     Monkey_UpdateDest_80035494();

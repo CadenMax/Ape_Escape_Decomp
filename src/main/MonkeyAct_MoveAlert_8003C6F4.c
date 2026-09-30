@@ -14,14 +14,14 @@ extern u32 D_800AEC40_monkeyClock;
 extern s32 Monkey_AnimId_80032EA4(void);
 extern void Monkey_SpawnFootEffect_80038F20(void);
 extern s32 Monkey_SetAction_80033240(s32);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
 extern u8 Monkey_SelectNode_8003B094(s16, s16);
 extern void Monkey_DecideAlert_80037570(void);
 extern void Monkey_DecideCalm_80037928(void);
 extern s32 Monkey_DetectTarget_800405E4(s32);
-extern s32 func_800339AC(void);
+extern s32 Monkey_InRoom29_35_43_800339AC(void);
 extern s32 Monkey_ReachedDest_8003518C(void);
 extern void Monkey_PlanTurn_8003C224(void);
 extern void Monkey_StepTurnLerp_8003C588(void);
@@ -64,7 +64,7 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
                 return;
             }
         } else {
-            if (func_80033A0C() == 0 && D_800B4DC8_curMonkey->action != 9 &&
+            if (Monkey_StageKind368OrRoom46_80033A0C() == 0 && D_800B4DC8_curMonkey->action != 9 &&
                 Monkey_InNodeAnim_80033C00() == 0) {
                 c = D_800B4DC8_curMonkey->action;
                 if (c != 0x3D && c != 0x1A && c != 0x35 &&
@@ -117,9 +117,9 @@ check:
         if (D_800B4DC8_curMonkey->action != 9 && Monkey_InNodeAnim_80033C00() == 0) {
             Monkey_PlanTurn_8003C224();
         }
-    } else if ((func_800339AC() == 0 &&
+    } else if ((Monkey_InRoom29_35_43_800339AC() == 0 &&
                 D_800B4DC8_curMonkey->flags.b[1] >= Monkey_LostSightLimit_80033020()) ||
-               (func_800339AC() != 0 && D_800B4DC8_curMonkey->flags.b[1] != 0)) {
+               (Monkey_InRoom29_35_43_800339AC() != 0 && D_800B4DC8_curMonkey->flags.b[1] != 0)) {
         D_800B4DC8_curMonkey->flags.b[1] = 0;
         Monkey_DecideCalm_80037928();
     } else {

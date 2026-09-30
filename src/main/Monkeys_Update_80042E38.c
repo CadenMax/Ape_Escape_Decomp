@@ -12,7 +12,7 @@ extern u8 D_800B4DB4_noMonkeyData;
 extern Monkey *D_800B4DC8_curMonkey;
 extern Monkey D_800E55C0_monkeys[];
 
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_IsHitReacting_80033CA0(void);
 extern void Monkeys_ThinkNear_800424F4(void);
 extern void Monkeys_UpdateNear_80042B88(void);
@@ -28,7 +28,7 @@ s32 Monkeys_Update_80042E38(void) {
     s16 i;
 
     D_800AEC3C_monkeyTick++;
-    if (func_80033A0C() != 0) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         D_800AEC40_monkeyClock = D_800AEC3C_monkeyTick;
     } else {
         D_800AEC40_monkeyClock = D_800EC410_game.frame;

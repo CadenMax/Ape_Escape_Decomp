@@ -8,7 +8,7 @@ extern void Monkey_RestartAnim_800331D0(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
 extern void Monkey_DecideAlert_80037570(void);
 extern s32 Monkey_DetectTarget_800405E4(s32 a);
-extern s32 func_800339AC(void);
+extern s32 Monkey_InRoom29_35_43_800339AC(void);
 extern s32 Monkey_AlertVoice_800356E0(void);
 extern void Monkey_StartNotice_80035800(void);
 extern void Monkey_StartEdgeAction_80036CF0(void);
@@ -39,7 +39,7 @@ void MonkeyAct_LookHold_8003F328(void) {
         }
         if (Monkey_DetectTarget_800405E4(mode) != 0) {
             D_800B4DC8_curMonkey->alerted = 1;
-            if (func_800339AC() != 0) {
+            if (Monkey_InRoom29_35_43_800339AC() != 0) {
                 Monkey_QueueVoice_80033764(Monkey_AlertVoice_800356E0(), 0);
                 Monkey_DecideAlert_80037570();
             } else {

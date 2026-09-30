@@ -23,7 +23,7 @@ extern s32 CdDataCallback_8010E3F8(s32);
 extern s32 func_80110F90(s32);
 extern s32 CdStatus_8010DE30(void);
 extern s32 CdControlB_8010E24C(s32, s32, s32);
-extern s32 func_80110B0C(s32);
+extern s32 LibCd_cd_read_retry_80110B0C(s32);
 
 s32 CdRead_80110D90(s32 arg0, s32 arg1, s32 arg2) {
     volatile Struct80117A2C *p;
@@ -53,5 +53,5 @@ s32 CdRead_80110D90(s32 arg0, s32 arg1, s32 arg2) {
     if (CdStatus_8010DE30() & 0xE0) {
         ((s32 (*)(s32, s32, float))CdControlB_8010E24C)(9, 0, 0);
     }
-    return func_80110B0C(0) > 0;
+    return LibCd_cd_read_retry_80110B0C(0) > 0;
 }

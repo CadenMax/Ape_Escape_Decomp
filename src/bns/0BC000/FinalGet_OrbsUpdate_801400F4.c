@@ -21,7 +21,7 @@ extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
 extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, s32);
 extern void FinalGet_OrbDropItem_8013D914(void *);
 extern void FinalGet_OrbHitSphere_8013D310(FinalGetOrb *, FinalGetBoss *, s32, s32);
-extern void func_8006E614(void *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 
@@ -124,8 +124,8 @@ void FinalGet_OrbsUpdate_801400F4(void) {
         if (p->state == 2) {
             n = 5;
         }
-        func_8006E614(&p->pos, p->size, n, r);
-        func_8006E614(&p->pos, p->size / 2, 1, r);
+        Effect_DrawTexturedSphere_8006E614(&p->pos, p->size, n, r);
+        Effect_DrawTexturedSphere_8006E614(&p->pos, p->size / 2, 1, r);
         func_800A3820(&va, 0, 16);
         va.vx = p->pos.vx;
         va.vy = p->pos.vy;

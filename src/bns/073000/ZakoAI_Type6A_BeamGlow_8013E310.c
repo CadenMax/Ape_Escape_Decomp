@@ -18,11 +18,11 @@ typedef struct Prim {
     s16 unk1C;
 } Prim;
 
-extern void func_8006E614(Sprite *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(Sprite *, s32, s32, s32);
 extern Prim *Zako_AddGrabHitSphere_80058344(Zako *, Sprite *, s16);
 
 void ZakoAI_Type6A_BeamGlow_8013E310(Zako *z, Sprite *sprite, s32 arg2, s32 hitRadius) {
-    func_8006E614(sprite, arg2, 4, 0x645050);
+    Effect_DrawTexturedSphere_8006E614(sprite, arg2, 4, 0x645050);
     if (hitRadius != 0) {
         sprite->unk2 += 0x80;
         z->hit[0] = (s32) Zako_AddGrabHitSphere_80058344(z, sprite, (s16) hitRadius);

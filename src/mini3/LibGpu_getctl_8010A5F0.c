@@ -18,8 +18,8 @@ extern s16 D_8011644E_vramHeight;
 extern u32 D_80118D08[];
 extern u32 D_80118D30[];
 extern u8 D_80118D50_gpuCtlCache[];
-extern void func_8010AE7C(void);
-extern s32 func_8010AEB0(void);
+extern void LibGpu_set_alarm_8010AE7C(void);
+extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern u32 LibGpu_param_8010A68C(u32);
 extern void LibGpu_cwc_8010A644(u32 *);
 

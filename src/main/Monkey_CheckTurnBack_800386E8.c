@@ -36,8 +36,8 @@ extern Struct386E8 *D_800B4DB8_monkeyTarget;
 extern MonkeyNode *D_800B4DC0_monkeyNodes;
 
 extern void Monkey_NodePos_80034F18(u16 arg0, UVec2 *arg1);
-extern s32 func_80033A0C(void);
-extern s32 func_800339AC(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
+extern s32 Monkey_InRoom29_35_43_800339AC(void);
 extern s32 Monkey_HasLink_80038628(s16, s16);
 extern s32 Monkey_ReverseEdge_800386B4(void);
 extern s16 Vec_DotXZ_800348EC(Vec3s2 *a, Vec3s2 *b);
@@ -56,7 +56,7 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
     u16 node1;
     u8 slot;
 
-    if (func_80033A0C() != 0) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         return 1;
     }
     m = D_800B4DC8_curMonkey;
@@ -73,7 +73,7 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
     if (Monkey_HasLink_80038628(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]) == 0) {
         return Monkey_ReverseEdge_800386B4();
     }
-    if (func_800339AC() != 0) {
+    if (Monkey_InRoom29_35_43_800339AC() != 0) {
         cone = Monkey_RoomConeAngle_80037D8C();
     } else {
         cone = Monkey_AvoidConeAngle_80037E0C();

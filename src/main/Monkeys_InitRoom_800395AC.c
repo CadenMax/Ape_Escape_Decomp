@@ -49,7 +49,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 
 extern void Monkeys_ClearVoiceQueue_80033728(void);
 extern void Mem_ZeroWords_80032728(void *, s32);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 func_8002E540(s32);
 extern void func_800A3800(char *, s32);
 extern void DebugMenu_SetupMonCount_80043080(void);
@@ -79,7 +79,7 @@ void Monkeys_InitRoom_800395AC(void) {
     for (i = 0; i < 4; i++) {
         D_800E55B0_nearMonkeys[i] = 0;
     }
-    if (D_800A8B38_demoPlaying != 0 || func_80033A0C() != 0) {
+    if (D_800A8B38_demoPlaying != 0 || Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         D_800B4DD0_monkeyRand = 0;
     } else {
         D_800B4DD0_monkeyRand = func_8002E540(-1) * 8991;

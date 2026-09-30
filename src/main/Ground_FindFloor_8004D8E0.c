@@ -47,7 +47,7 @@ extern Result *D_800AF3C4_hitRecord;
 extern Plat *D_800AF3C8;
 extern s32 (*D_800AF260_groundShapes[])(s32, s16 *, Pos *, s32 *);
 
-extern void func_80071D80(void);
+extern void Ground_CountQuery_80071D80(void);
 extern s32 RoomObj_QuadrantBit_80088A94(s16, s16);
 extern s32 Ground_RoomObjHeight_8004DF58(RoomObj *, s32, s32, s32);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
@@ -82,7 +82,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
     s32 d;
     s32 w;
 
-    func_80071D80();
+    Ground_CountQuery_80071D80();
     bestNode = -1;
     hx = D_800EC410_game.gridHalfX;
     if (!(-hx < x && x < hx && -(hz = D_800EC410_game.gridHalfZ) < z && z < hz)) {

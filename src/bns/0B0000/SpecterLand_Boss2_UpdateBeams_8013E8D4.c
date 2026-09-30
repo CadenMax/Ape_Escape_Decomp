@@ -55,7 +55,7 @@ extern u8 D_80143F6C_beamRings[][0x54];
 extern u8 D_80143F00_fxScripts[];
 extern Boss2Part D_80144460_bossParts[];
 extern u8 D_8014435C_beamTextures[][8];
-extern void func_8006E614(void *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern int Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, void *);
@@ -87,7 +87,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         s->pos = s->tail;
         s->width = 0x50;
         c = 0x40 - s->timer;
-        func_8006E614(&s->tail, s->timer * 24, s->kind + 3, ((c << 16) | (c << 8)) | c);
+        Effect_DrawTexturedSphere_8006E614(&s->tail, s->timer * 24, s->kind + 3, ((c << 16) | (c << 8)) | c);
         s->timer = (s->timer * 3) / 4;
         if (s->timer != 0)
       {
@@ -136,7 +136,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
             s->width += 8;
           }
           Effect_Spawn_80069918(0x2F, &s->pos);
-          func_8006E614(&s->pos, (((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 0x7F) + 0x50, 3, 0x606060);
+          Effect_DrawTexturedSphere_8006E614(&s->pos, (((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 0x7F) + 0x50, 3, 0x606060);
         }
         else
           if (s->width < 0x2C)

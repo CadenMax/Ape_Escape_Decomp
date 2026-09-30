@@ -95,7 +95,7 @@ extern void Model_Bind_80015AE0(Anim *, void *);
 extern void func_801383B4(void);
 extern void NewGadget_RunScript_801374CC(void);
 extern void NewGadget_LookAt_80136000(void *, void *);
-extern void func_80016F54(void);
+extern void RoomModels_Draw_80016F54(void);
 extern void NewGadget_UpdateModels_80137DEC(Anim *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void NewGadget_DrawScanlines_8013848C(void);
@@ -166,7 +166,7 @@ s32 NewGadget_Update_80136954(void) {
         }
         NewGadget_RunScript_801374CC();
         NewGadget_LookAt_80136000(&D_80138CE0_textCursor.eye, &D_80138CE0_textCursor.target);
-        func_80016F54();
+        RoomModels_Draw_80016F54();
         NewGadget_UpdateModels_80137DEC(D_80138D40_models);
         D_801389F0_state = 1;
         D_80138CE0_textCursor.wipePhase = 0;
@@ -244,7 +244,7 @@ s32 NewGadget_Update_80136954(void) {
     case 2:
         NewGadget_RunScript_801374CC();
         NewGadget_LookAt_80136000(&D_80138CE0_textCursor.eye, &D_80138CE0_textCursor.target);
-        func_80016F54();
+        RoomModels_Draw_80016F54();
         NewGadget_UpdateModels_80137DEC(D_80138D40_models);
         NewGadget_DrawScanlines_8013848C();
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_80138CE0_textCursor.pc == 0x3FC0) {

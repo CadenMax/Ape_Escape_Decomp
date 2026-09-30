@@ -25,7 +25,7 @@ extern void SpecterLand_Boss2_SetAnim_801406F8(s32);
 extern void SpecterLand_Boss2_SetPaletteFlash_80140630(s32);
 extern void SpecterLand_Boss2_FixedPointBurst_8014081C(void);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8006E614(SVECTOR *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(SVECTOR *, s32, s32, s32);
 extern void SpecterLand_Boss2_SpawnChargeSparks_8013E098(SVECTOR *);
 extern s32 SpecterLand_Boss2_FloorSectionAt_801424A0(s16, s16);
 extern void SpecterLand_Boss2_FireBeam_8013E81C(Boss2Part *, s32);
@@ -96,7 +96,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
         break;
     case 1:
         if (D_80144BE8_bossCtl.timer != 0) {
-            func_8006E614(&o->tip, D_80144BE8_bossCtl.timer * 24, 3, RGB(0x40 - D_80144BE8_bossCtl.timer));
+            Effect_DrawTexturedSphere_8006E614(&o->tip, D_80144BE8_bossCtl.timer * 24, 3, RGB(0x40 - D_80144BE8_bossCtl.timer));
             if ((D_80144BE8_bossCtl.timer & 7) == 0) {
                 SpecterLand_Boss2_SpawnChargeSparks_8013E098(&o->tip);
             }

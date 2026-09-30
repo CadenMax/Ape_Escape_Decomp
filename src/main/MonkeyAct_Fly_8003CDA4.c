@@ -32,7 +32,7 @@ extern void Monkey_SpawnSparks_80038FF8(void);
 extern s32 Vec_Distance_800346A4(s32 *, s32 *);
 extern void Sound_StopLoop_800881A8(s32, s32);
 extern void Monkey_SelectNode_8003B094(s16, s16);
-extern s32 func_80033A0C(void);
+extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_InNodeAnim_80033C00(void);
 extern void Monkey_PlanTurn_8003C224(void);
 extern void Monkey_EndFly_80035E8C(void);
@@ -97,7 +97,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
         if (Vec_Distance_800346A4((s32 *)&D_800B4DC8_curMonkey->dest, &D_800B4DC8_curMonkey->posX) < D_800B4DC8_curMonkey->speed) {
             Sound_StopLoop_800881A8(0x6050, D_800B4DC8_curMonkey->loopSnd0);
             Monkey_SelectNode_8003B094(1, 1);
-            if (func_80033A0C() != 0) {
+            if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
                 D_800B4DC8_curMonkey->collFlags = -0x4000;
             } else {
                 D_800B4DC8_curMonkey->collFlags = -0x8000;

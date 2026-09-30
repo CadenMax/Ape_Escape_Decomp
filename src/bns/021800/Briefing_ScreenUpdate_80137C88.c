@@ -39,7 +39,7 @@ extern void Briefing_BindExtraModel_801380DC(void);
 extern void func_80138118(void);
 extern void Briefing_RunScript_801385B0(void);
 extern void Briefing_LookAt_80136000(SVECTOR *, SVECTOR *);
-extern void func_80016F54(void);
+extern void RoomModels_Draw_80016F54(void);
 extern void Briefing_UpdateModels_801399DC(void *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Briefing_DrawOpenWipe_80139FF0(s32, s32);

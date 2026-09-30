@@ -16,7 +16,7 @@ extern u8 D_80140394_fxScripts[];
 extern Boss1Part D_80140470_bossParts[];
 extern u8 D_80140448_missileTrailTexture[];
 
-extern void func_8006E614(void *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
 extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, void *);
 extern void Camera_Shake_80048A20(s32);
 extern void Effect_Spawn_80069918(s32, void *);
@@ -51,7 +51,7 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
         case 1:
             q->size = 1;
             c = 0x40 - q->timer;
-            func_8006E614(&q->trail[0], q->timer * 24, 4, (c << 16) | (c << 8) | c);
+            Effect_DrawTexturedSphere_8006E614(&q->trail[0], q->timer * 24, 4, (c << 16) | (c << 8) | c);
             q->timer = q->timer * 3 / 4;
             if (q->timer == 0) {
                 n = ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80;

@@ -18,7 +18,7 @@ typedef struct Arg800508D8 {
 extern s8 D_800E7870_zakoSpawnSlots[];
 
 extern void Zako_SetPath_800583DC(Zako *, s32);
-extern void func_80050D24(Zako *, s32);
+extern void Zako_InitSlot_80050D24(Zako *, s32);
 extern void Zako_InitGenerator_80057FF0(Zako *, s32, s32);
 
 void Zako_Spawn_800508D8(Zako *z, Arg800508D8 *spawn, s32 spawnIdx) {
@@ -34,7 +34,7 @@ void Zako_Spawn_800508D8(Zako *z, Arg800508D8 *spawn, s32 spawnIdx) {
     if (spawn->unkE != 0xFFFF) {
         Zako_SetPath_800583DC(z, spawn->unkE);
     }
-    func_80050D24(z, z->type);
+    Zako_InitSlot_80050D24(z, z->type);
     D_800E7870_zakoSpawnSlots[spawnIdx] = z->slot;
     Zako_InitGenerator_80057FF0(z, z->type, z->slot);
     spawn->unk16 = 1;

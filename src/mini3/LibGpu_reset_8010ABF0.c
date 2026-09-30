@@ -9,10 +9,10 @@ extern volatile u32 *D_80116550_gpuStatus;
 extern u8 D_80118D50_gpuCtlCache[];
 extern u8 D_80118E58_gpuQueue[];
 extern s32 func_8011133C(s32);
-extern void func_8010B4D4(void *, s32, s32);
-extern s32 func_8010AFF4(s32);
-extern void func_8010AE7C(void);
-extern s32 func_8010AEB0(void);
+extern void LibGpu_memset_8010B4D4(void *, s32, s32);
+extern s32 LibGpu_version_8010AFF4(s32);
+extern void LibGpu_set_alarm_8010AE7C(void);
+extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern void func_8010A990(void);
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2624: resets the GPU and the command queue by ResetGraph mode (same file: 8010AD40 is the sync/queue-wait routine).
@@ -25,8 +25,8 @@ s32 LibGpu_reset_8010ABF0(s32 mode) {
         *D_8011655C_gpuDmaChcr = 0x401;
         *D_8011656C_dmaDpcr |= 0x800;
         *D_80116550_gpuStatus = 0;
-        func_8010B4D4(D_80118D50_gpuCtlCache, 0, 0x100);
-        func_8010B4D4(D_80118E58_gpuQueue, 0, 0x1800);
+        LibGpu_memset_8010B4D4(D_80118D50_gpuCtlCache, 0, 0x100);
+        LibGpu_memset_8010B4D4(D_80118E58_gpuQueue, 0, 0x1800);
         break;
     case 1:
     case 3:
@@ -38,7 +38,7 @@ s32 LibGpu_reset_8010ABF0(s32 mode) {
     }
     func_8011133C(D_80116580);
     if ((mode & 7) == 0) {
-        return func_8010AFF4(mode);
+        return LibGpu_version_8010AFF4(mode);
     }
     return 0;
 }
@@ -46,15 +46,15 @@ s32 LibGpu_reset_8010ABF0(s32 mode) {
 s32 func_8010AD40(s32 mode) {
     s32 n;
     if (mode == 0) {
-        func_8010AE7C();
+        LibGpu_set_alarm_8010AE7C();
         while (D_80116570_queueIn != D_80116574_queueOut) {
             func_8010A990();
-            if (func_8010AEB0()) {
+            if (LibGpu_get_alarm_8010AEB0()) {
                 return -1;
             }
         }
         while ((*D_8011655C_gpuDmaChcr & 0x1000000) || !(*D_80116550_gpuStatus & 0x4000000)) {
-            if (func_8010AEB0()) {
+            if (LibGpu_get_alarm_8010AEB0()) {
                 return -1;
             }
         }

@@ -10,9 +10,9 @@ typedef struct Struct8006EE9C {
 } Struct8006EE9C;
 
 extern Struct8006EE9C D_800F50D0_glows[8];
-extern void func_8006E614(Struct8006EE9C *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void Effect_DrawTexturedSphere_8006E614(Struct8006EE9C *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-// Updates the D_800F50D0_glows rings, drawing each with func_8006E614 in a fading grey. Called by Effects_UpdatePools_8006AA58.
+// Updates the D_800F50D0_glows rings, drawing each with Effect_DrawTexturedSphere_8006E614 in a fading grey. Called by Effects_UpdatePools_8006AA58.
 void Effect_UpdateGlows_8006EE9C(void) {
     s32 i;
     s32 r;
@@ -25,7 +25,7 @@ void Effect_UpdateGlows_8006EE9C(void) {
             } else {
                 c = D_800F50D0_glows[i].unkA * 6;
                 D_800F50D0_glows[i].unkA = D_800F50D0_glows[i].unkA - 1;
-                func_8006E614(&D_800F50D0_glows[i], D_800F50D0_glows[i].unkC, D_800F50D0_glows[i].unk8, (c << 16) | (c << 8) | c);
+                Effect_DrawTexturedSphere_8006E614(&D_800F50D0_glows[i], D_800F50D0_glows[i].unkC, D_800F50D0_glows[i].unk8, (c << 16) | (c << 8) | c);
                 r = D_800F50D0_glows[i].unkC * 7 + D_800F50D0_glows[i].unkE;
                 if (r < 0) {
                     r += 7;

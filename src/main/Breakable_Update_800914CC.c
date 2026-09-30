@@ -33,7 +33,7 @@ s32 Breakable_Update_800914CC(Arg *e) {
     hit = obj->contact;
     if (hit >= 0) {
         // unk8[0] = 1: only contact codes with (& 0xFF00) == 0x800 count. The attack words 0x8xx in C are the
-        // Magic Punch's 0x836 (MagicPunch_Update_8007A574) and the zako crash sphere 0x800 (func_8005838C).
+        // Magic Punch's 0x836 (MagicPunch_Update_8007A574) and the zako crash sphere 0x800 (Zako_AddHitSphereAttack800_8005838C).
         // Room 0x5F, the Magic Punch training room ("Walls that look strange may be breakable with the Magic
         // Punch", PAL .bin 0x2B1B23), has three Breakables, all with unk8[0] = 1.
         if (e->unk8[0] == 1 && (hit & 0xFF00) != 0x800) {

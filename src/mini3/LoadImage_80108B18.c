@@ -15,14 +15,14 @@ typedef struct {
 extern Unk80116440 *D_80116440_gpuJtbPtr;
 extern char D_801003C0_loadImageStr[];
 extern char D_801003CC_storeImageStr[];
-extern void func_801088D4(char *, s32);
+extern void LibGpu_checkRECT_801088D4(char *, s32);
 
 void LoadImage_80108B18(s32 rect, s32 p) {
-    func_801088D4(D_801003C0_loadImageStr, rect);
+    LibGpu_checkRECT_801088D4(D_801003C0_loadImageStr, rect);
     D_80116440_gpuJtbPtr->unk8(D_80116440_gpuJtbPtr->unk20, rect, 8, p);
 }
 
 void func_80108B78(s32 rect, s32 p) {
-    func_801088D4(D_801003CC_storeImageStr, rect);
+    LibGpu_checkRECT_801088D4(D_801003CC_storeImageStr, rect);
     D_80116440_gpuJtbPtr->unk8(D_80116440_gpuJtbPtr->unk1C, rect, 8, p);
 }

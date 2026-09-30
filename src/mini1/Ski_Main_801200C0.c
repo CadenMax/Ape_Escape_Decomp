@@ -44,7 +44,7 @@ typedef struct {
     Rec rec[3];
 } Save;
 
-extern void func_80101198(void);
+extern void Gcc_main_80101198(void);
 extern void func_8012C718(void);
 extern void func_80124E78(s32);
 extern void func_80124FEC(s32);
@@ -189,7 +189,7 @@ s32 Ski_Main_801200C0(void) {
     s32 t;
     s32 a;
 
-    func_80101198();
+    Gcc_main_80101198();
     func_8012C718();
     func_80124E78(0);
     func_80124FEC(0);

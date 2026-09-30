@@ -66,7 +66,7 @@ extern void func_8002FB50(s32 *);
 extern void Model_WobbleBelowWater_8001F454(s32 *, s32, s32);
 extern void Model_EnvMapUVs_80016BB4(Player *);
 extern void Model_DrawEnvMap_8001CE74(Entry *, s32 *, Player *);
-extern void func_8006E614(SVECTOR *, s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(SVECTOR *, s32, s32, s32);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern u8 Math_StepToward_800463C4(s32, s32, s32);
 extern void Model_Draw_80017CF4(Entry *, s32 *, void *);
@@ -116,7 +116,7 @@ static inline void shadow(Player *p, Scratch *sc) {
     s1.vy = p->posY - 0xC0;
     s1.vz = p->posZ;
     tmp = s1;
-    func_8006E614(&tmp, 0x180, 1, 0x404040);
+    Effect_DrawTexturedSphere_8006E614(&tmp, 0x180, 1, 0x404040);
 }
 
 void Player_Draw_80063688(void) {
