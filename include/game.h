@@ -60,6 +60,12 @@ typedef struct Bytes4 {
 // levelMonkeys. The briefing (bns 021800 Briefing_DrawStageInfo) prints "This stage has been CLEARED"
 // for 1 and "COMPLETED" for 2 (PAL .bin 0x40E50AA / 0x40E50BF); the help text says a stage is
 // "completely cleared" when every monkey is caught (0x2BBFB7).
+// Game.arcadeGame values; each pad in Time Station room 0x5B sets one, and the game that
+// opens shows its own title screen (PCSX-Redux, 2026-10-01)
+#define ARCADE_SKI_KIDZ_RACING 0    // MINI1, exit reason 21, "SKI KIDZ RACING" title
+#define ARCADE_SPECTER_BOXING 1     // MINI2, exit reason 21, "SPECTER BOXING" title
+#define ARCADE_GALAXY_MONKEY 2      // bns.0C4800, exit reason 30 -> game mode 0x21, "GALAXY MONKEY" title
+
 #define CLEAR_STATUS_NONE 0
 #define CLEAR_STATUS_CLEARED 1
 #define CLEAR_STATUS_COMPLETED 2
@@ -115,7 +121,7 @@ typedef struct Game {
     u16 gameOvers;              // 0x8160 game-over count, saturating at 0xFF, kept in the save
     u16 cutscene;                   // 0x8162 scene for mode 0x1A
     u16 demoIdx;                    // 0x8164 attract demo
-    u16 arcadeGame;                 // 0x8166 arcade mini-game for exit reason 21
+    u16 arcadeGame;                 // 0x8166 arcade game (ARCADE_*): set by the room 0x5B pads in the Time Station module (bns.0C3000), which also start exit reason 21 (0 / 1) or 30 (2). Verified in PCSX-Redux 2026-10-01 from the title screens each pad opens
     u16 zakoKills;              // 0x8168 ZAKO kills in the level (no reader found)
     s16 unk816A;                // 0x816A Monkey Book level cursor on exit (D_801391BA); no reader found
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
