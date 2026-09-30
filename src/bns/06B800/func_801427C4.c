@@ -7,6 +7,7 @@ typedef struct {
     short limit;
 } CounterState;
 
+// Gimmick-shaped update. In state 1 it counts unk6 up to unkA, then goes back to state 0. No pointer to it was found in the module or the main EXE.
 int func_801427C4(CounterState *object)
 {
     if (object->state != 0) {

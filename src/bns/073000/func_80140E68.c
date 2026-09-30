@@ -13,6 +13,7 @@ typedef struct Arg {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
+// Gimmick init for D_800AF948[0x37]/[0x67] entry 1. It sets the box mode (flags low nibble) to 1, hides the model (areaMask 0), and sets state 0 and unk6 0.
 s32 func_80140E68(Arg *arg0) {
     RoomObj *temp;
     s16 idx;

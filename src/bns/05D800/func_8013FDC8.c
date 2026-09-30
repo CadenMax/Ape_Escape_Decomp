@@ -18,6 +18,7 @@ extern void Pad_Vibrate_8001418C(s32, s32, s32, Actor *);
 extern void func_8006AAC0(RoomObj *, s16, s32);
 extern void Camera_Shake_80048A20(s32);
 
+// Not in any handler table or call: when spawn entry unkC reaches state 1 it hides its object's model, sets flags 0x8000, Pad_Vibrate, func_8006AAC0(variant 1) debris and Camera_Shake(0) -- the same break as Gimmick_BreakOnTriggerUpdate_801412C4.
 s32 func_8013FDC8(Actor *arg0) {
     RoomObj *e;
     SpawnEntry *t;

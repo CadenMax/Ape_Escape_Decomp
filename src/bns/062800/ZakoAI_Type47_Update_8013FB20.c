@@ -1,0 +1,109 @@
+#include "ctx.h"
+#include "zako.h"
+#include "game.h"
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+
+typedef struct Entry {
+    u16 unk0;
+    u16 unk2;
+} Entry;
+
+extern Game D_800EC410;
+extern u8 D_800E78A2;
+extern s32 D_800EC2C8;
+extern u16 D_800AE9D0;
+extern u16 D_800AE9D2;
+
+extern void Zako_InitOrbit_80055F3C(Zako *, s32);
+extern void func_80058154(Zako *, s16);
+extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
+extern s32 Obj_Countdown_800558AC(Zako *, s32);
+extern void Zako_ChasePlayer_80055C20(Zako *, s32);
+extern s32 func_8002FB70(s32);
+extern void Obj_ApplyVelocity_80055510(Zako *);
+extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
+extern s32 func_80056E9C(s32, s32, s32);
+extern void Zako_WalkToXZ_80055AC0(Zako *, s32, s32, s32);
+
+void ZakoAI_Type47_Update_8013FB20(Zako *a) {
+    s32 d;
+
+    if (((a->flags.w >> 3) & 1) == 0) {
+        a->unkA0 = 0x32;
+        a->turnSpeed = 0x71;
+        a->unk4A = -0x7EFF;
+        a->unkAA = 0;
+        a->unk48 = 0;
+        a->size = 6;
+        a->drops = 0;
+        a->posY = a->homeY + 0x32;
+        Zako_InitOrbit_80055F3C(a, 0x12);
+        a->anim = 1;
+        a->animFrame = ((Entry *)a->animTable)[1].unk0;
+        a->flags.w |= 8;
+    }
+    func_80058154(a, a->unk44);
+    switch (a->state) {
+    case 1:
+        if (D_800EC410.room != 0x33 || D_800E78A2 == 1) {
+            if (a->homeY < D_800EC2C8 && D_800EC2C8 - a->homeY < 0x800) {
+                if (Zako_SeesPlayer_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
+                    a->state = 2;
+                    a->anim = 0;
+                    a->animFrame = ((Entry *)a->animTable)[0].unk0;
+                    D_800AE9D2 = D_800AE9D2 * 5 + 1;
+                    Obj_Countdown_800558AC(a, ((u32)(((D_800AE9D2 & 0xFFFF) >> 8) * 5) >> 6) + 0x28);
+                }
+            }
+        }
+        break;
+    case 2:
+        Zako_ChasePlayer_80055C20(a, 0x12);
+        a->unkAA = (a->unkAA + 0xAA) % 0x1000;
+        {
+            s32 t = a->posY + 0x100;
+            d = (D_800EC2C8 - t) >> 3;
+        }
+        if (ABS(d) > 0x32) {
+            d = (d > 0) ? 0x32 : -0x32;
+        }
+        a->velY = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
+        Obj_ApplyVelocity_80055510(a);
+        if (Zako_PopHitResult_8005830C(a, 0) != 6) {
+            a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->unk48, a->unk4A);
+            if (a->animFrame == ((Entry *)a->animTable)[a->anim].unk0) {
+                D_800AE9D0 = D_800AE9D0 * 5 + 1;
+                if ((D_800AE9D0 >> 8) & 1) {
+                    Obj_PlaySE_80055424(a, 0x70);
+                } else {
+                    Obj_PlaySE_80055424(a, 0x71);
+                }
+            }
+            if (Obj_Countdown_800558AC(a, -1) != 0) {
+                break;
+            }
+        }
+        a->state = 3;
+        break;
+    case 3:
+        d = (a->homeY - a->posY) >> 2;
+        if (func_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, 0x32) != 0 && ABS(d) < 0x14) {
+            a->state = 1;
+            a->anim = 1;
+            a->velY = 0;
+            a->posY = a->homeY + 0x32;
+            a->animFrame = ((Entry *)a->animTable)[1].unk0;
+            break;
+        }
+        Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x12);
+        a->unkAA = (a->unkAA + 0xAA) % 0x1000;
+        if (ABS(d) > 0x14) {
+            d = (d > 0) ? 0x14 : -0x14;
+        }
+        a->velY = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
+        Obj_ApplyVelocity_80055510(a);
+        break;
+    }
+}

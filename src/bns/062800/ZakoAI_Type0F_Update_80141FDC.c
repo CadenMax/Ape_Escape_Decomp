@@ -1,0 +1,69 @@
+#include "ctx.h"
+#include "zako.h"
+
+typedef struct {
+    u16 a, b;
+} Key;
+
+extern void func_80058154(Zako *, s32);
+extern s32 ZakoAI_Type0F_CheckTrigger_80141D64(Zako *);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s16, s16);
+extern s16 Zako_MoveAboveGround_80056400(Zako *, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
+extern void ZakoAI_Type0F_HitCheck_80141F38(Zako *);
+extern void ZakoAI_Type0F_Circle_80141DDC(Zako *);
+extern void ZakoAI_Type0F_ResetWhenFar_80141EB8(Zako *);
+void ZakoAI_Type0F_Update_80141FDC(Zako *obj) {
+    if (!((obj->flags.w >> 3) & 1)) {
+        obj->unk48 = 1;
+        obj->unkA0 = 0x32;
+        obj->turnSpeed = 0x5B;
+        obj->unk4A = -0x7DFD;
+        obj->unk44 = 0x58;
+        obj->viewRadius = 0x114;
+        obj->unkCD = 4;
+        obj->drops = 0;
+        obj->state = 1;
+        obj->anim = 0;
+        obj->animFrame = ((Key *) obj->animTable)[0].a;
+        obj->posY = obj->homeY + 0x100;
+        obj->flags.w |= 8;
+    }
+    func_80058154(obj, obj->unk44);
+    switch (obj->state) {
+    case 1:
+        if (ZakoAI_Type0F_CheckTrigger_80141D64(obj)) {
+            obj->state = 2;
+            obj->anim = 1;
+            obj->animFrame = ((Key *) obj->animTable)[1].a;
+            obj->velY = 4;
+            obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 1, obj->posX, obj->posY, obj->posZ, obj->unk48, obj->unk4A);
+        }
+        break;
+    case 2:
+        if (Zako_MoveAboveGround_80056400(obj, 0) == 0) {
+            obj->state = 3;
+            obj->anim = 2;
+            obj->animFrame = ((Key *) obj->animTable)[2].a;
+            Obj_PlaySE_80055424(obj, 0xA2);
+        }
+        obj->velY += 6;
+        if (obj->anim == 1 && obj->animFrame == ((Key *) obj->animTable)[obj->anim].b) {
+            obj->anim = 2;
+            obj->animFrame = ((Key *) obj->animTable)[2].a;
+        }
+        break;
+    case 3:
+        ZakoAI_Type0F_HitCheck_80141F38(obj);
+        ZakoAI_Type0F_Circle_80141DDC(obj);
+        ZakoAI_Type0F_ResetWhenFar_80141EB8(obj);
+        break;
+    case 4:
+        if (obj->animFrame >= ((Key *) obj->animTable)[obj->anim].b) {
+            obj->state = 3;
+            obj->anim = 2;
+            obj->animFrame = ((Key *) obj->animTable)[2].a;
+        }
+        break;
+    }
+}

@@ -1,0 +1,42 @@
+#include "ctx.h"
+#include "roommodel.h"
+#include "game.h"
+
+typedef struct Entry {
+    s32 unk0;
+    u8 pad4[0x24];
+} Entry;
+
+typedef struct Actor {
+    u8 pad0[0xC];
+    s16 unkC;
+} Actor;
+
+extern Game D_800EC410;
+extern s16 D_800AFB00;
+extern RoomModel *D_800B4E24;
+
+s32 Gimmick_HideOnFlagInit_8014318C(Actor *arg0) {
+    Entry *p;
+    s32 i;
+
+    if (D_800EC410.entrance == 0) {
+        D_800AFB00 = 0;
+    } else if (D_800AFB00 != 0) {
+        i = arg0->unkC;
+        if (i >= 0) {
+            D_800B4E24[i].areaMask = 0;
+        }
+        p = D_800EC410.triggerZones;
+        if (p == 0) {
+            return 0;
+        }
+        for (i = 0; i < D_800EC410.triggerZoneCount; i++) {
+            if (p->unk0 == 3) {
+                p->unk0 = 0;
+            }
+            p++;
+        }
+    }
+    return 0;
+}

@@ -45,6 +45,7 @@ extern Obj D_800E6980;
 
 #define SP ((ScratchPad *)0x1F800000)
 
+// Unreferenced: a follow-camera step (at = Spike - 0x100 in y, eye eased toward Camera_GetAimPoint aim 2). Main's overlay func_8013D000 camera call (Camera_UpdateFollow) is for rooms 0x48-0x4C, bns.09C000.
 void func_8013D000(Obj *arg0) {
     SVECTOR sp10;
 

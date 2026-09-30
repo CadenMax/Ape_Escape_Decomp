@@ -1,0 +1,19 @@
+#include "ctx.h"
+#include "stageobj.h"
+
+extern StageObj *D_800B4E84;
+
+void SpecterFactory_TankReset_801407B4(void) {
+    StageObj *p;
+
+    p = D_800B4E84;
+    p->posX = p->roomObj->x = p->savedX;
+    p->posY = p->roomObj->y = p->savedY;
+    p->posZ = p->roomObj->z = p->savedZ;
+    p->roomObj->flags &= 0x7FFF;
+    p->dir = p->savedDir;
+    p->up.vy = 0x1000;
+    p->up.vx = 0;
+    p->up.vz = 0;
+    p->hp = 6;
+}

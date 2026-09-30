@@ -24,6 +24,7 @@ extern Anim D_801414C8[];
 extern void Effect_SpawnChunks_80070310(RoomObj *, Anim *);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
+// Update paired with func_80140E68. After unk8 frames it shows the model and sets box mode 2 (state 1). Then, whenever the box's unk32 equals unkC*2+1, it spawns Effect_SpawnChunks(D_801414C8[unkA]) with SE 0x4D and 0x5F.
 s32 func_80140ED4(Msg *arg0) {
     Msg *msg;
     RoomObj *actor;
