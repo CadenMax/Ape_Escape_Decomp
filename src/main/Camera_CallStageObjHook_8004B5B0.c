@@ -7,7 +7,7 @@ typedef void (*Func)(int);
 extern Func D_80141390[];
 extern Func D_8014440C[];
 
-// // playerMode 1 (riding the kind-1 stage object) camera: calls D_80141390[idx] (room 0x38) or D_8014440C[idx] (room 0x42), the bns 078000 / 082800 modules' tables, with arg.
+// playerMode 1 (riding the kind-1 stage object) camera: calls D_80141390[idx] (room 0x38) or D_8014440C[idx] (room 0x42), the bns 078000 / 082800 modules' tables, with arg.
 void Camera_CallStageObjHook_8004B5B0(int idx, int arg, Func *tbl) {
     if (D_800EC410_game.unk812E == 0x38) {
         tbl = D_80141390;

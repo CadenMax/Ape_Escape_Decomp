@@ -10,7 +10,7 @@ typedef struct Unk8001F454 {
     s16 unk6;
 } Unk8001F454;
 
-// // Water wobble for Spike's projected verts: entries whose screen y is below waterY (the water surface's screen y) get a frame-based 0..7 triangle-wave offset. Player_Draw calls it when Spike is in a kind-1 (water) area and the camera is not.
+// Water wobble for Spike's projected verts: entries whose screen y is below waterY (the water surface's screen y) get a frame-based 0..7 triangle-wave offset. Player_Draw calls it when Spike is in a kind-1 (water) area and the camera is not.
 void Model_WobbleBelowWater_8001F454(Unk8001F454 *verts, s32 count, s32 waterY) {
     s32 i;
     s32 v;

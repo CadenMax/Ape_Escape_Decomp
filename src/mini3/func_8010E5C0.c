@@ -8,7 +8,7 @@ extern u8 D_80117711_cdLastCom;
 extern s32 D_801178B8[];
 extern s32 D_801177B8[];
 extern s32 D_80117700_cdStatus;
-extern s32 D_80117704_cdErrorCode;
+extern s32 D_80117704_cdStatus1; // result byte 1 of every CD interrupt, not only errors (libcd CD_status1)
 extern s32 D_80117708_cdShellOpenCount;
 extern s32 D_801176FC_cdDebugLevel;
 extern char *D_80117718_cdComNames[];
@@ -69,12 +69,12 @@ s32 func_8010E5C0(void)
             D_80117708_cdShellOpenCount++;
         }
         err = (D_80117700_cdStatus = result[0]) & 0x1D;
-        D_80117704_cdErrorCode = result[1];
+        D_80117704_cdStatus1 = result[1];
     }
     if (intr == 5 && D_801176FC_cdDebugLevel > 0) {
         func_8010B550(D_801009B0_diskErrorStr);
         if (D_801176FC_cdDebugLevel > 0) {
-            func_8010B550(D_801009BC_cdComErrorFmt, D_80117718_cdComNames[D_80117711_cdLastCom], D_80117700_cdStatus, D_80117704_cdErrorCode);
+            func_8010B550(D_801009BC_cdComErrorFmt, D_80117718_cdComNames[D_80117711_cdLastCom], D_80117700_cdStatus, D_80117704_cdStatus1);
         }
     }
     switch (intr) {

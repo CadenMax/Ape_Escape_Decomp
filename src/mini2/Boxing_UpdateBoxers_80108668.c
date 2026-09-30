@@ -331,7 +331,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                         if (q->id < 0x14) {
                             q->maxHealth -= h * 2;
                             q->health -= g * 2;
-                            q->downDamage += h * 16;
+                            q->damageBuildup += h * 16;
                         }
                         if (!(D_800BCE04_gameFlags & 0x200)) {
                             if (q->maxHealth < 0) {
@@ -349,16 +349,16 @@ void Boxing_UpdateBoxers_80108668(void) {
                             q->downTimer = 0x226;
                             D_800BCE28_downTimer = 0x226;
                             do { do { do { do { r = g - h; } while (0); } while (0); } while (0); } while (0);
-                            t = (u16)q->downDamage;
+                            t = (u16)q->damageBuildup;
                             do { do { do { do { do { do { r *= 8; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
                             t += r;
                             t += 0x400;
-                            q->downDamage = t;
+                            q->damageBuildup = t;
                             q->unk334 = 0;
                             q->unk32C = t;
                             r = (u16)q->knockdowns;
                             q->knockdowns = r + 1;
-                            t = q->downDamage / 1024 + 0x50;
+                            t = q->damageBuildup / 1024 + 0x50;
                             if (i == 0) {
                                 D_800BCEC0_scoreBalance += t;
                                 if (D_800BCEC0_scoreBalance > 0x4000) {
@@ -375,7 +375,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             } else {
                                 q->unk36A = 0x6000;
                             }
-                            c = (q->downDamage >> 10) + 8;
+                            c = (q->damageBuildup >> 10) + 8;
                             if (c >= 0x1D) {
                                 c = 0x1C;
                             }

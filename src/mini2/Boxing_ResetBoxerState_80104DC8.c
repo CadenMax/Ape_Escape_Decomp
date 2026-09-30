@@ -34,7 +34,7 @@ void Boxing_ResetBoxerState_80104DC8(Boxer *o) {
     o->stunTimer = 0;
     o->stunLevel = 0;
     o->downTimer = 0;
-    o->downDamage = 0;
+    o->damageBuildup = 0;
     o->unk330 = 0;
     o->unk36E = o->unk370 = 0;
 

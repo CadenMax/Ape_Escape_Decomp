@@ -25,7 +25,7 @@ extern void EventCam_Start_8004D3BC(s32);
 extern void Effect_Break_8006AAC0(RoomObj *, s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
-// // Breaking it winds down the linked Gimmick_SpinBar entry (spawnEntries[unk14].unkA is the bar's speed) over 90 frames.
+// Breaking it winds down the linked Gimmick_SpinBar entry (spawnEntries[unk14].unkA is the bar's speed) over 90 frames.
 s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
     RoomObj *obj;
     RoomObj *o2;

@@ -33,17 +33,17 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
             if (racer & 1) {
                 t = c->unk6A + 0x60;
                 c->unk6A = s + t;
-                t = c->skiAngleTarget0 + 0x20;
-                c->skiAngleTarget0 = s + t;
-                t = c->skiAngleTarget1 - 0x20;
-                c->skiAngleTarget1 = t - s;
+                t = c->angleTarget0 + 0x20;
+                c->angleTarget0 = s + t;
+                t = c->angleTarget1 - 0x20;
+                c->angleTarget1 = t - s;
             } else {
                 t = c->unk6A + 0x40;
                 c->unk6A = s + t;
-                t = c->skiAngleTarget0 + 0x20;
-                c->skiAngleTarget0 = t + (s >> 1);
-                t = c->skiAngleTarget1 - 0x20;
-                c->skiAngleTarget1 = t + (s >> 1);
+                t = c->angleTarget0 + 0x20;
+                c->angleTarget0 = t + (s >> 1);
+                t = c->angleTarget1 - 0x20;
+                c->angleTarget1 = t + (s >> 1);
             }
         }
     }
@@ -61,40 +61,40 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
             c->unk2C = c->unk6A;
         }
     }
-    d = (c->skiAngleTarget0 - c->skiAngle0) / 8;
+    d = (c->angleTarget0 - c->angle0) / 8;
     if (d >= 0) {
         if (d == 0) {
-            c->skiAngle0 = c->skiAngleTarget0;
+            c->angle0 = c->angleTarget0;
         } else {
-            t = c->skiAngle0 + 8;
-            c->skiAngle0 = d + t;
-            if (c->skiAngleTarget0 < c->skiAngle0) {
-                c->skiAngle0 = c->skiAngleTarget0;
+            t = c->angle0 + 8;
+            c->angle0 = d + t;
+            if (c->angleTarget0 < c->angle0) {
+                c->angle0 = c->angleTarget0;
             }
         }
     } else {
-        t = c->skiAngle0 - 8;
-        c->skiAngle0 = d + t;
-        if (c->skiAngle0 < c->skiAngleTarget0) {
-            c->skiAngle0 = c->skiAngleTarget0;
+        t = c->angle0 - 8;
+        c->angle0 = d + t;
+        if (c->angle0 < c->angleTarget0) {
+            c->angle0 = c->angleTarget0;
         }
     }
-    d = (c->skiAngleTarget1 - c->skiAngle1) / 8;
+    d = (c->angleTarget1 - c->angle1) / 8;
     if (d >= 0) {
         if (d == 0) {
-            c->skiAngle1 = c->skiAngleTarget1;
+            c->angle1 = c->angleTarget1;
         } else {
-            t = c->skiAngle1 + 8;
-            c->skiAngle1 = d + t;
-            if (c->skiAngleTarget1 < c->skiAngle1) {
-                c->skiAngle1 = c->skiAngleTarget1;
+            t = c->angle1 + 8;
+            c->angle1 = d + t;
+            if (c->angleTarget1 < c->angle1) {
+                c->angle1 = c->angleTarget1;
             }
         }
     } else {
-        t = c->skiAngle1 - 8;
-        c->skiAngle1 = d + t;
-        if (c->skiAngle1 < c->skiAngleTarget1) {
-            c->skiAngle1 = c->skiAngleTarget1;
+        t = c->angle1 - 8;
+        c->angle1 = d + t;
+        if (c->angle1 < c->angleTarget1) {
+            c->angle1 = c->angleTarget1;
         }
     }
     c->unk20 = c->unk66;

@@ -63,7 +63,7 @@ extern void SpecterLand_Boss2_KnockbackPlayer_8013F598(Boss2Part *);
 #define RGB(x) ((u8)(x) << 16 | (u8)(x) << 8 | (u8)(x))
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// // Phase 2: the core aims beams at the floor section Spike stands on and breaks it; it opens in state 5, and 3 Spike hits on the D_80144A10_coreBox box end the fight (D_800E6A7E_zako0Status = 1). Room 0x56's gimmick then plays in-stage cutscene 11 and calls Game_Transition(0x12) (stage clear).
+// Phase 2: the core aims beams at the floor section Spike stands on and breaks it; it opens in state 5, and 3 attack hits on the D_80144A10_coreBox box end the fight (D_800E6A7E_zako0Status = 1). Room 0x56's gimmick then plays in-stage cutscene 11 and calls Game_Transition(0x12) (stage clear).
 void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
     Boss2Part *o;
     Boss2Part *p;

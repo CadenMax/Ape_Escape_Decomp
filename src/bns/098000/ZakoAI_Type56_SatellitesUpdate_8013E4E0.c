@@ -45,7 +45,7 @@ void ZakoAI_Type56_SatellitesUpdate_8013E4E0(void *boss) {
             ZakoAI_Type56_SatelliteStepAnim_8013DD64(sat);
             if (sat->size != 0) {
                 if (Obj_IsOffscreen_80051430(&sat->posX, 0, 0) == 0) {
-                    ZakoAI_Type56_SatelliteDraw_8013DAC8(sat, sat->size, &sat->flash);
+                    ZakoAI_Type56_SatelliteDraw_8013DAC8(sat, sat->size, &sat->unk7C);
                     if (sat->state == 2) {
                         ZakoAI_Type56_SatelliteTrail_8013DCC4(sat);
                     }

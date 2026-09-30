@@ -29,7 +29,7 @@ extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
 
-// // Gimmick update: sinks the box and model to baseY - (sum of the two linked entries' count), loop SE 0x7F while the sum is > 0 and the surface SE (RoomObj_SurfaceSoundId_8005BBB8) when it returns to 0; hides the model once the sum passes sizeY.
+// Gimmick update: sinks the box and model to baseY - (sum of the two linked entries' count), loop SE 0x7F while the sum is > 0 and the surface SE (RoomObj_SurfaceSoundId_8005BBB8) when it returns to 0; hides the model once the sum passes sizeY.
 s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *arg0) {
     RoomObj *obj;
     SpawnEntry *e;

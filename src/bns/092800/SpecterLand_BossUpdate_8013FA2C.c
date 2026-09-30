@@ -20,7 +20,7 @@ extern s32 D_8014231C_weakPointShape;
 extern B1BossCtl D_80141880_bossCtl;
 extern u8 D_80141881_bossState;
 extern s32 D_8014188C_stateTimer;
-extern s32 D_80141890_nearTimer;
+extern s32 D_80141890_farTimer;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2C4_playerPosX;
 extern u16 D_800AE9D0_rand1;
@@ -54,7 +54,7 @@ extern void SpecterLand_BossDebrisBurst_8013D8E4(SVECTOR *);
 extern void SpecterLand_AddHitSphere_8013D890(Pos4 *, B1BossBody *, s32, s32);
 extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void *func_800A3820(void *, s32, s32);
-extern void SpecterLand_BossWreckLaunch_8013EC94(s16, s16, s16);
+extern void SpecterLand_BossFlungPartLaunch_8013EC94(s16, s16, s16);
 extern void Effect_GroundImpact_8006B5D0(s16, s16, s16);
 extern void SpecterLand_ScreenFlash_8013F954(u32);
 extern void Collision_Remove_80072078(void *);
@@ -72,7 +72,7 @@ extern void SpecterLand_BossSeekersClear_8013E1AC(void);
 extern void Player_SetMode_8007B3D4(s32);
 extern void SpecterLand_BossRumbleHit_8013DE1C(void);
 extern void SpecterLand_BossDebrisUpdate_8013DA4C(void);
-extern void SpecterLand_BossWreckUpdate_8013ECD4(void);
+extern void SpecterLand_BossFlungPartUpdate_8013ECD4(void);
 extern void SpecterLand_BossBombsUpdate_8013F6F8(void);
 extern void SpecterLand_BossSeekersUpdate_8013E2BC(void);
 extern void SpecterLand_BossPushSpike_8013F0E0(void);
@@ -114,9 +114,9 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
     }
     if (D_80141880_bossCtl.dormant == 0 && D_800EC2A0_player.posZ >= -0x11F7 && D_800EC2A0_player.posX >= -0x180
         && (D_80141880_bossCtl.state == 1 || D_80141880_bossCtl.state == 0xC)) {
-        D_80141880_bossCtl.nearTimer++;
+        D_80141880_bossCtl.farTimer++;
     } else {
-        D_80141890_nearTimer = 0;
+        D_80141890_farTimer = 0;
     }
     switch (D_80141881_bossState) {
     case 0:
@@ -127,7 +127,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
         o->dir.vx = 0;
         o->dir.vy = 0;
         o->posZ = -0x1B40;
-        if (D_80141880_bossCtl.nearTimer >= 0x32 && D_80141880_bossCtl.attacks > 0) {
+        if (D_80141880_bossCtl.farTimer >= 0x32 && D_80141880_bossCtl.attacks > 0) {
             SpecterLand_BossSetState_8013EF00(0xC);
             D_80141880_bossCtl.stateTimer = 0x3C;
             SpecterLand_BossSetAnim_8013EF0C(o, 1);
@@ -141,7 +141,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
         if (D_80141880_bossCtl.idleTimer != 0 && --D_80141880_bossCtl.idleTimer != 0) {
             break;
         }
-        if (D_80141880_bossCtl.attacks != 0 && D_80141880_bossCtl.nearTimer >= 0x19) {
+        if (D_80141880_bossCtl.attacks != 0 && D_80141880_bossCtl.farTimer >= 0x19) {
             break;
         }
         if (D_80141880_bossCtl.attacks == 0 || ((RND() >> 8) & 3) == 0) {
@@ -232,7 +232,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
         }
         break;
     case 12:
-        if (D_80141880_bossCtl.nearTimer == 0) {
+        if (D_80141880_bossCtl.farTimer == 0) {
             SpecterLand_BossSetState_8013EF00(1);
             SpecterLand_BossSetAnim_8013EF0C(o, 3);
             o->animHold = 1;
@@ -496,7 +496,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
             v88.vz = o->posZ;
             v80 = v88;
             Effect_Spawn_80069918(0x112, &v80);
-            SpecterLand_BossWreckLaunch_8013EC94(o->posX, o->posY - 0x100, o->posZ);
+            SpecterLand_BossFlungPartLaunch_8013EC94(o->posX, o->posY - 0x100, o->posZ);
             Effect_GroundImpact_8006B5D0(o->posX, o->posY - 0x100, o->posZ);
             Sound_PlaySE_800878D0(0xA8);
             Sound_PlaySE_800878D0(0x6E);
@@ -681,7 +681,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
         }
     }
     SpecterLand_BossDebrisUpdate_8013DA4C();
-    SpecterLand_BossWreckUpdate_8013ECD4();
+    SpecterLand_BossFlungPartUpdate_8013ECD4();
     if (D_80141881_bossState != 0x19) {
         SpecterLand_BossBombsUpdate_8013F6F8();
         SpecterLand_BossSeekersUpdate_8013E2BC();

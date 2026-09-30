@@ -4,7 +4,7 @@
 extern Monkey *D_800B4DC8_curMonkey;
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// // Spawns the swim wake (effect 0x14) at the monkey; Monkey_Think in swim actions 0xC/0x24 for 10 of every 50 frames.
+// Spawns the swim wake (effect 0x14) at the monkey; Monkey_Think in swim actions 0xC/0x24 for 10 of every 50 frames.
 void Monkey_SpawnSwimWake_80039220(void) {
     u16 pos[3];
 

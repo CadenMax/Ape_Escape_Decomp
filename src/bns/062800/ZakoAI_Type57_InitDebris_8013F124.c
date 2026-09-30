@@ -21,11 +21,11 @@ void ZakoAI_Type57_InitDebris_8013F124(void) {
             mode = (i & 1) + 0xA1;
             Zako_LoadModel_80052058(&D_80145280_type57Debris[i], mode);
             Zako_LoadAnims_800520C8(&D_80145280_type57Debris[i], mode);
-            D_80145280_type57Debris[i].animFrame = 0;
-            D_80145280_type57Debris[i].dir.vy = 0;
-            D_80145280_type57Debris[i].dir.vx = 0;
-            D_80145280_type57Debris[i].dir.vz = scale;
-            D_80145280_type57Debris[i].dir.pad = flag;
+            D_80145280_type57Debris[i].unk5C = 0;
+            D_80145280_type57Debris[i].unk60.vy = 0;
+            D_80145280_type57Debris[i].unk60.vx = 0;
+            D_80145280_type57Debris[i].unk60.vz = scale;
+            D_80145280_type57Debris[i].unk60.pad = flag;
             i++;
         } while (i < 20);
     }

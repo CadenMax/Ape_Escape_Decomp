@@ -11,7 +11,7 @@ extern s32 GalaxyMonkey_CountEnemies_8013B538(void);
 extern void GalaxyMonkey_SetTextPalette_80138390(s32);
 extern void GalaxyMonkey_ShowMessage_80138120(s32, s32, u8 *, s32);
 
-// Commands are 4 bytes {op, a, b, c}: 1 spawn type a at (b*19, c*12), 2 wait for no enemies, 3 origin (b<<6, c<<6), 4 wait b*c frames, 5 edge warning a for b frames, 6 level +1, 7 show "LEVEL nnn", 0xFF jump back to D_8013F1C0_waveScriptLoop.
+// Commands are 4 bytes {op, a, b, c}: 1 spawn type a at (b*19, c*12), 2 wait for no enemies, 3 direction given to new enemies (spawnDirX/Y = b<<6, c<<6), 4 wait b*c frames, 5 edge warning a for b frames, 6 level +1, 7 show "LEVEL nnn", 0xFF jump back to D_8013F1C0_waveScriptLoop.
 void GalaxyMonkey_RunWaveScript_8013B570(void) {
     GalaxyWaveCmd *pc = D_8013F420_playState.pc;
     s16 *v = (s16 *)0x1F800000;

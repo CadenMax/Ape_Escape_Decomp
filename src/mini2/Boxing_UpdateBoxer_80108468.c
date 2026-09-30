@@ -43,7 +43,7 @@ void Boxing_UpdateBoxer_80108468(Boxer *o) {
             if (o->downTimer > 0 && o->downTimer < D_800BCE28_downTimer) {
                 o->downTimer = D_800BCE28_downTimer;
             }
-            s = o->downDamage >> 9;
+            s = o->damageBuildup >> 9;
             if (s > 0x40) {
                 s = 0x40;
             }

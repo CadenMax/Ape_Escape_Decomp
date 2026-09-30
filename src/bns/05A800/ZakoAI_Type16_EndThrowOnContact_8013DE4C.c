@@ -6,7 +6,7 @@ typedef struct Sub8013DE4C {
     u16 unk1C;
 } Sub8013DE4C;
 
-// // Type 0x16 state 4 (throwing): a contact of kind 6 (hit sphere, game-state.md collision types) sends it to state 3 with anim 7.
+// Type 0x16 state 4 (throwing): a contact of kind 6 (hit sphere, game-state.md collision types) sends it to state 3 with anim 7.
 void ZakoAI_Type16_EndThrowOnContact_8013DE4C(Zako *z) {
     if ((z->contact >> 0x1C) == 6) {
         z->state = 3;

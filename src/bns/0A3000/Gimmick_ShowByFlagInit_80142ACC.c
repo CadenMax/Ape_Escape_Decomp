@@ -29,7 +29,7 @@ extern u16 D_800AFB04_poweredRideFlag;
 extern RoomModel *D_800B4E24_roomModels;
 extern s32 Save_ProgressByte_8009648C(s32);
 
-// // D_800AFB04_poweredRideFlag is set by Gimmick_PoweredRide in room 0x52. Story byte 13 == 5 is the same test the room 0x4E/0x4F/0x55 gimmicks use.
+// D_800AFB04_poweredRideFlag is set by Gimmick_PoweredRide in room 0x52. Story byte 13 == 5 is the same test the room 0x4E/0x4F/0x55 gimmicks use.
 s32 Gimmick_ShowByFlagInit_80142ACC(Arg0 *self) {
     s16 flag;
     Unk38 *obj;

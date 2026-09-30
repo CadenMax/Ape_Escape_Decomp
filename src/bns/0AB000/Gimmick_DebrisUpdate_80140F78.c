@@ -49,7 +49,7 @@ extern void func_8002FB50(MATRIX *);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Sound_PlaySE_800878D0(s32);
 
-// // The pool's init is 0x80140D60, a 10-instruction function that the segment dump keeps inside T_80140280 (no C file).
+// The pool's init is 0x80140D60, a 10-instruction function that the segment dump keeps inside T_80140280 (no C file).
 s32 Gimmick_DebrisUpdate_80140F78(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     Boss1Debris *p;

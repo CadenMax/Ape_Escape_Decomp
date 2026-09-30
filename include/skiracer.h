@@ -40,15 +40,15 @@ typedef struct SkiRacer {
     s32 unk1C;              // 0x1C 0 at reset
     s16 unk20;              // 0x20 copied from unk66 by Ski_CpuSteer_8010EA44
     s16 unk22;              // 0x22 copied from unk68 by Ski_CpuSteer_8010EA44
-    s16 skiAngle0;          // 0x24 ski angle, eased toward skiAngleTarget0; the cameras turn by (skiAngle0 + skiAngle1) << 6
-    s16 skiAngle1;          // 0x26 ski angle, eased toward skiAngleTarget1
+    s16 angle0;             // 0x24 angle offset eased toward angleTarget0 (Ski_CpuSteer); the cameras turn off heading by (angle0 + angle1) << 6; probably one ski's angle
+    s16 angle1;             // 0x26 angle offset eased toward angleTarget1; the CPU pushes the two targets in opposite directions, probably the other ski
     s16 unk28;              // 0x28
     s16 unk2A;              // 0x2A
     s16 unk2C;              // 0x2C eased toward unk6A by Ski_CpuSteer_8010EA44
     s16 unk2E;              // 0x2E
     s16 unk30;              // 0x30
     s16 unk32;              // 0x32
-    u16 flags;              // 0x34 0x4000 finished, 0x2000 race over (the leader finished), 0x100 no rumble; 1 at reset
+    u16 flags;              // 0x34 0x4000 finished, 0x2000 race called (set on unfinished racers once the rank-0 racer finished, or rank 2 when not raceFlags & 0x400; Ski_UpdateRanking), 0x100 no rumble, & 0xF camera mode (Ski_UpdateCamera); 1 at reset
     u8 pad36[2];
     s32 unk38;              // 0x38 set to y at the start
     s32 unk3C;              // 0x3C 0 at reset
@@ -63,13 +63,13 @@ typedef struct SkiRacer {
     s16 lap;                // 0x50 current lap (the HUD prints lap + 1); -2 for racers not in the race
     s16 unk52;              // 0x52
     s16 unk54;              // 0x54
-    s16 finishTime[2];      // 0x56 finish time (seconds, ticks), compared by Ski_CompareTime_8011ED9C
+    s16 raceTime[2];        // 0x56 running race clock: [0] seconds (cap 2000), [1] 1/1600 s (+0x20 per frame, carries at 0x640); frozen at the finish, compared by Ski_CompareTime_8011ED9C
     s16 unk5A;              // 0x5A course node set at the start (the last node on the grid, else the next node)
     s16 node;               // 0x5C course node index (indexes D_800BCF3C_nodeCamIdx); second rank key
     u16 unk5E;              // 0x5E third rank key
     s16 unk60;              // 0x60
-    s16 skiAngleTarget0;    // 0x62 target of skiAngle0
-    s16 skiAngleTarget1;    // 0x64 target of skiAngle1
+    s16 angleTarget0;       // 0x62 target of angle0
+    s16 angleTarget1;       // 0x64 target of angle1
     s16 unk66;              // 0x66
     s16 unk68;              // 0x68
     s16 unk6A;              // 0x6A target of unk2C (CPU racers add a sine wobble)

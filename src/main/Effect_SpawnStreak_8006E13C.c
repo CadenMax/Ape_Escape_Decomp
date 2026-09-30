@@ -9,7 +9,7 @@ typedef struct Vec3s {
 extern u16 D_800AE9D0_rand1;
 extern void Effect_AddStreak_8006E0B4(Vec3s *pos, s32 arg1);
 
-// // Spawns one D_800BAF60_streaks streak at a scattered point (pattern 0 or 1). Called by func_8006E220 (Spike pushed) and Monkey_UpdateSpeed_8003B9E0 (skid).
+// Spawns one D_800BAF60_streaks streak at a scattered point (pattern 0 or 1). Called by func_8006E220 (Spike pushed) and Monkey_UpdateSpeed_8003B9E0 (skid).
 void Effect_SpawnStreak_8006E13C(Vec3s *pos, s32 arg1, s32 pattern) {
     Vec3s pt;
 

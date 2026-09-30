@@ -8,7 +8,7 @@ extern Game D_800EC410_game;
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// // Propeller flight particles: effect 0x30 randomly around Spike at head height (posY - 0x100), effect 4 every 4th frame. Propeller_Update in states 0x83-0x84.
+// Propeller flight particles: effect 0x30 randomly around Spike at head height (posY - 0x100), effect 4 every 4th frame. Propeller_Update in states 0x83-0x84.
 void Propeller_FlightParticles_8006CF50(void) {
     s16 pos[3];
 

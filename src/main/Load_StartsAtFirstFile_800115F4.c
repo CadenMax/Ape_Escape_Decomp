@@ -4,7 +4,7 @@
 extern Game D_800EC410_game;
 extern u8 D_800A85FC_firstFileRooms[];
 
-// // True when exitReason != 0xB and rooms from and to are both in the 0xFF-terminated list D_800A85FC_firstFileRooms: the room load then starts at file-list entry 0 (+0) instead of entry 1 (+8), and Game_Transition unloads sound bank 1 first.
+// True when exitReason != 0xB and rooms from and to are both in the 0xFF-terminated list D_800A85FC_firstFileRooms: the room load then starts at file-list entry 0 (+0) instead of entry 1 (+8), and Game_Transition unloads sound bank 1 first.
 s32 Load_StartsAtFirstFile_800115F4(s16 from, s16 to) {
     s32 count;
     s32 i;

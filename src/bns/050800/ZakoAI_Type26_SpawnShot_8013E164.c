@@ -24,19 +24,19 @@ extern void Obj_PlaySE_80055424(Actor *, s32);
 void ZakoAI_Type26_SpawnShot_8013E164(Actor *actor, s32 height, s16 dist) {
     ZakoType26Shot *shot;
     s32 idx;
-    s16 sinA;
     s16 cosA;
+    s16 sinA;
 
     idx = ZakoAI_Type26_FindFreeShot_8013E128();
     if (idx != -1) {
         shot = &D_801421D0_type26Shots[idx];
-        sinA = func_8002FC40(actor->unkAC);
-        cosA = func_8002FB70(actor->unkAC);
-        shot->x = actor->unk24 + ((sinA * dist) >> 12);
+        cosA = func_8002FC40(actor->unkAC);
+        sinA = func_8002FB70(actor->unkAC);
+        shot->x = actor->unk24 + ((cosA * dist) >> 12);
         shot->y = actor->unk28 - height;
-        shot->z = actor->unk2C + ((cosA * dist) >> 12);
-        shot->vx = sinA / 48;
-        shot->vz = cosA / 48;
+        shot->z = actor->unk2C + ((sinA * dist) >> 12);
+        shot->vx = cosA / 48;
+        shot->vz = sinA / 48;
         shot->vy = -0x28;
         shot->timer++;
         shot->owner = actor->unkCB;

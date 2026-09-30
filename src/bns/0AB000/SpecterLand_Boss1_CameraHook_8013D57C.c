@@ -17,7 +17,7 @@ extern s32 func_800303E0(s32);
 extern void Camera_EaseAt_80047578(Actor *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
 
-// // The camera sits at the boss and looks down at Spike, so the fight is seen through the boss's eyes; DrawHud / DrawReadout draw its targeting screen over it.
+// The camera sits at the boss and looks down at Spike, so the fight is seen through the boss's eyes; DrawHud / DrawReadout draw its targeting screen over it.
 s32 SpecterLand_Boss1_CameraHook_8013D57C(Actor *cam) {
     SVECTOR *p = (SVECTOR *)0x1F800000;
     Boss1Part *obj = &D_80140470_bossParts;

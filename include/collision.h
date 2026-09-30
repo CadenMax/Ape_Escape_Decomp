@@ -24,7 +24,7 @@ typedef struct CollisionShape {
     s16 height;             // 0x22 height (type 16 ring: the ring's half width)
     s16 unk24;              // 0x24 hit data: the item id for Item_Collect_80078A78 (type 9), attack strength / kind for
                             //      the hit tests (<< 12 into the victim's contact); read through Collision_GetShape_800721D0
-    u16 flags;              // 0x26 bit 14 = attacks skip it (Collision_UpdateAttack_800780E8); bit 15 = moves the player /
+    u16 flags;              // 0x26 bit 14 = type-8 attacks ignore this type-3 body (Collision_UpdateAttack_800780E8); bit 15 = moves the player /
                             //      RC Car it pushes (set by Collision_Set_80071EA4 for type 3, read by Collision_PushBodies_8007780C)
     s16 node;               // 0x28 the node's index (the owner's collNode)
     u16 life;               // 0x2A frames an attack shape lives (types 6-8, 12-17: 1 at Collision_Set, counted down
@@ -49,7 +49,7 @@ typedef struct CollisionOwner {
 // attacks (Collision_UpdateAttack_800780E8), 9 item pickup (Item_CheckPickup_80078918), 10/11 inert,
 // 16 ring vs player (Collision_RingVsPlayer_80077D78), 17 sphere vs bodies (Collision_SphereVsBodies_80077F48).
 typedef struct CollisionNode {
-    s16 type;               // 0x00 body type, -1 = free
+    s16 type;               // 0x00 node type (1 player, 2 RC Car, 3-5 bodies, 6-8/12-17 attacks, 9 item, 10/11 inert), -1 = free
     s16 id;                 // 0x02 index in D_800BBE60_collisionNodes (set by Collision_AllocNode_8007203C), -1 = free
     CollisionShape *shape;  // 0x04 the shape (Collision_Remove_80072078 finds the node by it)
     CollisionOwner *owner;  // 0x08 the owning object or 0

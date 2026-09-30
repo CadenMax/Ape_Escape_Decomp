@@ -19,7 +19,7 @@ extern RoomModel *D_800B4E24_roomModels;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 
-// // Gimmick update paired with func_80090A88: while the box is touched (contact >= 0) raises the rate unk14 by 0x60 (max 0xB4), else lets it fall back; accumulates it into count (+0x16, capped at unk6; frozen-ocean's Gimmick_CountLift reads it) and turns up to four models unk8[1..4], 0x100 apart, about x or z by sub-type 0x37-0x3A.
+// Gimmick update paired with func_80090A88: while the box is touched (contact >= 0) raises the rate unk14 by 0x60 (max 0xB4), else lets it fall back; accumulates it into count (+0x16, capped at unk6; frozen-ocean's Gimmick_CountLift reads it) and turns up to four models unk8[1..4], 0x100 apart, about x or z by sub-type 0x37-0x3A.
 s32 Gimmick_TouchWheelUpdate_80090ADC(Struct90ADC *e) {
     SVECTOR rot;
     RoomObj *obj;

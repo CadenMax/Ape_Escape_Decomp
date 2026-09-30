@@ -4,7 +4,7 @@
 extern s16 D_800E78A0_zakoCount;
 extern Zako D_800E6A20_zako[];
 
-// // Clears from a room kill mask the spawner bit of the parent of every active type 0x68/0x69 slot; caller Zako_SaveRoomKills_800509EC
+// Clears from a room kill mask the spawner bit of the parent of every active type 0x68/0x69 slot; caller Zako_SaveRoomKills_800509EC
 void Zako_UnmarkParentKills_80054A28(s32 *killMask) {
     s32 i;
 

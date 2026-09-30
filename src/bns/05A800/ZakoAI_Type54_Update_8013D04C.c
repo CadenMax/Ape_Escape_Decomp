@@ -11,7 +11,7 @@ extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern void ZakoAI_Type54_CheckHit_8013D000(Zako *);
 
-// // Spawns a type 0x3B companion. A hit from Spike plays its hit anim and sets unk5E = 1 while it lasts.
+// Spawns a type 0x3B companion. A hit from Spike plays its hit anim and sets unk5E = 1 while it lasts.
 void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->radius = 0x118;

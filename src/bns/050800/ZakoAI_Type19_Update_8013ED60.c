@@ -15,7 +15,7 @@ extern void ZakoAI_Type19_StartLoopSE_8013EC60(Zako *);
 extern void ZakoAI_Type19_StopLoopSE_8013ECA0(Zako *);
 extern void ZakoAI_Type19_StartColumnFX_8013ECE4(Zako *);
 
-// // Woken by a monkey entering its node (unkCF == 1); runs a 300-frame effect column with a looping sound, then goes dormant again.
+// Woken by a monkey entering its node (unkCF == 1); runs a 300-frame effect column with a looping sound, then goes dormant again.
 void ZakoAI_Type19_Update_8013ED60(Zako *z) {
     s32 state;
 

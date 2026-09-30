@@ -19,7 +19,7 @@ extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s32 func_800303E0(s32);
 int abs(int);
 
-// // Sub-shapes 0x53 (axis x) / 0x54 (axis z): height on a lying tube of radius size[0|2] with a 0x200-thick wall, +-sqrt((r+-0x100)^2 - d^2), and the slope in D_800AF3CC_groundSlopeX/D_800AF3D0_groundSlopeZ
+// Sub-shapes 0x53 (axis x) / 0x54 (axis z): height on a lying tube of radius size[0|2] with a 0x200-thick wall, +-sqrt((r+-0x100)^2 - d^2), and the slope in D_800AF3CC_groundSlopeX/D_800AF3D0_groundSlopeZ
 s32 Ground_LyingTubeHeight_800500F8(s16 shape, Box *box, Pos *pos, s32 *height) {
     s32 d;
     s32 r;

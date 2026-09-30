@@ -36,7 +36,7 @@ extern s32 func_8002FB70(s32);
 extern void Camera_EaseAt_80047578(void *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(void *, s32, s32, s32);
 
-// // Follow camera while Spike rides the boat (playerMode 3, kind-2 stage object): orbits him at dist -> 0x464, d-pad left/right or his facing turn it, up/down raise/lower; eases with Camera_EaseAt(8,8,8) / Camera_EaseEye(5,8,5)
+// Follow camera while Spike rides the boat (playerMode 3, kind-2 stage object): orbits him at dist -> 0x464, d-pad left/right or his facing turn it, up/down raise/lower; eases with Camera_EaseAt(8,8,8) / Camera_EaseEye(5,8,5)
 void Camera_FollowBoat_8004B61C(Unk8004B61C *cam) {
     Scratch *sp = (Scratch *)0x1F800000;
 

@@ -12,7 +12,7 @@ extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 func_8002FC40(s32 arg0);
 extern s32 func_8002FB70(s32 arg0);
 
-// // Moves the zako's room object (roomObj) to D_800E7860_zakoGen+8..C and turns it to the player's facing (+turnStep while turnLeft); from Zako_Draw / Zako_UpdateHidden
+// Moves the zako's room object (roomObj) to D_800E7860_zakoGen+8..C and turns it to the player's facing (+turnStep while turnLeft); from Zako_Draw / Zako_UpdateHidden
 void Zako_UpdateRoomObj_80051760(Zako *z) {
     s32 angle;
     s32 temp;

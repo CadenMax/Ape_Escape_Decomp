@@ -16,7 +16,8 @@ typedef struct Boss2AnimRange {
 // One body part: D_80144460_bossParts[7] (0x98 bytes each; D_801444F8_bossParts1 = &[1])
 // and the phase-2 core D_80144978_core (model 7). The core's hit box
 // D_80144A10_coreBox (StartPhase2) uses the same layout. The first 0x60 bytes are
-// the object header shared with the player (include/player.h); the names match.
+// the object header shared with the player (include/player.h); the names match player.h
+// except 0x48, which player.h keeps as unk48 (attack: the CollisionShape.unk24 hit-data offset).
 // Part 0 is the body, parts 3 and 4 are the arms.
 typedef struct Boss2Part {
     s32 model;              // 0x00 model header
@@ -33,7 +34,7 @@ typedef struct Boss2Part {
     s16 attack;             // 0x48 attack word (0)
     s16 collFlags;          // 0x4A collision flags (-0x4000)
     u8 pad4C[4];
-    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
+    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack, see collision.h), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C D_80144BE8_bossCtl.animFrame every frame; 2 while falling
     u16 pad5E;
@@ -45,7 +46,7 @@ typedef struct Boss2Part {
     s32 unk88;              // 0x88 0 at Init
     u8 attach;              // 0x8C 1 attached, 2 detached and falling (DetachPart), 0 landed
     u8 unk8D;               // 0x8D 0 at Init
-    u8 hp;                  // 0x8E hits left: 6 (arms 2, core 3); the arms and core blink at 2 and below
+    u8 hp;                  // 0x8E hits left: 6 (arms 2, core 3); the slow blink at hp 2 skips the arms (maxHp 2), so the arms blink only at 1 and the core at 2 and 1
     u8 maxHp;               // 0x8F starting hits
     s16 velX;               // 0x90 fall velocity (DetachPart), velY gains 0xB per frame
     s16 velY;               // 0x92
@@ -66,7 +67,7 @@ typedef struct Boss2TipBox {
     s16 attack;             // 0x48 0
     s16 collFlags;          // 0x4A -0x4000
     u8 pad4C[4];
-    u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by Spike), low 12 bits collider index
+    u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by an attack), low 12 bits collider index
     u8 pad54[0x1C];
     SVECTOR stump;          // 0x70 shoulder point ((+-0x180, -0x3334, 0x10B8)): sparks and zaps there once the arm is gone
 } Boss2TipBox;
@@ -111,20 +112,20 @@ typedef struct Boss2Ctl {
     u8 animHold;            // 0x07 1: stop on the last frame instead of looping
     Boss2AnimRange *animTable; // 0x08 the body's, then the core's (phase 2)
     u8 state;               // 0x0C phase 1: 0 idle (picks the attack), 1 intro, 2 drone attack, 3 slam, 4 beams, 6 mortar charge, 7 launch, 8 recover, 10/11 arm exposed, 12 arm hit, 13/14 body explodes; phase 2 has its own (5 core open, 7 core hit, 8-10 death)
-    u8 hitTimer;            // 0x0D no hits count while > 0 (0xC after a blocked hit, 0x1E / 0x3C after a real one)
-    u8 dormant;             // 0x0E 1 from Init until the room gimmick calls StartFight; the camera hook is off meanwhile
+    u8 hitTimer;            // 0x0D no hits count while > 0 (phase 1: 0xC blocked / 0x1E real; phase 2: 0x1E blocked / 0x3C real)
+    u8 dormant;             // 0x0E 1 from Init until SpecterLand_Boss2_StartFight clears it (caller probably room 0x56's gimmick, 0B7000, not dumped); the camera hook is off meanwhile
     u8 phase;               // 0x0F 0 = seven-part body, 1 = core (StartPhase2)
     s16 timer;              // 0x10 state timer
     u16 frameCount;         // 0x12 +1 per frame, drives the blinks
     s8 shake;               // 0x14 body recoil offset: subtracted from every part's z (shakeAxis 0) or y (1), eases back to 0
-    s8 shakeVel;            // 0x15 added to shake each frame, +8 per frame
+    s8 shakeVel;            // 0x15 added to shake on each part update (UpdatePart / DrawCore), then +8
     u8 shakeAxis;           // 0x16 0 z (beam recoil), 1 y (mortar launch)
     u8 arm;                 // 0x17 active arm, 0 or 1 (SelectArm; part 3 + arm)
     Boss2Part *armPart;     // 0x18 &D_80144460_bossParts[3 + arm]
     u8 flashTimer;          // 0x1C tint flash frames (9-16)
-    u8 flashKind;           // 0x1D 0 beam (yellow), 1 zap (blue)
+    u8 flashKind;           // 0x1D tint kind: 0 boss beam fired (white-ish on parts, reddish on the core), 1 mortar-charge zaps (blue)
     u8 lastAttack;          // 0x1E previous attack k (0 beams, 1 mortars, 2 slam, 3 drones); never picked twice in a row
-    u8 itemDropped;         // 0x1F set once a beam or mortar has dropped an item this attack (DropItem)
+    u8 itemDropped;         // 0x1F set when a drone beam or a mortar drops an item (DropItem); only the mortar drop checks it, so mortars drop at most one per attack
     u8 coreGone;            // 0x20 phase-2 death: the core is no longer drawn
     u8 unk21;               // 0x21 phase-2 counter (2 or 1 by the core's hits)
     u16 screenFlash;        // 0x22 phase-2 death screen flash, 0xDC down by 4
@@ -143,7 +144,7 @@ typedef struct Boss2Beam {
     void *shape;            // 0x00 collision shape from AddHitSphere (its contact at +0x2C ends the beam on an attack hit)
     SVECTOR pos;            // 0x04 head, moves by vel
     SVECTOR tail;           // 0x0C tail: the muzzle while charging, then follows the head
-    u8 state;               // 0x14 0 free, 1 charging, 2 flying, 3 hit (fades out)
+    u8 state;               // 0x14 0 free, 1 charging, 2 flying, 3 ended (reached the floor, flight 0x20, or shape contact type 6), fades out
     u8 kind;                // 0x15 0 boss (arm or core), 1 drone: picks the rings, effects, sounds and width
     s8 width;               // 0x16 strip width
     u8 pad17;
@@ -161,7 +162,7 @@ typedef struct Boss2Mortar {
     s16 x;                  // 0x04 position
     s16 y;                  // 0x06
     s16 z;                  // 0x08
-    u8 state;               // 0x0A 0 free, 1 rising, 2 falling on a random spot, 3 burning (timer 0x28)
+    u8 state;               // 0x0A 0 free, 1 rising, 2 falling on a random spot, 3 landed (hit sphere stays for timer 0x28 frames)
     u8 pad0B;
     s16 vx;                 // 0x0C velocity
     s16 vy;                 // 0x0E
@@ -205,7 +206,8 @@ typedef struct Boss2Shard {
 } Boss2Shard;
 
 // One of the three phase-2 floor sections: D_80145430_floorSections[3], 0xC bytes
-// (0 centre, 1 x < -0x3E8, 2 x > 0x3E8; FloorSectionAt / BreakFloorAt).
+// (0 centre, 1 left, 2 right. BreakFloorAt cuts at x < -0x3E8 / x > 0x3E8; FloorSectionAt uses a
+// diagonal test: 2 if x > 0 and z - 0x1000 > -x, 1 if x < 0 and x < z - 0x1000).
 // Each state change is sent to the room gimmicks with Gimmick_Signal_8005B8A0(9, section + 1, value).
 typedef struct Boss2FloorSection {
     s16 x;                  // 0x0 centre (RestoreFloor)

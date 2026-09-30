@@ -73,7 +73,7 @@ extern void SpecterLand_Boss2_KnockbackPlayer_8013F598(Boss2Part *);
 #define RGB(x) ((u8)(x) << 16 | (u8)(x) << 8 | (u8)(x))
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// // Phase 1: a 7-part body whose two arms (parts 3/4) fire beams, launch mortars and slam; each arm tip takes 2 Spike hits, only while exposed (states 10/11). With both arms gone the body explodes into phase 2 (SpecterLand_Boss2_UpdatePhase2).
+// Phase 1: a 7-part body whose two arms (parts 3/4) fire beams, launch mortars and slam; each arm tip takes 2 attack hits, only while exposed (states 10/11). With both arms gone the body explodes into phase 2 (SpecterLand_Boss2_UpdatePhase2).
 void SpecterLand_Boss2_Update_80140A60(void) {
     SVECTOR s18;
     SVECTOR s20;

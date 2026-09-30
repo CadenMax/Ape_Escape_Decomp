@@ -129,12 +129,12 @@ s32 MemCard_SetState_8013784C(s32 state, s32 arg1) {
             }
             D_8013B238_slotInfo[i].unk20[7] = 0;
             D_8013B238_slotInfo[i].unk30[0] = 0x8C;
-            MemCard_FormatNumber_80137C9C(D_800E1940_cardFile.slot[i].lives >> 8, &D_8013B238_slotInfo[i].unk30[1]);
+            MemCard_FormatNumber_80137C9C(D_800E1940_cardFile.slot[i].livesPacked >> 8, &D_8013B238_slotInfo[i].unk30[1]);
             D_8013B238_slotInfo[i].unk30[1] = D_8013B238_slotInfo[i].unk30[2];
             D_8013B238_slotInfo[i].unk30[2] = D_8013B238_slotInfo[i].unk30[3];
             D_8013B238_slotInfo[i].unk30[3] = 0;
             D_8013B238_slotInfo[i].unk40[0] = 0x8C;
-            MemCard_FormatNumber_80137C9C((D_800E1940_cardFile.slot[i].lives - 1) & 0xFF, &D_8013B238_slotInfo[i].unk40[1]);
+            MemCard_FormatNumber_80137C9C((D_800E1940_cardFile.slot[i].livesPacked - 1) & 0xFF, &D_8013B238_slotInfo[i].unk40[1]);
             D_8013B238_slotInfo[i].unk40[1] = D_8013B238_slotInfo[i].unk40[2];
             D_8013B238_slotInfo[i].unk40[2] = D_8013B238_slotInfo[i].unk40[3];
             D_8013B238_slotInfo[i].unk40[3] = 0;

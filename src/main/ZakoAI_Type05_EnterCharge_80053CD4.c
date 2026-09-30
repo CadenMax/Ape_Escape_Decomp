@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-// // ZakoAI type 0x05: enter state 3 (charge, anim 2), reset turnStep/unkA8/unk8F/orbitAngle
+// ZakoAI type 0x05: enter state 3 (charge, anim 2), reset turnStep/unkA8/unk8F/orbitAngle
 void ZakoAI_Type05_EnterCharge_80053CD4(Zako *z) {
     u16 frame;
     z->state = 3;

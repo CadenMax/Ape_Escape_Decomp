@@ -34,7 +34,7 @@ extern void ZakoAI_Type6B_EmitPuff_8013F630(Zako *);
 extern void ZakoAI_Type6B_StopLoopSE_8013F1B0(Zako *);
 extern void ZakoAI_Type6B_AddBodyHitSphere_8013FB24(Zako *);
 
-// // A big shooter that waits high above its home (posY - 0xBB8). Each one counts itself into D_80144650_type6BDropCount when Spike comes near, and they all drop together once the count reaches D_800E7861_zakoGenLive. It fires missiles (state 7), shots (state 9) or, up close, smoke puffs (state 10). When the last one is removed, Gimmick_Signal(0xF, 0x1E, 0) advances spawn entry 0x1E.
+// A big shooter that waits high above its home (posY - 0xBB8). Each one counts itself into D_80144650_type6BDropCount when Spike comes near, and they all drop together once the count reaches D_800E7861_zakoGenLive. It fires missiles (state 7), shots (state 9) or, up close, smoke puffs (state 10). When the last one is removed, Gimmick_Signal(0xF, 0x1E, 0) advances spawn entry 0x1E.
 void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
     s32 d;
 

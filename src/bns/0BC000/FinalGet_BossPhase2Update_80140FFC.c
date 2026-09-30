@@ -50,7 +50,7 @@ extern void FinalGet_OrbsUpdate_801400F4(void);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// // At hp 0 the boss is re-registered as collision type 3 (monkey). The net's capture contact then reaches Game_Transition(0x21), which runs FinalGet_CaptureStart.
+// At hp 0 the boss is re-registered as collision type 3 (monkey). The net's capture contact then reaches Game_Transition(0x21), which runs FinalGet_CaptureStart.
 void FinalGet_BossPhase2Update_80140FFC(void) {
     FinalGetBoss *o;
     SVECTOR v10;
@@ -80,14 +80,14 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
     v10.vx = D_800EC2A0_player.posX - D_80142318_bossCenterP2.vx;
     v10.vz = D_800EC2A0_player.posZ - D_80142318_bossCenterP2.vz;
     dist = func_800303E0(func_80030200(&v10, &v10));
-    if ((D_80142320_bossCtl.state >= 0x16 && D_80142320_bossCtl.state < 0x19) || (o->alive == 0 && D_80142320_bossCtl.capture == 0)) {
+    if ((D_80142320_bossCtl.state >= 0x16 && D_80142320_bossCtl.state < 0x19) || (o->undefeated == 0 && D_80142320_bossCtl.capture == 0)) {
         if ((D_800EC410_game.frame & 3) == 0) {
             Effect_SpawnFrom_8006974C(0xD0, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
         } else if ((D_800EC410_game.frame & 3) == 2) {
             Effect_SpawnFrom_8006974C(0xD1, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
         }
     }
-    if (o->alive == 0) {
+    if (o->undefeated == 0) {
         if (D_80142323 != 0) {
             if ((*(u32 *)&o->anim & 0xFFFFFF) == 5) {
                 FinalGet_SetBossAnim_8013F3A4(o, 6);
@@ -259,7 +259,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             Sound_PlaySE_800878D0(0xB3);
             Sound_PlaySE_800878D0(0x6C);
             if (--o->hp == 0) {
-                o->alive = 0;
+                o->undefeated = 0;
                 Collision_Remove_80072078(&o->posX);
                 FinalGet_SetBossAnim_8013F3A4(o, 5);
                 FinalGet_SetBossState_8013F398(0x1A);

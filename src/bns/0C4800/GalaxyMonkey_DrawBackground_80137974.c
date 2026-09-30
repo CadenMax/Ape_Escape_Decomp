@@ -123,7 +123,7 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
             s->x = (D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) & 0x1FF;
             s->y = 0;
             s->vy = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 3) + 1;
-            s->color = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) & 0xFF00) | 0xFF00FF;
+            s->unk8 = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) & 0xFF00) | 0xFF00FF;
         }
     }
     ((Tile *)p)->len = 3;

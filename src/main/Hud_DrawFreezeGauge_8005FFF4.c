@@ -29,7 +29,7 @@ extern void Model_DrawScreen_800207D4(void *, SVECTOR *, SVECTOR *, VECTOR *);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
-// // Stage-clock freeze gauge: bar of t * 42 / 60 (max 96, yellow when full) plus the spinning model D_800F4DE0; t = StageClock_GetFreeze_8005DD64(). Hud_Draw and Pause_Run, timed stages only.
+// Stage-clock freeze gauge: bar of t * 42 / 60 (max 96, yellow when full) plus the spinning model D_800F4DE0; t = StageClock_GetFreeze_8005DD64(). Hud_Draw and Pause_Run, timed stages only.
 void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     SVECTOR a;
     SVECTOR b;

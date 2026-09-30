@@ -15,7 +15,7 @@ extern s32 ZakoAI_Type14_Explode_8013ED9C(Zako *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_DropItems_8005218C(Zako *);
 
-// // Orbits its home. Once knocked back it explodes where it lands (a growing hit sphere over 8 frames) and removes itself, dropping items.
+// Orbits its home. Once knocked back it explodes where it lands (a growing hit sphere over 8 frames) and removes itself, dropping items.
 void ZakoAI_Type14_Update_8013F08C(Zako *z) {
     u16 end;
 

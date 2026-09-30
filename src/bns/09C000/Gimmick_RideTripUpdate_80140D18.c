@@ -20,8 +20,8 @@ extern s16 D_800EC2F8_playerFloorObj;
 extern Player D_800EC2A0_player;
 extern RideCar D_800E7940_rideCar;
 extern s16 D_800B4E70[2];
-extern RideSndLoop D_801434C0_rollSEA;
-extern RideSndLoop D_801434C4_rollSEB;
+extern RideSndLoop D_801434C0_rideLoopSE_50AD;
+extern RideSndLoop D_801434C4_rideLoopSE_50AE;
 extern RideSndLoop D_801434C8_boardSE;
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
@@ -47,10 +47,10 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
             e->unk2 = 1;
             D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
             D_801434C8_boardSE.active = 1;
-            D_801434C0_rollSEA.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
-            D_801434C0_rollSEA.active = 1;
-            D_801434C4_rollSEB.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
-            D_801434C4_rollSEB.active = 1;
+            D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
+            D_801434C0_rideLoopSE_50AD.active = 1;
+            D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
+            D_801434C4_rideLoopSE_50AE.active = 1;
             D_800B4E70[0] = 0x1000;
             D_800B4E70[1] = 0x1000;
             D_800E7940_rideCar.prevDist = 0;

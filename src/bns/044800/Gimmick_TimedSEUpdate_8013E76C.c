@@ -8,8 +8,8 @@ extern Game D_800EC410_game;
 
 extern void Sound_PlaySEAt_80087AF8(s32 arg0, RoomObj *arg1);
 
-// // Room 0x15 gimmick update (init is main's empty Gimmick_EmptyInit_80090F90): plays SE 0x9C at the box when its unk32 counter is 2, 0x3C, 0x66 or 0xA0, only while the player is at x < 0 and z >= -0x7FF.
-s32 Gimmick_PathStepSEUpdate_8013E76C(SpawnEntry *spawn) {
+// Room 0x15 gimmick update (init is main's empty Gimmick_EmptyInit_80090F90): plays SE 0x9C at the box when its unk32 counter (a per-kind field, include/roomobj.h) is 2, 0x3C, 0x66 or 0xA0, only while the player is at x < 0 and z >= -0x7FF.
+s32 Gimmick_TimedSEUpdate_8013E76C(SpawnEntry *spawn) {
     RoomObj *obj;
     s16 timer;
 

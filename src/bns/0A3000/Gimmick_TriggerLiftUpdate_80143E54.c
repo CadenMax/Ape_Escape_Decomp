@@ -11,7 +11,7 @@ extern void Sound_StopSE_80088144(s32, s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 
-// // The loop is started as SE 0xC1 but stopped as SE 0xBF.
+// The loop is started as SE 0xC1 but stopped as SE 0xBF.
 s32 Gimmick_TriggerLiftUpdate_80143E54(SpawnEntry *e) {
     RoomObj *obj;
     s16 mode;

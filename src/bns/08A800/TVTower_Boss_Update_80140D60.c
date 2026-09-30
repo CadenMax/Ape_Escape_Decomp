@@ -73,7 +73,7 @@ extern void TVTower_Boss_UpdateGroundWaves_8013EE1C(TVBossActor *);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// Room 0x44 stage actor: a flying boss with 6 hp. It takes off, orbits, launches missiles, drones or ground waves, dives at Spike, slams and drops a bomb, then retreats and lands. Its death sets D_800E6A7E_zako0Status = 1, which the room gimmick turns into the ending cutscene and a stage clear.
+// Room 0x44 stage actor: a flying boss with 6 hp. It takes off, orbits, launches missiles, drones or ground waves, dives at Spike and drops a bomb at the bottom of the dive (y -0x1258), then retreats and lands. Its death sets D_800E6A7E_zako0Status = 1, which the room gimmick turns into the ending cutscene and a stage clear.
 void TVTower_Boss_Update_80140D60(void) {
     SVECTOR v18;
     SVECTOR v20;
@@ -182,7 +182,7 @@ void TVTower_Boss_Update_80140D60(void) {
         o->posZ += o->velZ;
         o->velX = o->velX * 3 / 4;
         o->velZ = o->velZ * 3 / 4;
-        o->jetFrames = 0x7530;
+        o->fxC8Frames = 0x7530;
         o->roll = (o->roll + 0x1022) % 0x1000;
         o->pitch = (o->pitch + 0xFF5) % 0x1000;
         func_800A3820(&v20, 0, 8);
@@ -220,7 +220,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->unkC0 = 0x38;
         }
         if (((RND() >> 8) & 7) == 0) {
-            o->jetFrames = 4;
+            o->fxC8Frames = 4;
         }
         if (((RND() >> 8) & 0xF) == 0) {
             Sound_PlaySE_800878D0(0x4B);
@@ -447,7 +447,7 @@ void TVTower_Boss_Update_80140D60(void) {
     case 8:
         Camera_Shake_80048A20(0);
         if (o->timer != 0 && --o->timer == 0) {
-            o->jetFrames = 0x7530;
+            o->fxC8Frames = 0x7530;
             o->frameCount = 0;
             TVTower_LoopSEAStart_8013DBA8(0xBE);
             Sound_PlaySE_800878D0(0x4D);
@@ -484,7 +484,7 @@ void TVTower_Boss_Update_80140D60(void) {
                 o->orbitStep = -0x16;
             }
             o->turning = 1;
-            o->jetFrames = 0;
+            o->fxC8Frames = 0;
             o->frameCount = 0;
             o->lookAt.vx = o->posX - o->orbitStep;
             o->lookAt.vz = o->posZ;
@@ -499,7 +499,7 @@ void TVTower_Boss_Update_80140D60(void) {
             break;
         }
         if (o->orbitAngle == 0x400) {
-            o->jetFrames = 8;
+            o->fxC8Frames = 8;
         }
         if (o->orbitStep > 0) {
             o->dir.vx = -func_8002FB70(o->orbitAngle);
@@ -556,8 +556,8 @@ void TVTower_Boss_Update_80140D60(void) {
             break;
         }
         o->turnRate = 0x44;
-        if (o->jetFrames == 0) {
-            o->jetFrames = 0x7530;
+        if (o->fxC8Frames == 0) {
+            o->fxC8Frames = 0x7530;
             TVTower_LoopSEAStart_8013DBA8(0xBC);
         }
         if (o->timer != 0) {
@@ -594,7 +594,7 @@ void TVTower_Boss_Update_80140D60(void) {
         if (TVTower_Boss_NearTarget_80140794(o, 0x60)) {
             o->state = 0xB;
             o->turning = 1;
-            o->jetFrames = 8;
+            o->fxC8Frames = 8;
             o->target.vx = D_800EC2A0_player.posX;
             o->target.vy = D_800EC2A0_player.posY;
             o->target.vz = D_800EC2A0_player.posZ;
@@ -642,7 +642,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->velY = 0x14;
             o->state = 0xE;
             o->posY = -0x1258;
-            o->jetFrames = 0x7530;
+            o->fxC8Frames = 0x7530;
             o->target.vy = -0x1258;
             o->target.vx = o->posX + sc[1].vx;
             o->target.vz = o->posZ + sc[1].vz;
@@ -691,7 +691,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->turnRate = 0x22;
             o->turning = 1;
             o->velY = -0x1E;
-            o->jetFrames = 6;
+            o->fxC8Frames = 6;
             Sound_PlaySE_800878D0(0x81);
             Sound_PlaySE_800878D0(0x80);
         }
@@ -704,8 +704,8 @@ void TVTower_Boss_Update_80140D60(void) {
                 o->velY = 0x36;
             }
         } else {
-            if (o->jetFrames == 0) {
-                o->jetFrames = 0x7530;
+            if (o->fxC8Frames == 0) {
+                o->fxC8Frames = 0x7530;
                 TVTower_LoopSEAStart_8013DBA8(0xBC);
             }
             o->velY -= 6;
@@ -841,8 +841,8 @@ void TVTower_Boss_Update_80140D60(void) {
             }
             Effect_SpawnSmoke_8006D5A8(&v60);
         }
-        if (o->jetFrames != 0) {
-            o->jetFrames--;
+        if (o->fxC8Frames != 0) {
+            o->fxC8Frames--;
             v68.vx = o->posX + o->dir.vz / 4;
             v68.vy = o->posY - 0x1A4;
             v68.vz = o->posZ - o->dir.vx / 4;

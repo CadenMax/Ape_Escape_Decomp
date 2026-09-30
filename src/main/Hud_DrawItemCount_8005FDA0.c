@@ -28,7 +28,7 @@ extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 
-// // Counter of Game.unk8170 (Item_Collect items 3/5 add 1/5; 100 gives a life), ticking up one per 3 frames from D_800F4E70_hudPanels.itemPending with SE 0x7A, plus the spinning model D_800F4DE0; returns 1 after 0x5B frames. Hud_DrawItemCounter_80095A04, Pause_Run.
+// Counter of Game.unk8170 (Item_Collect items 3/5 add 1/5; 100 gives a life), ticking up one per 3 frames from D_800F4E70_hudPanels.itemPending with SE 0x7A, plus the spinning model D_800F4DE0; returns 1 after 0x5B frames. Hud_DrawItemCounter_80095A04, Pause_Run.
 s32 Hud_DrawItemCount_8005FDA0(void) {
     Vec4h pos;
     Vec4h sp18;

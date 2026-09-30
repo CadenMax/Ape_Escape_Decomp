@@ -68,7 +68,7 @@ extern void Model_ProjectVerts_80016A80(Unk6A20 *);
 extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
 extern void Model_PoseBones_800157A0(Unk6A20 *, s32);
 
-// // Player_Update mode 10, the idle animation loaded into D_800B4E30_idleAnim after idleTimer reaches 0x385: runs its transition list, hands it Spike's position and frame, and draws its model.
+// Player_Update mode 10, the idle animation loaded into D_800B4E30_idleAnim after idleTimer reaches 0x385: runs its transition list, hands it Spike's position and frame, and draws its model.
 void Player_UpdateIdleAnim_80068838(void) {
     Scratch *scr;
     s32 arg;

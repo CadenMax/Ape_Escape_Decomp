@@ -5,8 +5,8 @@ extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Ten effect 0x12 around Spike's body (random x/z within +-0x40, y - 0x80). Player_HandleContact, for the knockback in stateFlags class 0xC0 (state 0x4C).
-void Player_SpawnKnockbackFx_8006C264(void) {
+// Ten effect 0x12 (the water effect of Player_UpdateWaterEffects and Swim_CaptureShotUpdate) around Spike's body (random x/z within +-0x40, y - 0x80), probably bubbles. Player_HandleContact, for the knockback in stateFlags class 0xC0 (state 0x4C, listed with the swim states in docs/player.md).
+void Player_SpawnSwimKnockbackFx_8006C264(void) {
     s32 i;
     Player *p;
     s16 pos[3];

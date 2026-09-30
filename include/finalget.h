@@ -45,7 +45,7 @@ typedef struct FinalGetBoss {
     s16 attack;             // 0x48 attack word (1; 0 once caught-able)
     s16 collFlags;          // 0x4A collision flags (-0x3E00; -0x8000 as a monkey)
     u8 pad4C[4];
-    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
+    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C
     u16 pad5E;
@@ -55,7 +55,7 @@ typedef struct FinalGetBoss {
     u16 anim;               // 0x78 current animation (SetBossAnim)
     u8 animPlaying;         // 0x7A 1 on SetBossAnim, 0 once the frame reaches the anim's end (states wait on it)
     u8 animHold;            // 0x7B 1: stop on the last frame instead of looping
-    u8 alive;               // 0x7C 1; 0 at phase-2 hp 0 (caught-able)
+    u8 undefeated;          // 0x7C 1; 0 at phase-2 hp 0: beaten (catchable, still drawn), not dead
     u8 pad7D;
     u8 hp;                  // 0x7E hits left: 4, then 5 in phase 2
     u8 pad7F;
@@ -64,13 +64,13 @@ typedef struct FinalGetBoss {
     s16 velZ;               // 0x84
     s16 bob;                // 0x86 phase-1 hover angle (+0x44 per frame in BossDrawScaled)
     u8 point;               // 0x88 current teleport point (index into D_80141CC0_teleportPoints, never the same twice)
-    u8 idleMode;            // 0x89 teleports left before the attack; 0 = the 1/64 attack roll
+    u8 idleMode;            // 0x89 nonzero: count idleTimer down, then teleport (state 4 clears it); 0: roll 1/64 per frame for the attack (state 10). Init 2, after an attack 1; only zero/nonzero matters
     s16 idleTimer;          // 0x8A frames until the next teleport (0x5A, then 0x3C-0x5B)
     u8 pulse;               // 0x8C phase-2 frame counter, drives the shield pulse
     u8 pad8D;
     s16 timer;              // 0x8E phase-2 timer: orb launches every 0x14, 0x12C after a failed spawn, shield down time
     u16 invuln;             // 0x90 no hit counts while > 0 (0xFFFF after a phase-1 hit)
-    s16 shield;             // 0x92 shield strength (15, -1 per orb, -2 per hit)
+    s16 shield;             // 0x92 15, -1 per orb launch attempt (even with no free slot), -2 per Spike hit; hp only drops while 0
     s16 targetX;            // 0x94 phase-2 wander target around (-0x100, -0x100)
     s16 targetY;            // 0x96 0
     s16 targetZ;            // 0x98
@@ -80,12 +80,12 @@ typedef struct FinalGetBoss {
 } FinalGetBoss;
 
 // The state block: D_80142320_bossCtl, 0x10 bytes. Absolute aliases:
-// D_80142321_bossState (state), D_80142322_orbLaunchSE (orbLaunchSE), D_80142323 (drawCaught).
+// D_80142321_bossState (state), D_80142322_orbLaunchSE (orbLaunchSE), D_80142323 (drawDefeated).
 typedef struct FinalGetCtl {
     u8 inactive;            // 0x0 1 from Init until FinalGet_BossStartFight_8013F370; BossUpdate returns and the camera runs the intro orbit
     u8 state;               // 0x1 boss state (FinalGet_SetBossState_8013F398): 1-19 phase 1, 0x14-0x1A phase 2
     u8 orbLaunchSE;         // 0x2 play SE 0xB2 on the next orb launch
-    u8 drawCaught;          // 0x3 1 at Init; the phase-2 update keeps drawing the caught boss while set, the capture countdown clears it
+    u8 drawDefeated;        // 0x3 1 at Init; while set, the beaten boss (undefeated 0) is still drawn; the capture countdown clears it at 0xFFDF
     s32 timer;              // 0x4 state timer
     u8 capture;             // 0x8 capture active (CaptureStart)
     u8 captureRounds;       // 0x9 capture rounds left (2)
@@ -111,8 +111,8 @@ typedef struct FinalGetChunk {
 typedef struct FinalGetShockwave {
     FinalGetShape *shape;   // 0x00 hit sphere from AddHitSphere (state 2)
     FinalGetXYZ pos;        // 0x04
-    u8 state;               // 0x0A 0 free, 1 flying to the floor, 2 ring growing
-    u8 timer;               // 0x0B frames in flight, then 0x41 down while the ring grows
+    u8 state;               // 0x0A 0 free, 1 flying to the floor, 2 on the floor: ring + hit sphere (radius 400, shrinking over the last 20 frames)
+    u8 timer;               // 0x0B state 1: frames in flight (counts up); state 2: 0x41 counting down to 0; the ring shrinks below 20
     SVECTOR start;          // 0x0C the fire point
     s16 vx;                 // 0x14 direction to (-0x100, -0xA00, -0x100), normalised
     s16 vy;                 // 0x16

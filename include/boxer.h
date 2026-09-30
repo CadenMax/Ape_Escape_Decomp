@@ -75,7 +75,7 @@ typedef struct BoxerTile {
 } BoxerTile;
 
 typedef struct Boxer {
-    u16 flags;              // 0x000 0x80 at init, 0x10 counted out (KO), 0x20 KO landed (docs/boxing.md)
+    u16 flags;              // 0x000 0x80 set at init (Boxing_InitBoxerPrims), 0x10 counted out (downTimer expired, Boxing_UpdateBoxers), 0x40 first count-out anim done, 0x20 second count-out anim done (SE 0xC once; Boxing_UpdateDowned)
     s16 x;                  // 0x002 position
     s16 y;                  // 0x004
     s16 z;                  // 0x006
@@ -103,7 +103,7 @@ typedef struct Boxer {
     s16 hitCooldown[2];     // 0x044 per glove, 3 after a glove/head hit
     s16 hitsTaken;          // 0x048 +1 per hit landed on this boxer
     u8 pad4A[2];
-    s32 health;             // 0x04C 0x4000 = full; below 0 = knocked down
+    s32 health;             // 0x04C 0x4000 = full; a knock-down when it or maxHealth goes below 0 (both clamp to 0 unless gameFlags & 0x200)
     s32 maxHealth;          // 0x050 health regenerates up to this; it regenerates toward 0x4000
     MATRIX bones[14];       // 0x054 bone matrices (Boxing_PoseFromAnim_8010A720, Boxing_PoseFromIK_8010AD80); 2 = head, 5 / 6 = gloves, 11 / 12 = feet
     SVECTOR pose[17];       // 0x214 pose input for Boxing_PoseFromIK_8010AD80 (joint angles and IK targets); pose[0] = root rotation, pose[1] = root offset
@@ -116,8 +116,8 @@ typedef struct Boxer {
     s16 stunTimer;          // 0x324 set after a hard hit
     s16 stunLevel;          // 0x326 slows the sticks and drives the vibration
     s16 downTimer;          // 0x328 0x226 on a knock-down, counts down; -1 = counted out
-    s16 downDamage;         // 0x32A
-    s16 unk32C;             // 0x32C downDamage at the knock-down
+    s16 damageBuildup;      // 0x32A +h*16 per hit while not down, decays while up, +bonus at the knock-down, drains while down (get up below 0); probably a knock-down/recovery meter
+    s16 unk32C;             // 0x32C damageBuildup at the knock-down
     s16 knockdowns;         // 0x32E +1 per knock-down
     s16 unk330;             // 0x330
     u8 pad332[2];
@@ -175,7 +175,7 @@ typedef struct Boxer {
     BoxerCpuParams *cpuParams; // 0x778 AI parameter set
     s16 cpuPunchTimer[2];   // 0x77C
     u8 pad780[4];
-    u16 cpuTimer;           // 0x784
+    u16 cpuTimer;           // 0x784 low 12 bits countdown; 0x2000 guard weave, 0x4000 no new punch, 0x8000 reload from CpuParams.unkC else unkE (Boxing_CpuControl)
     s16 padPort;            // 0x786
     BoxerTile healthBar[5][2]; // 0x788 [bar][buffer]: health, regenerable, lost, and the two blend pixels
 } Boxer; // 0x828

@@ -4,7 +4,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Effect_SpawnDebris_80071180(void *arg0, s32 arg1);
 
-// // Break effect: 0x109 plus Effect_SpawnDebris_80071180, then by variant 0 effects 0x105/0x103 with SE 0x4B/0x5F, 1 SE 0x4D/0x5F, 2 SE 0xB9. Breakable_Update_800914CC and the BNS Gimmick_Break*Update functions.
+// Break effect: 0x109 plus Effect_SpawnDebris_80071180, then by variant 0 effects 0x105/0x103 with SE 0x4B/0x5F, 1 SE 0x4D/0x5F, 2 SE 0xB9. Breakable_Update_800914CC and the BNS Gimmick_Break*Update functions.
 void Effect_Break_8006AAC0(void *pos, s32 arg1, s32 variant) {
     Effect_Spawn_80069918(0x109, pos);
     Effect_SpawnDebris_80071180(pos, arg1);

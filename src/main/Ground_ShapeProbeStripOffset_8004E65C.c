@@ -15,7 +15,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-// // D_800AF260_groundShapes shapes 0x2E-0x35: like func_8004E464 but the strip or corner is offset 0x100 from the centre; solid only while Game.queryMode == 1 (probe)
+// D_800AF260_groundShapes shapes 0x2E-0x35: like func_8004E464 but the strip or corner is offset 0x100 from the centre; solid only while Game.queryMode == 1 (probe)
 s32 Ground_ShapeProbeStripOffset_8004E65C(s16 shape, Box *box, Pos *pos, s32 *height) {
     s16 dir;
     s16 offx;

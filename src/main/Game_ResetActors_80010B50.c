@@ -17,7 +17,7 @@ extern CamZoneBox D_800E6980_camZoneBox;
 extern Gadgets D_800F51E0_gadgets;
 extern Player D_800EC2A0_player;
 
-// // Allocates the 0x7800-byte room buffer (func_8008C0E0) into D_800A8B30_demoInput and D_800A8290_rooms[room].files[3].dest, then zeroes the 8 monkeys, the player, 16 zako slots, CameraCtl, D_800E6980_camZoneBox and the gadgets. Callers: Title_Main, DebugMinigameMenu_Main.
+// Allocates the 0x7800-byte room buffer (func_8008C0E0) into D_800A8B30_demoInput and D_800A8290_rooms[room].files[3].dest, then zeroes the 8 monkeys, the player, 16 zako slots, CameraCtl, D_800E6980_camZoneBox and the gadgets. Callers: Title_Main, DebugMinigameMenu_Main.
 s32 Game_ResetActors_80010B50(s32 room) {
     void *buf;
     s32 i;

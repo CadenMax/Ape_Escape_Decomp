@@ -52,7 +52,7 @@ extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, u8 *, s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// // RC car signal: with the RC car held, draws strips (func_8006F430) from the remote point D_800BAE50_rcSignalEmitter to the car and a glow sprite at D_800BAE50_rcSignalEmitter. Called by RCCar_Draw.
+// RC car signal: with the RC car held, draws strips (func_8006F430) from the remote point D_800BAE50_rcSignalEmitter to the car and a glow sprite at D_800BAE50_rcSignalEmitter. Called by RCCar_Draw.
 void RCCar_DrawSignal_8006D0A4(void) {
     SVECTOR v[2];
     Scr *scr = (Scr *)0x1F800000;

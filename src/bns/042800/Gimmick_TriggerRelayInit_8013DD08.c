@@ -5,7 +5,7 @@
 extern Game D_800EC410_game;
 extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 
-// // Room 0x10 gimmick init (table 0x8013E8C0, update Gimmick_TriggerRelayUpdate_8013DDD8): box mode 1; unk8 == 0 -> state 0, colFlags 0, kind axis bits cleared; else colFlags = unkA, kind axis 0x400 (unkA & 0xE) or 0x500, Gimmick_Trigger(unkC), state 2.
+// Room 0x10 gimmick init (table 0x8013E8C0, update Gimmick_TriggerRelayUpdate_8013DDD8): box mode 1; unk8 == 0 -> state 0, colFlags 0, kind axis bits cleared; else colFlags = unkA, kind axis 0x400 (unkA & 0xE) or 0x500, Gimmick_Trigger(unkC), state 2.
 s32 Gimmick_TriggerRelayInit_8013DD08(SpawnEntry *e) {
     RoomObj *obj;
     u16 kind;

@@ -17,7 +17,7 @@ typedef struct {
 extern Struct800F4F50 D_800F4F50_ripples[8];
 extern u16 D_800AE9D0_rand1;
 
-// // Places a water ripple (life 12-15) in a free D_800F4F50_ripples slot. Called by the water effects func_8006BA8C, the boat func_8006C018 and bns Gimmick_FallingFloorUpdate.
+// Places a water ripple (life 12-15) in a free D_800F4F50_ripples slot. Called by the water effects func_8006BA8C, the boat func_8006C018 and bns Gimmick_FallingFloorUpdate.
 void Effect_SpawnRipple_8006EF68(UnkVec *pos) {
     s32 i;
 

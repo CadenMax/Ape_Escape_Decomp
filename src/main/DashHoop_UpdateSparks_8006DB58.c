@@ -65,7 +65,7 @@ extern s32 func_8002FB70(s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// // Dash Hoop sparks: with gadget 4 held and gadgets.unk4 == 1, respawns the 40 D_800F4F90_hoopSparks particles on a circle of radius gadgets.unk8/6 + 0x5A around Spike and draws them. Called by func_8006AA58.
+// Dash Hoop sparks: with gadget 4 held and gadgets.unk4 == 1, respawns the 40 D_800F4F90_hoopSparks particles on a circle of radius gadgets.unk8/6 + 0x5A around Spike and draws them. Called by func_8006AA58.
 void DashHoop_UpdateSparks_8006DB58(void) {
     Scr *scr = (Scr *)0x1F800000;
     Part *p;

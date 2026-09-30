@@ -22,7 +22,7 @@ extern void Sound_FreeLoopSlot_800881F8(s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 
-// // Rolls down its patrol path and bursts at the end; decrements the generator's live count, so a generator spawns it.
+// Rolls down its patrol path and bursts at the end; decrements the generator's live count, so a generator spawns it.
 void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->turnSpeed = 0x5B;

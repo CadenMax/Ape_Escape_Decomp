@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-// // Each frame: a Spike contact (kind 0xB) sets status = 2 on its first frame (flags&0x28000 == 0x8000) else 0 and latches flags bit 17; no contact clears status and bit 17
+// Each frame: a Spike contact (kind 0xB) sets status = 2 on its first frame (flags&0x28000 == 0x8000) else 0 and latches flags bit 17; no contact clears status and bit 17
 void Zako_UpdateSpikeContact_80052BE8(Zako *z) {
     if ((z->contact >> 28) == 0xB) {
         if ((z->flags.w & 0x28000) == 0x8000) {

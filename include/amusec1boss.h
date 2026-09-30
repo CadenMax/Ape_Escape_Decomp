@@ -34,7 +34,7 @@ typedef struct Type56Satellite {
     s16 attack;             // 0x48 attack word (1)
     s16 collFlags;          // 0x4A collision flags (-0x7EFD)
     u8 pad4C[4];
-    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike: shot down; 1 = touching Spike: explodes)
+    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape, include/collision.h: shot down; 1 = touching Spike: explodes)
     u8 pad54[8];
     u16 animFrame;          // 0x5C
     u16 pad5E;
@@ -48,7 +48,7 @@ typedef struct Type56Satellite {
     u8 pad78[2];
     s8 hasColl;             // 0x7A collision shape and target registered (SatelliteAddCollision)
     u8 pad7B;
-    s8 flash;               // 0x7C hit-flash frames (SatelliteDraw counts it down)
+    s8 unk7C;               // 0x7C SatelliteDraw: while nonzero, counts down with a pulsing tint and a scale; never set in this module
     u8 timer;               // 0x7D orbiting: launch delay (id * 0x33); launched: frames until it explodes (0x46)
     s8 loopSE;              // 0x7E looping sound slot (SE 0x70AF; -1 = none)
     u8 pad7F[5];

@@ -46,7 +46,7 @@ extern void Effect_DrawRing_8006FA70(Eff *);
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 
-// // Updates the 16 D_800BAFC0_rings rings (delay, life, growing radii) and draws them with func_8006FA70; a ring can register a type-0x10 collision shape. Called by func_8006AA58.
+// Updates the 16 D_800BAFC0_rings rings (delay, life, growing radii) and draws them with func_8006FA70; a ring can register a type-0x10 collision shape. Called by func_8006AA58.
 void Effect_UpdateRings_8006FF48(void) {
     s32 i;
     Eff *p;

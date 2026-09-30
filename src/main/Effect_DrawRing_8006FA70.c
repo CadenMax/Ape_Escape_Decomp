@@ -65,7 +65,7 @@ extern void func_8002FB50(MATRIX *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
-// // Draws a D_800BAFC0_rings ring: n textured quads of an annulus between radii r1 and r2 around (cx, cy), rotated by angle and its matrix. Called by func_8006FF48 and bns SpecterLand_Boss1_UpdateShockwave.
+// Draws a D_800BAFC0_rings ring: n textured quads of an annulus between radii r1 and r2 around (cx, cy), rotated by angle and its matrix. Called by func_8006FF48 and bns SpecterLand_Boss1_UpdateShockwave.
 void Effect_DrawRing_8006FA70(Ring *t) {
     Scr *scr = (Scr *)0x1F800000;
     s16 cx, cy;

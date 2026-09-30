@@ -23,7 +23,7 @@ typedef struct UnkF50D0 {
 extern u8 D_800B1C54_glowNext;
 extern UnkF50D0 D_800F50D0_glows[];
 
-// // Starts a glow in the next D_800F50D0_glows slot (shape, target radius or shrinking from -radius, delay), drawn by func_8006E614. Composite effect command 0x33 and many bursts.
+// Starts a glow in the next D_800F50D0_glows slot (shape, target radius or shrinking from -radius, delay), drawn by func_8006E614. Composite effect command 0x33 and many bursts.
 void Effect_SpawnGlow_8006EDD8(Unk8Bytes *pos, s32 shape, s32 radius, s32 delay) {
     UnkF50D0 *p;
     UnkF50D0 *q;

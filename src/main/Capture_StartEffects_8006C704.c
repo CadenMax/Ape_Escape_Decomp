@@ -16,7 +16,7 @@ typedef struct {
     s16 unk8;
 } Struct8006C704Arg;
 
-// // Arms the 0x1E-frame capture effect D_800BAE40_captureFx at a point 0x40 above arg. Called by Capture_Update_8007C300 as a capture starts (D_800F5234_captureTimer == 0x26) and bns FinalGet_CaptureSequence.
+// Arms the 0x1E-frame capture effect D_800BAE40_captureFx at a point 0x40 above arg. Called by Capture_Update_8007C300 as a capture starts (D_800F5234_captureTimer == 0x26) and bns FinalGet_CaptureSequence.
 void Capture_StartEffects_8006C704(Struct8006C704Arg *pos) {
     D_800BAE44_captureFxPos.unk0 = pos->unk0;
     D_800BAE44_captureFxPos.unk2 = pos->unk4 - 0x40;

@@ -20,7 +20,7 @@ extern void Model_PoseBones_800157A0(Type56Satellite *, s32);
 extern void Model_ProjectVerts_80016A80(Type56Satellite *);
 extern void Zako_DrawModel_80051AC4(void *, void *, Type56Satellite *, s32);
 
-void ZakoAI_Type56_SatelliteDraw_8013DAC8(Type56Satellite *obj, s32 size, s8 *flash) {
+void ZakoAI_Type56_SatelliteDraw_8013DAC8(Type56Satellite *obj, s32 size, s8 *unk7C) {
     s32 scale[3];
     Mat32 mat;
     s32 tint;
@@ -31,15 +31,15 @@ void ZakoAI_Type56_SatelliteDraw_8013DAC8(Type56Satellite *obj, s32 size, s8 *fl
 
     Shadow_Draw_8001F624(&obj->posX, (s16)Ground_GetHeight_80043420(obj->posX, obj->posY, obj->posZ), 100, *(s32 *)0x1F8003FC);
     Matrix_FromDirXZ_80014824(&obj->dir, obj->boneMats);
-    if (*flash != 0) {
+    if (*unk7C != 0) {
         mat = T_80140850;
         phase = D_800EC410_game.frame % 5;
         if (phase >= 3) {
             phase = 5 - phase;
         }
         tint = (phase * 255) / 2;
-        t = *(u8 *)flash - 1;
-        *flash = t;
+        t = *(u8 *)unk7C - 1;
+        *unk7C = t;
         func_80030A50(0x1000 - t * 10, &mat);
         temp2 = obj->boneMats;
         func_8002FF70(temp2, &mat, temp2);

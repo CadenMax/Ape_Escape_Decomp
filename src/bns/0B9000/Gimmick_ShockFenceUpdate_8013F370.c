@@ -35,7 +35,7 @@ extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 extern void Sound_StopSE_80088144(s32, s32);
 
-// // "Shock fence" describes the code: jittered lines plus a hit shape that pushes Spike out of the box. It has not been checked in the emulator.
+// "Shock fence" describes the code: jittered lines plus a hit shape that pushes Spike out of the box. It has not been checked in the emulator.
 s32 Gimmick_ShockFenceUpdate_8013F370(Ctrl *p) {
     RoomObj *sp;
     St st;

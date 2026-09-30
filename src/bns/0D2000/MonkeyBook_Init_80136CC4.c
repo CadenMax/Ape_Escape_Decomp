@@ -36,7 +36,7 @@ extern s32 D_801391C0_spinAngle;
 extern s32 D_801391C4_spinSpeed;
 extern u8 D_80139200_levelOrder[];
 extern u8 D_80139214_selToLevel[];
-extern u8 D_80139340_levelCleared[];
+extern u8 D_80139340_levelAllCaught[]; // [level] = 1 when Save_LevelStatus >= 2 (every monkey caught; 1 = the required ones)
 extern u8 D_80139468_caughtDigits[];
 extern u8 D_80139470_totalDigits[];
 extern u8 *D_80139478_monkeyData;
@@ -79,9 +79,9 @@ s32 MonkeyBook_Init_80136CC4(void) {
     }
     D_801391BC_furthestLevel = 1;
     for (i = 1; i < 25; i++) {
-        D_80139340_levelCleared[i] = 0;
+        D_80139340_levelAllCaught[i] = 0;
         if (Save_LevelStatus_80096660(i) >= 2) {
-            D_80139340_levelCleared[i] = 1;
+            D_80139340_levelAllCaught[i] = 1;
         }
         if (Save_LevelStatus_80096660(i) > 0) {
             D_801391BC_furthestLevel = i;

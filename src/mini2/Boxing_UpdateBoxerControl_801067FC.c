@@ -254,16 +254,16 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         if (k < 0x10) {
             k = 0x10;
         }
-        o->downDamage -= k;
-        if (o->downDamage < 0) {
+        o->damageBuildup -= k;
+        if (o->damageBuildup < 0) {
             o->downTimer = 0;
-            o->downDamage = 0;
+            o->damageBuildup = 0;
             D_800BCEB4_getUpInputLock = 0x19;
         }
-    } else if (o->downDamage != 0) {
-        o->downDamage -= (o->downDamage + 0x2B) >> 5;
-        if (o->downDamage < 0) {
-            o->downDamage = 0;
+    } else if (o->damageBuildup != 0) {
+        o->damageBuildup -= (o->damageBuildup + 0x2B) >> 5;
+        if (o->damageBuildup < 0) {
+            o->damageBuildup = 0;
         }
     }
     if (o->downTimer != 0) {

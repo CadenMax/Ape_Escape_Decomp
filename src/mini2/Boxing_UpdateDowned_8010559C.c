@@ -75,7 +75,7 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             func_8011CF98(&r, &m);
             func_8011CB08(&m, &v, &o->pose[1]);
         }
-        s = o->downDamage >> 6;
+        s = o->damageBuildup >> 6;
         if (s > 0x100) {
             s = 0x100;
         }
@@ -117,14 +117,14 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             b = *(u16 *)q2;
             if (D_800BCE04_gameFlags & 0xD00) {
                 {
-                    s32 z = o->downDamage;
+                    s32 z = o->damageBuildup;
                     t = (a + b + 8) << 7;
                     if (t < z * 2) {
-                        o->downDamage = t >> 1;
+                        o->damageBuildup = t >> 1;
                     }
                 }
             }
-            k = o->downDamage * 2;
+            k = o->damageBuildup * 2;
             if (k < (a + b + 8) << 7) {
                 if (k < (b + 8) << 7) {
                     o->anim = q2;
@@ -147,7 +147,7 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
         }
     } else {
         o->anim = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[1];
-        s = o->downDamage >> 6;
+        s = o->damageBuildup >> 6;
         if (s > 0x100) {
             s = 0x100;
         }

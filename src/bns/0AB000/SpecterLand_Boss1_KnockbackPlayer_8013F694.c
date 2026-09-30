@@ -19,7 +19,7 @@ extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void SpecterLand_Boss1_RumbleStrong_8013D000(void);
 
-// // D_800AF430_zakoHandlers[0] also holds 0x8013F694; that entry belongs to Dinosaur Valley (bns.033000), not to this function.
+// D_800AF430_zakoHandlers[0] also holds 0x8013F694; that entry belongs to Dinosaur Valley (bns.033000), not to this function.
 void SpecterLand_Boss1_KnockbackPlayer_8013F694(Boss1Part *self, s32 div) {
     Vec3s v;
     s32 x;

@@ -30,7 +30,7 @@ typedef struct B1BossBody {
     s16 attack;             // 0x48 attack word (1)
     s16 collFlags;          // 0x4A collision flags (-0x3E00)
     u8 pad4C[4];
-    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
+    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape, include/collision.h), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C current frame (StepAnim)
     u16 pad5E;
@@ -44,16 +44,16 @@ typedef struct B1BossBody {
     s32 savedSpin;          // 0x80 spin of the first back-off turn, reused by the second
     u8 active;              // 0x84 1 from Init; 0 at the end of the explosion (Update returns, the camera lets go)
     u8 pad85;
-    u8 hp;                  // 0x86 5 at Init; smokes at 3 and below, BossDraw blinks it by hp
-    u8 maxHp;               // 0x87 5
+    u8 hp;                  // 0x86 5 at Init, -1 per weak-point hit in state 0xE/0x10, 0 = death (state 0x19); effect-7 puffs at 1-3, Effect_SpawnSmoke below 3; BossDraw pulses the tint at 2/1, flickers at 0
+    u8 unk87;               // 0x87 5 at Init, never read here; probably max hp
     s16 velX;               // 0x88 charge / knock-back x step (the camera shakes by it in state 0x18)
     s16 velY;               // 0x8A (normalised with velX / velZ into dir while charging)
     s16 velZ;               // 0x8C charge z step
     s16 speed;              // 0x8E back-off speed along dir (0x10, +4 per frame up to 0x40)
-    s8 recoil;              // 0x90 BossDraw: while nonzero, z -= recoil (0x20 when a bomb is thrown), then recoil += recoilStep, clamped to <= 0
-    u8 recoilStep;          // 0x91 +8 per frame (0x20 when a bomb is thrown)
-    u8 bodyHitCooldown;     // 0x92 no push-back from body hits while > 0 (0x10)
-    u8 weakHitCooldown;     // 0x93 no weak-point hits while > 0 (0x10)
+    s8 recoil;              // 0x90 one-frame z kick of 0x20 per bomb throw (BossDraw: z -= recoil, recoil += recoilStep, clamped to <= 0)
+    u8 recoilStep;          // 0x91 added to recoil, +8 per draw; with the only values used (0x20/0x20) recoil clears after one frame
+    u8 bodyHitCooldown;     // 0x92 body-hit response suppressed while this or weakHitCooldown > 0 (0x10)
+    u8 weakHitCooldown;     // 0x93 no weak-point hits while > 0 (0x10); also blocks body hits
 } B1BossBody;
 
 // The weak point: D_801422F8_weakPoint, 0x70 bytes (collision type 5), placed at
@@ -69,13 +69,13 @@ typedef struct B1BossWeakPoint {
     s16 attack;             // 0x48 0
     s16 collFlags;          // 0x4A 0x4000
     u8 pad4C[4];
-    u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by Spike)
+    u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by an attack shape, include/collision.h)
     u8 pad54[0x1C];
 } B1BossWeakPoint;
 
 // The boss controller: D_80141880_bossCtl, 0x20 bytes. Absolute aliases of its
 // fields: D_80141881_bossState (state), D_8014188C_stateTimer (stateTimer),
-// D_80141890_nearTimer (nearTimer).
+// D_80141890_farTimer (farTimer).
 typedef struct B1BossCtl {
     u8 dormant;             // 0x00 1 from Init until the room gimmick calls StartFight; the camera hook is off meanwhile
     u8 state;               // 0x01 docs/specter-land.md "States" (SetState)
@@ -85,7 +85,7 @@ typedef struct B1BossCtl {
     s16 pushZ;              // 0x08 push-back step written to Spike's moveZ
     s16 padA;
     s32 stateTimer;         // 0x0C state timer
-    s32 nearTimer;          // 0x10 frames Spike has stayed near while idle (the charge starts at 0x32)
+    s32 farTimer;           // 0x10 frames Spike has stood at z >= -0x11F7 (the far end, away from the boss) inside the arena while state is 1/0xC; the charge starts at 0x32, ranged attacks pause from 0x19
     s32 idleTimer;          // 0x14 idle frames before the next attack (0x1E, 0x5A at StartFight)
     s32 attacks;            // 0x18 attacks since the fight started or since the last charge; 0 forces a seeker launch and rules out the charge
     u8 itemDropped;         // 0x1C set once a seeker has dropped an item this attack
@@ -121,14 +121,14 @@ typedef struct B1BossSeeker {
     s16 attack;             // 0x48 1
     s16 collFlags;          // 0x4A 0x200
     u8 pad4C[4];
-    u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by Spike)
+    u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by an attack shape, include/collision.h)
     u8 pad54[8];
     u16 animFrame;          // 0x5C
     u16 pad5E;
     SVECTOR dir;            // 0x60 facing (follows vel)
     u8 pad68[8];
-    void *shape;            // 0x70 hit sphere from AddHitSphere (emitter at +0x70)
-    B1BossVec3 cur;         // 0x74 position as shorts (emitter position, lock-on target)
+    void *shape;            // 0x70 type-7 hit shape (AddHitSphere), 0 when Spike is out of range
+    B1BossVec3 cur;         // 0x74 its centre (copy of pos as shorts); seekers also register it with Target_Add
     u8 knockTimer;          // 0x7A knock-away frames left (0x20 after the first hit)
     u8 modeTimer;           // 0x7B modes 1-3 counter
     B1BossAnimRange *anims; // 0x7C written by BindModel
@@ -143,7 +143,7 @@ typedef struct B1BossSeeker {
     u8 pad91[3];
 } B1BossSeeker;
 
-// A bomb: D_801418A0_bombs[8], 0x90 bytes (model 1, BombFire from alternate hands).
+// A bomb: D_801418A0_bombs[8], 0x90 bytes (model 1, BombFire from x -/+ 0xDC, side picked by stateTimer & 8).
 typedef struct B1BossBomb {
     s32 model;              // 0x00 model header
     u8 pad04[0x20];
@@ -155,8 +155,8 @@ typedef struct B1BossBomb {
     u16 pad5E;
     SVECTOR dir;            // 0x60 facing (normalised vel)
     u8 pad68[8];
-    void *shape;            // 0x70 hit sphere from AddHitSphere (emitter at +0x70)
-    B1BossVec3 cur;         // 0x74 position as shorts (emitter position)
+    void *shape;            // 0x70 type-7 hit shape (AddHitSphere), 0 when Spike is out of range
+    B1BossVec3 cur;         // 0x74 its centre (copy of pos as shorts)
     u8 pad7A[2];
     B1BossAnimRange *anims; // 0x7C written by BindModel
     u8 pad80[4];
@@ -168,8 +168,9 @@ typedef struct B1BossBomb {
     u8 pad8E[2];
 } B1BossBomb;
 
-// The flung wreck: D_801421C0_wreck, 0xA0 bytes (model 3, WreckLaunch at the death).
-typedef struct B1BossWreck {
+// A flung part: D_801421C0_flungPart, 0xA0 bytes (model 3, FlungPartLaunch at the death from the body's
+// position - 0x100 in y). Probably a part thrown off at the death; only its motion is known.
+typedef struct B1BossFlung {
     s32 model;              // 0x00 model header
     u8 pad04[0x20];
     VECTOR pos;             // 0x24 position
@@ -184,7 +185,7 @@ typedef struct B1BossWreck {
     u8 pad79;
     s16 velY;               // 0x7A -0x5A at launch, +2 per frame
     u8 pad7C[0x24];
-} B1BossWreck;
+} B1BossFlung;
 
 // A debris triangle: D_80142368_debris[80], 0xC bytes (DebrisBurst fills all 80).
 typedef struct B1BossDebris {

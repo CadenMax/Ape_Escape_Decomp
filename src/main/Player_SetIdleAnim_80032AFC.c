@@ -32,7 +32,7 @@ extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
 
 extern void Model_Bind_80015AE0(void *, void *);
 
-// // Installs the CD-loaded idle-animation file (Player_SetMode(10) passes D_800B4E30_idleAnim->unk80): section offsets +4..+0x18 into D_800B4E30_idleAnim and D_800F4EA0_playerAnimSets[10]; NULL clears D_800B4E30_idleAnim, idleAnimQueued, idleAnimReady and idleTimer.
+// Installs the CD-loaded idle-animation file (Player_SetMode(10) passes D_800B4E30_idleAnim->unk80): section offsets +4..+0x18 into D_800B4E30_idleAnim and D_800F4EA0_playerAnimSets[10]; NULL clears D_800B4E30_idleAnim, idleAnimQueued, idleAnimReady and idleTimer.
 void Player_SetIdleAnim_80032AFC(UnkHeader *file) {
     void *temp;
 

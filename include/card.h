@@ -36,7 +36,7 @@ typedef struct CardHeader {
 // One save slot: the layout of the save record D_800E00D8_save (0x7A0 bytes).
 typedef struct CardSlot {
     s16 room;               // 0x000 room to resume in (Level_FirstRoom_8009772C); negative = empty slot
-    u16 lives;              // 0x002 low byte lives, high byte Game+0x8170 (Save_PackHeader_80095E24)
+    u16 livesPacked;        // 0x002 low byte Game.lives, high byte Game+0x8170 (Save_PackHeader_80095E24, split by Save_Load_80095F60)
     s32 gadgetsOwned;       // 0x004 Gadgets.owned
     s32 gadgetButtons;      // 0x008 Gadgets.buttons (4 bytes)
     u32 ammo;               // 0x00C held gadget << 16 | slingAmmoA << 8 | slingAmmoB

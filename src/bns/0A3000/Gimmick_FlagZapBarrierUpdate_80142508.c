@@ -28,7 +28,7 @@ extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, SVECTOR *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
-// // The barrier position is hard-coded (x -0x1400, z -0x1A00 to -0x1E00). Room 0x54's Gimmick_BarrierFlag turns it off through D_800AFB02_barrierFlag.
+// The barrier position is hard-coded (x -0x1400, z -0x1A00 to -0x1E00). Room 0x54's Gimmick_BarrierFlag turns it off through D_800AFB02_barrierFlag.
 s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *self) {
     SVECTOR p0;
     SVECTOR p1;

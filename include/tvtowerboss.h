@@ -32,7 +32,7 @@ typedef struct TVBossActor {
     s16 attack;             // 0x48 attack word (1)
     s16 collFlags;          // 0x4A collision flags (-0x7EFE)
     u8 pad4C[4];
-    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
+    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C current frame
     u16 pad5E;
@@ -57,9 +57,9 @@ typedef struct TVBossActor {
     s32 turnRate;           // 0xA8 turn angle per frame (4 .. 0x44)
     u8 padAC;
     u8 dead;                // 0xAD 1 at the end of the explosion: Update returns at once
-    u8 hitCooldown;         // 0xAE no hits while > 0 (0x18 after a real hit, 0xC after a blocked one)
+    u8 hitCooldown;         // 0xAE no hits while > 0 (0x18 after a damaging hit, 0xC after a hit that did no damage: anim not 1/3/6/8, or hitter kind 0xD/0xF)
     u8 hp;                  // 0xAF 6 at Init; Draw blinks it red at 2 and below
-    u16 jetFrames;          // 0xB0 frames of jet effect 0xC8 left (0x7530 = until cleared)
+    u16 fxC8Frames;         // 0xB0 frames left of effect 0xC8 spawned either side of the boss (0x7530 = until cleared); probably thruster exhaust
     u16 timer;              // 0xB2 state timer
     s16 velX;               // 0xB4 knock-back velocity (state 20)
     s16 velY;               // 0xB6 vertical speed (rise, dive, fall)
@@ -67,7 +67,7 @@ typedef struct TVBossActor {
     u8 hidden;              // 0xBA 1 once it blows up: Draw skips it
     u8 animPlaying;         // 0xBB 1 on SetActorAnim, 0 once the frame passes the anim's end
     s32 frameCount;         // 0xBC +1 per frame, drives the blinks and the missile timing
-    s32 unkC0;              // 0xC0 spin speed while falling (states 21-22), then the screen tint level (state 23)
+    s32 unkC0;              // 0xC0 state 22 spin speed (0x38, sign flips per bounce), then the state 23 screen tint level (0xA0 counting down)
 } TVBossActor;
 
 // The boss controller: D_80143EF8_bossCtl, 0xE bytes. Its last two bytes are
@@ -86,7 +86,7 @@ typedef struct TVBossCtl {
     u8 itemDropped;         // 0xD set once a missile or drone has dropped an item this attack (= D_80143F05; StartTakeoff clears it)
 } TVBossCtl;
 
-// The bomb: D_80144598_bomb[1], 0x84 bytes (DropBomb at the slam, UpdateBomb
+// The bomb: D_80144598_bomb[1], 0x84 bytes (DropBomb at the bottom of the dive, y -0x1258; UpdateBomb
 // bounces it and explodes it). Model 3; same object header as TVBossActor.
 typedef struct TVBossBomb {
     s32 model;              // 0x00 model header
@@ -105,7 +105,7 @@ typedef struct TVBossBomb {
     s16 velY;               // 0x7C +3 / +5 per frame (gravity)
     s16 velZ;               // 0x7E
     u8 state;               // 0x80 0 free, 1 falling, 2 bouncing, 3 fuse (explodes at timer 0x2E), 4 exploded
-    u8 timer;               // 0x81 frames in the state
+    u8 timer;               // 0x81 +1 per frame; 0 at the drop and on entering states 3 and 4 (fuse 0x2E, blast 0x29)
     u8 pad82[2];
 } TVBossBomb;
 
@@ -143,7 +143,7 @@ typedef struct TVBossMissile {
     TVBossShape *shape;     // 0x00 collision shape from AddAttackShape (its contact at +0x2C: 6 / 10 / 11 destroy the missile)
     TVBossMissilePos pos;   // 0x04 position (+ active, timer); LaunchMissile copies all 8 bytes
     TVBossVec3 vel;         // 0x0C velocity (Matrix_FromDir points the model along it)
-    u8 state;               // 0x12 0 launched (slowing down), 1 aiming at Spike, 2 homing (0xB4 frames)
+    u8 state;               // 0x12 0 launched (slowing down), 1 tracking Spike (0x12 frames, slow), 2 flying straight at the last aim (0xB4 frames; explodes on floor/contact)
     u8 pad13;
 } TVBossMissile;
 
@@ -158,7 +158,7 @@ typedef struct TVBossDrone {
     s16 attack;             // 0x48 (1)
     s16 collFlags;          // 0x4A (0x200)
     u8 pad4C[4];
-    u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by Spike)
+    u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by an attack shape)
     u8 pad54[8];
     u16 animFrame;          // 0x5C
     u16 pad5E;
@@ -171,7 +171,7 @@ typedef struct TVBossDrone {
     u8 bouncing;            // 0x82 mode 1: set once it leaves the circle and bounces inside x +-0x600, z -0x200..0xA00
     u8 mode;                // 0x83 0 homes on Spike (the first drone), 1 circles then bounces
     u8 state;               // 0x84 0 free, 1 launched, 2 flying, 3 bursting, 4 knocked away
-    u8 timer;               // 0x85 frames alive
+    u8 timer;               // 0x85 frames since launch (compared with limit), then frames into the burst (state 3 ends at 8)
     u8 limit;               // 0x86 bursts after this many frames (0xFF, 0xF0)
     u8 delay;               // 0x87 frames before it appears (i * 30)
     SVECTOR vel;            // 0x88 velocity; .pad (0x8E) is the knock-away countdown (0x14)

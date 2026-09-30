@@ -34,7 +34,7 @@ extern s32 Ground_CurvedRampHeight_8004F9A4(StructA *, Pl *, StructC *, XZ *);
 extern void Ground_CurvedRampCentre_8004FE68(StructA *, XZ *);
 extern s32 func_800303E0(s32);
 
-// // Cylinder sub-shapes 0x46-0x49 (curved ramps): height from Ground_CurvedRampHeight_8004F9A4 around the corner Ground_CurvedRampCentre_8004FE68 gives; pushes off the curved band (radius sizeX ± unk24) or reports its top in out->unkC.
+// Cylinder sub-shapes 0x46-0x49 (curved ramps): height from Ground_CurvedRampHeight_8004F9A4 around the corner Ground_CurvedRampCentre_8004FE68 gives; pushes off the curved band (radius sizeX ± unk24) or reports its top in out->unkC.
 s32 Collision_ShapeCurvedRamp_80076B28(StructA *ramp, StructC *query, StructC *out) {
     XZ centre;
     XZ q;

@@ -18,10 +18,10 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->unk66 = 0;
     o->unk22 = 0;
     o->unk68 = 0;
-    o->skiAngle0 = 0;
-    o->skiAngleTarget0 = 0;
-    o->skiAngle1 = 0;
-    o->skiAngleTarget1 = 0;
+    o->angle0 = 0;
+    o->angleTarget0 = 0;
+    o->angle1 = 0;
+    o->angleTarget1 = 0;
     o->unk2C = 0;
     o->unk6A = 0;
     o->unk6C = 0;
@@ -43,8 +43,8 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->lap = 0;
     o->unk54 = 0;
     o->unk52 = 0;
-    o->finishTime[1] = 0;
-    o->finishTime[0] = 0;
+    o->raceTime[1] = 0;
+    o->raceTime[0] = 0;
     o->unk5A = 0;
     o->node = 0;
     o->unk60 = 0;

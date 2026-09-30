@@ -13,7 +13,7 @@ typedef struct UnkE78C0 {
 extern ZakoCtl D_800E7890_zakoCtl;
 extern UnkE78C0 D_800E78C0_zakoAttachPoints[];
 
-// // Takes the next of 10 D_800E78C0_zakoAttachPoints attach-point records (count zakoCtl+0x23): position = the zako's, +8/+A = bone/vertex (for Zako_GetBonePoint); BNS store it in attach0/attach1
+// Takes the next of 10 D_800E78C0_zakoAttachPoints attach-point records (count zakoCtl+0x23): position = the zako's, +8/+A = bone/vertex (for Zako_GetBonePoint); BNS store it in attach0/attach1
 UnkE78C0 *Zako_AllocAttachPoint_80057160(Zako *z, s16 bone, s16 vertex) {
     UnkE78C0 *p;
 

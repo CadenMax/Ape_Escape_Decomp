@@ -11,5 +11,5 @@ void SpecterLand_BossToIdle_8013EE74(void) {
     SpecterLand_BossSetState_8013EF00(1);
     SpecterLand_BossSetAnim_8013EF0C(&D_80142260_bossBody, 0);
     D_80141880_bossCtl.idleTimer = 0x1E;
-    D_80141880_bossCtl.nearTimer = 0;
+    D_80141880_bossCtl.farTimer = 0;
 }

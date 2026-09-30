@@ -11,7 +11,7 @@ s16 Ski_CompareRacers_80101F3C(SkiRacer *a, SkiRacer *b) {
     fb = b->flags;
     if ((fa | fb) & 0x4000) {
         if ((fa & fb) & 0x4000) {
-            return Ski_CompareTime_8011ED9C((u8 *)b->finishTime, (u8 *)a->finishTime);
+            return Ski_CompareTime_8011ED9C((u8 *)b->raceTime, (u8 *)a->raceTime);
         }
         if (fa & 0x4000) {
             return 1;

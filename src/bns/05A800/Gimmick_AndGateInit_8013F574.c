@@ -18,7 +18,7 @@ typedef struct Entity {
 
 extern Game D_800EC410_game;
 
-// // Unreferenced: no handler table in this module or in main points here.
+// Unreferenced: no handler table in this module or in main points here.
 s32 Gimmick_AndGateInit_8013F574(Entity *g) {
     Entity *e = g;
     SpawnEntry *p;

@@ -21,7 +21,7 @@ extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 extern void Camera_StartZoomBlur_8004CEC8(s32);
 extern void func_8004AF98(s32);
 
-// // The intro orbit writes Spike's posX into the target z (sp->tz), which looks like a bug in the original code.
+// The intro orbit writes Spike's posX into the target z (sp->tz), which looks like a bug in the original code.
 s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
     Scratch *sp = (Scratch *)0x1F800000;
     FinalGetBoss *obj = &D_80142338_boss;

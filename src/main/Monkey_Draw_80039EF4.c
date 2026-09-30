@@ -14,7 +14,7 @@ extern MonkeyAttackSlot D_800AEC94_monkeyAttackSlots[];
 extern u8 D_800AECD8_variantAttachModel[];
 extern Snd D_800F46F0_monkeyAttachModels[];
 extern Snd D_800F4770;
-extern Snd D_800EC240_propellerSpinModel;
+extern Snd D_800EC240_propellerFlyModel; // gadgetModels[18], the model Propeller_Update draws in player states 0x83-0x84; here for action 0x1A in room 0x24
 extern Snd D_800EC180_propellerModel;
 
 extern s32 Monkey_IsSwimming_80033C20(void);
@@ -80,7 +80,7 @@ void Monkey_Draw_80039EF4(void) {
         }
         if (D_800EC410_game.room == 0x24) {
             if (D_800B4DC8_curMonkey->action == 0x1A) {
-                snd = &D_800EC240_propellerSpinModel;
+                snd = &D_800EC240_propellerFlyModel;
                 if (D_800B4DC8_curMonkey->loopSnd1 == -1) {
                     D_800B4DC8_curMonkey->loopSnd1 = Sound_StartLoop_8008839C(1, 0x602D, D_800B4DC8_curMonkey->id);
                 }

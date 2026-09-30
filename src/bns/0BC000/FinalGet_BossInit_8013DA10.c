@@ -42,7 +42,7 @@ void FinalGet_BossInit_8013DA10(void) {
         p->hp = 4;
         p->idleMode = 2;
         p->idleTimer = 0x5A;
-        p->alive = 1;
+        p->undefeated = 1;
         p->dir.vx = 0;
         p->dir.vy = 0;
         p->dir.vz = 0x1000;
@@ -61,6 +61,6 @@ void FinalGet_BossInit_8013DA10(void) {
     FinalGet_ChargeLinesClear_8013EE9C();
     D_80142320_bossCtl.inactive = 1;
     D_80142320_bossCtl.capture = 0;
-    D_80142320_bossCtl.drawCaught = 1;
+    D_80142320_bossCtl.drawDefeated = 1;
     D_80142320_bossCtl.introTimer = 100;
 }

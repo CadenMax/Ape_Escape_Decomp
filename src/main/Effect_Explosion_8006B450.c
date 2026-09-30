@@ -15,7 +15,7 @@ extern void Effect_SpawnGlow_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Camera_Shake_80048A20(s32 arg0);
 
-// // Explosion at (x, y, z): effect 0x10D, ring func_8006EDD8 (radius 0x320), two emitters, 16 x effect 0x17, 16 scattered effect 7, Camera_Shake(1). Player_SetMode when a ridden object's hp hits 0, and tank/boss updates.
+// Explosion at (x, y, z): effect 0x10D, ring func_8006EDD8 (radius 0x320), two emitters, 16 x effect 0x17, 16 scattered effect 7, Camera_Shake(1). Player_SetMode when a ridden object's hp hits 0, and tank/boss updates.
 void Effect_Explosion_8006B450(s16 x, s16 y, s16 z) {
     Vec8 pos;
     s32 i;

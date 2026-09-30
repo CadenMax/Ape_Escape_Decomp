@@ -31,7 +31,7 @@ typedef struct ZakoType28Shot {
     s16 x;                  // 0x00 position
     s16 y;                  // 0x02
     s16 z;                  // 0x04
-    s16 vx;                 // 0x06 velocity (FireShot: the heading's sin / 48, vy -0x28); UpdateShots adds 4 to vy per frame
+    s16 vx;                 // 0x06 velocity (FireShot: rcos(heading)/48, vz rsin(heading)/48, vy -0x28); UpdateShots adds 4 to vy per frame
     s16 vy;                 // 0x08
     s16 vz;                 // 0x0A
     s16 timer;              // 0x0C frames alive; 0 = free
@@ -47,7 +47,7 @@ typedef struct ZakoType26Shot {
     s16 x;                  // 0x00 position
     s16 y;                  // 0x02
     s16 z;                  // 0x04
-    s16 vx;                 // 0x06 velocity (SpawnShot: the heading's sin / 48, vy -0x28); UpdateShots adds 4 to vy per frame
+    s16 vx;                 // 0x06 velocity (SpawnShot: rcos(heading)/48, vz rsin(heading)/48, vy -0x28); UpdateShots adds 4 to vy per frame
     s16 vy;                 // 0x08
     s16 vz;                 // 0x0A
     s16 timer;              // 0x0C frames alive; 0 = free
@@ -106,9 +106,9 @@ typedef struct ZakoType57Debris {
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x2C];
-    s16 animFrame;          // 0x5C InitDebris sets 0
+    s16 unk5C;              // 0x5C cleared at init (Zako's animFrame offset); no reader
     u8 pad5E[2];
-    SVECTOR dir;            // 0x60 InitDebris sets (0, 0, 0x1000, 3)
+    SVECTOR unk60;          // 0x60 InitDebris sets (0, 0, 0x1000, 3) (Zako's dir offset); no reader
     u8 pad68[8];
     s16 velX;               // 0x70 velocity; UpdateDebris adds 7 to velY per frame
     s16 velY;               // 0x72
@@ -142,7 +142,8 @@ typedef struct ZakoType07Collider {
     s16 attack;             // 0x24 0
     s16 collFlags;          // 0x26 0x8103: solid, push knockback, table index 3
     u8 pad28[4];
-    u32 contact;            // 0x2C bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
+    u32 contact;            // 0x2C bits 28-31 kind of contact (0xB = hit by an attack shape), bits 12-27 the attack word,
+                            //      low 12 bits the other node's index
     u8 pad30[8];
 } ZakoType07Collider;
 

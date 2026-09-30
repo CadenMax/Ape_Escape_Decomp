@@ -95,7 +95,7 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
         } else if (D_80142320_bossCtl.captureFrames == 0xFFD5) {
             D_800E6A7E_zako0Status = 1;
         } else if (D_80142320_bossCtl.captureFrames == 0xFFDF) {
-            D_80142320_bossCtl.drawCaught = 0;
+            D_80142320_bossCtl.drawDefeated = 0;
         }
     }
 }

@@ -196,7 +196,7 @@ typedef struct CutsceneReq {
     u8 loading;             // 0x01 the module read is queued
     u8 loaded;              // 0x02 the read's done flag (Cd_Queue_80012360's last argument)
     u8 scene;               // 0x03 scene id for Cutscene_PlayInGame_801372A8 (alias D_800F5B63)
-    s16 bars;               // 0x04 letterbox bar height, 0..0xF0 in steps of 0x10 (Cutscene_DrawBars_8009BAA8)
+    s16 barShade;           // 0x04 subtractive shade of the fixed 0x1E-pixel letterbox bars, 0..0xF0 in steps of 0x10 (Cutscene_DrawBars_8009BAA8 colour)
     u8 pad06[2];
     void *objects;          // 0x08 room-file chunk 48 (Cutscene_SetRoomData_8009B8A8): the scene's object table; 0 = "Demo Error"
     s32 text;               // 0x0C room-file chunk 49 (Cutscene_SetRoomData49_8009B8C4): text for Cutscene_LoadText_8013A910

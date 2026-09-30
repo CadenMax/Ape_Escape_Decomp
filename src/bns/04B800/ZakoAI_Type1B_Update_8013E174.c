@@ -13,7 +13,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type1B_Shoot_8013DF80(Zako *);
 
-// // The type-7 walker's rider, spawned by ZakoAI_Type07_Init with the host's slot in unkCA; removed when the host's back target is gone (host unk5E == 1).
+// The type-7 walker's rider, spawned by ZakoAI_Type07_Init with the host's slot in unkCA; removed when the host's back target is gone (host unk5E == 1).
 void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 arg1, s32 arg2) {
     Zako *host;
     s32 state;

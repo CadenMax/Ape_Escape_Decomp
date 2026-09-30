@@ -31,7 +31,7 @@ typedef struct Boss1Part {
     s16 attack;             // 0x48 attack word (0)
     s16 collFlags;          // 0x4A collision flags (-0x4000)
     u8 pad4C[4];
-    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
+    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack; Update ignores hit kinds 0xD/0xF and RC Car type 2), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C
     u16 pad5E;
@@ -47,7 +47,7 @@ typedef struct Boss1Part {
 // D_801408EC_zapPoint (zapPoint).
 typedef struct Boss1Ctl {
     s32 frame;              // 0x00 +1 per frame (HUD dot scroll and blinks)
-    s32 lockOnWait;         // 0x04 no new lock-on while > 0: 0xF after one, 0x1E at Activate, 0x3C after the shockwave; the HUD sprite blinks meanwhile
+    s32 lockOnWait;         // 0x04 no new lock-on while > 0: 0xF after one, 0x1E at Activate, 0x3C when the shockwave ring appears; the HUD sprite blinks meanwhile
     u8 unk8;                // 0x08 1 at Init
     u8 pad09[3];
     s32 hitTimer;           // 0x0C 0x20 after a hit, no hits count meanwhile; tints the HUD gradient
@@ -66,7 +66,7 @@ typedef struct Boss1Ctl {
     s16 eyeOfs;             // 0x38 camera eye y + 0x3690 (CameraHook)
     u8 dormant;             // 0x3A 1 from Init until Activate, and again at hp 0 (UpdateDormant)
     u8 hp;                  // 0x3B hits left (6)
-    u8 lockOnCount;         // 0x3C missiles fired since the last shockwave (the shockwave comes after 0x11-0x18)
+    u8 lockOnCount;         // 0x3C lock-ons completed since the last shockwave; the shockwave starts when it exceeds 0x11 + rand(0..7)
     u8 pad3D[3];
 } Boss1Ctl;
 
@@ -115,8 +115,8 @@ typedef struct Boss1Missile {
 typedef struct Boss1Zap {
     SVECTOR from;           // 0x00 start point
     SVECTOR *to;            // 0x08 end point (D_801408EC_zapPoint)
-    SVECTOR drift;          // 0x0C random drift (0 when SpawnZap's third argument is 0)
-    SVECTOR drift2;         // 0x14 copy of drift
+    SVECTOR unkC;           // 0x0C random offset (+-0x10, +-7, +-0x10) or 0 when SpawnZap arg2 == 0; never read here
+    SVECTOR unk14;          // 0x14 copy of unkC; never read here
     u8 count;               // 0x1C strip points left: 8 at spawn, -1 per frame
     u8 unk1D;               // 0x1D 1 at spawn
     u16 seed;               // 0x1E jitter seed

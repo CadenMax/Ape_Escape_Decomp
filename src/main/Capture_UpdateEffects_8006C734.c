@@ -29,7 +29,7 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Effect_SpawnGlow_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void Sound_PlaySE_800878D0(s32 arg0);
 
-// // Runs the capture effect armed by func_8006C704: rings, effects 0x112/0x108, a glow and SE 0x36/0x37 at 30, SE 0x38 at 18, SE 0x39 at 14, rings at 5, and a 20 x effect 0x29 burst with SE 0x3A-0x3C at 1.
+// Runs the capture effect armed by func_8006C704: rings, effects 0x112/0x108, a glow and SE 0x36/0x37 at 30, SE 0x38 at 18, SE 0x39 at 14, rings at 5, and a 20 x effect 0x29 burst with SE 0x3A-0x3C at 1.
 void Capture_UpdateEffects_8006C734(void) {
     Vec8 pos;
     Vec8 v;

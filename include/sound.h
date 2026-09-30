@@ -223,7 +223,7 @@ typedef struct SndChannel {
     u8 pad05[4];
     u8 modulation;          // 0x09 controller 1 (Snd_CtlModulation_8009ED28); SndVoice.vibDepth, 0 = no vibrato
     u8 bend;                // 0x0A pitch bend, 0x40 = centre (0xE0, Snd_EvPitchBend_800A0130); reset by a program change
-    u8 damper;              // 0x0B controller 64 (Snd_CtlDamper_8009F988); 0x7F holds notes; reset to 0x40 by a program change
+    u8 damper;              // 0x0B controller 64 (Snd_CtlDamper_8009F988): 0 releases the sustained notes; a note on sets damperHeld only when 0x7F; reset to 0x40 by a program change
     u8 vibRate;             // 0x0C controller 2 (Snd_CtlVibratoRate_8009EF08); SndVoice.vibRate
     u8 pad0D;
     u8 outVol;              // 0x0E volume x master volume (data +0) >> 7; SndVoice.volChan

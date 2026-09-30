@@ -16,8 +16,8 @@ extern void func_8013F0C0(void);
 extern void func_800A3820(void *arg0, s32 arg1, s32 arg2);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Script callback D_800B035C_playerScriptCallbacks[3] (also Player_Update): every other frame, effect 4 behind Spike's feet (pos - move * 2, y - 0x20); in room 2 calls func_8013F0C0 instead.
-void Player_SpawnFootFx_8006B76C(void) {
+// Script callback D_800B035C_playerScriptCallbacks[3] (also Player_Update): every other frame, effect 4 (the generic puff BNS modules also use for shot trails and debris) behind the body centre (pos - move * 2, y - 0x20), probably footstep dust; in room 2 calls func_8013F0C0 instead.
+void Player_SpawnPuff_8006B76C(void) {
     Vec4s effectPos;
     Vec4s pos;
 

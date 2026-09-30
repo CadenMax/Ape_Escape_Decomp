@@ -11,7 +11,7 @@ void FinalGet_BossPhase2Init_80140E70(void) {
     FinalGet_BindModel_8013D000(1, &D_80142338_boss, &D_80142338_boss.anims);
     D_80142338_boss.posY = -0xA00;
     D_80142338_boss.hp = 5;
-    D_80142338_boss.alive = 1;
+    D_80142338_boss.undefeated = 1;
     D_80142338_boss.shield = 0xF;
     D_80142338_boss.timer = 0x78;
     D_80142338_boss.targetX = -0x100;

@@ -49,7 +49,7 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type09_SelectModel_8013D904(Zako *);
 extern void Effect_SpawnFrom_8006974C(s32, Vec3s *, void *, s32);
 
-// // A brawler. It sleeps until Spike comes close, then chases and punches him. A hit from Spike throws it back, and it slides and spins until it hits a ledge or its area edge and crashes (shockwave, camera shake). States 12, 13 and 17 (a 120-frame down time that resets life to 3) are never entered from this module. In the punch state, a kind-6 contact on frames 25 and 38 (outside player states 0x1D0-0x210) spawns chunks and effect 0x112 at D_800B4E48_playerBodyPoint.
+// A brawler. It sleeps until Spike comes close, then chases and punches him. A hit from Spike throws it back, and it slides and spins until it hits a ledge or its area edge and crashes (shockwave, camera shake). States 12, 13 and 17 (a 120-frame down time that resets life to 3) are never entered from this module. In the punch state, a kind-6 contact on frames 25 and 38 (outside player states 0x1D0-0x210) spawns chunks and effect 0x112 at D_800B4E48_playerBodyPoint.
 void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
     Vec3s v;
     s32 frame;

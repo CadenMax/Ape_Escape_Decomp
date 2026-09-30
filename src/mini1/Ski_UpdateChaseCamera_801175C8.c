@@ -81,7 +81,7 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     py = p->y << 2;
     pz = p->z;
     if (flag) {
-        ang = p->heading - ((p->skiAngle0 + p->skiAngle1) << 6);
+        ang = p->heading - ((p->angle0 + p->angle1) << 6);
         cur = D_800BCF10_camHeading[id];
         d = ang - cur;
         m = d & 0x3FFFF;

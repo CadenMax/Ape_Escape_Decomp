@@ -78,7 +78,7 @@ static inline void turn(SkiRacer *obj) {
     s32 a;
 
     cur = D_800BCF10_camHeading;
-    tgt = obj->heading - ((obj->skiAngle0 + obj->skiAngle1) << 6);
+    tgt = obj->heading - ((obj->angle0 + obj->angle1) << 6);
     d = tgt - cur;
     a = d & 0x3FFFF;
     if (a & 0x20000) {

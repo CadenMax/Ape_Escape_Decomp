@@ -8,7 +8,7 @@ typedef struct Unk80143D80 {
     /* 0x08 */ u16 unk8;
 } Unk80143D80;
 
-// // Room 0x55's last table entry lies at 0x80144574, the last words of the module file.
+// Room 0x55's last table entry lies at 0x80144574, the last words of the module file.
 s32 Gimmick_StateFromArgInit_80143D80(Unk80143D80 *self) {
     self->unk6 = 0;
     self->unk2 = self->unk8;

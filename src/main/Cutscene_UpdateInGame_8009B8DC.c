@@ -55,28 +55,28 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
                 Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
                 Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, (s32) &D_800F5B60_cutsceneReq.loaded);
                 D_800F5B60_cutsceneReq.loading = state;
-                D_800F5B60_cutsceneReq.bars = 0;
+                D_800F5B60_cutsceneReq.barShade = 0;
             }
         } else {
-            h = D_800F5B60_cutsceneReq.bars;
+            h = D_800F5B60_cutsceneReq.barShade;
             if (h < 0xF0) {
                 h += 0x10;
-                D_800F5B60_cutsceneReq.bars = h;
+                D_800F5B60_cutsceneReq.barShade = h;
             }
-            Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, D_800F5B60_cutsceneReq.bars);
+            Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, D_800F5B60_cutsceneReq.barShade);
             if (D_800F5B60_cutsceneReq.loaded != 0) {
                 func_801372A8(D_800F5B60_cutsceneReq.scene);
                 D_800F5B60_cutsceneReq.state = 2;
-                D_800F5B60_cutsceneReq.bars = 0xF0;
+                D_800F5B60_cutsceneReq.barShade = 0xF0;
                 Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, 0xF0);
             }
         }
         break;
     case 2:
-        h2 = D_800F5B60_cutsceneReq.bars;
+        h2 = D_800F5B60_cutsceneReq.barShade;
         if (h2 > 0) {
             h2 -= 0x10;
-            D_800F5B60_cutsceneReq.bars = h2;
+            D_800F5B60_cutsceneReq.barShade = h2;
             Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, h2);
         } else {
             *(s32 *) &D_800F5B60_cutsceneReq = 0;

@@ -37,12 +37,12 @@ typedef struct GalaxyBody {
     s32 posZ;               // 0x2C depth: 0xA40 for enemies, 0x3D8 for a respawned ship
     s32 moveX;              // 0x30 enemy velocity, clamped to +-0x10 by types 1-3
     s32 moveY;              // 0x34
-    s32 moveZ;              // 0x38
+    s32 unk38;              // 0x38 probably moveZ (the player.h layout); never read or written in this module
     u8 pad3C[8];
     s16 radius;             // 0x44 hit radius: GalaxyMonkey_CheckEnemyHits_8013A308; types 1-3 set it from their scale
     s16 pad46;
     s16 hits;               // 0x48 hit points (D_8013F188 per type); type 1 grows as it drops
-    u8 hit;                 // 0x4A set by a player shot; the next frame draws the white flash
+    u8 hit;                 // 0x4A set by a player shot (CheckEnemyHits); the white flash (DrawModelFlash) is drawn that same frame unless flashed
     u8 flashed;             // 0x4B the flash was drawn last frame
     u16 timer;              // 0x4C ship: invulnerable frames, the ship blinks while it runs
     u16 target;             // 0x4E enemy: index into D_8013FC18_enemyTargets.target
@@ -68,7 +68,7 @@ typedef struct GalaxyPlayer {
     PadRecv *recv;          // 0x00 libpad receive buffer (&D_800E5390_padBufs[i], GalaxyMonkey_ReadPads_801360F0)
     u8 actAlign[6];         // 0x04 DualShock actuator alignment (func_8002B88C), 0xFF = unused
     u8 motor[2];            // 0x0A actuator values: small / large motor (GalaxyMonkey_Vibrate_8013E8AC)
-    u8 padFlags;            // 0x0C bit 0 actuators set up, bit 1 alignment accepted (GalaxyMonkey_SetupPadActuators_8013628C)
+    u8 padFlags;            // 0x0C bit 0 main mode switched to id 7 (func_8002B8C4, probably PadSetMainMode), bit 1 actuator alignment accepted (func_8002B88C); GalaxyMonkey_SetupPadActuators_8013628C, PollPadState tests != 3
     u8 state;               // 0x0D 0 out, 1 respawn, 2 fly-in, 3+ playing; joined when non-zero
     u8 flyIn;               // 0x0E fly-in phase (GalaxyMonkey_ShipFlyIn_8013B000): 0 slide to x 0, 1 turn and move to depth 0xA40
     u8 pad0F;
@@ -127,7 +127,7 @@ typedef struct GalaxyShot {
     s16 x;                  // 0x0
     s16 y;                  // 0x2
     s16 z;                  // 0x4 0xA40
-    u8 owner;               // 0x6 player shots: player + 1; enemy shots: the kind
+    u8 owner;               // 0x6 player shots: player + 1; enemy shots: always 1, never read
     u8 active;              // 0x7
     union {
         s32 w;              // copied as one word from the direction
@@ -135,7 +135,7 @@ typedef struct GalaxyShot {
             s16 vx;
             s16 vy;
         } v;
-    } vel;                  // 0x8 direction, 4.12; moves by vel >> 5
+    } vel;                  // 0x8 direction, 4.12; player shots move by vel >> 5, enemy shots by vel >> 8
 } GalaxyShot;
 
 // D_8013FD30_powerUps: 5 slots, 0xC bytes each (D_8013FD6C_edgeWarnings follows).
@@ -143,14 +143,14 @@ typedef struct GalaxyPowerUp {
     s16 x;                  // 0x0
     s16 y;                  // 0x2
     s16 z;                  // 0x4
-    s16 kind;               // 0x6 0 = free; only kind 1 is spawned (every 8th kill); collecting it raises the ship power
+    s16 kind;               // 0x6 0 = free; only kind 1 exists (kill drop, how-to demo); collecting it raises the ship power (+500 at max)
     s16 vx;                 // 0x8
     s16 vy;                 // 0xA
 } GalaxyPowerUp;
 
 // A score popup: D_8013FCC0_text.popups (alias D_8013FCD8_scorePopups), 6 of them.
 typedef struct GalaxyPopup {
-    u8 *text;               // 0x0 D_8013F19C_enemyAwards[].str
+    u8 *text;               // 0x0 D_8013F19C_enemyAwards[].str, or "500" (D_8013EF2C_str500) for a power-up at max power
     s16 x;                  // 0x4
     s16 y;                  // 0x6
     s16 timer;              // 0x8 0x3C at spawn
@@ -177,7 +177,7 @@ typedef struct GalaxyTargets {
     s32 *target[2];         // 0x00 &posX of a joined ship, else &centre (GalaxyMonkey_SetEnemyTargets_8013A70C)
     s32 centre[3];          // 0x08 (0, 0, 0xA40), alias D_8013FC20
     s32 unk14;
-    u32 kills;              // 0x18 enemies destroyed; every 8th drops a power-up
+    u32 kills;              // 0x18 enemies destroyed; the 1st, 9th, 17th... kill drops a power-up ((kills++ & 7) == 0)
     s32 unk1C;
 } GalaxyTargets;
 
@@ -187,7 +187,7 @@ typedef struct GalaxyStar {
     s16 y;                  // 0x2 scrolls down by vy; respawns at the top past 0x100
     s16 vy;                 // 0x4 1..4
     s16 pad6;
-    u32 color;              // 0x8 GPU tile colour word
+    u32 unk8;               // 0x8 probably a colour (0xFFFFFF at init, random | 0xFF00FF on respawn); written but never read
 } GalaxyStar;
 
 // D_8013FD80_bonusTally: the time-attack bonus count-up (GalaxyMonkey_BonusTally_8013DFC0), 0x14 bytes.
@@ -204,7 +204,7 @@ typedef struct GalaxyTally {
 typedef struct GalaxyPointer {
     s16 x;                  // 0x0 screen position, stepped 8 per frame toward the target
     s16 y;                  // 0x2
-    s32 state;              // 0x4 0 hidden, 1 left stick, 2 right stick, 3 the power-up; the labels draw while non-zero
+    s32 state;              // 0x4 0 hidden, 1 left stick, 2 right stick, 3 the power-up; the pointer ring draws while non-zero, the POWER UP label when 3
     union {
         s32 w;
         struct {

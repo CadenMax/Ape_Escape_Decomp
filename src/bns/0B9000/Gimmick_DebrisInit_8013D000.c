@@ -7,7 +7,7 @@ typedef struct Unk8013FAD0 {
 
 extern Unk8013FAD0 D_8013FAD0_debris[16];
 
-// // The room 0x51 handler table has six entries. This pair is the sixth; its group word lies past the end of the file, in BSS.
+// The room 0x51 handler table has six entries. This pair is the sixth; its group word lies past the end of the file, in BSS.
 s32 Gimmick_DebrisInit_8013D000(void) {
     s32 i;
 

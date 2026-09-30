@@ -4,7 +4,7 @@
 extern WaterFx D_800BAE38_waterFx;
 extern int D_800EC398_playerColourTarget;
 
-// // Starts the hurt effect of kind n (D_800BAE38_waterFx.hurtKind = n, hurtTimer = 50 frames); kind 1 sets colourTarget D_800EC398_playerColourTarget to 0xFF0000, kinds 2/3 to 0. From Player_HandleContact (0x300 -> 1, 0x200 -> 2, 0x400 -> 3) and Player_Update's hazard surfaces 1-3.
+// Starts the hurt effect of kind n (D_800BAE38_waterFx.hurtKind = n, hurtTimer = 50 frames); kind 1 sets colourTarget D_800EC398_playerColourTarget to 0xFF0000, kinds 2/3 to 0. From Player_HandleContact (0x300 -> 1, 0x200 -> 2, 0x400 -> 3) and Player_Update's hazard surfaces 1-3.
 void Player_StartHurtEffect_8006C348(int kind) {
     WaterFx *p = &D_800BAE38_waterFx;
 

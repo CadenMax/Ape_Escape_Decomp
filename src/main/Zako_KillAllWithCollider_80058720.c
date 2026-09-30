@@ -5,7 +5,7 @@ extern void Zako_Kill_80051EB8(Zako *, s32);
 extern ZakoCtl D_800E7890_zakoCtl;
 extern Zako D_800E6A20_zako[];
 
-// // No callers: when enable != 0 kills (Zako_Kill(o, 0)) every active slot with flags.hasColl (bit 14)
+// No callers: when enable != 0 kills (Zako_Kill(o, 0)) every active slot with flags.hasColl (bit 14)
 s32 Zako_KillAllWithCollider_80058720(s32 enable) {
     s32 i;
     u32 flags;

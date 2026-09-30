@@ -25,7 +25,7 @@ typedef struct Zako {
     s16 collFlags;              // 0x4A collision flags / knockback given (shape+0x26): 0x8000 solid (pushes Spike out), 0x4000 skipped by type-8 attacks, bits 8-13 knockback kind (0x100 push, 0x200 launch, 0x400 throw), low byte its table index
     s16 collNode;               // 0x4C collision node index (Collision_Set)
     s16 unk4E;                  // 0x4E collision shape life counter (shape+0x2A: Collision_Set sets 0, or 1 for sphere types; Collision_Update frees transient shapes at 0); never touched by zako code
-    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
+    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C
     s16 status;                 // 0x5E status seen by others through Zako_GetStatusBySpawn: 1 = killed/down (some types also set 1 while reacting to a hit, e.g. type 0x54), 2 = touched by Spike this frame

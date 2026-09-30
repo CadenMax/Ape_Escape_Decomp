@@ -8,7 +8,7 @@ extern s32 func_80033A0C(void);
 extern void Monkey_SetDir8_80036BF0(s16);
 extern void Monkey_FindEdge_8003B8A0(s16, s16, s16 *);
 
-// // Starts action 9 (edge flag 4): turnSteps = 0, avoidNode = nodeHistory[1], faces one of 8 directions from the edge parameter; posY += 0xC8 when leaving 0x1A/0x35 with climbDir 2 (down).
+// Starts action 9 (edge flag 4): turnSteps = 0, avoidNode = nodeHistory[1], faces one of 8 directions from the edge parameter; posY += 0xC8 when leaving 0x1A/0x35 with climbDir 2 (down).
 void Monkey_StartEdgeMove09_8003603C(void) {
     s16 edgeDir;
 

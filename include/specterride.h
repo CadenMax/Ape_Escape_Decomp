@@ -4,12 +4,15 @@
 // Module-local types of the Specter Land ride module (bns 09C000, rooms 0x48-0x4C).
 // The ride car itself is in include/ridecar.h. Evidence: docs/specter-land.md.
 
-// A looping sound effect the ride keeps: D_801434C0_rollSEA (SE 0x50AD), D_801434C4_rollSEB
-// (SE 0x50AE) and D_801434C8_boardSE (SE 0xAC). SpecterLand_RideInit_8013FC00 sets
-// handle -1 / active 0.
+// A looping sound effect the ride keeps: D_801434C0_rideLoopSE_50AD (SE 0x50AD), D_801434C4_rideLoopSE_50AE
+// (SE 0x50AE) and D_801434C8_boardSE (SE 0xAC). The two 0x50AD/0x50AE loops start when the player
+// boards, run for the whole ride and stop at obstacles and at the end (probably the car's running
+// noise). SpecterLand_RideInit_8013FC00 and Gimmick_RideTripInit_80140AC4 reset those two loops
+// (handle -1, active 0); boardSE is not reset there.
 typedef struct RideSndLoop {
     s16 handle;             // 0x00 handle from Sound_PlayLoopedTracked_80088590 (Sound_PlayLooped_800879B8 for 0xAC); -1 = none
-    s16 active;             // 0x02 1 while playing; Sound_StopLoop_800881A8 callers test it and clear it
+    s16 active;             // 0x02 1 while playing; Gimmick_RideObstacleUpdate (and SpecterLand_RideStep) test it before
+                            //      Sound_StopLoop_800881A8; SpecterLand_RideStopSounds_801402F8 stops without testing
 } RideSndLoop;
 
 // One of the 16 pieces a type-0x60 container breaks into: D_80142C40_type60Debris[16], 0x88
@@ -17,8 +20,9 @@ typedef struct RideSndLoop {
 // Zako_LoadAnims, so the start is the model header the zako slots have too, include/zako.h),
 // ZakoAI_Type60_BurstDebris_8013F418 throws them from the container and
 // ZakoAI_Type60_UpdateDebris_8013F618 (a zako frame hook) moves and draws them.
-// bns.050800's D_80141950_type40Debris has the same layout; include/zakoshots.h ZakoType57Debris
-// (bns.062800) is the same but for 0x84/0x86, whose roles are swapped (scale at 0x86 there).
+// bns.050800's D_80141950_type40Debris has the same layout (local structs, scale 0x84, floor 0x86).
+// include/zakoshots.h ZakoType57Debris (bns.062800) stores scale at 0x86 and writes posY-0x32 to
+// 0x84, but has no floor bounce, so 0x84 is never read.
 typedef struct ZakoDebris {
     u8 pad00[0x14];         // 0x00 model header (Zako_LoadModel_80052058)
     void *boneMats;         // 0x14 the matrix UpdateDebris rotates (func_80030FC0) and scales (func_80030E80); Zako's boneMats offset

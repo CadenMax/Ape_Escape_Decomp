@@ -21,7 +21,7 @@ extern s32 Collision_DiagonalDistance_80077518(s32, StructB *, StructA *, s32 *)
 
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
 
-// // Grid-cell shape 8 (D_800B21C0_gridShapeFns): thin diagonal wall; pushes out to radius + 0xC along Collision_DiagonalDistance_80077518's signed distance, per orientation (bits 0xF00).
+// Grid-cell shape 8 (D_800B21C0_gridShapeFns): thin diagonal wall; pushes out to radius + 0xC along Collision_DiagonalDistance_80077518's signed distance, per orientation (bits 0xF00).
 s32 Collision_ShapeDiagonalWall_800764E8(StructA *wall, s32 *query, s32 *out) {
     s32 *foot;
     s32 r;

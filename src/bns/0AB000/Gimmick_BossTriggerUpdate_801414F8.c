@@ -33,7 +33,7 @@ extern void SpecterLand_Boss1_Activate_8013FC74(void);
 extern void Player_SetMode_8007B3D4(s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
-// // Exit reason 31 goes to game mode 0x1A with story scene 8 (SFIN_D2). State 4 is only reached from a saved initial state: it opens a door to room 0x56 at Spike's position.
+// Exit reason 31 goes to game mode 0x1A with story scene 8 (SFIN_D2). State 4 is only reached from a saved initial state: it opens a door to room 0x56 at Spike's position.
 s32 Gimmick_BossTriggerUpdate_801414F8(Obj *self) {
     Effect *e;
     s32 i, n;

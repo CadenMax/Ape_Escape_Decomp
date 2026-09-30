@@ -275,19 +275,19 @@ void Effects_Update_80069C4C(void) {
                 p->color.b[3] &= 0xFD;
                 break;
             case 42:
-                p->clut = 0x1C;
+                p->tpage = 0x1C;
                 p->color.b[3] |= 2;
                 break;
             case 43:
-                p->clut = 0x3C;
+                p->tpage = 0x3C;
                 p->color.b[3] |= 2;
                 break;
             case 44:
-                p->clut = 0x5C;
+                p->tpage = 0x5C;
                 p->color.b[3] |= 2;
                 break;
             case 45:
-                p->clut = 0x7C;
+                p->tpage = 0x7C;
                 p->color.b[3] |= 2;
                 break;
             case 46:
@@ -297,12 +297,12 @@ void Effects_Update_80069C4C(void) {
                 p->color.b[3] |= 1;
                 break;
             case 48:
-                p->tpage = ((*pc++ + 0x1F0) << 6) | 0x2C;
+                p->clut = ((*pc++ + 0x1F0) << 6) | 0x2C;
                 break;
             case 49:
                 a49 = *pc++;
                 a49 += (u16)RAND(*pc++);
-                p->tpage = ((a49 + 0x1F0) << 6) | 0x2C;
+                p->clut = ((a49 + 0x1F0) << 6) | 0x2C;
                 break;
             case 51:
                 if (D_800EC2A0_player.groundY < p->pos.vy) {

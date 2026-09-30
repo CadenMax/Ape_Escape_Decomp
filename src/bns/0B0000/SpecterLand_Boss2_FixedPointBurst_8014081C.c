@@ -11,7 +11,7 @@ extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 
-// // Burst of 20 effect-0xCA particles (D_80143F00_fxScripts template) at the fixed point D_80143C7C_burstPoint, Camera_Shake(1), SE 0x28 and 0x80. Used at attack starts and in the arm-exposed state.
+// Burst of 20 effect-0xCA particles (D_80143F00_fxScripts template) at the fixed point D_80143C7C_burstPoint, Camera_Shake(1), SE 0x28 and 0x80. Used at attack starts and in the arm-exposed state.
 void SpecterLand_Boss2_FixedPointBurst_8014081C(void) {
     Unk8 pos;
     s32 i;

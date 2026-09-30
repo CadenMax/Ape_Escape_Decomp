@@ -28,7 +28,7 @@ extern u16 D_800AE9D0_rand1;
 
 extern void Sound_PlaySEAt_80087AF8(s32, void *);
 
-// // Carries Spike and the RC car only while returning (state 2).
+// Carries Spike and the RC car only while returning (state 2).
 s32 Gimmick_DriftPlatformUpdate_80140F24(Ctrl *p) {
     RoomObj *e;
     RoomObj *f;

@@ -9,7 +9,7 @@ typedef struct Unk800BAE60 {
 extern Unk800BAE60 D_800BAE60_smokePuffs[32];
 extern u8 D_800B1C20_smokeNext;
 
-// // Adds a smoke puff {pos, type 9, variant} to the 32-slot ring D_800BAE60_smokePuffs drawn by func_8006D608. Wrapped by func_8006D5A8 (0), func_8006D5C8 (1) and func_8006D5E8 (2).
+// Adds a smoke puff {pos, type 9, variant} to the 32-slot ring D_800BAE60_smokePuffs drawn by func_8006D608. Wrapped by func_8006D5A8 (0), func_8006D5C8 (1) and func_8006D5E8 (2).
 void Effect_AddSmoke_8006D520(Unk800BAE60 *pos, s32 variant) {
     *(D_800B1C20_smokeNext + D_800BAE60_smokePuffs) = *pos;
     (D_800B1C20_smokeNext + D_800BAE60_smokePuffs)->unk6 = 9;

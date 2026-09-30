@@ -44,8 +44,8 @@ s32 Save_Load_80095F60(void) {
     u8 *dst;
 
     D_800E00D8_save = D_800E1940_cardFile.slot[D_800E3946_cardSlot];
-    D_800EC410_game.lives = D_800E00D8_save.lives & 0xFF;
-    D_800EC410_game.unk8170 = ((s16)D_800E00D8_save.lives >> 8) & 0xFF;
+    D_800EC410_game.lives = D_800E00D8_save.livesPacked & 0xFF;
+    D_800EC410_game.unk8170 = ((s16)D_800E00D8_save.livesPacked >> 8) & 0xFF;
     D_800F51E0_gadgets.owned = D_800E00D8_save.gadgetsOwned;
     *(s32 *)D_800F51E0_gadgets.buttons = D_800E00D8_save.gadgetButtons;
     D_800F51E0_gadgets.slingAmmoA = D_800E00D8_save.ammo >> 8;

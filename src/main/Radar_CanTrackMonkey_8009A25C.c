@@ -7,7 +7,7 @@ typedef struct {
     u32 unk248;
 } Obj;
 
-// // Returns bit 18 of the monkey's flags (+0x248; Monkey_SetEdge clears it on 0x4000000 edges) when its state is 4 (active), else 0; Camera_UpdateRadar ends the radar close-up and Radar_UpdateGadget drops its target when it is 0.
+// Returns bit 18 of the monkey's flags (+0x248; Monkey_SetEdge clears it on 0x4000000 edges) when its state is 4 (active), else 0; Camera_UpdateRadar ends the radar close-up and Radar_UpdateGadget drops its target when it is 0.
 s32 Radar_CanTrackMonkey_8009A25C(Obj *m) {
     s32 ok;
 

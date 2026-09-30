@@ -42,7 +42,7 @@ extern void Effect_SpawnGlow_8006EDD8(Vec3s *, s32, s32, s32);
 extern void Effect_SpawnRings_800702E4(Vec3s *, void *, s32, s32, s32);
 extern void ZakoAI_Type6C_DamageEffects_8013EC44(Zako *);
 
-// // A flier with 20 life that waits hidden 0x2B8 below its first path point. When Spike comes within 0x800 and above it, it rises, hovers, and fires two beams from its hands. It then flies to the next path point toward Spike, or backs away from him when he is close, and brakes and fires again. When it dies it spins and blasts before it drops its items.
+// A flier with 20 life that waits hidden 0x2B8 below its first path point. When Spike comes within 0x800 and above it, it rises, hovers, and fires two beams from its hands. It then flies to the next path point toward Spike, or backs away from him when he is close, and brakes and fires again. When it dies it spins and blasts before it drops its items.
 void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
     Vec3s pos;
 

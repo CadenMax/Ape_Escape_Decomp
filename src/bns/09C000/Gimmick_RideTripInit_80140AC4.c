@@ -17,8 +17,8 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
-extern RideSndLoop D_801434C0_rollSEA;
-extern RideSndLoop D_801434C4_rollSEB;
+extern RideSndLoop D_801434C0_rideLoopSE_50AD;
+extern RideSndLoop D_801434C4_rideLoopSE_50AE;
 
 extern void func_8002FCE0(SVECTOR *, void *);
 extern s16 Sound_PlayLoopedTracked_80088590(s32, s32);
@@ -32,10 +32,10 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     self->unk6 = 0;
     if (D_800EC410_game.entrance == 0) {
-        D_801434C0_rollSEA.handle = -1;
-        D_801434C0_rollSEA.active = 0;
-        D_801434C4_rollSEB.handle = -1;
-        D_801434C4_rollSEB.active = 0;
+        D_801434C0_rideLoopSE_50AD.handle = -1;
+        D_801434C0_rideLoopSE_50AD.active = 0;
+        D_801434C4_rideLoopSE_50AE.handle = -1;
+        D_801434C4_rideLoopSE_50AE.active = 0;
         obj->flags = (obj->flags & 0xFFF0) | 1;
         self->state = 0;
         i = 0;
@@ -61,13 +61,13 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *self) {
         self->state = 2;
         obj->unk22 = self->unkC;
         D_800EC410_game.playerMode = 2;
-        if (D_801434C0_rollSEA.handle < 0) {
-            D_801434C0_rollSEA.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
-            D_801434C0_rollSEA.active = 1;
+        if (D_801434C0_rideLoopSE_50AD.handle < 0) {
+            D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
+            D_801434C0_rideLoopSE_50AD.active = 1;
         }
-        if (D_801434C4_rollSEB.handle < 0) {
-            D_801434C4_rollSEB.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
-            D_801434C4_rollSEB.active = 1;
+        if (D_801434C4_rideLoopSE_50AE.handle < 0) {
+            D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
+            D_801434C4_rideLoopSE_50AE.active = 1;
         }
     }
     return 0;

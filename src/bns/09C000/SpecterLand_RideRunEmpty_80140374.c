@@ -10,18 +10,18 @@ typedef struct Entity {
 } Entity;
 
 extern s16 Sound_PlayLoopedTracked_80088590(s32 arg0, s32 arg1);
-extern RideSndLoop D_801434C0_rollSEA;
-extern RideSndLoop D_801434C4_rollSEB;
+extern RideSndLoop D_801434C0_rideLoopSE_50AD;
+extern RideSndLoop D_801434C4_rideLoopSE_50AE;
 extern RideCar D_800E7940_rideCar;
 extern s16 D_800B4E70[2];
 
 s16 SpecterLand_RideRunEmpty_80140374(Entity *e) {
     e->unk36 = 4;
     e->unk18 = (e->unk18 & 0xFFF0) | 2;
-    D_801434C0_rollSEA.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
-    D_801434C0_rollSEA.active = 1;
-    D_801434C4_rollSEB.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
-    D_801434C4_rollSEB.active = 1;
+    D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
+    D_801434C0_rideLoopSE_50AD.active = 1;
+    D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
+    D_801434C4_rideLoopSE_50AE.active = 1;
     D_800E7940_rideCar.offX = 0;
     D_800E7940_rideCar.offY = 0;
     D_800E7940_rideCar.offZ = 0;
@@ -32,5 +32,5 @@ s16 SpecterLand_RideRunEmpty_80140374(Entity *e) {
     D_800E7940_rideCar.prevDist = 0;
     D_800B4E70[0] = 0x1000;
     D_800B4E70[1] = 0x1000;
-    return D_801434C0_rollSEA.handle;
+    return D_801434C0_rideLoopSE_50AD.handle;
 }

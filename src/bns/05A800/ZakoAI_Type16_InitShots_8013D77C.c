@@ -29,7 +29,7 @@ extern void Zako_LoadAnims_800520C8(Obj *, int);
 extern void Zako_AddFrameHook_800575A8(void *);
 extern void ZakoAI_Type16_UpdateShots_8013DAFC(void);
 
-// // The shot pool reuses the unused tail of the ZAKO array: 20-byte entries from slot D_800E78A0_zakoCount on.
+// The shot pool reuses the unused tail of the ZAKO array: 20-byte entries from slot D_800E78A0_zakoCount on.
 void ZakoAI_Type16_InitShots_8013D77C(void) {
     s32 i;
 
