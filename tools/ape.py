@@ -43,7 +43,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       says so, the ASPSX nop after a div's mflo
                                       (div_mflo_nop) and the load-delay nop placed
                                       after a label rather than before it
-                                      (load_nop_after_label), and a label on
+                                      (load_nop_after_label; the mflo/mfhi ->
+                                      mult/div padding follows the same rule
+                                      there), and a label on
                                       cc1's reorder-mode abs branch so its delay
                                       slot stays a nop as on the disc, and a
                                       noreorder fence on the one instruction
@@ -565,6 +567,39 @@ def _add_label_load_nops(out):
         i += 1
 
 
+def _add_label_hilo_nops(out):
+    """The HI/LO counterpart of _add_label_load_nops: on the same images the
+    game's assembler put the mflo/mfhi -> mult/div padding in front of the
+    mult/div, after any label in the gap, where GNU as pads before the label.
+    mini1 func_8010CD7C (`mflo; sll; $L: div`, the label a merged tail both
+    branches jump to) assembled to the same words but for one jump target a
+    word late. The missing nops go after the last label; with them in place
+    GNU as sees no hazard and adds nothing."""
+    i = 0
+    while i < len(out):
+        parts = out[i].split()
+        if parts and parts[0] in ("mflo", "mfhi"):
+            j, gap, labels = i + 1, 0, 0
+            while j < len(out) and gap < 2:
+                t = out[j].strip()
+                if not t or t.startswith("#") or t.startswith("."):
+                    j += 1
+                    continue
+                if t.endswith(":"):
+                    labels += 1
+                    j += 1
+                    continue
+                if t.split()[0] in _HILO_WRITE_OPS:
+                    break
+                gap += 1
+                j += 1
+            if (labels and gap < 2 and j < len(out)
+                    and out[j].split()[0] in _HILO_WRITE_OPS):
+                out[j:j] = ["\tnop"] * (2 - gap)
+                i = j + (2 - gap)
+        i += 1
+
+
 RE_ABS_BRANCH = re.compile(r"^\s*(bgez|bltz)\t(\$\w+),1f\s*$")
 RE_ABS_NEG = re.compile(r"^\s*subu\t(\$\w+),\$0,(\$\w+)\s*$")
 
@@ -937,6 +972,7 @@ def cmd_expand_macros(_args):
     _fence_load_use_before_branch(out)
     if image_by_key(IMAGE_KEY).get("load_nop_after_label"):
         _add_label_load_nops(out)
+        _add_label_hilo_nops(out)
     sys.stdout.write("\n".join(out) + "\n")
 
 
