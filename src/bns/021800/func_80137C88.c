@@ -43,7 +43,7 @@ extern u8 D_8013B730[];
 extern Pad D_800E53E0;
 
 extern s32 Load_Poll_800116C0(void);
-extern void func_80086248(void);
+extern void Sound_StopSEResetVolume_80086248(void);
 extern s32 Room_Kind_80010CA4(s32);
 extern void func_80138138(s32);
 extern void func_801380DC(void);
@@ -55,7 +55,7 @@ extern void func_801399DC(void *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80139FF0(s32, s32);
 extern void func_8013A144(s32, s32);
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 extern void func_80136EAC(void);
 extern void func_8013A3F4(void);
 
@@ -71,7 +71,7 @@ s32 func_80137C88(void) {
     switch (D_8013AEE0) {
     case 0:
         if (D_8013B4BC != 0 && Load_Poll_800116C0() < 0) {
-            func_80086248();
+            Sound_StopSEResetVolume_80086248();
             D_8013B4BC = 0;
         }
         D_8013B4BE += 2;
@@ -168,7 +168,7 @@ s32 func_80137C88(void) {
                 Load_StartTable_80011104(1, D_800EC410.room);
                 D_8013B4BC = 1;
                 if (D_800EC410.room != 0x13 && D_800EC410.room != 0x24) {
-                    func_800870A8(1);
+                    Sound_StopAndUnload_800870A8(1);
                 }
             }
         }

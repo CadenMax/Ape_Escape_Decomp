@@ -5,7 +5,7 @@
 extern Game D_800EC410;
 extern u8 *D_800B4E24;
 
-extern void func_8008FD10(s16, SpawnEntry *);
+extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 extern void func_80090F34(s16, s16, s16, s32);
 extern void func_80015CE8(void *arg0, s32 arg1);
 
@@ -24,7 +24,7 @@ s32 func_80090450(SpawnEntry *arg0) {
             arg0->state = 0;
         } else {
             var_s2 = arg0->unk10;
-            func_8008FD10(arg0->unkC, arg0);
+            Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
             arg0->state = 1;
             temp_s3->flags |= 0x8000;
         }
@@ -36,7 +36,7 @@ s32 func_80090450(SpawnEntry *arg0) {
             arg0->state = 0;
         } else if (temp_s0 == 1) {
             var_s2 = arg0->unk10;
-            func_8008FD10(arg0->unkC, arg0);
+            Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
             arg0->state = temp_s0;
             temp_s3->flags |= 0x8000;
         } else {

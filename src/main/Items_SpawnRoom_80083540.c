@@ -42,7 +42,7 @@ extern u8 D_800B29E0[];
 extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_800A3800(char *);
 extern s32 Save_RoomCoinTaken_800849D4(s32);
-extern void func_80083914(s32, Vec3s16 *, s32, s32);
+extern void Items_Spawn_80083914(s32, Vec3s16 *, s32, s32);
 
 // Spawns the room's pickups (the developers' "item.c") from its item file
 // D_800EC410+0x8250, whose header must read ".I" "TM". Items whose bit is set in
@@ -90,11 +90,11 @@ void Items_SpawnRoom_80083540(void) {
         if (!(bits & 1)) {
             if (rec->type == 4) {
                 if (Save_RoomCoinTaken_800849D4(D_800EC410.room) == 0) {
-                    func_80083914(4, &sp10, 0, i);
+                    Items_Spawn_80083914(4, &sp10, 0, i);
                     D_800BF398[i] = 1;
                 }
             } else {
-                func_80083914(rec->type, &sp10, 0, i);
+                Items_Spawn_80083914(rec->type, &sp10, 0, i);
                 D_800BF398[i] = 1;
             }
         }

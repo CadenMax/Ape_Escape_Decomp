@@ -17,7 +17,7 @@ typedef struct Unk8013F1C0 {
 } Unk8013F1C0;
 
 extern Game D_800EC410;
-extern s32 func_800879B8(s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
 
 s32 func_8013F1C0(Unk8013F1C0 *arg0) {
     RoomObj *ptr;
@@ -29,6 +29,6 @@ s32 func_8013F1C0(Unk8013F1C0 *arg0) {
     arg0->unkC = ptr->x;
     arg0->unkE = ptr->y;
     arg0->unk10 = ptr->z;
-    arg0->unk14 = func_800879B8(1, 0xB2);
+    arg0->unk14 = Sound_PlayLooped_800879B8(1, 0xB2);
     return 0;
 }

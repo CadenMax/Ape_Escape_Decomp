@@ -65,15 +65,15 @@ extern Player D_800EC2A0_player;
 extern void func_80098EAC(void);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern s32 func_8007CAA8(s32);
-extern s16 func_800879B8(s32, s32);
+extern s32 Gadget_CanUse_8007CAA8(s32);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8007CD6C(s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Player_SetState_80064268(s32);
-extern void func_80087C7C(s32, s32, s32, s32);
+extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern Obj *func_80072280(void);
+extern Obj *Collision_AllocShape_80072280(void);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void Collision_Set_80071EA4(s32, Obj *, Player *);
@@ -84,7 +84,7 @@ static inline Obj *spawn(s32 ang) {
     s32 cs;
     s32 m;
 
-    o = func_80072280();
+    o = Collision_AllocShape_80072280();
     if (o != 0) {
         sn = func_8002FB70(ang);
         cs = func_8002FC40(ang);
@@ -150,7 +150,7 @@ void func_800987C0(void) {
         }
         Matrix_Identity_8004639C(&sc->m);
         f->unk6 = 0;
-        if (func_8007CAA8(4)) {
+        if (Gadget_CanUse_8007CAA8(4)) {
             f->unk18 = (D_800E53E0.rightWorld.vx * sc->unk66) >> 13;
             sc->m.t[0] = f->unk18;
             f->unk1C = (D_800E53E0.rightWorld.vz * sc->unk66) >> 13;
@@ -161,7 +161,7 @@ void func_800987C0(void) {
                 f->unk4 = 1;
                 f->unk6 = 1;
                 if (f->unk20 == -1) {
-                    f->unk20 = func_800879B8(0, 0x2C);
+                    f->unk20 = Sound_PlayLooped_800879B8(0, 0x2C);
                 }
             }
             d = d + a - 8;
@@ -189,7 +189,7 @@ void func_800987C0(void) {
         break;
     case 1:
         if (D_800EC2FE_playerState == 0x8D && f->unk22 == -1) {
-            f->unk22 = func_800879B8(0, 0x2D);
+            f->unk22 = Sound_PlayLooped_800879B8(0, 0x2D);
         }
         p = &D_800EC2A0_player;
         v.vx = p->posX;
@@ -237,7 +237,7 @@ void func_800987C0(void) {
             D_800F51E0_gadgets.unk4 = 0;
         } else {
             if (D_800F51E0_gadgets.unk20 != -1) {
-                func_80087C7C(0x2C, D_800F51E0_gadgets.unk20, e * 8 + 0x200, 0x1000);
+                Sound_ScaleSEVolume_80087C7C(0x2C, D_800F51E0_gadgets.unk20, e * 8 + 0x200, 0x1000);
             }
             cs = (e << 8) / 320;
             if (cs > 0x78) {

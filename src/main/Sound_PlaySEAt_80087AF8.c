@@ -22,14 +22,14 @@ extern s16 D_800BF730_sound[];
 extern SoundEntry D_800B2DC8[];
 extern u8 D_800A630C[];
 
-extern s32 func_80087D64(Vec16_3 *, s32, Struct80087AF8 *);
-extern s32 func_80088680(s16);
-extern s32 func_800886D4(s32, s16, Struct80087AF8 *);
+extern s32 Sound_CalcPosVolume_80087D64(Vec16_3 *, s32, Struct80087AF8 *);
+extern s32 Sound_PlayedThisFrame_80088680(s16);
+extern s32 Sound_MarkPlayedThisFrame_800886D4(s32, s16, Struct80087AF8 *);
 extern s16 func_800A3298(s16, s16, s16, s16, s32, s32);
 extern void func_800A3800(u8 *, s32, s16, s16);
 
 // Positional Sound_PlaySE: plays sound `arg0` only if position `arg1` is within
-// hearing range (func_80087D64, range 0x2000), with the volume / pan that gives.
+// hearing range (Sound_CalcPosVolume_80087D64, range 0x2000), with the volume / pan that gives.
 s32 Sound_PlaySEAt_80087AF8(s32 arg0, Vec16_3 *arg1) {
     Struct80087AF8 sp18;
     s16 *tbl;
@@ -44,12 +44,12 @@ s32 Sound_PlaySEAt_80087AF8(s32 arg0, Vec16_3 *arg1) {
     if (tbl[p->unk0] < 0) {
         return -1;
     }
-    if (func_80087D64(arg1, 0x2000, &sp18) != 0) {
+    if (Sound_CalcPosVolume_80087D64(arg1, 0x2000, &sp18) != 0) {
         idx = arg0;
-        if (func_80088680(idx) != 0) {
+        if (Sound_PlayedThisFrame_80088680(idx) != 0) {
             return 0;
         }
-        if (func_800886D4(1, idx, &sp18) == 0) {
+        if (Sound_MarkPlayedThisFrame_800886D4(1, idx, &sp18) == 0) {
             return 0;
         }
         temp = func_800A3298(tbl[p->unk0], p->unk2, p->unk4, sp18.unk0, sp18.unk2, 0x1000);

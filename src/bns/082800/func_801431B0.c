@@ -10,7 +10,7 @@ extern u8 D_800E7DC0[];
 extern u16 D_800AE9D0;
 
 extern void func_8014283C(void);
-extern s16 func_80043420(s32, s32, s32);
+extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 extern void func_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void func_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
@@ -34,7 +34,7 @@ void func_801431B0(s32 arg0) {
         return;
     }
     D_800EC410.unk8298 = e->roomObjIdx;
-    tgt = func_80043420(e->posX, e->posY, e->posZ);
+    tgt = Ground_GetHeight_80043420(e->posX, e->posY, e->posZ);
     cur = e->posY;
     if (cur < tgt) {
         if ((tgt - cur) > 0x20) {

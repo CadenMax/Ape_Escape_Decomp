@@ -1,5 +1,6 @@
 #include "ctx.h"
 
+// // Pass-through to DebugText_SetPos_8008C4A0 with the caller's a0/a1; DebugMinigameMenu_Update, SoundTest_MainMenu and Title_DebugOptionMenu call it.
 void func_8008CD40(void) {
-    func_8008C4A0();
+    DebugText_SetPos_8008C4A0();
 }

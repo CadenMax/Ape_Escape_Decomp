@@ -6,8 +6,8 @@ typedef struct Unk801402B4 {
     s16 unk4;
 } Unk801402B4;
 
-extern s16 func_80043420(s16, s16, s16);
+extern s16 Ground_GetHeight_80043420(s16, s16, s16);
 
 s32 func_801402B4(Unk801402B4 *arg0) {
-    return func_80043420(arg0->unk0, arg0->unk2, arg0->unk4) < arg0->unk2;
+    return Ground_GetHeight_80043420(arg0->unk0, arg0->unk2, arg0->unk4) < arg0->unk2;
 }

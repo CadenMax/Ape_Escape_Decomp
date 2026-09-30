@@ -11,8 +11,8 @@ extern SoundEntry D_800B2DC8[];
 extern s16 D_800BF730_sound[];
 extern u8 D_800A630C[];
 
-extern s32 func_80088680(s16);
-extern s32 func_800886D4(s32, s16, s32);
+extern s32 Sound_PlayedThisFrame_80088680(s16);
+extern s32 Sound_MarkPlayedThisFrame_800886D4(s32, s16, s32);
 extern s16 func_800A3238(s32, s32, s32);
 extern void func_800A3800(void *, s32, s32, s32);
 
@@ -34,10 +34,10 @@ s32 Sound_PlaySE_800878D0(s32 id) {
         return -1;
     }
     idx = id;
-    if (func_80088680(idx) != 0) {
+    if (Sound_PlayedThisFrame_80088680(idx) != 0) {
         return 0;
     }
-    if (func_800886D4(0, idx, 0) == 0) {
+    if (Sound_MarkPlayedThisFrame_800886D4(0, idx, 0) == 0) {
         return 0;
     }
     temp = func_800A3238(tbl[p->unk0], p->unk2, p->unk4);

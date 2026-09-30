@@ -18,7 +18,7 @@ typedef struct Entity801430B0 {
 } Entity801430B0;
 
 extern Game D_800EC410;
-extern s16 func_800879B8(s32 arg0, s32 arg1);
+extern s16 Sound_PlayLooped_800879B8(s32 arg0, s32 arg1);
 
 s32 func_801430B0(Entity801430B0 *arg0) {
     RoomObj *temp;
@@ -31,7 +31,7 @@ s32 func_801430B0(Entity801430B0 *arg0) {
         arg0->unk2 = 2;
     } else {
         arg0->unk2 = 0;
-        arg0->unk16 = func_800879B8(1, 0x66);
+        arg0->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
     }
     arg0->unk6 = 0;
     return 0;

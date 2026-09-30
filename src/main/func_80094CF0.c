@@ -11,7 +11,7 @@ extern RCCar D_800F5AE0_rcCar;
 extern Game D_800EC410;
 
 extern s32 func_800909FC(RoomObj *, s32, s32, s32);
-extern void func_800476B0(s16, s16, s16);
+extern void Camera_MoveCurrent_800476B0(s16, s16, s16);
 
 s32 func_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
     SpawnEntry *e;
@@ -35,7 +35,7 @@ s32 func_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
         D_800EC2A0_player.posX += arg1;
         D_800EC2A0_player.posY += arg2;
         D_800EC2A0_player.posZ += arg3;
-        func_800476B0(arg1, arg2, arg3);
+        Camera_MoveCurrent_800476B0(arg1, arg2, arg3);
     }
 
     if (D_800F5AE0_rcCar.active != 0) {

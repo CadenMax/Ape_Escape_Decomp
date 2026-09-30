@@ -60,7 +60,7 @@ extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void func_8013A910(s32);
 extern void func_80138114(void);
 extern void func_80136ED0(s32);
-extern void func_80086320(s32);
+extern void Sound_SetCDVolume_80086320(s32);
 extern s32 func_8002431C(s32, s32, s32);
 extern s32 func_80025D84(void *);
 extern s32 func_80025C80(s32, void *);
@@ -70,7 +70,7 @@ extern void func_80137AC4(void);
 extern s32 func_8002E540(s32);
 extern void func_8005DF78(void);
 extern void func_80016F54(void);
-extern void func_8005E120(void);
+extern void Hud_Draw_8005E120(void);
 extern void func_8005AD08(void);
 extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
@@ -141,7 +141,7 @@ s32 func_801372A8(s32 arg0) {
         mode |= 0x48;
         func_80136ED0(1);
     }
-    func_80086320(-1);
+    Sound_SetCDVolume_80086320(-1);
     while (func_8002431C(0xC, 0, 0) == 0) {
     }
     func_8013644C(func_80025C80(func_80025D84(D_8013C2B4[arg0].unk10) + 5, D_8013C2B4[arg0].unk10), mode);
@@ -168,7 +168,7 @@ s32 func_801372A8(s32 arg0) {
             p += *p;
         }
         func_80016F54();
-        func_8005E120();
+        Hud_Draw_8005E120();
         if (D_800EC410.room != 0x46) {
             func_8005AD08();
         }

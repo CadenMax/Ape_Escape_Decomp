@@ -14,8 +14,8 @@ extern Game D_800EC410;
 extern SVECTOR D_800F4BF0[3];
 extern s32 D_800E7DC0;
 
-extern s32 func_80043420(s32, s32, s32);
-extern s32 func_80079858(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
+extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void func_80014824(void *, s32);
 extern s32 func_8002FB70(s32);
 extern void func_80015524(StageObj *, s32);
@@ -31,8 +31,8 @@ void func_80143F38(void) {
     HwStruct *hw;
 
     actor = D_800B4E84;
-    ground = (s16) func_80043420(actor->posX, actor->posY, actor->posZ);
-    if (((func_80079858(actor->posX, actor->posY, actor->posZ) & 0xFFFF) >> 12) == 1) {
+    ground = (s16) Ground_GetHeight_80043420(actor->posX, actor->posY, actor->posZ);
+    if (((Room_AreaAt_80079858(actor->posX, actor->posY, actor->posZ) & 0xFFFF) >> 12) == 1) {
         hw = (HwStruct *) 0x1F8003D4;
         base = (s16) hw->unk0A - hw->unk10;
         if ((actor->posY - base) < 0x21) {

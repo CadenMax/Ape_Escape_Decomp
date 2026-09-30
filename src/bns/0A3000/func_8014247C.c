@@ -4,7 +4,7 @@
 
 extern s16 D_800AFB02;
 extern Game D_800EC410;
-extern s16 func_800879B8(s32, s32);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
 
 s32 func_8014247C(SpawnEntry *arg0) {
     s32 mode;
@@ -17,7 +17,7 @@ s32 func_8014247C(SpawnEntry *arg0) {
         e->flags |= 0x8000;
     } else {
         arg0->state = 0;
-        arg0->count = func_800879B8(1, 0x66);
+        arg0->count = Sound_PlayLooped_800879B8(1, 0x66);
     }
     arg0->unk6 = 0;
     return 0;

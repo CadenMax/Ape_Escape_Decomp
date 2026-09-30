@@ -1,0 +1,57 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct UnkArgSub {
+    s8 unk0[0xA];
+    u16 unkA;
+} UnkArgSub;
+
+typedef struct UnkArg80039E70 {
+    UnkArgSub *unk0;
+    s8 unk4[0xC];
+} UnkArg80039E70;
+
+typedef struct Unk800847A8 {
+    s8 unk0[4];
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s8 unkA;
+    u8 unkB;
+} Unk800847A8;
+
+typedef struct UnkEC410Entry {
+    s8 unk0[16504];
+} UnkEC410Entry;
+
+extern s32 D_800E7980_viewMatrix[];
+extern s32 D_800E7DC0[];
+extern UnkArg80039E70 D_800F4CF0[];
+extern Game D_800EC410;
+
+extern void Matrix_Identity_8004639C(MATRIX *);
+extern void func_80014770(s32, MATRIX *);
+extern void func_8002FF70(s32 *, MATRIX *, MATRIX *);
+extern void func_800161E0(UnkArg80039E70 *, MATRIX *, s32 *);
+extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
+
+void Items_DrawModel_800846B0(s32 arg0, Unk800847A8 *arg1) {
+    MATRIX sp10;
+    UnkArg80039E70 *entry;
+    s32 *ptr;
+
+    Matrix_Identity_8004639C(&sp10);
+    sp10.t[0] = arg1->unk4;
+    sp10.t[1] = arg1->unk6;
+    sp10.t[2] = arg1->unk8;
+    func_80014770(arg1->unkB << 6, &sp10);
+    func_8002FF70(D_800E7980_viewMatrix, &sp10, &sp10);
+    entry = &D_800F4CF0[arg0];
+    if (entry->unk0->unkA != 0) {
+        ptr = (s32 *)0x1F800080;
+    } else {
+        ptr = D_800E7DC0;
+    }
+    func_800161E0(entry, &sp10, ptr);
+    Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, ptr, entry);
+}

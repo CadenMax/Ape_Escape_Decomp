@@ -21,8 +21,8 @@ typedef struct Arg0 {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern s16 func_800879B8(s32, s32);
-extern void func_80087C0C(s32, s32, s32, RoomObj *);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern void Sound_StopSE_80088144(s32, s32);
 
 s32 func_80140CB4(Arg0 *arg0) {
@@ -49,9 +49,9 @@ s32 func_80140CB4(Arg0 *arg0) {
     }
     if (val != 0) {
         if (arg0->unk16 < 0) {
-            arg0->unk16 = func_800879B8(1, 0x7F);
+            arg0->unk16 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            func_80087C0C(0x7F, arg0->unk16, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->unk16, 0x1000, obj);
         }
     } else if (arg0->unk16 >= 0) {
         Sound_StopSE_80088144(0x7F, arg0->unk16);

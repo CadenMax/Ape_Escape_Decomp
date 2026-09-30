@@ -14,7 +14,7 @@ typedef struct Unk8290 {
 } Unk8290;
 
 extern void *func_8008C0E0(s32);
-extern void func_80032728(void *, s32);
+extern void Mem_ZeroWords_80032728(void *, s32);
 extern void *D_800A8B30;
 extern Unk8290 D_800A8290_rooms[];
 extern Monkey D_800E55C0_monkeys[];
@@ -36,20 +36,20 @@ s32 func_80010B50(s32 arg0) {
     i = 0;
     p = D_800E55C0_monkeys;
     while (i < 8) {
-        func_80032728(p, 0x94);
+        Mem_ZeroWords_80032728(p, 0x94);
         i++;
         p++;
     }
-    func_80032728(&D_800EC2A0_player, 0x53);
+    Mem_ZeroWords_80032728(&D_800EC2A0_player, 0x53);
     i = 0;
     q = D_800E6A20_zako;
     while (i < 0x10) {
-        func_80032728(q, 0x39);
+        Mem_ZeroWords_80032728(q, 0x39);
         i++;
         q += 0xE4;
     }
-    func_80032728(&D_800E6990_cameraCtl, 0x1F);
-    func_80032728(D_800E6980, 4);
-    func_80032728(D_800F51E0_gadgets, 0x2A);
+    Mem_ZeroWords_80032728(&D_800E6990_cameraCtl, 0x1F);
+    Mem_ZeroWords_80032728(D_800E6980, 4);
+    Mem_ZeroWords_80032728(D_800F51E0_gadgets, 0x2A);
     return 0;
 }

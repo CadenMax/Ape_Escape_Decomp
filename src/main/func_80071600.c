@@ -8,6 +8,7 @@ typedef struct {
 
 extern StructBD10 D_800BBD10;
 
+// Room_Enter: D_800BBD10.count = 0 and D_800BBD10.unk149 = 0 (the up-to-4-entry animated-object list drawn by func_80071A58).
 void func_80071600(void) {
     D_800BBD10.unk0 = 0;
     D_800BBD10.unk149 = 0;

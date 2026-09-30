@@ -22,7 +22,7 @@ extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
 extern s32 D_80144630;
-extern s32 func_800879B8(s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern s32 func_80094B28(s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80094C4C(s32, RoomObj *, s16 *);
@@ -42,12 +42,12 @@ s32 func_8013E774(Arg *arg0) {
     if (e->state == 1) {
         arg0->unk2 = 1;
         if (D_80144630 < 0) {
-            D_80144630 = func_800879B8(0, 0xB1);
+            D_80144630 = Sound_PlayLooped_800879B8(0, 0xB1);
         }
     } else if (D_800EC2F8 == arg0->unk4 || func_80094B28(arg0->unk8) != 0) {
         arg0->unk2 = 2;
         if (D_80144630 < 0) {
-            D_80144630 = func_800879B8(0, 0xB1);
+            D_80144630 = Sound_PlayLooped_800879B8(0, 0xB1);
         }
     } else if (arg0->unk2 != 4) {
         arg0->unk2 = 3;

@@ -7,7 +7,7 @@
 extern RoomModel *D_800B4E24;
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
-extern void func_8008FD10(s16, SpawnEntry *);
+extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 
 s32 func_8013DFAC(SpawnEntry *arg0) {
     RoomObj *obj;
@@ -32,7 +32,7 @@ s32 func_8013DFAC(SpawnEntry *arg0) {
         break;
     case 1:
         if (arg0->unk6 >= arg0->unkE) {
-            func_8008FD10(arg0->unkC, arg0);
+            Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
         }
         tmp = (s16)(arg0->unk6 + 0x20);
         arg0->unk6 = tmp;

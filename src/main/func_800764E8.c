@@ -17,10 +17,11 @@ typedef struct StructB {
 
 extern StructB *D_800B2194;
 extern s32 func_800504B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_80077518(s32, StructB *, StructA *, s32 *);
+extern s32 Collision_DiagonalDistance_80077518(s32, StructB *, StructA *, s32 *);
 
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
 
+// Grid-cell shape 8 (D_800B21C0): diagonal thin wall; push from func_80077518's signed distance, per orientation (bits 0xF00).
 s32 func_800764E8(StructA *arg0, s32 *arg1, s32 *arg2) {
     s32 *scr;
     s32 r;
@@ -38,7 +39,7 @@ s32 func_800764E8(StructA *arg0, s32 *arg1, s32 *arg2) {
     dx = D_800B2194->unk0 - arg0->unk0;
     if (arg0->unk6 + r < dx || dx < -(arg0->unk6 + r) || arg0->unkA + r < dz || dz < -(arg0->unkA + r)
         || func_800504B0(D_800B2194->unk4, arg1[2], arg0->unk2, arg0->unk8) == 0
-        || (d = func_80077518(arg1[1], D_800B2194, arg0, (s32 *)0x1F800124), lim < ABS(d))) {
+        || (d = Collision_DiagonalDistance_80077518(arg1[1], D_800B2194, arg0, (s32 *)0x1F800124), lim < ABS(d))) {
         return 0;
     }
     if (d == 0) {

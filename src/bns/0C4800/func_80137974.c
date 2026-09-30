@@ -54,7 +54,7 @@ extern s32 D_8013F020;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern PadStruct D_8013FC38;
-extern s32 func_800463C4(s32, s32, s32);
+extern s32 Math_StepToward_800463C4(s32, s32, s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -153,7 +153,7 @@ void func_80137974(void) {
     if (D_8013FC38.unk1D + D_8013FC38.unk55 > 0) {
         sc++;
     } else {
-        sc = func_800463C4(sc, 0, 8);
+        sc = Math_StepToward_800463C4(sc, 0, 8);
     }
     if (sc > 0x3840) {
         sc = 0x3840;

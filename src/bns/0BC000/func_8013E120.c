@@ -34,7 +34,7 @@ extern void func_8013D89C(void);
 extern void func_8006E614(Pos *, s32, s32, s32);
 extern void func_8013D1FC(Bomb *, void *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, Pos *);
-extern void func_80070BD0(Pos *, s32, s32, s32);
+extern void Effect_SpawnZigzag_80070BD0(Pos *, s32, s32, s32);
 extern void func_8013D8C4(void);
 
 void func_8013E120(void) {
@@ -94,7 +94,7 @@ void func_8013E120(void) {
                 Sound_PlaySE_800878D0(0xB1);
             }
             if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 3) == 0) {
-                func_80070BD0(&e->p, 0, 0x101, 0x1000);
+                Effect_SpawnZigzag_80070BD0(&e->p, 0, 0x101, 0x1000);
             }
             func_8013D8C4();
             break;

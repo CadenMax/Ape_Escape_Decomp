@@ -29,8 +29,8 @@ extern s32 func_8013E8A8(s32);
 extern void func_80030200(s16 *, s16 *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_80047578(s32, s32, s32, s32);
-extern void func_80047484(s32, s32, s32, s32);
+extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
+extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 extern void func_8004CEC8(s32);
 extern void func_8004AF98(s32);
 
@@ -54,8 +54,8 @@ s32 func_8013E4B4(s32 arg0) {
         sp->x = sp->tx + ((func_8002FC40(ang) * r) >> 12);
         sp->y = sp->ty - (s16)((t << 5) + 0x1F4);
         sp->z = sp->tz + ((func_8002FB70(ang) * r) >> 12);
-        func_80047578(arg0, 2, 2, 2);
-        func_80047484(arg0, 2, 2, 2);
+        Camera_EaseAt_80047578(arg0, 2, 2, 2);
+        Camera_EaseEye_80047484(arg0, 2, 2, 2);
         if (st->unkE != 0) {
             st->unkE--;
         }
@@ -94,7 +94,7 @@ s32 func_8013E4B4(s32 arg0) {
     if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
         func_8004AF98(arg0);
     }
-    func_80047578(arg0, 8, 0x10, 8);
-    func_80047484(arg0, 8, 0x10, 8);
+    Camera_EaseAt_80047578(arg0, 8, 0x10, 8);
+    Camera_EaseEye_80047484(arg0, 8, 0x10, 8);
     return 1;
 }

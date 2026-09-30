@@ -58,9 +58,9 @@ extern void func_8013F838(SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Collision_Set_80071EA4(s32, VECTOR *, Obj *);
-extern void func_8007CDE8(SVECTOR *);
-extern void func_80072078(VECTOR *);
-extern void func_8007CE24(SVECTOR *);
+extern void Target_Add_8007CDE8(SVECTOR *);
+extern void Collision_Remove_80072078(VECTOR *);
+extern void Target_Remove_8007CE24(SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8013DB04(SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -112,7 +112,7 @@ void func_8013F8B8(void) {
             o->unk48 = 1;
             o->unk44 = 0x80;
             o->unk46 = 0x80;
-            func_8007CDE8(&o->cur);
+            Target_Add_8007CDE8(&o->cur);
         } else if (o->state == 3) {
             sc.vx = 0x1000 - o->timer * 512;
             sc.vy = o->timer * 2048 + 0x1000;
@@ -120,8 +120,8 @@ void func_8013F8B8(void) {
             o->pos.vy += 0x40;
             if (o->timer >= 8) {
                 o->state = 0;
-                func_80072078(&o->pos);
-                func_8007CE24(&o->cur);
+                Collision_Remove_80072078(&o->pos);
+                Target_Remove_8007CE24(&o->cur);
             }
         } else {
             o->pos.vx += o->vel.vx;

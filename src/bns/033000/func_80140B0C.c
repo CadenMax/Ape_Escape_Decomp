@@ -18,12 +18,12 @@ typedef struct {
 
 extern Player D_800EC2A0_player;
 
-extern void func_8004B914(Entity *, s32, SVECTOR *);
+extern void Camera_GetAimPoint_8004B914(Entity *, s32, SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern void func_800A3820(void *, s32, s32);
 extern s32 func_800303E0(s32);
-extern void func_80047578(Entity *, s32, s32, s32);
-extern void func_80047484(Entity *, s32, s32, s32);
+extern void Camera_EaseAt_80047578(Entity *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(Entity *, s32, s32, s32);
 
 void func_80140B0C(Entity *arg0) {
     SVECTOR pos;
@@ -38,7 +38,7 @@ void func_80140B0C(Entity *arg0) {
     sc[2].vx = D_800EC2A0_player.posX;
     sc[2].vy = D_800EC2A0_player.posY;
     sc[2].vz = D_800EC2A0_player.posZ;
-    func_8004B914(arg0, 2, &pos);
+    Camera_GetAimPoint_8004B914(arg0, 2, &pos);
     dir.vy = 0;
     dir.vx = pos.vx - sc[2].vx;
     dir.vz = pos.vz - sc[2].vz;
@@ -61,8 +61,8 @@ void func_80140B0C(Entity *arg0) {
     sc[0].vx = pos.vx - ((dir.vx * scale) >> 12);
     sc[0].vy = sc[2].vy - 0x35C;
     sc[0].vz = pos.vz - ((dir.vz * scale) >> 12);
-    func_80047578(arg0, 8, 8, 8);
-    func_80047484(arg0, 8, 0x10, 8);
+    Camera_EaseAt_80047578(arg0, 8, 8, 8);
+    Camera_EaseEye_80047484(arg0, 8, 0x10, 8);
     func_800A3820(&sp28, 0, 8);
     sp28.vx = arg0->unkA - pos.vx;
     sp28.vz = arg0->unkE - pos.vz;

@@ -15,6 +15,7 @@ extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Camera_Shake_80048A20(s32 arg0);
 
+// // Explosion at (x, y, z): effect 0x10D, ring func_8006EDD8(radius 0x320), two emitters, 16 x effect 0x17, 16 scattered effect 7, Camera_Shake(1). The stage-object code calls it when the ridden object runs out of hp (Player_SetMode_8007B3D4).
 void func_8006B450(s16 arg0, s16 arg1, s16 arg2) {
     Vec8 sp18;
     s32 i;

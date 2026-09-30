@@ -37,6 +37,7 @@ extern Game D_800EC410;
 extern List D_800B99B0;
 extern void func_8002B3A0(void *, Rect *, s32, s32);
 
+// // Walks the texture-animation list D_800B99B0 and adds VRAM-copy (MoveImage) packets, e.g. type 2 scrolls a rect by frame * speed. Called by Game_InGame and bns/007000.
 void func_80069258(void) {
     Rect r;
     Entry *e;

@@ -13,6 +13,7 @@ extern u8 D_800EC38E;
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SetState_80064268(s32 arg0);
 
+// // Called by Player_Update with a direction: when Spike has cookies, SE 0x2B, upward velY clamped to 0, and state 0x2F (the direction is along his facing; horizontal speed / 4) or 0x42 (against it; / 2).
 void func_80066900(Struct80066900 *arg0) {
     s32 temp;
 

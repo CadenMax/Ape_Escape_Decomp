@@ -31,7 +31,7 @@ extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void Camera_Shake_80048A20(s32);
 extern void Obj_PlaySE_80055424(void *, s32);
-extern s16 func_80043420(s32, s32, s32);
+extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 extern void func_8013DB34(Spark *, void *, s32, s32);
 extern void func_8006F430(SVECTOR *, s32, void *, s32);
 
@@ -69,7 +69,7 @@ void func_8013DCC8(void) {
             e->a.vx += e->vel[0];
             e->a.vy += e->vel[1];
             e->a.vz += e->vel[2];
-            r = func_80043420(e->a.vx, e->a.vy, e->a.vz);
+            r = Ground_GetHeight_80043420(e->a.vx, e->a.vy, e->a.vz);
             if (e->unk1E >= 16 || e->a.vy > r || (e->unk0 != 0 && (e->unk0->unk2C >> 28) == 6)) {
                 if (((e->a.vy - r) < 0 ? -(e->a.vy - r) : (e->a.vy - r)) < 0x100) {
                     e->a.vy = r - 0x20;

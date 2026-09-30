@@ -17,14 +17,14 @@ extern s32 D_8013C524;
 extern void func_8013BAF0(s32);
 extern void func_801365FC(void);
 extern void func_8013AB38(void *, s32);
-extern void func_8008C0FC(void);
+extern void Mem_Init_8008C0FC(void);
 extern void func_800A3830(s32);
 extern s32 func_80136898(s32);
 extern void func_8013998C(void *);
 extern void func_80137DA0(void);
 extern void func_80136000(void *, s16);
 extern void func_80136ED0(s32);
-extern void func_80086320(s32);
+extern void Sound_SetCDVolume_80086320(s32);
 extern s32 func_8002431C(s32, s32, s32);
 extern void func_80136F08(void);
 extern void func_80136C2C(void);
@@ -36,7 +36,7 @@ s32 func_80136684(s32 *arg0, s32 arg1) {
     func_8013BAF0(0);
     func_801365FC();
     func_8013AB38((void *)0x80193000, 0x800);
-    func_8008C0FC();
+    Mem_Init_8008C0FC();
     func_800A3830(1);
     D_8013C4F4 = &D_8013C100[arg1];
     if (func_80136898(arg1) != 0) {
@@ -56,7 +56,7 @@ s32 func_80136684(s32 *arg0, s32 arg1) {
         *arg0 |= 0x48;
         func_80136ED0(1);
     }
-    func_80086320(-1);
+    Sound_SetCDVolume_80086320(-1);
     while (func_8002431C(0xC, 0, 0) == 0) {
     }
     func_80136F08();

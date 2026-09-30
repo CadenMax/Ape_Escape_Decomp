@@ -31,6 +31,7 @@ extern void func_800A37E0(s32) __attribute__((noreturn));
 extern s16 func_8002FB70(s32);
 extern s16 func_8002FC40(s32);
 
+// Adds {type, pos, angle} to D_800BBD10.entries (max 4, else func_800A37E0(1)) and returns its index; only caller the gimmick handler func_80091140, which skips it in timed stages (Stage_IsTimed).
 s32 func_8007174C(s32 arg0, Vec4s *arg1, s32 arg2) {
     s32 count;
     UnkEntry *entry;

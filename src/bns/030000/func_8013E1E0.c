@@ -46,7 +46,7 @@ typedef struct {
 extern Game D_800EC410;
 extern u8 D_8013F7B0[1];
 extern Dst D_8013F3B0[];
-extern s16 func_80043420(s32, s32, s32);
+extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 
 s32 func_8013E1E0(void) {
     Hdr *hdr;
@@ -79,10 +79,10 @@ s32 func_8013E1E0(void) {
         t = items[i].unk6;
         D_8013F3B0[i].unk4 = t;
         D_8013F3B0[i].unkC = t;
-        r = func_80043420(items[i].unk2, items[i].unk4 + 0x200, items[i].unk6);
+        r = Ground_GetHeight_80043420(items[i].unk2, items[i].unk4 + 0x200, items[i].unk6);
         D_8013F3B0[i].unk6 = r;
         if (r < items[i].unk4) {
-            D_8013F3B0[i].unk6 = func_80043420(items[i].unk2, items[i].unk4 + 0x1000, items[i].unk6);
+            D_8013F3B0[i].unk6 = Ground_GetHeight_80043420(items[i].unk2, items[i].unk4 + 0x1000, items[i].unk6);
         }
         D_8013F3B0[i].unk18 = 1;
         D_8013F3B0[i].unk1A = items[i].unkA;

@@ -17,7 +17,7 @@ typedef struct AnimEntry {
     /* 0x02 */ u16 unk02;
 } AnimEntry;
 
-extern EntityB *func_800721D0(int);
+extern EntityB *Collision_GetShape_800721D0(int);
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, int);
@@ -27,7 +27,7 @@ void func_80140DAC(Zako *arg0) {
     EntityB *temp;
 
     if ((arg0->contact >> 28) == 0xB) {
-        temp = func_800721D0(((u16) arg0->contact) & 0xFFF);
+        temp = Collision_GetShape_800721D0(((u16) arg0->contact) & 0xFFF);
         if ((temp->unk24 & 0xFF00) == 0x800) {
             arg0->prevAnim = arg0->anim;
             arg0->anim = arg0->unkCD;

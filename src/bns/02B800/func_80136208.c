@@ -56,7 +56,7 @@ extern u8 D_80136E34[];
 extern Cam D_80137010;
 extern s32 D_800E3950;
 
-extern void func_8008C0FC(void);
+extern void Mem_Init_8008C0FC(void);
 extern void func_8005D00C(void);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -70,7 +70,7 @@ extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_8001256C(s32);
 extern void func_80136780(void);
-extern void func_80086248(void);
+extern void Sound_StopSEResetVolume_80086248(void);
 extern void func_8002FB10(s32);
 extern void func_80015D78(s32, s32, s32, s32);
 extern void func_80136000(SVECTOR *, SVECTOR *);
@@ -78,7 +78,7 @@ extern void func_80136C04(void);
 extern void func_80136C6C(void);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
-extern void func_8008C470(void);
+extern void DebugText_Reset_8008C470(void);
 extern void func_801368CC(void);
 extern void func_80136AA0(void);
 extern s32 func_80136724(void);
@@ -94,7 +94,7 @@ s32 func_80136208(void) {
     s32 dx, dy, dz;
 
     r = D_80136DF0;
-    func_8008C0FC();
+    Mem_Init_8008C0FC();
     func_8005D00C();
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
@@ -111,7 +111,7 @@ s32 func_80136208(void) {
     }
     func_8001256C(0);
     func_80136780();
-    func_80086248();
+    Sound_StopSEResetVolume_80086248();
     func_8002FB10(0x148);
     func_80015D78(0, 0, 0, 0);
     D_800EC060.unk28 = 0x1000;
@@ -134,7 +134,7 @@ s32 func_80136208(void) {
     while (1) {
         func_80013254(0);
         func_8005DF78();
-        func_8008C470();
+        DebugText_Reset_8008C470();
         p = (SprtT *)D_800EC410.prim;
         ot = D_800EC410.ot;
         p->len = 5;

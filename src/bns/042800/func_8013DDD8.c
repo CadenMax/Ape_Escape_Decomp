@@ -14,7 +14,7 @@ typedef struct Msg {
 } Msg;
 
 extern Game D_800EC410;
-extern void func_8008FD10(s16, Msg *);
+extern void Gimmick_Trigger_8008FD10(s16, Msg *);
 
 s32 func_8013DDD8(Msg *arg0) {
     RoomObj *e;
@@ -40,7 +40,7 @@ s32 func_8013DDD8(Msg *arg0) {
             v = f | 0x500;
         }
         e->kind = v;
-        func_8008FD10(arg0->unkC, arg0);
+        Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
         arg0->state = 2;
     }
     return 0;

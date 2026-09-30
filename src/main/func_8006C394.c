@@ -24,8 +24,9 @@ extern u8 D_800B4E40[];
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_8006D5E8(void *arg0);
-extern void func_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void Effect_SpawnZigzag_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
+// // Runs the hit flash started by func_8006C348: particles 0x24/3 (kind 1) and others around Spike while unk6 counts down, then restores colourTarget to 0xFFFFFF.
 void func_8006C394(void) {
     Vec3s16 sp10;
     Player *p;
@@ -71,7 +72,7 @@ void func_8006C394(void) {
         break;
     case 3:
         if ((D_800BAE38.unk6 & 3) == 0) {
-            func_80070BD0(D_800B4E40, 0, 0, 0x40);
+            Effect_SpawnZigzag_80070BD0(D_800B4E40, 0, 0, 0x40);
         }
         break;
     }

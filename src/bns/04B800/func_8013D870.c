@@ -13,7 +13,7 @@ typedef struct UnkD_80140B80 {
 
 extern UnkD_80140B80 D_80140B80;
 
-extern s32 func_800721D0(s32);
+extern s32 Collision_GetShape_800721D0(s32);
 extern s32 Zako_TakeDamage_800525C0(Zako *, s32);
 extern void func_8013D16C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -25,7 +25,7 @@ void func_8013D870(Zako *arg0) {
         UnkD_80140B80 *p = &D_80140B80;
 
         if ((p->unk2C.w >> 0x1C) == 0xB) {
-            if (Zako_TakeDamage_800525C0(arg0, func_800721D0(p->unk2C.h & 0xFFF)) != 0) {
+            if (Zako_TakeDamage_800525C0(arg0, Collision_GetShape_800721D0(p->unk2C.h & 0xFFF)) != 0) {
                 func_8013D16C(arg0);
                 Obj_PlaySE_80055424(arg0, 0x4D);
                 func_8013D81C(arg0);

@@ -45,12 +45,12 @@ extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
 extern void Title_LoadModels_80136AC0(s32);
-extern void func_80069560(void);
+extern void Effects_Init_80069560(void);
 extern void func_80032418(void);
 extern void func_80015D78(s32, s32, s32, s32);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
-extern void func_8008C470(void);
+extern void DebugText_Reset_8008C470(void);
 extern s32 Title_Fade_801374FC(void);
 extern s32 Title_Update_80136C5C(void);
 extern void Sound_FadeOutBGM_800876E4(void);
@@ -58,7 +58,7 @@ extern void Title_DrawScene_8013674C(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 extern void func_80010B50(u16);
 extern void Load_StartTable_80011104(s32, u16);
 
@@ -97,7 +97,7 @@ s32 Title_Main_80136000(void) {
         func_8002E540(2);
     }
     Title_LoadModels_80136AC0(0x80154000);
-    func_80069560();
+    Effects_Init_80069560();
     D_800EC060.unk24 = 0xF000;
     D_800EC060.unk28 = 0x600;
     D_800EC060.unk2C = 0x4000;
@@ -112,7 +112,7 @@ s32 Title_Main_80136000(void) {
     while (1) {
         func_80013254(2);
         func_8005DF78();
-        func_8008C470();
+        DebugText_Reset_8008C470();
         if (Title_Fade_801374FC() < 0) {
             break;
         }
@@ -163,7 +163,7 @@ s32 Title_Main_80136000(void) {
     }
     func_800286EC(0);
     func_8002E540(0);
-    func_800870A8(1);
+    Sound_StopAndUnload_800870A8(1);
     if (ret == -3) {
         func_80028870(&r, 0xFF, 0xFF, 0xFF);
     } else {

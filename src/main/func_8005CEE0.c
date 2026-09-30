@@ -2,7 +2,7 @@
 
 void func_8005CEE0(void) {
     func_800286EC(0);
-    func_80087334();
+    Sound_Shutdown_80087334();
     func_80010B1C();
     func_80014364(0xF2000000);
     func_80014364(0xF2000001);

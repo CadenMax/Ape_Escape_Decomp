@@ -20,7 +20,7 @@ typedef struct {
 extern Game D_800EC410;
 extern void func_801426B0(s32);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_80087C7C(s32, s32, s32, s32);
+extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
 
 s32 func_8013E3A4(StructA *arg0) {
     RoomObj *p;
@@ -49,7 +49,7 @@ s32 func_8013E3A4(StructA *arg0) {
             p = &D_800EC410.roomObjs[arg0->unk4 + 1];
             p->unk2A = arg0->unkA;
         } else {
-            func_80087C7C(0xB4, arg0->unk12, 30 - arg0->unk6, 30);
+            Sound_ScaleSEVolume_80087C7C(0xB4, arg0->unk12, 30 - arg0->unk6, 30);
             p = D_800EC410.roomObjs + arg0->unk4;
             p->unk2A = arg0->unk14 + (arg0->unkA - arg0->unk14) * arg0->unk6 / 30;
             p = &D_800EC410.roomObjs[arg0->unk4 + 1];

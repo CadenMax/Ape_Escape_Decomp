@@ -3,12 +3,12 @@
 
 extern Player D_800EC2A0_player;
 extern SVECTOR D_80141730;
-extern void func_80048450(void);
-extern void func_80048768(void);
+extern void Camera_ExitLook_80048450(void);
+extern void Camera_EndRadarView_80048768(void);
 
 void func_8013D000(void)
 {
     D_80141730 = D_800EC2A0_player.dir;
-    func_80048450();
-    func_80048768();
+    Camera_ExitLook_80048450();
+    Camera_EndRadarView_80048768();
 }

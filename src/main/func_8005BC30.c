@@ -7,10 +7,10 @@ extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern VECTOR D_800EC2C4;
 
-extern void func_80032D58(s32, s32, s32);
+extern void Player_WarpToEntrance_80032D58(s32, s32, s32);
 extern void func_8013FE04(void);
 extern void func_8013D000(void);
-extern void func_800476B0(s32, s32, s32);
+extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
 
 s32 func_8005BC30(void) {
     VECTOR old = D_800EC2C4;
@@ -18,27 +18,27 @@ s32 func_8005BC30(void) {
     switch (D_800EC410.room) {
     case 0x47:
         if (D_800EC410.spawnEntries->state == 1) {
-            func_80032D58(1, D_800EC410.room, 2);
+            Player_WarpToEntrance_80032D58(1, D_800EC410.room, 2);
         } else {
-            func_80032D58(-1, D_800EC410.room, 2);
+            Player_WarpToEntrance_80032D58(-1, D_800EC410.room, 2);
             func_8013FE04();
         }
-        func_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
+        Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x4B:
-        func_80032D58(1, D_800EC410.room, 2);
-        func_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
+        Player_WarpToEntrance_80032D58(1, D_800EC410.room, 2);
+        Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x56:
-        func_80032D58(1, D_800EC410.room, 1);
-        func_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
+        Player_WarpToEntrance_80032D58(1, D_800EC410.room, 1);
+        Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x45:
-        func_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
+        Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x30:
-        func_80032D58(1, D_800EC410.room, 2);
-        func_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
+        Player_WarpToEntrance_80032D58(1, D_800EC410.room, 2);
+        Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         func_8013D000();
         break;
     }

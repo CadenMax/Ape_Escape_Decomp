@@ -30,8 +30,8 @@ extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_80014770(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_80047578(Cam *, s32, s32, s32);
-extern void func_80047484(Cam *, s32, s32, s32);
+extern void Camera_EaseAt_80047578(Cam *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(Cam *, s32, s32, s32);
 
 void func_8013D000(Cam *cam) {
     Scr *sc = (Scr *)0x1F800000;
@@ -63,12 +63,12 @@ void func_8013D000(Cam *cam) {
     sc->x1 = a->x + d.vx / 4;
     sc->y1 = a->y + d.vy / 3 - 0x12C;
     sc->z1 = a->z + d.vz / 4;
-    func_80047578(cam, 4, 2, 4);
+    Camera_EaseAt_80047578(cam, 4, 2, 4);
     sc->x0 = a->x - d.vx / 3;
     sc->y0 = a->y - d.vy / 3 - 0x226;
     sc->y0 += b->unk2 / 2;
     sc->z0 = a->z - d.vz / 3;
-    func_80047484(cam, 2, 4, 2);
+    Camera_EaseEye_80047484(cam, 2, 4, 2);
     x = -((d.vz * cam->unk1A.vx - d.vx * cam->unk1A.vz) >> 12) / 8;
     x = (x < -10) ? -10 : (x > 10) ? 10 : x;
     cam->unk2C = cam->unk2C * 7 / 8 + x;

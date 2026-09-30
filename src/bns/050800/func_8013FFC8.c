@@ -45,7 +45,7 @@ typedef struct {
 extern SndDst D_801422E8[];
 extern u8 D_801426E8;
 extern Game D_800EC410;
-extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
+extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 s32 func_8013FFC8(void) {
     SndHdr *hdr;
@@ -79,10 +79,10 @@ s32 func_8013FFC8(void) {
         t = e->unk6;
         d->unk4 = t;
         d->unkC = t;
-        tmp = func_80043420((s16)e->unk2, (s16)e->unk4 + 0x200, (s16)e->unk6);
+        tmp = Ground_GetHeight_80043420((s16)e->unk2, (s16)e->unk4 + 0x200, (s16)e->unk6);
         d->unk6 = tmp;
         if (tmp < (s16)e->unk4) {
-            d->unk6 = func_80043420((s16)e->unk2, (s16)e->unk4 + 0x1000, (s16)e->unk6);
+            d->unk6 = Ground_GetHeight_80043420((s16)e->unk2, (s16)e->unk4 + 0x1000, (s16)e->unk6);
         }
         d->unk18 = 1;
         d->unk1A = e->unkA;

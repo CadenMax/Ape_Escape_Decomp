@@ -28,7 +28,7 @@ extern Player D_800EC2A0_player;
 extern Info D_800F51E0_gadgets;
 extern Game D_800EC410;
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern s32 func_800465A4(s32);
+extern s32 Math_Sqrt_800465A4(s32);
 extern u8 *func_80097F68(s32, s32 *);
 
 s32 func_8009A284(void) {
@@ -59,7 +59,7 @@ s32 func_8009A284(void) {
         v.vx = m->posX - D_800EC2A0_player.posX + ((s16)D_800EC2A0_player.dir.vx >> 5);
         v.vy = 0;
         v.vz = m->posZ - D_800EC2A0_player.posZ + ((s16)D_800EC2A0_player.dir.vz >> 5);
-        d = func_800465A4(func_80030200(&v, &v));
+        d = Math_Sqrt_800465A4(func_80030200(&v, &v));
         dot = (v.vx * D_800F51E0_gadgets.unk4 + v.vz * D_800F51E0_gadgets.unk8) >> 12;
         cnt++;
         if (dot < 0xDDC) {
@@ -96,7 +96,7 @@ s32 func_8009A284(void) {
                 v.vx = o->unk4 - D_800EC2A0_player.posX;
                 v.vy = 0;
                 v.vz = o->unkC - D_800EC2A0_player.posZ;
-                d = func_800465A4(func_80030200(&v, &v));
+                d = Math_Sqrt_800465A4(func_80030200(&v, &v));
                 dot = (v.vx * D_800F51E0_gadgets.unk4 + v.vz * D_800F51E0_gadgets.unk8) >> 12;
                 if (dot >= 0xDDC) {
                     total = 1;

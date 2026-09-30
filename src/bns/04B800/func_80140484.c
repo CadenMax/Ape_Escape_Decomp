@@ -45,12 +45,12 @@ extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_8006AAC0(SVECTOR *, s32, s32);
-extern void func_8004BD2C(void);
-extern void func_80087C0C(s32, s32, s32, RoomObj *);
+extern void Camera_DisableAllZones_8004BD2C(void);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern void func_8002FCE0(SVECTOR *, s32);
 extern u32 func_800934D8(XZ *, XZ *, s16, VECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern Spawn *func_80072280(void);
+extern Spawn *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Spawn *, s32);
 
 s32 func_80140484(Ctrl *c) {
@@ -88,11 +88,11 @@ s32 func_80140484(Ctrl *c) {
         v.vx = D_800B4E24[c->unkC].posX - dx;
         v.vz = D_800B4E24[c->unkC].posZ - dz;
         func_8006AAC0(&v, c->unkC, 1);
-        func_8004BD2C();
+        Camera_DisableAllZones_8004BD2C();
         return 0;
     }
-    func_80087C0C(0xB1, c->unk14, 0x1800, obj);
-    func_80087C0C(0xB2, c->unk16, 0x1800, obj);
+    Sound_SetSEPosVolume_80087C0C(0xB1, c->unk14, 0x1800, obj);
+    Sound_SetSEPosVolume_80087C0C(0xB2, c->unk16, 0x1800, obj);
     if (c->unkA > 0) {
         obj->unk2C = -0x1000 / c->unkA;
     } else {
@@ -128,7 +128,7 @@ s32 func_80140484(Ctrl *c) {
         v.vx = D_800EC2A0_player.posX - w.vx;
         v.vz = D_800EC2A0_player.posZ - w.vy;
         func_80030200(&v, &v);
-        sp = func_80072280();
+        sp = Collision_AllocShape_80072280();
         if (sp != 0) {
             sp->unk18 = v;
             sp->unk0 = w.vx;

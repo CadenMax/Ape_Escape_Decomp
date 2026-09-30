@@ -3,6 +3,7 @@
 
 extern Game D_800EC410;
 
+// // True in rooms 0x29, 0x43 and 0x35; those rooms use the distance-scaled cone (func_80037D8C) and skip the notice animation.
 s32 func_800339AC(void) {
     s32 ret;
 

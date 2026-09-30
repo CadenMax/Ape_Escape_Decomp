@@ -9,6 +9,7 @@ typedef struct {
 
 extern Struct800B4DC0 *D_800B4DC0;
 
+// // Splits nav node arg0's +0x10 into /100 (zako index) and %100 (bone), and returns +0x12 (vertex): the attachment of an object-riding node (flag 0x400).
 void func_80034B94(s16 arg0, s16 *arg1, s16 *arg2, u16 *arg3) {
     s16 temp;
 

@@ -62,7 +62,7 @@ extern u8 D_80144308[];
 extern u8 D_801442B4[];
 extern u8 D_80144014[];
 
-extern void func_8004B530(void);
+extern void Camera_EndSlingshotAim_8004B530(void);
 extern void func_801406F8(s32);
 extern void func_80140630(s32);
 extern void func_8014081C(void);
@@ -87,10 +87,10 @@ extern void func_8013DA2C(void);
 extern void func_8013DA04(void);
 extern void func_801420BC(Obj *);
 extern void func_80140738(void);
-extern Hit *func_800721D0(s32);
+extern Hit *Collision_GetShape_800721D0(s32);
 extern void func_8013D9DC(void);
 extern void func_801423E8(void);
-extern void func_8007B3D4(s32);
+extern void Player_SetMode_8007B3D4(s32);
 extern void func_8013FAA4(void);
 extern void func_8013E8D4(void);
 extern void func_8013F198(void);
@@ -120,7 +120,7 @@ void func_80142C40(void) {
 
     o = &D_80144978;
     if (o->unk8E == 0) {
-        func_8004B530();
+        Camera_EndSlingshotAim_8004B530();
     }
     switch (D_80144BE8.unkC) {
     case 0:
@@ -343,7 +343,7 @@ void func_80142C40(void) {
     if (*(u16 *)((u8 *)&D_80144BE8 + 0xC) == 5) {
         p = &D_80144A10;
         if ((p->unk50 >> 28) == 0xB) {
-            h = func_800721D0(*(u16 *)&p->unk50 & 0xFFF);
+            h = Collision_GetShape_800721D0(*(u16 *)&p->unk50 & 0xFFF);
             func_800A3820(&v28, 0, 8);
             v28.vx = p->unk24;
             v28.vy = p->unk28 - 0x80;
@@ -377,7 +377,7 @@ void func_80142C40(void) {
                     func_801423E8();
                     D_80144BE8.unkC = 8;
                     D_80144BE8.unk10 = 0xBE;
-                    func_8007B3D4(0xE);
+                    Player_SetMode_8007B3D4(0xE);
                 }
             }
         }

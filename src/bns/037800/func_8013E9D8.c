@@ -17,7 +17,7 @@ extern s32 D_80143160;
 
 extern void func_8013E8A8(Zako *);
 extern void func_80058154(Zako *, s16);
-extern void func_800881F8(s32);
+extern void Sound_FreeLoopSlot_800881F8(s32);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Zako_LoadModel_80052058(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -49,7 +49,7 @@ void func_8013E9D8(Zako *arg0) {
         }
         if (arg0->unkA8 == 0) {
             if (arg0->unk7C != -1) {
-                func_800881F8(arg0->unk7C);
+                Sound_FreeLoopSlot_800881F8(arg0->unk7C);
                 arg0->unk7C = -1;
             }
         }

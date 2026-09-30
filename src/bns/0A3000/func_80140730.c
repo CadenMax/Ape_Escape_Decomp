@@ -11,7 +11,7 @@ typedef struct Ent80140730 {
     s16 unk24;
 } Ent80140730;
 
-extern Ent80140730 *func_800721D0(int);
+extern Ent80140730 *Collision_GetShape_800721D0(int);
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
 extern void func_8005746C(Zako *, s16, s16, s16);
@@ -21,7 +21,7 @@ s32 func_80140730(Zako *arg0) {
     Ent80140730 *temp;
 
     if ((arg0->contact >> 0x1C) == 0xB) {
-        temp = func_800721D0((u16)arg0->contact & 0xFFF);
+        temp = Collision_GetShape_800721D0((u16)arg0->contact & 0xFFF);
         if ((arg0->state != 1) || ((temp->unk24 & 0xFF00) == 0x800)) {
             Zako_TakeHit_80052600(arg0);
             Zako_PlayHitFX_80052884(arg0);

@@ -50,10 +50,10 @@ extern u8 D_80139B08_eraTitles[];
 extern TextState D_80139CD0_textCursor;
 extern Game D_800EC410;
 
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8008C4A0(s32, s32);
-extern void func_8008C7D0();
+extern void DebugText_SetPos_8008C4A0(s32, s32);
+extern void DebugText_Printf_8008C7D0();
 extern s32 Load_Poll_800116C0(void);
 extern u8 *LevelSelect_NthString_801387D8(u8 *, s32);
 extern s32 LevelSelect_TextWidth_80138808(u8 *);
@@ -103,7 +103,7 @@ s32 LevelSelect_Update_8013792C(void) {
     switch (D_80139BBC_menuState) {
     case 0:
         if ((PAD & 3) == 3) {
-            func_800870A8(0);
+            Sound_StopAndUnload_800870A8(0);
             return -1;
         }
         if (PAD & 0x800) {
@@ -153,16 +153,16 @@ s32 LevelSelect_Update_8013792C(void) {
             }
         }
 draw:
-        func_8008C4A0(0x82, 0xA);
-        func_8008C7D0(D_801389E8_debugTitle);
+        DebugText_SetPos_8008C4A0(0x82, 0xA);
+        DebugText_Printf_8008C7D0(D_801389E8_debugTitle);
         for (i = 0; i < 0xB; i++) {
             if (i == D_80139BA4_selEra) {
                 t = 5 - D_80139BC4;
             } else {
                 t = 0;
             }
-            func_8008C4A0((i % 3) * 80 + (u = t / 2 + 0x82), (i / 3) * 15 + 0x1C);
-            func_8008C7D0(D_801389F8, &D_80138A00_eraTable[i]);
+            DebugText_SetPos_8008C4A0((i % 3) * 80 + (u = t / 2 + 0x82), (i / 3) * 15 + 0x1C);
+            DebugText_Printf_8008C7D0(D_801389F8, &D_80138A00_eraTable[i]);
         }
         ((PolyG4 *)D_800EC410.prim)->len = 8;
         ((PolyG4 *)D_800EC410.prim)->code = 0x38;
@@ -211,7 +211,7 @@ draw:
         switch (D_800E5548) {
         case 0x80:
         case 0x10:
-            func_800870A8(1);
+            Sound_StopAndUnload_800870A8(1);
             Sound_PlaySE_800878D0(1);
             return -7;
         case 0x20:
@@ -233,7 +233,7 @@ draw:
                     break;
                 }
             }
-            func_800870A8(1);
+            Sound_StopAndUnload_800870A8(1);
             Sound_PlaySE_800878D0(3);
             // remembered cursor: func_8013606C restores it from the same
             // address (0x800F46E4 / 0x800F46E5) the next time it opens

@@ -11,20 +11,21 @@ typedef struct UnkStruct8008850C {
     /* 0x18 */ s32 unk18;
 } UnkStruct8008850C;
 
-extern UnkStruct8008850C *func_800882A8(void);
-extern s32 func_800879B8(s16, s16);
+extern UnkStruct8008850C *Sound_AllocLoopSlot_800882A8(void);
+extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void func_800A3800(char *, s16);
 extern char D_800A635C[];
 
+// // Plays SE id with Sound_PlayLooped, then claims a second loop-table slot for the same id and handle; stage-module callers only.
 s32 func_80088590(s16 arg0, s16 arg1) {
     s32 idx;
     UnkStruct8008850C *p;
 
-    idx = func_800879B8(arg0, arg1);
+    idx = Sound_PlayLooped_800879B8(arg0, arg1);
     if (idx < 0) {
         return -1;
     }
-    p = func_800882A8();
+    p = Sound_AllocLoopSlot_800882A8();
     if (p == 0) {
         func_800A3800(D_800A635C, arg1);
         return -1;

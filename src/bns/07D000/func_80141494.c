@@ -23,10 +23,10 @@ extern void *D_80142320;
 
 extern void func_80094C4C(s32, RoomObj *, s16 *);
 extern void func_8014173C(s32, s32);
-extern void *func_800879B8(s32, s32);
+extern void *Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Sound_StopSE_80088144(s32, void *);
-extern void func_80087C0C(s32, void *, s32, RoomObj *);
+extern void Sound_SetSEPosVolume_80087C0C(s32, void *, s32, RoomObj *);
 
 s32 func_80141494(Ctrl *arg0) {
     s16 idx;
@@ -47,7 +47,7 @@ s32 func_80141494(Ctrl *arg0) {
             if (arg0->unk0A >= 0) {
                 func_8014173C(arg0->unk0A, 1);
             }
-            D_80142320 = func_800879B8(0, 0xB3);
+            D_80142320 = Sound_PlayLooped_800879B8(0, 0xB3);
         } else if ((D_800EC2F8 < 0) && (arg0->unk06 != 0)) {
             arg0->unk06 = 0;
         }
@@ -65,7 +65,7 @@ s32 func_80141494(Ctrl *arg0) {
             arg0->unk06 = (D_800EC2F8 == arg0->unk04);
             Sound_StopSE_80088144(0xB3, D_80142320);
         } else {
-            func_80087C0C(0xB3, D_80142320, 0x1000, act);
+            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320, 0x1000, act);
         }
         break;
     case 2:
@@ -79,7 +79,7 @@ s32 func_80141494(Ctrl *arg0) {
             if (arg0->unk0A >= 0) {
                 func_8014173C(arg0->unk0A, 3);
             }
-            D_80142320 = func_800879B8(0, 0xB3);
+            D_80142320 = Sound_PlayLooped_800879B8(0, 0xB3);
         } else if ((D_800EC2F8 < 0) && (arg0->unk06 != 0)) {
             arg0->unk06 = 0;
         }
@@ -97,7 +97,7 @@ s32 func_80141494(Ctrl *arg0) {
             arg0->unk06 = (D_800EC2F8 == arg0->unk04);
             Sound_StopSE_80088144(0xB3, D_80142320);
         } else {
-            func_80087C0C(0xB3, D_80142320, 0x1000, act);
+            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320, 0x1000, act);
         }
         break;
     }

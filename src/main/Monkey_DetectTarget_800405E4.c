@@ -1,0 +1,84 @@
+#include "ctx.h"
+#include "monkey.h"
+
+typedef struct Struct4DB0 {
+    u8 pad0[0xC];
+    s16 unkC[7];
+    s16 unk1A;
+    u8 pad1C[0x88 - 0x1C];
+} Struct4DB0;
+
+typedef struct {
+    u8 pad0[0x70];
+    s32 unk70;
+} Struct4DB8;
+
+extern Monkey *D_800B4DC8_curMonkey;
+extern Struct4DB0 *D_800B4DB0;
+extern Struct4DB8 *D_800B4DB8;
+extern u8 D_800B4DC4;
+
+extern s32 func_80033A0C(void);
+extern s32 Monkey_LineOfSight_80040214(s32);
+
+s32 Monkey_DetectTarget_800405E4(u32 arg0) {
+    s32 k;
+    s32 x;
+    s32 flag;
+    s32 ok;
+    u32 v;
+
+    if (func_80033A0C() != 0) {
+        D_800B4DC8_curMonkey->flags.w |= 0x10000000;
+        return 1;
+    }
+    k = 1;
+    if (D_800B4DC4 == 0) {
+        k = D_800B4DB8->unk70 & 0xF;
+    }
+    if (D_800B4DB0[D_800B4DC8_curMonkey->id].unkC[k] > D_800B4DC8_curMonkey->targetDist || D_800B4DB0[D_800B4DC8_curMonkey->id].unk1A > D_800B4DC8_curMonkey->targetDist) {
+        if (D_800B4DC8_curMonkey->action == 3 || D_800B4DC8_curMonkey->action == 8) {
+            D_800B4DC8_curMonkey->flags.w |= 0x20000000;
+            D_800B4DC8_curMonkey->flags.w |= 0x10000000;
+            return 1;
+        }
+        if (k == 7) {
+            D_800B4DC8_curMonkey->flags.w |= 0x10000000;
+        return 1;
+        }
+        x = D_800B4DC8_curMonkey->targetAngle;
+        flag = 0;
+        switch (arg0) {
+        case 0:
+        default:
+            flag = 1;
+            ok = 1;
+            break;
+        case 1:
+            flag = 1;
+            ok = (x >= 0 && x < 0x239) || (x >= 0xDC8 && x < 0x1001);
+            break;
+        case 2:
+            ok = x >= 0x1C8 && x < 0x639;
+            break;
+        case 3:
+            ok = x >= 0x5C8 && x < 0xA39;
+            break;
+        case 4:
+            ok = x >= 0x9C8 && x < 0xE39;
+            break;
+        }
+        if (ok) {
+            v = Monkey_LineOfSight_80040214(flag) & 1;
+            D_800B4DC8_curMonkey->flags.w = (D_800B4DC8_curMonkey->flags.w & ~0x20000000) | (v << 29);
+            D_800B4DC8_curMonkey->flags.w = (D_800B4DC8_curMonkey->flags.w & ~0x10000000) | (v << 28);
+            return v;
+        }
+        D_800B4DC8_curMonkey->flags.w &= ~0x20000000;
+        D_800B4DC8_curMonkey->flags.w &= ~0x10000000;
+        return 0;
+    }
+    D_800B4DC8_curMonkey->flags.w &= ~0x20000000;
+    D_800B4DC8_curMonkey->flags.w &= ~0x10000000;
+    return 0;
+}

@@ -40,7 +40,7 @@ typedef struct {
 extern u16 D_800BF020_debugWindowCount;
 extern u16 D_800BF022;
 extern Struct800F5330 D_800F5330_debugWindows[];
-extern s32 func_8007D30C(void *);
+extern s32 DebugMenu_TextLen_8007D30C(void *);
 
 // Opens a debug-menu window {x, y, items} and returns its index.
 s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *arg0) {
@@ -70,7 +70,7 @@ s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *arg0) {
     p->unk1C = 0x5C2;
     p->unkE = 0;
     while (item->unk0 != 0) {
-        w = func_8007D30C(item->unk4);
+        w = DebugMenu_TextLen_8007D30C(item->unk4);
         if (item->unk0 & 0x6000) {
             w += 5;
         }

@@ -15,6 +15,7 @@ typedef struct {
 
 extern Game D_800EC410;
 
+// D_800AF260 shapes 0x2E-0x35: like func_8004E464 but the strip or corner is offset 0x100 from the centre; only solid while Game.unk829E == 1
 s32 func_8004E65C(s16 arg0, Box *arg1, Pos *arg2, s32 *arg3) {
     s16 dir;
     s16 offx;

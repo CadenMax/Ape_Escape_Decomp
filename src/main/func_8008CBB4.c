@@ -48,6 +48,7 @@ typedef struct Unk800DF898 {
 extern Game D_800EC410;
 extern Unk800DF898 D_800DF898;
 
+// // Draws a (w, h) textured quad (uv 0,0x18-0x40,0x28) at the debug-print cursor. No callers.
 void func_8008CBB4(s32 arg0, s32 arg1) {
     PolyFT4 *p;
     OTag *ot;

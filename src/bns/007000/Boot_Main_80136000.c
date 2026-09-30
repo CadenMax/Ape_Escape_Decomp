@@ -26,11 +26,11 @@ extern void func_80028870(GRECT *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_80136920(void);
 extern s32 func_80136428(void);
-extern void func_80086248(void);
+extern void Sound_StopSEResetVolume_80086248(void);
 extern s32 func_801362A8(void);
 extern s32 func_80136538(void);
 extern s32 func_801366FC(void);
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 extern void func_80028900(GRECT *, s32, s32, s32);
 extern void func_8005D00C(void);
 extern void func_80028F1C(void *);
@@ -80,7 +80,7 @@ s32 Boot_Main_80136000(void) {
     r.w = 0x280;
     r.h = 0x200;
     func_80136428();
-    func_80086248();
+    Sound_StopSEResetVolume_80086248();
     if (func_801362A8() < 0) {
         return 0;
     }
@@ -92,7 +92,7 @@ s32 Boot_Main_80136000(void) {
             return 0;
         }
     }
-    func_800870A8(1);
+    Sound_StopAndUnload_800870A8(1);
     func_80028900(&r, 0, 0, 0);
     func_800286EC(0);
     func_8005D00C();

@@ -32,6 +32,7 @@ extern void *D_800F4EA0[];
 
 extern void func_80015AE0(void *, void *);
 
+// // Installs the section table at arg0 (word offsets +4..+0x18) into D_800B4E30 and D_800F4EA0[0x28..0x2B]; NULL clears D_800B4E30 and player +0x14A/+0x14B/idleTimer.
 void func_80032AFC(UnkHeader *arg0) {
     void *temp;
 

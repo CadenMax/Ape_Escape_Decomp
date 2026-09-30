@@ -37,7 +37,7 @@ extern void func_800308B0(s32, Mat *);
 extern void func_80030A50(s32, Mat *);
 extern void func_8001610C(Mdl *, Mat *, u8 *);
 extern void func_8001A434(Tag *, u8 *, Mdl *);
-extern s32 func_800463C4(s32, s32, s32);
+extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_8013A81C(SVECTOR *, SVECTOR *, Mdl *, s32);
@@ -91,7 +91,7 @@ s32 func_80139A80(void) {
             }
         }
     }
-    t = func_800463C4(D_8013AF9C, 0x10, 0x20);
+    t = Math_StepToward_800463C4(D_8013AF9C, 0x10, 0x20);
     D_8013AF9C = t;
     D_8013AF98 += t;
     return 0;

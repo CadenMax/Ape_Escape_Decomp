@@ -13,7 +13,7 @@ extern void func_800A3820(void *, s32, s32);
 extern void func_80031850(MATRIX *, MATRIX *, MATRIX *);
 extern void func_80030470(MATRIX *, VECTOR *, VECTOR *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern s32 func_80079858(s32, s32, s32);
+extern s32 Room_AreaAt_80079858(s32, s32, s32);
 
 // Builds view matrix *m (translation -eye, yaw then pitch towards `at`) and a
 // related matrix *m2, with `roll`. The in-game camera passes
@@ -83,5 +83,5 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
     func_80030470(m, (VECTOR *)m->t, (VECTOR *)m->t);
     func_8002FF70(&D_800AF180, m, m);
     func_80031850(m, m2, &D_800EC090);
-    D_800EC410.cameraArea = func_80079858(eye->vx, eye->vy, eye->vz);
+    D_800EC410.cameraArea = Room_AreaAt_80079858(eye->vx, eye->vy, eye->vz);
 }

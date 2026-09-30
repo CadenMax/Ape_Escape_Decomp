@@ -4,7 +4,7 @@
 extern Game D_800EC410;
 extern s8 D_800EC392_heldGadget;
 
-extern s32 func_80068BDC(void);
+extern s32 Player_IsSwimming_80068BDC(void);
 extern s32 func_8005DCA8(void);
 
 // True when the Monkey Radar (gadget 2) is held and its L1 close-up can be used
@@ -20,7 +20,7 @@ s32 Radar_CloseUpAvailable_8004690C(void) {
     if (D_800EC410.unk815A == 0xB) {
         return 0;
     }
-    if (func_80068BDC() != 0) {
+    if (Player_IsSwimming_80068BDC() != 0) {
         return 0;
     }
     var_a0 = 0;

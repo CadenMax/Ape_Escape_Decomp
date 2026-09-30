@@ -9,8 +9,9 @@ typedef struct Scratch8004908C {
 
 extern s32 func_80030200(SVECTOR *arg0, SVECTOR *arg1);
 extern s32 func_800303E0(s32 arg0);
-extern s16 func_80043420(s32 arg0, s32 arg1, s32 arg2);
+extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
+// probes the ground between the eye and the focus (Ground_GetHeight at 1/1024 and 1/2048 of the way); a drop over 0x100 below the focus sets actor unk35 = 6 and counts unk36 (then func_80049614 pulls dist in), else counts unk37
 void func_8004908C(CameraActor *arg0, s32 arg1) {
     SVECTOR sp10;
     Scratch8004908C *sc;
@@ -26,9 +27,9 @@ void func_8004908C(CameraActor *arg0, s32 arg1) {
     if (var_s0 >= 0x41) {
         var_s0 = 0x40;
     }
-    temp_s0 = func_80043420(arg0->eye.vx + ((sp10.vx * var_s0) >> 10), arg0->eye.vy,
+    temp_s0 = Ground_GetHeight_80043420(arg0->eye.vx + ((sp10.vx * var_s0) >> 10), arg0->eye.vy,
                             arg0->eye.vz + ((sp10.vz * var_s0) >> 10));
-    temp_v0 = func_80043420(arg0->eye.vx + ((sp10.vx * var_s0) >> 11), arg0->eye.vy,
+    temp_v0 = Ground_GetHeight_80043420(arg0->eye.vx + ((sp10.vx * var_s0) >> 11), arg0->eye.vy,
                             arg0->eye.vz + ((sp10.vz * var_s0) >> 11));
     if (temp_s0 < sc->unk2 - 0x100 || temp_v0 < sc->unk2 - 0x100) {
         if (arg1 != 0 && arg0->unk34 == 0) {

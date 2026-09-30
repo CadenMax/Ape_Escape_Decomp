@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern void func_800A337C(s32);
-extern void func_800882E4(s16, s16);
+extern void Sound_ReleaseLoopSlot_800882E4(s16, s16);
 
 // Stops voice `arg1` (as returned by Sound_PlaySE for sound `arg0`); a negative
 // voice is ignored.
@@ -16,6 +16,6 @@ s32 Sound_StopSE_80088144(s32 arg0, s32 arg1) {
     if ((arg0 & -0x1000) != 0) {
         return 0;
     }
-    func_800882E4(arg0, id);
+    Sound_ReleaseLoopSlot_800882E4(arg0, id);
     return 0;
 }

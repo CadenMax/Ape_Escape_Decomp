@@ -20,7 +20,7 @@ extern Game D_800EC410;
 extern Mat32 T_80140850;
 extern u8 D_800E7DC0[];
 
-extern s32 func_80043420(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void func_8001F624(void *, s16, s32, s32);
 extern void func_80014824(void *, s32);
 extern void func_80030A50(s32, Mat32 *);
@@ -39,7 +39,7 @@ void func_8013DAC8(Obj *obj, s32 arg1, s8 *arg2) {
     s32 temp2;
     s8 t;
 
-    func_8001F624(&obj->unk24, (s16)func_80043420(obj->unk24, obj->unk28, obj->unk2C), 100, *(s32 *)0x1F8003FC);
+    func_8001F624(&obj->unk24, (s16)Ground_GetHeight_80043420(obj->unk24, obj->unk28, obj->unk2C), 100, *(s32 *)0x1F8003FC);
     func_80014824(&obj->unk60, obj->unk14);
     if (*arg2 != 0) {
         sp20 = T_80140850;

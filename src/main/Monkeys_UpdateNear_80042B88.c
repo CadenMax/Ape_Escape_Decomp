@@ -14,13 +14,13 @@ extern u32 D_800AEC40;
 extern SVECTOR D_800F4BF0[];
 extern u8 D_800A4C9C[];
 
-extern s32 func_80039404(void);
+extern s32 Monkey_IsOffscreen_80039404(void);
 extern void Sound_StopLoop_800881A8(s32, s32);
-extern void func_8008C4A0(s32, s32);
-extern void func_8008CCDC(void *, s32);
+extern void DebugText_SetPos_8008C4A0(s32, s32);
+extern void DebugText_PrintfForced_8008CCDC(void *, s32);
 extern void Monkey_SelectLOD_8003A35C(void);
 extern void func_80014E54(void);
-extern s32 func_80043420(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void func_8001F624(s32 *, s32, s32, s32);
 extern void Monkey_Draw_80039EF4(void);
 
@@ -35,15 +35,15 @@ void Monkeys_UpdateNear_80042B88(void) {
     for (i = 0; i < 4; i++) {
         D_800B4DC8_curMonkey = m = D_800E55B0_nearMonkeys[i];
         if (((m->flags.w & 0x40030000) == 0x40020000 && (m->unkF0 > 0 || m->unkF0 >= m->moveLen)) ||
-            (s32)m->flags.w < 0 || (m->edgeFlags & 0x4000) || m == 0 || m->state == 2 || func_80039404() != 0) {
+            (s32)m->flags.w < 0 || (m->edgeFlags & 0x4000) || m == 0 || m->state == 2 || Monkey_IsOffscreen_80039404() != 0) {
             if (D_800F4410.unk12E == 0x24 && D_800B4DC8_curMonkey->loopSnd1 != -1) {
                 Sound_StopLoop_800881A8(0x602D, D_800B4DC8_curMonkey->loopSnd1);
                 D_800B4DC8_curMonkey->loopSnd1 = -1;
             }
         } else {
             if (D_800AEC38 == 2) {
-                func_8008C4A0(D_800B4DC8_curMonkey->screenX, D_800B4DC8_curMonkey->screenY);
-                func_8008CCDC(D_800A4C9C, D_800B4DC8_curMonkey->id);
+                DebugText_SetPos_8008C4A0(D_800B4DC8_curMonkey->screenX, D_800B4DC8_curMonkey->screenY);
+                DebugText_PrintfForced_8008CCDC(D_800A4C9C, D_800B4DC8_curMonkey->id);
             }
             if ((D_800AEC40 + D_800B4DC8_curMonkey->nearSlot) % 3 == 0) {
                 Monkey_SelectLOD_8003A35C();
@@ -64,7 +64,7 @@ void Monkeys_UpdateNear_80042B88(void) {
             }
             if ((u16)D_800B4DC8_curMonkey->shadowSize != 0) {
                 func_8001F624(&D_800B4DC8_curMonkey->posX,
-                              func_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY, D_800B4DC8_curMonkey->posZ),
+                              Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY, D_800B4DC8_curMonkey->posZ),
                               (u16)D_800B4DC8_curMonkey->shadowSize, *(s32 *)0x1F8003FC);
             }
             Monkey_Draw_80039EF4();

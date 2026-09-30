@@ -26,7 +26,7 @@ extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern s32 func_80057160(Zako *, s32, s32);
 extern void Collision_Set_80071EA4(s32, Thing *, Zako *);
-extern void func_8007CDE8(Thing2 *);
+extern void Target_Add_8007CDE8(Thing2 *);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 
 void func_8013DA40(Zako *arg0) {
@@ -57,7 +57,7 @@ void func_8013DA40(Zako *arg0) {
     D_80140BB8.z = arg0->posZ;
     D_80140B80.vz = D_80140BB8.z;
     Collision_Set_80071EA4(4, &D_80140B80, arg0);
-    func_8007CDE8(&D_80140BB8);
+    Target_Add_8007CDE8(&D_80140BB8);
     Zako_SpawnType_80056BE4(0x1B, 0, arg0->slot);
     D_80140BC0 = 1;
 }

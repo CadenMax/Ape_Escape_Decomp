@@ -21,7 +21,7 @@ extern Player D_800EC2A0_player;
 extern s32 func_8013F5F4(void);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern s32 func_80046638(s32, s32, s32);
+extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
@@ -52,7 +52,7 @@ void func_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) {
     p4 = -(cs * ox) >> 12;
     b->z = p4 + (o->posZ + p3);
     b->unkC++;
-    d = func_80046638(D_800EC2A0_player.posX - b->x, 0, D_800EC2A0_player.posZ - b->z);
+    d = Vec_Length_80046638(D_800EC2A0_player.posX - b->x, 0, D_800EC2A0_player.posZ - b->z);
     if (mode != 0) {
         if (d > 0x400) {
             v.vx = D_800EC2A0_player.posX - b->x;

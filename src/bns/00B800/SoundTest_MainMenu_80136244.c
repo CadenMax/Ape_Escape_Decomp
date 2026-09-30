@@ -40,7 +40,7 @@ extern s32 D_80136B50_menuRow;
 extern Rec D_80136B54_sightStages[];
 extern u16 D_80136FB4;
 extern void func_8008CD40(s32, s32);
-extern void func_8008CCDC(u8 *, ...);
+extern void DebugText_PrintfForced_8008CCDC(u8 *, ...);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Load_StartList_80011194(u16 *);
 extern s32 Load_Poll_800116C0(void);
@@ -57,15 +57,15 @@ s32 SoundTest_MainMenu_80136244(void) {
     Pad *pad;
 
     func_8008CD40(0x64, 0x28);
-    func_8008CCDC(D_80136AA0);
+    DebugText_PrintfForced_8008CCDC(D_80136AA0);
     for (i = 0; i < 3; i++) {
         func_8008CD40(0xA0, 0x64 + i * 20);
-        func_8008CCDC(D_80136AB8, D_80136FC4_menuItems[i]);
+        DebugText_PrintfForced_8008CCDC(D_80136AB8, D_80136FC4_menuItems[i]);
     }
     func_8008CD40(0xBE, 0x96);
-    func_8008CCDC(D_80136AB8, D_80136B54_sightStages[D_80136B40_sightStage].name);
+    DebugText_PrintfForced_8008CCDC(D_80136AB8, D_80136B54_sightStages[D_80136B40_sightStage].name);
     func_8008CD40(0x104, 0x96);
-    func_8008CCDC(D_80136AB8, D_80136B54_sightStages[D_80136B40_sightStage].name2);
+    DebugText_PrintfForced_8008CCDC(D_80136AB8, D_80136B54_sightStages[D_80136B40_sightStage].name2);
     ((PolyG4 *)D_800EC410.prim)->len = 8;
     ((PolyG4 *)D_800EC410.prim)->code = 0x38;
     ((PolyG4 *)D_800EC410.prim)->code |= 2;

@@ -20,8 +20,8 @@ extern UnkB4DC0 *D_800B4DC0;
 extern s16 D_800B4DD8;
 
 extern void func_800A3800();
-extern void func_80040810(void);
-extern u16 func_80032E50(void);
+extern void Monkey_ClearGoalField_80040810(void);
+extern u16 Monkey_Rand_80032E50(void);
 
 // Moves D_800B4DC8_curMonkey on along its patrol route: route length +0xD7,
 // current step +0xD8, per-step waits +0xDA[], goal node +0xE6. With the debug
@@ -40,7 +40,7 @@ void Monkey_NextGoal_8003ADBC(void) {
     if (D_800AEC39 != 0) {
         func_800A3800(D_800A4A44, D_800B4DC8_curMonkey->id, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);
     }
-    func_80040810();
+    Monkey_ClearGoalField_80040810();
     if (D_800B4DC8_curMonkey->routeLen != 0) {
         if (D_800B4DC8_curMonkey->waitCount < D_800B4DC8_curMonkey->stepWait[D_800B4DC8_curMonkey->routeStep]) {
             D_800B4DC8_curMonkey->waitCount = D_800B4DC8_curMonkey->waitCount + 1;
@@ -50,7 +50,7 @@ void Monkey_NextGoal_8003ADBC(void) {
             D_800B4DC8_curMonkey->visitedNodes = 0;
         }
         if (D_800B4DC8_curMonkey->stepWait[D_800B4DC8_curMonkey->routeStep] != 0) {
-            rnd = func_80032E50();
+            rnd = Monkey_Rand_80032E50();
             n = D_800B4DC8_curMonkey->stepWait[D_800B4DC8_curMonkey->routeStep];
             mask = D_800B4DC8_curMonkey->visitedNodes;
             rem = rnd % n;
@@ -71,10 +71,10 @@ void Monkey_NextGoal_8003ADBC(void) {
             p->visitedNodes |= 1 << idx;
             p->goalNode = temp;
         } else {
-            D_800B4DC8_curMonkey->goalNode = (s32)func_80032E50() % D_800B4DD8;
+            D_800B4DC8_curMonkey->goalNode = (s32)Monkey_Rand_80032E50() % D_800B4DD8;
         }
     } else {
-        D_800B4DC8_curMonkey->goalNode = (s32)func_80032E50() % D_800B4DD8;
+        D_800B4DC8_curMonkey->goalNode = (s32)Monkey_Rand_80032E50() % D_800B4DD8;
     }
     D_800B4DC0[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
     D_800B4DC8_curMonkey->unkEE = 1;

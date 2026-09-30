@@ -30,9 +30,9 @@ extern struct {
     Extra extra;
 } D_800EC410;
 
-extern s32 func_80086500(s32);
-extern s32 func_80087D3C(s32);
-extern void func_8007B1CC(void);
+extern s32 Sound_ResetVolume_80086500(s32);
+extern s32 Sound_SetStereo_80087D3C(s32);
+extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
 extern void func_80095A40(void);
 
 s32 func_8005CE24(void) {
@@ -60,9 +60,9 @@ s32 func_8005CE24(void) {
     ctx->unk2D5 = 0;
     ctx->unk104 = 2;
     ctx->unk140 = 1;
-    func_80086500(1);
-    func_80087D3C(ctx->unk142);
-    func_8007B1CC();
+    Sound_ResetVolume_80086500(1);
+    Sound_SetStereo_80087D3C(ctx->unk142);
+    Gadget_SetupOnRoomEnter_8007B1CC();
     func_80095A40();
     return 0;
 }

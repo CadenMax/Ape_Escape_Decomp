@@ -24,8 +24,8 @@ extern u16 D_800AE9D0;
 
 extern void Sound_StopSE_80088144(s32, s32);
 extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
-extern void func_80087C0C(s32, s32, s32, SVECTOR *);
-extern Eff *func_80072280(void);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, SVECTOR *);
+extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
 s32 func_80142508(SpawnEntry *arg0) {
@@ -67,7 +67,7 @@ s32 func_80142508(SpawnEntry *arg0) {
             rot.vx = -0x1400;
             rot.vy = -0x1A00;
             rot.vz = -0x1C00;
-            func_80087C0C(0x66, arg0->count, 0x1800, &rot);
+            Sound_SetSEPosVolume_80087C0C(0x66, arg0->count, 0x1800, &rot);
             if (ABS(D_800EC2C4 - -0x1400) < 0x81) {
                 if (ABS(D_800EC2CC - -0x1C00) < 0x201) {
                     if (ABS(D_800EC2C8 - -0x1840) < 0x401) {
@@ -77,7 +77,7 @@ s32 func_80142508(SpawnEntry *arg0) {
                         pos.vx = D_800EC2A0_player.posX + 0x40;
                         pos.vy = D_800EC2A0_player.posY;
                         pos.vz = D_800EC2A0_player.posZ;
-                        e = func_80072280();
+                        e = Collision_AllocShape_80072280();
                         if (e != 0) {
                             e->rot = rot;
                             e->pos.vx = pos.vx;

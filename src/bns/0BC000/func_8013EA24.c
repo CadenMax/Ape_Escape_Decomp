@@ -16,7 +16,7 @@ typedef struct {
 extern StructA D_80142320;
 extern StructB D_80142338;
 
-extern void func_80072078(u8 *);
+extern void Collision_Remove_80072078(u8 *);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
@@ -25,7 +25,7 @@ void func_8013EA24(void) {
     StructA *a = &D_80142320;
 
     if (a->unk8 == 0) {
-        func_80072078(&b->unk24);
+        Collision_Remove_80072078(&b->unk24);
         a->unk8 = 1;
         a->unk9 = 2;
         a->unkA = 0x10;

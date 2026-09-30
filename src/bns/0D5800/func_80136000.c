@@ -18,18 +18,18 @@ extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
-extern void func_80086248(void);
+extern void Sound_StopSEResetVolume_80086248(void);
 extern void func_80136590(void);
 extern void func_80136E58(void);
 extern void func_80137374(void);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
-extern void func_8008C470(void);
+extern void DebugText_Reset_8008C470(void);
 extern s32 func_80136730(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 
 s32 func_80136000(void) {
     Unk8 sp10;
@@ -51,7 +51,7 @@ s32 func_80136000(void) {
         Cd_Manage_800125B8();
         func_8002E540(2);
     }
-    func_80086248();
+    Sound_StopSEResetVolume_80086248();
 
     D_800EC410.db[1].draw.isbg = 1;
     D_800EC410.db[0].draw.isbg = 1;
@@ -74,7 +74,7 @@ s32 func_80136000(void) {
     while (1) {
         func_80013254(0);
         func_8005DF78();
-        func_8008C470();
+        DebugText_Reset_8008C470();
         if (func_80136730() != 0) {
             break;
         }
@@ -86,7 +86,7 @@ s32 func_80136000(void) {
         func_80028D50(&D_800EC410.db[D_800EC410.bufIdx]);
         func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     }
-    func_800870A8(1);
+    Sound_StopAndUnload_800870A8(1);
     if (D_800EC410.gameMode == 0x1D) {
         D_800EC410.gameMode = 0x1A;
         D_800EC410.cutscene = 5;

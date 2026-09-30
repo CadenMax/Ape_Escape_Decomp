@@ -10,8 +10,8 @@ extern Game D_800EC410;
 extern s32 D_800EC2CC;
 extern u16 D_800E6A7E;
 
-extern void func_800870A8(s32);
-extern void func_80087534(void);
+extern void Sound_StopAndUnload_800870A8(s32);
+extern void Sound_StartBGM_80087534(void);
 extern s32 func_8009B880(void);
 extern void func_8009B890(s32);
 extern void func_80140760(void);
@@ -26,14 +26,14 @@ s32 func_8013D014(Arg *arg0) {
         if (D_800EC2CC >= -0x7FF) {
             func_8009B890(0);
             arg0->unk2 = 1;
-            func_800870A8(2);
+            Sound_StopAndUnload_800870A8(2);
         }
         break;
     case 1:
         if (func_8009B880() == 0) {
             arg0->unk2 = 3;
             func_80140760();
-            func_80087534();
+            Sound_StartBGM_80087534();
         }
         break;
     case 2:
@@ -46,13 +46,13 @@ s32 func_8013D014(Arg *arg0) {
         if (D_800E6A7E == 1) {
             func_8009B890(1);
             arg0->unk2 = 4;
-            func_800870A8(2);
+            Sound_StopAndUnload_800870A8(2);
         }
         break;
     case 4:
         if (func_8009B880() == 0) {
             arg0->unk2 = 5;
-            func_80087534();
+            Sound_StartBGM_80087534();
             Game_Transition_8005D130(0x12, D_800EC410.room, D_800EC410.entrance);
         }
         break;

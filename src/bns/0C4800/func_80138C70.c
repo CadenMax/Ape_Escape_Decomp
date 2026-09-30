@@ -39,7 +39,7 @@ extern void func_80138A24(void);
 extern void func_80138974(void);
 extern void func_8013A70C(void);
 extern void func_8005DF78(void);
-extern void func_8008C470(void);
+extern void DebugText_Reset_8008C470(void);
 extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
 extern void func_80139C38(void);
@@ -88,7 +88,7 @@ void func_80138C70(void) {
         func_8013A70C();
         D_800EC410.frame++;
         func_8005DF78();
-        func_8008C470();
+        DebugText_Reset_8008C470();
         Effects_Update_80069C4C();
         func_8006AA58();
         func_80139C38();

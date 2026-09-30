@@ -18,7 +18,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
-extern s32 func_8008850C(s32, s32, void *);
+extern s32 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern void Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern s16 Zako_IsNearPathPoint_8005848C(Zako *, void *, s32, s32);
@@ -103,7 +103,7 @@ void func_8013F740(Zako *arg0) {
                     arg0->state = 2;
                     arg0->anim = temp_s2;
                     arg0->animFrame = ((Anim *)arg0->animTable)->unk4;
-                    arg0->unk7C = func_8008850C(0x707C, 0x1000, &arg0->posX);
+                    arg0->unk7C = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &arg0->posX);
                 } else {
                     arg0->velY = -arg0->velY / 4;
                 }

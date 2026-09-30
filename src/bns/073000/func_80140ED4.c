@@ -21,7 +21,7 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Anim D_801414C8[];
 
-extern void func_80070310(RoomObj *, Anim *);
+extern void Effect_SpawnChunks_80070310(RoomObj *, Anim *);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 s32 func_80140ED4(Msg *arg0) {
@@ -47,7 +47,7 @@ s32 func_80140ED4(Msg *arg0) {
         break;
     case 1:
         if (actor->unk32 == ((msg->unkC * 2) + 1)) {
-            func_80070310(actor, &D_801414C8[msg->unkA]);
+            Effect_SpawnChunks_80070310(actor, &D_801414C8[msg->unkA]);
             Sound_PlaySEAt_80087AF8(0x4D, actor);
             Sound_PlaySEAt_80087AF8(0x5F, actor);
         }

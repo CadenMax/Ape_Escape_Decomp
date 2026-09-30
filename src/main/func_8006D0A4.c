@@ -47,11 +47,12 @@ extern u16 D_800AE9D0;
 extern u8 D_800B1C80[];
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 func_8005DCA8(void);
-extern s32 func_80068BDC(void);
+extern s32 Player_IsSwimming_80068BDC(void);
 extern void func_8006F430(SVECTOR *, s32, u8 *, s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
+// // With the RC Car in hand (heldGadget 7) and not in mode 0xA, draws the particles in its emitter list as camera-facing quads. Called by RCCar_Draw.
 void func_8006D0A4(void) {
     SVECTOR v[2];
     Scr *scr = (Scr *)0x1F800000;
@@ -81,7 +82,7 @@ void func_8006D0A4(void) {
     if (func_8005DCA8() == 0) {
         return;
     }
-    if (func_80068BDC() != 0) {
+    if (Player_IsSwimming_80068BDC() != 0) {
         return;
     }
     e = &D_800BAE50;

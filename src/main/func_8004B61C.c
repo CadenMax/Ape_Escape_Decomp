@@ -33,9 +33,10 @@ extern Pad D_800E53E0;
 extern s32 func_80047380(void *arg0);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_80047578(void *, s32, s32, s32);
-extern void func_80047484(void *, s32, s32, s32);
+extern void Camera_EaseAt_80047578(void *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(void *, s32, s32, s32);
 
+// camera for stage sub-mode 3 (riding the kind-2 stage object): orbits Spike at dist -> 0x464, turns with d-pad left/right or toward the facing, d-pad up/down raise/lower; eases with Camera_EaseAt(8,8,8) / Camera_EaseEye(5,8,5)
 void func_8004B61C(Unk8004B61C *arg0) {
     Scratch *sp = (Scratch *)0x1F800000;
 
@@ -71,6 +72,6 @@ void func_8004B61C(Unk8004B61C *arg0) {
         sp->unk2 -= 0x200;
         sp->unkA += 0x100;
     }
-    func_80047578(arg0, 8, 8, 8);
-    func_80047484(arg0, 5, 8, 5);
+    Camera_EaseAt_80047578(arg0, 8, 8, 8);
+    Camera_EaseEye_80047484(arg0, 5, 8, 5);
 }

@@ -8,7 +8,7 @@ typedef struct Vec56B04 {
 } Vec56B04;
 
 extern void Collision_Set_80071EA4(s32, void *, s32);
-extern void func_8007CDE8(void *);
+extern void Target_Add_8007CDE8(void *);
 
 void Zako_Respawn_80056B04(Zako *arg0, Vec56B04 *arg1, s16 arg2) {
     arg0->flags.w |= 0x10;
@@ -31,7 +31,7 @@ void Zako_Respawn_80056B04(Zako *arg0, Vec56B04 *arg1, s16 arg2) {
     if ((arg0->flags.w >> 14) & 1) {
         Collision_Set_80071EA4(4, &arg0->posX, (s32) arg0);
         if ((arg0->flags.w >> 27) & 1) {
-            func_8007CDE8(&arg0->rootTrans);
+            Target_Add_8007CDE8(&arg0->rootTrans);
         }
     }
 }

@@ -9,6 +9,7 @@ typedef struct ScratchPad {
 
 extern Player D_800EC2A0_player;
 
+// // Player condition 21: touching a contact of kind 0xA (sub-kinds 3 and 9 excluded) while the blocked movement (scratch 0x1F800000, move - vel) points against the facing. Walk/run states 3/4/5/7 -> 0x26 with action 10.
 s32 func_80065420(void) {
     ScratchPad *sp;
     u32 val;

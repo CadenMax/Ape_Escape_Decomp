@@ -15,6 +15,7 @@ typedef struct {
 extern Struct_800BBD84 D_800BBD84;
 extern void func_80015AE0(void *, s32);
 
+// Room_Enter room-file section 17: builds model D_800BBD84; used by func_80071A58 for entry type 2.
 void func_800716F4(UnkArg800716F4 *arg0) {
     func_80015AE0(&D_800BBD84, (s32)((char *)arg0 + arg0->unk4 * 4));
     D_800BBD84.unk18 = (void *)((char *)arg0 + arg0->unk8 * 4);

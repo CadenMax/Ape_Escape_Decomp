@@ -30,8 +30,8 @@ extern Player D_800EC2A0_player;
 extern State D_80142320;
 extern void func_8013EA9C(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80047578(s32, s32, s32, s32);
-extern void func_80047484(s32, s32, s32, s32);
+extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
+extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
 #define SCR ((Scratch *)0x1F800000)
 
@@ -67,7 +67,7 @@ s32 func_8013E8A8(s32 arg0) {
         sp->z = z;
         sp->z = D_800EC2A0_player.posZ - (sp->z >> 3);
     }
-    func_80047578(a, 0xC, 0x10, 0xC);
-    func_80047484(a, 0xC, 0x10, 0xC);
+    Camera_EaseAt_80047578(a, 0xC, 0x10, 0xC);
+    Camera_EaseEye_80047484(a, 0xC, 0x10, 0xC);
     return 1;
 }

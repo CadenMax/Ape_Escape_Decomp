@@ -23,7 +23,7 @@ extern s16 D_800BF730_sound[];
 extern char D_800A635C[];
 extern char D_800A6320[];
 
-extern UnkStruct8008850C *func_800882A8(void);
+extern UnkStruct8008850C *Sound_AllocLoopSlot_800882A8(void);
 extern s16 func_800A3298(s16, s16, s16, s16, s32, s32);
 extern s16 func_800A3238(s32, s32, s32);
 extern void func_800A3800();
@@ -43,7 +43,7 @@ s32 Sound_StartLoop_8008839C(s32 arg0, s32 arg1, s32 arg2) {
     base = D_800B2DC8;
     p = &base[idx];
     if (tbl[p->unk0] >= 0) {
-        obj = func_800882A8();
+        obj = Sound_AllocLoopSlot_800882A8();
         if (obj == 0) {
             func_800A3800(D_800A635C, idx);
             return -1;

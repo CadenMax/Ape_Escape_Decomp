@@ -36,7 +36,7 @@ extern s16 D_801434CE;
 extern s16 D_801434D0;
 extern s16 D_801434D2;
 
-extern s32 func_80088358(s32);
+extern s32 Sound_FindLoopHandle_80088358(s32);
 extern s32 func_80088590(s32, s32);
 extern void func_801409E8(RoomObj *, s32 *, Sub *, void *);
 
@@ -53,14 +53,14 @@ s32 func_8013FC00(s32 arg0) {
         D_800E7940.unk34 = 0;
         D_800E7940.unk38 = 0;
     } else {
-        temp = func_80088358(0x50AD);
+        temp = Sound_FindLoopHandle_80088358(0x50AD);
         D_801434C0.unk0 = temp;
         if (temp >= 0) {
             D_801434C0.unk2 = 1;
         } else {
             D_801434C0.unk2 = 0;
         }
-        temp = func_80088358(0x50AE);
+        temp = Sound_FindLoopHandle_80088358(0x50AE);
         D_801434C4.unk0 = temp;
         if (temp >= 0) {
             D_801434C4.unk2 = 1;

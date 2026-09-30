@@ -5,9 +5,9 @@
 
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
-extern s32 func_80046638(s32 arg0, s32 arg1, s32 arg2);
+extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void func_80071814(s32 arg0, s32 arg1);
-extern void func_80069944(s32 arg0, s16 arg1, s16 arg2, s16 arg3);
+extern void Effect_SpawnXYZ_80069944(s32 arg0, s16 arg1, s16 arg2, s16 arg3);
 
 s32 func_80091258(SpawnEntry *arg0) {
     RoomObj *ent;
@@ -20,7 +20,7 @@ s32 func_80091258(SpawnEntry *arg0) {
     }
 
     ent = &D_800EC410.roomObjs[arg0->roomObj];
-    angle = func_80046638(D_800EC2A0_player.posX - ent->x, D_800EC2A0_player.posY - ent->y, D_800EC2A0_player.posZ - ent->z);
+    angle = Vec_Length_80046638(D_800EC2A0_player.posX - ent->x, D_800EC2A0_player.posY - ent->y, D_800EC2A0_player.posZ - ent->z);
     switch (arg0->state) {
     case 0:
         if (angle < arg0->unkE) {
@@ -35,7 +35,7 @@ s32 func_80091258(SpawnEntry *arg0) {
     case 1:
         if (angle < arg0->unkE && ent->contact >= 0 && arg0->unk10 == 0) {
             func_80071814(arg0->unk14, arg0->unk12);
-            func_80069944(0x112, ent->x, ent->y - 0xBE, ent->z);
+            Effect_SpawnXYZ_80069944(0x112, ent->x, ent->y - 0xBE, ent->z);
         }
         break;
     case 2:
@@ -45,7 +45,7 @@ s32 func_80091258(SpawnEntry *arg0) {
             arg0->state = 0;
         } else if (ent->contact >= 0) {
             func_80071814(arg0->unk14, arg0->unk12);
-            func_80069944(0x112, ent->x, ent->y - 0xBE, ent->z);
+            Effect_SpawnXYZ_80069944(0x112, ent->x, ent->y - 0xBE, ent->z);
         }
         break;
     }

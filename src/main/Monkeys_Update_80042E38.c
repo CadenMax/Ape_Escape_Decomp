@@ -13,11 +13,11 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern Monkey D_800E55C0_monkeys[];
 
 extern s32 func_80033A0C(void);
-extern s32 func_80033CA0(void);
+extern s32 Monkey_IsHitReacting_80033CA0(void);
 extern void Monkeys_ThinkNear_800424F4(void);
 extern void Monkeys_UpdateNear_80042B88(void);
 extern void func_8003A354(void);
-extern void func_800337E4(void);
+extern void Monkeys_UpdateVoiceQueue_800337E4(void);
 extern void Monkeys_SelectNearest_800426E4(void);
 
 // Per-frame monkey driver, called by Game_InGame. Walks the 8 slots of
@@ -36,7 +36,7 @@ s32 Monkeys_Update_80042E38(void) {
     for (i = 0; i < 8; i++) {
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
         if ((u32)((D_800B4DC8_curMonkey->flags.w >> 21) & 1) == 1) {
-            if (D_800B4DC8_curMonkey->state != 4 || func_80033CA0() == 0) {
+            if (D_800B4DC8_curMonkey->state != 4 || Monkey_IsHitReacting_80033CA0() == 0) {
                 D_800B4DC8_curMonkey->unk154 = -1;
                 D_800B4DC8_curMonkey->flags.w &= ~0x200000;
             }
@@ -51,7 +51,7 @@ s32 Monkeys_Update_80042E38(void) {
         }
         Monkeys_UpdateNear_80042B88();
         func_8003A354();
-        func_800337E4();
+        Monkeys_UpdateVoiceQueue_800337E4();
         if (D_800AECF0 != D_800EC410.totalMonkeys || D_800AECF2 != D_800AEC46_aliveMonkeys || D_800AEC40 % 30 == 0) {
             Monkeys_SelectNearest_800426E4();
         }

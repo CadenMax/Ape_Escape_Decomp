@@ -6,10 +6,10 @@ typedef struct { s16 p0,state,p4,timer,p8,pA,index,limit,ready; } Actor;
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2CC;
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 extern void func_8009B890(s32);
 extern s32 func_8009B880(void);
-extern void func_80087534(void);
+extern void Sound_StartBGM_80087534(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void EventCam_Start_8004D3BC(s32);
 extern void Game_Transition_8005D130(s32,s32,s32);
@@ -19,14 +19,14 @@ s32 func_801437E8(Actor* actor) {
     case 0:
         if (D_800EC2CC <= 0x40) return 0;
         actor->state=1;
-        func_800870A8(2);
+        Sound_StopAndUnload_800870A8(2);
         func_8009B890(0xC);
         return 0;
     case 1:
         if (func_8009B880() != 0) return 0;
         actor->state=3;
         actor->ready=0;
-        func_80087534();
+        Sound_StartBGM_80087534();
         return 0;
     case 2:
         if (D_800EC2CC <= 0x40) return 0;

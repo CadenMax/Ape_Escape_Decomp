@@ -3,6 +3,7 @@
 extern u16 D_800AE9D0;
 extern u32 D_800F5284;
 
+// // Item-drop reroll for rolled kind 7: returns 3 unless D_800F5284 & 8, else 6 or 7 at random (D_800AE9D0 LCG).
 s32 func_8008380C(void) {
     s32 ret;
     u32 val;

@@ -15,7 +15,7 @@ typedef struct {
 extern s32 D_800AF3CC;
 extern s32 D_800AF3D0;
 
-extern s32 func_80046638(s32, s32, s32);
+extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s32 func_800303E0(s32);
 int abs(int);
 
@@ -32,7 +32,7 @@ s32 func_800500F8(s16 arg0, Box *arg1, Pos *arg2, s32 *arg3) {
         if (abs(arg2->x) > arg1->unk0) {
             return 0;
         }
-        d = func_80046638(arg2->y, 0, arg2->z);
+        d = Vec_Length_80046638(arg2->y, 0, arg2->z);
         if (arg2->y < 0) {
             r = arg1->unk4;
             if (r - 0x100 < d) {
@@ -69,7 +69,7 @@ s32 func_800500F8(s16 arg0, Box *arg1, Pos *arg2, s32 *arg3) {
         if (abs(arg2->z) > arg1->unk4) {
             return 0;
         }
-        d = func_80046638(arg2->y, 0, arg2->x);
+        d = Vec_Length_80046638(arg2->y, 0, arg2->x);
         if (arg2->y < 0) {
             r = arg1->unk0;
             if (r - 0x100 < d) {

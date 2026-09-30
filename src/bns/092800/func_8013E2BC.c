@@ -60,12 +60,12 @@ extern u8 D_80142260[];
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Collision_Set_80071EA4(s32, VECTOR *, void *);
-extern void func_8007CDE8(Pos3 *);
-extern void func_80072078(VECTOR *);
-extern void func_8007CE24(Pos3 *);
+extern void Target_Add_8007CDE8(Pos3 *);
+extern void Collision_Remove_80072078(VECTOR *);
+extern void Target_Remove_8007CE24(Pos3 *);
 extern void func_8013DE94(SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80070BD0(Pos3 *, s32, s32, s32);
+extern void Effect_SpawnZigzag_80070BD0(Pos3 *, s32, s32, s32);
 extern void func_8013D890(u8 *, void *, s32, s16);
 extern s32 func_8013D63C(Obj *, VECTOR *, s32);
 
@@ -105,11 +105,11 @@ void func_8013E2BC(void) {
             o->unk4A = 0x200;
             o->unk44 = 0x60;
             o->unk46 = 0x40;
-            func_8007CDE8(&o->cur);
+            Target_Add_8007CDE8(&o->cur);
         } else if (o->state == 3) {
             o->state = 0;
-            func_80072078(&o->pos);
-            func_8007CE24(&o->cur);
+            Collision_Remove_80072078(&o->pos);
+            Target_Remove_8007CE24(&o->cur);
         } else {
             o->pos.vx += o->vel.vx;
             o->pos.vy += o->vel.vy;
@@ -153,7 +153,7 @@ void func_8013E2BC(void) {
                     o->state = 2;
                 }
                 if ((o->timer & 3) == 0) {
-                    func_80070BD0(&o->cur, 1, 0, 0x20);
+                    Effect_SpawnZigzag_80070BD0(&o->cur, 1, 0, 0x20);
                 }
             }
             d.vx = D_800EC2A0_player.posX - o->pos.vx;

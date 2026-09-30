@@ -39,7 +39,7 @@ extern ObjA D_80137870[];
 extern ObjB D_80137980[];
 extern ObjC D_801378C0[];
 
-extern void func_8008C0FC(void);
+extern void Mem_Init_8008C0FC(void);
 extern void func_80015B50(ObjA *, u32 *);
 extern void func_80015AE0(ObjA *, u32 *);
 extern void func_80015D30(ObjB *, u32 *);
@@ -53,7 +53,7 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
     u32 *p;
     s32 i;
 
-    func_8008C0FC();
+    Mem_Init_8008C0FC();
     for (i = 0; i < 4; i += 2) {
         o = &D_80137870[i >> 1];
         if (i == 0) {

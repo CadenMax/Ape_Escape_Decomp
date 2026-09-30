@@ -11,7 +11,7 @@ typedef struct {
 
 extern void func_8006B42C(SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void *func_800721D0(s32);
+extern void *Collision_GetShape_800721D0(s32);
 extern s32 Zako_TakeDamage_800525C0(Zako *, void *);
 extern void func_8013FC78(Zako *);
 extern void func_8013FCB4(Zako *);
@@ -33,7 +33,7 @@ s32 func_8013FD00(Zako *arg0) {
     Obj_PlaySE_80055424(arg0, 0x15);
     Obj_PlaySE_80055424(arg0, 0xB9);
     arg0->hitFlash = 0x14;
-    if (Zako_TakeDamage_800525C0(arg0, func_800721D0((u16)entry->unk2C & 0xFFF))) {
+    if (Zako_TakeDamage_800525C0(arg0, Collision_GetShape_800721D0((u16)entry->unk2C & 0xFFF))) {
         func_8013FC78(arg0);
         func_8013FCB4(arg0);
     }

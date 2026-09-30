@@ -31,9 +31,10 @@ typedef struct {
 
 extern Actor *D_800B4DB8;
 extern Monkey *D_800B4DC8_curMonkey;
-extern void func_80034F18(u16 arg0, UVec *arg1);
-extern s16 func_800348EC(Vec3s *a, Vec3s *b);
+extern void Monkey_NodePos_80034F18(u16 arg0, UVec *arg1);
+extern s16 Vec_DotXZ_800348EC(Vec3s *a, Vec3s *b);
 
+// // Vec_DotXZ of (to target) with (to nodeHistory[0]) and with (to nodeHistory[1]); outputs for Monkey_AvoidTargetEdge.
 void func_8003B554(s16 *arg0, s16 *arg1) {
     Vec3s sp10;
     Vec3s sp18;
@@ -43,15 +44,15 @@ void func_8003B554(s16 *arg0, s16 *arg1) {
     sp18.y = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->posY;
     sp18.z = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->posZ;
 
-    func_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp20);
+    Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp20);
     sp10.x = sp20.vx - D_800B4DC8_curMonkey->posX;
     sp10.y = sp20.vy - D_800B4DC8_curMonkey->posY;
     sp10.z = sp20.vz - D_800B4DC8_curMonkey->posZ;
-    *arg0 = func_800348EC(&sp18, &sp10);
+    *arg0 = Vec_DotXZ_800348EC(&sp18, &sp10);
 
-    func_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], &sp20);
+    Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], &sp20);
     sp10.x = sp20.vx - D_800B4DC8_curMonkey->posX;
     sp10.y = sp20.vy - D_800B4DC8_curMonkey->posY;
     sp10.z = sp20.vz - D_800B4DC8_curMonkey->posZ;
-    *arg1 = func_800348EC(&sp18, &sp10);
+    *arg1 = Vec_DotXZ_800348EC(&sp18, &sp10);
 }

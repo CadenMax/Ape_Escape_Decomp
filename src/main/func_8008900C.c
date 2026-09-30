@@ -48,10 +48,11 @@ extern struct StructEC410 {
 } D_800EC410;
 
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8008AB4C(Struct8008900C *, Vec3s16 *, s16);
-extern s16 func_80088ACC(Struct8008900C *);
-extern s32 func_8008B484(Struct8008900C *, s16, s16, s16 *);
+extern void RoomObj_MoveRiders_8008AB4C(Struct8008900C *, Vec3s16 *, s16);
+extern s16 RoomObj_AreaMask_80088ACC(Struct8008900C *);
+extern s32 RoomObj_ProbeGround_8008B484(Struct8008900C *, s16, s16, s16 *);
 
+// // D_800B3404[1] room-object handler: falls with gravity (+0x10 per frame) to RoomObj_ProbeGround; while player stateFlags & 0xF0 == 0x70 (and unk32 >= 0) it moves by the player's moveX/moveZ instead, halving the step until clear, with SE 0xAE / 0xB1 by surface every 0x18 frames.
 s32 func_8008900C(Struct8008900C *arg0, s16 arg1) {
     Vec3s16 sp10;
     s16 sp18;
@@ -77,9 +78,9 @@ s32 func_8008900C(Struct8008900C *arg0, s16 arg1) {
     }
 
     if (arg0->unk32 < 0 || (D_800EC2A0_player.stateFlags & 0xF0) != 0x70) {
-        func_8008B484(arg0, 0, 0, &sp18);
+        RoomObj_ProbeGround_8008B484(arg0, 0, 0, &sp18);
         if ((arg0->unk34 != 0 || arg0->unk36 != 0) &&
-            (func_8008B484(arg0, arg0->unk34, arg0->unk36, &sp1A), sp18 < sp1A)) {
+            (RoomObj_ProbeGround_8008B484(arg0, arg0->unk34, arg0->unk36, &sp1A), sp18 < sp1A)) {
             sp10.x = arg0->unk34;
             sp18 = sp1A;
             sp10.z = arg0->unk36;
@@ -101,7 +102,7 @@ s32 func_8008900C(Struct8008900C *arg0, s16 arg1) {
     } else {
         sp10.x = D_800EC2A0_player.moveX;
         sp10.z = D_800EC2A0_player.moveZ;
-        while (func_8008B484(arg0, sp10.x, sp10.z, &sp18) != 0) {
+        while (RoomObj_ProbeGround_8008B484(arg0, sp10.x, sp10.z, &sp18) != 0) {
             dx = sp10.x / 2;
             dz = sp10.z / 2;
             if (dx == 0 && dz == 0) {
@@ -133,12 +134,12 @@ s32 func_8008900C(Struct8008900C *arg0, s16 arg1) {
         D_800B4E24[arg0->unkE].posY += sp10.y;
         D_800B4E24[arg0->unkE].posZ += sp10.z;
     }
-    func_8008AB4C(arg0, &sp10, arg1);
+    RoomObj_MoveRiders_8008AB4C(arg0, &sp10, arg1);
     arg0->unk0 += sp10.x;
     arg0->unk2 += sp10.y;
     arg0->unk4 += sp10.z;
     arg0->unk34 = sp10.x;
     arg0->unk36 = sp10.z;
-    arg0->unk20 = func_80088ACC(arg0);
+    arg0->unk20 = RoomObj_AreaMask_80088ACC(arg0);
     return 0;
 }

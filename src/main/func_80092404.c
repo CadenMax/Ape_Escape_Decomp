@@ -32,7 +32,7 @@ typedef struct {
 extern Player D_800EC2A0_player;
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
-extern s32 func_80043420(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
 s32 func_80092404(Arg *a, Thing *t) {
     s32 hit;
@@ -196,7 +196,7 @@ s32 func_80092404(Arg *a, Thing *t) {
     if ((D_800EC2A0_player.posX - t->unk0 >= 0 ? D_800EC2A0_player.posX - t->unk0 : t->unk0 - D_800EC2A0_player.posX) < t->unk6 &&
         (D_800EC2A0_player.posZ - t->unk4 >= 0 ? D_800EC2A0_player.posZ - t->unk4 : t->unk4 - D_800EC2A0_player.posZ) < t->unkA) {
         c2 = &D_800EC2A0_player;
-        v = func_80043420(c2->posX, c2->posY + c2->moveY, c2->posZ);
+        v = Ground_GetHeight_80043420(c2->posX, c2->posY + c2->moveY, c2->posZ);
         if (v < c2->posY + c2->moveY) {
             c2->posY = v;
         }

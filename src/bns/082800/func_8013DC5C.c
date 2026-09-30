@@ -18,7 +18,7 @@ typedef struct Actor {
 extern Game D_800EC410;
 extern s16 D_800EC2F8;
 
-extern s16 func_800879B8(s32 arg0, s32 arg1);
+extern s16 Sound_PlayLooped_800879B8(s32 arg0, s32 arg1);
 extern void EventCam_Start_8004D3BC(s32 arg0);
 extern void Sound_StopSE_80088144(s32 arg0, s32 arg1);
 
@@ -37,7 +37,7 @@ s32 func_8013DC5C(Actor *arg0) {
         p += temp;
         v = p->state;
         if (v == 1) {
-            arg0->unk12 = func_800879B8(0, 0xB9);
+            arg0->unk12 = Sound_PlayLooped_800879B8(0, 0xB9);
             EventCam_Start_8004D3BC(arg0->unkC - 1);
             D_800EC410.unk8100 = 7;
             D_800EC2F8 = -1;

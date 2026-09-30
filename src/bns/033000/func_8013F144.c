@@ -3,7 +3,7 @@
 
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern s32 func_800465A4(s32);
+extern s32 Math_Sqrt_800465A4(s32);
 extern void Zako_SetMoveDir_80055544(Zako *, s16 *, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 
@@ -18,7 +18,7 @@ void func_8013F144(Zako *arg0) {
     arg0->velZ = arg0->homeZ + ((func_8002FB70(arg0->unkAA) * arg0->unkA6) >> 12) - arg0->posZ;
     z = (u16)arg0->homeY + 0x1F4 - arg0->posY;
     arg0->velY = z;
-    dist = func_800465A4(arg0->velX * arg0->velX + arg0->velZ * arg0->velZ + z * z);
+    dist = Math_Sqrt_800465A4(arg0->velX * arg0->velX + arg0->velZ * arg0->velZ + z * z);
     if (dist >= 0x15) {
         dist = 0x14;
     }

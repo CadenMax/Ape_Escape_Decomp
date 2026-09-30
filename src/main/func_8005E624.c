@@ -18,6 +18,7 @@ extern Game D_800EC410;
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 extern s32 D_800EC310[];
 
+// // Debug bar at (10, 0x28) whose length and colour follow the low nibble of the player's stateFlags (D_800EC310 = player +0x70). No C caller.
 void func_8005E624(void) {
     Prim *p = D_800EC410.prim;
     s32 k;

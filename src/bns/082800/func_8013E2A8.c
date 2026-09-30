@@ -18,7 +18,7 @@ typedef struct Actor {
 } Actor;
 
 extern Game D_800EC410;
-extern s16 func_800879B8(s32, s32);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
 
 s32 func_8013E2A8(Actor *arg0) {
     SpawnEntry *e = &D_800EC410.spawnEntries[arg0->unk8];
@@ -35,7 +35,7 @@ s32 func_8013E2A8(Actor *arg0) {
         f = &D_800EC410.roomObjs[arg0->unk4];
         arg0->unk14 = f->unk2A;
         arg0->unk16 = D_800EC410.roomObjs[arg0->unk4 + 1].unk2A;
-        arg0->unk12 = func_800879B8(0, 0xB4);
+        arg0->unk12 = Sound_PlayLooped_800879B8(0, 0xB4);
     }
     arg0->unk6 = 0;
     return 0;

@@ -3,8 +3,9 @@
 
 extern Monkey *D_800B4DC8_curMonkey;
 extern s32 func_80033A0C(void);
-extern s32 func_80033240(s32 a);
+extern s32 Monkey_SetAction_80033240(s32 a);
 
+// // Starts action 0x1A (edge flag 0x20); unkEC = nodeHistory[1]; saves jumpStart in the func_80033A0C mode. Room 0x24 plays loop sound 0x602D during 0x1A (Monkey_Draw).
 void func_80035FDC(void) {
     D_800B4DC8_curMonkey->unkEC = D_800B4DC8_curMonkey->nodeHistory[1];
     if (func_80033A0C() != 0) {
@@ -12,5 +13,5 @@ void func_80035FDC(void) {
         D_800B4DC8_curMonkey->jumpStart.vy = D_800B4DC8_curMonkey->posY;
         D_800B4DC8_curMonkey->jumpStart.vz = D_800B4DC8_curMonkey->posZ;
     }
-    func_80033240(0x1A);
+    Monkey_SetAction_80033240(0x1A);
 }

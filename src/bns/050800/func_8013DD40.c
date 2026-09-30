@@ -17,13 +17,13 @@ extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_8013D804(void);
 extern void func_80058154(Zako *, s32);
-extern s8 func_8008850C(s32, s32, s32 *);
+extern s8 Sound_AddLoopEntry_8008850C(s32, s32, s32 *);
 extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern s16 Zako_IsNearPathPoint_8005848C(Zako *, s32 *, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void func_8013D89C(Zako *);
-extern void func_800881F8(s32);
+extern void Sound_FreeLoopSlot_800881F8(s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 
@@ -54,7 +54,7 @@ void func_8013DD40(Zako *obj) {
     switch (obj->state) {
     case 1:
         if (obj->pathIdx == 2) {
-            obj->unk7C = func_8008850C(0x707C, 0x1000, &obj->posX);
+            obj->unk7C = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
             obj->state = 2;
             obj->unk8F = 0x11;
         }
@@ -73,7 +73,7 @@ void func_8013DD40(Zako *obj) {
         break;
     case 3:
         func_8013D89C(obj);
-        func_800881F8(obj->unk7C);
+        Sound_FreeLoopSlot_800881F8(obj->unk7C);
         Obj_PlaySE_80055424(obj, 0xBD);
         D_800E7860.unk1--;
         Zako_Kill_80051EB8(obj, 0);

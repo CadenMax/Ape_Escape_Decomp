@@ -16,7 +16,7 @@ extern u8 *Results_NthString_801361D8(u8 *, s32);
 extern void Results_DrawText_801372CC(u8 *);
 extern s16 *TimeAttack_RankTimes_80097F40(u16);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
-extern void func_8005F6BC(s32, s32, s32, s16 *);
+extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s16 *);
 
 // Time-attack block of the results screen (seen in PCSX-Redux): "Clear Time"
 // (D_800EC410+0x8148), "Best Time" (+0x814C), "New Record." when faster, and
@@ -54,6 +54,6 @@ void Results_DrawTimeAttack_8013849C(void) {
         } else {
             Results_DrawText_801372CC(Results_NthString_801361D8(D_80139B08_timeAttackText, 5));
         }
-        func_8005F6BC(0x7C, 0xAC, val, ptr);
+        Hud_DrawRankIcon_8005F6BC(0x7C, 0xAC, val, ptr);
     }
 }

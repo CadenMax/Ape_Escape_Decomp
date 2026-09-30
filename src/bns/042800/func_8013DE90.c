@@ -6,7 +6,7 @@
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern s32 func_8008FD10(s32, SpawnEntry *);
+extern s32 Gimmick_Trigger_8008FD10(s32, SpawnEntry *);
 
 s32 func_8013DE90(SpawnEntry *arg0) {
     RoomObj *sp;
@@ -22,7 +22,7 @@ s32 func_8013DE90(SpawnEntry *arg0) {
         sp->kind = (sp->kind & 0xF0FF) | 0x500;
     } else {
         arg0->state = 2;
-        func_8008FD10(arg0->unkC, arg0);
+        Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
         idx = sp->model;
         if (idx >= 0) {
             D_800B4E24[idx].areaMask = 0;

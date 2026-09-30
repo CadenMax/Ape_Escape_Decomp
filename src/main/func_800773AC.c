@@ -25,9 +25,10 @@ typedef struct StructC {
 } StructC;
 
 extern StructB *D_800B2194;
-extern s32 func_8004F568(StructA *arg0, StructB *arg1);
+extern s32 Ground_RampObjHeight_8004F568(StructA *arg0, StructB *arg1);
 extern s32 func_800504B0(void *arg0, s32 arg1, s16 arg2, s32 arg3);
 
+// Room-object shape 1 (D_800B21E8): thin wall along x or z (sub-types 0x4A/0x4C along z) with the height from func_8004F568.
 s32 func_800773AC(StructA *arg0, StructC *arg1, StructC *arg2) {
     StructB *p;
     s32 dist;
@@ -41,7 +42,7 @@ s32 func_800773AC(StructA *arg0, StructC *arg1, StructC *arg2) {
     dx = p->unk0 - arg0->unk0;
     dz = p->unk8 - arg0->unk4;
     if ((arg0->unk10 == 0x4A) || (arg0->unk10 == 0x4C)) {
-        temp = func_8004F568(arg0, p);
+        temp = Ground_RampObjHeight_8004F568(arg0, p);
         if (temp == 0) {
             return 0;
         }
@@ -55,7 +56,7 @@ s32 func_800773AC(StructA *arg0, StructC *arg1, StructC *arg2) {
             arg2->unk8 = -dist - dz;
         }
     } else {
-        temp = func_8004F568(arg0, p);
+        temp = Ground_RampObjHeight_8004F568(arg0, p);
         if (temp == 0) {
             return 0;
         }

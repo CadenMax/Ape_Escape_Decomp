@@ -10,9 +10,9 @@ extern s16 D_800EC2F8, D_801434C0, D_801434C4;
 extern RoomModel *D_800B4E24;
 extern void func_801402D8(RoomObj*);
 extern void func_801402F8(void);
-extern void func_8007B3D4(s32);
+extern void Player_SetMode_8007B3D4(s32);
 extern s16 func_80140374(RoomObj*);
-extern void func_80087C7C(s32,s32,s32,s32);
+extern void Sound_ScaleSEVolume_80087C7C(s32,s32,s32,s32);
 s32 func_80140FE0(Actor* actor) {
     RoomObj* entry = &D_800EC410.roomObjs[actor->index];
     switch (actor->state) {
@@ -21,7 +21,7 @@ s32 func_80140FE0(Actor* actor) {
         actor->state=1;
         func_801402D8(entry);
         func_801402F8();
-        func_8007B3D4(0);
+        Player_SetMode_8007B3D4(0);
         D_800EC2A0_player.posX=entry->x;
         D_800EC2A0_player.posY=entry->y-entry->sizeY;
         D_800EC2A0_player.posZ=entry->z;
@@ -43,8 +43,8 @@ s32 func_80140FE0(Actor* actor) {
         actor->timer=60;
         break;
     case 4:
-        func_80087C7C(0xAD,D_801434C0,actor->timer,60);
-        func_80087C7C(0xAE,D_801434C4,actor->timer,60);
+        Sound_ScaleSEVolume_80087C7C(0xAD,D_801434C0,actor->timer,60);
+        Sound_ScaleSEVolume_80087C7C(0xAE,D_801434C4,actor->timer,60);
         if (--actor->timer <= 0) {
             actor->state=5;
             func_801402F8();

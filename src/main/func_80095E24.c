@@ -75,14 +75,14 @@ extern s32 D_800DFE90;
 extern s32 D_800DFEB8;
 extern s32 D_800DFEBC;
 
-extern s32 func_8008658C(Pair *);
+extern s32 Sound_GetVolume_8008658C(Pair *);
 
 s32 func_80095E24(void) {
     Pair t;
     s32 m;
 
     D_800E00D8.unk14 = 0;
-    func_8008658C(&t);
+    Sound_GetVolume_8008658C(&t);
     m = 0xFF0000;
     D_800E00D8.unk14 |= (t.a << 16) & m;
     D_800E00D8.unk14 |= (u8)t.b << 24;

@@ -20,7 +20,7 @@ typedef struct UPos {
 extern u16 D_800AE9D0;
 extern Particle D_801429C0[32];
 
-extern s16 func_80043420(s16, s16, s16);
+extern s16 Ground_GetHeight_80043420(s16, s16, s16);
 
 void func_801407E4(UPos *arg0, s32 arg1) {
     s32 i;
@@ -32,7 +32,7 @@ void func_801407E4(UPos *arg0, s32 arg1) {
     x = arg0->x;
     y = arg0->y;
     z = arg0->z;
-    ang = func_80043420((s16) arg0->x, (s16) arg0->y, (s16) arg0->z);
+    ang = Ground_GetHeight_80043420((s16) arg0->x, (s16) arg0->y, (s16) arg0->z);
 
     for (i = 0x1F; i >= 0; i--) {
         if (D_801429C0[i].unkB == 0) {

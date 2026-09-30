@@ -32,7 +32,7 @@ extern Body D_8013FDB0[];
 extern void func_8013A2DC(void);
 extern void func_801394C0(void);
 extern void func_801394E4(void);
-extern void func_80069560(void);
+extern void Effects_Init_80069560(void);
 extern void func_8006AA10(void);
 extern void func_8013C830(void);
 
@@ -51,7 +51,7 @@ void func_801388A0(void) {
     func_8013A2DC();
     func_801394C0();
     func_801394E4();
-    func_80069560();
+    Effects_Init_80069560();
     func_8006AA10();
     func_8013C830();
     for (i = 0; i < 2; i++) {

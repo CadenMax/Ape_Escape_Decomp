@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 func_800721D0(s32);
+extern s32 Collision_GetShape_800721D0(s32);
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern s32 Zako_TakeDamage_800525C0(Zako *, s32);
 extern void Zako_ApplyKnockback_8005242C(Zako *, s32);
@@ -15,7 +15,7 @@ s32 func_8013E058(Zako *arg0) {
         return 0;
     }
     if ((arg0->contact >> 28) == 0xB) {
-        t = func_800721D0((u16)arg0->contact & 0xFFF);
+        t = Collision_GetShape_800721D0((u16)arg0->contact & 0xFFF);
         Zako_DisableCollision_80051E54(arg0);
         if (Zako_TakeDamage_800525C0(arg0, t) != 0) {
             Zako_ApplyKnockback_8005242C(arg0, t);

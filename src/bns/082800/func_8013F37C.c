@@ -24,9 +24,9 @@ typedef struct LocalVec {
 extern Player D_800EC2A0_player;
 extern u16 D_800E698A;
 
-extern void func_8004B914(s32, s32, LocalVec *);
-extern void func_80047578(s32, s32, s32, s32);
-extern void func_80047484(s32, s32, s32, s32);
+extern void Camera_GetAimPoint_8004B914(s32, s32, LocalVec *);
+extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
+extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
 void func_8013F37C(s32 arg0) {
     ScratchPad *sp;
@@ -36,14 +36,14 @@ void func_8013F37C(s32 arg0) {
     sp->unk10 = D_800EC2A0_player.posX;
     sp->unk12 = D_800EC2A0_player.posY;
     sp->unk14 = D_800EC2A0_player.posZ;
-    func_8004B914(arg0, 2, &vec);
+    Camera_GetAimPoint_8004B914(arg0, 2, &vec);
     vec.y += D_800E698A;
     sp->unk08 = (vec.x + (s16)sp->unk10) / 2;
     sp->unk0A = D_800EC2A0_player.posY - 0x190;
     sp->unk0C = (vec.z + (s16)sp->unk14) / 2;
-    func_80047578(arg0, 6, 6, 6);
+    Camera_EaseAt_80047578(arg0, 6, 6, 6);
     sp->unk00 = sp->unk10 + 0x800;
     sp->unk04 = (vec.z * 3 + (s16)sp->unk14) / 4;
     sp->unk02 = sp->unk0A - 0x190;
-    func_80047484(arg0, 6, 2, 6);
+    Camera_EaseEye_80047484(arg0, 6, 2, 6);
 }

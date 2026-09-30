@@ -12,7 +12,7 @@ typedef struct Unk80141F6C {
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 
-extern void func_80086488(s32, s32);
+extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern s32 func_8009B880(void);
 extern void func_8009B890(s32);
 
@@ -37,7 +37,7 @@ s32 func_80141F6C(Unk80141F6C *arg0) {
                 }
                 arg0->unk2 = 4;
                 arg0->unk6 = 0;
-                func_80086488(2, 0x28);
+                Sound_SetBGMVolume_80086488(2, 0x28);
                 func_8009B890(4);
                 return 0;
             }
@@ -46,7 +46,7 @@ s32 func_80141F6C(Unk80141F6C *arg0) {
                 return 0;
             }
             arg0->unk2 = 5;
-            func_80086488(0, 0);
+            Sound_SetBGMVolume_80086488(0, 0);
         }
     }
     return 0;

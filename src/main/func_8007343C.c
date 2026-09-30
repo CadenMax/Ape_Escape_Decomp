@@ -21,6 +21,7 @@ typedef struct {
 
 extern StructB2190 *D_800B2190;
 
+// Offsets the x or z of grid probes 1-7 in D_800B2190 by ±0x200 so Collision_GatherNearby samples the quadrant's neighbouring cells.
 s32 func_8007343C(s32 arg0, s32 arg1) {
     D_800B2190->unk14 = (u16) (D_800B2190->unk14 + arg1);
     D_800B2190->unk24 = (u16) (D_800B2190->unk24 + arg1);

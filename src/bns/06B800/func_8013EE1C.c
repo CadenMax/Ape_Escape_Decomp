@@ -15,7 +15,7 @@ extern s32 D_8014389C;
 extern s32 D_80143898;
 
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
-extern s32 func_800721D0(s32);
+extern s32 Collision_GetShape_800721D0(s32);
 extern s32 Zako_TakeDamage_800525C0(Zako *, s32);
 extern void func_8006B42C(SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -32,7 +32,7 @@ s32 func_8013EE1C(Zako *arg0) {
         return 0;
     }
     Obj_TurnToward_8005687C(arg0, (s16) (D_800EC2A0_player.posX - arg0->posX), (s16) (D_800EC2A0_player.posZ - arg0->posZ), 0, 0x1000);
-    if (Zako_TakeDamage_800525C0(arg0, func_800721D0((u16) temp_s1->unk2C & 0xFFF)) != 0) {
+    if (Zako_TakeDamage_800525C0(arg0, Collision_GetShape_800721D0((u16) temp_s1->unk2C & 0xFFF)) != 0) {
         if (arg0->type == 0x2C) {
             arg0->state = 8;
         } else {

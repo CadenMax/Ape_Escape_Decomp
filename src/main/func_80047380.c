@@ -25,6 +25,7 @@ typedef struct {
 extern void func_800A3820(void *, s32, s32);
 extern void func_80030200(Vec8 *, Vec8 *);
 
+// scratch +0x78 = -(focusDir . unit(eye->focus)) and +0x74 = their cross product (returned): how far the focus faces toward / across the camera; callers Camera_StartRecenter, Camera_TrackFocus, func_8004B61C
 s32 func_80047380(CameraActor *arg0) {
     Vec8 sp10;
     Vec8 sp18;

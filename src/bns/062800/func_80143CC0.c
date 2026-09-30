@@ -18,8 +18,8 @@ typedef struct SoundObj {
 
 extern Game D_800EC410;
 
-extern s16 func_800879B8(s32 a, s32 b);
-extern void func_80087C0C(s32 a, s32 b, s32 c, RoomObj *d);
+extern s16 Sound_PlayLooped_800879B8(s32 a, s32 b);
+extern void Sound_SetSEPosVolume_80087C0C(s32 a, s32 b, s32 c, RoomObj *d);
 extern void Sound_StopSE_80088144(s32 a, s32 b);
 extern void func_80143E94(RoomObj *a, SoundObj *b);
 
@@ -67,9 +67,9 @@ s32 func_80143CC0(SoundObj *arg0, s32 arg1) {
 
     if (arg0->unk6 != arg0->unk10) {
         if (arg0->unk14 < 0) {
-            arg0->unk14 = func_800879B8(1, 0x7F);
+            arg0->unk14 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            func_80087C0C(0x7F, arg0->unk14, 0x1800, sp);
+            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->unk14, 0x1800, sp);
         }
     } else if (arg0->unk14 >= 0) {
         Sound_StopSE_80088144(0x7F, arg0->unk14);

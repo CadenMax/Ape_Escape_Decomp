@@ -56,7 +56,7 @@ extern s32 func_80138ABC(void);
 extern s32 func_80096390(s32);
 extern s32 func_8013734C(s16, u8 *);
 extern void func_80136FF0(void);
-extern void func_8008C0FC(void);
+extern void Mem_Init_8008C0FC(void);
 extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void func_80015C54(Model *, void *);
 extern void func_8002FB10(s32);
@@ -110,7 +110,7 @@ s32 func_80136CC4(void) {
     D_801391B6 = 0;
     D_801391B8 = 0x1E;
     func_80136FF0();
-    func_8008C0FC();
+    Mem_Init_8008C0FC();
     count = archive->count;
     D_8013947C = (Model *)Mem_Smalloc_8008C17C(count * 32);
     for (i = 1; i <= count; i++) {

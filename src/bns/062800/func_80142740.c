@@ -15,7 +15,7 @@ typedef struct Actor {
 } Actor;
 
 extern Game D_800EC410;
-extern void func_8008FD10(s32, Actor *);
+extern void Gimmick_Trigger_8008FD10(s32, Actor *);
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_80142740(Actor *arg0) {
@@ -33,8 +33,8 @@ s32 func_80142740(Actor *arg0) {
         break;
     case 1:
         if (D_800EC410.unk8158 == 0) {
-            func_8008FD10(arg0->unkE, arg0);
-            func_8008FD10(arg0->unk10, arg0);
+            Gimmick_Trigger_8008FD10(arg0->unkE, arg0);
+            Gimmick_Trigger_8008FD10(arg0->unk10, arg0);
             temp = arg0->unkC;
             if (temp > 0) {
                 EventCam_Start_8004D3BC(temp - 1);

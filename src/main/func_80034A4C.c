@@ -13,6 +13,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern s32 func_80033A0C(void);
 extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
 
+// // Unused copy of the node-trigger test at the end of Monkey_Think (flag 4 wait, 8 near, 0x8000 far, 0x10000 object state 2).
 s32 func_80034A4C(s16 arg0) {
     s32 ret;
 

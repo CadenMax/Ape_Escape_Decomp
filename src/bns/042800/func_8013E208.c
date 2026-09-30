@@ -11,7 +11,7 @@ extern void Camera_Shake_80048A20(s32 arg0);
 extern void func_80015CE8(void *arg0, s32 arg1);
 extern void func_8006AAC0(RoomObj *arg0, s16 arg1, s32 arg2);
 extern void func_8006AB70(void);
-extern void func_80070310(RoomObj *, void *);
+extern void Effect_SpawnChunks_80070310(RoomObj *, void *);
 extern void func_8006B450(s32, s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern u8 D_8013E980[];
@@ -41,7 +41,7 @@ s32 func_8013E208(SpawnEntry *arg0) {
                 if (obj->model >= 0) {
                     D_800B4E24[obj->model].areaMask = 0;
                     Camera_Shake_80048A20(2);
-                    func_80070310(obj, D_8013E980);
+                    Effect_SpawnChunks_80070310(obj, D_8013E980);
                     func_8006B450(obj->x, obj->y, obj->z);
                     Sound_PlaySEAt_80087AF8(0x6C, obj);
                     Pad_Vibrate_8001418C(1, 0xA0, 7);

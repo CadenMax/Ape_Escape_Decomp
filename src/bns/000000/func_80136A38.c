@@ -35,7 +35,7 @@ extern void func_80026A70(void);
 extern s32 func_80025D84(CdlLOC *);
 extern void func_80025C80(s32, CdlLOC *);
 extern void func_801364A8(CdlLOC *, CdlLOC *, s32, s32);
-extern void func_80086320(s32);
+extern void Sound_SetCDVolume_80086320(s32);
 extern void func_80136ED0(s32);
 extern s32 func_800240AC(s32, s32, s32);
 extern void func_80137050(s32);
@@ -66,7 +66,7 @@ void func_80136A38(s32 arg0) {
         func_80025C80(base + func_80025D84(&b), &b);
         func_801364A8(&a, &b, 1, 0);
     }
-    func_80086320(2);
+    Sound_SetCDVolume_80086320(2);
     func_80136ED0(0);
     while (func_800240AC(9, 0, 0) == 0) {
     }

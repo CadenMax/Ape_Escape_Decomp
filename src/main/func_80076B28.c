@@ -30,10 +30,11 @@ typedef struct {
 } XZ;
 
 extern Pl *D_800B2194;
-extern s32 func_8004F9A4(StructA *, Pl *, StructC *, XZ *);
-extern void func_8004FE68(StructA *, XZ *);
+extern s32 Ground_CurvedRampHeight_8004F9A4(StructA *, Pl *, StructC *, XZ *);
+extern void Ground_CurvedRampCentre_8004FE68(StructA *, XZ *);
 extern s32 func_800303E0(s32);
 
+// Cylinder sub-shapes 0x46-0x49: ring-shaped band (radii +6 ± +0x24) with the height from func_8004F9A4; pushes off the band or reports its top.
 s32 func_80076B28(StructA *arg0, StructC *arg1, StructC *arg2) {
     XZ p;
     XZ q;
@@ -50,7 +51,7 @@ s32 func_80076B28(StructA *arg0, StructC *arg1, StructC *arg2) {
     s32 nx;
     s32 nz;
 
-    h = func_8004F9A4(arg0, D_800B2194, arg1, &q);
+    h = Ground_CurvedRampHeight_8004F9A4(arg0, D_800B2194, arg1, &q);
     if (h < 0) {
         return 0;
     }
@@ -58,7 +59,7 @@ s32 func_80076B28(StructA *arg0, StructC *arg1, StructC *arg2) {
     if (D_800B2194->y < h + 0x40) {
         return 0;
     }
-    func_8004FE68(arg0, &p);
+    Ground_CurvedRampCentre_8004FE68(arg0, &p);
     r1 = arg0->unk6 - arg0->unk24;
     dx = arg0->unk24;
     r2 = dx + arg0->unk6;

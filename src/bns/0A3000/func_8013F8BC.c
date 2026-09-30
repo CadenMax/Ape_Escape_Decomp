@@ -18,8 +18,8 @@ typedef struct Part {
 } Part;
 
 extern void Obj_Countdown_800558AC(Zako *, s32);
-extern Obj *func_800721D0(s32);
-extern s32 func_80072214(s32);
+extern Obj *Collision_GetShape_800721D0(s32);
+extern s32 Collision_GetType_80072214(s32);
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
 extern void func_8013F1B0();
@@ -77,8 +77,8 @@ s32 func_8013F8BC(Zako *arg0) {
         }
     } else if (arg0->unkDD != 0) {
         if ((arg0->contact >> 28) == 0xB) {
-            obj = func_800721D0((u16) arg0->contact & 0xFFF);
-            kind = func_80072214((u16) arg0->contact & 0xFFF);
+            obj = Collision_GetShape_800721D0((u16) arg0->contact & 0xFFF);
+            kind = Collision_GetType_80072214((u16) arg0->contact & 0xFFF);
             if (((obj->unk24 & 0xFF00) != 0xD00) && (kind != 2)) {
                 arg0->prevAnim = arg0->anim;
                 arg0->anim = arg0->unkCD;

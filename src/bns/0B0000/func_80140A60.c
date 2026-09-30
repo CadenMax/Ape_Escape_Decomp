@@ -94,7 +94,7 @@ extern void func_8014081C(void);
 extern void func_80140498(s32);
 extern void func_8013F964(void);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_80070310(SVECTOR *, void *);
+extern void Effect_SpawnChunks_80070310(SVECTOR *, void *);
 extern void func_80070190(SVECTOR *, void *, s32, s32, s32, s32);
 extern void func_8013D4A4(SVECTOR *);
 extern void func_8013D9DC(void);
@@ -113,13 +113,13 @@ extern void func_80141F70(void);
 extern void func_80140738(void);
 extern void func_8013DD44(Actor *);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern void func_80083B78(s32, SVECTOR *, s32, s32);
+extern void Items_Drop_80083B78(s32, SVECTOR *, s32, s32);
 extern void func_80030BF0(SVECTOR *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern Hit *func_800721D0(s32);
-extern s32 func_80072214(s32);
-extern void func_80072078(s32 *);
+extern Hit *Collision_GetShape_800721D0(s32);
+extern s32 Collision_GetType_80072214(s32);
+extern void Collision_Remove_80072078(s32 *);
 extern void func_8013FAA4(void);
 extern void func_8013E8D4(void);
 extern void func_8013F198(void);
@@ -246,7 +246,7 @@ void func_80140A60(void) {
                 *v = D_80144460[i + 3].unk7C;
                 Effect_Spawn_80069918(6, v);
                 if (((RND() >> 8) & 3) == 0) {
-                    func_80070310(v, D_80144378);
+                    Effect_SpawnChunks_80070310(v, D_80144378);
                 }
             }
         } else if (D_80144BE8.unk10 == 0x2D) {
@@ -255,7 +255,7 @@ void func_80140A60(void) {
                 v->vy = -0x3010;
                 func_80070190(v, D_80144164, 2, 1, 2, 0);
                 v->vy += 0x80;
-                func_80070310(v, D_8014436C);
+                Effect_SpawnChunks_80070310(v, D_8014436C);
             }
             for (j = 0; j < 0x30; j++) {
                 v->vx = ((RND() >> 8) - 0x7F) << 4;
@@ -443,12 +443,12 @@ void func_80140A60(void) {
                 v->vy = -0x3010;
                 if ((u32)(i - 3) < 2) {
                     for (j = 0; j < 3; j++) {
-                        func_80083B78(1, v, 3, 0);
+                        Items_Drop_80083B78(1, v, 3, 0);
                     }
                     for (j = 0; j < 2; j++) {
-                        func_80083B78(3, v, 3, 0);
+                        Items_Drop_80083B78(3, v, 3, 0);
                     }
-                    func_80083B78(5, v, 3, 0);
+                    Items_Drop_80083B78(5, v, 3, 0);
                 }
                 func_8013D4A4(v);
                 v->vy -= ((u16)RND() >> 9) + 0x60;
@@ -507,8 +507,8 @@ void func_80140A60(void) {
             q->y = o->unk7C.vy + 0x50;
             q->z = o->unk7C.vz;
             if ((q->unk50 >> 28) == 0xB) {
-                h = func_800721D0(*(u16 *)&q->unk50 & 0xFFF);
-                k2 = func_80072214(*(u16 *)&o->unk50 & 0xFFF);
+                h = Collision_GetShape_800721D0(*(u16 *)&q->unk50 & 0xFFF);
+                k2 = Collision_GetType_80072214(*(u16 *)&o->unk50 & 0xFFF);
                 if (o != D_80144BE8.unk18 || (h->unk24 & 0xFF00) == 0xD00 || (h->unk24 & 0xFF00) == 0xF00
                     || (u32)(D_80144BE8.unkC - 0xA) >= 2 || k2 != 1) {
                     D_80144BE8.unkD = 0xC;
@@ -540,7 +540,7 @@ void func_80140A60(void) {
                     func_80140630(0x32);
                     func_8013D9DC();
                     if (--o->unk8E == 0) {
-                        func_80072078(&q->x);
+                        Collision_Remove_80072078(&q->x);
                         func_8013F78C(o, i * -0x28 + 0x14, -0x50, -8);
                         Sound_PlaySE_800878D0(0x79);
                     }

@@ -53,7 +53,7 @@ extern s32 D_800EC2D4;
 extern s16 D_801434D2;
 
 extern s32 func_800303E0(s32);
-extern void func_80087D00(s32, s32, s32);
+extern void Sound_SetSEPitch_80087D00(s32, s32, s32);
 extern s16 func_80088590(s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -110,7 +110,7 @@ s32 func_80140430(Obj *o) {
             D_800B4E70.b = 0;
         }
         if (D_800B4E70.a != D_800B4E70.b) {
-            func_80087D00(0xAD, D_801434C0.handle, D_800B4E70.b);
+            Sound_SetSEPitch_80087D00(0xAD, D_801434C0.handle, D_800B4E70.b);
         }
         D_800E7940.unk34 = D_800E7940.unk38;
         D_800B4E70.a = D_800B4E70.b;
@@ -124,7 +124,7 @@ s32 func_80140430(Obj *o) {
             D_800E7940.unk14 = 0;
             if (D_801434C0.active == 0) {
                 D_801434C0.handle = func_80088590(0, 0x50AD);
-                func_80087D00(0xAD, D_801434C0.handle, D_800B4E70.b);
+                Sound_SetSEPitch_80087D00(0xAD, D_801434C0.handle, D_800B4E70.b);
                 D_801434C0.active = 1;
                 D_800B4E70.a = 0x1000;
                 D_800B4E70.b = 0x1000;

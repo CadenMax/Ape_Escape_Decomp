@@ -8,14 +8,15 @@ typedef struct {
 } Grid;
 
 extern Grid D_800EC060;
-extern u8 *func_8008C298(s32);
+extern u8 *Mem_BumpAlloc_8008C298(s32);
 
+// // Allocates a half-resolution byte map of the D_800EC060 grid: 0xFF where all four cells lack bit 0, else 0; called by Room_Enter.
 u8 *func_80043918(void) {
     u8 *out;
     s32 x;
     s32 y;
 
-    out = func_8008C298((D_800EC060.w >> 1) * (D_800EC060.h >> 1));
+    out = Mem_BumpAlloc_8008C298((D_800EC060.w >> 1) * (D_800EC060.h >> 1));
     for (y = 0; y < D_800EC060.h >> 1; y++) {
         for (x = 0; x < D_800EC060.w >> 1; x++) {
             if (!(D_800EC060.map[x * 2 + y * (D_800EC060.w << 1)] & 1) &&

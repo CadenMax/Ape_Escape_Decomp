@@ -24,10 +24,10 @@ typedef struct Scratch {
 
 extern CameraCtl D_800E6990_cameraCtl;
 
-extern void func_8004B914(Actor *, s32, SVECTOR *);
+extern void Camera_GetAimPoint_8004B914(Actor *, s32, SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80047578(Actor *, s32, s32, s32);
-extern void func_80047484(Actor *, s32, s32, s32);
+extern void Camera_EaseAt_80047578(Actor *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
@@ -38,7 +38,7 @@ void func_8013D000(Actor *actor) {
     MATRIX m;
     s32 k;
 
-    func_8004B914(actor, 2, &pos);
+    Camera_GetAimPoint_8004B914(actor, 2, &pos);
     d.vy = 0;
     d.vx = pos.vx - sc->unk10;
     d.vz = pos.vz - sc->unk14;
@@ -55,7 +55,7 @@ void func_8013D000(Actor *actor) {
         sc->unk8 = sc->unk10;
         sc->unkA = sc->unk12 + 0x1E;
         sc->unkC = sc->unk14;
-        func_80047578(actor, 2, 0x14, 2);
+        Camera_EaseAt_80047578(actor, 2, 0x14, 2);
         do { k = (s32)&m; } while (0);
         Matrix_Identity_8004639C((MATRIX *)k);
         func_800308B0(0x2D, (MATRIX *)k);
@@ -64,6 +64,6 @@ void func_8013D000(Actor *actor) {
         sc->unk2 = sc->unkA - 0x348;
         sc->unk0 = pos.vx - ((d.vx * k) >> 12);
         sc->unk4 = pos.vz - ((d.vz * k) >> 12);
-        func_80047484(actor, 2, 0x20, 2);
+        Camera_EaseEye_80047484(actor, 2, 0x20, 2);
     }
 }

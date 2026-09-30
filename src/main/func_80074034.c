@@ -24,10 +24,11 @@ typedef struct StructC {
 
 extern StructB *D_800B2194;
 extern StructB *D_800B2198;
-extern s32 func_8004F8A4(s32 arg0, StructA *arg1, s32 *arg2, s32 *arg3);
+extern s32 Ground_TestShape_8004F8A4(s32 arg0, StructA *arg1, s32 *arg2, s32 *arg3);
 extern s32 func_800504B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_80073BC4(StructB *arg0, StructA *arg1);
+extern s32 Collision_InsideBoxXZ_80073BC4(StructB *arg0, StructA *arg1);
 
+// Collision shape 2 (both tables): box whose top height comes from the sub-type's profile function (D_800AF260 through func_8004F8A4; sub-types 0x40-0x43 and 7-10 special-cased).
 s32 func_80074034(StructA *arg0, StructC *arg1, s32 *arg2) {
     s32 *out = (s32 *)0x1F800124;
     s32 *pos = (s32 *)0x1F800134;
@@ -62,7 +63,7 @@ s32 func_80074034(StructA *arg0, StructC *arg1, s32 *arg2) {
     } else if (D_800B2194->unk8 <= arg0->unk4 - arg0->unkA) {
         pos[2] = arg0->unk4 - arg0->unkA + 1;
     }
-    if (func_8004F8A4(flags & 0xFF, arg0, pos, out) != 0) {
+    if (Ground_TestShape_8004F8A4(flags & 0xFF, arg0, pos, out) != 0) {
         if (func_800504B0(D_800B2194->unk4, arg1->unk8, out[0], out[1]) == 0) {
             return 0;
         }
@@ -79,13 +80,13 @@ s32 func_80074034(StructA *arg0, StructC *arg1, s32 *arg2) {
         }
         if ((u32)((flags & 0xFF) - 0x40) < 4) {
             if (D_800B2194->unk4 - arg1->unk8 < out[0] && out[0] - out[1] < D_800B2194->unk4) {
-                if (func_80073BC4(D_800B2194, arg0) && func_80073BC4(D_800B2198, arg0)) {
+                if (Collision_InsideBoxXZ_80073BC4(D_800B2194, arg0) && Collision_InsideBoxXZ_80073BC4(D_800B2198, arg0)) {
                     arg2[3] = out[0] - (D_800B2194->unk4 - arg1->unk8);
                 }
             }
         } else {
             if (D_800B2194->unk4 - arg1->unk8 < out[0] && out[0] - out[1] < D_800B2194->unk4 - arg1->unk8 && out[0] < D_800B2194->unk4) {
-                if (func_80073BC4(D_800B2194, arg0) && func_80073BC4(D_800B2198, arg0)) {
+                if (Collision_InsideBoxXZ_80073BC4(D_800B2194, arg0) && Collision_InsideBoxXZ_80073BC4(D_800B2198, arg0)) {
                     arg2[3] = out[0] - (D_800B2194->unk4 - arg1->unk8);
                 }
             }

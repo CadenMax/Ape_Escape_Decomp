@@ -21,6 +21,7 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void Sound_PlaySE_800878D0(s32 arg0);
 
+// // Mode 13 effects keyed on D_800EC3A0 (flyTimer): burst and ring with SE 0xC at 1, 40 x effect 0x29 and SE 10 at 7.
 void func_8006CC88(void) {
     Vec8 v;
     s32 t;

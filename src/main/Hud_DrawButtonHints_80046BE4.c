@@ -21,11 +21,11 @@ extern CameraCtl D_800E6990_cameraCtl;
 extern Game D_800EC410;
 extern s8 D_800EC392_heldGadget;
 
-extern void func_80046AEC(s32, s32, s16, s32);
+extern void Hud_DrawIcon_80046AEC(s32, s32, s16, s32);
 extern s32 Radar_CloseUpAvailable_8004690C(void);
 
 // Draws the HUD's shoulder-button hint icons (the "L2" corner) with
-// func_80046AEC(icon, ...). The L1 icon depends on the gadget: 6 when
+// Hud_DrawIcon_80046AEC(icon, ...). The L1 icon depends on the gadget: 6 when
 // Radar_CloseUpAvailable (radar close-up), 7 with the Slingshot held (its help
 // text: "Press L1 button for targeting"), otherwise 5.
 void Hud_DrawButtonHints_80046BE4(void) {
@@ -46,7 +46,7 @@ void Hud_DrawButtonHints_80046BE4(void) {
     if ((D_800EC410.frame & 4) && D_800EC392_heldGadget == 2 && D_800F51E0_gadgets.unk1C == 1 && D_800F51E0_gadgets.unk18 != 0) {
         mode = 2;
     }
-    func_80046AEC(mode, 0x18, (s16) base, 0);
+    Hud_DrawIcon_80046AEC(mode, 0x18, (s16) base, 0);
 
     var_s3 = 0x18;
     var_s2 = 0;
@@ -54,13 +54,13 @@ void Hud_DrawButtonHints_80046BE4(void) {
         var_s3 = 0x2D;
         var_s2 = 1;
     }
-    func_80046AEC(4, 0x19, (s16) (base + 0x10), var_s2);
+    Hud_DrawIcon_80046AEC(4, 0x19, (s16) (base + 0x10), var_s2);
 
     temp = D_800E6990_cameraCtl.denyBlink;
     if (temp != 0) {
         D_800E6990_cameraCtl.denyBlink = temp + 0xFF;
         if (temp & 1) {
-            func_80046AEC(3, 0x2D, (s16) (base + 0x12), 0);
+            Hud_DrawIcon_80046AEC(3, 0x2D, (s16) (base + 0x12), 0);
         }
     }
 
@@ -70,6 +70,6 @@ void Hud_DrawButtonHints_80046BE4(void) {
     } else if (D_800EC392_heldGadget == 3) {
         var_s0 = 7;
     }
-    func_80046AEC(var_s0, 0x2D, (s16) (base + 0x12), var_s2 ^ 1);
-    func_80046AEC(0, var_s3 - 2, (s16) (base + 0xE), 1);
+    Hud_DrawIcon_80046AEC(var_s0, 0x2D, (s16) (base + 0x12), var_s2 ^ 1);
+    Hud_DrawIcon_80046AEC(0, var_s3 - 2, (s16) (base + 0xE), 1);
 }

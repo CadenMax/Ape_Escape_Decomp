@@ -18,8 +18,8 @@ typedef struct Ctl {
 
 extern Game D_800EC410;
 
-extern s32 func_800879B8(s32, s32);
-extern s32 func_80087C0C(s32, s32, s32, RoomObj *);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
+extern s32 Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern s32 Sound_StopSE_80088144(s32, s32);
 extern s32 func_801404B0(RoomObj *, Ctl *);
 
@@ -77,9 +77,9 @@ s32 func_801402C0(Ctl *arg0) {
 
     if (arg0->unk12 != 0) {
         if (arg0->unk14 < 0) {
-            arg0->unk14 = func_800879B8(1, 0x7F);
+            arg0->unk14 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            func_80087C0C(0x7F, arg0->unk14, 0x1000, sp);
+            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->unk14, 0x1000, sp);
         }
     } else {
         if (arg0->unk14 >= 0) {

@@ -47,8 +47,8 @@ extern s32 D_800E7958;
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_80031380(MATRIX *, MATRIX *);
 extern void func_80031490(MATRIX *, MATRIX *);
-extern void func_80066E0C(MATRIX *, s32, s32, s32);
-extern s16 func_80088ACC(Obj *);
+extern void Player_SetRootMatrix_80066E0C(MATRIX *, s32, s32, s32);
+extern s16 RoomObj_AreaMask_80088ACC(Obj *);
 extern void func_80140430(Obj *);
 extern void func_801408CC(Obj *);
 extern void func_80140988(Obj *);
@@ -115,14 +115,14 @@ s32 func_8013FE4C(Obj *o) {
             func_80031490(&m1, &m2);
             *m = m1;
             if (o->unk36 != 4) {
-                func_80066E0C(m, 0, -o->unk8, 0);
+                Player_SetRootMatrix_80066E0C(m, 0, -o->unk8, 0);
             }
         }
     }
     o->unk0 = x;
     o->unk2 = y;
     o->unk4 = z;
-    o->unk20 = func_80088ACC(o);
+    o->unk20 = RoomObj_AreaMask_80088ACC(o);
     switch (o->unk36) {
     case 0:
     case 4:

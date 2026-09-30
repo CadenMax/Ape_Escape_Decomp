@@ -22,9 +22,10 @@ extern s16 D_800B221E;
 extern u32 D_800E5480;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern s32 func_800879B8(s16, s16);
+extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 
+// Collision_Update type 1 (player) in player mode 1 (riding stage-object kind 1): keeps looping SE 0xAD while it moves or buttons are held and rumbles every third frame; stops the loop otherwise.
 s32 func_80072C48(Struct80072C48 *arg0) {
     if (D_800EC410.unk8158 == 1) {
         if (D_800B221E == 0) {
@@ -47,7 +48,7 @@ s32 func_80072C48(Struct80072C48 *arg0) {
     return 0;
 play:
     if (D_800B21B4.unk2 == 0) {
-        D_800B21B4.unk0 = func_800879B8(0, 0xAD);
+        D_800B21B4.unk0 = Sound_PlayLooped_800879B8(0, 0xAD);
         D_800B21B4.unk2 = 1;
     }
     if (D_800B221C > 0) {

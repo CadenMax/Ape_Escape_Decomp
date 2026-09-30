@@ -4,6 +4,7 @@
 extern u8 D_800BAE3B;
 extern Player D_800EC2A0_player;
 
+// // Returns 1 when D_800BAE3B is set and the water surface (unk13C) is above posY - 0x100.
 s32 func_8006BA58(void) {
     s32 var_v1;
 

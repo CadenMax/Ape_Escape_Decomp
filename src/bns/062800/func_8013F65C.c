@@ -7,7 +7,7 @@ extern void Zako_SpawnEffect_80057524(Zako *, int, int, int, int);
 extern void func_8013F1CC(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void Zako_Kill_80051EB8(Zako *, int);
-extern void func_800881F8(int);
+extern void Sound_FreeLoopSlot_800881F8(int);
 
 void func_8013F65C(Zako *arg0) {
     Zako_SpawnEffect_80057524(arg0, 6, 0, 0x80, 0);
@@ -16,6 +16,6 @@ void func_8013F65C(Zako *arg0) {
     D_800E7860[1] = D_800E7860[1] - 1;
     Zako_Kill_80051EB8(arg0, 0);
     if (arg0->unk7C != -1) {
-        func_800881F8(arg0->unk7C);
+        Sound_FreeLoopSlot_800881F8(arg0->unk7C);
     }
 }

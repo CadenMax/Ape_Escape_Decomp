@@ -8,6 +8,7 @@ typedef struct {
 
 extern StructBAF60 D_800BAF60;
 
+// // Clears the 8 entries of D_800BAF60. Called by func_8006AA10.
 void func_8006E08C(void) {
     s32 i;
     u8 *p;

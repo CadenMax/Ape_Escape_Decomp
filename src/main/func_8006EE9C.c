@@ -12,6 +12,7 @@ typedef struct Struct8006EE9C {
 extern Struct8006EE9C D_800F50D0[8];
 extern void func_8006E614(Struct8006EE9C *arg0, s32 arg1, s32 arg2, s32 arg3);
 
+// // Updates the D_800F50D0 rings, drawing each with func_8006E614 in a fading grey. Called by func_8006AA58.
 void func_8006EE9C(void) {
     s32 i;
     s32 temp;

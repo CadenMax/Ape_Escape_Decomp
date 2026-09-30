@@ -17,6 +17,7 @@ typedef struct {
 extern Struct800F4F50 D_800F4F50[8];
 extern u16 D_800AE9D0;
 
+// // Places a ring at a point in every free slot of D_800F4F50 (life 12-15). Called by func_8006C018, func_8006BA8C and bns func_80140D4C.
 void func_8006EF68(UnkVec *arg0) {
     s32 i;
 

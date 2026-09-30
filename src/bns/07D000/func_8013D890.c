@@ -4,7 +4,7 @@ typedef struct { s16 x,y,z; char pad[6]; s16 state; char pE[4]; s16 active; } Ac
 extern u16 D_800AE9D0;
 extern void func_8013D850(Actor*);
 extern void Sound_PlaySEAt_80087AF8(s32,Vec*);
-extern void func_80083B78(s32,SVECTOR*,s32,s32);
+extern void Items_Drop_80083B78(s32,SVECTOR*,s32,s32);
 void func_8013D890(Actor* actor,s32 enabled) {
     Vec pos = {actor->x,actor->y,actor->z};
     SVECTOR p;
@@ -17,7 +17,7 @@ void func_8013D890(Actor* actor,s32 enabled) {
             p.vx=actor->x;
             p.vy=actor->y;
             p.vz=actor->z;
-            func_80083B78(1,&p,3,0);
+            Items_Drop_80083B78(1,&p,3,0);
         }
     }
 }

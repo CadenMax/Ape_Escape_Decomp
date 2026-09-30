@@ -1,7 +1,7 @@
 #include "ctx.h"
-extern s32 func_8008DEFC(u8 *);
+extern s32 Text_Width_8008DEFC(u8 *);
 s32 func_801383D4(u8 *text) {
- s32 width = func_8008DEFC(text);
+ s32 width = Text_Width_8008DEFC(text);
  u8 *last = 0;
  s32 next;
  while((next = *text)) {
@@ -9,7 +9,7 @@ s32 func_801383D4(u8 *text) {
   text++;
  }
  if(last) {
-  next = func_8008DEFC(last);
+  next = Text_Width_8008DEFC(last);
   if(width < next) width = next;
  }
  return (384 - width) >> 1;

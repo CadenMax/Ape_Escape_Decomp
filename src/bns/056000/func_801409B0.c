@@ -31,13 +31,13 @@ typedef struct {
 
 extern u16 D_800AE9D0;
 extern Player D_800EC2A0_player;
-extern s16 func_800879B8(s32, s32);
-extern void func_80087C0C(s32, s32, s32, void *);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern u32 func_800303E0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern Obj *func_80072280(void);
+extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
 s32 func_801409B0(Ent *ent) {
@@ -62,7 +62,7 @@ s32 func_801409B0(Ent *ent) {
         if (ent->timer >= 0x15) {
             ent->timer = 0;
             ent->state = 2;
-            ent->unk12 = func_800879B8(1, 0xB2);
+            ent->unk12 = Sound_PlayLooped_800879B8(1, 0xB2);
         }
         sp10.vx = ent->x + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
         sp10.vy = ent->y - ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) + 0x20);
@@ -75,7 +75,7 @@ s32 func_801409B0(Ent *ent) {
             ent->state = 3;
             break;
         }
-        func_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);
+        Sound_SetSEPosVolume_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);
         for (i = 0; i < ent->timer; i++) {
             sp10.vx = ent->x + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
             sp10.vy = (ent->y - ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
@@ -91,7 +91,7 @@ s32 func_801409B0(Ent *ent) {
                 sp18.vy = D_800EC2A0_player.posY - ent->y;
                 sp18.vz = D_800EC2A0_player.posZ - ent->z;
                 func_80030200(&sp18, &sp18);
-                obj = func_80072280();
+                obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
                     obj->unk18 = sp18;
                     obj->unk00 = ent->x;
@@ -114,7 +114,7 @@ s32 func_801409B0(Ent *ent) {
             Sound_StopSE_80088144(0xB2, ent->unk12);
             break;
         }
-        func_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);
+        Sound_SetSEPosVolume_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);
         for (i = 0; i < ent->timer; i++) {
             sp10.vx = ent->x + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
             sp10.vy = (ent->y - ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
@@ -130,7 +130,7 @@ s32 func_801409B0(Ent *ent) {
                 sp18.vy = D_800EC2A0_player.posY - ent->y;
                 sp18.vz = D_800EC2A0_player.posZ - ent->z;
                 func_80030200(&sp18, &sp18);
-                obj = func_80072280();
+                obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
                     obj->unk18 = sp18;
                     obj->unk00 = ent->x;

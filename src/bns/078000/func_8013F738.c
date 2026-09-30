@@ -4,7 +4,7 @@
 
 extern Player D_800EC2A0_player;
 
-extern s32 func_80046638(s32, s32, s32);
+extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void Zako_OrbitPoint_80056258(Zako *, s32, s32, s32, s32);
 
 void func_8013F738(Zako *arg0) {
@@ -12,7 +12,7 @@ void func_8013F738(Zako *arg0) {
     s16 var;
     s32 t;
 
-    angle = func_80046638(D_800EC2A0_player.posX - arg0->homeX, 0, D_800EC2A0_player.posZ - arg0->homeZ);
+    angle = Vec_Length_80046638(D_800EC2A0_player.posX - arg0->homeX, 0, D_800EC2A0_player.posZ - arg0->homeZ);
     if ((arg0->unkA6 + 0x600) < angle) {
         var = 8;
     } else if (angle < arg0->unkA6) {

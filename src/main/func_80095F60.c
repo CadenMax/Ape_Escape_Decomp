@@ -73,10 +73,10 @@ extern s32 D_800DFE90;
 extern s32 D_800DFEB8;
 extern s32 D_800DFEBC;
 
-extern void func_8008658C(Pair *);
+extern void Sound_GetVolume_8008658C(Pair *);
 extern void Sound_SetVolume_800863BC(Pair);
 extern void Gadget_Switch_8007ACC4(s32, s32);
-extern u16 func_80084AD4(void);
+extern u16 Save_CountCoins_80084AD4(void);
 
 s32 func_80095F60(void) {
     Pair t;
@@ -131,7 +131,7 @@ s32 func_80095F60(void) {
     D_800DFE90 = D_800E00D8.unk668;
     D_800DFEB8 = D_800E00D8.unk68C;
     D_800DFEBC = D_800E00D8.unk718;
-    D_800EC410.unk8172 = func_80084AD4();
+    D_800EC410.unk8172 = Save_CountCoins_80084AD4();
     if (D_800DFE90 & 0x10) {
         D_800EC410.unk8172 += 5;
     }

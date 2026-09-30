@@ -14,6 +14,7 @@ extern Player D_800EC2A0_player;
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
+// // Effect 0x115 at the held gadget's point D_800B4E48 moved along the facing and motion, skipped in look / slingshot views. Called by Gadget_Switch and func_8007CD6C.
 void func_8006CE40(void) {
     s16 sp10[3];
 

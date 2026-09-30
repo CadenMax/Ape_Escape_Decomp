@@ -4,6 +4,7 @@
 extern Monkey *D_800B4DC8_curMonkey;
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
+// // Spawns effect 5 at the monkey (the puff of Monkey_Hide / Monkey_Show).
 void func_800392BC(void) {
     u16 sp[3];
 

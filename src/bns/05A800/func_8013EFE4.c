@@ -4,7 +4,7 @@
 
 extern Player D_800EC2A0_player;
 
-extern s32 func_80046638(s32, s32, s32, s32);
+extern s32 Vec_Length_80046638(s32, s32, s32, s32);
 extern void Zako_OrbitPoint_80056258(Zako *, s32, s32, s32, s32);
 
 void func_8013EFE4(Zako *arg0) {
@@ -12,7 +12,7 @@ void func_8013EFE4(Zako *arg0) {
     s16 h;
     s16 res;
 
-    dist = func_80046638(D_800EC2A0_player.posX - arg0->homeX, 0, D_800EC2A0_player.posZ - arg0->homeZ, arg0->homeX);
+    dist = Vec_Length_80046638(D_800EC2A0_player.posX - arg0->homeX, 0, D_800EC2A0_player.posZ - arg0->homeZ, arg0->homeX);
     h = arg0->unkA6;
     if (h + 0x600 < dist) {
         res = 8;

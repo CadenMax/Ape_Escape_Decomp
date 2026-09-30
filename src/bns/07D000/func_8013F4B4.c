@@ -6,8 +6,8 @@ typedef struct Anim { u16 unk0; u16 unk2; } Anim;
 typedef struct Pos3 { u16 unk0; u16 unk2; u16 unk4; u16 unk6; u16 unk8; u16 unkA; } Pos3;
 
 extern Player D_800EC2A0_player;
-extern Pos3 *func_800721D0(int);
-extern int func_80072214(int);
+extern Pos3 *Collision_GetShape_800721D0(int);
+extern int Collision_GetType_80072214(int);
 extern int Zako_PlayerBehind_80056734(Zako *, int, int, int);
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
@@ -29,8 +29,8 @@ void func_8013F4B4(Zako *arg0) {
     if (arg0->state == 6) {
         return;
     }
-    sp = func_800721D0((u16)arg0->contact & 0xFFF);
-    if (func_80072214((u16)arg0->contact & 0xFFF) != 2 && Zako_PlayerBehind_80056734(arg0, 0xB4, 0, 0) != 0) {
+    sp = Collision_GetShape_800721D0((u16)arg0->contact & 0xFFF);
+    if (Collision_GetType_80072214((u16)arg0->contact & 0xFFF) != 2 && Zako_PlayerBehind_80056734(arg0, 0xB4, 0, 0) != 0) {
         arg0->unk8F = 0;
         arg0->turnSpeed = 0x5B;
         Zako_TakeHit_80052600(arg0);

@@ -13,7 +13,7 @@ extern u8 D_801426C0[];
 
 extern s32 Zako_SeesPlayer_800567D8(void *, s32, s32, s32);
 extern s32 Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
-extern s32 func_8008850C(s32, s32, void *);
+extern s32 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 
 void func_8013E560(Zako *arg0) {
     Pos8013E560 pos;
@@ -34,7 +34,7 @@ void func_8013E560(Zako *arg0) {
             Effect_SpawnFrom_8006974C(0xC8, &pos, D_801426C0, 0);
         }
         if (arg0->unk7C == -1) {
-            arg0->unk7C = func_8008850C(0x7065, 0x1000, &arg0->posX);
+            arg0->unk7C = Sound_AddLoopEntry_8008850C(0x7065, 0x1000, &arg0->posX);
             arg0->unkA8 = 0x78;
         }
     }

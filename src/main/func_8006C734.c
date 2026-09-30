@@ -29,6 +29,7 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void Sound_PlaySE_800878D0(s32 arg0);
 
+// // Runs the D_800BAE40 sequence: burst with emitters, effects 0x112/0x108, ring -600 and SE 0x36/0x37 at 30, SE 0x38 at 18, SE 0x39 at 14, more at 5 and 1.
 void func_8006C734(void) {
     Vec8 pos;
     Vec8 v;

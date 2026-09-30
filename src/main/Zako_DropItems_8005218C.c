@@ -6,7 +6,7 @@ typedef struct Vec8 {
 } Vec8;
 
 extern void func_800A3820(void *, s32, s32);
-extern void func_80083B78(s32, void *, s32, s32);
+extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern s8 D_800AF3E0[][4];
 
 void Zako_DropItems_8005218C(Zako *arg0) {
@@ -33,12 +33,12 @@ void Zako_DropItems_8005218C(Zako *arg0) {
             return;
         }
         if (d != 0) {
-            func_80083B78(d, &sp10, 3, 0);
+            Items_Drop_80083B78(d, &sp10, 3, 0);
             if (d == three) {
-                func_80083B78(3, &sp10, 3, 0);
+                Items_Drop_80083B78(3, &sp10, 3, 0);
             }
         } else {
-            func_80083B78(3, &sp10, 3, 1);
+            Items_Drop_80083B78(3, &sp10, 3, 1);
         }
     }
 }

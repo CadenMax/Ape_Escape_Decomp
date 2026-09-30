@@ -20,6 +20,7 @@ extern u8 *D_800EC19C;
 
 extern void func_800300D0(UnkArg8006D01C *, u8 *, UnkD_800BAE50 *);
 
+// // D_800BAE50 = the matrix arg applied to a vector from D_800EC19C + 0x60, plus the matrix translation. Called by the gadget-7 (RC car) draw func_80099D24.
 void func_8006D01C(UnkArg8006D01C *arg0) {
     func_800300D0(arg0, D_800EC19C + 0x60, &D_800BAE50);
     D_800BAE50.unk0 = D_800BAE50.unk0 + arg0->unk14;

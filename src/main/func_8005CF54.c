@@ -5,7 +5,7 @@ extern void func_8005DE24(void);
 extern s32 func_8005DDD0(void);
 extern void func_8001300C(void);
 extern void func_8009BB70(void);
-extern void func_80088650(void);
+extern void Sound_ClearFrameSE_80088650(void);
 extern Game D_800EC410;
 extern s32 D_800A8B38_demoPlaying;
 
@@ -24,5 +24,5 @@ void func_8005CF54(void) {
         func_8001300C();
     }
     func_8009BB70();
-    func_80088650();
+    Sound_ClearFrameSE_80088650();
 }

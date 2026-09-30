@@ -52,7 +52,7 @@ extern Game D_800EC410;
 extern u8 D_801418F0;
 extern SndSlot D_801414F0[];
 
-extern s32 func_80043420(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
 s32 func_8013D000(Actor *arg0) {
     SndHeader *hdr;
@@ -81,9 +81,9 @@ s32 func_8013D000(Actor *arg0) {
         tmp = ent[i].unk6;
         D_801414F0[i].unk4 = tmp;
         D_801414F0[i].unkC = tmp;
-        D_801414F0[i].unk6 = func_80043420(ent[i].unk2, ent[i].unk4 + 0x200, ent[i].unk6);
+        D_801414F0[i].unk6 = Ground_GetHeight_80043420(ent[i].unk2, ent[i].unk4 + 0x200, ent[i].unk6);
         if (D_801414F0[i].unk6 < ent[i].unk4) {
-            D_801414F0[i].unk6 = func_80043420(ent[i].unk2, ent[i].unk4 + 0x1000, ent[i].unk6);
+            D_801414F0[i].unk6 = Ground_GetHeight_80043420(ent[i].unk2, ent[i].unk4 + 0x1000, ent[i].unk6);
         }
         D_801414F0[i].unk18 = 1;
         D_801414F0[i].unk1A = ent[i].unkA;

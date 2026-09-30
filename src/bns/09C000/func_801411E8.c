@@ -22,7 +22,7 @@ extern Pair D_800B4E70;
 extern s16 D_800EC2F8;
 extern s32 D_800E7940[];
 
-extern s16 func_800879B8(s32, s32);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern s16 func_80088590(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 
@@ -43,7 +43,7 @@ s32 func_801411E8(Arg0 *arg0) {
                     D_800EC410.unk8158 = 2;
                     e->flags = (e->flags & 0xFFF0) | 2;
                     arg0->unk2 = 1;
-                    D_801434C8.unk0 = func_800879B8(0, 0xAC);
+                    D_801434C8.unk0 = Sound_PlayLooped_800879B8(0, 0xAC);
                     D_801434C8.unk2 = 1;
                     D_801434C0.unk0 = func_80088590(0, 0x50AD);
                     D_801434C0.unk2 = 1;

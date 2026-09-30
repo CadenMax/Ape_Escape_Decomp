@@ -29,6 +29,7 @@ extern void func_800207D4(void *, SVECTOR *, SVECTOR *, VECTOR *);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
+// // Gauge next to the stage clock: a bar of length t * 42 / 60 (max 96) plus a spinning model D_800F4DE0; t = func_8005DD64() (D_800B02A2). Called by Hud_Draw and Pause_Run.
 void func_8005FFF4(s32 t) {
     SVECTOR a;
     SVECTOR b;

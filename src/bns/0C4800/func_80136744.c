@@ -42,7 +42,7 @@ extern void func_80138A24(void);
 extern void func_80138974(void);
 extern void func_8013A70C(void);
 extern void func_8005DF78(void);
-extern void func_8008C470(void);
+extern void DebugText_Reset_8008C470(void);
 extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
 extern void func_80139C38(void);
@@ -135,7 +135,7 @@ void func_80136744(void) {
         i = 0;
         m = mb;
         func_8005DF78();
-        func_8008C470();
+        DebugText_Reset_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
         func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         for (x = -0xFA; i < 2; i++) {

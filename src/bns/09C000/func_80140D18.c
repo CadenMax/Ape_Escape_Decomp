@@ -28,12 +28,12 @@ extern s16 D_801434C0[2];
 extern s16 D_801434C4[2];
 extern s16 D_801434C8[2];
 
-extern s32 func_800879B8(s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern s32 func_80088590(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void func_801402D8(RoomObj *);
 extern void func_801402F8(void);
-extern void func_8007B3D4(s32);
+extern void Player_SetMode_8007B3D4(s32);
 
 s32 func_80140D18(Ent *e) {
     RoomObj *s;
@@ -49,7 +49,7 @@ s32 func_80140D18(Ent *e) {
             s->unk36 = 0;
             s->flags = (s->flags & 0xFFF0) | 2;
             e->unk2 = 1;
-            D_801434C8[0] = func_800879B8(0, 0xAC);
+            D_801434C8[0] = Sound_PlayLooped_800879B8(0, 0xAC);
             D_801434C8[1] = 1;
             D_801434C0[0] = func_80088590(0, 0x50AD);
             D_801434C0[1] = 1;
@@ -76,7 +76,7 @@ s32 func_80140D18(Ent *e) {
             e->unk2 = 3;
             func_801402D8(s);
             func_801402F8();
-            func_8007B3D4(0);
+            Player_SetMode_8007B3D4(0);
             D_800EC2A0_player.posX = s->x;
             D_800EC2A0_player.posY = s->y - s->sizeY;
             D_800EC2A0_player.posZ = s->z;

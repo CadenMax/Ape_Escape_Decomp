@@ -21,7 +21,7 @@ typedef struct Thing {
 
 extern Player D_800EC2A0_player;
 
-extern Obj *func_80072280(void);
+extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
 void func_8013D708(Thing *arg0, s32 arg1, s16 arg2) {
@@ -35,7 +35,7 @@ void func_8013D708(Thing *arg0, s32 arg1, s16 arg2) {
         arg0->obj = 0;
         return;
     }
-    obj = func_80072280();
+    obj = Collision_AllocShape_80072280();
     arg0->obj = obj;
     if (obj != 0) {
         arg0->obj->x = arg0->x;

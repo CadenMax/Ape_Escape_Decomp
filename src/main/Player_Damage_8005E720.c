@@ -5,7 +5,7 @@
  * clamps negative results to zero, then makes a call and writes other state.
  * Archipelago labels the low byte cookieAddress and the next byte
  * instakillAddress. PAL runtime: a Fossil Field enemy hit called this with 1
- * from 0x80067450 (func_80067028), changing this halfword from 5 to 4;
+ * from 0x80067450 (Player_HandleContact_80067028), changing this halfword from 5 to 4;
  * the idle controls did not call it. The hit reproduced from a saved scene.
  * This supports a damage role, but not the byte labels or an exclusive role.
  * Function/field names remain provisional; other sources and lethal hits are
@@ -26,7 +26,7 @@ extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern Struct800F4E70 D_800F4E70;
 
-extern void func_8005E45C(s32);
+extern void Hud_ShowCookies_8005E45C(s32);
 
 // Takes `arg0` cookies from Spike (the halfword D_800EC388). Traced on an enemy hit
 // in PCSX-Redux (docs/function-identification.md), and PlayerAct_Land calls it
@@ -41,7 +41,7 @@ void Player_Damage_8005E720(s32 arg0) {
         } else {
             D_800EC2A0_player.cookies = 0;
         }
-        func_8005E45C(1);
+        Hud_ShowCookies_8005E45C(1);
         D_800F4E70.unk14 = arg0;
         D_800F4E70.unk16 = 0xC;
         D_800EC2A0_player.hurtTimer = 0x3C;

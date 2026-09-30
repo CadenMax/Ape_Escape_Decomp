@@ -12,6 +12,7 @@ extern UnkAF040 D_800AF040[];
 extern s32 PlayerCond_JumpPressed_80064B68(void);
 extern int abs(int);
 
+// // Player condition 49: R1/R2 newly pressed and either (zone kind 1 and contact kind 0xA) or the slope |unk104|, |unk106| within D_800AF040[unkEC].unkC. States 0x2F / 0x42 -> 8 with action 1 (jump).
 s32 func_80065A84(void) {
     s32 lim;
 

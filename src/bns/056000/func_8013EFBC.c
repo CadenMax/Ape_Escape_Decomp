@@ -13,7 +13,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
-extern s32 func_80043420(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void func_8001F624(VECTOR *, s32, s32, s32);
 void func_8013EFBC(Zako *obj) {
     VECTOR v;
@@ -70,6 +70,6 @@ void func_8013EFBC(Zako *obj) {
         v.vx = obj->posX + s;
         v.vy = obj->posY;
         v.vz = obj->posZ + c;
-        func_8001F624(&v, func_80043420(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
+        func_8001F624(&v, Ground_GetHeight_80043420(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
     }
 }

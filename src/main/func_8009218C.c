@@ -23,9 +23,9 @@ typedef struct {
 
 extern Game D_800EC410;
 
-extern s32 func_800879B8(s16, s16);
+extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
-extern void func_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
 extern s16 func_80092404(StructArg *, RoomObj *);
 extern void func_80091CE4(s16, s16, s16);
 
@@ -94,9 +94,9 @@ s32 func_8009218C(StructArg *arg0) {
 
     if (arg0->unk16 > 0) {
         if (p->unk1C < 0) {
-            p->unk1C = func_800879B8(1, 0x7F);
+            p->unk1C = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            func_80087C0C(0x7F, p->unk1C, 0x2000, (Vec16_3_8F61C *)&p->baseX);
+            Sound_SetSEPosVolume_80087C0C(0x7F, p->unk1C, 0x2000, (Vec16_3_8F61C *)&p->baseX);
         }
     } else if (p->unk1C >= 0) {
         Sound_StopSE_80088144(0x7F, p->unk1C);

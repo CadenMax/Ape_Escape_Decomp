@@ -24,6 +24,7 @@ typedef struct StructC {
 extern StructB *D_800B2194;
 extern s32 func_800504B0(void *arg0, s32 arg1, s16 arg2, s32 arg3);
 
+// Grid-cell shapes 1 and 5 (D_800B21C0): thin wall through the cell centre along x or z (orientation from bits 0xC00, or the side of the diagonal), pushes to radius + 0xC.
 s32 func_80075FA8(StructA *arg0, StructC *arg1, StructC *arg2) {
     s32 r;
     s32 flags;

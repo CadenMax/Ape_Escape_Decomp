@@ -12,7 +12,7 @@ extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80066F94(void);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80066F4C(SVECTOR *, s32);
+extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 extern s32 func_8002FB70(s32);
 extern void func_800147F0(SVECTOR *, s32);
 
@@ -96,7 +96,7 @@ s32 func_80093A6C(SpawnEntry *arg0) {
         func_80030200(&sp18, &sp18);
         c2->dir.vx = sp18.vx;
         c2->dir.vz = sp18.vz;
-        func_80066F4C(&sp18, 0x1E);
+        Player_SetPush_80066F4C(&sp18, 0x1E);
         break;
     case 1:
         sp10.vx = 0x1000;

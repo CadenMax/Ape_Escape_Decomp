@@ -43,9 +43,10 @@ typedef struct Eff {
 
 extern Eff D_800BAFC0[16];
 extern void func_8006FA70(Eff *);
-extern Obj *func_80072280(void);
+extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 
+// // Updates the D_800BAFC0 entries (countdowns, optional followed object at +0x50) and draws them with func_8006FA70. Called by func_8006AA58.
 void func_8006FF48(void) {
     s32 i;
     Eff *p;
@@ -76,7 +77,7 @@ void func_8006FF48(void) {
             continue;
         }
         if (p->unk4B == 0) continue;
-        o = func_80072280();
+        o = Collision_AllocShape_80072280();
         p->unk50 = o;
         if (o == 0) continue;
         d = p->unk10 - p->unk12;

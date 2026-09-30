@@ -50,7 +50,7 @@ extern void func_8013AEA4(s32);
 extern void func_8013B000(s32);
 extern void func_80139FC0(s32);
 extern void func_8013BB00(s32);
-extern s32 func_800463C4(s32, s32, s32);
+extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void func_8013AF54(Player *);
 extern void func_801396AC(s32 *, SVECTOR *, s32);
 extern void func_80139734(s32 *, SVECTOR *, s32);
@@ -98,8 +98,8 @@ void func_80139C38(void) {
         }
         pl->x = x;
         pl->y = y;
-        pl->rx = func_800463C4(pl->rx, -dx << 7, 0x80);
-        pl->ry = func_800463C4(pl->ry, -dy << 7, 0x80);
+        pl->rx = Math_StepToward_800463C4(pl->rx, -dx << 7, 0x80);
+        pl->ry = Math_StepToward_800463C4(pl->ry, -dy << 7, 0x80);
         if (pl->timer == 0 || (pl->timer & 1)) {
             func_8013AF54(pl);
         }

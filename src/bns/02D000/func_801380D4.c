@@ -23,7 +23,7 @@ extern void func_800308B0(s32, MATRIX *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8007CB40(MATRIX *, s32, s32);
+extern void MagicPunch_Draw_8007CB40(MATRIX *, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern s16 func_8002FB70(s32);
 extern s16 func_8002FC40(s32);
@@ -79,7 +79,7 @@ void func_801380D4(void) {
         v.vz = 0;
         func_8002FCE0(&v, &m2);
         func_8002FF70(&m, &m2, &m2);
-        func_8007CB40(&m2, 0x555, 0);
+        MagicPunch_Draw_8007CB40(&m2, 0x555, 0);
         return;
     default:
         func_800161E0(&D_800EC120[state], &m, &D_800E7DC0);

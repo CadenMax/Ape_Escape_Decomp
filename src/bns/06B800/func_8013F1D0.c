@@ -4,7 +4,7 @@
 extern s32 D_801438A0;
 extern s32 func_80057160(Zako *, s32, s32);
 extern void func_8013EF98(Zako *, s32);
-extern void func_8007CDE8(s32);
+extern void Target_Add_8007CDE8(s32);
 extern void func_8013F010(Zako *);
 
 void func_8013F1D0(Zako *arg0) {
@@ -30,7 +30,7 @@ void func_8013F1D0(Zako *arg0) {
     arg0->unk74 = func_80057160(arg0, 0xB, -1);
     func_8013EF98(arg0, D_801438A0);
     D_801438A0 += 1;
-    func_8007CDE8(arg0->unk74);
+    Target_Add_8007CDE8(arg0->unk74);
     func_8013F010(arg0);
     arg0->scaleX = 0;
 }

@@ -35,11 +35,11 @@ extern u16 D_800AE9D0;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6;
 
-extern void func_80049534(PlayerState *);
+extern void Camera_ResetFollowToEye_80049534(PlayerState *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8004AF98(s32);
-extern void func_80047578(s32, s32, s32, s32);
-extern void func_80047484(s32, s32, s32, s32);
+extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
+extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
 s32 func_8013F1AC(s32 arg0) {
     CamScratch *scr = (CamScratch *)0x1F800000;
@@ -55,7 +55,7 @@ s32 func_8013F1AC(s32 arg0) {
         }
         if (D_800EC2C4 < -0x180) {
             D_80141880.unk1F = 1;
-            func_80049534(&D_80141880);
+            Camera_ResetFollowToEye_80049534(&D_80141880);
             Sound_PlaySE_800878D0(4);
         }
     }
@@ -110,7 +110,7 @@ s32 func_8013F1AC(s32 arg0) {
     if ((D_800EC392_heldGadget == 3) && (D_800E69D6 != 1)) {
         func_8004AF98(arg0);
     }
-    func_80047578(arg0, 8, 0x18, 0x10);
-    func_80047484(arg0, 8, 0x18, 8);
+    Camera_EaseAt_80047578(arg0, 8, 0x18, 0x10);
+    Camera_EaseEye_80047484(arg0, 8, 0x18, 8);
     return 1;
 }

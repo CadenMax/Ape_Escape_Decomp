@@ -20,7 +20,7 @@ extern Player D_800EC2A0_player;
 extern StructEC0D0 D_800EC0D0_kakeruParams;
 extern StructF51E0 D_800F51E0_gadgets;
 
-extern void func_80048450(void);
+extern void Camera_ExitLook_80048450(void);
 
 // Player action 1 (D_800B048C_playerActions[1]). Starts a jump (checked in
 // PCSX-Redux: the R1 jump's velocity matches): vertical velocity (player +0x124) = (gravt + jump1) << 7,
@@ -35,7 +35,7 @@ void PlayerAct_Jump_80065C80(void) {
         D_800F51E0_gadgets.unk4 = 0;
         D_800F51E0_gadgets.unk8 = 0;
     }
-    func_80048450();
+    Camera_ExitLook_80048450();
     x = D_800EC2A0_player.velX * D_800EC0D0_kakeruParams.jusp1 / 100;
     m = D_800EC0D0_kakeruParams.jump1;
     z = D_800EC2A0_player.velZ * D_800EC0D0_kakeruParams.jusp1 / 100;

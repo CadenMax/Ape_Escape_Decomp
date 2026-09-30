@@ -46,8 +46,8 @@ extern void func_800A21D4(s32, s32);
 extern void Sound_StopAllSE_800A350C(s32);
 extern void func_800A2720(s16, s16);
 extern void func_8002E540(s32);
-extern void func_80087460(void);
-extern void func_80087534(void);
+extern void Sound_OpenBGM_80087460(void);
+extern void Sound_StartBGM_80087534(void);
 
 // Transfers sound bank `arg0` from the buffer at 0x80154000 and records its
 // handle (+0 for bank 1, +4 for bank 3 in D_800BF730_sound), then applies the
@@ -106,9 +106,9 @@ s32 Sound_LoadBank_80086D84(s32 arg0) {
         if (D_800BF730_sound.unk4 >= 0) {
             func_800A2720(D_800BF730_sound.unk4, D_800BF730_sound.unk10);
         }
-        func_80087460();
+        Sound_OpenBGM_80087460();
         if (D_800E3974 != 0x35 && D_800E3974 != 0x18 && D_800E3974 != 0x48 && D_800E3974 != 0x57 && D_800E3974 != 0x4E) {
-            func_80087534();
+            Sound_StartBGM_80087534();
         }
     }
     return 0;

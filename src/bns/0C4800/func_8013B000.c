@@ -29,7 +29,7 @@ typedef struct {
 extern StructA D_8013FC48[];
 extern StructB D_8013FDB0[];
 
-extern s32 func_800463C4(s32, s32, s32);
+extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void func_8013AF54(StructB *);
 
 void func_8013B000(s32 arg0) {
@@ -45,7 +45,7 @@ void func_8013B000(s32 arg0) {
     switch (a->unkE) {
     case 0:
         old = b->unk24;
-        val = func_800463C4(old, 0, 0x10);
+        val = Math_StepToward_800463C4(old, 0, 0x10);
         if (old == val) {
             a->unkE = 1;
         }
@@ -56,15 +56,15 @@ void func_8013B000(s32 arg0) {
         if (arg0 == 0) {
             delta = -0x200;
         }
-        b->unk24 = func_800463C4(b->unk24, delta, 0x10);
-        b->unk28 = func_800463C4(b->unk28, 0x3D8, 0x10);
-        b->unk2C = func_800463C4(b->unk2C, 0xA40, 0x10);
-        b->unk60 = func_800463C4(b->unk60, 0, 0x3F);
-        b->unk62 = func_800463C4(b->unk62, -0x1000, 0x3F);
-        b->unk64 = func_800463C4(b->unk64, 0, 0x3F);
-        b->unk68 = func_800463C4(b->unk68, 0, 0x3F);
-        b->unk6A = func_800463C4(b->unk6A, 0, 0x3F);
-        b->unk6C = func_800463C4(b->unk6C, 0x1000, 0x3F);
+        b->unk24 = Math_StepToward_800463C4(b->unk24, delta, 0x10);
+        b->unk28 = Math_StepToward_800463C4(b->unk28, 0x3D8, 0x10);
+        b->unk2C = Math_StepToward_800463C4(b->unk2C, 0xA40, 0x10);
+        b->unk60 = Math_StepToward_800463C4(b->unk60, 0, 0x3F);
+        b->unk62 = Math_StepToward_800463C4(b->unk62, -0x1000, 0x3F);
+        b->unk64 = Math_StepToward_800463C4(b->unk64, 0, 0x3F);
+        b->unk68 = Math_StepToward_800463C4(b->unk68, 0, 0x3F);
+        b->unk6A = Math_StepToward_800463C4(b->unk6A, 0, 0x3F);
+        b->unk6C = Math_StepToward_800463C4(b->unk6C, 0x1000, 0x3F);
         if (b->unk2C == 0xA40) {
             a->unkD = 3;
             b->unk4C = 0xB4;

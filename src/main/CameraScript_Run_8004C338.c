@@ -20,19 +20,19 @@ extern Vec3 D_800F4670_cameraEye;
 extern char D_800A4DE4[];
 
 extern void func_800A3800(char *, s32);
-extern void func_8004BA2C(s32);
-extern void func_8004B914(CameraActor *, s32, SVECTOR *);
-extern void func_8004B8A0(CameraActor *, s32, SVECTOR *);
+extern void CameraScript_Event_8004BA2C(s32);
+extern void Camera_GetAimPoint_8004B914(CameraActor *, s32, SVECTOR *);
+extern void Camera_GetAimDir_8004B8A0(CameraActor *, s32, SVECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_800472B0(s32);
-extern s32 func_80049534(void);
+extern void Camera_Free_800472B0(s32);
+extern s32 Camera_ResetFollowToEye_80049534(void);
 
 // Camera-script interpreter: an unknown opcode prints "camera script error!!
 // ..(%d)" (D_800A4DE4). Runs 16-bit opcodes from o->script (o->timer nonzero
-// pauses it). Opcode 22 <n> calls func_8004BA2C(n), whose case 2 leaves the
+// pauses it). Opcode 22 <n> calls CameraScript_Event_8004BA2C(n), whose case 2 leaves the
 // stage (exit reason 0x13, then 0x14 and 8 -> results), so reaching a stage's
 // exit/goal runs through a camera script.
 void CameraScript_Run_8004C338(CameraActor *o) {
@@ -100,7 +100,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
         case 22:
             a = *pc++;
             o->script = pc;
-            func_8004BA2C(a);
+            CameraScript_Event_8004BA2C(a);
             pc = o->script;
             break;
         case 3:
@@ -120,7 +120,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             break;
         case 26:
             a = *pc;
-            func_8004B914(o, o->aim, &p10);
+            Camera_GetAimPoint_8004B914(o, o->aim, &p10);
             d.vy = 0;
             d.vx = D_800F4410.unk260 - p10.vx;
             d.vz = D_800F4410.unk264 - p10.vz;
@@ -140,8 +140,8 @@ void CameraScript_Run_8004C338(CameraActor *o) {
         case 16:
             a = (*pc++ << 12) / 360;
             n = *pc;
-            func_8004B914(o, *(volatile u8 *)&o->aim, &p20);
-            func_8004B8A0(o, o->aim, &p28);
+            Camera_GetAimPoint_8004B914(o, *(volatile u8 *)&o->aim, &p20);
+            Camera_GetAimDir_8004B8A0(o, o->aim, &p28);
             pc++;
             r = Math_AngleXZ_80046360(p28.vx, p28.vz);
             n2 = a + 0x1000;
@@ -159,7 +159,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
         case 17:
             a = (*pc++ << 12) / 360;
             n = *pc;
-            func_8004B914(o, *(volatile u8 *)&o->aim, &p30);
+            Camera_GetAimPoint_8004B914(o, *(volatile u8 *)&o->aim, &p30);
             pc++;
             if (o->aim == 0) {
                 o->dist = n;
@@ -169,14 +169,14 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             o->eye.vy = p30.vy + *pc;
             pc++;
             o->eye.vz = p30.vz + (func_8002FB70(a) * n >> 12);
-            func_8004B914(o, o->aim, &o->at);
+            Camera_GetAimPoint_8004B914(o, o->aim, &o->at);
             break;
         case 5:
-            func_8004B914(o, o->aim, (SVECTOR *)scr);
+            Camera_GetAimPoint_8004B914(o, o->aim, (SVECTOR *)scr);
             break;
         case 2:
             done = 1;
-            func_800472B0(o->slot);
+            Camera_Free_800472B0(o->slot);
             break;
         case 19:
             v3 = *pc++;
@@ -193,7 +193,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             o->mode = 7;
             o->duration = v4;
             o->timer = v4;
-            func_8004B914(o, o->aim, &p38);
+            Camera_GetAimPoint_8004B914(o, o->aim, &p38);
             pc++;
             p38.vx -= o->eye.vx;
             p38.vy -= o->eye.vy;
@@ -261,7 +261,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             D_800F4670_cameraEye.x = *pc++;
             D_800F4670_cameraEye.y = *pc++;
             D_800F4670_cameraEye.z = *pc++;
-            func_80049534();
+            Camera_ResetFollowToEye_80049534();
             break;
         }
     } while (done == 0);

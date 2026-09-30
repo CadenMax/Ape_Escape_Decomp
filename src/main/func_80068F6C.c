@@ -2,6 +2,7 @@
 
 extern u8 *Mem_Smalloc_8008C17C();
 
+// // Unpacks 4-bit run-length data (count in the low nibble, value in the high nibble) into a new Mem_Smalloc buffer of arg1 bytes. Called by Tim_LoadList_80068D70.
 u8 *func_80068F6C(u8 *arg0, u32 arg1) {
     u8 *dst;
     u32 i;

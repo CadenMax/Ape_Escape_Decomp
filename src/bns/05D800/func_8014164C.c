@@ -20,9 +20,9 @@ typedef struct Obj {
 extern Game D_800EC410;
 extern s16 D_800EC2F8;
 
-extern s32 func_800879B8(s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_80087C0C(s32, s32, s32, RoomObj *);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 
 s32 func_8014164C(Obj *arg0) {
     RoomObj *ent;
@@ -40,7 +40,7 @@ s32 func_8014164C(Obj *arg0) {
             arg0->unk12 = ent->x;
             arg0->unk14 = ent->y;
             arg0->unk16 = ent->z;
-            arg0->unk8 = func_800879B8(1, 0xB5);
+            arg0->unk8 = Sound_PlayLooped_800879B8(1, 0xB5);
         } else if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
         }
@@ -52,7 +52,7 @@ s32 func_8014164C(Obj *arg0) {
             Sound_StopSE_80088144(0xB5, arg0->unk8);
             arg0->unk6 = (D_800EC2F8 == arg0->index);
         } else {
-            func_80087C0C(0xB5, arg0->unk8, 0x1000, ent);
+            Sound_SetSEPosVolume_80087C0C(0xB5, arg0->unk8, 0x1000, ent);
         }
         break;
     case 2:
@@ -63,7 +63,7 @@ s32 func_8014164C(Obj *arg0) {
             arg0->unk12 = ent->x;
             arg0->unk14 = ent->y;
             arg0->unk16 = ent->z;
-            arg0->unk8 = func_800879B8(1, 0xB5);
+            arg0->unk8 = Sound_PlayLooped_800879B8(1, 0xB5);
         } else if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
         }
@@ -75,7 +75,7 @@ s32 func_8014164C(Obj *arg0) {
             Sound_StopSE_80088144(0xB5, arg0->unk8);
             arg0->unk6 = (D_800EC2F8 == arg0->index);
         } else {
-            func_80087C0C(0xB5, arg0->unk8, 0x1000, ent);
+            Sound_SetSEPosVolume_80087C0C(0xB5, arg0->unk8, 0x1000, ent);
         }
         break;
     }

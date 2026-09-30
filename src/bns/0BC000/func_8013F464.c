@@ -75,7 +75,7 @@ extern void func_8013D364(SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
 extern void func_8013D89C(void);
 extern void func_80140E70(void);
-extern void func_80070BD0(SVECTOR *, s32, s32, s32);
+extern void Effect_SpawnZigzag_80070BD0(SVECTOR *, s32, s32, s32);
 extern void func_8013F3DC(Obj *);
 extern void func_8013DDC4(Obj *);
 extern void func_8013E120(void);
@@ -288,7 +288,7 @@ void func_8013F464(void) {
                 func_800702E4(&D_80142310, D_80142154, 1, 0, &v20);
             }
         }
-        func_80070BD0(&D_80142310, 0, 0x101, 0xBB8);
+        Effect_SpawnZigzag_80070BD0(&D_80142310, 0, 0x101, 0xBB8);
     }
     if (o->unk90 != 0) {
         o->unk90--;

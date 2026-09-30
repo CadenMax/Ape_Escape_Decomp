@@ -31,7 +31,7 @@ typedef struct Node {
 
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
-extern s32 func_80088ACC(EntA *);
+extern s32 RoomObj_AreaMask_80088ACC(EntA *);
 
 s32 func_80141134(EntA *arg0) {
     Node *node;
@@ -64,7 +64,7 @@ s32 func_80141134(EntA *arg0) {
     arg0->unk0 = x;
     arg0->unk2 = y;
     arg0->unk4 = z;
-    arg0->unk20 = func_80088ACC(arg0);
+    arg0->unk20 = RoomObj_AreaMask_80088ACC(arg0);
     arg0->unkC = arg0->unkC + 1;
     arg0->unk32 = arg0->unk32 + 1;
 

@@ -15,6 +15,7 @@ typedef struct {
 
 extern Struct800F51E0 D_800F51E0_gadgets;
 
+// Resets gadgets+0x24..+0x50 (+0x48 = -1, +0x4A = 0x1000); Gadget_Switch runs it when switching to gadget 0 (Stun Club) from another gadget.
 void func_8007AAC4(void) {
     D_800F51E0_gadgets.unk48 = -1;
     D_800F51E0_gadgets.unk24 = 0;

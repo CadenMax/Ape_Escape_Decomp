@@ -7,9 +7,9 @@ extern u16 D_800B38A6;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
 
-extern void func_8007B3D4(s32 arg0);
+extern void Player_SetMode_8007B3D4(s32 arg0);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8005E45C(s32);
+extern void Hud_ShowCookies_8005E45C(s32);
 extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
 extern void func_80098410(s32);
 extern void func_8005DD48(void);
@@ -35,8 +35,8 @@ s32 func_80095110(void) {
         if (temp_s0 > 0) {
             temp_s0--;
             if (temp_s0 == 0) {
-                func_8007B3D4(0);
-                func_8007B3D4(0xB);
+                Player_SetMode_8007B3D4(0);
+                Player_SetMode_8007B3D4(0xB);
             }
             D_800EC2A0_player.flyTimer = temp_s0;
         }
@@ -57,11 +57,11 @@ s32 func_80095110(void) {
     case 3:
         func_8005DD48();
         Game_Transition_8005D130((D_800EC410.exitReason.h & 0x6000) | 3, D_800EC410.room, D_800EC410.entrance);
-        func_8007B3D4(0);
+        Player_SetMode_8007B3D4(0);
         if (func_80097700() != 0) {
             func_800956E0(0, 0);
             func_80095324(0);
-            func_8005E45C(0);
+            Hud_ShowCookies_8005E45C(0);
         }
         D_800B38A4 = 4;
         break;

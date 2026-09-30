@@ -16,6 +16,7 @@ extern void func_8013F0C0(void);
 extern void func_800A3820(void *arg0, s32 arg1, s32 arg2);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
+// // Script callback D_800B035C[3] (also Player_Update): every other frame, effect 4 behind Spike's feet (pos - move * 2, y - 0x20); in room 2 calls func_8013F0C0 instead.
 void func_8006B76C(void) {
     Vec4s sp10;
     Vec4s sp18;

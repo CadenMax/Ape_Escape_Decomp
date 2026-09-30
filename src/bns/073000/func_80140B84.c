@@ -57,7 +57,7 @@ extern s32 D_800EC2C4;
 extern void func_8002FCE0(Vec8 *, void *);
 extern void func_80030200(Vec8 *, Vec8 *);
 extern u32 func_800934D8(Vec2s *, Vec2s *, s16, Vec3l *);
-extern Unk8005815CSub *func_80072280(void);
+extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
 s32 func_80140B84(Struct932A8 *arg0) {
@@ -105,7 +105,7 @@ s32 func_80140B84(Struct932A8 *arg0) {
         func_80030200(&sp10, &sp10);
         if (D_800B4E24[arg0->unkC].posX < D_800EC2A0_player.posX) i = -1;
         else i = 1;
-        p = func_80072280();
+        p = Collision_AllocShape_80072280();
         if (p != 0) {
             p->unk18 = sp10;
             p->unk0 = D_800EC2A0_player.posX + (i << 6);

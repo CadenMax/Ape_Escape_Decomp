@@ -16,6 +16,7 @@ extern Struct800BBD10 D_800BBD10;
 extern Struct800F4E70 D_800F4E70;
 extern void Mem_Sfree_8008C144(s32 a0);
 
+// Frees the 0x800 buffer D_800BBD10.unk144 (Mem_Sfree), clears unk149 and sets D_800F4E70.unk20 bit 0x10 again; func_80071A58 runs it when the stream it started ends.
 void func_80071614(void) {
     Mem_Sfree_8008C144(D_800BBD10.unk144);
     D_800BBD10.unk149 = 0;

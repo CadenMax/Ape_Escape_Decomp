@@ -21,7 +21,7 @@ extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern RoomModel *D_800B4E24;
 
-extern void func_8004BD2C(void);
+extern void Camera_DisableAllZones_8004BD2C(void);
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_8013F584(Arg0 *arg0) {
@@ -109,7 +109,7 @@ s32 func_8013F584(Arg0 *arg0) {
             node = &D_800EC410.spawnEntries[idx];
             node->state = 5;
         }
-        func_8004BD2C();
+        Camera_DisableAllZones_8004BD2C();
         arg0->unk2 = 3;
         if (D_800EC410.gameMode != 0x13) {
             EventCam_Start_8004D3BC(0);

@@ -48,7 +48,7 @@ extern s32 func_80033A0C(void);
 extern void Model_Draw_80017CF4(void *, s32 *, Monkey *);
 extern void func_80017DB4(void *, s32 *, Monkey *, s32);
 extern void func_80039C58(void);
-extern void func_80039E70(Snd *);
+extern void Monkey_DrawAttached_80039E70(Snd *);
 extern s32 Sound_StartLoop_8008839C(s32, s32, s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
 
@@ -95,7 +95,7 @@ void Monkey_Draw_80039EF4(void) {
                           D_800B4DC8_curMonkey->unk14C + D_800B4DB0[D_800B4DC8_curMonkey->id].unk0);
         }
         if (D_800EC410.room == 0x46) {
-            func_80039E70(&D_800F4770);
+            Monkey_DrawAttached_80039E70(&D_800F4770);
         }
         if (D_800EC410.room == 0x24) {
             if (D_800B4DC8_curMonkey->action == 0x1A) {
@@ -110,20 +110,20 @@ void Monkey_Draw_80039EF4(void) {
                     D_800B4DC8_curMonkey->loopSnd1 = -1;
                 }
             }
-            func_80039E70(snd);
+            Monkey_DrawAttached_80039E70(snd);
         }
         if (D_800B4DC8_curMonkey->action != 0x1E && D_800B4DC8_curMonkey->action != 0x20) {
             for (i = 0; i < 8; i++) {
                 if (D_800B4DB0[D_800B4DC8_curMonkey->id].unk1C[i].unk2 != 0) {
                     k = D_800AEC94[i].unk2;
                     if (k != -1) {
-                        func_80039E70(&D_800F46F0[k]);
+                        Monkey_DrawAttached_80039E70(&D_800F46F0[k]);
                     }
                 }
             }
         }
         if (func_80033A0C() == 0 && D_800B4DC8_curMonkey->lod != 3) {
-            func_80039E70(&D_800F46F0[D_800AECD8[D_800B4DB0[D_800B4DC8_curMonkey->id].unk0 >> 6]]);
+            Monkey_DrawAttached_80039E70(&D_800F46F0[D_800AECD8[D_800B4DB0[D_800B4DC8_curMonkey->id].unk0 >> 6]]);
         }
     }
 }

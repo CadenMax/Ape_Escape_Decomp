@@ -65,8 +65,9 @@ extern void func_8001F624(s32 *, s32, s32, s32);
 extern s32 func_8007165C(void);
 extern void func_8007BCFC(void);
 extern void func_80071614(void);
-extern void func_8008E000(s32);
+extern void MsgWin_SetText_8008E000(s32);
 
+// Game_InGame per frame: draws the D_800BBD10 entries with the models of room sections 16/17 (animation timers per type and state), and ends the func_80071814 playback (func_8007165C → unfreeze, free buffer).
 void func_80071A58(void) {
     Entry *e;
     Obj *o;
@@ -166,7 +167,7 @@ void func_80071A58(void) {
     }
     b = &D_800BBD10;
     if ((*(u32 *)&b->unk148 & 0xFFFF00) == 0x10100) {
-        func_8008E000(b->unk144);
+        MsgWin_SetText_8008E000(b->unk144);
         b->unk149 = 2;
     }
 }

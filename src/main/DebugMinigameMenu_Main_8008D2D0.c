@@ -26,7 +26,7 @@ extern void func_80028870(Rect *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
-extern void func_8008C470(void);
+extern void DebugText_Reset_8008C470(void);
 extern s32 DebugMinigameMenu_Update_8008D5EC(void);
 extern void func_8002E540(s32);
 extern void func_80028F1C(void *);
@@ -66,7 +66,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
     for (;;) {
         func_80013254(0);
         func_8005DF78();
-        func_8008C470();
+        DebugText_Reset_8008C470();
         r = DebugMinigameMenu_Update_8008D5EC();
         if (r >= 0) {
             break;

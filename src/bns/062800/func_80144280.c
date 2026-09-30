@@ -15,7 +15,7 @@ typedef struct Eff {
 
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
-extern Eff *func_80072280(void);
+extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 #define ABS(x) __builtin_abs(x)
 
@@ -41,7 +41,7 @@ s32 func_80144280(SpawnEntry *arg0) {
                 }
                 pos.vy = D_800EC2A0_player.posY;
                 pos.vz = D_800EC2A0_player.posZ;
-                p = func_80072280();
+                p = Collision_AllocShape_80072280();
                 if (p != 0) {
                     p->rot = rot;
                     p->pos.vx = pos.vx;

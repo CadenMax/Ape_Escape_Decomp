@@ -36,10 +36,10 @@ typedef struct ScratchPad {
     /* 0x4C */ u16 unk4C;
 } ScratchPad;
 
-extern void func_8004B914(Obj *, s32, SVECTOR *);
-extern void func_80047578(Obj *, s32, s32, s32);
+extern void Camera_GetAimPoint_8004B914(Obj *, s32, SVECTOR *);
+extern void Camera_EaseAt_80047578(Obj *, s32, s32, s32);
 extern void func_80030200(u16 *, u16 *);
-extern void func_80047484(Obj *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(Obj *, s32, s32, s32);
 extern Player D_800EC2A0_player;
 extern Obj D_800E6980;
 
@@ -51,12 +51,12 @@ void func_8013D000(Obj *arg0) {
     SP->unk10 = D_800EC2A0_player.posX;
     SP->unk12 = D_800EC2A0_player.posY;
     SP->unk14 = D_800EC2A0_player.posZ;
-    func_8004B914(arg0, 2, &sp10);
+    Camera_GetAimPoint_8004B914(arg0, 2, &sp10);
     sp10.vy += D_800E6980.unkA;
     SP->unk08 = SP->unk10;
     SP->unk0A = D_800EC2A0_player.posY - 0x100;
     SP->unk0C = SP->unk14;
-    func_80047578(arg0, 6, 6, 6);
+    Camera_EaseAt_80047578(arg0, 6, 6, 6);
     SP->unk00 = (sp10.vx * 7 + (s16) SP->unk10) / 8;
     SP->unk02 = sp10.vy - D_800E6980.unkA * 2;
     SP->unk48 = SP->unk10 - arg0->unkA;
@@ -64,5 +64,5 @@ void func_8013D000(Obj *arg0) {
     SP->unk4C = SP->unk14 - arg0->unkE;
     func_80030200(&SP->unk48, &SP->unk48);
     SP->unk04 = SP->unk14 - (s16) SP->unk4C / 3;
-    func_80047484(arg0, 6, 6, 6);
+    Camera_EaseEye_80047484(arg0, 6, 6, 6);
 }

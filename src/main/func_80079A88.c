@@ -3,6 +3,7 @@
 
 extern Game D_800EC410;
 
+// Shape filter for Collision_QuerySurface by Game.unk829E (query mode) and colFlags & 0x8000: shapes 1/5-8 and cylinder sub-types 0x36/0x4E-0x51 count only when flagged.
 s32 func_80079A88(s32 arg0, s16 arg1) {
     u16 r;
     u16 lo;

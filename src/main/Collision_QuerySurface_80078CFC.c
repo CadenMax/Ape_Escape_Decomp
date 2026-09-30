@@ -1,0 +1,147 @@
+#include "ctx.h"
+#include "game.h"
+#include "roomobj.h"
+
+typedef struct {
+    u8 pad0[0xC];
+    u16 unkC;
+    s16 unkE;
+    u8 pad10[2];
+    s16 unk12;
+} Col;
+
+typedef struct {
+    s16 x, y, z;
+    s16 unk6, unk8, unkA;
+    Col *unkC;
+} Ent;
+
+typedef struct {
+    u16 id;
+    s32 mode;
+} Arg;
+
+typedef s32 (*ColFn)(void *, s32 *, s32 *);
+
+extern Ent *D_800B2190;
+extern s32 *D_800B2194;
+extern RoomObj *D_800B219C;
+extern u8 *D_800B21A0;
+extern ColFn D_800B21C0[];
+extern ColFn D_800B21E8[];
+extern Game D_800EC410;
+extern s32 func_80079A88(s32, s16);
+extern s32 Collision_MemoIsNew_800723E0(s32, void *);
+extern void Collision_MemoAdd_80072394(s32, void *);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
+
+s32 Collision_QuerySurface_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
+    s16 *q = (s16 *)0x1F8003F0;
+    s32 *d = (s32 *)0x1F800114;
+    s32 *r = (s32 *)0x1F800124;
+    s16 i;
+    s32 res;
+    Game *g;
+    u32 k;
+    u16 k2;
+    s32 mode;
+
+    mode = arg0 >> 16;
+    res = -1;
+    D_800B2194[0] = pos[0];
+    D_800B2194[1] = pos[1];
+    D_800B2194[2] = pos[2];
+    *hit = 0;
+    d[0] = pos[3];
+    d[2] = pos[4];
+    for (i = 7; i >= 0; i--) {
+        if (D_800B2190[i].unkC == 0) {
+            continue;
+        }
+        d[1] = D_800B2190[i].unkC->unk12;
+        k = (u16)D_800B2190[i].unkC->unk12;
+        r[0] = 0;
+        r[5] = 0;
+        r[4] = 0;
+        r[3] = 0;
+        r[2] = 0;
+        r[1] = 0;
+        if (D_800B21C0[k >> 12](&D_800B2190[i], d, r) == 0) {
+            continue;
+        }
+        if (mode == 2 && (D_800B2190[i].unkC->unkC & 0x2000)) {
+            continue;
+        }
+        if (func_80079A88(D_800B2190[i].unkC->unk12, D_800B2190[i].unkC->unkC & 0x8000) == 0) {
+            continue;
+        }
+        res = D_800B2190[i].unkC->unkE;
+        if (mode != 0 && Collision_MemoIsNew_800723E0(1, D_800B2190[i].unkC) == 0) {
+            continue;
+        }
+        *hit = 1;
+        if (mode != 0) {
+            Collision_MemoAdd_80072394(1, D_800B2190[i].unkC);
+        }
+    }
+    g = &D_800EC410;
+    for (i = g->roomObjCount - 1; i >= 0; i--) {
+        if (D_800B21A0[i] != 0) {
+            continue;
+        }
+        *D_800B219C = g->roomObjs[i];
+        d[1] = (u16)D_800B219C->shape;
+        k2 = D_800B219C->shape;
+        r[0] = 0;
+        r[5] = 0;
+        r[4] = 0;
+        r[3] = 0;
+        r[2] = 0;
+        r[1] = 0;
+        if (D_800B21E8[(k2 & 0xF000) >> 12](D_800B219C, d, r) == 0) {
+            continue;
+        }
+        if (func_80079A88(((s16)D_800B219C->shape), D_800B219C->colFlags & 0x8000) == 0) {
+            continue;
+        }
+        if (mode == 2 && (D_800B219C->colFlags & 0x2000)) {
+            continue;
+        }
+        res = D_800B219C->surface;
+        if (mode == 1) {
+            if (Collision_MemoIsNew_800723E0(2, &g->roomObjs[i])) {
+                *hit = mode;
+                Collision_MemoAdd_80072394(2, &g->roomObjs[i]);
+                D_800B219C->contact = arg0;
+                g->roomObjs[i] = *D_800B219C;
+            }
+            if (res == 10) {
+                return res;
+            }
+            continue;
+        }
+        if ((u16)(mode - 2) < 2) {
+            if (Collision_MemoIsNew_800723E0(2, &g->roomObjs[i])) {
+                *hit = 1;
+                Collision_MemoAdd_80072394(2, &g->roomObjs[i]);
+            }
+        }
+        return res;
+    }
+    if (res >= 0) {
+        return res;
+    }
+    if (Ground_GetHeight_80043420(pos[0], pos[1] - pos[3], pos[2]) < pos[1] - pos[3]) {
+        if (q[0] < 0) {
+            res = q[5];
+            if (mode != 0 && Collision_MemoIsNew_800723E0(0, 0) == 0) {
+                return res;
+            }
+            *hit = 1;
+            if (mode != 0) {
+                Collision_MemoAdd_80072394(0, 0);
+            }
+        }
+    }
+    return res;
+}

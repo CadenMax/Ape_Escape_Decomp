@@ -35,7 +35,7 @@ extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_80031250(void *, SVECTOR *, SVECTOR *);
 extern void Sound_StopSE_80088144(s32, s16);
-extern s16 func_800879B8(s32, s32);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void func_8001F8D0(void);
 extern void func_8001F974(void);
 
@@ -86,7 +86,7 @@ void func_8009A8E0(void) {
     if (v < 0x8E) {
         if (v >= 0x8A) {
             if (f->unk48 == -1) {
-                f->unk48 = func_800879B8(0, 0x3D);
+                f->unk48 = Sound_PlayLooped_800879B8(0, 0x3D);
             }
             func_8001F8D0();
             goto end;

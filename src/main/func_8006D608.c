@@ -52,6 +52,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
+// // Updates and draws the ring D_800BAE60 as camera-facing quads. Called by func_8006AA58.
 void func_8006D608(void) {
     Scr *scr = (Scr *)0x1F800000;
     Puff *e;

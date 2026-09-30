@@ -10,10 +10,10 @@ extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 
 extern s32 func_80094410(RoomObj *, s32 *, s32, s32);
-extern s32 func_80077518(s32, s32 *, RoomObj *, void *);
+extern s32 Collision_DiagonalDistance_80077518(s32, s32 *, RoomObj *, void *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80066F4C(SVECTOR *, s32);
+extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 
 s32 func_80093FE4(SpawnEntry *arg0) {
     SVECTOR sp10;
@@ -50,7 +50,7 @@ s32 func_80093FE4(SpawnEntry *arg0) {
             break;
         case 4:
         case 6:
-            d = func_80077518(0, &D_800EC2A0_player.posX, item, sp18);
+            d = Collision_DiagonalDistance_80077518(0, &D_800EC2A0_player.posX, item, sp18);
             if (D_800EC410.room == 0x54 && arg0->unkC < d) {
                 return 0;
             }
@@ -67,7 +67,7 @@ s32 func_80093FE4(SpawnEntry *arg0) {
         case 5:
         case 7:
             p = &D_800EC2A0_player.posX;
-            e = func_80077518(0xC00, p, item, sp18);
+            e = Collision_DiagonalDistance_80077518(0xC00, p, item, sp18);
             if (ABS(e) > arg0->unkC) {
                 return 0;
             }
@@ -90,7 +90,7 @@ s32 func_80093FE4(SpawnEntry *arg0) {
         } else if (D_800EC410.room == 0x54) {
             Sound_PlaySE_800878D0(0xB4);
         }
-        func_80066F4C(&sp10, arg0->unkA);
+        Player_SetPush_80066F4C(&sp10, arg0->unkA);
         return 0;
     case 1:
         arg0->unk6 += 2;

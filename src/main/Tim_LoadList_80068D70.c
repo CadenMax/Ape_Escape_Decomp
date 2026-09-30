@@ -3,7 +3,7 @@
 extern char D_800A5CB0[];
 extern char D_800A5CC0[];
 
-extern void func_8008D144(char *, s32);
+extern void DebugText_Log_8008D144(char *, s32);
 extern void func_8002AE38(u32 *, void *);
 extern void func_800286EC(s32);
 extern void func_800A3800(char *, u32);
@@ -26,7 +26,7 @@ void Tim_LoadList_80068D70(u32 *p) {
         id = *p;
         switch (id) {
         default:
-            func_8008D144(D_800A5CB0, n);
+            DebugText_Log_8008D144(D_800A5CB0, n);
             return;
         case 0x10:
             p++;

@@ -5,7 +5,7 @@ extern u8 D_801409C0[];
 extern u8 D_80140A68[];
 
 extern void func_800702E4(s16 *pos, void *arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void func_80070310(s16 *pos, void *arg1);
+extern void Effect_SpawnChunks_80070310(s16 *pos, void *arg1);
 extern void Zako_ShakeCamera_800553EC(Zako *e, s32 arg1);
 extern void Obj_PlaySE_80055424(Zako *e, s32 arg1);
 
@@ -17,7 +17,7 @@ void func_8013D6A4(Zako *e) {
     sp[2] = e->posZ + ((e->dir.vz * 0x19) >> 8);
     func_800702E4(sp, D_801409C0, 1, 0, 0);
     func_800702E4(sp, D_801409C0 + 0x54, 1, 0, 0);
-    func_80070310(sp, D_80140A68);
+    Effect_SpawnChunks_80070310(sp, D_80140A68);
     Zako_ShakeCamera_800553EC(e, 2);
     Obj_PlaySE_80055424(e, 0x79);
 }

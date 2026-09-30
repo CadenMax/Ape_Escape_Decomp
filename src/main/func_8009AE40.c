@@ -60,8 +60,8 @@ extern SVECTOR D_800F51EC;
 extern SVECTOR D_800F51F4;
 
 extern void Gadget_Switch_8007ACC4(s32, s32);
-extern void func_8007A38C(void);
-extern void func_8007A364(void);
+extern void Slingshot_UpdateLockOn_8007A38C(void);
+extern void Slingshot_ClearLockOns_8007A364(void);
 extern void func_800161E0(void *, void *, void *);
 extern void Model_Draw_80017CF4(void *, void *, void *);
 extern void func_8002FB20(MATRIX *);
@@ -81,10 +81,10 @@ void func_8009AE40(void) {
     }
     if (D_800EC2FE_playerState == 0x83) {
         if (D_800F51E0_gadgets.unkA0 + 1 == 3 && D_800F51E0_gadgets.unkA2 != 0) {
-            func_8007A38C();
+            Slingshot_UpdateLockOn_8007A38C();
         }
     } else {
-        func_8007A364();
+        Slingshot_ClearLockOns_8007A364();
     }
     one = 1;
     if (D_800E69D6 == one) {

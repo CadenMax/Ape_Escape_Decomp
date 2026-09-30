@@ -46,6 +46,7 @@ extern Fog D_800EC060;
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) >= (hi) + 1 ? (hi) : (x)))
 
+// emits a POLY_G4 (or a POLY_G3 when one half is back-facing, NCLIP) from 4 scratchpad screen vertices, colours from the scratchpad CLUT, depth-cued (DPCT) by D_800EC060 +0x24/+0x28; called 3 times from func_80043AAC
 void func_80045C04(void) {
     Scr *s = (Scr *)0x1F800000;
     u32 *ot;

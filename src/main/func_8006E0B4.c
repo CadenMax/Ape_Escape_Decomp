@@ -11,6 +11,7 @@ typedef struct {
 extern StructBAF60 D_800BAF60[];
 extern u8 D_800B1C21;
 
+// // Fills the next D_800BAF60 entry (type 6) with a position and three bytes. Called by func_8006E13C.
 void func_8006E0B4(s16 *arg0, s16 *arg1) {
     s32 i = D_800B1C21;
 

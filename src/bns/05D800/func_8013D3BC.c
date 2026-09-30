@@ -9,7 +9,7 @@ typedef struct {
 extern u16 D_800AE9D0;
 extern u8 D_80141B00[];
 
-extern s16 func_80043420(s16, s16, s16);
+extern s16 Ground_GetHeight_80043420(s16, s16, s16);
 extern void func_800702E4(Vec3s *, void *, int, int, int);
 extern void Effect_Spawn_80069918(int, Vec3s *);
 
@@ -18,7 +18,7 @@ void func_8013D3BC(s16 x, s16 y, s16 z) {
     s16 by;
     int i;
 
-    by = func_80043420(x, y, z) - 0x10;
+    by = Ground_GetHeight_80043420(x, y, z) - 0x10;
     pos.x = x;
     pos.y = by;
     pos.z = z;

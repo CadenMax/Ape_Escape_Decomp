@@ -7,7 +7,7 @@ typedef struct Unk80140F68 {
     s16 unk92;
 } Unk80140F68;
 
-extern void func_80070BD0(void *, int, int, int);
+extern void Effect_SpawnZigzag_80070BD0(void *, int, int, int);
 extern void func_8013DFB0(void *);
 extern void func_8013EEC0(Unk80140F68 *, int);
 extern void Camera_Shake_80048A20(int);
@@ -18,7 +18,7 @@ void func_80140F68(Unk80140F68 *arg0, void *arg1) {
 
     i = 3;
     do {
-        func_80070BD0(arg1, 0, 0x101, 0x800);
+        Effect_SpawnZigzag_80070BD0(arg1, 0, 0x101, 0x800);
         i -= 1;
     } while (i > 0);
     func_8013DFB0(arg1);

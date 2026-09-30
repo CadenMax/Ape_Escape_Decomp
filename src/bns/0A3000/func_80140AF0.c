@@ -11,19 +11,19 @@ typedef struct Unk80140AF0 {
 } Unk80140AF0;
 
 extern s32 func_80140B7C(Unk80140AF0 *arg0);
-extern void func_8008FD10(s16 arg0, Unk80140AF0 *arg1);
+extern void Gimmick_Trigger_8008FD10(s16 arg0, Unk80140AF0 *arg1);
 
 s32 func_80140AF0(Unk80140AF0 *arg0) {
     switch (arg0->unk2) {
     case 0:
         if (func_80140B7C(arg0) != 0) {
-            func_8008FD10(arg0->unkC, arg0);
+            Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
             arg0->unk2 = 1;
         }
         break;
     case 1:
         if (func_80140B7C(arg0) == 0) {
-            func_8008FD10(arg0->unkC, arg0);
+            Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
             arg0->unk2 = 0;
         }
         break;

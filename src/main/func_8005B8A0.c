@@ -7,7 +7,7 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern void func_8008FD10(s32, SpawnEntry *);
+extern void Gimmick_Trigger_8008FD10(s32, SpawnEntry *);
 extern void func_80015CE8(RoomModel *, s32);
 extern void func_8013D358(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
@@ -32,7 +32,7 @@ s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
                 Sound_PlaySEAt_80087AF8(0xB0, d);
             }
         } else if (o->state == 0) {
-            func_8008FD10(o->unkC, o);
+            Gimmick_Trigger_8008FD10(o->unkC, o);
             o->state = 1;
             d->flags |= 0x8000;
             Sound_PlaySEAt_80087AF8(0x75, d);

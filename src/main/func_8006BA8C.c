@@ -37,14 +37,15 @@ extern u8 D_800B1E04[];
 extern u8 D_800B4E40[];
 
 extern int abs(int);
-extern void func_80079858(s32, s32, s32);
+extern void Room_AreaAt_80079858(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8006B9B0(void);
+extern void Player_SplashOut_8006B9B0(void);
 extern void func_8006EF68(void *);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 
+// // Per-frame water splashes: on entering a zone of kind 1 falling fast (|moveY| > 0x10) with the ground 0x31-0x8F below, effect 0x101 at the surface and SE 0x9D; also calls Player_SplashOut.
 void func_8006BA8C(void) {
     UnkStruct1F8003D4 *p = (UnkStruct1F8003D4 *)0x1F8003D4;
     Vec8 sp18;
@@ -61,7 +62,7 @@ void func_8006BA8C(void) {
 
     flag = (D_800EC2A0_player.unk138 >> 12) == 1;
     if (flag != D_800BAE38.unk3 && flag != 0) {
-        func_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
+        Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
         temp = p->unkA - p->unk10;
         D_800BAE38.unk4 = temp;
         D_800B4E50 = temp;
@@ -114,7 +115,7 @@ end:
         if (D_800EC2A0_player.posY - 0x100 < D_800EC2A0_player.unk13C && D_800EC2A0_player.unk13C < D_800EC2A0_player.posY - 0x40) {
             if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40 && D_800EC2A0_player.moveY < 0 && D_800BAE38.unk1 == 0 &&
                 D_800EC2A0_player.posY - D_800EC2A0_player.unk13C < 0xC8) {
-                func_8006B9B0();
+                Player_SplashOut_8006B9B0();
             }
             if (!(D_800EC410.frame & 1)) {
                 func_800A3820(&sp30, 0, 8);

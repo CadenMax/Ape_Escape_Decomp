@@ -16,8 +16,9 @@ typedef struct {
 extern Struct10 D_800A4ED0;
 extern s32 D_800AF3CC;
 extern s32 D_800AF3D0;
-extern s32 func_80077518(s32, VECTOR *, SVECTOR *, void *);
+extern s32 Collision_DiagonalDistance_80077518(s32, VECTOR *, SVECTOR *, void *);
 
+// D_800AF260 shapes 0x26-0x29: inside the box and func_80077518(shape | D_800A4ED0[shape - 0x26]) <= 0 -> height box[1], slope 0 (probably a diagonal half-tile)
 s32 func_8004F350(s16 arg0, Struct6 *arg1, VECTOR *arg2, s32 *arg3) {
     Struct10 sp10;
     u8 sp20[16];
@@ -42,7 +43,7 @@ s32 func_8004F350(s16 arg0, Struct6 *arg1, VECTOR *arg2, s32 *arg3) {
     sp30.vz = 0;
     sp30.vy = 0;
     sp30.vx = 0;
-    if (func_80077518(arg0 | *(s32 *)(p + ((arg0 - 0x26) << 2)), arg2, &sp30, sp20) > 0) {
+    if (Collision_DiagonalDistance_80077518(arg0 | *(s32 *)(p + ((arg0 - 0x26) << 2)), arg2, &sp30, sp20) > 0) {
         return 0;
     }
     D_800AF3CC = 0;

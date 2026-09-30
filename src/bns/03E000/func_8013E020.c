@@ -28,7 +28,7 @@ typedef struct {
 extern D_801413F0_s D_801413F0;
 extern Lives D_800E7860;
 
-extern Target *func_800721D0(s32);
+extern Target *Collision_GetShape_800721D0(s32);
 extern void Zako_TakeDamage_800525C0(Zako *, Target *);
 extern void Zako_ApplyKnockback_8005242C(Zako *, Target *);
 extern void func_800573C0(Zako *, s32, s32, s32);
@@ -49,7 +49,7 @@ void func_8013E020(Zako *arg0) {
     if ((arg0->contact >> 28) != 0xB) {
         return;
     }
-    t = func_800721D0((u16)arg0->contact & 0xFFF);
+    t = Collision_GetShape_800721D0((u16)arg0->contact & 0xFFF);
     if ((t->unk24 & 0xFF00) == 0xD00) {
         return;
     }

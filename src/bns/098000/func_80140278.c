@@ -13,9 +13,9 @@ typedef struct Arg {
 extern Game D_800EC410;
 extern s32 D_800EC2CC;
 
-extern void func_80086488(s32, s32);
-extern void func_800870A8(s32);
-extern void func_80087534(void);
+extern void Sound_SetBGMVolume_80086488(s32, s32);
+extern void Sound_StopAndUnload_800870A8(s32);
+extern void Sound_StartBGM_80087534(void);
 extern s32 func_8009B880(void);
 extern void func_8009B890(s32);
 
@@ -28,13 +28,13 @@ s32 func_80140278(Arg *arg0) {
         if (D_800EC2CC >= -0x7FF) {
             arg0->unk2 = 1;
             arg0->unk6 = 0;
-            func_80086488(2, 0x28);
+            Sound_SetBGMVolume_80086488(2, 0x28);
             func_8009B890(2);
         }
         break;
     case 1:
         if (func_8009B880() == 0) {
-            func_80086488(0, 0);
+            Sound_SetBGMVolume_80086488(0, 0);
             arg0->unk2 = 3;
             arg0->unkE = 0;
         }
@@ -48,14 +48,14 @@ s32 func_80140278(Arg *arg0) {
     case 3:
         if (arg0->unkE != 0) {
             arg0->unk2 = 4;
-            func_800870A8(2);
+            Sound_StopAndUnload_800870A8(2);
             func_8009B890(3);
         }
         break;
     case 4:
         if (func_8009B880() == 0) {
             arg0->unk2 = 5;
-            func_80087534();
+            Sound_StartBGM_80087534();
         }
         break;
     case 5:

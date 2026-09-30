@@ -16,7 +16,7 @@ typedef struct Arg0 {
 
 extern Game D_800EC410;
 
-extern void func_8008FD10(s32, Arg0 *);
+extern void Gimmick_Trigger_8008FD10(s32, Arg0 *);
 extern void func_80140404(s32, s32, s32, s32);
 extern void func_80140454(Arg0 *, RoomObj *, s32);
 
@@ -30,7 +30,7 @@ s32 func_801402A0(Arg0 *arg0) {
         arg0->unk2 = 0;
     } else {
         var_s1 = arg0->unk10;
-        func_8008FD10(arg0->unkC, arg0);
+        Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
         arg0->unk2 = 1;
     }
     func_80140404(e->model, var_s1, arg0->unkE, arg0->unk10);

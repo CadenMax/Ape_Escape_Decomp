@@ -13,6 +13,7 @@ extern UnkB4E30 *D_800B4E30;
 extern s32 func_8009B880(void);
 extern void func_80067C68(s32);
 
+// // Picks a 16x64 VRAM strip (0 when func_8009B880() == 1, 1 with no cookies, 2 in mode 0xA with D_800B4E30->unk86 == 7, otherwise a 120-frame cycle) and copies it with func_80067C68. Called by Game_InGame.
 void func_80067B50(void) {
     s32 var_s0;
     u32 temp;

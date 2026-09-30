@@ -21,11 +21,11 @@ extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern s16 D_800AFB04;
 extern void EventCam_Start_8004D3BC(s32);
-extern void func_8008FD10(s32, Anim *);
-extern s16 func_800879B8(s32, s32);
+extern void Gimmick_Trigger_8008FD10(s32, Anim *);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8007B3D4(s32);
+extern void Player_SetMode_8007B3D4(s32);
 
 s32 func_80142908(Anim *arg0) {
     RoomObj *ent;
@@ -42,8 +42,8 @@ s32 func_80142908(Anim *arg0) {
             arg0->unk6 = 0;
             D_800AFB04 = v;
             EventCam_Start_8004D3BC(0);
-            func_8008FD10(arg0->unkC, arg0);
-            arg0->unk16 = func_800879B8(0, 0xC0);
+            Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
+            arg0->unk16 = Sound_PlayLooped_800879B8(0, 0xC0);
             D_800EC410.unk8100 = 7;
         }
         break;
@@ -61,7 +61,7 @@ s32 func_80142908(Anim *arg0) {
             arg0->unk6 = 0;
             ent->flags = (ent->flags & 0xFFF0) | 2;
             Sound_PlaySE_800878D0(0x9C);
-            func_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(0xB);
             D_800EC410.unk8100 = 0;
         }
         break;

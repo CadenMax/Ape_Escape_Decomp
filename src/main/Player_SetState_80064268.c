@@ -31,7 +31,7 @@ extern s32 func_80015260(Player *, u16);
 // Switches Spike to state `arg0` and starts blending into its animation.
 // States below 0x80 come from the common table D_800F4EA4, 0x80 and above from
 // the held gadget's own table (D_800F4EA0[gadget + 1]); both are loaded from
-// the player data at 0x80103000 by func_8003274C.
+// the player data at 0x80103000 by Player_Init_8003274C.
 void Player_SetState_80064268(s32 arg0) {
     Scratch64268 *sp = (Scratch64268 *)0x1F800000;
     AnimEntry *p;

@@ -55,15 +55,15 @@ extern s16 D_800B4DD8;
 extern s16 D_800AEC48;
 extern Monkey *D_800B4DC8_curMonkey;
 
-extern void func_80033728(void);
-extern void func_80032728(void *, s32);
+extern void Monkeys_ClearVoiceQueue_80033728(void);
+extern void Mem_ZeroWords_80032728(void *, s32);
 extern s32 func_80033A0C(void);
 extern s32 func_8002E540(s32);
 extern void func_800A3800(char *, s32);
-extern void func_80043080(void);
-extern void func_80043110(s32);
-extern void func_8003A434(s16, s32, s32);
-extern void func_80033318(void);
+extern void DebugMenu_SetupMonCount_80043080(void);
+extern void DebugMenu_SetupMonParams_80043110(s32);
+extern void Monkey_Init_8003A434(s16, s32, s32);
+extern void Monkeys_RestoreStates_80033318(void);
 extern void Monkeys_SelectNearest_800426E4(void);
 
 // Room setup for monkeys: clears the 8 slots of D_800E55C0_monkeys and the near
@@ -79,10 +79,10 @@ void Monkeys_InitRoom_800395AC(void) {
     u8 *data;
 
     D_800AEC3C = 0;
-    func_80033728();
+    Monkeys_ClearVoiceQueue_80033728();
     D_800B4DB8 = &D_800EC2A0_player;
     for (i = 0; i < 8; i++) {
-        func_80032728(&D_800E55C0_monkeys[i], 0x94);
+        Mem_ZeroWords_80032728(&D_800E55C0_monkeys[i], 0x94);
     }
     for (i = 0; i < 4; i++) {
         D_800E55B0_nearMonkeys[i] = 0;
@@ -162,8 +162,8 @@ void Monkeys_InitRoom_800395AC(void) {
             D_800E55C0_monkeys[i].routeLen = j;
         }
     }
-    func_80043080();
-    func_80043110(0);
+    DebugMenu_SetupMonCount_80043080();
+    DebugMenu_SetupMonParams_80043110(0);
     if (D_800EC410.totalMonkeys > 0) {
         for (i = 0; i < D_800B4DD8; i++) {
             D_800B4DC0[i].unkC = (s32)data;
@@ -171,9 +171,9 @@ void Monkeys_InitRoom_800395AC(void) {
         }
         for (i = 0; i < D_800AEC48; i++) {
             D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
-            func_8003A434(i, 0, 0);
+            Monkey_Init_8003A434(i, 0, 0);
         }
-        func_80033318();
+        Monkeys_RestoreStates_80033318();
         D_800AEC46_aliveMonkeys = D_800EC410.totalMonkeys > D_800AEC46_aliveMonkeys ? D_800AEC46_aliveMonkeys : D_800EC410.totalMonkeys;
         Monkeys_SelectNearest_800426E4();
     }

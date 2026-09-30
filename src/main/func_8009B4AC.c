@@ -31,7 +31,7 @@ extern u8 D_8014186C[];
 extern u8 D_8014163C[];
 extern u8 D_80140AFC[];
 
-extern StageObj *func_8008C298(s32);
+extern StageObj *Mem_BumpAlloc_8008C298(s32);
 extern void func_80015AE0(void *, void *);
 extern void func_80015D30(void *, void *);
 
@@ -39,7 +39,7 @@ void func_8009B4AC(void *arg0x, s32 arg1) {
     UnkHeader *arg0 = arg0x;
     StageObj *o;
 
-    o = func_8008C298(0xAC);
+    o = Mem_BumpAlloc_8008C298(0xAC);
     D_800B4E84 = o;
     func_80015AE0(o, (u32 *)arg0 + arg0->unk4);
     o->dir.vy = 0;

@@ -1,6 +1,7 @@
 /* func_8008C0E0 - verified byte-identical */
 extern char D_800DF858;
 
+// // Returns &D_800DF858 minus the size rounded up to 4 (the address of the bump pointer itself, not its value); func_80010B50 calls it.
 int func_8008C0E0(int arg0) {
     int temp = (arg0 + 3) >> 2;
     temp <<= 2;

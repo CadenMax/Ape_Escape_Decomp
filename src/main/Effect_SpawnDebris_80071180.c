@@ -1,0 +1,88 @@
+#include "ctx.h"
+
+typedef struct Vec3s {
+    s16 x;
+    s16 y;
+    s16 z;
+} Vec3s;
+
+typedef struct Vec4s {
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 w;
+} Vec4s;
+
+typedef struct Obj80071180 {
+    u8 unk00[0x20];
+    Vec4s unk20;
+    Vec4s unk28;
+    s16 unk30;
+    s16 unk32;
+    s16 unk34;
+    s16 unk36;
+    s16 unk38;
+    s16 unk3A;
+    u8 unk3C;
+    u8 unk3D;
+    s16 unk3E;
+    s16 unk40;
+    s16 unk42;
+} Obj80071180;
+
+typedef struct Tbl80071180 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+} Tbl80071180;
+
+extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
+extern void func_800147F0(void *arg0, void *arg1);
+extern u16 D_800AE9D0;
+extern u16 D_800AE9D2;
+extern u8 D_800B213D;
+extern Tbl80071180 D_800B2140[];
+extern Obj80071180 D_800BB9E0[];
+
+void Effect_SpawnDebris_80071180(Vec3s *arg0, s32 arg1) {
+    Vec3s sp10;
+    Obj80071180 *p;
+    s32 val;
+    s32 i;
+
+    val = Ground_GetHeight_80043420(arg0->x, arg0->y, arg0->z);
+    i = 0;
+    p = D_800BB9E0;
+    do {
+        p->unk3C = 3;
+        p->unk3D = 0;
+        p->unk30 = arg0->x + D_800B2140[i].unk0;
+        p->unk32 = arg0->y + D_800B2140[i].unk2;
+        p->unk34 = arg0->z + D_800B2140[i].unk4;
+        D_800AE9D2 = D_800AE9D2 * 5 + 1;
+        p->unk36 = ((D_800AE9D2 >> 8) & 0x3F) - 0x20;
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        p->unk38 = ((D_800AE9D0 >> 8) & 0x3F) - 0x5A;
+        D_800AE9D2 = D_800AE9D2 * 5 + 1;
+        p->unk3A = ((D_800AE9D2 >> 8) & 0x3F) - 0x20;
+        p->unk3E = val;
+        p->unk40 = arg1;
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        p->unk28.x = (D_800AE9D0 >> 8) - 0x80;
+        D_800AE9D2 = D_800AE9D2 * 5 + 1;
+        p->unk28.y = (D_800AE9D2 >> 8) - 0x80;
+        D_800AE9D0 = D_800AE9D0 * 5 + 1;
+        p->unk28.z = (D_800AE9D0 >> 8) - 0x80;
+        p->unk20 = p->unk28;
+        sp10.x = D_800B2140[i].unk6;
+        sp10.y = D_800B2140[i].unk8;
+        sp10.z = D_800B2140[i].unkA;
+        func_800147F0(&sp10, p);
+        D_800B213D = (D_800B213D + 1) % 12;
+        i++;
+        p++;
+    } while (i < 6);
+}

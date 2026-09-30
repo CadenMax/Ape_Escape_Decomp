@@ -33,7 +33,7 @@ extern s32 D_800B36DC;
 extern s32 D_800B36EC;
 extern s32 D_800B36F0;
 extern void func_8008CD40(s32, s32);
-extern void func_8008CCDC(u8 *, ...);
+extern void DebugText_PrintfForced_8008CCDC(u8 *, ...);
 extern void Sound_PlaySE_800878D0(s32);
 
 // Per-frame step of the debug MINI GAME menu (mode 6). Also holds the dead
@@ -46,10 +46,10 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
     s32 b0;
 
     func_8008CD40(0x82, 0x46);
-    func_8008CCDC(D_800A654C);
+    DebugText_PrintfForced_8008CCDC(D_800A654C);
     for (i = 0; i < 2; i++) {
         func_8008CD40(0xA0, 0x6C + i * 15);
-        func_8008CCDC(D_800A655C, D_800B36E0[i]);
+        DebugText_PrintfForced_8008CCDC(D_800A655C, D_800B36E0[i]);
     }
     ((PolyG4 *)D_800EC410.prim)->len = 8;
     ((PolyG4 *)D_800EC410.prim)->code = 0x38;

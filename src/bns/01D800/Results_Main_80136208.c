@@ -70,7 +70,7 @@ extern void func_80028370(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_8002FB10(s32);
 extern void func_80015D78(s32, s32, s32, s32);
-extern void func_8008C0FC(void);
+extern void Mem_Init_8008C0FC(void);
 extern void func_800286EC(s32);
 extern void Load_StartList_80011194(void *);
 extern void func_80138F8C(void);
@@ -85,7 +85,7 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void Cd_Manage_800125B8(void);
 extern void func_8001231C(void);
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 extern s32 Save_RaceFlags_80096590(s32);
 extern s32 func_80096648(s32);
 
@@ -112,7 +112,7 @@ s32 Results_Main_80136208(void) {
     D_800EC060.unk24 = 0;
     D_800EC060.unk28 = 0x1000;
     D_800EC060.unk2C = 0x1000;
-    func_8008C0FC();
+    Mem_Init_8008C0FC();
     func_800286EC(0);
     D_80139B74 = 0x3FDF;
     switch (D_800EC410.room) {
@@ -210,7 +210,7 @@ s32 Results_Main_80136208(void) {
     func_800286EC(0);
     func_8002E540(0);
     func_8001231C();
-    func_800870A8(1);
+    Sound_StopAndUnload_800870A8(1);
     if (D_80139592 != 0) {
         D_800EC410.room = 0xFF;
     } else if (D_800EC410.gameMode == 0x14) {

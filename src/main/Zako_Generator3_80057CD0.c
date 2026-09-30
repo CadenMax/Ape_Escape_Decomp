@@ -24,7 +24,7 @@ extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 
-extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
+extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern s32 Zako_SpawnType_80056BE4(s32 arg0, s32 arg1, s32 arg2);
 extern s32 Player_WithinXZ_80057114(s32, s32, s16);
 extern s32 func_8002FB70(s32);
@@ -75,7 +75,7 @@ void Zako_Generator3_80057CD0(void) {
             }
             sp[0] = (s16) var_s3 + ((func_8002FB70(angle) * (s16) var_s1) >> 12);
             sp[2] = (s16) var_s4 + ((func_8002FC40(angle) * (s16) var_s1) >> 12);
-            sp[1] = func_80043420(sp[0], m->homeY, sp[2]);
+            sp[1] = Ground_GetHeight_80043420(sp[0], m->homeY, sp[2]);
             m->groundY = sp[1];
             m->flags.w |= 0x100;
             if (Zako_SpawnType_80056BE4(0x3D, (s32) sp, D_800E7860.unk2) != 0) {

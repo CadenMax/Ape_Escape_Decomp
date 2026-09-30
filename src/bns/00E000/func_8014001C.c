@@ -8,7 +8,7 @@ typedef struct Thing {
 
 extern u8 D_80141464[];
 extern void func_80136000(void *, s16, s16, s32);
-extern void func_800821B0(s32, s32, s32);
+extern void Pause_DrawCursor_800821B0(s32, s32, s32);
 
 s32 func_8014001C(s32 arg0) {
     u8 *base;
@@ -18,6 +18,6 @@ s32 func_8014001C(s32 arg0) {
     p = (Thing *)(base - 4);
     func_80136000(base, p[0].unk0, p[0].unk2, arg0 == 0);
     func_80136000(base + 0x24, p[1].unk0, p[1].unk2, arg0);
-    func_800821B0(0xC0, p[0].unk2 + arg0 * 20, 0x4C);
+    Pause_DrawCursor_800821B0(0xC0, p[0].unk2 + arg0 * 20, 0x4C);
     return 0;
 }

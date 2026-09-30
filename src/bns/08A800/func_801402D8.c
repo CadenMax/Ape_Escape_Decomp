@@ -46,12 +46,12 @@ extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6;
 extern St D_80143EF8;
 
-extern void func_80049614(void *, s32);
+extern void Camera_FollowStep_80049614(void *, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_8004AF98(void *);
-extern void func_80047578(void *, s32, s32, s32);
-extern void func_80047484(void *, s32, s32, s32);
-extern void func_80047740(s32, s32, s32);
+extern void Camera_EaseAt_80047578(void *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(void *, s32, s32, s32);
+extern void Camera_AddShift_80047740(s32, s32, s32);
 
 void func_801402D8(void *arg0) {
     SVECTOR v;
@@ -62,7 +62,7 @@ void func_801402D8(void *arg0) {
     u8 k;
 
     if (D_800EC2A0_player.posZ < -0xA5A) {
-        func_80049614(arg0, 0);
+        Camera_FollowStep_80049614(arg0, 0);
         return;
     }
     e->px = D_800EC2A0_player.posX;
@@ -124,11 +124,11 @@ void func_801402D8(void *arg0) {
     if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
         func_8004AF98(arg0);
     }
-    func_80047578(arg0, 0x20, 0x18, 0x20);
-    func_80047484(arg0, 0x18, 0x18, 0x18);
+    Camera_EaseAt_80047578(arg0, 0x20, 0x18, 0x20);
+    Camera_EaseEye_80047484(arg0, 0x18, 0x18, 0x18);
     st = &D_80143EF8;
     if (st->unk3 != 0) {
-        func_80047740(0, 0, st->unk4);
+        Camera_AddShift_80047740(0, 0, st->unk4);
         st->unk4 += 0x18;
         if (--st->unk3 == 0) {
             st->unk4 = 0;

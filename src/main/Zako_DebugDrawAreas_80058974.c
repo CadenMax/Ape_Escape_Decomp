@@ -49,8 +49,8 @@ extern char D_800A53E0[];
 extern char D_800A53E4[];
 extern char D_800A53E8[];
 
-extern void func_8008C4A0(s32, s32);
-extern void func_8008CCDC(void *, ...);
+extern void DebugText_SetPos_8008C4A0(s32, s32);
+extern void DebugText_PrintfForced_8008CCDC(void *, ...);
 extern void func_8002FB20(void *);
 extern void func_8002FB50(void *);
 extern s32 func_8002FC40(s32);
@@ -90,18 +90,18 @@ void Zako_DebugDrawAreas_80058974(void) {
     for (i = 0; i < D_800E7890_zakoCtl.unkC; i++) {
         y = i * 10 + 100;
         e = &ent[i];
-        func_8008C4A0(0x10, y);
-        func_8008CCDC(D_800A53D8, i);
-        func_8008C4A0(0x3C, y);
+        DebugText_SetPos_8008C4A0(0x10, y);
+        DebugText_PrintfForced_8008CCDC(D_800A53D8, i);
+        DebugText_SetPos_8008C4A0(0x3C, y);
         if (e->unk16 == 1) {
-            func_8008CCDC(D_800A53E0);
+            DebugText_PrintfForced_8008CCDC(D_800A53E0);
         } else {
-            func_8008CCDC(D_800A53E4);
+            DebugText_PrintfForced_8008CCDC(D_800A53E4);
         }
-        func_8008C4A0(0x4C, y);
-        func_8008CCDC(D_800A53E8, e->unk10);
-        func_8008C4A0(0x64, y);
-        func_8008CCDC(D_800A53E8, e->unk12);
+        DebugText_SetPos_8008C4A0(0x4C, y);
+        DebugText_PrintfForced_8008CCDC(D_800A53E8, e->unk10);
+        DebugText_SetPos_8008C4A0(0x64, y);
+        DebugText_PrintfForced_8008CCDC(D_800A53E8, e->unk12);
         t = i; k = i;
     }
     func_8002FB20(D_800E7980_viewMatrix);

@@ -31,7 +31,7 @@ extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_8013D07C(s32);
 extern void func_8013B8F8(s32, VECTOR *, SVECTOR *);
-extern s8 func_800463C4(s32, s32, s32);
+extern s8 Math_StepToward_800463C4(s32, s32, s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 
 typedef struct { u8 pad[0x20]; SVECTOR sv; u8 pad28[0x18]; VECTOR v; } ScrD5;
@@ -97,18 +97,18 @@ L1:
 REST:
     ly = t;
     lx = CLAMP(lx);
-    va = func_800463C4(D_8013F417, lx, 0x20);
+    va = Math_StepToward_800463C4(D_8013F417, lx, 0x20);
     D_8013FC38.unk22 = va;
     D_8013F417 = va;
-    vb = func_800463C4(D_8013F418, ly, 0x20);
+    vb = Math_StepToward_800463C4(D_8013F418, ly, 0x20);
     D_8013FC38.unk23 = vb;
     D_8013F418 = vb;
     ry = CLAMP(ry);
     rx = CLAMP(rx);
-    vc = func_800463C4(D_8013F419, rx, 0x20);
+    vc = Math_StepToward_800463C4(D_8013F419, rx, 0x20);
     D_8013FC38.unk20 = vc;
     D_8013F419 = vc;
-    vd = func_800463C4(D_8013F41A, ry, 0x20);
+    vd = Math_StepToward_800463C4(D_8013F41A, ry, 0x20);
     D_8013FC38.unk21 = vd;
     D_8013F41A = vd;
     SCR_SV->vy = vd;

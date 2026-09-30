@@ -15,15 +15,15 @@ typedef struct UnkArg {
 } UnkArg;
 
 extern Game D_800EC410;
-extern s32 func_8008FD10(s16, UnkArg *);
+extern s32 Gimmick_Trigger_8008FD10(s16, UnkArg *);
 
 s32 func_8013EDA0(UnkArg *arg0) {
     SpawnEntry *temp;
 
     temp = D_800EC410.spawnEntries + arg0->unk8;
     if (temp->count > arg0->unkA) {
-        func_8008FD10(arg0->unkE, arg0);
-        func_8008FD10(arg0->unk10, arg0);
+        Gimmick_Trigger_8008FD10(arg0->unkE, arg0);
+        Gimmick_Trigger_8008FD10(arg0->unk10, arg0);
         arg0->unk2 = 2;
     } else {
         arg0->unk2 = 0;

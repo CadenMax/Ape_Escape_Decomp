@@ -30,9 +30,9 @@ extern Player D_800EC2A0_player;
 
 extern void func_8013F6BC(s32, St *, s32);
 extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
-extern s32 func_80046638(s32, s32, s32);
-extern s16 func_800879B8(s32, s32);
-extern void func_80087C0C(s32, s32, s32, void *);
+extern s32 Vec_Length_80046638(s32, s32, s32);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 extern void Sound_StopSE_80088144(s32, s32);
 
 s32 func_8013F370(Ctrl *p) {
@@ -69,11 +69,11 @@ s32 func_8013F370(Ctrl *p) {
         v0.vz = D_800EC2A0_player.posZ;
     }
     st.y = sp->y - p->unkC / 2;
-    if (func_80046638(v0.vx - st.x, v0.vy - st.y, v0.vz - st.z) < 0x1000) {
+    if (Vec_Length_80046638(v0.vx - st.x, v0.vy - st.y, v0.vz - st.z) < 0x1000) {
         if (p->unk16 < 0) {
-            p->unk16 = func_800879B8(1, 0x66);
+            p->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
         } else {
-            func_80087C0C(0x66, p->unk16, 0x1000, &st);
+            Sound_SetSEPosVolume_80087C0C(0x66, p->unk16, 0x1000, &st);
         }
     } else if (p->unk16 >= 0) {
         Sound_StopSE_80088144(0x66, p->unk16);

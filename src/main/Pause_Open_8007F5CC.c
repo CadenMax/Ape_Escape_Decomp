@@ -8,7 +8,7 @@ typedef struct Struct800BF034 {
 
 extern Struct800BF034 D_800BF034_pause;
 
-extern void func_8007F460(void);
+extern void Pause_ResetCheat_8007F460(void);
 extern void func_8005DD58(void);
 
 // Requests the pause screens. Game_InGame_8005BF90 calls it with 1 on Start (ring
@@ -18,7 +18,7 @@ void Pause_Open_8007F5CC(s32 arg0) {
 
     var_s0 = arg0;
     D_800BF034_pause.toGadgets = 0;
-    func_8007F460();
+    Pause_ResetCheat_8007F460();
     if (var_s0 != 1) {
         var_s0 = 1;
         D_800BF034_pause.toGadgets = 1;

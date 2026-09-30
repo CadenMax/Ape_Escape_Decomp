@@ -17,6 +17,7 @@ extern Game D_800EC410;
     ((((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) |           \
      (((x) & 0x3FF) >> 6) | (((y) & 0x200) << 2))
 
+// while D_800AF210 counts down: redraws the other frame buffer (clip.y ^ 0x100) as two semi-transparent POLY_FT4 halves enlarged by 32 px on each side, between mask-bit DR_STP packets (0xE6): a zoom-blur afterimage
 void func_8004CED4(void) {
     u32 *p;
     u32 *ot;

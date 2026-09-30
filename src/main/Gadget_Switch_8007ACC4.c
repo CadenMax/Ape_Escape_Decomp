@@ -32,16 +32,16 @@ extern void Gadget_StopSounds_8007A1E0(s32);
 extern void func_8007AAC4(void);
 extern void func_8001F8A4(void);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8007A364(void);
-extern void func_8004B4D8(void);
+extern void Slingshot_ClearLockOns_8007A364(void);
+extern void Camera_StartSlingshotAim_8004B4D8(void);
 extern void func_80099440(s32, s32, s32);
 extern void func_8004AA44(void);
-extern void func_8004B530(void);
+extern void Camera_EndSlingshotAim_8004B530(void);
 extern void func_8006DB28(void);
 extern void func_80099E00(void);
 extern void Player_SetState_80064268(s32);
-extern void func_80067A7C(void);
-extern s32 func_8007F634(void);
+extern void Player_SwapStateForGadget_80067A7C(void);
+extern s32 Pause_GetState_8007F634(void);
 extern void func_8006CE40(void);
 extern void func_8006D004(void);
 
@@ -80,7 +80,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             D_800F51E0_gadgets.unk9A = 28;
             D_800F51E0_gadgets.unkA0 = (D_800F51E0_gadgets.unkA0 + 1) % 3;
             Sound_PlaySE_800878D0(3);
-            func_8007A364();
+            Slingshot_ClearLockOns_8007A364();
         } else {
             D_800F51E0_gadgets.unk9C = 1;
             D_800F51E0_gadgets.unk98 = 400;
@@ -88,7 +88,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             D_800F51E0_gadgets.unk24 = 0;
         }
         if (D_800E69C2 == 1) {
-            func_8004B4D8();
+            Camera_StartSlingshotAim_8004B4D8();
         }
         break;
     case 7:
@@ -98,7 +98,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             Sound_PlaySE_800878D0(0x2E);
         }
         if (D_800E69D6 == 1) {
-            func_8004B530();
+            Camera_EndSlingshotAim_8004B530();
         }
         break;
     case 4:
@@ -129,7 +129,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
     D_800EC2A0_player.heldGadget = a;
     D_800EC2A0_player.prevGadget = b;
     if (a != 3 && D_800E69D6 == 1) {
-        func_8004B530();
+        Camera_EndSlingshotAim_8004B530();
     }
     if (b != a) {
         if (b != -1 && a != 9) {
@@ -138,8 +138,8 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         if (D_800EC2A0_player.state >= 0x80) {
             Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? 0x24 : 0);
         }
-        func_80067A7C();
-        if (func_8007F634() == 0) {
+        Player_SwapStateForGadget_80067A7C();
+        if (Pause_GetState_8007F634() == 0) {
             func_8006CE40();
         }
         if (a == 7) {

@@ -23,6 +23,7 @@ typedef struct UnkF50D0 {
 extern u8 D_800B1C54;
 extern UnkF50D0 D_800F50D0[];
 
+// // Starts a ring at a point in the next D_800F50D0 slot (kind, radius arg2, delay arg3). Used by bursts and stage modules.
 void func_8006EDD8(Unk8Bytes *arg0, s32 arg1, s32 arg2, s32 arg3) {
     UnkF50D0 *p;
     UnkF50D0 *q;

@@ -7,7 +7,7 @@ extern Player D_800EC2A0_player;
 extern s32 D_800EC2C8;
 extern u16 D_800AE9D2;
 
-extern u8 func_8008850C(s32, s32, void *);
+extern u8 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 extern void func_80058154(Zako *, s16);
 extern void Zako_OrbitHome_80055E8C(Zako *, s32);
@@ -38,7 +38,7 @@ void func_8013E6BC(Zako *a) {
         a->unkAA = 0;
         a->drops = 0;
         a->flags.w &= ~0x1000;
-        a->unk7C = func_8008850C(0x70BA, 0x600, &a->posX);
+        a->unk7C = Sound_AddLoopEntry_8008850C(0x70BA, 0x600, &a->posX);
         Zako_InitOrbit_80055F3C(a, 0x32);
         a->anim = 0;
         a->animFrame = a->animTable[0];

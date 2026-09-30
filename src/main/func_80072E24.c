@@ -1,4 +1,5 @@
 /* func_80072E24 - verified byte-identical */
+// Empty stub returning 0, called for types 1 and 2 by Collision_Update.
 int func_80072E24(void) {
     return 0;
 }

@@ -19,10 +19,10 @@ typedef struct Actor {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void func_80086488(s32, s32);
+extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void func_8009B890(s32);
 extern s32 func_8009B880(void);
-extern void func_8004BD2C(void);
+extern void Camera_DisableAllZones_8004BD2C(void);
 
 s32 func_80141D94(Actor *arg0) {
     s32 state;
@@ -57,7 +57,7 @@ s32 func_80141D94(Actor *arg0) {
                     if (t3 >= 0) {
                         D_800B4E24[t3].areaMask = 0;
                     }
-                    func_80086488(2, 0x28);
+                    Sound_SetBGMVolume_80086488(2, 0x28);
                     func_8009B890(5);
                 }
             }
@@ -65,8 +65,8 @@ s32 func_80141D94(Actor *arg0) {
     } else {
         if (func_8009B880() == 0) {
             arg0->unk2 = 5;
-            func_8004BD2C();
-            func_80086488(0, 0);
+            Camera_DisableAllZones_8004BD2C();
+            Sound_SetBGMVolume_80086488(0, 0);
         }
     }
     return 0;

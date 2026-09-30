@@ -16,7 +16,7 @@ extern u8 D_801415A8[];
 extern Entry2 D_801415A4[];
 
 extern void func_80136000(void *, s16, s16, s32);
-extern void func_800821B0(s32, s32, s32);
+extern void Pause_DrawCursor_800821B0(s32, s32, s32);
 
 s32 func_8013FC5C(s32 arg0, s16 *arg1) {
     s32 i;
@@ -35,6 +35,6 @@ s32 func_8013FC5C(s32 arg0, s16 *arg1) {
             }
         }
     }
-    func_800821B0(D_801415A4[arg0].x + 0x1C, D_801415A4[arg0].y, 0x50);
+    Pause_DrawCursor_800821B0(D_801415A4[arg0].x + 0x1C, D_801415A4[arg0].y, 0x50);
     return 0;
 }

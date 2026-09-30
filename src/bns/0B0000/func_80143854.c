@@ -53,8 +53,8 @@ extern u16 D_800AE9D0;
 extern s32 func_80030200(MyVec *, MyVec *);
 extern s32 func_800303E0(s32);
 extern void func_8004AF98(Entity *);
-extern void func_80047578(Entity *, s32, s32, s32);
-extern void func_80047484(Entity *, s32, s32, s32);
+extern void Camera_EaseAt_80047578(Entity *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(Entity *, s32, s32, s32);
 
 s32 func_80143854(Entity *a) {
     MyVec v;
@@ -139,7 +139,7 @@ s32 func_80143854(Entity *a) {
         func_8004AF98(a);
     }
     a->unk38 = (a->unk38 + (d - 0x12C)) / 2;
-    func_80047578(a, 0x10, 0x18, 0x10);
-    func_80047484(a, 8, 0x18, 8);
+    Camera_EaseAt_80047578(a, 0x10, 0x18, 0x10);
+    Camera_EaseEye_80047484(a, 8, 0x18, 8);
     return 1;
 }

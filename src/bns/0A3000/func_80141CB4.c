@@ -30,9 +30,9 @@ extern s16 D_800EC2F8;
 extern Player D_800EC2A0_player;
 extern RoomModel *D_800B4E24;
 
-extern s16 func_800879B8(s32, s32);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_800476B0(s32, s32, s32);
+extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
 extern void func_800147F0(Scale *, void *);
 
 s32 func_80141CB4(Anim *arg0) {
@@ -53,7 +53,7 @@ s32 func_80141CB4(Anim *arg0) {
             if (obj->model >= 0) {
                 D_800B4E24[obj->model].areaMask = 0xFFFF;
             }
-            arg0->unkE = func_800879B8(0, 0xB1);
+            arg0->unkE = Sound_PlayLooped_800879B8(0, 0xB1);
         } else if (D_800EC2F8 < 0 && arg0->unk6 != 0) {
             arg0->unk6 = 0;
         }
@@ -90,7 +90,7 @@ s32 func_80141CB4(Anim *arg0) {
     obj->sizeY = obj->baseY + (arg0->unkA * arg0->unk12) / arg0->unk8;
     if (D_800EC2A0_player.unk58 == arg0->id) {
         D_800EC2A0_player.posY += arg0->unk14 - obj->sizeY;
-        func_800476B0(0, (s16)(arg0->unk14 - obj->sizeY), 0);
+        Camera_MoveCurrent_800476B0(0, (s16)(arg0->unk14 - obj->sizeY), 0);
     }
     arg0->unk14 = obj->sizeY;
 

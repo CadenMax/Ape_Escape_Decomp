@@ -31,6 +31,7 @@ extern Game D_800EC410;
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
+// // Draws a ring of rotated textured quads centred at screen (x, y), shrinking with n; func_8007A38C calls it for each D_800F5150 entry (the targets PlayerShot_Fire mode 3 aims at).
 void func_80085ED8(s16 x, s16 y, s32 n) {
     Poly *p;
     DrawBuf *b;

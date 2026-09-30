@@ -13,26 +13,26 @@ extern SVECTOR D_800F4670_cameraEye[2];
 extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800EC3F0[];
 
-extern void func_80047DC4(void);
-extern void func_8004BF40(void);
-extern void func_80046E08(void);
+extern void Camera_FocusSpike_80047DC4(void);
+extern void Camera_UpdateZone_8004BF40(void);
+extern void Camera_Select_80046E08(void);
 extern void CameraScript_Run_8004C338(CameraActor *);
-extern void func_8004CA90(CameraActor *);
-extern void func_800482E0(CameraActor *);
-extern void func_80048474(CameraActor *);
-extern void func_8004877C(CameraActor *);
-extern void func_80048010(void);
+extern void Camera_MoveScripted_8004CA90(CameraActor *);
+extern void Camera_UpdateFollow_800482E0(CameraActor *);
+extern void Camera_UpdateLook_80048474(CameraActor *);
+extern void Camera_UpdateRadar_8004877C(CameraActor *);
+extern void Camera_Blend_80048010(void);
 extern void Camera_UpdateShake_80048BDC(void);
-extern void func_8004D7C0(void);
-extern void func_8004D42C(void);
+extern void EventCam_UpdateSequence_8004D7C0(void);
+extern void EventCam_Update_8004D42C(void);
 extern void func_8004CED4(void);
 extern void Camera_LookAt_80046690(SVECTOR *, SVECTOR *, void *, void *, s32);
-extern void func_80046A98(void);
+extern void Camera_UpdateFlash_80046A98(void);
 
 // Per-frame camera update (Game_InGame). D_800B4E00_cameras holds 12 camera
 // actors: types 4 and 5 run camera scripts (CameraScript_Run, event cameras),
-// type 1 goes to func_800482E0, type 2 to func_80048474 (handles the shoulder
-// buttons; Slingshot / radar aware), type 3 to func_8004877C. It then produces the
+// type 1 goes to Camera_UpdateFollow_800482E0, type 2 to Camera_UpdateLook_80048474 (handles the shoulder
+// buttons; Slingshot / radar aware), type 3 to Camera_UpdateRadar_8004877C. It then produces the
 // final D_800F4670_cameraEye / D_800F4678_cameraAt.
 void Camera_Update_80047BF0(void) {
     CameraActor *p;
@@ -42,18 +42,18 @@ void Camera_Update_80047BF0(void) {
     s16 t;
     SVECTOR *p1;
 
-    func_80047DC4();
+    Camera_FocusSpike_80047DC4();
     if (D_800E6990_cameraCtl.unk3E == 0) {
-        func_8004BF40();
+        Camera_UpdateZone_8004BF40();
     }
-    func_80046E08();
+    Camera_Select_80046E08();
     i = 11;
     p = D_800B4E00_cameras;
     D_800E6990_cameraCtl.followDone = 0;
     for (; i >= 0; i--, p++) {
         if ((u32)(p->type - 4) < 2) {
             CameraScript_Run_8004C338(p);
-            func_8004CA90(p);
+            Camera_MoveScripted_8004CA90(p);
         }
     }
     i = 11;
@@ -63,13 +63,13 @@ void Camera_Update_80047BF0(void) {
             switch (p->type) {
             default:
             case 1:
-                func_800482E0(p);
+                Camera_UpdateFollow_800482E0(p);
                 break;
             case 2:
-                func_80048474(p);
+                Camera_UpdateLook_80048474(p);
                 break;
             case 3:
-                func_8004877C(p);
+                Camera_UpdateRadar_8004877C(p);
                 break;
             case 4:
             case 5:
@@ -77,10 +77,10 @@ void Camera_Update_80047BF0(void) {
             }
         }
     }
-    func_80048010();
+    Camera_Blend_80048010();
     Camera_UpdateShake_80048BDC();
-    func_8004D7C0();
-    func_8004D42C();
+    EventCam_UpdateSequence_8004D7C0();
+    EventCam_Update_8004D42C();
     func_8004CED4();
     p0 = &D_800F4670_cameraEye[0];
     p1 = &D_800F4670_cameraEye[1];
@@ -98,5 +98,5 @@ void Camera_Update_80047BF0(void) {
     p1->vy += dy;
     p1->vz += dz;
     Camera_LookAt_80046690(p0, p1, D_800E7980_viewMatrix, D_800EC3F0, (*(Thing **)((u8 *)&D_800E69A0 - 8))->unk2C);
-    func_80046A98();
+    Camera_UpdateFlash_80046A98();
 }

@@ -10,6 +10,7 @@ typedef struct Struct800F51E0 {
 extern Struct800F51E0 D_800F51E0_gadgets;
 extern u16 D_800E555E;
 
+// State-script op 4 entry 6 (D_800B035C): sets gadgets+0x28/+0x2A/+0x2C to 0/0x190/-0x40 when D_800E555E & 8, else 0/0x320/-0x80.
 void func_8007AA7C(void) {
     Struct800F51E0 *p;
     s16 var_v1;

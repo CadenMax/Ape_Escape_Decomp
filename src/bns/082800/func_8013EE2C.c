@@ -15,7 +15,7 @@ typedef struct Entity {
 } Entity;
 
 extern Game D_800EC410;
-extern void func_8008FD10(s32, Entity *);
+extern void Gimmick_Trigger_8008FD10(s32, Entity *);
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_8013EE2C(Entity *arg0) {
@@ -37,8 +37,8 @@ s32 func_8013EE2C(Entity *arg0) {
         }
     } else {
         if (D_800EC410.unk8158 == 0) {
-            func_8008FD10(arg0->unkE, arg0);
-            func_8008FD10(arg0->unk10, arg0);
+            Gimmick_Trigger_8008FD10(arg0->unkE, arg0);
+            Gimmick_Trigger_8008FD10(arg0->unk10, arg0);
             if (arg0->unkC > 0) {
                 EventCam_Start_8004D3BC(arg0->unkC - 1);
                 D_800EC410.unk8100 = 7;

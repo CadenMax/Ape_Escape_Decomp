@@ -18,9 +18,9 @@ typedef struct Actor {
 extern Game D_800EC410;
 typedef struct { s16 v; } S16w;
 extern S16w D_800EC2F8;
-extern s16 func_800879B8(s32, s32);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_80087C0C(s32, s32, s32, void *);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 
 s32 func_801446D4(Actor *arg0) {
     RoomObj *obj;
@@ -39,7 +39,7 @@ s32 func_801446D4(Actor *arg0) {
             arg0->unkE = obj->x;
             arg0->unk10 = obj->y;
             arg0->unk12 = obj->z;
-            arg0->unk8 = func_800879B8(1, 0xAE);
+            arg0->unk8 = Sound_PlayLooped_800879B8(1, 0xAE);
         } else if (D_800EC2F8.v < 0 && arg0->unk6 != 0) {
             arg0->unk6 = 0;
         }
@@ -51,7 +51,7 @@ s32 func_801446D4(Actor *arg0) {
             arg0->unk6 = (D_800EC2F8.v == arg0->index);
             Sound_StopSE_80088144(0xAE, arg0->unk8);
         } else {
-            func_80087C0C(0xAE, arg0->unk8, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0xAE, arg0->unk8, 0x1000, obj);
         }
         break;
     }

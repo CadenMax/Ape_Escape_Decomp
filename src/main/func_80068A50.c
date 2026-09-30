@@ -37,6 +37,7 @@ extern void Model_ProjectVerts_80016A80(Player *);
 extern void func_8001D4C8(s32 *, u16);
 extern void func_8001D550(s32 *, s32 *, Player *);
 
+// // Player modes 12/13: while flyTimer < 8, animates Spike and scales his bones (x/z shrink, y stretch by flyTimer) before drawing. Called by func_80068B3C and func_80068B7C.
 void func_80068A50(void) {
     Vec3 sp10;
     s16 temp;

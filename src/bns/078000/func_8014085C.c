@@ -26,13 +26,13 @@ extern s32 D_80141720[];
 extern SVECTOR D_80141728;
 
 extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s16 *);
-extern s32 func_80079858(s32, s32, s32);
+extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_80014824(SVECTOR *, MATRIX *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern s16 func_800463C4(s32, s32, s32);
+extern s16 Math_StepToward_800463C4(s32, s32, s32);
 extern void func_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void func_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
@@ -45,14 +45,14 @@ extern void func_8006D5A8(SVECTOR *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_80031250(void *, void *, void *);
-extern void func_80085700(void *, SVECTOR *, s32);
-extern Unk721D0 *func_800721D0(s32);
+extern void PlayerShot_Fire_80085700(void *, SVECTOR *, s32);
+extern Unk721D0 *Collision_GetShape_800721D0(s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8007B3D4(s32);
+extern void Player_SetMode_8007B3D4(s32);
 extern void func_8004B85C(void);
-extern void func_8004B4D8(void);
-extern void func_80048768(void);
-extern void func_8004B530(void);
+extern void Camera_StartSlingshotAim_8004B4D8(void);
+extern void Camera_EndRadarView_80048768(void);
+extern void Camera_EndSlingshotAim_8004B530(void);
 
 typedef struct { u16 a : 1; u16 b : 3; } Bits;
 
@@ -75,7 +75,7 @@ void func_8014085C(void) {
     D_800EC2A0_player.velX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.unk108;
     D_800EC2A0_player.velZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.unk110;
     D_800EC2A0_player.unk13A = D_800EC2A0_player.unk138;
-    D_800EC2A0_player.unk138 = func_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
+    D_800EC2A0_player.unk138 = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     D_800EC2A0_player.unk128 = 0;
     D_800EC2A0_player.unk120 = 0;
     D_800EC2A0_player.stateFlags = 2;
@@ -113,9 +113,9 @@ void func_8014085C(void) {
     v.vx = -D_800EC2A0_player.unk104;
     v.vz = -D_800EC2A0_player.unk106;
     func_80030200(&v, &v);
-    v.vx = func_800463C4(D_800EC2A0_player.unk68.vx, v.vx, 0x40);
-    v.vy = func_800463C4(D_800EC2A0_player.unk68.vy, v.vy, 0x40);
-    v.vz = func_800463C4(D_800EC2A0_player.unk68.vz, v.vz, 0x40);
+    v.vx = Math_StepToward_800463C4(D_800EC2A0_player.unk68.vx, v.vx, 0x40);
+    v.vy = Math_StepToward_800463C4(D_800EC2A0_player.unk68.vy, v.vy, 0x40);
+    v.vz = Math_StepToward_800463C4(D_800EC2A0_player.unk68.vz, v.vz, 0x40);
     D_800EC2A0_player.unk120 += D_800EC2A0_player.unk108;
     D_800EC2A0_player.velY += D_800EC2A0_player.unk10C;
     D_800EC2A0_player.unk128 += D_800EC2A0_player.unk110;
@@ -167,7 +167,7 @@ void func_8014085C(void) {
                 func_8002FB50(&D_800F47F0);
                 func_80031250(D_80141718, &v, sp50);
                 func_800300D0(&D_800F47F0, &D_80141728, &w);
-                func_80085700(&v, &w, 5);
+                PlayerShot_Fire_80085700(&v, &w, 5);
                 a->unk8C = 0;
             } else {
                 a->unk8C++;
@@ -177,7 +177,7 @@ void func_8014085C(void) {
                 func_8002FB50(&D_800F47F0);
                 func_80031250(D_80141720, &v, sp50);
                 func_800300D0(&D_800F47F0, &D_80141728, &w);
-                func_80085700(&v, &w, 4);
+                PlayerShot_Fire_80085700(&v, &w, 4);
                 a->unk8D = 0;
             } else {
                 a->unk8D++;
@@ -188,13 +188,13 @@ void func_8014085C(void) {
             d.vz = D_800EC410.cameraAt.vz - D_800EC410.cameraEye.vz;
             func_80030200(&d, &d);
             if ((D_800E5538 & 0x400) && a->unk8C >= 0x1F) {
-                func_80085700(&a->rootTrans[0], &d, 5);
+                PlayerShot_Fire_80085700(&a->rootTrans[0], &d, 5);
                 a->unk8C = 0;
             } else {
                 a->unk8C++;
             }
             if ((D_800E5538 & 0x200) && a->unk8D >= 6) {
-                func_80085700(&a->rootTrans[0], &d, 4);
+                PlayerShot_Fire_80085700(&a->rootTrans[0], &d, 4);
                 a->unk8D = 0;
             } else {
                 a->unk8D++;
@@ -208,23 +208,23 @@ void func_8014085C(void) {
         }
     }
     if ((D_800EC2A0_player.contact >> 28) == 0xB) {
-        { s32 n = func_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; a->hp -= n; }
+        { s32 n = Collision_GetShape_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; a->hp -= n; }
         Sound_PlaySE_800878D0(0x78);
     }
     if (a->hp <= 0) {
-        func_8007B3D4(0);
+        Player_SetMode_8007B3D4(0);
     } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410.unk815A != 0xB) {
         msk = D_800E53E0.held & D_800E53E0.changed;
         if (msk & 0xA) {
-            func_8007B3D4(0);
+            Player_SetMode_8007B3D4(0);
             func_8004B85C();
         } else if (msk & 1) {
-            func_8004B4D8();
-            func_80048768();
+            Camera_StartSlingshotAim_8004B4D8();
+            Camera_EndRadarView_80048768();
         }
     } else {
         if (D_800E53E0.held & D_800E53E0.changed & 1) {
-            func_8004B530();
+            Camera_EndSlingshotAim_8004B530();
         }
     }
 }

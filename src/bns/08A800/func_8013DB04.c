@@ -6,7 +6,7 @@ extern u16 D_800AE9D0;
 extern Game D_800EC410;
 extern u8 D_800F5281;
 
-extern void func_80083B78(s32, s32, s32, s32);
+extern void Items_Drop_80083B78(s32, s32, s32, s32);
 
 void func_8013DB04(s32 arg0) {
     s32 var_a2;
@@ -23,5 +23,5 @@ void func_8013DB04(s32 arg0) {
             }
         }
     }
-    func_80083B78(var_a2, arg0, 3, 0);
+    Items_Drop_80083B78(var_a2, arg0, 3, 0);
 }

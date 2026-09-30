@@ -19,9 +19,10 @@ typedef struct StructC {
 extern s32 *D_800B2194;
 extern void func_800500F8(s16 arg0, s16 *arg1, s32 *arg2, s32 *arg3);
 extern s32 func_800303E0(s32 arg0);
-extern s32 func_80075690(s16 *arg0, StructC *arg1, s32 *arg2);
+extern s32 Collision_ShapeLyingCylinder_80075690(s16 *arg0, StructC *arg1, s32 *arg2);
 extern int abs(int);
 
+// Cylinder sub-shapes 0x53/0x54 (from Collision_ShapeCylinder): inside radius-0x100 it pushes along the axis, otherwise falls back to Collision_ShapeLyingCylinder with the radius enlarged by 0x100.
 s32 func_80075AA0(StructA *arg0, StructC *arg1, s32 *arg2) {
     s32 *d = (s32 *)0x1F800124;
     s32 *r0 = (s32 *)0x1F800130;
@@ -107,5 +108,5 @@ copy:
     } else if (type == 0x54) {
         buf[3] += 0x100;
     }
-    return func_80075690(buf, arg1, arg2);
+    return Collision_ShapeLyingCylinder_80075690(buf, arg1, arg2);
 }

@@ -15,6 +15,7 @@ typedef struct {
 extern UnkStruct800BBD14 D_800BBD14;
 extern void func_80015AE0(void *, void *);
 
+// Room_Enter room-file section 16: builds model D_800BBD14 (func_80015AE0) and its animation pointer; used by func_80071A58 for entry types 0/1.
 void func_8007169C(UnkStruct8007169C *arg0) {
     func_80015AE0(&D_800BBD14, (void *)((s32)arg0 + arg0->unk4 * 4));
     D_800BBD14.unk18 = (void *)((s32)arg0 + arg0->unk8 * 4);

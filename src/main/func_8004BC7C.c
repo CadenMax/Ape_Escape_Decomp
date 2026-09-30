@@ -2,12 +2,13 @@
 #include "camera.h"
 
 extern CameraCtl D_800E6990_cameraCtl;
-extern void func_8004BB88(s32, s32, s32);
-extern void func_80048768(void);
+extern void Camera_StartScript_8004BB88(s32, s32, s32);
+extern void Camera_EndRadarView_80048768(void);
 
+// forced table camera script 1 (forced, blend 0) and ends the radar view; caller func_8009554C right after Player_WarpToEntrance(1, room, 1)
 void func_8004BC7C(void) {
-    func_8004BB88(1, 0, 0);
+    Camera_StartScript_8004BB88(1, 0, 0);
     D_800E6990_cameraCtl.forced = 1;
     D_800E6990_cameraCtl.blend = 0;
-    func_80048768();
+    Camera_EndRadarView_80048768();
 }

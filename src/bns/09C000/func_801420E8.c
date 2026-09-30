@@ -36,7 +36,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_8002FB70(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern Eff *func_80072280(void);
+extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
 s32 func_801420E8(Door *o) {
@@ -138,7 +138,7 @@ s32 func_801420E8(Door *o) {
                 rot.vz = -0x1000;
                 off = 0x80;
             }
-            e = func_80072280();
+            e = Collision_AllocShape_80072280();
             if (e != 0) {
                 e->rot = rot;
                 e->x = D_800EC2A0_player.posX;

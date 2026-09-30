@@ -9,7 +9,7 @@ typedef struct {
 extern s32 D_8013C780;
 extern MenuEntry *D_8013C7C8;
 extern s32 func_8013AD08(u32);
-extern s32 func_8008DF48(u8 *, s32);
+extern s32 Text_WidthUntil_8008DF48(u8 *, s32);
 extern void Text_SetPos_8008DE90(s32, s32);
 extern void func_8013ADB0(u8 *, s32);
 extern void func_8008DAB0(s32, s32, s32);
@@ -35,7 +35,7 @@ void func_8013AB60(u32 arg0) {
     if (n != 0) {
     s = text;
     do {
-        w = func_8008DF48(s, 0);
+        w = Text_WidthUntil_8008DF48(s, 0);
         while (*s != 0) {
             s++;
         }

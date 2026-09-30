@@ -37,8 +37,8 @@ extern Player D_800EC2A0_player;
 extern void EventCam_Start_8004D3BC(s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
-extern void func_80087C0C(s32, s32, s32, void *);
-extern Eff *func_80072280(void);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
+extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
@@ -71,7 +71,7 @@ s32 func_80143158(Ctrl *p) {
         s.rot.vx = sp->x;
         s.rot.vy = sp->y - sp->sizeY + 0x80;
         s.rot.vz = sp->z;
-        func_80087C0C(0x66, p->unk16, 0x1800, &s);
+        Sound_SetSEPosVolume_80087C0C(0x66, p->unk16, 0x1800, &s);
         if (((D_800EC2C4 - sp->x) < 0 ? -(D_800EC2C4 - sp->x) : (D_800EC2C4 - sp->x)) <= sp->sizeX &&
             ((D_800EC2CC - sp->z) < 0 ? -(D_800EC2CC - sp->z) : (D_800EC2CC - sp->z)) <= sp->sizeZ) {
             s.rot.vy = 0;
@@ -80,7 +80,7 @@ s32 func_80143158(Ctrl *p) {
             s.x = D_800EC2A0_player.posX;
             s.y = D_800EC2A0_player.posY;
             s.z = D_800EC2A0_player.posZ + 0x40;
-            e = func_80072280();
+            e = Collision_AllocShape_80072280();
             if (e != 0) {
                 e->rot = s.rot;
                 e->x = s.x;

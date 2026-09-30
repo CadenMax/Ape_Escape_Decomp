@@ -17,7 +17,7 @@ typedef struct {
 
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
-extern void func_8004BD2C(void);
+extern void Camera_DisableAllZones_8004BD2C(void);
 
 s32 func_8013F3F8(Arg0Struct *arg0) {
     s32 sub;
@@ -57,7 +57,7 @@ s32 func_8013F3F8(Arg0Struct *arg0) {
             }
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
-        func_8004BD2C();
+        Camera_DisableAllZones_8004BD2C();
         arg0->unk2 = 3;
     }
     return 0;

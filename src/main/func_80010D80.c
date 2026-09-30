@@ -19,7 +19,7 @@ extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 
 extern void Game_Transition_8005D130(s32, s32, s32);
-extern u32 func_80046638(s32, s32, s32);
+extern u32 Vec_Length_80046638(s32, s32, s32);
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
 
@@ -50,7 +50,7 @@ s32 func_80010D80(s32 arg0) {
                 zx = z->x;
                 zy = z->y;
                 zz = z->z;
-                d = func_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
+                d = Vec_Length_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
             }
             if (d < z->r) {
                 return (z->unk20 << 8) | z->unk24;
@@ -59,7 +59,7 @@ s32 func_80010D80(s32 arg0) {
             zx = z->x;
                 zy = z->y;
                 zz = z->z;
-                d = func_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
+                d = Vec_Length_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
             if (d < z->hx) {
                 return (z->unk20 << 8) | z->unk24;
             }

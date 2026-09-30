@@ -7,7 +7,7 @@ extern Game D_800EC410;
 extern u8 D_801426C0[];
 extern u8 D_801426CC[];
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern void func_80070310(SVECTOR *, void *);
+extern void Effect_SpawnChunks_80070310(SVECTOR *, void *);
 
 s32 func_8013D660(Zako *obj, s32 arg1) {
     SVECTOR v;
@@ -28,6 +28,6 @@ s32 func_8013D660(Zako *obj, s32 arg1) {
         v.vx = obj->posX;
         v.vy = obj->posY;
         v.vz = obj->posZ;
-        func_80070310(&v, D_801426CC);
+        Effect_SpawnChunks_80070310(&v, D_801426CC);
     }
 }

@@ -68,7 +68,7 @@ extern u8 D_800E69C8;
 extern s32 D_800EC310;
 
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern u16 func_80079858(s32, s32, s32);
+extern u16 Room_AreaAt_80079858(s32, s32, s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
@@ -100,7 +100,7 @@ s32 func_8013E950(void) {
     sp->cam.vx += sp->pos.vx >> 2;
     sp->cam.vy += sp->pos.vy >> 2;
     sp->cam.vz += sp->pos.vz >> 2;
-    k = func_80079858(sp->cam.vx, sp->cam.vy + 0x1F4, sp->cam.vz) >> 12;
+    k = Room_AreaAt_80079858(sp->cam.vx, sp->cam.vy + 0x1F4, sp->cam.vz) >> 12;
     if ((D_800E69C8 == 1 && k != 0) || (D_800EC310 & 0xF0) == 0xC0 || ((D_800EC310 & 0xF0) == 0x40 && k != 0)) {
         lim = -0x80D;
     } else {

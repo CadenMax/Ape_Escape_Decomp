@@ -77,8 +77,8 @@ extern s32 func_800303E0(s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_8013E8E4(void);
-extern Obj24 *func_800721D0(s32);
-extern s32 func_80072214(s32);
+extern Obj24 *Collision_GetShape_800721D0(s32);
+extern s32 Collision_GetType_80072214(s32);
 extern void func_8013E8C0(void);
 extern void func_8013F694(Actor *, s32);
 extern void Camera_Shake_80048A20(s32);
@@ -137,8 +137,8 @@ void func_8013FD74(void) {
         b->unk4 = 0xF;
     }
     if ((obj->unk50.w >> 28) == 0xB && D_801408C0.unkC == 0) {
-        o = func_800721D0(obj->unk50.h & 0xFFF);
-        k = func_80072214(obj->unk50.h & 0xFFF);
+        o = Collision_GetShape_800721D0(obj->unk50.h & 0xFFF);
+        k = Collision_GetType_80072214(obj->unk50.h & 0xFFF);
         if ((o->unk24 & 0xFF00) != 0xD00 && (o->unk24 & 0xFF00) != 0xF00 && k != 2) {
             D_801408C0.unkC = 0x20;
             func_8013E8C0();

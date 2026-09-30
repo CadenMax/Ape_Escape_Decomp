@@ -23,9 +23,9 @@ extern u8 D_80141150[];
 extern void func_8013DD5C(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void func_8013D7AC(Zako *, s32);
-extern s32 func_8008850C(s32, s32, void *);
+extern s32 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern s32 Zako_IsSpikeInBoxXZ_80057084(Zako *, s32);
-extern void func_800881F8(s32);
+extern void Sound_FreeLoopSlot_800881F8(s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013DD04(Zako *, s32, s32);
 extern void Zako_ChasePlayer_80055C20(Zako *, s32);
@@ -36,7 +36,7 @@ extern void func_8013D578(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void func_8013D9EC(Zako *, s32);
 extern void Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
-extern void func_80070310(void *, void *);
+extern void Effect_SpawnChunks_80070310(void *, void *);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void func_800702E4(void *, void *, s32, s32, void *);
 extern void func_8013DB2C(Zako *);
@@ -68,14 +68,14 @@ void func_8013DE5C(Zako *arg0) {
     switch (arg0->state) {
     case 1:
         if (arg0->unk7C == -1) {
-            arg0->unk7C = func_8008850C(0x70B3, 0x1000, &arg0->posX);
+            arg0->unk7C = Sound_AddLoopEntry_8008850C(0x70B3, 0x1000, &arg0->posX);
         }
         if (Zako_IsSpikeInBoxXZ_80057084(arg0, arg0->unkA6) != 0) {
             arg0->state = 2;
             arg0->anim = 5;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
             if (arg0->unk7C != -1) {
-                func_800881F8(arg0->unk7C);
+                Sound_FreeLoopSlot_800881F8(arg0->unk7C);
             }
             arg0->unk7C = -1;
             Obj_PlaySE_80055424(arg0, 0xB4);
@@ -134,7 +134,7 @@ void func_8013DE5C(Zako *arg0) {
                                   arg0->posZ + ((arg0->dir.vz * 125) >> 10), arg0->unk48, arg0->unk4A);
                 }
                 if ((d == 25 || d == 38) && (arg0->contact >> 28) == 6 && (D_800EC2FE_playerState < 0x1D0 || D_800EC2FE_playerState > 0x210)) {
-                    func_80070310(D_800B4E48, D_80141158);
+                    Effect_SpawnChunks_80070310(D_800B4E48, D_80141158);
                     Effect_Spawn_80069918(0x112, D_800B4E48);
                     func_800702E4(D_800B4E48, D_800B1CB4, 1, 0, &arg0->dir);
                 }

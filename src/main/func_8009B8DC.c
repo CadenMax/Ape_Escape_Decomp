@@ -31,7 +31,7 @@ extern StructF5B60 D_800F5B60;
 extern s32 D_800F4E90;
 extern s32 D_800E3950[];
 
-extern void func_8007B3D4(s32 arg0);
+extern void Player_SetMode_8007B3D4(s32 arg0);
 extern void func_80012C0C(Struct10 *arg0, u16 arg1);
 extern void func_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 extern void func_8009BAA8(s32 arg0, s32 arg1, s16 arg2);
@@ -51,7 +51,7 @@ void func_8009B8DC(void) {
     case 1:
         D_800F4E90 = 0;
         if (D_800F5B60.unk1 == 0) {
-            func_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(0xB);
             if (D_800E3950[0] == 0) {
                 func_80012C0C(&sp20, 0x180);
                 sp10.unk0 = sp20.unk0;
@@ -87,7 +87,7 @@ void func_8009B8DC(void) {
         } else {
             *(s32 *) &D_800F5B60 = 0;
             D_800F4E90 = 0x32;
-            func_8007B3D4(0);
+            Player_SetMode_8007B3D4(0);
         }
         break;
     }

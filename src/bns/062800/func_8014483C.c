@@ -6,9 +6,9 @@ typedef struct Unk8014483C {
     s16 unk8;
 } Unk8014483C;
 
-extern s16 func_800879B8(s32 arg0, s32 arg1);
+extern s16 Sound_PlayLooped_800879B8(s32 arg0, s32 arg1);
 
 s32 func_8014483C(Unk8014483C *arg0) {
-    arg0->unk8 = func_800879B8(1, 0xB1);
+    arg0->unk8 = Sound_PlayLooped_800879B8(1, 0xB1);
     return 0;
 }

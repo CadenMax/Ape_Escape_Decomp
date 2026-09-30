@@ -3,7 +3,7 @@
 
 extern int D_80140D40;
 extern int Player_WithinXZ_80057114(int, int, int);
-extern int func_800721D0(int);
+extern int Collision_GetShape_800721D0(int);
 extern void Zako_TakeDamage_800525C0(Zako *, int);
 extern void func_8013F5F8(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
@@ -13,7 +13,7 @@ void func_8013F64C(Zako *actor)
 {
     if (D_80140D40 && (actor->contact >> 28) == 11 &&
         Player_WithinXZ_80057114(actor->homeX, actor->homeZ, actor->unkA6)) {
-        Zako_TakeDamage_800525C0(actor, func_800721D0((unsigned short)actor->contact & 0xFFF));
+        Zako_TakeDamage_800525C0(actor, Collision_GetShape_800721D0((unsigned short)actor->contact & 0xFFF));
         func_8013F5F8(actor);
         D_80140D40 = 0;
         actor->turnLeft = 0;

@@ -120,13 +120,13 @@ extern void func_80030E80(MATRIX *, VECTOR *);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_8005D8C0(void);
 extern void func_8005DF78(void);
-extern s32 func_8007D178(void *, s32);
-extern void func_8007D1E8(void *, s32, s32);
+extern s32 DebugMenu_ReadValue_8007D178(void *, s32);
+extern void DebugMenu_WriteValue_8007D1E8(void *, s32, s32);
 extern s32 DebugMenu_AddWindow_8007D338(Hdr *);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8008C470(void);
-extern void func_8008C4A0(s32, s32);
-extern void func_8008C7D0();
+extern void DebugText_Reset_8008C470(void);
+extern void DebugText_SetPos_8008C4A0(s32, s32);
+extern void DebugText_Printf_8008C7D0();
 
 typedef struct {
     u32 addr : 24;
@@ -194,7 +194,7 @@ void DebugMenu_Run_8007D590(void) {
         D_800EC410.frame++;
         win = D_800F5330_debugWindows;
         func_8005DF78();
-        func_8008C470();
+        DebugText_Reset_8008C470();
         func_8005D8C0();
         for (i = 0; i < D_800BF020_debugWindowCount; i++, win++) {
             if (win->unkC == 0) {
@@ -356,12 +356,12 @@ void DebugMenu_Run_8007D590(void) {
                 ADDP(0xFFA);
                 D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
                 for (j = 0; j < win->unkE; j++) {
-                    func_8008C4A0(win->x + win->unk18,
+                    DebugText_SetPos_8008C4A0(win->x + win->unk18,
                                   win->y + (win->unk1A + j * 10) * win->unk14 / win->h);
                     if (win->items[j].value == 0 && (win->items[j].flags & 0x8000)) {
-                        func_8008C7D0(D_800A6194, win->items[j].name);
+                        DebugText_Printf_8008C7D0(D_800A6194, win->items[j].name);
                     } else {
-                        func_8008C7D0(D_800A619C, win->items[j].name);
+                        DebugText_Printf_8008C7D0(D_800A619C, win->items[j].name);
                     }
                 }
             }
@@ -411,21 +411,21 @@ void DebugMenu_Run_8007D590(void) {
             D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
             for (j = 0; j < win->unkE; j++) {
                 it = &win->items[j];
-                func_8008C4A0(win->x + win->unk18, win->y + win->unk1A + j * 10);
+                DebugText_SetPos_8008C4A0(win->x + win->unk18, win->y + win->unk1A + j * 10);
                 switch (it->flags) {
                 case 0xC005:
                 case 0xC008:
-                    func_8008C7D0(D_800A61A0, it->name,
-                                  func_8007D178(it->value, it->type));
+                    DebugText_Printf_8008C7D0(D_800A61A0, it->name,
+                                  DebugMenu_ReadValue_8007D178(it->value, it->type));
                     break;
                 case 0x2006:
-                    func_8008C7D0(D_800A61A0, it->name, win->unk28);
+                    DebugText_Printf_8008C7D0(D_800A61A0, it->name, win->unk28);
                     break;
                 default:
                     if (it->value == 0 && (it->flags & 0x8000)) {
-                        func_8008C7D0(D_800A6194, it->name);
+                        DebugText_Printf_8008C7D0(D_800A6194, it->name);
                     } else {
-                        func_8008C7D0(D_800A619C, it->name);
+                        DebugText_Printf_8008C7D0(D_800A619C, it->name);
                     }
                     break;
                 }
@@ -470,13 +470,13 @@ void DebugMenu_Run_8007D590(void) {
                         if (!(b & 0x2000)) {
                             step = -step;
                         }
-                        v = step + func_8007D178(win->items[win->unkF].value, win->items[win->unkF].type) / step * step;
+                        v = step + DebugMenu_ReadValue_8007D178(win->items[win->unkF].value, win->items[win->unkF].type) / step * step;
                         if (v < win->items[win->unkF].min) {
                             v = win->items[win->unkF].max;
                         } else if (win->items[win->unkF].max < v) {
                             v = win->items[win->unkF].min;
                         }
-                        func_8007D1E8(win->items[win->unkF].value, v,
+                        DebugMenu_WriteValue_8007D1E8(win->items[win->unkF].value, v,
                                       win->items[win->unkF].type);
                         if (win->items[win->unkF].flags != 0xC008) {
                             if (win->items[win->unkF].cb(v) == 1) {
@@ -506,7 +506,7 @@ void DebugMenu_Run_8007D590(void) {
                 case 0xC008:
                     if (win->items[win->unkF].cb != 0) {
                         Item *p = &win->items[win->unkF];
-                        if (win->items[win->unkF].cb(func_8007D178(p->value, p->type)) == 1) {
+                        if (win->items[win->unkF].cb(DebugMenu_ReadValue_8007D178(p->value, p->type)) == 1) {
                             win->unk1F = 1;
                             win->unkD = 1;
                         }
@@ -547,7 +547,7 @@ void DebugMenu_Run_8007D590(void) {
                 }
             }
             if (D_800E53E0.changed & D_800E53E0.held & 2) {
-                func_8007D1E8(win->items[win->unkF].value, win->items[win->unkF].unk18,
+                DebugMenu_WriteValue_8007D1E8(win->items[win->unkF].value, win->items[win->unkF].unk18,
                               win->items[win->unkF].type);
             }
             {

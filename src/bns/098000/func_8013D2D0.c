@@ -16,7 +16,7 @@ typedef struct {
 } Vec4s;
 
 extern void func_800A3820(void *, int, int);
-extern void func_80083B78(int, void *, int, int);
+extern void Items_Drop_80083B78(int, void *, int, int);
 
 void func_8013D2D0(Src *arg0) {
     Vec4s b;
@@ -27,6 +27,6 @@ void func_8013D2D0(Src *arg0) {
     a.y = arg0->unk4 - 0x32;
     a.z = arg0->unk8;
     b = a;
-    func_80083B78(1, &b, 3, 1);
-    func_80083B78(3, &b, 3, 0);
+    Items_Drop_80083B78(1, &b, 3, 1);
+    Items_Drop_80083B78(3, &b, 3, 0);
 }

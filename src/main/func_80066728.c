@@ -5,6 +5,7 @@
 extern Pad D_800E53E0;
 extern Player D_800EC2A0_player;
 
+// // Player action 16: when the newest rightGesture is 0x10 or 0x20 (turning), unk74 = the right stick's world direction.
 void func_80066728(void) {
     u16 temp;
 

@@ -20,14 +20,14 @@ typedef struct {
 
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
-extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
+extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 s32 func_80091678(UnkA80091678 *arg0, UnkB80091678 *arg1) {
     s32 res;
     s32 idx;
 
     D_800EC410.unk8298 = arg1->unk4;
-    res = func_80043420(arg0->unk0, arg0->unk2 + arg1->unk16 + 8, arg0->unk4);
+    res = Ground_GetHeight_80043420(arg0->unk0, arg0->unk2 + arg1->unk16 + 8, arg0->unk4);
     if (res < arg0->unk2 + arg1->unk16 + 8) {
         arg1->unk16 = 0;
         idx = arg0->unkE;

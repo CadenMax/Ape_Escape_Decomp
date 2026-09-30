@@ -5,6 +5,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 
+// // Spawns effect 0x100 at the monkey and queues voice 0x72 (delay 1); on entering/leaving actions 0xC/0x24.
 void func_80039268(void) {
     u16 buf[3];
 

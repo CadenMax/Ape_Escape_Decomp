@@ -10,7 +10,7 @@ typedef struct {
 extern Effect D_80142CA0;
 extern SVECTOR D_80142CD8;
 extern s32 Collision_Set_80071EA4(s32, Effect *, Zako *);
-extern void func_8007CDE8(SVECTOR *);
+extern void Target_Add_8007CDE8(SVECTOR *);
 
 void func_8013D72C(Zako *obj) {
     Effect *effect = &D_80142CA0;
@@ -29,5 +29,5 @@ void func_8013D72C(Zako *obj) {
     D_80142CD8.vx = effect->x;
     D_80142CD8.vy = effect->y - 718;
     D_80142CD8.vz = effect->z;
-    func_8007CDE8(&D_80142CD8);
+    Target_Add_8007CDE8(&D_80142CD8);
 }

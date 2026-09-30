@@ -11,7 +11,7 @@ extern RoomModel *D_800B4E24;
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_8006AAC0(RoomObj *, s32, s32);
-extern s32 func_80046638(s32, s32, s32);
+extern s32 Vec_Length_80046638(s32, s32, s32);
 
 s32 func_801403DC(SpawnEntry *arg0) {
     RoomObj *e;
@@ -38,7 +38,7 @@ s32 func_801403DC(SpawnEntry *arg0) {
         }
         break;
     case 2:
-        if (func_80046638(D_800EC2A0_player.posX, D_800EC2A0_player.posY + 0xA00, D_800EC2A0_player.posZ - 0xD00) < 0x9D0) {
+        if (Vec_Length_80046638(D_800EC2A0_player.posX, D_800EC2A0_player.posY + 0xA00, D_800EC2A0_player.posZ - 0xD00) < 0x9D0) {
             if (D_800EC2A0_player.posY >= -0xC2F) {
                 e->flags &= 0x7FFF;
                 if (e->model >= 0) {

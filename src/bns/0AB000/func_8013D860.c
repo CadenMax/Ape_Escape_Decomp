@@ -51,7 +51,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Camera_Shake_80048A20(s32);
 extern void func_8013E8C0(void);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern Eff *func_80072280(void);
+extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 extern void func_8006FA70(Boom *);
 extern s32 func_8002FC40(s32);
@@ -115,7 +115,7 @@ void func_8013D860(void) {
         if (b->unk40 != 0 && (b->unk40->unk2C >> 28) == 6) {
             b->unk45 = 0;
         } else if (b->unk45 != 0) {
-            b->unk40 = (Ent *)func_80072280();
+            b->unk40 = (Ent *)Collision_AllocShape_80072280();
             if (b->unk40 != 0) {
                 s16 d = p->unk10 - p->unk12;
                 ((Eff *)b->unk40)->x = p->x;

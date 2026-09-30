@@ -15,6 +15,7 @@ typedef struct {
 
 extern Game D_800EC410;
 
+// D_800AF260 shapes 3-6, 0x2A-0x2D (0x4A-0x4D fall through): 0x80-wide strips along x or z (or both near the centre) at height box[1]; only solid while Game.unk829E == 1
 s32 func_8004E464(s16 arg0, Box *arg1, Pos *arg2, s32 *arg3) {
     s16 dir;
     s32 x;

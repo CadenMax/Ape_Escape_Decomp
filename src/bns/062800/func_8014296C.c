@@ -20,7 +20,7 @@ typedef struct Actor {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern s16 func_800879B8(s32, s32);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
@@ -43,7 +43,7 @@ s32 func_8014296C(Actor *p) {
         if (state == 1) {
             p->unk2 = state;
             p->unk6 = 0;
-            p->unk14 = func_800879B8(0, 0x7F);
+            p->unk14 = Sound_PlayLooped_800879B8(0, 0x7F);
         }
         break;
     case 1:

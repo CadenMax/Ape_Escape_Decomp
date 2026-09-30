@@ -12,7 +12,7 @@ extern Game D_800EC410;
 extern s8 D_800A85E8_minigameFiles[];
 
 extern u16 *func_800119F4(s32);
-extern void func_800865B4(void);
+extern void Sound_SaveVolume_800865B4(void);
 extern void Cd_LoadExe_80011C1C(s32, Struct11A2C *);
 extern void func_8005CEE0(void);
 extern void func_8002F230(void);
@@ -20,7 +20,7 @@ extern void func_8002F920(Struct11A2C *, s32, s32);
 extern void func_80028370(s32);
 extern void func_800284E4(s32);
 extern void func_8005CD70(void);
-extern void func_800865D4(void);
+extern void Sound_RestoreVolume_800865D4(void);
 extern void func_80011754(void);
 
 // Runs mini-game `arg0` as a separate executable and comes back: loads HED file
@@ -49,7 +49,7 @@ s32 Minigame_Run_80011A2C(s32 arg0) {
     for (i = 0; i < 0x40; i++) {
         buf[i + 1] = src[i];
     }
-    func_800865B4();
+    Sound_SaveVolume_800865B4();
     Cd_LoadExe_80011C1C(D_800A85E8_minigameFiles[arg0], &sp10);
     func_8005CEE0();
     sp10.unk20 = (void *)0x801EFFF0;
@@ -73,7 +73,7 @@ s32 Minigame_Run_80011A2C(s32 arg0) {
     for (i = 0; i < 0x40; i++) {
         src[i] = buf[i + 1];
     }
-    func_800865D4();
+    Sound_RestoreVolume_800865D4();
     func_80011754();
     D_800EC410.gameMode = 3;
     return 0;

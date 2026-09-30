@@ -42,7 +42,7 @@ extern u8 D_800E78B0;
 extern s32 func_8013D2AC(void);
 extern s16 func_8002FC40(s32);
 extern s16 func_8002FB70(s32);
-extern s32 func_80046638(s32, s32, s32);
+extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void func_80030200(Vec3s *, Vec3s *);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 
@@ -76,7 +76,7 @@ void func_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5
     p->unk4 = p4 + (arg0->unk2C + p3); }
     p->unkC++;
     pl = &D_800EC2A0_player;
-    dist = func_80046638(pl->posX - p->unk0, 0, pl->posZ - p->unk4);
+    dist = Vec_Length_80046638(pl->posX - p->unk0, 0, pl->posZ - p->unk4);
     if (arg4 != 0) {
         if (dist > 0x400) {
             speed = 100;

@@ -15,7 +15,7 @@ extern void func_8005D00C(void);
 extern void func_80028370(s32);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
-extern void func_8008C470(void);
+extern void DebugText_Reset_8008C470(void);
 extern s32 SoundTest_Update_801361BC(void);
 extern void func_800286EC(s32);
 extern void func_8002E540(s32);
@@ -47,7 +47,7 @@ s32 SoundTest_Main_80136000(void) {
     while (1) {
         func_80013254(2);
         func_8005DF78();
-        func_8008C470();
+        DebugText_Reset_8008C470();
         if (SoundTest_Update_801361BC() < 0) {
             break;
         }

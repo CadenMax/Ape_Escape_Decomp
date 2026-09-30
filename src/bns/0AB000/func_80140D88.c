@@ -20,7 +20,7 @@ typedef struct {
 
 extern Particle D_80141880[16];
 extern u16 D_800AE9D0;
-extern s16 func_80043420(s16 x, s16 y, s16 z);
+extern s16 Ground_GetHeight_80043420(s16 x, s16 y, s16 z);
 
 #define RND ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8)
 
@@ -36,7 +36,7 @@ void func_80140D88(Vec4sT *p, s32 arg1) {
     x = p->x;
     y = p->y;
     z = p->z;
-    v = func_80043420(p->x, p->y, p->z);
+    v = Ground_GetHeight_80043420(p->x, p->y, p->z);
 
     for (i = 15; i >= 0; i--) {
         if (D_80141880[i].unkB == 0) {

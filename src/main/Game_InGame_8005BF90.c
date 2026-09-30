@@ -23,53 +23,53 @@ extern void func_8005D8C0(void);
 extern s32 Pause_Update_80082268(void);
 extern void func_8005DF78(void);
 extern void DebugMenu_Run_8007D590(void);
-extern void func_8008E02C(void);
+extern void MsgWin_Update_8008E02C(void);
 extern void func_8009B8DC(void);
-extern void func_8008C470(void);
-extern s32 func_80079B70(void);
-extern void func_8008231C(void *, s32, s32, s32);
+extern void DebugText_Reset_8008C470(void);
+extern s32 Transition_Update_80079B70(void);
+extern void Font_DrawString_8008231C(void *, s32, s32, s32);
 extern void Camera_Update_80047BF0(void);
 extern void func_80015D78(s32, s32, s32, s32);
-extern void func_80063688(void);
+extern void Player_Draw_80063688(void);
 extern void Player_Update_800607E0(void);
 extern void func_8009B7A8(void);
 extern void RCCar_Update_80099588(void);
 extern void RCCar_Draw_80099BC0(void);
-extern void func_80084B70(void);
+extern void Projectiles_UpdateAll_80084B70(void);
 extern void Zako_Update_80050C54(void);
 extern void Monkeys_Update_80042E38(void);
 extern void func_8005AD08(void);
 extern void func_80043AAC(void);
-extern void func_80084668(void);
+extern void Items_UpdateAndDraw_80084668(void);
 extern void func_80071A58(void);
 extern void func_80016F54(void);
 extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
 extern void func_800984C8(void);
-extern void func_80088B98(void);
+extern void RoomObjs_Update_80088B98(void);
 extern void func_8005B6AC(void);
 extern void func_80067B50(void);
-extern void func_800724DC(void);
-extern void func_80086944(void);
-extern void func_8005E120(void);
+extern void Collision_Update_800724DC(void);
+extern void Sound_UpdateLoops_80086944(void);
+extern void Hud_Draw_8005E120(void);
 extern void func_80069258(void);
 extern s32 func_8002E540(s32);
 extern s32 func_8005DCA8(void);
-extern s32 func_8004D124(void);
-extern void func_8007298C(void);
+extern s32 EventCam_IsPlaying_8004D124(void);
+extern void Pause_StopSounds_8007298C(void);
 extern void Pause_Open_8007F5CC(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_800286EC(s32);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(u32 *);
-extern s32 func_8007F634(void);
+extern s32 Pause_GetState_8007F634(void);
 extern void func_8005DF10(void *, void *, u32 *, s32);
 extern void func_8005DEBC(void);
-extern void func_800870A8(s32);
-extern void func_8007CA70(void);
+extern void Sound_StopAndUnload_800870A8(s32);
+extern void Gadget_RestoreLoadout_8007CA70(void);
 extern void func_800964BC(s32, s32);
-extern void func_80087534(void);
+extern void Sound_StartBGM_80087534(void);
 extern void func_800962B0(void);
 extern void func_80095C1C(void);
 extern s32 Stage_IsTimed_80097758(void);
@@ -121,20 +121,20 @@ s32 Game_InGame_8005BF90(void) {
             }
             func_8005DF78();
             DebugMenu_Run_8007D590();
-            func_8008E02C();
+            MsgWin_Update_8008E02C();
             func_8009B8DC();
             D_800EC410.frame++;
-            func_8008C470();
-            if (func_80079B70() < 0) {
+            DebugText_Reset_8008C470();
+            if (Transition_Update_80079B70() < 0) {
                 break;
             }
             if (D_800A8B38_demoPlaying != 0 && (D_800EC410.frame & 0x10)) {
-                func_8008231C(D_800AFC40, 0x12C, 0xD2, 2);
+                Font_DrawString_8008231C(D_800AFC40, 0x12C, 0xD2, 2);
             }
             Camera_Update_80047BF0();
             func_80015D78(1, 0, 0, 0);
             if (D_800EC410.unk8100 & 1) {
-                func_80063688();
+                Player_Draw_80063688();
             } else {
                 Player_Update_800607E0();
             }
@@ -157,26 +157,26 @@ s32 Game_InGame_8005BF90(void) {
                 }
                 RCCar_Draw_80099BC0();
             }
-            func_80084B70();
+            Projectiles_UpdateAll_80084B70();
             Zako_Update_80050C54();
             Monkeys_Update_80042E38();
             func_8005AD08();
             func_80043AAC();
-            func_80084668();
+            Items_UpdateAndDraw_80084668();
             func_80071A58();
             func_80016F54();
             Effects_Update_80069C4C();
             func_8006AA58();
             func_800984C8();
-            func_80088B98();
+            RoomObjs_Update_80088B98();
             func_8005B6AC();
             func_80067B50();
             if (D_800EC410.unk8158 != 8 && D_800EC410.unk8158 != 0xD && !(D_800EC410.unk8100 & 1)) {
-                func_800724DC();
+                Collision_Update_800724DC();
             }
-            func_80086944();
+            Sound_UpdateLoops_80086944();
             func_8005D8C0();
-            func_8005E120();
+            Hud_Draw_8005E120();
             func_80069258();
             t = func_8002E540(1) - D_800EC410.unk82B8;
             D_800B9870 = t;
@@ -184,14 +184,14 @@ s32 Game_InGame_8005BF90(void) {
                 D_800B9870 = t + 0xFFFF;
             }
         }
-        if (func_8005DCA8() != 0 && func_8004D124() == 0 && D_800EC410.unk815A != 0xB && (D_800EC2F0 >> 28) != 8) {
+        if (func_8005DCA8() != 0 && EventCam_IsPlaying_8004D124() == 0 && D_800EC410.unk815A != 0xB && (D_800EC2F0 >> 28) != 8) {
             pad = D_800E53E0.changed & D_800E53E0.held;
             if (pad & 0x800) {
-                func_8007298C();
+                Pause_StopSounds_8007298C();
                 Pause_Open_8007F5CC(1);
                 Sound_PlaySE_800878D0(2);
             } else if ((pad & 0x100) && D_800EC410.level != 7 && D_800EC410.level != 0xE) {
-                func_8007298C();
+                Pause_StopSounds_8007298C();
                 Pause_Open_8007F5CC(0xA);
                 Sound_PlaySE_800878D0(2);
             }
@@ -209,7 +209,7 @@ s32 Game_InGame_8005BF90(void) {
             }
             func_80028CE0(D_800EC410.ot + 0xFFF);
         } else {
-            if (func_8007F634() != 0) {
+            if (Pause_GetState_8007F634() != 0) {
                 *D_800EC410.ot |= 0xFFFFFF;
             }
             func_8005DF10(&D_800EC410.db[D_800EC410.bufIdx].draw, &D_800EC410.db[D_800EC410.bufIdx].disp, D_800EC410.ot + 0xFFF, 0);
@@ -217,17 +217,17 @@ s32 Game_InGame_8005BF90(void) {
     }
     func_8005DEBC();
     if (D_800EC410.stageKind != 3) {
-        func_800870A8(1);
+        Sound_StopAndUnload_800870A8(1);
     }
     id = D_800EC410.room;
     if (id == 0x13 || id == 0x24 || (u32)(id - 0x5C) < 7) {
-        func_8007CA70();
+        Gadget_RestoreLoadout_8007CA70();
     }
     switch (D_800EC410.exitReason.h) {
     case 8:
         if (D_800EC410.stageKind == 3) {
             func_800964BC(D_800EC410.room, 8);
-            func_80087534();
+            Sound_StartBGM_80087534();
         }
         func_800962B0();
         func_80095C1C();
@@ -276,7 +276,7 @@ s32 Game_InGame_8005BF90(void) {
     case 26:
         func_800964BC(D_800EC410.room, 0x1A);
         func_80095C1C();
-        func_80087534();
+        Sound_StartBGM_80087534();
         D_800EC410.gameMode = 0x19;
         break;
     case 7:
@@ -320,7 +320,7 @@ s32 Game_InGame_8005BF90(void) {
         id = Level_FirstRoom_8009772C(D_800EC410.level);
         D_800EC410.room = id;
         if (id == 0x13 || id == 0x24) {
-            func_800870A8(1);
+            Sound_StopAndUnload_800870A8(1);
             func_8002E540(0);
             Cd_ReadFile_800112E4(0x1B, 0x80146000);
             func_8001256C(0);

@@ -22,7 +22,7 @@ typedef struct Actor8013 {
 } Actor8013;
 
 extern Player D_800EC2A0_player;
-extern Actor8013 *func_80072280(s32, s32, s32, s32);
+extern Actor8013 *Collision_AllocShape_80072280(s32, s32, s32, s32);
 extern void Collision_Set_80071EA4(s32, Actor8013 *, s32);
 
 s32 func_8013FC68(s16 arg0, PosXYZ *arg1, s32 arg2, s32 arg3) {
@@ -41,7 +41,7 @@ s32 func_8013FC68(s16 arg0, PosXYZ *arg1, s32 arg2, s32 arg3) {
                 ((zpos - half) - 0x40) < D_800EC2A0_player.posZ && D_800EC2A0_player.posZ < (zpos + half + 0x40)) {
                 rot.vx = rot.vy = 0;
                 rot.vz = arg2 << 12;
-                p = func_80072280(D_800EC2A0_player.posX, ypos, zpos, half);
+                p = Collision_AllocShape_80072280(D_800EC2A0_player.posX, ypos, zpos, half);
                 if (p != 0) {
                     p->rot = rot;
                     p->x = D_800EC2A0_player.posX;

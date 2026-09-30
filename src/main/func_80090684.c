@@ -4,7 +4,7 @@
 
 extern Game D_800EC410;
 
-extern void func_8008FD10(s16, SpawnEntry *);
+extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 extern void func_80090F34(s16, s16, s16, s32);
 
 s32 func_80090684(SpawnEntry *arg0) {
@@ -18,7 +18,7 @@ s32 func_80090684(SpawnEntry *arg0) {
         val = arg0->unkE;
         func_80090F34(temp->model, val, val, arg0->unk10);
     } else {
-        func_8008FD10(arg0->unkC, arg0);
+        Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
         arg0->state = 1;
         temp->flags |= 0x8000;
         val = arg0->unk10;

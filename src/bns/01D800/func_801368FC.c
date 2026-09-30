@@ -104,7 +104,7 @@ extern s16 D_8013990C[];
 extern Pad D_800E53E0;
 
 extern s32 Load_Poll_800116C0(void);
-extern void func_80086248(void);
+extern void Sound_StopSEResetVolume_80086248(void);
 extern void Ground_SetData_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
 extern void func_80015C54(RoomModel *, void *);
@@ -141,7 +141,7 @@ s32 func_801368FC(void) {
     switch (D_80139590) {
     case 0:
         if (D_80139A00 != 0 && Load_Poll_800116C0() < 0) {
-            func_80086248();
+            Sound_StopSEResetVolume_80086248();
             D_80139A00 = 0;
         }
         D_80139A02 += 2;

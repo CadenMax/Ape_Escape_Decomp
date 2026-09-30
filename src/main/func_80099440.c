@@ -5,14 +5,14 @@
 extern RCCar D_800F5AE0_rcCar;
 extern Player D_800EC2A0_player;
 
-extern s32 func_8007CAA8(s32);
+extern s32 Gadget_CanUse_8007CAA8(s32);
 extern void func_8009954C(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
 void func_80099440(s32 arg0, s32 arg1, s32 arg2) {
     RCCar *p;
 
-    if (func_8007CAA8(7) != 0) {
+    if (Gadget_CanUse_8007CAA8(7) != 0) {
         p = &D_800F5AE0_rcCar;
         if (p->active != 0) {
             if (p->spawnTimer > 0) {

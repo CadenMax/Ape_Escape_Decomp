@@ -26,8 +26,8 @@ extern Camera D_80140470;
 extern Player D_800EC2A0_player;
 
 extern s32 func_800303E0(s32);
-extern void func_80047578(Actor *, s32, s32, s32);
-extern void func_80047484(Actor *, s32, s32, s32);
+extern void Camera_EaseAt_80047578(Actor *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
 
 s32 func_8013D57C(Actor *arg0) {
     SVECTOR *p = (SVECTOR *)0x1F800000;
@@ -63,8 +63,8 @@ s32 func_8013D57C(Actor *arg0) {
     }
     p[0].vz = obj->pos.vz;
 
-    func_80047578(arg0, 0x10, 0x10, 0x10);
-    func_80047484(arg0, 8, 0x10, 8);
+    Camera_EaseAt_80047578(arg0, 0x10, 0x10, 0x10);
+    Camera_EaseEye_80047484(arg0, 8, 0x10, 8);
     D_801408C0.unk38 = arg0->unkC + 0x3690;
     return 1;
 }

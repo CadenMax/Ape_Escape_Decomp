@@ -16,7 +16,7 @@ extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void Zako_Defeat_80051F3C(Zako *);
 extern void func_800A3820(void *, s32, s32);
-extern void func_80083B78(s32, void *, s32, s32);
+extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void ZakoAI_Type3A_80055194(Zako *o) {
@@ -58,7 +58,7 @@ void ZakoAI_Type3A_80055194(Zako *o) {
         sp18.vy = o->posY - 0x40;
         sp18.vz = o->posZ;
         sp10 = sp18;
-        func_80083B78(2, &sp10, 2, 0);
+        Items_Drop_80083B78(2, &sp10, 2, 0);
         Obj_PlaySE_80055424(o, 0x69);
         Obj_PlaySE_80055424(o, 0x7A);
     }

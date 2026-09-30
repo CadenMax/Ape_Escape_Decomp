@@ -25,7 +25,7 @@ typedef struct Effect {
 extern Player D_800EC2A0_player;
 
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern Effect *func_80072280(void);
+extern Effect *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Effect *, s32);
 
 s32 func_8013F6BC(s16 arg0, Box *arg1, s16 arg2) {
@@ -83,7 +83,7 @@ s32 func_8013F6BC(s16 arg0, Box *arg1, s16 arg2) {
             size = arg1->unk6;
             break;
         }
-        fx = func_80072280();
+        fx = Collision_AllocShape_80072280();
         if (fx != 0) {
             fx->unk18 = dir;
             fx->unk0 = pos.vx;

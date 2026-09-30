@@ -4,7 +4,7 @@
 
 extern Game D_800EC410;
 
-extern void func_8008FD10(s16, SpawnEntry *);
+extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void func_80140404(s16, s16, s16, s16);
 extern void func_80140454(SpawnEntry *, RoomObj *, s32);
@@ -15,7 +15,7 @@ s32 func_80140350(SpawnEntry *arg0) {
 
     temp_s0 = &D_800EC410.roomObjs[arg0->roomObj];
     if ((arg0->state == 0) && (temp_s0->contact >= 0)) {
-        func_8008FD10(arg0->unkC, arg0);
+        Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
         arg0->state = 1;
         func_80140454(arg0, temp_s0, 0x100);
         Sound_PlaySEAt_80087AF8(0x75, temp_s0);

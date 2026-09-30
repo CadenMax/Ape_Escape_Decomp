@@ -90,7 +90,7 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void Cd_Manage_800125B8(void);
 extern void func_8001231C(void);
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 extern void Load_StartTable_80011104(s32, u16);
 extern s32 Load_Poll_800116C0(void);
 
@@ -243,7 +243,7 @@ s32 NewGadget_Main_80136208(void) {
     func_800286EC(0);
     func_8002E540(0);
     func_8001231C();
-    func_800870A8(1);
+    Sound_StopAndUnload_800870A8(1);
     Load_StartTable_80011104(1, D_800EC410.room);
     while (!Load_Poll_800116C0()) {
         Cd_Manage_800125B8();

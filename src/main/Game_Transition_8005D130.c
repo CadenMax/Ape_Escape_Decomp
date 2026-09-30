@@ -25,24 +25,24 @@ extern Rect8 D_800A59C0;
 
 extern void func_8005DD58(void);
 extern void func_80096794(s32);
-extern void func_8003274C(void);
+extern void Player_Init_8003274C(void);
 extern void Room_Enter_80031B80(s32, s32);
-extern void func_8007B3D4(s32);
+extern void Player_SetMode_8007B3D4(s32);
 extern void func_80028870(Rect8 *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_8005DD48(void);
 extern void func_800973C0(s32);
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 extern s32 func_80086FD8(s32, s32);
-extern void func_80087534(void);
+extern void Sound_StartBGM_80087534(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80095000(void);
 extern void func_80095028(void);
 extern void func_80096440(s32, s32);
 extern void func_80096EEC(void);
 extern void Sound_FadeOutBGM_800876E4(void);
-extern void func_80048450(void);
-extern void func_8004B530(void);
+extern void Camera_ExitLook_80048450(void);
+extern void Camera_EndSlingshotAim_8004B530(void);
 extern void func_80097CDC(void);
 extern void func_80096718(s32);
 extern void func_800114D8(s32);
@@ -87,7 +87,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         D_800EC410.stageClock = 0;
         if (D_800EC410.room != 0x56) {
             func_80096794(arg1);
-            func_8003274C();
+            Player_Init_8003274C();
         }
         Room_Enter_80031B80(arg1, arg2);
         D_800EC410.unk8138 = 1;
@@ -104,7 +104,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         if (D_800EC410.level == 0x21) {
             break;
         }
-        func_8007B3D4(0xC);
+        Player_SetMode_8007B3D4(0xC);
         break;
     case 2:
         func_80028870(&r, 0, 0, 0);
@@ -112,13 +112,13 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         func_8005DD48();
         func_800973C0(arg1);
         if (arg1 == 0x35 || arg1 == 0x18) {
-            func_800870A8(2);
+            Sound_StopAndUnload_800870A8(2);
         }
         if (func_80086FD8(arg1, D_800EC410.room)) {
-            func_800870A8(3);
+            Sound_StopAndUnload_800870A8(3);
         }
         if ((u32)(arg1 - 0x36) < 2 || arg1 == 0x19 || arg1 == 0x49) {
-            func_80087534();
+            Sound_StartBGM_80087534();
         }
         Room_Enter_80031B80(arg1, arg2);
         D_800EC410.unk8138 = 4;
@@ -130,9 +130,9 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         D_800B02A2 = 0;
         func_800973C0(arg1);
         if (arg1 != 0x35 && arg1 != 0x18 && arg1 != 0x57 && arg1 != 0x48) {
-            func_80087534();
+            Sound_StartBGM_80087534();
         }
-        func_8003274C();
+        Player_Init_8003274C();
         Room_Enter_80031B80(arg1, arg2);
         D_800EC410.db[1].draw.isbg = 0;
         D_800EC410.db[0].draw.isbg = 0;
@@ -154,10 +154,10 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
     case 28:
     case 30:
         if ((mode & 0xFF) != 0x1B) {
-            func_8007B3D4(0xD);
+            Player_SetMode_8007B3D4(0xD);
             D_800EC410.unk8100 = 6;
         } else {
-            func_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(0xB);
         }
     case 26:
     case 31:
@@ -166,10 +166,10 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         Sound_FadeOutBGM_800876E4();
         D_800EC410.unk8138 = 2;
         D_800EC410.unk813A = 0;
-        func_80048450();
-        func_8004B530();
+        Camera_ExitLook_80048450();
+        Camera_EndSlingshotAim_8004B530();
         if ((mode & 0xFF) == 0x20 || (mode & 0xFF) == 0x22) {
-            func_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(0xB);
         }
         break;
     case 29:
@@ -214,7 +214,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         func_8005DD58();
         func_8009708C(arg1);
         if (func_800115F4(D_800EC410.room, arg1)) {
-            func_800870A8(1);
+            Sound_StopAndUnload_800870A8(1);
         }
         Sound_PlaySE_800878D0(0x7B);
         func_80011208();
@@ -265,7 +265,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         break;
     case 16:
         D_800EC410.monkeysCaught++;
-        func_8007B3D4(8);
+        Player_SetMode_8007B3D4(8);
         break;
     case 17:
         Game_Transition_8005D130(3, D_800EC410.room, D_800EC410.entrance);
@@ -276,7 +276,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         func_8009551C();
         break;
     case 19:
-        func_8007B3D4(9);
+        Player_SetMode_8007B3D4(9);
         func_8009554C();
         func_80011F6C(0x39);
         break;

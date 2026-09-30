@@ -22,10 +22,10 @@ extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern u8 D_800E69C8;
 
-extern s32 func_80046638(s32, s32, s32);
-extern s32 func_800879B8(s32, s32);
+extern s32 Vec_Length_80046638(s32, s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_80087C0C(s32, s32, s32, RoomObj *);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 
 s32 func_8013EDD0(Obj *arg0) {
     RoomObj *ent;
@@ -56,11 +56,11 @@ s32 func_8013EDD0(Obj *arg0) {
         pos.vy = D_800EC2A0_player.posY;
         pos.vz = D_800EC2A0_player.posZ;
     }
-    if (func_80046638(pos.vx - ent->x, pos.vy - ent->y, pos.vz - ent->z) < 0x1800) {
+    if (Vec_Length_80046638(pos.vx - ent->x, pos.vy - ent->y, pos.vz - ent->z) < 0x1800) {
         if (arg0->unk16 < 0) {
-            arg0->unk16 = func_800879B8(1, 0x7D);
+            arg0->unk16 = Sound_PlayLooped_800879B8(1, 0x7D);
         } else {
-            func_80087C0C(0x7D, arg0->unk16, 0x1800, ent);
+            Sound_SetSEPosVolume_80087C0C(0x7D, arg0->unk16, 0x1800, ent);
         }
     } else if (arg0->unk16 >= 0) {
         Sound_StopSE_80088144(0x7D, arg0->unk16);

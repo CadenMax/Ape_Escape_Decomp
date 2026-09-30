@@ -4,7 +4,7 @@
 
 extern Player D_800EC2A0_player;
 
-extern s32 func_80046638(s32 x, s32 y, s32 z);
+extern s32 Vec_Length_80046638(s32 x, s32 y, s32 z);
 extern void Obj_PlaySE_80055424(Zako *actor, s32 arg1);
 
 void func_8013E4FC(Zako *actor) {
@@ -12,7 +12,7 @@ void func_8013E4FC(Zako *actor) {
 
     actor->velY = -(actor->unkA8 + 7) * 11;
     if (actor->unkA8 != 0) {
-        var_v1 = func_80046638(D_800EC2A0_player.posX - actor->posX, 0, D_800EC2A0_player.posZ - actor->posZ) / 22;
+        var_v1 = Vec_Length_80046638(D_800EC2A0_player.posX - actor->posX, 0, D_800EC2A0_player.posZ - actor->posZ) / 22;
     } else {
         var_v1 = 0x11;
     }

@@ -16,15 +16,15 @@ typedef struct {
 
 extern Game D_800EC410;
 
-extern void func_8008FD10(s32 arg0, Entity *arg1);
+extern void Gimmick_Trigger_8008FD10(s32 arg0, Entity *arg1);
 
 s32 func_801426B4(Entity *arg0) {
     SpawnEntry *p;
 
     p = &D_800EC410.spawnEntries[arg0->unk08];
     if (p->count > arg0->unk0A) {
-        func_8008FD10(arg0->unk0E, arg0);
-        func_8008FD10(arg0->unk10, arg0);
+        Gimmick_Trigger_8008FD10(arg0->unk0E, arg0);
+        Gimmick_Trigger_8008FD10(arg0->unk10, arg0);
         arg0->unk02 = 2;
     } else {
         arg0->unk02 = 0;

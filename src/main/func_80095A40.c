@@ -34,7 +34,7 @@ extern s32 D_800DFEBC;
 
 
 
-extern void func_80084990(void);
+extern void Save_ClearCoins_80084990(void);
 extern s32 func_80095E24(void);
 
 s32 func_80095A40(void) {
@@ -51,7 +51,7 @@ s32 func_80095A40(void) {
         D_800DFD58[i] = 0;
         D_800DFE00[i] = -1;
     }
-    func_80084990();
+    Save_ClearCoins_80084990();
     D_800E00D8.unk0 = 1;
     func_80095E24();
     for (i = 0; i < 0x10; i++) {

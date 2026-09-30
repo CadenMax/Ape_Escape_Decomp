@@ -16,7 +16,7 @@ typedef struct Actor {
 } Actor;
 
 extern Game D_800EC410;
-extern void func_8004BD2C(void);
+extern void Camera_DisableAllZones_8004BD2C(void);
 
 s32 func_8013DEB4(Actor *p) {
     UnkB *e;
@@ -33,7 +33,7 @@ s32 func_8013DEB4(Actor *p) {
     case 1:
         if (D_800EC410.unk8158 == 0) {
             p->unk02 = 2;
-            func_8004BD2C();
+            Camera_DisableAllZones_8004BD2C();
         }
         break;
     case 2:

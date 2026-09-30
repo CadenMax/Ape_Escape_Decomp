@@ -15,32 +15,32 @@ extern char D_80136AF8[];
 extern char D_80136B18[];
 extern char D_80136B28[];
 
-extern void func_8008C4A0(s32, s32);
-extern void func_8008C7D0();
+extern void DebugText_SetPos_8008C4A0(s32, s32);
+extern void DebugText_Printf_8008C7D0();
 extern s32 Sound_PlaySE_800878D0(s32);
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 extern void Sound_SetVolume_800863BC(s32, s32);
 extern void Sound_StopAllSE_800A350C(s32);
 extern void Sound_GetSEInfo_80088620(s32, s32 *, s32 *);
 
 // "Sight Test": like the Common Test but for SE 0xAC..0xC4, the stage's own
 // sounds, plus R1 to mute/unmute the BGM. Start returns and calls main's
-// func_800870A8(1), which stops the BGM and releases sound data.
+// Sound_StopAndUnload_800870A8(1), which stops the BGM and releases sound data.
 s32 SoundTest_SightTest_8013684C(void) {
     s32 temp;
 
-    func_8008C4A0(0x82, 0x46);
-    func_8008C7D0(D_80136B18);
-    func_8008C4A0(0x82, 0xB4);
-    func_8008C7D0(D_80136B28);
-    func_8008C4A0(0x82, 0xC4);
-    func_8008C7D0(D_80136ACC);
-    func_8008C4A0(0x82, 0xD2);
-    func_8008C7D0(D_80136AE4);
+    DebugText_SetPos_8008C4A0(0x82, 0x46);
+    DebugText_Printf_8008C7D0(D_80136B18);
+    DebugText_SetPos_8008C4A0(0x82, 0xB4);
+    DebugText_Printf_8008C7D0(D_80136B28);
+    DebugText_SetPos_8008C4A0(0x82, 0xC4);
+    DebugText_Printf_8008C7D0(D_80136ACC);
+    DebugText_SetPos_8008C4A0(0x82, 0xD2);
+    DebugText_Printf_8008C7D0(D_80136AE4);
     if (D_800E53E0.held & D_800E53E0.changed & 0x800) {
         Sound_PlaySE_800878D0(2);
         D_80136B4C_page = 0;
-        func_800870A8(1);
+        Sound_StopAndUnload_800870A8(1);
         return 0;
     }
     if (D_800E53E0.repeat & 0x1000) {
@@ -72,7 +72,7 @@ s32 SoundTest_SightTest_8013684C(void) {
         Sound_StopAllSE_800A350C(0);
     }
     Sound_GetSEInfo_80088620(D_80136B44_seId, &D_80136FDC, &D_80136FE0);
-    func_8008C4A0(0x82, 0x82);
-    func_8008C7D0(D_80136AF8, D_80136B44_seId, D_80136FDC, D_80136FE0, D_80136FE4);
+    DebugText_SetPos_8008C4A0(0x82, 0x82);
+    DebugText_Printf_8008C7D0(D_80136AF8, D_80136B44_seId, D_80136FDC, D_80136FE0, D_80136FE4);
     return 0;
 }

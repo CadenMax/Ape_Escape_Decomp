@@ -16,7 +16,7 @@ typedef struct Arg8013E004 {
 
 extern Game D_800EC410;
 extern void EventCam_Start_8004D3BC(s32);
-extern s32 func_800879B8(s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 
 s32 func_8013E004(Arg8013E004 *arg0) {
@@ -35,7 +35,7 @@ s32 func_8013E004(Arg8013E004 *arg0) {
             EventCam_Start_8004D3BC(2);
             arg0->unk6 = 0;
             D_800EC410.unk8100 = 7;
-            arg0->sound = func_800879B8(0, 0xB1);
+            arg0->sound = Sound_PlayLooped_800879B8(0, 0xB1);
         }
         break;
     case 1:

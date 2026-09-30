@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s32 func_80043420(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
 typedef struct {
     s16 unk0;
@@ -9,5 +9,5 @@ typedef struct {
 } Unk8013F618;
 
 s32 func_8013F618(Unk8013F618 *arg0) {
-    return func_80043420(arg0->unk0, arg0->unk2, arg0->unk4) < arg0->unk2;
+    return Ground_GetHeight_80043420(arg0->unk0, arg0->unk2, arg0->unk4) < arg0->unk2;
 }

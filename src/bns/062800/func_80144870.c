@@ -4,9 +4,9 @@
 
 extern Game D_800EC410;
 
-extern s32 func_80087C0C(s32, s32, s32, RoomObj *);
+extern s32 Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 
 s32 func_80144870(SpawnEntry *arg0) {
-    func_80087C0C(0xB1, arg0->unk8, 0x1000, &D_800EC410.roomObjs[arg0->roomObj]);
+    Sound_SetSEPosVolume_80087C0C(0xB1, arg0->unk8, 0x1000, &D_800EC410.roomObjs[arg0->roomObj]);
     return 0;
 }

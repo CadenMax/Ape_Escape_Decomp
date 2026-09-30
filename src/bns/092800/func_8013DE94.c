@@ -6,7 +6,7 @@ extern unsigned short D_800AE9D0;
 extern unsigned char D_800F5281;
 extern Game D_800EC410;
 
-extern void func_80083B78(int, int, int, int);
+extern void Items_Drop_80083B78(int, int, int, int);
 
 void func_8013DE94(int arg0) {
     int var_a2;
@@ -23,5 +23,5 @@ void func_8013DE94(int arg0) {
             }
         }
     }
-    func_80083B78(var_a2, arg0, 3, 0);
+    Items_Drop_80083B78(var_a2, arg0, 3, 0);
 }

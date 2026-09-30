@@ -9,7 +9,7 @@ extern void func_8005838C(Zako *, SVECTOR *, s32, s32);
 extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80070310(SVECTOR *, u8 *);
+extern void Effect_SpawnChunks_80070310(SVECTOR *, u8 *);
 extern void Effect_Spawn_80069918(int, SVECTOR *);
 extern void func_800702E4(SVECTOR *, u8 *, int, int, s16 *);
 
@@ -37,8 +37,8 @@ void func_8013D5BC(Zako *e) {
         Effect_Spawn_80069918(6, &p2);
     }
     func_800702E4(&pos, D_800B1DB0, 1, 0, &e->dir.vx);
-    func_80070310(&pos, D_80141164);
-    func_80070310(&pos, D_80141164 + 0xC);
+    Effect_SpawnChunks_80070310(&pos, D_80141164);
+    Effect_SpawnChunks_80070310(&pos, D_80141164 + 0xC);
     e->state = 8;
     e->anim = 8;
     e->animFrame = e->animTable[0x10];

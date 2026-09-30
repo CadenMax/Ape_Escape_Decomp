@@ -2,6 +2,7 @@
 
 extern u32 D_800EC2F0;
 
+// // Player condition 47: contact kind 0xA with low byte 0x3B. Not used by the lists in the player data.
 s32 func_800659E0(void) {
     s32 var_a0;
     u32 var_v0;

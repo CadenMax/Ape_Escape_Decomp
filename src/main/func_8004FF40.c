@@ -14,6 +14,7 @@ typedef struct {
     s32 unk8;
 } Pos;
 
+// room object sub-shapes 0x4E-0x51: true when the point is on one side (z <, x <, z >, x >) of the object's centre line
 s32 func_8004FF40(Trigger *arg0, Pos *arg1) {
     switch (arg0->unk10) {
     case 0x4E:

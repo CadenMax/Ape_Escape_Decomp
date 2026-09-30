@@ -56,14 +56,14 @@ extern u8 D_800E9F00[];
 extern u8 D_800F49D0[];
 
 extern void func_8009A5C8(void *, void *, void *, s32);
-extern s32 func_8007CAA8(s32);
-extern void func_80066CF0(void *, void *, s32);
+extern s32 Gadget_CanUse_8007CAA8(s32);
+extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
 extern s32 func_8009A284(void);
 extern void func_80020A40(void *, s32, s32, s32, s32);
 extern void Model_EmitPrims_800180D8(void *, s32, void *);
 extern void Sound_StopSE_80088144(s32, s16);
-extern s16 func_800879B8(s32, s32);
-extern void func_80087D00(s32, s16, s32);
+extern s16 Sound_PlayLooped_800879B8(s32, s32);
+extern void Sound_SetSEPitch_80087D00(s32, s16, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern s32 func_8009A25C(s32);
 
@@ -82,8 +82,8 @@ void func_80099E50(void) {
         func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.frame << 7);
         return;
     }
-    if (func_8007CAA8(2) != 0 && D_800E53E0.state.s.right != 0 && D_800EC388 > 0) {
-        func_80066CF0(&D_800E53E0.rightWorld, D_800F51E0_gadgets.unk4, 0x155);
+    if (Gadget_CanUse_8007CAA8(2) != 0 && D_800E53E0.state.s.right != 0 && D_800EC388 > 0) {
+        Vec_TurnTowardXZ_80066CF0(&D_800E53E0.rightWorld, D_800F51E0_gadgets.unk4, 0x155);
         n = func_8009A284();
         func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.frame << 7);
         if (n > 0) {
@@ -116,9 +116,9 @@ void func_80099E50(void) {
                 D_800F51E0_gadgets.unk14 = -1;
             }
             if (D_800F51E0_gadgets.unk16 == -1) {
-                D_800F51E0_gadgets.unk16 = func_800879B8(0, 0x26);
+                D_800F51E0_gadgets.unk16 = Sound_PlayLooped_800879B8(0, 0x26);
             } else {
-                func_80087D00(0x26, D_800F51E0_gadgets.unk16, n * 80 + 0x1000);
+                Sound_SetSEPitch_80087D00(0x26, D_800F51E0_gadgets.unk16, n * 80 + 0x1000);
                 Pad_Vibrate_8001418C(1, n * 4 + 0x28, 2);
             }
         } else {
@@ -130,11 +130,11 @@ void func_80099E50(void) {
                 D_800F51E0_gadgets.unk16 = -1;
             }
             if (D_800F51E0_gadgets.unk14 == -1) {
-                D_800F51E0_gadgets.unk14 = func_800879B8(0, 0x25);
+                D_800F51E0_gadgets.unk14 = Sound_PlayLooped_800879B8(0, 0x25);
             }
         }
     } else {
-        func_80066CF0(D_800EC300, D_800F51E0_gadgets.unk4, 0x155);
+        Vec_TurnTowardXZ_80066CF0(D_800EC300, D_800F51E0_gadgets.unk4, 0x155);
         func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, 0);
 
         if (D_800F51E0_gadgets.unk14 != -1) {

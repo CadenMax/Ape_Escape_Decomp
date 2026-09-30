@@ -1,11 +1,12 @@
 #include "ctx.h"
 
-extern void func_800661F8(void);
+extern void PlayerAct_AimRightStick_800661F8(void);
 extern void func_800300D0(void *a, void *b, void *c);
 extern int D_800AE820;
 extern int D_800EC314;
 
+// // Player action 27: PlayerAct_AimRightStick, then rotates unk74 by the matrix D_800AE820.
 void func_800665C8(void) {
-    func_800661F8();
+    PlayerAct_AimRightStick_800661F8();
     func_800300D0(&D_800AE820, &D_800EC314, &D_800EC314);
 }

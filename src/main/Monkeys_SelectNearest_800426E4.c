@@ -15,10 +15,10 @@ extern Monkey D_800E55C0_monkeys[];
 extern VECTOR D_800EC2C4;
 
 extern s32 Vec_Distance_800346A4(VECTOR *, VECTOR *);
-extern void func_80033088(void);
-extern void func_8003A434(s32, s32, s32);
+extern void Monkey_CollisionOff_80033088(void);
+extern void Monkey_Init_8003A434(s32, s32, s32);
 extern void Monkey_NextGoal_8003ADBC(void);
-extern void func_80040810(void);
+extern void Monkey_ClearGoalField_80040810(void);
 
 // Measures each uncaught monkey's distance to Spike (+0x210, via
 // Vec_Distance_800346A4(&monkey->pos, &player pos)) and keeps the nearest ones (up to
@@ -55,7 +55,7 @@ void Monkeys_SelectNearest_800426E4(void) {
         D_800B4DC8_curMonkey->playerDist = Vec_Distance_800346A4((VECTOR *)&mk->posX, &D_800EC2C4);
         if (D_800B4DC8_curMonkey->state == 4) {
             D_800B4DC8_curMonkey->state = 1;
-            func_80033088();
+            Monkey_CollisionOff_80033088();
         }
     }
     for (i = 0; i < 4; i++) {
@@ -91,7 +91,7 @@ void Monkeys_SelectNearest_800426E4(void) {
         D_800B4DC8_curMonkey = D_800E55B0_nearMonkeys[i];
         if (D_800B4DC8_curMonkey != 0) {
             k = D_800B4DC8_curMonkey->state;
-            func_8003A434(D_800B4DC8_curMonkey->id, 4, i);
+            Monkey_Init_8003A434(D_800B4DC8_curMonkey->id, 4, i);
             if (k == 0) {
                 Monkey_NextGoal_8003ADBC();
             }
@@ -106,7 +106,7 @@ void Monkeys_SelectNearest_800426E4(void) {
             if (e6 == -1) {
                 Monkey_NextGoal_8003ADBC();
             } else {
-                func_80040810();
+                Monkey_ClearGoalField_80040810();
                 D_800B4DC8_curMonkey->goalNode = e6;
                 D_800B4DC8_curMonkey->routeStep = d8;
             }

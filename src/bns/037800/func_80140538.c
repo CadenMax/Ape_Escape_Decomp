@@ -5,8 +5,8 @@ typedef struct Unk80140538 {
     s8 unk7C;
 } Unk80140538;
 
-extern void func_800881F8(s32);
+extern void Sound_FreeLoopSlot_800881F8(s32);
 
 void func_80140538(Unk80140538 *arg0) {
-    func_800881F8(arg0->unk7C);
+    Sound_FreeLoopSlot_800881F8(arg0->unk7C);
 }

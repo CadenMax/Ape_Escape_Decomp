@@ -58,7 +58,7 @@ extern char D_800A5CF8[];
 extern u8 D_800B1F00[];
 extern u8 D_800B1C58[];
 
-extern void func_80069980(void);
+extern void Effects_Draw_80069980(void);
 extern void func_800A3800();
 extern void func_800A3820(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32, void *);
@@ -101,7 +101,7 @@ void Effects_Update_80069C4C(void) {
     D_800B4E48.vx = D_800EC2A0_player.posX;
     D_800B4E48.vy = D_800EC2A0_player.posY - 0x80;
     D_800B4E48.vz = D_800EC2A0_player.posZ;
-    func_80069980();
+    Effects_Draw_80069980();
     p = D_800B99C0_effects;
     for (i = 99; i >= 0; i--, p++) {
         if (p->active == 0) {

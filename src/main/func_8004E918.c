@@ -16,8 +16,9 @@ typedef struct {
 
 extern Game D_800EC410;
 extern Struct10 D_800A4ED0;
-extern s32 func_80077518(s32, VECTOR *, SVECTOR *, void *);
+extern s32 Collision_DiagonalDistance_80077518(s32, VECTOR *, SVECTOR *, void *);
 
+// D_800AF260 shapes 0x37-0x3A: inside the box, func_80077518(shape | D_800A4ED0[shape - 0x37]) within +-0x40 -> height box[1]; only while Game.unk829E == 1
 s32 func_8004E918(s16 arg0, Struct6 *arg1, VECTOR *arg2, s32 *arg3) {
     s32 sp10[4];
     u8 sp20[16];
@@ -56,7 +57,7 @@ s32 func_8004E918(s16 arg0, Struct6 *arg1, VECTOR *arg2, s32 *arg3) {
             sp30.vz = 0;
             sp30.vy = 0;
             sp30.vx = 0;
-            r = func_80077518(a | *q, arg2, &sp30, sp20);
+            r = Collision_DiagonalDistance_80077518(a | *q, arg2, &sp30, sp20);
         }
         if (r < 0) {
             r = -r;

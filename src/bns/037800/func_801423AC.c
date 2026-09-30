@@ -14,8 +14,8 @@ extern Game D_800EC410;
 extern SVECTOR D_800F4BF0[3];
 extern s32 D_800E7DC0;
 
-extern s32 func_80043420(s32, s32, s32);
-extern s32 func_80079858(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
+extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void func_80014824(SVECTOR *, s32);
 extern s32 func_8002FB70(s32);
 extern void func_80015524(StageObj *, s32);
@@ -30,8 +30,8 @@ void func_801423AC(void) {
     s32 lim;
 
     p = D_800B4E84;
-    ground = func_80043420(p->posX, p->posY, p->posZ);
-    if (((func_80079858(p->posX, p->posY, p->posZ) & 0xFFFF) >> 12) == 1) {
+    ground = Ground_GetHeight_80043420(p->posX, p->posY, p->posZ);
+    if (((Room_AreaAt_80079858(p->posX, p->posY, p->posZ) & 0xFFFF) >> 12) == 1) {
         y = p->posY;
         lim = (s16)((SpadCam *)0x1F8003D4)->unk0A - ((SpadCam *)0x1F8003D4)->unk10;
         p->posY = ((y - lim) < 0x21) ? (lim + 0x20) : (y - 0xC);

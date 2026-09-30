@@ -10,13 +10,13 @@ typedef struct Unk80140AA0 {
     s16 unkC;
 } Unk80140AA0;
 
-extern void func_8008FD10(s16 arg0, Unk80140AA0 *arg1);
+extern void Gimmick_Trigger_8008FD10(s16 arg0, Unk80140AA0 *arg1);
 
 s32 func_80140AA0(Unk80140AA0 *arg0) {
     if (arg0->unkA == 0) {
         arg0->unk2 = 0;
     } else {
-        func_8008FD10(arg0->unkC, arg0);
+        Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
         arg0->unk2 = 1;
     }
     return 0;

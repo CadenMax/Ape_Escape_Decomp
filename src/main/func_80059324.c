@@ -50,17 +50,17 @@ extern Elem D_800B8DF0[];
 extern Player D_800EC2A0_player;
 extern Tbl D_800AF8E0[];
 
-extern s32 func_80043420(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_80014824(SVECTOR *, MATRIX *);
 extern void func_800300D0(MATRIX *, Tbl *, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void *func_800A3820(void *, s32, s32);
-extern Fx *func_80084B98(void);
-extern void func_80084C88(Fx *, s32);
-extern void func_80084C18(Fx *, s16 *, SVECTOR *, s32);
-extern void func_80084C44(Fx *, s32);
-extern void func_80084D48(Fx *, s32, s32, s32);
+extern Fx *Projectile_Alloc_80084B98(void);
+extern void Projectile_SetLife_80084C88(Fx *, s32);
+extern void Projectile_Set_80084C18(Fx *, s16 *, SVECTOR *, s32);
+extern void Projectile_SetTrail_80084C44(Fx *, s32);
+extern void Projectile_SetHitEffect_80084D48(Fx *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, s16 *);
 
 s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
@@ -91,7 +91,7 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             return 1;
         }
     }
-    floor = func_80043420(pos->vx, pos->vy, pos->vz);
+    floor = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
     i = 15;
     e = D_800B8DF0;
     for (; i >= 0; i--, e++) {
@@ -186,13 +186,13 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             t.vx = ((SVECTOR *)arg3)->vx;
             t.vy = ((SVECTOR *)arg3)->vy;
             t.vz = ((SVECTOR *)arg3)->vz;
-            if ((e->unk8 = func_80084B98()) == 0) {
+            if ((e->unk8 = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
-            func_80084C88(e->unk8, 0x38);
-            func_80084C18(e->unk8, &e->x, &t, 0);
-            func_80084C44(e->unk8, 1);
-            func_80084D48(e->unk8, 0x10A, 0x6B, 0x59);
+            Projectile_SetLife_80084C88(e->unk8, 0x38);
+            Projectile_Set_80084C18(e->unk8, &e->x, &t, 0);
+            Projectile_SetTrail_80084C44(e->unk8, 1);
+            Projectile_SetHitEffect_80084D48(e->unk8, 0x10A, 0x6B, 0x59);
             e->unk8->unk8 = e->unk4;
             Effect_Spawn_80069918(0x10B, &e->x);
             break;
@@ -221,10 +221,10 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             e->unk24 = t.vx;
             e->unk26 = t.vy;
             e->unk28 = t.vz;
-            if ((e->unk8 = func_80084B98()) == 0) {
+            if ((e->unk8 = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
-            func_80084C18(e->unk8, &e->x, &t, k);
+            Projectile_Set_80084C18(e->unk8, &e->x, &t, k);
             e->unk8->unk8 = e->unk4;
             e->unk8->unk22 = 8;
             e->unk8->unk2A = 0xC01;
@@ -233,12 +233,12 @@ s32 func_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
             u.vx = ((SVECTOR *)arg3)->vx;
             u.vy = ((SVECTOR *)arg3)->vy;
             u.vz = ((SVECTOR *)arg3)->vz;
-            if ((e->unk8 = func_80084B98()) == 0) {
+            if ((e->unk8 = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
-            func_80084C18(e->unk8, &e->x, &u, 0);
-            func_80084C44(e->unk8, 2);
-            func_80084D48(e->unk8, 0x112, 0x5A, 0xFF);
+            Projectile_Set_80084C18(e->unk8, &e->x, &u, 0);
+            Projectile_SetTrail_80084C44(e->unk8, 2);
+            Projectile_SetHitEffect_80084D48(e->unk8, 0x112, 0x5A, 0xFF);
             e->unk8->unk8 = e->unk4;
             Effect_Spawn_80069918(0x118, &e->x);
             break;

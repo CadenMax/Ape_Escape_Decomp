@@ -6,8 +6,8 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-extern s32 func_80043420(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
 s32 func_8013E2A4(Vec3s *pos) {
-    return func_80043420(pos->x, pos->y, pos->z) < pos->y;
+    return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }

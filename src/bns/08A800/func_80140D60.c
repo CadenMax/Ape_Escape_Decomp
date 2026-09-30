@@ -80,7 +80,7 @@ extern u8 D_801438F8[];
 extern u8 D_80143718[];
 
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern Hit *func_800721D0(s32);
+extern Hit *Collision_GetShape_800721D0(s32);
 extern void func_8006B450(s16, s16, s16);
 extern void func_8013D554(SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
@@ -93,14 +93,14 @@ extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8013DC38(s32);
 extern void func_8014097C(Obj *);
 extern void func_8013F190(void);
-extern void func_8007B3D4(s32);
-extern void func_8004B530(void);
+extern void Player_SetMode_8007B3D4(s32);
+extern void Camera_EndSlingshotAim_8004B530(void);
 extern void func_801407FC(Obj *, s32, s32, s32);
 extern s32 func_80140794(Obj *, s32);
 extern void func_8013E464(u32);
 extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void func_8013DBA8(s32);
-extern void func_80072078(void *);
+extern void Collision_Remove_80072078(void *);
 extern void func_8013DBD0(s32);
 extern void func_8013DAB4(void);
 extern void func_8013DADC(void);
@@ -186,7 +186,7 @@ void func_80140D60(void) {
     sc[2].vy = o->unk88.vy - o->y;
     func_80030200((SVECTOR *)0x1F800010, (SVECTOR *)0x1F800010);
     if (o->unkAF != 0 && (o->unk50 >> 28) == 0xB && o->state < 0x14 && o->unkAE == 0) {
-        h = func_800721D0(*(u16 *)&o->unk50 & 0xFFF);
+        h = Collision_GetShape_800721D0(*(u16 *)&o->unk50 & 0xFFF);
         v18.vx = o->x + o->unk60.vx / 4;
         v18.vy = 0;
         v18.vz = o->z + o->unk60.vz / 4;
@@ -260,12 +260,12 @@ void func_80140D60(void) {
                 o->unk88.vz = 0x400;
                 o->unk90 = o->unk88;
                 func_8013F190();
-                func_8007B3D4(0xE);
+                Player_SetMode_8007B3D4(0xE);
             }
         }
         break;
     case 21:
-        func_8004B530();
+        Camera_EndSlingshotAim_8004B530();
         func_801407FC(o, 0x18, 0x18, 0x18);
         { s32 k = ((RND() >> 8) & 7) + 0x1000; o->unkA0 = (o->unkA0 + k - 3) % 0x1000; }
         { s32 k = ((RND() >> 8) & 7) + 0x1000; o->unkA4 = (o->unkA4 + k - 3) % 0x1000; }
@@ -287,7 +287,7 @@ void func_80140D60(void) {
         }
         break;
     case 22:
-        func_8004B530();
+        Camera_EndSlingshotAim_8004B530();
         { s32 k = o->unkC0 + 0x1000; o->unkA0 = (o->unkA0 + k) % 0x1000; }
         { s32 k = o->unkC0 + 0x1000; o->unkA4 = (o->unkA4 + k) % 0x1000; }
         o->y += o->unkB6;
@@ -313,7 +313,7 @@ void func_80140D60(void) {
         }
         break;
     case 23:
-        func_8004B530();
+        Camera_EndSlingshotAim_8004B530();
         if (--o->unkB2 == 0) {
             o->unkAD = 1;
             break;
@@ -352,7 +352,7 @@ void func_80140D60(void) {
             } }
             func_8013DBA8(0xBC);
             Sound_PlaySE_800878D0(0x79);
-            func_80072078(&o->x);
+            Collision_Remove_80072078(&o->x);
         }
         if (o->unkB2 == 0x8C) {
             func_8013DBD0(0xBC);

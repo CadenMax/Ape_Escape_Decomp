@@ -6,14 +6,14 @@ typedef struct Obj721D0 {
     s16 unk24;
 } Obj721D0;
 
-extern Obj721D0 *func_800721D0(int);
+extern Obj721D0 *Collision_GetShape_800721D0(int);
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void func_8013F418(Zako *);
 extern void Zako_Defeat_80051F3C(Zako *);
 
 void func_8013F818(Zako *arg0) {
     if ((arg0->contact >> 28) == 0xB) {
-        if ((func_800721D0((u16)arg0->contact & 0xFFF)->unk24 & 0xFF00) != 0xD00) {
+        if ((Collision_GetShape_800721D0((u16)arg0->contact & 0xFFF)->unk24 & 0xFF00) != 0xD00) {
             Obj_PlaySE_80055424(arg0, 0x15);
             func_8013F418(arg0);
             Zako_Defeat_80051F3C(arg0);

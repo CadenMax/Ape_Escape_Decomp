@@ -63,12 +63,12 @@ extern void func_80028870(void *, s32, s32, s32);
 extern void func_8002FB10(s32);
 extern void func_80015D78(s32, s32, s32, s32);
 extern void func_800286EC(s32);
-extern void func_8008C0FC(void);
+extern void Mem_Init_8008C0FC(void);
 extern s32 Room_Kind_80010CA4(u16);
 extern void Load_StartList_80011194(void *);
 extern void func_80013254(s32);
 extern void func_8005DF78(void);
-extern void func_8008C470(void);
+extern void DebugText_Reset_8008C470(void);
 extern s32 func_80137198(void);
 extern void func_8002E540(s32);
 extern void Briefing_DrawBlackBackground_80139748(void);
@@ -93,7 +93,7 @@ s32 func_80136A1C(void) {
     D_800EC060.unk28 = 0x1000;
     D_800EC060.unk2C = 0x1000;
     func_800286EC(0);
-    func_8008C0FC();
+    Mem_Init_8008C0FC();
     D_8013B9D8_textCursor.unk20 = D_8013B2B0;
     D_8013B9D8_textCursor.unk48 = 0;
     n = 0;
@@ -142,7 +142,7 @@ s32 func_80136A1C(void) {
     while (1) {
         func_80013254(0);
         func_8005DF78();
-        func_8008C470();
+        DebugText_Reset_8008C470();
         if (func_80137198() < 0) {
             break;
         }

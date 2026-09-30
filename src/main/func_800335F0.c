@@ -7,6 +7,7 @@ typedef struct {
 
 extern s32 func_8005B7DC(s32, Unk800335F0 *);
 
+// // Spawn-entry state gate for edge flags 0x40/0x80: looks up entry arg0 (func_8005B7DC) and returns 1 when its {type, value} pair is in the "open" set (type 1: 0/5, 0x65: 0/1/5, 6: 3, 9/0x11/0x18: >0, 0x31: 0, others: 2).
 s32 func_800335F0(s32 arg0) {
     Unk800335F0 sp10;
 

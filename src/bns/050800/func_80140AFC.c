@@ -25,7 +25,7 @@ extern s32 D_800E7DC0;
 extern Pad D_800E53E0;
 
 extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s32 *);
-extern s32 func_80079858(s32, s32, s32);
+extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void func_80014824(SVECTOR *, s32);
 extern void func_80014D90(Player *);
 extern s32 func_8002FB70(s32);
@@ -38,7 +38,7 @@ extern void Model_Draw_80017CF4(void *, s32 *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800669FC(s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8007B3D4(s32);
+extern void Player_SetMode_8007B3D4(s32);
 extern void func_8004B85C(void);
 extern void func_8006C018(void);
 
@@ -60,7 +60,7 @@ void func_80140AFC(void) {
     pad = &D_800E5480;
     a->extra.oar.sticks = *pad;
     D_800EC2A0_player.unk13A = D_800EC2A0_player.unk138;
-    D_800EC2A0_player.unk138 = func_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
+    D_800EC2A0_player.unk138 = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     D_800EC2A0_player.unk128 = 0;
     D_800EC2A0_player.unk120 = 0;
     D_800EC2A0_player.stateFlags = 1;
@@ -264,7 +264,7 @@ void func_80140AFC(void) {
     Model_ProjectVerts_80016A80(&D_800EC2A0_player);
     Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800EC2A0_player);
     if (D_800E53E0.held & D_800E53E0.changed & 0xA) {
-        func_8007B3D4(0);
+        Player_SetMode_8007B3D4(0);
         func_8004B85C();
     }
     func_8006C018();

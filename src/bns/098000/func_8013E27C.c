@@ -11,14 +11,14 @@ typedef struct Struct8013E27C {
     s8 unk7A;
 } Struct8013E27C;
 
-extern void func_80072078(void *);
-extern void func_8007CE24(void *);
+extern void Collision_Remove_80072078(void *);
+extern void Target_Remove_8007CE24(void *);
 
 void func_8013E27C(Struct8013E27C *arg0) {
     arg0->unk73 = 0;
     if (arg0->unk7A != 0) {
-        func_80072078(arg0->unk24);
-        func_8007CE24(arg0->unk1C);
+        Collision_Remove_80072078(arg0->unk24);
+        Target_Remove_8007CE24(arg0->unk1C);
         arg0->unk7A = 0;
         arg0->unk50 = 0;
     }

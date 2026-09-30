@@ -17,7 +17,7 @@ typedef struct Unk80090E74 {
 
 extern s32 Lamp_RoomCaughtCheck_80097534(s32 *);
 extern s32 func_800975E4(void);
-extern void func_8008FD10(s16, Unk80090E74 *);
+extern void Gimmick_Trigger_8008FD10(s16, Unk80090E74 *);
 
 s32 func_80090E74(Unk80090E74 *arg0) {
     s32 sp10;
@@ -47,7 +47,7 @@ s32 func_80090E74(Unk80090E74 *arg0) {
         }
     }
 call:
-    func_8008FD10(arg0->unkC, arg0);
+    Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
     arg0->unk6 = 1;
 done:
     arg0->unk16 = sp10;

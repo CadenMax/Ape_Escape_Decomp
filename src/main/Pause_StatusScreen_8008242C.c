@@ -25,23 +25,23 @@ extern u8 D_800B27BC[];
 extern u8 D_800F4518[];
 
 extern s32 Save_LevelStatus_80096660(s32);
-extern void func_800829C0(s32, s32);
+extern void Pause_DrawSpinModel_800829C0(s32, s32);
 extern s32 Save_RaceFlags_80096590(s32);
 extern s32 Save_LevelCoins_80098090(s32);
-extern void func_8008231C(u8 *, s32, s32, s32);
-extern void func_80081FAC(s32, s32, s32, s32);
-extern s32 func_800822C4(u8 *);
+extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
+extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
+extern s32 Font_StringWidth_800822C4(u8 *);
 extern void Text_SetPos_8008DE90(s32, s32);
 extern void Text_Print_8008DEA8(u8 *);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern s32 TimeAttack_RankTimes_80097F40(s32);
-extern void func_8005F6BC(s32, s32, s32, s32);
+extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
 
 #define DIG(d) (((d) < 6) ? (d) + 0x6A : (d) + 0x74)
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 // Draws the pause STATUS page (stage number and name, best time, monkeys).
-// Pause_Run uses func_80082ACC instead when D_800EC410+0x812A == 0xD.
+// Pause_Run uses Pause_HubStatusScreen_80082ACC instead when D_800EC410+0x812A == 0xD.
 void Pause_StatusScreen_8008242C(void) {
     Game *g;
     Game *g2;
@@ -98,7 +98,7 @@ void Pause_StatusScreen_8008242C(void) {
     addp(ot, sp);
     sp = (Sprt *)((u8 *)sp + 8);
     D_800EC410.prim = (u8 *)sp;
-    func_800829C0(0x114, 0xB4);
+    Pause_DrawSpinModel_800829C0(0x114, 0xB4);
     buf = (u8 *)0x1F800000;
     switch (D_800EC410.level) {
     case 7:
@@ -124,34 +124,34 @@ void Pause_StatusScreen_8008242C(void) {
     d = b - d * 10;
     buf[4] = DIG(d);
     buf[5] = 0;
-    func_8008231C(buf, 0xF1, 0xAC, 1);
-    func_80081FAC(0x1E, 0x1E, 0x140, 0xB0);
-    func_8008231C(D_800B2774 + 2, 0x4A, 0xB4, 2);
-    func_8008231C(D_800B2780, 0x36, 0x40, 2);
-    func_8008231C(D_800B2788, 0x112 - (func_800822C4(D_800B2788) >> 1), 0x40, 2);
+    Font_DrawString_8008231C(buf, 0xF1, 0xAC, 1);
+    Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x140, 0xB0);
+    Font_DrawString_8008231C(D_800B2774 + 2, 0x4A, 0xB4, 2);
+    Font_DrawString_8008231C(D_800B2780, 0x36, 0x40, 2);
+    Font_DrawString_8008231C(D_800B2788, 0x112 - (Font_StringWidth_800822C4(D_800B2788) >> 1), 0x40, 2);
     b2 = (u8 *)0x1F800000;
     b2[0] = D_800B2718[(g = &D_800EC410)->selEra + 1];
     b2[1] = 0x8B;
     b2[2] = D_800B2718[g->selLevel + 1];
     b2[3] = 0;
-    func_8008231C(b2, 0x7C, 0x40, 2);
+    Font_DrawString_8008231C(b2, 0x7C, 0x40, 2);
     b2[0] = 0xA;
     b2[1] = 9;
     b2[2] = 0;
     Text_SetPos_8008DE90(0x36, 0xB4);
     Text_Print_8008DEA8((u8 *)0x1F800000);
     if (g->unk8150 != -1) {
-        func_8008231C(D_800B279C, 0x112 - (func_800822C4(D_800B279C) >> 1), 0x72, 2);
+        Font_DrawString_8008231C(D_800B279C, 0x112 - (Font_StringWidth_800822C4(D_800B279C) >> 1), 0x72, 2);
         Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->unk8150);
-        func_8005F6BC(0xDE, 0x84, g->unk8150, TimeAttack_RankTimes_80097F40(g->level));
+        Hud_DrawRankIcon_8005F6BC(0xDE, 0x84, g->unk8150, TimeAttack_RankTimes_80097F40(g->level));
     } else if (g->unk8154 != -1) {
-        func_8008231C(D_800B27BC, 0x112 - (func_800822C4(D_800B27BC) >> 1), 0x72, 2);
+        Font_DrawString_8008231C(D_800B27BC, 0x112 - (Font_StringWidth_800822C4(D_800B27BC) >> 1), 0x72, 2);
         Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->unk8154);
     }
-    func_8008231C(D_800F4518, 0x36, 0x52, 1);
+    Font_DrawString_8008231C(D_800F4518, 0x36, 0x52, 1);
     g2 = &D_800EC410;
     Hud_DrawTime_8005F9A8(0xF6, 0x5A, g2->bestTime);
     if (g2->level != 7 && g2->level != 0xE) {
-        func_8005F6BC(0xDE, 0x52, g2->bestTime, TimeAttack_RankTimes_80097F40(g2->level));
+        Hud_DrawRankIcon_8005F6BC(0xDE, 0x52, g2->bestTime, TimeAttack_RankTimes_80097F40(g2->level));
     }
 }

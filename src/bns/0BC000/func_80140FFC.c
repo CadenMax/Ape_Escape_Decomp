@@ -75,19 +75,19 @@ extern void func_8001F624(s32 *, s32, s32, s32);
 extern void func_80140F68(Obj *, SVECTOR *);
 extern void func_80140F08(Obj *, SVECTOR *);
 extern void func_8006E614(SVECTOR *, s32, s32, s32);
-extern void func_80070BD0(SVECTOR *, s32, s32, s32);
+extern void Effect_SpawnZigzag_80070BD0(SVECTOR *, s32, s32, s32);
 extern s32 func_80140020(void);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_800721D0(s32);
-extern void func_80072214(s32);
+extern void Collision_GetShape_800721D0(s32);
+extern void Collision_GetType_80072214(s32);
 extern void func_8013D364(SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
 extern void func_8006B450(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80072078(s32 *);
+extern void Collision_Remove_80072078(s32 *);
 extern void Collision_Set_80071EA4(s32, s32 *, Obj *);
 extern void func_8013D89C(void);
 extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
@@ -244,7 +244,7 @@ void func_80140FFC(void) {
                 func_8006E614(&D_80142318, w + c, 5, ((b + 0x30) << 16) | ((a + 0x30) << 8) | 0x30);
             }
             if (!(o->unk8C & 2)) {
-                func_80070BD0(&D_80142318, 0, 0, (w >> 1) + k * 4);
+                Effect_SpawnZigzag_80070BD0(&D_80142318, 0, 0, (w >> 1) + k * 4);
             }
             Effect_SpawnFrom_8006974C(0xCE, &D_80142318, D_80141F88, 0);
             o->unk44 = w;
@@ -292,8 +292,8 @@ void func_80140FFC(void) {
         o->unk90--;
     }
     if ((o->unk50 >> 28) == 0xB && o->unk90 == 0) {
-        func_800721D0(*(u16 *)&o->unk50 & 0xFFF);
-        func_80072214(*(u16 *)&o->unk50 & 0xFFF);
+        Collision_GetShape_800721D0(*(u16 *)&o->unk50 & 0xFFF);
+        Collision_GetType_80072214(*(u16 *)&o->unk50 & 0xFFF);
         if (o->unk92 == 0) {
             func_8013D364(&D_80142318);
             Camera_Shake_80048A20(0);
@@ -309,7 +309,7 @@ void func_80140FFC(void) {
             Sound_PlaySE_800878D0(0x6C);
             if (--o->unk7E == 0) {
                 o->unk7C = 0;
-                func_80072078(&o->unk24);
+                Collision_Remove_80072078(&o->unk24);
                 func_8013F3A4(o, 5);
                 func_8013F398(0x1A);
                 Collision_Set_80071EA4(3, &o->unk24, o);

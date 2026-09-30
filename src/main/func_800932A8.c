@@ -55,7 +55,7 @@ extern Player D_800EC2A0_player;
 extern void func_8002FCE0(Vec8 *, void *);
 extern void func_80030200(Vec8 *, Vec8 *);
 extern u32 func_800934D8(Vec2s *, Vec2s *, s16, Vec3l *);
-extern Unk8005815CSub *func_80072280(void);
+extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
 s32 func_800932A8(Struct932A8 *arg0) {
@@ -103,7 +103,7 @@ s32 func_800932A8(Struct932A8 *arg0) {
         sp10.unk2 = D_800EC2A0_player.posY - D_800B4E24[arg0->unkC].posY;
         sp10.unk4 = D_800EC2A0_player.posZ - sp18.z;
         func_80030200(&sp10, &sp10);
-        p = func_80072280();
+        p = Collision_AllocShape_80072280();
         if (p != 0) {
             p->unk18 = sp10;
             p->unk0 = sp18.x;

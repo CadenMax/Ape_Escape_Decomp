@@ -14,7 +14,7 @@ extern Game D_800EC410;
 extern s16 D_800EC2F8;
 
 extern s32 Save_ProgressByte_8009648C(s32);
-extern void func_8007B3D4(s32);
+extern void Player_SetMode_8007B3D4(s32);
 
 s32 func_80142FB8(Actor *arg0) {
     s16 idx;
@@ -33,7 +33,7 @@ s32 func_80142FB8(Actor *arg0) {
             arg0->unk2 = 1;
             arg0->unk6 = 0;
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            func_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(0xB);
             D_800EC410.unk8100 = 0;
         }
         return 0;

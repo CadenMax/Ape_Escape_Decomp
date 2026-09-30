@@ -24,7 +24,7 @@ typedef struct Holder {
 } Holder;
 
 extern Player D_800EC2A0_player;
-extern Obj *func_80072280(void);
+extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
 void func_8013D77C(Holder *h, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
@@ -37,7 +37,7 @@ void func_8013D77C(Holder *h, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
         h->obj = 0;
         return;
     }
-    h->obj = func_80072280();
+    h->obj = Collision_AllocShape_80072280();
     if (h->obj != 0) {
         h->obj->x = h->x;
         h->obj->y = h->y;

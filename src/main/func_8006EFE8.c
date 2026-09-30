@@ -46,6 +46,7 @@ extern Ring D_800F4F50[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
+// // Draws the D_800F4F50 rings. Called by func_8006B860.
 void func_8006EFE8(void) {
     Scr *scr;
     Ring *e;

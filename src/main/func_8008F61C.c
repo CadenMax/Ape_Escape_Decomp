@@ -25,10 +25,11 @@ extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 func_8005BBB8(s32);
-extern s32 func_800879B8(s16, s16);
+extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
-extern void func_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
 
+// // Gimmick update: lowers the box and model below baseY by the sum of two linked entries' count, with a looping SE 0x7F while that sum is > 0 and the surface SE when it returns to 0; hides the model past sizeY.
 s32 func_8008F61C(Arg8F61C *arg0) {
     RoomObj *ent;
     SpawnEntry *item;
@@ -77,9 +78,9 @@ s32 func_8008F61C(Arg8F61C *arg0) {
 
     if (sum > 0) {
         if (arg0->unk12 < 0) {
-            arg0->unk12 = func_800879B8(1, 0x7F);
+            arg0->unk12 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            func_80087C0C(0x7F, arg0->unk12, 0x1800, (Vec16_3_8F61C *)&ent->baseX);
+            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->unk12, 0x1800, (Vec16_3_8F61C *)&ent->baseX);
         }
     } else {
         if (arg0->unk12 >= 0) {

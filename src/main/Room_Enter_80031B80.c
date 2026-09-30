@@ -61,8 +61,8 @@ extern Word4 D_800AE9F4[];
 extern Grid D_800EC060;
 extern Word8 D_800A48D0;
 
-extern void func_8008C0FC(void);
-extern void func_8008C138(s32);
+extern void Mem_Init_8008C0FC(void);
+extern void Mem_SetBumpPtr_8008C138(s32);
 extern s32 Room_Kind_80010CA4(s32);
 extern s32 Room_Level_80010CC0(s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -77,39 +77,39 @@ extern void func_800716F4(void *);
 extern void func_8009B8C4(void *);
 extern void func_8009B8D0(void *);
 extern s32 func_80086FD8(s32, s32);
-extern void func_80087460(void);
-extern void func_80087534(void);
+extern void Sound_OpenBGM_80087460(void);
+extern void Sound_StartBGM_80087534(void);
 extern void func_80032418(void);
 extern void func_80015D78(s32, s32, s32, s32);
-extern void func_80086618(void);
+extern void Sound_StartRoomLoops_80086618(void);
 extern void Room_SetupModels_8003246C(void);
 extern s32 func_80043918(void);
-extern void func_8007D150(void);
+extern void DebugMenu_Reset_8007D150(void);
 extern void func_8005CB3C(void);
 extern void func_8005CC78(void);
 extern void func_8005CCFC(void);
-extern void func_8008DFC0(void);
-extern void func_80071D9C(void);
-extern void func_80032BDC(void);
-extern void func_8007CDC0(void);
+extern void MsgWin_Reset_8008DFC0(void);
+extern void Collision_Init_80071D9C(void);
+extern void Player_PlaceAtEntrance_80032BDC(void);
+extern void Target_Clear_8007CDC0(void);
 extern void Zako_InitRoom_800505E8(void);
 extern void Monkeys_InitRoom_800395AC(void);
-extern void func_8007BD14(void);
-extern void func_80084B30(void);
+extern void Capture_InitModel_8007BD14(void);
+extern void Projectiles_Init_80084B30(void);
 extern void func_80059300(void);
-extern void func_80069560(void);
-extern void func_80088750(void);
+extern void Effects_Init_80069560(void);
+extern void RoomObjs_Init_80088750(void);
 extern void func_8005B558(void);
 extern void func_8005ABB0(void);
 extern void Items_SpawnRoom_80083540(void);
-extern void func_8007B1CC(void);
+extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
 extern void func_8005E81C(Word8 *, s32, u32);
 extern void func_8009954C(void);
 
 // Sets up room `level` (a room id) at entrance `arg1`: records its kind
 // (D_800EC410+0x812A) and level number (+0x812C), walks the room file's sections,
 // restarts music when needed and runs the room initialisers (Monkeys_InitRoom,
-// pickups via func_80084B30 / Items_SpawnRoom, ...). Game_Transition calls it for
+// pickups via Projectiles_Init_80084B30 / Items_SpawnRoom, ...). Game_Transition calls it for
 // reason 1 (enter a room) and 2.
 s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     Word8 buf;
@@ -154,10 +154,10 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     } else {
         D_800EC410.unk8100 = 0;
     }
-    func_8008C0FC();
+    Mem_Init_8008C0FC();
     tbl = (s32 *)0x801544C4;
     tbl2 = (s32 *)0x80154504;
-    func_8008C138(D_800E39A4);
+    Mem_SetBumpPtr_8008C138(D_800E39A4);
     old = D_800EC410.room;
     p = (LvlHdr *)(D_800EC410.levelHeader = (void *)(tbl[3] + 0x80154000));
     D_800EC410.stageKind = Room_Kind_80010CA4(level);
@@ -235,10 +235,10 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
         if (D_800EC410.exitReason.b == 2) {
             if (level == 0x4B || level == 4 || level == 3 || level == 0x21 || level == 0x22 || level == 0x1E ||
                 level == 0x20 || level == 6 || level == 8 || level == 9 || level == 0xA) {
-                func_80087460();
-                func_80087534();
+                Sound_OpenBGM_80087460();
+                Sound_StartBGM_80087534();
             } else if (level == 0x48) {
-                func_80087460();
+                Sound_OpenBGM_80087460();
             }
         }
     }
@@ -291,28 +291,28 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     D_800EC060.unk2C = D_800EC060.unk28 * 4 + 0x400;
     func_80032418();
     func_80015D78(0, 0, 0, 0);
-    func_80086618();
+    Sound_StartRoomLoops_80086618();
     Room_SetupModels_8003246C();
     D_800EC060.unk18 = func_80043918();
-    func_8007D150();
+    DebugMenu_Reset_8007D150();
     func_8005CB3C();
     func_8005CC78();
     func_8005CCFC();
-    func_8008DFC0();
-    func_80071D9C();
-    func_80032BDC();
-    func_8007CDC0();
+    MsgWin_Reset_8008DFC0();
+    Collision_Init_80071D9C();
+    Player_PlaceAtEntrance_80032BDC();
+    Target_Clear_8007CDC0();
     Zako_InitRoom_800505E8();
     Monkeys_InitRoom_800395AC();
-    func_8007BD14();
-    func_80084B30();
+    Capture_InitModel_8007BD14();
+    Projectiles_Init_80084B30();
     func_80059300();
-    func_80069560();
-    func_80088750();
+    Effects_Init_80069560();
+    RoomObjs_Init_80088750();
     func_8005B558();
     func_8005ABB0();
     Items_SpawnRoom_80083540();
-    func_8007B1CC();
+    Gadget_SetupOnRoomEnter_8007B1CC();
     if (p->unk2A != 0) {
         buf = D_800A48D0;
         d = p->unk24 | (p->unk25 << 8);

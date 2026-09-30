@@ -1,0 +1,28 @@
+#include "ctx.h"
+#include "game.h"
+#include "camera.h"
+
+extern Game D_800EC410;
+extern void Camera_InitFollow_800493F4(void);
+extern void Camera_InitScripted_8004C304(void);
+
+void Camera_InitActor_80047124(CameraActor *arg0, s32 arg1) {
+    arg0->eyeOfsY = -0x172;
+    arg0->atOfsY = -0x6E;
+    arg0->baseDist = 0x460;
+    arg0->eye = D_800EC410.cameraEye;
+    arg0->at = D_800EC410.cameraAt;
+    arg0->dist = 0x460;
+    arg0->unk2C = 0;
+    arg0->unk6C = 0;
+    switch (arg1) {
+    case 1:
+    case 3:
+        Camera_InitFollow_800493F4();
+        break;
+    case 4:
+    case 5:
+        Camera_InitScripted_8004C304();
+        break;
+    }
+}

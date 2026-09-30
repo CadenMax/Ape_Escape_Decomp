@@ -75,10 +75,10 @@ extern s32 D_800DFE90;
 extern s32 D_800DFEB8;
 extern s32 D_800DFEBC;
 
-extern void func_8008658C(Pair *);
+extern void Sound_GetVolume_8008658C(Pair *);
 extern void Sound_SetVolume_800863BC(Pair);
 extern void Gadget_Switch_8007ACC4(s32, s32);
-extern u16 func_80084AD4(void);
+extern u16 Save_CountCoins_80084AD4(void);
 
 s32 func_80095F2C(void) {
     D_800E07EC = (D_800EC410.selEra << 16) | (D_800EC410.selLevel & 0xFFFF);

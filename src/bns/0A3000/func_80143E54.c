@@ -8,7 +8,7 @@ extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Sound_StopSE_80088144(s32, s32);
-extern s32 func_800879B8(s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void func_80094C4C(s32, RoomObj *, s16 *);
 
 s32 func_80143E54(SpawnEntry *arg0) {
@@ -55,7 +55,7 @@ case2:
 
 shared:
     if (arg0->count < 0) {
-        arg0->count = func_800879B8(0, 0xC1);
+        arg0->count = Sound_PlayLooped_800879B8(0, 0xC1);
     }
 
 tail:

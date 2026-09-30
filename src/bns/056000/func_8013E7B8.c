@@ -3,7 +3,7 @@
 #include "zako.h"
 
 extern Player D_800EC2A0_player;
-extern s32 func_80046638(s32, s32, s32);
+extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void func_8013E7B8(Zako *arg0) {
@@ -11,7 +11,7 @@ void func_8013E7B8(Zako *arg0) {
 
     arg0->velY = (s16) (-(arg0->unkA8 + 7) * 11);
     if (arg0->unkA8 != 0) {
-        var_v1 = func_80046638(D_800EC2A0_player.posX - arg0->posX, 0, D_800EC2A0_player.posZ - arg0->posZ) / 22;
+        var_v1 = Vec_Length_80046638(D_800EC2A0_player.posX - arg0->posX, 0, D_800EC2A0_player.posZ - arg0->posZ) / 22;
     } else {
         var_v1 = 0x11;
     }

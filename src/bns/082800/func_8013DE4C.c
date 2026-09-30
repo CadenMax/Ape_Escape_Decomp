@@ -18,7 +18,7 @@ typedef struct Entry {
 
 extern Game D_800EC410;
 
-extern s32 func_8004BD2C(s32, Thing *);
+extern s32 Camera_DisableAllZones_8004BD2C(s32, Thing *);
 
 s32 func_8013DE4C(Thing *arg0) {
     s32 temp;
@@ -31,7 +31,7 @@ s32 func_8013DE4C(Thing *arg0) {
     arg0->unk2 = 0;
     if (!cond) {
         arg0->unk2 = 2;
-        func_8004BD2C(temp, arg0);
+        Camera_DisableAllZones_8004BD2C(temp, arg0);
     }
     return 0;
 }

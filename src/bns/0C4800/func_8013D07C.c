@@ -21,7 +21,7 @@ extern Cursor D_8013FD70;
 extern Target D_8013FD30;
 extern MATRIX D_800E7980_viewMatrix;
 
-extern s16 func_800463C4(s32, s32, s32);
+extern s16 Math_StepToward_800463C4(s32, s32, s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -37,13 +37,13 @@ void func_8013D07C(s32 state) {
         D_8013FD70.state = state;
         break;
     case 1:
-        D_8013FD70.x = func_800463C4(D_8013FD70.x, 0x94, 8);
-        D_8013FD70.y = func_800463C4(D_8013FD70.y, 0xBE, 8);
+        D_8013FD70.x = Math_StepToward_800463C4(D_8013FD70.x, 0x94, 8);
+        D_8013FD70.y = Math_StepToward_800463C4(D_8013FD70.y, 0xBE, 8);
         D_8013FD70.state = state;
         break;
     case 2:
-        D_8013FD70.x = func_800463C4(D_8013FD70.x, 0xEC, 8);
-        D_8013FD70.y = func_800463C4(D_8013FD70.y, 0xBE, 8);
+        D_8013FD70.x = Math_StepToward_800463C4(D_8013FD70.x, 0xEC, 8);
+        D_8013FD70.y = Math_StepToward_800463C4(D_8013FD70.y, 0xBE, 8);
         D_8013FD70.state = state;
         break;
     case 3:
@@ -61,8 +61,8 @@ void func_8013D07C(s32 state) {
         gte_rtps();
         gte_stsxy_m(&sp[4]);
         sp[4].vy += 2;
-        D_8013FD70.x = func_800463C4(D_8013FD70.x, sp[4].vx, 8);
-        D_8013FD70.y = func_800463C4(D_8013FD70.y, sp[4].vy, 8);
+        D_8013FD70.x = Math_StepToward_800463C4(D_8013FD70.x, sp[4].vx, 8);
+        D_8013FD70.y = Math_StepToward_800463C4(D_8013FD70.y, sp[4].vy, 8);
         D_8013FD70.state = state;
         D_8013FD70.xy = *(s32 *)&sp[4];
         break;

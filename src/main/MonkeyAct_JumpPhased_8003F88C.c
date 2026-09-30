@@ -1,0 +1,76 @@
+#include "ctx.h"
+#include "monkey.h"
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u32 unk4;
+} Sub16C;
+
+extern Monkey *D_800B4DC8_curMonkey;
+
+extern int Monkey_AnimId_80032EA4(void);
+extern s32 Monkey_SetAction_80033240(s32);
+extern void Monkey_RestartAnim_800331D0(void);
+extern void Monkey_StepAnim_800330E8(void);
+extern void Monkey_NodePos_80034F18(u16, VECTOR *);
+extern s32 func_80033A0C(void);
+extern s32 func_80033C20(void);
+extern s32 Monkey_ActionRunning_80033A5C(void);
+extern s32 Monkey_SelectNode_8003B094(s32, s32);
+extern void Monkey_Decide_800378E0(void);
+extern s32 Monkey_EdgeY_80040D1C(s32);
+
+s32 MonkeyAct_JumpPhased_8003F88C(void) {
+    VECTOR sp10;
+    u16 x;
+    u8 c;
+
+    c = D_800B4DC8_curMonkey->action;
+    x = D_800B4DC8_curMonkey->moveTime;
+    switch (c) {
+    case 0x2C:
+        if (Monkey_ActionRunning_80033A5C() == 0) {
+            D_800B4DC8_curMonkey->action = 0x2D;
+        }
+        break;
+    case 0x2D:
+    default:
+        if ((s16) x >= (s32) D_800B4DC8_curMonkey->moveLen) {
+            D_800B4DC8_curMonkey->action = 0x2E;
+            Monkey_RestartAnim_800331D0();
+            Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp10);
+            if (D_800B4DC8_curMonkey->action == 0x1D) {
+                D_800B4DC8_curMonkey->posX = sp10.vx;
+                D_800B4DC8_curMonkey->posY = sp10.vy;
+                D_800B4DC8_curMonkey->posZ = sp10.vz;
+            }
+        } else {
+            if (D_800B4DC8_curMonkey->animFrame < ((Sub16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk2) {
+                Monkey_StepAnim_800330E8();
+            }
+            D_800B4DC8_curMonkey->posX = D_800B4DC8_curMonkey->jumpStart.vx + (D_800B4DC8_curMonkey->jumpVel.vx >> 12) * (s16) x;
+            D_800B4DC8_curMonkey->posZ = D_800B4DC8_curMonkey->jumpStart.vz + (D_800B4DC8_curMonkey->jumpVel.vz >> 12) * (s16) x;
+            D_800B4DC8_curMonkey->posY =
+                (Monkey_EdgeY_80040D1C(1) < D_800B4DC8_curMonkey->jumpStart.vy + (D_800B4DC8_curMonkey->jumpVel.vy * (s16) x) / 4096 +
+                                        ((s16) x * 300) * (s16) x / 100)
+                    ? Monkey_EdgeY_80040D1C(1)
+                    : D_800B4DC8_curMonkey->jumpStart.vy + (D_800B4DC8_curMonkey->jumpVel.vy * (s16) x) / 4096 +
+                          ((s16) x * 300) * (s16) x / 100;
+            D_800B4DC8_curMonkey->moveTime = D_800B4DC8_curMonkey->moveTime + 1;
+        }
+        break;
+    case 0x2E:
+        if (Monkey_ActionRunning_80033A5C() == 0) {
+            if (Monkey_SelectNode_8003B094(1, 0) != 0) {
+                Monkey_Decide_800378E0();
+            } else if (func_80033A0C() == 0) {
+                c = D_800B4DC8_curMonkey->action;
+                if (c != 9 && c != 0x3D && c != 0x1A && c != 0x35 && func_80033C20() == 0) {
+                    Monkey_SetAction_80033240(0);
+                }
+            }
+        }
+        break;
+    }
+}

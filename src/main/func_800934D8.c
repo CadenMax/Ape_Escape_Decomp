@@ -42,12 +42,12 @@ extern Game D_800EC410;
 
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
-extern s32 func_80046638(s32, s32, s32);
+extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern Eff *func_80072280(void);
+extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 extern s32 func_80093928(s32, RoomObj *, SVECTOR *);
-extern void func_80066F4C(SVECTOR *, s32);
+extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 
 s32 func_800934D8(P2 *a, P2 *b, s16 ang, s32 *out) {
     s32 cc;
@@ -60,8 +60,8 @@ s32 func_800934D8(P2 *a, P2 *b, s16 ang, s32 *out) {
     cs = func_8002FC40(ang) * func_8002FB70(ang) / 4096;
     out[1] = cs * (a->x - b->x) / 4096 + ss * b->y / 4096 + cc * a->y / 4096;
     out[0] = cs * (a->y - b->y) / 4096 + cc * b->x / 4096 + ss * a->x / 4096;
-    r = func_80046638(out[0] - a->x, out[1] - a->y, 0);
-    out[2] = func_80046638(out[0] - b->x, out[1] - b->y, 0);
+    r = Vec_Length_80046638(out[0] - a->x, out[1] - a->y, 0);
+    out[2] = Vec_Length_80046638(out[0] - b->x, out[1] - b->y, 0);
     return r;
 }
 
@@ -73,7 +73,7 @@ s32 func_800936D0(Trig *t) {
     s32 d;
 
     c = &D_800EC2A0_player;
-    d = func_80046638(c->posX - t->unk8, c->posY - t->unkA, c->posZ - t->unkC);
+    d = Vec_Length_80046638(c->posX - t->unk8, c->posY - t->unkA, c->posZ - t->unkC);
     if (t->unkE < d) {
         return 0;
     }
@@ -92,7 +92,7 @@ s32 func_800936D0(Trig *t) {
         k = 0x201;
         break;
     }
-    e = func_80072280();
+    e = Collision_AllocShape_80072280();
     if (e != 0) {
         e->unk18 = v;
         e->unk0 = t->unk8;

@@ -26,11 +26,11 @@ extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
 extern u16 D_800E6A7E;
 
-extern void func_80086488(s32, s32);
+extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void func_8009B890(s32);
 extern s32 func_8009B880(void);
 extern void func_8013FC74(void);
-extern void func_8007B3D4(s32);
+extern void Player_SetMode_8007B3D4(s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
 s32 func_801414F8(Obj *arg0) {
@@ -42,13 +42,13 @@ s32 func_801414F8(Obj *arg0) {
     case 0:
         if (D_800EC2F8 == arg0->index) {
             arg0->state = 1;
-            func_80086488(2, 0x28);
+            Sound_SetBGMVolume_80086488(2, 0x28);
             func_8009B890(9);
         }
         break;
     case 1:
         if (func_8009B880() == 0) {
-            func_80086488(0, 0);
+            Sound_SetBGMVolume_80086488(0, 0);
             arg0->state = 3;
             func_8013FC74();
         }
@@ -62,15 +62,15 @@ s32 func_801414F8(Obj *arg0) {
     case 3:
         if (D_800E6A7E == 1) {
             arg0->state = 5;
-            func_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(0xB);
             Game_Transition_8005D130(0x1F, D_800EC410.room, D_800EC410.entrance);
         }
         break;
     case 4:
         if (func_8009B880() == 0) {
             arg0->state = 5;
-            func_80086488(0, 0);
-            func_8007B3D4(0xB);
+            Sound_SetBGMVolume_80086488(0, 0);
+            Player_SetMode_8007B3D4(0xB);
             n = D_800EC410.triggerZoneCount;
             list = D_800EC410.triggerZones;
             for (i = 0; i < n; i++) {

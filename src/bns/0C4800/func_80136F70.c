@@ -72,7 +72,7 @@ extern void func_8013AE5C(s32);
 extern void func_8005DF78(void);
 extern void func_801360F0(void);
 extern void func_801364EC(void);
-extern void func_8008C470(void);
+extern void DebugText_Reset_8008C470(void);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_80137974(void);
@@ -120,7 +120,7 @@ s32 func_80136F70(void) {
             idle++;
         }
         D_800EC410.frame++;
-        func_8008C470();
+        DebugText_Reset_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
         func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         p = D_800EC410.prim;

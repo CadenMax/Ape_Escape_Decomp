@@ -13,8 +13,8 @@ typedef struct Obj {
 
 extern Game D_800EC410;
 
-extern s32 func_800879B8(s32, s32);
-extern void func_80087C0C(s32, s32, s32, s16 *);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
+extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, s16 *);
 extern s32 Save_ProgressByte_8009648C(s32);
 extern void func_800A3650(s32, s32, s32);
 
@@ -26,19 +26,19 @@ s32 func_80143AEC(Obj *arg0) {
         p = (SpawnEntry *)((s32)D_800EC410.spawnEntries + arg0->unkE * sizeof(SpawnEntry));
         if (p->state != 0) {
             if (arg0->unk8 < 0) {
-                arg0->unk8 = func_800879B8(1, 0x91);
+                arg0->unk8 = Sound_PlayLooped_800879B8(1, 0x91);
             } else {
                 sp10[1] = -0x140;
                 sp10[0] = 0;
                 sp10[2] = 0xE00;
-                func_80087C0C(0x91, arg0->unk8, 0x1800, sp10);
+                Sound_SetSEPosVolume_80087C0C(0x91, arg0->unk8, 0x1800, sp10);
             }
         }
     } else {
         sp10[1] = -0x2048;
         sp10[0] = 0;
         sp10[2] = -0x2600;
-        func_80087C0C(0x91, arg0->unk8, 0x1800, sp10);
+        Sound_SetSEPosVolume_80087C0C(0x91, arg0->unk8, 0x1800, sp10);
     }
     if (Save_ProgressByte_8009648C(0xD) != 5) {
         func_800A3650(arg0->unkA, 0x1000, 0x1000);

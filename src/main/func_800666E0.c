@@ -3,6 +3,7 @@
 
 extern Player D_800EC2A0_player;
 
+// // Player action 33: turns dir 90 degrees (-z, 0, x).
 void func_800666E0(void) {
     s32 temp_a0;
     s32 temp_v1;

@@ -12,7 +12,7 @@ extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void func_8013D72C(Zako *);
 extern void func_8013D7FC(Zako *);
-extern u8 func_8008850C(s32, s32, void *);
+extern u8 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(u32, u32, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -29,7 +29,7 @@ void func_8013D884(Zako *arg0) {
         Zako_WarpToPathPoint_80058658(arg0, 0);
         Zako_FacePathPoint_8005868C(arg0, 1);
         func_8013D72C(arg0);
-        arg0->unk7C = func_8008850C(0x70B5, 0x1F40, D_80142CA0);
+        arg0->unk7C = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0);
         arg0->anim = 0;
         arg0->animFrame = ((Frame *)arg0->animTable)->unk0;
         arg0->flags.w |= 8;
@@ -64,7 +64,7 @@ void func_8013D884(Zako *arg0) {
             arg0->state = 1;
             arg0->anim = 0;
             arg0->animFrame = ((Frame *)arg0->animTable)[0].unk0;
-            arg0->unk7C = func_8008850C(0x70B5, 0x1F40, D_80142CA0);
+            arg0->unk7C = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0);
         }
         break;
     }

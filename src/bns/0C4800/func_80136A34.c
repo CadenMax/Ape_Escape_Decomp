@@ -52,7 +52,7 @@ extern u8 D_8013EB50[];
 extern void func_8005DF78(void);
 extern void func_801360F0(void);
 extern void func_801364EC(void);
-extern void func_8008C470(void);
+extern void DebugText_Reset_8008C470(void);
 extern void func_80137974(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80138390(s32);
@@ -63,7 +63,7 @@ extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void Cd_Manage_800125B8(void);
-extern void func_80087D3C(u16);
+extern void Sound_SetStereo_80087D3C(u16);
 extern void func_8013609C(void);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
@@ -83,7 +83,7 @@ void func_80136A34(void) {
         func_801360F0();
         func_801364EC();
         pad = (D_8013FC38.pad0 & D_8013FC38.pad1) | (D_8013FC38.pad2 & D_8013FC38.pad3);
-        func_8008C470();
+        DebugText_Reset_8008C470();
         p = D_800EC410.prim;
         p->len = 5;
         p->code = 0x65;
@@ -165,7 +165,7 @@ void func_80136A34(void) {
         case 2:
             if (pad & 0xA860) {
                 D_800F4410.unk142 ^= 1;
-                func_80087D3C(D_800F4410.unk142);
+                Sound_SetStereo_80087D3C(D_800F4410.unk142);
                 Sound_PlaySE_800878D0(0);
             }
             break;

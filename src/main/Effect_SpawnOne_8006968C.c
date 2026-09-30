@@ -29,13 +29,13 @@ typedef struct {
     s32 unk30;
 } Unk8006968C;
 
-extern Unk8006968C *func_800695A8(void);
+extern Unk8006968C *Effect_Alloc_800695A8(void);
 
 // Starts one particle script `arg0` at the given position in a free effect slot.
 void Effect_SpawnOne_8006968C(s32 arg0, Unk8006968CSub *arg1, s32 *arg2) {
     Unk8006968C *p;
 
-    p = func_800695A8();
+    p = Effect_Alloc_800695A8();
     p->unk0 = arg0;
     p->unk14 = *arg1;
     if (arg0 < 200) {

@@ -40,17 +40,17 @@ typedef struct Spad {
     vu16 unk44;
 } Spad;
 
-extern void func_80048DF0(Entity *);
-extern void func_8004925C(Entity *);
+extern void Camera_TrackFocus_80048DF0(Entity *);
+extern void Camera_ReadDpad_8004925C(Entity *);
 extern u32 D_800E5538;
 extern u8 D_800EC300[];
 extern void func_80014AA4(void *, void *, MATRIX *, s32);
 extern void func_800300D0(MATRIX *, MyVec *, MyVec *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_80047578(Entity *, s32, s32, s32);
-extern void func_80047484(Entity *, s32, s32, s32);
-extern void func_80048F8C(Entity *);
+extern void Camera_EaseAt_80047578(Entity *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(Entity *, s32, s32, s32);
+extern void Camera_KeepEyeAboveGround_80048F8C(Entity *);
 
 void func_8013D148(Entity *a) {
     MyVec vec;
@@ -61,9 +61,9 @@ void func_8013D148(Entity *a) {
     s32 t;
     s32 d;
 
-    func_80048DF0(a);
+    Camera_TrackFocus_80048DF0(a);
     a->unk38 = (a->unk38 * 3 + 0x400) / 4;
-    func_8004925C(a);
+    Camera_ReadDpad_8004925C(a);
     if (!(D_800E5538 & 0xA000)) {
         a->unk4C = (a->unk4C * 3) / 4;
     }
@@ -85,9 +85,9 @@ void func_8013D148(Entity *a) {
     sp->unk2 = sp->unk12 - (vec.vy + 0x140);
     sp->unk0 = sp->unk8 + (t >> 12);
     sp->unk4 = sp->unkC + ((func_8002FB70(a->unk40) * a->unk38) >> 12);
-    func_80047578(a, 2, 8, 2);
-    func_80047484(a, 2, 4, 2);
+    Camera_EaseAt_80047578(a, 2, 8, 2);
+    Camera_EaseEye_80047484(a, 2, 4, 2);
     a->unkC += a->unk6C;
-    func_80048F8C(a);
+    Camera_KeepEyeAboveGround_80048F8C(a);
     a->unk44 = a->unk40;
 }

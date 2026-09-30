@@ -4,7 +4,7 @@
 
 extern Game D_800EC410;
 
-extern s32 func_800879B8(s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern s32 Sound_StopSE_80088144(s32, s32);
 
 s32 func_801413AC(SpawnEntry *arg0) {
@@ -15,7 +15,7 @@ s32 func_801413AC(SpawnEntry *arg0) {
     state = arg0->state;
     if (state == 1) {
         if (slot->unk32 == state) {
-            arg0->unk8 = func_800879B8(0, 0x7C);
+            arg0->unk8 = Sound_PlayLooped_800879B8(0, 0x7C);
         }
         if (slot->unk32 >= (arg0->unkC * 2) + 1) {
             slot->flags = (slot->flags & 0xFFF0) | 1;

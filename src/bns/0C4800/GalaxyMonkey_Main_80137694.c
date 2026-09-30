@@ -30,13 +30,13 @@ extern Unk8 D_8013EC18;
 
 extern void func_8002E7E0(void *);
 extern void func_8005D00C(void);
-extern void func_8008C0FC(void);
+extern void Mem_Init_8008C0FC(void);
 extern void func_801378B4(void);
 extern void func_80139484(void);
 extern void func_801394C0(void);
 extern void func_801394E4(void);
 extern void func_8013A2DC(void);
-extern void func_80069560(void);
+extern void Effects_Init_80069560(void);
 extern void func_8006AA10(void);
 extern void func_8013628C(s32, s32, s32);
 extern void func_8002E540(s32);
@@ -45,14 +45,14 @@ extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_8002FB10(s32);
 extern void func_80138634(void);
-extern void func_80086248(void);
+extern void Sound_StopSEResetVolume_80086248(void);
 extern s32 func_80136F70(void);
 extern void func_8013DBB4(void);
 extern void func_80136744(void);
 extern void func_80138C70(void);
 extern void func_800286EC(s32);
 extern void func_80028870(void *, s32, s32, s32);
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 extern void func_80012CA0(s32);
 extern void func_80011754(void);
 
@@ -67,13 +67,13 @@ void GalaxyMonkey_Main_80137694(void) {
 
     func_8002E7E0(func_801365E8);
     func_8005D00C();
-    func_8008C0FC();
+    Mem_Init_8008C0FC();
     func_801378B4();
     func_80139484();
     func_801394C0();
     func_801394E4();
     func_8013A2DC();
-    func_80069560();
+    Effects_Init_80069560();
     func_8006AA10();
     func_8013628C(0, 0, 0);
     func_8013628C(0, 1, 0x10);
@@ -88,7 +88,7 @@ void GalaxyMonkey_Main_80137694(void) {
     func_8002FB10(0x148);
     func_80138634();
     D_800EC410.frame = 0;
-    func_80086248();
+    Sound_StopSEResetVolume_80086248();
     while ((r = func_80136F70()) >= 0) {
         if (r == 1) {
             func_8013DBB4();
@@ -110,7 +110,7 @@ void GalaxyMonkey_Main_80137694(void) {
     func_8002E540(0);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
-    func_800870A8(0);
+    Sound_StopAndUnload_800870A8(0);
     func_8002E7E0(D_8005CF54);
     func_80012CA0(0);
     D_800EC410.gameMode = 0xD;

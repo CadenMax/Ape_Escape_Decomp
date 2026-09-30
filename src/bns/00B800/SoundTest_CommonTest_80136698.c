@@ -13,8 +13,8 @@ extern s32 D_80136FD0;
 extern s32 D_80136FD4;
 extern s32 D_80136FD8;
 
-extern void func_8008C4A0(s32, s32);
-extern void func_8008C7D0(char *, ...);
+extern void DebugText_SetPos_8008C4A0(s32, s32);
+extern void DebugText_Printf_8008C7D0(char *, ...);
 extern s32 Sound_PlaySE_800878D0(s32);
 extern void Sound_StopAllSE_800A350C(s32);
 extern void Sound_GetSEInfo_80088620(s32, s32 *, s32 *);
@@ -25,12 +25,12 @@ extern void Sound_GetSEInfo_80088620(s32, s32 *, s32 *);
 s32 SoundTest_CommonTest_80136698(void) {
     s32 temp;
 
-    func_8008C4A0(0x82, 0x46);
-    func_8008C7D0(D_80136ABC);
-    func_8008C4A0(0x82, 0xC4);
-    func_8008C7D0(D_80136ACC);
-    func_8008C4A0(0x82, 0xD2);
-    func_8008C7D0(D_80136AE4);
+    DebugText_SetPos_8008C4A0(0x82, 0x46);
+    DebugText_Printf_8008C7D0(D_80136ABC);
+    DebugText_SetPos_8008C4A0(0x82, 0xC4);
+    DebugText_Printf_8008C7D0(D_80136ACC);
+    DebugText_SetPos_8008C4A0(0x82, 0xD2);
+    DebugText_Printf_8008C7D0(D_80136AE4);
     if (D_800E53E0.held & D_800E53E0.changed & 0x800) {
         Sound_PlaySE_800878D0(2);
         D_80136B4C_page = 0;
@@ -58,7 +58,7 @@ s32 SoundTest_CommonTest_80136698(void) {
         Sound_StopAllSE_800A350C(0);
     }
     Sound_GetSEInfo_80088620(D_80136B44_seId, &D_80136FD0, &D_80136FD4);
-    func_8008C4A0(0x82, 0x82);
-    func_8008C7D0(D_80136AF8, D_80136B44_seId, D_80136FD0, D_80136FD4, D_80136FD8);
+    DebugText_SetPos_8008C4A0(0x82, 0x82);
+    DebugText_Printf_8008C7D0(D_80136AF8, D_80136B44_seId, D_80136FD0, D_80136FD4, D_80136FD8);
     return 0;
 }

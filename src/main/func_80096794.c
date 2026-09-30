@@ -26,11 +26,11 @@ extern u16 D_800B396C[];
 
 extern s32 Room_Kind_80010CA4(s32);
 extern s32 Room_Level_80010CC0(s32);
-extern void func_8003319C(void);
+extern void Monkeys_ClearSavedStates_8003319C(void);
 extern void func_8005ADB0(void);
-extern void func_80084894(void);
+extern void Items_ClearCollected_80084894(void);
 extern void Zako_ClearRoomKills_800509C4(void);
-extern void func_80086220(void);
+extern void Sound_Reset_80086220(void);
 extern s32 Level_FirstRoom_8009772C(s32);
 extern s32 func_800966CC(s32);
 
@@ -56,11 +56,11 @@ s32 func_80096794(s32 arg0) {
     }
     D_800EC410.unk8168 = 0;
     D_800B3978 = 1;
-    func_8003319C();
+    Monkeys_ClearSavedStates_8003319C();
     func_8005ADB0();
-    func_80084894();
+    Items_ClearCollected_80084894();
     Zako_ClearRoomKills_800509C4();
-    func_80086220();
+    Sound_Reset_80086220();
     n = Level_FirstRoom_8009772C(D_800EC410.level);
     if (n == arg0 && D_800EC410.level != 0x1F && D_800EC410.level != 0x20 && D_800EC410.level != 0x22 &&
         D_800EC410.level != 0x21 && D_800EC410.stageKind != 3) {

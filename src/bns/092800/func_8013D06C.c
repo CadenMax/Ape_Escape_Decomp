@@ -8,11 +8,11 @@ extern s32 D_800EC2C4;
 extern u16 D_800E6A7E;
 extern RoomModel *D_800B4E24;
 
-extern void func_80086488(s32, s32);
+extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void func_8009B890(s32);
 extern s32 func_8009B880(void);
 extern void func_8013EEB8(void);
-extern void func_800870A8(s32);
+extern void Sound_StopAndUnload_800870A8(s32);
 
 s32 func_8013D06C(SpawnEntry *arg0) {
     RoomObj *ent;
@@ -27,13 +27,13 @@ s32 func_8013D06C(SpawnEntry *arg0) {
             if (arg0->unkC >= 0) {
                 D_800B4E24[arg0->unkC].areaMask = 0xFFFF;
             }
-            func_80086488(2, 0x28);
+            Sound_SetBGMVolume_80086488(2, 0x28);
             func_8009B890(7);
         }
         break;
     case 1:
         if (func_8009B880() == 0) {
-            func_80086488(0, 0);
+            Sound_SetBGMVolume_80086488(0, 0);
             arg0->state = 3;
             func_8013EEB8();
         }
@@ -57,7 +57,7 @@ s32 func_8013D06C(SpawnEntry *arg0) {
             if (arg0->unkC >= 0) {
                 D_800B4E24[arg0->unkC].areaMask = 0;
             }
-            func_800870A8(2);
+            Sound_StopAndUnload_800870A8(2);
             func_8009B890(8);
         }
         break;

@@ -19,7 +19,7 @@ typedef struct {
 extern Entry D_800A8610[];
 extern u8 D_800E3994[];
 
-extern s32 func_80086320(s32);
+extern s32 Sound_SetCDVolume_80086320(s32);
 extern void func_80012360(s32, u8 *, u8 *, s32);
 extern void func_80025C80(s32, u8 *);
 
@@ -42,7 +42,7 @@ s32 func_80011F6C(s32 arg0) {
         m = -1;
         break;
     }
-    func_80086320(m);
+    Sound_SetCDVolume_80086320(m);
     func_80012360(0xB, 0, D_800E3994, 0);
     sp10[0] = D_800A8610[arg0].unk8;
     sp10[1] = D_800A8610[arg0].unk9;

@@ -3,7 +3,7 @@
 
 extern u8 D_80141AF8[];
 
-extern void func_80070310(SVECTOR *, u8 *);
+extern void Effect_SpawnChunks_80070310(SVECTOR *, u8 *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8006B450(s16, s16, s16);
 extern void Obj_Countdown_800558AC(Zako *, s32);
@@ -17,8 +17,8 @@ void func_8013EADC(Zako *arg0) {
     sp10.vx = arg0->posX;
     sp10.vy = arg0->posY;
     sp10.vz = arg0->posZ;
-    func_80070310(&sp10, D_80141AF8);
-    func_80070310(&sp10, &D_80141AF8[0xC]);
+    Effect_SpawnChunks_80070310(&sp10, D_80141AF8);
+    Effect_SpawnChunks_80070310(&sp10, &D_80141AF8[0xC]);
     Obj_PlaySE_80055424(arg0, 0x4D);
     func_8006B450(arg0->posX, arg0->posY, arg0->posZ);
     arg0->state = 0x15;

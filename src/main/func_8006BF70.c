@@ -5,6 +5,7 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 extern Player D_800EC2A0_player;
 
+// // Effects 0x14 and 0x15 just behind Spike (dir / 64) at y - 0x30. Called by Player_Update.
 void func_8006BF70(void) {
     s16 buf[3];
 

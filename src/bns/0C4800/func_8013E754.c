@@ -27,7 +27,7 @@ extern Struct8013FC38 D_8013FC38;
 extern s16 D_8013F442;
 extern char D_8013EFFC[];
 
-extern s32 func_800879B8(s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void func_80136000(void);
 extern void func_80138390(s32);
 extern void func_801383A8(s32 x, s32 y, const char *s, s32 color);
@@ -45,7 +45,7 @@ s32 func_8013E754(void) {
         D_8013F420.unk18 = 0;
     }
     if (var_s0 == 0) {
-        D_8013FD98.unk4 = func_800879B8(0, 0x50);
+        D_8013FD98.unk4 = Sound_PlayLooped_800879B8(0, 0x50);
         func_80136000();
     }
     var_s0++;

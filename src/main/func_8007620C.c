@@ -24,6 +24,7 @@ typedef struct StructC {
 extern StructB *D_800B2194;
 extern s32 func_800504B0(void *arg0, s32 arg1, s16 arg2, s32 arg3);
 
+// Grid-cell shapes 6/7 (D_800B21C0): wall along a cell edge 0x100 from the centre (shape 6), or two walls meeting at a corner (7), pushes to radius + 0xC.
 s32 func_8007620C(StructA *arg0, StructC *arg1, StructC *arg2) {
     s32 d;
     s32 flags;

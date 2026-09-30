@@ -32,7 +32,7 @@ typedef struct Obj {
 
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
-extern s16 func_80088ACC(Obj *);
+extern s16 RoomObj_AreaMask_80088ACC(Obj *);
 
 s32 func_80140368(Obj *arg0) {
     Anim *anim;
@@ -66,7 +66,7 @@ s32 func_80140368(Obj *arg0) {
     arg0->unk4 = nz;
     arg0->unk0 = nx;
     arg0->unk2 = ny;
-    arg0->unk20 = func_80088ACC(arg0);
+    arg0->unk20 = RoomObj_AreaMask_80088ACC(arg0);
     arg0->unkC++;
     arg0->unk32++;
 

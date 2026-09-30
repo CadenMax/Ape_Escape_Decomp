@@ -11,7 +11,7 @@ extern Effect D_80140D00;
 extern SVECTOR D_80140D38;
 extern void func_8013EC24(Zako *);
 extern void Collision_Set_80071EA4(int, Effect *, Zako *);
-extern void func_8007CDE8(SVECTOR *);
+extern void Target_Add_8007CDE8(SVECTOR *);
 extern void Zako_FacePathPoint_8005868C(Zako *, int);
 
 void func_8013ED4C(Zako *actor)
@@ -36,7 +36,7 @@ void func_8013ED4C(Zako *actor)
     D_80140D00.flags26 = 0x8103;
     func_8013EC24(actor);
     Collision_Set_80071EA4(4, &D_80140D00, actor);
-    func_8007CDE8(&D_80140D38);
+    Target_Add_8007CDE8(&D_80140D38);
     if (actor->pathLen != 0) {
         Zako_FacePathPoint_8005868C(actor, 1);
     }

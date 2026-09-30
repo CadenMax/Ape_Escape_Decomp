@@ -4,7 +4,7 @@
 
 extern Player D_800EC2A0_player;
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern void func_80046638(s32, s32, s32);
+extern void Vec_Length_80046638(s32, s32, s32);
 
 void func_801412C4(Zako *arg0) {
     s32 dx;
@@ -21,7 +21,7 @@ void func_801412C4(Zako *arg0) {
         dz = arg0->homeZ - arg0->posZ;
     }
     if (((dx < 0 ? -dx : dx) >= 0x14) || ((dz < 0 ? -dz : dz) >= 0x14)) {
-        func_80046638(dx, 0, dz);
+        Vec_Length_80046638(dx, 0, dz);
     }
     speed = 0xA;
     arg0->turnLeft = 0;

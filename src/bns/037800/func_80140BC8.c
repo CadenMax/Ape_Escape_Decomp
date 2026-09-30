@@ -16,15 +16,15 @@ extern u8 D_801426F8[];
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void func_80058154(Zako *, s32);
-extern s8 func_8008850C(s32, s32, s32 *);
+extern s8 Sound_AddLoopEntry_8008850C(s32, s32, s32 *);
 extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void func_80140A70(Zako *);
 extern void func_800A3820(void *, s32, s32);
-extern void func_80070310(SVECTOR *, void *);
+extern void Effect_SpawnChunks_80070310(SVECTOR *, void *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void func_800881F8(s32);
+extern void Sound_FreeLoopSlot_800881F8(s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 void func_80140BC8(Zako *obj) {
@@ -55,7 +55,7 @@ void func_80140BC8(Zako *obj) {
     switch (obj->state) {
     case 1:
         if (obj->pathIdx == 2) {
-            obj->unk7C = func_8008850C(0x707C, 0x1000, &obj->posX);
+            obj->unk7C = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
             obj->state = 2;
         }
     case 2:
@@ -80,12 +80,12 @@ void func_80140BC8(Zako *obj) {
         a.vy = obj->posY;
         a.vz = obj->posZ;
         b = a;
-        func_80070310(&b, D_801426F8);
+        Effect_SpawnChunks_80070310(&b, D_801426F8);
         b.vy -= 0x80;
         for (i = 0; i < 9; i++) {
             Effect_Spawn_80069918(6, &b);
         }
-        func_800881F8(obj->unk7C);
+        Sound_FreeLoopSlot_800881F8(obj->unk7C);
         Obj_PlaySE_80055424(obj, 0x4D);
         D_800E7860.unk1--;
         Zako_Kill_80051EB8(obj, 0);

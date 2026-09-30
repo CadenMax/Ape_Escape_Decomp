@@ -5,6 +5,7 @@
 extern Player D_800EC2A0_player;
 extern Pad D_800E53E0;
 
+// // Player condition 51: on the first frame of the state's animation, the newest rightGesture is 0x10 (turning). Not used by the lists in the player data.
 s32 func_80065624(void) {
     u16 *ptr;
 

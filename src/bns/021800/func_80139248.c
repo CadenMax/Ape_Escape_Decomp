@@ -33,9 +33,9 @@ extern void func_8013982C(s32, s32, s32);
 extern void func_80138E04(void);
 extern s32 TimeAttack_RankTimes_80097F40(s32);
 extern s32 Briefing_NthString_801361D8(u8 *, s32);
-extern s32 func_800822C4(s32);
+extern s32 Font_StringWidth_800822C4(s32);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
-extern void func_8005F6BC(s32, s32, s32, s32);
+extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
 void func_80139248(void) {
     Scratch *sc;
     s32 lvl;
@@ -99,9 +99,9 @@ void func_80139248(void) {
         if (g != -1) {
             q = D_8013B578 + 0x7E;
             Briefing_DrawLines_8013912C(q, 1);
-            x = func_800822C4(Briefing_NthString_801361D8(D_8013B4CC_messages, *(s16 *)(D_8013B578 + 0x7E)));
+            x = Font_StringWidth_800822C4(Briefing_NthString_801361D8(D_8013B4CC_messages, *(s16 *)(D_8013B578 + 0x7E)));
             Hud_DrawTime_8005F9A8(((s16 *)q)[1] + x + 0x18, 0xC0, g);
-            func_8005F6BC(((s16 *)q)[1] + x, 0xB8, g, r);
+            Hud_DrawRankIcon_8005F6BC(((s16 *)q)[1] + x, 0xB8, g, r);
         }
         break;
     }

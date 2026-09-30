@@ -27,7 +27,7 @@ extern Game D_800EC410;
 
 extern void func_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, UnkArg80039E70 *);
-extern s32 func_800879B8(s16, s16);
+extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 extern void func_8006CF50(void);
 
@@ -41,13 +41,13 @@ void func_8009B2A0(void) {
         v = D_800EC2FE_playerState;
         if (v >= 0x80) {
             if (v < 0x83) {
-                id = func_800879B8(0, 0x1D);
+                id = Sound_PlayLooped_800879B8(0, 0x1D);
                 D_800F51E0_gadgets.unk4 = id;
                 if (id != -1) {
                     D_800F51E0_gadgets.unk8 = 1;
                 }
             } else if (v < 0x85) {
-                id = func_800879B8(0, 0x1E);
+                id = Sound_PlayLooped_800879B8(0, 0x1E);
                 D_800F51E0_gadgets.unk6 = id;
                 if (id != -1) {
                     D_800F51E0_gadgets.unk8 = 2;

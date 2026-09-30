@@ -22,7 +22,7 @@ extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
 
-extern s32 func_800879B8(s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void func_80140368(RoomObj *);
@@ -46,7 +46,7 @@ s32 func_801400E4(Obj *arg0) {
             arg0->unk6 = 1;
             arg0->state = 1;
             Sound_PlaySEAt_80087AF8(0x80, ent);
-            arg0->unk16 = func_800879B8(0, 0x7C);
+            arg0->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
         } else if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
         }
@@ -66,7 +66,7 @@ s32 func_801400E4(Obj *arg0) {
             arg0->state = 3;
             arg0->unk6 = 1;
             Sound_PlaySEAt_80087AF8(0x80, ent);
-            arg0->unk16 = func_800879B8(0, 0x7C);
+            arg0->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
         } else if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
         }

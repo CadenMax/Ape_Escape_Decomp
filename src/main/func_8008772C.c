@@ -16,6 +16,7 @@ extern s32 D_800EC310;
 extern u16 func_800A31B8(s16, s16, s16);
 extern void func_800A26AC(s16, s16, s16, s16);
 
+// // Crossfades BGM channels while player stateFlags & 0xF0 == 0x80: channels whose program is 0x14-0x27 fade out and 0x28-0x3B fade in (func_800A26AC), and back when the state ends. Called from Sound_UpdateLoops.
 s32 func_8008772C(void) {
     s16 i;
     u16 temp;

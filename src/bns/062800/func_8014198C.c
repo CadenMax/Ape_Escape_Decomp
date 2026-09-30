@@ -2,10 +2,10 @@
 #include "zako.h"
 
 extern u8 D_80145D40[];
-extern void func_80070BD0(u8 *, s32, s32, s32);
+extern void Effect_SpawnZigzag_80070BD0(u8 *, s32, s32, s32);
 
 void func_8014198C(Zako *arg0) {
     if (((arg0->flags.w >> 2) & 1) == 0) {
-        func_80070BD0(&D_80145D40[arg0->unk8F * 0x10], 0, 0, 100);
+        Effect_SpawnZigzag_80070BD0(&D_80145D40[arg0->unk8F * 0x10], 0, 0, 100);
     }
 }

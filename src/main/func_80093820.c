@@ -42,12 +42,12 @@ extern Game D_800EC410;
 
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
-extern s32 func_80046638(s32, s32, s32);
+extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern Eff *func_80072280(void);
+extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 extern s32 func_80093928(s32, RoomObj *, SVECTOR *);
-extern void func_80066F4C(SVECTOR *, s32);
+extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 
 s32 func_80093820(Obj *o) {
     RoomObj *e;
@@ -69,7 +69,7 @@ s32 func_80093868(Obj *o) {
         if (func_80093928(o->unk8, e, &v) != 0) {
             o->unk2 = 1;
             o->unk6 = 0x1E;
-            func_80066F4C(&v, 0x1E);
+            Player_SetPush_80066F4C(&v, 0x1E);
         }
         break;
     case 1:

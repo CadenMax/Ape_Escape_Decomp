@@ -48,18 +48,18 @@ extern s32 D_800F5B18;
 extern u8 D_800F5B40[];
 
 extern void Sound_PlaySE_800878D0(s32);
-extern s32 func_80043420(s32 arg0, s32 arg1, s32 arg2);
+extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern Unk8005815CSub *func_80072280(void);
+extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
-extern s32 func_80079858(s32, s32, s32);
-extern s32 func_8007CAA8(s32);
+extern s32 Room_AreaAt_80079858(s32, s32, s32);
+extern s32 Gadget_CanUse_8007CAA8(s32);
 extern void func_8009954C(void);
-extern void func_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_80085700(void *, Vec3s16 *, s32);
+extern void Effect_SpawnZigzag_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void PlayerShot_Fire_80085700(void *, Vec3s16 *, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_80066CF0(void *, void *, s32);
-extern s32 func_800463C4(s32, s32, s32);
+extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
+extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 
 // The RC Car (gadget 7) while it is out: Game_InGame calls it whenever
@@ -96,7 +96,7 @@ void RCCar_Update_80099588(void) {
         return;
     }
 
-    y = func_80043420(D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ);
+    y = Ground_GetHeight_80043420(D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ);
     if (D_800F5AE0_rcCar.posY >= y) {
         scr = (Scratch99588 *)0x1F8003F0;
         D_800F5AE0_rcCar.up.vy = 0x200;
@@ -118,7 +118,7 @@ void RCCar_Update_80099588(void) {
         }
     }
 
-    if (func_8007CAA8(7) != 0 && D_800EC2A0_player.heldGadget == 7 && D_800EC2A0_player.cookies > 0) {
+    if (Gadget_CanUse_8007CAA8(7) != 0 && D_800EC2A0_player.heldGadget == 7 && D_800EC2A0_player.cookies > 0) {
         if (D_800F5AE0_rcCar.posY >= y) {
             state = D_800EC410.unk8158;
             if (state < 4) {
@@ -129,7 +129,7 @@ void RCCar_Update_80099588(void) {
                 }
             }
             if (D_800E53E0.rightMag != 0) {
-                func_80066CF0(&D_800E53E0.rightWorld, &D_800F5B40, 0x155);
+                Vec_TurnTowardXZ_80066CF0(&D_800E53E0.rightWorld, &D_800F5B40, 0x155);
             }
             vx = D_800F5AE0_rcCar.dir.vx * D_800E53E0.rightMag / 12288;
             vz = D_800F5AE0_rcCar.dir.vz * D_800E53E0.rightMag / 12288;
@@ -147,7 +147,7 @@ dir_done:
             vz = D_800F5AE0_rcCar.moveZ;
         }
         if (D_800F5AE0_rcCar.moveX * D_800F5AE0_rcCar.moveX + D_800F5AE0_rcCar.moveZ * D_800F5AE0_rcCar.moveZ >= 0x385) {
-            p = func_80072280();
+            p = Collision_AllocShape_80072280();
             if (p != 0) {
                 p->unk0 = D_800F5AE0_rcCar.posX;
                 p->unk4 = D_800F5AE0_rcCar.posY - ((s16)D_800F5AE0_rcCar.height / 2);
@@ -165,7 +165,7 @@ dir_done:
     }
 
     D_800F5AE0_rcCar.prevArea = D_800F5AE0_rcCar.area;
-    D_800F5AE0_rcCar.area = func_80079858(D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ);
+    D_800F5AE0_rcCar.area = Room_AreaAt_80079858(D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ);
     if ((D_800F5AE0_rcCar.area >> 12) == 1) {
         sp10.x = D_800F5AE0_rcCar.posX;
         sp10.y = D_800F5AE0_rcCar.posY;
@@ -181,7 +181,7 @@ dir_done:
             Sound_PlaySE_800878D0(0x79);
             func_8009954C();
         } else if ((D_800EC410.frame & 7) == 0) {
-            func_80070BD0(&D_800F5AE0_rcCar.posX, 1, 0, 0x60);
+            Effect_SpawnZigzag_80070BD0(&D_800F5AE0_rcCar.posX, 1, 0, 0x60);
         }
     }
 
@@ -194,7 +194,7 @@ dir_done:
         sp20.x = 0;
         sp20.y = 0;
         sp20.z = 0;
-        func_80085700(&sp18, (Vec3s16 *)&sp20, 6);
+        PlayerShot_Fire_80085700(&sp18, (Vec3s16 *)&sp20, 6);
         func_8009954C();
     }
 
@@ -204,8 +204,8 @@ dir_done:
         return;
     }
 
-    nx = func_800463C4(D_800F5AE0_rcCar.moveX, vx, 4);
-    nz = func_800463C4(D_800F5AE0_rcCar.moveZ, vz, 4);
+    nx = Math_StepToward_800463C4(D_800F5AE0_rcCar.moveX, vx, 4);
+    nz = Math_StepToward_800463C4(D_800F5AE0_rcCar.moveZ, vz, 4);
     D_800F5AE0_rcCar.moveX = nx;
     D_800F5AE0_rcCar.moveZ = nz;
     if (((nx != vx) | (nz != vz)) != 0 && (D_800EC410.frame & 1) == 0) {

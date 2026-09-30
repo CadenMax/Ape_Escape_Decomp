@@ -72,18 +72,19 @@ extern StructF4E70 D_800F4E70;
 
 extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8007B3D4(s32 arg0);
+extern void Player_SetMode_8007B3D4(s32 arg0);
 extern void func_80012C0C(Struct10 *arg0, u16 arg1);
-extern void func_80083B78(s32, void *, s32, s32);
+extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern u8 *Mem_Smalloc_8008C17C();
 extern void func_80012360(s32 arg0, void *arg1, void *arg2, void *arg3);
-extern void func_80048768(void);
-extern s32 func_8008E01C(void);
-extern void func_8008DFCC(void);
+extern void Camera_EndRadarView_80048768(void);
+extern s32 MsgWin_IsOpen_8008E01C(void);
+extern void MsgWin_Open_8008DFCC(void);
 extern s32 func_80025D84(Struct10 *);
 extern void func_80025C80(s32, Struct25C80 *);
-extern void func_80048450(void);
+extern void Camera_ExitLook_80048450(void);
 
+// Triggered by gimmick func_80091258 when Spike comes near/touches it. Types 0/1: allocates 0x800 bytes, reads CD file 0x14 + arg1 (func_80012C0C/func_80012360), Game_Transition(3), Player_SetMode(0xB) (freeze), plays the model's 0x1D-frame animation. Type 2: spawns three func_80083B78(1, …) items 0x140 above it (90-frame cooldown). SE 0xF. Probably the in-level hint objects; not confirmed.
 void func_80071814(s32 arg0, s32 arg1) {
     Struct8 sp10;
     Struct25C80 sp18;
@@ -100,11 +101,11 @@ void func_80071814(s32 arg0, s32 arg1) {
         if (e->unk16 == 1) {
             return;
         }
-        if (func_8008E01C() != 0) {
+        if (MsgWin_IsOpen_8008E01C() != 0) {
             return;
         }
         g = (StructBBD10 *)((u8 *)D_800BBDF4 - 0xE4);
-        func_8008DFCC();
+        MsgWin_Open_8008DFCC();
         e->unk16 = 1;
         e->unk14 = 0x1D;
         g->unk144 = (s32)Mem_Smalloc_8008C17C(0x800);
@@ -122,10 +123,10 @@ void func_80071814(s32 arg0, s32 arg1) {
         h = (StructE3950 *)((u8 *)D_800E3994 - 0x44);
         h->unk8 = 0;
         h->unk10 = -1;
-        func_8007B3D4(0xB);
+        Player_SetMode_8007B3D4(0xB);
         D_800F4E70.unk20 &= ~0x10;
-        func_80048450();
-        func_80048768();
+        Camera_ExitLook_80048450();
+        Camera_EndRadarView_80048768();
         break;
     case 2:
         if (e->unk16 != 0) {
@@ -140,9 +141,9 @@ void func_80071814(s32 arg0, s32 arg1) {
         sp40.x = e->unk4;
         sp40.y = e->unk6 - 0x140;
         sp40.z = e->unk8;
-        func_80083B78(1, &sp40, 3, 0);
-        func_80083B78(1, &sp40, 3, 0);
-        func_80083B78(1, &sp40, 3, 0);
+        Items_Drop_80083B78(1, &sp40, 3, 0);
+        Items_Drop_80083B78(1, &sp40, 3, 0);
+        Items_Drop_80083B78(1, &sp40, 3, 0);
         break;
     default:
         return;

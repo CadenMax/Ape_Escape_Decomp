@@ -24,13 +24,13 @@ typedef struct Unk80059A74 {
     s16 unk20;
 } Unk80059A74;
 
-extern Unk80059A74Sub *func_80072280(void);
+extern Unk80059A74Sub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
 void func_80059A74(Unk80059A74 *arg0, s16 arg1, s16 arg2, s16 arg3) {
     Unk80059A74Sub *p;
 
-    p = func_80072280();
+    p = Collision_AllocShape_80072280();
     arg0->unk0 = p;
     if (p != 0) {
         p->unk0 = arg0->unk1C;

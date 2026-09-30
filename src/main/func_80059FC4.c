@@ -41,7 +41,7 @@ extern u16 D_800AE9D0;
 
 extern void Effect_Spawn_80069918(s32, void *);
 extern void func_80059A74(Obj *, s32, s32, s32);
-extern s32 func_80043420(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Camera_Shake_80048A20(s32);
 extern void *func_800A3820(void *, s32, s32);
@@ -121,7 +121,7 @@ void func_80059FC4(void) {
             p->timer++;
             D_800EC410.unk829E = 2;
             if (p->timer & 1) {
-                p->ground = func_80043420(p->x, p->y, p->z);
+                p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
             }
             if (p->ground - 0x40 < p->y || p->timer >= 0x5B || (p->unk0 != 0 && (p->unk0->unk2C >> 28) == 6)) {
                 p->unkC = 0;
@@ -184,7 +184,7 @@ void func_80059FC4(void) {
                     p->vy = 0x180;
                 }
                 if (p->vy > 0) {
-                    p->ground = func_80043420(p->x, p->y, p->z);
+                    p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
                     if (p->y >= p->ground) {
                         p->y = p->ground;
                         p->vy = -0x14;
@@ -200,7 +200,7 @@ void func_80059FC4(void) {
                     p->vy = -0x16;
                     p->timer = 0x400;
                     Effect_Spawn_80069918(4, &p->x);
-                    p->ground = func_80043420(p->x, p->y, p->z);
+                    p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
                 }
                 if (func_800303E0((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ)) < 0x80) {
                     func_80059A74(p, 0x20, 1, 0);
@@ -226,7 +226,7 @@ void func_80059FC4(void) {
             p->vy += 4;
             if (p->timer < 0x400) {
                 if (p->vy > 0) {
-                    p->ground = func_80043420(p->x, p->y, p->z);
+                    p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
                     if (p->y >= p->ground) {
                         p->y = p->ground;
                         p->vy = -0x14;

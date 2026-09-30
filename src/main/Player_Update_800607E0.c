@@ -195,16 +195,16 @@ extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Mem_Sfree_8008C144(void *);
 extern void func_80032AFC(s32);
 extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, void *p);
-extern Unk721D0 *func_800721D0(s32 arg0);
+extern Unk721D0 *Collision_GetShape_800721D0(s32 arg0);
 extern s32 Game_NoQuitPending_8005DD14(void);
 extern s32 PlayerCond_OnGround_80065344(void);
-extern void func_8007B3D4(s32);
+extern void Player_SetMode_8007B3D4(s32);
 extern void func_80142808(void);
-extern void func_8007C300(void);
-extern s32 func_800679D4(void);
-extern void func_80067D0C(void);
-extern void func_80068244(void);
-extern void func_80068694(void);
+extern void Capture_Update_8007C300(void);
+extern s32 Gadget_SwitchOnPress_800679D4(void);
+extern void Player_UpdateClimb_80067D0C(void);
+extern void Player_UpdateSegment_80068244(void);
+extern void Player_UpdateGrabbed_80068694(void);
 extern void func_80068838(void);
 extern void func_80068B3C(void);
 extern void func_80068B7C(void);
@@ -212,42 +212,42 @@ extern void Player_SetState_80064268(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern void func_8006BFE4(void);
-extern s32 func_80079858(s32, s32, s32);
+extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Player_Damage_8005E720(s32);
-extern void func_80066CF0(void *, void *, s32);
+extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_80014824(void *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_80067A7C(void);
+extern void Player_SwapStateForGadget_80067A7C(void);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void func_8006BF70(void);
 extern void func_80066B3C(s32);
 extern s32 func_800669FC(s32);
-extern s32 func_80046638(s32 arg0, s32 arg1, s32 arg2);
+extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8006C348(s32);
-extern void func_80048450(void);
-extern void func_8004B530(void);
+extern void Camera_ExitLook_80048450(void);
+extern void Camera_EndSlingshotAim_8004B530(void);
 extern void func_800689CC(s32);
 extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void func_80066900(SVECTOR *);
 extern void func_8006B76C(void);
 extern void func_800A3820(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern s32 func_80065850(void);
-extern void func_80066640(void);
+extern s32 PlayerCond_EnterWater_80065850(void);
+extern void PlayerAct_ResetAir_80066640(void);
 extern void func_800660F4(void);
 extern void func_80011F6C(s32);
 extern void Player_CheckTransitions_80064A38(s32);
-extern void func_80067028(void);
-extern Eff *func_80072280(void);
+extern void Player_HandleContact_80067028(void);
+extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
-extern void func_80063688(void);
-extern void func_800644B4(s32, s32);
+extern void Player_Draw_80063688(void);
+extern void Player_RunStateScript_800644B4(s32, s32);
 
 // Spike's per-frame update in stages and the Time Station, called by
 // Game_InGame_8005BF90 unless D_800EC410+0x8100 bit 0 is set (then
-// func_80063688 runs instead). Works on D_800EC2A0_player (position +0x24/28/2C,
+// Player_Draw_80063688 runs instead). Works on D_800EC2A0_player (position +0x24/28/2C,
 // cookies +0xE8) and the controller. When the held object's kind
 // (D_800EC2A0_player.contact >> 28) is 8 and Game_NoQuitPending_8005DD14() agrees, it reports a
 // capture: exit reason 16 (0x21 in room 0x57).
@@ -269,7 +269,7 @@ void Player_Update_800607E0(void) {
             D_800E6990_cameraCtl.radarView != 1) {
             if (++D_800EC2A0_player.idleTimer >= 0x385 && D_800EC2A0_player.state < 2) {
                 if (D_800EC2A0_player.unk14B) {
-                    func_8007B3D4(10);
+                    Player_SetMode_8007B3D4(10);
                 } else if (!D_800EC2A0_player.unk14A) {
                     Struct28 s28;
                     Struct10 s38;
@@ -383,7 +383,7 @@ void Player_Update_800607E0(void) {
 
     if (((u32)D_800EC2A0_player.contact >> 28) == 8) {
         SVECTOR s28;
-        Unk721D0 *t = func_800721D0((s16)D_800EC2A0_player.contact);
+        Unk721D0 *t = Collision_GetShape_800721D0((s16)D_800EC2A0_player.contact);
         s28.vx = t->unk0;
         s28.vy = t->unk4 - 0x80;
         s28.vz = t->unk8;
@@ -398,13 +398,13 @@ void Player_Update_800607E0(void) {
     } else if (D_800EC410.unk8158 != 0xD && D_800EC2A0_player.cookies > 0) {
         if (D_800EC2A0_player.flags & 2) {
             if (PlayerCond_OnGround_80065344() == 0 || (D_800E53E0.held & 0xA)) {
-                func_8007B3D4(5);
+                Player_SetMode_8007B3D4(5);
             } else {
                 D_800EC2A0_player.moveY = 0;
             }
         }
         if ((D_800EC2A0_player.flags & 4) && D_800EC410.unk8158 != 6 && D_800EC2A0_player.moveY >= 0) {
-            func_8007B3D4(6);
+            Player_SetMode_8007B3D4(6);
         }
         if ((D_800EC2A0_player.flags & 0x10) && D_800EC2A0_player.cookies > 0) {
             StageObj *s = D_800B4E84;
@@ -413,9 +413,9 @@ void Player_Update_800607E0(void) {
                     s->remountDelay--;
                 } else if (D_800EC410.unk8158 == 0) {
                     if (D_800F51E0_gadgets.unk0 & 8) {
-                        func_8007B3D4(3);
+                        Player_SetMode_8007B3D4(3);
                     } else if ((D_800F51E0_gadgets.unk0 & 4) && s->hp > 0) {
-                        func_8007B3D4(1);
+                        Player_SetMode_8007B3D4(1);
                     }
                 }
             }
@@ -434,19 +434,19 @@ void Player_Update_800607E0(void) {
         func_80142808();
         return;
     case 8:
-        func_8007C300();
+        Capture_Update_8007C300();
         return;
     case 5:
-        func_800679D4();
-        func_80067D0C();
+        Gadget_SwitchOnPress_800679D4();
+        Player_UpdateClimb_80067D0C();
         goto L62CC8;
     case 6:
-        func_800679D4();
-        func_80068244();
+        Gadget_SwitchOnPress_800679D4();
+        Player_UpdateSegment_80068244();
         goto L62CC8;
     case 7:
-        func_800679D4();
-        func_80068694();
+        Gadget_SwitchOnPress_800679D4();
+        Player_UpdateGrabbed_80068694();
         goto L62CC8;
     case 10:
         func_80068838();
@@ -514,7 +514,7 @@ void Player_Update_800607E0(void) {
             }
             break;
         case 0x36:
-            func_8007B3D4(0xD);
+            Player_SetMode_8007B3D4(0xD);
             break;
         }
     } } while (0);
@@ -523,7 +523,7 @@ void Player_Update_800607E0(void) {
 L613A0:
 L613A4:
     D_800EC2A0_player.unk13A = D_800EC2A0_player.unk138;
-    D_800EC2A0_player.unk138 = func_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
+    D_800EC2A0_player.unk138 = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     if ((D_800EC2A0_player.unk138 >> 12) == 1) {
         Spad3D4 *q = (Spad3D4 *)0x1F8003D4;
         D_800EC2A0_player.unk13E = q->unkA;
@@ -603,7 +603,7 @@ L613A4:
     }
     D_800EC2A0_player.velY = D_800EC2A0_player.unk118 = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.unk10C;
     D_800EC2A0_player.unk108 = D_800EC2A0_player.unk10C = D_800EC2A0_player.unk110 = D_800EC2A0_player.unk120 = D_800EC2A0_player.unk128 = 0;
-    if (func_800679D4()) {
+    if (Gadget_SwitchOnPress_800679D4()) {
         sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0[0].unk4 : D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk4);
         sc->unk4C = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk8;
         sc->unk50 = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unkC;
@@ -626,19 +626,19 @@ L613A4:
         case 1:
             if (sc->unk5C) {
                 sc->unk10 = D_800E53E0.leftWorld;
-                func_80066CF0(&sc->unk10, &sc->unk8, 0x71);
+                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x71);
             }
             break;
         case 2:
             if (sc->unk5C) {
                 sc->unk10 = D_800E53E0.leftWorld;
-                func_80066CF0(&sc->unk10, &sc->unk8, 0x155);
+                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x155);
             }
             break;
         case 4:
             if (sc->unk5C) {
                 sc->unk10 = D_800E53E0.leftWorld;
-                func_80066CF0(&sc->unk10, &sc->unk8, 0x71);
+                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x71);
             }
             {
             s32 t;
@@ -673,17 +673,17 @@ L613A4:
                 sc->unk10.vy = 0;
                 sc->unk10.vx = -D_800E53E0.rightWorld.vx;
                 sc->unk10.vz = -D_800E53E0.rightWorld.vz;
-                func_80066CF0(&sc->unk10, &sc->unk8, 0x38);
+                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x38);
             }
             break;
         case 6:
             if (sc->unk5E) {
                 sc->unk10 = D_800E53E0.rightWorld;
-                func_80066CF0(&sc->unk10, &sc->unk8, 0x155);
+                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x155);
             }
             break;
         case 7:
-            func_80066CF0(&D_800EC2A0_player.unk74, &D_800EC2A0_player.dir, 0x155);
+            Vec_TurnTowardXZ_80066CF0(&D_800EC2A0_player.unk74, &D_800EC2A0_player.dir, 0x155);
             sc->unk8 = D_800EC2A0_player.dir;
             break;
         case 8:
@@ -712,7 +712,7 @@ L613A4:
         }
     }
     func_80030200(&sc->unk8, &D_800EC2A0_player.dir);
-    func_80067A7C();
+    Player_SwapStateForGadget_80067A7C();
     if (D_800E6990_cameraCtl.slingshotAim == 1) {
         D_800EC2A0_player.unk128 = 0;
         D_800EC2A0_player.unk120 = 0;
@@ -879,11 +879,11 @@ L613A4:
             volatile Spad3F0 *q = (volatile Spad3F0 *)0x1F8003F0;
             SVECTOR b;
             s2 = (q->unk8 >> 1) & 7;
-            v = func_80046638(D_800EC2A0_player.unk104, 0x200, 0);
+            v = Vec_Length_80046638(D_800EC2A0_player.unk104, 0x200, 0);
             if (v) {
                 D_800EC2A0_player.unk120 = (D_800EC2A0_player.unk120 << 9) / v;
             }
-            v = func_80046638(D_800EC2A0_player.unk106, 0x200, 0);
+            v = Vec_Length_80046638(D_800EC2A0_player.unk106, 0x200, 0);
             if (v) {
                 D_800EC2A0_player.unk128 = (D_800EC2A0_player.unk128 << 9) / v;
             }
@@ -896,10 +896,10 @@ L613A4:
                         D_800EC2A0_player.unkF1 = 0xF;
                         Player_Damage_8005E720(1);
                         if (D_800E6990_cameraCtl.lookMode == 1) {
-                            func_80048450();
+                            Camera_ExitLook_80048450();
                         }
                         if (D_800E6990_cameraCtl.slingshotAim == 1) {
-                            func_8004B530();
+                            Camera_EndSlingshotAim_8004B530();
                         }
                         switch (s2) {
                         case 1:
@@ -1003,9 +1003,9 @@ L613A4:
             D_800EC2A0_player.unkEC = -1;
             func_800669FC(D_800EC2A0_player.state == 0x2B ? 0x3000 : 0x1000);
         }
-        if (func_80065850()) {
+        if (PlayerCond_EnterWater_80065850()) {
             Player_SetState_80064268(0x46);
-            func_80066640();
+            PlayerAct_ResetAir_80066640();
             switch (D_800EC2A0_player.heldGadget) {
             case 4:
                 D_800F51E0_gadgets.unk4 = 0;
@@ -1032,7 +1032,7 @@ L613A4:
         D_800B048C_playerActions[sc->unk48[D_800EC2A0_player.state & 0x7F].unk4.b[2]]();
     }
 L62CC8:
-    func_80067028();
+    Player_HandleContact_80067028();
     if (D_800EC410.unk8158 == 0xA) {
         D_800EC2A0_player.stateFlags = 0x12;
     } else {
@@ -1129,7 +1129,7 @@ L62CC8:
         }
         if (D_800EC410.unk815A != 0xB) {
             if (D_800EC2A0_player.cookies > 0 && (D_800EC2A0_player.groundY > D_800EC2A0_player.posY || D_800E53E0.rightTravel >= 0x29)) {
-                Eff *f = func_80072280();
+                Eff *f = Collision_AllocShape_80072280();
                 if (f) {
                     f->unk18 = D_800EC2A0_player.dir;
                     f->unk0 = D_800F51E0_gadgets.unk60;
@@ -1155,7 +1155,7 @@ L62CC8:
     }
     {
         if (D_800EC2A0_player.heldGadget == 6 && D_800EC2A0_player.state == 0x84 && D_800EC2A0_player.moveY < -7) {
-            Eff *f = func_80072280();
+            Eff *f = Collision_AllocShape_80072280();
             if (f) {
                 f->unk18.vx = 0;
                 f->unk18.vy = -0x1000;
@@ -1186,7 +1186,7 @@ L62CC8:
         D_800EC2A0_player.unkFC = 0;
     }
     D_800EC2A0_player.flags = 0;
-    func_80063688();
+    Player_Draw_80063688();
     {
         s32 x;
         s32 y;
@@ -1206,9 +1206,9 @@ L62CC8:
     D_800EC2A0_player.lastPos[2] = D_800EC2A0_player.posZ;
     sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0[0].unk4 : D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk4);
     sc->unk50 = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unkC;
-    func_800644B4((s32)sc->unk48, D_800F4EA0[0].unkC);
+    Player_RunStateScript_800644B4((s32)sc->unk48, D_800F4EA0[0].unkC);
     if (D_800EC2A0_player.heldGadget != 9) {
-        func_800644B4((s32)sc->unk48, sc->unk50);
+        Player_RunStateScript_800644B4((s32)sc->unk48, sc->unk50);
     }
     if (D_800EC2A0_player.unk8C > 0xFFFD) {
         D_800EC2A0_player.unk8C = 0;
@@ -1223,7 +1223,7 @@ L62CC8:
     }
     if (D_800EC410.unk8158 == 0xA) {
         if (D_800E53E0.state.any != 0 || (D_800E53E0.held & 0xFFF) || D_800EC2A0_player.idleTimer == 0) {
-            func_8007B3D4(0);
+            Player_SetMode_8007B3D4(0);
         } else {
             D_800EC2A0_player.idleTimer--;
         }

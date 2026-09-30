@@ -5,14 +5,14 @@ typedef struct Unk8013DA84 {
     s8 unk7E;
 } Unk8013DA84;
 
-extern void func_800881F8(s32);
+extern void Sound_FreeLoopSlot_800881F8(s32);
 
 void func_8013DA84(Unk8013DA84 *arg0) {
     s8 temp_a0;
 
     temp_a0 = arg0->unk7E;
     if (temp_a0 != -1) {
-        func_800881F8(temp_a0);
+        Sound_FreeLoopSlot_800881F8(temp_a0);
         arg0->unk7E = -1;
     }
 }

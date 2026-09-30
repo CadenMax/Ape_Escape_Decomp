@@ -30,7 +30,7 @@ extern void func_800308B0(s32, Mat *);
 extern void func_80030A50(s32, Mat *);
 extern void func_8001610C(s32, Mat *, u8 *);
 extern void func_8001A434(Tag *, u8 *, s32);
-extern s32 func_800463C4(s32, s32, s32);
+extern s32 Math_StepToward_800463C4(s32, s32, s32);
 
 s32 func_80138978(void) {
     Mat m;
@@ -54,7 +54,7 @@ s32 func_80138978(void) {
     func_8001610C(D_8013947C, &m, D_800E7DC0);
     buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
     func_8001A434(&buf->ot[0xFFF], D_800E7DC0, D_8013947C);
-    t = func_800463C4(D_801391C4, 0x10, 0x20);
+    t = Math_StepToward_800463C4(D_801391C4, 0x10, 0x20);
     D_801391C4 = t;
     D_801391C0 += t;
     return 0;

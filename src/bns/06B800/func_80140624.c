@@ -6,7 +6,7 @@ extern u8 D_800E7860[];
 extern void func_80140590(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern u8 func_8008850C(s32, s32, void *);
+extern u8 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void func_8014045C(Zako *);
@@ -48,7 +48,7 @@ void func_80140624(Zako *arg0) {
             Obj_PlaySE_80055424(arg0, 0x4D);
             if (arg0->unk8F >= 4) {
                 arg0->state = 2;
-                arg0->unk7C = func_8008850C(0x707C, 0x1000, &arg0->posX);
+                arg0->unk7C = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &arg0->posX);
                 return;
             }
             arg0->velY = arg0->velY / -3;

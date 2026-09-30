@@ -11,12 +11,12 @@ extern u8 D_801449D8[];
 extern u8 D_801449F0[];
 extern u16 D_800AE9D0;
 
-extern void func_80070310(Vec3s *, void *);
+extern void Effect_SpawnChunks_80070310(Vec3s *, void *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void func_8006B5D0(s16, s16, s16);
 extern void func_800702E4(Vec3s *, void *, s32, s32, s32);
-extern void func_80083B78(s32, Vec3s *, s32, s32);
+extern void Items_Drop_80083B78(s32, Vec3s *, s32, s32);
 
 void func_801400B4(Zako *arg0, s32 arg1) {
     Vec3s sp18;
@@ -26,7 +26,7 @@ void func_801400B4(Zako *arg0, s32 arg1) {
     sp18.x = temp_s0->x;
     sp18.y = arg0->posY - 0x5A;
     sp18.z = temp_s0->z;
-    func_80070310(&sp18, D_801449D8);
+    Effect_SpawnChunks_80070310(&sp18, D_801449D8);
     Obj_PlaySE_80055424(arg0, 0x79);
     Zako_ShakeCamera_800553EC(arg0, 2);
     func_8006B5D0(temp_s0->x, temp_s0->y, temp_s0->z);
@@ -37,6 +37,6 @@ void func_801400B4(Zako *arg0, s32 arg1) {
     }
     D_800AE9D0 = (D_800AE9D0 * 5) + 1;
     if ((D_800AE9D0 >> 8) & 1) {
-        func_80083B78(1, &sp18, 3, 0);
+        Items_Drop_80083B78(1, &sp18, 3, 0);
     }
 }

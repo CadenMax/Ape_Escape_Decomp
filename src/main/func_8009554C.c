@@ -6,14 +6,14 @@ extern u16 D_800B38A2;
 
 extern Game D_800EC410;
 
-extern void func_80032D58(s32 arg0, s32 arg1, s32 arg2);
+extern void Player_WarpToEntrance_80032D58(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8004BC7C(void);
 
 s32 func_8009554C(void) {
     D_800B38A0 = 0x50;
     D_800B38A2 = 0;
     D_800EC410.unk8100 = 0;
-    func_80032D58(1, (s16)D_800EC410.room, 1);
+    Player_WarpToEntrance_80032D58(1, (s16)D_800EC410.room, 1);
     func_8004BC7C();
     return 0;
 }

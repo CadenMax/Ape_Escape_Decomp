@@ -3,6 +3,7 @@
 
 extern Game D_800EC410;
 
+// // True for stage kinds 3, 6, 8 and room 0x46: a special monkey mode (detection always succeeds, Monkeys_Update keeps its own frame counter, simplified routing).
 s32 func_80033A0C(void) {
     s32 ret;
 

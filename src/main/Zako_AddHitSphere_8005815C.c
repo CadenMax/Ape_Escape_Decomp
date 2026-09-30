@@ -15,13 +15,13 @@ typedef struct Unk8005815CSub {
     s16 unk26;
 } Unk8005815CSub;
 
-extern Unk8005815CSub *func_80072280(void);
+extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
 Unk8005815CSub *Zako_AddHitSphere_8005815C(Zako *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
     Unk8005815CSub *p;
 
-    p = func_80072280();
+    p = Collision_AllocShape_80072280();
     if (p != 0) {
         p->unk18 = arg0->dir;
         p->unk0 = arg2;
