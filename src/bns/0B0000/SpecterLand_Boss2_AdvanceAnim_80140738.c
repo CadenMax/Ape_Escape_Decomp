@@ -17,20 +17,20 @@ typedef struct AnimState {
 extern AnimState D_80144BE8_bossCtl;
 
 void SpecterLand_Boss2_AdvanceAnim_80140738(void) {
-    u16 temp_a3;
-    u16 temp_a0;
+    u16 prev;
+    u16 frame;
     AnimEntry *entry;
 
-    temp_a3 = D_80144BE8_bossCtl.unk4;
-    temp_a0 = temp_a3 + 1;
-    D_80144BE8_bossCtl.unk4 = temp_a0;
+    prev = D_80144BE8_bossCtl.unk4;
+    frame = prev + 1;
+    D_80144BE8_bossCtl.unk4 = frame;
     entry = (AnimEntry *)((D_80144BE8_bossCtl.unk0 * 4) + D_80144BE8_bossCtl.unk8);
-    if (temp_a0 == entry->unk2) {
+    if (frame == entry->unk2) {
         D_80144BE8_bossCtl.unk6 = 0;
     }
-    if (entry->unk2 < temp_a0) {
+    if (entry->unk2 < frame) {
         if (D_80144BE8_bossCtl.unk7 == 1) {
-            D_80144BE8_bossCtl.unk4 = temp_a3;
+            D_80144BE8_bossCtl.unk4 = prev;
             return;
         }
         D_80144BE8_bossCtl.unk4 = entry->unk0;

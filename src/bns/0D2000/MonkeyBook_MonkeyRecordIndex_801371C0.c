@@ -14,7 +14,7 @@ extern s16 D_801391BA_levelIdx;
 extern u8 D_80139200_levelOrder[];
 extern s32 Level_FirstRoom_8009772C(s32);
 
-s32 MonkeyBook_MonkeyRecordIndex_801371C0(s32 arg0) {
+s32 MonkeyBook_MonkeyRecordIndex_801371C0(s32 monkey) {
     UnkA *tblA = (UnkA *)0x80102400;
     UnkB *tblB = (UnkB *)0x80158000;
     s32 count;
@@ -44,5 +44,5 @@ s32 MonkeyBook_MonkeyRecordIndex_801371C0(s32 arg0) {
             }
         }
     }
-    return count + arg0;
+    return count + monkey;
 }

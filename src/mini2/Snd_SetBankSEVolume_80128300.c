@@ -91,20 +91,20 @@ end:
     return ret;
 }
 
-s16 func_801284A4(s16 a, s16 b) {
+s16 func_801284A4(s16 len, s16 vol) {
     SndCtl *ctrl = &D_80170F00_sndCtl;
     s16 ret;
 
-    if (a >= 0x100) {
+    if (len >= 0x100) {
         goto fail;
     }
     ret = -1;
-    if (b < 0x80 && ctrl->fadeOut == 0) {
+    if (vol < 0x80 && ctrl->fadeOut == 0) {
         Snd_SetMasterVolume_80128098(0, 0);
         ret = 0;
         ctrl->fadeIn = 1;
-        ctrl->fadeLen = a;
-        ctrl->fadeInVol = b;
+        ctrl->fadeLen = len;
+        ctrl->fadeInVol = vol;
     }
     goto end;
 fail:
@@ -113,14 +113,14 @@ end:
     return ret;
 }
 
-s16 func_80128544(s16 a) {
+s16 func_80128544(s16 len) {
     SndCtl *ctrl = &D_80170F00_sndCtl;
     s16 ret;
 
     ret = -1;
-    if (a < 0x100 && ctrl->fadeIn == 0) {
+    if (len < 0x100 && ctrl->fadeIn == 0) {
         ctrl->fadeOut = 1;
-        ctrl->fadeLen = a;
+        ctrl->fadeLen = len;
         ctrl->fadeOutL = D_8016F3F4_spuRegs->unk1B8 >> 8;
         ctrl->fadeOutR = D_8016F3F4_spuRegs->unk1BA >> 8;
         ret = 0;
@@ -128,8 +128,8 @@ s16 func_80128544(s16 a) {
     return ret;
 }
 
-void func_801285B0(s16 arg0, s16 arg1) {
-    if (arg0 != 0) {
+void func_801285B0(s16 on, s16 arg1) {
+    if (on != 0) {
         if (arg1 != 0) {
             D_8016F3F4_spuRegs->unk1AA |= 1;
         } else {
@@ -144,8 +144,8 @@ void func_801285B0(s16 arg0, s16 arg1) {
     }
 }
 
-void func_8012863C(s16 arg0, s16 arg1) {
-    if (arg0 != 0) {
+void func_8012863C(s16 on, s16 arg1) {
+    if (on != 0) {
         if (arg1 != 0) {
             D_8016F3F4_spuRegs->unk1AA |= 4;
         } else {
@@ -160,30 +160,30 @@ void func_8012863C(s16 arg0, s16 arg1) {
     }
 }
 
-void func_801286C8(s16 arg0, s16 arg1) {
-    s16 var_a2;
-    s16 var_v1;
+void func_801286C8(s16 l, s16 r) {
+    s16 volL;
+    s16 volR;
 
-    var_a2 = arg0 << 8;
-    var_v1 = arg1 << 8;
+    volL = l << 8;
+    volR = r << 8;
     if (D_80170F32_sndMono != 0) {
-        var_v1 = Snd_MonoMix_80126E00((s8) arg0 << 8, (s8) arg1 << 8);
-        var_a2 = var_v1;
+        volR = Snd_MonoMix_80126E00((s8) l << 8, (s8) r << 8);
+        volL = volR;
     }
-    D_8016F3F4_spuRegs->unk1B0 = var_a2;
-    D_8016F3F4_spuRegs->unk1B2 = var_v1;
+    D_8016F3F4_spuRegs->unk1B0 = volL;
+    D_8016F3F4_spuRegs->unk1B2 = volR;
 }
 
-void func_80128724(s16 arg0, s16 arg1) {
-    s16 var_a2;
-    s16 var_v1;
+void func_80128724(s16 l, s16 r) {
+    s16 volL;
+    s16 volR;
 
-    var_a2 = arg0 << 8;
-    var_v1 = arg1 << 8;
+    volL = l << 8;
+    volR = r << 8;
     if (D_80170F32_sndMono != 0) {
-        var_v1 = Snd_MonoMix_80126E00((s8) arg0 << 8, (s8) arg1 << 8);
-        var_a2 = var_v1;
+        volR = Snd_MonoMix_80126E00((s8) l << 8, (s8) r << 8);
+        volL = volR;
     }
-    D_8016F3F4_spuRegs->unk1B4 = var_a2;
-    D_8016F3F4_spuRegs->unk1B6 = var_v1;
+    D_8016F3F4_spuRegs->unk1B4 = volL;
+    D_8016F3F4_spuRegs->unk1B6 = volR;
 }

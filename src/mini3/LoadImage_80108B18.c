@@ -17,12 +17,12 @@ extern char D_801003C0_loadImageStr[];
 extern char D_801003CC_storeImageStr[];
 extern void func_801088D4(char *, s32);
 
-void LoadImage_80108B18(s32 arg0, s32 arg1) {
-    func_801088D4(D_801003C0_loadImageStr, arg0);
-    D_80116440_gpuJtbPtr->unk8(D_80116440_gpuJtbPtr->unk20, arg0, 8, arg1);
+void LoadImage_80108B18(s32 rect, s32 p) {
+    func_801088D4(D_801003C0_loadImageStr, rect);
+    D_80116440_gpuJtbPtr->unk8(D_80116440_gpuJtbPtr->unk20, rect, 8, p);
 }
 
-void func_80108B78(s32 arg0, s32 arg1) {
-    func_801088D4(D_801003CC_storeImageStr, arg0);
-    D_80116440_gpuJtbPtr->unk8(D_80116440_gpuJtbPtr->unk1C, arg0, 8, arg1);
+void func_80108B78(s32 rect, s32 p) {
+    func_801088D4(D_801003CC_storeImageStr, rect);
+    D_80116440_gpuJtbPtr->unk8(D_80116440_gpuJtbPtr->unk1C, rect, 8, p);
 }

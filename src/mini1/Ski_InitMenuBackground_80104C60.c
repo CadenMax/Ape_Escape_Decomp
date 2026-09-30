@@ -68,7 +68,7 @@ extern void func_801251F4(s32);
 extern void func_801254A0(Rect *, u16 *);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
-void Ski_InitMenuBackground_80104C60(s16 arg0) {
+void Ski_InitMenuBackground_80104C60(s16 theme) {
     Rect r;
     u16 clut[16];
     Rect r2;
@@ -135,7 +135,7 @@ void Ski_InitMenuBackground_80104C60(s16 arg0) {
         func_80128148(&D_8016F240[i], 0, 0, func_80127EF8(0, 0, 0x280, 0), 0);
     }
     if ((D_800BCED4_options & 0x4000) && !(D_800BCEC0_raceFlags & 0x400)) {
-        arg0 += 2;
+        theme += 2;
         r.x = 0x1A0;
     } else {
         r.x = 0x190;
@@ -148,7 +148,7 @@ void Ski_InitMenuBackground_80104C60(s16 arg0) {
     func_80125560(&r, 0x230, 0x1E3);
     func_801251F4(0);
     for (i = 0; i < 5; i++) {
-        { s32 *tb = D_801383C4; s32 k = i * 3; c = (ColPair *)&tb[arg0 * 15 + k]; }
+        { s32 *tb = D_801383C4; s32 k = i * 3; c = (ColPair *)&tb[theme * 15 + k]; }
         r0 = c->r0;
         g0 = (u16)c->g0;
         b0 = (u16)c->b0;

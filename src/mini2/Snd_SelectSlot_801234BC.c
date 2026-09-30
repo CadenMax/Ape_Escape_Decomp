@@ -15,14 +15,14 @@ extern u8 *D_8016F3E8[];
 extern u8 *D_8016F3E0[];
 extern u8 *D_8016F3D8[];
 extern u8 *D_8016F3DC[];
-Hdr *Snd_SelectSlot_801234BC(u32 arg0) {
+Hdr *Snd_SelectSlot_801234BC(u32 seq) {
     SndSeq *p;
     E1240 *e;
     Hdr *h;
     s32 *q;
 
     p = D_8016F3F8_sndSeqs;
-    p += arg0 & 0xFF;
+    p += seq & 0xFF;
     e = D_8016ED00_sndBanks;
     h = e[p->bank].unk4;
     D_80170F08_sndBank[0] = h;

@@ -8,8 +8,8 @@ typedef struct {
 extern s16 D_800BCED2_crowdFadeRate;
 extern s16 D_800BCD38[4];
 
-void Boxing_SetCrowdFade_8011057C(s16 arg0) {
-    D_800BCED2_crowdFadeRate = arg0;
+void Boxing_SetCrowdFade_8011057C(s16 rate) {
+    D_800BCED2_crowdFadeRate = rate;
 }
 
 void func_80110588(Digits *out, s16 v) {

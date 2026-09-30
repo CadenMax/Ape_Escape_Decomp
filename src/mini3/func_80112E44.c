@@ -11,13 +11,13 @@ typedef struct {
 } Obj;
 
 // Psy-Q LIBPAD _padSetAct, op-for-op twin of mini1/mini2 (same file: 80112E50 = _padSetCmd).
-void func_80112E44(Obj *obj, s32 arg1, u8 arg2) {
-    obj->unk28 = arg1;
-    obj->unk34 = arg2;
+void func_80112E44(Obj *obj, s32 data, u8 len) {
+    obj->unk28 = data;
+    obj->unk34 = len;
 }
 
-void func_80112E50(Obj *obj, u8 arg1, s32 arg2, u8 arg3) {
-    obj->unk36 = arg1;
-    obj->unk2C = arg2;
-    obj->unk35 = arg3;
+void func_80112E50(Obj *obj, u8 cmd, s32 data, u8 len) {
+    obj->unk36 = cmd;
+    obj->unk2C = data;
+    obj->unk35 = len;
 }

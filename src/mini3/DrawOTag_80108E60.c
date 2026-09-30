@@ -12,9 +12,9 @@ extern void (*D_80116444_gpuPrintf)(void *, s32);
 extern Struct80116440 *D_80116440_gpuJtbPtr;
 extern u8 D_80100414_drawOTagFmt[];
 
-void DrawOTag_80108E60(s32 arg0) {
+void DrawOTag_80108E60(s32 ot) {
     if (D_8011644A >= 2) {
-        D_80116444_gpuPrintf(&D_80100414_drawOTagFmt, arg0);
+        D_80116444_gpuPrintf(&D_80100414_drawOTagFmt, ot);
     }
-    D_80116440_gpuJtbPtr->unk08(D_80116440_gpuJtbPtr->unk18, arg0, 0, 0);
+    D_80116440_gpuJtbPtr->unk08(D_80116440_gpuJtbPtr->unk18, ot, 0, 0);
 }

@@ -32,15 +32,15 @@ extern void func_80028CE0(void *);
 extern void Sound_StopAndUnload_800870A8(s32);
 
 s32 Credits_Main_80136000(void) {
-    Unk8 sp10;
+    Unk8 rect;
     s32 idx;
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_80137830_clearRect;
+    rect = D_80137830_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     if (D_800EC410_game.gameMode == 0x1D) {
         Load_StartList_80011194(D_80137840_loadListEnd1);

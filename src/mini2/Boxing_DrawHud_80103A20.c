@@ -45,13 +45,13 @@ extern void func_8011C3C8(u8 *, void *);
 extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
 extern void Boxing_DrawSpriteList_80101D1C(s32);
 
-static inline void text(s16 arg0, s16 arg1, s16 arg2) {
+static inline void text(s16 x, s16 y, s16 id) {
     Msg m;
     u8 *s;
     s16 i;
     u8 c;
 
-    s = D_8012F044_boxerNames[arg2];
+    s = D_8012F044_boxerNames[id];
     i = 0;
     do {
         c = *s++;
@@ -64,12 +64,12 @@ static inline void text(s16 arg0, s16 arg1, s16 arg2) {
 done:
     (&m.unk0)[i + 3] = -1;
     m.unk0 = -0xFD;
-    m.unk2 = arg0;
-    m.unk4 = arg1;
+    m.unk2 = x;
+    m.unk4 = y;
     Boxing_DrawText_80102150(&m, D_800BCE4C_hudOt + 0x38, D_8012C518, 0, D_800BCE2C_textClut, D_800BCE18);
 }
 
-void Boxing_DrawHud_80103A20(s16 arg0) {
+void Boxing_DrawHud_80103A20(s16 advance) {
     s16 k;
     Obj *o;
     s32 fa;
@@ -136,7 +136,7 @@ void Boxing_DrawHud_80103A20(s16 arg0) {
         Boxing_DrawSprite_80101F00(D_800BCE4C_hudOt + 0x38, -0x7F60, 0xE0, 0x1E);
     }
     if (D_800BCE0A_bannerTimer != 0) {
-        if (arg0 != 0) {
+        if (advance != 0) {
             D_800BCE0A_bannerTimer--;
         }
         Boxing_DrawSpriteList_80101D1C(D_800BCE0C_bannerSprites);

@@ -28,7 +28,7 @@ extern void Model_PoseBones_800157A0(Actor *, s32);
 extern void Model_ProjectVerts_80016A80(Actor *);
 extern void SpecterLand_Boss1_EmitModelTinted_8013D324(Buffer *, MATRIX *, Actor *, s32);
 
-s32 SpecterLand_Boss1_DrawPart_8013D43C(Actor *arg0, void *arg1, s32 arg2) {
+s32 SpecterLand_Boss1_DrawPart_8013D43C(Actor *part, void *arg1, s32 tint) {
     SVECTOR pos;
     s32 screen;
     s32 flags;
@@ -38,9 +38,9 @@ s32 SpecterLand_Boss1_DrawPart_8013D43C(Actor *arg0, void *arg1, s32 arg2) {
 
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    pos.vx = arg0->unk24;
-    pos.vy = arg0->unk28;
-    pos.vz = arg0->unk2C;
+    pos.vx = part->unk24;
+    pos.vy = part->unk28;
+    pos.vz = part->unk2C;
     depth = func_80031350(&pos, &screen, &flags, &flags);
     x = screen;
     y = screen >> 16;
@@ -48,10 +48,10 @@ s32 SpecterLand_Boss1_DrawPart_8013D43C(Actor *arg0, void *arg1, s32 arg2) {
         y < -0x80 || y > 0x1C8 || depth > 0x1000 || depth <= 0) {
         return 1;
     }
-    Matrix_FromDir_8001486C(&arg0->unk60, arg0->unk14);
-    func_80030E80(arg0->unk14, arg1);
-    Model_PoseBones_800157A0(arg0, 3);
-    Model_ProjectVerts_80016A80(arg0);
-    SpecterLand_Boss1_EmitModelTinted_8013D324((Buffer *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, arg0, arg2);
+    Matrix_FromDir_8001486C(&part->unk60, part->unk14);
+    func_80030E80(part->unk14, arg1);
+    Model_PoseBones_800157A0(part, 3);
+    Model_ProjectVerts_80016A80(part);
+    SpecterLand_Boss1_EmitModelTinted_8013D324((Buffer *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, part, tint);
     return 0;
 }

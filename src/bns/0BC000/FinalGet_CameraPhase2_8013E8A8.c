@@ -35,25 +35,25 @@ extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
 #define SCR ((Scratch *)0x1F800000)
 
-s32 FinalGet_CameraPhase2_8013E8A8(s32 arg0) {
-    s32 a = arg0;
+s32 FinalGet_CameraPhase2_8013E8A8(s32 cam) {
+    s32 a = cam;
     Scratch *sp = (Scratch *)0x1F800000;
     Pos *obj = &D_80142338_boss;
     State *st = &D_80142320_bossCtl;
-    SVECTOR v;
+    SVECTOR dir;
     s32 x;
     s32 z;
 
     if (st->unk8 != 0) {
-        FinalGet_CaptureSequence_8013EA9C(arg0);
+        FinalGet_CaptureSequence_8013EA9C(cam);
         return 1;
     }
-    v.vx = obj->x - D_800EC2A0_player.posX;
-    v.vy = obj->y - D_800EC2A0_player.posY;
-    v.vz = obj->z - D_800EC2A0_player.posZ;
-    func_80030200(&v, &v);
-    x = v.vx;
-    z = v.vz;
+    dir.vx = obj->x - D_800EC2A0_player.posX;
+    dir.vy = obj->y - D_800EC2A0_player.posY;
+    dir.vz = obj->z - D_800EC2A0_player.posZ;
+    func_80030200(&dir, &dir);
+    x = dir.vx;
+    z = dir.vz;
     sp->x = D_800EC2A0_player.posX - ((x * 381) >> 10);
     sp->y = D_800EC2A0_player.posY - 0x52C;
     sp->z = D_800EC2A0_player.posZ - ((z * 381) >> 10);

@@ -18,7 +18,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern void func_8002B3A0(u8 *, Rect *, s32, s32);
 
-void SpecterLand_Boss2_CopyClutRowBD_80140498(s32 arg0) {
+void SpecterLand_Boss2_CopyClutRowBD_80140498(s32 row) {
     u8 *prim;
     DrawBuf *buf;
     Rect r;
@@ -27,7 +27,7 @@ void SpecterLand_Boss2_CopyClutRowBD_80140498(s32 arg0) {
     prim = D_800EC410_game.prim;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     r.x = 0x200;
-    r.y = arg0 + 0xBE;
+    r.y = row + 0xBE;
     r.w = 0x10;
     r.h = 1;
     func_8002B3A0(prim, &r, 0x200, 0xBD);

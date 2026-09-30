@@ -125,7 +125,7 @@ static inline void setspr(Spr *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 
     s->clut = clut;
 }
 
-s16 Ski_CharacterSelect_80107170(s16 arg0, u16 arg1) {
+s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
     s16 rnd[8];
     SVECTOR rot;
     Spr sa[2];
@@ -175,7 +175,7 @@ s16 Ski_CharacterSelect_80107170(s16 arg0, u16 arg1) {
     u8 *w;
 
     for (i = 0; i < 4; i++) {
-        if (D_801384D8[i] == arg0) {
+        if (D_801384D8[i] == chr) {
             break;
         }
     }
@@ -186,7 +186,7 @@ s16 Ski_CharacterSelect_80107170(s16 arg0, u16 arg1) {
     if (cur >= 5) {
         cur = 4;
     }
-    Ski_PlayMenuBGM_8010A094(arg0);
+    Ski_PlayMenuBGM_8010A094(chr);
     if (D_800BCEC4_skyBuf != 0) {
         Ski_Free_8011F0D4(D_800BCEC4_skyBuf);
         D_800BCEC4_skyBuf = 0;
@@ -405,18 +405,18 @@ s16 Ski_CharacterSelect_80107170(s16 arg0, u16 arg1) {
         func_80127F58(D_800BCE6C_curOt + 0x1074, &pa[D_800BCE98_bufIdx]);
         D_800BCED6_propTextCount = 0;
         D_800BCEA0_textGlyphCount = 0;
-        if (arg1 & 4) {
+        if (players & 4) {
             Ski_DrawPropText_8010147C(0xC, 0x10, D_801402AC_player1Str, 2);
         }
-        if (arg1 & 8) {
+        if (players & 8) {
             Ski_DrawPropText_8010147C(0xC, 0x10, D_801402B4_player2Str, 2);
         }
         func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228[D_800BCE98_bufIdx]);
         pad = 0;
-        if (arg1 & 1) {
+        if (players & 1) {
             pad = D_800BCF18_pad1Pressed;
         }
-        if (arg1 & 2) {
+        if (players & 2) {
             pad |= D_800BCF1C_pad2Pressed;
         }
         if (timer == 0) {

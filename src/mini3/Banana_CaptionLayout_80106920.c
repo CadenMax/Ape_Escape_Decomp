@@ -32,28 +32,28 @@ typedef struct {
     u8 unk2C5F;
 } Obj;
 
-void Banana_CaptionLayout_80106920(Obj *arg0) {
+void Banana_CaptionLayout_80106920(Obj *self) {
     s32 i, j;
     s32 x;
     s32 base;
-    Buf *b;
-    PolyFT4 *p;
+    Buf *buf;
+    PolyFT4 *prim;
 
-    base = arg0->unk620 + (0x13 - arg0->unk2C5F) * 8;
+    base = self->unk620 + (0x13 - self->unk2C5F) * 8;
     for (i = 0; ; i++) {
         if (i >= 2) return;
-        b = &arg0->bufs[i];
-        for (j = 0; j < arg0->unk2C5F; j++) {
-            p = (PolyFT4 *)((s32)b + j * 0x28 + 0x30);
+        buf = &self->bufs[i];
+        for (j = 0; j < self->unk2C5F; j++) {
+            prim = (PolyFT4 *)((s32)buf + j * 0x28 + 0x30);
             x = base + j * 16;
-            p->x0 = x;
-            p->y0 = arg0->unk622;
-            p->x1 = x + 16;
-            p->y1 = arg0->unk622;
-            p->x2 = x;
-            p->y2 = arg0->unk622 + 16;
-            p->x3 = x + 16;
-            p->y3 = arg0->unk622 + 16;
+            prim->x0 = x;
+            prim->y0 = self->unk622;
+            prim->x1 = x + 16;
+            prim->y1 = self->unk622;
+            prim->x2 = x;
+            prim->y2 = self->unk622 + 16;
+            prim->x3 = x + 16;
+            prim->y3 = self->unk622 + 16;
         }
     }
 }

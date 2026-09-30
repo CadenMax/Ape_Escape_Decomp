@@ -22,7 +22,7 @@ extern State D_80144BE8_bossCtl;
 extern void SpecterLand_Boss2_SpawnChargeSparks_8013E098();
 extern void Sound_PlaySE_800878D0(s32);
 
-void SpecterLand_Boss2_FireBeam_8013E81C(u8 *arg0, u8 arg1) {
+void SpecterLand_Boss2_FireBeam_8013E81C(u8 *self, u8 arg1) {
     Slot *s;
     s32 i;
 
@@ -32,8 +32,8 @@ void SpecterLand_Boss2_FireBeam_8013E81C(u8 *arg0, u8 arg1) {
             s->active = 1;
             s->unk15 = arg1;
             s->unk18 = 0x40;
-            s->unk1C = arg0 + 0x74;
-            s->unk20 = arg0 + 0x7C;
+            s->unk1C = self + 0x74;
+            s->unk20 = self + 0x7C;
             SpecterLand_Boss2_SpawnChargeSparks_8013E098();
             if (D_80144BE8_bossCtl.unkF != 1 || s->unk15 != 0) {
                 Sound_PlaySE_800878D0(0x92);

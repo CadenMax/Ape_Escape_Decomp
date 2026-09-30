@@ -23,7 +23,7 @@ extern u8 *D_80140870_partModels[];
 extern u16 *D_80140898_partAnims[];
 extern void Model_BindAuto_80015BC0(Obj *, void *);
 
-void SpecterLand_Boss1_BindPartModel_8013D10C(s32 arg0, Obj *arg1, void **arg2) {
+void SpecterLand_Boss1_BindPartModel_8013D10C(s32 idx, Obj *mdl, void **outAnim) {
     Header *h;
     Elem *e;
     u16 *p;
@@ -32,11 +32,11 @@ void SpecterLand_Boss1_BindPartModel_8013D10C(s32 arg0, Obj *arg1, void **arg2) 
 
     h = D_800EC410_game.zakoData;
     base = (u8 *)h + h->unk8;
-    D_80140870_partModels[arg0] = (u8 *)h + ((Elem *)(base + (arg0 * 0x20)))->unk18;
-    e = (Elem *)(base + (arg0 * 0x20));
-    D_80140898_partAnims[arg0] = p = (u16 *)((u8 *)D_800EC410_game.zakoData + e->unk1C);
+    D_80140870_partModels[idx] = (u8 *)h + ((Elem *)(base + (idx * 0x20)))->unk18;
+    e = (Elem *)(base + (idx * 0x20));
+    D_80140898_partAnims[idx] = p = (u16 *)((u8 *)D_800EC410_game.zakoData + e->unk1C);
     q = (u8 *)p + 4;
-    *arg2 = q;
-    arg1->unk18 = q + (*p * 4);
-    Model_BindAuto_80015BC0(arg1, D_80140870_partModels[arg0]);
+    *outAnim = q;
+    mdl->unk18 = q + (*p * 4);
+    Model_BindAuto_80015BC0(mdl, D_80140870_partModels[idx]);
 }

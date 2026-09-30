@@ -32,34 +32,34 @@ typedef struct Unk8013FDB0 {
 extern Unk8013FC48 D_8013FC48[];
 extern Unk8013FDB0 D_8013FDB0[];
 
-void GalaxyMonkey_RespawnShip_8013AEA4(s32 arg0) {
-    s32 var_v0;
-    Unk8013FC48 *temp_a0;
-    Unk8013FDB0 *temp_v1;
+void GalaxyMonkey_RespawnShip_8013AEA4(s32 player) {
+    s32 y;
+    Unk8013FC48 *st;
+    Unk8013FDB0 *ship;
 
-    temp_v1 = &D_8013FDB0[arg0];
-    temp_a0 = &D_8013FC48[arg0];
-    if (temp_a0->unk30 <= 0) {
-        temp_a0->unk0D = 0;
+    ship = &D_8013FDB0[player];
+    st = &D_8013FC48[player];
+    if (st->unk30 <= 0) {
+        st->unk0D = 0;
         return;
     }
-    temp_a0->unk30 -= 1;
-    temp_v1->unk54 = 0;
-    if (arg0 == 0) {
-        temp_v1->unk24 = 0x1F4;
-        var_v0 = 0x12C;
+    st->unk30 -= 1;
+    ship->unk54 = 0;
+    if (player == 0) {
+        ship->unk24 = 0x1F4;
+        y = 0x12C;
     } else {
-        temp_v1->unk24 = -0x1F4;
-        var_v0 = -0x3C;
+        ship->unk24 = -0x1F4;
+        y = -0x3C;
     }
-    temp_v1->unk28 = var_v0;
-    temp_v1->unk2C = 0x3D8;
-    temp_v1->unk6A = 0x1000;
-    temp_v1->unk64 = -0x1000;
-    temp_v1->unk68 = 0;
-    temp_v1->unk6C = 0;
-    temp_v1->unk60 = 0;
-    temp_v1->unk62 = 0;
-    temp_a0->unk0D = 2;
-    temp_a0->unk0E = 0;
+    ship->unk28 = y;
+    ship->unk2C = 0x3D8;
+    ship->unk6A = 0x1000;
+    ship->unk64 = -0x1000;
+    ship->unk68 = 0;
+    ship->unk6C = 0;
+    ship->unk60 = 0;
+    ship->unk62 = 0;
+    st->unk0D = 2;
+    st->unk0E = 0;
 }

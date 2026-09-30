@@ -12,6 +12,6 @@ typedef struct S_80113174 {
     u16 unk784;
 } S_80113174;
 
-void Boxing_ResetCpuTimer_80113174(S_80113174 *arg0) {
-    arg0->unk784 = arg0->unk778->unkC;
+void Boxing_ResetCpuTimer_80113174(S_80113174 *o) {
+    o->unk784 = o->unk778->unkC;
 }

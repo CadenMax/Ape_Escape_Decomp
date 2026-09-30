@@ -8,19 +8,19 @@ typedef struct UnkEBB4 {
 
 extern UnkEBB4 *D_8017EBB4_spuRegs;
 
-void Snd_SetMasterVolume_80133BB8(s32 arg0, s32 arg1) {
+void Snd_SetMasterVolume_80133BB8(s32 left, s32 right) {
     s32 x;
     s16 y;
 
-    if (arg0 & 0x80) {
-        x = (arg0 << 7) + 0x7FFF;
+    if (left & 0x80) {
+        x = (left << 7) + 0x7FFF;
     } else {
-        x = arg0 << 7;
+        x = left << 7;
     }
-    if (arg1 & 0x80) {
-        y = (arg1 << 7) + 0x7FFF;
+    if (right & 0x80) {
+        y = (right << 7) + 0x7FFF;
     } else {
-        y = arg1 << 7;
+        y = right << 7;
     }
     D_8017EBB4_spuRegs->unk180 = x;
     D_8017EBB4_spuRegs->unk182 = y;

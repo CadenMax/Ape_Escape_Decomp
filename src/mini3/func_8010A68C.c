@@ -5,8 +5,8 @@ extern u32 *D_8011654C_gpuData;
 extern void func_8010A6E0(s32, s32, s32, s32);
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_20C0: GP1 0x10 GPU-info read (same file: 8010A6BC wrapper that queues a command).
-u32 func_8010A68C(u32 arg0) {
-    *D_80116550_gpuStatus = arg0 | 0x10000000;
+u32 func_8010A68C(u32 cmd) {
+    *D_80116550_gpuStatus = cmd | 0x10000000;
     return *D_8011654C_gpuData & 0xFFFFFF;
 }
 

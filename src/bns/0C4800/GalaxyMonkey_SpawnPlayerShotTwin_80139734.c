@@ -21,7 +21,7 @@ typedef struct {
 
 extern void GalaxyMonkey_SpawnPlayerShot_801396AC(Vec2i *arg0, Extent *arg1, void *arg2);
 
-void GalaxyMonkey_SpawnPlayerShotTwin_80139734(Vec2i *arg0, Extent *arg1, void *arg2) {
+void GalaxyMonkey_SpawnPlayerShotTwin_80139734(Vec2i *pos, Extent *dir, void *player) {
     Scratch *scr;
     s32 h;
     s32 v;
@@ -29,14 +29,14 @@ void GalaxyMonkey_SpawnPlayerShotTwin_80139734(Vec2i *arg0, Extent *arg1, void *
     s32 y;
 
     scr = (Scratch *)0x1F800000;
-    h = (s32)(arg1->unk2 << 16) >> 22;
-    x = arg0->x;
+    h = (s32)(dir->unk2 << 16) >> 22;
+    x = pos->x;
     scr->aX = x - h;
     scr->bX = x + h;
-    v = (s32)(arg1->unk0 << 16) >> 22;
-    y = arg0->y;
+    v = (s32)(dir->unk0 << 16) >> 22;
+    y = pos->y;
     scr->aY = y + v;
     scr->bY = y - v;
-    GalaxyMonkey_SpawnPlayerShot_801396AC((Vec2i *)&scr->aX, arg1, arg2);
-    GalaxyMonkey_SpawnPlayerShot_801396AC((Vec2i *)&scr->bX, arg1, arg2);
+    GalaxyMonkey_SpawnPlayerShot_801396AC((Vec2i *)&scr->aX, dir, player);
+    GalaxyMonkey_SpawnPlayerShot_801396AC((Vec2i *)&scr->bX, dir, player);
 }

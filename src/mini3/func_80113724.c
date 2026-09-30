@@ -9,9 +9,9 @@ typedef struct S_80113724 {
 } S_80113724;
 
 // Psy-Q LIBPAD padcmd.obj internal, same code as main's LIBPAD_PADCMD_B88 run: small command-setup helper.
-void func_80113724(S_80113724 *arg0, s8 arg1) {
-    arg0->unk36 = 0x4C;
-    *(s8 **)((u8 *)arg0 + 0x2C) = &arg0->unk24;
-    arg0->unk24 = arg1;
-    arg0->unk35 = 1;
+void func_80113724(S_80113724 *p, s8 val) {
+    p->unk36 = 0x4C;
+    *(s8 **)((u8 *)p + 0x2C) = &p->unk24;
+    p->unk24 = val;
+    p->unk35 = 1;
 }

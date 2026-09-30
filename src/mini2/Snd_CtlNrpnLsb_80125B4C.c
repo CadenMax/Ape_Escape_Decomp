@@ -3,12 +3,12 @@
 
 extern SndSeq D_8016F3F8_sndSeqs[];
 
-void Snd_CtlNrpnLsb_80125B4C(u8 arg0) {
+void Snd_CtlNrpnLsb_80125B4C(u8 seq) {
     SndSeq *p;
     s32 mode;
 
     p = D_8016F3F8_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     mode = p->nrpnState;
     if (mode == 1) {
         goto case12;

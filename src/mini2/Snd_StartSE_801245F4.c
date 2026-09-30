@@ -5,7 +5,7 @@ extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndCtl D_80170F00_sndCtl;
 extern u8 *Snd_FindSETone_801244E0(u8, u8, u8);
 
-s16 Snd_StartSE_801245F4(s32 arg0, s32 arg1, s32 arg2) {
+s16 Snd_StartSE_801245F4(s32 bank, s32 prog, s32 key) {
     SndSeq *base = D_8016F3F8_sndSeqs;
     SndCtl *ctrl = &D_80170F00_sndCtl;
     SndSeq *p;
@@ -13,7 +13,7 @@ s16 Snd_StartSE_801245F4(s32 arg0, s32 arg1, s32 arg2) {
     s16 ret = -1;
     s16 i;
 
-    data = Snd_FindSETone_801244E0(arg0, arg1, arg2);
+    data = Snd_FindSETone_801244E0(bank, prog, key);
     if (data != 0) {
     p = base;
     for (i = 0; i < 0x18; i++, p++) {
@@ -25,9 +25,9 @@ s16 Snd_StartSE_801245F4(s32 arg0, s32 arg1, s32 arg2) {
             p->seDone = 0;
             p->data = data;
             p->pos = 0;
-            p->bank = arg0;
-            p->seProg = arg1;
-            p->seKey = arg2;
+            p->bank = bank;
+            p->seProg = prog;
+            p->seKey = key;
             if (ctrl->seReverb != 0) {
                 p->seReverb = 1;
                 ctrl->seReverb = 0;

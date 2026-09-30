@@ -62,8 +62,8 @@ extern void Load_NowLoading_80011754(void);
 // NORMAL PLAY / 3 MINUTE TIME ATTACK / HOW TO / OPTION / EXIT. Returns to 0xD.
 // The debug MINI GAME menu also starts it (loads file 0x1AB, then calls this).
 void GalaxyMonkey_Main_80137694(void) {
-    Unk8 sp10;
-    s32 r;
+    Unk8 rect;
+    s32 choice;
 
     func_8002E7E0(GalaxyMonkey_VSyncCallback_801365E8);
     Gfx_InitBuffers_8005D00C();
@@ -89,8 +89,8 @@ void GalaxyMonkey_Main_80137694(void) {
     GalaxyMonkey_InitAssets_80138634();
     D_800EC410_game.frame = 0;
     Sound_StopSEResetVolume_80086248();
-    while ((r = GalaxyMonkey_TitleMenu_80136F70()) >= 0) {
-        if (r == 1) {
+    while ((choice = GalaxyMonkey_TitleMenu_80136F70()) >= 0) {
+        if (choice == 1) {
             GalaxyMonkey_HowTo_8013DBB4();
             continue;
         }
@@ -106,9 +106,9 @@ void GalaxyMonkey_Main_80137694(void) {
         }
     }
     func_800286EC(0);
-    sp10 = D_8013EC18_clearRect;
+    rect = D_8013EC18_clearRect;
     func_8002E540(0);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     Sound_StopAndUnload_800870A8(0);
     func_8002E7E0(D_8005CF54);

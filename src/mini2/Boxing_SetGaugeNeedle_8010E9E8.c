@@ -19,12 +19,12 @@ typedef struct {
 
 extern s16 D_8012E354_sinTable[];
 
-void Boxing_SetGaugeNeedle_8010E9E8(PolyFT4 *poly, s16 arg1) {
+void Boxing_SetGaugeNeedle_8010E9E8(PolyFT4 *poly, s16 value) {
     s16 idx;
     s32 tmp0;
     s32 tmp1;
 
-    idx = (arg1 * 1024) / 4000;
+    idx = (value * 1024) / 4000;
     poly->x1 = ((D_8012E354_sinTable[idx & 0x3FF] * 13) >> 9) + 0x30;
     poly->y1 = 0xA0 - ((D_8012E354_sinTable[(idx + 0x100) & 0x3FF] * 13) >> 9);
     tmp0 = (D_8012E354_sinTable[(idx + 0x100) & 0x3FF] * 2) >> 9;

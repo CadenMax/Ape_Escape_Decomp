@@ -9,10 +9,10 @@ extern u8 D_80100010_padVtable[];
 extern void PadStopCom_80111DD4(void);
 extern void func_80111D40(Obj *);
 
-void Banana_PadDestroy_801014C0(Obj *obj, s32 arg1) {
+void Banana_PadDestroy_801014C0(Obj *obj, s32 flags) {
     obj->unk70 = D_80100010_padVtable;
     PadStopCom_80111DD4();
-    if (arg1 & 1) {
+    if (flags & 1) {
         func_80111D40(obj);
     }
 }

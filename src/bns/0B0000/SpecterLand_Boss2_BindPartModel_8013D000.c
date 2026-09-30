@@ -23,7 +23,7 @@ extern u16 *D_80144438_partAnims[];
 
 extern void Model_BindAuto_80015BC0(AnimTarget *, void *);
 
-void SpecterLand_Boss2_BindPartModel_8013D000(s32 idx, AnimTarget *arg1, u32 **arg2) {
+void SpecterLand_Boss2_BindPartModel_8013D000(s32 idx, AnimTarget *mdl, u32 **outAnim) {
     AnimEntry *tbl;
     u16 **dst;
     u16 *p;
@@ -35,7 +35,7 @@ void SpecterLand_Boss2_BindPartModel_8013D000(s32 idx, AnimTarget *arg1, u32 **a
     p = (u16 *)((u8 *)D_800EC410_game.zakoData + tbl[idx].unk1C);
     q = (u32 *)(p + 2);
     *dst = p;
-    *arg2 = q;
-    arg1->unk18 = q + *p;
-    Model_BindAuto_80015BC0(arg1, D_80144410_partModels[idx]);
+    *outAnim = q;
+    mdl->unk18 = q + *p;
+    Model_BindAuto_80015BC0(mdl, D_80144410_partModels[idx]);
 }

@@ -4,12 +4,12 @@
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndVoice D_8016E370_sndVoices[];
 
-void Snd_EvEndOfTrack_80124760(u8 arg0) {
+void Snd_EvEndOfTrack_80124760(u8 seq) {
     SndSeq *p;
     s16 i;
 
     p = D_8016F3F8_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     if (p->sePlaying != 0) {
         p->seDone = 1;
         p->wait = 0;
@@ -23,7 +23,7 @@ void Snd_EvEndOfTrack_80124760(u8 arg0) {
         p->playing = 0;
     }
     for (i = 0; i < 0x18; i++) {
-        if (D_8016E370_sndVoices[i].seq == arg0) {
+        if (D_8016E370_sndVoices[i].seq == seq) {
             if (D_8016E370_sndVoices[i].isSE == 0) {
                 D_8016E370_sndVoices[i].vibOn = 0;
                 D_8016E370_sndVoices[i].bend = 0x40;

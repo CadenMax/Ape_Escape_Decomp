@@ -88,7 +88,7 @@ extern void Ski_DrawTerrainLod4_8010C6D0(s16, s16);
 extern int abs(int);
 #define GRID(v) ((((v) / 1024 >> 7) - 0x24) & ~7)
 
-void Ski_DrawTerrain_8011C310(s32 arg0, s16 arg1) {
+void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     SVECTOR sv;
     s32 flag[2];
     u16 grid[9][9];
@@ -153,7 +153,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 arg1) {
         lo = -0x280;
         hi = 0x80;
     }
-    pn = &D_80177F00[arg1 * 2 + D_800BCE98_bufIdx];
+    pn = &D_80177F00[view * 2 + D_800BCE98_bufIdx];
     ot = D_800BCE6C_curOt;
     a = Ski_Atan2_8011DD7C(0xA0, -D_800BCE66_geomScreen);
     b = Ski_Atan2_8011DD7C(0x80, -D_800BCE66_geomScreen);
@@ -282,7 +282,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 arg1) {
         }
         D_800BCE50_terrainPrims = (u32 *)pp;
         D_800BCF2C_modelPrimCursor = &D_80173E00[D_800BCE98_bufIdx << 13];
-        if (arg1) {
+        if (view) {
             D_800BCE50_terrainPrims = (u32 *)(pp + 0x2A40);
             D_800BCF2C_modelPrimCursor = D_800BCF2C_modelPrimCursor + 0x1000;
         }

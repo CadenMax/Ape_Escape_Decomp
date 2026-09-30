@@ -41,8 +41,8 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
     Obj *p;
     s32 i;
     s16 t;
-    SVECTOR sp18;
-    SVECTOR sp20;
+    SVECTOR ringPos;
+    SVECTOR markPos;
 
     for (i = 7, p = D_80145390_mortars; i >= 0; i--, p++) {
         if (p->state == 0) {
@@ -58,12 +58,12 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
                 p->vy = 0;
                 p->pos.vx = (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 12;
                 p->pos.vz = ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 4 + 0x6CD;
-                func_800A3820(&sp20, 0, 8);
-                sp20.vx = p->pos.vx;
-                sp20.vy = -0x3020;
-                sp20.vz = p->pos.vz;
-                sp18 = sp20;
-                Effect_SpawnRings_800702E4(&sp18, D_80144260_mortarMarkRing, 2, 0x14, 0);
+                func_800A3820(&markPos, 0, 8);
+                markPos.vx = p->pos.vx;
+                markPos.vy = -0x3020;
+                markPos.vz = p->pos.vz;
+                ringPos = markPos;
+                Effect_SpawnRings_800702E4(&ringPos, D_80144260_mortarMarkRing, 2, 0x14, 0);
             }
             break;
         case 2:

@@ -24,7 +24,7 @@ extern Game D_800EC410_game;
 extern u16 D_80137980_lineCluts[];
 extern u8 D_80137880_glyphWidths[];
 
-u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 arg2, s32 flags) {
+u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
     s32 y;
     TextPrim *p;
     P_TAG *ot;
@@ -44,8 +44,8 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 arg2, s32 flags) {
     }
     flags &= 3;
     cr = 0xD;
-    vis = (u16)(arg2 + 0x20) <= 0x140;
-    y = arg2;
+    vis = (u16)(ypos + 0x20) <= 0x140;
+    y = ypos;
     top = y < 0x10;
     bot = y < 0xE0;
     inv = 0x100 - y;

@@ -14,9 +14,9 @@ void PadStopCom_80111DD4(void) {
     func_8011263C();
 }
 
-s32 func_80111DF4(s32 arg0) {
+s32 func_80111DF4(s32 port) {
     if (D_80118C4C != 0) {
-        return D_80118C34_padPorts[arg0 >> 4].unkE8 == 8;
+        return D_80118C34_padPorts[port >> 4].unkE8 == 8;
     }
     return 0;
 }

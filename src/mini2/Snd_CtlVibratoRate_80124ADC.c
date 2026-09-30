@@ -11,7 +11,7 @@ extern SndVoice D_8016E370_sndVoices[];
 extern Struct80170F4C *D_80170F4C_sndChannel;
 extern u32 D_8016F3D4_sndSeqData;
 
-void Snd_CtlVibratoRate_80124ADC(u8 arg0) {
+void Snd_CtlVibratoRate_80124ADC(u8 seq) {
     SndSeq *p;
     SndVoice *e;
     u8 *q;
@@ -19,7 +19,7 @@ void Snd_CtlVibratoRate_80124ADC(u8 arg0) {
     u8 i;
 
     p = D_8016F3F8_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     val = 240 / (60 - ((((u8 *)(p->pos + D_8016F3D4_sndSeqData))[2] * 58) / 127));
     if (p->sePlaying != 0) {
         for (i = 0; i < 0x18; i++) {
@@ -27,7 +27,7 @@ void Snd_CtlVibratoRate_80124ADC(u8 arg0) {
             if (e->midiCh == (p->status & 0xF)) {
                 q = (u8 *)(p->pos + D_8016F3D4_sndSeqData);
                 if ((e->tag == q[3]) && (e->note == q[4]) && (e->bank == p->bank) &&
-                    (e->seq == arg0) && (e->active == 1)) {
+                    (e->seq == seq) && (e->active == 1)) {
                     e->vibRate = val;
                 }
             }
@@ -38,7 +38,7 @@ void Snd_CtlVibratoRate_80124ADC(u8 arg0) {
         for (i = 0; i < 0x18; i++) {
             e = &D_8016E370_sndVoices[i];
             if ((e->midiCh == (p->status & 0xF)) && (e->bank == p->bank) &&
-                (e->seq == arg0) && (e->active == 1)) {
+                (e->seq == seq) && (e->active == 1)) {
                 e->vibRate = val;
             }
         }

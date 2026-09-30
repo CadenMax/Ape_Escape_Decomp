@@ -6,16 +6,16 @@ extern char *D_80117798[];
 extern char D_80100838[];
 extern s32 func_8010EB1C(void);
 
-s32 CdSetDebug_8010DEF8(s32 arg0) {
+s32 CdSetDebug_8010DEF8(s32 level) {
     s32 old = D_801176FC_cdDebugLevel;
-    D_801176FC_cdDebugLevel = arg0;
+    D_801176FC_cdDebugLevel = level;
     return old;
 }
 
-char *func_8010DF0C(u8 arg0) {
+char *func_8010DF0C(u8 com) {
     char *s;
-    if (arg0 < 0x1C) {
-        s = D_80117718_cdComNames[arg0];
+    if (com < 0x1C) {
+        s = D_80117718_cdComNames[com];
     } else {
         s = D_80100838;
     }

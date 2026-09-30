@@ -5,7 +5,7 @@ typedef struct Unk8013F360 {
     s16 unk16;
 } Unk8013F360;
 
-s32 Gimmick_ShockFenceInit_8013F360(Unk8013F360 *arg0) {
-    arg0->unk16 = -1;
+s32 Gimmick_ShockFenceInit_8013F360(Unk8013F360 *self) {
+    self->unk16 = -1;
     return 0;
 }

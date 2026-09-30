@@ -18,7 +18,7 @@ extern s16 Snd_OpenSeq_801279C0(s32, u8 *);
 extern void Snd_PlaySeq_80128780(s32);
 extern s16 Snd_SetSeqVolume_801280E0(s32, s32);
 
-void Boxing_PlayBgm_8011187C(s16 arg0) {
+void Boxing_PlayBgm_8011187C(s16 idx) {
     s16 r;
 
     if (D_800BCEBC_bgmSeq >= 0) {
@@ -29,10 +29,10 @@ void Boxing_PlayBgm_8011187C(s16 arg0) {
     }
     D_800BCEC8_bgmVolume = 0x1C00;
     D_800BCEC6_bgmFadeStep = 0;
-    if (arg0 >= 0) {
-        D_800BCEBE_bgmIndex = arg0;
+    if (idx >= 0) {
+        D_800BCEBE_bgmIndex = idx;
         do {
-            r = Snd_OpenSeq_801279C0(D_800BCEC4_bgmBank, (u8 *)D_800BCEB8_sndHeaders + ((s32 *)D_800BCEB8_sndHeaders)[arg0 + 2]);
+            r = Snd_OpenSeq_801279C0(D_800BCEC4_bgmBank, (u8 *)D_800BCEB8_sndHeaders + ((s32 *)D_800BCEB8_sndHeaders)[idx + 2]);
             D_800BCEBC_bgmSeq = r;
         } while (r < 0);
         Snd_PlaySeq_80128780(r);

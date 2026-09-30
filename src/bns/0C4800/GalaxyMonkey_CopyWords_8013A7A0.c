@@ -1,23 +1,23 @@
 #include "ctx.h"
 
-void GalaxyMonkey_CopyWords_8013A7A0(s32 *arg0, s32 *arg1, s32 arg2) {
-    s32 *var_a0;
-    s32 *var_a1;
-    s32 temp_a2;
-    s32 temp_v0;
-    s32 var_v1;
+void GalaxyMonkey_CopyWords_8013A7A0(s32 *dst, s32 *src, s32 size) {
+    s32 *d;
+    s32 *s;
+    s32 words;
+    s32 w;
+    s32 i;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    temp_a2 = (s32) (arg2 + 3) >> 2;
-    var_v1 = 0;
-    if (temp_a2 > 0) {
+    d = dst;
+    s = src;
+    words = (s32) (size + 3) >> 2;
+    i = 0;
+    if (words > 0) {
         do {
-            temp_v0 = *var_a1;
-            var_a1 += 1;
-            var_v1 += 1;
-            *var_a0 = temp_v0;
-            var_a0 += 1;
-        } while (var_v1 < temp_a2);
+            w = *s;
+            s += 1;
+            i += 1;
+            *d = w;
+            d += 1;
+        } while (i < words);
     }
 }

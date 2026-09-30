@@ -4,22 +4,22 @@
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern s16 Snd_StartFade_80126A54(s16, s16, u16, s16);
 
-s16 Snd_FadeSeqTo_80128BF8(s16 arg0, s16 arg1, s16 arg2) {
+s16 Snd_FadeSeqTo_80128BF8(s16 seq, s16 time, s16 vol) {
     SndSeq *p;
     s16 ret;
 
     p = D_8016F3F8_sndSeqs;
-    p = &p[arg0];
-    if (arg1 < 0x100) {
-        if (arg2 < 0x80) {
+    p = &p[seq];
+    if (time < 0x100) {
+        if (vol < 0x80) {
             if (p->playing == 0) {
                 ret = -1;
                 goto done;
             }
-            if (arg2 == 0) {
+            if (vol == 0) {
                 p->fadeStop = 1;
             }
-            ret = Snd_StartFade_80126A54(arg0, arg1, 0xFFFF, arg2);
+            ret = Snd_StartFade_80126A54(seq, time, 0xFFFF, vol);
             goto done;
         }
     }

@@ -21,7 +21,7 @@ extern SndVoice D_8016E370_sndVoices[];
 extern StructF3F4 *D_8016F3F4_spuRegs;
 extern SndSeq D_8016F3F8_sndSeqs[];
 
-void Sound_StopAllSE_801290C0(s16 arg0) {
+void Sound_StopAllSE_801290C0(s16 immediate) {
     SndSeq *p = D_8016F3F8_sndSeqs;
     u8 i;
 
@@ -31,7 +31,7 @@ void Sound_StopAllSE_801290C0(s16 arg0) {
     for (i = 0; i < 0x18; i++, p++) {
         if (D_8016E370_sndVoices[i].isSE != 0) {
             D_8016E370_sndVoices[i].released = 1;
-            if (arg0 != 0) {
+            if (immediate != 0) {
                 D_8016F3F4_spuRegs->unk0[i].unk8 = 0;
                 D_8016F3F4_spuRegs->unk0[i].unkA = 0;
             }

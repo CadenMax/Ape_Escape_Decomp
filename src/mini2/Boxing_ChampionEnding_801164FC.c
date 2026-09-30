@@ -77,7 +77,7 @@ extern void Boxing_SetCrowdFade_8011057C(s32);
 extern void Boxing_StopCrowdNoise_801104EC(void);
 extern void Boxing_StopAllSE_8011216C(void);
 
-void Boxing_ChampionEnding_801164FC(s16 arg0) {
+void Boxing_ChampionEnding_801164FC(s16 digit) {
     Mode buf[4];
     s16 i;
     s16 j;
@@ -109,7 +109,7 @@ void Boxing_ChampionEnding_801164FC(s16 arg0) {
     D_800BCF46 = 1;
     Boxing_StartCameraOrbit_80110364(0x80);
     x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers.unk3A2) / 2;
-    D_8012F0F0_championRecordText.unk2 = arg0 + 0x30;
+    D_8012F0F0_championRecordText.unk2 = digit + 0x30;
     for (j = 0; j < 0x5DC; j++) {
         func_8011C3C8(D_800BCE4C_hudOt + 0x38, &D_8012EFDC[D_800BCE94_bufIdx * 2 + 1]);
         func_8011C3C8(D_800BCE4C_hudOt + 0x38, &buf[D_800BCE94_bufIdx * 2 + 1]);

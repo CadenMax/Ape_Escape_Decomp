@@ -26,17 +26,17 @@ extern void Ski_LoadTim_8011EC00(u8 *, s32, s32, s32, s32);
 extern void func_8012C4F8(s32);
 extern void Ski_InitCourseData_8011A034(s32);
 
-void Ski_LoadCourse_8011FF38(s16 arg0, s16 arg1) {
+void Ski_LoadCourse_8011FF38(s16 course, s16 alt) {
     s32 base;
     s32 off;
     u8 *m;
 
-    if (arg0 >= 0) {
-        D_800BCF02_course = arg0;
+    if (course >= 0) {
+        D_800BCF02_course = course;
     }
     base = D_800BCF02_course;
-    off = (arg1 != 0) << 8;
-    if (arg1 != 0) {
+    off = (alt != 0) << 8;
+    if (alt != 0) {
         base += 3;
     }
     Ski_PlayBGM_8011E9FC(-1);

@@ -20,7 +20,7 @@ extern u8 *D_8016F3D4_sndSeqData;
 
 extern s16 Snd_CalcPitch_80124248(u8, u8, s8, u8, s32);
 
-void Snd_EvPitchBend_80125CE8(u8 arg0) {
+void Snd_EvPitchBend_80125CE8(u8 seq) {
     SndSeq *sp;
     SndVoice *e;
     Unk8016F3F4 *q;
@@ -28,13 +28,13 @@ void Snd_EvPitchBend_80125CE8(u8 arg0) {
     u8 i;
 
     sp = D_8016F3F8_sndSeqs;
-    sp += arg0;
+    sp += seq;
     D_80170F4C_sndChannel->unk0A = D_8016F3D4_sndSeqData[sp->pos + 1];
 
     for (i = 0; i < 0x18; i++) {
         e = &D_8016E370_sndVoices[i];
         if (e->midiCh == (sp->status & 0xF) && e->bank == sp->bank &&
-            e->seq == arg0 && e->active == 1) {
+            e->seq == seq && e->active == 1) {
             ret = Snd_CalcPitch_80124248((u8)e->root, (u8)e->note, (s8)e->fine,
                                 D_80170F4C_sndChannel->unk0A, (u8)e->bendRange);
             q = D_8016F3F4_spuRegs;

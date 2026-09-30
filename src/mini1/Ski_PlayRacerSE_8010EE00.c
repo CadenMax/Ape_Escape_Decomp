@@ -15,7 +15,7 @@ extern u16 D_800BCEC0_raceFlags;
 extern u16 D_800BCED4_options;
 extern void Ski_PlaySEPan_8011F358(s16, s16, s16, s32);
 
-void Ski_PlayRacerSE_8010EE00(Obj *o, s16 arg1) {
+void Ski_PlayRacerSE_8010EE00(Obj *o, s16 se) {
     s16 i;
     s16 k;
     s32 dd;
@@ -38,7 +38,7 @@ void Ski_PlayRacerSE_8010EE00(Obj *o, s16 arg1) {
                 a = 0x10000 / (n + d);
                 b = 0x10000 / n;
             }
-            Ski_PlaySEPan_8011F358(arg1, a, b, 0x1000);
+            Ski_PlaySEPan_8011F358(se, a, b, 0x1000);
         }
     } else {
         for (i = 0; i < 2; i++) {
@@ -64,7 +64,7 @@ void Ski_PlayRacerSE_8010EE00(Obj *o, s16 arg1) {
                     a = 0x10000 / (n + dd);
                     b = 0x10000 / n;
                 }
-                Ski_PlaySEPan_8011F358(arg1, a, b, 0x1000);
+                Ski_PlaySEPan_8011F358(se, a, b, 0x1000);
             }
         }
     }

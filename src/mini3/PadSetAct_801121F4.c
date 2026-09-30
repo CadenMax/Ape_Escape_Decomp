@@ -14,6 +14,6 @@ extern s32 D_8011CAF4[];
 extern Pad *D_80118C34_padPorts;
 extern void (*D_80118C04)(Pad *);
 
-void PadSetAct_801121F4(s32 arg0, s32 arg1, s32 arg2) {
-    func_80112E44(D_80118C14(arg0), arg1, arg2);
+void PadSetAct_801121F4(s32 port, s32 data, s32 len) {
+    func_80112E44(D_80118C14(port), data, len);
 }

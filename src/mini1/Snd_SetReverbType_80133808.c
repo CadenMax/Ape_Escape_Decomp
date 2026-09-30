@@ -3,7 +3,7 @@
 extern s16 D_801806F0_sndReverbType;
 extern u16 D_8013FF40_sndReverbTable[];
 
-void Snd_SetReverbType_80133808(s16 arg0) {
+void Snd_SetReverbType_80133808(s16 type) {
     u16 *spu;
     u16 *dst;
     u16 i;
@@ -11,9 +11,9 @@ void Snd_SetReverbType_80133808(s16 arg0) {
     s32 k;
 
     spu = (u16 *)0x1F801C00;
-    D_801806F0_sndReverbType = arg0;
-    if (arg0 != 0) {
-        t = arg0 - 1;
+    D_801806F0_sndReverbType = type;
+    if (type != 0) {
+        t = type - 1;
         spu[0xCD] = 0;
         spu[0xCC] = 0;
         spu[0xD5] |= 0x80;

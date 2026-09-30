@@ -55,7 +55,7 @@ extern void func_80127FD8(StructA *, s32);
 extern void func_80128008(StructA *, s32);
 extern void func_80128148(StructB *, s32, s32, s32, s32);
 
-void Ski_StepMessages_80102624(s16 arg0) {
+void Ski_StepMessages_80102624(s16 active) {
     s16 i;
     u8 *p;
     Entry *e;
@@ -67,7 +67,7 @@ void Ski_StepMessages_80102624(s16 arg0) {
     u16 tA;
     u16 tE;
 
-    if (arg0 == 0) {
+    if (active == 0) {
         return;
     }
     if (D_8015DA08_messageTimers[0] == 0) {

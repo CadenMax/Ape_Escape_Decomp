@@ -14,12 +14,12 @@ extern void Effect_Spawn_80069918(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Camera_Shake_80048A20(s32);
 
-void FinalGet_ShieldBreak_80140F08(Actor *arg0, s32 arg1) {
-    arg0->unk8E = 0x168;
-    arg0->unk92 = 0;
-    arg0->unk44 = 0x80;
-    FinalGet_FloorDebrisSpawn_801407E4(arg1, 0x20);
-    Effect_Spawn_80069918(0x112, arg1);
+void FinalGet_ShieldBreak_80140F08(Actor *boss, s32 pos) {
+    boss->unk8E = 0x168;
+    boss->unk92 = 0;
+    boss->unk44 = 0x80;
+    FinalGet_FloorDebrisSpawn_801407E4(pos, 0x20);
+    Effect_Spawn_80069918(0x112, pos);
     Sound_PlaySE_800878D0(0x92);
     Camera_Shake_80048A20(1);
 }

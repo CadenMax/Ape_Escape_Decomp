@@ -24,14 +24,14 @@ extern SndSeq D_8016F3F8_sndSeqs[];
 extern u8 *D_8016F3E0;
 extern u8 D_801358CC_panTable[];
 
-u16 Snd_CalcNoteVolume_80124368(u8 arg0, u8 arg1, u8 arg2) {
+u16 Snd_CalcNoteVolume_80124368(u8 seq, u8 arg1, u8 arg2) {
     SndSeq *p;
     s32 temp;
     s16 tmp;
     u16 val;
 
     p = D_8016F3F8_sndSeqs;
-    p += arg0;
+    p += seq;
     temp = D_80170F4C_sndChannel->unkE * D_80170F40_sndProgram->unk1 *
            D_8016F3E0[p->data2 + 2] * D_80170F44_sndTone->unkB;
     tmp = ((temp >> 14) * D_801358CC_panTable[arg2 + ((arg1 >> 1) & 0x7E)]) >> 7;

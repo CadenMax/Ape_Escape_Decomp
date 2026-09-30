@@ -24,16 +24,16 @@ extern void func_8010909C(SubB *);
 extern void DrawOTag_80108E60(void *);
 extern void ClearOTag_80108C90(void *, s32);
 
-void Banana_DispFlip_80101368(Struct80101368 *arg0) {
-    void *ptr;
+void Banana_DispFlip_80101368(Struct80101368 *disp) {
+    void *ot;
 
     func_80110F90(0);
     DrawSync_8010886C(0);
-    PutDrawEnv_80108ED0(&arg0->unk8C[arg0->unk84]);
-    func_8010909C(&arg0->unk144[arg0->unk84 ^ 1]);
-    DrawOTag_80108E60(arg0->unk80);
-    arg0->unk84 = (arg0->unk84 == 0);
-    ptr = (u8 *)arg0 + (*(volatile u8 *)&arg0->unk84 << 6);
-    arg0->unk80 = ptr;
-    ClearOTag_80108C90(ptr, 0x10);
+    PutDrawEnv_80108ED0(&disp->unk8C[disp->unk84]);
+    func_8010909C(&disp->unk144[disp->unk84 ^ 1]);
+    DrawOTag_80108E60(disp->unk80);
+    disp->unk84 = (disp->unk84 == 0);
+    ot = (u8 *)disp + (*(volatile u8 *)&disp->unk84 << 6);
+    disp->unk80 = ot;
+    ClearOTag_80108C90(ot, 0x10);
 }

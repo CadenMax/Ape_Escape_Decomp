@@ -27,7 +27,7 @@ extern void func_80030200(Vec3s *, Vec3s *);
 extern void ZakoAI_Type6C_FireBeam_8013DC60(s16 *, Vec3s *, Zako *, s32);
 
 void ZakoAI_Type6C_Shoot_8013E994(Zako *e) {
-    Vec3s sp10;
+    Vec3s aim;
     Node *p;
     s32 dx;
     s32 dy;
@@ -44,15 +44,15 @@ void ZakoAI_Type6C_Shoot_8013E994(Zako *e) {
             e->scaleY = p->y;
             e->scaleZ = p->z - dy;
 
-            sp10.x = e->dir.vx;
-            sp10.y = 0x578;
-            sp10.z = e->dir.vz;
-            func_80030200(&sp10, &sp10);
-            sp10.x = sp10.x / 16;
-            sp10.y = sp10.y / 16;
-            sp10.z = sp10.z / 16;
-            ZakoAI_Type6C_FireBeam_8013DC60(&e->unkBC, &sp10, e, 0x8F);
-            ZakoAI_Type6C_FireBeam_8013DC60(&e->scaleX, &sp10, e, 0x8F);
+            aim.x = e->dir.vx;
+            aim.y = 0x578;
+            aim.z = e->dir.vz;
+            func_80030200(&aim, &aim);
+            aim.x = aim.x / 16;
+            aim.y = aim.y / 16;
+            aim.z = aim.z / 16;
+            ZakoAI_Type6C_FireBeam_8013DC60(&e->unkBC, &aim, e, 0x8F);
+            ZakoAI_Type6C_FireBeam_8013DC60(&e->scaleX, &aim, e, 0x8F);
         }
     }
 }

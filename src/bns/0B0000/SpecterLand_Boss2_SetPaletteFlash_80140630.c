@@ -2,6 +2,6 @@
 
 extern s16 D_80144C0C_paletteFlash;
 
-void SpecterLand_Boss2_SetPaletteFlash_80140630(s16 arg0) {
-    D_80144C0C_paletteFlash = arg0;
+void SpecterLand_Boss2_SetPaletteFlash_80140630(s16 flash) {
+    D_80144C0C_paletteFlash = flash;
 }

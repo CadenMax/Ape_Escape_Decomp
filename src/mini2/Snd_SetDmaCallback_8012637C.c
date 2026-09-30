@@ -13,8 +13,8 @@ extern void (*D_80170EF8_sndDmaCallback)(void);
 extern void func_80120C58(s32, void *);
 extern s16 Snd_StartSpuDma_80126ED8(u8, u32, u32, u32);
 
-void Snd_SetDmaCallback_8012637C(void *arg0) {
-    func_80120C58(4, arg0);
+void Snd_SetDmaCallback_8012637C(void *callback) {
+    func_80120C58(4, callback);
 }
 
 void func_801263A0(void) {

@@ -3,12 +3,12 @@
 
 extern SndSeq D_8017EBB8_sndSeqs[];
 
-void Snd_CtlNrpnLsb_8013166C(u8 arg0) {
+void Snd_CtlNrpnLsb_8013166C(u8 seq) {
     SndSeq *p;
     u8 t;
 
     p = D_8017EBB8_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     t = p->nrpnState;
     switch (t) {
     case 0:

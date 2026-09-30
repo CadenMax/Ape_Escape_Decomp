@@ -117,7 +117,7 @@ static inline void turn(Obj *obj) {
     }
 }
 
-void Ski_UpdateCamera_80117B94(s32 arg0) {
+void Ski_UpdateCamera_80117B94(s32 active) {
     SVECTOR r;
     VECTOR v;
     VECTOR xa;
@@ -238,7 +238,7 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
         } else {
             D_800BCE94_camDist = (Ski_Dist2D_8011EDE0(p->dx, p->dz) >> 1) + (Ski_Dist2D_8011EDE0((x >> 10) - p->x, (z >> 10) - p->z) >> 3) - 0x80;
         }
-        if (arg0 << 16) {
+        if (active << 16) {
             s32 t;
             s32 want;
             s32 k;
@@ -414,7 +414,7 @@ void Ski_UpdateCamera_80117B94(s32 arg0) {
             do { D_800BCE30_camPitch = 0x3000; } while (0);
             D_800BCF10_camHeading = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
         }
-        if (arg0 << 16) {
+        if (active << 16) {
             turn(obj);
         }
         x = obj->unk0;

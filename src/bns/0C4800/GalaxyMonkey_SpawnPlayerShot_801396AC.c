@@ -23,26 +23,26 @@ typedef struct Point16 {
 
 extern Particle *D_8013FD20;
 
-void GalaxyMonkey_SpawnPlayerShot_801396AC(Point16 *arg0, Vec16 *arg1, u8 arg2)
+void GalaxyMonkey_SpawnPlayerShot_801396AC(Point16 *pos, Vec16 *dir, u8 player)
 {
-    Particle *p;
+    Particle *shot;
     s32 i;
     s32 vel;
 
-    p = D_8013FD20;
+    shot = D_8013FD20;
     i = 0;
     do {
         i++;
-        if (p->active == 0) {
-            vel = *(s32 *)arg1;
-            p->active = 1;
-            p->unk6 = arg2;
-            p->vel = vel;
-            p->x = arg0->x + (arg1->vx >> 5);
-            p->y = arg0->y + (arg1->vy >> 5);
-            p->flags = 0xA40;
+        if (shot->active == 0) {
+            vel = *(s32 *)dir;
+            shot->active = 1;
+            shot->unk6 = player;
+            shot->vel = vel;
+            shot->x = pos->x + (dir->vx >> 5);
+            shot->y = pos->y + (dir->vy >> 5);
+            shot->flags = 0xA40;
             return;
         }
-        p++;
+        shot++;
     } while (i < 24);
 }

@@ -16,14 +16,14 @@ extern Particle D_80140AB8_zaps[];
 extern u8 D_80140CF8_nextZap;
 extern u16 D_800AE9D0_rand1;
 
-void SpecterLand_Boss1_SpawnZap_8013E500(SVECTOR *arg0, s32 arg1, s32 arg2, s8 arg3, s8 arg4) {
+void SpecterLand_Boss1_SpawnZap_8013E500(SVECTOR *pos, s32 arg1, s32 arg2, s8 arg3, s8 arg4) {
     Particle *p;
     u32 r;
 
     p = &D_80140AB8_zaps[D_80140CF8_nextZap];
     p->unk1C = 8;
     p->unk1D = 1;
-    p->unk00 = *arg0;
+    p->unk00 = *pos;
     p->unk08 = arg1;
     r = D_800AE9D0_rand1 * 5 + 1;
     D_800AE9D0_rand1 = r;

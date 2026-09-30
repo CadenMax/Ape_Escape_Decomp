@@ -8,8 +8,8 @@ typedef struct {
 
 extern void func_8010D7F0(s32 *);
 
-void Banana_DispAddPrim_8010141C(Obj *obj, s32 arg1, s32 arg2) {
-    func_8010D7F0(&obj->unk80[arg2]);
+void Banana_DispAddPrim_8010141C(Obj *obj, s32 arg1, s32 idx) {
+    func_8010D7F0(&obj->unk80[idx]);
 }
 
 u8 func_80101444(Obj *obj) {

@@ -35,8 +35,8 @@ extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *arg0) {
-    SVECTOR sp10;
+void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *z) {
+    SVECTOR pos;
     Thing *base;
     s32 i;
 
@@ -51,14 +51,14 @@ void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *arg0) {
         p->y += p->vy;
         p->z += p->vz;
         p->vy += 7;
-        sp10.vx = p->x;
-        sp10.vy = p->y;
-        sp10.vz = p->z;
-        if (arg0->homeY < p->y) {
+        pos.vx = p->x;
+        pos.vy = p->y;
+        pos.vz = p->z;
+        if (z->homeY < p->y) {
             p->flag = 0;
-            sp10.vy = arg0->homeY - 0x32;
-            Effect_Spawn_80069918(0x102, &sp10);
-            Obj_PlaySE_80055424(arg0, 0x6E);
+            pos.vy = z->homeY - 0x32;
+            Effect_Spawn_80069918(0x102, &pos);
+            Obj_PlaySE_80055424(z, 0x6E);
             continue;
         }
         p->rx = (p->rx + p->unk76) % 4096;
@@ -69,8 +69,8 @@ void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *arg0) {
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
             Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
-            Effect_Spawn_80069918(7, &sp10);
-            Effect_SpawnSmoke_8006D5A8(&sp10);
+            Effect_Spawn_80069918(7, &pos);
+            Effect_SpawnSmoke_8006D5A8(&pos);
         }
     }
 }

@@ -25,10 +25,10 @@ typedef struct Ent {
 extern Player D_800EC2A0_player;
 extern void func_80030200(SVECTOR *, SVECTOR *);
 
-s32 ZakoAI_Type6C_PickPathPoint_8013E494(Ent *arg0, s32 arg1) {
-    SVECTOR sp10;
-    SVECTOR sp18;
-    SVECTOR sp20;
+s32 ZakoAI_Type6C_PickPathPoint_8013E494(Ent *self, s32 arg1) {
+    SVECTOR toPlayer;
+    SVECTOR toNext;
+    SVECTOR toPrev;
     s32 d1;
     s32 d2;
     u16 count;
@@ -37,39 +37,39 @@ s32 ZakoAI_Type6C_PickPathPoint_8013E494(Ent *arg0, s32 arg1) {
     Pt8 *next;
     Pt8 *prev;
 
-    if (arg0->unk8E == 0) {
+    if (self->unk8E == 0) {
         return 1;
     }
-    count = arg0->unk8C;
-    idx = arg0->unk8E;
+    count = self->unk8C;
+    idx = self->unk8E;
     if (idx == count - 1) {
         return count - 2;
     }
-    pts = arg0->unk90;
-    sp10.vx = D_800EC2A0_player.posX - arg0->x;
-    sp10.vy = D_800EC2A0_player.posY - arg0->y;
-    sp10.vz = D_800EC2A0_player.posZ - arg0->z;
+    pts = self->unk90;
+    toPlayer.vx = D_800EC2A0_player.posX - self->x;
+    toPlayer.vy = D_800EC2A0_player.posY - self->y;
+    toPlayer.vz = D_800EC2A0_player.posZ - self->z;
     next = &pts[idx + 1];
-    sp18.vx = next->x - arg0->x;
-    sp18.vy = next->y - arg0->y;
-    sp18.vz = next->z - arg0->z;
+    toNext.vx = next->x - self->x;
+    toNext.vy = next->y - self->y;
+    toNext.vz = next->z - self->z;
     prev = &pts[idx - 1];
-    sp20.vx = prev->x - arg0->x;
-    sp20.vy = prev->y - arg0->y;
-    sp20.vz = prev->z - arg0->z;
-    func_80030200(&sp10, &sp10);
-    func_80030200(&sp18, &sp18);
-    func_80030200(&sp20, &sp20);
-    d1 = ((sp10.vx * sp18.vx) + (sp10.vz * sp18.vz)) / 4096;
-    d2 = ((sp10.vx * sp20.vx) + (sp10.vz * sp20.vz)) / 4096;
+    toPrev.vx = prev->x - self->x;
+    toPrev.vy = prev->y - self->y;
+    toPrev.vz = prev->z - self->z;
+    func_80030200(&toPlayer, &toPlayer);
+    func_80030200(&toNext, &toNext);
+    func_80030200(&toPrev, &toPrev);
+    d1 = ((toPlayer.vx * toNext.vx) + (toPlayer.vz * toNext.vz)) / 4096;
+    d2 = ((toPlayer.vx * toPrev.vx) + (toPlayer.vz * toPrev.vz)) / 4096;
     if (arg1 != 0) {
         if (d2 < d1) {
-            return arg0->unk8E - 1;
+            return self->unk8E - 1;
         }
-        return arg0->unk8E + 1;
+        return self->unk8E + 1;
     }
     if (d2 < d1) {
-        return arg0->unk8E + 1;
+        return self->unk8E + 1;
     }
-    return arg0->unk8E - 1;
+    return self->unk8E - 1;
 }

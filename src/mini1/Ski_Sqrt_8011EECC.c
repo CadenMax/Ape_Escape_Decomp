@@ -2,7 +2,7 @@
 
 extern s32 D_8013902C[];
 
-s32 Ski_Sqrt_8011EECC(s32 arg0) {
+s32 Ski_Sqrt_8011EECC(s32 n) {
     s32 *ptr;
     s32 acc;
     s32 delta;
@@ -13,8 +13,8 @@ s32 Ski_Sqrt_8011EECC(s32 arg0) {
     s32 hi;
 
     i = 12;
-    if (arg0 < 0) {
-        arg0 = -arg0;
+    if (n < 0) {
+        n = -n;
     }
     step = 0x1000;
     val = D_8013902C[12];
@@ -24,9 +24,9 @@ s32 Ski_Sqrt_8011EECC(s32 arg0) {
     delta = 0x2000 - val;
 
     while (1) {
-        if (acc >= arg0) {
+        if (acc >= n) {
             i--;
-            if (arg0 == acc) {
+            if (n == acc) {
                 break;
             }
             ptr--;
@@ -45,8 +45,8 @@ s32 Ski_Sqrt_8011EECC(s32 arg0) {
     }
 
     delta = acc - delta;
-    hi = acc - arg0;
-    if (arg0 - delta < hi) {
+    hi = acc - n;
+    if (n - delta < hi) {
         res -= step;
     }
     return res;

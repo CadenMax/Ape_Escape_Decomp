@@ -42,14 +42,14 @@ extern void func_80028CE0(void *);
 extern void func_80028870(void *, s32, s32, s32);
 
 s32 Mod0D8000_MainNotice_80136000(void) {
-    Unk8 sp10;
+    Unk8 rect;
     s16 var_s2;
     s32 temp;
     s32 idx;
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_80136CE0_clearRect;
+    rect = D_80136CE0_clearRect;
     Load_StartList_80011194(D_80136CF8_noticeLoadList);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
@@ -58,7 +58,7 @@ s32 Mod0D8000_MainNotice_80136000(void) {
     func_800286EC(0);
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
 
     D_800EC410_game.db[1].draw.isbg = 1;
@@ -105,7 +105,7 @@ s32 Mod0D8000_MainNotice_80136000(void) {
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
     D_800EC410_game.gameMode = 0xD;
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     return 0;
 }

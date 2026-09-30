@@ -28,8 +28,8 @@ void Ski_InitHeap_8011F5C8(void) {
     D_800BCF8C = &D_800BCF80_heapHead;
 }
 
-char *func_8011F5FC(s32 arg0) {
+char *func_8011F5FC(s32 name) {
     D_80178170_pathBuf[0] = D_80100340_cdPrefix[0];
-    func_80123998(D_80178170_pathBuf[0].s, arg0);
+    func_80123998(D_80178170_pathBuf[0].s, name);
     return D_80178170_pathBuf[0].s;
 }

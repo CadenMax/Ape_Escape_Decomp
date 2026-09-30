@@ -22,15 +22,15 @@ extern Spark D_801423D8_chunks[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-void FinalGet_ChunksBurst_8013D364(SparkSrc *arg0) {
+void FinalGet_ChunksBurst_8013D364(SparkSrc *src) {
     s32 i;
     u16 x;
     u16 y;
     u16 z;
 
-    x = arg0->x;
-    y = arg0->y;
-    z = arg0->z;
+    x = src->x;
+    y = src->y;
+    z = src->z;
     for (i = 79; i >= 0; i--) {
         D_801423D8_chunks[i].unkA = ((RND() >> 8) & 0x1F) + 0x28;
         D_801423D8_chunks[i].x = x + (((RND() >> 8) - 0x80) * 2);

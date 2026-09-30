@@ -8,9 +8,9 @@ typedef struct {
 extern u8 D_801001A8_debugTextVtable[];
 extern void func_80111D40(void);
 
-void Banana_DebugTextDestroy_801070B0(Obj *obj, s32 arg1) {
+void Banana_DebugTextDestroy_801070B0(Obj *obj, s32 flags) {
     obj->unk5044 = D_801001A8_debugTextVtable;
-    if (arg1 & 1) {
+    if (flags & 1) {
         func_80111D40();
     }
 }

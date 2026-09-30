@@ -89,7 +89,7 @@ extern void Boxing_DrawText_80102150(u8 *, u8 *, u8 *, s32, s32, s32);
 
 #define MDL(off) ((Mdl *)(D_800BCE44_models + *(s32 *)(D_800BCE44_models + (off))))
 
-static inline void draw0(Mdl *m, void *mat, s32 arg2) {
+static inline void draw0(Mdl *m, void *mat, s32 ot) {
     s32 buf[0x200];
     SVECTOR *v;
     s32 *out;
@@ -115,10 +115,10 @@ static inline void draw0(Mdl *m, void *mat, s32 arg2) {
         gte_stsxy(out);
         *z = 0;
     }
-    Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, arg2);
+    Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot);
 }
 
-static inline void drawz(Mdl *m, void *mat, s32 arg2, s32 arg3) {
+static inline void drawz(Mdl *m, void *mat, s32 ot, s32 arg3) {
     s32 buf[0x200];
     SVECTOR *v;
     s32 *out;
@@ -147,7 +147,7 @@ static inline void drawz(Mdl *m, void *mat, s32 arg2, s32 arg3) {
         gte_rtps_zst(z, bias);
         v++;
     }
-    Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, arg2 + 0xFFC);
+    Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot + 0xFFC);
 }
 
 void Boxing_DrawScene_801027E0(s32 arg0, s16 arg1) {

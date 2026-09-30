@@ -5,10 +5,10 @@ extern SndSeq D_8017EBB8_sndSeqs[];
 extern SndCtl D_801806C0_sndCtl;
 extern s16 Snd_StartFade_80132574(s16, s16, u16, s16);
 
-s16 Snd_GetTempo_801347E4(s16 arg0) {
+s16 Snd_GetTempo_801347E4(s16 seq) {
     SndSeq *p;
 
     p = D_8017EBB8_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     return p->tempo;
 }

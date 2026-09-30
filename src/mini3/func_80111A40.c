@@ -1,17 +1,17 @@
 #include "ctx.h"
 
 // Psy-Q LIBETC intr.obj internal, same code as main's mini1/mini2 LIBETC_INTR_DMA_278: clears n words.
-void func_80111A40(s32 *arg0, s32 arg1) {
-    s32 *var_a0;
-    s32 var_v0;
+void func_80111A40(s32 *dst, s32 n) {
+    s32 *p;
+    s32 left;
 
-    var_a0 = arg0;
-    var_v0 = arg1 - 1;
-    if (arg1 != 0) {
+    p = dst;
+    left = n - 1;
+    if (n != 0) {
         do {
-            *var_a0 = 0;
-            var_v0 -= 1;
-            var_a0 += 1;
-        } while (var_v0 != -1);
+            *p = 0;
+            left -= 1;
+            p += 1;
+        } while (left != -1);
     }
 }

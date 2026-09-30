@@ -2,10 +2,10 @@
 
 extern s32 D_801176F4_cdReadyCallback;
 
-s32 CdReadyCallback_8010DFC8(s32 arg0) {
-    s32 temp_v0;
+s32 CdReadyCallback_8010DFC8(s32 cb) {
+    s32 old;
 
-    temp_v0 = D_801176F4_cdReadyCallback;
-    D_801176F4_cdReadyCallback = arg0;
-    return temp_v0;
+    old = D_801176F4_cdReadyCallback;
+    D_801176F4_cdReadyCallback = cb;
+    return old;
 }

@@ -26,7 +26,7 @@ extern StructF3F4 *D_8016F3F4_spuRegs;
 extern s32 Snd_WaitTickIdle_80127024(void);
 extern void Snd_SpinDelay_80123490(s32);
 
-void Snd_StopSE_80128F40(s16 arg0) {
+void Snd_StopSE_80128F40(s16 slot) {
     SndSeq *p = D_8016F3F8_sndSeqs;
     SndVoice *e;
     u8 i;
@@ -34,13 +34,13 @@ void Snd_StopSE_80128F40(s16 arg0) {
     if (Snd_WaitTickIdle_80127024() != 0) {
         return;
     }
-    if ((arg0 & 0x7FFF) >= 0x18) {
+    if ((slot & 0x7FFF) >= 0x18) {
         return;
     }
-    if (arg0 >= 0x18) {
+    if (slot >= 0x18) {
         return;
     }
-    p += arg0 & 0x7FFF;
+    p += slot & 0x7FFF;
     if (p->seActive != 0) {
         p->wait = 0;
         p->sePlaying = 0;
@@ -52,8 +52,8 @@ void Snd_StopSE_80128F40(s16 arg0) {
     }
     for (i = 0; i < 0x18; i++) {
         e = &D_8016E370_sndVoices[i];
-        if (e->isSE != 0 && (e->seq == arg0 || e->seq == (arg0 & 0x7FFF))) {
-            if (arg0 & 0x8000) {
+        if (e->isSE != 0 && (e->seq == slot || e->seq == (slot & 0x7FFF))) {
+            if (slot & 0x8000) {
                 D_8016F3F4_spuRegs->unk0[i].unk8 = 0;
                 D_8016F3F4_spuRegs->unk0[i].unkA = 0;
                 e->active = 0;

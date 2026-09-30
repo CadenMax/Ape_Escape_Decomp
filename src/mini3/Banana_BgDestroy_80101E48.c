@@ -8,9 +8,9 @@ typedef struct {
 extern u8 D_80100068_bgVtable[];
 extern void func_80111D40(void);
 
-void Banana_BgDestroy_80101E48(Obj *obj, s32 arg1) {
+void Banana_BgDestroy_80101E48(Obj *obj, s32 flags) {
     obj->unk230 = D_80100068_bgVtable;
-    if (arg1 & 1) {
+    if (flags & 1) {
         func_80111D40();
     }
 }

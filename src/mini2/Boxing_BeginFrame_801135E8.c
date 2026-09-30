@@ -29,7 +29,7 @@ extern void Boxing_PollPads_80113448(void);
 extern void func_80119B08(u8 *, s32);
 extern void Boxing_ResetPrimBuffer_80104CD8(void);
 
-void Boxing_BeginFrame_801135E8(s16 arg0) {
+void Boxing_BeginFrame_801135E8(s16 useAnalog) {
     u32 b;
     u32 old;
     s32 v;
@@ -54,7 +54,7 @@ void Boxing_BeginFrame_801135E8(s16 arg0) {
         b = 0;
     }
     if (D_800BCF28_padState[0] == 2 && (*(s16 *)D_8016A3A0_padBufs & 0xF0FF) == 0x7000) {
-        if (arg0 != 0) {
+        if (useAnalog != 0) {
             if (D_8016A3A0_padBufs[6] < 0x20) {
                 b |= 0x8000;
             }
@@ -87,7 +87,7 @@ void Boxing_BeginFrame_801135E8(s16 arg0) {
         b = 0;
     }
     if (D_800BCF28_padState[1] == 2 && (*(s16 *)&D_8016A3A0_padBufs[0x22] & 0xF0FF) == 0x7000) {
-        if (arg0 != 0) {
+        if (useAnalog != 0) {
             if (D_8016A3A0_padBufs[0x28] < 0x20) {
                 b |= 0x8000;
             }

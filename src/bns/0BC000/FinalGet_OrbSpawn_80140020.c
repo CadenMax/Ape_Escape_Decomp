@@ -21,24 +21,24 @@ extern u16 D_800AE9D0_rand1;
 extern void Sound_PlaySE_800878D0(s32 arg0);
 
 s32 FinalGet_OrbSpawn_80140020(void) {
-    Unk80142940 *p;
+    Unk80142940 *orb;
     s32 i;
     u8 flag;
 
     i = 3;
-    p = D_80142940_orbs;
+    orb = D_80142940_orbs;
     flag = 1;
-    for (; i >= 0; i--, p++) {
-        if (p->unkB == 0) {
-            p->unkB = flag;
-            p->unkA = 0;
+    for (; i >= 0; i--, orb++) {
+        if (orb->unkB == 0) {
+            orb->unkB = flag;
+            orb->unkA = 0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk18 = (D_800AE9D0_rand1 >> 4) & 0xFF0;
+            orb->unk18 = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk1C = ((D_800AE9D0_rand1 >> 2) & 0xC0) - 0x60;
+            orb->unk1C = ((D_800AE9D0_rand1 >> 2) & 0xC0) - 0x60;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk14 = (D_800AE9D0_rand1 >> 4) & 0xFF0;
-            p->unk0 = 0;
+            orb->unk14 = (D_800AE9D0_rand1 >> 4) & 0xFF0;
+            orb->unk0 = 0;
             Sound_PlaySE_800878D0(0x8E);
             return 0;
         }

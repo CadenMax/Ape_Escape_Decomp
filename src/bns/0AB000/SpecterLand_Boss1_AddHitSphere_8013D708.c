@@ -24,26 +24,26 @@ extern Player D_800EC2A0_player;
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
-void SpecterLand_Boss1_AddHitSphere_8013D708(Thing *arg0, s32 arg1, s16 arg2) {
+void SpecterLand_Boss1_AddHitSphere_8013D708(Thing *part, s32 arg1, s16 arg2) {
     s32 dx;
     s32 dz;
     Obj *obj;
 
-    dx = D_800EC2A0_player.posX - arg0->x;
-    dz = D_800EC2A0_player.posZ - arg0->z;
+    dx = D_800EC2A0_player.posX - part->x;
+    dz = D_800EC2A0_player.posZ - part->z;
     if (((dx * dx) + (dz * dz)) > 0x24000) {
-        arg0->obj = 0;
+        part->obj = 0;
         return;
     }
     obj = Collision_AllocShape_80072280();
-    arg0->obj = obj;
+    part->obj = obj;
     if (obj != 0) {
-        arg0->obj->x = arg0->x;
-        arg0->obj->y = arg0->y;
-        arg0->obj->z = arg0->z;
-        arg0->obj->unk20 = arg2;
-        arg0->obj->unk24 = 1;
-        arg0->obj->unk26 = 0x200;
-        Collision_Set_80071EA4(7, arg0->obj, arg1);
+        part->obj->x = part->x;
+        part->obj->y = part->y;
+        part->obj->z = part->z;
+        part->obj->unk20 = arg2;
+        part->obj->unk24 = 1;
+        part->obj->unk26 = 0x200;
+        Collision_Set_80071EA4(7, part->obj, arg1);
     }
 }

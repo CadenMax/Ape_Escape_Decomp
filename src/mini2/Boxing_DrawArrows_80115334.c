@@ -36,7 +36,7 @@ extern Tex D_80136060;
 extern void func_8011C3C8(s32, Spr *);
 extern void func_8011C468(Spr *, s32, s32, s32, s32);
 
-void Boxing_DrawArrows_80115334(Box *o, s32 arg1, u16 flags) {
+void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
     Tex *t;
     s32 y;
 
@@ -52,7 +52,7 @@ void Boxing_DrawArrows_80115334(Box *o, s32 arg1, u16 flags) {
         D_800BCE24_primCursor->u0 = t->unk8;
         D_800BCE24_primCursor->v0 = t->unk8 >> 8;
         D_800BCE24_primCursor->clut = t->unk2;
-        func_8011C3C8(arg1, D_800BCE24_primCursor);
+        func_8011C3C8(ot, D_800BCE24_primCursor);
         D_800BCE24_primCursor++;
     }
     if (flags & 2) {
@@ -65,10 +65,10 @@ void Boxing_DrawArrows_80115334(Box *o, s32 arg1, u16 flags) {
         D_800BCE24_primCursor->u0 = t->unk8 + 0xC;
         D_800BCE24_primCursor->v0 = t->unk8 >> 8;
         D_800BCE24_primCursor->clut = t->unk2;
-        func_8011C3C8(arg1, D_800BCE24_primCursor);
+        func_8011C3C8(ot, D_800BCE24_primCursor);
         D_800BCE24_primCursor++;
     }
     func_8011C468(D_800BCE24_primCursor, 0, 0, t->unk0, 0);
-    func_8011C3C8(arg1, D_800BCE24_primCursor);
+    func_8011C3C8(ot, D_800BCE24_primCursor);
     D_800BCE24_primCursor = (Spr *)((u8 *)D_800BCE24_primCursor + 0xC);
 }

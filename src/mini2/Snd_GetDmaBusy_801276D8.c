@@ -9,13 +9,13 @@ s16 Snd_GetDmaBusy_801276D8(void) {
     return D_80170F1C_sndDmaBusy;
 }
 
-void func_801276E8(s32 arg0) {
+void func_801276E8(s32 callback) {
     SndCtl *p = &D_80170F00_sndCtl;
 
-    if (arg0 == 0) {
+    if (callback == 0) {
         p->dmaCallbackOn = 0;
     } else {
-        D_80170EF8_sndDmaCallback = arg0;
+        D_80170EF8_sndDmaCallback = callback;
         p->dmaCallbackOn = 1;
     }
 }

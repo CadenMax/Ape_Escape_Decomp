@@ -18,26 +18,26 @@ extern u16 D_800AE9D0_rand1;
 extern void SpecterLand_Boss1_SpawnZap_8013E500(SVECTOR *, SVECTOR *, s32, s32, s32);
 
 void SpecterLand_Boss1_UpdatePlayerKnockback_8013F520(void) {
-    SVECTOR sp18;
+    SVECTOR pos;
     Unk1408C0 *p;
     s32 c;
     s32 t;
-    s16 n;
+    s16 timer;
     u16 u;
-    s16 a;
-    s16 b;
-    s16 cc;
+    s16 px;
+    s16 py;
+    s16 pz;
 
-    a = D_800EC2A0_player.posX;
-    b = D_800EC2A0_player.posY;
-    cc = D_800EC2A0_player.posZ;
-    D_801408EC_zapPoint.vx = a;
-    D_801408EC_zapPoint.vy = b - 0x80;
-    D_801408EC_zapPoint.vz = cc;
+    px = D_800EC2A0_player.posX;
+    py = D_800EC2A0_player.posY;
+    pz = D_800EC2A0_player.posZ;
+    D_801408EC_zapPoint.vx = px;
+    D_801408EC_zapPoint.vy = py - 0x80;
+    D_801408EC_zapPoint.vz = pz;
     p = (Unk1408C0 *) ((u8 *) &D_801408EC_zapPoint - 0x2C);
-    n = p->unk1A;
+    timer = p->unk1A;
     u = (u16) p->unk1A;
-    if (n != 0) {
+    if (timer != 0) {
         c = u - 1;
         t = (s16) p->unk1C;
         p->unk1A = c;
@@ -48,12 +48,12 @@ void SpecterLand_Boss1_UpdatePlayerKnockback_8013F520(void) {
         p->unk20 = p->unk20 * 7 / 8;
         if ((c & 3) == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp18.vx = a + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
+            pos.vx = px + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp18.vy = b - (D_800AE9D0_rand1 >> 8);
+            pos.vy = py - (D_800AE9D0_rand1 >> 8);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp18.vz = cc + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
-            SpecterLand_Boss1_SpawnZap_8013E500(&sp18, &D_801408EC_zapPoint, 1, 8, 0x20);
+            pos.vz = pz + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
+            SpecterLand_Boss1_SpawnZap_8013E500(&pos, &D_801408EC_zapPoint, 1, 8, 0x20);
         }
     }
 }

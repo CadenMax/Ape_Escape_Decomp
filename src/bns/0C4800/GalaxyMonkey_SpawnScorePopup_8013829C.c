@@ -10,17 +10,17 @@ typedef struct Entry {
 
 extern Entry D_8013FCD8[];
 
-void GalaxyMonkey_SpawnScorePopup_8013829C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
-    Entry *p;
+void GalaxyMonkey_SpawnScorePopup_8013829C(s16 x, s16 y, s32 text, s32 player) {
+    Entry *popup;
     s32 i;
 
-    for (p = D_8013FCD8, i = 0; i < 6; p++, i++) {
-        if (p->unk8 <= 0) {
-            p->unk0 = arg2;
-            p->unk4 = arg0;
-            p->unk6 = arg1;
-            p->unk8 = 0x3C;
-            p->unkA = (s16) (((0xF1 - arg3) << 6) | 0x37);
+    for (popup = D_8013FCD8, i = 0; i < 6; popup++, i++) {
+        if (popup->unk8 <= 0) {
+            popup->unk0 = text;
+            popup->unk4 = x;
+            popup->unk6 = y;
+            popup->unk8 = 0x3C;
+            popup->unkA = (s16) (((0xF1 - player) << 6) | 0x37);
             return;
         }
     }

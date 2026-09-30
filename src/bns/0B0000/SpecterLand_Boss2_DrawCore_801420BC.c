@@ -48,7 +48,7 @@ extern u8 D_80144394_coreScale[];
 extern s32 SpecterLand_Boss2_DrawPart_8013D1FC(Actor *, u8 *, s32);
 extern void func_800300D0(UnkMtx *, u8 *, u16 *);
 
-void SpecterLand_Boss2_DrawCore_801420BC(Actor *arg0) {
+void SpecterLand_Boss2_DrawCore_801420BC(Actor *self) {
     s32 color;
     s32 x;
 
@@ -58,9 +58,9 @@ void SpecterLand_Boss2_DrawCore_801420BC(Actor *arg0) {
 
     if (D_80144BE8_bossCtl.unk14 != 0) {
         if (D_80144BE8_bossCtl.unk16 == 0) {
-            arg0->unk2C -= D_80144BE8_bossCtl.unk14;
+            self->unk2C -= D_80144BE8_bossCtl.unk14;
         } else {
-            arg0->unk28 -= D_80144BE8_bossCtl.unk14;
+            self->unk28 -= D_80144BE8_bossCtl.unk14;
         }
         D_80144BE8_bossCtl.unk14 += D_80144BE8_bossCtl.unk15;
         D_80144BE8_bossCtl.unk15 += 8;
@@ -83,13 +83,13 @@ void SpecterLand_Boss2_DrawCore_801420BC(Actor *arg0) {
             color = (((x * 8) + 0x80) << 16) | ((x + 0x80) << 8) | 0x80;
             break;
         }
-    } else if (arg0->unk8E == 2) {
+    } else if (self->unk8E == 2) {
         x = D_80144BE8_bossCtl.unk12 & 0xF;
         if (x >= 8) {
             x = 0xF - x;
         }
         color = (x << 4) | 0x10000;
-    } else if (arg0->unk8E < 2) {
+    } else if (self->unk8E < 2) {
         x = D_80144BE8_bossCtl.unk12 & 7;
         if (x >= 4) {
             x = 7 - x;
@@ -97,16 +97,16 @@ void SpecterLand_Boss2_DrawCore_801420BC(Actor *arg0) {
         color = (x << 5) | 0x10000;
     }
 
-    if (SpecterLand_Boss2_DrawPart_8013D1FC(arg0, D_80144394_coreScale, color) != 0) {
+    if (SpecterLand_Boss2_DrawPart_8013D1FC(self, D_80144394_coreScale, color) != 0) {
         return;
     }
 
-    func_800300D0(&D_800F48B0, arg0->unk10 + 0x800, &arg0->unk74);
-    arg0->unk74 += D_800F48B0.tx;
-    arg0->unk76 += D_800F48B0.ty;
-    arg0->unk78 += D_800F48B0.tz;
-    func_800300D0(&D_800F48B0, arg0->unk10 + 0x750, &arg0->unk7C);
-    arg0->unk7C += D_800F48B0.tx;
-    arg0->unk7E += D_800F48B0.ty;
-    arg0->unk80 += D_800F48B0.tz;
+    func_800300D0(&D_800F48B0, self->unk10 + 0x800, &self->unk74);
+    self->unk74 += D_800F48B0.tx;
+    self->unk76 += D_800F48B0.ty;
+    self->unk78 += D_800F48B0.tz;
+    func_800300D0(&D_800F48B0, self->unk10 + 0x750, &self->unk7C);
+    self->unk7C += D_800F48B0.tx;
+    self->unk7E += D_800F48B0.ty;
+    self->unk80 += D_800F48B0.tz;
 }

@@ -8,20 +8,20 @@ typedef struct Unk8016F3F4 {
 
 extern Unk8016F3F4 *D_8016F3F4_spuRegs;
 
-void Snd_SetMasterVolume_80128098(s32 arg0, s32 arg1) {
-    s32 var_a0;
-    s16 var_v1;
+void Snd_SetMasterVolume_80128098(s32 l, s32 r) {
+    s32 volL;
+    s16 volR;
 
-    if (arg0 & 0x80) {
-        var_a0 = (arg0 << 7) + 0x7FFF;
+    if (l & 0x80) {
+        volL = (l << 7) + 0x7FFF;
     } else {
-        var_a0 = arg0 << 7;
+        volL = l << 7;
     }
-    if (arg1 & 0x80) {
-        var_v1 = (arg1 << 7) + 0x7FFF;
+    if (r & 0x80) {
+        volR = (r << 7) + 0x7FFF;
     } else {
-        var_v1 = arg1 << 7;
+        volR = r << 7;
     }
-    D_8016F3F4_spuRegs->unk180 = var_a0;
-    D_8016F3F4_spuRegs->unk182 = var_v1;
+    D_8016F3F4_spuRegs->unk180 = volL;
+    D_8016F3F4_spuRegs->unk182 = volR;
 }

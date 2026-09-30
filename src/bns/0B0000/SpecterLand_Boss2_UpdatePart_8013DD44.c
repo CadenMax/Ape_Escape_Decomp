@@ -57,7 +57,7 @@ extern Actor D_801444F8_bossParts1[];
 extern s32 SpecterLand_Boss2_DrawPart_8013D1FC(Actor *, u8 *, s32);
 extern void func_800300D0(UnkMtx *, u8 *, u16 *);
 
-void SpecterLand_Boss2_UpdatePart_8013DD44(Actor *arg0) {
+void SpecterLand_Boss2_UpdatePart_8013DD44(Actor *self) {
     s32 color;
     s32 x;
     UnkMtx *m;
@@ -65,9 +65,9 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Actor *arg0) {
 
     if (D_80144BE8_bossCtl.unk14 != 0) {
         if (D_80144BE8_bossCtl.unk16 == 0) {
-            arg0->unk2C -= D_80144BE8_bossCtl.unk14;
+            self->unk2C -= D_80144BE8_bossCtl.unk14;
         } else {
-            arg0->unk28 -= D_80144BE8_bossCtl.unk14;
+            self->unk28 -= D_80144BE8_bossCtl.unk14;
         }
         D_80144BE8_bossCtl.unk14 += D_80144BE8_bossCtl.unk15;
         D_80144BE8_bossCtl.unk15 += 8;
@@ -90,13 +90,13 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Actor *arg0) {
             color = (x << 20) | ((x * 3) << 10) | ((x * 8) + 1);
             break;
         }
-    } else if (arg0->unk8E == 2 && arg0->unk8F != 2) {
+    } else if (self->unk8E == 2 && self->unk8F != 2) {
         x = D_80144BE8_bossCtl.unk12 & 0xF;
         if (x >= 8) {
             x = 0xF - x;
         }
         color = (x << 4) | 0x10000;
-    } else if (arg0->unk8E < 2) {
+    } else if (self->unk8E < 2) {
         x = D_80144BFA & 7;
         if (x >= 4) {
             x = 7 - x;
@@ -104,27 +104,27 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Actor *arg0) {
         color = (x << 5) | 0x10000;
     }
 
-    if (SpecterLand_Boss2_DrawPart_8013D1FC(arg0, D_80143D00_partScale, color) != 0) {
+    if (SpecterLand_Boss2_DrawPart_8013D1FC(self, D_80143D00_partScale, color) != 0) {
         return;
     }
 
-    if (arg0 == &D_801444F8_bossParts1[0] || arg0 == &D_801444F8_bossParts1[1] || arg0 == &D_801444F8_bossParts1[4] || arg0 == &D_801444F8_bossParts1[5]) {
-        func_800300D0(&D_800F4810, arg0->unk10 + 0x50, &arg0->unk74);
-        arg0->unk74 += D_800F4810.tx;
-        arg0->unk76 += D_800F4810.ty;
-        arg0->unk78 += D_800F4810.tz;
-        *(V8 *)&arg0->unk7C = *(V8 *)&arg0->unk74;
-    } else if (arg0 == &D_801444F8_bossParts1[2] || arg0 == &D_801444F8_bossParts1[3]) {
+    if (self == &D_801444F8_bossParts1[0] || self == &D_801444F8_bossParts1[1] || self == &D_801444F8_bossParts1[4] || self == &D_801444F8_bossParts1[5]) {
+        func_800300D0(&D_800F4810, self->unk10 + 0x50, &self->unk74);
+        self->unk74 += D_800F4810.tx;
+        self->unk76 += D_800F4810.ty;
+        self->unk78 += D_800F4810.tz;
+        *(V8 *)&self->unk7C = *(V8 *)&self->unk74;
+    } else if (self == &D_801444F8_bossParts1[2] || self == &D_801444F8_bossParts1[3]) {
         m = D_800F48B0;
-        base = arg0->unk10;
-        func_800300D0(m, base + 0x340, &arg0->unk74);
-        arg0->unk74 += m->tx;
-        arg0->unk76 += m->ty;
-        arg0->unk78 += m->tz;
+        base = self->unk10;
+        func_800300D0(m, base + 0x340, &self->unk74);
+        self->unk74 += m->tx;
+        self->unk76 += m->ty;
+        self->unk78 += m->tz;
         m += 3;
-        func_800300D0(m, base + 0x480, &arg0->unk7C);
-        arg0->unk7C += m->tx;
-        arg0->unk7E += m->ty;
-        arg0->unk80 += m->tz;
+        func_800300D0(m, base + 0x480, &self->unk7C);
+        self->unk7C += m->tx;
+        self->unk7E += m->ty;
+        self->unk80 += m->tz;
     }
 }

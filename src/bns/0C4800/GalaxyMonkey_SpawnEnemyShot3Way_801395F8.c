@@ -27,21 +27,21 @@ typedef struct {
 extern void GalaxyMonkey_SpawnEnemyShot_80139508(void *arg0, SVECTOR *arg1, void *arg2);
 extern void GalaxyMonkey_SetSpreadRotation_80139880(s32 arg0);
 
-void GalaxyMonkey_SpawnEnemyShot3Way_801395F8(void *arg0, SVECTOR *arg1, void *arg2) {
+void GalaxyMonkey_SpawnEnemyShot3Way_801395F8(void *pos, SVECTOR *dir, void *kind) {
     Scratch *s;
     s32 i;
     s32 x, y, z;
 
     s = (Scratch *)0x1F800000;
-    GalaxyMonkey_SpawnEnemyShot_80139508(arg0, arg1, arg2);
+    GalaxyMonkey_SpawnEnemyShot_80139508(pos, dir, kind);
     for (i = 1; i >= 0; i--) {
         GalaxyMonkey_SetSpreadRotation_80139880(i);
-        gte_ldv0_t0(arg1);
+        gte_ldv0_t0(dir);
         gte_rtv0();
         gte_stirv(x, y, z);
         s->v.vx = x;
         s->v.vy = y;
         s->v.vz = z;
-        GalaxyMonkey_SpawnEnemyShot_80139508(arg0, &s->v, arg2);
+        GalaxyMonkey_SpawnEnemyShot_80139508(pos, &s->v, kind);
     }
 }

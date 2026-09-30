@@ -14,7 +14,7 @@ extern s16 Snd_OpenSeq_801334E0(s32, u8 *);
 extern void Snd_PlaySeq_801342A0(s32);
 extern s32 Snd_SetSeqVolume_80133C00(s32, s32);
 
-void Ski_PlayBGM_8011E9FC(s16 arg0) {
+void Ski_PlayBGM_8011E9FC(s16 bgm) {
     s16 r;
     u8 *p;
 
@@ -26,13 +26,13 @@ void Ski_PlayBGM_8011E9FC(s16 arg0) {
     }
     D_800BCEF8_bgmVolume = 0x2000;
     D_800BCEE8_bgmFadeStep = 0;
-    if (arg0 >= 0) {
-        if (arg0 == 0) {
+    if (bgm >= 0) {
+        if (bgm == 0) {
             p = D_800BCF08_courseData + ((s32 *)D_800BCF08_courseData)[3];
         } else {
-            p = D_800BCF04_sndTables + ((s32 *)D_800BCF04_sndTables)[arg0 + 1];
+            p = D_800BCF04_sndTables + ((s32 *)D_800BCF04_sndTables)[bgm + 1];
         }
-        D_800BCE3E_bgmIndex = arg0;
+        D_800BCE3E_bgmIndex = bgm;
         do {
             r = Snd_OpenSeq_801334E0(D_800BCE42_bgmBank, p);
             D_800BCE3A_bgmSeq = r;

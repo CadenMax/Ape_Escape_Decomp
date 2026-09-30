@@ -26,7 +26,7 @@ extern s16 D_8014050A __attribute__((section(".data")));
 extern s16 D_8013906C_sinTable[];
 extern void func_8010CD7C(Cam *, s32);
 
-void Ski_CpuSteer_8010EA44(Cam *c, s16 arg1) {
+void Ski_CpuSteer_8010EA44(Cam *c, s16 racer) {
     s16 id;
     s16 v;
     s16 amp;
@@ -37,7 +37,7 @@ void Ski_CpuSteer_8010EA44(Cam *c, s16 arg1) {
     s32 k;
 
     id = D_8016F288_cpuThinkOrder[D_800BCF22_cpuThinkSlot];
-    if (id == arg1) {
+    if (id == racer) {
         func_8010CD7C(c, D_80179D48[id]);
         v = D_8014050A;
         if (v >= 60) {
@@ -47,7 +47,7 @@ void Ski_CpuSteer_8010EA44(Cam *c, s16 arg1) {
                 amp = 32;
             }
             s = (D_8013906C_sinTable[((s16)(k << 8) + D_800BCEAA * 12 + amp * 32) & 0x3FF] * amp) / 256;
-            if (arg1 & 1) {
+            if (racer & 1) {
                 t = c->unk6A + 0x60;
                 c->unk6A = s + t;
                 t = c->unk62 + 0x20;

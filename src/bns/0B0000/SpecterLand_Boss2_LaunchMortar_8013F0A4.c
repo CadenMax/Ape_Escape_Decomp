@@ -24,7 +24,7 @@ extern u16 D_800AE9D0_rand1;
 extern Entry D_80145390_mortars[];
 extern void Effect_Spawn_80069918(s32 arg0, s16 *arg1);
 
-void SpecterLand_Boss2_LaunchMortar_8013F0A4(Thing *arg0) {
+void SpecterLand_Boss2_LaunchMortar_8013F0A4(Thing *self) {
     Entry *p;
     s32 i;
     u16 r;
@@ -40,12 +40,12 @@ void SpecterLand_Boss2_LaunchMortar_8013F0A4(Thing *arg0) {
             r = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = r;
             off = (r >> 8) + 0xFF80;
-            p->unk04 = arg0->unk7C + off;
-            p->unk06 = arg0->unk7E;
+            p->unk04 = self->unk7C + off;
+            p->unk06 = self->unk7E;
             r = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = r;
             off = (r >> 8) + 0xFF80;
-            p->unk08 = arg0->unk80 + off;
+            p->unk08 = self->unk80 + off;
             p->unk0C = 0;
             p->unk10 = 0;
             r = D_800AE9D0_rand1 * 5 + 1;

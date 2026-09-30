@@ -2,7 +2,7 @@
 
 extern s32 Snd_TickLock_80132B24(s32 arg0);
 
-s32 Snd_WaitTickIdle_80132B44(s16 arg0) {
+s32 Snd_WaitTickIdle_80132B44(s16 seq) {
     u32 i;
 
     i = 0;

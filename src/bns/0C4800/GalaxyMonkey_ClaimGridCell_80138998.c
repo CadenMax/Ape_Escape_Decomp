@@ -2,12 +2,12 @@
 
 extern u8 D_8013FBD8[8][8];
 
-s32 GalaxyMonkey_ClaimGridCell_80138998(s32 arg0, s32 arg1) {
+s32 GalaxyMonkey_ClaimGridCell_80138998(s32 posX, s32 posY) {
     s32 x;
     s32 y;
 
-    x = (arg0 + 0x600) / 328;
-    y = (arg1 + 0x400) / 328;
+    x = (posX + 0x600) / 328;
+    y = (posY + 0x400) / 328;
     if (((u32)x >= 8U) || ((u32)y >= 8U)) {
         return -1;
     }

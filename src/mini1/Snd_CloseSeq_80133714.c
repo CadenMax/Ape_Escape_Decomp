@@ -3,12 +3,12 @@
 
 extern SndSeq D_8017EBB8_sndSeqs[];
 
-s16 Snd_CloseSeq_80133714(s16 arg0) {
+s16 Snd_CloseSeq_80133714(s16 seq) {
     SndSeq *p;
     s16 ret;
 
     p = D_8017EBB8_sndSeqs;
-    p += arg0;
+    p += seq;
     if (p->playing == 0) {
         goto zero;
     }

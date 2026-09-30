@@ -12,18 +12,18 @@ typedef struct {
 
 extern Entry D_8013FC48[];
 
-void GalaxyMonkey_Vibrate_8013E8AC(s32 arg0, s32 arg1, u8 arg2, s16 arg3) {
-    Entry *entry = &D_8013FC48[arg0];
+void GalaxyMonkey_Vibrate_8013E8AC(s32 player, s32 motor, u8 power, s16 time) {
+    Entry *entry = &D_8013FC48[player];
 
     if (entry->unk32 != 0) {
-        switch (arg1) {
+        switch (motor) {
         case 0:
-            entry->unkA = arg2;
-            entry->unk34 = arg3;
+            entry->unkA = power;
+            entry->unk34 = time;
             break;
         case 1:
-            entry->unkB = arg2;
-            entry->unk36 = arg3;
+            entry->unkB = power;
+            entry->unk36 = time;
             break;
         }
     }

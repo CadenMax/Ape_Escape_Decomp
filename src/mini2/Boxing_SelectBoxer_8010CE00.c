@@ -68,7 +68,7 @@ extern void func_8011A470(u8 *, Rct *);
 extern void func_8011C3C8(u8 *, void *);
 extern int abs(int);
 
-s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 arg1, u16 flags) {
+s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
     u8 *bufs[4];
     SVECTOR rot;
     Rct r;
@@ -234,7 +234,7 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 arg1, u16 flags) {
         }
         D_8012CF48[i + 3] = -1;
         if (flags & 8) {
-            Boxing_PrintText_80104BA4(arg1 ? D_8012F128_player2Text : D_8012F110_player1Text);
+            Boxing_PrintText_80104BA4(player ? D_8012F128_player2Text : D_8012F110_player1Text);
         }
         Boxing_PrintText_80104BA4(D_8012CF48);
         Boxing_GetTextRect_80104CB4(D_8012CF48, &r);

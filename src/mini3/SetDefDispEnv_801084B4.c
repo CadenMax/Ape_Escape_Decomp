@@ -15,18 +15,18 @@ typedef struct S_801084B4 {
     s8 unk13;
 } S_801084B4;
 
-S_801084B4 *SetDefDispEnv_801084B4(S_801084B4 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
-    arg0->unk0 = arg1;
-    arg0->unk2 = arg2;
-    arg0->unk4 = arg3;
-    arg0->unk8 = 0;
-    arg0->unkA = 0;
-    arg0->unkC = 0;
-    arg0->unkE = 0;
-    arg0->unk11 = 0;
-    arg0->unk10 = 0;
-    arg0->unk13 = 0;
-    arg0->unk12 = 0;
-    arg0->unk6 = arg4;
-    return arg0;
+S_801084B4 *SetDefDispEnv_801084B4(S_801084B4 *env, s16 x, s16 y, s16 w, s32 h) {
+    env->unk0 = x;
+    env->unk2 = y;
+    env->unk4 = w;
+    env->unk8 = 0;
+    env->unkA = 0;
+    env->unkC = 0;
+    env->unkE = 0;
+    env->unk11 = 0;
+    env->unk10 = 0;
+    env->unk13 = 0;
+    env->unk12 = 0;
+    env->unk6 = h;
+    return env;
 }

@@ -9,10 +9,10 @@ typedef struct S_80106BA0 {
     u8 unk2C60;
 } S_80106BA0;
 
-void Banana_CaptionSetMode_80106BA0(S_80106BA0 *arg0, u8 arg1) {
-    *(volatile u8 *)&arg0->unk2C5C = arg1;
-    if (arg0->unk2C5C == 1) {
-        arg0->unk2C60 = 0;
-        arg0->unk2C58 = arg0->unk2C54;
+void Banana_CaptionSetMode_80106BA0(S_80106BA0 *self, u8 mode) {
+    *(volatile u8 *)&self->unk2C5C = mode;
+    if (self->unk2C5C == 1) {
+        self->unk2C60 = 0;
+        self->unk2C58 = self->unk2C54;
     }
 }

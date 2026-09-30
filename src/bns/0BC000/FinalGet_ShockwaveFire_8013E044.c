@@ -25,8 +25,8 @@ typedef struct UnkEntry {
 extern UnkEntry D_801427A0_shockwave[];
 extern void func_80030200(s16 *a, s16 *b);
 
-void FinalGet_ShockwaveFire_8013E044(UnkVec *arg0) {
-    UnkEntry *p;
+void FinalGet_ShockwaveFire_8013E044(UnkVec *pos) {
+    UnkEntry *wave;
     s32 i;
     s32 flag;
     s32 offXZ;
@@ -36,20 +36,20 @@ void FinalGet_ShockwaveFire_8013E044(UnkVec *arg0) {
     flag = 1;
     offXZ = -0x100;
     offY = -0xA00;
-    p = D_801427A0_shockwave;
-    for (; i >= 0; i--, p++) {
-        if (p->unk0A == 0) {
-            p->unk0A = flag;
-            p->unk0B = 0;
-            p->unk1A = 0;
-            p->unk04 = arg0->x;
-            p->unk06 = arg0->y;
-            p->unk08 = arg0->z;
-            p->unk0C = *arg0;
-            p->unk14 = offXZ - arg0->x;
-            p->unk16 = offY - arg0->y;
-            p->unk18 = offXZ - arg0->z;
-            func_80030200(&p->unk14, &p->unk14);
+    wave = D_801427A0_shockwave;
+    for (; i >= 0; i--, wave++) {
+        if (wave->unk0A == 0) {
+            wave->unk0A = flag;
+            wave->unk0B = 0;
+            wave->unk1A = 0;
+            wave->unk04 = pos->x;
+            wave->unk06 = pos->y;
+            wave->unk08 = pos->z;
+            wave->unk0C = *pos;
+            wave->unk14 = offXZ - pos->x;
+            wave->unk16 = offY - pos->y;
+            wave->unk18 = offXZ - pos->z;
+            func_80030200(&wave->unk14, &wave->unk14);
             return;
         }
     }

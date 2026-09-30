@@ -19,13 +19,13 @@ typedef struct {
 extern StructA D_8013FC48[];
 extern StructB D_8013FDB0[];
 
-void GalaxyMonkey_ResetPlayer_8013AE5C(s32 arg0) {
+void GalaxyMonkey_ResetPlayer_8013AE5C(s32 player) {
     StructA *a;
     StructB *b;
 
-    a = &D_8013FC48[arg0];
+    a = &D_8013FC48[player];
     a->unkD = 0;
-    b = &D_8013FDB0[arg0];
+    b = &D_8013FDB0[player];
     b->unk54 = 0;
     a->unk30 = 3;
     a->unk28 = 0;

@@ -36,35 +36,35 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void SpecterLand_Boss1_RumbleStrong_8013D000(void);
 
 // // D_800AF430_zakoHandlers[0] also holds 0x8013F694; that entry belongs to Dinosaur Valley (bns.033000), not to this function.
-void SpecterLand_Boss1_KnockbackPlayer_8013F694(Unk8013F694_Obj *arg0, s32 arg1) {
-    Vec3s sp18;
+void SpecterLand_Boss1_KnockbackPlayer_8013F694(Unk8013F694_Obj *self, s32 div) {
+    Vec3s v;
     s32 x;
     s32 y;
     s32 z;
     s32 tmp;
 
     if (D_801408C0_bossCtl.unk1A == 0) {
-        sp18.x = D_800EC2A0_player.posX - arg0->unk24;
-        sp18.y = 0;
-        sp18.z = D_800EC2A0_player.posZ - arg0->unk2C;
-        func_80030200(&sp18, &sp18);
-        x = sp18.x / arg1;
-        y = sp18.y / arg1;
-        z = sp18.z / arg1;
+        v.x = D_800EC2A0_player.posX - self->unk24;
+        v.y = 0;
+        v.z = D_800EC2A0_player.posZ - self->unk2C;
+        func_80030200(&v, &v);
+        x = v.x / div;
+        y = v.y / div;
+        z = v.z / div;
         D_801408C0_bossCtl.unk1A = 0x14;
         tmp = (u16)D_800EC2A0_player.posX;
-        sp18.x = tmp;
-        sp18.y = D_800EC2A0_player.posY - 0x80;
+        v.x = tmp;
+        v.y = D_800EC2A0_player.posY - 0x80;
         tmp = (u16)D_800EC2A0_player.posZ;
-        sp18.z = tmp;
+        v.z = tmp;
         D_801408C0_bossCtl.unk1C = x;
         D_801408C0_bossCtl.unk1E = y;
         D_801408C0_bossCtl.unk20 = z;
-        Effect_Spawn_80069918(0x112, &sp18, tmp, y);
-        sp18.x = arg0->unk24;
-        sp18.y = D_800EC2A0_player.posY;
-        sp18.z = arg0->unk2C;
-        Effect_SpawnRings_800702E4(&sp18, &D_801403F4_knockbackRing, 1, 0, 0);
+        Effect_Spawn_80069918(0x112, &v, tmp, y);
+        v.x = self->unk24;
+        v.y = D_800EC2A0_player.posY;
+        v.z = self->unk2C;
+        Effect_SpawnRings_800702E4(&v, &D_801403F4_knockbackRing, 1, 0, 0);
         Camera_Shake_80048A20(0);
         Sound_PlaySE_800878D0(0x82);
         Sound_PlaySE_800878D0(0x4B);

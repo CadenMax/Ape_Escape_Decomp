@@ -35,35 +35,35 @@ extern void func_80028CE0(void *);
 extern void func_80028870(void *, s32, s32, s32);
 
 s32 MonkeyBook_Main_80136AB8(void) {
-    Unk8 sp10;
+    Unk8 rect;
     s16 var_s2;
     s32 temp;
     s32 idx;
     s32 i;
-    DrawBuffer *p;
+    DrawBuffer *buf;
 
-    sp10 = D_80138EBC_clearRect;
+    rect = D_80138EBC_clearRect;
     Load_StartList_80011194(D_801391C8_loadList);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
     }
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     i = 0;
-    p = &D_800EC410_game.db[i];
-    p->draw.r0 = 0;
-    p->draw.g0 = 0;
-    p->draw.b0 = 0;
+    buf = &D_800EC410_game.db[i];
+    buf->draw.r0 = 0;
+    buf->draw.g0 = 0;
+    buf->draw.b0 = 0;
     i = 1;
-    p = &D_800EC410_game.db[i];
-    p->draw.r0 = 0;
-    p->draw.g0 = 0;
-    p->draw.b0 = 0;
+    buf = &D_800EC410_game.db[i];
+    buf->draw.r0 = 0;
+    buf->draw.g0 = 0;
+    buf->draw.b0 = 0;
 
     D_800EC410_game.bufIdx = 0;
     MonkeyBook_Init_80136CC4();
@@ -89,7 +89,7 @@ s32 MonkeyBook_Main_80136AB8(void) {
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
     D_800EC410_game.unk816A = D_801391BA_levelIdx;
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     D_800EC410_game.gameMode = 0x15;
     return 0;

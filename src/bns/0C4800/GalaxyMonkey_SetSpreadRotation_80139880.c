@@ -28,13 +28,13 @@
         :                                  \
         : "r"( r0 ) )
 
-void GalaxyMonkey_SetSpreadRotation_80139880(s32 arg0) {
+void GalaxyMonkey_SetSpreadRotation_80139880(s32 flip) {
     s32 a, b;
 
     a = 0x04690F61;
-    if (arg0 != 0) a = 0xFB970F61;
+    if (flip != 0) a = 0xFB970F61;
     b = 0xFB970000;
-    if (arg0 != 0) b = 0x04690000;
+    if (flip != 0) b = 0x04690000;
     gte_ldR11R12(a);
     gte_ldR13R21(b);
     a = 0xF61;

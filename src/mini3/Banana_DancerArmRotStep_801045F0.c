@@ -14,16 +14,16 @@ typedef struct Unk801045F0 {
     /* 0x216 */ Unk801045F0Entry entries[1];
 } Unk801045F0;
 
-s32 Banana_DancerArmRotStep_801045F0(Unk801045F0 *arg0, s32 arg1, s16 arg2) {
+s32 Banana_DancerArmRotStep_801045F0(Unk801045F0 *self, s32 arm, s16 step) {
     s16 cur;
     s16 count;
 
     count = 0;
-    cur = arg0->entries[arg1].unk2;
+    cur = self->entries[arm].unk2;
     do {
-        count += arg2;
-        cur += arg2;
-        if (arg2 >= 0) {
+        count += step;
+        cur += step;
+        if (step >= 0) {
             if (cur >= 0x800) {
                 cur = -0x800;
             }
@@ -32,6 +32,6 @@ s32 Banana_DancerArmRotStep_801045F0(Unk801045F0 *arg0, s32 arg1, s16 arg2) {
                 cur = 0x600;
             }
         }
-    } while (cur != arg0->entries[arg1].unk0);
-    return count / arg0->entries[arg1].unk6;
+    } while (cur != self->entries[arm].unk0);
+    return count / self->entries[arm].unk6;
 }

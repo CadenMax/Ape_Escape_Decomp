@@ -23,7 +23,7 @@ extern Drop D_801427C0_chargeLines[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-void FinalGet_ChargeLinesSpawn_8013EEC0(Src *arg0, s32 arg1) {
+void FinalGet_ChargeLinesSpawn_8013EEC0(Src *src, s32 big) {
     s32 i;
     s16 t;
     Drop *p;
@@ -39,16 +39,16 @@ void FinalGet_ChargeLinesSpawn_8013EEC0(Src *arg0, s32 arg1) {
         p->unk7 = (RND() >> 8) & 1;
         p->unk8 = (RND() >> 8) & 0xF;
         k = -0x24E;
-        if (arg1 != 0) {
-            p->x = arg0->x + (((RND() >> 8) - 0x80) << 4);
+        if (big != 0) {
+            p->x = src->x + (((RND() >> 8) - 0x80) << 4);
             t = ((RND() >> 4) & 0xFF0) - 0xA4E;
-            p->y = arg0->y + t;
-            p->z = arg0->z + (((RND() >> 8) - 0x80) << 4);
+            p->y = src->y + t;
+            p->z = src->z + (((RND() >> 8) - 0x80) << 4);
             p->unkA = k;
         } else {
-            p->x = arg0->x + (((RND() >> 8) - 0x80) << 3);
-            p->y = arg0->y - ((RND() >> 6) & 0x3FC);
-            p->z = arg0->z + (((RND() >> 8) - 0x80) << 3);
+            p->x = src->x + (((RND() >> 8) - 0x80) << 3);
+            p->y = src->y - ((RND() >> 6) & 0x3FC);
+            p->z = src->z + (((RND() >> 8) - 0x80) << 3);
             p->unkA = -0x40;
         }
     }

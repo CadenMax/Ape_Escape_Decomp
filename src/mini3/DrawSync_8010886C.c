@@ -10,9 +10,9 @@ extern void (*D_80116444_gpuPrintf)(void *, s32);
 extern Struct80116440 *D_80116440_gpuJtbPtr;
 extern u8 D_80100370_drawSyncFmt[];
 
-void DrawSync_8010886C(s32 arg0) {
+void DrawSync_8010886C(s32 mode) {
     if (D_8011644A >= 2) {
-        D_80116444_gpuPrintf(&D_80100370_drawSyncFmt, arg0);
+        D_80116444_gpuPrintf(&D_80100370_drawSyncFmt, mode);
     }
-    D_80116440_gpuJtbPtr->unk3C(arg0);
+    D_80116440_gpuJtbPtr->unk3C(mode);
 }

@@ -40,7 +40,7 @@ extern Trk *D_80170F4C_sndChannel;
 extern void Snd_SetKeyOffBit_8012418C(s32, s32);
 extern void Snd_SpinDelay_80123490(s32);
 
-void Snd_StopSeq_80128820(s16 arg0, s16 mode) {
+void Snd_StopSeq_80128820(s16 seq, s16 mode) {
     SndSeq *p;
     u8 flag;
     u8 i;
@@ -48,7 +48,7 @@ void Snd_StopSeq_80128820(s16 arg0, s16 mode) {
 
     flag = 0;
     p = D_8016F3F8_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     D_8016F3F0_sndBankHeader = D_8016ED00_sndBanks[p->bank].unk4;
     if (p->loaded != 1 || D_8016F3F0_sndBankHeader->unk10 == -1 || D_8016ED00_sndBanks[p->bank].unk0 != 1) {
         return;
@@ -98,13 +98,13 @@ void Snd_StopSeq_80128820(s16 arg0, s16 mode) {
     }
     for (i = 0; i < 24; i++) {
         v = &D_8016E370_sndVoices[i];
-        if (v->seq == arg0 && v->isSE == 0) {
+        if (v->seq == seq && v->isSE == 0) {
             v->released = 1;
             v->active = 0;
             v->bend = 0x40;
             v->vibOn = 0;
             v->vibDepth = 0;
-            Snd_SetKeyOffBit_8012418C((u8)arg0, i);
+            Snd_SetKeyOffBit_8012418C((u8)seq, i);
             if (flag) {
                 { Vattr *a = &D_8016F3F4_spuRegs[i]; a->unk8 = 0; a->unkA = 0; }
             }

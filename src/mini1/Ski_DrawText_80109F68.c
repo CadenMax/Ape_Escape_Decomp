@@ -16,7 +16,7 @@ extern s16 D_800BCE98_bufIdx;
 extern Glyph D_80140D30_textGlyphs[][0x80];
 extern void func_80127F58(u8 *, Glyph *);
 
-void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 arg3) {
+void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
     u8 *t;
@@ -35,7 +35,7 @@ void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 arg3) {
                 y += 8;
             }
             if (c >= 0x10) {
-                arg3 = D_800BCE2E_textClut + c - 0x10;
+                clut = D_800BCE2E_textClut + c - 0x10;
             }
         } else {
             if (c != 0x20) {
@@ -45,7 +45,7 @@ void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 arg3) {
                 }
                 g = &D_80140D30_textGlyphs[D_800BCE98_bufIdx][D_800BCEA0_textGlyphCount++];
                 g->unkC = (c & 0xF) << 3;
-                g->unkE = arg3;
+                g->unkE = clut;
                 g->unk8 = x;
                 g->unkA = y;
                 g->unkD = (c & 0x70) >> 1;

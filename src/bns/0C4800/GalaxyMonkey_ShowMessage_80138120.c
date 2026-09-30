@@ -15,11 +15,11 @@ typedef struct Unk8013FCC0 {
 
 extern Unk8013FCC0 D_8013FCC0;
 
-void GalaxyMonkey_ShowMessage_80138120(s16 arg0, s16 arg1, s32 arg2, s16 arg3) {
-    D_8013FCC0.unkC = arg0;
-    D_8013FCC0.unkE = arg1;
-    D_8013FCC0.unk8 = arg2;
-    D_8013FCC0.unk10 = arg3;
+void GalaxyMonkey_ShowMessage_80138120(s16 x, s16 y, s32 text, s16 time) {
+    D_8013FCC0.unkC = x;
+    D_8013FCC0.unkE = y;
+    D_8013FCC0.unk8 = text;
+    D_8013FCC0.unk10 = time;
     D_8013FCC0.unk14 = 1;
     D_8013FCC0.unk12 = 0;
     D_8013FCC0.unk16 = D_8013FCC0.unk0;

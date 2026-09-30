@@ -71,15 +71,15 @@ s32 func_801182B8(u16 *tbl, s16 flag) {
     return 0;
 }
 
-void func_801183DC(s32 arg0, s16 arg1) {
-    D_8012EEC0_roundClockText.unk8 = arg0 + 0x31;
-    D_8012EEC0_roundClockText.unkC = arg1 / 10 + 0x30;
-    D_8012EEC0_roundClockText.unkE = arg1 % 10 + 0x30;
+void func_801183DC(s32 roundNo, s16 secs) {
+    D_8012EEC0_roundClockText.unk8 = roundNo + 0x31;
+    D_8012EEC0_roundClockText.unkC = secs / 10 + 0x30;
+    D_8012EEC0_roundClockText.unkE = secs % 10 + 0x30;
     Boxing_PrintText_80104BA4(&D_8012EEC0_roundClockText);
 }
 
-void func_80118450(s16 arg0) {
-    D_8012EED4_trainingTimeText.unk6 = arg0 / 10 + 0x30;
-    D_8012EED4_trainingTimeText.unk8 = arg0 % 10 + 0x30;
+void func_80118450(s16 secs) {
+    D_8012EED4_trainingTimeText.unk6 = secs / 10 + 0x30;
+    D_8012EED4_trainingTimeText.unk8 = secs % 10 + 0x30;
     Boxing_PrintText_80104BA4(&D_8012EED4_trainingTimeText);
 }

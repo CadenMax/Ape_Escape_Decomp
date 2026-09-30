@@ -8,9 +8,9 @@ typedef struct Unk88 {
 
 extern void Obj_Countdown_800558AC(Zako *arg0, s32 arg1);
 
-void ZakoAI_Type6C_StartShoot_8013EB00(Zako *arg0) {
-    arg0->state = 4;
-    arg0->anim = 2;
-    arg0->animFrame = ((Unk88 *)arg0->animTable)->unk8;
-    Obj_Countdown_800558AC(arg0, 0x3C);
+void ZakoAI_Type6C_StartShoot_8013EB00(Zako *z) {
+    z->state = 4;
+    z->anim = 2;
+    z->animFrame = ((Unk88 *)z->animTable)->unk8;
+    Obj_Countdown_800558AC(z, 0x3C);
 }

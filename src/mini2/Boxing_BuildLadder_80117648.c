@@ -11,7 +11,7 @@ extern s16 D_8012EDF8_strengthTable[];
 extern Slot D_80147770_ladder[];
 extern s32 Boxing_Rand_80111D38(void);
 
-void Boxing_BuildLadder_80117648(s16 arg0) {
+void Boxing_BuildLadder_80117648(s16 playerId) {
     s16 ids[20];
     s16 keys[20];
     s16 i;
@@ -42,7 +42,7 @@ void Boxing_BuildLadder_80117648(s16 arg0) {
     }
     for (i = 0; i < 5; i++) {
         k = (i * 19) / 4;
-        if (ids[k] == arg0) {
+        if (ids[k] == playerId) {
             k -= (k != 0) ? 1 : -1;
         }
         D_80147770_ladder[i].unk0 = ids[k];
@@ -79,7 +79,7 @@ void Boxing_BuildLadder_80117648(s16 arg0) {
         }
         p->unk4 = k;
     }
-    D_80147770_ladder[5].unk0 = arg0;
+    D_80147770_ladder[5].unk0 = playerId;
     D_80147770_ladder[5].unk2 = 0;
     D_80147770_ladder[5].unk4 = 0;
     D_80147770_ladder[5].unk6 = 0;

@@ -22,23 +22,23 @@ extern Particle D_801429C0_floorDebris[32];
 
 extern s16 Ground_GetHeight_80043420(s16, s16, s16);
 
-void FinalGet_FloorDebrisSpawn_801407E4(UPos *arg0, s32 arg1) {
+void FinalGet_FloorDebrisSpawn_801407E4(UPos *pos, s32 count) {
     s32 i;
-    s16 ang;
+    s16 groundY;
     u16 x;
     u16 y;
     u16 z;
 
-    x = arg0->x;
-    y = arg0->y;
-    z = arg0->z;
-    ang = Ground_GetHeight_80043420((s16) arg0->x, (s16) arg0->y, (s16) arg0->z);
+    x = pos->x;
+    y = pos->y;
+    z = pos->z;
+    groundY = Ground_GetHeight_80043420((s16) pos->x, (s16) pos->y, (s16) pos->z);
 
     for (i = 0x1F; i >= 0; i--) {
         if (D_801429C0_floorDebris[i].unkB == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             D_801429C0_floorDebris[i].unkB = ((D_800AE9D0_rand1 >> 8) & 0x1F) + 0x28;
-            D_801429C0_floorDebris[i].unk6 = ang;
+            D_801429C0_floorDebris[i].unk6 = groundY;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             D_801429C0_floorDebris[i].unk0 = x + (((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 2);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -51,8 +51,8 @@ void FinalGet_FloorDebrisSpawn_801407E4(UPos *arg0, s32 arg1) {
             D_801429C0_floorDebris[i].unk9 = -((D_800AE9D0_rand1 >> 8) & 0x1F) - 0x18;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             D_801429C0_floorDebris[i].unkA = ((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 4;
-            arg1--;
-            if (arg1 == 0) {
+            count--;
+            if (count == 0) {
                 return;
             }
         }

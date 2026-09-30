@@ -24,21 +24,21 @@ typedef struct Vec3s {
 extern s32 ZakoAI_Type6B_FindFreePuff_8013EF20(void);
 extern Unk8013EF5C D_80144A28_type6BPuffs[];
 
-void ZakoAI_Type6B_SpawnPuff_8013EF5C(Vec3s *arg0, Vec3s *arg1, s8 arg2, s8 arg3) {
+void ZakoAI_Type6B_SpawnPuff_8013EF5C(Vec3s *pos, Vec3s *vel, s8 slot, s8 kind) {
     s32 idx;
     Unk8013EF5C *p;
 
     idx = ZakoAI_Type6B_FindFreePuff_8013EF20();
     if (idx != -1) {
         p = &D_80144A28_type6BPuffs[idx];
-        p->unk0 = arg0->x;
-        p->unk2 = arg0->y;
-        p->unk4 = arg0->z;
-        p->unk8 = arg1->x;
-        p->unkA = arg1->y;
-        p->unkC = arg1->z;
+        p->unk0 = pos->x;
+        p->unk2 = pos->y;
+        p->unk4 = pos->z;
+        p->unk8 = vel->x;
+        p->unkA = vel->y;
+        p->unkC = vel->z;
         p->unk10 = 8;
-        p->unk12 = arg2;
-        p->unk13 = arg3;
+        p->unk12 = slot;
+        p->unk13 = kind;
     }
 }

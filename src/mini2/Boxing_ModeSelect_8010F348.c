@@ -83,7 +83,7 @@ extern void func_8011A470(u8 *, Rct *);
 extern void Boxing_PlaySE_80112038(s32);
 extern int abs(int);
 
-s16 Boxing_ModeSelect_8010F348(s16 arg0) {
+s16 Boxing_ModeSelect_8010F348(s16 initial) {
     u8 *bufs[6];
     SVECTOR rot;
     VECTOR sc;
@@ -109,7 +109,7 @@ s16 Boxing_ModeSelect_8010F348(s16 arg0) {
     s32 z;
     u8 *txt;
 
-    cur = arg0;
+    cur = initial;
     dst = D_80159FA0;
     for (i = 0; i < 3; i++) {
         base = (u8 *)D_800BCE44_models;

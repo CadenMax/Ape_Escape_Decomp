@@ -160,30 +160,30 @@ void func_8013415C(s16 arg0, s16 arg1) {
     }
 }
 
-void func_801341E8(s16 arg0, s16 arg1) {
-    s16 var_a2;
-    s16 var_v1;
+void func_801341E8(s16 left, s16 right) {
+    s16 l;
+    s16 r;
 
-    var_a2 = arg0 << 8;
-    var_v1 = arg1 << 8;
+    l = left << 8;
+    r = right << 8;
     if (D_801806F2_sndMono != 0) {
-        var_v1 = Snd_MonoMix_80132920((s8) arg0 << 8, (s8) arg1 << 8);
-        var_a2 = var_v1;
+        r = Snd_MonoMix_80132920((s8) left << 8, (s8) right << 8);
+        l = r;
     }
-    D_8017EBB4_spuRegs->unk1B0 = var_a2;
-    D_8017EBB4_spuRegs->unk1B2 = var_v1;
+    D_8017EBB4_spuRegs->unk1B0 = l;
+    D_8017EBB4_spuRegs->unk1B2 = r;
 }
 
-void func_80134244(s16 arg0, s16 arg1) {
-    s16 var_a2;
-    s16 var_v1;
+void func_80134244(s16 left, s16 right) {
+    s16 l;
+    s16 r;
 
-    var_a2 = arg0 << 8;
-    var_v1 = arg1 << 8;
+    l = left << 8;
+    r = right << 8;
     if (D_801806F2_sndMono != 0) {
-        var_v1 = Snd_MonoMix_80132920((s8) arg0 << 8, (s8) arg1 << 8);
-        var_a2 = var_v1;
+        r = Snd_MonoMix_80132920((s8) left << 8, (s8) right << 8);
+        l = r;
     }
-    D_8017EBB4_spuRegs->unk1B4 = var_a2;
-    D_8017EBB4_spuRegs->unk1B6 = var_v1;
+    D_8017EBB4_spuRegs->unk1B4 = l;
+    D_8017EBB4_spuRegs->unk1B6 = r;
 }

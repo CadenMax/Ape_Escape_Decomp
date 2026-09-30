@@ -3,15 +3,15 @@
 extern s16 D_80170F30_sndReverbType;
 extern u16 D_8013590C_sndReverbTable[];
 
-void Snd_SetReverbType_80127CE8(s16 arg0) {
+void Snd_SetReverbType_80127CE8(s16 type) {
     u16 *p = (u16 *)0x1F801C00;
     s16 idx;
     u16 i;
     s32 j;
 
-    D_80170F30_sndReverbType = arg0;
-    if (arg0 != 0) {
-        idx = arg0 - 1;
+    D_80170F30_sndReverbType = type;
+    if (type != 0) {
+        idx = type - 1;
         p[0xCD] = 0;
         p[0xCC] = 0;
         p[0xD5] |= 0x80;

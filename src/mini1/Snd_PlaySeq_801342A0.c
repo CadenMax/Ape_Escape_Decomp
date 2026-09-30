@@ -16,14 +16,14 @@ extern SndSeq D_8017EBB8_sndSeqs[];
 extern Struct8017E4C0 D_8017E4C0_sndBanks[];
 extern Struct8017EBB0 *D_8017EBB0_sndBankHeader;
 
-void Snd_PlaySeq_801342A0(s16 arg0) {
+void Snd_PlaySeq_801342A0(s16 seq) {
     SndSeq *p;
     Struct8017EBB0 *q;
     u8 t;
     s32 v;
 
     p = D_8017EBB8_sndSeqs;
-    p += arg0;
+    p += seq;
     q = D_8017E4C0_sndBanks[p->bank].unk4;
     D_8017EBB0_sndBankHeader = q;
     t = p->loaded;

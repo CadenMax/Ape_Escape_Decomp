@@ -62,8 +62,8 @@ extern void func_801257E8(u8 *);
 extern void Ski_StepBGMFade_8011F500(void);
 extern void Snd_Tick_8012D298(void);
 
-// Pressed-button masks: D_800BCE70_pad1Held/D_800BCF18_pad1Pressed for pad 1, D_800BCE78_pad2Held/D_800BCF1C_pad2Pressed for pad 2, D_800BCE5C_padHeld/D_800BCEFC_padPressed combined (held/new). Stick-as-dpad when arg0 != 0.
-void Ski_StartFrame_8011FADC(s16 arg0) {
+// Pressed-button masks: D_800BCE70_pad1Held/D_800BCF18_pad1Pressed for pad 1, D_800BCE78_pad2Held/D_800BCF1C_pad2Pressed for pad 2, D_800BCE5C_padHeld/D_800BCEFC_padPressed combined (held/new). Stick-as-dpad when stick != 0.
+void Ski_StartFrame_8011FADC(s16 stick) {
     s16 i;
     s32 k;
     s32 v;
@@ -104,7 +104,7 @@ void Ski_StartFrame_8011FADC(s16 arg0) {
         } else {
             b = ~((D_80179BD0_padBufs[k].b2 << 8) | D_80179BD0_padBufs[k].b3);
         }
-        if (arg0 != 0) {
+        if (stick != 0) {
             k = D_800BCEB8_leftStickX[i];
             if (k < -0x40) {
                 b |= 0x8000;

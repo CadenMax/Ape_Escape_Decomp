@@ -6,7 +6,7 @@ extern SndVoice D_8016E370_sndVoices[];
 extern u32 D_8016F3D4_sndSeqData;
 extern u8 *D_80170F4C_sndChannel;
 
-void Snd_CtlModulation_801248FC(u8 arg0) {
+void Snd_CtlModulation_801248FC(u8 seq) {
     SndSeq *p;
     SndVoice *e;
     SndVoice *e2;
@@ -16,7 +16,7 @@ void Snd_CtlModulation_801248FC(u8 arg0) {
     u8 i;
 
     p = D_8016F3F8_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     i = 0;
     if (p->sePlaying != 0) {
         for (; i < 0x18; i++) {
@@ -24,7 +24,7 @@ void Snd_CtlModulation_801248FC(u8 arg0) {
             if (e->isSE == 1) {
                 q = (u8 *)(p->pos + D_8016F3D4_sndSeqData);
                 if ((e->tag == q[3]) && (e->note == q[4]) && (e->bank == p->bank) &&
-                    (e->seq == arg0) && (e->active == 1)) {
+                    (e->seq == seq) && (e->active == 1)) {
                     tmp = q[2];
                     e->vibOn = e->active;
                     e->vibDepth = tmp;
@@ -37,7 +37,7 @@ void Snd_CtlModulation_801248FC(u8 arg0) {
         for (; i < 0x18; i++) {
             e2 = &D_8016E370_sndVoices[i];
             if ((e2->midiCh == (p->status & 0xF)) && (e2->bank == p->bank) &&
-                (e2->seq == arg0) && (e2->active == 1)) {
+                (e2->seq == seq) && (e2->active == 1)) {
                 tmp2 = ((u8 *)(p->pos + D_8016F3D4_sndSeqData))[2];
                 e2->vibOn = e2->active;
                 e2->vibDepth = tmp2;

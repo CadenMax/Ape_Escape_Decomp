@@ -57,51 +57,51 @@ typedef struct Obj {
 
 extern MATRIX D_8012CC88;
 
-void Boxing_ResetBoxerState_80104DC8(Obj *arg0) {
+void Boxing_ResetBoxerState_80104DC8(Obj *o) {
     s16 i;
 
-    arg0->unkA = arg0->unkC = 0;
-    arg0->unkE = arg0->unk10 = 0;
-    arg0->unk14 = arg0->unk18 = 0;
-    arg0->unk1C = arg0->unk20 = 0;
-    arg0->unk24 = arg0->unk28 = 0;
-    arg0->unk2C = arg0->unk30 = 0;
-    arg0->unk34 = arg0->unk36 = arg0->unk38 = 0;
-    arg0->unk3A = arg0->unk3C = arg0->unk3E = 0;
-    arg0->unk40 = arg0->unk42 = 0;
-    arg0->unk44 = arg0->unk46 = 0;
-    arg0->unk29C = D_8012CC88;
-    arg0->unk2BC = D_8012CC88;
+    o->unkA = o->unkC = 0;
+    o->unkE = o->unk10 = 0;
+    o->unk14 = o->unk18 = 0;
+    o->unk1C = o->unk20 = 0;
+    o->unk24 = o->unk28 = 0;
+    o->unk2C = o->unk30 = 0;
+    o->unk34 = o->unk36 = o->unk38 = 0;
+    o->unk3A = o->unk3C = o->unk3E = 0;
+    o->unk40 = o->unk42 = 0;
+    o->unk44 = o->unk46 = 0;
+    o->unk29C = D_8012CC88;
+    o->unk2BC = D_8012CC88;
 
     for (i = 0; i < 2; i++) {
-        arg0->unk2DC[i].vx = arg0->unk2DC[i].vy = arg0->unk2DC[i].vz = 0;
-        arg0->unk2EC[i] = arg0->unk2DC[i];
-        arg0->unk2FC[i] = arg0->unk2DC[i];
+        o->unk2DC[i].vx = o->unk2DC[i].vy = o->unk2DC[i].vz = 0;
+        o->unk2EC[i] = o->unk2DC[i];
+        o->unk2FC[i] = o->unk2DC[i];
     }
 
     for (i = 0; i < 17; i++) {
-        arg0->unk214[i].vx = 0;
-        arg0->unk214[i].vy = 0;
-        arg0->unk214[i].vz = 0;
+        o->unk214[i].vx = 0;
+        o->unk214[i].vy = 0;
+        o->unk214[i].vz = 0;
     }
 
-    arg0->unk324 = 0;
-    arg0->unk326 = 0;
-    arg0->unk328 = 0;
-    arg0->unk32A = 0;
-    arg0->unk330 = 0;
-    arg0->unk36E = arg0->unk370 = 0;
+    o->unk324 = 0;
+    o->unk326 = 0;
+    o->unk328 = 0;
+    o->unk32A = 0;
+    o->unk330 = 0;
+    o->unk36E = o->unk370 = 0;
 
     for (i = 0; i < 2; i++) {
-        arg0->unk372[i] = 0;
-        arg0->unk376[i] = 0;
-        arg0->unk37A[i] = 0;
+        o->unk372[i] = 0;
+        o->unk376[i] = 0;
+        o->unk37A[i] = 0;
     }
 
     for (i = 0; i < 8; i++) {
-        arg0->unk37E[i] = arg0->unk38E[i] = 0;
+        o->unk37E[i] = o->unk38E[i] = 0;
     }
 
-    arg0->unk39E = 0;
-    arg0->unk770 = arg0->unk772 = arg0->unk774 = arg0->unk776 = 0;
+    o->unk39E = 0;
+    o->unk770 = o->unk772 = o->unk774 = o->unk776 = 0;
 }

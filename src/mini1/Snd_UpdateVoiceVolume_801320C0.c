@@ -31,7 +31,7 @@ extern StructF *D_8018070C_sndChannel;
 extern s16 *D_8017EBB4_spuRegs;
 extern s16 Snd_VoiceSpuVolume_80132224(s32 arg0, s32 arg1);
 
-void Snd_UpdateVoiceVolume_801320C0(u8 arg0) {
+void Snd_UpdateVoiceVolume_801320C0(u8 voice) {
     SndVoice *tblA;
     SndVoice *a;
     SndSeq *b;
@@ -39,7 +39,7 @@ void Snd_UpdateVoiceVolume_801320C0(u8 arg0) {
 
     b = D_8017EBB8_sndSeqs;
     tblA = D_8017DB30_sndVoices;
-    a = &tblA[arg0];
+    a = &tblA[voice];
     b = &b[a->seq];
     if (a->isSE != 0) {
         D_8017EBB0_sndBankHeader = D_8017E4C0_sndBanks[b->bank].unk4;
@@ -47,8 +47,8 @@ void Snd_UpdateVoiceVolume_801320C0(u8 arg0) {
     } else {
         D_8018070C_sndChannel = &((StructG *)b->data)->unk10[a->midiCh];
     }
-    D_8017DB30_sndVoices[arg0].volChan = D_8018070C_sndChannel->unkE;
-    off = arg0 * 16;
-    *(s16 *)((u8 *)D_8017EBB4_spuRegs + off) = Snd_VoiceSpuVolume_80132224(arg0, 0);
-    *(s16 *)((u8 *)D_8017EBB4_spuRegs + off + 2) = Snd_VoiceSpuVolume_80132224(arg0, 1);
+    D_8017DB30_sndVoices[voice].volChan = D_8018070C_sndChannel->unkE;
+    off = voice * 16;
+    *(s16 *)((u8 *)D_8017EBB4_spuRegs + off) = Snd_VoiceSpuVolume_80132224(voice, 0);
+    *(s16 *)((u8 *)D_8017EBB4_spuRegs + off + 2) = Snd_VoiceSpuVolume_80132224(voice, 1);
 }

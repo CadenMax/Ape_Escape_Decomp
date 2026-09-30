@@ -93,7 +93,7 @@ extern void func_80128008(SubA *, s32);
 extern void func_80128148(SubB *, s32, s32, s32, s32);
 extern void func_80124588(u8 *, u8 *, ...);
 
-static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
+static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
     u8 *t;
@@ -112,7 +112,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
                 y += 8;
             }
             if (c >= 0x10) {
-                arg3 = D_800BCE2E_textClut + c - 0x10;
+                clut = D_800BCE2E_textClut + c - 0x10;
             }
         } else {
             if (c != 0x20) {
@@ -122,7 +122,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
                 }
                 g = &D_80140D30_textGlyphs[D_800BCE98_bufIdx][D_800BCEA0_textGlyphCount++];
                 g->unkC = (c & 0xF) << 3;
-                g->unkE = arg3;
+                g->unkE = clut;
                 g->unk8 = x;
                 g->unkA = y;
                 g->unkD = (c & 0x70) >> 1;
@@ -133,7 +133,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
     }
 }
 
-void Ski_DrawHud2P_80103A88(s16 arg0) {
+void Ski_DrawHud2P_80103A88(s16 active) {
     u8 buf[0x40];
     u8 *ot;
     s16 i;
@@ -155,7 +155,7 @@ void Ski_DrawHud2P_80103A88(s16 arg0) {
     Box *b;
 
     ot = D_800BCE6C_curOt + 0x10F8;
-    if (arg0 != 0) {
+    if (active != 0) {
         for (i = 1; i >= 0; i--) {
             if (D_8015DA08_messageTimers[i] == 0) {
                 continue;

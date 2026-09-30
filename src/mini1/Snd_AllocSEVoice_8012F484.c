@@ -4,7 +4,7 @@
 extern SndVoice D_8017DB30_sndVoices[24];
 extern SndCtl D_801806C0_sndCtl;
 
-u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 arg1) {
+u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
     SndCtl *g;
     u8 i;
     u8 j;
@@ -42,7 +42,7 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 arg1) {
                     }
                 }
             }
-            if (D_8017DB30_sndVoices[found].sePriority <= arg1) {
+            if (D_8017DB30_sndVoices[found].sePriority <= priority) {
                 for (j = 0; j < 0x18; j++) {
                     w = D_8017DB30_sndVoices[j].age;
                     if (min < w && w != 0xFFFF) {

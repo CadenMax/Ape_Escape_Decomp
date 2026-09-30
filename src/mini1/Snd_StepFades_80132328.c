@@ -18,14 +18,14 @@ extern void Snd_SetSeqVolume_80133C00(u8, u8);
 extern void Snd_SetChannelVolume_801327D0(s16, u8, u8);
 extern void Snd_StopSeq_80134340(u8, s32);
 
-void Snd_StepFades_80132328(u8 arg0) {
+void Snd_StepFades_80132328(u8 seq) {
     SndSeq *p;
     u8 i;
     u8 j;
     u8 count;
 
     p = D_8017EBB8_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     count = 0;
     if (p->fading == 0) {
         return;
@@ -40,7 +40,7 @@ void Snd_StepFades_80132328(u8 arg0) {
             } else {
                 D_80180708->unk0 = p->fade.f.mTarget[0];
             }
-            Snd_SetSeqVolume_80133C00(arg0, D_80180708->unk0);
+            Snd_SetSeqVolume_80133C00(seq, D_80180708->unk0);
             count++;
         }
     }
@@ -54,7 +54,7 @@ void Snd_StepFades_80132328(u8 arg0) {
             } else {
                 D_8018070C_sndChannel->unk3 = p->fade.f.target[i];
             }
-            Snd_SetChannelVolume_801327D0(arg0, i, D_8018070C_sndChannel->unk3);
+            Snd_SetChannelVolume_801327D0(seq, i, D_8018070C_sndChannel->unk3);
             count++;
         }
         D_8018070C_sndChannel++;
@@ -68,7 +68,7 @@ void Snd_StepFades_80132328(u8 arg0) {
         }
         if (p->fadeStop != 0) {
             p->fadeStop = 0;
-            Snd_StopSeq_80134340(arg0, 1);
+            Snd_StopSeq_80134340(seq, 1);
         }
         p->fading = 0;
     }

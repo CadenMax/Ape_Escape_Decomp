@@ -4,12 +4,12 @@
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern u8 *D_8016F3D4_sndSeqData;
 
-s32 Snd_ReadEvent_8012605C(u8 arg0) {
+s32 Snd_ReadEvent_8012605C(u8 seq) {
     SndSeq *p;
     u8 c;
 
     p = D_8016F3F8_sndSeqs;
-    p = &p[arg0];
+    p = &p[seq];
     c = D_8016F3D4_sndSeqData[p->pos];
     if (c & 0x80) {
         p->runStatus = c;

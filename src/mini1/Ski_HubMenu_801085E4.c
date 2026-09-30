@@ -118,7 +118,7 @@ extern void Ski_DrawMenuBackground_80105118(void);
 extern void func_80127F58(u8 *, void *);
 extern void Ski_PlaySE_8011F2E0(s32);
 
-static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
+static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
     u8 *t;
@@ -137,7 +137,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
                 y += 8;
             }
             if (c >= 0x10) {
-                arg3 = D_800BCE2E_textClut + c - 0x10;
+                clut = D_800BCE2E_textClut + c - 0x10;
             }
         } else {
             if (c != 0x20) {
@@ -147,7 +147,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 arg3) {
                 }
                 g = &D_80140D30_textGlyphs[D_800BCE98_bufIdx][D_800BCEA0_textGlyphCount++];
                 g->u = (c & 0xF) << 3;
-                g->clut = arg3;
+                g->clut = clut;
                 g->x = x;
                 g->y = y;
                 g->v = (c & 0x70) >> 1;

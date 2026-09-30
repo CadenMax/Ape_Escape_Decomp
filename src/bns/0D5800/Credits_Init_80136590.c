@@ -24,7 +24,7 @@ extern void func_80028870(Struct8 *, int, int, int);
 extern void func_800286EC(int);
 
 void Credits_Init_80136590(void) {
-    Struct8 sp10;
+    Struct8 rect;
 
     D_801380C0.unk0 = 2;
     D_801380C0.unk4 = 0;
@@ -36,7 +36,7 @@ void Credits_Init_80136590(void) {
     D_801380C0.unk18 = 0;
     D_801380C0.unk1C = 0;
     D_801380C0.unk20 = 0;
-    sp10 = D_80137838_vramClearRect;
-    func_80028870(&sp10, 0, 0, 0);
+    rect = D_80137838_vramClearRect;
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
 }

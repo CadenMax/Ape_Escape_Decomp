@@ -32,46 +32,46 @@ extern StructB D_8013FDB0[];
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void GalaxyMonkey_DrawShip_8013AF54(StructB *);
 
-void GalaxyMonkey_ShipFlyIn_8013B000(s32 arg0) {
-    StructA *a;
-    StructB *b;
+void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
+    StructA *st;
+    StructB *ship;
     s32 old;
-    s32 val;
+    s32 next;
     s32 delta;
 
-    a = &D_8013FC48[arg0];
-    b = &D_8013FDB0[arg0];
+    st = &D_8013FC48[player];
+    ship = &D_8013FDB0[player];
 
-    switch (a->unkE) {
+    switch (st->unkE) {
     case 0:
-        old = b->unk24;
-        val = Math_StepToward_800463C4(old, 0, 0x10);
-        if (old == val) {
-            a->unkE = 1;
+        old = ship->unk24;
+        next = Math_StepToward_800463C4(old, 0, 0x10);
+        if (old == next) {
+            st->unkE = 1;
         }
-        b->unk24 = val;
+        ship->unk24 = next;
         break;
     case 1:
         delta = 0x200;
-        if (arg0 == 0) {
+        if (player == 0) {
             delta = -0x200;
         }
-        b->unk24 = Math_StepToward_800463C4(b->unk24, delta, 0x10);
-        b->unk28 = Math_StepToward_800463C4(b->unk28, 0x3D8, 0x10);
-        b->unk2C = Math_StepToward_800463C4(b->unk2C, 0xA40, 0x10);
-        b->unk60 = Math_StepToward_800463C4(b->unk60, 0, 0x3F);
-        b->unk62 = Math_StepToward_800463C4(b->unk62, -0x1000, 0x3F);
-        b->unk64 = Math_StepToward_800463C4(b->unk64, 0, 0x3F);
-        b->unk68 = Math_StepToward_800463C4(b->unk68, 0, 0x3F);
-        b->unk6A = Math_StepToward_800463C4(b->unk6A, 0, 0x3F);
-        b->unk6C = Math_StepToward_800463C4(b->unk6C, 0x1000, 0x3F);
-        if (b->unk2C == 0xA40) {
-            a->unkD = 3;
-            b->unk4C = 0xB4;
+        ship->unk24 = Math_StepToward_800463C4(ship->unk24, delta, 0x10);
+        ship->unk28 = Math_StepToward_800463C4(ship->unk28, 0x3D8, 0x10);
+        ship->unk2C = Math_StepToward_800463C4(ship->unk2C, 0xA40, 0x10);
+        ship->unk60 = Math_StepToward_800463C4(ship->unk60, 0, 0x3F);
+        ship->unk62 = Math_StepToward_800463C4(ship->unk62, -0x1000, 0x3F);
+        ship->unk64 = Math_StepToward_800463C4(ship->unk64, 0, 0x3F);
+        ship->unk68 = Math_StepToward_800463C4(ship->unk68, 0, 0x3F);
+        ship->unk6A = Math_StepToward_800463C4(ship->unk6A, 0, 0x3F);
+        ship->unk6C = Math_StepToward_800463C4(ship->unk6C, 0x1000, 0x3F);
+        if (ship->unk2C == 0xA40) {
+            st->unkD = 3;
+            ship->unk4C = 0xB4;
         }
         break;
     default:
         return;
     }
-    GalaxyMonkey_DrawShip_8013AF54(b);
+    GalaxyMonkey_DrawShip_8013AF54(ship);
 }

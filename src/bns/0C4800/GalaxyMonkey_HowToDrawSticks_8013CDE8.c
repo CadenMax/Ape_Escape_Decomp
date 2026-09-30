@@ -15,65 +15,65 @@ extern u8 D_800E7DC0_projVerts[];
 extern MATRIX D_800E7980_viewMatrix;
 
 void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
-    MATRIX sp10;
-    MATRIX sp30;
-    VECTOR sp50;
-    SVECTOR sp60;
-    s32 t;
+    MATRIX mat;
+    MATRIX stickMat;
+    VECTOR scale;
+    SVECTOR rot;
+    s32 frame;
 
     if (D_800EC410_game.frame < 0x781) {
-        Matrix_Identity_8004639C(&sp10);
-        sp10.t[0] = -0x30;
-        t = D_800EC410_game.frame;
-        if ((u32)t < 0x680) {
-            sp10.t[1] = 0x50;
+        Matrix_Identity_8004639C(&mat);
+        mat.t[0] = -0x30;
+        frame = D_800EC410_game.frame;
+        if ((u32)frame < 0x680) {
+            mat.t[1] = 0x50;
         } else {
-            sp10.t[1] = t - 0x630;
+            mat.t[1] = frame - 0x630;
         }
-        sp10.t[2] = 0x180;
-        sp50.vx = 0x400;
-        sp50.vy = 0x400;
-        sp50.vz = 0x400;
-        func_80030E80(&sp10, &sp50);
-        func_8002FF70(&sp10, &D_800E7980_viewMatrix, &sp10);
-        RoomModel_Project_8001610C(D_80140260, &sp10, D_800E7DC0_projVerts);
+        mat.t[2] = 0x180;
+        scale.vx = 0x400;
+        scale.vy = 0x400;
+        scale.vz = 0x400;
+        func_80030E80(&mat, &scale);
+        func_8002FF70(&mat, &D_800E7980_viewMatrix, &mat);
+        RoomModel_Project_8001610C(D_80140260, &mat, D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot + 0x100, D_800E7DC0_projVerts, D_80140260, 0);
 
-        Matrix_Identity_8004639C(&sp30);
-        sp60.vz = 0;
-        sp60.vx = D_8013FC38[0x23] * 4;
-        sp60.vy = -(D_8013FC38[0x22] * 4);
-        sp10.t[2] -= 0x10;
-        func_8002FCE0(&sp60, &sp30);
-        func_8002FF70(&sp10, &sp30, &sp30);
-        RoomModel_Project_8001610C(D_80140260 - 0x20, &sp30, D_800E7DC0_projVerts);
+        Matrix_Identity_8004639C(&stickMat);
+        rot.vz = 0;
+        rot.vx = D_8013FC38[0x23] * 4;
+        rot.vy = -(D_8013FC38[0x22] * 4);
+        mat.t[2] -= 0x10;
+        func_8002FCE0(&rot, &stickMat);
+        func_8002FF70(&mat, &stickMat, &stickMat);
+        RoomModel_Project_8001610C(D_80140260 - 0x20, &stickMat, D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot, D_800E7DC0_projVerts, D_80140260 - 0x20, 0);
 
-        Matrix_Identity_8004639C(&sp10);
-        sp10.t[0] = 0x30;
-        t = D_800EC410_game.frame;
-        if ((u32)t < 0x680) {
-            sp10.t[1] = 0x50;
+        Matrix_Identity_8004639C(&mat);
+        mat.t[0] = 0x30;
+        frame = D_800EC410_game.frame;
+        if ((u32)frame < 0x680) {
+            mat.t[1] = 0x50;
         } else {
-            sp10.t[1] = t - 0x630;
+            mat.t[1] = frame - 0x630;
         }
-        sp10.t[2] = 0x180;
-        sp50.vx = 0x400;
-        sp50.vy = 0x400;
-        sp50.vz = 0x400;
-        func_80030E80(&sp10, &sp50);
-        func_8002FF70(&sp10, &D_800E7980_viewMatrix, &sp10);
-        RoomModel_Project_8001610C(D_80140260, &sp10, D_800E7DC0_projVerts);
+        mat.t[2] = 0x180;
+        scale.vx = 0x400;
+        scale.vy = 0x400;
+        scale.vz = 0x400;
+        func_80030E80(&mat, &scale);
+        func_8002FF70(&mat, &D_800E7980_viewMatrix, &mat);
+        RoomModel_Project_8001610C(D_80140260, &mat, D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot + 0x100, D_800E7DC0_projVerts, D_80140260, 0);
 
-        Matrix_Identity_8004639C(&sp30);
-        sp60.vz = 0;
-        sp60.vx = D_8013FC38[0x21] * 4;
-        sp60.vy = -(D_8013FC38[0x20] * 4);
-        sp10.t[2] -= 0x10;
-        func_8002FCE0(&sp60, &sp30);
-        func_8002FF70(&sp10, &sp30, &sp30);
-        RoomModel_Project_8001610C(D_80140260 - 0x20, &sp30, D_800E7DC0_projVerts);
+        Matrix_Identity_8004639C(&stickMat);
+        rot.vz = 0;
+        rot.vx = D_8013FC38[0x21] * 4;
+        rot.vy = -(D_8013FC38[0x20] * 4);
+        mat.t[2] -= 0x10;
+        func_8002FCE0(&rot, &stickMat);
+        func_8002FF70(&mat, &stickMat, &stickMat);
+        RoomModel_Project_8001610C(D_80140260 - 0x20, &stickMat, D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot, D_800E7DC0_projVerts, D_80140260 - 0x20, 0);
     }
 }

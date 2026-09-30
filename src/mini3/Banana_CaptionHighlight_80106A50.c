@@ -22,7 +22,7 @@ typedef struct {
 extern void LoadImage_80108B18(Rect *, void *);
 extern void DrawSync_8010886C(s32);
 
-void Banana_CaptionHighlight_80106A50(Obj *arg0, u16 arg1) {
+void Banana_CaptionHighlight_80106A50(Obj *self, u16 color) {
     Rect r;
     s32 n;
     s32 i, j;
@@ -32,33 +32,33 @@ void Banana_CaptionHighlight_80106A50(Obj *arg0, u16 arg1) {
     u16 (*t)[16];
     u16 *q;
 
-    for (n = arg0->unk2C5E; ; n++) {
-        if (n >= arg0->unk2C5E + *(s8 *)arg0->unk2C58) goto done;
-        for (i = 0, t = arg0->tex[n]; ; i++) {
+    for (n = self->unk2C5E; ; n++) {
+        if (n >= self->unk2C5E + *(s8 *)self->unk2C58) goto done;
+        for (i = 0, t = self->tex[n]; ; i++) {
             if (i >= 16) goto next;
             for (j = 0; ; j++) {
                 if (j >= 16) goto nexti;
                 q = &t[j][i];
                 if (*q != 0) {
-                    *q = arg1;
+                    *q = color;
 
                 }
             }
         nexti:;
         }
     next:
-        r.x = arg0->unk624 + (n % 4) * 16;
-        r.y = arg0->unk626 + (n / 4) * 16;
+        r.x = self->unk624 + (n % 4) * 16;
+        r.y = self->unk626 + (n / 4) * 16;
         r.w = 16;
         r.h = 16;
-        LoadImage_80108B18(&r, arg0->tex[n]);
+        LoadImage_80108B18(&r, self->tex[n]);
         DrawSync_8010886C(0);
     }
 done:
-    p = arg0->unk2C58;
-    k = arg0->unk2C5E;
-    arg0->unk2C60 = 0x30;
+    p = self->unk2C58;
+    k = self->unk2C5E;
+    self->unk2C60 = 0x30;
     c = *p;
-    arg0->unk2C58 = arg0->unk2C58 + 1;
-    arg0->unk2C5E = k + c;
+    self->unk2C58 = self->unk2C58 + 1;
+    self->unk2C5E = k + c;
 }

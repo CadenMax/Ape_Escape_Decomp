@@ -13,16 +13,16 @@ extern void func_80113724(void *, u8);
 extern void func_80113764(void *, u8);
 
 // Psy-Q LIBPAD _padSendAtLoadInfo, op-for-op twin of main/mini1/mini2.
-void func_80112E60(Struct80112E60 *arg0) {
-    switch (arg0->unk46) {
+void func_80112E60(Struct80112E60 *p) {
+    switch (p->unk46) {
     case 2:
         func_80113710();
         break;
     case 3:
-        func_80113724(arg0, arg0->unkE4);
+        func_80113724(p, p->unkE4);
         break;
     case 4:
-        func_80113764(arg0, arg0->unk47);
+        func_80113764(p, p->unk47);
         break;
     }
 }

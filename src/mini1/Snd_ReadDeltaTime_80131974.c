@@ -5,7 +5,7 @@ extern SndSeq D_8017EBB8_sndSeqs[];
 extern SndCtl D_801806C0_sndCtl;
 extern u8 *D_8017EB94_sndSeqData;
 
-void Snd_ReadDeltaTime_80131974(u8 arg0) {
+void Snd_ReadDeltaTime_80131974(u8 seq) {
     SndSeq *p;
     SndCtl *cfg;
     u8 *data;
@@ -19,7 +19,7 @@ void Snd_ReadDeltaTime_80131974(u8 arg0) {
     i = 0;
     p = D_8017EBB8_sndSeqs;
     cfg = &D_801806C0_sndCtl;
-    p += arg0;
+    p += seq;
     data = D_8017EB94_sndSeqData;
     do {
         c = data[p->pos];

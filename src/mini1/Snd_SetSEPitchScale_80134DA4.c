@@ -4,13 +4,13 @@
 extern SndSeq D_8017EBB8_sndSeqs[];
 extern s32 Snd_WaitTickIdle_80132B44(s16 arg0);
 
-void Snd_SetSEPitchScale_80134DA4(s16 arg0, s32 arg1) {
+void Snd_SetSEPitchScale_80134DA4(s16 seq, s32 scale) {
     SndSeq *p;
 
     p = D_8017EBB8_sndSeqs;
-    p += arg0;
-    if (Snd_WaitTickIdle_80132B44(arg0) == 0) {
-        p->pitchScale = arg1 & 0x3FFF;
+    p += seq;
+    if (Snd_WaitTickIdle_80132B44(seq) == 0) {
+        p->pitchScale = scale & 0x3FFF;
         p->pitchScaleOn = 1;
     }
 }

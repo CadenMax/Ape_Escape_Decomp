@@ -11,9 +11,9 @@ typedef struct S_801136F0 {
 } S_801136F0;
 
 // Psy-Q LIBPAD _padCmdParaMode (main 0x8002D8E4 slot, after PADCMD_AF4): queues command 0x43 with one parameter.
-void func_801136F0(S_801136F0 *arg0, s8 arg1) {
-    arg0->unk36 = 0x43;
-    arg0->unk2C = &arg0->unk24;
-    arg0->unk24 = arg1;
-    arg0->unk35 = 1;
+void func_801136F0(S_801136F0 *p, s8 mode) {
+    p->unk36 = 0x43;
+    p->unk2C = &p->unk24;
+    p->unk24 = mode;
+    p->unk35 = 1;
 }

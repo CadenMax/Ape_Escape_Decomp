@@ -38,7 +38,7 @@ extern s32 func_80114388();
 extern s32 func_801143C0();
 extern s32 func_80114040();
 
-void PadInitDirect_80113D84(u8 *arg0, u8 *arg1) {
+void PadInitDirect_80113D84(u8 *buf0, u8 *buf1) {
     Pad *p;
     s32 i;
     s32 j;
@@ -56,8 +56,8 @@ void PadInitDirect_80113D84(u8 *arg0, u8 *arg1) {
     D_80118C14 = func_801143C0;
     D_80118C24 = func_80114040;
     func_801077E0(D_8011CBA0_padPortBufs, 0x1E0);
-    D_8011CBA0_padPortBufs[0].unk30 = arg0;
-    D_8011CBA0_padPortBufs[1].unk30 = arg1;
+    D_8011CBA0_padPortBufs[0].unk30 = buf0;
+    D_8011CBA0_padPortBufs[1].unk30 = buf1;
     p = D_8011CBA0_padPortBufs;
     for (i = 0; i < 2; i++, p++) {
         p->unkC = 0;

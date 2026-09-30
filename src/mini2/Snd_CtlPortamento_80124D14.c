@@ -6,7 +6,7 @@ extern SndVoice D_8016E370_sndVoices[];
 extern SndCtl D_80170F00_sndCtl;
 extern u8 *D_8016F3D4_sndSeqData;
 
-void Snd_CtlPortamento_80124D14(u8 arg0) {
+void Snd_CtlPortamento_80124D14(u8 seq) {
     SndSeq *p;
     SndVoice *e;
     SndCtl *g;
@@ -16,13 +16,13 @@ void Snd_CtlPortamento_80124D14(u8 arg0) {
 
     p = D_8016F3F8_sndSeqs;
     g = &D_80170F00_sndCtl;
-    p += arg0;
+    p += seq;
     for (i = 0; (u8)i < 0x18; i++) {
         e = &D_8016E370_sndVoices[(u8)i];
         t = e->active;
         if (t == 1 && (u = e->isSE) == t && e->bank == p->bank &&
             e->tag == D_8016F3D4_sndSeqData[p->pos + 4] &&
-            e->note == D_8016F3D4_sndSeqData[p->pos + 5] && e->seq == arg0) {
+            e->note == D_8016F3D4_sndSeqData[p->pos + 5] && e->seq == seq) {
             if (e->portaLeft != 0) {
                 e->pitchNote = p->portaNote;
             }

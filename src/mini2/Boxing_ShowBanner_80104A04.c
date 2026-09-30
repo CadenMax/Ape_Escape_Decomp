@@ -21,7 +21,7 @@ void func_80104A2C(s16 flag) {
     }
 }
 
-void func_80104A6C(s32 arg0, s16 x, s16 y, s16 idx, u16 arg4) {
+void func_80104A6C(s32 ot, s16 x, s16 y, s16 idx, u16 code) {
     u16 *t = &D_80135EA0_textures[idx * 8];
     s16 w;
     s16 h;
@@ -38,7 +38,7 @@ void func_80104A6C(s32 arg0, s16 x, s16 y, s16 idx, u16 arg4) {
     if (y < 0) {
         py = (y & 0x7FFF) - (h >> 1);
     }
-    D_800BCE24_primCursor->code = arg4 | 0x64;
+    D_800BCE24_primCursor->code = code | 0x64;
     D_800BCE24_primCursor->len = 4;
     D_800BCE24_primCursor->x0 = px;
     D_800BCE24_primCursor->y0 = py;
@@ -47,9 +47,9 @@ void func_80104A6C(s32 arg0, s16 x, s16 y, s16 idx, u16 arg4) {
     D_800BCE24_primCursor->w = w;
     D_800BCE24_primCursor->h = h;
     D_800BCE24_primCursor->clut = t[1];
-    func_8011C3C8(arg0, D_800BCE24_primCursor);
+    func_8011C3C8(ot, D_800BCE24_primCursor);
     D_800BCE24_primCursor++;
     func_8011C468(D_800BCE24_primCursor, 0, 1, (s16)t[0], 0);
-    func_8011C3C8(arg0, D_800BCE24_primCursor);
+    func_8011C3C8(ot, D_800BCE24_primCursor);
     D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0xC);
 }

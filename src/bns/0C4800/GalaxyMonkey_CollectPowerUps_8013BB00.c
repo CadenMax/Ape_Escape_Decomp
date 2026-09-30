@@ -39,7 +39,7 @@ extern u8 D_8013EF2C_str500[];
 extern void GalaxyMonkey_SpawnScorePopup_8013829C(s32, s32, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
-void GalaxyMonkey_CollectPowerUps_8013BB00(s32 arg0) {
+void GalaxyMonkey_CollectPowerUps_8013BB00(s32 player) {
     Score *sc;
     Player *pl;
     Pickup *p;
@@ -48,7 +48,7 @@ void GalaxyMonkey_CollectPowerUps_8013BB00(s32 arg0) {
     s32 i;
     Pickup *arr;
 
-    pl = &D_8013FDB0[arg0];
+    pl = &D_8013FDB0[player];
     arr = D_8013FD30;
     px = pl->x;
     py = pl->y;
@@ -65,9 +65,9 @@ void GalaxyMonkey_CollectPowerUps_8013BB00(s32 arg0) {
                     if (pl->unk54 < 2) {
                         pl->unk54++;
                     } else {
-                        GalaxyMonkey_SpawnScorePopup_8013829C((pl->x >> 3) + 0xC0, (pl->y >> 3) + 0x80, D_8013EF2C_str500, arg0);
+                        GalaxyMonkey_SpawnScorePopup_8013829C((pl->x >> 3) + 0xC0, (pl->y >> 3) + 0x80, D_8013EF2C_str500, player);
                         sc = D_8013FC38;
-                        sc[arg0 + 1].unk0 += 500;
+                        sc[player + 1].unk0 += 500;
                     }
                 }
                 arr[i].active = 0;
