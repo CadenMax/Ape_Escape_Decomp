@@ -190,7 +190,7 @@ extern void Player_SpawnPuff_8006B76C(void);
 extern void func_800A3820(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 PlayerCond_EnterWater_80065850(void);
-extern void PlayerAct_ResetAir_80066640(void);
+extern void PlayerAct_ResetOxygen_80066640(void);
 extern void PlayerAct_DeathInWater_800660F4(void);
 extern void Cd_PlayXA_80011F6C(s32);
 extern void Player_CheckTransitions_80064A38(s32);
@@ -485,21 +485,21 @@ L613A4:
         D_800EC2A0_player.waterY = q->unkA - q->unk10;
         if (D_800EC2A0_player.posY - D_800EC2A0_player.waterY < 0x100 && D_800EC2A0_player.cookies > 0) {
             HudPanels *r = &D_800F4E70_hudPanels;
-            s32 t = r->air;
+            s32 t = r->oxygen;
             if (t < 0x258) {
                 t += 0xF;
                 if (t > 0x258) {
                     t = 0x258;
                     Sound_PlaySE_800878D0(0x41);
                 }
-                if (t < 0x1C2 && r->airDraining != 0) {
+                if (t < 0x1C2 && r->oxygenDraining != 0) {
                     Sound_PlaySE_800878D0(0x40);
                 }
             }
-            D_800F4E70_hudPanels.air = t;
-            D_800F4E70_hudPanels.airDraining = 0;
+            D_800F4E70_hudPanels.oxygen = t;
+            D_800F4E70_hudPanels.oxygenDraining = 0;
         } else if ((u16)(D_800EC2A0_player.state - 0x46) < 2) {
-            s32 t = D_800F4E70_hudPanels.air - 1;
+            s32 t = D_800F4E70_hudPanels.oxygen - 1;
             if (t < 0x96) {
                 if (D_800EC410_game.frame == (u32)D_800EC410_game.frame / 10 * 10) {
                     Sound_PlaySE_800878D0(0x23);
@@ -509,8 +509,8 @@ L613A4:
                     Sound_PlaySE_800878D0(0x23);
                 }
             }
-            D_800F4E70_hudPanels.air = t;
-            D_800F4E70_hudPanels.airDraining = 1;
+            D_800F4E70_hudPanels.oxygen = t;
+            D_800F4E70_hudPanels.oxygenDraining = 1;
             if (t <= 0) {
                 Player_Damage_8005E720(5);
             }
@@ -960,7 +960,7 @@ L613A4:
         }
         if (PlayerCond_EnterWater_80065850()) {
             Player_SetState_80064268(0x46);
-            PlayerAct_ResetAir_80066640();
+            PlayerAct_ResetOxygen_80066640();
             switch (D_800EC2A0_player.heldGadget) {
             case 4:
                 D_800F51E0_gadgets.u.dashHoop.dashing = 0;

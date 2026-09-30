@@ -25,6 +25,9 @@ extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 extern s16 Zako_IsNearPathPoint_8005848C(Zako *, s32 *, s32, s32);
 extern void ZakoAI_Type04_AttackHit_8013D468(Zako *);
 
+// A path walker (life 4) that charges Spike on sight. Probably the T-Rex of the game's help text, which
+// "won't be hurt by your weapons" (PAL .bin 0x2AB55B): only hit result 0xA takes a life
+// (ZakoAI_Type04_HandleHits_8013D260); the help text does not name the room.
 void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
     s32 t;
     s32 t2;

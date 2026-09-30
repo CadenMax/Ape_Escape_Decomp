@@ -7,6 +7,14 @@
 // Fields are named only where the code or a PCSX-Redux check proves the
 // meaning (see docs/monkeys.md); the rest keep their offset name, with a
 // comment when there is a likely reading.
+// Monkey.lampTex values (Monkey_LampColour_80039BB0). Monkey_UpdateLamp_80039C58 maps them to glow
+// modes 0 / 1 / 2, which Effect_DrawGlow_8006AC50 draws blue / yellow / red. The game's help text:
+// blue "all's well", yellow "it's on guard", red "in a panic", and the lamp turns red when the
+// monkeys notice Spike (PAL .bin 0x2C52D1 / 0x2C52E8 / 0x2C5304 / 0x2C5340). Red is the alerted value.
+#define LAMP_BLUE 0         // calm
+#define LAMP_YELLOW 0x1C0   // on guard: flags bit 19, or alerted with fewer than 2 lost-sight checks
+#define LAMP_RED 0x380      // alerted (chasing Spike)
+
 typedef struct Monkey {
     s32 model;              // 0x00 model header (bone count at +4)
     u8 pad04[0xC];
@@ -83,7 +91,7 @@ typedef struct Monkey {
     u16 pad12A;
     VECTOR jumpStart;       // 0x12C
     VECTOR jumpVel;         // 0x13C
-    s32 lampTex;                // 0x14C helmet-lamp colour as a texture offset: 0 calm, 0x1C0 searching, 0x380 alerted
+    s32 lampTex;                // 0x14C helmet-lamp colour as a texture offset: LAMP_BLUE 0 calm, LAMP_YELLOW 0x1C0 on guard, LAMP_RED 0x380 alerted
     s16 lampFlash;              // 0x150 lamp flash frames (10 after a colour change or a banana throw)
     u16 pad152;
     s32 unk154;             // 0x154

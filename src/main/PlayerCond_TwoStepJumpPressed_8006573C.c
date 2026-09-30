@@ -9,12 +9,13 @@ typedef struct Scratch {
 #define SCRATCH ((Scratch *)0x1F800000)
 
 extern s32 D_800EC2D4_playerMoveY;
-extern void Player_AirJumpBurst_8006C5EC(void);
+extern void Player_TwoStepJumpBurst_8006C5EC(void);
 
 // Player condition 38: R1/R2 pressed again while |D_800EC2D4_playerMoveY| (player +0x34) < 0x26,
 // near the top of a jump. Airborne (9, 10) goes to 53 with action 19 on it; a
-// second R1 at the apex did exactly that in PCSX-Redux (9 -> 53 -> 54).
-s32 PlayerCond_AirJumpPressed_8006573C(void) {
+// second R1 at the apex did exactly that in PCSX-Redux (9 -> 53 -> 54). The game's help text calls this
+// the "2-step jump", done by pressing jump again in the air (PAL .bin 0x2A0733 / 0x2A075F).
+s32 PlayerCond_TwoStepJumpPressed_8006573C(void) {
     s32 temp;
 
     if (((SCRATCH->unk54 & SCRATCH->unk58) & 0xA) != 0) {
@@ -23,7 +24,7 @@ s32 PlayerCond_AirJumpPressed_8006573C(void) {
             temp = -temp;
         }
         if (temp < 0x26) {
-            Player_AirJumpBurst_8006C5EC();
+            Player_TwoStepJumpBurst_8006C5EC();
             return 1;
         }
         return 0;

@@ -83,7 +83,7 @@ extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
 extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
-extern s32 Hud_DrawItemCount_8005FDA0(void);
+extern s32 Hud_DrawChipCount_8005FDA0(void);
 extern void Hud_DrawFreezeGauge_8005FFF4(s32);
 extern s32 Gadget_CanSwitch_80066FB0(void);
 extern s32 Pause_ResumeSounds_80072A2C(void);
@@ -117,7 +117,7 @@ extern void Text_Print_8008DEA8(u8 *);
 extern s32 Text_WidthUntil_8008DF48(u8 *, u16);
 extern void Hud_ShowMonkeyPanel_80095324(s32);
 extern void Hud_ShowLivesPanel_800956E0(s32, s32);
-extern s32 Hud_ShowItemCounter_800959A0(s32);
+extern s32 Hud_ShowChipCounter_800959A0(s32);
 extern s32 Stage_IsTimed_80097758(void);
 extern void Radar_DrawGadgetModel_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
 extern void StunClub_DrawModel_8009ACD4(MATRIX *, MATRIX *, s16);
@@ -183,7 +183,7 @@ s32 Pause_Run_8007FAB0(void) {
     Hud_ShowMonkeyPanel_80095324(1);
     Hud_ShowLivesPanel_800956E0(1, 0);
     if (Stage_IsTimed_80097758() == 0) {
-        Hud_ShowItemCounter_800959A0(1);
+        Hud_ShowChipCounter_800959A0(1);
     }
     Pause_SetLabelLayout_80081C30(0);
     Pause_SetLabelLayout_80081C30(1);
@@ -653,8 +653,8 @@ s32 Pause_Run_8007FAB0(void) {
             Hud_DrawDigit_8005F7A0(0x34, 0xD8, -1);
             Hud_DrawNumber_8005F8AC(0x4C, 0xD8, D_800EC410_game.lives - 1);
             if (Stage_IsTimed_80097758() == 0) {
-                D_800F4E70_hudPanels.itemTimer = 0x51;
-                Hud_DrawItemCount_8005FDA0();
+                D_800F4E70_hudPanels.chipTimer = 0x51;
+                Hud_DrawChipCount_8005FDA0();
             }
             D_800F4E70_hudPanels.hintsOffsetY = -0x1C;
             Hud_DrawButtonHints_80046BE4();

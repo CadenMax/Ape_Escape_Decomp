@@ -24,11 +24,13 @@ typedef struct {
 extern Game D_800EC410_game;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
-extern s16 D_800F4E88_hudAir;
+extern s16 D_800F4E88_hudOxygen;
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 
-void Hud_DrawAirGauge_80081214(void) {
+// Draws the oxygen meter while Spike swims: one quad per 15 units of D_800F4E88_hudOxygen. The game's help
+// text names it the "oxygen meter" (PAL .bin 0x29FDB3).
+void Hud_DrawOxygenMeter_80081214(void) {
     PolyF4 *p;
     u32 *ot;
     s32 n;
@@ -53,7 +55,7 @@ void Hud_DrawAirGauge_80081214(void) {
     ((Sprt *)p)->mode = 0xE100023A;
     ((Sprt *)p)->u = 0;
     addp(ot, p);
-    n = D_800F4E88_hudAir;
+    n = D_800F4E88_hudOxygen;
     p = (PolyF4 *)((u8 *)p + sizeof(Sprt));
     if (n < 150) {
         color = 0xFF;

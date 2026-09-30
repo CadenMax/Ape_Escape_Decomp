@@ -7,8 +7,9 @@ typedef struct {
     u16 unk5C;
 } PadRegs;
 
-// Player condition 50: L3 newly pressed with the stick neutral (dive).
-s32 PlayerCond_DivePressed_80065B48(void) {
+// Player condition 50: L3 newly pressed with the stick neutral. States 1 and 2 go to 0x10 (take cover)
+// on it; see PlayerCond_L3Held_80065274.
+s32 PlayerCond_L3Pressed_80065B48(void) {
     u32 ret;
     PadRegs *p;
 

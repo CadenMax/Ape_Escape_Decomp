@@ -26,6 +26,8 @@ extern void ZakoAI_Type01_PlaceBodyBox_8013DE98(Zako *);
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 // Type 0x01 orbits its home and carries a Collision_Set(5) body box. It spawns a type 0x30 rider, and the rider throws type 0x4F bombs. A bomb that Spike knocks back into the box (contact 5) damages it (life 3).
+// This fits the game's help text for the Triceratops: throw its bombs back at "that Triceratops" and
+// knock the monkey off his back (PAL .bin 0x2C24D5 / 0x2C24F4). Type 0x30 is the monkey riding it.
 void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
     u16 t;
 

@@ -20,7 +20,7 @@ extern SwimState D_800F5290_swim;
 extern s32 D_800F52A0_swimShotTimer;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0_projVerts[];
-extern s32 D_800EC1F0_swimShotModel[];
+extern s32 D_800EC1F0_waterNetShotModel[];
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern void *D_800EC418_gameOt;
@@ -40,7 +40,9 @@ extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Effect_Spawn_80069918(s32, void *);
 
-void Swim_CaptureShotUpdate_8007C72C(void) {
+// Moves the Water Net shot for 16 frames, draws D_800EC1F0_waterNetShotModel and registers a type-8 (capture)
+// collision shape of radius shotTimer << 4.
+void WaterNet_ShotUpdate_8007C72C(void) {
     MATRIX mtx;
     MATRIX rotMtx;
     VECTOR scale;
@@ -68,7 +70,7 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
     mtx.t[1] = D_800F5290_swim.y;
     mtx.t[2] = D_800F5290_swim.z;
     func_8002FF70(&D_800E7980_viewMatrix, &mtx, &mtx);
-    Model_ProjectRigid_800161E0(D_800EC1F0_swimShotModel, &mtx, D_800E7DC0_projVerts);
+    Model_ProjectRigid_800161E0(D_800EC1F0_waterNetShotModel, &mtx, D_800E7DC0_projVerts);
 
     col = 0xFF;
     if (timer - 10 > 0) {
@@ -81,7 +83,7 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
     Light_SetMode_80015D78(2, col, col, col);
 
     if (timer < 0x10 || (timer & 1)) {
-        Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, D_800EC1F0_swimShotModel);
+        Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, D_800EC1F0_waterNetShotModel);
     }
     Light_SetMode_80015D78(3, 0, 0, 0);
 

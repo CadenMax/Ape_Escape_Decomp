@@ -14,9 +14,9 @@ extern void Hud_DrawIcon_80046AEC(s32, s32, s16, s32);
 extern s32 Radar_CloseUpAvailable_8004690C(void);
 
 // Draws the HUD's shoulder-button hint icons (the "L2" corner) with
-// Hud_DrawIcon_80046AEC(icon, ...). The L1 icon depends on the gadget: 6 when
+// Hud_DrawIcon_80046AEC(icon, ...). The L2 icon depends on the gadget: 6 when
 // Radar_CloseUpAvailable (radar close-up), 7 with the Slingshot held (its help
-// text: "Press L1 button for targeting"), otherwise 5.
+// text: "Press L2 button for targeting", PAL .bin 0xC9DF4), otherwise 5.
 void Hud_DrawButtonHints_80046BE4(void) {
     s32 base;
     s32 mode;

@@ -80,7 +80,7 @@ extern s32 func_80025D84(Struct10 *);
 extern void func_80025C80(s32, Struct25C80 *);
 extern void Camera_ExitLook_80048450(void);
 
-// MessageObj_Update calls it when Spike reaches the object. Types 0/1: opens MsgWin, streams CD file 0x14 + msgNo into a 0x800 buffer, Game_Transition(3), Player_SetMode(0xB) (freeze), 0x1D-frame animation. Type 2: drops three items 0x140 above it (90-frame cooldown). SE 0xF.
+// MessageObj_Update calls it when Spike reaches the object. Types 0/1: opens MsgWin, streams CD file 0x14 + msgNo into a 0x800 buffer, Game_Transition(3), Player_SetMode(0xB) (freeze), 0x1D-frame animation. Type 2 (MSGOBJ_COOKIE_JAR, the cookie jar): drops three item-1 pickups (cookies) 0x140 above it (90-frame cooldown). SE 0xF.
 void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
     Struct8 sp10;
     Struct25C80 sp18;

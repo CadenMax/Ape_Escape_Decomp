@@ -87,9 +87,14 @@ typedef struct MessageObjModel {
     u8 pad5E[0x12];
 } MessageObjModel;
 
+// MessageObjEntry.type 2: MessageObj_Activate_80071814 drops three item-1 pickups (cookies, Item_Collect_80078A78
+// -> Player_AddCookies) and can be hit again after a 90-frame cooldown. The game's help text calls it a
+// "cookie jar" to hit "as many times as you need" (PAL .bin 0x2C2E76 / 0x2C2E86). Types 0/1 open a message.
+#define MSGOBJ_COOKIE_JAR 2
+
 // One message object (0x18 bytes), added by MessageObj_Add_8007174C for the gimmick MessageObj_Init_80091140.
 typedef struct MessageObjEntry {
-    s16 type;               // 0x00 0/1 message (1 is drawn with flag 0x40), 2 item drop
+    s16 type;               // 0x00 0/1 message (1 is drawn with flag 0x40), 2 cookie jar (MSGOBJ_COOKIE_JAR: drops three cookies)
     s16 angle;              // 0x02 facing
     SVECTOR pos;            // 0x04 position; pos.pad is the type-2 drop cooldown (90 frames, counted down by MessageObj_DrawAll_80071A58)
     SVECTOR rot;            // 0x0C facing direction (func_8002FB70(angle), 0, func_8002FC40(angle))

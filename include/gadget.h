@@ -51,7 +51,7 @@ typedef struct Gadgets {
             s16 pouchSet;           // 0x24 0 until pouch is first set (Gadget_Switch clears it)
         } slingshot;
         struct {                // gadget 4
-            s16 dashing;            // 0x04 1 while dashing (PlayerCond_HoopDashing)
+            s16 dashing;            // 0x04 1 while dashing (PlayerCond_HoopDashing); the game's help text calls this the "dash shield" (PAL .bin 0x298F8E)
             s16 dashStart;          // 0x06 1 on the frame the dash starts (Player_Update consumes it: SE 0x27)
             s32 charge;             // 0x08 spin charge; the dash starts above 0x140 and burns it down
             void *hoops[3];         // 0x0C collision shapes spawned each dash frame
@@ -91,7 +91,7 @@ typedef struct Gadgets {
     s16 ammoBlink;              // 0x9A 28 when the ammo type cycles, counts down
     s16 ammoPanelIn;            // 0x9C 1 slides the ammo panel in
     s16 unk9E;
-    u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row: 0 normal (never used up), 1 flash, 2 guided. The game help text (PAL .bin 0x2985F0, game font) lists "normal bullets", "flash bullets", "guided bullets" and says only normal bullets are endless; Slingshot_Fire_8007AAF8 never spends row 0, and only row 2 turns on the lock-ons (Slingshot_UpdateGadget_8009AE40 -> Slingshot_UpdateLockOn_8007A38C, PlayerShot_Spawn mode 3 homes on lockOn)
+    u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row: 0 normal (never used up), 1 flash, 2 guided. The game help text (PAL .bin 0x29860A, game font) lists "normal bullets", "flash bullets", "guided bullets" and says only normal bullets are endless; Slingshot_Fire_8007AAF8 never spends row 0, and only row 2 turns on the lock-ons (Slingshot_UpdateGadget_8009AE40 -> Slingshot_UpdateLockOn_8007A38C, PlayerShot_Spawn mode 3 homes on lockOn)
     u8 slingAmmoFlash;          // 0xA1 flash bullets left (row 1)
     u8 slingAmmoGuided;         // 0xA2 guided bullets left (row 2)
     u8 shown;                   // 0xA3 held gadget shown (Gadget_SetShown)
@@ -111,7 +111,7 @@ typedef struct RigidModelHdr {
 // bound by Player_Init_8003274C with Model_BindRigid_80015D30 from the gadget model file. Entries 0..7
 // are the gadgets by id (0 Stun Club ... 7 RC Car); later entries have their own aliases:
 // 8 D_800EC1A0_waterNetModel, 9 the Stun Club's stretched part (StunClub_DrawModel), 10 D_800EC1C0_magicPunchFistModel,
-// 11 D_800EC1D0_rcCarModel, 13 D_800EC1F0_swimShotModel. Also D_800EC130 / D_800EC13C = [1] / [1].verts,
+// 11 D_800EC1D0_rcCarModel, 13 D_800EC1F0_waterNetShotModel. Also D_800EC130 / D_800EC13C = [1] / [1].verts,
 // D_800EC140_radarModel, D_800EC150_slingshotModel, D_800EC160_dashHoopModel, D_800EC170_magicPunchArmModel,
 // D_800EC180_propellerModel, D_800EC190_rcRemoteModel. Evidence: docs/gadgets.md.
 typedef struct GadgetModel {
@@ -121,9 +121,21 @@ typedef struct GadgetModel {
     SVECTOR *verts;             // 0x0C vertex array (header + 0xC + unk8 words), 8 bytes per vertex
 } GadgetModel;
 
+// Shot kinds: PlayerShot_Fire_80085700 / PlayerShot_Spawn_80085324's kind argument. Slingshot_Fire_8007AAF8
+// fires 1, 2 (ammo row 1) or 3 (ammo row 2); the ridden tank (bns 078000 / 082800 TankRidden) fires 5 on R3
+// and 4 on L3. Names from the game's help text: normal / flash / guided bullets (PAL .bin 0x298638-0x298659),
+// and for the tank's sticks "the cannon" (R3) and "the machine gun" (L3) (0x2A5141 / 0x2A5163).
+#define SHOT_NORMAL 1
+#define SHOT_FLASH 2
+#define SHOT_GUIDED 3
+#define SHOT_MACHINE_GUN 4
+#define SHOT_CANNON 5
+
 // A slingshot lock-on: D_800F5150_slingLockOns[3], 8 bytes each. Slingshot_UpdateLockOn_8007A38C adds the target
 // the aim ray finds (Slingshot_AddLockOn_8007A4EC) and draws a ring on each one (Slingshot_DrawLockOnRing_80085ED8);
-// PlayerShot_Fire_80085700 kind 3 fires one shot at each; Slingshot_ClearLockOns_8007A364 clears them.
+// PlayerShot_Fire_80085700 kind 3 fires one shot at each (the three rounds of one guided bullet: the game's help
+// text: "3 rounds to one set", PAL .bin 0x2BE48F); Slingshot_ClearLockOns_8007A364
+// clears them.
 typedef struct SlingLockOn {
     s32 target;             // 0x00 the locked object (Target_FindAlongDir_8007CE5C), 0 = free
     s16 ring;               // 0x04 8 when locked, counts down to 0: the ring's size (Slingshot_DrawLockOnRing_80085ED8's n)

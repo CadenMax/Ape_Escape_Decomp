@@ -8,7 +8,8 @@
 // installs the stage module's callbacks (D_800B4E80_boatRiddenCb / 88 / 8C / 90) for levels
 // 4, 12, 21, 22 and 33; StageObj_Place_8009B658 places it on a room object. `kind` 1 is
 // boarded as player mode 1 (D_800EC410_game.playerMode) and has hit points and two
-// guns (bns 078000 / 082800, the tank); kind 2 is boarded as player mode 3
+// guns (bns 078000 / 082800, the tank; the game's help text calls the right stick the cannon and
+// the left stick the machine gun, PAL .bin 0x2A5141 / 0x2A5163); kind 2 is boarded as player mode 3
 // and is paddled with both sticks (bns 037800 / 050800, the boat).
 // The first 0x60 bytes are the object header shared with the player
 // (include/player.h); the names there match. Local types in the stage modules
@@ -77,8 +78,8 @@ typedef struct StageObj {
     s16 pad7E;
     SVECTOR savedDir;       // 0x80 spawn facing, restored into dir by the tank's reset callback
     s32 kind;               // 0x88 1 or 2 (StageObj_Place_8009B658 arg0; sets D_800F51E0_gadgets.stageObjFlags bit 4 / 8)
-    u8 unk8C;               // 0x8C kind 1: gun 5 cooldown (fires at >= 0x1F); kind 2: right-oar stroke (bit 0, 0x10 = splash)
-    u8 unk8D;               // 0x8D kind 1: gun 4 cooldown (fires at >= 6); kind 2: left-oar stroke
+    u8 unk8C;               // 0x8C kind 1: cannon cooldown (R3 fires SHOT_CANNON at >= 0x1F); kind 2: right-oar stroke (bit 0, 0x10 = splash)
+    u8 unk8D;               // 0x8D kind 1: machine-gun cooldown (L3 fires SHOT_MACHINE_GUN at >= 6); kind 2: left-oar stroke
     s8 hp;                  // 0x8E 6 at spawn / reset; minus the hitter's damage; <= 0 blows up
     s8 remountDelay;        // 0x8F 10 when Spike gets off; must count down before he can board again
     StageObjExtra extra;    // 0x90

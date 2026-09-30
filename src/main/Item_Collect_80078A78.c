@@ -10,7 +10,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Player_AddCookies_8005E7C4(s32);
 extern void Hud_ShowLivesPanel_800956E0(s32, s32);
 extern void StageClock_AddFreeze_8005DDA8(s32);
-extern void Hud_ShowItemCounter_800959A0(s32);
+extern void Hud_ShowChipCounter_800959A0(s32);
 extern void Save_AddRoomCoin_80084A34(s32);
 
 void Item_Collect_80078A78(s16 type) {
@@ -54,8 +54,8 @@ void Item_Collect_80078A78(s16 type) {
                 k = 5;
             }
             n += k;
-            D_800F4E70_hudPanels.itemPending = k;
-            D_800F4E70_hudPanels.itemTickDelay = 3;
+            D_800F4E70_hudPanels.chipPending = k;
+            D_800F4E70_hudPanels.chipTickDelay = 3;
             if (n >= 100) {
                 D_800EC410_game.lives++;
                 n -= 100;
@@ -66,7 +66,7 @@ void Item_Collect_80078A78(s16 type) {
                 Hud_ShowLivesPanel_800956E0(0, 1);
             }
             D_800EC410_game.energyChips = n;
-            Hud_ShowItemCounter_800959A0(0);
+            Hud_ShowChipCounter_800959A0(0);
         }
         break;
     case 4:

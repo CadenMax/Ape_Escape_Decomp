@@ -24,13 +24,13 @@ void Monkey_UpdateLamp_80039C58(void) {
     }
     D_800B4DC8_curMonkey->lampTex = r;
     switch (r) {
-    case 0x1C0:
+    case LAMP_YELLOW:
         a = 1;
         break;
-    case 0x380:
+    case LAMP_RED:
         a = 2;
         break;
-    case 0:
+    case LAMP_BLUE:
     default:
         a = 0;
         break;

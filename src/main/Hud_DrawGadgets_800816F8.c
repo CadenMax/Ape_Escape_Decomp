@@ -30,7 +30,7 @@ extern Gadgets D_800F51E0_gadgets;
 extern Pos D_800B2314_hudGadgetPos[];
 extern Icon D_800B2334_gadgetIcons[];
 extern s32 Player_IsSwimming_80068BDC(void);
-extern void Hud_DrawAirGauge_80081214(void);
+extern void Hud_DrawOxygenMeter_80081214(void);
 extern s32 Gadget_CanSwitch_80066FB0(void);
 extern void Hud_DrawSlingshotAmmo_8008146C(void);
 
@@ -44,7 +44,7 @@ void Hud_DrawGadgets_800816F8(void) {
     s32 i;
 
     if (Player_IsSwimming_80068BDC() != 0) {
-        Hud_DrawAirGauge_80081214();
+        Hud_DrawOxygenMeter_80081214();
         return;
     }
     if (Gadget_CanSwitch_80066FB0() == 0) {

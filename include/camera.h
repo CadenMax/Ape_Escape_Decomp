@@ -53,11 +53,11 @@ typedef struct CameraCtl {
     u8 blendMode;               // 0x2E how blend decays (Camera_Blend_80048010: 0 linear, 1 7/8, 2 3/4, 3 cut)
     u8 denyBlink;           // 0x2F 12 when a view change is refused; HUD blinks while it counts down
     u16 blend;                  // 0x80 = all fromEye/fromAt, 0 = all the camera (Camera_Blend_80048010)
-    u8 lookMode;                // 0x32 1 = look view (Camera_EnterLook_800483B8; D_800E69C2_camLookMode)
+    u8 lookMode;                // 0x32 1 = look view (Camera_EnterLook_800483B8, L2; D_800E69C2_camLookMode). The game's help text calls it the "Moveable Camera" / "Look Around camera" (PAL .bin 0x2A0FF9 / 0x2ABEF1), and the follow camera the "Normal Camera" (0x2A1077)
     u8 unk33;                   // 0x33 cleared by Camera_InitRoom and every frame by Camera_FirstPerson; nothing reads it
     s16 eyeYOverride;       // 0x34 replaces the follow camera's eyeOfsY when useEyeY
     s16 distOverride;       // 0x36 replaces the follow camera's baseDist when useDist
-    u8 radarView;               // 0x38 1 = Monkey Radar close-up (Camera_UpdateRadar_8004877C; D_800E69C8_camRadarView)
+    u8 radarView;               // 0x38 1 = Monkey Radar close-up (Camera_UpdateRadar_8004877C; D_800E69C8_camRadarView). The game's help text calls it the "Monkey Camera" (PAL .bin 0x2A192E) and the radar's "close-up view" (0xC9D5D)
     u8 pad39;
     u8 flashCount;              // 0x3A frames of screen darken left (Camera_StartFlash / Camera_UpdateFlash)
     u8 flashLevel;              // 0x3B passed to Screen_Darken_800469B0 (subtractive full-screen TILE)
@@ -109,7 +109,7 @@ typedef struct CameraActor {
     s32 unk2C;              // 0x2C
     u8 stillFrames;             // 0x30 frames the focus hasn't moved (Camera_TrackFocus vs lastFocus; radar: target velocity zero)
     u8 moveFrames;              // 0x31 frames the focus is moving (follow: left stick leftMag > 0x64; radar: target velocity nonzero); gates the auto swing-behind
-    u8 recenterTimer;           // 0x32 frames of the swing behind Spike (0x18, Camera_StartRecenter); ends early when within 0xB of the target
+    u8 recenterTimer;           // 0x32 frames of the swing behind Spike (0x18, Camera_StartRecenter on an L1 press; the game's help text calls it the "Back Camera", PAL .bin 0x2A10A9); ends early when within 0xB of the target
     u8 snap;                    // 0x33 nonzero = switch to this camera with a cut (Camera_Select); the follow step then places eye/at directly and clears it
     u8 swingTimer;              // 0x34 frames (5 or 8) after the eye hits terrain: yawDiff decays 15/16 per frame, and d-pad yaw, the baseDist restore and the velocity lead are held off
     u8 blockHold;               // 0x35 frames (6) left after the ground between eye and focus rose over 0x100 above the eye target; while nonzero the follow camera re-probes and pulls in

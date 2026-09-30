@@ -34,7 +34,7 @@ extern void Hud_DrawGadgets_800816F8(void);
 extern void Hud_DrawLivesPanel_80095770(void);
 extern void Hud_DrawButtonHints_80046BE4(void);
 extern void Hud_DrawMonkeyPanel_8009537C(void);
-extern void Hud_DrawItemCounter_80095A04(void);
+extern void Hud_DrawChipCounter_80095A04(void);
 extern void func_8013D424(s32);
 extern void Room_DrawFadeTextures_8005EAE0(s32);
 
@@ -120,7 +120,7 @@ void Hud_Draw_8005E120(void) {
         Hud_DrawMonkeyPanel_8009537C();
     }
     if (D_800F4E70_hudPanels.flags & 1) {
-        Hud_DrawItemCounter_80095A04();
+        Hud_DrawChipCounter_80095A04();
     }
     if (D_800EC410_game.level == 7) {
         func_8013D424(0);

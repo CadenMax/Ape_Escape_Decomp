@@ -40,11 +40,11 @@ void Slingshot_Fire_8007AAF8(void) {
     Vec3s16 *target;
     Struct800EC2A0 *p;
 
-    mode = 1;
+    mode = SHOT_NORMAL;
     switch (D_800F51E0_gadgets.slingAmmoType) {
     case 1:
         if (D_800F51E0_gadgets.slingAmmoFlash != 0) {
-            mode = 2;
+            mode = SHOT_FLASH;
             if (D_800EC410_game.level != 0x20 && D_800EC410_game.gameMode != 0x13) {
                 D_800F51E0_gadgets.slingAmmoFlash--;
             }
@@ -52,7 +52,7 @@ void Slingshot_Fire_8007AAF8(void) {
         break;
     case 2:
         if (D_800F51E0_gadgets.slingAmmoGuided != 0) {
-            mode = 3;
+            mode = SHOT_GUIDED;
             if (D_800EC410_game.level != 0x20 && D_800EC410_game.gameMode != 0x13) {
                 D_800F51E0_gadgets.slingAmmoGuided--;
             }

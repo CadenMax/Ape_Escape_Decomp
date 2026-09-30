@@ -73,8 +73,8 @@ extern void Model_Draw_80017CF4(Entry *, s32 *, void *);
 extern void Gadget_StopSounds_8007A1E0(s32);
 extern s32 Player_IsSwimming_80068BDC(void);
 extern void Model_ProjectRigid_800161E0(void *, void *, s32 *);
-extern void Swim_CaptureShotStart_8007C678(void);
-extern void Swim_CaptureShotUpdate_8007C72C(void);
+extern void WaterNet_ShotStart_8007C678(void);
+extern void WaterNet_ShotUpdate_8007C72C(void);
 extern void Player_SwimSound_80068C20(void);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void DashHoop_Update_800987C0(void);
@@ -213,10 +213,10 @@ void Player_Draw_80063688(void) {
         Model_Draw_80017CF4((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC1A0_waterNetModel);
         if (D_800E6990_cameraCtl.lookMode != 1 && (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400) &&
             D_800EC388_playerCookies > 0 && D_800F52A0_swimShotTimer == 0) {
-            Swim_CaptureShotStart_8007C678();
+            WaterNet_ShotStart_8007C678();
         }
         if (D_800F52A0_swimShotTimer > 0) {
-            Swim_CaptureShotUpdate_8007C72C();
+            WaterNet_ShotUpdate_8007C72C();
         }
         Player_SwimSound_80068C20();
     } else {

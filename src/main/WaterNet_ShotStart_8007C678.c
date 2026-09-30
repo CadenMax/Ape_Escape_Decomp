@@ -19,7 +19,10 @@ extern Struct800F47F0 D_800F47F0_poseMats;
 extern void Sound_PlaySE_800878D0(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32, SwimState *);
 
-void Swim_CaptureShotStart_8007C678(void) {
+// Starts the Water Net shot (Player_Draw: R3 newly pressed while swimming, with cookies, when no shot is
+// running). The game's help text says R3 in the water will "launch the net" (PAL .bin 0x2AA2F9), and
+// Capture_Draw_8007BD98 draws the water net at the shot position.
+void WaterNet_ShotStart_8007C678(void) {
     s32 shift = 1;
 
     D_800F5290_swim.dir = D_800EC2A0_player.swimDir;
