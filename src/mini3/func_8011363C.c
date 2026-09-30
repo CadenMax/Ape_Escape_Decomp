@@ -11,6 +11,7 @@ typedef struct Pad {
     u8 unk51[0xC];
     u8 unk5D[6];
 } Pad;
+// Psy-Q LIBPAD padcmd.obj internal, same code as main's LIBPAD_PADCMD_AA0: command-sequence step.
 void func_8011363C(Pad *p) {
     s32 m = p->unk46;
     switch (m) {

@@ -28,6 +28,7 @@ extern s32 D_80118C44;
 extern void func_80114864(s32);
 extern s32 func_80114884(void);
 
+// Psy-Q LIBPAD _padSioRW2 (0.93 op match to main/mini1/mini2).
 s32 func_80112B34(Pad *p, s32 out) {
     s32 in;
     s32 baud;

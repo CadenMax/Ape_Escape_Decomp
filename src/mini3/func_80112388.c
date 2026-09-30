@@ -5,6 +5,7 @@ typedef struct {
 } Stat;
 extern Stat *D_80118C60;
 extern void (*D_80118C28)(void);
+// Psy-Q LIBPAD padmain.obj internal, same code as main's LIBPAD_PADMAIN_144 (0x8002C104): libpad per-port helper.
 s32 func_80112388(void) {
     Stat *s = D_80118C60;
     if (!(s->unk4 & 1)) {

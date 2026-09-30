@@ -12,6 +12,7 @@ extern PadCb D_8011CAE0;
 s32 func_80112388(void);
 s32 func_801123F0(void);
 
+// Psy-Q LIBPAD _padSetVsyncParam, op-for-op twin of main 0x8002C0D8.
 void func_8011235C(void) {
     D_8011CAE0.unk4 = func_801123F0;
     D_8011CAE0.unk8 = func_80112388;

@@ -1,0 +1,76 @@
+#include "ctx.h"
+
+typedef struct Pad {
+    u8 pad0[0xC];
+    s32 unkC;
+    struct Pad *unk10;
+    u8 pad14[0x30 - 0x14];
+    u8 *unk30;
+    u8 pad34[0x3C - 0x34];
+    u8 *unk3C;
+    u8 *unk40;
+    u8 pad44[0x5D - 0x44];
+    u8 unk5D[6];
+    u8 pad63[0xF0 - 0x63];
+} Pad;
+
+extern s32 D_80118C38;
+extern s32 D_80118C4C;
+extern void *D_80118C00;
+extern void *D_80118C04;
+extern void *D_80118C08;
+extern void *D_80118C0C;
+extern void *D_80118C10;
+extern void *D_80118C14;
+extern void *D_80118C24;
+extern Pad *D_80118C34;
+extern Pad D_8011CBA0[];
+extern u8 D_8011CB10[][0x23];
+extern u8 D_8011CB58[][0x23];
+extern void func_801143E4(void);
+extern void func_801077E0(void *, s32);
+extern void func_8011235C(void);
+extern s32 func_80113F4C();
+extern s32 func_80113EE4();
+extern s32 func_80114050();
+extern s32 func_8011410C();
+extern s32 func_80114388();
+extern s32 func_801143C0();
+extern s32 func_80114040();
+
+void PadInitDirect_80113D84(u8 *arg0, u8 *arg1) {
+    Pad *p;
+    s32 i;
+    s32 j;
+    u8 *q;
+
+    D_80118C38 = 0;
+    D_80118C4C = 0;
+    func_801143E4();
+    D_80118C34 = D_8011CBA0;
+    D_80118C00 = func_80113F4C;
+    D_80118C04 = func_80113EE4;
+    D_80118C08 = func_80114050;
+    D_80118C0C = func_8011410C;
+    D_80118C10 = func_80114388;
+    D_80118C14 = func_801143C0;
+    D_80118C24 = func_80114040;
+    func_801077E0(D_8011CBA0, 0x1E0);
+    D_8011CBA0[0].unk30 = arg0;
+    D_8011CBA0[1].unk30 = arg1;
+    p = D_8011CBA0;
+    for (i = 0; i < 2; i++, p++) {
+        p->unkC = 0;
+        p->unk10 = p;
+        p->unk30[0] = 0xFF;
+        p->unk30[1] = 0;
+        p->unk3C = D_8011CB10[i];
+        p->unk40 = D_8011CB58[i];
+        q = p->unk5D;
+        for (j = 0; j < 6; j++) {
+            *q++ = 0xFF;
+        }
+    }
+    func_8011235C();
+    D_80118C38 = 1;
+}

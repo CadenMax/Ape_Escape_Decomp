@@ -25,6 +25,7 @@ extern s32 (*D_80118C08)(Port *, s32);
 extern s32 func_8011295C(Port *, s32);
 extern s32 func_80112B34(Port *, s32);
 
+// Psy-Q LIBPAD padif.obj, main's LIBPAD_PADIF_1CC slot: one _padSioRW2 exchange, -9 on a bad reply.
 s32 func_8011397C(Port *p) {
     s32 r;
     s32 a;

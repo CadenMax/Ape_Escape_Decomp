@@ -5,6 +5,7 @@ typedef struct Port {
 } Port;
 extern void func_801136F0(Port *, s32);
 extern void func_80112E60(Port *);
+// Psy-Q LIBPAD padseqd.obj, main's LIBPAD_PADSEQD_34 slot (after _padInitDirSeq): direct-mode sequence step.
 s32 func_80114418(Port *p) {
     if (*p->unk3C == 0xF3 && p->unkE8 == 0) {
         func_801136F0(p, 0);

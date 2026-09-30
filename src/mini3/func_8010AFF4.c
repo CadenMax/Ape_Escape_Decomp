@@ -31,6 +31,7 @@ typedef struct {
     s16 x, y, w, h;
 } RECT16;
 
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2A28: GPU type probe through GP1 0x10.
 s32 func_8010AFF4(s32 mode)
 {
     *D_80116550 = 0x10000007;

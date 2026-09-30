@@ -33,6 +33,7 @@ extern void (*D_80118C24)(void *);
 extern void func_80114864(s32);
 extern void func_80112DF8(void);
 
+// Psy-Q LIBPAD _padInitSioMode (main 0x8002C420, same slot between _padStopCom and PADMAIN_794): SIO0 reset, mode 0xD, baud 0x88.
 s32 func_80112680(Pad *p) {
     s32 n;
 

@@ -31,6 +31,7 @@ typedef struct {
     s16 x, y, w, h;
 } RECT16;
 
+// Psy-Q LIBGPU _GPU_ResetCallback, same code as main 0x8002B250: DMACallback(2, queue runner).
 void func_8010B4AC(void)
 {
     func_80111220(2, func_8010A990);

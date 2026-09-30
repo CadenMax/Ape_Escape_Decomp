@@ -1,0 +1,31 @@
+#include "ctx.h"
+
+typedef struct {
+    s16 x, y, w, h;
+} RECT16;
+
+typedef struct {
+    u8 addr[3];
+    u8 len;
+    u32 code[2];
+} DR_X;
+
+extern u8 D_801164B4[];
+extern void func_8010B510(void *, void *, s32);
+extern u32 func_80109D68(RECT16 *);
+extern u32 func_80109C1C(s32, s32);
+extern u32 func_80109CB4(s32, s32);
+extern u32 func_80109D4C(s32, s32);
+extern u32 func_80109BFC(s32, s32, u32);
+
+typedef struct {
+    u8 pad[0x38];
+    u32 (*unk38)(void);
+} GpuFuncs;
+extern GpuFuncs *D_80116440;
+
+void SetDrawStp_80109718(DR_X *p, s32 pbw) {
+    p->len = 2;
+    p->code[0] = pbw ? 0xE6000001 : 0xE6000000;
+    p->code[1] = 0;
+}

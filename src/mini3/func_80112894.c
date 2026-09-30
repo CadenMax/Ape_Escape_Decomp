@@ -6,6 +6,7 @@ extern void (*D_80118C00)(s32);
 extern void func_80114864(s32);
 extern s32 func_80112D68(void);
 
+// Psy-Q LIBPAD padmain.obj internal, same code as main's LIBPAD_PADMAIN_794 (0.87 op match): port transfer step.
 void func_80112894(s32 arg0) {
     s32 r;
     

@@ -18,6 +18,7 @@ typedef struct Pad {
 
 extern void (*D_80118C04)(Pad *);
 
+// Psy-Q LIBPAD _dirFailAuto (0.99 op match to main 0x8002DD38).
 void func_80114750(Pad *p) {
     p->unk4C++;
     if (p->unk46 != 0) {

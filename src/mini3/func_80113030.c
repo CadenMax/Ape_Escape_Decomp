@@ -9,6 +9,7 @@ typedef struct S_80113030 {
     u8 *unkEC;
 } S_80113030;
 
+// Psy-Q LIBPAD _padGetActSize (0.93 op match to main/mini1/mini2).
 u8 *func_80113030(S_80113030 *arg0) {
     s32 a;
     s32 b;

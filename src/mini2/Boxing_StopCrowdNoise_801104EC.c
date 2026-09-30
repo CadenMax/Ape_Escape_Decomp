@@ -1,0 +1,16 @@
+#include "ctx.h"
+
+extern s16 D_800BCED8[3];
+extern void Snd_StopSE_80128F40(s32);
+extern void func_801291F8(s32, s32, s32);
+
+void Boxing_StopCrowdNoise_801104EC(void) {
+    s16 i;
+
+    for (i = 0; i < 3; i++) {
+        if (D_800BCED8[i] >= 0) {
+            Snd_StopSE_80128F40((s16)(D_800BCED8[i] - 0x8000));
+            func_801291F8(D_800BCED8[i], 0x1000, 0x1000);
+        }
+    }
+}

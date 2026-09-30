@@ -23,6 +23,7 @@ extern s32 func_8010AEB0(void);
 extern u32 func_8010A68C(u32);
 extern void func_8010A644(u32 *);
 
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2038: writes n words to GP0 by CPU.
 s32 func_8010A604(u32 *p, s32 n) {
     s32 i;
 

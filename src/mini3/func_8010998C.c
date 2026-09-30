@@ -30,6 +30,7 @@ extern u32 func_80109D68(RECT16 *);
 
 #define LIMIT(v, max) ((v) < 0 ? 0 : ((v) > (max) - 1 ? (max) - 1 : (v)))
 
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_13C0 (0x80029730): builds the DR_ENV packet PutDrawEnv sends.
 void func_8010998C(u8 *d, DrawEnv *env) {
     u32 *dr = (u32 *)d;
     s32 n;

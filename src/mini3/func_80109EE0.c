@@ -23,6 +23,7 @@ extern s32 func_8010AEB0(void);
 extern u32 func_8010A68C(u32);
 extern void func_8010A644(u32 *);
 
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_1914: builds and sends the fill-rectangle packet behind ClearImage.
 s32 func_80109EE0(Rect *rect, u32 color) {
 
     rect->w = rect->w < 0 ? 0 : (rect->w > D_8011644C - 1 ? D_8011644C - 1 : rect->w);

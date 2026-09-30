@@ -23,6 +23,7 @@ extern s32 func_8010AEB0(void);
 extern u32 func_8010A68C(u32);
 extern void func_8010A644(u32 *);
 
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_1834: clears an ordering table through DMA channel 6 (0x11000002) and waits with the GPU timeout.
 s32 func_80109E00(u32 *ot, s32 n) {
     *D_8011656C |= 0x08000000;
     *D_80116568 = 0;

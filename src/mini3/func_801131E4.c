@@ -7,6 +7,7 @@ typedef struct {
     u8 pad4A[0xE3 - 0x4A]; u8 unkE3; u8 padE4[0xE9 - 0xE4]; u8 unkE9; u8 unkEA;
 } Port;
 extern u8 *D_8011CB00[];
+// Psy-Q LIBPAD padcmd.obj, main's LIBPAD_PADCMD_4C4 slot (after PADCMD_41C, before _padLoadActInfo/_padSetActAlign): command-sequence step.
 s32 func_801131E4(Port *p) {
     Mode *m;
     Act *a;

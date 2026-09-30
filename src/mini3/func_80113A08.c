@@ -29,6 +29,7 @@ extern void func_80114864(s32);
 extern s32 func_80112D68(void);
 extern void func_80112DF8(void);
 
+// Psy-Q LIBPAD padif.obj internal, same code as main's LIBPAD_PADIF_290 (0.92 op match): the per-port read state machine.
 s32 func_80113A08(Port *p) {
     s32 flag;
     s32 i;

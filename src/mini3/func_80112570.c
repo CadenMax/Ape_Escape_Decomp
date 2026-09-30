@@ -12,6 +12,7 @@ extern void func_80112E34(s32, void *);
 extern void func_80112E24(s32, void *);
 extern void func_801111B0(s32, s32);
 
+// Psy-Q LIBPAD _padStartCom, op-for-op twin of main/mini1/mini2.
 void func_80112570(void) {
     volatile s32 *p;
     s32 *q;

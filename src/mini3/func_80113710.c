@@ -8,6 +8,7 @@ typedef struct S_80113710 {
     u8 unk36;
 } S_80113710;
 
+// Psy-Q LIBPAD padcmd.obj internal, same code as main's LIBPAD_PADCMD_B74 run: small command-setup helper.
 void func_80113710(S_80113710 *arg0) {
     arg0->unk36 = 0x45;
     arg0->unk2C = 0;

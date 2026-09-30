@@ -12,6 +12,7 @@ extern void func_80113744(Pad *, u8);
 extern void func_80113764(Pad *, u8);
 extern void func_80113784(Pad *);
 
+// Psy-Q LIBPAD padcmd.obj internal, same code as main's LIBPAD_PADCMD_41C (0x8002D1AC): command-sequence step.
 void func_8011313C(Pad *arg0) {
     switch (arg0->unk46) {
     case 2:

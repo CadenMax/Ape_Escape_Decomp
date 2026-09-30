@@ -29,6 +29,7 @@ extern void func_8010A990(void);
 extern s32 func_8011133C(s32);
 extern void func_80111220(s32, void (*)(void));
 
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2114: runs a GPU command now or queues it in the 64-entry command queue.
 s32 func_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode) {
     s32 i;
     GEnv *s;

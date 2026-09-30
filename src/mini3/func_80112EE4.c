@@ -24,6 +24,7 @@ typedef struct Pad {
 extern s32 func_80113030(Pad *);
 extern void func_80113068(Pad *, u8 *);
 
+// Psy-Q LIBPAD _padRecvAtLoadInfo (main 0x8002CE30 slot, between _padSendAtLoadInfo and _padGetActSize): stores the actuator info the pad answered.
 s32 func_80112EE4(Pad *p) {
     u8 *q;
 

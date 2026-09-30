@@ -10,6 +10,7 @@ typedef struct {
     u8 unk36;
 } Obj;
 
+// Psy-Q LIBPAD _padSetAct, op-for-op twin of mini1/mini2 (same file: 80112E50 = _padSetCmd).
 void func_80112E44(Obj *obj, s32 arg1, u8 arg2) {
     obj->unk28 = arg1;
     obj->unk34 = arg2;

@@ -1,0 +1,166 @@
+#include "ctx.h"
+#include "mini2_sprt.h"
+
+typedef struct {
+    s16 unk0;
+    u16 unk2;
+    s16 unk4;
+    u16 unk6;
+    s16 unk8;
+    u8 padA[6];
+} TexS;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 pad5;
+    u8 unk6;
+    u8 pad7;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u16 padE;
+} Cell;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+} Row;
+
+typedef struct {
+    u16 unk0;
+    s16 unk2;
+    s16 unk4;
+    u16 unk6;
+    s16 unk8;
+    s16 unkA;
+    u8 padC[0x14];
+} Menu;
+
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    s32 rgbc;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} Tile;
+
+extern s32 D_800BCE4C;
+extern s16 D_800BCE94;
+extern s16 D_800BCE16;
+extern u16 D_800BCDFC;
+extern s16 D_800BCE04;
+extern s32 D_800BCE1C;
+extern s16 D_800BCEBE;
+extern s16 D_800BCEC8;
+extern s32 D_800BCE88;
+extern u8 D_801473D0[];
+extern Menu D_8012F140[];
+extern Menu D_8012F160[];
+extern Row D_80147770[];
+extern Cell D_8012CF84[];
+extern s32 D_8012CFE4[];
+extern TexS D_80135FD0;
+extern void Boxing_ClearOTs_80117EC4(void);
+extern void func_8011964C(s32);
+extern s32 func_801196E4(s32);
+extern void func_801209D8(s32);
+extern void Boxing_PlayBgm_8011187C(s32);
+extern void Boxing_FadeOutBgm_801121B4(s32);
+extern void Boxing_BeginFrame_801135E8(s32);
+extern void Boxing_DrawSprite_80101F00(s32, s32, s32, s32);
+extern void Boxing_DrawBackdrop_8010CCCC(void);
+extern void Boxing_PrintText_80104BA4(Menu *);
+extern void Boxing_PrintBoxerName_80104BE4(s32, s32, s32);
+extern void Boxing_PlaySE_80112038(s32);
+
+s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
+    Menu *m1;
+    Menu *m2;
+    Row *r;
+    Cell *c;
+    s16 i;
+    s16 y;
+    u16 n;
+    Tile *t;
+    TexS *tx;
+    s16 y2;
+
+    Boxing_ClearOTs_80117EC4();
+    D_800BCE4C = (s32)D_801473D0;
+    D_800BCE94 = 0;
+    D_800BCE16 = 0;
+    D_800BCDFC = 0;
+    D_800BCE04 = 0x100;
+    func_8011964C(1);
+    D_800BCE1C = -1;
+    func_801196E4(0);
+    func_801209D8(0);
+    m1 = D_8012F140;
+loop:
+    {
+        if (D_800BCEBE != 1 || D_800BCEC8 == 0) {
+            if (D_800BCEBE < 0 || D_800BCEC8 == 0) {
+                Boxing_PlayBgm_8011187C(1);
+            } else {
+                Boxing_FadeOutBgm_801121B4(0x32);
+            }
+        }
+        do {
+            Boxing_BeginFrame_801135E8(1);
+            D_800BCDFC++;
+            Boxing_DrawSprite_80101F00(D_800BCE4C, 8, 0x10, 0x14);
+            Boxing_DrawBackdrop_8010CCCC();
+            m2 = D_8012F160;
+            for (i = 0; i < 6; i++) {
+                n = D_80147770[i].unk0;
+                r = &D_80147770[i];
+                m2->unk8 = i * 30 + 0x3E;
+                m1->unkA = i * 30 + 0x3E;
+                D_800BCE24->code = 0x65;
+                D_800BCE24->len = 4;
+                c = &D_8012CF84[i];
+                D_800BCE24->x0 = c->unk0;
+                y = i * 30 + 0x38;
+                D_800BCE24->y0 = y + c->unk2;
+                D_800BCE24->w = c->unk8;
+                D_800BCE24->h = c->unkA;
+                D_800BCE24->u0 = (D_80135FD0.unk8 & 0xFF) + c->unk4;
+                D_800BCE24->v0 = c->unk6 + (D_80135FD0.unk8 >> 8);
+                D_800BCE24->clut = D_80135FD0.unk2 + c->unkC;
+                func_8011C3C8(D_800BCE4C + 0x34, D_800BCE24);
+                D_800BCE24++;
+                func_8011C468(D_800BCE24, 0, 0, D_80135FD0.unk0, 0);
+                func_8011C3C8(D_800BCE4C + 0x34, D_800BCE24);
+                m1->unk2 = r->unk2 + 0x30;
+                m1->unk4 = r->unk4 + 0x30;
+                D_800BCE24 = (Sprt *)((u8 *)D_800BCE24 + 0xC);
+                m2->unk2 = r->unk6 + 0x30;
+                Boxing_PrintText_80104BA4(m1);
+                Boxing_PrintText_80104BA4(m2);
+                y2 = y;
+                if (sel != i || !(D_800BCDFC & 8)) {
+                    Boxing_PrintBoxerName_80104BE4(0x3C, (s16)y + 7, (s16)n);
+                }
+                { s32 *cr; t = (Tile *)D_8012CFE4; cr = i + (s32 *)t; ((Tile *)D_800BCE24)->rgbc = *cr; t = 0; }
+                ((Tile *)D_800BCE24)->len = 3;
+                ((Tile *)D_800BCE24)->x = 0xC;
+                ((Tile *)D_800BCE24)->y = y2 + 3;
+                ((Tile *)D_800BCE24)->w = 0x120;
+                ((Tile *)D_800BCE24)->h = 0x16;
+                func_8011C3C8(D_800BCE4C + 0x34, D_800BCE24);
+                D_800BCE24 = (Sprt *)((u8 *)D_800BCE24 + 0x10);
+            }
+        } while (0);
+    }
+    if (!(D_800BCE88 & 0x860)) goto loop;
+    func_801196E4(0);
+    func_801209D8(0);
+    Boxing_PlaySE_80112038(0);
+    return 0;
+}

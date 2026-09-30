@@ -1,0 +1,133 @@
+#include "ctx.h"
+#include "mini2_sprt.h"
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+} Glyph;
+
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    s32 rgbc;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} Tile;
+
+extern s16 D_800BCDF4;
+extern s16 D_800BCDF6;
+extern s16 D_800BCDF8;
+extern s16 D_800BCDFA;
+extern s16 Boxing_TextWidth_80102034(u16 *, Glyph *);
+
+void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tpage) {
+    u16 *start = s;
+    u16 c;
+    s16 x;
+    s16 y;
+    s16 cl;
+    s16 sc;
+    s32 idx;
+    s16 x0;
+    s16 y0;
+    Glyph *gl;
+
+    x = y = 0;
+    cl = clut;
+    c = *s++;
+    while ((s16)c != -1) {
+        switch ((s16)c & 0xFFF0) {
+        case 0xFF00:
+            x = s[0];
+            y = s[1];
+            s += 2;
+            switch (x & 0xC000) {
+            case 0x8000:
+                x = (x & 0x3FFF) - (Boxing_TextWidth_80102034(s, g) >> 1);
+                break;
+            case 0x4000:
+                x = (x & 0x3FFF) - Boxing_TextWidth_80102034(s, g);
+                break;
+            }
+        case 0xFF10:
+            cl = clut + (c & 0xF);
+            break;
+        case 0xFF20:
+            ((Tile *)D_800BCE24)->len = 3;
+            *(s32 *)&D_800BCE24->r0 = 0x62000000;
+            ((Tile *)D_800BCE24)->x = s[0];
+            ((Tile *)D_800BCE24)->y = s[1];
+            ((Tile *)D_800BCE24)->w = s[2];
+            ((Tile *)D_800BCE24)->h = s[3];
+            s += 4;
+            func_8011C3C8(ot, D_800BCE24);
+            D_800BCE24 = (Sprt *)((u8 *)D_800BCE24 + 0x10);
+            break;
+        case 0xFF30:
+            if ((s16)c == (s16)0xFF30) {
+                D_800BCDF8 = x;
+                D_800BCDF4 = x;
+                D_800BCDFA = y;
+                D_800BCDF6 = y;
+            } else {
+                ((Tile *)D_800BCE24)->len = 3;
+                *(s32 *)&D_800BCE24->r0 = 0x62000000;
+                ((Tile *)D_800BCE24)->x = D_800BCDF4;
+                ((Tile *)D_800BCE24)->y = D_800BCDF6;
+                ((Tile *)D_800BCE24)->w = D_800BCDF8 - D_800BCDF4;
+                ((Tile *)D_800BCE24)->h = D_800BCDFA - D_800BCDF6;
+                func_8011C3C8(ot, D_800BCE24);
+                D_800BCE24 = (Sprt *)((u8 *)D_800BCE24 + 0x10);
+            }
+            break;
+        case 0xFF50:
+            s += c & 0xF;
+            break;
+        case 0xFF40:
+            c = start[c & 0xF];
+        default:
+            sc = c;
+            idx = sc - 0x20;
+            gl = &g[idx];
+            if (sc == 0) {
+                x += gl->unk4 + 1;
+            } else {
+                x0 = x + (s8)gl->unk0;
+                y0 = y + (s8)gl->unk1;
+                D_800BCE24->code = 0x65;
+                D_800BCE24->len = 4;
+                D_800BCE24->x0 = x0;
+                D_800BCE24->y0 = y0;
+                *(u16 *)&D_800BCE24->u0 = uv + gl->unk2;
+                D_800BCE24->w = gl->unk4;
+                D_800BCE24->h = gl->unk5;
+                D_800BCE24->clut = cl;
+                func_8011C3C8(ot, D_800BCE24);
+                D_800BCE24++;
+                x = gl->unk4 + x0 + 1;
+            }
+            if (D_800BCDF6 > y - 1) {
+                D_800BCDF6 = y - 1;
+            }
+            if (D_800BCDFA < y + 0x11) {
+                D_800BCDFA = y + 0x11;
+            }
+            break;
+        }
+        if (D_800BCDF4 > x - 2) {
+            D_800BCDF4 = x - 2;
+        }
+        if (D_800BCDF8 < x + 2) {
+            D_800BCDF8 = x + 2;
+        }
+        c = *s++;
+    }
+    func_8011C468(D_800BCE24, 0, 1, tpage, 0);
+    func_8011C3C8(ot, D_800BCE24);
+    D_800BCE24 = (Sprt *)((u8 *)D_800BCE24 + 0xC);
+}

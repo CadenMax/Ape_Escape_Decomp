@@ -7,6 +7,7 @@ typedef struct Unk8011482C {
     u16 unkE6;
 } Unk8011482C;
 
+// Psy-Q LIBPAD padseqd.obj internal, same code as main's LIBPAD_PADSEQD_488: direct-mode sequence step.
 s32 func_8011482C(Unk8011482C *arg0) {
     if ((arg0->unkE6 == 0) || (arg0->unk46 != 0xFF)) {
         return 1;

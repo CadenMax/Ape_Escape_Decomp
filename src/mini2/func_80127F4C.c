@@ -1,7 +1,0 @@
-#include "ctx.h"
-
-extern s16 D_80170F32;
-
-void func_80127F4C(s16 arg0) {
-    D_80170F32 = arg0;
-}

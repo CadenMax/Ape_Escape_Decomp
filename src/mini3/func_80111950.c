@@ -9,6 +9,7 @@ extern void func_801111F0(s32, void (*)(void));
 void func_801119A8(void);
 void func_80111A14(s32, void (*)(void));
 
+// Psy-Q LIBETC startIntrVSync (op-for-op twin of mini1/mini2's): VSync callback table setup; same file holds its handler 801119A8 and the slot setter 80111A14.
 void *func_80111950(void) {
     *D_80118BAC = 0x107;
     D_80118BA8 = 0;

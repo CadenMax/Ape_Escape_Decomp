@@ -5,6 +5,7 @@ typedef struct {
     u8 pad4A[0x5D - 0x4A]; u8 unk5D[6];
     u8 pad63[0xE3 - 0x63]; u8 unkE3; u8 unkE4; u8 padE5; u16 unkE6; u8 padE8; u8 unkE9; u8 unkEA;
 } P;
+// Psy-Q LIBPAD padportd.obj internal, same code as main's LIBPAD_PADPORTD_160: direct-port helper.
 void func_80113EE4(P *p) {
     s32 i;
     u8 *q;

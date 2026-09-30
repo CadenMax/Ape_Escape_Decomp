@@ -1,0 +1,86 @@
+#include "ctx.h"
+
+typedef struct Slot {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} Slot;
+
+extern s16 D_8012EDF8[];
+extern Slot D_80147770[];
+extern s32 Boxing_Rand_80111D38(void);
+
+void Boxing_BuildLadder_80117648(s16 arg0) {
+    s16 ids[20];
+    s16 keys[20];
+    s16 i;
+    s16 k;
+    s16 r;
+    s16 r2;
+    s16 x;
+    Slot *p;
+
+    for (i = 0; i < 20; i++) {
+        k = 0x100 - (D_8012EDF8[i] << 8) / 6;
+        ids[i] = i;
+        r = Boxing_Rand_80111D38();
+        r2 = Boxing_Rand_80111D38();
+        keys[i] = k + (r = (r & 0x3F) + (r2 & 0x3F) + 0x400) - 0x3F;
+    }
+    for (i = 0; i < 19; i++) {
+        for (k = i + 1; k < 20; k++) {
+            if (keys[i] > keys[k]) {
+                x = ids[i];
+                ids[i] = ids[k];
+                ids[k] = x;
+                x = keys[i];
+                keys[i] = keys[k];
+                keys[k] = x;
+            }
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        k = (i * 19) / 4;
+        if (ids[k] == arg0) {
+            k -= (k != 0) ? 1 : -1;
+        }
+        D_80147770[i].unk0 = ids[k];
+    }
+    for (i = 0; i < 5; i++) {
+        r = Boxing_Rand_80111D38();
+        r2 = Boxing_Rand_80111D38();
+        r &= 3;
+        k = ((5 - i) * 5 + r + (r2 & 3) - 3) / 4;
+        if (k <= 0) {
+            k = 1;
+        }
+        if (k >= 10) {
+            k = 9;
+        }
+        p = &D_80147770[i];
+        p->unk2 = k;
+        x = (k * (i + 4)) / 10 + (Boxing_Rand_80111D38() & 3) - 2;
+        if (x < 0) {
+            x = 0;
+        }
+        if (k < x) {
+            x = k;
+        }
+        p->unk6 = k - x;
+        r = Boxing_Rand_80111D38();
+        r2 = Boxing_Rand_80111D38();
+        r &= 3;
+        r += r2 & 3;
+        r -= 3;
+        k = r;
+        if (r < 0) {
+            k = 0;
+        }
+        p->unk4 = k;
+    }
+    D_80147770[5].unk0 = arg0;
+    D_80147770[5].unk2 = 0;
+    D_80147770[5].unk4 = 0;
+    D_80147770[5].unk6 = 0;
+}

@@ -5,6 +5,7 @@ extern u32 *D_80116554;
 extern u32 *D_80116558;
 extern u32 *D_8011655C;
 
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2078: starts a GPU DMA transfer of a packet.
 void func_8010A644(u32 arg0) {
     *D_80116550 = 0x04000002;
     *D_80116554 = arg0;

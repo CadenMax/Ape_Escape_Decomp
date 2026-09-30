@@ -14,6 +14,7 @@ extern s32 func_80110F90(s32);
 extern void func_8010B550(char *, ...);
 extern s32 func_8011133C(s32);
 
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_28E4: GPU timeout check: prints 'GPU timeout:que=%d,stat=...' and resets the GPU, returns -1.
 s32 func_8010AEB0(void) {
     if (D_80116584 < func_80110F90(-1) || D_80116588++ > 0xF0000) {
         *D_80116550;

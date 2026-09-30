@@ -13,6 +13,7 @@ extern s32 D_8011CAF0[];
 extern void (*D_80118C00)(s32);
 extern s32 func_80112680(s32);
 extern void func_80112894(s32);
+// Psy-Q LIBPAD padmain.obj internal, same code as main's LIBPAD_PADMAIN_1AC (0.94 op match): the libpad VSync-time port service.
 s32 func_801123F0(void) {
     s32 *q;
     s32 v;

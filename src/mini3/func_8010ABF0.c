@@ -15,6 +15,7 @@ extern void func_8010AE7C(void);
 extern s32 func_8010AEB0(void);
 extern void func_8010A990(void);
 
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2624: resets the GPU and the command queue by ResetGraph mode (same file: 8010AD40 is the sync/queue-wait routine).
 s32 func_8010ABF0(s32 mode) {
     D_80116580 = func_8011133C(0);
     D_80116570 = D_80116574 = 0;

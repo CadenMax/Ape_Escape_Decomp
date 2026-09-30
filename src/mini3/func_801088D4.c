@@ -19,6 +19,7 @@ extern char D_80100384[];
 extern char D_80100390[];
 extern char D_801003A4[];
 
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_3E4 (0x80028754): checks a RECT against the VRAM size and prints '%s:bad RECT' in debug mode.
 void func_801088D4(char *s, RECT16 *r) {
     switch (D_80116448.debug) {
     case 1:

@@ -21,6 +21,7 @@ extern void (*D_80118C30)(void);
 extern void (*D_80118C2C)(void);
 extern s32 func_80112B34(Port *, s32);
 
+// Psy-Q LIBPAD padif.obj internal, same code as main's LIBPAD_PADIF_48 (0x8002DF58): port-interface helper.
 s32 func_801137E4(Port *p) {
     if (D_80118C40 == D_80118C50 && D_80118C3C) {
         D_80118C30();

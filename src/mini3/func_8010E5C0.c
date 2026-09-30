@@ -33,6 +33,7 @@ static inline void cd_memcpy(u8 *dst, volatile u8 *src, s32 n)
     }
 }
 
+// Psy-Q LIBCD bios.obj internal, same code as main's LIBCD_BIOS_0 (0x80024510, 0.99 op match): the CD-ROM interrupt handler that fills the result and status bytes.
 s32 func_8010E5C0(void)
 {
     volatile u8 intr;
