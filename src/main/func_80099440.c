@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct Unk8 {
-    u8 unk0[8];
-} Unk8;
+#include "player.h"
 
 typedef struct Struct5AE0 {
     /* 0x00 */ u8 pad00[0x24];
@@ -18,15 +15,15 @@ typedef struct Struct5AE0 {
     /* 0x48 */ u8 pad48[0x8];
     /* 0x50 */ s32 unk50;
     /* 0x54 */ u8 pad54[0xC];
-    /* 0x60 */ Unk8 unk60;
-    /* 0x68 */ Unk8 unk68;
+    /* 0x60 */ SVECTOR unk60;
+    /* 0x68 */ SVECTOR unk68;
     /* 0x70 */ s32 unk70;
     /* 0x74 */ u8 pad74[0x4];
     /* 0x78 */ s16 unk78;
 } Struct5AE0;
 
 extern Struct5AE0 D_800F5AE0_rcCar;
-extern Struct5AE0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 extern s32 func_8007CAA8(s32);
 extern void func_8009954C(void);
@@ -50,7 +47,7 @@ void func_80099440(s32 arg0, s32 arg1, s32 arg2) {
         p->unk30 = 0;
         p->unk34 = 0;
         p->unk38 = 0;
-        p->unk60 = D_800EC2A0_player.unk60;
+        p->unk60 = D_800EC2A0_player.dir;
         p->unk68 = D_800EC2A0_player.unk68;
         p->unk44 = 0x40;
         p->unk46 = 0x40;

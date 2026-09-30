@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     u8 pad0[0x18];
@@ -22,15 +23,6 @@ typedef struct Node {
     u8 pad18[4];
     s32 unk1C;
 } Node;
-
-typedef struct Player {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x46 - 0x30];
-    s16 unk46;
-} Player;
 
 typedef struct XZ {
     s16 x;
@@ -137,24 +129,24 @@ s32 func_80140484(Ctrl *c) {
     v.vy = c->unk6;
     func_8002FCE0(&v, D_800B4E24[c->unkC].unk1C);
     node = (Node *)((c->unkC << 5) + (u32)D_800B4E24);
-    if (node->unk12 < D_800EC2A0_player.unk28 - D_800EC2A0_player.unk46) {
+    if (node->unk12 < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
-    if (D_800EC2A0_player.unk28 < node->unk12) {
+    if (D_800EC2A0_player.posY < node->unk12) {
         return 0;
     }
     a.x = node->unk10;
     a.z = D_800B4E24[c->unkC].unk14;
-    b.x = D_800EC2A0_player.unk24;
-    b.z = D_800EC2A0_player.unk2C;
+    b.x = D_800EC2A0_player.posX;
+    b.z = D_800EC2A0_player.posZ;
     r = func_800934D8(&a, &b, -c->unk6, &w);
     if (c->unk10 < r) {
         return 0;
     }
     if (w.vz < c->unkE) {
         v.vy = 0;
-        v.vx = D_800EC2A0_player.unk24 - w.vx;
-        v.vz = D_800EC2A0_player.unk2C - w.vy;
+        v.vx = D_800EC2A0_player.posX - w.vx;
+        v.vz = D_800EC2A0_player.posZ - w.vy;
         func_80030200(&v, &v);
         sp = func_80072280();
         if (sp != 0) {

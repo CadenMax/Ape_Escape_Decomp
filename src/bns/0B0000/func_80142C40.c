@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     /* 0x00 */ u8 pad00[0x24];
@@ -43,13 +44,6 @@ typedef struct Area {
     u8 pad9[3];
 } Area;
 
-typedef struct Cam {
-    u8 pad[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Cam;
-
 typedef struct Hit {
     u8 pad[0x24];
     s16 unk24;
@@ -59,7 +53,7 @@ extern Obj D_80144978;
 extern Obj D_80144A10;
 extern AnimCtl D_80144BE8;
 extern Area D_80145430[];
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern s16 D_800E6A7C[];
 extern u8 D_80143F18[];
@@ -150,7 +144,7 @@ void func_80142C40(void) {
             D_80144BE8.unk10--;
         }
         if (D_80144BE8.unk6 == 0) {
-            r = func_801424A0(D_800EC2A0_player.unk24, D_800EC2A0_player.unk2C);
+            r = func_801424A0(D_800EC2A0_player.posX, D_800EC2A0_player.posZ);
             if (D_80145430[r].unk8 == 1) {
                 switch (r) {
                 default:
@@ -236,8 +230,8 @@ void func_80142C40(void) {
         break;
     case 8:
     case 9:
-        if (D_800EC2A0_player.unk28 >= -0x2FFF) {
-            D_800EC2A0_player.unk28 = -0x3000;
+        if (D_800EC2A0_player.posY >= -0x2FFF) {
+            D_800EC2A0_player.posY = -0x3000;
         }
         if (--D_80144BE8.unk10 == 0) {
             D_800E6A7C[1] = 1;
@@ -370,9 +364,9 @@ void func_80142C40(void) {
                 func_8013D4A4(&v20);
                 Camera_Shake_80048A20(1);
                 func_800A3820(&v30, 0, 8);
-                v30.vx = D_800EC2A0_player.unk24 - v20.vx;
-                v30.vy = D_800EC2A0_player.unk28 - v20.vy;
-                v30.vz = D_800EC2A0_player.unk2C - v20.vz;
+                v30.vx = D_800EC2A0_player.posX - v20.vx;
+                v30.vy = D_800EC2A0_player.posY - v20.vy;
+                v30.vz = D_800EC2A0_player.posZ - v20.vz;
                 v28 = v30;
                 func_800702E4(&v20, D_80144014, 1, 0, &v28);
                 Sound_PlaySE_800878D0(0x6C);

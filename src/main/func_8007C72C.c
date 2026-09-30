@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Vec8 {
     u16 unk0;
@@ -35,11 +36,6 @@ typedef struct Struct5290 {
     U10 unk10;
 } Struct5290;
 
-typedef struct StructEC2A0 {
-    s8 pad0[0xE8];
-    s16 unkE8;
-} StructEC2A0;
-
 typedef struct StructEC410 {
     s8 pad0[0x815A];
     u16 unk815A;
@@ -50,7 +46,7 @@ extern s32 D_800F52A0;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0[];
 extern s32 D_800EC1F0[];
-extern StructEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern void *D_800EC418;
 
@@ -126,7 +122,7 @@ void func_8007C72C(void) {
         } else if (func_80043420(x, y, z) < y) {
             var_s4 = 0x10;
         } else if (D_800EC410.unk815A != 0xB) {
-            if (D_800EC2A0_player.unkE8 > 0) {
+            if (D_800EC2A0_player.cookies > 0) {
                 p = func_80072280();
                 if (p != 0) {
                     p->unk18 = D_800F5290.unk8;

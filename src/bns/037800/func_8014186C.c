@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Stick {
     s8 b0;
@@ -84,7 +85,7 @@ typedef struct PadInfo {
 } PadInfo;
 
 extern Obj *D_800B4E84;
-extern Obj D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Stick D_800E5480;
 extern s32 D_800E5584;
 extern s32 D_800E5588;
@@ -98,14 +99,14 @@ extern PadInfo D_800E53E0;
 extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s32 *);
 extern s32 func_80079858(s32, s32, s32);
 extern void func_80014824(SVECTOR *, s32);
-extern void func_80014D90(Obj *);
+extern void func_80014D90(Player *);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_800308B0(s32, MATRIX *);
-extern void func_80015524(Obj *, s32);
-extern void Model_ProjectVerts_80016A80(Obj *);
-extern void Model_Draw_80017CF4(void *, s32 *, Obj *);
+extern void func_80015524(void *, s32);
+extern void Model_ProjectVerts_80016A80(void *);
+extern void Model_Draw_80017CF4(void *, s32 *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800669FC(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -127,46 +128,46 @@ void func_8014186C(void) {
     s32 t;
 
     a = D_800B4E84;
-    D_800EC2A0_player.unk12C = Ground_HeightAt_800433D0(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C, &D_800EC2A0_player.unk104);
+    D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (s32 *)&D_800EC2A0_player.unk104);
     pad = &D_800E5480;
     a->unkA0 = *pad;
     D_800EC2A0_player.unk13A = D_800EC2A0_player.unk138;
-    D_800EC2A0_player.unk138 = func_80079858(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C);
+    D_800EC2A0_player.unk138 = func_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     D_800EC2A0_player.unk128 = 0;
     D_800EC2A0_player.unk120 = 0;
-    D_800EC2A0_player.unk70 = 1;
+    D_800EC2A0_player.stateFlags = 1;
     if ((D_800EC2A0_player.unk138 >> 12) == 1) {
         D_800EC2A0_player.unk13E = ((HwBlk *)0x1F8003D4)->unkA;
         D_800EC2A0_player.unk13C = ((HwBlk *)0x1F8003D4)->unkA - ((HwBlk *)0x1F8003D4)->unk10;
-        if (D_800EC2A0_player.unk28 - D_800EC2A0_player.unk13C > 0x20) {
+        if (D_800EC2A0_player.posY - D_800EC2A0_player.unk13C > 0x20) {
             D_800EC2A0_player.unk10C -= 0x3000;
-        } else if (D_800EC2A0_player.unk34 < 0) {
-            D_800EC2A0_player.unk34 = 0;
+        } else if (D_800EC2A0_player.moveY < 0) {
+            D_800EC2A0_player.moveY = 0;
             D_800EC2A0_player.unk10C = 0;
         }
-        a->unk78 = D_800EC2A0_player.unk24;
-        a->unk7A = D_800EC2A0_player.unk28;
-        a->unk7C = D_800EC2A0_player.unk2C;
+        a->unk78 = D_800EC2A0_player.posX;
+        a->unk7A = D_800EC2A0_player.posY;
+        a->unk7C = D_800EC2A0_player.posZ;
     } else {
-        if (D_800EC2A0_player.unk12C <= D_800EC2A0_player.unk28) {
-            D_800EC2A0_player.unk24 = a->unk78;
-            D_800EC2A0_player.unk28 = a->unk7A;
-            D_800EC2A0_player.unk2C = a->unk7C;
-            D_800EC2A0_player.unk30 = -D_800EC2A0_player.unk114;
-            D_800EC2A0_player.unk38 = -D_800EC2A0_player.unk11C;
-            D_800EC2A0_player.unk34 = 0;
+        if (D_800EC2A0_player.groundY <= D_800EC2A0_player.posY) {
+            D_800EC2A0_player.posX = a->unk78;
+            D_800EC2A0_player.posY = a->unk7A;
+            D_800EC2A0_player.posZ = a->unk7C;
+            D_800EC2A0_player.moveX = -D_800EC2A0_player.velX;
+            D_800EC2A0_player.moveZ = -D_800EC2A0_player.velZ;
+            D_800EC2A0_player.moveY = 0;
         }
         D_800EC2A0_player.unk10C += D_800EC0D4_gravt << 7;
     }
-    D_800EC2A0_player.unk30 = CLAMP(D_800EC2A0_player.unk30, -0x20, 0x20);
-    D_800EC2A0_player.unk38 = CLAMP(D_800EC2A0_player.unk38, -0x20, 0x20);
-    D_800EC2A0_player.unk114 = (D_800EC2A0_player.unk30 << 12) + D_800EC2A0_player.unk108;
-    D_800EC2A0_player.unk11C = (D_800EC2A0_player.unk38 << 12) + D_800EC2A0_player.unk110;
-    D_800EC2A0_player.unk124 = D_800EC2A0_player.unk118 = (D_800EC2A0_player.unk34 << 12) + D_800EC2A0_player.unk10C;
+    D_800EC2A0_player.moveX = CLAMP(D_800EC2A0_player.moveX, -0x20, 0x20);
+    D_800EC2A0_player.moveZ = CLAMP(D_800EC2A0_player.moveZ, -0x20, 0x20);
+    D_800EC2A0_player.velX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.unk108;
+    D_800EC2A0_player.velZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.unk110;
+    D_800EC2A0_player.velY = D_800EC2A0_player.unk118 = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.unk10C;
     D_800EC2A0_player.unk110 = 0;
     D_800EC2A0_player.unk10C = 0;
     D_800EC2A0_player.unk108 = 0;
-    D_800EC2A0_player.unk124 = CLAMP(D_800EC2A0_player.unk124, -0x1E000, 0x1E000);
+    D_800EC2A0_player.velY = CLAMP(D_800EC2A0_player.velY, -0x1E000, 0x1E000);
 
     dx = 0;
     if (D_800E69C2 != 1) {
@@ -281,29 +282,29 @@ void func_8014186C(void) {
         }
         Matrix_Identity_8004639C(&m);
         func_800308B0(dx, &m);
-        func_800300D0(&m, &D_800EC2A0_player.unk60, &D_800EC2A0_player.unk60);
-        D_800EC2A0_player.unk108 += (D_800EC2A0_player.unk60.vx * dz) >> 2;
-        D_800EC2A0_player.unk110 += (D_800EC2A0_player.unk60.vz * dz) >> 2;
+        func_800300D0(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
+        D_800EC2A0_player.unk108 += (D_800EC2A0_player.dir.vx * dz) >> 2;
+        D_800EC2A0_player.unk110 += (D_800EC2A0_player.dir.vz * dz) >> 2;
     }
     D_800EC2A0_player.unk120 += D_800EC2A0_player.unk108;
-    D_800EC2A0_player.unk124 += D_800EC2A0_player.unk10C;
+    D_800EC2A0_player.velY += D_800EC2A0_player.unk10C;
     D_800EC2A0_player.unk128 += D_800EC2A0_player.unk110;
     D_800EC2A0_player.unk120 = CLAMP(D_800EC2A0_player.unk120, -0x14000, 0x14000);
     D_800EC2A0_player.unk128 = CLAMP(D_800EC2A0_player.unk128, -0x14000, 0x14000);
     func_800669FC(dz == 0 ? 0x2AA : 0x3000);
-    D_800EC2A0_player.unk30 = D_800EC2A0_player.unk120 / 4096;
-    D_800EC2A0_player.unk34 = D_800EC2A0_player.unk124 / 4096;
-    D_800EC2A0_player.unk38 = D_800EC2A0_player.unk128 / 4096;
-    D_800EC2A0_player.unk108 = D_800EC2A0_player.unk120 - (D_800EC2A0_player.unk30 << 12);
-    D_800EC2A0_player.unk10C = D_800EC2A0_player.unk124 - (D_800EC2A0_player.unk34 << 12);
-    D_800EC2A0_player.unk110 = D_800EC2A0_player.unk128 - (D_800EC2A0_player.unk38 << 12);
-    D_800EC2A0_player.unk114 = D_800EC2A0_player.unk30;
-    D_800EC2A0_player.unk11C = D_800EC2A0_player.unk38;
-    D_800EC2A0_player.unk118 = D_800EC2A0_player.unk34;
-    func_80014824(&D_800EC2A0_player.unk60, a->unk14);
-    a->unk24 = D_800EC2A0_player.unk24;
-    a->unk28 = D_800EC2A0_player.unk28 + (func_8002FB70(D_800EC410.unk0 << 6) >> 9);
-    a->unk2C = D_800EC2A0_player.unk2C;
+    D_800EC2A0_player.moveX = D_800EC2A0_player.unk120 / 4096;
+    D_800EC2A0_player.moveY = D_800EC2A0_player.velY / 4096;
+    D_800EC2A0_player.moveZ = D_800EC2A0_player.unk128 / 4096;
+    D_800EC2A0_player.unk108 = D_800EC2A0_player.unk120 - (D_800EC2A0_player.moveX << 12);
+    D_800EC2A0_player.unk10C = D_800EC2A0_player.velY - (D_800EC2A0_player.moveY << 12);
+    D_800EC2A0_player.unk110 = D_800EC2A0_player.unk128 - (D_800EC2A0_player.moveZ << 12);
+    D_800EC2A0_player.velX = D_800EC2A0_player.moveX;
+    D_800EC2A0_player.velZ = D_800EC2A0_player.moveZ;
+    D_800EC2A0_player.unk118 = D_800EC2A0_player.moveY;
+    func_80014824(&D_800EC2A0_player.dir, a->unk14);
+    a->unk24 = D_800EC2A0_player.posX;
+    a->unk28 = D_800EC2A0_player.posY + (func_8002FB70(D_800EC410.unk0 << 6) >> 9);
+    a->unk2C = D_800EC2A0_player.posZ;
     D_800F4BF0[0].vx = 0;
     D_800F4BF0[0].vy = 0x800;
     D_800F4BF0[0].vz = 0;
@@ -316,15 +317,15 @@ void func_8014186C(void) {
     func_80015524(a, 3);
     Model_ProjectVerts_80016A80(a);
     Model_Draw_80017CF4(&D_800EC410.buf[D_800EC410.unkC], &D_800E7DC0, a);
-    if (++D_800EC2A0_player.unk5C >= 0x1E) {
-        D_800EC2A0_player.unk5C = 0;
+    if (++D_800EC2A0_player.animFrame >= 0x1E) {
+        D_800EC2A0_player.animFrame = 0;
     }
-    func_80014824(&D_800EC2A0_player.unk60, D_800EC2A0_player.unk14);
-    func_800308B0(0x800, (MATRIX *)D_800EC2A0_player.unk14);
-    saved = D_800EC2A0_player.unk18;
-    D_800EC2A0_player.unk18 = a->unk18;
+    func_80014824(&D_800EC2A0_player.dir, D_800EC2A0_player.boneMats);
+    func_800308B0(0x800, (MATRIX *)D_800EC2A0_player.boneMats);
+    saved = D_800EC2A0_player.animData;
+    D_800EC2A0_player.animData = a->unk18;
     func_80014D90(&D_800EC2A0_player);
-    D_800EC2A0_player.unk18 = saved;
+    D_800EC2A0_player.animData = saved;
     D_800F4BF0[4].vz -= a->unkA0.b2 << 2;
     D_800F4BF0[5].vz += a->unkA0.b0 << 2;
     D_800F4BF0[8].vz -= a->unkA0.b2 << 1;

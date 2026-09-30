@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct AnimEntry {
     u16 unk0;
@@ -20,14 +21,7 @@ typedef struct Entity {
     s16 unkA6;
 } Entity;
 
-typedef struct Camera {
-    u8 pad0[0x24];
-    s32 unk24;
-    u8 pad28[0x4];
-    s32 unk2C;
-} Camera;
-
-extern Camera D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 
 extern void Obj_PlaySE_80055424(Entity *, s32);
@@ -45,8 +39,8 @@ void func_8013D790(Entity *this) {
     s16 ret;
     u32 tmp;
 
-    dx = this->unk9A - D_800EC2A0_player.unk24;
-    dy = this->unk9E - D_800EC2A0_player.unk2C;
+    dx = this->unk9A - D_800EC2A0_player.posX;
+    dy = this->unk9E - D_800EC2A0_player.posZ;
     dist = (dx * dx) + (dy * dy);
     if (dist < (s32) (this->unkA6 * this->unkA6)) {
         frame = this->unk5C + 3;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct AnimEntry {
     u16 unk0;
@@ -44,15 +45,6 @@ typedef struct Actor {
     char padDD[0xE0 - 0xDD];
     u32 unkE0;
 } Actor;
-
-typedef struct Player {
-    char pad0[0x24];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u16 unk2A;
-    u16 unk2C;
-} Player;
 
 extern Player D_800EC2A0_player;
 
@@ -110,14 +102,14 @@ void func_8013F408(Actor *actor) {
             }
             break;
         case 2:
-            Obj_TurnToward_8005687C(actor, (s16) (D_800EC2A0_player.unk24 - actor->unk24), (s16) (D_800EC2A0_player.unk2C - actor->unk2C), 0, 0x1000);
+            Obj_TurnToward_8005687C(actor, (s16) (D_800EC2A0_player.posX - actor->unk24), (s16) (D_800EC2A0_player.posZ - actor->unk2C), 0, 0x1000);
             if ((s32) actor->unk5C >= (s32) (actor->unk88[actor->unk7F].unk2 - 0xA)) {
                 actor->unk80 = 3;
                 actor->unkA8 = 0;
                 actor->unkE0 |= 0x10000;
-                actor->unkBC = D_800EC2A0_player.unk24;
-                actor->unkC0 = D_800EC2A0_player.unk2C;
-                actor->unkBE = D_800EC2A0_player.unk28 - 0xC8;
+                actor->unkBC = D_800EC2A0_player.posX;
+                actor->unkC0 = D_800EC2A0_player.posZ;
+                actor->unkBE = D_800EC2A0_player.posY - 0xC8;
                 actor->unk8F = 0;
             }
             break;

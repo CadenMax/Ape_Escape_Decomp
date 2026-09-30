@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s16 unk0;
@@ -11,11 +12,6 @@ typedef struct {
     char pad8130[0xF8];
     Obj *unk8228;
 } GameState;
-
-typedef struct {
-    char pad0[0x24];
-    VECTOR pos;
-} Player;
 
 extern GameState D_800EC410;
 extern Player D_800EC2A0_player;
@@ -37,22 +33,22 @@ s32 func_8005BC30(void) {
             func_80032D58(-1, D_800EC410.unk812E, 2);
             func_8013FE04();
         }
-        func_800476B0(D_800EC2A0_player.pos.vx - old.vx, D_800EC2A0_player.pos.vy - old.vy, D_800EC2A0_player.pos.vz - old.vz);
+        func_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x4B:
         func_80032D58(1, D_800EC410.unk812E, 2);
-        func_800476B0(D_800EC2A0_player.pos.vx - old.vx, D_800EC2A0_player.pos.vy - old.vy, D_800EC2A0_player.pos.vz - old.vz);
+        func_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x56:
         func_80032D58(1, D_800EC410.unk812E, 1);
-        func_800476B0(D_800EC2A0_player.pos.vx - old.vx, D_800EC2A0_player.pos.vy - old.vy, D_800EC2A0_player.pos.vz - old.vz);
+        func_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x45:
-        func_800476B0(D_800EC2A0_player.pos.vx - old.vx, D_800EC2A0_player.pos.vy - old.vy, D_800EC2A0_player.pos.vz - old.vz);
+        func_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x30:
         func_80032D58(1, D_800EC410.unk812E, 2);
-        func_800476B0(D_800EC2A0_player.pos.vx - old.vx, D_800EC2A0_player.pos.vy - old.vy, D_800EC2A0_player.pos.vz - old.vz);
+        func_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         func_8013D000();
         break;
     }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     u8 pad0[0x24];
@@ -25,13 +26,6 @@ typedef struct Bullet {
     s16 unk10;
     u8 pad12[2];
 } Bullet;
-
-typedef struct Player {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Player;
 
 extern Bullet D_80141738[];
 extern Player D_800EC2A0_player;
@@ -70,12 +64,12 @@ void func_8013D4FC(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
     p4 = -(cs * ox) >> 12;
     b->z = p4 + (o->z + p3);
     b->unkC++;
-    d = func_80046638(D_800EC2A0_player.x - b->x, 0, D_800EC2A0_player.z - b->z);
+    d = func_80046638(D_800EC2A0_player.posX - b->x, 0, D_800EC2A0_player.posZ - b->z);
     if (mode != 0) {
         if (d > 0x400) {
-            v.vx = D_800EC2A0_player.x - b->x;
+            v.vx = D_800EC2A0_player.posX - b->x;
             v.vy = 0;
-            v.vz = D_800EC2A0_player.z - b->z;
+            v.vz = D_800EC2A0_player.posZ - b->z;
             func_80030200(&v, &v);
             b->vx = v.vx / 72;
             b->vz = v.vz / 72;
@@ -84,12 +78,12 @@ void func_8013D4FC(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
             if (t == 0) {
                 b->vy = 0;
             } else {
-                { s32 _k = 0x80; b->vy = (D_800EC2A0_player.y - (b->y + _k)) / t - t / 2; }
+                { s32 _k = 0x80; b->vy = (D_800EC2A0_player.posY - (b->y + _k)) / t - t / 2; }
             }
         } else {
-            v.vx = D_800EC2A0_player.x - b->x;
-            { s32 _k = 0x80; v.vy = D_800EC2A0_player.y - (b->y + _k); }
-            v.vz = D_800EC2A0_player.z - b->z;
+            v.vx = D_800EC2A0_player.posX - b->x;
+            { s32 _k = 0x80; v.vy = D_800EC2A0_player.posY - (b->y + _k); }
+            v.vz = D_800EC2A0_player.posZ - b->z;
             func_80030200(&v, &v);
             b->vx = v.vx / 72;
             b->vy = v.vy / 72;
@@ -104,7 +98,7 @@ void func_8013D4FC(Obj *o, s16 ox, s16 oy, s16 oz, s32 mode) {
         if (t == 0) {
             b->vy = 0;
         } else {
-            { s32 _k = 0x80; dy = D_800EC2A0_player.y - (b->y + _k); }
+            { s32 _k = 0x80; dy = D_800EC2A0_player.posY - (b->y + _k); }
             if (dy < -0x64) {
                 dy = -0x64;
             }

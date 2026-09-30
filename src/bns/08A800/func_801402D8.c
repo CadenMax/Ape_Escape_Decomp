@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Cam {
     s16 cx;
@@ -32,13 +33,6 @@ typedef struct Ent2 {
     u8 state;
 } Ent2;
 
-typedef struct Player {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Player;
-
 typedef struct St {
     u8 pad0[3];
     u8 unk3;
@@ -67,13 +61,13 @@ void func_801402D8(void *arg0) {
     St *st;
     u8 k;
 
-    if (D_800EC2A0_player.z < -0xA5A) {
+    if (D_800EC2A0_player.posZ < -0xA5A) {
         func_80049614(arg0, 0);
         return;
     }
-    e->px = D_800EC2A0_player.x;
-    e->py = D_800EC2A0_player.y - 0x80;
-    e->pz = D_800EC2A0_player.z;
+    e->px = D_800EC2A0_player.posX;
+    e->py = D_800EC2A0_player.posY - 0x80;
+    e->pz = D_800EC2A0_player.posZ;
     e->tx = (o->x + e->px * 3) / 4;
     e->ty = -0x1200;
     e->tz = (o->z + e->pz * 3) / 4;

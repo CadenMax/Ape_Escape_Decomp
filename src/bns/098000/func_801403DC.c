@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Arg {
     s16 unk0;
@@ -29,15 +30,8 @@ typedef struct Big {
     Arg *unk8228;
 } Big;
 
-typedef struct Pos {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Pos;
-
 extern Big D_800EC410;
-extern Pos D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Obj *D_800B4E24;
 
 extern void Camera_Shake_80048A20(s32);
@@ -70,8 +64,8 @@ s32 func_801403DC(Arg *arg0) {
         }
         break;
     case 2:
-        if (func_80046638(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28 + 0xA00, D_800EC2A0_player.unk2C - 0xD00) < 0x9D0) {
-            if (D_800EC2A0_player.unk28 >= -0xC2F) {
+        if (func_80046638(D_800EC2A0_player.posX, D_800EC2A0_player.posY + 0xA00, D_800EC2A0_player.posZ - 0xD00) < 0x9D0) {
+            if (D_800EC2A0_player.posY >= -0xC2F) {
                 e->unk18 &= 0x7FFF;
                 if (e->unkE >= 0) {
                     D_800B4E24[e->unkE].unk16 = 0xFFFF;

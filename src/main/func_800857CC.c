@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 unk0;
@@ -41,13 +42,6 @@ typedef struct {
 } Fx;
 
 typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Cam;
-
-typedef struct {
     s8 unk0[16504];
 } DrawBuf;
 
@@ -65,7 +59,7 @@ typedef struct {
 } Model;
 
 extern Gfx D_800EC410;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Fx D_800BF3C0[];
 extern u8 D_800B2A2C[];
 extern Model D_800F4CF0[];
@@ -83,7 +77,7 @@ extern void func_8014022C(s16 *, SVECTOR *);
 extern s32 func_80043420(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Eff *func_80072280(void);
-extern void Collision_Set_80071EA4(s32, Eff *, Cam *);
+extern void Collision_Set_80071EA4(s32, Eff *, Player *);
 extern void func_8001486C(s16 *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_800161E0(Model *, MATRIX *, s32 *);
@@ -112,9 +106,9 @@ void func_800857CC(void) {
             case 5:
                 e->unk12 = 0;
                 Effect_Spawn_80069918(0x10D, &e->unkC);
-                v.vx = D_800EC2A0_player.unk24 - e->unkC;
+                v.vx = D_800EC2A0_player.posX - e->unkC;
                 v.vy = 0;
-                v.vz = D_800EC2A0_player.unk2C - e->unk10;
+                v.vz = D_800EC2A0_player.posZ - e->unk10;
                 do { k = D_800EC410.u.s.unk812E; } while (0);
                 if (k == 0x42) {
                     func_8014263C(&e->unkC, &v);

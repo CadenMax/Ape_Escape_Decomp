@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct UnkArgSub UnkArgSub;
 
@@ -54,25 +55,6 @@ typedef struct Struct800B4E30 {
     s16 unk86;
 } Struct800B4E30;
 
-typedef struct Struct800EC2A0 {
-    s8 pad0[0x18];
-    s32 unk18;
-    s8 pad1C[0x24 - 0x1C];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s8 pad30[0x5C - 0x30];
-    s16 unk5C;
-    s8 pad5E[0x60 - 0x5E];
-    s32 unk60;
-    s8 pad64[0x68 - 0x64];
-    s32 unk68;
-    s8 pad6C[0x120 - 0x6C];
-    s32 unk120;
-    s32 unk124;
-    s32 unk128;
-} Struct800EC2A0;
-
 typedef struct Struct800EC410 {
     s32 unk0;
     s8 pad4[0xC - 0x4];
@@ -82,7 +64,7 @@ typedef struct Struct800EC410 {
 } Struct800EC410;
 
 extern Struct800B4E30 *D_800B4E30;
-extern Struct800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Struct800EC410 D_800EC410;
 extern u8 D_800E7DC0[];
 
@@ -103,17 +85,17 @@ void func_80068838(void) {
     arg = D_800B4E30->unk8;
     scr->unk4C = arg;
     scr->unk50 = D_800B4E30->unkC;
-    D_800EC2A0_player.unk18 = D_800B4E30->unk0;
-    D_800EC2A0_player.unk5C++;
+    D_800EC2A0_player.animData = D_800B4E30->unk0;
+    D_800EC2A0_player.animFrame++;
     D_800EC2A0_player.unk120 = 0;
-    D_800EC2A0_player.unk124 = 0;
+    D_800EC2A0_player.velY = 0;
     D_800EC2A0_player.unk128 = 0;
     Player_CheckTransitions_80064A38(arg);
-    D_800B4E30->unk34 = D_800EC2A0_player.unk24;
-    D_800B4E30->unk38 = D_800EC2A0_player.unk28;
-    D_800B4E30->unk3C = D_800EC2A0_player.unk2C;
-    D_800B4E30->unk6C = D_800EC2A0_player.unk5C;
-    func_80014AA4(&D_800EC2A0_player.unk60, &D_800EC2A0_player.unk68, D_800B4E30->unk24, 1);
+    D_800B4E30->unk34 = D_800EC2A0_player.posX;
+    D_800B4E30->unk38 = D_800EC2A0_player.posY;
+    D_800B4E30->unk3C = D_800EC2A0_player.posZ;
+    D_800B4E30->unk6C = D_800EC2A0_player.animFrame;
+    func_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.unk68, D_800B4E30->unk24, 1);
     Model_PoseBones_800157A0((Unk6A20 *)((u8 *)D_800B4E30 + 0x10), 1);
     Model_ProjectVerts_80016A80((Unk6A20 *)((u8 *)D_800B4E30 + 0x10));
     Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], (s32 *)D_800E7DC0,

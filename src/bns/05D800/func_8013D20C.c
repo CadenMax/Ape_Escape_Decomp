@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct MyActor {
     u8 pad0[0x24];
@@ -19,16 +20,7 @@ typedef struct UVec {
     u16 pad;
 } UVec;
 
-typedef struct Unk800EC2A0 {
-    u8 pad0[0x24];
-    u16 unk24;
-    u16 pad26;
-    u16 unk28;
-    u16 pad2A;
-    u16 unk2C;
-} Unk800EC2A0;
-
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 extern void func_8004B914(MyActor *, s32, UVec *);
 extern void func_80047578(MyActor *, s32, s32, s32);
@@ -45,9 +37,9 @@ void func_8013D20C(MyActor *arg0) {
     MATRIX mtx;
     s32 r;
 
-    sp[2].vx = D_800EC2A0_player.unk24;
-    sp[2].vy = D_800EC2A0_player.unk28;
-    sp[2].vz = D_800EC2A0_player.unk2C;
+    sp[2].vx = D_800EC2A0_player.posX;
+    sp[2].vy = D_800EC2A0_player.posY;
+    sp[2].vz = D_800EC2A0_player.posZ;
     func_8004B914(arg0, 2, &pos);
     vec.vy = 0;
     vec.vx = sp[2].vz - pos.vz;

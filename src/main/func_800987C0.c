@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Scr {
     u8 pad0[0x28];
@@ -51,17 +52,6 @@ typedef struct Game {
     u8 pad8104[0x56];
     u16 unk815A;
 } Game;
-
-typedef struct Player {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0xF0];
-    s32 unk120;
-    s32 unk124;
-    s32 unk128;
-} Player;
 
 typedef struct Cam {
     u8 pad0[0x182];
@@ -121,9 +111,9 @@ static inline Obj *spawn(s32 ang) {
         o->unk18 = cs;
         o->unk1A = 0;
         o->unk1C = sn;
-        o->unk0 = D_800EC2A0_player.unk24 + ((cs * m) >> 14);
-        o->unk4 = D_800EC2A0_player.unk28 - 0x80;
-        o->unk8 = D_800EC2A0_player.unk2C + ((sn * m) >> 14);
+        o->unk0 = D_800EC2A0_player.posX + ((cs * m) >> 14);
+        o->unk4 = D_800EC2A0_player.posY - 0x80;
+        o->unk8 = D_800EC2A0_player.posZ + ((sn * m) >> 14);
         o->unk20 = 0x80;
         o->unk24 = 0x12;
         o->unk26 = 0x201;
@@ -221,9 +211,9 @@ void func_800987C0(void) {
             f->unk22 = func_800879B8(0, 0x2D);
         }
         p = &D_800EC2A0_player;
-        v.vx = p->unk24;
-        v.vy = p->unk28;
-        v.vz = p->unk2C;
+        v.vx = p->posX;
+        v.vy = p->posY;
+        v.vz = p->posZ;
         Effect_Spawn_80069918(9, &v);
         flag = 0;
         o = D_800F51E0_gadgets.unkC;
@@ -245,7 +235,7 @@ void func_800987C0(void) {
             { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; D_800EC2A0_player.unk128 -= t << 5; }
         }
         if (flag) {
-            D_800EC2A0_player.unk124 += -0x8000;
+            D_800EC2A0_player.velY += -0x8000;
             Player_SetState_80064268(0x24);
         }
         switch (D_800EC2FE_playerState) {

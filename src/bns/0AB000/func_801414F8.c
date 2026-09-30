@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     s16 unk0;
@@ -29,13 +30,6 @@ typedef struct Glob {
     u8 pad8244[0x8294 - 0x8244];
     s32 unk8294;
 } Glob;
-
-typedef struct Player {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Player;
 
 extern Glob D_800EC410;
 extern Player D_800EC2A0_player;
@@ -93,9 +87,9 @@ s32 func_801414F8(Obj *arg0) {
                 e = &list[i];
                 if (e->type == 3) {
                     e->type = 0;
-                    e->x = D_800EC2A0_player.x;
-                    e->y = D_800EC2A0_player.y;
-                    e->z = D_800EC2A0_player.z;
+                    e->x = D_800EC2A0_player.posX;
+                    e->y = D_800EC2A0_player.posY;
+                    e->z = D_800EC2A0_player.posZ;
                     e->unk10 = 0x800;
                     e->unk14 = 0x200;
                     e->unk18 = 0x200;

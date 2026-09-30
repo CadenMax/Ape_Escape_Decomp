@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Entry {
     u16 unk0;
@@ -48,13 +49,6 @@ typedef struct Actor {
     /* 0xD0 */ u8 padD0[0x10];
     /* 0xE0 */ u32 unkE0;
 } Actor;
-
-typedef struct Player {
-    u8 pad[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Player;
 
 typedef struct GameState {
     u32 unk0;
@@ -132,7 +126,7 @@ void func_8013FB34(Actor *a) {
     switch (a->unk80) {
     case 1:
         func_80055480(a);
-        if (func_8005656C(a, a->unk9A, a->unk28, a->unk9E, a->unkA6) == 0 && D_800EC2A0_player.unk28 - a->unk28 < 0xC8) {
+        if (func_8005656C(a, a->unk9A, a->unk28, a->unk9E, a->unkA6) == 0 && D_800EC2A0_player.posY - a->unk28 < 0xC8) {
             a->unk80 = 2;
             a->unk7F = 9;
             a->unk5C = a->unk88[9].unk0;
@@ -284,7 +278,7 @@ void func_8013FB34(Actor *a) {
             Obj_ApplyVelocity_80055510(a);
             func_8013E9D8(a);
             a->unk96 += 2;
-            Obj_TurnToward_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
+            Obj_TurnToward_8005687C(a, D_800EC2A0_player.posX - a->unk24, D_800EC2A0_player.posZ - a->unk2C, 0, a->unkB0);
         }
         if (a->unk5C >= a->unk88[a->unk7F].unk2) {
             a->unk80 = 0xE;
@@ -295,7 +289,7 @@ void func_8013FB34(Actor *a) {
         }
         break;
     case 14:
-        Obj_TurnToward_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
+        Obj_TurnToward_8005687C(a, D_800EC2A0_player.posX - a->unk24, D_800EC2A0_player.posZ - a->unk2C, 0, a->unkB0);
         func_8013E9D8(a);
         Obj_ApplyVelocity_80055510(a);
         a->unk96 += 2;
@@ -312,7 +306,7 @@ void func_8013FB34(Actor *a) {
         if (a->unkC9 != 0) {
             func_8013E9D8(a);
             if (a->unkC9 >= 0xB) {
-                Obj_TurnToward_8005687C(a, D_800EC2A0_player.unk24 - a->unk24, D_800EC2A0_player.unk2C - a->unk2C, 0, a->unkB0);
+                Obj_TurnToward_8005687C(a, D_800EC2A0_player.posX - a->unk24, D_800EC2A0_player.posZ - a->unk2C, 0, a->unkB0);
             } else if (a->unkC9 == 0xA) {
                 func_8013EE38(a, 0x1A4);
             } else if (a->unkC9 >= 6) {

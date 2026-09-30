@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Pt8 {
     u16 x;
@@ -21,7 +22,7 @@ typedef struct Ent {
     Pt8 *unk90;
 } Ent;
 
-extern Ent D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern void func_80030200(SVECTOR *, SVECTOR *);
 
 s32 func_8013E494(Ent *arg0, s32 arg1) {
@@ -45,9 +46,9 @@ s32 func_8013E494(Ent *arg0, s32 arg1) {
         return count - 2;
     }
     pts = arg0->unk90;
-    sp10.vx = D_800EC2A0_player.x - arg0->x;
-    sp10.vy = D_800EC2A0_player.y - arg0->y;
-    sp10.vz = D_800EC2A0_player.z - arg0->z;
+    sp10.vx = D_800EC2A0_player.posX - arg0->x;
+    sp10.vy = D_800EC2A0_player.posY - arg0->y;
+    sp10.vz = D_800EC2A0_player.posZ - arg0->z;
     next = &pts[idx + 1];
     sp18.vx = next->x - arg0->x;
     sp18.vy = next->y - arg0->y;

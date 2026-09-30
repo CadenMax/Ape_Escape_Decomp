@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct UnkHeader {
     u16 unk0;
@@ -25,15 +26,8 @@ typedef struct UnkB4E30 {
     void *unk28;
 } UnkB4E30;
 
-typedef struct UnkEC2A0 {
-    u8 unk0[0x148];
-    s16 unk148;
-    s8 unk14A;
-    s8 unk14B;
-} UnkEC2A0;
-
 extern UnkB4E30 *D_800B4E30;
-extern UnkEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern void *D_800F4EA0[];
 
 extern void func_80015AE0(void *, void *);
@@ -45,7 +39,7 @@ void func_80032AFC(UnkHeader *arg0) {
         D_800B4E30 = 0;
         D_800EC2A0_player.unk14A = 0;
         D_800EC2A0_player.unk14B = 0;
-        D_800EC2A0_player.unk148 = 0;
+        D_800EC2A0_player.idleTimer = 0;
         return;
     }
 

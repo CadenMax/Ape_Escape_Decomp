@@ -1,13 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    char pad0[0x30];
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    char pad3C[0x22];
-    u16 unk5E;
-} Player;
+#include "player.h"
 
 typedef struct {
     char pad0[0x815A];
@@ -32,14 +24,14 @@ extern s16 func_800879B8(s32, s32);
 void func_80068C20(void) {
     s32 id = 0;
 
-    if (D_800EC2A0_player.unk5E == 0x47) {
+    if (D_800EC2A0_player.state == 0x47) {
         if (D_800EC410.unk815A != 0xB) {
             id = 0x73;
             if (D_800E5538 & 0xA)
                 id = 0x3F;
         }
     } else {
-        if (abs(D_800EC2A0_player.unk30) + abs(D_800EC2A0_player.unk34) + abs(D_800EC2A0_player.unk38) >= 9)
+        if (abs(D_800EC2A0_player.moveX) + abs(D_800EC2A0_player.moveY) + abs(D_800EC2A0_player.moveZ) >= 9)
             id = 0x73;
     }
     if (id == 0) {

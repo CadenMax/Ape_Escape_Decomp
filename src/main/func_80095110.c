@@ -1,14 +1,5 @@
 #include "ctx.h"
-
-typedef union {
-    u16 u;
-    s16 s;
-} HalfWord;
-
-typedef struct {
-    u8 pad0[0x100];
-    HalfWord unk100;
-} StructEC2A0;
+#include "player.h"
 
 typedef struct {
     u8 pad0[0x8100];
@@ -22,7 +13,7 @@ typedef struct {
 
 extern s16 D_800B38A4;
 extern u16 D_800B38A6;
-extern StructEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 
 extern void func_8007B3D4(s32 arg0);
@@ -42,21 +33,21 @@ s32 func_80095110(void) {
 
     switch (D_800B38A4) {
     case 0:
-        temp_v0 = D_800EC2A0_player.unk100.u - 1;
-        D_800EC2A0_player.unk100.u = temp_v0;
+        temp_v0 = D_800EC2A0_player.flyTimer - 1;
+        D_800EC2A0_player.flyTimer = temp_v0;
         if ((s16) temp_v0 <= 0) {
             D_800B38A4 = 3;
         }
         break;
     case 2:
-        temp_s0 = D_800EC2A0_player.unk100.s;
+        temp_s0 = D_800EC2A0_player.flyTimer;
         if (temp_s0 > 0) {
             temp_s0--;
             if (temp_s0 == 0) {
                 func_8007B3D4(0);
                 func_8007B3D4(0xB);
             }
-            D_800EC2A0_player.unk100.s = temp_s0;
+            D_800EC2A0_player.flyTimer = temp_s0;
         }
         /* fallthrough */
     case 1:

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s16 unk0;
@@ -32,15 +33,8 @@ typedef struct {
     Thing *unk8214;
 } Unk800EC410;
 
-typedef struct {
-    u8 pad0[0x58];
-    s16 unk58;
-    u8 pad5A[0x70 - 0x5A];
-    s32 unk70;
-} Unk800EC2A0;
-
 extern Unk800EC410 D_800EC410;
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 func_80046638(s32, s32, s32);
 extern void func_8008BE94(Thing *);
 
@@ -63,7 +57,7 @@ s32 func_8008BA60(Thing *a, Node *n, s32 dist, s16 id) {
     case 'M':
         if (D_800EC2A0_player.unk58 == id) {
             u16 st = a->unk18;
-            if ((st & 0xF) == 1 && (D_800EC2A0_player.unk70 & 0xF0) != 0x60) {
+            if ((st & 0xF) == 1 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x60) {
                 a->unk18 = (st & 0x8000) | 2;
                 if (type == 0) {
                     a->unk1C = 0x20;

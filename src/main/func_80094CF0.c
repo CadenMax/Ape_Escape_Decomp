@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s16 unk0;
@@ -40,13 +41,6 @@ typedef struct {
     s32 unk24;
     s32 unk28;
     s32 unk2C;
-} StructEC2A0;
-
-typedef struct {
-    u8 pad[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
     u8 pad2[0x70 - 0x30];
     s32 unk70;
 } StructF5AE0;
@@ -59,7 +53,7 @@ typedef struct {
 } StructEC410;
 
 extern Struct20 *D_800B4E24;
-extern StructEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern StructF5AE0 D_800F5AE0_rcCar;
 extern StructEC410 D_800EC410;
 
@@ -84,10 +78,10 @@ s32 func_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
     e = &D_800EC410.unk8228[arg0];
     p = &D_800EC410.unk8214[e->unk4];
 
-    if (func_800909FC(p, D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C) != 0) {
-        D_800EC2A0_player.unk24 += arg1;
-        D_800EC2A0_player.unk28 += arg2;
-        D_800EC2A0_player.unk2C += arg3;
+    if (func_800909FC(p, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {
+        D_800EC2A0_player.posX += arg1;
+        D_800EC2A0_player.posY += arg2;
+        D_800EC2A0_player.posZ += arg3;
         func_800476B0(arg1, arg2, arg3);
     }
 

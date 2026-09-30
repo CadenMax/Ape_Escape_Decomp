@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u16 min;
@@ -58,15 +59,6 @@ typedef struct {
     u8 unkC;
     u8 unkD;
 } Ctl;
-
-typedef struct {
-    u8 pad[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad30[0x30];
-    SVECTOR unk60;
-} Player;
 
 typedef struct {
     u8 pad[0x24];
@@ -182,8 +174,8 @@ void func_80140D60(void) {
         o->unkBB = 0;
     }
     sc[0].vy = 0;
-    sc[0].vx = D_800EC2A0_player.x - o->x;
-    sc[0].vz = D_800EC2A0_player.z - o->z;
+    sc[0].vx = D_800EC2A0_player.posX - o->x;
+    sc[0].vz = D_800EC2A0_player.posZ - o->z;
     func_80030200((SVECTOR *)0x1F800000, (SVECTOR *)0x1F800000);
     sc[1].vy = 0;
     sc[1].vx = o->unk88.vx - o->x;
@@ -209,13 +201,13 @@ void func_80140D60(void) {
             func_8013D554(&v18);
             Camera_Shake_80048A20(1);
             func_800A3820(&v28, 0, 8);
-            v28.vx = D_800EC2A0_player.unk60.vx;
-            v28.vz = D_800EC2A0_player.unk60.vz;
+            v28.vx = D_800EC2A0_player.dir.vx;
+            v28.vz = D_800EC2A0_player.dir.vz;
             v20 = v28;
             func_800702E4(&v18, D_80143850, 1, 0, &v20);
             v18.vy = 0;
-            v18.vx = D_800EC2A0_player.x - o->x;
-            v18.vz = D_800EC2A0_player.z - o->z;
+            v18.vx = D_800EC2A0_player.posX - o->x;
+            v18.vz = D_800EC2A0_player.posZ - o->z;
             func_80030200(&v18, &v18);
             o->unkB4 = -v18.vx / 16;
             o->unkB6 = 0;
@@ -652,17 +644,17 @@ void func_80140D60(void) {
             o->unkB6 = 0;
         }
         if (func_80140794(o, 0x5F4)) {
-            o->unk90.vx = D_800EC2A0_player.x;
-            o->unk90.vy = D_800EC2A0_player.y;
-            o->unk90.vz = D_800EC2A0_player.z;
+            o->unk90.vx = D_800EC2A0_player.posX;
+            o->unk90.vy = D_800EC2A0_player.posY;
+            o->unk90.vz = D_800EC2A0_player.posZ;
         }
         if (func_80140794(o, 0x60)) {
             o->state = 0xB;
             o->unk73 = 1;
             o->unkB0 = 8;
-            o->unk88.vx = D_800EC2A0_player.x;
-            o->unk88.vy = D_800EC2A0_player.y;
-            o->unk88.vz = D_800EC2A0_player.z;
+            o->unk88.vx = D_800EC2A0_player.posX;
+            o->unk88.vy = D_800EC2A0_player.posY;
+            o->unk88.vz = D_800EC2A0_player.posZ;
         }
         break;
     case 11:
@@ -677,9 +669,9 @@ void func_80140D60(void) {
     case 12:
         pl = &D_800EC2A0_player;
         o->unkA8 = 4;
-        o->unk88.vx = pl->x;
-        o->unk88.vy = pl->y - 0x100;
-        o->unk88.vz = pl->z;
+        o->unk88.vx = pl->posX;
+        o->unk88.vy = pl->posY - 0x100;
+        o->unk88.vz = pl->posZ;
         o->unk90 = o->unk88;
         o->y += 8;
         if (--o->unkB2 == 0x2E) {
@@ -692,8 +684,8 @@ void func_80140D60(void) {
             o->unkB6 = -0x32;
             o->unkA8 = 0xB;
             o->unk88.vy = -0x1258;
-            o->unk88.vx = pl->x;
-            o->unk88.vz = pl->z;
+            o->unk88.vx = pl->posX;
+            o->unk88.vz = pl->posZ;
             o->unk90 = o->unk88;
             Sound_PlaySE_800878D0(0x8C);
         }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -41,14 +42,7 @@ typedef struct Entry800B4E24 {
     s8 pad16[0xA];
 } Entry800B4E24;
 
-typedef struct Struct800EC2A0 {
-    s8 pad0[0x60];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-} Struct800EC2A0;
-
-extern Struct800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
 extern Entry800B4E24 *D_800B4E24;
 
@@ -64,9 +58,9 @@ s32 func_8008A9FC(Struct8008A9FC *arg0, s16 arg1) {
     func_8008AB4C(arg0, &sp10, arg1);
     if (D_800EC2F8 == arg1) {
         if ((arg0->unk2A != 0) || (arg0->unk2C != 0) || (arg0->unk2E != 0)) {
-            D_800EC2A0_player.unk60 = arg0->unk2A;
-            D_800EC2A0_player.unk62 = arg0->unk2C;
-            D_800EC2A0_player.unk64 = arg0->unk2E;
+            D_800EC2A0_player.dir.vx = arg0->unk2A;
+            D_800EC2A0_player.dir.vy = arg0->unk2C;
+            D_800EC2A0_player.dir.vz = arg0->unk2E;
         }
     }
     if (arg0->unkE >= 0) {

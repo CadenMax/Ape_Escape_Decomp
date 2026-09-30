@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s32 unk0;
@@ -36,18 +37,6 @@ typedef struct {
 } Game;
 
 typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0x5E - 0x3C];
-    u16 unk5E;
-} Cam;
-
-typedef struct {
     u8 pad0[0x100];
     s32 unk100;
     u8 pad104[0x158 - 0x104];
@@ -59,7 +48,7 @@ typedef struct {
     s16 y;
 } Lim;
 
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Game D_800EC410;
 extern Node *D_800B21B8;
 extern s16 D_800B21A4;
@@ -99,10 +88,10 @@ s32 func_800724DC(void) {
     s32 i;
     s32 t;
 
-    if (D_800EC2A0_player.unk5E == 0x2D) {
-        D_800EC2A0_player.unk24 += D_800EC2A0_player.unk30;
-        D_800EC2A0_player.unk28 += D_800EC2A0_player.unk34;
-        D_800EC2A0_player.unk2C += D_800EC2A0_player.unk38;
+    if (D_800EC2A0_player.state == 0x2D) {
+        D_800EC2A0_player.posX += D_800EC2A0_player.moveX;
+        D_800EC2A0_player.posY += D_800EC2A0_player.moveY;
+        D_800EC2A0_player.posZ += D_800EC2A0_player.moveZ;
         return 0;
     }
     n = D_800B21B8;

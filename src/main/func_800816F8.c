@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 #include "tag24.h"
 
 typedef struct {
@@ -35,11 +36,6 @@ typedef struct {
 } Icon;
 
 typedef struct {
-    u8 pad[0xF2];
-    s8 unkF2;
-} Unk800EC2A0;
-
-typedef struct {
     u8 pad[0x88];
     s8 unk88[0xC];
     s16 unk94;
@@ -48,7 +44,7 @@ typedef struct {
 
 extern Gfx D_800EC410;
 extern Spr *D_800EC414;
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Unk800F51E0 D_800F51E0_gadgets;
 extern Pos D_800B2314[];
 extern Icon D_800B2334[];
@@ -58,7 +54,7 @@ extern s32 func_80066FB0(void);
 extern void func_8008146C(void);
 
 void func_800816F8(void) {
-    s32 sel = D_800EC2A0_player.unkF2;
+    s32 sel = D_800EC2A0_player.heldGadget;
     u32 *ot = (u32 *)((u8 *)&D_800EC410.buf[D_800EC410.index] + 0x4000);
     Spr *p;
     s32 cy;
@@ -73,10 +69,10 @@ void func_800816F8(void) {
     if (func_80066FB0() == 0) {
         return;
     }
-    if (D_800EC2A0_player.unkF2 == 9) {
+    if (D_800EC2A0_player.heldGadget == 9) {
         return;
     }
-    if (D_800EC2A0_player.unkF2 == 3) {
+    if (D_800EC2A0_player.heldGadget == 3) {
         func_8008146C();
     }
     p = D_800EC410.prim;

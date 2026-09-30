@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Vec8 {
     s16 unk0;
@@ -48,28 +49,6 @@ typedef struct Model {
     void *unk1C;
 } Model;
 
-typedef struct Camera {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    s32 unk3C;
-    s32 unk40;
-    s16 unk44;
-    s16 unk46;
-} Camera;
-
 typedef struct Struct932A8 {
     s16 unk0;
     s16 unk2;
@@ -83,7 +62,7 @@ typedef struct Struct932A8 {
 } Struct932A8;
 
 extern Model *D_800B4E24;
-extern Camera D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 extern void func_8002FCE0(Vec8 *, void *);
 extern void func_80030200(Vec8 *, Vec8 *);
@@ -116,25 +95,25 @@ s32 func_800932A8(Struct932A8 *arg0) {
     sp10.unk2 = arg0->unk6;
     func_8002FCE0(&sp10, D_800B4E24[arg0->unkC].unk1C);
 
-    if (D_800B4E24[arg0->unkC].unk12 < D_800EC2A0_player.unk28 - D_800EC2A0_player.unk46) {
+    if (D_800B4E24[arg0->unkC].unk12 < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
-    if (D_800EC2A0_player.unk28 < D_800B4E24[arg0->unkC].unk12) {
+    if (D_800EC2A0_player.posY < D_800B4E24[arg0->unkC].unk12) {
         return 0;
     }
 
     sp28.x = D_800B4E24[arg0->unkC].unk10;
     sp28.z = D_800B4E24[arg0->unkC].unk14;
-    sp30.x = D_800EC2A0_player.unk24;
-    sp30.z = D_800EC2A0_player.unk2C;
+    sp30.x = D_800EC2A0_player.posX;
+    sp30.z = D_800EC2A0_player.posZ;
     if (func_800934D8(&sp28, &sp30, -arg0->unk6, &sp18) > arg0->unk10) {
         return 0;
     }
 
     if (sp18.d < arg0->unkE) {
-        sp10.unk0 = D_800EC2A0_player.unk24 - sp18.x;
-        sp10.unk2 = D_800EC2A0_player.unk28 - D_800B4E24[arg0->unkC].unk12;
-        sp10.unk4 = D_800EC2A0_player.unk2C - sp18.z;
+        sp10.unk0 = D_800EC2A0_player.posX - sp18.x;
+        sp10.unk2 = D_800EC2A0_player.posY - D_800B4E24[arg0->unkC].unk12;
+        sp10.unk4 = D_800EC2A0_player.posZ - sp18.z;
         func_80030200(&sp10, &sp10);
         p = func_80072280();
         if (p != 0) {

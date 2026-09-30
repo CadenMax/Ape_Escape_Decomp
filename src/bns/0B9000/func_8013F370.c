@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s16 vx, vy, vz, pad;
@@ -43,13 +44,6 @@ typedef struct {
     s16 a, b, c;
 } St;
 
-typedef struct {
-    u8 pad[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Player;
-
 extern GlobalTable D_800EC410;
 extern u16 D_800AE9D0;
 extern u8 D_800E69C8;
@@ -91,9 +85,9 @@ s32 func_8013F370(Ctrl *p) {
     if (D_800EC410.unk8134 == 0x18 || D_800E69C8 == 1) {
         v0 = D_800EC410.unk8260;
     } else {
-        v0.vx = D_800EC2A0_player.unk24;
-        v0.vy = D_800EC2A0_player.unk28;
-        v0.vz = D_800EC2A0_player.unk2C;
+        v0.vx = D_800EC2A0_player.posX;
+        v0.vy = D_800EC2A0_player.posY;
+        v0.vz = D_800EC2A0_player.posZ;
     }
     st.y = sp->unk2 - p->unkC / 2;
     if (func_80046638(v0.vx - st.x, v0.vy - st.y, v0.vz - st.z) < 0x1000) {

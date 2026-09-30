@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 /* IR1..IR3 read one at a time -- local, gte_extra.h style */
 #define gte_ReadIR1( r0 ) __asm__ volatile ( "mfc2   %0, $9" : "=r"( r0 ) )
@@ -63,13 +64,6 @@ typedef struct {
     u8 *unkC;
 } Obj;
 
-typedef struct {
-    u8 pad0[0x10];
-    u8 *unk10;
-    u8 pad14[0x5E - 0x14];
-    u16 unk5E;
-} Game;
-
 extern GfxCtx D_800EC410;
 extern Pad D_800E53E0;
 extern u16 D_800EC2FE_playerState;
@@ -79,7 +73,7 @@ extern Obj D_800EC150;
 extern MATRIX D_800E9F00;
 extern u8 D_800E7DC0[];
 extern MATRIX D_800F49D0[];
-extern Game D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800F5204;
 extern SVECTOR D_800F51E4;
@@ -143,7 +137,7 @@ void func_8009AE40(void) {
         D_800F51E0_gadgets.flag = one;
         D_800F51E0_gadgets.c.vx = (D_800F51E0_gadgets.b.vx + D_800F51E0_gadgets.a.vx) >> one;
     } else {
-        switch (D_800EC2A0_player.unk5E) {
+        switch (D_800EC2A0_player.state) {
         case 0x81:
         case 0x82:
         case 0x83:
@@ -151,7 +145,7 @@ void func_8009AE40(void) {
         case 0x86:
             func_8002FB20(&D_800F49D0[1]);
             func_8002FB50(&D_800F49D0[1]);
-            gte_ldv0(D_800EC2A0_player.unk10 + 0xA28);
+            gte_ldv0(D_800EC2A0_player.verts + 0xA28);
             gte_rtv0tr();
             gte_ReadIR1(a);
             gte_ReadIR2(b);

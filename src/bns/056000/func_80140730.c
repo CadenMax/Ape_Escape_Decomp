@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     s16 unk0;
@@ -25,13 +26,6 @@ typedef struct Node {
     u16 unk16;
     u8 pad18[0x20 - 0x18];
 } Node;
-
-typedef struct Player {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Player;
 
 typedef struct Ctrl {
     s16 unk0;
@@ -93,9 +87,9 @@ s32 func_80140730(Ctrl *ctrl) {
         }
         break;
     case 3:
-        dx = D_800EC2A0_player.x - o->unk0;
-        dy = D_800EC2A0_player.y - o->unk2;
-        dz = D_800EC2A0_player.z - o->unk4;
+        dx = D_800EC2A0_player.posX - o->unk0;
+        dy = D_800EC2A0_player.posY - o->unk2;
+        dz = D_800EC2A0_player.posZ - o->unk4;
         d = func_800303E0(dx * dx + dy * dy + dz * dz);
         if (ctrl->unkE < d) {
             ctrl->state = 0;

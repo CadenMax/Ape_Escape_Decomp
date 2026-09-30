@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 unk0;
@@ -25,20 +26,13 @@ typedef struct {
 } Struct6A20;
 
 typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} StructEC2A0;
-
-typedef struct {
     u8 pad0[0x812E];
     u16 unk812E;
 } StructEC410;
 
 extern Struct7860 D_800E7860;
 extern Struct6A20 D_800E6A20_zako[];
-extern StructEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
@@ -55,7 +49,7 @@ void func_80057A48(void) {
     }
     if (D_800E7860.unk1 < 3 && D_800E7860.unk6 == 0) {
         p = &D_800E6A20_zako[D_800E7860.unk2];
-        angle = func_80046638(D_800EC2A0_player.unk24 - p->unk9A, 0, D_800EC2A0_player.unk2C - p->unk9E);
+        angle = func_80046638(D_800EC2A0_player.posX - p->unk9A, 0, D_800EC2A0_player.posZ - p->unk9E);
         if (p->unk7E == 0x2E && func_80056BE4(p->unk7E, 0, D_800E7860.unk2) != 0) {
             D_800AE9D2 = D_800AE9D2 * 5 + 1;
             D_800E7860.unk6 = (((D_800AE9D2 >> 8) * 15) >> 7) + 0x1E;

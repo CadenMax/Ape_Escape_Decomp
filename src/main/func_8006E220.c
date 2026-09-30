@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u32 addr:24;
@@ -37,18 +38,6 @@ typedef struct {
 } Vec8;
 
 typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0x5E - 0x3C];
-    u16 unk5E;
-} Player;
-
-typedef struct {
     s16 x, y, z;
     s8 life;
     u8 pad7;
@@ -82,15 +71,15 @@ void func_8006E220(void) {
     s32 i, j;
     s32 s;
 
-    if (D_800EC2A0_player.unk5E == 6) {
+    if (D_800EC2A0_player.state == 6) {
         func_800A3820(&sp18, 0, 8);
-        sp18.vx = D_800EC2A0_player.unk24;
-        sp18.vy = D_800EC2A0_player.unk28;
-        sp18.vz = D_800EC2A0_player.unk2C;
+        sp18.vx = D_800EC2A0_player.posX;
+        sp18.vy = D_800EC2A0_player.posY;
+        sp18.vz = D_800EC2A0_player.posZ;
         sp10 = sp18;
         func_800A3820(&sp20, 0, 8);
-        sp20.vx = -D_800EC2A0_player.unk30;
-        sp20.vz = -D_800EC2A0_player.unk38;
+        sp20.vx = -D_800EC2A0_player.moveX;
+        sp20.vz = -D_800EC2A0_player.moveZ;
         sp18 = sp20;
         func_8006E13C(&sp10, &sp18, 0);
     }

@@ -1,21 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x24];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u16 unk2A;
-    u16 unk2C;
-    u16 unk2E;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0x60 - 0x3C];
-    SVECTOR unk60;
-    u8 pad68[0x12C - 0x68];
-    s32 unk12C;
-} UnkEC2A0;
+#include "player.h"
 
 typedef struct {
     u8 pad0[0x6C];
@@ -36,24 +20,24 @@ typedef struct {
     s32 unk70;
 } Scratch;
 
-extern UnkEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern UnkE6990 D_800E6990_cameraCtl;
 
-extern void func_800154FC(UnkEC2A0 *, SVECTOR *);
+extern void func_800154FC(Player *, SVECTOR *);
 
 void func_80047DC4(void) {
     Scratch *sp;
 
     func_800154FC(&D_800EC2A0_player, (SVECTOR *)0x1F800010);
-    *(SVECTOR *)0x1F800040 = D_800EC2A0_player.unk60;
+    *(SVECTOR *)0x1F800040 = D_800EC2A0_player.dir;
     sp = (Scratch *)0x1F800000;
-    sp->x = D_800EC2A0_player.unk24;
-    sp->y = D_800EC2A0_player.unk28;
-    sp->z = D_800EC2A0_player.unk2C;
-    sp->unk68 = D_800EC2A0_player.unk30;
-    sp->unk6C = D_800EC2A0_player.unk34;
-    sp->unk70 = D_800EC2A0_player.unk38;
-    sp->unk2C = D_800EC2A0_player.unk12C;
+    sp->x = D_800EC2A0_player.posX;
+    sp->y = D_800EC2A0_player.posY;
+    sp->z = D_800EC2A0_player.posZ;
+    sp->unk68 = D_800EC2A0_player.moveX;
+    sp->unk6C = D_800EC2A0_player.moveY;
+    sp->unk70 = D_800EC2A0_player.moveZ;
+    sp->unk2C = D_800EC2A0_player.groundY;
     D_800E6990_cameraCtl.unk6C = *(SVECTOR *)0x1F800010;
     D_800E6990_cameraCtl.unk74 = *(SVECTOR *)0x1F800040;
 }

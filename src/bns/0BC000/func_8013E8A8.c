@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 pad0[0x24];
@@ -25,7 +26,7 @@ typedef struct {
 } Scratch;
 
 extern Pos D_80142338;
-extern Pos D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern State D_80142320;
 extern void func_8013EA9C(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -47,24 +48,24 @@ s32 func_8013E8A8(s32 arg0) {
         func_8013EA9C(arg0);
         return 1;
     }
-    v.vx = obj->x - D_800EC2A0_player.x;
-    v.vy = obj->y - D_800EC2A0_player.y;
-    v.vz = obj->z - D_800EC2A0_player.z;
+    v.vx = obj->x - D_800EC2A0_player.posX;
+    v.vy = obj->y - D_800EC2A0_player.posY;
+    v.vz = obj->z - D_800EC2A0_player.posZ;
     func_80030200(&v, &v);
     x = v.vx;
     z = v.vz;
-    sp->x = D_800EC2A0_player.x - ((x * 381) >> 10);
-    sp->y = D_800EC2A0_player.y - 0x52C;
-    sp->z = D_800EC2A0_player.z - ((z * 381) >> 10);
+    sp->x = D_800EC2A0_player.posX - ((x * 381) >> 10);
+    sp->y = D_800EC2A0_player.posY - 0x52C;
+    sp->z = D_800EC2A0_player.posZ - ((z * 381) >> 10);
     sp->tx = obj->x;
     sp->ty = obj->y;
     sp->tz = obj->z;
     if ((u8)(st->unk1 - 0x16) < 5) {
         sp->x = x;
-        sp->x = D_800EC2A0_player.x - (sp->x >> 3);
-        sp->y = D_800EC2A0_player.y - 0x12C;
+        sp->x = D_800EC2A0_player.posX - (sp->x >> 3);
+        sp->y = D_800EC2A0_player.posY - 0x12C;
         sp->z = z;
-        sp->z = D_800EC2A0_player.z - (sp->z >> 3);
+        sp->z = D_800EC2A0_player.posZ - (sp->z >> 3);
     }
     func_80047578(a, 0xC, 0x10, 0xC);
     func_80047484(a, 0xC, 0x10, 0xC);

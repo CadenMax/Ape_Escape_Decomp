@@ -1,12 +1,6 @@
 #include "ctx.h"
+#include "player.h"
 #include "monkey.h"
-
-typedef struct {
-    u8 pad0[0x24];
-    VECTOR unk24;
-    u8 pad34[0xF2 - 0x34];
-    s8 unkF2;
-} StructEC2A0;
 
 typedef struct {
     u8 pad0[0x818C];
@@ -16,7 +10,7 @@ typedef struct {
 extern D_800EC410_t D_800EC410;
 extern Monkey *D_800E55B0_nearMonkeys[4];
 extern Monkey *D_800B4DC8_curMonkey;
-extern StructEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern u8 D_800F5B04[];
 extern void *D_800B4DB8;
 extern s8 D_800B4DC4;
@@ -39,8 +33,8 @@ s32 Monkeys_ThinkNear_800424F4(void) {
     if (D_800EC410.unk818C > 0) {
         for (i = 0; i < 4; i++) {
             D_800B4DC8_curMonkey = D_800E55B0_nearMonkeys[i];
-            if (D_800EC2A0_player.unkF2 == 7 &&
-                (d = Vec_Distance_800346A4((VECTOR *)&D_800B4DC8_curMonkey->posX, &D_800EC2A0_player.unk24),
+            if (D_800EC2A0_player.heldGadget == 7 &&
+                (d = Vec_Distance_800346A4((VECTOR *)&D_800B4DC8_curMonkey->posX, (VECTOR *)&D_800EC2A0_player.posX),
                  Vec_Distance_800346A4((VECTOR *)&D_800B4DC8_curMonkey->posX, (VECTOR *)D_800F5B04) < d)) {
                 D_800B4DC4 = 1;
                 D_800B4DB8 = D_800F5B04 - 0x24;

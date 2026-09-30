@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s32 w[4];
@@ -26,16 +27,9 @@ typedef struct {
     u8 pad8E[2];
 } Spark;
 
-typedef struct {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Cam;
-
 extern Tbl D_80141394;
 extern Spark D_801418A0[8];
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern u8 D_80141640[];
 extern u8 D_80142260[];
@@ -61,7 +55,7 @@ void func_8013F6F8(void) {
     p = D_801418A0;
     for (; i < 8; i++, p++) {
         if (p->unk84 != 0) {
-            if (p->z >= -0x1917 || D_800EC2A0_player.z - 0x400 < p->z) {
+            if (p->z >= -0x1917 || D_800EC2A0_player.posZ - 0x400 < p->z) {
                 r = D_800AE9D0 * 5 + 1;
                 D_800AE9D0 = r;
                 r >>= 8;
@@ -71,7 +65,7 @@ void func_8013F6F8(void) {
                 r >>= 8;
                 p->unk8C += (r & 1) + 1;
             }
-            p->x += p->unk88 + (D_800EC2A0_player.x - p->x) / 64;
+            p->x += p->unk88 + (D_800EC2A0_player.posX - p->x) / 64;
             p->y += p->unk8A;
             p->z += p->unk8C;
             p->unk8A++;

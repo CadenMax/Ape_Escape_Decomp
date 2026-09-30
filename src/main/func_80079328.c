@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Ent {
     s16 x;
@@ -22,13 +23,6 @@ typedef struct Pos {
     u8 padC[0x34 - 0xC];
     s16 unk34;
 } Pos;
-
-typedef struct Player {
-    u8 pad0[0x5E];
-    u16 unk5E;
-    u8 pad60[0x10];
-    s32 unk70;
-} Player;
 
 typedef struct GameState {
     u8 pad0[0x8158];
@@ -58,10 +52,10 @@ s32 func_80079328(Pos *pos, s16 mode) {
     s32 k;
 
     if (mode == 1) {
-        if ((D_800EC2A0_player.unk70 & 0xF0) == 0xE0) {
+        if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xE0) {
             return 0;
         }
-        if (D_800EC2A0_player.unk5E == 0x23 || D_800EC2A0_player.unk5E == 0x4A || D_800EC2A0_player.unk5E == 0x2D) {
+        if (D_800EC2A0_player.state == 0x23 || D_800EC2A0_player.state == 0x4A || D_800EC2A0_player.state == 0x2D) {
             return 0;
         }
     }

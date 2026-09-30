@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     /* 0x00 */ s16 unk00;
@@ -34,13 +35,6 @@ typedef struct Actor {
     /* 0x10 */ s16 unk10;
 } Actor;
 
-typedef struct Cam {
-    /* 0x00 */ u8 unk00[0x24];
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ s32 unk28;
-    /* 0x2C */ s32 unk2C;
-} Cam;
-
 typedef struct Table {
     /* 0x0000 */ u8 unk0000[0x8214];
     /* 0x8214 */ Obj *unk8214;
@@ -48,7 +42,7 @@ typedef struct Table {
 
 extern Node *D_800B4E24;
 extern Table D_800EC410;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern void func_8008FD10(s16, Actor *);
 
 s32 func_8013DFAC(Actor *arg0) {
@@ -60,12 +54,12 @@ s32 func_8013DFAC(Actor *arg0) {
     obj = &D_800EC410.unk8214[arg0->unk04];
     switch (arg0->unk02) {
     case 0:
-        if (D_800EC2A0_player.unk24 >= obj->unk00 - obj->unk06 &&
-            obj->unk00 + obj->unk06 >= D_800EC2A0_player.unk24 &&
-            D_800EC2A0_player.unk2C >= obj->unk04 - obj->unk0A &&
-            obj->unk04 + obj->unk0A >= D_800EC2A0_player.unk2C &&
-            D_800EC2A0_player.unk28 >= obj->unk02 - obj->unk08 &&
-            obj->unk02 >= D_800EC2A0_player.unk28) {
+        if (D_800EC2A0_player.posX >= obj->unk00 - obj->unk06 &&
+            obj->unk00 + obj->unk06 >= D_800EC2A0_player.posX &&
+            D_800EC2A0_player.posZ >= obj->unk04 - obj->unk0A &&
+            obj->unk04 + obj->unk0A >= D_800EC2A0_player.posZ &&
+            D_800EC2A0_player.posY >= obj->unk02 - obj->unk08 &&
+            obj->unk02 >= D_800EC2A0_player.posY) {
             idx = obj->unk0E;
             if (idx >= 0) {
                 D_800B4E24[idx].unk16 = 0;

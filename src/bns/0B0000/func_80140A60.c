@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Actor {
     u8 pad0[0x24];
@@ -60,13 +61,6 @@ typedef struct {
     u8 unk1F;
 } Ctrl;
 
-typedef struct Cam {
-    u8 pad[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Cam;
-
 typedef struct Hit {
     u8 pad[0x24];
     s16 unk24;
@@ -77,7 +71,7 @@ extern s16 D_80144BF8;
 extern u8 D_80144BEE;
 extern Actor D_80144460[];
 extern Actor2 D_80144888[];
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern s16 D_801444A4;
 extern u8 D_80144378[];
@@ -377,9 +371,9 @@ void func_80140A60(void) {
             func_8013D4A4(&s18);
             Camera_Shake_80048A20(1);
             func_800A3820(&s28, 0, 8);
-            s28.vx = D_800EC2A0_player.unk24 - s18.vx;
-            s28.vy = D_800EC2A0_player.unk28 - s18.vy;
-            s28.vz = D_800EC2A0_player.unk2C - s18.vz;
+            s28.vx = D_800EC2A0_player.posX - s18.vx;
+            s28.vy = D_800EC2A0_player.posY - s18.vy;
+            s28.vz = D_800EC2A0_player.posZ - s18.vz;
             s20 = s28;
             func_800702E4(&s18, D_80144014, 1, 0, &s20);
             Sound_PlaySE_800878D0(0x82);
@@ -411,9 +405,9 @@ void func_80140A60(void) {
             Camera_Shake_80048A20(2);
             func_8013D9DC();
             func_800A3820(&s38, 0, 8);
-            s38.vx = D_800EC2A0_player.unk24 - s28.vx;
-            s38.vy = D_800EC2A0_player.unk28 - s28.vy;
-            s38.vz = D_800EC2A0_player.unk2C - s28.vz;
+            s38.vx = D_800EC2A0_player.posX - s28.vx;
+            s38.vy = D_800EC2A0_player.posY - s28.vy;
+            s38.vz = D_800EC2A0_player.posZ - s28.vz;
             s30 = s38;
             func_800702E4(&s28, D_80144014, 1, 0, &s30);
             Sound_PlaySE_800878D0(0x82);
@@ -536,9 +530,9 @@ void func_80140A60(void) {
                     func_8013D4A4(&s20);
                     Camera_Shake_80048A20(1);
                     func_800A3820(&s30, 0, 8);
-                    s30.vx = D_800EC2A0_player.unk24 - s20.vx;
-                    s30.vy = D_800EC2A0_player.unk28 - s20.vy;
-                    s30.vz = D_800EC2A0_player.unk2C - s20.vz;
+                    s30.vx = D_800EC2A0_player.posX - s20.vx;
+                    s30.vy = D_800EC2A0_player.posY - s20.vy;
+                    s30.vz = D_800EC2A0_player.posZ - s20.vz;
                     s28 = s30;
                     func_800702E4(&s20, D_80144014, 1, 0, &s28);
                     Sound_PlaySE_800878D0(0x4D);

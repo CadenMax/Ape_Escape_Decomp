@@ -1,18 +1,10 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Entry {
     u16 unk0;
     u16 unk2;
 } Entry;
-
-typedef struct Player {
-    /* 0x00 */ char pad0[0x24];
-    /* 0x24 */ u16 unk24;
-    /* 0x26 */ u16 unk26;
-    /* 0x28 */ u16 unk28;
-    /* 0x2A */ u16 unk2A;
-    /* 0x2C */ u16 unk2C;
-} Player;
 
 typedef struct Actor {
     /* 0x00 */ char pad0[0x24];
@@ -118,7 +110,7 @@ void func_8013F460(Actor *arg0) {
         }
         break;
     case 2:
-        Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
+        Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.posX - arg0->unk24, D_800EC2A0_player.posZ - arg0->unk2C, 0, 0x1000);
         if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2 - 0xA) {
             func_8013F39C(arg0);
         }
@@ -144,7 +136,7 @@ void func_8013F460(Actor *arg0) {
         func_8013F1B0(arg0);
         break;
     case 5:
-        Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
+        Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.posX - arg0->unk24, D_800EC2A0_player.posZ - arg0->unk2C, 0, 0x1000);
         if (arg0->unk5C >= arg0->unk88[arg0->unk7F].unk2) {
             if (++arg0->unk8F == 3) {
                 if (func_800567D8(arg0, 0x168, -0x1000, 0x400) != 0) {

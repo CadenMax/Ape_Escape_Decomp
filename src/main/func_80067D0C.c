@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Range {
     u16 lo;
@@ -23,37 +24,6 @@ typedef struct Anim {
     s32 unk8;
     s32 unkC;
 } Anim;
-
-typedef struct Player {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0x5C - 0x3C];
-    u16 unk5C;
-    u16 unk5E;
-    s16 unk60;
-    s16 pad62;
-    s16 unk64;
-    u8 pad66[0x74 - 0x66];
-    SVECTOR unk74;
-    u8 pad7C[0xB4 - 0x7C];
-    s16 unkB4;
-    s16 unkB6;
-    s16 unkB8;
-    s16 unkBA;
-    s16 padBC;
-    s16 unkBE;
-    u8 padC0[0xF2 - 0xC0];
-    s8 unkF2;
-    u8 padF3[0x120 - 0xF3];
-    s32 unk120;
-    s32 unk124;
-    s32 unk128;
-} Player;
 
 typedef struct Game53E0 {
     u8 pad0[0xA2];
@@ -83,23 +53,23 @@ void func_80067D0C(void) {
     s32 v;
     Range *r;
 
-    if (D_800EC2A0_player.unk5E < 0x80) {
+    if (D_800EC2A0_player.state < 0x80) {
         r = D_800F4EA4;
     } else {
-        r = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unk4;
+        r = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk4;
     }
     sc->unk48 = r;
-    sc->unk4C = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unk8;
-    sc->unk50 = D_800F4EA0[D_800EC2A0_player.unkF2 + 1].unkC;
+    sc->unk4C = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk8;
+    sc->unk50 = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unkC;
     t = D_800EC2A0_player.unkB4 - D_800EC2A0_player.unk74.vx / 128;
-    if (D_800EC2A0_player.unk24 != t) {
-        D_800EC2A0_player.unk24 = (D_800EC2A0_player.unk24 + t) / 2;
+    if (D_800EC2A0_player.posX != t) {
+        D_800EC2A0_player.posX = (D_800EC2A0_player.posX + t) / 2;
     }
     t = D_800EC2A0_player.unkB8 - D_800EC2A0_player.unk74.vz / 128;
-    if (D_800EC2A0_player.unk2C != t) {
-        D_800EC2A0_player.unk2C = (D_800EC2A0_player.unk2C + t) / 2;
+    if (D_800EC2A0_player.posZ != t) {
+        D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ + t) / 2;
     }
-    D_800EC2A0_player.unk5C++;
+    D_800EC2A0_player.animFrame++;
     if (sc->unk80 == 0) {
         dy = -D_800E5483 / 8;
     } else {
@@ -108,19 +78,19 @@ void func_80067D0C(void) {
     if (dy > 0) {
         dy *= 2;
     }
-    D_800EC2A0_player.unk28 += dy;
-    switch (D_800EC2A0_player.unk5E) {
+    D_800EC2A0_player.posY += dy;
+    switch (D_800EC2A0_player.state) {
     case 0x38:
         break;
     case 0x3B:
     case 0x3C:
         p = &D_800EC2A0_player;
-        if (p->unkB6 < p->unk28) {
+        if (p->unkB6 < p->posY) {
             func_8007B3D4(0);
-            p->unk24 -= p->unk60 / 32;
-            p->unk2C -= p->unk64 / 32;
-            p->unk120 = -p->unk60 * 16;
-            p->unk128 = -p->unk64 * 16;
+            p->posX -= p->dir.vx / 32;
+            p->posZ -= p->dir.vz / 32;
+            p->unk120 = -p->dir.vx * 16;
+            p->unk128 = -p->dir.vz * 16;
             Player_SetState_80064268(0);
         } else if (dy <= 0) {
             Player_SetState_80064268(0x39);
@@ -139,20 +109,20 @@ void func_80067D0C(void) {
             break;
         }
         p = &D_800EC2A0_player;
-        if (p->unk28 < p->unkB6 - p->unkBE) {
+        if (p->posY < p->unkB6 - p->unkBE) {
             if (p->unkBA == 1) {
                 func_8007B3D4(0);
                 p->unk120 = 0;
-                p->unk124 = 0;
+                p->velY = 0;
                 p->unk128 = 0;
-                p->unk28 = p->unkB6 - p->unkBE - 0x100;
+                p->posY = p->unkB6 - p->unkBE - 0x100;
                 Player_SetState_80064268(0xE);
                 return;
             }
-            p->unk28 = p->unkB6 - p->unkBE;
+            p->posY = p->unkB6 - p->unkBE;
         }
         if (dy == 0) {
-            v = D_800EC2A0_player.unk5C - sc->unk48[D_800EC2A0_player.unk5E].lo;
+            v = D_800EC2A0_player.animFrame - sc->unk48[D_800EC2A0_player.state].lo;
             if (v == 5 || v == 0xF) {
                 Player_SetState_80064268(0x39);
             }
@@ -172,32 +142,32 @@ void func_80067D0C(void) {
             func_800300D0(&D_800AE860, &D_800EC2A0_player.unk74, &D_800EC2A0_player.unk74);
         }
     }
-    func_80066CF0(&D_800EC2A0_player.unk74, &D_800EC2A0_player.unk60, 0x155);
+    func_80066CF0(&D_800EC2A0_player.unk74, &D_800EC2A0_player.dir, 0x155);
     p = &D_800EC2A0_player;
-    if (p->unk5C < sc->unk48[p->unk5E].lo) {
-        p->unk5C = sc->unk48[p->unk5E].hi;
+    if (p->animFrame < sc->unk48[p->state].lo) {
+        p->animFrame = sc->unk48[p->state].hi;
     }
-    if (p->unk5C > sc->unk48[p->unk5E].hi) {
-        p->unk5C = sc->unk48[p->unk5E].lo;
+    if (p->animFrame > sc->unk48[p->state].hi) {
+        p->animFrame = sc->unk48[p->state].lo;
     }
-    if (p->unk28 < p->unkB6 - p->unkBE) {
-        p->unk28 = p->unkB6 - p->unkBE;
+    if (p->posY < p->unkB6 - p->unkBE) {
+        p->posY = p->unkB6 - p->unkBE;
     }
-    if (p->unkB6 < p->unk28) {
-        p->unk28 = p->unkB6;
+    if (p->unkB6 < p->posY) {
+        p->posY = p->unkB6;
     }
-    if ((sc->unk54 & sc->unk58 & 0xA) && D_800EC2A0_player.unk5E != 0x38) {
+    if ((sc->unk54 & sc->unk58 & 0xA) && D_800EC2A0_player.state != 0x38) {
         Player_SetState_80064268(8);
-        D_800EC2A0_player.unk24 -= D_800EC2A0_player.unk60 / 32;
-        D_800EC2A0_player.unk2C -= D_800EC2A0_player.unk64 / 32;
-        D_800EC2A0_player.unk120 = -D_800EC2A0_player.unk60 * 16;
-        D_800EC2A0_player.unk128 = -D_800EC2A0_player.unk64 * 16;
-        D_800EC2A0_player.unk124 = 0xFFFE2000;
+        D_800EC2A0_player.posX -= D_800EC2A0_player.dir.vx / 32;
+        D_800EC2A0_player.posZ -= D_800EC2A0_player.dir.vz / 32;
+        D_800EC2A0_player.unk120 = -D_800EC2A0_player.dir.vx * 16;
+        D_800EC2A0_player.unk128 = -D_800EC2A0_player.dir.vz * 16;
+        D_800EC2A0_player.velY = 0xFFFE2000;
         func_8007B3D4(0);
         return;
     }
-    D_800EC2A0_player.unk30 = 0;
-    D_800EC2A0_player.unk34 = 0;
-    D_800EC2A0_player.unk38 = 0;
+    D_800EC2A0_player.moveX = 0;
+    D_800EC2A0_player.moveY = 0;
+    D_800EC2A0_player.moveZ = 0;
     D_800EC2A0_player.unk120 = 0;
 }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -21,15 +22,6 @@ typedef struct Glob {
     Ent38 *unk8214;
 } Glob;
 
-typedef struct Cam {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad30[0x16];
-    s16 unk46;
-} Cam;
-
 typedef struct Eff {
     VECTOR pos;
     u8 pad10[8];
@@ -41,7 +33,7 @@ typedef struct Eff {
 } Eff;
 
 extern Glob D_800EC410;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Eff *func_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 #define ABS(x) __builtin_abs(x)
@@ -54,20 +46,20 @@ s32 func_80144280(Actor *arg0) {
     Eff *p;
 
     ent = &D_800EC410.unk8214[arg0->unk4];
-    if (ent->unk6 >= ABS(D_800EC2A0_player.x - ent->x)) {
-        if (ent->unkA >= ABS(D_800EC2A0_player.z - ent->z)) {
-            if (ABS((D_800EC2A0_player.y - D_800EC2A0_player.unk46 / 2) - (ent->y - ent->unk8 / 2)) <= ent->unk8 / 2 + D_800EC2A0_player.unk46 / 2) {
+    if (ent->unk6 >= ABS(D_800EC2A0_player.posX - ent->x)) {
+        if (ent->unkA >= ABS(D_800EC2A0_player.posZ - ent->z)) {
+            if (ABS((D_800EC2A0_player.posY - D_800EC2A0_player.height / 2) - (ent->y - ent->unk8 / 2)) <= ent->unk8 / 2 + D_800EC2A0_player.height / 2) {
                 rot.vy = 0;
                 rot.vz = 0;
-                if (D_800EC2A0_player.x < ent->x) {
+                if (D_800EC2A0_player.posX < ent->x) {
                     rot.vx = -0x1000;
-                    pos.vx = D_800EC2A0_player.x + 0x40;
+                    pos.vx = D_800EC2A0_player.posX + 0x40;
                 } else {
                     rot.vx = 0x1000;
-                    pos.vx = D_800EC2A0_player.x - 0x40;
+                    pos.vx = D_800EC2A0_player.posX - 0x40;
                 }
-                pos.vy = D_800EC2A0_player.y;
-                pos.vz = D_800EC2A0_player.z;
+                pos.vy = D_800EC2A0_player.posY;
+                pos.vz = D_800EC2A0_player.posZ;
                 p = func_80072280();
                 if (p != 0) {
                     p->rot = rot;

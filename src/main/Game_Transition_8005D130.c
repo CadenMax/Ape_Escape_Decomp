@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Rect8 {
     s16 x, y, w, h;
@@ -45,18 +46,6 @@ typedef struct Save {
     s32 unkC;
     s32 unk10;
 } Save;
-
-typedef struct Player {
-    u8 pad0[0x30];
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0xE8 - 0x3C];
-    s16 unkE8;
-    u8 padEA[0xF2 - 0xEA];
-    u8 unkF2;
-    u8 unkF3;
-} Player;
 
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
@@ -221,9 +210,9 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         func_80096718(D_800EC410.unk812C);
     case 22:
         D_800EC410.unk8100 = -1;
-        D_800EC2A0_player.unk38 = 0;
-        D_800EC2A0_player.unk34 = 0;
-        D_800EC2A0_player.unk30 = 0;
+        D_800EC2A0_player.moveZ = 0;
+        D_800EC2A0_player.moveY = 0;
+        D_800EC2A0_player.moveX = 0;
         Sound_FadeOutBGM_800876E4();
         D_800EC410.unk8138 = 2;
         D_800EC410.unk813A = 0;
@@ -264,7 +253,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         func_80011208();
         D_800EC410.unk813A = 0;
         if (D_800EC410.unk8158 == 1) {
-            D_800EC2A0_player.unkF2 = D_800EC2A0_player.unkF3;
+            D_800EC2A0_player.heldGadget = D_800EC2A0_player.prevGadget;
         }
         func_8005DEBC();
         D_800EC410.unk813E = 1;

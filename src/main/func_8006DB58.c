@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u32 addr:24;
@@ -33,19 +34,6 @@ typedef struct {
     u16 uv3;
     u16 pad3;
 } PolyFT4;
-
-typedef struct {
-    u8 pad0[0x1C];
-    SVECTOR v1C;
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 vx;
-    s32 unk34;
-    s32 vz;
-    u8 pad3C[0xF2 - 0x3C];
-    s8 unkF2;
-} Player;
 
 typedef struct {
     s16 unk0;
@@ -105,7 +93,7 @@ void func_8006DB58(void) {
     s32 w, h;
     s32 x0, y0;
 
-    if (D_800EC2A0_player.unkF2 != 4) {
+    if (D_800EC2A0_player.heldGadget != 4) {
         return;
     }
     if (func_8005DCA8() == 0) {
@@ -115,11 +103,11 @@ void func_8006DB58(void) {
     if (D_800F51E0_gadgets.unk4 != 1) {
         scr->flag = 1;
     }
-    scr->dx = D_800EC2A0_player.vx * 2 / 3;
-    scr->dz = D_800EC2A0_player.vz * 2 / 3;
+    scr->dx = D_800EC2A0_player.moveX * 2 / 3;
+    scr->dz = D_800EC2A0_player.moveZ * 2 / 3;
     scr->seed = D_800AE9D0;
-    scr->unk14 = D_800EC2A0_player.unk34;
-    scr->v = D_800EC2A0_player.v1C;
+    scr->unk14 = D_800EC2A0_player.moveY;
+    scr->v = *(SVECTOR *)D_800EC2A0_player.rootTrans;
     scr->rad = D_800F51E0_gadgets.unk8 / 6 + 0x5A;
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
@@ -133,9 +121,9 @@ void func_8006DB58(void) {
             }
             p->f.b.timer = ((scr->seed = scr->seed * 5 + 1) & 7) + 3;
             a = (scr->seed = scr->seed * 5 + 1) & 0xFFF;
-            p->x = D_800EC2A0_player.x + func_8002FC40(a) * scr->rad / 4096;
+            p->x = D_800EC2A0_player.posX + func_8002FC40(a) * scr->rad / 4096;
             p->y = scr->v.vy;
-            p->z = D_800EC2A0_player.z + func_8002FB70(a) * scr->rad / 4096;
+            p->z = D_800EC2A0_player.posZ + func_8002FB70(a) * scr->rad / 4096;
             p->f.b.size = ((scr->seed = scr->seed * 5 + 1) & 1) + 1;
         } else {
             p->f.b.timer--;

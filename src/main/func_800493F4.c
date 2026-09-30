@@ -1,17 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x24];
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
-    s16 unk2A;
-    s16 unk2C;
-    u8 pad2E[0x60 - 0x2E];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-} Struct800EC2A0;
+#include "player.h"
 
 typedef struct {
     u8 pad0[0xA];
@@ -55,11 +43,11 @@ typedef struct {
     s8 unk81;
 } Struct800493F4;
 
-extern Struct800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 
 void func_800493F4(Struct800493F4 *arg0) {
-    arg0->unk40 = Math_AngleXZ_80046360(-D_800EC2A0_player.unk60, -D_800EC2A0_player.unk64);
+    arg0->unk40 = Math_AngleXZ_80046360(-D_800EC2A0_player.dir.vx, -D_800EC2A0_player.dir.vz);
     arg0->unk38 = 0x460;
     arg0->unk6E = 0;
     arg0->unk30 = 0;
@@ -72,20 +60,20 @@ void func_800493F4(Struct800493F4 *arg0) {
     arg0->unk80 = 0;
     arg0->unk81 = 1;
     arg0->unk44 = arg0->unk40;
-    arg0->unk1A = D_800EC2A0_player.unk24;
-    arg0->unk1C = D_800EC2A0_player.unk28;
-    arg0->unk1E = D_800EC2A0_player.unk2C;
+    arg0->unk1A = D_800EC2A0_player.posX;
+    arg0->unk1C = D_800EC2A0_player.posY;
+    arg0->unk1E = D_800EC2A0_player.posZ;
     arg0->unk50 = 0;
     arg0->unk52 = 0;
     arg0->unk54 = 0;
     arg0->unk58 = 0;
     arg0->unk5A = 0;
     arg0->unk5C = 0;
-    arg0->unkA = D_800EC2A0_player.unk24 - (D_800EC2A0_player.unk60 >> 1);
-    arg0->unkC = D_800EC2A0_player.unk28 - 0x172;
-    arg0->unkE = D_800EC2A0_player.unk2C - (D_800EC2A0_player.unk64 >> 1);
-    arg0->unk12 = D_800EC2A0_player.unk24 + (D_800EC2A0_player.unk60 >> 2);
-    arg0->unk14 = D_800EC2A0_player.unk28 - 0x6E;
-    arg0->unk16 = D_800EC2A0_player.unk2C + (D_800EC2A0_player.unk64 >> 2);
+    arg0->unkA = D_800EC2A0_player.posX - (D_800EC2A0_player.dir.vx >> 1);
+    arg0->unkC = D_800EC2A0_player.posY - 0x172;
+    arg0->unkE = D_800EC2A0_player.posZ - (D_800EC2A0_player.dir.vz >> 1);
+    arg0->unk12 = D_800EC2A0_player.posX + (D_800EC2A0_player.dir.vx >> 2);
+    arg0->unk14 = D_800EC2A0_player.posY - 0x6E;
+    arg0->unk16 = D_800EC2A0_player.posZ + (D_800EC2A0_player.dir.vz >> 2);
     arg0->unk33 = 1;
 }

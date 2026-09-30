@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     char pad0[0xA];
@@ -12,19 +13,10 @@ typedef struct {
 } Entity;
 
 typedef struct {
-    char pad0[0x24];
-    s16 unk24;
-    char pad1[2];
-    s16 unk28;
-    char pad2[2];
-    s16 unk2C;
-} UnkStruct;
-
-typedef struct {
     u8 b[8];
 } Bytes8;
 
-extern UnkStruct D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 extern void func_8004B914(Entity *, s32, SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -43,9 +35,9 @@ void func_80140B0C(Entity *arg0) {
     s32 scale;
     s32 len;
 
-    sc[2].vx = D_800EC2A0_player.unk24;
-    sc[2].vy = D_800EC2A0_player.unk28;
-    sc[2].vz = D_800EC2A0_player.unk2C;
+    sc[2].vx = D_800EC2A0_player.posX;
+    sc[2].vy = D_800EC2A0_player.posY;
+    sc[2].vz = D_800EC2A0_player.posZ;
     func_8004B914(arg0, 2, &pos);
     dir.vy = 0;
     dir.vx = pos.vx - sc[2].vx;

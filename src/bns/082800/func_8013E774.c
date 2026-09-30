@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Entry18 {
     s16 unk0;
@@ -52,14 +53,9 @@ typedef struct UnkEnt {
     s8 pad_14[0xC];
 } UnkEnt;
 
-typedef struct Cam {
-    u8 pad[0x34];
-    s32 unk34;
-} Cam;
-
 extern Ctx D_800EC410;
 extern UnkEnt *D_800B4E24;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
 extern s32 D_80144630;
 extern s32 func_800879B8(s32, s32);
@@ -112,7 +108,7 @@ s32 func_8013E774(Arg *arg0) {
         break;
     case 2:
         arg0->unk6 = 0x1E;
-        D_800EC2A0_player.unk34 += arg0->unkE;
+        D_800EC2A0_player.moveY += arg0->unkE;
         th->unk2 += arg0->unkE;
         if (th->unk26 + arg0->unkA < th->unk2) {
             th->unk2 = th->unk26 + arg0->unkA;

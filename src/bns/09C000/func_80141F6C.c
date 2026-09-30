@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Unk80141F6C {
     s16 unk0;
@@ -8,7 +9,7 @@ typedef struct Unk80141F6C {
 } Unk80141F6C;
 
 extern u16 D_800EC410[];
-extern s32 D_800EC2A0_player[];
+extern Player D_800EC2A0_player;
 
 extern void func_80086488(s32, s32);
 extern s32 func_8009B880(void);
@@ -24,13 +25,13 @@ s32 func_80141F6C(Unk80141F6C *arg0) {
                 return 0;
             }
             if (state >= 0) {
-                if (D_800EC2A0_player[9] < -0xEFF) {
+                if (D_800EC2A0_player.posX < -0xEFF) {
                     return 0;
                 }
-                if (D_800EC2A0_player[10] >= -0x5DC) {
+                if (D_800EC2A0_player.posY >= -0x5DC) {
                     return 0;
                 }
-                if (D_800EC2A0_player[11] < -0x13FF) {
+                if (D_800EC2A0_player.posZ < -0x13FF) {
                     return 0;
                 }
                 arg0->unk2 = 4;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct P2 {
     s16 x;
@@ -13,13 +14,6 @@ typedef struct Trig {
     s16 unkE;
     s16 unk10;
 } Trig;
-
-typedef struct Cam {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Cam;
 
 typedef struct Eff {
     s32 unk0;
@@ -52,7 +46,7 @@ typedef struct Obj {
     s16 unk8;
 } Obj;
 
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Big D_800EC410;
 
 extern s32 func_8002FB70(s32);
@@ -81,20 +75,20 @@ s32 func_800934D8(P2 *a, P2 *b, s16 ang, s32 *out) {
 }
 
 s32 func_800936D0(Trig *t) {
-    Cam *c;
+    Player *c;
     SVECTOR v;
     Eff *e;
     s16 k;
     s32 d;
 
     c = &D_800EC2A0_player;
-    d = func_80046638(c->unk24 - t->unk8, c->unk28 - t->unkA, c->unk2C - t->unkC);
+    d = func_80046638(c->posX - t->unk8, c->posY - t->unkA, c->posZ - t->unkC);
     if (t->unkE < d) {
         return 0;
     }
-    v.vx = c->unk24 - t->unk8;
-    v.vy = c->unk28 - t->unkA;
-    v.vz = c->unk2C - t->unkC;
+    v.vx = c->posX - t->unk8;
+    v.vy = c->posY - t->unkA;
+    v.vz = c->posZ - t->unkC;
     func_80030200(&v, &v);
     switch (t->unk10) {
     case 1:

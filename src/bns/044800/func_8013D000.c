@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Actor {
     s8 pad0[0xA];
@@ -25,21 +26,12 @@ typedef struct Scratch {
     u16 unk4C;
 } Scratch;
 
-typedef struct Unk800EC2A0 {
-    s8 pad0[0x24];
-    u16 unk24;
-    s16 unk26;
-    u16 unk28;
-    s16 unk2A;
-    u16 unk2C;
-} Unk800EC2A0;
-
 typedef struct Unk800E6980 {
     s8 pad0[0xA];
     s16 unkA;
 } Unk800E6980;
 
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Unk800E6980 D_800E6980;
 
 extern void func_8004B914(Actor *, s32, DVECTOR *);
@@ -52,13 +44,13 @@ void func_8013D000(Actor *actor) {
     DVECTOR sp10;
     u16 temp;
 
-    sc->unk10 = D_800EC2A0_player.unk24;
-    sc->unk12 = D_800EC2A0_player.unk28;
-    sc->unk14 = D_800EC2A0_player.unk2C;
+    sc->unk10 = D_800EC2A0_player.posX;
+    sc->unk12 = D_800EC2A0_player.posY;
+    sc->unk14 = D_800EC2A0_player.posZ;
     func_8004B914(actor, 2, &sp10);
     sp10.vy += D_800E6980.unkA;
     sc->unk8 = sc->unk10;
-    sc->unkA = D_800EC2A0_player.unk28 - 0x100;
+    sc->unkA = D_800EC2A0_player.posY - 0x100;
     sc->unkC = sc->unk14;
     func_80047578(actor, 6, 6, 6);
     temp = sc->unk10;

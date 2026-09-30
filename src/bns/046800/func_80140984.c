@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct AnimEntry {
     /* 0x00 */ u16 unk0;
@@ -45,16 +46,7 @@ typedef struct Entity {
     /* 0xE0 */ u32 unkE0;
 } Entity;
 
-typedef struct Target {
-    /* 0x00 */ char pad0[0x24];
-    /* 0x24 */ u16 unk24;
-    /* 0x26 */ u16 unk26;
-    /* 0x28 */ u16 unk28;
-    /* 0x2A */ u16 unk2A;
-    /* 0x2C */ u16 unk2C;
-} Target;
-
-extern Target D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 extern void func_80055F3C(Entity *, s32);
 extern void func_80058154(Entity *, s16);
@@ -109,14 +101,14 @@ void func_80140984(Entity *arg0) {
         }
         break;
     case 2:
-        Obj_TurnToward_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24), (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
+        Obj_TurnToward_8005687C(arg0, (s16) (D_800EC2A0_player.posX - arg0->unk24), (s16) (D_800EC2A0_player.posZ - arg0->unk2C), 0, 0x1000);
         if ((s32) arg0->unk5C >= (s32) (arg0->unk88[arg0->unk7F].unk2 - 0xA)) {
             arg0->unk80 = 3;
             arg0->unkA8 = 0;
             arg0->unkE0 |= 0x10000;
-            arg0->unkBC = D_800EC2A0_player.unk24;
-            arg0->unkC0 = D_800EC2A0_player.unk2C;
-            arg0->unkBE = D_800EC2A0_player.unk28 - 0xC8;
+            arg0->unkBC = D_800EC2A0_player.posX;
+            arg0->unkC0 = D_800EC2A0_player.posZ;
+            arg0->unkBE = D_800EC2A0_player.posY - 0xC8;
             arg0->unk8F = 0;
         }
         break;

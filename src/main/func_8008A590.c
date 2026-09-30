@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Thing {
     s16 unk0;
@@ -39,7 +40,7 @@ typedef struct {
     s16 unk46;
     u8 pad48[0x70 - 0x48];
     s32 unk70;
-} Player;
+} RcCar;
 
 typedef struct {
     u8 pad[0x812E];
@@ -47,7 +48,7 @@ typedef struct {
 } Unk800EC410;
 
 extern Player D_800EC2A0_player;
-extern Player D_800F5AE0_rcCar;
+extern RcCar D_800F5AE0_rcCar;
 extern Unk800EC410 D_800EC410;
 extern void func_8013FC18(s16, s16);
 extern void func_800476B0(s16, s16, s16);
@@ -56,7 +57,7 @@ extern void Player_SetState_80064268(s32);
 
 s32 func_8008A590(Thing *a) {
     Player *p;
-    Player *q;
+    RcCar *q;
     s16 dx, dy, dz;
     s16 kind;
     s16 off;
@@ -75,13 +76,13 @@ s32 func_8008A590(Thing *a) {
         dz = a->unk2E * a->unk1C;
     }
     off = 0;
-    if (kind == 0x300 && (D_800EC2A0_player.unk70 & 0xF0) == 0x60) {
-        off = D_800EC2A0_player.unk46;
+    if (kind == 0x300 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x60) {
+        off = D_800EC2A0_player.height;
     }
     p = &D_800EC2A0_player;
-    if (p->unk24 < a->unk0 - a->unk6 || a->unk0 + a->unk6 < p->unk24 ||
-        p->unk2C < a->unk4 - a->unkA || a->unk4 + a->unkA < p->unk2C ||
-        p->unk28 + off < a->unk2 - a->unk8 || a->unk2 < p->unk28 + off) {
+    if (p->posX < a->unk0 - a->unk6 || a->unk0 + a->unk6 < p->posX ||
+        p->posZ < a->unk4 - a->unkA || a->unk4 + a->unkA < p->posZ ||
+        p->posY + off < a->unk2 - a->unk8 || a->unk2 < p->posY + off) {
         goto next;
     }
     switch (kind) {
@@ -92,31 +93,31 @@ s32 func_8008A590(Thing *a) {
         if (D_800EC410.unk812E == 0x1D) {
             func_8013FC18(dx, dz);
         }
-        if ((p->unk70 & 0xF0) == 0x80) {
-            p->unk30 += dx / 2;
-            p->unk34 += dy / 2;
-            p->unk38 += dz / 2;
+        if ((p->stateFlags & 0xF0) == 0x80) {
+            p->moveX += dx / 2;
+            p->moveY += dy / 2;
+            p->moveZ += dz / 2;
         } else {
-            p->unk30 += dx;
-            p->unk34 += dy;
-            p->unk38 += dz;
+            p->moveX += dx;
+            p->moveY += dy;
+            p->moveZ += dz;
         }
         func_800476B0(dx, 0, dz);
         p = &D_800EC2A0_player;
-        if ((p->unk70 & 0xF0) == 0x60) {
-            if (func_80043420(p->unk24 + p->unk30, p->unk28 + p->unk34, p->unk2C + p->unk38) > p->unk28 + p->unk34) {
+        if ((p->stateFlags & 0xF0) == 0x60) {
+            if (func_80043420(p->posX + p->moveX, p->posY + p->moveY, p->posZ + p->moveZ) > p->posY + p->moveY) {
                 Player_SetState_80064268(8);
             }
         }
         break;
     case 0x100:
-        if ((p->unk70 & 0xF0) != 0xC0) {
+        if ((p->stateFlags & 0xF0) != 0xC0) {
             break;
         }
     default:
-        D_800EC2A0_player.unk24 += dx;
-        D_800EC2A0_player.unk28 += dy;
-        D_800EC2A0_player.unk2C += dz;
+        D_800EC2A0_player.posX += dx;
+        D_800EC2A0_player.posY += dy;
+        D_800EC2A0_player.posZ += dz;
         func_800476B0(dx, dy, dz);
         break;
     }

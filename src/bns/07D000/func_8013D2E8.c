@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Vec3s {
     s16 x;
@@ -18,13 +19,6 @@ typedef struct Shot {
     s16 unk10;
     s16 unk12;
 } Shot;
-
-typedef struct Player {
-    char pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Player;
 
 typedef struct Actor {
     char pad0[0x24];
@@ -82,16 +76,16 @@ void func_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5
     p->unk4 = p4 + (arg0->unk2C + p3); }
     p->unkC++;
     pl = &D_800EC2A0_player;
-    dist = func_80046638(pl->unk24 - p->unk0, 0, pl->unk2C - p->unk4);
+    dist = func_80046638(pl->posX - p->unk0, 0, pl->posZ - p->unk4);
     if (arg4 != 0) {
         if (dist > 0x400) {
             speed = 100;
             if (((D_800E78B0 + 6) << 9) < dist) {
                 speed = 50;
             }
-            v.x = pl->unk24 - p->unk0;
+            v.x = pl->posX - p->unk0;
             v.y = 0;
-            v.z = pl->unk2C - p->unk4;
+            v.z = pl->posZ - p->unk4;
             func_80030200(&v, &v);
             p->unk6 = v.x / speed;
             t = 0x1000 / speed;
@@ -101,12 +95,12 @@ void func_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5
             if (n == 0) {
                 p->unk8 = 0;
             } else {
-                p->unk8 = (-(p->unk2 + 0x80) + pl->unk28) / n - n / 2;
+                p->unk8 = (-(p->unk2 + 0x80) + pl->posY) / n - n / 2;
             }
         } else {
-            v.x = pl->unk24 - p->unk0;
-            v.y = -(p->unk2 + 0x80) + pl->unk28;
-            v.z = pl->unk2C - p->unk4;
+            v.x = pl->posX - p->unk0;
+            v.y = -(p->unk2 + 0x80) + pl->posY;
+            v.z = pl->posZ - p->unk4;
             func_80030200(&v, &v);
             p->unk6 = v.x / 100;
             p->unk8 = v.y / 100;
@@ -121,7 +115,7 @@ void func_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5
         if (n == 0) {
             p->unk8 = 0;
         } else {
-            d = -(p->unk2 + 0x80) + pl->unk28;
+            d = -(p->unk2 + 0x80) + pl->posY;
             if (d < -100) {
                 d = -100;
             }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     char pad0[0x8100];
@@ -24,15 +25,6 @@ typedef struct {
     u8 pad1C[0x4C];
     s32 unk68;
 } Card;
-
-typedef struct {
-    u8 pad0[0x30];
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0xA4];
-    u32 unkE0;
-} Player;
 
 extern GameState D_800EC410;
 extern u16 D_800EC2FE_playerState;
@@ -93,9 +85,9 @@ s32 func_8005D8C0(void) {
             goto fail;
         if (func_80010D80(1) >= 0) {
             D_800EC410.unk8100 = -1;
-            D_800EC2A0_player.unk38 = 0;
-            D_800EC2A0_player.unk34 = 0;
-            D_800EC2A0_player.unk30 = 0;
+            D_800EC2A0_player.moveZ = 0;
+            D_800EC2A0_player.moveY = 0;
+            D_800EC2A0_player.moveX = 0;
         }
         if (D_800E3950.unk0 != 0)
             break;
@@ -153,7 +145,7 @@ s32 func_8005D8C0(void) {
         func_800955A4();
         break;
     case 20:
-        D_800EC2A0_player.unkE0 |= 0x20;
+        D_800EC2A0_player.flags |= 0x20;
         if (D_800E3950.unk0 == 0)
             func_800956A8();
         break;

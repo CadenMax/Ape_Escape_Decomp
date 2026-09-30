@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     s32 x;
@@ -22,14 +23,7 @@ typedef struct Emitter {
     s16 z;
 } Emitter;
 
-typedef struct Cam {
-    s32 unk00[9];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Cam;
-
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Obj *func_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
@@ -38,8 +32,8 @@ void func_8013D3EC(Emitter *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     s32 dz;
     Obj *obj;
 
-    dx = D_800EC2A0_player.unk24 - arg0->x;
-    dz = D_800EC2A0_player.unk2C - arg0->z;
+    dx = D_800EC2A0_player.posX - arg0->x;
+    dz = D_800EC2A0_player.posZ - arg0->z;
     if (((dx * dx) + (dz * dz)) > 0x24000) {
         arg0->obj = 0;
         return;

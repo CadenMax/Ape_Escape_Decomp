@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     /* 0x00 */ u8 pad00[0x24];
@@ -51,13 +52,6 @@ typedef struct State {
     u8 unk8;
 } State;
 
-typedef struct Cam {
-    u8 pad[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Cam;
-
 typedef struct Gfx {
     s32 unk0;
 } Gfx;
@@ -68,7 +62,7 @@ extern u8 D_80142321;
 extern u8 D_80142322;
 extern u8 D_80142323;
 extern SVECTOR D_80142318;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Gfx D_800EC410;
 extern u16 D_800AE9D0;
 extern u8 D_80141F88[];
@@ -135,8 +129,8 @@ void func_80140FFC(void) {
     D_80142318.vx = o->unk24;
     D_80142318.vy = o->unk28 - 0x80;
     D_80142318.vz = o->unk2C;
-    v10.vx = D_800EC2A0_player.unk24 - D_80142318.vx;
-    v10.vz = D_800EC2A0_player.unk2C - D_80142318.vz;
+    v10.vx = D_800EC2A0_player.posX - D_80142318.vx;
+    v10.vz = D_800EC2A0_player.posZ - D_80142318.vz;
     dist = func_800303E0(func_80030200(&v10, &v10));
     if ((D_80142320.state >= 0x16 && D_80142320.state < 0x19) || (o->unk7C == 0 && D_80142320.unk8 == 0)) {
         if ((D_800EC410.unk0 & 3) == 0) {

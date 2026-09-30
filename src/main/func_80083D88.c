@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s32 x, y, z;
@@ -30,11 +31,11 @@ typedef struct {
     s32 z;
     u8 pad30[0x70 - 0x30];
     s32 unk70;
-} Player;
+} RcCar;
 
 extern Ent D_800BF060_items[];
 extern Player D_800EC2A0_player;
-extern Player D_800F5AE0_rcCar;
+extern RcCar D_800F5AE0_rcCar;
 extern u8 D_800B2972;
 extern Obj *func_80072280(void);
 extern void func_800837B0(Ent *);
@@ -51,7 +52,7 @@ extern s32 func_80043420(s32, s32, s32);
 void func_80083D88(void) {
     Ent *e;
     Player *pl;
-    Player *p2;
+    RcCar *p2;
     s32 i;
     s32 j;
     s32 near;
@@ -69,7 +70,7 @@ void func_80083D88(void) {
         }
         if (e->state < 2) {
             near = 0;
-            if (ABSLT(pl->x, e->x) && ABSLT(pl->z, e->z) && ABSLT(pl->y, (yy = e->y + 0x80))) {
+            if (ABSLT(pl->posX, e->x) && ABSLT(pl->posZ, e->z) && ABSLT(pl->posY, (yy = e->y + 0x80))) {
                 near = 1;
             }
             if (p2->unk70 != 0 && !near) {

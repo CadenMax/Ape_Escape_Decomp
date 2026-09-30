@@ -1,18 +1,10 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Entry {
     u16 unk0;
     u16 unk2;
 } Entry;
-
-typedef struct Player {
-    /* 0x00 */ char pad0[0x24];
-    /* 0x24 */ u16 unk24;
-    /* 0x26 */ u16 unk26;
-    /* 0x28 */ u16 unk28;
-    /* 0x2A */ u16 unk2A;
-    /* 0x2C */ u16 unk2C;
-} Player;
 
 typedef struct Actor {
     /* 0x00 */ char pad0[0x24];
@@ -69,12 +61,7 @@ typedef struct Actor {
 extern u16 D_800AE9D0;
 #define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
 
-typedef struct Cam {
-    u8 pad[0x24];
-    s32 x, y, z;
-} Cam;
-
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 D_800EC410;
 extern s32 D_801422E0;
 
@@ -128,7 +115,7 @@ void func_8013FCE0(Actor *arg0) {
         break;
     case 3:
         if (func_8013F8BC(arg0) != 0) {
-            func_8013FB54(arg0, D_800EC2A0_player.x, D_800EC2A0_player.y + 0xD7, D_800EC2A0_player.z);
+            func_8013FB54(arg0, D_800EC2A0_player.posX, D_800EC2A0_player.posY + 0xD7, D_800EC2A0_player.posZ);
             if (func_8013F91C(arg0, 0x96) != 0) {
                 arg0->unk80 = 4;
                 arg0->unkE0 &= ~1;

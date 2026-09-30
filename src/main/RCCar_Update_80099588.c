@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Vec8 {
     s16 x;
@@ -58,17 +59,6 @@ typedef struct Unk800F5AE0 {
     u16 unk7A;
 } Unk800F5AE0;
 
-typedef struct Unk800EC2A0 {
-    u8 pad0[0x60];
-    u16 unk60;
-    u16 unk62;
-    u16 unk64;
-    u8 pad66[0xE8 - 0x66];
-    s16 unkE8;
-    u8 padEA[0xF2 - 0xEA];
-    s8 unkF2;
-} Unk800EC2A0;
-
 typedef struct Unk800E53E0 {
     u8 pad0[0x182];
     u16 unk182;
@@ -83,7 +73,7 @@ typedef struct Unk800EC410 {
 } Unk800EC410;
 
 extern Unk800F5AE0 D_800F5AE0_rcCar;
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Unk800E53E0 D_800E53E0;
 extern Unk800EC410 D_800EC410;
 extern s32 D_800F5B10;
@@ -134,8 +124,8 @@ void RCCar_Update_80099588(void) {
     D_800F5AE0_rcCar.unk34 += 7;
     if (D_800F5AE0_rcCar.unk78 > 0) {
         D_800F5AE0_rcCar.unk78--;
-        D_800F5AE0_rcCar.unk30 = (s16)D_800EC2A0_player.unk60 >> 8;
-        D_800F5AE0_rcCar.unk38 = (s16)D_800EC2A0_player.unk64 >> 8;
+        D_800F5AE0_rcCar.unk30 = (s16)D_800EC2A0_player.dir.vx >> 8;
+        D_800F5AE0_rcCar.unk38 = (s16)D_800EC2A0_player.dir.vz >> 8;
         return;
     }
 
@@ -161,7 +151,7 @@ void RCCar_Update_80099588(void) {
         }
     }
 
-    if (func_8007CAA8(7) != 0 && D_800EC2A0_player.unkF2 == 7 && D_800EC2A0_player.unkE8 > 0) {
+    if (func_8007CAA8(7) != 0 && D_800EC2A0_player.heldGadget == 7 && D_800EC2A0_player.cookies > 0) {
         if (D_800F5AE0_rcCar.unk28 >= y) {
             state = D_800EC410.unk8158;
             if (state < 4) {

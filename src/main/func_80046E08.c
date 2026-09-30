@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 b[8];
@@ -52,13 +53,6 @@ typedef struct {
 } Struct6990;
 
 typedef struct {
-    u8 pad0[0x24];
-    s16 unk24;
-    u8 pad26[0x6];
-    s16 unk2C;
-} StructEC2A0;
-
-typedef struct {
     u8 pad0[0x8260];
     Blk8 unk8260;
     Blk8 unk8268;
@@ -66,7 +60,7 @@ typedef struct {
 
 extern Struct6990 D_800E6990_cameraCtl;
 extern Entity *D_800B4E00_cameras;
-extern StructEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern void func_80046DCC(s32);
 extern s32 func_8004A960(void);
@@ -123,9 +117,9 @@ void func_80046E08(void) {
         if (ent->unk33 != 0) {
             var_s3 = 3;
         } else {
-            sp10.x = D_800EC2A0_player.unk24 - other->unkA;
+            sp10.x = D_800EC2A0_player.posX - other->unkA;
             sp10.y = 0;
-            sp10.z = D_800EC2A0_player.unk2C - other->unkE;
+            sp10.z = D_800EC2A0_player.posZ - other->unkE;
             func_80030200(&sp10, &sp10);
             if (ent->unk94 * sp10.x + ent->unk98 * sp10.z < 0) {
                 return;

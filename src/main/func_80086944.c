@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 #include "monkey.h"
 
 typedef struct {
@@ -32,18 +33,11 @@ typedef struct {
     SVECTOR unk8260;
 } Unk800EC410;
 
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Unk800EC2A0;
-
 extern Unk800BF430 D_800BF430[];
 extern Monkey D_800E55C0_monkeys[];
 extern Unk800F4410 D_800F4410;
 extern Unk800EC410 D_800EC410;
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern SVECTOR D_800BF748;
 extern u8 D_800E69C8;
 extern s32 func_80087D64(SVECTOR *, s16, s16 *);
@@ -68,9 +62,9 @@ s32 func_80086944(void) {
     if (D_800EC410.unk8134 == 0x18 || D_800E69C8 == 1) {
         D_800BF748 = D_800EC410.unk8260;
     } else {
-        D_800BF748.vx = D_800EC2A0_player.unk24;
-        D_800BF748.vy = D_800EC2A0_player.unk28;
-        D_800BF748.vz = D_800EC2A0_player.unk2C;
+        D_800BF748.vx = D_800EC2A0_player.posX;
+        D_800BF748.vy = D_800EC2A0_player.posY;
+        D_800BF748.vz = D_800EC2A0_player.posZ;
     }
     for (i = 0; i < 0x18; i++) {
         e = &D_800BF430[i];

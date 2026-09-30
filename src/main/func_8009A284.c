@@ -1,16 +1,6 @@
 #include "ctx.h"
+#include "player.h"
 #include "monkey.h"
-
-typedef struct Cam {
-    u8 pad0[0x24];
-    u16 unk24;
-    u8 pad26[6];
-    u16 unk2C;
-    u8 pad2E[0x60 - 0x2E];
-    u16 unk60;
-    u8 pad62[2];
-    u16 unk64;
-} Cam;
 
 typedef struct Info {
     u8 pad0[4];
@@ -40,7 +30,7 @@ typedef struct Big {
 } Big;
 
 extern Monkey D_800E55C0_monkeys[];
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Info D_800F51E0_gadgets;
 extern Big D_800EC410;
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -72,9 +62,9 @@ s32 func_8009A284(void) {
         if ((u32)(m->state - 2) < 2 || m->state == 0) {
             continue;
         }
-        v.vx = m->posX - D_800EC2A0_player.unk24 + ((s16)D_800EC2A0_player.unk60 >> 5);
+        v.vx = m->posX - D_800EC2A0_player.posX + ((s16)D_800EC2A0_player.dir.vx >> 5);
         v.vy = 0;
-        v.vz = m->posZ - D_800EC2A0_player.unk2C + ((s16)D_800EC2A0_player.unk64 >> 5);
+        v.vz = m->posZ - D_800EC2A0_player.posZ + ((s16)D_800EC2A0_player.dir.vz >> 5);
         d = func_800465A4(func_80030200(&v, &v));
         dot = (v.vx * D_800F51E0_gadgets.unk4 + v.vz * D_800F51E0_gadgets.unk8) >> 12;
         cnt++;
@@ -109,9 +99,9 @@ s32 func_8009A284(void) {
                 }
             }
             if (k < n) {
-                v.vx = o->unk4 - D_800EC2A0_player.unk24;
+                v.vx = o->unk4 - D_800EC2A0_player.posX;
                 v.vy = 0;
-                v.vz = o->unkC - D_800EC2A0_player.unk2C;
+                v.vz = o->unkC - D_800EC2A0_player.posZ;
                 d = func_800465A4(func_80030200(&v, &v));
                 dot = (v.vx * D_800F51E0_gadgets.unk4 + v.vz * D_800F51E0_gadgets.unk8) >> 12;
                 if (dot >= 0xDDC) {

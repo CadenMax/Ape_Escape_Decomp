@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Sub88 {
     char pad0[0xC];
@@ -33,7 +34,7 @@ typedef struct Vec3u {
     u16 z;
 } Vec3u;
 
-extern Entity D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern u8 D_800B1D08[];
 
 extern void Obj_TurnToward_8005687C(Entity *, s16, s16, s32, s32);
@@ -52,7 +53,7 @@ void func_8013EEF0(Entity *arg0) {
     arg0->unkE0 &= ~0x1000;
     arg0->unk8F = 0;
     arg0->unk5C = temp;
-    Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
+    Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.posX - arg0->unk24, D_800EC2A0_player.posZ - arg0->unk2C, 0, 0x1000);
     sp18.x = arg0->unk24;
     sp18.y = arg0->unk28;
     sp18.z = arg0->unk2C;

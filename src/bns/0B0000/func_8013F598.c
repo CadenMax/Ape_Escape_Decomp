@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 pad0[0xF];
@@ -18,7 +19,7 @@ typedef struct {
 } StructB;
 
 extern StructA D_80144BE8;
-extern StructB D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern u8 D_8014420C[];
 extern u8 D_800B4E48[];
 
@@ -39,18 +40,18 @@ void func_8013F598(StructB *arg0) {
         dx = D_80144BE8.unk28;
         dz = D_80144BE8.unk2C;
         D_80144BE8.unk26--;
-        D_800EC2A0_player.x += dx;
-        nz = D_800EC2A0_player.z + dz;
-        D_800EC2A0_player.z = nz;
+        D_800EC2A0_player.posX += dx;
+        nz = D_800EC2A0_player.posZ + dz;
+        D_800EC2A0_player.posZ = nz;
         D_80144BE8.unk28 = dx * 7 / 8;
         D_80144BE8.unk2C = dz * 7 / 8;
         if (nz < 0x73A) {
-            D_800EC2A0_player.z = 0x73A;
+            D_800EC2A0_player.posZ = 0x73A;
         }
     }
-    sp18.vx = D_800EC2A0_player.x - arg0->x;
+    sp18.vx = D_800EC2A0_player.posX - arg0->x;
     sp18.vy = 0;
-    sp18.vz = D_800EC2A0_player.z - arg0->z;
+    sp18.vz = D_800EC2A0_player.posZ - arg0->z;
     if (D_80144BE8.unk26 == 0 && func_80030200(&sp18, &sp18) <= 0x70E3F) {
         cnt = 0x14;
         if (D_80144BE8.unkF == 1) {

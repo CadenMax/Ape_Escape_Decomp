@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Item {
     s16 unk0;
@@ -48,27 +49,9 @@ typedef struct UnkEC410 {
     Item *items;
 } UnkEC410;
 
-typedef struct Cam {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0x44 - 0x3C];
-    s16 unk44;
-    u8 pad46[0x58 - 0x46];
-    s16 unk58;
-    u8 pad5A[0x60 - 0x5A];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-} Cam;
-
 extern UnkEC410 D_800EC410;
 extern Unk4E24 *D_800B4E24;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -82,8 +65,8 @@ s32 func_80093A6C(Node *arg0) {
     SVECTOR sp10;
     SVECTOR sp18;
     Item *item;
-    Cam *c;
-    Cam *c2;
+    Player *c;
+    Player *c2;
     s32 dx;
     s32 dz;
     s32 r;
@@ -119,17 +102,17 @@ s32 func_80093A6C(Node *arg0) {
         if (arg0->unk12 > 0) {
             break;
         }
-        dx = item->unk0 - c->unk24;
-        dz = item->unk4 - c->unk2C;
+        dx = item->unk0 - c->posX;
+        dz = item->unk4 - c->posZ;
         r = item->unk6 + c->unk44 + 0x20;
         if (dx * dx + dz * dz > r * r) {
             break;
         }
         y = item->unk2;
-        if (y < c->unk28) {
+        if (y < c->posY) {
             break;
         }
-        if (c->unk28 < y - item->unk8) {
+        if (c->posY < y - item->unk8) {
             break;
         }
         if (arg0->unkC > 0) {
@@ -144,20 +127,20 @@ s32 func_80093A6C(Node *arg0) {
         arg0->unkA = 0;
         Pad_Vibrate_8001418C(0, 1, 5);
         c2 = &D_800EC2A0_player;
-        sp10.vx = c2->unk24 + c2->unk30 - item->unk0;
+        sp10.vx = c2->posX + c2->moveX - item->unk0;
         sp10.vy = 0;
-        sp10.vz = c2->unk2C + c2->unk38 - item->unk4;
+        sp10.vz = c2->posZ + c2->moveZ - item->unk4;
         func_80030200(&sp10, &sp10);
-        sp18.vx = c2->unk30;
+        sp18.vx = c2->moveX;
         sp18.vy = 0;
-        sp18.vz = c2->unk38;
+        sp18.vz = c2->moveZ;
         func_80030200(&sp18, &sp18);
         sp18.vx += sp10.vx;
         sp18.vy = 0;
         sp18.vz += sp10.vz;
         func_80030200(&sp18, &sp18);
-        c2->unk60 = sp18.vx;
-        c2->unk64 = sp18.vz;
+        c2->dir.vx = sp18.vx;
+        c2->dir.vz = sp18.vz;
         func_80066F4C(&sp18, 0x1E);
         break;
     case 1:

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -65,7 +66,7 @@ typedef struct StructEC410 {
     PathNode *unk821C;
 } StructEC410;
 
-typedef struct Cam {
+typedef struct RcCar {
     u8 pad0[0x24];
     s32 unk24;
     s32 unk28;
@@ -76,7 +77,7 @@ typedef struct Cam {
     s16 unk60;
     s16 pad62;
     s16 unk64;
-} Cam;
+} RcCar;
 
 extern StructEC410 D_800EC410;
 extern StructB4E24 *D_800B4E24;
@@ -84,8 +85,8 @@ extern StructB4E24 *D_800B4E24;
 extern void func_8008AB4C(Struct8008A9FC *, Vec3s16 *, s16);
 extern s16 func_80088ACC(Struct8008A9FC *);
 
-extern Cam D_800EC2A0_player;
-extern Cam D_800F5AE0_rcCar;
+extern Player D_800EC2A0_player;
+extern RcCar D_800F5AE0_rcCar;
 extern s16 D_800EC2F8;
 extern void func_80066EEC(Struct8008A9FC *, s16 *);
 extern void func_80066E88(s32, s32, s32, s32, s32, s32);
@@ -100,8 +101,8 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
     u16 type;
     s32 t0;
     PathNode *node;
-    Cam *c;
-    Cam *c2;
+    Player *c;
+    RcCar *c2;
     s16 cid;
     s16 x;
     s16 y;
@@ -149,10 +150,10 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
                 cid = arg1;
                 c = &D_800EC2A0_player;
                 if (c->unk58 == cid) {
-                    c->unk60 = func_8002FC40(-r.vy);
-                    c->unk64 = func_8002FB70(-r.vy);
-                    c->unk24 = D_800B4E24[arg0->unkE].unk10;
-                    c->unk2C = D_800B4E24[arg0->unkE].unk14;
+                    c->dir.vx = func_8002FC40(-r.vy);
+                    c->dir.vz = func_8002FB70(-r.vy);
+                    c->posX = D_800B4E24[arg0->unkE].unk10;
+                    c->posZ = D_800B4E24[arg0->unkE].unk14;
                 }
                 c2 = &D_800F5AE0_rcCar;
                 if (c2->unk58 == cid) {
@@ -167,9 +168,9 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
                 r.vz = (node->unkA << 12) / arg0->unk2E;
                 func_800147F0(&r, D_800B4E24[arg0->unkE].unk1C);
                 if (D_800EC2A0_player.unk58 == arg1) {
-                    D_800EC2A0_player.unk28 += arg0->unk8 - node->unk8;
-                    D_800EC2A0_player.unk24 = (D_800EC2A0_player.unk24 < (s16)arg0->unk0) ? D_800EC2A0_player.unk24 + (arg0->unk6 - node->unk6) : D_800EC2A0_player.unk24 - (arg0->unk6 - node->unk6);
-                    D_800EC2A0_player.unk2C = (D_800EC2A0_player.unk2C < arg0->unk4) ? D_800EC2A0_player.unk2C + (arg0->unkA - node->unkA) : D_800EC2A0_player.unk2C - (arg0->unkA - node->unkA);
+                    D_800EC2A0_player.posY += arg0->unk8 - node->unk8;
+                    D_800EC2A0_player.posX = (D_800EC2A0_player.posX < (s16)arg0->unk0) ? D_800EC2A0_player.posX + (arg0->unk6 - node->unk6) : D_800EC2A0_player.posX - (arg0->unk6 - node->unk6);
+                    D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ < arg0->unk4) ? D_800EC2A0_player.posZ + (arg0->unkA - node->unkA) : D_800EC2A0_player.posZ - (arg0->unkA - node->unkA);
                 }
                 if (D_800F5AE0_rcCar.unk58 == arg1) {
                     D_800F5AE0_rcCar.unk28 += arg0->unk8 - node->unk8;

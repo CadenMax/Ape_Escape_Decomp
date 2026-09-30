@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 typedef struct {
@@ -33,15 +34,6 @@ typedef struct {
     s16 unk24;
     s16 unk26;
 } Eff;
-
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x46 - 0x30];
-    s16 unk46;
-} Player;
 
 extern Model *D_800B4E24;
 extern s32 D_800EC2C4;
@@ -139,15 +131,15 @@ s32 func_801420E8(Door *o) {
     if (ABS(D_800EC2CC - D_800B4E24[o->unkC].unk14) < 0x80) {
         if (ABS(D_800EC2C4 - D_800B4E24[o->unkC].unk10) < abs(out.vx)) {
             h = D_800B4E24[o->unkC].unk12 - (out.vy * ABS(D_800EC2C4 - D_800B4E24[o->unkC].unk10)) / abs(out.vx);
-            if (D_800EC2A0_player.unk28 < h) {
+            if (D_800EC2A0_player.posY < h) {
                 return 0;
             }
-            if (D_800EC2A0_player.unk28 - D_800EC2A0_player.unk46 > h + 0x200) {
+            if (D_800EC2A0_player.posY - D_800EC2A0_player.height > h + 0x200) {
                 return 0;
             }
             rot.vy = 0;
             rot.vx = 0;
-            if (D_800B4E24[o->unkC].unk14 < D_800EC2A0_player.unk2C) {
+            if (D_800B4E24[o->unkC].unk14 < D_800EC2A0_player.posZ) {
                 rot.vz = 0x1000;
                 off = -0x80;
             } else {
@@ -157,9 +149,9 @@ s32 func_801420E8(Door *o) {
             e = func_80072280();
             if (e != 0) {
                 e->rot = rot;
-                e->x = D_800EC2A0_player.unk24;
-                e->y = D_800EC2A0_player.unk28;
-                e->z = D_800EC2A0_player.unk2C + off;
+                e->x = D_800EC2A0_player.posX;
+                e->y = D_800EC2A0_player.posY;
+                e->z = D_800EC2A0_player.posZ + off;
                 e->unk20 = 0x100;
                 e->unk24 = 1;
                 e->unk26 = 0x202;

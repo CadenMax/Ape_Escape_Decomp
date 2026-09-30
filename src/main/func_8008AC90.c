@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 pad0[0x10];
@@ -14,10 +15,10 @@ typedef struct {
     s16 unk2C;
     u8 pad2E[0x58 - 0x2E];
     s16 unk58;
-} StructPlayer;
+} RcCar;
 
-extern StructPlayer D_800EC2A0_player;
-extern StructPlayer D_800F5AE0_rcCar;
+extern Player D_800EC2A0_player;
+extern RcCar D_800F5AE0_rcCar;
 
 extern void func_8008ADF4(Struct8008AC90 *, SVECTOR *, SVECTOR *, s16 *);
 extern void func_800476B0(s16, s16, s16);
@@ -31,16 +32,16 @@ s32 func_8008AC90(Struct8008AC90 *arg0, SVECTOR *arg1, s16 arg2) {
         return 0;
     }
     if (D_800EC2A0_player.unk58 == arg2) {
-        sp10.vx = D_800EC2A0_player.unk24 - arg1->vx;
-        sp10.vy = D_800EC2A0_player.unk28 - arg1->vy;
-        sp10.vz = D_800EC2A0_player.unk2C - arg1->vz;
-        sp20.vx = D_800EC2A0_player.unk24;
-        sp20.vy = D_800EC2A0_player.unk28;
-        sp20.vz = D_800EC2A0_player.unk2C;
-        func_8008ADF4(arg0, arg1, &sp10, &D_800EC2A0_player.unk24);
-        sp18.vx = D_800EC2A0_player.unk24 - sp20.vx;
-        sp18.vy = D_800EC2A0_player.unk28 - sp20.vy;
-        sp18.vz = D_800EC2A0_player.unk2C - sp20.vz;
+        sp10.vx = D_800EC2A0_player.posX - arg1->vx;
+        sp10.vy = D_800EC2A0_player.posY - arg1->vy;
+        sp10.vz = D_800EC2A0_player.posZ - arg1->vz;
+        sp20.vx = D_800EC2A0_player.posX;
+        sp20.vy = D_800EC2A0_player.posY;
+        sp20.vz = D_800EC2A0_player.posZ;
+        func_8008ADF4(arg0, arg1, &sp10, (s16 *)&D_800EC2A0_player.posX);
+        sp18.vx = D_800EC2A0_player.posX - sp20.vx;
+        sp18.vy = D_800EC2A0_player.posY - sp20.vy;
+        sp18.vz = D_800EC2A0_player.posZ - sp20.vz;
         func_800476B0(sp18.vx, sp18.vy, sp18.vz);
     }
     if (D_800F5AE0_rcCar.unk58 != arg2) {

@@ -1,25 +1,14 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-} Vec8b;
+#include "player.h"
 
 typedef struct {
     s16 x;
     s16 y;
     s16 z;
     s16 unk6;
-    Vec8b unk8;
+    SVECTOR unk8;
     s32 unk10;
 } Struct800F5290;
-
-typedef struct {
-    u8 pad0[0x80];
-    Vec8b unk80;
-} Struct800EC2A0;
 
 typedef struct {
     u8 pad0[0x1F4];
@@ -33,7 +22,7 @@ typedef struct {
 } Struct800F47F0;
 
 extern Struct800F5290 D_800F5290;
-extern Struct800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Struct800F47F0 D_800F47F0;
 
 extern void Sound_PlaySE_800878D0(s32);

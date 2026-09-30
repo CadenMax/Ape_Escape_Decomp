@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Sub88 {
     /* 0x00 */ u8 pad0[4];
@@ -32,7 +33,7 @@ typedef struct Entity {
     /* 0xE0 */ s32 unkE0;
 } Entity;
 
-extern Entity D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 extern void func_800A3820(void *, s32, s32);
 extern s32 func_8013E864(void);
@@ -78,7 +79,7 @@ s32 func_8013E970(Entity *e) {
                 e->unk5C = e->unk88->unk4;
                 func_80052058(e, 0x8D);
             }
-            Obj_TurnToward_8005687C(e, (s16)(D_800EC2A0_player.unk24 - e->unk24), (s16)(D_800EC2A0_player.unk2C - e->unk2C), 0, 0x1000);
+            Obj_TurnToward_8005687C(e, (s16)(D_800EC2A0_player.posX - e->unk24), (s16)(D_800EC2A0_player.posZ - e->unk2C), 0, 0x1000);
             return 1;
         }
         Obj_PlaySE_80055424(e, 0x60);

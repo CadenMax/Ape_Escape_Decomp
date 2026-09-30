@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Ent {
     /* 0x00 */ u16 unk0;
@@ -33,12 +34,6 @@ typedef struct Glob {
     /* 0x8214 */ Ent *unk8214;
 } Glob;
 
-typedef struct Player {
-    u8 pad0[0x28];
-    s32 y;
-    s32 z;
-} Player;
-
 extern Glob D_800EC410;
 extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
@@ -57,7 +52,7 @@ s32 func_801400E4(Obj *arg0) {
 
     switch (arg0->state) {
     case 0:
-        if (D_800EC2A0_player.y >= -0xBFF && D_800EC2A0_player.z >= -0x1FFF) {
+        if (D_800EC2A0_player.posY >= -0xBFF && D_800EC2A0_player.posZ >= -0x1FFF) {
             arg0->state = 2;
             while (ent->unk32 < arg0->unkC * 2 + 1) {
                 func_80140368(ent);

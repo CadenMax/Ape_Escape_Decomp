@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Ent {
     char pad0[0x24];
@@ -23,7 +24,7 @@ typedef struct Ent {
     s32 unkE0;
 } Ent;
 
-extern Ent D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 func_80046638(s32, s32, s32);
 extern void Obj_PlaySE_80055424(Ent *, s32);
 
@@ -32,7 +33,7 @@ void func_8013E7B8(Ent *arg0) {
 
     arg0->unk96 = (s16) (-(arg0->unkA8 + 7) * 11);
     if (arg0->unkA8 != 0) {
-        var_v1 = func_80046638(D_800EC2A0_player.unk24 - arg0->unk24, 0, D_800EC2A0_player.unk2C - arg0->unk2C) / 22;
+        var_v1 = func_80046638(D_800EC2A0_player.posX - arg0->unk24, 0, D_800EC2A0_player.posZ - arg0->unk2C) / 22;
     } else {
         var_v1 = 0x11;
     }

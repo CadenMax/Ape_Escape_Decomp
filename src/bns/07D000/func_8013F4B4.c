@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Anim { u16 unk0; u16 unk2; } Anim;
 typedef struct Pos3 { u16 unk0; u16 unk2; u16 unk4; u16 unk6; u16 unk8; u16 unkA; } Pos3;
@@ -30,7 +31,7 @@ typedef struct Actor {
     u8 unkCE;
 } Actor;
 
-extern Actor D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Pos3 *func_800721D0(int);
 extern int func_80072214(int);
 extern int func_80056734(Actor *, int, int, int);
@@ -71,7 +72,7 @@ void func_8013F4B4(Actor *arg0) {
             Obj_Countdown_800558AC(arg0, 0x1E);
             arg0->unk82 = 0;
         }
-        Obj_TurnToward_8005687C(arg0, (s16)(arg0->unk24 - D_800EC2A0_player.unk24), (s16)(arg0->unk2C - D_800EC2A0_player.unk2C), 0, 0x1000);
+        Obj_TurnToward_8005687C(arg0, (s16)(arg0->unk24 - D_800EC2A0_player.posX), (s16)(arg0->unk2C - D_800EC2A0_player.posZ), 0, 0x1000);
         return;
     }
     Sound_PlaySE_800878D0(0x67);

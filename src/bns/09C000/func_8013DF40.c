@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct EntitySub {
     u8 pad0[4];
@@ -19,7 +20,7 @@ typedef struct Entity {
     EntitySub *unk88;
 } Entity;
 
-extern Entity D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 extern void Obj_TurnToward_8005687C(Entity *, s16, s16, s32, s32);
 extern void func_800573C0(Entity *, s32, s32, s32);
@@ -30,7 +31,7 @@ void func_8013DF40(Entity *arg0) {
     arg0->unk80 = 6;
     arg0->unk7F = 1;
     arg0->unk5C = arg0->unk88->unk4;
-    Obj_TurnToward_8005687C(arg0, (s16)(D_800EC2A0_player.unk24 - arg0->unk24), (s16)(D_800EC2A0_player.unk2C - arg0->unk2C), 0, 0x1000);
+    Obj_TurnToward_8005687C(arg0, (s16)(D_800EC2A0_player.posX - arg0->unk24), (s16)(D_800EC2A0_player.posZ - arg0->unk2C), 0, 0x1000);
     func_800573C0(arg0, 0, 0, 0);
     Sound_PlaySE_800878D0(0x5F);
     Sound_PlaySE_800878D0(0x15);

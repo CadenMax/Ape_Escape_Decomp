@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s16 x, y, z;
@@ -22,14 +23,7 @@ typedef struct {
     u8 unkB;
 } Struct800BF360;
 
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Unk800EC2A0;
-
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 D_800EC088;
 extern Struct800BF060 D_800BF060_items[];
 extern Struct800BF360 D_800BF360;
@@ -115,9 +109,9 @@ void func_8008442C(void) {
         q = &D_800BF360;
         n = D_800B2972;
         q->unkB = n * 4;
-        sp10.x = D_800EC2A0_player.unk24;
-        sp10.y = D_800EC2A0_player.unk28 + (s16)(n * 8 - 0x200);
-        sp10.z = D_800EC2A0_player.unk2C;
+        sp10.x = D_800EC2A0_player.posX;
+        sp10.y = D_800EC2A0_player.posY + (s16)(n * 8 - 0x200);
+        sp10.z = D_800EC2A0_player.posZ;
         if ((n & 7) == 0) {
             Effect_Spawn_80069918(0x104, &sp10);
         }

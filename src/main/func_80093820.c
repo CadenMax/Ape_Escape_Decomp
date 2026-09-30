@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct P2 {
     s16 x;
@@ -13,13 +14,6 @@ typedef struct Trig {
     s16 unkE;
     s16 unk10;
 } Trig;
-
-typedef struct Cam {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Cam;
 
 typedef struct Eff {
     s32 unk0;
@@ -52,7 +46,7 @@ typedef struct Obj {
     s16 unk8;
 } Obj;
 
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Big D_800EC410;
 
 extern s32 func_8002FB70(s32);

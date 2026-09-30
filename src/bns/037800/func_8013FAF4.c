@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     char pad0[0xB4];
@@ -7,17 +8,8 @@ typedef struct Obj {
     u32 unkE0;
 } Obj;
 
-typedef struct Cam {
-    char pad0[0x24];
-    u16 unk24;
-    char pad26[2];
-    u16 unk28;
-    char pad2A[2];
-    u16 unk2C;
-} Cam;
-
 extern u32 D_800EC410;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 
 extern void Obj_PlaySE_80055424(Obj *, s32);
@@ -37,9 +29,9 @@ void func_8013FAF4(Obj *obj, SVECTOR *pos) {
         Obj_PlaySE_80055424(obj, 0x5B);
     }
     if (!(obj->unkE0 & 1) && D_800EC410 % 3 == 0) {
-        v.vx = D_800EC2A0_player.unk24;
-        v.vy = D_800EC2A0_player.unk28;
-        v.vz = D_800EC2A0_player.unk2C;
+        v.vx = D_800EC2A0_player.posX;
+        v.vy = D_800EC2A0_player.posY;
+        v.vz = D_800EC2A0_player.posZ;
         func_8013F984(pos, &v);
     }
     for (i = 8; i > 0; i--) {

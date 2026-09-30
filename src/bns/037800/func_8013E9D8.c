@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Entry {
     u16 unk0;
@@ -10,13 +11,6 @@ typedef struct GameState {
     u8 pad4[0x812E - 4];
     u16 unk812E;
 } GameState;
-
-typedef struct Player {
-    char pad0[0x30];
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-} Player;
 
 typedef struct Actor {
     char pad0[0x44];
@@ -73,8 +67,8 @@ void func_8013E9D8(Actor *arg0) {
     if (arg0->unkA8 != 0) {
         arg0->unkA8 -= 10;
         if (D_800EC410.unk812E == 9) {
-            D_800EC2A0_player.unk30 = -arg0->unkA8 / 2;
-            D_800EC2A0_player.unk38 = -arg0->unkA8 / 2 - 10;
+            D_800EC2A0_player.moveX = -arg0->unkA8 / 2;
+            D_800EC2A0_player.moveZ = -arg0->unkA8 / 2 - 10;
         } else {
             D_800EC2D8 = arg0->unkA8;
         }

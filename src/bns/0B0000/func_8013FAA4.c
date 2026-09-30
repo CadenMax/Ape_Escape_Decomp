@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u16 min;
@@ -28,13 +29,6 @@ typedef struct Obj {
     u16 timer;
     u8 pad9E[2];
 } Obj;
-
-typedef struct {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Player;
 
 extern Obj D_80144AA8[];
 extern u16 D_800AE9D0;
@@ -169,9 +163,9 @@ void func_8013FAA4(void) {
             break;
         }
         if ((u8)(o->state - 4) < 2) {
-            v.vx = D_800EC2A0_player.x - o->pos.vx;
+            v.vx = D_800EC2A0_player.posX - o->pos.vx;
             v.vy = -0x3320 - o->pos.vy;
-            v.vz = D_800EC2A0_player.z - o->pos.vz;
+            v.vz = D_800EC2A0_player.posZ - o->pos.vz;
             func_80030200(&v, &v);
             o->pos.vx += v.vx / 256;
             o->pos.vy += v.vy / 256;
@@ -189,9 +183,9 @@ void func_8013FAA4(void) {
             o->pos.vy = -0x3080;
         }
         if (o->state != 6) {
-            o->dir.vx = D_800EC2A0_player.x - o->pos.vx;
-            o->dir.vy = D_800EC2A0_player.y - o->pos.vy;
-            o->dir.vz = D_800EC2A0_player.z - o->pos.vz;
+            o->dir.vx = D_800EC2A0_player.posX - o->pos.vx;
+            o->dir.vy = D_800EC2A0_player.posY - o->pos.vy;
+            o->dir.vz = D_800EC2A0_player.posZ - o->pos.vz;
             func_80030200(&o->dir, &o->dir);
             o->c74.vx = o->pos.vx;
             o->c74.vy = o->pos.vy;

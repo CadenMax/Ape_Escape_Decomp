@@ -1,8 +1,8 @@
 #include "ctx.h"
+#include "player.h"
 typedef struct { s16 p0,state,p4,timer,p8,pA,index,limit,ready; } Actor;
 typedef struct { s16 p0,state; char pad[20]; } Entry;
 typedef struct { char pad[0x8100]; s32 mode; char p104[0x24]; u16 stage; char p12A[4]; u16 a; char p130[2]; u16 b; char p134[0x8228 - 0x8134]; Entry* entries; } Engine;
-typedef struct { char pad[0x24]; s32 x,y,z,vx,vy,vz; } Player;
 extern Engine D_800EC410;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2CC;
@@ -46,9 +46,9 @@ s32 func_801437E8(Actor* actor) {
             D_800EC410.mode=7;
             break;
         }
-        if (D_800EC2A0_player.z < 0) {
-            D_800EC2A0_player.z=0;
-            D_800EC2A0_player.vz=0;
+        if (D_800EC2A0_player.posZ < 0) {
+            D_800EC2A0_player.posZ=0;
+            D_800EC2A0_player.moveZ=0;
         }
         return 0;
     case 4:

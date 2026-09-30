@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 pad0[0x24];
@@ -21,14 +22,7 @@ typedef struct {
     s32 unkE0;
 } Struct800522C8;
 
-typedef struct {
-    u8 pad0[0x24];
-    s16 unk24;
-    u8 pad1[0x6];
-    s16 unk2C;
-} StructEC2A0;
-
-extern StructEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 extern s32 func_8002FB70(s16);
 extern s32 func_8002FC40(s16);
@@ -55,7 +49,7 @@ void func_800522C8(Struct800522C8 *arg0, void *arg1, s32 arg2, s16 arg3) {
     }
     func_80014824(arg1, &sp18);
     func_800300D0(&sp18, (SVECTOR *)&arg0->unk94, (SVECTOR *)&arg0->unk94);
-    Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.unk24 - arg0->unk24, D_800EC2A0_player.unk2C - arg0->unk2C, 0, 0x1000);
+    Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.posX - arg0->unk24, D_800EC2A0_player.posZ - arg0->unk2C, 0, 0x1000);
     arg0->unk84 = 0x14;
     arg0->unk85 = 0;
     arg0->unkE0 = arg0->unkE0 & ~0x400;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s16 vx;
@@ -16,24 +17,6 @@ typedef struct {
 } UnkStruct800BAE38;
 
 typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0x70 - 0x3C];
-    s32 unk70;
-    u8 pad74[0x12C - 0x74];
-    s32 unk12C;
-    u8 pad130[0x138 - 0x130];
-    u16 unk138;
-    u16 pad13A;
-    s16 unk13C;
-} UnkStruct800EC2A0;
-
-typedef struct {
     u8 pad0[0xA];
     u16 unkA;
     u8 padC[4];
@@ -41,7 +24,7 @@ typedef struct {
 } UnkStruct1F8003D4;
 
 extern UnkStruct800BAE38 D_800BAE38;
-extern UnkStruct800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s16 D_800B4E50;
 extern u8 D_800E69C2;
 extern s32 D_800EC310;
@@ -77,21 +60,21 @@ void func_8006BA8C(void) {
 
     flag = (D_800EC2A0_player.unk138 >> 12) == 1;
     if (flag != D_800BAE38.unk3 && flag != 0) {
-        func_80079858(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C);
+        func_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
         temp = p->unkA - p->unk10;
         D_800BAE38.unk4 = temp;
         D_800B4E50 = temp;
-        v = abs(D_800EC2A0_player.unk34);
+        v = abs(D_800EC2A0_player.moveY);
         if (v >= 0x11) {
-            d = D_800EC2A0_player.unk12C - D_800EC2A0_player.unk28;
+            d = D_800EC2A0_player.groundY - D_800EC2A0_player.posY;
             if (d < 0x90) {
                 if (d < 0x31) {
                     goto end;
                 }
                 func_800A3820(&sp20, 0, 8);
-                sp20.vx = D_800EC2A0_player.unk24;
+                sp20.vx = D_800EC2A0_player.posX;
                 sp20.vy = D_800BAE38.unk4;
-                sp20.vz = D_800EC2A0_player.unk2C;
+                sp20.vz = D_800EC2A0_player.posZ;
                 sp18 = sp20;
                 Effect_Spawn_80069918(0x101, &sp18);
                 Sound_PlaySE_800878D0(0x9D);
@@ -106,9 +89,9 @@ end:
     }
     if (D_800BAE38.unk0 != 0) {
         D_800BAE38.unk0--;
-        sp18.vx = D_800EC2A0_player.unk24;
-        sp18.vy = D_800EC2A0_player.unk28 - 0x80;
-        sp18.vz = D_800EC2A0_player.unk2C;
+        sp18.vx = D_800EC2A0_player.posX;
+        sp18.vy = D_800EC2A0_player.posY - 0x80;
+        sp18.vz = D_800EC2A0_player.posZ;
         Effect_Spawn_80069918(0x12, &sp18);
         Effect_Spawn_80069918(0x15, &sp18);
     }
@@ -118,25 +101,25 @@ end:
             n = 1;
         }
         for (; n > 0; n--) {
-            sp20.vx = D_800EC2A0_player.unk24 + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F) - 0x3F;
-            sp20.vy = D_800EC2A0_player.unk28 - (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F);
-            sp20.vz = D_800EC2A0_player.unk2C + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F) - 0x3F;
+            sp20.vx = D_800EC2A0_player.posX + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F) - 0x3F;
+            sp20.vy = D_800EC2A0_player.posY - (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F);
+            sp20.vz = D_800EC2A0_player.posZ + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F) - 0x3F;
             Effect_Spawn_80069918(0x11, &sp20);
         }
         D_800BAE38.unk1--;
     }
     if (D_800BAE38.unk3 != 0) {
-        flag2 = (D_800EC2A0_player.unk30 != 0) | (D_800EC2A0_player.unk38 != 0);
-        if (D_800EC2A0_player.unk28 - 0x100 < D_800EC2A0_player.unk13C && D_800EC2A0_player.unk13C < D_800EC2A0_player.unk28 - 0x40) {
-            if ((D_800EC2A0_player.unk70 & 0xF0) == 0x40 && D_800EC2A0_player.unk34 < 0 && D_800BAE38.unk1 == 0 &&
-                D_800EC2A0_player.unk28 - D_800EC2A0_player.unk13C < 0xC8) {
+        flag2 = (D_800EC2A0_player.moveX != 0) | (D_800EC2A0_player.moveZ != 0);
+        if (D_800EC2A0_player.posY - 0x100 < D_800EC2A0_player.unk13C && D_800EC2A0_player.unk13C < D_800EC2A0_player.posY - 0x40) {
+            if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40 && D_800EC2A0_player.moveY < 0 && D_800BAE38.unk1 == 0 &&
+                D_800EC2A0_player.posY - D_800EC2A0_player.unk13C < 0xC8) {
                 func_8006B9B0();
             }
             if (!(D_800EC410 & 1)) {
                 func_800A3820(&sp30, 0, 8);
-                sp30.vx = D_800EC2A0_player.unk24;
+                sp30.vx = D_800EC2A0_player.posX;
                 sp30.vy = D_800EC2A0_player.unk13C;
-                sp30.vz = D_800EC2A0_player.unk2C;
+                sp30.vz = D_800EC2A0_player.posZ;
                 sp28 = sp30;
                 func_8006EF68(&sp28);
                 rnd = D_800AE9D0 * 5 + 1;
@@ -149,17 +132,17 @@ end:
                 }
             }
         }
-        if (D_800EC2A0_player.unk28 - 0x80 < D_800EC2A0_player.unk13C) {
+        if (D_800EC2A0_player.posY - 0x80 < D_800EC2A0_player.unk13C) {
             rnd = D_800AE9D2 * 5 + 1;
             D_800AE9D2 = rnd;
             if (((rnd >> 8) & 0x1F) == 0) {
-                sp28.vx = D_800EC2A0_player.unk24;
+                sp28.vx = D_800EC2A0_player.posX;
                 sp28.vy = D_800BAE3C;
-                sp28.vz = D_800EC2A0_player.unk2C;
+                sp28.vz = D_800EC2A0_player.posZ;
                 func_800702E4(&sp28, D_800B1E04, 1, 0, 0);
             }
         }
-        if (D_800EC2A0_player.unk13C < D_800EC2A0_player.unk28 - 0x80) {
+        if (D_800EC2A0_player.unk13C < D_800EC2A0_player.posY - 0x80) {
             if (flag2 || D_800BAE38.unk0) {
                 Effect_Spawn_80069918(0x14, D_800B4E40);
             }

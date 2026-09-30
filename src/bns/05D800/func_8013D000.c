@@ -1,13 +1,5 @@
 #include "ctx.h"
-
-typedef struct Unk800EC2A0 {
-    u8 pad0[0x24];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u16 unk2A;
-    u16 unk2C;
-} Unk800EC2A0;
+#include "player.h"
 
 typedef struct Unk800E6980 {
     s16 unk0;
@@ -33,7 +25,7 @@ typedef struct SPad {
     u16 unk14;
 } SPad;
 
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Unk800E6980 D_800E6980;
 extern void func_8004B914(s32, s32, u16 *);
 extern s32 func_8002FC40(s32);
@@ -48,9 +40,9 @@ void func_8013D000(s32 arg0) {
     s32 t;
     s32 max;
 
-    sp->unk10 = D_800EC2A0_player.unk24;
-    sp->unk12 = D_800EC2A0_player.unk28;
-    sp->unk14 = D_800EC2A0_player.unk2C;
+    sp->unk10 = D_800EC2A0_player.posX;
+    sp->unk12 = D_800EC2A0_player.posY;
+    sp->unk14 = D_800EC2A0_player.posZ;
     func_8004B914(arg0, 2, v);
     t = (D_800E6980.unk0 - (s16)sp->unk10) + D_800E6980.unk8;
     max = D_800E6980.unk8 * 2;
@@ -63,8 +55,8 @@ void func_8013D000(s32 arg0) {
     angle = (t << 11) / (D_800E6980.unk8 * 2);
     sp->unk8 = v[0] + ((func_8002FC40(angle) * D_800E6980.unk8) / 8 >> 12);
     sp->unkC = v[2] - ((func_8002FB70(angle) * D_800E6980.unkC) / 8 >> 12);
-    sp->unk8 = D_800EC2A0_player.unk24;
-    sp->unkC = D_800EC2A0_player.unk2C;
+    sp->unk8 = D_800EC2A0_player.posX;
+    sp->unkC = D_800EC2A0_player.posZ;
     sp->unkA = v[1] - 0x1EA;
     func_80047578(arg0, 4, 4, 4);
     sp->unk0 = v[0] + ((func_8002FC40(angle) * D_800E6980.unk8) >> 12);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Entity {
     char pad0[0x80];
@@ -15,23 +16,14 @@ typedef struct Entity {
     s32 unkE0;
 } Entity;
 
-typedef struct Unk800EC2A0 {
-    char pad0[0x24];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u16 unk2A;
-    u16 unk2C;
-} Unk800EC2A0;
-
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 void func_80140284(Entity *arg0) {
     arg0->unk80 = 3;
     arg0->unkA8 = 0;
     arg0->unkE0 |= 0x10000;
-    arg0->unkBC = D_800EC2A0_player.unk24;
-    arg0->unkC0 = D_800EC2A0_player.unk2C;
-    arg0->unkBE = D_800EC2A0_player.unk28 - 0xC8;
+    arg0->unkBC = D_800EC2A0_player.posX;
+    arg0->unkC0 = D_800EC2A0_player.posZ;
+    arg0->unkBE = D_800EC2A0_player.posY - 0xC8;
     arg0->unk8F = 0;
 }

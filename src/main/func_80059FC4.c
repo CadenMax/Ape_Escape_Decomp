@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Target {
     u8 pad[0x2C];
@@ -31,16 +32,6 @@ typedef struct Obj {
     /* 0x2C */ s16 pad2C;
     /* 0x2E */ u16 timer;
 } Obj;
-
-typedef struct Player {
-    u8 pad[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-} Player;
 
 typedef struct GameState {
     u8 pad[0x829E];
@@ -115,8 +106,8 @@ void func_80059FC4(void) {
                     if (p->timer & 1) {
                         p->unk13 = 1;
                     }
-                } else if ((p->x - D_800EC2A0_player.x) * (p->x - D_800EC2A0_player.x) + (p->y - D_800EC2A0_player.y) * (p->y - D_800EC2A0_player.y) +
-                               (p->z - D_800EC2A0_player.z) * (p->z - D_800EC2A0_player.z) < 0x1900) {
+                } else if ((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->y - D_800EC2A0_player.posY) * (p->y - D_800EC2A0_player.posY) +
+                               (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ) < 0x1900) {
                     p->unk11 = 0;
                     p->vy = -0x20;
                     p->timer = 0x3C;
@@ -159,9 +150,9 @@ void func_80059FC4(void) {
             if (p->unkF == 0) {
                 if (p->unkD == 0) {
                 func_800A3820(&v18, 0, 8);
-                v18.vx = D_800EC2A0_player.unk30 * 4 + D_800EC2A0_player.x - p->x;
-                v18.vy = (D_800EC2A0_player.unk34 * 2 - 0x80) + D_800EC2A0_player.y - p->y;
-                v18.vz = D_800EC2A0_player.unk38 * 4 + D_800EC2A0_player.z - p->z;
+                v18.vx = D_800EC2A0_player.moveX * 4 + D_800EC2A0_player.posX - p->x;
+                v18.vy = (D_800EC2A0_player.moveY * 2 - 0x80) + D_800EC2A0_player.posY - p->y;
+                v18.vz = D_800EC2A0_player.moveZ * 4 + D_800EC2A0_player.posZ - p->z;
                 v10 = v18;
                 func_80030200(&v10, &v10);
                 p->vx = (p->vx * 475) >> 9;
@@ -178,8 +169,8 @@ void func_80059FC4(void) {
                 p->vy += 2;
             }
             g = p->y + 0x80;
-            d = (p->x - D_800EC2A0_player.x) * (p->x - D_800EC2A0_player.x) + (g - D_800EC2A0_player.y) * (g - D_800EC2A0_player.y) +
-                (p->z - D_800EC2A0_player.z) * (p->z - D_800EC2A0_player.z);
+            d = (p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (g - D_800EC2A0_player.posY) * (g - D_800EC2A0_player.posY) +
+                (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ);
             if (d <= 0x960F) {
                 p->unkF = 1;
             }
@@ -215,7 +206,7 @@ void func_80059FC4(void) {
                     Effect_Spawn_80069918(4, &p->x);
                     p->ground = func_80043420(p->x, p->y, p->z);
                 }
-                if (func_800303E0((p->x - D_800EC2A0_player.x) * (p->x - D_800EC2A0_player.x) + (p->z - D_800EC2A0_player.z) * (p->z - D_800EC2A0_player.z)) < 0x80) {
+                if (func_800303E0((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ)) < 0x80) {
                     func_80059A74(p, 0x20, 1, 0);
                 }
             } else {
@@ -250,7 +241,7 @@ void func_80059FC4(void) {
                         p->timer = 0x400;
                         Effect_Spawn_80069918(5, &p->x);
                     }
-                    if (func_800303E0((p->x - D_800EC2A0_player.x) * (p->x - D_800EC2A0_player.x) + (p->z - D_800EC2A0_player.z) * (p->z - D_800EC2A0_player.z)) < 0x80) {
+                    if (func_800303E0((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ)) < 0x80) {
                         func_80059A74(p, 0x50, 0, 0);
                     }
                 }

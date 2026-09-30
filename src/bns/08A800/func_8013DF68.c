@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 pad0[0x2C];
@@ -18,13 +19,6 @@ typedef struct {
     u8 state;
     u8 pad13;
 } Obj;
-
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Player;
 
 typedef struct {
     u8 pad0[0xD];
@@ -95,9 +89,9 @@ void func_8013DF68(void *arg0) {
             }
             break;
         case 1:
-            d.vx = D_800EC2A0_player.unk24 - p->pos.vx;
-            d.vy = D_800EC2A0_player.unk28 - p->pos.vy;
-            d.vz = D_800EC2A0_player.unk2C - p->pos.vz;
+            d.vx = D_800EC2A0_player.posX - p->pos.vx;
+            d.vy = D_800EC2A0_player.posY - p->pos.vy;
+            d.vz = D_800EC2A0_player.posZ - p->pos.vz;
             func_80030200(&d, &d);
             if (p->timer == 0) {
                 p->state = 2;

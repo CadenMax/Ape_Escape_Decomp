@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct SubB {
     u8 pad0[0xC];
@@ -31,7 +32,7 @@ typedef struct Actor {
     s16 unkB2;
 } Actor;
 
-extern Actor D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 extern void Obj_TurnToward_8005687C(Actor *, s16, s16, s32, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
@@ -42,8 +43,8 @@ void func_8013FF1C(Actor *arg0) {
     s32 rem;
     s32 diff;
 
-    Obj_TurnToward_8005687C(arg0, (s16) (D_800EC2A0_player.unk24 - arg0->unk24),
-                  (s16) (D_800EC2A0_player.unk2C - arg0->unk2C), 0, arg0->unkB0);
+    Obj_TurnToward_8005687C(arg0, (s16) (D_800EC2A0_player.posX - arg0->unk24),
+                  (s16) (D_800EC2A0_player.posZ - arg0->unk2C), 0, arg0->unkB0);
 
     if (arg0->unkAE != 0) {
         temp = (arg0->unkAC + arg0->unkB2) + 0x1000;

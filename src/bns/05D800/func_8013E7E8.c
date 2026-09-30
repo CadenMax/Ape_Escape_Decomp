@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct AnimEntry {
     u16 unk0;
@@ -40,11 +41,6 @@ typedef struct Actor {
     u32 unkE0;
 } Actor;
 
-typedef struct Unk800EC2A0 {
-    char pad00[0x28];
-    s32 unk28;
-} Unk800EC2A0;
-
 extern void func_80055F3C(Actor *, s32);
 extern void func_8013E5C4(Actor *);
 extern void func_80058154(Actor *, s16);
@@ -59,11 +55,11 @@ extern void func_8013E6F8(Actor *);
 extern s32 func_8013E604(Actor *);
 extern void func_8013E3AC(Actor *);
 
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 D_800EC2C8;
 
 void func_8013E7E8(Actor *actor) {
-    Unk800EC2A0 *ptr;
+    Player *ptr;
 
     if (((actor->unkE0 >> 3) & 1) == 0) {
         actor->unk48 = 1;
@@ -89,8 +85,8 @@ void func_8013E7E8(Actor *actor) {
         if (Obj_Countdown_800558AC(actor, -1) == 0) {
             if (Player_WithinXZ_80057114(actor->unk24, actor->unk2C, 0x500) != 0) {
                 ptr = &D_800EC2A0_player;
-                if (func_80056C78(actor, 0, 0, 0) >= ptr->unk28) {
-                    if (actor->unk28 < ptr->unk28) {
+                if (func_80056C78(actor, 0, 0, 0) >= ptr->posY) {
+                    if (actor->unk28 < ptr->posY) {
                         actor->unk80 = 2;
                         actor->unkC6 = 0;
                     }

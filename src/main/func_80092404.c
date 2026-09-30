@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 pad0[0x8];
@@ -28,18 +29,7 @@ typedef struct {
     s16 unk36;
 } Thing;
 
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x34 - 0x30];
-    s32 unk34;
-    u8 pad38[0x44 - 0x38];
-    s16 unk44;
-} Cam;
-
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_80043420(s32, s32, s32);
@@ -50,8 +40,8 @@ s32 func_80092404(Arg *a, Thing *t) {
     s32 w;
     s32 ret;
     s32 v;
-    Cam *c;
-    Cam *c2;
+    Player *c;
+    Player *c2;
     s16 r;
     s32 unused[2];
 
@@ -71,9 +61,9 @@ s32 func_80092404(Arg *a, Thing *t) {
         if (t->unk34 - 0x20 < h || w < 0x40) {
                         w = a->unk10;
             ret = 0;
-            if (t->unk2 - 0x10 >= D_800EC2A0_player.unk28 && D_800EC2A0_player.unk28 >= t->unk2 - h + 0x20) {
-                if ((D_800EC2A0_player.unk24 - t->unk0 >= 0 ? D_800EC2A0_player.unk24 - t->unk0 : t->unk0 - D_800EC2A0_player.unk24) < t->unk6) {
-                    if ((D_800EC2A0_player.unk2C - t->unk4 >= 0 ? D_800EC2A0_player.unk2C - t->unk4 : t->unk4 - D_800EC2A0_player.unk2C) < t->unkA + D_800EC2A0_player.unk44) {
+            if (t->unk2 - 0x10 >= D_800EC2A0_player.posY && D_800EC2A0_player.posY >= t->unk2 - h + 0x20) {
+                if ((D_800EC2A0_player.posX - t->unk0 >= 0 ? D_800EC2A0_player.posX - t->unk0 : t->unk0 - D_800EC2A0_player.posX) < t->unk6) {
+                    if ((D_800EC2A0_player.posZ - t->unk4 >= 0 ? D_800EC2A0_player.posZ - t->unk4 : t->unk4 - D_800EC2A0_player.posZ) < t->unkA + D_800EC2A0_player.unk44) {
                         hit = 1;
                     }
                 }
@@ -103,9 +93,9 @@ s32 func_80092404(Arg *a, Thing *t) {
         if (t->unk34 - 0x20 < h || w < 0x40) {
                         w = a->unk10;
             ret = 0;
-            if (t->unk2 - 0x10 >= D_800EC2A0_player.unk28 && D_800EC2A0_player.unk28 >= t->unk2 - h + 0x20) {
-                if ((D_800EC2A0_player.unk2C - t->unk4 >= 0 ? D_800EC2A0_player.unk2C - t->unk4 : t->unk4 - D_800EC2A0_player.unk2C) < t->unkA) {
-                    if ((D_800EC2A0_player.unk24 - t->unk0 >= 0 ? D_800EC2A0_player.unk24 - t->unk0 : t->unk0 - D_800EC2A0_player.unk24) < t->unk6 + D_800EC2A0_player.unk44) {
+            if (t->unk2 - 0x10 >= D_800EC2A0_player.posY && D_800EC2A0_player.posY >= t->unk2 - h + 0x20) {
+                if ((D_800EC2A0_player.posZ - t->unk4 >= 0 ? D_800EC2A0_player.posZ - t->unk4 : t->unk4 - D_800EC2A0_player.posZ) < t->unkA) {
+                    if ((D_800EC2A0_player.posX - t->unk0 >= 0 ? D_800EC2A0_player.posX - t->unk0 : t->unk0 - D_800EC2A0_player.posX) < t->unk6 + D_800EC2A0_player.unk44) {
                         hit = 1;
                     }
                 }
@@ -138,7 +128,7 @@ s32 func_80092404(Arg *a, Thing *t) {
             break;
         }
         if (hit) {
-            { s32 k = t->unkA; k += D_800EC2A0_player.unk44; D_800EC2A0_player.unk2C = r - k; }
+            { s32 k = t->unkA; k += D_800EC2A0_player.unk44; D_800EC2A0_player.posZ = r - k; }
         }
         break;
     case 5:
@@ -156,7 +146,7 @@ s32 func_80092404(Arg *a, Thing *t) {
             break;
         }
         if (hit) {
-            D_800EC2A0_player.unk2C = t->unkA + D_800EC2A0_player.unk44 + r;
+            D_800EC2A0_player.posZ = t->unkA + D_800EC2A0_player.unk44 + r;
         }
         break;
     case 4:
@@ -174,7 +164,7 @@ s32 func_80092404(Arg *a, Thing *t) {
             break;
         }
         if (hit) {
-            D_800EC2A0_player.unk24 -= (t->unk6 + D_800EC2A0_player.unk44) - (D_800EC2A0_player.unk24 - r);
+            D_800EC2A0_player.posX -= (t->unk6 + D_800EC2A0_player.unk44) - (D_800EC2A0_player.posX - r);
         }
         break;
     case 0:
@@ -192,7 +182,7 @@ s32 func_80092404(Arg *a, Thing *t) {
             break;
         }
         if (hit) {
-            D_800EC2A0_player.unk24 += (t->unk6 + D_800EC2A0_player.unk44) - (r - D_800EC2A0_player.unk24);
+            D_800EC2A0_player.posX += (t->unk6 + D_800EC2A0_player.unk44) - (r - D_800EC2A0_player.posX);
         }
         break;
     case 1:
@@ -203,12 +193,12 @@ s32 func_80092404(Arg *a, Thing *t) {
         }
         break;
     }
-    if ((D_800EC2A0_player.unk24 - t->unk0 >= 0 ? D_800EC2A0_player.unk24 - t->unk0 : t->unk0 - D_800EC2A0_player.unk24) < t->unk6 &&
-        (D_800EC2A0_player.unk2C - t->unk4 >= 0 ? D_800EC2A0_player.unk2C - t->unk4 : t->unk4 - D_800EC2A0_player.unk2C) < t->unkA) {
+    if ((D_800EC2A0_player.posX - t->unk0 >= 0 ? D_800EC2A0_player.posX - t->unk0 : t->unk0 - D_800EC2A0_player.posX) < t->unk6 &&
+        (D_800EC2A0_player.posZ - t->unk4 >= 0 ? D_800EC2A0_player.posZ - t->unk4 : t->unk4 - D_800EC2A0_player.posZ) < t->unkA) {
         c2 = &D_800EC2A0_player;
-        v = func_80043420(c2->unk24, c2->unk28 + c2->unk34, c2->unk2C);
-        if (v < c2->unk28 + c2->unk34) {
-            c2->unk28 = v;
+        v = func_80043420(c2->posX, c2->posY + c2->moveY, c2->posZ);
+        if (v < c2->posY + c2->moveY) {
+            c2->posY = v;
         }
     }
     return ret;

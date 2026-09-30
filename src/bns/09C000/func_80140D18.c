@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Ent {
     char pad0[2];
@@ -31,16 +32,6 @@ typedef struct Base {
     Sub *unk214;
 } Base;
 
-typedef struct Cam {
-    char pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-} Cam;
-
 typedef struct Blk {
     char pad0[0x34];
     s32 unk34;
@@ -49,7 +40,7 @@ typedef struct Blk {
 
 extern u8 D_800EC410[];
 extern s16 D_800EC2F8;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Blk D_800E7940;
 extern s16 D_800B4E70[2];
 extern s16 D_801434C0[2];
@@ -111,12 +102,12 @@ s32 func_80140D18(Ent *e) {
             func_801402D8(s);
             func_801402F8();
             func_8007B3D4(0);
-            D_800EC2A0_player.unk24 = s->unk0;
-            D_800EC2A0_player.unk28 = s->unk2 - s->unk8;
-            D_800EC2A0_player.unk2C = s->unk4;
-            D_800EC2A0_player.unk30 = 0;
-            D_800EC2A0_player.unk34 = 0;
-            D_800EC2A0_player.unk38 = 0;
+            D_800EC2A0_player.posX = s->unk0;
+            D_800EC2A0_player.posY = s->unk2 - s->unk8;
+            D_800EC2A0_player.posZ = s->unk4;
+            D_800EC2A0_player.moveX = 0;
+            D_800EC2A0_player.moveY = 0;
+            D_800EC2A0_player.moveZ = 0;
         }
         break;
     case 3:

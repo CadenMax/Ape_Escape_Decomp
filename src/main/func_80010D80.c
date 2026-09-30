@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Zone {
     s32 type;
@@ -26,13 +27,6 @@ typedef struct UnkEC410 {
     s32 unk8294;
 } UnkEC410;
 
-typedef struct Player {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Player;
-
 extern UnkEC410 D_800EC410;
 extern Player D_800EC2A0_player;
 
@@ -59,8 +53,8 @@ s32 func_80010D80(s32 arg0) {
         z = zones + i;
         if (arg0 == 0) {
             if (z->type == 2 && D_800EC410.unk8128 == 0x11) {
-                if (ABSDIFF(D_800EC2A0_player.x, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.y, z->y) < z->hy &&
-                    ABSDIFF(D_800EC2A0_player.z, z->z) < z->hz) {
+                if (ABSDIFF(D_800EC2A0_player.posX, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.posY, z->y) < z->hy &&
+                    ABSDIFF(D_800EC2A0_player.posZ, z->z) < z->hz) {
                     Game_Transition_8005D130(0x16, D_800EC410.unk812E, D_800EC410.unk8132);
                     return -1;
                 }
@@ -68,7 +62,7 @@ s32 func_80010D80(s32 arg0) {
                 zx = z->x;
                 zy = z->y;
                 zz = z->z;
-                d = func_80046638(D_800EC2A0_player.x - zx, D_800EC2A0_player.y - zy, D_800EC2A0_player.z - zz);
+                d = func_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
             }
             if (d < z->r) {
                 return (z->unk20 << 8) | z->unk24;
@@ -77,14 +71,14 @@ s32 func_80010D80(s32 arg0) {
             zx = z->x;
                 zy = z->y;
                 zz = z->z;
-                d = func_80046638(D_800EC2A0_player.x - zx, D_800EC2A0_player.y - zy, D_800EC2A0_player.z - zz);
+                d = func_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
             if (d < z->hx) {
                 return (z->unk20 << 8) | z->unk24;
             }
         } else if (z->type == 3) {
             return -1;
-        } else if (ABSDIFF(D_800EC2A0_player.x, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.y, z->y) < z->hy &&
-                   ABSDIFF(D_800EC2A0_player.z, z->z) < z->hz) {
+        } else if (ABSDIFF(D_800EC2A0_player.posX, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.posY, z->y) < z->hy &&
+                   ABSDIFF(D_800EC2A0_player.posZ, z->z) < z->hz) {
             if (z->type == 4) {
                 Game_Transition_8005D130(0x1B, D_800EC410.unk812E, D_800EC410.unk8132);
                 return -1;

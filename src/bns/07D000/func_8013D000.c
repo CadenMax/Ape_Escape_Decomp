@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     /* 0x000 */ s8 pad0[0xA];
@@ -39,7 +40,7 @@ extern void func_8004B914(Obj *, s32, SVECTOR *);
 extern void func_80047578(Obj *, s32, s32, s32);
 extern void func_80030200(u16 *, u16 *);
 extern void func_80047484(Obj *, s32, s32, s32);
-extern Obj D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Obj D_800E6980;
 
 #define SP ((ScratchPad *)0x1F800000)
@@ -47,13 +48,13 @@ extern Obj D_800E6980;
 void func_8013D000(Obj *arg0) {
     SVECTOR sp10;
 
-    SP->unk10 = D_800EC2A0_player.unk24;
-    SP->unk12 = D_800EC2A0_player.unk28;
-    SP->unk14 = D_800EC2A0_player.unk2C;
+    SP->unk10 = D_800EC2A0_player.posX;
+    SP->unk12 = D_800EC2A0_player.posY;
+    SP->unk14 = D_800EC2A0_player.posZ;
     func_8004B914(arg0, 2, &sp10);
     sp10.vy += D_800E6980.unkA;
     SP->unk08 = SP->unk10;
-    SP->unk0A = D_800EC2A0_player.unk28 - 0x100;
+    SP->unk0A = D_800EC2A0_player.posY - 0x100;
     SP->unk0C = SP->unk14;
     func_80047578(arg0, 6, 6, 6);
     SP->unk00 = (sp10.vx * 7 + (s16) SP->unk10) / 8;

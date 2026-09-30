@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 pad00[0x24];
@@ -14,13 +15,8 @@ typedef struct {
     u8 pad8E[2];
 } Spark;
 
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-} Cam;
-
 extern Spark D_801418A0[8];
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0[];
 extern u8 D_80141640[];
 extern void Effect_SpawnFrom_8006974C(s32, s16 *, void *, s32);
@@ -34,7 +30,7 @@ void func_8013F5A8(s16 *pos) {
     u32 r2;
     s16 d;
 
-    Cam *cam;
+    Player *cam;
     Spark *p = D_801418A0;
     for (i = 0; i < 8; i++, p++) {
         if (p->unk84 == 0) {
@@ -46,7 +42,7 @@ void func_8013F5A8(s16 *pos) {
             { s32 z = pos[2]; r = r * 5 + 1; p->z = z; }
             D_800AE9D0[0] = r;
             r = (r >> 8) & 0x1F;
-            d = (cam->unk24 - pos[0]) / 24;
+            d = (cam->posX - pos[0]) / 24;
             r2 = D_800AE9D0[0] * 5 + 1; D_800AE9D0[0] = r2;
             nv = r;
             p->unk88 = d + nv - 15;

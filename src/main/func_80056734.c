@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Struct80056694 {
     char unk00[0x24];
@@ -23,7 +24,7 @@ typedef struct Struct80057084 {
     s16 unkA4;
 } Struct80057084;
 
-extern Struct80056694 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 func_8005656C(Struct80057084 *, s32, s32, s32, s32);
 extern s32 func_800565E4(Struct80056694 *, s32, s32, s32, s32);
 
@@ -34,5 +35,5 @@ s32 func_80056734(Struct80057084 *arg0, s32 arg1, s32 arg2, s16 arg3) {
         return 0;
     }
     p = (Struct80056694 *)arg0;
-    return func_800565E4(p, arg1, arg2, (s16) (p->unk24 - D_800EC2A0_player.unk24), (s16) (p->unk2C - D_800EC2A0_player.unk2C));
+    return func_800565E4(p, arg1, arg2, (s16) (p->unk24 - D_800EC2A0_player.posX), (s16) (p->unk2C - D_800EC2A0_player.posZ));
 }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 #include "monkey.h"
 
 typedef struct Box90834 {
@@ -16,14 +17,14 @@ typedef struct Box90834 {
     u8 pad[0x38 - 0x14];
 } Box90834;
 
-typedef struct Cam90834 {
+typedef struct RcCar {
     u8 pad0[0x24];
     s32 unk24;
     s32 unk28;
     s32 unk2C;
     u8 pad30[0x70 - 0x30];
     s32 unk70;
-} Cam90834;
+} RcCar;
 
 typedef struct Big90834 {
     u8 pad0[0x8214];
@@ -32,8 +33,8 @@ typedef struct Big90834 {
     s16 unk828C;
 } Big90834;
 
-extern Cam90834 D_800EC2A0_player;
-extern Cam90834 D_800F5AE0_rcCar;
+extern Player D_800EC2A0_player;
+extern RcCar D_800F5AE0_rcCar;
 extern Big90834 D_800EC410;
 extern Monkey D_800E55C0_monkeys[8];
 
@@ -46,7 +47,7 @@ s32 func_80090834(s32 arg0, Box90834 *arg1) {
     s32 dx;
     s32 dz;
 
-    if (func_800909FC(arg1, D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C) != 0) {
+    if (func_800909FC(arg1, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {
         return 1;
     }
     if (D_800F5AE0_rcCar.unk70 != 0) {

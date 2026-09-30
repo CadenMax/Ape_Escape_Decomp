@@ -1,10 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x5C];
-    u16 unk5C;
-    u16 unk5E;
-} StructEC2A0;
+#include "player.h"
 
 typedef struct {
     u16 unk0;
@@ -19,7 +14,7 @@ typedef struct {
     s32 unk170;
 } StructE53E0;
 
-extern StructEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern StructE53E0 D_800E53E0;
 
 s32 func_8006568C(void) {
@@ -27,7 +22,7 @@ s32 func_8006568C(void) {
     StructE53E0 *p;
 
     tbl = *(StructEntry8 **)0x1F800048;
-    if (D_800EC2A0_player.unk5C == tbl[D_800EC2A0_player.unk5E & 0x7F].unk0 + 1) {
+    if (D_800EC2A0_player.animFrame == tbl[D_800EC2A0_player.state & 0x7F].unk0 + 1) {
         p = &D_800E53E0;
         if (*(u16 *)((u8 *)p + 0xA4 + (p->unk170 << 1)) == 0x20) {
             return 1;

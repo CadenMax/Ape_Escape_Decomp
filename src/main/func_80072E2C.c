@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s32 unk0;
@@ -45,13 +46,6 @@ typedef struct {
 } Struct800EC410;
 
 typedef struct {
-    char pad0[0x5E];
-    u16 unk5E;
-    char pad60[0x10];
-    s32 unk70;
-} Struct800EC2A0;
-
-typedef struct {
     char pad0[0x24];
     s32 unk24;
     s32 unk28;
@@ -59,7 +53,7 @@ typedef struct {
 } Struct800F5AE0;
 
 extern Struct800EC410 D_800EC410;
-extern Struct800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Struct800F5AE0 D_800F5AE0_rcCar;
 extern Struct72E2C *D_800B2198;
 
@@ -104,9 +98,9 @@ s32 func_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
             if (spB->unk0 == arg1) {
                 var_a1 = spB->unk4 & 0xFF;
             }
-            if (arg0->unk2C != 0 && (D_800EC2A0_player.unk70 & 0xF0) != 0xE0 &&
-                D_800EC2A0_player.unk5E != 0x23 && D_800EC2A0_player.unk5E != 0x4A &&
-                D_800EC2A0_player.unk5E != 0x2D && var_a1 != 0x24 && var_a1 != 0x25 &&
+            if (arg0->unk2C != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
+                D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&
+                D_800EC2A0_player.state != 0x2D && var_a1 != 0x24 && var_a1 != 0x25 &&
                 D_800EC410.unk812E != 0x44) {
                 if (D_800EC410.unk812C != 0x20) {
                     Player_Damage_8005E720(5);

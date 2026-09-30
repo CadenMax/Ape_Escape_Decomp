@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Actor {
     char pad[0x9A];
@@ -15,14 +16,7 @@ typedef struct Actor {
     s16 unkD4;
 } Actor;
 
-typedef struct Unk800EC2A0 {
-    char pad[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Unk800EC2A0;
-
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 func_80046638(s32, s32, s32, s32);
 extern void func_80056258(Actor *, s16, s16, s16, s16);
 extern void Obj_PlaySE_80055424(Actor *, s32);
@@ -35,7 +29,7 @@ void func_8013EE70(Actor *actor) {
     s32 var;
 
     temp_a3 = actor->unk9A;
-    dist = func_80046638(D_800EC2A0_player.unk24 - temp_a3, 0, D_800EC2A0_player.unk2C - actor->unk9E, temp_a3);
+    dist = func_80046638(D_800EC2A0_player.posX - temp_a3, 0, D_800EC2A0_player.posZ - actor->unk9E, temp_a3);
     range = actor->unkA6;
     var = (dist > range + 0x600) ? 8 : ((dist < range) ? 0x20 : (((0x600 - dist) / 64) + 8));
     func_80056258(actor, actor->unk9A, actor->unk9E, actor->unkA6, var);

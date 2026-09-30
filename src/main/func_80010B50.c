@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "monkey.h"
+#include "player.h"
 
 typedef struct UnkEntry {
     s8 unk0[0x1C];
@@ -20,7 +21,7 @@ extern u8 D_800E6A20_zako[];
 extern u8 D_800E6990_cameraCtl[];
 extern u8 D_800E6980[];
 extern u8 D_800F51E0_gadgets[];
-extern u8 D_800EC2A0_player[];
+extern Player D_800EC2A0_player;
 
 s32 func_80010B50(s32 arg0) {
     void *temp;
@@ -38,7 +39,7 @@ s32 func_80010B50(s32 arg0) {
         i++;
         p++;
     }
-    func_80032728(D_800EC2A0_player, 0x53);
+    func_80032728(&D_800EC2A0_player, 0x53);
     i = 0;
     q = D_800E6A20_zako;
     while (i < 0x10) {

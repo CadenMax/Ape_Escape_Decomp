@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s16 x;
@@ -22,16 +23,6 @@ typedef struct {
 } StructB8D80;
 
 typedef struct {
-    u8 pad0[0x24];
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
-    s16 unk2A;
-    s16 unk2C;
-    s16 unk2E;
-} StructEC2A0;
-
-typedef struct {
     u8 pad0[0x8100];
     s32 unk8100;
     u8 pad8104[0x8260 - 0x8104];
@@ -52,7 +43,7 @@ typedef struct Actor {
 } Actor;
 
 extern StructB8D80 D_800B8D80;
-extern StructEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern StructEC410 D_800EC410;
 extern Actor *D_800B4E00_cameras;
 extern u8 D_800E69A8;
@@ -69,9 +60,9 @@ void func_8004D42C(void) {
     Vec4h sp20;
 
     func_800A3820(&sp20, 0, 8);
-    sp20.x = D_800EC2A0_player.unk24;
-    sp20.y = D_800EC2A0_player.unk28;
-    sp20.z = D_800EC2A0_player.unk2C;
+    sp20.x = D_800EC2A0_player.posX;
+    sp20.y = D_800EC2A0_player.posY;
+    sp20.z = D_800EC2A0_player.posZ;
     sp18 = sp20;
 
     if (D_800B8D80.unk20 != 0) {

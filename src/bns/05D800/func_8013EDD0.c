@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Ent {
     /* 0x00 */ s16 unk0;
@@ -35,15 +36,6 @@ typedef struct Glob {
     /* 0x8260 */ SVECTOR unk8260;
 } Glob;
 
-typedef struct Player {
-    u8 pad0[0x24];
-    u16 unk24;
-    u16 pad26;
-    u16 unk28;
-    u16 pad2A;
-    u16 unk2C;
-} Player;
-
 extern Glob D_800EC410;
 extern Player D_800EC2A0_player;
 extern u8 D_800E69C8;
@@ -78,9 +70,9 @@ s32 func_8013EDD0(Obj *arg0) {
     if (D_800EC410.unk8134 == 0x18 || D_800E69C8 == 1) {
         pos = D_800EC410.unk8260;
     } else {
-        pos.vx = D_800EC2A0_player.unk24;
-        pos.vy = D_800EC2A0_player.unk28;
-        pos.vz = D_800EC2A0_player.unk2C;
+        pos.vx = D_800EC2A0_player.posX;
+        pos.vy = D_800EC2A0_player.posY;
+        pos.vz = D_800EC2A0_player.posZ;
     }
     if (func_80046638(pos.vx - ent->unk0, pos.vy - ent->unk2, pos.vz - ent->unk4) < 0x1800) {
         if (arg0->unk16 < 0) {

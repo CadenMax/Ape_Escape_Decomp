@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Obj {
     u8 unk00[0x24];
@@ -12,7 +13,7 @@ typedef struct Obj {
     u8 unk94[4];
 } Obj;
 
-extern Obj D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern u8 D_8014416C[];
 
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
@@ -28,10 +29,10 @@ void func_80140598(Obj *arg0) {
     int dy;
     void *temp_s0;
 
-    sp18.vx = D_800EC2A0_player.unk24 - arg0->unk24;
+    sp18.vx = D_800EC2A0_player.posX - arg0->unk24;
     dy = arg0->unk28;
-    sp18.vy = D_800EC2A0_player.unk28 - dy - 0x34;
-    sp18.vz = D_800EC2A0_player.unk2C - arg0->unk2C;
+    sp18.vy = D_800EC2A0_player.posY - dy - 0x34;
+    sp18.vz = D_800EC2A0_player.posZ - arg0->unk2C;
     func_80030200(&sp18, &sp18);
     x = sp18.vx;
     if (x < 0) {

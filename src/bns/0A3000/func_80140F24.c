@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s16 x;
@@ -60,12 +61,12 @@ typedef struct {
     s32 unk2C;
     u8 pad30[0x58 - 0x30];
     s16 unk58;
-} Player;
+} RcCar;
 
 extern Main D_800EC410;
 extern Model *D_800B4E24;
 extern Player D_800EC2A0_player;
-extern Player D_800F5AE0_rcCar;
+extern RcCar D_800F5AE0_rcCar;
 extern u16 D_800AE9D0;
 
 extern void Sound_PlaySEAt_80087AF8(s32, void *);
@@ -142,8 +143,8 @@ s32 func_80140F24(Ctrl *p) {
             D_800B4E24[e->unkE].unk14 = e->z;
         }
         if (D_800EC2A0_player.unk58 == p->unk4) {
-            D_800EC2A0_player.unk24 += e->x - ox;
-            D_800EC2A0_player.unk2C += e->z - oz;
+            D_800EC2A0_player.posX += e->x - ox;
+            D_800EC2A0_player.posZ += e->z - oz;
         }
         if (D_800F5AE0_rcCar.unk58 == p->unk4) {
             D_800F5AE0_rcCar.unk24 += e->x - ox;

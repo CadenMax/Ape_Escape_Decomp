@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -48,14 +49,7 @@ typedef struct Struct4E24 {
 
 extern Struct4E24 *D_800B4E24;
 extern s32 D_800B3448;
-extern struct StructEC2A0 {
-    s8 pad0[0x30];
-    u16 unk30;
-    s8 pad32[0x6];
-    u16 unk38;
-    s8 pad3A[0x36];
-    s32 unk70;
-} D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern struct StructEC410 {
     s8 pad0[0x812E];
     u16 unk812E;
@@ -90,7 +84,7 @@ s32 func_8008900C(Struct8008900C *arg0, s16 arg1) {
         D_800B3448--;
     }
 
-    if (arg0->unk32 < 0 || (D_800EC2A0_player.unk70 & 0xF0) != 0x70) {
+    if (arg0->unk32 < 0 || (D_800EC2A0_player.stateFlags & 0xF0) != 0x70) {
         func_8008B484(arg0, 0, 0, &sp18);
         if ((arg0->unk34 != 0 || arg0->unk36 != 0) &&
             (func_8008B484(arg0, arg0->unk34, arg0->unk36, &sp1A), sp18 < sp1A)) {
@@ -113,8 +107,8 @@ s32 func_8008900C(Struct8008900C *arg0, s16 arg1) {
             arg0->unk1C = 0;
         }
     } else {
-        sp10.x = D_800EC2A0_player.unk30;
-        sp10.z = D_800EC2A0_player.unk38;
+        sp10.x = D_800EC2A0_player.moveX;
+        sp10.z = D_800EC2A0_player.moveZ;
         while (func_8008B484(arg0, sp10.x, sp10.z, &sp18) != 0) {
             dx = sp10.x / 2;
             dz = sp10.z / 2;

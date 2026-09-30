@@ -1,14 +1,7 @@
 #include "ctx.h"
+#include "player.h"
 
-typedef struct {
-    char pad0[0x104];
-    s16 unk104;
-    s16 unk106;
-    char pad108[0x138 - 0x108];
-    u16 unk138;
-} Struct800EC2A0;
-
-extern Struct800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 PlayerCond_OnGround_80065344(void);
 
 s32 func_80065964(void) {

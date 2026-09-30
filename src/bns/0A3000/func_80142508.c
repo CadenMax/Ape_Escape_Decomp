@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
 typedef struct Anim {
@@ -21,13 +22,6 @@ typedef struct Glob {
     EntryA *unk8214;
 } Glob;
 
-typedef struct Cam {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Cam;
-
 typedef struct Eff {
     VECTOR pos;
     u8 pad10[8];
@@ -39,7 +33,7 @@ typedef struct Eff {
 } Eff;
 
 extern Glob D_800EC410;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 D_800EC2C4;
 extern s32 D_800EC2C8;
 extern s32 D_800EC2CC;
@@ -98,9 +92,9 @@ s32 func_80142508(Anim *arg0) {
                         rot.vx = -0x1000;
                         rot.vy = 0;
                         rot.vz = 0;
-                        pos.vx = D_800EC2A0_player.x + 0x40;
-                        pos.vy = D_800EC2A0_player.y;
-                        pos.vz = D_800EC2A0_player.z;
+                        pos.vx = D_800EC2A0_player.posX + 0x40;
+                        pos.vy = D_800EC2A0_player.posY;
+                        pos.vz = D_800EC2A0_player.posZ;
                         e = func_80072280();
                         if (e != 0) {
                             e->rot = rot;

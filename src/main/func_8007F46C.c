@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct Pad {
     u8 pad0[0x158];
@@ -13,14 +14,9 @@ typedef struct Unk800F4410 {
     s16 unk15E;
 } Unk800F4410;
 
-typedef struct Unk800EC2A0 {
-    u8 pad0[0x148];
-    s16 unk148;
-} Unk800EC2A0;
-
 extern Pad D_800E53E0;
 extern Unk800F4410 D_800F4410;
-extern Unk800EC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 D_800BF030;
 extern s32 D_800B2300[];
 
@@ -78,7 +74,7 @@ void func_8007F46C(void) {
                 D_800F4410.unk15E = 0x63;
                 break;
             case 4:
-                D_800EC2A0_player.unk148 = 0x37A;
+                D_800EC2A0_player.idleTimer = 0x37A;
                 break;
             }
             Sound_PlaySE_800878D0(0xD);

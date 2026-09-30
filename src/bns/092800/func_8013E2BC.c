@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u16 min;
@@ -44,13 +45,6 @@ typedef struct Obj {
     u8 unk90;
     u8 pad91[3];
 } Obj;
-
-typedef struct {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Player;
 
 typedef struct {
     u8 pad0[0x1C];
@@ -142,9 +136,9 @@ void func_8013E2BC(void) {
                     o->state = 4;
                     Effect_Spawn_80069918(0x113, &v);
                     o->cnt = 0x20;
-                    o->vel.vx = o->pos.vx - D_800EC2A0_player.x;
+                    o->vel.vx = o->pos.vx - D_800EC2A0_player.posX;
                     o->vel.vy = 0;
-                    o->vel.vz = o->pos.vz - D_800EC2A0_player.z;
+                    o->vel.vz = o->pos.vz - D_800EC2A0_player.posZ;
                     func_80030200((SVECTOR *)&o->vel, (SVECTOR *)&o->vel);
                     o->vel.vx >>= 5;
                     o->vel.vz >>= 5;
@@ -162,9 +156,9 @@ void func_8013E2BC(void) {
                     func_80070BD0(&o->cur, 1, 0, 0x20);
                 }
             }
-            d.vx = D_800EC2A0_player.x - o->pos.vx;
-            d.vy = D_800EC2A0_player.y - (s16)(o->pos.vy + 0x80);
-            d.vz = D_800EC2A0_player.z - o->pos.vz;
+            d.vx = D_800EC2A0_player.posX - o->pos.vx;
+            d.vy = D_800EC2A0_player.posY - (s16)(o->pos.vy + 0x80);
+            d.vz = D_800EC2A0_player.posZ - o->pos.vz;
             len = func_80030200(&d, &d);
             if (o->cnt == 0) {
                 switch (o->mode) {
@@ -247,7 +241,7 @@ void func_8013E2BC(void) {
         o->cur.vy = o->pos.vy;
         o->cur.vz = o->pos.vz;
         if (o->state == 2) {
-            if (ABS(D_800EC2A0_player.x - o->pos.vx) < 0x200 && ABS(D_800EC2A0_player.z - o->pos.vz) < 0x200) {
+            if (ABS(D_800EC2A0_player.posX - o->pos.vx) < 0x200 && ABS(D_800EC2A0_player.posZ - o->pos.vz) < 0x200) {
                 func_8013D890((u8 *)o + 0x70, D_80142260, 0x50, 0x200);
             }
         }

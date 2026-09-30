@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s16 unk0;
@@ -25,18 +26,11 @@ typedef struct {
 } Unk8004B61C;
 
 typedef struct {
-    s32 pad0[9];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} UnkEC2A0;
-
-typedef struct {
     s32 pad0[86];
     s32 unk158;
 } Unk53E0;
 
-extern UnkEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s32 D_800E5538;
 extern Unk53E0 D_800E53E0;
 
@@ -49,9 +43,9 @@ extern void func_80047484(void *, s32, s32, s32);
 void func_8004B61C(Unk8004B61C *arg0) {
     Scratch *sp = (Scratch *)0x1F800000;
 
-    sp->unk10 = D_800EC2A0_player.unk24;
-    sp->unk12 = D_800EC2A0_player.unk28 - 0x80;
-    sp->unk14 = D_800EC2A0_player.unk2C;
+    sp->unk10 = D_800EC2A0_player.posX;
+    sp->unk12 = D_800EC2A0_player.posY - 0x80;
+    sp->unk14 = D_800EC2A0_player.posZ;
     arg0->unk38 = (arg0->unk38 + 0x464) / 2;
     func_80047380(arg0);
     if ((D_800E5538 & 0xA000) == 0) {

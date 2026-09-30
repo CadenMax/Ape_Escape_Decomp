@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u16 x;
@@ -32,20 +33,13 @@ typedef struct {
 } UnkB4E00;
 
 typedef struct {
-    u8 unk0[0x24];    /* 0x00 */
-    u16 unk24;        /* 0x24 */
-    u8 unk26[6];      /* 0x26 */
-    u16 unk2C;        /* 0x2C */
-} UnkEC2A0;
-
-typedef struct {
     u8 unk0[0x8260];   /* 0x0000 */
     UnkVec4 unk8260;   /* 0x8260 */
 } UnkEC410;
 
 extern u8 D_800E69A8;
 extern UnkB4E00 *D_800B4E00_cameras;
-extern UnkEC2A0 D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern UnkEC410 D_800EC410;
 
 extern s32 func_80030200(UnkVec4s *arg0, UnkVec4s *arg1);
@@ -62,9 +56,9 @@ void func_80049534(void) {
     p->unk30 = 0;
     p->unk38 = 0x460;
     p->unk4 = 0x460;
-    sp10.x = D_800EC2A0_player.unk24 - p->unkA.x;
+    sp10.x = D_800EC2A0_player.posX - p->unkA.x;
     sp10.y = 0;
-    sp10.z = D_800EC2A0_player.unk2C - p->unkA.z;
+    sp10.z = D_800EC2A0_player.posZ - p->unkA.z;
     func_80030200(&sp10, &sp10);
     p->unk40 = Math_AngleXZ_80046360(-sp10.x, -sp10.z);
 }

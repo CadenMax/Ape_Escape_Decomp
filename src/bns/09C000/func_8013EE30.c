@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 pad0[8];
@@ -24,14 +25,14 @@ typedef struct Actor {
     u32 unkE0;
 } Actor;
 
-extern Actor D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 
 void func_8013EE30(Actor *arg0, Actor *arg1) {
-    Actor *pl = &D_800EC2A0_player;
+    Player *pl = &D_800EC2A0_player;
     s32 dx, dz, d, near;
 
-    dx = pl->unk24 - arg0->unk24;
-    dz = pl->unk2C - arg0->unk2C;
+    dx = pl->posX - arg0->unk24;
+    dz = pl->posZ - arg0->unk2C;
     d = dx * dx + dz * dz;
     if (d > 0x240000 || arg1->unk81 == 0) {
         arg0->unk80 = 5;

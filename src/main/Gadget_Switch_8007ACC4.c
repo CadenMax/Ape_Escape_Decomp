@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 pad0[4];
@@ -21,25 +22,9 @@ typedef struct {
     u8 unkA0;
 } State;
 
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x5E - 0x30];
-    u16 unk5E;
-    u8 pad60[0x70 - 0x60];
-    s32 unk70;
-    u8 pad74[0xF2 - 0x74];
-    u8 unkF2;
-    u8 unkF3;
-    u8 padF4[0x12C - 0xF4];
-    s32 unk12C;
-} Cam;
-
 extern State D_800F51E0_gadgets;
 extern s32 D_800F51E8;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69C2;
 extern u8 D_800E69D6;
@@ -107,8 +92,8 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         }
         break;
     case 7:
-        if ((D_800EC2A0_player.unk70 & 0xF0) != 0xC0 && b == a) {
-            func_80099440(D_800EC2A0_player.unk24, D_800EC2A0_player.unk28, D_800EC2A0_player.unk2C);
+        if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xC0 && b == a) {
+            func_80099440(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
             func_8004AA44();
             Sound_PlaySE_800878D0(0x2E);
         }
@@ -141,8 +126,8 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
     case 1:
         break;
     }
-    D_800EC2A0_player.unkF2 = a;
-    D_800EC2A0_player.unkF3 = b;
+    D_800EC2A0_player.heldGadget = a;
+    D_800EC2A0_player.prevGadget = b;
     if (a != 3 && D_800E69D6 == 1) {
         func_8004B530();
     }
@@ -150,8 +135,8 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         if (b != -1 && a != 9) {
             Sound_PlaySE_800878D0(0x24);
         }
-        if (D_800EC2A0_player.unk5E >= 0x80) {
-            Player_SetState_80064268(D_800EC2A0_player.unk12C > D_800EC2A0_player.unk28 ? 0x24 : 0);
+        if (D_800EC2A0_player.state >= 0x80) {
+            Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? 0x24 : 0);
         }
         func_80067A7C();
         if (func_8007F634() == 0) {

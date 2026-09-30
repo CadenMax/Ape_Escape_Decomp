@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     u8 pad0[0x2C];
@@ -39,7 +40,7 @@ typedef struct {
 
 extern Spark D_80142940[];
 extern Obj D_80142338;
-extern Obj D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern State D_80142320;
 extern u16 D_800AE9D0;
 extern u8 D_80141F88[];
@@ -120,14 +121,14 @@ void func_801400F4(void) {
             p->vx = p->vx * 7 / 8;
             p->vy = p->vy * 7 / 8;
             p->vz = p->vz * 7 / 8;
-            d.vx = D_800EC2A0_player.unk24 - p->pos.vx;
-            d.vy = D_800EC2A0_player.unk28 - (s16)(p->pos.vy + 0x10);
-            d.vz = D_800EC2A0_player.unk2C - p->pos.vz;
+            d.vx = D_800EC2A0_player.posX - p->pos.vx;
+            d.vy = D_800EC2A0_player.posY - (s16)(p->pos.vy + 0x10);
+            d.vz = D_800EC2A0_player.posZ - p->pos.vz;
             func_80030200(&d, &d);
             p->vx += d.vx / 256;
             p->vz += d.vz / 256;
-            if ((p->pos.vx - D_800EC2A0_player.unk24) * (p->pos.vx - D_800EC2A0_player.unk24) +
-                (p->pos.vz - D_800EC2A0_player.unk2C) * (p->pos.vz - D_800EC2A0_player.unk2C) <= 0xFFFF || p->timer >= 0xB5) {
+            if ((p->pos.vx - D_800EC2A0_player.posX) * (p->pos.vx - D_800EC2A0_player.posX) +
+                (p->pos.vz - D_800EC2A0_player.posZ) * (p->pos.vz - D_800EC2A0_player.posZ) <= 0xFFFF || p->timer >= 0xB5) {
                 p->vy += 8;
             } else {
                 p->vy += d.vy / 256;

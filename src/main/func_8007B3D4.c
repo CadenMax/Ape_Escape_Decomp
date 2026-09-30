@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 
 typedef struct {
     s16 unk0;
@@ -26,52 +27,6 @@ typedef struct {
     u8 unk8F;
 } Ent;
 
-
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0x5C - 0x3C];
-    s16 unk5C;
-    s16 unk5E;
-    SVECTOR unk60;
-    SVECTOR unk68;
-    u8 pad70[4];
-    SVECTOR unk74;
-    u8 pad7C[0x8C - 0x7C];
-    s16 unk8C;
-    u8 pad8E[0xB4 - 0x8E];
-    s16 unkB4;
-    u8 padB6[2];
-    s16 unkB8;
-    u8 padBA[0xC0 - 0xBA];
-    s16 unkC0;
-    s16 unkC2;
-    s16 unkC4;
-    s16 unkC6;
-    s16 unkC8;
-    s16 unkCA;
-    s16 unkCC;
-    s16 unkCE;
-    SVECTOR unkD0;
-    u8 padD8[8];
-    s32 unkE0;
-    u8 padE4[0xF2 - 0xE4];
-    s8 unkF2;
-    s8 unkF3;
-    u8 padF4[0x100 - 0xF4];
-    s16 unk100;
-    u8 pad102[0x114 - 0x102];
-    s32 unk114;
-    s32 unk118;
-    s32 unk11C;
-    u8 pad120[4];
-    s32 unk124;
-} Cam;
 
 typedef struct {
     u8 pad0[0x8100];
@@ -113,7 +68,7 @@ typedef struct {
 
 extern Gfx D_800EC410;
 extern Unk4E70 D_800F4E70;
-extern Cam D_800EC2A0_player;
+extern Player D_800EC2A0_player;
 extern Unk51E0 D_800F51E0_gadgets;
 extern Ent *D_800B4E84;
 extern s16 D_800F5234;
@@ -144,16 +99,16 @@ extern void Mem_Sfree_8008C144(void *);
 
 void func_8007B3D4(s32 arg0) {
     SVECTOR v;
-    Cam *c10;
-    Cam *c11;
-    Cam *c16;
-    Cam *c17;
-    Cam *c21;
-    Cam *c4;
-    Cam *c5;
-    Cam *c7;
-    Cam *c8;
-    Cam *c9;
+    Player *c10;
+    Player *c11;
+    Player *c16;
+    Player *c17;
+    Player *c21;
+    Player *c4;
+    Player *c5;
+    Player *c7;
+    Player *c8;
+    Player *c9;
     Ent *e16;
     Ent *e17;
     Ent *e4;
@@ -168,10 +123,10 @@ void func_8007B3D4(s32 arg0) {
         if (arg0 == 0xB) {
             D_800EC410.unk8100 = 0xE;
         }
-        D_800EC2A0_player.unk30 = 0;
-        D_800EC2A0_player.unk34 = 0;
-        D_800EC2A0_player.unk38 = 0;
-        if (D_800EC2A0_player.unkF2 == 4 && D_800F51E0_gadgets.unk4 != 0) {
+        D_800EC2A0_player.moveX = 0;
+        D_800EC2A0_player.moveY = 0;
+        D_800EC2A0_player.moveZ = 0;
+        if (D_800EC2A0_player.heldGadget == 4 && D_800F51E0_gadgets.unk4 != 0) {
             D_800F51E0_gadgets.unk4 = 0;
             D_800F51E0_gadgets.unk8 = 0;
         }
@@ -185,36 +140,36 @@ void func_8007B3D4(s32 arg0) {
         case 1:
             e4 = D_800B4E84;
             c4 = &D_800EC2A0_player;
-            c4->unk24 = e4->unk24;
-            c4->unk28 = e4->unk28;
-            c4->unk2C = e4->unk2C;
-            c4->unk60 = e4->unk60;
+            c4->posX = e4->unk24;
+            c4->posY = e4->unk28;
+            c4->posZ = e4->unk2C;
+            c4->dir = e4->unk60;
             e4->unk70->unk18 |= 0x8000;
-            c4->unk30 = 0;
-            c4->unk34 = 0;
-            c4->unk38 = 0;
+            c4->moveX = 0;
+            c4->moveY = 0;
+            c4->moveZ = 0;
             D_800EC410.unk8158 = 1;
             func_8004B5B0(0, 0);
             if (D_800EC410.unk812E != 0x52) {
                 Sound_PlaySE_800878D0(0xAC);
             }
-            Gadget_Switch_8007ACC4(9, c4->unkF2);
+            Gadget_Switch_8007ACC4(9, c4->heldGadget);
             func_8006BFE4();
             break;
         case 3:
             e5 = D_800B4E84;
             c5 = &D_800EC2A0_player;
-            c5->unk24 = e5->unk24;
-            c5->unk28 = e5->unk28;
-            c5->unk2C = e5->unk2C;
-            c5->unk60 = e5->unk60;
+            c5->posX = e5->unk24;
+            c5->posY = e5->unk28;
+            c5->posZ = e5->unk2C;
+            c5->dir = e5->unk60;
             e5->unk70->unk18 |= 0x8000;
-            c5->unk30 = 0;
-            c5->unk34 = 0;
-            c5->unk38 = 0;
+            c5->moveX = 0;
+            c5->moveY = 0;
+            c5->moveZ = 0;
             D_800EC410.unk8158 = 3;
             Sound_PlaySE_800878D0(0xAF);
-            Gadget_Switch_8007ACC4(9, c5->unkF2);
+            Gadget_Switch_8007ACC4(9, c5->heldGadget);
             break;
         case 8:
             D_800EC410.unk8158 = 8;
@@ -225,16 +180,16 @@ void func_8007B3D4(s32 arg0) {
             Player_SetState_80064268(0x38);
             c7 = &D_800EC2A0_player;
             c7->unk74.vy = 0;
-            c7->unk74.vx = c7->unkB4 - c7->unk24;
-            c7->unk74.vz = c7->unkB8 - c7->unk2C;
+            c7->unk74.vx = c7->unkB4 - c7->posX;
+            c7->unk74.vz = c7->unkB8 - c7->posZ;
             func_80030200(&c7->unk74, &c7->unk74);
             break;
         case 6:
             D_800EC410.unk8158 = arg0;
             Player_SetState_80064268(0x3D);
             c8 = &D_800EC2A0_player;
-            d1 = func_80046638(c8->unk24 - c8->unkC0, 0, c8->unk2C - c8->unkC4);
-            d2 = func_80046638(c8->unk24 - c8->unkC6, 0, c8->unk2C - c8->unkCA);
+            d1 = func_80046638(c8->posX - c8->unkC0, 0, c8->posZ - c8->unkC4);
+            d2 = func_80046638(c8->posX - c8->unkC6, 0, c8->posZ - c8->unkCA);
             t = (d2 << 12) / (d1 + d2);
             v.vx = c8->unkC6 - c8->unkC0;
             v.vy = c8->unkC8 - c8->unkC2;
@@ -245,10 +200,10 @@ void func_8007B3D4(s32 arg0) {
         case 10:
             D_800EC410.unk8158 = arg0;
             c9 = &D_800EC2A0_player;
-            D_800B4E30->unk84 = c9->unkF2;
-            Gadget_Switch_8007ACC4(9, c9->unkF2);
-            c9->unk5E = 0x80;
-            c9->unk5C = 0;
+            D_800B4E30->unk84 = c9->heldGadget;
+            Gadget_Switch_8007ACC4(9, c9->heldGadget);
+            c9->state = 0x80;
+            c9->animFrame = 0;
             if (D_800E6990_cameraCtl.unk46 == 1) {
                 func_8004B530();
             }
@@ -261,10 +216,10 @@ void func_8007B3D4(s32 arg0) {
             D_800EC410.unk8158 = arg0;
             Player_SetState_80064268(0x48);
             c10 = &D_800EC2A0_player;
-            c10->unk11C = 0;
-            c10->unk114 = 0;
-            c10->unk38 = 0;
-            c10->unk30 = 0;
+            c10->velZ = 0;
+            c10->velX = 0;
+            c10->moveZ = 0;
+            c10->moveX = 0;
             D_800F4E90 = 0;
             func_8004B530();
             func_80048450();
@@ -272,8 +227,8 @@ void func_8007B3D4(s32 arg0) {
         case 12:
             D_800EC410.unk8158 = arg0;
             c11 = &D_800EC2A0_player;
-            c11->unk100 = 0x1E;
-            c11->unk28 -= 0x200;
+            c11->flyTimer = 0x1E;
+            c11->posY -= 0x200;
             Player_SetState_80064268(0x24);
             c11->unk8C = 0;
             break;
@@ -304,44 +259,44 @@ void func_8007B3D4(s32 arg0) {
             D_800B4E90(1);
         } else {
             e16->unk70->unk18 &= 0x7FFF;
-            e16->unk70->unk0 = D_800EC2A0_player.unk24;
-            e16->unk70->unk2 = D_800EC2A0_player.unk28;
-            e16->unk70->unk4 = D_800EC2A0_player.unk2C;
-            e16->unk60 = D_800EC2A0_player.unk60;
+            e16->unk70->unk0 = D_800EC2A0_player.posX;
+            e16->unk70->unk2 = D_800EC2A0_player.posY;
+            e16->unk70->unk4 = D_800EC2A0_player.posZ;
+            e16->unk60 = D_800EC2A0_player.dir;
             e16->unk68 = D_800EC2A0_player.unk68;
         }
         e16->unk8F = 10;
         Player_SetState_80064268(8);
         c16 = &D_800EC2A0_player;
-        c16->unk34 = -0x1E;
-        c16->unk124 = 0xFFFE2000;
+        c16->moveY = -0x1E;
+        c16->velY = 0xFFFE2000;
         c16->unk118 = 0xFFFE2000;
-        c16->unkE0 = 0;
-        c16->unk28 -= 0xA2;
+        c16->flags = 0;
+        c16->posY -= 0xA2;
         if (D_800E69D6 == 1) {
             func_8004B530();
         }
-        Gadget_Switch_8007ACC4(c16->unkF3, c16->unkF2);
+        Gadget_Switch_8007ACC4(c16->prevGadget, c16->heldGadget);
         break;
     case 3:
         D_800EC410.unk8158 = arg0;
         Player_SetState_80064268(8);
         e17 = D_800B4E84;
         c17 = &D_800EC2A0_player;
-        e17->unk70->unk0 = c17->unk24;
-        e17->unk70->unk2 = c17->unk28 + 0x80;
-        e17->unk70->unk4 = c17->unk2C;
-        e17->unk60 = c17->unk60;
+        e17->unk70->unk0 = c17->posX;
+        e17->unk70->unk2 = c17->posY + 0x80;
+        e17->unk70->unk4 = c17->posZ;
+        e17->unk60 = c17->dir;
         e17->unk70->unk18 &= 0x7FFF;
         e17->unk8F = 10;
-        c17->unk34 = -0x1E;
-        c17->unk124 = 0xFFFE2000;
+        c17->moveY = -0x1E;
+        c17->velY = 0xFFFE2000;
         c17->unk118 = 0xFFFE2000;
-        c17->unkE0 = 0;
-        c17->unk28 -= 2;
-        c17->unk60.vx = -c17->unk60.vx;
-        c17->unk60.vz = -c17->unk60.vz;
-        Gadget_Switch_8007ACC4(c17->unkF3, c17->unkF2);
+        c17->flags = 0;
+        c17->posY -= 2;
+        c17->dir.vx = -c17->dir.vx;
+        c17->dir.vz = -c17->dir.vz;
+        Gadget_Switch_8007ACC4(c17->prevGadget, c17->heldGadget);
         break;
     case 8:
         switch (arg0) {
@@ -363,10 +318,10 @@ void func_8007B3D4(s32 arg0) {
             D_800EC410.unk8158 = arg0;
             Player_SetState_80064268(0x48);
             c21 = &D_800EC2A0_player;
-            c21->unk11C = 0;
-            c21->unk114 = 0;
-            c21->unk38 = 0;
-            c21->unk30 = 0;
+            c21->velZ = 0;
+            c21->velX = 0;
+            c21->moveZ = 0;
+            c21->moveX = 0;
             D_800F4E90 = 0;
             break;
         }

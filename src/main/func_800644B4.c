@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct Vec8 {
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    s16 pad;
-} Vec8;
+#include "player.h"
 
 typedef struct Eff {
     s32 unk0;
@@ -14,27 +8,12 @@ typedef struct Eff {
     s32 unkC;
     s32 unk10;
     s32 unk14;
-    Vec8 unk18;
+    SVECTOR unk18;
     s16 unk20;
     s16 unk22;
     s16 unk24;
     s16 unk26;
 } Eff;
-
-typedef struct Player {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x5C - 0x30];
-    u16 unk5C;
-    u16 unk5E;
-    Vec8 unk60;
-    u8 pad68[0x8A - 0x68];
-    u16 unk8A;
-    u8 pad8C[0xE8 - 0x8C];
-    s16 unkE8;
-} Player;
 
 typedef struct Cam {
     u8 pad0[0x60];
@@ -117,7 +96,7 @@ void func_800644B4(AnimEntry *tbl, u8 *script) {
 loop:
     if (p[0] != 0xFF) {
         id = p[0];
-        if (id == pl->unk5E && p[1] + tbl[id % 128].unk0 == pl->unk5C && pl->unk8A == 0) {
+        if (id == pl->state && p[1] + tbl[id % 128].unk0 == pl->animFrame && pl->unk8A == 0) {
             switch (p[2]) {
             case 1:
                 Sound_PlaySE_800878D0(p[3]);
@@ -133,9 +112,9 @@ loop:
                     sv.vy = q->y * 8;
                     sv.vz = q->z * 8;
                     func_800300D0(m, &sv, &sv);
-                    o->unk0 = pl->unk24 + sv.vx;
-                    o->unk4 = pl->unk28 + sv.vy;
-                    o->unk8 = pl->unk2C + sv.vz;
+                    o->unk0 = pl->posX + sv.vx;
+                    o->unk4 = pl->posY + sv.vy;
+                    o->unk8 = pl->posZ + sv.vz;
                     o->unk20 = q->unk3 * 8;
                     s = func_8002FB70(q->unk4 << 4);
                     sv.vx = s * func_8002FC40(q->unk5 << 4) / 4096;
@@ -148,19 +127,19 @@ loop:
                 }
                 break;
             case 3:
-                if (g->unk15A != 0xB && pl->unkE8 > 0) {
+                if (g->unk15A != 0xB && pl->cookies > 0) {
                     o3 = func_80072280();
                     if (o3 != 0) {
                         q3 = (Payload *)(script + off);
-                        o3->unk18 = pl->unk60;
+                        o3->unk18 = pl->dir;
                         m3 = (MATRIX *)(u32)(matrixBase + 0x47F0);
                         sv.vx = q3->x * 8;
                         sv.vy = q3->y * 8;
                         sv.vz = q3->z * 8;
                         func_800300D0(m3, &sv, &sv);
-                        o3->unk0 = pl->unk24 + sv.vx;
-                        o3->unk4 = pl->unk28 + sv.vy;
-                        o3->unk8 = pl->unk2C + sv.vz;
+                        o3->unk0 = pl->posX + sv.vx;
+                        o3->unk4 = pl->posY + sv.vy;
+                        o3->unk8 = pl->posZ + sv.vz;
                         o3->unk20 = q3->unk3 * 8;
                         Collision_Set_80071EA4(8, o3, pl);
                         o3->unk24 = 0x100;
@@ -169,10 +148,10 @@ loop:
                 }
                 break;
             case 7:
-                if (g->unk15A != 0xB && pl->unkE8 > 0) {
+                if (g->unk15A != 0xB && pl->cookies > 0) {
                     o7 = func_80072280();
                     if (o7 != 0) {
-                        o7->unk18 = pl->unk60;
+                        o7->unk18 = pl->dir;
                         o7->unk0 = cam->unk60;
                         o7->unk4 = cam->unk62;
                         o7->unk8 = cam->unk64;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "player.h"
 #include "monkey.h"
 
 typedef struct {
@@ -48,7 +49,7 @@ typedef struct {
 extern s32 D_800AEC3C;
 extern Monkey D_800E55C0_monkeys[8];
 extern void *D_800B4DB8;
-extern u8 D_800EC2A0_player[];
+extern Player D_800EC2A0_player;
 extern Monkey *D_800E55B0_nearMonkeys[4];
 extern s32 D_800A8B38_demoPlaying;
 extern s32 D_800B4DD0;
@@ -92,7 +93,7 @@ void Monkeys_InitRoom_800395AC(void) {
 
     D_800AEC3C = 0;
     func_80033728();
-    D_800B4DB8 = D_800EC2A0_player;
+    D_800B4DB8 = &D_800EC2A0_player;
     for (i = 0; i < 8; i++) {
         func_80032728(&D_800E55C0_monkeys[i], 0x94);
     }
