@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -13,39 +14,22 @@ typedef struct {
     s16 unkE;
 } Arg8013EA44;
 
-typedef struct RoomObj {
-    u8 pad0[0xE];
-    s16 unkE;
-    u8 pad10[0x8];
-    u16 unk18;
-    u8 pad1A[0x18];
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-} EntA;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0x14];
-} EntB;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void func_8013ED24(EntA *);
+extern void func_8013ED24(RoomObj *);
 extern void func_800147F0(SVECTOR *, void *);
 
 s32 func_8013EA44(Arg8013EA44 *arg0) {
     SVECTOR scale;
-    EntA *ent;
-    EntB *ent2;
+    RoomObj *ent;
+    SpawnEntry *ent2;
     s32 idx;
     s32 temp;
 
     ent = &D_800EC410.roomObjs[arg0->unk4];
-    idx = ent->unkE;
-    ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
+    idx = ent->model;
+    ent->flags = (ent->flags & 0xFFF0) | 1;
     if (idx >= 0) {
         D_800B4E24[idx].areaMask = 0;
     }
@@ -55,10 +39,10 @@ s32 func_8013EA44(Arg8013EA44 *arg0) {
         goto fail;
     }
     ent2 = &D_800EC410.spawnEntries[temp];
-    if (ent2->unk2 != 1) {
+    if (ent2->state != 1) {
         goto fail;
     }
-    idx = ent->unkE;
+    idx = ent->model;
     if (idx >= 0) {
         D_800B4E24[idx].areaMask = 0xFFFF;
     }
@@ -68,11 +52,11 @@ loop:
         func_8013ED24(ent);
         goto loop;
     }
-    if (ent->unkE >= 0) {
+    if (ent->model >= 0) {
         scale.vx = 0x1000;
         scale.vy = 0x1000;
         scale.vz = 0x1000;
-        func_800147F0(&scale, (MATRIX *)D_800B4E24[ent->unkE].mtx);
+        func_800147F0(&scale, (MATRIX *)D_800B4E24[ent->model].mtx);
     }
     return 0;
 fail:

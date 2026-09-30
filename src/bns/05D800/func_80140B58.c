@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Entry {
     u8 pad0[0x18];

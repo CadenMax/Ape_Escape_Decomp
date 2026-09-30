@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Ent {
     char pad0[2];
@@ -11,20 +12,6 @@ typedef struct Ent {
     s16 unkA;
     s16 unkC;
 } Ent;
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    char pad6[2];
-    s16 unk8;
-    char padA[0x18 - 0xA];
-    u16 unk18;
-    char pad1A[0x22 - 0x1A];
-    s16 unk22;
-    char pad24[0x36 - 0x24];
-    s16 unk36;
-} RoomObj;
 
 typedef struct Blk {
     char pad0[0x34];
@@ -60,7 +47,7 @@ s32 func_80140D18(Ent *e) {
         if (D_800EC2F8 == idx) {
             D_800EC410.unk8158 = 2;
             s->unk36 = 0;
-            s->unk18 = (s->unk18 & 0xFFF0) | 2;
+            s->flags = (s->flags & 0xFFF0) | 2;
             e->unk2 = 1;
             D_801434C8[0] = func_800879B8(0, 0xAC);
             D_801434C8[1] = 1;
@@ -90,9 +77,9 @@ s32 func_80140D18(Ent *e) {
             func_801402D8(s);
             func_801402F8();
             func_8007B3D4(0);
-            D_800EC2A0_player.posX = s->unk0;
-            D_800EC2A0_player.posY = s->unk2 - s->unk8;
-            D_800EC2A0_player.posZ = s->unk4;
+            D_800EC2A0_player.posX = s->x;
+            D_800EC2A0_player.posY = s->y - s->sizeY;
+            D_800EC2A0_player.posZ = s->z;
             D_800EC2A0_player.moveX = 0;
             D_800EC2A0_player.moveY = 0;
             D_800EC2A0_player.moveZ = 0;

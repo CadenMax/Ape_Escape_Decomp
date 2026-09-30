@@ -1,16 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ s8 pad0[0xE];
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ s8 pad10[8];
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ s8 pad1A[0x18];
-    /* 0x32 */ s16 unk32;
-    /* 0x34 */ s8 pad34[4];
-} Actor;
+#include "roomobj.h"
 
 typedef struct Msg {
     /* 0x00 */ s16 unk0;
@@ -30,12 +21,12 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Anim D_801414C8[];
 
-extern void func_80070310(Actor *, Anim *);
-extern void Sound_PlaySEAt_80087AF8(s32, Actor *);
+extern void func_80070310(RoomObj *, Anim *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 s32 func_80140ED4(Msg *arg0) {
     Msg *msg;
-    Actor *actor;
+    RoomObj *actor;
     s16 temp;
     u16 count;
 
@@ -47,11 +38,11 @@ s32 func_80140ED4(Msg *arg0) {
         msg->unk6 = count;
         if (msg->unk8 < (s16)count) {
             msg->unk2 = 1;
-            temp = actor->unkE;
+            temp = actor->model;
             if (temp >= 0) {
                 D_800B4E24[temp].areaMask = 0xFFFF;
             }
-            actor->unk18 = (actor->unk18 & 0xFFF0) | 2;
+            actor->flags = (actor->flags & 0xFFF0) | 2;
         }
         break;
     case 1:

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct SoundObj {
     s16 unk0;
@@ -15,32 +16,23 @@ typedef struct SoundObj {
     s16 unk14;
 } SoundObj;
 
-typedef struct RoomObj {
-    u8 pad[0x38];
-} Slot38;
-
-typedef struct SpawnEntry {
-    u8 pad[0x16];
-    s16 unk16;
-} Slot18;
-
 extern Game D_800EC410;
 
 extern s16 func_800879B8(s32 a, s32 b);
-extern void func_80087C0C(s32 a, s32 b, s32 c, Slot38 *d);
+extern void func_80087C0C(s32 a, s32 b, s32 c, RoomObj *d);
 extern void Sound_StopSE_80088144(s32 a, s32 b);
-extern void func_80143E94(Slot38 *a, SoundObj *b);
+extern void func_80143E94(RoomObj *a, SoundObj *b);
 
 s32 func_80143CC0(SoundObj *arg0, s32 arg1) {
     s32 var_a1;
-    Slot38 *sp;
-    Slot18 *ent;
+    RoomObj *sp;
+    SpawnEntry *ent;
 
     var_a1 = arg1;
     sp = &D_800EC410.roomObjs[arg0->unk4];
     if (arg0->unkA >= 0) {
         ent = &D_800EC410.spawnEntries[arg0->unkA];
-        var_a1 = ent->unk16;
+        var_a1 = ent->count;
     }
 
     switch (arg0->state) {

@@ -1,25 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u8 pad6[8];
-    s16 unkE;
-    u8 pad10[8];
-    u16 unk18;
-    u8 pad1A[0x1E];
-} Obj;
-
-typedef struct SpawnEntry {
-    u8 pad0[4];
-    s16 unk4;
-    u8 pad6[4];
-    s16 unkA;
-    u8 padC[0xC];
-} Node;
+#include "roomobj.h"
 
 typedef struct Arg {
     s16 unk0;
@@ -40,8 +22,8 @@ extern RoomModel *D_800B4E24;
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_801414A0(Arg *arg0) {
-    Obj *obj;
-    Node *node;
+    RoomObj *obj;
+    SpawnEntry *node;
     s32 idx;
 
     if (arg0->unk4 < 0) {
@@ -53,20 +35,20 @@ s32 func_801414A0(Arg *arg0) {
     D_800EC410.unk8100 = 7;
     obj = &D_800EC410.roomObjs[arg0->unk4];
     arg0->unk2 = 1;
-    if (obj->unkE >= 0) {
-        D_800B4E24[obj->unkE].areaMask = 0xFFFF;
+    if (obj->model >= 0) {
+        D_800B4E24[obj->model].areaMask = 0xFFFF;
     }
-    obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
-    arg0->unkE = obj->unk0;
+    obj->flags = (obj->flags & 0xFFF0) | 2;
+    arg0->unkE = obj->x;
     idx = arg0->unkA;
-    arg0->unk10 = obj->unk2;
-    arg0->unk12 = obj->unk4;
+    arg0->unk10 = obj->y;
+    arg0->unk12 = obj->z;
     if (idx >= 0) {
         do {
             node = &D_800EC410.spawnEntries[idx];
-            obj = &D_800EC410.roomObjs[node->unk4];
-            if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].areaMask = 0xFFFF;
+            obj = &D_800EC410.roomObjs[node->roomObj];
+            if (obj->model >= 0) {
+                D_800B4E24[obj->model].areaMask = 0xFFFF;
             }
             idx = node->unkA;
         } while (idx >= 0);

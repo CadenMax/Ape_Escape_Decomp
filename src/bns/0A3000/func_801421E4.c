@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Ctl {
     s16 unk0;
@@ -12,25 +13,6 @@ typedef struct Ctl {
     s16 unkC;
 } Ctl;
 
-typedef struct RoomObj {
-    s16 unk0[4];
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10[4];
-    u16 unk18;
-    s16 unk1A[13];
-    s16 unk34;
-    s16 unk36;
-} Ent;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4[10];
-} Ent2;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
@@ -40,15 +22,15 @@ extern void func_800147F0(SVECTOR *, void *);
 
 s32 func_801421E4(Ctl *arg0) {
     SVECTOR sp10;
-    Ent *e;
-    Ent2 *p;
+    RoomObj *e;
+    SpawnEntry *p;
 
     e = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         if (arg0->unk8 >= 0) {
             p = &D_800EC410.spawnEntries[arg0->unk8];
-            if (p->unk2 == 1) {
+            if (p->state == 1) {
                 arg0->unk2 = 1;
                 arg0->unk6 = 0;
                 Sound_PlaySE_800878D0(0xAA);
@@ -60,18 +42,18 @@ s32 func_801421E4(Ctl *arg0) {
     case 1:
         arg0->unk6++;
         if (arg0->unk6 >= arg0->unkC) {
-            if (e->unkE >= 0) {
-                D_800B4E24[e->unkE].areaMask = 0;
+            if (e->model >= 0) {
+                D_800B4E24[e->model].areaMask = 0;
             }
-            e->unk18 |= 0x8000;
+            e->flags |= 0x8000;
             arg0->unk2 = 2;
         } else {
             sp10.vz = 0x1000;
             sp10.vx = 0x1000;
             sp10.vy = ((arg0->unkC - arg0->unk6) << 12) / arg0->unkC;
-            e->unk8 = (e->unk34 * (arg0->unkC - arg0->unk6)) / arg0->unkC;
-            if (e->unkE >= 0) {
-                func_800147F0(&sp10, (MATRIX *)D_800B4E24[e->unkE].mtx);
+            e->sizeY = (e->unk34 * (arg0->unkC - arg0->unk6)) / arg0->unkC;
+            if (e->model >= 0) {
+                func_800147F0(&sp10, (MATRIX *)D_800B4E24[e->model].mtx);
             }
         }
         break;

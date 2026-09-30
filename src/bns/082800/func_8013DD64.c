@@ -1,10 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    char pad0[0x16];
-    s16 unk16;
-} Unk8013DD64_Elem;
+#include "roomobj.h"
 
 typedef struct Unk8013DD64_Obj {
     char pad0[8];
@@ -23,12 +19,12 @@ s32 func_8013DD64(Unk8013DD64_Obj *obj) {
     s16 idx;
     s32 lim;
     s32 i;
-    Unk8013DD64_Elem *p;
+    SpawnEntry *p;
 
     idx = obj->unkA;
     if ((idx >= 0) && (obj->unkC >= 0) && (obj->unkE >= 0)) {
         p = &D_800EC410.spawnEntries[idx];
-        lim = p->unk16;
+        lim = p->count;
         for (i = 0; i < obj->unk8; i++) {
             if (i < lim - obj->unk10) {
                 func_80015CE8(D_800B4E24 + ((obj->unkC + i) << 5), obj->unkE);

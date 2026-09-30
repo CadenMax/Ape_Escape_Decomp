@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -16,25 +17,6 @@ typedef struct Actor {
     s16 unk14;
 } Actor;
 
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0x0E - 0x06];
-    s16 unkE;
-    u8 pad10[0x28 - 0x10];
-    s16 unk28;
-    u8 pad2A[0x2E - 0x2A];
-    s16 unk2E;
-    u8 pad30[0x38 - 0x30];
-} Ent;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0x18 - 0x04];
-} SubB;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
@@ -43,8 +25,8 @@ extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_8014296C(Actor *p) {
-    Ent *ent;
-    SubB *sb;
+    RoomObj *ent;
+    SpawnEntry *sb;
     s32 state;
     s32 lim;
     s32 idx;
@@ -57,7 +39,7 @@ s32 func_8014296C(Actor *p) {
     switch (p->unk2) {
     case 0:
         sb = &D_800EC410.spawnEntries[p->unk8];
-        state = sb->unk2;
+        state = sb->state;
         if (state == 1) {
             p->unk2 = state;
             p->unk6 = 0;
@@ -72,22 +54,22 @@ s32 func_8014296C(Actor *p) {
             p->unk6 = 0;
             Sound_StopSE_80088144(0x7F, p->unk14);
             Sound_PlaySE_800878D0(0x6B);
-            ent->unk4 = ent->unk28 + p->unkC;
-            ent->unk28 = ent->unk4;
+            ent->z = ent->baseZ + p->unkC;
+            ent->baseZ = ent->z;
             ent = &D_800EC410.roomObjs[p->unk4 + 1];
-            pos = ent->unk28 + p->unkC;
-            idx = ent->unkE;
-            ent->unk4 = pos;
+            pos = ent->baseZ + p->unkC;
+            idx = ent->model;
+            ent->z = pos;
             if (idx >= 0) {
                 D_800B4E24[idx].posZ = pos;
             }
-            ent->unk28 = ent->unk4;
+            ent->baseZ = ent->z;
         } else {
-            ent->unk4 = ent->unk28 + p->unk6 * p->unkC / lim;
+            ent->z = ent->baseZ + p->unk6 * p->unkC / lim;
             ent = &D_800EC410.roomObjs[p->unk4 + 1];
-            pos2 = ent->unk28 + p->unk6 * p->unkC / p->unkA;
-            idx2 = ent->unkE;
-            ent->unk4 = pos2;
+            pos2 = ent->baseZ + p->unk6 * p->unkC / p->unkA;
+            idx2 = ent->model;
+            ent->z = pos2;
             if (idx2 >= 0) {
                 D_800B4E24[idx2].posZ = pos2;
             }

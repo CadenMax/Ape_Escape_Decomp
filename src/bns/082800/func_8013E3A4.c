@@ -1,17 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0x2A];
-    s16 unk2A;
-    u8 pad1[0xC];
-} Struct214;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    u8 pad1[0x14];
-} Struct228;
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -34,8 +23,8 @@ extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80087C7C(s32, s32, s32, s32);
 
 s32 func_8013E3A4(StructA *arg0) {
-    Struct214 *p;
-    Struct228 *q;
+    RoomObj *p;
+    SpawnEntry *q;
     s16 idx;
 
     if (arg0->unk2 != 1) {
@@ -43,7 +32,7 @@ s32 func_8013E3A4(StructA *arg0) {
             if (arg0->unk2 == 0) {
                 idx = arg0->unk8;
                 q = D_800EC410.spawnEntries + idx;
-                if (q->unk2 != 0) {
+                if (q->state != 0) {
                     arg0->unk2 = 1;
                     arg0->unk6 = 0;
                 }

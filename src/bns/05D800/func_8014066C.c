@@ -1,16 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s8 pad0[8];
-    u16 unk8;
-    s8 pad_A[4];
-    s16 unkE;
-    s8 pad_10[0x24];
-    u16 unk34;
-    s8 pad_36[2];
-} Unk800EC410;
+#include "roomobj.h"
 
 typedef struct UnkArg {
     s16 unk0;
@@ -27,10 +18,10 @@ typedef struct UnkArg {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void Sound_PlaySEAt_80087AF8(s32, Unk800EC410 *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 s32 func_8014066C(UnkArg *arg0) {
-    Unk800EC410 *sp;
+    RoomObj *sp;
 
     sp = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
@@ -40,9 +31,9 @@ s32 func_8014066C(UnkArg *arg0) {
             arg0->unk6 = 0;
             arg0->unk2 = 1;
         } else {
-            sp->unk8 = sp->unk34 - (((s16) sp->unk34 * (s16) arg0->unk6) / 0x1000);
-            if (sp->unkE >= 0) {
-                D_800B4E24[sp->unkE].unk18 = arg0->unk6;
+            sp->sizeY = sp->unk34 - (((s16) sp->unk34 * (s16) arg0->unk6) / 0x1000);
+            if (sp->model >= 0) {
+                D_800B4E24[sp->model].unk18 = arg0->unk6;
             }
         }
         break;
@@ -53,9 +44,9 @@ s32 func_8014066C(UnkArg *arg0) {
             arg0->unk2 = 2;
             Sound_PlaySEAt_80087AF8(0xAE, sp);
         }
-        sp->unk8 = 0;
-        if (sp->unkE >= 0) {
-            D_800B4E24[sp->unkE].unk18 = 0x1000;
+        sp->sizeY = 0;
+        if (sp->model >= 0) {
+            D_800B4E24[sp->model].unk18 = 0x1000;
         }
         break;
     case 2:
@@ -64,9 +55,9 @@ s32 func_8014066C(UnkArg *arg0) {
             arg0->unk6 = 0;
             arg0->unk2 = 3;
         } else {
-            sp->unk8 = sp->unk34 - (((s16) sp->unk34 * (s16) arg0->unk6) / 0x1000);
-            if (sp->unkE >= 0) {
-                D_800B4E24[sp->unkE].unk18 = arg0->unk6;
+            sp->sizeY = sp->unk34 - (((s16) sp->unk34 * (s16) arg0->unk6) / 0x1000);
+            if (sp->model >= 0) {
+                D_800B4E24[sp->model].unk18 = arg0->unk6;
             }
         }
         break;
@@ -77,9 +68,9 @@ s32 func_8014066C(UnkArg *arg0) {
             arg0->unk2 = 0;
             Sound_PlaySEAt_80087AF8(0xAF, sp);
         }
-        sp->unk8 = sp->unk34;
-        if (sp->unkE >= 0) {
-            D_800B4E24[sp->unkE].unk18 = 0;
+        sp->sizeY = sp->unk34;
+        if (sp->model >= 0) {
+            D_800B4E24[sp->model].unk18 = 0;
         }
         break;
     }

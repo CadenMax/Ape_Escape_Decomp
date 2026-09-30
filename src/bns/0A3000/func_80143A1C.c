@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ u8 unk04[0x14];
-} UnkB;
+#include "roomobj.h"
 
 typedef struct Actor {
     /* 0x00 */ u8 unk00[8];
@@ -23,12 +18,12 @@ extern s32 func_800864F0(void);
 extern void func_80087534(void);
 
 s32 func_80143A1C(Actor *arg0) {
-    UnkB *p;
+    SpawnEntry *p;
 
     if ((D_800EC410.room != 0x4E) ||
         (arg0->unk08 = -1,
-         p = (UnkB *)((u8 *)D_800EC410.spawnEntries + arg0->unk0E * sizeof(UnkB)),
-         p->unk02 != 0)) {
+         p = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + arg0->unk0E * sizeof(SpawnEntry)),
+         p->state != 0)) {
         arg0->unk08 = func_800879B8(1, 0x91);
     }
     if (Save_ProgressByte_8009648C(0xD) == 5) {

@@ -1,20 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0xE];
-    s16 unkE;
-    u8 pad10[8];
-    u16 unk18;
-    u8 pad1A[0x1E];
-} StructA;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0x14];
-} StructB;
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -28,17 +15,17 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8013E20C(Arg *arg0) {
-    StructA *a;
-    StructB *b;
+    RoomObj *a;
+    SpawnEntry *b;
     s32 idx;
 
     a = D_800EC410.roomObjs + arg0->unk4;
     if (arg0->unk2 == 0) {
         b = D_800EC410.spawnEntries + arg0->unk8;
-        if (b->unk2 != 0) {
+        if (b->state != 0) {
             arg0->unk2 = 1;
-            idx = a->unkE;
-            a->unk18 = a->unk18 & 0x7FFF;
+            idx = a->model;
+            a->flags = a->flags & 0x7FFF;
             if (idx >= 0) {
                 D_800B4E24[idx].areaMask = 0xFFFF;
             }

@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Msg {
     /* 0x00 */ s16 unk0;
@@ -13,29 +14,13 @@ typedef struct Msg {
     /* 0x0E */ s16 unkE;
 } Msg;
 
-typedef struct RoomObj {
-    /* 0x00 */ u8 pad0[0xE];
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ u8 pad10[0x8];
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ u8 pad1A[0x18];
-    /* 0x32 */ s16 unk32;
-    /* 0x34 */ u8 pad34[0x4];
-} Obj;
-
-typedef struct SpawnEntry {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ u8 pad4[0x14];
-} Slot;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern void Sound_PlaySEAt_80087AF8(s32);
 
 s32 func_80141B4C(Msg *arg0) {
-    Obj *obj;
-    Slot *slot;
+    RoomObj *obj;
+    SpawnEntry *slot;
     int mode;
     int idx;
     int st;
@@ -47,14 +32,14 @@ s32 func_80141B4C(Msg *arg0) {
     case 0:
         idx = arg0->unkA;
         if (idx >= 0) {
-            slot = (Slot *)((u8 *)D_800EC410.spawnEntries + idx * 24);
-            st = slot->unk2;
+            slot = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + idx * 24);
+            st = slot->state;
             if (st == 1) {
-                e = obj->unkE;
+                e = obj->model;
                 if (e >= 0) {
                     D_800B4E24[e].areaMask = 0xFFFF;
                 }
-                obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
+                obj->flags = (obj->flags & 0xFFF0) | 2;
                 arg0->unk2 = st;
             }
         }

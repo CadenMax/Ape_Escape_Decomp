@@ -1,13 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 unk00[0x32];
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-} Entry;
+#include "roomobj.h"
 
 typedef struct Arg {
     s32 unk00;
@@ -18,10 +12,10 @@ typedef struct Arg {
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
 
-extern void Sound_PlaySEAt_80087AF8(s32 arg0, Entry *arg1);
+extern void Sound_PlaySEAt_80087AF8(s32 arg0, RoomObj *arg1);
 
 s32 func_8013E76C(Arg *arg0) {
-    Entry *e;
+    RoomObj *e;
     s16 v;
 
     if (D_800EC2A0_player.posX >= 0) {

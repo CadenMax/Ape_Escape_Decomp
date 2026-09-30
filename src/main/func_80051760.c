@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 #include "player.h"
 #include "zako.h"
 
@@ -13,19 +14,6 @@ typedef struct Struct7860 {
     /* 0x0C */ u16 unkC;
     /* 0x0E */ u16 unkE;
 } Struct7860;
-
-typedef struct RoomObj {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u16 unk2;
-    /* 0x04 */ u16 unk4;
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u16 unk8;
-    /* 0x0A */ u8 pad0A[0x20];
-    /* 0x2A */ s16 unk2A;
-    /* 0x2C */ s16 unk2C;
-    /* 0x2E */ s16 unk2E;
-    /* 0x30 */ u8 pad30[8];
-} RoomObj;
 
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
@@ -47,8 +35,8 @@ void func_80051760(Zako *arg0) {
     D_800EC410.roomObjs[arg0->unk70].unk2A = func_8002FC40(angle);
     D_800EC410.roomObjs[arg0->unk70].unk2C = 0;
     D_800EC410.roomObjs[arg0->unk70].unk2E = func_8002FB70(angle);
-    D_800EC410.roomObjs[arg0->unk70].unk0 = D_800E7860.unk8;
-    D_800EC410.roomObjs[arg0->unk70].unk2 =
-        D_800E7860.unkA + D_800EC410.roomObjs[arg0->unk70].unk8;
-    D_800EC410.roomObjs[arg0->unk70].unk4 = D_800E7860.unkC;
+    D_800EC410.roomObjs[arg0->unk70].x = D_800E7860.unk8;
+    D_800EC410.roomObjs[arg0->unk70].y =
+        D_800E7860.unkA + D_800EC410.roomObjs[arg0->unk70].sizeY;
+    D_800EC410.roomObjs[arg0->unk70].z = D_800E7860.unkC;
 }

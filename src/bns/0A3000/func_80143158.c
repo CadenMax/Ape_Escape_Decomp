@@ -1,22 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    u8 padC[0x38 - 0xC];
-} Unk56;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0x18 - 4];
-} Unk24;
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -61,16 +46,16 @@ s32 func_80143158(Ctrl *p) {
     SVECTOR a;
     SVECTOR b;
     Spawn s;
-    Unk56 *sp;
+    RoomObj *sp;
     Eff *e;
-    Unk24 *u;
+    SpawnEntry *u;
     s32 i;
 
     sp = &D_800EC410.roomObjs[p->unk4];
     switch (p->unk2) {
     case 0:
         u = &D_800EC410.spawnEntries[p->unk8];
-        if (u->unk2 == 1) {
+        if (u->state == 1) {
             p->unk2 = 1;
             p->unk6 = 0;
             EventCam_Start_8004D3BC(0);
@@ -78,17 +63,17 @@ s32 func_80143158(Ctrl *p) {
             Sound_StopSE_80088144(0x66, p->unk16);
         }
         a.vz = b.vz = sp->z;
-        a.vy = b.vy = sp->y - sp->unk8 + 0x80;
-        a.vx = sp->x + (sp->unk6 - 0xC0);
-        b.vx = sp->x - (sp->unk6 - 0xC0);
+        a.vy = b.vy = sp->y - sp->sizeY + 0x80;
+        a.vx = sp->x + (sp->sizeX - 0xC0);
+        b.vx = sp->x - (sp->sizeX - 0xC0);
         func_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
         func_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
         s.rot.vx = sp->x;
-        s.rot.vy = sp->y - sp->unk8 + 0x80;
+        s.rot.vy = sp->y - sp->sizeY + 0x80;
         s.rot.vz = sp->z;
         func_80087C0C(0x66, p->unk16, 0x1800, &s);
-        if (((D_800EC2C4 - sp->x) < 0 ? -(D_800EC2C4 - sp->x) : (D_800EC2C4 - sp->x)) <= sp->unk6 &&
-            ((D_800EC2CC - sp->z) < 0 ? -(D_800EC2CC - sp->z) : (D_800EC2CC - sp->z)) <= sp->unkA) {
+        if (((D_800EC2C4 - sp->x) < 0 ? -(D_800EC2C4 - sp->x) : (D_800EC2C4 - sp->x)) <= sp->sizeX &&
+            ((D_800EC2CC - sp->z) < 0 ? -(D_800EC2CC - sp->z) : (D_800EC2CC - sp->z)) <= sp->sizeZ) {
             s.rot.vy = 0;
             s.rot.vx = 0;
             s.rot.vz = -0x1000;

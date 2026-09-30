@@ -2,14 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0x18];
-    u16 unk18;
-    u8 pad1A[0x2C - 0x1A];
-    s16 unk2C;
-    u8 pad2E[0x38 - 0x2E];
-} Obj;
+#include "roomobj.h"
 
 typedef struct XZ {
     s16 x;
@@ -53,7 +46,7 @@ extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_8006AAC0(SVECTOR *, s32, s32);
 extern void func_8004BD2C(void);
-extern void func_80087C0C(s32, s32, s32, Obj *);
+extern void func_80087C0C(s32, s32, s32, RoomObj *);
 extern void func_8002FCE0(SVECTOR *, s32);
 extern u32 func_800934D8(XZ *, XZ *, s16, VECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -65,7 +58,7 @@ s32 func_80140484(Ctrl *c) {
     VECTOR w;
     XZ a;
     XZ b;
-    Obj *obj;
+    RoomObj *obj;
     RoomModel *node;
     Spawn *sp;
     s32 dx, dz;
@@ -83,7 +76,7 @@ s32 func_80140484(Ctrl *c) {
         Sound_StopSE_80088144(0xB2, c->unk16);
         Sound_PlaySE_800878D0(0xB3);
         Sound_PlaySE_800878D0(0xB4);
-        obj->unk18 |= 0x8000;
+        obj->flags |= 0x8000;
         c->state = 1;
         D_800B4E24[c->unkC].areaMask = 0;
         dx = c->unk10 / 2 * func_8002FB70(c->unk6) / 4096;

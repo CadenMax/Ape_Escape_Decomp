@@ -1,26 +1,10 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     u16 x, y, z;
 } Vec16_3_8F61C;
-
-typedef struct RoomObj {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    s16 unkE;
-    s16 unk10;
-    u8 pad12[0x1C - 0x12];
-    s16 unk1C;
-    u8 pad1E[0x24 - 0x1E];
-    Vec16_3_8F61C unk24;
-    u8 pad2A[0x38 - 0x2A];
-} Struct38;
 
 typedef struct {
     s16 unk0;
@@ -37,22 +21,17 @@ typedef struct {
     s16 unk16;
 } StructArg;
 
-typedef struct SpawnEntry {
-    u8 pad0[0x16];
-    u16 unk16;
-} Struct18;
-
 extern Game D_800EC410;
 
 extern s32 func_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 extern void func_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
-extern s16 func_80092404(StructArg *, Struct38 *);
+extern s16 func_80092404(StructArg *, RoomObj *);
 extern void func_80091CE4(s16, s16, s16);
 
 s32 func_8009218C(StructArg *arg0) {
-    Struct38 *p;
-    Struct18 *e;
+    RoomObj *p;
+    SpawnEntry *e;
     s32 var_a2;
     u16 temp;
     u32 idx;
@@ -65,12 +44,12 @@ s32 func_8009218C(StructArg *arg0) {
     p = &D_800EC410.roomObjs[arg0->unk4];
     if (idx != 0xFF) {
         e = &D_800EC410.spawnEntries[idx];
-        var_a2 = (s16)e->unk16 / 2;
+        var_a2 = (s16)e->count / 2;
     }
     idx = temp >> 8;
     if (idx != 0xFF) {
         e = &D_800EC410.spawnEntries[idx];
-        var_a2 += (s16)e->unk16 / 2;
+        var_a2 += (s16)e->count / 2;
     }
 
     switch (arg0->unk2) {
@@ -117,14 +96,14 @@ s32 func_8009218C(StructArg *arg0) {
         if (p->unk1C < 0) {
             p->unk1C = func_800879B8(1, 0x7F);
         } else {
-            func_80087C0C(0x7F, p->unk1C, 0x2000, &p->unk24);
+            func_80087C0C(0x7F, p->unk1C, 0x2000, (Vec16_3_8F61C *)&p->baseX);
         }
     } else if (p->unk1C >= 0) {
         Sound_StopSE_80088144(0x7F, p->unk1C);
         p->unk1C = -1;
     }
 
-    p->unk10 = func_80092404(arg0, p);
+    p->shape = func_80092404(arg0, p);
     func_80091CE4(arg0->unk8, arg0->unkC, arg0->unk16);
     return 0;
 }

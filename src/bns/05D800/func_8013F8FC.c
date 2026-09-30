@@ -1,15 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 unk6;
-    s16 unk8;
-    u8 padA[0x38 - 0xA];
-} Obj;
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -24,22 +16,22 @@ typedef struct Ctrl {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void func_8013FC68(s32, s16 *, s32, s32);
 extern void func_800147F0(SVECTOR *, s32);
 
 s32 func_8013F8FC(Ctrl *c) {
     SVECTOR v;
-    Obj *obj;
+    RoomObj *obj;
     s32 k;
 
     obj = &D_800EC410.roomObjs[c->unk4];
     D_800B4E24[c->arr[1]].posX = obj->x;
-    D_800B4E24[c->arr[1]].posY = obj->y - obj->unk8;
-    D_800B4E24[c->arr[1]].posZ = obj->z + obj->unk6;
+    D_800B4E24[c->arr[1]].posY = obj->y - obj->sizeY;
+    D_800B4E24[c->arr[1]].posZ = obj->z + obj->sizeX;
     D_800B4E24[c->arr[2]].posX = obj->x;
-    D_800B4E24[c->arr[2]].posY = obj->y - obj->unk8;
-    D_800B4E24[c->arr[2]].posZ = obj->z - obj->unk6;
+    D_800B4E24[c->arr[2]].posY = obj->y - obj->sizeY;
+    D_800B4E24[c->arr[2]].posZ = obj->z - obj->sizeX;
     switch (c->state) {
     case 0:
         c->unk6 = 0x2AA;

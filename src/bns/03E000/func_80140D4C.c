@@ -2,19 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0xE - 0x6];
-    s16 unkE;
-    u8 pad10[0x18 - 0x10];
-    u16 unk18;
-    u8 pad1A[0x26 - 0x1A];
-    s16 unk26;
-    u8 pad28[0x38 - 0x28];
-} Obj;
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -34,25 +22,25 @@ extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern Player D_800EC2A0_player;
 extern RoomModel *D_800B4E24;
-extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 func_800303E0(s32);
 
-extern s32 func_80141034(Obj *);
-extern void Effect_Spawn_80069918(s32, Obj *);
-extern void func_8006EF68(Obj *);
-extern void func_800702E4(Obj *, void *, s32, s32, s32);
+extern s32 func_80141034(RoomObj *);
+extern void Effect_Spawn_80069918(s32, RoomObj *);
+extern void func_8006EF68(RoomObj *);
+extern void func_800702E4(RoomObj *, void *, s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern u8 D_800B1E04[];
 
-static inline void set_y(Obj *o, s16 y) {
-    o->unk2 = y;
-    if (o->unkE >= 0) {
-        D_800B4E24[o->unkE].posY = y;
+static inline void set_y(RoomObj *o, s16 y) {
+    o->y = y;
+    if (o->model >= 0) {
+        D_800B4E24[o->model].posY = y;
     }
 }
 
 s32 func_80140D4C(Ctrl *ctrl) {
-    Obj *o = &D_800EC410.roomObjs[ctrl->unk4];
+    RoomObj *o = &D_800EC410.roomObjs[ctrl->unk4];
     s32 dx, dy, dz;
     s32 d;
     s16 v;
@@ -86,35 +74,35 @@ s32 func_80140D4C(Ctrl *ctrl) {
             ctrl->state = 3;
             ctrl->unk6 = 0;
             if (ctrl->unk10 == 0) {
-                o->unk18 |= 0x8000;
-                v = o->unk26;
-                o->unk2 = v;
-                if (o->unkE >= 0) {
-                    D_800B4E24[o->unkE].posY = v;
-                    D_800B4E24[o->unkE].areaMask = 0;
+                o->flags |= 0x8000;
+                v = o->baseY;
+                o->y = v;
+                if (o->model >= 0) {
+                    D_800B4E24[o->model].posY = v;
+                    D_800B4E24[o->model].areaMask = 0;
                 }
             } else {
-                set_y(o, o->unk26 + ctrl->unkC);
+                set_y(o, o->baseY + ctrl->unkC);
             }
         } else {
-            set_y(o, o->unk26 + ctrl->unk14);
+            set_y(o, o->baseY + ctrl->unk14);
         }
         break;
     case 3:
-        dx = D_800EC2A0_player.posX - o->unk0;
-        dy = D_800EC2A0_player.posY - o->unk2;
-        dz = D_800EC2A0_player.posZ - o->unk4;
+        dx = D_800EC2A0_player.posX - o->x;
+        dy = D_800EC2A0_player.posY - o->y;
+        dz = D_800EC2A0_player.posZ - o->z;
         d = func_800303E0(dx * dx + dy * dy + dz * dz);
         if (ctrl->unkE < d) {
             ctrl->state = 0;
             ctrl->unk6 = 0;
             if (ctrl->unk10 == 0) {
-                o->unk18 &= 0x7FFF;
-                if (o->unkE >= 0) {
-                    D_800B4E24[o->unkE].areaMask = 0xFFFF;
+                o->flags &= 0x7FFF;
+                if (o->model >= 0) {
+                    D_800B4E24[o->model].areaMask = 0xFFFF;
                 }
             } else {
-                set_y(o, o->unk26);
+                set_y(o, o->baseY);
             }
         }
         break;

@@ -2,35 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-} EntA;
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10[4];
-    u16 unk18;
-    s16 unk1A[15];
-} EntB;
+#include "roomobj.h"
 
 typedef struct Arg0 {
     s16 unk0;
@@ -53,8 +25,8 @@ extern void func_8004BD2C(void);
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_8013F584(Arg0 *arg0) {
-    EntA *node;
-    EntB *obj;
+    SpawnEntry *node;
+    RoomObj *obj;
     s16 idx;
     s16 y;
     s32 dx;
@@ -69,9 +41,9 @@ s32 func_8013F584(Arg0 *arg0) {
             break;
         }
         node = &D_800EC410.spawnEntries[idx];
-        obj = &D_800EC410.roomObjs[node->unk4];
-        dx = obj->unk0 - D_800EC2A0_player.posX;
-        y = obj->unk4;
+        obj = &D_800EC410.roomObjs[node->roomObj];
+        dx = obj->x - D_800EC2A0_player.posX;
+        y = obj->z;
         dy = y - D_800EC2A0_player.posZ;
         dist = (dx * dx) + (dy * dy);
         if (arg0->unk6 == 0) {
@@ -83,9 +55,9 @@ s32 func_8013F584(Arg0 *arg0) {
             r = arg0->unk10;
             if ((r * r) < dist) {
                 if (y < D_800EC2A0_player.posZ) {
-                    node->unk2 = 2;
-                    if (obj->unkE >= 0) {
-                        D_800B4E24[obj->unkE].areaMask = 0xFFFF;
+                    node->state = 2;
+                    if (obj->model >= 0) {
+                        D_800B4E24[obj->model].areaMask = 0xFFFF;
                     }
                     arg0->unk2 = 1;
                 }
@@ -115,27 +87,27 @@ s32 func_8013F584(Arg0 *arg0) {
         idx = arg0->unkC;
         if (idx >= 0) {
             node = &D_800EC410.spawnEntries[idx];
-            node->unk2 = 1;
-            obj = &D_800EC410.roomObjs[node->unk4];
-            if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].areaMask = 0xFFFF;
+            node->state = 1;
+            obj = &D_800EC410.roomObjs[node->roomObj];
+            if (obj->model >= 0) {
+                D_800B4E24[obj->model].areaMask = 0xFFFF;
             }
-            obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
+            obj->flags = (obj->flags & 0xFFF0) | 2;
         }
         idx = arg0->unkE;
         if (idx >= 0) {
             node = &D_800EC410.spawnEntries[idx];
-            node->unk2 = 1;
-            obj = &D_800EC410.roomObjs[node->unk4];
-            if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].areaMask = 0xFFFF;
+            node->state = 1;
+            obj = &D_800EC410.roomObjs[node->roomObj];
+            if (obj->model >= 0) {
+                D_800B4E24[obj->model].areaMask = 0xFFFF;
             }
-            obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
+            obj->flags = (obj->flags & 0xFFF0) | 2;
         }
         idx = arg0->unkA;
         if (idx >= 0) {
             node = &D_800EC410.spawnEntries[idx];
-            node->unk2 = 5;
+            node->state = 5;
         }
         func_8004BD2C();
         arg0->unk2 = 3;

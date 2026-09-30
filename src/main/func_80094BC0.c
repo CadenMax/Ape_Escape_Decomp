@@ -1,20 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-} Struct80094BC0;
+#include "roomobj.h"
 
 extern Game D_800EC410;
 extern s16 D_800EC2F8[];
@@ -22,15 +8,15 @@ extern s16 D_800EC2F8[];
 s32 func_80094BC0(s32 arg0);
 
 s32 func_80094BC0(s32 arg0) {
-    Struct80094BC0 *temp;
+    SpawnEntry *temp;
 
     if (arg0 < 0) {
         return 0;
     }
     temp = &D_800EC410.spawnEntries[arg0];
-    temp->unk2 = 0;
-    temp->unk6 = (D_800EC2F8[0] == temp->unk4);
-    if (temp->unk0 != 0xB) {
+    temp->state = 0;
+    temp->unk6 = (D_800EC2F8[0] == temp->roomObj);
+    if (temp->type != 0xB) {
         return 0;
     }
     if (temp->unkA < 0) {

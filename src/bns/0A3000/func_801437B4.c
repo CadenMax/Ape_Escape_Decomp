@@ -1,18 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0x18];
-    u16 unk18;
-    u8 pad1A[0x1E];
-} S38;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0x14];
-} S18;
+#include "roomobj.h"
 
 typedef struct Arg0 {
     s16 unk0;
@@ -29,13 +18,13 @@ extern Game D_800EC410;
 extern s16 D_800AFB04;
 extern RoomModel *D_800B4E24;
 
-extern void func_80015CE8(RoomModel *, s16, S38 *);
+extern void func_80015CE8(RoomModel *, s16, RoomObj *);
 
-s32 func_801437B4(Arg0 *arg0, s32 arg1, S38 *arg2) {
+s32 func_801437B4(Arg0 *arg0, s32 arg1, RoomObj *arg2) {
     s32 temp_a0;
     s32 temp_v1;
-    S38 *var_a2;
-    S18 *sp;
+    RoomObj *var_a2;
+    SpawnEntry *sp;
 
     var_a2 = arg2;
     temp_a0 = arg0->unk4;
@@ -43,13 +32,13 @@ s32 func_801437B4(Arg0 *arg0, s32 arg1, S38 *arg2) {
         var_a2 = D_800EC410.roomObjs + temp_a0;
     }
     sp = D_800EC410.spawnEntries + arg0->unk8;
-    if ((sp->unk2 == 1) || (D_800AFB04 == 1)) {
+    if ((sp->state == 1) || (D_800AFB04 == 1)) {
         temp_v1 = arg0->unkA;
         arg0->unk2 = 1;
         if (temp_v1 == 0) {
             D_800B4E24[arg0->unkC].areaMask = 0;
             if (arg0->unk4 >= 0) {
-                var_a2->unk18 |= 0x8000;
+                var_a2->flags |= 0x8000;
             }
         } else if (temp_v1 == 2) {
             func_80015CE8(&D_800B4E24[arg0->unkC], arg0->unkE, var_a2);

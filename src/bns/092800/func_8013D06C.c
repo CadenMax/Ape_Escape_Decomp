@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -11,12 +12,6 @@ typedef struct Anim {
     s16 unkA;
     s16 unkC;
 } Anim;
-
-typedef struct RoomObj {
-    s8 pad0[0x18];
-    u16 unk18;
-    s8 pad1A[0x38 - 0x1A];
-} RoomObj;
 
 extern Game D_800EC410;
 extern s32 D_800EC2C4;
@@ -38,7 +33,7 @@ s32 func_8013D06C(Anim *arg0) {
             arg0->unk2 = 1;
             arg0->unk6 = 0;
             ent = &D_800EC410.roomObjs[arg0->unk4];
-            ent->unk18 &= 0x7FFF;
+            ent->flags &= 0x7FFF;
             if (arg0->unkC >= 0) {
                 D_800B4E24[arg0->unkC].areaMask = 0xFFFF;
             }
@@ -57,7 +52,7 @@ s32 func_8013D06C(Anim *arg0) {
         if (D_800EC2C4 >= -0x1BF) {
             arg0->unk2 = 3;
             ent = &D_800EC410.roomObjs[arg0->unk4];
-            ent->unk18 &= 0x7FFF;
+            ent->flags &= 0x7FFF;
             if (arg0->unkC >= 0) {
                 D_800B4E24[arg0->unkC].areaMask = 0xFFFF;
             }
@@ -68,7 +63,7 @@ s32 func_8013D06C(Anim *arg0) {
         if (D_800E6A7E == 1) {
             arg0->unk2 = 4;
             ent = &D_800EC410.roomObjs[arg0->unk4];
-            ent->unk18 |= 0x8000;
+            ent->flags |= 0x8000;
             if (arg0->unkC >= 0) {
                 D_800B4E24[arg0->unkC].areaMask = 0;
             }

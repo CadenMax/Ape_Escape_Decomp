@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Actor {
     char pad0[0x2];
@@ -10,43 +11,29 @@ typedef struct Actor {
     s16 unkC;
 } Actor;
 
-typedef struct RoomObj {
-    char pad0[0xE];
-    s16 unkE;
-    char pad10[0x8];
-    u16 unk18;
-    char pad1A[0x1E];
-} Entity;
-
-typedef struct SpawnEntry {
-    char pad0[0x2];
-    s16 unk2;
-    char pad4[0x14];
-} Thing;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32, Actor *);
-extern void func_8006AAC0(Entity *, s16, s32);
+extern void func_8006AAC0(RoomObj *, s16, s32);
 extern void Camera_Shake_80048A20(s32);
 
 s32 func_8013FDC8(Actor *arg0) {
-    Entity *e;
-    Thing *t;
+    RoomObj *e;
+    SpawnEntry *t;
     s16 idx;
 
     if (arg0->unk2 == 0) {
         t = D_800EC410.spawnEntries + arg0->unkC;
-        if (t->unk2 == 1) {
+        if (t->state == 1) {
             e = &D_800EC410.roomObjs[arg0->unk4];
-            e->unk18 |= 0x8000;
+            e->flags |= 0x8000;
             arg0->unk2 = 2;
             Pad_Vibrate_8001418C(0, 1, 3, arg0);
-            idx = e->unkE;
+            idx = e->model;
             if (idx >= 0) {
                 D_800B4E24[idx].areaMask = 0;
-                func_8006AAC0(e, e->unkE, 1);
+                func_8006AAC0(e, e->model, 1);
                 Camera_Shake_80048A20(0);
             }
         }

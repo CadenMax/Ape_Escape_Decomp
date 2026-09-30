@@ -1,25 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u16 unk00;
-    u16 unk02;
-    u16 unk04;
-    s16 unk06;
-    u16 unk08;
-    u8  pad0A[0x1A];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u8  pad2A[0xE];
-} EntA;
-
-typedef struct SpawnEntry {
-    u8  pad00[6];
-    s16 unk06;
-    u8  pad08[0x10];
-} EntB;
+#include "roomobj.h"
 
 typedef struct Entity {
     s16 unk00;
@@ -41,20 +23,20 @@ extern void func_8002FCE0(SVECTOR *arg0, s32 arg1);
 
 s32 func_801408E0(Entity *arg0) {
     SVECTOR sp10;
-    EntA *e;
-    EntB *b;
+    RoomObj *e;
+    SpawnEntry *b;
 
     e = &D_800EC410.roomObjs[arg0->unk04];
-    e->unk24 = e->unk00;
-    e->unk26 = e->unk02;
-    e->unk28 = e->unk04;
+    e->baseX = e->x;
+    e->baseY = e->y;
+    e->baseZ = e->z;
     b = D_800EC410.spawnEntries + arg0->unk12;
-    if (b->unk06 != 0) {
+    if (b->unk6 != 0) {
         arg0->unk06 = 0x400;
         arg0->unk02 = 1;
-        e->unk00 = e->unk24 - e->unk06 + 0x40;
-        e->unk08 = e->unk08 + e->unk06 * 2;
-        e->unk06 = 0x40;
+        e->x = e->baseX - e->sizeX + 0x40;
+        e->sizeY = e->sizeY + e->sizeX * 2;
+        e->sizeX = 0x40;
         sp10.vx = sp10.vy = 0;
         sp10.vz = -arg0->unk06;
         if (arg0->unk0C >= 0) {

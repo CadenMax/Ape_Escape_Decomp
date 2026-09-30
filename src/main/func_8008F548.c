@@ -1,20 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    short x, y, z;
-    unsigned char pad6[2];
-    unsigned short value;
-    unsigned char padA[0x1A];
-    short savedX, savedY, savedZ;
-    unsigned char pad2A[0xE];
-} Object;
-
-typedef struct SpawnEntry {
-    unsigned char pad0[6];
-    unsigned short value;
-    unsigned char pad8[0x10];
-} Entry;
+#include "roomobj.h"
 
 typedef struct {
     short field0;
@@ -33,27 +19,27 @@ extern Game D_800EC410;
 
 int func_8008F548(Task *task)
 {
-    Object *object = &D_800EC410.roomObjs[task->object];
+    RoomObj *object = &D_800EC410.roomObjs[task->object];
     short x = object->x;
     short y = object->y;
     short z = object->z;
-    object->savedX = x;
-    object->savedY = y;
-    object->savedZ = z;
+    object->baseX = x;
+    object->baseY = y;
+    object->baseZ = z;
     if (task->entry1 >= 0) {
-        Entry *entry = &D_800EC410.spawnEntries[task->entry1];
-        entry->value = object->value;
+        SpawnEntry *entry = &D_800EC410.spawnEntries[task->entry1];
+        entry->unk6 = object->sizeY;
     }
     if (task->entry2 >= 0) {
-        Entry *entry = &D_800EC410.spawnEntries[task->entry2];
-        entry->value = object->value;
+        SpawnEntry *entry = &D_800EC410.spawnEntries[task->entry2];
+        entry->unk6 = object->sizeY;
     }
     if (task->mode == 0) {
         task->state = 3;
         task->counter = 0;
     } else {
         task->state = 0;
-        task->counter = object->value;
+        task->counter = object->sizeY;
     }
     task->field12 = -1;
     return 0;

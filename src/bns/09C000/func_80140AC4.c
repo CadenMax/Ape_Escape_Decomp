@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -12,22 +13,6 @@ typedef struct {
     s16 unkC;
     s16 unkE;
 } Arg0;
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10[4];
-    u16 unk18;
-    s16 unk1A[4];
-    s16 unk22;
-    s16 unk24[10];
-} RoomObj;
 
 typedef struct {
     s16 unk0;
@@ -66,7 +51,7 @@ s32 func_80140AC4(Arg0 *arg0) {
         D_801434C0.unk2 = 0;
         D_801434C4.unk0 = -1;
         D_801434C4.unk2 = 0;
-        obj->unk18 = (obj->unk18 & 0xFFF0) | 1;
+        obj->flags = (obj->flags & 0xFFF0) | 1;
         arg0->unk2 = 0;
         i = 0;
         arg0->unkC = obj->unk22;
@@ -77,16 +62,16 @@ s32 func_80140AC4(Arg0 *arg0) {
                 i++;
             } while (i < arg0->unkA);
         }
-        D_800B4E24[obj->unkE].posX = node->unk0;
-        D_800B4E24[obj->unkE].posY = node->unk2;
-        D_800B4E24[obj->unkE].posZ = node->unk4;
-        obj->unk0 = node->unk0;
-        obj->unk2 = node->unk2;
-        obj->unk4 = node->unk4;
+        D_800B4E24[obj->model].posX = node->unk0;
+        D_800B4E24[obj->model].posY = node->unk2;
+        D_800B4E24[obj->model].posZ = node->unk4;
+        obj->x = node->unk0;
+        obj->y = node->unk2;
+        obj->z = node->unk4;
         sp10.vx = -(node->unk6 << 12) / 36000;
         sp10.vy = -(node->unk8 << 12) / 36000;
         sp10.vz = -(node->unkA << 12) / 36000;
-        func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[obj->unkE].mtx);
+        func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[obj->model].mtx);
     } else {
         arg0->unk2 = 2;
         obj->unk22 = arg0->unkC;

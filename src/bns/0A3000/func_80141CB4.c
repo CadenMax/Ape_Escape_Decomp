@@ -2,6 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -17,16 +18,6 @@ typedef struct Anim {
     s16 unk14;
     s16 unk16;
 } Anim;
-
-typedef struct RoomObj {
-    s8 pad0[8];
-    s16 unk8;
-    s8 padA[4];
-    s16 unkE;
-    s8 pad10[0x16];
-    s16 unk26;
-    s8 pad28[0x10];
-} Obj;
 
 typedef struct Scale {
     s16 x;
@@ -47,7 +38,7 @@ extern void func_800147F0(Scale *, void *);
 s32 func_80141CB4(Anim *arg0) {
     Scale sc;
     Game *bank;
-    Obj *obj;
+    RoomObj *obj;
     s16 id;
 
     bank = &D_800EC410;
@@ -59,8 +50,8 @@ s32 func_80141CB4(Anim *arg0) {
         if (D_800EC2F8 == id && arg0->unk6 == 0) {
             arg0->state = 1;
             arg0->unk6 = 0;
-            if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].areaMask = 0xFFFF;
+            if (obj->model >= 0) {
+                D_800B4E24[obj->model].areaMask = 0xFFFF;
             }
             arg0->unkE = func_800879B8(0, 0xB1);
         } else if (D_800EC2F8 < 0 && arg0->unk6 != 0) {
@@ -88,25 +79,25 @@ s32 func_80141CB4(Anim *arg0) {
         if (arg0->unk12 < 0) {
             arg0->state = 0;
             arg0->unk12 = 0;
-            if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].areaMask = 0;
+            if (obj->model >= 0) {
+                D_800B4E24[obj->model].areaMask = 0;
             }
             arg0->unk6 = (D_800EC2F8 == arg0->id);
         }
         break;
     }
 
-    obj->unk8 = obj->unk26 + (arg0->unkA * arg0->unk12) / arg0->unk8;
+    obj->sizeY = obj->baseY + (arg0->unkA * arg0->unk12) / arg0->unk8;
     if (D_800EC2A0_player.unk58 == arg0->id) {
-        D_800EC2A0_player.posY += arg0->unk14 - obj->unk8;
-        func_800476B0(0, (s16)(arg0->unk14 - obj->unk8), 0);
+        D_800EC2A0_player.posY += arg0->unk14 - obj->sizeY;
+        func_800476B0(0, (s16)(arg0->unk14 - obj->sizeY), 0);
     }
-    arg0->unk14 = obj->unk8;
+    arg0->unk14 = obj->sizeY;
 
     sc.x = sc.z = 0x1000;
     sc.y = (arg0->unk12 << 12) / arg0->unk8;
-    if (obj->unkE >= 0) {
-        func_800147F0(&sc, (MATRIX *)D_800B4E24[obj->unkE].mtx);
+    if (obj->model >= 0) {
+        func_800147F0(&sc, (MATRIX *)D_800B4E24[obj->model].mtx);
     }
     return 0;
 }

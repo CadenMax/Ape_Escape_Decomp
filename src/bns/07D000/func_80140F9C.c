@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Arg0 {
     s16 unk0;
@@ -12,37 +13,29 @@ typedef struct Arg0 {
     s16 unkC;
 } Arg0;
 
-typedef struct RoomObj {
-    s8 pad0[0xE];
-    s16 unkE;
-    s8 pad10[0x8];
-    u16 unk18;
-    s8 pad1A[0x1E];
-} EntA;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void func_80141090(Arg0 *);
-extern void func_80141134(EntA *);
+extern void func_80141134(RoomObj *);
 
 s32 func_80140F9C(Arg0 *arg0) {
-    EntA *ent;
+    RoomObj *ent;
     s32 i;
     s16 temp;
 
     ent = &D_800EC410.roomObjs[arg0->unk4];
-    ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
+    ent->flags = (ent->flags & 0xFFF0) | 1;
     temp = arg0->unkC;
     arg0->unk2 = 0;
     arg0->unk6 = 0;
-    ent->unkE = temp;
+    ent->model = temp;
     if (temp >= 0) {
         D_800B4E24[temp].areaMask = 0;
     }
     for (i = 0; i < arg0->unkA; i++) {
         func_80141090(arg0);
-        if ((ent->unk18 & 0xF) != 1) {
+        if ((ent->flags & 0xF) != 1) {
             func_80141134(ent);
         }
     }

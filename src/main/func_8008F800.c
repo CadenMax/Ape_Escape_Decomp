@@ -1,22 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ u8 pad10[0x14];
-    /* 0x24 */ s16 unk24;
-    /* 0x26 */ s16 unk26;
-    /* 0x28 */ s16 unk28;
-    /* 0x2A */ u8 pad2A[0xE];
-} Thing;
+#include "roomobj.h"
 
 typedef struct Arg {
     /* 0x00 */ s16 unk0;
@@ -34,43 +19,43 @@ typedef struct Arg {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern s32 func_8008FBB0(Thing *, s16, s16);
+extern s32 func_8008FBB0(RoomObj *, s16, s16);
 
 s32 func_8008F800(Arg *arg0) {
-    Thing *e;
+    RoomObj *e;
 
     e = &D_800EC410.roomObjs[arg0->unk4];
-    e->unk24 = e->unk0;
-    e->unk26 = e->unk2;
-    e->unk28 = e->unk4;
+    e->baseX = e->x;
+    e->baseY = e->y;
+    e->baseZ = e->z;
     switch (arg0->unk8) {
     case 0:
     case 5:
-        e->unk24 -= e->unk6;
-        arg0->unkE = e->unk6 * 2;
-        arg0->unk10 = e->unkA + 0x400;
-        arg0->unk12 = e->unk6 * 2;
+        e->baseX -= e->sizeX;
+        arg0->unkE = e->sizeX * 2;
+        arg0->unk10 = e->sizeZ + 0x400;
+        arg0->unk12 = e->sizeX * 2;
         break;
     case 1:
     case 4:
-        e->unk24 += e->unk6;
-        arg0->unkE = e->unk6 * 2;
-        arg0->unk10 = e->unkA + 0x400;
-        arg0->unk12 = e->unk6 * 2;
+        e->baseX += e->sizeX;
+        arg0->unkE = e->sizeX * 2;
+        arg0->unk10 = e->sizeZ + 0x400;
+        arg0->unk12 = e->sizeX * 2;
         break;
     case 2:
     case 7:
-        e->unk28 += e->unkA;
-        arg0->unkE = e->unk6 + 0x400;
-        arg0->unk10 = e->unkA * 2;
-        arg0->unk12 = e->unkA * 2;
+        e->baseZ += e->sizeZ;
+        arg0->unkE = e->sizeX + 0x400;
+        arg0->unk10 = e->sizeZ * 2;
+        arg0->unk12 = e->sizeZ * 2;
         break;
     case 3:
     case 6:
-        e->unk28 -= e->unkA;
-        arg0->unkE = e->unk6 + 0x400;
-        arg0->unk10 = e->unkA * 2;
-        arg0->unk12 = e->unkA * 2;
+        e->baseZ -= e->sizeZ;
+        arg0->unkE = e->sizeX + 0x400;
+        arg0->unk10 = e->sizeZ * 2;
+        arg0->unk12 = e->sizeZ * 2;
         break;
     }
     if (arg0->unk0 == 1) {
@@ -81,8 +66,8 @@ s32 func_8008F800(Arg *arg0) {
         arg0->unk6 = 0;
     } else {
         arg0->unk2 = 1;
-        if (e->unkE >= 0) {
-            D_800B4E24[e->unkE].areaMask = 0;
+        if (e->model >= 0) {
+            D_800B4E24[e->model].areaMask = 0;
         }
         arg0->unk6 = arg0->unk12;
         func_8008FBB0(e, arg0->unk8, arg0->unk12);

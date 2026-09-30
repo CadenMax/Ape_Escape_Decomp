@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Slot8013D08C {
     char pad0[0x16];

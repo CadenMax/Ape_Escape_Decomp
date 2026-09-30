@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Struct80090FEC {
     s16 unk0;
@@ -9,16 +10,6 @@ typedef struct Struct80090FEC {
     s16 unk8;
     s16 unkA;
 } Struct80090FEC;
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s8 pad[0x2C];
-} Item;
 
 typedef struct StructB4E84 {
     s8 pad0[0x24];
@@ -30,7 +21,7 @@ typedef struct StructB4E84 {
     s16 unk62;
     s16 unk64;
     s8 pad66[0xA];
-    Item *unk70;
+    RoomObj *unk70;
     s32 unk74;
     s16 unk78;
     s16 unk7A;
@@ -52,7 +43,7 @@ extern s16 func_8002FC40(s32);
 
 void func_8009B658(s32 arg0, s32 arg1, s32 arg2, Struct80090FEC *arg3) {
     StructB4E84 *ptr;
-    Item *item;
+    RoomObj *item;
     s16 temp;
 
     ptr = D_800B4E84;
@@ -68,28 +59,28 @@ void func_8009B658(s32 arg0, s32 arg1, s32 arg2, Struct80090FEC *arg3) {
     ptr->unk62 = 0;
     ptr->unk82 = 0;
     ptr->unk88 = arg0;
-    temp = item->unk0;
+    temp = item->x;
     ptr->unk24 = temp;
     ptr->unk78 = temp;
-    temp = item->unk2;
+    temp = item->y;
     ptr->unk28 = temp;
     ptr->unk7A = temp;
-    temp = item->unk4;
+    temp = item->z;
     ptr->unk2C = temp;
     ptr->unk7C = temp;
 
     switch (arg0) {
     case 1:
         D_800F51E0_gadgets[0] |= 4;
-        ptr->unk70->unk6 = 0x80;
-        ptr->unk70->unk8 = 0xC0;
-        ptr->unk70->unkA = 0x80;
+        ptr->unk70->sizeX = 0x80;
+        ptr->unk70->sizeY = 0xC0;
+        ptr->unk70->sizeZ = 0x80;
         break;
     case 2:
         D_800F51E0_gadgets[0] |= 8;
-        ptr->unk70->unk6 = 0x80;
-        ptr->unk70->unk8 = 0x80;
-        ptr->unk70->unkA = 0x80;
+        ptr->unk70->sizeX = 0x80;
+        ptr->unk70->sizeY = 0x80;
+        ptr->unk70->sizeZ = 0x80;
         break;
     }
 }

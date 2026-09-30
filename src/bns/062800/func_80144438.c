@@ -1,27 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[6];
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    u8 pad10[8];
-    u16 unk18;
-    u8 pad1A[0x18];
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-} Entity;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0x14];
-} Slot;
+#include "roomobj.h"
 
 typedef struct Task {
     s16 unk0;
@@ -35,25 +15,25 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_80144438(Task *arg0) {
-    Entity *ent;
-    Slot *slot;
+    RoomObj *ent;
+    SpawnEntry *slot;
     s32 idx;
 
     ent = &D_800EC410.roomObjs[arg0->unk4];
     slot = &D_800EC410.spawnEntries[arg0->unk8];
-    if (slot->unk2 == 1) {
+    if (slot->state == 1) {
         arg0->unk2 = 2;
     } else {
-        idx = ent->unkE;
-        ent->unk18 |= 0x8000;
+        idx = ent->model;
+        ent->flags |= 0x8000;
         if (idx >= 0) {
             D_800B4E24[idx].areaMask = 0;
         }
         arg0->unk2 = 0;
         arg0->unk6 = 0;
-        ent->unk32 = ent->unk6;
-        ent->unk34 = ent->unk8;
-        ent->unk36 = ent->unkA;
+        ent->unk32 = ent->sizeX;
+        ent->unk34 = ent->sizeY;
+        ent->unk36 = ent->sizeZ;
     }
     return 0;
 }

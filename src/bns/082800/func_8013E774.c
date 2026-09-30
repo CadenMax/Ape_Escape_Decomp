@@ -2,27 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} Entry18;
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0xA];
-    s16 unkE;
-    u8 pad10[0x16];
-    s16 unk26;
-    u8 pad28[0x10];
-} Entry38;
+#include "roomobj.h"
 
 typedef struct Arg {
     s16 unk0;
@@ -45,21 +25,21 @@ extern s32 D_80144630;
 extern s32 func_800879B8(s32, s32);
 extern s32 func_80094B28(s32);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_80094C4C(s32, Entry38 *, s16 *);
+extern void func_80094C4C(s32, RoomObj *, s16 *);
 
 s32 func_8013E774(Arg *arg0) {
-    Entry18 *e;
-    Entry38 *th;
+    SpawnEntry *e;
+    RoomObj *th;
 
     if (D_800EC410.unk8158 == 8) {
         return 0;
     }
-    if (D_800EC410.spawnEntries[18].unk2 == 1) {
+    if (D_800EC410.spawnEntries[18].state == 1) {
         return 0;
     }
     th = &D_800EC410.roomObjs[arg0->unk4];
     e = &D_800EC410.spawnEntries[arg0->unk16];
-    if (e->unk2 == 1) {
+    if (e->state == 1) {
         arg0->unk2 = 1;
         if (D_80144630 < 0) {
             D_80144630 = func_800879B8(0, 0xB1);
@@ -81,9 +61,9 @@ s32 func_8013E774(Arg *arg0) {
         break;
     case 1:
         arg0->unk6 = 0x1E;
-        th->unk2 -= arg0->unkC;
-        if (th->unk2 < th->unk26) {
-            th->unk2 = th->unk26;
+        th->y -= arg0->unkC;
+        if (th->y < th->baseY) {
+            th->y = th->baseY;
             if (D_80144630 >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630);
                 D_80144630 = -1;
@@ -93,9 +73,9 @@ s32 func_8013E774(Arg *arg0) {
     case 2:
         arg0->unk6 = 0x1E;
         D_800EC2A0_player.moveY += arg0->unkE;
-        th->unk2 += arg0->unkE;
-        if (th->unk26 + arg0->unkA < th->unk2) {
-            th->unk2 = th->unk26 + arg0->unkA;
+        th->y += arg0->unkE;
+        if (th->baseY + arg0->unkA < th->y) {
+            th->y = th->baseY + arg0->unkA;
             if (D_80144630 >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630);
                 D_80144630 = -1;
@@ -109,9 +89,9 @@ s32 func_8013E774(Arg *arg0) {
         }
         break;
     case 4:
-        th->unk2 -= arg0->unkC / 2;
-        if (th->unk2 < th->unk26) {
-            th->unk2 = th->unk26;
+        th->y -= arg0->unkC / 2;
+        if (th->y < th->baseY) {
+            th->y = th->baseY;
             if (D_80144630 >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630);
                 D_80144630 = -1;
@@ -122,8 +102,8 @@ s32 func_8013E774(Arg *arg0) {
     if (arg0->unk2 == 0) {
         return 0;
     }
-    if (th->unkE >= 0) {
-        D_800B4E24[th->unkE].posY = th->unk2;
+    if (th->model >= 0) {
+        D_800B4E24[th->model].posY = th->y;
     }
     if (arg0->unk8 >= 0) {
         func_80094C4C(arg0->unk8, th, arg0->unk10);

@@ -1,24 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u8  padC[0x4];
-    s16 unk10;
-    u8  pad12[0x12];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u8  pad2A[0x8];
-    u16 unk32;
-    u16 unk34;
-    u16 unk36;
-} Obj;
+#include "roomobj.h"
 
 typedef struct Arg {
     u8  pad0[0x2];
@@ -32,21 +14,21 @@ typedef struct Arg {
 } Arg;
 
 extern Game D_800EC410;
-extern s32 func_80092404(Arg *, Obj *);
+extern s32 func_80092404(Arg *, RoomObj *);
 
 s32 func_8013E1E4(Arg *arg0) {
-    Obj *obj;
+    RoomObj *obj;
 
     obj = D_800EC410.roomObjs + arg0->unk4;
-    obj->unk24 = obj->unk0;
-    obj->unk26 = obj->unk2;
-    obj->unk28 = obj->unk4;
-    obj->unk32 = obj->unk6;
-    obj->unk34 = obj->unk8;
-    obj->unk36 = obj->unkA;
+    obj->baseX = obj->x;
+    obj->baseY = obj->y;
+    obj->baseZ = obj->z;
+    obj->unk32 = obj->sizeX;
+    obj->unk34 = obj->sizeY;
+    obj->unk36 = obj->sizeZ;
     arg0->unk2 = 0;
     arg0->unk6 = 0;
     arg0->unk16 = arg0->unkA;
-    obj->unk10 = func_80092404(arg0, obj);
+    obj->shape = func_80092404(arg0, obj);
     return 0;
 }

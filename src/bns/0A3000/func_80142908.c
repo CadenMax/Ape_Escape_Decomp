@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -16,18 +17,6 @@ typedef struct Anim {
     s16 unk16;
 } Anim;
 
-typedef struct RoomObj {
-    s8 pad0[0x18];
-    u16 unk18;
-    s8 pad1A[0x38 - 0x1A];
-} EntryA;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s8 pad4[0x14];
-} EntryB;
-
 extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern s16 D_800AFB04;
@@ -39,15 +28,15 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void func_8007B3D4(s32);
 
 s32 func_80142908(Anim *arg0) {
-    EntryA *ent;
-    EntryB *sub;
+    RoomObj *ent;
+    SpawnEntry *sub;
     s32 v;
 
     ent = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         sub = &D_800EC410.spawnEntries[arg0->unk8];
-        v = sub->unk2;
+        v = sub->state;
         if (v == 1) {
             arg0->unk2 = v;
             arg0->unk6 = 0;
@@ -70,7 +59,7 @@ s32 func_80142908(Anim *arg0) {
         if (D_800EC2F8 == arg0->unk4) {
             arg0->unk2 = 4;
             arg0->unk6 = 0;
-            ent->unk18 = (ent->unk18 & 0xFFF0) | 2;
+            ent->flags = (ent->flags & 0xFFF0) | 2;
             Sound_PlaySE_800878D0(0x9C);
             func_8007B3D4(0xB);
             D_800EC410.unk8100 = 0;
@@ -80,7 +69,7 @@ s32 func_80142908(Anim *arg0) {
     case 4:
         arg0->unk6++;
         if (arg0->unk6 >= arg0->unkE) {
-            ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
+            ent->flags = (ent->flags & 0xFFF0) | 1;
         }
         break;
     }

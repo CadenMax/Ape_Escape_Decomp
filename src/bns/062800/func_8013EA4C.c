@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Entry {
     u16 unk0;
@@ -19,11 +20,6 @@ typedef struct Vec3s {
     s16 y;
     s16 z;
 } Vec3s;
-
-typedef struct SpawnEntry {
-    char pad0[0xA4];
-    s16 unkA4;
-} Sub;
 
 extern Game D_800EC410;
 extern u16 D_800AE9D0;
@@ -76,7 +72,7 @@ void func_8013EA4C(Zako *arg0) {
     }
     switch (arg0->state) {
     case 1:
-        if (D_800EC410.room == 0x32 && D_800EC410.spawnEntries->unkA4 != 0) {
+        if (D_800EC410.room == 0x32 && D_800EC410.spawnEntries[6].unk14 != 0) {
             func_80051EB8(arg0, 0);
         } else if (func_8013E888(arg0) != 0) {
             arg0->state = 2;

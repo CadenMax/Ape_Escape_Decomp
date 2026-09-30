@@ -1,26 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    u8  pad4[0x8];
-    s16 unkC;
-    s16 unkE;
-    u8  pad10[0x16];
-    s16 unk26;
-    u8  pad28[0x10];
-} Unk56;
-
-typedef struct SpawnEntry {
-    u8  pad0[0x8];
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    u8  padE[0x8];
-    s16 unk16;
-} Unk24;
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -46,8 +27,8 @@ extern void func_80087C0C(s32, s32, s32, void *);
 extern void Sound_StopSE_80088144(s32, s32);
 
 s32 func_801400C4(Ctrl *p) {
-    Unk56 *sp;
-    Unk24 *ep;
+    RoomObj *sp;
+    SpawnEntry *ep;
     s32 val;
     s32 idx;
     u16 t;
@@ -56,7 +37,7 @@ s32 func_801400C4(Ctrl *p) {
     sp = &D_800EC410.roomObjs[p->unk4];
     if (p->unk8 >= 0) {
         ep = &D_800EC410.spawnEntries[p->unk8];
-        val = ep->unk16;
+        val = ep->count;
     }
 
     switch (p->unk2) {
@@ -110,9 +91,9 @@ s32 func_801400C4(Ctrl *p) {
         D_80141B3C = -1;
     }
 
-    sp->unk2 = p->unk14 + p->unk10 * p->unk12;
-    idx = sp->unkE;
-    sp->unk26 = p->unk14 + p->unk10 * p->unk12;
+    sp->y = p->unk14 + p->unk10 * p->unk12;
+    idx = sp->model;
+    sp->baseY = p->unk14 + p->unk10 * p->unk12;
     sp->unkC = 0;
     if (idx >= 0) {
         D_800B4E24[idx].posY = p->unk14 + p->unk10 * p->unk12;

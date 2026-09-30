@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Arg0 {
     s16 unk0;
@@ -10,44 +11,30 @@ typedef struct Arg0 {
     s16 unk8;
 } Arg0;
 
-typedef struct RoomObj {
-    s8 pad0[0xE];
-    s16 unkE;
-    s8 pad10[0x8];
-    u16 unk18;
-    s8 pad1A[0x1E];
-} EntA;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s8 pad4[0x14];
-} EntB;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void func_8006AAC0(EntA *, s32, s32);
+extern void func_8006AAC0(RoomObj *, s32, s32);
 
 s32 func_801412C4(Arg0 *arg0) {
-    EntA *temp_s0;
-    EntB *temp_v1;
+    RoomObj *temp_s0;
+    SpawnEntry *temp_v1;
     s32 temp_s1;
 
     temp_s0 = &D_800EC410.roomObjs[arg0->unk4];
     if (arg0->unk2 == 0) {
         temp_v1 = &D_800EC410.spawnEntries[arg0->unk8];
-        temp_s1 = temp_v1->unk2;
+        temp_s1 = temp_v1->state;
         if (temp_s1 == 1) {
             Camera_Shake_80048A20(0);
             Pad_Vibrate_8001418C(0, 1, 3);
             arg0->unk2 = temp_s1;
-            temp_s0->unk18 |= 0x8000;
-            if (temp_s0->unkE >= 0) {
-                D_800B4E24[temp_s0->unkE].areaMask = 0;
-                func_8006AAC0(temp_s0, temp_s0->unkE, 1);
+            temp_s0->flags |= 0x8000;
+            if (temp_s0->model >= 0) {
+                D_800B4E24[temp_s0->model].areaMask = 0;
+                func_8006AAC0(temp_s0, temp_s0->model, 1);
             }
         }
     }

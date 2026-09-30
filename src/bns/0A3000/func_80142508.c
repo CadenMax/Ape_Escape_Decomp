@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "roomobj.h"
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
 typedef struct Anim {
@@ -10,12 +11,6 @@ typedef struct Anim {
     s8 pad6[0x16 - 6];
     s16 unk16;
 } Anim;
-
-typedef struct RoomObj {
-    s8 pad0[0x18];
-    u16 unk18;
-    s8 pad1A[0x38 - 0x1A];
-} EntryA;
 
 typedef struct Eff {
     VECTOR pos;
@@ -56,10 +51,10 @@ s32 func_80142508(Anim *arg0) {
 
     if (arg0->unk2 == 0) {
         if (D_800AFB02 == 1) {
-            EntryA *e;
+            RoomObj *e;
             arg0->unk2 = 1;
             e = &D_800EC410.roomObjs[arg0->unk4];
-            e->unk18 |= 0x8000;
+            e->flags |= 0x8000;
             Sound_StopSE_80088144(0x66, arg0->unk16);
         } else {
             for (i = 0; i < 8; i++) {

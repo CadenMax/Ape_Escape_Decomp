@@ -1,25 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0xE];
-    s16 unkE;
-    u8 pad10[0x18 - 0x10];
-    u16 unk18;
-    u8 pad1A[2];
-    s16 unk1C;
-    s16 unk1E;
-    u8 pad20[0x2C - 0x20];
-    s16 unk2C;
-    u8 pad2E[0x38 - 0x2E];
-} Obj;
-
-typedef struct SpawnEntry {
-    u8 pad0[0xA];
-    s16 unkA;
-    u8 padC[0xC];
-} Ent;
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -40,31 +22,31 @@ extern u16 D_800AE9D0;
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void EventCam_Start_8004D3BC(s32);
-extern void func_8006AAC0(Obj *, s32, s32);
-extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
+extern void func_8006AAC0(RoomObj *, s32, s32);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 s32 func_8013FD2C(Ctrl *c) {
-    Obj *obj;
-    Obj *o2;
+    RoomObj *obj;
+    RoomObj *o2;
     s32 i;
-    Ent *e;
+    SpawnEntry *e;
 
     obj = &D_800EC410.roomObjs[c->unk4];
     switch (c->state) {
     case 0:
-        if (obj->unk1E >= 0) {
+        if (obj->contact >= 0) {
             Camera_Shake_80048A20(0);
             if (c->unk16 < ++c->unk6) {
-                obj->unk18 |= 0x8000;
+                obj->flags |= 0x8000;
                 c->state = 1;
                 c->unk6 = 0;
                 Pad_Vibrate_8001418C(0, 1, 3);
                 EventCam_Start_8004D3BC(0);
                 D_800EC410.unk8100 = 7;
                 D_800EC2F8.v = -1;
-                if (obj->unkE >= 0) {
-                    D_800B4E24[obj->unkE].areaMask = 0;
-                    func_8006AAC0(obj, obj->unkE, 1);
+                if (obj->model >= 0) {
+                    D_800B4E24[obj->model].areaMask = 0;
+                    func_8006AAC0(obj, obj->model, 1);
                 }
             }
         } else if (D_800EC410.frame % 10 == 0) {
@@ -78,7 +60,7 @@ s32 func_8013FD2C(Ctrl *c) {
             for (i = 1; i < 4; i++) {
                 if (c->list[i] >= 0) {
                     o2 = &D_800EC410.roomObjs[c->list[i]];
-                    o2->unk18 = (o2->unk18 & 0xFFF0) | 1;
+                    o2->flags = (o2->flags & 0xFFF0) | 1;
                 }
             }
             if (c->unk14 >= 0) {

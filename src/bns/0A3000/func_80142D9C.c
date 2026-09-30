@@ -1,23 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} Entry18;
-
-typedef struct RoomObj {
-    s32 unk0[6];
-    u16 unk18;
-    u16 unk1A;
-    s32 unk1C[7];
-} Entry38;
+#include "roomobj.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -34,21 +17,21 @@ extern Game D_800EC410;
 extern s32 Save_ProgressByte_8009648C(s32);
 
 s32 func_80142D9C(Actor *arg0) {
-    Entry18 *e;
-    Entry38 *f;
+    SpawnEntry *e;
+    RoomObj *f;
 
     e = &D_800EC410.spawnEntries[arg0->unk8];
-    if ((e->unk2 == 1) || (Save_ProgressByte_8009648C(0xD) == 5)) {
+    if ((e->state == 1) || (Save_ProgressByte_8009648C(0xD) == 5)) {
         arg0->unk2 = 2;
         e = &D_800EC410.spawnEntries[arg0->unkC];
-        e->unk2 = 0;
+        e->state = 0;
     } else {
         arg0->unk2 = 0;
         e = &D_800EC410.spawnEntries[arg0->unkC];
-        e->unk2 = 3;
+        e->state = 3;
     }
-    f = &D_800EC410.roomObjs[e->unk4];
-    f->unk18 |= 0x8000;
+    f = &D_800EC410.roomObjs[e->roomObj];
+    f->flags |= 0x8000;
     arg0->unk6 = -1;
     return 0;
 }

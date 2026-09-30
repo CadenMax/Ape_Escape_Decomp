@@ -2,29 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    u8 pad10[0x24 - 0x10];
-    s16 unk24;
-    s16 pad26;
-    s16 unk28;
-    u8 pad2A[0x38 - 0x2A];
-} Unk56;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0x18 - 6];
-} Unk24;
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -59,9 +37,9 @@ extern u16 D_800AE9D0;
 extern void Sound_PlaySEAt_80087AF8(s32, void *);
 
 s32 func_80140F24(Ctrl *p) {
-    Unk56 *e;
-    Unk56 *f;
-    Unk24 *u;
+    RoomObj *e;
+    RoomObj *f;
+    SpawnEntry *u;
     s32 half;
     s32 v;
     s32 ox;
@@ -71,20 +49,20 @@ s32 func_80140F24(Ctrl *p) {
     switch (p->unk2) {
     case 0:
         p->unk6 += p->unkC;
-        e->x = e->unk24 - p->unk6;
-        e->z = e->unk28 - (p->unk6 * p->unk14) / (e->unk24 - p->unk10);
-        if (e->unkE >= 0) {
-            D_800B4E24[e->unkE].posX = e->x;
-            D_800B4E24[e->unkE].posZ = e->z;
+        e->x = e->baseX - p->unk6;
+        e->z = e->baseZ - (p->unk6 * p->unk14) / (e->baseX - p->unk10);
+        if (e->model >= 0) {
+            D_800B4E24[e->model].posX = e->x;
+            D_800B4E24[e->model].posZ = e->z;
         }
         if (p->unk8 >= 0) {
             u = &D_800EC410.spawnEntries[p->unk8];
-            f = &D_800EC410.roomObjs[u->unk4];
-            if (e->z + e->unkA > f->z - f->unkA && e->z - e->unkA < f->z + f->unkA &&
-                e->x - f->x < e->unk6 + f->unk6) {
-                half = f->unkA / 2;
+            f = &D_800EC410.roomObjs[u->roomObj];
+            if (e->z + e->sizeZ > f->z - f->sizeZ && e->z - e->sizeZ < f->z + f->sizeZ &&
+                e->x - f->x < e->sizeX + f->sizeX) {
+                half = f->sizeZ / 2;
                 if ((e->z - f->z < 0 ? -(e->z - f->z) : (e->z - f->z)) < half) {
-                    p->unk14 = (e->unk28 - e->z) / ((e->unk24 - f->x) / p->unkE);
+                    p->unk14 = (e->baseZ - e->z) / ((e->baseX - f->x) / p->unkE);
                     p->unk16 = p->unkE;
                     p->unk2 = 1;
                 } else {
@@ -111,7 +89,7 @@ s32 func_80140F24(Ctrl *p) {
                 p->unk14 = v - 0x220;
             }
             p->unk14 += 0x80;
-            Sound_PlaySEAt_80087AF8(0xB5, &e->unk24);
+            Sound_PlaySEAt_80087AF8(0xB5, &e->baseX);
         }
         break;
     case 1:
@@ -125,9 +103,9 @@ s32 func_80140F24(Ctrl *p) {
         oz = e->z;
         e->x += p->unk16;
         e->z += p->unk14;
-        if (e->unkE >= 0) {
-            D_800B4E24[e->unkE].posX = e->x;
-            D_800B4E24[e->unkE].posZ = e->z;
+        if (e->model >= 0) {
+            D_800B4E24[e->model].posX = e->x;
+            D_800B4E24[e->model].posZ = e->z;
         }
         if (D_800EC2A0_player.unk58 == p->unk4) {
             D_800EC2A0_player.posX += e->x - ox;
@@ -137,7 +115,7 @@ s32 func_80140F24(Ctrl *p) {
             D_800F5AE0_rcCar.unk24 += e->x - ox;
             D_800F5AE0_rcCar.unk2C += e->z - oz;
         }
-        if (e->x > e->unk24) {
+        if (e->x > e->baseX) {
             p->unk6 = 0;
             v = ((((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) * 0x740) / 256);
             p->unk14 = v - 0x3A0;
@@ -148,7 +126,7 @@ s32 func_80140F24(Ctrl *p) {
             }
             p->unk2 = 0;
             p->unk14 += 0x80;
-            Sound_PlaySEAt_80087AF8(0xB5, &e->unk24);
+            Sound_PlaySEAt_80087AF8(0xB5, &e->baseX);
         }
         break;
     }

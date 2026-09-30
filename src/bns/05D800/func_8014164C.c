@@ -1,16 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u16 unk2;
-    /* 0x04 */ u16 unk4;
-    /* 0x06 */ u8 pad6[0x12];
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ u8 pad1A[0x18];
-    /* 0x32 */ s16 unk32;
-    /* 0x34 */ u8 pad34[4];
-} Ent;
+#include "roomobj.h"
 
 typedef struct Obj {
     /* 0x00 */ s16 unk0;
@@ -32,10 +22,10 @@ extern s16 D_800EC2F8;
 
 extern s32 func_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_80087C0C(s32, s32, s32, Ent *);
+extern void func_80087C0C(s32, s32, s32, RoomObj *);
 
 s32 func_8014164C(Obj *arg0) {
-    Ent *ent;
+    RoomObj *ent;
     s16 idx;
 
     idx = arg0->index;
@@ -44,12 +34,12 @@ s32 func_8014164C(Obj *arg0) {
     switch (arg0->state) {
     case 0:
         if ((D_800EC2F8 == idx) && (D_800EC410.unk8158 == 6) && (arg0->unk6 == 0)) {
-            ent->unk18 = (ent->unk18 & 0xFFF0) | 2;
+            ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->unk6 = 1;
             arg0->state = 1;
-            arg0->unk12 = ent->unk0;
-            arg0->unk14 = ent->unk2;
-            arg0->unk16 = ent->unk4;
+            arg0->unk12 = ent->x;
+            arg0->unk14 = ent->y;
+            arg0->unk16 = ent->z;
             arg0->unk8 = func_800879B8(1, 0xB5);
         } else if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
@@ -57,7 +47,7 @@ s32 func_8014164C(Obj *arg0) {
         break;
     case 1:
         if (ent->unk32 >= ((arg0->unkC * 2) + 1)) {
-            ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
+            ent->flags = (ent->flags & 0xFFF0) | 1;
             arg0->state = 2;
             Sound_StopSE_80088144(0xB5, arg0->unk8);
             arg0->unk6 = (D_800EC2F8 == arg0->index);
@@ -67,12 +57,12 @@ s32 func_8014164C(Obj *arg0) {
         break;
     case 2:
         if ((D_800EC2F8 == idx) && (D_800EC410.unk8158 == 6) && (arg0->unk6 == 0)) {
-            ent->unk18 = (ent->unk18 & 0xFFF0) | 2;
+            ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->state = 3;
             arg0->unk6 = 1;
-            arg0->unk12 = ent->unk0;
-            arg0->unk14 = ent->unk2;
-            arg0->unk16 = ent->unk4;
+            arg0->unk12 = ent->x;
+            arg0->unk14 = ent->y;
+            arg0->unk16 = ent->z;
             arg0->unk8 = func_800879B8(1, 0xB5);
         } else if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
@@ -80,7 +70,7 @@ s32 func_8014164C(Obj *arg0) {
         break;
     case 3:
         if (ent->unk32 == 1) {
-            ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
+            ent->flags = (ent->flags & 0xFFF0) | 1;
             arg0->state = 0;
             Sound_StopSE_80088144(0xB5, arg0->unk8);
             arg0->unk6 = (D_800EC2F8 == arg0->index);

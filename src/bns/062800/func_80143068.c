@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -11,27 +12,12 @@ typedef struct Anim {
     s16 unkC;
 } Anim;
 
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s8 pad6[0x22];
-    s16 unk28;
-    s8 pad2A[0xE];
-} EntryA;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s8 pad4[0x14];
-} EntryB;
-
 extern Game D_800EC410;
 extern s16 D_800AFB00;
 
 s32 func_80143068(Anim *arg0) {
-    EntryA *ent;
-    EntryB *sub;
+    RoomObj *ent;
+    SpawnEntry *sub;
     s32 max;
     s16 t;
     s32 v;
@@ -43,7 +29,7 @@ s32 func_80143068(Anim *arg0) {
         if (st < 2) {
             if (st == 0) {
                 sub = &D_800EC410.spawnEntries[arg0->unk8];
-                v = sub->unk2;
+                v = sub->state;
                 if (v == 1) {
                     arg0->unk2 = v;
                     arg0->unk6 = 0;
@@ -58,9 +44,9 @@ s32 func_80143068(Anim *arg0) {
         if (max < t) {
             arg0->unk2 = 2;
             arg0->unk6 = 0;
-            ent->unk4 = ent->unk28 + arg0->unkC;
+            ent->z = ent->baseZ + arg0->unkC;
         } else {
-            ent->unk4 = ent->unk28 + (t * arg0->unkC) / max;
+            ent->z = ent->baseZ + (t * arg0->unkC) / max;
         }
     }
     return 0;

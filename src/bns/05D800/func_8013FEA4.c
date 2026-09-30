@@ -1,25 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    unsigned char pad0[6];
-    short x;
-    short y;
-    short z;
-    unsigned char padC[0x0C];
-    unsigned short flags;
-    unsigned char pad1A[0x18];
-    short savedX;
-    short savedY;
-    short savedZ;
-} Object;
-
-typedef struct SpawnEntry {
-    unsigned char pad0[6];
-    short value;
-    unsigned char pad8[0x0E];
-    short frame;
-} Entry;
+#include "roomobj.h"
 
 typedef struct {
     short field0;
@@ -39,12 +20,12 @@ extern Game D_800EC410;
 
 int func_8013FEA4(Task *task)
 {
-    Object *object = &D_800EC410.roomObjs[task->index];
-    Entry *entry;
+    RoomObj *object = &D_800EC410.roomObjs[task->index];
+    SpawnEntry *entry;
 
     if (task->field14 == 0) {
         entry = &D_800EC410.spawnEntries[task->entry];
-        if (entry->frame < task->limit) {
+        if (entry->count < task->limit) {
             object->flags = (object->flags & 0xFFF0) | 1;
             task->state = 0;
             task->counter = 0;

@@ -1,21 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-} Slot80092F54;
+#include "roomobj.h"
 
 typedef struct Arg80092F54 {
     s16 unk0;
@@ -36,12 +22,12 @@ s32 func_80092F54(Arg80092F54 *arg0) {
     s16 idx;
     s32 count;
     s32 i;
-    Slot80092F54 *p;
+    SpawnEntry *p;
 
     idx = arg0->unkA;
     if ((idx >= 0) && (arg0->unkC >= 0) && (arg0->unkE >= 0)) {
         p = &D_800EC410.spawnEntries[idx];
-        count = p->unk16;
+        count = p->count;
         for (i = 0; i < arg0->unk8; i++) {
             if (i < count) {
                 func_80015CE8(&D_800B4E24[arg0->unkC + i], arg0->unkE);

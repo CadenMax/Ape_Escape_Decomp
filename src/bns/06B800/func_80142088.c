@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -16,65 +17,34 @@ typedef struct Actor {
     s16 unk14;
 } Actor;
 
-typedef struct RoomObj {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    s16 unkE;
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
-    u16 unk16;
-    u16 unk18;
-    u16 unk1A;
-    u16 unk1C;
-    u16 unk1E;
-    u16 unk20;
-    u16 unk22;
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u16 unk2A;
-    u16 unk2C;
-    u16 unk2E;
-    u16 unk30;
-    u16 unk32;
-    u16 unk34;
-    u16 unk36;
-} Entry;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_80142088(Actor *arg0) {
-    Entry *e;
+    RoomObj *e;
     int temp;
     int idx;
 
     e = D_800EC410.roomObjs + arg0->unk4;
-    e->unk24 = e->unk0;
-    e->unk26 = e->unk2;
-    e->unk28 = e->unk4;
+    e->baseX = e->x;
+    e->baseY = e->y;
+    e->baseZ = e->z;
     temp = arg0->unk14;
     if (temp == 4) {
         arg0->unk2 = temp;
         arg0->unk6 = 0;
         arg0->unkA = 0;
-        idx = e->unkE;
+        idx = e->model;
         if (idx >= 0) {
             *D_800B4E24[idx].model |= 0x2000;
         }
     } else {
         arg0->unk2 = 1;
-        idx = e->unkE;
+        idx = e->model;
         if (idx >= 0) {
             D_800B4E24[idx].areaMask = 0;
         }
-        e->unk18 |= 0x8000;
+        e->flags |= 0x8000;
     }
     return 0;
 }

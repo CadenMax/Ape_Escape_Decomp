@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s8  pad4[0x12];
-    s16 unk16;
-} Sub;
+#include "roomobj.h"
 
 typedef struct Arg {
     s16 unk0;
@@ -25,7 +19,7 @@ extern void Sound_PlaySE_800878D0(s32);
 
 s32 func_80141AD0(Arg *arg0) {
     s16 temp_a0;
-    Sub *sp;
+    SpawnEntry *sp;
 
     temp_a0 = arg0->unk8;
     if (temp_a0 < 0) {
@@ -33,15 +27,15 @@ s32 func_80141AD0(Arg *arg0) {
     }
     switch (arg0->unk2) {
     case 0:
-        sp = (Sub *)((u8 *)D_800EC410.spawnEntries + temp_a0 * sizeof(Sub));
-        if ((sp->unk16 >= arg0->unkA) && (D_800EC410.unk8158 == 8)) {
+        sp = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + temp_a0 * sizeof(SpawnEntry));
+        if ((sp->count >= arg0->unkA) && (D_800EC410.unk8158 == 8)) {
             arg0->unk2 = 1;
         }
         break;
     case 1:
         if (D_800EC410.unk8158 == 0) {
-            sp = (Sub *)((u8 *)D_800EC410.spawnEntries + arg0->unkE * sizeof(Sub));
-            sp->unk2 = 5;
+            sp = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + arg0->unkE * sizeof(SpawnEntry));
+            sp->state = 5;
             EventCam_Start_8004D3BC(arg0->unkC - 1);
             D_800EC410.unk8100 = 7;
             arg0->unk2 = 2;

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -12,12 +13,6 @@ typedef struct {
     s16 unk0;
     s16 unk2;
 } Pair;
-
-typedef struct RoomObj {
-    u8 pad[0x18];
-    u16 flags;
-    u8 pad2[0x1E];
-} RoomObj;
 
 extern Game D_800EC410;
 extern Pair D_801434C8;

@@ -1,17 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 unk00[0x18];
-    u16 unk18;
-    u8 unk1A[0x1E];
-} StructA;
-
-typedef struct SpawnEntry {
-    s16 unk00;
-    s16 unk02;
-    u8 unk04[0x14];
-} StructB;
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -27,13 +16,13 @@ typedef struct {
 extern Game D_800EC410;
 
 s32 func_8013D8D8(Arg *arg0) {
-    StructA *a;
-    StructB *b;
+    RoomObj *a;
+    SpawnEntry *b;
 
     a = &D_800EC410.roomObjs[arg0->unk4];
-    a->unk18 = (a->unk18 & 0xFFF0) | 1;
+    a->flags = (a->flags & 0xFFF0) | 1;
     b = &D_800EC410.spawnEntries[arg0->unkE];
-    b->unk02 = 5;
+    b->state = 5;
     arg0->unk2 = 1;
     arg0->unk6 = 0;
     return 0;

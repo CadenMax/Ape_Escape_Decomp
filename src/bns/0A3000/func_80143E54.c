@@ -1,19 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ s8 unk10[0x16];
-    /* 0x26 */ s16 unk26;
-    /* 0x28 */ s8 unk28[0x10];
-} Entity;
+#include "roomobj.h"
 
 typedef struct Cmd {
     /* 0x00 */ s16 unk0;
@@ -31,13 +19,13 @@ typedef struct Cmd {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void Sound_PlaySEAt_80087AF8(s32, Entity *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Sound_StopSE_80088144(s32, s32);
 extern s32 func_800879B8(s32, s32);
-extern void func_80094C4C(s32, Entity *, s16 *);
+extern void func_80094C4C(s32, RoomObj *, s16 *);
 
 s32 func_80143E54(Cmd *arg0) {
-    Entity *ent;
+    RoomObj *ent;
     s16 mode;
 
     ent = &D_800EC410.roomObjs[arg0->unk4];
@@ -54,9 +42,9 @@ s32 func_80143E54(Cmd *arg0) {
     goto ret;
 
 case1:
-    ent->unk2 -= arg0->unkC;
-    if (ent->unk2 < ent->unk26 + arg0->unkA) {
-        ent->unk2 = ent->unk26 + arg0->unkA;
+    ent->y -= arg0->unkC;
+    if (ent->y < ent->baseY + arg0->unkA) {
+        ent->y = ent->baseY + arg0->unkA;
         if (arg0->unk16 >= 0) {
             Sound_PlaySEAt_80087AF8(0xC1, ent);
             Sound_StopSE_80088144(0xBF, arg0->unk16);
@@ -67,9 +55,9 @@ case1:
     goto shared;
 
 case2:
-    ent->unk2 += arg0->unkE;
-    if (ent->unk26 < ent->unk2) {
-        ent->unk2 = ent->unk26;
+    ent->y += arg0->unkE;
+    if (ent->baseY < ent->y) {
+        ent->y = ent->baseY;
         if (arg0->unk16 >= 0) {
             Sound_PlaySEAt_80087AF8(0xC1, ent);
             Sound_StopSE_80088144(0xBF, arg0->unk16);
@@ -84,8 +72,8 @@ shared:
     }
 
 tail:
-    if (ent->unkE >= 0) {
-        D_800B4E24[ent->unkE].posY = ent->unk2;
+    if (ent->model >= 0) {
+        D_800B4E24[ent->model].posY = ent->y;
     }
     if (arg0->unk8 >= 0) {
         func_80094C4C(arg0->unk8, ent, arg0->unk10);

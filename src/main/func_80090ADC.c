@@ -1,12 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    char pad0[0x1E];
-    s16 unk1E;
-    char pad20[0x18];
-} Struct8214;
+#include "roomobj.h"
 
 typedef struct Struct90ADC {
     /* 0x00 */ s16 unk0;
@@ -26,13 +21,13 @@ extern void func_8002FCE0(SVECTOR *, MATRIX *);
 
 s32 func_80090ADC(Struct90ADC *arg0) {
     SVECTOR sp10;
-    Struct8214 *p;
+    RoomObj *p;
     s16 i;
     s16 delta;
     s32 ang;
 
     p = &D_800EC410.roomObjs[arg0->unk4];
-    if (p->unk1E >= 0) {
+    if (p->contact >= 0) {
         arg0->unk14 += 0x60;
         if (arg0->unk14 >= 0xB5) {
             arg0->unk14 = 0xB4;

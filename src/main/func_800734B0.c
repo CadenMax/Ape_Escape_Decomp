@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Obj {
     u8 pad0[0xE];
@@ -13,22 +14,6 @@ typedef struct Ent {
     s16 unk6, unk8, unkA;
     Obj *unkC;
 } Ent;
-
-typedef struct RoomObj {
-    s16 x;
-    u16 unk2;
-    s16 z;
-    s16 unk6;
-    u16 unk8;
-    u8 padA[0x10 - 0xA];
-    u16 unk10;
-    u16 unk12;
-    u8 pad14[2];
-    u16 unk16;
-    u8 pad18[0x32 - 0x18];
-    u16 unk32;
-    u8 pad34[4];
-} Thing;
 
 typedef struct Mover {
     s32 x;
@@ -70,7 +55,7 @@ extern u8 *D_800B21A0;
 extern u16 D_800B21A4;
 extern s16 D_800B21A6;
 extern s32 (*D_800B21C0[])(Ent *, s32 *, s32 *);
-extern s32 (*D_800B21E8[])(Thing *, s32 *, s32 *);
+extern s32 (*D_800B21E8[])(RoomObj *, s32 *, s32 *);
 extern Game D_800EC410;
 extern Pos3 D_800F5AE0_rcCar;
 extern s32 func_80073A5C(s16, s16, s16, s16);
@@ -87,11 +72,11 @@ s32 func_800734B0(s32 arg0, Mover *o) {
     u32 flags;
     s16 i;
     s32 maxv;
-    Thing *e;
+    RoomObj *e;
     s32 ret;
     s32 (**fp1)(Ent *, s32 *, s32 *);
     Ent *ent;
-    s32 (**fp2)(Thing *, s32 *, s32 *);
+    s32 (**fp2)(RoomObj *, s32 *, s32 *);
     s32 z;
     u16 t12;
 
@@ -149,8 +134,8 @@ s32 func_800734B0(s32 arg0, Mover *o) {
         D_800B2194[0] = o->x + acc[0];
         { s32 *t = D_800B2194 + 1; *t = o->y + o->vy + acc[1]; }
         D_800B2194[2] = o->z + acc[2];
-        q[1] = D_800EC410.roomObjs[i].unk10;
-        fp2 = (s32 (**)(Thing *, s32 *, s32 *))((u8 *)D_800B21E8 + ((D_800EC410.roomObjs[i].unk10 & 0xF000) >> 10));
+        q[1] = D_800EC410.roomObjs[i].shape;
+        fp2 = (s32 (**)(RoomObj *, s32 *, s32 *))((u8 *)D_800B21E8 + ((D_800EC410.roomObjs[i].shape & 0xF000) >> 10));
         res->r0 = 0;
         res->r5 = 0;
         res->r4 = 0;
@@ -161,15 +146,15 @@ s32 func_800734B0(s32 arg0, Mover *o) {
             continue;
         }
         if (z < res->r3 &&
-            func_80073A5C(D_800B2194[1], o->unk22, D_800EC410.roomObjs[i].unk2 + res->r4, D_800EC410.roomObjs[i].unk8 + res->r5)) {
+            func_80073A5C(D_800B2194[1], o->unk22, D_800EC410.roomObjs[i].y + res->r4, D_800EC410.roomObjs[i].sizeY + res->r5)) {
             o->vy += res->r3;
         } else {
             acc[0] += res->r0;
             acc[2] += res->r2;
         }
-        e = (Thing *)(i * 56 + (s32)D_800EC410.roomObjs);
-        t12 = e->unk12;
-        flags = e->unk16 | 0xA0000000;
+        e = (RoomObj *)(i * 56 + (s32)D_800EC410.roomObjs);
+        t12 = e->kind;
+        flags = e->surface | 0xA0000000;
         if ((u8)t12 == 1) {
             flags |= 0x08000000;
         }

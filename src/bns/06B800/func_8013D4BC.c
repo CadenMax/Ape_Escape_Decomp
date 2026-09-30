@@ -1,14 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s8 pad0[6];
-    s16 unk6;
-    s8 pad8[2];
-    s16 unkA;
-    s8 padC[0x38 - 0xC];
-} EntryA;
+#include "roomobj.h"
 
 extern Game D_800EC410;
 extern u8 D_800E78A2;
@@ -39,8 +32,8 @@ void func_8013D4BC(Zako *obj) {
         }
         obj->state = 1;
         obj->flags.w &= ~0x40;
-        D_800EC410.roomObjs[obj->unk70].unk6 = 0xFA;
-        D_800EC410.roomObjs[obj->unk70].unkA = 0xFA;
+        D_800EC410.roomObjs[obj->unk70].sizeX = 0xFA;
+        D_800EC410.roomObjs[obj->unk70].sizeZ = 0xFA;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0];
         obj->flags.w |= 8;

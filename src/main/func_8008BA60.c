@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -13,48 +14,32 @@ typedef struct {
     s16 unkE;
 } Node;
 
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0x12 - 6];
-    u16 unk12;
-    u8 pad14[4];
-    u16 unk18;
-    u8 pad1A[2];
-    s16 unk1C;
-    u8 pad1E[0x32 - 0x1E];
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-} Thing;
-
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern s32 func_80046638(s32, s32, s32);
-extern void func_8008BE94(Thing *);
+extern void func_8008BE94(RoomObj *);
 
-s32 func_8008BA60(Thing *a, Node *n, s32 dist, s16 id) {
+s32 func_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
     s16 type;
     s16 kind;
     s32 lo;
     u16 st;
-    Thing *t;
+    RoomObj *t;
     s16 c;
     s16 m;
     s32 h;
     s16 v;
 
-    type = a->unk12 & 0xFF;
-    kind = a->unk12 & 0xF00;
+    type = a->kind & 0xFF;
+    kind = a->kind & 0xF00;
     switch (n->unk2) {
     case 'A':
         break;
     case 'M':
         if (D_800EC2A0_player.unk58 == id) {
-            u16 st = a->unk18;
+            u16 st = a->flags;
             if ((st & 0xF) == 1 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x60) {
-                a->unk18 = (st & 0x8000) | 2;
+                a->flags = (st & 0x8000) | 2;
                 if (type == 0) {
                     a->unk1C = 0x20;
                     a->unk32 = n->unk4;
@@ -62,38 +47,38 @@ s32 func_8008BA60(Thing *a, Node *n, s32 dist, s16 id) {
                 }
                 break;
             }
-            else if ((a->unk18 & 0xF) == 2 && a->unk34 == 0 && type == 0) {
-                a->unk18 = (a->unk18 & 0x8000) | 1;
+            else if ((a->flags & 0xF) == 2 && a->unk34 == 0 && type == 0) {
+                a->flags = (a->flags & 0x8000) | 1;
                 a->unk1C = 0;
                 a->unk34 = 0;
             }
             break;
         }
-        lo = a->unk18 & 0xF;
+        lo = a->flags & 0xF;
         goto common;
     case 'T':
         if (n->unk4 >= 0) {
-            dist = func_80046638(D_800EC410.roomObjs[n->unk4].unk0 - a->unk0, D_800EC410.roomObjs[n->unk4].unk2 - a->unk2, D_800EC410.roomObjs[n->unk4].unk4 - a->unk4);
+            dist = func_80046638(D_800EC410.roomObjs[n->unk4].x - a->x, D_800EC410.roomObjs[n->unk4].y - a->y, D_800EC410.roomObjs[n->unk4].z - a->z);
         }
         if (dist < n->unk6) {
-            u16 st = a->unk18;
+            u16 st = a->flags;
             lo = st & 0xF;
             if (lo != 1) {
                 break;
             }
-            a->unk18 = (st & 0x8000) | 2;
+            a->flags = (st & 0x8000) | 2;
             if (type == 0) {
                 a->unk1C = 0x20;
                 a->unk32 = 0;
                 a->unk34 = lo;
             }
-            a->unk18 |= 0x100;
+            a->flags |= 0x100;
             break;
         }
-        lo = a->unk18 & 0x10F;
+        lo = a->flags & 0x10F;
     common:
         if (lo == 2 && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
-            a->unk18 = (a->unk18 & 0x8000) | 1;
+            a->flags = (a->flags & 0x8000) | 1;
         }
         break;
     case 'C':
@@ -102,14 +87,14 @@ s32 func_8008BA60(Thing *a, Node *n, s32 dist, s16 id) {
         }
         break;
     case 'S':
-        st = a->unk18;
+        st = a->flags;
         if ((st & 0xF) != 1) {
             break;
         }
-        if ((D_800EC410.roomObjs[n->unk4].unk18 & 0xF) != 2) {
+        if ((D_800EC410.roomObjs[n->unk4].flags & 0xF) != 2) {
             break;
         }
-        a->unk18 = (st & 0x8000) | 2;
+        a->flags = (st & 0x8000) | 2;
         if (type != 0) {
             break;
         }
@@ -118,10 +103,10 @@ s32 func_8008BA60(Thing *a, Node *n, s32 dist, s16 id) {
         a->unk34 = st & 0xF;
         break;
     case 'Z':
-        if ((a->unk18 & 0xF) != 2) {
+        if ((a->flags & 0xF) != 2) {
             break;
         }
-        if (n->unk6 == 0 || (a->unk12 & 0xF00) == 0x600) {
+        if (n->unk6 == 0 || (a->kind & 0xF00) == 0x600) {
             v = n->unk4;
             goto store;
         }

@@ -1,21 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[2];
-    s16 y;
-    u8 pad4[0xE - 4];
-    s16 index;
-    u8 pad10[0x26-0x10];
-    u16 base;
-    u8 pad28[0x38-0x28];
-} ElemA;
-
-typedef struct SpawnEntry {
-    u8 pad[0x16];
-    s16 unk16;
-} ElemB;
+#include "roomobj.h"
 
 typedef struct Ctl {
     s16 unk0;
@@ -35,13 +21,13 @@ typedef struct Ctl {
 extern Game D_800EC410;
 
 extern s32 func_800879B8(s32, s32);
-extern s32 func_80087C0C(s32, s32, s32, ElemA *);
+extern s32 func_80087C0C(s32, s32, s32, RoomObj *);
 extern s32 Sound_StopSE_80088144(s32, s32);
 extern RoomModel *D_800B4E24;
 
 s32 func_80140D60(Ctl *arg0) {
-    ElemA *sp;
-    ElemB *pb;
+    RoomObj *sp;
+    SpawnEntry *pb;
     s32 var_a1;
     u16 temp;
 
@@ -49,7 +35,7 @@ s32 func_80140D60(Ctl *arg0) {
     sp = &D_800EC410.roomObjs[arg0->unk4];
     if (arg0->unk8 >= 0) {
         pb = &D_800EC410.spawnEntries[arg0->unk8];
-        var_a1 = pb->unk16;
+        var_a1 = pb->count;
     }
 
     switch (arg0->unk2) {
@@ -103,9 +89,9 @@ s32 func_80140D60(Ctl *arg0) {
             arg0->unk16 = -1;
         }
     }
-    sp->y = sp->base + (u16)arg0->unk10 * (u16)arg0->unk12;
-    if (sp->index >= 0) {
-        D_800B4E24[sp->index].posY = sp->base + (u16)arg0->unk10 * (u16)arg0->unk12;
+    sp->y = sp->baseY + (u16)arg0->unk10 * (u16)arg0->unk12;
+    if (sp->model >= 0) {
+        D_800B4E24[sp->model].posY = sp->baseY + (u16)arg0->unk10 * (u16)arg0->unk12;
     }
     return 0;
 }

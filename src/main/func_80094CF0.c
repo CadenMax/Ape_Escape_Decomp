@@ -2,33 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-} Struct18;
-
-typedef struct RoomObj {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    s16 unkE;
-    u8 pad[0x38 - 0x10];
-} Struct38;
+#include "roomobj.h"
 
 typedef struct {
     u8 pad[0x24];
@@ -44,12 +18,12 @@ extern Player D_800EC2A0_player;
 extern StructF5AE0 D_800F5AE0_rcCar;
 extern Game D_800EC410;
 
-extern s32 func_800909FC(Struct38 *, s32, s32, s32);
+extern s32 func_800909FC(RoomObj *, s32, s32, s32);
 extern void func_800476B0(s16, s16, s16);
 
 s32 func_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    Struct18 *e;
-    Struct38 *p;
+    SpawnEntry *e;
+    RoomObj *p;
     s16 dx;
     s16 dy;
     s16 dz;
@@ -63,7 +37,7 @@ s32 func_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
     }
 
     e = &D_800EC410.spawnEntries[arg0];
-    p = &D_800EC410.roomObjs[e->unk4];
+    p = &D_800EC410.roomObjs[e->roomObj];
 
     if (func_800909FC(p, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {
         D_800EC2A0_player.posX += arg1;
@@ -80,17 +54,17 @@ s32 func_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
         }
     }
 
-    p->unk0 += dx;
-    p->unk2 += dy;
-    p->unk4 += dz;
+    p->x += dx;
+    p->y += dy;
+    p->z += dz;
 
-    if (p->unkE >= 0) {
-        D_800B4E24[p->unkE].posX += dx;
-        D_800B4E24[p->unkE].posY += dy;
-        D_800B4E24[p->unkE].posZ += dz;
+    if (p->model >= 0) {
+        D_800B4E24[p->model].posX += dx;
+        D_800B4E24[p->model].posY += dy;
+        D_800B4E24[p->model].posZ += dz;
     }
 
-    if (e->unk0 == 0xB && e->unkA >= 0) {
+    if (e->type == 0xB && e->unkA >= 0) {
         func_80094CF0(e->unkA, dx, dy, dz);
     }
 

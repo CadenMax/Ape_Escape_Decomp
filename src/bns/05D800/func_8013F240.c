@@ -1,18 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 pad[0x14];
-} Sub38;
+#include "roomobj.h"
 
 typedef struct MyActor {
     s8 pad0[4];
@@ -39,38 +28,38 @@ typedef struct Vec6 {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern s32 D_800EC2CC;
-extern void func_80087C0C(s32, s32, s32, Sub38 *);
+extern void func_80087C0C(s32, s32, s32, RoomObj *);
 extern void func_80091E04(s32, Vec6 *, s32);
 
 s32 func_8013F240(MyActor *arg0, s32 arg1) {
     Vec6 sp10;
-    Sub38 *base;
-    Sub38 *sp;
-    Sub38 *ap;
+    RoomObj *base;
+    RoomObj *sp;
+    RoomObj *ap;
     s32 var;
 
     base = D_800EC410.roomObjs;
     sp = &base[arg0->unk4];
     ap = &base[arg0->unkA];
-    sp->unk0 += ap->unk0 - arg0->unkC;
-    sp->unk2 += ap->unk2 - arg0->unkE;
-    sp->unk4 += ap->unk4 - arg0->unk10;
-    if (sp->unkE >= 0) {
-        D_800B4E24[sp->unkE].posX += ap->unk0 - arg0->unkC;
-        D_800B4E24[sp->unkE].posY += ap->unk2 - arg0->unkE;
-        D_800B4E24[sp->unkE].posZ += ap->unk4 - arg0->unk10;
+    sp->x += ap->x - arg0->unkC;
+    sp->y += ap->y - arg0->unkE;
+    sp->z += ap->z - arg0->unk10;
+    if (sp->model >= 0) {
+        D_800B4E24[sp->model].posX += ap->x - arg0->unkC;
+        D_800B4E24[sp->model].posY += ap->y - arg0->unkE;
+        D_800B4E24[sp->model].posZ += ap->z - arg0->unk10;
     }
     func_80087C0C(0xB2, arg0->unk14, 0x1000, sp);
     var = 3;
-    if (sp->unk4 < D_800EC2CC) {
+    if (sp->z < D_800EC2CC) {
         var = 2;
     }
-    sp10.x = sp->unk0;
-    sp10.y = sp->unk2 + sp->unk8;
-    sp10.z = sp->unk4;
-    sp10.a = sp->unk6 + 0x60;
-    sp10.b = sp->unk8 * 2;
-    sp10.c = sp->unkA + 0x60;
+    sp10.x = sp->x;
+    sp10.y = sp->y + sp->sizeY;
+    sp10.z = sp->z;
+    sp10.a = sp->sizeX + 0x60;
+    sp10.b = sp->sizeY * 2;
+    sp10.c = sp->sizeZ + 0x60;
     func_80091E04(var, &sp10, 0x80);
     return 0;
 }

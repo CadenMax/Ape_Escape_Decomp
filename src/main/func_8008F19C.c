@@ -1,20 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ u8 pad10[0x8];
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ u8 pad1A[0x1E];
-} Thing;
+#include "roomobj.h"
 
 typedef struct Arg {
     /* 0x00 */ s16 unk0;
@@ -30,11 +17,11 @@ typedef struct Arg {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern s32 func_8008EC38(Thing *, s16, s16 *);
-extern void func_8008EBC4(Thing *);
+extern s32 func_8008EC38(RoomObj *, s16, s16 *);
+extern void func_8008EBC4(RoomObj *);
 
 s32 func_8008F19C(Arg *arg0) {
-    Thing *e;
+    RoomObj *e;
 
     e = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
@@ -48,34 +35,34 @@ s32 func_8008F19C(Arg *arg0) {
         if (arg0->unk6 == 0x80) {
             func_8008EBC4(e);
         }
-        if (arg0->unk6 > e->unk8) {
-            arg0->unk6 = e->unk8;
+        if (arg0->unk6 > e->sizeY) {
+            arg0->unk6 = e->sizeY;
             if (arg0->unk0 == 1) {
                 arg0->unk2 = 0;
             } else {
                 arg0->unk2 = 1;
             }
-            if (e->unkE >= 0) {
-                D_800B4E24[e->unkE].areaMask = 0;
+            if (e->model >= 0) {
+                D_800B4E24[e->model].areaMask = 0;
             }
         } else {
-            e->unk2 -= 0x20;
-            if (e->unkE >= 0) {
-                D_800B4E24[e->unkE].posY -= 0x20;
+            e->y -= 0x20;
+            if (e->model >= 0) {
+                D_800B4E24[e->model].posY -= 0x20;
             }
         }
         break;
     case 0:
         if (func_8008EC38(e, 1, &arg0->unkE) == 0) {
             arg0->unk2 = 2;
-            if (e->unkE >= 0) {
-                D_800B4E24[e->unkE].areaMask = 0xFFFF;
+            if (e->model >= 0) {
+                D_800B4E24[e->model].areaMask = 0xFFFF;
             }
         }
         break;
     case 2:
         arg0->unk6 -= 0x20;
-        if (arg0->unk6 == (e->unk8 / 32 - 4) * 32) {
+        if (arg0->unk6 == (e->sizeY / 32 - 4) * 32) {
             func_8008EBC4(e);
         }
         if (arg0->unk6 < 0) {
@@ -86,9 +73,9 @@ s32 func_8008F19C(Arg *arg0) {
                 arg0->unk2 = 4;
             }
         } else {
-            e->unk2 += 0x20;
-            if (e->unkE >= 0) {
-                D_800B4E24[e->unkE].posY += 0x20;
+            e->y += 0x20;
+            if (e->model >= 0) {
+                D_800B4E24[e->model].posY += 0x20;
             }
         }
         break;

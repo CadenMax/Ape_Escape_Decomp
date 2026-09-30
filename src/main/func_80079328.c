@@ -1,21 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    u8 padC[4];
-    u16 unk10;
-    u8 unk12;
-    u8 pad13[5];
-    u16 unk18;
-    u8 pad1A[0x38 - 0x1A];
-} Ent;
+#include "roomobj.h"
 
 typedef struct Pos {
     s32 x;
@@ -30,15 +16,15 @@ extern Game D_800EC410;
 extern s32 *D_800B2194;
 extern s32 func_8004FFE8(s16, s16 *, s32 *, s32 *);
 extern s32 func_800500F8(s16, s16 *, s32 *, s32 *);
-extern s32 func_80077518(s32, s32 *, Ent *, s32 *);
-extern s32 func_8004F8A4(s32, Ent *, s32 *, s32 *);
+extern s32 func_80077518(s32, s32 *, RoomObj *, s32 *);
+extern s32 func_8004F8A4(s32, RoomObj *, s32 *, s32 *);
 
 s32 func_80079328(Pos *pos, s16 mode) {
     s32 *out = (s32 *)0x1F8000F0;
     s32 *d = (s32 *)0x1F8000FC;
     s32 *r = (s32 *)0x1F800108;
     Game *g;
-    Ent *e;
+    RoomObj *e;
     s16 i;
     u16 f;
     s32 k;
@@ -57,16 +43,16 @@ s32 func_80079328(Pos *pos, s16 mode) {
     g = &D_800EC410;
     for (i = g->roomObjCount - 1; i >= 0; i--) {
         e = &g->roomObjs[i];
-        if ((e->unk18 & 0xF) == 3) {
+        if ((e->flags & 0xF) == 3) {
             continue;
         }
-        if (e->unk18 & 0x8000) {
+        if (e->flags & 0x8000) {
             continue;
         }
-        if (e->unk12 == 9) {
+        if (((u8)e->kind) == 9) {
             continue;
         }
-        f = e->unk10;
+        f = e->shape;
         if ((f & 0xF000) == 0x3000) {
             k = f & 0xFF;
             if ((u32)(k - 0x46) < 4) {
@@ -76,7 +62,7 @@ s32 func_80079328(Pos *pos, s16 mode) {
                 d[0] = pos->x - e->x;
                 d[1] = pos->y - e->y;
                 d[2] = pos->z - e->z;
-                if (func_8004FFE8(k, &e->unk6, d, r) == 0) {
+                if (func_8004FFE8(k, &e->sizeX, d, r) == 0) {
                     continue;
                 }
                 if (pos->y < e->y - *r) {
@@ -90,7 +76,7 @@ s32 func_80079328(Pos *pos, s16 mode) {
                 d[0] = pos->x - e->x;
                 d[1] = pos->y - e->y;
                 d[2] = pos->z - e->z;
-                if (func_800500F8(k, &e->unk6, d, r) == 0) {
+                if (func_800500F8(k, &e->sizeX, d, r) == 0) {
                     continue;
                 }
                 if (pos->y < e->y - *r) {
@@ -101,10 +87,10 @@ s32 func_80079328(Pos *pos, s16 mode) {
                 }
                 pos->unk34 = i;
             } else {
-                if ((e->x - pos->x) * (e->x - pos->x) + (e->z - pos->z) * (e->z - pos->z) >= e->unk6 * e->unk6) {
+                if ((e->x - pos->x) * (e->x - pos->x) + (e->z - pos->z) * (e->z - pos->z) >= e->sizeX * e->sizeX) {
                     continue;
                 }
-                if (pos->y < e->y - e->unk8) {
+                if (pos->y < e->y - e->sizeY) {
                     continue;
                 }
                 if (e->y < pos->y) {
@@ -113,36 +99,36 @@ s32 func_80079328(Pos *pos, s16 mode) {
                 pos->unk34 = i;
             }
         } else if ((f & 0xF000) == 0x4000) {
-            if (pos->x < e->x - e->unk6 || e->x + e->unk6 < pos->x) {
+            if (pos->x < e->x - e->sizeX || e->x + e->sizeX < pos->x) {
                 continue;
             }
-            if (pos->z < e->z - e->unkA || e->z + e->unkA < pos->z) {
+            if (pos->z < e->z - e->sizeZ || e->z + e->sizeZ < pos->z) {
                 continue;
             }
-            if (pos->y < e->y - e->unk8 || e->y < pos->y) {
+            if (pos->y < e->y - e->sizeY || e->y < pos->y) {
                 continue;
             }
             D_800B2194[0] = pos->x;
             D_800B2194[1] = pos->y;
             D_800B2194[2] = pos->z;
-            if (func_80077518(e->unk10, D_800B2194, e, out) > 0) {
+            if (func_80077518(e->shape, D_800B2194, e, out) > 0) {
                 continue;
             }
             pos->unk34 = i;
         } else if ((f & 0xF000) == 0x2000) {
-            if (pos->x < e->x - e->unk6 || e->x + e->unk6 < pos->x) {
+            if (pos->x < e->x - e->sizeX || e->x + e->sizeX < pos->x) {
                 continue;
             }
-            if (pos->z < e->z - e->unkA || e->z + e->unkA < pos->z) {
+            if (pos->z < e->z - e->sizeZ || e->z + e->sizeZ < pos->z) {
                 continue;
             }
-            if (pos->y < e->y - e->unk8 || e->y < pos->y) {
+            if (pos->y < e->y - e->sizeY || e->y < pos->y) {
                 continue;
             }
             D_800B2194[0] = pos->x;
             D_800B2194[1] = pos->y;
             D_800B2194[2] = pos->z;
-            if (func_8004F8A4(e->unk10 & 0xFF, e, D_800B2194, r) == 0) {
+            if (func_8004F8A4(e->shape & 0xFF, e, D_800B2194, r) == 0) {
                 continue;
             }
             if (pos->y < e->y - r[1]) {
@@ -153,13 +139,13 @@ s32 func_80079328(Pos *pos, s16 mode) {
             }
             pos->unk34 = i;
         } else if ((f & 0xF000) == 0) {
-            if (pos->x < e->x - e->unk6 || e->x + e->unk6 < pos->x) {
+            if (pos->x < e->x - e->sizeX || e->x + e->sizeX < pos->x) {
                 continue;
             }
-            if (pos->z < e->z - e->unkA || e->z + e->unkA < pos->z) {
+            if (pos->z < e->z - e->sizeZ || e->z + e->sizeZ < pos->z) {
                 continue;
             }
-            if (pos->y < e->y - e->unk8) {
+            if (pos->y < e->y - e->sizeY) {
                 continue;
             }
             if (e->y < pos->y) {

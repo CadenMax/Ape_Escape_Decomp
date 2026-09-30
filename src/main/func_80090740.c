@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     char unk0[2];
@@ -11,21 +12,15 @@ typedef struct {
     s16 unk10;
 } UnkA80090740;
 
-typedef struct RoomObj {
-    char unk0[0xE];
-    s16 unkE;
-    char unk10[0x28];
-} UnkB80090740;
-
 extern Game D_800EC410;
 
-extern void Sound_PlaySEAt_80087AF8(s32, UnkB80090740 *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void func_8008FD10(s16, UnkA80090740 *);
 extern void func_80090F34(s16, s16, s16, s32);
-extern s32 func_80090834(s32, UnkB80090740 *);
+extern s32 func_80090834(s32, RoomObj *);
 
 s32 func_80090740(UnkA80090740 *arg0) {
-    UnkB80090740 *sp;
+    RoomObj *sp;
 
     sp = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
@@ -34,14 +29,14 @@ s32 func_80090740(UnkA80090740 *arg0) {
             func_8008FD10(arg0->unkC, arg0);
             arg0->unk2 = 1;
             Sound_PlaySEAt_80087AF8(0x75, sp);
-            func_80090F34(sp->unkE, arg0->unk10, arg0->unkE, arg0->unk10);
+            func_80090F34(sp->model, arg0->unk10, arg0->unkE, arg0->unk10);
         }
         break;
     case 1:
         if (func_80090834(1, sp) == 0) {
             func_8008FD10(arg0->unkC, arg0);
             arg0->unk2 = 0;
-            func_80090F34(sp->unkE, arg0->unkE, arg0->unkE, arg0->unk10);
+            func_80090F34(sp->model, arg0->unkE, arg0->unkE, arg0->unk10);
         }
         break;
     }

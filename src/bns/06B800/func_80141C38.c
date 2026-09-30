@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -16,16 +17,6 @@ typedef struct Actor {
     s16 unk16;
 } Actor;
 
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} SubEntry;
-
 extern Game D_800EC410;
 
 extern void EventCam_Start_8004D3BC(s32);
@@ -38,7 +29,7 @@ s32 func_80141C38(Actor *p) {
     s16 st;
     s32 tmp;
     s16 tmr;
-    SubEntry *e;
+    SpawnEntry *e;
 
     idx = p->unk8;
     if (idx < 0) {
@@ -48,8 +39,8 @@ s32 func_80141C38(Actor *p) {
     if (st != 1) {
         if (st < 2) {
             if (st == 0) {
-                e = (SubEntry *)((u8 *)D_800EC410.spawnEntries + idx * 24);
-                tmp = e->unk2;
+                e = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + idx * 24);
+                tmp = e->state;
                 if (tmp == 1) {
                     p->unk2 = tmp;
                     EventCam_Start_8004D3BC(p->unkA - 1);

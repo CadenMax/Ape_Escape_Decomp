@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     u8 pad0[0xC];
@@ -15,17 +16,6 @@ typedef struct {
     Col *unkC;
 } Ent;
 
-typedef struct RoomObj {
-    u8 pad0[0x10];
-    s16 unk10;
-    u8 pad12[2];
-    u16 unk14;
-    u16 unk16;
-    u8 pad18[6];
-    u16 unk1E;
-    u8 pad20[0x18];
-} Thing;
-
 typedef struct {
     u16 id;
     s32 mode;
@@ -35,7 +25,7 @@ typedef s32 (*ColFn)(void *, s32 *, s32 *);
 
 extern Ent *D_800B2190;
 extern s32 *D_800B2194;
-extern Thing *D_800B219C;
+extern RoomObj *D_800B219C;
 extern u8 *D_800B21A0;
 extern ColFn D_800B21C0[];
 extern ColFn D_800B21E8[];
@@ -100,8 +90,8 @@ s32 func_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
             continue;
         }
         *D_800B219C = g->roomObjs[i];
-        d[1] = (u16)D_800B219C->unk10;
-        k2 = D_800B219C->unk10;
+        d[1] = (u16)D_800B219C->shape;
+        k2 = D_800B219C->shape;
         r[0] = 0;
         r[5] = 0;
         r[4] = 0;
@@ -111,18 +101,18 @@ s32 func_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
         if (D_800B21E8[(k2 & 0xF000) >> 12](D_800B219C, d, r) == 0) {
             continue;
         }
-        if (func_80079A88(D_800B219C->unk10, D_800B219C->unk14 & 0x8000) == 0) {
+        if (func_80079A88(((s16)D_800B219C->shape), D_800B219C->colFlags & 0x8000) == 0) {
             continue;
         }
-        if (mode == 2 && (D_800B219C->unk14 & 0x2000)) {
+        if (mode == 2 && (D_800B219C->colFlags & 0x2000)) {
             continue;
         }
-        res = D_800B219C->unk16;
+        res = D_800B219C->surface;
         if (mode == 1) {
             if (func_800723E0(2, &g->roomObjs[i])) {
                 *hit = mode;
                 func_80072394(2, &g->roomObjs[i]);
-                D_800B219C->unk1E = arg0;
+                D_800B219C->contact = arg0;
                 g->roomObjs[i] = *D_800B219C;
             }
             if (res == 10) {

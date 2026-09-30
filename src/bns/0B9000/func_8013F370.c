@@ -1,15 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0x18 - 0x6];
-    u16 unk18;
-    u8 pad1A[0x38 - 0x1A];
-} Unk56;
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -44,28 +36,28 @@ extern void func_80087C0C(s32, s32, s32, void *);
 extern void Sound_StopSE_80088144(s32, s32);
 
 s32 func_8013F370(Ctrl *p) {
-    Unk56 *sp;
+    RoomObj *sp;
     St st;
     SVECTOR v0;
     SVECTOR v1;
     s16 i;
 
     sp = &D_800EC410.roomObjs[p->unk4];
-    sp->unk18 |= 0x8000;
-    st.x = sp->unk0;
-    st.y = sp->unk2 + 0x100;
-    st.z = sp->unk4;
+    sp->flags |= 0x8000;
+    st.x = sp->x;
+    st.y = sp->y + 0x100;
+    st.z = sp->z;
     st.a = p->unkA;
     st.b = p->unkC;
     st.c = p->unkE;
     func_8013F6BC(p->unk8, &st, 0x80);
     for (i = 0; i < 6; i++) {
-        v0.vx = sp->unk0 - p->unkA;
-        v0.vy = sp->unk2 - ((p->unkC - 0x100) * i) / 6;
-        v0.vz = sp->unk4;
-        v1.vx = sp->unk0 + p->unkA;
-        v1.vy = sp->unk2 - ((p->unkC - 0x100) * i) / 6;
-        v1.vz = sp->unk4;
+        v0.vx = sp->x - p->unkA;
+        v0.vy = sp->y - ((p->unkC - 0x100) * i) / 6;
+        v0.vz = sp->z;
+        v1.vx = sp->x + p->unkA;
+        v1.vy = sp->y - ((p->unkC - 0x100) * i) / 6;
+        v1.vz = sp->z;
         func_8006F2D4(&v0, &v1, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
         func_8006F2D4(&v0, &v1, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
     }
@@ -76,7 +68,7 @@ s32 func_8013F370(Ctrl *p) {
         v0.vy = D_800EC2A0_player.posY;
         v0.vz = D_800EC2A0_player.posZ;
     }
-    st.y = sp->unk2 - p->unkC / 2;
+    st.y = sp->y - p->unkC / 2;
     if (func_80046638(v0.vx - st.x, v0.vy - st.y, v0.vz - st.z) < 0x1000) {
         if (p->unk16 < 0) {
             p->unk16 = func_800879B8(1, 0x66);

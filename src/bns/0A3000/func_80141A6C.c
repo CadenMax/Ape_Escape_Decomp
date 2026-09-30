@@ -1,20 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0xE];
-    s16 unkE;
-    u8 pad10[0x8];
-    u16 unk18;
-    u8 pad1A[0x1E];
-} Entity;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0x14];
-} Thing;
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -38,12 +25,12 @@ s32 func_80141A6C(Ctrl *arg0) {
     s32 temp_a0;
     s32 temp_a2;
     s32 temp_v1;
-    Entity *temp_a1;
-    Thing *thing;
+    RoomObj *temp_a1;
+    SpawnEntry *thing;
 
     temp_a1 = D_800EC410.roomObjs + arg0->unk4;
-    temp_a0 = temp_a1->unkE;
-    temp_a1->unk18 = (temp_a1->unk18 & 0xFFF0) | 1;
+    temp_a0 = temp_a1->model;
+    temp_a1->flags = (temp_a1->flags & 0xFFF0) | 1;
     if (temp_a0 >= 0) {
         D_800B4E24[temp_a0].areaMask = 0;
     }
@@ -51,13 +38,13 @@ s32 func_80141A6C(Ctrl *arg0) {
     arg0->unk6 = 0;
     if (temp_v1 >= 0) {
         thing = D_800EC410.spawnEntries + temp_v1;
-        temp_a2 = thing->unk2;
+        temp_a2 = thing->state;
         if (temp_a2 == 1) {
-            temp_a0 = temp_a1->unkE;
+            temp_a0 = temp_a1->model;
             if (temp_a0 >= 0) {
                 D_800B4E24[temp_a0].areaMask = 0xFFFF;
             }
-            temp_a1->unk18 = (temp_a1->unk18 & 0xFFF0) | 2;
+            temp_a1->flags = (temp_a1->flags & 0xFFF0) | 2;
             arg0->unk2 = temp_a2;
             return 0;
         }

@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    u8 pad2[0x6];
-    u16 unk8;
-    u8 padA[0xE];
-} Ent;
+#include "roomobj.h"
 
 typedef struct Row {
     s16 unk0;
@@ -17,7 +11,7 @@ typedef struct Row {
 
 extern Game D_800EC410;
 
-extern void func_8005B150(s32, Ent *);
+extern void func_8005B150(s32, SpawnEntry *);
 
 s32 func_8005AE18(void) {
     Row *row;
@@ -32,7 +26,7 @@ s32 func_8005AE18(void) {
         row = &((Row *)D_800EC410.spawnGroups)[i];
         for (j = 0; j < row->unk0; j++) {
             k = row->unk4 + j;
-            switch (D_800EC410.spawnEntries[k].unk0) {
+            switch (D_800EC410.spawnEntries[k].type) {
             case 2:
                 if (D_800EC410.spawnEntries[k].unk8 >= 0x37 && D_800EC410.spawnEntries[k].unk8 <= 0x3A) {
                     break;

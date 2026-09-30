@@ -2,26 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    u16 unk18;
-    s16 unk1A;
-    s16 unk1C;
-    s16 unk1E;
-    s32 unk20[6];
-} Item;
+#include "roomobj.h"
 
 typedef struct Node {
     s16 unk0;
@@ -51,7 +32,7 @@ extern void func_800147F0(SVECTOR *, s32);
 s32 func_80093A6C(Node *arg0) {
     SVECTOR sp10;
     SVECTOR sp18;
-    Item *item;
+    RoomObj *item;
     Player *c;
     Player *c2;
     s32 dx;
@@ -89,17 +70,17 @@ s32 func_80093A6C(Node *arg0) {
         if (arg0->unk12 > 0) {
             break;
         }
-        dx = item->unk0 - c->posX;
-        dz = item->unk4 - c->posZ;
-        r = item->unk6 + c->unk44 + 0x20;
+        dx = item->x - c->posX;
+        dz = item->z - c->posZ;
+        r = item->sizeX + c->unk44 + 0x20;
         if (dx * dx + dz * dz > r * r) {
             break;
         }
-        y = item->unk2;
+        y = item->y;
         if (y < c->posY) {
             break;
         }
-        if (c->posY < y - item->unk8) {
+        if (c->posY < y - item->sizeY) {
             break;
         }
         if (arg0->unkC > 0) {
@@ -114,9 +95,9 @@ s32 func_80093A6C(Node *arg0) {
         arg0->unkA = 0;
         Pad_Vibrate_8001418C(0, 1, 5);
         c2 = &D_800EC2A0_player;
-        sp10.vx = c2->posX + c2->moveX - item->unk0;
+        sp10.vx = c2->posX + c2->moveX - item->x;
         sp10.vy = 0;
-        sp10.vz = c2->posZ + c2->moveZ - item->unk4;
+        sp10.vz = c2->posZ + c2->moveZ - item->z;
         func_80030200(&sp10, &sp10);
         sp18.vx = c2->moveX;
         sp18.vy = 0;
@@ -157,8 +138,8 @@ s32 func_80093A6C(Node *arg0) {
             arg0->unk8 /= 2;
         }
     check:
-        if ((*D_800B4E24[item->unkE].model & 0xF) == 3) {
-            func_800147F0(&sp10, D_800B4E24[item->unkE].mtx);
+        if ((*D_800B4E24[item->model].model & 0xF) == 3) {
+            func_800147F0(&sp10, D_800B4E24[item->model].mtx);
         }
         break;
     case 3:
@@ -167,7 +148,7 @@ s32 func_80093A6C(Node *arg0) {
             arg0->unkA = 0;
             arg0->unk2 = 0;
         }
-        D_800B4E24[item->unkE].unk18 = arg0->unkA;
+        D_800B4E24[item->model].unk18 = arg0->unkA;
         break;
     }
     return 0;

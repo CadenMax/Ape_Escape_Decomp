@@ -2,7 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
-typedef struct RoomObj { s16 x,y,z,p6,height,pA,pC,index; char pad[0x32 - 0x10]; s16 phase; char tail[4]; } RoomObj;
+#include "roomobj.h"
 typedef struct { s16 p0,state,index,timer,start,end,value; } Actor;
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
@@ -17,13 +17,13 @@ s32 func_80140FE0(Actor* actor) {
     RoomObj* entry = &D_800EC410.roomObjs[actor->index];
     switch (actor->state) {
     case 0:
-        if (actor->start != entry->phase) break;
+        if (actor->start != entry->unk32) break;
         actor->state=1;
         func_801402D8(entry);
         func_801402F8();
         func_8007B3D4(0);
         D_800EC2A0_player.posX=entry->x;
-        D_800EC2A0_player.posY=entry->y-entry->height;
+        D_800EC2A0_player.posY=entry->y-entry->sizeY;
         D_800EC2A0_player.posZ=entry->z;
         D_800EC2A0_player.moveX=0;
         D_800EC2A0_player.moveY=0;
@@ -36,9 +36,9 @@ s32 func_80140FE0(Actor* actor) {
         actor->value=func_80140374(entry);
         break;
     case 3:
-        if (actor->end != entry->phase) break;
+        if (actor->end != entry->unk32) break;
         actor->state=4;
-        if (entry->index >= 0) D_800B4E24[entry->index].areaMask=0;
+        if (entry->model >= 0) D_800B4E24[entry->model].areaMask=0;
         func_801402D8(entry);
         actor->timer=60;
         break;

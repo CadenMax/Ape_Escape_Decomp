@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -12,20 +13,6 @@ typedef struct {
     u8 type;
     u8 pad13;
 } Node;
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0xC];
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
-    u16 unk16;
-    u16 unk18;
-    u8 pad1A[6];
-    u16 unk20;
-    u8 pad22[0x16];
-} Obj;
 
 typedef struct {
     s16 unk0;
@@ -62,7 +49,7 @@ extern s32 (*D_800AF260[])(s32, s16 *, Pos *, s32 *);
 
 extern void func_80071D80(void);
 extern s32 func_80088A94(s16, s16);
-extern s32 func_8004DF58(Obj *, s32, s32, s32);
+extern s32 func_8004DF58(RoomObj *, s32, s32, s32);
 extern s32 func_80079858(s32, s32, s32);
 
 s32 func_8004D8E0(s32 x, s32 y, s32 z) {
@@ -90,7 +77,7 @@ s32 func_8004D8E0(s32 x, s32 y, s32 z) {
     s16 i;
     s16 t;
     s32 ty;
-    Obj *o;
+    RoomObj *o;
     s32 r;
     s32 d;
     s32 w;
@@ -176,13 +163,13 @@ s32 func_8004D8E0(s32 x, s32 y, s32 z) {
     mask = func_80088A94(x, z);
     for (;;) {
         for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
-            o = (Obj *)(i * 0x38 + (s32)D_800EC410.roomObjs);
-            if (!(o->unk20 & mask)) continue;
+            o = (RoomObj *)(i * 0x38 + (s32)D_800EC410.roomObjs);
+            if (!(o->areaMask & mask)) continue;
             if (D_800EC410.unk8298 == i) continue;
-            if (o->unk18 & 0x8000) continue;
+            if (o->flags & 0x8000) continue;
             r = func_8004DF58(o, x, y, z);
             if (r == 0) continue;
-            d = D_800EC410.roomObjs[i].unk2 - r;
+            d = D_800EC410.roomObjs[i].y - r;
             if (d < best) {
                 c40 = D_800AF3CC;
                 c44 = D_800AF3D0;
@@ -202,7 +189,7 @@ s32 func_8004D8E0(s32 x, s32 y, s32 z) {
     if (D_800EC410.unk82A0 == 0) {
         func_80079858(x, y, z);
         if (D_800EC410.unk829C >= 0) {
-            w = D_800EC410.roomObjs[D_800EC410.unk829C].unk12 & 0xF00;
+            w = D_800EC410.roomObjs[D_800EC410.unk829C].kind & 0xF00;
             if (w == 0x400 || w == 0x500) {
                 d = D_800AF3C8->unkA - D_800AF3C8->unk10;
                 if (d < best) {
@@ -222,10 +209,10 @@ s32 func_8004D8E0(s32 x, s32 y, s32 z) {
         }
         D_800AF3C4->unk0 = 1;
         D_800AF3C4->unk2 = bestObj;
-        D_800AF3C4->unk4 = D_800EC410.roomObjs[bestObj].unk10;
-        D_800AF3C4->unk6 = D_800EC410.roomObjs[bestObj].unk12;
-        D_800AF3C4->unk8 = D_800EC410.roomObjs[bestObj].unk14;
-        D_800AF3C4->unkA = D_800EC410.roomObjs[bestObj].unk16;
+        D_800AF3C4->unk4 = D_800EC410.roomObjs[bestObj].shape;
+        D_800AF3C4->unk6 = D_800EC410.roomObjs[bestObj].kind;
+        D_800AF3C4->unk8 = D_800EC410.roomObjs[bestObj].colFlags;
+        D_800AF3C4->unkA = D_800EC410.roomObjs[bestObj].surface;
         D_800AF3C4->unkC = c40;
         D_800AF3C4->unkE = c44;
         return best;

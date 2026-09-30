@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    short unk00[0x19];
-    short unk32;
-    short unk34;
-    short unk36;
-} Entry;
+#include "roomobj.h"
 
 typedef struct {
     int unk0;
@@ -20,7 +14,7 @@ extern Game D_800EC410;
 extern short D_801434D2;
 
 int func_80141C70(Arg *arg) {
-    Entry *e;
+    RoomObj *e;
     int val;
 
     e = D_800EC410.roomObjs + arg->unk4;

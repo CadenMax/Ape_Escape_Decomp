@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Arg {
     /* 0x00 */ s16 unk0;
@@ -11,20 +12,12 @@ typedef struct Arg {
     /* 0x0A */ s16 unkA;
 } Arg;
 
-typedef struct RoomObj {
-    /* 0x00 */ u8 pad0[0xE];
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ u8 pad10[8];
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ u8 pad1A[0x1E];
-} Entity;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8013F9C0(Arg *arg0) {
-    Entity *e;
-    Entity *e2;
+    RoomObj *e;
+    RoomObj *e2;
 
     e = &D_800EC410.roomObjs[arg0->unk4];
     if (arg0->unk8 == 0) {
@@ -32,15 +25,15 @@ s32 func_8013F9C0(Arg *arg0) {
         arg0->unk6 = 0;
     } else {
         arg0->unk2 = 1;
-        if (e->unkE >= 0) {
-            D_800B4E24[e->unkE].areaMask = 0;
+        if (e->model >= 0) {
+            D_800B4E24[e->model].areaMask = 0;
         }
-        e->unk18 |= 0x8000;
+        e->flags |= 0x8000;
         if (arg0->unkA >= 0) {
             e2 = &D_800EC410.roomObjs[arg0->unkA];
-            e2->unk18 |= 0x8000;
-            if (e2->unkE >= 0) {
-                D_800B4E24[e2->unkE].areaMask = 0;
+            e2->flags |= 0x8000;
+            if (e2->model >= 0) {
+                D_800B4E24[e2->model].areaMask = 0;
             }
         }
     }

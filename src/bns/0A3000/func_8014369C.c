@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Entity {
     s16 unk0;
@@ -16,12 +17,6 @@ typedef struct Entity {
     s16 unk14;
 } Entity;
 
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 pad[10];
-} SubA;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
@@ -32,7 +27,7 @@ extern void func_80087534(void);
 extern void func_80087C7C(s32, s32, s32, s32);
 
 s32 func_8014369C(Entity *arg0) {
-    SubA *p;
+    SpawnEntry *p;
     s32 temp;
     s16 t;
     s16 st;
@@ -41,7 +36,7 @@ s32 func_8014369C(Entity *arg0) {
     switch (st) {
     case 0:
         p = D_800EC410.spawnEntries + arg0->unk8;
-        temp = p->unk2;
+        temp = p->state;
         if (temp == 1) {
             arg0->unk2 = temp;
             arg0->unk6 = 0x12C;

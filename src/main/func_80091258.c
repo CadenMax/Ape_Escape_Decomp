@@ -1,15 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0x18];
-    s16 unk1E;
-    u8 pad20[0x18];
-} UnkEntity;
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -29,7 +21,7 @@ extern void func_80071814(s32 arg0, s32 arg1);
 extern void func_80069944(s32 arg0, s16 arg1, s16 arg2, s16 arg3);
 
 s32 func_80091258(Arg91258 *arg0) {
-    UnkEntity *ent;
+    RoomObj *ent;
     s32 angle;
     u8 mode;
 
@@ -39,7 +31,7 @@ s32 func_80091258(Arg91258 *arg0) {
     }
 
     ent = &D_800EC410.roomObjs[arg0->unk4];
-    angle = func_80046638(D_800EC2A0_player.posX - ent->unk0, D_800EC2A0_player.posY - ent->unk2, D_800EC2A0_player.posZ - ent->unk4);
+    angle = func_80046638(D_800EC2A0_player.posX - ent->x, D_800EC2A0_player.posY - ent->y, D_800EC2A0_player.posZ - ent->z);
     switch (arg0->unk2) {
     case 0:
         if (angle < arg0->unkE) {
@@ -52,9 +44,9 @@ s32 func_80091258(Arg91258 *arg0) {
         }
         break;
     case 1:
-        if (angle < arg0->unkE && ent->unk1E >= 0 && arg0->unk10 == 0) {
+        if (angle < arg0->unkE && ent->contact >= 0 && arg0->unk10 == 0) {
             func_80071814(arg0->unk14, arg0->unk12);
-            func_80069944(0x112, ent->unk0, ent->unk2 - 0xBE, ent->unk4);
+            func_80069944(0x112, ent->x, ent->y - 0xBE, ent->z);
         }
         break;
     case 2:
@@ -62,9 +54,9 @@ s32 func_80091258(Arg91258 *arg0) {
     case 3:
         if (arg0->unkE < angle) {
             arg0->unk2 = 0;
-        } else if (ent->unk1E >= 0) {
+        } else if (ent->contact >= 0) {
             func_80071814(arg0->unk14, arg0->unk12);
-            func_80069944(0x112, ent->unk0, ent->unk2 - 0xBE, ent->unk4);
+            func_80069944(0x112, ent->x, ent->y - 0xBE, ent->z);
         }
         break;
     }

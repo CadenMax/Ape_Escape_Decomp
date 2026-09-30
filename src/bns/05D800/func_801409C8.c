@@ -1,14 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    char pad0[0xE];
-    s16 unkE;
-    char pad10[8];
-    u16 unk18;
-    char pad1A[0x1E];
-} Entry;
+#include "roomobj.h"
 
 typedef struct Thing {
     char pad0[6];
@@ -29,7 +22,7 @@ s32 func_801409C8(Thing *arg0) {
     s16 sp[8];
     s32 num;
     s32 den;
-    Entry *e;
+    RoomObj *e;
 
     arg0->unk6 = arg0->unk6 + 1;
     if ((s16)arg0->unk6 < (s16)arg0->unkA * 2) {
@@ -46,8 +39,8 @@ s32 func_801409C8(Thing *arg0) {
             den = (s16)arg0->unk14 * 2;
             if ((num % den) == 0) {
                 e = &D_800EC410.roomObjs[sp[num / den]];
-                e->unk18 = (e->unk18 & 0xFFF0) | 2;
-                D_800B4E24[e->unkE].areaMask = 0xFFFF;
+                e->flags = (e->flags & 0xFFF0) | 2;
+                D_800B4E24[e->model].areaMask = 0xFFFF;
             }
         }
     }

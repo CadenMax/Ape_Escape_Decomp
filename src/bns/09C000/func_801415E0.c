@@ -1,14 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s8 pad0[0xE];
-    s16 unkE;
-    s8 pad10[0x22];
-    s16 unk32;
-    s8 pad34[4];
-} Obj;
+#include "roomobj.h"
 
 typedef struct Snd {
     s16 unk0;
@@ -50,10 +43,10 @@ extern void Game_Transition_8005D130(s32, s32, s32);
 extern void func_80011F6C(s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void Effect_Spawn_80069918(s32, Obj *);
+extern void Effect_Spawn_80069918(s32, RoomObj *);
 
 s32 func_801415E0(Arg *arg0) {
-    Obj *obj;
+    RoomObj *obj;
     s16 e;
 
     obj = &D_800EC410.roomObjs[arg0->unk4];
@@ -93,7 +86,7 @@ s32 func_801415E0(Arg *arg0) {
                 Sound_PlaySE_800878D0(0x8B);
             }
             obj = &D_800EC410.roomObjs[arg0->unkA];
-            e = obj->unkE;
+            e = obj->model;
             if (e >= 0) {
                 D_800B4E24[e].areaMask = 0;
                 Effect_Spawn_80069918(0x102, obj);
@@ -105,7 +98,7 @@ s32 func_801415E0(Arg *arg0) {
     case 1:
         if ((++arg0->unk6 % 10) == 0) {
             Camera_Shake_80048A20(1);
-            if (obj->unkE >= 0) {
+            if (obj->model >= 0) {
                 Effect_Spawn_80069918(0x102, obj);
                 Sound_PlaySE_800878D0(0x4D);
                 Sound_PlaySE_800878D0(0x5F);
@@ -130,7 +123,7 @@ s32 func_801415E0(Arg *arg0) {
     case 2:
         if ((++arg0->unk6 % 10) == 0) {
             Camera_Shake_80048A20(1);
-            if (obj->unkE >= 0) {
+            if (obj->model >= 0) {
                 Effect_Spawn_80069918(0x102, obj);
                 Sound_PlaySE_800878D0(0x4D);
                 Sound_PlaySE_800878D0(0x5F);

@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0x32];
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-} Entity;
+#include "roomobj.h"
 
 typedef struct Actor {
     s32 unk0;
@@ -15,10 +9,10 @@ typedef struct Actor {
 } Actor;
 
 extern Game D_800EC410;
-extern void Sound_PlaySEAt_80087AF8(s32, Entity *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 s32 func_80140E40(Actor *arg0) {
-    Entity *e;
+    RoomObj *e;
     s16 id;
 
     e = &D_800EC410.roomObjs[arg0->unk4];

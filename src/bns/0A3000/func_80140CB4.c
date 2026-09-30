@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Arg0 {
     s16 unk0;
@@ -17,50 +18,16 @@ typedef struct Arg0 {
     s16 unk16;
 } Arg0;
 
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10[4];
-    u16 unk18;
-    s16 unk1A[4];
-    s16 unk22;
-    s16 unk24;
-    s16 unk26;
-    u16 unk28;
-    s16 unk2A[7];
-} ObjB;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-} Node;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern s16 func_800879B8(s32, s32);
-extern void func_80087C0C(s32, s32, s32, ObjB *);
+extern void func_80087C0C(s32, s32, s32, RoomObj *);
 extern void Sound_StopSE_80088144(s32, s32);
 
 s32 func_80140CB4(Arg0 *arg0) {
-    ObjB *obj;
-    Node *n;
+    RoomObj *obj;
+    SpawnEntry *n;
     s32 val;
     s32 c;
 
@@ -68,11 +35,11 @@ s32 func_80140CB4(Arg0 *arg0) {
     obj = &D_800EC410.roomObjs[arg0->unk4];
     if (arg0->unk8 >= 0) {
         n = &D_800EC410.spawnEntries[arg0->unk8];
-        val = n->unk16;
+        val = n->count;
     }
     if (arg0->unkA >= 0) {
         n = &D_800EC410.spawnEntries[arg0->unkA];
-        val -= n->unk16;
+        val -= n->count;
     }
     c = arg0->unkC;
     if (val > c) {
@@ -90,9 +57,9 @@ s32 func_80140CB4(Arg0 *arg0) {
         Sound_StopSE_80088144(0x7F, arg0->unk16);
         arg0->unk16 = -1;
     }
-    obj->unk4 = obj->unk28 - val;
-    if (obj->unkE >= 0) {
-        D_800B4E24[obj->unkE].posZ = obj->unk28 - val;
+    obj->z = obj->baseZ - val;
+    if (obj->model >= 0) {
+        D_800B4E24[obj->model].posZ = obj->baseZ - val;
     }
     return 0;
 }

@@ -1,17 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ u8 pad6[0x24];
-    /* 0x2A */ s16 unk2A;
-    /* 0x2C */ u8 pad2C[6];
-    /* 0x32 */ s16 unk32;
-    /* 0x34 */ u8 pad34[4];
-} Ent;
+#include "roomobj.h"
 
 typedef struct Obj {
     /* 0x00 */ s16 unk0;
@@ -35,10 +25,10 @@ extern u8 D_800E69C8;
 extern s32 func_80046638(s32, s32, s32);
 extern s32 func_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_80087C0C(s32, s32, s32, Ent *);
+extern void func_80087C0C(s32, s32, s32, RoomObj *);
 
 s32 func_8013EDD0(Obj *arg0) {
-    Ent *ent;
+    RoomObj *ent;
     SVECTOR pos;
     s32 t;
 
@@ -66,7 +56,7 @@ s32 func_8013EDD0(Obj *arg0) {
         pos.vy = D_800EC2A0_player.posY;
         pos.vz = D_800EC2A0_player.posZ;
     }
-    if (func_80046638(pos.vx - ent->unk0, pos.vy - ent->unk2, pos.vz - ent->unk4) < 0x1800) {
+    if (func_80046638(pos.vx - ent->x, pos.vy - ent->y, pos.vz - ent->z) < 0x1800) {
         if (arg0->unk16 < 0) {
             arg0->unk16 = func_800879B8(1, 0x7D);
         } else {

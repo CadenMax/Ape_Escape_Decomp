@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "roomobj.h"
 
-typedef struct RoomObj {
+typedef struct Body {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -17,12 +18,12 @@ typedef struct RoomObj {
     u8 pad30[0x34 - 0x30];
     s16 unk34;
     u8 pad36[2];
-} Thing;
+} Body;
 
 typedef struct Node {
     s16 unk0;
     s16 unk2;
-    Thing *unk4;
+    Body *unk4;
     s32 unk8;
     struct Node *unkC;
     struct Node *unk10;
@@ -47,24 +48,24 @@ extern s16 D_800B21A4;
 extern s16 D_800B21A8;
 extern s16 D_800B21AA;
 extern s16 D_800B21AC;
-extern Thing *D_800B2198;
+extern Body *D_800B2198;
 extern Unk800F4410 D_800F4410;
 extern Lim D_800EC060;
 extern s16 D_800EC388;
 extern s32 D_800B2210;
 
 extern void func_800724B4(void);
-extern void func_80072334(Thing *);
-extern s32 func_80072078(Thing *);
-extern s32 func_800730AC(s16, Thing *);
-extern void func_80072C48(Thing *);
-extern void func_80072A74(Thing *);
-extern void func_80072D88(Thing *);
-extern void func_80072E24(Thing *);
-extern s32 func_800734B0(s16, Thing *);
-extern void func_80072E2C(Thing *, s16, s32);
+extern void func_80072334(Body *);
+extern s32 func_80072078(Body *);
+extern s32 func_800730AC(s16, Body *);
+extern void func_80072C48(Body *);
+extern void func_80072A74(Body *);
+extern void func_80072D88(Body *);
+extern void func_80072E24(Body *);
+extern s32 func_800734B0(s16, Body *);
+extern void func_80072E2C(Body *, s16, s32);
 extern void func_80063F24(void);
-extern void func_80079328(Thing *, s32);
+extern void func_80079328(Body *, s32);
 extern void func_8007780C(Node *);
 extern void func_800780E8(s16, Node *);
 extern void func_80078918(s16, Node *);
@@ -75,7 +76,7 @@ extern void func_80072448(void);
 s32 func_800724DC(void) {
     Node *n;
     Node *next;
-    Thing *o;
+    Body *o;
     Game *g;
     s32 i;
     s32 t;
@@ -91,7 +92,7 @@ s32 func_800724DC(void) {
     g = &D_800EC410;
     g->unk8298 = -1;
     for (i = g->roomObjCount - 1; i >= 0; i--) {
-        g->roomObjs[i].unk1E = -1;
+        g->roomObjs[i].contact = -1;
     }
     func_800724B4();
     for (; n != 0; n = next) {

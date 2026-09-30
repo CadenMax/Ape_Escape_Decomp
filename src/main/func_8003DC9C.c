@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "monkey.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     u32 unk0;
@@ -32,11 +33,6 @@ typedef struct {
     u16 pad2;
     u32 pad4;
 } Key;
-
-typedef struct RoomObj {
-    s16 x, y, z;
-    u8 pad6[0x38 - 6];
-} Spawn;
 
 extern Monkey *D_800B4DC8_curMonkey;
 extern Surface *D_800B4DC0;

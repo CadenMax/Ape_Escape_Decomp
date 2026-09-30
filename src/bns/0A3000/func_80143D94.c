@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s8  unk4[0x14];
-} Unk18;
+#include "roomobj.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -18,11 +13,11 @@ extern Game D_800EC410;
 
 s32 func_80143D94(Actor *arg0) {
     Actor *actor = arg0;
-    Unk18 *p;
+    SpawnEntry *p;
 
     if (actor->unk2 == 0) {
         p = D_800EC410.spawnEntries + actor->unkC;
-        if (p->unk2 == 1) {
+        if (p->state == 1) {
             actor->unk2 = 5;
         }
     }

@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s8  pad4[0x14];
-} Entry;
+#include "roomobj.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -30,7 +25,7 @@ extern void Sound_StopSE_80088144(s32 arg0, s32 arg1);
 s32 func_8013DC5C(Actor *arg0) {
     s16 temp;
     s32 v;
-    Entry *p;
+    SpawnEntry *p;
 
     temp = arg0->unk8;
     if (temp < 0) {
@@ -40,7 +35,7 @@ s32 func_8013DC5C(Actor *arg0) {
     case 0:
         p = D_800EC410.spawnEntries;
         p += temp;
-        v = p->unk2;
+        v = p->state;
         if (v == 1) {
             arg0->unk12 = func_800879B8(0, 0xB9);
             EventCam_Start_8004D3BC(arg0->unkC - 1);

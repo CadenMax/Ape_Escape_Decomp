@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -13,45 +14,28 @@ typedef struct Ctrl {
     s16 unkE;
 } Ctrl;
 
-typedef struct RoomObj {
-    u8 pad0[0xE];
-    s16 unkE;
-    u8 pad10[0x18 - 0x10];
-    u16 unk18;
-    u8 pad1A[0x32 - 0x1A];
-    s16 unk32;
-    u8 pad34[4];
-} Obj;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0x12];
-} Ent;
-
 extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern RoomModel *D_800B4E24;
-extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 s32 func_8013D6D0(Ctrl *c) {
-    Obj *obj = &D_800EC410.roomObjs[c->index];
-    Ent *e;
+    RoomObj *obj = &D_800EC410.roomObjs[c->index];
+    SpawnEntry *e;
 
     switch (c->state) {
     case 0:
         break;
     case 1:
         if (c->unk6 == 0 && D_800EC2F8 == c->index) {
-            obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
+            obj->flags = (obj->flags & 0xFFF0) | 2;
             c->unk6 = 1;
             c->state = 2;
             e = &D_800EC410.spawnEntries[c->unkE];
-            e->unk2 = 2;
-            obj = &D_800EC410.roomObjs[e->unk4];
-            if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].areaMask = 0xFFFF;
+            e->state = 2;
+            obj = &D_800EC410.roomObjs[e->roomObj];
+            if (obj->model >= 0) {
+                D_800B4E24[obj->model].areaMask = 0xFFFF;
             }
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         } else if (D_800EC2F8 < 0 && c->unk6 != 0) {
@@ -63,9 +47,9 @@ s32 func_8013D6D0(Ctrl *c) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
         if (obj->unk32 >= c->unkC * 2 + 1) {
-            obj->unk18 = (obj->unk18 & 0xFFF0) | 1;
+            obj->flags = (obj->flags & 0xFFF0) | 1;
             e = &D_800EC410.spawnEntries[c->unkE];
-            e->unk2 = 5;
+            e->state = 5;
             c->state = 1;
             Sound_PlaySEAt_80087AF8(0x9C, obj);
             c->unk6 = (D_800EC2F8 == c->index);

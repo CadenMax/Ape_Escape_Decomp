@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Entity {
     s16 unk0;
@@ -12,11 +13,6 @@ typedef struct Entity {
     s16 unkE;
     s16 unk10;
 } Entity;
-
-typedef struct SpawnEntry {
-    s8 pad[0x16];
-    s16 unk16;
-} SpawnEntry;
 
 extern Game D_800EC410;
 extern void func_8008FD10(s32, Entity *);
@@ -32,7 +28,7 @@ s32 func_8013EE2C(Entity *arg0) {
                 SpawnEntry *e;
 
                 e = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + arg0->unk8 * sizeof(SpawnEntry));
-                if (e->unk16 > arg0->unkA) {
+                if (e->count > arg0->unkA) {
                     if (D_800EC410.unk8158 == 8) {
                         arg0->state = 1;
                     }

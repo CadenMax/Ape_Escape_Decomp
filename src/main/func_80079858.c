@@ -1,28 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    u16 unk12;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
-    s16 unk1A;
-    s16 unk1C;
-    u8 pad1E[0x2A - 0x1E];
-    s16 unk2A;
-    s16 unk2C;
-    s16 unk2E;
-    u8 pad30[0x38 - 0x30];
-} Box;
+#include "roomobj.h"
 
 typedef struct Out {
     u16 unk0;
@@ -44,7 +22,7 @@ extern Game D_800EC410;
 
 s32 func_80079858(s32 x, s32 y, s32 z) {
     Out *out;
-    Box *box;
+    RoomObj *box;
     s16 i;
     s32 ret;
     s16 f;
@@ -73,17 +51,17 @@ s32 func_80079858(s32 x, s32 y, s32 z) {
     D_800EC410.unk829C = -1;
     for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
         box = &D_800EC410.roomObjs[i];
-        fl = box->unk12;
+        fl = box->kind;
         f = fl;
         if ((f & 0xFF) != 9) continue;
-        if (x < box->unk0 - box->unk6) continue;
-        if (box->unk0 + box->unk6 < x) continue;
-        if (z < box->unk4 - box->unkA) continue;
-        if (box->unk4 + box->unkA < z) continue;
-        if (y < box->unk2 - box->unk8) continue;
-        top = box->unk2;
-        h = box->unk8;
-        if (box->unk2 < y) continue;
+        if (x < box->x - box->sizeX) continue;
+        if (box->x + box->sizeX < x) continue;
+        if (z < box->z - box->sizeZ) continue;
+        if (box->z + box->sizeZ < z) continue;
+        if (y < box->y - box->sizeY) continue;
+        top = box->y;
+        h = box->sizeY;
+        if (box->y < y) continue;
         f = (f & 0xF00) << 4;
         out->unk10 = h;
         fd = top - h;
@@ -100,13 +78,13 @@ s32 func_80079858(s32 x, s32 y, s32 z) {
         }
         out->unk0 = f | v;
         out->unk2 = box->unk1C;
-        out->unk4 = box->unk14;
-        out->unk6 = box->unk16;
-        out->unk8 = box->unk0;
-        out->unkA = box->unk2;
-        out->unkC = box->unk4;
-        out->unkE = box->unk6;
-        out->unk12 = box->unkA;
+        out->unk4 = box->colFlags;
+        out->unk6 = box->surface;
+        out->unk8 = box->x;
+        out->unkA = box->y;
+        out->unkC = box->z;
+        out->unkE = box->sizeX;
+        out->unk12 = box->sizeZ;
         out->unk14 = box->unk2A * 0x1000;
         out->unk16 = box->unk2C * 0x1000;
         out->unk18 = box->unk2E * 0x1000;

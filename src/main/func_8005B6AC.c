@@ -1,9 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    u8 data[0x18];
-} Obj;
+#include "roomobj.h"
 
 typedef struct {
     s16 count;
@@ -13,7 +10,7 @@ typedef struct {
 
 typedef struct {
     s32 unk0;
-    s32 (*fn)(Obj *);
+    s32 (*fn)(SpawnEntry *);
     Group *grp;
 } Entry;
 

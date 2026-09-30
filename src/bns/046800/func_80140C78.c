@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0x18];
-    u16 unk18;
-    u8 pad1A[0x1E];
-} Entry;
+#include "roomobj.h"
 
 extern Game D_800EC410;
 
@@ -28,52 +23,52 @@ extern void func_80091CE4(s16, s16, s16);
 
 s32 func_80140C78(Arg *arg0) {
     s16 t;
-    Entry *e;
+    RoomObj *e;
 
     if (arg0->unkA == 0) {
         arg0->unk2 = 0;
         t = arg0->unkC;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
-            e->unk18 = (e->unk18 & 0xFFF0) | 1;
+            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e->flags = (e->flags & 0xFFF0) | 1;
         }
         t = arg0->unkE;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
-            e->unk18 |= 0x8000;
+            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e->flags |= 0x8000;
         }
         t = arg0->unk10;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
-            e->unk18 = (e->unk18 & 0xFFF0) | 1;
+            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e->flags = (e->flags & 0xFFF0) | 1;
         }
         t = arg0->unk12;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
-            e->unk18 |= 0x8000;
+            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e->flags |= 0x8000;
         }
         arg0->unk6 = 0;
     } else {
         arg0->unk2 = 2;
         t = arg0->unkC;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
-            e->unk18 |= 0x8000;
+            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e->flags |= 0x8000;
         }
         t = arg0->unkE;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
-            e->unk18 = (e->unk18 & 0xFFF0) | 1;
+            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e->flags = (e->flags & 0xFFF0) | 1;
         }
         t = arg0->unk10;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
-            e->unk18 |= 0x8000;
+            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e->flags |= 0x8000;
         }
         t = arg0->unk12;
         if (t >= 0) {
-            e = (Entry *)((u8 *)D_800EC410.roomObjs + t * 0x38);
-            e->unk18 = (e->unk18 & 0xFFF0) | 1;
+            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e->flags = (e->flags & 0xFFF0) | 1;
         }
         arg0->unk6 = 0x400;
         func_80091CE4(arg0->unk8, arg0->unk14, 0x400);

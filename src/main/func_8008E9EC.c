@@ -1,19 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ u8 pad10[0x8];
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ u8 pad1A[0x1E];
-} Thing;
+#include "roomobj.h"
 
 typedef struct Arg {
     /* 0x00 */ s16 unk0;
@@ -28,24 +15,24 @@ typedef struct Arg {
 
 extern Game D_800EC410;
 
-extern s32 func_8008EC38(Thing *, s16, s16 *);
+extern s32 func_8008EC38(RoomObj *, s16, s16 *);
 extern void func_8008F3E8(Arg *, s16);
-extern void func_8008EBC4(Thing *);
-extern void func_8008EDDC(Thing *, s16, s32);
+extern void func_8008EBC4(RoomObj *);
+extern void func_8008EDDC(RoomObj *, s16, s32);
 
 s32 func_8008E9EC(Arg *arg0) {
-    Thing *e;
+    RoomObj *e;
 
     e = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 3:
         if (func_8008EC38(e, 0, &arg0->unkE) != 0) {
-            e->unk18 |= 0x8000;
+            e->flags |= 0x8000;
             arg0->unk2 = 5;
         }
         break;
     case 5:
-        func_8008F3E8(arg0, e->unkE);
+        func_8008F3E8(arg0, e->model);
         arg0->unk6 += 0x20;
         if (arg0->unk6 == 0xC0) {
             func_8008EBC4(e);
@@ -61,12 +48,12 @@ s32 func_8008E9EC(Arg *arg0) {
         break;
     case 0:
         if (func_8008EC38(e, 0, &arg0->unkE) == 0) {
-            e->unk18 |= 0x8000;
+            e->flags |= 0x8000;
             arg0->unk2 = 2;
         }
         break;
     case 2:
-        func_8008F3E8(arg0, e->unkE);
+        func_8008F3E8(arg0, e->model);
         arg0->unk6 -= 0x20;
         if (arg0->unk6 == 0x340) {
             func_8008EBC4(e);
@@ -79,7 +66,7 @@ s32 func_8008E9EC(Arg *arg0) {
                 arg0->unk2 = 4;
             }
             arg0->unk6 = 0;
-            e->unk18 &= 0x7FFF;
+            e->flags &= 0x7FFF;
         }
         break;
     case 1:

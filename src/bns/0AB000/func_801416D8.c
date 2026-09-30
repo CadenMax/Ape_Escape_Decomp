@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -14,20 +15,12 @@ typedef struct Actor {
     s16 unk12;
 } Actor;
 
-typedef struct RoomObj {
-    u8 unk0[0x18];
-    u16 unk18;
-    u8 unk1A[0x18];
-    s16 unk32;
-    u8 unk34[4];
-} Obj;
-
 extern Game D_800EC410;
 extern s16 D_800EC2F8;
-extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 s32 func_801416D8(Actor *arg0) {
-    Obj *obj;
+    RoomObj *obj;
     s16 state;
     s16 idx;
     s16 tmp;
@@ -39,7 +32,7 @@ s32 func_801416D8(Actor *arg0) {
     case 0:
         if (D_800EC2F8 == idx) {
             if (arg0->unk6 == 0) {
-                obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
+                obj->flags = (obj->flags & 0xFFF0) | 2;
                 arg0->unk6 = 1;
                 arg0->state = 3;
                 Sound_PlaySEAt_80087AF8(0x9C, obj);
@@ -54,7 +47,7 @@ s32 func_801416D8(Actor *arg0) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
         if (obj->unk32 >= (arg0->unkE * 2) + 1) {
-            obj->unk18 = (obj->unk18 & 0xFFF0) | 1;
+            obj->flags = (obj->flags & 0xFFF0) | 1;
             arg0->state = 0;
             Sound_PlaySEAt_80087AF8(0x9C, obj);
             arg0->unk6 = (D_800EC2F8 == arg0->index);

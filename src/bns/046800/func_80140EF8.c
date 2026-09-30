@@ -1,13 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0x18];
-    u16 flags;
-    u8 pad1A[0x1E - 0x1A];
-    s16 unk1E;
-    u8 pad20[0x38 - 0x20];
-} Obj;
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -29,12 +22,12 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void func_80091CE4(s32, s32, s32);
 
 s32 func_80140EF8(Ctrl *ctrl) {
-    Obj *obj;
+    RoomObj *obj;
 
     switch (ctrl->state) {
     case 0:
         obj = &D_800EC410.roomObjs[ctrl->unk10];
-        if (obj->unk1E >= 0) {
+        if (obj->contact >= 0) {
             ctrl->state = 1;
             obj->flags |= 0x8000;
             obj = &D_800EC410.roomObjs[ctrl->unkC];
@@ -57,7 +50,7 @@ s32 func_80140EF8(Ctrl *ctrl) {
         break;
     case 2:
         obj = &D_800EC410.roomObjs[ctrl->unk12];
-        if (obj->unk1E >= 0) {
+        if (obj->contact >= 0) {
             ctrl->state = 3;
             obj->flags |= 0x8000;
             obj = &D_800EC410.roomObjs[ctrl->unkE];

@@ -1,22 +1,12 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0[9];
-    u8 unk12;
-    u8 unk13;
-    s16 unk14[2];
-    u16 unk18;
-    s16 unk1A[11];
-    s16 unk30;
-    s16 unk32[3];
-} Thing;
+#include "roomobj.h"
 
 extern Game D_800EC410;
-extern Thing *D_800B3400;
-extern void (*D_800B3404[])(Thing *, s16);
+extern RoomObj *D_800B3400;
+extern void (*D_800B3404[])(RoomObj *, s16);
 extern s32 D_800B3440;
-extern s32 func_8008B8D8(Thing *, s16);
+extern s32 func_8008B8D8(RoomObj *, s16);
 
 s32 func_80088B98(void) {
     s32 i;
@@ -27,17 +17,17 @@ s32 func_80088B98(void) {
     }
     for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
         D_800B3440 = i;
-        if ((D_800EC410.roomObjs[i].unk18 & 0xF) == 3) {
+        if ((D_800EC410.roomObjs[i].flags & 0xF) == 3) {
             continue;
         }
-        if ((D_800EC410.roomObjs[i].unk18 & 0xF) == 1) {
-            if (D_800EC410.roomObjs[i].unk30 >= 0) {
+        if ((D_800EC410.roomObjs[i].flags & 0xF) == 1) {
+            if (D_800EC410.roomObjs[i].link >= 0) {
                 func_8008B8D8(&D_800EC410.roomObjs[i], i);
             }
             continue;
         }
         *D_800B3400 = D_800EC410.roomObjs[i];
-        k = D_800B3400->unk12;
+        k = D_800B3400->kind;
         if (k < 2) {
             D_800EC410.unk8298 = i;
         }

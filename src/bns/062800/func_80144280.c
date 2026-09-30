@@ -1,22 +1,13 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Actor {
     s16 unk0;
     s16 unk2;
     s16 unk4;
 } Actor;
-
-typedef struct RoomObj {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    u8 padC[0x38 - 0xC];
-} Ent38;
 
 typedef struct Eff {
     VECTOR pos;
@@ -38,13 +29,13 @@ s32 func_80144280(Actor *arg0) {
     u8 unused[16];
     SVECTOR rot;
     VECTOR pos;
-    Ent38 *ent;
+    RoomObj *ent;
     Eff *p;
 
     ent = &D_800EC410.roomObjs[arg0->unk4];
-    if (ent->unk6 >= ABS(D_800EC2A0_player.posX - ent->x)) {
-        if (ent->unkA >= ABS(D_800EC2A0_player.posZ - ent->z)) {
-            if (ABS((D_800EC2A0_player.posY - D_800EC2A0_player.height / 2) - (ent->y - ent->unk8 / 2)) <= ent->unk8 / 2 + D_800EC2A0_player.height / 2) {
+    if (ent->sizeX >= ABS(D_800EC2A0_player.posX - ent->x)) {
+        if (ent->sizeZ >= ABS(D_800EC2A0_player.posZ - ent->z)) {
+            if (ABS((D_800EC2A0_player.posY - D_800EC2A0_player.height / 2) - (ent->y - ent->sizeY / 2)) <= ent->sizeY / 2 + D_800EC2A0_player.height / 2) {
                 rot.vy = 0;
                 rot.vz = 0;
                 if (D_800EC2A0_player.posX < ent->x) {

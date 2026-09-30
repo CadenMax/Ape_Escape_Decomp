@@ -1,23 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ u16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ u16 unk12;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ s16 pad[15];
-} SubEntity;
+#include "roomobj.h"
 
 typedef struct Arg {
     /* 0x00 */ s16 unk0;
@@ -37,27 +21,27 @@ extern RoomModel *D_800B4E24;
 extern s32 func_8008FD10(s32, Arg *);
 
 s32 func_8013DE90(Arg *arg0) {
-    SubEntity *sp;
+    RoomObj *sp;
     s32 idx;
     s32 idx2;
 
     sp = &D_800EC410.roomObjs[arg0->unk4];
-    sp->unk18 = (sp->unk18 & 0xFFF0) | 1;
+    sp->flags = (sp->flags & 0xFFF0) | 1;
     if (arg0->unk8 == 0) {
         arg0->unk2 = 0;
         arg0->unk6 = 0;
-        sp->unk14 = 1;
-        sp->unk12 = (sp->unk12 & 0xF0FF) | 0x500;
+        sp->colFlags = 1;
+        sp->kind = (sp->kind & 0xF0FF) | 0x500;
     } else {
         arg0->unk2 = 2;
         func_8008FD10(arg0->unkC, arg0);
-        idx = sp->unkE;
+        idx = sp->model;
         if (idx >= 0) {
             D_800B4E24[idx].areaMask = 0;
         }
-        sp->unk12 = sp->unk12 & 0xF0FF;
-        idx2 = sp->unkE;
-        sp->unk2 = sp->unk2 + arg0->unk10;
+        sp->kind = sp->kind & 0xF0FF;
+        idx2 = sp->model;
+        sp->y = sp->y + arg0->unk10;
         if (idx2 >= 0) {
             D_800B4E24[idx2].posY = D_800B4E24[idx2].posY + arg0->unk10;
         }

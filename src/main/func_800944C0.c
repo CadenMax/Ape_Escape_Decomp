@@ -1,19 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u8 pad6[8];
-    s16 unkE;
-    u8 pad10[8];
-    u16 unk18;
-    u8 pad1A[0x32 - 0x1A];
-    s16 unk32;
-    u8 pad34[4];
-} Thing;
+#include "roomobj.h"
 
 typedef struct Arg {
     s16 unk0;
@@ -34,26 +22,26 @@ extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern RoomModel *D_800B4E24;
 
-extern s32 func_80094F3C(Thing *);
-extern void Sound_PlaySEAt_80087AF8(s32, Thing *);
+extern s32 func_80094F3C(RoomObj *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 func_80094A9C(s16, s16);
-extern s32 func_80094C4C(s16, Thing *, s16 *);
+extern s32 func_80094C4C(s16, RoomObj *, s16 *);
 extern s32 func_80094B28(s32);
 
 s32 func_800944C0(Arg *a) {
-    Thing *e;
+    RoomObj *e;
 
     e = &D_800EC410.roomObjs[a->unk4];
     switch (a->unk2) {
     case 0:
         if (D_800EC2F8 == a->unk4 || func_80094F3C(e) != 0) {
             if (a->unk6 == 0) {
-                e->unk18 = (e->unk18 & 0xFFF0) | 2;
+                e->flags = (e->flags & 0xFFF0) | 2;
                 a->unk6 = 1;
                 a->unk2 = 1;
-                a->unk12 = e->unk0;
-                a->unk14 = e->unk2;
-                a->unk16 = e->unk4;
+                a->unk12 = e->x;
+                a->unk14 = e->y;
+                a->unk16 = e->z;
                 Sound_PlaySEAt_80087AF8(0x9C, e);
                 if (a->unkA >= 0) {
                     func_80094A9C(a->unkA, 1);
@@ -72,7 +60,7 @@ s32 func_800944C0(Arg *a) {
         if (e->unk32 < a->unkC * 2 + 1) {
             break;
         }
-        e->unk18 = (e->unk18 & 0xFFF0) | 1;
+        e->flags = (e->flags & 0xFFF0) | 1;
         a->unk2 = 2;
         Sound_PlaySEAt_80087AF8(0x9C, e);
         a->unk6 = D_800EC2F8 == a->unk4;
@@ -80,12 +68,12 @@ s32 func_800944C0(Arg *a) {
     case 2:
         if (D_800EC2F8 == a->unk4 || func_80094F3C(e) != 0) {
             if (a->unk6 == 0) {
-                e->unk18 = (e->unk18 & 0xFFF0) | 2;
+                e->flags = (e->flags & 0xFFF0) | 2;
                 a->unk2 = 3;
                 a->unk6 = 1;
-                a->unk12 = e->unk0;
-                a->unk14 = e->unk2;
-                a->unk16 = e->unk4;
+                a->unk12 = e->x;
+                a->unk14 = e->y;
+                a->unk16 = e->z;
                 Sound_PlaySEAt_80087AF8(0x9C, e);
                 if (a->unkA >= 0) {
                     func_80094A9C(a->unkA, 3);
@@ -104,7 +92,7 @@ s32 func_800944C0(Arg *a) {
         if (e->unk32 != 1) {
             break;
         }
-        e->unk18 = (e->unk18 & 0xFFF0) | 1;
+        e->flags = (e->flags & 0xFFF0) | 1;
         a->unk2 = 0;
         Sound_PlaySEAt_80087AF8(0x9C, e);
         a->unk6 = D_800EC2F8 == a->unk4;
@@ -114,7 +102,7 @@ s32 func_800944C0(Arg *a) {
 }
 
 s32 func_8009476C(Arg *a) {
-    Thing *e;
+    RoomObj *e;
     s32 r;
 
     e = &D_800EC410.roomObjs[a->unk4];
@@ -123,12 +111,12 @@ s32 func_8009476C(Arg *a) {
         r = func_80094B28(a->unkA);
         if (a->unk6 == 0) {
             if (D_800EC2F8 == a->unk4 || func_80094F3C(e) != 0 || r != 0) {
-                e->unk18 = (e->unk18 & 0xFFF0) | 2;
+                e->flags = (e->flags & 0xFFF0) | 2;
                 a->unk6 = 1;
                 a->unk2 = 1;
-                a->unkE = e->unk0;
-                a->unk10 = e->unk2;
-                a->unk12 = e->unk4;
+                a->unkE = e->x;
+                a->unk10 = e->y;
+                a->unk12 = e->z;
                 Sound_PlaySEAt_80087AF8(0x9C, e);
                 break;
             }
@@ -142,7 +130,7 @@ s32 func_8009476C(Arg *a) {
         if (e->unk32 < a->unkC * 2 + 1) {
             break;
         }
-        e->unk18 = (e->unk18 & 0xFFF0) | 1;
+        e->flags = (e->flags & 0xFFF0) | 1;
         a->unk2 = 0;
         Sound_PlaySEAt_80087AF8(0x9C, e);
         if (a->unkA >= 0) {
@@ -159,32 +147,32 @@ s32 func_8009476C(Arg *a) {
 }
 
 s32 func_80094930(Arg *a) {
-    Thing *e;
+    RoomObj *e;
 
     e = &D_800EC410.roomObjs[a->unk4];
-    e->unk18 = (e->unk18 & 0xFFF0) | 1;
+    e->flags = (e->flags & 0xFFF0) | 1;
     a->unk6 = 0;
     a->unk2 = a->unk14;
-    if (a->unk8 == 0 && e->unkE >= 0) {
-        D_800B4E24[e->unkE].areaMask = 0;
+    if (a->unk8 == 0 && e->model >= 0) {
+        D_800B4E24[e->model].areaMask = 0;
     }
     if (a->unk14 == 1) {
-        if (e->unkE >= 0) {
-            D_800B4E24[e->unkE].areaMask = 0xFFFF;
+        if (e->model >= 0) {
+            D_800B4E24[e->model].areaMask = 0xFFFF;
         }
-        e->unk18 = (e->unk18 & 0xFFF0) | 2;
+        e->flags = (e->flags & 0xFFF0) | 2;
     }
     return 0;
 }
 
 s32 func_800949F8(Arg *a) {
-    Thing *e;
+    RoomObj *e;
 
     e = &D_800EC410.roomObjs[a->unk4];
     if (a->unk2 == 1) {
         func_80094C4C(a->unkA, e, &a->unkE);
         if (e->unk32 >= a->unkC * 2) {
-            e->unk18 = (e->unk18 & 0xFFF0) | 1;
+            e->flags = (e->flags & 0xFFF0) | 1;
             a->unk2 = 2;
         }
     }

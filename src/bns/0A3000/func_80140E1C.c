@@ -1,24 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    u8  pad8[0x1C];
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
-    u8  pad2A[0xE];
-} Entity38;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8  pad6[0x12];
-} Node18;
+#include "roomobj.h"
 
 typedef struct WorkArg {
     s16 unk0;
@@ -38,23 +20,23 @@ extern Game D_800EC410;
 extern u16 D_800AE9D0;
 
 s32 func_80140E1C(WorkArg *arg0) {
-    Entity38 *ent;
-    Node18 *node;
+    RoomObj *ent;
+    SpawnEntry *node;
     s32 t;
     s32 v;
 
     ent = &D_800EC410.roomObjs[arg0->unk4];
-    ent->unk24 = ent->unk0;
-    ent->unk26 = ent->unk2;
-    ent->unk28 = ent->unk4;
+    ent->baseX = ent->x;
+    ent->baseY = ent->y;
+    ent->baseZ = ent->z;
     arg0->unk2 = 0;
     arg0->unk6 = 0;
     if (arg0->unk8 >= 0) {
         node = D_800EC410.spawnEntries + arg0->unk8;
-        ent = &D_800EC410.roomObjs[node->unk4];
+        ent = &D_800EC410.roomObjs[node->roomObj];
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        arg0->unk10 = ent->unk24;
-        arg0->unk12 = ent->unk26;
+        arg0->unk10 = ent->baseX;
+        arg0->unk12 = ent->baseY;
         t = ((s32) (D_800AE9D0 >> 8) * 0x740) / 256;
         v = t - 0x3A0;
         arg0->unk14 = v;

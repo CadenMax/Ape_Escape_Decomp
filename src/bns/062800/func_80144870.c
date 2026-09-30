@@ -1,9 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    char pad[0x38];
-} Elem;
+#include "roomobj.h"
 
 typedef struct Arg {
     char pad0[4];
@@ -14,7 +11,7 @@ typedef struct Arg {
 
 extern Game D_800EC410;
 
-extern s32 func_80087C0C(s32, s32, s32, Elem *);
+extern s32 func_80087C0C(s32, s32, s32, RoomObj *);
 
 s32 func_80144870(Arg *arg0) {
     func_80087C0C(0xB1, arg0->unk8, 0x1000, &D_800EC410.roomObjs[arg0->unk4]);

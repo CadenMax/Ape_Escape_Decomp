@@ -1,18 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    char pad0[2];
-    s16 unk2;
-    char pad4[4];
-    s16 unk8;
-    char padA[4];
-    s16 unkE;
-    char pad10[8];
-    u16 unk18;
-    char pad1A[0x1E];
-} Entry38;
+#include "roomobj.h"
 
 typedef struct Actor {
     char pad0[2];
@@ -26,10 +15,10 @@ typedef struct Actor {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void Sound_PlaySE_800878D0(s32, Entry38 *);
+extern void Sound_PlaySE_800878D0(s32, RoomObj *);
 
 s32 func_80142164(Actor *arg0) {
-    Entry38 *entry;
+    RoomObj *entry;
     s16 val;
     s16 div;
     s16 state;
@@ -50,24 +39,24 @@ s32 func_80142164(Actor *arg0) {
     }
     val = arg0->unk6 + 0x20;
     arg0->unk6 = val;
-    if (entry->unk8 < val) {
-        arg0->unk6 = entry->unk8;
+    if (entry->sizeY < val) {
+        arg0->unk6 = entry->sizeY;
         arg0->unk2 = 1;
         arg0->unkA = 0x2000;
-        if (entry->unkE >= 0) {
-            D_800B4E24[entry->unkE].areaMask = 0;
+        if (entry->model >= 0) {
+            D_800B4E24[entry->model].areaMask = 0;
         }
-        entry->unk18 |= 0x8000;
+        entry->flags |= 0x8000;
     } else {
-        entry->unk2 -= 0x20;
-        div = entry->unk8 / 32;
+        entry->y -= 0x20;
+        div = entry->sizeY / 32;
         arg0->unkA += 0x2000 / div;
         if (arg0->unkA > 0x2000) {
             arg0->unkA = 0x2000;
         }
     }
-    if (entry->unkE >= 0) {
-        D_800B4E24[entry->unkE].unk18 = arg0->unkA;
+    if (entry->model >= 0) {
+        D_800B4E24[entry->model].unk18 = arg0->unkA;
     }
 end:
     return 0;

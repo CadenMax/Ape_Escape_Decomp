@@ -1,35 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ u16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ s16 unk04;
-    /* 0x06 */ s16 unk06;
-    /* 0x08 */ s16 unk08;
-    /* 0x0A */ s16 unk0A;
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ s16 unk0E;
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 unk12;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ s16 unk1A;
-    /* 0x1C */ s16 unk1C;
-    /* 0x1E */ s16 unk1E;
-    /* 0x20 */ s16 unk20;
-    /* 0x22 */ s16 unk22;
-    /* 0x24 */ u16 unk24;
-    /* 0x26 */ s16 unk26[9];
-} Entity;
-
-typedef struct SpawnEntry {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ s16 unk04[10];
-} AnimEntry;
+#include "roomobj.h"
 
 typedef struct Cmd {
     /* 0x00 */ s16 unk00;
@@ -46,24 +18,24 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8013F330(Cmd *arg0) {
-    Entity *ent;
-    AnimEntry *anim;
+    RoomObj *ent;
+    SpawnEntry *anim;
     s32 idx;
     u16 val;
 
     ent = &D_800EC410.roomObjs[arg0->unk04];
-    ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
+    ent->flags = (ent->flags & 0xFFF0) | 1;
     anim = &D_800EC410.spawnEntries[arg0->unk08];
-    if (anim->unk02 == 0) {
+    if (anim->state == 0) {
         arg0->unk02 = 0;
         arg0->unk06 = 0;
-        ent->unk24 = ent->unk00;
+        ent->baseX = ent->x;
     } else {
         arg0->unk06 = 0;
         arg0->unk02 = 2;
-        val = ent->unk00 + (arg0->unk0A * arg0->unk0E);
-        idx = ent->unk0E;
-        ent->unk00 = val;
+        val = ent->x + (arg0->unk0A * arg0->unk0E);
+        idx = ent->model;
+        ent->x = val;
         if (idx >= 0) {
             D_800B4E24[idx].posX = val;
         }

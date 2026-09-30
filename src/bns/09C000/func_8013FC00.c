@@ -1,19 +1,11 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
     s16 unk2;
 } Pair;
-
-typedef struct RoomObj {
-    u8 pad0[0xC];
-    u16 unkC;
-    u8 pad1[0x32 - 0xE];
-    u16 unk32;
-    s16 unk34;
-    s16 unk36;
-} RoomObj;
 
 typedef struct {
     s32 unk0;

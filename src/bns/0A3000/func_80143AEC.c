@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4[10];
-} Entry;
+#include "roomobj.h"
 
 typedef struct Obj {
     s32 unk0;
@@ -25,11 +20,11 @@ extern void func_800A3650(s32, s32, s32);
 
 s32 func_80143AEC(Obj *arg0) {
     s16 sp10[3];
-    Entry *p;
+    SpawnEntry *p;
 
     if (D_800EC410.room == 0x4E) {
-        p = (Entry *)((s32)D_800EC410.spawnEntries + arg0->unkE * sizeof(Entry));
-        if (p->unk2 != 0) {
+        p = (SpawnEntry *)((s32)D_800EC410.spawnEntries + arg0->unkE * sizeof(SpawnEntry));
+        if (p->state != 0) {
             if (arg0->unk8 < 0) {
                 arg0->unk8 = func_800879B8(1, 0x91);
             } else {

@@ -1,22 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ u8 pad10[0x14];
-    /* 0x24 */ s16 unk24;
-    /* 0x26 */ s16 unk26;
-    /* 0x28 */ s16 unk28;
-    /* 0x2A */ u8 pad2A[0xE];
-} Thing;
+#include "roomobj.h"
 
 typedef struct Arg {
     /* 0x00 */ s16 unk0;
@@ -34,12 +19,12 @@ typedef struct Arg {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern s32 func_8008FBB0(Thing *, s16, s16);
-extern s32 func_8008EC38(Thing *, s32, s16 *);
-extern void func_8008EBC4(Thing *);
+extern s32 func_8008FBB0(RoomObj *, s16, s16);
+extern s32 func_8008EC38(RoomObj *, s32, s16 *);
+extern void func_8008EBC4(RoomObj *);
 
 s32 func_8008F9B4(Arg *arg0) {
-    Thing *e;
+    RoomObj *e;
 
     e = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
@@ -60,8 +45,8 @@ s32 func_8008F9B4(Arg *arg0) {
             } else {
                 arg0->unk2 = 1;
             }
-            if (e->unkE >= 0) {
-                D_800B4E24[e->unkE].areaMask = 0;
+            if (e->model >= 0) {
+                D_800B4E24[e->model].areaMask = 0;
             }
         } else {
             func_8008FBB0(e, arg0->unk8, 0x20);
@@ -70,8 +55,8 @@ s32 func_8008F9B4(Arg *arg0) {
     case 0:
         if (func_8008EC38(e, 2, &arg0->unkE) == 0) {
             arg0->unk2 = 2;
-            if (e->unkE >= 0) {
-                D_800B4E24[e->unkE].areaMask = 0xFFFF;
+            if (e->model >= 0) {
+                D_800B4E24[e->model].areaMask = 0xFFFF;
             }
         }
         break;

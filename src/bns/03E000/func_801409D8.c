@@ -1,13 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ u8 pad0[0x10];
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 unk12;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ u8 pad16[0x22];
-} Entry;
+#include "roomobj.h"
 
 typedef struct Arg0 {
     /* 0x00 */ s16 unk0;
@@ -25,12 +18,12 @@ typedef struct Arg0 {
 } Arg0;
 
 extern Game D_800EC410;
-extern void Sound_PlaySEAt_80087AF8(s32, Entry *);
-extern s16 func_80092404(Arg0 *, Entry *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
+extern s16 func_80092404(Arg0 *, RoomObj *);
 extern void func_80091CE4(s32, s32, s32);
 
 s32 func_801409D8(Arg0 *arg0) {
-    Entry *e;
+    RoomObj *e;
     s32 state;
 
     e = D_800EC410.roomObjs + arg0->unk4;
@@ -66,11 +59,11 @@ state3:
     }
 
 done:
-    e->unk10 = func_80092404(arg0, e);
+    e->shape = func_80092404(arg0, e);
     if (arg0->unkA / 2 < arg0->unk16) {
-        e->unk14 = 0xE;
+        e->colFlags = 0xE;
     } else {
-        e->unk14 = 6;
+        e->colFlags = 6;
     }
     if (arg0->unk8 == 1) {
         func_80091CE4(3, arg0->unkC, arg0->unk16);

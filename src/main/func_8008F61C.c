@@ -1,33 +1,11 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     u16 x, y, z;
 } Vec16_3_8F61C;
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    u16 unk16;
-    char pad18[0xC];
-    Vec16_3_8F61C unk24;
-    char pad2A[0xE];
-} Entity8F61C;
-
-typedef struct SpawnEntry {
-    char pad0[0x16];
-    s16 unk16;
-} Item8F61C;
 
 typedef struct {
     s16 unk0;
@@ -45,15 +23,15 @@ typedef struct {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void Sound_PlaySEAt_80087AF8(s32, Entity8F61C *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 func_8005BBB8(s32);
 extern s32 func_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 extern void func_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
 
 s32 func_8008F61C(Arg8F61C *arg0) {
-    Entity8F61C *ent;
-    Item8F61C *item;
+    RoomObj *ent;
+    SpawnEntry *item;
     s32 idx0;
     s32 idx1;
     s32 idx2;
@@ -67,30 +45,30 @@ s32 func_8008F61C(Arg8F61C *arg0) {
     idx0 = arg0->unkE;
     if (idx0 >= 0) {
         item = &D_800EC410.spawnEntries[idx0];
-        sum = item->unk16;
+        sum = item->count;
     }
     idx1 = arg0->unk10;
     if (idx1 >= 0) {
         item = &D_800EC410.spawnEntries[idx1];
-        sum += item->unk16;
+        sum += item->count;
     }
 
-    if (ent->unk8 < sum) {
-        idx2 = ent->unkE;
+    if (ent->sizeY < sum) {
+        idx2 = ent->model;
         if (idx2 >= 0) {
             D_800B4E24[idx2].areaMask = 0;
         }
         arg0->unk2 = 0;
     } else if (sum <= 0) {
         if (arg0->unk2 == 5) {
-            res = func_8005BBB8(ent->unk16);
+            res = func_8005BBB8(ent->surface);
             if (res >= 0) {
                 Sound_PlaySEAt_80087AF8(res, ent);
             }
         }
         arg0->unk2 = 3;
     } else {
-        idx3 = ent->unkE;
+        idx3 = ent->model;
         if (idx3 >= 0) {
             D_800B4E24[idx3].areaMask = 0xFFFF;
         }
@@ -101,7 +79,7 @@ s32 func_8008F61C(Arg8F61C *arg0) {
         if (arg0->unk12 < 0) {
             arg0->unk12 = func_800879B8(1, 0x7F);
         } else {
-            func_80087C0C(0x7F, arg0->unk12, 0x1800, &ent->unk24);
+            func_80087C0C(0x7F, arg0->unk12, 0x1800, (Vec16_3_8F61C *)&ent->baseX);
         }
     } else {
         if (arg0->unk12 >= 0) {
@@ -110,10 +88,10 @@ s32 func_8008F61C(Arg8F61C *arg0) {
         }
     }
 
-    idx4 = ent->unkE;
-    ent->unk2 = ent->unk24.y - sum;
+    idx4 = ent->model;
+    ent->y = ent->baseY - sum;
     if (idx4 >= 0) {
-        D_800B4E24[idx4].posY = ent->unk24.y - sum;
+        D_800B4E24[idx4].posY = ent->baseY - sum;
     }
     return 0;
 }

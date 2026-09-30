@@ -1,51 +1,21 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    u8 pad10[2];
-    u16 unk12;
-    s16 unk14;
-    u8 pad16[2];
-    u16 unk18;
-    u8 pad1A[0x1E];
-} Thing;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    u16 unk8;
-    u16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    u8 pad14[4];
-} Arg;
+#include "roomobj.h"
 
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void func_8008EDDC(Thing *, s16, s32);
-extern void Sound_PlaySEAt_80087AF8(s32, Thing *);
+extern void func_8008EDDC(RoomObj *, s16, s32);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void func_80090F34(s32, s32, s32, s32);
-extern void func_80090310(Arg *);
+extern void func_80090310(SpawnEntry *);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_801414A0(Arg *);
+extern void func_801414A0(SpawnEntry *);
 
-s32 func_8008FD10(s16 idx, Arg *other) {
-    Arg *s;
-    Thing *e;
+s32 func_8008FD10(s16 idx, SpawnEntry *other) {
+    SpawnEntry *s;
+    RoomObj *e;
     s32 x;
     s32 y;
 
@@ -53,186 +23,186 @@ s32 func_8008FD10(s16 idx, Arg *other) {
         return 0;
     }
     s = &D_800EC410.spawnEntries[idx];
-    e = &D_800EC410.roomObjs[s->unk4];
-    switch (s->unk0) {
+    e = &D_800EC410.roomObjs[s->roomObj];
+    switch (s->type) {
     case 101:
-        switch (s->unk2) {
+        switch (s->state) {
         case 4:
-            if (s->unk8 < 8) {
-                s->unk2 = 5;
-                e->unk18 |= 0x8000;
+            if (((u16)s->unk8) < 8) {
+                s->state = 5;
+                e->flags |= 0x8000;
                 break;
             }
-            if (other->unk2 == 0) {
-                s->unk2 = 5;
+            if (other->state == 0) {
+                s->state = 5;
             }
             break;
         case 5:
-            if (s->unk8 < 8) {
-                e->unk18 |= 0x8000;
-                s->unk2 = 2;
+            if (((u16)s->unk8) < 8) {
+                e->flags |= 0x8000;
+                s->state = 2;
                 func_8008EDDC(e, s->unk8, 2);
                 break;
             }
-            if (other->unk2 == 1) {
-                s->unk2 = 2;
+            if (other->state == 1) {
+                s->state = 2;
             }
             break;
         case 2:
-            if (s->unk8 < 8) {
-                e->unk18 |= 0x8000;
-                s->unk2 = 5;
+            if (((u16)s->unk8) < 8) {
+                e->flags |= 0x8000;
+                s->state = 5;
                 func_8008EDDC(e, s->unk8, 5);
                 break;
             }
-            if (other->unk2 == 0) {
-                s->unk2 = 5;
+            if (other->state == 0) {
+                s->state = 5;
             }
             break;
         case 1:
-            if (s->unk8 < 8) {
-                e->unk18 |= 0x8000;
-                s->unk2 = 2;
+            if (((u16)s->unk8) < 8) {
+                e->flags |= 0x8000;
+                s->state = 2;
                 break;
             }
-            if (other->unk2 == 1) {
-                if (e->unkE >= 0) {
-                    D_800B4E24[e->unkE].areaMask = 0xFFFF;
+            if (other->state == 1) {
+                if (e->model >= 0) {
+                    D_800B4E24[e->model].areaMask = 0xFFFF;
                 }
-                s->unk2 = 2;
+                s->state = 2;
             }
             break;
         }
         break;
     case 2:
-        if ((u32)(s->unk8 - 0x2E) < 4) {
+        if ((u32)(((u16)s->unk8) - 0x2E) < 4) {
             Sound_PlaySEAt_80087AF8(0x75, e);
-            if (s->unk2 == 2) {
+            if (s->state == 2) {
                 y = 0;
                 x = s->unkE;
-                s->unk2 = 0;
+                s->state = 0;
                 goto call;
-            } else if (s->unk2 == 0) {
+            } else if (s->state == 0) {
                 x = s->unk12;
                 y = 0;
-                s->unk2 = 2;
+                s->state = 2;
                 goto call;
             }
         }
         break;
     case 38:
     case 39:
-        if (s->unk2 == 4) {
-            s->unk2 = 5;
-            e->unk18 |= 0x8000;
+        if (s->state == 4) {
+            s->state = 5;
+            e->flags |= 0x8000;
         }
         break;
     case 3:
     case 20:
-        if (s->unk2 == 0) {
-            s->unk2 = 1;
-        } else if (s->unk2 == 2) {
-            s->unk2 = 3;
+        if (s->state == 0) {
+            s->state = 1;
+        } else if (s->state == 2) {
+            s->state = 3;
         } else {
             break;
         }
-        e->unk18 |= 0x8000;
+        e->flags |= 0x8000;
         break;
     case 22:
         if (D_800EC410.level == 6 || D_800EC410.room == 0x65) {
             Sound_PlaySEAt_80087AF8(0xB0, e);
         }
     case 6:
-        s->unk2 = 1;
-        if (e->unkE >= 0) {
-            D_800B4E24[e->unkE].areaMask = 0xFFFF;
+        s->state = 1;
+        if (e->model >= 0) {
+            D_800B4E24[e->model].areaMask = 0xFFFF;
         }
-        e->unk18 = (e->unk18 & 0xFFF0) | 2;
+        e->flags = (e->flags & 0xFFF0) | 2;
         break;
     case 10:
         func_80090310(s);
         break;
     case 5:
-        e->unk14 = s->unkA;
-        e->unk12 &= 0xF0FF;
+        e->colFlags = s->unkA;
+        e->kind &= 0xF0FF;
         if (s->unkA & 0xE) {
-            e->unk12 |= 0x400;
+            e->kind |= 0x400;
         } else {
-            e->unk12 |= 0x500;
+            e->kind |= 0x500;
         }
         func_8008FD10(s->unkC, s);
-        s->unk2 = 2;
+        s->state = 2;
         if (D_800EC410.room == 0x10) {
             Sound_PlaySE_800878D0(0xB0);
         }
         break;
     case 25:
-        s->unk2 = 1;
-        s->unkE = e->unk0;
-        s->unk10 = e->unk2;
-        s->unk12 = e->unk4;
-        e->unk18 = (e->unk18 & 0xFFF0) | 2;
+        s->state = 1;
+        s->unkE = e->x;
+        s->unk10 = e->y;
+        s->unk12 = e->z;
+        e->flags = (e->flags & 0xFFF0) | 2;
         break;
     case 44:
-        s->unk2 = 2;
-        e->unk18 = (e->unk18 & 0xFFF0) | 2;
+        s->state = 2;
+        e->flags = (e->flags & 0xFFF0) | 2;
         break;
     case 26:
     case 29:
-        if (other->unk2 == 0) {
-            s->unk2 = 1;
+        if (other->state == 0) {
+            s->state = 1;
         } else {
-            s->unk2 = 2;
+            s->state = 2;
         }
         if (D_800EC410.room == 0x15) {
             Sound_PlaySEAt_80087AF8(0x9B, e);
         }
         break;
     case 36:
-        if (other->unk2 == 0 && s->unk2 == 0) {
-            s->unk2 = 1;
+        if (other->state == 0 && s->state == 0) {
+            s->state = 1;
         }
         s = &D_800EC410.spawnEntries[idx + 1];
-        if (other->unk2 == 0 && s->unk2 == 0) {
-            s->unk2 = 1;
+        if (other->state == 0 && s->state == 0) {
+            s->state = 1;
         }
         break;
     case 31:
-        if (other->unk2 == 0 && s->unk2 == 0) {
-            s->unk2 = 1;
+        if (other->state == 0 && s->state == 0) {
+            s->state = 1;
         }
         break;
     case 40:
-        if (other->unk2 == 0 && s->unk2 == 0) {
-            s->unk2 = 1;
-            e->unk18 = (e->unk18 & 0xFFF0) | 2;
+        if (other->state == 0 && s->state == 0) {
+            s->state = 1;
+            e->flags = (e->flags & 0xFFF0) | 2;
         }
         break;
     case 7:
-        s->unk2 = 1;
+        s->state = 1;
         break;
     case 27:
-        if ((other->unk2 == 0 && other->unk0 == 2) || other->unk0 == 0x1B) {
+        if ((other->state == 0 && other->type == 2) || other->type == 0x1B) {
             func_8008FD10(s->unkC, s);
-            s->unk2 = 1;
+            s->state = 1;
         }
         break;
     case 28:
         y = 0;
-        if (other->unk2 == 0) {
+        if (other->state == 0) {
             x = s->unk10;
         } else {
             x = s->unkE;
         }
     call:
-        func_80090F34(e->unkE, x, x, y);
+        func_80090F34(e->model, x, x, y);
         break;
     case 30:
-        { Arg *t = &D_800EC410.spawnEntries[(s16)s->unk8]; t->unk2 = 5; }
-        { Arg *t = &D_800EC410.spawnEntries[(s16)s->unkA]; t->unk2 = 5; }
+        { SpawnEntry *t = &D_800EC410.spawnEntries[(s16)s->unk8]; t->state = 5; }
+        { SpawnEntry *t = &D_800EC410.spawnEntries[(s16)s->unkA]; t->state = 5; }
         break;
     case 41:
-        if (s->unk2 == 0) {
+        if (s->state == 0) {
             func_801414A0(s);
         }
         break;

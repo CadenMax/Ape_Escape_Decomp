@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "roomobj.h"
 typedef struct { s16 p0,state,p4,timer,p8,pA,index,limit,ready; } Actor;
-typedef struct SpawnEntry { s16 p0,state; char pad[20]; } Entry;
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2CC;
@@ -34,7 +34,7 @@ s32 func_801437E8(Actor* actor) {
         break;
     case 3:
         if (actor->ready != 0) {
-            Entry* entry;
+            SpawnEntry* entry;
             actor->state=4;
             entry=&D_800EC410.spawnEntries[actor->index];
             if (entry->state == 4) {

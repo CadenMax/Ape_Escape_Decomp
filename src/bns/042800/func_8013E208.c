@@ -1,17 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 x, y, z;
-    u8 pad6[8];
-    s16 unkE;
-    u8 pad10[8];
-    u16 unk18;
-    u8 pad1A[4];
-    s16 unk1E;
-    u8 pad20[0x18];
-} Obj;
+#include "roomobj.h"
 
 typedef struct {
     s16 unk0;
@@ -27,16 +17,16 @@ extern RoomModel *D_800B4E24;
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32 arg0);
 extern void func_80015CE8(void *arg0, s32 arg1);
-extern void func_8006AAC0(Obj *arg0, s16 arg1, s32 arg2);
+extern void func_8006AAC0(RoomObj *arg0, s16 arg1, s32 arg2);
 extern void func_8006AB70(void);
-extern void func_80070310(Obj *, void *);
+extern void func_80070310(RoomObj *, void *);
 extern void func_8006B450(s32, s32, s32);
-extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern u8 D_8013E980[];
-extern void func_80091678(Obj *arg0, Arg *arg1);
+extern void func_80091678(RoomObj *arg0, Arg *arg1);
 
 s32 func_8013E208(Arg *arg0) {
-    Obj *obj;
+    RoomObj *obj;
     s16 t;
     s16 v;
     s32 idx;
@@ -45,7 +35,7 @@ s32 func_8013E208(Arg *arg0) {
     if (arg0->unk2 != 0) {
         goto end;
     }
-    t = obj->unk1E;
+    t = obj->contact;
     if (t >= 0) {
         func_8006AB70();
         arg0->unk8[1]++;
@@ -54,9 +44,9 @@ s32 func_8013E208(Arg *arg0) {
             idx = (u8) arg0->unk6;
             if (idx >= 8 || (v = arg0->unk8[idx]) < 0) {
                 arg0->unk2 = 2;
-                obj->unk18 |= 0x8000;
-                if (obj->unkE >= 0) {
-                    D_800B4E24[obj->unkE].areaMask = 0;
+                obj->flags |= 0x8000;
+                if (obj->model >= 0) {
+                    D_800B4E24[obj->model].areaMask = 0;
                     Camera_Shake_80048A20(2);
                     func_80070310(obj, D_8013E980);
                     func_8006B450(obj->x, obj->y, obj->z);
@@ -68,8 +58,8 @@ s32 func_8013E208(Arg *arg0) {
                 goto end;
             }
 
-            if (obj->unkE >= 0) {
-                func_80015CE8(&D_800B4E24[obj->unkE], v);
+            if (obj->model >= 0) {
+                func_80015CE8(&D_800B4E24[obj->model], v);
             }
             arg0->unk6++;
         }

@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    unsigned char pad0[0x30];
-    short link;
-    unsigned char pad32[6];
-} Object;
+#include "roomobj.h"
 
 typedef struct {
     short type;
@@ -13,12 +8,6 @@ typedef struct {
     short value;
     unsigned char pad6[0xA];
 } Link;
-
-typedef struct SpawnEntry {
-    short field0;
-    short state;
-    unsigned char pad4[0x14];
-} Entry;
 
 typedef struct {
     short field0;
@@ -33,8 +22,8 @@ extern Game D_800EC410;
 
 int func_8013E59C(Task *task)
 {
-    Entry *entry = &D_800EC410.spawnEntries[task->entry];
-    Object *object;
+    SpawnEntry *entry = &D_800EC410.spawnEntries[task->entry];
+    RoomObj *object;
     Link *link;
     if (entry->state != 0) {
         task->state = 1;

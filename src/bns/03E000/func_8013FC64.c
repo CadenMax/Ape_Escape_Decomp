@@ -1,18 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0x1C];
-    s16 unk1C;
-    u8 pad1E[0x38 - 0x1E];
-} Obj;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0x14];
-} Ent;
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -46,7 +35,7 @@ extern void func_8002FCE0(SVECTOR *, s32);
 s32 func_8013FC64(Ctrl *c) {
     SVECTOR rot;
     SVECTOR pos;
-    Obj *obj;
+    RoomObj *obj;
     RoomModel *node;
     s32 a, b;
     s32 spd;
@@ -54,10 +43,10 @@ s32 func_8013FC64(Ctrl *c) {
 
     obj = &D_800EC410.roomObjs[c->unk4];
     if (c->unk8 >= 0) {
-        a = D_800EC410.spawnEntries[c->unk8].unk2;
+        a = D_800EC410.spawnEntries[c->unk8].state;
     }
     if (c->unkA >= 0) {
-        b = D_800EC410.spawnEntries[c->unkA].unk2;
+        b = D_800EC410.spawnEntries[c->unkA].state;
     }
     if (a == 1 || b == 1) {
         if (c->state == 2) {

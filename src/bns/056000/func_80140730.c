@@ -2,19 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0xE - 0x6];
-    s16 unkE;
-    u8 pad10[0x18 - 0x10];
-    u16 unk18;
-    u8 pad1A[0x26 - 0x1A];
-    s16 unk26;
-    u8 pad28[0x38 - 0x28];
-} Obj;
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -31,11 +19,11 @@ extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern Player D_800EC2A0_player;
 extern RoomModel *D_800B4E24;
-extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 func_800303E0(s32);
 
 s32 func_80140730(Ctrl *ctrl) {
-    Obj *o = &D_800EC410.roomObjs[ctrl->unk4];
+    RoomObj *o = &D_800EC410.roomObjs[ctrl->unk4];
     s32 dx, dy, dz;
     s32 d;
     s16 v;
@@ -61,31 +49,31 @@ s32 func_80140730(Ctrl *ctrl) {
         if (ctrl->unkC < ctrl->unk6) {
             ctrl->state = 3;
             ctrl->unk6 = 0;
-            o->unk18 |= 0x8000;
-            v = o->unk26;
-            o->unk2 = v;
-            if (o->unkE >= 0) {
-                D_800B4E24[o->unkE].posY = v;
-                D_800B4E24[o->unkE].areaMask = 0;
+            o->flags |= 0x8000;
+            v = o->baseY;
+            o->y = v;
+            if (o->model >= 0) {
+                D_800B4E24[o->model].posY = v;
+                D_800B4E24[o->model].areaMask = 0;
             }
         } else {
-            o->unk2 += ctrl->unk6;
-            if (o->unkE >= 0) {
-                D_800B4E24[o->unkE].posY = o->unk2;
+            o->y += ctrl->unk6;
+            if (o->model >= 0) {
+                D_800B4E24[o->model].posY = o->y;
             }
         }
         break;
     case 3:
-        dx = D_800EC2A0_player.posX - o->unk0;
-        dy = D_800EC2A0_player.posY - o->unk2;
-        dz = D_800EC2A0_player.posZ - o->unk4;
+        dx = D_800EC2A0_player.posX - o->x;
+        dy = D_800EC2A0_player.posY - o->y;
+        dz = D_800EC2A0_player.posZ - o->z;
         d = func_800303E0(dx * dx + dy * dy + dz * dz);
         if (ctrl->unkE < d) {
             ctrl->state = 0;
             ctrl->unk6 = 0;
-            o->unk18 &= 0x7FFF;
-            if (o->unkE >= 0) {
-                D_800B4E24[o->unkE].areaMask = 0xFFFF;
+            o->flags &= 0x7FFF;
+            if (o->model >= 0) {
+                D_800B4E24[o->model].areaMask = 0xFFFF;
             }
         }
         break;

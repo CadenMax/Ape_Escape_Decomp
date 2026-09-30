@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    char unk0[2];
-    s16 unk2;
-    char unk4[0x14];
-} Slot;
+#include "roomobj.h"
 
 typedef struct {
     char unk0[2];
@@ -23,7 +18,7 @@ extern void EventCam_Start_8004D3BC(s32);
 s32 func_800931F0(Arg *arg0) {
     s16 idx;
     s32 state;
-    Slot *p;
+    SpawnEntry *p;
 
     idx = arg0->unk8;
     if (idx < 0) {
@@ -33,7 +28,7 @@ s32 func_800931F0(Arg *arg0) {
         return 0;
     }
     p = &D_800EC410.spawnEntries[idx];
-    state = p->unk2;
+    state = p->state;
     if (state == 1) {
         EventCam_Start_8004D3BC(arg0->unkC - 1);
         D_800EC410.unk8100 = 7;

@@ -1,18 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    u8 pad0[0x18];
-    u16 unk18;
-    u8 pad1A[0x1E];
-} Unk56;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[0x14];
-} Unk24;
+#include "roomobj.h"
 
 typedef struct Cmd {
     s16 unk0;
@@ -31,22 +20,22 @@ extern RoomModel *D_800B4E24;
 
 extern void func_80015CE8(RoomModel *, s16);
 
-s32 func_801438E8(Cmd *arg0, s32 arg1, Unk56 *arg2) {
+s32 func_801438E8(Cmd *arg0, s32 arg1, RoomObj *arg2) {
     s32 temp;
-    Unk24 *p;
+    SpawnEntry *p;
 
     if (arg0->unk4 >= 0) {
         arg2 = &D_800EC410.roomObjs[arg0->unk4];
     }
     if (arg0->unk2 == 0) {
         p = &D_800EC410.spawnEntries[arg0->unk8];
-        if ((p->unk2 == 1) || (D_800AFB04 == 1)) {
+        if ((p->state == 1) || (D_800AFB04 == 1)) {
             temp = arg0->unkA;
             arg0->unk2 = 1;
             if (temp == 0) {
                 D_800B4E24[arg0->unkC].areaMask = 0;
                 if (arg0->unk4 >= 0) {
-                    arg2->unk18 |= 0x8000;
+                    arg2->flags |= 0x8000;
                 }
             } else if (temp == 2) {
                 func_80015CE8(&D_800B4E24[arg0->unkC], arg0->unkE);

@@ -1,36 +1,13 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 type;
-    s16 state;
-    s16 unk4;
-    s16 unk6;
-    u8 pad8[2];
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    u8 pad12[6];
-} Obj;
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[8];
-    s16 unkE;
-    u8 pad10[8];
-    u16 unk18;
-    u8 pad1A[0x1E];
-} Dev;
+#include "roomobj.h"
 
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void Sound_PlaySEAt_80087AF8(s32, Dev *);
-extern void func_8008FD10(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
+extern void func_8008FD10(s32, SpawnEntry *);
 extern void func_80015CE8(RoomModel *, s32);
 extern void func_8013D358(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
@@ -38,13 +15,13 @@ extern void func_80052D0C(s32);
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
-    Obj *o;
-    Dev *d;
+    SpawnEntry *o;
+    RoomObj *d;
 
     if (idx < 0)
         return -1;
     o = &D_800EC410.spawnEntries[idx];
-    d = &D_800EC410.roomObjs[o->unk4];
+    d = &D_800EC410.roomObjs[o->roomObj];
     switch (cmd) {
     case 0:
         break;
@@ -57,10 +34,10 @@ s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         } else if (o->state == 0) {
             func_8008FD10(o->unkC, o);
             o->state = 1;
-            d->unk18 |= 0x8000;
+            d->flags |= 0x8000;
             Sound_PlaySEAt_80087AF8(0x75, d);
-            if (o->unk10 >= 0 && d->unkE >= 0)
-                func_80015CE8(&D_800B4E24[d->unkE], o->unk10);
+            if (o->unk10 >= 0 && d->model >= 0)
+                func_80015CE8(&D_800B4E24[d->model], o->unk10);
         }
         break;
     case 2:
@@ -69,7 +46,7 @@ s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
             o->unk6 = o->unkA;
             if (D_800EC410.room == 0x29) {
                 Sound_PlaySEAt_80087AF8(0xAC, d);
-                func_8013D358(d->unk0, d->unk2, d->unk4);
+                func_8013D358(d->x, d->y, d->z);
             } else {
                 Sound_PlaySEAt_80087AF8(0xAF, d);
             }

@@ -1,14 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u16 unk2;
-    /* 0x04 */ u16 unk4;
-    /* 0x06 */ u8 pad6[0x20];
-    /* 0x26 */ u16 unk26;
-    /* 0x28 */ u8 pad28[0x10];
-} Entry;
+#include "roomobj.h"
 
 typedef struct Obj {
     /* 0x00 */ s16 unk0;
@@ -28,15 +20,15 @@ typedef struct Obj {
 extern Game D_800EC410;
 
 s32 func_80143DE8(Obj *arg0) {
-    Entry *e;
+    RoomObj *e;
 
     e = &D_800EC410.roomObjs[arg0->unk4];
     arg0->unk2 = 0;
     arg0->unk6 = 0;
-    arg0->unk10 = e->unk0;
-    arg0->unk12 = e->unk2;
-    arg0->unk14 = e->unk4;
+    arg0->unk10 = e->x;
+    arg0->unk12 = e->y;
+    arg0->unk14 = e->z;
     arg0->unk16 = -1;
-    e->unk26 = e->unk2;
+    e->baseY = e->y;
     return 0;
 }

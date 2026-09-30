@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -12,19 +13,10 @@ typedef struct Ctrl {
     s16 unkC;
 } Ctrl;
 
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 pad[12];
-    s16 unk1E;
-    s16 pad2[12];
-} Obj;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
+extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Camera_Shake_80048A20(s32);
 extern void func_8013D358(s32, s32, s32);
 extern void func_80052D0C(s32);
@@ -34,19 +26,19 @@ extern void func_8002FCE0(SVECTOR *, MATRIX *);
 s32 func_8013EFB0(Ctrl *arg0) {
     MATRIX sp10;
     SVECTOR sp30;
-    Obj *sp;
+    RoomObj *sp;
     s32 var_s2;
 
     var_s2 = 0;
     sp = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
-        if (sp->unk1E >= 0) {
+        if (sp->contact >= 0) {
             arg0->unk2 = 1;
             arg0->unk6 = arg0->unkA;
             Sound_PlaySEAt_80087AF8(0xAC, sp);
             Camera_Shake_80048A20(0);
-            func_8013D358(sp->unk0, sp->unk2, sp->unk4);
+            func_8013D358(sp->x, sp->y, sp->z);
             func_80052D0C(1);
         }
         break;

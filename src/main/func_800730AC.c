@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "roomobj.h"
 
 typedef struct {
     s16 x, y, z;
@@ -17,22 +18,12 @@ typedef struct {
     s32 unk10;
 } Pos;
 
-typedef struct RoomObj {
-    u8 pad0[0x12];
-    u16 unk12;
-    u8 pad14[4];
-    u16 unk18;
-    u8 pad1A[0x32 - 0x1A];
-    s16 unk32;
-    u8 pad34[4];
-} Thing;
-
 extern Ent *D_800B2190;
 extern u8 *D_800B21A0;
 extern Game D_800EC410;
 extern Obj *func_8004F708(Ent *);
 extern void func_8007343C(s32, s32);
-extern s32 func_80073B00(Thing *, Pos *);
+extern s32 func_80073B00(RoomObj *, Pos *);
 
 s32 func_800730AC(s16 arg0, Pos *arg1) {
     Ent *e;
@@ -92,10 +83,10 @@ s32 func_800730AC(s16 arg0, Pos *arg1) {
     }
     for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
         D_800B21A0[i] = 0;
-        if (D_800EC410.roomObjs[i].unk18 & 0x8000) {
+        if (D_800EC410.roomObjs[i].flags & 0x8000) {
             D_800B21A0[i] = 1;
-        } else if (D_800EC410.roomObjs[i].unk12 != 14) {
-            if (arg0 == 1 && D_800EC410.roomObjs[i].unk12 == 1) {
+        } else if (D_800EC410.roomObjs[i].kind != 14) {
+            if (arg0 == 1 && D_800EC410.roomObjs[i].kind == 1) {
                 D_800EC410.roomObjs[i].unk32 = -1;
             }
             if (func_80073B00(&D_800EC410.roomObjs[i], arg1)) {

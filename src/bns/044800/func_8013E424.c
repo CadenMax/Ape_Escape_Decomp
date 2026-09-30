@@ -1,18 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    /* 0x00 */ char pad0[8];
-    /* 0x08 */ u16 unk8;
-    /* 0x0A */ char padA[4];
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ char pad10[8];
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ char pad1A[12];
-    /* 0x26 */ u16 unk26;
-    /* 0x28 */ char pad28[16];
-} Thing;
+#include "roomobj.h"
 
 typedef struct Arg {
     /* 0x00 */ s16 unk0;
@@ -29,15 +18,15 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8013E424(Arg *arg0) {
-    Thing *p1;
-    Thing *p2;
+    RoomObj *p1;
+    RoomObj *p2;
     s16 idx;
 
     p1 = &D_800EC410.roomObjs[arg0->unk4];
-    p1->unk26 = p1->unk8;
+    p1->baseY = p1->sizeY;
     p2 = &D_800EC410.roomObjs[arg0->unkA];
-    p2->unk26 = p2->unk8;
-    idx = p1->unkE;
+    p2->baseY = p2->sizeY;
+    idx = p1->model;
     if (idx >= 0) {
         *D_800B4E24[idx].model |= 0x2000;
     }
@@ -47,14 +36,14 @@ s32 func_8013E424(Arg *arg0) {
     } else {
         arg0->unk2 = 4;
         arg0->unk6 = 0;
-        idx = p1->unkE;
+        idx = p1->model;
         if (idx >= 0) {
             D_800B4E24[idx].unk18 = 0x2000;
         }
-        p1->unk8 = 0;
-        p1->unk18 |= 0x8000;
-        p2->unk8 = 0;
-        p2->unk18 |= 0x8000;
+        p1->sizeY = 0;
+        p1->flags |= 0x8000;
+        p2->sizeY = 0;
+        p2->flags |= 0x8000;
     }
     return 0;
 }

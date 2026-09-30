@@ -1,11 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-} Obj;
+#include "roomobj.h"
 
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
@@ -21,7 +17,7 @@ s32 func_8005BC30(void) {
 
     switch (D_800EC410.room) {
     case 0x47:
-        if (D_800EC410.spawnEntries->unk2 == 1) {
+        if (D_800EC410.spawnEntries->state == 1) {
             func_80032D58(1, D_800EC410.room, 2);
         } else {
             func_80032D58(-1, D_800EC410.room, 2);

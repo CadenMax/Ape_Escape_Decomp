@@ -1,10 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    u8 unk0[0x16];
-    s16 unk16;
-} Elem24;
+#include "roomobj.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -24,14 +20,14 @@ extern void func_8008FD10(s32, Actor *);
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_80142C9C(Actor *arg0) {
-    Elem24 *p;
+    SpawnEntry *p;
     s16 temp;
 
     if (arg0->unk2 != 1) {
         if (arg0->unk2 < 2) {
             if (arg0->unk2 == 0) {
                 p = &D_800EC410.spawnEntries[arg0->unk8];
-                if (p->unk16 > arg0->unkA) {
+                if (p->count > arg0->unkA) {
                     if (D_800EC410.unk8158 == 8) {
                         arg0->unk2 = 1;
                     }

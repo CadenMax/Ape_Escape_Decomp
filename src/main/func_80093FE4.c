@@ -2,27 +2,8 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
+#include "roomobj.h"
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    u16 unk18;
-    s16 unk1A;
-    s16 unk1C;
-    s16 unk1E;
-    s32 unk20[6];
-} Item;
 
 typedef struct Node {
     s16 unk0;
@@ -40,8 +21,8 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 
-extern s32 func_80094410(Item *, s32 *, s32, s32);
-extern s32 func_80077518(s32, s32 *, Item *, void *);
+extern s32 func_80094410(RoomObj *, s32 *, s32, s32);
+extern s32 func_80077518(s32, s32 *, RoomObj *, void *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80066F4C(SVECTOR *, s32);
@@ -49,7 +30,7 @@ extern void func_80066F4C(SVECTOR *, s32);
 s32 func_80093FE4(Node *arg0) {
     SVECTOR sp10;
     u8 sp18[16];
-    Item *item;
+    RoomObj *item;
     s32 d;
     s32 *p;
     s32 e;
@@ -140,8 +121,8 @@ s32 func_80093FE4(Node *arg0) {
     default:
         return 0;
     }
-    if (item->unkE >= 0) {
-        D_800B4E24[item->unkE].unk18 = arg0->unk6 * ((arg0->unk10 + 1) << 12) / arg0->unkA;
+    if (item->model >= 0) {
+        D_800B4E24[item->model].unk18 = arg0->unk6 * ((arg0->unk10 + 1) << 12) / arg0->unkA;
     }
     return 0;
 }

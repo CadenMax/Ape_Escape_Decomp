@@ -1,17 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct SpawnEntry {
-    s16 type;
-    s16 pad2;
-    s16 pad4;
-    s16 pad6;
-    s16 unk8;
-    s16 unkA;
-    u8 padC[6];
-    s16 unk12;
-    u8 pad14[4];
-} Obj;
+#include "roomobj.h"
 
 typedef struct {
     s16 count;
@@ -36,7 +25,7 @@ s32 func_8005B338(void) {
     Entry *e;
     Entry *tbl;
     Group *grp;
-    Obj *o;
+    SpawnEntry *o;
     s32 i, j;
 
     if (D_800EC410.level != 0x20) {

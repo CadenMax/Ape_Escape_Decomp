@@ -1,42 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    u16 unk18;
-    s16 unk1A;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-} Obj;
-
-typedef struct SpawnEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} Thing;
+#include "roomobj.h"
 
 typedef struct Node {
     s16 unk0;
@@ -53,9 +18,9 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8013FC2C(Node *arg0) {
-    Obj *obj;
-    Obj *obj2;
-    Thing *thing;
+    RoomObj *obj;
+    RoomObj *obj2;
+    SpawnEntry *thing;
     s16 tmp;
     s32 i;
 
@@ -65,16 +30,16 @@ s32 func_8013FC2C(Node *arg0) {
         arg0->unk6 = 0;
     } else {
         arg0->unk2 = 2;
-        tmp = obj->unkE;
+        tmp = obj->model;
         if (tmp >= 0) {
             D_800B4E24[tmp].areaMask = 0;
         }
-        obj->unk18 |= 0x8000;
+        obj->flags |= 0x8000;
         for (i = 1; i < 4; i++) {
             tmp = arg0->unk8[i];
             if (tmp >= 0) {
                 obj2 = &D_800EC410.roomObjs[tmp];
-                obj2->unk18 = (obj2->unk18 & 0xFFF0) | 1;
+                obj2->flags = (obj2->flags & 0xFFF0) | 1;
             }
         }
         tmp = arg0->unk14;

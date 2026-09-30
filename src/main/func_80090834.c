@@ -2,21 +2,7 @@
 #include "player.h"
 #include "monkey.h"
 #include "game.h"
-
-typedef struct RoomObj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    u8 unk12;
-    u8 unk13;
-    u8 pad[0x38 - 0x14];
-} Box90834;
+#include "roomobj.h"
 
 typedef struct RcCar {
     u8 pad0[0x24];
@@ -32,11 +18,11 @@ extern RcCar D_800F5AE0_rcCar;
 extern Game D_800EC410;
 extern Monkey D_800E55C0_monkeys[8];
 
-extern s32 func_800909FC(Box90834 *, s32, s32, s32);
+extern s32 func_800909FC(RoomObj *, s32, s32, s32);
 
-s32 func_80090834(s32 arg0, Box90834 *arg1) {
-    Box90834 *list;
-    Box90834 *box;
+s32 func_80090834(s32 arg0, RoomObj *arg1) {
+    RoomObj *list;
+    RoomObj *box;
     s32 i;
     s32 dx;
     s32 dz;
@@ -55,12 +41,12 @@ s32 func_80090834(s32 arg0, Box90834 *arg1) {
         list = D_800EC410.roomObjs;
         do {
             box = &list[i];
-            if (box->unk12 == 1) {
-                dx = box->unk0 - arg1->unk0;
-                if ((dx < 0 ? -dx : dx) < box->unk6 + arg1->unk6) {
-                    dz = box->unk4 - arg1->unk4;
-                    if ((dz < 0 ? -dz : dz) < box->unkA + arg1->unkA) {
-                        if (box->unk2 >= arg1->unk2 - arg1->unk8 && arg1->unk2 >= box->unk2) {
+            if (((u8)box->kind) == 1) {
+                dx = box->x - arg1->x;
+                if ((dx < 0 ? -dx : dx) < box->sizeX + arg1->sizeX) {
+                    dz = box->z - arg1->z;
+                    if ((dz < 0 ? -dz : dz) < box->sizeZ + arg1->sizeZ) {
+                        if (box->y >= arg1->y - arg1->sizeY && arg1->y >= box->y) {
                             return 1;
                         }
                     }
