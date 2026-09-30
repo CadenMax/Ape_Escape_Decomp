@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "monkey.h"
 
 typedef struct UnkB4DC0 {
     u32 unk0;
@@ -7,14 +8,13 @@ typedef struct UnkB4DC0 {
     u8 padC[0x18 - 0xC];
 } UnkB4DC0;
 
-typedef struct UnkB4DC8 {
+// the chase target: only its position is read here
+typedef struct Struct800B4DB8 {
     u8 pad0[0x24];
     s32 unk24;
     s32 unk28;
     s32 unk2C;
-    u8 pad30[0x176 - 0x30];
-    s16 unk176[(0x1DA - 0x176) / 2];
-} UnkB4DC8;
+} Struct800B4DB8;
 
 typedef struct Vec3s {
     s16 x;
@@ -29,8 +29,8 @@ typedef struct Vec3i {
 } Vec3i;
 
 extern UnkB4DC0 *D_800B4DC0;
-extern UnkB4DC8 *D_800B4DC8_curMonkey;
-extern UnkB4DC8 *D_800B4DB8;
+extern Monkey *D_800B4DC8_curMonkey;
+extern Struct800B4DB8 *D_800B4DB8;
 
 extern s32 func_8003388C(s16, s16);
 extern void func_80034F18(u16, Vec3i *);
@@ -42,14 +42,14 @@ void func_8003AC74(s16 arg0) {
     Vec3s b;
     s32 i;
 
-    a.x = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->unk24;
-    a.y = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->unk28;
-    a.z = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->unk2C;
+    a.x = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->posX;
+    a.y = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->posY;
+    a.z = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->posZ;
     for (i = 0; i < D_800B4DC0[arg0].unkB; i++) {
         func_80034F18(func_8003388C(arg0, i), &pos);
-        b.x = pos.x - D_800B4DC8_curMonkey->unk24;
-        b.y = pos.y - D_800B4DC8_curMonkey->unk28;
-        b.z = pos.z - D_800B4DC8_curMonkey->unk2C;
-        D_800B4DC8_curMonkey->unk176[i] = func_800348EC(&a, &b);
+        b.x = pos.x - D_800B4DC8_curMonkey->posX;
+        b.y = pos.y - D_800B4DC8_curMonkey->posY;
+        b.z = pos.z - D_800B4DC8_curMonkey->posZ;
+        D_800B4DC8_curMonkey->nodeScore[i] = func_800348EC(&a, &b);
     }
 }

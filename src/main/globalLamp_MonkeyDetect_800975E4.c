@@ -15,12 +15,7 @@
  * Caught=3, Uncaught=4 -- so the test selects exactly PrevCaught and Caught.
  */
 #include "ctx.h"
-
-typedef struct {
-    u8 unk0[0x7A];
-    u8 unk7A;
-    u8 unk7B[0x1D5];
-} Unk55C0;
+#include "monkey.h"
 
 typedef struct {
     u8 unk0[0x812E];
@@ -28,7 +23,7 @@ typedef struct {
     u16 unk8130;
 } UnkEC410;
 
-extern Unk55C0 D_800E55C0_monkeys[8];
+extern Monkey D_800E55C0_monkeys[8];
 extern UnkEC410 D_800EC410;
 extern s32 Level_FirstRoom_8009772C(s32);
 extern s32 Room_Level_80010CC0(s32);
@@ -47,7 +42,7 @@ s32 globalLamp_MonkeyDetect_800975E4(void) {
     for (i = 0; i < (s32) D_800EC410.unk8130; i++) {
         if (D_800EC410.unk812E == base + i) {
             for (j = 0; j < 8; j++) {
-                if ((u32) (D_800E55C0_monkeys[j].unk7A - 2) < 2U) {
+                if ((u32) (D_800E55C0_monkeys[j].state - 2) < 2U) {
                     count++;
                 }
             }

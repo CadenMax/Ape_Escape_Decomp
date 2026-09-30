@@ -1,15 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x7A];
-    u8 unk7A;
-    u8 pad7B[0xD6 - 0x7B];
-    u8 unkD6;
-    u8 unkD7;
-    u8 padD8[2];
-    u8 unkDA[8];
-    u8 padE2[0x250 - 0xE2];
-} Monkey;
+#include "monkey.h"
 
 typedef struct {
     u8 pad0[0xA];
@@ -59,7 +49,7 @@ extern s32 D_800AEC3C;
 extern Monkey D_800E55C0_monkeys[8];
 extern void *D_800B4DB8;
 extern u8 D_800EC2A0_player[];
-extern s32 D_800E55B0_nearMonkeys[4];
+extern Monkey *D_800E55B0_nearMonkeys[4];
 extern s32 D_800A8B38_demoPlaying;
 extern s32 D_800B4DD0;
 extern Hdr *D_800B4DD4;
@@ -117,7 +107,7 @@ void Monkeys_InitRoom_800395AC(void) {
     D_800B4DD4 = (Hdr *)D_800EC410.unk8248;
     D_800B4DB0 = (u8 *)D_800B4DD4 + 0x2A;
     for (i = 0; i < 8; i++) {
-        D_800E55C0_monkeys[i].unk7A = 2;
+        D_800E55C0_monkeys[i].state = 2;
     }
     if (D_800B4DD4->unk0 != 0x11) {
         D_800EC410.unk818C = 0;
@@ -157,7 +147,7 @@ void Monkeys_InitRoom_800395AC(void) {
     D_800EC410.unk818C = (n = i < 0 ? 0 : i);
     D_800AEC48 = n;
     for (i = 0; i < 8; i++) {
-        D_800E55C0_monkeys[i].unk7A = 2;
+        D_800E55C0_monkeys[i].state = 2;
     }
     for (i = 0; i < D_800AEC48; i++) {
         for (j = 0; j < 8; j++) {
@@ -165,12 +155,12 @@ void Monkeys_InitRoom_800395AC(void) {
                 break;
             }
         }
-        D_800E55C0_monkeys[i].unkD6 = j;
+        D_800E55C0_monkeys[i].startNodeCount = j;
     }
     for (i = 0; i < D_800AEC48; i++) {
         for (j = 0; j < 8; j++) {
             if (D_800B4DCC->unk88[i][j][0] == -1) {
-                D_800E55C0_monkeys[i].unkD7 = j;
+                D_800E55C0_monkeys[i].routeLen = j;
                 break;
             }
             for (k = 0; i < 8; k++) {
@@ -178,10 +168,10 @@ void Monkeys_InitRoom_800395AC(void) {
                     break;
                 }
             }
-            D_800E55C0_monkeys[i].unkDA[j] = k;
+            D_800E55C0_monkeys[i].stepWait[j] = k;
         }
         if (j == 8) {
-            D_800E55C0_monkeys[i].unkD7 = j;
+            D_800E55C0_monkeys[i].routeLen = j;
         }
     }
     func_80043080();

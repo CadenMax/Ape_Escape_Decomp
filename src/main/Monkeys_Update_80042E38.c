@@ -1,22 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x7A];
-    u8 unk7A;
-    u8 pad7B[0x154 - 0x7B];
-    s32 unk154;
-    s16 unk158;
-    u8 pad15A[0x248 - 0x15A];
-    union {
-        u32 w;
-        struct {
-            u32 b0 : 21;
-            u32 f21 : 1;
-            u32 rest : 10;
-        } b;
-    } unk248;
-    u8 pad24C[4];
-} Monkey;
+#include "monkey.h"
 
 typedef struct {
     s32 unk0;
@@ -59,10 +42,10 @@ s32 Monkeys_Update_80042E38(void) {
     }
     for (i = 0; i < 8; i++) {
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
-        if (D_800B4DC8_curMonkey->unk248.b.f21 == 1) {
-            if (D_800B4DC8_curMonkey->unk7A != 4 || func_80033CA0() == 0) {
+        if ((u32)((D_800B4DC8_curMonkey->flags.w >> 21) & 1) == 1) {
+            if (D_800B4DC8_curMonkey->state != 4 || func_80033CA0() == 0) {
                 D_800B4DC8_curMonkey->unk154 = -1;
-                D_800B4DC8_curMonkey->unk248.w &= ~0x200000;
+                D_800B4DC8_curMonkey->flags.w &= ~0x200000;
             }
         }
         if (D_800B4DC8_curMonkey->unk158 > 0) {

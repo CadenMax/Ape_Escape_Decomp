@@ -1,14 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x24];
-    VECTOR unk24;
-    u8 pad34[0x7A - 0x34];
-    u8 unk7A;
-    u8 unk7B;
-    u8 pad7C[0xEA - 0x7C];
-    u16 unkEA;
-} Monkey;
+#include "monkey.h"
 
 typedef struct {
     u8 pad0[0x24];
@@ -49,18 +40,18 @@ s32 Monkeys_ThinkNear_800424F4(void) {
         for (i = 0; i < 4; i++) {
             D_800B4DC8_curMonkey = D_800E55B0_nearMonkeys[i];
             if (D_800EC2A0_player.unkF2 == 7 &&
-                (d = Vec_Distance_800346A4(&D_800B4DC8_curMonkey->unk24, &D_800EC2A0_player.unk24),
-                 Vec_Distance_800346A4(&D_800B4DC8_curMonkey->unk24, (VECTOR *)D_800F5B04) < d)) {
+                (d = Vec_Distance_800346A4((VECTOR *)&D_800B4DC8_curMonkey->posX, &D_800EC2A0_player.unk24),
+                 Vec_Distance_800346A4((VECTOR *)&D_800B4DC8_curMonkey->posX, (VECTOR *)D_800F5B04) < d)) {
                 D_800B4DC4 = 1;
                 D_800B4DB8 = D_800F5B04 - 0x24;
             } else {
                 D_800B4DC4 = 0;
                 D_800B4DB8 = &D_800EC2A0_player;
             }
-            if (D_800B4DC8_curMonkey != 0 && D_800B4DC8_curMonkey->unk7A != 2) {
-                if (D_800B4DC8_curMonkey->unkEA > 0xA8C) {
+            if (D_800B4DC8_curMonkey != 0 && D_800B4DC8_curMonkey->state != 2) {
+                if ((u16)D_800B4DC8_curMonkey->unkEA > 0xA8C) {
                     Monkey_NextGoal_8003ADBC();
-                } else if (D_800AEC40 % D_800AEC46_aliveMonkeys == D_800B4DC8_curMonkey->unk7B % D_800AEC46_aliveMonkeys && func_80033A0C() == 0) {
+                } else if (D_800AEC40 % D_800AEC46_aliveMonkeys == D_800B4DC8_curMonkey->nearSlot % D_800AEC46_aliveMonkeys && func_80033A0C() == 0) {
                     func_8004088C();
                 }
                 func_80039B50();

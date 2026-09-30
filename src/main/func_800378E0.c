@@ -1,11 +1,7 @@
 #include "ctx.h"
+#include "monkey.h"
 
-typedef struct Struct800B4DC8 {
-    u8 pad[0x79];
-    u8 unk79;
-} Struct800B4DC8;
-
-extern Struct800B4DC8 *D_800B4DC8_curMonkey;
+extern Monkey *D_800B4DC8_curMonkey;
 extern void func_80037570(void);
 extern void func_80037928(void);
 

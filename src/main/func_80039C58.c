@@ -1,18 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x78 - 0x30];
-    u8 unk78;
-    u8 pad79[0xD5 - 0x79];
-    u8 unkD5;
-    u8 padD6[0x14C - 0xD6];
-    s32 unk14C;
-    s16 unk150;
-} Monkey;
+#include "monkey.h"
 
 typedef struct {
     u32 unk0;
@@ -52,14 +39,14 @@ void func_80039C58(void) {
         a = 0;
         break;
     }
-    if (D_800B4DC8_curMonkey->unk150 > 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->unk78].unk4 >> 3) & 1)) {
+    if (D_800B4DC8_curMonkey->unk150 > 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 3) & 1)) {
         b = 1;
     } else if (func_80033CA0() != 0 || func_80033B30() != 0) {
         b = 1;
     } else {
         b = 0;
     }
-    switch (D_800B4DC8_curMonkey->unkD5) {
+    switch (D_800B4DC8_curMonkey->lod) {
     case 0:
     case 1:
     case 2:
@@ -72,14 +59,14 @@ void func_80039C58(void) {
         v.vz += D_800F47F0[6].t[2];
         break;
     case 3:
-        v.vx = D_800B4DC8_curMonkey->unk24;
-        v.vy = D_800B4DC8_curMonkey->unk28 + 10;
-        v.vz = D_800B4DC8_curMonkey->unk2C;
+        v.vx = D_800B4DC8_curMonkey->posX;
+        v.vy = D_800B4DC8_curMonkey->posY + 10;
+        v.vz = D_800B4DC8_curMonkey->posZ;
         break;
     default:
-        v.vx = D_800B4DC8_curMonkey->unk24;
-        v.vy = D_800B4DC8_curMonkey->unk28;
-        v.vz = D_800B4DC8_curMonkey->unk2C;
+        v.vx = D_800B4DC8_curMonkey->posX;
+        v.vy = D_800B4DC8_curMonkey->posY;
+        v.vz = D_800B4DC8_curMonkey->posZ;
         break;
     }
     func_8006AC50(&v, a, b);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "monkey.h"
 
 typedef struct {
     s16 x, y, z;
@@ -11,21 +12,8 @@ typedef struct {
     s32 b;
 } Out;
 
-typedef struct {
-    u8 unk00[0x24];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u16 unk2A;
-    u16 unk2C;
-    u8 unk2E[0x4C];
-    u8 unk7A;
-    u8 unk7B[5];
-    u16 unk80;
-    s16 unk82;
-} Unk800B4DC8;
 
-extern Unk800B4DC8 *D_800B4DC8_curMonkey;
+extern Monkey *D_800B4DC8_curMonkey;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800E7980_viewMatrix[];
 extern s32 Vec_DistanceXZ_800345F4(void *, void *);
@@ -42,27 +30,27 @@ s32 func_80039404(void) {
     s32 y2;
     u8 t;
 
-    t = D_800B4DC8_curMonkey->unk7A;
+    t = D_800B4DC8_curMonkey->state;
     if (t == 0 || t == 2) {
         return 1;
     }
-    if (Vec_DistanceXZ_800345F4(&D_800B4DC8_curMonkey->unk24, D_800F4670_cameraEye) >= 0x1771) {
+    if (Vec_DistanceXZ_800345F4(&D_800B4DC8_curMonkey->posX, D_800F4670_cameraEye) >= 0x1771) {
         return 1;
     }
     func_8002FB20(D_800E7980_viewMatrix);
     func_8002FB50(D_800E7980_viewMatrix);
-    sp10.x = D_800B4DC8_curMonkey->unk24;
-    sp10.y = D_800B4DC8_curMonkey->unk28;
-    sp10.z = D_800B4DC8_curMonkey->unk2C;
+    sp10.x = D_800B4DC8_curMonkey->posX;
+    sp10.y = D_800B4DC8_curMonkey->posY;
+    sp10.z = D_800B4DC8_curMonkey->posZ;
     temp = func_80031350(&sp10, &sp18, &sp18.a, &sp18.b);
     x = sp18.x;
-    D_800B4DC8_curMonkey->unk80 = x;
+    D_800B4DC8_curMonkey->screenX = x;
     y = sp18.y;
-    sp10.x = D_800B4DC8_curMonkey->unk24;
-    sp10.y = D_800B4DC8_curMonkey->unk28 - 0x190;
-    sp10.z = D_800B4DC8_curMonkey->unk2C;
+    sp10.x = D_800B4DC8_curMonkey->posX;
+    sp10.y = D_800B4DC8_curMonkey->posY - 0x190;
+    sp10.z = D_800B4DC8_curMonkey->posZ;
     func_80031350(&sp10, &sp18, &sp18.a, &sp18.b);
-    D_800B4DC8_curMonkey->unk82 = y2 = sp18.y;
+    D_800B4DC8_curMonkey->screenY = y2 = sp18.y;
     if ((u16)(x + 0x32) < 0x1E5 && (s16)y >= -0x19 && (s16)y < 0x11A && temp > 0) {
         return 0;
     }

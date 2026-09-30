@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "monkey.h"
 
 typedef struct {
     u16 vx;
@@ -35,7 +36,7 @@ typedef struct Struct386E8B {
     u8 unk14[4];
 } Struct386E8B;
 
-extern Struct386E8 *D_800B4DC8_curMonkey;
+extern Monkey *D_800B4DC8_curMonkey;
 extern Struct386E8 *D_800B4DB8;
 extern Struct386E8B *D_800B4DC0;
 
@@ -47,14 +48,14 @@ extern s32 func_800386B4(void);
 extern s16 func_800348EC(Vec3s2 *a, Vec3s2 *b);
 extern s32 func_80037D8C(void);
 extern s32 func_80037E0C(void);
-extern s32 func_80032F44(Struct386E8 *arg0);
+extern s32 func_80032F44(Monkey *arg0);
 extern s32 func_8002FC40(s32 arg0);
 
 s32 func_800386E8(void) {
     Vec3s2 sp10;
     Vec3s2 sp18;
     UVec2 sp20;
-    Struct386E8 *p;
+    Monkey *p;
     s32 var_s0;
     u16 f2;
     u16 f4;
@@ -64,17 +65,17 @@ s32 func_800386E8(void) {
         return 1;
     }
     p = D_800B4DC8_curMonkey;
-    if (p->unkF2 == p->unkEC) {
+    if (p->nodeHistory[0] == p->unkEC) {
         func_800386B4();
         return 1;
     }
-    if (p->unkF4 == p->unkEC) {
+    if (p->nodeHistory[1] == p->unkEC) {
         return 1;
     }
-    if (func_80038628(p->unkF2, p->unkF4) == 0) {
+    if (func_80038628(p->nodeHistory[0], p->nodeHistory[1]) == 0) {
         return 1;
     }
-    if (func_80038628(D_800B4DC8_curMonkey->unkF4, D_800B4DC8_curMonkey->unkF2) == 0) {
+    if (func_80038628(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]) == 0) {
         return func_800386B4();
     }
     if (func_800339AC() != 0) {
@@ -82,17 +83,17 @@ s32 func_800386E8(void) {
     } else {
         var_s0 = func_80037E0C();
     }
-    sp10.x = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->unk24;
+    sp10.x = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->posX;
     sp10.y = 0;
-    sp10.z = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->unk2C;
-    f2 = D_800B4DC8_curMonkey->unkF2;
-    idx = D_800B4DC8_curMonkey->unk7B;
-    f4 = D_800B4DC8_curMonkey->unkF4;
+    sp10.z = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->posZ;
+    f2 = D_800B4DC8_curMonkey->nodeHistory[0];
+    idx = D_800B4DC8_curMonkey->nearSlot;
+    f4 = D_800B4DC8_curMonkey->nodeHistory[1];
     if (D_800B4DC0[f2].unk14[idx] < D_800B4DC0[f4].unk14[idx]) {
         func_80034F18(f4, &sp20);
-        sp18.x = sp20.vx - D_800B4DC8_curMonkey->unk24;
+        sp18.x = sp20.vx - D_800B4DC8_curMonkey->posX;
         sp18.y = 0;
-        sp18.z = sp20.vz - D_800B4DC8_curMonkey->unk2C;
+        sp18.z = sp20.vz - D_800B4DC8_curMonkey->posZ;
         if (func_80032F44(D_800B4DC8_curMonkey) != 0) {
             func_800386B4();
             return 1;
@@ -103,9 +104,9 @@ s32 func_800386E8(void) {
         }
     } else {
         func_80034F18(f2, &sp20);
-        sp18.x = sp20.vx - D_800B4DC8_curMonkey->unk24;
+        sp18.x = sp20.vx - D_800B4DC8_curMonkey->posX;
         sp18.y = 0;
-        sp18.z = sp20.vz - D_800B4DC8_curMonkey->unk2C;
+        sp18.z = sp20.vz - D_800B4DC8_curMonkey->posZ;
         if (func_80032F44(D_800B4DC8_curMonkey) != 0 || func_800348EC(&sp10, &sp18) < func_8002FC40(var_s0)) {
             return 1;
         }

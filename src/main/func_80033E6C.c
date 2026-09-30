@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "monkey.h"
 
-typedef struct Struct800B4DC8 {
+typedef struct Target {
     u8 pad0[0x24];
     u16 unk24;
     u16 unk26;
@@ -21,10 +22,10 @@ typedef struct Struct800B4DC8 {
     u16 *unk16C;
     u8 pad170[0x222 - 0x170];
     u8 unk222;
-} Struct800B4DC8;
+} Target;
 
-extern Struct800B4DC8 *D_800B4DC8_curMonkey;
-extern Struct800B4DC8 *D_800B4DB8;
+extern Monkey *D_800B4DC8_curMonkey;
+extern Target *D_800B4DB8;
 extern u32 D_800AEC40;
 
 extern s32 func_8002FC40(s32);
@@ -32,7 +33,7 @@ extern s32 func_8002FB70(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_80032EA4(void);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
-extern s32 func_80059324(SVECTOR *a, Struct800B4DC8 *b, s32 c, SVECTOR *d);
+extern s32 func_80059324(SVECTOR *a, Monkey *b, s32 c, SVECTOR *d);
 
 void func_80033E6C(s16 arg0) {
     SVECTOR w;
@@ -45,25 +46,25 @@ void func_80033E6C(s16 arg0) {
     s32 n;
     s32 y;
     s16 t;
-    Struct800B4DC8 *p;
+    Monkey *p;
 
-    v.vx = D_800B4DB8->unk24 + func_8002FC40((D_800AEC40 << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->unk24;
-    v.vz = D_800B4DB8->unk2C + func_8002FB70((D_800AEC40 << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->unk2C;
+    v.vx = D_800B4DB8->unk24 + func_8002FC40((D_800AEC40 << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
+    v.vz = D_800B4DB8->unk2C + func_8002FB70((D_800AEC40 << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
     if (arg0 == 0) {
-        v.vy = D_800B4DB8->unk28 + 0x7D - D_800B4DC8_curMonkey->unk28;
+        v.vy = D_800B4DB8->unk28 + 0x7D - D_800B4DC8_curMonkey->posY;
     } else {
-        v.vy = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->unk28;
+        v.vy = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->posY;
     }
     func_80030200(&v, &v);
     do {
         v.vx = vx = v.vx / 64;
         v.vy = vy = v.vy / 64;
         v.vz = vz = v.vz / 64;
-        w.vx = px = D_800B4DC8_curMonkey->unk24;
-        w.vy = py = D_800B4DC8_curMonkey->unk28;
-        w.vz = pz = D_800B4DC8_curMonkey->unk2C;
+        w.vx = px = (u16)D_800B4DC8_curMonkey->posX;
+        w.vy = py = (u16)D_800B4DC8_curMonkey->posY;
+        w.vz = pz = (u16)D_800B4DC8_curMonkey->posZ;
     } while (0);
-    if (D_800B4DC8_curMonkey->unk78 == 0x1E) {
+    if (D_800B4DC8_curMonkey->action == 0x1E) {
         w.vy = py + 0x14;
     } else {
         w.vx = px + vx * 3;
@@ -75,7 +76,7 @@ void func_80033E6C(s16 arg0) {
     }
     y = v.vy;
     n = ((y << 6) >= 0) ? (y << 6) : -(y << 6);
-    if (D_800B4DC8_curMonkey->unk78 != 0x1E) {
+    if (D_800B4DC8_curMonkey->action != 0x1E) {
         if ((s16)n < 0x424) {
             k = 4;
         } else if ((s16)n < 0xB50) {
@@ -83,13 +84,13 @@ void func_80033E6C(s16 arg0) {
         } else {
             k = (y > 0) ? 0 : 8;
         }
-            D_800B4DC8_curMonkey->unk5C = D_800B4DC8_curMonkey->unk7E = D_800B4DC8_curMonkey->unk16C[func_80032EA4() * 4] + k;
-        D_800B4DC8_curMonkey->unk60.vx = v.vx;
-        D_800B4DC8_curMonkey->unk60.vz = v.vz;
-        func_80030200(&D_800B4DC8_curMonkey->unk60, &D_800B4DC8_curMonkey->unk60);
+            D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animStart = ((u16 *)D_800B4DC8_curMonkey->animTable)[func_80032EA4() * 4] + k;
+        D_800B4DC8_curMonkey->dir.vx = v.vx;
+        D_800B4DC8_curMonkey->dir.vz = v.vz;
+        func_80030200(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
     }
     if ((arg0 == 0 && (D_800AEC40 & 3) == 0) || (arg0 == 5 && D_800AEC40 % 5 == 0)) {
-        D_800B4DC8_curMonkey->unk96++;
+        D_800B4DC8_curMonkey->moveTime++;
         if (arg0 == 5) {
             j = 2;
             v.vx = v.vx * 180 / 100;
@@ -105,7 +106,7 @@ void func_80033E6C(s16 arg0) {
             Monkey_QueueVoice_80033764(100, 3);
         }
         func_80059324(&w, D_800B4DC8_curMonkey, j, &v);
-        D_800B4DC8_curMonkey->unk5C = D_800B4DC8_curMonkey->unk7E + 1;
+        D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animStart + 1;
         D_800B4DC8_curMonkey->unk222--;
     }
 }

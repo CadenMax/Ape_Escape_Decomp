@@ -1,14 +1,7 @@
 #include "ctx.h"
+#include "monkey.h"
 
-typedef struct Struct800B4DC8 {
-    char pad0[0x78];
-    u8 unk78;
-    u8 unk79;
-    char pad7A[0x98 - 0x7A];
-    s16 unk98;
-} Struct800B4DC8;
-
-extern Struct800B4DC8 *D_800B4DC8_curMonkey;
+extern Monkey *D_800B4DC8_curMonkey;
 
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern void func_800331D0(void);
@@ -27,7 +20,7 @@ void func_8003F328(void) {
     D_800B4DC8_curMonkey->unk98--;
     t = (u16) D_800B4DC8_curMonkey->unk98;
     if ((t & 7) == 0) {
-        switch (D_800B4DC8_curMonkey->unk78) {
+        switch (D_800B4DC8_curMonkey->action) {
         case 0xE:
             mode = 2;
             break;
@@ -55,18 +48,18 @@ void func_8003F328(void) {
             }
         }
     } else if ((s16) t < 0) {
-        switch (D_800B4DC8_curMonkey->unk78) {
+        switch (D_800B4DC8_curMonkey->action) {
         case 0xE:
-            D_800B4DC8_curMonkey->unk78 = 0xF;
+            D_800B4DC8_curMonkey->action = 0xF;
             break;
         case 0x11:
-            D_800B4DC8_curMonkey->unk78 = 0x12;
+            D_800B4DC8_curMonkey->action = 0x12;
             break;
         case 0x14:
-            D_800B4DC8_curMonkey->unk78 = 0x15;
+            D_800B4DC8_curMonkey->action = 0x15;
             break;
         default:
-            D_800B4DC8_curMonkey->unk78 = 0x3C;
+            D_800B4DC8_curMonkey->action = 0x3C;
             break;
         }
         func_800331D0();

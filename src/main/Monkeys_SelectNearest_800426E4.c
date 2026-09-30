@@ -1,27 +1,10 @@
 #include "ctx.h"
+#include "monkey.h"
 
 typedef struct Room {
     u8 pad0[0x14];
     u8 unk14[4];
 } Room;
-
-typedef struct Monkey {
-    u8 pad0[0x24];
-    VECTOR unk24;
-    u8 pad34[0x7A - 0x34];
-    u8 unk7A;
-    u8 unk7B;
-    u8 unk7C;
-    u8 pad7D[0xD8 - 0x7D];
-    u8 unkD8;
-    u8 padD9[0xE6 - 0xD9];
-    s16 unkE6;
-    u8 padE8[0xEE - 0xE8];
-    s16 unkEE;
-    u8 padF0[0x210 - 0xF0];
-    s32 unk210;
-    u8 pad214[0x250 - 0x214];
-} Monkey;
 
 extern s16 D_800AEC48;
 extern s16 D_800AEC46_aliveMonkeys;
@@ -61,17 +44,17 @@ void Monkeys_SelectNearest_800426E4(void) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        sv[i] = D_800E55B0_nearMonkeys[i]->unk7C;
+        sv[i] = D_800E55B0_nearMonkeys[i]->id;
     }
     for (n = 0; n < D_800AEC48; n++) {
         mk = &D_800E55C0_monkeys[n];
-        if ((u8)(mk->unk7A - 2) < 2) {
+        if ((u8)(mk->state - 2) < 2) {
             continue;
         }
         D_800B4DC8_curMonkey = mk;
-        D_800B4DC8_curMonkey->unk210 = Vec_Distance_800346A4(&mk->unk24, &D_800EC2C4);
-        if (D_800B4DC8_curMonkey->unk7A == 4) {
-            D_800B4DC8_curMonkey->unk7A = 1;
+        D_800B4DC8_curMonkey->playerDist = Vec_Distance_800346A4((VECTOR *)&mk->posX, &D_800EC2C4);
+        if (D_800B4DC8_curMonkey->state == 4) {
+            D_800B4DC8_curMonkey->state = 1;
             func_80033088();
         }
     }
@@ -83,7 +66,7 @@ void Monkeys_SelectNearest_800426E4(void) {
         best = -1;
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[n];
         found = 0;
-        if ((u8)(D_800B4DC8_curMonkey->unk7A - 2) < 2) {
+        if ((u8)(D_800B4DC8_curMonkey->state - 2) < 2) {
             continue;
         }
         for (i = 0; i < D_800AEC46_aliveMonkeys; i++) {
@@ -92,14 +75,14 @@ void Monkeys_SelectNearest_800426E4(void) {
                 found = 1;
                 break;
             }
-            if (bestd < D_800E55B0_nearMonkeys[i]->unk210) {
-                bestd = D_800E55B0_nearMonkeys[i]->unk210;
+            if (bestd < D_800E55B0_nearMonkeys[i]->playerDist) {
+                bestd = D_800E55B0_nearMonkeys[i]->playerDist;
                 best = i;
             }
         }
-        if (!found && D_800B4DC8_curMonkey->unk210 < bestd) {
-            if (D_800E55B0_nearMonkeys[best]->unk7A != 0) {
-                D_800E55B0_nearMonkeys[best]->unk7A = 1;
+        if (!found && D_800B4DC8_curMonkey->playerDist < bestd) {
+            if (D_800E55B0_nearMonkeys[best]->state != 0) {
+                D_800E55B0_nearMonkeys[best]->state = 1;
             }
             D_800E55B0_nearMonkeys[best] = D_800B4DC8_curMonkey;
         }
@@ -107,8 +90,8 @@ void Monkeys_SelectNearest_800426E4(void) {
     for (i = 0; i < D_800AEC46_aliveMonkeys; i++) {
         D_800B4DC8_curMonkey = D_800E55B0_nearMonkeys[i];
         if (D_800B4DC8_curMonkey != 0) {
-            k = D_800B4DC8_curMonkey->unk7A;
-            func_8003A434(D_800B4DC8_curMonkey->unk7C, 4, i);
+            k = D_800B4DC8_curMonkey->state;
+            func_8003A434(D_800B4DC8_curMonkey->id, 4, i);
             if (k == 0) {
                 Monkey_NextGoal_8003ADBC();
             }
@@ -116,18 +99,18 @@ void Monkeys_SelectNearest_800426E4(void) {
     }
     for (i = 0; i < D_800AEC46_aliveMonkeys; i++) {
         m = D_800E55B0_nearMonkeys[i];
-        if (m != 0 && sv[i] != m->unk7C) {
-            e6 = m->unkE6;
+        if (m != 0 && sv[i] != m->id) {
+            e6 = m->goalNode;
             D_800B4DC8_curMonkey = m;
-            d8 = m->unkD8;
+            d8 = m->routeStep;
             if (e6 == -1) {
                 Monkey_NextGoal_8003ADBC();
             } else {
                 func_80040810();
-                D_800B4DC8_curMonkey->unkE6 = e6;
-                D_800B4DC8_curMonkey->unkD8 = d8;
+                D_800B4DC8_curMonkey->goalNode = e6;
+                D_800B4DC8_curMonkey->routeStep = d8;
             }
-            D_800B4DC0[D_800B4DC8_curMonkey->unkE6].unk14[D_800B4DC8_curMonkey->unk7B] = 1;
+            D_800B4DC0[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
             D_800B4DC8_curMonkey->unkEE = 1;
         }
     }

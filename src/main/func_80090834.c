@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "monkey.h"
 
 typedef struct Box90834 {
     s16 unk0;
@@ -14,16 +15,6 @@ typedef struct Box90834 {
     u8 unk13;
     u8 pad[0x38 - 0x14];
 } Box90834;
-
-typedef struct Struct250_90834 {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x7A - 0x30];
-    u8 unk7A;
-    u8 pad7B[0x250 - 0x7B];
-} Struct250_90834;
 
 typedef struct Cam90834 {
     u8 pad0[0x24];
@@ -44,7 +35,7 @@ typedef struct Big90834 {
 extern Cam90834 D_800EC2A0_player;
 extern Cam90834 D_800F5AE0_rcCar;
 extern Big90834 D_800EC410;
-extern Struct250_90834 D_800E55C0_monkeys[8];
+extern Monkey D_800E55C0_monkeys[8];
 
 extern s32 func_800909FC(Box90834 *, s32, s32, s32);
 
@@ -88,8 +79,8 @@ s32 func_80090834(s32 arg0, Box90834 *arg1) {
     }
 
     for (i = 0; i < 8; i++) {
-        if (D_800E55C0_monkeys[i].unk7A == 4) {
-            if (func_800909FC(arg1, D_800E55C0_monkeys[i].unk24, D_800E55C0_monkeys[i].unk28, D_800E55C0_monkeys[i].unk2C) != 0) {
+        if (D_800E55C0_monkeys[i].state == 4) {
+            if (func_800909FC(arg1, D_800E55C0_monkeys[i].posX, D_800E55C0_monkeys[i].posY, D_800E55C0_monkeys[i].posZ) != 0) {
                 return 1;
             }
         }

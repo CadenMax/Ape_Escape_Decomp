@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "monkey.h"
 
 typedef struct UnkB4DC0 {
     u32 unk0;
@@ -7,24 +8,8 @@ typedef struct UnkB4DC0 {
     u8 padC[0x18 - 0xC];
 } UnkB4DC0;
 
-typedef struct UnkB4DC8 {
-    u8 pad0[0x78];
-    u8 unk78;
-    u8 unk79;
-    u8 pad7A[0xE6 - 0x7A];
-    s16 unkE6;
-    u8 padE8[0xEC - 0xE8];
-    s16 unkEC;
-    u8 padEE[0xF2 - 0xEE];
-    u16 unkF2[6];
-    u8 padFE[0x176 - 0xFE];
-    s16 unk176[(0x1DA - 0x176) / 2];
-    u8 unk1DA[0x248 - 0x1DA];
-    u32 unk248;
-} UnkB4DC8;
-
 extern UnkB4DC0 *D_800B4DC0;
-extern UnkB4DC8 *D_800B4DC8_curMonkey;
+extern Monkey *D_800B4DC8_curMonkey;
 extern u8 D_800A4A7C[];
 
 extern void func_800339AC(void);
@@ -59,17 +44,17 @@ u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
     u8 flag;
 
     ret = 1;
-    old = D_800B4DC8_curMonkey->unkF2[0];
+    old = D_800B4DC8_curMonkey->nodeHistory[0];
     for (i = 0; i < 6; i++) {
-        sp10[i] = D_800B4DC8_curMonkey->unkF2[i];
+        sp10[i] = D_800B4DC8_curMonkey->nodeHistory[i];
     }
-    if (((D_800B4DC8_curMonkey->unk248 >> 27) & 1) &&
-        D_800B4DC8_curMonkey->unkF2[0] == D_800B4DC8_curMonkey->unkE6) {
+    if (((D_800B4DC8_curMonkey->flags.w >> 27) & 1) &&
+        D_800B4DC8_curMonkey->nodeHistory[0] == D_800B4DC8_curMonkey->goalNode) {
         func_800339AC();
         Monkey_NextGoal_8003ADBC();
     }
-    func_80038074(D_800B4DC8_curMonkey->unkF2[0]);
-    func_8003AC74(D_800B4DC8_curMonkey->unkF2[0]);
+    func_80038074(D_800B4DC8_curMonkey->nodeHistory[0]);
+    func_8003AC74(D_800B4DC8_curMonkey->nodeHistory[0]);
     if (D_800B4DC8_curMonkey->unk79 == 0) {
         if (func_80038A3C(arg0, 1) == 0) {
             func_80038ABC(arg0, 1);
@@ -79,20 +64,20 @@ u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
             arg1 = 1;
         }
         if (func_80038A3C(arg0, arg1) != 0 ||
-            (func_80033A0C() == 0 && D_800B4DC8_curMonkey->unk78 != 0x3D &&
+            (func_80033A0C() == 0 && D_800B4DC8_curMonkey->action != 0x3D &&
              func_80038ABC(arg0, 1) != 0)) {
-            if (!(D_800B4DC0[D_800B4DC8_curMonkey->unkF2[1]].unk0 & 0x10000) && arg1 != 1 &&
+            if (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 0x10000) && arg1 != 1 &&
                 func_80035624() != 0) {
                 bestVal = 0x40000000;
-                func_8003AC74(D_800B4DC8_curMonkey->unkF2[1]);
+                func_8003AC74(D_800B4DC8_curMonkey->nodeHistory[1]);
                 best = -1;
-                func_80038074(D_800B4DC8_curMonkey->unkF2[1]);
+                func_80038074(D_800B4DC8_curMonkey->nodeHistory[1]);
                 count = 0;
-                for (i = 0; i < D_800B4DC0[D_800B4DC8_curMonkey->unkF2[1]].unkB; i++) {
-                    if (func_8003388C(D_800B4DC8_curMonkey->unkF2[1], i) != D_800B4DC8_curMonkey->unkF2[0] &&
-                        func_8003388C(D_800B4DC8_curMonkey->unkF2[1], i) != D_800B4DC8_curMonkey->unkEC &&
-                        D_800B4DC8_curMonkey->unk1DA[i] == 0) {
-                        t = D_800B4DC8_curMonkey->unk176[i];
+                for (i = 0; i < D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unkB; i++) {
+                    if (func_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], i) != D_800B4DC8_curMonkey->nodeHistory[0] &&
+                        func_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], i) != D_800B4DC8_curMonkey->unkEC &&
+                        D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
+                        t = D_800B4DC8_curMonkey->nodeScore[i];
                         if (t < bestVal) {
                             bestVal = t;
                             best = i;
@@ -103,33 +88,33 @@ u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
                     }
                 }
                 if (best != -1) {
-                    D_800B4DC8_curMonkey->unkF2[0] = func_8003388C(D_800B4DC8_curMonkey->unkF2[1], best);
+                    D_800B4DC8_curMonkey->nodeHistory[0] = func_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], best);
                     func_800355FC();
                 } else if (count > 0) {
-                    D_800B4DC8_curMonkey->unkF2[0] = func_8003388C(
-                        D_800B4DC8_curMonkey->unkF2[1], sp20[func_80032E50() % count]);
+                    D_800B4DC8_curMonkey->nodeHistory[0] = func_8003388C(
+                        D_800B4DC8_curMonkey->nodeHistory[1], sp20[func_80032E50() % count]);
                     func_800355FC();
                 } else {
                     for (i = 0; i < 6; i++) {
-                        D_800B4DC8_curMonkey->unkF2[i] = sp10[i];
+                        D_800B4DC8_curMonkey->nodeHistory[i] = sp10[i];
                     }
                     ret = 0;
                     func_80036404();
                 }
             }
-        } else if (D_800B4DC8_curMonkey->unk78 == 0x3D) {
-            func_800350A0(func_8003388C(D_800B4DC8_curMonkey->unkF2[0], 0));
+        } else if (D_800B4DC8_curMonkey->action == 0x3D) {
+            func_800350A0(func_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], 0));
             ret = 1;
         } else {
             ret = 0;
         }
     }
     flag = ret;
-    if (old != D_800B4DC8_curMonkey->unkF2[0]) {
-        func_80040DB0(D_800B4DC8_curMonkey->unkF2[1]);
+    if (old != D_800B4DC8_curMonkey->nodeHistory[0]) {
+        func_80040DB0(D_800B4DC8_curMonkey->nodeHistory[1]);
     }
     if (flag != 0) {
-        func_8003B694(D_800B4DC8_curMonkey->unkF2[1], D_800B4DC8_curMonkey->unkF2[0]);
+        func_8003B694(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]);
     }
     if (arg1 != 0 && flag == 0) {
         func_800A3800(D_800A4A7C, old);

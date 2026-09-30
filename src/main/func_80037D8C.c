@@ -1,14 +1,10 @@
 #include "ctx.h"
+#include "monkey.h"
 
-typedef struct {
-    u8 pad[0x20C];
-    s32 value;
-} State;
-
-extern State *D_800B4DC8_curMonkey;
+extern Monkey *D_800B4DC8_curMonkey;
 
 s32 func_80037D8C(void) {
-    s32 value = D_800B4DC8_curMonkey->value;
+    s32 value = D_800B4DC8_curMonkey->targetDist;
 
     if (value < 800)
         return 50;

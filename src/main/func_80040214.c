@@ -1,17 +1,5 @@
 #include "ctx.h"
-
-typedef struct Monkey {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x7C - 0x30];
-    u8 unk7C;
-    u8 pad7D[0x20C - 0x7D];
-    s32 unk20C;
-    u8 pad210[0x248 - 0x210];
-    u32 unk248;
-} Monkey;
+#include "monkey.h"
 
 typedef struct Obj {
     u8 pad0[0x24];
@@ -57,11 +45,11 @@ s32 func_80040214(s32 mode) {
     Monkey *m;
 
     m = D_800B4DC8_curMonkey;
-    if (m->unk20C < 0xFA) {
+    if (m->targetDist < 0xFA) {
         return 1;
     }
-    if (mode == 1 && ((D_800AEC40 + m->unk7C) & 1) == 0) {
-        return (m->unk248 >> 28) & 1;
+    if (mode == 1 && ((D_800AEC40 + m->id) & 1) == 0) {
+        return (m->flags.w >> 28) & 1;
     }
     if (D_800B4DC4 == 0) {
         func_800154FC(D_800B4DB8, &tp);
@@ -72,16 +60,16 @@ s32 func_80040214(s32 mode) {
     }
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    dist = Vec_DistanceXZ_800345F4(&D_800B4DC8_curMonkey->unk24, &tp);
+    dist = Vec_DistanceXZ_800345F4(&D_800B4DC8_curMonkey->posX, &tp);
     if (dist == 0) {
         return 1;
     }
     tx = tp.vx;
     ty = tp.vy;
-    my = D_800B4DC8_curMonkey->unk28 - 0x7D;
+    my = D_800B4DC8_curMonkey->posY - 0x7D;
     tz = tp.vz;
-    mx = D_800B4DC8_curMonkey->unk24;
-    mz = D_800B4DC8_curMonkey->unk2C;
+    mx = D_800B4DC8_curMonkey->posX;
+    mz = D_800B4DC8_curMonkey->posZ;
     if (tx == mx && tz == mz) {
         return 1;
     }
@@ -89,8 +77,8 @@ s32 func_80040214(s32 mode) {
     flagY = abs(my - ty) < 100;
     flagXZ = abs(mx - tx) > abs(mz - tz);
     dy = my - ty;
-    stepz = ((m->unk2C - tp.vz) << 12) / dist;
-    stepx = ((m->unk24 - tp.vx) << 12) / dist;
+    stepz = ((m->posZ - tp.vz) << 12) / dist;
+    stepx = ((m->posX - tp.vx) << 12) / dist;
     for (i = 1;; i++) {
         i16 = i;
         if (i16 >= dist / func_800303E0(0x20000)) {

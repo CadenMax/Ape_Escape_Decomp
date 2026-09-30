@@ -1,16 +1,14 @@
 #include "ctx.h"
+#include "monkey.h"
 
-typedef struct Struct800B4DC8 {
+// the chase target: only its position is read here
+typedef struct Struct800B4DB8 {
     char unk00[0x24];
     s32 unk24;
-    char pad28[0x20C - 0x28];
-    s32 unk20C;
-    char pad210[0x21C - 0x210];
-    s32 unk21C;
-} Struct800B4DC8;
+} Struct800B4DB8;
 
-extern Struct800B4DC8 *D_800B4DC8_curMonkey;
-extern Struct800B4DC8 *D_800B4DB8;
+extern Monkey *D_800B4DC8_curMonkey;
+extern Struct800B4DB8 *D_800B4DB8;
 
 extern s32 func_80033B30(void);
 extern void func_80035494(void);
@@ -21,6 +19,6 @@ void func_80039B50(void) {
     if (func_80033B30() == 0) {
         func_80035494();
     }
-    D_800B4DC8_curMonkey->unk20C = Vec_Distance_800346A4(&D_800B4DC8_curMonkey->unk24, &D_800B4DB8->unk24);
-    D_800B4DC8_curMonkey->unk21C = func_8003457C();
+    D_800B4DC8_curMonkey->targetDist = Vec_Distance_800346A4(&D_800B4DC8_curMonkey->posX, &D_800B4DB8->unk24);
+    D_800B4DC8_curMonkey->targetAngle = func_8003457C();
 }
