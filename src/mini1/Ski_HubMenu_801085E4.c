@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "skiracer.h"
 extern int abs(int);
 
 typedef struct {
@@ -22,12 +23,6 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } Mode;
-
-typedef struct {
-    u8 pad0[0x72];
-    s16 unk72;
-    u8 pad74[0x0C];
-} Player;
 
 typedef struct {
     u8 pad0[8];
@@ -81,7 +76,7 @@ extern s16 D_800BCE2C_activePad;
 
 extern s16 D_801385AC_hubMenuLabelRows[];
 extern u16 D_8013863C_charNameU[];
-extern Player D_80141E30_racers[];
+extern SkiRacer D_80141E30_racers[];
 extern u16 D_801384B4_menuScrollCurve[];
 extern Pic D_801385DC_hubMenuPics[];
 extern s16 D_80179D58_gridOrder[];
@@ -271,7 +266,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         }
         if (!(D_800BCEC0_raceFlags & 0x400)) {
             {
-                s32 id2 = D_80141E30_racers[D_800BCE48_player1Char].unk72;
+                s32 id2 = D_80141E30_racers[D_800BCE48_player1Char].character;
                 t = id2 * 2;
                 setspr(&sn[0][i], D_8013863C_charNameU[t + 1] + 0xD0, 0xDC, D_8013863C_charNameU[t + 2] - D_8013863C_charNameU[t], 0x14, D_8013863C_charNameU[t], 0x20, (id = id2) + 0x7C58);
             }

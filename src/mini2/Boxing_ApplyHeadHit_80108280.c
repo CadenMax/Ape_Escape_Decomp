@@ -1,25 +1,17 @@
 #include "ctx.h"
-
-typedef struct Obj {
-    u8 pad0[0x3A];
-    s16 unk3A;
-    s16 unk3C;
-    s16 unk3E;
-    u8 pad40[0x54];
-    s16 m[9];
-} Obj;
+#include "boxer.h"
 
 extern SVECTOR D_800BCEAC;
 extern SVECTOR *func_8011CB08(MATRIX *, SVECTOR *, SVECTOR *); /* ApplyMatrixSV */
 extern s32 func_8011C668(SVECTOR *, SVECTOR *); /* VectorNormalSS */
 
-SVECTOR *Boxing_ApplyHeadHit_80108280(Obj *obj, MATRIX *mat, SVECTOR *v, s16 scale) {
+SVECTOR *Boxing_ApplyHeadHit_80108280(Boxer *obj, MATRIX *mat, SVECTOR *v, s16 scale) {
     MATRIX m;
     SVECTOR t;
     s16 *src;
     SVECTOR *p;
 
-    src = obj->m;
+    src = obj->bones[2].m[0];
     m.m[0][0] = src[0];
     m.m[1][0] = src[1];
     m.m[2][0] = src[2];

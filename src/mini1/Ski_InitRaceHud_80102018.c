@@ -1,5 +1,6 @@
 /* Initializes MINI1 drawing primitives and the associated display state. */
 #include "ctx.h"
+#include "skiracer.h"
 
 typedef struct {
     /* 0x00 */ s32 unk0;
@@ -33,12 +34,6 @@ typedef struct {
     s16 b;
 } P2;
 
-typedef struct {
-    u8 pad0[0x72];
-    s16 unk72;
-    u8 pad74[0xC];
-} Obj;
-
 extern u16 D_800BCEC0_raceFlags;
 extern s16 D_800BCE64;
 extern s16 D_800BCE58;
@@ -62,7 +57,7 @@ extern SubA D_80142AC8_fastestLapLabelSprites[];
 extern SubA D_80142AF0_lapTimeLabelSprites[];
 extern SubA D_80145898_totalTimeLabelSprites[];
 extern SubA D_8015D940_rankIconSprites[][2];
-extern Obj D_80141E30_racers[];
+extern SkiRacer D_80141E30_racers[];
 extern s16 D_8013837C_charIconU[];
 extern u8 D_80139924_fastestLapLabel[];
 extern u8 D_80139930_lapTimeLabel[];
@@ -174,13 +169,13 @@ void Ski_InitRaceHud_80102018(void) {
     loop3:
         {
             SubA *q3;
-            k = D_80141E30_racers[j].unk72;
+            k = D_80141E30_racers[j].character;
             q3 = (SubA *)(j * 40 + ii * 20);
             q3 = (SubA *)((u8 *)q3 + (s32)D_8015D940_rankIconSprites);
             u = (u16)D_8013837C_charIconU[k + 1];
             y = (u16)D_8013837C_charIconU[k];
             u -= y;
-            c = (u16)D_80141E30_racers[j].unk72 + 0x7C58;
+            c = (u16)D_80141E30_racers[j].character + 0x7C58;
 
             func_80128098(q3);
             func_80127FD8(q3, 0);

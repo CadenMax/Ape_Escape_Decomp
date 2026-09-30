@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxer.h"
 
 typedef struct Pad22 {
     u8 b0;
@@ -27,12 +28,12 @@ extern s16 D_800BCF46;
 extern u8 *D_800BCE4C_hudOt;
 extern u16 D_800BCDFC_frameCount;
 extern u16 D_800BCE16_sceneTimer;
-extern u8 D_80146380_boxers[];
+extern Boxer D_80146380_boxers[];
 
 extern void Boxing_DrawScene_801027E0(s32, s32);
 extern void Boxing_DrawHud_80103A20(s32);
 extern void func_80104D08(s32);
-extern void Boxing_StepAnimScript_8010A02C(void *);
+extern void Boxing_StepAnimScript_8010A02C(Boxer *);
 extern void Boxing_DrawParticles_8010C420(s32);
 extern void Boxing_LoadFile_801112FC(void *, void *);
 extern void Boxing_BeginFrame_801135E8(s32);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "skiracer.h"
 
 typedef struct {
     /* 0x00 */ s32 unk0;
@@ -50,16 +51,6 @@ typedef struct {
     s32 unk10;
 } Box;
 
-typedef struct {
-    u8 pad0[0x34];
-    u16 unk34;
-    u8 pad36[0x1A];
-    s16 unk50;
-    u8 pad52[0x20];
-    s16 unk72;
-    u8 pad74[0x0C];
-} Player;
-
 extern u8 *D_800BCE6C_curOt;
 extern s16 D_800BCE2E_textClut;
 extern s16 D_800BCEA0_textGlyphCount;
@@ -92,7 +83,7 @@ extern SubA D_8015D940_rankIconSprites[];
 #define SPR2(i, b) (&((SubA (*)[2])D_8015D940_rankIconSprites)[i][b])
 extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179C48_timeFlash[];
-extern Player D_80141E30_racers[];
+extern SkiRacer D_80141E30_racers[];
 extern u8 D_80141E86[][0x80];
 extern u8 D_80179D68_record1Times[][4];
 extern u8 D_80142B18_lapTimes[][4];
@@ -178,7 +169,7 @@ void Ski_DrawHud_801028BC(s16 active) {
     s16 x;
     s16 y;
     s16 col;
-    Player *pl;
+    SkiRacer *pl;
     SubA *sp;
 
     ot = D_800BCE6C_curOt + 0x10F8;
@@ -293,7 +284,7 @@ next:
     for (k = 0; k < 5; k++) {
         id = D_80179D38_rankOrder[k];
         pd = D_801558DC;
-        if (id == D_80140490 && (D_80141E30_racers[id].unk34 & 0x6000)) {
+        if (id == D_80140490 && (D_80141E30_racers[id].flags & 0x6000)) {
             Box *pv = D_801558D0;
             *(u16 *)((u8 *)pd + D_800BCE98_bufIdx * 20) = D_8013838C[k];
             D_801558D0[D_800BCE98_bufIdx].unkE = D_80138398[k];
@@ -315,7 +306,7 @@ next:
             y = k * 12 + 4;
             col = D_800BCE2E_textClut;
             sp = (SubA *)((u8 *)D_8015D940_rankIconSprites + (D_800BCE98_bufIdx * 20 + id * 40));
-            sp->unk8 = x + D_801383A4[D_80141E30_racers[id].unk72];
+            sp->unk8 = x + D_801383A4[D_80141E30_racers[id].character];
             sp->unkA = y;
             if (id == D_800BCE48_player1Char) {
                 col += 2;
@@ -329,14 +320,14 @@ next:
             if (D_800BCEC0_raceFlags & 0x80) {
                 text(x, y, Ski_FormatTime_8010198C(D_80179BB8_racerTimes[id]), col);
             } else {
-                if (D_80141E30_racers[id].unk34 & 0x6000) {
-                    if (D_80141E30_racers[id].unk34 & 0x4000) {
+                if (D_80141E30_racers[id].flags & 0x6000) {
+                    if (D_80141E30_racers[id].flags & 0x4000) {
                         text(x, y, Ski_FormatTime_8010198C((u8 *)((id << 7) + (u32)pn)), col);
                     } else {
                         text(x + 8, y, D_801383B0_rankLabels[k], col);
                     }
                 } else {
-                    func_80124588(buf, D_80140270_strLapCountFmt, D_80141E30_racers[id].unk50 + 1, D_8014050C_courseLaps);
+                    func_80124588(buf, D_80140270_strLapCountFmt, D_80141E30_racers[id].lap + 1, D_8014050C_courseLaps);
                     text(x + 8, y, buf, col);
                 }
             }

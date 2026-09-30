@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxer.h"
 #include "gte_extra.h"
 
 /* rtps with the previous vertex's SZ3 (+ bias) clamped into 0..0xFFC and
@@ -10,20 +11,6 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } Mdl;
-
-typedef struct {
-    s16 m[3][3];
-    s16 pad;
-    SVECTOR t;
-    u8 pad1C[4];
-} Part;
-
-typedef struct {
-    u16 unk0;
-    u8 pad2[0x52];
-    Part parts[2];
-    u8 pad94[0x828 - 0x94];
-} Obj;
 
 typedef struct {
     u8 tag0, tag1, tag2, len;
@@ -62,7 +49,7 @@ extern s16 D_800BCE2C_textClut;
 extern s16 D_800BCE18_textTpage;
 extern u16 D_800BCDFC_frameCount;
 extern FT4 *D_800BCE24_primCursor;
-extern Obj D_80146380_boxers[];
+extern Boxer D_80146380_boxers[];
 extern MATRIX D_801360E0_camMatrix;
 extern MATRIX D_80147450_camMatrix2;
 extern u8 D_8012C46C_clearTiles[][16];
@@ -72,7 +59,7 @@ extern u8 D_8012F174_rotateStickText[];
 extern u8 D_8012C8B4_countDigitGlyphs[];
 extern u16 D_80135EA0_textures[];
 
-extern void Boxing_DrawBoxer_80101620(Obj *, s16, MATRIX *, s32, u16, u16);
+extern void Boxing_DrawBoxer_80101620(Boxer *, s16, MATRIX *, s32, u16, u16);
 extern void func_8011CD18(s32);
 extern void func_8011CCF8(s32, s32);
 extern void func_8011CCA8(void *);
@@ -223,9 +210,9 @@ void Boxing_DrawScene_801027E0(s32 arg0, s16 arg1) {
             MATRIX p;
             s16 i;
 
-            p = *(MATRIX *)&D_80146380_boxers[0].parts[1];
+            p = D_80146380_boxers[0].bones[1];
             for (i = 0; i < 9; i++) {
-                (&p.m[0][0])[i] -= (&D_80146380_boxers[0].parts[0].m[0][0])[i] >> 1;
+                (&p.m[0][0])[i] -= (&D_80146380_boxers[0].bones[0].m[0][0])[i] >> 1;
             }
             func_8011C758(&p, &p);
             m = D_801360E0_camMatrix;
@@ -243,7 +230,7 @@ void Boxing_DrawScene_801027E0(s32 arg0, s16 arg1) {
     }
     if (D_800BCE04_gameFlags & 0x20) {
         if (D_800BCE04_gameFlags & 0x800) {
-            if ((D_80146380_boxers[0].unk0 | D_80146380_boxers[1].unk0) & 0x20) {
+            if ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20) {
                 Boxing_DrawSprite_80101F00(D_800BCE4C_hudOt + 0x34, -0x7F60, 0x70, 0xE);
             }
         } else if ((D_800BCE04_gameFlags & 0xD20) == 0x20 && D_800BCE28_downTimer > 0) {

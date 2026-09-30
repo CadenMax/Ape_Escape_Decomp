@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x4C];
-    s32 unk4C;
-    u8 pad50[0x824];
-    s32 unk874;
-} Obj;
+#include "boxer.h"
 
 extern s16 D_800BCDFC_frameCount;
 extern s32 D_800BCE00_options;
@@ -15,7 +9,7 @@ extern s16 D_800BCECC_crowdLevel;
 extern s16 D_800BCED2_crowdFadeRate;
 extern s16 D_800BCED8_crowdVoices[3];
 extern s16 D_8012E354_sinTable[];
-extern Obj D_80146380_boxers;
+extern Boxer D_80146380_boxers[];
 extern s32 Boxing_Rand_80111D38(void);
 extern s16 Boxing_PlaySEPan_801120A0(s32, s32, s32, s32);
 extern void Snd_SetSEVolScale_801291F8(s32, s16, s16);
@@ -53,7 +47,7 @@ void Boxing_UpdateCrowdNoise_8010D8FC(void) {
                 D_800BCECC_crowdLevel += (0x400 - D_800BCECC_crowdLevel) >> 5;
             }
         } else {
-            i = (D_80146380_boxers.unk4C + D_80146380_boxers.unk874) >> 4;
+            i = (D_80146380_boxers[0].health + D_80146380_boxers[1].health) >> 4;
             if (i < 0x100) {
                 i = 0x100;
             }

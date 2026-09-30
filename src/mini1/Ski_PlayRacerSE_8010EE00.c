@@ -1,21 +1,11 @@
 #include "ctx.h"
-
-typedef struct {
-    s32 unk0;
-    u8 pad4[4];
-    s16 unk8;
-} Sub;
-
-typedef struct {
-    u8 pad0[0x78];
-    Sub *unk78[2];
-} Obj;
+#include "skiracer.h"
 
 extern u16 D_800BCEC0_raceFlags;
 extern u16 D_800BCED4_options;
 extern void Ski_PlaySEPan_8011F358(s16, s16, s16, s32);
 
-void Ski_PlayRacerSE_8010EE00(Obj *o, s16 se) {
+void Ski_PlayRacerSE_8010EE00(SkiRacer *o, s16 se) {
     s16 i;
     s16 k;
     s32 dd;
@@ -25,8 +15,8 @@ void Ski_PlayRacerSE_8010EE00(Obj *o, s16 se) {
     s32 d;
 
     if (!(D_800BCEC0_raceFlags & 0x400)) {
-        n = (o->unk78[0]->unk0 >> 6) - 8;
-        d = o->unk78[0]->unk8;
+        n = (o->listeners[0]->unk0 >> 6) - 8;
+        d = o->listeners[0]->unk8;
         if (n < 0x10) {
             n = 0x10;
         }
@@ -51,7 +41,7 @@ void Ski_PlayRacerSE_8010EE00(Obj *o, s16 se) {
             } else {
                 k = 0;
             }
-            n = (o->unk78[i]->unk0 >> 6) - 8;
+            n = (o->listeners[i]->unk0 >> 6) - 8;
             dd = k;
             if (n < 0x10) {
                 n = 0x10;

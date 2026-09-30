@@ -1,18 +1,7 @@
 #include "ctx.h"
+#include "skiracer.h"
 
-typedef struct {
-    s32 x;
-    s32 z;
-    s32 y;
-    u8 padC[0xC];
-    s32 unk18;
-    u8 pad1C[8];
-    s16 unk24;
-    s16 unk26;
-    u8 pad28[0x58];
-} Obj;
-
-extern Obj D_80141E30_racers[];
+extern SkiRacer D_80141E30_racers[];
 extern s16 D_80179D58_gridOrder[];
 extern s16 D_8013906C_sinTable[];
 extern u16 D_800BCE70_pad1Held;
@@ -44,7 +33,7 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     SVECTOR a;
     SVECTOR unused2;
     SVECTOR *pa;
-    Obj *p;
+    SkiRacer *p;
     s16 tf;
     s16 k;
     s32 mm;
@@ -56,8 +45,8 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
 
     p = &D_80141E30_racers[D_80179D58_gridOrder[id]];
     pa = &a;
-    pa->vz = D_8013906C_sinTable[(p->unk18 >> 8) & 0x3FF];
-    pa->pad = D_8013906C_sinTable[((p->unk18 >> 8) + 0x100) & 0x3FF];
+    pa->vz = D_8013906C_sinTable[(p->heading >> 8) & 0x3FF];
+    pa->pad = D_8013906C_sinTable[((p->heading >> 8) + 0x100) & 0x3FF];
     tf = 0;
     if (id == 0) {
         mm = D_800BCE70_pad1Held;
@@ -72,9 +61,9 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
             pa = &a;
             tx = p->x;
             pa->vy = p->z >> 10;
-            pa->vz = D_8013906C_sinTable[(p->unk18 >> 8) & 0x3FF];
+            pa->vz = D_8013906C_sinTable[(p->heading >> 8) & 0x3FF];
             tf = 1;
-            { s16 pd = D_8013906C_sinTable[((p->unk18 >> 8) + 0x100) & 0x3FF];
+            { s16 pd = D_8013906C_sinTable[((p->heading >> 8) + 0x100) & 0x3FF];
             a.vx = (tx >> 10) + 0x400;
             pa->pad = pd; }
         }
@@ -92,7 +81,7 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     py = p->y << 2;
     pz = p->z;
     if (flag) {
-        ang = p->unk18 - ((p->unk24 + p->unk26) << 6);
+        ang = p->heading - ((p->skiAngle0 + p->skiAngle1) << 6);
         cur = D_800BCF10_camHeading[id];
         d = ang - cur;
         m = d & 0x3FFFF;

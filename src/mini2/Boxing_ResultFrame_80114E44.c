@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad[0x828];
-} G;
+#include "boxer.h"
 
 extern s16 D_800BCE04_gameFlags;
 extern s16 D_800BCDFC_frameCount;
@@ -11,11 +8,11 @@ extern u8 *D_800BCE8C_curOt;
 extern u8 *D_800BCE90_curOt2;
 extern u8 *D_800BCE4C_hudOt;
 extern s16 D_800BCF46;
-extern G D_80146380_boxers[];
+extern Boxer D_80146380_boxers[];
 extern void Boxing_BeginFrame_801135E8(s32);
 extern void func_80119B08(u8 *, s32);
-extern void Boxing_UpdateBoxer_80108468(G *);
-extern void Boxing_StepAnimScript_8010A02C(G *);
+extern void Boxing_UpdateBoxer_80108468(Boxer *);
+extern void Boxing_StepAnimScript_8010A02C(Boxer *);
 extern void Boxing_UpdateParticles_80110394(void);
 extern void Boxing_UpdateVibration_80113188(void);
 extern void Boxing_UpdateCrowdNoise_8010D8FC(void);

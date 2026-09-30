@@ -1,25 +1,9 @@
 #include "ctx.h"
+#include "boxer.h"
 
 typedef struct {
     s16 m[3][3];
 } M33;
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    u16 unk8;
-    u8 padA[0x4A];
-    MATRIX mats[14];
-    SVECTOR sv[17];
-    MATRIX m29C;
-    s16 m2BC[3][3];
-    u8 pad2CE[0xD4];
-    s16 unk3A2;
-    u8 pad3A4[8];
-    u8 *unk3AC;
-} Obj;
 
 extern void *memcpy(void *, const void *, unsigned int);
 extern s32 D_800BCD20[2];
@@ -36,7 +20,7 @@ extern void func_8011C758(MATRIX *, MATRIX *);
 extern s32 Boxing_Length3_801109D0(s32, s32, s32);
 extern s32 Boxing_TriangleLeg_80111C1C(s32, s32);
 
-void Boxing_PoseFromIK_8010AD80(Obj *obj) {
+void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
     MATRIX m;
     MATRIX m2;
     SVECTOR sv;
@@ -59,41 +43,41 @@ void Boxing_PoseFromIK_8010AD80(Obj *obj) {
     s16 flip;
 
     sv.vx = 0;
-    sv.vy = obj->unk8;
+    sv.vy = obj->facing;
     sv.vz = 0;
     func_8011CF98(&sv, &m);
-    obj->mats[0] = m;
+    obj->bones[0] = m;
     m2 = m;
-    func_8011CF98(&obj->sv[0], &m);
-    func_8011C9A8(&obj->mats[0], &m);
-    obj->m29C = m2;
-    obj->m2BC[0][0] = m2.m[0][0];
-    obj->m2BC[1][0] = m2.m[0][1];
-    obj->m2BC[2][0] = m2.m[0][2];
-    obj->m2BC[0][1] = m2.m[1][0];
-    obj->m2BC[1][1] = m2.m[1][1];
-    obj->m2BC[2][1] = m2.m[1][2];
-    obj->m2BC[0][2] = m2.m[2][0];
-    obj->m2BC[1][2] = m2.m[2][1];
-    obj->m2BC[2][2] = m2.m[2][2];
-    func_8011CAB8(&m2, &obj->sv[1], &v);
-    obj->mats[0].t[0] = obj->unk2 + v.vx;
-    obj->mats[0].t[1] = obj->unk4 + v.vy;
-    obj->mats[0].t[2] = obj->unk6 + v.vz;
+    func_8011CF98(&obj->pose[0], &m);
+    func_8011C9A8(&obj->bones[0], &m);
+    obj->bodyMat = m2;
+    obj->bodyMatInv.m[0][0] = m2.m[0][0];
+    obj->bodyMatInv.m[1][0] = m2.m[0][1];
+    obj->bodyMatInv.m[2][0] = m2.m[0][2];
+    obj->bodyMatInv.m[0][1] = m2.m[1][0];
+    obj->bodyMatInv.m[1][1] = m2.m[1][1];
+    obj->bodyMatInv.m[2][1] = m2.m[1][2];
+    obj->bodyMatInv.m[0][2] = m2.m[2][0];
+    obj->bodyMatInv.m[1][2] = m2.m[2][1];
+    obj->bodyMatInv.m[2][2] = m2.m[2][2];
+    func_8011CAB8(&m2, &obj->pose[1], &v);
+    obj->bones[0].t[0] = obj->x + v.vx;
+    obj->bones[0].t[1] = obj->y + v.vy;
+    obj->bones[0].t[2] = obj->z + v.vz;
     func_8011C9A8(&m2, &D_8012CE14);
-    if (obj->unk3A2 >= 0x14) {
+    if (obj->id >= 0x14) {
         s = D_8012CDF4_targetIkChain;
     } else {
         s = D_8012CDC8_ikChain;
     }
-    dst = &obj->mats[1];
-    ofs = (s16 *)(obj->unk3AC + 0x10);
+    dst = &obj->bones[1];
+    ofs = (s16 *)(obj->skeleton + 0x10);
     for (i = 1; i < 0xE; dst++, ofs += 5, i++) {
         code = *s++;
-        cur = &obj->mats[code & 0xFF];
+        cur = &obj->bones[code & 0xFF];
         switch (code & 0xFF00) {
         case 0:
-            func_8011CF98(&obj->sv[*s], &m);
+            func_8011CF98(&obj->pose[*s], &m);
             *dst = *cur;
             func_8011C9A8(dst, &m);
             sv.vx = -ofs[0];
@@ -106,7 +90,7 @@ void Boxing_PoseFromIK_8010AD80(Obj *obj) {
             s++;
             break;
         case 0x100:
-            sp = &obj->sv[*s];
+            sp = &obj->pose[*s];
             func_8011CF98(sp, &m);
             *dst = *cur;
             func_8011C9A8(dst, &m);
@@ -121,7 +105,7 @@ void Boxing_PoseFromIK_8010AD80(Obj *obj) {
             s++;
             break;
         case 0x600:
-            sp = &obj->sv[*s];
+            sp = &obj->pose[*s];
             func_8011CF98(sp, &m);
             m.m[0][2] += sp[1].vx;
             m.m[1][2] += sp[1].vy;
@@ -145,7 +129,7 @@ void Boxing_PoseFromIK_8010AD80(Obj *obj) {
             dst->t[0] = cur->t[0] + v.vx;
             dst->t[1] = cur->t[1] + v.vy;
             dst->t[2] = cur->t[2] + v.vz;
-            sp = &obj->sv[*s++];
+            sp = &obj->pose[*s++];
             b.vx = -sp[0].vx - sp[1].vx;
             b.vy = -sp[0].vy - sp[1].vy;
             b.vz = -sp[0].vz - sp[1].vz;
@@ -186,7 +170,7 @@ void Boxing_PoseFromIK_8010AD80(Obj *obj) {
             dst->t[1] = v.vy;
             v.vz += cur->t[2];
             dst->t[2] = v.vz;
-            sp = &obj->sv[*s++];
+            sp = &obj->pose[*s++];
             func_8011CAB8(&m2, &sp[2], &a);
             if (code & 0x100) {
                 if (v.vy + a.vy >= -7) {

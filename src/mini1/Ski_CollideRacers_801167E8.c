@@ -1,32 +1,12 @@
 #include "ctx.h"
+#include "skiracer.h"
 extern int abs(int);
-
-typedef struct {
-    s32 unk0;
-    u8 pad4[4];
-    s16 unk8;
-} E;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    u8 pad14[0x20];
-    u16 unk34;
-    u8 pad36[0x16];
-    s16 unk4C;
-    u8 pad4E[0x2A];
-    E *unk78;
-    E *unk7C;
-} Obj;
 
 extern u16 D_800BCEC0_raceFlags;
 extern s16 D_800BCE40_racerCount;
 extern s16 D_800BCE48_player1Char;
 extern s16 D_80179D58_gridOrder[];
-extern Obj D_80141E30_racers[];
+extern SkiRacer D_80141E30_racers[];
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern void Ski_PlaySEPan_8011F358(s16, s16, s16, s32);
 extern void Ski_AddRumbleLarge_80123688(s32, s16);
@@ -42,8 +22,8 @@ void Ski_CollideRacers_801167E8(void) {
     s16 i;
     s16 j;
     s16 pa;
-    Obj *a;
-    Obj *b;
+    SkiRacer *a;
+    SkiRacer *b;
     s32 dx, dz, d;
     s32 nx, nz;
     s32 rvx, rvz;
@@ -58,9 +38,9 @@ void Ski_CollideRacers_801167E8(void) {
             pa = i;
             a = &D_80141E30_racers[D_80179D58_gridOrder[i]];
         }
-        ax = a->unk0;
-        ay = a->unk8;
-        az = a->unk4;
+        ax = a->x;
+        ay = a->y;
+        az = a->z;
         for (j = i + 1; j < D_800BCE40_racerCount; j++) {
             if (!(D_800BCEC0_raceFlags & 0x400)) {
                 b = &D_80141E30_racers[j];
@@ -70,16 +50,16 @@ void Ski_CollideRacers_801167E8(void) {
                 b = &D_80141E30_racers[D_80179D58_gridOrder[j]];
             }
             {
-                s32 ex = b->unk0 - ax;
+                s32 ex = b->x - ax;
                 s32 ez;
                 if ((u32)(ex + 0x8000) > 0x10000) continue;
-                ez = b->unk4 - az;
+                ez = b->z - az;
                 if ((u32)(ez + 0x8000) > 0x10000) continue;
-                if ((u32)(b->unk8 - ay + 0x2000) > 0x4000) continue;
+                if ((u32)(b->y - ay + 0x2000) > 0x4000) continue;
                 if (Ski_Dist2D_8011EDE0(ex >> 4, ez >> 4) >= 0x800) continue;
             }
-            dx = (b->unk0 - b->unkC) - (ax - a->unkC);
-            dz = (b->unk4 - b->unk10) - (az - a->unk10);
+            dx = (b->x - b->velX) - (ax - a->velX);
+            dz = (b->z - b->velZ) - (az - a->velZ);
             d = Ski_Dist2D_8011EDE0(dx, dz);
             if (d == 0) {
                 d = 1;
@@ -87,17 +67,17 @@ void Ski_CollideRacers_801167E8(void) {
             }
             dx = (dx << 10) / d;
             dz = (dz << 10) / d;
-            avx = a->unkC;
-            rvx = avx - b->unkC;
-            avz = a->unk10;
-            rvz = avz - b->unk10;
+            avx = a->velX;
+            rvx = avx - b->velX;
+            avz = a->velZ;
+            rvz = avz - b->velZ;
             d = (rvx * dx + rvz * dz) / 1024;
             px = d * dx / 1024;
             pz = d * dz / 1024;
-            if (a->unk4C == 0 || b->unk4C == 0) {
+            if (a->bumpTimer == 0 || b->bumpTimer == 0) {
                 if (!(D_800BCEC0_raceFlags & 0x400)) {
-                    E *ea = a->unk78;
-                    E *eb = b->unk78;
+                    SkiListener *ea = a->listeners[0];
+                    SkiListener *eb = b->listeners[0];
                     s32 k = ((ea->unk0 + eb->unk0) >> 7) - 8;
                     s16 l, r;
                     s32 w = (ea->unk8 + eb->unk8) >> 1;
@@ -120,61 +100,61 @@ void Ski_CollideRacers_801167E8(void) {
                 }
             }
         skip:
-            if (a->unk4C == 0) {
-                a->unkC = (b->unkC + ((rvx - px) / 2 - px / 8)) / 2;
-                a->unk10 = (b->unk10 + ((rvz - pz) / 2 - pz / 8)) / 2;
-                d = Ski_Dist2D_8011EDE0(a->unkC >> 6, a->unk10 >> 6);
+            if (a->bumpTimer == 0) {
+                a->velX = (b->velX + ((rvx - px) / 2 - px / 8)) / 2;
+                a->velZ = (b->velZ + ((rvz - pz) / 2 - pz / 8)) / 2;
+                d = Ski_Dist2D_8011EDE0(a->velX >> 6, a->velZ >> 6);
                 if (d > 0x100) {
-                    a->unkC = (a->unkC << 9) / d;
-                    a->unk10 = (a->unk10 << 9) / d;
+                    a->velX = (a->velX << 9) / d;
+                    a->velZ = (a->velZ << 9) / d;
                 }
                 if ((D_800BCEC0_raceFlags & 0x40) && pa >= 0) {
                     m = abs(d);
                     {
                         s16 v = (m >> 5) + 0x200;
-                        if (!(a->unk34 & 0x100)) {
+                        if (!(a->flags & 0x100)) {
                             Ski_AddRumbleLarge_80123688(pa, v);
                         }
                     }
                     {
                         s16 v = (m >> 4) + 0x400;
-                        if (!(a->unk34 & 0x100)) {
+                        if (!(a->flags & 0x100)) {
                             Ski_AddRumbleSmall_801236C8(pa, v);
                         }
                     }
                 }
             }
-            a->unk4C = 8;
-            if (b->unk4C == 0) {
-                b->unkC = (avx - ((rvx - px) / 2 - px / 8)) / 2;
-                b->unk10 = (avz - ((rvz - pz) / 2 - pz / 8)) / 2;
-                d = Ski_Dist2D_8011EDE0(b->unkC >> 6, b->unk10 >> 6);
+            a->bumpTimer = 8;
+            if (b->bumpTimer == 0) {
+                b->velX = (avx - ((rvx - px) / 2 - px / 8)) / 2;
+                b->velZ = (avz - ((rvz - pz) / 2 - pz / 8)) / 2;
+                d = Ski_Dist2D_8011EDE0(b->velX >> 6, b->velZ >> 6);
                 if (d > 0x100) {
-                    b->unkC = (b->unkC << 9) / d;
-                    b->unk10 = (b->unk10 << 9) / d;
+                    b->velX = (b->velX << 9) / d;
+                    b->velZ = (b->velZ << 9) / d;
                 }
                 if ((D_800BCEC0_raceFlags & 0x40) && pb >= 0) {
                     m = abs(d);
                     {
                         s16 v = (m >> 5) + 0x200;
-                        if (!(b->unk34 & 0x100)) {
+                        if (!(b->flags & 0x100)) {
                             Ski_AddRumbleLarge_80123688(pb, v);
                         }
                     }
                     {
                         s16 v = (m >> 4) + 0x400;
-                        if (!(b->unk34 & 0x100)) {
+                        if (!(b->flags & 0x100)) {
                             Ski_AddRumbleSmall_801236C8(pb, v);
                         }
                     }
                 }
             }
-            b->unk4C = 8;
+            b->bumpTimer = 8;
         }
     }
     for (i = 0; i < 5; i++) {
-        if (D_80141E30_racers[i].unk4C != 0) {
-            D_80141E30_racers[i].unk4C--;
+        if (D_80141E30_racers[i].bumpTimer != 0) {
+            D_80141E30_racers[i].bumpTimer--;
         }
     }
 }

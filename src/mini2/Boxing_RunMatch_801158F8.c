@@ -1,13 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u16 unk0;
-    u8 pad2[0x36A];
-    s16 unk36C;
-    u8 pad36E[0x34];
-    s16 unk3A2;
-    u8 pad3A4[0x484];
-} Ent;
+#include "boxer.h"
 
 typedef struct Txt {
     s16 unk0;
@@ -38,7 +30,7 @@ extern s16 D_800BCF2E_championKOs;
 extern s16 D_800BCF42_ladderPlace;
 extern void (*D_800BCF14_frameFunc)(void);
 extern u16 D_80135DC4 __attribute__((section(".data")));
-extern Ent D_80146380_boxers[];
+extern Boxer D_80146380_boxers[];
 extern u16 D_8012EEE0_introAnimScript[];
 extern u16 func_8012EF08[];
 extern Txt D_8012EEC0_roundClockText;
@@ -56,7 +48,7 @@ extern Txt func_8012F0C8;
 extern void Boxing_FadeOutBgm_801121B4(s32);
 extern void Boxing_ResetBoxerAnims_8010A254(void);
 extern u16 Boxing_Rand_80111D38(void);
-extern void Boxing_StartAnimScript_8010A3CC(Ent *, u16 *);
+extern void Boxing_StartAnimScript_8010A3CC(Boxer *, u16 *);
 extern void Boxing_ResetCameraSweep_80110388(void);
 extern void Boxing_DrawNameplate_80103F14(void *, s32, s32, s32);
 extern void Boxing_ScriptedSplitFrame_80114CA4(void);
@@ -111,8 +103,8 @@ s16 Boxing_RunMatch_801158F8(void) {
     D_800BCE16_sceneTimer = 0;
     Boxing_ResetCameraSweep_80110388();
     do {
-        Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, 0x14, 0x48, D_80146380_boxers[0].unk3A2);
-        Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, 0x94, 0x94, D_80146380_boxers[1].unk3A2);
+        Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, 0x14, 0x48, D_80146380_boxers[0].id);
+        Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, 0x94, 0x94, D_80146380_boxers[1].id);
         Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, 0x8C, 0x6C, 0x14);
         Boxing_ScriptedSplitFrame_80114CA4();
         if (D_800BCE88_padPressed & 0x860) {
@@ -284,7 +276,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         }
         Boxing_FadeOutBgm_801121B4(0xC8);
         i = 0;
-        x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers[D_800BCE84_matchResult & 1].unk3A2) / 2;
+        x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers[D_800BCE84_matchResult & 1].id) / 2;
         D_800BCE16_sceneTimer = 0;
         Boxing_ResetCameraSweep_80110388();
         do {
@@ -294,7 +286,7 @@ s16 Boxing_RunMatch_801158F8(void) {
             if (i >= 0x64) {
                 if (D_800BCE84_matchResult < 2) {
                     Boxing_PrintText_80104BA4(&D_8012F0B4_winnerText);
-                    Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, x, 0x68, D_80146380_boxers[D_800BCE84_matchResult].unk3A2);
+                    Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, x, 0x68, D_80146380_boxers[D_800BCE84_matchResult].id);
                 } else {
                     Boxing_PrintText_80104BA4(&func_8012F0C8);
                 }
@@ -322,7 +314,7 @@ s16 Boxing_RunMatch_801158F8(void) {
             t2->unkC = D_800BCF18_clockSeconds / 10 + '0';
             t2->unkE = D_800BCF18_clockSeconds % 10 + '0';
             Boxing_PrintText_80104BA4(t2);
-            if ((u16)(i - 0x29) < 0x3B && ((D_80146380_boxers[0].unk0 | D_80146380_boxers[1].unk0) & 0x20)) {
+            if ((u16)(i - 0x29) < 0x3B && ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20)) {
                 i = 0x64;
                 do {} while (0);
             }
@@ -359,11 +351,11 @@ s16 Boxing_RunMatch_801158F8(void) {
             break;
         }
         i = 0;
-        x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers[D_800BCE84_matchResult & 1].unk3A2) / 2;
+        x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers[D_800BCE84_matchResult & 1].id) / 2;
         do {
             if (D_800BCE84_matchResult < 2) {
                 Boxing_PrintText_80104BA4(&D_8012F0B4_winnerText);
-                Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, x, 0x68, D_80146380_boxers[D_800BCE84_matchResult].unk3A2);
+                Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, x, 0x68, D_80146380_boxers[D_800BCE84_matchResult].id);
             } else {
                 Boxing_PrintText_80104BA4(&func_8012F0C8);
             }

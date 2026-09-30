@@ -1,17 +1,6 @@
 #include "ctx.h"
+#include "boxer.h"
 
-typedef struct S_80113174_sub {
-    u8 pad0[0xC];
-    u16 unkC;
-} S_80113174_sub;
-
-typedef struct S_80113174 {
-    u8 pad0[0x778];
-    S_80113174_sub *unk778;
-    u8 pad77C[0x784 - 0x77C];
-    u16 unk784;
-} S_80113174;
-
-void Boxing_ResetCpuTimer_80113174(S_80113174 *o) {
-    o->unk784 = o->unk778->unkC;
+void Boxing_ResetCpuTimer_80113174(Boxer *o) {
+    o->cpuTimer = o->cpuParams->unkC;
 }

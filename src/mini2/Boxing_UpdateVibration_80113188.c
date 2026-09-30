@@ -1,10 +1,5 @@
 #include "ctx.h"
-
-typedef struct Ent {
-    u8 pad0[0x786];
-    s16 unk786;
-    u8 pad788[0xA0];
-} Ent;
+#include "boxer.h"
 
 typedef struct Vib {
     u8 pad0[2];
@@ -13,7 +8,7 @@ typedef struct Vib {
     u8 pad4[4];
 } Vib;
 
-extern Ent D_80146380_boxers[];
+extern Boxer D_80146380_boxers[];
 extern Vib D_8016A468_padAct[];
 extern u8 D_8012EE20_vibPatterns[];
 extern u32 D_800BCE00_options;
@@ -32,7 +27,7 @@ void Boxing_UpdateVibration_80113188(void) {
     s16 k;
 
     for (i = 0; i < 2; i++) {
-        n = D_80146380_boxers[i].unk786;
+        n = D_80146380_boxers[i].padPort;
         if (D_800BCE00_options & D_800BCD58_vibrationBits[i]) {
             on = (D_800BCE06_playerFlags >> i) & 0x4000;
             switch ((D_800BCE06_playerFlags >> (n * 2)) & 0x300) {

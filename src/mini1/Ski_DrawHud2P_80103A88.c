@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "skiracer.h"
 
 typedef struct {
     /* 0x00 */ s32 unk0;
@@ -50,14 +51,6 @@ typedef struct {
     s32 unk10;
 } Box;
 
-typedef struct {
-    u8 pad0[0x34];
-    u16 unk34;
-    u8 pad36[0x1A];
-    s16 unk50;
-    u8 pad52[0x2E];
-} Player;
-
 extern u8 *D_800BCE6C_curOt;
 extern s16 D_800BCE2E_textClut;
 extern s16 D_800BCEA0_textGlyphCount;
@@ -80,7 +73,7 @@ extern SubB D_80144E28[];
 extern Box D_801558D0[];
 extern s16 D_80179D58_gridOrder[];
 extern s16 D_80179D38_rankOrder[];
-extern Player D_80141E30_racers[];
+extern SkiRacer D_80141E30_racers[];
 extern u8 D_80140270_strLapCountFmt[];
 extern u8 D_80140268[];
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
@@ -151,7 +144,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
     u16 tE;
     s16 y;
     s16 f;
-    Player *pl;
+    SkiRacer *pl;
     Box *b;
 
     ot = D_800BCE6C_curOt + 0x10F8;
@@ -234,7 +227,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
         pl = &D_80141E30_racers[D_80179D58_gridOrder[j]];
         f = D_80179D38_rankOrder[j] != D_80179D58_gridOrder[0];
         b = &D_801558D0[D_800BCE98_bufIdx + j * 2];
-        if (pl->unk34 & 0x6000) {
+        if (pl->flags & 0x6000) {
             b->unk8 = 0x80;
             b->unkA = y + 0x30;
             b->unkC = D_800BCD40[f];
@@ -248,7 +241,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
             b->unk10 = 0x140020;
             b->unkE = D_800BCD48[f];
             func_80127F58(ot, b);
-            func_80124588(buf, D_80140270_strLapCountFmt, pl->unk50 + 1, D_8014050C_courseLaps);
+            func_80124588(buf, D_80140270_strLapCountFmt, pl->lap + 1, D_8014050C_courseLaps);
             text(0x38, y + 0x5E, buf, D_800BCE2E_textClut);
         }
         func_80124588(buf, D_80140268, D_800BCE14[j]);

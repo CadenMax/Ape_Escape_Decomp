@@ -1,12 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x34];
-    u16 unk34;
-    u8 pad36[0x72 - 0x36];
-    s16 unk72;
-    u8 pad74[0x80 - 0x74];
-} Obj;
+#include "skiracer.h"
 
 extern u16 D_800BCE48_player1Char;
 extern u16 D_800BCE68_player2Char;
@@ -19,7 +12,7 @@ extern u16 D_800BCED4_options;
 extern s32 D_800BCE5C_padHeld;
 extern s16 D_800BCF98_courseRanks[3];
 
-extern Obj D_80141E30_racers[];
+extern SkiRacer D_80141E30_racers[];
 extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179D58_gridOrder[];
 
@@ -110,7 +103,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
                 if (t >= 0) {
                     D_800BCE48_player1Char = t;
                     for (cur = 0; cur < 5; cur++) {
-                        D_80141E30_racers[cur].unk72 = cur;
+                        D_80141E30_racers[cur].character = cur;
                     }
                     D_800BCE7E_sameCharMode = 0;
                     if ((D_800BCED4_options & 0x2000) && (D_800BCE5C_padHeld & 0x100)) {
@@ -185,7 +178,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
             func_8012515C(0);
             Ski_ClearFrameBuffers_8011EB8C();
             k = 5;
-            if (D_80141E30_racers[(s16)D_800BCE48_player1Char].unk34 & 0x6000) {
+            if (D_80141E30_racers[(s16)D_800BCE48_player1Char].flags & 0x6000) {
                 for (cur = 0; cur < 5; cur++) {
                     if (D_80179D38_rankOrder[cur] == (s16)D_800BCE48_player1Char) {
                         break;

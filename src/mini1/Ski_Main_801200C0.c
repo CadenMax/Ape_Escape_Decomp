@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "skiracer.h"
 
 typedef struct {
     s16 x, y, w, h;
@@ -42,12 +43,6 @@ typedef struct {
     u16 flags;
     Rec rec[3];
 } Save;
-
-typedef struct {
-    u8 pad[0x72];
-    s16 id;
-    u8 pad2[0x0C];
-} Ent80;
 
 extern void func_80101198(void);
 extern void func_8012C718(void);
@@ -157,7 +152,7 @@ extern u8 D_8010045C_sktimName[];
 extern u8 D_80100468_skfixName[];
 extern u8 D_80100474_sksndName[];
 extern PRIM14 D_80139B78_loadScreenSprites[];
-extern Ent80 D_80141E30_racers[];
+extern SkiRacer D_80141E30_racers[];
 extern u8 D_801399F8_saveSignature[];
 extern XY D_80179D68_record1Times[];
 extern XY D_80179C18_record2Times[];
@@ -265,7 +260,7 @@ s32 Ski_Main_801200C0(void) {
     D_800BCFA6_replayReady = 0;
     Ski_ResetRecords_8012353C();
     for (; i < 5; i++) {
-        D_80141E30_racers[i].id = i;
+        D_80141E30_racers[i].character = i;
     }
     s = (Save *)0x1F800002;
     sum = 0;

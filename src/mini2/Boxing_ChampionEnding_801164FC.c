@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxer.h"
 
 typedef struct Mode {
     u32 w[3];
@@ -20,11 +21,6 @@ typedef struct Buf {
     u8 b[0x1000];
 } Buf;
 
-typedef struct Obj {
-    u8 pad0[0x3A2];
-    s16 unk3A2;
-} Obj;
-
 typedef struct Txt {
     s16 unk0;
     s16 unk2;
@@ -45,7 +41,7 @@ extern s32 D_800BCE1C_padHeld;
 extern s16 D_800BCF46;
 extern u16 D_800BCE04_gameFlags;
 extern u32 D_800BCE88_padPressed;
-extern Obj D_80146380_boxers;
+extern Boxer D_80146380_boxers[];
 extern u8 D_8012F02C_championEndingScript[];
 extern Txt D_8012F0D8_championText;
 extern Txt D_8012F0F0_championRecordText;
@@ -57,14 +53,14 @@ extern void func_80119B08(void *, s32);
 extern void func_801196E4(s32);
 extern void func_801209D8(s32);
 extern void func_8011964C(s32);
-extern void Boxing_StartAnimScript_8010A3CC(void *, void *);
+extern void Boxing_StartAnimScript_8010A3CC(Boxer *, void *);
 extern void Boxing_StartCameraOrbit_80110364(s32);
 extern s32 Boxing_NameplateWidth_80104D10(s32);
 extern void func_8011C3C8(void *, void *);
 extern void Boxing_PrintText_80104BA4(Txt *);
 extern void Boxing_DrawNameplate_80103F14(void *, s32, s32, s32);
 extern void Boxing_BeginFrame_801135E8(s32);
-extern void Boxing_StepAnimScript_8010A02C(void *);
+extern void Boxing_StepAnimScript_8010A02C(Boxer *);
 extern void Boxing_UpdateParticles_80110394(void);
 extern void Boxing_UpdateVibration_80113188(void);
 extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
@@ -105,10 +101,10 @@ void Boxing_ChampionEnding_801164FC(s16 digit) {
     func_801196E4(0);
     func_801209D8(0);
     func_8011964C(1);
-    Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers, D_8012F02C_championEndingScript);
+    Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[0], D_8012F02C_championEndingScript);
     D_800BCF46 = 1;
     Boxing_StartCameraOrbit_80110364(0x80);
-    x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers.unk3A2) / 2;
+    x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers[0].id) / 2;
     D_8012F0F0_championRecordText.unk2 = digit + 0x30;
     for (j = 0; j < 0x5DC; j++) {
         func_8011C3C8(D_800BCE4C_hudOt + 0x38, &D_8012EFDC_championSprites[D_800BCE94_bufIdx * 2 + 1]);
@@ -117,7 +113,7 @@ void Boxing_ChampionEnding_801164FC(s16 digit) {
         func_8011C3C8(D_800BCE4C_hudOt + 0x38, &buf[D_800BCE94_bufIdx * 2]);
         Boxing_PrintText_80104BA4(&D_8012F0D8_championText);
         Boxing_PrintText_80104BA4(&D_8012F0F0_championRecordText);
-        Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, x, 0x70, D_80146380_boxers.unk3A2);
+        Boxing_DrawNameplate_80103F14(D_800BCE4C_hudOt + 0x38, x, 0x70, D_80146380_boxers[0].id);
         Boxing_BeginFrame_801135E8(1);
         func_80119B08(D_800BCE8C_curOt, 0x400);
         func_80119B08(D_800BCE90_curOt2, 0x400);
@@ -131,7 +127,7 @@ void Boxing_ChampionEnding_801164FC(s16 digit) {
             D_800BCE16_sceneTimer = b + 1;
             D_800BCE04_gameFlags = f & 0xDFDF;
         }
-        Boxing_StepAnimScript_8010A02C(&D_80146380_boxers);
+        Boxing_StepAnimScript_8010A02C(&D_80146380_boxers[0]);
         Boxing_UpdateParticles_80110394();
         Boxing_UpdateVibration_80113188();
         Boxing_UpdateCrowdNoise_8010D8FC();

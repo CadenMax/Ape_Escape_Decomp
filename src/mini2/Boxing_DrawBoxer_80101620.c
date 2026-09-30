@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxer.h"
 #include "gte_extra.h"
 
 /* rtps with the previous vertex's SZ3 (+ bias) clamped into 0..0xFFC and
@@ -30,53 +31,6 @@ typedef struct {
     u16 uv3, pad3;
 } PolyFT4;
 
-typedef struct {
-    u8 pad0[0x14];
-    SVECTOR t;
-    u8 pad1C[4];
-} Part;
-
-typedef struct {
-    u8 pad0[0x54];
-    Part parts[1];
-} ObjParts;
-
-typedef struct {
-    u8 pad0[0x4C];
-    s32 unk4C;
-    u8 pad50[0x208 - 0x50];
-    s32 unk208;
-    s32 unk20C;
-    s32 unk210;
-    u8 pad214[0x2DC - 0x214];
-    s16 unk2DC;
-    s16 pad2DE;
-    s16 unk2E0;
-    s16 pad2E2;
-    u8 pad2E4[0x314 - 0x2E4];
-    struct {
-        s16 x;
-        s16 pad;
-        s16 z;
-        s16 pad2;
-    } pos[2];
-    u8 pad324[0x328 - 0x324];
-    s16 unk328;
-    u8 pad32A[0x36E - 0x32A];
-    u16 unk36E;
-    u8 pad370[0x3A2 - 0x370];
-    s16 unk3A2;
-    Mdl *mdl[2];
-    u16 *unk3AC;
-    u8 pad3B0[0x3BC - 0x3B0];
-    s16 unk3BC;
-    s16 pad3BE;
-    PolyFT4 p3C0[2][8];
-    u8 prims640[2][4][0xC];
-    u8 prims6A0[2][2][0x28];
-    u8 prims740[2][2][0xC];
-} Obj;
-
 extern s32 *D_800BCE20_boneData;
 extern s16 D_800BCE94_bufIdx;
 extern u16 D_8012E354_sinTable[];
@@ -91,7 +45,7 @@ extern s32 func_8011CF38(SVECTOR *, s32 *, s32 *, s32 *);
 extern void func_8011C3C8(s32, void *);
 extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
 
-void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, u16 arg5) {
+void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, u16 arg5) {
     s32 buf[0x200];
     MATRIX m;
     s32 pr[2];
@@ -128,8 +82,8 @@ void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, 
         arg5 = 0;
     }
     alt = (u8 *)D_800BCE20_boneData + D_800BCE20_boneData[o->unk3BC - 1] + 4;
-    pc = o->unk3AC;
-    mdl = o->mdl[idx];
+    pc = (u16 *)o->skeleton;
+    mdl = o->model[idx];
     cnt = *pc;
     func_8011CD18(0x800);
     out = buf - 1;
@@ -140,10 +94,10 @@ void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, 
     flag = arg5;
     {
         for (i = 0; i < cnt; i++) {
-            Part *pt = &((ObjParts *)o)->parts[i];
+            MATRIX *pt = &o->bones[i];
             m = *mat;
             func_8011C9A8(&m, pt);
-            func_8011C848(mat, &pt->t, (VECTOR *)m.t);
+            func_8011C848(mat, (SVECTOR *)pt->t, (VECTOR *)m.t);
             m.t[0] += mat->t[0];
             m.t[1] += mat->t[1];
             m.t[2] += mat->t[2];
@@ -172,15 +126,15 @@ void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, 
         }
     }
     Boxing_DrawModelPrims_80100CC0(mdl, buf, (s16 *)0x1F800000, otz + 0xFFC);
-    if (o->unk3A2 < 0x14 && (o->unk328 != 0 || o->unk4C < 0x1800)) {
+    if (o->id < 0x14 && (o->downTimer != 0 || o->health < 0x1800)) {
         c = ((s16)D_8012E354_sinTable[(o->unk36E >> 2) & 0x3FF] >> 4) + 0x40;
         c = c | (c << 8) | (c << 16);
-        q = o->prims6A0[D_800BCE94_bufIdx][which];
+        q = (u8 *)&o->lowHealthFx[D_800BCE94_bufIdx][which];
         func_8011CCA8(mat);
         func_8011CCD8(mat);
-        sv.vx = o->unk208;
-        sv.vy = o->unk20C;
-        sv.vz = o->unk210;
+        sv.vx = o->bones[13].t[0];
+        sv.vy = o->bones[13].t[1];
+        sv.vz = o->bones[13].t[2];
         r = func_8011CF38(&sv, (s32 *)&sxy, &pr[0], &pr[0]);
         d = r;
         if ((s16)r < 0x200) {
@@ -203,22 +157,22 @@ void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, 
         ot1 *= 4;
         ot1 -= 0xFFC;
         ot1 = otz - ot1;
-        func_8011C3C8(ot1, o->prims740[D_800BCE94_bufIdx][which]);
+        func_8011C3C8(ot1, &o->lowHealthFxMode[D_800BCE94_bufIdx][which]);
         func_8011C3C8(ot1, q);
     }
     func_8011CCA8(mat);
     func_8011CCD8(mat);
-    for (i = (o->unk3A2 >= 0x14); i < 2; i++) {
+    for (i = (o->id >= 0x14); i < 2; i++) {
         v.vy = 0;
-        v.vx = x = o->pos[i].x;
-        v.vz = y = o->pos[i].z;
+        v.vx = x = o->feet[i].vx;
+        v.vz = y = o->feet[i].vz;
         gte_ldv0(&v);
-        p = (u8 *)&o->p3C0[D_800BCE94_bufIdx][which * 4 + i * 2];
+        p = (u8 *)&o->shadow[D_800BCE94_bufIdx][which * 4 + i * 2];
         gte_rtps_b();
         tx = x - 0x60;
-        v.vx = tx - ((x - o->unk2DC) >> 1);
+        v.vx = tx - ((x - o->head[0].vx) >> 1);
         tx = y - 0x70;
-        v.vz = tx - ((y - o->unk2E0) >> 1);
+        v.vz = tx - ((y - o->head[0].vz) >> 1);
         gte_stsxy(p + 0x10);
         gte_stsxy(p + 0x38);
         gte_stsz(&z);
@@ -248,7 +202,7 @@ void Boxing_DrawBoxer_80101620(Obj *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, 
         ot = z * 4;
         ot -= 0xFFC;
         ot = otz - ot;
-        func_8011C3C8(ot, o->prims640[D_800BCE94_bufIdx][which * 2 + i]);
+        func_8011C3C8(ot, &o->shadowMode[D_800BCE94_bufIdx][which * 2 + i]);
         gte_stsxy(p + 0x20);
         gte_stsxy(p + 0x48);
         func_8011C3C8(ot, p);

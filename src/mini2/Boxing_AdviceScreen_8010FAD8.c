@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxer.h"
 
 typedef struct {
     s16 x, y;
@@ -29,14 +30,6 @@ typedef struct {
     s16 unk10;
 } Prim;
 
-typedef struct {
-    u8 pad0[6];
-    s16 unk6;
-    u8 pad8[0x770 - 8];
-    s16 unk770[4];
-    u8 pad778[0x828 - 0x778];
-} Ent;
-
 extern s32 *D_800BCE44_models;
 extern u8 *D_800BCE4C_hudOt;
 extern s16 D_800BCE94_bufIdx;
@@ -54,7 +47,7 @@ extern s32 D_800BCE88_padPressed;
 
 extern u8 D_80159FA0_boxerModelCopies[];
 extern DrawEnv D_8016A4D0_drawEnvs[];
-extern Ent D_80146380_boxers[];
+extern Boxer D_80146380_boxers[];
 extern u8 D_801473D0_hudOts[];
 extern s8 *D_8012D0E8_adviceDemoScripts[];
 extern u8 *D_8012D034_adviceText[];
@@ -79,8 +72,8 @@ extern void Boxing_DrawBackdrop_8010CCCC(void);
 extern void Boxing_PrintText_80104BA4(u8 *);
 extern void Boxing_DrawArrows_80115334(Box *, u8 *, s32);
 extern void func_8011CF98(SVECTOR *, MATRIX *);
-extern void Boxing_UpdateBoxer_80108468(Ent *);
-extern void Boxing_DrawBoxer_80101620(Ent *, s32, MATRIX *, u8 *, s32, s32);
+extern void Boxing_UpdateBoxer_80108468(Boxer *);
+extern void Boxing_DrawBoxer_80101620(Boxer *, s32, MATRIX *, u8 *, s32, s32);
 extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u8 *, s32);
 extern void func_8011C3C8(u8 *, void *);
 extern void func_8011C408(u8 *, u8 *, u8 *);
@@ -107,7 +100,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     s16 d;
     s8 k;
     Prim *p;
-    Ent *e;
+    Boxer *e;
 
     dst = D_80159FA0_boxerModelCopies;
     for (i = 0; i < 2; i++) {
@@ -126,7 +119,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     }
     Boxing_InitBoxers_801053FC();
     Boxing_ResetRound_8010A19C();
-    D_80146380_boxers[0].unk6 = -0x20;
+    D_80146380_boxers[0].z = -0x20;
     Boxing_ClearOTs_80117EC4();
     D_800BCE4C_hudOt = D_801473D0_hudOts;
     mark = 0;
@@ -141,10 +134,10 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     func_801196E4(0);
     func_801209D8(0);
     e = D_80146380_boxers;
-    e->unk770[3] = 0;
-    e->unk770[2] = 0;
-    e->unk770[1] = 0;
-    e->unk770[0] = 0;
+    e->stick[3] = 0;
+    e->stick[2] = 0;
+    e->stick[1] = 0;
+    e->stick[0] = 0;
     sel = 0;
     seq = D_8012D0E8_adviceDemoScripts[0] - 5;
     do {
@@ -206,15 +199,15 @@ void Boxing_AdviceScreen_8010FAD8(void) {
         e = D_80146380_boxers;
         for (i = 0; i < 4; i++) {
             c = seq[i + 1];
-            d = c - e->unk770[i];
+            d = c - e->stick[i];
             if (d >= 0) {
                 d += 0x10;
             } else {
                 d -= 0x10;
             }
-            e->unk770[i] += d / 4;
-            if ((d ^ (c - e->unk770[i])) < 0) {
-                e->unk770[i] = c;
+            e->stick[i] += d / 4;
+            if ((d ^ (c - e->stick[i])) < 0) {
+                e->stick[i] = c;
             }
         }
         Boxing_UpdateBoxer_80108468(e);
@@ -228,8 +221,8 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             rot.vz = 0;
             func_8011CF98(&rot, &m);
             Boxing_DrawModel_80104818(bufs[i + 1], &m, D_800BCE8C_curOt, 0x10);
-            rot.vx = -0x180 - e->unk770[i + 1] * 8;
-            rot.vy = -e->unk770[i] * 8;
+            rot.vx = -0x180 - e->stick[i + 1] * 8;
+            rot.vy = -e->stick[i] * 8;
             rot.vz = 0;
             func_8011CF98(&rot, &m);
             Boxing_DrawModel_80104818(bufs[i], &m, D_800BCE8C_curOt, 0);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxer.h"
 
 typedef struct {
     u8 a, b, c, d, e, f, g, h;
@@ -60,12 +61,6 @@ typedef struct {
 } Save;
 
 typedef struct {
-    u8 pad0[0x3A2];
-    s16 unk3A2;
-    u8 pad3A4[0x828 - 0x3A4];
-} Ent;
-
-typedef struct {
     u8 b0;
     u8 b1;
 } Msg;
@@ -122,7 +117,7 @@ extern s16 D_80135E78_roster[];
 extern s16 D_80135E50_bestKoTimes[];
 extern u16 D_8012ECA4_texTpageBits[];
 extern Tex D_80135EA0_textures[];
-extern Ent D_80146380_boxers[];
+extern Boxer D_80146380_boxers[];
 extern Msg D_8012EE60_bxsaruRecord[];
 extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
 extern char D_80100060_bxloadName[];
@@ -228,7 +223,7 @@ s32 Boxing_Main_80113A6C(void) {
     s32 *q;
     s32 a0v, a1v, a2v;
     DrawEnv *d;
-    Ent *e;
+    Boxer *e;
     s16 t;
     s16 m;
     u32 m32;
@@ -398,9 +393,9 @@ s32 Boxing_Main_80113A6C(void) {
     D_800BCF1C_loadedModel[0] = -1;
     Boxing_InitStickTables_80110E80(0x30, 0x40);
     Snd_SetReverbDepth_80127DAC(0x14, 0x14);
-    D_80146380_boxers[0].unk3A2 = 0;
+    D_80146380_boxers[0].id = 0;
     setbank(0, 0);
-    D_80146380_boxers[1].unk3A2 = 1;
+    D_80146380_boxers[1].id = 1;
     setbank(1, 1);
     D_800BCF44_player1Boxer = 0;
     D_800BCF48_player2Boxer = 1;
@@ -418,14 +413,14 @@ s32 Boxing_Main_80113A6C(void) {
             func_801209D8(0);
             Boxing_ClearScreen_801119F4();
             prev = -1;
-            a = D_80146380_boxers[0].unk3A2;
-            b = D_80146380_boxers[1].unk3A2;
+            a = D_80146380_boxers[0].id;
+            b = D_80146380_boxers[1].id;
             for (i = 0; i < 2; i++) {
                 do {
                     m = D_80135E78_roster[(Boxing_Rand_80111D38() & 0xFFF) % D_800BCE14_rosterCount];
                 } while (m == prev || m == a || m == b);
                 prev = m;
-                D_80146380_boxers[i].unk3A2 = prev;
+                D_80146380_boxers[i].id = prev;
             }
             continue;
         }

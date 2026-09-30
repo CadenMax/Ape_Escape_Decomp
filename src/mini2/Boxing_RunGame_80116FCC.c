@@ -1,11 +1,6 @@
 #include "ctx.h"
+#include "boxer.h"
 #include "mini2_inline.h"
-
-typedef struct {
-    u8 pad0[0x3A2];
-    s16 unk3A2;
-    u8 pad3A4[0x828 - 0x3A4];
-} Obj;
 
 typedef struct {
     u8 b0;
@@ -16,7 +11,7 @@ typedef struct {
     u8 b[0x7400];
 } Buf;
 
-extern Obj D_80146380_boxers[];
+extern Boxer D_80146380_boxers[];
 extern s16 D_800BCF1C_loadedModel[2];
 extern Req D_8012EE60_bxsaruRecord[];
 extern Buf D_8014B7A0_boxerModelBufs[];
@@ -66,15 +61,15 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
     s16 ret;
 
     if (arg & 0x800) {
-        D_80146380_boxers[1].unk3A2 = 0x14;
-    } else if (D_80146380_boxers[1].unk3A2 >= 0x14) {
-        D_80146380_boxers[1].unk3A2 = 1;
+        D_80146380_boxers[1].id = 0x14;
+    } else if (D_80146380_boxers[1].id >= 0x14) {
+        D_80146380_boxers[1].id = 1;
     }
     for (i = 0; i < 2; i++) {
-        if (D_80146380_boxers[i].unk3A2 >= 0x14) {
+        if (D_80146380_boxers[i].id >= 0x14) {
             k = 0x28;
         } else {
-            k = i + D_80146380_boxers[i].unk3A2 * 2;
+            k = i + D_80146380_boxers[i].id * 2;
         }
         if (D_800BCF1C_loadedModel[i] != k) {
             D_800BCF1C_loadedModel[i] = k;
@@ -109,7 +104,7 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
     Boxing_ClearScreen_801119F4();
     func_8011964C(1);
     Boxing_SeedRand_80111D28();
-    for (i = D_80146380_boxers[0].unk3A2 + D_80146380_boxers[1].unk3A2; i != 0; i--) {
+    for (i = D_80146380_boxers[0].id + D_80146380_boxers[1].id; i != 0; i--) {
         Boxing_Rand_80111D38();
     }
     Boxing_ResetCamera_80110324();

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "skiracer.h"
 
 typedef struct {
     s16 x;
@@ -14,20 +15,6 @@ typedef struct {
     u8 idx;
     u8 padB;
 } Rec;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    u8 padC[0xC];
-    s32 unk18;
-    u8 pad1C[8];
-    s16 unk24;
-    s16 unk26;
-    u8 pad28[0x34];
-    s16 unk5C;
-    u8 pad5E[0x22];
-} Obj;
 
 extern u16 D_800BCEC0_raceFlags;
 extern s32 D_800BCEFC_padPressed;
@@ -50,7 +37,7 @@ extern s32 D_800BCE24_camY;
 extern s32 D_800BCE28_camZ;
 extern s16 D_8014050A __attribute__((section(".data")));
 extern s16 D_801386D0_camRacerNext[];
-extern Obj D_80141E30_racers[];
+extern SkiRacer D_80141E30_racers[];
 extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40;
 extern s16 D_8013906C_sinTable[];
@@ -84,14 +71,14 @@ static inline void nrm(s32 ax, s32 az, s32 bx, s32 by, s32 bz, s32 ay) {
     }
 }
 
-static inline void turn(Obj *obj) {
+static inline void turn(SkiRacer *obj) {
     s32 tgt;
     s32 cur;
     s32 d;
     s32 a;
 
     cur = D_800BCF10_camHeading;
-    tgt = obj->unk18 - ((obj->unk24 + obj->unk26) << 6);
+    tgt = obj->heading - ((obj->skiAngle0 + obj->skiAngle1) << 6);
     d = tgt - cur;
     a = d & 0x3FFFF;
     if (a & 0x20000) {
@@ -126,7 +113,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     VECTOR v0;
     VECTOR vn;
     Pt *p;
-    Obj *obj;
+    SkiRacer *obj;
     s16 mode;
     s16 h;
     s32 x;
@@ -149,13 +136,13 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     switch (D_800BCEC0_raceFlags & 0x70) {
     default:
         p = &tmp;
-        p->dx = D_8013906C_sinTable[(obj->unk18 >> 8) & 0x3FF];
+        p->dx = D_8013906C_sinTable[(obj->heading >> 8) & 0x3FF];
         mode = 8;
-        p->dz = D_8013906C_sinTable[((obj->unk18 >> 8) + 0x100) & 0x3FF];
+        p->dz = D_8013906C_sinTable[((obj->heading >> 8) + 0x100) & 0x3FF];
         break;
     case 0x20:
         tbl = D_800BCF3C_nodeCamIdx;
-        p = &D_800BCF68_camPoints[tbl[obj->unk5C].idx];
+        p = &D_800BCF68_camPoints[tbl[obj->node].idx];
         mode = p->flags & 0xF;
         cmp = D_800BCF54_camMode;
         if (cmp != mode) {
@@ -165,12 +152,12 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                 {
                     s16 lc = cmp;
                     s16 *ln = D_801386D0_camRacerNext;
-                    Obj *lb = D_80141E30_racers;
+                    SkiRacer *lb = D_80141E30_racers;
                     Rec *lt = tbl;
                 for (; i < 5; i++) {
                     D_800BCF58_camRacer = ln[D_800BCF58_camRacer];
-                    obj = (Obj *)((D_800BCF58_camRacer << 7) + (s32)lb);
-                    p = &(*(Pt * volatile *)&D_800BCF68_camPoints)[lt[obj->unk5C].idx];
+                    obj = (SkiRacer *)((D_800BCF58_camRacer << 7) + (s32)lb);
+                    p = &(*(Pt * volatile *)&D_800BCF68_camPoints)[lt[obj->node].idx];
                     do { mode = p->flags & 0xF; } while (0);
                     if (lc != mode) {
                         break;
@@ -184,7 +171,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         }
         break;
     case 0x10:
-        p = &D_800BCF68_camPoints[D_800BCF3C_nodeCamIdx[obj->unk5C].idx];
+        p = &D_800BCF68_camPoints[D_800BCF3C_nodeCamIdx[obj->node].idx];
         mode = p->flags & 0xF;
         break;
     }
@@ -199,12 +186,12 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             s32 oz;
             s16 d;
             p = &tmp;
-            oz = obj->unk4;
-            ox = obj->unk0;
+            oz = obj->z;
+            ox = obj->x;
             p->z = oz >> 10;
             mode = 9;
-            p->dx = D_8013906C_sinTable[(obj->unk18 >> 8) & 0x3FF];
-            d = D_8013906C_sinTable[((obj->unk18 >> 8) + 0x100) & 0x3FF];
+            p->dx = D_8013906C_sinTable[(obj->heading >> 8) & 0x3FF];
+            d = D_8013906C_sinTable[((obj->heading >> 8) + 0x100) & 0x3FF];
             tmp.x = (ox >> 10) + 0x400;
             p->dz = d;
         }
@@ -230,9 +217,9 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         }
         D_800BCE66_geomScreen = 0x1C0;
         D_800BCE90_camHeight = 0x40;
-        x = obj->unk0;
-        y = obj->unk8 * 4;
-        z = obj->unk4;
+        x = obj->x;
+        y = obj->y * 4;
+        z = obj->z;
         if (mode == 8) {
             D_800BCE94_camDist = (h << 5) + 0x200;
         } else {
@@ -301,22 +288,22 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         ey = Ski_GetTerrainHeight_80117324(p->x, p->z) - ((p->unk8 & 0xFF) << 12);
         switch (mode) {
         default:
-            x = obj->unk0;
-            y = obj->unk8 * 4 - 0x8000;
-            z = obj->unk4;
+            x = obj->x;
+            y = obj->y * 4 - 0x8000;
+            z = obj->z;
             break;
         case 1:
-            x = obj->unk0;
-            y = obj->unk8 * 4 - 0x8000;
-            z = obj->unk4;
+            x = obj->x;
+            y = obj->y * 4 - 0x8000;
+            z = obj->z;
             do { do { ex += (x - ex) / 2; } while (0); } while (0);
             do { do { do { ey += (y - ey) / 2; } while (0); } while (0); } while (0);
             do { do { ez += (z - ez) / 2; } while (0); } while (0);
             goto adj;
         case 2:
-            x = obj->unk0;
-            y = obj->unk8 * 4 - 0x8000;
-            z = obj->unk4;
+            x = obj->x;
+            y = obj->y * 4 - 0x8000;
+            z = obj->z;
             ex -= (x - ex) / 2;
             do { ey -= (y - ey) / 2; } while (0);
             ez -= (z - ez) / 2;
@@ -392,7 +379,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             if (t == 0) {
                 t = 1;
             }
-            k = ((obj->unk0 - ex) >> 10) * (s16)((p->dx << 10) / t) + ((obj->unk4 - ez) >> 10) * (s16)((p->dz << 10) / t);
+            k = ((obj->x - ex) >> 10) * (s16)((p->dx << 10) / t) + ((obj->z - ez) >> 10) * (s16)((p->dz << 10) / t);
             func_80128528(&D_80142C08_viewMatrix, &v0, &v);
             D_800BCE90_camHeight = v.vy / 1024;
             D_800BCE94_camDist = v.vz / 1024;
@@ -417,9 +404,9 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         if (active << 16) {
             turn(obj);
         }
-        x = obj->unk0;
-        z = obj->unk4;
-        y = obj->unk8 * 4;
+        x = obj->x;
+        z = obj->z;
+        y = obj->y * 4;
         D_800BCE66_geomScreen = 0x140;
         ex7 = x;
         ey = y - 0x240000;
