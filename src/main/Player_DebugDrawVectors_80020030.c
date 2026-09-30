@@ -10,7 +10,7 @@ typedef struct {
     s16 x1, y1;
 } Line;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 
@@ -24,7 +24,7 @@ void Player_DebugDrawVectors_80020030(void) {
     Line *p;
     u32 *ot;
 
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
 
@@ -44,7 +44,7 @@ void Player_DebugDrawVectors_80020030(void) {
     gte_ldv0(&v);
     gte_rtps();
     gte_stsxy(&p->x1);
-    addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
+    addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
     p++;
 
     p->len = 3;
@@ -63,7 +63,7 @@ void Player_DebugDrawVectors_80020030(void) {
     gte_ldv0(&v);
     gte_rtps();
     gte_stsxy(&p->x1);
-    addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
+    addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

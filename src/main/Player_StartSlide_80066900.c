@@ -13,7 +13,7 @@ extern u8 D_800EC38E;
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SetState_80064268(s32 arg0);
 
-// // Starts a slide down a slope too steep for the surface (Player_Update, |slope| > D_800AF040[surface].unkA): with cookies left, SE 0x2B, upward velY clamped to 0, state 0x2F (slope along the facing, speed / 4) or 0x42 (against it, / 2).
+// // Starts a slide down a slope too steep for the surface (Player_Update, |slope| > D_800AF040_surfaceGrip[surface].unkA): with cookies left, SE 0x2B, upward velY clamped to 0, state 0x2F (slope along the facing, speed / 4) or 0x42 (against it, / 2).
 void Player_StartSlide_80066900(Struct80066900 *arg0) {
     s32 temp;
 

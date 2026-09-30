@@ -39,20 +39,20 @@ typedef struct Struct8008900C {
     s16 unk36;
 } Struct8008900C;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern s32 D_800B3448;
 extern Player D_800EC2A0_player;
 extern struct StructEC410 {
     s8 pad0[0x812E];
     u16 unk812E;
-} D_800EC410;
+} D_800EC410_game;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void RoomObj_MoveRiders_8008AB4C(Struct8008900C *, Vec3s16 *, s16);
 extern s16 RoomObj_AreaMask_80088ACC(Struct8008900C *);
 extern s32 RoomObj_ProbeGround_8008B484(Struct8008900C *, s16, s16, s16 *);
 
-// // D_800B3404[1], the kind-1 push block: falls with gravity (+0x10 per frame) to RoomObj_ProbeGround; while player stateFlags & 0xF0 == 0x70 and unk32 (the pusher) >= 0 it moves by the player's moveX/moveZ instead, halving the step until clear, with SE 0xAE / 0xB1 by Game.unk812E every 0x18 frames.
+// // D_800B3404_roomObjHandlers[1], the kind-1 push block: falls with gravity (+0x10 per frame) to RoomObj_ProbeGround; while player stateFlags & 0xF0 == 0x70 and unk32 (the pusher) >= 0 it moves by the player's moveX/moveZ instead, halving the step until clear, with SE 0xAE / 0xB1 by Game.unk812E every 0x18 frames.
 s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *arg0, s16 arg1) {
     Vec3s16 sp10;
     s16 sp18;
@@ -67,7 +67,7 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *arg0, s16 arg1) {
 
     if (arg0->unk2 >= 0xC01) {
         if (arg0->unkE >= 0) {
-            D_800B4E24[arg0->unkE].areaMask = 0;
+            D_800B4E24_roomModels[arg0->unkE].areaMask = 0;
         }
         arg0->unk18 = (arg0->unk18 & 0x8000) | 1;
         return 0;
@@ -121,18 +121,18 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *arg0, s16 arg1) {
         }
         if (D_800B3448 == 0) {
             D_800B3448 = 0x18;
-            if (D_800EC410.unk812E == 0xB) {
+            if (D_800EC410_game.unk812E == 0xB) {
                 Sound_PlaySE_800878D0(0xAE);
-            } else if (D_800EC410.unk812E == 0xF || D_800EC410.unk812E == 0x65) {
+            } else if (D_800EC410_game.unk812E == 0xF || D_800EC410_game.unk812E == 0x65) {
                 Sound_PlaySE_800878D0(0xB1);
             }
         }
     }
 
     if (arg0->unkE >= 0) {
-        D_800B4E24[arg0->unkE].posX += sp10.x;
-        D_800B4E24[arg0->unkE].posY += sp10.y;
-        D_800B4E24[arg0->unkE].posZ += sp10.z;
+        D_800B4E24_roomModels[arg0->unkE].posX += sp10.x;
+        D_800B4E24_roomModels[arg0->unkE].posY += sp10.y;
+        D_800B4E24_roomModels[arg0->unkE].posZ += sp10.z;
     }
     RoomObj_MoveRiders_8008AB4C(arg0, &sp10, arg1);
     arg0->unk0 += sp10.x;

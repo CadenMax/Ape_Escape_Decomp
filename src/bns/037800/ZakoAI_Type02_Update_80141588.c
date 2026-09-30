@@ -14,7 +14,7 @@ extern void ZakoAI_Type02_PlaySENear_801413AC(Zako *, s32);
 extern s32 Zako_UpdateLeap_800572EC(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
-// ZAKO type 2 (D_800AF430[2]): hopper that turns to Spike and leaps at him.
+// ZAKO type 2 (D_800AF430_zakoHandlers[2]): hopper that turns to Spike and leaps at him.
 void ZakoAI_Type02_Update_80141588(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->shadowSize = 100;

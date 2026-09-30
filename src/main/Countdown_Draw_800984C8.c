@@ -35,8 +35,8 @@ typedef struct Poly {
 } Poly;
 
 extern u8 D_800B2972;
-extern Fade D_800E0880;
-extern Game D_800EC410;
+extern Fade D_800E0880_countdown;
+extern Game D_800EC410_game;
 extern s32 Stage_IsTimed_80097758(void);
 
 void Countdown_Draw_800984C8(void) {
@@ -58,25 +58,25 @@ void Countdown_Draw_800984C8(void) {
     } else if (Stage_IsTimed_80097758() == 0) {
         return;
     }
-    if (D_800E0880.unk0 == 0) {
+    if (D_800E0880_countdown.unk0 == 0) {
         return;
     }
-    if (--D_800E0880.unk1 == 0) {
-        if (D_800E0880.unk0 == 5) {
-            D_800E0880.unk0 = 0;
+    if (--D_800E0880_countdown.unk1 == 0) {
+        if (D_800E0880_countdown.unk0 == 5) {
+            D_800E0880_countdown.unk0 = 0;
             return;
         }
-        D_800E0880.unk0 = 5;
-        D_800E0880.unk1 = 8;
-        D_800E0880.unk2 = 0xFF;
+        D_800E0880_countdown.unk0 = 5;
+        D_800E0880_countdown.unk1 = 8;
+        D_800E0880_countdown.unk2 = 0xFF;
     }
     n = 4;
-    sz = D_800E0880.unk2;
-    p = D_800EC410.prim;
-    ot = (OTag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    sz = D_800E0880_countdown.unk2;
+    p = D_800EC410_game.prim;
+    ot = (OTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     do {
-        f = &D_800E0880;
-        if (D_800E0880.unk0 == 5) {
+        f = &D_800E0880_countdown;
+        if (D_800E0880_countdown.unk0 == 5) {
             w = (0xFF - sz) * 2 + 0x100;
             col = f->unk1 * 8 + 0x40;
             n = 0;
@@ -102,10 +102,10 @@ void Countdown_Draw_800984C8(void) {
         p->xy1 = (y << 16) | ((x + w) & 0xFFFF);
         p->xy2 = ((y + h) << 16) | (x & 0xFFFF);
         p->xy3 = ((y + h) << 16) | ((x + w) & 0xFFFF);
-        p->uv0 = (D_800E0880.unk5 << 8) | D_800E0880.unk4 | (D_800E0880.unk8 << 16);
-        p->uv1 = (D_800E0880.unk5 << 8) | (D_800E0880.unk4 + D_800E0880.unk6) | (D_800E0880.unkA << 16);
-        p->uv2 = D_800E0880.unk4 | ((D_800E0880.unk5 + D_800E0880.unk7) << 8);
-        p->uv3 = ((D_800E0880.unk5 + D_800E0880.unk7) << 8) | (D_800E0880.unk4 + D_800E0880.unk6);
+        p->uv0 = (D_800E0880_countdown.unk5 << 8) | D_800E0880_countdown.unk4 | (D_800E0880_countdown.unk8 << 16);
+        p->uv1 = (D_800E0880_countdown.unk5 << 8) | (D_800E0880_countdown.unk4 + D_800E0880_countdown.unk6) | (D_800E0880_countdown.unkA << 16);
+        p->uv2 = D_800E0880_countdown.unk4 | ((D_800E0880_countdown.unk5 + D_800E0880_countdown.unk7) << 8);
+        p->uv3 = ((D_800E0880_countdown.unk5 + D_800E0880_countdown.unk7) << 8) | (D_800E0880_countdown.unk4 + D_800E0880_countdown.unk6);
         sz >>= 1;
         p->addr = ot->addr;
         ot->addr = (u32)p;
@@ -114,6 +114,6 @@ void Countdown_Draw_800984C8(void) {
             break;
         }
     } while (--n > 0);
-    D_800EC410.prim = p;
-    D_800E0880.unk2 >>= 1;
+    D_800EC410_game.prim = p;
+    D_800E0880_countdown.unk2 >>= 1;
 }

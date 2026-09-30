@@ -23,8 +23,8 @@ typedef struct {
     u32 unk8;
 } Unk800B2724;
 
-extern Game D_800EC410;
-extern Unk800B2724 D_800B2724[];
+extern Game D_800EC410_game;
+extern Unk800B2724 D_800B2724_pauseLabels[];
 extern s8 D_800BF034_pause;
 extern s32 Stage_IsTimed_80097758(void);
 extern s32 Pause_ButtonEnabled_800820C4(s32);
@@ -32,8 +32,8 @@ extern s32 Pause_ButtonEnabled_800820C4(s32);
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void Pause_DrawLabels_80081DE8(void) {
-    u8 *p = D_800EC410.prim;
-    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx] + 0x4000);
+    u8 *p = D_800EC410_game.prim;
+    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
     s32 i;
     u32 c;
 
@@ -48,10 +48,10 @@ void Pause_DrawLabels_80081DE8(void) {
             ((Sprt *)p)->len = 4;
             ((Sprt *)p)->rgbc = 0x64202020;
         }
-        D_800B2724[i].tx = (D_800B2724[i].tx * 2 + D_800B2724[i].x) / 3;
-        D_800B2724[i].ty = (D_800B2724[i].ty * 2 + D_800B2724[i].y) / 3;
-        ((Sprt *)p)->xy = ((u32 *)D_800B2724)[i * 3 + 1];
-        ((Sprt *)p)->uvclut = ((u32 *)D_800B2724)[i * 3 + 2];
+        D_800B2724_pauseLabels[i].tx = (D_800B2724_pauseLabels[i].tx * 2 + D_800B2724_pauseLabels[i].x) / 3;
+        D_800B2724_pauseLabels[i].ty = (D_800B2724_pauseLabels[i].ty * 2 + D_800B2724_pauseLabels[i].y) / 3;
+        ((Sprt *)p)->xy = ((u32 *)D_800B2724_pauseLabels)[i * 3 + 1];
+        ((Sprt *)p)->uvclut = ((u32 *)D_800B2724_pauseLabels)[i * 3 + 2];
         ((Sprt *)p)->wh = 0x100080;
         addp(ot, p);
         p += 0x14;
@@ -60,5 +60,5 @@ void Pause_DrawLabels_80081DE8(void) {
     ((Mode *)p)->mode = 0xE100021A;
     addp(ot, p);
     p += 8;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

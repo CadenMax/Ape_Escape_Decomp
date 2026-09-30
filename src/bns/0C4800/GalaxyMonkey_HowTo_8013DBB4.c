@@ -18,13 +18,13 @@ typedef struct {
     s16 unk20;
 } GameStruct;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern PadStruct D_8013FC38;
 extern GameStruct D_8013F420;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800E7980_viewMatrix[];
-extern u8 D_800EC3F0[];
+extern u8 D_800EC3F0_cameraRot[];
 extern u8 D_8013EE38[];
 extern u8 D_8013EE40[];
 
@@ -91,32 +91,32 @@ void GalaxyMonkey_HowTo_8013DBB4(void) {
     GalaxyMonkey_HowToMovePointer_8013D07C(0);
     GalaxyMonkey_HowToPlaceEnemies_8013D8F0();
     GalaxyMonkey_ClearMessages_801380F4();
-    D_800EC410.cameraEye.vx = 0;
-    D_800EC410.cameraEye.vy = 0;
-    D_800EC410.cameraEye.vz = 0;
-    D_800EC410.cameraAt.vx = 0;
-    D_800EC410.cameraAt.vy = 0;
-    D_800EC410.cameraAt.vz = 0x1000;
-    Camera_LookAt_80046690(D_800F4670_cameraEye, D_800F4678_cameraAt, D_800E7980_viewMatrix, D_800EC3F0, 0);
+    D_800EC410_game.cameraEye.vx = 0;
+    D_800EC410_game.cameraEye.vy = 0;
+    D_800EC410_game.cameraEye.vz = 0;
+    D_800EC410_game.cameraAt.vx = 0;
+    D_800EC410_game.cameraAt.vy = 0;
+    D_800EC410_game.cameraAt.vz = 0x1000;
+    Camera_LookAt_80046690(D_800F4670_cameraEye, D_800F4678_cameraAt, D_800E7980_viewMatrix, D_800EC3F0_cameraRot, 0);
     GalaxyMonkey_ResetWaveScript_8013B4F4();
-    D_800EC410.frame = 0;
+    D_800EC410_game.frame = 0;
     while (1) {
         GalaxyMonkey_ReadPads_801360F0();
         GalaxyMonkey_PollPadState_801364EC();
         GalaxyMonkey_ReadSticks_80138A24();
         GalaxyMonkey_HowToScriptSticks_8013D5B0();
-        D_800EC410.frame++;
+        D_800EC410_game.frame++;
         pad = (D_8013FC38.unk0 & D_8013FC38.unk4) | (D_8013FC38.unk8 & D_8013FC38.unkC);
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         Effects_Update_80069C4C();
         Effects_UpdatePools_8006AA58();
-        if (D_800EC410.frame < 0x700) {
-            if (D_800EC410.frame > 0x680) {
+        if (D_800EC410_game.frame < 0x700) {
+            if (D_800EC410_game.frame > 0x680) {
                 D_8013FDB0.unk28 -= 0x20;
             }
             GalaxyMonkey_UpdateShips_80139C38();
-        } else if (D_800EC410.frame < 0xA40) {
+        } else if (D_800EC410_game.frame < 0xA40) {
             GalaxyMonkey_HowToShowEnemies_8013D948();
         } else {
             GalaxyMonkey_DrawHighScores_8013EA18();
@@ -125,21 +125,21 @@ void GalaxyMonkey_HowTo_8013DBB4(void) {
         GalaxyMonkey_HowToDrawSticks_8013CDE8();
         GalaxyMonkey_HowToDrawLabels_8013D228();
         GalaxyMonkey_UpdatePowerUps_8013B96C();
-        if (D_800EC410.frame & 0x20) {
+        if (D_800EC410_game.frame & 0x20) {
             GalaxyMonkey_DrawPressToSkip_8013DB28(0xC8, 0x1A);
         }
         if (pad & 0x60) {
             Sound_PlaySE_800878D0(0);
-            if (D_800EC410.frame < 0x700) {
-                D_800EC410.frame = 0x700;
+            if (D_800EC410_game.frame < 0x700) {
+                D_800EC410_game.frame = 0x700;
                 GalaxyMonkey_ClearPowerUps_8013B8D0();
-            } else if (D_800EC410.frame < 0xA40) {
-                D_800EC410.frame = 0xA40;
+            } else if (D_800EC410_game.frame < 0xA40) {
+                D_800EC410_game.frame = 0xA40;
             } else {
                 break;
             }
         }
-        if (D_800EC410.frame > 0xB80) {
+        if (D_800EC410_game.frame > 0xB80) {
             Sound_PlaySE_800878D0(0);
             break;
         }
@@ -148,14 +148,14 @@ void GalaxyMonkey_HowTo_8013DBB4(void) {
         GalaxyMonkey_DrawScorePopups_80138300();
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
     func_800286EC(0);
     func_8002E540(0);
-    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-    func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
 }

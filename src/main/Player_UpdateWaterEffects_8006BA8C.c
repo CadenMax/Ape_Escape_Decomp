@@ -24,17 +24,17 @@ typedef struct {
     u16 unk10;
 } UnkStruct1F8003D4;
 
-extern UnkStruct800BAE38 D_800BAE38;
+extern UnkStruct800BAE38 D_800BAE38_waterFx;
 extern Player D_800EC2A0_player;
 extern s16 D_800B4E50;
-extern u8 D_800E69C2;
-extern s32 D_800EC310;
-extern Game D_800EC410;
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern u8 D_800E69C2_camLookMode;
+extern s32 D_800EC310_playerStateFlags;
+extern Game D_800EC410_game;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 extern u16 D_800BAE3C;
 extern u8 D_800B1E04[];
-extern u8 D_800B4E40[];
+extern u8 D_800B4E40_playerFootPoint[];
 
 extern int abs(int);
 extern void Room_AreaAt_80079858(s32, s32, s32);
@@ -61,10 +61,10 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
     u32 rnd;
 
     flag = (D_800EC2A0_player.area >> 12) == 1;
-    if (flag != D_800BAE38.unk3 && flag != 0) {
+    if (flag != D_800BAE38_waterFx.unk3 && flag != 0) {
         Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
         temp = p->unkA - p->unk10;
-        D_800BAE38.unk4 = temp;
+        D_800BAE38_waterFx.unk4 = temp;
         D_800B4E50 = temp;
         v = abs(D_800EC2A0_player.moveY);
         if (v >= 0x11) {
@@ -75,68 +75,68 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
                 }
                 func_800A3820(&sp20, 0, 8);
                 sp20.vx = D_800EC2A0_player.posX;
-                sp20.vy = D_800BAE38.unk4;
+                sp20.vy = D_800BAE38_waterFx.unk4;
                 sp20.vz = D_800EC2A0_player.posZ;
                 sp18 = sp20;
                 Effect_Spawn_80069918(0x101, &sp18);
                 Sound_PlaySE_800878D0(0x9D);
-                D_800BAE38.unk1 = 0;
+                D_800BAE38_waterFx.unk1 = 0;
             }
         }
     }
 end:
-    D_800BAE38.unk3 = flag;
-    if (D_800E69C2 == 1) {
+    D_800BAE38_waterFx.unk3 = flag;
+    if (D_800E69C2_camLookMode == 1) {
         return;
     }
-    if (D_800BAE38.unk0 != 0) {
-        D_800BAE38.unk0--;
+    if (D_800BAE38_waterFx.unk0 != 0) {
+        D_800BAE38_waterFx.unk0--;
         sp18.vx = D_800EC2A0_player.posX;
         sp18.vy = D_800EC2A0_player.posY - 0x80;
         sp18.vz = D_800EC2A0_player.posZ;
         Effect_Spawn_80069918(0x12, &sp18);
         Effect_Spawn_80069918(0x15, &sp18);
     }
-    if (D_800BAE38.unk1 != 0) {
+    if (D_800BAE38_waterFx.unk1 != 0) {
         n = 3;
-        if ((D_800EC310 & 0xF0) == 0x40 || D_800BAE38.unk1 < 10) {
+        if ((D_800EC310_playerStateFlags & 0xF0) == 0x40 || D_800BAE38_waterFx.unk1 < 10) {
             n = 1;
         }
         for (; n > 0; n--) {
-            sp20.vx = D_800EC2A0_player.posX + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F) - 0x3F;
-            sp20.vy = D_800EC2A0_player.posY - (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F);
-            sp20.vz = D_800EC2A0_player.posZ + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x7F) - 0x3F;
+            sp20.vx = D_800EC2A0_player.posX + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x7F) - 0x3F;
+            sp20.vy = D_800EC2A0_player.posY - (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x7F);
+            sp20.vz = D_800EC2A0_player.posZ + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x7F) - 0x3F;
             Effect_Spawn_80069918(0x11, &sp20);
         }
-        D_800BAE38.unk1--;
+        D_800BAE38_waterFx.unk1--;
     }
-    if (D_800BAE38.unk3 != 0) {
+    if (D_800BAE38_waterFx.unk3 != 0) {
         flag2 = (D_800EC2A0_player.moveX != 0) | (D_800EC2A0_player.moveZ != 0);
         if (D_800EC2A0_player.posY - 0x100 < D_800EC2A0_player.waterY && D_800EC2A0_player.waterY < D_800EC2A0_player.posY - 0x40) {
-            if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40 && D_800EC2A0_player.moveY < 0 && D_800BAE38.unk1 == 0 &&
+            if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40 && D_800EC2A0_player.moveY < 0 && D_800BAE38_waterFx.unk1 == 0 &&
                 D_800EC2A0_player.posY - D_800EC2A0_player.waterY < 0xC8) {
                 Player_SplashOut_8006B9B0();
             }
-            if (!(D_800EC410.frame & 1)) {
+            if (!(D_800EC410_game.frame & 1)) {
                 func_800A3820(&sp30, 0, 8);
                 sp30.vx = D_800EC2A0_player.posX;
                 sp30.vy = D_800EC2A0_player.waterY;
                 sp30.vz = D_800EC2A0_player.posZ;
                 sp28 = sp30;
                 Effect_SpawnRipple_8006EF68(&sp28);
-                rnd = D_800AE9D0 * 5 + 1;
-                D_800AE9D0 = rnd;
+                rnd = D_800AE9D0_rand1 * 5 + 1;
+                D_800AE9D0_rand1 = rnd;
                 if (((rnd >> 8) & 3) == 0) {
                     Effect_SpawnRings_800702E4(&sp28, D_800B1E04, 1, 0, 0);
                 }
-                if (flag2 || D_800BAE38.unk0) {
-                    Effect_Spawn_80069918(0x14, D_800B4E40);
+                if (flag2 || D_800BAE38_waterFx.unk0) {
+                    Effect_Spawn_80069918(0x14, D_800B4E40_playerFootPoint);
                 }
             }
         }
         if (D_800EC2A0_player.posY - 0x80 < D_800EC2A0_player.waterY) {
-            rnd = D_800AE9D2 * 5 + 1;
-            D_800AE9D2 = rnd;
+            rnd = D_800AE9D2_rand2 * 5 + 1;
+            D_800AE9D2_rand2 = rnd;
             if (((rnd >> 8) & 0x1F) == 0) {
                 sp28.vx = D_800EC2A0_player.posX;
                 sp28.vy = D_800BAE3C;
@@ -145,8 +145,8 @@ end:
             }
         }
         if (D_800EC2A0_player.waterY < D_800EC2A0_player.posY - 0x80) {
-            if (flag2 || D_800BAE38.unk0) {
-                Effect_Spawn_80069918(0x14, D_800B4E40);
+            if (flag2 || D_800BAE38_waterFx.unk0) {
+                Effect_Spawn_80069918(0x14, D_800B4E40_playerFootPoint);
             }
         }
     }

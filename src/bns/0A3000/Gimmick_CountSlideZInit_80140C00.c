@@ -16,11 +16,11 @@ typedef struct {
     short field16;
 } Task;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 int Gimmick_CountSlideZInit_80140C00(Task *task)
 {
-    RoomObj *object = &D_800EC410.roomObjs[task->index];
+    RoomObj *object = &D_800EC410_game.roomObjs[task->index];
     short x = object->x;
     short y = object->y;
     short z = object->z;
@@ -34,11 +34,11 @@ int Gimmick_CountSlideZInit_80140C00(Task *task)
     task->counter = 0;
     task->field16 = -1;
     if (task->entry >= 0) {
-        entry = &D_800EC410.spawnEntries[task->entry];
+        entry = &D_800EC410_game.spawnEntries[task->entry];
         entry->unk6 = task->value;
     }
     if (task->other >= 0) {
-        entry = &D_800EC410.spawnEntries[task->other];
+        entry = &D_800EC410_game.spawnEntries[task->other];
         entry->unk6 = task->value;
     }
     return 0;

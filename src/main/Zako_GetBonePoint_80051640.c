@@ -20,13 +20,13 @@ typedef struct Struct800F47F0 {
     s16 unk1E;
 } Struct800F47F0;
 
-extern Struct800F47F0 D_800F47F0[];
+extern Struct800F47F0 D_800F47F0_poseMats[];
 extern void func_800300D0(Struct800F47F0 *, void *, UnkA *);
 
 void Zako_GetBonePoint_80051640(Zako *arg0, s32 arg1, s32 arg2, UnkA *arg3) {
     Struct800F47F0 *p;
 
-    p = &D_800F47F0[arg1];
+    p = &D_800F47F0_poseMats[arg1];
     if (arg2 == -1) {
         arg3->unk0 = p->unk14;
         arg3->unk2 = p->unk18;

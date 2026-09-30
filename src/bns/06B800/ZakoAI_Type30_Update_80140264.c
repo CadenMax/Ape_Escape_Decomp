@@ -7,7 +7,7 @@ typedef struct AnimFrame {
 } AnimFrame;
 
 extern Zako D_800E6A20_zako[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
@@ -48,8 +48,8 @@ void ZakoAI_Type30_Update_80140264(Zako *arg0) {
         return;
     }
     if (arg0->animFrame == ((AnimFrame *)arg0->animTable)[arg0->anim].unk2) {
-        rnd = D_800AE9D0 * 5 + 1;
-        D_800AE9D0 = rnd;
+        rnd = D_800AE9D0_rand1 * 5 + 1;
+        D_800AE9D0_rand1 = rnd;
         n = (rnd >> 8) & 3;
         switch (n) {
         case 0:

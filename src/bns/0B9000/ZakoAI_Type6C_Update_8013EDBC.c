@@ -12,8 +12,8 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-extern s32 D_800EC2C8;
-extern u16 D_800AE9D0;
+extern s32 D_800EC2C8_playerPosY;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_800B1D08[];
 
 extern void ZakoAI_Type6C_Init_8013ECE8(Zako *);
@@ -55,7 +55,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *arg0) {
     ZakoAI_Type6C_CheckHit_8013EB3C(arg0);
     switch (arg0->state) {
     case 1:
-        if (Player_WithinXZ_80057114(arg0->posX, arg0->posZ, 0x800) != 0 && D_800EC2C8 < arg0->posY) {
+        if (Player_WithinXZ_80057114(arg0->posX, arg0->posZ, 0x800) != 0 && D_800EC2C8_playerPosY < arg0->posY) {
             arg0->state = 2;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
             arg0->size = 15;
@@ -157,8 +157,8 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *arg0) {
         if (((Entry *)arg0->animTable)[arg0->anim].unk0 + 3 < arg0->animFrame) {
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
         }
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        if (((D_800AE9D0 >> 8) & 3) == 0) {
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        if (((D_800AE9D0_rand1 >> 8) & 3) == 0) {
             ZakoAI_Type6C_Emitters_8013E2B0(arg0, 0);
         }
         ZakoAI_Type6C_DyingBlasts_8013DAC8(arg0);

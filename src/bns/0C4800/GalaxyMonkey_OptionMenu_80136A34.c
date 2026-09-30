@@ -36,8 +36,8 @@ typedef struct {
 } Opt;
 
 extern Struct8013FC38 D_8013FC38;
-extern Game D_800EC410;
-extern Opt D_800F4410;
+extern Game D_800EC410_game;
+extern Opt D_800F4410_gameHi;
 extern u8 D_8013EB04[];
 extern u8 D_8013EB10[];
 extern u8 D_8013EB14[];
@@ -84,7 +84,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         GalaxyMonkey_PollPadState_801364EC();
         pad = (D_8013FC38.pad0 & D_8013FC38.pad1) | (D_8013FC38.pad2 & D_8013FC38.pad3);
         DebugText_Reset_8008C470();
-        p = D_800EC410.prim;
+        p = D_800EC410_game.prim;
         p->len = 5;
         p->code = 0x65;
         p->x = 0x40;
@@ -94,9 +94,9 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         p->tpage = 0xE1000239;
         p->uv = 0;
         p->clut = 0x3A37;
-        addpm(D_800EC410.ot, p);
+        addpm(D_800EC410_game.ot, p);
         p++;
-        D_800EC410.prim = p;
+        D_800EC410_game.prim = p;
         GalaxyMonkey_DrawBackground_80137974();
         s18 = D_8013EB18;
         if (pad & 0x4000) {
@@ -133,7 +133,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
             if (sel == 2) {
                 col = 0x808080;
             }
-            GalaxyMonkey_DrawText_801383A8(0x9C, 0xB0, D_800F4410.unk142 ? D_8013EB40 : D_8013EB48, col);
+            GalaxyMonkey_DrawText_801383A8(0x9C, 0xB0, D_800F4410_gameHi.unk142 ? D_8013EB40 : D_8013EB48, col);
             GalaxyMonkey_DrawText_801383A8(0x7E, 0xBE, D_8013EB04, sel == 3 ? 0x808080 : 0x202020);
             {
                 s32 c = 0x202020;
@@ -145,9 +145,9 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         }
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
         switch (sel) {
         case 0:
@@ -164,8 +164,8 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
             break;
         case 2:
             if (pad & 0xA860) {
-                D_800F4410.unk142 ^= 1;
-                Sound_SetStereo_80087D3C(D_800F4410.unk142);
+                D_800F4410_gameHi.unk142 ^= 1;
+                Sound_SetStereo_80087D3C(D_800F4410_gameHi.unk142);
                 Sound_PlaySE_800878D0(0);
             }
             break;

@@ -8,10 +8,10 @@ typedef struct {
 
 extern Monkey *D_800B4DC8_curMonkey;
 extern Monkey *D_800E55B0_nearMonkeys[];
-extern Unk800F4410 D_800F4410;
+extern Unk800F4410 D_800F4410_gameHi;
 extern u8 D_800AEC38;
-extern u32 D_800AEC40;
-extern SVECTOR D_800F4BF0[];
+extern u32 D_800AEC40_monkeyClock;
+extern SVECTOR D_800F4BF0_boneAngles[];
 extern u8 D_800A4C9C[];
 
 extern s32 Monkey_IsOffscreen_80039404(void);
@@ -36,7 +36,7 @@ void Monkeys_UpdateNear_80042B88(void) {
         D_800B4DC8_curMonkey = m = D_800E55B0_nearMonkeys[i];
         if (((m->flags.w & 0x40030000) == 0x40020000 && (m->popStep > 0 || m->popStep >= m->moveLen)) ||
             (s32)m->flags.w < 0 || (m->edgeFlags & 0x4000) || m == 0 || m->state == 2 || Monkey_IsOffscreen_80039404() != 0) {
-            if (D_800F4410.unk12E == 0x24 && D_800B4DC8_curMonkey->loopSnd1 != -1) {
+            if (D_800F4410_gameHi.unk12E == 0x24 && D_800B4DC8_curMonkey->loopSnd1 != -1) {
                 Sound_StopLoop_800881A8(0x602D, D_800B4DC8_curMonkey->loopSnd1);
                 D_800B4DC8_curMonkey->loopSnd1 = -1;
             }
@@ -45,20 +45,20 @@ void Monkeys_UpdateNear_80042B88(void) {
                 DebugText_SetPos_8008C4A0(D_800B4DC8_curMonkey->screenX, D_800B4DC8_curMonkey->screenY);
                 DebugText_PrintfForced_8008CCDC(D_800A4C9C, D_800B4DC8_curMonkey->id);
             }
-            if ((D_800AEC40 + D_800B4DC8_curMonkey->nearSlot) % 3 == 0) {
+            if ((D_800AEC40_monkeyClock + D_800B4DC8_curMonkey->nearSlot) % 3 == 0) {
                 Monkey_SelectLOD_8003A35C();
             }
             m = D_800B4DC8_curMonkey;
             if (m->action == 0x1E || m->action == 0x20) {
-                D_800F4BF0[0].vx = 0;
-                D_800F4BF0[0].vy = 0;
-                D_800F4BF0[0].vz = 0;
-                D_800F4BF0[1].vx = 0;
-                D_800F4BF0[1].vz = 0;
-                D_800F4BF0[2].vx = 0;
-                D_800F4BF0[2].vz = 0;
-                D_800F4BF0[1].vy = -D_800AEC40 * 80;
-                D_800F4BF0[2].vy = D_800AEC40 * 400;
+                D_800F4BF0_boneAngles[0].vx = 0;
+                D_800F4BF0_boneAngles[0].vy = 0;
+                D_800F4BF0_boneAngles[0].vz = 0;
+                D_800F4BF0_boneAngles[1].vx = 0;
+                D_800F4BF0_boneAngles[1].vz = 0;
+                D_800F4BF0_boneAngles[2].vx = 0;
+                D_800F4BF0_boneAngles[2].vz = 0;
+                D_800F4BF0_boneAngles[1].vy = -D_800AEC40_monkeyClock * 80;
+                D_800F4BF0_boneAngles[2].vy = D_800AEC40_monkeyClock * 400;
             } else {
                 Anim_SampleTable_80014E54();
             }

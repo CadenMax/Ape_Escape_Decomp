@@ -17,7 +17,7 @@ typedef struct {
     s16 unk1A;
 } Cur;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern State D_800F51E0_gadgets;
 extern Cur D_800F5290;
 extern s8 D_800EC392_heldGadget;
@@ -32,7 +32,7 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
     s32 r;
 
     r = D_800EC392_heldGadget;
-    switch (D_800EC410.exitReason.b) {
+    switch (D_800EC410_game.exitReason.b) {
     case 0:
     case 7:
     case 8:
@@ -45,7 +45,7 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
         Gadget_SaveLoadout_8007CA38();
         break;
     case 1:
-        switch (D_800EC410.stageKind) {
+        switch (D_800EC410_game.stageKind) {
         case 14:
             r = Gadget_PresetForRoom_8007B024(r);
             break;
@@ -57,7 +57,7 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
             D_800F51E0_gadgets.unk88 = -1;
             D_800F51E0_gadgets.unk89 = -1;
             D_800F51E0_gadgets.unk8A = -1;
-            if (D_800EC410.room == 19) {
+            if (D_800EC410_game.room == 19) {
                 D_800F51E0_gadgets.unk8B = -1;
                 r = 9;
             } else {
@@ -68,10 +68,10 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
         }
         break;
     case 2:
-        if (D_800EC410.room == 90 && D_800EC410.entrance != 0) {
+        if (D_800EC410_game.room == 90 && D_800EC410_game.entrance != 0) {
             Gadget_RestoreLoadout_8007CA70();
             r = D_800EC392_heldGadget;
-        } else if (D_800EC410.room >= 92 && D_800EC410.room < 99) {
+        } else if (D_800EC410_game.room >= 92 && D_800EC410_game.room < 99) {
             r = Gadget_PresetForRoom_8007B024(r);
         }
         break;

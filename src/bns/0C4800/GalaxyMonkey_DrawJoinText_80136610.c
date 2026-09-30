@@ -9,7 +9,7 @@ typedef struct MenuState {
 } MenuState;
 
 extern MenuState D_8013FC38;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern char T_8013EAD0[];
 extern char D_8013EAD4[];
@@ -34,7 +34,7 @@ void GalaxyMonkey_DrawJoinText_80136610(void) {
         GalaxyMonkey_DrawText_801383A8(0xFC, 0x7E, D_8013EAD4, 0x808080);
         GalaxyMonkey_DrawText_801383A8(0xD2, 0x8A, D_8013EADC, 0x808080);
     }
-    if (D_800EC410.frame & 0x20) {
+    if (D_800EC410_game.frame & 0x20) {
         GalaxyMonkey_SetTextPalette_80138390(2);
         GalaxyMonkey_DrawSmallText_8013850C(0x78, 0xC8, D_8013EAF0, 0x808080);
     }

@@ -44,7 +44,7 @@ typedef struct {
 
 extern SndDst D_801422E8[];
 extern u8 D_801426E8;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 // // Room 0x20 only (SNOWYB3). Room 0x1E has no handler table and room 0x1F only the stage-object spawner.
@@ -58,7 +58,7 @@ s32 IcicleCave_InitDrops_8013FFC8(void) {
     u16 t;
 
     D_801426E8 = 0;
-    hdr = (SndHdr *)D_800EC410.soundHeader;
+    hdr = (SndHdr *)D_800EC410_game.soundHeader;
     ent = (SndEntry *)((u8 *)hdr + 8);
     if (hdr->magic != 0x452E || hdr->unk2 != 0x46) {
         return 1;

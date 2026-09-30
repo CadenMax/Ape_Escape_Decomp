@@ -14,7 +14,7 @@ typedef struct {
 
 extern Struct800EC0D0 D_800EC0D0_kakeruParams;
 extern Player D_800EC2A0_player;
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 
@@ -30,7 +30,7 @@ void Player_FlyStep_80065F34(void) {
     } else {
         temp = 0;
         D_800EC2A0_player.velY += D_800EC0D0_kakeruParams.tobdm << 7;
-        if ((u16) (D_800E53E0.rightSpin + 7) >= 0xF || D_800E53E0.rightTravel >= 0x321) {
+        if ((u16) (D_800E53E0_pad.rightSpin + 7) >= 0xF || D_800E53E0_pad.rightTravel >= 0x321) {
             temp = D_800EC0D0_kakeruParams.toblt << 5;
         }
         if (temp < D_800EC2A0_player.velY) {

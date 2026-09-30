@@ -5,13 +5,13 @@ typedef struct {
     s32 unk10; s32 unk14; s32 unk18; s32 unk1C;
 } UnkStruct_800DF898;
 
-extern UnkStruct_800DF898 D_800DF898;
+extern UnkStruct_800DF898 D_800DF898_debugText;
 
 void DebugText_SavePos_8008C4BC(void) {
     UnkStruct_800DF898 *p;
     s32 a, b, c, d;
 
-    p = &D_800DF898;
+    p = &D_800DF898_debugText;
     a = p->unk0;
     b = p->unk4;
     c = p->unk8;

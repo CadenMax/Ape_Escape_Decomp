@@ -67,8 +67,8 @@ extern StructB D_801408C0;
 extern Actor D_80140470;
 extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
-extern u16 D_800AE9D0;
-extern s16 D_800E6A7E;
+extern u16 D_800AE9D0_rand1;
+extern s16 D_800E6A7E_zako0Status;
 extern u8 D_801408EC[];
 
 extern void SpecterLand_Boss1_UpdateDormant_8013FC8C(void);
@@ -93,7 +93,7 @@ extern void SpecterLand_Boss1_UpdateShockwave_8013D860(void);
 extern void SpecterLand_Boss1_DrawReadout_8013F848(void);
 extern void SpecterLand_Boss1_DrawHud_8013EE04(void);
 
-// // Defeat sets D_800E6A7E (zako slot 0 unk5E = 1), which Gimmick_BossTriggerUpdate waits for. Spike is kept inside radius 0xF00 of (0, 0x1000).
+// // Defeat sets D_800E6A7E_zako0Status (zako slot 0 unk5E = 1), which Gimmick_BossTriggerUpdate waits for. Spike is kept inside radius 0xF00 of (0, 0x1000).
 void SpecterLand_Boss1_Update_8013FD74(void) {
     Scr *scr = (Scr *)0x1F800000;
     Actor *obj = &D_80140470;
@@ -150,7 +150,7 @@ void SpecterLand_Boss1_Update_8013FD74(void) {
             Sound_PlaySE_800878D0(0x79);
             SpecterLand_Boss1_RumbleStrong_8013D000();
             if (--D_801408C0.unk3B == 0) {
-                D_800E6A7E = 1;
+                D_800E6A7E_zako0Status = 1;
                 D_801408C0.unk3A = 1;
             }
         }
@@ -189,8 +189,8 @@ void SpecterLand_Boss1_Update_8013FD74(void) {
         w.vx = obj->x - 0x800;
         w.vz = obj->z - 0x384;
         for (i = 0; i < 6; i++) {
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            w.vy = obj->y - ((D_800AE9D0 >> 5) & 0x7F8) - 0x100;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            w.vy = obj->y - ((D_800AE9D0_rand1 >> 5) & 0x7F8) - 0x100;
             SpecterLand_Boss1_SpawnZap_8013E500(&w, D_801408EC, 1, 0x10, 0x80);
             w.vx = -w.vx;
         }

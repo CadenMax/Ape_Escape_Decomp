@@ -28,12 +28,12 @@ typedef struct {
 } Unk8;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Hdr *D_800B4DD4;
-extern Game D_800EC410;
-extern s16 D_800B4DD8;
-extern s16 D_800AEC48;
+extern Hdr *D_800B4DD4_monkeyHeader;
+extern Game D_800EC410_game;
+extern s16 D_800B4DD8_monkeyNodeCount;
+extern s16 D_800AEC48_roomMonkeyCount;
 extern Tbl *D_800B4DCC;
-extern Entry18 *D_800B4DC0;
+extern Entry18 *D_800B4DC0_monkeyNodes;
 extern Unk8 D_800AEA20_monkeyActionInfo[];
 
 extern u16 Monkey_Rand_80032E50(void);
@@ -96,22 +96,22 @@ void Monkey_Init_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     D_800B4DC8_curMonkey->velDamp = 0xC8;
     D_800B4DC8_curMonkey->routeStep = 0;
     D_800B4DC8_curMonkey->waitCount = 0;
-    D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410.monkeyData + D_800B4DD4->unk18);
+    D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->unk18);
     if (D_800B4DC8_curMonkey->startNodeCount == 0) {
-        id = Monkey_Rand_80032E50() % D_800B4DD8;
+        id = Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;
     } else {
         { s32 kk = Monkey_Rand_80032E50() % D_800B4DC8_curMonkey->startNodeCount;
-        id = D_800B4DCC->unk8[arg0 % D_800AEC48][kk]; }
+        id = D_800B4DCC->unk8[arg0 % D_800AEC48_roomMonkeyCount][kk]; }
     }
     if (id == -1) {
-        id = Monkey_Rand_80032E50() % D_800B4DD8;
+        id = Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;
     }
     for (i = 0; i < 6; i++) {
         D_800B4DC8_curMonkey->nodeHistory[i] = id;
     }
     Monkey_EnterNode_80040DB0(D_800B4DC8_curMonkey->nodeHistory[0]);
     Monkey_NodePos_80034F18(id, &vec);
-    if (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 0x400) || D_800EC410.savedMonkeyStates[D_800B4DC8_curMonkey->id] != 5) {
+    if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 0x400) || D_800EC410_game.savedMonkeyStates[D_800B4DC8_curMonkey->id] != 5) {
         D_800B4DC8_curMonkey->posX = vec.vx;
         D_800B4DC8_curMonkey->posY = vec.vy;
         D_800B4DC8_curMonkey->posZ = vec.vz;
@@ -122,14 +122,14 @@ void Monkey_Init_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     if (func_80033A0C() != 0) {
         { u16 r = Monkey_Rand_80032E50();
         t = D_800B4DC8_curMonkey->nodeHistory[0];
-        k = r % D_800B4DC0[t].unkB; }
+        k = r % D_800B4DC0_monkeyNodes[t].unkB; }
         D_800B4DC8_curMonkey->nodeHistory[0] = Monkey_NodeLink_8003388C(t, k);
     }
     if (!((D_800B4DC8_curMonkey->flags.w >> 30) & 1) && arg1 == 4) {
         Monkey_CollisionOn_80033028();
     }
     D_800B4DC8_curMonkey->contact = 0;
-    D_800B4DC8_curMonkey->animData = D_800EC410.monkeyAnimA;
+    D_800B4DC8_curMonkey->animData = D_800EC410_game.monkeyAnimA;
     D_800B4DC8_curMonkey->catchFlash = 1;
     D_800B4DC8_curMonkey->dir.pad = 2;
     Monkey_RestartAnim_800331D0();
@@ -158,8 +158,8 @@ void Monkey_Init_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     D_800B4DC8_curMonkey->flags.w &= ~0x40000000;
     D_800B4DC8_curMonkey->flags.w &= ~0x80000000;
     D_800B4DC8_curMonkey->flags.w &= ~0x30000;
-    if (D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x400) {
-        if (D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unkB == 1) {
+    if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x400) {
+        if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].unkB == 1) {
             D_800B4DC8_curMonkey->nodeHistory[0] = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], 0);
             Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &vec);
         } else {
@@ -174,7 +174,7 @@ void Monkey_Init_8003A434(s16 arg0, u8 arg1, u8 arg2) {
         D_800B4DC8_curMonkey->dest = vec;
         D_800B4DC8_curMonkey->posX -= 2;
         D_800B4DC8_curMonkey->posZ -= 2;
-        if (D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) {
+        if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) {
             D_800B4DC8_curMonkey->dest.vx = D_800B4DC8_curMonkey->posX + 500;
             D_800B4DC8_curMonkey->dest.vy = D_800B4DC8_curMonkey->posY;
             D_800B4DC8_curMonkey->dest.vz = D_800B4DC8_curMonkey->posZ + 500;
@@ -187,13 +187,13 @@ void Monkey_Init_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     Monkey_EnterNode_80040DB0(D_800B4DC8_curMonkey->nodeHistory[1]);
     Monkey_SetEdge_8003B694(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]);
     Monkey_DecideCalm_80037928();
-    if (!(D_800B4DC8_curMonkey->edgeFlags & 2) && !(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x400)) {
+    if (!(D_800B4DC8_curMonkey->edgeFlags & 2) && !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x400)) {
         D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY - 0xC8, D_800B4DC8_curMonkey->posZ);
     }
     Monkey_FaceDest_80034854();
     D_800B4DC8_curMonkey->lod = 0xFF;
     Monkey_SelectLOD_8003A35C();
-    if (D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) {
+    if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) {
         Monkey_SetAction_80033240(0xB);
     }
     if (func_80033A0C() != 0) {

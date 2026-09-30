@@ -8,7 +8,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2D8;
 extern s32 D_80143168;
@@ -28,7 +28,7 @@ extern void ZakoAI_Type4E_CheckHit_8013E688(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type4E_EnterBlowState_8013E7EC(Zako *);
 
-// ZAKO type 0x4E (D_800AF430[0x4E]): large enemy woken by a monkey signal (unkCF == 1); it blows Spike back (unkA8) and attacks with its two type-0x50 parts, flinching when a part is hit.
+// ZAKO type 0x4E (D_800AF430_zakoHandlers[0x4E]): large enemy woken by a monkey signal (unkCF == 1); it blows Spike back (unkA8) and attacks with its two type-0x50 parts, flinching when a part is hit.
 void ZakoAI_Type4E_Update_8013E9D8(Zako *arg0) {
     s32 d;
 
@@ -42,7 +42,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *arg0) {
     }
     if (arg0->unkA8 != 0) {
         arg0->unkA8 -= 10;
-        if (D_800EC410.room == 9) {
+        if (D_800EC410_game.room == 9) {
             D_800EC2A0_player.moveX = -arg0->unkA8 / 2;
             D_800EC2A0_player.moveZ = -arg0->unkA8 / 2 - 10;
         } else {
@@ -108,7 +108,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *arg0) {
         ZakoAI_Type4E_CheckHit_8013E688(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->state = 7;
-            if (D_800EC410.frame & 1) {
+            if (D_800EC410_game.frame & 1) {
                 arg0->anim = 10;
                 arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
                 D_80143164 = 1;

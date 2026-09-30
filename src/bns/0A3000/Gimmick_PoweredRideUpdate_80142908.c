@@ -17,9 +17,9 @@ typedef struct Anim {
     s16 unk16;
 } Anim;
 
-extern Game D_800EC410;
-extern s16 D_800EC2F8;
-extern s16 D_800AFB04;
+extern Game D_800EC410_game;
+extern s16 D_800EC2F8_playerFloorObj;
+extern s16 D_800AFB04_poweredRideFlag;
 extern void EventCam_Start_8004D3BC(s32);
 extern void Gimmick_Trigger_8008FD10(s32, Anim *);
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
@@ -32,19 +32,19 @@ s32 Gimmick_PoweredRideUpdate_80142908(Anim *arg0) {
     SpawnEntry *sub;
     s32 v;
 
-    ent = &D_800EC410.roomObjs[arg0->unk4];
+    ent = &D_800EC410_game.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
-        sub = &D_800EC410.spawnEntries[arg0->unk8];
+        sub = &D_800EC410_game.spawnEntries[arg0->unk8];
         v = sub->state;
         if (v == 1) {
             arg0->unk2 = v;
             arg0->unk6 = 0;
-            D_800AFB04 = v;
+            D_800AFB04_poweredRideFlag = v;
             EventCam_Start_8004D3BC(0);
             Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
             arg0->unk16 = Sound_PlayLooped_800879B8(0, 0xC0);
-            D_800EC410.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = 7;
         }
         break;
     case 1:
@@ -56,13 +56,13 @@ s32 Gimmick_PoweredRideUpdate_80142908(Anim *arg0) {
         }
         break;
     case 3:
-        if (D_800EC2F8 == arg0->unk4) {
+        if (D_800EC2F8_playerFloorObj == arg0->unk4) {
             arg0->unk2 = 4;
             arg0->unk6 = 0;
             ent->flags = (ent->flags & 0xFFF0) | 2;
             Sound_PlaySE_800878D0(0x9C);
             Player_SetMode_8007B3D4(0xB);
-            D_800EC410.freezeFlags = 0;
+            D_800EC410_game.freezeFlags = 0;
         }
         break;
     case 2:

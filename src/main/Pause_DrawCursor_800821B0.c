@@ -13,11 +13,11 @@ typedef struct {
     u32 mode;
 } Mode;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width) {
-    u8 *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
+    u8 *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
 
     width >>= 1;
     ((Sprite *)p)->len = 3;
@@ -38,5 +38,5 @@ u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width) {
     ((Mode *)p)->mode = 0xE100021A;
     addPrim24(ot, p);
     p += 8;
-    return D_800EC410.prim = p;
+    return D_800EC410_game.prim = p;
 }

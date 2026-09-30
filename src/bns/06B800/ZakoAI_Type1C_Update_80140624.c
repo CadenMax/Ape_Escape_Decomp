@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern u8 D_800E7860[];
+extern u8 D_800E7860_zakoGen[];
 
 extern void ZakoAI_Type1C_Respawn_80140590(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -60,7 +60,7 @@ void ZakoAI_Type1C_Update_80140624(Zako *arg0) {
         ZakoAI_Type1C_CheckHit_8014045C(arg0);
         break;
     case 3:
-        D_800E7860[1]--;
+        D_800E7860_zakoGen[1]--;
         ZakoAI_Type1C_Shatter_801404FC(arg0);
         arg0->state = 4;
         Obj_Countdown_800558AC(arg0, 0xF0);

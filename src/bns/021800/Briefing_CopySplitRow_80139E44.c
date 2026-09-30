@@ -7,11 +7,11 @@ typedef struct {
     s16 x, y, w, h;
 } Rect;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void func_8002B3A0(void *, Rect *, s32, s32);
 void Briefing_CopySplitRow_80139E44(s32 arg0) {
     s32 y;
-    Game *g = &D_800EC410;
+    Game *g = &D_800EC410_game;
     u8 *p = g->prim;
     u32 *ot = g->ot;
     u32 *o;

@@ -3,7 +3,7 @@
 #include "camera.h"
 
 extern Player D_800EC2A0_player;
-extern u8 D_800AF211;
+extern u8 D_800AF211_scriptLookDown;
 
 extern void Camera_CallMotionHook_8004D8A0(CameraActor *, s32);
 extern void Camera_GetAimPoint_8004B914(CameraActor *, s32, SVECTOR *);
@@ -72,7 +72,7 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
         o->snap = 1;
         break;
     }
-    if (D_800AF211 != 0) {
+    if (D_800AF211_scriptLookDown != 0) {
         a.vy += 3;
         b.vy -= 6;
     }

@@ -24,7 +24,7 @@ typedef struct {
     u32 wh;
 } Packet;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Particle D_8013FD30[5];
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
@@ -32,8 +32,8 @@ extern void func_8002FB50(MATRIX *);
 
 void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
     SVECTOR *sp = (SVECTOR *)0x1F800000;
-    Packet *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
+    Packet *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
     s32 i;
 
     func_8002FB20(&D_800E7980_viewMatrix);
@@ -57,7 +57,7 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
             p->len = 5;
             p->mode = 0xE1000238;
             ((u8 *)&p->color)[3] = 0x65;
-            f = (D_800EC410.frame >> 2) & 0x1F;
+            f = (D_800EC410_game.frame >> 2) & 0x1F;
             if (f >= 7) {
                 f = 0;
             }
@@ -69,5 +69,5 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
             p++;
         }
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

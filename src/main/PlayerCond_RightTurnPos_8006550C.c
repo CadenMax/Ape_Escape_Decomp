@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "pad.h"
 
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 
 s32 PlayerCond_RightTurnPos_8006550C(void) {
     s32 i;
@@ -12,7 +12,7 @@ s32 PlayerCond_RightTurnPos_8006550C(void) {
     }
     for (i = 0; i < 10; i++) {
         j = i - 40;
-        if (D_800E53E0.rightGesture[(u32)(D_800E53E0.head - j) % 40] == 0x10) {
+        if (D_800E53E0_pad.rightGesture[(u32)(D_800E53E0_pad.head - j) % 40] == 0x10) {
             return 1;
         }
     }

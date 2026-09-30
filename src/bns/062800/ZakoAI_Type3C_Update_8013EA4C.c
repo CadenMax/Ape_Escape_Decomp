@@ -21,8 +21,8 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-extern Game D_800EC410;
-extern u16 D_800AE9D0;
+extern Game D_800EC410_game;
+extern u16 D_800AE9D0_rand1;
 
 extern void ZakoAI_Type3C_Init_8013E930(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -72,7 +72,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *arg0) {
     }
     switch (arg0->state) {
     case 1:
-        if (D_800EC410.room == 0x32 && D_800EC410.spawnEntries[6].unk14 != 0) {
+        if (D_800EC410_game.room == 0x32 && D_800EC410_game.spawnEntries[6].unk14 != 0) {
             Zako_Kill_80051EB8(arg0, 0);
         } else if (ZakoAI_Type3C_PlayerInArea_8013E888(arg0) != 0) {
             arg0->state = 2;
@@ -155,13 +155,13 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *arg0) {
         break;
     case 6:
         if (arg0->anim == 14) {
-            if (!(D_800EC410.frame & 1)) {
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.x = arg0->posX + ((D_800AE9D0 >> 8) - 0x80);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.y = arg0->posY - (D_800AE9D0 >> 8);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.z = arg0->posZ + ((D_800AE9D0 >> 8) - 0x80);
+            if (!(D_800EC410_game.frame & 1)) {
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.x = arg0->posX + ((D_800AE9D0_rand1 >> 8) - 0x80);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.y = arg0->posY - (D_800AE9D0_rand1 >> 8);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.z = arg0->posZ + ((D_800AE9D0_rand1 >> 8) - 0x80);
                 w.x = 0;
                 w.y = -0x46;
                 w.z = 0;

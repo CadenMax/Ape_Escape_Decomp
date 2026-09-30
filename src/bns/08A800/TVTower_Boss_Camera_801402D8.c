@@ -43,7 +43,7 @@ extern Player D_800EC2A0_player;
 extern Ent D_80143D70;
 extern Ent2 D_80144598;
 extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69D6;
+extern u8 D_800E69D6_camSlingshotAim;
 extern St D_80143EF8;
 
 extern void Camera_FollowStep_80049614(void *, s32);
@@ -121,7 +121,7 @@ void TVTower_Boss_Camera_801402D8(void *arg0) {
     if (e->ty > -0x1200) {
         e->ty = -0x1200;
     }
-    if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
+    if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
         func_8004AF98(arg0);
     }
     Camera_EaseAt_80047578(arg0, 0x20, 0x18, 0x20);

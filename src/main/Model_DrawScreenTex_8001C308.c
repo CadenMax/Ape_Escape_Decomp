@@ -54,8 +54,8 @@ typedef struct {
     u16 pad3;
 } PolyFT4;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 
 static inline void addp(u32 *ot, void *p) {
     u32 t = getaddr24(ot);
@@ -74,10 +74,10 @@ void Model_DrawScreenTex_8001C308(u32 *ot, Vert *v, Model *m) {
     s32 tp;
 
     s = (Scratch *)0x1F800000;
-    prim = D_800EC410.prim;
+    prim = D_800EC410_game.prim;
     tp = 0x101;
     p = m->prims;
-    if (D_800EC410.bufIdx != 0) {
+    if (D_800EC410_game.bufIdx != 0) {
         tp = 0x111;
     }
     for (;;) {
@@ -188,5 +188,5 @@ void Model_DrawScreenTex_8001C308(u32 *ot, Vert *v, Model *m) {
         }
     }
 done:
-    D_800EC414 = prim;
+    D_800EC414_gamePrim = prim;
 }

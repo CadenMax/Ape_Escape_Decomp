@@ -2,7 +2,7 @@
 #include "player.h"
 
 extern Player D_800EC2A0_player;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 // Ten effect 0x12 around Spike's body (random x/z within +-0x40, y - 0x80). Player_HandleContact, for the knockback in stateFlags class 0xC0 (state 0x4C).
@@ -14,11 +14,11 @@ void func_8006C264(void) {
     i = 0;
     p = &D_800EC2A0_player;
     do {
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        sp[0] = (p->posX + ((D_800AE9D0 >> 8) & 0x7F)) - 0x40;
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        sp[0] = (p->posX + ((D_800AE9D0_rand1 >> 8) & 0x7F)) - 0x40;
         sp[1] = p->posY - 0x80;
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        sp[2] = (p->posZ + ((D_800AE9D0 >> 8) & 0x7F)) - 0x40;
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        sp[2] = (p->posZ + ((D_800AE9D0_rand1 >> 8) & 0x7F)) - 0x40;
         Effect_Spawn_80069918(0x12, sp);
         i++;
     } while (i < 10);

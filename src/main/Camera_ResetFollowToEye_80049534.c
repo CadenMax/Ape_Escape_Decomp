@@ -17,10 +17,10 @@ typedef struct {
     s16 pad;
 } UnkVec4s;
 
-extern u8 D_800E69A8;
+extern u8 D_800E69A8_camFollowCam;
 extern CameraActor *D_800B4E00_cameras;
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s32 func_80030200(UnkVec4s *arg0, UnkVec4s *arg1);
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
@@ -29,10 +29,10 @@ void Camera_ResetFollowToEye_80049534(void) {
     UnkVec4s sp10;
     CameraActor *p;
 
-    p = &D_800B4E00_cameras[D_800E69A8];
+    p = &D_800B4E00_cameras[D_800E69A8_camFollowCam];
     p->snap = 1;
     p->recenterTimer = 0;
-    p->eye = D_800EC410.cameraEye;
+    p->eye = D_800EC410_game.cameraEye;
     p->stillFrames = 0;
     p->dist = 0x460;
     p->baseDist = 0x460;

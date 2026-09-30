@@ -2,7 +2,7 @@
 #include "player.h"
 #include "stageobj.h"
 
-extern StageObj *D_800B4E84;
+extern StageObj *D_800B4E84_stageObj;
 extern Player D_800EC2A0_player;
 
 void StageObj_UpdateRemount_8009B7A8(void) {
@@ -12,7 +12,7 @@ void StageObj_UpdateRemount_8009B7A8(void) {
     s32 pz;
     s32 oz;
 
-    p = D_800B4E84;
+    p = D_800B4E84_stageObj;
     if ((u32)((p->posY - D_800EC2A0_player.posY) + 0x200) >= 0x601U) {
         p->remountDelay = 0;
         return;

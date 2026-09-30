@@ -20,11 +20,11 @@ typedef struct {
     u32 code;
 } Mode;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 D_80136CF4;
 
 s32 Mod0D8000_DrawFade_80136B00(void) {
-    u8 *prim = D_800EC410.prim;
+    u8 *prim = D_800EC410_game.prim;
     s32 c = D_80136CF4 * 255 / 30;
 
     ((Tile *)prim)->len = 3;
@@ -35,7 +35,7 @@ s32 Mod0D8000_DrawFade_80136B00(void) {
     ((Tile *)prim)->h = 0x100;
     ((Tile *)prim)->r0 = ((Tile *)prim)->g0 = ((Tile *)prim)->b0 = c;
     {
-        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
@@ -44,12 +44,12 @@ s32 Mod0D8000_DrawFade_80136B00(void) {
     ((Mode *)prim)->len = 1;
     ((Mode *)prim)->code = 0xE1000240;
     {
-        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
     }
     prim += 8;
-    D_800EC410.prim = prim;
+    D_800EC410_game.prim = prim;
     return 0;
 }

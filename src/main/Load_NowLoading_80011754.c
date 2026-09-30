@@ -8,8 +8,8 @@ typedef struct {
     s16 h;
 } UnkRect;
 
-extern Game D_800EC410;
-extern s16 D_800A8608[];
+extern Game D_800EC410_game;
+extern s16 D_800A8608_nowLoadingTables[];
 extern s32 D_800A85EC;
 
 extern void func_80028870(UnkRect *, s32, s32, s32);
@@ -53,32 +53,32 @@ s32 Load_NowLoading_80011754(void) {
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
 
-    D_800EC410.db[1].draw.isbg = 1;
-    D_800EC410.db[0].draw.isbg = 1;
-    D_800EC410.bufIdx = 0;
+    D_800EC410_game.db[1].draw.isbg = 1;
+    D_800EC410_game.db[0].draw.isbg = 1;
+    D_800EC410_game.bufIdx = 0;
     i = 0;
-    Load_StartTable_80011104(0, D_800A8608[i]);
+    Load_StartTable_80011104(0, D_800A8608_nowLoadingTables[i]);
 
     while (1) {
         Gfx_SwapBuffers_8005DF78();
         if (Load_Poll_800116C0() < 0) {
             i++;
-            if (D_800A8608[i] < 0) {
+            if (D_800A8608_nowLoadingTables[i] < 0) {
                 return 0;
             }
-            Load_StartTable_80011104(0, D_800A8608[i]);
+            Load_StartTable_80011104(0, D_800A8608_nowLoadingTables[i]);
         }
-        if (D_800EC410.frame % 40 >= 0x15U) {
+        if (D_800EC410_game.frame % 40 >= 0x15U) {
             Text_SetPos_8008DE90(0x6E, 0xB4);
             Text_Print_8008DEA8(&D_800A85EC);
         }
         Cd_Manage_800125B8();
         func_800286EC(0);
         func_8002E540(0);
-        D_800EC410.frame++;
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-        entry = (OtBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        D_800EC410_game.frame++;
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        entry = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         func_80028CE0(&entry->ot[0xFFF]);
     }
 }

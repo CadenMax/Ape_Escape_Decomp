@@ -46,9 +46,9 @@ typedef struct {
     u32 xy3;
 } PolyG4T;
 
-extern Trail D_800B8B70;
-extern Game D_800EC410;
-extern PolyG4T *D_800EC414;
+extern Trail D_800B8B70_trail;
+extern Game D_800EC410_game;
+extern PolyG4T *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -68,18 +68,18 @@ void Trail_Draw_8001F974(void) {
     s32 h;
     s32 life;
 
-    h = D_800B8B70.head;
-    e = &D_800B8B70.pt[h];
+    h = D_800B8B70_trail.head;
+    e = &D_800B8B70_trail.pt[h];
     idx = h;
     if (e->life <= 0) {
         return;
     }
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    p = D_800EC410.prim;
-    ot = D_800EC410.ot;
+    p = D_800EC410_game.prim;
+    ot = D_800EC410_game.ot;
     while (e->life > 0) {
-        n = &D_800B8B70.pt[(idx + 11) % 12];
+        n = &D_800B8B70_trail.pt[(idx + 11) % 12];
         if (n->life <= 0) {
             if (e->life < 0x40) {
                 e->life = 0;
@@ -119,7 +119,7 @@ void Trail_Draw_8001F974(void) {
             e->life = 0;
         }
         idx = (idx + 11) % 12;
-        e = &D_800B8B70.pt[idx];
+        e = &D_800B8B70_trail.pt[idx];
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

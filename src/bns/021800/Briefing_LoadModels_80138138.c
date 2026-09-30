@@ -27,8 +27,8 @@ typedef struct Item {
     u8 pad78[0x88 - 0x78];
 } Item;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern Item D_8013B730[];
 
 extern void Ground_SetData_800433A0(s32);
@@ -43,19 +43,19 @@ s32 Briefing_LoadModels_80138138(s32 n) {
     RoomModel *nd;
     RoomModel *arr;
 
-    D_800EC410.modelTable = base + (u16)base[11];
-    D_800EC410.modelPlacements = base + (u16)base[12] + 1;
-    D_800EC410.modelCount = *(base + (u16)base[12]);
+    D_800EC410_game.modelTable = base + (u16)base[11];
+    D_800EC410_game.modelPlacements = base + (u16)base[12] + 1;
+    D_800EC410_game.modelCount = *(base + (u16)base[12]);
     Ground_SetData_800433A0(0);
-    D_800B4E24 = arr = Mem_Smalloc_8008C17C((D_800EC410.modelCount + 1) << 5);
-    for (i = 0; i < D_800EC410.modelCount; i++) {
-        D_800B4E24[i].posX = ((Rec *)D_800EC410.modelPlacements)[i].unk4;
-        D_800B4E24[i].posZ = ((Rec *)D_800EC410.modelPlacements)[i].unk8;
-        D_800B4E24[i].posY = ((Rec *)D_800EC410.modelPlacements)[i].unk6;
-        D_800B4E24[i].areaMask = 0;
-        RoomModel_Bind_80015C54(&D_800B4E24[i], (u32 *)D_800EC410.modelTable + (u16)((u32 *)D_800EC410.modelTable)[((Rec *)D_800EC410.modelPlacements)[i].unk0 + 1]);
-        nd = (RoomModel *)((i << 5) + (u32)D_800B4E24);
-        nd->mtx = ((Rec *)D_800EC410.modelPlacements)[i].unk2;
+    D_800B4E24_roomModels = arr = Mem_Smalloc_8008C17C((D_800EC410_game.modelCount + 1) << 5);
+    for (i = 0; i < D_800EC410_game.modelCount; i++) {
+        D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].unk4;
+        D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].unk8;
+        D_800B4E24_roomModels[i].posY = ((Rec *)D_800EC410_game.modelPlacements)[i].unk6;
+        D_800B4E24_roomModels[i].areaMask = 0;
+        RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u32 *)D_800EC410_game.modelTable + (u16)((u32 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].unk0 + 1]);
+        nd = (RoomModel *)((i << 5) + (u32)D_800B4E24_roomModels);
+        nd->mtx = ((Rec *)D_800EC410_game.modelPlacements)[i].unk2;
         *nd->model &= 0xFFFF1FFF;
         nd->areaMask = 0xFFFF;
     }

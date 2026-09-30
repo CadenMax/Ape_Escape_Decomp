@@ -1,12 +1,12 @@
 #include "ctx.h"
 #include "stageobj.h"
 
-extern StageObj *D_800B4E84;
+extern StageObj *D_800B4E84_stageObj;
 
 void SpecterFactory_TankReset_801407B4(void) {
     StageObj *p;
 
-    p = D_800B4E84;
+    p = D_800B4E84_stageObj;
     p->posX = p->roomObj->x = p->savedX;
     p->posY = p->roomObj->y = p->savedY;
     p->posZ = p->roomObj->z = p->savedZ;

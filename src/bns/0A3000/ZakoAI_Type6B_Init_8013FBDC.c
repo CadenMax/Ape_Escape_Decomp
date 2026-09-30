@@ -12,7 +12,7 @@ typedef struct Thing {
     SubThing unkC;
 } Thing;
 
-extern u8 D_800E7860[];
+extern u8 D_800E7860_zakoGen[];
 extern s32 D_80144650;
 extern Thing D_80144658[];
 
@@ -39,12 +39,12 @@ void ZakoAI_Type6B_Init_8013FBDC(Zako *a) {
     a->life = 0x14;
     a->flags.w |= 0x2000;
 
-    p = &D_80144658[D_800E7860[1]].unk0;
+    p = &D_80144658[D_800E7860_zakoGen[1]].unk0;
     a->attach0 = (s32)p;
     p->unk8 = 7;
     ((SubThing *)a->attach0)->unkA = 0x5D;
 
-    p = &D_80144658[D_800E7860[1]].unkC;
+    p = &D_80144658[D_800E7860_zakoGen[1]].unkC;
     a->attach1 = (s32)p;
     p->unk8 = 7;
     ((SubThing *)a->attach1)->unkA = 0x5E;
@@ -57,5 +57,5 @@ void ZakoAI_Type6B_Init_8013FBDC(Zako *a) {
     a->posY -= 0xBB8;
     Zako_DisableCollision_80051E54(a);
     D_80144650 = 0;
-    D_800E7860[1]++;
+    D_800E7860_zakoGen[1]++;
 }

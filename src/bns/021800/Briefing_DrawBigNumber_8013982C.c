@@ -11,7 +11,7 @@ typedef struct {
     s16 w, h;
 } TpSprt;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_8013B71C;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -26,8 +26,8 @@ void Briefing_DrawBigNumber_8013982C(s32 x, s32 y, s32 n) {
         n = D_8013B71C >> 1;
         D_8013B71C++;
     }
-    p = D_800EC410.prim;
-    ot = D_800EC410.ot;
+    p = D_800EC410_game.prim;
+    ot = D_800EC410_game.ot;
     p->len = 5;
     p->mode = 0xE100024B;
     p->code = 0x65;
@@ -57,5 +57,5 @@ void Briefing_DrawBigNumber_8013982C(s32 x, s32 y, s32 n) {
     p->v = (d / 3) * 32 + 0x40;
     addp(ot, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

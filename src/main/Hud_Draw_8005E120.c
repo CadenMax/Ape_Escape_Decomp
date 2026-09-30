@@ -23,10 +23,10 @@ typedef struct {
     s32 unk20;
 } Flags;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 D_800E798E;
-extern u8 D_800E69C8;
-extern Flags D_800F4E70;
+extern u8 D_800E69C8_camRadarView;
+extern Flags D_800F4E70_hudPanels;
 extern s32 Cutscene_IsActive_8009B880(void);
 extern s32 Stage_IsTimed_80097758(void);
 extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
@@ -52,15 +52,15 @@ void Hud_Draw_8005E120(void) {
     s32 b;
     s32 k;
 
-    k = D_800EC410.exitReason.b;
-    env = D_800EC410.levelHeader;
+    k = D_800EC410_game.exitReason.b;
+    env = D_800EC410_game.levelHeader;
     if (k == 0xB || k == 7 || k == 9) {
         return;
     }
     a = 0x80 - D_800E798E / 16;
     b = (a < 0) ? 0 : (a >= 0x100 ? 0xFF : a);
     a = b;
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     gte_ldirv(0x1000, 0, 0);
     gte_ldrgb(&env->c1C);
     p->x = 0;
@@ -71,7 +71,7 @@ void Hud_Draw_8005E120(void) {
     gte_strgb(&p->r);
     p->len = 3;
     p->code = 0x60;
-    addp(&D_800EC410.ot[0xFFF], p);
+    addp(&D_800EC410_game.ot[0xFFF], p);
     p++;
     gte_ldirv(0x1000, 0, 0);
     gte_ldrgb(&env->c18);
@@ -83,52 +83,52 @@ void Hud_Draw_8005E120(void) {
     gte_strgb(&p->r);
     p->len = 3;
     p->code = 0x60;
-    addp(&D_800EC410.ot[0xFFF], p);
+    addp(&D_800EC410_game.ot[0xFFF], p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
     if (Cutscene_IsActive_8009B880() != 0) {
         return;
     }
-    switch (D_800EC410.level) {
+    switch (D_800EC410_game.level) {
     case 0x1F:
     case 0x20:
         Hud_DrawGadgets_800816F8();
         break;
     default:
-        if (D_800E69C8 == 1) {
+        if (D_800E69C8_camRadarView == 1) {
             break;
         }
         if (Stage_IsTimed_80097758() != 0) {
-            Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410.stageClock);
-            Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.stageClock);
+            Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410_game.stageClock);
+            Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410_game.stageClock);
             r = StageClock_GetFreeze_8005DD64();
             if (r != 0) {
                 Hud_DrawFreezeGauge_8005FFF4(r);
             }
         }
-        if (D_800F4E70.unk20 & 0x10) {
+        if (D_800F4E70_hudPanels.unk20 & 0x10) {
             Hud_DrawCookies_8005E4D8();
         }
-        if (D_800F4E70.unk20 & 0x20) {
+        if (D_800F4E70_hudPanels.unk20 & 0x20) {
             Hud_DrawGadgets_800816F8();
         }
         break;
     }
-    if (D_800F4E70.unk20 & 8) {
+    if (D_800F4E70_hudPanels.unk20 & 8) {
         Hud_DrawLivesPanel_80095770();
     }
-    if ((D_800F4E70.unk20 & 2) && D_800E69C8 != 1) {
+    if ((D_800F4E70_hudPanels.unk20 & 2) && D_800E69C8_camRadarView != 1) {
         Hud_DrawButtonHints_80046BE4();
     }
-    if (D_800F4E70.unk20 & 4) {
+    if (D_800F4E70_hudPanels.unk20 & 4) {
         Hud_DrawMonkeyPanel_8009537C();
     }
-    if (D_800F4E70.unk20 & 1) {
+    if (D_800F4E70_hudPanels.unk20 & 1) {
         Hud_DrawItemCounter_80095A04();
     }
-    if (D_800EC410.level == 7) {
+    if (D_800EC410_game.level == 7) {
         func_8013D424(0);
-    } else if (D_800EC410.level == 0xE) {
+    } else if (D_800EC410_game.level == 0xE) {
         func_8013D424(1);
     }
     if (env->unk2A != 0) {

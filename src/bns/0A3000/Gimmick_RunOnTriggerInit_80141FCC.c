@@ -10,15 +10,15 @@ typedef struct Arg0 {
     s16 unk8;
 } Arg0;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_RunOnTriggerInit_80141FCC(Arg0 *arg0) {
     RoomObj *a;
     SpawnEntry *b;
     s32 temp;
 
-    a = D_800EC410.roomObjs + arg0->unk4;
-    b = D_800EC410.spawnEntries + arg0->unk8;
+    a = D_800EC410_game.roomObjs + arg0->unk4;
+    b = D_800EC410_game.spawnEntries + arg0->unk8;
     temp = b->state;
     if (temp == 1) {
         arg0->unk2 = temp;

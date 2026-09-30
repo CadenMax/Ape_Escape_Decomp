@@ -3,11 +3,11 @@
 
 #include "roomobj.h"
 
-// The stage object: one rideable object per stage, pointed to by D_800B4E84.
+// The stage object: one rideable object per stage, pointed to by D_800B4E84_stageObj.
 // StageObj_Init_8009B4AC allocates it with Mem_BumpAlloc_8008C298(0xAC), sets up its model and
-// installs the stage module's callbacks (D_800B4E80 / 88 / 8C / 90) for levels
+// installs the stage module's callbacks (D_800B4E80_boatRiddenCb / 88 / 8C / 90) for levels
 // 4, 12, 21, 22 and 33; StageObj_Place_8009B658 places it on a room object. `kind` 1 is
-// boarded as player mode 1 (D_800EC410.playerMode) and has hit points and two
+// boarded as player mode 1 (D_800EC410_game.playerMode) and has hit points and two
 // guns (bns 078000 / 082800, the tank); kind 2 is boarded as player mode 3
 // and is paddled with both sticks (bns 037800 / 050800, the boat).
 // The first 0x60 bytes are the object header shared with the player
@@ -17,7 +17,7 @@
 // Evidence: docs/stage-object.md.
 
 // One stick sample (PadSample, include/pad.h) as four bytes. The boat module
-// copies D_800E5480 into StageObj.oar.sticks as a byte-aligned struct (lwl/lwr).
+// copies D_800E5480_padStick into StageObj.oar.sticks as a byte-aligned struct (lwl/lwr).
 typedef struct PadSampleBytes {
     s8 rightX;              // 0x0
     s8 rightY;              // 0x1
@@ -28,7 +28,7 @@ typedef struct PadSampleBytes {
 // 0x90-0xAB: kind 1 keeps a second model there, kind 2 its paddling state.
 typedef struct StageObjOars {
     u8 pad00[0x10];
-    PadSampleBytes sticks;  // 0xA0 D_800E5480 each frame, then overwritten with the rowing sweep; poses the oars
+    PadSampleBytes sticks;  // 0xA0 D_800E5480_padStick each frame, then overwritten with the rowing sweep; poses the oars
     s16 rightHold;          // 0xA4 frames the right stick is held up (+) / down (-), clamped to +-0xF
     s16 leftHold;           // 0xA6 same for the left stick
     s16 rightAngle;         // 0xA8 right oar sweep angle, +-0x100 per frame while rightHold is saturated
@@ -36,7 +36,7 @@ typedef struct StageObjOars {
 } StageObjOars;
 
 typedef union StageObjExtra {
-    u8 subModel[0x1C];      // kind 1: second model, Model_BindRigid_80015D30 from the stage data's third block; drawn at (0, -0xC8, 0x20) off D_800E9D20
+    u8 subModel[0x1C];      // kind 1: second model, Model_BindRigid_80015D30 from the stage data's third block; drawn at (0, -0xC8, 0x20) off D_800E9D20_boneMats
     StageObjOars oar;       // kind 2
 } StageObjExtra;
 
@@ -44,7 +44,7 @@ typedef struct StageObj {
     s32 model;              // 0x00 model header (Model_Bind_80015AE0)
     u8 pad04[0xC];
     u8 *verts;              // 0x10 vertex array
-    s32 boneMats;           // 0x14 MATRIX * per bone (D_800E9D20; Matrix_FromDirXZ_80014824(dir, boneMats))
+    s32 boneMats;           // 0x14 MATRIX * per bone (D_800E9D20_boneMats; Matrix_FromDirXZ_80014824(dir, boneMats))
     s32 animData;           // 0x18 animation data; the boat swaps it into the player's to pose Spike
     s16 rootTrans[3];       // 0x1C root-bone translation (pos, y - 0x80)
     u16 pad22;
@@ -69,7 +69,7 @@ typedef struct StageObj {
     u16 pad5E;
     SVECTOR dir;            // 0x60 facing direction (sin, 0, cos of the spawn angle; Spike takes it when boarding)
     SVECTOR up;             // 0x68 up vector ((0, 0x1000, 0) at spawn; Matrix_FromDirUp_80014AA4(dir, up))
-    RoomObj *roomObj;       // 0x70 &D_800EC410.roomObjs[roomObjIdx]: its position follows the object, flags bit 15 while ridden
+    RoomObj *roomObj;       // 0x70 &D_800EC410_game.roomObjs[roomObjIdx]: its position follows the object, flags bit 15 while ridden
     s32 roomObjIdx;         // 0x74
     s16 savedX;             // 0x78 restore position: the spawn position; the boat updates it while in water
     s16 savedY;             // 0x7A   (area kind 1) and returns there when it grounds, the tank's reset

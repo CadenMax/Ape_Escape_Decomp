@@ -11,7 +11,7 @@ typedef struct UnkStruct8013E1A8 {
     s32 unk128;
 } UnkStruct8013E1A8;
 
-extern UnkStruct8013E1A8 *D_800E394C;
+extern UnkStruct8013E1A8 *D_800E394C_cardPocketImage;
 extern s16 D_8013F614;
 extern s16 D_8013F2B4;
 
@@ -26,8 +26,8 @@ s32 MemCard_PocketShowTransfer_8013E1A8(s32 arg0) {
     s32 i;
 
     if (arg0 != 0) {
-        p = &D_800E394C->unk120;
-        D_800E394C->unk128 = D_8013F614;
+        p = &D_800E394C_cardPocketImage->unk120;
+        D_800E394C_cardPocketImage->unk128 = D_8013F614;
         for (i = 4; i >= 0; i--) {
             *p-- = 0;
         }

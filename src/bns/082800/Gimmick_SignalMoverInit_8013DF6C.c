@@ -17,14 +17,14 @@ typedef struct Actor {
     s16 unk16;
 } Actor;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_SignalMoverInit_8013DF6C(Actor *arg0) {
     RoomObj *temp;
     SpawnEntry *temp2;
 
-    temp = &D_800EC410.roomObjs[arg0->unk04];
-    temp2 = &D_800EC410.spawnEntries[arg0->unk08];
+    temp = &D_800EC410_game.roomObjs[arg0->unk04];
+    temp2 = &D_800EC410_game.spawnEntries[arg0->unk08];
     if (temp2->state == 2) {
         arg0->unk02 = 1;
         temp->flags = (temp->flags & 0xFFF0) | 2;

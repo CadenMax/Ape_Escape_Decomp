@@ -10,7 +10,7 @@ typedef struct Arg {
     s16 unk8;
 } Arg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 Gimmick_CamOnTriggerUpdate_8013EF7C(Arg *arg0) {
@@ -18,13 +18,13 @@ s32 Gimmick_CamOnTriggerUpdate_8013EF7C(Arg *arg0) {
     SpawnEntry *e;
 
     if (arg0->unk2 == 0) {
-        e = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + arg0->unk8 * sizeof(SpawnEntry));
+        e = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + arg0->unk8 * sizeof(SpawnEntry));
         temp = e->state;
         if (temp == 1) {
             arg0->unk2 = temp;
             EventCam_Start_8004D3BC(3);
             arg0->unk6 = 0;
-            D_800EC410.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = 7;
         }
     }
     return 0;

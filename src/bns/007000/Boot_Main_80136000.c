@@ -10,10 +10,10 @@ typedef struct {
     u8 b1;
 } Pad;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern GRECT D_80136B40;
 extern u8 D_80136B50[];
-extern Pad D_800E5390;
+extern Pad D_800E5390_padBufs;
 
 extern s32 func_8002E540(s32);
 extern void Load_StartList_80011194(void *);
@@ -73,7 +73,7 @@ s32 Boot_Main_80136000(void) {
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
     func_8002E540(0);
-    D_800EC410.libCryptFailed = 0;
+    D_800EC410_game.libCryptFailed = 0;
     func_80136920();
     r.x = 0;
     r.y = 0;
@@ -87,7 +87,7 @@ s32 Boot_Main_80136000(void) {
     if (Boot_ShowScreen2_80136538() < 0) {
         return 0;
     }
-    if (D_800E5390.b0 != 0 || (D_800E5390.b1 >> 4) != 7) {
+    if (D_800E5390_padBufs.b0 != 0 || (D_800E5390_padBufs.b1 >> 4) != 7) {
         if (Boot_ShowPadNotice_801366FC() < 0) {
             return 0;
         }
@@ -96,15 +96,15 @@ s32 Boot_Main_80136000(void) {
     func_80028900(&r, 0, 0, 0);
     func_800286EC(0);
     Gfx_InitBuffers_8005D00C();
-    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     Load_StartTable_80011104(0, 0xC);
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
         func_8002E540(2);
     }
-    D_800EC410.gameMode = 0x1A;
-    D_800EC410.cutscene = 2;
-    D_800EC410.demoIdx = 4;
+    D_800EC410_game.gameMode = 0x1A;
+    D_800EC410_game.cutscene = 2;
+    D_800EC410_game.demoIdx = 4;
     return 0;
 }

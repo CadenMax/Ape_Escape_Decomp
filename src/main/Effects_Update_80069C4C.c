@@ -44,11 +44,11 @@ typedef struct {
     /* 0x34 */
 } Particle;
 
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 extern Player D_800EC2A0_player;
-extern SVECTOR D_800B4E40;
-extern SVECTOR D_800B4E48;
+extern SVECTOR D_800B4E40_playerFootPoint;
+extern SVECTOR D_800B4E48_playerBodyPoint;
 extern s16 D_800B4E50;
 extern Particle D_800B99C0_effects[100];
 extern char D_800A5CD0[];
@@ -68,7 +68,7 @@ extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
 #define RAND(n) ((u16)((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8))
 #define RANDS(n) ((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8)
 
-// Per-frame effects update (called by Game_InGame): anchors D_800B4E40 / D_800B4E48
+// Per-frame effects update (called by Game_InGame): anchors D_800B4E40_playerFootPoint / D_800B4E48_playerBodyPoint
 // at Spike's feet and 0x80 above, then steps each of the 100 particles in
 // D_800B99C0_effects through its bytecode (waits, random waits, loops, ...). A
 // bad opcode prints "Type[%d] Illegal command...", too-deep loops "*** type[%d]
@@ -94,13 +94,13 @@ void Effects_Update_80069C4C(void) {
     s32 a49;
     s32 t30;
 
-    seed = D_800AE9D0;
-    D_800B4E40.vx = D_800EC2A0_player.posX;
-    D_800B4E40.vy = D_800EC2A0_player.posY;
-    D_800B4E40.vz = D_800EC2A0_player.posZ;
-    D_800B4E48.vx = D_800EC2A0_player.posX;
-    D_800B4E48.vy = D_800EC2A0_player.posY - 0x80;
-    D_800B4E48.vz = D_800EC2A0_player.posZ;
+    seed = D_800AE9D0_rand1;
+    D_800B4E40_playerFootPoint.vx = D_800EC2A0_player.posX;
+    D_800B4E40_playerFootPoint.vy = D_800EC2A0_player.posY;
+    D_800B4E40_playerFootPoint.vz = D_800EC2A0_player.posZ;
+    D_800B4E48_playerBodyPoint.vx = D_800EC2A0_player.posX;
+    D_800B4E48_playerBodyPoint.vy = D_800EC2A0_player.posY - 0x80;
+    D_800B4E48_playerBodyPoint.vz = D_800EC2A0_player.posZ;
     Effects_Draw_80069980();
     p = D_800B99C0_effects;
     for (i = 99; i >= 0; i--, p++) {
@@ -357,7 +357,7 @@ void Effects_Update_80069C4C(void) {
                     run = 0;
                     p->active = 0;
                 } else if (D_800B4E50 < p->pos.vy) {
-                    D_800AE9D2 = D_800AE9D2 * 5 + 1;
+                    D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
                     func_800A3820(&s28, 0, 8);
                     run = 0;
                     s28.vx = p->pos.vx;
@@ -409,5 +409,5 @@ void Effects_Update_80069C4C(void) {
             p->color.b[2] = b;
         }
     }
-    D_800AE9D0 = seed;
+    D_800AE9D0_rand1 = seed;
 }

@@ -36,11 +36,11 @@ typedef struct Scratch {
 
 extern CameraCtl D_800E6990_cameraCtl;
 extern s32 D_800E7980_viewMatrix[];
-extern Game D_800EC410;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern Pad D_800E53E0_pad;
 extern Player D_800EC2A0_player;
 extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69D6;
+extern u8 D_800E69D6_camSlingshotAim;
 extern u16 D_800EC2FE_playerState;
 
 extern void func_8002FB20(s32 *);
@@ -117,7 +117,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             ofsB = -0xDC;
             dist = 0x26C;
         }
-        if (D_800EC410.playerMode == 10) {
+        if (D_800EC410_game.playerMode == 10) {
             dist = 0x2F8;
             ofsA = -0x32;
             ofsB = -0x64;
@@ -159,7 +159,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         } else {
             m = 1;
         }
-    } else if (cam->stillFrames >= 0x12 && sc->unk78 < 0xF3C && D_800EC410.playerMode != 10) {
+    } else if (cam->stillFrames >= 0x12 && sc->unk78 < 0xF3C && D_800EC410_game.playerMode != 10) {
         k = cam->stillFrames - 0x12;
         if (k > 0) {
             if (k < 0x31) {
@@ -186,7 +186,7 @@ skip:
     if (cam->recenterTimer != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x80) {
         cam->dist += dist - 0x80;
         cam->dist /= 2;
-    } else if (D_800EC410.playerMode == 10) {
+    } else if (D_800EC410_game.playerMode == 10) {
         cam->dist = (cam->dist * 7 + dist) / 8;
     } else {
         if (cam->dist > dist + 0x100) {
@@ -219,7 +219,7 @@ skip:
     }
     flg = 0;
     if (sc->unk78 < 0x3E8 && ABS(sc->unk2C - cam->eye.vy) < 0x800) {
-        pd = &D_800E53E0;
+        pd = &D_800E53E0_pad;
         if (abs(pd->stick.b[2]) >= 0x33) {
         n.vx = cam->eye.vx - sc->unk10;
         n.vy = 0;
@@ -315,13 +315,13 @@ skip:
             cam->dist = 0x200;
         }
     }
-    if ((s16)sc->unkA > 0 && D_800EC410.room != 7) {
+    if ((s16)sc->unkA > 0 && D_800EC410_game.room != 7) {
         sc->unkA = 0;
     }
     sc->unk0 = cam->at.vx + (func_8002FC40(cam->yaw) * cam->dist >> 12);
     sc->unk4 = cam->at.vz + (func_8002FB70(cam->yaw) * cam->dist >> 12);
     sc->unk2 = sc->unk1A + (ofsB - 0x80);
-    if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
+    if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
         func_8004AF98(cam);
     }
     if (cam->blockHold != 0) {
@@ -346,7 +346,7 @@ skip:
     if (cam->swingTimer == 0 && cam->baseDist < 0x460 && cam->clearFrames >= 0xD) {
         cam->baseDist = (cam->baseDist * 3 + 0x460) / 4;
     }
-    if (!(D_800EC410.freezeFlags & 1) && cam->swingTimer == 0) {
+    if (!(D_800EC410_game.freezeFlags & 1) && cam->swingTimer == 0) {
         sc->unk0 += sc->unk68 * 3 / 2;
         sc->unk4 += sc->unk70 * 3 / 2;
     }

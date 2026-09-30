@@ -13,15 +13,15 @@ typedef struct {
     s16 unkE;
 } Arg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_StepPathLiftInitReady_8013D8D8(Arg *arg0) {
     RoomObj *a;
     SpawnEntry *b;
 
-    a = &D_800EC410.roomObjs[arg0->unk4];
+    a = &D_800EC410_game.roomObjs[arg0->unk4];
     a->flags = (a->flags & 0xFFF0) | 1;
-    b = &D_800EC410.spawnEntries[arg0->unkE];
+    b = &D_800EC410_game.spawnEntries[arg0->unkE];
     b->state = 5;
     arg0->unk2 = 1;
     arg0->unk6 = 0;

@@ -33,8 +33,8 @@ typedef struct Item {
     s16 unk86;
 } Item;
 
-extern Game D_800EC410;
-extern s32 D_800E7DC0;
+extern Game D_800EC410_game;
+extern s32 D_800E7DC0_projVerts;
 
 extern void func_80030200(s16 *, void *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
@@ -81,6 +81,6 @@ void NewGadget_UpdateModels_80137DEC(Item *arr) {
         }
         Model_PoseBones_800157A0(p, 1);
         Model_ProjectVerts_80016A80(p);
-        Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
     }
 }

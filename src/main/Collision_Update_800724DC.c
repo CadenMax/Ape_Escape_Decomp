@@ -42,16 +42,16 @@ typedef struct {
 } Lim;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern Node *D_800B21B8;
+extern Game D_800EC410_game;
+extern Node *D_800B21B8_collisionHead;
 extern s16 D_800B21A4;
 extern s16 D_800B21A8;
 extern s16 D_800B21AA;
 extern s16 D_800B21AC;
 extern Body *D_800B2198;
-extern Unk800F4410 D_800F4410;
+extern Unk800F4410 D_800F4410_gameHi;
 extern Lim D_800EC060;
-extern s16 D_800EC388;
+extern s16 D_800EC388_playerCookies;
 extern s32 D_800B2210;
 
 extern void Collision_MemoClearSeen_800724B4(void);
@@ -87,9 +87,9 @@ s32 Collision_Update_800724DC(void) {
         D_800EC2A0_player.posZ += D_800EC2A0_player.moveZ;
         return 0;
     }
-    n = D_800B21B8;
+    n = D_800B21B8_collisionHead;
     D_800B21A4 = 0;
-    g = &D_800EC410;
+    g = &D_800EC410_game;
     g->floorIgnoreObj = -1;
     for (i = g->roomObjCount - 1; i >= 0; i--) {
         g->roomObjs[i].contact = -1;
@@ -117,7 +117,7 @@ s32 Collision_Update_800724DC(void) {
         }
         o->unk2C = 0;
     }
-    for (n = D_800B21B8; n != 0; n = next) {
+    for (n = D_800B21B8_collisionHead; n != 0; n = next) {
         D_800B21AC = n->unk0;
         o = n->unk4;
         next = n->unkC;
@@ -125,13 +125,13 @@ s32 Collision_Update_800724DC(void) {
         case 1:
             *D_800B2198 = *o;
             D_800B21A8 = D_800B21AA = -1;
-            if (D_800F4410.unk158 == 2) {
+            if (D_800F4410_gameHi.unk158 == 2) {
                 Collision_GatherNearby_800730AC(1, o);
                 break;
             }
-            if (D_800F4410.unk158 == 6) {
+            if (D_800F4410_gameHi.unk158 == 6) {
                 D_800B21A8 = o->unk34;
-            } else if (D_800F4410.unk158 == 5) {
+            } else if (D_800F4410_gameHi.unk158 == 5) {
                 D_800B21AA = o->unk34;
                 o->unk14 = 0;
                 o->unkC = 0;
@@ -172,7 +172,7 @@ s32 Collision_Update_800724DC(void) {
             o->unk2A--;
             break;
         case 9:
-            if (D_800F4410.unk100 == 0 && D_800EC388 > 0) {
+            if (D_800F4410_gameHi.unk100 == 0 && D_800EC388_playerCookies > 0) {
                 Item_CheckPickup_80078918(n->unk0, n);
             }
             break;

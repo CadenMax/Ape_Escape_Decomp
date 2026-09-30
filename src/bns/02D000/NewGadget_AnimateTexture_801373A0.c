@@ -16,8 +16,8 @@ typedef struct {
     s16 x, y, w, h;
 } Rect;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern s32 D_80138D3C;
 extern void func_8002B3A0(u8 *, Rect *, s32, s32);
 
@@ -40,11 +40,11 @@ void NewGadget_AnimateTexture_801373A0(void) {
         }
     }
     if (k != 0) {
-        prim = D_800EC410.prim;
+        prim = D_800EC410_game.prim;
         r.w = 0x10;
         r.h = 0x10;
         r.x = 0x230;
-        buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         ot = &buf->ot[0xFFF];
         switch (k) {
         case 1:
@@ -57,6 +57,6 @@ void NewGadget_AnimateTexture_801373A0(void) {
         func_8002B3A0(prim, &r, 0x230, 0x30);
         addPrim24(ot, prim);
         prim += 0x18;
-        D_800EC414 = prim;
+        D_800EC414_gamePrim = prim;
     }
 }

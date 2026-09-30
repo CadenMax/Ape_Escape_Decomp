@@ -8,7 +8,7 @@ typedef struct {
     s16 h;
 } Rect16;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void func_80028900(Rect16 *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -55,7 +55,7 @@ s32 Boot_ShowPadNotice_801366FC(void) {
     func_8002E540(2);
 
     i = 0;
-    ctx = &D_800EC410;
+    ctx = &D_800EC410_game;
     dispBase = (u32)&ctx->db[0].disp;
     drawBase = (u32)&ctx->db[0].draw;
     otBase = (u32)ctx->db[0].ot;

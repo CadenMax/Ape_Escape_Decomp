@@ -8,10 +8,10 @@ typedef struct Unk800F4410 {
     s16 unk15E;
 } Unk800F4410;
 
-extern Pad D_800E53E0;
-extern Unk800F4410 D_800F4410;
+extern Pad D_800E53E0_pad;
+extern Unk800F4410 D_800F4410_gameHi;
 extern Player D_800EC2A0_player;
-extern s32 D_800BF030;
+extern s32 D_800BF030_cheatHistory;
 extern s32 D_800B2300[];
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -21,7 +21,7 @@ void Pause_CheatInput_8007F46C(void) {
     s32 code;
     s32 i;
 
-    pressed = D_800E53E0.held & D_800E53E0.changed;
+    pressed = D_800E53E0_pad.held & D_800E53E0_pad.changed;
     code = 0;
     if (pressed & 0x1000) {
         code = 1;
@@ -51,28 +51,28 @@ void Pause_CheatInput_8007F46C(void) {
         return;
     }
 
-    D_800BF030 = (D_800BF030 << 4) | code;
+    D_800BF030_cheatHistory = (D_800BF030_cheatHistory << 4) | code;
     for (i = 0; i < 5; i++) {
-        if (D_800BF030 == D_800B2300[i]) {
+        if (D_800BF030_cheatHistory == D_800B2300[i]) {
             switch (i) {
             case 0:
-                D_800F4410.unk15C = 0x31;
+                D_800F4410_gameHi.unk15C = 0x31;
                 break;
             case 1:
-                D_800F4410.unk15E = 0x31;
+                D_800F4410_gameHi.unk15E = 0x31;
                 break;
             case 2:
-                D_800F4410.unk15C = 0x63;
+                D_800F4410_gameHi.unk15C = 0x63;
                 break;
             case 3:
-                D_800F4410.unk15E = 0x63;
+                D_800F4410_gameHi.unk15E = 0x63;
                 break;
             case 4:
                 D_800EC2A0_player.idleTimer = 0x37A;
                 break;
             }
             Sound_PlaySE_800878D0(0xD);
-            D_800BF030 = 0;
+            D_800BF030_cheatHistory = 0;
             return;
         }
     }

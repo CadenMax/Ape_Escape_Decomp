@@ -11,28 +11,28 @@ typedef struct {
     /* 0x7 */ u8 unk7;
 } Unk800E5390;
 
-extern Pad D_800E53E0;
-extern Unk800E5390 D_800E5390;
+extern Pad D_800E53E0_pad;
+extern Unk800E5390 D_800E5390_padBufs;
 extern s32 D_800A8B38_demoPlaying;
 
 void Pad_ReadSticks_8001300C(void) {
     u32 idx;
     u8 *p;
 
-    idx = (D_800E53E0.head + 1) % 40;
-    p = D_800E53E0.samples[idx].ub;
+    idx = (D_800E53E0_pad.head + 1) % 40;
+    p = D_800E53E0_pad.samples[idx].ub;
     if (D_800A8B38_demoPlaying == 0) {
-        if (D_800E5390.unk1 != 0x73) {
-            D_800E5390.unk4 = 0x80;
-            D_800E5390.unk5 = 0x80;
-            D_800E5390.unk6 = 0x80;
-            D_800E5390.unk7 = 0x80;
+        if (D_800E5390_padBufs.unk1 != 0x73) {
+            D_800E5390_padBufs.unk4 = 0x80;
+            D_800E5390_padBufs.unk5 = 0x80;
+            D_800E5390_padBufs.unk6 = 0x80;
+            D_800E5390_padBufs.unk7 = 0x80;
         }
-        p[0] = D_800E5390.unk4 + 0x80;
-        p[1] = 0x7F - D_800E5390.unk5;
-        p[2] = D_800E5390.unk6 + 0x80;
-        p[3] = 0x7F - D_800E5390.unk7;
-        D_800E53E0.rightGesture[idx] = 0;
-        D_800E53E0.head = idx;
+        p[0] = D_800E5390_padBufs.unk4 + 0x80;
+        p[1] = 0x7F - D_800E5390_padBufs.unk5;
+        p[2] = D_800E5390_padBufs.unk6 + 0x80;
+        p[3] = 0x7F - D_800E5390_padBufs.unk7;
+        D_800E53E0_pad.rightGesture[idx] = 0;
+        D_800E53E0_pad.head = idx;
     }
 }

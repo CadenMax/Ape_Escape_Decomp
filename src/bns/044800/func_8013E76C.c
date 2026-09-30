@@ -4,7 +4,7 @@
 #include "roomobj.h"
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Sound_PlaySEAt_80087AF8(s32 arg0, RoomObj *arg1);
 
@@ -19,7 +19,7 @@ s32 func_8013E76C(SpawnEntry *arg0) {
     if (D_800EC2A0_player.posZ < -0x7FF) {
         return 0;
     }
-    e = &D_800EC410.roomObjs[arg0->roomObj];
+    e = &D_800EC410_game.roomObjs[arg0->roomObj];
     v = e->unk32;
     if (v != 2 && v != 0x3C && v != 0x66 && v != 0xA0) {
         return 0;

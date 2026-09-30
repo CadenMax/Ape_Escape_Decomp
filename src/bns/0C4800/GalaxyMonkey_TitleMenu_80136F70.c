@@ -50,15 +50,15 @@ typedef struct {
 } State;
 
 extern Struct8013FC38 D_8013FC38;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern State D_8013F420;
 extern s32 D_8013F020;
-extern SVECTOR D_800F4BF0[];
+extern SVECTOR D_800F4BF0_boneAngles[];
 extern Obj D_8013FDB0[];
 extern Obj2 D_8013FE10[];
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
-extern s32 D_800E7DC0;
+extern s32 D_800E7DC0_projVerts;
 extern u8 D_8013EBA0[];
 extern u8 D_8013EBAC[];
 extern u8 D_8013EBC4[];
@@ -120,11 +120,11 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         } else {
             idle++;
         }
-        D_800EC410.frame++;
+        D_800EC410_game.frame++;
         DebugText_Reset_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
         func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
-        p = D_800EC410.prim;
+        p = D_800EC410_game.prim;
         p->len = 5;
         p->code = 0x65;
         p->x = 0x40;
@@ -134,32 +134,32 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         p->tpage = 0xE1000239;
         p->uv = 0;
         p->clut = 0x3A37;
-        addpm(D_800EC410.ot, p);
+        addpm(D_800EC410_game.ot, p);
         p++;
-        D_800EC410.prim = p;
+        D_800EC410_game.prim = p;
         D_8013F020 = 0;
         GalaxyMonkey_DrawBackground_80137974();
         for (i = 0; i < 1; i++) {
-            D_8013FDB0[i].unk24 = func_8002FB70(D_800EC410.frame * 13) >> 3;
-            t = func_8002FB70(D_800EC410.frame * 12);
-            D_8013FDB0[i].unk28 = t * func_8002FB70(D_800EC410.frame << 5) >> 15;
-            D_8013FDB0[i].unk2C = (func_8002FB70(D_800EC410.frame * 11) >> 4) + 0x3D8;
+            D_8013FDB0[i].unk24 = func_8002FB70(D_800EC410_game.frame * 13) >> 3;
+            t = func_8002FB70(D_800EC410_game.frame * 12);
+            D_8013FDB0[i].unk28 = t * func_8002FB70(D_800EC410_game.frame << 5) >> 15;
+            D_8013FDB0[i].unk2C = (func_8002FB70(D_800EC410_game.frame * 11) >> 4) + 0x3D8;
             D_8013FDB0[i].unk60 = 0;
             D_8013FDB0[i].unk62 = 0;
             D_8013FDB0[i].unk64 = -0x1000;
             Matrix_FromDirXZ_80014824(&D_8013FE10[i], D_8013FDB0[i].unk14);
-            D_800F4BF0[0].vx = 0;
-            D_800F4BF0[0].vy = D_800EC410.frame * 8;
-            D_800F4BF0[0].vz = 0;
-            D_800F4BF0[1].vx = 0;
-            D_800F4BF0[1].vy = D_800EC410.frame * 32;
-            D_800F4BF0[1].vz = 0;
-            D_800F4BF0[2].vx = 0;
-            D_800F4BF0[2].vy = -D_800EC410.frame * 64;
-            D_800F4BF0[2].vz = 0;
+            D_800F4BF0_boneAngles[0].vx = 0;
+            D_800F4BF0_boneAngles[0].vy = D_800EC410_game.frame * 8;
+            D_800F4BF0_boneAngles[0].vz = 0;
+            D_800F4BF0_boneAngles[1].vx = 0;
+            D_800F4BF0_boneAngles[1].vy = D_800EC410_game.frame * 32;
+            D_800F4BF0_boneAngles[1].vz = 0;
+            D_800F4BF0_boneAngles[2].vx = 0;
+            D_800F4BF0_boneAngles[2].vy = -D_800EC410_game.frame * 64;
+            D_800F4BF0_boneAngles[2].vz = 0;
             Model_BuildBoneMats_80015524(&D_8013FDB0[i], 1);
             Model_ProjectVerts_80016A80(&D_8013FDB0[i]);
-            Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_8013FDB0[i]);
+            Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_8013FDB0[i]);
         }
         if (pad & 0x4000) {
             sel++;
@@ -187,9 +187,9 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         }
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
         switch (sel) {
         case 0:

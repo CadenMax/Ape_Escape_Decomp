@@ -31,7 +31,7 @@ typedef struct Arg80078918 {
     Obj80078918 *unk4;
 } Arg80078918;
 
-extern Node80078918 *D_800B21B8;
+extern Node80078918 *D_800B21B8_collisionHead;
 
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern s32 Collision_GetCenter_80077C88(s16 type, Obj80078918 *src, s16 *dst);
@@ -47,7 +47,7 @@ s32 Collision_SphereVsBodies_80077F48(s32 arg0, Arg80078918 *arg1) {
     s32 r;
 
     pos = (s16 *)0x1F8000F0;
-    node = D_800B21B8;
+    node = D_800B21B8_collisionHead;
     if (node != 0) do {
         if ((u16)(node->unk0 - 3) >= 3) {
             node = node->unkC;

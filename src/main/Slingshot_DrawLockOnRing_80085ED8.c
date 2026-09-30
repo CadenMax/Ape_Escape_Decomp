@@ -27,11 +27,11 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
-// // Draws a lock-on ring of rotated textured quads centred at screen (x, y), shrinking with n; Slingshot_UpdateLockOn_8007A38C calls it for each D_800F5150 entry (the targets PlayerShot_Fire mode 3 aims at).
+// // Draws a lock-on ring of rotated textured quads centred at screen (x, y), shrinking with n; Slingshot_UpdateLockOn_8007A38C calls it for each D_800F5150_slingLockOns entry (the targets PlayerShot_Fire mode 3 aims at).
 void Slingshot_DrawLockOnRing_80085ED8(s16 x, s16 y, s32 n) {
     Poly *p;
     DrawBuf *b;
@@ -40,8 +40,8 @@ void Slingshot_DrawLockOnRing_80085ED8(s16 x, s16 y, s32 n) {
     s32 c;
     s32 s;
 
-    p = D_800EC410.prim;
-    b = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = D_800EC410_game.prim;
+    b = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     i = n;
     if (n > 0) {
         i = n + 4;
@@ -72,5 +72,5 @@ void Slingshot_DrawLockOnRing_80085ED8(s16 x, s16 y, s32 n) {
         b->ot[1].addr = (u32)p;
         p++;
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

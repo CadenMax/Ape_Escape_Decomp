@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 D_800EC2C8;
-extern u16 D_800AE9D2;
+extern s32 D_800EC2C8_playerPosY;
+extern u16 D_800AE9D2_rand2;
 
 extern void ZakoAI_Type3E_Init_8013D9C4(void);
 extern void Zako_OrbitHome_80055E8C(Zako *, s32);
@@ -31,12 +31,12 @@ void ZakoAI_Type3E_Update_8013DA5C(Zako *arg0) {
         Zako_OrbitHome_80055E8C(arg0, 0x32);
         arg0->velY = 0;
         Obj_ApplyVelocity_80055510(arg0);
-        if ((arg0->homeY < D_800EC2C8) && ((D_800EC2C8 - arg0->homeY) < 0x800) &&
+        if ((arg0->homeY < D_800EC2C8_playerPosY) && ((D_800EC2C8_playerPosY - arg0->homeY) < 0x800) &&
             (Zako_SeesPlayer_800567D8(arg0, 0x168, -0x1000, 0x400) != 0)) {
             arg0->state = 2;
             arg0->turnSpeed = 0x71;
-            temp = (D_800AE9D2 * 5) + 1;
-            D_800AE9D2 = temp;
+            temp = (D_800AE9D2_rand2 * 5) + 1;
+            D_800AE9D2_rand2 = temp;
             Obj_Countdown_800558AC(arg0, ((((u32) temp >> 8) * 5) >> 6) + 0x28);
         }
         break;

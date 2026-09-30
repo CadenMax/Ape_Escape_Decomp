@@ -14,7 +14,7 @@ typedef struct {
     Rect frame;
 } Arg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_8013C5A0;
 extern u8 *D_8013C5B0;
 extern void func_8002B3A0(u8 *, Rect *, s32, s32);
@@ -22,17 +22,17 @@ extern void func_8002B3A0(u8 *, Rect *, s32, s32);
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void Cutscene_CmdCopyVramRects_801387B0(s32 arg0, Arg *arg1) {
-    u8 *prim = D_800EC410.prim;
+    u8 *prim = D_800EC410_game.prim;
     Rect r;
     u8 *ot;
     s16 t;
     s32 f;
 
 
-    if (D_8013C5A0 != D_800EC410.frame) {
-        D_8013C5A0 = D_800EC410.frame;
-        f = D_800EC410.bufIdx;
-        D_8013C5B0 = (u8 *)&D_800EC410.db[f].ot[0xFFF];
+    if (D_8013C5A0 != D_800EC410_game.frame) {
+        D_8013C5A0 = D_800EC410_game.frame;
+        f = D_800EC410_game.bufIdx;
+        D_8013C5B0 = (u8 *)&D_800EC410_game.db[f].ot[0xFFF];
     }
     if (arg1->frame.w != 0) {
         func_8002B3A0(prim, &arg1->frame, 0x370, 0x40);
@@ -60,5 +60,5 @@ void Cutscene_CmdCopyVramRects_801387B0(s32 arg0, Arg *arg1) {
     addp(D_8013C5B0, prim);
     D_8013C5B0 = prim;
     prim += 0x18;
-    D_800EC410.prim = prim;
+    D_800EC410_game.prim = prim;
 }

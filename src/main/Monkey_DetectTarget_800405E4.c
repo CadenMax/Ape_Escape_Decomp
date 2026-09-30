@@ -14,8 +14,8 @@ typedef struct {
 } Struct4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Struct4DB0 *D_800B4DB0;
-extern Struct4DB8 *D_800B4DB8;
+extern Struct4DB0 *D_800B4DB0_monParams;
+extern Struct4DB8 *D_800B4DB8_monkeyTarget;
 extern u8 D_800B4DC4;
 
 extern s32 func_80033A0C(void);
@@ -34,9 +34,9 @@ s32 Monkey_DetectTarget_800405E4(u32 arg0) {
     }
     k = 1;
     if (D_800B4DC4 == 0) {
-        k = D_800B4DB8->unk70 & 0xF;
+        k = D_800B4DB8_monkeyTarget->unk70 & 0xF;
     }
-    if (D_800B4DB0[D_800B4DC8_curMonkey->id].unkC[k] > D_800B4DC8_curMonkey->targetDist || D_800B4DB0[D_800B4DC8_curMonkey->id].unk1A > D_800B4DC8_curMonkey->targetDist) {
+    if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unkC[k] > D_800B4DC8_curMonkey->targetDist || D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk1A > D_800B4DC8_curMonkey->targetDist) {
         if (D_800B4DC8_curMonkey->action == 3 || D_800B4DC8_curMonkey->action == 8) {
             D_800B4DC8_curMonkey->flags.w |= 0x20000000;
             D_800B4DC8_curMonkey->flags.w |= 0x10000000;

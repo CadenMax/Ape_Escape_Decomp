@@ -12,7 +12,7 @@ typedef struct {
 } Spout;
 
 extern Spout D_80145430[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void Gimmick_Signal_8005B8A0(s32, s32, s32);
 extern void SpecterLand_Boss2_DropFloorPiece_80142924(s32);
@@ -61,11 +61,11 @@ void SpecterLand_Boss2_UpdateFloorSections_801425EC(void) {
             } else {
                 Gimmick_Signal_8005B8A0(9, i + 1, e->t1 & 1);
                 for (k = 0; k < 4; k++) {
-                    D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                    v.vx = e->x + ((D_800AE9D0 >> 8) - 0x80) * 12;
+                    D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                    v.vx = e->x + ((D_800AE9D0_rand1 >> 8) - 0x80) * 12;
                     v.vy = e->y;
-                    D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                    v.vz = e->z + ((D_800AE9D0 >> 8) - 0x80) * 12;
+                    D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                    v.vz = e->z + ((D_800AE9D0_rand1 >> 8) - 0x80) * 12;
                     Effect_Spawn_80069918(6, &v);
                 }
             }

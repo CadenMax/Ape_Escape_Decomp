@@ -28,10 +28,10 @@ typedef struct Thing {
     s16 unk36;
 } Thing;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 typedef struct { u8 pad[0x214]; Thing *unk8214; u8 pad8218[0x28C - 0x218]; s16 unk828C; } Hi;
-extern RoomModel *D_800B4E24;
-extern s32 D_800B3444;
+extern RoomModel *D_800B4E24_roomModels;
+extern s32 D_800B3444_kind13Obj;
 extern s32 D_800B3448;
 
 extern s16 RoomObj_AreaMask_80088ACC(Thing *);
@@ -51,9 +51,9 @@ s32 RoomObjs_Init_80088750(void) {
     s32 o8;
 
     D_800B3448 = 0;
-    b = (u8 *)&D_800EC410;
+    b = (u8 *)&D_800EC410_game;
     o8 = 0x8000;
-    for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
+    for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
         Hi *g = (Hi *)(b + o8);
         if (g->unk8214[i].unk18 & 0x8000) {
             res = 0;
@@ -65,7 +65,7 @@ s32 RoomObjs_Init_80088750(void) {
         g->unk8214[i].unk20 = res;
         do { if ((g->unk8214[i].unk18 & 0xF) == 3) goto next; } while (0);
         if (g->unk8214[i].unkE >= 0) {
-            { s32 b = (s32)D_800B4E24; n = (RoomModel *)(g->unk8214[i].unkE * 32 + b); }
+            { s32 b = (s32)D_800B4E24_roomModels; n = (RoomModel *)(g->unk8214[i].unkE * 32 + b); }
             n->posX = g->unk8214[i].unk0;
             n->posY = g->unk8214[i].unk2;
             n->posZ = g->unk8214[i].unk4;
@@ -93,11 +93,11 @@ s32 RoomObjs_Init_80088750(void) {
                 v.vx = 0;
                 v.vy = 0;
                 v.vz = 0;
-                Matrix_FromScale_800147F0(&v, D_800B4E24[t[i].unkE].mtx); }
+                Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[t[i].unkE].mtx); }
             }
         } else if (k == 13) {
             func_8013FC00(i);
-            D_800B3444 = i;
+            D_800B3444_kind13Obj = i;
         } else if (k == 2) {
             g->unk8214[i].unk2A *= 2;
             g->unk8214[i].unk2C *= 2;

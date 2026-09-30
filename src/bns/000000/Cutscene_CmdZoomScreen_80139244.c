@@ -38,7 +38,7 @@ typedef struct {
     SVECTOR b[4];
 } Quad8;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Quad8 D_8013C560;
 extern MATRIX D_800AF180;
 extern s32 D_8013C5A4;
@@ -69,7 +69,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 arg0, s32 *arg1) {
         s = *arg1;
     }
     r.x = 0;
-    r.y = D_800EC410.db[D_800EC410.bufIdx].disp.disp.y;
+    r.y = D_800EC410_game.db[D_800EC410_game.bufIdx].disp.disp.y;
     r.w = 0x180;
     r.h = 0x100;
     r2 = r;
@@ -90,7 +90,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 arg0, s32 *arg1) {
         q.a[i].vx += 0xC0;
         q.a[i].vy += 0x80;
     }
-    g = &D_800EC410;
+    g = &D_800EC410_game;
     p = (PolyFT4 *)g->prim;
     p->len = 9;
     p->code = 0x2D;
@@ -138,7 +138,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 arg0, s32 *arg1) {
     p->u3 = 0xBF;
     p->v3 = 0xE1;
     p->tpage = 0x10D;
-    addb((OtBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, p);
+    addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
     p++;
     ((PolyF4 *)p)->len = 5;
     ((PolyF4 *)p)->code = 0x28;
@@ -153,11 +153,11 @@ void Cutscene_CmdZoomScreen_80139244(s32 arg0, s32 *arg1) {
     ((PolyF4 *)p)->y2 = 0x100;
     ((PolyF4 *)p)->x3 = 0x180;
     ((PolyF4 *)p)->y3 = 0x100;
-    addb((OtBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, p);
-    D_800EC410.prim = (u8 *)p + sizeof(PolyF4);
+    addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
+    D_800EC410_game.prim = (u8 *)p + sizeof(PolyF4);
     if (D_8013C5A4 != 0) {
         D_8013C5A4 = 0;
         func_8002B3A0((u8 *)p + sizeof(PolyF4), &r2, 0x280, 0);
-        addb((OtBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, (u8 *)p + sizeof(PolyF4));
+        addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (u8 *)p + sizeof(PolyF4));
     }
 }

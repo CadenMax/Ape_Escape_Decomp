@@ -18,10 +18,10 @@ typedef struct Src {
     s32 z;
 } Src;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Drop D_801427C0[];
 
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 void FinalGet_ChargeLinesSpawn_8013EEC0(Src *arg0, s32 arg1) {
     s32 i;

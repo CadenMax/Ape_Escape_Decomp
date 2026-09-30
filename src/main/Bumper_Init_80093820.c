@@ -38,7 +38,7 @@ typedef struct Obj {
 } Obj;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
@@ -52,7 +52,7 @@ extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 s32 Bumper_Init_80093820(Obj *o) {
     RoomObj *e;
 
-    e = &D_800EC410.roomObjs[o->unk4];
+    e = &D_800EC410_game.roomObjs[o->unk4];
     e->flags |= 0x8000;
     o->unk2 = 0;
     o->unk6 = 0;
@@ -63,7 +63,7 @@ s32 func_80093868(Obj *o) {
     RoomObj *e;
     SVECTOR v;
 
-    e = &D_800EC410.roomObjs[o->unk4];
+    e = &D_800EC410_game.roomObjs[o->unk4];
     switch (o->unk2) {
     case 0:
         if (Gimmick_PushDirInBox_80093928(o->unk8, e, &v) != 0) {

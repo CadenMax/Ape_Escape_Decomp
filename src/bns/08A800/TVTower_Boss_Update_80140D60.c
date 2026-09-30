@@ -69,8 +69,8 @@ extern Obj D_80143D70;
 extern Ctl D_80143EF8;
 extern u8 D_80143F04;
 extern Player D_800EC2A0_player;
-extern u16 D_800AE9D0;
-extern s16 D_800E6A7E;
+extern u16 D_800AE9D0_rand1;
+extern s16 D_800E6A7E_zako0Status;
 extern SVECTOR D_80143AC4[];
 extern u8 D_80143850[];
 extern u8 D_80143754[];
@@ -129,9 +129,9 @@ extern void TVTower_Boss_UpdateDrones_8013F8B8(void);
 extern void TVTower_Boss_UpdateBomb_8013F240(void);
 extern void TVTower_Boss_UpdateGroundWaves_8013EE1C(Obj *);
 
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// Room 0x44 stage actor: a flying boss with 6 hp. It takes off, orbits, launches missiles, drones or ground waves, dives at Spike, slams and drops a bomb, then retreats and lands. Its death sets D_800E6A7E = 1, which the room gimmick turns into the ending cutscene and a stage clear.
+// Room 0x44 stage actor: a flying boss with 6 hp. It takes off, orbits, launches missiles, drones or ground waves, dives at Spike, slams and drops a bomb, then retreats and lands. Its death sets D_800E6A7E_zako0Status = 1, which the room gimmick turns into the ending cutscene and a stage clear.
 void TVTower_Boss_Update_80140D60(void) {
     SVECTOR v18;
     SVECTOR v20;
@@ -400,7 +400,7 @@ void TVTower_Boss_Update_80140D60(void) {
             } }
         }
         if (o->unkB2 == 0x1E) {
-            D_800E6A7E = 1;
+            D_800E6A7E_zako0Status = 1;
         }
         break;
     case 0:
@@ -451,7 +451,7 @@ void TVTower_Boss_Update_80140D60(void) {
                 e2->unkA = 0x1E;
                 v48.vx = o->x + o->unk60.vx / 3;
                 v48.vy = o->y - 0x380;
-                { u16 r = D_800AE9D0 * 5 + 1; e2->unk6 = (r >> 8) & 1; D_800AE9D0 = r; }
+                { u16 r = D_800AE9D0_rand1 * 5 + 1; e2->unk6 = (r >> 8) & 1; D_800AE9D0_rand1 = r; }
                 e2->unk8 = 0x12C;
                 e2->unkD = 0;
                 v48.vz = o->z + o->unk60.vz / 3;

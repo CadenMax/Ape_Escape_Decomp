@@ -39,8 +39,8 @@ typedef struct {
     u8 pad15;
 } Ent;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern s32 D_8013F2B8;
 extern s16 D_8013AF7E;
 extern Ent D_8013F2CC[];
@@ -54,7 +54,7 @@ s32 MemCard_PocketDrawIcons_8013E458(void) {
     s32 i;
     s32 t;
 
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     for (i = 0; i < 20; i++) {
         if (D_8013F2CC[i].unk0 == D_8013F2B8 && D_8013AF7E == 0x1D) {
             ((Sprt *)p)->len = 4;
@@ -75,7 +75,7 @@ s32 MemCard_PocketDrawIcons_8013E458(void) {
         ((Sprt *)p)->u = D_8013F2CC[i].unk12;
         ((Sprt *)p)->v = D_8013F2CC[i].unk14;
         {
-            Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+            Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
             setaddr24(ot, (u32)p << 8);
             setaddr24(p, t);
@@ -85,14 +85,14 @@ s32 MemCard_PocketDrawIcons_8013E458(void) {
         t = D_8013F2CC[i].unk4 & 0x100;
         ((Tpage *)p)->code = (t >> 4) | ((D_8013F2CC[i].unk2 & 0x3FF) >> 6) | ((D_8013F2CC[i].unk4 & 0x200) << 2) | 0xE1000200;
         {
-            Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+            Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
             setaddr24(ot, (u32)p << 8);
             setaddr24(p, t);
         }
         p += sizeof(Tpage);
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
     MemCard_PocketAnimateIcons_8013EB4C(1);
     return 0;
 }

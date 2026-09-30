@@ -15,8 +15,8 @@ typedef struct UnkB4DB0 {
 } UnkB4DB0;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern UnkB4DB0 *D_800B4DB0;
-extern u32 D_800AEC40;
+extern UnkB4DB0 *D_800B4DB0_monParams;
+extern u32 D_800AEC40_monkeyClock;
 
 extern s32 Monkey_AnimId_80032EA4(void);
 extern void Monkey_SpawnFootEffect_80038F20(void);
@@ -53,7 +53,7 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
     if (((c == 0x24 || c == 8) &&
          ((Unk16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0 == D_800B4DC8_curMonkey->animFrame - 10) ||
         ((c = D_800B4DC8_curMonkey->action, c == 0x1A || c == 0x35) &&
-         D_800AEC40 % 300 != 0)) {
+         D_800AEC40_monkeyClock % 300 != 0)) {
         if ((s16)Monkey_DetectTarget_800405E4(0) != 0) {
             D_800B4DC8_curMonkey->flags.b[1] = 0;
         } else {
@@ -88,7 +88,7 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
         }
     }
     if (Monkey_ActionRunning_80033A5C() != 0) {
-        if (D_800AEC40 % 5 == 0 && Monkey_DetectTarget_800405E4(1) != 0) {
+        if (D_800AEC40_monkeyClock % 5 == 0 && Monkey_DetectTarget_800405E4(1) != 0) {
             Monkey_SelectNode_8003B094(0, 0);
             goto check;
         }
@@ -105,7 +105,7 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
             }
         } else {
             p = D_800B4DC8_curMonkey;
-            if (p->turnSteps > 0 && D_800B4DB0[p->id].unk4 != 0) {
+            if (p->turnSteps > 0 && D_800B4DB0_monParams[p->id].unk4 != 0) {
                 func_800300D0((s16 *)&p->mat, (s16 *)&p->dir, (s16 *)&p->dir);
                 D_800B4DC8_curMonkey->turnSteps--;
             }

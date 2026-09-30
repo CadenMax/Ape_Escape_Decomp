@@ -31,7 +31,7 @@ extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-// Camera motion hook (D_800AF220 entries 1/4/5/6/10/12): near the zone point it forces the follow camera with eye y -0xD2 and distance 0x5E0, otherwise it frames the point from 0x12E0 away.
+// Camera motion hook (D_800AF220_camMotionHooks entries 1/4/5/6/10/12): near the zone point it forces the follow camera with eye y -0xD2 and distance 0x5E0, otherwise it frames the point from 0x12E0 away.
 void SpecterLand_CameraHook_8013D000(Actor *actor) {
     Scratch *sc = (Scratch *)0x1F800000;
     SVECTOR pos;

@@ -43,7 +43,7 @@ typedef struct {
     u8 flags;
 } Scratch;
 
-extern u8 *D_800EC414;
+extern u8 *D_800EC414_gamePrim;
 
 typedef union { Scratch *p; u32 i; } SP;
 
@@ -59,7 +59,7 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, Vert *v) {
     s32 i0, i1, i2;
     s32 my; s16 y2;
 
-    prim = D_800EC414;
+    prim = D_800EC414_gamePrim;
     do {
         w0 = *(u32 *)(p + 4);
         w1 = *(u32 *)(p + 8);
@@ -165,6 +165,6 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, Vert *v) {
         prim += 0x14;
         p += 0x10;
     } while ((p[3] & 0xFC) == 0x20);
-    D_800EC414 = prim;
+    D_800EC414_gamePrim = prim;
     return p;
 }

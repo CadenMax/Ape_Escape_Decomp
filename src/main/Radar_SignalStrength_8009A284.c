@@ -26,7 +26,7 @@ typedef struct Obj {
 extern Monkey D_800E55C0_monkeys[];
 extern Player D_800EC2A0_player;
 extern Info D_800F51E0_gadgets;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern s32 Math_Sqrt_800465A4(s32);
 extern u8 *Room_MonkeyStates_80097F68(s32, s32 *);
@@ -79,8 +79,8 @@ s32 Radar_SignalStrength_8009A284(void) {
         }
     }
     if (cnt == 0) {
-        list = D_800EC410.triggerZones;
-        for (i = 0; i < D_800EC410.triggerZoneCount; i++) {
+        list = D_800EC410_game.triggerZones;
+        for (i = 0; i < D_800EC410_game.triggerZoneCount; i++) {
             o = &list[i];
             p = Room_MonkeyStates_80097F68(o->unk20, &n);
             if (p == 0) {

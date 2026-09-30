@@ -21,9 +21,9 @@ typedef struct Unk800A5AF0 {
     s32 unkC;
 } Unk800A5AF0;
 
-extern Unk800F4E70 D_800F4E70;
+extern Unk800F4E70 D_800F4E70_hudPanels;
 extern u8 D_800F4E72;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s8 D_800B02E0[];
 extern Unk800A5AF0 D_800A5AF0;
 extern s32 D_800F4DE0;
@@ -33,7 +33,7 @@ extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 
-// // Counter of Game.unk8170 (Item_Collect items 3/5 add 1/5; 100 gives a life), ticking up one per 3 frames from D_800F4E70.unk2 with SE 0x7A, plus the spinning model D_800F4DE0; returns 1 after 0x5B frames. Hud_DrawItemCounter_80095A04, Pause_Run.
+// // Counter of Game.unk8170 (Item_Collect items 3/5 add 1/5; 100 gives a life), ticking up one per 3 frames from D_800F4E70_hudPanels.unk2 with SE 0x7A, plus the spinning model D_800F4DE0; returns 1 after 0x5B frames. Hud_DrawItemCounter_80095A04, Pause_Run.
 s32 Hud_DrawItemCount_8005FDA0(void) {
     Vec4h sp10;
     Vec4h sp18;
@@ -47,19 +47,19 @@ s32 Hud_DrawItemCount_8005FDA0(void) {
     s32 var_s3;
     s32 var_s2;
 
-    var_s4 = D_800F4E70.unk0;
-    if (D_800F4E70.unk2 != 0) {
-        D_800F4E70.unk3--;
-        if (D_800F4E70.unk3 == 0) {
-            D_800F4E70.unk3 = 3;
-            D_800F4E70.unk2--;
-            if (D_800F4E70.unk2 != 0) {
+    var_s4 = D_800F4E70_hudPanels.unk0;
+    if (D_800F4E70_hudPanels.unk2 != 0) {
+        D_800F4E70_hudPanels.unk3--;
+        if (D_800F4E70_hudPanels.unk3 == 0) {
+            D_800F4E70_hudPanels.unk3 = 3;
+            D_800F4E70_hudPanels.unk2--;
+            if (D_800F4E70_hudPanels.unk2 != 0) {
                 Sound_PlaySE_800878D0(0x7A);
             }
         }
     }
 
-    now = D_800EC410.unk8170;
+    now = D_800EC410_game.unk8170;
     base = D_800F4E72 - 0x64;
     sec = (now - base) % 100;
 
@@ -88,10 +88,10 @@ s32 Hud_DrawItemCount_8005FDA0(void) {
     sp10.unk4 = 0x148;
     func_800A3820(&sp20, 0, 8);
     *(s32 *)0x1F8003C8 = 2;
-    sp20.unk2 = D_800EC410.frame << 5;
+    sp20.unk2 = D_800EC410_game.frame << 5;
     sp18 = sp20;
     sp28 = D_800A5AF0;
     Model_DrawScreen_800207D4(&D_800F4DE0, &sp10, &sp18, &sp28);
-    D_800F4E70.unk0 = var_s4;
+    D_800F4E70_hudPanels.unk0 = var_s4;
     return 0;
 }

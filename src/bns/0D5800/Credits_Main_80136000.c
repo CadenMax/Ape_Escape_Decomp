@@ -5,7 +5,7 @@ typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Unk8 D_80137830;
 extern u8 D_80137840[];
 extern u8 D_80137860[];
@@ -42,7 +42,7 @@ s32 Credits_Main_80136000(void) {
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
-    if (D_800EC410.gameMode == 0x1D) {
+    if (D_800EC410_game.gameMode == 0x1D) {
         Load_StartList_80011194(D_80137840);
     } else {
         Load_StartList_80011194(D_80137860);
@@ -53,20 +53,20 @@ s32 Credits_Main_80136000(void) {
     }
     Sound_StopSEResetVolume_80086248();
 
-    D_800EC410.db[1].draw.isbg = 1;
-    D_800EC410.db[0].draw.isbg = 1;
+    D_800EC410_game.db[1].draw.isbg = 1;
+    D_800EC410_game.db[0].draw.isbg = 1;
     i = 0;
-    p = &D_800EC410.db[i];
+    p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;
     p->draw.g0 = 0;
     p->draw.b0 = 0;
     i = 1;
-    p = &D_800EC410.db[i];
+    p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;
     p->draw.g0 = 0;
     p->draw.b0 = 0;
-    D_800EC410.bufIdx = 0;
-    D_800EC410.debugText |= 2;
+    D_800EC410_game.bufIdx = 0;
+    D_800EC410_game.debugText |= 2;
     Credits_Init_80136590();
     Credits_ClearParticles_80136E58();
     Credits_InitMesh_80137374();
@@ -80,19 +80,19 @@ s32 Credits_Main_80136000(void) {
         }
         func_800286EC(0);
         func_8002E540(2);
-        idx = D_800EC410.bufIdx;
-        D_800EC410.frame = D_800EC410.frame + 1;
-        func_80028F1C(&D_800EC410.db[idx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx]);
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        idx = D_800EC410_game.bufIdx;
+        D_800EC410_game.frame = D_800EC410_game.frame + 1;
+        func_80028F1C(&D_800EC410_game.db[idx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
     Sound_StopAndUnload_800870A8(1);
-    if (D_800EC410.gameMode == 0x1D) {
-        D_800EC410.gameMode = 0x1A;
-        D_800EC410.cutscene = 5;
+    if (D_800EC410_game.gameMode == 0x1D) {
+        D_800EC410_game.gameMode = 0x1A;
+        D_800EC410_game.cutscene = 5;
     } else {
-        D_800EC410.gameMode = 0x1A;
-        D_800EC410.cutscene = 6;
+        D_800EC410_game.gameMode = 0x1A;
+        D_800EC410_game.cutscene = 6;
     }
     return 0;
 }

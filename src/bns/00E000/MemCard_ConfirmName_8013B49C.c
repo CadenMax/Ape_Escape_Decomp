@@ -18,8 +18,8 @@ extern void MemCard_DrawBackground_80139A80(void);
 extern void Card_Request_80010000(s32, s32);
 extern void MemCard_SetState_8013784C(s32, s16);
 
-extern Entry D_800E1940[];
-extern Ctrl D_800E3940;
+extern Entry D_800E1940_cardFile[];
+extern Ctrl D_800E3940_card;
 extern u8 D_8013C5E0[];
 extern s16 D_8013C5D4;
 
@@ -36,7 +36,7 @@ s32 MemCard_ConfirmName_8013B49C(void) {
         return 0;
     case 1:
         for (i = 0; i < 0x10; i++) {
-            D_800E1940[D_800E3940.unk6].unk198[i] = D_8013C5E0[i];
+            D_800E1940_cardFile[D_800E3940_card.unk6].unk198[i] = D_8013C5E0[i];
         }
         Card_Request_80010000(2, 0);
         MemCard_SetState_8013784C(0x11, 0);

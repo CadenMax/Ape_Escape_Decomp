@@ -34,9 +34,9 @@ typedef struct {
     s32 sxy;
 } Scr;
 
-extern Game D_800EC410;
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern Game D_800EC410_game;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 extern u16 D_800B1970[];
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
@@ -65,7 +65,7 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
 
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    gc = &D_800EC410;
+    gc = &D_800EC410_game;
     a = (gc->frame & 0xF) << 8;
     scr->c = func_8002FC40(a) * 48 >> 12;
     scr->s = func_8002FB70(a) * 48 >> 12;
@@ -74,8 +74,8 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
     } else {
         n = 4;
     }
-    p = (PolyFT4 *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = (PolyFT4 *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 0; i < n; i++) {
         for (j = -1; j < 2; j += 2) {
             scr->v.vx = pos->vx + scr->c * i * j;
@@ -88,23 +88,23 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
             sy = scr->sxy >> 16;
             sx = scr->sxy;
             if ((u32)(scr->otz - 1) < 0xFFF && (u16)(sx + 0x20) < 0x1C1 && sy >= -0x20 && sy < 0x121) {
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                sz = i * 4 + (s16)(((D_800AE9D0 >> 8) & 7) + 6);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                w = sz + ((D_800AE9D0 >> 8) & 0xF) * i / 4;
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                h = sz + ((D_800AE9D0 >> 8) & 0xF) * i / 4;
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                sz = i * 4 + (s16)(((D_800AE9D0_rand1 >> 8) & 7) + 6);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                w = sz + ((D_800AE9D0_rand1 >> 8) & 0xF) * i / 4;
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                h = sz + ((D_800AE9D0_rand1 >> 8) & 0xF) * i / 4;
                 dx = (u32)(h * 23930880) / 92160 / scr->otz;
                 dy = (u32)(w * 328) / scr->otz;
-                r4 = D_800AE9D0 * 5 + 1;
-                D_800AE9D0 = r4;
+                r4 = D_800AE9D0_rand1 * 5 + 1;
+                D_800AE9D0_rand1 = r4;
                 r4 >>= 8;
-                r5 = D_800AE9D2 * 5 + 1;
+                r5 = D_800AE9D2_rand2 * 5 + 1;
                 xy0 = ((sy - (s16)dx) << 16) | (((s16)sx - (s16)dy) & 0xFFFF);
                 xy1 = ((sy - (s16)dx) << 16) | ((s16)sx + (s16)dy);
                 xy2 = ((sy + (s16)dx) << 16) | (((s16)sx - (s16)dy) & 0xFFFF);
                 xy3 = ((sy + (s16)dx) << 16) | ((s16)sx + (s16)dy);
-                D_800AE9D2 = r5;
+                D_800AE9D2_rand2 = r5;
                 r5 >>= 8;
                 rb = r5 & 0x1F;
                 ra = r4 & 0x1F;
@@ -147,5 +147,5 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
             }
         }
     }
-    D_800EC410.prim = (u8 *)p;
+    D_800EC410_game.prim = (u8 *)p;
 }

@@ -8,7 +8,7 @@ typedef struct {
     s8 pad12[6];
 } Unk4DC0;
 
-extern Unk4DC0 *D_800B4DC0;
+extern Unk4DC0 *D_800B4DC0_monkeyNodes;
 extern Monkey *D_800B4DC8_curMonkey;
 extern s32 func_80033A0C(void);
 extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
@@ -18,12 +18,12 @@ s32 Monkey_NodeTriggered_80034A4C(s16 arg0) {
     s32 ret;
 
     ret = 0;
-    if (((D_800B4DC0[arg0].unk0 & 4) && D_800B4DC8_curMonkey->nodeWait == 0) ||
-        ((D_800B4DC0[arg0].unk0 & 8) && func_80033A0C() == 0 &&
-         D_800B4DC8_curMonkey->targetDist < D_800B4DC0[arg0].unk10) ||
-        ((D_800B4DC0[arg0].unk0 & 0x8000) && D_800B4DC8_curMonkey->targetDist >= 0x5DD) ||
-        ((D_800B4DC0[arg0].unk0 & 0x10000) &&
-         Zako_GetStatusBySpawn_80052C6C(D_800B4DC0[arg0].unk10) == 2)) {
+    if (((D_800B4DC0_monkeyNodes[arg0].unk0 & 4) && D_800B4DC8_curMonkey->nodeWait == 0) ||
+        ((D_800B4DC0_monkeyNodes[arg0].unk0 & 8) && func_80033A0C() == 0 &&
+         D_800B4DC8_curMonkey->targetDist < D_800B4DC0_monkeyNodes[arg0].unk10) ||
+        ((D_800B4DC0_monkeyNodes[arg0].unk0 & 0x8000) && D_800B4DC8_curMonkey->targetDist >= 0x5DD) ||
+        ((D_800B4DC0_monkeyNodes[arg0].unk0 & 0x10000) &&
+         Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[arg0].unk10) == 2)) {
         ret = 1;
     }
     return ret;

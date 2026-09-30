@@ -18,27 +18,27 @@ typedef struct EntA {
     s16 unk16;
 } EntA;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_PathChainInit_8013DA34(EntA *arg0) {
     RoomObj *sp;
     s16 t;
 
-    sp = D_800EC410.roomObjs + arg0->unk4;
+    sp = D_800EC410_game.roomObjs + arg0->unk4;
     sp->flags = (sp->flags & 0xFFF0) | 1;
     arg0->unk6 = 0;
     arg0->unk2 = arg0->unk14;
     if (arg0->unk8 == 0) {
         t = sp->model;
         if (t >= 0) {
-            D_800B4E24[t].areaMask = 0;
+            D_800B4E24_roomModels[t].areaMask = 0;
         }
     }
     if (arg0->unk14 == 1) {
         t = sp->model;
         if (t >= 0) {
-            D_800B4E24[t].areaMask = 0xFFFF;
+            D_800B4E24_roomModels[t].areaMask = 0xFFFF;
         }
         sp->flags = (sp->flags & 0xFFF0) | 2;
     }

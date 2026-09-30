@@ -43,11 +43,11 @@ typedef struct Unk800EC300 {
     /* 0x08 */ s32 unk8[38];
 } Unk800EC300;
 
-extern Game D_800EC410;
-extern Unk800EC300 D_800EC300;
-extern s32 D_800E7DC0[];
+extern Game D_800EC410_game;
+extern Unk800EC300 D_800EC300_playerDir;
+extern s32 D_800E7DC0_projVerts[];
 extern Unk800F51E0 D_800F51E0_gadgets;
-extern s16 D_800F5234;
+extern s16 D_800F5234_captureTimer;
 extern s32 D_800F5194[];
 
 extern void Matrix_FromDirUp_80014AA4(s32 *, s32 *, UnkB *, s32);
@@ -66,29 +66,29 @@ void Capture_Update_8007C300(void) {
     s32 *base;
     MainStruct *p;
 
-    base = D_800EC300.unk0;
+    base = D_800EC300_playerDir.unk0;
     p = (MainStruct *)((u8 *)base - 0x60);
-    Matrix_FromDirUp_80014AA4(base, D_800EC300.unk8, p->unk14, 0);
+    Matrix_FromDirUp_80014AA4(base, D_800EC300_playerDir.unk8, p->unk14, 0);
     Anim_DecodeFrame_80014D90(p);
     Model_BuildBoneMats_80015524(p, 3);
     Model_ProjectVerts_80016A80(p);
-    Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, p);
+    Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, p);
     Capture_Draw_8007BD98();
-    if (D_800F5234 >= 13) {
-        if ((D_800F5234 % 5) == 0) {
+    if (D_800F5234_captureTimer >= 13) {
+        if ((D_800F5234_captureTimer % 5) == 0) {
             Pad_Vibrate_8001418C(1, 0xC8, 3);
         }
-    } else if (D_800F5234 >= 4) {
+    } else if (D_800F5234_captureTimer >= 4) {
         Pad_Vibrate_8001418C(0, 1, 1);
     }
-    switch (D_800F5234) {
+    switch (D_800F5234_captureTimer) {
     case 0x26:
         Player_PlaySE_800689CC(5);
         Camera_StartCaptureShot_8004BCBC();
         Capture_StartEffects_8006C704(D_800F5194);
         break;
     case 0x25:
-        D_800EC410.freezeFlags |= 0xE;
+        D_800EC410_game.freezeFlags |= 0xE;
         break;
     case 9:
         Player_PlaySE_800689CC(6);

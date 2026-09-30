@@ -12,15 +12,15 @@ typedef struct {
     u16 w, h;
 } ModeSprite;
 
-extern Game D_800EC410;
-extern ModeSprite *D_800EC414;
+extern Game D_800EC410_game;
+extern ModeSprite *D_800EC414_gamePrim;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800E798E;
 extern u32 D_80137868;
 extern u8 D_80137980[];
-extern u8 D_800E7DC0[];
+extern u8 D_800E7DC0_projVerts[];
 
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -49,11 +49,11 @@ void Title_DrawBackground_8013654C(void) {
             v->vx = (i - 8) * 0x400;
             v->vy = 0;
             v->vz = D_80137868 + (j + 0x38) * 0x400;
-            RoomModel_ProjectTurned_800162B4(D_80137980, D_800E7DC0);
-            RoomModel_Draw_80017F1C(D_800EC410.ot + 0x40, D_800E7DC0, D_80137980, 0);
+            RoomModel_ProjectTurned_800162B4(D_80137980, D_800E7DC0_projVerts);
+            RoomModel_Draw_80017F1C(D_800EC410_game.ot + 0x40, D_800E7DC0_projVerts, D_80137980, 0);
         }
     }
-    p = D_800EC414;
+    p = D_800EC414_gamePrim;
     y = 8 - (s16)(D_800E798E / 18);
     if (y >= -0x80) {
         if (y > 0) t = 0; else t = y;
@@ -62,7 +62,7 @@ void Title_DrawBackground_8013654C(void) {
     }
     {
         s32 c;
-        c = *(u8 *)&D_800EC410.frame;
+        c = *(u8 *)&D_800EC410_game.frame;
         p->len = 5;
         p->code = 0x65;
         p->clut = 0x3F58;
@@ -71,7 +71,7 @@ void Title_DrawBackground_8013654C(void) {
         *(s32 *)&p->w = 0x800180;
         *(u16 *)&p->u = (0xFF - c) | 0x4000;
     }
-    addp(D_800EC410.ot + 0xFFF, p);
+    addp(D_800EC410_game.ot + 0xFFF, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

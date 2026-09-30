@@ -41,11 +41,11 @@ typedef struct Scratch99588 {
 
 extern RCCar D_800F5AE0_rcCar;
 extern Player D_800EC2A0_player;
-extern Pad D_800E53E0;
-extern Game D_800EC410;
-extern s32 D_800F5B10;
-extern s32 D_800F5B18;
-extern u8 D_800F5B40[];
+extern Pad D_800E53E0_pad;
+extern Game D_800EC410_game;
+extern s32 D_800F5B10_rcCarMoveX;
+extern s32 D_800F5B18_rcCarMoveZ;
+extern u8 D_800F5B40_rcCarDir[];
 
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
@@ -63,8 +63,8 @@ extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 
 // The RC Car (gadget 7) while it is out: Game_InGame calls it whenever
-// D_800F5B50 (= rcCar.active) is set. It drives D_800F5AE0_rcCar from the stick (magnitude
-// D_800E53E0+0x182, direction +0x19C), registers it for collision (type 6) and
+// D_800F5B50_rcCarActive (= rcCar.active) is set. It drives D_800F5AE0_rcCar from the stick (magnitude
+// D_800E53E0_pad+0x182, direction +0x19C), registers it for collision (type 6) and
 // spawns dust / plays sounds. From code; not yet seen at runtime.
 void RCCar_Update_80099588(void) {
     Vec3s16 sp10;
@@ -120,7 +120,7 @@ void RCCar_Update_80099588(void) {
 
     if (Gadget_CanUse_8007CAA8(7) != 0 && D_800EC2A0_player.heldGadget == 7 && D_800EC2A0_player.cookies > 0) {
         if (D_800F5AE0_rcCar.posY >= y) {
-            state = D_800EC410.playerMode;
+            state = D_800EC410_game.playerMode;
             if (state < 4) {
                 if (state != 0) {
                     vx = 0;
@@ -128,19 +128,19 @@ void RCCar_Update_80099588(void) {
                     goto dir_done;
                 }
             }
-            if (D_800E53E0.rightMag != 0) {
-                Vec_TurnTowardXZ_80066CF0(&D_800E53E0.rightWorld, &D_800F5B40, 0x155);
+            if (D_800E53E0_pad.rightMag != 0) {
+                Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.rightWorld, &D_800F5B40_rcCarDir, 0x155);
             }
-            vx = D_800F5AE0_rcCar.dir.vx * D_800E53E0.rightMag / 12288;
-            vz = D_800F5AE0_rcCar.dir.vz * D_800E53E0.rightMag / 12288;
+            vx = D_800F5AE0_rcCar.dir.vx * D_800E53E0_pad.rightMag / 12288;
+            vz = D_800F5AE0_rcCar.dir.vz * D_800E53E0_pad.rightMag / 12288;
 dir_done:
             dx = (s16)((Scratch99588 *)0x1F8003F0)->unkC;
             dz = (s16)((Scratch99588 *)0x1F8003F0)->unkE;
             if (dx < -0x200 || dx > 0x200) {
-                vx = D_800F5B10 + 0xE00 / dx;
+                vx = D_800F5B10_rcCarMoveX + 0xE00 / dx;
             }
             if (dz < -0x200 || dz > 0x200) {
-                vz = D_800F5B18 + 0xE00 / dz;
+                vz = D_800F5B18_rcCarMoveZ + 0xE00 / dz;
             }
         } else {
             vx = D_800F5AE0_rcCar.moveX;
@@ -180,7 +180,7 @@ dir_done:
             Effect_Spawn_80069918(0x102, &sp10);
             Sound_PlaySE_800878D0(0x79);
             RCCar_Remove_8009954C();
-        } else if ((D_800EC410.frame & 7) == 0) {
+        } else if ((D_800EC410_game.frame & 7) == 0) {
             Effect_SpawnZigzag_80070BD0(&D_800F5AE0_rcCar.posX, 1, 0, 0x60);
         }
     }
@@ -208,7 +208,7 @@ dir_done:
     nz = Math_StepToward_800463C4(D_800F5AE0_rcCar.moveZ, vz, 4);
     D_800F5AE0_rcCar.moveX = nx;
     D_800F5AE0_rcCar.moveZ = nz;
-    if (((nx != vx) | (nz != vz)) != 0 && (D_800EC410.frame & 1) == 0) {
+    if (((nx != vx) | (nz != vz)) != 0 && (D_800EC410_game.frame & 1) == 0) {
         func_800A3820(&sp20, 0, 8);
         sp20.x = D_800F5AE0_rcCar.posX;
         sp20.y = D_800F5AE0_rcCar.posY;

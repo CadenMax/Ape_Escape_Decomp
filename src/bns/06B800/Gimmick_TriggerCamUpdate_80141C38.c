@@ -17,7 +17,7 @@ typedef struct Actor {
     s16 unk16;
 } Actor;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void EventCam_Start_8004D3BC(s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
@@ -39,12 +39,12 @@ s32 Gimmick_TriggerCamUpdate_80141C38(Actor *p) {
     if (st != 1) {
         if (st < 2) {
             if (st == 0) {
-                e = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + idx * 24);
+                e = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + idx * 24);
                 tmp = e->state;
                 if (tmp == 1) {
                     p->unk2 = tmp;
                     EventCam_Start_8004D3BC(p->unkA - 1);
-                    D_800EC410.freezeFlags = 3;
+                    D_800EC410_game.freezeFlags = 3;
                     p->unk6 = 0;
                     p->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
                     Sound_PlaySE_800878D0(0x74);

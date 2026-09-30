@@ -6,7 +6,7 @@ typedef struct Unk80140380 {
     s32 unk04;
 } Unk80140380;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern void ZakoAI_Type08_MuzzlePos_80140380(Zako *, Unk80140380 *, s32);
 extern void ZakoAI_Type08_SpawnBolt_80140274(Unk80140380 *, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -20,18 +20,18 @@ void ZakoAI_Type08_ChargeFX_801403E8(Zako *arg0) {
     c = arg0->countdown;
     if (c >= 0x41) {
         if ((c & 3) == 0) {
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            sp10.vx = arg0->velX + ((D_800AE9D0 >> 8) - 0x80) * 2;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            sp10.vy = arg0->velY - ((D_800AE9D0 >> 8) - 0x80) * 2;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            sp10.vz = arg0->velZ + ((D_800AE9D0 >> 8) - 0x80) * 2;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            sp10.vx = arg0->velX + ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            sp10.vy = arg0->velY - ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            sp10.vz = arg0->velZ + ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
             ZakoAI_Type08_MuzzlePos_80140380(arg0, &sp18, 0x72);
             ZakoAI_Type08_SpawnBolt_80140274(&sp18, &sp10);
         }
         if (arg0->countdown >= 0x4B) {
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            if (((D_800AE9D0 >> 8) & 3) == 0) {
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            if (((D_800AE9D0_rand1 >> 8) & 3) == 0) {
                 Obj_PlaySE_80055424(arg0, 0x5B);
             }
         }

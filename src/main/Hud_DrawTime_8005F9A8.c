@@ -10,8 +10,8 @@ typedef struct {
     s16 w, h;
 } Prim;
 
-extern Game D_800EC410;
-extern Prim *D_800EC414;
+extern Game D_800EC410_game;
+extern Prim *D_800EC414_gamePrim;
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 static inline u32 UVC(s32 d) { u32 uc, vv; vv = (d / 4 * 16 + 0xA0) << 8; uc = ((d % 4) * 8 + 0x50) | 0x7C770000; return vv | uc; }
@@ -20,8 +20,8 @@ static inline u32 UVC(s32 d) { u32 uc, vv; vv = (d / 4 * 16 + 0xA0) << 8; uc = (
 // seconds t/50 % 60, hundredths t % 50 * 2; -1 draws --'--"-- (the pause STATUS
 // page shows that for a level with no best time).
 void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
-    Prim *p = D_800EC410.prim;
-    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].otTerm;
+    Prim *p = D_800EC410_game.prim;
+    u32 *ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
     s32 i;
     s32 a, d0, d1, d2;
 
@@ -85,5 +85,5 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
             x += 8;
         }
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

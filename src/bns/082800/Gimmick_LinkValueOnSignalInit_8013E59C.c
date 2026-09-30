@@ -18,18 +18,18 @@ typedef struct {
     short value;
 } Task;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 int Gimmick_LinkValueOnSignalInit_8013E59C(Task *task)
 {
-    SpawnEntry *entry = &D_800EC410.spawnEntries[task->entry];
+    SpawnEntry *entry = &D_800EC410_game.spawnEntries[task->entry];
     RoomObj *object;
     Link *link;
     if (entry->state != 0) {
         task->state = 1;
-        object = &D_800EC410.roomObjs[task->object];
+        object = &D_800EC410_game.roomObjs[task->object];
         if (object->link >= 0) {
-            link = &((Link *)D_800EC410.links)[object->link];
+            link = &((Link *)D_800EC410_game.links)[object->link];
             if (link->type == 3 && link->code == 90) {
                 link->value = task->value;
             }

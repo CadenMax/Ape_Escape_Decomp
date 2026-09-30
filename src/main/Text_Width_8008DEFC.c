@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern u8 D_800B3700[];
+extern u8 D_800B3700_textWidths[];
 
 s32 Text_Width_8008DEFC(u8 *str) {
     s32 total;
@@ -10,7 +10,7 @@ s32 Text_Width_8008DEFC(u8 *str) {
         if (*str == 0xD) {
             break;
         }
-        total += D_800B3700[*str];
+        total += D_800B3700_textWidths[*str];
         str++;
     }
     return total;

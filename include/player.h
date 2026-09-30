@@ -4,8 +4,8 @@
 // Spike: D_800EC2A0_player, 0x14C bytes (func_80010B50 clears 0x53 words).
 // The first 0x60 bytes are the object header shared with the monkeys
 // (include/monkey.h) and the RC car; the names there match. Several fields are
-// also reached through absolute aliases (D_800EC2C4 = posX, D_800EC2FE_playerState,
-// D_800EC388 = cookies, D_800EC392_heldGadget...). Evidence: docs/player.md.
+// also reached through absolute aliases (D_800EC2C4_playerPosX = posX, D_800EC2FE_playerState,
+// D_800EC388_playerCookies = cookies, D_800EC392_heldGadget...). Evidence: docs/player.md.
 typedef struct Player {
     s32 model;              // 0x00 model header
     u8 pad04[0xC];
@@ -29,7 +29,7 @@ typedef struct Player {
     s16 unk4E;                  // 0x4E collision-shape life: Collision_Set writes 1 for attack shapes (types 6-8, 12-17) and 0 otherwise; Collision_Update decrements it and frees attack shapes at 0. Always 0 for Spike
     u32 contact;            // 0x50 bits 28-31 kind of object touching (8 = a monkey in the net)
     u8 pad54[4];
-    s16 floorObj;               // 0x58 room object under Spike (-1 = none; Collision_FindObjUnder), or the pole / segment he holds (alias D_800EC2F8)
+    s16 floorObj;               // 0x58 room object under Spike (-1 = none; Collision_FindObjUnder), or the pole / segment he holds (alias D_800EC2F8_playerFloorObj)
     u16 pad5A;
     u16 animFrame;          // 0x5C
     u16 state;              // 0x5E Player_SetState (D_800EC2FE_playerState)
@@ -63,9 +63,9 @@ typedef struct Player {
     SVECTOR pushDir;            // 0xD8 push direction (flags & 8, Player_SetPush); .pad is the push timer (PlayerCond_PushTimerDone counts it down)
     u32 flags;                  // 0xE0 requests for the next Player_Update, cleared each frame: 1 rootMat, 2 climb, 4 segment, 8 push, 0x10 board the stage object, 0x20 hop (level exit), 0x40 bounce (trampoline), 0x4000000 just landed
     u32 prevFlags;          // 0xE4 last frame's flags
-    s16 cookies;            // 0xE8 health (D_800EC388)
+    s16 cookies;            // 0xE8 health (D_800EC388_playerCookies)
     s16 hurtTimer;          // 0xEA 60 frames of invulnerability after a hit
-    s16 surface;                // 0xEC ground surface kind ((ground cell flags >> 1) & 7), index into the D_800AF040 grip table; -1 in the air
+    s16 surface;                // 0xEC ground surface kind ((ground cell flags >> 1) & 7), index into the D_800AF040_surfaceGrip grip table; -1 in the air
     u8 unkEE;                   // 0xEE 1 once the velocity has settled on the current surface (func_800669FC reached its target); while 0 the slope keeps adding to the velocity
     u8 unkEF;                   // 0xEF hits taken while already knocked back (states 0x1B/0x1C); from the 7th the hit becomes the strong knockback 0x202; reset otherwise
     u8 hurtLatch;               // 0xF0 1 after Player_Damage; Player_HandleContact skips Player_Damage while set and clears it when nothing touches Spike (or contacts are ignored)
@@ -92,7 +92,7 @@ typedef struct Player {
     s32 groundY;            // 0x12C ground height under Spike (Ground_HeightAt)
     s16 lastPos[3];         // 0x130 position last frame (idle test)
     s16 onGround;           // 0x136 0/1 from Ground_HeightAt
-    u16 area;                   // 0x138 Room_AreaAt(pos); area kind (>> 12) 1 = water, low nibble = depth class (same as RCCar.area; alias D_800EC3D8)
+    u16 area;                   // 0x138 Room_AreaAt(pos); area kind (>> 12) 1 = water, low nibble = depth class (same as RCCar.area; alias D_800EC3D8_playerArea)
     u16 prevArea;               // 0x13A last frame's area
     s16 waterY;                 // 0x13C water surface height: top of the water area box (box y - sizeY), updated while in an area of kind 1
     s16 unk13E;                 // 0x13E bottom of the water area box (box y), written with waterY, never read

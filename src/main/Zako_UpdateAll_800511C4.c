@@ -17,11 +17,11 @@ typedef struct {
 } Unk800F4410;
 
 extern Unk800E7890 D_800E7890_zakoCtl;
-extern Unk800F4410 D_800F4410;
+extern Unk800F4410 D_800F4410_gameHi;
 extern Zako D_800E6A20_zako[];
-extern u8 D_800E7860;
+extern u8 D_800E7860_zakoGen;
 extern void (*D_800AF654[])(void);
-extern void (*D_800AF430[])(Zako *);
+extern void (*D_800AF430_zakoHandlers[])(Zako *);
 
 extern s16 func_8002FC40(s32);
 extern s16 func_8002FB70(s32);
@@ -41,14 +41,14 @@ void Zako_UpdateAll_800511C4(void) {
     s32 t;
 
     i = 0;
-    D_800AF654[D_800E7860]();
+    D_800AF654[D_800E7860_zakoGen]();
     for (; i < D_800E7890_zakoCtl.count; i++) {
         p = &D_800E6A20_zako[i];
         if (!((p->flags.w >> 4) & 1)) {
             continue;
         }
         if (p->roomObj != 0xFFFF) {
-            D_800F4410.unk298 = p->roomObj;
+            D_800F4410_gameHi.unk298 = p->roomObj;
         }
         p->flags.w &= ~0x100;
         p->animFrame++;
@@ -76,7 +76,7 @@ void Zako_UpdateAll_800511C4(void) {
             continue;
         }
         if (p->kbMode == 0 || ((p->flags.w >> 21) & 1)) {
-            D_800AF430[p->type](p);
+            D_800AF430_zakoHandlers[p->type](p);
         }
     }
     Zako_RunFrameHooks_8005762C();

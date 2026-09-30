@@ -10,8 +10,8 @@ typedef struct Actor {
     s16 unk8;
 } Actor;
 
-extern Game D_800EC410;
-extern s16 D_800EC2F8;
+extern Game D_800EC410_game;
+extern s16 D_800EC2F8_playerFloorObj;
 
 extern s32 Save_ProgressByte_8009648C(s32);
 extern void Player_SetMode_8007B3D4(s32);
@@ -26,15 +26,15 @@ s32 Gimmick_StepRideUpdate_80142FB8(Actor *arg0) {
     }
     idx = arg0->unk4;
     state = arg0->unk2;
-    obj = &D_800EC410.roomObjs[idx];
+    obj = &D_800EC410_game.roomObjs[idx];
     switch (state) {
     case 0:
-        if (D_800EC2F8 == idx) {
+        if (D_800EC2F8_playerFloorObj == idx) {
             arg0->unk2 = 1;
             arg0->unk6 = 0;
             obj->flags = (obj->flags & 0xFFF0) | 2;
             Player_SetMode_8007B3D4(0xB);
-            D_800EC410.freezeFlags = 0;
+            D_800EC410_game.freezeFlags = 0;
         }
         return 0;
     case 1:

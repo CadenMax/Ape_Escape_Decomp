@@ -40,9 +40,9 @@ extern struct Glob {
     SndA *unk8214;
     u8 pad1[0x10];
     SndB *unk8228;
-} D_800EC410;
+} D_800EC410_game;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, SndA *);
@@ -57,9 +57,9 @@ s32 Gimmick_CountStretchUpdate_8014153C(Ctl *arg0) {
     s32 prod;
 
     var_a1 = 0;
-    temp_s1 = &D_800EC410.unk8214[arg0->unk4];
+    temp_s1 = &D_800EC410_game.unk8214[arg0->unk4];
     if (arg0->unk8 >= 0) {
-        temp_b = arg0->unk8 + D_800EC410.unk8228;
+        temp_b = arg0->unk8 + D_800EC410_game.unk8228;
         var_a1 = temp_b->unk16;
     }
 
@@ -114,7 +114,7 @@ s32 Gimmick_CountStretchUpdate_8014153C(Ctl *arg0) {
     if (temp_s1->unkE > 0) {
         sp10.x = sp10.y = 0x1000;
         sp10.z = arg0->unk12;
-        Matrix_FromScale_800147F0(&sp10, D_800B4E24[temp_s1->unkE].mtx);
+        Matrix_FromScale_800147F0(&sp10, D_800B4E24_roomModels[temp_s1->unkE].mtx);
         prod = arg0->unk14 * arg0->unk12;
         if (prod < 0) {
             prod += 0xFFF;

@@ -17,19 +17,19 @@ typedef struct Unk800BF430 {
     s16 unk1A;
 } Unk800BF430;
 
-extern Unk800BF430 D_800BF430[24];
+extern Unk800BF430 D_800BF430_soundLoops[24];
 
 s32 Sound_ReleaseLoopSlot_800882E4(s16 arg0, s16 arg1) {
     s32 i;
 
     for (i = 0; i < 0x18; i++) {
-        if (D_800BF430[i].unk2 == arg1) {
-            if (D_800BF430[i].unk0 == arg0) {
-                D_800BF430[i].unk0 = -1;
-                D_800BF430[i].unk2 = -1;
-                D_800BF430[i].unk12 = 0;
-                D_800BF430[i].unk14 = -1;
-                D_800BF430[i].unk16 = 0;
+        if (D_800BF430_soundLoops[i].unk2 == arg1) {
+            if (D_800BF430_soundLoops[i].unk0 == arg0) {
+                D_800BF430_soundLoops[i].unk0 = -1;
+                D_800BF430_soundLoops[i].unk2 = -1;
+                D_800BF430_soundLoops[i].unk12 = 0;
+                D_800BF430_soundLoops[i].unk14 = -1;
+                D_800BF430_soundLoops[i].unk16 = 0;
                 return 0;
             }
         }

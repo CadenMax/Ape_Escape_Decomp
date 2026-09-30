@@ -14,13 +14,13 @@ typedef struct {
     s16 unk2;
 } Pair;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Pair D_801434C8;
 extern Pair D_801434C0;
 extern Pair D_801434C4;
 extern Pair D_800B4E70;
-extern s16 D_800EC2F8;
-extern s32 D_800E7940[];
+extern s16 D_800EC2F8_playerFloorObj;
+extern s32 D_800E7940_rideCar[];
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern s16 func_80088590(s32, s32);
@@ -34,13 +34,13 @@ s32 Gimmick_RideMountUpdate_801411E8(Arg0 *arg0) {
 
     idx = arg0->unk4;
     state = arg0->unk2;
-    e = D_800EC410.roomObjs + idx;
+    e = D_800EC410_game.roomObjs + idx;
 
     if (state != 1) {
         if (state < 2) {
             if (state == 0) {
-                if (D_800EC2F8 == idx) {
-                    D_800EC410.playerMode = 2;
+                if (D_800EC2F8_playerFloorObj == idx) {
+                    D_800EC410_game.playerMode = 2;
                     e->flags = (e->flags & 0xFFF0) | 2;
                     arg0->unk2 = 1;
                     D_801434C8.unk0 = Sound_PlayLooped_800879B8(0, 0xAC);
@@ -51,8 +51,8 @@ s32 Gimmick_RideMountUpdate_801411E8(Arg0 *arg0) {
                     D_801434C4.unk2 = 1;
                     D_800B4E70.unk0 = 0x1000;
                     D_800B4E70.unk2 = 0x1000;
-                    D_800E7940[13] = 0;
-                    D_800E7940[14] = 0;
+                    D_800E7940_rideCar[13] = 0;
+                    D_800E7940_rideCar[14] = 0;
                     arg0->unk6 = 0;
                 }
             }

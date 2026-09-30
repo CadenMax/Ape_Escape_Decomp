@@ -16,7 +16,7 @@ typedef struct {
     u8 r, g, b, cd;
 } Col;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Info *D_8013C4F4;
 extern s32 D_8013C524;
 
@@ -62,13 +62,13 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
     func_800286EC(0);
     func_8002E540(D_8013C524);
     i = 0;
-    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     Cutscene_CopyFrontBuffer_801367F0();
-    func_8002B2A0(&D_800EC410.db[0].draw, i, i, 0x180, 0x100);
-    func_8002B2A0(&D_800EC410.db[1].draw, i, 0x100, 0x180, 0x100);
-    D_800EC410.db[1].draw.isbg = 0;
-    D_800EC410.db[0].draw.isbg = 0;
+    func_8002B2A0(&D_800EC410_game.db[0].draw, i, i, 0x180, 0x100);
+    func_8002B2A0(&D_800EC410_game.db[1].draw, i, 0x100, 0x180, 0x100);
+    D_800EC410_game.db[1].draw.isbg = 0;
+    D_800EC410_game.db[0].draw.isbg = 0;
     Gfx_SwapBuffers_8005DF78();
     func_800286EC(i);
     for (; i < n; i += 4) {
@@ -78,14 +78,14 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
         Cutscene_CmdFadeTile_801383D4(&r, &col);
         func_800286EC(0);
         func_8002E540(D_8013C524);
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         if (col.cd == 0) {
             return;
         }
         Gfx_SwapBuffers_8005DF78();
     }
-    D_800EC410.db[1].draw.isbg = 1;
-    D_800EC410.db[0].draw.isbg = 1;
+    D_800EC410_game.db[1].draw.isbg = 1;
+    D_800EC410_game.db[0].draw.isbg = 1;
 }

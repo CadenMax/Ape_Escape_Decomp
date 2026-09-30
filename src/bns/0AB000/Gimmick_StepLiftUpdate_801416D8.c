@@ -15,8 +15,8 @@ typedef struct Actor {
     s16 unk12;
 } Actor;
 
-extern Game D_800EC410;
-extern s16 D_800EC2F8;
+extern Game D_800EC410_game;
+extern s16 D_800EC2F8_playerFloorObj;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 s32 Gimmick_StepLiftUpdate_801416D8(Actor *arg0) {
@@ -27,10 +27,10 @@ s32 Gimmick_StepLiftUpdate_801416D8(Actor *arg0) {
 
     idx = arg0->index;
     state = arg0->state;
-    obj = D_800EC410.roomObjs + idx;
+    obj = D_800EC410_game.roomObjs + idx;
     switch (state) {
     case 0:
-        if (D_800EC2F8 == idx) {
+        if (D_800EC2F8_playerFloorObj == idx) {
             if (arg0->unk6 == 0) {
                 obj->flags = (obj->flags & 0xFFF0) | 2;
                 arg0->unk6 = 1;
@@ -50,7 +50,7 @@ s32 Gimmick_StepLiftUpdate_801416D8(Actor *arg0) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             arg0->state = 0;
             Sound_PlaySEAt_80087AF8(0x9C, obj);
-            arg0->unk6 = (D_800EC2F8 == arg0->index);
+            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->index);
         }
         break;
     }

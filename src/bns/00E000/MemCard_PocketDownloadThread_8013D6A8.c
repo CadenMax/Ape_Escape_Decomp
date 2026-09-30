@@ -7,7 +7,7 @@ typedef struct {
 } Struct800E3940;
 
 extern s16 D_8013AF7E;
-extern Struct800E3940 D_800E3940;
+extern Struct800E3940 D_800E3940_card;
 extern void MemCard_PocketOnDownloadCheck_8013D854(void);
 extern void MemCard_PocketOnPollCard_8013DA20(void);
 extern void MemCard_PocketOnDownloadConfirm_8013DC98(void);
@@ -21,7 +21,7 @@ void MemCard_PocketDownloadThread_8013D6A8(void) {
         switch (D_8013AF7E) {
         case 19:
             MemCard_PocketOnDownloadCheck_8013D854();
-            if (D_800E3940.unk4 != 13) {
+            if (D_800E3940_card.unk4 != 13) {
                 Card_Request_80010000(11, 0);
             }
             break;
@@ -42,7 +42,7 @@ void MemCard_PocketDownloadThread_8013D6A8(void) {
             break;
         case 18:
             MemCard_PocketOnDownloadNoCard_8013DA9C();
-            if (D_800E3940.unk4 != 13) {
+            if (D_800E3940_card.unk4 != 13) {
                 Card_Request_80010000(11, 0);
             }
             break;

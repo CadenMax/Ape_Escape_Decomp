@@ -15,7 +15,7 @@ typedef struct {
     u16 unk24;
 } Scratch;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_8013B608[];
 extern u8 D_8013B5D2[];
 extern u8 D_8013B58A[];
@@ -46,7 +46,7 @@ void Briefing_DrawStageInfo_80139248(void) {
     u8 *q;
     u16 m;
 
-    m = D_800EC410.room;
+    m = D_800EC410_game.room;
     if (m == 0x13 || m == 0x24) {
         Briefing_DrawLines_8013912C(D_8013B608, 3);
         return;
@@ -54,7 +54,7 @@ void Briefing_DrawStageInfo_80139248(void) {
     sc = (Scratch *)0x1F800000;
     lvl = Room_Level_80010CC0(m);
     func_80097DEC(lvl, sc);
-    switch (D_800EC410.gameMode) {
+    switch (D_800EC410_game.gameMode) {
     case 0xA:
         switch ((s16)sc->unk10) {
         case 0:
@@ -95,7 +95,7 @@ void Briefing_DrawStageInfo_80139248(void) {
         Briefing_DrawLines_8013912C(D_8013B578, 3);
         Briefing_DrawBigNumber_8013982C(0x80, 0x58, v);
         r = TimeAttack_RankTimes_80097F40(lvl);
-        g = D_800EC410.nextRankTime;
+        g = D_800EC410_game.nextRankTime;
         if (g != -1) {
             q = D_8013B578 + 0x7E;
             Briefing_DrawLines_8013912C(q, 1);

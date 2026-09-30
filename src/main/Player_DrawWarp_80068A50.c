@@ -26,8 +26,8 @@ typedef struct Vec3 {
 } Vec3;
 
 extern Player D_800EC2A0_player;
-extern s32 D_800E7DC0;
-extern s32 *D_800EC418;
+extern s32 D_800E7DC0_projVerts;
+extern s32 *D_800EC418_gameOt;
 
 extern void Anim_DecodeFrame_80014D90(Player *);
 extern void Matrix_FromDirUp_80014AA4(s32 *, s32 *, UnkB *, s32);
@@ -57,7 +57,7 @@ void Player_DrawWarp_80068A50(void) {
         ((UnkB *)D_800EC2A0_player.boneMats)->unk1C = 0;
         Model_BuildBoneMats_80015524(&D_800EC2A0_player, 7);
         Model_ProjectVerts_80016A80(&D_800EC2A0_player);
-        Model_RainbowColours_8001D4C8(&D_800E7DC0, ((UnkA *)D_800EC2A0_player.model)->unk6);
-        Model_DrawRainbow_8001D550(D_800EC418, &D_800E7DC0, &D_800EC2A0_player);
+        Model_RainbowColours_8001D4C8(&D_800E7DC0_projVerts, ((UnkA *)D_800EC2A0_player.model)->unk6);
+        Model_DrawRainbow_8001D550(D_800EC418_gameOt, &D_800E7DC0_projVerts, &D_800EC2A0_player);
     }
 }

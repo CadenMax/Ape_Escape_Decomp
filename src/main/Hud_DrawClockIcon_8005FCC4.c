@@ -9,13 +9,13 @@ typedef struct {
     u16 clut, w, h;
 } Packet;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 // Animated 16x16 clock icon drawn next to the stage clock (Hud_DrawTime) in
 // timed stages.
 void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame) {
-    Packet *p = D_800EC410.prim;
-    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].otTerm;
+    Packet *p = D_800EC410_game.prim;
+    u32 *ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
 
     frame >>= 3;
     p->len = 5;
@@ -30,5 +30,5 @@ void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame) {
     p->clut = 0x7CB7;
     addPrim24(ot, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

@@ -20,14 +20,14 @@ typedef struct {
     u16 clut;
 } Sprt8;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_80136E98[];
 extern void func_8002B430(u8 *, s32, s32, s32);
 
 // Not called anywhere in the module.
 void Mod0D8000_DrawGlyphText_80136BF8(u8 *str, s32 x, s32 y, s32 clutY) {
-    u8 *prim = D_800EC410.prim;
-    Tag *ot = (Tag *)D_800EC410.ot;
+    u8 *prim = D_800EC410_game.prim;
+    Tag *ot = (Tag *)D_800EC410_game.ot;
     Sprt8 *sprt;
     u8 c;
 
@@ -48,5 +48,5 @@ void Mod0D8000_DrawGlyphText_80136BF8(u8 *str, s32 x, s32 y, s32 clutY) {
     func_8002B430(prim, 0, 1, 0x16);
     addPrim24(ot, prim);
     prim += 8;
-    D_800EC410.prim = prim;
+    D_800EC410_game.prim = prim;
 }

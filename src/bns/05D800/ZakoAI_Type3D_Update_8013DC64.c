@@ -6,7 +6,7 @@ typedef struct AnimEntry {
     u16 unk2;
 } AnimEntry;
 
-extern u8 D_800E7860[];
+extern u8 D_800E7860_zakoGen[];
 
 extern void func_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -66,7 +66,7 @@ void ZakoAI_Type3D_Update_8013DC64(Zako *e) {
         }
         if (e->animFrame >= ((AnimEntry *)e->animTable)[e->anim].unk2) {
             Zako_Kill_80051EB8(e, 0);
-            D_800E7860[1]--;
+            D_800E7860_zakoGen[1]--;
         }
         break;
     }

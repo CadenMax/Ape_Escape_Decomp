@@ -6,14 +6,14 @@ typedef struct {
     u32 len : 8;
 } P_TAG;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 void SpecterLand_ScreenFlash_8013F954(u32 color) {
     u32 *p;
     u32 *ot;
 
-    p = D_800EC410.prim;
-    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = D_800EC410_game.prim;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     ((P_TAG *)p)->len = 3;
     p[1] = color | 0x62000000;
@@ -28,5 +28,5 @@ void SpecterLand_ScreenFlash_8013F954(u32 color) {
     ((P_TAG *)p)->addr = ((P_TAG *)ot)->addr;
     ((P_TAG *)ot)->addr = (u32)p;
 
-    D_800EC410.prim = p + 2;
+    D_800EC410_game.prim = p + 2;
 }

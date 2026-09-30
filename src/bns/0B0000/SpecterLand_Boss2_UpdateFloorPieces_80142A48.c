@@ -15,12 +15,12 @@ typedef struct {
     /* 0x28 */ s32 unk28;
 } Particle;
 
-extern void *D_800EC418;
-extern u16 D_800AE9D0;
+extern void *D_800EC418_gameOt;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80143F00[];
 extern u8 D_80144068[];
 extern MATRIX D_800E7980_viewMatrix;
-extern u8 D_800E7DC0[];
+extern u8 D_800E7DC0_projVerts[];
 extern Particle D_80145458[];
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -48,8 +48,8 @@ void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
         p->pos[1] += p->vel[1];
         p->pos[2] += p->vel[2];
         p->vel[1] += 8;
-        r = D_800AE9D0 * 5 + 1;
-        D_800AE9D0 = r;
+        r = D_800AE9D0_rand1 * 5 + 1;
+        D_800AE9D0_rand1 = r;
         if (((r >> 8) & 0x1F) == 0) {
             Sound_PlaySE_800878D0(0x60);
         }
@@ -71,8 +71,8 @@ void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
             m.t[1] = p->pos[1];
             m.t[2] = p->pos[2];
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-            RoomModel_Project_8001610C(p->unk00, &m, D_800E7DC0);
-            func_80017E7C(D_800EC418, D_800E7DC0, p->unk00);
+            RoomModel_Project_8001610C(p->unk00, &m, D_800E7DC0_projVerts);
+            func_80017E7C(D_800EC418_gameOt, D_800E7DC0_projVerts, p->unk00);
         }
     }
 }

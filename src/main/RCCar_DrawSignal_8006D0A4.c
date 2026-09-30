@@ -38,12 +38,12 @@ typedef struct {
     s32 sxy;
 } Scr;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69C2;
-extern Emitter D_800BAE50;
+extern u8 D_800E69C2_camLookMode;
+extern Emitter D_800BAE50_rcSignalEmitter;
 extern RCCar D_800F5AE0_rcCar;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_800B1C80[];
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 Game_PlayerInControl_8005DCA8(void);
@@ -52,7 +52,7 @@ extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, u8 *, s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// // RC car signal: with the RC car held, draws strips (func_8006F430) from the remote point D_800BAE50 to the car and a glow sprite at D_800BAE50. Called by RCCar_Draw.
+// // RC car signal: with the RC car held, draws strips (func_8006F430) from the remote point D_800BAE50_rcSignalEmitter to the car and a glow sprite at D_800BAE50_rcSignalEmitter. Called by RCCar_Draw.
 void RCCar_DrawSignal_8006D0A4(void) {
     SVECTOR v[2];
     Scr *scr = (Scr *)0x1F800000;
@@ -73,10 +73,10 @@ void RCCar_DrawSignal_8006D0A4(void) {
     if (D_800EC392_heldGadget != 7) {
         return;
     }
-    if (D_800EC410.playerMode == 0xA) {
+    if (D_800EC410_game.playerMode == 0xA) {
         return;
     }
-    if (D_800E69C2 == 1) {
+    if (D_800E69C2_camLookMode == 1) {
         return;
     }
     if (Game_PlayerInControl_8005DCA8() == 0) {
@@ -85,9 +85,9 @@ void RCCar_DrawSignal_8006D0A4(void) {
     if (Player_IsSwimming_80068BDC() != 0) {
         return;
     }
-    e = &D_800BAE50;
+    e = &D_800BAE50_rcSignalEmitter;
     k = e->unk9;
-    frame = D_800EC410.frame;
+    frame = D_800EC410_game.frame;
     e->unk9 = (k + 1) % 12;
     if (frame & 1) {
         pl = &D_800F5AE0_rcCar;
@@ -100,8 +100,8 @@ void RCCar_DrawSignal_8006D0A4(void) {
                 w[i].vz = (q->posZ * k + e->pos.vz * (16 - k)) / 16;
                 k += 2;
             }
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            Effect_DrawStrip_8006F430(v, 2, D_800B1C80, ((D_800AE9D0 >> 8) & 3) + 2);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            Effect_DrawStrip_8006F430(v, 2, D_800B1C80, ((D_800AE9D0_rand1 >> 8) & 3) + 2);
             k = (k + 5) % 14;
         }
     }
@@ -121,10 +121,10 @@ void RCCar_DrawSignal_8006D0A4(void) {
     hh = 0x5B4 / z;
     u = ((frame >> 1) % 3) * 16 - 0x2F;
     hw = 0x668 / z;
-    p = (PolyFT4 *)D_800EC410.prim;
+    p = (PolyFT4 *)D_800EC410_game.prim;
     sx = scr->sxy;
     sy = scr->sxy >> 16;
-    bi = D_800EC410.bufIdx;
+    bi = D_800EC410_game.bufIdx;
     p->tag.len = 9;
     p->c0 = 0x2F000000;
     p->uv0 = u | 0x7EAC3800;
@@ -135,9 +135,9 @@ void RCCar_DrawSignal_8006D0A4(void) {
     p->xy1 = ((sy - hh) << 16) | ((sx + hw) & 0xFFFF);
     p->xy2 = ((sy + hh) << 16) | ((sx - hw) & 0xFFFF);
     p->xy3 = ((sy + hh) << 16) | ((sx + hw) & 0xFFFF);
-    ot = (Tag *)D_800EC410.db[bi].ot;
+    ot = (Tag *)D_800EC410_game.db[bi].ot;
     p->tag.addr = ot[scr->otz].addr;
     ot[scr->otz].addr = (u32)p;
     p++;
-    D_800EC410.prim = (u8 *)p;
+    D_800EC410_game.prim = (u8 *)p;
 }

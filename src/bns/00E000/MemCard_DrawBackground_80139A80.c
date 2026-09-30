@@ -20,14 +20,14 @@ typedef struct {
     u8 pad[0x20];
 } Mdl;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_8013AF98;
 extern s32 D_8013AF9C;
 extern s32 D_8013AFA0;
 extern s16 D_8013AF7A;
 extern s16 D_8013AF94;
 extern Mdl *D_8013B234;
-extern u8 D_800E7DC0[];
+extern u8 D_800E7DC0_projVerts[];
 
 extern void MemCard_LookAt_801368E8(SVECTOR *, SVECTOR *);
 extern void func_8002FB10(s32);
@@ -66,10 +66,10 @@ s32 MemCard_DrawBackground_80139A80(void) {
     func_80030710(D_8013AF98 / 8, &m);
     func_800308B0(D_8013AF98 / 8, &m);
     func_80030A50(D_8013AF98 / 8, &m);
-    RoomModel_Project_8001610C(D_8013B234, &m, D_800E7DC0);
-    buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
-    g = &D_800EC410;
-    func_8001A434(&buf->ot[0xFFF], D_800E7DC0, D_8013B234);
+    RoomModel_Project_8001610C(D_8013B234, &m, D_800E7DC0_projVerts);
+    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    g = &D_800EC410_game;
+    func_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013B234);
     if (g->gameMode == 0x15) {
         lim = -D_8013AF7A << 9;
         if (D_8013AFA0 < lim - 0x80) {
@@ -85,7 +85,7 @@ s32 MemCard_DrawBackground_80139A80(void) {
             pos.vz = 0xED8 - (func_8002FC40(D_8013AFA0 + (i << 9)) >> 1);
             rot.vx = 0x80;
             rot.vz = 0;
-            rot.vy = -(u16)D_800EC410.frame << 3;
+            rot.vy = -(u16)D_800EC410_game.frame << 3;
             if (i != 0 || D_8013AF94 != 0) {
                 MemCard_DrawModel_8013A81C(&pos, &rot, &D_8013B234[i + 1], 0x1000);
             }

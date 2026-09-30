@@ -4,12 +4,12 @@
 #include "pad.h"
 #include "camera.h"
 
-extern u8 D_800E69C2;
-extern u8 D_800E69D6;
-extern Pad D_800E53E0;
+extern u8 D_800E69C2_camLookMode;
+extern u8 D_800E69D6_camSlingshotAim;
+extern Pad D_800E53E0_pad;
 extern CameraCtl D_800E6990_cameraCtl;
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern CameraActor *D_800B4E00_cameras;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -29,25 +29,25 @@ void Camera_UpdateLook_80048474(CameraActor *arg0) {
     s32 state;
     s32 anim;
 
-    if (D_800E69C2 == 1) {
-        if (D_800E53E0.held & D_800E53E0.changed & 5) {
+    if (D_800E69C2_camLookMode == 1) {
+        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 5) {
             Camera_ExitLook_80048450();
             arg0->dist = arg0->baseDist;
             Camera_EndRadarView_80048768();
             Sound_PlaySE_800878D0(5);
         }
     } else if (EventCam_IsPlaying_8004D124() == 0) {
-        if (D_800E53E0.held & D_800E53E0.changed & 1) {
-            if (D_800EC410.room == 0x13 || D_800EC410.room == 0x24) {
+        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 1) {
+            if (D_800EC410_game.room == 0x13 || D_800EC410_game.room == 0x24) {
                 Camera_DenyViewChange_800489AC();
             } else {
-                state = D_800EC410.playerMode;
+                state = D_800EC410_game.playerMode;
                 if (state != 1) {
                     if (state != 0 && state < 4) {
                         Camera_DenyViewChange_800489AC();
                     } else if (D_800EC2A0_player.heldGadget != 2) {
                         if (D_800EC2A0_player.heldGadget == 3) {
-                            if (D_800E69D6 == 1) {
+                            if (D_800E69D6_camSlingshotAim == 1) {
                                 Camera_EndSlingshotAim_8004B530();
                             } else {
                                 anim = D_800EC2A0_player.state;
@@ -85,11 +85,11 @@ void Camera_UpdateLook_80048474(CameraActor *arg0) {
                 }
             }
         }
-        if (D_800E53E0.held & D_800E53E0.changed & 4) {
+        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 4) {
             if (D_800E6990_cameraCtl.slingshotAim == 1) {
                 Camera_EndSlingshotAim_8004B530();
             } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.locked == 0 &&
-                       D_800E6990_cameraCtl.forced == 0 && D_800EC410.playerMode != 1 &&
+                       D_800E6990_cameraCtl.forced == 0 && D_800EC410_game.playerMode != 1 &&
                        Game_PlayerInControl_8005DCA8() != 0) {
                 ent = &D_800B4E00_cameras[D_800E6990_cameraCtl.followCam];
                 if (ent->recenterTimer < 0xF) {

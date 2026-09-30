@@ -50,15 +50,15 @@ typedef struct {
     s32 unk0[4];
 } Model;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern Fx D_800BF3C0[];
+extern Fx D_800BF3C0_playerShots[];
 extern u8 D_800B2A2C[];
 extern Model D_800F4CF0[];
-extern s32 D_800E7DC0[];
-extern u16 D_800AE9D0;
+extern s32 D_800E7DC0_projVerts[];
+extern u16 D_800AE9D0_rand1;
 extern MATRIX D_800E7980_viewMatrix;
-extern DrawBuf D_800EC490[];
+extern DrawBuf D_800EC490_gameDbOt[];
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030710(s32, MATRIX *);
@@ -87,8 +87,8 @@ void PlayerShots_Update_800857CC(void) {
     u16 k;
 
     Matrix_Identity_8004639C(&m2);
-    func_80030710((D_800EC410.frame & 0xF) << 8, &m2);
-    e = D_800BF3C0;
+    func_80030710((D_800EC410_game.frame & 0xF) << 8, &m2);
+    e = D_800BF3C0_playerShots;
     for (i = 3; i >= 0; i--, e++) {
         if (e->unk12 == 0) {
             continue;
@@ -101,7 +101,7 @@ void PlayerShots_Update_800857CC(void) {
                 v.vx = D_800EC2A0_player.posX - e->unkC;
                 v.vy = 0;
                 v.vz = D_800EC2A0_player.posZ - e->unk10;
-                do { k = D_800EC410.room; } while (0);
+                do { k = D_800EC410_game.room; } while (0);
                 if (k == 0x42) {
                     func_8014263C(&e->unkC, &v);
                 } else if (k == 0x38) {
@@ -129,8 +129,8 @@ void PlayerShots_Update_800857CC(void) {
                 e->unk13 = 0;
                 e->unk14 = -e->unk4->unk1C / 8;
                 e->unk18 = -e->unk4->unk20 / 8;
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                e->unk16 = -((D_800AE9D0 >> 8) & 0x3F);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                e->unk16 = -((D_800AE9D0_rand1 >> 8) & 0x3F);
                 break;
             }
             continue;
@@ -204,8 +204,8 @@ void PlayerShots_Update_800857CC(void) {
             m.t[2] = e->unk10;
             func_8002FF70(&m, &m2, &m);
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-            { Model *mp; s32 k; k = D_800B2A2C[e->unk12]; mp = D_800F4CF0; Model_ProjectRigid_800161E0(&mp[k], &m, D_800E7DC0); }
-            { Model_Draw_80017CF4((DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800F4CF0[D_800B2A2C[e->unk12]]); }
+            { Model *mp; s32 k; k = D_800B2A2C[e->unk12]; mp = D_800F4CF0; Model_ProjectRigid_800161E0(&mp[k], &m, D_800E7DC0_projVerts); }
+            { Model_Draw_80017CF4((DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800F4CF0[D_800B2A2C[e->unk12]]); }
         }
     }
 }

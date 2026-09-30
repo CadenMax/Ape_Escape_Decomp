@@ -6,7 +6,7 @@ extern struct {
     u16 unk19C;
     u16 pad1;
     u16 unk1A0;
-} D_800E53E0;
+} D_800E53E0_pad;
 
 extern Player D_800EC2A0_player;
 
@@ -16,8 +16,8 @@ extern void func_80066088(u32 arg0);
 void func_8006669C(void) {
     u32 t;
     D_800EC2A0_player.targetDir.vy = 0;
-    t = D_800E53E0.unk1A0;
-    D_800EC2A0_player.targetDir.vx = D_800E53E0.unk1A0;
-    D_800EC2A0_player.targetDir.vz = -(s16) D_800E53E0.unk19C;
+    t = D_800E53E0_pad.unk1A0;
+    D_800EC2A0_player.targetDir.vx = D_800E53E0_pad.unk1A0;
+    D_800EC2A0_player.targetDir.vz = -(s16) D_800E53E0_pad.unk19C;
     func_80066088(t);
 }

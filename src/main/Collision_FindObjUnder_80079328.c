@@ -12,8 +12,8 @@ typedef struct Pos {
 } Pos;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern s32 *D_800B2194;
+extern Game D_800EC410_game;
+extern s32 *D_800B2194_collisionPos;
 extern s32 Ground_ShapeHalfCylinder_8004FFE8(s16, s16 *, s32 *, s32 *);
 extern s32 Ground_LyingTubeHeight_800500F8(s16, s16 *, s32 *, s32 *);
 extern s32 Collision_DiagonalDistance_80077518(s32, s32 *, RoomObj *, s32 *);
@@ -37,10 +37,10 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
             return 0;
         }
     }
-    if (D_800EC410.playerMode == 6 && mode == 1) {
+    if (D_800EC410_game.playerMode == 6 && mode == 1) {
         return 0;
     }
-    g = &D_800EC410;
+    g = &D_800EC410_game;
     for (i = g->roomObjCount - 1; i >= 0; i--) {
         e = &g->roomObjs[i];
         if ((e->flags & 0xF) == 3) {
@@ -108,10 +108,10 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
             if (pos->y < e->y - e->sizeY || e->y < pos->y) {
                 continue;
             }
-            D_800B2194[0] = pos->x;
-            D_800B2194[1] = pos->y;
-            D_800B2194[2] = pos->z;
-            if (Collision_DiagonalDistance_80077518(e->shape, D_800B2194, e, out) > 0) {
+            D_800B2194_collisionPos[0] = pos->x;
+            D_800B2194_collisionPos[1] = pos->y;
+            D_800B2194_collisionPos[2] = pos->z;
+            if (Collision_DiagonalDistance_80077518(e->shape, D_800B2194_collisionPos, e, out) > 0) {
                 continue;
             }
             pos->unk34 = i;
@@ -125,10 +125,10 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
             if (pos->y < e->y - e->sizeY || e->y < pos->y) {
                 continue;
             }
-            D_800B2194[0] = pos->x;
-            D_800B2194[1] = pos->y;
-            D_800B2194[2] = pos->z;
-            if (Ground_TestShape_8004F8A4(e->shape & 0xFF, e, D_800B2194, r) == 0) {
+            D_800B2194_collisionPos[0] = pos->x;
+            D_800B2194_collisionPos[1] = pos->y;
+            D_800B2194_collisionPos[2] = pos->z;
+            if (Ground_TestShape_8004F8A4(e->shape & 0xFF, e, D_800B2194_collisionPos, r) == 0) {
                 continue;
             }
             if (pos->y < e->y - r[1]) {

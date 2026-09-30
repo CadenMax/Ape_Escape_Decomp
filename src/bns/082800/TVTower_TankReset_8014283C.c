@@ -1,10 +1,10 @@
 #include "ctx.h"
 #include "stageobj.h"
 
-extern StageObj *D_800B4E84;
+extern StageObj *D_800B4E84_stageObj;
 
 void TVTower_TankReset_8014283C(void) {
-    StageObj *p = D_800B4E84;
+    StageObj *p = D_800B4E84_stageObj;
 
     p->posX = (p->roomObj->x = p->savedX);
     p->posY = (p->roomObj->y = p->savedY);

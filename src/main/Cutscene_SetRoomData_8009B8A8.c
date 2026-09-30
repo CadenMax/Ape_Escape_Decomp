@@ -8,11 +8,11 @@ typedef struct {
     s32 unk10;
 } Struct_800F5B60;
 
-extern Struct_800F5B60 D_800F5B60;
+extern Struct_800F5B60 D_800F5B60_cutsceneReq;
 
 void Cutscene_SetRoomData_8009B8A8(s32 arg0) {
-    D_800F5B60.unk0 = 0;
-    D_800F5B60.unk8 = arg0;
-    D_800F5B60.unkC = 0;
-    D_800F5B60.unk10 = 0;
+    D_800F5B60_cutsceneReq.unk0 = 0;
+    D_800F5B60_cutsceneReq.unk8 = arg0;
+    D_800F5B60_cutsceneReq.unkC = 0;
+    D_800F5B60_cutsceneReq.unk10 = 0;
 }

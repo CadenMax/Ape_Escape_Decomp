@@ -27,9 +27,9 @@ typedef struct {
     s16 unk26;
 } Eff;
 
-extern RoomModel *D_800B4E24;
-extern s32 D_800EC2C4;
-extern s32 D_800EC2CC;
+extern RoomModel *D_800B4E24_roomModels;
+extern s32 D_800EC2C4_playerPosX;
+extern s32 D_800EC2CC_playerPosZ;
 extern Player D_800EC2A0_player;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -56,7 +56,7 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
     rot.vx = 0;
     switch (o->unk2) {
     case 0:
-        if (ABS(D_800EC2CC - D_800B4E24[o->unkC].posZ) < o->unk8 && D_800EC2C4 < -0x200) {
+        if (ABS(D_800EC2CC_playerPosZ - D_800B4E24_roomModels[o->unkC].posZ) < o->unk8 && D_800EC2C4_playerPosX < -0x200) {
             o->unk2 = 1;
             o->unk6 = 0;
             Sound_PlaySE_800878D0(0x1A);
@@ -65,7 +65,7 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
         rot.vx = 0;
         a = ((-o->unkE) << 12) / 360;
         rot.vz = a;
-        func_8002FCE0(&rot, (MATRIX *)D_800B4E24[o->unkC].mtx);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].mtx);
         break;
     case 1:
         if (++o->unk6 > o->unk12) {
@@ -80,7 +80,7 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
         rot.vy = 0;
         rot.vx = 0;
         rot.vz = a;
-        func_8002FCE0(&rot, (MATRIX *)D_800B4E24[o->unkC].mtx);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].mtx);
         break;
     case 2:
         if (++o->unk6 > o->unk14) {
@@ -91,7 +91,7 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
         rot.vx = 0;
         a = ((-o->unk10) << 12) / 360;
         rot.vz = a;
-        func_8002FCE0(&rot, (MATRIX *)D_800B4E24[o->unkC].mtx);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].mtx);
         break;
     case 3:
         if (--o->unk6 <= 0) {
@@ -105,7 +105,7 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
         rot.vy = 0;
         rot.vx = 0;
         rot.vz = a;
-        func_8002FCE0(&rot, (MATRIX *)D_800B4E24[o->unkC].mtx);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].mtx);
         break;
     case 4:
         break;
@@ -121,9 +121,9 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
     rot.vy = 0x980;
     rot.vz = 0;
     func_800300D0(&m, &rot, &out);
-    if (ABS(D_800EC2CC - D_800B4E24[o->unkC].posZ) < 0x80) {
-        if (ABS(D_800EC2C4 - D_800B4E24[o->unkC].posX) < abs(out.vx)) {
-            h = D_800B4E24[o->unkC].posY - (out.vy * ABS(D_800EC2C4 - D_800B4E24[o->unkC].posX)) / abs(out.vx);
+    if (ABS(D_800EC2CC_playerPosZ - D_800B4E24_roomModels[o->unkC].posZ) < 0x80) {
+        if (ABS(D_800EC2C4_playerPosX - D_800B4E24_roomModels[o->unkC].posX) < abs(out.vx)) {
+            h = D_800B4E24_roomModels[o->unkC].posY - (out.vy * ABS(D_800EC2C4_playerPosX - D_800B4E24_roomModels[o->unkC].posX)) / abs(out.vx);
             if (D_800EC2A0_player.posY < h) {
                 return 0;
             }
@@ -132,7 +132,7 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
             }
             rot.vy = 0;
             rot.vx = 0;
-            if (D_800B4E24[o->unkC].posZ < D_800EC2A0_player.posZ) {
+            if (D_800B4E24_roomModels[o->unkC].posZ < D_800EC2A0_player.posZ) {
                 rot.vz = 0x1000;
                 off = -0x80;
             } else {

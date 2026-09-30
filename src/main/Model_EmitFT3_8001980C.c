@@ -25,7 +25,7 @@ typedef struct {
     u16 tpage;
 } Scratch;
 
-extern u8 *D_800EC414;
+extern u8 *D_800EC414_gamePrim;
 
 typedef union { Scratch *p; u32 i; } SP;
 
@@ -44,7 +44,7 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, Vert *v) {
     s32 zb, zc, nr;
     u8 fl;
 
-    prim = D_800EC414;
+    prim = D_800EC414_gamePrim;
     do {
         w0 = *(u32 *)(p + 4);
         w1 = *(u32 *)(p + 8);
@@ -216,6 +216,6 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, Vert *v) {
         }
         p += 0x1C;
     } while ((p[3] & 0xFC) == 0x24);
-    D_800EC414 = prim;
+    D_800EC414_gamePrim = prim;
     return p;
 }

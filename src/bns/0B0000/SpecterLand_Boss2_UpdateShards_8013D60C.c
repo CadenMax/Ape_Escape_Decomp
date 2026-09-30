@@ -45,8 +45,8 @@ typedef struct {
     s32 otz;
 } Scratch;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern Spark D_80144C18[];
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
@@ -63,8 +63,8 @@ void SpecterLand_Boss2_UpdateShards_8013D60C(void) {
     s32 v;
 
     sp->base = D_800E7980_viewMatrix;
-    prim = (PolyG3 *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    prim = (PolyG3 *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     v = 0x18;
     sp->tri[0].v[0].vx = -v;
     sp->tri[0].v[0].vy = -v;
@@ -143,5 +143,5 @@ void SpecterLand_Boss2_UpdateShards_8013D60C(void) {
     ((Tpage *)prim)->tag.addr = ot[0].addr;
     ot[0].addr = (u32)prim;
     prim = (PolyG3 *)((Tpage *)prim + 1);
-    D_800EC410.prim = (u8 *)prim;
+    D_800EC410_game.prim = (u8 *)prim;
 }

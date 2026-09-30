@@ -2,11 +2,11 @@
 #include "pad.h"
 
 extern s16 D_8013AF8E;
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 
 s32 MemCard_ConfirmPressed_8013A418(void) {
     if (D_8013AF8E != 1) {
         return 0;
     }
-    return (D_800E53E0.changed & D_800E53E0.held & 0x60) != 0;
+    return (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x60) != 0;
 }

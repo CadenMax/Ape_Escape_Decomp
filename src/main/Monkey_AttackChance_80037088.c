@@ -15,7 +15,7 @@ typedef struct Struct800B4DB0 {
     u8 pad5A[0x88 - 0x5A];
 } Struct800B4DB0;
 
-extern Struct800B4DB0 *D_800B4DB0;
+extern Struct800B4DB0 *D_800B4DB0_monParams;
 extern Monkey *D_800B4DC8_curMonkey;
 
 s32 Monkey_AttackChance_80037088(s16 arg0) {
@@ -23,9 +23,9 @@ s32 Monkey_AttackChance_80037088(s16 arg0) {
 
     p = D_800B4DC8_curMonkey;
     if (p->unkD4 <= 0) {
-        return D_800B4DB0[p->id].unk20[arg0].unk0;
+        return D_800B4DB0_monParams[p->id].unk20[arg0].unk0;
     }
     if (arg0 == 7) {
-        return D_800B4DB0[p->id].unk58 * 100;
+        return D_800B4DB0_monParams[p->id].unk58 * 100;
     }
 }

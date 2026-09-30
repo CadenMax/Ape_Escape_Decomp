@@ -21,7 +21,7 @@ typedef struct Arg {
     s16 unk30;
 } Arg;
 
-extern Glob D_800F4410;
+extern Glob D_800F4410_gameHi;
 
 s32 SpecterLand_RideReadMarkers_801409E8(Arg *arg0, s32 *out) {
     s16 i;
@@ -37,7 +37,7 @@ s32 SpecterLand_RideReadMarkers_801409E8(Arg *arg0, s32 *out) {
         return 0;
     }
     do {
-        n = &D_800F4410.unk220[i];
+        n = &D_800F4410_gameHi.unk220[i];
         if (n->type == 7) {
             if (n->sub == 'P') {
                 out[0] = n->unk6;

@@ -17,13 +17,13 @@ typedef struct Task {
     /* 0x16 */ s16 unk16;
 } Task;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Sound_PlaySE_800878D0(s32 arg0, Task *arg1);
 
 s32 Gimmick_PathMoverUpdate_8013E4A8(Task *arg0) {
     RoomObj *ent;
 
-    ent = D_800EC410.roomObjs + arg0->unk04;
+    ent = D_800EC410_game.roomObjs + arg0->unk04;
     if (arg0->unk02 == 1) {
         if (ent->unk32 >= (s32)(arg0->unk0C * 2)) {
             ent->flags = (ent->flags & 0xFFF0) | 1;

@@ -22,10 +22,10 @@ typedef struct Particle {
     s16 unk86;
 } Particle;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Particle D_80142C40[];
 
-#define RND() ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8)
+#define RND() ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8)
 
 void ZakoAI_Type60_BurstDebris_8013F418(Zako *s) {
     Particle *p;

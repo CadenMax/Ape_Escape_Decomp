@@ -12,14 +12,14 @@ typedef struct UnkArg {
     u16 unkC;
 } UnkArg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_SlideZInit_80142FD8(UnkArg *arg0) {
     RoomObj *temp;
     SpawnEntry *temp2;
 
-    temp = D_800EC410.roomObjs + arg0->unk4;
-    temp2 = D_800EC410.spawnEntries + arg0->unk8;
+    temp = D_800EC410_game.roomObjs + arg0->unk4;
+    temp2 = D_800EC410_game.spawnEntries + arg0->unk8;
     if (temp2->state == 1) {
         arg0->unk2 = 2;
         temp->z = temp->z + arg0->unkC;

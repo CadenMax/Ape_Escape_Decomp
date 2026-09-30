@@ -6,7 +6,7 @@ typedef struct {
 } Unk8;
 
 extern Unk8 D_80136B48;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -21,7 +21,7 @@ s32 Boot_RunBoxing_801368A4(void) {
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
     tmp = Minigame_Run_80011A2C(1);
-    p = &D_800EC410;
+    p = &D_800EC410_game;
     p->gameMode = 3;
     return tmp * 0;
 }

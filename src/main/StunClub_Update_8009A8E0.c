@@ -22,11 +22,11 @@ typedef struct EC120 {
     u8 *unk9C;
 } EC120;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern F51E0 D_800F51E0_gadgets;
 extern u16 D_800EC2FE_playerState;
-extern s16 D_800E5594;
-extern EC120 D_800EC120;
+extern s16 D_800E5594_padRightSpin;
+extern EC120 D_800EC120_gadgetModels;
 extern u8 D_800E9F00[];
 extern MATRIX D_800F49D0;
 
@@ -47,7 +47,7 @@ void StunClub_Update_8009A8E0(void) {
     s32 z;
     s32 k;
 
-    if (D_800EC410.freezeFlags & 1) {
+    if (D_800EC410_game.freezeFlags & 1) {
         StunClub_DrawModel_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.unk28 + 0x800);
         return;
     }
@@ -55,7 +55,7 @@ void StunClub_Update_8009A8E0(void) {
     if (v < 0x8C) {
         if (v >= 0x8A && D_800F51E0_gadgets.unk28 < 0x2000) {
             D_800F51E0_gadgets.unk2C = -0x40;
-            D_800F51E0_gadgets.unk2A += abs(D_800E5594) * 4;
+            D_800F51E0_gadgets.unk2A += abs(D_800E5594_padRightSpin) * 4;
         }
     }
     D_800F51E0_gadgets.unk28 += D_800F51E0_gadgets.unk2A;
@@ -80,8 +80,8 @@ void StunClub_Update_8009A8E0(void) {
     StunClub_DrawModel_8009ACD4(D_800E9F00, &D_800F49D0, z + 0x800);
     func_8002FB20(&f->unk4);
     func_8002FB50(&f->unk4);
-    func_80031250(D_800EC120.unk9C + 0x40, &f->unk34, pv = &sv);
-    func_80031250(D_800EC120.unk9C + 0x48, &f->unk3C, pv);
+    func_80031250(D_800EC120_gadgetModels.unk9C + 0x40, &f->unk34, pv = &sv);
+    func_80031250(D_800EC120_gadgetModels.unk9C + 0x48, &f->unk3C, pv);
     v = D_800EC2FE_playerState;
     if (v < 0x8E) {
         if (v >= 0x8A) {
@@ -107,7 +107,7 @@ void func_8009AB08(void) {
     s32 v;
     s32 k;
 
-    if (D_800EC410.freezeFlags & 1) {
+    if (D_800EC410_game.freezeFlags & 1) {
         StunClub_DrawModel_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.unk28 + 0x800);
         return;
     }
@@ -115,7 +115,7 @@ void func_8009AB08(void) {
     if (v < 0x8C) {
         if (v >= 0x8A && D_800F51E0_gadgets.unk28 < 0x2000) {
             D_800F51E0_gadgets.unk2C = -0x40;
-            D_800F51E0_gadgets.unk2A += abs(D_800E5594) * 4;
+            D_800F51E0_gadgets.unk2A += abs(D_800E5594_padRightSpin) * 4;
         }
     }
     D_800F51E0_gadgets.unk28 += D_800F51E0_gadgets.unk2A;
@@ -139,7 +139,7 @@ void func_8009AB08(void) {
     f = &D_800F51E0_gadgets;
     func_8002FB20(&f->unk4);
     func_8002FB50(&f->unk4);
-    func_80031250(D_800EC120.unk9C + 0x40, &f->unk34, pv = &sv);
-    func_80031250(D_800EC120.unk9C + 0x48, &f->unk3C, pv);
+    func_80031250(D_800EC120_gadgetModels.unk9C + 0x40, &f->unk34, pv = &sv);
+    func_80031250(D_800EC120_gadgetModels.unk9C + 0x48, &f->unk3C, pv);
     Trail_Draw_8001F974();
 }

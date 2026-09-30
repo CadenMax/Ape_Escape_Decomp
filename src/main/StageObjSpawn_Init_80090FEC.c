@@ -2,13 +2,13 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void StageObj_Place_8009B658(s32, s32, s32, SpawnEntry *);
 
 s32 StageObjSpawn_Init_80090FEC(SpawnEntry *arg0) {
     RoomObj *temp;
 
-    temp = &D_800EC410.roomObjs[arg0->roomObj];
+    temp = &D_800EC410_game.roomObjs[arg0->roomObj];
     temp->areaMask = 0x1111;
     temp->flags = (temp->flags & 0xFFF0) | 1;
     arg0->state = 0;

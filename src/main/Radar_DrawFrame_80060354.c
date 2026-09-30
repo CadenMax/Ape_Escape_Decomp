@@ -14,13 +14,13 @@ typedef struct {
     u32 mode;
 } DrMode;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 void Radar_DrawFrame_80060354(s32 x, s32 y, s32 w, s32 h) {
     s32 i, j;
     s32 u, v;
-    Sprt8 *p = D_800EC410.prim;
-    u32 *ot = &((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx].ot[0x1000];
+    Sprt8 *p = D_800EC410_game.prim;
+    u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[0x1000];
 
     for (j = 0; j < h; j += 8) {
         for (i = 0; i < w; i += 8) {
@@ -51,5 +51,5 @@ void Radar_DrawFrame_80060354(s32 x, s32 y, s32 w, s32 h) {
     ((DrMode *)p)->mode = 0xE100025A;
     addPrim24m(ot, p);
     p = (Sprt8 *)((DrMode *)p + 1);
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

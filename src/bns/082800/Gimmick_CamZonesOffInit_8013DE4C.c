@@ -16,7 +16,7 @@ typedef struct Entry {
     s16 unk16;
 } Entry;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s32 Camera_DisableAllZones_8004BD2C(s32, Thing *);
 
@@ -26,7 +26,7 @@ s32 Gimmick_CamZonesOffInit_8013DE4C(Thing *arg0) {
     Entry *p;
 
     temp = arg0->unk8;
-    p = (Entry *)((s8 *)D_800EC410.spawnEntries + temp * 0x18);
+    p = (Entry *)((s8 *)D_800EC410_game.spawnEntries + temp * 0x18);
     cond = p->unk16 < arg0->unkA;
     arg0->unk2 = 0;
     if (!cond) {

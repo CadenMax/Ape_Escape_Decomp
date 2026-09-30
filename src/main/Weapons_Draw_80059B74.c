@@ -57,10 +57,10 @@ typedef struct {
     s32 unk0[4];
 } Model;
 
-extern Elem D_800B8DF0[];
+extern Elem D_800B8DF0_weapons[];
 extern Model D_800F4CF0[];
-extern s32 D_800E7DC0;
-extern Game D_800EC410;
+extern s32 D_800E7DC0_projVerts;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 
 extern void *func_800A3820(void *, s32, s32);
@@ -95,7 +95,7 @@ void Weapons_Draw_80059B74(void) {
 
     y = 0;
     i = 15;
-    e = D_800B8DF0;
+    e = D_800B8DF0_weapons;
     for (; i >= 0; i--, e++) {
         if (e->type == 0 || e->hide != 0 || e->type < 5) {
             continue;
@@ -112,8 +112,8 @@ void Weapons_Draw_80059B74(void) {
             m.t[1] = e->y;
             m.t[2] = e->z;
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-            Model_ProjectRigid_800161E0(&D_800F4CF0[e->model], &m, &D_800E7DC0);
-            Model_Draw_80017CF4((DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800F4CF0[e->model]);
+            Model_ProjectRigid_800161E0(&D_800F4CF0[e->model], &m, &D_800E7DC0_projVerts);
+            Model_Draw_80017CF4((DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800F4CF0[e->model]);
             continue;
         }
         func_8002FB20(&D_800E7980_viewMatrix);
@@ -130,12 +130,12 @@ void Weapons_Draw_80059B74(void) {
         }
         w = e->w * 0x148 / d;
         h = e->h * 0x148 * 0x11D00 / 0x16800 / d;
-        p = D_800EC410.prim;
+        p = D_800EC410_game.prim;
         x0 = x - w / 2;
         xl = x0 & 0xFFFF; x1 = x0 + w;
         y0 = y - h;
         o.u.xy = (y0 << 16) | xl;
-        ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p->len = 9;
         p->code = 0x2D000000;
         p->xy0 = o.u.xy;
@@ -148,6 +148,6 @@ void Weapons_Draw_80059B74(void) {
         p->uv3 = ((e->v + e->h) << 8) | (e->u + e->w);
         p->addr = ot[d].addr;
         ot[d].addr = (u32)p;
-        p++; D_800EC410.prim = p;
+        p++; D_800EC410_game.prim = p;
     }
 }

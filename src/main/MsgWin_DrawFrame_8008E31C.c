@@ -25,8 +25,8 @@ typedef struct Unk800F5AC0 {
     u8 unk16;
 } Unk800F5AC0;
 
-extern Unk800F5AC0 D_800F5AC0;
-extern Game D_800EC410;
+extern Unk800F5AC0 D_800F5AC0_msgWin;
+extern Game D_800EC410_game;
 
 #define ADDPRIM(ot, p) \
     ((OTag *)(p))->addr = ((OTag *)(ot))->addr; \
@@ -43,24 +43,24 @@ void MsgWin_DrawFrame_8008E31C(void) {
     u32 v;
 
     x = 0x10;
-    if ((D_800F5AC0.unk10 >>= 1), D_800F5AC0.unk0 == 1) {
-        if (D_800F5AC0.unk10 < 2) {
-            if (D_800F5AC0.unk16 != 0) {
-                D_800F5AC0.unk0 = 2;
+    if ((D_800F5AC0_msgWin.unk10 >>= 1), D_800F5AC0_msgWin.unk0 == 1) {
+        if (D_800F5AC0_msgWin.unk10 < 2) {
+            if (D_800F5AC0_msgWin.unk16 != 0) {
+                D_800F5AC0_msgWin.unk0 = 2;
             }
         }
-        x -= D_800F5AC0.unk10 * 2;
+        x -= D_800F5AC0_msgWin.unk10 * 2;
     }
-    if (D_800F5AC0.unk0 == 5) {
-        if (D_800F5AC0.unk10 < 2) {
-            D_800F5AC0.unk0 = 0;
+    if (D_800F5AC0_msgWin.unk0 == 5) {
+        if (D_800F5AC0_msgWin.unk10 < 2) {
+            D_800F5AC0_msgWin.unk0 = 0;
         }
-        x -= 0x80 / (D_800F5AC0.unk10 + 1);
+        x -= 0x80 / (D_800F5AC0_msgWin.unk10 + 1);
     }
     y = 0x18;
-    v = D_800EC410.frame;
-    p = D_800EC410.prim;
-    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
+    v = D_800EC410_game.frame;
+    p = D_800EC410_game.prim;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     u = 0x1B - v % 28;
     for (j = 1; j >= 0; j--) {
         if (j == 0) {
@@ -102,5 +102,5 @@ void MsgWin_DrawFrame_8008E31C(void) {
     p->w[8] = ((x + 0xC4) & 0xFFFF) | 0xBA0000;
     ADDPRIM(ot, p);
     p = (Prim *)((u8 *)p + 0x28);
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

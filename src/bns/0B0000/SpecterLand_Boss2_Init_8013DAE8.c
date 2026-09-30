@@ -66,9 +66,9 @@ typedef struct {
     s32 unk8;
 } MapHdr;
 
-extern s16 D_800E6A7E;
-extern u8 D_800AF920;
-extern Game D_800EC410;
+extern s16 D_800E6A7E_zako0Status;
+extern u8 D_800AF920_stageActorOff;
+extern Game D_800EC410_game;
 extern Actor D_80144460[];
 extern Actor2 D_80144888[];
 extern Ctrl D_80144BE8;
@@ -85,7 +85,7 @@ extern void SpecterLand_Boss2_ClearChargeSparks_8013E070(void);
 extern void SpecterLand_Boss2_ClearBeams_8013E7F8(void);
 extern void SpecterLand_Boss2_ClearMortars_8013F080(void);
 
-// // Room 0x56 (AMUSEF9) stage actor. Once story byte 3 is 5 (boss beaten) the whole actor is switched off through D_800AF920.
+// // Room 0x56 (AMUSEF9) stage actor. Once story byte 3 is 5 (boss beaten) the whole actor is switched off through D_800AF920_stageActorOff.
 void SpecterLand_Boss2_Init_8013DAE8(void) {
     MapHdr *hdr;
     u16 *e;
@@ -93,13 +93,13 @@ void SpecterLand_Boss2_Init_8013DAE8(void) {
     Actor *p;
     Actor2 *q;
 
-    D_800E6A7E = 0;
-    hdr = D_800EC410.zakoData;
+    D_800E6A7E_zako0Status = 0;
+    hdr = D_800EC410_game.zakoData;
     if (Save_ProgressByte_8009648C(3) == 5) {
-        D_800AF920 = 1;
+        D_800AF920_stageActorOff = 1;
         return;
     }
-    e = (u16 *)((u8 *)D_800EC410.zakoData + hdr->unk8);
+    e = (u16 *)((u8 *)D_800EC410_game.zakoData + hdr->unk8);
     for (i = 0, p = D_80144460; i < 7; i++, p++) {
         SpecterLand_Boss2_BindPartModel_8013D000(i, p, p->unk84);
         p->unk8C = 1;

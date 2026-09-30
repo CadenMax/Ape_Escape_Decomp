@@ -39,14 +39,14 @@ typedef struct {
     s32 sxy[4];
 } Scr;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Ring D_800F4F50[];
+extern Ring D_800F4F50_ripples[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// // Draws the D_800F4F50 water ripples as flat textured quads on the surface, fading with life. Called by func_8006B860.
+// // Draws the D_800F4F50_ripples water ripples as flat textured quads on the surface, fading with life. Called by func_8006B860.
 void Effect_DrawRipples_8006EFE8(void) {
     Scr *scr;
     Ring *e;
@@ -62,27 +62,27 @@ void Effect_DrawRipples_8006EFE8(void) {
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     i = 7;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
-    p = (PolyFT4 *)D_800EC410.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    p = (PolyFT4 *)D_800EC410_game.prim;
     for (; i >= 0; i--) {
-        if (D_800F4F50[i].t == 0) {
+        if (D_800F4F50_ripples[i].t == 0) {
             continue;
         }
-        t = D_800F4F50[i].t;
-        D_800F4F50[i].t = t - 1;
+        t = D_800F4F50_ripples[i].t;
+        D_800F4F50_ripples[i].t = t - 1;
         r = t * 12 + 0x18;
-        scr->v[0].vx = D_800F4F50[i].x - r;
-        scr->v[0].vy = D_800F4F50[i].y;
-        scr->v[0].vz = D_800F4F50[i].z - r;
-        scr->v[1].vx = D_800F4F50[i].x + r;
-        scr->v[1].vy = D_800F4F50[i].y;
-        scr->v[1].vz = D_800F4F50[i].z - r;
-        scr->v[2].vx = D_800F4F50[i].x - r;
-        scr->v[2].vy = D_800F4F50[i].y;
-        scr->v[2].vz = D_800F4F50[i].z + r;
-        scr->v[3].vx = D_800F4F50[i].x + r;
-        scr->v[3].vy = D_800F4F50[i].y;
-        scr->v[3].vz = D_800F4F50[i].z + r;
+        scr->v[0].vx = D_800F4F50_ripples[i].x - r;
+        scr->v[0].vy = D_800F4F50_ripples[i].y;
+        scr->v[0].vz = D_800F4F50_ripples[i].z - r;
+        scr->v[1].vx = D_800F4F50_ripples[i].x + r;
+        scr->v[1].vy = D_800F4F50_ripples[i].y;
+        scr->v[1].vz = D_800F4F50_ripples[i].z - r;
+        scr->v[2].vx = D_800F4F50_ripples[i].x - r;
+        scr->v[2].vy = D_800F4F50_ripples[i].y;
+        scr->v[2].vz = D_800F4F50_ripples[i].z + r;
+        scr->v[3].vx = D_800F4F50_ripples[i].x + r;
+        scr->v[3].vy = D_800F4F50_ripples[i].y;
+        scr->v[3].vz = D_800F4F50_ripples[i].z + r;
         gte_ldv3c(&scr->v[0]);
         gte_rtpt();
         gte_stsxy3c(&scr->sxy[0]);
@@ -105,7 +105,7 @@ void Effect_DrawRipples_8006EFE8(void) {
             continue;
         }
         {
-        s32 c = D_800F4F50[i].t;
+        s32 c = D_800F4F50_ripples[i].t;
         p->tag.len = 9;
         p->c0 = (c << 20) | ((c * 3) << 10) | (c << 3) | 0x2E000000;
         }
@@ -121,5 +121,5 @@ void Effect_DrawRipples_8006EFE8(void) {
         ot[scr->otz].addr = (u32)p;
         p++;
     }
-    D_800EC414 = (u8 *)p;
+    D_800EC414_gamePrim = (u8 *)p;
 }

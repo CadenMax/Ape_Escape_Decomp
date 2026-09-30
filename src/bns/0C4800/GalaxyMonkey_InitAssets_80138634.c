@@ -45,7 +45,7 @@ extern Obj20 D_80140240[];
 extern Pair D_8013F188[];
 extern s32 *D_8013FDA0;
 extern u8 D_8013EE24[];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Pad D_8013FC38[];
 extern State D_8013F420;
 
@@ -96,7 +96,7 @@ void GalaxyMonkey_InitAssets_80138634(void) {
         *D_8013FDA0 = 1;
         GalaxyMonkey_ResetHighScores_8013609C();
     }
-    if (D_800EC410.vibration) {
+    if (D_800EC410_game.vibration) {
         D_8013FC38[1].unkA = 1;
         D_8013FC38[2].unkA = 1;
     }

@@ -1,8 +1,8 @@
 #include "ctx.h"
-extern s16 D_800E3940, D_8013AF7E;
+extern s16 D_800E3940_card, D_8013AF7E;
 extern void MemCard_PocketSetState_8013CD3C(s32,s32);
 s32 MemCard_PocketOnPollCard_8013DA20(void) {
-    switch ((s16)(D_800E3940 + 8)) {
+    switch ((s16)(D_800E3940_card + 8)) {
     case 1:
         if (D_8013AF7E == 0x26) break;
         MemCard_PocketSetState_8013CD3C(0x12,0);

@@ -45,10 +45,10 @@ typedef struct {
     s32 otz;
 } Scratch;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Spark D_80141880[];
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -104,8 +104,8 @@ s32 Gimmick_DebrisUpdate_80140F78(void) {
     sp->tri[3].v[2].vx = 0;
     sp->tri[3].v[2].vy = v / 2;
     sp->tri[3].v[2].vz = 0;
-    prim = (PolyG3 *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    prim = (PolyG3 *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 15; i >= 0; i--) {
         p = &D_80141880[i];
         if (p->life != 0) {
@@ -118,7 +118,7 @@ s32 Gimmick_DebrisUpdate_80140F78(void) {
                 p->y = p->floor;
                 p->vy = -p->vy / 3;
                 Effect_Spawn_80069918(4, p);
-                if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 3) == 0) {
+                if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 3) == 0) {
                     Sound_PlaySE_800878D0(0x67);
                 }
                 if (p->vy >= -0xB) {
@@ -159,6 +159,6 @@ s32 Gimmick_DebrisUpdate_80140F78(void) {
             }
         }
     }
-    D_800EC414 = (u8 *)prim;
+    D_800EC414_gamePrim = (u8 *)prim;
     return 0;
 }

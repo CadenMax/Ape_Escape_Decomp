@@ -11,13 +11,13 @@ typedef struct UnkB4DC0 {
     u8 unk14[4];
 } UnkB4DC0;
 
-extern u8 D_800AEC39;
+extern u8 D_800AEC39_monkeyGoalDebug;
 extern u8 D_800A4A44[];
 extern u8 D_800A4A68[];
 extern Monkey *D_800B4DC8_curMonkey;
 extern UnkB4DCC *D_800B4DCC;
-extern UnkB4DC0 *D_800B4DC0;
-extern s16 D_800B4DD8;
+extern UnkB4DC0 *D_800B4DC0_monkeyNodes;
+extern s16 D_800B4DD8_monkeyNodeCount;
 
 extern void func_800A3800();
 extern void Monkey_ClearGoalField_80040810(void);
@@ -25,7 +25,7 @@ extern u16 Monkey_Rand_80032E50(void);
 
 // Moves D_800B4DC8_curMonkey on along its patrol route: route length +0xD7,
 // current step +0xD8, per-step waits +0xDA[], goal node +0xE6. With the debug
-// flag D_800AEC39 it prints the developers' "goal: id=%d; gnode=%d, grp=%d ->"
+// flag D_800AEC39_monkeyGoalDebug it prints the developers' "goal: id=%d; gnode=%d, grp=%d ->"
 // (monkey id +0x7C, goal node, step).
 void Monkey_NextGoal_8003ADBC(void) {
     Monkey *p;
@@ -37,7 +37,7 @@ void Monkey_NextGoal_8003ADBC(void) {
     s16 mask;
     s16 temp;
 
-    if (D_800AEC39 != 0) {
+    if (D_800AEC39_monkeyGoalDebug != 0) {
         func_800A3800(D_800A4A44, D_800B4DC8_curMonkey->id, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);
     }
     Monkey_ClearGoalField_80040810();
@@ -71,14 +71,14 @@ void Monkey_NextGoal_8003ADBC(void) {
             p->visitedNodes |= 1 << idx;
             p->goalNode = temp;
         } else {
-            D_800B4DC8_curMonkey->goalNode = (s32)Monkey_Rand_80032E50() % D_800B4DD8;
+            D_800B4DC8_curMonkey->goalNode = (s32)Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;
         }
     } else {
-        D_800B4DC8_curMonkey->goalNode = (s32)Monkey_Rand_80032E50() % D_800B4DD8;
+        D_800B4DC8_curMonkey->goalNode = (s32)Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;
     }
-    D_800B4DC0[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
+    D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
     D_800B4DC8_curMonkey->spreadCount = 1;
-    if (D_800AEC39 != 0) {
+    if (D_800AEC39_monkeyGoalDebug != 0) {
         func_800A3800(D_800A4A68, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);
     }
 }

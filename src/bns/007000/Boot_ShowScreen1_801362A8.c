@@ -13,8 +13,8 @@ typedef struct {
     s32 unk20;
 } Bar;
 
-extern Game D_800EC410;
-extern Bar D_800E3950;
+extern Game D_800EC410_game;
+extern Bar D_800E3950_cd;
 
 extern void func_80028900(Rect *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -27,7 +27,7 @@ extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 
-// Replaces the old "logo movies" guess: D_800A7200 list entries are {file, kind, dest} and kind 1 = TIM list (Load_HandleFile), so screens 1 and 2 are still images from HED files 0x11 and 0x12.
+// Replaces the old "logo movies" guess: D_800A7200_loadTables list entries are {file, kind, dest} and kind 1 = TIM list (Load_HandleFile), so screens 1 and 2 are still images from HED files 0x11 and 0x12.
 s32 Boot_ShowScreen1_801362A8(void) {
     Rect sp10;
     s32 var_s1;
@@ -48,12 +48,12 @@ s32 Boot_ShowScreen1_801362A8(void) {
     func_8002E540(0);
     Load_StartTable_80011104(0, 0);
 
-    D_800EC410.bufIdx = 1;
-    D_800EC410.prim = (void *)D_800EC410.db[D_800EC410.bufIdx].primBase; // the word after the OT
-    func_80028F1C(&D_800EC410.db[1].disp);
+    D_800EC410_game.bufIdx = 1;
+    D_800EC410_game.prim = (void *)D_800EC410_game.db[D_800EC410_game.bufIdx].primBase; // the word after the OT
+    func_80028F1C(&D_800EC410_game.db[1].disp);
     var_s1 = -1;
     var_s2 = 1;
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
 
     while (1) {
         Pad_Update_80013254(0);
@@ -63,7 +63,7 @@ s32 Boot_ShowScreen1_801362A8(void) {
                 var_s2 = 0;
             }
         }
-        if (D_800E3950.unk20 != 0) {
+        if (D_800E3950_cd.unk20 != 0) {
             if (var_s1 < 0) {
                 var_s1 = 0;
             }

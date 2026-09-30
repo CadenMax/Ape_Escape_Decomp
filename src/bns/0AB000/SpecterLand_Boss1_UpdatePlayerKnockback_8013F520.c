@@ -13,7 +13,7 @@ typedef struct {
 
 extern Player D_800EC2A0_player;
 extern SVECTOR D_801408EC;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void SpecterLand_Boss1_SpawnZap_8013E500(SVECTOR *, SVECTOR *, s32, s32, s32);
 
@@ -47,12 +47,12 @@ void SpecterLand_Boss1_UpdatePlayerKnockback_8013F520(void) {
         p->unk1E = p->unk1E * 7 / 8;
         p->unk20 = p->unk20 * 7 / 8;
         if ((c & 3) == 0) {
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            sp18.vx = a + (((D_800AE9D0 >> 8) - 0x80) * 2);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            sp18.vy = b - (D_800AE9D0 >> 8);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            sp18.vz = cc + (((D_800AE9D0 >> 8) - 0x80) * 2);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            sp18.vx = a + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            sp18.vy = b - (D_800AE9D0_rand1 >> 8);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            sp18.vz = cc + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
             SpecterLand_Boss1_SpawnZap_8013E500(&sp18, &D_801408EC, 1, 8, 0x20);
         }
     }

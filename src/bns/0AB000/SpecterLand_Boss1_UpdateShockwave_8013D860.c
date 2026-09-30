@@ -43,7 +43,7 @@ typedef struct {
 
 extern Boom D_80140900;
 extern Blk32 D_800B1C90;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern s32 D_801408C4;
 extern u8 D_80140394[];
 
@@ -97,7 +97,7 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
             Sound_PlaySE_800878D0(0x95);
         } else {
             for (j = 0; j < 4; j++) {
-                v.vx = (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 4;
+                v.vx = (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 4;
                 v.vy = -0x3800;
                 v.vz = 0x10B8;
                 Effect_SpawnFrom_8006974C(j / 2 + 0xC9, &v, D_80140394, 0);
@@ -107,8 +107,8 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
     }
     if (b->state == 3) {
         b->unk8 = -0x200;
-        b->unk10 = b->timer * 96 + 0x100 + (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 2;
-        b->unk12 = b->timer * 96 + (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 2;
+        b->unk10 = b->timer * 96 + 0x100 + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
+        b->unk12 = b->timer * 96 + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
         b->unk20 = D_800B1C90;
         b->unk1C += 0xFFFDFDFE;
         p = b;
@@ -132,21 +132,21 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
         sw = p->unk10;
         sh = p->unk12;
         sc = p->unk1C;
-        p->unk10 += (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
+        p->unk10 += (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
         p->unk1C = (p->unk1C & 0xFEFEFE) >> 1;
-        p->unk12 += (((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
+        p->unk12 += (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
         Effect_DrawRing_8006FA70(p);
         p->unk10 = sw;
         p->unk12 = sh;
         p->unk1C = sc;
-        ang = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0xFF) * 8 + 0x800;
+        ang = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0xFF) * 8 + 0x800;
         for (i = 0; i < 8; i++) {
             v.vx = (func_8002FC40(ang) * p->unk10) >> 12;
             v.vy = -0x3680;
             v.vz = ((func_8002FB70(ang) * p->unk10) >> 12) + 0x12B8;
             Effect_SpawnFrom_8006974C(i / 4 + 0xC9, &v, D_80140394, 0);
         }
-        if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x1F) == 0) {
+        if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F) == 0) {
             Sound_PlaySE_800878D0(0x95);
             Camera_Shake_80048A20(0);
         }

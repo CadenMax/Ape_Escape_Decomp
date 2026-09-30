@@ -15,14 +15,14 @@ typedef struct {
 } Hdr;
 
 extern CameraCtl D_800E6990_cameraCtl;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Hdr D_800AF200;
 extern CameraActor *D_800B4E00_cameras;
-extern s32 D_800B4E04;
+extern s32 D_800B4E04_radarTarget;
 extern s32 D_800A4DA0;
 extern SVECTOR D_800F4670_cameraEye[2];
 extern u8 D_800E7980_viewMatrix[];
-extern u8 D_800EC3F0[];
+extern u8 D_800EC3F0_cameraRot[];
 
 extern void Camera_SetGeomScreen_80046DA0(s32);
 extern void Camera_EndSlingshotAim_8004B530(void);
@@ -83,10 +83,10 @@ void Camera_InitRoom_80047774(void) {
     D_800E6990_cameraCtl.blend = 0;
     D_800E6990_cameraCtl.blendMode = 0;
     Camera_EndSlingshotAim_8004B530();
-    hdr = (Hdr *)D_800EC410.cameraData;
-    D_800E6990_cameraCtl.tblBase = (s32)D_800EC410.cameraTable;
+    hdr = (Hdr *)D_800EC410_game.cameraData;
+    D_800E6990_cameraCtl.tblBase = (s32)D_800EC410_game.cameraTable;
     base = (u8 *)hdr;
-    D_800E6990_cameraCtl.tblList = (CameraScriptRef *)((s32)D_800EC410.cameraTable + 8);
+    D_800E6990_cameraCtl.tblList = (CameraScriptRef *)((s32)D_800EC410_game.cameraTable + 8);
     if (hdr != (Hdr *)0x80154000 && hdr->magic == 0x4143 && hdr->unk2 == 0x4D) {
         *(u8 *)hdr = 0x78;
     } else {
@@ -117,9 +117,9 @@ void Camera_InitRoom_80047774(void) {
     D_800E6990_cameraCtl.dataBase = (u16 *)(base + hdr->unkE);
     D_800E6990_cameraCtl.dataList = (CameraScriptRef *)(D_800E6990_cameraCtl.dataBase + 4);
     D_800E6990_cameraCtl.eventCamCount = hdr->unk8;
-    D_800E6990_cameraCtl.eventCams = (u8 *)D_800EC410.cameraData + hdr->unkC;
+    D_800E6990_cameraCtl.eventCams = (u8 *)D_800EC410_game.cameraData + hdr->unkC;
     D_800E6990_cameraCtl.seqCamCount = hdr->unk6;
-    D_800E6990_cameraCtl.seqCams = (u8 *)D_800EC410.cameraData + hdr->unkA;
+    D_800E6990_cameraCtl.seqCams = (u8 *)D_800EC410_game.cameraData + hdr->unkA;
     ent = D_800E6990_cameraCtl.zones;
     cnt = D_800E6990_cameraCtl.dataBase;
     list = D_800E6990_cameraCtl.dataList;
@@ -152,7 +152,7 @@ void Camera_InitRoom_80047774(void) {
     for (k = 0; k < 12; k++) {
         D_800B4E00_cameras[k].type = 0;
     }
-    sv = D_800EC410.cameraEye;
+    sv = D_800EC410_game.cameraEye;
     e2 = D_800E6990_cameraCtl.zones;
     D_800E6990_cameraCtl.followCam = Camera_Create_80047204(1, &sv);
     D_800E6990_cameraCtl.lookCam = Camera_Create_80047204(2, &sv);
@@ -169,8 +169,8 @@ void Camera_InitRoom_80047774(void) {
     }
     D_800E6990_cameraCtl.selIdx = D_800E6990_cameraCtl.followCam;
     Camera_SetCurrent_80046DCC(D_800E6990_cameraCtl.followCam);
-    Camera_LookAt_80046690(&D_800F4670_cameraEye[0], &D_800F4670_cameraEye[1], D_800E7980_viewMatrix, D_800EC3F0, 0);
-    D_800B4E04 = 0;
+    Camera_LookAt_80046690(&D_800F4670_cameraEye[0], &D_800F4670_cameraEye[1], D_800E7980_viewMatrix, D_800EC3F0_cameraRot, 0);
+    D_800B4E04_radarTarget = 0;
     Camera_StopShake_80048A0C();
     EventCam_Clear_8004D110();
 }

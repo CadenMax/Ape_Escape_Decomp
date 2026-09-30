@@ -18,7 +18,7 @@ typedef struct Obj {
     s16 unk66;
 } Obj;
 
-extern s16 D_800E78A0;
+extern s16 D_800E78A0_zakoCount;
 extern u8 D_800E6A20_zako[];
 extern s32 D_8013F8B0;
 extern Thing *D_8013F8B4;
@@ -29,12 +29,12 @@ extern void Zako_LoadAnims_800520C8(Obj *, int);
 extern void Zako_AddFrameHook_800575A8(void *);
 extern void ZakoAI_Type16_UpdateShots_8013DAFC(void);
 
-// // The shot pool reuses the unused tail of the ZAKO array: 20-byte entries from slot D_800E78A0 on.
+// // The shot pool reuses the unused tail of the ZAKO array: 20-byte entries from slot D_800E78A0_zakoCount on.
 void ZakoAI_Type16_InitShots_8013D77C(void) {
     s32 i;
 
-    D_8013F8B4 = (Thing *)&D_800E6A20_zako[D_800E78A0 * 0xE4];
-    D_8013F8B0 = (u32)((0x10 - D_800E78A0) * 0xE4) / 20;
+    D_8013F8B4 = (Thing *)&D_800E6A20_zako[D_800E78A0_zakoCount * 0xE4];
+    D_8013F8B0 = (u32)((0x10 - D_800E78A0_zakoCount) * 0xE4) / 20;
     if (D_8013F8B0 >= 0x21) {
         D_8013F8B0 = 0x20;
     }

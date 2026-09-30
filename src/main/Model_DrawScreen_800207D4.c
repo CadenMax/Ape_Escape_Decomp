@@ -37,9 +37,9 @@ typedef struct {
     u16 unk28;
 } UnkEC060;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern UnkEC060 D_800EC060;
-extern s32 D_800E7DC0;
+extern s32 D_800E7DC0_projVerts;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
@@ -69,7 +69,7 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
     s = (Scratch *)0x1F800000;
     gte_ReadGeomScreen_r(h);
     gte_SetGeomScreen(0x148);
-    Model_ProjectRigid_800161E0(m, &mt, &D_800E7DC0);
+    Model_ProjectRigid_800161E0(m, &mt, &D_800E7DC0_projVerts);
     gte_SetGeomScreen(h);
     switch (s->unk3C8) {
     case 0:
@@ -89,7 +89,7 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
         func_8002FB20(&mt);
         Model_EnvMapUVsRigid_80016D80(m);
         s->unk3F4 = 1;
-        Model_DrawEnvMap_8001CE74(&D_800EC410.db[D_800EC410.bufIdx].otTerm, &D_800E7DC0, m);
+        Model_DrawEnvMap_8001CE74(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, &D_800E7DC0_projVerts, m);
         return;
     }
     s->unk3C6 = 0;
@@ -97,5 +97,5 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
     s->unk3F4 = 7;
     s->unk3C0 = D_800EC060.unk24;
     s->unk3C2 = D_800EC060.unk28;
-    Model_EmitPrims_800180D8(&D_800EC410.db[D_800EC410.bufIdx].otTerm, p, &D_800E7DC0);
+    Model_EmitPrims_800180D8(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, p, &D_800E7DC0_projVerts);
 }

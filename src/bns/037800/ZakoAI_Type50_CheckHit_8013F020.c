@@ -5,7 +5,7 @@ extern s32 D_80143168;
 extern s32 D_80143160;
 extern Zako D_800E6A20_zako[];
 extern u8 D_800B1D08[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_DisableCollision_80051E54(Zako *);
@@ -37,14 +37,14 @@ void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
         pos = r;
         Effect_Spawn_80069918(0x113, &pos);
         for (i = 0; i < 3; i++) {
-            t = D_800AE9D0 * 5 + 1;
-            D_800AE9D0 = t;
+            t = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = t;
             r.vx = (t >> 4) & 0xFF0;
-            t = D_800AE9D0 * 5 + 1;
-            D_800AE9D0 = t;
+            t = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = t;
             r.vy = (t >> 4) & 0xFF0;
-            t = D_800AE9D0 * 5 + 1;
-            D_800AE9D0 = t;
+            t = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = t;
             r.vz = (t >> 4) & 0xFF0;
             Effect_SpawnRings_800702E4(&pos, D_800B1D08, 1, i, &r);
         }

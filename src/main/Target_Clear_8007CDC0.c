@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s32 D_800F52B0[];
+extern s32 D_800F52B0_targets[];
 
 void Target_Clear_8007CDC0(void) {
     s32 *var_v0;
@@ -8,7 +8,7 @@ void Target_Clear_8007CDC0(void) {
     char *base;
 
     var_v1 = 0x1F;
-    base = (char *)D_800F52B0;
+    base = (char *)D_800F52B0_targets;
     var_v0 = (s32 *)(base + 0x7C);
     do {
         *var_v0 = 0;

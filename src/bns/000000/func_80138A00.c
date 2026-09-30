@@ -30,11 +30,11 @@ typedef struct {
     u16 pad2;
 } PolyFT4;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 // Adds one fixed POLY_FT4 (screen 0xDC,0xAA-0x16C,0xCE, uv 0x40,0xC0-0xFF,0xEF, tpage 0x2C, clut 0x3830, grey 0x80) at ot[1]; only caller command 25 during in-game scene 7.
 void func_80138A00(void) {
-    PolyFT4 *p = (PolyFT4 *)D_800EC410.prim;
+    PolyFT4 *p = (PolyFT4 *)D_800EC410_game.prim;
 
     p->len = 9;
     p->code = 0x2C;
@@ -61,11 +61,11 @@ void func_80138A00(void) {
     p->clut = 0x3830;
     p->code = (p->code & ~1) | 2;
     {
-        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = &buf->ot[1];
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
     }
-    D_800EC410.prim = (u8 *)(p + 1);
+    D_800EC410_game.prim = (u8 *)(p + 1);
 }

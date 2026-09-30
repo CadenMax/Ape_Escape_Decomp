@@ -18,7 +18,7 @@ typedef struct Obj {
     s16 unkC;
 } Obj;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_AndGateUpdate_8013F5D4(Obj *arg0) {
     u8 *e;
@@ -27,7 +27,7 @@ s32 Gimmick_AndGateUpdate_8013F5D4(Obj *arg0) {
     s32 t2;
 
     if (arg0->unk2 == 0) {
-        e = (u8 *)D_800EC410.spawnEntries;
+        e = (u8 *)D_800EC410_game.spawnEntries;
         p = (Entry *)(e + arg0->unkA * 24);
         t1 = p->unk2;
         if (t1 == 1) {

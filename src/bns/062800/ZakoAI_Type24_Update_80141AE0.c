@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern s32 D_80145D20;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void ZakoAI_Type24_InitPoint_801419DC(Zako *);
 extern void ZakoAI_Type24_ArmTimer_80141A38(Zako *);
@@ -29,8 +29,8 @@ void ZakoAI_Type24_Update_80141AE0(Zako *arg0) {
         }
         break;
     case 2:
-        temp = (D_800AE9D0 * 5) + 1;
-        D_800AE9D0 = temp;
+        temp = (D_800AE9D0_rand1 * 5) + 1;
+        D_800AE9D0_rand1 = temp;
         if (((temp >> 8) % 5) == 0) {
             ZakoAI_Type24_Spark_8014198C(arg0);
         }

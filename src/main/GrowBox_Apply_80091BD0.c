@@ -20,7 +20,7 @@ typedef struct Ctl80091AF8 {
     s16 unk8;
 } Ctl80091AF8;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
 
 s32 GrowBox_Apply_80091BD0(Item80091950 *arg0, Ctl80091AF8 *arg1) {
@@ -49,7 +49,7 @@ s32 GrowBox_Apply_80091BD0(Item80091950 *arg0, Ctl80091AF8 *arg1) {
         arg0->unk8 = tmp;
     }
     if (arg0->unkE >= 0) {
-        Matrix_FromScale_800147F0(&sp10, (MATRIX *)D_800B4E24[arg0->unkE].mtx);
+        Matrix_FromScale_800147F0(&sp10, (MATRIX *)D_800B4E24_roomModels[arg0->unkE].mtx);
     }
     return 0;
 }

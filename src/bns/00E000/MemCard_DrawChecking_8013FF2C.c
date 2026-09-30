@@ -8,7 +8,7 @@ typedef struct Item {
 } Item;
 
 extern Item D_801404A0[];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void MemCard_DrawText_80136000(u8 *, s32, s32, s32);
 
 s32 MemCard_DrawChecking_8013FF2C(s32 arg0) {
@@ -21,7 +21,7 @@ s32 MemCard_DrawChecking_8013FF2C(s32 arg0) {
         base = 0;
     }
     for (i = 0; i < 3; i++) {
-        if (D_801404A0[base + i].x != -2 || D_800EC410.frame % 20 < 11) {
+        if (D_801404A0[base + i].x != -2 || D_800EC410_game.frame % 20 < 11) {
             MemCard_DrawText_80136000(D_801404A0[base + i].data, D_801404A0[base + i].x, D_801404A0[base + i].y, 0);
         }
     }

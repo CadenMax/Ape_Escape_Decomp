@@ -17,10 +17,10 @@ typedef struct SparkSrc {
     u16 z;
 } SparkSrc;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Spark D_80143F08[];
 
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 void TVTower_SpawnDebris_8013D554(SparkSrc *src) {
     s32 i;

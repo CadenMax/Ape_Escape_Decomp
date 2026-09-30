@@ -26,7 +26,7 @@ typedef struct Particle {
 } Particle;
 
 extern Particle D_80144FD8[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 void SpecterLand_Boss2_SpawnChargeSparks_8013E098(Entity *arg0, s16 arg1, s16 arg2) {
     Vec3s sp0;
@@ -39,14 +39,14 @@ void SpecterLand_Boss2_SpawnChargeSparks_8013E098(Entity *arg0, s16 arg1, s16 ar
     for (; i >= 0; i--) {
         p = &D_80144FD8[i];
         p->unk6 = life;
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        p->unk7 = (D_800AE9D0 >> 8) & 3;
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        p->unk0 = arg0->x + (((D_800AE9D0 >> 8) - 0x80) * 4);
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        p->unk2 = arg0->y + (((D_800AE9D0 >> 8) - 0x80) * 4);
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        p->unk4 = arg0->z + (((D_800AE9D0 >> 8) - 0x80) * 4);
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        p->unk7 = (D_800AE9D0_rand1 >> 8) & 3;
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        p->unk0 = arg0->x + (((D_800AE9D0_rand1 >> 8) - 0x80) * 4);
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        p->unk2 = arg0->y + (((D_800AE9D0_rand1 >> 8) - 0x80) * 4);
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        p->unk4 = arg0->z + (((D_800AE9D0_rand1 >> 8) - 0x80) * 4);
         sp0.x = arg0->x - p->unk0;
         sp0.y = arg0->y - p->unk2;
         sp0.z = arg0->z - p->unk4;

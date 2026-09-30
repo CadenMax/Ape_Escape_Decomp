@@ -52,13 +52,13 @@ typedef struct Mdl {
     u16 unk4;
 } Mdl;
 
-extern Game D_800EC410;
-extern s16 D_800EC388;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern s16 D_800EC388_playerCookies;
+extern Pad D_800E53E0_pad;
 extern Fx D_800F51E0_gadgets;
 extern s32 D_800F51E8;
 extern Mdl *D_800EC160;
-extern MATRIX D_800F47F0[];
+extern MATRIX D_800F47F0_poseMats[];
 extern u16 D_800EC2FE_playerState;
 extern Player D_800EC2A0_player;
 
@@ -123,18 +123,18 @@ void DashHoop_Update_800987C0(void) {
     s32 m;
 
     sc = (Scr *)0x1F800000;
-    if (D_800EC410.freezeFlags & 1) {
+    if (D_800EC410_game.freezeFlags & 1) {
         func_80098EAC();
         return;
     }
-    if (D_800EC410.unk815A == 0xB || D_800EC388 == 0) {
+    if (D_800EC410_game.unk815A == 0xB || D_800EC388_playerCookies == 0) {
         sc->unk66 = 0;
         sc->unk7C = 0;
         sc->unk78 = 0;
     } else {
-        sc->unk66 = D_800E53E0.rightMag;
-        sc->unk78 = D_800E53E0.rightSpin;
-        sc->unk7C = D_800E53E0.rightTravel;
+        sc->unk66 = D_800E53E0_pad.rightMag;
+        sc->unk78 = D_800E53E0_pad.rightSpin;
+        sc->unk7C = D_800E53E0_pad.rightTravel;
     }
     f = &D_800F51E0_gadgets;
     switch (f->unk4) {
@@ -151,9 +151,9 @@ void DashHoop_Update_800987C0(void) {
         Matrix_Identity_8004639C(&sc->m);
         f->unk6 = 0;
         if (Gadget_CanUse_8007CAA8(4)) {
-            f->unk18 = (D_800E53E0.rightWorld.vx * sc->unk66) >> 13;
+            f->unk18 = (D_800E53E0_pad.rightWorld.vx * sc->unk66) >> 13;
             sc->m.t[0] = f->unk18;
-            f->unk1C = (D_800E53E0.rightWorld.vz * sc->unk66) >> 13;
+            f->unk1C = (D_800E53E0_pad.rightWorld.vz * sc->unk66) >> 13;
             sc->m.t[2] = f->unk1C;
             d = f->unk8;
             a = abs(sc->unk78);
@@ -174,7 +174,7 @@ void DashHoop_Update_800987C0(void) {
             f->unk1C = 0;
         }
         D_800F51E0_gadgets.unk1A = 0;
-        func_8002FF70(&sc->m, &D_800F47F0[D_800EC160->unk4], &sc->m);
+        func_8002FF70(&sc->m, &D_800F47F0_poseMats[D_800EC160->unk4], &sc->m);
         switch (D_800EC2FE_playerState) {
         case 0x31:
         case 0x32:
@@ -247,7 +247,7 @@ void DashHoop_Update_800987C0(void) {
         }
         g = &D_800F51E0_gadgets;
         g->unk8 = e;
-        ang = D_800EC410.frame << 8;
+        ang = D_800EC410_game.frame << 8;
         g->unkC = spawn(ang);
         ang += 0x514;
         g->unk10 = spawn(ang);

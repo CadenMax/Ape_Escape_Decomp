@@ -26,7 +26,7 @@ typedef struct Sub {
 extern struct BigThing {
     u8 pad0[0x8214];
     Sub *unk8214;
-} D_800EC410;
+} D_800EC410_game;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern s16 TiltPanel_UpdateBox_80092404(Actor *, Sub *);
@@ -35,7 +35,7 @@ extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 s32 Gimmick_TiltOnceUpdate_80141084(Actor *a) {
     Sub *s;
 
-    s = &D_800EC410.unk8214[a->unk4];
+    s = &D_800EC410_game.unk8214[a->unk4];
 
     if (a->unk2 == 1) {
         if (a->unk16 == 0) {

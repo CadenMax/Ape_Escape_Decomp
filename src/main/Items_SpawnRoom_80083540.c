@@ -27,7 +27,7 @@ typedef struct {
     u8 unkB[0xD];
 } Struct800BF060;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Struct800BF060 D_800BF060_items[];
 extern u8 D_800BF398[];
 extern u32 D_800BF378_itemsCollected[];
@@ -45,7 +45,7 @@ extern s32 Save_RoomCoinTaken_800849D4(s32);
 extern void Items_Spawn_80083914(s32, Vec3s16 *, s32, s32);
 
 // Spawns the room's pickups (the developers' "item.c") from its item file
-// D_800EC410+0x8250, whose header must read ".I" "TM". Items whose bit is set in
+// D_800EC410_game+0x8250, whose header must read ".I" "TM". Items whose bit is set in
 // D_800BF378_itemsCollected[sight_idx] are skipped. "sight_idx" (their error text:
 // "item.c: sight_idx overflow") is the room's index within its level, room id -
 // Level_FirstRoom_8009772C(level), and must be < 8.
@@ -57,13 +57,13 @@ void Items_SpawnRoom_80083540(void) {
     s32 idx;
     u32 bits;
 
-    h = D_800EC410.itemData;
+    h = D_800EC410_game.itemData;
     rec = h->recs;
     for (i = 0x1F; i >= 0; i--) {
         D_800BF060_items[i].unkA = 0;
         D_800BF398[i] = 0;
     }
-    if (D_800EC410.itemData == (Hdr *)0x80154000) {
+    if (D_800EC410_game.itemData == (Hdr *)0x80154000) {
         return;
     }
     if (h->unk0 != 0x492E) {
@@ -73,7 +73,7 @@ void Items_SpawnRoom_80083540(void) {
         return;
     }
     *(u8 *)h = 0x78;
-    idx = D_800EC410.room - Level_FirstRoom_8009772C(D_800EC410.level);
+    idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
     if (idx >= 8) {
         func_800A3800(D_800A6240);
         idx = 0;
@@ -89,7 +89,7 @@ void Items_SpawnRoom_80083540(void) {
         sp10.z = rec->z;
         if (!(bits & 1)) {
             if (rec->type == 4) {
-                if (Save_RoomCoinTaken_800849D4(D_800EC410.room) == 0) {
+                if (Save_RoomCoinTaken_800849D4(D_800EC410_game.room) == 0) {
                     Items_Spawn_80083914(4, &sp10, 0, i);
                     D_800BF398[i] = 1;
                 }
@@ -100,7 +100,7 @@ void Items_SpawnRoom_80083540(void) {
         }
         bits >>= 1;
     }
-    D_800BF3B8 = D_800B29E0[D_800EC410.level];
+    D_800BF3B8 = D_800B29E0[D_800EC410_game.level];
     if (D_800BF3B8 >= 5) {
         D_800BF3B8 = 4;
     }

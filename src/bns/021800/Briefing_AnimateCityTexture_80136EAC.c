@@ -16,8 +16,8 @@ typedef struct {
     s16 x, y, w, h;
 } RECT16;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern s32 D_8013BA34;
 
 extern void func_8002B3A0(u8 *, RECT16 *, s32, s32);
@@ -30,9 +30,9 @@ void Briefing_AnimateCityTexture_80136EAC(void) {
     s32 k;
     DrawBuf *buf;
 
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     t = D_8013BA34;
-    buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     if (t == 4) {
         r.w = 0x10;
@@ -57,7 +57,7 @@ void Briefing_AnimateCityTexture_80136EAC(void) {
             setaddr24(p, tt);
         }
         p += 0x18;
-        D_800EC410.prim = p;
+        D_800EC410_game.prim = p;
         return;
     }
     k = 0;
@@ -127,5 +127,5 @@ void Briefing_AnimateCityTexture_80136EAC(void) {
             p += 0x18;
         }
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

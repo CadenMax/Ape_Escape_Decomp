@@ -13,14 +13,14 @@ typedef struct StructAEA20 {
 } StructAEA20;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Struct4DB0 *D_800B4DB0;
+extern Struct4DB0 *D_800B4DB0_monParams;
 extern StructAEA20 D_800AEA20_monkeyActionInfo[];
 
 s32 Monkey_AnimId_80032EA4(void) {
     Monkey *p;
 
     p = D_800B4DC8_curMonkey;
-    if (((p->action == 3) || (p->action == 8)) && (D_800B4DB0[p->id].unk4 == 0)) {
+    if (((p->action == 3) || (p->action == 8)) && (D_800B4DB0_monParams[p->id].unk4 == 0)) {
         return 0;
     }
     p = D_800B4DC8_curMonkey;

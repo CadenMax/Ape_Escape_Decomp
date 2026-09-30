@@ -3,8 +3,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void SwingDoor_RotateBox_8008EDDC(RoomObj *, s16, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
@@ -22,8 +22,8 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
     if (idx < 0) {
         return 0;
     }
-    s = &D_800EC410.spawnEntries[idx];
-    e = &D_800EC410.roomObjs[s->roomObj];
+    s = &D_800EC410_game.spawnEntries[idx];
+    e = &D_800EC410_game.roomObjs[s->roomObj];
     switch (s->type) {
     case 101:
         switch (s->state) {
@@ -67,7 +67,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
             }
             if (other->state == 1) {
                 if (e->model >= 0) {
-                    D_800B4E24[e->model].areaMask = 0xFFFF;
+                    D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
                 }
                 s->state = 2;
             }
@@ -109,13 +109,13 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
         e->flags |= 0x8000;
         break;
     case 22:
-        if (D_800EC410.level == 6 || D_800EC410.room == 0x65) {
+        if (D_800EC410_game.level == 6 || D_800EC410_game.room == 0x65) {
             Sound_PlaySEAt_80087AF8(0xB0, e);
         }
     case 6:
         s->state = 1;
         if (e->model >= 0) {
-            D_800B4E24[e->model].areaMask = 0xFFFF;
+            D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
         }
         e->flags = (e->flags & 0xFFF0) | 2;
         break;
@@ -132,7 +132,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
         }
         Gimmick_Trigger_8008FD10(s->unkC, s);
         s->state = 2;
-        if (D_800EC410.room == 0x10) {
+        if (D_800EC410_game.room == 0x10) {
             Sound_PlaySE_800878D0(0xB0);
         }
         break;
@@ -154,7 +154,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
         } else {
             s->state = 2;
         }
-        if (D_800EC410.room == 0x15) {
+        if (D_800EC410_game.room == 0x15) {
             Sound_PlaySEAt_80087AF8(0x9B, e);
         }
         break;
@@ -162,7 +162,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
         if (other->state == 0 && s->state == 0) {
             s->state = 1;
         }
-        s = &D_800EC410.spawnEntries[idx + 1];
+        s = &D_800EC410_game.spawnEntries[idx + 1];
         if (other->state == 0 && s->state == 0) {
             s->state = 1;
         }
@@ -198,8 +198,8 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
         Gimmick_SwapModel_80090F34(e->model, x, x, y);
         break;
     case 30:
-        { SpawnEntry *t = &D_800EC410.spawnEntries[(s16)s->unk8]; t->state = 5; }
-        { SpawnEntry *t = &D_800EC410.spawnEntries[(s16)s->unkA]; t->state = 5; }
+        { SpawnEntry *t = &D_800EC410_game.spawnEntries[(s16)s->unk8]; t->state = 5; }
+        { SpawnEntry *t = &D_800EC410_game.spawnEntries[(s16)s->unkA]; t->state = 5; }
         break;
     case 41:
         if (s->state == 0) {

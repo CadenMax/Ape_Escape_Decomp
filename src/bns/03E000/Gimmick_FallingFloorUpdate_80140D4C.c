@@ -18,10 +18,10 @@ typedef struct Ctrl {
     s16 unk14;
 } Ctrl;
 
-extern Game D_800EC410;
-extern s16 D_800EC2F8;
+extern Game D_800EC410_game;
+extern s16 D_800EC2F8_playerFloorObj;
 extern Player D_800EC2A0_player;
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 func_800303E0(s32);
 
@@ -35,12 +35,12 @@ extern u8 D_800B1E04[];
 static inline void set_y(RoomObj *o, s16 y) {
     o->y = y;
     if (o->model >= 0) {
-        D_800B4E24[o->model].posY = y;
+        D_800B4E24_roomModels[o->model].posY = y;
     }
 }
 
 s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
-    RoomObj *o = &D_800EC410.roomObjs[ctrl->unk4];
+    RoomObj *o = &D_800EC410_game.roomObjs[ctrl->unk4];
     s32 dx, dy, dz;
     s32 d;
     s16 v;
@@ -48,7 +48,7 @@ s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
     switch (ctrl->state) {
     case 0:
         d = Gimmick_FallingFloorMonkeyOn_80141034(o);
-        if (D_800EC2F8 == ctrl->unk4 || d != 0) {
+        if (D_800EC2F8_playerFloorObj == ctrl->unk4 || d != 0) {
             ctrl->state = 1;
             ctrl->unk6 = 0;
         }
@@ -78,8 +78,8 @@ s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
                 v = o->baseY;
                 o->y = v;
                 if (o->model >= 0) {
-                    D_800B4E24[o->model].posY = v;
-                    D_800B4E24[o->model].areaMask = 0;
+                    D_800B4E24_roomModels[o->model].posY = v;
+                    D_800B4E24_roomModels[o->model].areaMask = 0;
                 }
             } else {
                 set_y(o, o->baseY + ctrl->unkC);
@@ -99,7 +99,7 @@ s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
             if (ctrl->unk10 == 0) {
                 o->flags &= 0x7FFF;
                 if (o->model >= 0) {
-                    D_800B4E24[o->model].areaMask = 0xFFFF;
+                    D_800B4E24_roomModels[o->model].areaMask = 0xFFFF;
                 }
             } else {
                 set_y(o, o->baseY);

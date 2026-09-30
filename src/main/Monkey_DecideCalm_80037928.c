@@ -21,7 +21,7 @@ typedef struct {
 } UnkAEA20;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern UnkB4DB0 *D_800B4DB0;
+extern UnkB4DB0 *D_800B4DB0_monParams;
 extern UnkAEA20 D_800AEA20_monkeyActionInfo[];
 
 extern void Monkey_RestartAnim_800331D0(void);
@@ -63,9 +63,9 @@ void Monkey_DecideCalm_80037928(void) {
         Monkey_RestartAnim_800331D0();
     } else if (Monkey_StartEdgeAction_80036CF0() == 0) {
         p = D_800B4DC8_curMonkey;
-        if (D_800B4DB0[p->id].unk2 == 0 && D_800B4DB0[p->id].unk4 == 0) {
-            if (D_800B4DB0[p->id].unk12 < p->targetDist &&
-                (u16)(Monkey_Rand_80032E50() % 100) >= D_800B4DB0[D_800B4DC8_curMonkey->id].unk8) {
+        if (D_800B4DB0_monParams[p->id].unk2 == 0 && D_800B4DB0_monParams[p->id].unk4 == 0) {
+            if (D_800B4DB0_monParams[p->id].unk12 < p->targetDist &&
+                (u16)(Monkey_Rand_80032E50() % 100) >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk8) {
                 Monkey_SetAction_80033240(0);
             } else {
                 Monkey_StartIdle_80036320();
@@ -77,7 +77,7 @@ void Monkey_DecideCalm_80037928(void) {
             if (c == 0x19) {
                 Monkey_SetAction_80033240(0x18);
             } else if ((c == 2 || Monkey_IsLookEnd_80033BBC() != 0) &&
-                       (u16)(Monkey_Rand_80032E50() % 100) < D_800B4DB0[D_800B4DC8_curMonkey->id].unk8) {
+                       (u16)(Monkey_Rand_80032E50() % 100) < D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk8) {
                 Monkey_StartIdle_80036320();
             } else if (D_800B4DC8_curMonkey->action == 2 &&
                        (u16)(Monkey_Rand_80032E50() % 100) < 10) {
@@ -87,7 +87,7 @@ void Monkey_DecideCalm_80037928(void) {
                     Monkey_SetAction_80033240(0x28);
                 }
             } else if (cond != 0) {
-                if (D_800B4DB0[D_800B4DC8_curMonkey->id].unkE < D_800B4DC8_curMonkey->targetDist) {
+                if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unkE < D_800B4DC8_curMonkey->targetDist) {
                     Monkey_SetAction_80033240(0x18);
                 } else {
                     Monkey_SetAction_80033240(0x19);

@@ -31,10 +31,10 @@ typedef struct {
     MATRIX *mats;
 } Model;
 
-extern Vert D_800E7DC0[];
+extern Vert D_800E7DC0_projVerts[];
 
 // Projects the model's vertices to the screen with the GTE (RTPT), one bone
-// group at a time with that bone's matrix, into D_800E7DC0.
+// group at a time with that bone's matrix, into D_800E7DC0_projVerts.
 void Model_ProjectVerts_80016A80(Model *arg0) {
     s32 i;
     s32 j;
@@ -48,7 +48,7 @@ void Model_ProjectVerts_80016A80(Model *arg0) {
     s32 xy1;
     s32 xy2;
 
-    out = D_800E7DC0;
+    out = D_800E7DC0_projVerts;
     mats = arg0->mats;
     v = arg0->verts;
     n = arg0->hdr->count;

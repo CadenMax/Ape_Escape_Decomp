@@ -2,14 +2,14 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
 s32 Gimmick_ToppleUpdate_8013F6FC(SpawnEntry *arg0) {
     RoomObj *e;
     u16 temp;
 
-    e = &D_800EC410.roomObjs[arg0->roomObj];
+    e = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 0:
         if ((e->unk34 != 0) || (e->unk36 != 0)) {

@@ -48,10 +48,10 @@ typedef struct {
     u8 unk3C;
 } StructB;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Actor D_80140470[];
 extern StructB D_801408C0;
-extern s16 D_800E6A7E[];
+extern s16 D_800E6A7E_zako0Status[];
 
 extern void SpecterLand_Boss1_BindPartModel_8013D10C(s32, Actor *, void **);
 extern void Collision_Set_80071EA4(s32, s32 *, Actor *);
@@ -70,8 +70,8 @@ void SpecterLand_Boss1_Init_8013D1AC(void) {
 
     i = 0;
     a = D_80140470;
-    h = D_800EC410.zakoData;
-    D_800E6A7E[0] = 0;
+    h = D_800EC410_game.zakoData;
+    D_800E6A7E_zako0Status[0] = 0;
     e = (Entry *)((u8 *)h + h->unk8);
     for (; i < 8; i++, a++) {
         SpecterLand_Boss1_BindPartModel_8013D10C(i, a, &a->unk70);

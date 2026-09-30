@@ -24,10 +24,10 @@ typedef struct {
     s32 unkC;
 } D_800DF898_t;
 
-extern Game D_800EC410;
-extern D_800DF898_t D_800DF898;
+extern Game D_800EC410_game;
+extern D_800DF898_t D_800DF898_debugText;
 extern s32 D_800DF8BC;
-extern s32 D_800DF8C0;
+extern s32 D_800DF8C0_debugTextTpage;
 
 extern void DebugText_PutChar_8008C514(s32);
 
@@ -47,19 +47,19 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
     s8 *s;
 
     width = 0;
-    ot = (Tag *)&D_800EC410.db[D_800EC410.bufIdx].otTerm;
-    if ((s16)D_800EC410.debugText == 0) {
+    ot = (Tag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+    if ((s16)D_800EC410_game.debugText == 0) {
         return;
     }
     va_start(ap, fmt);
-    D_800DF8C0 = 0x1F;
+    D_800DF8C0_debugTextTpage = 0x1F;
     D_800DF8BC = 0;
     i = 1;
     for (c = fmt[0]; c != 0; c = fmt[i++]) {
         switch (c) {
         case '\n':
-            D_800DF898.unk8 = 0;
-            D_800DF898.unkC++;
+            D_800DF898_debugText.unk8 = 0;
+            D_800DF898_debugText.unkC++;
             break;
         case '`':
             D_800DF8BC = fmt[i++] - '0';
@@ -87,7 +87,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
                     buf[n++] = 0xD;
                 }
                 if (width) {
-                    D_800DF898.unk8 += (width - n) * 8;
+                    D_800DF898_debugText.unk8 += (width - n) * 8;
                 }
                 for (n--; n >= 0; n--) {
                     DebugText_PutChar_8008C514(buf[n]);
@@ -126,10 +126,10 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
             break;
         }
     }
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     p->len = 1;
-    p->code = (D_800DF8C0 & 0x9FF) | 0xE1000200;
+    p->code = (D_800DF8C0_debugTextTpage & 0x9FF) | 0xE1000200;
     p->addr = ot->addr;
     ot->addr = (u32)p;
-    D_800EC410.prim = p + 1;
+    D_800EC410_game.prim = p + 1;
 }

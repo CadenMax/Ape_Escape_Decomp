@@ -18,8 +18,8 @@ extern void func_8002E7E0(void *);
 extern void Cd_LoadFileTable_80011CF8(void);
 extern void Game_DrawSyncCallback_8005CFE0(void);
 extern void Game_VSyncCallback_8005CF54(void);
-extern u8 D_800E5390[];
-extern s32 D_800E55A0;
+extern u8 D_800E5390_padBufs[];
+extern s32 D_800E55A0_padActionStickMode;
 
 void Game_InitSystem_8005CD70(void) {
     func_8002E750();
@@ -29,7 +29,7 @@ void Game_InitSystem_8005CD70(void) {
     func_80028220();
     Cd_InitManager_800110B0();
     Card_Init_80010AF0();
-    func_8002B960(D_800E5390, D_800E5390 + 0x22);
+    func_8002B960(D_800E5390_padBufs, D_800E5390_padBufs + 0x22);
     func_8002B4C0();
     func_8002F210(0);
     Pad_Setup_80012CA0(0);
@@ -37,6 +37,6 @@ void Game_InitSystem_8005CD70(void) {
     Gte_SetProjection_80020AA8();
     func_800285F4(Game_DrawSyncCallback_8005CFE0);
     func_8002E7E0(Game_VSyncCallback_8005CF54);
-    D_800E55A0 = 0;
+    D_800E55A0_padActionStickMode = 0;
     Cd_LoadFileTable_80011CF8();
 }

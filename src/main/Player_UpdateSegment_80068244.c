@@ -30,11 +30,11 @@ typedef struct {
 
 extern Player D_800EC2A0_player;
 extern u16 D_800EC2FE_playerState;
-extern AnimSet D_800F4EA0[];
-extern AnimEntry *D_800F4EA4;
-extern s32 D_800F4EA8;
-extern u8 D_800E69D6;
-extern Pad D_800E53E0;
+extern AnimSet D_800F4EA0_playerAnimSets[];
+extern AnimEntry *D_800F4EA4_playerStateTable;
+extern s32 D_800F4EA8_playerTransitions;
+extern u8 D_800E69D6_camSlingshotAim;
+extern Pad D_800E53E0_pad;
 extern u16 D_800E5558;
 
 extern void Camera_EndSlingshotAim_8004B530(void);
@@ -54,14 +54,14 @@ void Player_UpdateSegment_80068244(void) {
     s32 s;
 
     if (D_800EC2A0_player.state < 0x80) {
-        p = D_800F4EA4;
+        p = D_800F4EA4_playerStateTable;
     } else {
-        p = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk4;
+        p = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk4;
     }
     c = &D_800EC2A0_player;
     sp->unk48 = p;
-    sp->unk4C = D_800F4EA0[c->heldGadget + 1].unk8;
-    sp->unk50 = D_800F4EA0[c->heldGadget + 1].unkC;
+    sp->unk4C = D_800F4EA0_playerAnimSets[c->heldGadget + 1].unk8;
+    sp->unk50 = D_800F4EA0_playerAnimSets[c->heldGadget + 1].unkC;
     c->velZ = 0;
     c->velX = 0;
     c->velY = 0;
@@ -78,11 +78,11 @@ void Player_UpdateSegment_80068244(void) {
         c->posZ = (c->posZ + x) / 2;
     }
     c->animFrame++;
-    if (D_800E69D6 == 1) {
+    if (D_800E69D6_camSlingshotAim == 1) {
         Camera_EndSlingshotAim_8004B530();
     }
-    if (sp->unk80 == 0 && D_800E53E0.leftMag != 0) {
-        Vec_TurnTowardXZ_80066CF0(&D_800E53E0.leftWorld, &c->dir, 0x155);
+    if (sp->unk80 == 0 && D_800E53E0_pad.leftMag != 0) {
+        Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.leftWorld, &c->dir, 0x155);
     }
     s = 0;
     switch (D_800EC2FE_playerState) {
@@ -110,7 +110,7 @@ void Player_UpdateSegment_80068244(void) {
     }
     D_800EC2A0_player.segPos -= s;
     D_800EC2A0_player.segPos = (D_800EC2A0_player.segPos < 0) ? 0 : ((D_800EC2A0_player.segPos > 0x1000) ? 0x1000 : D_800EC2A0_player.segPos);
-    Player_CheckTransitions_80064A38(D_800F4EA8);
+    Player_CheckTransitions_80064A38(D_800F4EA8_playerTransitions);
     Player_CheckTransitions_80064A38(sp->unk4C);
     if ((sp->unk54 & sp->unk58 & 0xA) && (d = &D_800EC2A0_player)->state != 0x3D) {
         Player_SetState_80064268(0x35);

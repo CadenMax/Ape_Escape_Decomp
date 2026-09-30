@@ -9,7 +9,7 @@ typedef struct UnkAEA20 {
 
 extern Monkey *D_800B4DC8_curMonkey;
 extern UnkAEA20 D_800AEA20_monkeyActionInfo[];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Monkey_RestartAnim_800331D0(void);
 extern u16 Monkey_Rand_80032E50(void);
@@ -39,7 +39,7 @@ void Monkey_DecideAlert_80037570(void) {
     if (D_800B4DC8_curMonkey->alerted == 0) {
         D_800B4DC8_curMonkey->flags.b[1] = 0;
     }
-    if (func_80033A0C() != 0 && D_800EC410.exitReason.b != 3) {
+    if (func_80033A0C() != 0 && D_800EC410_game.exitReason.b != 3) {
         if (D_800B4DC8_curMonkey->action == 0xB) {
             Monkey_RestartAnim_800331D0();
         } else {

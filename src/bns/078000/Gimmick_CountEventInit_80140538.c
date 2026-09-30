@@ -20,12 +20,12 @@ typedef struct ActorList {
     Actor entries[1];
 } ActorList;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_CountEventInit_80140538(Entity *arg0) {
     ActorList *list;
 
-    list = (ActorList *)D_800EC410.spawnEntries;
+    list = (ActorList *)D_800EC410_game.spawnEntries;
     if (list->entries[arg0->unk8].unk16 > arg0->unkA) {
         arg0->unk2 = 2;
     } else {

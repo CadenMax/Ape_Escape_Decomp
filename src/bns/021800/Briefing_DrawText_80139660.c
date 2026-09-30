@@ -14,14 +14,14 @@ typedef struct {
     u32 *ot;
 } TextState;
 
-extern Packet *D_800EC414;
+extern Packet *D_800EC414_gamePrim;
 extern TextState D_8013B9D8_textCursor;
 extern u8 D_8013B61C_glyphWidths[];
 
 // Draws a glyph string (letters = ASCII - 0x31) at D_8013B9D8_textCursor with
 // the 16x16 font, advancing by D_8013B61C_glyphWidths.
 void Briefing_DrawText_80139660(u8 *text) {
-    Packet *p = D_800EC414;
+    Packet *p = D_800EC414_gamePrim;
     s32 x = D_8013B9D8_textCursor.x, y = D_8013B9D8_textCursor.y;
     u32 ch;
 
@@ -46,5 +46,5 @@ void Briefing_DrawText_80139660(u8 *text) {
         x += D_8013B61C_glyphWidths[ch];
     }
     D_8013B9D8_textCursor.x = x;
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

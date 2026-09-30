@@ -6,7 +6,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern s32 D_800EC2C8;
+extern s32 D_800EC2C8_playerPosY;
 extern s32 D_80140D50;
 extern s32 D_80140D48;
 
@@ -36,8 +36,8 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
         obj->flags.w |= 8;
     }
-    d = D_800EC2C8 - obj->posY;
-    if ((d >= 0 ? d : obj->posY - D_800EC2C8) < 0x600) {
+    d = D_800EC2C8_playerPosY - obj->posY;
+    if ((d >= 0 ? d : obj->posY - D_800EC2C8_playerPosY) < 0x600) {
         obj->size = 10;
     } else {
         obj->size = 0;

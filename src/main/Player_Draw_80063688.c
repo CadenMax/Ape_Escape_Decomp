@@ -54,23 +54,23 @@ typedef struct Scratch {
 } Scratch;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern CameraCtl D_800E6990_cameraCtl;
-extern u8 D_800E69C2;
-extern Pad D_800E53E0;
-extern SVECTOR D_800F4BF0[];
+extern u8 D_800E69C2_camLookMode;
+extern Pad D_800E53E0_pad;
+extern SVECTOR D_800F4BF0_boneAngles[];
 extern s32 D_800E7980_viewMatrix[];
-extern s32 D_800E7DC0[];
+extern s32 D_800E7DC0_projVerts[];
 extern s8 D_800EC392_heldGadget;
 extern St51E0 D_800F51E0_gadgets;
 extern St5290 D_800F5290;
-extern s16 D_800F4E8E;
-extern s16 D_800EC388;
+extern s16 D_800F4E8E_playerBlink;
+extern s16 D_800EC388_playerCookies;
 extern s32 D_800F52A0;
 extern Obj16 D_800EC1A0;
 extern M32 D_800E9F00;
-extern Obj16 D_800EC120[];
-extern M32 D_800E9D20[];
+extern Obj16 D_800EC120_gadgetModels[];
+extern M32 D_800E9D20_boneMats[];
 
 extern void Anim_BlendFrames_80014FC0(Player *, s32, s32, s32);
 extern s32 Anim_FramePtr_80015260(Player *, s32);
@@ -132,7 +132,7 @@ static inline void shadow(Player *p, Scratch *sc) {
     SVECTOR s1;
     Model_EnvMapUVs_80016BB4(p);
     sc->unk3F4 = 2;
-    Model_DrawEnvMap_8001CE74((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, p);
+    Model_DrawEnvMap_8001CE74((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, p);
     func_800A3820(&s1, 0, 8);
     s1.vx = p->posX;
     s1.vy = p->posY - 0xC0;
@@ -152,7 +152,7 @@ void Player_Draw_80063688(void) {
     St5290 *r;
     s32 x, y, z;
 
-    if (D_800EC410.playerMode == 0xC) {
+    if (D_800EC410_game.playerMode == 0xC) {
         return;
     }
     p = &D_800EC2A0_player;
@@ -187,13 +187,13 @@ void Player_Draw_80063688(void) {
         squash(q);
     }
 
-    if (D_800E69C2 == 1) {
-        D_800F4BF0[3].vy -= D_800E53E0.stick.b[2] * 4;
-        D_800F4BF0[3].vz -= D_800E53E0.stick.b[3] * 4;
+    if (D_800E69C2_camLookMode == 1) {
+        D_800F4BF0_boneAngles[3].vy -= D_800E53E0_pad.stick.b[2] * 4;
+        D_800F4BF0_boneAngles[3].vz -= D_800E53E0_pad.stick.b[3] * 4;
     }
-    Model_BuildBoneMats_80015524(q, D_800EC410.playerMode == 6 ? 7 : 3);
+    Model_BuildBoneMats_80015524(q, D_800EC410_game.playerMode == 6 ? 7 : 3);
     Model_ProjectVerts_80016A80(q);
-    if ((q->area >> 12) == 1 && (D_800EC410.cameraArea >> 12) != 1) {
+    if ((q->area >> 12) == 1 && (D_800EC410_game.cameraArea >> 12) != 1) {
         x = (u16)q->posX;
         y = (u16)q->waterY;
         z = (u16)q->posZ;
@@ -205,21 +205,21 @@ void Player_Draw_80063688(void) {
         gte_ldv0(&sc->unk10);
         gte_rtps();
         gte_ReadSXY2(sxy);
-        Model_WobbleBelowWater_8001F454(D_800E7DC0, ((Sub0 *)D_800EC2A0_player.model)->unk6, sxy >> 16);
+        Model_WobbleBelowWater_8001F454(D_800E7DC0_projVerts, ((Sub0 *)D_800EC2A0_player.model)->unk6, sxy >> 16);
     }
 
     w = &D_800EC2A0_player;
     if (w->unk102 != 0) {
         shadow(w, sc);
     } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1) {
-        if (D_800F4E8E <= 0 || !(D_800F4E8E & 1)) {
+        if (D_800F4E8E_playerBlink <= 0 || !(D_800F4E8E_playerBlink & 1)) {
             Light_SetMode_80015D78(2, w->colour[0] << 4, w->colour[1] << 4, w->colour[2] << 4);
             if (*(s32 *)w->colour != *(s32 *)w->colourTarget) {
                 w->colour[0] = Math_StepToward_800463C4(w->colour[0], w->colourTarget[0], 4);
                 w->colour[1] = Math_StepToward_800463C4(w->colour[1], w->colourTarget[1], 4);
                 w->colour[2] = Math_StepToward_800463C4(w->colour[2], w->colourTarget[2], 4);
             }
-            Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, w);
+            Model_Draw_80017CF4((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, w);
             Light_SetMode_80015D78(3, 0, 0, 0);
         }
     }
@@ -231,10 +231,10 @@ void Player_Draw_80063688(void) {
             Gadget_StopSounds_8007A1E0(4);
         }
     } else if (Player_IsSwimming_80068BDC() != 0) {
-        Model_ProjectRigid_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
-        Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC1A0);
-        if (D_800E6990_cameraCtl.lookMode != 1 && (D_800E53E0.held & D_800E53E0.changed & 0x400) &&
-            D_800EC388 > 0 && D_800F52A0 == 0) {
+        Model_ProjectRigid_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0_projVerts);
+        Model_Draw_80017CF4((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC1A0);
+        if (D_800E6990_cameraCtl.lookMode != 1 && (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400) &&
+            D_800EC388_playerCookies > 0 && D_800F52A0 == 0) {
             Swim_CaptureShotStart_8007C678();
         }
         if (D_800F52A0 > 0) {
@@ -250,9 +250,9 @@ void Player_Draw_80063688(void) {
         }
         switch (D_800EC392_heldGadget) {
         default:
-            e = &D_800EC120[D_800EC392_heldGadget];
-            Model_ProjectRigid_800161E0(e, &D_800E9D20[e->unk0->unk4], D_800E7DC0);
-            Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
+            e = &D_800EC120_gadgetModels[D_800EC392_heldGadget];
+            Model_ProjectRigid_800161E0(e, &D_800E9D20_boneMats[e->unk0->unk4], D_800E7DC0_projVerts);
+            Model_Draw_80017CF4((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
             break;
         case 4:
             DashHoop_Update_800987C0();

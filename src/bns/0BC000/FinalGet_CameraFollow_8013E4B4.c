@@ -24,7 +24,7 @@ extern Pos D_80142338;
 extern Player D_800EC2A0_player;
 extern State D_80142320;
 extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69D6;
+extern u8 D_800E69D6_camSlingshotAim;
 extern s32 FinalGet_CameraPhase2_8013E8A8(s32);
 extern void func_80030200(s16 *, s16 *);
 extern s32 func_8002FC40(s32);
@@ -92,7 +92,7 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 arg0) {
             sp->tz = (obj->z + D_800EC2A0_player.posZ * 3) / 4;
         }
     }
-    if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
+    if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
         func_8004AF98(arg0);
     }
     Camera_EaseAt_80047578(arg0, 8, 0x10, 8);

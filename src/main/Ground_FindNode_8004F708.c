@@ -14,9 +14,9 @@ typedef struct {
     s16 unk12;
 } Node;
 
-extern Game D_800EC410;
-extern Node *D_800B8DB4;
-extern s16 *D_800B8DB0;
+extern Game D_800EC410_game;
+extern Node *D_800B8DB4_groundNodes;
+extern s16 *D_800B8DB0_groundGrid;
 
 Node *Ground_FindNode_8004F708(s16 *p) {
     s32 hx;
@@ -30,9 +30,9 @@ Node *Ground_FindNode_8004F708(s16 *p) {
     s32 k;
     s32 t;
 
-    hx = D_800EC410.gridHalfX;
+    hx = D_800EC410_game.gridHalfX;
     if (-hx < p[0] && p[0] < hx) {
-        hz = D_800EC410.gridHalfZ;
+        hz = D_800EC410_game.gridHalfZ;
         if (-hz < p[2] && p[2] < hz) {
             if (p[1] <= 0) {
                 goto start;
@@ -41,25 +41,25 @@ Node *Ground_FindNode_8004F708(s16 *p) {
     }
     return 0;
 start:
-    D_800B8DB4 = D_800EC410.floorNodes;
-    D_800B8DB0 = D_800EC410.areaGrid;
+    D_800B8DB4_groundNodes = D_800EC410_game.floorNodes;
+    D_800B8DB0_groundGrid = D_800EC410_game.areaGrid;
     gx = (p[0] + hx) / 512;
     gz = (p[2] + hz) / 512;
     y = -p[1] / 512;
-    k = D_800B8DB0[D_800EC410.gridW * gz + gx];
+    k = D_800B8DB0_groundGrid[D_800EC410_game.gridW * gz + gx];
     if (k < 0) {
         return 0;
     }
     idx = k;
-    n = (Node *)(idx * 20 + (s32)D_800B8DB4);
+    n = (Node *)(idx * 20 + (s32)D_800B8DB4_groundNodes);
     t = n->y;
     res = 0;
     goto test;
 body:
-    if (y < D_800B8DB4[idx].y) {
+    if (y < D_800B8DB4_groundNodes[idx].y) {
         goto done;
     }
-    n = &D_800B8DB4[idx];
+    n = &D_800B8DB4_groundNodes[idx];
     if (n->y + n->h / 512 - 1 >= y) {
         goto found;
     }
@@ -67,7 +67,7 @@ body:
     if (idx < 0) {
         goto done;
     }
-    n = (Node *)(idx * 20 + (s32)D_800B8DB4);
+    n = (Node *)(idx * 20 + (s32)D_800B8DB4_groundNodes);
     t = n->y;
 test:
     if (y != t) {

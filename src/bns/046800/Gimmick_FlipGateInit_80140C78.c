@@ -2,7 +2,7 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 typedef struct Arg {
     s16 unk0;
@@ -29,22 +29,22 @@ s32 Gimmick_FlipGateInit_80140C78(Arg *arg0) {
         arg0->unk2 = 0;
         t = arg0->unkC;
         if (t >= 0) {
-            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->flags = (e->flags & 0xFFF0) | 1;
         }
         t = arg0->unkE;
         if (t >= 0) {
-            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->flags |= 0x8000;
         }
         t = arg0->unk10;
         if (t >= 0) {
-            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->flags = (e->flags & 0xFFF0) | 1;
         }
         t = arg0->unk12;
         if (t >= 0) {
-            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->flags |= 0x8000;
         }
         arg0->unk6 = 0;
@@ -52,22 +52,22 @@ s32 Gimmick_FlipGateInit_80140C78(Arg *arg0) {
         arg0->unk2 = 2;
         t = arg0->unkC;
         if (t >= 0) {
-            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->flags |= 0x8000;
         }
         t = arg0->unkE;
         if (t >= 0) {
-            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->flags = (e->flags & 0xFFF0) | 1;
         }
         t = arg0->unk10;
         if (t >= 0) {
-            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->flags |= 0x8000;
         }
         t = arg0->unk12;
         if (t >= 0) {
-            e = (RoomObj *)((u8 *)D_800EC410.roomObjs + t * 0x38);
+            e = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->flags = (e->flags & 0xFFF0) | 1;
         }
         arg0->unk6 = 0x400;

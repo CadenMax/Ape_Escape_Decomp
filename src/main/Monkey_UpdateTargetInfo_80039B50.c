@@ -8,7 +8,7 @@ typedef struct Struct800B4DB8 {
 } Struct800B4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Struct800B4DB8 *D_800B4DB8;
+extern Struct800B4DB8 *D_800B4DB8_monkeyTarget;
 
 extern s32 Monkey_IsIdleOrLooking_80033B30(void);
 extern void Monkey_UpdateDest_80035494(void);
@@ -19,6 +19,6 @@ void Monkey_UpdateTargetInfo_80039B50(void) {
     if (Monkey_IsIdleOrLooking_80033B30() == 0) {
         Monkey_UpdateDest_80035494();
     }
-    D_800B4DC8_curMonkey->targetDist = Vec_Distance_800346A4(&D_800B4DC8_curMonkey->posX, &D_800B4DB8->unk24);
+    D_800B4DC8_curMonkey->targetDist = Vec_Distance_800346A4(&D_800B4DC8_curMonkey->posX, &D_800B4DB8_monkeyTarget->unk24);
     D_800B4DC8_curMonkey->targetAngle = Monkey_TargetAngle_8003457C();
 }

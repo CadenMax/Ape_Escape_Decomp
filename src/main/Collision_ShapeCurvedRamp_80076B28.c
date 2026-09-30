@@ -29,7 +29,7 @@ typedef struct {
     s32 z;
 } XZ;
 
-extern Pl *D_800B2194;
+extern Pl *D_800B2194_collisionPos;
 extern s32 Ground_CurvedRampHeight_8004F9A4(StructA *, Pl *, StructC *, XZ *);
 extern void Ground_CurvedRampCentre_8004FE68(StructA *, XZ *);
 extern s32 func_800303E0(s32);
@@ -51,19 +51,19 @@ s32 Collision_ShapeCurvedRamp_80076B28(StructA *arg0, StructC *arg1, StructC *ar
     s32 nx;
     s32 nz;
 
-    h = Ground_CurvedRampHeight_8004F9A4(arg0, D_800B2194, arg1, &q);
+    h = Ground_CurvedRampHeight_8004F9A4(arg0, D_800B2194_collisionPos, arg1, &q);
     if (h < 0) {
         return 0;
     }
     h = arg0->unk2 - h;
-    if (D_800B2194->y < h + 0x40) {
+    if (D_800B2194_collisionPos->y < h + 0x40) {
         return 0;
     }
     Ground_CurvedRampCentre_8004FE68(arg0, &p);
     r1 = arg0->unk6 - arg0->unk24;
     dx = arg0->unk24;
     r2 = dx + arg0->unk6;
-    dist = func_800303E0((p.x - D_800B2194->x) * (p.x - D_800B2194->x) + (p.z - D_800B2194->z) * (p.z - D_800B2194->z));
+    dist = func_800303E0((p.x - D_800B2194_collisionPos->x) * (p.x - D_800B2194_collisionPos->x) + (p.z - D_800B2194_collisionPos->z) * (p.z - D_800B2194_collisionPos->z));
     if (dist == 0) {
         dist = 1;
     }
@@ -73,8 +73,8 @@ s32 Collision_ShapeCurvedRamp_80076B28(StructA *arg0, StructC *arg1, StructC *ar
         } else {
             m = arg0->unk8;
         }
-        t = D_800B2194->y - arg1->unk8;
-        if (t < arg0->unk2 && arg0->unk2 - m < D_800B2194->y) {
+        t = D_800B2194_collisionPos->y - arg1->unk8;
+        if (t < arg0->unk2 && arg0->unk2 - m < D_800B2194_collisionPos->y) {
             arg2->unkC = arg0->unk2 - t;
             return 1;
         }
@@ -82,17 +82,17 @@ s32 Collision_ShapeCurvedRamp_80076B28(StructA *arg0, StructC *arg1, StructC *ar
     }
     if (dist < r2) {
         k = r2 - r1 - arg1->unk0;
-        dx = D_800B2194->x - p.x;
+        dx = D_800B2194_collisionPos->x - p.x;
         nx = k * dx / dist;
-        dz = D_800B2194->z - p.z;
+        dz = D_800B2194_collisionPos->z - p.z;
         nz = k * dz / dist;
         if (nx == dx && nz == dz) {
-            if (p.x < D_800B2194->x) {
+            if (p.x < D_800B2194_collisionPos->x) {
                 nx--;
             } else {
                 nx++;
             }
-            if (D_800B2194->z > p.z) {
+            if (D_800B2194_collisionPos->z > p.z) {
                 nz--;
             } else {
                 nz++;
@@ -100,24 +100,24 @@ s32 Collision_ShapeCurvedRamp_80076B28(StructA *arg0, StructC *arg1, StructC *ar
         }
     } else {
         k = r2 + r1 + arg1->unk0;
-        dx = D_800B2194->x - p.x;
+        dx = D_800B2194_collisionPos->x - p.x;
         nx = k * dx / dist;
-        dz = D_800B2194->z - p.z;
+        dz = D_800B2194_collisionPos->z - p.z;
         nz = k * dz / dist;
         if (nx == dx && nz == dz) {
-            if (p.x < D_800B2194->x) {
+            if (p.x < D_800B2194_collisionPos->x) {
                 nx++;
             } else {
                 nx--;
             }
-            if (D_800B2194->z > p.z) {
+            if (D_800B2194_collisionPos->z > p.z) {
                 nz++;
             } else {
                 nz--;
             }
         }
     }
-    ((s32 *)arg2)[0] = p.x + nx - D_800B2194->x;
-    ((s32 *)arg2)[2] = p.z + nz - D_800B2194->z;
+    ((s32 *)arg2)[0] = p.x + nx - D_800B2194_collisionPos->x;
+    ((s32 *)arg2)[2] = p.z + nz - D_800B2194_collisionPos->z;
     return 1;
 }

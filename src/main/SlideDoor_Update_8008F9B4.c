@@ -3,8 +3,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern s32 SlideDoor_Move_8008FBB0(RoomObj *, s16, s16);
 extern s32 Gimmick_ActorInBox_8008EC38(RoomObj *, s32, s16 *);
@@ -13,7 +13,7 @@ extern void RoomObj_PlaySurfaceSE_8008EBC4(RoomObj *);
 s32 SlideDoor_Update_8008F9B4(SpawnEntry *arg0) {
     RoomObj *e;
 
-    e = &D_800EC410.roomObjs[arg0->roomObj];
+    e = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 3:
         if (Gimmick_ActorInBox_8008EC38(e, 2, &arg0->unkE) != 0) {
@@ -33,7 +33,7 @@ s32 SlideDoor_Update_8008F9B4(SpawnEntry *arg0) {
                 arg0->state = 1;
             }
             if (e->model >= 0) {
-                D_800B4E24[e->model].areaMask = 0;
+                D_800B4E24_roomModels[e->model].areaMask = 0;
             }
         } else {
             SlideDoor_Move_8008FBB0(e, arg0->unk8, 0x20);
@@ -43,7 +43,7 @@ s32 SlideDoor_Update_8008F9B4(SpawnEntry *arg0) {
         if (Gimmick_ActorInBox_8008EC38(e, 2, &arg0->unkE) == 0) {
             arg0->state = 2;
             if (e->model >= 0) {
-                D_800B4E24[e->model].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
             }
         }
         break;

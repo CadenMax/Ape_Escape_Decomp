@@ -16,14 +16,14 @@ typedef struct Struct7860 {
 } Struct7860;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern Struct7860 D_800E7860;
+extern Game D_800EC410_game;
+extern Struct7860 D_800E7860_zakoGen;
 
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 func_8002FC40(s32 arg0);
 extern s32 func_8002FB70(s32 arg0);
 
-// // Moves the zako's room object (roomObj) to D_800E7860+8..C and turns it to the player's facing (+turnStep while turnLeft); from Zako_Draw / Zako_UpdateHidden
+// // Moves the zako's room object (roomObj) to D_800E7860_zakoGen+8..C and turns it to the player's facing (+turnStep while turnLeft); from Zako_Draw / Zako_UpdateHidden
 void Zako_UpdateRoomObj_80051760(Zako *arg0) {
     s32 angle;
     s32 temp;
@@ -33,11 +33,11 @@ void Zako_UpdateRoomObj_80051760(Zako *arg0) {
         temp = angle + arg0->turnStep + 0x1000;
         angle = temp % 0x1000;
     }
-    D_800EC410.roomObjs[arg0->roomObj].unk2A = func_8002FC40(angle);
-    D_800EC410.roomObjs[arg0->roomObj].unk2C = 0;
-    D_800EC410.roomObjs[arg0->roomObj].unk2E = func_8002FB70(angle);
-    D_800EC410.roomObjs[arg0->roomObj].x = D_800E7860.unk8;
-    D_800EC410.roomObjs[arg0->roomObj].y =
-        D_800E7860.unkA + D_800EC410.roomObjs[arg0->roomObj].sizeY;
-    D_800EC410.roomObjs[arg0->roomObj].z = D_800E7860.unkC;
+    D_800EC410_game.roomObjs[arg0->roomObj].unk2A = func_8002FC40(angle);
+    D_800EC410_game.roomObjs[arg0->roomObj].unk2C = 0;
+    D_800EC410_game.roomObjs[arg0->roomObj].unk2E = func_8002FB70(angle);
+    D_800EC410_game.roomObjs[arg0->roomObj].x = D_800E7860_zakoGen.unk8;
+    D_800EC410_game.roomObjs[arg0->roomObj].y =
+        D_800E7860_zakoGen.unkA + D_800EC410_game.roomObjs[arg0->roomObj].sizeY;
+    D_800EC410_game.roomObjs[arg0->roomObj].z = D_800E7860_zakoGen.unkC;
 }

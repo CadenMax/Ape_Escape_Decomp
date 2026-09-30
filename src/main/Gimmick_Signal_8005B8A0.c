@@ -3,8 +3,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Gimmick_Trigger_8008FD10(s32, SpawnEntry *);
@@ -20,8 +20,8 @@ s32 Gimmick_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
 
     if (idx < 0)
         return -1;
-    o = &D_800EC410.spawnEntries[idx];
-    d = &D_800EC410.roomObjs[o->roomObj];
+    o = &D_800EC410_game.spawnEntries[idx];
+    d = &D_800EC410_game.roomObjs[o->roomObj];
     switch (cmd) {
     case 0:
         break;
@@ -37,14 +37,14 @@ s32 Gimmick_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
             d->flags |= 0x8000;
             Sound_PlaySEAt_80087AF8(0x75, d);
             if (o->unk10 >= 0 && d->model >= 0)
-                RoomModel_BindFromTable_80015CE8(&D_800B4E24[d->model], o->unk10);
+                RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[d->model], o->unk10);
         }
         break;
     case 2:
         if (o->state == 0) {
             o->state = 1;
             o->unk6 = o->unkA;
-            if (D_800EC410.room == 0x29) {
+            if (D_800EC410_game.room == 0x29) {
                 Sound_PlaySEAt_80087AF8(0xAC, d);
                 func_8013D358(d->x, d->y, d->z);
             } else {
@@ -64,7 +64,7 @@ s32 Gimmick_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
     case 7:
         o->state = 1;
         EventCam_Start_8004D3BC(0);
-        D_800EC410.freezeFlags = 7;
+        D_800EC410_game.freezeFlags = 7;
         break;
     case 5:
         o->unk10 = 1;

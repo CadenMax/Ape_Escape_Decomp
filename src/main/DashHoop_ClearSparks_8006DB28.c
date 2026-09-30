@@ -5,13 +5,13 @@ typedef struct {
     unsigned short flags;
 } Entry;
 
-extern Entry D_800F4F90[];
+extern Entry D_800F4F90_hoopSparks[];
 
-// // Clears the timers of the 40 Dash Hoop sparks D_800F4F90. Called by func_8006AA10 and Gadget_Switch.
+// // Clears the timers of the 40 Dash Hoop sparks D_800F4F90_hoopSparks. Called by func_8006AA10 and Gadget_Switch.
 void DashHoop_ClearSparks_8006DB28(void)
 {
     int count = 39;
-    Entry *entry = D_800F4F90;
+    Entry *entry = D_800F4F90_hoopSparks;
     do {
         entry->flags &= 0xFFE0;
         entry++;

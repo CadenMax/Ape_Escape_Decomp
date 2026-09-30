@@ -28,9 +28,9 @@ typedef struct Block {
     u8 data[0x4078];
 } Block;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Entity D_80141950[16];
-extern u8 D_800E7DC0[];
+extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
@@ -73,7 +73,7 @@ void ZakoAI_Type40_UpdateDebris_8013DB40(void) {
                 func_80030E80(e->unk14, &scale);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
-                Model_DrawEnvOrLit_80016EDC((Block *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
+                Model_DrawEnvOrLit_80016EDC((Block *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
             }
         }
     }

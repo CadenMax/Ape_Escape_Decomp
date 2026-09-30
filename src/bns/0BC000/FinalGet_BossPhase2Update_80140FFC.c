@@ -60,8 +60,8 @@ extern u8 D_80142322;
 extern u8 D_80142323;
 extern SVECTOR D_80142318;
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern u16 D_800AE9D0;
+extern Game D_800EC410_game;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80141F88[];
 
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -98,7 +98,7 @@ extern void FinalGet_FloorDebrisUpdate_801409D4(void);
 extern void FinalGet_ChargeLinesUpdate_8013F06C(Obj *);
 extern void FinalGet_OrbsUpdate_801400F4(void);
 
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 // // At hp 0 the boss is re-registered as collision type 3 (monkey). The net's capture contact then reaches Game_Transition(0x21), which runs FinalGet_CaptureStart.
 void FinalGet_BossPhase2Update_80140FFC(void) {
@@ -131,9 +131,9 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
     v10.vz = D_800EC2A0_player.posZ - D_80142318.vz;
     dist = func_800303E0(func_80030200(&v10, &v10));
     if ((D_80142320.state >= 0x16 && D_80142320.state < 0x19) || (o->unk7C == 0 && D_80142320.unk8 == 0)) {
-        if ((D_800EC410.frame & 3) == 0) {
+        if ((D_800EC410_game.frame & 3) == 0) {
             Effect_SpawnFrom_8006974C(0xD0, &D_80142318, D_80141F88, 0);
-        } else if ((D_800EC410.frame & 3) == 2) {
+        } else if ((D_800EC410_game.frame & 3) == 2) {
             Effect_SpawnFrom_8006974C(0xD1, &D_80142318, D_80141F88, 0);
         }
     }

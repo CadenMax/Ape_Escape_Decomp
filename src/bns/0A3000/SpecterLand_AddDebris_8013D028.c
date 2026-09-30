@@ -18,7 +18,7 @@ typedef struct {
     s16 unk6;
 } Struct8013D6B8;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Struct80144590 D_80144590[];
 extern s16 Ground_GetHeight_80043420(s16, s16, s16);
 
@@ -38,14 +38,14 @@ void SpecterLand_AddDebris_8013D028(Struct8013D6B8 *arg0, s32 arg1) {
 
     for (i = 15; i >= 0; i--) {
         if (D_80144590[i].unkB == 0) {
-            D_80144590[i].unkB = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x1F) + 0x28;
+            D_80144590[i].unkB = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F) + 0x28;
             D_80144590[i].unk6 = temp;
-            D_80144590[i].unk0 = x + ((s32) (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 4);
-            D_80144590[i].unk2 = y - ((s32) (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 4);
-            D_80144590[i].unk4 = z + ((s32) (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 4);
-            D_80144590[i].unk8 = (s32) (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 8;
-            D_80144590[i].unk9 = -((s32) (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x1F)) - 0x18;
-            D_80144590[i].unkA = (s32) (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 8;
+            D_80144590[i].unk0 = x + ((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 4);
+            D_80144590[i].unk2 = y - ((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 4);
+            D_80144590[i].unk4 = z + ((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 4);
+            D_80144590[i].unk8 = (s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 8;
+            D_80144590[i].unk9 = -((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F)) - 0x18;
+            D_80144590[i].unkA = (s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 8;
             count--;
             if (count == 0) {
                 break;

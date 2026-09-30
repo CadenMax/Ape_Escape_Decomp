@@ -33,10 +33,10 @@ typedef struct {
     s32 unk10;
 } Unk800F5B60;
 
-extern Game D_800EC410;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern Pad D_800E53E0_pad;
 extern Unk800EC060 D_800EC060;
-extern Unk800F5B60 D_800F5B60;
+extern Unk800F5B60 D_800F5B60_cutsceneReq;
 extern Movie D_8013C2B4[];
 extern s32 D_8013C4FC;
 extern u8 D_8013C0EC[];
@@ -45,7 +45,7 @@ extern s32 D_8013C514;
 extern s32 D_8013C524;
 extern u32 D_8013C2C0;
 extern void *D_8013C228;
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern void (*D_8013C21C[])(u16 *, u16 *);
 
 extern void Gfx_WaitFlip_8005DEBC(void);
@@ -109,7 +109,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
     cnt = flag;
     Gfx_WaitFlip_8005DEBC();
     D_8013C4FC = func_800315F0();
-    if (D_800F5B60.unk8 == 0) {
+    if (D_800F5B60_cutsceneReq.unk8 == 0) {
         func_800A3800(D_8013C0EC);
         func_800A37E0(1);
     }
@@ -117,23 +117,23 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
     mode = 0x120;
     Cutscene_SetLetterboxClip_801378D8();
     Cutscene_StreamInit_80136000(0, 0);
-    Cutscene_LoadObjects_8013998C(D_800F5B60.unk8);
+    Cutscene_LoadObjects_8013998C(D_800F5B60_cutsceneReq.unk8);
     switch (arg0) {
     case 1:
     case 3:
     case 8:
-        D_800F5B60.unkC = D_800F5B60.unk10;
+        D_800F5B60_cutsceneReq.unkC = D_800F5B60_cutsceneReq.unk10;
         break;
     case 12:
-        buf = Mem_Smalloc_8008C17C(D_800EC410.modelCount);
-        for (i = D_800EC410.modelCount - 1; i >= 0; i--) {
-            buf[i] = (*D_800B4E24[i].model & 0xF0000) >> 16;
-            *D_800B4E24[i].model |= 0xF0000;
+        buf = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount);
+        for (i = D_800EC410_game.modelCount - 1; i >= 0; i--) {
+            buf[i] = (*D_800B4E24_roomModels[i].model & 0xF0000) >> 16;
+            *D_800B4E24_roomModels[i].model |= 0xF0000;
         }
         break;
     }
-    if (D_800F5B60.unkC != 0) {
-        Cutscene_LoadText_8013A910(D_800F5B60.unkC);
+    if (D_800F5B60_cutsceneReq.unkC != 0) {
+        Cutscene_LoadText_8013A910(D_800F5B60_cutsceneReq.unkC);
     }
     if (arg0 == 6) {
         D_8013C228 = Cutscene_CmdSetCameraScaled_80138114;
@@ -160,7 +160,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
     Cutscene_ClearScreens_80137AC4();
     D_8013C524 = 2;
     t = func_8002E540(-1);
-    D_800EC410.frame = 1;
+    D_800EC410_game.frame = 1;
     while (1) {
         Gfx_SwapBuffers_8005DF78();
         p = sp10;
@@ -170,7 +170,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
         }
         func_80016F54();
         Hud_Draw_8005E120();
-        if (D_800EC410.room != 0x46) {
+        if (D_800EC410_game.room != 0x46) {
             StageActor_Update_8005AD08();
         }
         Effects_Update_80069C4C();
@@ -179,11 +179,11 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
         if (p[1] == 0xFFFF) {
             break;
         }
-        if (D_8013C2C0 != 0 && D_800EC410.frame >= D_8013C2C0) {
+        if (D_8013C2C0 != 0 && D_800EC410_game.frame >= D_8013C2C0) {
             goto fail;
         }
         func_80025ED0(sp10);
-        D_800EC410.frame++;
+        D_800EC410_game.frame++;
         while (Cutscene_StreamNext_80136E68(&sp10, &sp14) != 0) {
         }
         if (flag) {
@@ -202,17 +202,17 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
         func_800286EC(0);
         n = t;
         func_8002E540(D_8013C524);
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         t = func_8002E540(-1);
         cnt += t - n;
         if (cnt >= 3) {
             flag = 1;
         }
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Pad_Update_80013254(0);
         prev = pad;
-        pad = (u16)D_800E53E0.held | (D_800E53E0.held2 << 16);
+        pad = (u16)D_800E53E0_pad.held | (D_800E53E0_pad.held2 << 16);
         if (prev != pad && (pad & 0x860)) {
 fail:
             Cutscene_EndInGame_80137950(x, buf);
@@ -221,10 +221,10 @@ fail:
     }
     func_800286EC(0);
     func_8002E540(D_8013C524);
-    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-    func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
-    D_800EC410.bufIdx ^= 1;
+    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
+    D_800EC410_game.bufIdx ^= 1;
     Cutscene_EndInGame_80137950(x, buf);
     Gfx_SwapBuffers_8005DF78();
     return 0;

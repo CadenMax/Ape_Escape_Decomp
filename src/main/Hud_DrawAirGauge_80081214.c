@@ -21,10 +21,10 @@ typedef struct {
     s16 x3, y3;
 } PolyF4;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
-extern s16 D_800F4E88;
+extern s16 D_800F4E88_hudAir;
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 
@@ -40,8 +40,8 @@ void Hud_DrawAirGauge_80081214(void) {
     s32 ns;
     s32 nc;
 
-    p = (PolyF4 *)D_800EC410.prim;
-    ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx] + 0x4000);
+    p = (PolyF4 *)D_800EC410_game.prim;
+    ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
     ((Sprt *)p)->len = 5;
     ((Sprt *)p)->code = 0x67;
     ((Sprt *)p)->x = 0x118;
@@ -53,7 +53,7 @@ void Hud_DrawAirGauge_80081214(void) {
     ((Sprt *)p)->mode = 0xE100023A;
     ((Sprt *)p)->u = 0;
     addp(ot, p);
-    n = D_800F4E88;
+    n = D_800F4E88_hudAir;
     p = (PolyF4 *)((u8 *)p + sizeof(Sprt));
     if (n < 150) {
         color = 0xFF;
@@ -84,5 +84,5 @@ void Hud_DrawAirGauge_80081214(void) {
         c = nc;
         a += 0x40;
     }
-    D_800EC410.prim = (u8 *)p;
+    D_800EC410_game.prim = (u8 *)p;
 }

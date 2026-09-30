@@ -26,10 +26,10 @@ typedef struct Snd {
 } Snd;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Struct4DB0 *D_800B4DB0;
-extern Game D_800EC410;
-extern s32 D_800E7DC0;
-extern Tbl D_800AEC94[];
+extern Struct4DB0 *D_800B4DB0_monParams;
+extern Game D_800EC410_game;
+extern s32 D_800E7DC0_projVerts;
+extern Tbl D_800AEC94_monkeyAttackSlots[];
 extern u8 D_800AECD8[];
 extern Snd D_800F46F0[];
 extern Snd D_800F4770;
@@ -85,19 +85,19 @@ void Monkey_Draw_80039EF4(void) {
         Model_BuildBoneMats_80015524(D_800B4DC8_curMonkey, 3);
         Model_ProjectVerts_80016A80(D_800B4DC8_curMonkey);
         if (func_80033A0C() != 0) {
-            Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, D_800B4DC8_curMonkey);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey);
         } else if (D_800B4DC8_curMonkey->lod == 3) {
-            Model_DrawWithClut_80017DB4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, D_800B4DC8_curMonkey, 0);
+            Model_DrawWithClut_80017DB4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey, 0);
         } else {
             Monkey_UpdateLamp_80039C58();
-            a = (u8 *)D_800EC410.db[D_800EC410.bufIdx].ot;
-            Model_DrawWithClut_80017DB4(a + 0x10, &D_800E7DC0, D_800B4DC8_curMonkey,
-                          D_800B4DC8_curMonkey->lampTex + D_800B4DB0[D_800B4DC8_curMonkey->id].unk0);
+            a = (u8 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+            Model_DrawWithClut_80017DB4(a + 0x10, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey,
+                          D_800B4DC8_curMonkey->lampTex + D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk0);
         }
-        if (D_800EC410.room == 0x46) {
+        if (D_800EC410_game.room == 0x46) {
             Monkey_DrawAttached_80039E70(&D_800F4770);
         }
-        if (D_800EC410.room == 0x24) {
+        if (D_800EC410_game.room == 0x24) {
             if (D_800B4DC8_curMonkey->action == 0x1A) {
                 snd = &D_800EC240;
                 if (D_800B4DC8_curMonkey->loopSnd1 == -1) {
@@ -114,8 +114,8 @@ void Monkey_Draw_80039EF4(void) {
         }
         if (D_800B4DC8_curMonkey->action != 0x1E && D_800B4DC8_curMonkey->action != 0x20) {
             for (i = 0; i < 8; i++) {
-                if (D_800B4DB0[D_800B4DC8_curMonkey->id].unk1C[i].unk2 != 0) {
-                    k = D_800AEC94[i].unk2;
+                if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk1C[i].unk2 != 0) {
+                    k = D_800AEC94_monkeyAttackSlots[i].unk2;
                     if (k != -1) {
                         Monkey_DrawAttached_80039E70(&D_800F46F0[k]);
                     }
@@ -123,7 +123,7 @@ void Monkey_Draw_80039EF4(void) {
             }
         }
         if (func_80033A0C() == 0 && D_800B4DC8_curMonkey->lod != 3) {
-            Monkey_DrawAttached_80039E70(&D_800F46F0[D_800AECD8[D_800B4DB0[D_800B4DC8_curMonkey->id].unk0 >> 6]]);
+            Monkey_DrawAttached_80039E70(&D_800F46F0[D_800AECD8[D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk0 >> 6]]);
         }
     }
 }

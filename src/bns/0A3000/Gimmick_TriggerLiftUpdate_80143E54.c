@@ -3,8 +3,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Sound_StopSE_80088144(s32, s32);
@@ -16,7 +16,7 @@ s32 Gimmick_TriggerLiftUpdate_80143E54(SpawnEntry *arg0) {
     RoomObj *ent;
     s16 mode;
 
-    ent = &D_800EC410.roomObjs[arg0->roomObj];
+    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
     mode = arg0->state;
     if (mode == 1) {
         goto case1;
@@ -61,7 +61,7 @@ shared:
 
 tail:
     if (ent->model >= 0) {
-        D_800B4E24[ent->model].posY = ent->y;
+        D_800B4E24_roomModels[ent->model].posY = ent->y;
     }
     if (arg0->unk8 >= 0) {
         Gimmick_CarryLinked_80094C4C(arg0->unk8, ent, &arg0->unk10);

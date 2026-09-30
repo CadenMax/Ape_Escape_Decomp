@@ -3,7 +3,7 @@
 extern s16 D_8013AF7A;
 extern s16 D_8013AF8E;
 extern s16 D_8013AF94;
-extern s32 D_800E5548;
+extern s32 D_800E5548_padRepeat;
 
 extern void MemCard_DrawMenuTitle_8013FB60(s16);
 extern void func_80139D08(void);
@@ -30,7 +30,7 @@ s16 MemCard_MenuUpdate_80137454(void) {
             return D_8013AF7A;
         }
         temp_a0 = D_8013AF94 == 0;
-        if (D_800E5548 == 0x8000) {
+        if (D_800E5548_padRepeat == 0x8000) {
             temp_v0 = (u16)D_8013AF7A - 1;
             D_8013AF7A = temp_v0;
             if (temp_v0 < temp_a0) {
@@ -39,7 +39,7 @@ s16 MemCard_MenuUpdate_80137454(void) {
                 Sound_PlaySE_800878D0(0);
             }
         }
-        if (D_800E5548 == 0x2000) {
+        if (D_800E5548_padRepeat == 0x2000) {
             temp_v0_2 = (u16)D_8013AF7A + 1;
             D_8013AF7A = temp_v0_2;
             if (temp_v0_2 >= 3) {

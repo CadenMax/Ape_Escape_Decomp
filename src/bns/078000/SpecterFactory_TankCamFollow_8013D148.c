@@ -42,8 +42,8 @@ typedef struct Spad {
 
 extern void Camera_TrackFocus_80048DF0(Entity *);
 extern void Camera_ReadDpad_8004925C(Entity *);
-extern u32 D_800E5538;
-extern u8 D_800EC300[];
+extern u32 D_800E5538_padHeld;
+extern u8 D_800EC300_playerDir[];
 extern void Matrix_FromDirUp_80014AA4(void *, void *, MATRIX *, s32);
 extern void func_800300D0(MATRIX *, MyVec *, MyVec *);
 extern s32 func_8002FC40(s32);
@@ -64,14 +64,14 @@ void SpecterFactory_TankCamFollow_8013D148(Entity *a) {
     Camera_TrackFocus_80048DF0(a);
     a->unk38 = (a->unk38 * 3 + 0x400) / 4;
     Camera_ReadDpad_8004925C(a);
-    if (!(D_800E5538 & 0xA000)) {
+    if (!(D_800E5538_padHeld & 0xA000)) {
         a->unk4C = (a->unk4C * 3) / 4;
     }
     d = a->unk4C + 0x1000;
     a->unk40 = (a->unk48 + d) % 0x1000;
     a->unk34 = 0;
     a->unk32 = 0;
-    Matrix_FromDirUp_80014AA4(D_800EC300, D_800EC300 + 8, &mtx, 0);
+    Matrix_FromDirUp_80014AA4(D_800EC300_playerDir, D_800EC300_playerDir + 8, &mtx, 0);
     vec.vx = 0;
     vec.vy = 0;
     vec.vz = -a->unk38;

@@ -13,7 +13,7 @@ typedef struct Unk80B4DB8 {
 } Unk80B4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Unk80B4DB8 *D_800B4DB8;
+extern Unk80B4DB8 *D_800B4DB8_monkeyTarget;
 
 extern s32 Monkey_AnimJustStarted_80033AEC(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
@@ -27,7 +27,7 @@ void MonkeyAct_Notice_80040190(void) {
 
     if (Monkey_AnimJustStarted_80033AEC() != 0) {
         self = D_800B4DC8_curMonkey;
-        other = D_800B4DB8;
+        other = D_800B4DB8_monkeyTarget;
         self->dir.vx = other->unk24 - self->posX;
         self->dir.vy = 0;
         self->dir.vz = other->unk2C - self->posZ;

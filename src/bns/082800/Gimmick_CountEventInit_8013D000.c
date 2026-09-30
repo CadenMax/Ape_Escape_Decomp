@@ -14,12 +14,12 @@ typedef struct Unk8013D000 {
     s16 unk10;
 } Unk8013D000;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s32 Gimmick_Trigger_8008FD10(s16, Unk8013D000 *);
 
 s32 Gimmick_CountEventInit_8013D000(Unk8013D000 *arg0) {
-    SpawnEntry *ptr = &D_800EC410.spawnEntries[arg0->unk8];
+    SpawnEntry *ptr = &D_800EC410_game.spawnEntries[arg0->unk8];
 
     if (ptr->count > arg0->unkA) {
         Gimmick_Trigger_8008FD10(arg0->unkE, arg0);

@@ -6,7 +6,7 @@ typedef struct Vec8 {
     s16 vx, vy, vz, pad;
 } Vec8;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 /* two overlay entry points that share one load address (level 0x51 / 0x52) */
 extern void D_8013D6B8(s32, s32, s32);
 extern void D_8013D6B8_lvl52(s32, s32, s32);
@@ -44,9 +44,9 @@ void ZakoAI_Type3A_80055194(Zako *o) {
         o->flags.w |= 8;
     }
     if ((o->contact >> 28) == 0xB) {
-        if (D_800EC410.room == 0x51) {
+        if (D_800EC410_game.room == 0x51) {
             fn = D_8013D6B8;
-        } else if (D_800EC410.room == 0x52) {
+        } else if (D_800EC410_game.room == 0x52) {
             fn = D_8013D6B8_lvl52;
         } else {
             fn = D_80141418;

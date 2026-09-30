@@ -25,7 +25,7 @@ typedef struct Unk8005815CSub2 {
     s16 unk26;
 } Unk8005815CSub2;
 
-extern Struct800BD260 D_800BD260[];
+extern Struct800BD260 D_800BD260_hitShapes[];
 extern s16 D_800BEE60[];
 extern void Collision_ClearShape_800722EC(Struct800BD260 *);
 
@@ -37,7 +37,7 @@ Unk8005815CSub2 *Collision_AllocShape_80072280(void) {
 
     i = 0;
     val = 1;
-    p = D_800BD260;
+    p = D_800BD260_hitShapes;
     q = D_800BEE60;
     while (i < 0x80) {
         i++;

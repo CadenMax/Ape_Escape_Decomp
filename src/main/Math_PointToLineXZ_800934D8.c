@@ -38,7 +38,7 @@ typedef struct Obj {
 } Obj;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);

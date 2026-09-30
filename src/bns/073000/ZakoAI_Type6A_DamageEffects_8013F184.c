@@ -2,7 +2,7 @@
 #include "zako.h"
 #include "game.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void ZakoAI_Type6A_DamageSpark_8013EF18(Zako *);
 extern void ZakoAI_Type6A_DamageSmoke_8013F084(Zako *);
 extern void ZakoAI_Type6A_DamageZigzag_8013F01C(Zako *);
@@ -13,7 +13,7 @@ void ZakoAI_Type6A_DamageEffects_8013F184(Zako *arg0) {
     if (arg0->state == 0xD) {
         return;
     }
-    if ((D_800EC410.frame & 1) == 0) {
+    if ((D_800EC410_game.frame & 1) == 0) {
         return;
     }
     temp_v1 = arg0->life;

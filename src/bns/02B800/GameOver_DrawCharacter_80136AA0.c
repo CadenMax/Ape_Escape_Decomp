@@ -43,8 +43,8 @@ typedef struct UnkD {
 extern UnkA D_80136F88;
 extern UnkB D_80137010;
 extern s32 D_80137060;
-extern u8 D_800E7DC0;
-extern Game D_800EC410;
+extern u8 D_800E7DC0_projVerts;
+extern Game D_800EC410_game;
 
 extern void func_80030200(s32 *, UnkD *);
 extern void Matrix_FromDirXZ_80014824(UnkD *, s32);
@@ -83,6 +83,6 @@ void GameOver_DrawCharacter_80136AA0(void) {
         }
         Model_PoseBones_800157A0(p, 1);
         Model_ProjectVerts_80016A80(p);
-        Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
     }
 }

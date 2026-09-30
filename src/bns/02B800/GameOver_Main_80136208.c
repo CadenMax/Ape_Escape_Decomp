@@ -48,13 +48,13 @@ typedef struct {
     s32 frame;
 } Cam;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Unk800EC060 D_800EC060;
 extern Rect16 D_80136DF0;
 extern s16 D_80136E30;
 extern u8 D_80136E34[];
 extern Cam D_80137010;
-extern s32 D_800E3950;
+extern s32 D_800E3950_cd;
 
 extern void Mem_Init_8008C0FC(void);
 extern void Gfx_InitBuffers_8005D00C(void);
@@ -98,9 +98,9 @@ s32 GameOver_Main_80136208(void) {
     Gfx_InitBuffers_8005D00C();
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
-    D_800EC410.bufIdx = 0;
-    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+    D_800EC410_game.bufIdx = 0;
+    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     func_8002E540(0);
     D_80136E30 = 0;
     GameOver_PickVariant_80136C94();
@@ -135,8 +135,8 @@ s32 GameOver_Main_80136208(void) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
-        p = (SprtT *)D_800EC410.prim;
-        ot = D_800EC410.ot;
+        p = (SprtT *)D_800EC410_game.prim;
+        ot = D_800EC410_game.ot;
         p->len = 5;
         p->code = 0x65;
         p->y = 0x20;
@@ -148,27 +148,27 @@ s32 GameOver_Main_80136208(void) {
         p->v = 0;
         p->clut = 0x3C1B;
         addp(ot + 0xFFF, p);
-        D_800EC410.prim = (u8 *)(p + 1);
+        D_800EC410_game.prim = (u8 *)(p + 1);
         GameOver_DrawSpinModels_801368CC();
         GameOver_DrawCharacter_80136AA0();
-        t = (TileP *)D_800EC410.prim;
+        t = (TileP *)D_800EC410_game.prim;
         t->u.rgbc = 0;
         t->len = 3;
         t->u.c.code = 0x60;
         t->xy = 0;
         t->wh = 0x1000180;
-        ot2 = &D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF];
+        ot2 = &D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF];
         addp(ot2, t);
-        D_800EC410.prim = (u8 *)(t + 1);
-        if (GameOver_CheckExit_80136724() < 0 && D_800E3950 == 0) {
+        D_800EC410_game.prim = (u8 *)(t + 1);
+        if (GameOver_CheckExit_80136724() < 0 && D_800E3950_cd == 0) {
             break;
         }
         func_800286EC(0);
         func_8002E540(0);
-        D_800EC410.frame++;
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        D_800EC410_game.frame++;
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
         n = D_80137010.steps;
         if (n > 0) {
@@ -184,15 +184,15 @@ s32 GameOver_Main_80136208(void) {
         GameOver_LookAt_80136000(&D_80137010.pos, &D_80137010.tgt);
         D_80137010.frame++;
     }
-    D_800EC410.gameMode = 0xD;
+    D_800EC410_game.gameMode = 0xD;
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
     func_8002E540(0);
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
     Gfx_InitBuffers_8005D00C();
-    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     func_8002E540(0);
     return 0;
 }

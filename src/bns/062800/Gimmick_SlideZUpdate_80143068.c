@@ -12,10 +12,10 @@ typedef struct Anim {
     s16 unkC;
 } Anim;
 
-extern Game D_800EC410;
-extern s16 D_800AFB00;
+extern Game D_800EC410_game;
+extern s16 D_800AFB00_slideZFlag;
 
-// D_800AFB00 (cleared by Gimmicks_ClearSavedStates) carries this across rooms: Gimmick_HideOnFlagInit (room 0x2D) and Gimmick_SpinOnFlagInit (room 0x2E) read it.
+// D_800AFB00_slideZFlag (cleared by Gimmicks_ClearSavedStates) carries this across rooms: Gimmick_HideOnFlagInit (room 0x2D) and Gimmick_SpinOnFlagInit (room 0x2E) read it.
 s32 Gimmick_SlideZUpdate_80143068(Anim *arg0) {
     RoomObj *ent;
     SpawnEntry *sub;
@@ -24,17 +24,17 @@ s32 Gimmick_SlideZUpdate_80143068(Anim *arg0) {
     s32 v;
     s32 st;
 
-    ent = &D_800EC410.roomObjs[arg0->unk4];
+    ent = &D_800EC410_game.roomObjs[arg0->unk4];
     st = arg0->unk2;
     if (st != 1) {
         if (st < 2) {
             if (st == 0) {
-                sub = &D_800EC410.spawnEntries[arg0->unk8];
+                sub = &D_800EC410_game.spawnEntries[arg0->unk8];
                 v = sub->state;
                 if (v == 1) {
                     arg0->unk2 = v;
                     arg0->unk6 = 0;
-                    D_800AFB00 = v;
+                    D_800AFB00_slideZFlag = v;
                 }
             }
         }

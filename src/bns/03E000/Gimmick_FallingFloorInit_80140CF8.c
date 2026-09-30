@@ -2,10 +2,10 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_FallingFloorInit_80140CF8(SpawnEntry *arg0) {
-    RoomObj *e = &D_800EC410.roomObjs[arg0->roomObj];
+    RoomObj *e = &D_800EC410_game.roomObjs[arg0->roomObj];
 
     e->flags = (e->flags & 0xFFF0) | 1;
     e->baseY = e->y;

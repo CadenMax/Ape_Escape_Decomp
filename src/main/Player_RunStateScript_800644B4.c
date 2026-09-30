@@ -46,10 +46,10 @@ typedef struct Payload {
 } Payload;
 
 extern Player D_800EC2A0_player;
-extern Game4410 D_800F4410;
+extern Game4410 D_800F4410_gameHi;
 extern Cam D_800F51E0_gadgets;
-extern MATRIX D_800F47F0;
-extern s32 (*D_800B035C[])(void);
+extern MATRIX D_800F47F0_poseMats;
+extern s32 (*D_800B035C_playerScriptCallbacks[])(void);
 extern void (*D_800B048C_playerActions[])(void);
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -62,7 +62,7 @@ extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Gadget_SpawnHitSpheres_8007C4C8(void *, s32, s32, s32);
 
 // Per-state script interpreter for Spike: its opcodes include 4 (call from
-// D_800B035C) and 5 (run a player action from D_800B048C_playerActions).
+// D_800B035C_playerScriptCallbacks) and 5 (run a player action from D_800B048C_playerActions).
 void Player_RunStateScript_800644B4(AnimEntry *tbl, u8 *script) {
     SVECTOR sv;
     Player *pl;
@@ -84,12 +84,12 @@ void Player_RunStateScript_800644B4(AnimEntry *tbl, u8 *script) {
     signed long long matrixBase;
 
     pl = &D_800EC2A0_player;
-    tb = D_800B035C;
-    m = &D_800F47F0;
-    g = &D_800F4410;
+    tb = D_800B035C_playerScriptCallbacks;
+    m = &D_800F47F0_poseMats;
+    g = &D_800F4410_gameHi;
     cam = &D_800F51E0_gadgets;
     /* Keep the address addition wide: GCC 2.8.1 then rematerializes the
-     * high half and uses addiu for D_800F47F0 in case 3. */
+     * high half and uses addiu for D_800F47F0_poseMats in case 3. */
     matrixBase = 0x800F0000LL;
     p = script;
     off = 4;

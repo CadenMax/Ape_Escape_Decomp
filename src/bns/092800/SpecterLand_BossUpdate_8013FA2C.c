@@ -67,9 +67,9 @@ extern u8 D_80141881;
 extern s32 D_8014188C;
 extern s32 D_80141890;
 extern Player D_800EC2A0_player;
-extern s32 D_800EC2C4;
-extern u16 D_800AE9D0;
-extern s16 D_800E6A7E;
+extern s32 D_800EC2C4_playerPosX;
+extern u16 D_800AE9D0_rand1;
+extern s16 D_800E6A7E_zako0Status;
 extern Pos4 D_80142730;
 extern u8 D_80141708[];
 extern u8 D_80141640[];
@@ -78,7 +78,7 @@ extern u8 D_80141858[];
 extern u8 D_801416B4[];
 extern u8 D_80141804[];
 extern u8 D_8014175C[];
-extern u8 D_800B4E48[];
+extern u8 D_800B4E48_playerBodyPoint[];
 
 extern void SpecterLand_BossSetState_8013EF00(s32);
 extern void SpecterLand_BossSetAnim_8013EF0C(Obj *, s32);
@@ -122,7 +122,7 @@ extern void SpecterLand_BossBombsUpdate_8013F6F8(void);
 extern void SpecterLand_BossSeekersUpdate_8013E2BC(void);
 extern void SpecterLand_BossPushSpike_8013F0E0(void);
 
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 // Room 0x46 boss (stage-actor update hook 4): fires bomb volleys and homing seekers, charges into the wall at z -0xE80 and is stunned; hitting the weak point D_801422F8 while stunned costs 1 of 5 hp.
 void SpecterLand_BossUpdate_8013FA2C(void) {
@@ -527,7 +527,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
         break;
     case 25:
         if (--D_80141880.unkC == 0) {
-            D_800E6A7E = 1;
+            D_800E6A7E_zako0Status = 1;
             o->unk84 = 0;
         }
         if (D_80141880.unkC == 0x76) {
@@ -677,7 +677,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
                 SpecterLand_BossSetAnim_8013EF0C(o, 3);
                 o->unk7B = 1;
                 D_80141880.unkC = 0x14;
-                if (o->x > D_800EC2C4) {
+                if (o->x > D_800EC2C4_playerPosX) {
                     o->unk88 = 0x80;
                 } else {
                     o->unk88 = -0x80;
@@ -716,7 +716,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
                 D_80141880.unk4 = v98.vx / 32;
                 D_80141880.unk6 = 0;
                 D_80141880.unk8 = v98.vz / 32;
-                Effect_Spawn_80069918(0x112, D_800B4E48);
+                Effect_Spawn_80069918(0x112, D_800B4E48_playerBodyPoint);
             }
             Camera_Shake_80048A20(0);
             Sound_PlaySE_800878D0(0x82);

@@ -22,9 +22,9 @@ typedef struct Block {
     u8 data[0x4078];
 } Block;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Entity D_80144F38[7];
-extern u8 D_800E7DC0[];
+extern u8 D_800E7DC0_projVerts[];
 
 extern void ZakoAI_Type3C_PieceDust_8013DC04(void *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -64,7 +64,7 @@ void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
                 Matrix_FromDirXZ_80014824(e->unk60, e->unk14);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
-                Model_DrawEnvOrLit_80016EDC((Block *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
+                Model_DrawEnvOrLit_80016EDC((Block *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
                 ZakoAI_Type3C_PieceFX_8013DD40(e->unk1C);
             }
         }

@@ -2,7 +2,7 @@
 #include "pad.h"
 typedef struct Pos {u8 m,s,f,pad[5];} Pos;
 typedef struct Params {u8 a,b;u16 c;} Params;
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 extern s32 func_80025D84(Pos*),func_800240AC(s32,void*,void*),func_80024044(s32,void*),func_80024064(s32,void*),func_8002431C(s32,void*,void*);
 extern void Pad_Update_80013254(s32);
 void Cutscene_PlayXAUntilButton_801364A8(Pos *start,Pos *end,s32 mode,s32 restart){
@@ -21,6 +21,6 @@ void Cutscene_PlayXAUntilButton_801364A8(Pos *start,Pos *end,s32 mode,s32 restar
  pos.m=result[0];pos.s=result[1];pos.f=result[2];
  if((u32)func_80025D84(&pos)>limit)restart=1;
  Pad_Update_80013254(0);
- }while(!((u16)D_800E53E0.held|(D_800E53E0.held2<<16)));
+ }while(!((u16)D_800E53E0_pad.held|(D_800E53E0_pad.held2<<16)));
  func_8002431C(9,0,0);
 }

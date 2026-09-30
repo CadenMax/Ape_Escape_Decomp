@@ -21,15 +21,15 @@ typedef struct {
     s16 x3, y3;
 } PolyG4;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern u32 D_800B291C[];
 
 static inline void addp5(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n) {
-    u8 *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
+    u8 *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
     s32 i;
     s32 ty;
     s32 t;
@@ -74,5 +74,5 @@ void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n) {
         p += 0x24;
         x += 8;
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

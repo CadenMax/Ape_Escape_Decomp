@@ -18,11 +18,11 @@ typedef struct {
     u8 unkB;
 } Struct8013FAD0;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Struct8013FAD0 D_8013FAD0[];
 extern s16 Ground_GetHeight_80043420(s16, s16, s16);
 
-#define RAND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 void Gimmick_DebrisSpawn_8013D028(Struct8013D6B8 *arg0, s32 arg1) {
     u16 x;

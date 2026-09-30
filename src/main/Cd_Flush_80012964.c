@@ -34,20 +34,20 @@ typedef struct Struct800E3950 {
     s16 unk76;
 } Struct800E3950;
 
-extern Struct800E3950 D_800E3950;
+extern Struct800E3950 D_800E3950_cd;
 extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
 
 void Cd_Flush_80012964(s32 arg0) {
-    if (D_800E3950.unk74 != D_800E3950.unk76) {
+    if (D_800E3950_cd.unk74 != D_800E3950_cd.unk76) {
         if (arg0 == -1) {
-            D_800E3950.unk74 = D_800E3950.unk76;
+            D_800E3950_cd.unk74 = D_800E3950_cd.unk76;
             return;
         }
-        while (D_800E3950.unk00 != 0) {
+        while (D_800E3950_cd.unk00 != 0) {
             Cd_Manage_800125B8();
-            if (D_800E3950.unk00 & 0x10000) {
-                D_800E3950.unk00 = 0x50000;
+            if (D_800E3950_cd.unk00 & 0x10000) {
+                D_800E3950_cd.unk00 = 0x50000;
             }
             func_8002E540(2);
         }

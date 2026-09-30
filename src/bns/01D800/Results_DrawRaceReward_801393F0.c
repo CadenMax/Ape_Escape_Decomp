@@ -17,7 +17,7 @@ typedef struct {
     s16 unk16;
 } Unk80139304;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 Save_RaceFlags_80096590(s32);
 extern void Results_DrawEnvMapModel_80139304(s32, Unk80139304 *);
 
@@ -26,7 +26,7 @@ void Results_DrawRaceReward_801393F0(void) {
     Unk80139304 sp10;
     s32 i;
 
-    switch (D_800EC410.room) {
+    switch (D_800EC410_game.room) {
     case 0x13:
         if ((Save_RaceFlags_80096590(0x13) & 0x18) != 0x18) {
             return;
@@ -43,7 +43,7 @@ void Results_DrawRaceReward_801393F0(void) {
         sp10.unk4 = (i * 0x100) - 0x200;
         sp10.unk6 = 0;
         sp10.unk8 = 0x500;
-        sp10.unk15 = D_800EC410.frame + i * 8;
+        sp10.unk15 = D_800EC410_game.frame + i * 8;
         Results_DrawEnvMapModel_80139304(0xD, &sp10);
     }
 }

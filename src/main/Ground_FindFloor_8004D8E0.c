@@ -38,14 +38,14 @@ typedef struct {
     s32 z;
 } Pos;
 
-extern Game D_800EC410;
-extern Node *D_800B8DB4;
-extern s16 *D_800B8DB0;
-extern s32 D_800AF3CC;
-extern s32 D_800AF3D0;
-extern Result *D_800AF3C4;
+extern Game D_800EC410_game;
+extern Node *D_800B8DB4_groundNodes;
+extern s16 *D_800B8DB0_groundGrid;
+extern s32 D_800AF3CC_groundSlopeX;
+extern s32 D_800AF3D0_groundSlopeZ;
+extern Result *D_800AF3C4_hitRecord;
 extern Plat *D_800AF3C8;
-extern s32 (*D_800AF260[])(s32, s16 *, Pos *, s32 *);
+extern s32 (*D_800AF260_groundShapes[])(s32, s16 *, Pos *, s32 *);
 
 extern void func_80071D80(void);
 extern s32 RoomObj_QuadrantBit_80088A94(s16, s16);
@@ -84,64 +84,64 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
 
     func_80071D80();
     bestNode = -1;
-    hx = D_800EC410.gridHalfX;
-    if (!(-hx < x && x < hx && -(hz = D_800EC410.gridHalfZ) < z && z < hz)) {
-        D_800EC410.queryMode = 0;
-        D_800EC410.skipAreaFloor = 0;
+    hx = D_800EC410_game.gridHalfX;
+    if (!(-hx < x && x < hx && -(hz = D_800EC410_game.gridHalfZ) < z && z < hz)) {
+        D_800EC410_game.queryMode = 0;
+        D_800EC410_game.skipAreaFloor = 0;
         return 0x7FFF;
     }
     floor = 0x7FFF;
     if (y <= 0) {
-        D_800AF3D0 = 0;
-        D_800AF3CC = 0;
+        D_800AF3D0_groundSlopeZ = 0;
+        D_800AF3CC_groundSlopeX = 0;
         c3C = 0;
         c38 = 0;
         c44 = 0;
         c40 = 0;
-        D_800B8DB4 = D_800EC410.floorNodes;
-        D_800B8DB0 = D_800EC410.areaGrid;
+        D_800B8DB4_groundNodes = D_800EC410_game.floorNodes;
+        D_800B8DB0_groundGrid = D_800EC410_game.areaGrid;
         gx = (x + hx) / 512;
         gz = (z + hz) / 512;
         ny = -y / 512;
         pos.y = y;
         pos.x = (x + hx) - gx * 512 - 0x100;
         pos.z = (z + hz) - gz * 512 - 0x100;
-        k = D_800B8DB0[D_800EC410.gridW * gz + gx];
+        k = D_800B8DB0_groundGrid[D_800EC410_game.gridW * gz + gx];
         if (k >= 0) {
             idx = k;
             found = -1;
             dist = 0x200;
-            if (D_800B8DB4[idx].y <= ny) {
+            if (D_800B8DB4_groundNodes[idx].y <= ny) {
                 for (;;) {
                     for (;;) {
-                        ty = D_800B8DB4[idx].type;
-                        out[0] = -(D_800B8DB4[idx].y << 9);
-                        if (D_800AF260[ty](ty, D_800B8DB4[idx].box, &pos, out) == 0) {
-                            if (D_800B8DB4[idx].y < ny) {
+                        ty = D_800B8DB4_groundNodes[idx].type;
+                        out[0] = -(D_800B8DB4_groundNodes[idx].y << 9);
+                        if (D_800AF260_groundShapes[ty](ty, D_800B8DB4_groundNodes[idx].box, &pos, out) == 0) {
+                            if (D_800B8DB4_groundNodes[idx].y < ny) {
                                 break;
                             }
                             goto done;
                         }
                         dist = out[0];
                         bestNode = idx;
-                        found = D_800B8DB4[idx].y;
-                        if (D_800B8DB4[idx].next < 0) {
+                        found = D_800B8DB4_groundNodes[idx].y;
+                        if (D_800B8DB4_groundNodes[idx].next < 0) {
                             break;
                         }
                         t = (dist < 0x200) ? 1 : dist / 512;
-                        if (found + t != D_800B8DB4[D_800B8DB4[idx].next].y) {
+                        if (found + t != D_800B8DB4_groundNodes[D_800B8DB4_groundNodes[idx].next].y) {
                             break;
                         }
                         if (dist <= 0x100) {
                             break;
                         }
-                        idx = D_800B8DB4[idx].next;
+                        idx = D_800B8DB4_groundNodes[idx].next;
                     }
-                    idx = D_800B8DB4[idx].next;
+                    idx = D_800B8DB4_groundNodes[idx].next;
                     if (idx < 0) {
                         break;
                     }
-                    if (ny < D_800B8DB4[idx].y) {
+                    if (ny < D_800B8DB4_groundNodes[idx].y) {
                         break;
                     }
                 }
@@ -149,8 +149,8 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         done:
             if (found >= 0) {
                 floor = -(found << 9) - dist;
-                c38 = D_800AF3CC;
-                c3C = D_800AF3D0;
+                c38 = D_800AF3CC_groundSlopeX;
+                c3C = D_800AF3D0_groundSlopeZ;
             }
         }
     }
@@ -162,17 +162,17 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
     bestObj = -1;
     mask = RoomObj_QuadrantBit_80088A94(x, z);
     for (;;) {
-        for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
-            o = (RoomObj *)(i * 0x38 + (s32)D_800EC410.roomObjs);
+        for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
+            o = (RoomObj *)(i * 0x38 + (s32)D_800EC410_game.roomObjs);
             if (!(o->areaMask & mask)) continue;
-            if (D_800EC410.floorIgnoreObj == i) continue;
+            if (D_800EC410_game.floorIgnoreObj == i) continue;
             if (o->flags & 0x8000) continue;
             r = Ground_RoomObjHeight_8004DF58(o, x, y, z);
             if (r == 0) continue;
-            d = D_800EC410.roomObjs[i].y - r;
+            d = D_800EC410_game.roomObjs[i].y - r;
             if (d < best) {
-                c40 = D_800AF3CC;
-                c44 = D_800AF3D0;
+                c40 = D_800AF3CC_groundSlopeX;
+                c44 = D_800AF3D0_groundSlopeZ;
                 bestObj = i;
                 best = d;
                 if (best < y) {
@@ -186,14 +186,14 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         }
         prev = best;
     }
-    if (D_800EC410.skipAreaFloor == 0) {
+    if (D_800EC410_game.skipAreaFloor == 0) {
         Room_AreaAt_80079858(x, y, z);
-        if (D_800EC410.areaObj >= 0) {
-            w = D_800EC410.roomObjs[D_800EC410.areaObj].kind & 0xF00;
+        if (D_800EC410_game.areaObj >= 0) {
+            w = D_800EC410_game.roomObjs[D_800EC410_game.areaObj].kind & 0xF00;
             if (w == 0x400 || w == 0x500) {
                 d = D_800AF3C8->unkA - D_800AF3C8->unk10;
                 if (d < best) {
-                    bestObj = D_800EC410.areaObj;
+                    bestObj = D_800EC410_game.areaObj;
                     best = d;
                     c40 = 0;
                     c44 = 0;
@@ -201,33 +201,33 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
             }
         }
     }
-    D_800EC410.queryMode = 0;
-    D_800EC410.skipAreaFloor = 0;
+    D_800EC410_game.queryMode = 0;
+    D_800EC410_game.skipAreaFloor = 0;
     if (best < floor) {
         if (bestObj < 0) {
             goto fail;
         }
-        D_800AF3C4->unk0 = 1;
-        D_800AF3C4->unk2 = bestObj;
-        D_800AF3C4->unk4 = D_800EC410.roomObjs[bestObj].shape;
-        D_800AF3C4->unk6 = D_800EC410.roomObjs[bestObj].kind;
-        D_800AF3C4->unk8 = D_800EC410.roomObjs[bestObj].colFlags;
-        D_800AF3C4->unkA = D_800EC410.roomObjs[bestObj].surface;
-        D_800AF3C4->unkC = c40;
-        D_800AF3C4->unkE = c44;
+        D_800AF3C4_hitRecord->unk0 = 1;
+        D_800AF3C4_hitRecord->unk2 = bestObj;
+        D_800AF3C4_hitRecord->unk4 = D_800EC410_game.roomObjs[bestObj].shape;
+        D_800AF3C4_hitRecord->unk6 = D_800EC410_game.roomObjs[bestObj].kind;
+        D_800AF3C4_hitRecord->unk8 = D_800EC410_game.roomObjs[bestObj].colFlags;
+        D_800AF3C4_hitRecord->unkA = D_800EC410_game.roomObjs[bestObj].surface;
+        D_800AF3C4_hitRecord->unkC = c40;
+        D_800AF3C4_hitRecord->unkE = c44;
         return best;
     }
     if (bestNode < 0) {
     fail:
         return 0x7FFF;
     }
-    D_800AF3C4->unk0 = 0;
-    D_800AF3C4->unk2 = bestNode;
-    D_800AF3C4->unk4 = *(u16 *)&D_800B8DB4[bestNode].type;
-    D_800AF3C4->unk6 = 0;
-    D_800AF3C4->unk8 = D_800B8DB4[bestNode].unkC;
-    D_800AF3C4->unkA = D_800B8DB4[bestNode].unkE;
-    D_800AF3C4->unkC = c38;
-    D_800AF3C4->unkE = c3C;
+    D_800AF3C4_hitRecord->unk0 = 0;
+    D_800AF3C4_hitRecord->unk2 = bestNode;
+    D_800AF3C4_hitRecord->unk4 = *(u16 *)&D_800B8DB4_groundNodes[bestNode].type;
+    D_800AF3C4_hitRecord->unk6 = 0;
+    D_800AF3C4_hitRecord->unk8 = D_800B8DB4_groundNodes[bestNode].unkC;
+    D_800AF3C4_hitRecord->unkA = D_800B8DB4_groundNodes[bestNode].unkE;
+    D_800AF3C4_hitRecord->unkC = c38;
+    D_800AF3C4_hitRecord->unkE = c3C;
     return floor;
 }

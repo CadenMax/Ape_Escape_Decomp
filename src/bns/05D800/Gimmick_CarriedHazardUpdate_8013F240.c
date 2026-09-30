@@ -25,9 +25,9 @@ typedef struct Vec6 {
     s16 c;
 } Vec6;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
-extern s32 D_800EC2CC;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
+extern s32 D_800EC2CC_playerPosZ;
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern void Gimmick_HazardBox_80091E04(s32, Vec6 *, s32);
 
@@ -38,20 +38,20 @@ s32 Gimmick_CarriedHazardUpdate_8013F240(MyActor *arg0, s32 arg1) {
     RoomObj *ap;
     s32 var;
 
-    base = D_800EC410.roomObjs;
+    base = D_800EC410_game.roomObjs;
     sp = &base[arg0->unk4];
     ap = &base[arg0->unkA];
     sp->x += ap->x - arg0->unkC;
     sp->y += ap->y - arg0->unkE;
     sp->z += ap->z - arg0->unk10;
     if (sp->model >= 0) {
-        D_800B4E24[sp->model].posX += ap->x - arg0->unkC;
-        D_800B4E24[sp->model].posY += ap->y - arg0->unkE;
-        D_800B4E24[sp->model].posZ += ap->z - arg0->unk10;
+        D_800B4E24_roomModels[sp->model].posX += ap->x - arg0->unkC;
+        D_800B4E24_roomModels[sp->model].posY += ap->y - arg0->unkE;
+        D_800B4E24_roomModels[sp->model].posZ += ap->z - arg0->unk10;
     }
     Sound_SetSEPosVolume_80087C0C(0xB2, arg0->unk14, 0x1000, sp);
     var = 3;
-    if (sp->z < D_800EC2CC) {
+    if (sp->z < D_800EC2CC_playerPosZ) {
         var = 2;
     }
     sp10.x = sp->x;

@@ -4,8 +4,8 @@
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 extern Player D_800EC2A0_player;
-extern s32 D_800EC2C8;
-extern u16 D_800AE9D2;
+extern s32 D_800EC2C8_playerPosY;
+extern u16 D_800AE9D2_rand2;
 
 extern u8 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern void Zako_InitOrbit_80055F3C(Zako *, s32);
@@ -55,8 +55,8 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
                 if (Zako_SeesPlayer_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
                     a->state = 2;
                     a->turnSpeed = 0x71;
-                    D_800AE9D2 = D_800AE9D2 * 5 + 1;
-                    Obj_Countdown_800558AC(a, ((u32)(((D_800AE9D2 & 0xFFFF) >> 8) * 5) >> 6) + 0x28);
+                    D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
+                    Obj_Countdown_800558AC(a, ((u32)(((D_800AE9D2_rand2 & 0xFFFF) >> 8) * 5) >> 6) + 0x28);
                 }
             }
         }
@@ -67,7 +67,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         a->orbitAngle = (a->orbitAngle + 0xAA) % 0x1000;
         {
             s32 t = a->posY + 0x100;
-            d = (D_800EC2C8 - t) >> 3;
+            d = (D_800EC2C8_playerPosY - t) >> 3;
         }
         if (ABS(d) > 0x32) {
             d = (d > 0) ? 0x32 : -0x32;

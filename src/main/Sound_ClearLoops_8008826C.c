@@ -10,17 +10,17 @@ typedef struct Struct800BF430 {
     s16 unk18[2];
 } Struct800BF430;
 
-extern Struct800BF430 D_800BF430[];
+extern Struct800BF430 D_800BF430_soundLoops[];
 
 s32 Sound_ClearLoops_8008826C(void) {
     s32 i;
 
     for (i = 0; i < 0x18; i++) {
-        D_800BF430[i].unk0 = -1;
-        D_800BF430[i].unk2 = -1;
-        D_800BF430[i].unk12 = 0;
-        D_800BF430[i].unk14 = -1;
-        D_800BF430[i].unk16 = 0;
+        D_800BF430_soundLoops[i].unk0 = -1;
+        D_800BF430_soundLoops[i].unk2 = -1;
+        D_800BF430_soundLoops[i].unk12 = 0;
+        D_800BF430_soundLoops[i].unk14 = -1;
+        D_800BF430_soundLoops[i].unk16 = 0;
     }
     return 0;
 }

@@ -10,8 +10,8 @@ typedef struct {
 } Item;
 
 extern Item D_8013FEA0[5];
-extern Game D_800EC410;
-extern MATRIX D_800E7DC0;
+extern Game D_800EC410_game;
+extern MATRIX D_800E7DC0_projVerts;
 extern u8 D_8013EF64[];
 extern u8 D_8013EF74[];
 extern u8 D_8013EF84[];
@@ -37,7 +37,7 @@ void GalaxyMonkey_HowToShowEnemies_8013D948(void) {
         it = &D_8013FEA0[i];
         it->x -= 0x20;
         x = it->x;
-        if (D_800EC410.frame < 0x980) {
+        if (D_800EC410_game.frame < 0x980) {
             v = x < -0x300 ? -0x300 : (x > 0x1000 ? 0x1000 : x);
         } else {
             v = x < -0x1000 ? -0x1000 : (x > 0x1000 ? 0x1000 : x);
@@ -72,10 +72,10 @@ void GalaxyMonkey_HowToShowEnemies_8013D948(void) {
         }
         switch (it->unk50) {
         case 0:
-            Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, it);
+            Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, it);
             break;
         case 1:
-            RoomModel_Draw_80017F1C(D_800EC410.ot, &D_800E7DC0, it, 6);
+            RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, it, 6);
             break;
         }
     }

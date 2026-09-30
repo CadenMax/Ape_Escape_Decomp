@@ -17,7 +17,7 @@ typedef struct Unk800E3950 {
     Cmd q[16];
 } Unk800E3950;
 
-extern Unk800E3950 D_800E3950;
+extern Unk800E3950 D_800E3950_cd;
 extern u8 D_800A4220[];
 
 extern void func_800A3800();
@@ -27,32 +27,32 @@ s32 Cd_Queue_80012360(u8 cmd, s32 *args, s32 arg2, u8 *flag) {
     s32 n;
     Cmd *c;
 
-    { s32 t; s32 q; t = D_800E3950.head + 1; q = t / 16; n = t - q * 16; }
-    if (n == D_800E3950.tail) {
-        c = &D_800E3950.q[n];
+    { s32 t; s32 q; t = D_800E3950_cd.head + 1; q = t / 16; n = t - q * 16; }
+    if (n == D_800E3950_cd.tail) {
+        c = &D_800E3950_cd.q[n];
         func_800A3800(D_800A4220);
         while (Cd_Issue_80012A0C(c) == 0) {
         }
     }
-    D_800E3950.q[D_800E3950.head].cmd = cmd;
+    D_800E3950_cd.q[D_800E3950_cd.head].cmd = cmd;
     if (args == 0) {
-        D_800E3950.q[D_800E3950.head].pdata = 0;
+        D_800E3950_cd.q[D_800E3950_cd.head].pdata = 0;
     } else {
-        D_800E3950.q[D_800E3950.head].pdata = D_800E3950.q[D_800E3950.head].data;
-        *D_800E3950.q[D_800E3950.head].data = args[0];
+        D_800E3950_cd.q[D_800E3950_cd.head].pdata = D_800E3950_cd.q[D_800E3950_cd.head].data;
+        *D_800E3950_cd.q[D_800E3950_cd.head].data = args[0];
         if (cmd == 0x20) {
-            ((s32 *)&D_800E3950.q[D_800E3950.head])[2] = args[1];
-            ((s32 *)&D_800E3950.q[D_800E3950.head])[3] = args[2];
+            ((s32 *)&D_800E3950_cd.q[D_800E3950_cd.head])[2] = args[1];
+            ((s32 *)&D_800E3950_cd.q[D_800E3950_cd.head])[3] = args[2];
         }
     }
-    D_800E3950.q[D_800E3950.head].arg2 = arg2;
-    D_800E3950.q[D_800E3950.head].flag = flag;
-    D_800E3950.head = (D_800E3950.head + 1) % 16;
+    D_800E3950_cd.q[D_800E3950_cd.head].arg2 = arg2;
+    D_800E3950_cd.q[D_800E3950_cd.head].flag = flag;
+    D_800E3950_cd.head = (D_800E3950_cd.head + 1) % 16;
     if (flag != 0) {
         *flag = 0;
     }
-    if (D_800E3950.unk0 == 0) {
-        D_800E3950.unk0 = 0x50000;
+    if (D_800E3950_cd.unk0 == 0) {
+        D_800E3950_cd.unk0 = 0x50000;
     }
     return 1;
 }

@@ -17,7 +17,7 @@ typedef struct Arg0 {
     /* 0x16 */ s16 unk16;
 } Arg0;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s16 TiltPanel_UpdateBox_80092404(Arg0 *, RoomObj *);
 extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
@@ -26,7 +26,7 @@ s32 Gimmick_TriggeredTiltUpdate_801409D8(Arg0 *arg0) {
     RoomObj *e;
     s32 state;
 
-    e = D_800EC410.roomObjs + arg0->unk4;
+    e = D_800EC410_game.roomObjs + arg0->unk4;
     state = arg0->unk2;
     if (state == 1) {
         goto state1;

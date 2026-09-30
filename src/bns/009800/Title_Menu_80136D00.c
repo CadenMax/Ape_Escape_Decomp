@@ -15,8 +15,8 @@ typedef struct {
 } TSprt;
 
 
-extern Game D_800EC410;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern Pad D_800E53E0_pad;
 extern s32 D_8013786C_cursor;
 extern s16 D_80137838_fadeState;
 extern s32 D_80137830_subState;
@@ -35,7 +35,7 @@ s32 Title_Menu_80136D00(void) {
     Game *g;
     u32 m;
 
-    g = &D_800EC410;
+    g = &D_800EC410_game;
     m = (g->frame >> 2) % 3;
     p = g->prim;
     ot = g->ot;
@@ -89,7 +89,7 @@ s32 Title_Menu_80136D00(void) {
         if ((u16)g->libCryptFailed != 0) {
             return 0;
         }
-        btn = D_800E53E0.changed & D_800E53E0.held;
+        btn = D_800E53E0_pad.changed & D_800E53E0_pad.held;
         if (btn & 0x860) {
             Sound_PlaySE_800878D0(2);
             if (D_8013786C_cursor == 0) {

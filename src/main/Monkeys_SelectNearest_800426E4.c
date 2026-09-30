@@ -6,13 +6,13 @@ typedef struct Room {
     u8 unk14[4];
 } Room;
 
-extern s16 D_800AEC48;
+extern s16 D_800AEC48_roomMonkeyCount;
 extern s16 D_800AEC46_aliveMonkeys;
 extern Monkey *D_800B4DC8_curMonkey;
-extern Room *D_800B4DC0;
+extern Room *D_800B4DC0_monkeyNodes;
 extern Monkey *D_800E55B0_nearMonkeys[4];
 extern Monkey D_800E55C0_monkeys[];
-extern VECTOR D_800EC2C4;
+extern VECTOR D_800EC2C4_playerPosX;
 
 extern s32 Vec_Distance_800346A4(VECTOR *, VECTOR *);
 extern void Monkey_CollisionOff_80033088(void);
@@ -40,19 +40,19 @@ void Monkeys_SelectNearest_800426E4(void) {
     s32 d8;
 
     save = D_800B4DC8_curMonkey;
-    if (D_800AEC48 == 0 || D_800AEC46_aliveMonkeys == 0) {
+    if (D_800AEC48_roomMonkeyCount == 0 || D_800AEC46_aliveMonkeys == 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
         sv[i] = D_800E55B0_nearMonkeys[i]->id;
     }
-    for (n = 0; n < D_800AEC48; n++) {
+    for (n = 0; n < D_800AEC48_roomMonkeyCount; n++) {
         mk = &D_800E55C0_monkeys[n];
         if ((u8)(mk->state - 2) < 2) {
             continue;
         }
         D_800B4DC8_curMonkey = mk;
-        D_800B4DC8_curMonkey->playerDist = Vec_Distance_800346A4((VECTOR *)&mk->posX, &D_800EC2C4);
+        D_800B4DC8_curMonkey->playerDist = Vec_Distance_800346A4((VECTOR *)&mk->posX, &D_800EC2C4_playerPosX);
         if (D_800B4DC8_curMonkey->state == 4) {
             D_800B4DC8_curMonkey->state = 1;
             Monkey_CollisionOff_80033088();
@@ -61,7 +61,7 @@ void Monkeys_SelectNearest_800426E4(void) {
     for (i = 0; i < 4; i++) {
         D_800E55B0_nearMonkeys[i] = 0;
     }
-    for (n = 0; n < D_800AEC48; n++) {
+    for (n = 0; n < D_800AEC48_roomMonkeyCount; n++) {
         bestd = -1000;
         best = -1;
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[n];
@@ -110,7 +110,7 @@ void Monkeys_SelectNearest_800426E4(void) {
                 D_800B4DC8_curMonkey->goalNode = e6;
                 D_800B4DC8_curMonkey->routeStep = d8;
             }
-            D_800B4DC0[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
+            D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
             D_800B4DC8_curMonkey->spreadCount = 1;
         }
     }

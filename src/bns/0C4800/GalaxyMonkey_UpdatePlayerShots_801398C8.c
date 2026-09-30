@@ -28,15 +28,15 @@ typedef struct {
     u16 uv3, pad3;
 } PolyG4;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Particle *D_8013FD20;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
 void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
-    PolyG4 *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
+    PolyG4 *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
     Particle *q;
     SVECTOR v;
     VECTOR unused;
@@ -89,5 +89,5 @@ void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
             p++;
         }
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

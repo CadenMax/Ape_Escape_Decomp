@@ -33,16 +33,16 @@ typedef struct Tbl {
     u8 padA[2];
 } Tbl;
 
-extern SndSeq D_800F5B80[];
-extern SndVoice D_800E08B0[];
-extern SndCtl D_800F7680;
-extern Out *D_800E1934;
-extern u8 *D_800B4EA8;
-extern Rec *D_800B4EB0;
-extern u8 *D_800B4EA0;
+extern SndSeq D_800F5B80_sndSeqs[];
+extern SndVoice D_800E08B0_sndVoices[];
+extern SndCtl D_800F7680_sndCtl;
+extern Out *D_800E1934_spuRegs;
+extern u8 *D_800B4EA8_sndProgram;
+extern Rec *D_800B4EB0_sndTone;
+extern u8 *D_800B4EA0_sndChannel;
 extern u8 *D_800E1920;
-extern u8 D_800B4250[][2];
-extern Tbl D_800E1240[];
+extern u8 D_800B4250_panTable[][2];
+extern Tbl D_800E1240_sndBanks[];
 
 extern void Snd_EvNoteOff_8009E3BC(u8);
 extern s32 Snd_ToneKeyInRange_8009E614(u8, u8, u8);
@@ -54,7 +54,7 @@ extern s16 Snd_MonoMix_800A1254(s16, s16);
 extern void Snd_SetKeyOnBit_8009E514(u8, u8);
 
 static inline void setvol(s16 val, s16 ch) {
-    Out *o = &D_800E1934[ch];
+    Out *o = &D_800E1934_spuRegs[ch];
     o->unk4 = val;
 }
 
@@ -73,17 +73,17 @@ void Snd_EvNoteOn_8009C85C(u8 arg0) {
     Rec *p;
     u8 *q;
 
-    c = D_800F5B80;
+    c = D_800F5B80_sndSeqs;
     c += arg0;
-    g = &D_800F7680;
+    g = &D_800F7680_sndCtl;
     if (c->data2 == 0) {
         Snd_EvNoteOff_8009E3BC(arg0);
         return;
     }
-    if (D_800B4EA0[3] != 0) {
-        m = D_800B4EA8[0];
+    if (D_800B4EA0_sndChannel[3] != 0) {
+        m = D_800B4EA8_sndProgram[0];
         if (m == 0xFF) {
-            c->toneLo = c->toneHi = c->data1 - D_800B4EA8[6];
+            c->toneLo = c->toneHi = c->data1 - D_800B4EA8_sndProgram[6];
         } else {
             if (m & 0x80) {
                 c->toneHi = m + 0x80;
@@ -95,22 +95,22 @@ void Snd_EvNoteOn_8009C85C(u8 arg0) {
             c->toneLo = 0;
         }
         for (i = c->toneLo; i < c->toneHi + 1; i++) {
-            if ((u8)Snd_ToneKeyInRange_8009E614(D_800B4EA8[0], i, c->data1) == 0) {
+            if ((u8)Snd_ToneKeyInRange_8009E614(D_800B4EA8_sndProgram[0], i, c->data1) == 0) {
                 continue;
             }
             id = Snd_AllocVoice_8009DB94();
             if (id == 0xFF) {
                 break;
             }
-            D_800B4EB0 += i;
-            if (D_800B4EB0->unkF & 1) {
-                D_800E08B0[id].released = 0;
-                D_800E08B0[id].sustain = 1;
+            D_800B4EB0_sndTone += i;
+            if (D_800B4EB0_sndTone->unkF & 1) {
+                D_800E08B0_sndVoices[id].released = 0;
+                D_800E08B0_sndVoices[id].sustain = 1;
             } else {
-                D_800E08B0[id].released = 1;
-                D_800E08B0[id].sustain = 0;
+                D_800E08B0_sndVoices[id].released = 1;
+                D_800E08B0_sndVoices[id].sustain = 0;
             }
-            v = &D_800E08B0[id];
+            v = &D_800E08B0_sndVoices[id];
             v->active = 1;
             v->note = c->data1;
             v->midiCh = c->status & 0xF;
@@ -123,14 +123,14 @@ void Snd_EvNoteOn_8009C85C(u8 arg0) {
             v->sePriority = 0;
             v->seGroup = 0;
             v->bank = c->bank;
-            v->volChan = D_800B4EA0[0xE];
-            v->volProg = D_800B4EA8[1];
+            v->volChan = D_800B4EA0_sndChannel[0xE];
+            v->volProg = D_800B4EA8_sndProgram[1];
             v->volVel = D_800E1920[c->data2 + 2];
-            v->volTone = D_800B4EB0->unkB;
-            v->panL = D_800B4250[Snd_CalcPan_8009E864(0, 0) >> 2][0];
-            v->panR = D_800B4250[Snd_CalcPan_8009E864(0, 0) >> 2][1];
-            q = D_800B4EA0;
-            p = D_800B4EB0;
+            v->volTone = D_800B4EB0_sndTone->unkB;
+            v->panL = D_800B4250_panTable[Snd_CalcPan_8009E864(0, 0) >> 2][0];
+            v->panR = D_800B4250_panTable[Snd_CalcPan_8009E864(0, 0) >> 2][1];
+            q = D_800B4EA0_sndChannel;
+            p = D_800B4EB0_sndTone;
             v->unk34 = q[3];
             v->fine = p->unk3;
             v->bend = q[0xA];
@@ -146,38 +146,38 @@ void Snd_EvNoteOn_8009C85C(u8 arg0) {
             if (q[0xB] == 0x7F) {
                 v->damperHeld = 1;
             }
-            if ((D_800B4EB0->unkF & 0x20) && D_800B4EA0[9]) {
-                if (D_800B4EB0->unkF & 0x40) {
-                    v->vibWave = D_800B4EA8[5];
+            if ((D_800B4EB0_sndTone->unkF & 0x20) && D_800B4EA0_sndChannel[9]) {
+                if (D_800B4EB0_sndTone->unkF & 0x40) {
+                    v->vibWave = D_800B4EA8_sndProgram[5];
                 } else {
-                    v->vibWave = D_800B4EB0->unkE;
+                    v->vibWave = D_800B4EB0_sndTone->unkE;
                 }
-                D_800E08B0[id].vibOn = 1;
-                D_800E08B0[id].vibDepth = D_800B4EA0[9];
+                D_800E08B0_sndVoices[id].vibOn = 1;
+                D_800E08B0_sndVoices[id].vibDepth = D_800B4EA0_sndChannel[9];
             } else {
-                D_800E08B0[id].vibOn = 0;
-                D_800E08B0[id].vibDepth = 0;
+                D_800E08B0_sndVoices[id].vibOn = 0;
+                D_800E08B0_sndVoices[id].vibDepth = 0;
             }
-            if (D_800B4EB0->unkF & 0x10) {
-                t = D_800B4EA8[4];
+            if (D_800B4EB0_sndTone->unkF & 0x10) {
+                t = D_800B4EA8_sndProgram[4];
             } else {
-                t = D_800B4EB0->unkD;
+                t = D_800B4EB0_sndTone->unkD;
             }
-            setvol(Snd_CalcPitch_8009E674(D_800B4EB0->unk2, c->data1, (s8)D_800B4EB0->unk3, D_800B4EA0[0xA], t), id);
+            setvol(Snd_CalcPitch_8009E674(D_800B4EB0_sndTone->unk2, c->data1, (s8)D_800B4EB0_sndTone->unk3, D_800B4EA0_sndChannel[0xA], t), id);
             l = Snd_CalcNoteVolume_8009E794(arg0, Snd_CalcPan_8009E864(0, 0), 0);
             r = Snd_CalcNoteVolume_8009E794(arg0, Snd_CalcPan_8009E864(0, 0), 1);
             if (g->mono) {
                 l = r = Snd_MonoMix_800A1254(l, r);
             }
             k = id;
-            o = &D_800E1934[k];
+            o = &D_800E1934_spuRegs[k];
             o->unk0 = l;
             o->unk2 = r;
-            o->unk6 = D_800B4EB0->unk4 + D_800E1240[c->bank].unk8;
-            o->unk8 = D_800B4EB0->unk6;
-            o->unkA = D_800B4EB0->unk8;
+            o->unk6 = D_800B4EB0_sndTone->unk4 + D_800E1240_sndBanks[c->bank].unk8;
+            o->unk8 = D_800B4EB0_sndTone->unk6;
+            o->unkA = D_800B4EB0_sndTone->unk8;
             Snd_SetKeyOnBit_8009E514(arg0, id);
-            if (D_800B4EB0->unkF & 0x80) {
+            if (D_800B4EB0_sndTone->unkF & 0x80) {
                 if (k < 0x10) {
                     g->reverbOnLo |= 1 << k;
                 } else {
@@ -196,7 +196,7 @@ void Snd_EvNoteOn_8009C85C(u8 arg0) {
                 g->noiseOnHi &= ~(1 << (id - 0x10));
             }
             g->voices += g->voices < 0x18;
-            D_800B4EB0 -= i;
+            D_800B4EB0_sndTone -= i;
             if (g->singleTone) {
                 g->singleTone = 0;
                 break;

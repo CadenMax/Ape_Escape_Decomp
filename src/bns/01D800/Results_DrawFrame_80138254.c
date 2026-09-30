@@ -14,14 +14,14 @@ typedef struct {
     u32 mode;
 } DrMode;
 
-extern Game D_800EC410;
-extern Sprt8 *D_800EC414;
+extern Game D_800EC410_game;
+extern Sprt8 *D_800EC414_gamePrim;
 
 void Results_DrawFrame_80138254(s32 x, s32 y, s32 w, s32 h) {
     s32 i, j;
     s32 u, v;
-    Sprt8 *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
+    Sprt8 *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
 
     for (j = 0; j < h; j += 8) {
         for (i = 0; i < w; i += 8) {
@@ -53,5 +53,5 @@ void Results_DrawFrame_80138254(s32 x, s32 y, s32 w, s32 h) {
     ((DrMode *)p)->mode = 0xE100025A;
     addPrim24m(ot, p);
     p = (Sprt8 *)((DrMode *)p + 1);
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

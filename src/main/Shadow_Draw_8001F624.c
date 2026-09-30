@@ -63,7 +63,7 @@ typedef struct {
     u16 pad3;
 } PolyFT4;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -124,7 +124,7 @@ void Shadow_Draw_8001F624(s32 *arg0, s32 arg1, s32 size, s32 rot) {
     w->d.vy = 0;
     w->d.vz = n;
     gte_rtpt_b();
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     w->e.vx = n;
     w->e.vy = 0;
     w->e.vz = n;
@@ -146,7 +146,7 @@ void Shadow_Draw_8001F624(s32 *arg0, s32 arg1, s32 size, s32 rot) {
     p->clut = 0x3D3F;
     p->tpage = 0x4F;
     gte_stsxy0_m(&p->xy3);
-    addp(D_800EC410.ot, otz, p);
+    addp(D_800EC410_game.ot, otz, p);
     p++;
     gte_stsxy0_m(&p->xy3);
     gte_stsxy1_m(&p->xy2);
@@ -158,7 +158,7 @@ void Shadow_Draw_8001F624(s32 *arg0, s32 arg1, s32 size, s32 rot) {
     p->uv3 = 0x5FFF;
     p->clut = 0x3D3F;
     p->tpage = 0x4F;
-    addp(D_800EC410.ot, otz, p);
+    addp(D_800EC410_game.ot, otz, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

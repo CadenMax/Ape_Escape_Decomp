@@ -17,14 +17,14 @@ typedef struct {
     s16 unk16;
 } StructArg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 TiltPanel_UpdateBox_80092404(StructArg *, RoomObj *);
 
 s32 TiltPanel_Init_80092090(StructArg *arg0) {
     RoomObj *ptr;
     SpawnEntry *slot;
 
-    ptr = &D_800EC410.roomObjs[arg0->unk4];
+    ptr = &D_800EC410_game.roomObjs[arg0->unk4];
     ptr->unk1C = -1;
     ptr->baseX = ptr->x;
     ptr->baseY = ptr->y;
@@ -36,11 +36,11 @@ s32 TiltPanel_Init_80092090(StructArg *arg0) {
     arg0->unk6 = 0;
     arg0->unk16 = 0;
     if ((arg0->unkA & 0xFF) != 0xFF) {
-        slot = D_800EC410.spawnEntries + (arg0->unkA & 0xFF);
+        slot = D_800EC410_game.spawnEntries + (arg0->unkA & 0xFF);
         slot->unk6 = arg0->unkE * 2;
     }
     if ((arg0->unkA >> 8) != 0xFF) {
-        slot = D_800EC410.spawnEntries + (arg0->unkA >> 8);
+        slot = D_800EC410_game.spawnEntries + (arg0->unkA >> 8);
         slot->unk6 = arg0->unkE * 2;
     }
     ptr->shape = TiltPanel_UpdateBox_80092404(arg0, ptr);

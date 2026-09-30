@@ -8,7 +8,7 @@ typedef struct {
     s32 unkC;
 } StructMenu;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_80139B08_timeAttackText[];
 extern StructMenu D_80139B70_textCursor;
 
@@ -19,14 +19,14 @@ extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s16 *);
 
 // Time-attack block of the results screen (seen in PCSX-Redux): "Clear Time"
-// (D_800EC410+0x8148), "Best Time" (+0x814C), "New Record." when faster, and
+// (D_800EC410_game+0x8148), "Best Time" (+0x814C), "New Record." when faster, and
 // "Your time ranked" Gold / Silver / Bronze from TimeAttack_RankTimes.
 void Results_DrawTimeAttack_8013849C(void) {
     s16 *ptr;
     s32 val;
 
-    val = D_800EC410.stageClock;
-    ptr = TimeAttack_RankTimes_80097F40(D_800EC410.level);
+    val = D_800EC410_game.stageClock;
+    ptr = TimeAttack_RankTimes_80097F40(D_800EC410_game.level);
     D_80139B70_textCursor.unkC = 0x10;
     D_80139B70_textCursor.unk0 = 0x20;
     D_80139B70_textCursor.unk2 = 0x4A;
@@ -35,8 +35,8 @@ void Results_DrawTimeAttack_8013849C(void) {
     D_80139B70_textCursor.unk0 = 0x20;
     D_80139B70_textCursor.unk2 = 0x6E;
     Results_DrawText_801372CC(Results_NthString_801361D8(D_80139B08_timeAttackText, 1));
-    Hud_DrawTime_8005F9A8(0x40, 0x80, D_800EC410.bestTime);
-    if (val < (u32)D_800EC410.bestTime) {
+    Hud_DrawTime_8005F9A8(0x40, 0x80, D_800EC410_game.bestTime);
+    if (val < (u32)D_800EC410_game.bestTime) {
         D_80139B70_textCursor.unk0 = 0x40;
         D_80139B70_textCursor.unk2 = 0xD0;
         Results_DrawText_801372CC(Results_NthString_801361D8(D_80139B08_timeAttackText, 6));

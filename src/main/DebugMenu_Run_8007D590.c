@@ -89,8 +89,8 @@ typedef struct {
     s32 unk28;
 } Win;
 
-extern Game D_800EC410;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern Pad D_800E53E0_pad;
 extern Win D_800F5330_debugWindows[];
 extern u16 D_800BF020_debugWindowCount;
 extern u16 D_800BF022;
@@ -100,7 +100,7 @@ extern s8 D_800A619C[];
 extern s8 D_800A61A0[];
 extern Item D_800B22B0[];
 extern s32 D_800F4D10[];
-extern s32 D_800E7DC0[];
+extern s32 D_800E7DC0_projVerts[];
 
 extern void Pad_Update_80013254(s32);
 extern void Model_ProjectRigid_800161E0(void *, MATRIX *, s32 *);
@@ -136,11 +136,11 @@ typedef struct {
 #define setaddr(p, _addr) (((P_TAG *) (p))->addr = (u32) (_addr))
 #define getaddr(p) ((u32) ((P_TAG *) (p))->addr)
 #define addPrim(ot, p) (setaddr(p, getaddr(ot)), setaddr(ot, p))
-#define ADDP(K) addPrim(&D_800EC410.db[D_800EC410.bufIdx].ot[K], D_800EC410.prim)
+#define ADDP(K) addPrim(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[K], D_800EC410_game.prim)
 
-#define G4 ((PG4 *) D_800EC410.prim)
-#define FT4 ((PFT4 *) D_800EC410.prim)
-#define SP ((SPR *) D_800EC410.prim)
+#define G4 ((PG4 *) D_800EC410_game.prim)
+#define FT4 ((PFT4 *) D_800EC410_game.prim)
+#define SP ((SPR *) D_800EC410_game.prim)
 
 // Developer value-editor menu (docs/debug-menus.md). Called every in-game frame
 // by Game_InGame; does nothing unless windows were opened
@@ -171,27 +171,27 @@ void DebugMenu_Run_8007D590(void) {
     if (D_800BF020_debugWindowCount == 0) {
         return;
     }
-    saved = D_800EC410.debugText;
-    idx = D_800EC410.bufIdx;
-    D_800EC410.debugText = 1;
-    dy = D_800EC410.db[idx].disp.disp.y;
-    cy = D_800EC410.db[idx].draw.clip.y;
+    saved = D_800EC410_game.debugText;
+    idx = D_800EC410_game.bufIdx;
+    D_800EC410_game.debugText = 1;
+    dy = D_800EC410_game.db[idx].disp.disp.y;
+    cy = D_800EC410_game.db[idx].draw.clip.y;
     r.x = 0;
     r.y = cy;
     r.w = 0x17F;
     r.h = 0xFF;
-    func_8002B3A0(D_800EC410.prim, &r, 0, dy);
-    func_80028C84(D_800EC410.prim);
-    D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
+    func_8002B3A0(D_800EC410_game.prim, &r, 0, dy);
+    func_80028C84(D_800EC410_game.prim);
+    D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
     while (1) {
         Pad_Update_80013254(0);
-        if (D_800E53E0.changed & D_800E53E0.held & 0x140) {
+        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x140) {
             break;
         }
-        if (D_800EC410.exitReason.b == 7 || quit) {
+        if (D_800EC410_game.exitReason.b == 7 || quit) {
             break;
         }
-        D_800EC410.frame++;
+        D_800EC410_game.frame++;
         win = D_800F5330_debugWindows;
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
@@ -214,13 +214,13 @@ void DebugMenu_Run_8007D590(void) {
                 r.y = 0;
                 r.w = 0x180;
                 r.h = 0x200;
-                func_80029478(D_800EC410.prim, &r);
+                func_80029478(D_800EC410_game.prim, &r);
                 ADDP(0xFFE);
-                D_800EC410.prim = (u8 *)D_800EC410.prim + 0xC;
-                func_8002B430(D_800EC410.prim, 0, 1, 0x1C);
+                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0xC;
+                func_8002B430(D_800EC410_game.prim, 0, 1, 0x1C);
                 ADDP(0xFFD);
-                D_800EC410.prim = (u8 *)D_800EC410.prim + 8;
-                y = win->y + (cy == D_800EC410.db[1].draw.clip.y ? 0x100 : -0x100);
+                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 8;
+                y = win->y + (cy == D_800EC410_game.db[1].draw.clip.y ? 0x100 : -0x100);
                 tp = 0x5C;
                 G4->len = 8;
                 G4->code = 0x3B;
@@ -245,7 +245,7 @@ void DebugMenu_Run_8007D590(void) {
                 G4->g3 = 0xA;
                 G4->b3 = 0x28;
                 ADDP(0xFFC);
-                D_800EC410.prim = (u8 *)D_800EC410.prim + 0x24;
+                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
                 {
                     Rect rs[4] = {
                         { win->x, y, 7, win->h },
@@ -278,7 +278,7 @@ void DebugMenu_Run_8007D590(void) {
                         G4->g3 = 0;
                         G4->b3 = 0;
                         ADDP(0xFFB);
-                        D_800EC410.prim = (u8 *)D_800EC410.prim + 0x24;
+                        D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
                     }
                     for (k = 3; k >= 0; k--) {
                         FT4->len = 9;
@@ -313,7 +313,7 @@ void DebugMenu_Run_8007D590(void) {
                         ADDP(0xFFB);
                         FT4->tpage = tp;
                         FT4->clut = cl;
-                        D_800EC410.prim = (u8 *)D_800EC410.prim + 0x28;
+                        D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x28;
                     }
                 }
             }
@@ -333,10 +333,10 @@ void DebugMenu_Run_8007D590(void) {
                     r.y = cy + (win->y + b);
                     r.w = 0x12;
                     r.h = 0x12;
-                    func_8002B3A0(D_800EC410.prim, &r, win->x + win->w / 2 + a,
+                    func_8002B3A0(D_800EC410_game.prim, &r, win->x + win->w / 2 + a,
                                   win->y + b + dy);
                     ADDP(0xFF8);
-                    D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
+                    D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
                 }
             }
             win->unk16 = win->unk16 * 9 / 10;
@@ -352,9 +352,9 @@ void DebugMenu_Run_8007D590(void) {
                 r.y = win->y + cy;
                 r.w = win->w;
                 r.h = win->unk14;
-                func_8002B3A0(D_800EC410.prim, &r, win->x, win->y + dy);
+                func_8002B3A0(D_800EC410_game.prim, &r, win->x, win->y + dy);
                 ADDP(0xFFA);
-                D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
+                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
                 for (j = 0; j < win->unkE; j++) {
                     DebugText_SetPos_8008C4A0(win->x + win->unk18,
                                   win->y + (win->unk1A + j * 10) * win->unk14 / win->h);
@@ -375,9 +375,9 @@ void DebugMenu_Run_8007D590(void) {
             q = win->unk14 * 96 / win->h;
             a = q - 0x76;
             if (win->x + win->w / 2 + a > 0) {
-                func_8002B430(D_800EC410.prim, 0, 1, 0x1C);
+                func_8002B430(D_800EC410_game.prim, 0, 1, 0x1C);
                 ADDP(0xFF7);
-                D_800EC410.prim = (u8 *)D_800EC410.prim + 8;
+                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 8;
                 SP->len = 4;
                 SP->code = 0x65;
                 b = q - 0x6A;
@@ -389,7 +389,7 @@ void DebugMenu_Run_8007D590(void) {
                 SP->v0 = 0xA8;
                 SP->clut = 0x7D2C;
                 ADDP(0xFF6);
-                D_800EC410.prim = (u8 *)D_800EC410.prim + 0x14;
+                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x14;
             }
             }
             if (win->unk1F == 0 && (i != D_800BF022 || *(u16 *) &win->unkC != 1)) {
@@ -399,16 +399,16 @@ void DebugMenu_Run_8007D590(void) {
             r.y = win->unk24 + cy - 1;
             r.w = win->w;
             r.h = 10;
-            func_8002B3A0(D_800EC410.prim, &r, win->x, win->unk24 + dy - 1);
+            func_8002B3A0(D_800EC410_game.prim, &r, win->x, win->unk24 + dy - 1);
             ADDP(0xFF0);
-            D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
+            D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
             r.x = win->unk22 - 0xC;
             r.y = win->unk24 + cy - 0xD;
             r.w = 0x18;
             r.h = 0x1A;
-            func_8002B3A0(D_800EC410.prim, &r, win->unk22 - 0xC, win->unk24 + dy - 0xD);
+            func_8002B3A0(D_800EC410_game.prim, &r, win->unk22 - 0xC, win->unk24 + dy - 0xD);
             ADDP(0xFF0);
-            D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
+            D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
             for (j = 0; j < win->unkE; j++) {
                 it = &win->items[j];
                 DebugText_SetPos_8008C4A0(win->x + win->unk18, win->y + win->unk1A + j * 10);
@@ -436,17 +436,17 @@ void DebugMenu_Run_8007D590(void) {
             if (win->unkC != 1) {
                 continue;
             }
-            if (!(D_800E53E0.held & 0xF000)) {
+            if (!(D_800E53E0_pad.held & 0xF000)) {
                 D_800BF024 = 1;
             } else if (--D_800BF024 == 0) {
                 u32 b;
                 Sound_PlaySE_800878D0(1);
-                if (!(D_800E53E0.changed & D_800E53E0.held)) {
+                if (!(D_800E53E0_pad.changed & D_800E53E0_pad.held)) {
                     D_800BF024 = 3;
                 } else {
                     D_800BF024 = 0x14;
                 }
-                b = D_800E53E0.held;
+                b = D_800E53E0_pad.held;
                 if (b & 0x1000) {
                     do {
                         if (--win->unkF < 0) {
@@ -496,10 +496,10 @@ void DebugMenu_Run_8007D590(void) {
             SVECTOR sv;
             VECTOR vv;
             Hdr h;
-            if (D_800E53E0.changed & D_800E53E0.held & 0x8A0) {
+            if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x8A0) {
                 switch (win->items[win->unkF].flags) {
                 case 0x8004:
-                    Game_Transition_8005D130(7, D_800EC410.room, D_800EC410.entrance);
+                    Game_Transition_8005D130(7, D_800EC410_game.room, D_800EC410_game.entrance);
                     Sound_PlaySE_800878D0(3);
                     break;
                 case 0x8007:
@@ -510,7 +510,7 @@ void DebugMenu_Run_8007D590(void) {
                             win->unk1F = 1;
                             win->unkD = 1;
                         }
-                        if (!(D_800E53E0.held & 0x80)) {
+                        if (!(D_800E53E0_pad.held & 0x80)) {
                             Sound_PlaySE_800878D0(2);
                         }
                     }
@@ -546,7 +546,7 @@ void DebugMenu_Run_8007D590(void) {
                     break;
                 }
             }
-            if (D_800E53E0.changed & D_800E53E0.held & 2) {
+            if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 2) {
                 DebugMenu_WriteValue_8007D1E8(win->items[win->unkF].value, win->items[win->unkF].unk18,
                               win->items[win->unkF].type);
             }
@@ -569,8 +569,8 @@ void DebugMenu_Run_8007D590(void) {
                 m.t[2] = 0x180;
                 vv.vx = vv.vy = vv.vz = win->unk1C;
                 func_80030E80(&m, &vv);
-                Model_ProjectRigid_800161E0(D_800F4D10, &m, D_800E7DC0);
-                Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, D_800F4D10);
+                Model_ProjectRigid_800161E0(D_800F4D10, &m, D_800E7DC0_projVerts);
+                Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, D_800F4D10);
             }
             G4->len = 8;
             G4->code = 0x38;
@@ -593,18 +593,18 @@ void DebugMenu_Run_8007D590(void) {
             *(u32 *) &G4->r2 = (c << 8) | d;
             *(u32 *) &G4->r3 = q;
             ADDP(0xFEF);
-            D_800EC410.prim = (u8 *)D_800EC410.prim + 0x24;
+            D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
             }
         }
-        Ot_SkipEmptyRuns_8001F3C0(D_800EC410.db[D_800EC410.bufIdx].ot);
+        Ot_SkipEmptyRuns_8001F3C0(D_800EC410_game.db[D_800EC410_game.bufIdx].ot);
         func_800286EC(0);
         func_8002E540(0);
-        func_80028D50(&D_800EC410.db[idx ^ 1].draw);
-        func_80028F1C(&D_800EC410.db[idx].disp);
-        func_80028CE0(D_800EC410.ot + 0xFFF);
+        func_80028D50(&D_800EC410_game.db[idx ^ 1].draw);
+        func_80028F1C(&D_800EC410_game.db[idx].disp);
+        func_80028CE0(D_800EC410_game.ot + 0xFFF);
     }
     D_800BF020_debugWindowCount = 0;
     D_800BF022 = 0;
-    D_800EC410.debugText = saved;
+    D_800EC410_game.debugText = saved;
     Pad_Update_80013254(0);
 }

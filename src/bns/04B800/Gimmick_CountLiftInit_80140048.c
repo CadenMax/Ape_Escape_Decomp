@@ -16,7 +16,7 @@ typedef struct Arg {
     u16 unk14;
 } Arg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 D_80141B3C;
 
 s32 Gimmick_CountLiftInit_80140048(Arg *arg0) {
@@ -24,7 +24,7 @@ s32 Gimmick_CountLiftInit_80140048(Arg *arg0) {
     SpawnEntry *sp2;
     s32 idx;
 
-    sp = &D_800EC410.roomObjs[arg0->unk4];
+    sp = &D_800EC410_game.roomObjs[arg0->unk4];
     sp->phase = 0;
     arg0->unk2 = 0;
     arg0->unk6 = 0;
@@ -33,7 +33,7 @@ s32 Gimmick_CountLiftInit_80140048(Arg *arg0) {
     arg0->unk14 = sp->y;
     idx = arg0->unk8;
     if (idx >= 0) {
-        sp2 = &D_800EC410.spawnEntries[idx];
+        sp2 = &D_800EC410_game.spawnEntries[idx];
         sp2->unk6 = arg0->unkA;
     }
     return 0;

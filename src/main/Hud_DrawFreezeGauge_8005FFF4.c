@@ -20,7 +20,7 @@ typedef struct {
     u32 xy3;
 } PolyG4;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern SVECTOR D_800A5B00;
 extern VECTOR D_800A5B08;
 extern u8 D_800F4DE0[];
@@ -43,8 +43,8 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     u32 *ot;
 
     v = (t * 42) / 60;
-    l = (Line3 *)D_800EC410.prim;
-    ot = &((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx].ot[4096];
+    l = (Line3 *)D_800EC410_game.prim;
+    ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[4096];
     if (v > 96) {
         v = 96;
         col = 0xFFFF;
@@ -84,11 +84,11 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     ((u8 *)&((PolyG4 *)l)->c0)[3] = 0x38;
     addp(ot, l);
     l = (Line3 *)((PolyG4 *)l + 1);
-    D_800EC410.prim = (u8 *)l;
+    D_800EC410_game.prim = (u8 *)l;
     a = D_800A5B00;
     func_800A3820(&c, 0, 8);
     *(s32 *)0x1F8003C8 = 2;
-    c.vy = D_800EC410.frame << 6;
+    c.vy = D_800EC410_game.frame << 6;
     b = c;
     d = D_800A5B08;
     Model_DrawScreen_800207D4(D_800F4DE0, &a, &b, &d);

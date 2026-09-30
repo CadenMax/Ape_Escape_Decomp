@@ -6,7 +6,7 @@ typedef struct {
     s16 x, y, w, h;
 } Rect;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Rect D_8013C810;
 extern Rect D_8013C820[];
 extern s32 D_8013C850;
@@ -21,16 +21,16 @@ void func_8013BC18(void) {
     Rect r;
     s32 i;
 
-    prim = D_800EC410.prim;
+    prim = D_800EC410_game.prim;
     r = D_8013C810;
-    r.y = D_800EC410.db[D_800EC410.bufIdx].draw.ofs[1];
+    r.y = D_800EC410_game.db[D_800EC410_game.bufIdx].draw.ofs[1];
     for (i = 0; i < D_8013C850; i++) {
         r.x = i << 6;
         func_8002B3A0(prim, &r, D_8013C820[i].x, D_8013C820[i].y);
-        addp(D_800EC410.db[D_800EC410.bufIdx].ot, prim);
+        addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, prim);
         prim += 0x18;
     }
     func_8002B400(prim, 1);
-    addp(D_800EC410.db[D_800EC410.bufIdx].ot, prim);
-    D_800EC410.prim = prim + 0xC;
+    addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, prim);
+    D_800EC410_game.prim = prim + 0xC;
 }

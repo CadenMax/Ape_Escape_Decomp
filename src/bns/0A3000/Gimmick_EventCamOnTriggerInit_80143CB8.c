@@ -10,13 +10,13 @@ typedef struct Obj {
     s16 unk8;
 } Obj;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_EventCamOnTriggerInit_80143CB8(Obj *arg0) {
     SpawnEntry *p;
     s32 temp;
 
-    p = D_800EC410.spawnEntries + arg0->unk8;
+    p = D_800EC410_game.spawnEntries + arg0->unk8;
     temp = p->state;
     if (temp == 1) {
         arg0->unk2 = temp;

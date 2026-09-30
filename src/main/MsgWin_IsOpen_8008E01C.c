@@ -1,7 +1,7 @@
 /* MsgWin_IsOpen_8008E01C - verified byte-identical */
-extern unsigned char D_800F5AC0;
+extern unsigned char D_800F5AC0_msgWin;
 
 unsigned char MsgWin_IsOpen_8008E01C(void)
 {
-    return D_800F5AC0;
+    return D_800F5AC0_msgWin;
 }

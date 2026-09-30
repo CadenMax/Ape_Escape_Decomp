@@ -45,13 +45,13 @@ typedef struct Sprt {
     u32 wh;
 } Sprt;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern F51E0 D_800F51E0_gadgets;
-extern Pad D_800E53E0;
-extern s16 D_800EC388;
+extern Pad D_800E53E0_pad;
+extern s16 D_800EC388_playerCookies;
 extern EC230 D_800EC230;
-extern E7DC0 D_800E7DC0;
-extern u8 D_800EC300[];
+extern E7DC0 D_800E7DC0_projVerts;
+extern u8 D_800EC300_playerDir[];
 extern u8 D_800E9F00[];
 extern u8 D_800F49D0[];
 
@@ -78,16 +78,16 @@ void Radar_UpdateGadget_80099E50(void) {
     Game *g;
     DB *db;
 
-    if (D_800EC410.freezeFlags & 1) {
-        Radar_DrawGadget_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.frame << 7);
+    if (D_800EC410_game.freezeFlags & 1) {
+        Radar_DrawGadget_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410_game.frame << 7);
         return;
     }
-    if (Gadget_CanUse_8007CAA8(2) != 0 && D_800E53E0.state.s.right != 0 && D_800EC388 > 0) {
-        Vec_TurnTowardXZ_80066CF0(&D_800E53E0.rightWorld, D_800F51E0_gadgets.unk4, 0x155);
+    if (Gadget_CanUse_8007CAA8(2) != 0 && D_800E53E0_pad.state.s.right != 0 && D_800EC388_playerCookies > 0) {
+        Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.rightWorld, D_800F51E0_gadgets.unk4, 0x155);
         n = Radar_SignalStrength_8009A284();
-        Radar_DrawGadget_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.frame << 7);
+        Radar_DrawGadget_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410_game.frame << 7);
         if (n > 0) {
-            g = &D_800EC410;
+            g = &D_800EC410_game;
             { Entry *e = (Entry *)g->db[0].ot; ot = (e + g->bufIdx)->ot + 1; }
             if (n < 0x15) {
                 c = n * 8 + 0x20;
@@ -95,21 +95,21 @@ void Radar_UpdateGadget_80099E50(void) {
                 c = 0xFF;
             }
             c = c | (((c >> 1) << 16) | ((c >> 1) << 8));
-            Model_SetFlatColour_80020A40(&D_800EC230, (D_800EC410.frame & 0x1F) << 8, 0, 6, c);
-            Model_EmitPrims_800180D8(D_800EC410.db[D_800EC410.bufIdx].ot, D_800EC230.unk8, &D_800E7DC0);
-            p = D_800EC410.prim;
-            if (D_800EC410.frame % (0x28 - n) < 10) {
+            Model_SetFlatColour_80020A40(&D_800EC230, (D_800EC410_game.frame & 0x1F) << 8, 0, 6, c);
+            Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230.unk8, &D_800E7DC0_projVerts);
+            p = D_800EC410_game.prim;
+            if (D_800EC410_game.frame % (0x28 - n) < 10) {
                 ((Sprt *)p)->len = 5;
                 ((Sprt *)p)->code = 0xE100023D;
                 ((Sprt *)p)->code2 = 0x67;
-                ((Sprt *)p)->x = D_800E7DC0.unk140 - 0xF;
-                ((Sprt *)p)->y = D_800E7DC0.unk142 - 0x22;
+                ((Sprt *)p)->x = D_800E7DC0_projVerts.unk140 - 0xF;
+                ((Sprt *)p)->y = D_800E7DC0_projVerts.unk142 - 0x22;
                 ((Sprt *)p)->uvclut = 0x713740A0;
                 ((Sprt *)p)->wh = 0x200020;
                 addp(ot, p);
                 p += 0x18;
             }
-            D_800EC410.prim = p;
+            D_800EC410_game.prim = p;
 
             if (D_800F51E0_gadgets.unk14 != -1) {
                 Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.unk14);
@@ -122,8 +122,8 @@ void Radar_UpdateGadget_80099E50(void) {
                 Pad_Vibrate_8001418C(1, n * 4 + 0x28, 2);
             }
         } else {
-            Model_SetFlatColour_80020A40(&D_800EC230, ((D_800EC410.frame & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
-            Model_EmitPrims_800180D8(D_800EC410.db[D_800EC410.bufIdx].ot, D_800EC230.unk8, &D_800E7DC0);
+            Model_SetFlatColour_80020A40(&D_800EC230, ((D_800EC410_game.frame & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
+            Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230.unk8, &D_800E7DC0_projVerts);
 
             if (D_800F51E0_gadgets.unk16 != -1) {
                 Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.unk16);
@@ -134,7 +134,7 @@ void Radar_UpdateGadget_80099E50(void) {
             }
         }
     } else {
-        Vec_TurnTowardXZ_80066CF0(D_800EC300, D_800F51E0_gadgets.unk4, 0x155);
+        Vec_TurnTowardXZ_80066CF0(D_800EC300_playerDir, D_800F51E0_gadgets.unk4, 0x155);
         Radar_DrawGadget_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, 0);
 
         if (D_800F51E0_gadgets.unk14 != -1) {

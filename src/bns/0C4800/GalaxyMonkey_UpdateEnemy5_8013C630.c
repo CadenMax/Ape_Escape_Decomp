@@ -28,11 +28,11 @@ typedef struct Scratch {
 } Scratch;
 
 extern s16 D_8013F442;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern TableEnt *D_8013FC18[];
-extern MATRIX D_800E9D20;
+extern MATRIX D_800E9D20_boneMats;
 extern MATRIX D_800E7980_viewMatrix;
-extern u8 D_800E7DC0[];
+extern u8 D_800E7DC0_projVerts[];
 
 extern void GalaxyMonkey_SpawnEnemyShot3Way_801395F8(s32 *, u16 *, s32);
 extern s32 GalaxyMonkey_ClaimGridCell_80138998(s32, s32);
@@ -48,8 +48,8 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(Actor *actor) {
     sp = (Scratch *)0x1F800000;
     actor->unk2C = 0xA40;
     if (D_8013F442 != 1) {
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        if ((D_800AE9D0 >> 8) < 2) {
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        if ((D_800AE9D0_rand1 >> 8) < 2) {
             GalaxyMonkey_SpawnEnemyShot3Way_801395F8(&actor->x, &actor->unk60, 1);
         }
         if (GalaxyMonkey_ClaimGridCell_80138998(actor->x + actor->unk30, actor->y + actor->unk34) != 0) {
@@ -77,10 +77,10 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(Actor *actor) {
         sp->scl.vy = 0;
         sp->scl.vz = 0x1000;
     }
-    Matrix_FromDirUp_80014AA4(&sp->rot, &sp->scl, &D_800E9D20, 0);
-    D_800E9D20.t[0] = actor->x;
-    D_800E9D20.t[1] = actor->y;
-    D_800E9D20.t[2] = 0xA40;
-    func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D20, &D_800E9D20);
-    RoomModel_Project_8001610C(actor, &D_800E9D20, D_800E7DC0);
+    Matrix_FromDirUp_80014AA4(&sp->rot, &sp->scl, &D_800E9D20_boneMats, 0);
+    D_800E9D20_boneMats.t[0] = actor->x;
+    D_800E9D20_boneMats.t[1] = actor->y;
+    D_800E9D20_boneMats.t[2] = 0xA40;
+    func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D20_boneMats, &D_800E9D20_boneMats);
+    RoomModel_Project_8001610C(actor, &D_800E9D20_boneMats, D_800E7DC0_projVerts);
 }

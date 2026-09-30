@@ -11,7 +11,7 @@ typedef struct {
     u8 unkB;
 } Particle;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Particle D_80141948[];
 
 void SpecterFactory_AddSparks_8013FC70(u16 *pos, s32 count) {
@@ -26,20 +26,20 @@ void SpecterFactory_AddSparks_8013FC70(u16 *pos, s32 count) {
     for (i = 0x3F; i >= 0; i--) {
         p = &D_80141948[i];
         if (p->unkA == 0) {
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unkA = ((D_800AE9D0 >> 8) & 0x1F) + 0x28;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->x = x + ((D_800AE9D0 >> 8) - 0x80);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->y = y - ((D_800AE9D0 >> 8) - 0x80);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->z = z + ((D_800AE9D0 >> 8) - 0x80);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk8 = (s32)((D_800AE9D0 >> 8) - 0x80) / 4;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk6 = -((D_800AE9D0 >> 8) & 0x3F) - 8;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk9 = (s32)((D_800AE9D0 >> 8) - 0x80) / 4;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unkA = ((D_800AE9D0_rand1 >> 8) & 0x1F) + 0x28;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->x = x + ((D_800AE9D0_rand1 >> 8) - 0x80);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->y = y - ((D_800AE9D0_rand1 >> 8) - 0x80);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->z = z + ((D_800AE9D0_rand1 >> 8) - 0x80);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk8 = (s32)((D_800AE9D0_rand1 >> 8) - 0x80) / 4;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk6 = -((D_800AE9D0_rand1 >> 8) & 0x3F) - 8;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk9 = (s32)((D_800AE9D0_rand1 >> 8) - 0x80) / 4;
             if (--count == 0) {
                 break;
             }

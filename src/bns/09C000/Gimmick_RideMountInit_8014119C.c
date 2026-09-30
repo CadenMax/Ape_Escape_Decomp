@@ -9,12 +9,12 @@ typedef struct Actor {
     /* 0x06 */ s16 unk6;
 } Actor;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_RideMountInit_8014119C(Actor *arg0) {
     RoomObj *obj;
 
-    obj = D_800EC410.roomObjs + arg0->unk4;
+    obj = D_800EC410_game.roomObjs + arg0->unk4;
     arg0->unk6 = 0;
     obj->flags = (obj->flags & 0xFFF0) | 1;
     arg0->unk2 = 0;

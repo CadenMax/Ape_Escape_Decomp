@@ -1,15 +1,15 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_800F5B80[];
-extern SndVoice D_800E08B0[];
+extern SndSeq D_800F5B80_sndSeqs[];
+extern SndVoice D_800E08B0_sndVoices[];
 
 void Snd_EvEndOfTrack_8009EB8C(u8 arg0) {
     SndSeq *p;
     SndVoice *q;
     s16 i;
 
-    p = D_800F5B80;
+    p = D_800F5B80_sndSeqs;
     p += arg0;
     if (p->sePlaying != 0) {
         p->seDone = 1;
@@ -25,7 +25,7 @@ void Snd_EvEndOfTrack_8009EB8C(u8 arg0) {
     }
     i = 0;
     do {
-        q = &D_800E08B0[i];
+        q = &D_800E08B0_sndVoices[i];
         if (q->seq == arg0 && q->isSE == 0) {
             q->vibOn = 0;
             q->bend = 0x40;

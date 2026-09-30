@@ -37,9 +37,9 @@ typedef struct Cam {
     s16 unk264;
 } Cam;
 
-extern Entry D_800BF3C0[];
+extern Entry D_800BF3C0_playerShots[];
 extern CameraCtl D_800E6990_cameraCtl;
-extern Cam D_800F4410;
+extern Cam D_800F4410_gameHi;
 extern Player D_800EC2A0_player;
 
 extern Obj *Projectile_Alloc_80084B98(void);
@@ -61,7 +61,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 i;
     s32 da = 0, db = 1; /* dead: flow deletes these; they only raise loop.c's insn count so the jump-table address is not hoisted */
 
-    e = D_800BF3C0;
+    e = D_800BF3C0_playerShots;
     for (i = 3; i >= 0; i--, e++) {
         da += db; db += da;
         da += db; db += da;
@@ -92,11 +92,11 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
         e->pos.vy = arg0->vy;
         e->pos.vz = arg0->vz;
         if (D_800E6990_cameraCtl.slingshotAim == 1) {
-            e->pos.vx = D_800F4410.unk260;
-            e->pos.vz = D_800F4410.unk264;
-            e->pos.vy = D_800F4410.unk262;
+            e->pos.vx = D_800F4410_gameHi.unk260;
+            e->pos.vz = D_800F4410_gameHi.unk264;
+            e->pos.vy = D_800F4410_gameHi.unk262;
             if (arg2 == 5) {
-                e->pos.vy = D_800F4410.unk262 + 0x20;
+                e->pos.vy = D_800F4410_gameHi.unk262 + 0x20;
             }
         }
         func_80030200(arg1, &v);

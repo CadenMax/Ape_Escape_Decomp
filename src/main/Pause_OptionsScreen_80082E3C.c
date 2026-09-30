@@ -29,9 +29,9 @@ typedef struct {
     s32 unk8;
 } Menu;
 
-extern Game D_800EC410;
-extern Menu D_800BF050;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern Menu D_800BF050_pauseOptions;
+extern Pad D_800E53E0_pad;
 extern u32 D_800B2918;
 extern u32 D_800B2900[];
 extern u8 D_800B2924[];
@@ -52,8 +52,8 @@ extern void Pause_DrawLabels_80081DE8(void);
 // Pause OPTIONS page (Vibration, Sound Stereo/Mono, Music, SFX, Default
 // Settings). Returns -1 when the player backs out.
 s32 Pause_OptionsScreen_80082E3C(void) {
-    s32 sel = D_800BF050.sel;
-    u32 *ot = D_800EC410.ot;
+    s32 sel = D_800BF050_pauseOptions.sel;
+    u32 *ot = D_800EC410_game.ot;
     u8 *p;
     u32 t;
     s32 i;
@@ -63,10 +63,10 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     s32 t2;
 
     Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x130, 0xB0);
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     ((Sprt *)p)->len = 4;
     ((Sprt *)p)->code = 0x65;
-    t = (D_800EC410.frame >> 2) % 3;
+    t = (D_800EC410_game.frame >> 2) % 3;
     if (sel < 5) {
         ((Sprt *)p)->x = 0x1C;
         ((Sprt *)p)->y = sel * 26 - (t - 0x1C);
@@ -88,45 +88,45 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         addPrim24(ot, p);
         p += 0x10;
     }
-    D_800EC410.prim = p;
-    Pause_DrawVolumeBar_800833FC(0xA8, 0x68, D_800BF050.unk8);
-    Pause_DrawVolumeBar_800833FC(0xA8, 0x82, D_800BF050.unk4);
-    p = D_800EC410.prim;
+    D_800EC410_game.prim = p;
+    Pause_DrawVolumeBar_800833FC(0xA8, 0x68, D_800BF050_pauseOptions.unk8);
+    Pause_DrawVolumeBar_800833FC(0xA8, 0x82, D_800BF050_pauseOptions.unk4);
+    p = D_800EC410_game.prim;
     ((Mode *)p)->len = 1;
     ((Mode *)p)->mode = 0xE100023A;
     addPrim24(ot, p);
     p += 8;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
     for (i = 0; i < 5; i++) {
         Font_DrawString_8008231C(Str_Nth_800833CC(D_800B2924, i), 0x54, 0x34 + i * 26, 2);
     }
     tbl = D_800B2924;
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 5), 0xB8, 0x34, 1);
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 6), 0xF4, 0x34, 1);
-    Pause_DrawCursor_800821B0(D_800EC410.vibration ? 0xC8 : 0x104, 0x34, 0x40);
+    Pause_DrawCursor_800821B0(D_800EC410_game.vibration ? 0xC8 : 0x104, 0x34, 0x40);
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 7), 0xB4, 0x4E, 1);
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 8), 0x104, 0x4E, 1);
-    Pause_DrawCursor_800821B0(D_800EC410.stereo ? 0xD4 : 0x124, 0x4E, 0x58);
+    Pause_DrawCursor_800821B0(D_800EC410_game.stereo ? 0xD4 : 0x124, 0x4E, 0x58);
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 9), 0x104, 0xB6, 0);
     Text_SetPos_8008DE90(0xE4, 0xB6);
     Text_Print_8008DEA8(Str_Nth_800833CC(tbl, 0xB));
-    btn = D_800E53E0.held & D_800E53E0.changed;
+    btn = D_800E53E0_pad.held & D_800E53E0_pad.changed;
     switch (sel) {
     case 0:
         if (btn & 0xA0F0) {
-            D_800EC410.vibration ^= 1;
+            D_800EC410_game.vibration ^= 1;
             Sound_PlaySE_800878D0(3);
         }
         break;
     case 1:
         if (btn & 0xA0F0) {
-            D_800EC410.stereo ^= 1;
-            Sound_SetStereo_80087D3C(D_800EC410.stereo);
+            D_800EC410_game.stereo ^= 1;
+            Sound_SetStereo_80087D3C(D_800EC410_game.stereo);
             Sound_PlaySE_800878D0(3);
         }
         break;
     case 2:
-        v = D_800BF050.unk8;
+        v = D_800BF050_pauseOptions.unk8;
         if (btn & 0x2000) {
             v += 8;
         }
@@ -146,11 +146,11 @@ s32 Pause_OptionsScreen_80082E3C(void) {
             t2 = 0;
         }
         v = t2;
-        D_800BF050.unk8 = v;
-        Sound_SetVolume_800863BC(D_800BF050.unk4, v);
+        D_800BF050_pauseOptions.unk8 = v;
+        Sound_SetVolume_800863BC(D_800BF050_pauseOptions.unk4, v);
         break;
     case 3:
-        v = D_800BF050.unk4;
+        v = D_800BF050_pauseOptions.unk4;
         if (btn & 0x2000) {
             v += 8;
         }
@@ -170,15 +170,15 @@ s32 Pause_OptionsScreen_80082E3C(void) {
             t2 = 0;
         }
         v = t2;
-        D_800BF050.unk4 = v;
-        Sound_SetVolume_800863BC(v, D_800BF050.unk8);
+        D_800BF050_pauseOptions.unk4 = v;
+        Sound_SetVolume_800863BC(v, D_800BF050_pauseOptions.unk8);
         break;
     case 4:
         if (btn & 0xF0) {
             Sound_ResetVolume_80086500(1);
-            Sound_GetVolume_8008658C(&D_800BF050.unk4);
-            D_800EC410.vibration = 1;
-            D_800EC410.stereo = 1;
+            Sound_GetVolume_8008658C(&D_800BF050_pauseOptions.unk4);
+            D_800EC410_game.vibration = 1;
+            D_800EC410_game.stereo = 1;
             Sound_SetStereo_80087D3C(1);
             Sound_PlaySE_800878D0(3);
         }
@@ -197,7 +197,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         Sound_PlaySE_800878D0(1);
         return -1;
     }
-    D_800BF050.sel = sel;
+    D_800BF050_pauseOptions.sel = sel;
     Pause_DrawLabels_80081DE8();
     return 0;
 }

@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_800A85FC[];
 
 // // True when exitReason != 0xB and rooms arg0 and arg1 are both in the 0xFF-terminated list D_800A85FC: the room load then starts at file-list entry 0 (+0) instead of entry 1 (+8), and Game_Transition unloads sound bank 1 first.
@@ -9,7 +9,7 @@ s32 Load_StartsAtFirstFile_800115F4(s16 arg0, s16 arg1) {
     s32 count;
     s32 i;
 
-    if (D_800EC410.exitReason.b == 0xB) {
+    if (D_800EC410_game.exitReason.b == 0xB) {
         return 0;
     }
     count = 0;

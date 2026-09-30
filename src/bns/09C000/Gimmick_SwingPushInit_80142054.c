@@ -11,7 +11,7 @@ typedef struct {
     short angle;
 } Task;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern void func_8002FCE0(SVECTOR *, void *);
 
 int Gimmick_SwingPushInit_80142054(Task *task)
@@ -24,7 +24,7 @@ int Gimmick_SwingPushInit_80142054(Task *task)
         rotation.vy = 0;
         rotation.vx = 0;
         rotation.vz = -task->angle * 4096 / 360;
-        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24[task->index].mtx);
+        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24_roomModels[task->index].mtx);
     } else {
         task->state = 4;
     }

@@ -30,8 +30,8 @@ typedef struct Obj {
     s16 unk32;
 } Obj;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern s16 RoomObj_AreaMask_80088ACC(Obj *);
 
 s32 Gimmick_MoverPathStep_8013D94C(Obj *arg0) {
@@ -48,7 +48,7 @@ s32 Gimmick_MoverPathStep_8013D94C(Obj *arg0) {
         return 0;
     }
 
-    anim = &((Anim *)D_800EC410.pathNodes)[arg0->unk22];
+    anim = &((Anim *)D_800EC410_game.pathNodes)[arg0->unk22];
     t = arg0->unkC;
     denom = anim->unkC * 2;
     nx = (u16)arg0->unk24 + t * (anim->unk0 - arg0->unk24) / denom;
@@ -57,7 +57,7 @@ s32 Gimmick_MoverPathStep_8013D94C(Obj *arg0) {
     idx = arg0->unkE;
 
     if (idx >= 0) {
-        node = D_800B4E24;
+        node = D_800B4E24_roomModels;
         node[idx].posX = nx;
         node[arg0->unkE].posY = ny;
         node[arg0->unkE].posZ = nz;
@@ -73,11 +73,11 @@ s32 Gimmick_MoverPathStep_8013D94C(Obj *arg0) {
     if (arg0->unkC >= anim->unkC * 2) {
         arg0->unkC = 0;
         arg0->unk22 = anim->unkE;
-        if (((Anim *)D_800EC410.pathNodes)[arg0->unk22].unkC <= 0) {
-            arg0->unk24 = ((Anim *)D_800EC410.pathNodes)[arg0->unk22].unk0;
-            arg0->unk26 = ((Anim *)D_800EC410.pathNodes)[arg0->unk22].unk2;
-            arg0->unk28 = ((Anim *)D_800EC410.pathNodes)[arg0->unk22].unk4;
-            arg0->unk22 = ((Anim *)D_800EC410.pathNodes)[arg0->unk22].unkE;
+        if (((Anim *)D_800EC410_game.pathNodes)[arg0->unk22].unkC <= 0) {
+            arg0->unk24 = ((Anim *)D_800EC410_game.pathNodes)[arg0->unk22].unk0;
+            arg0->unk26 = ((Anim *)D_800EC410_game.pathNodes)[arg0->unk22].unk2;
+            arg0->unk28 = ((Anim *)D_800EC410_game.pathNodes)[arg0->unk22].unk4;
+            arg0->unk22 = ((Anim *)D_800EC410_game.pathNodes)[arg0->unk22].unkE;
             arg0->unk32 = 0;
         } else {
             arg0->unk24 = anim->unk0;

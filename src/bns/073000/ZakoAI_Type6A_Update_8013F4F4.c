@@ -6,7 +6,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern s32 D_800EC2C8;
+extern s32 D_800EC2C8_playerPosY;
 
 extern void ZakoAI_Type6A_Init_8013F3D0(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -83,7 +83,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *arg0) {
         break;
     case 8:
         if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->searchRadius) != 0) {
-            if (((arg0->homeY - D_800EC2C8) < 0 ? -(arg0->homeY - D_800EC2C8) : (arg0->homeY - D_800EC2C8)) < 200) {
+            if (((arg0->homeY - D_800EC2C8_playerPosY) < 0 ? -(arg0->homeY - D_800EC2C8_playerPosY) : (arg0->homeY - D_800EC2C8_playerPosY)) < 200) {
                 arg0->state = 9;
                 arg0->anim = 10;
                 arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;

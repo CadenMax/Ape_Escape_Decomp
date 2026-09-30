@@ -16,7 +16,7 @@ typedef struct {
     s16 x, y, w, h;
 } Tile;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 D_8013AF4C;
 
 #define TILE_HEAD(p) \
@@ -30,7 +30,7 @@ static inline void addp(Tag *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 
 s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     s32 dir = d;
-    Tile *p = D_800EC410.prim;
+    Tile *p = D_800EC410_game.prim;
     s32 off;
     s32 q;
 
@@ -41,7 +41,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     p->y = off + (D_8013AF4C + 0x6A);
     p->h = 0x88 - D_8013AF4C;
     {
-        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }
@@ -52,7 +52,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     p->w = 0x180;
     p->h = 0x6A - D_8013AF4C;
     {
-        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }
@@ -63,7 +63,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     p->h = 0x100;
     p->w = 0xC0 - (D_8013AF4C * 384) / 152;
     {
-        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }
@@ -75,12 +75,12 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     p->x = q + 0xC0;
     p->w = 0xC0 - q;
     {
-        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
     switch (dir) {
     case 0:
         D_8013AF4C = 0;

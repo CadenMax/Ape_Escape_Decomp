@@ -18,8 +18,8 @@ typedef struct {
 } DrawBuf;
 
 
-extern Game D_800EC410;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern Pad D_800E53E0_pad;
 extern s32 D_8013C4F0;
 extern Unk8013C100 *D_8013C4F4;
 extern s32 D_8013C520;
@@ -76,7 +76,7 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
     }
     func_80028654(1);
     t = func_8002E540(-1);
-    D_800EC410.frame = 1;
+    D_800EC410_game.frame = 1;
     while (1) {
         Gfx_SwapBuffers_8005DF78();
         p = sp10;
@@ -92,7 +92,7 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
         if (p[1] == 0xFFFF) {
             break;
         }
-        if (D_8013C4F4->unk14 != 0 && D_800EC410.frame >= D_8013C4F4->unk14) {
+        if (D_8013C4F4->unk14 != 0 && D_800EC410_game.frame >= D_8013C4F4->unk14) {
             Cutscene_EndScene_80136A38(0);
             return 1;
         }
@@ -101,7 +101,7 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
             Cutscene_EndScene_80136A38(1);
             return 1;
         }
-        D_800EC410.frame++;
+        D_800EC410_game.frame++;
         if (Cutscene_StreamNext_80136E68(&sp10, &sp14) != 0) {
             Cutscene_EndScene_80136A38(1);
             return 1;
@@ -123,23 +123,23 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
         }
         func_800286EC(0);
         D_8013C524 = D_8013C520;
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
         tp = t;
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
 old = func_8002E540(-1); n = tp; t = old; cnt += t - n;
         if (cnt >= 3) {
             flag = 1;
         }
-        func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
-        func_80028CE0((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf) + 0x4080);
+        func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
+        func_80028CE0((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf) + 0x4080);
         Pad_Update_80013254(0);
         prev = pad;
-        pad = (u16)D_800E53E0.held | (D_800E53E0.held2 << 16);
+        pad = (u16)D_800E53E0_pad.held | (D_800E53E0_pad.held2 << 16);
     }
     func_800286EC(0);
     func_8002E540(D_8013C524);
-    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     Cutscene_EndScene_80136A38(0);
     return 0;
 }

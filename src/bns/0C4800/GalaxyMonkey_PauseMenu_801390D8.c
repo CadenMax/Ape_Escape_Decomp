@@ -20,13 +20,13 @@ typedef struct {
     s16 unk22;
 } GameStruct;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern PadStruct D_8013FC38;
 extern GameStruct D_8013F420;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800E7980_viewMatrix[];
-extern u8 D_800EC3F0[];
+extern u8 D_800EC3F0_cameraRot[];
 extern u8 D_8013EE38[];
 extern u8 D_8013EE40[];
 
@@ -105,16 +105,16 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
 
     func_800286EC(0);
     func_8002E540(0);
-    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-    func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     sel = 0;
     Gfx_SwapBuffers_8005DF78();
-    prim = D_800EC410.prim;
+    prim = D_800EC410_game.prim;
     r.x = 0;
     r.w = 0x180;
     r.h = 0x100;
-    cur = D_800EC410.bufIdx;
+    cur = D_800EC410_game.bufIdx;
     if (cur != 0) {
         r.y = 0x100;
         func_8002B3A0(prim, &r, 0, 0);
@@ -122,14 +122,14 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
         r.y = 0;
         func_8002B3A0(prim, &r, 0, 0x100);
     }
-    addp(D_800EC410.ot, prim);
+    addp(D_800EC410_game.ot, prim);
     prim += 0x18;
-    D_800EC410.prim = prim;
+    D_800EC410_game.prim = prim;
     func_800286EC(0);
     func_8002E540(1);
-    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-    func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     Cd_Manage_800125B8();
     while (1) {
         GalaxyMonkey_ReadPads_801360F0();
@@ -152,9 +152,9 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
         GalaxyMonkey_DrawBox_80139014(0x82, 0x62, 0x7C, 0x3C);
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(&D_800EC410.db[cur].disp);
-        func_80028D50(&D_800EC410.db[cur ^ 1].draw);
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        func_80028F1C(&D_800EC410_game.db[cur].disp);
+        func_80028D50(&D_800EC410_game.db[cur ^ 1].draw);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
     D_8013F420.unk20 = 0;

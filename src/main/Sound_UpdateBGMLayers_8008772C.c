@@ -11,7 +11,7 @@ typedef struct StructBF730 {
 } StructBF730;
 
 extern StructBF730 D_800BF730_sound;
-extern s32 D_800EC310;
+extern s32 D_800EC310_playerStateFlags;
 
 extern u16 Snd_GetChannelProgram_800A31B8(s16, s16, s16);
 extern void Snd_FadeChannel_800A26AC(s16, s16, s16, s16);
@@ -25,7 +25,7 @@ s32 Sound_UpdateBGMLayers_8008772C(void) {
         return 0;
     }
     if (D_800BF730_sound.unk8 == 0) {
-        if ((D_800EC310 & 0xF0) != 0x80) {
+        if ((D_800EC310_playerStateFlags & 0xF0) != 0x80) {
             return 0;
         }
         D_800BF730_sound.unk8 = 1;
@@ -39,7 +39,7 @@ s32 Sound_UpdateBGMLayers_8008772C(void) {
         }
         return 0;
     }
-    if ((D_800EC310 & 0xF0) != 0x80) {
+    if ((D_800EC310_playerStateFlags & 0xF0) != 0x80) {
         D_800BF730_sound.unk8 = 0;
         for (i = 0; i < 0x10; i++) {
             temp = Snd_GetChannelProgram_800A31B8(D_800BF730_sound.unk6, i, 0);

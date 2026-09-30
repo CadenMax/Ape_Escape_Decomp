@@ -30,9 +30,9 @@ typedef struct ArgStruct {
     s16 unk8[7];
 } ArgStruct;
 
-extern s16 D_800EC2F8;
-extern RoomModel *D_800B4E24;
-extern BigStruct D_800F4410;
+extern s16 D_800EC2F8_playerFloorObj;
+extern RoomModel *D_800B4E24_roomModels;
+extern BigStruct D_800F4410_gameHi;
 
 s32 Gimmick_StepHideUpdate_801413D8(ArgStruct *arg0) {
     s32 i;
@@ -42,16 +42,16 @@ s32 Gimmick_StepHideUpdate_801413D8(ArgStruct *arg0) {
     s32 id;
 
     id = arg0->unk4;
-    if ((arg0->unk2 == 0) && (D_800EC2F8 == id)) {
+    if ((arg0->unk2 == 0) && (D_800EC2F8_playerFloorObj == id)) {
         for (i = 0; i < 7; i++) {
             idx = arg0->unk8[i];
             if (idx < 0) {
                 break;
             }
-            b = D_800F4410.unk228 + idx;
-            c = D_800F4410.unk214 + b->unk4;
+            b = D_800F4410_gameHi.unk228 + idx;
+            c = D_800F4410_gameHi.unk214 + b->unk4;
             if (c->unkE >= 0) {
-                D_800B4E24[c->unkE].areaMask = 0;
+                D_800B4E24_roomModels[c->unkE].areaMask = 0;
             }
             c->unk18 = (c->unk18 & 0xFFF1) | 0x8001;
         }

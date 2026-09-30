@@ -21,13 +21,13 @@ typedef struct {
     u32 code;
 } Tpage;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern u16 D_801391B6;
 extern s16 D_801391B8;
 
 s32 MonkeyBook_DrawFade_80138C44(void) {
-    u8 *p = D_800EC414;
+    u8 *p = D_800EC414_gamePrim;
     s32 c; s32 tp = 0x40;
 
     if ((u16)(D_801391B6 - 3) < 2) {
@@ -42,7 +42,7 @@ s32 MonkeyBook_DrawFade_80138C44(void) {
     ((Tile *)p)->y = 0;
     ((Tile *)p)->h = 0x100;
     {
-        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
@@ -51,12 +51,12 @@ s32 MonkeyBook_DrawFade_80138C44(void) {
     ((Tpage *)p)->len = 1;
     ((Tpage *)p)->code = 0xE1000200 | tp;
     {
-        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
     }
     p += sizeof(Tpage);
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
     return 0;
 }

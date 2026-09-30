@@ -17,9 +17,9 @@ typedef struct Arg0 {
     s16 unk12;
 } Arg0;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Camera_DisableAllZones_8004BD2C(void);
 extern void EventCam_Start_8004D3BC(s32);
@@ -40,8 +40,8 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *arg0) {
         if (idx < 0) {
             break;
         }
-        node = &D_800EC410.spawnEntries[idx];
-        obj = &D_800EC410.roomObjs[node->roomObj];
+        node = &D_800EC410_game.spawnEntries[idx];
+        obj = &D_800EC410_game.roomObjs[node->roomObj];
         dx = obj->x - D_800EC2A0_player.posX;
         y = obj->z;
         dy = y - D_800EC2A0_player.posZ;
@@ -57,7 +57,7 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *arg0) {
                 if (y < D_800EC2A0_player.posZ) {
                     node->state = 2;
                     if (obj->model >= 0) {
-                        D_800B4E24[obj->model].areaMask = 0xFFFF;
+                        D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
                     }
                     arg0->unk2 = 1;
                 }
@@ -70,50 +70,50 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *arg0) {
         if (idx < 0) {
             break;
         }
-        node = &D_800EC410.spawnEntries[idx];
+        node = &D_800EC410_game.spawnEntries[idx];
         if (node->unk6 == 0) {
             break;
         }
-        if (D_800EC410.playerMode != 8) {
+        if (D_800EC410_game.playerMode != 8) {
             break;
         }
         arg0->unk2 = 2;
         arg0->unk6 = 0;
         break;
     case 2:
-        if (D_800EC410.playerMode != 0) {
+        if (D_800EC410_game.playerMode != 0) {
             break;
         }
         idx = arg0->unkC;
         if (idx >= 0) {
-            node = &D_800EC410.spawnEntries[idx];
+            node = &D_800EC410_game.spawnEntries[idx];
             node->state = 1;
-            obj = &D_800EC410.roomObjs[node->roomObj];
+            obj = &D_800EC410_game.roomObjs[node->roomObj];
             if (obj->model >= 0) {
-                D_800B4E24[obj->model].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
         idx = arg0->unkE;
         if (idx >= 0) {
-            node = &D_800EC410.spawnEntries[idx];
+            node = &D_800EC410_game.spawnEntries[idx];
             node->state = 1;
-            obj = &D_800EC410.roomObjs[node->roomObj];
+            obj = &D_800EC410_game.roomObjs[node->roomObj];
             if (obj->model >= 0) {
-                D_800B4E24[obj->model].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
         idx = arg0->unkA;
         if (idx >= 0) {
-            node = &D_800EC410.spawnEntries[idx];
+            node = &D_800EC410_game.spawnEntries[idx];
             node->state = 5;
         }
         Camera_DisableAllZones_8004BD2C();
         arg0->unk2 = 3;
-        if (D_800EC410.gameMode != 0x13) {
+        if (D_800EC410_game.gameMode != 0x13) {
             EventCam_Start_8004D3BC(0);
-            D_800EC410.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = 7;
         }
         break;
     }

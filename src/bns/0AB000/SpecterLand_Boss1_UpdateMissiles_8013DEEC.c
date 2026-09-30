@@ -30,7 +30,7 @@ typedef struct {
 } Rocket;
 
 extern Rocket D_80140948[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_801403A0[];
 extern u8 D_80140394[];
 extern u8 D_80140470[];
@@ -74,10 +74,10 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
             func_8006E614(&q->trail[0], q->timer * 24, 4, (c << 16) | (c << 8) | c);
             q->timer = q->timer * 3 / 4;
             if (q->timer == 0) {
-                n = ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80;
-                q->vy = -((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 11) - 0x18;
+                n = ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80;
+                q->vy = -((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 11) - 0x18;
                 q->vx = n / 3;
-                q->vz = -((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) / 4;
+                q->vz = -((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) / 4;
                 q->state = 2;
                 q->count = 0;
                 Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0, 1, 0, &q->vx);
@@ -132,7 +132,7 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
         case 3:
             if (--q->timer == 0) {
                 q->state = 0;
-                if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0xF) == 0) {
+                if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0xF) == 0) {
                     SpecterLand_Boss1_DropItem_8013D078(&q->trail[0]);
                 }
             }

@@ -9,7 +9,7 @@ typedef struct Unk80141F6C {
     s16 unk6;
 } Unk80141F6C;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 
 extern void Sound_SetBGMVolume_80086488(s32, s32);
@@ -19,7 +19,7 @@ extern void func_8009B890(s32);
 s32 Gimmick_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *arg0) {
     s32 state;
 
-    if (D_800EC410.gameMode != 0x13) {
+    if (D_800EC410_game.gameMode != 0x13) {
         state = arg0->unk2;
         if (state != 4) {
             if (state >= 5) {

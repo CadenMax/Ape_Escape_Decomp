@@ -10,14 +10,14 @@ typedef struct {
     short unkA;
 } Arg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern short D_801434D2;
 
 int Gimmick_RideNoHopZone_80141C70(Arg *arg) {
     RoomObj *e;
     int val;
 
-    e = D_800EC410.roomObjs + arg->unk4;
+    e = D_800EC410_game.roomObjs + arg->unk4;
     val = e->unk32;
     D_801434D2 = 0;
     if ((val >= arg->unk8) && (arg->unkA >= val)) {

@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 Save_ProgressByte_8009648C(s32);
 
 // True once enough monkeys are caught: +0x816E (caught) against +0x8190 (the
@@ -9,7 +9,7 @@ extern s32 Save_ProgressByte_8009648C(s32);
 // +0x8136 elsewhere; levels 0x11, 0x16 and 0x18..0x1D also need a story flag
 // (Save_ProgressByte_8009648C(n) == 5).
 s32 Stage_CaptureGoalMet_80097B40(void) {
-    Game *g = &D_800EC410;
+    Game *g = &D_800EC410_game;
     Game *h;
     u16 n;
 
@@ -42,13 +42,13 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
         if (Save_ProgressByte_8009648C(3) != 5) {
             return 0;
         }
-        if (D_800EC410.monkeysCaught >= D_800EC410.monkeysToCatch) {
+        if (D_800EC410_game.monkeysCaught >= D_800EC410_game.monkeysToCatch) {
         yes:
             return 1;
         }
         return 0;
     }
-    h = &D_800EC410;
+    h = &D_800EC410_game;
     n = h->clearStatus;
     if (n == 0 && h->monkeysCaught >= h->monkeysToCatch) {
         goto yes;

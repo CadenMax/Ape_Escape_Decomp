@@ -24,7 +24,7 @@ typedef struct {
     s32 scale;
 } TextState;
 
-extern PolyFT4 *D_800EC414;
+extern PolyFT4 *D_800EC414_gamePrim;
 extern TextState D_80139B70_textCursor;
 extern u8 D_80139A04_glyphWidths[];
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -32,7 +32,7 @@ static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 // Draws a glyph string as textured quads scaled to D_80139B70_textCursor.scale
 // pixels per glyph (16 = normal size).
 void Results_DrawText_801372CC(u8 *text) {
-    PolyFT4 *p = D_800EC414;
+    PolyFT4 *p = D_800EC414_gamePrim;
     s32 x = D_80139B70_textCursor.x, y = D_80139B70_textCursor.y;
     s32 scale = D_80139B70_textCursor.scale;
     u32 ch;
@@ -68,5 +68,5 @@ void Results_DrawText_801372CC(u8 *text) {
         x += (D_80139A04_glyphWidths[ch] * scale) / 16;
     }
     D_80139B70_textCursor.x = x;
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

@@ -21,12 +21,12 @@ typedef struct Obj {
     SVECTOR rot;
 } Obj;
 
-extern Obj *D_800B4E04;
+extern Obj *D_800B4E04_radarTarget;
 extern CameraCtl D_800E6990_cameraCtl;
 
 void Camera_FocusRadarTarget_80047F00(void) {
     Scratch *sp = (Scratch *)0x1F800000;
-    Obj *o = D_800B4E04;
+    Obj *o = D_800B4E04_radarTarget;
 
     if (o != 0) {
         D_800E6990_cameraCtl.unk48 = 0;

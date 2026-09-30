@@ -23,19 +23,19 @@ typedef struct {
     Blk80 unk80;
 } StructE1940;
 
-extern StructE1940 D_800E1940;
+extern StructE1940 D_800E1940_cardFile;
 extern Blk10 D_800A39F0;
-extern Blk20 D_800A6B90;
-extern Blk80 D_800A6BB0;
+extern Blk20 D_800A6B90_cardIconClut;
+extern Blk80 D_800A6BB0_cardIconFrames;
 
-// Builds a 3-block card file header in D_800E1940 ('S','C', 0x11, 3, title D_800A39F0 = SJIS "KIDZ (tentative)", same icon data as Card_BuildHeader). No callers: a leftover from before the final title.
+// Builds a 3-block card file header in D_800E1940_cardFile ('S','C', 0x11, 3, title D_800A39F0 = SJIS "KIDZ (tentative)", same icon data as Card_BuildHeader). No callers: a leftover from before the final title.
 s32 Card_BuildProtoHeader_80010A10(void) {
-    D_800E1940.unk0 = 0x53;
-    D_800E1940.unk1 = 0x43;
-    D_800E1940.unk2 = 0x11;
-    D_800E1940.unk4 = D_800A39F0;
-    D_800E1940.unk3 = 3;
-    D_800E1940.unk60 = D_800A6B90;
-    D_800E1940.unk80 = D_800A6BB0;
+    D_800E1940_cardFile.unk0 = 0x53;
+    D_800E1940_cardFile.unk1 = 0x43;
+    D_800E1940_cardFile.unk2 = 0x11;
+    D_800E1940_cardFile.unk4 = D_800A39F0;
+    D_800E1940_cardFile.unk3 = 3;
+    D_800E1940_cardFile.unk60 = D_800A6B90_cardIconClut;
+    D_800E1940_cardFile.unk80 = D_800A6BB0_cardIconFrames;
     return 0;
 }

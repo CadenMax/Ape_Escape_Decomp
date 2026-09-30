@@ -20,8 +20,8 @@ typedef struct {
 } Box;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern s16 D_800EC300;
+extern Game D_800EC410_game;
+extern s16 D_800EC300_playerDir;
 extern s16 D_800EC304;
 
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
@@ -44,7 +44,7 @@ void Player_TryLedgeGrab_80063F24(void) {
     if ((D_800EC2A0_player.contact >> 28) == 8) {
         return;
     }
-    switch (D_800EC410.playerMode) {
+    switch (D_800EC410_game.playerMode) {
     case 1:
     case 3:
     case 5:
@@ -53,9 +53,9 @@ void Player_TryLedgeGrab_80063F24(void) {
     }
 
     dir.vy = 0;
-    if (D_800EC300 > 0x800) {
+    if (D_800EC300_playerDir > 0x800) {
         dir.vx = 1;
-    } else if (D_800EC300 < -0x800) {
+    } else if (D_800EC300_playerDir < -0x800) {
         dir.vx = -1;
     } else {
         dir.vx = 0;
@@ -78,7 +78,7 @@ void Player_TryLedgeGrab_80063F24(void) {
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xC0) {
         return;
     }
-    D_800EC410.queryMode = 1;
+    D_800EC410_game.queryMode = 1;
     h = Ground_HeightAt_800433D0(D_800EC2A0_player.posX + dir.vx / 32, D_800EC2A0_player.posY - 0x100,
                       D_800EC2A0_player.posZ + dir.vz / 32, &D_800EC2A0_player.slopeX);
     box.x = D_800EC2A0_player.posX + dir.vx / 32;

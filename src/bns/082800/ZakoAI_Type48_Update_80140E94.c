@@ -7,7 +7,7 @@ extern void Zako_FollowPath_800585F0(Zako *, s16, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void ZakoAI_Type48_CheckHit_80140DAC(Zako *);
 
-// ZAKO type 0x48 (D_800AF430 direct): follows its path with 30 life; only hits whose shape has unk24 & 0xFF00 == 0x800 hurt it, others play SE 0x67 and push back.
+// ZAKO type 0x48 (D_800AF430_zakoHandlers direct): follows its path with 30 life; only hits whose shape has unk24 & 0xFF00 == 0x800 hurt it, others play SE 0x67 and push back.
 void ZakoAI_Type48_Update_80140E94(Zako *arg0) {
     if (!((arg0->flags.w >> 3) & 1)) {
         arg0->turnSpeed = 0x5B;

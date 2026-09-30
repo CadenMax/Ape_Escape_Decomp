@@ -49,7 +49,7 @@ typedef struct {
     Edge e[16];
 } Scr;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -173,8 +173,8 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     *pe++ = *sy + b;
     *pe++ = *sx + a;
     *pe++ = *sy - b;
-    p = (PolyFT4 *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = (PolyFT4 *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     u0 = tex->u0;
     vv = tex->v0;
     du = tex->du;
@@ -206,5 +206,5 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
         }
     }
     }
-    D_800EC410.prim = (u8 *)p;
+    D_800EC410_game.prim = (u8 *)p;
 }

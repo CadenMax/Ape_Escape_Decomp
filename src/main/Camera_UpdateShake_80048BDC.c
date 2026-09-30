@@ -11,7 +11,7 @@ typedef struct {
 
 extern Struct800E6A10 D_800E6A10_camShake;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 // Per frame (Camera_Update): counts the shake down and flips its offsets so the
 // camera oscillates.
@@ -26,11 +26,11 @@ void Camera_UpdateShake_80048BDC(void) {
             D_800E6A10_camShake.unk2 = D_800E6A10_camShake.unk2 / 2;
             D_800E6A10_camShake.unk4 = D_800E6A10_camShake.unk4 / 2;
         }
-        D_800EC410.cameraEye.vx += D_800E6A10_camShake.unk0;
-        D_800EC410.cameraEye.vy += D_800E6A10_camShake.unk2;
-        D_800EC410.cameraEye.vz += D_800E6A10_camShake.unk4;
-        D_800EC410.cameraAt.vx += D_800E6A10_camShake.unk0 * 3 / 2;
-        D_800EC410.cameraAt.vy += D_800E6A10_camShake.unk2 * 3 / 2;
-        D_800EC410.cameraAt.vz += D_800E6A10_camShake.unk4 * 3 / 2;
+        D_800EC410_game.cameraEye.vx += D_800E6A10_camShake.unk0;
+        D_800EC410_game.cameraEye.vy += D_800E6A10_camShake.unk2;
+        D_800EC410_game.cameraEye.vz += D_800E6A10_camShake.unk4;
+        D_800EC410_game.cameraAt.vx += D_800E6A10_camShake.unk0 * 3 / 2;
+        D_800EC410_game.cameraAt.vy += D_800E6A10_camShake.unk2 * 3 / 2;
+        D_800EC410_game.cameraAt.vz += D_800E6A10_camShake.unk4 * 3 / 2;
     }
 }

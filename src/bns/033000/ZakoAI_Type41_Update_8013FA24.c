@@ -6,7 +6,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D2_rand2;
 extern void func_80058154(Zako *, s32);
 extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -45,8 +45,8 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
             }
             break;
         case 3:
-            t = D_800AE9D2 * 5 + 1;
-            D_800AE9D2 = t;
+            t = D_800AE9D2_rand2 * 5 + 1;
+            D_800AE9D2_rand2 = t;
             Zako_SetStateAnim_80056E70(obj, 2, (s32)(((t >> 8) * 5U) >> 7) < 5 ? 1 : 3);
             break;
         }

@@ -13,7 +13,7 @@ typedef struct Unk800B8D80 {
     s8 unk29;
 } Unk800B8D80;
 
-extern Unk800B8D80 D_800B8D80;
+extern Unk800B8D80 D_800B8D80_eventCam;
 extern CameraCtl D_800E6990_cameraCtl;
 extern void EventCam_EndSequence_8004D714(void);
 
@@ -22,9 +22,9 @@ void EventCam_StartSequence_8004D75C(void) {
         EventCam_EndSequence_8004D714();
         return;
     }
-    D_800B8D80.unk25 = 0;
-    D_800B8D80.unk26 = 0;
-    D_800B8D80.unk20 = 0;
-    D_800B8D80.unk29 = 1;
-    D_800B8D80.unk24 = D_800E6990_cameraCtl.seqCamCount + 1;
+    D_800B8D80_eventCam.unk25 = 0;
+    D_800B8D80_eventCam.unk26 = 0;
+    D_800B8D80_eventCam.unk20 = 0;
+    D_800B8D80_eventCam.unk29 = 1;
+    D_800B8D80_eventCam.unk24 = D_800E6990_cameraCtl.seqCamCount + 1;
 }

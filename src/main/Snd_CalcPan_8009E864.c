@@ -16,21 +16,21 @@ typedef struct Struct4EA0 {
     u8 unk4;
 } Struct4EA0;
 
-extern Struct4EB0 *D_800B4EB0;
-extern Struct4EA8 *D_800B4EA8;
-extern Struct4EA0 *D_800B4EA0;
+extern Struct4EB0 *D_800B4EB0_sndTone;
+extern Struct4EA8 *D_800B4EA8_sndProgram;
+extern Struct4EA0 *D_800B4EA0_sndChannel;
 extern u8 D_800B3E50[];
 
 s32 Snd_CalcPan_8009E864(s32 arg0, s32 arg1) {
     Struct4EB0 *p;
 
-    p = D_800B4EB0 + (arg1 & 0xFF);
-    D_800B4EB0 = p;
+    p = D_800B4EB0_sndTone + (arg1 & 0xFF);
+    D_800B4EB0_sndTone = p;
     if ((arg0 & 0xFF) == 4) {
         arg0 = p->unkC;
     } else {
-        arg0 = D_800B3E50[(D_800B3E50[(p->unkC >> 2) + ((D_800B4EA8->unk2 >> 2) << 5)] >> 2) + ((D_800B4EA0->unk4 >> 2) << 5)];
+        arg0 = D_800B3E50[(D_800B3E50[(p->unkC >> 2) + ((D_800B4EA8_sndProgram->unk2 >> 2) << 5)] >> 2) + ((D_800B4EA0_sndChannel->unk4 >> 2) << 5)];
     }
-    D_800B4EB0 = D_800B4EB0 - (arg1 & 0xFF);
+    D_800B4EB0_sndTone = D_800B4EB0_sndTone - (arg1 & 0xFF);
     return arg0 & 0xFF;
 }

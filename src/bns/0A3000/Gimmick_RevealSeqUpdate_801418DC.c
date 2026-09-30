@@ -15,8 +15,8 @@ typedef struct Anim801418DC {
     /* 0x14 */ s16 unk14;
 } Anim801418DC;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_RevealSeqUpdate_801418DC(Anim801418DC *arg0) {
     s16 sp[8];
@@ -38,9 +38,9 @@ s32 Gimmick_RevealSeqUpdate_801418DC(Anim801418DC *arg0) {
             num = arg0->unk6 - (arg0->unk14 / 2) * 2;
             den = arg0->unk14 * 2;
             if ((num % den) == 0) {
-                entry = &D_800EC410.roomObjs[sp[num / den]];
+                entry = &D_800EC410_game.roomObjs[sp[num / den]];
                 entry->flags = (entry->flags & 0xFFF0) | 2;
-                D_800B4E24[entry->model].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[entry->model].areaMask = 0xFFFF;
             }
         }
     }

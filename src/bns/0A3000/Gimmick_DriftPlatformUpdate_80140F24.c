@@ -20,11 +20,11 @@ typedef struct {
     s16 unk16;
 } Ctrl;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void Sound_PlaySEAt_80087AF8(s32, void *);
 
@@ -38,19 +38,19 @@ s32 Gimmick_DriftPlatformUpdate_80140F24(Ctrl *p) {
     s32 ox;
     s32 oz;
 
-    e = &D_800EC410.roomObjs[p->unk4];
+    e = &D_800EC410_game.roomObjs[p->unk4];
     switch (p->unk2) {
     case 0:
         p->unk6 += p->unkC;
         e->x = e->baseX - p->unk6;
         e->z = e->baseZ - (p->unk6 * p->unk14) / (e->baseX - p->unk10);
         if (e->model >= 0) {
-            D_800B4E24[e->model].posX = e->x;
-            D_800B4E24[e->model].posZ = e->z;
+            D_800B4E24_roomModels[e->model].posX = e->x;
+            D_800B4E24_roomModels[e->model].posZ = e->z;
         }
         if (p->unk8 >= 0) {
-            u = &D_800EC410.spawnEntries[p->unk8];
-            f = &D_800EC410.roomObjs[u->roomObj];
+            u = &D_800EC410_game.spawnEntries[p->unk8];
+            f = &D_800EC410_game.roomObjs[u->roomObj];
             if (e->z + e->sizeZ > f->z - f->sizeZ && e->z - e->sizeZ < f->z + f->sizeZ &&
                 e->x - f->x < e->sizeX + f->sizeX) {
                 half = f->sizeZ / 2;
@@ -74,7 +74,7 @@ s32 Gimmick_DriftPlatformUpdate_80140F24(Ctrl *p) {
         }
         if (e->x < p->unk10) {
             p->unk6 = 0;
-            v = ((((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) * 0x740) / 256);
+            v = ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 0x740) / 256);
             p->unk14 = v - 0x3A0;
             if (v - 0x3A0 < 0) {
                 p->unk14 = v - 0x520;
@@ -97,8 +97,8 @@ s32 Gimmick_DriftPlatformUpdate_80140F24(Ctrl *p) {
         e->x += p->unk16;
         e->z += p->unk14;
         if (e->model >= 0) {
-            D_800B4E24[e->model].posX = e->x;
-            D_800B4E24[e->model].posZ = e->z;
+            D_800B4E24_roomModels[e->model].posX = e->x;
+            D_800B4E24_roomModels[e->model].posZ = e->z;
         }
         if (D_800EC2A0_player.floorObj == p->unk4) {
             D_800EC2A0_player.posX += e->x - ox;
@@ -110,7 +110,7 @@ s32 Gimmick_DriftPlatformUpdate_80140F24(Ctrl *p) {
         }
         if (e->x > e->baseX) {
             p->unk6 = 0;
-            v = ((((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) * 0x740) / 256);
+            v = ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 0x740) / 256);
             p->unk14 = v - 0x3A0;
             if (v - 0x3A0 < 0) {
                 p->unk14 = v - 0x520;

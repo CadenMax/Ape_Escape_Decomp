@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s16 D_800F76B0;
+extern s16 D_800F76B0_sndReverbType;
 extern u16 D_800B4290[];
 
 void Snd_SetReverbType_800A2110(s16 arg0) {
@@ -10,7 +10,7 @@ void Snd_SetReverbType_800A2110(s16 arg0) {
     s32 k;
     s16 n;
 
-    D_800F76B0 = arg0;
+    D_800F76B0_sndReverbType = arg0;
     if (arg0 != 0) {
         n = arg0 - 1;
         spu[0x19A / 2] = 0;

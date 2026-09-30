@@ -6,7 +6,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void ZakoAI_Type00_Circle_8013F144(Zako *);
@@ -26,8 +26,8 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->shadowSize = 0x64;
         obj->turnSpeed = 0x16;
-        t = D_800AE9D0 * 5 + 1;
-        D_800AE9D0 = t;
+        t = D_800AE9D0_rand1 * 5 + 1;
+        D_800AE9D0_rand1 = t;
         obj->orbitAngle = (((t >> 8) * 3 << 12) / 360) % 0x1000;
         obj->collFlags = -0x3F00;
         obj->attack = 0;

@@ -11,8 +11,8 @@ typedef struct ArgStruct {
     s16 unk8;
 } ArgStruct;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_AppearOnSignalInit_8013E120(ArgStruct *arg0) {
     RoomObj *obj;
@@ -21,20 +21,20 @@ s32 Gimmick_AppearOnSignalInit_8013E120(ArgStruct *arg0) {
     int j;
     int k;
 
-    obj = &D_800EC410.roomObjs[arg0->unk4];
-    ent = &D_800EC410.spawnEntries[arg0->unk8];
+    obj = &D_800EC410_game.roomObjs[arg0->unk4];
+    ent = &D_800EC410_game.spawnEntries[arg0->unk8];
     if (ent->state != 0) {
         arg0->unk2 = 1;
         if (obj->flags & 0x8000) {
             i = obj->model;
             if (i >= 0) {
-                D_800B4E24[i].areaMask = 0;
+                D_800B4E24_roomModels[i].areaMask = 0;
             }
         } else {
             obj->flags &= 0x7FFF;
             j = obj->model;
             if (j >= 0) {
-                D_800B4E24[j].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[j].areaMask = 0xFFFF;
             }
         }
     } else {
@@ -42,7 +42,7 @@ s32 Gimmick_AppearOnSignalInit_8013E120(ArgStruct *arg0) {
         obj->flags |= 0x8000;
         k = obj->model;
         if (k >= 0) {
-            D_800B4E24[k].areaMask = 0;
+            D_800B4E24_roomModels[k].areaMask = 0;
         }
     }
     arg0->unk6 = 0;

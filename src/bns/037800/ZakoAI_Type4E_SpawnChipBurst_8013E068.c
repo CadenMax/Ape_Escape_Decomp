@@ -19,7 +19,7 @@ typedef struct {
     s16 unk22;
 } Particle;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Particle D_80142860[];
 
 void ZakoAI_Type4E_SpawnChipBurst_8013E068(SVECTOR *arg0, s16 arg1) {
@@ -36,23 +36,23 @@ void ZakoAI_Type4E_SpawnChipBurst_8013E068(SVECTOR *arg0, s16 arg1) {
         if (p->unk00 == 0) {
             p->unk00 = one;
             p->unk04 = *arg0;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk0C = (s16)(((s32)(D_800AE9D0 >> 8) - 0x80) / 8);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk0E = (s16)((D_800AE9D0 >> 10) - 0x34);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk10 = (s16)(((s32)(D_800AE9D0 >> 8) - 0x80) / 8);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk0C = (s16)(((s32)(D_800AE9D0_rand1 >> 8) - 0x80) / 8);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk0E = (s16)((D_800AE9D0_rand1 >> 10) - 0x34);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk10 = (s16)(((s32)(D_800AE9D0_rand1 >> 8) - 0x80) / 8);
             p->unk01 = 0;
             p->unk02 = arg1;
             p->unk14 = 0;
             p->unk16 = 0;
             p->unk18 = 0;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk1C = (s16)((D_800AE9D0 >> 8) + 0x40);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk1E = (s16)(D_800AE9D0 >> 8);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk20 = (s16)((D_800AE9D0 >> 8) + 0x40);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk1C = (s16)((D_800AE9D0_rand1 >> 8) + 0x40);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk1E = (s16)(D_800AE9D0_rand1 >> 8);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk20 = (s16)((D_800AE9D0_rand1 >> 8) + 0x40);
             count--;
             if (count == 0) {
                 return;

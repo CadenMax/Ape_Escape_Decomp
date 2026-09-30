@@ -13,8 +13,8 @@ typedef struct Vec3s16 {
     s16 z;
 } Vec3s16;
 
-extern u32 D_800AEC40;
-extern Unk800B4DB0 *D_800B4DB0;
+extern u32 D_800AEC40_monkeyClock;
+extern Unk800B4DB0 *D_800B4DB0_monParams;
 extern Monkey *D_800B4DC8_curMonkey;
 
 extern s32 Monkey_IsSwimming_80033C20(void);
@@ -26,11 +26,11 @@ void Monkey_SpawnFootEffect_80038F20(void) {
     Monkey *p;
     u8 state;
 
-    if (D_800AEC40 % 3 != 0) {
+    if (D_800AEC40_monkeyClock % 3 != 0) {
         return;
     }
     p = D_800B4DC8_curMonkey;
-    if (D_800B4DB0[p->id].unk4 == 0) {
+    if (D_800B4DB0_monParams[p->id].unk4 == 0) {
         return;
     }
     state = p->action;

@@ -39,12 +39,12 @@ typedef struct {
     u8 v;
 } UV;
 
-extern Game D_800EC410;
-extern Unk800DF898 D_800DF898;
-extern s16 D_800B357C[][12];
+extern Game D_800EC410_game;
+extern Unk800DF898 D_800DF898_debugText;
+extern s16 D_800B357C_debugMessages[][12];
 extern UV D_800B3510[];
 
-// Draws message msg as a row of 24x24 / 16x16 glyph sprites from D_800B357C[msg] (-1 terminated) at the debug-print position. No callers.
+// Draws message msg as a row of 24x24 / 16x16 glyph sprites from D_800B357C_debugMessages[msg] (-1 terminated) at the debug-print position. No callers.
 void DebugText_DrawMessage_8008CD60(s16 msg) {
     Sprt *p;
     OTag *ot;
@@ -56,10 +56,10 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
     Mode *m;
 
     x = 0;
-    p = D_800EC410.prim;
-    ot = (OTag *)&D_800EC410.db[D_800EC410.bufIdx].otTerm;
-    for (j = 0; D_800B357C[msg][j] >= 0; j++) {
-        ch = D_800B357C[msg][j];
+    p = D_800EC410_game.prim;
+    ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+    for (j = 0; D_800B357C_debugMessages[msg][j] >= 0; j++) {
+        ch = D_800B357C_debugMessages[msg][j];
         *(u32 *)&p->r0 = 0x808080;
         p->len = 4;
         p->code = 0x64;
@@ -82,13 +82,13 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
         if (ch == 0x15) {
             p->w = w;
             p->h = h;
-            p->x0 = D_800DF898.unk0 + x;
-            p->y0 = D_800DF898.unk4 + 8;
+            p->x0 = D_800DF898_debugText.unk0 + x;
+            p->y0 = D_800DF898_debugText.unk4 + 8;
         } else {
             p->w = w;
             p->h = h;
-            p->x0 = D_800DF898.unk0 + x;
-            p->y0 = D_800DF898.unk4;
+            p->x0 = D_800DF898_debugText.unk0 + x;
+            p->y0 = D_800DF898_debugText.unk4;
         }
         p->addr = ot->addr;
         ot->addr = (u32)p;
@@ -108,5 +108,5 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
     m->addr = ot->addr;
     ot->addr = (u32)m;
     m++;
-    D_800EC410.prim = (Sprt *)m;
+    D_800EC410_game.prim = (Sprt *)m;
 }

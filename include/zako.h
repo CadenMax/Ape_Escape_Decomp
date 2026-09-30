@@ -3,7 +3,7 @@
 
 // A ZAKO (regular enemy) slot: D_800E6A20_zako[16], 0xE4 bytes each
 // (func_80010B50 clears 0x39 words per slot; Zako_UpdateAll_800511C4 steps 0xE4).
-// Each frame Zako_UpdateAll calls D_800AF430[type](slot); the handlers live in
+// Each frame Zako_UpdateAll calls D_800AF430_zakoHandlers[type](slot); the handlers live in
 // main (0x80053570..0x80055348) and in every BNS stage module. The first 0x60
 // bytes are the object header shared with the player and the monkeys
 // (include/player.h, include/monkey.h). Evidence: docs/zako.md.
@@ -31,19 +31,19 @@ typedef struct Zako {
     s16 status;                 // 0x5E status seen by others through Zako_GetStatusBySpawn: 1 = killed/down (some types also set 1 while reacting to a hit, e.g. type 0x54), 2 = touched by Spike this frame
     SVECTOR dir;            // 0x60 facing (sin/cos of heading)
     u8 pad68[8];
-    u16 roomObj;                // 0x70 room object carried by this zako (D_800EC410.roomObjs index from the spawn entry, 0xFFFF = none)
+    u16 roomObj;                // 0x70 room object carried by this zako (D_800EC410_game.roomObjs index from the spawn entry, 0xFFFF = none)
     u8 unk72;               // 0x72
     s8 unk73;               // 0x73
-    s32 attach0;                // 0x74 attach point 0 (D_800E78C0 record from func_80057160; bone point refreshed by Zako_UpdateAttachPoints when flags bit 13)
-    s32 attach1;                // 0x78 attach point 1 (second D_800E78C0 record; see attach0)
+    s32 attach0;                // 0x74 attach point 0 (D_800E78C0_zakoAttachPoints record from func_80057160; bone point refreshed by Zako_UpdateAttachPoints when flags bit 13)
+    s32 attach1;                // 0x78 attach point 1 (second D_800E78C0_zakoAttachPoints record; see attach0)
     s8 loopSE;                  // 0x7C looping sound slot (Sound_AddLoopEntry; -1 = none)
     u8 weight;              // 0x7D knockback scale
-    u8 type;                // 0x7E enemy type, indexes D_800AF430
+    u8 type;                // 0x7E enemy type, indexes D_800AF430_zakoHandlers
     u8 anim;                // 0x7F animation index into animTable
     u8 state;               // 0x80 AI state (per type)
     u8 life;                // 0x81 hit points, minus hit damage
     u8 kbMode;              // 0x82 knockback mode (0 none, 4 airborne, 5 slide)
-    u8 kbIndex;             // 0x83 index into the D_800AF410 knockback table
+    u8 kbIndex;             // 0x83 index into the D_800AF410_knockbackTable knockback table
     u8 hitFlash;            // 0x84 0x14 on a hit
     u8 kbFrames;                // 0x85 frames since the knockback started
     s16 groundY;            // 0x86 ground height cache

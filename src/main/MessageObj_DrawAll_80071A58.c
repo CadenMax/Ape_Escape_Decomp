@@ -49,12 +49,12 @@ typedef struct {
     u8 unk14B;
 } Base;
 
-extern Base D_800BBD10;
-extern Obj D_800BBD14;
-extern Obj D_800BBD84;
-extern Game D_800EC410;
+extern Base D_800BBD10_messageObjs;
+extern Obj D_800BBD14_messageModel;
+extern Obj D_800BBD84_messageModel2;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern s32 D_800E7DC0[];
+extern s32 D_800E7DC0_projVerts[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
@@ -67,7 +67,7 @@ extern void Player_EndFreeze_8007BCFC(void);
 extern void MessageObj_FreeText_80071614(void);
 extern void MsgWin_SetText_8008E000(s32);
 
-// // Game_InGame per frame: animates and draws the up-to-4 message objects D_800BBD10 with the models of room sections 16/17, shows the text once loaded (MsgWin_SetText), and ends the playback when the window closes.
+// // Game_InGame per frame: animates and draws the up-to-4 message objects D_800BBD10_messageObjs with the models of room sections 16/17, shows the text once loaded (MsgWin_SetText), and ends the playback when the window closes.
 void MessageObj_DrawAll_80071A58(void) {
     Entry *e;
     Obj *o;
@@ -81,12 +81,12 @@ void MessageObj_DrawAll_80071A58(void) {
     s32 flag;
     Base *b;
 
-    n = D_800BBD10.count;
+    n = D_800BBD10_messageObjs.count;
     if (n == 0) {
         return;
     }
     for (i = 0; i < n; i++) {
-        e = &D_800BBD10.entries[i];
+        e = &D_800BBD10_messageObjs.entries[i];
         func_8002FB20(&D_800E7980_viewMatrix);
         func_8002FB50(&D_800E7980_viewMatrix);
         gte_ldv0_m(&e->pos);
@@ -109,7 +109,7 @@ void MessageObj_DrawAll_80071A58(void) {
                 }
                 break;
             }
-            D_800BBD10.obj[0].unk5C = t;
+            D_800BBD10_messageObjs.obj[0].unk5C = t;
             break;
         case 2:
             switch (e->state) {
@@ -125,7 +125,7 @@ void MessageObj_DrawAll_80071A58(void) {
                 }
                 break;
             }
-            D_800BBD10.obj[1].unk5C = t;
+            D_800BBD10_messageObjs.obj[1].unk5C = t;
             if (e->pos.pad > 0) {
                 e->pos.pad--;
             }
@@ -143,10 +143,10 @@ void MessageObj_DrawAll_80071A58(void) {
                 case 1:
                     flag = 0x40;
                 case 0:
-                    o = &D_800BBD14;
+                    o = &D_800BBD14_messageModel;
                     break;
                 default:
-                    o = &D_800BBD84;
+                    o = &D_800BBD84_messageModel2;
                     break;
                 }
                 o->x = e->pos.vx;
@@ -155,17 +155,17 @@ void MessageObj_DrawAll_80071A58(void) {
                 Matrix_FromDirXZ_80014824(&e->rot, o->unk14);
                 Model_PoseBones_800157A0(o, 1);
                 Model_ProjectVerts_80016A80(o);
-                Model_DrawWithClut_80017DB4(D_800EC410.ot, D_800E7DC0, o, flag);
+                Model_DrawWithClut_80017DB4(D_800EC410_game.ot, D_800E7DC0_projVerts, o, flag);
                 Shadow_Draw_8001F624(&o->x, e->pos.vy, 0x40, 0);
             }
         }
     }
-    if (D_800BBD10.unk149 == 2 && MessageObj_IsReadDone_8007165C() == 1) {
+    if (D_800BBD10_messageObjs.unk149 == 2 && MessageObj_IsReadDone_8007165C() == 1) {
         Player_EndFreeze_8007BCFC();
         MessageObj_FreeText_80071614();
-        D_800EC410.freezeFlags = 0;
+        D_800EC410_game.freezeFlags = 0;
     }
-    b = &D_800BBD10;
+    b = &D_800BBD10_messageObjs;
     if ((*(u32 *)&b->unk148 & 0xFFFF00) == 0x10100) {
         MsgWin_SetText_8008E000(b->unk144);
         b->unk149 = 2;

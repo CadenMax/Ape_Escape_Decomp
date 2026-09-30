@@ -3,8 +3,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern s32 Gimmick_Trigger_8008FD10(s32, SpawnEntry *);
 
@@ -13,7 +13,7 @@ s32 Gimmick_SinkBlockInit_8013DE90(SpawnEntry *arg0) {
     s32 idx;
     s32 idx2;
 
-    sp = &D_800EC410.roomObjs[arg0->roomObj];
+    sp = &D_800EC410_game.roomObjs[arg0->roomObj];
     sp->flags = (sp->flags & 0xFFF0) | 1;
     if (arg0->unk8 == 0) {
         arg0->state = 0;
@@ -25,13 +25,13 @@ s32 Gimmick_SinkBlockInit_8013DE90(SpawnEntry *arg0) {
         Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
         idx = sp->model;
         if (idx >= 0) {
-            D_800B4E24[idx].areaMask = 0;
+            D_800B4E24_roomModels[idx].areaMask = 0;
         }
         sp->kind = sp->kind & 0xF0FF;
         idx2 = sp->model;
         sp->y = sp->y + arg0->unk10;
         if (idx2 >= 0) {
-            D_800B4E24[idx2].posY = D_800B4E24[idx2].posY + arg0->unk10;
+            D_800B4E24_roomModels[idx2].posY = D_800B4E24_roomModels[idx2].posY + arg0->unk10;
         }
         arg0->unk6 = 0;
     }

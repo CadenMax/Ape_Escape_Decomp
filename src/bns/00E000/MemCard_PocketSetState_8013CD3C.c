@@ -15,7 +15,7 @@ typedef struct {
 extern s16 D_8013AF7E;
 extern s32 D_8013F2C8;
 extern s32 D_800E1A50[];
-extern Unk394C *D_800E394C;
+extern Unk394C *D_800E394C_cardPocketImage;
 extern s32 D_8013F2B8;
 extern s16 D_8013F620;
 extern s16 D_8013F614[];
@@ -25,8 +25,8 @@ extern s32 D_8013F2C4;
 extern s32 D_8013F2C0;
 extern s16 D_8013AF82;
 extern s16 D_8013F2BC;
-extern s16 D_800E3944;
-extern Game D_800EC410;
+extern s16 D_800E3944_cardOp;
+extern Game D_800EC410_game;
 extern Unk51E0 D_800F51E0_gadgets;
 
 extern s32 func_8002E540(s32);
@@ -44,7 +44,7 @@ s32 MemCard_PocketSetState_8013CD3C(s32 arg0, s32 arg1) {
         break;
     case 32:
         q = D_800E1A50;
-        u = D_800E394C;
+        u = D_800E394C_cardPocketImage;
         p = u->unk110;
         if (D_8013F2B8 == 0) {
             D_8013F620 = 0;
@@ -98,13 +98,13 @@ if (arg1 == 0) { q = D_800E1A50; D_8013F614[6] = q[6]; D_8013F614[7] = q[0]; D_8
     case 34:
         D_8013F2C4 = 0;
         if (D_8013F2B8 != 0) {
-            D_800EC410.lives += D_8013F62C[1];
-            D_800EC410.unk815C += D_8013F62C[2];
-            D_800EC410.unk815E += D_8013F62C[3];
+            D_800EC410_game.lives += D_8013F62C[1];
+            D_800EC410_game.unk815C += D_8013F62C[2];
+            D_800EC410_game.unk815E += D_8013F62C[3];
             D_800F51E0_gadgets.unkA1 += D_8013F62C[4];
             D_800F51E0_gadgets.unkA2 += D_8013F62C[5];
         }
-        u = D_800E394C;
+        u = D_800E394C_cardPocketImage;
         p = u->unk110;
         do {
         for (i = 0; i < 7; i++) {
@@ -130,7 +130,7 @@ if (arg1 == 0) { q = D_800E1A50; D_8013F614[6] = q[6]; D_8013F614[7] = q[0]; D_8
     case 30:
     case 36:
     case 38:
-        D_800E3944 = 0xB;
+        D_800E3944_cardOp = 0xB;
         break;
     case 14: case 15: case 16: case 17: case 19: case 20: case 22: case 23:
     case 27: case 28: case 33: case 35: case 41: case 42: case 43: case 44:

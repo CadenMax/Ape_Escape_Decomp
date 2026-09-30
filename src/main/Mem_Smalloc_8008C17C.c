@@ -2,11 +2,11 @@
 
 extern u8 *Mem_SmallocFail_8008C428(s32 arg0);
 extern s32 D_800BF850;
-extern u8 *D_800BF750[0x40];
+extern u8 *D_800BF750_smallocOwners[0x40];
 extern u8 D_800BF858[];
 
 // The game's allocator; its failure message calls it "Smalloc". Hands out
-// runs of 0x800-byte blocks from a 64-block pool (block owners D_800BF750, search
+// runs of 0x800-byte blocks from a 64-block pool (block owners D_800BF750_smallocOwners, search
 // start D_800BF850); running out calls Mem_SmallocFail.
 u8 *Mem_Smalloc_8008C17C(s32 size) {
     s32 nblocks;
@@ -26,7 +26,7 @@ u8 *Mem_Smalloc_8008C17C(s32 size) {
     }
     count = 0;
     for (i = D_800BF850; i < 0x40; i++) {
-        if (D_800BF750[i] == 0) {
+        if (D_800BF750_smallocOwners[i] == 0) {
             count++;
             if (count == nblocks) {
                 j = i;
@@ -35,7 +35,7 @@ u8 *Mem_Smalloc_8008C17C(s32 size) {
                 if (start < j) {
                     k = start;
                     do {
-                        D_800BF750[j] = ptr;
+                        D_800BF750_smallocOwners[j] = ptr;
                         j--;
                     } while (k < j);
                 }

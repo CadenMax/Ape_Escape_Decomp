@@ -8,9 +8,9 @@ typedef struct {
 extern struct {
     u8 pad[0x8260];
     UnkStruct8 unk8260;
-} D_800EC410;
+} D_800EC410_game;
 
 void Camera_GetEye_800470EC(UnkStruct8 *arg0) {
-    *arg0 = D_800EC410.unk8260;
+    *arg0 = D_800EC410_game.unk8260;
     __asm__ volatile("0:" : : : "memory");
 }

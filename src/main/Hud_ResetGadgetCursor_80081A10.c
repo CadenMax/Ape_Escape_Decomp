@@ -15,7 +15,7 @@ typedef struct Unk800B2314 {
 
 extern s8 D_800EC392_heldGadget;
 extern Unk800F51E0 D_800F51E0_gadgets;
-extern Unk800B2314 D_800B2314[4];
+extern Unk800B2314 D_800B2314_hudGadgetPos[4];
 
 void Hud_ResetGadgetCursor_80081A10(void) {
     s32 id;
@@ -28,8 +28,8 @@ void Hud_ResetGadgetCursor_80081A10(void) {
     y = 0x48;
     for (i = 0; i < 4; i++) {
         if (D_800F51E0_gadgets.unk88[i] == id) {
-            x = D_800B2314[i].unk0 - 0x18;
-            y = D_800B2314[i].unk2 - 0x17;
+            x = D_800B2314_hudGadgetPos[i].unk0 - 0x18;
+            y = D_800B2314_hudGadgetPos[i].unk2 - 0x17;
             break;
         }
     }

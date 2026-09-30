@@ -30,10 +30,10 @@ typedef struct {
 extern PlayerState D_80141880;
 extern CamCtx D_80142260;
 extern Player D_800EC2A0_player;
-extern s32 D_800EC2C4;
-extern u16 D_800AE9D0;
+extern s32 D_800EC2C4_playerPosX;
+extern u16 D_800AE9D0_rand1;
 extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69D6;
+extern u8 D_800E69D6_camSlingshotAim;
 
 extern void Camera_ResetFollowToEye_80049534(PlayerState *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -54,7 +54,7 @@ s32 SpecterLand_BossCamera_8013F1AC(s32 arg0) {
         if (D_80141880.unk1F != 0) {
             return 0;
         }
-        if (D_800EC2C4 < -0x180) {
+        if (D_800EC2C4_playerPosX < -0x180) {
             D_80141880.unk1F = 1;
             Camera_ResetFollowToEye_80049534(&D_80141880);
             Sound_PlaySE_800878D0(4);
@@ -88,15 +88,15 @@ s32 SpecterLand_BossCamera_8013F1AC(s32 arg0) {
         scr->unk00.vz = scr->unk00.vz - 0x400;
     } else if (D_80141880.unk01 == 0x18) {
         ofs = -0x258;
-        if (ctx->unk24 < D_800EC2C4) {
+        if (ctx->unk24 < D_800EC2C4_playerPosX) {
             ofs = 0x258;
         }
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        scr->unk08.vx = scr->unk08.vx + ((ofs - ctx->unk88 * 8) + ((D_800AE9D0 >> 8) - 0x80));
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        scr->unk00.vx = scr->unk00.vx + ((ctx->unk88 * 8 - ofs) + ((D_800AE9D0 >> 8) - 0x80));
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        scr->unk00.vz = scr->unk00.vz + (D_800AE9D0 >> 8);
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        scr->unk08.vx = scr->unk08.vx + ((ofs - ctx->unk88 * 8) + ((D_800AE9D0_rand1 >> 8) - 0x80));
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        scr->unk00.vx = scr->unk00.vx + ((ctx->unk88 * 8 - ofs) + ((D_800AE9D0_rand1 >> 8) - 0x80));
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        scr->unk00.vz = scr->unk00.vz + (D_800AE9D0_rand1 >> 8);
     } else if (D_80141880.unk01 == 0x19) {
         if (D_80141880.unk0C >= 0x49) {
             scr->unk00.vz = scr->unk00.vz + 0x400;
@@ -108,7 +108,7 @@ s32 SpecterLand_BossCamera_8013F1AC(s32 arg0) {
 
     scr->unk00.vx = (scr->unk00.vx < 0x80) ? 0x80 : ((scr->unk00.vx > 0xB80) ? 0xB80 : scr->unk00.vx);
 
-    if ((D_800EC392_heldGadget == 3) && (D_800E69D6 != 1)) {
+    if ((D_800EC392_heldGadget == 3) && (D_800E69D6_camSlingshotAim != 1)) {
         func_8004AF98(arg0);
     }
     Camera_EaseAt_80047578(arg0, 8, 0x18, 0x10);

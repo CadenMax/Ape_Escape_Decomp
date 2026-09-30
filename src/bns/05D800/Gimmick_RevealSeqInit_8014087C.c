@@ -28,8 +28,8 @@ typedef struct Arg {
     s16 unk14;
 } Arg;
 
-extern RoomModel *D_800B4E24;
-extern Global D_800F4410;
+extern RoomModel *D_800B4E24_roomModels;
+extern Global D_800F4410_gameHi;
 
 s32 Gimmick_RevealSeqInit_8014087C(Arg *arg0) {
     s16 sp[8];
@@ -53,12 +53,12 @@ s32 Gimmick_RevealSeqInit_8014087C(Arg *arg0) {
     for (; i < 8; i++) {
         idx = sp[i];
         if (idx >= 0 && idx != 0xFF) {
-            e = D_800F4410.unk214 + idx;
+            e = D_800F4410_gameHi.unk214 + idx;
             count++;
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
             temp = e->unkE + i;
             e->unkE = temp;
-            D_800B4E24[temp].areaMask = 0;
+            D_800B4E24_roomModels[temp].areaMask = 0;
         }
     }
     arg0->unk2 = 0;

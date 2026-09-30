@@ -20,13 +20,13 @@ typedef struct E1240 {
     u32 unk8;
 } E1240;
 
-extern SndCtl D_800F7680;
-extern Xfer D_800E1840[];
-extern E1240 D_800E1240[];
+extern SndCtl D_800F7680_sndCtl;
+extern Xfer D_800E1840_sndDmaQueue[];
+extern E1240 D_800E1240_sndBanks[];
 extern s16 Snd_StartSpuDma_800A132C(u8, u32, u32, u32);
 
 s16 Snd_OpenBank_800A1B3C(u32 src, Bank *hdr, u32 spu) {
-    SndCtl *ctrl = &D_800F7680;
+    SndCtl *ctrl = &D_800F7680_sndCtl;
     u32 size;
     u16 i;
     s16 ret;
@@ -49,9 +49,9 @@ s16 Snd_OpenBank_800A1B3C(u32 src, Bank *hdr, u32 spu) {
     }
     if (ctrl->dmaBusy != 0) {
         if (++ctrl->dmaQueued <= 0x20) {
-            D_800E1840[ctrl->dmaQueued - 1].addr = src;
-            D_800E1840[ctrl->dmaQueued - 1].size = size;
-            D_800E1840[ctrl->dmaQueued - 1].spu = spu;
+            D_800E1840_sndDmaQueue[ctrl->dmaQueued - 1].addr = src;
+            D_800E1840_sndDmaQueue[ctrl->dmaQueued - 1].size = size;
+            D_800E1840_sndDmaQueue[ctrl->dmaQueued - 1].spu = spu;
         } else {
             ctrl->dmaQueued--;
             goto fail;
@@ -62,10 +62,10 @@ s16 Snd_OpenBank_800A1B3C(u32 src, Bank *hdr, u32 spu) {
         ctrl->dmaBusy = 0;
     }
     for (i = 0; i < 0x7F; i++) {
-        if (D_800E1240[i].unk0 == 0) {
-            D_800E1240[i].unk0 = 1;
-            D_800E1240[i].unk4 = hdr;
-            D_800E1240[i].unk8 = spu >> 3;
+        if (D_800E1240_sndBanks[i].unk0 == 0) {
+            D_800E1240_sndBanks[i].unk0 = 1;
+            D_800E1240_sndBanks[i].unk4 = hdr;
+            D_800E1240_sndBanks[i].unk8 = spu >> 3;
             break;
         }
     }
@@ -86,7 +86,7 @@ s16 func_800A1CE4(Bank *hdr, u32 spu) {
     }
     if (hdr->unkC == 0x64685353) {
         for (i = 0; i < 0x7F; i++) {
-            e = &D_800E1240[i];
+            e = &D_800E1240_sndBanks[i];
             if (e->unk0 == 0) {
                 goto found;
             }

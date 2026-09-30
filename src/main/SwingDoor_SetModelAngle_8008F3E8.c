@@ -15,7 +15,7 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern void func_8002FCE0(Vec3s *, s32);
 
 s32 SwingDoor_SetModelAngle_8008F3E8(Unk8008F3E8_Obj *arg0, s32 arg1) {
@@ -23,7 +23,7 @@ s32 SwingDoor_SetModelAngle_8008F3E8(Unk8008F3E8_Obj *arg0, s32 arg1) {
     s32 kind;
     s32 val;
 
-    kind = *D_800B4E24[arg1].model & 0xF;
+    kind = *D_800B4E24_roomModels[arg1].model & 0xF;
     if (kind != 3) {
         return 0;
     }
@@ -64,6 +64,6 @@ s32 SwingDoor_SetModelAngle_8008F3E8(Unk8008F3E8_Obj *arg0, s32 arg1) {
     default:
         return 0;
     }
-    func_8002FCE0(&sp10, D_800B4E24[arg1].mtx);
+    func_8002FCE0(&sp10, D_800B4E24_roomModels[arg1].mtx);
     return 0;
 }

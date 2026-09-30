@@ -22,19 +22,19 @@ typedef struct {
     s16 unk16;
 } Struct800F4E70;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern Struct800F4E70 D_800F4E70;
+extern Struct800F4E70 D_800F4E70_hudPanels;
 
 extern void Hud_ShowCookies_8005E45C(s32);
 
-// Takes `arg0` cookies from Spike (the halfword D_800EC388). Traced on an enemy hit
+// Takes `arg0` cookies from Spike (the halfword D_800EC388_playerCookies). Traced on an enemy hit
 // in PCSX-Redux (docs/function-identification.md), and PlayerAct_Land calls it
 // with 1 for fall damage.
 void Player_Damage_8005E720(s32 arg0) {
     s32 temp;
 
-    if ((arg0 != 0) && (D_800EC410.level != 0x20) && (D_800EC410.level != 0x1F)) {
+    if ((arg0 != 0) && (D_800EC410_game.level != 0x20) && (D_800EC410_game.level != 0x1F)) {
         temp = D_800EC2A0_player.cookies - arg0;
         if (temp >= 0) {
             D_800EC2A0_player.cookies = temp;
@@ -42,8 +42,8 @@ void Player_Damage_8005E720(s32 arg0) {
             D_800EC2A0_player.cookies = 0;
         }
         Hud_ShowCookies_8005E45C(1);
-        D_800F4E70.unk14 = arg0;
-        D_800F4E70.unk16 = 0xC;
+        D_800F4E70_hudPanels.unk14 = arg0;
+        D_800F4E70_hudPanels.unk16 = 0xC;
         D_800EC2A0_player.hurtTimer = 0x3C;
         D_800EC2A0_player.hurtLatch = 1;
     }

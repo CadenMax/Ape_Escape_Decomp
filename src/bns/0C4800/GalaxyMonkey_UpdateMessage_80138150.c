@@ -9,7 +9,7 @@ typedef struct Text {
 } Text;
 
 extern Text D_8013FCC0;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Sound_PlaySE_800878D0(s32);
 extern void GalaxyMonkey_DrawText_801383A8(s32, s32, u8 *, s32);
 
@@ -31,7 +31,7 @@ void GalaxyMonkey_UpdateMessage_80138150(void) {
             }
             *dst++ = c;
         }
-        if (D_800EC410.frame & 4) {
+        if (D_800EC410_game.frame & 4) {
             *dst++ = 99;
         }
         *dst = 0;

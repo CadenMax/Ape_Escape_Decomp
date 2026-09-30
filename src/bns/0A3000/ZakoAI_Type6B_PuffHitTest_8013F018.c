@@ -10,7 +10,7 @@ typedef struct Unk8013F018 {
 } Unk8013F018;
 
 extern Zako D_800E6A20_zako[];
-extern s32 D_800EC2C8;
+extern s32 D_800EC2C8_playerPosY;
 
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Zako_AddHitSphere_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
@@ -23,7 +23,7 @@ void ZakoAI_Type6B_PuffHitTest_8013F018(Unk8013F018 *arg0) {
     temp_s1 = &D_800E6A20_zako[arg0->unk12];
     if (Player_WithinXZ_80057114(arg0->unk00, arg0->unk04, 0xC8) != 0) {
         temp_a3 = arg0->unk02;
-        var_v0 = (temp_a3 - D_800EC2C8) + 0x7D;
+        var_v0 = (temp_a3 - D_800EC2C8_playerPosY) + 0x7D;
         if (var_v0 < 0) {
             var_v0 = -var_v0;
         }

@@ -18,7 +18,7 @@ typedef struct Out {
     s16 unk18;
 } Out;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
     Out *out;
@@ -48,9 +48,9 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
     out->unk14 = 0;
     out->unk16 = 0;
     out->unk18 = 0;
-    D_800EC410.areaObj = -1;
-    for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
-        box = &D_800EC410.roomObjs[i];
+    D_800EC410_game.areaObj = -1;
+    for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
+        box = &D_800EC410_game.roomObjs[i];
         fl = box->kind;
         f = fl;
         if ((f & 0xFF) != 9) continue;
@@ -89,7 +89,7 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
         out->unk16 = box->unk2C * 0x1000;
         out->unk18 = box->unk2E * 0x1000;
         ret = out->unk0;
-        D_800EC410.areaObj = i;
+        D_800EC410_game.areaObj = i;
         break;
     }
     return ret;

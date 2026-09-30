@@ -10,7 +10,7 @@ typedef struct Ent {
     s16 unkA;
 } Ent;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void EventCam_Start_8004D3BC(s32, Ent *);
 
 s32 Gimmick_CamOnTriggerUpdate_8013D9A4(Ent *arg0) {
@@ -26,14 +26,14 @@ s32 Gimmick_CamOnTriggerUpdate_8013D9A4(Ent *arg0) {
     if (arg0->unk2 != 0) {
         return 0;
     }
-    p = D_800EC410.spawnEntries;
+    p = D_800EC410_game.spawnEntries;
     idx = temp_a0 * 24;
     p = (SpawnEntry *)((u8 *)p + idx);
     temp_v1 = p->state;
     if (temp_v1 == 1) {
         arg0->unk2 = temp_v1;
         EventCam_Start_8004D3BC(arg0->unkA - 1, arg0);
-        D_800EC410.freezeFlags = 3;
+        D_800EC410_game.freezeFlags = 3;
     }
     return 0;
 }

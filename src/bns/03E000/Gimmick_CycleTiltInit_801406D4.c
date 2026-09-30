@@ -13,13 +13,13 @@ typedef struct Actor {
     /* 0x16 */ s16 unk16;
 } Actor;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 TiltPanel_UpdateBox_80092404(Actor *, RoomObj *);
 
 s32 Gimmick_CycleTiltInit_801406D4(Actor *arg0) {
     RoomObj *obj;
 
-    obj = D_800EC410.roomObjs + arg0->unk4;
+    obj = D_800EC410_game.roomObjs + arg0->unk4;
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;

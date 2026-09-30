@@ -18,7 +18,7 @@ typedef struct Entry {
     u8 pad13;
 } Entry;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Entry D_801442D0[];
 
 void TVTower_Boss_LaunchMissile_8013DE7C(SV8 *arg0) {
@@ -33,12 +33,12 @@ void TVTower_Boss_LaunchMissile_8013DE7C(SV8 *arg0) {
             p->v.unk7 = 0x10;
             p->unk12 = 0;
             p->unk0 = 0;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unkC = ((D_800AE9D0 >> 8) - 0x80) * 2;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk10 = ((D_800AE9D0 >> 8) - 0x80) * 2;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unkE = (D_800AE9D0 >> 9) + 0x60;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unkC = ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk10 = ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unkE = (D_800AE9D0_rand1 >> 9) + 0x60;
             return;
         }
     }

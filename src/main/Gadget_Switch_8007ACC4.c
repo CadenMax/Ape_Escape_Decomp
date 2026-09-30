@@ -26,8 +26,8 @@ extern State D_800F51E0_gadgets;
 extern s32 D_800F51E8;
 extern Player D_800EC2A0_player;
 extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69C2;
-extern u8 D_800E69D6;
+extern u8 D_800E69C2_camLookMode;
+extern u8 D_800E69D6_camSlingshotAim;
 extern void Gadget_StopSounds_8007A1E0(s32);
 extern void StunClub_ResetState_8007AAC4(void);
 extern void Trail_Clear_8001F8A4(void);
@@ -87,7 +87,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             D_800F51E0_gadgets.unkA0 = 0;
             D_800F51E0_gadgets.unk24 = 0;
         }
-        if (D_800E69C2 == 1) {
+        if (D_800E69C2_camLookMode == 1) {
             Camera_StartSlingshotAim_8004B4D8();
         }
         break;
@@ -97,7 +97,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             Camera_AimAtRCCar_8004AA44();
             Sound_PlaySE_800878D0(0x2E);
         }
-        if (D_800E69D6 == 1) {
+        if (D_800E69D6_camSlingshotAim == 1) {
             Camera_EndSlingshotAim_8004B530();
         }
         break;
@@ -128,7 +128,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
     }
     D_800EC2A0_player.heldGadget = a;
     D_800EC2A0_player.prevGadget = b;
-    if (a != 3 && D_800E69D6 == 1) {
+    if (a != 3 && D_800E69D6_camSlingshotAim == 1) {
         Camera_EndSlingshotAim_8004B530();
     }
     if (b != a) {

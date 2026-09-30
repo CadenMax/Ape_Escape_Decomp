@@ -17,8 +17,8 @@ typedef struct Obj {
     /* 0x16 */ s16 unk16;
 } Obj;
 
-extern Game D_800EC410;
-extern s16 D_800EC2F8;
+extern Game D_800EC410_game;
+extern s16 D_800EC2F8_playerFloorObj;
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
@@ -29,11 +29,11 @@ s32 Gimmick_SegmentLiftUpdate_8014164C(Obj *arg0) {
     s16 idx;
 
     idx = arg0->index;
-    ent = &D_800EC410.roomObjs[idx];
+    ent = &D_800EC410_game.roomObjs[idx];
 
     switch (arg0->state) {
     case 0:
-        if ((D_800EC2F8 == idx) && (D_800EC410.playerMode == 6) && (arg0->unk6 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (arg0->unk6 == 0)) {
             ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->unk6 = 1;
             arg0->state = 1;
@@ -41,7 +41,7 @@ s32 Gimmick_SegmentLiftUpdate_8014164C(Obj *arg0) {
             arg0->unk14 = ent->y;
             arg0->unk16 = ent->z;
             arg0->unk8 = Sound_PlayLooped_800879B8(1, 0xB5);
-        } else if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
         }
         break;
@@ -50,13 +50,13 @@ s32 Gimmick_SegmentLiftUpdate_8014164C(Obj *arg0) {
             ent->flags = (ent->flags & 0xFFF0) | 1;
             arg0->state = 2;
             Sound_StopSE_80088144(0xB5, arg0->unk8);
-            arg0->unk6 = (D_800EC2F8 == arg0->index);
+            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->index);
         } else {
             Sound_SetSEPosVolume_80087C0C(0xB5, arg0->unk8, 0x1000, ent);
         }
         break;
     case 2:
-        if ((D_800EC2F8 == idx) && (D_800EC410.playerMode == 6) && (arg0->unk6 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (arg0->unk6 == 0)) {
             ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->state = 3;
             arg0->unk6 = 1;
@@ -64,7 +64,7 @@ s32 Gimmick_SegmentLiftUpdate_8014164C(Obj *arg0) {
             arg0->unk14 = ent->y;
             arg0->unk16 = ent->z;
             arg0->unk8 = Sound_PlayLooped_800879B8(1, 0xB5);
-        } else if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
         }
         break;
@@ -73,7 +73,7 @@ s32 Gimmick_SegmentLiftUpdate_8014164C(Obj *arg0) {
             ent->flags = (ent->flags & 0xFFF0) | 1;
             arg0->state = 0;
             Sound_StopSE_80088144(0xB5, arg0->unk8);
-            arg0->unk6 = (D_800EC2F8 == arg0->index);
+            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->index);
         } else {
             Sound_SetSEPosVolume_80087C0C(0xB5, arg0->unk8, 0x1000, ent);
         }

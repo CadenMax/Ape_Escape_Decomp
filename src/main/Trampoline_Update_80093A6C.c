@@ -4,8 +4,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -28,7 +28,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *arg0) {
     s32 y;
     u16 lvl;
 
-    item = &D_800EC410.roomObjs[arg0->roomObj];
+    item = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 0:
         c = &D_800EC2A0_player;
@@ -41,7 +41,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *arg0) {
             arg0->unk8 = 0x300;
             arg0->unkA = 0;
             Pad_Vibrate_8001418C(0, 1, 5);
-            lvl = D_800EC410.room;
+            lvl = D_800EC410_game.room;
             if (lvl == 7) {
                 Sound_PlaySE_800878D0(0xB5);
             } else if (lvl == 0x51 || lvl == 0x52 || lvl == 0x54) {
@@ -75,7 +75,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *arg0) {
         } else {
             arg0->state = 2;
         }
-        if (D_800EC410.room == 0x19) {
+        if (D_800EC410_game.room == 0x19) {
             Sound_PlaySE_800878D0(0xBB);
         }
         arg0->unk8 = 0x300;
@@ -125,8 +125,8 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *arg0) {
             arg0->unk8 /= 2;
         }
     check:
-        if ((*D_800B4E24[item->model].model & 0xF) == 3) {
-            Matrix_FromScale_800147F0(&sp10, D_800B4E24[item->model].mtx);
+        if ((*D_800B4E24_roomModels[item->model].model & 0xF) == 3) {
+            Matrix_FromScale_800147F0(&sp10, D_800B4E24_roomModels[item->model].mtx);
         }
         break;
     case 3:
@@ -135,7 +135,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *arg0) {
             arg0->unkA = 0;
             arg0->state = 0;
         }
-        D_800B4E24[item->model].frame = arg0->unkA;
+        D_800B4E24_roomModels[item->model].frame = arg0->unkA;
         break;
     }
     return 0;

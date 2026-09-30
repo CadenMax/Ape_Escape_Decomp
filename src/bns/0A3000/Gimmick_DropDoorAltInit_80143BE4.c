@@ -3,8 +3,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_DropDoorAltInit_80143BE4(SpawnEntry *arg0) {
     RoomObj *sp;
@@ -12,7 +12,7 @@ s32 Gimmick_DropDoorAltInit_80143BE4(SpawnEntry *arg0) {
     int idx;
     int idx2;
 
-    sp = &D_800EC410.roomObjs[arg0->roomObj];
+    sp = &D_800EC410_game.roomObjs[arg0->roomObj];
     sp->baseX = sp->x;
     sp->baseY = sp->y;
     sp->baseZ = sp->z;
@@ -25,12 +25,12 @@ s32 Gimmick_DropDoorAltInit_80143BE4(SpawnEntry *arg0) {
         arg0->unk6 = sp->sizeY;
         idx = sp->model;
         if (idx >= 0) {
-            D_800B4E24[idx].posY -= sp->sizeY;
+            D_800B4E24_roomModels[idx].posY -= sp->sizeY;
         }
         idx2 = sp->model;
         sp->y -= sp->sizeY;
         if (idx2 >= 0) {
-            D_800B4E24[idx2].areaMask = 0;
+            D_800B4E24_roomModels[idx2].areaMask = 0;
         }
     }
     return 0;

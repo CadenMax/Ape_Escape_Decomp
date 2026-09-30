@@ -16,10 +16,10 @@ typedef struct {
     Entry *entries;
 } Context;
 
-extern u8 D_800EC410[];
+extern u8 D_800EC410_game[];
 
 s32 Gimmick_OpenPairInit_801439C8(Object *obj) {
-    u32 base = (u32)D_800EC410;
+    u32 base = (u32)D_800EC410_game;
     Entry *entry;
     Context *ctx = (Context *)(base + 0x8000);
 

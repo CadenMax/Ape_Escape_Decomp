@@ -15,10 +15,10 @@ typedef struct Scratch {
     u16 unk44;
 } Scratch;
 
-extern u8 D_800E69C8;
-extern s32 D_800B4E04;
+extern u8 D_800E69C8_camRadarView;
+extern s32 D_800B4E04_radarTarget;
 extern CameraCtl D_800E6990_cameraCtl;
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
@@ -39,19 +39,19 @@ extern void Radar_DrawMonkeyInfo_80060468(s32);
 void Camera_UpdateRadar_8004877C(CameraActor *arg0) {
     Scratch *sp = (Scratch *)0x1F800000;
 
-    if (D_800E69C8 == 1) {
-        if ((Radar_CloseUpAvailable_8004690C() == 0) || (Radar_CanTrackMonkey_8009A25C(D_800B4E04) == 0)) {
+    if (D_800E69C8_camRadarView == 1) {
+        if ((Radar_CloseUpAvailable_8004690C() == 0) || (Radar_CanTrackMonkey_8009A25C(D_800B4E04_radarTarget) == 0)) {
             Camera_EndRadarView_80048768();
             return;
         }
     }
 
-    if (((D_800E53E0.changed & D_800E53E0.held) & 1) && (Radar_CloseUpAvailable_8004690C() != 0)) {
+    if (((D_800E53E0_pad.changed & D_800E53E0_pad.held) & 1) && (Radar_CloseUpAvailable_8004690C() != 0)) {
         Camera_ExitLook_80048450();
         switch (D_800E6990_cameraCtl.radarView) {
         case 0:
             Camera_SetRadarTarget_80047EAC();
-            if (D_800B4E04 != 0) {
+            if (D_800B4E04_radarTarget != 0) {
                 D_800E6990_cameraCtl.radarView = 1;
                 Camera_EndSlingshotAim_8004B530();
                 D_800E6990_cameraCtl.lookMode = 0;
@@ -77,10 +77,10 @@ void Camera_UpdateRadar_8004877C(CameraActor *arg0) {
         }
     }
 
-    if (D_800E69C8 == 1) {
+    if (D_800E69C8_camRadarView == 1) {
         Camera_FocusRadarTarget_80047F00();
         sp->unk2C = Ground_GetHeight_80043420((s16)sp->unk10, (s16)sp->unk12, (s16)sp->unk14);
         Camera_FollowStep_80049614(arg0, 1);
-        Radar_DrawMonkeyInfo_80060468(D_800B4E04);
+        Radar_DrawMonkeyInfo_80060468(D_800B4E04_radarTarget);
     }
 }

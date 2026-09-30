@@ -20,8 +20,8 @@ typedef struct {
     s16 unk12;
 } Arg8F61C;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 RoomObj_SurfaceSoundId_8005BBB8(s32);
@@ -42,22 +42,22 @@ s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *arg0) {
     s32 res;
 
     sum = 0;
-    ent = &D_800EC410.roomObjs[arg0->unk4];
+    ent = &D_800EC410_game.roomObjs[arg0->unk4];
     idx0 = arg0->unkE;
     if (idx0 >= 0) {
-        item = &D_800EC410.spawnEntries[idx0];
+        item = &D_800EC410_game.spawnEntries[idx0];
         sum = item->count;
     }
     idx1 = arg0->unk10;
     if (idx1 >= 0) {
-        item = &D_800EC410.spawnEntries[idx1];
+        item = &D_800EC410_game.spawnEntries[idx1];
         sum += item->count;
     }
 
     if (ent->sizeY < sum) {
         idx2 = ent->model;
         if (idx2 >= 0) {
-            D_800B4E24[idx2].areaMask = 0;
+            D_800B4E24_roomModels[idx2].areaMask = 0;
         }
         arg0->unk2 = 0;
     } else if (sum <= 0) {
@@ -71,7 +71,7 @@ s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *arg0) {
     } else {
         idx3 = ent->model;
         if (idx3 >= 0) {
-            D_800B4E24[idx3].areaMask = 0xFFFF;
+            D_800B4E24_roomModels[idx3].areaMask = 0xFFFF;
         }
         arg0->unk2 = 5;
     }
@@ -92,7 +92,7 @@ s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *arg0) {
     idx4 = ent->model;
     ent->y = ent->baseY - sum;
     if (idx4 >= 0) {
-        D_800B4E24[idx4].posY = ent->baseY - sum;
+        D_800B4E24_roomModels[idx4].posY = ent->baseY - sum;
     }
     return 0;
 }

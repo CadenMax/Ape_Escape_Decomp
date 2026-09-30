@@ -17,7 +17,7 @@ typedef struct {
     u8 pad[0x54];
 } Tmpl;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern StateAE40 D_800BAE40;
 extern s32 D_800B1B6C;
 extern s32 D_800B1BC0;
@@ -43,12 +43,12 @@ void Capture_UpdateEffects_8006C734(void) {
     pos = D_800BAE40.pos;
     if (t == 30) {
         for (i = 0; i < 3; i++) {
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            v.vx = (D_800AE9D0 >> 4) & 0xFF0;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            v.vy = (D_800AE9D0 >> 4) & 0xFF0;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            v.vz = (D_800AE9D0 >> 4) & 0xFF0;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            v.vx = (D_800AE9D0_rand1 >> 4) & 0xFF0;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            v.vy = (D_800AE9D0_rand1 >> 4) & 0xFF0;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             Effect_SpawnRings_800702E4(&pos, &D_800B1B6C, 1, i, &v);
         }
         Effect_SpawnRings_800702E4(&pos, &D_800B1BC0, 1, 0, 0);

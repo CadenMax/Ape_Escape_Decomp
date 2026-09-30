@@ -13,7 +13,7 @@ typedef struct Msg {
     s16 unkE;
 } Msg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Gimmick_Trigger_8008FD10(s16, Msg *);
 
 // // Room 0x10 gimmick update paired with func_8013DD08: state 1 (set by Gimmick_Trigger) applies colFlags = unkA and kind axis 0x400/0x500, triggers entry unkC and goes to state 2; state 0 keeps colFlags 0.
@@ -23,7 +23,7 @@ s32 func_8013DDD8(Msg *arg0) {
     u16 f;
     u16 v;
 
-    e = (RoomObj *)((u8 *)D_800EC410.roomObjs + arg0->idx * 0x38);
+    e = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + arg0->idx * 0x38);
     st = arg0->state;
     if (st != 1) {
         if (st < 2) {

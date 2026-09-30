@@ -10,7 +10,7 @@ typedef struct Entry {
 } Entry;
 
 extern u8 D_80144BF7;
-extern s32 D_800EC2C4;
+extern s32 D_800EC2C4_playerPosX;
 extern Entry D_80144AA8[];
 
 void SpecterLand_Boss2_DronesAttack_8013F964(void) {
@@ -21,7 +21,7 @@ void SpecterLand_Boss2_DronesAttack_8013F964(void) {
     mode = D_80144BF7;
     if (mode == 1) {
         p = &D_80144AA8[0];
-        if (D_800EC2C4 > 0) {
+        if (D_800EC2C4_playerPosX > 0) {
             p++;
         }
         if (p->unk92 == 3) {

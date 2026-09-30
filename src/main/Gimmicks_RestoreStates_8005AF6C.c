@@ -35,27 +35,27 @@ typedef struct {
     Obj *unk8228;
 } GameState;
 
-extern Entry D_800B90F0[64];
-extern GameState D_800F4410;
+extern Entry D_800B90F0_gimmickSaves[64];
+extern GameState D_800F4410_gameHi;
 
 s32 Gimmicks_RestoreStates_8005AF6C(void) {
     s32 k;
     s32 i;
 
     for (i = 0; i < 64; i++) {
-        if (D_800B90F0[i].unk0 >= 0 && D_800B90F0[i].unk2 == D_800F4410.unk812E) {
-            k = D_800B90F0[i].unk4;
-            switch (D_800B90F0[i].unk6) {
+        if (D_800B90F0_gimmickSaves[i].unk0 >= 0 && D_800B90F0_gimmickSaves[i].unk2 == D_800F4410_gameHi.unk812E) {
+            k = D_800B90F0_gimmickSaves[i].unk4;
+            switch (D_800B90F0_gimmickSaves[i].unk6) {
             case 2:
             case 3:
             case 9:
             case 12:
             case 13:
             case 23:
-                D_800F4410.unk8228[k].unkA = D_800B90F0[i].unk10;
+                D_800F4410_gameHi.unk8228[k].unkA = D_800B90F0_gimmickSaves[i].unk10;
                 break;
             case 24:
-                D_800F4410.unk8228[k].unk8 = D_800B90F0[i].unk10;
+                D_800F4410_gameHi.unk8228[k].unk8 = D_800B90F0_gimmickSaves[i].unk10;
                 break;
             case 5:
             case 7:
@@ -63,10 +63,10 @@ s32 Gimmicks_RestoreStates_8005AF6C(void) {
             case 33:
             case 34:
             case 35:
-                D_800F4410.unk8228[k].unk8 = D_800B90F0[i].unk10;
+                D_800F4410_gameHi.unk8228[k].unk8 = D_800B90F0_gimmickSaves[i].unk10;
                 break;
             case 6:
-                D_800F4410.unk8228[k].unk14 = D_800B90F0[i].unk10;
+                D_800F4410_gameHi.unk8228[k].unk14 = D_800B90F0_gimmickSaves[i].unk10;
                 break;
             case 10:
             case 39:
@@ -76,28 +76,28 @@ s32 Gimmicks_RestoreStates_8005AF6C(void) {
             case 46:
             case 47:
             case 48:
-                D_800F4410.unk8228[k].unk14 = D_800B90F0[i].unk1A;
+                D_800F4410_gameHi.unk8228[k].unk14 = D_800B90F0_gimmickSaves[i].unk1A;
                 break;
             case 4:
-                D_800F4410.unk8228[k].unkC = D_800B90F0[i].unk12;
+                D_800F4410_gameHi.unk8228[k].unkC = D_800B90F0_gimmickSaves[i].unk12;
                 break;
             case 14:
-                D_800F4410.unk8228[k].unk8 = D_800B90F0[i].unkE;
-                D_800F4410.unk8228[k].unkE = D_800B90F0[i].unk14;
-                D_800F4410.unk8228[k].unk10 = D_800B90F0[i].unk16;
-                D_800F4410.unk8228[k].unk12 = D_800B90F0[i].unk18;
+                D_800F4410_gameHi.unk8228[k].unk8 = D_800B90F0_gimmickSaves[i].unkE;
+                D_800F4410_gameHi.unk8228[k].unkE = D_800B90F0_gimmickSaves[i].unk14;
+                D_800F4410_gameHi.unk8228[k].unk10 = D_800B90F0_gimmickSaves[i].unk16;
+                D_800F4410_gameHi.unk8228[k].unk12 = D_800B90F0_gimmickSaves[i].unk18;
                 break;
             case 37:
-                D_800F4410.unk8228[k].unk8 = D_800B90F0[i].unkE;
-                D_800F4410.unk8228[k].unkC = D_800B90F0[i].unk12;
+                D_800F4410_gameHi.unk8228[k].unk8 = D_800B90F0_gimmickSaves[i].unkE;
+                D_800F4410_gameHi.unk8228[k].unkC = D_800B90F0_gimmickSaves[i].unk12;
                 break;
             case 50:
-                D_800F4410.unk8228[k].unk8 = D_800B90F0[i].unkE;
+                D_800F4410_gameHi.unk8228[k].unk8 = D_800B90F0_gimmickSaves[i].unkE;
                 break;
             }
-            D_800B90F0[i].unk0 = -1;
-            D_800B90F0[i].unk2 = -1;
-            D_800B90F0[i].unk4 = -1;
+            D_800B90F0_gimmickSaves[i].unk0 = -1;
+            D_800B90F0_gimmickSaves[i].unk2 = -1;
+            D_800B90F0_gimmickSaves[i].unk4 = -1;
         }
     }
     return 0;

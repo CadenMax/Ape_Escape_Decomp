@@ -1,9 +1,9 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
-extern u8 D_800DFEC0[][24];
-extern s16 D_800B3978;
+extern Game D_800EC410_game;
+extern u8 D_800DFEC0_levelMonkeyStates[][24];
+extern s16 D_800B3978_entryShowsHud;
 
 extern s32 Level_FirstRoom_8009772C(s32);
 extern s32 Room_Level_80010CC0(s32);
@@ -17,25 +17,25 @@ s32 Room_RestoreStateOnEnter_800973C0(s32 arg0) {
     s16 diff;
 
     if (arg0 == 0x45) {
-        if (D_800EC410.exitReason.b == 2) {
+        if (D_800EC410_game.exitReason.b == 2) {
             Gimmicks_ClearSavedStates_8005ADB0();
             return 0;
         }
     }
-    if (D_800EC410.room == 0x45 && Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0)) == arg0) {
-        if (D_800EC410.exitReason.b == 2) {
+    if (D_800EC410_game.room == 0x45 && Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0)) == arg0) {
+        if (D_800EC410_game.exitReason.b == 2) {
             Level_EnterRoom_80096794(arg0);
             return 0;
         }
-        D_800B3978 = 1;
-    } else if (D_800EC410.exitReason.b == 2) {
-        D_800B3978 = 0;
+        D_800B3978_entryShowsHud = 1;
+    } else if (D_800EC410_game.exitReason.b == 2) {
+        D_800B3978_entryShowsHud = 0;
     } else {
-        D_800B3978 = 1;
+        D_800B3978_entryShowsHud = 1;
     }
     diff = arg0 - Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0));
     for (i = 0; i < 8; i++) {
-        D_800EC410.savedMonkeyStates[i] = D_800DFEC0[diff][i];
+        D_800EC410_game.savedMonkeyStates[i] = D_800DFEC0_levelMonkeyStates[diff][i];
     }
     func_80084980();
     func_80050B1C();

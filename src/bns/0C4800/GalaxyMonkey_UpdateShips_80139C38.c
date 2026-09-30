@@ -44,7 +44,7 @@ typedef struct {
 extern Pad D_8013FC38[];
 extern Player D_8013FDB0[];
 extern Struct8013F420 D_8013F420;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void GalaxyMonkey_RespawnShip_8013AEA4(s32);
 extern void GalaxyMonkey_ShipFlyIn_8013B000(s32);
@@ -103,7 +103,7 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
         if (pl->timer == 0 || (pl->timer & 1)) {
             GalaxyMonkey_DrawShip_8013AF54(pl);
         }
-        if (e->unk26 >= 0x79 && !(D_800EC410.frame & 3)) {
+        if (e->unk26 >= 0x79 && !(D_800EC410_game.frame & 3)) {
             switch (pl->mode) {
             case 0:
                 GalaxyMonkey_SpawnPlayerShot_801396AC(&pl->x, &e->unk1C, i + 1);

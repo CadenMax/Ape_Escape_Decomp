@@ -6,7 +6,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern s32 D_800EC2C8;
+extern s32 D_800EC2C8_playerPosY;
 extern s32 D_80140CF4;
 extern s32 D_80140D40;
 
@@ -52,7 +52,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *arg0) {
     }
     ZakoAI_Type56_CheckHit_8013E8CC(arg0);
     ZakoAI_Type56_BodyHitSphere_8013EAD4(arg0);
-    if (((D_800EC2C8 - arg0->posY) < 0 ? -(D_800EC2C8 - arg0->posY) : (D_800EC2C8 - arg0->posY)) < 0x600) {
+    if (((D_800EC2C8_playerPosY - arg0->posY) < 0 ? -(D_800EC2C8_playerPosY - arg0->posY) : (D_800EC2C8_playerPosY - arg0->posY)) < 0x600) {
         arg0->size = 15;
     } else {
         arg0->size = 0;

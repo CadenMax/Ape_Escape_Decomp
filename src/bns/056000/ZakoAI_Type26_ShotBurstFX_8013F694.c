@@ -8,7 +8,7 @@ typedef struct Vec3s16 {
 
 extern void Effect_Spawn_80069918(s32 arg0, Vec3s16 *arg1);
 
-// // D_800AF430[0] also holds 0x8013F694; that entry belongs to Dinosaur Valley (bns.033000), not to this helper.
+// // D_800AF430_zakoHandlers[0] also holds 0x8013F694; that entry belongs to Dinosaur Valley (bns.033000), not to this helper.
 void ZakoAI_Type26_ShotBurstFX_8013F694(Vec3s16 *arg0) {
     Vec3s16 sp10;
 

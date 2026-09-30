@@ -6,8 +6,8 @@ typedef struct {
     u32 len : 8;
 } P_TAG;
 
-extern u8 D_800AF210;
-extern Game D_800EC410;
+extern u8 D_800AF210_zoomBlurTimer;
+extern Game D_800EC410_game;
 
 #define setaddr(p, _addr) (((P_TAG *) (p))->addr = (u32) (_addr))
 #define getaddr(p) ((u32) ((P_TAG *) (p))->addr)
@@ -17,17 +17,17 @@ extern Game D_800EC410;
     ((((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) |           \
      (((x) & 0x3FF) >> 6) | (((y) & 0x200) << 2))
 
-// while D_800AF210 counts down: redraws the other frame buffer (clip.y ^ 0x100) as two semi-transparent POLY_FT4 halves enlarged by 32 px on each side, between mask-bit DR_STP packets (0xE6): a zoom-blur afterimage
+// while D_800AF210_zoomBlurTimer counts down: redraws the other frame buffer (clip.y ^ 0x100) as two semi-transparent POLY_FT4 halves enlarged by 32 px on each side, between mask-bit DR_STP packets (0xE6): a zoom-blur afterimage
 void Camera_DrawZoomBlur_8004CED4(void) {
     u32 *p;
     u32 *ot;
     u16 y;
 
-    if (D_800AF210 != 0) {
-        D_800AF210--;
-        p = D_800EC410.prim;
-        ot = D_800EC410.db[D_800EC410.bufIdx].ot;
-        y = D_800EC410.db[D_800EC410.bufIdx].draw.clip.y ^ 0x100;
+    if (D_800AF210_zoomBlurTimer != 0) {
+        D_800AF210_zoomBlurTimer--;
+        p = D_800EC410_game.prim;
+        ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        y = D_800EC410_game.db[D_800EC410_game.bufIdx].draw.clip.y ^ 0x100;
 
         setlen(p, 2);
         p[1] = 0xE6000000;
@@ -67,6 +67,6 @@ void Camera_DrawZoomBlur_8004CED4(void) {
         addPrim(ot, p);
         p += 3;
 
-        D_800EC410.prim = p;
+        D_800EC410_game.prim = p;
     }
 }

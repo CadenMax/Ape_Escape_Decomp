@@ -1,9 +1,9 @@
 #include "ctx.h"
-extern s16 D_800E3940, D_8013AF8C;
+extern s16 D_800E3940_card, D_8013AF8C;
 extern void MemCard_SetState_8013784C(s32,s32);
 extern void Card_Request_80010000(s32,s32);
 s32 MemCard_OnNoCard_8013875C(void) {
-    switch ((s16)(D_800E3940 + 8)) {
+    switch ((s16)(D_800E3940_card + 8)) {
     case 8:
         D_8013AF8C=0;
         MemCard_SetState_8013784C(1,5);

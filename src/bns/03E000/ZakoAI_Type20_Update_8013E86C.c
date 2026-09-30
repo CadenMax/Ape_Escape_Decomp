@@ -25,9 +25,9 @@ typedef struct {
 } Counter;
 
 extern State D_801413F0;
-extern Counter D_800E7860;
-extern Game D_800EC410;
-extern u16 D_800AE9D0;
+extern Counter D_800E7860_zakoGen;
+extern Game D_800EC410_game;
+extern u16 D_800AE9D0_rand1;
 
 extern void ZakoAI_Type20_SpawnSegments_8013E74C(Zako *);
 extern void ZakoAI_Type20_ClearShots_8013DBF8(void);
@@ -41,7 +41,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type20_StartLoopSE_8013E57C(Zako *);
 extern void ZakoAI_Type20_SignalCleared_8013DF08(void);
 
-// ZAKO type 0x20 (D_800AF430[0x20]): controller of a spinning stack of type-0x1A segments sharing D_801413F0; knocking out a segment drops the ones above and speeds the stack up; clearing it signals the room's gimmicks.
+// ZAKO type 0x20 (D_800AF430_zakoHandlers[0x20]): controller of a spinning stack of type-0x1A segments sharing D_801413F0; knocking out a segment drops the ones above and speeds the stack up; clearing it signals the room's gimmicks.
 void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->shadowSize = 0x32;
@@ -90,9 +90,9 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
         break;
     case 4:
         ZakoAI_Type20_Spin_8013E810(obj);
-        if (D_800EC410.frame % 5 == 0) {
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            if ((D_800AE9D0 >> 8) & 1) {
+        if (D_800EC410_game.frame % 5 == 0) {
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            if ((D_800AE9D0_rand1 >> 8) & 1) {
                 Obj_PlaySE_80055424(obj, 0xB1);
             }
         }
@@ -104,13 +104,13 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
         break;
     case 5:
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
-            if (D_800E7860.unk1 != 0) {
+            if (D_800E7860_zakoGen.unk1 != 0) {
                 D_801413F0.unk8 += 4;
                 D_801413F0.unkC += D_801413F0.unk8;
                 if (D_801413F0.unkC >= 0x118) {
                     obj->unk8F++;
                     D_801413F0.unkC = 0x118;
-                    if (D_800E7860.unk1 != 0) {
+                    if (D_800E7860_zakoGen.unk1 != 0) {
                         Obj_PlaySE_80055424(obj, 0xB1);
                     }
                     if (obj->unk8F >= 4) {
@@ -118,7 +118,7 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
                         obj->state = 3;
                         D_801413F0.unk4 = 2;
                         D_801413F0.unk20 += 2;
-                        if (D_800E7860.unk1 != 0) {
+                        if (D_800E7860_zakoGen.unk1 != 0) {
                             ZakoAI_Type20_StartLoopSE_8013E57C(obj);
                         }
                     } else {

@@ -28,10 +28,10 @@ typedef struct {
     s16 unk26;
 } Eff;
 
-extern Game D_800EC410;
-extern u16 D_800AE9D0;
-extern s32 D_800EC2C4;
-extern s32 D_800EC2CC;
+extern Game D_800EC410_game;
+extern u16 D_800AE9D0_rand1;
+extern s32 D_800EC2C4_playerPosX;
+extern s32 D_800EC2CC_playerPosZ;
 extern Player D_800EC2A0_player;
 
 extern void EventCam_Start_8004D3BC(s32);
@@ -51,29 +51,29 @@ s32 Gimmick_ZapBarrierUpdate_80143158(Ctrl *p) {
     SpawnEntry *u;
     s32 i;
 
-    sp = &D_800EC410.roomObjs[p->unk4];
+    sp = &D_800EC410_game.roomObjs[p->unk4];
     switch (p->unk2) {
     case 0:
-        u = &D_800EC410.spawnEntries[p->unk8];
+        u = &D_800EC410_game.spawnEntries[p->unk8];
         if (u->state == 1) {
             p->unk2 = 1;
             p->unk6 = 0;
             EventCam_Start_8004D3BC(0);
-            D_800EC410.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = 7;
             Sound_StopSE_80088144(0x66, p->unk16);
         }
         a.vz = b.vz = sp->z;
         a.vy = b.vy = sp->y - sp->sizeY + 0x80;
         a.vx = sp->x + (sp->sizeX - 0xC0);
         b.vx = sp->x - (sp->sizeX - 0xC0);
-        Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
-        Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+        Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410_game.frame * ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
+        Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410_game.frame * ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
         s.rot.vx = sp->x;
         s.rot.vy = sp->y - sp->sizeY + 0x80;
         s.rot.vz = sp->z;
         Sound_SetSEPosVolume_80087C0C(0x66, p->unk16, 0x1800, &s);
-        if (((D_800EC2C4 - sp->x) < 0 ? -(D_800EC2C4 - sp->x) : (D_800EC2C4 - sp->x)) <= sp->sizeX &&
-            ((D_800EC2CC - sp->z) < 0 ? -(D_800EC2CC - sp->z) : (D_800EC2CC - sp->z)) <= sp->sizeZ) {
+        if (((D_800EC2C4_playerPosX - sp->x) < 0 ? -(D_800EC2C4_playerPosX - sp->x) : (D_800EC2C4_playerPosX - sp->x)) <= sp->sizeX &&
+            ((D_800EC2CC_playerPosZ - sp->z) < 0 ? -(D_800EC2CC_playerPosZ - sp->z) : (D_800EC2CC_playerPosZ - sp->z)) <= sp->sizeZ) {
             s.rot.vy = 0;
             s.rot.vx = 0;
             s.rot.vz = -0x1000;
@@ -107,8 +107,8 @@ s32 Gimmick_ZapBarrierUpdate_80143158(Ctrl *p) {
             a.vz = -0x600;
             b.vz = -0xA00;
             a.vy = b.vy = -0x5A00 - ((i + 1) << 10) / 9;
-            Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
-            Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+            Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410_game.frame * ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
+            Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410_game.frame * ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
         }
         break;
     case 2:

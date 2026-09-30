@@ -7,7 +7,7 @@ typedef struct {
 } UnkB4DC0;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern UnkB4DC0 *D_800B4DC0;
+extern UnkB4DC0 *D_800B4DC0_monkeyNodes;
 
 extern void Monkey_StartHiddenMove_80035A10(void);
 extern void Monkey_StartFly_8003583C(void);
@@ -40,7 +40,7 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
     flags = p->edgeFlags;
     if (flags & 0x100) {
         Monkey_StartHiddenMove_80035A10();
-    } else if ((flags & 0x800) && (D_800B4DC0[p->nodeHistory[1]].unk0 & 0x200)) {
+    } else if ((flags & 0x800) && (D_800B4DC0_monkeyNodes[p->nodeHistory[1]].unk0 & 0x200)) {
         Monkey_StartFly_8003583C();
     } else {
         p = D_800B4DC8_curMonkey;
@@ -76,8 +76,8 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
             if (D_800B4DC8_curMonkey->action == 3 && func_80033A0C() == 0) {
                 rnd = Monkey_Rand_80032E50() % 100;
                 if (rnd < 10 &&
-                    (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 1) ||
-                     !(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 1)) &&
+                    (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 1) ||
+                     !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 1)) &&
                     (u32)(D_800B4DC8_curMonkey->destDist2 - 300) < 501) {
                     Monkey_StartJump_80035A9C();
                 } else {

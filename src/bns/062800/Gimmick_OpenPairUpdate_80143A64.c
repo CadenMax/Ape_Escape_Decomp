@@ -27,11 +27,11 @@ typedef struct Bank {
     Entry *unk228;
 } Bank;
 
-extern u8 D_800EC410[];
+extern u8 D_800EC410_game[];
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 Gimmick_OpenPairUpdate_80143A64(Arg *arg0) {
-    u8 *base = D_800EC410;
+    u8 *base = D_800EC410_game;
     u32 off = 0x8000;
     Bank *g = (Bank *)(base + off);
     Entry *e;

@@ -8,8 +8,8 @@ typedef struct Entry {
 } Entry;
 
 extern Entry D_8013F340[];
-extern Game D_800EC410;
-extern char D_800E7DC0[];
+extern Game D_800EC410_game;
+extern char D_800E7DC0_projVerts[];
 
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void Matrix_FromDir_8001486C(void *, s32);
@@ -31,6 +31,6 @@ void ZakoAI_Type28_DrawShot_8013D700(s32 arg0, s32 arg1) {
         func_80030E80(e->unk_14, sp10);
         Model_PoseBones_800157A0(e, 3);
         Model_ProjectVerts_80016A80(e);
-        Model_DrawEnvOrLit_80016EDC(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
+        Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
     }
 }

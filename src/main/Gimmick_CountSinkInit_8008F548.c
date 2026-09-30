@@ -15,12 +15,12 @@ typedef struct {
     short field12;
 } Task;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 // Gimmick init paired with Gimmick_CountSinkUpdate_8008F61C (bns 037800/042800/044800): records the base position, sets both linked entries' unk6 to sizeY, state 3 or 0 by mode, clears the sound handle.
 int Gimmick_CountSinkInit_8008F548(Task *task)
 {
-    RoomObj *object = &D_800EC410.roomObjs[task->object];
+    RoomObj *object = &D_800EC410_game.roomObjs[task->object];
     short x = object->x;
     short y = object->y;
     short z = object->z;
@@ -28,11 +28,11 @@ int Gimmick_CountSinkInit_8008F548(Task *task)
     object->baseY = y;
     object->baseZ = z;
     if (task->entry1 >= 0) {
-        SpawnEntry *entry = &D_800EC410.spawnEntries[task->entry1];
+        SpawnEntry *entry = &D_800EC410_game.spawnEntries[task->entry1];
         entry->unk6 = object->sizeY;
     }
     if (task->entry2 >= 0) {
-        SpawnEntry *entry = &D_800EC410.spawnEntries[task->entry2];
+        SpawnEntry *entry = &D_800EC410_game.spawnEntries[task->entry2];
         entry->unk6 = object->sizeY;
     }
     if (task->mode == 0) {

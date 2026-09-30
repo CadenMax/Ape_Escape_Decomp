@@ -34,10 +34,10 @@ typedef struct {
 extern struct {
     u8 pad0[0x8000];
     Extra extra;
-} D_800EC410;
+} D_800EC410_game;
 
 s32 Gimmick_SpinRampInit_80142CCC(Task *task) {
-    u32 base = (u32)&D_800EC410;
+    u32 base = (u32)&D_800EC410_game;
     Extra *extra = (Extra *)(base + 0x8000);
     Entry *entry = &extra->entries[task->index];
     Channel *channel = extra->channels + task->channel;

@@ -1,13 +1,13 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndCtl D_800F7680;
+extern SndCtl D_800F7680_sndCtl;
 extern u8 D_800B44E2;
 
 extern void Snd_SetMasterVolume_800A24C0(s32, s32);
 
 void Snd_StepMasterFade_800A0F64(void) {
-    SndCtl *p = &D_800F7680;
+    SndCtl *p = &D_800F7680_sndCtl;
     u16 count;
     u16 count2;
     s16 dx;

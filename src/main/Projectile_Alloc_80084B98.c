@@ -19,14 +19,14 @@ typedef struct Unk80084B98 {
     /* 0x32 */ s16 unk32;
 } Unk80084B98;
 
-extern Unk80084B98 D_800F5440[32];
+extern Unk80084B98 D_800F5440_projectiles[32];
 
 Unk80084B98 *Projectile_Alloc_80084B98(void) {
     s32 i;
     Unk80084B98 *p;
 
     for (i = 0; i < 0x20; i++) {
-        p = &D_800F5440[i];
+        p = &D_800F5440_projectiles[i];
         if (p->unk0 == 0) {
             p->unk4 = 0;
             p->unk1 = 0;

@@ -2,7 +2,7 @@
 #include "monkey.h"
 #include "rccar.h"
 
-extern VECTOR D_800EC2C4;
+extern VECTOR D_800EC2C4_playerPosX;
 extern RCCar D_800F5AE0_rcCar;
 extern Monkey D_800E55C0_monkeys[];
 
@@ -11,7 +11,7 @@ extern s32 Gimmick_PointInBox_8008ED50(VECTOR *, void *, s16, s16 *);
 s32 Gimmick_ActorInBox_8008EC38(void *arg0, s16 arg1, s16 *arg2) {
     s32 i;
 
-    if (Gimmick_PointInBox_8008ED50(&D_800EC2C4, arg0, arg1, arg2) != 0) {
+    if (Gimmick_PointInBox_8008ED50(&D_800EC2C4_playerPosX, arg0, arg1, arg2) != 0) {
         return 1;
     }
     if (D_800F5AE0_rcCar.active != 0) {

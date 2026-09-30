@@ -18,8 +18,8 @@ typedef struct Arg0 {
     s16 unk16;
 } Arg0;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
@@ -32,13 +32,13 @@ s32 Gimmick_CountSlideZUpdate_80140CB4(Arg0 *arg0) {
     s32 c;
 
     val = 0;
-    obj = &D_800EC410.roomObjs[arg0->unk4];
+    obj = &D_800EC410_game.roomObjs[arg0->unk4];
     if (arg0->unk8 >= 0) {
-        n = &D_800EC410.spawnEntries[arg0->unk8];
+        n = &D_800EC410_game.spawnEntries[arg0->unk8];
         val = n->count;
     }
     if (arg0->unkA >= 0) {
-        n = &D_800EC410.spawnEntries[arg0->unkA];
+        n = &D_800EC410_game.spawnEntries[arg0->unkA];
         val -= n->count;
     }
     c = arg0->unkC;
@@ -59,7 +59,7 @@ s32 Gimmick_CountSlideZUpdate_80140CB4(Arg0 *arg0) {
     }
     obj->z = obj->baseZ - val;
     if (obj->model >= 0) {
-        D_800B4E24[obj->model].posZ = obj->baseZ - val;
+        D_800B4E24_roomModels[obj->model].posZ = obj->baseZ - val;
     }
     return 0;
 }

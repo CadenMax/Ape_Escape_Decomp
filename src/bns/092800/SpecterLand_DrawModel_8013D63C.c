@@ -17,8 +17,8 @@ typedef struct {
 } Buffer;
 
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E7DC0;
-extern Game D_800EC410;
+extern MATRIX D_800E7DC0_projVerts;
+extern Game D_800EC410_game;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
@@ -52,6 +52,6 @@ s32 SpecterLand_DrawModel_8013D63C(Actor *arg0, void *arg1, s32 arg2) {
     func_80030E80(arg0->unk14, arg1);
     Model_PoseBones_800157A0(arg0, 3);
     Model_ProjectVerts_80016A80(arg0);
-    SpecterLand_EmitModelTinted_8013D4E0((Buffer *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, arg0, arg2);
+    SpecterLand_EmitModelTinted_8013D4E0((Buffer *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, arg0, arg2);
     return 0;
 }

@@ -3,7 +3,7 @@
 #include "game.h"
 
 extern CameraCtl D_800E6990_cameraCtl;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 void Camera_Blend_80048010(void) {
     CameraActor *th;
@@ -14,8 +14,8 @@ void Camera_Blend_80048010(void) {
 
     th = D_800E6990_cameraCtl.cur;
     if (D_800E6990_cameraCtl.blend == 0) {
-        D_800EC410.cameraEye = th->eye;
-        D_800EC410.cameraAt = th->at;
+        D_800EC410_game.cameraEye = th->eye;
+        D_800EC410_game.cameraAt = th->at;
         return;
     }
     switch (D_800E6990_cameraCtl.blendMode) {
@@ -45,10 +45,10 @@ void Camera_Blend_80048010(void) {
     b = th->at;
     t = D_800E6990_cameraCtl.blend;
     inv = 0x80 - t;
-    D_800EC410.cameraEye.vx = (D_800E6990_cameraCtl.fromEye.vx * t + a.vx * inv) / 128;
-    D_800EC410.cameraEye.vy = (D_800E6990_cameraCtl.fromEye.vy * t + a.vy * inv) / 128;
-    D_800EC410.cameraEye.vz = (D_800E6990_cameraCtl.fromEye.vz * t + a.vz * inv) / 128;
-    D_800EC410.cameraAt.vx = (D_800E6990_cameraCtl.fromAt.vx * t + b.vx * inv) / 128;
-    D_800EC410.cameraAt.vy = (D_800E6990_cameraCtl.fromAt.vy * t + b.vy * inv) / 128;
-    D_800EC410.cameraAt.vz = (D_800E6990_cameraCtl.fromAt.vz * t + b.vz * inv) / 128;
+    D_800EC410_game.cameraEye.vx = (D_800E6990_cameraCtl.fromEye.vx * t + a.vx * inv) / 128;
+    D_800EC410_game.cameraEye.vy = (D_800E6990_cameraCtl.fromEye.vy * t + a.vy * inv) / 128;
+    D_800EC410_game.cameraEye.vz = (D_800E6990_cameraCtl.fromEye.vz * t + a.vz * inv) / 128;
+    D_800EC410_game.cameraAt.vx = (D_800E6990_cameraCtl.fromAt.vx * t + b.vx * inv) / 128;
+    D_800EC410_game.cameraAt.vy = (D_800E6990_cameraCtl.fromAt.vy * t + b.vy * inv) / 128;
+    D_800EC410_game.cameraAt.vz = (D_800E6990_cameraCtl.fromAt.vz * t + b.vz * inv) / 128;
 }

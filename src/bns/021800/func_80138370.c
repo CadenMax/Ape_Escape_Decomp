@@ -26,11 +26,11 @@ typedef struct {
     u32 mode;
 } DrMode;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 D_8013B4C8;
 extern s16 D_8013B4C6;
 extern u16 D_8013B4C0[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 // Unreferenced: blinks a 56x13 sprite at one of three random rows (y 0x3C + 40*i), re-picked every 20-220 frames.
 s32 func_80138370(void) {
     u8 *p;
@@ -45,18 +45,18 @@ s32 func_80138370(void) {
             return 0;
         }
     } else {
-        r = D_800AE9D0 * 5 + 1;
-        D_800AE9D0 = r;
+        r = D_800AE9D0_rand1 * 5 + 1;
+        D_800AE9D0_rand1 = r;
         D_8013B4C6 = (r >> 8) % 3U;
-        r = D_800AE9D0 * 5 + 1;
-        D_800AE9D0 = r;
+        r = D_800AE9D0_rand1 * 5 + 1;
+        D_800AE9D0_rand1 = r;
         D_8013B4C8 = ((u16)((r >> 8) % 11U) + 1) * 20;
     }
     k = D_8013B4C6 + 2;
     if (k >= 3) {
         k = D_8013B4C6 - 1;
     }
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     *(u32 *)&((Sprt *)p)->r = 0x808080;
     ((Sprt *)p)->len = 4;
     ((Sprt *)p)->code = 0x64;
@@ -68,7 +68,7 @@ s32 func_80138370(void) {
     ((Sprt *)p)->u = 0;
     ((Sprt *)p)->clut = 0x5B;
     {
-        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }
@@ -76,10 +76,10 @@ s32 func_80138370(void) {
     ((DrMode *)p)->len = 1;
     ((DrMode *)p)->mode = 0xE100020D;
     {
-        DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = buf->ot;
         addp(ot, p);
     }
-    D_800EC410.prim = p + sizeof(DrMode);
+    D_800EC410_game.prim = p + sizeof(DrMode);
     return 0;
 }

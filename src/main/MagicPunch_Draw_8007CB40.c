@@ -35,8 +35,8 @@ extern StructF51E0 D_800F51E0_gadgets;
 extern MATRIX D_800E7980_viewMatrix;
 extern UnkArg80039E70 D_800EC170;
 extern UnkArg80039E70 D_800EC1C0;
-extern UnkEC410Entry *D_800EC418;
-extern s32 D_800E7DC0[];
+extern UnkEC410Entry *D_800EC418_gameOt;
+extern s32 D_800E7DC0_projVerts[];
 
 void MagicPunch_Draw_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
     VECTOR scale;
@@ -72,8 +72,8 @@ void MagicPunch_Draw_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
         D_800F51E0_gadgets.unk10 = m2.t[2];
     }
     func_8002FF70(&D_800E7980_viewMatrix, &m1, &m1);
-    Model_ProjectRigid_800161E0(&D_800EC170, (UnkE9D20 *)&m1, D_800E7DC0);
-    Model_Draw_80017CF4(D_800EC418, D_800E7DC0, &D_800EC170);
+    Model_ProjectRigid_800161E0(&D_800EC170, (UnkE9D20 *)&m1, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC170);
     temp = arg1 * 3;
     val = temp < 0x1000 ? 0x1000 : (temp > 0x2000 ? 0x2000 : temp);
     temp = val;
@@ -82,6 +82,6 @@ void MagicPunch_Draw_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
     scale.vz = temp;
     func_8002FF70(&D_800E7980_viewMatrix, &m2, &m2);
     func_80030E80(&m2, &scale);
-    Model_ProjectRigid_800161E0(&D_800EC1C0, (UnkE9D20 *)&m2, D_800E7DC0);
-    Model_Draw_80017CF4(D_800EC418, D_800E7DC0, &D_800EC1C0);
+    Model_ProjectRigid_800161E0(&D_800EC1C0, (UnkE9D20 *)&m2, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC1C0);
 }

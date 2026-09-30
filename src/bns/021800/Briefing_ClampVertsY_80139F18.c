@@ -7,7 +7,7 @@ typedef struct Vtx3 {
     u16 unk6;
 } Vtx3;
 
-extern Vtx3 D_800E7DC0[];
+extern Vtx3 D_800E7DC0_projVerts[];
 extern Vtx3 D_800EA120[];
 
 void Briefing_ClampVertsY_80139F18(s32 arg0, s32 arg1, s32 arg2) {
@@ -15,7 +15,7 @@ void Briefing_ClampVertsY_80139F18(s32 arg0, s32 arg1, s32 arg2) {
     Vtx3 *dst;
     s32 i;
 
-    src = D_800E7DC0;
+    src = D_800E7DC0_projVerts;
     dst = D_800EA120;
     switch (arg0) {
     case 0:

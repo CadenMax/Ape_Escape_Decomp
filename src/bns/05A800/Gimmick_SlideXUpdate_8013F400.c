@@ -14,8 +14,8 @@ typedef struct EntityA {
     s16 limit;
 } EntityA;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySE_800878D0(s32);
 
 s32 Gimmick_SlideXUpdate_8013F400(EntityA *arg0) {
@@ -23,10 +23,10 @@ s32 Gimmick_SlideXUpdate_8013F400(EntityA *arg0) {
     SpawnEntry *cp;
     s16 t;
 
-    sp = &D_800EC410.roomObjs[arg0->unk4];
+    sp = &D_800EC410_game.roomObjs[arg0->unk4];
     switch (arg0->state) {
     case 0:
-        cp = &D_800EC410.spawnEntries[arg0->unk8];
+        cp = &D_800EC410_game.spawnEntries[arg0->unk8];
         if (cp->state == 1) {
             arg0->state = 1;
             arg0->unk6 = 0;
@@ -44,7 +44,7 @@ s32 Gimmick_SlideXUpdate_8013F400(EntityA *arg0) {
         t = sp->baseX + arg0->scale * (u16)arg0->unk6;
         sp->x = t;
         if (sp->model >= 0) {
-            D_800B4E24[sp->model].posX = t;
+            D_800B4E24_roomModels[sp->model].posX = t;
         }
         break;
     case 2:

@@ -9,16 +9,16 @@ typedef struct {
     u16 clut, w, h;
 } Packet;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 static inline void addp1(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
 // Spike's 32x32 head icon of the lives counter; the pause screen follows it
 // with Hud_DrawDigit(-1) and Hud_DrawNumber(lives - 1).
 void Hud_DrawLivesIcon_8005F62C(s32 x, s32 y) {
-    Game *g = &D_800EC410;
+    Game *g = &D_800EC410_game;
     Packet *p = g->prim;
-    u32 *ot = &D_800EC410.db[0].otTerm + D_800EC410.bufIdx * (sizeof(DrawBuffer) / 4);
+    u32 *ot = &D_800EC410_game.db[0].otTerm + D_800EC410_game.bufIdx * (sizeof(DrawBuffer) / 4);
 
     p->len = 5;
     ((u8 *)&p->color)[3] = 0x67;
@@ -32,5 +32,5 @@ void Hud_DrawLivesIcon_8005F62C(s32 x, s32 y) {
     p->y = y;
     addp1(ot, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

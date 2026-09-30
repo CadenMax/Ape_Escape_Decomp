@@ -37,7 +37,7 @@ typedef struct StructD154 {
     s16 unk1E;
 } StructD154;
 
-extern StructB8D80 D_800B8D80;
+extern StructB8D80 D_800B8D80_eventCam;
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 
 void EventCam_Load_8004D154(StructD154 *arg0) {
@@ -52,15 +52,15 @@ void EventCam_Load_8004D154(StructD154 *arg0) {
     if (n == 0) {
         n = 1;
     }
-    D_800B8D80.unk20 = n + 1;
-    D_800B8D80.unk0 = arg0->unk0;
-    p0 = &D_800B8D80.v[0];
-    p0->vx = (arg0->unk8 - D_800B8D80.unk0.x) / n;
-    p0->vy = (arg0->unkA - D_800B8D80.unk0.y) / n;
-    p0->vz = (arg0->unkC - D_800B8D80.unk0.z) / n;
+    D_800B8D80_eventCam.unk20 = n + 1;
+    D_800B8D80_eventCam.unk0 = arg0->unk0;
+    p0 = &D_800B8D80_eventCam.v[0];
+    p0->vx = (arg0->unk8 - D_800B8D80_eventCam.unk0.x) / n;
+    p0->vy = (arg0->unkA - D_800B8D80_eventCam.unk0.y) / n;
+    p0->vz = (arg0->unkC - D_800B8D80_eventCam.unk0.z) / n;
 
     func_8002FCE0((SVECTOR *)&arg0->unk10, &sp18);
-    p1 = &D_800B8D80.v[1];
+    p1 = &D_800B8D80_eventCam.v[1];
     p1->vx = sp18.m[0][2];
     p1->vy = sp18.m[1][2];
     p1->vz = sp18.m[2][2];
@@ -69,10 +69,10 @@ void EventCam_Load_8004D154(StructD154 *arg0) {
     sp10.vx = sp18.m[0][2];
     sp10.vy = sp18.m[1][2];
     sp10.vz = sp18.m[2][2];
-    p2 = &D_800B8D80.v[2];
-    p2->vx = (sp10.vx - D_800B8D80.v[1].vx) / n;
-    p2->vy = (sp10.vy - D_800B8D80.v[1].vy) / n;
-    p2->vz = (sp10.vz - D_800B8D80.v[1].vz) / n;
-    D_800B8D80.unk28 = arg0->unk16;
-    D_800B8D80.unk22 = 4;
+    p2 = &D_800B8D80_eventCam.v[2];
+    p2->vx = (sp10.vx - D_800B8D80_eventCam.v[1].vx) / n;
+    p2->vy = (sp10.vy - D_800B8D80_eventCam.v[1].vy) / n;
+    p2->vz = (sp10.vz - D_800B8D80_eventCam.v[1].vz) / n;
+    D_800B8D80_eventCam.unk28 = arg0->unk16;
+    D_800B8D80_eventCam.unk22 = 4;
 }

@@ -44,10 +44,10 @@ typedef struct {
     s32 unk20;
 } Credits;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_80137990[];
 extern Credits D_801380C0;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u16 D_80137988[];
 extern u16 D_8013798C[];
 
@@ -58,7 +58,7 @@ extern u8 *Credits_DrawLine_8013626C(u8 *, s32, s16, s32);
 extern void Credits_LoadPicture_80136494(s32, s32);
 extern void Sound_FadeOutBGM_800876E4(void);
 
-#define RAND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 // Text bytes: a-z = 0x1A-0x5B (row = high nibble, column = low nibble - 0xA), 0xEF space, 0x0D line gap, 1 heading, 2 subheading, 3 divider bar, 0 end.
 s32 Credits_Update_80136730(void) {
@@ -141,8 +141,8 @@ s32 Credits_Update_80136730(void) {
     if (D_801380C0.unk10 != 0) {
         D_801380C0.unk10--;
     }
-    p = D_800EC410.prim;
-    ot = (P_TAG *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = D_800EC410_game.prim;
+    ot = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     t6 = D_801380C0.unk18;
     t4 = D_801380C0.unk10;
     if (t4 != 0 && D_801380C0.unk14 == 7) {
@@ -197,7 +197,7 @@ s32 Credits_Update_80136730(void) {
         ot[2].addr = (u32)p;
         p = (SprPrim *)((TilePrim *)p + 1);
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
     if (D_801380C0.unk0 == 1) {
         if (++D_801380C0.unk1C >= 0x30D) {
             return 1;
@@ -215,9 +215,9 @@ s32 Credits_Update_80136730(void) {
             if (D_801380C0.unk20 >= 2) {
                 D_801380C0.unk20--;
             }
-            q = D_800EC410.prim;
+            q = D_800EC410_game.prim;
             v = 0xFF - D_801380C0.unk20 * 4;
-            o = (P_TAG *)D_800EC410.db[D_800EC410.bufIdx].ot;
+            o = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             q->len = 3;
             q->code = (v << 16) | (v << 8) | v | 0x62000000;
             q->xy = 0;
@@ -230,7 +230,7 @@ s32 Credits_Update_80136730(void) {
             ((ModePrim *)q)->addr = o[1].addr;
             o[1].addr = (u32)q;
             q = (TilePrim *)((ModePrim *)q + 1);
-            D_800EC410.prim = q;
+            D_800EC410_game.prim = q;
         }
         return 0;
     }

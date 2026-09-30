@@ -28,10 +28,10 @@ typedef struct CardHeader {
     Block80 unk80;
 } CardHeader;
 
-extern CardHeader D_800E1940;
+extern CardHeader D_800E1940_cardFile;
 extern s32 D_800A39D8[6];
-extern Block20 D_800A6B90;
-extern Block80 D_800A6BB0;
+extern Block20 D_800A6B90_cardIconClut;
+extern Block80 D_800A6BB0_cardIconFrames;
 extern Block80 D_800A6C30;
 extern Block80 D_800E1A40;
 
@@ -40,30 +40,30 @@ s32 Card_BuildHeader_8001088C(void) {
     u8 *p;
 
     i = 11;
-    p = (u8 *)&D_800E1940 + i;
+    p = (u8 *)&D_800E1940_cardFile + i;
 
-    D_800E1940.unk0 = 0x53;
-    D_800E1940.unk1 = 0x43;
-    D_800E1940.unk2 = 0x11;
-    D_800E1940.unk3 = 1;
-    memcpy(D_800E1940.unk4, D_800A39D8, 0x15);
+    D_800E1940_cardFile.unk0 = 0x53;
+    D_800E1940_cardFile.unk1 = 0x43;
+    D_800E1940_cardFile.unk2 = 0x11;
+    D_800E1940_cardFile.unk3 = 1;
+    memcpy(D_800E1940_cardFile.unk4, D_800A39D8, 0x15);
 
     do {
         p[0x44] = 0;
         p--;
     } while (--i >= 0);
 
-    D_800E1940.unk50 = 1;
-    D_800E1940.unk52 = 0x43;
-    D_800E1940.unk53 = 0x52;
-    D_800E1940.unk54 = 0x44;
-    D_800E1940.unk55 = 0x30;
-    D_800E1940.unk56 = 0;
-    D_800E1940.unk57 = 0;
-    D_800E1940.unk58 = 0;
-    D_800E1940.unk5C = 0;
-    D_800E1940.unk60 = D_800A6B90;
-    D_800E1940.unk80 = D_800A6BB0;
+    D_800E1940_cardFile.unk50 = 1;
+    D_800E1940_cardFile.unk52 = 0x43;
+    D_800E1940_cardFile.unk53 = 0x52;
+    D_800E1940_cardFile.unk54 = 0x44;
+    D_800E1940_cardFile.unk55 = 0x30;
+    D_800E1940_cardFile.unk56 = 0;
+    D_800E1940_cardFile.unk57 = 0;
+    D_800E1940_cardFile.unk58 = 0;
+    D_800E1940_cardFile.unk5C = 0;
+    D_800E1940_cardFile.unk60 = D_800A6B90_cardIconClut;
+    D_800E1940_cardFile.unk80 = D_800A6BB0_cardIconFrames;
     D_800E1A40 = D_800A6C30;
     return 0;
 }

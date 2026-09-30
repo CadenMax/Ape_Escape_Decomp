@@ -11,7 +11,7 @@ typedef struct {
     u8 unk1;
 } Counter;
 
-extern Counter D_800E7860;
+extern Counter D_800E7860_zakoGen;
 extern u8 D_80140AC8[];
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -76,7 +76,7 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
         b = a;
         Effect_SpawnChunks_80070310(&b, D_80140AC8);
         Zako_Kill_80051EB8(obj, 0);
-        D_800E7860.unk1--;
+        D_800E7860_zakoGen.unk1--;
         break;
     }
 }

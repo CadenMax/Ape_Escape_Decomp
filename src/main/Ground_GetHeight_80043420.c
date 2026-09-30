@@ -22,7 +22,7 @@ typedef struct Grid {
     s16 *heights;
 } Grid;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Grid D_800EC060;
 extern s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z);
 
@@ -52,7 +52,7 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
     p->unk8 = 0;
     p->unkE = 0;
     p->unkC = 0;
-    if (!(*(u32 *)D_800EC410.levelHeader & 2)) {
+    if (!(*(u32 *)D_800EC410_game.levelHeader & 2)) {
         w = D_800EC060.w;
         d = D_800EC060.d;
         ax = x + (w << 8);

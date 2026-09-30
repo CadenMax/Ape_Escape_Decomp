@@ -13,11 +13,11 @@ typedef struct {
     u32 code;
 } Tpage;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_8013FB50;
 extern u8 D_8013FB54[];
 extern s16 D_8013AF8E;
-extern s32 D_800E5548;
+extern s32 D_800E5548_padRepeat;
 
 extern void MemCard_PocketDrawMenu_8013FE14(s32, u8 *);
 extern void MemCard_DrawIcon_80139484(s32, s32, s32);
@@ -31,15 +31,15 @@ s32 MemCard_PocketMenuUpdate_8013F838(void) {
     MemCard_PocketDrawMenu_8013FE14(D_8013FB50, D_8013FB54);
     MemCard_DrawIcon_80139484(0, 0xFE, 0xD8);
     MemCard_DrawIcon_80139484(1, 0x112, 0xD8);
-    ((Tpage *)D_800EC410.prim)->len = 1;
-    ((Tpage *)D_800EC410.prim)->code = 0xE1000217;
+    ((Tpage *)D_800EC410_game.prim)->len = 1;
+    ((Tpage *)D_800EC410_game.prim)->code = 0xE1000217;
     {
-        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
-        setaddr24m(ot, (u32)D_800EC410.prim << 8);
-        setaddr24(D_800EC410.prim, t);
+        setaddr24m(ot, (u32)D_800EC410_game.prim << 8);
+        setaddr24(D_800EC410_game.prim, t);
     }
-    D_800EC410.prim += sizeof(Tpage);
+    D_800EC410_game.prim += sizeof(Tpage);
     func_8013FA28(D_8013FB50 - 2);
     MemCard_DrawMainWindow_80139A54(4);
     MemCard_DrawBackground_80139A80();
@@ -47,14 +47,14 @@ s32 MemCard_PocketMenuUpdate_8013F838(void) {
     if (D_8013AF8E != 1) {
         return 0;
     }
-    if (D_800E5548 == 0x1000) {
+    if (D_800E5548_padRepeat == 0x1000) {
         Sound_PlaySE_800878D0(0);
         D_8013FB50 -= 1;
         if (D_8013FB50 < 2) {
             D_8013FB50 = 4;
         }
     }
-    if (D_800E5548 == 0x4000) {
+    if (D_800E5548_padRepeat == 0x4000) {
         Sound_PlaySE_800878D0(0);
         D_8013FB50 += 1;
         if (D_8013FB50 >= 5) {

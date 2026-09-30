@@ -5,7 +5,7 @@ typedef struct {
     u8 unk0[8];
 } Buf8;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Buf8 D_8013AE30;
 extern s32 D_8013AEE0;
 extern s32 D_8013BA20;
@@ -38,32 +38,32 @@ s32 Briefing_Main_8013683C(void) {
 
     sp10 = D_8013AE30;
     D_8013AEE0 = 0;
-    if (D_800EC410.gameMode == 8) {
+    if (D_800EC410_game.gameMode == 8) {
         Briefing_Intro_80136A1C(); // first visit only: an extra screen before the briefing
-        D_800EC410.gameMode = 0xA;
+        D_800EC410_game.gameMode = 0xA;
         D_8013AEE0 = 0;
         D_8013BA20 = 0;
     }
-    if (D_800EC410.room == 6) {
+    if (D_800EC410_game.room == 6) {
         if (Save_ProgressByte_8009648C(0xB) != 5) {
             func_80028870(&sp10, 0, 0, 0);
             func_800286EC(0);
-            D_800EC410.gameMode = 0x1A;
-            D_800EC410.cutscene = 7;
+            D_800EC410_game.gameMode = 0x1A;
+            D_800EC410_game.cutscene = 7;
             return 0;
         }
     }
     Briefing_Screen_801375B4();
-    if (D_800EC410.gameMode == 0x12) {
-        D_800EC410.gameMode = 0x13;
-    } else if (D_800EC410.gameMode == 0x17) {
-        D_800EC410.gameMode = 0x18;
+    if (D_800EC410_game.gameMode == 0x12) {
+        D_800EC410_game.gameMode = 0x13;
+    } else if (D_800EC410_game.gameMode == 0x17) {
+        D_800EC410_game.gameMode = 0x18;
     } else {
-        D_800EC410.gameMode = 0xB;
+        D_800EC410_game.gameMode = 0xB;
     }
-    // copy the stage name into D_800EC410+0x8108 (the level select writes its
+    // copy the stage name into D_800EC410_game+0x8108 (the level select writes its
     // chosen level's name there too)
-    id = Room_Level_80010CC0(D_800EC410.room);
+    id = Room_Level_80010CC0(D_800EC410_game.room);
     c = D_8013B48C_levelNameIndex[id];
     if (c != -1) {
         src = Briefing_NthString_801361D8(D_8013AF50_levelNames, c);
@@ -74,7 +74,7 @@ s32 Briefing_Main_8013683C(void) {
         *dst = 0;
     }
     func_80097DEC(id, (void *)0x1F800000);
-    D_800EC410.bestTime = *(s32 *)0x1F800000;
+    D_800EC410_game.bestTime = *(s32 *)0x1F800000;
     func_800286EC(0);
     func_8002E540(0);
     return 0;

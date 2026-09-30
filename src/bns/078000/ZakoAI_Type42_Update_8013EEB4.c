@@ -15,9 +15,9 @@ typedef struct Vec3s {
 } Vec3s;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern Game D_800EC410_game;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_DisableCollision_80051E54(Zako *);
@@ -106,17 +106,17 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *arg0) {
         case 7:
             arg0->status = 2;
             Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
-            if (D_800EC410.frame % 20 < 5) {
-                D_800AE9D2 = D_800AE9D2 * 5 + 1;
-                sp18.x = arg0->posX + (((D_800AE9D2 >> 8) - 0x80) * 2);
-                D_800AE9D2 = D_800AE9D2 * 5 + 1;
-                sp18.y = arg0->posY - (D_800AE9D2 >> 8) - 0x12C;
-                D_800AE9D2 = D_800AE9D2 * 5 + 1;
-                sp18.z = arg0->posZ + (((D_800AE9D2 >> 8) - 0x80) * 2);
+            if (D_800EC410_game.frame % 20 < 5) {
+                D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
+                sp18.x = arg0->posX + (((D_800AE9D2_rand2 >> 8) - 0x80) * 2);
+                D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
+                sp18.y = arg0->posY - (D_800AE9D2_rand2 >> 8) - 0x12C;
+                D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
+                sp18.z = arg0->posZ + (((D_800AE9D2_rand2 >> 8) - 0x80) * 2);
                 Effect_Spawn_80069918(7, &sp18);
                 Effect_SpawnZigzag_80070BD0(&arg0->posX, 1, 0, 0x100);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                if (((D_800AE9D0 >> 8) & 0xF) == 0) {
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                if (((D_800AE9D0_rand1 >> 8) & 0xF) == 0) {
                     Obj_PlaySE_80055424(arg0, 0x5B);
                 }
             }

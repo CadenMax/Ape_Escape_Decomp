@@ -6,7 +6,7 @@ typedef struct Unk8013D88 {
     u16 unk02;
 } Unk8013D88;
 
-extern s32 D_800EC2C8;
+extern s32 D_800EC2C8_playerPosY;
 
 extern void ZakoAI_Type5F_Init_8013D684(void);
 extern void func_80058154(Zako *, s16);
@@ -41,7 +41,7 @@ void ZakoAI_Type5F_Update_8013D738(Zako *arg0) {
         if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x400) != 0) {
             return;
         }
-        if ((((D_800EC2C8 - arg0->posY) < 0) ? (arg0->posY - D_800EC2C8) : (D_800EC2C8 - arg0->posY)) < 0x200) {
+        if ((((D_800EC2C8_playerPosY - arg0->posY) < 0) ? (arg0->posY - D_800EC2C8_playerPosY) : (D_800EC2C8_playerPosY - arg0->posY)) < 0x200) {
             arg0->state = 2;
             arg0->anim = 1;
             arg0->animFrame = ((Unk8013D88 *)arg0->animTable)[1].unk00;

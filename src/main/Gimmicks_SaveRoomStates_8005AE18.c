@@ -9,7 +9,7 @@ typedef struct Row {
     u8 pad6[0x2];
 } Row;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Gimmick_SaveState_8005B150(s32, SpawnEntry *);
 
@@ -19,16 +19,16 @@ s32 Gimmicks_SaveRoomStates_8005AE18(void) {
     s32 j;
     s32 k;
 
-    if (D_800EC410.level == 0x20) {
+    if (D_800EC410_game.level == 0x20) {
         return 0;
     }
-    for (i = 0; i < D_800EC410.spawnGroupCount; i++) {
-        row = &((Row *)D_800EC410.spawnGroups)[i];
+    for (i = 0; i < D_800EC410_game.spawnGroupCount; i++) {
+        row = &((Row *)D_800EC410_game.spawnGroups)[i];
         for (j = 0; j < row->unk0; j++) {
             k = row->unk4 + j;
-            switch (D_800EC410.spawnEntries[k].type) {
+            switch (D_800EC410_game.spawnEntries[k].type) {
             case 2:
-                if (D_800EC410.spawnEntries[k].unk8 >= 0x37 && D_800EC410.spawnEntries[k].unk8 <= 0x3A) {
+                if (D_800EC410_game.spawnEntries[k].unk8 >= 0x37 && D_800EC410_game.spawnEntries[k].unk8 <= 0x3A) {
                     break;
                 }
                 /* fallthrough */
@@ -57,7 +57,7 @@ s32 Gimmicks_SaveRoomStates_8005AE18(void) {
             case 47:
             case 48:
             case 50:
-                Gimmick_SaveState_8005B150(k, &D_800EC410.spawnEntries[k]);
+                Gimmick_SaveState_8005B150(k, &D_800EC410_game.spawnEntries[k]);
                 break;
             }
         }

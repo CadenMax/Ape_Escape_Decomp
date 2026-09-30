@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 void ZakoAI_Type1C_Respawn_80140590(Zako *ent) {
     u16 temp;
@@ -14,8 +14,8 @@ void ZakoAI_Type1C_Respawn_80140590(Zako *ent) {
     ent->velX = 0;
     Zako_WarpToPathPoint_80058658(ent, 0);
     ent->homeY = (u16) ent->posY;
-    temp = (D_800AE9D0 * 5) + 1;
-    D_800AE9D0 = temp;
+    temp = (D_800AE9D0_rand1 * 5) + 1;
+    D_800AE9D0_rand1 = temp;
     val = ent->posY - 0xBB8;
     ent->unk8F = 0;
     ent->pathIdx = 1;

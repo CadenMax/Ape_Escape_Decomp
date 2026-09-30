@@ -47,8 +47,8 @@ extern Ctl D_80144BE8;
 extern Obj D_80144460;
 extern Player D_800EC2A0_player;
 extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69D6;
-extern u16 D_800AE9D0;
+extern u8 D_800E69D6_camSlingshotAim;
+extern u16 D_800AE9D0_rand1;
 
 extern s32 func_80030200(MyVec *, MyVec *);
 extern s32 func_800303E0(s32);
@@ -105,8 +105,8 @@ s32 SpecterLand_Boss2_CameraHook_80143854(Entity *a) {
             sp->unk2 = e - 0x200;
         } else if (D_80144BE8.unkC == 1 || D_80144BE8.unkC == 2) {
             sp->unkA = h - 0x3680;
-            d = ((((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1)) >> 8) - 0x7F) * 3 + 0x6A4;
-            sp->unk2 = (u16)(e + (u16)(((((D_800AE9D0 = D_800AE9D0 * 5 + 1)) >> 8) & 0x3F) - 0x20));
+            d = ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x7F) * 3 + 0x6A4;
+            sp->unk2 = (u16)(e + (u16)(((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) & 0x3F) - 0x20));
         } else if (D_80144BE8.unkC == 13 || D_80144BE8.unkC == 14 || o->unk254 == 2 || o->unk2EC == 2) {
             d = 0xAF0;
             sp->unkA += 0x200;
@@ -135,7 +135,7 @@ s32 SpecterLand_Boss2_CameraHook_80143854(Entity *a) {
             sp->unk2 -= 0x5DC;
         }
     }
-    if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
+    if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
         func_8004AF98(a);
     }
     a->unk38 = (a->unk38 + (d - 0x12C)) / 2;

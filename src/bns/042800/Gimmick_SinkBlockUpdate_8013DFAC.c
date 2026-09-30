@@ -4,8 +4,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern RoomModel *D_800B4E24;
-extern Game D_800EC410;
+extern RoomModel *D_800B4E24_roomModels;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 
@@ -15,7 +15,7 @@ s32 Gimmick_SinkBlockUpdate_8013DFAC(SpawnEntry *arg0) {
     s32 idx;
     s32 idx2;
 
-    obj = &D_800EC410.roomObjs[arg0->roomObj];
+    obj = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 0:
         if (D_800EC2A0_player.posX >= obj->x - obj->sizeX &&
@@ -26,7 +26,7 @@ s32 Gimmick_SinkBlockUpdate_8013DFAC(SpawnEntry *arg0) {
             obj->y >= D_800EC2A0_player.posY) {
             idx = obj->model;
             if (idx >= 0) {
-                D_800B4E24[idx].areaMask = 0;
+                D_800B4E24_roomModels[idx].areaMask = 0;
             }
         }
         break;
@@ -40,14 +40,14 @@ s32 Gimmick_SinkBlockUpdate_8013DFAC(SpawnEntry *arg0) {
             arg0->state = 2;
             idx = obj->model;
             if (idx >= 0) {
-                D_800B4E24[idx].areaMask = 0;
+                D_800B4E24_roomModels[idx].areaMask = 0;
             }
             obj->kind = obj->kind & 0xF0FF;
         } else {
             idx2 = obj->model;
             obj->y = (s16)(obj->y + 0x20);
             if (idx2 >= 0) {
-                D_800B4E24[idx2].posY += 0x20;
+                D_800B4E24_roomModels[idx2].posY += 0x20;
             }
         }
         break;

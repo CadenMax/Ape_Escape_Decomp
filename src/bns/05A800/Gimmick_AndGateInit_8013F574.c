@@ -16,7 +16,7 @@ typedef struct Entity {
     s16 unk14;
 } Entity;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 // // Unreferenced: no handler table in this module or in main points here.
 s32 Gimmick_AndGateInit_8013F574(Entity *arg0) {
@@ -28,7 +28,7 @@ s32 Gimmick_AndGateInit_8013F574(Entity *arg0) {
         e->unk14 = 0;
     } else {
         e->unk2 = 1;
-        p = &D_800EC410.spawnEntries[e->unk8];
+        p = &D_800EC410_game.spawnEntries[e->unk8];
         p->state = 5;
     }
     e->unk6 = 0;

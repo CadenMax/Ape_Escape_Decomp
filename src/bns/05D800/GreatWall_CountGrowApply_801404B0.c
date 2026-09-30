@@ -26,7 +26,7 @@ typedef struct Scale {
     s16 z;
 } Scale;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern void Matrix_FromScale_800147F0(Scale *, s32);
 
 s32 GreatWall_CountGrowApply_801404B0(Elem *arg0, Ctl2 *arg1) {
@@ -56,7 +56,7 @@ s32 GreatWall_CountGrowApply_801404B0(Elem *arg0, Ctl2 *arg1) {
     }
     temp = arg0->unkE;
     if (temp >= 0) {
-        Matrix_FromScale_800147F0(&sp10, D_800B4E24[temp].mtx);
+        Matrix_FromScale_800147F0(&sp10, D_800B4E24_roomModels[temp].mtx);
     }
     return 0;
 }

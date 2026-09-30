@@ -10,8 +10,8 @@ typedef struct Arg {
     s16 unkE;
 } Arg;
 
-extern Game D_800EC410;
-extern s32 D_800EC2CC;
+extern Game D_800EC410_game;
+extern s32 D_800EC2CC_playerPosZ;
 
 extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void Sound_StopAndUnload_800870A8(s32);
@@ -20,12 +20,12 @@ extern s32 Cutscene_IsActive_8009B880(void);
 extern void func_8009B890(s32);
 
 s32 Gimmick_FightCutscenesUpdate_80140278(Arg *arg0) {
-    if (D_800EC410.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
     switch (arg0->unk2) {
     case 0:
-        if (D_800EC2CC >= -0x7FF) {
+        if (D_800EC2CC_playerPosZ >= -0x7FF) {
             arg0->unk2 = 1;
             arg0->unk6 = 0;
             Sound_SetBGMVolume_80086488(2, 0x28);
@@ -40,7 +40,7 @@ s32 Gimmick_FightCutscenesUpdate_80140278(Arg *arg0) {
         }
         break;
     case 2:
-        if (D_800EC2CC >= -0x7FF) {
+        if (D_800EC2CC_playerPosZ >= -0x7FF) {
             arg0->unk2 = 3;
             arg0->unkE = 0;
         }

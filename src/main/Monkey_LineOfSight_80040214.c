@@ -9,9 +9,9 @@ typedef struct Obj {
 } Obj;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern s32 D_800AEC40;
+extern s32 D_800AEC40_monkeyClock;
 extern u8 D_800B4DC4;
-extern Obj *D_800B4DB8;
+extern Obj *D_800B4DB8_monkeyTarget;
 extern MATRIX D_800E7980_viewMatrix;
 
 extern void Model_GetRootTrans_800154FC(Obj *, SVECTOR *);
@@ -48,15 +48,15 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
     if (m->targetDist < 0xFA) {
         return 1;
     }
-    if (mode == 1 && ((D_800AEC40 + m->id) & 1) == 0) {
+    if (mode == 1 && ((D_800AEC40_monkeyClock + m->id) & 1) == 0) {
         return (m->flags.w >> 28) & 1;
     }
     if (D_800B4DC4 == 0) {
-        Model_GetRootTrans_800154FC(D_800B4DB8, &tp);
+        Model_GetRootTrans_800154FC(D_800B4DB8_monkeyTarget, &tp);
     } else {
-        tp.vx = D_800B4DB8->unk24;
-        tp.vy = D_800B4DB8->unk28;
-        tp.vz = D_800B4DB8->unk2C;
+        tp.vx = D_800B4DB8_monkeyTarget->unk24;
+        tp.vy = D_800B4DB8_monkeyTarget->unk28;
+        tp.vz = D_800B4DB8_monkeyTarget->unk2C;
     }
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);

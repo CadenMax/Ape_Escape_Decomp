@@ -17,7 +17,7 @@ typedef struct Bomb {
 } Bomb;
 
 extern Bomb D_801427A0[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80141F88[];
 extern u8 D_80141FB0[];
 extern u8 D_80142004[];
@@ -79,7 +79,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 s = e->p.timer * 20;
             }
             func_8006E614(&e->p, s + 0x70, 5, 0x808080);
-            func_8006E614(&e->p, s + ((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 9), 1, 0x808080);
+            func_8006E614(&e->p, s + ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9), 1, 0x808080);
             FinalGet_AddHitSphere_8013D1FC(e, D_80142338, s, 0x400, 0x200);
             e->p.timer--;
             if (e->p.timer == 0) {
@@ -93,7 +93,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 e->p.idx = 1;
                 Sound_PlaySE_800878D0(0xB1);
             }
-            if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 3) == 0) {
+            if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 3) == 0) {
                 Effect_SpawnZigzag_80070BD0(&e->p, 0, 0x101, 0x1000);
             }
             FinalGet_RumbleFaint_8013D8C4();

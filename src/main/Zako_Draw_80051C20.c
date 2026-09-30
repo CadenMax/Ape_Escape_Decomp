@@ -7,8 +7,8 @@ typedef struct UnkSub {
     u16 unk6;
 } UnkSub;
 
-extern Game D_800EC410;
-extern s32 D_800E7DC0[1];
+extern Game D_800EC410_game;
+extern s32 D_800E7DC0_projVerts[1];
 
 extern void func_80030200(s32 *, s32 *);
 extern s16 Zako_GetGroundY_80056C78(void *, s32, s32, s32);
@@ -41,13 +41,13 @@ void Zako_Draw_80051C20(Zako *arg0) {
     }
     Model_ProjectVerts_80016A80(arg0);
     if ((arg0->flags.w >> 0x1A) & 1) {
-        Model_RainbowColours_8001D4C8(D_800E7DC0, ((UnkSub *)arg0->model)->unk6);
-        Model_DrawRainbow_8001D550((s32 *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, arg0);
+        Model_RainbowColours_8001D4C8(D_800E7DC0_projVerts, ((UnkSub *)arg0->model)->unk6);
+        Model_DrawRainbow_8001D550((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, arg0);
         return;
     }
     temp = arg0->hitFlash;
     if (temp != 0) {
-        t = D_800EC410.frame % 5;
+        t = D_800EC410_game.frame % 5;
         if (t >= 3) {
             t = 5 - t;
         }
@@ -56,5 +56,5 @@ void Zako_Draw_80051C20(Zako *arg0) {
     } else {
         var_a3 = 0;
     }
-    Zako_DrawModel_80051AC4((s32 *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, arg0, var_a3);
+    Zako_DrawModel_80051AC4((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, arg0, var_a3);
 }

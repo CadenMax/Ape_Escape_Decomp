@@ -18,9 +18,9 @@ typedef struct Obj {
     /* 0x16 */ s16 unk16;
 } Obj;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern u8 D_800E69C8;
+extern u8 D_800E69C8_camRadarView;
 
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
@@ -32,7 +32,7 @@ s32 Gimmick_ShuttleUpdate_8013EDD0(Obj *arg0) {
     SVECTOR pos;
     s32 t;
 
-    ent = &D_800EC410.roomObjs[arg0->index];
+    ent = &D_800EC410_game.roomObjs[arg0->index];
     switch (arg0->state) {
     case 0:
         if (ent->unk32 >= arg0->unkA * 2 + 1) {
@@ -49,8 +49,8 @@ s32 Gimmick_ShuttleUpdate_8013EDD0(Obj *arg0) {
         }
         break;
     }
-    if (D_800EC410.exitReason.b == 0x18 || D_800E69C8 == 1) {
-        pos = D_800EC410.cameraEye;
+    if (D_800EC410_game.exitReason.b == 0x18 || D_800E69C8_camRadarView == 1) {
+        pos = D_800EC410_game.cameraEye;
     } else {
         pos.vx = D_800EC2A0_player.posX;
         pos.vy = D_800EC2A0_player.posY;

@@ -15,7 +15,7 @@ typedef struct {
 } Color4;
 
 extern Rect8 D_800A5AE0;
-extern Rect8 D_800B9990[];
+extern Rect8 D_800B9990_fadeTexRects[];
 
 extern u16 *Mem_Smalloc_8008C17C(s32 size);
 extern void Mem_Sfree_8008C144(u16 *ptr);
@@ -23,7 +23,7 @@ extern void func_800289F8(Rect8 *rect, u16 *buf);
 extern void func_80028998(Rect8 *rect, u16 *buf);
 extern void func_800286EC(s32 arg0);
 
-// // Room_Enter (levelHeader unk2A set): StoreImages the rect and LoadImages 7 copies faded toward the header's colour (bytes 0x24-0x27) in 1/8 steps at x 0x240+, keeping the rect in D_800B9990[idx]; Room_DrawFadeTextures draws them.
+// // Room_Enter (levelHeader unk2A set): StoreImages the rect and LoadImages 7 copies faded toward the header's colour (bytes 0x24-0x27) in 1/8 steps at x 0x240+, keeping the rect in D_800B9990_fadeTexRects[idx]; Room_DrawFadeTextures draws them.
 void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
     Rect8 sp10;
     u16 *src;
@@ -49,7 +49,7 @@ void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
     cr = col.r;
     cg = col.g;
     cb = col.b;
-    D_800B9990[idx] = *rect;
+    D_800B9990_fadeTexRects[idx] = *rect;
     func_800286EC(0);
     func_80028998(&sp10, src);
 

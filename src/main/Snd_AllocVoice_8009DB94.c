@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndVoice D_800E08B0[24];
-extern SndCtl D_800F7680;
+extern SndVoice D_800E08B0_sndVoices[24];
+extern SndCtl D_800F7680_sndCtl;
 
 u8 Snd_AllocVoice_8009DB94(void) {
     SndCtl *g;
@@ -12,7 +12,7 @@ u8 Snd_AllocVoice_8009DB94(void) {
     u8 idx;
 
     min = 0x18;
-    g = &D_800F7680;
+    g = &D_800F7680_sndCtl;
     i = 0;
     do {
         if (*(volatile u8 *)&g->allocCursor < 0x17) {
@@ -21,23 +21,23 @@ u8 Snd_AllocVoice_8009DB94(void) {
             idx = 0;
         }
         g->allocCursor = idx;
-        if (D_800E08B0[g->allocCursor].active == 0) {
+        if (D_800E08B0_sndVoices[g->allocCursor].active == 0) {
             goto end;
         }
         i++;
     } while (i < 0x18);
 
     for (i = 0; i < 0x18; i++) {
-        if (D_800E08B0[i].isSE == 0 && D_800E08B0[i].released == 1 && D_800E08B0[i].age < min) {
-            min = D_800E08B0[i].age;
+        if (D_800E08B0_sndVoices[i].isSE == 0 && D_800E08B0_sndVoices[i].released == 1 && D_800E08B0_sndVoices[i].age < min) {
+            min = D_800E08B0_sndVoices[i].age;
             g->allocCursor = i;
         }
     }
 
     if (min == 0x18) {
         for (i = 0; i < 0x18; i++) {
-            if (D_800E08B0[i].isSE == 0) {
-                val = D_800E08B0[i].age;
+            if (D_800E08B0_sndVoices[i].isSE == 0) {
+                val = D_800E08B0_sndVoices[i].age;
                 if (val < min) {
                     min = val;
                     g->allocCursor = i;
@@ -51,9 +51,9 @@ u8 Snd_AllocVoice_8009DB94(void) {
 
 found:
     for (i = 0; i < 0x18; i++) {
-        val = D_800E08B0[i].age;
+        val = D_800E08B0_sndVoices[i].age;
         if (min < val) {
-            D_800E08B0[i].age = val - 1;
+            D_800E08B0_sndVoices[i].age = val - 1;
         }
     }
     g->voices = g->voices - 1;

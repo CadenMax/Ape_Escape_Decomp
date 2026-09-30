@@ -4,7 +4,7 @@
 extern Player D_800EC2A0_player;
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 
-// // Limits the change of (velX, velZ) from (prevVelX, prevVelZ) to length arg; returns the unclamped length when it had to clamp, else 0 (Player_Update then sets unkEE). Limits come from D_800AF040 per surface.
+// // Limits the change of (velX, velZ) from (prevVelX, prevVelZ) to length arg; returns the unclamped length when it had to clamp, else 0 (Player_Update then sets unkEE). Limits come from D_800AF040_surfaceGrip per surface.
 s32 Player_LimitVelChangeXZ_800669FC(s32 arg0) {
     s32 dx;
     s32 dz;

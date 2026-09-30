@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D2_rand2;
 extern void ZakoAI_Type37_SetAnim_8013D080(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
@@ -47,8 +47,8 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
         break;
     case 3:
         if ((u32) (e->anim - 3) >= 2U) {
-            D_800AE9D2 = D_800AE9D2 * 5 + 1;
-            sel = ((s32) (((u32) (D_800AE9D2 >> 8) * 5) >> 7) < 5) ? 3 : 4;
+            D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
+            sel = ((s32) (((u32) (D_800AE9D2_rand2 >> 8) * 5) >> 7) < 5) ? 3 : 4;
             ZakoAI_Type37_SetAnim_8013D080(e, sel);
         }
         break;

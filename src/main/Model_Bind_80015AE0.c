@@ -18,7 +18,7 @@ typedef struct Out {
     void *unk14;
 } Out;
 
-extern s32 D_800E9D20;
+extern s32 D_800E9D20_boneMats;
 
 void Model_Bind_80015AE0(Out *o, u8 *p) {
     Hdr *h = (Hdr *)p;
@@ -28,5 +28,5 @@ void Model_Bind_80015AE0(Out *o, u8 *p) {
     o->unk10 = p;
     o->unk8 = p + o->unk0->unk6 * 8;
     o->unk4 = o->unk0->data;
-    o->unk14 = &D_800E9D20;
+    o->unk14 = &D_800E9D20_boneMats;
 }

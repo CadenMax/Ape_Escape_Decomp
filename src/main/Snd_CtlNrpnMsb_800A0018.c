@@ -1,13 +1,13 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_800F5B80[];
+extern SndSeq D_800F5B80_sndSeqs[];
 
 void Snd_CtlNrpnMsb_800A0018(u8 arg0) {
     SndSeq *p;
     u8 temp;
 
-    p = D_800F5B80;
+    p = D_800F5B80_sndSeqs;
     p += arg0;
     switch (p->data2) {
     case 0x14:

@@ -16,15 +16,15 @@ typedef struct {
     short field16;
 } Task;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 int Gimmick_OpenOnCountInit_8013FEA4(Task *task)
 {
-    RoomObj *object = &D_800EC410.roomObjs[task->index];
+    RoomObj *object = &D_800EC410_game.roomObjs[task->index];
     SpawnEntry *entry;
 
     if (task->field14 == 0) {
-        entry = &D_800EC410.spawnEntries[task->entry];
+        entry = &D_800EC410_game.spawnEntries[task->entry];
         if (entry->count < task->limit) {
             object->flags = (object->flags & 0xFFF0) | 1;
             task->state = 0;

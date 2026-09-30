@@ -27,8 +27,8 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 
-extern Game D_800EC410;
-extern Poly *D_800EC414;
+extern Game D_800EC410_game;
+extern Poly *D_800EC414_gamePrim;
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -39,7 +39,7 @@ s32 func_80136394(s32 x, s32 y, s32 n, s16 k) {
     s32 y0;
 
     i = 0;
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     n = (s16)n;
     y0 = y;
     if (i < n) {
@@ -57,7 +57,7 @@ s32 func_80136394(s32 x, s32 y, s32 n, s16 k) {
         p->y2 = y;
         p->x3 = xx + 0x18;
         p->y3 = y;
-        if ((D_800EC410.frame & 0xF) >= 9) {
+        if ((D_800EC410_game.frame & 0xF) >= 9) {
             p->u0 = (i < k) ? 0x80 : 0xA0;
             p->v0 = 0x20;
             p->u1 = (i < k) ? 0xA0 : 0xC0;
@@ -79,13 +79,13 @@ s32 func_80136394(s32 x, s32 y, s32 n, s16 k) {
         p->clut = 0x18B4;
         p->tpage = 0xD;
         {
-            DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+            DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             Tag *ot = buf->ot;
             addp(ot, p);
         }
         p++;
         } while (++i < n);
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
     return 0;
 }

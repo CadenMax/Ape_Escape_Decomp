@@ -2,7 +2,7 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
@@ -13,7 +13,7 @@ s32 Gimmick_ShiftSwitchUpdate_80140350(SpawnEntry *arg0) {
     RoomObj *temp_s0;
     s16 temp;
 
-    temp_s0 = &D_800EC410.roomObjs[arg0->roomObj];
+    temp_s0 = &D_800EC410_game.roomObjs[arg0->roomObj];
     if ((arg0->state == 0) && (temp_s0->contact >= 0)) {
         Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
         arg0->state = 1;

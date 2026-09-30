@@ -43,14 +43,14 @@ typedef struct {
     u8 *unkC;
 } Obj;
 
-extern Game D_800EC410;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern Pad D_800E53E0_pad;
 extern u16 D_800EC2FE_playerState;
 extern Cam D_800F51E0_gadgets;
-extern u8 D_800E69D6;
+extern u8 D_800E69D6_camSlingshotAim;
 extern Obj D_800EC150;
 extern MATRIX D_800E9F00;
-extern u8 D_800E7DC0[];
+extern u8 D_800E7DC0_projVerts[];
 extern MATRIX D_800F49D0[];
 extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
@@ -76,7 +76,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     s32 y;
     LineG3 *p;
 
-    if (D_800EC410.unk815A != 0xB && (D_800E53E0.held & D_800E53E0.changed & 0x400)) {
+    if (D_800EC410_game.unk815A != 0xB && (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400)) {
         Gadget_Switch_8007ACC4(3, 3);
     }
     if (D_800EC2FE_playerState == 0x83) {
@@ -87,11 +87,11 @@ void Slingshot_UpdateGadget_8009AE40(void) {
         Slingshot_ClearLockOns_8007A364();
     }
     one = 1;
-    if (D_800E69D6 == one) {
+    if (D_800E69D6_camSlingshotAim == one) {
         return;
     }
-    Model_ProjectRigid_800161E0(&D_800EC150, &D_800E9F00, D_800E7DC0);
-    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC150);
+    Model_ProjectRigid_800161E0(&D_800EC150, &D_800E9F00, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC150);
     func_8002FB20(&D_800F49D0[0]);
     func_8002FB50(&D_800F49D0[0]);
     gte_ldv0(D_800EC150.unkC + 8);
@@ -143,7 +143,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     }
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    p = (LineG3 *)D_800EC410.prim;
+    p = (LineG3 *)D_800EC410_game.prim;
     gte_ldv3(&D_800F51EC, &D_800F51F4, &D_800F51E4);
     gte_rtpt();
     p->c0 = 0x667788;
@@ -156,9 +156,9 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     gte_ReadSZ2(z);
     if (z < 0xA40) {
         gte_stsxy3(&p->xy0, &p->xy1, &p->xy2);
-        p->tag.addr = (*(Tag *)((u8 *)(D_800EC410.db[0].ot + (z >> 2)) + D_800EC410.bufIdx * sizeof(DrawBuffer))).addr;
-        (*(Tag *)((u8 *)(D_800EC410.db[0].ot + (z >> 2)) + D_800EC410.bufIdx * sizeof(DrawBuffer))).addr = (u32)p;
+        p->tag.addr = (*(Tag *)((u8 *)(D_800EC410_game.db[0].ot + (z >> 2)) + D_800EC410_game.bufIdx * sizeof(DrawBuffer))).addr;
+        (*(Tag *)((u8 *)(D_800EC410_game.db[0].ot + (z >> 2)) + D_800EC410_game.bufIdx * sizeof(DrawBuffer))).addr = (u32)p;
         p++;
-        D_800EC410.prim = (u8 *)p;
+        D_800EC410_game.prim = (u8 *)p;
     }
 }

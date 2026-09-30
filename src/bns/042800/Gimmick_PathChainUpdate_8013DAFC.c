@@ -3,8 +3,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Gimmick_PathChainStart_8013DC70(s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
@@ -13,7 +13,7 @@ s32 Gimmick_PathChainUpdate_8013DAFC(SpawnEntry *arg0) {
     RoomObj *ent;
     s32 idx;
 
-    ent = &D_800EC410.roomObjs[arg0->roomObj];
+    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 0:
         if (arg0->unkA == 1 && ent->contact >= 0) {
@@ -21,7 +21,7 @@ s32 Gimmick_PathChainUpdate_8013DAFC(SpawnEntry *arg0) {
             if (arg0->unk8 == 0) {
                 idx = ent->model;
                 if (idx >= 0) {
-                    D_800B4E24[idx].areaMask = 0xFFFF;
+                    D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
                 }
             }
             arg0->state = 2;

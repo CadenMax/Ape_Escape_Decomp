@@ -37,12 +37,12 @@ typedef struct {
     u8 pad[3];
 } Snow;
 
-extern Game D_800EC410;
-extern u16 D_800AE9D0;
+extern Game D_800EC410_game;
+extern u16 D_800AE9D0_rand1;
 extern Snow D_801380E8[];
 extern u16 D_801380B0[];
 
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 void Credits_UpdateParticles_80136E7C(void) {
     s32 i;
@@ -84,8 +84,8 @@ void Credits_UpdateParticles_80136E7C(void) {
 
     i = 0x5F;
     p = D_801380E8;
-    prim = D_800EC410.prim;
-    b = (GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    prim = D_800EC410_game.prim;
+    b = (GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     do {
         if (p->active != 0) {
             w = p->size;
@@ -107,17 +107,17 @@ void Credits_UpdateParticles_80136E7C(void) {
         i--;
         p++;
     } while (i >= 0);
-    D_800EC410.prim = prim;
+    D_800EC410_game.prim = prim;
 
-    if (D_800EC410.gameMode == 0x1E) {
-        t = D_800EC410.frame & 0x1F;
+    if (D_800EC410_game.gameMode == 0x1E) {
+        t = D_800EC410_game.frame & 0x1F;
         if (t >= 0x10) {
             t = 0x1F - t;
         }
         t = t / 2 + 0x40;
         cy = 0x80;
         h = (u32)((t * 285) << 8) / 92160;
-        j = D_800EC410.bufIdx;
+        j = D_800EC410_game.bufIdx;
         prim->len = 9;
         prim->rgbc = 0x2F000000;
         prim->uvc0 = 0x7E2D80C0;
@@ -129,9 +129,9 @@ void Credits_UpdateParticles_80136E7C(void) {
         prim->xy1 = ((cy - h) << 16) | (((s16)t + cx) & 0xFFFF);
         prim->xy2 = ((h + cy) << 16) | ((cx - (s16)t) & 0xFFFF);
         prim->xy3 = ((h + cy) << 16) | (((s16)t + cx) & 0xFFFF);
-        b2 = (GfxBuf *)D_800EC410.db[j].ot;
+        b2 = (GfxBuf *)D_800EC410_game.db[j].ot;
         prim->addr = b2->ot[0xFF0].addr;
         b2->ot[0xFF0].addr = (u32)prim;
-        D_800EC410.prim = prim + 1;
+        D_800EC410_game.prim = prim + 1;
     }
 }

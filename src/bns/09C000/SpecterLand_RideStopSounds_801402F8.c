@@ -17,7 +17,7 @@ typedef struct Unk800E7940 {
 
 extern Unk801434C0 D_801434C0;
 extern Unk801434C0 D_801434C4;
-extern Unk800E7940 D_800E7940;
+extern Unk800E7940 D_800E7940_rideCar;
 
 extern s32 Sound_StopLoop_800881A8(s32, s32);
 
@@ -26,12 +26,12 @@ s32 SpecterLand_RideStopSounds_801402F8(void) {
     D_801434C0.unk2 = 0;
     Sound_StopLoop_800881A8(0x50AE, D_801434C4.unk0);
     D_801434C4.unk2 = 0;
-    D_800E7940.unk0 = 0;
-    D_800E7940.unk8 = 0;
-    D_800E7940.unk4 = 0;
-    D_800E7940.unkC = 0;
-    D_800E7940.unk14 = 0;
-    D_800E7940.unk10 = 0;
-    D_800E7940.unk18 = 0;
+    D_800E7940_rideCar.unk0 = 0;
+    D_800E7940_rideCar.unk8 = 0;
+    D_800E7940_rideCar.unk4 = 0;
+    D_800E7940_rideCar.unkC = 0;
+    D_800E7940_rideCar.unk14 = 0;
+    D_800E7940_rideCar.unk10 = 0;
+    D_800E7940_rideCar.unk18 = 0;
     return 0;
 }

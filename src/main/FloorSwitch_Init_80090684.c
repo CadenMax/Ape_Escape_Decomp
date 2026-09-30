@@ -2,7 +2,7 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 extern void Gimmick_SwapModel_80090F34(s16, s16, s16, s32);
@@ -11,7 +11,7 @@ s32 FloorSwitch_Init_80090684(SpawnEntry *arg0) {
     RoomObj *temp;
     s16 val;
 
-    temp = &D_800EC410.roomObjs[arg0->roomObj];
+    temp = &D_800EC410_game.roomObjs[arg0->roomObj];
     if (arg0->unkA == 0) {
         arg0->state = 0;
         temp->flags |= 0x8000;

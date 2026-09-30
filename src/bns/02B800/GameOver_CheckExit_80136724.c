@@ -2,13 +2,13 @@
 #include "pad.h"
 
 
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 extern u16 D_80136E30;
 
 s32 GameOver_CheckExit_80136724(void) {
     u16 temp;
 
-    if (D_800E53E0.held & D_800E53E0.changed & 0x800) {
+    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
         return -1;
     }
     temp = D_80136E30 + 1;

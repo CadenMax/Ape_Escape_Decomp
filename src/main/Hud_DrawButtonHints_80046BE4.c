@@ -15,10 +15,10 @@ typedef struct Unk800F51E0 {
     s32 unk1C;
 } Unk800F51E0;
 
-extern Unk800F4E70 D_800F4E70;
+extern Unk800F4E70 D_800F4E70_hudPanels;
 extern Unk800F51E0 D_800F51E0_gadgets;
 extern CameraCtl D_800E6990_cameraCtl;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s8 D_800EC392_heldGadget;
 
 extern void Hud_DrawIcon_80046AEC(s32, s32, s16, s32);
@@ -37,13 +37,13 @@ void Hud_DrawButtonHints_80046BE4(void) {
     u8 temp;
 
     base = 0;
-    if (D_800F4E70.unk20 & 8) {
-        base = D_800F4E70.unk4;
+    if (D_800F4E70_hudPanels.unk20 & 8) {
+        base = D_800F4E70_hudPanels.unk4;
     }
     base += 0xC8;
 
     mode = 1;
-    if ((D_800EC410.frame & 4) && D_800EC392_heldGadget == 2 && D_800F51E0_gadgets.unk1C == 1 && D_800F51E0_gadgets.unk18 != 0) {
+    if ((D_800EC410_game.frame & 4) && D_800EC392_heldGadget == 2 && D_800F51E0_gadgets.unk1C == 1 && D_800F51E0_gadgets.unk18 != 0) {
         mode = 2;
     }
     Hud_DrawIcon_80046AEC(mode, 0x18, (s16) base, 0);

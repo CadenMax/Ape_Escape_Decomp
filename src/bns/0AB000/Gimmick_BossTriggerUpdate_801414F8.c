@@ -21,10 +21,10 @@ typedef struct Effect {
     s32 unk24;
 } Effect;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern s16 D_800EC2F8;
-extern u16 D_800E6A7E;
+extern s16 D_800EC2F8_playerFloorObj;
+extern u16 D_800E6A7E_zako0Status;
 
 extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void func_8009B890(s32);
@@ -41,7 +41,7 @@ s32 Gimmick_BossTriggerUpdate_801414F8(Obj *arg0) {
 
     switch (arg0->state) {
     case 0:
-        if (D_800EC2F8 == arg0->index) {
+        if (D_800EC2F8_playerFloorObj == arg0->index) {
             arg0->state = 1;
             Sound_SetBGMVolume_80086488(2, 0x28);
             func_8009B890(9);
@@ -55,16 +55,16 @@ s32 Gimmick_BossTriggerUpdate_801414F8(Obj *arg0) {
         }
         break;
     case 2:
-        if (D_800EC2F8 == arg0->index) {
+        if (D_800EC2F8_playerFloorObj == arg0->index) {
             arg0->state = 3;
             SpecterLand_Boss1_Activate_8013FC74();
         }
         break;
     case 3:
-        if (D_800E6A7E == 1) {
+        if (D_800E6A7E_zako0Status == 1) {
             arg0->state = 5;
             Player_SetMode_8007B3D4(0xB);
-            Game_Transition_8005D130(0x1F, D_800EC410.room, D_800EC410.entrance);
+            Game_Transition_8005D130(0x1F, D_800EC410_game.room, D_800EC410_game.entrance);
         }
         break;
     case 4:
@@ -72,8 +72,8 @@ s32 Gimmick_BossTriggerUpdate_801414F8(Obj *arg0) {
             arg0->state = 5;
             Sound_SetBGMVolume_80086488(0, 0);
             Player_SetMode_8007B3D4(0xB);
-            n = D_800EC410.triggerZoneCount;
-            list = D_800EC410.triggerZones;
+            n = D_800EC410_game.triggerZoneCount;
+            list = D_800EC410_game.triggerZones;
             for (i = 0; i < n; i++) {
                 e = &list[i];
                 if (e->type == 3) {

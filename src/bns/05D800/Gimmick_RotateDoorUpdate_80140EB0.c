@@ -15,7 +15,7 @@ typedef struct Ctrl {
     s16 unk12;
 } Ctrl;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
@@ -32,13 +32,13 @@ s32 Gimmick_RotateDoorUpdate_80140EB0(Ctrl *ctrl) {
 
     switch (ctrl->state) {
     case 0:
-        a = &D_800EC410.roomObjs[e0];
-        b = &D_800EC410.roomObjs[e1];
+        a = &D_800EC410_game.roomObjs[e0];
+        b = &D_800EC410_game.roomObjs[e1];
         if (a->contact >= 0 || b->contact >= 0) {
             ctrl->state = 1;
             a->flags |= 0x8000;
             b->flags |= 0x8000;
-            a = &D_800EC410.roomObjs[c0];
+            a = &D_800EC410_game.roomObjs[c0];
             a->flags |= 0x8000;
             ctrl->unk6 = 0;
             if (a->contact >= 0) {
@@ -53,22 +53,22 @@ s32 Gimmick_RotateDoorUpdate_80140EB0(Ctrl *ctrl) {
         ctrl->unk6 += 0x20;
         if (ctrl->unk6 > 0x400) {
             ctrl->state = 2;
-            a = &D_800EC410.roomObjs[g0];
+            a = &D_800EC410_game.roomObjs[g0];
             a->flags &= 0x7FFF;
-            b = &D_800EC410.roomObjs[g1];
+            b = &D_800EC410_game.roomObjs[g1];
             b->flags &= 0x7FFF;
-            a = &D_800EC410.roomObjs[c1];
+            a = &D_800EC410_game.roomObjs[c1];
             a->flags &= 0x7FFF;
         }
         break;
     case 2:
-        a = &D_800EC410.roomObjs[g0];
-        b = &D_800EC410.roomObjs[g1];
+        a = &D_800EC410_game.roomObjs[g0];
+        b = &D_800EC410_game.roomObjs[g1];
         if (a->contact >= 0 || b->contact >= 0) {
             ctrl->state = 3;
             a->flags |= 0x8000;
             b->flags |= 0x8000;
-            a = &D_800EC410.roomObjs[c1];
+            a = &D_800EC410_game.roomObjs[c1];
             a->flags |= 0x8000;
             ctrl->unk6 = 0x400;
             if (a->contact >= 0) {
@@ -83,11 +83,11 @@ s32 Gimmick_RotateDoorUpdate_80140EB0(Ctrl *ctrl) {
         ctrl->unk6 += 0x20;
         if (ctrl->unk6 > 0x800) {
             ctrl->state = 0;
-            a = &D_800EC410.roomObjs[e0];
+            a = &D_800EC410_game.roomObjs[e0];
             a->flags &= 0x7FFF;
-            b = &D_800EC410.roomObjs[e1];
+            b = &D_800EC410_game.roomObjs[e1];
             b->flags &= 0x7FFF;
-            a = &D_800EC410.roomObjs[c0];
+            a = &D_800EC410_game.roomObjs[c0];
             a->flags &= 0x7FFF;
         }
         break;

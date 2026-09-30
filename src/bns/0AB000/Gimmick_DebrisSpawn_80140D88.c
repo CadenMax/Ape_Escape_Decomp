@@ -19,10 +19,10 @@ typedef struct {
 } Particle;
 
 extern Particle D_80141880[16];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern s16 Ground_GetHeight_80043420(s16 x, s16 y, s16 z);
 
-#define RND ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8)
+#define RND ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8)
 
 void Gimmick_DebrisSpawn_80140D88(Vec4sT *p, s32 arg1) {
     s32 i;

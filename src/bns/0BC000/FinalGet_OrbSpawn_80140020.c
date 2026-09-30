@@ -16,7 +16,7 @@ typedef struct Unk80142940 {
 } Unk80142940;
 
 extern Unk80142940 D_80142940[4];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void Sound_PlaySE_800878D0(s32 arg0);
 
@@ -32,12 +32,12 @@ s32 FinalGet_OrbSpawn_80140020(void) {
         if (p->unkB == 0) {
             p->unkB = flag;
             p->unkA = 0;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk18 = (D_800AE9D0 >> 4) & 0xFF0;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk1C = ((D_800AE9D0 >> 2) & 0xC0) - 0x60;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk14 = (D_800AE9D0 >> 4) & 0xFF0;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk18 = (D_800AE9D0_rand1 >> 4) & 0xFF0;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk1C = ((D_800AE9D0_rand1 >> 2) & 0xC0) - 0x60;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk14 = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             p->unk0 = 0;
             Sound_PlaySE_800878D0(0x8E);
             return 0;

@@ -3,7 +3,7 @@
 #include "game.h"
 
 extern Monkey D_800E55C0_monkeys[8];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u16 D_800E00A0[];
 
 extern s32 Room_Level_80010CC0(s32);
@@ -25,6 +25,6 @@ s32 Lamp_RoomCaughtCheck_80097534(s32 *arg0) {
         }
     }
     *arg0 = count;
-    idx = D_800EC410.room - Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410.room));
+    idx = D_800EC410_game.room - Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410_game.room));
     return count >= (s32) D_800E00A0[idx];
 }

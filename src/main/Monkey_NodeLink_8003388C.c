@@ -8,7 +8,7 @@ typedef struct Unk800B4DC0 {
     u8 unk10[8];
 } Unk800B4DC0;
 
-extern Unk800B4DC0 *D_800B4DC0;
+extern Unk800B4DC0 *D_800B4DC0_monkeyNodes;
 
 s32 Monkey_NodeLink_8003388C(s16 arg0, s16 arg1) {
     u16 *p;
@@ -22,10 +22,10 @@ s32 Monkey_NodeLink_8003388C(s16 arg0, s16 arg1) {
     }
     found = -1;
     i = 0;
-    n = D_800B4DC0[arg0].unkA;
+    n = D_800B4DC0_monkeyNodes[arg0].unkA;
     if (n != 0) {
         cnt = n;
-        p = D_800B4DC0[arg0].unkC;
+        p = D_800B4DC0_monkeyNodes[arg0].unkC;
         do {
             if (*p & 0x4000) {
                 found++;
@@ -41,5 +41,5 @@ s32 Monkey_NodeLink_8003388C(s16 arg0, s16 arg1) {
         return -1;
     }
 hit:
-    return D_800B4DC0[arg0].unkC[i] & 0x3FFF;
+    return D_800B4DC0_monkeyNodes[arg0].unkC[i] & 0x3FFF;
 }

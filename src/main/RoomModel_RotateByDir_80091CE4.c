@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "roommodel.h"
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void func_8002FCE0(SVECTOR *, s32);
 
@@ -12,7 +12,7 @@ s32 RoomModel_RotateByDir_80091CE4(s16 arg0, s16 arg1, s16 arg2) {
     if (arg1 < 0) {
         return 0;
     }
-    if ((*D_800B4E24[arg1].model & 0xF) != 3) {
+    if ((*D_800B4E24_roomModels[arg1].model & 0xF) != 3) {
         return 0;
     }
 
@@ -44,6 +44,6 @@ s32 RoomModel_RotateByDir_80091CE4(s16 arg0, s16 arg1, s16 arg2) {
         break;
     }
 
-    func_8002FCE0(&rot, D_800B4E24[arg1].mtx);
+    func_8002FCE0(&rot, D_800B4E24_roomModels[arg1].mtx);
     return 0;
 }

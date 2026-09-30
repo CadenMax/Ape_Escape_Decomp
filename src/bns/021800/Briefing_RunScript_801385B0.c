@@ -72,8 +72,8 @@ typedef struct Sys {
 extern Script D_8013B9D8_textCursor;
 extern Obj D_8013B730[];
 extern Event D_8013AF24[];
-extern Sys D_800F4410;
-extern Game D_800EC410;
+extern Sys D_800F4410_gameHi;
+extern Game D_800EC410_game;
 
 extern s32 Room_Kind_80010CA4(s32);
 extern void Cd_PlayXA_80011F6C(s32);
@@ -223,7 +223,7 @@ void Briefing_RunScript_801385B0(void) {
             pc++;
             break;
         case 0x3C0:
-            w = D_800EC410.room;
+            w = D_800EC410_game.room;
             if (w == 0x13 || w == 0x24) {
                 Cd_PlayXA_80011F6C(0x28);
             } else {
@@ -291,9 +291,9 @@ done:
         case 1:
             break;
         case 2:
-            if (D_800EC410.frame % 30 < 15) {
+            if (D_800EC410_game.frame % 30 < 15) {
                 Briefing_DrawBanner_80139508();
-                if (D_800F4410.unk12E != 0x13 && D_800F4410.unk12E != 0x24 && D_800EC410.frame % 30 == 0) {
+                if (D_800F4410_gameHi.unk12E != 0x13 && D_800F4410_gameHi.unk12E != 0x24 && D_800EC410_game.frame % 30 == 0) {
                     Sound_PlaySE_800878D0(0xAF);
                 }
             }

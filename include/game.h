@@ -1,11 +1,11 @@
 #ifndef GAME_H
 #define GAME_H
 
-// D_800EC410: the main game block (0x82E0 bytes; D_800F46F0 follows).
+// D_800EC410_game: the main game block (0x82E0 bytes; D_800F46F0 follows).
 //   0x0000-0x80FF  graphics: packet cursor, ordering table, the two draw buffers
 //   0x8100-0x819B  game state: mode, level, room, exit reason, lives, clock, monkey counts
 //   0x819C-0x82DF  the loaded room: file pointers set by Room_Enter_80031B80, the camera, counts
-// D_800F4410 (= +0x8000) and D_800EC414 (= .prim) are separate alias symbols
+// D_800F4410_gameHi (= +0x8000) and D_800EC414_gamePrim (= .prim) are separate alias symbols
 // the original code also uses. Evidence: docs/game-block.md.
 
 // Psy-Q libgpu's RECT / DRAWENV / DISPENV layouts.
@@ -44,7 +44,7 @@ typedef struct DrawBuffer {
 } DrawBuffer;
 
 // The same buffer seen from its ordering table (the tag24.h `&buf->ot[0xFFF]` idiom):
-// (OtBuf *)D_800EC410.db[i].ot.
+// (OtBuf *)D_800EC410_game.db[i].ot.
 typedef struct OtBuf {
     u32 ot[0x1000];
     u8 pad[0x78];
@@ -57,7 +57,7 @@ typedef struct Bytes4 {
 
 typedef struct Game {
     u32 frame;                      // 0x0000 frame counter
-    void *prim;                     // 0x0004 packet write cursor (D_800EC414)
+    void *prim;                     // 0x0004 packet write cursor (D_800EC414_gamePrim)
     u32 *ot;                        // 0x0008 current ordering table
     s32 bufIdx;                     // 0x000C draw buffer being built (0/1)
     DrawBuffer db[2];               // 0x0010
@@ -119,7 +119,7 @@ typedef struct Game {
     s32 monkeyAnimA;                // 0x81BC monkey animation data
     s32 monkeyAnimB;                // 0x81C0
     u8 pad81C4[0x40];
-    u16 *gadgetModels;          // 0x8204 gadget model table in the player data file (count+1, then offsets); bound to D_800EC120[], the last to the Time Net
+    u16 *gadgetModels;          // 0x8204 gadget model table in the player data file (count+1, then offsets); bound to D_800EC120_gadgetModels[], the last to the Time Net
     s32 *unk8208;                   // 0x8208
     s32 *unk820C;                   // 0x820C
     void *floorNodes;           // 0x8210 floor nodes of the room map (20 bytes: y, height, box, next, shape), chained from areaGrid cells
@@ -135,7 +135,7 @@ typedef struct Game {
     s32 bgmSeq;                 // 0x8238 BGM sequence data passed to Snd_OpenSeq; Room_Enter copies the room's sequence into it
     void *stageData;                // 0x823C 0x80154000
     void *triggerZones;             // 0x8240 0x28 bytes each, triggerZoneCount
-    u16 gadgetModelCount;       // 0x8244 gadget models bound to D_800EC120 (gadgetModels[0] - 1)
+    u16 gadgetModelCount;       // 0x8244 gadget models bound to D_800EC120_gadgetModels (gadgetModels[0] - 1)
     u16 unk8246;                    // 0x8246
     s32 monkeyData;                 // 0x8248 Monkeys_InitRoom
     void *zakoData;                 // 0x824C
@@ -148,7 +148,7 @@ typedef struct Game {
     u16 unk8270;                    // 0x8270
     u8 pad8272[0x12];
     u32 cameraArea;                 // 0x8284 Room_AreaAt_80079858(eye)
-    s32 modelCount;                 // 0x8288 D_800B4E24 entries
+    s32 modelCount;                 // 0x8288 D_800B4E24_roomModels entries
     s16 roomObjCount;               // 0x828C
     u16 pad828E;
     s32 spawnGroupCount;            // 0x8290

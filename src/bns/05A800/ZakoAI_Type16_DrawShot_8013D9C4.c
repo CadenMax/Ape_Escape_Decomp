@@ -19,8 +19,8 @@ typedef struct {
 } UnkElem;
 
 extern UnkA D_8013F8B8;
-extern Game D_800EC410;
-extern u8 D_800E7DC0[];
+extern Game D_800EC410_game;
+extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern s16 func_8002FC40(s32);
@@ -48,6 +48,6 @@ void ZakoAI_Type16_DrawShot_8013D9C4(s32 arg0, SVECTOR *arg1, s16 arg2) {
     Matrix_FromDirXZ_80014824(&D_8013F8B8.unk60, D_8013F8B8.unk14);
     Model_PoseBones_800157A0(&D_8013F8B8, 3);
     Model_ProjectVerts_80016A80(&D_8013F8B8);
-    Model_DrawEnvOrLit_80016EDC((UnkElem *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_8013F8B8);
+    Model_DrawEnvOrLit_80016EDC((UnkElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_8013F8B8);
     Zako_AddHitSphereNear_80058240(arg0, 0x32, arg1->vx, arg1->vy, arg1->vz, 1, 0x202);
 }

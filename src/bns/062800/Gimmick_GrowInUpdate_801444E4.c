@@ -18,8 +18,8 @@ typedef struct Scale {
     s16 z;
 } Scale;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void EventCam_Start_8004D3BC(s32);
@@ -34,23 +34,23 @@ s32 Gimmick_GrowInUpdate_801444E4(Ent *arg0) {
     s32 idx;
     s32 state;
 
-    obj = &D_800EC410.roomObjs[arg0->unk4];
+    obj = &D_800EC410_game.roomObjs[arg0->unk4];
     state = arg0->unk2;
     if (state != 1) {
         if (state < 2) {
             if (state == 0) {
-                sub = &D_800EC410.spawnEntries[arg0->unk8];
+                sub = &D_800EC410_game.spawnEntries[arg0->unk8];
                 if (sub->state == 1) {
                     arg0->unk2 = 1;
                     arg0->unk6 = 0;
                     idx = obj->model;
                     if (idx >= 0) {
-                        D_800B4E24[idx].areaMask = 0xFFFFU;
+                        D_800B4E24_roomModels[idx].areaMask = 0xFFFFU;
                     }
                     obj->flags = obj->flags & 0x7FFF;
                     Sound_PlaySE_800878D0(0x9C);
                     EventCam_Start_8004D3BC(1);
-                    D_800EC410.freezeFlags = 7;
+                    D_800EC410_game.freezeFlags = 7;
                 }
             }
         }
@@ -70,7 +70,7 @@ s32 Gimmick_GrowInUpdate_801444E4(Ent *arg0) {
         sp10.z = (arg0->unk6 << 12) / arg0->unkA;
         idx = obj->model;
         if (idx >= 0) {
-            Matrix_FromScale_800147F0(&sp10, D_800B4E24[idx].mtx);
+            Matrix_FromScale_800147F0(&sp10, D_800B4E24_roomModels[idx].mtx);
         }
     }
     return 0;

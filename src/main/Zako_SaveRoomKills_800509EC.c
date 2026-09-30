@@ -17,8 +17,8 @@ typedef struct {
 } Unk800E7890;
 
 extern Unk800E7890 D_800E7890_zakoCtl;
-extern Game D_800EC410;
-extern s32 D_800B8DC0[];
+extern Game D_800EC410_game;
+extern s32 D_800B8DC0_zakoRoomKills[];
 extern s32 D_800A5040;
 
 extern s32 Level_FirstRoom_8009772C(s32);
@@ -34,12 +34,12 @@ void Zako_SaveRoomKills_800509EC(void) {
     s32 tmp;
 
     base = D_800E7890_zakoCtl.unk4;
-    if (D_800EC410.level == 0x20) {
-        D_800EC410.zakoKills = 0;
+    if (D_800EC410_game.level == 0x20) {
+        D_800EC410_game.zakoKills = 0;
         return;
     }
     if (D_800E7890_zakoCtl.unkC != 0) {
-        idx = D_800EC410.room - Level_FirstRoom_8009772C(D_800EC410.level);
+        idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
         if (idx >= 8) {
             func_800A3800(&D_800A5040);
             idx = 0;
@@ -57,6 +57,6 @@ void Zako_SaveRoomKills_800509EC(void) {
             }
         }
         Zako_UnmarkParentKills_80054A28(&sp10);
-        D_800B8DC0[idx] = sp10;
+        D_800B8DC0_zakoRoomKills[idx] = sp10;
     }
 }

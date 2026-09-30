@@ -21,9 +21,9 @@ typedef struct {
     s16 x1, y1;
 } LineF2;
 
-extern Game D_800EC410;
-extern LineF2 *D_800EC414;
-extern u32 D_800BF750[];
+extern Game D_800EC410_game;
+extern LineF2 *D_800EC414_gamePrim;
+extern u32 D_800BF750_smallocOwners[];
 
 void Mem_DebugDrawBlocks_8008C2F4(void) {
     CVECTOR col;
@@ -40,17 +40,17 @@ void Mem_DebugDrawBlocks_8008C2F4(void) {
     bottom = 0x1A;
     len = 3;
     code = 0x40;
-    ot = (PTag *)D_800EC410.db[D_800EC410.bufIdx].ot;
-    p = D_800EC410.prim;
+    ot = (PTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    p = D_800EC410_game.prim;
     for (; i < 0x40; i++) {
-        if (D_800BF750[i] == 0) {
+        if (D_800BF750_smallocOwners[i] == 0) {
             col.r = 0;
             col.g = 0;
             col.b = 0;
         } else {
-            col.r = ((D_800BF750[i] & 0x800) >> 4) + 0x40;
-            col.g = ((D_800BF750[i] & 0x1000) >> 5) + 0x40;
-            col.b = ((D_800BF750[i] & 0x2000) >> 6) + 0x40;
+            col.r = ((D_800BF750_smallocOwners[i] & 0x800) >> 4) + 0x40;
+            col.g = ((D_800BF750_smallocOwners[i] & 0x1000) >> 5) + 0x40;
+            col.b = ((D_800BF750_smallocOwners[i] & 0x2000) >> 6) + 0x40;
         }
         p->x0 = p->x1 = i + 0x118;
         p->y0 = top;
@@ -62,5 +62,5 @@ void Mem_DebugDrawBlocks_8008C2F4(void) {
         ot->addr = (u32)p;
         p++;
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

@@ -12,12 +12,12 @@ typedef struct {
 } Struct4Ptr;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_800EC0D0_kakeruParams[18];
-extern Struct16 D_800EC120[];
+extern Struct16 D_800EC120_gadgetModels[];
 extern Struct16 D_800F4CF0[];
 extern Struct16 D_800F46F0[];
-extern Struct4Ptr D_800F4EA0[];
+extern Struct4Ptr D_800F4EA0_playerAnimSets[];
 extern s16 D_800F4E84;
 
 extern void Player_SetIdleAnim_80032AFC(s32);
@@ -34,25 +34,25 @@ s32 Player_Init_8003274C(void) {
     hdr = (u16 *)0x80103000;
     i = 0;
 
-    D_800EC410.playerModel = (u8 *)hdr + hdr[2] * 4;
-    D_800EC410.gadgetModels = (u16 *)((u8 *)hdr + hdr[4] * 4);
-    D_800EC410.unk8208 = (s32 *)((u8 *)hdr + hdr[6] * 4);
-    D_800EC410.unk820C = (s32 *)((u8 *)hdr + hdr[8] * 4);
-    D_800EC410.playerAnim = (s32)((u8 *)hdr + hdr[10] * 4);
+    D_800EC410_game.playerModel = (u8 *)hdr + hdr[2] * 4;
+    D_800EC410_game.gadgetModels = (u16 *)((u8 *)hdr + hdr[4] * 4);
+    D_800EC410_game.unk8208 = (s32 *)((u8 *)hdr + hdr[6] * 4);
+    D_800EC410_game.unk820C = (s32 *)((u8 *)hdr + hdr[8] * 4);
+    D_800EC410_game.playerAnim = (s32)((u8 *)hdr + hdr[10] * 4);
 
     do {
-        D_800F4EA0[i].unk0 = (u8 *)hdr + hdr[i * 8 + 10] * 4;
-        D_800F4EA0[i].unk4 = (u8 *)hdr + hdr[i * 8 + 12] * 4;
-        D_800F4EA0[i].unk8 = (u8 *)hdr + hdr[i * 8 + 14] * 4;
-        D_800F4EA0[i].unkC = (u8 *)hdr + hdr[i * 8 + 16] * 4;
+        D_800F4EA0_playerAnimSets[i].unk0 = (u8 *)hdr + hdr[i * 8 + 10] * 4;
+        D_800F4EA0_playerAnimSets[i].unk4 = (u8 *)hdr + hdr[i * 8 + 12] * 4;
+        D_800F4EA0_playerAnimSets[i].unk8 = (u8 *)hdr + hdr[i * 8 + 14] * 4;
+        D_800F4EA0_playerAnimSets[i].unkC = (u8 *)hdr + hdr[i * 8 + 16] * 4;
         i++;
     } while (i < 10);
 
     Player_SetIdleAnim_80032AFC(0);
 
-    D_800EC410.unk8246 = 6;
-    D_800EC2A0_player.animData = D_800EC410.playerAnim;
-    Model_BindWide_80015B50(&D_800EC2A0_player, D_800EC410.playerModel);
+    D_800EC410_game.unk8246 = 6;
+    D_800EC2A0_player.animData = D_800EC410_game.playerAnim;
+    Model_BindWide_80015B50(&D_800EC2A0_player, D_800EC410_game.playerModel);
 
     D_800EC2A0_player.dir.pad = 1;
     D_800EC2A0_player.height = 0x100;
@@ -98,24 +98,24 @@ s32 Player_Init_8003274C(void) {
     D_800EC0D0_kakeruParams[16] = -0x78;
     D_800EC0D0_kakeruParams[17] = 0xA5A;
 
-    D_800EC410.gadgetModelCount = D_800EC410.gadgetModels[0] - 1;
-    for (i = 0; i < (s32)D_800EC410.gadgetModelCount; i++) {
-        tbl = D_800EC410.gadgetModels;
-        Model_BindRigid_80015D30(&D_800EC120[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
+    D_800EC410_game.gadgetModelCount = D_800EC410_game.gadgetModels[0] - 1;
+    for (i = 0; i < (s32)D_800EC410_game.gadgetModelCount; i++) {
+        tbl = D_800EC410_game.gadgetModels;
+        Model_BindRigid_80015D30(&D_800EC120_gadgetModels[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 
-    tbl = D_800EC410.gadgetModels;
+    tbl = D_800EC410_game.gadgetModels;
     TimeNet_InitModel_80099090((u8 *)tbl + tbl[i * 2 + 2] * 4);
 
-    n = D_800EC410.unk8208[0];
+    n = D_800EC410_game.unk8208[0];
     for (i = 0; i < n; i++) {
-        tbl = (u16 *)D_800EC410.unk8208;
+        tbl = (u16 *)D_800EC410_game.unk8208;
         Model_BindRigid_80015D30(&D_800F4CF0[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 
-    n = D_800EC410.unk820C[0];
+    n = D_800EC410_game.unk820C[0];
     for (i = 0; i < n; i++) {
-        tbl = (u16 *)D_800EC410.unk820C;
+        tbl = (u16 *)D_800EC410_game.unk820C;
         Model_BindRigid_80015D30(&D_800F46F0[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 

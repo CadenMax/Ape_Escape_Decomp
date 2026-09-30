@@ -10,7 +10,7 @@ typedef struct {
 } Vec4s;
 
 extern Player D_800EC2A0_player;
-extern Vec4s D_800E6980;
+extern Vec4s D_800E6980_camZoneBox;
 extern void Camera_GetAimDir_8004B8A0(CameraActor *, s32, SVECTOR *);
 
 void Camera_GetAimPoint_8004B914(CameraActor *arg0, s32 arg1, Vec4s *arg2) {
@@ -29,7 +29,7 @@ void Camera_GetAimPoint_8004B914(CameraActor *arg0, s32 arg1, Vec4s *arg2) {
     case 1:
         break;
     case 2:
-        *arg2 = D_800E6980;
+        *arg2 = D_800E6980_camZoneBox;
         break;
     }
 }

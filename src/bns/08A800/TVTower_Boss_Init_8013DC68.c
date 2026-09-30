@@ -61,9 +61,9 @@ typedef struct Obj2 {
 } Obj2;
 
 extern State D_80143EF8;
-extern Game D_800EC410;
-extern u8 D_800AF920;
-extern s16 D_800E6A7E[];
+extern Game D_800EC410_game;
+extern u8 D_800AF920_stageActorOff;
+extern s16 D_800E6A7E_zako0Status[];
 extern Obj D_80143D70[];
 
 extern s32 Save_ProgressByte_8009648C(s32);
@@ -86,19 +86,19 @@ void TVTower_Boss_Init_8013DC68(void) {
 
     st = &D_80143EF8;
     st->unkC = 1;
-    hdr = D_800EC410.zakoData;
+    hdr = D_800EC410_game.zakoData;
     if (Save_ProgressByte_8009648C(0) == 5) {
-        D_800AF920 = 1;
+        D_800AF920_stageActorOff = 1;
         return;
     }
     i = 0;
     o = D_80143D70;
-    D_800E6A7E[0] = 0;
+    D_800E6A7E_zako0Status[0] = 0;
     st->unk3 = 0;
     st->unk2 = 0;
     st->unk8 = 0;
     st->unkD = 0;
-    src = (Src *)((u8 *)D_800EC410.zakoData + hdr->unk8);
+    src = (Src *)((u8 *)D_800EC410_game.zakoData + hdr->unk8);
     for (; i < 2; i++, o++) {
         TVTower_BindActorModel_8013D1F0(i, o, (u8 *)o + 0x74);
         o->unk24 = src[i].unk2;

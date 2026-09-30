@@ -20,7 +20,7 @@ typedef struct {
     P_TAG ot[4126];
 } GfxBuf;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u16 D_80137980[];
 extern u8 D_80137880[];
 
@@ -51,10 +51,10 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 arg2, s32 flags) {
     inv = 0x100 - y;
     len = 5;
     {
-        GfxBuf *b = (GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        GfxBuf *b = (GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         ot = (P_TAG *)((fade << 2) + (u32)b->ot);
     }
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     for (;;) {
         c = *str;
         if (c == 0) {
@@ -92,6 +92,6 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 arg2, s32 flags) {
         str++;
     }
 done:
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
     return str;
 }

@@ -19,10 +19,10 @@ typedef struct Blk {
     s32 unk38;
 } Blk;
 
-extern Game D_800EC410;
-extern s16 D_800EC2F8;
+extern Game D_800EC410_game;
+extern s16 D_800EC2F8_playerFloorObj;
 extern Player D_800EC2A0_player;
-extern Blk D_800E7940;
+extern Blk D_800E7940_rideCar;
 extern s16 D_800B4E70[2];
 extern s16 D_801434C0[2];
 extern s16 D_801434C4[2];
@@ -40,12 +40,12 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
     s16 idx;
 
     idx = e->unk4;
-    s = &D_800EC410.roomObjs[idx];
+    s = &D_800EC410_game.roomObjs[idx];
 
     switch (e->unk2) {
     case 0:
-        if (D_800EC2F8 == idx) {
-            D_800EC410.playerMode = 2;
+        if (D_800EC2F8_playerFloorObj == idx) {
+            D_800EC410_game.playerMode = 2;
             s->unk36 = 0;
             s->flags = (s->flags & 0xFFF0) | 2;
             e->unk2 = 1;
@@ -57,8 +57,8 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
             D_801434C4[1] = 1;
             D_800B4E70[0] = 0x1000;
             D_800B4E70[1] = 0x1000;
-            D_800E7940.unk34 = 0;
-            D_800E7940.unk38 = 0;
+            D_800E7940_rideCar.unk34 = 0;
+            D_800E7940_rideCar.unk38 = 0;
             e->unk6 = 0;
         }
         break;
@@ -86,7 +86,7 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
         }
         break;
     case 3:
-        if (D_800EC2F8 != idx) {
+        if (D_800EC2F8_playerFloorObj != idx) {
             e->unk2 = 0;
         }
         break;

@@ -5,10 +5,10 @@
 #include "roomobj.h"
 #include "rccar.h"
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s32 RoomObj_ContainsPoint_800909FC(RoomObj *, s32, s32, s32);
 extern void Camera_MoveCurrent_800476B0(s16, s16, s16);
@@ -28,8 +28,8 @@ s32 Gimmick_MoveWithRiders_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
         return 0;
     }
 
-    e = &D_800EC410.spawnEntries[arg0];
-    p = &D_800EC410.roomObjs[e->roomObj];
+    e = &D_800EC410_game.spawnEntries[arg0];
+    p = &D_800EC410_game.roomObjs[e->roomObj];
 
     if (RoomObj_ContainsPoint_800909FC(p, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {
         D_800EC2A0_player.posX += arg1;
@@ -51,9 +51,9 @@ s32 Gimmick_MoveWithRiders_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
     p->z += dz;
 
     if (p->model >= 0) {
-        D_800B4E24[p->model].posX += dx;
-        D_800B4E24[p->model].posY += dy;
-        D_800B4E24[p->model].posZ += dz;
+        D_800B4E24_roomModels[p->model].posX += dx;
+        D_800B4E24_roomModels[p->model].posY += dy;
+        D_800B4E24_roomModels[p->model].posZ += dz;
     }
 
     if (e->type == 0xB && e->unkA >= 0) {

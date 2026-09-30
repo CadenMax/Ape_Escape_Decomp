@@ -8,7 +8,7 @@ typedef struct AnimEntry {
 } AnimEntry;
 
 extern Player D_800EC2A0_player;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_MoveTowardPlayer_800555F8(Zako *, s32);
@@ -45,8 +45,8 @@ void ZakoAI_Type11_ChaseNearHome_8013D790(Zako *this) {
         Zako_MoveToPoint_80055738(this, this->homeX, 0, this->homeZ, ret);
         Zako_WalkOnGround_80056364(this, 0x40);
         if (this->animFrame == ((AnimEntry *)this->animTable + this->anim)->unk2 - 1) {
-            tmp = D_800AE9D0 * 5 + 1;
-            D_800AE9D0 = tmp;
+            tmp = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = tmp;
             if (((tmp >> 8) & 0xF) == 0) {
                 this->animFrame = ((AnimEntry *)this->animTable + this->anim)->unk0;
             }

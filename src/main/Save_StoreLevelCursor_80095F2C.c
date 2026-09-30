@@ -56,23 +56,23 @@ typedef struct {
     s32 b;
 } Pair;
 
-extern UnkE00D8 D_800E00D8;
-extern UnkE1940 D_800E1940;
-extern s16 D_800E3946;
-extern Game D_800EC410;
+extern UnkE00D8 D_800E00D8_save;
+extern UnkE1940 D_800E1940_cardFile;
+extern s16 D_800E3946_cardSlot;
+extern Game D_800EC410_game;
 extern F51E0 D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
-extern s32 D_800E07EC;
-extern u8 D_800DF8E0[];
+extern s32 D_800E07EC_saveLevelCursor;
+extern u8 D_800DF8E0_roomMonkeyStates[];
 extern u8 D_800DFD30_levelStatus[];
-extern u8 D_800DFD58[];
-extern s32 D_800DFE00[];
-extern u16 D_800DFC30[];
-extern s32 D_800DFD80[];
-extern s32 D_800DFE98[];
-extern s32 D_800DFE8C;
-extern s32 D_800DFE90;
-extern s32 D_800DFEB8;
+extern u8 D_800DFD58_levelMonkeysCaught[];
+extern s32 D_800DFE00_bestTimes[];
+extern u16 D_800DFC30_coinTable[];
+extern s32 D_800DFD80_saveFlags[];
+extern s32 D_800DFE98_progressBytes[];
+extern s32 D_800DFE8C_trainingDone;
+extern s32 D_800DFE90_raceFlags;
+extern s32 D_800DFEB8_briefedEras;
 extern s32 D_800DFEBC;
 
 extern void Sound_GetVolume_8008658C(Pair *);
@@ -81,6 +81,6 @@ extern void Gadget_Switch_8007ACC4(s32, s32);
 extern u16 Save_CountCoins_80084AD4(void);
 
 s32 Save_StoreLevelCursor_80095F2C(void) {
-    D_800E07EC = (D_800EC410.selEra << 16) | (D_800EC410.selLevel & 0xFFFF);
+    D_800E07EC_saveLevelCursor = (D_800EC410_game.selEra << 16) | (D_800EC410_game.selLevel & 0xFFFF);
     return 0;
 }

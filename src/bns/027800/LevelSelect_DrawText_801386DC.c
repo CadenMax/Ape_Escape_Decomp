@@ -14,10 +14,10 @@ typedef struct {
     u32 *ot;
 } TextState;
 
-extern Packet *D_800EC414;
+extern Packet *D_800EC414_gamePrim;
 extern TextState D_80139CD0_textCursor;
 extern u8 D_80139BD0_glyphWidths[];
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D2_rand2;
 
 // Draws a NUL-terminated string at D_80139CD0_textCursor as 16x16 sprites from
 // a font texture page: glyph c sits at u = (c & 15) * 16, v = c & 0xF0, and the
@@ -25,7 +25,7 @@ extern u16 D_800AE9D2;
 // as glyph indices, which read as ASCII after adding 0x31. Each glyph is
 // nudged up by one pixel at random, giving a slight jitter.
 void LevelSelect_DrawText_801386DC(u8 *text) {
-    Packet *p = D_800EC414;
+    Packet *p = D_800EC414_gamePrim;
     u32 ch;
 
     while ((ch = *text) != 0) {
@@ -35,7 +35,7 @@ void LevelSelect_DrawText_801386DC(u8 *text) {
         p->len = 5;
         mode = (D_80139CD0_textCursor.tpage & 0x9FF) | 0xE1000200;
         ((u8 *)&p->color)[3] = 0x67;
-        random = (D_800AE9D2 = D_800AE9D2 * 5 + 1);
+        random = (D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1);
         p->mode = mode;
         p->x = D_80139CD0_textCursor.x;
         p->y = D_80139CD0_textCursor.y - ((random >> 8) & 1);
@@ -50,5 +50,5 @@ void LevelSelect_DrawText_801386DC(u8 *text) {
         D_80139CD0_textCursor.x += D_80139BD0_glyphWidths[ch];
         text++;
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

@@ -11,8 +11,8 @@ typedef struct Actor {
     s16 unkC;
 } Actor;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32, Actor *);
 extern void Effect_Break_8006AAC0(RoomObj *, s16, s32);
@@ -25,15 +25,15 @@ s32 func_8013FDC8(Actor *arg0) {
     s16 idx;
 
     if (arg0->unk2 == 0) {
-        t = D_800EC410.spawnEntries + arg0->unkC;
+        t = D_800EC410_game.spawnEntries + arg0->unkC;
         if (t->state == 1) {
-            e = &D_800EC410.roomObjs[arg0->unk4];
+            e = &D_800EC410_game.roomObjs[arg0->unk4];
             e->flags |= 0x8000;
             arg0->unk2 = 2;
             Pad_Vibrate_8001418C(0, 1, 3, arg0);
             idx = e->model;
             if (idx >= 0) {
-                D_800B4E24[idx].areaMask = 0;
+                D_800B4E24_roomModels[idx].areaMask = 0;
                 Effect_Break_8006AAC0(e, e->model, 1);
                 Camera_Shake_80048A20(0);
             }

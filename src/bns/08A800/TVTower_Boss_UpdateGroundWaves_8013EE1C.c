@@ -14,7 +14,7 @@ typedef struct Elem {
 } Elem;
 
 extern Elem D_80144570[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80143718[];
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -48,8 +48,8 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *arg0) {
                 p->y = -0x1020;
                 p->vx = 0;
                 p->vy = 0;
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                p->vz = -0x30 - ((D_800AE9D0 >> 8) & 0x1F);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                p->vz = -0x30 - ((D_800AE9D0_rand1 >> 8) & 0x1F);
                 p->state = 2;
                 Sound_PlaySE_800878D0(0x94);
             }
@@ -61,17 +61,17 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *arg0) {
             if (p->z < -0x200) {
                 p->state = 0;
             }
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            for (n = ((D_800AE9D0 >> 8) & 1) + 1; n >= 0; n--) {
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.vx = p->x + (((D_800AE9D0 >> 8) - 0x80) << 2);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            for (n = ((D_800AE9D0_rand1 >> 8) & 1) + 1; n >= 0; n--) {
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.vx = p->x + (((D_800AE9D0_rand1 >> 8) - 0x80) << 2);
                 v.vy = p->y;
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 v.vz = p->z;
-                Effect_SpawnFrom_8006974C(((D_800AE9D0 >> 8) & 1) + 0xCF, &v, D_80143718, 0);
+                Effect_SpawnFrom_8006974C(((D_800AE9D0_rand1 >> 8) & 1) + 0xCF, &v, D_80143718, 0);
             }
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            if (((D_800AE9D0 >> 8) & 0x1F) == 0 && played == 0) {
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            if (((D_800AE9D0_rand1 >> 8) & 0x1F) == 0 && played == 0) {
                 played = 1;
                 Sound_PlaySE_800878D0(0x95);
             }

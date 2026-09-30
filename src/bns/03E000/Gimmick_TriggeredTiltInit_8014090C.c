@@ -17,7 +17,7 @@ typedef struct Actor {
     s16 unk16;
 } Actor;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 TiltPanel_UpdateBox_80092404(Actor *, RoomObj *, s32, s32);
 extern void RoomModel_RotateByDir_80091CE4(s32, s16, s16);
 
@@ -26,7 +26,7 @@ s32 Gimmick_TriggeredTiltInit_8014090C(Actor *arg0) {
     s32 tmp4;
     s32 tmp6;
 
-    obj = D_800EC410.roomObjs + arg0->unk4;
+    obj = D_800EC410_game.roomObjs + arg0->unk4;
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     tmp4 = ((u16)obj->z);

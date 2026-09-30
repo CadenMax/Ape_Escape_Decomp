@@ -24,8 +24,8 @@ typedef struct {
     u8 col;
 } Spark;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern Spark D_80144370[];
 extern u32 D_80143A9C[];
@@ -58,8 +58,8 @@ void TVTower_Boss_UpdateChargeFX_8013E6E4(void) {
     }
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    prim = (LineG2T *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    prim = (LineG2T *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 31, p = D_80144370; i >= 0; i--, p++) {
         if (p->life != 0 && p->delay == 0) {
             gte_ldv0(p);
@@ -90,5 +90,5 @@ void TVTower_Boss_UpdateChargeFX_8013E6E4(void) {
             }
         }
     }
-    D_800EC414 = (u8 *)prim;
+    D_800EC414_gamePrim = (u8 *)prim;
 }

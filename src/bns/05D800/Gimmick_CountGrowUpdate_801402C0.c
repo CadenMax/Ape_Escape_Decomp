@@ -16,7 +16,7 @@ typedef struct Ctl {
     s16 unk14;
 } Ctl;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern s32 Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
@@ -30,9 +30,9 @@ s32 Gimmick_CountGrowUpdate_801402C0(Ctl *arg0) {
     u16 temp;
 
     var_a1 = 0;
-    sp = &D_800EC410.roomObjs[arg0->unk4];
+    sp = &D_800EC410_game.roomObjs[arg0->unk4];
     if (arg0->unk8 >= 0) {
-        pb = &D_800EC410.spawnEntries[arg0->unk8];
+        pb = &D_800EC410_game.spawnEntries[arg0->unk8];
         var_a1 = pb->count;
     }
 

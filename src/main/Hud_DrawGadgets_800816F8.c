@@ -29,12 +29,12 @@ typedef struct {
     s16 unk96;
 } Unk800F51E0;
 
-extern Game D_800EC410;
-extern Spr *D_800EC414;
+extern Game D_800EC410_game;
+extern Spr *D_800EC414_gamePrim;
 extern Player D_800EC2A0_player;
 extern Unk800F51E0 D_800F51E0_gadgets;
-extern Pos D_800B2314[];
-extern Icon D_800B2334[];
+extern Pos D_800B2314_hudGadgetPos[];
+extern Icon D_800B2334_gadgetIcons[];
 extern s32 Player_IsSwimming_80068BDC(void);
 extern void Hud_DrawAirGauge_80081214(void);
 extern s32 Gadget_CanSwitch_80066FB0(void);
@@ -42,7 +42,7 @@ extern void Hud_DrawSlingshotAmmo_8008146C(void);
 
 void Hud_DrawGadgets_800816F8(void) {
     s32 sel = D_800EC2A0_player.heldGadget;
-    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx] + 0x4000);
+    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
     Spr *p;
     s32 cy;
     s32 cx;
@@ -62,7 +62,7 @@ void Hud_DrawGadgets_800816F8(void) {
     if (D_800EC2A0_player.heldGadget == 3) {
         Hud_DrawSlingshotAmmo_8008146C();
     }
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     cx = 0;
     cy = 0;
     for (i = 0; i < 4; i++) {
@@ -70,17 +70,17 @@ void Hud_DrawGadgets_800816F8(void) {
             p->mode = 0xE100021E;
             p->len = 5;
             p->code = 0x65;
-            p->clut = D_800B2334[D_800F51E0_gadgets.unk88[i]].clut;
-            p->x = D_800B2314[i].x - 0x10;
+            p->clut = D_800B2334_gadgetIcons[D_800F51E0_gadgets.unk88[i]].clut;
+            p->x = D_800B2314_hudGadgetPos[i].x - 0x10;
             d = -0x11;
             if (D_800F51E0_gadgets.unk88[i] == sel) {
                 d = -0xE;
             }
-            p->y = D_800B2314[i].y + d;
+            p->y = D_800B2314_hudGadgetPos[i].y + d;
             p->w = 0x20;
             p->h = 0x20;
-            p->u = D_800B2334[D_800F51E0_gadgets.unk88[i]].u;
-            p->v = D_800B2334[D_800F51E0_gadgets.unk88[i]].v;
+            p->u = D_800B2334_gadgetIcons[D_800F51E0_gadgets.unk88[i]].u;
+            p->v = D_800B2334_gadgetIcons[D_800F51E0_gadgets.unk88[i]].v;
             addPrim24(ot, p);
             p++;
         }
@@ -88,8 +88,8 @@ void Hud_DrawGadgets_800816F8(void) {
         p->code = 0x67;
         p->len = 5;
         p->clut = ((i + 0x1E1) << 6) | 0x37;
-        p->x = D_800B2314[i].x - 0x10;
-        p->y = D_800B2314[i].y - 0x10;
+        p->x = D_800B2314_hudGadgetPos[i].x - 0x10;
+        p->y = D_800B2314_hudGadgetPos[i].y - 0x10;
         p->w = 0x20;
         p->h = 0x20;
         p->v = (i / 2) * 32 + 0x40;
@@ -101,8 +101,8 @@ void Hud_DrawGadgets_800816F8(void) {
         addPrim24(ot, p);
         p++;
         if (D_800F51E0_gadgets.unk88[i] == sel) {
-            cx = D_800B2314[i].x - 0x18;
-            cy = D_800B2314[i].y - 0x17;
+            cx = D_800B2314_hudGadgetPos[i].x - 0x18;
+            cy = D_800B2314_hudGadgetPos[i].y - 0x17;
         }
     }
     if (cx != 0 && cy != 0) {
@@ -121,5 +121,5 @@ void Hud_DrawGadgets_800816F8(void) {
         addPrim24(ot, p);
         p++;
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

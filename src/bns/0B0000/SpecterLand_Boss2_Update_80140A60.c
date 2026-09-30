@@ -72,7 +72,7 @@ extern u8 D_80144BEE;
 extern Actor D_80144460[];
 extern Actor2 D_80144888[];
 extern Player D_800EC2A0_player;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern s16 D_801444A4;
 extern u8 D_80144378[];
 extern u8 D_80144164[];
@@ -130,7 +130,7 @@ extern void SpecterLand_Boss2_UpdatePaletteCycle_8014063C(void);
 extern void SpecterLand_Boss2_KnockbackPlayer_8013F598(Actor *);
 
 #define RGB(x) ((u8)(x) << 16 | (u8)(x) << 8 | (u8)(x))
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 // // Phase 1: a 7-part body whose two arms (parts 3/4) fire beams, launch mortars and slam; each arm tip takes 2 Spike hits, only while exposed (states 10/11). With both arms gone the body explodes into phase 2 (SpecterLand_Boss2_UpdatePhase2).
 void SpecterLand_Boss2_Update_80140A60(void) {

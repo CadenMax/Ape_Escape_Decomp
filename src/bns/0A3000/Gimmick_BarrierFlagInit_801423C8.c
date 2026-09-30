@@ -10,21 +10,21 @@ typedef struct Obj {
     s16 unk8;
 } Obj;
 
-extern Game D_800EC410;
-extern s16 D_800AFB02;
+extern Game D_800EC410_game;
+extern s16 D_800AFB02_barrierFlag;
 
 s32 Gimmick_BarrierFlagInit_801423C8(Obj *arg0) {
     s32 temp;
     SpawnEntry *e;
 
-    e = (SpawnEntry *)((u32)D_800EC410.spawnEntries + arg0->unk8 * sizeof(SpawnEntry));
+    e = (SpawnEntry *)((u32)D_800EC410_game.spawnEntries + arg0->unk8 * sizeof(SpawnEntry));
     temp = e->state;
     if (temp == 1) {
         arg0->unk2 = temp;
-        D_800AFB02 = temp;
+        D_800AFB02_barrierFlag = temp;
     } else {
         arg0->unk2 = 0;
-        D_800AFB02 = 0;
+        D_800AFB02_barrierFlag = 0;
     }
     arg0->unk6 = 0;
     return 0;

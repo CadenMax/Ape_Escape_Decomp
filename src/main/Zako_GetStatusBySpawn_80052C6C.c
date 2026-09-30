@@ -1,13 +1,13 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s8 D_800E7870[];
+extern s8 D_800E7870_zakoSpawnSlots[];
 extern Zako D_800E6A20_zako[];
 
 u16 Zako_GetStatusBySpawn_80052C6C(s16 arg0) {
     s32 idx;
 
-    idx = D_800E7870[arg0];
+    idx = D_800E7870_zakoSpawnSlots[arg0];
     if (idx == -1) {
         return 0;
     }

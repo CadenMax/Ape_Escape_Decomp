@@ -2,7 +2,7 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 typedef struct {
     s16 unk0;
@@ -26,7 +26,7 @@ s32 Gimmick_TouchWheelInit_80090A88(StructArg0 *arg0) {
     RoomObj *entry;
 
     idx = arg0->unk4;
-    table = D_800EC410.roomObjs;
+    table = D_800EC410_game.roomObjs;
     arg0->unk12 = -1;
     arg0->unk14 = 0;
     arg0->unk16 = 0;

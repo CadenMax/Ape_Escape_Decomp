@@ -53,7 +53,7 @@ typedef struct {
 
 extern Obj D_80141D20[];
 extern Player D_800EC2A0_player;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Flags D_80141880;
 extern u8 D_80142260[];
 
@@ -69,7 +69,7 @@ extern void Effect_SpawnZigzag_80070BD0(Pos3 *, s32, s32, s32);
 extern void SpecterLand_AddHitSphere_8013D890(u8 *, void *, s32, s16);
 extern s32 SpecterLand_DrawModel_8013D63C(Obj *, VECTOR *, s32);
 
-#define RAND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 // Up to 8 homing seekers: they chase Spike, explode on timeout, and take two slingshot/gadget hits (the first knocks them away).

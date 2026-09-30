@@ -29,7 +29,7 @@ typedef struct {
     s16 unk26;
 } Obj;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Player D_800EC2A0_player;
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
@@ -64,9 +64,9 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
             ent->state = 2;
             ent->unk12 = Sound_PlayLooped_800879B8(1, 0xB2);
         }
-        sp10.vx = ent->x + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
-        sp10.vy = ent->y - ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) + 0x20);
-        sp10.vz = ent->z + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
+        sp10.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+        sp10.vy = ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20);
+        sp10.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
         Effect_Spawn_80069918(5, &sp10);
         break;
     case 2:
@@ -77,9 +77,9 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
         }
         Sound_SetSEPosVolume_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);
         for (i = 0; i < ent->timer; i++) {
-            sp10.vx = ent->x + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
-            sp10.vy = (ent->y - ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
-            sp10.vz = ent->z + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
+            sp10.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+            sp10.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
+            sp10.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             Effect_Spawn_80069918(5, &sp10);
         }
         dx = D_800EC2A0_player.posX - ent->x;
@@ -110,15 +110,15 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
         if (ent->timer < 0) {
             ent->timer = 0;
             ent->state = 0;
-            ent->unk14 = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 7) * 30;
+            ent->unk14 = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) * 30;
             Sound_StopSE_80088144(0xB2, ent->unk12);
             break;
         }
         Sound_SetSEPosVolume_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);
         for (i = 0; i < ent->timer; i++) {
-            sp10.vx = ent->x + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
-            sp10.vy = (ent->y - ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
-            sp10.vz = ent->z + (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F);
+            sp10.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+            sp10.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
+            sp10.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             Effect_Spawn_80069918(5, &sp10);
         }
         dx = D_800EC2A0_player.posX - ent->x;

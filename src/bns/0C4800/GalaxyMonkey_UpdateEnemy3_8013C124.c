@@ -35,7 +35,7 @@ extern State D_8013F442;
 extern s32 *D_8013FC18[];
 
 extern s32 GalaxyMonkey_ClaimGridCell_80138998(s32, s32);
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void GalaxyMonkey_SpawnEnemyShot_80139508(s32 *, SVECTOR *, s32);
 extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
@@ -65,7 +65,7 @@ void GalaxyMonkey_UpdateEnemy3_8013C124(Item *it) {
     it->trans.vx = 0;
     it->trans.vy = 0;
     if (D_8013F442.unk0 != 1) {
-        if ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8 < 8) {
+        if ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8 < 8) {
             s32 *p = D_8013FC18[it->unk4E];
             sv.vx = p[0] - it->x;
             sv.vy = p[1] - it->y;

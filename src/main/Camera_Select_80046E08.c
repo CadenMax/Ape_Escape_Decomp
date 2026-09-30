@@ -12,7 +12,7 @@ typedef struct {
 extern CameraCtl D_800E6990_cameraCtl;
 extern CameraActor *D_800B4E00_cameras;
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Camera_SetCurrent_80046DCC(s32);
 extern s32 Camera_IsSpecterLandRide_8004A960(void);
 extern s32 Camera_ResetFollowToEye_80049534(void);
@@ -86,8 +86,8 @@ void Camera_Select_80046E08(void) {
     if (var_s2 == 4 && D_800E6990_cameraCtl.forced != 0) {
         D_800E6990_cameraCtl.blend = 0;
     }
-    D_800E6990_cameraCtl.fromEye = D_800EC410.cameraEye;
-    D_800E6990_cameraCtl.fromAt = D_800EC410.cameraAt;
+    D_800E6990_cameraCtl.fromEye = D_800EC410_game.cameraEye;
+    D_800E6990_cameraCtl.fromAt = D_800EC410_game.cameraAt;
     D_800E6990_cameraCtl.selIdx = var_s1;
     D_800E6990_cameraCtl.selKind = var_s2;
     Camera_SetCurrent_80046DCC(var_s1);

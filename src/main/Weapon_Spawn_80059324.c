@@ -46,7 +46,7 @@ typedef struct {
     u8 padA[2];
 } Tbl;
 
-extern Elem D_800B8DF0[];
+extern Elem D_800B8DF0_weapons[];
 extern Player D_800EC2A0_player;
 extern Tbl D_800AF8E0[];
 
@@ -81,7 +81,7 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 == 6) {
         n = 0;
         i = 15;
-        e = D_800B8DF0;
+        e = D_800B8DF0_weapons;
         for (; i >= 0; i--, e++) {
             if (e->type == 6) {
                 n++;
@@ -93,7 +93,7 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 arg2, s32 arg3) {
     }
     floor = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
     i = 15;
-    e = D_800B8DF0;
+    e = D_800B8DF0_weapons;
     for (; i >= 0; i--, e++) {
         if (e->type != 0) {
             continue;

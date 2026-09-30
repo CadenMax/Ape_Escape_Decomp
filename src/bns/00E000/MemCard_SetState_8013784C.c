@@ -42,7 +42,7 @@ extern s16 D_8013AF84;
 extern s16 D_8013AF7A;
 extern s16 D_8013B010[];
 extern Entry D_8013B238[];
-extern Player D_800E1940[];
+extern Player D_800E1940_cardFile[];
 typedef struct { u8 pad[0x7E8]; s32 unk7E8; } PlayerX;
 
 
@@ -87,15 +87,15 @@ s32 MemCard_SetState_8013784C(s32 arg0, s32 arg1) {
             D_8013B238[i].unk6 = 0x3C;
             D_8013B238[i].unk0 = 0;
             D_8013B238[i].unkA = -1;
-            if (D_800E1940[i].unk180 >= 0) {
+            if (D_800E1940_cardFile[i].unk180 >= 0) {
                 D_8013B238[i].unkA = MemCard_SlotLastLevel_801399FC(i);
-                MemCard_LoadSlotPicture_8013A490(i, D_800E1940[i].unk180);
+                MemCard_LoadSlotPicture_8013A490(i, D_800E1940_cardFile[i].unk180);
             }
             for (j = 0; j < 25; j++) {
-                D_8013B238[i].unk0 += D_800E1940[i].unk1C8[j];
+                D_8013B238[i].unk0 += D_800E1940_cardFile[i].unk1C8[j];
             }
-            D_8013B238[i].unk2 = MemCard_SlotCoinCount_801377F8(D_800E1940[i].unk1E8, ((PlayerX *)&D_800E1940[i])->unk7E8);
-            v = Save_CompletionScore_8009824C(&D_800E1940[i].unk180);
+            D_8013B238[i].unk2 = MemCard_SlotCoinCount_801377F8(D_800E1940_cardFile[i].unk1E8, ((PlayerX *)&D_800E1940_cardFile[i])->unk7E8);
+            v = Save_CompletionScore_8009824C(&D_800E1940_cardFile[i].unk180);
             D_8013B238[i].unk8 = v;
             if (v == 1000) {
                 D_8013B238[i].unk70[0] = 0x6B;
@@ -120,7 +120,7 @@ s32 MemCard_SetState_8013784C(s32 arg0, s32 arg1) {
             MemCard_FormatNumber_80137C9C(D_8013B238[i].unk6, D_8013B238[i].unk68);
             MemCard_FormatNumber_80137C9C(D_8013B238[i].unk0, D_8013B238[i].unk10);
             D_8013B238[i].unk10[3] = 0x8D;
-            if (D_800E1940[i].unk1C0 != 0) {
+            if (D_800E1940_cardFile[i].unk1C0 != 0) {
                 D_8013B238[i].unk10[4] = D_8013B238[i].unk60[0];
                 D_8013B238[i].unk10[5] = D_8013B238[i].unk60[1];
                 D_8013B238[i].unk10[6] = D_8013B238[i].unk60[2];
@@ -132,7 +132,7 @@ s32 MemCard_SetState_8013784C(s32 arg0, s32 arg1) {
             D_8013B238[i].unk10[7] = 0;
             MemCard_FormatNumber_80137C9C(D_8013B238[i].unk2, D_8013B238[i].unk20);
             D_8013B238[i].unk20[3] = 0x8D;
-            if (D_800E1940[i].unk1C0 != 0) {
+            if (D_800E1940_cardFile[i].unk1C0 != 0) {
                 D_8013B238[i].unk20[4] = D_8013B238[i].unk68[0];
                 D_8013B238[i].unk20[5] = D_8013B238[i].unk68[1];
                 D_8013B238[i].unk20[6] = D_8013B238[i].unk68[2];
@@ -143,16 +143,16 @@ s32 MemCard_SetState_8013784C(s32 arg0, s32 arg1) {
             }
             D_8013B238[i].unk20[7] = 0;
             D_8013B238[i].unk30[0] = 0x8C;
-            MemCard_FormatNumber_80137C9C(D_800E1940[i].unk182 >> 8, &D_8013B238[i].unk30[1]);
+            MemCard_FormatNumber_80137C9C(D_800E1940_cardFile[i].unk182 >> 8, &D_8013B238[i].unk30[1]);
             D_8013B238[i].unk30[1] = D_8013B238[i].unk30[2];
             D_8013B238[i].unk30[2] = D_8013B238[i].unk30[3];
             D_8013B238[i].unk30[3] = 0;
             D_8013B238[i].unk40[0] = 0x8C;
-            MemCard_FormatNumber_80137C9C((D_800E1940[i].unk182 - 1) & 0xFF, &D_8013B238[i].unk40[1]);
+            MemCard_FormatNumber_80137C9C((D_800E1940_cardFile[i].unk182 - 1) & 0xFF, &D_8013B238[i].unk40[1]);
             D_8013B238[i].unk40[1] = D_8013B238[i].unk40[2];
             D_8013B238[i].unk40[2] = D_8013B238[i].unk40[3];
             D_8013B238[i].unk40[3] = 0;
-            D_8013B238[i].unkC = D_800E1940[i].unk184;
+            D_8013B238[i].unkC = D_800E1940_cardFile[i].unk184;
         }
         D_8013AF7A = 0;
         break;

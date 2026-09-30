@@ -38,8 +38,8 @@ typedef struct {
     s32 unk8;
 } Params;
 
-extern u16 D_800AE9D0;
-extern Part D_800BB500[32];
+extern u16 D_800AE9D0_rand1;
+extern Part D_800BB500_chunks[32];
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void func_80030200(Vec8 *, Vec8 *);
 
@@ -56,30 +56,30 @@ void Effect_SpawnChunks_80070310(Vec8 *pos, Params *prm) {
 
     i = 31;
     ground = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
-    p = D_800BB500;
+    p = D_800BB500_chunks;
     n = prm->unk0;
     for (; i >= 0; i--, p++) {
         if (p->unk6 != 0) continue;
         p->unk6 = 2;
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        p->unk1E = (D_800AE9D0 >> 7) & 0xFE;
-        u = D_800AE9D0 * 5 + 1;
-        D_800AE9D0 = u;
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        p->unk1E = (D_800AE9D0_rand1 >> 7) & 0xFE;
+        u = D_800AE9D0_rand1 * 5 + 1;
+        D_800AE9D0_rand1 = u;
         p->unk1F = (u >> 8) | 0x80;
         p->unk14 = 0;
         p->unk16 = 0;
         p->unk18 = 0;
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        r = D_800AE9D0 >> 8;
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        r = D_800AE9D0_rand1 >> 8;
         p->unk7 = (prm->unk2 * r + prm->unk3 * (0xFF - r)) >> 8;
         p->unk1C = ground - p->unk7 / 2;
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        p->x = pos->vx + ((((D_800AE9D0 >> 8) - 0x80) * prm->unk1) >> 5);
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        t = (((D_800AE9D0 >> 8) * prm->unk1) >> 5) + 0x80;
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        p->x = pos->vx + ((((D_800AE9D0_rand1 >> 8) - 0x80) * prm->unk1) >> 5);
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        t = (((D_800AE9D0_rand1 >> 8) * prm->unk1) >> 5) + 0x80;
         p->y = pos->vy - t;
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        p->z = pos->vz + ((((D_800AE9D0 >> 8) - 0x80) * prm->unk1) >> 5);
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        p->z = pos->vz + ((((D_800AE9D0_rand1 >> 8) - 0x80) * prm->unk1) >> 5);
         v.vx = p->x - pos->vx;
         v.vy = (s16)(p->y + 0x80) - pos->vy;
         v.vz = p->z - pos->vz;

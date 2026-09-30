@@ -12,7 +12,7 @@ extern s16 D_8013AF7E;
 extern s32 D_8013F2B0;
 extern s16 D_8013F2B4;
 extern s32 D_8013F2B8;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 MemCard_RunPocketStation_8013C810(void) {
     Gfx_InitBuffers_8005D00C();
@@ -39,6 +39,6 @@ s32 MemCard_RunPocketStation_8013C810(void) {
         }
     }
 done:
-    D_800EC410.gameMode = 0x15;
+    D_800EC410_game.gameMode = 0x15;
     return 0;
 }

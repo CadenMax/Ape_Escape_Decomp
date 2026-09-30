@@ -2,7 +2,7 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void GrowBox_Apply_80091BD0(RoomObj *, SpawnEntry *);
@@ -11,7 +11,7 @@ s32 GrowBox_Update_800919DC(SpawnEntry *arg0) {
     RoomObj *item;
     s16 state;
 
-    item = &D_800EC410.roomObjs[arg0->roomObj];
+    item = &D_800EC410_game.roomObjs[arg0->roomObj];
     state = arg0->state;
     switch (state) {
     case 0:

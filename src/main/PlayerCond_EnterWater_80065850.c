@@ -10,7 +10,7 @@ typedef struct {
 
 extern Player D_800EC2A0_player;
 extern OtherState D_800F5290;
-extern u8 D_800E69D6;
+extern u8 D_800E69D6_camSlingshotAim;
 extern void Gadget_StopSounds_8007A1E0(s32);
 extern void Player_SplashIn_8006B8A8(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
@@ -29,7 +29,7 @@ s32 PlayerCond_EnterWater_80065850(void) {
         Player_SplashIn_8006B8A8();
         D_800F5290.unk18 = -1;
         D_800F5290.unk1A = -1;
-        if (D_800E69D6 == 1)
+        if (D_800E69D6_camSlingshotAim == 1)
             Camera_EndSlingshotAim_8004B530();
         if (D_800EC2A0_player.heldGadget == 2)
             Radar_ResetGadget_80099E00();

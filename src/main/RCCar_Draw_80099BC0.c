@@ -23,8 +23,8 @@ typedef struct {
 extern RCCar D_800F5AE0_rcCar;
 extern Mat D_800E7980_viewMatrix;
 extern UnkEC1D0 D_800EC1D0;
-extern u8 D_800E7DC0[];
-extern Game D_800EC410;
+extern u8 D_800E7DC0_projVerts[];
+extern Game D_800EC410_game;
 extern s8 D_800EC392_heldGadget;
 
 extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, Mat *, s32);
@@ -60,17 +60,17 @@ void RCCar_Draw_80099BC0(void) {
     } else {
         o = &D_800EC1D0;
     }
-    w = D_800E7DC0;
+    w = D_800E7DC0_projVerts;
     Model_ProjectRigid_800161E0(o, &m, w);
     if (p->spawnTimer > 0) {
         s32 k = o->unk0->unk6;
         /* do{}while(0) nests are global-alloc priority dials (w > p > o) */
         do {
             Model_RainbowColours_8001D4C8(w, k);
-            Model_DrawRainbow_8001D550((GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, w, o);
+            Model_DrawRainbow_8001D550((GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, w, o);
         } while (0);
     } else {
-        Model_Draw_80017CF4((GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, w, o);
+        Model_Draw_80017CF4((GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, w, o);
     }
     if (D_800EC392_heldGadget != 7) {
         D_800F5AE0_rcCar.moveX = 0;

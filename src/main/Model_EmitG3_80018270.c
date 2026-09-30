@@ -46,7 +46,7 @@ typedef struct {
     u32 cols;
 } Pkt;
 
-extern u8 *D_800EC414;
+extern u8 *D_800EC414_gamePrim;
 
 typedef union { Scratch *p; u32 i; } SP;
 
@@ -64,7 +64,7 @@ Pkt *Model_EmitG3_80018270(u32 *ot0, Pkt *p, Vert *v) {
     s32 i0, i1, i2;
     s32 c0, c1, c2;
 
-    prim = D_800EC414;
+    prim = D_800EC414_gamePrim;
     cp = prim + 7;
 loop:
     do {
@@ -185,6 +185,6 @@ loop:
     } while (0); /* loop notes: weights refs without loop.c strength reduction */
 test:
     if ((p->code & 0xFC) == 0x30) goto loop;
-    D_800EC414 = prim;
+    D_800EC414_gamePrim = prim;
     return p;
 }

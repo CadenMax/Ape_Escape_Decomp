@@ -3,9 +3,9 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
-extern s32 D_800EC2CC;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
+extern s32 D_800EC2CC_playerPosZ;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 Gimmick_PlayerNearBase_801426D4(RoomObj *, s16 *);
@@ -13,7 +13,7 @@ extern s32 Gimmick_PlayerNearBase_801426D4(RoomObj *, s16 *);
 s32 Gimmick_ProximityRiseUpdate_801423F8(SpawnEntry *arg0) {
     RoomObj *entry;
 
-    entry = &D_800EC410.roomObjs[arg0->roomObj];
+    entry = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 0:
         if (Gimmick_PlayerNearBase_801426D4(entry, &arg0->unkE) != 0) {
@@ -38,7 +38,7 @@ s32 Gimmick_ProximityRiseUpdate_801423F8(SpawnEntry *arg0) {
             if (entry->model < 0) {
                 break;
             }
-            D_800B4E24[entry->model].areaMask = 0;
+            D_800B4E24_roomModels[entry->model].areaMask = 0;
         } else {
             entry->y -= 0x40;
             arg0->unk8 += 0x2000 / (entry->sizeY / 64);
@@ -50,7 +50,7 @@ s32 Gimmick_ProximityRiseUpdate_801423F8(SpawnEntry *arg0) {
     case 2:
         if (Gimmick_PlayerNearBase_801426D4(entry, &arg0->unkE) == 0) {
             if (entry->model >= 0) {
-                D_800B4E24[entry->model].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[entry->model].areaMask = 0xFFFF;
             }
             arg0->state = 3;
         }
@@ -62,7 +62,7 @@ s32 Gimmick_ProximityRiseUpdate_801423F8(SpawnEntry *arg0) {
         arg0->unk6 -= 0x40;
         if (arg0->unk6 < 0) {
             arg0->unk6 = 0;
-            if (entry->z < D_800EC2CC) {
+            if (entry->z < D_800EC2CC_playerPosZ) {
                 arg0->state = 4;
             } else {
                 arg0->state = 0;
@@ -76,7 +76,7 @@ s32 Gimmick_ProximityRiseUpdate_801423F8(SpawnEntry *arg0) {
         }
     update:
         if (entry->model >= 0) {
-            D_800B4E24[entry->model].frame = arg0->unk8;
+            D_800B4E24_roomModels[entry->model].frame = arg0->unk8;
         }
         break;
     case 4:

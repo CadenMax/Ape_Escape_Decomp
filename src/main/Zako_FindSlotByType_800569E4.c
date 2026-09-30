@@ -8,7 +8,7 @@ typedef struct {
 
 extern Manager D_800E7890_zakoCtl;
 extern Zako D_800E6A20_zako[];
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D2_rand2;
 
 s32 Zako_FindSlotByType_800569E4(s16 arg0, s16 arg1) {
     s32 count;
@@ -20,9 +20,9 @@ s32 Zako_FindSlotByType_800569E4(s16 arg0, s16 arg1) {
         return -1;
     }
     count = D_800E7890_zakoCtl.count;
-    r = (u16)(D_800AE9D2 * 5 + 1);
+    r = (u16)(D_800AE9D2_rand2 * 5 + 1);
     idx = (r >> 8) % count;
-    D_800AE9D2 = r;
+    D_800AE9D2_rand2 = r;
     while (count > 0) {
         e = &D_800E6A20_zako[idx];
         if ((e->type == arg0) && (((e->flags.w >> 4) & 1) == arg1)) {

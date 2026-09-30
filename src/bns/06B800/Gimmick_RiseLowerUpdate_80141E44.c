@@ -3,8 +3,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
@@ -15,7 +15,7 @@ s32 Gimmick_RiseLowerUpdate_80141E44(SpawnEntry *arg0) {
     s16 div;
     s16 state;
 
-    entry = &D_800EC410.roomObjs[arg0->roomObj];
+    entry = &D_800EC410_game.roomObjs[arg0->roomObj];
     state = arg0->state;
     if (state == 2) goto down;
     if (state < 3) goto end;
@@ -31,7 +31,7 @@ s32 Gimmick_RiseLowerUpdate_80141E44(SpawnEntry *arg0) {
         arg0->state = 1;
         arg0->unkA = 0x2000;
         if (entry->model >= 0) {
-            D_800B4E24[entry->model].areaMask = 0;
+            D_800B4E24_roomModels[entry->model].areaMask = 0;
         } else {
             goto end;
         }
@@ -62,7 +62,7 @@ down:
         }
 update:
     if (entry->model >= 0) {
-        D_800B4E24[entry->model].frame = arg0->unkA;
+        D_800B4E24_roomModels[entry->model].frame = arg0->unkA;
     }
 end:
     return 0;

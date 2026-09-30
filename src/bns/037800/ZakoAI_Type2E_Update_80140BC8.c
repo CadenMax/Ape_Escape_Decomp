@@ -11,7 +11,7 @@ typedef struct {
     u8 unk1;
 } Counter;
 
-extern Counter D_800E7860;
+extern Counter D_800E7860_zakoGen;
 extern u8 D_801426F8[];
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
@@ -27,7 +27,7 @@ extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Sound_FreeLoopSlot_800881F8(s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
-// ZAKO type 0x2E (D_800AF430[0x2E]): runs along its path with a big hit sphere and a trail, and bursts at the end of the path.
+// ZAKO type 0x2E (D_800AF430_zakoHandlers[0x2E]): runs along its path with a big hit sphere and a trail, and bursts at the end of the path.
 void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
     SVECTOR b;
     SVECTOR a;
@@ -88,7 +88,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         }
         Sound_FreeLoopSlot_800881F8(obj->loopSE);
         Obj_PlaySE_80055424(obj, 0x4D);
-        D_800E7860.unk1--;
+        D_800E7860_zakoGen.unk1--;
         Zako_Kill_80051EB8(obj, 0);
         break;
     }

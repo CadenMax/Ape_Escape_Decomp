@@ -15,7 +15,7 @@ typedef struct DrTpage {
     u32 code;
 } DrTpage;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_800B2718[];
 extern u8 D_800B2774[];
 extern u8 D_800B2780[];
@@ -41,7 +41,7 @@ extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 // Draws the pause STATUS page (stage number and name, best time, monkeys).
-// Pause_Run uses Pause_HubStatusScreen_80082ACC instead when D_800EC410+0x812A == 0xD.
+// Pause_Run uses Pause_HubStatusScreen_80082ACC instead when D_800EC410_game+0x812A == 0xD.
 void Pause_StatusScreen_8008242C(void) {
     Game *g;
     Game *g2;
@@ -56,25 +56,25 @@ void Pause_StatusScreen_8008242C(void) {
     u8 *buf;
     u8 *b2;
 
-    sp = (Sprt *)D_800EC410.prim;
-    ot = D_800EC410.ot;
-    for (i = 0; i < D_800EC410.levelMonkeys; i++) {
+    sp = (Sprt *)D_800EC410_game.prim;
+    ot = D_800EC410_game.ot;
+    for (i = 0; i < D_800EC410_game.levelMonkeys; i++) {
         sp->x0 = (i % 8) * 24 + 0x1E;
         sp->y0 = (i / 8) * 24 + 0x66;
         sp->w = 0x20;
         sp->h = 0x20;
-        if (i < D_800EC410.monkeysCaught) {
+        if (i < D_800EC410_game.monkeysCaught) {
             ((u8 *)sp)[3] = 4;
             sp->code = 0x67;
             v = 0x60;
-            if (D_800EC410.frame % 10 >= 6) {
+            if (D_800EC410_game.frame % 10 >= 6) {
                 v = 0x40;
             }
             sp->u0 = 0x80;
             sp->v0 = v;
             sp->clut = 0x3A3F;
         } else {
-            if (i >= D_800EC410.monkeysToCatch && (Save_LevelStatus_80096660(D_800EC410.level) <= 0 || D_800EC410.clearStatus == 2)) {
+            if (i >= D_800EC410_game.monkeysToCatch && (Save_LevelStatus_80096660(D_800EC410_game.level) <= 0 || D_800EC410_game.clearStatus == 2)) {
                 *(u32 *)&sp->r0 = 0x101010;
                 ((u8 *)sp)[3] = 4;
                 sp->code = 0x64;
@@ -83,7 +83,7 @@ void Pause_StatusScreen_8008242C(void) {
                 sp->code = 0x67;
             }
             v = 0x60;
-            if (D_800EC410.frame % 10 >= 6) {
+            if (D_800EC410_game.frame % 10 >= 6) {
                 v = 0x40;
             }
             sp->u0 = 0xA0;
@@ -97,10 +97,10 @@ void Pause_StatusScreen_8008242C(void) {
     ((DrTpage *)sp)->code = 0xE100020F;
     addp(ot, sp);
     sp = (Sprt *)((u8 *)sp + 8);
-    D_800EC410.prim = (u8 *)sp;
+    D_800EC410_game.prim = (u8 *)sp;
     Pause_DrawSpinModel_800829C0(0x114, 0xB4);
     buf = (u8 *)0x1F800000;
-    switch (D_800EC410.level) {
+    switch (D_800EC410_game.level) {
     case 7:
         b = 5;
         a = (Save_RaceFlags_80096590(0x13) & 0x10) ? b : 0;
@@ -110,8 +110,8 @@ void Pause_StatusScreen_8008242C(void) {
         a = (Save_RaceFlags_80096590(0x24) & 0x10) ? b : 0;
         break;
     default:
-        a = Save_LevelCoins_80098090(D_800EC410.level);
-        b = D_800EC410.levelCoins;
+        a = Save_LevelCoins_80098090(D_800EC410_game.level);
+        b = D_800EC410_game.levelCoins;
         break;
     }
     d = a / 10;
@@ -130,7 +130,7 @@ void Pause_StatusScreen_8008242C(void) {
     Font_DrawString_8008231C(D_800B2780, 0x36, 0x40, 2);
     Font_DrawString_8008231C(D_800B2788, 0x112 - (Font_StringWidth_800822C4(D_800B2788) >> 1), 0x40, 2);
     b2 = (u8 *)0x1F800000;
-    b2[0] = D_800B2718[(g = &D_800EC410)->selEra + 1];
+    b2[0] = D_800B2718[(g = &D_800EC410_game)->selEra + 1];
     b2[1] = 0x8B;
     b2[2] = D_800B2718[g->selLevel + 1];
     b2[3] = 0;
@@ -149,7 +149,7 @@ void Pause_StatusScreen_8008242C(void) {
         Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->unk8154);
     }
     Font_DrawString_8008231C(D_800F4518, 0x36, 0x52, 1);
-    g2 = &D_800EC410;
+    g2 = &D_800EC410_game;
     Hud_DrawTime_8005F9A8(0xF6, 0x5A, g2->bestTime);
     if (g2->level != 7 && g2->level != 0xE) {
         Hud_DrawRankIcon_8005F6BC(0xDE, 0x52, g2->bestTime, TimeAttack_RankTimes_80097F40(g2->level));

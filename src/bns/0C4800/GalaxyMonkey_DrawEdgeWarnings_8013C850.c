@@ -12,17 +12,17 @@ typedef struct {
     u32 wh;
 } Packet;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_8013FD6C[4];
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
-    Packet *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
+    Packet *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
     s32 i;
 
-    if (D_800EC410.frame & 1) {
+    if (D_800EC410_game.frame & 1) {
         return;
     }
     i = D_8013FD6C[0];
@@ -89,5 +89,5 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             p++;
         }
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

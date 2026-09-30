@@ -17,10 +17,10 @@ typedef struct {
     u16 z;
 } SrcPos;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Particle D_80144C18[80];
 
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 void SpecterLand_Boss2_SpawnShardBurst_8013D4A4(void *arg0) {
     SrcPos *src = (SrcPos *)arg0;

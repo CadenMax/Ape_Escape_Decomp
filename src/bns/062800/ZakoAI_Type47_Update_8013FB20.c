@@ -8,11 +8,11 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern Game D_800EC410;
-extern u8 D_800E78A2;
-extern s32 D_800EC2C8;
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern Game D_800EC410_game;
+extern u8 D_800E78A2_zakoGenTrigger;
+extern s32 D_800EC2C8_playerPosY;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 
 extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 extern void func_80058154(Zako *, s16);
@@ -47,14 +47,14 @@ void ZakoAI_Type47_Update_8013FB20(Zako *a) {
     func_80058154(a, a->radius);
     switch (a->state) {
     case 1:
-        if (D_800EC410.room != 0x33 || D_800E78A2 == 1) {
-            if (a->homeY < D_800EC2C8 && D_800EC2C8 - a->homeY < 0x800) {
+        if (D_800EC410_game.room != 0x33 || D_800E78A2_zakoGenTrigger == 1) {
+            if (a->homeY < D_800EC2C8_playerPosY && D_800EC2C8_playerPosY - a->homeY < 0x800) {
                 if (Zako_SeesPlayer_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
                     a->state = 2;
                     a->anim = 0;
                     a->animFrame = ((Entry *)a->animTable)[0].unk0;
-                    D_800AE9D2 = D_800AE9D2 * 5 + 1;
-                    Obj_Countdown_800558AC(a, ((u32)(((D_800AE9D2 & 0xFFFF) >> 8) * 5) >> 6) + 0x28);
+                    D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
+                    Obj_Countdown_800558AC(a, ((u32)(((D_800AE9D2_rand2 & 0xFFFF) >> 8) * 5) >> 6) + 0x28);
                 }
             }
         }
@@ -64,7 +64,7 @@ void ZakoAI_Type47_Update_8013FB20(Zako *a) {
         a->orbitAngle = (a->orbitAngle + 0xAA) % 0x1000;
         {
             s32 t = a->posY + 0x100;
-            d = (D_800EC2C8 - t) >> 3;
+            d = (D_800EC2C8_playerPosY - t) >> 3;
         }
         if (ABS(d) > 0x32) {
             d = (d > 0) ? 0x32 : -0x32;
@@ -74,8 +74,8 @@ void ZakoAI_Type47_Update_8013FB20(Zako *a) {
         if (Zako_PopHitResult_8005830C(a, 0) != 6) {
             a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->attack, a->collFlags);
             if (a->animFrame == ((Entry *)a->animTable)[a->anim].unk0) {
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                if ((D_800AE9D0 >> 8) & 1) {
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                if ((D_800AE9D0_rand1 >> 8) & 1) {
                     Obj_PlaySE_80055424(a, 0x70);
                 } else {
                     Obj_PlaySE_80055424(a, 0x71);

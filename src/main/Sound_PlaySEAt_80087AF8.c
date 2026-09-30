@@ -19,7 +19,7 @@ typedef struct {
 } Struct80087AF8;
 
 extern s16 D_800BF730_sound[];
-extern SoundEntry D_800B2DC8[];
+extern SoundEntry D_800B2DC8_seTable[];
 extern u8 D_800A630C[];
 
 extern s32 Sound_CalcPosVolume_80087D64(Vec16_3 *, s32, Struct80087AF8 *);
@@ -39,7 +39,7 @@ s32 Sound_PlaySEAt_80087AF8(s32 arg0, Vec16_3 *arg1) {
     s16 temp;
 
     tbl = D_800BF730_sound;
-    base = D_800B2DC8;
+    base = D_800B2DC8_seTable;
     p = &base[arg0];
     if (tbl[p->unk0] < 0) {
         return -1;

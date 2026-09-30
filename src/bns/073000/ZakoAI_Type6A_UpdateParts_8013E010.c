@@ -23,8 +23,8 @@ typedef struct Obj {
 } Obj;
 
 extern Obj D_80141908[7];
-extern Game D_800EC410;
-extern u8 D_800E7DC0[];
+extern Game D_800EC410_game;
+extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -68,7 +68,7 @@ void ZakoAI_Type6A_UpdateParts_8013E010(Zako *arg0) {
             func_80030FC0(&o->rx, o->unk14);
             Model_PoseBones_800157A0(o, 3);
             Model_ProjectVerts_80016A80(o);
-            Model_DrawEnvOrLit_80016EDC((u8 *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, o);
+            Model_DrawEnvOrLit_80016EDC((u8 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, o);
             Effect_Spawn_80069918(7, &sp10);
             Effect_SpawnSmoke_8006D5A8(&sp10);
         }

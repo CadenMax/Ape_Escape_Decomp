@@ -35,7 +35,7 @@ typedef struct {
     u8 flags;
 } Scratch;
 
-extern u8 *D_800EC414;
+extern u8 *D_800EC414_gamePrim;
 extern u32 D_800EA120[];
 
 typedef union { Scratch *p; u32 i; } SP;
@@ -54,7 +54,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
     u32 o;
     u32 u1;
 
-    prim = D_800EC414;
+    prim = D_800EC414_gamePrim;
     p = obj->p;
     for (;;) {
         switch ((p->code & 0xFC) - 0x20) {
@@ -254,7 +254,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             p = (Pkt *)((u8 *)p + (p->len << 2));
             continue;
         default:
-            D_800EC414 = prim;
+            D_800EC414_gamePrim = prim;
             return;
         }
     }

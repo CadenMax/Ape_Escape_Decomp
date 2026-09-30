@@ -12,7 +12,7 @@ typedef struct {
     short angle;
 } Task;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern MATRIX *func_8002FCE0(SVECTOR *, MATRIX *);
 
 int Pendulum_Init_80092B48(Task *task)
@@ -27,7 +27,7 @@ int Pendulum_Init_80092B48(Task *task)
         } else {
             rotation.vz = task->angle / 2;
         }
-        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24[task->index].mtx);
+        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24_roomModels[task->index].mtx);
     }
     return 0;
 }

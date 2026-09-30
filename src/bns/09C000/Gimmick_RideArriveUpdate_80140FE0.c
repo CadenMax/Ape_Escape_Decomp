@@ -4,17 +4,17 @@
 #include "game.h"
 #include "roomobj.h"
 typedef struct { s16 p0,state,index,timer,start,end,value; } Actor;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern s16 D_800EC2F8, D_801434C0, D_801434C4;
-extern RoomModel *D_800B4E24;
+extern s16 D_800EC2F8_playerFloorObj, D_801434C0, D_801434C4;
+extern RoomModel *D_800B4E24_roomModels;
 extern void SpecterLand_RideStop_801402D8(RoomObj*);
 extern void SpecterLand_RideStopSounds_801402F8(void);
 extern void Player_SetMode_8007B3D4(s32);
 extern s16 SpecterLand_RideRunEmpty_80140374(RoomObj*);
 extern void Sound_ScaleSEVolume_80087C7C(s32,s32,s32,s32);
 s32 Gimmick_RideArriveUpdate_80140FE0(Actor* actor) {
-    RoomObj* entry = &D_800EC410.roomObjs[actor->index];
+    RoomObj* entry = &D_800EC410_game.roomObjs[actor->index];
     switch (actor->state) {
     case 0:
         if (actor->start != entry->unk32) break;
@@ -30,7 +30,7 @@ s32 Gimmick_RideArriveUpdate_80140FE0(Actor* actor) {
         D_800EC2A0_player.moveZ=0;
         break;
     case 1:
-        if (D_800EC2F8 == actor->index) break;
+        if (D_800EC2F8_playerFloorObj == actor->index) break;
         actor->state=3;
         actor->timer=0;
         actor->value=SpecterLand_RideRunEmpty_80140374(entry);
@@ -38,7 +38,7 @@ s32 Gimmick_RideArriveUpdate_80140FE0(Actor* actor) {
     case 3:
         if (actor->end != entry->unk32) break;
         actor->state=4;
-        if (entry->model >= 0) D_800B4E24[entry->model].areaMask=0;
+        if (entry->model >= 0) D_800B4E24_roomModels[entry->model].areaMask=0;
         SpecterLand_RideStop_801402D8(entry);
         actor->timer=60;
         break;

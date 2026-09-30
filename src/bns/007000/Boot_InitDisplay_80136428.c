@@ -35,7 +35,7 @@ typedef struct {
     u32 buf[0xFFE];
 } DB;
 
-extern MYDRAWENV D_800EC420;
+extern MYDRAWENV D_800EC420_gameDb;
 
 extern void func_8002FAF0(s32, s32);
 extern void func_8002B2A0(MYDRAWENV *, s32, s32, s32, s32);
@@ -49,7 +49,7 @@ s32 Boot_InitDisplay_80136428(void) {
 
     func_8002FAF0(0xC0, 0x80);
 
-    draw0 = &D_800EC420;
+    draw0 = &D_800EC420_gameDb;
     func_8002B2A0(draw0, 0, 0, 0x280, 0x200);
     draw1 = (MYDRAWENV *)((u8 *)draw0 + 0x4078);
     func_8002B2A0(draw1, 0, 0, 0x280, 0x200);

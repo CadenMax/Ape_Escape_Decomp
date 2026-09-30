@@ -14,8 +14,8 @@ typedef struct Struct90ADC {
     /* 0x16 */ s16 unk16;
 } Struct90ADC;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 
@@ -27,7 +27,7 @@ s32 Gimmick_TouchWheelUpdate_80090ADC(Struct90ADC *arg0) {
     s16 delta;
     s32 ang;
 
-    p = &D_800EC410.roomObjs[arg0->unk4];
+    p = &D_800EC410_game.roomObjs[arg0->unk4];
     if (p->contact >= 0) {
         arg0->unk14 += 0x60;
         if (arg0->unk14 >= 0xB5) {
@@ -92,7 +92,7 @@ s32 Gimmick_TouchWheelUpdate_80090ADC(Struct90ADC *arg0) {
                 }
                 break;
             }
-            func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[arg0->unk8[i + 1]].mtx);
+            func_8002FCE0(&sp10, (MATRIX *)D_800B4E24_roomModels[arg0->unk8[i + 1]].mtx);
         }
     }
     return 0;

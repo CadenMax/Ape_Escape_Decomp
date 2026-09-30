@@ -16,7 +16,7 @@ typedef struct {
 
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 Camera_FocusFacing_80047380(void *arg0);
-extern u32 D_800E5560;
+extern u32 D_800E5560_padLeftMag;
 
 void Camera_TrackFocus_80048DF0(CameraActor *arg0) {
     ScratchStruct *sc;
@@ -28,12 +28,12 @@ void Camera_TrackFocus_80048DF0(CameraActor *arg0) {
         arg0->yawDiff -= 0x1000;
     }
     Camera_FocusFacing_80047380(arg0);
-    if ((u16)D_800E5560 >= 0x65) {
+    if ((u16)D_800E5560_padLeftMag >= 0x65) {
         arg0->moveFrames += (arg0->moveFrames < 0xFF);
     } else {
         arg0->moveFrames = 0;
     }
-    if (D_800E5560 == 0 && arg0->lastFocusX == (s16)sc->unk10 &&
+    if (D_800E5560_padLeftMag == 0 && arg0->lastFocusX == (s16)sc->unk10 &&
         arg0->lastFocusY == (s16)sc->unk1A && arg0->lastFocusZ == (s16)sc->unk14) {
         arg0->stillFrames += (arg0->stillFrames < 0xFF);
     } else {

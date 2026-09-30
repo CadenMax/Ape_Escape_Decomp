@@ -19,9 +19,9 @@ typedef struct {
 } Scratch;
 
 extern CameraCtl D_800E6990_cameraCtl;
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern CameraActor *D_800B4E00_cameras;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -60,12 +60,12 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
         var_s6 = 0x50;
     }
 
-    angle = D_800E53E0.stick.b[2] / 4;
-    if (D_800E53E0.held & 0x8000) {
+    angle = D_800E53E0_pad.stick.b[2] / 4;
+    if (D_800E53E0_pad.held & 0x8000) {
         angle -= 0x18;
     }
     rot = angle;
-    if (D_800E53E0.held & 0x2000) {
+    if (D_800E53E0_pad.held & 0x2000) {
         rot += 0x18;
     }
 
@@ -82,11 +82,11 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     actor->at.vz = temp;
     sp->unkC = temp;
 
-    pitch = actor->at.vy + D_800E53E0.stick.b[3] * 2;
-    if (D_800E53E0.held & 0x1000) {
+    pitch = actor->at.vy + D_800E53E0_pad.stick.b[3] * 2;
+    if (D_800E53E0_pad.held & 0x1000) {
         pitch += 0x100;
     }
-    if (D_800E53E0.held & 0x4000) {
+    if (D_800E53E0_pad.held & 0x4000) {
         pitch -= 0x100;
     }
     sp->unkA = pitch;
@@ -111,7 +111,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     D_800E6990_cameraCtl.unk33 = 0;
     Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E6990_cameraCtl.followCam], &sp->unk10, 0x333);
 
-    if (D_800EC410.playerMode == 1) {
+    if (D_800EC410_game.playerMode == 1) {
         Camera_CallStageObjHook_8004B5B0(2, actor);
         return;
     }

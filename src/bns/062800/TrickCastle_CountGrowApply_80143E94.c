@@ -20,7 +20,7 @@ typedef struct Cmd {
     s16 unk8;
 } Cmd;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 
 s32 TrickCastle_CountGrowApply_80143E94(Obj *arg0, Cmd *arg1) {
@@ -48,7 +48,7 @@ s32 TrickCastle_CountGrowApply_80143E94(Obj *arg0, Cmd *arg1) {
     }
     idx = arg0->unkE;
     if (idx >= 0) {
-        Matrix_FromScale_800147F0(&sp10, (MATRIX *)D_800B4E24[idx].mtx);
+        Matrix_FromScale_800147F0(&sp10, (MATRIX *)D_800B4E24_roomModels[idx].mtx);
     }
     return 0;
 }

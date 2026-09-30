@@ -25,11 +25,11 @@ typedef struct {
     s16 w;
 } Vec80069148;
 
-extern Struct800B99B0 D_800B99B0;
+extern Struct800B99B0 D_800B99B0_vramMoveList;
 extern void func_80028A58(Vec80069148 *, u16, u16);
 
 // Runs a list of VRAM rectangle copies (MoveImage); room-file section type 32
-// via Room_Enter, NULL clears the list (D_800B99B0).
+// via Room_Enter, NULL clears the list (D_800B99B0_vramMoveList).
 void Vram_MoveList_80069148(Struct80069148 *p) {
     Vec80069148 sp10;
     s32 type;
@@ -37,11 +37,11 @@ void Vram_MoveList_80069148(Struct80069148 *p) {
     s32 two;
 
     if (p == 0) {
-        D_800B99B0.count = 0;
-        D_800B99B0.ptr = 0;
+        D_800B99B0_vramMoveList.count = 0;
+        D_800B99B0_vramMoveList.ptr = 0;
         return;
     }
-    D_800B99B0.ptr = p;
+    D_800B99B0_vramMoveList.ptr = p;
     while (p->unk0 != 0) {
         type = p->unk0;
         one = 1;
@@ -64,7 +64,7 @@ void Vram_MoveList_80069148(Struct80069148 *p) {
         sp10.w = p->unkD;
         func_80028A58(&sp10, p->unk8, p->unkA);
     next:
-        D_800B99B0.count++;
+        D_800B99B0_vramMoveList.count++;
         p++;
     }
 }

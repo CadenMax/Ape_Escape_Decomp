@@ -25,11 +25,11 @@ typedef struct {
     u16 pad2;
 } PolyFT4;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 // Mode 0x15 menu only: draws a 3-frame animated 48x64 sprite at (0x10A, 0xBE) (frame = frame counter / 4 % 3) and a static 80-pixel-wide panel over it.
 s32 func_80139D08(void) {
-    PolyFT4 *p = (PolyFT4 *)D_800EC410.prim;
+    PolyFT4 *p = (PolyFT4 *)D_800EC410_game.prim;
 
     p->len = 9;
     p->code = 0x2D;
@@ -44,15 +44,15 @@ s32 func_80139D08(void) {
     p->x3 = 0x13A;
     p->y3 = 0xFE;
     p->u0 = 0xD0;
-    p->v0 = (D_800EC410.frame >> 2) % 3 << 6;
+    p->v0 = (D_800EC410_game.frame >> 2) % 3 << 6;
     p->u1 = 0xFF;
-    p->v1 = (D_800EC410.frame >> 2) % 3 << 6;
+    p->v1 = (D_800EC410_game.frame >> 2) % 3 << 6;
     p->u2 = 0xD0;
-    p->v2 = ((D_800EC410.frame >> 2) % 3 << 6) + 0x3F;
+    p->v2 = ((D_800EC410_game.frame >> 2) % 3 << 6) + 0x3F;
     p->u3 = 0xFF;
-    p->v3 = ((D_800EC410.frame >> 2) % 3 << 6) + 0x3F;
+    p->v3 = ((D_800EC410_game.frame >> 2) % 3 << 6) + 0x3F;
     {
-        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24m(ot, (u32)p << 8);
         setaddr24(p, t);
@@ -79,12 +79,12 @@ s32 func_80139D08(void) {
     p->u3 = 0x50;
     p->v3 = 0xBF;
     {
-        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24m(ot, (u32)p << 8);
         setaddr24(p, t);
     }
     p++;
-    D_800EC410.prim = (u8 *)p;
+    D_800EC410_game.prim = (u8 *)p;
     return 0;
 }

@@ -15,14 +15,14 @@ typedef struct {
     u32 xy3;
 } PolyF4;
 
-extern Game D_800EC410;
-extern MATRIX D_800EC3F0;
+extern Game D_800EC410_game;
+extern MATRIX D_800EC3F0_cameraRot;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// // Debug draw (callers gate it on ZAKO debug 'AreaDisp' D_800E78A5 >= 2): flat semi-transparent red POLY_F4, 2*w wide and h tall standing on pos, oriented by D_800EC3F0 and the view matrix
+// // Debug draw (callers gate it on ZAKO debug 'AreaDisp' D_800E78A5 >= 2): flat semi-transparent red POLY_F4, 2*w wide and h tall standing on pos, oriented by D_800EC3F0_cameraRot and the view matrix
 void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h) {
     SVECTOR v[4];
     u32 sxy[4];
@@ -32,7 +32,7 @@ void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h) {
     Tag *ot;
     s32 idx;
 
-    m = D_800EC3F0;
+    m = D_800EC3F0_cameraRot;
     v[0].vx = -w;
     v[0].vy = -h;
     v[0].vz = 0;
@@ -59,18 +59,18 @@ void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h) {
     gte_rtps();
     gte_stsxy(&sxy[3]);
     if ((u32)(otz - 1) < 0xFFF) {
-        p = (PolyF4 *)D_800EC410.prim;
-        idx = D_800EC410.bufIdx;
+        p = (PolyF4 *)D_800EC410_game.prim;
+        idx = D_800EC410_game.bufIdx;
         p->tag.len = 5;
         p->c0 = 0x290000FF;
         p->xy0 = sxy[0];
         p->xy1 = sxy[1];
         p->xy2 = sxy[2];
         p->xy3 = sxy[3];
-        ot = (Tag *)D_800EC410.db[idx].ot;
+        ot = (Tag *)D_800EC410_game.db[idx].ot;
         p->tag.addr = ot[otz].addr;
         ot[otz].addr = (u32)p;
         p++;
-        D_800EC410.prim = (u8 *)p;
+        D_800EC410_game.prim = (u8 *)p;
     }
 }

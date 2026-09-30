@@ -27,7 +27,7 @@ typedef struct Elem {
     u8 pad91[3];
 } Elem;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Elem D_80141D20[];
 
 void SpecterLand_BossSeekerSpawn_8013E1D0(s16 *pos, s32 type) {
@@ -59,8 +59,8 @@ void SpecterLand_BossSeekerSpawn_8013E1D0(s16 *pos, s32 type) {
                 break;
             case 4:
                 p->unk8E = 0;
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                p->unk8F = ((D_800AE9D0 >> 8) & 0xF) + 8;
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                p->unk8F = ((D_800AE9D0_rand1 >> 8) & 0xF) + 8;
                 break;
             }
             p->unk5C = 0;

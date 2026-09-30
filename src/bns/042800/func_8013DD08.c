@@ -2,7 +2,7 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 
 // // Room 0x10 gimmick init (table 0x8013E8C0, update func_8013DDD8): box mode 1; unk8 == 0 -> state 0, colFlags 0, kind axis bits cleared; else colFlags = unkA, kind axis 0x400 (unkA & 0xE) or 0x500, Gimmick_Trigger(unkC), state 2.
@@ -10,7 +10,7 @@ s32 func_8013DD08(SpawnEntry *arg0) {
     RoomObj *e;
     u16 tmp;
 
-    e = &D_800EC410.roomObjs[arg0->roomObj];
+    e = &D_800EC410_game.roomObjs[arg0->roomObj];
     e->flags = (e->flags & 0xFFF0) | 1;
     if (arg0->unk8 == 0) {
         arg0->state = 0;

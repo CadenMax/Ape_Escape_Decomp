@@ -14,7 +14,7 @@ extern void Zako_OrbitHome_80055E8C(Zako *, s32);
 extern void ZakoAI_Type2D_ApproachY_8013DE24(Zako *, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 
-// ZAKO type 0x2D (D_800AF430[0x2D]): circles its home and eases to home height.
+// ZAKO type 0x2D (D_800AF430_zakoHandlers[0x2D]): circles its home and eases to home height.
 void ZakoAI_Type2D_Update_8013DE78(Zako *actor) {
     if (((actor->flags.w >> 3) & 1) == 0) {
         actor->shadowSize = 0x32;

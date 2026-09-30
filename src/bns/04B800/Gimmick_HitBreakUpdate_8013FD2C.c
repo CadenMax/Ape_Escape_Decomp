@@ -13,11 +13,11 @@ typedef struct Ctrl {
     s16 unk16;
 } Ctrl;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 typedef struct { s16 v; } S16w;
-extern S16w D_800EC2F8;
-extern RoomModel *D_800B4E24;
-extern u16 D_800AE9D0;
+extern S16w D_800EC2F8_playerFloorObj;
+extern RoomModel *D_800B4E24_roomModels;
+extern u16 D_800AE9D0_rand1;
 
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -32,7 +32,7 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
     s32 i;
     SpawnEntry *e;
 
-    obj = &D_800EC410.roomObjs[c->unk4];
+    obj = &D_800EC410_game.roomObjs[c->unk4];
     switch (c->state) {
     case 0:
         if (obj->contact >= 0) {
@@ -43,16 +43,16 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
                 c->unk6 = 0;
                 Pad_Vibrate_8001418C(0, 1, 3);
                 EventCam_Start_8004D3BC(0);
-                D_800EC410.freezeFlags = 7;
-                D_800EC2F8.v = -1;
+                D_800EC410_game.freezeFlags = 7;
+                D_800EC2F8_playerFloorObj.v = -1;
                 if (obj->model >= 0) {
-                    D_800B4E24[obj->model].areaMask = 0;
+                    D_800B4E24_roomModels[obj->model].areaMask = 0;
                     Effect_Break_8006AAC0(obj, obj->model, 1);
                 }
             }
-        } else if (D_800EC410.frame % 10 == 0) {
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            Sound_PlaySEAt_80087AF8(((D_800AE9D0 >> 8) & 3) + 0xB5, obj);
+        } else if (D_800EC410_game.frame % 10 == 0) {
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            Sound_PlaySEAt_80087AF8(((D_800AE9D0_rand1 >> 8) & 3) + 0xB5, obj);
         }
         break;
     case 1:
@@ -60,18 +60,18 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
             c->state = 2;
             for (i = 1; i < 4; i++) {
                 if (c->list[i] >= 0) {
-                    o2 = &D_800EC410.roomObjs[c->list[i]];
+                    o2 = &D_800EC410_game.roomObjs[c->list[i]];
                     o2->flags = (o2->flags & 0xFFF0) | 1;
                 }
             }
             if (c->unk14 >= 0) {
-                e = &D_800EC410.spawnEntries[c->unk14];
+                e = &D_800EC410_game.spawnEntries[c->unk14];
                 e->unkA = 0;
             }
         } else {
             for (i = 1; i < 4; i++) {
                 if (c->list[i] >= 0) {
-                    o2 = &D_800EC410.roomObjs[c->list[i]];
+                    o2 = &D_800EC410_game.roomObjs[c->list[i]];
                     if (o2->unk2C > 0) {
                         o2->unk2C++;
                     } else {
@@ -83,7 +83,7 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
                 }
             }
             if (c->unk14 >= 0) {
-                e = &D_800EC410.spawnEntries[c->unk14];
+                e = &D_800EC410_game.spawnEntries[c->unk14];
                 e->unkA = c->unk14 - c->unk14 * c->unk6 / 90;
             }
         }

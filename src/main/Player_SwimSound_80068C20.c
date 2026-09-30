@@ -9,8 +9,8 @@ typedef struct {
 } Snd;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern s32 D_800E5538;
+extern Game D_800EC410_game;
+extern s32 D_800E5538_padHeld;
 extern Snd D_800F5290;
 
 extern int abs(int);
@@ -21,9 +21,9 @@ void Player_SwimSound_80068C20(void) {
     s32 id = 0;
 
     if (D_800EC2A0_player.state == 0x47) {
-        if (D_800EC410.unk815A != 0xB) {
+        if (D_800EC410_game.unk815A != 0xB) {
             id = 0x73;
-            if (D_800E5538 & 0xA)
+            if (D_800E5538_padHeld & 0xA)
                 id = 0x3F;
         }
     } else {

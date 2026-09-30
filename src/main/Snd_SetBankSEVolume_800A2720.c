@@ -26,13 +26,13 @@ typedef struct SpuRegs {
     u16 unk1BA;
 } SpuRegs;
 
-extern E1240 D_800E1240[];
-extern Hdr *D_800E1930;
+extern E1240 D_800E1240_sndBanks[];
+extern Hdr *D_800E1930_sndBankHeader;
 extern u8 *D_800B4EA4;
-extern Prog *D_800B4EA0;
-extern SndVoice D_800E08B0[];
-extern SndCtl D_800F7680;
-extern SpuRegs *D_800E1934;
+extern Prog *D_800B4EA0_sndChannel;
+extern SndVoice D_800E08B0_sndVoices[];
+extern SndCtl D_800F7680_sndCtl;
+extern SpuRegs *D_800E1934_spuRegs;
 extern void Snd_UpdateVoiceVolume_800A09E0(u16);
 extern void Snd_SetMasterVolume_800A24C0(s32, s32);
 
@@ -45,10 +45,10 @@ s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol) {
     u16 t;
     s16 ret;
 
-    base = D_800E1240;
+    base = D_800E1240_sndBanks;
     e = &base[id];
     h = (Hdr *)e->unk4;
-    D_800E1930 = h;
+    D_800E1930_sndBankHeader = h;
     if (e->unk0 != 1) {
         goto fail;
     }
@@ -65,14 +65,14 @@ s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol) {
     D_800B4EA4 = e->unk4 + off;
     ret = *D_800B4EA4;
     *D_800B4EA4 = vol;
-    D_800B4EA0 = (Prog *)(e->unk4 + D_800E1930->unk20 + 0x10);
+    D_800B4EA0_sndChannel = (Prog *)(e->unk4 + D_800E1930_sndBankHeader->unk20 + 0x10);
     for (i = 0; i < 0x18; i++) {
-        D_800B4EA0->unkE = (D_800B4EA0->unk3 * vol) >> 7;
-        D_800B4EA0++;
+        D_800B4EA0_sndChannel->unkE = (D_800B4EA0_sndChannel->unk3 * vol) >> 7;
+        D_800B4EA0_sndChannel++;
     }
     for (i = 0; i < 0x18; i++) {
-        t = D_800E08B0[i].active;
-        if (t == 1 && D_800E08B0[i].isSE == t && D_800E08B0[i].bank == id) {
+        t = D_800E08B0_sndVoices[i].active;
+        if (t == 1 && D_800E08B0_sndVoices[i].isSE == t && D_800E08B0_sndVoices[i].bank == id) {
             Snd_UpdateVoiceVolume_800A09E0(i);
         }
     }
@@ -84,7 +84,7 @@ end:
 }
 
 s16 func_800A28D0(s16 a, s16 b) {
-    SndCtl *ctrl = &D_800F7680;
+    SndCtl *ctrl = &D_800F7680_sndCtl;
     s16 ret;
 
     if (a >= 0x100) {
@@ -106,15 +106,15 @@ end:
 }
 
 s16 func_800A2970(s16 a) {
-    SndCtl *ctrl = &D_800F7680;
+    SndCtl *ctrl = &D_800F7680_sndCtl;
     s16 ret;
 
     ret = -1;
     if (a < 0x100 && ctrl->fadeIn == 0) {
         ctrl->fadeOut = 1;
         ctrl->fadeLen = a;
-        ctrl->fadeOutL = D_800E1934->unk1B8 >> 8;
-        ctrl->fadeOutR = D_800E1934->unk1BA >> 8;
+        ctrl->fadeOutL = D_800E1934_spuRegs->unk1B8 >> 8;
+        ctrl->fadeOutR = D_800E1934_spuRegs->unk1BA >> 8;
         ret = 0;
     }
     return ret;

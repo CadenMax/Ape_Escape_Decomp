@@ -44,8 +44,8 @@ typedef struct Unk2 {
 extern Unk D_80142260[1];
 extern Unk D_801422F8;
 extern Unk2 D_80141880;
-extern s16 D_800E6A7E;
-extern u8 D_800AF920;
+extern s16 D_800E6A7E_zako0Status;
+extern u8 D_800AF920_stageActorOff;
 
 extern s32 Save_ProgressByte_8009648C(s32);
 extern void SpecterLand_BindModel_8013D440(s32, Unk *, void *);
@@ -57,16 +57,16 @@ extern void SpecterLand_BossSeekersInit_8013E14C(void);
 extern void SpecterLand_BossWreckInit_8013EC5C(void);
 extern void SpecterLand_BossDebrisClear_8013D8BC(void);
 extern void SpecterLand_BossLoopSEReset_8013DF28(void);
-// Room 0x46 stage-actor init: skipped (D_800AF920 = 1) once Save_ProgressByte(8) == 5; the fight itself starts from Gimmick_BossGateUpdate after cutscene 7.
+// Room 0x46 stage-actor init: skipped (D_800AF920_stageActorOff = 1) once Save_ProgressByte(8) == 5; the fight itself starts from Gimmick_BossGateUpdate after cutscene 7.
 void SpecterLand_BossInit_8013DF90(void) {
     s32 i;
     Unk *p;
 
     if (Save_ProgressByte_8009648C(8) == 5) {
-        D_800AF920 = 1;
+        D_800AF920_stageActorOff = 1;
         return;
     }
-    D_800E6A7E = 0;
+    D_800E6A7E_zako0Status = 0;
     for (i = 0, p = D_80142260; i < 1; i++, p++) {
         SpecterLand_BindModel_8013D440(i, p, &p->unk74);
         p->unk87 = 5;

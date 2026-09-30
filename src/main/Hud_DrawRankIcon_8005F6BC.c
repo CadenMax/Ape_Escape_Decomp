@@ -10,14 +10,14 @@ typedef struct {
     u32 wh;
 } Packet;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
 void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr) {
     s32 n = 0;
-    Packet *p = D_800EC410.prim;
-    u32 *ot = &((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx].ot[0x1000];
+    Packet *p = D_800EC410_game.prim;
+    u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[0x1000];
 
     if (arr[0] >= v)
         n = 0x1F5;
@@ -35,6 +35,6 @@ void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr) {
         p->uv = 0xE090;
         addp(ot, p);
         p++;
-        D_800EC410.prim = p;
+        D_800EC410_game.prim = p;
     }
 }

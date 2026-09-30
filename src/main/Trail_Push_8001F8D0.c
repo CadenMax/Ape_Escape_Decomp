@@ -21,15 +21,15 @@ typedef struct {
     Buf8 hi;
 } Src;
 
-extern Pool D_800B8B70;
+extern Pool D_800B8B70_trail;
 extern Src D_800F51E0_gadgets;
 
 void Trail_Push_8001F8D0(void) {
     s32 idx;
 
-    idx = (D_800B8B70.count + 1) % 12;
-    D_800B8B70.items[idx].lo = D_800F51E0_gadgets.lo;
-    D_800B8B70.items[idx].hi = D_800F51E0_gadgets.hi;
-    D_800B8B70.items[idx].unk10 = 0xFF;
-    D_800B8B70.count = idx;
+    idx = (D_800B8B70_trail.count + 1) % 12;
+    D_800B8B70_trail.items[idx].lo = D_800F51E0_gadgets.lo;
+    D_800B8B70_trail.items[idx].hi = D_800F51E0_gadgets.hi;
+    D_800B8B70_trail.items[idx].unk10 = 0xFF;
+    D_800B8B70_trail.count = idx;
 }

@@ -2,7 +2,7 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s32 Gimmick_ActorInBox_8008EC38(RoomObj *, s16, s16 *);
 extern void SwingDoor_SetModelAngle_8008F3E8(SpawnEntry *, s16);
@@ -12,7 +12,7 @@ extern void SwingDoor_RotateBox_8008EDDC(RoomObj *, s16, s32);
 s32 SwingDoor_Update_8008E9EC(SpawnEntry *arg0) {
     RoomObj *e;
 
-    e = &D_800EC410.roomObjs[arg0->roomObj];
+    e = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 3:
         if (Gimmick_ActorInBox_8008EC38(e, 0, &arg0->unkE) != 0) {

@@ -10,7 +10,7 @@ typedef struct {
     u16 w, h;
 } Sprt;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -19,8 +19,8 @@ void Radar_DrawStatPips_80060244(s32 kind, s32 n) {
     s32 x = 0x128;
     s32 clut;
     s32 y;
-    Sprt *p = D_800EC410.prim;
-    u32 *ot = &((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx].ot[0x1000];
+    Sprt *p = D_800EC410_game.prim;
+    u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[0x1000];
 
     y = kind * 16 + 32;
     if (kind == 0)
@@ -46,5 +46,5 @@ void Radar_DrawStatPips_80060244(s32 kind, s32 n) {
         addp(ot, p);
         p++;
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

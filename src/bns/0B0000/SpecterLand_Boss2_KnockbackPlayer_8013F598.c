@@ -21,7 +21,7 @@ typedef struct {
 extern StructA D_80144BE8;
 extern Player D_800EC2A0_player;
 extern u8 D_8014420C[];
-extern u8 D_800B4E48[];
+extern u8 D_800B4E48_playerBodyPoint[];
 
 extern s32 func_80030200(SVECTOR *a, SVECTOR *b);
 extern void Effect_SpawnRings_800702E4(SVECTOR *a, void *b, s32 c, s32 d, s32 e);
@@ -66,7 +66,7 @@ void SpecterLand_Boss2_KnockbackPlayer_8013F598(StructB *arg0) {
             sp20.vx = 0;
             sp20.vz = 0x10B8;
             Effect_SpawnRings_800702E4(&sp20, D_8014420C, 1, 0, 0);
-            Effect_Spawn_80069918(0x112, D_800B4E48);
+            Effect_Spawn_80069918(0x112, D_800B4E48_playerBodyPoint);
             Sound_PlaySE_800878D0(0x82);
             Sound_PlaySE_800878D0(0x4B);
         }

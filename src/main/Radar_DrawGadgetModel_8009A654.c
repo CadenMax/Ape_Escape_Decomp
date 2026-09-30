@@ -24,9 +24,9 @@ typedef struct Unk9A654 {
     s16 unk2;
 } Unk9A654;
 
-extern Game D_800EC410;
-extern UnkEC140 D_800EC140;
-extern s32 D_800E7DC0[];
+extern Game D_800EC410_game;
+extern UnkEC140 D_800EC140_radarModel;
+extern s32 D_800E7DC0_projVerts[];
 extern MATRIX D_800E7980_viewMatrix;
 
 extern void Model_ProjectRigid_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
@@ -53,12 +53,12 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 
     s32 y;
     s32 z;
 
-    entry = D_800EC410.db[D_800EC410.bufIdx].ot;
-    Model_ProjectRigid_800161E0((UnkArg80039E70 *)&D_800EC140, (UnkE9D20 *)arg0, D_800E7DC0);
-    Model_Draw_80017CF4(entry, D_800E7DC0, (UnkArg80039E70 *)&D_800EC140);
+    entry = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    Model_ProjectRigid_800161E0((UnkArg80039E70 *)&D_800EC140_radarModel, (UnkE9D20 *)arg0, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, (UnkArg80039E70 *)&D_800EC140_radarModel);
     func_8002FB20(arg1);
     func_8002FB50(arg1);
-    func_80031250(D_800EC140.unkC + 0x140, &sp10, &sp58);
+    func_80031250(D_800EC140_radarModel.unkC + 0x140, &sp10, &sp58);
     Matrix_Identity_8004639C(&sp18);
     sp18.t[0] = 4;
     sp18.t[1] = 0x80;
@@ -66,8 +66,8 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 
     func_80030A50(arg3, &sp18);
     func_800308B0(0x400, &sp18);
     func_8002FF70(arg0, &sp18, &sp18);
-    Model_ProjectRigid_800161E0(&D_800EC140.unk10[13], (UnkE9D20 *)&sp18, D_800E7DC0);
-    Model_Draw_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[13]);
+    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[13], (UnkE9D20 *)&sp18, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel.unk10[13]);
     Matrix_Identity_8004639C(&sp18);
     sp18.t[0] = 4;
     sp18.t[1] = 0x80;
@@ -75,8 +75,8 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 
     func_80030A50(arg3, &sp18);
     func_800308B0(-0x400, &sp18);
     func_8002FF70(arg0, &sp18, &sp18);
-    Model_ProjectRigid_800161E0(&D_800EC140.unk10[13], (UnkE9D20 *)&sp18, D_800E7DC0);
-    Model_Draw_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[13]);
+    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[13], (UnkE9D20 *)&sp18, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel.unk10[13]);
     x = sp10.vx;
     y = sp10.vy;
     z = sp10.vz;
@@ -93,7 +93,7 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 
     sp18.t[1] = y;
     sp18.t[2] = z;
     func_8002FF70(&D_800E7980_viewMatrix, &sp18, &sp18);
-    Model_ProjectRigid_800161E0(&D_800EC140.unk10[12], (UnkE9D20 *)&sp18, D_800E7DC0);
-    Model_Draw_80017CF4(entry, D_800E7DC0, &D_800EC140.unk10[12]);
-    Model_ProjectRigid_800161E0(&D_800EC140.unk10[14], (UnkE9D20 *)&sp18, D_800E7DC0);
+    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[12], (UnkE9D20 *)&sp18, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel.unk10[12]);
+    Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[14], (UnkE9D20 *)&sp18, D_800E7DC0_projVerts);
 }

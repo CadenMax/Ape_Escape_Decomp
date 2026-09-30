@@ -2,8 +2,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern u8 *D_800B4E24;
+extern Game D_800EC410_game;
+extern u8 *D_800B4E24_roomModels;
 
 extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 extern void Gimmick_SwapModel_80090F34(s16, s16, s16, s32);
@@ -16,7 +16,7 @@ s32 TouchSwitch_Init_80090450(SpawnEntry *arg0) {
     u16 temp_a0;
     RoomObj *temp_s3;
 
-    temp_s3 = &D_800EC410.roomObjs[arg0->roomObj];
+    temp_s3 = &D_800EC410_game.roomObjs[arg0->roomObj];
     temp_a0 = arg0->unk8;
     if ((u32) (temp_a0 - 0x2A) < 4U) {
         if (arg0->unkA == 0) {
@@ -46,7 +46,7 @@ s32 TouchSwitch_Init_80090450(SpawnEntry *arg0) {
         if (arg0->unkE >= 0 && arg0->unk10 >= 0 && arg0->unk12 >= 0) {
             temp_v1 = temp_s3->model;
             if (temp_v1 >= 0) {
-                RoomModel_BindFromTable_80015CE8(D_800B4E24 + (temp_v1 << 5), var_s2);
+                RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + (temp_v1 << 5), var_s2);
             }
         }
     }

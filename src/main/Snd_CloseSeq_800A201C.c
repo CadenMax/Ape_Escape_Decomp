@@ -1,13 +1,13 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_800F5B80[];
+extern SndSeq D_800F5B80_sndSeqs[];
 
 s16 Snd_CloseSeq_800A201C(s16 arg0) {
     SndSeq *p;
     s16 ret;
 
-    p = D_800F5B80;
+    p = D_800F5B80_sndSeqs;
     p += arg0;
     if (p->playing == 0) {
         goto zero;

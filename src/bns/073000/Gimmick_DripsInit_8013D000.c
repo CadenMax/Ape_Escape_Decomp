@@ -48,7 +48,7 @@ typedef struct SndSlot {
     /* 0x1C */ s8 pad1C[4];
 } SndSlot;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_801418F0;
 extern SndSlot D_801414F0[];
 
@@ -61,7 +61,7 @@ s32 Gimmick_DripsInit_8013D000(Actor *arg0) {
     s16 tmp;
 
     D_801418F0 = 0;
-    hdr = D_800EC410.soundHeader;
+    hdr = D_800EC410_game.soundHeader;
     ent = hdr->unk8;
     if ((hdr->unk0 != 0x452E) || (hdr->unk2 != 0x46)) {
         return 1;

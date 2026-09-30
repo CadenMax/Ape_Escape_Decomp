@@ -7,16 +7,16 @@ typedef struct {
     short entries[4];
 } Task;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 // Room 0x41 gimmick init: if entry unk8 is already set, clears its room object's motion bits (kind &= 0xFF) and sets flag 0x8000 on the room objects of entries unkC / unkE.
 int func_8013D46C(Task *task)
 {
-    RoomObj *object = D_800EC410.roomObjs;
+    RoomObj *object = D_800EC410_game.roomObjs;
     SpawnEntry *entry;
     int i;
     task->counter = 0;
-    entry = &D_800EC410.spawnEntries[task->entries[0]];
+    entry = &D_800EC410_game.spawnEntries[task->entries[0]];
     object += task->object;
     if (entry->state == 0) {
         task->state = 0;
@@ -25,8 +25,8 @@ int func_8013D46C(Task *task)
         object->kind &= 0xFF;
         for (i = 0; i < 2; i++) {
             if (task->entries[i + 2] >= 0) {
-                SpawnEntry *linked = &D_800EC410.spawnEntries[task->entries[i + 2]];
-                object = &D_800EC410.roomObjs[linked->roomObj];
+                SpawnEntry *linked = &D_800EC410_game.spawnEntries[task->entries[i + 2]];
+                object = &D_800EC410_game.roomObjs[linked->roomObj];
                 object->flags |= 0x8000;
             }
         }

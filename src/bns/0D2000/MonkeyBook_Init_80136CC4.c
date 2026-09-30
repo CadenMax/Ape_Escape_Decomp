@@ -47,7 +47,7 @@ extern u8 D_80139468[];
 extern u8 D_80139470[];
 extern u8 *D_80139478;
 extern Model *D_8013947C;
-extern Save D_800F4410;
+extern Save D_800F4410_gameHi;
 extern Context D_800EC060;
 extern char D_800E7980_viewMatrix[];
 
@@ -99,7 +99,7 @@ s32 MonkeyBook_Init_80136CC4(void) {
     D_801391BE = 0;
     D_801391BA = 0;
     for (i = 0; D_80139200[i] < 25; i++) {
-        if (D_80139214[D_800F4410.unk2D5 + D_800F4410.unk2D4 * 3] == D_80139200[i]) {
+        if (D_80139214[D_800F4410_gameHi.unk2D5 + D_800F4410_gameHi.unk2D4 * 3] == D_80139200[i]) {
             D_801391BA = i;
             break;
         }

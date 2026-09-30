@@ -29,7 +29,7 @@ typedef struct Other {
 extern Thing D_80144570[];
 extern Tbl D_80143AA4[];
 extern Other D_80143EF8;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -43,8 +43,8 @@ void TVTower_Boss_StartGroundWaves_8013ED18(s16 *arg0) {
     if (D_80144570[0].flag == 0) {
         i = 1;
         e = D_80144570;
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        r = D_800AE9D0 >> 8;
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        r = D_800AE9D0_rand1 >> 8;
         t = &D_80143AA4[(r * 3) >> 8];
         do {
             e->flag = 1;

@@ -30,7 +30,7 @@ typedef struct {
 extern Tbl D_80141394;
 extern Spark D_801418A0[8];
 extern Player D_800EC2A0_player;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80141640[];
 extern u8 D_80142260[];
 
@@ -56,12 +56,12 @@ void SpecterLand_BossBombsUpdate_8013F6F8(void) {
     for (; i < 8; i++, p++) {
         if (p->unk84 != 0) {
             if (p->z >= -0x1917 || D_800EC2A0_player.posZ - 0x400 < p->z) {
-                r = D_800AE9D0 * 5 + 1;
-                D_800AE9D0 = r;
+                r = D_800AE9D0_rand1 * 5 + 1;
+                D_800AE9D0_rand1 = r;
                 r >>= 8;
                 p->unk8A += (r & 3) + 5;
-                r = D_800AE9D0 * 5 + 1;
-                D_800AE9D0 = r;
+                r = D_800AE9D0_rand1 * 5 + 1;
+                D_800AE9D0_rand1 = r;
                 r >>= 8;
                 p->unk8C += (r & 1) + 1;
             }

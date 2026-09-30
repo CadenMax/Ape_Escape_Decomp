@@ -58,14 +58,14 @@ typedef struct {
     H16 unk2;
 } Wind;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Wind D_8013FEE8;
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 extern MATRIX D_800E7980_viewMatrix;
 extern Drop D_8013F7B8[];
-extern u8 D_800E69C8;
-extern s32 D_800EC310;
+extern u8 D_800E69C8_camRadarView;
+extern s32 D_800EC310_playerStateFlags;
 
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern u16 Room_AreaAt_80079858(s32, s32, s32);
@@ -91,10 +91,10 @@ s32 Gimmick_RainUpdate_8013E950(void) {
     u16 r0;
     u16 r1;
 
-    sp->cam = D_800EC410.cameraEye;
-    sp->pos.vx = D_800EC410.cameraAt.vx - sp->cam.vx;
-    sp->pos.vy = D_800EC410.cameraAt.vy - sp->cam.vy;
-    sp->pos.vz = D_800EC410.cameraAt.vz - sp->cam.vz;
+    sp->cam = D_800EC410_game.cameraEye;
+    sp->pos.vx = D_800EC410_game.cameraAt.vx - sp->cam.vx;
+    sp->pos.vy = D_800EC410_game.cameraAt.vy - sp->cam.vy;
+    sp->pos.vz = D_800EC410_game.cameraAt.vz - sp->cam.vz;
     wx = D_8013FEE8.unk0.u;
     wz = D_8013FEE8.unk2.u;
     func_80030200(&sp->pos, &sp->pos);
@@ -102,20 +102,20 @@ s32 Gimmick_RainUpdate_8013E950(void) {
     sp->cam.vy += sp->pos.vy >> 2;
     sp->cam.vz += sp->pos.vz >> 2;
     k = Room_AreaAt_80079858(sp->cam.vx, sp->cam.vy + 0x1F4, sp->cam.vz) >> 12;
-    if ((D_800E69C8 == 1 && k != 0) || (D_800EC310 & 0xF0) == 0xC0 || ((D_800EC310 & 0xF0) == 0x40 && k != 0)) {
+    if ((D_800E69C8_camRadarView == 1 && k != 0) || (D_800EC310_playerStateFlags & 0xF0) == 0xC0 || ((D_800EC310_playerStateFlags & 0xF0) == 0x40 && k != 0)) {
         lim = -0x80D;
     } else {
         lim = -0xA0D;
     }
     D_8013FEE8.unk2.s = -3;
     D_8013FEE8.unk0.s = -3;
-    sp->seed0 = D_800AE9D0;
-    sp->seed1 = D_800AE9D2;
+    sp->seed0 = D_800AE9D0_rand1;
+    sp->seed1 = D_800AE9D2_rand2;
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     i = 0xE5;
-    p = (PolyFT4 *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = (PolyFT4 *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     d = D_8013F7B8;
     for (; i >= 0; i--, d++) {
         if (d->flag == 0) {
@@ -207,8 +207,8 @@ kill:
             goto kill;
         }
     }
-    D_800EC410.prim = (u8 *)p;
-    D_800AE9D0 = sp->seed0;
-    D_800AE9D2 = sp->seed1;
+    D_800EC410_game.prim = (u8 *)p;
+    D_800AE9D0_rand1 = sp->seed0;
+    D_800AE9D2_rand2 = sp->seed1;
     return 0;
 }

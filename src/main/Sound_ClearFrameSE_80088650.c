@@ -6,14 +6,14 @@ typedef struct Struct800BF6D0 {
     s32 unk4;
 } Struct800BF6D0;
 
-extern Struct800BF6D0 D_800BF6D0[12];
+extern Struct800BF6D0 D_800BF6D0_frameSEs[12];
 
 s32 Sound_ClearFrameSE_80088650(void) {
     s32 i;
 
     for (i = 0; i < 12; i++) {
-        D_800BF6D0[i].unk0 = -1;
-        D_800BF6D0[i].unk2 = 0;
+        D_800BF6D0_frameSEs[i].unk0 = -1;
+        D_800BF6D0_frameSEs[i].unk2 = 0;
     }
     return 0;
 }

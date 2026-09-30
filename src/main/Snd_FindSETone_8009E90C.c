@@ -15,9 +15,9 @@ typedef struct {
     s32 unk8;
 } Ent;
 
-extern Ent D_800E1240[];
-extern SndCtl D_800F7680;
-extern Hdr *D_800E1930;
+extern Ent D_800E1240_sndBanks[];
+extern SndCtl D_800F7680_sndCtl;
+extern Hdr *D_800E1930_sndBankHeader;
 extern u16 *D_800E192C;
 extern u8 *D_800E1918;
 extern u8 *D_800E1920;
@@ -29,13 +29,13 @@ s32 Snd_FindSETone_8009E90C(u8 id, u8 prog, u8 key) {
     s32 off;
     s32 ret;
 
-    s = &D_800F7680;
-    h = D_800E1240[id].unk4;
+    s = &D_800F7680_sndCtl;
+    h = D_800E1240_sndBanks[id].unk4;
     s->bank = h;
-    D_800E1930 = h;
+    D_800E1930_sndBankHeader = h;
     off = h->unk20;
     D_800E192C = t = (u16 *)((u8 *)h + h->unk1C);
-    if (off != -1 && !(id & 0x80) && s->seVoiceMax != 0 && D_800E1240[id].unk0 == 1 && t[0] >= prog) {
+    if (off != -1 && !(id & 0x80) && s->seVoiceMax != 0 && D_800E1240_sndBanks[id].unk0 == 1 && t[0] >= prog) {
         u32 sh = 1;
         u32 hf;
         if (t[prog + 1] != 0xFFFF && t[t[prog + 1] >> sh] >= key) {

@@ -11,14 +11,14 @@ typedef struct {
     s32 unk10;
 } Unk800B36E0;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Rect D_800A6544;
 extern Unk800B36E0 D_800B36E0;
 extern s32 D_800B3694_debugSceneNames[];
 extern s32 D_800B36C0_debugDemoNames[];
-extern s32 D_800B36D8;
-extern s32 D_800B36DC;
-extern s32 D_800B3690;
+extern s32 D_800B36D8_debugSceneIdx;
+extern s32 D_800B36DC_debugDemoIdx;
+extern s32 D_800B3690_debugMinigameCursor;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -44,8 +44,8 @@ extern void Cd_Manage_800125B8(void);
 
 // Game mode 6, a debug "MINI GAME" menu (only reachable from the title's dead
 // debug exit -4). Rows SKI / BOXING run Minigame_Run; Select leaves (999).
-// Result 3 plays cutscene D_800B3694_debugSceneNames[D_800B36D8] and result 4
-// attract demo D_800B36DC, but those rows are unreachable: the cursor wraps at 2.
+// Result 3 plays cutscene D_800B3694_debugSceneNames[D_800B36D8_debugSceneIdx] and result 4
+// attract demo D_800B36DC_debugDemoIdx, but those rows are unreachable: the cursor wraps at 2.
 s32 DebugMinigameMenu_Main_8008D2D0(void) {
     Rect sp10;
     u8 unused[8];
@@ -57,12 +57,12 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
-    D_800EC410.db[1].draw.isbg = 1;
-    D_800EC410.db[0].draw.isbg = 1;
-    D_800EC410.bufIdx = 0;
-    D_800B36E0.unkC = D_800B3694_debugSceneNames[D_800B36D8];
-    D_800B36E0.unk10 = D_800B36C0_debugDemoNames[D_800B36DC];
-    D_800B3690 = 0;
+    D_800EC410_game.db[1].draw.isbg = 1;
+    D_800EC410_game.db[0].draw.isbg = 1;
+    D_800EC410_game.bufIdx = 0;
+    D_800B36E0.unkC = D_800B3694_debugSceneNames[D_800B36D8_debugSceneIdx];
+    D_800B36E0.unk10 = D_800B36C0_debugDemoNames[D_800B36DC_debugDemoIdx];
+    D_800B3690_debugMinigameCursor = 0;
     for (;;) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
@@ -73,10 +73,10 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         }
         func_800286EC(0);
         func_8002E540(0);
-        D_800EC410.frame++;
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx]);
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        D_800EC410_game.frame++;
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
     if (r != 999) {
       if (r < 2) {
@@ -86,22 +86,22 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         case 3:
             Cd_ReadFile_800112E4(0x180, 0x80136000);
             Cd_Sync_8001256C(0);
-            func_80136074(D_800B36D8);
-            D_800EC410.gameMode = r;
+            func_80136074(D_800B36D8_debugSceneIdx);
+            D_800EC410_game.gameMode = r;
             break;
         case 2:
             Cd_ReadFile_800112E4(0x1AB, 0x80136000);
             Cd_Sync_8001256C(0);
             GalaxyMonkey_Main_80137694();
-            D_800EC410.gameMode = 3;
+            D_800EC410_game.gameMode = 3;
             break;
         case 4:
-            D_800EC410.room = (v = *(u16 *)&D_800B36DC) + 0x63;
-            { s32 a = D_800EC410.room;
-            do { D_800EC410.gameMode = 0x24; } while (0);
-            D_800EC410.demoIdx = v;
+            D_800EC410_game.room = (v = *(u16 *)&D_800B36DC_debugDemoIdx) + 0x63;
+            { s32 a = D_800EC410_game.room;
+            do { D_800EC410_game.gameMode = 0x24; } while (0);
+            D_800EC410_game.demoIdx = v;
             Game_ResetActors_80010B50(a, v); }
-            Load_StartTable_80011104(1, D_800EC410.room);
+            Load_StartTable_80011104(1, D_800EC410_game.room);
             for (;;) {
                 r = Load_Poll_800116C0();
                 if (r != 0) {
@@ -114,7 +114,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         }
       }
     } else {
-        D_800EC410.gameMode = 3;
+        D_800EC410_game.gameMode = 3;
     }
     return 0;
 }

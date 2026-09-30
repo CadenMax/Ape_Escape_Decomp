@@ -9,7 +9,7 @@ typedef struct {
 } Unk8001D4C8;
 
 extern s32 D_800EA120[];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_800AE940[];
 
 void Model_RainbowColours_8001D4C8(Unk8001D4C8 *arg0, s32 count) {
@@ -19,7 +19,7 @@ void Model_RainbowColours_8001D4C8(Unk8001D4C8 *arg0, s32 count) {
     s32 v;
 
     dst = D_800EA120;
-    base = D_800EC410.frame;
+    base = D_800EC410_game.frame;
     for (i = 0; i < count; i++) {
         v = base + arg0->unk2;
         arg0++;

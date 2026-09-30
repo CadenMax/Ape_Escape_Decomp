@@ -18,7 +18,7 @@ typedef struct Obj {
     void *unk18;
 } Obj;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 *D_80140870[];
 extern u16 *D_80140898[];
 extern void Model_BindAuto_80015BC0(Obj *, void *);
@@ -30,11 +30,11 @@ void SpecterLand_Boss1_BindPartModel_8013D10C(s32 arg0, Obj *arg1, void **arg2) 
     u8 *q;
     u8 *base;
 
-    h = D_800EC410.zakoData;
+    h = D_800EC410_game.zakoData;
     base = (u8 *)h + h->unk8;
     D_80140870[arg0] = (u8 *)h + ((Elem *)(base + (arg0 * 0x20)))->unk18;
     e = (Elem *)(base + (arg0 * 0x20));
-    D_80140898[arg0] = p = (u16 *)((u8 *)D_800EC410.zakoData + e->unk1C);
+    D_80140898[arg0] = p = (u16 *)((u8 *)D_800EC410_game.zakoData + e->unk1C);
     q = (u8 *)p + 4;
     *arg2 = q;
     arg1->unk18 = q + (*p * 4);

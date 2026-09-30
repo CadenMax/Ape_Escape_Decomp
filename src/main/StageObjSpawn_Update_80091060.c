@@ -4,7 +4,7 @@
 #include "roomobj.h"
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void StageObj_RequestBoard_8009B490(s32);
 
 s32 StageObjSpawn_Update_80091060(SpawnEntry *arg0) {
@@ -14,7 +14,7 @@ s32 StageObjSpawn_Update_80091060(SpawnEntry *arg0) {
     s32 r;
     s32 y;
 
-    e = &D_800EC410.roomObjs[arg0->roomObj];
+    e = &D_800EC410_game.roomObjs[arg0->roomObj];
     if (e->flags & 0x8000) {
         return 0;
     }

@@ -8,7 +8,7 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_800B1E04;
 
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
@@ -41,7 +41,7 @@ void func_8013D9A4(Zako *actor, s32 arg1, s32 arg2) {
             actor->velY = actor->velY + arg1;
         }
     } else {
-        m = D_800EC410.frame;
+        m = D_800EC410_game.frame;
         m = m % 30;
         if (m == 0 || m == 5) {
             sp18.x = actor->posX;

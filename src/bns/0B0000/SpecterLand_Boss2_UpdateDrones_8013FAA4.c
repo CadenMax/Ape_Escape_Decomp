@@ -31,8 +31,8 @@ typedef struct Obj {
 } Obj;
 
 extern Obj D_80144AA8[];
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 extern Player D_800EC2A0_player;
 extern u8 D_80144014[];
 extern T4 T_80143C50;
@@ -48,8 +48,8 @@ extern void SpecterLand_Boss2_FireBeam_8013E81C(Obj *, s32);
 extern s32 SpecterLand_Boss2_DrawPart_8013D1FC(Obj *, void *, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 
-#define RAND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
-#define RAND2() (D_800AE9D2 = D_800AE9D2 * 5 + 1)
+#define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
+#define RAND2() (D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1)
 
 void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
     SVECTOR v;

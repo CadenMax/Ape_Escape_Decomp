@@ -17,10 +17,10 @@ typedef struct Arg {
     s16 unk16;
 } Arg;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
-extern s16 D_800EC2F8;
+extern s16 D_800EC2F8_playerFloorObj;
 extern s32 D_80144630;
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern s32 Gimmick_ChainRidden_80094B28(s32);
@@ -32,20 +32,20 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
     SpawnEntry *e;
     RoomObj *th;
 
-    if (D_800EC410.playerMode == 8) {
+    if (D_800EC410_game.playerMode == 8) {
         return 0;
     }
-    if (D_800EC410.spawnEntries[18].state == 1) {
+    if (D_800EC410_game.spawnEntries[18].state == 1) {
         return 0;
     }
-    th = &D_800EC410.roomObjs[arg0->unk4];
-    e = &D_800EC410.spawnEntries[arg0->unk16];
+    th = &D_800EC410_game.roomObjs[arg0->unk4];
+    e = &D_800EC410_game.spawnEntries[arg0->unk16];
     if (e->state == 1) {
         arg0->unk2 = 1;
         if (D_80144630 < 0) {
             D_80144630 = Sound_PlayLooped_800879B8(0, 0xB1);
         }
-    } else if (D_800EC2F8 == arg0->unk4 || Gimmick_ChainRidden_80094B28(arg0->unk8) != 0) {
+    } else if (D_800EC2F8_playerFloorObj == arg0->unk4 || Gimmick_ChainRidden_80094B28(arg0->unk8) != 0) {
         arg0->unk2 = 2;
         if (D_80144630 < 0) {
             D_80144630 = Sound_PlayLooped_800879B8(0, 0xB1);
@@ -104,7 +104,7 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
         return 0;
     }
     if (th->model >= 0) {
-        D_800B4E24[th->model].posY = th->y;
+        D_800B4E24_roomModels[th->model].posY = th->y;
     }
     if (arg0->unk8 >= 0) {
         Gimmick_CarryLinked_80094C4C(arg0->unk8, th, arg0->unk10);

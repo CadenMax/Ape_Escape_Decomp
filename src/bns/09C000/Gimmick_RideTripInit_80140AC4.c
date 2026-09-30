@@ -19,8 +19,8 @@ typedef struct {
     s16 unk2;
 } Flag;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern Flag D_801434C0;
 extern Flag D_801434C4;
 
@@ -33,9 +33,9 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *arg0) {
     Node *node;
     s32 i;
 
-    obj = &D_800EC410.roomObjs[arg0->roomObj];
+    obj = &D_800EC410_game.roomObjs[arg0->roomObj];
     arg0->unk6 = 0;
-    if (D_800EC410.entrance == 0) {
+    if (D_800EC410_game.entrance == 0) {
         D_801434C0.unk0 = -1;
         D_801434C0.unk2 = 0;
         D_801434C4.unk0 = -1;
@@ -46,25 +46,25 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *arg0) {
         arg0->unkC = obj->unk22;
         if (arg0->unkA > 0) {
             do {
-                node = &((Node *)D_800EC410.pathNodes)[obj->unk22];
+                node = &((Node *)D_800EC410_game.pathNodes)[obj->unk22];
                 obj->unk22 = node->unkE;
                 i++;
             } while (i < arg0->unkA);
         }
-        D_800B4E24[obj->model].posX = node->unk0;
-        D_800B4E24[obj->model].posY = node->unk2;
-        D_800B4E24[obj->model].posZ = node->unk4;
+        D_800B4E24_roomModels[obj->model].posX = node->unk0;
+        D_800B4E24_roomModels[obj->model].posY = node->unk2;
+        D_800B4E24_roomModels[obj->model].posZ = node->unk4;
         obj->x = node->unk0;
         obj->y = node->unk2;
         obj->z = node->unk4;
         sp10.vx = -(node->unk6 << 12) / 36000;
         sp10.vy = -(node->unk8 << 12) / 36000;
         sp10.vz = -(node->unkA << 12) / 36000;
-        func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[obj->model].mtx);
+        func_8002FCE0(&sp10, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
     } else {
         arg0->state = 2;
         obj->unk22 = arg0->unkC;
-        D_800EC410.playerMode = 2;
+        D_800EC410_game.playerMode = 2;
         if (D_801434C0.unk0 < 0) {
             D_801434C0.unk0 = func_80088590(0, 0x50AD);
             D_801434C0.unk2 = 1;

@@ -28,7 +28,7 @@ typedef struct {
     u8 name[0x7A0];
 } Save;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 D_8013AF86;
 extern Entry D_8013B238[];
 extern s8 D_8013AF50[];
@@ -59,15 +59,15 @@ s32 MemCard_DrawSlotInfo_80138DD8(s32 arg0, s32 idx) {
     if (mode == 1) {
         MemCard_DrawIcon_80139484(0x11, x - 0x24, y);
         MemCard_DrawIcon_80139484(0x10, x - 0x24, y + 0x10);
-        ((Tpage *)D_800EC410.prim)->len = mode;
-        ((Tpage *)D_800EC410.prim)->code = 0xE1000208;
+        ((Tpage *)D_800EC410_game.prim)->len = mode;
+        ((Tpage *)D_800EC410_game.prim)->code = 0xE1000208;
         {
-            Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+            Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
-            setaddr24m(ot, (u32)D_800EC410.prim << 8);
-            setaddr24(D_800EC410.prim, t);
+            setaddr24m(ot, (u32)D_800EC410_game.prim << 8);
+            setaddr24(D_800EC410_game.prim, t);
         }
-        D_800EC410.prim += sizeof(Tpage);
+        D_800EC410_game.prim += sizeof(Tpage);
         MemCard_DrawText_80136000(D_8013B238[idx].name0, x + 0x1E, y, 1);
         MemCard_DrawText_80136000(D_8013B238[idx].name1, x + 0x1E, y + 0x10, 1);
     } else if (mode == 2) {
@@ -97,15 +97,15 @@ s32 MemCard_DrawSlotInfo_80138DD8(s32 arg0, s32 idx) {
         if (D_8013B238[idx].flags & 0x20) {
             MemCard_DrawIcon_80139484(0xA, x + 0x5A, y);
         }
-        ((Tpage *)D_800EC410.prim)->len = 1;
-        ((Tpage *)D_800EC410.prim)->code = 0xE1000208;
+        ((Tpage *)D_800EC410_game.prim)->len = 1;
+        ((Tpage *)D_800EC410_game.prim)->code = 0xE1000208;
         {
-            Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+            Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
-            setaddr24m(ot, (u32)D_800EC410.prim << 8);
-            setaddr24(D_800EC410.prim, t);
+            setaddr24m(ot, (u32)D_800EC410_game.prim << 8);
+            setaddr24(D_800EC410_game.prim, t);
         }
-        D_800EC410.prim += sizeof(Tpage);
+        D_800EC410_game.prim += sizeof(Tpage);
         MemCard_DrawText_80136000(D_8013B238[idx].name2, x + 0x48, y + 0x10, 1);
         MemCard_DrawText_80136000(D_8013B238[idx].name3, x - 0x10, y + 0x10, 1);
     } else {

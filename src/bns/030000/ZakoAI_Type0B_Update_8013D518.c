@@ -3,7 +3,7 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
@@ -29,8 +29,8 @@ void ZakoAI_Type0B_Update_8013D518(Zako *arg0) {
             Zako_FacePathPoint_8005868C(arg0, 1);
         }
         arg0->flags.w |= 0x40;
-        D_800EC410.roomObjs[arg0->roomObj].sizeX = 0xFA;
-        D_800EC410.roomObjs[arg0->roomObj].sizeZ = 0xFA;
+        D_800EC410_game.roomObjs[arg0->roomObj].sizeX = 0xFA;
+        D_800EC410_game.roomObjs[arg0->roomObj].sizeZ = 0xFA;
         arg0->anim = 0;
         arg0->animFrame = *arg0->animTable;
         arg0->flags.w |= 8;

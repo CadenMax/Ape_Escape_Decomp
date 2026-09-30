@@ -37,11 +37,11 @@ typedef struct {
     u8 unk3;
 } Arg0;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 extern u16 D_8013C800[];
 
 extern void Cutscene_BuildMatrix_801396E4(MATRIX *, s16 *, s32);
@@ -86,13 +86,13 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *arg0, s16 *arg1) {
     func_8002FB20(&m);
     func_8002FB50(&m);
     fp = func_800315F0();
-    ang = (D_800EC410.frame & 0xF) << 8;
+    ang = (D_800EC410_game.frame & 0xF) << 8;
     sp = (Scratch *)0x1F800000;
     sp->c8 = (func_8002FC40(ang) * 48) >> 12;
     sp->cC = (func_8002FB70(ang) * 48) >> 12;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     s = *arg1;
-    p = (PolyFT4 *)D_800EC410.prim;
+    p = (PolyFT4 *)D_800EC410_game.prim;
     for (j = 0; j < 4; j++) {
         k = -1;
         for (; k < 2; k += 2) {
@@ -107,24 +107,24 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *arg0, s16 *arg1) {
             sx = sp->sxy;
             sy = (s32)sp->sxy >> 16;
             if ((u32)(sp->otz - 1) < 0xFFF && (u16)(sx + 0x20) < 0x1C1 && sy >= -0x20 && sy < 0x121) {
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                base = j * 3 + (s16)(((D_800AE9D0 >> 8) & 7) + 2);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                e1 = base + (s32)(((D_800AE9D0 >> 8) & 0xF) * j) / 4;
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                e2 = base + (s32)(((D_800AE9D0 >> 8) & 0xF) * j) / 4;
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                base = j * 3 + (s16)(((D_800AE9D0_rand1 >> 8) & 7) + 2);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                e1 = base + (s32)(((D_800AE9D0_rand1 >> 8) & 0xF) * j) / 4;
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                e2 = base + (s32)(((D_800AE9D0_rand1 >> 8) & 0xF) * j) / 4;
                 w = (u32)((((u32)(e2 * s) >> 12) * fp) * 72960) / 92160 / sp->otz;
                 e1 = (u32)(e1 * s) >> 12;
                 h = (u32)(e1 * fp) / sp->otz;
-                r4 = D_800AE9D0 * 5 + 1;
-                D_800AE9D0 = r4;
+                r4 = D_800AE9D0_rand1 * 5 + 1;
+                D_800AE9D0_rand1 = r4;
                 r4 >>= 8;
-                r5 = D_800AE9D2 * 5 + 1;
+                r5 = D_800AE9D2_rand2 * 5 + 1;
                 xy0 = ((sy - w) << 16) | (((s16)sx - h) & 0xFFFF);
                 xy1 = ((sy - w) << 16) | (((s16)sx + h) & 0xFFFF);
                 xy2 = ((sy + w) << 16) | (((s16)sx - h) & 0xFFFF);
                 xy3 = ((sy + w) << 16) | (((s16)sx + h) & 0xFFFF);
-                D_800AE9D2 = r5;
+                D_800AE9D2_rand2 = r5;
                 r5 >>= 8;
                 ra = r4 & 0x1F;
                 rb = r5 & 0x1F;
@@ -165,5 +165,5 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *arg0, s16 *arg1) {
             }
         }
     }
-    D_800EC414 = (u8 *)p;
+    D_800EC414_gamePrim = (u8 *)p;
 }

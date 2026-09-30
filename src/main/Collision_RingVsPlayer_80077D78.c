@@ -28,7 +28,7 @@ typedef struct Node {
     struct Node *unkC;
 } Node;
 
-extern Node *D_800B21B8;
+extern Node *D_800B21B8_collisionHead;
 
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void Collision_GetCenter_80077C88(s16, Obj *, s16 *);
@@ -43,7 +43,7 @@ s32 Collision_RingVsPlayer_80077D78(s32 arg0, Node *arg1) {
     s32 k;
 
     pos = (s16 *)0x1F8000F0;
-    for (node = D_800B21B8; node != 0; ) {
+    for (node = D_800B21B8_collisionHead; node != 0; ) {
         if (node->unk0 != 1) {
             node = node->unkC;
             continue;

@@ -30,7 +30,7 @@ typedef struct {
     u8 clip;
 } Scratch;
 
-extern u8 *D_800EC414;
+extern u8 *D_800EC414_gamePrim;
 
 typedef union { Scratch *p; u32 i; } SP;
 
@@ -50,7 +50,7 @@ Pkt *Model_EmitG4_80018624(u32 *ot, Pkt *p, Vert *v) {
     u32 ec;
     u8 k7;
 
-    prim = D_800EC414;
+    prim = D_800EC414_gamePrim;
     ec = 0xE1000200;
     k7 = 7;
     cp = prim + 7;
@@ -345,6 +345,6 @@ loop:
         }
     } while (0);
     if ((p->code & 0xFC) == 0x38) goto loop;
-    D_800EC414 = prim;
+    D_800EC414_gamePrim = prim;
     return p;
 }

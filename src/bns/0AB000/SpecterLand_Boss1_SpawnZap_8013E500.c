@@ -14,7 +14,7 @@ typedef struct {
 
 extern Particle D_80140AB8[];
 extern u8 D_80140CF8;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 void SpecterLand_Boss1_SpawnZap_8013E500(SVECTOR *arg0, s32 arg1, s32 arg2, s8 arg3, s8 arg4) {
     Particle *p;
@@ -25,8 +25,8 @@ void SpecterLand_Boss1_SpawnZap_8013E500(SVECTOR *arg0, s32 arg1, s32 arg2, s8 a
     p->unk1D = 1;
     p->unk00 = *arg0;
     p->unk08 = arg1;
-    r = D_800AE9D0 * 5 + 1;
-    D_800AE9D0 = r;
+    r = D_800AE9D0_rand1 * 5 + 1;
+    D_800AE9D0_rand1 = r;
     p->unk1E = (r >> 4) & 0xFF0;
     p->unk20 = arg3;
     p->unk21 = arg4;
@@ -35,14 +35,14 @@ void SpecterLand_Boss1_SpawnZap_8013E500(SVECTOR *arg0, s32 arg1, s32 arg2, s8 a
         p->unk0C.vy = 0;
         p->unk0C.vz = 0;
     } else {
-        r = D_800AE9D0 * 5 + 1;
-        D_800AE9D0 = r;
+        r = D_800AE9D0_rand1 * 5 + 1;
+        D_800AE9D0_rand1 = r;
         p->unk0C.vx = ((r >> 8) & 0x1F) - 0x10;
-        r = D_800AE9D0 * 5 + 1;
-        D_800AE9D0 = r;
+        r = D_800AE9D0_rand1 * 5 + 1;
+        D_800AE9D0_rand1 = r;
         p->unk0C.vy = ((r >> 8) & 0xF) - 7;
-        r = D_800AE9D0 * 5 + 1;
-        D_800AE9D0 = r;
+        r = D_800AE9D0_rand1 * 5 + 1;
+        D_800AE9D0_rand1 = r;
         p->unk0C.vz = ((r >> 8) & 0x1F) - 0x10;
     }
     p->unk14 = p->unk0C;

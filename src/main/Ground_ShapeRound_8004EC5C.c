@@ -13,8 +13,8 @@ typedef struct Struct8004EC5C_B {
 
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern s32 Ground_ShapeHalfCylinder_8004FFE8(s16 arg0, Struct8004EC5C_A *arg1, Struct8004EC5C_B *arg2, s32 *arg3);
-extern s32 D_800AF3CC;
-extern s32 D_800AF3D0;
+extern s32 D_800AF3CC_groundSlopeX;
+extern s32 D_800AF3D0_groundSlopeZ;
 
 s32 Ground_ShapeRound_8004EC5C(s16 arg0, Struct8004EC5C_A *arg1, Struct8004EC5C_B *arg2, s32 *arg3) {
     s32 sp10;
@@ -33,8 +33,8 @@ s32 Ground_ShapeRound_8004EC5C(s16 arg0, Struct8004EC5C_A *arg1, Struct8004EC5C_
         if (arg0 != 0x52) {
         check:
             if (Vec_Length_80046638(arg2->unk0, 0, arg2->unk8) < arg1->unk0) {
-                D_800AF3D0 = 0;
-                D_800AF3CC = 0;
+                D_800AF3D0_groundSlopeZ = 0;
+                D_800AF3CC_groundSlopeX = 0;
                 *arg3 = arg1->unk2;
                 return 1;
             }

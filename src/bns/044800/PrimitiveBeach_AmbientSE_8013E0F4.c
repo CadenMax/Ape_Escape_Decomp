@@ -10,22 +10,22 @@ typedef struct {
 extern struct {
     u8 pad0[0x8000];
     Extra extra;
-} D_800EC410;
-extern u8 D_800E69C8;
-extern s16 D_800EC2C4;
+} D_800EC410_game;
+extern u8 D_800E69C8_camRadarView;
+extern s16 D_800EC2C4_playerPosX;
 extern s16 D_8013E9A4, D_8013E9A6;
 extern s32 Sound_PlaySEAt_80087AF8(s32, SVECTOR *);
 
 s32 PrimitiveBeach_AmbientSE_8013E0F4(void) {
     SVECTOR pos;
-    u32 base = (u32)&D_800EC410;
+    u32 base = (u32)&D_800EC410_game;
     Extra *extra;
 
     extra = (Extra *)(base + 0x8000);
-    if (extra->mode == 24 || D_800E69C8 == 1) {
+    if (extra->mode == 24 || D_800E69C8_camRadarView == 1) {
         pos.vx = extra->x;
     } else {
-        pos.vx = D_800EC2C4;
+        pos.vx = D_800EC2C4_playerPosX;
     }
     pos.vy = -2048;
     pos.vz = -4608;

@@ -13,13 +13,13 @@ typedef struct Arg {
     u16 unk16;
 } Arg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 TiltPanel_UpdateBox_80092404(Arg *, RoomObj *);
 
 s32 Gimmick_AutoTiltInit_8013E1E4(Arg *arg0) {
     RoomObj *obj;
 
-    obj = D_800EC410.roomObjs + arg0->unk4;
+    obj = D_800EC410_game.roomObjs + arg0->unk4;
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;

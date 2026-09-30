@@ -18,7 +18,7 @@ typedef struct UnkStruct8008850C {
     s32 unk18;
 } UnkStruct8008850C;
 
-extern SoundEntry8 D_800B2DC8[];
+extern SoundEntry8 D_800B2DC8_seTable[];
 extern s16 D_800BF730_sound[];
 extern char D_800A635C[];
 extern char D_800A6320[];
@@ -40,7 +40,7 @@ s32 Sound_StartLoop_8008839C(s32 arg0, s32 arg1, s32 arg2) {
 
     idx = arg1 & 0xFFF;
     tbl = D_800BF730_sound;
-    base = D_800B2DC8;
+    base = D_800B2DC8_seTable;
     p = &base[idx];
     if (tbl[p->unk0] >= 0) {
         obj = Sound_AllocLoopSlot_800882A8();
@@ -60,7 +60,7 @@ s32 Sound_StartLoop_8008839C(s32 arg0, s32 arg1, s32 arg2) {
             obj->unk12 = 1;
             return ret;
         }
-        func_800A3800(D_800A6320, idx, D_800B2DC8[idx].unk2, D_800B2DC8[idx].unk4);
+        func_800A3800(D_800A6320, idx, D_800B2DC8_seTable[idx].unk2, D_800B2DC8_seTable[idx].unk4);
     }
     return -1;
 }

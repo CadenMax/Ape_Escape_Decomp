@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndCtl D_800F7680;
+extern SndCtl D_800F7680_sndCtl;
 
 extern s32 Snd_WaitTickIdle_800A1478(void);
 extern s16 Snd_ClampVolume_800A127C(s32, s16);
@@ -11,7 +11,7 @@ s16 Snd_PlaySEEx_800A3298(u8 arg0, u8 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg
     SndCtl *ptr;
     u8 var_s4;
 
-    ptr = &D_800F7680;
+    ptr = &D_800F7680_sndCtl;
     var_s4 = arg0;
     if (Snd_WaitTickIdle_800A1478() != 0) {
         return -1;

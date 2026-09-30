@@ -8,7 +8,7 @@ typedef struct {
     s16 unk6;
 } Unk8013FE94;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void ZakoAI_Type52_MuzzlePos_8013FA90(s32 arg0, Unk8013FE94 *arg1);
 extern s32 Player_WithinXZ_80057114(s32 x, s32 y, s32 r);
@@ -22,7 +22,7 @@ void ZakoAI_Type52_ZapIfPlayerNear_8013FE94(s32 arg0) {
     ZakoAI_Type52_MuzzlePos_8013FA90(arg0, &sp10);
     if (Player_WithinXZ_80057114(sp10.x, sp10.y, 0x400) != 0) {
         ZakoAI_Type52_Zap_8013FAF4(arg0, &sp10);
-        if (D_800EC410.frame & 1) {
+        if (D_800EC410_game.frame & 1) {
             Zako_LoadModel_80052058(arg0, 0x52);
         } else {
             Zako_LoadModel_80052058(arg0, 0x8A);

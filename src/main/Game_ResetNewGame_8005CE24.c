@@ -28,7 +28,7 @@ extern struct {
     u32 flags;
     u8 pad4[0x7FFC];
     Extra extra;
-} D_800EC410;
+} D_800EC410_game;
 
 extern s32 Sound_ResetVolume_80086500(s32);
 extern s32 Sound_SetStereo_80087D3C(s32);
@@ -36,7 +36,7 @@ extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
 extern void Save_NewGame_80095A40(void);
 
 s32 Game_ResetNewGame_8005CE24(void) {
-    u32 base = (u32)&D_800EC410;
+    u32 base = (u32)&D_800EC410_game;
     Extra *ctx = (Extra *)(base + 0x8000);
 
     ctx->unk140 = 0;
@@ -51,7 +51,7 @@ s32 Game_ResetNewGame_8005CE24(void) {
     ctx->unk170 = 0;
     ctx->unk172 = 0;
     ctx->unk160 = 0;
-    D_800EC410.flags = 0;
+    D_800EC410_game.flags = 0;
     ctx->unk12E = 0xFFFF;
     ctx->unk166 = 0;
     ctx->unk16A = 0;

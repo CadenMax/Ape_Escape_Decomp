@@ -11,7 +11,7 @@ typedef struct D_801413F0_s {
 } D_801413F0_s;
 
 extern D_801413F0_s D_801413F0;
-extern u8 D_800E7861;
+extern u8 D_800E7861_zakoGenLive;
 
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -30,7 +30,7 @@ void ZakoAI_Type20_HandleHit_8013E680(Zako *arg0) {
             goto block_8;
         case 2:
             arg0->state = 5;
-            if (D_800E7861 == 0) {
+            if (D_800E7861_zakoGenLive == 0) {
                 Obj_Countdown_800558AC(arg0, 0x50);
                 Zako_DisableCollision_80051E54(arg0);
             } else {

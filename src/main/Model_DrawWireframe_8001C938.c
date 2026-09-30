@@ -63,7 +63,7 @@ typedef struct {
     u32 term;
 } LineF5;
 
-extern u8 *D_800EC414;
+extern u8 *D_800EC414_gamePrim;
 
 static inline void addp(u32 *ot, void *p) {
     u32 t = getaddr24(ot);
@@ -80,7 +80,7 @@ void Model_DrawWireframe_8001C938(u32 *ot, Vert *v, Model *m) {
     s32 t;
 
     s = (Scratch *)0x1F800000;
-    prim = D_800EC414;
+    prim = D_800EC414_gamePrim;
     p = m->prims;
     for (;;) {
         switch (p[3] & 0xFC) {
@@ -182,5 +182,5 @@ void Model_DrawWireframe_8001C938(u32 *ot, Vert *v, Model *m) {
         }
     }
 done:
-    D_800EC414 = prim;
+    D_800EC414_gamePrim = prim;
 }

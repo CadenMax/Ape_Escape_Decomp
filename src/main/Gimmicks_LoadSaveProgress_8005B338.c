@@ -15,8 +15,8 @@ typedef struct {
     s32 unk8;
 } Entry;
 
-extern Game D_800EC410;
-extern Entry *D_800AF948[];
+extern Game D_800EC410_game;
+extern Entry *D_800AF948_gimmickTables[];
 
 extern s32 func_8009640C(s16);
 extern s16 Save_ProgressByte_8009648C(s16);
@@ -28,14 +28,14 @@ s32 Gimmicks_LoadSaveProgress_8005B338(void) {
     SpawnEntry *o;
     s32 i, j;
 
-    if (D_800EC410.level != 0x20) {
-        tbl = D_800AF948[D_800EC410.room];
+    if (D_800EC410_game.level != 0x20) {
+        tbl = D_800AF948_gimmickTables[D_800EC410_game.room];
         if (tbl == 0)
             return 0;
         for (i = 0; tbl[i].unk0 != 0; i++) {
-            grp = &((Group *)D_800EC410.spawnGroups)[i];
+            grp = &((Group *)D_800EC410_game.spawnGroups)[i];
             for (j = 0; j < grp->count; j++) {
-                o = &D_800EC410.spawnEntries[grp->start + j];
+                o = &D_800EC410_game.spawnEntries[grp->start + j];
                 switch (o->type) {
                 case 0x22:
                     if (func_8009640C(o->unk12) != 0)

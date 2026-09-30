@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
-extern SVECTOR D_800BF748;
+extern Game D_800EC410_game;
+extern SVECTOR D_800BF748_soundListener;
 extern s32 func_800303E0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 
@@ -19,9 +19,9 @@ s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
 
     out[1] = 0;
     out[0] = 0;
-    dx = D_800BF748.vx - pos->vx;
-    dy = D_800BF748.vy - pos->vy;
-    dz = D_800BF748.vz - pos->vz;
+    dx = D_800BF748_soundListener.vx - pos->vx;
+    dy = D_800BF748_soundListener.vy - pos->vy;
+    dz = D_800BF748_soundListener.vz - pos->vz;
     dist = func_800303E0(dx * dx + dy * dy + dz * dz);
     if (range < dist) {
         return 0;
@@ -33,15 +33,15 @@ s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
         left = ((range - dist) << 12) / (range - 0x800);
         right = left;
     }
-    if (D_800EC410.stereo != 0) {
-        sp20 = D_800EC410.cameraEye;
+    if (D_800EC410_game.stereo != 0) {
+        sp20 = D_800EC410_game.cameraEye;
         sp10.vx = pos->vx - sp20.vx;
         sp10.vy = 0;
         sp10.vz = pos->vz - sp20.vz;
         func_80030200(&sp10, &sp18);
         sp10.vy = 0;
-        sp10.vx = D_800EC410.cameraAt.vx - sp20.vx;
-        sp10.vz = D_800EC410.cameraAt.vz - sp20.vz;
+        sp10.vx = D_800EC410_game.cameraAt.vx - sp20.vx;
+        sp10.vz = D_800EC410_game.cameraAt.vz - sp20.vz;
         func_80030200(&sp10, &sp28);
         c = -sp28.vz * sp18.vx + sp28.vx * sp18.vz;
         if (c > 0) {

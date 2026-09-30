@@ -7,7 +7,7 @@
 
 extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Monkey D_800E55C0_monkeys[8];
 
 extern s32 RoomObj_ContainsPoint_800909FC(RoomObj *, s32, s32, s32);
@@ -28,9 +28,9 @@ s32 Gimmick_BoxOccupied_80090834(s32 arg0, RoomObj *arg1) {
         }
     }
 
-    i = D_800EC410.roomObjCount - 1;
+    i = D_800EC410_game.roomObjCount - 1;
     if (i >= 0) {
-        list = D_800EC410.roomObjs;
+        list = D_800EC410_game.roomObjs;
         do {
             box = &list[i];
             if (((u8)box->kind) == 1) {

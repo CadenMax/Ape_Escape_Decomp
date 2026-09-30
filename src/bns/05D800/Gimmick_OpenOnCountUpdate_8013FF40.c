@@ -13,7 +13,7 @@ typedef struct Arg {
     s16 unkE;
 } Arg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Sound_PlaySE_800878D0(s32, RoomObj *);
 extern void EventCam_Start_8004D3BC(s32);
@@ -23,23 +23,23 @@ s32 Gimmick_OpenOnCountUpdate_8013FF40(Arg *arg0) {
     SpawnEntry *obj;
     s16 temp;
 
-    ent = D_800EC410.roomObjs + arg0->unk4;
+    ent = D_800EC410_game.roomObjs + arg0->unk4;
     switch (arg0->unk2) {
     case 0:
-        obj = D_800EC410.spawnEntries + arg0->unkA;
-        if ((obj->count >= arg0->unkC) && (D_800EC410.playerMode == 8)) {
+        obj = D_800EC410_game.spawnEntries + arg0->unkA;
+        if ((obj->count >= arg0->unkC) && (D_800EC410_game.playerMode == 8)) {
             arg0->unk2 = 1;
         }
         break;
     case 1:
-        if (D_800EC410.playerMode == 0) {
+        if (D_800EC410_game.playerMode == 0) {
             ent->flags = (u16) ((ent->flags & 0xFFF0) | 2);
             arg0->unk2 = 2;
             Sound_PlaySE_800878D0(0x9C, ent);
             temp = arg0->unkE;
             if (temp > 0) {
                 EventCam_Start_8004D3BC(temp - 1);
-                D_800EC410.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = 7;
             }
         }
         break;

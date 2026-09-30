@@ -11,16 +11,16 @@ typedef struct {
     s16 x3, y3;
 } PolyF4;
 
-extern Game D_800EC410;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern Pad D_800E53E0_pad;
 
 void Pad_DebugGraph_8005ECCC(void) {
     s32 i;
     s32 j0, j1, j2;
     s32 x;
-    PolyF4 *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.db[D_800EC410.bufIdx].ot;
-    s32 pos = D_800E53E0.head;
+    PolyF4 *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    s32 pos = D_800E53E0_pad.head;
 
     for (i = 0; i < 38; i++) {
         x = i * 10;
@@ -35,11 +35,11 @@ void Pad_DebugGraph_8005ECCC(void) {
         p->x0 = 0x154 - x;
         p->y0 = 0x78;
         p->x1 = 0x154 - x;
-        p->y1 = 0x78 - (D_800E53E0.samples[j1].b[1] / 2 - D_800E53E0.samples[j2].b[1] / 2);
+        p->y1 = 0x78 - (D_800E53E0_pad.samples[j1].b[1] / 2 - D_800E53E0_pad.samples[j2].b[1] / 2);
         p->x2 = 0x15E - x;
         p->y2 = 0x78;
         p->x3 = 0x15E - x;
-        p->y3 = 0x78 - (D_800E53E0.samples[j0].b[1] / 2 - D_800E53E0.samples[j1].b[1] / 2);
+        p->y3 = 0x78 - (D_800E53E0_pad.samples[j0].b[1] / 2 - D_800E53E0_pad.samples[j1].b[1] / 2);
         { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
         p++;
         p->len = 5;
@@ -50,13 +50,13 @@ void Pad_DebugGraph_8005ECCC(void) {
         p->x0 = 0x154 - x;
         p->y0 = 0x78;
         p->x1 = 0x154 - x;
-        p->y1 = 0x78 - D_800E53E0.samples[j1].b[1] / 2;
+        p->y1 = 0x78 - D_800E53E0_pad.samples[j1].b[1] / 2;
         p->x2 = 0x15E - x;
         p->y2 = 0x78;
         p->x3 = 0x15E - x;
-        p->y3 = 0x78 - D_800E53E0.samples[j0].b[1] / 2;
+        p->y3 = 0x78 - D_800E53E0_pad.samples[j0].b[1] / 2;
         { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
         p++;
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

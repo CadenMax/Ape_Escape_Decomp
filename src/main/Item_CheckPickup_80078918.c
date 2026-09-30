@@ -30,7 +30,7 @@ typedef struct Arg80078918 {
     Obj80078918 *unk4;
 } Arg80078918;
 
-extern Node80078918 *D_800B21B8;
+extern Node80078918 *D_800B21B8_collisionHead;
 
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void Collision_GetCenter_80077C88(s16 arg0, Obj80078918 *arg1, s16 *arg2);
@@ -50,7 +50,7 @@ s32 Item_CheckPickup_80078918(s32 arg0, Arg80078918 *arg1) {
     if (arg1->unk4->unk2C != 0) {
         return 0;
     }
-    node = D_800B21B8;
+    node = D_800B21B8_collisionHead;
     if (node != 0) {
         do {
             type = node->unk0;

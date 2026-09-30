@@ -29,7 +29,7 @@ typedef struct {
     u16 unkF4;
 } Actor;
 
-extern Actor *D_800B4DB8;
+extern Actor *D_800B4DB8_monkeyTarget;
 extern Monkey *D_800B4DC8_curMonkey;
 extern void Monkey_NodePos_80034F18(u16 arg0, UVec *arg1);
 extern s16 Vec_DotXZ_800348EC(Vec3s *a, Vec3s *b);
@@ -40,9 +40,9 @@ void Monkey_TargetEdgeDots_8003B554(s16 *arg0, s16 *arg1) {
     Vec3s sp18;
     UVec sp20;
 
-    sp18.x = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->posX;
-    sp18.y = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->posY;
-    sp18.z = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->posZ;
+    sp18.x = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
+    sp18.y = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
+    sp18.z = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
 
     Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp20);
     sp10.x = sp20.vx - D_800B4DC8_curMonkey->posX;

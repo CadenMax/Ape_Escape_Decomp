@@ -8,7 +8,7 @@ typedef struct Pos8013E560 {
     s16 z;
 } Pos8013E560;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_801426C0[];
 
 extern s32 Zako_SeesPlayer_800567D8(void *, s32, s32, s32);
@@ -26,7 +26,7 @@ void ZakoAI_Type4E_Blow_8013E560(Zako *arg0) {
         pos.x = (u16)arg0->posX + ((vx * 15) >> 10);
         pos.y = (u16)arg0->posY - 0x2C6;
         pos.z = (u16)arg0->posZ + ((vz * 15) >> 10);
-        if (D_800EC410.room == 9) {
+        if (D_800EC410_game.room == 9) {
             Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0, 0);
             Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0, 0);
         } else {

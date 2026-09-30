@@ -17,14 +17,14 @@ typedef struct {
     s16 unk36;
 } Thing;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern void func_8002FCE0(SVec *, s32);
 
 s32 RoomObj_SpinModel_8008B140(Thing *a) {
     SVec v;
     RoomModel *n;
 
-    n = D_800B4E24;
+    n = D_800B4E24_roomModels;
     if ((*n[a->unkE].model & 0xF) != 3) {
         return -1;
     }

@@ -9,8 +9,8 @@ typedef struct {
     u32 xy1;
 } LINE_F2;
 
-extern Game D_800EC410;
-extern LINE_F2 *D_800EC414;
+extern Game D_800EC410_game;
+extern LINE_F2 *D_800EC414_gamePrim;
 extern MATRIX D_800AF180;
 
 extern void func_8002FB20(MATRIX *);
@@ -34,11 +34,11 @@ void Briefing_DrawWireTunnel_8013AC58(void) {
     s32 k;
     s32 cx, cy;
 
-    p = D_800EC410.prim;
-    ot = D_800EC410.ot + 0xFFF;
+    p = D_800EC410_game.prim;
+    ot = D_800EC410_game.ot + 0xFFF;
     func_8002FB20(&D_800AF180);
     func_8002FB50(&D_800AF180);
-    for (z = ~(D_800EC410.frame * 24) & 0xFF; z < 0x1FFF; z += 0x100) {
+    for (z = ~(D_800EC410_game.frame * 24) & 0xFF; z < 0x1FFF; z += 0x100) {
         r = func_8002FB70(z >> 2);
         cx = (func_8002FC40(z >> 1) * r) >> 17;
         cy = (func_8002FB70(z >> 1) * r) >> 17;
@@ -62,5 +62,5 @@ void Briefing_DrawWireTunnel_8013AC58(void) {
             p++;
         }
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

@@ -9,10 +9,10 @@ typedef struct {
 } Save;
 
 extern s16 D_8013AF7E;
-extern s16 D_800E3940[];
+extern s16 D_800E3940_card[];
 extern s16 D_8013AF92;
 extern s16 D_8013AF80;
-extern Save D_800E1940[];
+extern Save D_800E1940_cardFile[];
 
 extern void MemCard_DrawChecking_8013FF2C(s32);
 extern void MemCard_DrawMainWindow_80139A54(s32);
@@ -39,7 +39,7 @@ s32 MemCard_FileScreenStep_80137E64(void) {
 
     switch (D_8013AF7E) {
     case 0:
-        if (D_800E3940[2] == 1) {
+        if (D_800E3940_card[2] == 1) {
             MemCard_DrawChecking_8013FF2C(1);
         }
         MemCard_DrawMainWindow_80139A54(4);
@@ -55,20 +55,20 @@ s32 MemCard_FileScreenStep_80137E64(void) {
         }
         break;
     case 2:
-        if (D_800E3940[2] != 4) {
+        if (D_800E3940_card[2] != 4) {
             MemCard_DrawChecking_8013FF2C(1);
         } else {
             func_8014019C();
         }
         MemCard_DrawMainWindow_80139A54(4);
         MemCard_DrawBackground_80139A80();
-        if (D_800E3940[2] == 4 && MemCard_ConfirmPressed_8013A418() != 0) {
+        if (D_800E3940_card[2] == 4 && MemCard_ConfirmPressed_8013A418() != 0) {
             Sound_PlaySE_800878D0(3);
             return -4;
         }
         break;
     case 4:
-        if (D_800E3940[2] != 4 && D_800E3940[0] != 1) {
+        if (D_800E3940_card[2] != 4 && D_800E3940_card[0] != 1) {
             MemCard_DrawChecking_8013FF2C(1);
             r = 0;
         } else {
@@ -99,7 +99,7 @@ s32 MemCard_FileScreenStep_80137E64(void) {
     case 43:
     case 44:
     case 45:
-        if (D_800E3940[2] != 4 && D_800E3940[0] != 1) {
+        if (D_800E3940_card[2] != 4 && D_800E3940_card[0] != 1) {
             MemCard_DrawChecking_8013FF2C(1);
             r = 0;
         } else {
@@ -159,8 +159,8 @@ s32 MemCard_FileScreenStep_80137E64(void) {
             break;
         }
         if (r == 1) {
-            D_800E1940[D_800E3940[3]].unk180 = -1;
-            D_800E1940[D_800E3940[3]].unk198 = 0;
+            D_800E1940_cardFile[D_800E3940_card[3]].unk180 = -1;
+            D_800E1940_cardFile[D_800E3940_card[3]].unk198 = 0;
             Card_Request_80010000(2, 0);
             k = 0xC;
             goto L3;
@@ -186,7 +186,7 @@ s32 MemCard_FileScreenStep_80137E64(void) {
         }
         if (r == 1) {
             MemCard_SetState_8013784C(8, 0);
-            Card_StoreSave_8001078C(&D_800E1940[D_800E3940[3]].unk180);
+            Card_StoreSave_8001078C(&D_800E1940_cardFile[D_800E3940_card[3]].unk180);
             k = 2;
             goto L2;
         }

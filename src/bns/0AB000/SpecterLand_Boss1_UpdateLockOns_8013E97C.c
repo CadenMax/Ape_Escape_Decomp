@@ -50,11 +50,11 @@ typedef struct {
 typedef union { Scr *p; u32 i; } SP;
 
 extern Spark D_80140D00[4];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern StructB D_801408C0;
 extern u8 D_80140470[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern SVECTOR T_80140280;
 
 extern void func_8002FB20(MATRIX *);
@@ -86,8 +86,8 @@ void SpecterLand_Boss1_UpdateLockOns_8013E97C(void) {
 
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    p = (PFT4 *)D_800EC410.prim;
-    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = (PFT4 *)D_800EC410_game.prim;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 3, e = D_80140D00; i >= 0; i--, e++) {
         if (e->active == 0) {
             continue;
@@ -154,13 +154,13 @@ void SpecterLand_Boss1_UpdateLockOns_8013E97C(void) {
             b->unk18 = 0x10;
             Camera_Shake_80048A20(0);
             c = ++b->unk3C;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            if (c > ((D_800AE9D0 >> 8) & 7) + 0x11) {
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            if (c > ((D_800AE9D0_rand1 >> 8) & 7) + 0x11) {
                 tv = T_80140280;
                 b->unk3C = 0;
                 SpecterLand_Boss1_StartShockwave_8013D810(&tv);
             }
         }
     }
-    D_800EC410.prim = (u8 *)p;
+    D_800EC410_game.prim = (u8 *)p;
 }

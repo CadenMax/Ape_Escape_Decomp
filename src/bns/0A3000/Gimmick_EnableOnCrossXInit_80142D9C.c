@@ -13,24 +13,24 @@ typedef struct Actor {
     s16 unkE;
 } Actor;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 Save_ProgressByte_8009648C(s32);
 
 s32 Gimmick_EnableOnCrossXInit_80142D9C(Actor *arg0) {
     SpawnEntry *e;
     RoomObj *f;
 
-    e = &D_800EC410.spawnEntries[arg0->unk8];
+    e = &D_800EC410_game.spawnEntries[arg0->unk8];
     if ((e->state == 1) || (Save_ProgressByte_8009648C(0xD) == 5)) {
         arg0->unk2 = 2;
-        e = &D_800EC410.spawnEntries[arg0->unkC];
+        e = &D_800EC410_game.spawnEntries[arg0->unkC];
         e->state = 0;
     } else {
         arg0->unk2 = 0;
-        e = &D_800EC410.spawnEntries[arg0->unkC];
+        e = &D_800EC410_game.spawnEntries[arg0->unkC];
         e->state = 3;
     }
-    f = &D_800EC410.roomObjs[e->roomObj];
+    f = &D_800EC410_game.roomObjs[e->roomObj];
     f->flags |= 0x8000;
     arg0->unk6 = -1;
     return 0;

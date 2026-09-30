@@ -18,7 +18,7 @@ typedef struct Arg0 {
     s16 unk32;
 } Arg0;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 RoomObj_ResetToBase_8008BE94(Arg0 *arg0) {
     s32 idx;
@@ -29,10 +29,10 @@ s32 RoomObj_ResetToBase_8008BE94(Arg0 *arg0) {
     arg0->unk4 = arg0->unk28;
     idx = arg0->unkE;
     if (idx >= 0) {
-        D_800B4E24[idx].posX = arg0->unk0;
-        D_800B4E24[arg0->unkE].posY = arg0->unk2;
-        D_800B4E24[arg0->unkE].posZ = arg0->unk4;
-        D_800B4E24[arg0->unkE].areaMask = 0xFFFF;
+        D_800B4E24_roomModels[idx].posX = arg0->unk0;
+        D_800B4E24_roomModels[arg0->unkE].posY = arg0->unk2;
+        D_800B4E24_roomModels[arg0->unkE].posZ = arg0->unk4;
+        D_800B4E24_roomModels[arg0->unkE].areaMask = 0xFFFF;
     }
     arg0->unk32 = 0;
     arg0->unkC = 0;

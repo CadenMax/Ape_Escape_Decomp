@@ -21,12 +21,12 @@ typedef struct {
     u32 code;
 } Mode;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 s32 Briefing_DrawBackgroundImage_80136208(void) {
-    Game *g = &D_800EC410;
+    Game *g = &D_800EC410_game;
     u8 *p = g->prim;
     u8 *q;
 

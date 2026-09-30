@@ -11,7 +11,7 @@ typedef struct Arg0 {
     /* 0x16 */ s16 unk16;
 } Arg0;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 TiltPanel_UpdateBox_80092404(Arg0 *, RoomObj *, s32, s32);
 
 s32 Gimmick_TiltOnceInit_80140FF4(Arg0 *arg0) {
@@ -19,7 +19,7 @@ s32 Gimmick_TiltOnceInit_80140FF4(Arg0 *arg0) {
     s32 temp6;
     s32 temp8;
 
-    e = D_800EC410.roomObjs + arg0->unk4;
+    e = D_800EC410_game.roomObjs + arg0->unk4;
     e->baseX = e->x;
     e->baseY = e->y;
     e->baseZ = e->z;

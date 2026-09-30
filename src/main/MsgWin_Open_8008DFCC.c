@@ -11,13 +11,13 @@ typedef struct {
     u8 unk16;
 } Struct800F5AC0;
 
-extern Struct800F5AC0 D_800F5AC0;
+extern Struct800F5AC0 D_800F5AC0_msgWin;
 
 void MsgWin_Open_8008DFCC(void) {
-    D_800F5AC0.unk16 = 0;
-    D_800F5AC0.unk0 = 1;
-    D_800F5AC0.unk2 = 0x1F0;
-    D_800F5AC0.unk10 = 0x80;
-    D_800F5AC0.unk12 = 1;
-    D_800F5AC0.unk14 = 0;
+    D_800F5AC0_msgWin.unk16 = 0;
+    D_800F5AC0_msgWin.unk0 = 1;
+    D_800F5AC0_msgWin.unk2 = 0x1F0;
+    D_800F5AC0_msgWin.unk10 = 0x80;
+    D_800F5AC0_msgWin.unk12 = 1;
+    D_800F5AC0_msgWin.unk14 = 0;
 }

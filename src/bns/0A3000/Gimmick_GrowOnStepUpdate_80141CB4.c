@@ -25,10 +25,10 @@ typedef struct Scale {
     s16 z;
 } Scale;
 
-extern Game D_800EC410;
-extern s16 D_800EC2F8;
+extern Game D_800EC410_game;
+extern s16 D_800EC2F8_playerFloorObj;
 extern Player D_800EC2A0_player;
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -41,20 +41,20 @@ s32 Gimmick_GrowOnStepUpdate_80141CB4(Anim *arg0) {
     RoomObj *obj;
     s16 id;
 
-    bank = &D_800EC410;
+    bank = &D_800EC410_game;
     id = arg0->id;
     obj = &bank->roomObjs[id];
 
     switch (arg0->state) {
     case 0:
-        if (D_800EC2F8 == id && arg0->unk6 == 0) {
+        if (D_800EC2F8_playerFloorObj == id && arg0->unk6 == 0) {
             arg0->state = 1;
             arg0->unk6 = 0;
             if (obj->model >= 0) {
-                D_800B4E24[obj->model].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
             arg0->unkE = Sound_PlayLooped_800879B8(0, 0xB1);
-        } else if (D_800EC2F8 < 0 && arg0->unk6 != 0) {
+        } else if (D_800EC2F8_playerFloorObj < 0 && arg0->unk6 != 0) {
             arg0->unk6 = 0;
         }
         break;
@@ -80,9 +80,9 @@ s32 Gimmick_GrowOnStepUpdate_80141CB4(Anim *arg0) {
             arg0->state = 0;
             arg0->unk12 = 0;
             if (obj->model >= 0) {
-                D_800B4E24[obj->model].areaMask = 0;
+                D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
-            arg0->unk6 = (D_800EC2F8 == arg0->id);
+            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->id);
         }
         break;
     }
@@ -97,7 +97,7 @@ s32 Gimmick_GrowOnStepUpdate_80141CB4(Anim *arg0) {
     sc.x = sc.z = 0x1000;
     sc.y = (arg0->unk12 << 12) / arg0->unk8;
     if (obj->model >= 0) {
-        Matrix_FromScale_800147F0(&sc, (MATRIX *)D_800B4E24[obj->model].mtx);
+        Matrix_FromScale_800147F0(&sc, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
     }
     return 0;
 }

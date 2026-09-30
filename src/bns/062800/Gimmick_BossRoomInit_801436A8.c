@@ -13,8 +13,8 @@ typedef struct Arg801436A8 {
     s16 unkC;
 } Arg801436A8;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_BossRoomInit_801436A8(Arg801436A8 *arg0) {
     SpawnEntry *ent;
@@ -24,16 +24,16 @@ s32 Gimmick_BossRoomInit_801436A8(Arg801436A8 *arg0) {
     s32 st;
     u16 raw;
 
-    if (D_800EC410.gameMode == 0x13) {
-        ent = &D_800EC410.spawnEntries[arg0->unkC];
+    if (D_800EC410_game.gameMode == 0x13) {
+        ent = &D_800EC410_game.spawnEntries[arg0->unkC];
         if (ent->state == 4) {
             ent->state = 5;
         }
-        obj = &D_800EC410.roomObjs[ent->roomObj];
+        obj = &D_800EC410_game.roomObjs[ent->roomObj];
         idx = obj->model;
         obj->flags |= 0x8000;
         if (idx >= 0) {
-            D_800B4E24[idx].areaMask = 0;
+            D_800B4E24_roomModels[idx].areaMask = 0;
         }
         arg0->unk2 = 5;
         return 0;
@@ -43,15 +43,15 @@ s32 Gimmick_BossRoomInit_801436A8(Arg801436A8 *arg0) {
     arg0->unk2 = raw;
     st = (s16) raw;
     if (st == 5) {
-        ent = &D_800EC410.spawnEntries[arg0->unkC];
+        ent = &D_800EC410_game.spawnEntries[arg0->unkC];
         if (ent->state == 4) {
             ent->state = st;
         }
-        obj = &D_800EC410.roomObjs[ent->roomObj];
+        obj = &D_800EC410_game.roomObjs[ent->roomObj];
         idx2 = obj->model;
         obj->flags |= 0x8000;
         if (idx2 >= 0) {
-            D_800B4E24[idx2].areaMask = 0;
+            D_800B4E24_roomModels[idx2].areaMask = 0;
         }
     }
     return 0;

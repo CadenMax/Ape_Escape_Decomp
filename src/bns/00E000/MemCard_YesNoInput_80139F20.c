@@ -2,7 +2,7 @@
 #include "pad.h"
 
 
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 extern s16 D_8013AF82;
 extern s16 D_8013AF8E;
 
@@ -17,11 +17,11 @@ s32 MemCard_YesNoInput_80139F20(void) {
     if (D_8013AF8E != 1) {
         ret = 0;
     } else {
-        if (D_800E53E0.repeat == 0x1000) {
+        if (D_800E53E0_pad.repeat == 0x1000) {
             Sound_PlaySE_800878D0(0);
             D_8013AF82 = D_8013AF82 == 0;
         }
-        if (D_800E53E0.repeat == 0x4000) {
+        if (D_800E53E0_pad.repeat == 0x4000) {
             Sound_PlaySE_800878D0(0);
             D_8013AF82 = D_8013AF82 == 0;
         }

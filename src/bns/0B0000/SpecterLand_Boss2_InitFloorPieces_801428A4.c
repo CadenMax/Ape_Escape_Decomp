@@ -9,7 +9,7 @@ typedef struct {
     char unk24[8];
 } Ent;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern u8 D_801443A4[];
 extern char D_801443B0[][8];
 extern Ent D_80145458[];
@@ -20,7 +20,7 @@ void SpecterLand_Boss2_InitFloorPieces_801428A4(void) {
 
     for (i = 0, p = D_80145458; i < 12; i++, p++) {
         p->unk0A = 0;
-        p->unk00 = &D_800B4E24[D_801443A4[i]];
+        p->unk00 = &D_800B4E24_roomModels[D_801443A4[i]];
         memcpy(p->unk24, D_801443B0[i], 8);
     }
 }

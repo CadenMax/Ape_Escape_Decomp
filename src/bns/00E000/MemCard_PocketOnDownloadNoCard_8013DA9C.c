@@ -1,9 +1,9 @@
 #include "ctx.h"
-extern s16 D_800E3940, D_8013F2B4;
+extern s16 D_800E3940_card, D_8013F2B4;
 extern void MemCard_PocketCheckType_8013E0B8(void);
 extern void MemCard_PocketSetState_8013CD3C(s32,s32);
 s32 MemCard_PocketOnDownloadNoCard_8013DA9C(void) {
-    switch ((s16)(D_800E3940 + 8)) {
+    switch ((s16)(D_800E3940_card + 8)) {
     case 3:
         MemCard_PocketCheckType_8013E0B8();
         if (D_8013F2B4 != 0) { MemCard_PocketSetState_8013CD3C(0x24,0); break; }

@@ -2,12 +2,12 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_TriggerLiftInit_80143DE8(SpawnEntry *arg0) {
     RoomObj *e;
 
-    e = &D_800EC410.roomObjs[arg0->roomObj];
+    e = &D_800EC410_game.roomObjs[arg0->roomObj];
     arg0->state = 0;
     arg0->unk6 = 0;
     arg0->unk10 = e->x;

@@ -50,7 +50,7 @@ typedef struct {
 
 extern Obj D_80143AF0[];
 extern Player D_800EC2A0_player;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Flags D_80143EF8;
 extern u8 D_80143718[];
 
@@ -73,7 +73,7 @@ extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
 extern s32 TVTower_DrawActorModel_8013E9C8(Obj *, VECTOR *, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 
-#define RAND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 // Four lockable (Target_Add) flying objects with 2 hits each: the first homes on Spike, the others circle and then bounce inside x +-0x600, z -0x200..0xA00.

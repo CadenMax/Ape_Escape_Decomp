@@ -9,7 +9,7 @@ typedef struct Entry {
 } Entry;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void ZakoAI_Type3F_Init_8013FA24(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -205,7 +205,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
         Zako_TurnToPlayer_8005698C(a);
         switch (a->anim) {
         case 9:
-            m = D_800EC410.frame % 60;
+            m = D_800EC410_game.frame % 60;
             if (ZakoAI_Type3F_SpikeInTerritory_8013F9C0(a, 0) != 0) {
                 a->anim = 0xA;
                 a->animFrame = ((Entry *)a->animTable)[0xA].unk0;
@@ -344,7 +344,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             Zako_WalkSnap_80055480(a);
         }
         if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
-            if ((a->flags.w & 1) && D_800EC410.playerMode == 7) {
+            if ((a->flags.w & 1) && D_800EC410_game.playerMode == 7) {
                 a->state = 0xA;
                 a->anim = 7;
                 a->animFrame = ((Entry *)a->animTable)[7].unk0;

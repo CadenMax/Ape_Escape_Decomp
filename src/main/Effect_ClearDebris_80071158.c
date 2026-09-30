@@ -1,5 +1,5 @@
 /* Effect_ClearDebris_80071158 - verified byte-identical */
-extern char D_800BB9E0;
+extern char D_800BB9E0_debris;
 
 void Effect_ClearDebris_80071158(void) {
     int var_v1;
@@ -7,7 +7,7 @@ void Effect_ClearDebris_80071158(void) {
     char *base;
 
     var_v1 = 0xB;
-    base = &D_800BB9E0;
+    base = &D_800BB9E0_debris;
     var_v0 = base + 0x2EC;
     do {
         *(var_v0 + 0x3C) = 0;

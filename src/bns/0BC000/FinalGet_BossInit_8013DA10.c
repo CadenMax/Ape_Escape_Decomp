@@ -42,8 +42,8 @@ typedef struct {
     s16 unkE;
 } State;
 
-extern s16 D_800E6A7E;
-extern u8 D_800AF920;
+extern s16 D_800E6A7E_zako0Status;
+extern u8 D_800AF920_stageActorOff;
 extern Actor D_80142338[];
 extern Start D_80141CC0;
 extern State D_80142320;
@@ -63,9 +63,9 @@ void FinalGet_BossInit_8013DA10(void) {
     s32 i;
     Actor *p;
 
-    D_800E6A7E = 0;
+    D_800E6A7E_zako0Status = 0;
     if (Save_ProgressByte_8009648C(0xC) == 5) {
-        D_800AF920 = 1;
+        D_800AF920_stageActorOff = 1;
         return;
     }
     for (i = 0, p = D_80142338; i < 1; i++, p++) {

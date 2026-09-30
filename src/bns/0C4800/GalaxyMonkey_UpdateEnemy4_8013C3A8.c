@@ -20,10 +20,10 @@ typedef struct {
 } Scratch;
 
 extern s16 D_8013F442;
-extern MATRIX D_800E9D20;
-extern Game D_800EC410;
+extern MATRIX D_800E9D20_boneMats;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E7DC0;
+extern MATRIX D_800E7DC0_projVerts;
 
 extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, int);
 extern void Matrix_Identity_8004639C(Scratch *);
@@ -51,19 +51,19 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(Obj *arg0) {
     sc->scale.vx = 0;
     sc->scale.vy = 0;
     sc->scale.vz = 0x1000;
-    Matrix_FromDirUp_80014AA4(&sc->rot, &sc->scale, &D_800E9D20, 0);
+    Matrix_FromDirUp_80014AA4(&sc->rot, &sc->scale, &D_800E9D20_boneMats, 0);
     Matrix_Identity_8004639C(sc);
-    func_80030A50(D_800EC410.frame * 32, sc);
-    func_80031490(&D_800E9D20, sc);
-    D_800E9D20.t[0] = arg0->unk24;
-    D_800E9D20.t[1] = arg0->unk28;
-    D_800E9D20.t[2] = 0xA40;
+    func_80030A50(D_800EC410_game.frame * 32, sc);
+    func_80031490(&D_800E9D20_boneMats, sc);
+    D_800E9D20_boneMats.t[0] = arg0->unk24;
+    D_800E9D20_boneMats.t[1] = arg0->unk28;
+    D_800E9D20_boneMats.t[2] = 0xA40;
     if (D_8013F442 == 1) {
         sc->sv.vx = 0x800;
         sc->sv.vy = 0x800;
         sc->sv.vz = 0x800;
-        func_800305D0(&D_800E9D20, &sc->sv);
+        func_800305D0(&D_800E9D20_boneMats, &sc->sv);
     }
-    func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D20, &D_800E9D20);
-    RoomModel_Project_8001610C(arg0, &D_800E9D20, &D_800E7DC0);
+    func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D20_boneMats, &D_800E9D20_boneMats);
+    RoomModel_Project_8001610C(arg0, &D_800E9D20_boneMats, &D_800E7DC0_projVerts);
 }

@@ -9,13 +9,13 @@ typedef struct {
     u16 clut;
 } Sprite;
 
-extern Game D_800EC410;
-extern u8 D_800B2800[];
+extern Game D_800EC410_game;
+extern u8 D_800B2800_fontWidths[];
 extern void func_8002B430(void *, s32, s32, s32);
 
 void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette) {
-    Sprite *p = D_800EC410.prim;
-    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx] + 0x4000);
+    Sprite *p = D_800EC410_game.prim;
+    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
     u32 ch;
 
     while ((ch = *text) != 0) {
@@ -30,11 +30,11 @@ void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette) {
             addPrim24(ot, p);
             p++;
         }
-        x += D_800B2800[ch];
+        x += D_800B2800_fontWidths[ch];
         text++;
     }
     func_8002B430(p, 0, 1, 0x36);
     addPrim24(ot, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

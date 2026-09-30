@@ -14,11 +14,11 @@ typedef struct {
     s16 unk4;
 } Struct6;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Struct10 D_800A4ED0;
 extern s32 Collision_DiagonalDistance_80077518(s32, VECTOR *, SVECTOR *, void *);
 
-// // D_800AF260 shapes 0x37-0x3A: inside the box and |Collision_DiagonalDistance(shape | D_800A4ED0[shape - 0x37])| <= 0x40 -> height size[1]; only while Game.queryMode == 1 (probe)
+// // D_800AF260_groundShapes shapes 0x37-0x3A: inside the box and |Collision_DiagonalDistance(shape | D_800A4ED0[shape - 0x37])| <= 0x40 -> height size[1]; only while Game.queryMode == 1 (probe)
 s32 Ground_ShapeProbeDiagonal_8004E918(s16 arg0, Struct6 *arg1, VECTOR *arg2, s32 *arg3) {
     s32 sp10[4];
     u8 sp20[16];
@@ -29,7 +29,7 @@ s32 Ground_ShapeProbeDiagonal_8004E918(s16 arg0, Struct6 *arg1, VECTOR *arg2, s3
     *(Struct10 *)sp10 = D_800A4ED0;
     p = (u8 *)sp10;
     *arg3 = 0;
-    if (D_800EC410.queryMode == 1) {
+    if (D_800EC410_game.queryMode == 1) {
         if (arg2->vx < -arg1->unk0) {
             return 0;
         }

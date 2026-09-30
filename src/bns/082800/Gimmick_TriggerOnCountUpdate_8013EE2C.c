@@ -14,7 +14,7 @@ typedef struct Entity {
     s16 unk10;
 } Entity;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Gimmick_Trigger_8008FD10(s32, Entity *);
 extern void EventCam_Start_8004D3BC(s32);
 
@@ -27,21 +27,21 @@ s32 Gimmick_TriggerOnCountUpdate_8013EE2C(Entity *arg0) {
             if (t == 0) {
                 SpawnEntry *e;
 
-                e = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + arg0->unk8 * sizeof(SpawnEntry));
+                e = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + arg0->unk8 * sizeof(SpawnEntry));
                 if (e->count > arg0->unkA) {
-                    if (D_800EC410.playerMode == 8) {
+                    if (D_800EC410_game.playerMode == 8) {
                         arg0->state = 1;
                     }
                 }
             }
         }
     } else {
-        if (D_800EC410.playerMode == 0) {
+        if (D_800EC410_game.playerMode == 0) {
             Gimmick_Trigger_8008FD10(arg0->unkE, arg0);
             Gimmick_Trigger_8008FD10(arg0->unk10, arg0);
             if (arg0->unkC > 0) {
                 EventCam_Start_8004D3BC(arg0->unkC - 1);
-                D_800EC410.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = 7;
             }
             arg0->state = 2;
         }

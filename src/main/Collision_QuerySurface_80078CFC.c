@@ -23,13 +23,13 @@ typedef struct {
 
 typedef s32 (*ColFn)(void *, s32 *, s32 *);
 
-extern Ent *D_800B2190;
-extern s32 *D_800B2194;
-extern RoomObj *D_800B219C;
+extern Ent *D_800B2190_collisionProbes;
+extern s32 *D_800B2194_collisionPos;
+extern RoomObj *D_800B219C_collisionObj;
 extern u8 *D_800B21A0;
-extern ColFn D_800B21C0[];
-extern ColFn D_800B21E8[];
-extern Game D_800EC410;
+extern ColFn D_800B21C0_gridShapeFns[];
+extern ColFn D_800B21E8_objShapeFns[];
+extern Game D_800EC410_game;
 extern s32 Collision_ShapeFilter_80079A88(s32, s16);
 extern s32 Collision_MemoIsNew_800723E0(s32, void *);
 extern void Collision_MemoAdd_80072394(s32, void *);
@@ -48,72 +48,72 @@ s32 Collision_QuerySurface_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
 
     mode = arg0 >> 16;
     res = -1;
-    D_800B2194[0] = pos[0];
-    D_800B2194[1] = pos[1];
-    D_800B2194[2] = pos[2];
+    D_800B2194_collisionPos[0] = pos[0];
+    D_800B2194_collisionPos[1] = pos[1];
+    D_800B2194_collisionPos[2] = pos[2];
     *hit = 0;
     d[0] = pos[3];
     d[2] = pos[4];
     for (i = 7; i >= 0; i--) {
-        if (D_800B2190[i].unkC == 0) {
+        if (D_800B2190_collisionProbes[i].unkC == 0) {
             continue;
         }
-        d[1] = D_800B2190[i].unkC->unk12;
-        k = (u16)D_800B2190[i].unkC->unk12;
+        d[1] = D_800B2190_collisionProbes[i].unkC->unk12;
+        k = (u16)D_800B2190_collisionProbes[i].unkC->unk12;
         r[0] = 0;
         r[5] = 0;
         r[4] = 0;
         r[3] = 0;
         r[2] = 0;
         r[1] = 0;
-        if (D_800B21C0[k >> 12](&D_800B2190[i], d, r) == 0) {
+        if (D_800B21C0_gridShapeFns[k >> 12](&D_800B2190_collisionProbes[i], d, r) == 0) {
             continue;
         }
-        if (mode == 2 && (D_800B2190[i].unkC->unkC & 0x2000)) {
+        if (mode == 2 && (D_800B2190_collisionProbes[i].unkC->unkC & 0x2000)) {
             continue;
         }
-        if (Collision_ShapeFilter_80079A88(D_800B2190[i].unkC->unk12, D_800B2190[i].unkC->unkC & 0x8000) == 0) {
+        if (Collision_ShapeFilter_80079A88(D_800B2190_collisionProbes[i].unkC->unk12, D_800B2190_collisionProbes[i].unkC->unkC & 0x8000) == 0) {
             continue;
         }
-        res = D_800B2190[i].unkC->unkE;
-        if (mode != 0 && Collision_MemoIsNew_800723E0(1, D_800B2190[i].unkC) == 0) {
+        res = D_800B2190_collisionProbes[i].unkC->unkE;
+        if (mode != 0 && Collision_MemoIsNew_800723E0(1, D_800B2190_collisionProbes[i].unkC) == 0) {
             continue;
         }
         *hit = 1;
         if (mode != 0) {
-            Collision_MemoAdd_80072394(1, D_800B2190[i].unkC);
+            Collision_MemoAdd_80072394(1, D_800B2190_collisionProbes[i].unkC);
         }
     }
-    g = &D_800EC410;
+    g = &D_800EC410_game;
     for (i = g->roomObjCount - 1; i >= 0; i--) {
         if (D_800B21A0[i] != 0) {
             continue;
         }
-        *D_800B219C = g->roomObjs[i];
-        d[1] = (u16)D_800B219C->shape;
-        k2 = D_800B219C->shape;
+        *D_800B219C_collisionObj = g->roomObjs[i];
+        d[1] = (u16)D_800B219C_collisionObj->shape;
+        k2 = D_800B219C_collisionObj->shape;
         r[0] = 0;
         r[5] = 0;
         r[4] = 0;
         r[3] = 0;
         r[2] = 0;
         r[1] = 0;
-        if (D_800B21E8[(k2 & 0xF000) >> 12](D_800B219C, d, r) == 0) {
+        if (D_800B21E8_objShapeFns[(k2 & 0xF000) >> 12](D_800B219C_collisionObj, d, r) == 0) {
             continue;
         }
-        if (Collision_ShapeFilter_80079A88(((s16)D_800B219C->shape), D_800B219C->colFlags & 0x8000) == 0) {
+        if (Collision_ShapeFilter_80079A88(((s16)D_800B219C_collisionObj->shape), D_800B219C_collisionObj->colFlags & 0x8000) == 0) {
             continue;
         }
-        if (mode == 2 && (D_800B219C->colFlags & 0x2000)) {
+        if (mode == 2 && (D_800B219C_collisionObj->colFlags & 0x2000)) {
             continue;
         }
-        res = D_800B219C->surface;
+        res = D_800B219C_collisionObj->surface;
         if (mode == 1) {
             if (Collision_MemoIsNew_800723E0(2, &g->roomObjs[i])) {
                 *hit = mode;
                 Collision_MemoAdd_80072394(2, &g->roomObjs[i]);
-                D_800B219C->contact = arg0;
-                g->roomObjs[i] = *D_800B219C;
+                D_800B219C_collisionObj->contact = arg0;
+                g->roomObjs[i] = *D_800B219C_collisionObj;
             }
             if (res == 10) {
                 return res;

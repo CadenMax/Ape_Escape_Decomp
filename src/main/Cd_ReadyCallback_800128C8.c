@@ -10,7 +10,7 @@ typedef struct Unk800E3950 {
     s32 unk60;
 } Unk800E3950;
 
-extern Unk800E3950 D_800E3950;
+extern Unk800E3950 D_800E3950_cd;
 extern u8 D_800A42B0[];
 
 extern void func_80024488(s32, s32);
@@ -23,16 +23,16 @@ void Cd_ReadyCallback_800128C8(s32 arg0) {
 
     mode = arg0 & 0xFF;
     if (mode == 1) {
-        func_80024488(D_800E3950.unk4C, 0x200);
-        temp = D_800E3950.unk60 - 1;
-        D_800E3950.unk4C += 0x800;
-        D_800E3950.unk60 = temp;
+        func_80024488(D_800E3950_cd.unk4C, 0x200);
+        temp = D_800E3950_cd.unk60 - 1;
+        D_800E3950_cd.unk4C += 0x800;
+        D_800E3950_cd.unk60 = temp;
         if (temp <= 0) {
             func_80024098(0);
-            if (D_800E3950.unk58 != 0) {
-                *D_800E3950.unk58 = mode;
+            if (D_800E3950_cd.unk58 != 0) {
+                *D_800E3950_cd.unk58 = mode;
             }
-            D_800E3950.unk0 = 0x50000;
+            D_800E3950_cd.unk0 = 0x50000;
         }
     } else {
         func_800A3800(D_800A42B0);

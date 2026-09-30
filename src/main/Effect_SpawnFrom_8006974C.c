@@ -10,7 +10,7 @@ typedef struct {
     u8 unk0[0x54];
 } Struct800B1CB4;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Struct800B1CB4 D_800B1CB4[];
 
 extern void Effect_SpawnOne_8006968C(s32 a0, void *a1, void *a2);
@@ -49,8 +49,8 @@ void Effect_SpawnFrom_8006974C(s32 arg0, Vec3s16_80069944 *arg1, void *arg2, s16
         switch (cmd) {
         default:
             count = *p++;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            count += ((s32)(D_800AE9D0 >> 8) * *p++) >> 8;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            count += ((s32)(D_800AE9D0_rand1 >> 8) * *p++) >> 8;
             while (count > 0) {
                 Effect_SpawnOne_8006968C(cmd, &sp, arg2);
                 count--;

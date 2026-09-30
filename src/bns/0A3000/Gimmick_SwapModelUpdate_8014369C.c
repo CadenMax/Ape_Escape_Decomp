@@ -17,8 +17,8 @@ typedef struct Entity {
     s16 unk14;
 } Entity;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
@@ -35,12 +35,12 @@ s32 Gimmick_SwapModelUpdate_8014369C(Entity *arg0) {
     st = arg0->unk2;
     switch (st) {
     case 0:
-        p = D_800EC410.spawnEntries + arg0->unk8;
+        p = D_800EC410_game.spawnEntries + arg0->unk8;
         temp = p->state;
         if (temp == 1) {
             arg0->unk2 = temp;
             arg0->unk6 = 0x12C;
-            RoomModel_BindFromTable_80015CE8(&D_800B4E24[arg0->unkC], arg0->unkE);
+            RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[arg0->unkC], arg0->unkE);
             arg0->unk14 = Sound_PlayLooped_800879B8(0, 0xB9);
         }
         break;

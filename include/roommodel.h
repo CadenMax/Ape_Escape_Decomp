@@ -1,9 +1,9 @@
 #ifndef ROOMMODEL_H
 #define ROOMMODEL_H
 
-// One placed room model: D_800B4E24[D_800EC410.modelCount], 0x20 bytes each,
+// One placed room model: D_800B4E24_roomModels[D_800EC410_game.modelCount], 0x20 bytes each,
 // allocated by Room_SetupModels_8003246C and filled from the room's
-// placement records (D_800EC410.modelPlacements) by RoomModel_Bind_80015C54. The first 0x10 bytes
+// placement records (D_800EC410_game.modelPlacements) by RoomModel_Bind_80015C54. The first 0x10 bytes
 // are the same model words the object header starts with (include/player.h).
 // Evidence: docs/room-models.md.
 typedef struct RoomModel {

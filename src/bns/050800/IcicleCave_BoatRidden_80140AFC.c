@@ -12,17 +12,17 @@ typedef struct HwBlk {
 } HwBlk;
 
 
-extern StageObj *D_800B4E84;
+extern StageObj *D_800B4E84_stageObj;
 extern Player D_800EC2A0_player;
-extern PadSampleBytes D_800E5480;
-extern s32 D_800E5584;
-extern s32 D_800E5588;
+extern PadSampleBytes D_800E5480_padStick;
+extern s32 D_800E5584_padRightTurn;
+extern s32 D_800E5588_padLeftTurn;
 extern s32 D_800EC0D4_gravt;
-extern u8 D_800E69C2;
-extern Game D_800EC410;
-extern SVECTOR D_800F4BF0[];
-extern s32 D_800E7DC0;
-extern Pad D_800E53E0;
+extern u8 D_800E69C2_camLookMode;
+extern Game D_800EC410_game;
+extern SVECTOR D_800F4BF0_boneAngles[];
+extern s32 D_800E7DC0_projVerts;
+extern Pad D_800E53E0_pad;
 
 extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s32 *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
@@ -55,9 +55,9 @@ void IcicleCave_BoatRidden_80140AFC(void) {
     PadSampleBytes *pad;
     s32 t;
 
-    a = D_800B4E84;
+    a = D_800B4E84_stageObj;
     D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (s32 *)&D_800EC2A0_player.slopeX);
-    pad = &D_800E5480;
+    pad = &D_800E5480_padStick;
     a->extra.oar.sticks = *pad;
     D_800EC2A0_player.prevArea = D_800EC2A0_player.area;
     D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
@@ -98,7 +98,7 @@ void IcicleCave_BoatRidden_80140AFC(void) {
     D_800EC2A0_player.velY = CLAMP(D_800EC2A0_player.velY, -0x1E000, 0x1E000);
 
     dx = 0;
-    if (D_800E69C2 != 1) {
+    if (D_800E69C2_camLookMode != 1) {
         dz = 0;
         if (pad->rightY > 100) {
             a->extra.oar.rightHold++;
@@ -147,8 +147,8 @@ void IcicleCave_BoatRidden_80140AFC(void) {
                 dx += 0x20;
                 dz -= 0x100;
             } else {
-                dx -= D_800E5584 >> 6;
-                dz += D_800E5584 >> 4;
+                dx -= D_800E5584_padRightTurn >> 6;
+                dz += D_800E5584_padRightTurn >> 4;
             }
             if (!(a->unk8C & 1)) {
                 a->unk8C = 0x11;
@@ -192,8 +192,8 @@ void IcicleCave_BoatRidden_80140AFC(void) {
                 dx -= 0x20;
                 dz -= 0x100;
             } else {
-                dx -= D_800E5588 >> 6;
-                dz -= D_800E5588 >> 4;
+                dx -= D_800E5588_padLeftTurn >> 6;
+                dz -= D_800E5588_padLeftTurn >> 4;
             }
             if (!(a->unk8D & 1)) {
                 a->unk8D = 0x11;
@@ -231,20 +231,20 @@ void IcicleCave_BoatRidden_80140AFC(void) {
     D_800EC2A0_player.prevVelY = D_800EC2A0_player.moveY;
     Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, a->boneMats);
     a->posX = D_800EC2A0_player.posX;
-    a->posY = D_800EC2A0_player.posY + (func_8002FB70(D_800EC410.frame << 6) >> 9);
+    a->posY = D_800EC2A0_player.posY + (func_8002FB70(D_800EC410_game.frame << 6) >> 9);
     a->posZ = D_800EC2A0_player.posZ;
-    D_800F4BF0[0].vx = 0;
-    D_800F4BF0[0].vy = 0x800;
-    D_800F4BF0[0].vz = 0;
-    D_800F4BF0[1].vx = 0x400 - (a->extra.oar.sticks.leftY << 2);
-    D_800F4BF0[1].vy = 0;
-    D_800F4BF0[1].vz = (a->extra.oar.sticks.leftX << 2) - 0x480;
-    D_800F4BF0[2].vx = (a->extra.oar.sticks.rightY << 2) + 0x400;
-    D_800F4BF0[2].vy = 0;
-    D_800F4BF0[2].vz = (a->extra.oar.sticks.rightX << 2) - 0x380;
+    D_800F4BF0_boneAngles[0].vx = 0;
+    D_800F4BF0_boneAngles[0].vy = 0x800;
+    D_800F4BF0_boneAngles[0].vz = 0;
+    D_800F4BF0_boneAngles[1].vx = 0x400 - (a->extra.oar.sticks.leftY << 2);
+    D_800F4BF0_boneAngles[1].vy = 0;
+    D_800F4BF0_boneAngles[1].vz = (a->extra.oar.sticks.leftX << 2) - 0x480;
+    D_800F4BF0_boneAngles[2].vx = (a->extra.oar.sticks.rightY << 2) + 0x400;
+    D_800F4BF0_boneAngles[2].vy = 0;
+    D_800F4BF0_boneAngles[2].vz = (a->extra.oar.sticks.rightX << 2) - 0x380;
     Model_BuildBoneMats_80015524(a, 3);
     Model_ProjectVerts_80016A80(a);
-    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, a);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, a);
     if (++D_800EC2A0_player.animFrame >= 0x1E) {
         D_800EC2A0_player.animFrame = 0;
     }
@@ -254,16 +254,16 @@ void IcicleCave_BoatRidden_80140AFC(void) {
     D_800EC2A0_player.animData = a->animData;
     Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
     D_800EC2A0_player.animData = saved;
-    D_800F4BF0[4].vz -= a->extra.oar.sticks.leftX << 2;
-    D_800F4BF0[5].vz += a->extra.oar.sticks.rightX << 2;
-    D_800F4BF0[8].vz -= a->extra.oar.sticks.leftX << 1;
-    D_800F4BF0[9].vz += a->extra.oar.sticks.rightX << 1;
-    D_800F4BF0[8].vy += a->extra.oar.sticks.leftY << 2;
-    D_800F4BF0[9].vy -= a->extra.oar.sticks.rightY << 2;
+    D_800F4BF0_boneAngles[4].vz -= a->extra.oar.sticks.leftX << 2;
+    D_800F4BF0_boneAngles[5].vz += a->extra.oar.sticks.rightX << 2;
+    D_800F4BF0_boneAngles[8].vz -= a->extra.oar.sticks.leftX << 1;
+    D_800F4BF0_boneAngles[9].vz += a->extra.oar.sticks.rightX << 1;
+    D_800F4BF0_boneAngles[8].vy += a->extra.oar.sticks.leftY << 2;
+    D_800F4BF0_boneAngles[9].vy -= a->extra.oar.sticks.rightY << 2;
     Model_BuildBoneMats_80015524(&D_800EC2A0_player, 1);
     Model_ProjectVerts_80016A80(&D_800EC2A0_player);
-    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800EC2A0_player);
-    if (D_800E53E0.held & D_800E53E0.changed & 0xA) {
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800EC2A0_player);
+    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xA) {
         Player_SetMode_8007B3D4(0);
         Camera_ClearFollowTimers_8004B85C();
     }

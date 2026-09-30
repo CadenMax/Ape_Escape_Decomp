@@ -50,7 +50,7 @@ extern u8 D_80142321;
 extern SVECTOR D_80142310;
 extern Start D_80141CC0[];
 extern Player D_800EC2A0_player;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80142100[];
 extern u8 D_801420AC[];
 extern u8 D_80142154[];
@@ -83,7 +83,7 @@ extern void FinalGet_ChunksUpdate_8013D4CC(void);
 extern void FinalGet_FloorDebrisUpdate_801409D4(void);
 extern void FinalGet_ChargeLinesUpdate_8013F06C(Obj *);
 
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 void FinalGet_BossUpdate_8013F464(void) {
     Obj *o;

@@ -1,45 +1,45 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u16 D_800B397C;
 extern s16 D_800B397A;
 
 extern s32 LevelSelect_EntryKind_80097798(s16, s16);
 
 s32 Training_ExitRoom_800979DC(void) {
-    switch (D_800EC410.room) {
+    switch (D_800EC410_game.room) {
     case 98:
-        D_800EC410.room = 2;
-        D_800EC410.gameMode = 10;
+        D_800EC410_game.room = 2;
+        D_800EC410_game.gameMode = 10;
         break;
     case 92:
-        D_800EC410.room = 6;
-        D_800EC410.gameMode = 8;
+        D_800EC410_game.room = 6;
+        D_800EC410_game.gameMode = 8;
         break;
     case 93:
-        D_800EC410.room = 15;
-        D_800EC410.gameMode = 10;
+        D_800EC410_game.room = 15;
+        D_800EC410_game.gameMode = 10;
         break;
     case 94:
-        D_800EC410.room = 20;
-        D_800EC410.gameMode = 8;
+        D_800EC410_game.room = 20;
+        D_800EC410_game.gameMode = 8;
         break;
     case 95:
-        D_800EC410.room = D_800B397C;
+        D_800EC410_game.room = D_800B397C;
         if (LevelSelect_EntryKind_80097798(D_800B397C, D_800B397A) == 3) {
-            D_800EC410.gameMode = 0x12;
+            D_800EC410_game.gameMode = 0x12;
         } else {
-            D_800EC410.gameMode = 0xA;
+            D_800EC410_game.gameMode = 0xA;
         }
         break;
     case 96:
-        D_800EC410.room = 30;
-        D_800EC410.gameMode = 10;
+        D_800EC410_game.room = 30;
+        D_800EC410_game.gameMode = 10;
         break;
     case 97:
-        D_800EC410.room = 53;
-        D_800EC410.gameMode = 8;
+        D_800EC410_game.room = 53;
+        D_800EC410_game.gameMode = 8;
         break;
     }
     return 0;

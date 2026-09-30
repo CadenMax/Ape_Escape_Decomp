@@ -22,16 +22,16 @@ typedef struct {
     u8 unk4000[0x78];
 } DrawBuf;
 
-extern Game D_800EC410;
-extern u32 D_800F46D8;
+extern Game D_800EC410_game;
+extern u32 D_800F46D8_monColor;
 
 void DebugMenu_DrawColorSwatch_8005CBBC(void) {
     PolyF4 *p;
     DrawBuf *b;
 
-    p = D_800EC410.prim;
-    b = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
-    *(u32 *)&p->r0 = D_800F46D8;
+    p = D_800EC410_game.prim;
+    b = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    *(u32 *)&p->r0 = D_800F46D8_monColor;
     p->len = 5;
     p->code = 0x28;
     p->x0 = 0xA0;
@@ -44,5 +44,5 @@ void DebugMenu_DrawColorSwatch_8005CBBC(void) {
     p->y3 = 0x7C;
     p->addr = b->ot.addr;
     b->ot.addr = (u32)p;
-    D_800EC410.prim = p + 1;
+    D_800EC410_game.prim = p + 1;
 }

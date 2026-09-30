@@ -9,9 +9,9 @@ typedef struct {
     u8  unk_3F4;
 } Scratch;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E7DC0;
+extern MATRIX D_800E7DC0_projVerts;
 
 extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void func_80030BF0(void *a, MATRIX *m);
@@ -43,7 +43,7 @@ void LevelSelect_DrawLevelModel_8013759C(SVECTOR *pos, void *arg1, Model *arg2, 
     m.t[1] = pos->vy;
     func_80030BF0(arg1, &m);
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    RoomModel_Project_8001610C(arg2, &m, &D_800E7DC0);
+    RoomModel_Project_8001610C(arg2, &m, &D_800E7DC0_projVerts);
     count = arg2->header->count;
     colors = arg2->colors;
     for (i = 0; i < count; i++) {
@@ -52,5 +52,5 @@ void LevelSelect_DrawLevelModel_8013759C(SVECTOR *pos, void *arg1, Model *arg2, 
         gte_cc();
         gte_strgb(&dst[i]);
     }
-    Model_EmitPrims_800180D8(D_800EC410.db[D_800EC410.bufIdx].ot, data, &D_800E7DC0);
+    Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
 }

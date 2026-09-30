@@ -29,8 +29,8 @@ typedef struct {
     u8 pad78[0x10];
 } Model;
 
-extern Game D_800EC410;
-extern u32 *D_800B4E24;
+extern Game D_800EC410_game;
+extern u32 *D_800B4E24_roomModels;
 extern Model D_80136F00[2];
 extern void *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(void *, u32 *);
@@ -40,10 +40,10 @@ s32 GameOver_LoadModels_80136780(void) {
     u32 *q;
     s32 i;
 
-    D_800EC410.modelCount = 2;
-    D_800B4E24 = Mem_Smalloc_8008C17C(0x40);
-    for (i = 0; i < D_800EC410.modelCount; i++) {
-        RoomModel_Bind_80015C54(D_800B4E24 + i * 8, (u32 *)hdr + hdr->s[i].off);
+    D_800EC410_game.modelCount = 2;
+    D_800B4E24_roomModels = Mem_Smalloc_8008C17C(0x40);
+    for (i = 0; i < D_800EC410_game.modelCount; i++) {
+        RoomModel_Bind_80015C54(D_800B4E24_roomModels + i * 8, (u32 *)hdr + hdr->s[i].off);
     }
     for (i = 0; i < 2; i++) {
         Model_Bind_80015AE0(&D_80136F00[i], (u32 *)hdr + hdr->m[i].off);

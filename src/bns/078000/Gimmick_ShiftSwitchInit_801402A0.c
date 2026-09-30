@@ -14,7 +14,7 @@ typedef struct Arg0 {
     /* 0x10 */ s16 unk10;
 } Arg0;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Gimmick_Trigger_8008FD10(s32, Arg0 *);
 extern void Gimmick_SwitchSetModel_80140404(s32, s32, s32, s32);
@@ -24,7 +24,7 @@ s32 Gimmick_ShiftSwitchInit_801402A0(Arg0 *arg0) {
     RoomObj *e;
     s32 var_s1;
 
-    e = D_800EC410.roomObjs + arg0->unk4;
+    e = D_800EC410_game.roomObjs + arg0->unk4;
     if (arg0->unkA == 0) {
         var_s1 = arg0->unkE;
         arg0->unk2 = 0;

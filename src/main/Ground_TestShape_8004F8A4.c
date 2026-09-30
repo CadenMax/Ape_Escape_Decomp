@@ -28,7 +28,7 @@ typedef struct {
     s32 pos[3];
 } Work8004F8A4;
 
-extern void *D_800AF260[];
+extern void *D_800AF260_groundShapes[];
 
 s32 Ground_TestShape_8004F8A4(s32 arg0, Struct8004F8A4 *arg1, Vec3_8004F8A4 *arg2, Vec2_8004F8A4 *arg3) {
     Work8004F8A4 work;
@@ -41,7 +41,7 @@ s32 Ground_TestShape_8004F8A4(s32 arg0, Struct8004F8A4 *arg1, Vec3_8004F8A4 *arg
     work.rot[1] = arg1->unk8;
     work.rot[2] = arg1->unkA;
     work.out[0] = arg1->unk2;
-    ret = ((s32 (*)(s16, u16 *, s32 *, s32 *)) D_800AF260[arg0])(arg0, work.rot, work.pos, work.out);
+    ret = ((s32 (*)(s16, u16 *, s32 *, s32 *)) D_800AF260_groundShapes[arg0])(arg0, work.rot, work.pos, work.out);
     if ((u32) (arg0 - 0x40) < 4U) {
         arg3->unk0 = arg1->unk2 - work.out[1];
         arg3->unk4 = work.out[0] - work.out[1];

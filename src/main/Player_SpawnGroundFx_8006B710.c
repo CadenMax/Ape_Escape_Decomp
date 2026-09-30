@@ -5,7 +5,7 @@ extern Player D_800EC2A0_player;
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Script callback D_800B035C[2]: effect 5 on the ground below Spike.
+// Script callback D_800B035C_playerScriptCallbacks[2]: effect 5 on the ground below Spike.
 void Player_SpawnGroundFx_8006B710(void) {
     u16 buf[3];
 

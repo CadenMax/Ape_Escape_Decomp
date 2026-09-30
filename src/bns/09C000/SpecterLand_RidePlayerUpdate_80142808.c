@@ -14,11 +14,11 @@ typedef struct {
 } UnkF4EA0;
 
 extern Player D_800EC2A0_player;
-extern UnkF4EA0 D_800F4EA0;
-extern Pad D_800E53E0;
-extern s32 D_800EC2D4;
-extern Game D_800EC410;
-extern u8 D_800E7DC0[1];
+extern UnkF4EA0 D_800F4EA0_playerAnimSets;
+extern Pad D_800E53E0_pad;
+extern s32 D_800EC2D4_playerMoveY;
+extern Game D_800EC410_game;
+extern u8 D_800E7DC0_projVerts[1];
 
 extern void Anim_DecodeFrame_80014D90();
 extern void func_800315A0();
@@ -34,15 +34,15 @@ void SpecterLand_RidePlayerUpdate_80142808(void) {
     D_800EC2A0_player.state = 0;
     D_800EC2A0_player.blendTimer = 0;
     D_800EC2A0_player.animFrame++;
-    D_800EC2A0_player.animData = D_800F4EA0.unk0;
-    if ((D_800F4EA0.unk4->unk2 < D_800EC2A0_player.animFrame) ||
-        (D_800EC2A0_player.animFrame < D_800F4EA0.unk4->unk0)) {
-        D_800EC2A0_player.animFrame = D_800F4EA0.unk4->unk0;
+    D_800EC2A0_player.animData = D_800F4EA0_playerAnimSets.unk0;
+    if ((D_800F4EA0_playerAnimSets.unk4->unk2 < D_800EC2A0_player.animFrame) ||
+        (D_800EC2A0_player.animFrame < D_800F4EA0_playerAnimSets.unk4->unk0)) {
+        D_800EC2A0_player.animFrame = D_800F4EA0_playerAnimSets.unk4->unk0;
     }
-    if ((D_800E53E0.held & D_800E53E0.changed) & 0xA) {
-        D_800EC2D4 = -1;
+    if ((D_800E53E0_pad.held & D_800E53E0_pad.changed) & 0xA) {
+        D_800EC2D4_playerMoveY = -1;
     } else {
-        D_800EC2D4 = 0;
+        D_800EC2D4_playerMoveY = 0;
     }
     Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
     if (D_800EC2A0_player.flags & 1) {
@@ -55,6 +55,6 @@ void SpecterLand_RidePlayerUpdate_80142808(void) {
     Matrix_RotateY_80014770(0x400, D_800EC2A0_player.boneMats);
     Model_BuildBoneMats_80015524(&D_800EC2A0_player, 7);
     Model_ProjectVerts_80016A80(&D_800EC2A0_player);
-    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC2A0_player);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC2A0_player);
     D_800EC2A0_player.flags = 0;
 }

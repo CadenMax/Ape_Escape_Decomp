@@ -10,7 +10,7 @@ typedef struct Struct800B4DC0 {
     s32 unk14;
 } Struct800B4DC0;
 
-extern Struct800B4DC0 *D_800B4DC0;
+extern Struct800B4DC0 *D_800B4DC0_monkeyNodes;
 extern Monkey *D_800B4DC8_curMonkey;
 extern u16 Monkey_Rand_80032E50(void);
 
@@ -19,7 +19,7 @@ s32 Monkey_IgnoreTargetDir_80032F44(void) {
     if (D_800B4DC8_curMonkey->unkD4 > 0) {
         D_800B4DC8_curMonkey->unkD4--;
     }
-    if ((D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x100000) || (D_800B4DC8_curMonkey->unkD4 > 0)) {
+    if ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x100000) || (D_800B4DC8_curMonkey->unkD4 > 0)) {
         return 1;
     }
     if ((u16)(Monkey_Rand_80032E50() % 100) < 3) {

@@ -6,7 +6,7 @@ typedef struct {
 
 extern Rect D_800A5820;
 extern u8 D_800E7980_viewMatrix[];
-extern s32 D_800EC084, D_800EC41C;
+extern s32 D_800EC084, D_800EC41C_gameBufIdx;
 extern s32 Gfx_InitBuffers_8005D00C(void);
 extern s32 func_80028870(Rect *, s32, s32, s32);
 extern s32 func_800286EC(s32);
@@ -20,6 +20,6 @@ s32 Gfx_ResetScreen_8005BF10(void) {
     func_800286EC(0);
     Matrix_Identity_8004639C(D_800E7980_viewMatrix);
     D_800EC084 = 0;
-    D_800EC41C = 0;
+    D_800EC41C_gameBufIdx = 0;
     return 0;
 }

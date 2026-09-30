@@ -8,8 +8,8 @@ typedef struct Foo {
 } Foo;
 
 extern Foo D_80141380[];
-extern Game D_800EC410;
-extern s32 D_800E7DC0;
+extern Game D_800EC410_game;
+extern s32 D_800E7DC0_projVerts;
 
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void Matrix_FromDir_8001486C(void *, s32);
@@ -33,6 +33,6 @@ void ZakoAI_Type26_DrawShot_8013F38C(s32 arg0, s32 arg1) {
         func_80030E80(s0->unk14, sp10);
         Model_PoseBones_800157A0(s0, 3);
         Model_ProjectVerts_80016A80(s0);
-        Model_DrawEnvOrLit_80016EDC(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, s0);
+        Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, s0);
     }
 }

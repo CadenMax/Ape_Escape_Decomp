@@ -9,10 +9,10 @@ typedef struct StructB4EA0 {
     u8 padF;
 } StructB4EA0;
 
-extern SndSeq D_800F5B80[];
-extern SndVoice D_800E08B0[];
+extern SndSeq D_800F5B80_sndSeqs[];
+extern SndVoice D_800E08B0_sndVoices[];
 extern u8 *D_800B4EA4;
-extern StructB4EA0 *D_800B4EA0;
+extern StructB4EA0 *D_800B4EA0_sndChannel;
 
 extern void Snd_UpdateVoiceVolume_800A09E0(u16, SndVoice *);
 
@@ -25,7 +25,7 @@ s16 Snd_SetSeqVolume_800A2508(s16 arg0, s16 arg1) {
     u16 state;
     s16 idx;
 
-    p = D_800F5B80;
+    p = D_800F5B80_sndSeqs;
     if (arg0 < 0x18) {
         if (arg1 < 0x80) {
             p += arg0;
@@ -33,13 +33,13 @@ s16 Snd_SetSeqVolume_800A2508(s16 arg0, s16 arg1) {
                 D_800B4EA4 = p->data;
                 ret = *D_800B4EA4;
                 *D_800B4EA4 = arg1;
-                D_800B4EA0 = (StructB4EA0 *) (p->data + 0x10);
+                D_800B4EA0_sndChannel = (StructB4EA0 *) (p->data + 0x10);
                 for (i = 0; i < 0x10; i++) {
-                    D_800B4EA0->unkE = (D_800B4EA0->unk3 * arg1) >> 7;
-                    D_800B4EA0++;
+                    D_800B4EA0_sndChannel->unkE = (D_800B4EA0_sndChannel->unk3 * arg1) >> 7;
+                    D_800B4EA0_sndChannel++;
                 }
                 i = 0;
-                base = (u32) D_800E08B0;
+                base = (u32) D_800E08B0_sndVoices;
                 state = 1;
                 idx = arg0;
                 for (; i < 0x18; i++) {

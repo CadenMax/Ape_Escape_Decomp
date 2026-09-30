@@ -15,8 +15,8 @@ typedef struct Player {
     /* 0x2C */ u16 unk2C;
 } Player;
 
-extern u16 D_800AE9D0;
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+extern u16 D_800AE9D0_rand1;
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 extern void func_80058154(Zako *, s16);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);

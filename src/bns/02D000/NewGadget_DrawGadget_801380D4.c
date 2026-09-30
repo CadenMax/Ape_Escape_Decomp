@@ -9,14 +9,14 @@ typedef struct BigElem {
     u8 pad[0x4078];
 } BigElem;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
 extern MATRIX D_800AE920;
 extern s32 D_80138D28;
-extern Dobj D_800EC120[];
+extern Dobj D_800EC120_gadgetModels[];
 extern Dobj D_800EC190[];
-extern s32 D_800E7DC0;
+extern s32 D_800E7DC0_projVerts;
 
 extern void func_80030710(s32, MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
@@ -48,29 +48,29 @@ void NewGadget_DrawGadget_801380D4(void) {
     m.t[1] = 0x10;
     m.t[2] = 0x148;
     state = D_80138D28;
-    elem = (BigElem *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    elem = (BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     func_80030710(0x8C8, &m);
-    func_800308B0(D_800EC410.frame << 4, &m);
+    func_800308B0(D_800EC410_game.frame << 4, &m);
     switch (state) {
     case 2:
-        f = D_800EC410.frame << 6;
+        f = D_800EC410_game.frame << 6;
         func_800A3820(&v, 0, 8);
         v.vx = func_8002FB70(f);
         v.vz = func_8002FC40(f);
         v2 = v;
         m.t[1] = 0x56;
         m.t[2] = 0x200;
-        Radar_DrawGadgetModel_8009A654(&m, &m, &v2, D_800EC410.frame << 7);
+        Radar_DrawGadgetModel_8009A654(&m, &m, &v2, D_800EC410_game.frame << 7);
         return;
     case 7:
         m.t[2] = 0x200;
-        Model_ProjectRigid_800161E0(&D_800EC190[0], &m, &D_800E7DC0);
-        Model_Draw_80017CF4(elem, &D_800E7DC0, &D_800EC190[0]);
+        Model_ProjectRigid_800161E0(&D_800EC190[0], &m, &D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, &D_800EC190[0]);
         m.t[0] += 0x40;
         m.t[1] += 0x40;
         func_80030A50(0x800, &m);
-        Model_ProjectRigid_800161E0(&D_800EC190[4], &m, &D_800E7DC0);
-        Model_Draw_80017CF4(elem, &D_800E7DC0, &D_800EC190[4]);
+        Model_ProjectRigid_800161E0(&D_800EC190[4], &m, &D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, &D_800EC190[4]);
         return;
     case 5:
         Matrix_Identity_8004639C(&m2);
@@ -83,8 +83,8 @@ void NewGadget_DrawGadget_801380D4(void) {
         MagicPunch_Draw_8007CB40(&m2, 0x555, 0);
         return;
     default:
-        Model_ProjectRigid_800161E0(&D_800EC120[state], &m, &D_800E7DC0);
-        Model_Draw_80017CF4(elem, &D_800E7DC0, &D_800EC120[state]);
+        Model_ProjectRigid_800161E0(&D_800EC120_gadgetModels[state], &m, &D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, &D_800EC120_gadgetModels[state]);
         break;
     }
 }

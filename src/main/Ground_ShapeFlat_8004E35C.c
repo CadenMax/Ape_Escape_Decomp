@@ -12,8 +12,8 @@ typedef struct Pos {
     s32 unk8;
 } Pos;
 
-extern s32 D_800AF3CC;
-extern s32 D_800AF3D0;
+extern s32 D_800AF3CC_groundSlopeX;
+extern s32 D_800AF3D0_groundSlopeZ;
 
 s32 Ground_ShapeFlat_8004E35C(s16 arg0, Box *arg1, Pos *arg2, s32 *arg3) {
     s16 x;
@@ -49,7 +49,7 @@ s32 Ground_ShapeFlat_8004E35C(s16 arg0, Box *arg1, Pos *arg2, s32 *arg3) {
         return 0;
     }
     *arg3 = arg1->unk2;
-    D_800AF3D0 = 0;
-    D_800AF3CC = 0;
+    D_800AF3D0_groundSlopeZ = 0;
+    D_800AF3CC_groundSlopeX = 0;
     return 1;
 }

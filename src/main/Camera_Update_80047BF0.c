@@ -7,11 +7,11 @@ typedef struct {
 } Thing;
 
 extern CameraCtl D_800E6990_cameraCtl;
-extern SVECTOR D_800E69A0;
+extern SVECTOR D_800E69A0_camShift;
 extern CameraActor *D_800B4E00_cameras;
 extern SVECTOR D_800F4670_cameraEye[2];
 extern u8 D_800E7980_viewMatrix[];
-extern u8 D_800EC3F0[];
+extern u8 D_800EC3F0_cameraRot[];
 
 extern void Camera_FocusSpike_80047DC4(void);
 extern void Camera_UpdateZone_8004BF40(void);
@@ -85,18 +85,18 @@ void Camera_Update_80047BF0(void) {
     p0 = &D_800F4670_cameraEye[0];
     p1 = &D_800F4670_cameraEye[1];
     t = p0->vx;
-    dx = D_800E69A0.vx;
-    dy = D_800E69A0.vy;
-    dz = D_800E69A0.vz;
-    D_800E69A0.vx = 0;
-    D_800E69A0.vy = 0;
-    D_800E69A0.vz = 0;
+    dx = D_800E69A0_camShift.vx;
+    dy = D_800E69A0_camShift.vy;
+    dz = D_800E69A0_camShift.vz;
+    D_800E69A0_camShift.vx = 0;
+    D_800E69A0_camShift.vy = 0;
+    D_800E69A0_camShift.vz = 0;
     p0->vx = t + dx;
     p0->vy += dy;
     p0->vz += dz;
     p1->vx += dx;
     p1->vy += dy;
     p1->vz += dz;
-    Camera_LookAt_80046690(p0, p1, D_800E7980_viewMatrix, D_800EC3F0, (*(Thing **)((u8 *)&D_800E69A0 - 8))->unk2C);
+    Camera_LookAt_80046690(p0, p1, D_800E7980_viewMatrix, D_800EC3F0_cameraRot, (*(Thing **)((u8 *)&D_800E69A0_camShift - 8))->unk2C);
     Camera_UpdateFlash_80046A98();
 }

@@ -22,12 +22,12 @@ typedef struct {
 #define getTPage(tp, abr, x, y) ((((tp)&0x3)<<7)|(((abr)&0x3)<<5)|(((y)&0x100)>>4)|(((x)&0x3ff)>>6)|(((y)&0x200)<<2))
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
 void Cutscene_CmdOverlayFrontBuffer_80138BC0(void) {
-    Game *g = &D_800EC410;
+    Game *g = &D_800EC410_game;
     u8 *p = g->prim;
     u8 *q;
     s32 y = g->db[g->bufIdx].disp.disp.y;

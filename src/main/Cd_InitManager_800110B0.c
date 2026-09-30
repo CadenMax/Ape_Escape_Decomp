@@ -22,22 +22,22 @@ typedef struct {
     s16 unk76;
 } StructE3950;
 
-extern StructE3950 D_800E3950;
+extern StructE3950 D_800E3950_cd;
 
 s32 Cd_InitManager_800110B0(void) {
-    D_800E3950.unk0 = 0x50000;
-    D_800E3950.unk4 = -1;
-    D_800E3950.unk10 = -1;
-    D_800E3950.unk14 = -1;
-    D_800E3950.unk24 = -1;
-    D_800E3950.unk8 = 0;
-    D_800E3950.unkC = 0;
-    D_800E3950.unk1C = 0;
-    D_800E3950.unk20 = 0;
-    D_800E3950.unk74 = 0;
-    D_800E3950.unk76 = 0;
-    D_800E3950.unk2C = 0;
-    D_800E3950.unk34 = 0;
-    D_800E3950.unk70 = 0x80;
+    D_800E3950_cd.unk0 = 0x50000;
+    D_800E3950_cd.unk4 = -1;
+    D_800E3950_cd.unk10 = -1;
+    D_800E3950_cd.unk14 = -1;
+    D_800E3950_cd.unk24 = -1;
+    D_800E3950_cd.unk8 = 0;
+    D_800E3950_cd.unkC = 0;
+    D_800E3950_cd.unk1C = 0;
+    D_800E3950_cd.unk20 = 0;
+    D_800E3950_cd.unk74 = 0;
+    D_800E3950_cd.unk76 = 0;
+    D_800E3950_cd.unk2C = 0;
+    D_800E3950_cd.unk34 = 0;
+    D_800E3950_cd.unk70 = 0x80;
     return 0;
 }

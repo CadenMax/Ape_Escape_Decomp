@@ -23,9 +23,9 @@ typedef struct {
 } Actor;
 
 extern Actor D_80136F00;
-extern Game D_800EC410;
-extern MATRIX D_800E7DC0;
-extern u8 *D_800B4E24;
+extern Game D_800EC410_game;
+extern MATRIX D_800E7DC0_projVerts;
+extern u8 *D_800B4E24_roomModels;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void Model_PoseBones_800157A0(Actor *, s32);
@@ -45,7 +45,7 @@ void GameOver_DrawSpinModels_801368CC(void) {
 
     sp30.vx = 0;
     sp30.vz = 0;
-    sp30.vy = D_800EC410.frame * 12;
+    sp30.vy = D_800EC410_game.frame * 12;
     func_8002FCE0(&sp30, D_80136F00.unk14);
 
     D_80136F00.unk24 = 0;
@@ -58,16 +58,16 @@ void GameOver_DrawSpinModels_801368CC(void) {
     }
     Model_PoseBones_800157A0(&D_80136F00, 1);
     Model_ProjectVerts_80016A80(&D_80136F00);
-    Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_80136F00);
-    RoomModel_Project_8001610C(D_800B4E24, D_80136F00.unk14, &D_800E7DC0);
-    RoomModel_Draw_80017F1C(D_800EC410.ot, &D_800E7DC0, D_800B4E24, 0);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_80136F00);
+    RoomModel_Project_8001610C(D_800B4E24_roomModels, D_80136F00.unk14, &D_800E7DC0_projVerts);
+    RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels, 0);
 
     sp30.vx = 0;
     sp30.vz = 0;
-    sp30.vy = -(D_800EC410.frame * 64);
+    sp30.vy = -(D_800EC410_game.frame * 64);
     func_8002FCE0(&sp30, &sp10);
 
-    temp = func_8002FB70(D_800EC410.frame * 128) >> 3;
+    temp = func_8002FB70(D_800EC410_game.frame * 128) >> 3;
     sp38.vx = 0x1000 - temp;
     sp38.vz = 0x1000 - temp;
     sp38.vy = temp + 0x1000;
@@ -78,6 +78,6 @@ void GameOver_DrawSpinModels_801368CC(void) {
     sp10.t[2] = 0x60;
     func_8002FF70(D_80136F00.unk14, &sp10, &sp10);
 
-    RoomModel_Project_8001610C(D_800B4E24 + 0x20, &sp10, &D_800E7DC0);
-    RoomModel_Draw_80017F1C(D_800EC410.ot, &D_800E7DC0, D_800B4E24 + 0x20, 0);
+    RoomModel_Project_8001610C(D_800B4E24_roomModels + 0x20, &sp10, &D_800E7DC0_projVerts);
+    RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels + 0x20, 0);
 }

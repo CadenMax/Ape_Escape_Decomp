@@ -1,13 +1,13 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_800F5B80[];
-extern SndCtl D_800F7680;
+extern SndSeq D_800F5B80_sndSeqs[];
+extern SndCtl D_800F7680_sndCtl;
 extern u8 *Snd_FindSETone_8009E90C(u8, u8, u8);
 
 s16 Snd_StartSE_8009EA20(s32 arg0, s32 arg1, s32 arg2) {
-    SndSeq *base = D_800F5B80;
-    SndCtl *ctrl = &D_800F7680;
+    SndSeq *base = D_800F5B80_sndSeqs;
+    SndCtl *ctrl = &D_800F7680_sndCtl;
     SndSeq *p;
     u8 *data;
     s16 ret = -1;

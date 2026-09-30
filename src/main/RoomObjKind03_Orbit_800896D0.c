@@ -9,8 +9,8 @@ typedef struct Vec3s16 {
     s16 z;
 } Vec3s16;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void RoomObj_MoveRiders_8008AB4C(RoomObj *, Vec3s16 *, s16);
@@ -39,9 +39,9 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
         cy = a->y;
         cz = a->z;
     } else {
-        cx = D_800EC410.roomObjs[a->unk22].x;
-        cy = D_800EC410.roomObjs[a->unk22].y;
-        cz = D_800EC410.roomObjs[a->unk22].z;
+        cx = D_800EC410_game.roomObjs[a->unk22].x;
+        cy = D_800EC410_game.roomObjs[a->unk22].y;
+        cz = D_800EC410_game.roomObjs[a->unk22].z;
     }
     ang = (a->phase << 12) / a->unk1C;
     if (type == 5) {
@@ -75,23 +75,23 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
     RoomObj_RotateRiders_8008AC90(a, &sp18, id);
     if (a->model >= 0) {
         if (kind == 0x100) {
-            D_800B4E24[a->model].posX = nx;
-            D_800B4E24[a->model].posZ = nz;
+            D_800B4E24_roomModels[a->model].posX = nx;
+            D_800B4E24_roomModels[a->model].posZ = nz;
         } else if (kind == 0x200) {
-            D_800B4E24[a->model].posY = ny;
-            D_800B4E24[a->model].posZ = nz;
+            D_800B4E24_roomModels[a->model].posY = ny;
+            D_800B4E24_roomModels[a->model].posZ = nz;
         } else {
-            D_800B4E24[a->model].posX = nx;
-            D_800B4E24[a->model].posY = ny;
+            D_800B4E24_roomModels[a->model].posX = nx;
+            D_800B4E24_roomModels[a->model].posY = ny;
         }
         if (type == 4) {
-            D_800B4E24[a->model].posY -= a->sizeY;
+            D_800B4E24_roomModels[a->model].posY -= a->sizeY;
         }
         if (RoomObj_SpinModel_8008B140(a) == 0 && kind == 0x100 && type == 3) {
             sp10.vx = 0;
             sp10.vy = ang;
             sp10.vz = 0;
-            func_8002FCE0(&sp10, D_800B4E24[a->model].mtx);
+            func_8002FCE0(&sp10, D_800B4E24_roomModels[a->model].mtx);
         }
     }
     if (kind == 0x100) {

@@ -24,13 +24,13 @@ typedef struct {
     s32 scale;
 } TextState;
 
-extern PolyFT4 *D_800EC414;
+extern PolyFT4 *D_800EC414_gamePrim;
 extern TextState D_80138CE0;
 extern u8 D_80138BD0[];
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void NewGadget_DrawText_80137210(u8 *text) {
-    PolyFT4 *p = D_800EC414;
+    PolyFT4 *p = D_800EC414_gamePrim;
     s32 x = D_80138CE0.x, y = D_80138CE0.y;
     s32 scale = D_80138CE0.scale;
     u32 ch;
@@ -66,5 +66,5 @@ void NewGadget_DrawText_80137210(u8 *text) {
         x += (D_80138BD0[ch] * scale) / 16;
     }
     D_80138CE0.x = x;
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

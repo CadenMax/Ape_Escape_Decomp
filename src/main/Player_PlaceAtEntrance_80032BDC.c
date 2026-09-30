@@ -22,8 +22,8 @@ typedef struct {
 } Vec3s;
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern u8 D_800E9D20[];
+extern Game D_800EC410_game;
+extern u8 D_800E9D20_boneMats[];
 
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Collision_Set_80071EA4(s32, void *, void *);
@@ -36,13 +36,13 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     Vec3s sp38;
     s16 temp;
 
-    Room_GetEntrance_80010C3C(D_800EC410.room, D_800EC410.entrance, &sp10);
-    D_800EC410.cameraEye.vx = sp10.unkC;
-    D_800EC410.cameraEye.vy = sp10.unk10;
-    D_800EC410.cameraEye.vz = sp10.unk14;
-    D_800EC410.cameraAt.vx = sp10.unk0;
-    D_800EC410.cameraAt.vy = sp10.unk4;
-    D_800EC410.cameraAt.vz = sp10.unk8;
+    Room_GetEntrance_80010C3C(D_800EC410_game.room, D_800EC410_game.entrance, &sp10);
+    D_800EC410_game.cameraEye.vx = sp10.unkC;
+    D_800EC410_game.cameraEye.vy = sp10.unk10;
+    D_800EC410_game.cameraEye.vz = sp10.unk14;
+    D_800EC410_game.cameraAt.vx = sp10.unk0;
+    D_800EC410_game.cameraAt.vy = sp10.unk4;
+    D_800EC410_game.cameraAt.vz = sp10.unk8;
     D_800EC2A0_player.rootTrans[0] = D_800EC2A0_player.posX = sp10.unk0;
     D_800EC2A0_player.rootTrans[2] = D_800EC2A0_player.posZ = sp10.unk8;
     temp = Ground_GetHeight_80043420(sp10.unk0, sp10.unk4, sp10.unk8);
@@ -65,7 +65,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     D_800EC2A0_player.collFlags = 0x200;
     D_800EC2A0_player.floorObj = -1;
     D_800EC2A0_player.unk102 = 0;
-    D_800EC2A0_player.animData = D_800EC410.playerAnim;
+    D_800EC2A0_player.animData = D_800EC410_game.playerAnim;
     sp38.x = sp10.unk18;
     sp38.y = sp10.unk1C;
     sp38.z = sp10.unk20;
@@ -73,7 +73,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     D_800EC2A0_player.up.vy = 0x1000;
     D_800EC2A0_player.up.vx = 0;
     D_800EC2A0_player.up.vz = 0;
-    D_800EC2A0_player.boneMats = (s32)D_800E9D20;
+    D_800EC2A0_player.boneMats = (s32)D_800E9D20_boneMats;
     D_800EC2A0_player.dir.vx = sp38.x;
     D_800EC2A0_player.dir.vy = sp38.y;
     D_800EC2A0_player.dir.vz = sp38.z;

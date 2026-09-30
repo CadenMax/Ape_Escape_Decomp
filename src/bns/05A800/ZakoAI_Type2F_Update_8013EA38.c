@@ -6,7 +6,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern u16 D_800AE9D0, D_800AE9D2;
+extern u16 D_800AE9D0_rand1, D_800AE9D2_rand2;
 extern u8 D_8013F7E8[];
 extern u8 D_8013F6A0[];
 extern u8 D_800B1FFC[];
@@ -33,7 +33,7 @@ void ZakoAI_Type2F_Update_8013EA38(Zako *arg0) {
         arg0->viewRadius = 1;
         arg0->radius = 1;
         Zako_PlaceRandomAroundHome_80056D00(arg0, 100);
-        arg0->velY = -0x78 - (s32)((((D_800AE9D2 = D_800AE9D2 * 5 + 1) >> 8) * 5U) >> 5);
+        arg0->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);
         arg0->posY += 100;
         arg0->anim = 0;
         arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
@@ -48,7 +48,7 @@ void ZakoAI_Type2F_Update_8013EA38(Zako *arg0) {
         Zako_AddHitSphereNear_80058240(arg0, 100, arg0->posX, arg0->posY, arg0->posZ, arg0->attack, arg0->collFlags);
         Effect_SpawnFrom_8006974C(0xC8, &v, D_8013F7E8, 0);
         Effect_SpawnFrom_8006974C(0xC8, &v, D_8013F7E8, 0);
-        if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 7) == 0) {
+        if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) == 0) {
             Effect_SpawnFrom_8006974C(0xC9, &v, D_8013F7E8, 0);
         }
     }
@@ -66,7 +66,7 @@ void ZakoAI_Type2F_Update_8013EA38(Zako *arg0) {
             arg0->velZ = 0;
             arg0->velX = 0;
             arg0->posY = arg0->homeY;
-            arg0->velY = -0x78 - (s32)((((D_800AE9D2 = D_800AE9D2 * 5 + 1) >> 8) * 5U) >> 5);
+            arg0->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);
             Obj_Countdown_800558AC(arg0, 0x1E);
             ZakoAI_Type2F_PlaySENear_8013E9EC(arg0, 0x94);
             ZakoAI_Type2F_PlaySENear_8013E9EC(arg0, 0x43);

@@ -3,8 +3,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32 arg0);
@@ -23,7 +23,7 @@ s32 Gimmick_BreakableUpdate_8013E208(SpawnEntry *arg0) {
     s16 v;
     s32 idx;
 
-    obj = &D_800EC410.roomObjs[arg0->roomObj];
+    obj = &D_800EC410_game.roomObjs[arg0->roomObj];
     if (arg0->state != 0) {
         goto end;
     }
@@ -39,7 +39,7 @@ s32 Gimmick_BreakableUpdate_8013E208(SpawnEntry *arg0) {
                 arg0->state = 2;
                 obj->flags |= 0x8000;
                 if (obj->model >= 0) {
-                    D_800B4E24[obj->model].areaMask = 0;
+                    D_800B4E24_roomModels[obj->model].areaMask = 0;
                     Camera_Shake_80048A20(2);
                     Effect_SpawnChunks_80070310(obj, D_8013E980);
                     Effect_Explosion_8006B450(obj->x, obj->y, obj->z);
@@ -52,7 +52,7 @@ s32 Gimmick_BreakableUpdate_8013E208(SpawnEntry *arg0) {
             }
 
             if (obj->model >= 0) {
-                RoomModel_BindFromTable_80015CE8(&D_800B4E24[obj->model], v);
+                RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[obj->model], v);
             }
             arg0->unk6++;
         }

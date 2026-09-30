@@ -33,14 +33,14 @@ typedef struct Obj {
 } Obj;
 
 extern Deb D_80144688[7];
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 
 extern s32 Zako_LoadModel_80052058(Deb *, s32);
 extern void Zako_LoadAnims_800520C8(Deb *, s32);
 
-#define RAND0() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 8)
-#define RAND1() (t = D_800AE9D2 * 5 + 1, D_800AE9D2 = t, t >> 8)
+#define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
+#define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
 void ZakoAI_Type6B_ScatterParts_8013E9E0(Obj *obj) {
     Deb *p;
     s32 a;

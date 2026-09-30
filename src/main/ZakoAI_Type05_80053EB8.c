@@ -6,7 +6,7 @@ typedef struct {
     u16 unk2;
 } Anim;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void ZakoAI_Type05Init_80053E1C(Zako *);
 extern void func_80058154(Zako *, s32);
@@ -57,8 +57,8 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
             t = ((Anim *)o->animTable)[o->anim].unk0;
             o->unk8F = 0;
             o->animFrame = t;
-            r = D_800AE9D0 * 5 + 1;
-            D_800AE9D0 = r;
+            r = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = r;
             Obj_Countdown_800558AC(o, r >> 8);
             break;
         }
@@ -68,8 +68,8 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
             o->animFrame = ((Anim *)o->animTable)[o->anim].unk0;
         } else if (o->animFrame == ((Anim *)o->animTable)[o->anim].unk2) {
             o->unk8F = 0;
-            r = D_800AE9D0 * 5 + 1;
-            D_800AE9D0 = r;
+            r = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = r;
             Obj_Countdown_800558AC(o, r >> 8);
         }
         if (Obj_Countdown_800558AC(o, -1) == 0)

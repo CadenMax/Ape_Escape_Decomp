@@ -32,12 +32,12 @@ typedef struct {
     s16 toggle;
 } State;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern State D_8013B9D8_textCursor;
 
 void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
-    Poly *p = D_800EC410.prim;
-    DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    Poly *p = D_800EC410_game.prim;
+    DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     Tag *ot;
     p->len = 9;
     p->code = 0x2D;
@@ -82,5 +82,5 @@ void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
     p->v3 = 255;
     addPrim24(ot, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

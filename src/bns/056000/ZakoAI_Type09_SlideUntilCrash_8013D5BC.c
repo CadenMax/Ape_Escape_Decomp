@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80141164[];
 extern u8 D_800B1DB0[];
 extern s32 ZakoAI_Type09_SpinSlide_8013D3B4(Zako *);
@@ -31,9 +31,9 @@ void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *e) {
     Sound_PlaySE_800878D0(0x80);
     Sound_PlaySE_800878D0(0x79);
     for (i = 0; i < 0x20; i++) {
-        p2.vx = pos.vx + ((((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1)) >> 8) - 0x80) * 2;
-        p2.vy = pos.vy + ((((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1)) >> 8) - 0x80);
-        p2.vz = pos.vz + ((((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1)) >> 8) - 0x80) * 2;
+        p2.vx = pos.vx + ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 2;
+        p2.vy = pos.vy + ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80);
+        p2.vz = pos.vz + ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 2;
         Effect_Spawn_80069918(6, &p2);
     }
     Effect_SpawnRings_800702E4(&pos, D_800B1DB0, 1, 0, &e->dir.vx);

@@ -34,10 +34,10 @@ typedef struct Obj {
     /* 0x2E */ u16 timer;
 } Obj;
 
-extern Obj D_800B8DF0[];
+extern Obj D_800B8DF0_weapons[];
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern u16 D_800AE9D0;
+extern Game D_800EC410_game;
+extern u16 D_800AE9D0_rand1;
 
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Weapon_AddHitSphere_80059A74(Obj *, s32, s32, s32);
@@ -48,7 +48,7 @@ extern void *func_800A3820(void *, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_800303E0(s32);
 
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 void Weapons_Update_80059FC4(void) {
     Obj *p;
@@ -60,7 +60,7 @@ void Weapons_Update_80059FC4(void) {
     SVECTOR v10;
     SVECTOR v18;
 
-    for (i = 15, p = D_800B8DF0; i >= 0; i--, p++) {
+    for (i = 15, p = D_800B8DF0_weapons; i >= 0; i--, p++) {
         if (p->unkC == 0) {
             continue;
         }
@@ -119,7 +119,7 @@ void Weapons_Update_80059FC4(void) {
             continue;
         case 6:
             p->timer++;
-            D_800EC410.queryMode = 2;
+            D_800EC410_game.queryMode = 2;
             if (p->timer & 1) {
                 p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
             }

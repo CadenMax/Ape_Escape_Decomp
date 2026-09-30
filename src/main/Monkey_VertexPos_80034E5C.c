@@ -17,14 +17,14 @@ typedef struct UnkVec {
     s16 unk4;
 } UnkVec;
 
-extern UnkF47F0 D_800F47F0[];
+extern UnkF47F0 D_800F47F0_poseMats[];
 extern Monkey *D_800B4DC8_curMonkey;
 extern void func_800300D0(UnkF47F0 *, void *, UnkVec *);
 
 s32 Monkey_VertexPos_80034E5C(u16 arg0, u16 arg1, UnkVec *arg2) {
     UnkF47F0 *temp;
 
-    temp = &D_800F47F0[arg0];
+    temp = &D_800F47F0_poseMats[arg0];
     if ((D_800B4DC8_curMonkey == 0) || (D_800B4DC8_curMonkey->state == 0)) {
         return 0;
     }

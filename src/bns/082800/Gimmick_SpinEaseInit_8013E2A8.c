@@ -17,24 +17,24 @@ typedef struct Actor {
     s16 unk16;
 } Actor;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 
 s32 Gimmick_SpinEaseInit_8013E2A8(Actor *arg0) {
-    SpawnEntry *e = &D_800EC410.spawnEntries[arg0->unk8];
+    SpawnEntry *e = &D_800EC410_game.spawnEntries[arg0->unk8];
     RoomObj *f;
 
     if (e->state != 0) {
         arg0->unk2 = 2;
-        f = &D_800EC410.roomObjs[arg0->unk4];
+        f = &D_800EC410_game.roomObjs[arg0->unk4];
         f->unk2A = arg0->unkA;
-        f = &D_800EC410.roomObjs[arg0->unk4 + 1];
+        f = &D_800EC410_game.roomObjs[arg0->unk4 + 1];
         f->unk2A = arg0->unkA;
     } else {
         arg0->unk2 = 0;
-        f = &D_800EC410.roomObjs[arg0->unk4];
+        f = &D_800EC410_game.roomObjs[arg0->unk4];
         arg0->unk14 = f->unk2A;
-        arg0->unk16 = D_800EC410.roomObjs[arg0->unk4 + 1].unk2A;
+        arg0->unk16 = D_800EC410_game.roomObjs[arg0->unk4 + 1].unk2A;
         arg0->unk12 = Sound_PlayLooped_800879B8(0, 0xB4);
     }
     arg0->unk6 = 0;

@@ -6,9 +6,9 @@ typedef struct UnkB4E30 {
     s16 unk86;
 } UnkB4E30;
 
-extern s16 D_800EC388;
-extern Game D_800EC410;
-extern UnkB4E30 *D_800B4E30;
+extern s16 D_800EC388_playerCookies;
+extern Game D_800EC410_game;
+extern UnkB4E30 *D_800B4E30_idleAnim;
 
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void Player_SetEyeTexture_80067C68(s32);
@@ -21,14 +21,14 @@ void Player_UpdateEyes_80067B50(void) {
     var_s0 = -1;
     if (Cutscene_IsActive_8009B880() == 1) {
         var_s0 = 0;
-    } else if (D_800EC388 <= 0) {
+    } else if (D_800EC388_playerCookies <= 0) {
         var_s0 = 1;
-    } else if ((D_800EC410.playerMode == 0xA) && (D_800B4E30->unk86 == 7)) {
+    } else if ((D_800EC410_game.playerMode == 0xA) && (D_800B4E30_idleAnim->unk86 == 7)) {
         var_s0 = 2;
     }
 
     if (var_s0 < 0) {
-        temp = D_800EC410.frame;
+        temp = D_800EC410_game.frame;
         switch (temp - ((temp / 120) * 120)) {
         case 0:
             var_s0 = 0;

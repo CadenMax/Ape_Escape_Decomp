@@ -90,13 +90,13 @@ static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 extern s16 D_801389F0;
 extern s16 D_80138BCC;
 extern s16 D_80138BCE;
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern Anim D_80138D40[];
 extern State D_80138CE0;
 extern s16 D_80138AA4[];
 extern s16 D_80138A14[];
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 
 extern s32 Load_Poll_800116C0(void);
 extern void Sound_StopSEResetVolume_80086248(void);
@@ -143,19 +143,19 @@ s32 NewGadget_Update_80136954(void) {
         D_80138BCE = 0;
         Ground_SetData_800433A0(0);
         base = (Table *)0x80154000;
-        pp = &D_800B4E24;
-        D_800EC410.modelTable = ((u8 *)base + base->ent[4].off * 4);
-        D_800EC410.modelPlacements = ((u8 *)base + base->ent[5].off * 4 + 4);
-        D_800EC410.modelCount = *(s32 *)((u8 *)base + base->ent[5].off * 4);
-        *pp = Mem_Smalloc_8008C17C(D_800EC410.modelCount << 5);
-        for (i = 0; i < D_800EC410.modelCount; i++) {
-            D_800B4E24[i].posX = ((Rec *)D_800EC410.modelPlacements)[i].unk4;
-            D_800B4E24[i].posZ = ((Rec *)D_800EC410.modelPlacements)[i].unk8;
-            D_800B4E24[i].posY = ((Rec *)D_800EC410.modelPlacements)[i].unk6;
-            D_800B4E24[i].areaMask = 0;
-            RoomModel_Bind_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.modelTable + ((u16 *)D_800EC410.modelTable)[((Rec *)D_800EC410.modelPlacements)[i].unk0 * 2 + 2] * 4);
-            D_800B4E24[i].mtx = ((Rec *)D_800EC410.modelPlacements)[i].unk2;
-            o = &D_800B4E24[i];
+        pp = &D_800B4E24_roomModels;
+        D_800EC410_game.modelTable = ((u8 *)base + base->ent[4].off * 4);
+        D_800EC410_game.modelPlacements = ((u8 *)base + base->ent[5].off * 4 + 4);
+        D_800EC410_game.modelCount = *(s32 *)((u8 *)base + base->ent[5].off * 4);
+        *pp = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
+        for (i = 0; i < D_800EC410_game.modelCount; i++) {
+            D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].unk4;
+            D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].unk8;
+            D_800B4E24_roomModels[i].posY = ((Rec *)D_800EC410_game.modelPlacements)[i].unk6;
+            D_800B4E24_roomModels[i].areaMask = 0;
+            RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].unk0 * 2 + 2] * 4);
+            D_800B4E24_roomModels[i].mtx = ((Rec *)D_800EC410_game.modelPlacements)[i].unk2;
+            o = &D_800B4E24_roomModels[i];
             *o->model &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;
         }
@@ -190,8 +190,8 @@ s32 NewGadget_Update_80136954(void) {
         DrawBuf *buf;
         PolyFT4 *p;
         s32 x, y;
-        buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
-        p = (PolyFT4 *)D_800EC410.prim;
+        buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        p = (PolyFT4 *)D_800EC410_game.prim;
         if (D_80138CE0.unk2A < 6) {
             x = D_80138CE0.unk2A * 3 * 64 / 5;
             if (x > 0xC0) {
@@ -247,7 +247,7 @@ s32 NewGadget_Update_80136954(void) {
         p->v3 = 0xFF;
         addp(&buf->ot[0xFFF], p);
         p++;
-        D_800EC410.prim = (u8 *)p;
+        D_800EC410_game.prim = (u8 *)p;
         if (++D_80138CE0.unk2A >= 0xB) {
             D_80138CE0.unk28 = 2;
         }
@@ -259,7 +259,7 @@ s32 NewGadget_Update_80136954(void) {
         func_80016F54();
         NewGadget_UpdateModels_80137DEC(D_80138D40);
         NewGadget_DrawScanlines_8013848C();
-        if ((D_800E53E0.held & D_800E53E0.changed & 0x860) || *D_80138CE0.unk20 == 0x3FC0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || *D_80138CE0.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_801389F0 = 3;
             D_80138CE0.unk28 = 0;
@@ -271,8 +271,8 @@ s32 NewGadget_Update_80136954(void) {
         DrawBuf *buf;
         PolyFT4 *p;
         s32 x, y;
-        buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
-        p = (PolyFT4 *)D_800EC410.prim;
+        buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        p = (PolyFT4 *)D_800EC410_game.prim;
         if (D_80138CE0.unk2A < 6) {
             x = D_80138CE0.unk2A * 3 * 64 / 5;
             if (x > 0xC0) {
@@ -364,7 +364,7 @@ s32 NewGadget_Update_80136954(void) {
         ((Tile *)p)->h = 0x100;
         addp(&buf->ot[0xFFF], p);
         p++;
-        D_800EC410.prim = (u8 *)p;
+        D_800EC410_game.prim = (u8 *)p;
         if (--D_80138CE0.unk2A < 0) {
             D_80138CE0.unk28 = 2;
         }

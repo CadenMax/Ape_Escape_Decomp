@@ -15,13 +15,13 @@ typedef struct {
     u32 code;
 } Mode;
 
-extern Game D_800EC410;
-extern Sprt *D_800EC414;
+extern Game D_800EC410_game;
+extern Sprt *D_800EC414_gamePrim;
 
 static inline void addp0(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 static inline void addp1(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
-// Row of monkey heads at the bottom right: D_800EC410+0x8190 icons, the first
+// Row of monkey heads at the bottom right: D_800EC410_game+0x8190 icons, the first
 // +0x816E drawn with a different sprite (probably caught vs. remaining). Some
 // rooms (0x11, 0x16..0x1E) draw a single blinking icon instead.
 void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
@@ -32,24 +32,24 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
     s32 i;
     u8 v;
 
-    p = D_800EC410.prim;
-    ot = &D_800EC410.db[D_800EC410.bufIdx].otTerm;
-    if (D_800EC410.clearStatus == 1) {
+    p = D_800EC410_game.prim;
+    ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+    if (D_800EC410_game.clearStatus == 1) {
         return;
     }
-    if (D_800EC410.monkeysToCatch == 0) {
+    if (D_800EC410_game.monkeysToCatch == 0) {
         return;
     }
-    if (D_800EC410.clearStatus == 2 && D_800EC410.level == 0x1E) {
+    if (D_800EC410_game.clearStatus == 2 && D_800EC410_game.level == 0x1E) {
         return;
     }
-    if ((D_800EC410.level == 0x11 || (u16)(D_800EC410.level - 0x16) < 9) && D_800EC410.clearStatus != 2) {
+    if ((D_800EC410_game.level == 0x11 || (u16)(D_800EC410_game.level - 0x16) < 9) && D_800EC410_game.clearStatus != 2) {
         p->len = 4;
         p->code = 0x65;
         p->x = x;
         p->y = y;
         v = 0xA0;
-        if (D_800EC410.frame % 10 >= 6) {
+        if (D_800EC410_game.frame % 10 >= 6) {
             v = 0x80;
         }
         p->u = 0xE0;
@@ -60,18 +60,18 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
         addp0(ot, p);
         p++;
     } else {
-        step = 200 / D_800EC410.monkeysToCatch;
+        step = 200 / D_800EC410_game.monkeysToCatch;
         if (step > 32) {
             step = 32;
         }
-        for (i = 0; i < D_800EC410.monkeysToCatch; i++) {
-            if (i < D_800EC410.monkeysCaught) {
+        for (i = 0; i < D_800EC410_game.monkeysToCatch; i++) {
+            if (i < D_800EC410_game.monkeysCaught) {
                 p->len = 4;
                 p->code = 0x67;
                 p->x = x;
                 p->y = y;
                 w = 0x60;
-                if (D_800EC410.frame % 10 >= 6) {
+                if (D_800EC410_game.frame % 10 >= 6) {
                     w = 0x40;
                 }
                 p->v = w;
@@ -87,7 +87,7 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
                 p->x = x;
                 p->y = y;
                 w = 0x60;
-                if (D_800EC410.frame % 10 >= 6) {
+                if (D_800EC410_game.frame % 10 >= 6) {
                     w = 0x40;
                 }
                 p->v = w;
@@ -105,5 +105,5 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
     ((Mode *)p)->code = 0xE100020F;
     addp0(ot, p);
     p = (Sprt *)((Mode *)p + 1);
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

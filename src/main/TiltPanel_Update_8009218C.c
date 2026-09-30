@@ -21,7 +21,7 @@ typedef struct {
     s16 unk16;
 } StructArg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
@@ -41,14 +41,14 @@ s32 TiltPanel_Update_8009218C(StructArg *arg0) {
     var_a2 = 0;
     temp = arg0->unkA;
     idx = temp & 0xFF;
-    p = &D_800EC410.roomObjs[arg0->unk4];
+    p = &D_800EC410_game.roomObjs[arg0->unk4];
     if (idx != 0xFF) {
-        e = &D_800EC410.spawnEntries[idx];
+        e = &D_800EC410_game.spawnEntries[idx];
         var_a2 = (s16)e->count / 2;
     }
     idx = temp >> 8;
     if (idx != 0xFF) {
-        e = &D_800EC410.spawnEntries[idx];
+        e = &D_800EC410_game.spawnEntries[idx];
         var_a2 += (s16)e->count / 2;
     }
 

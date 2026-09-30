@@ -45,21 +45,21 @@ typedef struct Unk800DF898 {
     s32 unkC;
 } Unk800DF898;
 
-extern Game D_800EC410;
-extern Unk800DF898 D_800DF898;
+extern Game D_800EC410_game;
+extern Unk800DF898 D_800DF898_debugText;
 
 // Draws a (w, h) textured quad (uv 0,0x18-0x40,0x28) at the debug-print cursor. No callers.
 void DebugText_DrawQuad_8008CBB4(s32 arg0, s32 arg1) {
     PolyFT4 *p;
     OTag *ot;
 
-    p = D_800EC410.prim;
-    ot = (OTag *)&D_800EC410.db[D_800EC410.bufIdx].otTerm;
+    p = D_800EC410_game.prim;
+    ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
     *(u32 *)&p->r0 = 0x808080;
     p->len = 9;
     p->code = 0x2C;
-    p->x0 = D_800DF898.unk0 + D_800DF898.unk8;
-    p->y0 = D_800DF898.unk4 + D_800DF898.unkC * 8;
+    p->x0 = D_800DF898_debugText.unk0 + D_800DF898_debugText.unk8;
+    p->y0 = D_800DF898_debugText.unk4 + D_800DF898_debugText.unkC * 8;
     p->x1 = p->x0 + arg0;
     p->y1 = p->y0;
     p->x2 = p->x0;
@@ -78,5 +78,5 @@ void DebugText_DrawQuad_8008CBB4(s32 arg0, s32 arg1) {
     p->tpage = 0x1F;
     p->addr = ot->addr;
     ot->addr = (u32)p;
-    D_800EC410.prim = p + 1;
+    D_800EC410_game.prim = p + 1;
 }

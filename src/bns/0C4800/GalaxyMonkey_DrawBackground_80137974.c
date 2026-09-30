@@ -47,12 +47,12 @@ typedef struct {
     u8 unk55;
 } PadStruct;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern Star *D_8013FCB8;
 extern s32 D_8013F020;
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 extern PadStruct D_8013FC38;
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 
@@ -81,9 +81,9 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
     s32 w1, w2, w3, w4, w5, w6;
     s32 i;
 
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     s = D_8013FCB8;
-    buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     sc = D_8013F020;
     x = sc >> 4;
     if (x > -0x100 && x < 0x100) {
@@ -125,8 +125,8 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
         TPS(0xE1000228, 0x100, w6, 0x8000, 0x37F7, 0x600060);
     }
     for (i = 0; i < 0x40; i++, s++) {
-        ((Tile1 *)p)->rgbc = ((u16)(D_800AE9D2 = D_800AE9D2 * 5 + 1) << 8) |
-                             ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) | 0x808080;
+        ((Tile1 *)p)->rgbc = ((u16)(D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) << 8) |
+                             ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) | 0x808080;
         ((Tile1 *)p)->len = 2;
         ((u8 *)p)[7] = 0x68;
         ((Tile1 *)p)->xy = *(u32 *)&s->x;
@@ -134,10 +134,10 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
         p += sizeof(Tile1);
         s->y += s->vy;
         if (s->y > 0x100) {
-            s->x = (D_800AE9D2 = D_800AE9D2 * 5 + 1) & 0x1FF;
+            s->x = (D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) & 0x1FF;
             s->y = 0;
-            s->vy = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 3) + 1;
-            s->color = ((D_800AE9D0 = D_800AE9D0 * 5 + 1) & 0xFF00) | 0xFF00FF;
+            s->vy = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 3) + 1;
+            s->color = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) & 0xFF00) | 0xFF00FF;
         }
     }
     ((Tile *)p)->len = 3;
@@ -149,7 +149,7 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
     ((Tile *)p)->h = 0x100;
     addp(&buf->ot[0xFFF], p);
     p += sizeof(Tile);
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
     if (D_8013FC38.unk1D + D_8013FC38.unk55 > 0) {
         sc++;
     } else {

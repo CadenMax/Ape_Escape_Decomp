@@ -12,8 +12,8 @@ typedef struct Pair {
     s16 unk0A;
 } Pair;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -29,8 +29,8 @@ s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *arg0) {
 
     idx = arg0->unk0A;
     if (idx >= 0 &&
-        (a = D_800EC410.roomObjs + arg0->unk04,
-         b = D_800EC410.roomObjs + idx,
+        (a = D_800EC410_game.roomObjs + arg0->unk04,
+         b = D_800EC410_game.roomObjs + idx,
          arg0->unk02 == 0)) {
         dx = b->x - a->x;
         if (((dx < 0) ? -dx : dx) >= a->sizeX) {
@@ -53,13 +53,13 @@ s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *arg0) {
 
         a->flags |= 0x8000;
         if (a->model >= 0) {
-            D_800B4E24[a->model].areaMask = 0;
+            D_800B4E24_roomModels[a->model].areaMask = 0;
         }
         Effect_Break_8006AAC0(a, a->model, 1);
 
         b->flags |= 0x8000;
         if (b->model >= 0) {
-            D_800B4E24[b->model].areaMask = 0;
+            D_800B4E24_roomModels[b->model].areaMask = 0;
         }
         Effect_Break_8006AAC0(b, b->model, 1);
     }

@@ -24,15 +24,15 @@ typedef struct {
     s16 h;
 } SprtT;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_8013B04C[];
 extern s32 MemCard_TextWidth_80136120(u8 *);
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
 void MemCard_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
-    u8 *prim = D_800EC410.prim;
-    Tag *ot = (Tag *)D_800EC410.ot;
+    u8 *prim = D_800EC410_game.prim;
+    Tag *ot = (Tag *)D_800EC410_game.ot;
     SprtT *sprt;
     u8 c;
 
@@ -56,5 +56,5 @@ void MemCard_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
         str++;
         x += D_8013B04C[c];
     }
-    D_800EC410.prim = prim;
+    D_800EC410_game.prim = prim;
 }

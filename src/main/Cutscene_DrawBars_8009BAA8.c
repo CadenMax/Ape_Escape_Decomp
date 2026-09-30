@@ -14,7 +14,7 @@ typedef struct {
     u32 mode;
 } Mode;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -23,9 +23,9 @@ void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c) {
     u32 *ot;
     u32 col;
 
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     col = (c << 16) | (c << 8) | c;
-    ot = D_800EC410.ot;
+    ot = D_800EC410_game.ot;
 
     *(u32 *)&((Tile *)p)->r = col;
     ((Tile *)p)->len = 3;
@@ -45,5 +45,5 @@ void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c) {
     ((Mode *)p)->mode = 0xE1000240;
     addp(ot, p);
     p += 8;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

@@ -37,11 +37,11 @@ typedef struct {
     short value;
 } Task;
 
-extern u8 D_800EC410[];
+extern u8 D_800EC410_game[];
 
 int Gimmick_LinkValueOnSignalUpdate_8013E64C(Task *task)
 {
-    u32 base = (u32)D_800EC410;
+    u32 base = (u32)D_800EC410_game;
     Engine *engine;
     Entry *entry;
     Object *object;

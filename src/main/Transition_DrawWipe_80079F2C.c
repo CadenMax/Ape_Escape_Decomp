@@ -11,8 +11,8 @@ typedef struct {
     s16 x3, y3;
 } PolyF4;
 
-extern Game D_800EC410;
-extern PolyF4 *D_800EC414;
+extern Game D_800EC410_game;
+extern PolyF4 *D_800EC414_gamePrim;
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 
@@ -31,11 +31,11 @@ s32 Transition_DrawWipe_80079F2C(void) {
     s32 nr;
     u32 *ot;
 
-    p = D_800EC410.prim;
-    if (D_800EC410.unk813A >= 25) {
-        D_800EC410.unk813A = 24;
+    p = D_800EC410_game.prim;
+    if (D_800EC410_game.unk813A >= 25) {
+        D_800EC410_game.unk813A = 24;
     }
-    a = 0x2000 - (D_800EC410.unk813A << 13) / 24;
+    a = 0x2000 - (D_800EC410_game.unk813A << 13) / 24;
     s = func_8002FB70(a);
     c = func_8002FC40(a) * 320 / 384;
     r = a * 384 / 8192;
@@ -62,13 +62,13 @@ s32 Transition_DrawWipe_80079F2C(void) {
         p->y2 = ((c * r) >> 12) + 0x80;
         p->x3 = ((ns * nr) >> 12) + 0xC0;
         p->y3 = ((nc * nr) >> 12) + 0x80;
-        ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx] + 0x4000);
+        ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
         addp1(ot, p);
         p++;
         s = ns;
         c = nc;
         r = nr;
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
     return 0;
 }

@@ -43,8 +43,8 @@ typedef struct {
     s32 sxy;
 } Scr;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern Puff D_80141350[];
 extern u8 D_80141750;
@@ -131,8 +131,8 @@ s32 PrimitiveOcean_UpdateDrips_8013D15C(void) {
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     e = D_80141350;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
-    p = (PolyFT4 *)D_800EC410.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    p = (PolyFT4 *)D_800EC410_game.prim;
     for (i = 0; i < D_80141750; i++, e++) {
         if (e->active == 0) {
             continue;
@@ -186,6 +186,6 @@ s32 PrimitiveOcean_UpdateDrips_8013D15C(void) {
             break;
         }
     }
-    D_800EC414 = (u8 *)p;
+    D_800EC414_gamePrim = (u8 *)p;
     return 0;
 }

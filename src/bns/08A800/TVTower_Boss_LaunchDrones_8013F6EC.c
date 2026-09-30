@@ -26,7 +26,7 @@ typedef struct Elem {
     u8 pad95[3];
 } Elem;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Elem D_80143AF0[];
 
 void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *arg0) {
@@ -51,14 +51,14 @@ void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *arg0) {
         p->unk94 = 2;
         switch (type) {
         case 0:
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            p->unk88 = ((D_800AE9D0 >> 8) & 0x3F) - 0x20;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            p->unk88 = ((D_800AE9D0_rand1 >> 8) & 0x3F) - 0x20;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             p->unk88 = 0;
-            p->unk8A = ((D_800AE9D0 >> 8) & 0x3F) - 0x20;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
+            p->unk8A = ((D_800AE9D0_rand1 >> 8) & 0x3F) - 0x20;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             p->unk8A = 0;
-            p->unk8C = -12 - ((D_800AE9D0 >> 8) & 0xF);
+            p->unk8C = -12 - ((D_800AE9D0_rand1 >> 8) & 0xF);
             p->unk86 = 0xFF;
             break;
         case 1:

@@ -6,13 +6,13 @@ typedef struct {
     u16 z;
 } Vec3us;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_801449D4[];
 
 extern void Effect_SpawnFrom_8006974C(s32 arg0, void *arg1, void *arg2, s32 arg3);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-#define RND() ((((s32)((u32)(u16)(D_800AE9D0 = (u16)(D_800AE9D0 * 5 + 1)) >> 8)) - 0x80) / 4)
+#define RND() ((((s32)((u32)(u16)(D_800AE9D0_rand1 = (u16)(D_800AE9D0_rand1 * 5 + 1)) >> 8)) - 0x80) / 4)
 
 void ZakoAI_Type3C_PieceDust_8013DC04(Vec3us *arg0) {
     Vec3us sp10;

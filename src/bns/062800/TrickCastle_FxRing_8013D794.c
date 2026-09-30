@@ -29,7 +29,7 @@ typedef struct {
     s8 size;
 } Ring;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -70,8 +70,8 @@ void TrickCastle_FxRing_8013D794(Ring *r) {
         i = 16;
         r1 = r->size << 4;
         r2 = r1 + 16;
-        p = (PolyG4 *)D_800EC410.prim;
-        ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        p = (PolyG4 *)D_800EC410_game.prim;
+        ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         do {
             b = (i - 1) << 8;
             a = i << 8;
@@ -97,13 +97,13 @@ void TrickCastle_FxRing_8013D794(Ring *r) {
             p++;
             i--;
         } while (i > 0);
-        { Tag *o2 = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
-        D_800EC410.prim = (u8 *)p;
-        t = (Tpage *)D_800EC410.prim;
+        { Tag *o2 = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        D_800EC410_game.prim = (u8 *)p;
+        t = (Tpage *)D_800EC410_game.prim;
         t->tag.len = 1;
         t->code = 0xE1000240;
         t->tag.addr = o2[otz].addr;
         o2[otz].addr = (u32)t; }
-        D_800EC410.prim = (u8 *)(t + 1);
+        D_800EC410_game.prim = (u8 *)(t + 1);
     }
 }

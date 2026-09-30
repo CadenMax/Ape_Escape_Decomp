@@ -11,8 +11,8 @@ typedef struct {
     s16 unk8[8];
 } Arg;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32 arg0);
@@ -26,7 +26,7 @@ s32 Breakable_Update_800914CC(Arg *arg0) {
     s16 v;
     s32 idx;
 
-    obj = &D_800EC410.roomObjs[arg0->unk4];
+    obj = &D_800EC410_game.roomObjs[arg0->unk4];
     if (arg0->unk2 != 0) {
         return 0;
     }
@@ -45,8 +45,8 @@ s32 Breakable_Update_800914CC(Arg *arg0) {
                 obj->flags |= 0x8000;
                 Pad_Vibrate_8001418C(0, 1, 3);
                 if (obj->model >= 0) {
-                    D_800B4E24[obj->model].areaMask = 0;
-                    if (D_800EC410.room == 0x1D) {
+                    D_800B4E24_roomModels[obj->model].areaMask = 0;
+                    if (D_800EC410_game.room == 0x1D) {
                         Effect_Break_8006AAC0(obj, obj->model, 2);
                         return 0;
                     }
@@ -56,7 +56,7 @@ s32 Breakable_Update_800914CC(Arg *arg0) {
                 return 0;
             }
             if (obj->model >= 0) {
-                RoomModel_BindFromTable_80015CE8(&D_800B4E24[obj->model], v);
+                RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[obj->model], v);
             }
             arg0->unk6++;
         }

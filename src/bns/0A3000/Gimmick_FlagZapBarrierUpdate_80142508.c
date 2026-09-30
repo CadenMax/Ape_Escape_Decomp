@@ -14,13 +14,13 @@ typedef struct Eff {
     s16 unk26;
 } Eff;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern s32 D_800EC2C4;
-extern s32 D_800EC2C8;
-extern s32 D_800EC2CC;
-extern s16 D_800AFB02;
-extern u16 D_800AE9D0;
+extern s32 D_800EC2C4_playerPosX;
+extern s32 D_800EC2C8_playerPosY;
+extern s32 D_800EC2CC_playerPosZ;
+extern s16 D_800AFB02_barrierFlag;
+extern u16 D_800AE9D0_rand1;
 
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Effect_DrawBolt_8006F2D4(SVECTOR *, SVECTOR *, s32);
@@ -28,7 +28,7 @@ extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, SVECTOR *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
-// // The barrier position is hard-coded (x -0x1400, z -0x1A00 to -0x1E00). Room 0x54's Gimmick_BarrierFlag turns it off through D_800AFB02.
+// // The barrier position is hard-coded (x -0x1400, z -0x1A00 to -0x1E00). Room 0x54's Gimmick_BarrierFlag turns it off through D_800AFB02_barrierFlag.
 s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *arg0) {
     SVECTOR p0;
     SVECTOR p1;
@@ -43,10 +43,10 @@ s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *arg0) {
     u16 t;
 
     if (arg0->state == 0) {
-        if (D_800AFB02 == 1) {
+        if (D_800AFB02_barrierFlag == 1) {
             RoomObj *e;
             arg0->state = 1;
-            e = &D_800EC410.roomObjs[arg0->roomObj];
+            e = &D_800EC410_game.roomObjs[arg0->roomObj];
             e->flags |= 0x8000;
             Sound_StopSE_80088144(0x66, arg0->count);
         } else {
@@ -58,20 +58,20 @@ s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *arg0) {
                 p0.vz = -0x1A00;
                 p1.vz = -0x1E00;
                 p0.vy = p1.vy = -0x1800 - d;
-                c = (u8)D_800EC410.frame;
-                t = D_800AE9D0 * 5 + 1;
-                D_800AE9D0 = t;
+                c = (u8)D_800EC410_game.frame;
+                t = D_800AE9D0_rand1 * 5 + 1;
+                D_800AE9D0_rand1 = t;
                 Effect_DrawBolt_8006F2D4(&p0, pp, c * (t >> 8));
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                Effect_DrawBolt_8006F2D4(&p0, pp, (u8)D_800EC410.frame * (D_800AE9D0 >> 8));
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                Effect_DrawBolt_8006F2D4(&p0, pp, (u8)D_800EC410_game.frame * (D_800AE9D0_rand1 >> 8));
             }
             rot.vx = -0x1400;
             rot.vy = -0x1A00;
             rot.vz = -0x1C00;
             Sound_SetSEPosVolume_80087C0C(0x66, arg0->count, 0x1800, &rot);
-            if (ABS(D_800EC2C4 - -0x1400) < 0x81) {
-                if (ABS(D_800EC2CC - -0x1C00) < 0x201) {
-                    if (ABS(D_800EC2C8 - -0x1840) < 0x401) {
+            if (ABS(D_800EC2C4_playerPosX - -0x1400) < 0x81) {
+                if (ABS(D_800EC2CC_playerPosZ - -0x1C00) < 0x201) {
+                    if (ABS(D_800EC2C8_playerPosY - -0x1840) < 0x401) {
                         rot.vx = -0x1000;
                         rot.vy = 0;
                         rot.vz = 0;

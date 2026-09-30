@@ -44,7 +44,7 @@ typedef struct {
 
 extern SndDst D_80141350[];
 extern u8 D_80141750;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 s32 PrimitiveOcean_InitDrips_8013D000(void) {
@@ -57,7 +57,7 @@ s32 PrimitiveOcean_InitDrips_8013D000(void) {
     u16 t;
 
     D_80141750 = 0;
-    hdr = (SndHdr *)D_800EC410.soundHeader;
+    hdr = (SndHdr *)D_800EC410_game.soundHeader;
     ent = (SndEntry *)((u8 *)hdr + 8);
     if (hdr->magic != 0x452E || hdr->unk2 != 0x46) {
         return 1;

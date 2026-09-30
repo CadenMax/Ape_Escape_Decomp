@@ -13,16 +13,16 @@ typedef struct {
     s32 z;
 } Pos;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
-// // D_800AF260 shapes 3-6, 0x2A-0x2D (0x4A-0x4D fall through): 0x80-wide strips along x or z (or both near the centre) at height size[1]; solid only while Game.queryMode == 1 (probe)
+// // D_800AF260_groundShapes shapes 3-6, 0x2A-0x2D (0x4A-0x4D fall through): 0x80-wide strips along x or z (or both near the centre) at height size[1]; solid only while Game.queryMode == 1 (probe)
 s32 Ground_ShapeProbeStrip_8004E464(s16 arg0, Box *arg1, Pos *arg2, s32 *arg3) {
     s16 dir;
     s32 x;
     s32 z;
 
     *arg3 = 0;
-    if (D_800EC410.queryMode != 1) {
+    if (D_800EC410_game.queryMode != 1) {
     fail:
         return 0;
     }

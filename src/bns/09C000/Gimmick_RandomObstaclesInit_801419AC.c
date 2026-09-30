@@ -33,9 +33,9 @@ typedef struct {
     s16 unkA;
 } Ctrl;
 
-extern Tables D_800F4410;
-extern RoomModel *D_800B4E24;
-extern u16 D_800AE9D0;
+extern Tables D_800F4410_gameHi;
+extern RoomModel *D_800B4E24_roomModels;
+extern u16 D_800AE9D0_rand1;
 
 // Room 0x4A randomises its obstacles: keeps unkA of the unk8 obstacle entries (spawn entries 1..unk8). The first loop indexes spawnEntries with b[i] (still -1) instead of the new index, so its reset of state goes to entry -1.
 s32 Gimmick_RandomObstaclesInit_801419AC(Ctrl *p) {
@@ -54,11 +54,11 @@ s32 Gimmick_RandomObstaclesInit_801419AC(Ctrl *p) {
     }
     for (i = 0; i < p->unk8; i++) {
         a[i] = i + 1;
-        e = &D_800F4410.unk228[b[i]];
+        e = &D_800F4410_gameHi.unk228[b[i]];
         e->unk2 = 0;
     }
     for (i = 0; i < p->unk8 - p->unkA; i++) {
-        r = ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) % (p->unk8 - i);
+        r = ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) % (p->unk8 - i);
         k = 0;
         for (j = 0; j < p->unk8; j++) {
             if (a[j] >= 0) {
@@ -74,13 +74,13 @@ s32 Gimmick_RandomObstaclesInit_801419AC(Ctrl *p) {
     }
     for (i = 0; i < p->unk8 - p->unkA; i++) {
         if (b[i] >= 0) {
-            e = &D_800F4410.unk228[b[i]];
+            e = &D_800F4410_gameHi.unk228[b[i]];
             e->unk2 = 3;
             if (e->unkA >= 0) {
-                t = &D_800F4410.unk214[e->unkA];
+                t = &D_800F4410_gameHi.unk214[e->unkA];
                 t->unk18 |= 0x8000;
                 if (t->unkE >= 0) {
-                    D_800B4E24[t->unkE].areaMask = 0;
+                    D_800B4E24_roomModels[t->unkE].areaMask = 0;
                 }
             }
         }

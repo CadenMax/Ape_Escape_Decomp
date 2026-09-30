@@ -17,13 +17,13 @@ typedef struct {
     s32 unk10;
 } StructC;
 
-extern StructC D_800BBE60[];
+extern StructC D_800BBE60_collisionNodes[];
 
 StructB *Collision_GetShape_800721D0(s16 arg0) {
     StructB *ret;
 
     if ((u16)arg0 <= 0x100) {
-        ret = D_800BBE60[arg0].unk4;
+        ret = D_800BBE60_collisionNodes[arg0].unk4;
     } else {
         ret = 0;
     }

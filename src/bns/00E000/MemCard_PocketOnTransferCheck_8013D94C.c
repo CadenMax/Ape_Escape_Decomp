@@ -1,12 +1,12 @@
 #include "ctx.h"
-extern s16 D_800E3940, D_800E3944, D_8013F2B4;
+extern s16 D_800E3940_card, D_800E3944_cardOp, D_8013F2B4;
 extern void MemCard_PocketCheckType_8013E0B8(void);
 extern void MemCard_PocketSetState_8013CD3C(s32,s32);
 extern void Card_Request_80010000(s32,s32);
 s32 MemCard_PocketOnTransferCheck_8013D94C(void) {
-    switch ((s16)(D_800E3940 + 8)) {
+    switch ((s16)(D_800E3940_card + 8)) {
     case 8:
-        if (D_800E3944 == 0xA) {
+        if (D_800E3944_cardOp == 0xA) {
             Card_Request_80010000(0xC,0);
             break;
         }

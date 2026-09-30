@@ -24,14 +24,14 @@ typedef struct {
     u16 unk2;
 } Pair;
 
-extern s16 D_800EC38A;
+extern s16 D_800EC38A_playerHurtTimer;
 extern Player D_800EC2A0_player;
-extern s16 D_800F4E8E;
+extern s16 D_800F4E8E_playerBlink;
 extern u8 D_800EC390;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern CameraCtl D_800E6990_cameraCtl;
 extern u8 D_800EC38F;
-extern s16 D_800EC388;
+extern s16 D_800EC388_playerCookies;
 extern s32 D_800B0344[];
 extern Pair D_800B0330[];
 
@@ -78,7 +78,7 @@ s32 Player_HandleContact_80067028(void) {
     s32 code;
     u32 k2;
 
-    t = D_800EC38A - 1;
+    t = D_800EC38A_playerHurtTimer - 1;
     if (t >= 0) {
         if (t < 0x97) {
             n = t;
@@ -98,11 +98,11 @@ s32 Player_HandleContact_80067028(void) {
         }
         return 0;
     }
-    if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xD0 || D_800EC2A0_player.state == 0x4C || D_800EC2A0_player.state == 0x22 || D_800F4E8E > 0) {
+    if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xD0 || D_800EC2A0_player.state == 0x4C || D_800EC2A0_player.state == 0x22 || D_800F4E8E_playerBlink > 0) {
         D_800EC390 = 0;
         goto ret0;
     }
-    if (D_800EC410.playerMode == 0xA) {
+    if (D_800EC410_game.playerMode == 0xA) {
         switch (D_800EC2A0_player.contact >> 28) {
         case 4:
         case 5:
@@ -172,7 +172,7 @@ s32 Player_HandleContact_80067028(void) {
         c->squashTimer = 0x3C;
         Player_Damage_8005E720(1);
         Pad_Vibrate_8001418C(1, 0xF0, 5);
-        switch (D_800EC410.playerMode) {
+        switch (D_800EC410_game.playerMode) {
         case 6:
             if (c->cookies <= 0) {
                 PlayerAct_SegmentLetGo_80066494();
@@ -240,16 +240,16 @@ s32 Player_HandleContact_80067028(void) {
     if (scr->v18.vx != 0 || scr->v18.vz != 0) {
         func_800301BC(&scr->v18, &scr->v10);
     }
-    switch (D_800EC410.playerMode) {
+    switch (D_800EC410_game.playerMode) {
     case 6:
-        if (D_800EC388 <= 0) {
+        if (D_800EC388_playerCookies <= 0) {
             PlayerAct_SegmentLetGo_80066494();
         }
         PlayerAct_StartBlink_80066078();
         Player_PlaySE_800689CC(8);
         goto end;
     case 5:
-        if (D_800EC388 <= 0) {
+        if (D_800EC388_playerCookies <= 0) {
             PlayerAct_ClimbJumpOff_800663B8();
         }
         PlayerAct_StartBlink_80066078();

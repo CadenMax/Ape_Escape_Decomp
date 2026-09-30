@@ -13,7 +13,7 @@ typedef struct Eff {
     s16 unk26;
 } Eff;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
@@ -26,7 +26,7 @@ s32 Gimmick_SideHazardUpdate_80144280(SpawnEntry *arg0) {
     RoomObj *ent;
     Eff *p;
 
-    ent = &D_800EC410.roomObjs[arg0->roomObj];
+    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
     if (ent->sizeX >= ABS(D_800EC2A0_player.posX - ent->x)) {
         if (ent->sizeZ >= ABS(D_800EC2A0_player.posZ - ent->z)) {
             if (ABS((D_800EC2A0_player.posY - D_800EC2A0_player.height / 2) - (ent->y - ent->sizeY / 2)) <= ent->sizeY / 2 + D_800EC2A0_player.height / 2) {

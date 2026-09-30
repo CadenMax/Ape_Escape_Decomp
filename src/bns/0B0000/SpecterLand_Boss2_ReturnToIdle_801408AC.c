@@ -20,7 +20,7 @@ typedef struct Unk80144BE8 {
 } Unk80144BE8;
 
 extern Unk80144BE8 D_80144BE8;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void SpecterLand_Boss2_SetAnim_801406F8(Actor *);
 
@@ -29,7 +29,7 @@ void SpecterLand_Boss2_ReturnToIdle_801408AC(s32 arg0, s32 arg1) {
 
     D_80144BE8.unkC = 0;
     SpecterLand_Boss2_SetAnim_801406F8((Actor *)0);
-    temp = (D_800AE9D0 * 5) + 1;
+    temp = (D_800AE9D0_rand1 * 5) + 1;
     D_80144BE8.unk10 = arg0 + (((s32) ((u32) temp >> 8) * arg1) >> 8);
-    D_800AE9D0 = temp;
+    D_800AE9D0_rand1 = temp;
 }

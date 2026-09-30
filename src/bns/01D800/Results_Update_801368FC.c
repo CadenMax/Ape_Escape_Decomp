@@ -95,13 +95,13 @@ static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 extern s16 D_80139590;
 extern s16 D_80139A00;
 extern s16 D_80139A02;
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern Anim D_80139BD0[];
 extern State D_80139B70_textCursor;
 extern s16 D_80139894[];
 extern s16 D_8013990C[];
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 
 extern s32 Load_Poll_800116C0(void);
 extern void Sound_StopSEResetVolume_80086248(void);
@@ -155,19 +155,19 @@ s32 Results_Update_801368FC(void) {
         D_80139A02 = 0;
         Ground_SetData_800433A0(0);
         base = (Table *)0x80154000;
-        pp = &D_800B4E24;
-        D_800EC410.modelTable = (Table *)((u8 *)base + base->ent[10].off * 4);
-        D_800EC410.modelPlacements = (Rec *)((u8 *)base + base->ent[11].off * 4 + 4);
-        D_800EC410.modelCount = *(s32 *)((u8 *)base + base->ent[11].off * 4);
-        *pp = Mem_Smalloc_8008C17C(D_800EC410.modelCount << 5);
-        for (i = 0; i < D_800EC410.modelCount; i++) {
-            D_800B4E24[i].posX = ((Rec *)D_800EC410.modelPlacements)[i].unk4;
-            D_800B4E24[i].posZ = ((Rec *)D_800EC410.modelPlacements)[i].unk8;
-            D_800B4E24[i].posY = ((Rec *)D_800EC410.modelPlacements)[i].unk6;
-            D_800B4E24[i].areaMask = 0;
-            RoomModel_Bind_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.modelTable + ((u16 *)D_800EC410.modelTable)[((Rec *)D_800EC410.modelPlacements)[i].unk0 * 2 + 2] * 4);
-            D_800B4E24[i].mtx = ((Rec *)D_800EC410.modelPlacements)[i].unk2;
-            o = &D_800B4E24[i];
+        pp = &D_800B4E24_roomModels;
+        D_800EC410_game.modelTable = (Table *)((u8 *)base + base->ent[10].off * 4);
+        D_800EC410_game.modelPlacements = (Rec *)((u8 *)base + base->ent[11].off * 4 + 4);
+        D_800EC410_game.modelCount = *(s32 *)((u8 *)base + base->ent[11].off * 4);
+        *pp = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
+        for (i = 0; i < D_800EC410_game.modelCount; i++) {
+            D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].unk4;
+            D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].unk8;
+            D_800B4E24_roomModels[i].posY = ((Rec *)D_800EC410_game.modelPlacements)[i].unk6;
+            D_800B4E24_roomModels[i].areaMask = 0;
+            RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].unk0 * 2 + 2] * 4);
+            D_800B4E24_roomModels[i].mtx = ((Rec *)D_800EC410_game.modelPlacements)[i].unk2;
+            o = &D_800B4E24_roomModels[i];
             *o->model &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;
         }
@@ -182,25 +182,25 @@ s32 Results_Update_801368FC(void) {
             t->unk70 = 0;
             t->unk72 = 0;
         }
-        if (D_800EC410.room == 0xFF) {
+        if (D_800EC410_game.room == 0xFF) {
             D_80139B70_textCursor.unk20 = D_80139848;
             D_80139B70_textCursor.unk30 = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
         } else {
-            switch (D_800EC410.gameMode) {
+            switch (D_800EC410_game.gameMode) {
             case 0xC:
-                if (Save_LevelStatus_80096660(D_800EC410.level) >= 2) {
+                if (Save_LevelStatus_80096660(D_800EC410_game.level) >= 2) {
                     D_80139B70_textCursor.unk20 = D_80139678;
                     Results_CheckAllCleared_80138AF0();
                 } else {
                     D_80139B70_textCursor.unk20 = D_801395EC;
-                    D_800EC410.selAdvance = 1;
+                    D_800EC410_game.selAdvance = 1;
                 }
                 break;
             case 0x14:
                 D_80139B70_textCursor.unk20 = D_801397C4;
                 break;
             case 0x19:
-                if (D_800EC410.exitReason.h == 8) {
+                if (D_800EC410_game.exitReason.h == 8) {
                     D_80139B70_textCursor.unk20 = D_80139894;
                 } else {
                     D_80139B70_textCursor.unk20 = D_8013990C;
@@ -223,8 +223,8 @@ s32 Results_Update_801368FC(void) {
         DrawBuf *buf;
         PolyFT4 *p;
         s32 x, y;
-        buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
-        p = (PolyFT4 *)D_800EC410.prim;
+        buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        p = (PolyFT4 *)D_800EC410_game.prim;
         if (D_80139B70_textCursor.unk2A < 6) {
             x = D_80139B70_textCursor.unk2A * 3 * 64 / 5;
             if (x > 0xC0) {
@@ -280,7 +280,7 @@ s32 Results_Update_801368FC(void) {
         p->v3 = 0xFF;
         addp(&buf->ot[0xFFF], p);
         p++;
-        D_800EC410.prim = (u8 *)p;
+        D_800EC410_game.prim = (u8 *)p;
         if (++D_80139B70_textCursor.unk2A >= 0xB) {
             D_80139B70_textCursor.unk28 = 2;
         }
@@ -291,12 +291,12 @@ s32 Results_Update_801368FC(void) {
         Results_LookAt_80136000(D_80139B70_textCursor.unk10, D_80139B70_textCursor.unk18);
         func_80016F54();
         Results_UpdateModels_80137F48(D_80139BD0);
-        if (D_800EC410.gameMode == 0x19) {
+        if (D_800EC410_game.gameMode == 0x19) {
             Results_DrawTunnel_80138E74();
         } else {
             Results_DrawScanlines_801386B8();
         }
-        if ((D_800E53E0.held & D_800E53E0.changed & 0x860) || *D_80139B70_textCursor.unk20 == 0x3FC0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || *D_80139B70_textCursor.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_80139590 = 3;
             D_80139B70_textCursor.unk28 = 0;
@@ -308,8 +308,8 @@ s32 Results_Update_801368FC(void) {
         DrawBuf *buf;
         PolyFT4 *p;
         s32 x, y;
-        buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
-        p = (PolyFT4 *)D_800EC410.prim;
+        buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        p = (PolyFT4 *)D_800EC410_game.prim;
         if (D_80139B70_textCursor.unk2A < 6) {
             x = D_80139B70_textCursor.unk2A * 3 * 64 / 5;
             if (x > 0xC0) {
@@ -401,7 +401,7 @@ s32 Results_Update_801368FC(void) {
         ((Tile *)p)->h = 0x100;
         addp(&buf->ot[0xFFF], p);
         p++;
-        D_800EC410.prim = (u8 *)p;
+        D_800EC410_game.prim = (u8 *)p;
         if (--D_80139B70_textCursor.unk2A < 0) {
             D_80139B70_textCursor.unk28 = 2;
         }

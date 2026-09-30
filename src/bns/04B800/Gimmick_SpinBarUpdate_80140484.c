@@ -36,8 +36,8 @@ typedef struct Ctrl {
     s16 unk16;
 } Ctrl;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 
 extern void Sound_StopSE_80088144(s32, s32);
@@ -70,7 +70,7 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
     if (c->state != 0) {
         return 0;
     }
-    obj = &D_800EC410.roomObjs[c->unk4];
+    obj = &D_800EC410_game.roomObjs[c->unk4];
     if (c->unkA == 0) {
         Sound_StopSE_80088144(0xB1, c->unk14);
         Sound_StopSE_80088144(0xB2, c->unk16);
@@ -78,15 +78,15 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
         Sound_PlaySE_800878D0(0xB4);
         obj->flags |= 0x8000;
         c->state = 1;
-        D_800B4E24[c->unkC].areaMask = 0;
+        D_800B4E24_roomModels[c->unkC].areaMask = 0;
         dx = c->unk10 / 2 * func_8002FB70(c->unk6) / 4096;
         dz = c->unk10 / 2 * func_8002FC40(c->unk6) / 4096;
-        v.vx = D_800B4E24[c->unkC].posX + dx;
-        v.vz = D_800B4E24[c->unkC].posZ + dz;
-        v.vy = D_800B4E24[c->unkC].posY;
+        v.vx = D_800B4E24_roomModels[c->unkC].posX + dx;
+        v.vz = D_800B4E24_roomModels[c->unkC].posZ + dz;
+        v.vy = D_800B4E24_roomModels[c->unkC].posY;
         Effect_Break_8006AAC0(&v, c->unkC, 1);
-        v.vx = D_800B4E24[c->unkC].posX - dx;
-        v.vz = D_800B4E24[c->unkC].posZ - dz;
+        v.vx = D_800B4E24_roomModels[c->unkC].posX - dx;
+        v.vz = D_800B4E24_roomModels[c->unkC].posZ - dz;
         Effect_Break_8006AAC0(&v, c->unkC, 1);
         Camera_DisableAllZones_8004BD2C();
         return 0;
@@ -107,8 +107,8 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
     v.vz = 0;
     v.vx = 0;
     v.vy = c->unk6;
-    func_8002FCE0(&v, D_800B4E24[c->unkC].mtx);
-    node = (RoomModel *)((c->unkC << 5) + (u32)D_800B4E24);
+    func_8002FCE0(&v, D_800B4E24_roomModels[c->unkC].mtx);
+    node = (RoomModel *)((c->unkC << 5) + (u32)D_800B4E24_roomModels);
     if (node->posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
@@ -116,7 +116,7 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
         return 0;
     }
     a.x = node->posX;
-    a.z = D_800B4E24[c->unkC].posZ;
+    a.z = D_800B4E24_roomModels[c->unkC].posZ;
     b.x = D_800EC2A0_player.posX;
     b.z = D_800EC2A0_player.posZ;
     r = Math_PointToLineXZ_800934D8(&a, &b, -c->unk6, &w);
@@ -132,7 +132,7 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
         if (sp != 0) {
             sp->unk18 = v;
             sp->unk0 = w.vx;
-            sp->unk4 = D_800B4E24[c->unkC].posY;
+            sp->unk4 = D_800B4E24_roomModels[c->unkC].posY;
             sp->unk8 = w.vy;
             sp->unk20 = c->unkE;
             sp->unk24 = 1;

@@ -42,7 +42,7 @@ typedef struct {
 } Arg;
 
 extern Player D_800EC2A0_player;
-extern Unk800F4410 D_800F4410;
+extern Unk800F4410 D_800F4410_gameHi;
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void RoomObj_LinkTrigger_8008BA60(Arg *, Node *, s32, s16);
 
@@ -59,7 +59,7 @@ s32 RoomObj_RunLinks_8008B8D8(Arg *arg0, s16 arg1) {
         dist = Vec_Length_80046638(D_800EC2A0_player.posX - arg0->unk0, D_800EC2A0_player.posY - arg0->unk2, D_800EC2A0_player.posZ - arg0->unk4);
         arg0->unk18 &= ~0x100;
         do {
-            node = &D_800F4410.unk220[idx];
+            node = &D_800F4410_gameHi.unk220[idx];
             switch (node->unk0) {
             case 0:
             case 1:
@@ -73,10 +73,10 @@ s32 RoomObj_RunLinks_8008B8D8(Arg *arg0, s16 arg1) {
                 break;
             case 5:
                 if (node->unk2 == 0x50 && node->unk4 >= 0 && node->unk6 >= 0) {
-                    if ((D_800F4410.unk214[node->unk4].unk18 & 0xF) == 1) {
-                        D_800F4410.unk21C[node->unk6].unkE = node->unk8;
+                    if ((D_800F4410_gameHi.unk214[node->unk4].unk18 & 0xF) == 1) {
+                        D_800F4410_gameHi.unk21C[node->unk6].unkE = node->unk8;
                     } else {
-                        D_800F4410.unk21C[node->unk6].unkE = node->unkA;
+                        D_800F4410_gameHi.unk21C[node->unk6].unkE = node->unkA;
                     }
                 }
                 break;

@@ -49,10 +49,10 @@ typedef struct {
     H16 unk2;
 } Wind;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Wind D_80141B38;
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 extern MATRIX D_800E7980_viewMatrix;
 extern Drop D_80141408[];
 
@@ -84,7 +84,7 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
 
     wx = D_80141B38.unk0.u;
     wz = D_80141B38.unk2.u;
-    sp->cam = D_800EC410.cameraEye;
+    sp->cam = D_800EC410_game.cameraEye;
     if ((s16)wx != -3 && (s16)wz != -3) {
         fall = func_800303E0((s16)wx * (s16)wx + (s16)wz * (s16)wz) * 2;
         if (fall < 0xC) {
@@ -94,19 +94,19 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
         t = (s16)wx * 4; if (a >= -0x40) { if (a > 0x40) t = 0x40; } else t = -0x40; wx = t;
         b = (s16)wz * 4;
         t = (s16)wz * 4; if (b >= -0x40) { if (b > 0x40) t = 0x40; } else t = -0x40; wz = t;
-        sp->cam = D_800EC410.cameraAt;
+        sp->cam = D_800EC410_game.cameraAt;
     } else {
         fall = 0xC;
     }
     D_80141B38.unk2.s = -3;
     D_80141B38.unk0.s = -3;
-    sp->seed0 = D_800AE9D0;
-    sp->seed1 = D_800AE9D2;
+    sp->seed0 = D_800AE9D0_rand1;
+    sp->seed1 = D_800AE9D2_rand2;
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     i = 0xE5;
-    p = (PolyFT4 *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = (PolyFT4 *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     d = D_80141408;
     ox = (s16)wx << 3;
     oz = (s16)wz << 3;
@@ -172,8 +172,8 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
             }
         }
     }
-    D_800EC410.prim = (u8 *)p;
-    D_800AE9D0 = sp->seed0;
-    D_800AE9D2 = sp->seed1;
+    D_800EC410_game.prim = (u8 *)p;
+    D_800AE9D0_rand1 = sp->seed0;
+    D_800AE9D2_rand2 = sp->seed1;
     return 0;
 }

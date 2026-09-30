@@ -15,10 +15,10 @@ typedef struct {
     s16 x, y, w, h;
 } Tile;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 void *GalaxyMonkey_DrawBox_80139014(s32 x, s32 y, s32 w, s32 h) {
-    void *p = D_800EC410.prim;
+    void *p = D_800EC410_game.prim;
 
     ((Line5 *)p)->color = 0x8000;
     ((Line5 *)p)->len = 7;
@@ -35,7 +35,7 @@ void *GalaxyMonkey_DrawBox_80139014(s32 x, s32 y, s32 w, s32 h) {
     ((Line5 *)p)->x3 = x;
     ((Line5 *)p)->y3 = y + h;
     {
-        u32 *ot = D_800EC410.ot;
+        u32 *ot = D_800EC410_game.ot;
         addPrim24(ot, p);
     }
     p = (Line5 *)p + 1;
@@ -47,8 +47,8 @@ void *GalaxyMonkey_DrawBox_80139014(s32 x, s32 y, s32 w, s32 h) {
     ((Tile *)p)->w = w;
     ((Tile *)p)->h = h;
     {
-        u32 *ot = D_800EC410.ot;
+        u32 *ot = D_800EC410_game.ot;
         addPrim24(ot, p);
     }
-    return D_800EC410.prim = (Tile *)p + 1;
+    return D_800EC410_game.prim = (Tile *)p + 1;
 }

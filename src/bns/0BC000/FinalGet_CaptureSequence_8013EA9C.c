@@ -42,8 +42,8 @@ extern Obj D_80142338;
 extern Player D_800EC2A0_player;
 extern Off D_801422F8[];
 extern u8 D_80142250[];
-extern Game D_800EC410;
-extern s16 D_800E6A7E;
+extern Game D_800EC410_game;
+extern s16 D_800E6A7E_zako0Status;
 
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
@@ -110,9 +110,9 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
     if (D_80142320.unk9 == 0) {
         D_80142320.unkC++;
         if (D_80142320.unkA == 0xFFD3) {
-            Game_Transition_8005D130(0x1D, D_800EC410.room, D_800EC410.entrance);
+            Game_Transition_8005D130(0x1D, D_800EC410_game.room, D_800EC410_game.entrance);
         } else if (D_80142320.unkA == 0xFFD5) {
-            D_800E6A7E = 1;
+            D_800E6A7E_zako0Status = 1;
         } else if (D_80142320.unkA == 0xFFDF) {
             D_80142320.unk3 = 0;
         }

@@ -24,11 +24,11 @@ typedef struct StructC {
     s32 unk8;
 } StructC;
 
-extern StructB *D_800B2194;
+extern StructB *D_800B2194_collisionPos;
 extern s32 Ground_RampObjHeight_8004F568(StructA *arg0, StructB *arg1);
 extern s32 Collision_OverlapsHeight_800504B0(void *arg0, s32 arg1, s16 arg2, s32 arg3);
 
-// // Room-object shape 1 (D_800B21E8): thin wall along x (along z for sub-types 0x4A/0x4C) whose height is Ground_RampObjHeight_8004F568's; pushes out to radius + 0xC.
+// // Room-object shape 1 (D_800B21E8_objShapeFns): thin wall along x (along z for sub-types 0x4A/0x4C) whose height is Ground_RampObjHeight_8004F568's; pushes out to radius + 0xC.
 s32 Collision_ShapeRampWall_800773AC(StructA *arg0, StructC *arg1, StructC *arg2) {
     StructB *p;
     s32 dist;
@@ -37,7 +37,7 @@ s32 Collision_ShapeRampWall_800773AC(StructA *arg0, StructC *arg1, StructC *arg2
     s32 temp;
     s32 mode;
 
-    p = D_800B2194;
+    p = D_800B2194_collisionPos;
     dist = arg1->unk0 + 0xC;
     dx = p->unk0 - arg0->unk0;
     dz = p->unk8 - arg0->unk4;
@@ -47,7 +47,7 @@ s32 Collision_ShapeRampWall_800773AC(StructA *arg0, StructC *arg1, StructC *arg2
             return 0;
         }
         mode = 2;
-        if (Collision_OverlapsHeight_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, temp) == 0) {
+        if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, arg1->unk8, arg0->unk2, temp) == 0) {
             return 0;
         }
         if (dz > 0) {
@@ -61,7 +61,7 @@ s32 Collision_ShapeRampWall_800773AC(StructA *arg0, StructC *arg1, StructC *arg2
             return 0;
         }
         mode = 1;
-        if (Collision_OverlapsHeight_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, temp) == 0) {
+        if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, arg1->unk8, arg0->unk2, temp) == 0) {
             return 0;
         }
         if (dx > 0) {

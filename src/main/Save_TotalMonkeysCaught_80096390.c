@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern u8 D_800DFD58[];
+extern u8 D_800DFD58_levelMonkeysCaught[];
 
 s32 Save_TotalMonkeysCaught_80096390(u8 *arg0) {
     s32 sum;
@@ -9,7 +9,7 @@ s32 Save_TotalMonkeysCaught_80096390(u8 *arg0) {
 
     p = arg0;
     if (p == 0) {
-        p = D_800DFD58;
+        p = D_800DFD58_levelMonkeysCaught;
     }
     i = sum = 0;
     for (; i < 0x19; i++) {

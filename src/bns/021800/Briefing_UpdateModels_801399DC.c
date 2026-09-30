@@ -50,7 +50,7 @@ extern Ctl D_8013B9D8_textCursor;
 extern u8 D_8013B090[];
 extern s32 D_800EA120;
 extern s32 D_800E9D40;
-extern u8 *D_800B4E24;
+extern u8 *D_800B4E24_roomModels;
 extern s32 func_8002FB70(s32);
 extern void Briefing_ClampVertsY_80139F18(s32, s32, s32);
 extern void Model_DrawWireframe_8001C938(void *, s32 *, Item *);
@@ -58,8 +58,8 @@ extern void Briefing_CopySplitRow_80139E44(s32);
 extern void RoomModel_Project_8001610C(void *, s32 *, s32 *);
 extern void RoomModel_Draw_80017F1C(void *, s32 *, void *, s32);
 
-extern Game D_800EC410;
-extern s32 D_800E7DC0;
+extern Game D_800EC410_game;
+extern s32 D_800E7DC0_projVerts;
 
 extern void func_80030200(s16 *, void *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
@@ -112,24 +112,24 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
         Model_PoseBones_800157A0(p, 1);
         Model_ProjectVerts_80016A80(p);
         if (p->unk72 & 2) {
-            if (D_800EC410.gameMode == 0x17) {
+            if (D_800EC410_game.gameMode == 0x17) {
                 continue;
             }
             if (D_8013B9D8_textCursor.unk20 == D_8013B090) {
-                k = func_8002FB70(D_800EC410.frame << 4) / 80 + 0x96;
+                k = func_8002FB70(D_800EC410_game.frame << 4) / 80 + 0x96;
             } else {
-                k = func_8002FB70(D_800EC410.frame << 4) / 50 + 0x8C;
+                k = func_8002FB70(D_800EC410_game.frame << 4) / 50 + 0x8C;
             }
             Briefing_ClampVertsY_80139F18(1, p->unk0->unk6, k);
-            Model_Draw_80017CF4(D_800EC410.ot, &D_800EA120, p);
+            Model_Draw_80017CF4(D_800EC410_game.ot, &D_800EA120, p);
             Briefing_ClampVertsY_80139F18(0, p->unk0->unk6, k);
-            Model_DrawWireframe_8001C938(D_800EC410.ot, &D_800EA120, p);
+            Model_DrawWireframe_8001C938(D_800EC410_game.ot, &D_800EA120, p);
             Briefing_CopySplitRow_80139E44(k);
         } else {
-            Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
             if (D_8013B9D8_textCursor.unk48 != 0) {
-                RoomModel_Project_8001610C(D_800B4E24 + 0x80, &D_800E9D40, &D_800E7DC0);
-                RoomModel_Draw_80017F1C(D_800EC410.ot, &D_800E7DC0, D_800B4E24 + 0x80, 0);
+                RoomModel_Project_8001610C(D_800B4E24_roomModels + 0x80, &D_800E9D40, &D_800E7DC0_projVerts);
+                RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels + 0x80, 0);
             }
         }
     }

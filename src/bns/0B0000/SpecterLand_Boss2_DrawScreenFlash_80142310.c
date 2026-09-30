@@ -18,7 +18,7 @@ typedef struct {
     u32 code;
 } DR_TPAGE_T;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 void SpecterLand_Boss2_DrawScreenFlash_80142310(u32 rgb) {
     TILE_T *tile;
@@ -26,8 +26,8 @@ void SpecterLand_Boss2_DrawScreenFlash_80142310(u32 rgb) {
     P_TAG *ot;
     u8 *p;
 
-    p = D_800EC410.prim;
-    ot = (P_TAG *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = D_800EC410_game.prim;
+    ot = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     tile = (TILE_T *)p;
     tile->tag.len = 3;
@@ -45,5 +45,5 @@ void SpecterLand_Boss2_DrawScreenFlash_80142310(u32 rgb) {
     ot->addr = (u32)tp;
     p += sizeof(DR_TPAGE_T);
 
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

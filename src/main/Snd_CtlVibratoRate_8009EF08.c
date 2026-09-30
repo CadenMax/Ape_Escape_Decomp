@@ -6,10 +6,10 @@ typedef struct Struct80170F4C {
     u8 unkC;
 } Struct80170F4C;
 
-extern SndSeq D_800F5B80[];
-extern SndVoice D_800E08B0[];
-extern Struct80170F4C *D_800B4EA0;
-extern u32 D_800E1914;
+extern SndSeq D_800F5B80_sndSeqs[];
+extern SndVoice D_800E08B0_sndVoices[];
+extern Struct80170F4C *D_800B4EA0_sndChannel;
+extern u32 D_800E1914_sndSeqData;
 
 void Snd_CtlVibratoRate_8009EF08(u8 arg0) {
     SndSeq *p;
@@ -18,14 +18,14 @@ void Snd_CtlVibratoRate_8009EF08(u8 arg0) {
     u16 val;
     u16 i;
 
-    p = D_800F5B80;
+    p = D_800F5B80_sndSeqs;
     p = &p[arg0];
-    val = 240 / (60 - ((((u8 *)(p->pos + D_800E1914))[2] * 58) / 127));
+    val = 240 / (60 - ((((u8 *)(p->pos + D_800E1914_sndSeqData))[2] * 58) / 127));
     if (p->sePlaying != 0) {
         for (i = 0; i < 0x18; i++) {
-            e = &D_800E08B0[i];
+            e = &D_800E08B0_sndVoices[i];
             if (e->midiCh == (p->status & 0xF)) {
-                q = (u8 *)(p->pos + D_800E1914);
+                q = (u8 *)(p->pos + D_800E1914_sndSeqData);
                 if ((e->tag == q[3]) && (e->note == q[4]) && (e->bank == p->bank) &&
                     (e->seq == arg0) && (e->active == 1)) {
                     e->vibRate = val;
@@ -34,9 +34,9 @@ void Snd_CtlVibratoRate_8009EF08(u8 arg0) {
         }
         p->pos += 5;
     } else {
-        D_800B4EA0->unkC = val;
+        D_800B4EA0_sndChannel->unkC = val;
         for (i = 0; i < 0x18; i++) {
-            e = &D_800E08B0[i];
+            e = &D_800E08B0_sndVoices[i];
             if ((e->midiCh == (p->status & 0xF)) && (e->bank == p->bank) &&
                 (e->seq == arg0) && (e->active == 1)) {
                 e->vibRate = val;

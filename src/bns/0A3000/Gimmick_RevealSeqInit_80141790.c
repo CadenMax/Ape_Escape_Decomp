@@ -28,8 +28,8 @@ typedef struct Struct8014 {
     s16 unk14;
 } Struct8014;
 
-extern RoomModel *D_800B4E24;
-extern S800F4410 D_800F4410;
+extern RoomModel *D_800B4E24_roomModels;
+extern S800F4410 D_800F4410_gameHi;
 
 s32 Gimmick_RevealSeqInit_80141790(Struct8014 *arg0) {
     s16 sp[8];
@@ -52,12 +52,12 @@ s32 Gimmick_RevealSeqInit_80141790(Struct8014 *arg0) {
     for (; i < 8; i++) {
         v = sp[i];
         if (v >= 0 && v != 0xFF) {
-            e = D_800F4410.unk214 + v;
+            e = D_800F4410_gameHi.unk214 + v;
             count++;
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
             t = e->unkE + i;
             e->unkE = t;
-            D_800B4E24[(s16)t].areaMask = 0;
+            D_800B4E24_roomModels[(s16)t].areaMask = 0;
         }
     }
     arg0->unk2 = 0;

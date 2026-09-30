@@ -20,7 +20,7 @@ extern s8 D_80139180[];
 extern u8 D_80139108[];
 extern u8 D_80138FC8[];
 extern Slot D_80139368[];
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 
 extern s32 MonkeyBook_NthString_80136A88(u8 *, s32);
 extern s32 MonkeyBook_TextWidth_80136120(s32);
@@ -52,7 +52,7 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
     if (D_801391B6 != 1) {
         return 0;
     }
-    pad = D_800E53E0.changed & D_800E53E0.held;
+    pad = D_800E53E0_pad.changed & D_800E53E0_pad.held;
     if (pad & 0x2000) {
         i = D_801391B0 + 1;
         D_801391B2 = D_801391B4;

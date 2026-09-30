@@ -12,23 +12,23 @@ typedef struct Arg {
     s16 unkC;
 } Arg;
 
-extern Game D_800EC410;
-extern s32 D_800EC2C4;
+extern Game D_800EC410_game;
+extern s32 D_800EC2C4_playerPosX;
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 Gimmick_EnableOnCrossXUpdate_80142EA0(Arg *arg0) {
     s32 temp;
     SpawnEntry *e;
 
-    if ((arg0->unk2 == 0) && (D_800EC2C4 > 0)) {
+    if ((arg0->unk2 == 0) && (D_800EC2C4_playerPosX > 0)) {
         temp = arg0->unkA;
         arg0->unk2 = 2;
         arg0->unk6 = 0;
         if (temp > 0) {
             EventCam_Start_8004D3BC(temp - 1);
-            D_800EC410.freezeFlags = 5;
+            D_800EC410_game.freezeFlags = 5;
         }
-        e = D_800EC410.spawnEntries + arg0->unkC;
+        e = D_800EC410_game.spawnEntries + arg0->unkC;
         e->state = 0;
     }
     return 0;

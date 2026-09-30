@@ -28,8 +28,8 @@ typedef struct {
 #define mesh_getaddr(p) ((u32)((P_TAG *)(p))->addr)
 #define mesh_addPrim(ot, p) (mesh_setaddr(p, mesh_getaddr(ot)), mesh_setaddr(ot, p))
 
-extern Game D_800EC410;
-extern MESH_POLY_G4 *D_800EC414;
+extern Game D_800EC410_game;
+extern MESH_POLY_G4 *D_800EC414_gamePrim;
 extern MESH_POINT *D_80138568;
 
 extern void Credits_UpdateMeshColours_8013748C(void);
@@ -42,9 +42,9 @@ void Credits_DrawMesh_801376EC(void) {
     s32 i;
     s32 j;
 
-    poly = D_800EC410.prim;
+    poly = D_800EC410_game.prim;
     src = D_80138568;
-    ot = D_800EC410.ot + 0xFFF;
+    ot = D_800EC410_game.ot + 0xFFF;
     Credits_UpdateMeshColours_8013748C();
 
     i = 0;
@@ -72,5 +72,5 @@ void Credits_DrawMesh_801376EC(void) {
         i++;
     } while (i < 11);
 
-    D_800EC414 = poly;
+    D_800EC414_gamePrim = poly;
 }

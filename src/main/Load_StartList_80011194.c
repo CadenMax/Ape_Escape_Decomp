@@ -19,20 +19,20 @@ typedef struct UnkArg {
     /* 0x04 */ s32 unk04;
 } UnkArg;
 
-extern Unk800E3950 D_800E3950;
+extern Unk800E3950 D_800E3950_cd;
 extern void Cd_Flush_80012964(s32);
 extern void Cd_ReadFile_800112E4(u16, s32);
 
 // Starts loading a caller-supplied list of {file id, destination} entries
 // (e.g. a module's own assets); finish it by polling Load_Poll_800116C0.
 s32 Load_StartList_80011194(UnkArg *arg0) {
-    if (D_800E3950.unk00 & 0x10000) {
-        D_800E3950.unk00 = 0x50000;
+    if (D_800E3950_cd.unk00 & 0x10000) {
+        D_800E3950_cd.unk00 = 0x50000;
         Cd_Flush_80012964(0);
     }
-    D_800E3950.unk1C = arg0;
-    D_800E3950.unk20 = 0;
-    D_800E3950.unk24 = -1;
+    D_800E3950_cd.unk1C = arg0;
+    D_800E3950_cd.unk20 = 0;
+    D_800E3950_cd.unk24 = -1;
     Cd_ReadFile_800112E4(arg0->unk00, arg0->unk04);
     return 0;
 }

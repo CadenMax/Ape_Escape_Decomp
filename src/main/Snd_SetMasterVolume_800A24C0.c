@@ -6,7 +6,7 @@ typedef struct Unk800E1934 {
     s16 unk182;
 } Unk800E1934;
 
-extern Unk800E1934 *D_800E1934;
+extern Unk800E1934 *D_800E1934_spuRegs;
 
 void Snd_SetMasterVolume_800A24C0(s32 arg0, s32 arg1) {
     s32 var_a0;
@@ -22,6 +22,6 @@ void Snd_SetMasterVolume_800A24C0(s32 arg0, s32 arg1) {
     } else {
         var_v1 = arg1 << 7;
     }
-    D_800E1934->unk180 = var_a0;
-    D_800E1934->unk182 = var_v1;
+    D_800E1934_spuRegs->unk180 = var_a0;
+    D_800E1934_spuRegs->unk182 = var_v1;
 }

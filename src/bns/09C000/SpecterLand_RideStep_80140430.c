@@ -42,14 +42,14 @@ typedef struct {
     s16 unk36;
 } Obj;
 
-extern Game D_800EC410;
-extern Base D_800E7940;
+extern Game D_800EC410_game;
+extern Base D_800E7940_rideCar;
 extern s16 D_80142C3C;
 extern s16 D_80142C3E;
 extern Snd D_801434C0;
 extern Snd D_801434C4;
 extern Vol D_800B4E70;
-extern s32 D_800EC2D4;
+extern s32 D_800EC2D4_playerMoveY;
 extern s16 D_801434D2;
 
 extern s32 func_800303E0(s32);
@@ -76,34 +76,34 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
         D_80142C3E--;
     }
     i = o->unk22;
-    cur = &((Node *)D_800EC410.pathNodes)[i];
-    nxt = &((Node *)D_800EC410.pathNodes)[o->unk22 = cur->unkE];
+    cur = &((Node *)D_800EC410_game.pathNodes)[i];
+    nxt = &((Node *)D_800EC410_game.pathNodes)[o->unk22 = cur->unkE];
     o->unk32++;
-    if (D_800E7940.unk1C == -1) {
+    if (D_800E7940_rideCar.unk1C == -1) {
         if (nxt->unkC <= 0) {
             o->unk32 = 0;
-        } else if ((s16)o->unk32 >= D_800E7940.unk20 && D_800E7940.unk20 + 15 >= (s16)o->unk32 &&
-                   D_800E7940.unk20 >= 0 && D_800E7940.unk8 != 0) {
+        } else if ((s16)o->unk32 >= D_800E7940_rideCar.unk20 && D_800E7940_rideCar.unk20 + 15 >= (s16)o->unk32 &&
+                   D_800E7940_rideCar.unk20 >= 0 && D_800E7940_rideCar.unk8 != 0) {
             D_80142C3C = 0xF0;
             D_80142C3E = 5;
-            o->unk22 = D_800E7940.unk28;
-            D_800E7940.unk1C = 0;
+            o->unk22 = D_800E7940_rideCar.unk28;
+            D_800E7940_rideCar.unk1C = 0;
         }
     } else if (nxt->unkC <= 0) {
         D_80142C3C = 0xF0;
-        o->unk22 = D_800E7940.unk24;
-        D_800E7940.unk1C = -1;
+        o->unk22 = D_800E7940_rideCar.unk24;
+        D_800E7940_rideCar.unk1C = -1;
         D_80142C3E = 5;
-        d = (s16)(((Node *)D_800EC410.pathNodes)[o->unk22].y - ((Node *)D_800EC410.pathNodes)[i].y);
+        d = (s16)(((Node *)D_800EC410_game.pathNodes)[o->unk22].y - ((Node *)D_800EC410_game.pathNodes)[i].y);
         if (d > 0) {
-            D_800E7940.unk8 -= d;
+            D_800E7940_rideCar.unk8 -= d;
         }
     }
-    if (D_801434C0.active != 0 && D_800E7940.unk8 == 0) {
+    if (D_801434C0.active != 0 && D_800E7940_rideCar.unk8 == 0) {
         n = func_800303E0((cur->x - nxt->x) * (cur->x - nxt->x) + (cur->y - nxt->y) * (cur->y - nxt->y) +
                           (cur->z - nxt->z) * (cur->z - nxt->z));
-        D_800E7940.unk38 = n;
-        D_800B4E70.b = D_800B4E70.a + (n - D_800E7940.unk34) * 12;
+        D_800E7940_rideCar.unk38 = n;
+        D_800B4E70.b = D_800B4E70.a + (n - D_800E7940_rideCar.unk34) * 12;
         if (D_800B4E70.b >= 0x2000) {
             D_800B4E70.b = 0x1FFF;
         }
@@ -113,23 +113,23 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
         if (D_800B4E70.a != D_800B4E70.b) {
             Sound_SetSEPitch_80087D00(0xAD, D_801434C0.handle, D_800B4E70.b);
         }
-        D_800E7940.unk34 = D_800E7940.unk38;
+        D_800E7940_rideCar.unk34 = D_800E7940_rideCar.unk38;
         D_800B4E70.a = D_800B4E70.b;
     }
-    if (D_800E7940.unk8 < 0) {
+    if (D_800E7940_rideCar.unk8 < 0) {
         D_80142C3C = 0;
-        D_800E7940.unk14 += 0x10;
-        D_800E7940.unk8 += D_800E7940.unk14;
-        if (D_800E7940.unk8 >= 0) {
-            D_800E7940.unk8 = 0;
-            D_800E7940.unk14 = 0;
+        D_800E7940_rideCar.unk14 += 0x10;
+        D_800E7940_rideCar.unk8 += D_800E7940_rideCar.unk14;
+        if (D_800E7940_rideCar.unk8 >= 0) {
+            D_800E7940_rideCar.unk8 = 0;
+            D_800E7940_rideCar.unk14 = 0;
             if (D_801434C0.active == 0) {
                 D_801434C0.handle = func_80088590(0, 0x50AD);
                 Sound_SetSEPitch_80087D00(0xAD, D_801434C0.handle, D_800B4E70.b);
                 D_801434C0.active = 1;
                 D_800B4E70.a = 0x1000;
                 D_800B4E70.b = 0x1000;
-                D_800E7940.unk34 = 0;
+                D_800E7940_rideCar.unk34 = 0;
             }
             if (D_801434C4.active == 0) {
                 D_801434C4.handle = func_80088590(0, 0x50AE);
@@ -140,9 +140,9 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
             D_80142C3C = 0xF0;
             D_80142C3E = 5;
         }
-    } else if (D_800EC2D4 < 0 && D_801434D2 == 0 && o->unk36 != 4) {
-        D_800E7940.unk14 = -0x80;
-        D_800E7940.unk8 = -0x80;
+    } else if (D_800EC2D4_playerMoveY < 0 && D_801434D2 == 0 && o->unk36 != 4) {
+        D_800E7940_rideCar.unk14 = -0x80;
+        D_800E7940_rideCar.unk8 = -0x80;
         if (D_801434C0.active != 0) {
             Sound_StopLoop_800881A8(0x50AD, D_801434C0.handle);
             D_801434C0.active = 0;
@@ -152,13 +152,13 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
             D_801434C4.active = 0;
         }
     } else {
-        D_800E7940.unk8 = 0;
+        D_800E7940_rideCar.unk8 = 0;
     }
-    if (D_80142C3C > 0 && D_800EC410.playerMode == 2) {
+    if (D_80142C3C > 0 && D_800EC410_game.playerMode == 2) {
         Pad_Vibrate_8001418C(1, D_80142C3C, D_80142C3E);
     }
     if (o->unk36 != 4) {
-        D_800EC2D4 = 0;
+        D_800EC2D4_playerMoveY = 0;
     }
     return 0;
 }

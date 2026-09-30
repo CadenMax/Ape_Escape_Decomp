@@ -23,7 +23,7 @@ typedef struct Unk80144F38 {
 
 extern s32 D_8014495C[];
 extern Unk80144F38 D_80144F38[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void Zako_LoadModel_80052058(Unk80144F38 *, s32);
 extern void Zako_LoadAnims_800520C8(Unk80144F38 *, s32);
@@ -49,10 +49,10 @@ void ZakoAI_Type3C_InitPieces_8013DD64(Zako *arg0) {
             p->unk70 = 0;
             p->unk74 = 0;
         } else {
-            p->unk70 = (func_8002FC40(D_8014495C[i]) * (((s32)((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 2)) >> 12;
-            p->unk74 = (func_8002FB70(D_8014495C[i]) * (((s32)((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) / 2)) >> 12;
+            p->unk70 = (func_8002FC40(D_8014495C[i]) * (((s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2)) >> 12;
+            p->unk74 = (func_8002FB70(D_8014495C[i]) * (((s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2)) >> 12;
         }
         p->unk76 = 0;
-        p->unk72 = -(s32)((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) / 6 - 0x10;
+        p->unk72 = -(s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) / 6 - 0x10;
     }
 }

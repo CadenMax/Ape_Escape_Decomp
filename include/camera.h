@@ -9,8 +9,8 @@
 // Mem_BumpAlloc_8008C298(0x840) when a room loads. Camera_Update_80047BF0 runs them each frame
 // and writes Game.cameraEye / Game.cameraAt.
 //
-// Several CameraCtl fields also have their own alias symbols (D_800E6996,
-// D_800E69A0, D_800E69A8, D_800E69C2, D_800E69C8, D_800E69D6, ...). Keep those as
+// Several CameraCtl fields also have their own alias symbols (D_800E6996_camCurType,
+// D_800E69A0_camShift, D_800E69A8_camFollowCam, D_800E69C2_camLookMode, D_800E69C8_camRadarView, D_800E69D6_camSlingshotAim, ...). Keep those as
 // they are: changing the symbol can change how the compiler shares address loads.
 
 // A camera zone: an axis-aligned box in the room's camera data (0x30 bytes).
@@ -36,28 +36,28 @@ typedef struct CameraCtl {
     u16 zoneCount;          // 0x00 number of CameraZones
     u16 camCount;               // 0x02 live camera actors (Camera_Create ++, Camera_Free --)
     u16 curIdx;                 // 0x04 camera actor driving the view (Camera_SetCurrent_80046DCC)
-    u16 curType;            // 0x06 its type (D_800E6996)
+    u16 curType;            // 0x06 its type (D_800E6996_camCurType)
     struct CameraActor *cur;    // 0x08 &D_800B4E00_cameras[curIdx]; Camera_Blend reads its eye/at
     u8 zoneDelay;               // 0x0C zone-change debounce (Camera_UpdateZone_8004BF40)
-    u8 zone;                // 0x0D zone Spike is in, 0xFF = none (D_800E699D)
+    u8 zone;                // 0x0D zone Spike is in, 0xFF = none (D_800E699D_camZone)
     u8 selIdx;                  // 0x0E camera chosen by Camera_Select_80046E08
     u8 selKind;             // 0x0F its kind (1 follow, 2 look, 3 radar, 4/5 zone camera)
-    SVECTOR shift;          // 0x10 added to eye and at once, then cleared (Camera_Update; D_800E69A0)
-    u8 followCam;           // 0x18 type-1 follow camera (D_800E69A8)
+    SVECTOR shift;          // 0x10 added to eye and at once, then cleared (Camera_Update; D_800E69A0_camShift)
+    u8 followCam;           // 0x18 type-1 follow camera (D_800E69A8_camFollowCam)
     u8 lookCam;             // 0x19 type-2 camera for lookMode / slingshotAim
     u8 radarCam;            // 0x1A type-3 camera for radarView
-    u8 zoneCam;             // 0x1B the zone's camera, 0xFF = none (D_800E69AB)
+    u8 zoneCam;             // 0x1B the zone's camera, 0xFF = none (D_800E69AB_camZoneCam)
     SVECTOR fromEye;        // 0x1C eye when the camera switched (blend start)
     SVECTOR fromAt;         // 0x24 at when the camera switched
     s16 geomScreen;             // 0x2C passed to SetGeomScreen (Camera_SetGeomScreen_80046DA0; 0x148)
     u8 blendMode;               // 0x2E how blend decays (Camera_Blend_80048010: 0 linear, 1 7/8, 2 3/4, 3 cut)
     u8 denyBlink;           // 0x2F 12 when a view change is refused; HUD blinks while it counts down
     u16 blend;                  // 0x80 = all fromEye/fromAt, 0 = all the camera (Camera_Blend_80048010)
-    u8 lookMode;                // 0x32 1 = look view (Camera_EnterLook_800483B8; D_800E69C2)
+    u8 lookMode;                // 0x32 1 = look view (Camera_EnterLook_800483B8; D_800E69C2_camLookMode)
     u8 unk33;                   // 0x33 cleared by Camera_InitRoom and every frame by Camera_FirstPerson; nothing reads it
     s16 eyeYOverride;       // 0x34 replaces the follow camera's eyeOfsY when useEyeY
     s16 distOverride;       // 0x36 replaces the follow camera's baseDist when useDist
-    u8 radarView;               // 0x38 1 = Monkey Radar close-up (Camera_UpdateRadar_8004877C; D_800E69C8)
+    u8 radarView;               // 0x38 1 = Monkey Radar close-up (Camera_UpdateRadar_8004877C; D_800E69C8_camRadarView)
     u8 pad39;
     u8 flashCount;              // 0x3A frames of screen darken left (Camera_StartFlash / Camera_UpdateFlash)
     u8 flashLevel;              // 0x3B passed to Screen_Darken_800469B0 (subtractive full-screen TILE)
@@ -67,11 +67,11 @@ typedef struct CameraCtl {
     u8 useEyeY;             // 0x3F eyeYOverride is active (camera script op 3)
     u8 useDist;             // 0x40 distOverride is active (camera script op 4)
     u8 forced;              // 0x41 a scripted camera was forced (func_8004BC10/BC7C/BCBC)
-    u8 forceFollow;             // 0x42 1 = select the follow camera over the zone camera (Camera_ForceFollow_8004B5A0, stage camera hooks); Camera_UpdateZone clears (D_800E69D2)
+    u8 forceFollow;             // 0x42 1 = select the follow camera over the zone camera (Camera_ForceFollow_8004B5A0, stage camera hooks); Camera_UpdateZone clears (D_800E69D2_camForceFollow)
     u8 unk43;                   // 0x43 only cleared (Camera_InitRoom); nothing reads it
     u8 unk44;                   // 0x44 only cleared (Camera_InitRoom); nothing reads it
     u8 pad45;
-    u8 slingshotAim;            // 0x46 1 = Slingshot targeting view (Camera_StartSlingshotAim_8004B4D8; D_800E69D6)
+    u8 slingshotAim;            // 0x46 1 = Slingshot targeting view (Camera_StartSlingshotAim_8004B4D8; D_800E69D6_camSlingshotAim)
     u8 followDone;              // 0x47 the follow camera already ran this frame (Camera_FollowStep_80049614; Camera_Update clears)
     u8 unk48;                   // 0x48 1 = the radar target's height (+0x46) is negative: its focus is 0x180 lower, and the radar follow step uses eye offset 0 / look-at offset -0x8C (Camera_FocusRadarTarget, Camera_FollowStep)
     u8 pad49[3];
@@ -81,7 +81,7 @@ typedef struct CameraCtl {
     CameraScriptRef *tblList;  // 0x58 Game.cameraTable + 8
     CameraScriptRef *dataList; // 0x5C dataBase + 8 bytes
     u8 *eventCams;          // 0x60 32-byte event cameras (EventCam_Start)
-    u8 *seqCams;                // 0x64 32-byte entries played in order: the stage intro fly-through (EventCam_StartSequence / EventCam_UpdateSequence; D_800E69F4)
+    u8 *seqCams;                // 0x64 32-byte entries played in order: the stage intro fly-through (EventCam_StartSequence / EventCam_UpdateSequence; D_800E69F4_camSeqCams)
     u16 eventCamCount;      // 0x68
     u16 seqCamCount;        // 0x6A
     SVECTOR focus;              // 0x6C point the cameras track (Spike, or the radar target: Camera_FocusSpike / Camera_FocusRadarTarget)
@@ -96,7 +96,7 @@ typedef struct CameraActor {
     u8 type;                // 0x00 0 = free
     u8 unk1;                // 0x01
     u8 slot;                    // 0x02 own index (Camera_Create_80047204); script op 2 frees it
-    u8 motionHook;              // 0x03 nonzero: Camera_MoveScripted calls D_800AF220[motionHook](cam) instead of its own motion (script op 23)
+    u8 motionHook;              // 0x03 nonzero: Camera_MoveScripted calls D_800AF220_camMotionHooks[motionHook](cam) instead of its own motion (script op 23)
     s16 baseDist;           // 0x04 default distance (0x460)
     s16 eyeOfsY;            // 0x06 eye height above the focus (-0x172)
     s16 atOfsY;             // 0x08 look-at height above the focus (-0x6E)

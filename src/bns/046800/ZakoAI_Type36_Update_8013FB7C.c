@@ -7,9 +7,9 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_80141868;
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D2_rand2;
 
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
@@ -23,7 +23,7 @@ extern void ZakoAI_Type36_FireShot_8013F878(Zako *, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void ZakoAI_Type36_WeakPointSphere_8013F790(Zako *);
 
-#define RAND1() (t = D_800AE9D2 * 5 + 1, D_800AE9D2 = t, t >> 8)
+#define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
 
 void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
     SVECTOR v;
@@ -80,7 +80,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         break;
     case 3:
         obj->status = 1;
-        if (D_800EC410.frame % 40 < 5) {
+        if (D_800EC410_game.frame % 40 < 5) {
             v.vx = (u16)obj->posX + (RAND1() - 0x80) * 2;
             v.vy = (u16)obj->posY - RAND1() - 0x64;
             v.vz = (u16)obj->posZ + (RAND1() - 0x80) * 2;

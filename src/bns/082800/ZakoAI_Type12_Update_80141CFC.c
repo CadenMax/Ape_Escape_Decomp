@@ -8,11 +8,11 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern u16 D_800AE9D0;
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+extern u16 D_800AE9D0_rand1;
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_80144850;
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -61,7 +61,7 @@ void ZakoAI_Type12_Update_80141CFC(Zako *arg0) {
             ZakoAI_Type12_StartChase_801419F0(arg0);
             ZakoAI_Type12_Spark_8014173C(arg0, 2);
         } else {
-            ZakoAI_Type12_Spark_8014173C(arg0, D_800EC410.frame & 1);
+            ZakoAI_Type12_Spark_8014173C(arg0, D_800EC410_game.frame & 1);
             ZakoAI_Type12_ReturnHome_80141C1C(arg0);
         }
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
@@ -86,7 +86,7 @@ void ZakoAI_Type12_Update_80141CFC(Zako *arg0) {
         }
         break;
     case 4:
-        ZakoAI_Type12_Spark_8014173C(arg0, D_800EC410.frame & 1);
+        ZakoAI_Type12_Spark_8014173C(arg0, D_800EC410_game.frame & 1);
         ZakoAI_Type12_AddHitSphere_80141C74(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->state = 5;

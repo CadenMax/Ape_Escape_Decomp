@@ -20,9 +20,9 @@ typedef struct {
     u8 pad4[0x4074];
 } UnkEntry;
 
-extern Game D_800EC410;
-extern PolyF3x *D_800EC414;
-extern void *D_800F52B0[32];
+extern Game D_800EC410_game;
+extern PolyF3x *D_800EC414_gamePrim;
+extern void *D_800F52B0_targets[32];
 extern u8 D_800E7980_viewMatrix[];
 
 extern void func_8002FB20(void *);
@@ -38,12 +38,12 @@ void Target_DrawDebug_8007CFB4(void) {
     s32 x;
     s32 y;
 
-    poly = D_800EC410.prim;
+    poly = D_800EC410_game.prim;
     func_8002FB20(D_800E7980_viewMatrix);
     func_8002FB50(D_800E7980_viewMatrix);
     for (i = 0; i < 0x20; i++) {
-        if (D_800F52B0[i] != 0) {
-            func_80031350(D_800F52B0[i], &sp10[0], &sp10[1], &sp10[1]);
+        if (D_800F52B0_targets[i] != 0) {
+            func_80031350(D_800F52B0_targets[i], &sp10[0], &sp10[1], &sp10[1]);
             poly->len = 4;
             poly->code = 0x20;
             poly->r0 = 0xFF;
@@ -57,12 +57,12 @@ void Target_DrawDebug_8007CFB4(void) {
             poly->y1 = y - 8;
             poly->x2 = x + 8;
             poly->y2 = y - 8;
-            idx = D_800EC410.bufIdx;
-            entries = (UnkEntry *)&D_800EC410.db[0].ot[1];
+            idx = D_800EC410_game.bufIdx;
+            entries = (UnkEntry *)&D_800EC410_game.db[0].ot[1];
             poly->addr = entries[idx].ot.addr;
-            entries[D_800EC410.bufIdx].ot.addr = (u32)poly;
+            entries[D_800EC410_game.bufIdx].ot.addr = (u32)poly;
             poly++;
         }
     }
-    D_800EC414 = poly;
+    D_800EC414_gamePrim = poly;
 }

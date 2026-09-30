@@ -30,7 +30,7 @@ typedef struct {
     u8 buf[8];
 } Scratch;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern TextState D_8013B9D8_textCursor;
 extern void Briefing_DrawText_80139660(u8 *);
 extern s32 Room_Level_80010CC0(s32);
@@ -93,11 +93,11 @@ void Briefing_DrawCounts_80138E04(void) {
     D_8013B9D8_textCursor.x = 0x40;
     D_8013B9D8_textCursor.y = 0xC8;
     Briefing_DrawText_80139660(buf);
-    FMT(buf, Save_LevelCoins_80098090(Room_Level_80010CC0(D_800EC410.room)), sc->unkE);
+    FMT(buf, Save_LevelCoins_80098090(Room_Level_80010CC0(D_800EC410_game.room)), sc->unkE);
     D_8013B9D8_textCursor.x = 0xB4;
     D_8013B9D8_textCursor.y = 0xC8;
     Briefing_DrawText_80139660(buf);
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     p->len = 5;
     p->code = 0x65;
     p->mode = 0xE100023D;
@@ -122,5 +122,5 @@ void Briefing_DrawCounts_80138E04(void) {
     p->h = 0x20;
     addp(D_8013B9D8_textCursor.ot, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

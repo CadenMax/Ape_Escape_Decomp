@@ -16,14 +16,14 @@ typedef struct Unk93030 {
     s16 unk14;
 } Unk93030;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 CamOnCount_Init_80093030(Unk93030 *arg0) {
     SpawnEntry *p;
 
     arg0->unk6 = 0;
     if (arg0->unk14 == 0) {
-        p = D_800EC410.spawnEntries + arg0->unk8;
+        p = D_800EC410_game.spawnEntries + arg0->unk8;
         if (p->count < arg0->unkA) {
             arg0->unk2 = 0;
         } else {

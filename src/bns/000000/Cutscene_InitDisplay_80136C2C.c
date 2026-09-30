@@ -70,7 +70,7 @@ typedef struct {
     s16 unk3C2;
 } Scratch;
 
-extern MYDRAWENV D_800EC420;
+extern MYDRAWENV D_800EC420_gameDb;
 extern Struct800EC060 D_800EC060;
 extern Info *D_8013C4F4;
 extern Q8 D_8013C0C0;
@@ -105,8 +105,8 @@ void Cutscene_InitDisplay_80136C2C(void) {
         m.h = 0;
         m.y = 0;
     }
-    draw0 = &D_800EC420;
-    func_8002B2A0(&D_800EC420, 0, m.y, 0x180, 0x100 - m.h);
+    draw0 = &D_800EC420_gameDb;
+    func_8002B2A0(&D_800EC420_gameDb, 0, m.y, 0x180, 0x100 - m.h);
     func_8002B360((MYDISPENV *)((u8 *)draw0 + 0x5C), 0, 0x100, 0x180, 0x100);
     draw1 = (MYDRAWENV *)((u8 *)draw0 + 0x4078);
     db = (DB *)((u8 *)draw0 - 0x10);

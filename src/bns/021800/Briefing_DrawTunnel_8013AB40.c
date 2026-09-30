@@ -24,8 +24,8 @@ typedef struct {
     u32 rgb;
 } MESH_POINT;
 
-extern Game D_800EC410;
-extern MESH_POLY_G4 *D_800EC414;
+extern Game D_800EC410_game;
+extern MESH_POLY_G4 *D_800EC414_gamePrim;
 extern MESH_POINT *D_8013BA38;
 
 extern void Briefing_UpdateTunnelColors_8013A944(void);
@@ -38,9 +38,9 @@ void Briefing_DrawTunnel_8013AB40(void) {
     s32 i;
     s32 j;
 
-    poly = D_800EC410.prim;
+    poly = D_800EC410_game.prim;
     src = D_8013BA38;
-    ot = D_800EC410.ot + 0xFFF;
+    ot = D_800EC410_game.ot + 0xFFF;
     Briefing_UpdateTunnelColors_8013A944();
 
     i = 0;
@@ -68,5 +68,5 @@ void Briefing_DrawTunnel_8013AB40(void) {
         i++;
     } while (i < 11);
 
-    D_800EC414 = poly;
+    D_800EC414_gamePrim = poly;
 }

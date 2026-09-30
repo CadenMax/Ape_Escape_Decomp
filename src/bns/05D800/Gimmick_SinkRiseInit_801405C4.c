@@ -3,17 +3,17 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_SinkRiseInit_801405C4(SpawnEntry *arg0) {
     RoomObj *ent;
     s16 idx;
 
-    ent = &D_800EC410.roomObjs[arg0->roomObj];
+    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
     idx = ent->model;
     if (idx >= 0) {
-        *D_800B4E24[idx].model |= 0x2000;
+        *D_800B4E24_roomModels[idx].model |= 0x2000;
     }
     ent->unk32 = ent->sizeX;
     ent->unk34 = ent->sizeY;

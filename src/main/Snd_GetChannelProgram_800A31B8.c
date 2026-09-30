@@ -5,13 +5,13 @@ typedef struct SlotEntry {
     u8 unk0[0x10];
 } SlotEntry;
 
-extern SndSeq D_800F5B80[];
+extern SndSeq D_800F5B80_sndSeqs[];
 
 s16 Snd_GetChannelProgram_800A31B8(s16 arg0, s16 arg1, s16 arg2) {
     SndSeq *p;
     s16 ret;
 
-    p = D_800F5B80;
+    p = D_800F5B80_sndSeqs;
     p = &p[arg0];
     if (arg2 == 0 && p->loaded != 0 && arg1 >= 0 && arg1 < 0x10) {
         ret = ((u8 *)&((SlotEntry *)p->data)[arg1])[0x12];

@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_800B27A8[];
 extern u8 D_800B2774[];
 extern void Pause_DrawSpinModel_800829C0(s32, s32);
@@ -21,7 +21,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     s32 t;
     s32 q;
     u8 *p2;
-    Game *g = &D_800EC410;
+    Game *g = &D_800EC410_game;
 
     Pause_DrawSpinModel_800829C0(0x114, 0x70);
     d = (s16)(g->coins / 10);
@@ -33,7 +33,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
         buf[0] = DIG(d);
         len = 2;
     }
-    d = (s16)(D_800EC410.coins % 10);
+    d = (s16)(D_800EC410_game.coins % 10);
     buf[1] = DIG(d);
     if (Save_LevelStatus_80096660(0x18) > 0) {
         len += 3;

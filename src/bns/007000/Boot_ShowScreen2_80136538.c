@@ -10,8 +10,8 @@ typedef struct {
     /* 0x0020 */ s32 unk20;
 } SysWork;
 
-extern SysWork D_800E3950;
-extern Game D_800EC410;
+extern SysWork D_800E3950_cd;
+extern Game D_800EC410_game;
 
 extern void func_80028900(MyRect *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -55,7 +55,7 @@ s32 Boot_ShowScreen2_80136538(void) {
                 flag = 0;
             }
         }
-        if (D_800E3950.unk20 != 6) {
+        if (D_800E3950_cd.unk20 != 6) {
             if (counter < 0) {
                 counter = 0;
             }
@@ -69,8 +69,8 @@ s32 Boot_ShowScreen2_80136538(void) {
         Cd_Manage_800125B8();
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 }

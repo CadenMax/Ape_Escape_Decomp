@@ -13,17 +13,17 @@ typedef struct {
     short other;
 } Task;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 int Gimmick_CountUnlockInit_80141A54(Task *task)
 {
     SpawnEntry *entry;
 
     task->counter = 0;
-    entry = &D_800EC410.spawnEntries[task->index];
+    entry = &D_800EC410_game.spawnEntries[task->index];
     if (entry->count >= task->limit) {
         task->state = 2;
-        entry = &D_800EC410.spawnEntries[task->other];
+        entry = &D_800EC410_game.spawnEntries[task->other];
         entry->state = 5;
     } else {
         task->state = 0;

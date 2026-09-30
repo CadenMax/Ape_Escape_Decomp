@@ -4,7 +4,7 @@ typedef struct Struct800BD260 {
     u8 unk0[0x38];
 } Struct800BD260;
 
-extern Struct800BD260 D_800BD260[];
+extern Struct800BD260 D_800BD260_hitShapes[];
 extern s16 D_800BEE60[];
 extern void Collision_ClearShape_800722EC(Struct800BD260 *);
 
@@ -17,7 +17,7 @@ s32 Collision_FreeShape_80072334(Struct800BD260 *arg0) {
     i = 0;
     val = -1;
     q = D_800BEE60;
-    p = D_800BD260;
+    p = D_800BD260_hitShapes;
     while (i < 0x80) {
         i++;
         if (p == arg0) {

@@ -7,7 +7,7 @@ typedef struct UnkB4DC0 {
     u8 padC[0xC];
 } UnkB4DC0;
 
-extern UnkB4DC0 *D_800B4DC0;
+extern UnkB4DC0 *D_800B4DC0_monkeyNodes;
 extern Monkey *D_800B4DC8_curMonkey;
 
 extern s32 Monkey_NodeLink_8003388C(s16, s16);
@@ -28,7 +28,7 @@ void Monkey_MarkBlockedLinks_80038074(s16 arg0) {
         ((Monkey *)q)->nodeBlocked[0] = 0;
         q--;
     } while (--i >= 0);
-    count = D_800B4DC0[arg0].unkB;
+    count = D_800B4DC0_monkeyNodes[arg0].unkB;
     for (i = 0; i < count; i++) {
         if (Monkey_CanTakeLink_80037EAC(arg0, Monkey_NodeLink_8003388C(arg0, i)) == 0) {
             q = (u8 *)p + i;

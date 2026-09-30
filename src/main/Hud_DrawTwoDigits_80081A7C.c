@@ -12,10 +12,10 @@ typedef struct {
     s16 w, h;
 } Digit;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 Digit *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, Digit *p) {
-    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx] + 0x4000);
+    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
     s32 q;
 
     if (n == -1) {

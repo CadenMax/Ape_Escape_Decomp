@@ -22,14 +22,14 @@ typedef struct {
     s16 w, h;
 } Sprt;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
 s32 MemCard_PocketDrawButtonIcons_8013EC08(void) {
     Sprt *t;
 
-    t = (Sprt *)D_800EC410.prim;
+    t = (Sprt *)D_800EC410_game.prim;
     t->len = 4;
     t->code = 0x65;
     t->clut = 0x7C5D;
@@ -39,7 +39,7 @@ s32 MemCard_PocketDrawButtonIcons_8013EC08(void) {
     t->h = 0x11;
     t->u = 0;
     t->v = 0x98;
-    addp(D_800EC410.db[D_800EC410.bufIdx].ot, t);
+    addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t++;
     t->len = 4;
     t->code = 0x65;
@@ -50,12 +50,12 @@ s32 MemCard_PocketDrawButtonIcons_8013EC08(void) {
     t->h = 0x11;
     t->u = 0;
     t->v = 0x80;
-    addp(D_800EC410.db[D_800EC410.bufIdx].ot, t);
+    addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t++;
     ((Mode *)t)->len = 1;
     ((Mode *)t)->code = 0xE1000217;
-    addp(D_800EC410.db[D_800EC410.bufIdx].ot, t);
+    addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t = (Sprt *)((u8 *)t + 8);
-    D_800EC410.prim = (u8 *)t;
+    D_800EC410_game.prim = (u8 *)t;
     return 0;
 }

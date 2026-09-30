@@ -16,7 +16,7 @@ typedef struct SoundObj {
     s16 unk14;
 } SoundObj;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s16 Sound_PlayLooped_800879B8(s32 a, s32 b);
 extern void Sound_SetSEPosVolume_80087C0C(s32 a, s32 b, s32 c, RoomObj *d);
@@ -29,9 +29,9 @@ s32 Gimmick_CountGrowUpdate_80143CC0(SoundObj *arg0, s32 arg1) {
     SpawnEntry *ent;
 
     var_a1 = arg1;
-    sp = &D_800EC410.roomObjs[arg0->unk4];
+    sp = &D_800EC410_game.roomObjs[arg0->unk4];
     if (arg0->unkA >= 0) {
-        ent = &D_800EC410.spawnEntries[arg0->unkA];
+        ent = &D_800EC410_game.spawnEntries[arg0->unkA];
         var_a1 = ent->count;
     }
 

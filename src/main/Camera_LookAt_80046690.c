@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800AF180;
 extern MATRIX D_800EC090;
 
@@ -83,5 +83,5 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
     func_80030470(m, (VECTOR *)m->t, (VECTOR *)m->t);
     func_8002FF70(&D_800AF180, m, m);
     func_80031850(m, m2, &D_800EC090);
-    D_800EC410.cameraArea = Room_AreaAt_80079858(eye->vx, eye->vy, eye->vz);
+    D_800EC410_game.cameraArea = Room_AreaAt_80079858(eye->vx, eye->vy, eye->vz);
 }

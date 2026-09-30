@@ -1,19 +1,19 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndVoice D_800E08B0[];
-extern SndCtl D_800F7680;
+extern SndVoice D_800E08B0_sndVoices[];
+extern SndCtl D_800F7680_sndCtl;
 
 s16 Snd_SetSEVoiceLimit_800A206C(s16 arg0) {
     SndCtl *p;
     u16 i;
     u16 count;
 
-    p = &D_800F7680;
+    p = &D_800F7680_sndCtl;
     count = 0;
     if (arg0 < 0x19) {
         for (i = 0; i < 0x18; i++) {
-            if (D_800E08B0[i].isSE != 0) {
+            if (D_800E08B0_sndVoices[i].isSE != 0) {
                 count++;
             }
         }

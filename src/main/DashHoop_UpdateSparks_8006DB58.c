@@ -60,11 +60,11 @@ typedef struct {
     s32 rad;
 } Scr;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern Info D_800F51E0_gadgets;
-extern Part D_800F4F90[];
-extern u16 D_800AE9D0;
+extern Part D_800F4F90_hoopSparks[];
+extern u16 D_800AE9D0_rand1;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 Game_PlayerInControl_8005DCA8(void);
 extern s32 func_8002FC40(s32);
@@ -72,7 +72,7 @@ extern s32 func_8002FB70(s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// // Dash Hoop sparks: with gadget 4 held and gadgets.unk4 == 1, respawns the 40 D_800F4F90 particles on a circle of radius gadgets.unk8/6 + 0x5A around Spike and draws them. Called by func_8006AA58.
+// // Dash Hoop sparks: with gadget 4 held and gadgets.unk4 == 1, respawns the 40 D_800F4F90_hoopSparks particles on a circle of radius gadgets.unk8/6 + 0x5A around Spike and draws them. Called by func_8006AA58.
 void DashHoop_UpdateSparks_8006DB58(void) {
     Scr *scr = (Scr *)0x1F800000;
     Part *p;
@@ -98,15 +98,15 @@ void DashHoop_UpdateSparks_8006DB58(void) {
     }
     scr->dx = D_800EC2A0_player.moveX * 2 / 3;
     scr->dz = D_800EC2A0_player.moveZ * 2 / 3;
-    scr->seed = D_800AE9D0;
+    scr->seed = D_800AE9D0_rand1;
     scr->unk14 = D_800EC2A0_player.moveY;
     scr->v = *(SVECTOR *)D_800EC2A0_player.rootTrans;
     scr->rad = D_800F51E0_gadgets.unk8 / 6 + 0x5A;
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    p = D_800F4F90;
-    prim = (PolyFT4 *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = D_800F4F90_hoopSparks;
+    prim = (PolyFT4 *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 39; i >= 0; i--, p++) {
         if ((p->f.w & 0x1F) == 0) {
             if (scr->flag != 0) {
@@ -169,5 +169,5 @@ void DashHoop_UpdateSparks_8006DB58(void) {
         ot[scr->otz].addr = (u32)prim;
         prim++;
     }
-    D_800EC410.prim = (u8 *)prim;
+    D_800EC410_game.prim = (u8 *)prim;
 }

@@ -165,23 +165,23 @@ typedef struct Unk721D0 {
 
 extern int abs(int);
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern Pad D_800E53E0_pad;
 extern CameraCtl D_800E6990_cameraCtl;
-extern Snd *D_800B4E30;
-extern StageObj *D_800B4E84;
-extern void (*D_800B4E88)(void);
-extern void (*D_800B4E80)(void);
-extern GlobalD D_800E3950;
-extern Tbl16 D_800F4EA0[];
+extern Snd *D_800B4E30_idleAnim;
+extern StageObj *D_800B4E84_stageObj;
+extern void (*D_800B4E88_tankRiddenCb)(void);
+extern void (*D_800B4E80_boatRiddenCb)(void);
+extern GlobalD D_800E3950_cd;
+extern Tbl16 D_800F4EA0_playerAnimSets[];
 extern St51E0 D_800F51E0_gadgets;
-extern St4E70 D_800F4E70;
+extern St4E70 D_800F4E70_hudPanels;
 extern s32 D_800EC0D4_gravt;
 extern s32 D_800EC0F4_runsp;
 extern s32 D_800EC0EC_tobim;
 extern St5290 D_800F5290;
-extern Lim D_800AF040[];
-extern s32 D_800F4EA8;
+extern Lim D_800AF040_surfaceGrip[];
+extern s32 D_800F4EA8_playerTransitions;
 extern void (*D_800B048C_playerActions[])(void);
 extern MATRIX D_800AE820;
 extern MATRIX D_800AE840;
@@ -246,7 +246,7 @@ extern void Player_Draw_80063688(void);
 extern void Player_RunStateScript_800644B4(s32, s32);
 
 // Spike's per-frame update in stages and the Time Station, called by
-// Game_InGame_8005BF90 unless D_800EC410+0x8100 bit 0 is set (then
+// Game_InGame_8005BF90 unless D_800EC410_game+0x8100 bit 0 is set (then
 // Player_Draw_80063688 runs instead). Works on D_800EC2A0_player (position +0x24/28/2C,
 // cookies +0xE8) and the controller. When the held object's kind
 // (D_800EC2A0_player.contact >> 28) is 8 and Game_NoQuitPending_8005DD14() agrees, it reports a
@@ -262,9 +262,9 @@ void Player_Update_800607E0(void) {
     s32 lim;
     s32 d;
 
-    if (D_800EC410.playerMode == 0) {
-        if (D_800EC410.unk815A != 0xB && D_800E53E0.state.any == 0 &&
-            !(D_800E53E0.held & 0xEFF) && D_800EC2A0_player.posX == D_800EC2A0_player.lastPos[0] &&
+    if (D_800EC410_game.playerMode == 0) {
+        if (D_800EC410_game.unk815A != 0xB && D_800E53E0_pad.state.any == 0 &&
+            !(D_800E53E0_pad.held & 0xEFF) && D_800EC2A0_player.posX == D_800EC2A0_player.lastPos[0] &&
             D_800EC2A0_player.posY == D_800EC2A0_player.lastPos[1] && D_800EC2A0_player.posZ == D_800EC2A0_player.lastPos[2] &&
             D_800E6990_cameraCtl.radarView != 1) {
             if (++D_800EC2A0_player.idleTimer >= 0x385 && D_800EC2A0_player.state < 2) {
@@ -278,60 +278,60 @@ void Player_Update_800607E0(void) {
                     s32 base;
                     s32 k;
                     h = Mem_Smalloc_8008C17C(0xA000);
-                    D_800B4E30 = (Snd *)Mem_Smalloc_8008C17C(0x88);
-                    D_800B4E30->unk80 = (s32)h;
+                    D_800B4E30_idleAnim = (Snd *)Mem_Smalloc_8008C17C(0x88);
+                    D_800B4E30_idleAnim->unk80 = (s32)h;
                     Cd_FilePos_80012C0C(&s38, 0x13);
                     base = func_80025D84(&s38);
                     do {} while (0);
-                    k = D_800EC410.frame & 7;
-                    if (D_800EC410.lastIdleAnim == k) {
+                    k = D_800EC410_game.frame & 7;
+                    if (D_800EC410_game.lastIdleAnim == k) {
                         k = (k + 1) % 8;
                     }
-                    D_800EC410.lastIdleAnim = k;
-                    D_800B4E30->unk86 = k;
+                    D_800EC410_game.lastIdleAnim = k;
+                    D_800B4E30_idleAnim->unk86 = k;
                     func_80025C80(base + k * 20, (u8 *)&s28);
                     s50[0] = 0x80;
-                    Cd_Queue_80012360(0xE, s50, D_800E3950.unk44, 0);
-                    s28.unk4 = D_800B4E30->unk80;
+                    Cd_Queue_80012360(0xE, s50, D_800E3950_cd.unk44, 0);
+                    s28.unk4 = D_800B4E30_idleAnim->unk80;
                     s28.unk8 = 0x14;
-                    Cd_Queue_80012360(2, &s28, D_800E3950.unk44, 0);
-                    Cd_Queue_80012360(0x20, &s28, D_800E3950.unk44, (s32)&D_800EC2A0_player.idleAnimReady);
+                    Cd_Queue_80012360(2, &s28, D_800E3950_cd.unk44, 0);
+                    Cd_Queue_80012360(0x20, &s28, D_800E3950_cd.unk44, (s32)&D_800EC2A0_player.idleAnimReady);
                     D_800EC2A0_player.idleAnimQueued = 1;
                     Game_Transition_8005D130(3, 0, 0);
-                    D_800E3950.unk8 = 0;
-                    D_800E3950.unk10 = -1;
+                    D_800E3950_cd.unk8 = 0;
+                    D_800E3950_cd.unk10 = -1;
                 }
             }
         } else {
             D_800EC2A0_player.idleTimer = 0;
             if (D_800EC2A0_player.idleAnimReady) {
-                Mem_Sfree_8008C144((void *)D_800B4E30->unk80);
-                Mem_Sfree_8008C144(D_800B4E30);
+                Mem_Sfree_8008C144((void *)D_800B4E30_idleAnim->unk80);
+                Mem_Sfree_8008C144(D_800B4E30_idleAnim);
                 Player_SetIdleAnim_80032AFC(0);
             }
         }
     }
 
     if (D_800E6990_cameraCtl.lookMode == 1 || D_800E6990_cameraCtl.radarView == 1 || D_800E6990_cameraCtl.slingshotAim == 1 ||
-        D_800EC410.unk815A == 0xB || D_800EC2A0_player.cookies == 0) {
-        if (D_800EC410.unk815A == 0xB || D_800EC2A0_player.cookies == 0) {
+        D_800EC410_game.unk815A == 0xB || D_800EC2A0_player.cookies == 0) {
+        if (D_800EC410_game.unk815A == 0xB || D_800EC2A0_player.cookies == 0) {
             sc->unk54 = 0;
             sc->unk58 = 0;
         } else {
             if (D_800E6990_cameraCtl.lookMode == 1) {
-                sc->unk54 = D_800E53E0.held & 0xFA;
-                sc->unk58 = D_800E53E0.changed;
+                sc->unk54 = D_800E53E0_pad.held & 0xFA;
+                sc->unk58 = D_800E53E0_pad.changed;
             }
             if (D_800E6990_cameraCtl.radarView == 1 || D_800E6990_cameraCtl.slingshotAim == 1) {
-                sc->unk54 = D_800E53E0.held & 0x2F0;
-                sc->unk58 = D_800E53E0.changed;
+                sc->unk54 = D_800E53E0_pad.held & 0x2F0;
+                sc->unk58 = D_800E53E0_pad.changed;
             }
         }
         sc->unk5C = 0;
         sc->unk64 = 0;
-        if (D_800E6990_cameraCtl.slingshotAim == 1 && D_800EC410.unk815A != 0xB) {
-            sc->unk5E = D_800E53E0.state.s.right;
-            sc->unk66 = D_800E53E0.rightMag;
+        if (D_800E6990_cameraCtl.slingshotAim == 1 && D_800EC410_game.unk815A != 0xB) {
+            sc->unk5E = D_800E53E0_pad.state.s.right;
+            sc->unk66 = D_800E53E0_pad.rightMag;
         } else {
             sc->unk5E = 0;
             sc->unk66 = 0;
@@ -350,30 +350,30 @@ void Player_Update_800607E0(void) {
         sc->unk7E = 0;
         sc->unk80 = 1;
     } else {
-        sc->unk54 = D_800E53E0.held;
-        sc->unk58 = D_800E53E0.changed;
-        sc->unk5C = D_800E53E0.state.s.left;
-        sc->unk5E = D_800E53E0.state.s.right;
-        sc->unk60 = D_800E53E0.unk17C;
-        sc->unk62 = D_800E53E0.rightFlick;
-        sc->unk64 = D_800E53E0.leftMag;
-        sc->unk66 = D_800E53E0.rightMag;
-        sc->unk68 = D_800E53E0.rightTurn;
-        sc->unk6C = D_800E53E0.leftTurn;
-        sc->unk72 = D_800E53E0.rightSide;
-        sc->unk70 = D_800E53E0.rightFwd;
-        sc->unk76 = D_800E53E0.leftSide;
-        sc->unk74 = D_800E53E0.leftFwd;
-        sc->unk78 = D_800E53E0.rightSpin;
-        sc->unk7A = D_800E53E0.unk1B6;
-        sc->unk7C = D_800E53E0.rightTravel;
+        sc->unk54 = D_800E53E0_pad.held;
+        sc->unk58 = D_800E53E0_pad.changed;
+        sc->unk5C = D_800E53E0_pad.state.s.left;
+        sc->unk5E = D_800E53E0_pad.state.s.right;
+        sc->unk60 = D_800E53E0_pad.unk17C;
+        sc->unk62 = D_800E53E0_pad.rightFlick;
+        sc->unk64 = D_800E53E0_pad.leftMag;
+        sc->unk66 = D_800E53E0_pad.rightMag;
+        sc->unk68 = D_800E53E0_pad.rightTurn;
+        sc->unk6C = D_800E53E0_pad.leftTurn;
+        sc->unk72 = D_800E53E0_pad.rightSide;
+        sc->unk70 = D_800E53E0_pad.rightFwd;
+        sc->unk76 = D_800E53E0_pad.leftSide;
+        sc->unk74 = D_800E53E0_pad.leftFwd;
+        sc->unk78 = D_800E53E0_pad.rightSpin;
+        sc->unk7A = D_800E53E0_pad.unk1B6;
+        sc->unk7C = D_800E53E0_pad.rightTravel;
         sc->unk80 = 0;
-        sc->unk7E = D_800E53E0.leftTravel;
+        sc->unk7E = D_800E53E0_pad.leftTravel;
     }
 
-    sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0[0].unk4 : D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk4);
-    sc->unk4C = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk8;
-    sc->unk50 = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unkC;
+    sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].unk4 : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk4);
+    sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk8;
+    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unkC;
     D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
     if ((*(u16 *)0x1F8003F8 & 0xF) == 1) {
         D_800EC2A0_player.onGround = 0;
@@ -388,30 +388,30 @@ void Player_Update_800607E0(void) {
         s28.vy = t->unk4 - 0x80;
         s28.vz = t->unk8;
         if (Game_NoQuitPending_8005DD14()) {
-            if (D_800EC410.room == 0x57) {
-                Game_Transition_8005D130(0x21, D_800EC410.room, D_800EC410.entrance);
+            if (D_800EC410_game.room == 0x57) {
+                Game_Transition_8005D130(0x21, D_800EC410_game.room, D_800EC410_game.entrance);
             } else {
-                Game_Transition_8005D130(0x10, D_800EC410.room, D_800EC410.entrance);
+                Game_Transition_8005D130(0x10, D_800EC410_game.room, D_800EC410_game.entrance);
             }
         }
         D_800EC2A0_player.contact = 0;
-    } else if (D_800EC410.playerMode != 0xD && D_800EC2A0_player.cookies > 0) {
+    } else if (D_800EC410_game.playerMode != 0xD && D_800EC2A0_player.cookies > 0) {
         if (D_800EC2A0_player.flags & 2) {
-            if (PlayerCond_OnGround_80065344() == 0 || (D_800E53E0.held & 0xA)) {
+            if (PlayerCond_OnGround_80065344() == 0 || (D_800E53E0_pad.held & 0xA)) {
                 Player_SetMode_8007B3D4(5);
             } else {
                 D_800EC2A0_player.moveY = 0;
             }
         }
-        if ((D_800EC2A0_player.flags & 4) && D_800EC410.playerMode != 6 && D_800EC2A0_player.moveY >= 0) {
+        if ((D_800EC2A0_player.flags & 4) && D_800EC410_game.playerMode != 6 && D_800EC2A0_player.moveY >= 0) {
             Player_SetMode_8007B3D4(6);
         }
         if ((D_800EC2A0_player.flags & 0x10) && D_800EC2A0_player.cookies > 0) {
-            StageObj *s = D_800B4E84;
+            StageObj *s = D_800B4E84_stageObj;
             if (!(D_800EC2A0_player.prevFlags & 0x10)) {
                 if (s->remountDelay >= 2) {
                     s->remountDelay--;
-                } else if (D_800EC410.playerMode == 0) {
+                } else if (D_800EC410_game.playerMode == 0) {
                     if (D_800F51E0_gadgets.unk0 & 8) {
                         Player_SetMode_8007B3D4(3);
                     } else if ((D_800F51E0_gadgets.unk0 & 4) && s->hp > 0) {
@@ -423,12 +423,12 @@ void Player_Update_800607E0(void) {
     }
 
     D_800EC2A0_player.prevFlags = D_800EC2A0_player.flags;
-    switch (D_800EC410.playerMode) {
+    switch (D_800EC410_game.playerMode) {
     case 1:
-        D_800B4E88();
+        D_800B4E88_tankRiddenCb();
         return;
     case 3:
-        D_800B4E80();
+        D_800B4E80_boatRiddenCb();
         return;
     case 2:
         func_80142808();
@@ -465,9 +465,9 @@ void Player_Update_800607E0(void) {
         Sound_PlaySE_800878D0(0x27);
         goto L613A0;
     L61128:
-        D_800EC2A0_player.prevVelX = D_800E53E0.leftWorld.vx * D_800E53E0.leftMag >> 2;
-        D_800EC2A0_player.prevVelZ = D_800E53E0.leftWorld.vz * D_800E53E0.leftMag >> 2;
-        D_800EC2A0_player.targetDir = D_800E53E0.leftWorld;
+        D_800EC2A0_player.prevVelX = D_800E53E0_pad.leftWorld.vx * D_800E53E0_pad.leftMag >> 2;
+        D_800EC2A0_player.prevVelZ = D_800E53E0_pad.leftWorld.vz * D_800E53E0_pad.leftMag >> 2;
+        D_800EC2A0_player.targetDir = D_800E53E0_pad.leftWorld;
         goto L613A0;
     }
 
@@ -491,7 +491,7 @@ void Player_Update_800607E0(void) {
         D_800EC2A0_player.posY = v;
         Player_SetState_80064268(0x2C);
         Player_GroundImpact_8006BFE4();
-        if (D_800E53E0.state.s.left != 0) {
+        if (D_800E53E0_pad.state.s.left != 0) {
             goto L61128;
         }
         D_800EC2A0_player.targetDir = D_800EC2A0_player.dir;
@@ -529,7 +529,7 @@ L613A4:
         D_800EC2A0_player.unk13E = q->unkA;
         D_800EC2A0_player.waterY = q->unkA - q->unk10;
         if (D_800EC2A0_player.posY - D_800EC2A0_player.waterY < 0x100 && D_800EC2A0_player.cookies > 0) {
-            St4E70 *r = &D_800F4E70;
+            St4E70 *r = &D_800F4E70_hudPanels;
             s32 t = r->unk18;
             if (t < 0x258) {
                 t += 0xF;
@@ -541,21 +541,21 @@ L613A4:
                     Sound_PlaySE_800878D0(0x40);
                 }
             }
-            D_800F4E70.unk18 = t;
-            D_800F4E70.unk1A = 0;
+            D_800F4E70_hudPanels.unk18 = t;
+            D_800F4E70_hudPanels.unk1A = 0;
         } else if ((u16)(D_800EC2A0_player.state - 0x46) < 2) {
-            s32 t = D_800F4E70.unk18 - 1;
+            s32 t = D_800F4E70_hudPanels.unk18 - 1;
             if (t < 0x96) {
-                if (D_800EC410.frame == (u32)D_800EC410.frame / 10 * 10) {
+                if (D_800EC410_game.frame == (u32)D_800EC410_game.frame / 10 * 10) {
                     Sound_PlaySE_800878D0(0x23);
                 }
             } else if (t < 0x12C) {
-                if (D_800EC410.frame == (u32)D_800EC410.frame / 25 * 25) {
+                if (D_800EC410_game.frame == (u32)D_800EC410_game.frame / 25 * 25) {
                     Sound_PlaySE_800878D0(0x23);
                 }
             }
-            D_800F4E70.unk18 = t;
-            D_800F4E70.unk1A = 1;
+            D_800F4E70_hudPanels.unk18 = t;
+            D_800F4E70_hudPanels.unk1A = 1;
             if (t <= 0) {
                 Player_Damage_8005E720(5);
             }
@@ -604,9 +604,9 @@ L613A4:
     D_800EC2A0_player.velY = D_800EC2A0_player.prevVelY = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.accelY;
     D_800EC2A0_player.accelX = D_800EC2A0_player.accelY = D_800EC2A0_player.accelZ = D_800EC2A0_player.velX = D_800EC2A0_player.velZ = 0;
     if (Gadget_SwitchOnPress_800679D4()) {
-        sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0[0].unk4 : D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk4);
-        sc->unk4C = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk8;
-        sc->unk50 = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unkC;
+        sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].unk4 : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk4);
+        sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk8;
+        sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unkC;
         if (D_800EC2A0_player.state >= 0x80) {
             Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? 0x24 : 0);
         }
@@ -617,7 +617,7 @@ L613A4:
         switch (a) {
         case 0:
             if (sc->unk5C) {
-                sc->unk8 = D_800E53E0.leftWorld;
+                sc->unk8 = D_800E53E0_pad.leftWorld;
                 if (sc->unk8.vx == 0 && sc->unk8.vz == 0) {
                     sc->unk8 = D_800EC2A0_player.dir;
                 }
@@ -625,34 +625,34 @@ L613A4:
             break;
         case 1:
             if (sc->unk5C) {
-                sc->unk10 = D_800E53E0.leftWorld;
+                sc->unk10 = D_800E53E0_pad.leftWorld;
                 Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x71);
             }
             break;
         case 2:
             if (sc->unk5C) {
-                sc->unk10 = D_800E53E0.leftWorld;
+                sc->unk10 = D_800E53E0_pad.leftWorld;
                 Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x155);
             }
             break;
         case 4:
             if (sc->unk5C) {
-                sc->unk10 = D_800E53E0.leftWorld;
+                sc->unk10 = D_800E53E0_pad.leftWorld;
                 Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x71);
             }
             {
             s32 t;
             t = 0;
-            if (D_800E53E0.state.s.left == 0) {
-                if (D_800E53E0.held & 0x200) {
+            if (D_800E53E0_pad.state.s.left == 0) {
+                if (D_800E53E0_pad.held & 0x200) {
                     t = 0x300;
-                } else if (D_800E53E0.held & 0xA) {
+                } else if (D_800E53E0_pad.held & 0xA) {
                     t = -0x300;
                 }
-            } else if (D_800E53E0.held & 0x200) {
+            } else if (D_800E53E0_pad.held & 0x200) {
                 t = 0x300;
             } else {
-                t = D_800E53E0.leftMag * 6 - 0x300;
+                t = D_800E53E0_pad.leftMag * 6 - 0x300;
             }
             if (D_800EC2A0_player.swimPitch - t > 0x20) {
                 D_800EC2A0_player.swimPitch -= 0x20;
@@ -669,16 +669,16 @@ L613A4:
             func_800300D0(&sc->unk28, &sc->unk10, &D_800EC2A0_player.swimDir);
             break;
         case 5:
-            if (!(D_800E53E0.held & 0x200) && D_800E53E0.state.s.right) {
+            if (!(D_800E53E0_pad.held & 0x200) && D_800E53E0_pad.state.s.right) {
                 sc->unk10.vy = 0;
-                sc->unk10.vx = -D_800E53E0.rightWorld.vx;
-                sc->unk10.vz = -D_800E53E0.rightWorld.vz;
+                sc->unk10.vx = -D_800E53E0_pad.rightWorld.vx;
+                sc->unk10.vz = -D_800E53E0_pad.rightWorld.vz;
                 Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x38);
             }
             break;
         case 6:
             if (sc->unk5E) {
-                sc->unk10 = D_800E53E0.rightWorld;
+                sc->unk10 = D_800E53E0_pad.rightWorld;
                 Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x155);
             }
             break;
@@ -736,8 +736,8 @@ L613A4:
             D_800EC2A0_player.animFrame++;
             break;
         case 3:
-            if (D_800E53E0.state.s.left != 0) {
-                if (D_800E53E0.leftFwd > 0) {
+            if (D_800E53E0_pad.state.s.left != 0) {
+                if (D_800E53E0_pad.leftFwd > 0) {
                     D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * sc->unk64 / 8;
                     D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * sc->unk64 / 8;
                 } else {
@@ -748,7 +748,7 @@ L613A4:
                 D_800EC2A0_player.velZ = 0;
                 D_800EC2A0_player.velX = 0;
             }
-            D_800EC2A0_player.animFrac += D_800E53E0.leftMag << 5;
+            D_800EC2A0_player.animFrac += D_800E53E0_pad.leftMag << 5;
             if (D_800EC2A0_player.animFrac >= 0x1000) {
                 D_800EC2A0_player.animFrac -= 0x1000;
                 D_800EC2A0_player.animFrame++;
@@ -760,8 +760,8 @@ L613A4:
             D_800EC2A0_player.animFrame++;
             break;
         case 5:
-            D_800EC2A0_player.velX = sc->unk64 * D_800E53E0.leftWorld.vx * D_800EC0EC_tobim >> 10;
-            D_800EC2A0_player.velZ = sc->unk64 * D_800E53E0.leftWorld.vz * D_800EC0EC_tobim >> 10;
+            D_800EC2A0_player.velX = sc->unk64 * D_800E53E0_pad.leftWorld.vx * D_800EC0EC_tobim >> 10;
+            D_800EC2A0_player.velZ = sc->unk64 * D_800E53E0_pad.leftWorld.vz * D_800EC0EC_tobim >> 10;
             D_800EC2A0_player.animFrame++;
             break;
         case 6:
@@ -774,8 +774,8 @@ L613A4:
             D_800EC2A0_player.animFrac %= 4096;
             break;
         case 7:
-            D_800EC2A0_player.velX = (D_800E53E0.leftWorld.vx * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
-            D_800EC2A0_player.velZ = (D_800E53E0.leftWorld.vz * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
+            D_800EC2A0_player.velX = (D_800E53E0_pad.leftWorld.vx * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
+            D_800EC2A0_player.velZ = (D_800E53E0_pad.leftWorld.vz * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
             D_800EC2A0_player.animFrame++;
             break;
         case 8:
@@ -791,12 +791,12 @@ L613A4:
             D_800EC2A0_player.animFrame++;
             break;
         case 10:
-            D_800EC2A0_player.velX = D_800E53E0.leftWorld.vx << 3;
-            D_800EC2A0_player.velZ = D_800E53E0.leftWorld.vz << 3;
+            D_800EC2A0_player.velX = D_800E53E0_pad.leftWorld.vx << 3;
+            D_800EC2A0_player.velZ = D_800E53E0_pad.leftWorld.vz << 3;
             D_800EC2A0_player.animFrame++;
             break;
         case 11:
-            if (D_800E53E0.state.s.left != 0) {
+            if (D_800E53E0_pad.state.s.left != 0) {
                 D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * sc->unk64 / 8;
                 D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * sc->unk64 / 8;
             } else {
@@ -940,10 +940,10 @@ L613A4:
                 }
             } else {
             lim_block:
-                lim = D_800AF040[s2].unkE;
+                lim = D_800AF040_surfaceGrip[s2].unkE;
                 if (!D_800EC2A0_player.unkEE || D_800EC2A0_player.slopeX > lim || D_800EC2A0_player.slopeX < -lim ||
                     D_800EC2A0_player.slopeZ > lim || D_800EC2A0_player.slopeZ < -lim) {
-                    Player_LimitVelChangeXZ_800669FC(D_800AF040[s2].unk4);
+                    Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].unk4);
                     D_800EC2A0_player.unkEE = 0;
                     D_800EC2A0_player.velX += D_800EC2A0_player.slopeX * 56;
                     D_800EC2A0_player.velZ += D_800EC2A0_player.slopeZ * 56;
@@ -951,16 +951,16 @@ L613A4:
                 if ((D_800EC2A0_player.flags & 0x4000000) || D_800EC2A0_player.surface == -1) {
                     s32 t = D_800EC2A0_player.stateFlags & 0xF0;
                     if (t != 0xA0 && t != 0xC0) {
-                        lim = D_800AF040[s2].unkA;
+                        lim = D_800AF040_surfaceGrip[s2].unkA;
                         if (lim < abs(D_800EC2A0_player.slopeX) || lim < abs(D_800EC2A0_player.slopeZ)) {
                             Player_StartSlide_80066900(&sv10);
                         }
                     }
                 }
                 if (D_800EC2A0_player.unkEE) {
-                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040[s2].unk0)) {
+                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].unk0)) {
                         D_800EC2A0_player.unkEE = 0;
-                        if (s2 == 5 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 && (D_800EC410.frame & 0x20)) {
+                        if (s2 == 5 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 && (D_800EC410_game.frame & 0x20)) {
                             Sound_PlaySE_800878D0(0x83);
                         }
                     }
@@ -970,7 +970,7 @@ L613A4:
                         D_800EC2A0_player.prevVelX = D_800EC2A0_player.velX >> 1;
                         D_800EC2A0_player.prevVelZ = D_800EC2A0_player.velZ >> 1;
                     }
-                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040[s2].unk4) == 0) {
+                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].unk4) == 0) {
                         D_800EC2A0_player.unkEE = 1;
                     }
                 }
@@ -992,9 +992,9 @@ L613A4:
                 SVECTOR b2;
                 SVECTOR c2;
                 func_800A3820(&c2, 0, 8);
-                c2.vx = D_800EC2A0_player.posX + func_8002FB70(D_800EC410.frame * 360) / 32;
-                c2.vy = D_800EC2A0_player.posY - func_8002FB70(D_800EC410.frame * 360) / 32 - 0x80;
-                c2.vz = D_800EC2A0_player.posZ + func_8002FC40(D_800EC410.frame * 360) / 32;
+                c2.vx = D_800EC2A0_player.posX + func_8002FB70(D_800EC410_game.frame * 360) / 32;
+                c2.vy = D_800EC2A0_player.posY - func_8002FB70(D_800EC410_game.frame * 360) / 32 - 0x80;
+                c2.vz = D_800EC2A0_player.posZ + func_8002FC40(D_800EC410_game.frame * 360) / 32;
                 b2 = c2;
                 Effect_Spawn_80069918(0x103, &b2);
             }
@@ -1022,9 +1022,9 @@ L613A4:
     } else if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xE0) {
         Player_SetState_80064268(0x22);
         PlayerAct_DeathInWater_800660F4();
-        Cd_PlayXA_80011F6C((D_800EC410.frame & 1) ? 0xD : 0xF);
+        Cd_PlayXA_80011F6C((D_800EC410_game.frame & 1) ? 0xD : 0xF);
     }
-    Player_CheckTransitions_80064A38(D_800F4EA8);
+    Player_CheckTransitions_80064A38(D_800F4EA8_playerTransitions);
     if (D_800EC2A0_player.heldGadget != 9) {
         Player_CheckTransitions_80064A38(sc->unk4C);
     }
@@ -1033,7 +1033,7 @@ L613A4:
     }
 L62CC8:
     Player_HandleContact_80067028();
-    if (D_800EC410.playerMode == 0xA) {
+    if (D_800EC410_game.playerMode == 0xA) {
         D_800EC2A0_player.stateFlags = 0x12;
     } else {
         u32 w = sc->unk48[D_800EC2A0_player.state & 0x7F].unk4.w;
@@ -1075,8 +1075,8 @@ L62CC8:
             sv10.vx = 0;
             sv10.vz = 0;
         } else {
-            sv10.vx = -(D_800E53E0.rightWorld.vx * D_800E53E0.rightMag) >> 8;
-            sv10.vz = -(D_800E53E0.rightWorld.vz * D_800E53E0.rightMag) >> 8;
+            sv10.vx = -(D_800E53E0_pad.rightWorld.vx * D_800E53E0_pad.rightMag) >> 8;
+            sv10.vz = -(D_800E53E0_pad.rightWorld.vz * D_800E53E0_pad.rightMag) >> 8;
         }
         { u32 dd;
         v = sv10.vx - (dd = D_800EC2A0_player.up.vx);
@@ -1106,7 +1106,7 @@ L62CC8:
     if (D_800EC2A0_player.heldGadget == 1 && D_800EC2A0_player.state == 0x81) {
         u16 t;
         D_800EC2A0_player.blendTimer = 0xFFFE;
-        if (D_800E53E0.rightSide < 0) {
+        if (D_800E53E0_pad.rightSide < 0) {
             t = sc->unk48[2].unk0;
         } else {
             t = sc->unk48[2].unk2;
@@ -1117,7 +1117,7 @@ L62CC8:
         }
         {
             s32 t;
-            v = abs(D_800E53E0.rightSide * 4);
+            v = abs(D_800E53E0_pad.rightSide * 4);
             v = v < 0 ? 0 : (v > 0x1000 ? 0x1000 : v);
             if (v - D_800EC2A0_player.animFrac > 0x80) {
                 D_800EC2A0_player.animFrac += 0x80;
@@ -1127,8 +1127,8 @@ L62CC8:
                 D_800EC2A0_player.animFrac = v;
             }
         }
-        if (D_800EC410.unk815A != 0xB) {
-            if (D_800EC2A0_player.cookies > 0 && (D_800EC2A0_player.groundY > D_800EC2A0_player.posY || D_800E53E0.rightTravel >= 0x29)) {
+        if (D_800EC410_game.unk815A != 0xB) {
+            if (D_800EC2A0_player.cookies > 0 && (D_800EC2A0_player.groundY > D_800EC2A0_player.posY || D_800E53E0_pad.rightTravel >= 0x29)) {
                 Eff *f = Collision_AllocShape_80072280();
                 if (f) {
                     f->unk18 = D_800EC2A0_player.dir;
@@ -1170,8 +1170,8 @@ L62CC8:
             }
         }
     }
-    if (D_800EC2A0_player.heldGadget == 7 && D_800EC410.unk815A != 0xB &&
-        (D_800E53E0.held & D_800E53E0.changed & 0x400)) {
+    if (D_800EC2A0_player.heldGadget == 7 && D_800EC410_game.unk815A != 0xB &&
+        (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400)) {
         Gadget_Switch_8007ACC4(7, 7);
     }
     D_800EC2A0_player.velX += D_800EC2A0_player.accelX;
@@ -1204,9 +1204,9 @@ L62CC8:
     D_800EC2A0_player.lastPos[0] = D_800EC2A0_player.posX;
     D_800EC2A0_player.lastPos[1] = D_800EC2A0_player.posY;
     D_800EC2A0_player.lastPos[2] = D_800EC2A0_player.posZ;
-    sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0[0].unk4 : D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk4);
-    sc->unk50 = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unkC;
-    Player_RunStateScript_800644B4((s32)sc->unk48, D_800F4EA0[0].unkC);
+    sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].unk4 : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk4);
+    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unkC;
+    Player_RunStateScript_800644B4((s32)sc->unk48, D_800F4EA0_playerAnimSets[0].unkC);
     if (D_800EC2A0_player.heldGadget != 9) {
         Player_RunStateScript_800644B4((s32)sc->unk48, sc->unk50);
     }
@@ -1218,11 +1218,11 @@ L62CC8:
     if (D_800EC2A0_player.squashTimer > 0) {
         D_800EC2A0_player.squashTimer--;
     }
-    if (D_800F4E70.unk1E > 0) {
-        D_800F4E70.unk1E--;
+    if (D_800F4E70_hudPanels.unk1E > 0) {
+        D_800F4E70_hudPanels.unk1E--;
     }
-    if (D_800EC410.playerMode == 0xA) {
-        if (D_800E53E0.state.any != 0 || (D_800E53E0.held & 0xFFF) || D_800EC2A0_player.idleTimer == 0) {
+    if (D_800EC410_game.playerMode == 0xA) {
+        if (D_800E53E0_pad.state.any != 0 || (D_800E53E0_pad.held & 0xFFF) || D_800EC2A0_player.idleTimer == 0) {
             Player_SetMode_8007B3D4(0);
         } else {
             D_800EC2A0_player.idleTimer--;

@@ -16,11 +16,11 @@ typedef struct {
     Entry *entries;
 } Context;
 
-extern u8 D_800EC410[];
+extern u8 D_800EC410_game[];
 extern void Zako_TriggerGenerator_80052D0C(s8);
 
 s32 Gimmick_GeneratorTriggerUpdate_80141D38(Object *obj) {
-    u32 base = (u32)D_800EC410;
+    u32 base = (u32)D_800EC410_game;
     Context *ctx;
 
     ctx = (Context *)(base + 0x8000);

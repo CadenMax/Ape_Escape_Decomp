@@ -29,7 +29,7 @@ typedef struct {
     Ent ent[1];
 } CardState;
 
-extern CardState D_800E3950;
+extern CardState D_800E3950_cd;
 extern u8 D_800A423C[];
 extern u8 D_800A425C[];
 extern u8 D_800A4274[];
@@ -46,7 +46,7 @@ extern s32 func_800240AC(s32, s32, u8 *);
 extern void Cd_Issue_80012A0C(Ent *);
 extern void Cd_ReadyCallback_800128C8(s32);
 
-// CD read state machine in D_800E3950, serviced once per frame: issues reads,
+// CD read state machine in D_800E3950_cd, serviced once per frame: issues reads,
 // times out and retries. Its debug messages name it: "CdManage: Read Retry",
 // "Cd ReadRetry started(RD)...".
 void Cd_Manage_800125B8(void) {
@@ -54,9 +54,9 @@ void Cd_Manage_800125B8(void) {
     u8 f;
     Ent *e;
 
-    p = &D_800E3950;
+    p = &D_800E3950_cd;
     p->unk2C++;
-    switch (D_800E3950.state) {
+    switch (D_800E3950_cd.state) {
     case 0x10000:
         if (p->unk2C % 5 == 0) {
             Cd_XAManage_80012110();
@@ -64,20 +64,20 @@ void Cd_Manage_800125B8(void) {
         break;
     case 0x40000:
         if (func_8002E540(-1) - p->unk3C >= 0x259) {
-            D_800E3950.state = 0xE0000;
+            D_800E3950_cd.state = 0xE0000;
             func_800A3800(D_800A423C);
             func_80024098(0);
         }
         break;
     case 0xE0000:
-        while (func_8002431C(0xE, D_800E3950.unk70, D_800E3950.unk44) == 0) {
+        while (func_8002431C(0xE, D_800E3950_cd.unk70, D_800E3950_cd.unk44) == 0) {
         }
-        D_800E3950.unk4C = D_800E3950.unk50;
-        e = &D_800E3950.ent[D_800E3950.unk74];
-        D_800E3950.unk60 = D_800E3950.unk5C;
+        D_800E3950_cd.unk4C = D_800E3950_cd.unk50;
+        e = &D_800E3950_cd.ent[D_800E3950_cd.unk74];
+        D_800E3950_cd.unk60 = D_800E3950_cd.unk5C;
         if (func_8002431C(6, (void *)e->unk18, (void *)e->unk10) == 1) {
-            D_800E3950.unk3C = func_8002E540(-1);
-            D_800E3950.state = 0x40000;
+            D_800E3950_cd.unk3C = func_8002E540(-1);
+            D_800E3950_cd.state = 0x40000;
             func_80024098(Cd_ReadyCallback_800128C8);
             func_800A3800(D_800A425C);
         }
@@ -86,39 +86,39 @@ void Cd_Manage_800125B8(void) {
         if (func_80024044(1, 0) == 2 && func_80023F20() == 1) {
             f = p->unk44[0];
             if (f & 0x10) {
-                func_800240AC(1, 0, D_800E3950.unk44);
+                func_800240AC(1, 0, D_800E3950_cd.unk44);
             } else if (f & 2) {
-                D_800E3950.state = 0x50000;
+                D_800E3950_cd.state = 0x50000;
             } else {
-                while (func_8002431C(7, 0, D_800E3950.unk44) == 0) {
+                while (func_8002431C(7, 0, D_800E3950_cd.unk44) == 0) {
                 }
-                while (func_8002431C(0xE, D_800E3950.unk70, D_800E3950.unk44) == 0) {
+                while (func_8002431C(0xE, D_800E3950_cd.unk70, D_800E3950_cd.unk44) == 0) {
                 }
             }
         } else {
-            func_800240AC(1, 0, D_800E3950.unk44);
+            func_800240AC(1, 0, D_800E3950_cd.unk44);
         }
         break;
     default:
         switch (func_80024044(1, 0)) {
         case 2:
-            if (D_800E3950.unk74 != D_800E3950.unk76) {
-                Cd_Issue_80012A0C(&D_800E3950.ent[D_800E3950.unk74]);
+            if (D_800E3950_cd.unk74 != D_800E3950_cd.unk76) {
+                Cd_Issue_80012A0C(&D_800E3950_cd.ent[D_800E3950_cd.unk74]);
             } else {
-                if (D_800E3950.state == 0x20000) {
-                    D_800E3950.unk68 = D_800E3950.unk6C;
+                if (D_800E3950_cd.state == 0x20000) {
+                    D_800E3950_cd.unk68 = D_800E3950_cd.unk6C;
                 }
-                D_800E3950.state = 0;
+                D_800E3950_cd.state = 0;
             }
             break;
         case 5:
             func_800A3800(D_800A4274);
-            if (D_800E3950.state == 0x40000) {
-                D_800E3950.state = 0xE0000;
+            if (D_800E3950_cd.state == 0x40000) {
+                D_800E3950_cd.state = 0xE0000;
                 func_800A3800(D_800A4290);
             } else {
-                D_800E3950.state = 0xF0000;
-                func_800240AC(1, 0, D_800E3950.unk44);
+                D_800E3950_cd.state = 0xF0000;
+                func_800240AC(1, 0, D_800E3950_cd.unk44);
             }
             break;
         }

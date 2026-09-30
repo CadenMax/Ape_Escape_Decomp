@@ -20,8 +20,8 @@ typedef struct {
 
 extern Struct800BF034 D_800BF034_pause;
 extern s16 D_800BF036;
-extern Game D_800EC410;
-extern s32 D_800EC414;
+extern Game D_800EC410_game;
+extern s32 D_800EC414_gamePrim;
 extern u8 D_800F4D60[];
 
 extern s32 func_8002FC40(s32);
@@ -41,8 +41,8 @@ s32 Pause_DrawRingButton_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     s32 temp3;
 
     if (arg3 >= 0) {
-        sp18.x = func_8002FC40(D_800EC410.frame << 6) >> 4;
-        sp18.y = func_8002FB70(D_800EC410.frame << 6) >> 4;
+        sp18.x = func_8002FC40(D_800EC410_game.frame << 6) >> 4;
+        sp18.y = func_8002FB70(D_800EC410_game.frame << 6) >> 4;
         sp18.z = 0;
     } else {
         sp18.x = 0;
@@ -83,7 +83,7 @@ s32 Pause_DrawRingButton_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     sp10.x = arg0 + 0xC0;
     sp10.y = arg1 + 0x80;
     sp10.z = 0x148;
-    D_800EC414 = arg4;
+    D_800EC414_gamePrim = arg4;
 
     switch (arg2) {
     case 0:
@@ -109,5 +109,5 @@ s32 Pause_DrawRingButton_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
         sp18.z = 0;
     }
     Model_DrawScreen_800207D4(&D_800F4D60[arg2 * 16], &sp10, &sp18, sp20);
-    return D_800EC414;
+    return D_800EC414_gamePrim;
 }

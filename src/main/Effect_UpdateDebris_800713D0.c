@@ -18,11 +18,11 @@ typedef struct {
 
 typedef struct { u8 d[0x4078]; } ObjBig;
 
-extern Debris D_800BB9E0[12];
-extern RoomModel *D_800B4E24;
-extern MATRIX D_800E7DC0;
+extern Debris D_800BB9E0_debris[12];
+extern RoomModel *D_800B4E24_roomModels;
+extern MATRIX D_800E7DC0_projVerts;
 extern MATRIX D_800E7980_viewMatrix;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void func_8002FCE0(SVECTOR *rot, MATRIX *m);
 extern void func_80031850(MATRIX *a, MATRIX *b, MATRIX *out);
@@ -37,7 +37,7 @@ void Effect_UpdateDebris_800713D0(void) {
     s32 i;
     s16 vy;
 
-    for (i = 11, p = D_800BB9E0; i >= 0; i--, p++) {
+    for (i = 11, p = D_800BB9E0_debris; i >= 0; i--, p++) {
         if (p->state == 0) {
             continue;
         }
@@ -52,8 +52,8 @@ void Effect_UpdateDebris_800713D0(void) {
         sp10.t[2] = p->pos.z;
         func_80031850(&sp10, &p->mtx, &sp10);
         func_8002FF70(&D_800E7980_viewMatrix, &sp10, &sp10);
-        RoomModel_Project_8001610C(&D_800B4E24[p->index], &sp10, &D_800E7DC0);
-        func_80017E7C((ObjBig *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800B4E24[p->index]);
+        RoomModel_Project_8001610C(&D_800B4E24_roomModels[p->index], &sp10, &D_800E7DC0_projVerts);
+        func_80017E7C((ObjBig *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[p->index]);
 
         p->rot.vx += p->rotVel.vx;
         p->rot.vy += p->rotVel.vy;

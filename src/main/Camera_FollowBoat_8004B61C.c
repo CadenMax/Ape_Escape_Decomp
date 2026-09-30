@@ -27,8 +27,8 @@ typedef struct {
 } Unk8004B61C;
 
 extern Player D_800EC2A0_player;
-extern s32 D_800E5538;
-extern Pad D_800E53E0;
+extern s32 D_800E5538_padHeld;
+extern Pad D_800E53E0_pad;
 
 extern s32 Camera_FocusFacing_80047380(void *arg0);
 extern s32 func_8002FC40(s32);
@@ -45,17 +45,17 @@ void Camera_FollowBoat_8004B61C(Unk8004B61C *arg0) {
     sp->unk14 = D_800EC2A0_player.posZ;
     arg0->unk38 = (arg0->unk38 + 0x464) / 2;
     Camera_FocusFacing_80047380(arg0);
-    if ((D_800E5538 & 0xA000) == 0) {
+    if ((D_800E5538_padHeld & 0xA000) == 0) {
         if (sp->unk74 < -0xB6) {
             arg0->unk40 = (arg0->unk40 + 0x1016) % 0x1000;
         } else if (sp->unk74 >= 0xB7) {
             arg0->unk40 = (arg0->unk40 + 0xFEA) % 0x1000;
         }
     } else {
-        if (D_800E5538 & 0x8000) {
+        if (D_800E5538_padHeld & 0x8000) {
             arg0->unk40 = (arg0->unk40 + 0xFC8) % 0x1000;
         }
-        if (D_800E5538 & 0x2000) {
+        if (D_800E5538_padHeld & 0x2000) {
             arg0->unk40 = (arg0->unk40 + 0x1038) % 0x1000;
         }
     }
@@ -65,10 +65,10 @@ void Camera_FollowBoat_8004B61C(Unk8004B61C *arg0) {
     sp->unk0 = sp->unk10 + ((func_8002FC40(arg0->unk40) * arg0->unk38) >> 12);
     sp->unk2 = sp->unk12 - 0x1E0;
     sp->unk4 = sp->unk14 + ((func_8002FB70(arg0->unk40) * arg0->unk38) >> 12);
-    if (D_800E53E0.held & 0x4000) {
+    if (D_800E53E0_pad.held & 0x4000) {
         sp->unk2 += 0x180;
     }
-    if (D_800E53E0.held & 0x1000) {
+    if (D_800E53E0_pad.held & 0x1000) {
         sp->unk2 -= 0x200;
         sp->unkA += 0x100;
     }

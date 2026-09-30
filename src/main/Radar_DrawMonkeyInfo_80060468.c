@@ -24,8 +24,8 @@ typedef struct {
     u8 unk7C;
 } Actor;
 
-extern Game D_800EC410;
-extern Rec *D_800B4DB0;
+extern Game D_800EC410_game;
+extern Rec *D_800B4DB0_monParams;
 extern char D_800B02F4[];
 extern char D_800B02FC[];
 extern char D_800B0304[];
@@ -53,7 +53,7 @@ void Radar_DrawMonkeyInfo_80060468(Actor *arg0) {
         return;
     }
     func_80082310(0);
-    r = &D_800B4DB0[arg0->unk7C];
+    r = &D_800B4DB0_monParams[arg0->unk7C];
     Font_DrawString_8008231C(D_800B02F4, 0x38, 0x18, 2);
     Font_DrawString_8008231C(r->unk5E, 0x20, 0x30, 2);
     n = r->unk1C / 1000;
@@ -73,19 +73,19 @@ void Radar_DrawMonkeyInfo_80060468(Actor *arg0) {
     Font_DrawString_8008231C(D_800B030C, 0xE0, 0x40, 2);
     Font_DrawString_8008231C(r->unk6A, (0x180 - Font_StringWidth_800822C4(r->unk6A)) / 2, 0xC8, 2);
 
-    p = D_800EC410.prim;
-    ot = &((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx].ot[4096];
+    p = D_800EC410_game.prim;
+    ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[4096];
     p->len = 5;
     p->mode = 0xE100023A;
     p->code = 0x67;
     p->wh = 0x180018;
     p->xy = 0x100020;
-    p->u = (D_800EC410.frame & 0x10) ? 0 : 0x18;
+    p->u = (D_800EC410_game.frame & 0x10) ? 0 : 0x18;
     p->v = 0xA8;
     p->clut = 0x75EB;
     addPrim24(ot, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 
     v = r->unk1C;
     h = v / 100;

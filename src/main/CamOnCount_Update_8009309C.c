@@ -13,7 +13,7 @@ typedef struct Arg8009309C {
     s16 unkE;
 } Arg8009309C;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 CamOnCount_Update_8009309C(Arg8009309C *arg0) {
@@ -26,15 +26,15 @@ s32 CamOnCount_Update_8009309C(Arg8009309C *arg0) {
     }
     switch (arg0->unk2) {
     case 0:
-        p = &D_800EC410.spawnEntries[idx];
-        if ((p->count >= arg0->unkA) && (D_800EC410.playerMode == 8)) {
+        p = &D_800EC410_game.spawnEntries[idx];
+        if ((p->count >= arg0->unkA) && (D_800EC410_game.playerMode == 8)) {
             arg0->unk2 = 1;
         }
         break;
     case 1:
-        if (D_800EC410.playerMode == 0) {
+        if (D_800EC410_game.playerMode == 0) {
             EventCam_Start_8004D3BC(arg0->unkC - 1);
-            D_800EC410.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = 7;
             arg0->unk2 = 2;
         }
         break;

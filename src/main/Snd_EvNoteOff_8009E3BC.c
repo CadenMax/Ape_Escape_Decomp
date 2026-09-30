@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndVoice D_800E08B0[];
-extern SndSeq D_800F5B80[];
+extern SndVoice D_800E08B0_sndVoices[];
+extern SndSeq D_800F5B80_sndSeqs[];
 
 extern void Snd_SetKeyOffBit_8009E5B8(u8, u8);
 
@@ -11,10 +11,10 @@ u8 Snd_EvNoteOff_8009E3BC(u8 arg0) {
     SndVoice *e;
     u16 i;
 
-    p = D_800F5B80;
+    p = D_800F5B80_sndSeqs;
     p = &p[arg0];
     for (i = 0; i < 0x18; i++) {
-        e = &D_800E08B0[i];
+        e = &D_800E08B0_sndVoices[i];
         if (e->active == 1 && e->isSE == 0 && e->seq == arg0 && e->bank == p->bank &&
             e->midiCh == (p->status & 0xF) && e->note == p->data1) {
             if (e->sustain != 0) {

@@ -45,14 +45,14 @@ typedef struct {
     SVECTOR v;
 } Scr;
 
-extern Game D_800EC410;
-extern Puff D_800BAE60[32];
-extern u16 D_800AE9D0;
+extern Game D_800EC410_game;
+extern Puff D_800BAE60_smokePuffs[32];
+extern u16 D_800AE9D0_rand1;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// // Ages and draws the D_800BAE60 smoke puffs as three camera-facing grey semi-transparent FT4s each (5 texture frames); variants other than 1 jitter and rise. Called by func_8006AA58.
+// // Ages and draws the D_800BAE60_smokePuffs smoke puffs as three camera-facing grey semi-transparent FT4s each (5 texture frames); variants other than 1 jitter and rise. Called by func_8006AA58.
 void Effect_UpdateSmoke_8006D608(void) {
     Scr *scr = (Scr *)0x1F800000;
     Puff *e;
@@ -72,10 +72,10 @@ void Effect_UpdateSmoke_8006D608(void) {
 
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    p = (PolyFT4 *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
-    scr->seed = D_800AE9D0;
-    for (i = 31, e = D_800BAE60; i >= 0; i--, e++) {
+    p = (PolyFT4 *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    scr->seed = D_800AE9D0_rand1;
+    for (i = 31, e = D_800BAE60_smokePuffs; i >= 0; i--, e++) {
         if (e->life == 0) {
             continue;
         }
@@ -136,5 +136,5 @@ void Effect_UpdateSmoke_8006D608(void) {
         }
         e->life--;
     }
-    D_800EC410.prim = (u8 *)p;
+    D_800EC410_game.prim = (u8 *)p;
 }

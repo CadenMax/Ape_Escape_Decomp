@@ -15,9 +15,9 @@ typedef struct {
     s16 unk10;
 } Arg;
 
-extern Game D_800EC410;
-extern s16 D_800AFB04;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern s16 D_800AFB04_poweredRideFlag;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_PoweredRideInit_8014281C(Arg *arg0) {
     RoomObj *a;
@@ -26,23 +26,23 @@ s32 Gimmick_PoweredRideInit_8014281C(Arg *arg0) {
     s32 temp;
     s32 idx;
 
-    a = &D_800EC410.roomObjs[arg0->unk4];
+    a = &D_800EC410_game.roomObjs[arg0->unk4];
     a->flags = (a->flags & 0xFFF0) | 1;
-    c = &D_800EC410.spawnEntries[arg0->unk8];
+    c = &D_800EC410_game.spawnEntries[arg0->unk8];
     temp = c->state;
     if (temp == 1) {
         arg0->unk2 = 3;
-        D_800AFB04 = temp;
-        c = &D_800EC410.spawnEntries[arg0->unk10];
-        b = &D_800EC410.roomObjs[c->roomObj];
+        D_800AFB04_poweredRideFlag = temp;
+        c = &D_800EC410_game.spawnEntries[arg0->unk10];
+        b = &D_800EC410_game.roomObjs[c->roomObj];
         idx = b->model;
         b->flags |= 0x8000;
         if (idx >= 0) {
-            D_800B4E24[idx].areaMask = 0;
+            D_800B4E24_roomModels[idx].areaMask = 0;
         }
     } else {
         arg0->unk2 = 0;
-        D_800AFB04 = 0;
+        D_800AFB04_poweredRideFlag = 0;
     }
     arg0->unk6 = 0;
     return 0;

@@ -16,8 +16,8 @@ typedef struct Obj8013EB94 {
     s16 unk14;
 } Obj8013EB94;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
@@ -29,11 +29,11 @@ s32 Gimmick_PathAppearUpdate_8013EB94(Obj8013EB94 *arg0) {
     s32 state;
     s32 idx;
 
-    ent = &D_800EC410.roomObjs[arg0->unk4];
+    ent = &D_800EC410_game.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         if (arg0->unkA >= 0) {
-            ent2 = &D_800EC410.spawnEntries[arg0->unkA];
+            ent2 = &D_800EC410_game.spawnEntries[arg0->unkA];
             state = ent2->state;
             if (state == 1) {
                 arg0->unk2 = state;
@@ -46,7 +46,7 @@ s32 Gimmick_PathAppearUpdate_8013EB94(Obj8013EB94 *arg0) {
         if (arg0->unk6 >= 0xB) {
             idx = ent->model;
             if (idx >= 0) {
-                D_800B4E24[idx].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
             }
             ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->unk2 = 2;

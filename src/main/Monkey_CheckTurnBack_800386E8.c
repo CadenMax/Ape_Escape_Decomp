@@ -37,8 +37,8 @@ typedef struct Struct386E8B {
 } Struct386E8B;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Struct386E8 *D_800B4DB8;
-extern Struct386E8B *D_800B4DC0;
+extern Struct386E8 *D_800B4DB8_monkeyTarget;
+extern Struct386E8B *D_800B4DC0_monkeyNodes;
 
 extern void Monkey_NodePos_80034F18(u16 arg0, UVec2 *arg1);
 extern s32 func_80033A0C(void);
@@ -83,13 +83,13 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
     } else {
         var_s0 = Monkey_AvoidConeAngle_80037E0C();
     }
-    sp10.x = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->posX;
+    sp10.x = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
     sp10.y = 0;
-    sp10.z = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->posZ;
+    sp10.z = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
     f2 = D_800B4DC8_curMonkey->nodeHistory[0];
     idx = D_800B4DC8_curMonkey->nearSlot;
     f4 = D_800B4DC8_curMonkey->nodeHistory[1];
-    if (D_800B4DC0[f2].unk14[idx] < D_800B4DC0[f4].unk14[idx]) {
+    if (D_800B4DC0_monkeyNodes[f2].unk14[idx] < D_800B4DC0_monkeyNodes[f4].unk14[idx]) {
         Monkey_NodePos_80034F18(f4, &sp20);
         sp18.x = sp20.vx - D_800B4DC8_curMonkey->posX;
         sp18.y = 0;

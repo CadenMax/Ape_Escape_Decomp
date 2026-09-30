@@ -44,7 +44,7 @@ typedef struct {
     MATRIX out;
 } Scratch;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern Chip D_80142860[];
 extern SVECTOR D_801426D8[];
@@ -65,8 +65,8 @@ void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
     s32 sy;
     s32 xy;
 
-    prim = (PolyFT4 *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    prim = (PolyFT4 *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     sp->base = D_800E7980_viewMatrix;
     for (i = 0, p = D_80142860; i < 64; i++, p++) {
         p->tick++;
@@ -126,5 +126,5 @@ void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
         ot[sp->otz].addr = (u32)prim;
         prim++;
     }
-    D_800EC410.prim = (u8 *)prim;
+    D_800EC410_game.prim = (u8 *)prim;
 }

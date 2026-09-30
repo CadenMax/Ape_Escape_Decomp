@@ -25,9 +25,9 @@ typedef struct Obj {
 
 typedef s32 (*ColFn)(s16, Box *, Pos *, s32 *);
 
-extern s32 D_800AF3CC;
-extern s32 D_800AF3D0;
-extern ColFn D_800AF260[];
+extern s32 D_800AF3CC_groundSlopeX;
+extern s32 D_800AF3D0_groundSlopeZ;
+extern ColFn D_800AF260_groundShapes[];
 
 extern s32 Collision_ShapeFilter_80079A88(s16, s16);
 extern s32 Ground_HalfPlaneGate_8004FF40(Obj *, Pos *);
@@ -66,8 +66,8 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             if (Ground_RingObjHeight_8004F458(o, &v, out) == 0) {
                 return 0;
             }
-            D_800AF3CC = 0;
-            D_800AF3D0 = 0;
+            D_800AF3CC_groundSlopeX = 0;
+            D_800AF3D0_groundSlopeZ = 0;
             return out[0];
         }
         if ((k >= 0x46 && k < 0x4A)) {
@@ -81,8 +81,8 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             if (r < 0) {
                 return 0;
             }
-            D_800AF3CC = sv.vx;
-            D_800AF3D0 = sv.vy;
+            D_800AF3CC_groundSlopeX = sv.vx;
+            D_800AF3D0_groundSlopeZ = sv.vy;
             return r;
         }
         if ((k >= 0x24 && k < 0x26)) {
@@ -118,8 +118,8 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             if (Ground_RampObjTest_8004F534(o, &v, out) == 0) {
                 return 0;
             }
-            D_800AF3CC = 0;
-            D_800AF3D0 = 0;
+            D_800AF3CC_groundSlopeX = 0;
+            D_800AF3D0_groundSlopeZ = 0;
             return out[0];
         }
         return 0;
@@ -134,7 +134,7 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
         v.unk4 = y;
         k = o->type & 0xFF;
         out[0] = o->y;
-        if (D_800AF260[k](k, &o->box, &v, out) == 0) {
+        if (D_800AF260_groundShapes[k](k, &o->box, &v, out) == 0) {
             return 0;
         }
         return out[0];
@@ -147,8 +147,8 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
         if (o->y < y) {
             return 0;
         }
-        D_800AF3CC = 0;
-        D_800AF3D0 = 0;
+        D_800AF3CC_groundSlopeX = 0;
+        D_800AF3D0_groundSlopeZ = 0;
         return o->box.unk2;
     }
 ret0:

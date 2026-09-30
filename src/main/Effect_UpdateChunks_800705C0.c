@@ -57,8 +57,8 @@ typedef struct {
     MATRIX cam;
 } Scr;
 
-extern Game D_800EC410;
-extern Chunk D_800BB500[32];
+extern Game D_800EC410_game;
+extern Chunk D_800BB500_chunks[32];
 extern MATRIX D_800E7980_viewMatrix;
 extern SVECTOR D_800B20A4[];
 extern SVECTOR D_800B20BC[];
@@ -88,9 +88,9 @@ void Effect_UpdateChunks_800705C0(void) {
     u32 uu, vv, cl, du, dv;
     u32 uv0, uv1, uv2;
 
-    flag = (D_800EC410.room == 0x23) << 25;
+    flag = (D_800EC410_game.room == 0x23) << 25;
     scr->cam = D_800E7980_viewMatrix;
-    for (i = 31, e = D_800BB500; i >= 0; i--, e++) {
+    for (i = 31, e = D_800BB500_chunks; i >= 0; i--, e++) {
         if (e->life == 0) {
             continue;
         }
@@ -121,8 +121,8 @@ void Effect_UpdateChunks_800705C0(void) {
         gte_ldv01c(D_800B20D4);
         gte_rtpt();
         gte_stsxy01c(&scr->sxy[6]);
-        p = (PolyGT3 *)D_800EC410.prim;
-        ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        p = (PolyGT3 *)D_800EC410_game.prim;
+        ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         tpg = e->tpage;
         uu = e->u;
         vv = e->v;
@@ -152,7 +152,7 @@ void Effect_UpdateChunks_800705C0(void) {
             ot[scr->otz].addr = (u32)p;
             p++;
         }
-        D_800EC410.prim = (u8 *)p;
+        D_800EC410_game.prim = (u8 *)p;
         e->x += e->dx;
         e->y += e->vy;
         e->z += e->dz;

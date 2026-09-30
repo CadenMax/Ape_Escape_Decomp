@@ -42,7 +42,7 @@ extern Spark D_80142940[];
 extern Obj D_80142338;
 extern Player D_800EC2A0_player;
 extern State D_80142320;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80141F88[];
 extern u8 D_801421FC[];
 
@@ -144,7 +144,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
                 Effect_SpawnGlow_8006EDD8(&p->pos, 5, 0x12C, 0);
                 Effect_SpawnRings_800702E4(&p->pos, D_801421FC, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x93);
-                if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 7) == 0) {
+                if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) == 0) {
                     FinalGet_OrbDropItem_8013D914(&p->pos);
                 }
                 continue;

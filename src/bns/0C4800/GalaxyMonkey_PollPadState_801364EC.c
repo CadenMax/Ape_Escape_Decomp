@@ -13,7 +13,7 @@ typedef struct {
 } Struct22;
 
 extern Struct38 D_8013FC38[];
-extern Struct22 D_800E5390[];
+extern Struct22 D_800E5390_padBufs[];
 extern s32 func_8002B54C(s32);
 extern void GalaxyMonkey_SetupPadActuators_8013628C(s32, s32, s32);
 
@@ -30,9 +30,9 @@ void GalaxyMonkey_PollPadState_801364EC(void) {
             GalaxyMonkey_SetupPadActuators_8013628C(0, i, idx);
             break;
         case 2:
-            if (D_800E5390[i].unk01 != 0x73) {
-                D_800E5390[i].unk00 = 0xFF;
-                D_800E5390[i].unk01 = 0;
+            if (D_800E5390_padBufs[i].unk01 != 0x73) {
+                D_800E5390_padBufs[i].unk00 = 0xFF;
+                D_800E5390_padBufs[i].unk01 = 0;
             }
             break;
         case 1:

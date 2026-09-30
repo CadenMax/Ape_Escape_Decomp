@@ -20,7 +20,7 @@ typedef struct Struct800EC060 {
     s32 unk28;
 } Struct800EC060;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Struct800EC060 D_800EC060;
 extern CdlLOC D_8013C1C0;
 extern s32 D_8013C218;
@@ -54,7 +54,7 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     Struct800EC060 *p;
 
     func_80026A70();
-    if (D_800EC410.cutscene == 6 && arg0 == 0) {
+    if (D_800EC410_game.cutscene == 6 && arg0 == 0) {
         base = func_80025D84(&D_8013C1C0);
         a.minute = 0;
         a.second = 0x25;
@@ -79,8 +79,8 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     D_8013C218 = 0;
     func_8002E7E0(D_8013C4F8);
     func_8002FB10(D_8013C4FC);
-    D_800EC410.db[0].primBase = (void *)0x801A8000; // the word after each OT
-    D_800EC410.db[1].primBase = (void *)0x801C1000;
+    D_800EC410_game.db[0].primBase = (void *)0x801A8000; // the word after each OT
+    D_800EC410_game.db[1].primBase = (void *)0x801C1000;
     p = &D_800EC060;
     p->unk24 = D_8013C500;
     p->unk28 = D_8013C504;

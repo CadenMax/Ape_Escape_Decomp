@@ -23,7 +23,7 @@ typedef struct {
     u32 code;
 } Tpage;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -51,8 +51,8 @@ void TrickCastle_DrawFadeQuad_8013D230(SVECTOR *v, s32 a, s32 b, s32 n) {
     if ((u32)(otz[0] - 1) < 0xFFF) {
         c1 = ((a * 255) & 0xFF) / n;
         c2 = ((b * 255) & 0xFF) / n;
-        p = (PolyG4 *)D_800EC410.prim;
-        idx = D_800EC410.bufIdx;
+        p = (PolyG4 *)D_800EC410_game.prim;
+        idx = D_800EC410_game.bufIdx;
 
         p->tag.len = 8;
         h1 = c1 >> 1;
@@ -65,16 +65,16 @@ void TrickCastle_DrawFadeQuad_8013D230(SVECTOR *v, s32 a, s32 b, s32 n) {
         p->xy2 = sxy[2];
         p->c3 = (c2 << 16) | (c2 << 8) | c2;
         p->xy3 = sxy[3];
-        ot = (Tag *)D_800EC410.db[idx].ot;
+        ot = (Tag *)D_800EC410_game.db[idx].ot;
         { Tag *q = (Tag *)((u32)(otz[0] * 4) + (u32)ot); p->tag.addr = q->addr; q->addr = (u32)p; }
-        ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+        ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p++;
-        D_800EC410.prim = (u8 *)p;
+        D_800EC410_game.prim = (u8 *)p;
         t = (Tpage *)p;
         t->tag.len = 1;
         t->code = 0xE1000220;
         { Tag *q = (Tag *)((u32)(otz[0] * 4) + (u32)ot); t->tag.addr = q->addr; q->addr = (u32)t; }
         t++;
-        D_800EC410.prim = (u8 *)t;
+        D_800EC410_game.prim = (u8 *)t;
     }
 }

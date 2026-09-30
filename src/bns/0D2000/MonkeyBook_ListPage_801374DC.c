@@ -26,8 +26,8 @@ extern u8 D_80139108[];
 extern u8 D_80138FC8[];
 extern Label D_80138F80[];
 extern Slot D_80139368[];
-extern Pad D_800E53E0;
-extern s32 D_800E5548;
+extern Pad D_800E53E0_pad;
+extern s32 D_800E5548_padRepeat;
 
 extern s32 MonkeyBook_NthString_80136A88(u8 *, s32);
 extern s32 MonkeyBook_TextWidth_80136120(s32);
@@ -72,7 +72,7 @@ s32 MonkeyBook_ListPage_801374DC(void) {
         }
         return 0;
     }
-    pad = D_800E53E0.changed & D_800E53E0.held;
+    pad = D_800E53E0_pad.changed & D_800E53E0_pad.held;
     if (pad & 0x800) {
         Sound_PlaySE_800878D0(1);
         return -1;
@@ -86,7 +86,7 @@ s32 MonkeyBook_ListPage_801374DC(void) {
         Sound_PlaySE_800878D0(0x30);
         return 0;
     }
-    if (D_800E53E0.repeat == 4) {
+    if (D_800E53E0_pad.repeat == 4) {
         if (--D_801391BA < 0) {
             D_801391BA = 0;
         } else {
@@ -94,31 +94,31 @@ s32 MonkeyBook_ListPage_801374DC(void) {
             D_801391BE = -0x1E;
         }
     }
-    if (D_800E5548 == 8 && D_801391BE == 0 && D_80139200[D_801391BA + 1] <= D_801391BC) {
+    if (D_800E5548_padRepeat == 8 && D_801391BE == 0 && D_80139200[D_801391BA + 1] <= D_801391BC) {
         D_801391BA++;
         Sound_PlaySE_800878D0(0xB);
         D_801391BE = 0x1E;
     }
-    if (D_800E5548 == 0x8000) {
+    if (D_800E5548_padRepeat == 0x8000) {
         if (--D_801391B0 < 0) {
             D_801391B0 = 0;
         } else {
             Sound_PlaySE_800878D0(0);
         }
-    } else if (D_800E5548 == 0x1000) {
+    } else if (D_800E5548_padRepeat == 0x1000) {
         D_801391B0 -= 8;
         if (D_801391B0 < 0) {
             D_801391B0 += 8;
         } else {
             Sound_PlaySE_800878D0(0);
         }
-    } else if (D_800E5548 == 0x2000) {
+    } else if (D_800E5548_padRepeat == 0x2000) {
         if (++D_801391B0 >= D_801391B4) {
             D_801391B0 = D_801391B4 - 1;
         } else {
             Sound_PlaySE_800878D0(0);
         }
-    } else if (D_800E5548 == 0x4000) {
+    } else if (D_800E5548_padRepeat == 0x4000) {
         D_801391B0 += 8;
         if (D_801391B0 >= D_801391B4) {
             D_801391B0 -= 8;

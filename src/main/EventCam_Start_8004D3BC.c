@@ -9,7 +9,7 @@ typedef struct {
 } Struct800B8D80;
 
 extern CameraCtl D_800E6990_cameraCtl;
-extern Struct800B8D80 D_800B8D80;
+extern Struct800B8D80 D_800B8D80_eventCam;
 extern u8 D_800A4E90[];
 
 extern void func_800A3800(u8 *);
@@ -26,7 +26,7 @@ void EventCam_Start_8004D3BC(s32 arg0) {
     }
     D_800E6990_cameraCtl.slingshotAim = 0;
     EventCam_Load_8004D154((s32)(D_800E6990_cameraCtl.eventCams + (arg0 * 32)));
-    D_800B8D80.unk29 = 0;
-    D_800B8D80.unk26 = arg0;
+    D_800B8D80_eventCam.unk29 = 0;
+    D_800B8D80_eventCam.unk26 = arg0;
     StageClock_Stop_8005DD58();
 }

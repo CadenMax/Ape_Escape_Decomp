@@ -49,13 +49,13 @@ typedef struct {
     u8 unkC[0x78 - 0xC];
 } Entry;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern TexEnt D_8013AFD4[];
-extern Entity D_800E1940[];
+extern Entity D_800E1940_cardFile[];
 extern Entry D_8013B238[];
 extern s16 D_8013AF7A;
 extern s16 D_8013AF7C;
-extern s16 D_800E3946;
+extern s16 D_800E3946_cardSlot;
 extern s16 D_8013B010[];
 
 extern void MemCard_DrawActionList_8013FC5C(s32, s16 *);
@@ -67,13 +67,13 @@ extern s32 MemCard_DrawSlotCursor_80139588(s32, s32);
 extern void MemCard_DrawMainWindow_80139A54(s32);
 extern void MemCard_DrawBackground_80139A80(void);
 
-#define P ((PolyFT4 *)D_800EC410.prim)
+#define P ((PolyFT4 *)D_800EC410_game.prim)
 
 #define OTADD() { \
-        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot; \
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot; \
         u32 t = getaddr24(ot); \
-        setaddr24m(ot, (u32)D_800EC410.prim << 8); \
-        setaddr24(D_800EC410.prim, t); \
+        setaddr24m(ot, (u32)D_800EC410_game.prim << 8); \
+        setaddr24(D_800EC410_game.prim, t); \
     }
 
 s32 MemCard_DrawFileScreen_801388A4(void) {
@@ -81,7 +81,7 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
 
     MemCard_DrawActionList_8013FC5C(D_8013AF7A, D_8013B010);
     for (i = 0; i < 4; i++) {
-        if (D_800E1940[i].unk180 < 0) {
+        if (D_800E1940_cardFile[i].unk180 < 0) {
             MemCard_DrawEmptySlot_80140124(i);
         } else {
             MemCard_DrawSlotInfo_80138DD8(0, i);
@@ -97,15 +97,15 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
         MemCard_DrawIcon_80139484(4, 0x19, 0xAA);
         MemCard_DrawIcon_80139484(5, 0x32, 0xAA);
     }
-    ((Tpage *)D_800EC410.prim)->len = 1;
-    ((Tpage *)D_800EC410.prim)->code = 0xE1000217;
+    ((Tpage *)D_800EC410_game.prim)->len = 1;
+    ((Tpage *)D_800EC410_game.prim)->code = 0xE1000217;
     OTADD();
-    D_800EC410.prim += sizeof(Tpage);
+    D_800EC410_game.prim += sizeof(Tpage);
     if (D_8013AF7C == 1) {
-        MemCard_DrawSlotCursor_80139588(0x60, D_800E3946 * 48 + 0x18);
+        MemCard_DrawSlotCursor_80139588(0x60, D_800E3946_cardSlot * 48 + 0x18);
     }
     for (i = 0; i < 4; i++) {
-        if (D_8013B238[i].unkA >= 0 && D_800E1940[i].unk180 >= 0) {
+        if (D_8013B238[i].unkA >= 0 && D_800E1940_cardFile[i].unk180 >= 0) {
             P->len = 9;
             P->code = 0x2D;
             P->clut = D_8013AFD4[i + 0xB].clut;
@@ -127,7 +127,7 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
             P->u3 = D_8013AFD4[i + 0xB].u + 0x3F;
             P->v3 = D_8013AFD4[i + 0xB].v + 0x1F;
             OTADD();
-            D_800EC410.prim += sizeof(PolyFT4);
+            D_800EC410_game.prim += sizeof(PolyFT4);
         }
     }
     for (i = 0; i < 15; i++) {
@@ -152,7 +152,7 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
         P->u3 = D_8013AFD4[2].u + 0x4F;
         P->v3 = D_8013AFD4[2].v + 0xF;
         OTADD();
-        D_800EC410.prim += sizeof(PolyFT4);
+        D_800EC410_game.prim += sizeof(PolyFT4);
     }
     MemCard_DrawMainWindow_80139A54(0);
     MemCard_DrawBackground_80139A80();

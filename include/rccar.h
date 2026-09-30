@@ -2,14 +2,14 @@
 #define RCCAR_H
 
 // The RC Car (gadget 7): the single object D_800F5AE0_rcCar, 0x7C bytes (the
-// last field used is the u16 at 0x7A; the next symbol, D_800F5B60, starts at
+// last field used is the u16 at 0x7A; the next symbol, D_800F5B60_cutsceneReq, starts at
 // +0x80). RCCar_Spawn_80099440 creates it, RCCar_Update_80099588 drives it,
 // RCCar_Draw_80099BC0 draws it and RCCar_Remove_8009954C removes it. The first 0x60
 // bytes are the object header shared with the player (include/player.h) and
 // the monkeys (include/monkey.h); the names there match. Several fields are
 // also reached through absolute aliases, which stay as they are:
-// D_800F5B04 = posX, D_800F5B10 = moveX, D_800F5B18 = moveZ, D_800F5B38 = floorObj,
-// D_800F5B40 = dir, D_800F5B50 = active. Evidence: docs/rc-car.md.
+// D_800F5B04_rcCarPosX = posX, D_800F5B10_rcCarMoveX = moveX, D_800F5B18_rcCarMoveZ = moveZ, D_800F5B38_rcCarFloorObj = floorObj,
+// D_800F5B40_rcCarDir = dir, D_800F5B50_rcCarActive = active. Evidence: docs/rc-car.md.
 typedef struct RCCar {
     s32 model;              // 0x00 model header
     u8 pad04[0xC];
@@ -18,12 +18,12 @@ typedef struct RCCar {
     s32 animData;           // 0x18 animation data
     s16 rootTrans[3];       // 0x1C root-bone translation
     u16 pad22;
-    s32 posX;               // 0x24 position (also the start of the collision shape, alias D_800F5B04)
+    s32 posX;               // 0x24 position (also the start of the collision shape, alias D_800F5B04_rcCarPosX)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    s32 moveX;              // 0x30 velocity: stick * dir, eased by Math_StepToward_800463C4 (alias D_800F5B10)
+    s32 moveX;              // 0x30 velocity: stick * dir, eased by Math_StepToward_800463C4 (alias D_800F5B10_rcCarMoveX)
     s32 moveY;              // 0x34 +7 per frame (gravity), floored at -0xE
-    s32 moveZ;              // 0x38 (alias D_800F5B18)
+    s32 moveZ;              // 0x38 (alias D_800F5B18_rcCarMoveZ)
     SVECTOR prevDir;        // 0x3C facing direction last frame
     s16 radius;                 // 0x44 collision radius (0x40 at spawn)
     s16 height;             // 0x46 collision height (0x40 at spawn); the dust spawns at posY - height / 2
@@ -33,13 +33,13 @@ typedef struct RCCar {
     s16 unk4E;                  // 0x4E collision-shape life (Collision_Set: 0 for a body); unused by the car
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit: the car blows up)
     u8 pad54[4];
-    s16 floorObj;               // 0x58 room object under the car (-1 = none; Collision_FindObjUnder, alias D_800F5B38)
+    s16 floorObj;               // 0x58 room object under the car (-1 = none; Collision_FindObjUnder, alias D_800F5B38_rcCarFloorObj)
     u16 pad5A;
     u16 animFrame;          // 0x5C
     u16 pad5E;
-    SVECTOR dir;            // 0x60 facing direction (the player's at spawn, turned by the right stick; alias D_800F5B40)
+    SVECTOR dir;            // 0x60 facing direction (the player's at spawn, turned by the right stick; alias D_800F5B40_rcCarDir)
     SVECTOR up;             // 0x68 up vector: the ground normal (-slopeX, 0x200, -slopeZ) normalised
-    s32 active;             // 0x70 1 while the car is out (alias D_800F5B50)
+    s32 active;             // 0x70 1 while the car is out (alias D_800F5B50_rcCarActive)
     u16 prevArea;           // 0x74 last frame's area
     u16 area;               // 0x76 Room_AreaAt_80079858(pos); area kind (>> 12) 1 = water
     s16 spawnTimer;         // 0x78 10 at spawn; while > 0 the car is not driven and cannot be re-spawned

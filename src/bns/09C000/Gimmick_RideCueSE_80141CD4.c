@@ -9,7 +9,7 @@ typedef struct Arg0 {
     s16 unk08;
 } Arg0;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Sound_PlaySE_800878D0(s32);
 
 s32 Gimmick_RideCueSE_80141CD4(Arg0 *arg0) {
@@ -17,7 +17,7 @@ s32 Gimmick_RideCueSE_80141CD4(Arg0 *arg0) {
     RoomObj *e;
 
     idx = arg0->unk04;
-    e = &D_800EC410.roomObjs[idx];
+    e = &D_800EC410_game.roomObjs[idx];
     if (e->unk32 == arg0->unk08) {
         Sound_PlaySE_800878D0(0x78);
     }

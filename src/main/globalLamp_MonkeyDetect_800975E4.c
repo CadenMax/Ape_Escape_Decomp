@@ -9,7 +9,7 @@
  * and tank, Monkey Madness).
  *
  * What the body demonstrably does, independent of the name: loops every room
- * in the level (D_800EC410.unk8130) x 8 monkey slots and counts those whose
+ * in the level (D_800EC410_game.unk8130) x 8 monkey slots and counts those whose
  * status byte satisfies (u32)(status - 2) < 2, i.e. status 2 or 3. The
  * randomiser's caughtStatus enum is Unloaded=0, OutOfRender=1, PrevCaught=2,
  * Caught=3, Uncaught=4 -- so the test selects exactly PrevCaught and Caught.
@@ -19,7 +19,7 @@
 #include "game.h"
 
 extern Monkey D_800E55C0_monkeys[8];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 Level_FirstRoom_8009772C(s32);
 extern s32 Room_Level_80010CC0(s32);
 extern u8 *Room_MonkeyStates_80097F68(s32, s32 *);
@@ -33,9 +33,9 @@ s32 globalLamp_MonkeyDetect_800975E4(void) {
     u8 *p;
 
     count = 0;
-    base = Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410.room));
-    for (i = 0; i < (s32) D_800EC410.roomCount; i++) {
-        if (D_800EC410.room == base + i) {
+    base = Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410_game.room));
+    for (i = 0; i < (s32) D_800EC410_game.roomCount; i++) {
+        if (D_800EC410_game.room == base + i) {
             for (j = 0; j < 8; j++) {
                 if ((u32) (D_800E55C0_monkeys[j].state - 2) < 2U) {
                     count++;

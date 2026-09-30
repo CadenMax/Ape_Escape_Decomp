@@ -4,9 +4,9 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -18,13 +18,13 @@ s32 Gimmick_BreakAwayUpdate_801403DC(SpawnEntry *arg0) {
     RoomObj *e;
     s32 unused[2];
 
-    if (D_800EC410.spawnEntries->state == 5) {
+    if (D_800EC410_game.spawnEntries->state == 5) {
         return 0;
     }
-    if (D_800EC410.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
-    e = &D_800EC410.roomObjs[arg0->roomObj];
+    e = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 0:
         break;
@@ -34,7 +34,7 @@ s32 Gimmick_BreakAwayUpdate_801403DC(SpawnEntry *arg0) {
         Pad_Vibrate_8001418C(0, 1, 3);
         e->flags |= 0x8000;
         if (e->model >= 0) {
-            D_800B4E24[e->model].areaMask = 0;
+            D_800B4E24_roomModels[e->model].areaMask = 0;
             Effect_Break_8006AAC0(e, e->model, 1);
         }
         break;
@@ -43,7 +43,7 @@ s32 Gimmick_BreakAwayUpdate_801403DC(SpawnEntry *arg0) {
             if (D_800EC2A0_player.posY >= -0xC2F) {
                 e->flags &= 0x7FFF;
                 if (e->model >= 0) {
-                    D_800B4E24[e->model].areaMask = 0xFFFF;
+                    D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
                 }
                 arg0->state = 3;
             }

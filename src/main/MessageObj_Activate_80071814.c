@@ -68,7 +68,7 @@ typedef struct {
 
 extern StructBBDF4 D_800BBDF4[];
 extern u8 D_800E3994[];
-extern StructF4E70 D_800F4E70;
+extern StructF4E70 D_800F4E70_hudPanels;
 
 extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
 extern void Sound_PlaySE_800878D0(s32);
@@ -124,7 +124,7 @@ void MessageObj_Activate_80071814(s32 arg0, s32 arg1) {
         h->unk8 = 0;
         h->unk10 = -1;
         Player_SetMode_8007B3D4(0xB);
-        D_800F4E70.unk20 &= ~0x10;
+        D_800F4E70_hudPanels.unk20 &= ~0x10;
         Camera_ExitLook_80048450();
         Camera_EndRadarView_80048768();
         break;

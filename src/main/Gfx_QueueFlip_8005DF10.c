@@ -9,15 +9,15 @@ typedef struct {
     s32 unk10;
 } Struct800B9880;
 
-extern Struct800B9880 D_800B9880;
+extern Struct800B9880 D_800B9880_vsyncFlip;
 
 extern void Gfx_WaitFlip_8005DEBC(void);
 
 void Gfx_QueueFlip_8005DF10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Gfx_WaitFlip_8005DEBC();
-    D_800B9880.unk4 = arg0;
-    D_800B9880.unk8 = arg1;
-    D_800B9880.unkC = arg2;
-    D_800B9880.unk10 = arg3;
-    D_800B9880.unk2 = 1;
+    D_800B9880_vsyncFlip.unk4 = arg0;
+    D_800B9880_vsyncFlip.unk8 = arg1;
+    D_800B9880_vsyncFlip.unkC = arg2;
+    D_800B9880_vsyncFlip.unk10 = arg3;
+    D_800B9880_vsyncFlip.unk2 = 1;
 }

@@ -14,8 +14,8 @@ typedef struct Msg {
     /* 0x0E */ s16 unkE;
 } Msg;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySEAt_80087AF8(s32);
 
 s32 Gimmick_AppearOnTriggerUpdate_80141B4C(Msg *arg0) {
@@ -26,18 +26,18 @@ s32 Gimmick_AppearOnTriggerUpdate_80141B4C(Msg *arg0) {
     int st;
     int e;
 
-    obj = &D_800EC410.roomObjs[arg0->unk4];
+    obj = &D_800EC410_game.roomObjs[arg0->unk4];
     mode = arg0->unk2;
     switch (mode) {
     case 0:
         idx = arg0->unkA;
         if (idx >= 0) {
-            slot = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + idx * 24);
+            slot = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + idx * 24);
             st = slot->state;
             if (st == 1) {
                 e = obj->model;
                 if (e >= 0) {
-                    D_800B4E24[e].areaMask = 0xFFFF;
+                    D_800B4E24_roomModels[e].areaMask = 0xFFFF;
                 }
                 obj->flags = (obj->flags & 0xFFF0) | 2;
                 arg0->unk2 = st;

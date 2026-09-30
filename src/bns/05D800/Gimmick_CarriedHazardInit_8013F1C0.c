@@ -16,13 +16,13 @@ typedef struct Unk8013F1C0 {
     s16 unk14;
 } Unk8013F1C0;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 
 s32 Gimmick_CarriedHazardInit_8013F1C0(Unk8013F1C0 *arg0) {
     RoomObj *ptr;
 
-    ptr = D_800EC410.roomObjs;
+    ptr = D_800EC410_game.roomObjs;
     arg0->unk2 = 0;
     arg0->unk6 = 0;
     ptr += arg0->unkA;

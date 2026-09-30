@@ -27,11 +27,11 @@ typedef struct Anim {
 } Anim;
 
 extern Player D_800EC2A0_player;
-extern Anim D_800F4EA0[];
-extern Range *D_800F4EA4;
-extern s32 D_800F4EA8;
-extern s8 D_800E5483;
-extern Pad D_800E53E0;
+extern Anim D_800F4EA0_playerAnimSets[];
+extern Range *D_800F4EA4_playerStateTable;
+extern s32 D_800F4EA8_playerTransitions;
+extern s8 D_800E5483_padStickLeftY;
+extern Pad D_800E53E0_pad;
 extern MATRIX D_800AE880;
 extern MATRIX D_800AE860;
 
@@ -50,13 +50,13 @@ void Player_UpdateClimb_80067D0C(void) {
     Range *r;
 
     if (D_800EC2A0_player.state < 0x80) {
-        r = D_800F4EA4;
+        r = D_800F4EA4_playerStateTable;
     } else {
-        r = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk4;
+        r = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk4;
     }
     sc->unk48 = r;
-    sc->unk4C = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk8;
-    sc->unk50 = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unkC;
+    sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unk8;
+    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].unkC;
     t = D_800EC2A0_player.climbX - D_800EC2A0_player.targetDir.vx / 128;
     if (D_800EC2A0_player.posX != t) {
         D_800EC2A0_player.posX = (D_800EC2A0_player.posX + t) / 2;
@@ -67,7 +67,7 @@ void Player_UpdateClimb_80067D0C(void) {
     }
     D_800EC2A0_player.animFrame++;
     if (sc->unk80 == 0) {
-        dy = -D_800E5483 / 8;
+        dy = -D_800E5483_padStickLeftY / 8;
     } else {
         dy = 0;
     }
@@ -128,13 +128,13 @@ void Player_UpdateClimb_80067D0C(void) {
         Player_SetState_80064268(0x38);
         break;
     }
-    Player_CheckTransitions_80064A38(D_800F4EA8);
+    Player_CheckTransitions_80064A38(D_800F4EA8_playerTransitions);
     Player_CheckTransitions_80064A38(sc->unk4C);
     if (sc->unk80 == 0) {
-        if (D_800E53E0.stick.b[2] >= 0x79) {
+        if (D_800E53E0_pad.stick.b[2] >= 0x79) {
             func_800300D0(&D_800AE880, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
-        if (D_800E53E0.stick.b[2] < -0x78) {
+        if (D_800E53E0_pad.stick.b[2] < -0x78) {
             func_800300D0(&D_800AE860, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
     }

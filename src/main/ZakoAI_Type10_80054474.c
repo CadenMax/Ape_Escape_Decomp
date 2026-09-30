@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void func_8013F408(void);
 extern void func_80140984(void);
@@ -13,7 +13,7 @@ extern void func_8013E02C(void);
 extern void ZakoAI_Default_80055348(void);
 
 void ZakoAI_Type10_80054474(void) {
-    switch (D_800EC410.level) {
+    switch (D_800EC410_game.level) {
     case 5:
         func_8013F408();
         break;
@@ -27,7 +27,7 @@ void ZakoAI_Type10_80054474(void) {
         func_801405CC();
         break;
     case 21:
-        if (D_800EC410.room < 0x3B) {
+        if (D_800EC410_game.room < 0x3B) {
             func_8013E150();
         } else {
             func_8013E074();

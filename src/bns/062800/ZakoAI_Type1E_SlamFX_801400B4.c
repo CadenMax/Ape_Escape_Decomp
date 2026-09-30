@@ -9,7 +9,7 @@ typedef struct Vec3s {
 
 extern u8 D_801449D8[];
 extern u8 D_801449F0[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void Effect_SpawnChunks_80070310(Vec3s *, void *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -35,8 +35,8 @@ void ZakoAI_Type1E_SlamFX_801400B4(Zako *arg0, s32 arg1) {
         Effect_SpawnRings_800702E4(&sp18, &D_801449F0[0x54], 1, 0, 0);
         Effect_SpawnRings_800702E4(&sp18, &D_801449F0[0xA8], 1, 0, 0);
     }
-    D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-    if ((D_800AE9D0 >> 8) & 1) {
+    D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+    if ((D_800AE9D0_rand1 >> 8) & 1) {
         Items_Drop_80083B78(1, &sp18, 3, 0);
     }
 }

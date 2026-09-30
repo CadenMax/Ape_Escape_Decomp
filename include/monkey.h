@@ -12,7 +12,7 @@ typedef struct Monkey {
     u8 pad04[0xC];
     u8 *verts;              // 0x10 vertex array, 8 bytes per vertex
     s32 boneMats;           // 0x14 MATRIX * per bone
-    s32 animData;           // 0x18 animation data (from D_800EC410)
+    s32 animData;           // 0x18 animation data (from D_800EC410_game)
     u8 rootTrans[8];        // 0x1C root-bone translation
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
@@ -101,7 +101,7 @@ typedef struct Monkey {
     u16 missileCooldown;        // 0x174 frames before the next missile attack (90 after one)
     s16 nodeScore[50];      // 0x176 per neighbour node
     u8 nodeBlocked[50];     // 0x1DA per neighbour node
-    s32 targetDist;         // 0x20C distance to the chase target (D_800B4DB8)
+    s32 targetDist;         // 0x20C distance to the chase target (D_800B4DB8_monkeyTarget)
     s32 playerDist;         // 0x210 distance to Spike
     s32 destDist;               // 0x214 XZ distance to dest
     s32 destDist2;              // 0x218 3D distance to dest
@@ -111,7 +111,7 @@ typedef struct Monkey {
     u8 pad223;
     s16 edgeA;              // 0x224 current edge (node pair)
     s16 edgeB;              // 0x226
-    u32 edgeFlags;          // 0x228 from D_800B4DDC
+    u32 edgeFlags;          // 0x228 from D_800B4DDC_monkeyEdges
     u16 nodeWait;               // 0x22C frames to wait at a flag-4 node (action 0x42), from the node's +0x10
     u8 climbDir;                // 0x22E current edge is near-vertical: 0 no, 1 climbing up, 2 climbing down (y grows downward)
     u8 pad22F;

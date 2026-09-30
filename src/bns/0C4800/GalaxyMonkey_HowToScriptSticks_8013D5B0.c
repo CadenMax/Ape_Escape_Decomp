@@ -19,7 +19,7 @@ typedef struct {
     s16 unk36;
 } PadState;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Body D_8013FDB0;
 extern PadState D_8013FC38;
 extern s8 D_8013F417;
@@ -52,11 +52,11 @@ void GalaxyMonkey_HowToScriptSticks_8013D5B0(void) {
     rx = 0;
     ry = 0;
     do {} while (0);
-    if (D_800EC410.frame < 0x80) goto A;
-    if (D_800EC410.frame < 0x100) goto B;
-    if (D_800EC410.frame < 0x280) goto C;
-    if (D_800EC410.frame < 0x380) goto D;
-    if (D_800EC410.frame == 0x3A0 || D_800EC410.frame == 0x460) {
+    if (D_800EC410_game.frame < 0x80) goto A;
+    if (D_800EC410_game.frame < 0x100) goto B;
+    if (D_800EC410_game.frame < 0x280) goto C;
+    if (D_800EC410_game.frame < 0x380) goto D;
+    if (D_800EC410_game.frame == 0x3A0 || D_800EC410_game.frame == 0x460) {
         SCR_V->vx = 0x600;
         SCR_V->vy = D_8013FDB0.unk28;
         SCR_V->vz = D_8013FDB0.unk2C;
@@ -65,11 +65,11 @@ void GalaxyMonkey_HowToScriptSticks_8013D5B0(void) {
         SCR_SV->vz = 0;
         GalaxyMonkey_SpawnPowerUp_8013B8F8(1, SCR_V, SCR_SV);
     }
-    if (D_800EC410.frame < 0x480) goto E;
+    if (D_800EC410_game.frame < 0x480) goto E;
     GalaxyMonkey_HowToMovePointer_8013D07C(0);
-    if (D_800EC410.frame < 0x680) {
-        rx = func_8002FB70(D_800EC410.frame << 5) >> 5;
-        ry = func_8002FC40(D_800EC410.frame << 5) >> 5;
+    if (D_800EC410_game.frame < 0x680) {
+        rx = func_8002FB70(D_800EC410_game.frame << 5) >> 5;
+        ry = func_8002FC40(D_800EC410_game.frame << 5) >> 5;
     }
 CL:
     t = CLAMP(ly);
@@ -78,19 +78,19 @@ E:
     GalaxyMonkey_HowToMovePointer_8013D07C(3);
     goto CL;
 D:
-    rx = func_8002FB70(D_800EC410.frame << 5) >> 5;
-    ry = func_8002FC40(D_800EC410.frame << 5) >> 5;
+    rx = func_8002FB70(D_800EC410_game.frame << 5) >> 5;
+    ry = func_8002FC40(D_800EC410_game.frame << 5) >> 5;
     GalaxyMonkey_HowToMovePointer_8013D07C(2);
     goto CL;
 C:
-    lx = func_8002FB70(D_800EC410.frame << 5) >> 5;
-    ly = func_8002FC40(D_800EC410.frame << 5) >> 5;
+    lx = func_8002FB70(D_800EC410_game.frame << 5) >> 5;
+    ly = func_8002FC40(D_800EC410_game.frame << 5) >> 5;
     goto L1;
 B:
-    lx = func_8002FB70(D_800EC410.frame << 5) >> 5;
+    lx = func_8002FB70(D_800EC410_game.frame << 5) >> 5;
     goto L1;
 A:
-    ly = func_8002FB70(D_800EC410.frame << 5) >> 5;
+    ly = func_8002FB70(D_800EC410_game.frame << 5) >> 5;
 L1:
     GalaxyMonkey_HowToMovePointer_8013D07C(1);
     goto CL;

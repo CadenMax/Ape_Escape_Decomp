@@ -8,7 +8,7 @@ typedef struct Entry {
 
 extern s32 D_80141160;
 extern s32 D_8014115C;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void ZakoAI_Type01_Init_8013E320(Zako *);
 extern void func_80058154(Zako *, s32);
@@ -102,8 +102,8 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
                 obj->animFrame = ((Entry *)obj->animTable)[5].unk0;
                 break;
             default:
-                t = D_800AE9D0 * 5 + 1;
-                D_800AE9D0 = t;
+                t = D_800AE9D0_rand1 * 5 + 1;
+                D_800AE9D0_rand1 = t;
                 if ((u16)((t >> 8) % 10U) < 4) {
                     obj->anim = 7;
                     obj->animFrame = ((Entry *)obj->animTable)[7].unk0;

@@ -1,7 +1,7 @@
 #include "ctx.h"
 
-extern s16 D_800BF73E;
-extern s16 D_800BF740;
+extern s16 D_800BF73E_soundBgmVolume;
+extern s16 D_800BF740_soundSfxVolume;
 extern void Snd_SetCDVolume_800A2AF4(s32, s32);
 
 s32 Sound_SetCDVolume_80086320(s32 mode) {
@@ -9,11 +9,11 @@ s32 Sound_SetCDVolume_80086320(s32 mode) {
 
     switch (mode) {
     case 0:
-        vol = D_800BF73E * 127 / 75;
+        vol = D_800BF73E_soundBgmVolume * 127 / 75;
         Snd_SetCDVolume_800A2AF4(vol, vol);
         break;
     case 1:
-        vol = D_800BF740;
+        vol = D_800BF740_soundSfxVolume;
         Snd_SetCDVolume_800A2AF4(vol, vol);
         break;
     case 2:

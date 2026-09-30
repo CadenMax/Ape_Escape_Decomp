@@ -25,8 +25,8 @@ typedef struct Target {
 } Target;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Target *D_800B4DB8;
-extern u32 D_800AEC40;
+extern Target *D_800B4DB8_monkeyTarget;
+extern u32 D_800AEC40_monkeyClock;
 
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
@@ -48,12 +48,12 @@ void Monkey_FireGun_80033E6C(s16 arg0) {
     s16 t;
     Monkey *p;
 
-    v.vx = D_800B4DB8->unk24 + func_8002FC40((D_800AEC40 << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
-    v.vz = D_800B4DB8->unk2C + func_8002FB70((D_800AEC40 << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
+    v.vx = D_800B4DB8_monkeyTarget->unk24 + func_8002FC40((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
+    v.vz = D_800B4DB8_monkeyTarget->unk2C + func_8002FB70((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
     if (arg0 == 0) {
-        v.vy = D_800B4DB8->unk28 + 0x7D - D_800B4DC8_curMonkey->posY;
+        v.vy = D_800B4DB8_monkeyTarget->unk28 + 0x7D - D_800B4DC8_curMonkey->posY;
     } else {
-        v.vy = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->posY;
+        v.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
     }
     func_80030200(&v, &v);
     do {
@@ -89,7 +89,7 @@ void Monkey_FireGun_80033E6C(s16 arg0) {
         D_800B4DC8_curMonkey->dir.vz = v.vz;
         func_80030200(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
     }
-    if ((arg0 == 0 && (D_800AEC40 & 3) == 0) || (arg0 == 5 && D_800AEC40 % 5 == 0)) {
+    if ((arg0 == 0 && (D_800AEC40_monkeyClock & 3) == 0) || (arg0 == 5 && D_800AEC40_monkeyClock % 5 == 0)) {
         D_800B4DC8_curMonkey->moveTime++;
         if (arg0 == 5) {
             j = 2;

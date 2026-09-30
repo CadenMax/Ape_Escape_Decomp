@@ -20,7 +20,7 @@ extern Obj *Effect_AllocRing_8006FEDC(void);
 extern void Matrix_FromDir_8001486C(Vec8 *, MATRIX *);
 extern MATRIX D_800B1C90;
 
-// Copies template arg1 n times into the 16-slot D_800BAFC0 effect ring (Effect_AllocRing_8006FEDC) at pos arg0, rotated by arg5 (identity D_800B1C90 if 0), with start delays base + i*step in +0x4E. Those entries can register type-0x10 collision shapes (Effect_UpdateRings_8006FF48).
+// Copies template arg1 n times into the 16-slot D_800BAFC0_rings effect ring (Effect_AllocRing_8006FEDC) at pos arg0, rotated by arg5 (identity D_800B1C90 if 0), with start delays base + i*step in +0x4E. Those entries can register type-0x10 collision shapes (Effect_UpdateRings_8006FF48).
 void Effect_SpawnRingsStep_80070190(Vec8 *arg0, Obj *arg1, s32 n, s32 base, s32 step, Vec8 *rot) {
     MATRIX local;
     MATRIX *m;

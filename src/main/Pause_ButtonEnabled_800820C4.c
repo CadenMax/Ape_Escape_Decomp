@@ -1,18 +1,18 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Pause_ButtonEnabled_800820C4(s32 arg0) {
     switch (arg0) {
     case 2:
-        return D_800EC410.stageKind != 0xF;
+        return D_800EC410_game.stageKind != 0xF;
     case 3:
         return 1;
     case 1:
-        return D_800EC410.stageKind != 0xD;
+        return D_800EC410_game.stageKind != 0xD;
     case 0:
-        switch (D_800EC410.room) {
+        switch (D_800EC410_game.room) {
         case 0x13:
         case 0x24:
         case 0x5C:

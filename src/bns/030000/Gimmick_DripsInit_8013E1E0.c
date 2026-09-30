@@ -43,7 +43,7 @@ typedef struct {
     Src items[1];
 } Hdr;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_8013F7B0[1];
 extern Dst D_8013F3B0[];
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
@@ -56,7 +56,7 @@ s32 Gimmick_DripsInit_8013E1E0(void) {
     s16 r;
     s16 t;
 
-    hdr = D_800EC410.soundHeader;
+    hdr = D_800EC410_game.soundHeader;
     D_8013F7B0[0] = 0;
     items = hdr->items;
     if (hdr->magic != 0x452E) {

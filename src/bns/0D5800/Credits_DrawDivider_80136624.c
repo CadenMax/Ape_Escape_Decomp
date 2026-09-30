@@ -16,14 +16,14 @@ typedef struct {
     u32 wh;
 } BarPrim;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 void Credits_DrawDivider_80136624(s32 y) {
     BarPrim *p;
     P_TAG *ot;
 
-    p = D_800EC410.prim;
-    ot = (P_TAG *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = D_800EC410_game.prim;
+    ot = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     p->len = 5;
     p->mode = 0xE1000207;
@@ -45,5 +45,5 @@ void Credits_DrawDivider_80136624(s32 y) {
     ot[2].addr = (u32)p;
     p++;
 
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

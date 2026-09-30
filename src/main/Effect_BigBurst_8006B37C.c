@@ -9,7 +9,7 @@ typedef struct Struct800BAE28 {
     s32 unk8;
 } Struct800BAE28;
 
-extern Struct800BAE28 D_800BAE28;
+extern Struct800BAE28 D_800BAE28_bigBurst;
 extern s32 D_800B1D08;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -28,8 +28,8 @@ void Effect_BigBurst_8006B37C(Blob8 *arg0) {
     } while (i < 0x28);
     Effect_Spawn_80069918(0x112, arg0);
     Effect_SpawnRings_800702E4(arg0, &D_800B1D08, 2, 0, (void *)0);
-    D_800BAE28.unk0 = *arg0;
-    D_800BAE28.unk8 = 0x10F;
+    D_800BAE28_bigBurst.unk0 = *arg0;
+    D_800BAE28_bigBurst.unk8 = 0x10F;
     Camera_Shake_80048A20((void *)1);
     Sound_PlaySE_800878D0(0xA7);
 }

@@ -12,9 +12,9 @@ typedef struct Vec3i {
     s32 z;
 } Vec3i;
 
-extern UnkB4DC0 *D_800B4DC0;
+extern UnkB4DC0 *D_800B4DC0_monkeyNodes;
 extern Monkey *D_800B4DC8_curMonkey;
-extern s16 D_800B4DD8;
+extern s16 D_800B4DD8_monkeyNodeCount;
 
 extern s32 Monkey_ActionRunning_80033A5C(void);
 extern s32 Monkey_NodeLink_8003388C(s16, s16);
@@ -34,8 +34,8 @@ void MonkeyAct_AfterFall_8004004C(void) {
 
     min = 60000;
     if (Monkey_ActionRunning_80033A5C() == 0) {
-        for (i = 0; i < D_800B4DD8; i++) {
-            if (D_800B4DC0[i].unk0 & 0x2000) {
+        for (i = 0; i < D_800B4DD8_monkeyNodeCount; i++) {
+            if (D_800B4DC0_monkeyNodes[i].unk0 & 0x2000) {
                 Monkey_NodePos_80034F18(i, &pos);
                 d = Vec_Distance_800346A4(&D_800B4DC8_curMonkey->posX, &pos);
                 if (min > d) {

@@ -17,8 +17,8 @@ typedef struct Ctrl {
     /* 0x16 */ s16 unk16;
 } Ctrl;
 
-extern Game D_800EC410;
-extern s16 D_800EC2F8;
+extern Game D_800EC410_game;
+extern s16 D_800EC2F8_playerFloorObj;
 extern void *D_80142320;
 
 extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
@@ -28,17 +28,17 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Sound_StopSE_80088144(s32, void *);
 extern void Sound_SetSEPosVolume_80087C0C(s32, void *, s32, RoomObj *);
 
-// Two-way path platform: each new step by Spike (D_800EC2F8 = player.unk58) sends it to the other end (state 0 -> 1 -> 2 -> 3 -> 0).
+// Two-way path platform: each new step by Spike (D_800EC2F8_playerFloorObj = player.unk58) sends it to the other end (state 0 -> 1 -> 2 -> 3 -> 0).
 s32 Gimmick_RideLiftUpdate_80141494(Ctrl *arg0) {
     s16 idx;
     RoomObj *act;
 
     idx = arg0->unk04;
-    act = &D_800EC410.roomObjs[idx];
+    act = &D_800EC410_game.roomObjs[idx];
 
     switch (arg0->unk02) {
     case 0:
-        if ((D_800EC2F8 == idx) && (arg0->unk06 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (arg0->unk06 == 0)) {
             act->flags = (act->flags & 0xFFF0) | 2;
             arg0->unk06 = 1;
             arg0->unk02 = 1;
@@ -49,7 +49,7 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *arg0) {
                 Gimmick_StartLinked_8014173C(arg0->unk0A, 1);
             }
             D_80142320 = Sound_PlayLooped_800879B8(0, 0xB3);
-        } else if ((D_800EC2F8 < 0) && (arg0->unk06 != 0)) {
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk06 != 0)) {
             arg0->unk06 = 0;
         }
         break;
@@ -63,14 +63,14 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *arg0) {
             if (arg0->unk08 >= 0) {
                 Sound_PlaySEAt_80087AF8(arg0->unk08, act);
             }
-            arg0->unk06 = (D_800EC2F8 == arg0->unk04);
+            arg0->unk06 = (D_800EC2F8_playerFloorObj == arg0->unk04);
             Sound_StopSE_80088144(0xB3, D_80142320);
         } else {
             Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320, 0x1000, act);
         }
         break;
     case 2:
-        if ((D_800EC2F8 == idx) && (arg0->unk06 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (arg0->unk06 == 0)) {
             act->flags = (act->flags & 0xFFF0) | 2;
             arg0->unk02 = 3;
             arg0->unk06 = 1;
@@ -81,7 +81,7 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *arg0) {
                 Gimmick_StartLinked_8014173C(arg0->unk0A, 3);
             }
             D_80142320 = Sound_PlayLooped_800879B8(0, 0xB3);
-        } else if ((D_800EC2F8 < 0) && (arg0->unk06 != 0)) {
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk06 != 0)) {
             arg0->unk06 = 0;
         }
         break;
@@ -95,7 +95,7 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *arg0) {
             if (arg0->unk08 >= 0) {
                 Sound_PlaySEAt_80087AF8(arg0->unk08, act);
             }
-            arg0->unk06 = (D_800EC2F8 == arg0->unk04);
+            arg0->unk06 = (D_800EC2F8_playerFloorObj == arg0->unk04);
             Sound_StopSE_80088144(0xB3, D_80142320);
         } else {
             Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320, 0x1000, act);

@@ -3,7 +3,7 @@
 #include "player.h"
 
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gadget_CanUse_8007CAA8(s32 arg0) {
     u16 v;
@@ -11,13 +11,13 @@ s32 Gadget_CanUse_8007CAA8(s32 arg0) {
     if (D_800EC2A0_player.cookies <= 0) {
         return 0;
     }
-    if (D_800EC410.playerMode == 5) {
+    if (D_800EC410_game.playerMode == 5) {
         return 0;
     }
-    if (D_800EC410.playerMode == 6) {
+    if (D_800EC410_game.playerMode == 6) {
         return 0;
     }
-    if (D_800EC410.unk815A == 0xB) {
+    if (D_800EC410_game.unk815A == 0xB) {
         return 0;
     }
     v = D_800EC2A0_player.state;

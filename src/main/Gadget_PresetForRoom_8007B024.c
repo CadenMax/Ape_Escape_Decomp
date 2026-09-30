@@ -13,7 +13,7 @@ typedef struct {
 } Struct800F51E0;
 
 extern Struct800F51E0 D_800F51E0_gadgets;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s8 D_800F526B;
 
 extern s32 Gadget_SaveLoadout_8007CA38(s32);
@@ -28,7 +28,7 @@ s32 Gadget_PresetForRoom_8007B024(s32 arg0) {
     D_800F51E0_gadgets.unk8A = -1;
     D_800F51E0_gadgets.unk8B = -1;
 
-    switch (D_800EC410.room) {
+    switch (D_800EC410_game.room) {
     case 0x5C:
         D_800F526B = 2;
         ret = 2;

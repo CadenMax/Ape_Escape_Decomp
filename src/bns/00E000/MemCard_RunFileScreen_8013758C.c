@@ -10,7 +10,7 @@ extern void MemCard_StartCheck_80137DC0(s32);
 extern void MemCard_CardThread_801382B4(void);
 extern void MemCard_ThreadStart_80141A40(void (*)(void));
 extern s32 MemCard_FileScreenUpdate_80137E34(void);
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Unk8 D_8013A9EC;
 extern s16 D_8013AF7E;
 extern s16 D_8013AF8E;
@@ -48,15 +48,15 @@ s32 MemCard_RunFileScreen_8013758C(s32 arg0) {
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
 
-    D_800EC410.db[1].draw.isbg = 1;
-    D_800EC410.db[0].draw.isbg = 1;
+    D_800EC410_game.db[1].draw.isbg = 1;
+    D_800EC410_game.db[0].draw.isbg = 1;
     i = 0;
-    p = &D_800EC410.db[i];
+    p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;
     p->draw.g0 = 0;
     p->draw.b0 = 0;
     i = 1;
-    p = &D_800EC410.db[i];
+    p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;
     p->draw.g0 = 0;
     p->draw.b0 = 0;
@@ -65,7 +65,7 @@ s32 MemCard_RunFileScreen_8013758C(s32 arg0) {
     D_8013AF78 = 5;
     D_8013AF7C = 0;
     D_8013AF88 = 0;
-    D_800EC410.bufIdx = 0;
+    D_800EC410_game.bufIdx = 0;
     D_8013AF8A = 0;
     MemCard_StartCheck_80137DC0(0);
     MemCard_ThreadStart_80141A40(MemCard_CardThread_801382B4);
@@ -102,13 +102,13 @@ s32 MemCard_RunFileScreen_8013758C(s32 arg0) {
         func_800286EC(0);
         func_8002E540(0);
         MemCard_ThreadRun_80141B30();
-        idx = D_800EC410.bufIdx;
-        D_800EC410.frame = D_800EC410.frame + 1;
-        func_80028F1C(&D_800EC410.db[idx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx]);
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+        idx = D_800EC410_game.bufIdx;
+        D_800EC410_game.frame = D_800EC410_game.frame + 1;
+        func_80028F1C(&D_800EC410_game.db[idx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
-    D_800EC410.gameMode = var_s2;
+    D_800EC410_game.gameMode = var_s2;
     MemCard_ThreadStop_80141AE4();
     Card_Request_80010000(9, 0);
     return 0;

@@ -17,31 +17,31 @@ typedef struct {
 
 extern s32 Snd_WaitTickIdle_800A1478(void);
 extern void Snd_SpinDelay_8009D87C(s32);
-extern SndVoice D_800E08B0[];
-extern StructF3F4 *D_800E1934;
-extern SndSeq D_800F5B80[];
+extern SndVoice D_800E08B0_sndVoices[];
+extern StructF3F4 *D_800E1934_spuRegs;
+extern SndSeq D_800F5B80_sndSeqs[];
 
 // Stops every active voice (24 = SPU voice count). The Sound Test binds it to
 // Select, labelled "Select  All Se Stop". Nonzero arg0 also clears state.
 void Sound_StopAllSE_800A350C(s16 arg0) {
-    SndSeq *p = D_800F5B80;
+    SndSeq *p = D_800F5B80_sndSeqs;
     u8 i;
 
     if (Snd_WaitTickIdle_800A1478() != 0) {
         return;
     }
     for (i = 0; i < 0x18; i++, p++) {
-        if (D_800E08B0[i].isSE != 0) {
-            D_800E08B0[i].released = 1;
+        if (D_800E08B0_sndVoices[i].isSE != 0) {
+            D_800E08B0_sndVoices[i].released = 1;
             if (arg0 != 0) {
-                D_800E1934->unk0[i].unk8 = 0;
-                D_800E1934->unk0[i].unkA = 0;
-                D_800E08B0[i].active = 0;
+                D_800E1934_spuRegs->unk0[i].unk8 = 0;
+                D_800E1934_spuRegs->unk0[i].unkA = 0;
+                D_800E08B0_sndVoices[i].active = 0;
             }
             if (i < 0x10) {
-                D_800E1934->unk18C = 1 << i;
+                D_800E1934_spuRegs->unk18C = 1 << i;
             } else {
-                D_800E1934->unk18E = 1 << (i - 0x10);
+                D_800E1934_spuRegs->unk18E = 1 << (i - 0x10);
             }
             Snd_SpinDelay_8009D87C(2);
         }

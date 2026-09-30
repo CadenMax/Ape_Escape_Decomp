@@ -41,14 +41,14 @@ typedef struct Res {
     s32 r5;
 } Res;
 
-extern Ent *D_800B2190;
-extern s32 *D_800B2194;
+extern Ent *D_800B2190_collisionProbes;
+extern s32 *D_800B2194_collisionPos;
 extern u8 *D_800B21A0;
 extern u16 D_800B21A4;
 extern s16 D_800B21A6;
-extern s32 (*D_800B21C0[])(Ent *, s32 *, s32 *);
-extern s32 (*D_800B21E8[])(RoomObj *, s32 *, s32 *);
-extern Game D_800EC410;
+extern s32 (*D_800B21C0_gridShapeFns[])(Ent *, s32 *, s32 *);
+extern s32 (*D_800B21E8_objShapeFns[])(RoomObj *, s32 *, s32 *);
+extern Game D_800EC410_game;
 extern RCCar D_800F5AE0_rcCar;
 extern s32 func_80073A5C(s16, s16, s16, s16);
 extern void RCCar_Remove_8009954C(void);
@@ -84,16 +84,16 @@ s32 Collision_PushOut_800734B0(s32 arg0, Mover *o) {
     q[0] = o->unk20;
     q[2] = o->unk22;
     for (i = 0; i < 8; i++) {
-        if (D_800B2190[i].unkC == 0) {
+        if (D_800B2190_collisionProbes[i].unkC == 0) {
             continue;
         }
-        D_800B2194[0] = o->x + acc[0];
-        { s32 *t = D_800B2194 + 1; *t = o->y + o->vy + acc[1]; }
-        D_800B2194[2] = o->z + acc[2];
-        q[1] = (s16)D_800B2190[i].unkC->unk12;
-        fp1 = (s32 (**)(Ent *, s32 *, s32 *))((u8 *)D_800B21C0 + ((D_800B2190[i].unkC->unk12 & 0xF000) >> 10));
+        D_800B2194_collisionPos[0] = o->x + acc[0];
+        { s32 *t = D_800B2194_collisionPos + 1; *t = o->y + o->vy + acc[1]; }
+        D_800B2194_collisionPos[2] = o->z + acc[2];
+        q[1] = (s16)D_800B2190_collisionProbes[i].unkC->unk12;
+        fp1 = (s32 (**)(Ent *, s32 *, s32 *))((u8 *)D_800B21C0_gridShapeFns + ((D_800B2190_collisionProbes[i].unkC->unk12 & 0xF000) >> 10));
         *(s32 *)res = 0;
-        ent = &D_800B2190[i];
+        ent = &D_800B2190_collisionProbes[i];
         res->r5 = 0;
         res->r4 = 0;
         res->r3 = 0;
@@ -110,41 +110,41 @@ s32 Collision_PushOut_800734B0(s32 arg0, Mover *o) {
         }
         acc[2] += res->r2;
         acc[0] += res->r0;
-        flags = D_800B2190[i].unkC->unkE | 0xA0000000;
+        flags = D_800B2190_collisionProbes[i].unkC->unkE | 0xA0000000;
         continue;
     maxcheck:
         if (maxv < res->r3) {
             maxv = res->r3;
         }
     }
-    for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
+    for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
         D_800B21A6 = i;
         if (D_800B21A0[i] != 0) {
             continue;
         }
         D_800B21A4++;
-        D_800B2194[0] = o->x + acc[0];
-        { s32 *t = D_800B2194 + 1; *t = o->y + o->vy + acc[1]; }
-        D_800B2194[2] = o->z + acc[2];
-        q[1] = D_800EC410.roomObjs[i].shape;
-        fp2 = (s32 (**)(RoomObj *, s32 *, s32 *))((u8 *)D_800B21E8 + ((D_800EC410.roomObjs[i].shape & 0xF000) >> 10));
+        D_800B2194_collisionPos[0] = o->x + acc[0];
+        { s32 *t = D_800B2194_collisionPos + 1; *t = o->y + o->vy + acc[1]; }
+        D_800B2194_collisionPos[2] = o->z + acc[2];
+        q[1] = D_800EC410_game.roomObjs[i].shape;
+        fp2 = (s32 (**)(RoomObj *, s32 *, s32 *))((u8 *)D_800B21E8_objShapeFns + ((D_800EC410_game.roomObjs[i].shape & 0xF000) >> 10));
         res->r0 = 0;
         res->r5 = 0;
         res->r4 = 0;
         res->r3 = 0;
         res->r2 = 0;
         res->r1 = 0;
-        if ((*fp2)(&D_800EC410.roomObjs[i], q, (s32 *)res) == 0) {
+        if ((*fp2)(&D_800EC410_game.roomObjs[i], q, (s32 *)res) == 0) {
             continue;
         }
         if (z < res->r3 &&
-            func_80073A5C(D_800B2194[1], o->unk22, D_800EC410.roomObjs[i].y + res->r4, D_800EC410.roomObjs[i].sizeY + res->r5)) {
+            func_80073A5C(D_800B2194_collisionPos[1], o->unk22, D_800EC410_game.roomObjs[i].y + res->r4, D_800EC410_game.roomObjs[i].sizeY + res->r5)) {
             o->vy += res->r3;
         } else {
             acc[0] += res->r0;
             acc[2] += res->r2;
         }
-        e = (RoomObj *)(i * 56 + (s32)D_800EC410.roomObjs);
+        e = (RoomObj *)(i * 56 + (s32)D_800EC410_game.roomObjs);
         t12 = e->kind;
         flags = e->surface | 0xA0000000;
         if ((u8)t12 == 1) {

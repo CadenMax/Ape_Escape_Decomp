@@ -5,7 +5,7 @@ typedef struct Unk800DFEC0 {
 } Unk800DFEC0;
 
 extern u16 D_800E00A0[];
-extern Unk800DFEC0 D_800DFEC0[];
+extern Unk800DFEC0 D_800DFEC0_levelMonkeyStates[];
 extern u8 D_800DFD30_levelStatus[];
 
 extern s32 Room_Level_80010CC0(s32);
@@ -25,7 +25,7 @@ Unk800DFEC0 *Room_MonkeyStates_80097F68(s32 arg0, s32 *arg1) {
     }
     idx = arg0 - Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0));
     *arg1 = D_800E00A0[idx];
-    return &D_800DFEC0[idx];
+    return &D_800DFEC0_levelMonkeyStates[idx];
 }
 
 s32 func_8009800C(void) {

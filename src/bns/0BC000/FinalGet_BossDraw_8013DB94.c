@@ -28,10 +28,10 @@ typedef struct {
 } CamInfo;
 
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E7DC0;
+extern MATRIX D_800E7DC0_projVerts;
 extern State D_80142320;
 extern Player D_800EC2A0_player;
-extern u32 *D_800EC418;
+extern u32 *D_800EC418_gameOt;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
@@ -89,10 +89,10 @@ s32 FinalGet_BossDraw_8013DB94(Actor *arg0, void *arg1, s32 arg2) {
     Model_PoseBones_800157A0(arg0, 3);
     Model_ProjectVerts_80016A80(arg0);
     if ((u8)(D_80142320.unk1 - 2) < 3 || D_80142320.unk8 != 0) {
-        Model_RainbowColours_8001D4C8(&D_800E7DC0, ((CamInfo *)D_800EC2A0_player.model)->unk6);
-        Model_DrawRainbow_8001D550(D_800EC418, &D_800E7DC0, arg0);
+        Model_RainbowColours_8001D4C8(&D_800E7DC0_projVerts, ((CamInfo *)D_800EC2A0_player.model)->unk6);
+        Model_DrawRainbow_8001D550(D_800EC418_gameOt, &D_800E7DC0_projVerts, arg0);
         return 0;
     }
-    FinalGet_DrawModelTinted_8013D0A0(D_800EC418, &D_800E7DC0, arg0, arg2);
+    FinalGet_DrawModelTinted_8013D0A0(D_800EC418_gameOt, &D_800E7DC0_projVerts, arg0, arg2);
     return 0;
 }

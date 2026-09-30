@@ -20,7 +20,7 @@ typedef struct {
 } Struct800AF410;
 
 extern Struct800E7890 D_800E7890_zakoCtl;
-extern Struct800AF410 D_800AF410[];
+extern Struct800AF410 D_800AF410_knockbackTable[];
 
 extern void Zako_CheckHit_800529C0(void);
 extern s16 Zako_MoveGetGround_800527AC(Zako *);
@@ -52,7 +52,7 @@ u16 Zako_UpdateKnockback_80052A44(Zako *obj) {
             if (D_800E7890_zakoCtl.unk19 == 1)
                 t = v + D_800E7890_zakoCtl.unk1D;
             else
-                t = v + D_800AF410[obj->kbIndex].unk2;
+                t = v + D_800AF410_knockbackTable[obj->kbIndex].unk2;
             obj->velY = t;
             break;
         case 5:

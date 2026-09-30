@@ -23,7 +23,7 @@ typedef struct {
     u8 unkA2;
 } State;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern State D_800F51E0_gadgets;
 extern u32 D_800B27F4[];
 extern s8 D_800EC392_heldGadget;
@@ -38,8 +38,8 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
     s32 y;
     s32 n;
 
-    ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx] + 0x4000);
-    p = D_800EC410.prim;
+    ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
+    p = D_800EC410_game.prim;
     x = D_800F51E0_gadgets.unk98;
     for (i = 0, y = 0x5A; i < 3; i++, y += 12) {
         p->code = 0x65;
@@ -105,5 +105,5 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
     if (D_800F51E0_gadgets.unk9A > 0) {
         D_800F51E0_gadgets.unk9A--;
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

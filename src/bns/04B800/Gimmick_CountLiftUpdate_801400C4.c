@@ -18,8 +18,8 @@ typedef struct Ctrl {
     s16 unk16;
 } Ctrl;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern s16 D_80141B3C;
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
@@ -34,9 +34,9 @@ s32 Gimmick_CountLiftUpdate_801400C4(Ctrl *p) {
     u16 t;
 
     val = 0;
-    sp = &D_800EC410.roomObjs[p->unk4];
+    sp = &D_800EC410_game.roomObjs[p->unk4];
     if (p->unk8 >= 0) {
-        ep = &D_800EC410.spawnEntries[p->unk8];
+        ep = &D_800EC410_game.spawnEntries[p->unk8];
         val = ep->count;
     }
 
@@ -96,13 +96,13 @@ s32 Gimmick_CountLiftUpdate_801400C4(Ctrl *p) {
     sp->baseY = p->unk14 + p->unk10 * p->unk12;
     sp->phase = 0;
     if (idx >= 0) {
-        D_800B4E24[idx].posY = p->unk14 + p->unk10 * p->unk12;
+        D_800B4E24_roomModels[idx].posY = p->unk14 + p->unk10 * p->unk12;
     }
     if (p->unk16 >= 0) {
-        ep = &D_800EC410.spawnEntries[p->unk16];
+        ep = &D_800EC410_game.spawnEntries[p->unk16];
         idx = ep->unkC;
         if (idx >= 0) {
-            D_800B4E24[idx].posY = ep->unk8 + p->unk10 * p->unk12;
+            D_800B4E24_roomModels[idx].posY = ep->unk8 + p->unk10 * p->unk12;
         }
     }
     return 0;

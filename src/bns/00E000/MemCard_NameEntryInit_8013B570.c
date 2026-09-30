@@ -22,8 +22,8 @@ extern s16 D_8013C560[];
 extern s16 D_8013C5F0[];
 extern u8 D_8013C5E0[];
 extern u16 D_8013AF78;
-extern Struct800E1940 D_800E1940[];
-extern Struct800E3940 D_800E3940;
+extern Struct800E1940 D_800E1940_cardFile[];
+extern Struct800E3940 D_800E3940_card;
 extern u8 *MemCard_GetDefaultName_8013FD74(void);
 
 s32 MemCard_NameEntryInit_8013B570(void) {
@@ -40,7 +40,7 @@ s32 MemCard_NameEntryInit_8013B570(void) {
     D_8013C560[3] = -1;
     D_8013C560[4] = -1;
     D_8013C5D4 = D_8013AF78;
-    if (D_800E1940[D_800E3940.unk6].unk198[0] == 0) {
+    if (D_800E1940_cardFile[D_800E3940_card.unk6].unk198[0] == 0) {
         p = MemCard_GetDefaultName_8013FD74();
         p[4] = i + 0x6B;
         for (i = 0; i < 16; i++) {
@@ -48,7 +48,7 @@ s32 MemCard_NameEntryInit_8013B570(void) {
         }
     } else {
         for (i = 0; i < 16; i++) {
-            D_8013C5E0[i] = D_800E1940[D_800E3940.unk6].unk198[i];
+            D_8013C5E0[i] = D_800E1940_cardFile[D_800E3940_card.unk6].unk198[i];
         }
     }
     for (i = 4; i >= 0; i--) {

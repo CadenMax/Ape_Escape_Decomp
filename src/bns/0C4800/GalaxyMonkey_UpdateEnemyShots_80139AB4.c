@@ -25,16 +25,16 @@ typedef struct {
     u32 wh;
 } Packet;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Particle *D_8013FD24;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
 void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
-    Packet *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
-    u32 frame = D_800EC410.frame >> 2;
+    Packet *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
+    u32 frame = D_800EC410_game.frame >> 2;
     Particle *q;
     SVECTOR v;
     VECTOR unused;
@@ -70,5 +70,5 @@ void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
             p++;
         }
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

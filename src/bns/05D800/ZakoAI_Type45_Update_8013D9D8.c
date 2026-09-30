@@ -11,7 +11,7 @@ typedef struct {
     u8 unk1;
 } Counter;
 
-extern Counter D_800E7860;
+extern Counter D_800E7860_zakoGen;
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
@@ -88,7 +88,7 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
         Obj_ApplyVelocity_80055510(obj);
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             Sound_FreeLoopSlot_800881F8(obj->loopSE);
-            D_800E7860.unk1--;
+            D_800E7860_zakoGen.unk1--;
             Zako_Kill_80051EB8(obj, 0);
         }
         break;

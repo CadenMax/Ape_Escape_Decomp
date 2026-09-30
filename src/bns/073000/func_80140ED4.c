@@ -17,8 +17,8 @@ typedef struct Anim {
     /* 0x00 */ s8 pad0[0xC];
 } Anim;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern Anim D_801414C8[];
 
 extern void Effect_SpawnChunks_80070310(RoomObj *, Anim *);
@@ -32,7 +32,7 @@ s32 func_80140ED4(Msg *arg0) {
     u16 count;
 
     msg = arg0;
-    actor = &D_800EC410.roomObjs[msg->unk4];
+    actor = &D_800EC410_game.roomObjs[msg->unk4];
     switch (msg->unk2) {
     case 0:
         count = msg->unk6 + 1;
@@ -41,7 +41,7 @@ s32 func_80140ED4(Msg *arg0) {
             msg->unk2 = 1;
             temp = actor->model;
             if (temp >= 0) {
-                D_800B4E24[temp].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[temp].areaMask = 0xFFFF;
             }
             actor->flags = (actor->flags & 0xFFF0) | 2;
         }

@@ -24,7 +24,7 @@ typedef struct Struct5242CB {
 
 extern Struct7890 D_800E7890_zakoCtl;
 extern s8 D_800E78AF;
-extern StructAF410 D_800AF410[];
+extern StructAF410 D_800AF410_knockbackTable[];
 
 extern void Zako_StartKnockback_800522C8(Zako *, void *, s16, s16);
 
@@ -57,7 +57,7 @@ void Zako_ApplyKnockback_8005242C(Zako *arg0, Struct5242CB *arg1) {
         }
         var_a2 = 0x23;
         if (arg0->kbMode == 4) {
-            entry = &D_800AF410[arg0->kbIndex];
+            entry = &D_800AF410_knockbackTable[arg0->kbIndex];
             var_a2 = (s8) entry->unk0;
             var_a3 = (entry->unk1 << 12) / 360;
         } else {

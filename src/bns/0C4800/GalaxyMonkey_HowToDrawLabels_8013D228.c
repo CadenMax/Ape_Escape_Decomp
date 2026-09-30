@@ -36,7 +36,7 @@ typedef struct {
     s16 unk6;
 } Obj;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Cursor D_8013FD70;
 extern Obj D_8013FD30;
 extern s32 D_8013FD74;
@@ -55,7 +55,7 @@ extern void GalaxyMonkey_DrawText_801383A8(s32, s32, u8 *, s32);
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
-    u8 *prim = D_800EC410.prim;
+    u8 *prim = D_800EC410_game.prim;
     s32 i;
     s32 j;
     s32 x, y;
@@ -66,8 +66,8 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
         y = D_8013FD70.y;
         for (i = 0; i < 3; i++) {
             LineF5 *p = (LineF5 *)prim;
-            s = func_8002FB70((D_800EC410.frame + i * 2) << 5) >> 7;
-            c = func_8002FC40((D_800EC410.frame + i * 2) << 5) >> 7;
+            s = func_8002FB70((D_800EC410_game.frame + i * 2) << 5) >> 7;
+            c = func_8002FC40((D_800EC410_game.frame + i * 2) << 5) >> 7;
             p->len = 7;
             *(u32 *)&p->r0 = (i + 2) << 13;
             p->code = 0x4C;
@@ -81,12 +81,12 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
             p->x3 = x + s;
             p->y3 = y - c;
             p->code |= 2;
-            addp(D_800EC410.ot, p);
+            addp(D_800EC410_game.ot, p);
             prim += sizeof(LineF5);
         }
     }
-    D_800EC410.prim = prim;
-    if (D_800EC410.frame <= 0x680) {
+    D_800EC410_game.prim = prim;
+    if (D_800EC410_game.frame <= 0x680) {
         for (j = 0; j < 3; j++) {
             if (j == 2) {
                 if (D_8013FD30.unk6 == 0) {
@@ -113,14 +113,14 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
             ((LineF2 *)prim)->y0 = y - 0x20;
             ((LineF2 *)prim)->x1 = x;
             ((LineF2 *)prim)->y1 = y;
-            { u32 *ot = D_800EC410.ot; do { u32 _t = getaddr24(ot); setaddr24m(ot, (u32)prim << 8); setaddr24(prim, _t); } while (0); }
+            { u32 *ot = D_800EC410_game.ot; do { u32 _t = getaddr24(ot); setaddr24m(ot, (u32)prim << 8); setaddr24(prim, _t); } while (0); }
             prim += sizeof(LineF2);
         }
         ((Mode *)prim)->len = 1;
         ((Mode *)prim)->code = 0xE1000220;
-        addp(D_800EC410.ot, prim);
+        addp(D_800EC410_game.ot, prim);
         prim += sizeof(Mode);
-        D_800EC410.prim = prim;
+        D_800EC410_game.prim = prim;
         GalaxyMonkey_SetTextPalette_80138390(2);
         GalaxyMonkey_DrawText_801383A8(0x40, 0x94, D_8013EF30, 0x808080);
         GalaxyMonkey_DrawText_801383A8(0x1C, 0x88, D_8013EF38, 0x808080);

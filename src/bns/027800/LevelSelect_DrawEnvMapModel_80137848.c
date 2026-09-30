@@ -9,9 +9,9 @@ typedef struct {
     u8  unk_3F4;
 } Scratch;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E7DC0;
+extern MATRIX D_800E7DC0_projVerts;
 
 extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void func_80030BF0(void *a, MATRIX *m);
@@ -35,7 +35,7 @@ void LevelSelect_DrawEnvMapModel_80137848(SVECTOR *pos, void *arg1, void *arg2) 
     m.t[1] = pos->vy;
     func_80030BF0(arg1, &m);
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    Model_ProjectRigid_800161E0(arg2, &m, &D_800E7DC0);
+    Model_ProjectRigid_800161E0(arg2, &m, &D_800E7DC0_projVerts);
     Model_EnvMapUVsRigid_80016D80(arg2);
-    Model_DrawEnvMap_8001CE74(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, arg2);
+    Model_DrawEnvMap_8001CE74(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, arg2);
 }

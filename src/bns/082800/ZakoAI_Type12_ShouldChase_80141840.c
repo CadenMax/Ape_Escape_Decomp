@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 D_800EC2C8;
+extern s32 D_800EC2C8_playerPosY;
 extern s32 D_80144850;
 
 extern s32 Zako_SeesPlayerFromHome_80056694(Zako *, s32, s32);
@@ -12,7 +12,7 @@ s32 ZakoAI_Type12_ShouldChase_80141840(Zako *arg0, s32 arg1) {
     u32 temp_s1;
     u8 temp_s2;
 
-    temp_s1 = (D_800EC2C8 < D_80144850) ^ 1;
+    temp_s1 = (D_800EC2C8_playerPosY < D_80144850) ^ 1;
     temp_s2 = temp_s1;
     if (arg1 != 0) {
         var_s0 = 0;

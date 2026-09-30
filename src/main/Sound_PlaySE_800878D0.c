@@ -7,7 +7,7 @@ typedef struct SoundEntry {
     s16 unk6;
 } SoundEntry;
 
-extern SoundEntry D_800B2DC8[];
+extern SoundEntry D_800B2DC8_seTable[];
 extern s16 D_800BF730_sound[];
 extern u8 D_800A630C[];
 
@@ -16,7 +16,7 @@ extern s32 Sound_MarkPlayedThisFrame_800886D4(s32, s16, s32);
 extern s16 Snd_PlaySE_800A3238(s32, s32, s32);
 extern void func_800A3800(void *, s32, s32, s32);
 
-// Starts sound effect `id` from the SE table D_800B2DC8 and returns the voice
+// Starts sound effect `id` from the SE table D_800B2DC8_seTable and returns the voice
 // it got (or -1 / 0 when it cannot play). Evidence: the Sound Test
 // (bns.00B800) passes the selected "SE [n]" straight to this and prints the
 // result as "V[n]". Menus call it on every cursor move / confirm / cancel.
@@ -28,7 +28,7 @@ s32 Sound_PlaySE_800878D0(s32 id) {
     s16 temp;
 
     tbl = D_800BF730_sound;
-    base = D_800B2DC8;
+    base = D_800B2DC8_seTable;
     p = &base[id];
     if (tbl[p->unk0] < 0) {
         return -1;

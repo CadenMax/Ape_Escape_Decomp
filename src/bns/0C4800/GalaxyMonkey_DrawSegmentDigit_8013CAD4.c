@@ -13,15 +13,15 @@ typedef struct {
     u32 code;
 } Mode;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u32 D_8013F3BC[];
 extern u8 D_8013F36C[][8];
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void GalaxyMonkey_DrawSegmentDigit_8013CAD4(s32 digit, s32 x, s32 y, s32 shift) {
-    PolyF4 *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
+    PolyF4 *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
     s32 i;
 
     for (i = 0; i < 10; i++) {
@@ -45,5 +45,5 @@ void GalaxyMonkey_DrawSegmentDigit_8013CAD4(s32 digit, s32 x, s32 y, s32 shift) 
     ((Mode *)p)->code = 0xE1000220;
     addp(ot, p);
     p = (PolyF4 *)((Mode *)p + 1);
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void func_8002E540(s32);
 extern void Cutscene_PlayScene_80136074(s32);
@@ -11,7 +11,7 @@ extern void Cd_Manage_800125B8(void);
 extern void func_80096620(s32);
 extern void Save_SetProgressByte_80096440(s32, s32);
 
-// Story cutscenes (mode 0x1A; module bns.000000). Plays scene D_800EC410+0x8162
+// Story cutscenes (mode 0x1A; module bns.000000). Plays scene D_800EC410_game+0x8162
 // with Cutscene_PlayScene_80136074, then routes by scene: 0 -> mode 8 room 1 (NEW GAME
 // intro, then the Ancient Plain briefing; checked in PCSX-Redux), 1 / 5 ->
 // Time Station, 2 -> title (set by the boot sequence), 3 -> play room 0x4E,
@@ -19,7 +19,7 @@ extern void Save_SetProgressByte_80096440(s32, s32);
 // River), 8 -> play room 0x56.
 s32 Cutscene_Main_80137B40(void) {
     func_8002E540(2);
-    Cutscene_PlayScene_80136074(D_800EC410.cutscene);
+    Cutscene_PlayScene_80136074(D_800EC410_game.cutscene);
     Load_StartTable_80011104(0, 0xC);
     for (;;) {
         if (Load_Poll_800116C0() != 0) {
@@ -28,21 +28,21 @@ s32 Cutscene_Main_80137B40(void) {
         Cd_Manage_800125B8();
         func_8002E540(2);
     }
-    switch (D_800EC410.cutscene) {
+    switch (D_800EC410_game.cutscene) {
     case 0:
-        D_800EC410.gameMode = 8;
-        D_800EC410.room = 1;
+        D_800EC410_game.gameMode = 8;
+        D_800EC410_game.room = 1;
         break;
     case 1:
-        D_800EC410.gameMode = 0xD;
+        D_800EC410_game.gameMode = 0xD;
         func_80096620(1);
         break;
     case 2:
-        D_800EC410.gameMode = 3;
+        D_800EC410_game.gameMode = 3;
         break;
     case 3:
-        D_800EC410.gameMode = 0xB;
-        D_800EC410.room = 0x4E;
+        D_800EC410_game.gameMode = 0xB;
+        D_800EC410_game.room = 0x4E;
         Load_StartTable_80011104(1, 0x4E);
         for (;;) {
             if (Load_Poll_800116C0() != 0) {
@@ -53,24 +53,24 @@ s32 Cutscene_Main_80137B40(void) {
         }
         break;
     case 4:
-        D_800EC410.gameMode = 0x1D;
+        D_800EC410_game.gameMode = 0x1D;
         func_80096620(4);
         break;
     case 5:
-        D_800EC410.gameMode = 0xD;
+        D_800EC410_game.gameMode = 0xD;
         func_80096620(5);
         break;
     case 6:
-        D_800EC410.gameMode = 0x23;
+        D_800EC410_game.gameMode = 0x23;
         break;
     case 7:
         Save_SetProgressByte_80096440(0xB, 5);
-        D_800EC410.gameMode = 0xA;
-        D_800EC410.room = 6;
+        D_800EC410_game.gameMode = 0xA;
+        D_800EC410_game.room = 6;
         break;
     case 8:
-        D_800EC410.gameMode = 0xB;
-        D_800EC410.room = 0x56;
+        D_800EC410_game.gameMode = 0xB;
+        D_800EC410_game.room = 0x56;
         Load_StartTable_80011104(1, 0x56);
         for (;;) {
             if (Load_Poll_800116C0() != 0) {

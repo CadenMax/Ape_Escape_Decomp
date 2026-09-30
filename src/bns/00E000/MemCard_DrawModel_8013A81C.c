@@ -11,9 +11,9 @@ typedef struct {
 
 extern VECTOR D_8013ADF8;
 extern void func_80030E80(MATRIX *, VECTOR *);
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E7DC0;
+extern MATRIX D_800E7DC0_projVerts;
 
 extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void func_80030BF0(void *a, MATRIX *m);
@@ -44,7 +44,7 @@ void MemCard_DrawModel_8013A81C(SVECTOR *pos, void *arg1, Model *arg2, s32 arg3)
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    RoomModel_Project_8001610C(arg2, &m, &D_800E7DC0);
+    RoomModel_Project_8001610C(arg2, &m, &D_800E7DC0_projVerts);
     count = arg2->header->count;
     colors = arg2->colors;
     for (i = 0; i < count; i++) {
@@ -53,5 +53,5 @@ void MemCard_DrawModel_8013A81C(SVECTOR *pos, void *arg1, Model *arg2, s32 arg3)
         gte_cc();
         gte_strgb(&dst[i]);
     }
-    Model_EmitPrims_800180D8(D_800EC410.db[D_800EC410.bufIdx].ot, data, &D_800E7DC0);
+    Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
 }

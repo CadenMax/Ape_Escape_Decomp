@@ -20,8 +20,8 @@ typedef struct {
     s16 x3, y3;
 } PolyG4T;
 
-extern Game D_800EC410;
-extern PolyG4T *D_800EC414;
+extern Game D_800EC410_game;
+extern PolyG4T *D_800EC414_gamePrim;
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -38,8 +38,8 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     s32 bx, by;
     s32 ax14, ay14, bx12, by12;
 
-    p = D_800EC410.prim;
-    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = D_800EC410_game.prim;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     d.vx = b->vx - a->vx;
     d.vy = b->vy - a->vy;
     d.vz = 0;
@@ -179,5 +179,5 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->y2 = p->y3 + bx;
     addp(ot, p);
     p++;
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

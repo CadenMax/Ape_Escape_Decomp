@@ -8,16 +8,16 @@
 // same, only the addresses differ. One header serves all three images:
 //
 //                        main          mini1         mini2
-//   SndSeq  seq[24]      D_800F5B80    D_8017EBB8    D_8016F3F8
-//   SndVoice voice[24]   D_800E08B0    D_8017DB30    D_8016E370
-//   SndCtl  ctl          D_800F7680    D_801806C0    D_80170F00
+//   SndSeq  seq[24]      D_800F5B80_sndSeqs    D_8017EBB8    D_8016F3F8
+//   SndVoice voice[24]   D_800E08B0_sndVoices    D_8017DB30    D_8016E370
+//   SndCtl  ctl          D_800F7680_sndCtl    D_801806C0    D_80170F00
 //
 // A sequence slot plays a BGM sequence ("SSsq" data) or a sound effect (a program
 // in an "SShd" bank). Each note it keys takes a voice. The voice array index is
 // the SPU voice number.
 //
-// main also has alias symbols inside SndCtl (D_800F7688 = bank,
-// D_800F769C = dmaBusy, D_800F76B0 = reverbType, D_800F76B2 = mono). Keep those as
+// main also has alias symbols inside SndCtl (D_800F7688_sndBank = bank,
+// D_800F769C_sndDmaBusy = dmaBusy, D_800F76B0_sndReverbType = reverbType, D_800F76B2_sndMono = mono). Keep those as
 // they are: changing the symbol can change how the compiler shares address loads.
 
 // Volume fades of one sequence (SndSeq.fade). Rows 0-4 are per MIDI channel,
@@ -58,7 +58,7 @@ typedef struct SndSeq {
     u8 seProg;              // 0x1D SE program (Snd_StartSE_8009EA20 arg1)
     u8 pad1E;
     u8 seKey;               // 0x1F SE key within the program (Snd_StartSE_8009EA20 arg2)
-    u8 bank;                // 0x20 index into the bank table D_800E1240
+    u8 bank;                // 0x20 index into the bank table D_800E1240_sndBanks
     u8 toneLo;              // 0x21 first tone tried for a note on (Snd_EvNoteOn_8009C85C)
     u8 pad22;
     u8 toneHi;              // 0x23 last tone tried
@@ -139,7 +139,7 @@ typedef struct SndVoice {
     u16 volProg;            // 0x2A program volume
     u16 volVel;             // 0x2C velocity curve (D_800E1920[velocity + 2])
     u16 volTone;            // 0x2E tone volume (tone +0xB)
-    u16 panL;               // 0x30 pan law left (D_800B4250)
+    u16 panL;               // 0x30 pan law left (D_800B4250_panTable)
     u16 panR;               // 0x32 pan law right
     u16 unk34;              // 0x34 channel volume byte at note on (not read back)
     u16 fine;               // 0x36 tone fine tune, used as s8 (tone +3)
@@ -186,7 +186,7 @@ typedef struct SndCtl {
     u16 noiseOnLo;          // 0x14 written to SPU NON (0x1F801D94)
     u16 noiseOnHi;          // 0x16
     s32 spuEvent;           // 0x18 OpenEvent(HwSPU) handle (Snd_Init_800A14CC)
-    u16 dmaBusy;            // 0x1C an SPU DMA is running (Snd_StartSpuDma_800A132C); D_800F769C
+    u16 dmaBusy;            // 0x1C an SPU DMA is running (Snd_StartSpuDma_800A132C); D_800F769C_sndDmaBusy
     u8 sePending;           // 0x1E the next SE takes sePitch / seVolL / seVolR (Snd_PlaySEEx_800A3298)
     u8 seReverb;            // 0x1F the next SE forces reverb (SE id bit 7)
     u16 sePitch;            // 0x20
@@ -198,10 +198,10 @@ typedef struct SndCtl {
     u16 fadeInVol;          // 0x2A volume to reach
     u16 fadeOutL;           // 0x2C volume at the start of a fade out
     u16 fadeOutR;           // 0x2E
-    u16 reverbType;         // 0x30 0 = off (Snd_SetReverbType_800A2110); D_800F76B0
-    u16 mono;               // 0x32 mix left and right (Snd_MonoMix_800A1254); D_800F76B2
-    u8 dmaCallbackOn;       // 0x34 call D_800B4EAC after the transfer queue drains
-    u8 dmaQueued;           // 0x35 transfers waiting in D_800E1840 (max 0x20)
+    u16 reverbType;         // 0x30 0 = off (Snd_SetReverbType_800A2110); D_800F76B0_sndReverbType
+    u16 mono;               // 0x32 mix left and right (Snd_MonoMix_800A1254); D_800F76B2_sndMono
+    u8 dmaCallbackOn;       // 0x34 call D_800B4EAC_sndDmaCallback after the transfer queue drains
+    u8 dmaQueued;           // 0x35 transfers waiting in D_800E1840_sndDmaQueue (max 0x20)
     u16 keyOnLo;            // 0x36 all slots' key-on bits this tick, written to SPU KON
     u16 keyOnHi;            // 0x38
     u16 keyOffLo;           // 0x3A written to SPU KOFF

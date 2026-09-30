@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern void PlayerAct_AimRightStick_800661F8(void);
-extern u16 D_800EC32E;
+extern u16 D_800EC32E_playerAnimSpeed;
 
 typedef struct {
     u8 unk00[0x62];
@@ -12,6 +12,6 @@ void PlayerAct_SwingStart_80066550(void) {
     volatile ScratchPad *sp = (volatile ScratchPad *)0x1F800000;
     PlayerAct_AimRightStick_800661F8();
     if (sp->unk62 & 4) {
-        D_800EC32E = 0x800;
+        D_800EC32E_playerAnimSpeed = 0x800;
     }
 }

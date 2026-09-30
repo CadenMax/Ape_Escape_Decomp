@@ -8,7 +8,7 @@ typedef struct {
     u8 pad1[0x18];
 } Struct11A2C;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s8 D_800A85E8_minigameFiles[];
 
 extern u16 *Save_MinigameData_800119F4(s32);
@@ -40,10 +40,10 @@ s32 Minigame_Run_80011A2C(s32 arg0) {
     src = Save_MinigameData_800119F4(arg0);
     buf = (u16 *)0x1F800000;
     buf[0] = 0;
-    if (D_800EC410.stereo != 0) {
+    if (D_800EC410_game.stereo != 0) {
         buf[0] = 1;
     }
-    if (D_800EC410.vibration != 0) {
+    if (D_800EC410_game.vibration != 0) {
         buf[0] |= 2;
     }
     for (i = 0; i < 0x40; i++) {
@@ -60,14 +60,14 @@ s32 Minigame_Run_80011A2C(s32 arg0) {
     func_800284E4(0);
     Game_InitSystem_8005CD70();
     if (buf[0] & 1) {
-        D_800EC410.stereo = 1;
+        D_800EC410_game.stereo = 1;
     } else {
-        D_800EC410.stereo = 0;
+        D_800EC410_game.stereo = 0;
     }
     if (buf[0] & 2) {
-        D_800EC410.vibration = 1;
+        D_800EC410_game.vibration = 1;
     } else {
-        D_800EC410.vibration = 0;
+        D_800EC410_game.vibration = 0;
     }
     src = Save_MinigameData_800119F4(arg0);
     for (i = 0; i < 0x40; i++) {
@@ -75,6 +75,6 @@ s32 Minigame_Run_80011A2C(s32 arg0) {
     }
     Sound_RestoreVolume_800865D4();
     Load_NowLoading_80011754();
-    D_800EC410.gameMode = 3;
+    D_800EC410_game.gameMode = 3;
     return 0;
 }

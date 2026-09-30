@@ -6,14 +6,14 @@ typedef struct {
     s16 x, y, w, h;
 } Rect;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_80139B50;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern void func_8002B3A0(void *, Rect *, s32, s32);
 
 static inline u16 rnd(void) {
-    D_800AE9D0 = D_800AE9D0 * 5 + 1;
-    return D_800AE9D0 >> 8;
+    D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+    return D_800AE9D0_rand1 >> 8;
 }
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -28,17 +28,17 @@ void Results_DrawScanlines_801386B8(void) {
     s32 t, lim, off;
     s32 amp;
 
-    p = D_800EC410.prim;
-    yoff = (D_800EC410.bufIdx != 0) << 8;
+    p = D_800EC410_game.prim;
+    yoff = (D_800EC410_game.bufIdx != 0) << 8;
     r.x = 0;
     r.y = yoff + 0xFE;
     r.w = 0x180;
     r.h = 1;
-    ot = D_800EC410.ot;
+    ot = D_800EC410_game.ot;
     func_8002B3A0(p, &r, 0, yoff + 0xFF);
     addp(ot, p);
     p += 0x18;
-    c = 0x104 - D_800EC410.frame % 300;
+    c = 0x104 - D_800EC410_game.frame % 300;
     for (i = 1; i < 0x100; i += 2) {
         d = c - i;
         if (d < 0) {
@@ -64,7 +64,7 @@ void Results_DrawScanlines_801386B8(void) {
         addp(ot, p);
         p += 0x30;
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
     t = D_80139B50;
     D_80139B50 = t - 1;
     if (t >= 11) {
@@ -77,7 +77,7 @@ void Results_DrawScanlines_801386B8(void) {
             D_80139B50 = (u16)(rnd() % 200) + 20;
         }
     }
-    y = (D_800EC410.bufIdx != 0) << 8;
+    y = (D_800EC410_game.bufIdx != 0) << 8;
     for (j = 0; j < 0x100; j += 2, y += 2) {
         if ((u16)(rnd() % 100) <= lim) {
             off = rnd() % amp + amp / 2;
@@ -115,5 +115,5 @@ void Results_DrawScanlines_801386B8(void) {
             }
         }
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

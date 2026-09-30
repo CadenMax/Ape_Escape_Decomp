@@ -10,7 +10,7 @@ typedef struct Cell {
 } Cell;
 
 extern Cell *D_80138568;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 func_8002FB70(s32);
 
 void Credits_UpdateMeshColours_8013748C(void) {
@@ -25,7 +25,7 @@ void Credits_UpdateMeshColours_8013748C(void) {
 
     i = 12;
     p = D_80138568 + 0xB0;
-    f = D_800EC410.gameMode == 0x1E;
+    f = D_800EC410_game.gameMode == 0x1E;
     do {
         x = 0;
         do {
@@ -56,16 +56,16 @@ void Credits_UpdateMeshColours_8013748C(void) {
         c--;
     } while (i >= 0);
 
-    if (D_800EC410.frame & 0xFF) {
-        v = D_800EC410.frame << 5;
+    if (D_800EC410_game.frame & 0xFF) {
+        v = D_800EC410_game.frame << 5;
         for (i = 0; i < 16; i++) {
             p[i].col.w += (((func_8002FB70(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 8;
         }
-        v = (D_800EC410.frame << 5) + 0x555;
+        v = (D_800EC410_game.frame << 5) + 0x555;
         for (i = 0; i < 16; i++) {
             p[i].col.w += ((func_8002FB70(v + (i << 8)) + 0x1000) >> 6) & 0xFF;
         }
-        v = (D_800EC410.frame << 5) + 0xAAA;
+        v = (D_800EC410_game.frame << 5) + 0xAAA;
         for (i = 0; i < 16; i++) {
             p[i].col.w += ((((func_8002FB70(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 16);
         }

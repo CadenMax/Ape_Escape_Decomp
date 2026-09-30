@@ -11,7 +11,7 @@ typedef struct Target {
 } Target;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Target *D_800B4DB8;
+extern Target *D_800B4DB8_monkeyTarget;
 extern u8 D_800AECD4;
 
 extern s32 Weapon_Spawn_80059324(SVECTOR *a, Monkey *b, s32 c, void *d);
@@ -29,9 +29,9 @@ void Monkey_SpawnWeapon_80033CEC(s32 arg0) {
         sp10.vy = D_800B4DC8_curMonkey->posY - 0xC8;
         sp10.vz = D_800B4DC8_curMonkey->posZ;
     }
-    sp18.vx = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->posX;
-    sp18.vy = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->posY;
-    sp18.vz = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->posZ;
+    sp18.vx = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
+    sp18.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
+    sp18.vz = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
     if (arg0 == 6) {
         Weapon_Spawn_80059324(&sp10, D_800B4DC8_curMonkey, arg0, (void *) (u8) (D_800AECD4++ % 5));
     } else {

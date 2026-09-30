@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern s16 D_8013AF7E;
-extern s16 D_800E3944;
+extern s16 D_800E3944_cardOp;
 extern s32 D_8013F2C4;
 extern s32 D_8013F2B8;
 extern s32 D_8013F2C0;
@@ -89,14 +89,14 @@ s32 MemCard_PocketUpdate_8013D258(void) {
         break;
     case 18:
     case 30:
-        if (D_800E3944 != 11) {
+        if (D_800E3944_cardOp != 11) {
             MemCard_DrawChecking_8013FF2C(0);
         } else {
             func_8014019C();
         }
         MemCard_DrawMainWindow_80139A54(4);
         MemCard_DrawBackground_80139A80();
-        if (D_800E3944 != 11) {
+        if (D_800E3944_cardOp != 11) {
             break;
         }
         if (!MemCard_ConfirmPressed_8013A418()) {

@@ -17,16 +17,16 @@ typedef struct Entity801430B0 {
     s16 unk16;
 } Entity801430B0;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 Sound_PlayLooped_800879B8(s32 arg0, s32 arg1);
 
 s32 Gimmick_ZapBarrierInit_801430B0(Entity801430B0 *arg0) {
     RoomObj *temp;
     SpawnEntry *temp2;
 
-    temp = &D_800EC410.roomObjs[arg0->unk4];
+    temp = &D_800EC410_game.roomObjs[arg0->unk4];
     temp->flags |= 0x8000;
-    temp2 = &D_800EC410.spawnEntries[arg0->unk8];
+    temp2 = &D_800EC410_game.spawnEntries[arg0->unk8];
     if (temp2->state == 1) {
         arg0->unk2 = 2;
     } else {

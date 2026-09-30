@@ -22,9 +22,9 @@ typedef struct Thing {
     /* 0x82 */ s16 flag;
 } Thing;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Thing D_80144688[];
-extern s32 D_800E7DC0;
+extern s32 D_800E7DC0_projVerts;
 
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
@@ -68,7 +68,7 @@ void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *arg0) {
             func_80030FC0(&p->rx, p->unk14);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
-            Model_DrawEnvOrLit_80016EDC(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
+            Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
             Effect_Spawn_80069918(7, &sp10);
             Effect_SpawnSmoke_8006D5A8(&sp10);
         }

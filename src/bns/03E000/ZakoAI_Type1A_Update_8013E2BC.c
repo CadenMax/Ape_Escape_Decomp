@@ -25,7 +25,7 @@ extern void ZakoAI_Type1A_Fire_8013DF40(Zako *);
 extern void ZakoAI_Type1A_ApplyStackState_8013E1A0(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 
-// ZAKO type 0x1A (D_800AF430[0x1A] and [0x2B]): one segment of the type-0x20 stack; spins with it and fires shots (D_80141418, 32 x 0x14).
+// ZAKO type 0x1A (D_800AF430_zakoHandlers[0x1A] and [0x2B]): one segment of the type-0x20 stack; spins with it and fires shots (D_80141418, 32 x 0x14).
 void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
     Zako *o = &D_800E6A20_zako[obj->parent];
     u32 f;

@@ -16,15 +16,15 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 
-extern Game D_800EC410;
-extern Dot *D_800EC414;
+extern Game D_800EC410_game;
+extern Dot *D_800EC414_gamePrim;
 
 // Draws 300 white dots at pseudo-random screen positions (a starfield or
 // noise effect). Nothing in this module calls it.
 void LevelSelect_DrawDots_80138848(void) {
     s32 state = 0, i = 0;
-    Dot *p = D_800EC410.prim;
-    DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    Dot *p = D_800EC410_game.prim;
+    DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     Tag *ot = &buf->ot[4095];
 
     do {
@@ -42,5 +42,5 @@ void LevelSelect_DrawDots_80138848(void) {
         p++;
         i++;
     } while (i < 300);
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

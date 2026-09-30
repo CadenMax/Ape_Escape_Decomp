@@ -8,16 +8,16 @@ typedef struct {
     s16 w, h;
 } TILE;
 
-extern Game D_800EC410;
-extern TILE *D_800EC414;
+extern Game D_800EC410_game;
+extern TILE *D_800EC414_gamePrim;
 
 // Debug bar at y 0xE6, width = arg; blue under 200, yellow under 400, red above (probably a load meter). No C caller.
 void Hud_DebugBar_8005E038(s32 arg0) {
     TILE *p;
     u32 *ot;
 
-    p = D_800EC410.prim;
-    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = D_800EC410_game.prim;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     ((u8 *)p)[3] = 3;
     p->code = 0x60;
@@ -41,5 +41,5 @@ void Hud_DebugBar_8005E038(s32 arg0) {
     p->tag = (p->tag & 0xFF000000) | (*ot & 0x00FFFFFF);
     *ot = (*ot & 0xFF000000) | ((u32)p & 0x00FFFFFF);
     p++;
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

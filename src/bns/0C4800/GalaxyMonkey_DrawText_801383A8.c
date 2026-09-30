@@ -14,14 +14,14 @@ typedef struct {
     u16 clut;
 } SparkState;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern SparkState D_8013FCC0;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void GalaxyMonkey_DrawText_801383A8(s32 x, s32 y, u8 *text, s32 color) {
-    Packet *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
+    Packet *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
     u32 c;
 
     while ((c = *text) != 0) {
@@ -69,5 +69,5 @@ void GalaxyMonkey_DrawText_801383A8(s32 x, s32 y, u8 *text, s32 color) {
         text++;
         x += 12;
     }
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

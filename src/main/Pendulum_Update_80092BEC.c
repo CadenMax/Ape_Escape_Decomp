@@ -24,9 +24,9 @@ typedef struct {
     /* 0x0A */ s16 unkA;
 } Struct92BEC_Out;
 
-extern Game D_800EC410;
-extern s32 D_800EC2C8;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern s32 D_800EC2C8_playerPosY;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern s32 func_8002FC40(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
@@ -79,20 +79,20 @@ s32 Pendulum_Update_80092BEC(Struct92BEC *arg0) {
         sp10.vy = arg0->unk12;
         sp10.vz = 0;
         func_800300D0(&sp20, &sp10, &sp18);
-        sp40.unk0 = D_800B4E24[arg0->unkC].posX + sp18.vx;
-        sp40.unk2 = D_800B4E24[arg0->unkC].posY + sp18.vy;
-        sp40.unk4 = D_800B4E24[arg0->unkC].posZ + sp18.vz;
+        sp40.unk0 = D_800B4E24_roomModels[arg0->unkC].posX + sp18.vx;
+        sp40.unk2 = D_800B4E24_roomModels[arg0->unkC].posY + sp18.vy;
+        sp40.unk4 = D_800B4E24_roomModels[arg0->unkC].posZ + sp18.vz;
         sp40.unk6 = arg0->unk10;
         sp40.unk8 = arg0->unk10;
         sp40.unkA = arg0->unk10;
         Gimmick_HazardBox_80091E04(4, &sp40, arg0->unk10);
-        *(MATRIX *)D_800B4E24[arg0->unkC].mtx = sp20;
+        *(MATRIX *)D_800B4E24_roomModels[arg0->unkC].mtx = sp20;
         if (arg0->unk6 == arg0->unkA / 2) {
-            if (D_800EC410.room == 0x3C) {
-                if (D_800EC2C8 < -0xB00) {
+            if (D_800EC410_game.room == 0x3C) {
+                if (D_800EC2C8_playerPosY < -0xB00) {
                     Sound_PlaySEAt_80087AF8(0xB4, &sp40);
                 }
-            } else if (D_800EC410.room == 0x17) {
+            } else if (D_800EC410_game.room == 0x17) {
                 Sound_PlaySEAt_80087AF8(0xB2, &sp40);
             }
         }

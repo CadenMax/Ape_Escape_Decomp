@@ -1,8 +1,8 @@
 #include "ctx.h"
-extern s16 D_800E3940;
+extern s16 D_800E3940_card;
 extern void MemCard_SetState_8013784C(s32,s32);
 s32 MemCard_OnPollCard_801384D4(void) {
-    switch ((s16)(D_800E3940 + 8)) {
+    switch ((s16)(D_800E3940_card + 8)) {
     case 1: MemCard_SetState_8013784C(2,0); break;
     case 6:
     case 7: MemCard_SetState_8013784C(0x29,0); break;

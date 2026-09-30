@@ -14,8 +14,8 @@ typedef struct Actor {
     s16 unkE;
 } Actor;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Camera_Shake_80048A20(s32);
 extern void Zako_TriggerGenerator_80052D0C(s32);
@@ -31,7 +31,7 @@ s32 Gimmick_WobbleOnHitUpdate_80143FA8(Actor *arg0) {
     s32 val;
 
     var_s2 = 0;
-    ent = &D_800EC410.roomObjs[arg0->idx];
+    ent = &D_800EC410_game.roomObjs[arg0->idx];
 
     switch (arg0->state) {
     case 0:
@@ -62,14 +62,14 @@ s32 Gimmick_WobbleOnHitUpdate_80143FA8(Actor *arg0) {
         rot.vz = 0;
         rot.vx = var_s2;
         func_8002FCE0(&rot, &mtx);
-        *(MATRIX *)D_800B4E24[arg0->unkA].mtx = mtx;
+        *(MATRIX *)D_800B4E24_roomModels[arg0->unkA].mtx = mtx;
     }
     if (arg0->unkC >= 0) {
         rot.vy = 0;
         rot.vz = 0;
         rot.vx = -var_s2;
         func_8002FCE0(&rot, &mtx);
-        *(MATRIX *)D_800B4E24[arg0->unkC].mtx = mtx;
+        *(MATRIX *)D_800B4E24_roomModels[arg0->unkC].mtx = mtx;
     }
     return 0;
 }

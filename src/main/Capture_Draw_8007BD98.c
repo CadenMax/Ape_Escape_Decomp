@@ -52,19 +52,19 @@ typedef struct {
     SVECTOR *unk6C;
 } Obj6C;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Obj6C D_800EC1A0;
 extern MATRIX D_800E9F00;
-extern s32 D_800E7DC0[];
-extern UnkEC410Entry *D_800EC418;
+extern s32 D_800E7DC0_projVerts[];
+extern UnkEC410Entry *D_800EC418_gameOt;
 extern Pose D_800F5290;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800F49D0;
-extern MATRIX D_800E9D20[];
+extern MATRIX D_800E9D20_boneMats[];
 extern SVECTOR *D_800EC13C;
-extern Main D_800F5170;
+extern Main D_800F5170_captureModel;
 extern Range *D_800B4E60;
-extern s16 D_800F5234;
+extern s16 D_800F5234_captureTimer;
 extern u8 D_800AECD8[];
 extern Model D_800F46F0[];
 extern Model D_800EC200;
@@ -115,8 +115,8 @@ void Capture_Draw_8007BD98(void) {
     s32 *buf;
 
     if (Player_IsSwimming_80068BDC() != 0) {
-        Model_ProjectRigid_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
-        Model_Draw_80017CF4(D_800EC418, D_800E7DC0, &D_800EC1A0);
+        Model_ProjectRigid_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC1A0);
         i1 = 0xC;
         i2 = 0xB;
         Matrix_FromDir_8001486C(&D_800F5290.rot, &m);
@@ -129,7 +129,7 @@ void Capture_Draw_8007BD98(void) {
         pts = D_800EC1A0.unk6C;
         i0 = 2;
     } else {
-        m = D_800E9D20[15];
+        m = D_800E9D20_boneMats[15];
         func_8002FB20(&D_800F49D0);
         func_8002FB50(&D_800F49D0);
         i0 = 0;
@@ -137,49 +137,49 @@ void Capture_Draw_8007BD98(void) {
         i2 = 8;
         pts = D_800EC13C;
     }
-    if (D_800EC410.level == 0x20) {
+    if (D_800EC410_game.level == 0x20) {
         return;
     }
     func_80031250(&pts[i0], &a, &flag);
     func_80031250(&pts[i1], &b, &flag);
     func_80031250(&pts[i2], &c, &flag);
-    D_800F5170.unk5E = 0;
+    D_800F5170_captureModel.unk5E = 0;
     mid.vx = (a.vx + c.vx) / 2;
     mid.vy = (a.vy + c.vy) / 2;
     mid.vz = (a.vz + c.vz) / 2;
-    D_800F5170.unk24 = mid.vx;
-    D_800F5170.unk28 = mid.vy;
-    D_800F5170.unk2C = mid.vz;
+    D_800F5170_captureModel.unk24 = mid.vx;
+    D_800F5170_captureModel.unk28 = mid.vy;
+    D_800F5170_captureModel.unk2C = mid.vz;
     d1.vx = mid.vx - b.vx;
     d1.vy = mid.vy - b.vy;
     d1.vz = mid.vz - b.vz;
     d2.vx = a.vx - mid.vx;
     d2.vy = a.vy - mid.vy;
     d2.vz = a.vz - mid.vz;
-    D_800F5170.unk5C++;
-    if (D_800F5170.unk5C < D_800B4E60->min || D_800B4E60->max < D_800F5170.unk5C) {
-        D_800F5170.unk5C = D_800B4E60->min;
+    D_800F5170_captureModel.unk5C++;
+    if (D_800F5170_captureModel.unk5C < D_800B4E60->min || D_800B4E60->max < D_800F5170_captureModel.unk5C) {
+        D_800F5170_captureModel.unk5C = D_800B4E60->min;
     }
-    func_80030200(&d1, &D_800F5170.unk68);
-    func_80030200(&d2, &D_800F5170.unk60);
-    Matrix_FromDirUp_80014AA4(&D_800F5170.unk60, &D_800F5170.unk68, D_800F5170.unk14, 0);
-    if (D_800F5234 > 0) {
-        if (D_800F5234 < 9) {
-            k = (D_800F5234 << 12) / 9;
+    func_80030200(&d1, &D_800F5170_captureModel.unk68);
+    func_80030200(&d2, &D_800F5170_captureModel.unk60);
+    Matrix_FromDirUp_80014AA4(&D_800F5170_captureModel.unk60, &D_800F5170_captureModel.unk68, D_800F5170_captureModel.unk14, 0);
+    if (D_800F5234_captureTimer > 0) {
+        if (D_800F5234_captureTimer < 9) {
+            k = (D_800F5234_captureTimer << 12) / 9;
             sc.vz = k;
             sc.vx = k;
             sc.vy = 0x2000 - k;
-            func_800305D0(D_800F5170.unk14, &sc);
-            func_800308B0(k * 2, D_800F5170.unk14);
+            func_800305D0(D_800F5170_captureModel.unk14, &sc);
+            func_800308B0(k * 2, D_800F5170_captureModel.unk14);
         }
-        Anim_SampleEntry_80014F10(&D_800F5170, &D_800B4E60[D_800F5170.unk5E]);
-        Model_BuildBoneMats_80015524(&D_800F5170, 1);
-        Model_ProjectVerts_80016A80(&D_800F5170);
+        Anim_SampleEntry_80014F10(&D_800F5170_captureModel, &D_800B4E60[D_800F5170_captureModel.unk5E]);
+        Model_BuildBoneMats_80015524(&D_800F5170_captureModel, 1);
+        Model_ProjectVerts_80016A80(&D_800F5170_captureModel);
         t = Monkey_CaughtVariant_80032E78();
-        Model_DrawWithClut_80017DB4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800F5170, t);
+        Model_DrawWithClut_80017DB4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800F5170_captureModel, t);
         mdl2 = &D_800F46F0[D_800AECD8[t >> 6]];
-        Model_ProjectRigid_800161E0(mdl2, &D_800E9D20[mdl2->unk0->unk4], D_800E7DC0);
-        Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, mdl2);
+        Model_ProjectRigid_800161E0(mdl2, &D_800E9D20_boneMats[mdl2->unk0->unk4], D_800E7DC0_projVerts);
+        Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl2);
     }
     if (Player_IsSwimming_80068BDC() != 0) {
         mdl = &D_800EC200;
@@ -188,16 +188,16 @@ void Capture_Draw_8007BD98(void) {
         mdl = &D_800EC130;
         j = D_800B2220;
     }
-    if (D_800F5234 < 9) {
-        Model_ProjectRigid_800161E0(mdl, &m, D_800E7DC0);
-        Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, mdl);
+    if (D_800F5234_captureTimer < 9) {
+        Model_ProjectRigid_800161E0(mdl, &m, D_800E7DC0_projVerts);
+        Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl);
     } else {
-        Model_ProjectRigid_800161E0(mdl, &m, D_800E7DC0);
+        Model_ProjectRigid_800161E0(mdl, &m, D_800E7DC0_projVerts);
         for (i = 0; i < 6; i++) {
-            func_8002FB20(&D_800E9D20[j[i].unk0]);
-            func_8002FB50(&D_800E9D20[j[i].unk0]);
-            func_80031350(&j[i].unk4, &D_800E7DC0[j[i].unk2 * 2], &flag, &flag);
+            func_8002FB20(&D_800E9D20_boneMats[j[i].unk0]);
+            func_8002FB50(&D_800E9D20_boneMats[j[i].unk0]);
+            func_80031350(&j[i].unk4, &D_800E7DC0_projVerts[j[i].unk2 * 2], &flag, &flag);
         }
-        Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, mdl);
+        Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl);
     }
 }

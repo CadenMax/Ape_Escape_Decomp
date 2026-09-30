@@ -3,8 +3,8 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern u8 D_800E78A2;
+extern Game D_800EC410_game;
+extern u8 D_800E78A2_zakoGenTrigger;
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
@@ -33,15 +33,15 @@ void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
         }
         obj->state = 1;
         obj->flags.w &= ~0x40;
-        D_800EC410.roomObjs[obj->roomObj].sizeX = 0xFA;
-        D_800EC410.roomObjs[obj->roomObj].sizeZ = 0xFA;
+        D_800EC410_game.roomObjs[obj->roomObj].sizeX = 0xFA;
+        D_800EC410_game.roomObjs[obj->roomObj].sizeZ = 0xFA;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0];
         obj->flags.w |= 8;
     }
     switch (obj->state) {
     case 1:
-        if (D_800E78A2 == 1) {
+        if (D_800E78A2_zakoGenTrigger == 1) {
             obj->state = 2;
             Obj_Countdown_800558AC(obj, 0x28);
         }

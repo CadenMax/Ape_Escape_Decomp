@@ -8,17 +8,17 @@ typedef struct Scratch {
 
 #define SCRATCH ((Scratch *)0x1F800000)
 
-extern s32 D_800EC2D4;
+extern s32 D_800EC2D4_playerMoveY;
 extern void Player_AirJumpBurst_8006C5EC(void);
 
-// Player condition 38: R1/R2 pressed again while |D_800EC2D4| (player +0x34) < 0x26,
+// Player condition 38: R1/R2 pressed again while |D_800EC2D4_playerMoveY| (player +0x34) < 0x26,
 // near the top of a jump. Airborne (9, 10) goes to 53 with action 19 on it; a
 // second R1 at the apex did exactly that in PCSX-Redux (9 -> 53 -> 54).
 s32 PlayerCond_AirJumpPressed_8006573C(void) {
     s32 temp;
 
     if (((SCRATCH->unk54 & SCRATCH->unk58) & 0xA) != 0) {
-        temp = D_800EC2D4;
+        temp = D_800EC2D4_playerMoveY;
         if (temp < 0) {
             temp = -temp;
         }

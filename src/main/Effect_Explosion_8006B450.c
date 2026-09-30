@@ -7,7 +7,7 @@ typedef struct Vec8 {
     s16 pad;
 } Vec8;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_800B1FFC[];
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
@@ -34,12 +34,12 @@ void Effect_Explosion_8006B450(s16 arg0, s16 arg1, s16 arg2) {
         i++;
     } while (i < 0x10);
     for (i = 0; i < 0x10; i++) {
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        sp18.vx = (arg0 + (D_800AE9D0 >> 8)) - 0x80;
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        sp18.vy = arg1 - (D_800AE9D0 >> 8);
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        sp18.vz = (arg2 + (D_800AE9D0 >> 8)) - 0x80;
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        sp18.vx = (arg0 + (D_800AE9D0_rand1 >> 8)) - 0x80;
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        sp18.vy = arg1 - (D_800AE9D0_rand1 >> 8);
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        sp18.vz = (arg2 + (D_800AE9D0_rand1 >> 8)) - 0x80;
         Effect_Spawn_80069918(7, &sp18);
     }
     Camera_Shake_80048A20(1);

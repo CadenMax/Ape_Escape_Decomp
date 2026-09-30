@@ -8,7 +8,7 @@ typedef struct {
 } Vec3s;
 
 extern u8 D_80144AEC[];
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void Effect_SpawnRings_800702E4(Vec3s *, u8 *, s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -45,9 +45,9 @@ void ZakoAI_Type1E_GrowIn_80140C54(Zako *arg0) {
         Effect_SpawnRings_800702E4(&sp18, &D_80144AEC[0xFC], 1, 0, 0);
     }
     if (arg0->countdown < 30U) {
-        sp18.y -= ((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) * 4;
-        sp18.x += (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 4;
-        sp18.z += (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) - 0x80) * 4;
+        sp18.y -= ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 4;
+        sp18.x += (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 4;
+        sp18.z += (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 4;
         Effect_Spawn_80069918(0x112, &sp18);
     }
 }

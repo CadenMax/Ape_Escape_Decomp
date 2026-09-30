@@ -8,7 +8,7 @@ typedef struct Room {
 } Room;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Room *D_800B4DC0;
+extern Room *D_800B4DC0_monkeyNodes;
 
 extern s32 func_8002FC40(s32);
 extern void Monkey_MarkBlockedLinks_80038074(s32);
@@ -34,7 +34,7 @@ s32 Monkey_RouteAway_80038ABC(s16 arg0, s16 arg1) {
     lim = func_8002FC40(0x2AA);
     Monkey_MarkBlockedLinks_80038074((s16)D_800B4DC8_curMonkey->nodeHistory[0]);
     if (D_800B4DC8_curMonkey->alerted == 0) {
-        for (i = 0; i < D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unkB; i++) {
+        for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unkB; i++) {
             n = Monkey_NodeLink_8003388C((s16)D_800B4DC8_curMonkey->nodeHistory[0], i);
             if (n != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->nodeBlocked[i] != 1) {
                 goto pick1;
@@ -56,7 +56,7 @@ s32 Monkey_RouteAway_80038ABC(s16 arg0, s16 arg1) {
     Monkey_ScoreLinks_8003AC74((s16)D_800B4DC8_curMonkey->nodeHistory[0]);
     best = 0x2000;
     bi = -1;
-    for (i = 0; i < D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unkB; i++) {
+    for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unkB; i++) {
         n = Monkey_NodeLink_8003388C((s16)D_800B4DC8_curMonkey->nodeHistory[0], i);
         if (n == D_800B4DC8_curMonkey->avoidNode || D_800B4DC8_curMonkey->nodeBlocked[i] == 1) {
             continue;
@@ -78,10 +78,10 @@ decide:
         Monkey_PushNode_800350A0(bi);
         return 1;
     }
-    if (D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unkB == 0) {
+    if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unkB == 0) {
         return 0;
     }
-    for (i = 0; i < D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unkB; i++) {
+    for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unkB; i++) {
         n = Monkey_NodeLink_8003388C((s16)D_800B4DC8_curMonkey->nodeHistory[0], i);
         if (n != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->nodeBlocked[i] != 1) {
             goto pick3;

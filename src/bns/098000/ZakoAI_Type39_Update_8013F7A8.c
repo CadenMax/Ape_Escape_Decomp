@@ -13,9 +13,9 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-extern s32 D_800EC2C8;
+extern s32 D_800EC2C8_playerPosY;
 extern Player D_800EC2A0_player;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern s32 D_80140D50;
 extern s32 D_80140D40;
 extern u8 D_800B1DB0[];
@@ -45,8 +45,8 @@ extern void ZakoAI_Type39_SetLoopSE_8013F4D4(Zako *, s32);
 extern void ZakoAI_Type39_SignalFightEnd_8013E7A0();
 extern void Zako_Kill_80051EB8(Zako *, s32);
 
-#define RAND8() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 8)
-#define RAND9() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 9)
+#define RAND8() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
+#define RAND9() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 9)
 
 // ZAKO type 0x39, the second form of type 0x56: 14 life; charges at Spike until it hits the arena edge, then is open to hits; its death signals the end of the fight (cutscene 3).
 void ZakoAI_Type39_Update_8013F7A8(Zako *arg0) {
@@ -63,7 +63,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *arg0) {
     switch (arg0->state) {
     case 1:
         ZakoAI_Type39_Exhaust_8013F6FC(arg0);
-        if (((D_800EC2C8 - arg0->posY) < 0 ? -(D_800EC2C8 - arg0->posY) : (D_800EC2C8 - arg0->posY)) < 30 &&
+        if (((D_800EC2C8_playerPosY - arg0->posY) < 0 ? -(D_800EC2C8_playerPosY - arg0->posY) : (D_800EC2C8_playerPosY - arg0->posY)) < 30 &&
             Player_WithinXZ_80057114(arg0->posX, arg0->posZ, 0x600) == 0) {
             ZakoAI_Type39_StartTurn_8013F5F8(arg0);
         } else {
@@ -113,12 +113,12 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *arg0) {
             D_80140D50 = 1;
             Sound_PlaySE_800878D0(0x79);
             for (i = 0; i < 32; i++) {
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.x = arg0->posX + (((D_800AE9D0 >> 8) - 0x80) * 2);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.y = arg0->posY - (D_800AE9D0 >> 8);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.z = arg0->posZ + (((D_800AE9D0 >> 8) - 0x80) * 2);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.x = arg0->posX + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.y = arg0->posY - (D_800AE9D0_rand1 >> 8);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.z = arg0->posZ + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
                 Effect_Spawn_80069918(6, &v);
             }
             v.x = arg0->posX + arg0->dir.vx / 16;
@@ -152,12 +152,12 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *arg0) {
         if (arg0->animFrame == ((Entry *)arg0->animTable)[arg0->anim].unk2 - 10) {
             Zako_ShakeCamera_800553EC(arg0, 2);
             for (i = 0; i < 24; i++) {
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.x = arg0->posX + (((D_800AE9D0 >> 8) - 0x80) * 4);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.y = arg0->posY - (D_800AE9D0 >> 9);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.z = arg0->posZ + (((D_800AE9D0 >> 8) - 0x80) * 4);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.x = arg0->posX + (((D_800AE9D0_rand1 >> 8) - 0x80) * 4);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.y = arg0->posY - (D_800AE9D0_rand1 >> 9);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.z = arg0->posZ + (((D_800AE9D0_rand1 >> 8) - 0x80) * 4);
                 Effect_Spawn_80069918(0x16, &v);
                 Effect_Spawn_80069918(6, &v);
             }

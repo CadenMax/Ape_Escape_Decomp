@@ -18,7 +18,7 @@ typedef struct Sprite {
 } Sprite;
 
 extern Sprite D_801418F8;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void ZakoAI_Type6A_AimBeam_8013E3B4(Zako *);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
@@ -38,5 +38,5 @@ void ZakoAI_Type6A_UpdateBeam_8013E49C(Zako *arg0, void *arg1) {
         arg0->flags.w |= 1;
     }
     ZakoAI_Type6A_BeamGlow_8013E310(arg0, &D_801418F8, 0x78, 0x78);
-    Effect_DrawBolt_8006F2D4(arg1, &D_801418F8, (u16)D_800EC410.frame);
+    Effect_DrawBolt_8006F2D4(arg1, &D_801418F8, (u16)D_800EC410_game.frame);
 }

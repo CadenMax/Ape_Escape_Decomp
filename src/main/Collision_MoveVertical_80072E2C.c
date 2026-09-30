@@ -38,7 +38,7 @@ typedef struct {
     s16 z;
 } Vec3s;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
 extern Struct72E2C *D_800B2198;
@@ -60,7 +60,7 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
     s32 dy;
     u16 var_a1;
 
-    D_800EC410.skipAreaFloor = 1;
+    D_800EC410_game.skipAreaFloor = 1;
     temp = Ground_GetHeight_80043420(arg0->unk0, (arg0->unk4 + arg0->unk10) - ((s16)arg0->unk22 / 2), arg0->unk8);
     spA->unkC = temp;
     y = arg0->unk4;
@@ -87,12 +87,12 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
             if (arg0->unk2C != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
                 D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&
                 D_800EC2A0_player.state != 0x2D && var_a1 != 0x24 && var_a1 != 0x25 &&
-                D_800EC410.room != 0x44) {
-                if (D_800EC410.level != 0x20) {
+                D_800EC410_game.room != 0x44) {
+                if (D_800EC410_game.level != 0x20) {
                     Player_Damage_8005E720(5);
                 } else {
                     Player_SetState_80064268(0x22);
-                    if (D_800EC410.frame & 1) {
+                    if (D_800EC410_game.frame & 1) {
                         Cd_PlayXA_80011F6C(0xD);
                     } else {
                         Cd_PlayXA_80011F6C(0xF);

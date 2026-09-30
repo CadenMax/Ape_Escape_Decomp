@@ -10,10 +10,10 @@ typedef struct {
     u8 unk22;
 } Unk5390;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Unk8 D_8013A9EC;
-extern Unk5390 D_800E5390;
-extern s32 D_800E55A0;
+extern Unk5390 D_800E5390_padBufs;
+extern s32 D_800E55A0_padActionStickMode;
 extern s16 D_8013AF92;
 extern void *D_8013B230;
 extern u8 D_8013AFA4[];
@@ -52,11 +52,11 @@ s32 MemCard_Main_80136AB8(void) {
     sp10 = D_8013A9EC;
     func_8002B4E0();
     func_80141BC0();
-    func_8002B960(&D_800E5390, &D_800E5390.unk22);
+    func_8002B960(&D_800E5390_padBufs, &D_800E5390_padBufs.unk22);
     func_8002B4C0();
     func_8002F210(0);
     Pad_Setup_80012CA0(0);
-    D_800E55A0 = 0;
+    D_800E55A0_padActionStickMode = 0;
     if (Sound_GetBGMSeq_800864E0() < 0) {
         Load_StartList_80011194(D_8013AFA4);
     } else {
@@ -73,9 +73,9 @@ s32 MemCard_Main_80136AB8(void) {
     func_800286EC(0);
     Sound_StopSEResetVolume_80086248();
     MemCard_Init_80136D90();
-if (D_800EC410.gameMode == 0x15) { D_8013AF92 = 0x15; MemCard_RunMenu_80136ED8(); } else if (D_800EC410.gameMode == 0x23) { D_8013AF92 = 0x23; MemCard_RunSavePrompt_80137104(); }
+if (D_800EC410_game.gameMode == 0x15) { D_8013AF92 = 0x15; MemCard_RunMenu_80136ED8(); } else if (D_800EC410_game.gameMode == 0x23) { D_8013AF92 = 0x23; MemCard_RunSavePrompt_80137104(); }
     while (1) {
-        switch (D_800EC410.gameMode) {
+        switch (D_800EC410_game.gameMode) {
         case 0:
         case 3:
         case 13:
@@ -98,12 +98,12 @@ if (D_800EC410.gameMode == 0x15) { D_8013AF92 = 0x15; MemCard_RunMenu_80136ED8()
 end:
     func_8002B4E0();
     McxStopCom_80141C30();
-    func_8002B960(&D_800E5390, &D_800E5390.unk22);
+    func_8002B960(&D_800E5390_padBufs, &D_800E5390_padBufs.unk22);
     func_8002B4C0();
     func_8002F210(0);
     Pad_Setup_80012CA0(0);
-    D_800E55A0 = 0;
-if (D_800EC410.gameMode != 0x1C) { if (D_800EC410.gameMode == 0) Sound_StopAndUnload_800870A8(0); else Sound_StopAndUnload_800870A8(1); }
+    D_800E55A0_padActionStickMode = 0;
+if (D_800EC410_game.gameMode != 0x1C) { if (D_800EC410_game.gameMode == 0) Sound_StopAndUnload_800870A8(0); else Sound_StopAndUnload_800870A8(1); }
     func_8002E7E0(D_8013B230);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);

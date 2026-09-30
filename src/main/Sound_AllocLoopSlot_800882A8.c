@@ -17,15 +17,15 @@ typedef struct Unk800BF430 {
     s16 unk1A;
 } Unk800BF430;
 
-extern Unk800BF430 D_800BF430[24];
+extern Unk800BF430 D_800BF430_soundLoops[24];
 
 Unk800BF430 *Sound_AllocLoopSlot_800882A8(void) {
     s32 i;
 
     for (i = 0; i < 0x18; i++) {
-        if (D_800BF430[i].unk0 < 0) {
-            D_800BF430[i].unk14 = i;
-            return &D_800BF430[i];
+        if (D_800BF430_soundLoops[i].unk0 < 0) {
+            D_800BF430_soundLoops[i].unk14 = i;
+            return &D_800BF430_soundLoops[i];
         }
     }
     return 0;

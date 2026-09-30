@@ -10,17 +10,17 @@ typedef struct {
     u16 unk24;
 } Unk721D0;
 
-extern StageObj *D_800B4E84;
+extern StageObj *D_800B4E84_stageObj;
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern SVECTOR D_800F4BF0[];
-extern MATRIX D_800E7DC0;
-extern MATRIX D_800E9D20;
-extern Pad D_800E53E0;
+extern Game D_800EC410_game;
+extern SVECTOR D_800F4BF0_boneAngles[];
+extern MATRIX D_800E7DC0_projVerts;
+extern MATRIX D_800E9D20_boneMats;
+extern Pad D_800E53E0_pad;
 extern CameraCtl D_800E6990_cameraCtl;
-extern u16 D_800AE9D0;
-extern s32 D_800E5538;
-extern MATRIX D_800F47F0;
+extern u16 D_800AE9D0_rand1;
+extern s32 D_800E5538_padHeld;
+extern MATRIX D_800F47F0_poseMats;
 extern s32 D_80141718[];
 extern s32 D_80141720[];
 extern SVECTOR D_80141728;
@@ -56,7 +56,7 @@ extern void Camera_EndSlingshotAim_8004B530(void);
 
 typedef struct { u16 a : 1; u16 b : 3; } Bits;
 
-#define RAND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 void SpecterFactory_TankRidden_8014085C(void) {
     SVECTOR v;
@@ -70,7 +70,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
     s32 t0, t1, t2;
     s32 msk;
 
-    a = D_800B4E84;
+    a = D_800B4E84_stageObj;
     D_800EC2A0_player.groundY = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
     D_800EC2A0_player.prevVelX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.accelX;
     D_800EC2A0_player.prevVelZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.accelZ;
@@ -86,7 +86,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
     D_800EC2A0_player.accelX = 0;
 
     if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC2A0_player.groundY <= D_800EC2A0_player.posY) {
-        ang = (-D_800E53E0.stick.b[3] + D_800E53E0.stick.b[1]) / 4;
+        ang = (-D_800E53E0_pad.stick.b[3] + D_800E53E0_pad.stick.b[1]) / 4;
         m.m[0][0] = func_8002FC40(ang);
         m.m[0][1] = 0;
         m.m[0][2] = -func_8002FB70(ang);
@@ -96,15 +96,15 @@ void SpecterFactory_TankRidden_8014085C(void) {
         m.m[2][0] = func_8002FB70(ang);
         m.m[2][1] = 0;
         m.m[2][2] = func_8002FC40(ang);
-        if (D_800EC410.unk815A != 0xB) {
+        if (D_800EC410_game.unk815A != 0xB) {
             func_800300D0(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
         }
         Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, &m);
         v.vy = 0;
         v.vx = 0;
-        v.vz = -(D_800E53E0.stick.b[3] + D_800E53E0.stick.b[1]) / 2;
+        v.vz = -(D_800E53E0_pad.stick.b[3] + D_800E53E0_pad.stick.b[1]) / 2;
         func_800300D0(&m, &v, &v);
-        if (D_800EC410.unk815A != 0xB) {
+        if (D_800EC410_game.unk815A != 0xB) {
             D_800EC2A0_player.accelX += v.vx << 10;
             D_800EC2A0_player.accelZ += v.vz << 10;
         }
@@ -137,21 +137,21 @@ void SpecterFactory_TankRidden_8014085C(void) {
         D_800EC2A0_player.rootTrans[0] = a->rootTrans[0] = D_800EC2A0_player.posX;
         D_800EC2A0_player.rootTrans[1] = a->rootTrans[1] = D_800EC2A0_player.posY - 0x80;
         D_800EC2A0_player.rootTrans[2] = a->rootTrans[2] = D_800EC2A0_player.posZ;
-        D_800F4BF0[0].vx = 0;
-        D_800F4BF0[0].vy = 0;
-        D_800F4BF0[0].vz = 0;
-        D_800F4BF0[1].vx = 0;
-        D_800F4BF0[1].vy = 0;
-        D_800F4BF0[1].vz = 0;
+        D_800F4BF0_boneAngles[0].vx = 0;
+        D_800F4BF0_boneAngles[0].vy = 0;
+        D_800F4BF0_boneAngles[0].vz = 0;
+        D_800F4BF0_boneAngles[1].vx = 0;
+        D_800F4BF0_boneAngles[1].vy = 0;
+        D_800F4BF0_boneAngles[1].vz = 0;
         Model_BuildBoneMats_80015524(a, 3);
         Model_ProjectVerts_80016A80(a);
-        Model_Draw_80017CF4(D_800EC410.ot + 0x20, &D_800E7DC0, a);
+        Model_Draw_80017CF4(D_800EC410_game.ot + 0x20, &D_800E7DC0_projVerts, a);
         Matrix_Identity_8004639C(&m);
         m.t[2] = 0x20;
         m.t[1] = -0xC8;
-        func_8002FF70(&D_800E9D20, &m, &m);
-        Model_ProjectRigid_800161E0(a->extra.subModel, &m, &D_800E7DC0);
-        Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, a->extra.subModel);
+        func_8002FF70(&D_800E9D20_boneMats, &m, &m);
+        Model_ProjectRigid_800161E0(a->extra.subModel, &m, &D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, a->extra.subModel);
     }
     if (a->hp < 5 && D_800E6990_cameraCtl.slingshotAim != 1) {
         r.vx = a->rootTrans[0] + ((RAND() >> 8) + 0xFF80); r.vy = a->rootTrans[1] - (RAND() >> 9); r.vz = a->rootTrans[2] + ((RAND() >> 8) + 0xFF80);
@@ -160,40 +160,40 @@ void SpecterFactory_TankRidden_8014085C(void) {
             Effect_SpawnSmoke_8006D5A8(&r);
         }
     }
-    if (D_800EC410.unk815A != 0xB) {
+    if (D_800EC410_game.unk815A != 0xB) {
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
-            if ((D_800E5538 & 0x400) && a->unk8C >= 0x1F) {
-                func_8002FB20(&D_800F47F0);
-                func_8002FB50(&D_800F47F0);
+            if ((D_800E5538_padHeld & 0x400) && a->unk8C >= 0x1F) {
+                func_8002FB20(&D_800F47F0_poseMats);
+                func_8002FB50(&D_800F47F0_poseMats);
                 func_80031250(D_80141718, &v, sp50);
-                func_800300D0(&D_800F47F0, &D_80141728, &w);
+                func_800300D0(&D_800F47F0_poseMats, &D_80141728, &w);
                 PlayerShot_Fire_80085700(&v, &w, 5);
                 a->unk8C = 0;
             } else {
                 a->unk8C++;
             }
-            if ((D_800E5538 & 0x200) && a->unk8D >= 6) {
-                func_8002FB20(&D_800F47F0);
-                func_8002FB50(&D_800F47F0);
+            if ((D_800E5538_padHeld & 0x200) && a->unk8D >= 6) {
+                func_8002FB20(&D_800F47F0_poseMats);
+                func_8002FB50(&D_800F47F0_poseMats);
                 func_80031250(D_80141720, &v, sp50);
-                func_800300D0(&D_800F47F0, &D_80141728, &w);
+                func_800300D0(&D_800F47F0_poseMats, &D_80141728, &w);
                 PlayerShot_Fire_80085700(&v, &w, 4);
                 a->unk8D = 0;
             } else {
                 a->unk8D++;
             }
         } else {
-            d.vx = D_800EC410.cameraAt.vx - D_800EC410.cameraEye.vx;
-            d.vy = D_800EC410.cameraAt.vy - D_800EC410.cameraEye.vy;
-            d.vz = D_800EC410.cameraAt.vz - D_800EC410.cameraEye.vz;
+            d.vx = D_800EC410_game.cameraAt.vx - D_800EC410_game.cameraEye.vx;
+            d.vy = D_800EC410_game.cameraAt.vy - D_800EC410_game.cameraEye.vy;
+            d.vz = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
             func_80030200(&d, &d);
-            if ((D_800E5538 & 0x400) && a->unk8C >= 0x1F) {
+            if ((D_800E5538_padHeld & 0x400) && a->unk8C >= 0x1F) {
                 PlayerShot_Fire_80085700(&a->rootTrans[0], &d, 5);
                 a->unk8C = 0;
             } else {
                 a->unk8C++;
             }
-            if ((D_800E5538 & 0x200) && a->unk8D >= 6) {
+            if ((D_800E5538_padHeld & 0x200) && a->unk8D >= 6) {
                 PlayerShot_Fire_80085700(&a->rootTrans[0], &d, 4);
                 a->unk8D = 0;
             } else {
@@ -213,8 +213,8 @@ void SpecterFactory_TankRidden_8014085C(void) {
     }
     if (a->hp <= 0) {
         Player_SetMode_8007B3D4(0);
-    } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410.unk815A != 0xB) {
-        msk = D_800E53E0.held & D_800E53E0.changed;
+    } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410_game.unk815A != 0xB) {
+        msk = D_800E53E0_pad.held & D_800E53E0_pad.changed;
         if (msk & 0xA) {
             Player_SetMode_8007B3D4(0);
             Camera_ClearFollowTimers_8004B85C();
@@ -223,7 +223,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
             Camera_EndRadarView_80048768();
         }
     } else {
-        if (D_800E53E0.held & D_800E53E0.changed & 1) {
+        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 1) {
             Camera_EndSlingshotAim_8004B530();
         }
     }

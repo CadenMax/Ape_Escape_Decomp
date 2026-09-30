@@ -15,8 +15,8 @@ typedef struct Thing {
     u16 unk14;
 } Thing;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_RevealSeqUpdate_801409C8(Thing *arg0) {
     s16 sp[8];
@@ -38,9 +38,9 @@ s32 Gimmick_RevealSeqUpdate_801409C8(Thing *arg0) {
             num = (s16)arg0->unk6 - ((s16)arg0->unk14 / 2) * 2;
             den = (s16)arg0->unk14 * 2;
             if ((num % den) == 0) {
-                e = &D_800EC410.roomObjs[sp[num / den]];
+                e = &D_800EC410_game.roomObjs[sp[num / den]];
                 e->flags = (e->flags & 0xFFF0) | 2;
-                D_800B4E24[e->model].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
             }
         }
     }

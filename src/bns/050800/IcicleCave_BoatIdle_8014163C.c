@@ -9,10 +9,10 @@ typedef struct HwBlk {
     /* 0x10 */ s16 unk10;
 } HwBlk;
 
-extern StageObj *D_800B4E84;
-extern Game D_800EC410;
-extern SVECTOR D_800F4BF0[3];
-extern s32 D_800E7DC0;
+extern StageObj *D_800B4E84_stageObj;
+extern Game D_800EC410_game;
+extern SVECTOR D_800F4BF0_boneAngles[3];
+extern s32 D_800E7DC0_projVerts;
 
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
@@ -29,7 +29,7 @@ void IcicleCave_BoatIdle_8014163C(void) {
     s32 saved;
     s32 y;
 
-    obj = D_800B4E84;
+    obj = D_800B4E84_stageObj;
     lim = Ground_GetHeight_80043420(obj->posX, obj->posY, obj->posZ);
     if ((s32) ((Room_AreaAt_80079858(obj->posX, obj->posY, obj->posZ) & 0xFFFF) >> 12) == 1) {
         y = obj->posY;
@@ -50,20 +50,20 @@ void IcicleCave_BoatIdle_8014163C(void) {
 
     Matrix_FromDirXZ_80014824(&obj->dir, obj->boneMats);
     saved = obj->posY;
-    obj->posY += func_8002FB70(D_800EC410.frame << 6) >> 9;
+    obj->posY += func_8002FB70(D_800EC410_game.frame << 6) >> 9;
 
-    D_800F4BF0[0].vx = 0;
-    D_800F4BF0[0].vy = 0x800;
-    D_800F4BF0[0].vz = 0;
-    D_800F4BF0[1].vx = 0x400;
-    D_800F4BF0[1].vy = 0;
-    D_800F4BF0[1].vz = -0x480;
-    D_800F4BF0[2].vx = 0x400;
-    D_800F4BF0[2].vy = 0;
-    D_800F4BF0[2].vz = -0x380;
+    D_800F4BF0_boneAngles[0].vx = 0;
+    D_800F4BF0_boneAngles[0].vy = 0x800;
+    D_800F4BF0_boneAngles[0].vz = 0;
+    D_800F4BF0_boneAngles[1].vx = 0x400;
+    D_800F4BF0_boneAngles[1].vy = 0;
+    D_800F4BF0_boneAngles[1].vz = -0x480;
+    D_800F4BF0_boneAngles[2].vx = 0x400;
+    D_800F4BF0_boneAngles[2].vy = 0;
+    D_800F4BF0_boneAngles[2].vz = -0x380;
 
     Model_BuildBoneMats_80015524(obj, 1);
     Model_ProjectVerts_80016A80(obj);
-    Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, obj);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, obj);
     obj->posY = saved;
 }

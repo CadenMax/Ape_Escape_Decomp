@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_800F5B80[];
-extern u8 *D_800B4EA0;
+extern SndSeq D_800F5B80_sndSeqs[];
+extern u8 *D_800B4EA0_sndChannel;
 extern u8 *D_800B4EA4;
 
 extern u8 func_800A0BEC(u8, u8, u8, u8);
@@ -16,7 +16,7 @@ void Snd_StepFades_800A0C44(u8 arg0) {
     u8 i;
     u8 j;
 
-    p = D_800F5B80;
+    p = D_800F5B80_sndSeqs;
     p += arg0;
     count = 0;
     if (p->fading != 0) {
@@ -33,19 +33,19 @@ void Snd_StepFades_800A0C44(u8 arg0) {
                 count++;
             }
         }
-        D_800B4EA0 = p->data + 0x10;
+        D_800B4EA0_sndChannel = p->data + 0x10;
         for (i = 0; i < 16; i++) {
-            if (D_800B4EA0[3] != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
+            if (D_800B4EA0_sndChannel[3] != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
                 if (p->fade.f.left[i] != 0) {
-                    D_800B4EA0[3] = func_800A0BEC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
+                    D_800B4EA0_sndChannel[3] = func_800A0BEC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
                     p->fade.f.left[i]--;
                 } else {
-                    D_800B4EA0[3] = p->fade.f.target[i];
+                    D_800B4EA0_sndChannel[3] = p->fade.f.target[i];
                 }
-                Snd_SetChannelVolume_800A10F8(arg0, i, D_800B4EA0[3]);
+                Snd_SetChannelVolume_800A10F8(arg0, i, D_800B4EA0_sndChannel[3]);
                 count++;
             }
-            D_800B4EA0 += 0x10;
+            D_800B4EA0_sndChannel += 0x10;
         }
         if (count == 0) {
             for (i = 0; i < 10; i++) {

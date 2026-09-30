@@ -3,7 +3,7 @@
 #include "player.h"
 
 extern Player D_800EC2A0_player;
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 
 // Player condition 51: on the first frame of the state's animation, the newest rightGesture is 0x10 (turning). Not used by the lists in the player data.
 s32 PlayerCond_RightTurnPosAtStart_80065624(void) {
@@ -11,7 +11,7 @@ s32 PlayerCond_RightTurnPosAtStart_80065624(void) {
 
     ptr = *(u16 **)0x1F800048;
     if (D_800EC2A0_player.animFrame == ptr[(D_800EC2A0_player.state & 0x7F) * 4] + 1) {
-        if (D_800E53E0.rightGesture[D_800E53E0.head] == 0x10) {
+        if (D_800E53E0_pad.rightGesture[D_800E53E0_pad.head] == 0x10) {
             return 1;
         }
     }

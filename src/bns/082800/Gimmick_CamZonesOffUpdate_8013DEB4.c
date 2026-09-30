@@ -15,7 +15,7 @@ typedef struct Actor {
     s16 unk0A;
 } Actor;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Camera_DisableAllZones_8004BD2C(void);
 
 s32 Gimmick_CamZonesOffUpdate_8013DEB4(Actor *p) {
@@ -23,15 +23,15 @@ s32 Gimmick_CamZonesOffUpdate_8013DEB4(Actor *p) {
 
     switch (p->unk02) {
     case 0:
-        e = (UnkB *)((u8 *)D_800EC410.spawnEntries + p->unk08 * 0x18);
+        e = (UnkB *)((u8 *)D_800EC410_game.spawnEntries + p->unk08 * 0x18);
         if (e->unk16 >= p->unk0A) {
-            if (D_800EC410.playerMode == 8) {
+            if (D_800EC410_game.playerMode == 8) {
                 p->unk02 = 1;
             }
         }
         break;
     case 1:
-        if (D_800EC410.playerMode == 0) {
+        if (D_800EC410_game.playerMode == 0) {
             p->unk02 = 2;
             Camera_DisableAllZones_8004BD2C();
         }

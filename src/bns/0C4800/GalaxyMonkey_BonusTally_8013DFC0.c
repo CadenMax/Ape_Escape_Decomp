@@ -34,7 +34,7 @@ typedef struct {
 extern Struct8013FC38 D_8013FC38;
 extern Tally D_8013FD80;
 extern State D_8013F420;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_8013FCAC;
 extern u8 D_8013EFE0[];
 extern u8 D_8013EFE8[];
@@ -68,7 +68,7 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
         D_8013FD80.b = D_8013FC38.pl[0].n * 1000;
         D_8013FD80.d = D_8013FC38.pl[1].n * 1000;
     }
-    if (D_800EC410.frame & 0x20) {
+    if (D_800EC410_game.frame & 0x20) {
         GalaxyMonkey_DrawPressToSkip_8013DB28(0xC8, 0xCA);
     }
     if (D_8013FD80.t < 0x7BC) {

@@ -14,9 +14,9 @@ typedef struct {
     s32 unk68;
 } Card;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u16 D_800EC2FE_playerState;
-extern Card D_800E3950;
+extern Card D_800E3950_cd;
 extern Player D_800EC2A0_player;
 
 extern void Game_Transition_8005D130(s32, s32, s32);
@@ -37,86 +37,86 @@ s32 Game_UpdateExit_8005D8C0(void) {
     s32 r;
     s32 t;
 
-    st = D_800EC410.exitReason.h & 0xFF;
+    st = D_800EC410_game.exitReason.h & 0xFF;
     if (st >= 3 && st <= 5) {
         if (D_800EC2FE_playerState == 0x23 || D_800EC2FE_playerState == 0x4A || D_800EC2FE_playerState == 0x2D)
-            Game_Transition_8005D130(10, D_800EC410.room, D_800EC410.entrance);
+            Game_Transition_8005D130(10, D_800EC410_game.room, D_800EC410_game.entrance);
     }
     Cd_Manage_800125B8();
-    st = D_800EC410.exitReason.h;
-    if ((st & 0xC000) && D_800E3950.unk0 == 0) {
-        D_800E3950.unk4 = -1;
-        D_800E3950.unk10 = -1;
-        D_800E3950.unk8 = 0;
-        D_800EC410.exitReason.h = st & 0x7FFF;
+    st = D_800EC410_game.exitReason.h;
+    if ((st & 0xC000) && D_800E3950_cd.unk0 == 0) {
+        D_800E3950_cd.unk4 = -1;
+        D_800E3950_cd.unk10 = -1;
+        D_800E3950_cd.unk8 = 0;
+        D_800EC410_game.exitReason.h = st & 0x7FFF;
     }
-    flags = D_800EC410.exitReason.h & 0x6000;
-    switch (D_800EC410.exitReason.h & 0xFF) {
+    flags = D_800EC410_game.exitReason.h & 0x6000;
+    switch (D_800EC410_game.exitReason.h & 0xFF) {
     case 3:
         r = Room_CheckTriggerZones_80010D80(0);
         if (r >= 0) {
-            if (D_800E3950.unk4 < 0) {
-                D_800E3950.unk4 = 0;
-                D_800E3950.unk14 = r;
-                if (D_800E3950.unk10 == Load_RoomStartSector_80010D04(r >> 8))
+            if (D_800E3950_cd.unk4 < 0) {
+                D_800E3950_cd.unk4 = 0;
+                D_800E3950_cd.unk14 = r;
+                if (D_800E3950_cd.unk10 == Load_RoomStartSector_80010D04(r >> 8))
                     Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
                 else
                     Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
             }
         } else {
-            D_800E3950.unk4 = -1;
+            D_800E3950_cd.unk4 = -1;
         }
         break;
     case 4:
         r = Room_CheckTriggerZones_80010D80(0);
-        if (r < 0 || D_800E3950.unk14 != r)
+        if (r < 0 || D_800E3950_cd.unk14 != r)
             goto fail;
         if (Room_CheckTriggerZones_80010D80(1) >= 0) {
-            D_800EC410.freezeFlags = -1;
+            D_800EC410_game.freezeFlags = -1;
             D_800EC2A0_player.moveZ = 0;
             D_800EC2A0_player.moveY = 0;
             D_800EC2A0_player.moveX = 0;
         }
-        if (D_800E3950.unk0 != 0)
+        if (D_800E3950_cd.unk0 != 0)
             break;
-        if (D_800E3950.unk68 == D_800E3950.unk18) {
-            D_800E3950.unk8 = 0;
-            D_800E3950.unk10 = Load_RoomStartSector_80010D04(r >> 8);
+        if (D_800E3950_cd.unk68 == D_800E3950_cd.unk18) {
+            D_800E3950_cd.unk8 = 0;
+            D_800E3950_cd.unk10 = Load_RoomStartSector_80010D04(r >> 8);
             Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
         } else {
-            D_800E3950.unk4 = 0;
+            D_800E3950_cd.unk4 = 0;
             Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
         }
         break;
     case 5:
         r = Room_CheckTriggerZones_80010D80(0);
-        if (r < 0 || D_800E3950.unk14 != r) {
+        if (r < 0 || D_800E3950_cd.unk14 != r) {
         fail:
-            D_800E3950.unk4 = -1;
-            Game_Transition_8005D130(flags | 3, D_800EC410.room, D_800EC410.entrance);
+            D_800E3950_cd.unk4 = -1;
+            Game_Transition_8005D130(flags | 3, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
         r = Room_CheckTriggerZones_80010D80(1);
         if (r < 0)
             break;
-        D_800E3950.unkC = r;
+        D_800E3950_cd.unkC = r;
         Game_Transition_8005D130(6, r >> 8, r & 0xFF);
         break;
     case 6:
-        D_800EC410.unk813A++;
+        D_800EC410_game.unk813A++;
         Transition_SwapAndWipe_8007A1AC();
-        switch (D_800E3950.unk8) {
+        switch (D_800E3950_cd.unk8) {
         case 0:
         case 1:
             if (Load_Poll_800116C0() < 0)
-                D_800E3950.unk8 = 2;
+                D_800E3950_cd.unk8 = 2;
             break;
         case 2:
-            t = D_800E3950.unkC;
+            t = D_800E3950_cd.unkC;
             Game_Transition_8005D130(2, t >> 8, t & 0xFF);
-            D_800E3950.unk4 = -1;
-            D_800E3950.unk8 = 0;
-            D_800E3950.unk10 = -1;
+            D_800E3950_cd.unk4 = -1;
+            D_800E3950_cd.unk8 = 0;
+            D_800E3950_cd.unk10 = -1;
             break;
         }
         break;
@@ -134,7 +134,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
         break;
     case 20:
         D_800EC2A0_player.flags |= 0x20;
-        if (D_800E3950.unk0 == 0)
+        if (D_800E3950_cd.unk0 == 0)
             Transition_LeaveStageEnd_800956A8();
         break;
     case 1:

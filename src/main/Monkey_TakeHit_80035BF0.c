@@ -18,7 +18,7 @@ typedef struct {
     s32 unk2C;
 } UnkPlayer;
 
-extern UnkPlayer *D_800B4DB8;
+extern UnkPlayer *D_800B4DB8_monkeyTarget;
 extern Monkey *D_800B4DC8_curMonkey;
 
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
@@ -32,9 +32,9 @@ void Monkey_TakeHit_80035BF0(s16 arg0) {
     Vec16 sp18;
 
     if (Monkey_IsJumping_80033C54() == 0) {
-        D_800B4DC8_curMonkey->dest.vx = D_800B4DB8->unk24;
-        D_800B4DC8_curMonkey->dest.vy = D_800B4DB8->unk28;
-        D_800B4DC8_curMonkey->dest.vz = D_800B4DB8->unk2C;
+        D_800B4DC8_curMonkey->dest.vx = D_800B4DB8_monkeyTarget->unk24;
+        D_800B4DC8_curMonkey->dest.vy = D_800B4DB8_monkeyTarget->unk28;
+        D_800B4DC8_curMonkey->dest.vz = D_800B4DB8_monkeyTarget->unk2C;
     }
     Monkey_SetAction_80033240(arg0);
     if (arg0 == 0x30) {

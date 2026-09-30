@@ -26,8 +26,8 @@ extern void Cutscene_CopyBoneMatrices_80139888(void *, s32);
 extern void Cutscene_CmdDrawBonedMatrix_8013864C(void);
 extern Struct8013C5C0 D_8013C5C0;
 extern Struct8013C5C8 D_8013C5C8;
-extern u8 D_800E7DC0[];
-extern Game D_800EC410;
+extern u8 D_800E7DC0_projVerts[];
+extern Game D_800EC410_game;
 
 // Command 33: command 16 (Cutscene_CmdDrawBonedMatrix, ready bone matrices) with packet halfword 0 x 64 as the second draw parameter (D_8013C5C8+2 -> scratchpad +0x3C4).
 void func_80138F54(UnkArg80138F54 *arg0, u16 *arg1) {
@@ -43,5 +43,5 @@ void func_80138F54(UnkArg80138F54 *arg0, u16 *arg1) {
     D_8013C5C8.unk2 = *arg1 << 6;
     D_8013C5C8.unk4 = 2;
     D_8013C5C8.unk6 = 0;
-    Cutscene_DrawModel_8013BA20(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, temp, &D_8013C5C8);
+    Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, temp, &D_8013C5C8);
 }

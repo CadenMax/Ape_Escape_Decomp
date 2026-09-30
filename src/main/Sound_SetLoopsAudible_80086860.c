@@ -8,7 +8,7 @@ typedef struct Unk800BF430 {
     u8 pad18[0x4];
 } Unk800BF430;
 
-extern Unk800BF430 D_800BF430[];
+extern Unk800BF430 D_800BF430_soundLoops[];
 extern void Snd_SetSEVolScale_800A3650(s16, s16, s16);
 
 s32 Sound_SetLoopsAudible_80086860(s32 arg0) {
@@ -18,7 +18,7 @@ s32 Sound_SetLoopsAudible_80086860(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 0x18; i++) {
-        p = &D_800BF430[i];
+        p = &D_800BF430_soundLoops[i];
         if (p->unk0 < 0) continue;
         if (p->unk2 < 0) continue;
         t = p->unk0 & 0xF000;

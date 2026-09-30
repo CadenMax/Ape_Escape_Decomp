@@ -12,7 +12,7 @@ typedef struct Entity {
     s16 unk64;
 } Entity;
 
-extern s32 D_800EC2C8;
+extern s32 D_800EC2C8_playerPosY;
 extern Player D_800EC2A0_player;
 extern void ZakoAI_Type56_SatelliteTurnToward_8013E098(Entity *, s16, s16);
 extern int abs(int);
@@ -22,7 +22,7 @@ void ZakoAI_Type56_SatelliteChase_8013E1A4(Entity *arg0) {
     s32 base;
     s32 diff;
 
-    now = D_800EC2C8;
+    now = D_800EC2C8_playerPosY;
     base = arg0->unk28;
     diff = (now - base) - 0x32;
     if (abs(diff) >= 0xD) {

@@ -11,14 +11,14 @@ typedef struct {
     u32 wh;
 } TpSprt;
 
-extern Game D_800EC410;
-extern TpSprt *D_800EC414;
+extern Game D_800EC410_game;
+extern TpSprt *D_800EC414_gamePrim;
 void Briefing_DrawBanner_80139508(void) {
-    TpSprt *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
+    TpSprt *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
 
     p->xy = 0x1E001E;
-    switch (D_800EC410.room) {
+    switch (D_800EC410_game.room) {
     case 0x13:
         p->xy = 0x1E003E;
         p->len = 5;
@@ -43,7 +43,7 @@ void Briefing_DrawBanner_80139508(void) {
         p->code = 0x65;
         p->wh = 0x200100;
         p->xy = 0x1E001E;
-        switch (D_800EC410.gameMode) {
+        switch (D_800EC410_game.gameMode) {
         case 0xA:
             p->uv = 0;
             p->clut = 0x3C37;
@@ -57,5 +57,5 @@ void Briefing_DrawBanner_80139508(void) {
     }
     addPrim24(ot, p);
     p++;
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

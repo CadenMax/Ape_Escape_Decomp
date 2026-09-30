@@ -18,10 +18,10 @@ typedef struct Ctrl {
     s16 unk16;
 } Ctrl;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 D_801413E8;
-extern RoomModel *D_800B4E24;
-extern u16 D_800AE9D0;
+extern RoomModel *D_800B4E24_roomModels;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80141240[];
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
@@ -30,7 +30,7 @@ extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void func_8002FCE0(SVECTOR *, s32);
 
-#define RAND0() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 8)
+#define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
 // Room object unk1C is the spin speed read by other code (room-objects.md 0x1C "a speed (bns/03E000)").
 s32 Gimmick_SpinnerUpdate_8013FC64(Ctrl *c) {
@@ -42,12 +42,12 @@ s32 Gimmick_SpinnerUpdate_8013FC64(Ctrl *c) {
     s32 spd;
     u16 t;
 
-    obj = &D_800EC410.roomObjs[c->unk4];
+    obj = &D_800EC410_game.roomObjs[c->unk4];
     if (c->unk8 >= 0) {
-        a = D_800EC410.spawnEntries[c->unk8].state;
+        a = D_800EC410_game.spawnEntries[c->unk8].state;
     }
     if (c->unkA >= 0) {
-        b = D_800EC410.spawnEntries[c->unkA].state;
+        b = D_800EC410_game.spawnEntries[c->unkA].state;
     }
     if (a == 1 || b == 1) {
         if (c->state == 2) {
@@ -74,7 +74,7 @@ s32 Gimmick_SpinnerUpdate_8013FC64(Ctrl *c) {
             break;
         }
         spd = c->unkE * c->unk6 / c->unk10;
-        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8, 0x1000, &D_800B4E24[c->unkC].posX);
+        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
         Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141240, 0);
         break;
     case 2:
@@ -95,7 +95,7 @@ s32 Gimmick_SpinnerUpdate_8013FC64(Ctrl *c) {
             break;
         }
         spd = c->unkE * c->unk6 / c->unk10;
-        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8, 0x1000, &D_800B4E24[c->unkC].posX);
+        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
         Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240, 0);
         break;
     }
@@ -106,7 +106,7 @@ s32 Gimmick_SpinnerUpdate_8013FC64(Ctrl *c) {
     rot.vy = 0;
     rot.vx = 0;
     rot.vz = (c->unk14 << 12) / 360;
-    node = (RoomModel *)((c->unkC << 5) + (u32)D_800B4E24);
+    node = (RoomModel *)((c->unkC << 5) + (u32)D_800B4E24_roomModels);
     if ((*node->model & 0xF) == 3) {
         func_8002FCE0(&rot, node->mtx);
     }

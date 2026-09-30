@@ -3,7 +3,7 @@
 #include "game.h"
 
 extern u8 D_801418F8[];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void ZakoAI_Type6A_BeamGlow_8013E310(Zako *, void *, s32, s32);
 extern void ZakoAI_Type6A_UpdateBeam_8013E49C(Zako *, SVECTOR *);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
@@ -33,7 +33,7 @@ void ZakoAI_Type6A_Beam_8013E580(Zako *o) {
         if (o->flags.w & 1) {
             if (Zako_PopHitResult_8005830C(o, 0) == 6 && ZakoAI_Type6A_IsStickShaken_8013D770() == 0) {
                 ZakoAI_Type6A_BeamGlow_8013E310(o, D_801418F8, 0x78, 0x78);
-                Effect_DrawBolt_8006F2D4(&v, D_801418F8, (u16)D_800EC410.frame);
+                Effect_DrawBolt_8006F2D4(&v, D_801418F8, (u16)D_800EC410_game.frame);
                 break;
             }
             ZakoAI_Type6A_StopLoopSE_8013E260(o);

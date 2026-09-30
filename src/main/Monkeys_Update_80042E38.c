@@ -2,9 +2,9 @@
 #include "monkey.h"
 #include "game.h"
 
-extern Game D_800EC410;
-extern s32 D_800AEC3C;
-extern u32 D_800AEC40;
+extern Game D_800EC410_game;
+extern s32 D_800AEC3C_monkeyTick;
+extern u32 D_800AEC40_monkeyClock;
 extern s16 D_800AEC46_aliveMonkeys;
 extern s16 D_800AECF0;
 extern s16 D_800AECF2;
@@ -22,16 +22,16 @@ extern void Monkeys_SelectNearest_800426E4(void);
 
 // Per-frame monkey driver, called by Game_InGame. Walks the 8 slots of
 // D_800E55C0_monkeys (setting D_800B4DC8_curMonkey), then, while the room has
-// monkeys (D_800EC410+0x818C > 0), updates the near set and re-picks it with
+// monkeys (D_800EC410_game+0x818C > 0), updates the near set and re-picks it with
 // Monkeys_SelectNearest when the count changes or every 30 frames.
 s32 Monkeys_Update_80042E38(void) {
     s16 i;
 
-    D_800AEC3C++;
+    D_800AEC3C_monkeyTick++;
     if (func_80033A0C() != 0) {
-        D_800AEC40 = D_800AEC3C;
+        D_800AEC40_monkeyClock = D_800AEC3C_monkeyTick;
     } else {
-        D_800AEC40 = D_800EC410.frame;
+        D_800AEC40_monkeyClock = D_800EC410_game.frame;
     }
     for (i = 0; i < 8; i++) {
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
@@ -45,17 +45,17 @@ s32 Monkeys_Update_80042E38(void) {
             D_800B4DC8_curMonkey->unk158--;
         }
     }
-    if (D_800B4DB4 == 0 && D_800EC410.totalMonkeys > 0) {
-        if (!(D_800EC410.freezeFlags & 2)) {
+    if (D_800B4DB4 == 0 && D_800EC410_game.totalMonkeys > 0) {
+        if (!(D_800EC410_game.freezeFlags & 2)) {
             Monkeys_ThinkNear_800424F4();
         }
         Monkeys_UpdateNear_80042B88();
         func_8003A354();
         Monkeys_UpdateVoiceQueue_800337E4();
-        if (D_800AECF0 != D_800EC410.totalMonkeys || D_800AECF2 != D_800AEC46_aliveMonkeys || D_800AEC40 % 30 == 0) {
+        if (D_800AECF0 != D_800EC410_game.totalMonkeys || D_800AECF2 != D_800AEC46_aliveMonkeys || D_800AEC40_monkeyClock % 30 == 0) {
             Monkeys_SelectNearest_800426E4();
         }
-        D_800AECF0 = D_800EC410.totalMonkeys;
+        D_800AECF0 = D_800EC410_game.totalMonkeys;
         D_800AECF2 = D_800AEC46_aliveMonkeys;
     }
 }

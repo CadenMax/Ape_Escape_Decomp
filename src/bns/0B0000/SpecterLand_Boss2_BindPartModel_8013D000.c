@@ -17,7 +17,7 @@ typedef struct AnimTarget {
     /* 0x18 */ u32 *unk18;
 } AnimTarget;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void *D_80144410[];
 extern u16 *D_80144438[];
 
@@ -29,10 +29,10 @@ void SpecterLand_Boss2_BindPartModel_8013D000(s32 idx, AnimTarget *arg1, u32 **a
     u16 *p;
     u32 *q;
 
-    tbl = (AnimEntry *)((u8 *)D_800EC410.zakoData + ((AnimHdr *)D_800EC410.zakoData)->unk8);
-    D_80144410[idx] = (void *)((u8 *)D_800EC410.zakoData + tbl[idx].unk18);
+    tbl = (AnimEntry *)((u8 *)D_800EC410_game.zakoData + ((AnimHdr *)D_800EC410_game.zakoData)->unk8);
+    D_80144410[idx] = (void *)((u8 *)D_800EC410_game.zakoData + tbl[idx].unk18);
     dst = &D_80144438[idx];
-    p = (u16 *)((u8 *)D_800EC410.zakoData + tbl[idx].unk1C);
+    p = (u16 *)((u8 *)D_800EC410_game.zakoData + tbl[idx].unk1C);
     q = (u32 *)(p + 2);
     *dst = p;
     *arg2 = q;

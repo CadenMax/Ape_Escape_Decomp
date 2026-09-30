@@ -50,9 +50,9 @@ typedef struct Struct932A8 {
     s16 unk12;
 } Struct932A8;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
-extern s32 D_800EC2C4;
+extern s32 D_800EC2C4_playerPosX;
 
 extern void func_8002FCE0(Vec8 *, void *);
 extern void func_80030200(Vec8 *, Vec8 *);
@@ -84,14 +84,14 @@ s32 Gimmick_SpinBarXUpdate_80140B84(Struct932A8 *arg0) {
     sp10.unk4 = 0;
     sp10.unk2 = 0;
     sp10.unk0 = arg0->unk6;
-    func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[arg0->unkC].mtx);
+    func_8002FCE0(&sp10, (MATRIX *)D_800B4E24_roomModels[arg0->unkC].mtx);
 
-    if (arg0->unk12 < (D_800B4E24[arg0->unkC].posX - D_800EC2C4 >= 0 ?
-        D_800B4E24[arg0->unkC].posX - D_800EC2C4 :
-        D_800EC2C4 - D_800B4E24[arg0->unkC].posX)) return 0;
+    if (arg0->unk12 < (D_800B4E24_roomModels[arg0->unkC].posX - D_800EC2C4_playerPosX >= 0 ?
+        D_800B4E24_roomModels[arg0->unkC].posX - D_800EC2C4_playerPosX :
+        D_800EC2C4_playerPosX - D_800B4E24_roomModels[arg0->unkC].posX)) return 0;
 
-    sp28.x = D_800B4E24[arg0->unkC].posZ;
-    sp28.z = D_800B4E24[arg0->unkC].posY;
+    sp28.x = D_800B4E24_roomModels[arg0->unkC].posZ;
+    sp28.z = D_800B4E24_roomModels[arg0->unkC].posY;
     sp30.x = D_800EC2A0_player.posZ;
     sp30.z = D_800EC2A0_player.posY - D_800EC2A0_player.height / 2;
     for (i = 0; i < 2; i++) {
@@ -99,11 +99,11 @@ s32 Gimmick_SpinBarXUpdate_80140B84(Struct932A8 *arg0) {
         if (ang > 0x1000) ang -= 0x1000;
         if (Math_PointToLineXZ_800934D8(&sp28, &sp30, -ang, &sp18) > arg0->unk10) continue;
         if (sp18.d >= arg0->unkE) continue;
-        sp10.unk0 = D_800EC2A0_player.posX - D_800B4E24[arg0->unkC].posX;
+        sp10.unk0 = D_800EC2A0_player.posX - D_800B4E24_roomModels[arg0->unkC].posX;
         sp10.unk2 = D_800EC2A0_player.posY - sp18.z;
         sp10.unk4 = D_800EC2A0_player.posZ - sp18.x;
         func_80030200(&sp10, &sp10);
-        if (D_800B4E24[arg0->unkC].posX < D_800EC2A0_player.posX) i = -1;
+        if (D_800B4E24_roomModels[arg0->unkC].posX < D_800EC2A0_player.posX) i = -1;
         else i = 1;
         p = Collision_AllocShape_80072280();
         if (p != 0) {

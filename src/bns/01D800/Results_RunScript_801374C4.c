@@ -72,7 +72,7 @@ extern Script D_80139B70_textCursor;
 extern Obj D_80139BD0[];
 extern Event D_801399B0[];
 extern u8 D_80139980[];
-extern Sys D_800F4410;
+extern Sys D_800F4410_gameHi;
 
 extern void Results_CopyVramTile_80137D1C(s32);
 extern void Results_PlayXA_80138660(void);
@@ -283,7 +283,7 @@ done:
             Results_DrawText_801372CC(Results_NthString_801361D8(D_80139980, e->unk4));
             break;
         case 5:
-            if (D_800F4410.unk128 == 0x19) {
+            if (D_800F4410_gameHi.unk128 == 0x19) {
                 Results_DrawRaceReward_801393F0();
             } else {
                 Results_DrawTimeAttack_8013849C();

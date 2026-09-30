@@ -22,7 +22,7 @@ typedef struct {
     u16 unk1A;
 } Struct800BB900;
 
-extern Struct800BB900 D_800BB900[8];
+extern Struct800BB900 D_800BB900_zigzags[8];
 extern u8 D_800B1C58[][8];
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
 
@@ -38,7 +38,7 @@ void Effect_UpdateZigzags_80070DF4(void) {
     u16 seed;
 
     i = 7;
-    p = D_800BB900;
+    p = D_800BB900_zigzags;
     for (; i >= 0; i--, p++) {
         if (p->unk18 == 0) continue;
         seed = p->unk1A;

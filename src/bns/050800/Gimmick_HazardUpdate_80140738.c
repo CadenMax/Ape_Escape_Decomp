@@ -11,7 +11,7 @@ typedef struct Box {
     s16 z1;
 } Box;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 void Gimmick_HazardBox_80091E04(s32, Box *, s32);
@@ -21,7 +21,7 @@ s32 Gimmick_HazardUpdate_80140738(SpawnEntry *arg0) {
     RoomObj *ent;
     s16 temp_v1;
 
-    ent = &D_800EC410.roomObjs[arg0->roomObj];
+    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
     ent->flags |= 0x8000;
     if (ent->unk22 == 0x64) {
         Sound_PlaySEAt_80087AF8(0xB7, ent);

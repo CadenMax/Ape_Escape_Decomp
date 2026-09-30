@@ -22,7 +22,7 @@ extern void ZakoAI_Type11_SpawnDeathDust_8013D660(Zako *, s32);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void Shadow_Draw_8001F624(void *, s16, s16, s32);
 
-// ZAKO type 0x11 (D_800AF430[0x11]): grabs Spike on touch; shaking the sticks (Pad travel >= 0x191, then >= 0x641) breaks free and kills it, and it regrows at home after 5 x 60 frames.
+// ZAKO type 0x11 (D_800AF430_zakoHandlers[0x11]): grabs Spike on touch; shaking the sticks (Pad travel >= 0x191, then >= 0x641) breaks free and kills it, and it regrows at home after 5 x 60 frames.
 void ZakoAI_Type11_Update_8013D914(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
         arg0->radius = 0x8C;

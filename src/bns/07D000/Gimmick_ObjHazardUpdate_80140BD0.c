@@ -18,7 +18,7 @@ typedef struct Box {
     s16 y2;
 } Box;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Gimmick_HazardBox_80091E04(s32, Box *, s32);
 
 s32 Gimmick_ObjHazardUpdate_80140BD0(Arg *arg0) {
@@ -26,7 +26,7 @@ s32 Gimmick_ObjHazardUpdate_80140BD0(Arg *arg0) {
     RoomObj *e;
     s16 t;
 
-    e = D_800EC410.roomObjs + arg0->unk4;
+    e = D_800EC410_game.roomObjs + arg0->unk4;
     e->flags |= 0x8000;
     t = arg0->unk8;
     if (t >= 0) {

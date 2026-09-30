@@ -37,10 +37,10 @@ typedef struct Node {
     struct Node *unkC;
 } Node;
 
-extern Node *D_800B21B8;
+extern Node *D_800B21B8_collisionHead;
 extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 D_800B21AC;
 
 extern s32 Collision_OwnerType_800788C4(Owner *);
@@ -88,7 +88,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, Node *self) {
     }
     owner = self->unk8;
     kind = Collision_OwnerType_800788C4(owner);
-    node = D_800B21B8;
+    node = D_800B21B8_collisionHead;
     if (node != 0) {
         do {
             if (self == node) continue;
@@ -185,9 +185,9 @@ s32 Collision_UpdateAttack_800780E8(s32 type, Node *self) {
     }
     if (mode != 0) {
         if (type == 7) {
-            D_800EC410.queryMode = 2;
+            D_800EC410_game.queryMode = 2;
         } else {
-            D_800EC410.queryMode = 1;
+            D_800EC410_game.queryMode = 1;
         }
         sv.vx = x = self->unk4->unk0;
         sv.vy = self->unk4->unk4 + self->unk4->unk20;
@@ -210,7 +210,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, Node *self) {
                 }
             }
         }
-        D_800EC410.queryMode = 0;
+        D_800EC410_game.queryMode = 0;
     }
     return 0;
 }

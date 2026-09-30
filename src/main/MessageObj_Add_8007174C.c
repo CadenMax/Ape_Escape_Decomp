@@ -25,22 +25,22 @@ typedef struct UnkBBD10 {
     UnkEntry entries[8];
 } UnkBBD10;
 
-extern UnkBBD10 D_800BBD10;
+extern UnkBBD10 D_800BBD10_messageObjs;
 
 extern void func_800A37E0(s32) __attribute__((noreturn));
 extern s16 func_8002FB70(s32);
 extern s16 func_8002FC40(s32);
 
-// Adds {type, pos, angle} to D_800BBD10.entries (max 4, else func_800A37E0(1)) and returns its index; only caller the gimmick handler MessageObj_Init_80091140, which skips it in timed stages (Stage_IsTimed).
+// Adds {type, pos, angle} to D_800BBD10_messageObjs.entries (max 4, else func_800A37E0(1)) and returns its index; only caller the gimmick handler MessageObj_Init_80091140, which skips it in timed stages (Stage_IsTimed).
 s32 MessageObj_Add_8007174C(s32 arg0, Vec4s *arg1, s32 arg2) {
     s32 count;
     UnkEntry *entry;
 
-    count = D_800BBD10.count;
+    count = D_800BBD10_messageObjs.count;
     if (count == 4) {
         func_800A37E0(1);
     }
-    entry = &D_800BBD10.entries[count];
+    entry = &D_800BBD10_messageObjs.entries[count];
     entry->unk0 = arg0;
     entry->unk2 = arg2;
     entry->unk4 = *arg1;
@@ -50,6 +50,6 @@ s32 MessageObj_Add_8007174C(s32 arg0, Vec4s *arg1, s32 arg2) {
     entry->unkE = 0;
     entry->unk10 = func_8002FC40(arg2);
     entry->unk4.pad = 0;
-    D_800BBD10.count = count + 1;
+    D_800BBD10_messageObjs.count = count + 1;
     return count;
 }

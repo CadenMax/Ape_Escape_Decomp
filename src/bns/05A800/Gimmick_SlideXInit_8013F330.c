@@ -14,8 +14,8 @@ typedef struct Cmd {
     /* 0x0E */ u16 unk0E;
 } Cmd;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_SlideXInit_8013F330(Cmd *arg0) {
     RoomObj *ent;
@@ -23,9 +23,9 @@ s32 Gimmick_SlideXInit_8013F330(Cmd *arg0) {
     s32 idx;
     u16 val;
 
-    ent = &D_800EC410.roomObjs[arg0->unk04];
+    ent = &D_800EC410_game.roomObjs[arg0->unk04];
     ent->flags = (ent->flags & 0xFFF0) | 1;
-    anim = &D_800EC410.spawnEntries[arg0->unk08];
+    anim = &D_800EC410_game.spawnEntries[arg0->unk08];
     if (anim->state == 0) {
         arg0->unk02 = 0;
         arg0->unk06 = 0;
@@ -37,7 +37,7 @@ s32 Gimmick_SlideXInit_8013F330(Cmd *arg0) {
         idx = ent->model;
         ent->x = val;
         if (idx >= 0) {
-            D_800B4E24[idx].posX = val;
+            D_800B4E24_roomModels[idx].posX = val;
         }
     }
     return 0;

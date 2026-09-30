@@ -2,13 +2,13 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 s32 Gimmick_SpinStartUpdate_80143534(SpawnEntry *arg0) {
     RoomObj *ent;
     s32 t;
     s32 u;
 
-    ent = &D_800EC410.roomObjs[arg0->roomObj];
+    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 0:
         break;

@@ -41,11 +41,11 @@ typedef struct Tbl80071180 {
 
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 extern u8 D_800B213D;
 extern Tbl80071180 D_800B2140[];
-extern Obj80071180 D_800BB9E0[];
+extern Obj80071180 D_800BB9E0_debris[];
 
 void Effect_SpawnDebris_80071180(Vec3s *arg0, s32 arg1) {
     Vec3s sp10;
@@ -55,27 +55,27 @@ void Effect_SpawnDebris_80071180(Vec3s *arg0, s32 arg1) {
 
     val = Ground_GetHeight_80043420(arg0->x, arg0->y, arg0->z);
     i = 0;
-    p = D_800BB9E0;
+    p = D_800BB9E0_debris;
     do {
         p->unk3C = 3;
         p->unk3D = 0;
         p->unk30 = arg0->x + D_800B2140[i].unk0;
         p->unk32 = arg0->y + D_800B2140[i].unk2;
         p->unk34 = arg0->z + D_800B2140[i].unk4;
-        D_800AE9D2 = D_800AE9D2 * 5 + 1;
-        p->unk36 = ((D_800AE9D2 >> 8) & 0x3F) - 0x20;
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        p->unk38 = ((D_800AE9D0 >> 8) & 0x3F) - 0x5A;
-        D_800AE9D2 = D_800AE9D2 * 5 + 1;
-        p->unk3A = ((D_800AE9D2 >> 8) & 0x3F) - 0x20;
+        D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
+        p->unk36 = ((D_800AE9D2_rand2 >> 8) & 0x3F) - 0x20;
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        p->unk38 = ((D_800AE9D0_rand1 >> 8) & 0x3F) - 0x5A;
+        D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
+        p->unk3A = ((D_800AE9D2_rand2 >> 8) & 0x3F) - 0x20;
         p->unk3E = val;
         p->unk40 = arg1;
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        p->unk28.x = (D_800AE9D0 >> 8) - 0x80;
-        D_800AE9D2 = D_800AE9D2 * 5 + 1;
-        p->unk28.y = (D_800AE9D2 >> 8) - 0x80;
-        D_800AE9D0 = D_800AE9D0 * 5 + 1;
-        p->unk28.z = (D_800AE9D0 >> 8) - 0x80;
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        p->unk28.x = (D_800AE9D0_rand1 >> 8) - 0x80;
+        D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
+        p->unk28.y = (D_800AE9D2_rand2 >> 8) - 0x80;
+        D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+        p->unk28.z = (D_800AE9D0_rand1 >> 8) - 0x80;
         p->unk20 = p->unk28;
         sp10.x = D_800B2140[i].unk6;
         sp10.y = D_800B2140[i].unk8;

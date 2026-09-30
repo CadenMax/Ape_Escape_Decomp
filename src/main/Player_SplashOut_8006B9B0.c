@@ -7,7 +7,7 @@ typedef struct UnkBAE38 {
 } UnkBAE38;
 
 extern Player D_800EC2A0_player;
-extern UnkBAE38 D_800BAE38;
+extern UnkBAE38 D_800BAE38_waterFx;
 extern u16 D_800BAE3C;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -31,6 +31,6 @@ void Player_SplashOut_8006B9B0(void) {
         var_a0 = 0x9D;
     }
     Sound_PlaySE_800878D0(var_a0);
-    D_800BAE38.unk1 = 0x34;
-    D_800BAE38.unk0 = 0;
+    D_800BAE38_waterFx.unk1 = 0x34;
+    D_800BAE38_waterFx.unk0 = 0;
 }

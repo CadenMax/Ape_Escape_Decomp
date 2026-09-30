@@ -15,7 +15,7 @@ typedef struct Struct800B4DB8 {
 } Struct800B4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Struct800B4DB8 *D_800B4DB8;
+extern Struct800B4DB8 *D_800B4DB8_monkeyTarget;
 
 extern s32 Math_Angle_800349D4(s32, s32);
 extern void func_80030FC0(SVECTOR *, MATRIX *);
@@ -28,8 +28,8 @@ void Monkey_TurnToTarget_8003CC5C(s32 arg0) {
     s32 diff;
 
     D_800B4DC8_curMonkey->flags.w |= 0x02000000;
-    ang = -Math_Angle_800349D4(D_800B4DB8->unk2C - D_800B4DC8_curMonkey->posZ,
-                         D_800B4DB8->unk24 - D_800B4DC8_curMonkey->posX);
+    ang = -Math_Angle_800349D4(D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ,
+                         D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX);
     diff = -Math_Angle_800349D4(D_800B4DC8_curMonkey->dir.vz, D_800B4DC8_curMonkey->dir.vx) - ang;
     if (abs(diff) >= arg0 + 0x2D) {
         if (diff < 0) {

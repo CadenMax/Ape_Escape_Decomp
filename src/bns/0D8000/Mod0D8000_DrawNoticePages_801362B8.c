@@ -16,8 +16,8 @@ typedef struct {
     u32 code;
 } Mode;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern s16 D_80136CF0;
 extern char D_80136D18[][0x20];
 extern void Text_SetPos_8008DE90(s16, s16);
@@ -31,7 +31,7 @@ s32 Mod0D8000_DrawNoticePages_801362B8(void) {
     Sprt *t;
     s32 x;
 
-    t = (Sprt *)D_800EC410.prim;
+    t = (Sprt *)D_800EC410_game.prim;
     if (D_80136CF0 == 0) {
         x = 0x28;
         Text_SetPos_8008DE90(x, 0x46);
@@ -69,7 +69,7 @@ s32 Mod0D8000_DrawNoticePages_801362B8(void) {
         x += Text_Width_8008DEFC(D_80136D18[10]) + 12;
         Text_SetPos_8008DE90(x, 0x6E);
         Text_Print_8008DEA8(D_80136D18[11]);
-        t = (Sprt *)D_800EC410.prim;
+        t = (Sprt *)D_800EC410_game.prim;
         *(u32 *)&t->r = 0x808080;
         t->len = 4;
         t->code = 0x64;
@@ -80,11 +80,11 @@ s32 Mod0D8000_DrawNoticePages_801362B8(void) {
         t->clut = 0x3FD8;
         t->u = 0;
         t->v = 0;
-        addp2(D_800EC410.ot, t);
+        addp2(D_800EC410_game.ot, t);
         t++;
         ((Mode *)t)->len = 1;
         ((Mode *)t)->code = 0xE1000286;
-        addp2(D_800EC410.ot, t);
+        addp2(D_800EC410_game.ot, t);
         t = (Sprt *)((u8 *)t + 8);
     } else {
         *(u32 *)&t->r = 0x808080;
@@ -97,11 +97,11 @@ s32 Mod0D8000_DrawNoticePages_801362B8(void) {
         t->clut = 0x3F98;
         t->u = 0;
         t->v = 0;
-        addp(D_800EC410.ot, t);
+        addp(D_800EC410_game.ot, t);
         t++;
         ((Mode *)t)->len = 1;
         ((Mode *)t)->code = 0xE1000288;
-        addp(D_800EC410.ot, t);
+        addp(D_800EC410_game.ot, t);
         t = (Sprt *)((u8 *)t + 8);
         *(u32 *)&t->r = 0x808080;
         t->len = 4;
@@ -113,13 +113,13 @@ s32 Mod0D8000_DrawNoticePages_801362B8(void) {
         t->clut = 0x3F98;
         t->u = 0;
         t->v = 0;
-        addp(D_800EC410.ot, t);
+        addp(D_800EC410_game.ot, t);
         t++;
         ((Mode *)t)->len = 1;
         ((Mode *)t)->code = 0xE100028A;
-        addp(D_800EC410.ot, t);
+        addp(D_800EC410_game.ot, t);
         t = (Sprt *)((u8 *)t + 8);
     }
-    D_800EC414 = (u8 *)t;
+    D_800EC414_gamePrim = (u8 *)t;
     return 0;
 }

@@ -9,14 +9,14 @@ typedef struct Actor {
     s16 unkC;
 } Actor;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_FinishOnTriggerUpdate_80143D94(Actor *arg0) {
     Actor *actor = arg0;
     SpawnEntry *p;
 
     if (actor->unk2 == 0) {
-        p = D_800EC410.spawnEntries + actor->unkC;
+        p = D_800EC410_game.spawnEntries + actor->unkC;
         if (p->state == 1) {
             actor->unk2 = 5;
         }

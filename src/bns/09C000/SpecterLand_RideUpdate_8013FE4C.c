@@ -35,9 +35,9 @@ typedef struct {
     s16 unk36;
 } Obj;
 
-extern Game D_800EC410;
-extern Base D_800E7940;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern Base D_800E7940_rideCar;
+extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 extern s16 D_801434CC;
 extern s16 D_801434CE;
@@ -53,7 +53,7 @@ extern void SpecterLand_RideStep_80140430(Obj *);
 extern void SpecterLand_RideFall_801408CC(Obj *);
 extern void SpecterLand_RideFallStep_80140988(Obj *);
 
-// Kind-13 room object update (D_800B3404[13]). unk22 = current path node, unk32 = node counter, unk36 = mode (0 ride, 1 fall + death, 2 fall, 3 stopped, 4 running empty). D_800E7940: +0/+4/+8 x/z/y offset, +0xC/+0x10 drift, +0x14 vertical speed, +0x18 pitch, +0x1C on-branch flag, +0x20.. marker values.
+// Kind-13 room object update (D_800B3404_roomObjHandlers[13]). unk22 = current path node, unk32 = node counter, unk36 = mode (0 ride, 1 fall + death, 2 fall, 3 stopped, 4 running empty). D_800E7940_rideCar: +0/+4/+8 x/z/y offset, +0xC/+0x10 drift, +0x14 vertical speed, +0x18 pitch, +0x1C on-branch flag, +0x20.. marker values.
 s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
     SVECTOR rot;
     MATRIX m1;
@@ -67,15 +67,15 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
     if (o->unk22 < 0) {
         return 0;
     }
-    t = &((Node *)D_800EC410.pathNodes)[o->unk22];
-    x = t->x + D_800E7940.unk0;
-    y = t->y + D_800E7940.unk8;
-    z = t->z + D_800E7940.unk4;
+    t = &((Node *)D_800EC410_game.pathNodes)[o->unk22];
+    x = t->x + D_800E7940_rideCar.unk0;
+    y = t->y + D_800E7940_rideCar.unk8;
+    z = t->z + D_800E7940_rideCar.unk4;
     if (o->unkE >= 0) {
-        D_800B4E24[o->unkE].posX = x;
-        D_800B4E24[o->unkE].posY = y;
-        D_800B4E24[o->unkE].posZ = z;
-        if ((*D_800B4E24[o->unkE].model & 0xF) == 3) {
+        D_800B4E24_roomModels[o->unkE].posX = x;
+        D_800B4E24_roomModels[o->unkE].posY = y;
+        D_800B4E24_roomModels[o->unkE].posZ = z;
+        if ((*D_800B4E24_roomModels[o->unkE].model & 0xF) == 3) {
             if (o->unk36 != 4) {
                 D_800EC2A0_player.posX = (s16)x;
                 D_800EC2A0_player.posY = (s16)y;
@@ -84,17 +84,17 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
             rot.vx = ((-t->rx / 100) << 12) / 360;
             rot.vy = ((-t->ry / 100) << 12) / 360;
             rot.vz = ((-t->rz / 100) << 12) / 360;
-            m = (MATRIX *)D_800B4E24[o->unkE].mtx;
+            m = (MATRIX *)D_800B4E24_roomModels[o->unkE].mtx;
             func_8002FCE0(&rot, m);
             rot.vx = 0;
             rot.vy = 0;
             rot.vz = 0;
             if (D_801434CC == 0) {
-                if (D_800E7940.unk14 != 0) {
-                    rot.vz = ((D_800E7940.unk14 * 30 / 128) << 12) / 360;
+                if (D_800E7940_rideCar.unk14 != 0) {
+                    rot.vz = ((D_800E7940_rideCar.unk14 * 30 / 128) << 12) / 360;
                 }
-                if (D_800E7940.unk18 != 0) {
-                    rot.vx = D_800E7940.unk18;
+                if (D_800E7940_rideCar.unk18 != 0) {
+                    rot.vx = D_800E7940_rideCar.unk18;
                 }
             } else {
                 rot.vz = (D_801434D0 << 12) / 360;

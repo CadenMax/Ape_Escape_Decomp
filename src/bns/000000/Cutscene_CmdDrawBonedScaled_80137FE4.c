@@ -20,10 +20,10 @@ typedef struct {
     s16 unk6;
 } Struct8013C5C8;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Struct8013C5C0 D_8013C5C0;
 extern Struct8013C5C8 D_8013C5C8;
-extern u8 D_800E7DC0[];
+extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Cutscene_GetObject_80139950(s32);
 extern void Cutscene_SetBoneMatrices_801397B8(void *, s32, s32);
@@ -40,5 +40,5 @@ void Cutscene_CmdDrawBonedScaled_80137FE4(Struct80137FE4Arg0 *arg0, void *arg1) 
     D_8013C5C8.unk2 = 0;
     D_8013C5C8.unk4 = 2;
     D_8013C5C8.unk6 = 0;
-    Cutscene_DrawModel_8013BA20(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, temp, &D_8013C5C8);
+    Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, temp, &D_8013C5C8);
 }

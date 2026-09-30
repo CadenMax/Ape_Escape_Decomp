@@ -7,8 +7,8 @@ typedef struct UnkB4DDC {
     s32 unk8;
 } UnkB4DDC;
 
-extern UnkB4DDC *D_800B4DDC;
-extern s16 D_800B4DE0;
+extern UnkB4DDC *D_800B4DDC_monkeyEdges;
+extern s16 D_800B4DE0_monkeyEdgeCount;
 extern s32 Monkey_HasLink_80038628(s16, s16);
 
 s32 Monkey_FindEdge_8003B8A0(s16 arg0, s16 arg1, s32 *arg2) {
@@ -25,17 +25,17 @@ s32 Monkey_FindEdge_8003B8A0(s16 arg0, s16 arg1, s32 *arg2) {
         hi = arg0;
         lo = arg1;
     }
-    for (i = 0; i < D_800B4DE0; i++) {
-        if (lo < D_800B4DDC[i].unk0) {
+    for (i = 0; i < D_800B4DE0_monkeyEdgeCount; i++) {
+        if (lo < D_800B4DDC_monkeyEdges[i].unk0) {
             return 0;
         }
-        if (D_800B4DDC[i].unk0 == lo) {
-            if (hi < D_800B4DDC[i].unk2) {
+        if (D_800B4DDC_monkeyEdges[i].unk0 == lo) {
+            if (hi < D_800B4DDC_monkeyEdges[i].unk2) {
                 return 0;
             }
-            if (D_800B4DDC[i].unk2 == hi) {
-                *arg2 = D_800B4DDC[i].unk8;
-                return D_800B4DDC[i].unk4;
+            if (D_800B4DDC_monkeyEdges[i].unk2 == hi) {
+                *arg2 = D_800B4DDC_monkeyEdges[i].unk8;
+                return D_800B4DDC_monkeyEdges[i].unk4;
             }
         }
     }

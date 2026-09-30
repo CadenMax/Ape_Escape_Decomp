@@ -23,12 +23,12 @@ typedef struct {
     s32 unk30;
 } GameStruct;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern PadStruct D_8013FC38;
 extern GameStruct D_8013F420;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
-extern u8 D_800EC3F0[];
+extern u8 D_800EC3F0_cameraRot[];
 extern u8 D_8013EE38[];
 extern u8 D_8013EE40[];
 
@@ -103,12 +103,12 @@ typedef struct {
 } DrawBuf;
 extern Body D_8013FDB0[];
 extern Model D_8013FE10[];
-extern SVECTOR D_800F4BF0[3];
+extern SVECTOR D_800F4BF0_boneAngles[3];
 extern s32 D_8013F020;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
-extern u8 D_800E7DC0[];
-extern DrawBuf D_800EC490[];
+extern u8 D_800E7DC0_projVerts[];
+extern DrawBuf D_800EC490_gameDbOt[];
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void Matrix_FromDirXZ_80014824(Model *, void *);
@@ -120,7 +120,7 @@ extern void GalaxyMonkey_DrawJoinText_80136610(void);
 void GalaxyMonkey_JoinScreen_80136744(void) {
     s32 i;
     s32 x;
-    DrawBuf *b = D_800EC490;
+    DrawBuf *b = D_800EC490_gameDbOt;
     Body *p;
     Model *q;
     s32 f;
@@ -131,7 +131,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
         f = 1; f = 2; f = 3; f = 4; f = 5; f = 6; f = 7; f = 8; f = 9; f = 10; f = 11;
         GalaxyMonkey_ReadPads_801360F0();
         GalaxyMonkey_PollPadState_801364EC();
-        D_800EC410.frame++;
+        D_800EC410_game.frame++;
         i = 0;
         m = mb;
         Gfx_SwapBuffers_8005DF78();
@@ -150,28 +150,28 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
             p->unk62 = 0;
             p->unk64 = -0x1000;
             Matrix_FromDirXZ_80014824(q, p->unk14);
-            D_800F4BF0[0].vx = 0;
-            f = D_800EC410.frame;
-            D_800F4BF0[0].vy = f << 3;
-            D_800F4BF0[0].vz = 0;
-            D_800F4BF0[1].vx = 0;
-            D_800F4BF0[1].vy = f << 5;
-            D_800F4BF0[1].vz = 0;
-            D_800F4BF0[2].vx = 0;
-            D_800F4BF0[2].vy = -f << 6;
-            D_800F4BF0[2].vz = 0;
+            D_800F4BF0_boneAngles[0].vx = 0;
+            f = D_800EC410_game.frame;
+            D_800F4BF0_boneAngles[0].vy = f << 3;
+            D_800F4BF0_boneAngles[0].vz = 0;
+            D_800F4BF0_boneAngles[1].vx = 0;
+            D_800F4BF0_boneAngles[1].vy = f << 5;
+            D_800F4BF0_boneAngles[1].vz = 0;
+            D_800F4BF0_boneAngles[2].vx = 0;
+            D_800F4BF0_boneAngles[2].vy = -f << 6;
+            D_800F4BF0_boneAngles[2].vz = 0;
             Model_BuildBoneMats_80015524(p, 1);
             Model_ProjectVerts_80016A80(p);
-            Model_Draw_80017CF4((u32 *)D_800EC410.ot, D_800E7DC0, p);
+            Model_Draw_80017CF4((u32 *)D_800EC410_game.ot, D_800E7DC0_projVerts, p);
         }
         D_8013F020 = 0;
         GalaxyMonkey_DrawBackground_80137974();
         GalaxyMonkey_DrawJoinText_80136610();
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-        func_80028CE0((u32 *)(D_800EC410.bufIdx * 0x4078 + (u32)b + 0x3FFC));
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        func_80028CE0((u32 *)(D_800EC410_game.bufIdx * 0x4078 + (u32)b + 0x3FFC));
         Cd_Manage_800125B8();
         if ((D_8013FC38.unk0 & D_8013FC38.unk4) & 0x860) {
             if (D_8013FC38.unk1D == 1) {

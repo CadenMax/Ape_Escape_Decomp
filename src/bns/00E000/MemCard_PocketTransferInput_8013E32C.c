@@ -3,9 +3,9 @@
 
 
 extern s16 D_8013AF8E;
-extern s32 D_800E5548;
+extern s32 D_800E5548_padRepeat;
 extern s32 D_8013F2B8;
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 extern s16 D_8013F614[];
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -20,14 +20,14 @@ s32 MemCard_PocketTransferInput_8013E32C(void) {
         return 0;
     }
 
-    if (D_800E5548 == 0x1000) {
+    if (D_800E5548_padRepeat == 0x1000) {
         Sound_PlaySE_800878D0(0);
         D_8013F2B8 -= 1;
         if (D_8013F2B8 < 0) {
             D_8013F2B8 = temp_s0;
         }
     }
-    if (D_800E5548 == 0x4000) {
+    if (D_800E5548_padRepeat == 0x4000) {
         Sound_PlaySE_800878D0(0);
         D_8013F2B8 += 1;
         if (D_8013F2B8 >= 2) {
@@ -35,7 +35,7 @@ s32 MemCard_PocketTransferInput_8013E32C(void) {
         }
     }
 
-    flags = D_800E53E0.changed & D_800E53E0.held;
+    flags = D_800E53E0_pad.changed & D_800E53E0_pad.held;
     if (flags & 0x800) {
         Sound_PlaySE_800878D0(1);
         return 1;

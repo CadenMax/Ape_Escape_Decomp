@@ -33,7 +33,7 @@ typedef struct {
     s16 w, h;
 } Sprt;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_8013C5F0;
 extern s16 D_8013C5F2;
 
@@ -52,8 +52,8 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     if (D_8013C5F2 > 0xC0) {
         D_8013C5F2 = D_8013C5F0;
     }
-    s = (Sprt *)D_800EC410.prim;
-    r = (Rect *)&D_800EC410.db[D_800EC410.bufIdx].disp;
+    s = (Sprt *)D_800EC410_game.prim;
+    r = (Rect *)&D_800EC410_game.db[D_800EC410_game.bufIdx].disp;
     s->len = 4;
     s->code = 0x65;
     s->x0 = 0;
@@ -62,9 +62,9 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     s->h = 0x100;
     s->u0 = D_8013C5F0;
     s->v0 = 0;
-    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], s);
-    D_800EC410.prim += 0x50;
-    p = (PolyFT4 *)D_800EC410.prim;
+    addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], s);
+    D_800EC410_game.prim += 0x50;
+    p = (PolyFT4 *)D_800EC410_game.prim;
     p->len = 9;
     p->code = 0x2D;
     code = 0x2D;
@@ -85,9 +85,9 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     p->u3 = D_8013C5F0 - (D_8013C5F2 + 0x30);
     p->v3 = 0x99;
     p->tpage = func_8002B460(2, 0, 0, r->y);
-    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
-    D_800EC410.prim += 0xA0;
-    s = (Sprt *)D_800EC410.prim;
+    addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
+    D_800EC410_game.prim += 0xA0;
+    s = (Sprt *)D_800EC410_game.prim;
     s->len = 4;
     s->code = 0x65;
     s->x0 = D_8013C5F2 + 0xD0;
@@ -96,9 +96,9 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     s->w = 0xB0;
     s->v0 = 0;
     s->h = 0x100;
-    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], s);
-    D_800EC410.prim += 0x50;
-    p = (PolyFT4 *)D_800EC410.prim;
+    addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], s);
+    D_800EC410_game.prim += 0x50;
+    p = (PolyFT4 *)D_800EC410_game.prim;
     p->len = 9;
     p->code = code;
     p->x0 = D_8013C5F2 + 0xC0;
@@ -119,9 +119,9 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     p->v3 = 0x67;
     tp = func_8002B460(2, 0, 0xC0, r->y);
     p->tpage = tp;
-    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
-    D_800EC410.prim += 0xA0;
-    p = (PolyFT4 *)D_800EC410.prim;
+    addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
+    D_800EC410_game.prim += 0xA0;
+    p = (PolyFT4 *)D_800EC410_game.prim;
     p->len = 9;
     p->code = code;
     p->x0 = D_8013C5F2 + 0xC0;
@@ -141,6 +141,6 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     p->u3 = D_8013C5F2 - D_8013C5F0 + 0x10;
     p->v3 = 0;
     p->tpage = tp;
-    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
-    D_800EC410.prim += 0xA0;
+    addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
+    D_800EC410_game.prim += 0xA0;
 }

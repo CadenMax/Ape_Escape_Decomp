@@ -49,14 +49,14 @@ typedef struct {
 } Unk800EC060;
 
 extern Unk800EC060 D_800EC060;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Unk800E7890 D_800E7890_zakoCtl;
-extern Unk800E7860 D_800E7860;
+extern Unk800E7860 D_800E7860_zakoGen;
 extern Zako D_800E6A20_zako[];
-extern s8 D_800E7870[];
+extern s8 D_800E7870_zakoSpawnSlots[];
 extern s16 D_800B4E10;
 extern s16 D_800B4E12;
-extern u32 D_800B8DC0[];
+extern u32 D_800B8DC0_zakoRoomKills[];
 extern s32 D_800A5040;
 
 extern void Zako_ClearFrameHooks_80057578(void);
@@ -98,19 +98,19 @@ void Zako_InitRoom_800505E8(void) {
     D_800E7890_zakoCtl.unkE = 0;
     D_800E7890_zakoCtl.unk10 = 0;
     D_800E7890_zakoCtl.unk23 = 0;
-    D_800E7860.unk0 = 0;
-    D_800E7860.unk1 = 0;
-    D_800E7860.unk4 = 0;
-    D_800E7860.unk3 = 0;
-    D_800E7860.unk6 = 0;
+    D_800E7860_zakoGen.unk0 = 0;
+    D_800E7860_zakoGen.unk1 = 0;
+    D_800E7860_zakoGen.unk4 = 0;
+    D_800E7860_zakoGen.unk3 = 0;
+    D_800E7860_zakoGen.unk6 = 0;
     Zako_ClearFrameHooks_80057578();
     for (i = 0; i < 16; i++) {
         D_800E6A20_zako[i].slot = i;
         D_800E6A20_zako[i].flags.w &= ~0x10;
-        D_800E7870[i] = -1;
+        D_800E7870_zakoSpawnSlots[i] = -1;
     }
     Zako_InitDebugMenu_8005880C();
-    hdr = D_800EC410.zakoData;
+    hdr = D_800EC410_game.zakoData;
     if (hdr->magic != 0x44455A2E) {
         return;
     }
@@ -129,17 +129,17 @@ void Zako_InitRoom_800505E8(void) {
             D_800E7890_zakoCtl.unk10++;
         }
     }
-    if (D_800EC410.exitReason.b == 0xD) {
+    if (D_800EC410_game.exitReason.b == 0xD) {
         Zako_ClearRoomKills_800509C4();
         return;
     }
     o = D_800E6A20_zako;
-    idx = D_800EC410.room - Level_FirstRoom_8009772C(D_800EC410.level);
+    idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
     if (idx >= 8) {
         func_800A3800(&D_800A5040);
         idx = 0;
     }
-    bits = D_800B8DC0[idx];
+    bits = D_800B8DC0_zakoRoomKills[idx];
     for (i = 0; i < D_800E7890_zakoCtl.unk10; i++, o++) {
         if ((bits & 1) && ((o->flags.w >> 4) & 1) && o->type != 0x4C) {
             Zako_Kill_80051EB8(o, 0);

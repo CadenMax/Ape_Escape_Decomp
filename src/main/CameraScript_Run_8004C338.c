@@ -15,7 +15,7 @@ typedef struct {
 } Vec3;
 
 extern CameraCtl D_800E6990_cameraCtl;
-extern Unk4410 D_800F4410;
+extern Unk4410 D_800F4410_gameHi;
 extern Vec3 D_800F4670_cameraEye;
 extern char D_800A4DE4[];
 
@@ -122,8 +122,8 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             a = *pc;
             Camera_GetAimPoint_8004B914(o, o->aim, &p10);
             d.vy = 0;
-            d.vx = D_800F4410.unk260 - p10.vx;
-            d.vz = D_800F4410.unk264 - p10.vz;
+            d.vx = D_800F4410_gameHi.unk260 - p10.vx;
+            d.vz = D_800F4410_gameHi.unk264 - p10.vz;
             func_80030200(&d, &d);
             r = Math_AngleXZ_80046360(d.vx, d.vz);
             pc++;

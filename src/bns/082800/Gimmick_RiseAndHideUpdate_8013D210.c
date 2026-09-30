@@ -15,8 +15,8 @@ typedef struct Actor {
     s16 unk10;
 } Actor;
 
-extern RoomModel *D_800B4E24;
-extern Game D_800EC410;
+extern RoomModel *D_800B4E24_roomModels;
+extern Game D_800EC410_game;
 
 s32 Gimmick_RiseAndHideUpdate_8013D210(Actor *actor) {
     SpawnEntry *entry;
@@ -24,7 +24,7 @@ s32 Gimmick_RiseAndHideUpdate_8013D210(Actor *actor) {
     s32 next;
     s32 unused[2];
 
-    entry = &D_800EC410.spawnEntries[actor->unk8];
+    entry = &D_800EC410_game.spawnEntries[actor->unk8];
     state = actor->unk2;
     if (state != 1) {
         if (state < 2) {
@@ -33,7 +33,7 @@ s32 Gimmick_RiseAndHideUpdate_8013D210(Actor *actor) {
                 if (next == 1) {
                     actor->unk2 = next;
                     actor->unk6 = 0;
-                    actor->unkA = (u16)D_800B4E24[actor->unkC].posY;
+                    actor->unkA = (u16)D_800B4E24_roomModels[actor->unkC].posY;
                 }
             }
         }
@@ -42,10 +42,10 @@ s32 Gimmick_RiseAndHideUpdate_8013D210(Actor *actor) {
         if (actor->unk10 < (s16)actor->unk6) {
             actor->unk2 = 2;
             if (actor->unkC >= 0) {
-                D_800B4E24[actor->unkC].areaMask = 0;
+                D_800B4E24_roomModels[actor->unkC].areaMask = 0;
             }
         }
-        D_800B4E24[actor->unkC].posY = actor->unkA + actor->unk6;
+        D_800B4E24_roomModels[actor->unkC].posY = actor->unkA + actor->unk6;
     }
     return 0;
 }

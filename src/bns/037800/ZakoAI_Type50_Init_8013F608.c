@@ -17,7 +17,7 @@ typedef struct Counter {
     u8 unk1;
 } Counter;
 
-extern Counter D_800E7860;
+extern Counter D_800E7860_zakoGen;
 
 extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
 extern s16 func_8002FC40(s16 a);
@@ -37,8 +37,8 @@ void ZakoAI_Type50_Init_8013F608(Zako *arg0) {
     arg0->size = 0;
     arg0->countdown = 0;
     arg0->flags.w = arg0->flags.w & ~0x1000;
-    arg0->unk8F = D_800E7860.unk1;
-    D_800E7860.unk1 = D_800E7860.unk1 + 1;
+    arg0->unk8F = D_800E7860_zakoGen.unk1;
+    D_800E7860_zakoGen.unk1 = D_800E7860_zakoGen.unk1 + 1;
     arg0->anim = 0;
     arg0->animFrame = *arg0->animTable;
     if (arg0->pathLen != 0) {

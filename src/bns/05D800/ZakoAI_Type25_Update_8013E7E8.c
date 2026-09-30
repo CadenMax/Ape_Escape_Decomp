@@ -22,7 +22,7 @@ extern s32 ZakoAI_Type25_CheckGiveUp_8013E604(Zako *);
 extern void ZakoAI_Type25_Fire_8013E3AC(Zako *);
 
 extern Player D_800EC2A0_player;
-extern s32 D_800EC2C8;
+extern s32 D_800EC2C8_playerPosY;
 
 void ZakoAI_Type25_Update_8013E7E8(Zako *actor) {
     Player *ptr;
@@ -62,13 +62,13 @@ void ZakoAI_Type25_Update_8013E7E8(Zako *actor) {
         break;
     case 2:
         ZakoAI_Type25_Chase_8013E6F8(actor);
-        ZakoAI_Type25_BobToY_8013E51C(actor, D_800EC2C8 - 0x200);
+        ZakoAI_Type25_BobToY_8013E51C(actor, D_800EC2C8_playerPosY - 0x200);
         Obj_ApplyVelocity_80055510(actor);
         ZakoAI_Type25_CheckGiveUp_8013E604(actor);
         break;
     case 5:
         ZakoAI_Type25_Chase_8013E6F8(actor);
-        ZakoAI_Type25_BobToY_8013E51C(actor, D_800EC2C8 - 0x200);
+        ZakoAI_Type25_BobToY_8013E51C(actor, D_800EC2C8_playerPosY - 0x200);
         Obj_ApplyVelocity_80055510(actor);
         if (ZakoAI_Type25_CheckGiveUp_8013E604(actor) == 0) {
             if (Obj_Countdown_800558AC(actor, -1) == 0) {

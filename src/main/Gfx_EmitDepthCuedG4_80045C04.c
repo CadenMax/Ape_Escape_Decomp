@@ -38,7 +38,7 @@ typedef struct {
     s32 unk28;
 } Fog;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Fog D_800EC060;
 
 /* IR0 load after the lwc2 $6 of gte_ldrgb3 -- the original's assembler put a
@@ -64,61 +64,61 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         s->z = MAX(s->v[0].z, s->v[1].z);
         s->z = MAX(s->z, s->v[2].z);
         s->z = s->z > s->v[3].z ? s->z >> 2 : s->v[3].z >> 2;
-        ((PolyG4 *)D_800EC410.prim)->xy0 = s->v[0].sxy;
-        ((PolyG4 *)D_800EC410.prim)->xy1 = s->v[1].sxy;
-        ((PolyG4 *)D_800EC410.prim)->xy2 = s->v[2].sxy;
-        ((PolyG4 *)D_800EC410.prim)->xy3 = s->v[3].sxy;
+        ((PolyG4 *)D_800EC410_game.prim)->xy0 = s->v[0].sxy;
+        ((PolyG4 *)D_800EC410_game.prim)->xy1 = s->v[1].sxy;
+        ((PolyG4 *)D_800EC410_game.prim)->xy2 = s->v[2].sxy;
+        ((PolyG4 *)D_800EC410_game.prim)->xy3 = s->v[3].sxy;
         s->z = CLAMP(s->z, 0, 0xFFF);
-        { u32 *o = D_800EC410.db[D_800EC410.bufIdx].ot; addPrim24m(&o[s->z], D_800EC410.prim); }
+        { u32 *o = D_800EC410_game.db[D_800EC410_game.bufIdx].ot; addPrim24m(&o[s->z], D_800EC410_game.prim); }
         s->z = ((s->z - D_800EC060.unk28) * D_800EC060.unk24) >> 12;
         s->z = CLAMP(s->z, 0, 0x1000);
         gte_ldrgb3(&s->cols[s->ci[0]], &s->cols[s->ci[1]], &s->cols[s->ci[2]]);
         gte_lddp_n(s->z);
         gte_dpct();
-        gte_strgb3(&((PolyG4 *)D_800EC410.prim)->r0, &((PolyG4 *)D_800EC410.prim)->c1, &((PolyG4 *)D_800EC410.prim)->c2);
+        gte_strgb3(&((PolyG4 *)D_800EC410_game.prim)->r0, &((PolyG4 *)D_800EC410_game.prim)->c1, &((PolyG4 *)D_800EC410_game.prim)->c2);
         gte_ldrgb(&s->cols[s->ci[3]]);
         gte_dpcs();
-        gte_strgb(&((PolyG4 *)D_800EC410.prim)->c3);
-        ((PolyG4 *)D_800EC410.prim)->len = 8;
-        ((PolyG4 *)D_800EC410.prim)->code = 0x38;
-        D_800EC410.prim = (PolyG4 *)D_800EC410.prim + 1;
+        gte_strgb(&((PolyG4 *)D_800EC410_game.prim)->c3);
+        ((PolyG4 *)D_800EC410_game.prim)->len = 8;
+        ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
+        D_800EC410_game.prim = (PolyG4 *)D_800EC410_game.prim + 1;
         return;
     case 1:
         s->z = MAX(s->v[0].z, s->v[1].z);
         s->z = s->z > s->v[2].z ? s->z >> 2 : s->v[2].z >> 2;
-        ((PolyG4 *)D_800EC410.prim)->xy0 = s->v[0].sxy;
-        ((PolyG4 *)D_800EC410.prim)->xy1 = s->v[1].sxy;
-        ((PolyG4 *)D_800EC410.prim)->xy2 = s->v[2].sxy;
+        ((PolyG4 *)D_800EC410_game.prim)->xy0 = s->v[0].sxy;
+        ((PolyG4 *)D_800EC410_game.prim)->xy1 = s->v[1].sxy;
+        ((PolyG4 *)D_800EC410_game.prim)->xy2 = s->v[2].sxy;
         s->z = CLAMP(s->z, 0, 0xFFF);
-        { u32 *o = D_800EC410.db[D_800EC410.bufIdx].ot; addPrim24m(&o[s->z], D_800EC410.prim); }
+        { u32 *o = D_800EC410_game.db[D_800EC410_game.bufIdx].ot; addPrim24m(&o[s->z], D_800EC410_game.prim); }
         s->z = ((s->z - D_800EC060.unk28) * D_800EC060.unk24) >> 12;
         s->z = CLAMP(s->z, 0, 0x1000);
         gte_ldrgb3(&s->cols[s->ci[0]], &s->cols[s->ci[1]], &s->cols[s->ci[2]]);
         gte_lddp_n(s->z);
         gte_dpct();
-        gte_strgb3(&((PolyG4 *)D_800EC410.prim)->r0, &((PolyG4 *)D_800EC410.prim)->c1, &((PolyG4 *)D_800EC410.prim)->c2);
-        ((PolyG4 *)D_800EC410.prim)->len = 6;
-        ((PolyG4 *)D_800EC410.prim)->code = 0x30;
-        D_800EC410.prim = (PolyG4 *)((u8 *)D_800EC410.prim + 0x1C);
+        gte_strgb3(&((PolyG4 *)D_800EC410_game.prim)->r0, &((PolyG4 *)D_800EC410_game.prim)->c1, &((PolyG4 *)D_800EC410_game.prim)->c2);
+        ((PolyG4 *)D_800EC410_game.prim)->len = 6;
+        ((PolyG4 *)D_800EC410_game.prim)->code = 0x30;
+        D_800EC410_game.prim = (PolyG4 *)((u8 *)D_800EC410_game.prim + 0x1C);
         return;
 
     case 2:
         s->z = MAX(s->v[1].z, s->v[2].z);
         s->z = s->z > s->v[3].z ? s->z >> 2 : s->v[3].z >> 2;
-        ((PolyG4 *)D_800EC410.prim)->xy0 = s->v[1].sxy;
-        ((PolyG4 *)D_800EC410.prim)->xy1 = s->v[2].sxy;
-        ((PolyG4 *)D_800EC410.prim)->xy2 = s->v[3].sxy;
+        ((PolyG4 *)D_800EC410_game.prim)->xy0 = s->v[1].sxy;
+        ((PolyG4 *)D_800EC410_game.prim)->xy1 = s->v[2].sxy;
+        ((PolyG4 *)D_800EC410_game.prim)->xy2 = s->v[3].sxy;
         s->z = CLAMP(s->z, 0, 0xFFF);
-        { u32 *o = D_800EC410.db[D_800EC410.bufIdx].ot; { u32 _t = getaddr24(&o[s->z]); setaddr24m(&o[s->z], (u32)D_800EC410.prim << 8); setaddr24(D_800EC410.prim, _t); } }
+        { u32 *o = D_800EC410_game.db[D_800EC410_game.bufIdx].ot; { u32 _t = getaddr24(&o[s->z]); setaddr24m(&o[s->z], (u32)D_800EC410_game.prim << 8); setaddr24(D_800EC410_game.prim, _t); } }
         gte_ldrgb3(&s->cols[s->ci[1]], &s->cols[s->ci[2]], &s->cols[s->ci[3]]);
         s->z = ((s->z - D_800EC060.unk28) * D_800EC060.unk24) >> 12;
         s->z = CLAMP(s->z, 0, 0x1000);
         gte_lddp(s->z);
         gte_dpct();
-        gte_strgb3(&((PolyG4 *)D_800EC410.prim)->r0, &((PolyG4 *)D_800EC410.prim)->c1, &((PolyG4 *)D_800EC410.prim)->c2);
-        ((PolyG4 *)D_800EC410.prim)->len = 6;
-        ((PolyG4 *)D_800EC410.prim)->code = 0x30;
-        D_800EC410.prim = (PolyG4 *)((u8 *)D_800EC410.prim + 0x1C);
+        gte_strgb3(&((PolyG4 *)D_800EC410_game.prim)->r0, &((PolyG4 *)D_800EC410_game.prim)->c1, &((PolyG4 *)D_800EC410_game.prim)->c2);
+        ((PolyG4 *)D_800EC410_game.prim)->len = 6;
+        ((PolyG4 *)D_800EC410_game.prim)->code = 0x30;
+        D_800EC410_game.prim = (PolyG4 *)((u8 *)D_800EC410_game.prim + 0x1C);
         return;
 
     }

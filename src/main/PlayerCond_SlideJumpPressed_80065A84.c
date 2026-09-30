@@ -8,11 +8,11 @@ typedef struct UnkAF040 {
 } UnkAF040;
 
 extern Player D_800EC2A0_player;
-extern UnkAF040 D_800AF040[];
+extern UnkAF040 D_800AF040_surfaceGrip[];
 extern s32 PlayerCond_JumpPressed_80064B68(void);
 extern int abs(int);
 
-// // Player condition 49: jump pressed and either (water area and room-object contact) or |slopeX|, |slopeZ| within D_800AF040[surface].unkC. Slide states 0x2F / 0x42 (Player_StartSlide) -> 8 with action 1 (jump).
+// // Player condition 49: jump pressed and either (water area and room-object contact) or |slopeX|, |slopeZ| within D_800AF040_surfaceGrip[surface].unkC. Slide states 0x2F / 0x42 (Player_StartSlide) -> 8 with action 1 (jump).
 s32 PlayerCond_SlideJumpPressed_80065A84(void) {
     s32 lim;
 
@@ -21,7 +21,7 @@ s32 PlayerCond_SlideJumpPressed_80065A84(void) {
             return 1;
         }
         if (D_800EC2A0_player.surface >= 0) {
-            lim = D_800AF040[D_800EC2A0_player.surface].unkC;
+            lim = D_800AF040_surfaceGrip[D_800EC2A0_player.surface].unkC;
             return (abs(D_800EC2A0_player.slopeZ) <= lim) && (abs(D_800EC2A0_player.slopeX) <= lim);
         }
     }

@@ -13,8 +13,8 @@ typedef struct Ctrl {
     s16 unk14;
 } Ctrl;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void GreatWall_ExtendPairHit_8013FC68(s32, s16 *, s32, s32);
@@ -25,13 +25,13 @@ s32 Gimmick_ExtendPairUpdate_8013F8FC(Ctrl *c) {
     RoomObj *obj;
     s32 k;
 
-    obj = &D_800EC410.roomObjs[c->unk4];
-    D_800B4E24[c->arr[1]].posX = obj->x;
-    D_800B4E24[c->arr[1]].posY = obj->y - obj->sizeY;
-    D_800B4E24[c->arr[1]].posZ = obj->z + obj->sizeX;
-    D_800B4E24[c->arr[2]].posX = obj->x;
-    D_800B4E24[c->arr[2]].posY = obj->y - obj->sizeY;
-    D_800B4E24[c->arr[2]].posZ = obj->z - obj->sizeX;
+    obj = &D_800EC410_game.roomObjs[c->unk4];
+    D_800B4E24_roomModels[c->arr[1]].posX = obj->x;
+    D_800B4E24_roomModels[c->arr[1]].posY = obj->y - obj->sizeY;
+    D_800B4E24_roomModels[c->arr[1]].posZ = obj->z + obj->sizeX;
+    D_800B4E24_roomModels[c->arr[2]].posX = obj->x;
+    D_800B4E24_roomModels[c->arr[2]].posY = obj->y - obj->sizeY;
+    D_800B4E24_roomModels[c->arr[2]].posZ = obj->z - obj->sizeX;
     switch (c->state) {
     case 0:
         c->unk6 = 0x2AA;
@@ -83,13 +83,13 @@ s32 Gimmick_ExtendPairUpdate_8013F8FC(Ctrl *c) {
         }
         break;
     }
-    GreatWall_ExtendPairHit_8013FC68(c->unk6, &D_800B4E24[c->arr[1]].posX, -1, c->arr[3]);
-    GreatWall_ExtendPairHit_8013FC68(c->unk6, &D_800B4E24[c->arr[2]].posX, 1, c->arr[4]);
+    GreatWall_ExtendPairHit_8013FC68(c->unk6, &D_800B4E24_roomModels[c->arr[1]].posX, -1, c->arr[3]);
+    GreatWall_ExtendPairHit_8013FC68(c->unk6, &D_800B4E24_roomModels[c->arr[2]].posX, 1, c->arr[4]);
     v.vy = 0x1000;
     v.vx = 0x1000;
     v.vz = c->arr[3];
-    Matrix_FromScale_800147F0(&v, D_800B4E24[c->arr[1]].mtx);
+    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->arr[1]].mtx);
     v.vz = c->arr[4];
-    Matrix_FromScale_800147F0(&v, D_800B4E24[c->arr[2]].mtx);
+    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->arr[2]].mtx);
     return 0;
 }

@@ -2,14 +2,14 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void GrowBox_Apply_80091BD0(RoomObj *, SpawnEntry *);
 
 s32 GrowBox_UpdateHold_80091AF8(SpawnEntry *arg0) {
     RoomObj *item;
     s16 temp;
 
-    item = &D_800EC410.roomObjs[arg0->roomObj];
+    item = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 0:
         break;

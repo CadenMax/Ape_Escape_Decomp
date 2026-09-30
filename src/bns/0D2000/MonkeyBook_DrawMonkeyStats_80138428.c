@@ -38,8 +38,8 @@ extern s16 D_801391B0;
 extern Slot D_80139368[];
 extern Label D_80138EF0[];
 extern u8 D_801391E0[];
-extern Game D_800EC410;
-extern PolyG4 *D_800EC414;
+extern Game D_800EC410_game;
+extern PolyG4 *D_800EC414_gamePrim;
 extern s32 D_80139330;
 extern s32 D_80139334;
 
@@ -72,7 +72,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
     s[0] = D_801391E0[k];
     s[1] = 0;
     MonkeyBook_DrawText_80136000(s, 0x150, 0x74, 0);
-    p = D_800EC414;
+    p = D_800EC414_gamePrim;
     if (D_80139334 == 1) {
         D_80139330 += 4;
         if (D_80139330 > 0xD0) {
@@ -126,10 +126,10 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
             p->y2 = i * 16 + 0x9C;
             p->x3 = j * 12 + 0x128;
             p->y3 = i * 16 + 0x9C;
-            addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
+            addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
             p++;
         }
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
     return 0;
 }

@@ -8,7 +8,7 @@ typedef struct {
     s16 unk8;
 } Struct800E3940;
 
-extern Struct800E3940 D_800E3940;
+extern Struct800E3940 D_800E3940_card;
 extern void Card_Request_80010000(s16 arg0, s32 arg1);
 extern s32 Card_Retry_800106C4(void);
 extern void func_8002139C(void);
@@ -18,18 +18,18 @@ void Card_Callback_800104E0(s32 arg0, u32 arg1) {
     case 1:
         switch (arg1) {
         case 0:
-            D_800E3940.unk0 = 0;
+            D_800E3940_card.unk0 = 0;
             break;
         case 1:
-            D_800E3940.unk0 = -7;
+            D_800E3940_card.unk0 = -7;
             break;
         case 2:
             Card_Retry_800106C4();
             break;
         case 3:
-            if (D_800E3940.unk4 == 4) {
+            if (D_800E3940_card.unk4 == 4) {
                 Card_Request_80010000(0, 0);
-            } else if (D_800E3940.unk4 == 0xB) {
+            } else if (D_800E3940_card.unk4 == 0xB) {
                 Card_Request_80010000(0xA, 0);
             } else {
                 Card_Request_80010000(0x11, 0);
@@ -40,25 +40,25 @@ void Card_Callback_800104E0(s32 arg0, u32 arg1) {
     case 2:
         switch (arg1) {
         case 0:
-            D_800E3940.unk0 = 0;
+            D_800E3940_card.unk0 = 0;
             break;
         case 1:
-            D_800E3940.unk0 = -7;
+            D_800E3940_card.unk0 = -7;
             break;
         case 2:
             Card_Retry_800106C4();
             break;
         case 3:
-            if (D_800E3940.unk4 == 0) {
+            if (D_800E3940_card.unk4 == 0) {
                 Card_Request_80010000(1, 0);
-            } else if (D_800E3940.unk4 == 0xA) {
+            } else if (D_800E3940_card.unk4 == 0xA) {
                 Card_Request_80010000(0xC, 0);
             } else {
-                D_800E3940.unk0 = 0;
+                D_800E3940_card.unk0 = 0;
             }
             break;
         case 4:
-            D_800E3940.unk0 = -8;
+            D_800E3940_card.unk0 = -8;
             break;
         }
         break;
@@ -66,17 +66,17 @@ void Card_Callback_800104E0(s32 arg0, u32 arg1) {
     case 5:
         switch (arg1) {
         case 0:
-            D_800E3940.unk0 = 0;
+            D_800E3940_card.unk0 = 0;
             func_8002139C();
             break;
         case 1:
-            D_800E3940.unk0 = -7;
+            D_800E3940_card.unk0 = -7;
             break;
         case 2:
             Card_Retry_800106C4();
             break;
         case 3:
-            if (D_800E3940.unk4 == 1) {
+            if (D_800E3940_card.unk4 == 1) {
                 Card_Request_80010000(1, 0);
             } else {
                 Card_Request_80010000(0xC, 0);
@@ -85,7 +85,7 @@ void Card_Callback_800104E0(s32 arg0, u32 arg1) {
         case 4:
             break;
         case 5:
-            D_800E3940.unk0 = -5;
+            D_800E3940_card.unk0 = -5;
             break;
         }
         break;
@@ -93,11 +93,11 @@ void Card_Callback_800104E0(s32 arg0, u32 arg1) {
     case 6:
         switch (arg1) {
         case 0:
-            D_800E3940.unk0 = 0;
+            D_800E3940_card.unk0 = 0;
             func_8002139C();
             break;
         case 1:
-            D_800E3940.unk0 = -7;
+            D_800E3940_card.unk0 = -7;
             break;
         case 2:
             Card_Retry_800106C4();
@@ -108,7 +108,7 @@ void Card_Callback_800104E0(s32 arg0, u32 arg1) {
         case 4:
             break;
         case 5:
-            D_800E3940.unk0 = -5;
+            D_800E3940_card.unk0 = -5;
             break;
         }
         break;

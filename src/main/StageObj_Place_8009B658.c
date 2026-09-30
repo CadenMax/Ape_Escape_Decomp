@@ -12,8 +12,8 @@ typedef struct Struct80090FEC {
     s16 unkA;
 } Struct80090FEC;
 
-extern Game D_800EC410;
-extern StageObj *D_800B4E84;
+extern Game D_800EC410_game;
+extern StageObj *D_800B4E84_stageObj;
 extern s32 D_800F51E0_gadgets[4];
 
 extern s16 func_8002FB70(s32);
@@ -24,8 +24,8 @@ void StageObj_Place_8009B658(s32 arg0, s32 arg1, s32 arg2, Struct80090FEC *arg3)
     RoomObj *item;
     s16 temp;
 
-    ptr = D_800B4E84;
-    ptr->roomObj = &D_800EC410.roomObjs[arg1];
+    ptr = D_800B4E84_stageObj;
+    ptr->roomObj = &D_800EC410_game.roomObjs[arg1];
     ptr->roomObjIdx = arg1;
     temp = func_8002FB70(arg2);
     ptr->dir.vx = temp;

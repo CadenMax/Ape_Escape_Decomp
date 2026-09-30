@@ -14,8 +14,8 @@ typedef struct Actor {
     s16 unkE;
 } Actor;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 
 s32 Gimmick_ModelSwapUpdate_8013D3C4(Actor *arg0) {
@@ -24,7 +24,7 @@ s32 Gimmick_ModelSwapUpdate_8013D3C4(Actor *arg0) {
     s32 idx;
     s32 sub;
 
-    entry = &D_800EC410.spawnEntries[arg0->unk8];
+    entry = &D_800EC410_game.spawnEntries[arg0->unk8];
     if (arg0->unk2 == 0) {
         temp = entry->state;
         if (temp == 1) {
@@ -33,9 +33,9 @@ s32 Gimmick_ModelSwapUpdate_8013D3C4(Actor *arg0) {
             if (idx >= 0) {
                 sub = arg0->unkE;
                 if (sub >= 0) {
-                    RoomModel_BindFromTable_80015CE8(&D_800B4E24[idx], sub);
+                    RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[idx], sub);
                 } else {
-                    D_800B4E24[idx].areaMask = 0;
+                    D_800B4E24_roomModels[idx].areaMask = 0;
                 }
             }
         }

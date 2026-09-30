@@ -23,7 +23,7 @@ typedef struct Ctrl {
 
 extern Ctrl D_8013FC38[2];
 extern PadBuf *D_8013FC48;
-extern PadBuf D_800E5390[2];
+extern PadBuf D_800E5390_padBufs[2];
 
 extern void GalaxyMonkey_UpdateVibration_8013E908(void);
 
@@ -39,11 +39,11 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
     s32 t1;
 
     for (i = 0; i < 2; i++) {
-        D_8013FC38[i].buf = &D_800E5390[i];
-        if (D_800E5390[i].type != 0x73) {
-            D_800E5390[i].status = 0xFF;
-            D_800E5390[i].btn0 = 0xFF;
-            D_800E5390[i].btn1 = 0xFF;
+        D_8013FC38[i].buf = &D_800E5390_padBufs[i];
+        if (D_800E5390_padBufs[i].type != 0x73) {
+            D_800E5390_padBufs[i].status = 0xFF;
+            D_800E5390_padBufs[i].btn0 = 0xFF;
+            D_800E5390_padBufs[i].btn1 = 0xFF;
         }
     }
 

@@ -88,7 +88,7 @@ typedef struct {
     u32 sxy;
 } Scr;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern StructB D_801408C0;
 extern s32 D_801408CC;
@@ -115,9 +115,9 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     i = D_801408C0.unk0 % 3;
-    p = D_800EC410.prim;
+    p = D_800EC410_game.prim;
     scr = (Scr *)0x1F800000;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (; i < 0xB8; i += 3) {
         ((Tile1 *)p)->tag.len = 2;
         ((Tile1 *)p)->rgbc = 0x69FFFFFF;
@@ -216,5 +216,5 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
     ((SprM *)p)->uvc = 0x3FE04852;
     ADDP(p);
     p += sizeof(SprM);
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

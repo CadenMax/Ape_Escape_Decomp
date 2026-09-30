@@ -17,7 +17,7 @@ typedef struct UPos {
     /* 0x4 */ u16 z;
 } UPos;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Particle D_801429C0[32];
 
 extern s16 Ground_GetHeight_80043420(s16, s16, s16);
@@ -36,21 +36,21 @@ void FinalGet_FloorDebrisSpawn_801407E4(UPos *arg0, s32 arg1) {
 
     for (i = 0x1F; i >= 0; i--) {
         if (D_801429C0[i].unkB == 0) {
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            D_801429C0[i].unkB = ((D_800AE9D0 >> 8) & 0x1F) + 0x28;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            D_801429C0[i].unkB = ((D_800AE9D0_rand1 >> 8) & 0x1F) + 0x28;
             D_801429C0[i].unk6 = ang;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            D_801429C0[i].unk0 = x + (((s32) (D_800AE9D0 >> 8) - 0x80) / 2);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            D_801429C0[i].unk2 = y - (((s32) (D_800AE9D0 >> 8) - 0x80) / 2);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            D_801429C0[i].unk4 = z + (((s32) (D_800AE9D0 >> 8) - 0x80) / 2);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            D_801429C0[i].unk8 = ((s32) (D_800AE9D0 >> 8) - 0x80) / 4;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            D_801429C0[i].unk9 = -((D_800AE9D0 >> 8) & 0x1F) - 0x18;
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            D_801429C0[i].unkA = ((s32) (D_800AE9D0 >> 8) - 0x80) / 4;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            D_801429C0[i].unk0 = x + (((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 2);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            D_801429C0[i].unk2 = y - (((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 2);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            D_801429C0[i].unk4 = z + (((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 2);
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            D_801429C0[i].unk8 = ((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 4;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            D_801429C0[i].unk9 = -((D_800AE9D0_rand1 >> 8) & 0x1F) - 0x18;
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            D_801429C0[i].unkA = ((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 4;
             arg1--;
             if (arg1 == 0) {
                 return;

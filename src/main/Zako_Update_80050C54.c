@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern u8 D_800E78A4_zakoMask;
 
 extern void Weapons_UpdateAndDraw_80059B28(void);
@@ -12,12 +12,12 @@ extern void Zako_RunSpawners_80050B24(void);
 
 // Per-frame driver for the minor enemies ("ZAKO" in the developer menu), called
 // by Game_InGame. Skipped entirely while D_800E78A4_zakoMask (the menu's "Mask")
-// is set. Otherwise: update (Zako_UpdateAll, unless D_800EC410+0x8100 bit 2),
+// is set. Otherwise: update (Zako_UpdateAll, unless D_800EC410_game+0x8100 bit 2),
 // draw (Zako_DrawAll) and spawn points (Zako_RunSpawners).
 void Zako_Update_80050C54(void) {
     Weapons_UpdateAndDraw_80059B28();
     if (D_800E78A4_zakoMask == 0) {
-        if (!(D_800EC410.freezeFlags & 4)) {
+        if (!(D_800EC410_game.freezeFlags & 4)) {
             Zako_UpdateAll_800511C4();
         }
         func_8005E030(1, 0x10A0F0);

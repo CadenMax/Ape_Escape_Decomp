@@ -17,8 +17,8 @@ typedef struct {
     /* 0x16 */ s16 unk16;
 } Arg;
 
-extern Game D_800EC410;
-extern s16 D_800EC2F8;
+extern Game D_800EC410_game;
+extern s16 D_800EC2F8_playerFloorObj;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
@@ -27,11 +27,11 @@ s32 Gimmick_StepLiftUpdate_80141874(Arg *arg0) {
     s16 idx;
 
     idx = arg0->unk4;
-    ent = &D_800EC410.roomObjs[idx];
+    ent = &D_800EC410_game.roomObjs[idx];
 
     switch (arg0->unk2) {
     case 0:
-        if ((D_800EC2F8 == idx) && (arg0->unk6 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (arg0->unk6 == 0)) {
             ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->unk6 = 1;
             arg0->unk2 = 1;
@@ -53,7 +53,7 @@ s32 Gimmick_StepLiftUpdate_80141874(Arg *arg0) {
         }
         break;
     case 2:
-        if ((D_800EC2F8 == idx) && (arg0->unk6 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (arg0->unk6 == 0)) {
             ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->unk2 = 3;
             arg0->unk6 = 1;
@@ -63,7 +63,7 @@ s32 Gimmick_StepLiftUpdate_80141874(Arg *arg0) {
             break;
         }
 block_17:
-        if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
+        if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
         }
         break;
@@ -76,7 +76,7 @@ block_17:
             arg0->unk2 = 0;
             Sound_PlaySEAt_80087AF8(0x9C, ent);
 block_24:
-            arg0->unk6 = (D_800EC2F8 == arg0->unk4);
+            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->unk4);
         }
         break;
     }

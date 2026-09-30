@@ -13,7 +13,7 @@ typedef struct Arg788C4 {
     s16 unk4C;
 } Arg788C4;
 
-extern Node800B21B8 *D_800B21B8;
+extern Node800B21B8 *D_800B21B8_collisionHead;
 
 s16 Collision_OwnerType_800788C4(Arg788C4 *arg0) {
     Node800B21B8 *node;
@@ -22,7 +22,7 @@ s16 Collision_OwnerType_800788C4(Arg788C4 *arg0) {
     if (arg0 == 0) {
         return -1;
     }
-    node = D_800B21B8;
+    node = D_800B21B8_collisionHead;
     while (node != 0) {
         next = node->unkC;
         if (arg0->unk4C == node->unk2) {

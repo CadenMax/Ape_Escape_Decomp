@@ -6,7 +6,7 @@ typedef struct {
     u32 code[5];
 } Prim24;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 void TVTower_TankFirstPersonSprite_8013F058(void) {
     s32 idx;
@@ -14,14 +14,14 @@ void TVTower_TankFirstPersonSprite_8013F058(void) {
     Prim24 *p;
     OtBuf *e;
 
-    idx = D_800EC410.frame & 0x1F;
-    bit = D_800EC410.frame & 8;
+    idx = D_800EC410_game.frame & 0x1F;
+    bit = D_800EC410_game.frame & 8;
     if (idx >= 0x10) {
         idx = 0x1F - idx;
     }
     idx = idx * 8 + 0x60;
-    p = D_800EC410.prim;
-    e = (OtBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = D_800EC410_game.prim;
+    e = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ((u8 *) p)[3] = 5;
     p->code[0] = 0xE100021B;
     p->code[1] = (idx << 16) | (idx << 8) | idx | 0x66000000;
@@ -30,5 +30,5 @@ void TVTower_TankFirstPersonSprite_8013F058(void) {
     p->code[3] = (bit << 10) | 0x7CED00A0;
     p->tag = (p->tag & 0xFF000000) | (e->ot[1] & 0x00FFFFFF);
     e->ot[1] = (e->ot[1] & 0xFF000000) | ((u32) p & 0x00FFFFFF);
-    D_800EC410.prim = p + 1;
+    D_800EC410_game.prim = p + 1;
 }

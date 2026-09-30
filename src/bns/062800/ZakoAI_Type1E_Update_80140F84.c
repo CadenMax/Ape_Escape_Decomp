@@ -12,7 +12,7 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern s32 D_80145D20;
 extern s32 D_80145D24;
 extern s32 D_80145D28;
@@ -132,8 +132,8 @@ void ZakoAI_Type1E_Update_80140F84(Zako *arg0) {
         }
         if (arg0->animFrame < ((Entry *) arg0->animTable)[arg0->anim].unk0 + 0x30) {
             Zako_TurnToPlayer_8005698C(arg0);
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            if (((D_800AE9D0 >> 8) & 3) == 0) {
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            if (((D_800AE9D0_rand1 >> 8) & 3) == 0) {
                 Obj_PlaySE_80055424(arg0, 0x5B);
                 if (arg0->animFrame < ((Entry *) arg0->animTable)[arg0->anim].unk0 + 0x18) {
                     p = arg0->attach0;
@@ -231,12 +231,12 @@ void ZakoAI_Type1E_Update_80140F84(Zako *arg0) {
             Zako_ShakeCamera_800553EC(arg0, 2);
             Sound_PlaySE_800878D0(0x79);
             for (i = 0; i < 36; i++) {
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.x = arg0->posX + (((D_800AE9D0 >> 8) - 0x80) * 8);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.y = arg0->posY - (D_800AE9D0 >> 8);
-                D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                v.z = arg0->posZ + (((D_800AE9D0 >> 8) - 0x80) * 8);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.x = arg0->posX + (((D_800AE9D0_rand1 >> 8) - 0x80) * 8);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.y = arg0->posY - (D_800AE9D0_rand1 >> 8);
+                D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+                v.z = arg0->posZ + (((D_800AE9D0_rand1 >> 8) - 0x80) * 8);
                 Effect_Spawn_80069918(0x16, &v);
                 Effect_Spawn_80069918(6, &v);
             }

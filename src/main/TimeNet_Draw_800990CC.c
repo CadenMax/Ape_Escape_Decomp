@@ -39,10 +39,10 @@ extern SVECTOR D_800A6910;
 extern SVECTOR D_800A6918;
 extern s16 D_800F5240;
 extern Unk800F51E0 D_800F51E0_gadgets;
-extern Unk800E9D20 D_800E9D20;
-extern MainStruct D_800E0890;
-extern s32 D_800E7DC0;
-extern UnkEC410Entry *D_800EC418;
+extern Unk800E9D20 D_800E9D20_boneMats;
+extern MainStruct D_800E0890_timeNetModel;
+extern s32 D_800E7DC0_projVerts;
+extern UnkEC410Entry *D_800EC418_gameOt;
 
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -96,39 +96,39 @@ void TimeNet_Draw_800990CC(void) {
     D_800F51E0_gadgets.unk62 = sp10.vy;
     D_800F51E0_gadgets.unk64 = sp10.vz;
 
-    D_800E0890.unk14->unk20 = D_800E9D20.unk1E0;
+    D_800E0890_timeNetModel.unk14->unk20 = D_800E9D20_boneMats.unk1E0;
 
     sp18 = D_800A6918;
-    func_8002FCE0(&sp18, &D_800E0890.unk14->unk40);
+    func_8002FCE0(&sp18, &D_800E0890_timeNetModel.unk14->unk40);
 
-    D_800E0890.unk14->unk40.t[0] = 0x18;
-    D_800E0890.unk14->unk40.t[1] = 0xB8;
-    D_800E0890.unk14->unk40.t[2] = 0;
+    D_800E0890_timeNetModel.unk14->unk40.t[0] = 0x18;
+    D_800E0890_timeNetModel.unk14->unk40.t[1] = 0xB8;
+    D_800E0890_timeNetModel.unk14->unk40.t[2] = 0;
 
-    func_8002FF70(&D_800F49D0, &D_800E0890.unk14->unk40, &D_800E0890.unk14->unk40);
+    func_8002FF70(&D_800F49D0, &D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk40);
 
-    D_800E0890.unk14->unk40.m[0][0] += D_800F51E0_gadgets.unk68;
-    D_800E0890.unk14->unk40.m[1][0] += D_800F51E0_gadgets.unk6A;
-    D_800E0890.unk14->unk40.m[2][0] += D_800F51E0_gadgets.unk6C;
+    D_800E0890_timeNetModel.unk14->unk40.m[0][0] += D_800F51E0_gadgets.unk68;
+    D_800E0890_timeNetModel.unk14->unk40.m[1][0] += D_800F51E0_gadgets.unk6A;
+    D_800E0890_timeNetModel.unk14->unk40.m[2][0] += D_800F51E0_gadgets.unk6C;
 
-    func_800302F0(&D_800E0890.unk14->unk40, &D_800E0890.unk14->unk40);
-    Matrix_Identity_8004639C(&D_800E0890.unk14->unk60);
+    func_800302F0(&D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk40);
+    Matrix_Identity_8004639C(&D_800E0890_timeNetModel.unk14->unk60);
 
-    D_800E0890.unk14->unk60.t[0] = 0x60;
-    D_800E0890.unk14->unk60.t[1] = 0;
-    D_800E0890.unk14->unk60.t[2] = 0;
+    D_800E0890_timeNetModel.unk14->unk60.t[0] = 0x60;
+    D_800E0890_timeNetModel.unk14->unk60.t[1] = 0;
+    D_800E0890_timeNetModel.unk14->unk60.t[2] = 0;
 
-    func_8002FF70(&D_800E0890.unk14->unk40, &D_800E0890.unk14->unk60, &D_800E0890.unk14->unk60);
+    func_8002FF70(&D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk60, &D_800E0890_timeNetModel.unk14->unk60);
 
-    D_800E0890.unk14->unk60.m[0][0] += D_800F51E0_gadgets.unk68 >> 1;
-    D_800E0890.unk14->unk60.m[1][0] += D_800F51E0_gadgets.unk6A >> 1;
-    D_800E0890.unk14->unk60.m[2][0] += D_800F51E0_gadgets.unk6C >> 1;
+    D_800E0890_timeNetModel.unk14->unk60.m[0][0] += D_800F51E0_gadgets.unk68 >> 1;
+    D_800E0890_timeNetModel.unk14->unk60.m[1][0] += D_800F51E0_gadgets.unk6A >> 1;
+    D_800E0890_timeNetModel.unk14->unk60.m[2][0] += D_800F51E0_gadgets.unk6C >> 1;
 
-    func_800302F0(&D_800E0890.unk14->unk60, &D_800E0890.unk14->unk60);
+    func_800302F0(&D_800E0890_timeNetModel.unk14->unk60, &D_800E0890_timeNetModel.unk14->unk60);
 
-    func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890.unk14->unk40, &D_800E0890.unk14->unk40);
-    func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890.unk14->unk60, &D_800E0890.unk14->unk60);
+    func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk40);
+    func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890_timeNetModel.unk14->unk60, &D_800E0890_timeNetModel.unk14->unk60);
 
-    Model_ProjectVerts_80016A80(&D_800E0890);
-    Model_Draw_80017CF4(D_800EC418, &D_800E7DC0, &D_800E0890);
+    Model_ProjectVerts_80016A80(&D_800E0890_timeNetModel);
+    Model_Draw_80017CF4(D_800EC418_gameOt, &D_800E7DC0_projVerts, &D_800E0890_timeNetModel);
 }

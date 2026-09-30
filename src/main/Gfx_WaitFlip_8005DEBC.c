@@ -9,12 +9,12 @@ typedef struct Unk800B9880 {
     s32 unk10;
 } Unk800B9880;
 
-extern Unk800B9880 D_800B9880;
+extern Unk800B9880 D_800B9880_vsyncFlip;
 extern void func_8002E540(s32);
 extern void func_800286EC(s32);
 
 void Gfx_WaitFlip_8005DEBC(void) {
-    while (D_800B9880.unk2 != 0) {
+    while (D_800B9880_vsyncFlip.unk2 != 0) {
         func_8002E540(0);
     }
     func_800286EC(0);

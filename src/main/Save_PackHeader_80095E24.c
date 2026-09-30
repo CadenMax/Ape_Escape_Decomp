@@ -56,23 +56,23 @@ typedef struct {
     u8 b; u8 pb[3];
 } Pair;
 
-extern UnkE00D8 D_800E00D8;
-extern UnkE1940 D_800E1940;
-extern s16 D_800E3946;
-extern Game D_800EC410;
+extern UnkE00D8 D_800E00D8_save;
+extern UnkE1940 D_800E1940_cardFile;
+extern s16 D_800E3946_cardSlot;
+extern Game D_800EC410_game;
 extern F51E0 D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
-extern s32 D_800E07EC;
-extern u8 D_800DF8E0[];
+extern s32 D_800E07EC_saveLevelCursor;
+extern u8 D_800DF8E0_roomMonkeyStates[];
 extern u8 D_800DFD30_levelStatus[];
-extern u8 D_800DFD58[];
-extern s32 D_800DFE00[];
-extern u16 D_800DFC30[];
-extern s32 D_800DFD80[];
-extern s32 D_800DFE98[];
-extern s32 D_800DFE8C;
-extern s32 D_800DFE90;
-extern s32 D_800DFEB8;
+extern u8 D_800DFD58_levelMonkeysCaught[];
+extern s32 D_800DFE00_bestTimes[];
+extern u16 D_800DFC30_coinTable[];
+extern s32 D_800DFD80_saveFlags[];
+extern s32 D_800DFE98_progressBytes[];
+extern s32 D_800DFE8C_trainingDone;
+extern s32 D_800DFE90_raceFlags;
+extern s32 D_800DFEB8_briefedEras;
 extern s32 D_800DFEBC;
 
 extern s32 Sound_GetVolume_8008658C(Pair *);
@@ -81,21 +81,21 @@ s32 Save_PackHeader_80095E24(void) {
     Pair t;
     s32 m;
 
-    D_800E00D8.unk14 = 0;
+    D_800E00D8_save.unk14 = 0;
     Sound_GetVolume_8008658C(&t);
     m = 0xFF0000;
-    D_800E00D8.unk14 |= (t.a << 16) & m;
-    D_800E00D8.unk14 |= (u8)t.b << 24;
-    if (D_800EC410.stereo != 0) {
-        D_800E00D8.unk14 |= 1;
+    D_800E00D8_save.unk14 |= (t.a << 16) & m;
+    D_800E00D8_save.unk14 |= (u8)t.b << 24;
+    if (D_800EC410_game.stereo != 0) {
+        D_800E00D8_save.unk14 |= 1;
     }
-    if (D_800EC410.vibration != 0) {
-        D_800E00D8.unk14 |= 2;
+    if (D_800EC410_game.vibration != 0) {
+        D_800E00D8_save.unk14 |= 2;
     }
-    D_800E00D8.unk2 = D_800EC410.lives | (D_800EC410.unk8170 << 8);
-    D_800E00D8.unk4 = D_800F51E0_gadgets.unkA4;
-    D_800E00D8.unk8 = D_800F51E0_gadgets.unk88;
-    D_800E00D8.unkC = ((D_800EC392_heldGadget << 16) & m) | (D_800F51E0_gadgets.unkA1 << 8) | D_800F51E0_gadgets.unkA2;
-    D_800E00D8.unk10 = ((D_800EC410.unk815C << 8) & 0xFF00) | (u8)D_800EC410.unk815E;
+    D_800E00D8_save.unk2 = D_800EC410_game.lives | (D_800EC410_game.unk8170 << 8);
+    D_800E00D8_save.unk4 = D_800F51E0_gadgets.unkA4;
+    D_800E00D8_save.unk8 = D_800F51E0_gadgets.unk88;
+    D_800E00D8_save.unkC = ((D_800EC392_heldGadget << 16) & m) | (D_800F51E0_gadgets.unkA1 << 8) | D_800F51E0_gadgets.unkA2;
+    D_800E00D8_save.unk10 = ((D_800EC410_game.unk815C << 8) & 0xFF00) | (u8)D_800EC410_game.unk815E;
     return 0;
 }

@@ -47,8 +47,8 @@ typedef struct {
 } Scr;
 
 typedef union { Scr *p; u32 i; } SP;
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern Spr D_800B99C0_effects[];
 extern void func_8002FB20(MATRIX *);
@@ -73,8 +73,8 @@ void Effects_Draw_80069980(void) {
     func_8002FB50(&D_800E7980_viewMatrix);
     i = 99;
     e = D_800B99C0_effects;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
-    p = (PolyFT4 *)D_800EC410.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    p = (PolyFT4 *)D_800EC410_game.prim;
     for (; i >= 0; i--, e++) {
         if (e->active == 0) {
             continue;
@@ -120,5 +120,5 @@ void Effects_Draw_80069980(void) {
         ot[scr->otz].addr = (u32)p;
         p++;
     }
-    D_800EC414 = (u8 *)p;
+    D_800EC414_gamePrim = (u8 *)p;
 }

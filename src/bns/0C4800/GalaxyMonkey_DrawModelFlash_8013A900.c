@@ -45,7 +45,7 @@ typedef struct {
         : "=m"( *(long *)(r0) ), "=m"( *(long *)(r1) ),         \
           "=m"( *(long *)(r2) ) )
 
-extern u8 *D_800EC414;
+extern u8 *D_800EC414_gamePrim;
 
 static inline void addp(u32 *ot, void *p) {
     u32 t = getaddr24(ot);
@@ -64,7 +64,7 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, Model *m) {
     s32 tq;
 
     s = (Scratch *)0x1F800000;
-    prim = (PolyF4 *)D_800EC414;
+    prim = (PolyF4 *)D_800EC414_gamePrim;
     p = m->prims;
     s->flags = 2;
     for (;;) {
@@ -172,5 +172,5 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, Model *m) {
         }
     }
 done:
-    D_800EC414 = (u8 *)prim;
+    D_800EC414_gamePrim = (u8 *)prim;
 }

@@ -33,9 +33,9 @@ typedef struct {
     s32 unk4;
 } Tbl;
 
-extern Unk800BF430 D_800BF430[];
+extern Unk800BF430 D_800BF430_soundLoops[];
 extern Tbl D_800B2A70[];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern char D_800A62E0[];
 extern void Snd_StopSE_800A337C(s16);
 extern void Sound_ReleaseLoopSlot_800882E4(s16, s16);
@@ -50,7 +50,7 @@ s32 Sound_StartRoomLoops_80086618(void) {
     s16 i;
 
     for (i = 0; i < 0x18; i++) {
-        e = &D_800BF430[i];
+        e = &D_800BF430_soundLoops[i];
         if ((s16)(e->unk0 & 0xF000) == 0x5000) {
             continue;
         }
@@ -70,7 +70,7 @@ s32 Sound_StartRoomLoops_80086618(void) {
             Sound_ReleaseLoopSlot_800882E4(e->unk0, e->unk2);
         }
     }
-    tbl = D_800B2A70[D_800EC410.room].unk0;
+    tbl = D_800B2A70[D_800EC410_game.room].unk0;
     if (tbl == 0) {
         return 0;
     }

@@ -29,11 +29,11 @@ typedef struct {
     u8 len[0x12];
 } Hack;
 
-extern Game D_800EC410;
-extern u8 *D_800EC414;
+extern Game D_800EC410_game;
+extern u8 *D_800EC414_gamePrim;
 extern s32 D_801408C0;
 extern Hack D_80140D30;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 void SpecterLand_Boss1_DrawReadout_8013F848(void) {
     u8 *p;
@@ -46,8 +46,8 @@ void SpecterLand_Boss1_DrawReadout_8013F848(void) {
     u32 x;
     u16 r;
 
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
-    p = D_800EC410.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    p = D_800EC410_game.prim;
     if ((D_801408C0 & 7) < 4) {
         p[3] = 3;
         ((LineW *)p)->code = 0x420C280A;
@@ -75,12 +75,12 @@ void SpecterLand_Boss1_DrawReadout_8013F848(void) {
     n = 0;
     if (D_80140D30.timer != 0) {
         if (--D_80140D30.timer == 0) {
-            n = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 1) + 1;
+            n = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1) + 1;
         }
     } else {
         D_80140D30.len[D_80140D30.cur]++;
-        if (D_80140D30.len[D_80140D30.cur] >= 6 && (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0xF) == 0) {
-            D_80140D30.timer = ((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x3F;
+        if (D_80140D30.len[D_80140D30.cur] >= 6 && (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0xF) == 0) {
+            D_80140D30.timer = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F;
         }
         if (D_80140D30.len[D_80140D30.cur] >= 0x1E) {
             n = 1;
@@ -89,9 +89,9 @@ void SpecterLand_Boss1_DrawReadout_8013F848(void) {
     while (n != 0) {
         {
         s32 k;
-        k = D_800AE9D0;
+        k = D_800AE9D0_rand1;
         D_80140D30.cur++;
-        k = D_800AE9D0 = k * 5 + 1;
+        k = D_800AE9D0_rand1 = k * 5 + 1;
         if (((k >> 8) & 0x1F) == 0) {
             D_80140D30.cur = 0;
             {
@@ -110,7 +110,7 @@ void SpecterLand_Boss1_DrawReadout_8013F848(void) {
         }
         D_80140D30.len[D_80140D30.cur] = 0;
         n--;
-        D_80140D30.seed[D_80140D30.cur] = (D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8;
+        D_80140D30.seed[D_80140D30.cur] = (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8;
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
 }

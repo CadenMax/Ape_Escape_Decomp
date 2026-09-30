@@ -5,9 +5,9 @@
 // by Room_Enter_80031B80 from the room file. Evidence: docs/room-objects.md.
 
 // A room object: one collision box (lift, door, platform, switch, camera area...)
-// in D_800EC410.roomObjs[roomObjCount], 0x38 bytes each (Collision_PushOut_800734B0 steps
+// in D_800EC410_game.roomObjs[roomObjCount], 0x38 bytes each (Collision_PushOut_800734B0 steps
 // `i * 56`, several stage modules `idx * 0x38`). RoomObjs_Update_80088B98 runs
-// D_800B3404[kind & 0xFF](obj, i) on each one every frame, and the collision
+// D_800B3404_roomObjHandlers[kind & 0xFF](obj, i) on each one every frame, and the collision
 // queries (Collision_QuerySurface_80078CFC, Collision_FindObjUnder_80079328, Collision_PushOut_800734B0) test them by `shape`.
 // Fields 0x1C, 0x22 and 0x2A-0x36 are per-kind scratch.
 typedef struct RoomObj {
@@ -18,9 +18,9 @@ typedef struct RoomObj {
     s16 sizeY;              // 0x08 height
     s16 sizeZ;              // 0x0A half-depth
     s16 phase;                  // 0x0C motion phase in frames: orbit/turntable phase mod unk1C, frame within the current path segment (kind 2); RoomObjs_Init converts the file's degrees to frames for kinds 3-6 and copies it to unk32 for kinds 8/12/14; zeroed by RoomObj_ResetToBase
-    s16 model;              // 0x0E index into D_800B4E24 (RoomModel), -1 = none
-    u16 shape;              // 0x10 collision shape: bits 12-15 pick the D_800B21E8 test, low byte the sub-shape
-    u16 kind;                   // 0x12 low byte indexes D_800B3404: 0 fall, 1 push block, 2 path lerp, 3-5 orbit, 6 turntable, 7/11 none, 8/12/14 path step, 9 area box (pushes by unk2A..2E*unk1C and feeds Room_AreaAt), 10 externally moved, 13 stage module; bits 8-11 motion axis/mode, bits 12-15 direction
+    s16 model;              // 0x0E index into D_800B4E24_roomModels (RoomModel), -1 = none
+    u16 shape;              // 0x10 collision shape: bits 12-15 pick the D_800B21E8_objShapeFns test, low byte the sub-shape
+    u16 kind;                   // 0x12 low byte indexes D_800B3404_roomObjHandlers: 0 fall, 1 push block, 2 path lerp, 3-5 orbit, 6 turntable, 7/11 none, 8/12/14 path step, 9 area box (pushes by unk2A..2E*unk1C and feeds Room_AreaAt), 10 externally moved, 13 stage module; bits 8-11 motion axis/mode, bits 12-15 direction
     u16 colFlags;           // 0x14 collision flags (0x8000 to func_80079A88, 0x2000 = not for query mode 2)
     u16 surface;            // 0x16 surface code the collision query returns (Collision_QuerySurface_80078CFC); RoomObj_SurfaceSoundId_8005BBB8 maps it to a sound
     u16 flags;                  // 0x18 low nibble mode (1 = links only, 2 = running, 3 = off), bit 8 link latch, bit 15 collision off (skipped by the collision/floor queries, areaMask 0 at room start; doors set it while they move, hidden boxes keep it)
@@ -35,22 +35,22 @@ typedef struct RoomObj {
     s16 unk2A;                  // 0x2A per kind, an x/y/z triple with unk2C/unk2E: spin period per axis in frames for shape 0x3000 (sign = direction; doubled by RoomObjs_Init for kinds 2/3), push vector of a kind-9 area (x unk1C), facing given to the player by kind 10, a ZAKO box's facing
     s16 unk2C;              // 0x2C
     s16 unk2E;              // 0x2E
-    s16 link;               // 0x30 first node in D_800EC410.links (RoomObj_RunLinks_8008B8D8), -1 = none
+    s16 link;               // 0x30 first node in D_800EC410_game.links (RoomObj_RunLinks_8008B8D8), -1 = none
     s16 unk32;                  // 0x32 per kind: path step counter (kinds 2/8/12, reset at the path's start node; the links treat 0 as at rest), second orbit phase (kind 5), kind 0 shake count, the pusher of a kind-1 block (Collision_PushOut; -1 from Collision_GatherNearby); many gimmicks keep the original sizeX here
     s16 unk34;                  // 0x34 per kind: second orbit period (kind 5), link-condition phase for kind 0 ('M'/'S'/'Z'), last push step x (kind 1); many gimmicks keep the original sizeY here
     s16 unk36;                  // 0x36 per kind: spin phase for shape 0x3000 (advanced by RoomObj_StepSpin, 0 at room start), last push step z (kind 1), the kind-13 ride mode; many gimmicks keep the original sizeZ here
 } RoomObj;
 
-// A gimmick entry: D_800EC410.spawnEntries, 0x18 bytes each (Gimmick_SaveState_8005B150 copies
+// A gimmick entry: D_800EC410_game.spawnEntries, 0x18 bytes each (Gimmick_SaveState_8005B150 copies
 // one as a 12-halfword struct). The entries come in groups (SpawnGroup); group i
-// belongs to handler i of the room's table D_800AF948[room], and Gimmicks_StartRoom_8005B558
+// belongs to handler i of the room's table D_800AF948_gimmickTables[room], and Gimmicks_StartRoom_8005B558
 // (room start) / Gimmicks_UpdateRoom_8005B6AC (every frame) call that handler with each entry of
 // the group. So the gimmick handlers in main and in the stage modules take a
 // SpawnEntry *. Gimmick_Trigger_8008FD10(idx, from) triggers entry idx. Fields 0x06-0x14 are per type.
 typedef struct SpawnEntry {
     s16 type;               // 0x00 gimmick type (the switch in Gimmick_Trigger_8008FD10)
     s16 state;                  // 0x02 state machine value, 0-5 in the shared code (Gimmick_Signal / Gimmick_Trigger advance it); Gimmick_GetState returns it and Gimmick_SaveState derives the saved value from it
-    s16 roomObj;            // 0x04 index into D_800EC410.roomObjs
+    s16 roomObj;            // 0x04 index into D_800EC410_game.roomObjs
     s16 unk6;                   // 0x06 the handler's running counter (a timer or a motion offset), zeroed on state changes (~70 sites); Gimmick_Signal cmd 2 loads it from unkA, cmd 14 zeroes it
     s16 unk8;                   // 0x08 per type: a direction 0-7 (doors, ReflectWall), a sub-type (type 2), or a loaded save value (type 0x22 = save flag unk12, type 0x32 = progress byte unkA)
     s16 unkA;                   // 0x0A per type: a threshold (CaughtTrigger, CamOnCount), the timer reload for Gimmick_Signal cmd 2, a save progress index (type 0x32); Gimmick_SaveState keeps the saved state here for most stateful types
@@ -62,7 +62,7 @@ typedef struct SpawnEntry {
     s16 count;              // 0x16 counter other entries read (threshold tests, func_8008F61C weight, CountDisplay_Update_80092F54)
 } SpawnEntry;
 
-// D_800EC410.spawnGroups[spawnGroupCount]: 8 bytes each (Gimmicks_SaveRoomStates_8005AE18, Gimmicks_LoadSaveProgress_8005B338, Gimmicks_StartRoom_8005B558).
+// D_800EC410_game.spawnGroups[spawnGroupCount]: 8 bytes each (Gimmicks_SaveRoomStates_8005AE18, Gimmicks_LoadSaveProgress_8005B338, Gimmicks_StartRoom_8005B558).
 typedef struct SpawnGroup {
     s16 count;              // 0x00 entries in the group
     s16 unk2;               // 0x02 cleared by Gimmicks_StartRoom_8005B558

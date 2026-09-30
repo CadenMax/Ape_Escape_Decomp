@@ -14,7 +14,7 @@ extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Zako *, s32);
 extern void Zako_GetBonePoint_80051640(Zako *, s32, s32, Entry *);
 
-// // D_800AF430[0x16] also holds 0x8013E134. That entry is Tranquil Temple's ZakoAI_Type16_Update, not this function.
+// // D_800AF430_zakoHandlers[0x16] also holds 0x8013E134. That entry is Tranquil Temple's ZakoAI_Type16_Update, not this function.
 s32 ZakoAI_Type6C_UpdateBonePoints_8013E134(Zako *arg0) {
     s32 i;
 

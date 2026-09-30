@@ -16,13 +16,13 @@ typedef struct Arg {
     s16 unk14;
 } Arg;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 s32 Gimmick_StartOnStepInit_80143B14(Arg *arg0) {
     RoomObj *e;
     s32 t;
 
-    e = D_800EC410.roomObjs + arg0->unk4;
+    e = D_800EC410_game.roomObjs + arg0->unk4;
     t = arg0->unk14;
     if (t == 1) {
         e->flags = (e->flags & 0xFFF0) | 2;

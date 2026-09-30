@@ -28,9 +28,9 @@ typedef struct BigElem {
     u8 pad[0x4078];
 } BigElem;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Particle D_80142C40[16];
-extern u8 D_800E7DC0;
+extern u8 D_800E7DC0_projVerts;
 
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void func_80030FC0(void *, void *);
@@ -77,7 +77,7 @@ void ZakoAI_Type60_UpdateDebris_8013F618(void) {
             func_80030E80(p->unk14, &sp10);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
-            Model_DrawEnvOrLit_80016EDC((BigElem *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
+            Model_DrawEnvOrLit_80016EDC((BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
         }
     }
 }

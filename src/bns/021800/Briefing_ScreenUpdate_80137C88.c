@@ -34,13 +34,13 @@ typedef struct {
 } Cfg;
 
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern State D_8013B9D8_textCursor;
 extern s32 D_8013AEE0;
 extern s16 D_8013B4BC;
 extern s16 D_8013B4BE;
 extern u8 D_8013B730[];
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 
 extern s32 Load_Poll_800116C0(void);
 extern void Sound_StopSEResetVolume_80086248(void);
@@ -83,7 +83,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
         }
         D_8013B4BE = 0;
         Briefing_LoadModels_80138138(2);
-        switch (D_800EC410.gameMode) {
+        switch (D_800EC410_game.gameMode) {
         case 0xB:
             break;
         case 0x12:
@@ -94,14 +94,14 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
             D_8013AF24.unkC = 5;
             D_8013AF24.unk14 = 6;
             D_8013AF24.unk1E = -1;
-            switch (D_800EC410.level) {
+            switch (D_800EC410_game.level) {
             case 7:
-                D_800EC410.selEra = 2;
-                D_800EC410.selLevel = 0;
+                D_800EC410_game.selEra = 2;
+                D_800EC410_game.selLevel = 0;
                 break;
             case 0xE:
-                D_800EC410.selEra = 5;
-                D_800EC410.selLevel = 0;
+                D_800EC410_game.selEra = 5;
+                D_800EC410_game.selLevel = 0;
                 break;
             }
             break;
@@ -135,7 +135,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
         }
         return 0;
     case 2:
-        if ((D_800E53E0.held & D_800E53E0.changed & 0x860) || *D_8013B9D8_textCursor.unk20 == 0x3FC0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || *D_8013B9D8_textCursor.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_8013B4BC = 2;
             D_8013AEE0 = 3;
@@ -165,9 +165,9 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
             Briefing_DrawCloseWipe_8013A144(x, y);
             if (--D_8013B9D8_textCursor.unk2A < 0) {
                 D_8013B9D8_textCursor.unk28 = 2;
-                Load_StartTable_80011104(1, D_800EC410.room);
+                Load_StartTable_80011104(1, D_800EC410_game.room);
                 D_8013B4BC = 1;
-                if (D_800EC410.room != 0x13 && D_800EC410.room != 0x24) {
+                if (D_800EC410_game.room != 0x13 && D_800EC410_game.room != 0x24) {
                     Sound_StopAndUnload_800870A8(1);
                 }
             }

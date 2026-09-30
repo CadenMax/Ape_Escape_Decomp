@@ -5,8 +5,8 @@
 #include "roomobj.h"
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 
 extern s32 RoomObj_ContainsPointMargin_80094410(RoomObj *, s32 *, s32, s32);
@@ -23,7 +23,7 @@ s32 ReflectWall_Update_80093FE4(SpawnEntry *arg0) {
     s32 *p;
     s32 e;
 
-    item = &D_800EC410.roomObjs[arg0->roomObj];
+    item = &D_800EC410_game.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 0:
         if (RoomObj_ContainsPointMargin_80094410(item, &D_800EC2A0_player.posX, arg0->unkC, arg0->unkE) == 0) {
@@ -51,7 +51,7 @@ s32 ReflectWall_Update_80093FE4(SpawnEntry *arg0) {
         case 4:
         case 6:
             d = Collision_DiagonalDistance_80077518(0, &D_800EC2A0_player.posX, item, sp18);
-            if (D_800EC410.room == 0x54 && arg0->unkC < d) {
+            if (D_800EC410_game.room == 0x54 && arg0->unkC < d) {
                 return 0;
             }
             if (ABS(d) > arg0->unkC) {
@@ -85,9 +85,9 @@ s32 ReflectWall_Update_80093FE4(SpawnEntry *arg0) {
         D_800EC2A0_player.dir.vx = sp10.vx;
         D_800EC2A0_player.dir.vz = sp10.vz;
         arg0->state = 1;
-        if (D_800EC410.room == 0x15) {
+        if (D_800EC410_game.room == 0x15) {
             Sound_PlaySE_800878D0(0xB3);
-        } else if (D_800EC410.room == 0x54) {
+        } else if (D_800EC410_game.room == 0x54) {
             Sound_PlaySE_800878D0(0xB4);
         }
         Player_SetPush_80066F4C(&sp10, arg0->unkA);
@@ -110,7 +110,7 @@ s32 ReflectWall_Update_80093FE4(SpawnEntry *arg0) {
         return 0;
     }
     if (item->model >= 0) {
-        D_800B4E24[item->model].frame = arg0->unk6 * ((arg0->unk10 + 1) << 12) / arg0->unkA;
+        D_800B4E24_roomModels[item->model].frame = arg0->unk6 * ((arg0->unk10 + 1) << 12) / arg0->unkA;
     }
     return 0;
 }

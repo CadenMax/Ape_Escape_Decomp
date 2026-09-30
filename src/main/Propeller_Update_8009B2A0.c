@@ -22,8 +22,8 @@ extern u16 D_800EC2FE_playerState;
 extern UnkArg80039E70 D_800EC180;
 extern UnkArg80039E70 D_800EC240;
 extern UnkE9D20 D_800E9F00;
-extern s32 D_800E7DC0;
-extern Game D_800EC410;
+extern s32 D_800E7DC0_projVerts;
+extern Game D_800EC410_game;
 
 extern void Model_ProjectRigid_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, UnkArg80039E70 *);
@@ -93,8 +93,8 @@ void Propeller_Update_8009B2A0(void) {
     } else {
         p = &D_800EC180;
     }
-    Model_ProjectRigid_800161E0(p, &D_800E9F00, &D_800E7DC0);
-    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
+    Model_ProjectRigid_800161E0(p, &D_800E9F00, &D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
     if (D_800EC2FE_playerState >= 0x83 && D_800EC2FE_playerState < 0x85) {
         Propeller_FlightParticles_8006CF50();
     }

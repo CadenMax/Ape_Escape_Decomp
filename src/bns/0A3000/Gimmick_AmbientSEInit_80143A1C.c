@@ -10,7 +10,7 @@ typedef struct Actor {
     /* 0x0E */ s16 unk0E;
 } Actor;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern s32 Save_ProgressByte_8009648C(s32);
@@ -20,9 +20,9 @@ extern void Sound_StartBGM_80087534(void);
 s32 Gimmick_AmbientSEInit_80143A1C(Actor *arg0) {
     SpawnEntry *p;
 
-    if ((D_800EC410.room != 0x4E) ||
+    if ((D_800EC410_game.room != 0x4E) ||
         (arg0->unk08 = -1,
-         p = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + arg0->unk0E * sizeof(SpawnEntry)),
+         p = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + arg0->unk0E * sizeof(SpawnEntry)),
          p->state != 0)) {
         arg0->unk08 = Sound_PlayLooped_800879B8(1, 0x91);
     }

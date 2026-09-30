@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_800F5B80[];
-extern u8 *D_800E1914;
+extern SndSeq D_800F5B80_sndSeqs[];
+extern u8 *D_800E1914_sndSeqData;
 
 void Snd_CtlSELoop_8009FB08(s32 arg0) {
     SndSeq *p;
@@ -10,12 +10,12 @@ void Snd_CtlSELoop_8009FB08(s32 arg0) {
     s32 off;
     u8 c;
 
-    p = D_800F5B80;
+    p = D_800F5B80_sndSeqs;
     p = &p[arg0 & 0xFF];
     p->loopJump = 1;
     p->seLoop = 1;
     off = p->pos;
-    data = D_800E1914;
+    data = D_800E1914_sndSeqData;
     c = data[off + 4];
     if (c != 0) {
         if (p->loopCount == c) {

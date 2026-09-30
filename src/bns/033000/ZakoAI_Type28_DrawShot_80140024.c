@@ -10,8 +10,8 @@ typedef struct Thing {
 } Thing; /* size 0x70 */
 
 extern Thing D_80141240[];
-extern Game D_800EC410;
-extern u8 D_800E7DC0[];
+extern Game D_800EC410_game;
+extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void Matrix_FromDir_8001486C(void *, s32);
@@ -33,6 +33,6 @@ void ZakoAI_Type28_DrawShot_80140024(s32 arg0, s32 arg1) {
         func_80030E80(thing->unk14, sp10);
         Model_PoseBones_800157A0(thing, 3);
         Model_ProjectVerts_80016A80(thing);
-        Model_DrawEnvOrLit_80016EDC(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, thing);
+        Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, thing);
     }
 }

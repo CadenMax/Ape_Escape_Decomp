@@ -21,10 +21,10 @@ typedef struct StructC {
     s32 unk8;
 } StructC;
 
-extern StructB *D_800B2194;
+extern StructB *D_800B2194_collisionPos;
 extern s32 Collision_OverlapsHeight_800504B0(void *arg0, s32 arg1, s16 arg2, s32 arg3);
 
-// Grid-cell shapes 6/7 (D_800B21C0): wall along a cell edge 0x100 from the centre (shape 6), or two walls meeting at a corner (7), pushes to radius + 0xC.
+// Grid-cell shapes 6/7 (D_800B21C0_gridShapeFns): wall along a cell edge 0x100 from the centre (shape 6), or two walls meeting at a corner (7), pushes to radius + 0xC.
 s32 Collision_ShapeEdgeWall_8007620C(StructA *arg0, StructC *arg1, StructC *arg2) {
     s32 d;
     s32 flags;
@@ -39,11 +39,11 @@ s32 Collision_ShapeEdgeWall_8007620C(StructA *arg0, StructC *arg1, StructC *arg2
 
     d = arg1->unk0 + 0xC;
     flags = arg1->unk4;
-    if (Collision_OverlapsHeight_800504B0(D_800B2194->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
+    if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
         return 0;
     }
-    dz = D_800B2194->unk8 - arg0->unk4;
-    dx = D_800B2194->unk0 - arg0->unk0;
+    dz = D_800B2194_collisionPos->unk8 - arg0->unk4;
+    dx = D_800B2194_collisionPos->unk0 - arg0->unk0;
     if ((flags & 0xF000) == 0x6000) {
         switch (flags & 0xF00) {
         case 0:

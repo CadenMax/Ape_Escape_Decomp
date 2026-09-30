@@ -11,16 +11,16 @@ typedef struct {
     s16 w, h;
 } TpSprt;
 
-extern Game D_800EC410;
-extern TpSprt *D_800EC414;
+extern Game D_800EC410_game;
+extern TpSprt *D_800EC414_gamePrim;
 extern s32 D_80139B04;
 extern s32 Save_LevelStatus_80096660(s32);
 extern void Results_DrawFrame_80138254(s32, s32, s32, s32);
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void Results_DrawBanner_80138368(void) {
-    TpSprt *p = D_800EC410.prim;
-    u32 *ot = D_800EC410.ot;
+    TpSprt *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
     u16 uv, clut;
     s32 mode;
     s32 r;
@@ -28,8 +28,8 @@ void Results_DrawBanner_80138368(void) {
     if (D_80139B04 == 0) {
         D_80139B04 = 1;
     }
-    mode = D_800EC410.gameMode;
-    r = Save_LevelStatus_80096660(D_800EC410.level);
+    mode = D_800EC410_game.gameMode;
+    r = Save_LevelStatus_80096660(D_800EC410_game.level);
     p->len = 5;
     p->code = 0x67;
     p->x = 0x1E;
@@ -56,6 +56,6 @@ void Results_DrawBanner_80138368(void) {
     p->clut = clut;
     addp(ot, p);
     p++;
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
     Results_DrawFrame_80138254(0x18, 0x16, 0x110, 0x30);
 }

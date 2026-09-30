@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
@@ -49,8 +49,8 @@ void ZakoAI_Type57_Update_8013E200(Zako *arg0) {
         arg0->posY -= 0x7D0;
         arg0->velX = (arg0->dir.vx * 0x31) >> 12;
         arg0->velZ = (arg0->dir.vz * 0x31) >> 12;
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        arg0->unkDD = (D_800AE9D0 >> 8) & 1;
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        arg0->unkDD = (D_800AE9D0_rand1 >> 8) & 1;
         arg0->loopSE = -1;
         ZakoAI_Type57_InitDebris_8013DA9C(arg0);
         arg0->anim = 1;

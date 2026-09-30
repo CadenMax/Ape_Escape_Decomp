@@ -21,7 +21,7 @@ typedef struct StructB21B0 {
     /* 0x02 */ s16 unk2;
 } StructB21B0;
 
-extern StructB21B0 D_800B21B0;
+extern StructB21B0 D_800B21B0_rcCarEngineSe;
 extern s32 D_800B2214;
 extern s32 D_800B2218;
 
@@ -47,26 +47,26 @@ s32 RCCar_EngineSound_80072A74(Struct80072A74 *arg0) {
         dz = -dz;
     }
     if ((s16) (dx + dz) < 3) {
-        if (D_800B21B0.unk2 != 0) {
-            Sound_StopSE_80088144(0x16, D_800B21B0.unk0);
+        if (D_800B21B0_rcCarEngineSe.unk2 != 0) {
+            Sound_StopSE_80088144(0x16, D_800B21B0_rcCarEngineSe.unk0);
             sp10.x = arg0->unk0;
             sp10.y = arg0->unk4;
             sp10.z = arg0->unk8;
             Sound_PlaySEAt_80087AF8(0x17, &sp10);
             D_800B2214 = 0xD00;
-            D_800B21B0.unk2 = 0;
+            D_800B21B0_rcCarEngineSe.unk2 = 0;
             D_800B2218 = 0;
         }
         return 0;
     }
-    if (D_800B21B0.unk2 == 0) {
-        D_800B21B0.unk0 = Sound_PlayLooped_800879B8(1, 0x16);
-        D_800B21B0.unk2 = 1;
+    if (D_800B21B0_rcCarEngineSe.unk2 == 0) {
+        D_800B21B0_rcCarEngineSe.unk0 = Sound_PlayLooped_800879B8(1, 0x16);
+        D_800B21B0_rcCarEngineSe.unk2 = 1;
     }
     sp10.x = arg0->unk0;
     sp10.y = arg0->unk4;
     sp10.z = arg0->unk8;
-    Sound_SetSEPosVolume_80087C0C(0x16, D_800B21B0.unk0, 0x1000, &sp10);
+    Sound_SetSEPosVolume_80087C0C(0x16, D_800B21B0_rcCarEngineSe.unk0, 0x1000, &sp10);
     sum = arg0->unkC * arg0->unkC + arg0->unk14 * arg0->unk14;
     val = D_800B2214 + (sum - D_800B2218);
     if (val >= 0x2000) {
@@ -76,7 +76,7 @@ s32 RCCar_EngineSound_80072A74(Struct80072A74 *arg0) {
         val = 0;
     }
     if (D_800B2214 != val) {
-        Sound_SetSEPitch_80087D00(0x16, D_800B21B0.unk0, val);
+        Sound_SetSEPitch_80087D00(0x16, D_800B21B0_rcCarEngineSe.unk0, val);
     }
     D_800B2214 = val;
     D_800B2218 = (s16) sum;

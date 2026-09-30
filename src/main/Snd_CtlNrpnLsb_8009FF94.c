@@ -1,13 +1,13 @@
 #include "ctx.h"
 #include "sound.h"
 
-extern SndSeq D_800F5B80[];
+extern SndSeq D_800F5B80_sndSeqs[];
 
 void Snd_CtlNrpnLsb_8009FF94(s32 arg0) {
     SndSeq *p;
     SndSeq *base;
 
-    base = D_800F5B80;
+    base = D_800F5B80_sndSeqs;
     p = base;
     p += (arg0 & 0xFF);
 

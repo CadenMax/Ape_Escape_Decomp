@@ -24,7 +24,7 @@ typedef struct {
     Unk4078 subs[2];
 } UnkHdr;
 
-extern Unk4078 D_800EC420[2];
+extern Unk4078 D_800EC420_gameDb[2];
 
 extern void func_8002FAF0(s32, s32);
 extern void func_8002B2A0(void *, s32, s32, s32, s32);
@@ -38,8 +38,8 @@ s32 Gfx_InitBuffers_8005D00C(void) {
 
     func_8002FAF0(0xC0, 0x80);
 
-    p0 = &D_800EC420[0];
-    p1 = &D_800EC420[1];
+    p0 = &D_800EC420_gameDb[0];
+    p1 = &D_800EC420_gameDb[1];
     hdr = (UnkHdr *)((u8 *)p0 - 0x10);
 
     func_8002B2A0(p0, 0, 0, 0x180, 0x100);

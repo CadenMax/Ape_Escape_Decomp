@@ -47,11 +47,11 @@ typedef struct {
     s16 x, y, w, h;
 } Rect16;
 
-extern Game D_800EC410;
-extern OtBuf D_800EC490[];
+extern Game D_800EC410_game;
+extern OtBuf D_800EC490_gameDbOt[];
 extern Menu D_800BF034_pause;
-extern Pad D_800E53E0;
-extern Hud D_800F4E70;
+extern Pad D_800E53E0_pad;
+extern Hud D_800F4E70_hudPanels;
 extern Save D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern u32 D_800F5284[];
@@ -63,9 +63,9 @@ extern u8 D_800B2770[];
 extern u8 D_800B2774[];
 extern u8 D_800B2794[];
 extern u8 D_800A61C4[];
-extern Model D_800EC120[];
+extern Model D_800EC120_gadgetModels[];
 extern Model D_800EC190[];
-extern s32 D_800E7DC0[];
+extern s32 D_800E7DC0_projVerts[];
 extern MATRIX D_800AF180;
 extern MATRIX D_800E7980_viewMatrix;
 
@@ -185,20 +185,20 @@ s32 Pause_Run_8007FAB0(void) {
     func_800286EC(0);
     func_8002E540(0);
 
-    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx ^ 1].disp);
-    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx ^ 1].draw);
+    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx ^ 1].disp);
+    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx ^ 1].draw);
     gte_ReadGeomScreen_r(h);
     gte_SetGeomScreen(0x148);
     rect.w = 0x180;
     rect.h = 0x100;
     rect.x = 0;
-    rect.y = (D_800EC410.bufIdx != 0) << 8;
+    rect.y = (D_800EC410_game.bufIdx != 0) << 8;
     func_800289F8(&rect, (void *)0x801A8000);
     func_800286EC(0);
     Pause_BlurReset_8007F890();
     bufs[0] = Mem_Smalloc_8008C17C(0x9000);
     bufs[1] = Mem_Smalloc_8008C17C(0x9000);
-    D_800F4E70.unk20 |= 0x10;
+    D_800F4E70_hudPanels.unk20 |= 0x10;
     Hud_ShowMonkeyPanel_80095324(1);
     Hud_ShowLivesPanel_800956E0(1, 0);
     if (Stage_IsTimed_80097758() == 0) {
@@ -211,15 +211,15 @@ s32 Pause_Run_8007FAB0(void) {
     func_8002E540(2);
     do {
         Pad_Update_80013254(2);
-        D_800EC410.bufIdx ^= 1;
-        D_800EC410.frame++;
-        func_80028BD8((u32 *)&D_800EC490[D_800EC410.bufIdx], 0x1000);
-        D_800EC410.prim = bufs[D_800EC410.bufIdx];
-        *(u32 *)((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuffer) + 0x4080) = 0xFFFFFF;
-        ot = (u32 *)&D_800EC490[D_800EC410.bufIdx];
-        D_800EC410.ot = ot;
+        D_800EC410_game.bufIdx ^= 1;
+        D_800EC410_game.frame++;
+        func_80028BD8((u32 *)&D_800EC490_gameDbOt[D_800EC410_game.bufIdx], 0x1000);
+        D_800EC410_game.prim = bufs[D_800EC410_game.bufIdx];
+        *(u32 *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuffer) + 0x4080) = 0xFFFFFF;
+        ot = (u32 *)&D_800EC490_gameDbOt[D_800EC410_game.bufIdx];
+        D_800EC410_game.ot = ot;
         DebugText_Reset_8008C470();
-        p = D_800EC410.prim;
+        p = D_800EC410_game.prim;
         if (D_800BF034_pause.toGadgets != 0) {
             D_800BF034_pause.toGadgets = 0;
             if (Pause_ButtonEnabled_800820C4(0) != 0) {
@@ -244,12 +244,12 @@ s32 Pause_Run_8007FAB0(void) {
             Text_SetPos_8008DE90(0x100, 0xAA);
             Text_Print_8008DEA8(D_800B2774);
             Pause_DrawLabels_80081DE8();
-            p = D_800EC410.prim;
+            p = D_800EC410_game.prim;
             for (i = 0; i < 4; i++) {
                 a = func_8002FC40(i << 10) / 52;
                 p = Pause_DrawRingButton_8007F644(a, func_8002FB70(i << 10) / 74, i, D_800BF034_pause.timer, p, ot);
             }
-            if (D_800E53E0.held & D_800E53E0.changed & 0x20) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x20) {
                 if (Pause_ButtonEnabled_800820C4(2) != 0) {
                     Sound_PlaySE_800878D0(3);
                     D_800BF034_pause.state = 11;
@@ -257,7 +257,7 @@ s32 Pause_Run_8007FAB0(void) {
                     Pause_SetLabelLayout_80081C30(3);
                 }
             }
-            if (D_800E53E0.held & D_800E53E0.changed & 0x80) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x80) {
                 if (Pause_ButtonEnabled_800820C4(1) != 0) {
                     Sound_PlaySE_800878D0(3);
                     cur = 1;
@@ -266,7 +266,7 @@ s32 Pause_Run_8007FAB0(void) {
                     Pause_SetLabelLayout_80081C30(4);
                 }
             }
-            if (D_800E53E0.held & D_800E53E0.changed & 0x10) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x10) {
                 if (Pause_ButtonEnabled_800820C4(0) != 0) {
                     do { do { ret = 0; } while (0); } while (0);
                     cur = 0;
@@ -276,7 +276,7 @@ s32 Pause_Run_8007FAB0(void) {
                     Sound_PlaySE_800878D0(3);
                 }
             }
-            if (D_800E53E0.held & D_800E53E0.changed & 0x40) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x40) {
                 if (Pause_ButtonEnabled_800820C4(3) != 0) {
                     do { do { ret = 0; } while (0); } while (0);
                     cur = 0;
@@ -287,7 +287,7 @@ s32 Pause_Run_8007FAB0(void) {
                     Pause_OptionsInit_80082E10();
                 }
             }
-            if (D_800E53E0.held & D_800E53E0.changed & 0xC00) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xC00) {
                 ret = 0;
                 D_800BF034_pause.state = 3;
                 D_800BF034_pause.timer = 0;
@@ -302,7 +302,7 @@ s32 Pause_Run_8007FAB0(void) {
             if (--D_800BF034_pause.timer == 0) {
                 D_800BF034_pause.state = 2;
             }
-            if (D_800E53E0.held & D_800E53E0.changed & 0x800) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
                 D_800BF034_pause.state = 3;
                 do { do { ret = 0; } while (0); } while (0);
                 Sound_PlaySE_800878D0(0x10);
@@ -329,7 +329,7 @@ s32 Pause_Run_8007FAB0(void) {
             }
             break;
         case 4:
-            D_800EC410.prim = p;
+            D_800EC410_game.prim = p;
             Font_DrawString_8008231C(D_800B2754, (0x180 - Font_StringWidth_800822C4(D_800B2754)) >> 1, 0x64, 2);
             Font_DrawString_8008231C(D_800B2768, (0x180 - Font_StringWidth_800822C4(D_800B2768)) >> 1, 0x78, 2);
             Font_DrawString_8008231C(D_800B276C, (0x180 - Font_StringWidth_800822C4(D_800B276C)) >> 1, 0x8C, 2);
@@ -337,7 +337,7 @@ s32 Pause_Run_8007FAB0(void) {
             if (Stage_IsTimed_80097758() != 0) {
                 Font_DrawString_8008231C(D_800B2794, (0x180 - Font_StringWidth_800822C4(D_800B2794)) >> 1, 0xB4, 2);
             }
-            b = D_800E53E0.repeat;
+            b = D_800E53E0_pad.repeat;
             if (b & 0x5000) {
                 Sound_PlaySE_800878D0(0);
                 if (b & 0x1000) {
@@ -364,11 +364,11 @@ s32 Pause_Run_8007FAB0(void) {
                 break;
             }
             Pause_DrawCursor_800821B0(0xC0, cur * 20 + 0x8C, w);
-            p = ((volatile Game *)&D_800EC410)->prim;
+            p = ((volatile Game *)&D_800EC410_game)->prim;
             Pause_DrawWindow_80081FAC(0x5C, 0x50, 0xC0, Stage_IsTimed_80097758() ? 0x80 : 0x70);
             Pause_DrawLabels_80081DE8();
-            p = D_800EC410.prim;
-            if (D_800E53E0.held & D_800E53E0.changed & 0x8F0) {
+            p = D_800EC410_game.prim;
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x8F0) {
                 switch (cur) {
                 case 0:
                     D_800BF034_pause.state = 3;
@@ -391,7 +391,7 @@ s32 Pause_Run_8007FAB0(void) {
             break;
         case 10:
             StageClock_Start_8005DD48();
-            D_800EC410.prim = p;
+            D_800EC410_game.prim = p;
             for (i = 0; i < 8; i++) {
                 s32 col;
                 s32 row;
@@ -403,7 +403,7 @@ s32 Pause_Run_8007FAB0(void) {
                 m.t[1] = row * 32 - 0x40;
                 m.t[2] = 0x290;
                 func_80030710(0x8C8, &m);
-                func_800308B0((D_800EC410.frame + i) << 5, &m);
+                func_800308B0((D_800EC410_game.frame + i) << 5, &m);
                 if (i == cur) {
                     Digit *d;
                     s32 f;
@@ -416,8 +416,8 @@ s32 Pause_Run_8007FAB0(void) {
                     s16 x;
                     u32 t;
 
-                    d = (Digit *)D_800EC410.prim;
-                    f = D_800EC410.frame & 0xF;
+                    d = (Digit *)D_800EC410_game.prim;
+                    f = D_800EC410_game.frame & 0xF;
                     if (f >= 8) {
                         f = (f - 8) ^ 7;
                     }
@@ -442,7 +442,7 @@ s32 Pause_Run_8007FAB0(void) {
                         }
                         y += f + 16 + f;
                     }
-                    D_800EC410.prim = (u8 *)d;
+                    D_800EC410_game.prim = (u8 *)d;
                     if ((1 << i) & D_800F5284[0]) {
                         s32 t;
                         s32 ww;
@@ -480,7 +480,7 @@ s32 Pause_Run_8007FAB0(void) {
                         break;
                     case 2:
                         {
-                            s32 fr = D_800EC410.frame << 6;
+                            s32 fr = D_800EC410_game.frame << 6;
                             v.vz = func_8002FC40(fr);
                             v.vx = func_8002FB70(fr);
                         }
@@ -490,15 +490,15 @@ s32 Pause_Run_8007FAB0(void) {
                             v.vy = 0x800;
                         }
                         D_800E7980_viewMatrix = D_800AF180;
-                        Radar_DrawGadgetModel_8009A654(&m, &m2, &v, D_800EC410.frame << 7);
+                        Radar_DrawGadgetModel_8009A654(&m, &m2, &v, D_800EC410_game.frame << 7);
                         break;
                     case 7:
-                        Model_ProjectRigid_800161E0(&D_800EC190[0], &m, D_800E7DC0);
-                        Model_Draw_80017CF4(ot, D_800E7DC0, &D_800EC190[0]);
+                        Model_ProjectRigid_800161E0(&D_800EC190[0], &m, D_800E7DC0_projVerts);
+                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, &D_800EC190[0]);
                         m.t[0] += 0x40;
                         func_80030A50(0x800, &m);
-                        Model_ProjectRigid_800161E0(&D_800EC190[4], &m, D_800E7DC0);
-                        Model_Draw_80017CF4(ot, D_800E7DC0, &D_800EC190[4]);
+                        Model_ProjectRigid_800161E0(&D_800EC190[4], &m, D_800E7DC0_projVerts);
+                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, &D_800EC190[4]);
                         break;
                     case 5:
                         Matrix_Identity_8004639C(&m3);
@@ -511,19 +511,19 @@ s32 Pause_Run_8007FAB0(void) {
                         MagicPunch_Draw_8007CB40(&m3, 0x555, 0);
                         break;
                     default:
-                        Model_ProjectRigid_800161E0(&D_800EC120[i], &m, D_800E7DC0);
-                        Model_Draw_80017CF4(ot, D_800E7DC0, &D_800EC120[i]);
+                        Model_ProjectRigid_800161E0(&D_800EC120_gadgetModels[i], &m, D_800E7DC0_projVerts);
+                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, &D_800EC120_gadgetModels[i]);
                         break;
                     }
                 } else {
-                    Model_ProjectRigid_800161E0(&D_800EC120[0], &m, D_800E7DC0);
-                    Model_DrawWireframe_8001C938(ot, D_800E7DC0, &D_800EC120[0]);
+                    Model_ProjectRigid_800161E0(&D_800EC120_gadgetModels[0], &m, D_800E7DC0_projVerts);
+                    Model_DrawWireframe_8001C938(ot, D_800E7DC0_projVerts, &D_800EC120_gadgetModels[0]);
                 }
             }
             Text_SetPos_8008DE90(0x114, 0x8A);
             Text_Print_8008DEA8(D_800B2774);
-            b = D_800E53E0.held & D_800E53E0.changed;
-            p = D_800EC410.prim;
+            b = D_800E53E0_pad.held & D_800E53E0_pad.changed;
+            p = D_800EC410_game.prim;
             do {
                 if (b & 0xF000) {
                     Sound_PlaySE_800878D0(0);
@@ -597,24 +597,24 @@ s32 Pause_Run_8007FAB0(void) {
             if (cur >= 8) {
                 cur %= 8;
             }
-            D_800EC410.prim = p;
+            D_800EC410_game.prim = p;
             Hud_DrawGadgets_800816F8();
             ret = cur;
             Pause_DrawLabels_80081DE8();
             Pause_DrawWindow_80081FAC(8, 0x38, 0x100, 0x68);
             Pause_DrawWindow_80081FAC(8, 0xA2, 0x170, 0x50);
-            p = D_800EC410.prim;
+            p = D_800EC410_game.prim;
             func_80012C70(p, 0, 0);
             addp(ot + 0xFFE, p);
             p += 0xC;
-            if (D_800E53E0.held & D_800E53E0.changed & 0x800) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
                 D_800BF034_pause.state = 2;
                 D_800BF034_pause.timer = 0x100;
                 Pause_SetLabelLayout_80081C30(1);
                 Sound_PlaySE_800878D0(1);
                 StageClock_Stop_8005DD58();
             }
-            if (D_800E53E0.held & D_800E53E0.changed & 0x100) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x100) {
                 ret = 0;
                 D_800BF034_pause.state = 3;
                 D_800BF034_pause.timer = 0;
@@ -623,36 +623,36 @@ s32 Pause_Run_8007FAB0(void) {
             }
             break;
         case 11:
-            D_800EC410.prim = p;
-            if (D_800EC410.stageKind == 0xD) {
+            D_800EC410_game.prim = p;
+            if (D_800EC410_game.stageKind == 0xD) {
                 Pause_HubStatusScreen_80082ACC();
             } else {
                 Pause_StatusScreen_8008242C();
             }
             Pause_DrawLabels_80081DE8();
-            if (D_800E53E0.held & D_800E53E0.changed & 0x8F0) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x8F0) {
                 D_800BF034_pause.state = 2;
                 D_800BF034_pause.timer = 0x100;
                 Pause_SetLabelLayout_80081C30(1);
                 Sound_PlaySE_800878D0(1);
             }
-            p = D_800EC410.prim;
+            p = D_800EC410_game.prim;
             break;
         case 12:
-            D_800EC410.prim = p;
+            D_800EC410_game.prim = p;
             if (Pause_OptionsScreen_80082E3C() == -1) {
                 D_800BF034_pause.state = 2;
                 D_800BF034_pause.timer = 0x100;
                 Pause_SetLabelLayout_80081C30(1);
             }
-            p = D_800EC410.prim;
+            p = D_800EC410_game.prim;
             break;
         }
-        D_800EC410.prim = p;
+        D_800EC410_game.prim = p;
         if (Stage_IsTimed_80097758() != 0) {
             s32 k;
-            Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410.stageClock);
-            Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.stageClock);
+            Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410_game.stageClock);
+            Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410_game.stageClock);
             k = StageClock_GetFreeze_8005DD64();
             if (k != 0) {
                 Hud_DrawFreezeGauge_8005FFF4(k);
@@ -666,20 +666,20 @@ s32 Pause_Run_8007FAB0(void) {
             break;
         default:
             Hud_DrawMonkeyIcons_8005F310(0x136, 0xD0);
-            D_800F4E70.unk1C = 0x14;
+            D_800F4E70_hudPanels.unk1C = 0x14;
             Hud_DrawCookies_8005E4D8();
             Hud_DrawLivesIcon_8005F62C(0x14, 0xD0);
             Hud_DrawDigit_8005F7A0(0x34, 0xD8, -1);
-            Hud_DrawNumber_8005F8AC(0x4C, 0xD8, D_800EC410.lives - 1);
+            Hud_DrawNumber_8005F8AC(0x4C, 0xD8, D_800EC410_game.lives - 1);
             if (Stage_IsTimed_80097758() == 0) {
-                D_800F4E70.unk0 = 0x51;
+                D_800F4E70_hudPanels.unk0 = 0x51;
                 Hud_DrawItemCount_8005FDA0();
             }
-            D_800F4E70.unk4 = -0x1C;
+            D_800F4E70_hudPanels.unk4 = -0x1C;
             Hud_DrawButtonHints_80046BE4();
             break;
         }
-        p = D_800EC410.prim;
+        p = D_800EC410_game.prim;
         func_80012C70(p, 0, 0);
         addp(ot + 0xFFF, p);
         gas_fence();
@@ -687,15 +687,15 @@ s32 Pause_Run_8007FAB0(void) {
         Pause_BlurStep_8007FA30();
         func_800286EC(0);
         func_8002E540(2);
-        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         Pause_UploadBackground_8007F8A8();
         {
-            u32 *o2 = (u32 *)&D_800EC490[D_800EC410.bufIdx];
+            u32 *o2 = (u32 *)&D_800EC490_gameDbOt[D_800EC410_game.bufIdx];
             func_80028CE0(o2 + 0xFFF);
         }
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].otTerm);
-        if ((u32)(bufs[D_800EC410.bufIdx] + 0x9000) < (u32)D_800EC410.prim) {
+        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm);
+        if ((u32)(bufs[D_800EC410_game.bufIdx] + 0x9000) < (u32)D_800EC410_game.prim) {
             func_800A3800(D_800A61C4);
         }
         if (D_800BF034_pause.state == 0) {

@@ -6,7 +6,7 @@ typedef struct {
     s16 z;
 } Vec3s;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80141B00[];
 
 extern s16 Ground_GetHeight_80043420(s16, s16, s16);
@@ -24,12 +24,12 @@ void ZakoAI_Type3D_EmergeDust_8013D3BC(s16 x, s16 y, s16 z) {
     pos.z = z;
     Effect_SpawnRings_800702E4(&pos, D_80141B00, 1, 4, 0);
     for (i = 0x18; i >= 0; i--) {
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        pos.x = x + (((D_800AE9D0 >> 8) - 0x80) * 2);
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        pos.y = by + (D_800AE9D0 >> 0xB);
-        D_800AE9D0 = (D_800AE9D0 * 5) + 1;
-        pos.z = z + (((D_800AE9D0 >> 8) - 0x80) * 2);
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        pos.x = x + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        pos.y = by + (D_800AE9D0_rand1 >> 0xB);
+        D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
+        pos.z = z + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
         Effect_Spawn_80069918(0x16, &pos);
     }
 }

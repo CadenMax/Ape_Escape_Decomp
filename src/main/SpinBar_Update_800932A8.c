@@ -49,7 +49,7 @@ typedef struct Struct932A8 {
     s16 unk10;
 } Struct932A8;
 
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 
 extern void func_8002FCE0(Vec8 *, void *);
@@ -81,17 +81,17 @@ s32 SpinBar_Update_800932A8(Struct932A8 *arg0) {
     sp10.unk4 = 0;
     sp10.unk0 = 0;
     sp10.unk2 = arg0->unk6;
-    func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[arg0->unkC].mtx);
+    func_8002FCE0(&sp10, (MATRIX *)D_800B4E24_roomModels[arg0->unkC].mtx);
 
-    if (D_800B4E24[arg0->unkC].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
+    if (D_800B4E24_roomModels[arg0->unkC].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
-    if (D_800EC2A0_player.posY < D_800B4E24[arg0->unkC].posY) {
+    if (D_800EC2A0_player.posY < D_800B4E24_roomModels[arg0->unkC].posY) {
         return 0;
     }
 
-    sp28.x = D_800B4E24[arg0->unkC].posX;
-    sp28.z = D_800B4E24[arg0->unkC].posZ;
+    sp28.x = D_800B4E24_roomModels[arg0->unkC].posX;
+    sp28.z = D_800B4E24_roomModels[arg0->unkC].posZ;
     sp30.x = D_800EC2A0_player.posX;
     sp30.z = D_800EC2A0_player.posZ;
     if (Math_PointToLineXZ_800934D8(&sp28, &sp30, -arg0->unk6, &sp18) > arg0->unk10) {
@@ -100,14 +100,14 @@ s32 SpinBar_Update_800932A8(Struct932A8 *arg0) {
 
     if (sp18.d < arg0->unkE) {
         sp10.unk0 = D_800EC2A0_player.posX - sp18.x;
-        sp10.unk2 = D_800EC2A0_player.posY - D_800B4E24[arg0->unkC].posY;
+        sp10.unk2 = D_800EC2A0_player.posY - D_800B4E24_roomModels[arg0->unkC].posY;
         sp10.unk4 = D_800EC2A0_player.posZ - sp18.z;
         func_80030200(&sp10, &sp10);
         p = Collision_AllocShape_80072280();
         if (p != 0) {
             p->unk18 = sp10;
             p->unk0 = sp18.x;
-            p->unk4 = D_800B4E24[arg0->unkC].posY;
+            p->unk4 = D_800B4E24_roomModels[arg0->unkC].posY;
             p->unk8 = sp18.z;
             p->unk20 = arg0->unkE;
             p->unk24 = 1;

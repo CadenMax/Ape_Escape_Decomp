@@ -10,7 +10,7 @@ typedef struct Unk8013FA20 {
 } Unk8013FA20;
 
 extern Unk8013FA20 D_801431B0[];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Effect_DrawBolt_8006F2D4(Unk8013FA20 *, void *, u16);
 
@@ -22,7 +22,7 @@ void ZakoAI_Type52_DrawBolts_8013FA20(void) {
         p = &D_801431B0[i];
         if (*(s32 *)((u8 *)p + 0x10) != 0) {
             *(s32 *)((u8 *)p + 0x10) = *(s32 *)((u8 *)p + 0x10) - 1;
-            Effect_DrawBolt_8006F2D4(p, (void *)((u8 *)p + 8), D_800EC410.frame);
+            Effect_DrawBolt_8006F2D4(p, (void *)((u8 *)p + 8), D_800EC410_game.frame);
         }
     }
 }

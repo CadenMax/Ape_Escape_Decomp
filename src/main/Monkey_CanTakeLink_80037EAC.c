@@ -7,7 +7,7 @@ typedef struct UnkB4DC0 {
 } UnkB4DC0;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern UnkB4DC0 *D_800B4DC0;
+extern UnkB4DC0 *D_800B4DC0_monkeyNodes;
 
 extern s32 Monkey_FindEdge_8003B8A0(s16, s16, s32 *);
 extern s32 Monkey_LinkGimmickOpen_800335F0(s32);
@@ -44,7 +44,7 @@ s32 Monkey_CanTakeLink_80037EAC(s16 arg0, s32 arg1) {
     if ((flags & 0x40000) && Zako_GetStatusBySpawn_80052C6C((s16)sp30) == 1) {
         return 0;
     }
-    if ((D_800B4DC0[arg1].unk0 & 0x100) && arg1 != D_800B4DC8_curMonkey->goalNode) {
+    if ((D_800B4DC0_monkeyNodes[arg1].unk0 & 0x100) && arg1 != D_800B4DC8_curMonkey->goalNode) {
         return 0;
     }
     return 1;

@@ -17,10 +17,10 @@ typedef struct SparkSrc {
     /* 0x4 */ u16 z;
 } SparkSrc;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern Spark D_801423D8[];
 
-#define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 void FinalGet_ChunksBurst_8013D364(SparkSrc *arg0) {
     s32 i;

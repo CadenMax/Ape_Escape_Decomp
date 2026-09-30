@@ -16,9 +16,9 @@ typedef struct {
     s32 unk60;
 } Obj;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Mat32 T_80140850;
-extern u8 D_800E7DC0[];
+extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Shadow_Draw_8001F624(void *, s16, s32, s32);
@@ -43,7 +43,7 @@ void ZakoAI_Type56_SatelliteDraw_8013DAC8(Obj *obj, s32 arg1, s8 *arg2) {
     Matrix_FromDirXZ_80014824(&obj->unk60, obj->unk14);
     if (*arg2 != 0) {
         sp20 = T_80140850;
-        var_a0 = D_800EC410.frame % 5;
+        var_a0 = D_800EC410_game.frame % 5;
         if (var_a0 >= 3) {
             var_a0 = 5 - var_a0;
         }
@@ -63,5 +63,5 @@ void ZakoAI_Type56_SatelliteDraw_8013DAC8(Obj *obj, s32 arg1, s8 *arg2) {
     func_80030E80(obj->unk14, sp10);
     Model_PoseBones_800157A0(obj, 3);
     Model_ProjectVerts_80016A80(obj);
-    Zako_DrawModel_80051AC4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, obj, var_s3);
+    Zako_DrawModel_80051AC4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, obj, var_s3);
 }

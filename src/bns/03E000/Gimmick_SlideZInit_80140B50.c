@@ -3,15 +3,15 @@
 #include "game.h"
 #include "roomobj.h"
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_SlideZInit_80140B50(SpawnEntry *arg0) {
     RoomObj *obj;
     s16 temp;
     u16 sum;
 
-    obj = &D_800EC410.roomObjs[arg0->roomObj];
+    obj = &D_800EC410_game.roomObjs[arg0->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
     obj->baseZ = obj->z;
     if (arg0->unk14 == 0) {
@@ -24,7 +24,7 @@ s32 Gimmick_SlideZInit_80140B50(SpawnEntry *arg0) {
         sum = obj->baseZ + temp;
         obj->z = sum;
         if (obj->model >= 0) {
-            D_800B4E24[obj->model].posZ = sum;
+            D_800B4E24_roomModels[obj->model].posZ = sum;
         }
     }
     return 0;

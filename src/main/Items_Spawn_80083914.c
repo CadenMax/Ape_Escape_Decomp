@@ -18,8 +18,8 @@ typedef struct {
 } Struct800BF060;
 
 extern Struct800BF060 D_800BF060_items[];
-extern u16 D_800AE9D0;
-extern u16 D_800AE9D2;
+extern u16 D_800AE9D0_rand1;
+extern u16 D_800AE9D2_rand2;
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
@@ -38,7 +38,7 @@ void Items_Spawn_80083914(u8 type, SVECTOR *pos, s32 mode, s32 slot) {
         e->unkA = type;
         e->unk15 = 0;
         e->unk0 = 0;
-        e->unkB = ((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x1F;
+        e->unkB = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F;
         e->unk14 = 0;
         e->unk17 = 0;
         switch (mode) {
@@ -53,9 +53,9 @@ void Items_Spawn_80083914(u8 type, SVECTOR *pos, s32 mode, s32 slot) {
             e->unk14 = 1;
             break;
         case 1:
-            e->unk4 = pos->vx + func_8002FC40(((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 4) & 0xFF0) / 16;
+            e->unk4 = pos->vx + func_8002FC40(((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 4) & 0xFF0) / 16;
             e->unk6 = pos->vy;
-            e->unk8 = pos->vz + func_8002FB70(((D_800AE9D2 = D_800AE9D2 * 5 + 1) >> 4) & 0xFF0) / 16;
+            e->unk8 = pos->vz + func_8002FB70(((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 4) & 0xFF0) / 16;
             e->unkE = 0xC;
             e->unk10 = 0;
             e->unkC = 0;
@@ -72,9 +72,9 @@ void Items_Spawn_80083914(u8 type, SVECTOR *pos, s32 mode, s32 slot) {
             e->unk4 = pos->vx;
             e->unk6 = pos->vy;
             e->unk8 = pos->vz;
-            e->unkC = (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x1F) - 0x10;
-            e->unk10 = (((D_800AE9D2 = D_800AE9D2 * 5 + 1) >> 8) & 0x1F) - 0x10;
-            e->unkE = -0x1F - (((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 0x1F);
+            e->unkC = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F) - 0x10;
+            e->unk10 = (((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) & 0x1F) - 0x10;
+            e->unkE = -0x1F - (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F);
             break;
         }
         return;

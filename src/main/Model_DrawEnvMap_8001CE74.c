@@ -53,7 +53,7 @@ typedef struct {
     u16 pad3;
 } PolyFT4;
 
-extern u8 *D_800EC414;
+extern u8 *D_800EC414_gamePrim;
 extern UvEnt D_800EA126[];
 
 static inline void addp(u32 *ot, void *p) {
@@ -75,7 +75,7 @@ void Model_DrawEnvMap_8001CE74(u32 *ot, Vert *v, Model *m) {
     s32 cl;
 
     p = m->prims;
-    prim = (PolyFT4 *)D_800EC414;
+    prim = (PolyFT4 *)D_800EC414_gamePrim;
     s = (Scratch *)0x1F800000;
     tp = 0x3D;
     cl = 0x7037;
@@ -193,5 +193,5 @@ void Model_DrawEnvMap_8001CE74(u32 *ot, Vert *v, Model *m) {
         }
     }
 done:
-    D_800EC414 = (u8 *)prim;
+    D_800EC414_gamePrim = (u8 *)prim;
 }

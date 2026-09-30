@@ -25,22 +25,22 @@ typedef struct {
     s32 z;
 } UnkE7DC0;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern UnkEC120 D_800EC120[];
-extern MATRIX D_800F47F0[];
+extern UnkEC120 D_800EC120_gadgetModels[];
+extern MATRIX D_800F47F0_poseMats[];
 extern SVECTOR D_800B8D28[];
 extern s16 D_800AE9C0[];
 extern SVECTOR D_800B8C68[2][12];
 extern UnkAE990 D_800AE990[];
-extern UnkE7DC0 D_800E7DC0[];
+extern UnkE7DC0 D_800E7DC0_projVerts[];
 extern MATRIX D_800E7980_viewMatrix;
 
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_80031250(SVECTOR *, SVECTOR *, SVECTOR *);
 
-// Smooths 12 points taken from the held gadget's model (D_800EC120[heldGadget]) over two frames with a downward bias and writes their projections into D_800E7DC0. No callers.
+// Smooths 12 points taken from the held gadget's model (D_800EC120_gadgetModels[heldGadget]) over two frames with a downward bias and writes their projections into D_800E7DC0_projVerts. No callers.
 void func_8001FBB8(void) {
     SVECTOR avg;
     SVECTOR tmp;
@@ -48,13 +48,13 @@ void func_8001FBB8(void) {
     s32 cur;
     s32 prev;
 
-    cur = D_800EC410.frame & 1;
-    func_8002FB20(&D_800F47F0[D_800EC120[D_800EC2A0_player.heldGadget].unk0->unk4]);
+    cur = D_800EC410_game.frame & 1;
+    func_8002FB20(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].unk0->unk4]);
     prev = cur ^ 1;
-    func_8002FB50(&D_800F47F0[D_800EC120[D_800EC2A0_player.heldGadget].unk0->unk4]);
+    func_8002FB50(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].unk0->unk4]);
 
     for (i = 0; i < 6; i++) {
-        func_80031250(&D_800EC120[D_800EC2A0_player.heldGadget].unkC[D_800AE9C0[i]], &D_800B8D28[i], &tmp);
+        func_80031250(&D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].unkC[D_800AE9C0[i]], &D_800B8D28[i], &tmp);
     }
 
     for (i = 0; i < 6; i++) {
@@ -88,7 +88,7 @@ void func_8001FBB8(void) {
     for (i = 0; i < 12; i++) {
         gte_ldv0(&D_800B8C68[cur][i]);
         gte_rtps();
-        gte_stsxy(&D_800E7DC0[D_800AE990[i].unk0].xy);
-        gte_stsz(&D_800E7DC0[D_800AE990[i].unk0].z);
+        gte_stsxy(&D_800E7DC0_projVerts[D_800AE990[i].unk0].xy);
+        gte_stsz(&D_800E7DC0_projVerts[D_800AE990[i].unk0].z);
     }
 }

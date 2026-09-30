@@ -13,17 +13,17 @@ typedef struct Anim {
     s16 unkE;
 } Anim;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 s32 Gimmick_SpinRampUpdate_80142DB0(Anim *arg0) {
     RoomObj *ent;
     SpawnEntry *sub;
     s32 t;
     s32 u;
 
-    ent = &D_800EC410.roomObjs[arg0->unk4];
+    ent = &D_800EC410_game.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
-        sub = &D_800EC410.spawnEntries[arg0->unk8];
+        sub = &D_800EC410_game.spawnEntries[arg0->unk8];
         if (sub->state == 2) {
             arg0->unk2 = 1;
             arg0->unk6 = 0;

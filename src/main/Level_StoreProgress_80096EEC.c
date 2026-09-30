@@ -5,10 +5,10 @@ typedef struct Unk800DFEC0 {
     u8 unk0[0x18];
 } Unk800DFEC0;
 
-extern Game D_800EC410;
-extern Unk800DFEC0 D_800DFEC0[];
-extern u8 D_800DF8E0[][8];
-extern u8 D_800DFD58[];
+extern Game D_800EC410_game;
+extern Unk800DFEC0 D_800DFEC0_levelMonkeyStates[];
+extern u8 D_800DF8E0_roomMonkeyStates[][8];
+extern u8 D_800DFD58_levelMonkeysCaught[];
 extern u8 D_800DFD70;
 
 extern s32 Stage_IsTimed_80097758(void);
@@ -24,19 +24,19 @@ s32 Level_StoreProgress_80096EEC(void) {
         return 0;
     }
     Monkeys_SaveStates_800334E8();
-    idx = D_800EC410.room - Level_FirstRoom_8009772C(D_800EC410.level);
+    idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
     for (i = 0; i < 8; i++) {
-        D_800DFEC0[idx].unk0[i] = D_800EC410.savedMonkeyStates[i];
+        D_800DFEC0_levelMonkeyStates[idx].unk0[i] = D_800EC410_game.savedMonkeyStates[i];
     }
-    for (i = 0; i < D_800EC410.roomCount; i++) {
+    for (i = 0; i < D_800EC410_game.roomCount; i++) {
         for (j = 0; j < 8; j++) {
-            D_800DF8E0[Level_FirstRoom_8009772C(D_800EC410.level) + i][j] = D_800DFEC0[i].unk0[j];
+            D_800DF8E0_roomMonkeyStates[Level_FirstRoom_8009772C(D_800EC410_game.level) + i][j] = D_800DFEC0_levelMonkeyStates[i].unk0[j];
         }
     }
-    if (D_800EC410.level >= 0x18 && D_800EC410.level < 0x1E) {
-        D_800DFD70 = D_800EC410.monkeysCaught;
+    if (D_800EC410_game.level >= 0x18 && D_800EC410_game.level < 0x1E) {
+        D_800DFD70 = D_800EC410_game.monkeysCaught;
     } else {
-        D_800DFD58[D_800EC410.level] = D_800EC410.monkeysCaught;
+        D_800DFD58_levelMonkeysCaught[D_800EC410_game.level] = D_800EC410_game.monkeysCaught;
     }
     return 0;
 }

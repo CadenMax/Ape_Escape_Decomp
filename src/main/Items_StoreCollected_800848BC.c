@@ -7,7 +7,7 @@ typedef struct {
     u8 unkB[0xD];
 } Struct800BF060;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Struct800BF060 D_800BF060_items[];
 extern u8 D_800BF398[];
 extern s32 D_800BF378_itemsCollected[];
@@ -23,7 +23,7 @@ void Items_StoreCollected_800848BC(void) {
     s32 i;
     s32 bits;
 
-    idx = D_800EC410.room - Level_FirstRoom_8009772C(D_800EC410.level);
+    idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
     if (idx >= 8) {
         func_800A3800(D_800A6240);
         idx = 0;

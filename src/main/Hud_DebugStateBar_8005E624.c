@@ -14,13 +14,13 @@ typedef struct {
     s16 x3, y3;
 } Prim;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
-extern s32 D_800EC310[];
+extern s32 D_800EC310_playerStateFlags[];
 
-// Debug bar at (10, 0x28) whose length and colour follow the low nibble of the player's stateFlags (D_800EC310 = player +0x70). No C caller.
+// Debug bar at (10, 0x28) whose length and colour follow the low nibble of the player's stateFlags (D_800EC310_playerStateFlags = player +0x70). No C caller.
 void Hud_DebugStateBar_8005E624(void) {
-    Prim *p = D_800EC410.prim;
+    Prim *p = D_800EC410_game.prim;
     s32 k;
     s32 x;
     s32 c;
@@ -29,7 +29,7 @@ void Hud_DebugStateBar_8005E624(void) {
     p->len = 9;
     p->code = 0x3A;
     p->mode = 0xE1000200;
-    k = D_800EC310[0] & 0xF;
+    k = D_800EC310_playerStateFlags[0] & 0xF;
     if (k != 0)
         k = 8 - k;
     p->x0 = 10;
@@ -52,8 +52,8 @@ void Hud_DebugStateBar_8005E624(void) {
     p->r3 = k * 30;
     p->g3 = ~(k * 30);
     p->b3 = 0;
-    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     addp(ot, p);
     p++;
-    D_800EC410.prim = p;
+    D_800EC410_game.prim = p;
 }

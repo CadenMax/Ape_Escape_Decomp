@@ -1,8 +1,8 @@
 #include "ctx.h"
-extern s16 D_800E3940, D_8013C5D4;
+extern s16 D_800E3940_card, D_8013C5D4;
 extern void MemCard_SetState_8013784C(s32,s32);
 s32 MemCard_OnRenameWrite_8013B420(void) {
-    switch ((s16)(D_800E3940 + 8)) {
+    switch ((s16)(D_800E3940_card + 8)) {
     case 8: MemCard_SetState_8013784C(1,D_8013C5D4); break;
     case 1: MemCard_SetState_8013784C(2,0); break;
     case 6:

@@ -26,7 +26,7 @@ typedef struct {
 } Lives;
 
 extern D_801413F0_s D_801413F0;
-extern Lives D_800E7860;
+extern Lives D_800E7860_zakoGen;
 
 extern Target *Collision_GetShape_800721D0(s32);
 extern void Zako_TakeDamage_800525C0(Zako *, Target *);
@@ -59,7 +59,7 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *arg0) {
         D_801413F0.unk00 = 2;
         D_801413F0.unk08 = 0;
         D_801413F0.unk0C = 0;
-        D_800E7860.unk1--;
+        D_800E7860_zakoGen.unk1--;
     } else {
         D_801413F0.unk00 = 1;
     }

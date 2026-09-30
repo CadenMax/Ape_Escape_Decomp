@@ -18,7 +18,7 @@ typedef struct {
     u16 unk8;
 } HwState;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 s32 RoomObj_ProbeGround_8008B484(Box *arg0, s16 arg1, s16 arg2, u16 *arg3) {
@@ -37,7 +37,7 @@ s32 RoomObj_ProbeGround_8008B484(Box *arg0, s16 arg1, s16 arg2, u16 *arg3) {
 
     dx = arg0->unk6 - 2;
     dz = arg0->unkA - 2;
-    D_800EC410.queryMode = 1;
+    D_800EC410_game.queryMode = 1;
 
     t = Ground_GetHeight_80043420(arg0->unk0 + arg1 - dx, arg0->unk2, arg0->unk4 + arg2 + dz);
     scr[0] = t;
@@ -49,7 +49,7 @@ s32 RoomObj_ProbeGround_8008B484(Box *arg0, s16 arg1, s16 arg2, u16 *arg3) {
         scr[0] = 0x7FFF;
     }
 
-    D_800EC410.queryMode = 1;
+    D_800EC410_game.queryMode = 1;
     t = Ground_GetHeight_80043420(arg0->unk0 + arg1 + dx, arg0->unk2, arg0->unk4 + arg2 + dz);
     scr[1] = t;
     if (t < arg0->unk2) {
@@ -60,7 +60,7 @@ s32 RoomObj_ProbeGround_8008B484(Box *arg0, s16 arg1, s16 arg2, u16 *arg3) {
         scr[1] = 0x7FFF;
     }
 
-    D_800EC410.queryMode = 1;
+    D_800EC410_game.queryMode = 1;
     t = Ground_GetHeight_80043420(arg0->unk0 + arg1 - dx, arg0->unk2, arg0->unk4 + arg2 - dz);
     scr[2] = t;
     if (t < arg0->unk2) {
@@ -71,7 +71,7 @@ s32 RoomObj_ProbeGround_8008B484(Box *arg0, s16 arg1, s16 arg2, u16 *arg3) {
         scr[2] = 0x7FFF;
     }
 
-    D_800EC410.queryMode = 1;
+    D_800EC410_game.queryMode = 1;
     t = Ground_GetHeight_80043420(arg0->unk0 + arg1 + dx, arg0->unk2, arg0->unk4 + arg2 - dz);
     scr[3] = t;
     if (t < arg0->unk2) {
@@ -82,7 +82,7 @@ s32 RoomObj_ProbeGround_8008B484(Box *arg0, s16 arg1, s16 arg2, u16 *arg3) {
         scr[3] = 0x7FFF;
     }
 
-    D_800EC410.queryMode = 1;
+    D_800EC410_game.queryMode = 1;
     scr[4] = Ground_GetHeight_80043420(arg0->unk0 + arg1, arg0->unk2, arg0->unk4 + arg2);
     if (scr[3] < arg0->unk2) {
         *arg3 = arg0->unk2;

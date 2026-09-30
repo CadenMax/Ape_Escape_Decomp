@@ -11,8 +11,8 @@ typedef struct Unk8013DD64_Obj {
     s16 unk10;
 } Unk8013DD64_Obj;
 
-extern Game D_800EC410;
-extern u8 *D_800B4E24;
+extern Game D_800EC410_game;
+extern u8 *D_800B4E24_roomModels;
 extern void RoomModel_BindFromTable_80015CE8(void *, s16);
 
 s32 Gimmick_CountModels_8013DD64(Unk8013DD64_Obj *obj) {
@@ -23,11 +23,11 @@ s32 Gimmick_CountModels_8013DD64(Unk8013DD64_Obj *obj) {
 
     idx = obj->unkA;
     if ((idx >= 0) && (obj->unkC >= 0) && (obj->unkE >= 0)) {
-        p = &D_800EC410.spawnEntries[idx];
+        p = &D_800EC410_game.spawnEntries[idx];
         lim = p->count;
         for (i = 0; i < obj->unk8; i++) {
             if (i < lim - obj->unk10) {
-                RoomModel_BindFromTable_80015CE8(D_800B4E24 + ((obj->unkC + i) << 5), obj->unkE);
+                RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + ((obj->unkC + i) << 5), obj->unkE);
             }
         }
     }

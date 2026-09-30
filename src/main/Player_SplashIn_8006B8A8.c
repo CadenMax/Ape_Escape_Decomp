@@ -23,7 +23,7 @@ typedef struct {
     u16 unk10;
 } UnkStruct1F8003D4;
 
-extern UnkStruct800BAE38 D_800BAE38;
+extern UnkStruct800BAE38 D_800BAE38_waterFx;
 extern Player D_800EC2A0_player;
 extern s16 D_800B4E50;
 
@@ -38,22 +38,22 @@ void Player_SplashIn_8006B8A8(void) {
     Vec8 sp18;
     s16 temp;
 
-    if (D_800BAE38.unk0 == 0) {
+    if (D_800BAE38_waterFx.unk0 == 0) {
         Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
         temp = p->unkA - p->unk10;
-        D_800BAE38.unk4 = temp;
+        D_800BAE38_waterFx.unk4 = temp;
         D_800B4E50 = temp;
         func_800A3820(&sp18, 0, 8);
         sp18.vx = D_800EC2A0_player.posX;
-        sp18.vy = D_800BAE38.unk4;
+        sp18.vy = D_800BAE38_waterFx.unk4;
         sp18.vz = D_800EC2A0_player.posZ;
         sp10 = sp18;
         Effect_Spawn_80069918(0x100, &sp10);
         Sound_PlaySE_800878D0(0x72);
-        D_800BAE38.unk1 = 0;
-        D_800BAE38.unk0 = D_800EC2A0_player.moveY / 2;
-        if (D_800BAE38.unk0 >= 0x15) {
-            D_800BAE38.unk0 = 0x14;
+        D_800BAE38_waterFx.unk1 = 0;
+        D_800BAE38_waterFx.unk0 = D_800EC2A0_player.moveY / 2;
+        if (D_800BAE38_waterFx.unk0 >= 0x15) {
+            D_800BAE38_waterFx.unk0 = 0x14;
         }
     }
 }

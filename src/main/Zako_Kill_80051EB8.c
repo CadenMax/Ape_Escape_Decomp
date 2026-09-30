@@ -8,14 +8,14 @@ typedef struct UnkEntry80051EB8 {
     u8 pad17[0x9];
 } UnkEntry80051EB8;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern UnkEntry80051EB8 *D_800E7894;
 
 extern void Zako_DisableCollision_80051E54(Zako *);
 
 void Zako_Kill_80051EB8(Zako *arg0, s32 arg1) {
     if (arg1 != 0) {
-        D_800EC410.zakoKills++;
+        D_800EC410_game.zakoKills++;
     }
     arg0->status = 1;
     arg0->flags.w &= ~0x10;

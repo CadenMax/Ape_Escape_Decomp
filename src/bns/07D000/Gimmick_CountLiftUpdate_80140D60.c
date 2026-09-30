@@ -18,12 +18,12 @@ typedef struct Ctl {
     s16 unk16;
 } Ctl;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern s32 Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern s32 Sound_StopSE_80088144(s32, s32);
-extern RoomModel *D_800B4E24;
+extern RoomModel *D_800B4E24_roomModels;
 
 // A lift whose height follows another entry's count: y = baseY + unk10 * level, level capped at unkA, held unkC frames, then sinks by unkE per frame.
 s32 Gimmick_CountLiftUpdate_80140D60(Ctl *arg0) {
@@ -33,9 +33,9 @@ s32 Gimmick_CountLiftUpdate_80140D60(Ctl *arg0) {
     u16 temp;
 
     var_a1 = 0;
-    sp = &D_800EC410.roomObjs[arg0->unk4];
+    sp = &D_800EC410_game.roomObjs[arg0->unk4];
     if (arg0->unk8 >= 0) {
-        pb = &D_800EC410.spawnEntries[arg0->unk8];
+        pb = &D_800EC410_game.spawnEntries[arg0->unk8];
         var_a1 = pb->count;
     }
 
@@ -92,7 +92,7 @@ s32 Gimmick_CountLiftUpdate_80140D60(Ctl *arg0) {
     }
     sp->y = sp->baseY + (u16)arg0->unk10 * (u16)arg0->unk12;
     if (sp->model >= 0) {
-        D_800B4E24[sp->model].posY = sp->baseY + (u16)arg0->unk10 * (u16)arg0->unk12;
+        D_800B4E24_roomModels[sp->model].posY = sp->baseY + (u16)arg0->unk10 * (u16)arg0->unk12;
     }
     return 0;
 }

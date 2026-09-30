@@ -38,18 +38,18 @@ typedef struct {
     u8 v;
 } TexEnt;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern TexEnt D_8013AFD4[];
 
 
-#define P ((PolyFT4 *)D_800EC410.prim)
+#define P ((PolyFT4 *)D_800EC410_game.prim)
 #define E D_8013AFD4[0]
 
 #define OTADD() { \
-        Tag *ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot; \
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot; \
         u32 t = getaddr24(ot); \
-        setaddr24m(ot, (u32)D_800EC410.prim << 8); \
-        setaddr24(D_800EC410.prim, t); \
+        setaddr24m(ot, (u32)D_800EC410_game.prim << 8); \
+        setaddr24(D_800EC410_game.prim, t); \
     }
 
 s32 MemCard_DrawSlotCursor_80139588(s32 x, s32 y) {
@@ -76,7 +76,7 @@ s32 MemCard_DrawSlotCursor_80139588(s32 x, s32 y) {
     P->u3 = E.u + 7;
     P->v3 = E.v + 0x2F;
     OTADD();
-    D_800EC410.prim += sizeof(PolyFT4);
+    D_800EC410_game.prim += sizeof(PolyFT4);
     for (i = 0; i < 16; i++) {
         P->len = 9;
         P->code = 0x2D;
@@ -99,7 +99,7 @@ s32 MemCard_DrawSlotCursor_80139588(s32 x, s32 y) {
         P->u3 = E.u + 0x17;
         P->v3 = E.v + 0x2F;
         OTADD();
-        D_800EC410.prim += sizeof(PolyFT4);
+        D_800EC410_game.prim += sizeof(PolyFT4);
     }
     P->len = 9;
     P->code = 0x2D;
@@ -122,6 +122,6 @@ s32 MemCard_DrawSlotCursor_80139588(s32 x, s32 y) {
     P->u3 = E.u + 0x1F;
     P->v3 = E.v + 0x2F;
     OTADD();
-    D_800EC410.prim += sizeof(PolyFT4);
+    D_800EC410_game.prim += sizeof(PolyFT4);
     return 0;
 }

@@ -33,11 +33,11 @@ typedef struct {
     Entry *ptr;
 } List;
 
-extern Game D_800EC410;
-extern List D_800B99B0;
+extern Game D_800EC410_game;
+extern List D_800B99B0_vramMoveList;
 extern void func_8002B3A0(void *, Rect *, s32, s32);
 
-// Walks the texture-animation list D_800B99B0 and adds VRAM-copy (MoveImage) packets, e.g. type 2 scrolls a rect by frame * speed. Called by Game_InGame and bns/007000.
+// Walks the texture-animation list D_800B99B0_vramMoveList and adds VRAM-copy (MoveImage) packets, e.g. type 2 scrolls a rect by frame * speed. Called by Game_InGame and bns/007000.
 void Vram_AnimateTextures_80069258(void) {
     Rect r;
     Entry *e;
@@ -47,14 +47,14 @@ void Vram_AnimateTextures_80069258(void) {
     s32 off;
     DrawBuf *buf;
 
-    if (D_800B99B0.count == 0) {
+    if (D_800B99B0_vramMoveList.count == 0) {
         return;
     }
-    e = D_800B99B0.ptr;
-    buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    e = D_800B99B0_vramMoveList.ptr;
+    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[4095];
-    prim = D_800EC410.prim;
-    frame = D_800EC410.frame;
+    prim = D_800EC410_game.prim;
+    frame = D_800EC410_game.frame;
     for (; e->unk0 != 0; e++) {
         switch (e->unk0) {
         case 2:
@@ -92,7 +92,7 @@ void Vram_AnimateTextures_80069258(void) {
             prim += 24;
             break;
         case 3:
-            off = (D_800EC410.bufIdx != 0) << 8;
+            off = (D_800EC410_game.bufIdx != 0) << 8;
             r.x = e->unk4;
             r.y = e->unk6 + off;
             r.w = e->unkC;
@@ -104,5 +104,5 @@ void Vram_AnimateTextures_80069258(void) {
             break;
         }
     }
-    D_800EC410.prim = prim;
+    D_800EC410_game.prim = prim;
 }

@@ -35,7 +35,7 @@ typedef struct {
     s16 w;
 } Glyph;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Item D_8013F484[];
 extern Glyph D_8013F5C4[];
 extern u16 D_8013F614[];
@@ -50,7 +50,7 @@ s32 MemCard_PocketDrawCounts_8013E628(void) {
     s32 i, j, n, x;
     s16 v;
 
-    p = (Sprt *)D_800EC410.prim;
+    p = (Sprt *)D_800EC410_game.prim;
     for (i = 0; i < 12; i++) {
         if (D_8013F484[i].unk0 == D_8013F2B8 && D_8013AF7E == 0x1D) {
             p->len = 4;
@@ -78,7 +78,7 @@ s32 MemCard_PocketDrawCounts_8013E628(void) {
             p->v0 = D_8013F484[i].unk14 + D_8013F5C4[10].v;
         }
         p->y0 += 0x10;
-        addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
+        addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
         p++;
         v = D_8013F614[i];
         if (i == 1) {
@@ -124,15 +124,15 @@ s32 MemCard_PocketDrawCounts_8013E628(void) {
             p->h = 0xF;
             p->u0 = D_8013F484[i].unk12 + D_8013F5C4[d[j]].u;
             p->v0 = D_8013F484[i].unk14 + D_8013F5C4[d[j]].v;
-            addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
+            addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
             p++;
             { s32 t = x - 2; x = t - D_8013F5C4[d[j]].w; }
         }
     }
     ((u8 *)p)[3] = 1;
     ((u32 *)p)[1] = 0xE1000209;
-    addp(&D_800EC410.db[D_800EC410.bufIdx].ot[0], p);
+    addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
     p = (Sprt *)((u8 *)p + 8);
-    D_800EC410.prim = (u8 *)p;
+    D_800EC410_game.prim = (u8 *)p;
     return 0;
 }

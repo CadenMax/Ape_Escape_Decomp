@@ -39,8 +39,8 @@ extern s32 D_80139BB8;
 extern s32 D_80139BC0;
 extern u8 D_80139BC4;
 extern s32 D_80139BC8;
-extern Pad D_800E53E0;
-extern u32 D_800E5548;
+extern Pad D_800E53E0_pad;
+extern u32 D_800E5548_padRepeat;
 extern StructB D_80138A00_eraTable[];
 extern StructA D_801398F4[];
 extern s8 D_80139958_levelNameIndex[][4];
@@ -48,7 +48,7 @@ extern u8 D_801389E8_debugTitle[];
 extern u8 D_801389F8[];
 extern u8 D_80139B08_eraTitles[];
 extern TextState D_80139CD0_textCursor;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Sound_StopAndUnload_800870A8(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -62,7 +62,7 @@ extern s32 LevelSelect_EntryKind_80097798(s32, s32);
 extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 
 #define addPrimX(ot, prim) ({ void *_o = (ot); u32 _t = getaddr24(_o); setaddr24m(_o, (u32)(prim) << 8); setaddr24(prim, _t); })
-#define PAD (D_800E53E0.changed & D_800E53E0.held)
+#define PAD (D_800E53E0_pad.changed & D_800E53E0_pad.held)
 
 // D_80138A00_eraTable: 11 records of 0x15C bytes. From the data: char name[12]
 // ("MESOZOIC", "CENOZOIC", ... "ETC"), then char rooms[24][12] (internal room
@@ -85,7 +85,7 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 //      L1/R1 change era.
 // Buttons use the standard PS1 pad bits (0x10 Triangle, 0x20 Circle, 0x40 Cross,
 // 0x80 Square, 0x800 Start, 0x1000 Up, 0x2000 Right, 0x4000 Down, 0x8000 Left,
-// 1 L2, 2 R2, 4 L1, 8 R1). D_800E5548 is the newly-pressed mask.
+// 1 L2, 2 R2, 4 L1, 8 R1). D_800E5548_padRepeat is the newly-pressed mask.
 // Menu sounds: Sound_PlaySE 0 = cursor move, 2 = debug pick, 3 = confirm,
 // 1 = back, 0xB = era change. D_80139BB8 / D_80139BB4 drive the sideways
 // slide when the era changes (func_8013606C animates it).
@@ -164,31 +164,31 @@ draw:
             DebugText_SetPos_8008C4A0((i % 3) * 80 + (u = t / 2 + 0x82), (i / 3) * 15 + 0x1C);
             DebugText_Printf_8008C7D0(D_801389F8, &D_80138A00_eraTable[i]);
         }
-        ((PolyG4 *)D_800EC410.prim)->len = 8;
-        ((PolyG4 *)D_800EC410.prim)->code = 0x38;
-        ((PolyG4 *)D_800EC410.prim)->code |= 2;
-        ((PolyG4 *)D_800EC410.prim)->x0 = (D_80139BA4_selEra % 3) * 80 + 0x7C;
-        ((PolyG4 *)D_800EC410.prim)->y0 = (D_80139BA4_selEra / 3) * 15 + 0x1E;
-        ((PolyG4 *)D_800EC410.prim)->x1 = (D_80139BA4_selEra % 3) * 80 + 0xBA;
-        ((PolyG4 *)D_800EC410.prim)->y1 = (D_80139BA4_selEra / 3) * 15 + 0x1E;
-        ((PolyG4 *)D_800EC410.prim)->x2 = (D_80139BA4_selEra % 3) * 80 + 0x7C;
-        ((PolyG4 *)D_800EC410.prim)->y2 = (D_80139BA4_selEra / 3) * 15 + 0x25;
-        ((PolyG4 *)D_800EC410.prim)->x3 = (D_80139BA4_selEra % 3) * 80 + 0xBA;
-        ((PolyG4 *)D_800EC410.prim)->y3 = (D_80139BA4_selEra / 3) * 15 + 0x25;
-        ((PolyG4 *)D_800EC410.prim)->r0 = 0xF5;
-        ((PolyG4 *)D_800EC410.prim)->g0 = 0xDC;
-        ((PolyG4 *)D_800EC410.prim)->b0 = 0xC8;
-        ((PolyG4 *)D_800EC410.prim)->r1 = 0xE6;
-        ((PolyG4 *)D_800EC410.prim)->g1 = 0x46;
-        ((PolyG4 *)D_800EC410.prim)->b1 = 0x28;
-        ((PolyG4 *)D_800EC410.prim)->r2 = 0xC4;
-        ((PolyG4 *)D_800EC410.prim)->g2 = 0x46;
-        ((PolyG4 *)D_800EC410.prim)->b2 = 0x3C;
-        ((PolyG4 *)D_800EC410.prim)->r3 = 0x5F;
-        ((PolyG4 *)D_800EC410.prim)->g3 = 0xA;
-        ((PolyG4 *)D_800EC410.prim)->b3 = 8;
-        addPrimX(D_800EC410.db[D_800EC410.bufIdx].ot, D_800EC410.prim);
-        D_800EC410.prim = (u8 *)D_800EC410.prim + 0x24;
+        ((PolyG4 *)D_800EC410_game.prim)->len = 8;
+        ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
+        ((PolyG4 *)D_800EC410_game.prim)->code |= 2;
+        ((PolyG4 *)D_800EC410_game.prim)->x0 = (D_80139BA4_selEra % 3) * 80 + 0x7C;
+        ((PolyG4 *)D_800EC410_game.prim)->y0 = (D_80139BA4_selEra / 3) * 15 + 0x1E;
+        ((PolyG4 *)D_800EC410_game.prim)->x1 = (D_80139BA4_selEra % 3) * 80 + 0xBA;
+        ((PolyG4 *)D_800EC410_game.prim)->y1 = (D_80139BA4_selEra / 3) * 15 + 0x1E;
+        ((PolyG4 *)D_800EC410_game.prim)->x2 = (D_80139BA4_selEra % 3) * 80 + 0x7C;
+        ((PolyG4 *)D_800EC410_game.prim)->y2 = (D_80139BA4_selEra / 3) * 15 + 0x25;
+        ((PolyG4 *)D_800EC410_game.prim)->x3 = (D_80139BA4_selEra % 3) * 80 + 0xBA;
+        ((PolyG4 *)D_800EC410_game.prim)->y3 = (D_80139BA4_selEra / 3) * 15 + 0x25;
+        ((PolyG4 *)D_800EC410_game.prim)->r0 = 0xF5;
+        ((PolyG4 *)D_800EC410_game.prim)->g0 = 0xDC;
+        ((PolyG4 *)D_800EC410_game.prim)->b0 = 0xC8;
+        ((PolyG4 *)D_800EC410_game.prim)->r1 = 0xE6;
+        ((PolyG4 *)D_800EC410_game.prim)->g1 = 0x46;
+        ((PolyG4 *)D_800EC410_game.prim)->b1 = 0x28;
+        ((PolyG4 *)D_800EC410_game.prim)->r2 = 0xC4;
+        ((PolyG4 *)D_800EC410_game.prim)->g2 = 0x46;
+        ((PolyG4 *)D_800EC410_game.prim)->b2 = 0x3C;
+        ((PolyG4 *)D_800EC410_game.prim)->r3 = 0x5F;
+        ((PolyG4 *)D_800EC410_game.prim)->g3 = 0xA;
+        ((PolyG4 *)D_800EC410_game.prim)->b3 = 8;
+        addPrimX(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC410_game.prim);
+        D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
         D_80139BC4 >>= 1;
         break;
     case 1:
@@ -202,13 +202,13 @@ draw:
             D_80139CD0_textCursor.x = 0xC0 - LevelSelect_TextWidth_80138808(s) / 2;
             D_80139CD0_textCursor.y = 0x2B;
             D_80139CD0_textCursor.clut = 0x3FA3;
-            D_80139CD0_textCursor.ot = D_800EC410.db[D_800EC410.bufIdx].ot;
+            D_80139CD0_textCursor.ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             LevelSelect_DrawText_801386DC(s);
         }
         if (D_80139BB8 != 0) {
             break;
         }
-        switch (D_800E5548) {
+        switch (D_800E5548_padRepeat) {
         case 0x80:
         case 0x10:
             Sound_StopAndUnload_800870A8(1);
@@ -222,14 +222,14 @@ draw:
             }
             idx = D_801398F4[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].unk1;
             // room id of the chosen level's first room
-            D_800EC410.room = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
+            D_800EC410_game.room = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
             D_80139BA8 = idx;
-            r = LevelSelect_EntryKind_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0.repeat);
-            if (D_800E53E0.repeat == 0x800) {
+            r = LevelSelect_EntryKind_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0_pad.repeat);
+            if (D_800E53E0_pad.repeat == 0x800) {
                 if (r != 3) {
                     break;
                 }
-                if (D_800EC410.room == 0x57) {
+                if (D_800EC410_game.room == 0x57) {
                     break;
                 }
             }
@@ -237,8 +237,8 @@ draw:
             Sound_PlaySE_800878D0(3);
             // remembered cursor: func_8013606C restores it from the same
             // address (0x800F46E4 / 0x800F46E5) the next time it opens
-            D_800EC410.selEra = D_80139BA4_selEra;
-            D_800EC410.selLevel = D_80139BAC_selLevel;
+            D_800EC410_game.selEra = D_80139BA4_selEra;
+            D_800EC410_game.selLevel = D_80139BAC_selLevel;
             // checked in PCSX-Redux on a completed stage: Cross -> -4 (mode 0xA,
             // briefing "This stage has been COMPLETED"), Start -> -8 (mode
             // 0x12, "TIME ATTACK!"); both load bns.021800

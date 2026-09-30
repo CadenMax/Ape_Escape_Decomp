@@ -13,7 +13,7 @@ typedef struct Ent {
     s16 velDown;
 } Ent;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern void Sound_PlaySEAt_80087AF8(s32, void *, s32);
 extern void GreatWall_RaiseTiltApply_8014019C(Ent *);
 
@@ -21,7 +21,7 @@ s32 Gimmick_RaiseTiltUpdate_801400B8(Ent *arg0) {
     u8 *sp;
     s16 st;
 
-    sp = (u8 *)D_800EC410.roomObjs + arg0->id * 0x38;
+    sp = (u8 *)D_800EC410_game.roomObjs + arg0->id * 0x38;
     st = arg0->state;
     if (st != 2) {
         if ((st < 3) || (st == 4) || (st != 5)) {

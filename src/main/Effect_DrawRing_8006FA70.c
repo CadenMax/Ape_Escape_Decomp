@@ -55,7 +55,7 @@ typedef struct {
     SVECTOR v[2];
 } Scr;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030710(s32, MATRIX *);
@@ -65,7 +65,7 @@ extern void func_8002FB50(MATRIX *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
-// // Draws a D_800BAFC0 ring: n textured quads of an annulus between radii r1 and r2 around (cx, cy), rotated by angle and its matrix. Called by func_8006FF48 and bns SpecterLand_Boss1_UpdateShockwave.
+// // Draws a D_800BAFC0_rings ring: n textured quads of an annulus between radii r1 and r2 around (cx, cy), rotated by angle and its matrix. Called by func_8006FF48 and bns SpecterLand_Boss1_UpdateShockwave.
 void Effect_DrawRing_8006FA70(Ring *t) {
     Scr *scr = (Scr *)0x1F800000;
     s16 cx, cy;
@@ -115,8 +115,8 @@ void Effect_DrawRing_8006FA70(Ring *t) {
         gte_stszotz(oz);
         oz++;
     }
-    p = (PolyFT4 *)D_800EC410.prim;
-    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    p = (PolyFT4 *)D_800EC410_game.prim;
+    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     u0 = t->u0;
     clut = t->clut;
     du = t->du;
@@ -147,5 +147,5 @@ void Effect_DrawRing_8006FA70(Ring *t) {
         u = nu;
     }
     }
-    D_800EC410.prim = (u8 *)p;
+    D_800EC410_game.prim = (u8 *)p;
 }

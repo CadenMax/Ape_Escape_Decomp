@@ -23,7 +23,7 @@ typedef struct {
 extern void GalaxyMonkey_VSyncCallback_801365E8(void);
 extern void D_8005CF54(void);
 extern Cam D_800EC060;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern State D_8013F420;
 extern u8 D_8013F024[];
 extern Unk8 D_8013EC18;
@@ -87,7 +87,7 @@ void GalaxyMonkey_Main_80137694(void) {
     }
     func_8002FB10(0x148);
     GalaxyMonkey_InitAssets_80138634();
-    D_800EC410.frame = 0;
+    D_800EC410_game.frame = 0;
     Sound_StopSEResetVolume_80086248();
     while ((r = GalaxyMonkey_TitleMenu_80136F70()) >= 0) {
         if (r == 1) {
@@ -113,6 +113,6 @@ void GalaxyMonkey_Main_80137694(void) {
     Sound_StopAndUnload_800870A8(0);
     func_8002E7E0(D_8005CF54);
     Pad_Setup_80012CA0(0);
-    D_800EC410.gameMode = 0xD;
+    D_800EC410_game.gameMode = 0xD;
     Load_NowLoading_80011754();
 }

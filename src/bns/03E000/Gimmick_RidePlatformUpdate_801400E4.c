@@ -18,22 +18,22 @@ typedef struct Obj {
     /* 0x16 */ s16 unk16;
 } Obj;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern s16 D_800EC2F8;
+extern s16 D_800EC2F8_playerFloorObj;
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Gimmick_RidePlatformStepPath_80140368(RoomObj *);
 
-// D_800EC2F8 is player.unk58, the room object Spike stands on.
+// D_800EC2F8_playerFloorObj is player.unk58, the room object Spike stands on.
 s32 Gimmick_RidePlatformUpdate_801400E4(Obj *arg0) {
     RoomObj *ent;
     s16 idx;
 
     idx = arg0->index;
-    ent = &D_800EC410.roomObjs[idx];
+    ent = &D_800EC410_game.roomObjs[idx];
 
     switch (arg0->state) {
     case 0:
@@ -42,13 +42,13 @@ s32 Gimmick_RidePlatformUpdate_801400E4(Obj *arg0) {
             while (ent->unk32 < arg0->unkC * 2 + 1) {
                 Gimmick_RidePlatformStepPath_80140368(ent);
             }
-        } else if ((D_800EC2F8 == arg0->index) && (arg0->unk6 == 0)) {
+        } else if ((D_800EC2F8_playerFloorObj == arg0->index) && (arg0->unk6 == 0)) {
             ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->unk6 = 1;
             arg0->state = 1;
             Sound_PlaySEAt_80087AF8(0x80, ent);
             arg0->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
-        } else if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
         }
         break;
@@ -58,17 +58,17 @@ s32 Gimmick_RidePlatformUpdate_801400E4(Obj *arg0) {
             arg0->state = 2;
             Sound_PlaySEAt_80087AF8(0x80, ent);
             Sound_StopSE_80088144(0x7C, arg0->unk16);
-            arg0->unk6 = (D_800EC2F8 == arg0->index);
+            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->index);
         }
         break;
     case 2:
-        if ((D_800EC2F8 == idx) && (arg0->unk6 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (arg0->unk6 == 0)) {
             ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->state = 3;
             arg0->unk6 = 1;
             Sound_PlaySEAt_80087AF8(0x80, ent);
             arg0->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
-        } else if ((D_800EC2F8 < 0) && (arg0->unk6 != 0)) {
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk6 != 0)) {
             arg0->unk6 = 0;
         }
         break;
@@ -78,7 +78,7 @@ s32 Gimmick_RidePlatformUpdate_801400E4(Obj *arg0) {
             arg0->state = 0;
             Sound_PlaySEAt_80087AF8(0x80, ent);
             Sound_StopSE_80088144(0x7C, arg0->unk16);
-            arg0->unk6 = (D_800EC2F8 == arg0->index);
+            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->index);
         }
         break;
     }

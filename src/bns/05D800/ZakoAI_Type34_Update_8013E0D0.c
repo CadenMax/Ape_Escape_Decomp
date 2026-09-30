@@ -6,7 +6,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern s32 D_80141BA8[];
 
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
@@ -56,9 +56,9 @@ void ZakoAI_Type34_Update_8013E0D0(Zako *arg0) {
         ZakoAI_Type34_AttackNear_8013DE8C(arg0);
         ZakoAI_Type34_Patrol_8013DF50(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            { s32 *tb = D_80141BA8; r = D_800AE9D0 * 5 + 1; D_800AE9D0 = r; Obj_PlaySE_80055424(arg0, tb[(r >> 8) & 1]); }
-            D_800AE9D0 = D_800AE9D0 * 5 + 1;
-            Obj_Countdown_800558AC(arg0, (D_800AE9D0 >> 11) + 0x1E);
+            { s32 *tb = D_80141BA8; r = D_800AE9D0_rand1 * 5 + 1; D_800AE9D0_rand1 = r; Obj_PlaySE_80055424(arg0, tb[(r >> 8) & 1]); }
+            D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
+            Obj_Countdown_800558AC(arg0, (D_800AE9D0_rand1 >> 11) + 0x1E);
         }
         break;
     case 4:

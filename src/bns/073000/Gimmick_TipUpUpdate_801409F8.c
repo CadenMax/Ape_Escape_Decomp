@@ -16,8 +16,8 @@ typedef struct Entity {
     s16 unk12;
 } Entity;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void func_8002FCE0(SVECTOR *arg0, s32 arg1);
 extern void Sound_PlaySE_800878D0(s32);
@@ -27,10 +27,10 @@ s32 Gimmick_TipUpUpdate_801409F8(Entity *arg0) {
     RoomObj *e;
     SpawnEntry *b;
 
-    e = &D_800EC410.roomObjs[arg0->unk04];
+    e = &D_800EC410_game.roomObjs[arg0->unk04];
     switch (arg0->unk02) {
     case 4:
-        b = D_800EC410.spawnEntries + arg0->unk12;
+        b = D_800EC410_game.spawnEntries + arg0->unk12;
         if (b->unk6 != 0) {
             arg0->unk02 = 5;
         }
@@ -51,7 +51,7 @@ s32 Gimmick_TipUpUpdate_801409F8(Entity *arg0) {
         sp10.vx = sp10.vy = 0;
         sp10.vz = -arg0->unk06;
         if (arg0->unk0C >= 0) {
-            func_8002FCE0(&sp10, D_800B4E24[arg0->unk0C].mtx);
+            func_8002FCE0(&sp10, D_800B4E24_roomModels[arg0->unk0C].mtx);
         }
         break;
     case 3:

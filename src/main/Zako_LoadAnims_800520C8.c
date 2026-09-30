@@ -12,7 +12,7 @@ typedef struct Struct520C8 {
 } Struct520C8;
 
 extern StructE7894 *D_800E7894;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern s32 Zako_FindEntryByType_80052008(s32);
 
 s32 Zako_LoadAnims_800520C8(Struct520C8 *arg0, s32 arg1) {
@@ -26,7 +26,7 @@ s32 Zako_LoadAnims_800520C8(Struct520C8 *arg0, s32 arg1) {
     if (idx == -1) {
         return 0;
     }
-    p = (u16 *)((s32)D_800EC410.zakoData + table[idx].unk1C);
+    p = (u16 *)((s32)D_800EC410_game.zakoData + table[idx].unk1C);
     q = p + 2;
     arg0->unk18 = (s32)(q + (*p * 2));
     return (s32)q;

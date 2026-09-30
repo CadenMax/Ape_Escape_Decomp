@@ -14,7 +14,7 @@ typedef struct {
     s16 unkE;
 } Node;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void RoomObj_ResetToBase_8008BE94(RoomObj *);
@@ -58,7 +58,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
         goto common;
     case 'T':
         if (n->unk4 >= 0) {
-            dist = Vec_Length_80046638(D_800EC410.roomObjs[n->unk4].x - a->x, D_800EC410.roomObjs[n->unk4].y - a->y, D_800EC410.roomObjs[n->unk4].z - a->z);
+            dist = Vec_Length_80046638(D_800EC410_game.roomObjs[n->unk4].x - a->x, D_800EC410_game.roomObjs[n->unk4].y - a->y, D_800EC410_game.roomObjs[n->unk4].z - a->z);
         }
         if (dist < n->unk6) {
             u16 st = a->flags;
@@ -91,7 +91,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
         if ((st & 0xF) != 1) {
             break;
         }
-        if ((D_800EC410.roomObjs[n->unk4].flags & 0xF) != 2) {
+        if ((D_800EC410_game.roomObjs[n->unk4].flags & 0xF) != 2) {
             break;
         }
         a->flags = (st & 0x8000) | 2;

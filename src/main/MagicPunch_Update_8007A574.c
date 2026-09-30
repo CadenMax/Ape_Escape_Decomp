@@ -46,11 +46,11 @@ extern SVECTOR D_800A5FD0;
 extern Cam D_800F51E0_gadgets;
 extern s16 D_800F51E6;
 extern Player D_800EC2A0_player;
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 extern u16 D_800E555A;
-extern u16 D_800E5562;
+extern u16 D_800E5562_padRightMag;
 extern u16 D_800EC2FE_playerState;
-extern s32 D_800EC310;
+extern s32 D_800EC310_playerStateFlags;
 extern s32 D_800F4EF4;
 extern MATRIX D_800F4810;
 
@@ -97,19 +97,19 @@ void MagicPunch_Update_8007A574(void) {
         case 0x80:
             switch (D_800EC2A0_player.animFrame) {
             case 0:
-                if (D_800E53E0.rightMag < 0x79) {
+                if (D_800E53E0_pad.rightMag < 0x79) {
                     pa->unk8 = 0;
                     pa->unk4 = 0x400;
                 } else {
                     pa->unk8 = 1;
-                    pa->unk4 = *(volatile u16 *)&D_800E53E0.rightMag << 5;
+                    pa->unk4 = *(volatile u16 *)&D_800E53E0_pad.rightMag << 5;
                 }
                 break;
             case 0xD:
                 if (st != 0) {
                     pa->unk8 = 0;
-                    pa->unk4 = (D_800E53E0.rightMag << 3) + 0x400;
-                    if (D_800E53E0.state.s.right != 0) {
+                    pa->unk4 = (D_800E53E0_pad.rightMag << 3) + 0x400;
+                    if (D_800E53E0_pad.state.s.right != 0) {
                         D_800EC2A0_player.animFrame--;
                     }
                 }
@@ -118,7 +118,7 @@ void MagicPunch_Update_8007A574(void) {
             break;
         case 0x82:
             pa->unk8 = 0;
-            pa->unk4 = (D_800E5562 << 3) + 0x400;
+            pa->unk4 = (D_800E5562_padRightMag << 3) + 0x400;
             break;
         case 0x81:
             t = D_800EC2A0_player.animFrame - 0x13;
@@ -183,7 +183,7 @@ void MagicPunch_Update_8007A574(void) {
     }
     Gadget_SetShown_8007CD6C(1);
     mm = &sc->m;
-    if ((D_800EC310 & 0xF0) == 0x80) {
+    if ((D_800EC310_playerStateFlags & 0xF0) == 0x80) {
         Matrix_Identity_8004639C(mm);
         sc->m.t[2] = -0x30;
         sc->m.t[1] = 0x20;
@@ -193,7 +193,7 @@ void MagicPunch_Update_8007A574(void) {
         MagicPunch_Draw_8007CB40(&D_800F4810, D_800F51E6, 1);
     }
     p = &D_800F51E0_gadgets;
-    if (p->unk8 == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0.rightMag >= 0x79 && D_800E53E0.rightFwd < 0xE10)) {
+    if (p->unk8 == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0_pad.rightMag >= 0x79 && D_800E53E0_pad.rightFwd < 0xE10)) {
         o = Collision_AllocShape_80072280();
         if (o != 0) {
             o->unk18 = D_800EC2A0_player.dir;

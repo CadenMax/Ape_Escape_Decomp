@@ -57,7 +57,7 @@ typedef struct Scratch3D4 {
     u16 unk10;
 } Scratch3D4;
 
-extern Unk84D64 D_800F5440[32];
+extern Unk84D64 D_800F5440_projectiles[32];
 extern u8 D_800B1C58[];
 
 extern void Projectile_End_80084C90(Unk84D64 *, s32);
@@ -87,7 +87,7 @@ void Projectiles_Move_80084D64(void) {
     i = 0;
     sc = (Scratch3D4 *)0x1F8003D4;
     for (; i < 32; i++) {
-        p = &D_800F5440[i];
+        p = &D_800F5440_projectiles[i];
         if (p->unk0 == 0) {
             continue;
         }

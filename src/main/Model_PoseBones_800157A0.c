@@ -49,7 +49,7 @@ typedef struct {
     u16 unk5C;
 } Model;
 
-extern MATRIX D_800F47F0[];
+extern MATRIX D_800F47F0_poseMats[];
 extern MATRIX D_800E7980_viewMatrix;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
@@ -80,7 +80,7 @@ void Model_PoseBones_800157A0(Model *arg0, s32 flags) {
     m->t[0] = arg0->unk24;
     m->t[1] = arg0->unk28;
     m->t[2] = arg0->unk2C;
-    D_800F47F0[0] = *m;
+    D_800F47F0_poseMats[0] = *m;
     func_8002FF70(&D_800E7980_viewMatrix, m, m);
     for (i = 0; i < n; i++) {
         if (k->bone == i + 1 && k->type == 1) {
@@ -113,12 +113,12 @@ void Model_PoseBones_800157A0(Model *arg0, s32 flags) {
             d++;
         }
         if (flags & 2) {
-            func_8002FF70(&D_800F47F0[b->parent], &m[i + 1], &D_800F47F0[i + 1]);
+            func_8002FF70(&D_800F47F0_poseMats[b->parent], &m[i + 1], &D_800F47F0_poseMats[i + 1]);
         }
         func_8002FF70(&m[b->parent], &m[i + 1], &m[i + 1]);
         b++;
     }
-    arg0->unk1C = D_800F47F0[1].t[0];
-    arg0->unk1E = D_800F47F0[1].t[1];
-    arg0->unk20 = D_800F47F0[1].t[2];
+    arg0->unk1C = D_800F47F0_poseMats[1].t[0];
+    arg0->unk1E = D_800F47F0_poseMats[1].t[1];
+    arg0->unk20 = D_800F47F0_poseMats[1].t[2];
 }

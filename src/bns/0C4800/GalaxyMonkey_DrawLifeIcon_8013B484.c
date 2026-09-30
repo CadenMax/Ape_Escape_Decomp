@@ -10,11 +10,11 @@ typedef struct {
     u32 size;
 } Packet;
 
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 Packet *GalaxyMonkey_DrawLifeIcon_8013B484(s32 x, s32 y) {
     u32 *ot;
-    Packet *p = D_800EC410.prim;
+    Packet *p = D_800EC410_game.prim;
 
     p->len = 5;
     p->code = 0x65;
@@ -24,7 +24,7 @@ Packet *GalaxyMonkey_DrawLifeIcon_8013B484(s32 x, s32 y) {
     p->x = x;
     p->y = y;
     p->size = 0x200020;
-    ot = D_800EC410.ot;
+    ot = D_800EC410_game.ot;
     addPrim24(ot, p);
-    return D_800EC410.prim = p + 1;
+    return D_800EC410_game.prim = p + 1;
 }

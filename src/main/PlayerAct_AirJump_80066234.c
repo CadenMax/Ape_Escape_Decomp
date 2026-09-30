@@ -14,7 +14,7 @@ typedef struct {
     u16 unk64;
 } Scratch;
 
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 extern Player D_800EC2A0_player;
 extern UnkEC0D0 D_800EC0D0_kakeruParams;
 extern s32 D_800EC0E0_jump3;
@@ -28,9 +28,9 @@ void PlayerAct_AirJump_80066234(void) {
     s16 z;
 
     p = (Scratch *)0x1F800000;
-    if (D_800E53E0.state.s.left != 0) {
-        x = D_800E53E0.leftWorld.vx;
-        z = D_800E53E0.leftWorld.vz;
+    if (D_800E53E0_pad.state.s.left != 0) {
+        x = D_800E53E0_pad.leftWorld.vx;
+        z = D_800E53E0_pad.leftWorld.vz;
         D_800EC2A0_player.targetDir.vy = 0;
         D_800EC2A0_player.targetDir.vx = x;
         D_800EC2A0_player.targetDir.vz = z;

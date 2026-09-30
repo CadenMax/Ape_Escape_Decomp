@@ -28,8 +28,8 @@ typedef struct {
 } Unk4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Unk4DB8 *D_800B4DB8;
-extern Unk4DC0 *D_800B4DC0;
+extern Unk4DB8 *D_800B4DB8_monkeyTarget;
+extern Unk4DC0 *D_800B4DC0_monkeyNodes;
 
 extern void Monkey_NodePos_80034F18(u16 arg0, UVec *arg1);
 extern s32 Vec_DistanceXZV_8003475C(VECTOR *, VECTOR *);
@@ -40,10 +40,10 @@ void Monkey_UpdateDest_80035494(void) {
     VECTOR sp20;
 
     if (D_800B4DC8_curMonkey->action != 0x1E || (D_800B4DC8_curMonkey->flags.b[3] & 1)) {
-        if (D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) {
-            D_800B4DC8_curMonkey->dest.vx = D_800B4DB8->unk24;
+        if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) {
+            D_800B4DC8_curMonkey->dest.vx = D_800B4DB8_monkeyTarget->unk24;
             D_800B4DC8_curMonkey->dest.vy = 0;
-            D_800B4DC8_curMonkey->dest.vz = D_800B4DB8->unk2C;
+            D_800B4DC8_curMonkey->dest.vz = D_800B4DB8_monkeyTarget->unk2C;
         } else {
             Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], (UVec *)&sp10);
             D_800B4DC8_curMonkey->dest = sp10;

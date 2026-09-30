@@ -33,13 +33,13 @@ typedef struct {
     s32 pad;
 } TexPos;
 
-extern u8 *D_800EC414;
+extern u8 *D_800EC414_gamePrim;
 extern TexPos D_8013C820[];
 extern s32 D_8013C850;
 
 static inline void addq(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
-// No caller: six 64x256 semi-transparent SPRTs from the D_8013C820 rects with grey fade - 0x7F, then a subtractive full-screen tile of 2 * fade - 0xFF; returns via D_800EC414.
+// No caller: six 64x256 semi-transparent SPRTs from the D_8013C820 rects with grey fade - 0x7F, then a subtractive full-screen tile of 2 * fade - 0xFF; returns via D_800EC414_gamePrim.
 void func_8013BD8C(u32 *ot, s32 fade) {
     Sprt *sp;
     Tpage *tp;
@@ -51,7 +51,7 @@ void func_8013BD8C(u32 *ot, s32 fade) {
     s16 xx;
 
     c = (fade & 0xFF) * 2 - 0xFF;
-    p = D_800EC414;
+    p = D_800EC414_gamePrim;
     tx = D_8013C820;
     for (i = 0; i < D_8013C850; i++) {
         sp = (Sprt *)p;
@@ -93,5 +93,5 @@ void func_8013BD8C(u32 *ot, s32 fade) {
     tp->len = 1;
     tp->code = 0xE1000354;
     addq(ot, tp);
-    D_800EC414 = (u8 *)t;
+    D_800EC414_gamePrim = (u8 *)t;
 }

@@ -19,8 +19,8 @@ typedef struct {
     u16 pad2;
 } PolyFT4;
 
-extern Game D_800EC410;
-extern PolyFT4 *D_800EC414;
+extern Game D_800EC410_game;
+extern PolyFT4 *D_800EC414_gamePrim;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -31,8 +31,8 @@ s32 MemCard_DrawDialogBox_80136554(s32 x, s32 y, s32 w, s32 h) {
     s32 wm = w - 8;
     s32 hm = h - 8;
 
-    p = D_800EC410.prim;
-    ot = D_800EC410.ot;
+    p = D_800EC410_game.prim;
+    ot = D_800EC410_game.ot;
     for (i = 0; i < 9; i++) {
         *((u8 *)p + 3) = 9;
         p->code = 0x2E;
@@ -100,6 +100,6 @@ s32 MemCard_DrawDialogBox_80136554(s32 x, s32 y, s32 w, s32 h) {
         addp(ot, p);
         p++;
     }
-    D_800EC414 = p;
+    D_800EC414_gamePrim = p;
     return 0;
 }

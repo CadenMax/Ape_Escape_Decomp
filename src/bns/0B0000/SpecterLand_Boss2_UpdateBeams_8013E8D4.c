@@ -78,7 +78,7 @@ typedef struct State
 } State;
 extern Slot D_801452E0[];
 extern State D_80144BE8;
-extern u16 D_800AE9D0;
+extern u16 D_800AE9D0_rand1;
 extern u8 D_80143F6C[][0x54];
 extern u8 D_80143F00[];
 extern u8 D_80144460[];
@@ -142,7 +142,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         if (s->idx == 0)
       {
         D_80144BE8.unk1D = 0;
-        D_80144BE8.unk1C = (((D_800AE9D0 = (D_800AE9D0 * 5) + 1) >> 8) & 7) + 9;
+        D_80144BE8.unk1C = (((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 7) + 9;
         Sound_PlaySE_800878D0(0x8F);
         Sound_PlaySE_800878D0(0x77);
         Sound_PlaySE_800878D0(0x93);
@@ -164,7 +164,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
             s->unk16 += 8;
           }
           Effect_Spawn_80069918(0x2F, &s->pos);
-          func_8006E614(&s->pos, (((D_800AE9D0 = (D_800AE9D0 * 5) + 1) >> 8) & 0x7F) + 0x50, 3, 0x606060);
+          func_8006E614(&s->pos, (((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 0x7F) + 0x50, 3, 0x606060);
         }
         else
           if (s->unk16 < 0x2C)
@@ -193,12 +193,12 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         Effect_SpawnRings_800702E4(&s->pos, D_80143F6C[s->idx], 1, 0, 0);
         if (s->idx == 1)
         {
-          if ((((D_800AE9D0 = (D_800AE9D0 * 5) + 1) >> 8) & 3) < 3)
+          if ((((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 3) < 3)
           {
             D_80144BE8.unk1F = 1;
             SpecterLand_Boss2_DropItem_8013DA54(&s->pos);
           }
-          if (((D_800AE9D0 = (D_800AE9D0 * 5) + 1) >> 8) & 1)
+          if (((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 1)
           {
             D_80144BE8.unk1F = 1;
             SpecterLand_Boss2_DropItem_8013DA54(&s->pos);

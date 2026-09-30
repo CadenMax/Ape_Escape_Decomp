@@ -48,8 +48,8 @@ typedef struct PathNode {
     s16 unkE;
 } PathNode;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void RoomObj_MoveRiders_8008AB4C(Struct8008A9FC *, Vec3s16 *, s16);
 extern void RoomObj_RotateRiders_8008AC90(Struct8008A9FC *, Vec3s16 *, s16);
@@ -74,7 +74,7 @@ s32 RoomObjKind02_PathLerp_800893A4(Struct8008A9FC *arg0, s16 arg1) {
         return 0;
     }
 
-    node = &((PathNode *)D_800EC410.pathNodes)[idx];
+    node = &((PathNode *)D_800EC410_game.pathNodes)[idx];
     den = node->unkC * 2;
     dx = arg0->unkC * (node->unk0 - arg0->unk24) / den;
     dy = arg0->unkC * (node->unk2 - arg0->unk26) / den;
@@ -94,9 +94,9 @@ s32 RoomObjKind02_PathLerp_800893A4(Struct8008A9FC *arg0, s16 arg1) {
     RoomObj_RotateRiders_8008AC90(arg0, &sp10, arg1);
 
     if (arg0->unkE >= 0) {
-        D_800B4E24[arg0->unkE].posX = nx;
-        D_800B4E24[arg0->unkE].posY = ny;
-        D_800B4E24[arg0->unkE].posZ = nz;
+        D_800B4E24_roomModels[arg0->unkE].posX = nx;
+        D_800B4E24_roomModels[arg0->unkE].posY = ny;
+        D_800B4E24_roomModels[arg0->unkE].posZ = nz;
         RoomObj_SpinModel_8008B140(arg0);
     }
 
@@ -115,11 +115,11 @@ s32 RoomObjKind02_PathLerp_800893A4(Struct8008A9FC *arg0, s16 arg1) {
 
     arg0->unkC = 0;
     arg0->unk22 = node->unkE;
-    if (((PathNode *)D_800EC410.pathNodes)[arg0->unk22].unkC <= 0) {
-        arg0->unk24 = ((PathNode *)D_800EC410.pathNodes)[arg0->unk22].unk0;
-        arg0->unk26 = ((PathNode *)D_800EC410.pathNodes)[arg0->unk22].unk2;
-        arg0->unk28 = ((PathNode *)D_800EC410.pathNodes)[arg0->unk22].unk4;
-        arg0->unk22 = ((PathNode *)D_800EC410.pathNodes)[arg0->unk22].unkE;
+    if (((PathNode *)D_800EC410_game.pathNodes)[arg0->unk22].unkC <= 0) {
+        arg0->unk24 = ((PathNode *)D_800EC410_game.pathNodes)[arg0->unk22].unk0;
+        arg0->unk26 = ((PathNode *)D_800EC410_game.pathNodes)[arg0->unk22].unk2;
+        arg0->unk28 = ((PathNode *)D_800EC410_game.pathNodes)[arg0->unk22].unk4;
+        arg0->unk22 = ((PathNode *)D_800EC410_game.pathNodes)[arg0->unk22].unkE;
         arg0->unk32 = 0;
     } else {
         arg0->unk24 = node->unk0;

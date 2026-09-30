@@ -1,14 +1,14 @@
 #include "ctx.h"
 #include "pad.h"
 
-extern Pad D_800E53E0;
+extern Pad D_800E53E0_pad;
 
 s32 Pad_StickToDpad_800140D8(s32 arg0) {
     s8 *p;
     s8 temp0;
     s8 temp1;
 
-    p = (s8 *) &D_800E53E0 + (D_800E53E0.head * 4);
+    p = (s8 *) &D_800E53E0_pad + (D_800E53E0_pad.head * 4);
     temp0 = p[2];
     if (temp0 >= 0x61) {
         arg0 |= 0x2000;

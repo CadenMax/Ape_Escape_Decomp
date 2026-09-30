@@ -2,7 +2,7 @@
 #include "game.h"
 typedef struct { u16 a,b; s16 c,d; u16 e,f; } Entry;
 typedef struct { char pad[0x48]; s32 index,b,d,c; } State;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 extern State D_80137010;
 extern Entry D_80136E4C[];
 extern u16 D_80136E3C;
@@ -10,7 +10,7 @@ extern s32 Save_LevelStatus_80096660(s32);
 extern s32 Save_ProgressByte_8009648C(s32);
 // Chooses one of 14 game-over variants (XA line, delay, animation, model file), adjusted by story progress.
 void GameOver_PickVariant_80136C94(void) {
-    s32 index = D_800EC410.frame % 14;
+    s32 index = D_800EC410_game.frame % 14;
     switch (index) {
     case 0: case 1: case 2:
         if (Save_LevelStatus_80096660(0x11) > 0 && Save_ProgressByte_8009648C(4) != 5) index += 6;

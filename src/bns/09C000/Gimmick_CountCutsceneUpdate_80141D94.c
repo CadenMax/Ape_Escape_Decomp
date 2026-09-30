@@ -16,8 +16,8 @@ typedef struct Actor {
     s16 unk12;
 } Actor;
 
-extern Game D_800EC410;
-extern RoomModel *D_800B4E24;
+extern Game D_800EC410_game;
+extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void func_8009B890(s32);
@@ -32,30 +32,30 @@ s32 Gimmick_CountCutsceneUpdate_80141D94(Actor *arg0) {
     SpawnEntry *a;
     RoomObj *b;
 
-    if (D_800EC410.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
     state = arg0->unk2;
     if (state != 4) {
         if (state < 5) {
             if (state >= 0) {
-                a = &D_800EC410.spawnEntries[arg0->unk12];
-                if (a->count >= arg0->unkE && D_800EC410.playerMode == 0) {
+                a = &D_800EC410_game.spawnEntries[arg0->unk12];
+                if (a->count >= arg0->unkE && D_800EC410_game.playerMode == 0) {
                     t1 = arg0->unk10;
                     arg0->unk2 = 4;
                     arg0->unk6 = 0;
                     if (t1 >= 0) {
-                        a = &D_800EC410.spawnEntries[t1];
-                        b = &D_800EC410.roomObjs[a->roomObj];
+                        a = &D_800EC410_game.spawnEntries[t1];
+                        b = &D_800EC410_game.roomObjs[a->roomObj];
                         t2 = b->model;
                         b->flags |= 0x8000;
                         if (t2 >= 0) {
-                            D_800B4E24[t2].areaMask = 0;
+                            D_800B4E24_roomModels[t2].areaMask = 0;
                         }
                     }
                     t3 = arg0->unkC;
                     if (t3 >= 0) {
-                        D_800B4E24[t3].areaMask = 0;
+                        D_800B4E24_roomModels[t3].areaMask = 0;
                     }
                     Sound_SetBGMVolume_80086488(2, 0x28);
                     func_8009B890(5);

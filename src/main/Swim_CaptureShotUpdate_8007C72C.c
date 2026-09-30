@@ -40,11 +40,11 @@ typedef struct Struct5290 {
 extern Struct5290 D_800F5290;
 extern s32 D_800F52A0;
 extern MATRIX D_800E7980_viewMatrix;
-extern s32 D_800E7DC0[];
+extern s32 D_800E7DC0_projVerts[];
 extern s32 D_800EC1F0[];
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
-extern void *D_800EC418;
+extern Game D_800EC410_game;
+extern void *D_800EC418_gameOt;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030A50(s32, MATRIX *);
@@ -89,7 +89,7 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
     sp10.t[1] = D_800F5290.y;
     sp10.t[2] = D_800F5290.z;
     func_8002FF70(&D_800E7980_viewMatrix, &sp10, &sp10);
-    Model_ProjectRigid_800161E0(D_800EC1F0, &sp10, D_800E7DC0);
+    Model_ProjectRigid_800161E0(D_800EC1F0, &sp10, D_800E7DC0_projVerts);
 
     col = 0xFF;
     if (var_s4 - 10 > 0) {
@@ -102,7 +102,7 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
     Light_SetMode_80015D78(2, col, col, col);
 
     if (var_s4 < 0x10 || (var_s4 & 1)) {
-        Model_Draw_80017CF4(D_800EC418, D_800E7DC0, D_800EC1F0);
+        Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, D_800EC1F0);
     }
     Light_SetMode_80015D78(3, 0, 0, 0);
 
@@ -117,7 +117,7 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
             var_s4 = 0x10;
         } else if (Ground_GetHeight_80043420(x, y, z) < y) {
             var_s4 = 0x10;
-        } else if (D_800EC410.unk815A != 0xB) {
+        } else if (D_800EC410_game.unk815A != 0xB) {
             if (D_800EC2A0_player.cookies > 0) {
                 p = Collision_AllocShape_80072280();
                 if (p != 0) {

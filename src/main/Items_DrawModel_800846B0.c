@@ -25,9 +25,9 @@ typedef struct UnkEC410Entry {
 } UnkEC410Entry;
 
 extern s32 D_800E7980_viewMatrix[];
-extern s32 D_800E7DC0[];
+extern s32 D_800E7DC0_projVerts[];
 extern UnkArg80039E70 D_800F4CF0[];
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void Matrix_RotateY_80014770(s32, MATRIX *);
@@ -50,8 +50,8 @@ void Items_DrawModel_800846B0(s32 arg0, Unk800847A8 *arg1) {
     if (entry->unk0->unkA != 0) {
         ptr = (s32 *)0x1F800080;
     } else {
-        ptr = D_800E7DC0;
+        ptr = D_800E7DC0_projVerts;
     }
     Model_ProjectRigid_800161E0(entry, &sp10, ptr);
-    Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, ptr, entry);
+    Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, ptr, entry);
 }

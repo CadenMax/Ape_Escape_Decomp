@@ -21,12 +21,12 @@ typedef struct {
     s16 unkE;
 } Struct6980;
 
-extern Struct6980 D_800E6980;
+extern Struct6980 D_800E6980_camZoneBox;
 extern CameraCtl D_800E6990_cameraCtl;
-extern u8 D_800E699D;
+extern u8 D_800E699D_camZone;
 extern CameraActor *D_800B4E00_cameras;
 extern Player D_800EC2A0_player;
-extern Game D_800EC410;
+extern Game D_800EC410_game;
 
 extern void func_800A3820(void *, s32, s32);
 extern s32 Camera_FindZone_8004BDB8(Vec4s *);
@@ -96,12 +96,12 @@ void Camera_UpdateZone_8004BF40(void) {
         D_800E6990_cameraCtl.forceFollow = 0;
         D_800E6990_cameraCtl.zoneCam = 0xFF;
         if (var_s1 >= 0) {
-            D_800E6980.unk0 = nodes[var_s1].x;
-            D_800E6980.unk2 = nodes[var_s1].y;
-            D_800E6980.unk4 = nodes[var_s1].z;
-            D_800E6980.unk8 = nodes[var_s1].w / 2;
-            D_800E6980.unkA = nodes[var_s1].h / 2;
-            D_800E6980.unkC = nodes[var_s1].d / 2;
+            D_800E6980_camZoneBox.unk0 = nodes[var_s1].x;
+            D_800E6980_camZoneBox.unk2 = nodes[var_s1].y;
+            D_800E6980_camZoneBox.unk4 = nodes[var_s1].z;
+            D_800E6980_camZoneBox.unk8 = nodes[var_s1].w / 2;
+            D_800E6980_camZoneBox.unkA = nodes[var_s1].h / 2;
+            D_800E6980_camZoneBox.unkC = nodes[var_s1].d / 2;
         }
         if ((nodes[var_s1].flags & 0x8000) == 0) {
             nodes[var_s1].flags |= 0x8000;
@@ -112,8 +112,8 @@ void Camera_UpdateZone_8004BF40(void) {
             e = &D_800B4E00_cameras[D_800E6990_cameraCtl.zoneCam];
             e->timer = e->duration;
             if ((nodes[var_s1].flags & 0x6000) == 0) {
-                e->eye = D_800EC410.cameraEye;
-                e->at = D_800EC410.cameraAt;
+                e->eye = D_800EC410_game.cameraEye;
+                e->at = D_800EC410_game.cameraAt;
             }
         } else {
             if ((nodes[var_s1].flags & 0x6000) == 0x4000) {
@@ -125,5 +125,5 @@ void Camera_UpdateZone_8004BF40(void) {
             D_800B4E00_cameras[ret].zoneIdx = var_s1;
         }
     }
-    D_800E699D = var_s1;
+    D_800E699D_camZone = var_s1;
 }

@@ -11,8 +11,8 @@ typedef struct {
     s16 unkC;
 } Arg;
 
-extern Game D_800EC410;
-extern s16 D_800EC2F8;
+extern Game D_800EC410_game;
+extern s16 D_800EC2F8_playerFloorObj;
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 CamOnTrigger_Update_800931F0(Arg *arg0) {
@@ -27,12 +27,12 @@ s32 CamOnTrigger_Update_800931F0(Arg *arg0) {
     if (arg0->unk2 != 0) {
         return 0;
     }
-    p = &D_800EC410.spawnEntries[idx];
+    p = &D_800EC410_game.spawnEntries[idx];
     state = p->state;
     if (state == 1) {
         EventCam_Start_8004D3BC(arg0->unkC - 1);
-        D_800EC410.freezeFlags = 7;
-        D_800EC2F8 = -1;
+        D_800EC410_game.freezeFlags = 7;
+        D_800EC2F8_playerFloorObj = -1;
         arg0->unk2 = state;
     }
     return 0;
