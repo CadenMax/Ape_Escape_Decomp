@@ -17,26 +17,26 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern u8 D_8013E980_breakableChunks[];
 extern void Gimmick_FallToGround_80091678(RoomObj *arg0, SpawnEntry *arg1);
 
-s32 Gimmick_BreakableUpdate_8013E208(SpawnEntry *arg0) {
+s32 Gimmick_BreakableUpdate_8013E208(SpawnEntry *e) {
     RoomObj *obj;
-    s16 t;
+    s16 contact;
     s16 v;
-    s32 idx;
+    s32 stage;
 
-    obj = &D_800EC410_game.roomObjs[arg0->roomObj];
-    if (arg0->state != 0) {
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    if (e->state != 0) {
         goto end;
     }
-    t = obj->contact;
-    if (t >= 0) {
+    contact = obj->contact;
+    if (contact >= 0) {
         Effect_SpawnAtPlayer_8006AB70();
-        arg0->unkA++;
-        if (arg0->unkA >= arg0->unkC) {
-            arg0->unkA = 0;
-            idx = (u8) arg0->unk6;
+        e->unkA++;
+        if (e->unkA >= e->unkC) {
+            e->unkA = 0;
+            stage = (u8) e->unk6;
             // unk8..count read as an s16[8] list; the array view is what matches (plain pointer indexing swaps an addu)
-            if (idx >= 8 || (v = ((struct { s16 a[8]; } *)&arg0->unk8)->a[idx]) < 0) {
-                arg0->state = 2;
+            if (stage >= 8 || (v = ((struct { s16 a[8]; } *)&e->unk8)->a[stage]) < 0) {
+                e->state = 2;
                 obj->flags |= 0x8000;
                 if (obj->model >= 0) {
                     D_800B4E24_roomModels[obj->model].areaMask = 0;
@@ -54,10 +54,10 @@ s32 Gimmick_BreakableUpdate_8013E208(SpawnEntry *arg0) {
             if (obj->model >= 0) {
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[obj->model], v);
             }
-            arg0->unk6++;
+            e->unk6++;
         }
     }
-    Gimmick_FallToGround_80091678(obj, arg0);
+    Gimmick_FallToGround_80091678(obj, e);
 end:
     return 0;
 }

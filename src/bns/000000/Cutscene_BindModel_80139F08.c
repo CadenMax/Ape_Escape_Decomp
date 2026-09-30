@@ -12,11 +12,11 @@ typedef struct Unk80139F08 {
 
 extern void Model_Bind_80015AE0(void);
 
-void Cutscene_BindModel_80139F08(Unk80139F08 *arg0, s32 arg1) {
-    s32 temp;
+void Cutscene_BindModel_80139F08(Unk80139F08 *obj, s32 model) {
+    s32 data;
 
     Model_Bind_80015AE0();
-    temp = arg1 + 0xC;
-    arg0->unk4 = temp;
-    arg0->unk18 = temp;
+    data = model + 0xC;
+    obj->unk4 = data;
+    obj->unk18 = data;
 }

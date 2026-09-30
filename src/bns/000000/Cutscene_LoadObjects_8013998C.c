@@ -53,7 +53,7 @@ extern void func_800A3840(void *, void *, s32);
 extern s32 Cutscene_SetPrimFlags_8013B940(void *, s32, PrimSet *);
 extern void Cutscene_AllocObjectFlags_80139F8C(s32);
 
-void Cutscene_LoadObjects_8013998C(u32 *arg0) {
+void Cutscene_LoadObjects_8013998C(u32 *data) {
     PrimSet ps;
     u8 *buf;
     Ent *e;
@@ -68,9 +68,9 @@ void Cutscene_LoadObjects_8013998C(u32 *arg0) {
     s32 len;
     u32 v;
 
-    n = *arg0;
+    n = *data;
     buf = (u8 *)0x80193800;
-    e = (Ent *)(arg0 + 1);
+    e = (Ent *)(data + 1);
     size = 0;
     D_8013C5D0_objectEntries = e;
     D_8013C5D8_objectCount = n;
@@ -92,7 +92,7 @@ void Cutscene_LoadObjects_8013998C(u32 *arg0) {
         D_8013C5D4_objects[i] = o;
         switch (e->type) {
         case 2:
-            Cutscene_BindRoomModel_80139EC4(o, arg0 + (*(u32 *)e & 0xFFFFFF));
+            Cutscene_BindRoomModel_80139EC4(o, data + (*(u32 *)e & 0xFFFFFF));
             o++;
             v = D_8013C5D4_objects[i]->unk0->unk12;
             if (D_8013C5DC < v) {
@@ -104,7 +104,7 @@ void Cutscene_LoadObjects_8013998C(u32 *arg0) {
             }
             break;
         case 3:
-            Cutscene_BindModel_80139F08(o, arg0 + (*(u32 *)e & 0xFFFFFF));
+            Cutscene_BindModel_80139F08(o, data + (*(u32 *)e & 0xFFFFFF));
             o++;
             v = D_8013C5D4_objects[i]->unk0->unk6;
             if (D_8013C5DC < v) {

@@ -5,7 +5,7 @@ extern s16 D_800E3940_card[];
 extern s16 D_8013AF7E_state;
 
 s32 MemCard_StartCheck_80137DC0(s32 arg0) {
-    s32 var_a0;
+    s32 request;
 
     Card_Request_80010000(8, 0);
     Card_Request_80010000(7, 0);
@@ -14,10 +14,10 @@ s32 MemCard_StartCheck_80137DC0(s32 arg0) {
     D_800E3940_card[0] = 1;
     if (arg0 == 0) {
         D_8013AF7E_state = 0;
-        var_a0 = 0;
+        request = 0;
     } else {
-        var_a0 = 0x11;
+        request = 0x11;
     }
-    Card_Request_80010000(var_a0, 0);
+    Card_Request_80010000(request, 0);
     return 0;
 }

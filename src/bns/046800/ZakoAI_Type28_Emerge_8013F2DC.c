@@ -12,16 +12,16 @@ extern Player D_800EC2A0_player;
 extern void ZakoAI_Type28_SpawnFx_8013F220(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s16, s32);
 
-void ZakoAI_Type28_Emerge_8013F2DC(Zako *arg0) {
-    u16 temp;
+void ZakoAI_Type28_Emerge_8013F2DC(Zako *z) {
+    u16 frame;
 
-    arg0->state = 3;
-    arg0->anim = 1;
-    temp = arg0->animTable[2];
-    arg0->velZ = 0;
-    arg0->velY = 0;
-    arg0->velX = 0;
-    arg0->animFrame = temp;
-    ZakoAI_Type28_SpawnFx_8013F220(arg0);
-    Obj_TurnToward_8005687C(arg0, (s16)(D_800EC2A0_player.posX - arg0->posX), (s16)(D_800EC2A0_player.posZ - arg0->posZ), 0, 0x1000);
+    z->state = 3;
+    z->anim = 1;
+    frame = z->animTable[2];
+    z->velZ = 0;
+    z->velY = 0;
+    z->velX = 0;
+    z->animFrame = frame;
+    ZakoAI_Type28_SpawnFx_8013F220(z);
+    Obj_TurnToward_8005687C(z, (s16)(D_800EC2A0_player.posX - z->posX), (s16)(D_800EC2A0_player.posZ - z->posZ), 0, 0x1000);
 }

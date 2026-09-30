@@ -41,14 +41,14 @@ extern s32 MemCard_SlotLastLevel_801399FC(s32);
 extern u8 *MemCard_NthString_80136A88(u8 *, s32);
 extern s32 MemCard_TextWidth_80136120(u8 *);
 
-s32 MemCard_DrawSlotInfo_80138DD8(s32 arg0, s32 idx) {
+s32 MemCard_DrawSlotInfo_80138DD8(s32 single, s32 idx) {
     s32 x;
     s32 y;
     u8 *s;
     s32 mode;
     s32 w;
 
-    if (arg0 == 0) {
+    if (single == 0) {
         x = 0x96;
         y = idx * 48 + 0x20;
     } else {

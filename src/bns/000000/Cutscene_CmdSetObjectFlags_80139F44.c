@@ -7,12 +7,12 @@ typedef struct Unk80139F44 {
 
 extern u8 *D_8013C5E4_objectFlags;
 
-void Cutscene_CmdSetObjectFlags_80139F44(u16 *arg0, Unk80139F44 *arg1) {
+void Cutscene_CmdSetObjectFlags_80139F44(u16 *cmd, Unk80139F44 *args) {
     s32 i;
     s32 count;
 
-    count = (s32)((u32)(*arg0 - 2) >> 1);
+    count = (s32)((u32)(*cmd - 2) >> 1);
     for (i = 0; i < count; i++) {
-        D_8013C5E4_objectFlags[arg1[i].unk0] = arg1[i].unk2;
+        D_8013C5E4_objectFlags[args[i].unk0] = args[i].unk2;
     }
 }

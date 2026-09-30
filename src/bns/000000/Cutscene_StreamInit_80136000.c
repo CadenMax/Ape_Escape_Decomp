@@ -5,10 +5,10 @@ extern void *Mem_Smalloc_8008C17C(int);
 extern void func_80025E10(void *, int);
 extern void func_80025E40(int, int, int, int, int);
 
-void Cutscene_StreamInit_80136000(void *arg0, s32 arg1) {
+void Cutscene_StreamInit_80136000(void *arg0, s32 nSectors) {
     s32 count;
 
-    count = arg1;
+    count = nSectors;
     if (count == 0) {
         count = 0x28;
     }

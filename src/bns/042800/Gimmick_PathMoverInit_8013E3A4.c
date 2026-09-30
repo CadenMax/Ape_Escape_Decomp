@@ -8,27 +8,27 @@ extern RoomModel *D_800B4E24_roomModels;
 
 extern void CrypticRelics_PathLerp_8013E54C(RoomObj *);
 
-s32 Gimmick_PathMoverInit_8013E3A4(SpawnEntry *arg0) {
+s32 Gimmick_PathMoverInit_8013E3A4(SpawnEntry *e) {
     RoomObj *obj;
-    s16 idx;
+    s16 model;
 
-    obj = &D_800EC410_game.roomObjs[arg0->roomObj];
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
-    arg0->unk6 = 0;
-    arg0->state = arg0->unk14;
-    if (arg0->unk8 == 0) {
-        idx = obj->model;
-        if (idx >= 0) {
-            D_800B4E24_roomModels[idx].areaMask = 0;
+    e->unk6 = 0;
+    e->state = e->unk14;
+    if (e->unk8 == 0) {
+        model = obj->model;
+        if (model >= 0) {
+            D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
-    if (arg0->unk14 == 1) {
-        idx = obj->model;
-        if (idx >= 0) {
-            D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
+    if (e->unk14 == 1) {
+        model = obj->model;
+        if (model >= 0) {
+            D_800B4E24_roomModels[model].areaMask = 0xFFFF;
         }
-        arg0->state = 2;
-        while (obj->unk32 < arg0->unkC * 2 + 1) {
+        e->state = 2;
+        while (obj->unk32 < e->unkC * 2 + 1) {
             CrypticRelics_PathLerp_8013E54C(obj);
         }
     }

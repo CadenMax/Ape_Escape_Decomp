@@ -9,42 +9,42 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void Gimmick_PathChainStart_8013DC70(s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
-s32 Gimmick_PathChainUpdate_8013DAFC(SpawnEntry *arg0) {
-    RoomObj *ent;
-    s32 idx;
+s32 Gimmick_PathChainUpdate_8013DAFC(SpawnEntry *e) {
+    RoomObj *obj;
+    s32 model;
 
-    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
-    switch (arg0->state) {
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    switch (e->state) {
     case 0:
-        if (arg0->unkA == 1 && ent->contact >= 0) {
-            ent->flags = (ent->flags & 0xFFF0) | 2;
-            if (arg0->unk8 == 0) {
-                idx = ent->model;
-                if (idx >= 0) {
-                    D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
+        if (e->unkA == 1 && obj->contact >= 0) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            if (e->unk8 == 0) {
+                model = obj->model;
+                if (model >= 0) {
+                    D_800B4E24_roomModels[model].areaMask = 0xFFFF;
                 }
             }
-            arg0->state = 2;
-            if (arg0->unkE >= 0) {
-                Gimmick_PathChainStart_8013DC70(arg0->unkE, 1);
+            e->state = 2;
+            if (e->unkE >= 0) {
+                Gimmick_PathChainStart_8013DC70(e->unkE, 1);
             }
         }
         break;
     case 1:
-        if (ent->unk32 >= arg0->unkC * 2) {
-            arg0->state = 2;
-            if (arg0->unkE >= 0) {
-                Gimmick_PathChainStart_8013DC70(arg0->unkE, 1);
+        if (obj->unk32 >= e->unkC * 2) {
+            e->state = 2;
+            if (e->unkE >= 0) {
+                Gimmick_PathChainStart_8013DC70(e->unkE, 1);
             }
         }
         break;
     case 2:
-        if (ent->unk32 >= arg0->unk10 * 2) {
-            ent->flags = (ent->flags & 0xFFF0) | 1;
-            if (arg0->unk12 >= 0) {
-                Sound_PlaySEAt_80087AF8(arg0->unk12, ent);
+        if (obj->unk32 >= e->unk10 * 2) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            if (e->unk12 >= 0) {
+                Sound_PlaySEAt_80087AF8(e->unk12, obj);
             }
-            arg0->state = 3;
+            e->state = 3;
         }
         break;
     }

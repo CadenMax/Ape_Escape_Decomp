@@ -2,12 +2,12 @@
 
 extern void Effect_Spawn_80069918(s32, s16 *);
 
-void Cutscene_CmdSpawnEffect_80138AEC(s32 arg0, s16 *arg1) {
-    s16 *p = arg1;
+void Cutscene_CmdSpawnEffect_80138AEC(s32 cmd, s16 *args) {
+    s16 *p = args;
 
-    switch (arg1[0]) {
+    switch (args[0]) {
     case 0:
-        Effect_Spawn_80069918(arg1[1] + 4, arg1 + 2);
+        Effect_Spawn_80069918(args[1] + 4, args + 2);
         break;
     case 1:
         Effect_Spawn_80069918(0x106, p + 2);

@@ -47,8 +47,8 @@ extern void func_80028CE0(void *);
 extern void Pad_Update_80013254(s32);
 
 // Scene table D_8013C100_scenes (0x1C bytes): +0 VSync rate, +1 stream ring sectors, +3 fade type, +4 "\DEMO\<name>.ALL;1", +8 ".STR;1", +0xC..+0x14 from the .ALL header (+0x10 flags: bit 0 CD mode 0x1A0, bit 1 XA audio, bit 2 isbg, bit 3 letterbox; +0x14 end frame), +0x18 STR position.
-s32 Cutscene_PlayScene_80136074(s32 arg0) {
-    u16 *sp10;
+s32 Cutscene_PlayScene_80136074(s32 scene) {
+    u16 *cmds;
     s32 tp;
     s32 sp14;
     s16 sp18;
@@ -65,11 +65,11 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
     flag = 0;
     pad = flag;
     cnt = flag;
-    while (Cutscene_SetupScene_80136684(&D_8013C4F0_cdMode, arg0) != 0) {
+    while (Cutscene_SetupScene_80136684(&D_8013C4F0_cdMode, scene) != 0) {
     }
     func_80025C80(func_80025D84(&D_8013C4F4_scene->unk18) + 5, &D_8013C4F4_scene->unk18);
     Cutscene_StreamStart_8013644C(&D_8013C4F4_scene->unk18, D_8013C4F0_cdMode);
-    tp = Cutscene_StreamNext_80136E68(&sp10, &sp14);
+    tp = Cutscene_StreamNext_80136E68(&cmds, &sp14);
     if (tp != 0) {
         Cutscene_EndScene_80136A38(2);
         return 1;
@@ -79,7 +79,7 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
     D_800EC410_game.frame = 1;
     while (1) {
         Gfx_SwapBuffers_8005DF78();
-        p = sp10;
+        p = cmds;
         while (*p != 0) {
             do {
             D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
@@ -96,13 +96,13 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
             Cutscene_EndScene_80136A38(0);
             return 1;
         }
-        func_80025ED0(sp10);
+        func_80025ED0(cmds);
         if (prev != pad && (pad & 0x860)) {
             Cutscene_EndScene_80136A38(1);
             return 1;
         }
         D_800EC410_game.frame++;
-        if (Cutscene_StreamNext_80136E68(&sp10, &sp14) != 0) {
+        if (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
             Cutscene_EndScene_80136A38(1);
             return 1;
         }
@@ -113,8 +113,8 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
             do {
                 func_80025F80(&sp18, &sp1A);
                 if (sp1A >= 4) {
-                    func_80025ED0(sp10);
-                    if (Cutscene_StreamNext_80136E68(&sp10, &sp14) != 0) {
+                    func_80025ED0(cmds);
+                    if (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
                         Cutscene_EndScene_80136A38(1);
                         return 1;
                     }

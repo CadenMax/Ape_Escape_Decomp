@@ -110,7 +110,7 @@ extern void func_800965BC(u16);
 // (0x12) and "-RULE- First to goal wins." (race). Per-frame work is
 // Briefing_ScreenUpdate_80137C88.
 s32 Briefing_Screen_801375B4(void) {
-    Unk8 sp10;
+    Unk8 rect;
     s32 k;
     s32 j;
     void *ptr;
@@ -118,10 +118,10 @@ s32 Briefing_Screen_801375B4(void) {
     Range *r;
     s32 v;
 
-    sp10 = D_8013AE30_clearRect;
+    rect = D_8013AE30_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_8002FB10(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060.unk24 = 0;

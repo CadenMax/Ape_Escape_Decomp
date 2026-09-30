@@ -20,22 +20,22 @@ typedef struct Vec3s32 {
 extern void func_8002FCE0(s16 *, Unk801396E4 *);
 extern void func_80030E80(Unk801396E4 *, Vec3s32 *);
 
-void Cutscene_BuildMatrix_801396E4(Unk801396E4 *arg0, s16 *arg1, s32 arg2) {
-    Vec3s32 sp10;
+void Cutscene_BuildMatrix_801396E4(Unk801396E4 *mtx, s16 *key, s32 mode) {
+    Vec3s32 vec;
 
-    if (arg2 == 1) {
-        func_8002FCE0(&arg1[6], arg0);
-        sp10.x = arg1[0];
-        sp10.y = arg1[1];
-        sp10.z = arg1[2];
-        func_80030E80(arg0, &sp10);
-        arg0->unk14 = arg1[3];
-        arg0->unk18 = arg1[4];
-        arg0->unk1C = arg1[5];
+    if (mode == 1) {
+        func_8002FCE0(&key[6], mtx);
+        vec.x = key[0];
+        vec.y = key[1];
+        vec.z = key[2];
+        func_80030E80(mtx, &vec);
+        mtx->unk14 = key[3];
+        mtx->unk18 = key[4];
+        mtx->unk1C = key[5];
         return;
     }
-    func_8002FCE0(&arg1[3], arg0);
-    arg0->unk14 = arg1[0];
-    arg0->unk18 = arg1[1];
-    arg0->unk1C = arg1[2];
+    func_8002FCE0(&key[3], mtx);
+    mtx->unk14 = key[0];
+    mtx->unk18 = key[1];
+    mtx->unk1C = key[2];
 }

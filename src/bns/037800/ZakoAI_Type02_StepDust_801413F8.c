@@ -4,28 +4,28 @@
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 extern void ZakoAI_Type02_PlaySENear_801413AC(Zako *, s32);
 
-void ZakoAI_Type02_StepDust_801413F8(Zako *arg0) {
-    s16 temp_a0;
-    s16 temp_v1;
-    s32 temp_s4;
-    s32 temp_s3;
-    s32 temp_s2;
-    s32 temp_s1;
+void ZakoAI_Type02_StepDust_801413F8(Zako *z) {
+    s16 dirX;
+    s16 dirZ;
+    s32 fwdX;
+    s32 fwdZ;
+    s32 sideX;
+    s32 sideZ;
     u16 base;
-    u16 state;
+    u16 frame;
 
-    temp_a0 = arg0->dir.vx;
-    temp_v1 = arg0->dir.vz;
-    temp_s4 = (temp_a0 * 0x7D) >> 0xC;
-    temp_s3 = (temp_v1 * 0x7D) >> 0xC;
-    temp_s2 = ((-temp_v1) * 0x19) >> 0xC;
-    temp_s1 = (temp_a0 * 0x19) >> 0xC;
-    base = arg0->animTable[arg0->anim * 2];
-    state = arg0->animFrame;
-    if ((state != base + 0xA) && (state != base + 0x11)) {
+    dirX = z->dir.vx;
+    dirZ = z->dir.vz;
+    fwdX = (dirX * 0x7D) >> 0xC;
+    fwdZ = (dirZ * 0x7D) >> 0xC;
+    sideX = ((-dirZ) * 0x19) >> 0xC;
+    sideZ = (dirX * 0x19) >> 0xC;
+    base = z->animTable[z->anim * 2];
+    frame = z->animFrame;
+    if ((frame != base + 0xA) && (frame != base + 0x11)) {
         return;
     }
-    Zako_SpawnEffect_80057524(arg0, 4, temp_s4 + temp_s2, 0x64, temp_s3 + temp_s1);
-    Zako_SpawnEffect_80057524(arg0, 4, temp_s4 - temp_s2, 0x64, temp_s3 - temp_s1);
-    ZakoAI_Type02_PlaySENear_801413AC(arg0, 0xBA);
+    Zako_SpawnEffect_80057524(z, 4, fwdX + sideX, 0x64, fwdZ + sideZ);
+    Zako_SpawnEffect_80057524(z, 4, fwdX - sideX, 0x64, fwdZ - sideZ);
+    ZakoAI_Type02_PlaySENear_801413AC(z, 0xBA);
 }

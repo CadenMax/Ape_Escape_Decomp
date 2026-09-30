@@ -23,16 +23,16 @@ extern void func_80028CE0(void *);
 extern void func_80028870(void *, s32, s32, s32);
 
 s32 CutsceneViewer_Menu_8014607C(void) {
-    Unk8 sp10;
+    Unk8 rect;
     s32 ret;
     s32 idx;
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_80146760_clearRect;
+    rect = D_80146760_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0x7F);
+    func_80028870(&rect, 0, 0, 0x7F);
     func_800286EC(0);
 
     D_800EC410_game.db[1].draw.isbg = 1;

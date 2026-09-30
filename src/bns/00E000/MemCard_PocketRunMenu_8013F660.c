@@ -30,14 +30,14 @@ extern void func_80028CE0(void *);
 extern void func_80028870(void *, s32, s32, s32);
 
 s32 MemCard_PocketRunMenu_8013F660(void) {
-    Unk8 sp10;
-    s32 var_s2;
+    Unk8 rect;
+    s32 screen;
     s32 temp;
     s32 idx;
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_8013FB40_pocketMenuClearRect;
+    rect = D_8013FB40_pocketMenuClearRect;
 
 
     D_800EC410_game.db[1].draw.isbg = 1;
@@ -66,8 +66,8 @@ s32 MemCard_PocketRunMenu_8013F660(void) {
         }
         temp = MemCard_PocketMenuUpdate_8013F838();
         if (temp != 0) {
-            var_s2 = temp;
-            /* Repeated stores preserve GCC loop-invariant scheduling. */
+            screen = temp;
+            // Repeated stores preserve GCC loop-invariant scheduling.
             D_8013AF8E_fadeState = 2;
             D_8013AF8E_fadeState = 2;
             D_8013AF8E_fadeState = 2;
@@ -80,11 +80,11 @@ s32 MemCard_PocketRunMenu_8013F660(void) {
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
-    if (var_s2 < 0) {
+    if (screen < 0) {
         return -1;
     }
-    D_8013F2B0_pocketScreen = var_s2;
+    D_8013F2B0_pocketScreen = screen;
     return 0;
 }

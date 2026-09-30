@@ -41,22 +41,22 @@ extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
 
 void PrimitiveBeach_CameraHook_8013D000(Actor *actor) {
     Scratch *sc = (Scratch *) 0x1F800000;
-    DVECTOR sp10;
-    u16 temp;
+    DVECTOR aim;
+    u16 px;
 
     sc->unk10 = D_800EC2A0_player.posX;
     sc->unk12 = D_800EC2A0_player.posY;
     sc->unk14 = D_800EC2A0_player.posZ;
-    Camera_GetAimPoint_8004B914(actor, 2, &sp10);
-    sp10.vy += D_800E6980_camZoneBox.unkA;
+    Camera_GetAimPoint_8004B914(actor, 2, &aim);
+    aim.vy += D_800E6980_camZoneBox.unkA;
     sc->unk8 = sc->unk10;
     sc->unkA = D_800EC2A0_player.posY - 0x100;
     sc->unkC = sc->unk14;
     Camera_EaseAt_80047578(actor, 6, 6, 6);
-    temp = sc->unk10;
-    sc->unk0 = (sp10.vx * 7 + (s16) temp) / 8;
-    sc->unk2 = sp10.vy - D_800E6980_camZoneBox.unkA * 2;
-    sc->unk48 = temp - actor->unkA;
+    px = sc->unk10;
+    sc->unk0 = (aim.vx * 7 + (s16) px) / 8;
+    sc->unk2 = aim.vy - D_800E6980_camZoneBox.unkA * 2;
+    sc->unk48 = px - actor->unkA;
     sc->unk4A = 0;
     sc->unk4C = sc->unk14 - actor->unkE;
     func_80030200((void *) 0x1F800048, (void *) 0x1F800048);

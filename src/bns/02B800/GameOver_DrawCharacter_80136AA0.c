@@ -54,7 +54,7 @@ extern void Model_ProjectVerts_80016A80(UnkA *);
 extern void Model_Draw_80017CF4(void *, void *, UnkA *);
 
 void GameOver_DrawCharacter_80136AA0(void) {
-    UnkD sp10;
+    UnkD dir;
     s32 flag;
     UnkA *p;
 
@@ -71,8 +71,8 @@ void GameOver_DrawCharacter_80136AA0(void) {
                 p->unk5E = p->unk70;
             }
         }
-        func_80030200(p->unk60, &sp10);
-        Matrix_FromDirXZ_80014824(&sp10, p->unk14);
+        func_80030200(p->unk60, &dir);
+        Matrix_FromDirXZ_80014824(&dir, p->unk14);
         if (flag != 0) {
             p->unk24 = Math_StepToward_800463C4(p->unk24, 0x13C, 0x10);
             p->unk2C = -0x12C;

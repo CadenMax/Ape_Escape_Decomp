@@ -5,17 +5,17 @@ extern s32 D_800EC2C8_playerPosY;
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 
-s32 ZakoAI_Type0F_CheckTrigger_8013D8C0(Zako *arg0) {
-    s16 count;
-    s32 limit;
+s32 ZakoAI_Type0F_CheckTrigger_8013D8C0(Zako *z) {
+    s16 groundY;
+    s32 playerY;
     s32 ret;
 
-    count = Zako_GetGroundY_80056C78(arg0, 0, 0, 0);
-    limit = D_800EC2C8_playerPosY;
+    groundY = Zako_GetGroundY_80056C78(z, 0, 0, 0);
+    playerY = D_800EC2C8_playerPosY;
     ret = 0;
-    if (count >= limit) {
-        if (arg0->posY < limit) {
-            ret = Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, 0x600) != 0;
+    if (groundY >= playerY) {
+        if (z->posY < playerY) {
+            ret = Player_WithinXZ_80057114(z->homeX, z->homeZ, 0x600) != 0;
         }
     }
     return ret;

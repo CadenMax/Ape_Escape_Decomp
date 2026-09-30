@@ -29,7 +29,7 @@ extern Game D_800EC410_game;
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
-void Cutscene_CmdGradientBg_801386F0(s32 arg0, u32 *arg1) {
+void Cutscene_CmdGradientBg_801386F0(s32 cmd, u32 *args) {
     PolyG4 *p = (PolyG4 *)D_800EC410_game.prim;
     DrawBuf *buf;
     Tag *ot;
@@ -42,10 +42,10 @@ void Cutscene_CmdGradientBg_801386F0(s32 arg0, u32 *arg1) {
     p->y2 = 0x100;
     p->x3 = 0x180;
     p->y3 = 0x100;
-    p->c0 = arg1[0];
-    p->c1 = arg1[1];
-    p->c2 = arg1[2];
-    p->c3 = arg1[3];
+    p->c0 = args[0];
+    p->c1 = args[1];
+    p->c2 = args[2];
+    p->c3 = args[3];
     p->len = 8;
     ((u8 *)p)[7] = 0x38;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;

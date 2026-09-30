@@ -30,23 +30,23 @@ extern void func_8002E540(s32);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 
-void Cutscene_EndInGame_80137950(s32 arg0, u8 *arg1) {
+void Cutscene_EndInGame_80137950(s32 arg0, u8 *savedFlags) {
     s32 i;
     RoomModel *e;
     u32 *p;
 
-    if (arg1 != 0) {
+    if (savedFlags != 0) {
         i = D_800EC410_game.modelCount - 1;
         if (i >= 0) {
             e = (RoomModel *)((i * sizeof(RoomModel)) + (u32)D_800B4E24_roomModels);
             do {
                 p = e->model;
                 e--;
-                *p = (*p & 0xFFF0FFFF) | (arg1[i] << 16);
+                *p = (*p & 0xFFF0FFFF) | (savedFlags[i] << 16);
                 i--;
             } while (i >= 0);
         }
-        Mem_Sfree_8008C144(arg1);
+        Mem_Sfree_8008C144(savedFlags);
     }
     func_8002FB10(D_8013C4FC_savedGeomScreen);
     func_80026A70();

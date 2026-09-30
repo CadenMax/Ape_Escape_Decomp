@@ -2,15 +2,15 @@
 
 extern u8 D_8013B04C_glyphWidths[];
 
-s32 MemCard_TextWidth_80136120(u8 *arg0) {
+s32 MemCard_TextWidth_80136120(u8 *str) {
     s32 sum;
 
     sum = 0;
-    if (*arg0 != 0) {
+    if (*str != 0) {
         do {
-            sum += D_8013B04C_glyphWidths[*arg0];
-            arg0++;
-        } while (*arg0 != 0);
+            sum += D_8013B04C_glyphWidths[*str];
+            str++;
+        } while (*str != 0);
     }
     return sum;
 }

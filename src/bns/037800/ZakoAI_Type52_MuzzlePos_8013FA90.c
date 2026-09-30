@@ -7,8 +7,8 @@ typedef struct Unk8013FA90B {
     s16 unk4;
 } Unk8013FA90B;
 
-void ZakoAI_Type52_MuzzlePos_8013FA90(Zako *arg0, Unk8013FA90B *arg1) {
-    arg1->unk0 = (u16)arg0->posX + ((arg0->dir.vx * 195) >> 9);
-    arg1->unk2 = (u16)arg0->posY - 100;
-    arg1->unk4 = (u16)arg0->posZ + ((arg0->dir.vz * 195) >> 9);
+void ZakoAI_Type52_MuzzlePos_8013FA90(Zako *self, Unk8013FA90B *out) {
+    out->unk0 = (u16)self->posX + ((self->dir.vx * 195) >> 9);
+    out->unk2 = (u16)self->posY - 100;
+    out->unk4 = (u16)self->posZ + ((self->dir.vz * 195) >> 9);
 }

@@ -15,11 +15,11 @@ extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern int abs(int);
 
 s32 ZakoAI_Type0B_IsSpikeOffRidePoint_8013D224(void) {
-    s32 var_v0;
+    s32 result;
 
     if ((abs(D_800E7860_zakoGen.unkA - D_800EC2C8_playerPosY) >= 0x33) ||
-        (var_v0 = 0, Player_WithinXZ_80057114(D_800E7860_zakoGen.unk8, D_800E7860_zakoGen.unkC, 0xFA) == 0)) {
-        var_v0 = 1;
+        (result = 0, Player_WithinXZ_80057114(D_800E7860_zakoGen.unk8, D_800E7860_zakoGen.unkC, 0xFA) == 0)) {
+        result = 1;
     }
-    return var_v0;
+    return result;
 }

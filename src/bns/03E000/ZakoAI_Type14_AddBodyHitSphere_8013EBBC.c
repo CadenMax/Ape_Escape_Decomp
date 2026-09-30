@@ -4,12 +4,12 @@
 extern void Effect_SpawnSmoke_8006D5A8(s16 *);
 extern void Zako_AddHitSphereNear_80058240(Zako *, s16, s16, s16, s32, s32, s32);
 
-void ZakoAI_Type14_AddBodyHitSphere_8013EBBC(Zako *arg0, s16 arg1, s16 arg2, s16 arg3) {
-    s16 sp[3];
+void ZakoAI_Type14_AddBodyHitSphere_8013EBBC(Zako *self, s16 x, s16 y, s16 z) {
+    s16 pos[3];
 
-    sp[0] = arg1;
-    sp[1] = arg2;
-    sp[2] = arg3;
-    Effect_SpawnSmoke_8006D5A8(sp);
-    Zako_AddHitSphereNear_80058240(arg0, (s16)(arg0->radius + 0x32), sp[0], sp[1], (s32)sp[2], (s32)arg0->attack, (s32)arg0->collFlags);
+    pos[0] = x;
+    pos[1] = y;
+    pos[2] = z;
+    Effect_SpawnSmoke_8006D5A8(pos);
+    Zako_AddHitSphereNear_80058240(self, (s16)(self->radius + 0x32), pos[0], pos[1], (s32)pos[2], (s32)self->attack, (s32)self->collFlags);
 }

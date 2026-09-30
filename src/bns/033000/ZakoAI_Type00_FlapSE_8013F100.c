@@ -8,8 +8,8 @@ typedef struct AnimEntry {
 
 extern void Obj_PlaySE_80055424(Zako *, int);
 
-void ZakoAI_Type00_FlapSE_8013F100(Zako *arg0) {
-    if (arg0->animFrame == ((AnimEntry *)arg0->animTable)[arg0->anim].unk0 + 5) {
-        Obj_PlaySE_80055424(arg0, 0xB2);
+void ZakoAI_Type00_FlapSE_8013F100(Zako *z) {
+    if (z->animFrame == ((AnimEntry *)z->animTable)[z->anim].unk0 + 5) {
+        Obj_PlaySE_80055424(z, 0xB2);
     }
 }

@@ -23,7 +23,7 @@ extern void Results_DrawEnvMapModel_80139304(s32, Unk80139304 *);
 
 // First Buzz race win only: five copies of shared model 0xD spin in a row.
 void Results_DrawRaceReward_801393F0(void) {
-    Unk80139304 sp10;
+    Unk80139304 obj;
     s32 i;
 
     switch (D_800EC410_game.room) {
@@ -40,10 +40,10 @@ void Results_DrawRaceReward_801393F0(void) {
     }
 
     for (i = 0; i < 5; i++) {
-        sp10.unk4 = (i * 0x100) - 0x200;
-        sp10.unk6 = 0;
-        sp10.unk8 = 0x500;
-        sp10.unk15 = D_800EC410_game.frame + i * 8;
-        Results_DrawEnvMapModel_80139304(0xD, &sp10);
+        obj.unk4 = (i * 0x100) - 0x200;
+        obj.unk6 = 0;
+        obj.unk8 = 0x500;
+        obj.unk15 = D_800EC410_game.frame + i * 8;
+        Results_DrawEnvMapModel_80139304(0xD, &obj);
     }
 }

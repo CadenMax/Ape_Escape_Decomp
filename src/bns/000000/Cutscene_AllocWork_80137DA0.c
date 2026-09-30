@@ -8,10 +8,10 @@ extern u8 *D_8013C5B8;
 void Cutscene_AllocWork_80137DA0(void) {
     s32 sp10;
     s32 sp14;
-    u8 *temp;
+    u8 *work;
 
     Cutscene_GetMaxCounts_80139930(&sp10, &sp14);
-    temp = Mem_Smalloc_8008C17C((sp10 * 8) + (sp14 * 4));
-    D_8013C5B4 = temp;
-    D_8013C5B8 = temp + (sp14 * 4);
+    work = Mem_Smalloc_8008C17C((sp10 * 8) + (sp14 * 4));
+    D_8013C5B4 = work;
+    D_8013C5B8 = work + (sp14 * 4);
 }

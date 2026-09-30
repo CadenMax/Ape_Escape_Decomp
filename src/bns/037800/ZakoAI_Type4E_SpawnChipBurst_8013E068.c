@@ -22,7 +22,7 @@ typedef struct {
 extern u16 D_800AE9D0_rand1;
 extern Particle D_80142860_type4EChips[];
 
-void ZakoAI_Type4E_SpawnChipBurst_8013E068(SVECTOR *arg0, s16 arg1) {
+void ZakoAI_Type4E_SpawnChipBurst_8013E068(SVECTOR *pos, s16 arg1) {
     Particle *p;
     s32 i;
     s32 count;
@@ -35,7 +35,7 @@ void ZakoAI_Type4E_SpawnChipBurst_8013E068(SVECTOR *arg0, s16 arg1) {
     for (; i < 0x40; i++, p++) {
         if (p->unk00 == 0) {
             p->unk00 = one;
-            p->unk04 = *arg0;
+            p->unk04 = *pos;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             p->unk0C = (s16)(((s32)(D_800AE9D0_rand1 >> 8) - 0x80) / 8);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;

@@ -20,22 +20,22 @@ extern s32 Zako_MoveToPoint_80055738(Zako *, s32, s32, s32, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 extern void ZakoAI_Type1F_Move_8013D738(Zako *);
 
-void ZakoAI_Type1F_ReturnToStart_8013D764(Zako *arg0) {
-    Unk90 *temp;
+void ZakoAI_Type1F_ReturnToStart_8013D764(Zako *self) {
+    Unk90 *pt;
     u16 frame;
     AnimFrame *anim;
 
-    temp = (Unk90 *)arg0->path;
-    if (Zako_MoveToPoint_80055738(arg0, temp->unk0, temp->unk2, temp->unk4, 0xC) != 0) {
-        temp = (Unk90 *)arg0->path;
-        Obj_TurnToward_8005687C(arg0, (s16)(temp->unk8 - arg0->posX), (s16)(temp->unkC - arg0->posZ), 0, arg0->turnSpeed);
-        arg0->state = 5;
+    pt = (Unk90 *)self->path;
+    if (Zako_MoveToPoint_80055738(self, pt->unk0, pt->unk2, pt->unk4, 0xC) != 0) {
+        pt = (Unk90 *)self->path;
+        Obj_TurnToward_8005687C(self, (s16)(pt->unk8 - self->posX), (s16)(pt->unkC - self->posZ), 0, self->turnSpeed);
+        self->state = 5;
     }
-    ZakoAI_Type1F_Move_8013D738(arg0);
-    frame = arg0->animFrame + 1;
-    anim = (AnimFrame *)(arg0->anim * 4 + (u32)arg0->animTable);
-    arg0->animFrame = frame;
+    ZakoAI_Type1F_Move_8013D738(self);
+    frame = self->animFrame + 1;
+    anim = (AnimFrame *)(self->anim * 4 + (u32)self->animTable);
+    self->animFrame = frame;
     if (anim->unk2 < frame) {
-        arg0->animFrame = anim->unk0;
+        self->animFrame = anim->unk0;
     }
 }

@@ -8,10 +8,10 @@ typedef struct SubStruct {
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type10_StartAttack_801406A8(Zako *arg0) {
-    arg0->state = 2;
-    arg0->anim = 2;
-    arg0->animFrame = ((SubStruct *)arg0->animTable)->unk8;
-    Obj_PlaySE_80055424(arg0, 0x62);
-    arg0->flags.w &= ~1;
+void ZakoAI_Type10_StartAttack_801406A8(Zako *z) {
+    z->state = 2;
+    z->anim = 2;
+    z->animFrame = ((SubStruct *)z->animTable)->unk8;
+    Obj_PlaySE_80055424(z, 0x62);
+    z->flags.w &= ~1;
 }

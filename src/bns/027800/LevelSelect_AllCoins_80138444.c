@@ -24,10 +24,10 @@ extern s32 Save_LevelCoins_80098090(s32);
 // func_80097DEC wrote to the scratchpad. Room_Level_80010CC0 maps a room id to what
 // looks like a 1-based level number; 7 and 14 ("Buzz Attack Part 1/2") test a
 // flag bit instead, and 30 never shows it.
-s32 LevelSelect_AllCoins_80138444(s32 arg0, s32 arg1) {
+s32 LevelSelect_AllCoins_80138444(s32 era, s32 level) {
     s32 id;
 
-    id = Room_Level_80010CC0(D_80138A00_eraTable[arg0].roomIds[D_801398F4_eraLevels[(arg1 * 2) + (arg0 * 9) + 1]]);
+    id = Room_Level_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraLevels[(level * 2) + (era * 9) + 1]]);
     func_80097DEC(id, (Pad *)0x1F800000);
     switch (id) {
     case 7:

@@ -30,13 +30,13 @@ extern void func_8002E540(s32);
 // Briefing_Intro_80136A1C, then carries on as 0xA. Next mode: 0x12 -> 0x13 (time attack
 // play), 0x17 -> 0x18 (Buzz Attack race), otherwise 0xB (normal play).
 s32 Briefing_Main_8013683C(void) {
-    Buf8 sp10;
+    Buf8 rect;
     s32 id;
     s8 c;
     u8 *src;
     u8 *dst;
 
-    sp10 = D_8013AE30_clearRect;
+    rect = D_8013AE30_clearRect;
     D_8013AEE0_state = 0;
     if (D_800EC410_game.gameMode == 8) {
         Briefing_Intro_80136A1C(); // first visit only: an extra screen before the briefing
@@ -46,7 +46,7 @@ s32 Briefing_Main_8013683C(void) {
     }
     if (D_800EC410_game.room == 6) {
         if (Save_ProgressByte_8009648C(0xB) != 5) {
-            func_80028870(&sp10, 0, 0, 0);
+            func_80028870(&rect, 0, 0, 0);
             func_800286EC(0);
             D_800EC410_game.gameMode = 0x1A;
             D_800EC410_game.cutscene = 7;

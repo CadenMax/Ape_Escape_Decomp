@@ -11,13 +11,13 @@ extern Item D_801404A0_messages[];
 extern Game D_800EC410_game;
 extern void MemCard_DrawText_80136000(u8 *, s32, s32, s32);
 
-s32 MemCard_DrawChecking_8013FF2C(s32 arg0) {
+s32 MemCard_DrawChecking_8013FF2C(s32 fileScreen) {
     s32 base;
     s32 i;
     Item *e;
 
     base = 0x2A;
-    if (arg0 == 1) {
+    if (fileScreen == 1) {
         base = 0;
     }
     for (i = 0; i < 3; i++) {

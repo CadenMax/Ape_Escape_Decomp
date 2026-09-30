@@ -22,47 +22,47 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s16 TiltPanel_UpdateBox_80092404(Arg0 *, RoomObj *);
 extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
-s32 Gimmick_CycleTiltUpdate_80140768(Arg0 *arg0) {
-    RoomObj *e;
+s32 Gimmick_CycleTiltUpdate_80140768(Arg0 *g) {
+    RoomObj *obj;
     s32 state;
 
-    e = D_800EC410_game.roomObjs + arg0->unk4;
-    switch (arg0->unk2) {
+    obj = D_800EC410_game.roomObjs + g->unk4;
+    switch (g->unk2) {
     case 0:
-        arg0->unk16 -= arg0->unk14;
-        if (arg0->unk16 < 0) {
-            arg0->unk16 = 0;
-            arg0->unk2 = 1;
-            arg0->unk6 = 0;
+        g->unk16 -= g->unk14;
+        if (g->unk16 < 0) {
+            g->unk16 = 0;
+            g->unk2 = 1;
+            g->unk6 = 0;
         }
         break;
     case 1:
-        arg0->unk6++;
-        if (arg0->unk12 < arg0->unk6) {
-            arg0->unk2 = 2;
-            Sound_PlaySEAt_80087AF8(0xAF, e);
+        g->unk6++;
+        if (g->unk12 < g->unk6) {
+            g->unk2 = 2;
+            Sound_PlaySEAt_80087AF8(0xAF, obj);
         }
         break;
     case 2:
-        arg0->unk16 += arg0->unkE;
-        if (arg0->unkA < arg0->unk16) {
-            arg0->unk16 = arg0->unkA;
-            arg0->unk2 = 0;
+        g->unk16 += g->unkE;
+        if (g->unkA < g->unk16) {
+            g->unk16 = g->unkA;
+            g->unk2 = 0;
         }
         break;
     }
 
 done:
-    e->shape = TiltPanel_UpdateBox_80092404(arg0, e);
-    if (arg0->unkA / 2 < arg0->unk16) {
-        e->colFlags = 0xE;
+    obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
+    if (g->unkA / 2 < g->unk16) {
+        obj->colFlags = 0xE;
     } else {
-        e->colFlags = 6;
+        obj->colFlags = 6;
     }
-    if (arg0->unk8 == 1) {
-        RoomModel_RotateByDir_80091CE4(3, arg0->unkC, arg0->unk16);
+    if (g->unk8 == 1) {
+        RoomModel_RotateByDir_80091CE4(3, g->unkC, g->unk16);
     } else {
-        RoomModel_RotateByDir_80091CE4(2, arg0->unkC, arg0->unk16);
+        RoomModel_RotateByDir_80091CE4(2, g->unkC, g->unk16);
     }
     return 0;
 }

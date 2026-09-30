@@ -6,24 +6,24 @@ extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type4F_Bounce_8013E82C(Zako *arg0) {
-    s16 height;
+void ZakoAI_Type4F_Bounce_8013E82C(Zako *z) {
+    s16 groundY;
 
-    height = Zako_GetGroundY_80056C78(arg0, 0, 0, 0);
-    arg0->velY += 7;
-    Obj_ApplyVelocity_80055510(arg0);
-    if (height < arg0->posY) {
-        arg0->posY = height;
-        if (arg0->unk8F == 2) {
-            arg0->state = 2;
-            arg0->velY = 0;
-            Obj_Countdown_800558AC(arg0, 0x28);
+    groundY = Zako_GetGroundY_80056C78(z, 0, 0, 0);
+    z->velY += 7;
+    Obj_ApplyVelocity_80055510(z);
+    if (groundY < z->posY) {
+        z->posY = groundY;
+        if (z->unk8F == 2) {
+            z->state = 2;
+            z->velY = 0;
+            Obj_Countdown_800558AC(z, 0x28);
         } else {
-            arg0->velY = -arg0->velY / 3;
-            arg0->unk8F++;
-            arg0->velX = arg0->velX / 2;
-            arg0->velZ = arg0->velZ / 2;
-            Obj_PlaySE_80055424(arg0, 0x51);
+            z->velY = -z->velY / 3;
+            z->unk8F++;
+            z->velX = z->velX / 2;
+            z->velZ = z->velZ / 2;
+            Obj_PlaySE_80055424(z, 0x51);
         }
     }
 }

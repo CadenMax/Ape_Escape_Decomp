@@ -4,13 +4,13 @@
 extern u16 D_800AE9D0_rand1;
 extern void Obj_Countdown_800558AC(Zako *, int);
 
-void ZakoAI_Type4E_EnterBlowState_8013E7EC(Zako *arg0) {
-    u16 temp;
+void ZakoAI_Type4E_EnterBlowState_8013E7EC(Zako *z) {
+    u16 r;
 
-    arg0->state = 4;
-    arg0->anim = 1;
-    temp = (D_800AE9D0_rand1 * 5) + 1;
-    D_800AE9D0_rand1 = temp;
-    arg0->animFrame = arg0->animTable[2];
-    Obj_Countdown_800558AC(arg0, (temp >> 0xA) + 0x1E);
+    z->state = 4;
+    z->anim = 1;
+    r = (D_800AE9D0_rand1 * 5) + 1;
+    D_800AE9D0_rand1 = r;
+    z->animFrame = z->animTable[2];
+    Obj_Countdown_800558AC(z, (r >> 0xA) + 0x1E);
 }

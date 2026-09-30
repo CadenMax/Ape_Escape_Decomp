@@ -38,8 +38,8 @@ extern void MemCard_ThreadRun_80141B30(void);
 extern void MemCard_ThreadStop_80141AE4(void);
 extern void Card_Request_80010000(s32, s32);
 
-s32 MemCard_RunFileScreen_8013758C(s32 arg0) {
-    s16 var_s2;
+s32 MemCard_RunFileScreen_8013758C(s32 caller) {
+    s16 nextMode;
     s32 temp;
     s32 idx;
     s32 i;
@@ -82,19 +82,19 @@ s32 MemCard_RunFileScreen_8013758C(s32 arg0) {
         if (temp < 0) {
             switch (temp) {
             case -4:
-                if (arg0 < 0) var_s2 = 3;
-                else if (arg0 == 0x23) var_s2 = 0x23;
-                else var_s2 = 0x15;
+                if (caller < 0) nextMode = 3;
+                else if (caller == 0x23) nextMode = 0x23;
+                else nextMode = 0x15;
                 break;
             case -1:
-                if (arg0 < 0) var_s2 = 0xD;
-                else if (arg0 == 0x23) var_s2 = 0;
-                else var_s2 = 0x15;
+                if (caller < 0) nextMode = 0xD;
+                else if (caller == 0x23) nextMode = 0;
+                else nextMode = 0x15;
                 break;
-            case -2: var_s2 = 3; break;
-            case -5: var_s2 = 0; break;
+            case -2: nextMode = 3; break;
+            case -5: nextMode = 0; break;
             }
-            /* Repeated stores preserve GCC loop-invariant scheduling. */
+            // Repeated stores preserve GCC loop-invariant scheduling.
             D_8013AF8E_fadeState = 2;
             D_8013AF8E_fadeState = 2;
             D_8013AF8E_fadeState = 2;
@@ -108,7 +108,7 @@ s32 MemCard_RunFileScreen_8013758C(s32 arg0) {
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
-    D_800EC410_game.gameMode = var_s2;
+    D_800EC410_game.gameMode = nextMode;
     MemCard_ThreadStop_80141AE4();
     Card_Request_80010000(9, 0);
     return 0;

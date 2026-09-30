@@ -25,20 +25,20 @@ extern s32 **D_80141BB4_currentTcbSlot;
 extern s32 D_80141BB8_threadId;
 extern s16 D_80141BBC_threadActive;
 
-s32 MemCard_ThreadStart_80141A40(s32 arg0) {
+s32 MemCard_ThreadStart_80141A40(s32 entry) {
     Entry *p;
-    s32 **temp_a0;
-    s32 temp_s0;
+    s32 **tcbSlot;
+    s32 gp;
 
-    temp_s0 = func_8002F220();
+    gp = func_8002F220();
     func_8002F230();
-    D_80141BB8_threadId = func_8002F240(arg0, 0x801EFFF0, temp_s0);
+    D_80141BB8_threadId = func_8002F240(entry, 0x801EFFF0, gp);
     func_8002F250();
     D_80141BBC_threadActive = 1;
     p = (Entry *) ((s32) D_80141BA0_processTable->unk10 + (u16) D_80141BB8_threadId * sizeof(Entry));
     p->unk94 = 0x404;
-    temp_a0 = D_80141BA0_processTable->unk8;
-    D_80141BB4_currentTcbSlot = temp_a0;
-    D_80141BB0_mainTcb = *temp_a0;
+    tcbSlot = D_80141BA0_processTable->unk8;
+    D_80141BB4_currentTcbSlot = tcbSlot;
+    D_80141BB0_mainTcb = *tcbSlot;
     return 0;
 }

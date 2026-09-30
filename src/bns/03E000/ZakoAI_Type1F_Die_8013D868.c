@@ -7,14 +7,14 @@ extern void Zako_DropItems_8005218C(Zako *);
 extern void Zako_Kill_80051EB8(Zako *, int);
 extern u8 D_80141248_type1FDeathChunks[];
 
-void ZakoAI_Type1F_Die_8013D868(Zako *arg0) {
-    SVECTOR sp10;
+void ZakoAI_Type1F_Die_8013D868(Zako *self) {
+    SVECTOR pos;
 
-    Obj_PlaySE_80055424(arg0, 0x4D);
-    sp10.vx = arg0->posX;
-    sp10.vy = arg0->posY;
-    sp10.vz = arg0->posZ;
-    Effect_SpawnChunks_80070310(&sp10, D_80141248_type1FDeathChunks);
-    Zako_DropItems_8005218C(arg0);
-    Zako_Kill_80051EB8(arg0, 1);
+    Obj_PlaySE_80055424(self, 0x4D);
+    pos.vx = self->posX;
+    pos.vy = self->posY;
+    pos.vz = self->posZ;
+    Effect_SpawnChunks_80070310(&pos, D_80141248_type1FDeathChunks);
+    Zako_DropItems_8005218C(self);
+    Zako_Kill_80051EB8(self, 1);
 }

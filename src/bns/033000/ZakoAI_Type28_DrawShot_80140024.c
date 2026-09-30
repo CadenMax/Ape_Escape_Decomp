@@ -20,19 +20,19 @@ extern void Model_PoseBones_800157A0(Thing *, s32);
 extern void Model_ProjectVerts_80016A80(Thing *);
 extern void Model_DrawEnvOrLit_80016EDC(void *, void *, Thing *);
 
-void ZakoAI_Type28_DrawShot_80140024(s32 arg0, s32 arg1) {
-    s32 sp10[3];
-    Thing *thing;
+void ZakoAI_Type28_DrawShot_80140024(s32 idx, s32 scale) {
+    s32 scaleVec[3];
+    Thing *model;
 
-    thing = &D_80141240_type28ShotModel[arg0];
-    if (Obj_IsOffscreen_80051430(thing->unk24, 0, 0) == 0) {
-        sp10[2] = arg1 << 8;
-        sp10[1] = arg1 << 8;
-        sp10[0] = arg1 << 8;
-        Matrix_FromDir_8001486C(thing->unk60, thing->unk14);
-        func_80030E80(thing->unk14, sp10);
-        Model_PoseBones_800157A0(thing, 3);
-        Model_ProjectVerts_80016A80(thing);
-        Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, thing);
+    model = &D_80141240_type28ShotModel[idx];
+    if (Obj_IsOffscreen_80051430(model->unk24, 0, 0) == 0) {
+        scaleVec[2] = scale << 8;
+        scaleVec[1] = scale << 8;
+        scaleVec[0] = scale << 8;
+        Matrix_FromDir_8001486C(model->unk60, model->unk14);
+        func_80030E80(model->unk14, scaleVec);
+        Model_PoseBones_800157A0(model, 3);
+        Model_ProjectVerts_80016A80(model);
+        Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, model);
     }
 }

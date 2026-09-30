@@ -99,14 +99,14 @@ extern s32 func_80096648(s32);
 // instead to the Buzz Attack race briefing (0x17, rooms 0x13 / 0x24), and
 // some levels start a cutscene (0x1A with scene 4 or 1).
 s32 Results_Main_80136208(void) {
-    Unk8 sp10;
+    Unk8 rect;
     s32 k;
     s32 j;
 
-    sp10 = D_801394C0_clearRect;
+    rect = D_801394C0_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_8002FB10(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060.unk24 = 0;

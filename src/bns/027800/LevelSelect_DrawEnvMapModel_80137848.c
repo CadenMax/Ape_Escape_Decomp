@@ -22,7 +22,7 @@ extern void Model_DrawEnvMap_8001CE74(void *a, MATRIX *m, void *c);
 
 // Like LevelSelect_DrawModel_801376F0 but draws through a different main-EXE path
 // (Model_ProjectRigid_800161E0 / Model_DrawEnvMap_8001CE74); used for the spinning centre model.
-void LevelSelect_DrawEnvMapModel_80137848(SVECTOR *pos, void *arg1, void *arg2) {
+void LevelSelect_DrawEnvMapModel_80137848(SVECTOR *pos, void *rot, void *model) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;
 
@@ -33,9 +33,9 @@ void LevelSelect_DrawEnvMapModel_80137848(SVECTOR *pos, void *arg1, void *arg2) 
     m.t[2] = pos->vz;
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;
-    func_80030BF0(arg1, &m);
+    func_80030BF0(rot, &m);
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    Model_ProjectRigid_800161E0(arg2, &m, &D_800E7DC0_projVerts);
-    Model_EnvMapUVsRigid_80016D80(arg2);
-    Model_DrawEnvMap_8001CE74(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, arg2);
+    Model_ProjectRigid_800161E0(model, &m, &D_800E7DC0_projVerts);
+    Model_EnvMapUVsRigid_80016D80(model);
+    Model_DrawEnvMap_8001CE74(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, model);
 }

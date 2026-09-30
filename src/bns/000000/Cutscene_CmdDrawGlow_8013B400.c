@@ -52,7 +52,7 @@ extern s32 func_800315F0(void);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
-void Cutscene_CmdDrawGlow_8013B400(Arg0 *arg0, s16 *arg1) {
+void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
     MATRIX m;
     Scratch *sp;
     PolyFT4 *p;
@@ -81,7 +81,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *arg0, s16 *arg1) {
     s32 xy2;
     s32 xy3;
 
-    Cutscene_BuildMatrix_801396E4(&m, arg1, 1);
+    Cutscene_BuildMatrix_801396E4(&m, args, 1);
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
     func_8002FB20(&m);
     func_8002FB50(&m);
@@ -91,7 +91,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *arg0, s16 *arg1) {
     sp->c8 = (func_8002FC40(ang) * 48) >> 12;
     sp->cC = (func_8002FB70(ang) * 48) >> 12;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    s = *arg1;
+    s = *args;
     p = (PolyFT4 *)D_800EC410_game.prim;
     for (j = 0; j < 4; j++) {
         k = -1;
@@ -128,7 +128,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *arg0, s16 *arg1) {
                 r5 >>= 8;
                 ra = r4 & 0x1F;
                 rb = r5 & 0x1F;
-                switch (arg0->unk3) {
+                switch (cmd->unk3) {
                 case 0:
                 default:
                     r = 0x18;

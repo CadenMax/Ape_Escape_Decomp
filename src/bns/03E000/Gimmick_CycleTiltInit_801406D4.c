@@ -16,19 +16,19 @@ typedef struct Actor {
 extern Game D_800EC410_game;
 extern s16 TiltPanel_UpdateBox_80092404(Actor *, RoomObj *);
 
-s32 Gimmick_CycleTiltInit_801406D4(Actor *arg0) {
+s32 Gimmick_CycleTiltInit_801406D4(Actor *g) {
     RoomObj *obj;
 
-    obj = D_800EC410_game.roomObjs + arg0->unk4;
+    obj = D_800EC410_game.roomObjs + g->unk4;
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
     obj->unk32 = obj->sizeX;
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
-    arg0->unk2 = 0;
-    arg0->unk6 = 0;
-    arg0->unk16 = arg0->unkA;
-    obj->shape = TiltPanel_UpdateBox_80092404(arg0, obj);
+    g->unk2 = 0;
+    g->unk6 = 0;
+    g->unk16 = g->unkA;
+    obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
     return 0;
 }

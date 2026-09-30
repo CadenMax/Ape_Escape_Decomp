@@ -53,7 +53,7 @@ s32 PrimitiveOcean_InitDrips_8013D000(void) {
     SndEntry *e;
     SndDst *d;
     s32 i;
-    s16 tmp;
+    s16 groundY;
     u16 t;
 
     D_80141750_dripCount = 0;
@@ -79,9 +79,9 @@ s32 PrimitiveOcean_InitDrips_8013D000(void) {
         t = e->unk6;
         d->unk4 = t;
         d->unkC = t;
-        tmp = Ground_GetHeight_80043420((s16)e->unk2, (s16)e->unk4 + 0x200, (s16)e->unk6);
-        d->unk6 = tmp;
-        if (tmp < (s16)e->unk4) {
+        groundY = Ground_GetHeight_80043420((s16)e->unk2, (s16)e->unk4 + 0x200, (s16)e->unk6);
+        d->unk6 = groundY;
+        if (groundY < (s16)e->unk4) {
             d->unk6 = Ground_GetHeight_80043420((s16)e->unk2, (s16)e->unk4 + 0x1000, (s16)e->unk6);
         }
         d->unk18 = 1;

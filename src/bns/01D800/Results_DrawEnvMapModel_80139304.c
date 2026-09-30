@@ -33,25 +33,25 @@ extern void Model_ProjectRigid_800161E0(UnkF4 *, MATRIX *, u8 *);
 extern void Model_EnvMapUVsRigid_80016D80(UnkF4 *);
 extern void Model_DrawEnvMap_8001CE74(void *, u8 *, UnkF4 *);
 
-void Results_DrawEnvMapModel_80139304(s32 arg0, UnkArg *arg1) {
-    MATRIX sp10;
+void Results_DrawEnvMapModel_80139304(s32 modelId, UnkArg *obj) {
+    MATRIX mtx;
     UnkF4 *ptr;
-    u8 *var_s0;
+    u8 *verts;
 
-    Matrix_Identity_8004639C(&sp10);
-    sp10.t[0] = arg1->unk4;
-    sp10.t[1] = arg1->unk6;
-    sp10.t[2] = arg1->unk8;
-    Matrix_RotateY_80014770(arg1->unk15 << 6, &sp10);
-    func_8002FF70(D_800E7980_viewMatrix, &sp10, &sp10);
-    ptr = &D_800F4CF0[arg0];
+    Matrix_Identity_8004639C(&mtx);
+    mtx.t[0] = obj->unk4;
+    mtx.t[1] = obj->unk6;
+    mtx.t[2] = obj->unk8;
+    Matrix_RotateY_80014770(obj->unk15 << 6, &mtx);
+    func_8002FF70(D_800E7980_viewMatrix, &mtx, &mtx);
+    ptr = &D_800F4CF0[modelId];
     if (ptr->unk0->unkA != 0) {
-        var_s0 = (u8 *)0x1F800080;
+        verts = (u8 *)0x1F800080;
     } else {
-        var_s0 = D_800E7DC0_projVerts;
+        verts = D_800E7DC0_projVerts;
     }
-    Model_ProjectRigid_800161E0(ptr, &sp10, var_s0);
+    Model_ProjectRigid_800161E0(ptr, &mtx, verts);
     Model_EnvMapUVsRigid_80016D80(ptr);
     *(u8 *)0x1F8003F4 = 2;
-    Model_DrawEnvMap_8001CE74(D_800EC418_gameOt, var_s0, ptr);
+    Model_DrawEnvMap_8001CE74(D_800EC418_gameOt, verts, ptr);
 }

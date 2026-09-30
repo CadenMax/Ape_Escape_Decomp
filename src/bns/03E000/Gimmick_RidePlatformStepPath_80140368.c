@@ -34,7 +34,7 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern s16 RoomObj_AreaMask_80088ACC(Obj *);
 
-s32 Gimmick_RidePlatformStepPath_80140368(Obj *arg0) {
+s32 Gimmick_RidePlatformStepPath_80140368(Obj *obj) {
     Anim *anim;
     RoomModel *node;
     s16 t;
@@ -44,45 +44,45 @@ s32 Gimmick_RidePlatformStepPath_80140368(Obj *arg0) {
     s32 ny;
     s32 nz;
 
-    if (arg0->unk22 < 0) {
+    if (obj->unk22 < 0) {
         return 0;
     }
 
-    anim = &((Anim *)D_800EC410_game.pathNodes)[arg0->unk22];
-    t = arg0->unkC;
+    anim = &((Anim *)D_800EC410_game.pathNodes)[obj->unk22];
+    t = obj->unkC;
     denom = anim->unkC * 2;
-    nx = (u16)arg0->unk24 + t * (anim->unk0 - arg0->unk24) / denom;
-    ny = (u16)arg0->unk26 + t * (anim->unk2 - arg0->unk26) / denom;
-    nz = (u16)arg0->unk28 + t * (anim->unk4 - arg0->unk28) / denom;
-    idx = arg0->unkE;
+    nx = (u16)obj->unk24 + t * (anim->unk0 - obj->unk24) / denom;
+    ny = (u16)obj->unk26 + t * (anim->unk2 - obj->unk26) / denom;
+    nz = (u16)obj->unk28 + t * (anim->unk4 - obj->unk28) / denom;
+    idx = obj->unkE;
 
     if (idx >= 0) {
         node = D_800B4E24_roomModels;
         node[idx].posX = nx;
-        node[arg0->unkE].posY = ny;
-        node[arg0->unkE].posZ = nz;
+        node[obj->unkE].posY = ny;
+        node[obj->unkE].posZ = nz;
     }
 
-    arg0->unk4 = nz;
-    arg0->unk0 = nx;
-    arg0->unk2 = ny;
-    arg0->unk20 = RoomObj_AreaMask_80088ACC(arg0);
-    arg0->unkC++;
-    arg0->unk32++;
+    obj->unk4 = nz;
+    obj->unk0 = nx;
+    obj->unk2 = ny;
+    obj->unk20 = RoomObj_AreaMask_80088ACC(obj);
+    obj->unkC++;
+    obj->unk32++;
 
-    if (arg0->unkC >= anim->unkC * 2) {
-        arg0->unkC = 0;
-        arg0->unk22 = anim->unkE;
-        if (((Anim *)D_800EC410_game.pathNodes)[arg0->unk22].unkC <= 0) {
-            arg0->unk24 = ((Anim *)D_800EC410_game.pathNodes)[arg0->unk22].unk0;
-            arg0->unk26 = ((Anim *)D_800EC410_game.pathNodes)[arg0->unk22].unk2;
-            arg0->unk28 = ((Anim *)D_800EC410_game.pathNodes)[arg0->unk22].unk4;
-            arg0->unk22 = ((Anim *)D_800EC410_game.pathNodes)[arg0->unk22].unkE;
-            arg0->unk32 = 0;
+    if (obj->unkC >= anim->unkC * 2) {
+        obj->unkC = 0;
+        obj->unk22 = anim->unkE;
+        if (((Anim *)D_800EC410_game.pathNodes)[obj->unk22].unkC <= 0) {
+            obj->unk24 = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].unk0;
+            obj->unk26 = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].unk2;
+            obj->unk28 = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].unk4;
+            obj->unk22 = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].unkE;
+            obj->unk32 = 0;
         } else {
-            arg0->unk24 = anim->unk0;
-            arg0->unk26 = anim->unk2;
-            arg0->unk28 = anim->unk4;
+            obj->unk24 = anim->unk0;
+            obj->unk26 = anim->unk2;
+            obj->unk28 = anim->unk4;
         }
     }
     return 0;

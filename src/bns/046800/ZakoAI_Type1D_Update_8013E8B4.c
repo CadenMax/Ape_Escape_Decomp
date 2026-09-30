@@ -27,57 +27,57 @@ extern void func_8013E67C(Zako *);
 extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
 extern void Zako_MoveTowardHome_80055694(Zako *, s16, s32);
 
-void ZakoAI_Type1D_Update_8013E8B4(Zako *arg0) {
-    if (((arg0->flags.w >> 3) & 1) == 0) {
-        ZakoAI_Type1D_InitStats_8013E834(arg0);
-        arg0->flags.w |= 8;
+void ZakoAI_Type1D_Update_8013E8B4(Zako *z) {
+    if (((z->flags.w >> 3) & 1) == 0) {
+        ZakoAI_Type1D_InitStats_8013E834(z);
+        z->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->radius);
-    if (arg0->kbMode != 0) {
-        if (((arg0->flags.w >> 10) & 1) == 0) {
-            arg0->flags.w = (arg0->flags.w & ~0xC00000) | 0x400000;
-            arg0->rotX = (arg0->rotX + 0x1B8) % 0x1000;
+    func_80058154(z, z->radius);
+    if (z->kbMode != 0) {
+        if (((z->flags.w >> 10) & 1) == 0) {
+            z->flags.w = (z->flags.w & ~0xC00000) | 0x400000;
+            z->rotX = (z->rotX + 0x1B8) % 0x1000;
         } else {
-            arg0->flags.w &= ~0xC00000;
+            z->flags.w &= ~0xC00000;
         }
         return;
     }
-    if ((arg0->flags.w >> 20) & 1) {
-        arg0->flags.w &= ~0x100000;
-        Obj_PlaySE_80055424(arg0, 0x15);
-        Zako_Defeat_80051F3C(arg0);
+    if ((z->flags.w >> 20) & 1) {
+        z->flags.w &= ~0x100000;
+        Obj_PlaySE_80055424(z, 0x15);
+        Zako_Defeat_80051F3C(z);
     }
-    ZakoAI_Type1D_CheckHits_8013E3F4(arg0);
-    switch (arg0->state) {
+    ZakoAI_Type1D_CheckHits_8013E3F4(z);
+    switch (z->state) {
     case 1:
-        ZakoAI_Type1D_Wander_8013E518(arg0);
+        ZakoAI_Type1D_Wander_8013E518(z);
         break;
     case 2:
-        ZakoAI_Type1D_Strafe_8013E6E4(arg0);
+        ZakoAI_Type1D_Strafe_8013E6E4(z);
         break;
     case 3:
-        if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
-            arg0->state = 4;
-            arg0->anim = 2;
-            arg0->animFrame = ((Entry *)arg0->animTable)[2].unk0;
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+            z->state = 4;
+            z->anim = 2;
+            z->animFrame = ((Entry *)z->animTable)[2].unk0;
         }
         break;
     case 4:
-        func_8013E67C(arg0);
-        if (Zako_IsSpikeInBoxXYZ_80057014(arg0, 0x200) == 0) {
-            arg0->state = 5;
-            arg0->anim = 3;
-            arg0->animFrame = ((Entry *)arg0->animTable)[3].unk0;
-            arg0->flags.w &= ~0x80;
-            arg0->viewRadius = 0x3C;
+        func_8013E67C(z);
+        if (Zako_IsSpikeInBoxXYZ_80057014(z, 0x200) == 0) {
+            z->state = 5;
+            z->anim = 3;
+            z->animFrame = ((Entry *)z->animTable)[3].unk0;
+            z->flags.w &= ~0x80;
+            z->viewRadius = 0x3C;
         }
         break;
     case 5:
-        if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
-            arg0->state = 1;
-            arg0->anim = 0;
-            arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
-            Zako_MoveTowardHome_80055694(arg0, arg0->unkA8, 0x400);
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+            z->state = 1;
+            z->anim = 0;
+            z->animFrame = ((Entry *)z->animTable)[0].unk0;
+            Zako_MoveTowardHome_80055694(z, z->unkA8, 0x400);
         }
         break;
     }

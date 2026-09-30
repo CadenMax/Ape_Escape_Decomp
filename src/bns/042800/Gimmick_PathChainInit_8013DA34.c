@@ -21,26 +21,26 @@ typedef struct EntA {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_PathChainInit_8013DA34(EntA *arg0) {
-    RoomObj *sp;
-    s16 t;
+s32 Gimmick_PathChainInit_8013DA34(EntA *e) {
+    RoomObj *obj;
+    s16 model;
 
-    sp = D_800EC410_game.roomObjs + arg0->unk4;
-    sp->flags = (sp->flags & 0xFFF0) | 1;
-    arg0->unk6 = 0;
-    arg0->unk2 = arg0->unk14;
-    if (arg0->unk8 == 0) {
-        t = sp->model;
-        if (t >= 0) {
-            D_800B4E24_roomModels[t].areaMask = 0;
+    obj = D_800EC410_game.roomObjs + e->unk4;
+    obj->flags = (obj->flags & 0xFFF0) | 1;
+    e->unk6 = 0;
+    e->unk2 = e->unk14;
+    if (e->unk8 == 0) {
+        model = obj->model;
+        if (model >= 0) {
+            D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
-    if (arg0->unk14 == 1) {
-        t = sp->model;
-        if (t >= 0) {
-            D_800B4E24_roomModels[t].areaMask = 0xFFFF;
+    if (e->unk14 == 1) {
+        model = obj->model;
+        if (model >= 0) {
+            D_800B4E24_roomModels[model].areaMask = 0xFFFF;
         }
-        sp->flags = (sp->flags & 0xFFF0) | 2;
+        obj->flags = (obj->flags & 0xFFF0) | 2;
     }
     return 0;
 }

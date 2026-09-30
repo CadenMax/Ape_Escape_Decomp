@@ -6,22 +6,22 @@
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_BreakOnContactInit_8013F9C0(SpawnEntry *arg0) {
+s32 Gimmick_BreakOnContactInit_8013F9C0(SpawnEntry *g) {
     RoomObj *e;
     RoomObj *e2;
 
-    e = &D_800EC410_game.roomObjs[arg0->roomObj];
-    if (arg0->unk8 == 0) {
-        arg0->state = 0;
-        arg0->unk6 = 0;
+    e = &D_800EC410_game.roomObjs[g->roomObj];
+    if (g->unk8 == 0) {
+        g->state = 0;
+        g->unk6 = 0;
     } else {
-        arg0->state = 1;
+        g->state = 1;
         if (e->model >= 0) {
             D_800B4E24_roomModels[e->model].areaMask = 0;
         }
         e->flags |= 0x8000;
-        if (arg0->unkA >= 0) {
-            e2 = &D_800EC410_game.roomObjs[arg0->unkA];
+        if (g->unkA >= 0) {
+            e2 = &D_800EC410_game.roomObjs[g->unkA];
             e2->flags |= 0x8000;
             if (e2->model >= 0) {
                 D_800B4E24_roomModels[e2->model].areaMask = 0;

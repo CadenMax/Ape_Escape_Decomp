@@ -13,9 +13,9 @@ extern s32 MemCard_ConfirmPressed_8013A418(void);
 extern void Sound_PlaySE_800878D0(s32);
 
 s16 MemCard_MenuUpdate_80137454(void) {
-    s16 temp_a0;
-    s16 temp_v0;
-    s16 temp_v0_2;
+    s16 minCursor;
+    s16 prev;
+    s16 next;
 
     MemCard_DrawMenuTitle_8013FB60(D_8013AF7A_actionCursor);
     func_80139D08();
@@ -29,20 +29,20 @@ s16 MemCard_MenuUpdate_80137454(void) {
             Sound_PlaySE_800878D0(3);
             return D_8013AF7A_actionCursor;
         }
-        temp_a0 = D_8013AF94_pocketEnabled == 0;
+        minCursor = D_8013AF94_pocketEnabled == 0;
         if (D_800E5548_padRepeat == 0x8000) {
-            temp_v0 = (u16)D_8013AF7A_actionCursor - 1;
-            D_8013AF7A_actionCursor = temp_v0;
-            if (temp_v0 < temp_a0) {
-                D_8013AF7A_actionCursor = temp_a0;
+            prev = (u16)D_8013AF7A_actionCursor - 1;
+            D_8013AF7A_actionCursor = prev;
+            if (prev < minCursor) {
+                D_8013AF7A_actionCursor = minCursor;
             } else {
                 Sound_PlaySE_800878D0(0);
             }
         }
         if (D_800E5548_padRepeat == 0x2000) {
-            temp_v0_2 = (u16)D_8013AF7A_actionCursor + 1;
-            D_8013AF7A_actionCursor = temp_v0_2;
-            if (temp_v0_2 >= 3) {
+            next = (u16)D_8013AF7A_actionCursor + 1;
+            D_8013AF7A_actionCursor = next;
+            if (next >= 3) {
                 D_8013AF7A_actionCursor = 2;
             } else {
                 Sound_PlaySE_800878D0(0);

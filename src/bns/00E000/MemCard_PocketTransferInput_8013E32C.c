@@ -12,11 +12,11 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void MemCard_PocketSetState_8013CD3C(s32, s32);
 
 s32 MemCard_PocketTransferInput_8013E32C(void) {
-    s16 temp_s0;
+    s16 fade;
     s32 flags;
 
-    temp_s0 = D_8013AF8E_fadeState;
-    if (temp_s0 != 1) {
+    fade = D_8013AF8E_fadeState;
+    if (fade != 1) {
         return 0;
     }
 
@@ -24,7 +24,7 @@ s32 MemCard_PocketTransferInput_8013E32C(void) {
         Sound_PlaySE_800878D0(0);
         D_8013F2B8_transferRow -= 1;
         if (D_8013F2B8_transferRow < 0) {
-            D_8013F2B8_transferRow = temp_s0;
+            D_8013F2B8_transferRow = fade;
         }
     }
     if (D_800E5548_padRepeat == 0x4000) {

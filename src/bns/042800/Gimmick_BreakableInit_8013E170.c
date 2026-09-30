@@ -6,23 +6,23 @@
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_BreakableInit_8013E170(SpawnEntry *arg0) {
-    RoomObj *ent;
-    s16 idx;
+s32 Gimmick_BreakableInit_8013E170(SpawnEntry *e) {
+    RoomObj *obj;
+    s16 model;
 
-    ent = &D_800EC410_game.roomObjs[arg0->roomObj];
-    if ((arg0->unk8 >> 8) == 0) {
-        arg0->state = 0;
-        arg0->unk6 = 3;
-        arg0->unkA = 0;
-        arg0->count = 0;
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    if ((e->unk8 >> 8) == 0) {
+        e->state = 0;
+        e->unk6 = 3;
+        e->unkA = 0;
+        e->count = 0;
     } else {
-        arg0->state = 2;
-        idx = ent->model;
-        if (idx >= 0) {
-            D_800B4E24_roomModels[idx].areaMask = 0;
+        e->state = 2;
+        model = obj->model;
+        if (model >= 0) {
+            D_800B4E24_roomModels[model].areaMask = 0;
         }
-        ent->flags |= 0x8000;
+        obj->flags |= 0x8000;
     }
     return 0;
 }

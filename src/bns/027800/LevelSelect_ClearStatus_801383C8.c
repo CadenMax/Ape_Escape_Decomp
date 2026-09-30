@@ -27,6 +27,6 @@ extern EntryB D_80138A00_eraTable[];
 // left alternates "Best Time" with "Press START button for Time Attack".
 // 1 draws the other half of the badge texture (v 0..0xF), probably "Clear"
 // without all monkeys; not observed yet.
-void LevelSelect_ClearStatus_801383C8(s32 arg0, s32 arg1) {
-    Save_LevelStatus_80096660(Room_Level_80010CC0(D_80138A00_eraTable[arg0].roomIds[D_801398F4_eraLevels[arg0].unk0[arg1].unk1]));
+void LevelSelect_ClearStatus_801383C8(s32 era, s32 level) {
+    Save_LevelStatus_80096660(Room_Level_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraLevels[era].unk0[level].unk1]));
 }

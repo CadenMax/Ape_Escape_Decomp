@@ -9,7 +9,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern void func_8002B3A0(void *, Rect *, s32, s32);
-void Briefing_CopySplitRow_80139E44(s32 arg0) {
+void Briefing_CopySplitRow_80139E44(s32 row) {
     s32 y;
     Game *g = &D_800EC410_game;
     u8 *p = g->prim;
@@ -17,7 +17,7 @@ void Briefing_CopySplitRow_80139E44(s32 arg0) {
     u32 *o;
     Rect rect;
 
-    y = arg0;
+    y = row;
     if (g->bufIdx != 0) {
         y += 0x100;
     }

@@ -11,11 +11,11 @@ extern MATRIX D_800E7980_viewMatrix;
 extern s32 func_8002FB10(s32);
 extern void func_8002FF70(void *, MATRIX *, MATRIX *);
 
-void Cutscene_CmdSetCamera_8013808C(s32 arg0, UnkArg8013808C *arg1) {
+void Cutscene_CmdSetCamera_8013808C(s32 cmd, UnkArg8013808C *args) {
     MATRIX *dst;
 
-    func_8002FB10(arg1->unk0);
+    func_8002FB10(args->unk0);
     dst = &D_800E7980_viewMatrix;
-    *dst = arg1->unk4;
+    *dst = args->unk4;
     func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }

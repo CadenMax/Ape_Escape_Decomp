@@ -6,8 +6,8 @@ typedef struct SubA {
     u16 unk4;
 } SubA;
 
-void ZakoAI_Type1F_StartReturn_8013D6CC(Zako *arg0) {
-    arg0->state = 4;
-    arg0->anim = 1;
-    arg0->animFrame = ((SubA *)arg0->animTable)->unk4;
+void ZakoAI_Type1F_StartReturn_8013D6CC(Zako *self) {
+    self->state = 4;
+    self->anim = 1;
+    self->animFrame = ((SubA *)self->animTable)->unk4;
 }

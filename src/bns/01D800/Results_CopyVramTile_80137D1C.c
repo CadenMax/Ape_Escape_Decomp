@@ -18,7 +18,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern void func_8002B3A0(u8 *, Rect *, s32, s32);
 
-void Results_CopyVramTile_80137D1C(s32 arg0) {
+void Results_CopyVramTile_80137D1C(s32 tile) {
     u8 *prim = D_800EC410_game.prim;
     DrawBuf *buf;
     Tag *ot;
@@ -27,7 +27,7 @@ void Results_CopyVramTile_80137D1C(s32 arg0) {
     r.w = 0x10;
     r.h = 0x40;
     r.x = 0x230;
-    r.y = arg0 * 64 + 0x40;
+    r.y = tile * 64 + 0x40;
     func_8002B3A0(prim, &r, 0x230, 0);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];

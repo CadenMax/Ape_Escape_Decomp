@@ -19,9 +19,9 @@ typedef struct Entity {
 extern void Zako_LoadModel_80052058(Entity *, void *);
 extern void Zako_LoadAnims_800520C8(Entity *, void *);
 
-void ZakoAI_Type28_SetupShotModel_8013EC38(Zako *src, Entity *dst, void *arg2) {
-    Zako_LoadModel_80052058(dst, arg2);
-    Zako_LoadAnims_800520C8(dst, arg2);
+void ZakoAI_Type28_SetupShotModel_8013EC38(Zako *src, Entity *dst, void *model) {
+    Zako_LoadModel_80052058(dst, model);
+    Zako_LoadAnims_800520C8(dst, model);
     dst->unk5C = 0;
     *(s16 *)((u8 *)dst + 0x66) = 3;
     dst->unk60 = *(Blob8 *)&src->dir;

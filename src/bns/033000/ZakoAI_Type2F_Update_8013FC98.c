@@ -21,56 +21,56 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type2F_PlaySENearSpike_8013FC44(Zako *, s32);
 
 // Type 0x2F is an endless projectile. It is launched upward from near home, lands with emitters, effect 0xCA and SE 0x94/0x43, and relaunches. main's dispatcher also sends level 33 here.
-void ZakoAI_Type2F_Update_8013FC98(Zako *arg0) {
-    SVECTOR v;
-    s32 t;
+void ZakoAI_Type2F_Update_8013FC98(Zako *z) {
+    SVECTOR pos;
+    s32 groundY;
     s32 i;
 
-    if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->shadowSize = 0x32;
-        arg0->turnSpeed = 0x5B;
-        arg0->attack = 0x201;
-        arg0->collFlags = -0x7DFE;
-        Zako_PlaceRandomAroundHome_80056D00(arg0, 100);
-        arg0->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);
-        arg0->posY += 100;
-        arg0->anim = 0;
-        arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
-        arg0->flags.w |= 8;
+    if (((z->flags.w >> 3) & 1) == 0) {
+        z->shadowSize = 0x32;
+        z->turnSpeed = 0x5B;
+        z->attack = 0x201;
+        z->collFlags = -0x7DFE;
+        Zako_PlaceRandomAroundHome_80056D00(z, 100);
+        z->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);
+        z->posY += 100;
+        z->anim = 0;
+        z->animFrame = ((Entry *)z->animTable)[0].unk0;
+        z->flags.w |= 8;
     }
-    arg0->velY += 4;
-    Obj_ApplyVelocity_80055510(arg0);
-    if (((arg0->flags.w >> 2) & 1) == 0) {
-        v.vx = arg0->posX;
-        v.vy = arg0->posY;
-        v.vz = arg0->posZ;
-        Zako_AddHitSphereNear_80058240(arg0, 100, arg0->posX, arg0->posY, arg0->posZ, arg0->attack, arg0->collFlags);
-        Effect_SpawnFrom_8006974C(0xC8, &v, D_80141058_type2FPuffFx, 0);
-        Effect_SpawnFrom_8006974C(0xC8, &v, D_80141058_type2FPuffFx, 0);
+    z->velY += 4;
+    Obj_ApplyVelocity_80055510(z);
+    if (((z->flags.w >> 2) & 1) == 0) {
+        pos.vx = z->posX;
+        pos.vy = z->posY;
+        pos.vz = z->posZ;
+        Zako_AddHitSphereNear_80058240(z, 100, z->posX, z->posY, z->posZ, z->attack, z->collFlags);
+        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141058_type2FPuffFx, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141058_type2FPuffFx, 0);
         if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) == 0) {
-            Effect_SpawnFrom_8006974C(0xC9, &v, D_80141058_type2FPuffFx, 0);
+            Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141058_type2FPuffFx, 0);
         }
     }
-    if (arg0->countdown == 0) {
-        if ((t = Zako_GetGroundY_80056C78(arg0, 0, 0, 0)) < arg0->posY) {
-            v.vx = arg0->posX;
-            v.vy = t;
-            v.vz = arg0->posZ;
-            Effect_SpawnRings_800702E4(&v, D_80140F10_type2FRingFx, 1, 0, 0);
-            Effect_SpawnRings_800702E4(&v, D_800B1FFC, 1, 0, 0);
+    if (z->countdown == 0) {
+        if ((groundY = Zako_GetGroundY_80056C78(z, 0, 0, 0)) < z->posY) {
+            pos.vx = z->posX;
+            pos.vy = groundY;
+            pos.vz = z->posZ;
+            Effect_SpawnRings_800702E4(&pos, D_80140F10_type2FRingFx, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, D_800B1FFC, 1, 0, 0);
             for (i = 0; i < 16; i++) {
-                Effect_SpawnFrom_8006974C(0xCA, &v, D_80141058_type2FPuffFx, 0);
+                Effect_SpawnFrom_8006974C(0xCA, &pos, D_80141058_type2FPuffFx, 0);
             }
-            Zako_PlaceRandomAroundHome_80056D00(arg0, arg0->areaRadius);
-            arg0->velZ = 0;
-            arg0->velX = 0;
-            arg0->posY = arg0->homeY;
-            arg0->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);
-            Obj_Countdown_800558AC(arg0, 0x1E);
-            ZakoAI_Type2F_PlaySENearSpike_8013FC44(arg0, 0x94);
-            ZakoAI_Type2F_PlaySENearSpike_8013FC44(arg0, 0x43);
+            Zako_PlaceRandomAroundHome_80056D00(z, z->areaRadius);
+            z->velZ = 0;
+            z->velX = 0;
+            z->posY = z->homeY;
+            z->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);
+            Obj_Countdown_800558AC(z, 0x1E);
+            ZakoAI_Type2F_PlaySENearSpike_8013FC44(z, 0x94);
+            ZakoAI_Type2F_PlaySENearSpike_8013FC44(z, 0x43);
         }
     } else {
-        arg0->countdown--;
+        z->countdown--;
     }
 }

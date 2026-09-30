@@ -53,35 +53,35 @@ static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 static inline void addb(OtBuf *b, void *p) { addp(&b->ot[1], p); }
 static inline void addc(u32 *ot, void *p) { addp(ot + 1, p); }
 
-void Cutscene_CmdZoomScreen_80139244(s32 arg0, s32 *arg1) {
+void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
     Rect r2;
     Rect r;
     MATRIX m;
     Quad8 q;
-    s32 s;
+    s32 scale;
     s32 i;
     PolyFT4 *p;
     Game *g;
 
-    if (arg0) {
-        s = *arg1;
+    if (cmd) {
+        scale = *args;
     } else {
-        s = *arg1;
+        scale = *args;
     }
     r.x = 0;
     r.y = D_800EC410_game.db[D_800EC410_game.bufIdx].disp.disp.y;
     r.w = 0x180;
     r.h = 0x100;
     r2 = r;
-    m.m[0][0] = s;
+    m.m[0][0] = scale;
     m.m[0][1] = 0;
     m.m[0][2] = 0;
     m.m[1][0] = 0;
-    m.m[1][1] = s;
+    m.m[1][1] = scale;
     m.m[1][2] = 0;
     m.m[2][0] = 0;
     m.m[2][1] = 0;
-    m.m[2][2] = s;
+    m.m[2][2] = scale;
     func_800A3820(m.t, 0, 0xC);
     q = D_8013C560_zoomCorners;
     func_80031850(&D_800AF180, &m, &m);

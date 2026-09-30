@@ -1,20 +1,20 @@
 #include "ctx.h"
 
-u8 *GameOver_NthString_801361D8(u8 *arg0, s32 arg1) {
+u8 *GameOver_NthString_801361D8(u8 *strs, s32 n) {
     s32 var_v0;
-    s32 var_v1;
-    u8 *var_a0;
+    s32 count;
+    u8 *p;
 
-    var_a0 = arg0;
-    var_v1 = 0;
-    if (arg1 > 0) {
+    p = strs;
+    count = 0;
+    if (n > 0) {
         do {
-            if (*var_a0 == 0) {
-                var_v1 += 1;
+            if (*p == 0) {
+                count += 1;
             }
-            var_v0 = var_v1 < arg1;
-            var_a0 += 1;
+            var_v0 = count < n;
+            p += 1;
         } while (var_v0 != 0);
     }
-    return var_a0;
+    return p;
 }

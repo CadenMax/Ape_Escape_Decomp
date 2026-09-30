@@ -29,7 +29,7 @@ extern Ent *Cutscene_GetObject_80139950(s32);
 extern void func_80031650(s32, s32, s32);
 extern void func_80031694(s32 *, s32, s32 *);
 
-void Cutscene_CmdDepthCueObject_801391A0(Arg0 *arg0, Arg1 *arg1) {
+void Cutscene_CmdDepthCueObject_801391A0(Arg0 *cmd, Arg1 *args) {
     Ent *ent;
     s32 *a;
     s32 *b;
@@ -37,12 +37,12 @@ void Cutscene_CmdDepthCueObject_801391A0(Arg0 *arg0, Arg1 *arg1) {
     s32 count;
     s32 d;
 
-    ent = Cutscene_GetObject_80139950(arg0->unk3);
+    ent = Cutscene_GetObject_80139950(cmd->unk3);
     count = ent->unk0->count;
-    func_80031650(arg1->unk0, arg1->unk1, arg1->unk2);
+    func_80031650(args->unk0, args->unk1, args->unk2);
     a = ent->unk18;
     b = ent->unk4;
-    d = arg1->unk4;
+    d = args->unk4;
     for (i = 0; i < count; i++) {
         func_80031694(a++, d, b++);
     }

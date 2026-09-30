@@ -7,6 +7,6 @@ typedef struct {
 
 extern Unk8013C820 D_8013C820_savedVramRects[];
 
-Unk8013C820 *Cutscene_GetVramRect_8013BC04(s32 arg0) {
-    return &D_8013C820_savedVramRects[arg0];
+Unk8013C820 *Cutscene_GetVramRect_8013BC04(s32 idx) {
+    return &D_8013C820_savedVramRects[idx];
 }

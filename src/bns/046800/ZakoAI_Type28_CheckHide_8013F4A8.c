@@ -4,16 +4,16 @@
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void ZakoAI_Type28_SpawnFx_8013F220(Zako *);
 
-s32 ZakoAI_Type28_CheckHide_8013F4A8(Zako *arg0) {
-    u32 temp_v1;
+s32 ZakoAI_Type28_CheckHide_8013F4A8(Zako *z) {
+    u32 contact;
 
-    Zako_TurnToPlayer_8005698C(arg0);
-    temp_v1 = arg0->contact >> 0x1C;
-    if (temp_v1 == 6) {
-        arg0->state = (s8) temp_v1;
-        arg0->anim = 0;
-        arg0->animFrame = *arg0->animTable;
-        ZakoAI_Type28_SpawnFx_8013F220(arg0);
+    Zako_TurnToPlayer_8005698C(z);
+    contact = z->contact >> 0x1C;
+    if (contact == 6) {
+        z->state = (s8) contact;
+        z->anim = 0;
+        z->animFrame = *z->animTable;
+        ZakoAI_Type28_SpawnFx_8013F220(z);
         return 1;
     }
     return 0;

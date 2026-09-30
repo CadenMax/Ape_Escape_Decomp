@@ -3,19 +3,19 @@
 
 extern int abs(int);
 
-void ZakoAI_Type2D_ApproachY_8013DE24(Zako *arg0, s16 arg1, s16 arg2) {
+void ZakoAI_Type2D_ApproachY_8013DE24(Zako *z, s16 targetY, s16 maxSpeed) {
     s32 diff;
     s32 magnitude;
 
-    arg1 -= (u16)arg0->posY;
-    diff = arg1;
+    targetY -= (u16)z->posY;
+    diff = targetY;
     magnitude = abs(diff);
-    if (arg2 < magnitude) {
-        arg0->velY = arg2;
+    if (maxSpeed < magnitude) {
+        z->velY = maxSpeed;
         if (diff <= 0) {
-            arg0->velY = -arg2;
+            z->velY = -maxSpeed;
         }
     } else {
-        arg0->velY = arg1;
+        z->velY = targetY;
     }
 }

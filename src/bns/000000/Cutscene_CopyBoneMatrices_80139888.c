@@ -19,11 +19,11 @@ extern Unk20 D_800E9D40[];
 extern void func_8002FF70(Unk20 *, Unk20 *, Unk20 *);
 extern void Model_ProjectVerts_80016A80(Unk80139888 *);
 
-void Cutscene_CopyBoneMatrices_80139888(Unk20 *arg0, Unk80139888 *arg1) {
+void Cutscene_CopyBoneMatrices_80139888(Unk20 *bones, Unk80139888 *obj) {
     s32 i;
 
-    for (i = 0; i < arg1->unk0->unk4; i++) {
-        func_8002FF70(&D_800E7980_viewMatrix, &arg0[i], &D_800E9D40[i]);
+    for (i = 0; i < obj->unk0->unk4; i++) {
+        func_8002FF70(&D_800E7980_viewMatrix, &bones[i], &D_800E9D40[i]);
     }
-    Model_ProjectVerts_80016A80(arg1);
+    Model_ProjectVerts_80016A80(obj);
 }

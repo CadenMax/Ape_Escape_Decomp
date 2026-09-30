@@ -47,25 +47,25 @@ extern void RoomModel_Project_8001610C(StructInner **, MATRIX *, MATRIX *);
 extern void func_80031600(s32, s32, s32);
 extern void Cutscene_DrawModel_8013BA20(void *, MATRIX *, StructInner **, Struct8013C5C8 *);
 
-void Cutscene_CmdDrawObject_8013900C(StructArg0 *arg0, s16 *arg1) {
-    MATRIX sp10;
-    StructInner **temp;
+void Cutscene_CmdDrawObject_8013900C(StructArg0 *cmd, s16 *args) {
+    MATRIX mtx;
+    StructInner **obj;
 
-    temp = Cutscene_GetObject_80139950(arg0->unk3);
+    obj = Cutscene_GetObject_80139950(cmd->unk3);
     D_8013C5C0_lastDrawCmd.unk0 = (void *)Cutscene_CmdDrawObject_8013900C;
-    D_8013C5C0_lastDrawCmd.unk4 = arg1;
-    Cutscene_BuildMatrix_801396E4(&sp10, arg1, 0);
-    func_8002FF70(&D_800E7980_viewMatrix, &sp10, &sp10);
-    RoomModel_Project_8001610C(temp, &sp10, &D_800E7DC0_projVerts);
+    D_8013C5C0_lastDrawCmd.unk4 = args;
+    Cutscene_BuildMatrix_801396E4(&mtx, args, 0);
+    func_8002FF70(&D_800E7980_viewMatrix, &mtx, &mtx);
+    RoomModel_Project_8001610C(obj, &mtx, &D_800E7DC0_projVerts);
     D_8013C5C8_drawParams.unk0 = 0;
     D_8013C5C8_drawParams.unk2 = 0;
     D_8013C5C8_drawParams.unk4 = 0;
     D_8013C5C8_drawParams.unk6 = 0;
-    if (Cutscene_GetObjectFlags_80139E64(arg0->unk3) & 1) {
+    if (Cutscene_GetObjectFlags_80139E64(cmd->unk3) & 1) {
         func_80031600(0xFF, 0xFF, 0xFF);
-        Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*temp)->unk2 & 0xF) * 4], &D_800E7DC0_projVerts, temp, &D_8013C5C8_drawParams);
+        Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->unk2 & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
         func_80031600(D_800EC060.unk20, D_800EC060.unk21, D_800EC060.unk22);
     } else {
-        Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*temp)->unk2 & 0xF) * 4], &D_800E7DC0_projVerts, temp, &D_8013C5C8_drawParams);
+        Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->unk2 & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
     }
 }

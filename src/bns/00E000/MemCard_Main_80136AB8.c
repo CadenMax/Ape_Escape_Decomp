@@ -47,9 +47,9 @@ extern void Sound_StopAndUnload_800870A8(s32);
 
 // Module entry for game modes 0xE, 0x15, 0x16 and 0x23; runs each mode's frame loop until gameMode becomes 0, 3, 0xD or 0x1C.
 s32 MemCard_Main_80136AB8(void) {
-    Unk8 sp10;
+    Unk8 rect;
 
-    sp10 = D_8013A9EC_clearRect;
+    rect = D_8013A9EC_clearRect;
     func_8002B4E0();
     func_80141BC0();
     func_8002B960(&D_800E5390_padBufs, &D_800E5390_padBufs.unk22);
@@ -69,7 +69,7 @@ s32 MemCard_Main_80136AB8(void) {
     MemCard_ThreadReset_80141B20();
     D_8013B230_savedVSyncCallback = func_8002E7E0(MemCard_VSyncCallback_80136D58);
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     Sound_StopSEResetVolume_80086248();
     MemCard_Init_80136D90();
@@ -105,7 +105,7 @@ end:
     D_800E55A0_padActionStickMode = 0;
 if (D_800EC410_game.gameMode != 0x1C) { if (D_800EC410_game.gameMode == 0) Sound_StopAndUnload_800870A8(0); else Sound_StopAndUnload_800870A8(1); }
     func_8002E7E0(D_8013B230_savedVSyncCallback);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     return 0;
 }

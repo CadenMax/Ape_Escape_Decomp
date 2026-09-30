@@ -4,17 +4,17 @@
 extern void ZakoAI_Type67_SplitInto_8013D228(Zako *, s32);
 extern void Zako_SpawnHitEffect_800573C0(Zako *, s32, s32, s32);
 
-void ZakoAI_Type67_Split_8013D2DC(Zako *arg0) {
-    s32 var_a1;
-    u8 temp_v1;
+void ZakoAI_Type67_Split_8013D2DC(Zako *z) {
+    s32 nextType;
+    u8 type;
 
-    temp_v1 = arg0->type;
-    if (temp_v1 == 0x67) {
-        var_a1 = 0x68;
-        ZakoAI_Type67_SplitInto_8013D228(arg0, var_a1);
-    } else if (temp_v1 == 0x68) {
-        var_a1 = 0x69;
-        ZakoAI_Type67_SplitInto_8013D228(arg0, var_a1);
+    type = z->type;
+    if (type == 0x67) {
+        nextType = 0x68;
+        ZakoAI_Type67_SplitInto_8013D228(z, nextType);
+    } else if (type == 0x68) {
+        nextType = 0x69;
+        ZakoAI_Type67_SplitInto_8013D228(z, nextType);
     }
-    Zako_SpawnHitEffect_800573C0(arg0, 0, 0, 0);
+    Zako_SpawnHitEffect_800573C0(z, 0, 0, 0);
 }

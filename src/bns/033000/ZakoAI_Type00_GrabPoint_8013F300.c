@@ -13,11 +13,11 @@ typedef struct Vec8013F300 {
     s16 z;
 } Vec8013F300;
 
-void ZakoAI_Type00_GrabPoint_8013F300(Zako *arg0, Vec8013F300 *arg1) {
-    Unk74 *temp;
+void ZakoAI_Type00_GrabPoint_8013F300(Zako *z, Vec8013F300 *out) {
+    Unk74 *att;
 
-    temp = (Unk74 *)arg0->attach0;
-    arg1->x = (arg0->posX + (temp->unk0 * 2)) / 3;
-    arg1->y = arg0->posY - 0x1A4;
-    arg1->z = (arg0->posZ + (temp->unk4 * 2)) / 3;
+    att = (Unk74 *)z->attach0;
+    out->x = (z->posX + (att->unk0 * 2)) / 3;
+    out->y = z->posY - 0x1A4;
+    out->z = (z->posZ + (att->unk4 * 2)) / 3;
 }

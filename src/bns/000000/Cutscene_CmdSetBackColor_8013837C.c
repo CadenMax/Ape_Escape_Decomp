@@ -15,7 +15,7 @@ typedef struct {
 extern StructEC060 D_800EC060;
 extern void func_80031600(s32 r, s32 g, s32 b);
 
-void Cutscene_CmdSetBackColor_8013837C(s32 arg0, Col4 *src) {
+void Cutscene_CmdSetBackColor_8013837C(s32 cmd, Col4 *src) {
     D_800EC060.unk20 = *src;
     func_80031600(D_800EC060.unk20.r, D_800EC060.unk20.g, D_800EC060.unk20.b);
 }

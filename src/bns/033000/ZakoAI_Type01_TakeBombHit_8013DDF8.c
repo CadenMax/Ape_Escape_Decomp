@@ -11,24 +11,24 @@ extern s32 D_80141160_type01StopAngle;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type01_TakeBombHit_8013DDF8(Zako *arg0) {
-    Unk88 *p;
-    s32 count;
-    u8 next;
+void ZakoAI_Type01_TakeBombHit_8013DDF8(Zako *z) {
+    Unk88 *anims;
+    s32 life;
+    u8 left;
 
-    if ((D_80141158_type01BombHit != 0) && (arg0->state != 2)) {
-        p = (Unk88 *)arg0->animTable;
-        count = arg0->life;
-        arg0->state = 2;
-        arg0->anim = 2;
-        arg0->animFrame = p->unk8;
-        arg0->status = 2;
-        if (count != 0) {
-            next = count - 1;
-            arg0->life = next;
-            if (next == 0) {
-                D_80141160_type01StopAngle = (arg0->orbitAngle + 0x800) % 0x1000;
-                Obj_PlaySE_80055424(arg0, 0x4E);
+    if ((D_80141158_type01BombHit != 0) && (z->state != 2)) {
+        anims = (Unk88 *)z->animTable;
+        life = z->life;
+        z->state = 2;
+        z->anim = 2;
+        z->animFrame = anims->unk8;
+        z->status = 2;
+        if (life != 0) {
+            left = life - 1;
+            z->life = left;
+            if (left == 0) {
+                D_80141160_type01StopAngle = (z->orbitAngle + 0x800) % 0x1000;
+                Obj_PlaySE_80055424(z, 0x4E);
             }
         }
     }

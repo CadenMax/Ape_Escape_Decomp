@@ -6,19 +6,19 @@ extern void Zako_Respawn_80056B04(Zako *, void *, s32);
 extern void ZakoAI_Type67_Launch_8013D200(Zako *, s32, s32);
 extern void ZakoAI_Type67_InitSize_8013D000(Zako *);
 
-void ZakoAI_Type67_SplitInto_8013D228(Zako *arg0, s32 arg1) {
-    s32 s3;
-    s32 s2;
-    Zako *sp;
+void ZakoAI_Type67_SplitInto_8013D228(Zako *z, s32 type) {
+    s32 velX;
+    s32 velZ;
+    Zako *twin;
 
-    s3 = (arg0->dir.vz * -15) >> 12;
-    s2 = (arg0->dir.vx * 15) >> 12;
-    sp = ZakoAI_Type67_FindTwin_8013D130(arg0, arg1, 0);
-    if (sp != 0) {
-        Zako_Respawn_80056B04(sp, &arg0->posX, arg0->slot);
-        ZakoAI_Type67_Launch_8013D200(sp, s3, s2);
+    velX = (z->dir.vz * -15) >> 12;
+    velZ = (z->dir.vx * 15) >> 12;
+    twin = ZakoAI_Type67_FindTwin_8013D130(z, type, 0);
+    if (twin != 0) {
+        Zako_Respawn_80056B04(twin, &z->posX, z->slot);
+        ZakoAI_Type67_Launch_8013D200(twin, velX, velZ);
     }
-    arg0->type = arg1;
-    ZakoAI_Type67_Launch_8013D200(arg0, -s3, -s2);
-    ZakoAI_Type67_InitSize_8013D000(arg0);
+    z->type = type;
+    ZakoAI_Type67_Launch_8013D200(z, -velX, -velZ);
+    ZakoAI_Type67_InitSize_8013D000(z);
 }

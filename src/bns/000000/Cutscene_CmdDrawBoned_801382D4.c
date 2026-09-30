@@ -29,16 +29,16 @@ extern s32 Cutscene_GetObject_80139950(s32);
 extern void Cutscene_SetBoneMatrices_801397B8(s32, s32, s32);
 extern void Cutscene_DrawModel_8013BA20(void *, void *, s32, Struct8013C5C8 *);
 
-void Cutscene_CmdDrawBoned_801382D4(UnkArg801382D4 *arg0, s32 arg1) {
-    s32 temp;
+void Cutscene_CmdDrawBoned_801382D4(UnkArg801382D4 *cmd, s32 args) {
+    s32 obj;
 
-    temp = Cutscene_GetObject_80139950(arg0->unk3);
+    obj = Cutscene_GetObject_80139950(cmd->unk3);
     D_8013C5C0_lastDrawCmd.unk0 = Cutscene_CmdDrawBoned_801382D4;
-    D_8013C5C0_lastDrawCmd.unk4 = arg1;
-    Cutscene_SetBoneMatrices_801397B8(arg1, temp, 0);
+    D_8013C5C0_lastDrawCmd.unk4 = args;
+    Cutscene_SetBoneMatrices_801397B8(args, obj, 0);
     D_8013C5C8_drawParams.unk0 = 0;
     D_8013C5C8_drawParams.unk2 = 0;
     D_8013C5C8_drawParams.unk4 = 2;
     D_8013C5C8_drawParams.unk6 = 0;
-    Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, temp, &D_8013C5C8_drawParams);
+    Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
 }

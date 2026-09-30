@@ -12,15 +12,15 @@ extern u8 D_80141518_pocketSubtitle[];
 extern u8 D_80141560_cardSubtitle[];
 extern u8 D_80141584_monkeyBookSubtitle[];
 
-s32 MemCard_DrawMenuTitle_8013FB60(s32 arg0) {
+s32 MemCard_DrawMenuTitle_8013FB60(s32 menu) {
     u8 *p;
     Elem *e;
 
-    MemCard_DrawText_80136000(&D_801414AC_menuTitles[arg0 * 0x24],
-                  ((Elem *)(D_801414AC_menuTitles - 4))[arg0].unk0,
-                  ((Elem *)(D_801414AC_menuTitles - 4))[arg0].unk2, 1);
+    MemCard_DrawText_80136000(&D_801414AC_menuTitles[menu * 0x24],
+                  ((Elem *)(D_801414AC_menuTitles - 4))[menu].unk0,
+                  ((Elem *)(D_801414AC_menuTitles - 4))[menu].unk2, 1);
 
-    switch (arg0) {
+    switch (menu) {
     case 0:
         p = D_80141518_pocketSubtitle;
         e = (Elem *)(p - 4);

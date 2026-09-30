@@ -20,17 +20,17 @@ typedef struct Task {
 extern Game D_800EC410_game;
 extern void Sound_PlaySE_800878D0(s32 arg0, Task *arg1);
 
-s32 Gimmick_PathMoverUpdate_8013E4A8(Task *arg0) {
-    RoomObj *ent;
+s32 Gimmick_PathMoverUpdate_8013E4A8(Task *e) {
+    RoomObj *obj;
 
-    ent = D_800EC410_game.roomObjs + arg0->unk04;
-    if (arg0->unk02 == 1) {
-        if (ent->unk32 >= (s32)(arg0->unk0C * 2)) {
-            ent->flags = (ent->flags & 0xFFF0) | 1;
-            arg0->unk02 = 2;
+    obj = D_800EC410_game.roomObjs + e->unk04;
+    if (e->unk02 == 1) {
+        if (obj->unk32 >= (s32)(e->unk0C * 2)) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            e->unk02 = 2;
         }
-        if (ent->unk32 == (s32)(arg0->unk16 * 2)) {
-            Sound_PlaySE_800878D0(0x2A, arg0);
+        if (obj->unk32 == (s32)(e->unk16 * 2)) {
+            Sound_PlaySE_800878D0(0x2A, e);
         }
     }
     return 0;

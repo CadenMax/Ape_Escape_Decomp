@@ -34,14 +34,14 @@ extern void MemCard_ThreadStop_80141AE4(void);
 extern void Card_Request_80010000(s32, s32);
 
 s32 MemCard_RunMenu_80136ED8(void) {
-    Unk8 sp10;
-    s16 var_s2;
+    Unk8 rect;
+    s16 nextMode;
     s32 temp;
     s32 idx;
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_8013A9EC_clearRect;
+    rect = D_8013A9EC_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
 
@@ -70,12 +70,12 @@ s32 MemCard_RunMenu_80136ED8(void) {
         temp = MemCard_MenuUpdate_80137454();
         if (temp >= 0) {
             switch (temp) {
-            case 0: var_s2 = 0x16; break;
-            case 1: var_s2 = 0xE; break;
-            case 2: var_s2 = 0x1C; break;
-            case 3: var_s2 = 0xD; break;
+            case 0: nextMode = 0x16; break;
+            case 1: nextMode = 0xE; break;
+            case 2: nextMode = 0x1C; break;
+            case 3: nextMode = 0xD; break;
             }
-            /* Repeated store preserves GCC loop-invariant scheduling. */
+            // Repeated store preserves GCC loop-invariant scheduling.
             D_8013AF8E_fadeState = 2;
             D_8013AF8E_fadeState = 2;
         }
@@ -88,10 +88,10 @@ s32 MemCard_RunMenu_80136ED8(void) {
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
-    D_800EC410_game.gameMode = var_s2;
+    D_800EC410_game.gameMode = nextMode;
     MemCard_ThreadStop_80141AE4();
     Card_Request_80010000(9, 0);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     return 0;
 }

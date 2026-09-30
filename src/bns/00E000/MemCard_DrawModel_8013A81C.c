@@ -23,12 +23,12 @@ typedef struct { u8 pad[0xE]; u16 count; } Header;
 typedef struct { Header *header; CVECTOR *colors; void *data; } Model;
 extern void Model_EmitPrims_800180D8(void *a, void *b, MATRIX *c);
 
-void MemCard_DrawModel_8013A81C(SVECTOR *pos, void *arg1, Model *arg2, s32 arg3) {
+void MemCard_DrawModel_8013A81C(SVECTOR *pos, void *rot, Model *model, s32 light) {
     MATRIX m;
     VECTOR scale;
     Scratch *sp = (Scratch *)0x1F800000;
 
-    void *data = arg2->data;
+    void *data = model->data;
     s32 count, i;
     CVECTOR *colors;
     CVECTOR *dst = (CVECTOR *)0x1F800000;
@@ -37,18 +37,18 @@ void MemCard_DrawModel_8013A81C(SVECTOR *pos, void *arg1, Model *arg2, s32 arg3)
     sp->unk_3C6 = 0;
     sp->unk_3C4 = 0;
     Matrix_Identity_8004639C(&m);
-    func_80030BF0(arg1, &m);
+    func_80030BF0(rot, &m);
     scale = D_8013ADF8_modelScale;
     func_80030E80(&m, &scale);
     m.t[2] = pos->vz;
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    RoomModel_Project_8001610C(arg2, &m, &D_800E7DC0_projVerts);
-    count = arg2->header->count;
-    colors = arg2->colors;
+    RoomModel_Project_8001610C(model, &m, &D_800E7DC0_projVerts);
+    count = model->header->count;
+    colors = model->colors;
     for (i = 0; i < count; i++) {
-        gte_ldirv(arg3, 0, 0);
+        gte_ldirv(light, 0, 0);
         gte_ldrgb(&colors[i]);
         gte_cc();
         gte_strgb(&dst[i]);

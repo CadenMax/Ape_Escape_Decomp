@@ -4,13 +4,13 @@
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_FallingFloorInit_80140CF8(SpawnEntry *arg0) {
-    RoomObj *e = &D_800EC410_game.roomObjs[arg0->roomObj];
+s32 Gimmick_FallingFloorInit_80140CF8(SpawnEntry *g) {
+    RoomObj *e = &D_800EC410_game.roomObjs[g->roomObj];
 
     e->flags = (e->flags & 0xFFF0) | 1;
     e->baseY = e->y;
-    arg0->state = 0;
-    arg0->unk6 = 0;
-    arg0->unk14 = 0;
+    g->state = 0;
+    g->unk6 = 0;
+    g->unk14 = 0;
     return 0;
 }

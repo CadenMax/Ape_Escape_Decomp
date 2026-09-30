@@ -15,17 +15,17 @@ extern void Zako_DropItems_8005218C(Zako *);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern u8 D_80141254_type1ADeathChunks[];
 
-void ZakoAI_Type1A_Die_8013DE6C(Zako *arg0) {
-    Struct8 sp10;
-    Struct8 sp18;
+void ZakoAI_Type1A_Die_8013DE6C(Zako *self) {
+    Struct8 pos;
+    Struct8 posTmp;
 
-    func_800A3820(&sp18, 0, 8);
-    sp18.unk0 = arg0->posX;
-    sp18.unk2 = arg0->posY;
-    sp18.unk4 = arg0->posZ;
-    sp10 = sp18;
-    Effect_SpawnChunks_80070310(&sp10, D_80141254_type1ADeathChunks);
-    Obj_PlaySE_80055424(arg0, 0x4D);
-    Zako_DropItems_8005218C(arg0);
-    Zako_Kill_80051EB8(arg0, 1);
+    func_800A3820(&posTmp, 0, 8);
+    posTmp.unk0 = self->posX;
+    posTmp.unk2 = self->posY;
+    posTmp.unk4 = self->posZ;
+    pos = posTmp;
+    Effect_SpawnChunks_80070310(&pos, D_80141254_type1ADeathChunks);
+    Obj_PlaySE_80055424(self, 0x4D);
+    Zako_DropItems_8005218C(self);
+    Zako_Kill_80051EB8(self, 1);
 }

@@ -1,18 +1,18 @@
 #include "ctx.h"
 
-void Cutscene_ClearWords_8013AB38(s32 *arg0, s32 arg1) {
-    s32 *var_a0;
-    s32 temp_a1;
-    s32 var_v1;
+void Cutscene_ClearWords_8013AB38(s32 *dst, s32 size) {
+    s32 *p;
+    s32 n;
+    s32 i;
 
-    var_a0 = arg0;
-    temp_a1 = arg1 >> 2;
-    var_v1 = 0;
-    if (temp_a1 > 0) {
+    p = dst;
+    n = size >> 2;
+    i = 0;
+    if (n > 0) {
         do {
-            *var_a0 = 0;
-            var_v1 += 1;
-            var_a0 += 1;
-        } while (var_v1 < temp_a1);
+            *p = 0;
+            i += 1;
+            p += 1;
+        } while (i < n);
     }
 }

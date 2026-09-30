@@ -26,14 +26,14 @@ extern Gadgets D_800F51E0_gadgets;
 
 extern s32 func_8002E540(s32);
 
-s32 MemCard_PocketSetState_8013CD3C(s32 arg0, s32 arg1) {
+s32 MemCard_PocketSetState_8013CD3C(s32 state, s32 arg1) {
     s32 i;
     s32 *p;
     s32 *q;
     Unk394C *u;
 
-    D_8013AF7E_state = arg0;
-    switch (arg0) {
+    D_8013AF7E_state = state;
+    switch (state) {
     case 21:
         D_8013F2C8_downloadStartTime = func_8002E540(-1);
         break;

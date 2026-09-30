@@ -4,16 +4,16 @@
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void ZakoAI_Type28_SpawnEffect_8013DC70(Zako *);
 
-s32 ZakoAI_Type28_CheckAttacked_8013DEF8(Zako *arg0) {
-    u32 temp_v1;
+s32 ZakoAI_Type28_CheckAttacked_8013DEF8(Zako *z) {
+    u32 hitType;
 
-    Zako_TurnToPlayer_8005698C(arg0);
-    temp_v1 = arg0->contact >> 0x1C;
-    if (temp_v1 == 6) {
-        arg0->state = (s8) temp_v1;
-        arg0->anim = 0;
-        arg0->animFrame = *arg0->animTable;
-        ZakoAI_Type28_SpawnEffect_8013DC70(arg0);
+    Zako_TurnToPlayer_8005698C(z);
+    hitType = z->contact >> 0x1C;
+    if (hitType == 6) {
+        z->state = (s8) hitType;
+        z->anim = 0;
+        z->animFrame = *z->animTable;
+        ZakoAI_Type28_SpawnEffect_8013DC70(z);
         return 1;
     }
     return 0;

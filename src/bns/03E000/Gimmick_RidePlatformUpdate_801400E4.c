@@ -28,57 +28,57 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Gimmick_RidePlatformStepPath_80140368(RoomObj *);
 
 // D_800EC2F8_playerFloorObj is player.unk58, the room object Spike stands on.
-s32 Gimmick_RidePlatformUpdate_801400E4(Obj *arg0) {
-    RoomObj *ent;
+s32 Gimmick_RidePlatformUpdate_801400E4(Obj *g) {
+    RoomObj *obj;
     s16 idx;
 
-    idx = arg0->index;
-    ent = &D_800EC410_game.roomObjs[idx];
+    idx = g->index;
+    obj = &D_800EC410_game.roomObjs[idx];
 
-    switch (arg0->state) {
+    switch (g->state) {
     case 0:
         if (D_800EC2A0_player.posY >= -0xBFF && D_800EC2A0_player.posZ >= -0x1FFF) {
-            arg0->state = 2;
-            while (ent->unk32 < arg0->unkC * 2 + 1) {
-                Gimmick_RidePlatformStepPath_80140368(ent);
+            g->state = 2;
+            while (obj->unk32 < g->unkC * 2 + 1) {
+                Gimmick_RidePlatformStepPath_80140368(obj);
             }
-        } else if ((D_800EC2F8_playerFloorObj == arg0->index) && (arg0->unk6 == 0)) {
-            ent->flags = (ent->flags & 0xFFF0) | 2;
-            arg0->unk6 = 1;
-            arg0->state = 1;
-            Sound_PlaySEAt_80087AF8(0x80, ent);
-            arg0->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk6 != 0)) {
-            arg0->unk6 = 0;
+        } else if ((D_800EC2F8_playerFloorObj == g->index) && (g->unk6 == 0)) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            g->unk6 = 1;
+            g->state = 1;
+            Sound_PlaySEAt_80087AF8(0x80, obj);
+            g->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (g->unk6 != 0)) {
+            g->unk6 = 0;
         }
         break;
     case 1:
-        if (ent->unk32 >= arg0->unkC * 2 + 1) {
-            ent->flags = (ent->flags & 0xFFF0) | 1;
-            arg0->state = 2;
-            Sound_PlaySEAt_80087AF8(0x80, ent);
-            Sound_StopSE_80088144(0x7C, arg0->unk16);
-            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->index);
+        if (obj->unk32 >= g->unkC * 2 + 1) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            g->state = 2;
+            Sound_PlaySEAt_80087AF8(0x80, obj);
+            Sound_StopSE_80088144(0x7C, g->unk16);
+            g->unk6 = (D_800EC2F8_playerFloorObj == g->index);
         }
         break;
     case 2:
-        if ((D_800EC2F8_playerFloorObj == idx) && (arg0->unk6 == 0)) {
-            ent->flags = (ent->flags & 0xFFF0) | 2;
-            arg0->state = 3;
-            arg0->unk6 = 1;
-            Sound_PlaySEAt_80087AF8(0x80, ent);
-            arg0->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk6 != 0)) {
-            arg0->unk6 = 0;
+        if ((D_800EC2F8_playerFloorObj == idx) && (g->unk6 == 0)) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            g->state = 3;
+            g->unk6 = 1;
+            Sound_PlaySEAt_80087AF8(0x80, obj);
+            g->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (g->unk6 != 0)) {
+            g->unk6 = 0;
         }
         break;
     case 3:
-        if (ent->unk32 == 1) {
-            ent->flags = (ent->flags & 0xFFF0) | 1;
-            arg0->state = 0;
-            Sound_PlaySEAt_80087AF8(0x80, ent);
-            Sound_StopSE_80088144(0x7C, arg0->unk16);
-            arg0->unk6 = (D_800EC2F8_playerFloorObj == arg0->index);
+        if (obj->unk32 == 1) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            g->state = 0;
+            Sound_PlaySEAt_80087AF8(0x80, obj);
+            Sound_StopSE_80088144(0x7C, g->unk16);
+            g->unk6 = (D_800EC2F8_playerFloorObj == g->index);
         }
         break;
     }

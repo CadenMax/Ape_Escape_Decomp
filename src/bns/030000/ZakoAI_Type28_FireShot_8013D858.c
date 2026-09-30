@@ -19,24 +19,24 @@ extern s32 ZakoAI_Type28_FindFreeShot_8013D81C(Zako *);
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
 
-void ZakoAI_Type28_FireShot_8013D858(Zako *arg0, s32 arg1, s16 arg2) {
+void ZakoAI_Type28_FireShot_8013D858(Zako *z, s32 height, s16 dist) {
     s32 idx;
     Unk8013F2A0 *p;
     s16 sn;
     s16 cs;
 
-    idx = ZakoAI_Type28_FindFreeShot_8013D81C(arg0);
+    idx = ZakoAI_Type28_FindFreeShot_8013D81C(z);
     if (idx != -1) {
         p = &D_8013F2A0_type28Shots[idx];
-        sn = func_8002FC40(arg0->heading);
-        cs = func_8002FB70(arg0->heading);
-        p->unk0 = arg0->posX + ((sn * arg2) >> 12);
-        p->unk2 = arg0->posY - arg1;
-        p->unk4 = arg0->posZ + ((cs * arg2) >> 12);
+        sn = func_8002FC40(z->heading);
+        cs = func_8002FB70(z->heading);
+        p->unk0 = z->posX + ((sn * dist) >> 12);
+        p->unk2 = z->posY - height;
+        p->unk4 = z->posZ + ((cs * dist) >> 12);
         p->unk6 = sn / 48;
         p->unkA = cs / 48;
         p->unk8 = -0x28;
         p->unkC = p->unkC + 1;
-        p->unkE = arg0->slot;
+        p->unkE = z->slot;
     }
 }

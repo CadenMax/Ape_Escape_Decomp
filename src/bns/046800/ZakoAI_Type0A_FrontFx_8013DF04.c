@@ -10,12 +10,12 @@ typedef struct Pos3 {
 extern void Effect_Spawn_80069918(int, Pos3 *);
 extern void Obj_PlaySE_80055424(Zako *, int);
 
-void ZakoAI_Type0A_FrontFx_8013DF04(Zako *arg0) {
-    Pos3 sp10;
+void ZakoAI_Type0A_FrontFx_8013DF04(Zako *z) {
+    Pos3 pos;
 
-    sp10.x = arg0->posX + ((s32) (arg0->dir.vx * 0x19) >> 9);
-    sp10.z = -0x8E4;
-    sp10.y = arg0->posZ + ((s32) (arg0->dir.vz * 0x19) >> 9);
-    Effect_Spawn_80069918(0x100, &sp10);
-    Obj_PlaySE_80055424(arg0, 0xA3);
+    pos.x = z->posX + ((s32) (z->dir.vx * 0x19) >> 9);
+    pos.z = -0x8E4;
+    pos.y = z->posZ + ((s32) (z->dir.vz * 0x19) >> 9);
+    Effect_Spawn_80069918(0x100, &pos);
+    Obj_PlaySE_80055424(z, 0xA3);
 }

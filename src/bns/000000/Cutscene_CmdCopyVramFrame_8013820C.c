@@ -28,7 +28,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern void func_8002B3A0(u8 *, Rect *, s32, s32);
 
-void Cutscene_CmdCopyVramFrame_8013820C(s32 arg0, Arg *arg1) {
+void Cutscene_CmdCopyVramFrame_8013820C(s32 cmd, Arg *args) {
     Rect r;
     Pos pos;
     u8 *prim;
@@ -36,8 +36,8 @@ void Cutscene_CmdCopyVramFrame_8013820C(s32 arg0, Arg *arg1) {
     Tag *ot;
     s32 d;
 
-    r = arg1->r;
-    d = arg1->n;
+    r = args->r;
+    d = args->n;
     prim = D_800EC410_game.prim;
     D_800EC410_game.prim = prim;
     pos = *(Pos *)&r;

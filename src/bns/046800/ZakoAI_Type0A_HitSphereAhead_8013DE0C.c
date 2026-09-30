@@ -9,11 +9,11 @@ typedef struct Vec3s {
 
 extern void Zako_AddHitSphereNear_80058240(Zako *, s16, s16, s16, s16, s16, s16);
 
-void ZakoAI_Type0A_HitSphereAhead_8013DE0C(Zako *e, s32 arg1, s32 arg2) {
-    Vec3s sv;
+void ZakoAI_Type0A_HitSphereAhead_8013DE0C(Zako *z, s32 dist, s32 radius) {
+    Vec3s pos;
 
-    sv.vx = e->posX + ((e->dir.vx * arg1) >> 12);
-    sv.vy = e->posY;
-    sv.vz = e->posZ + ((e->dir.vz * arg1) >> 12);
-    Zako_AddHitSphereNear_80058240(e, arg2, sv.vx, sv.vy, sv.vz, e->attack, e->collFlags);
+    pos.vx = z->posX + ((z->dir.vx * dist) >> 12);
+    pos.vy = z->posY;
+    pos.vz = z->posZ + ((z->dir.vz * dist) >> 12);
+    Zako_AddHitSphereNear_80058240(z, radius, pos.vx, pos.vy, pos.vz, z->attack, z->collFlags);
 }

@@ -14,10 +14,10 @@ extern void ZakoAI_Type28_LoadShotModel_8013FF84(s32 arg0, u8 *arg1, s32 arg2);
 extern void Zako_AddFrameHook_800575A8(void *arg0);
 extern void ZakoAI_Type28_UpdateShots_801403C0(void);
 
-void ZakoAI_Type28_InitShots_801400EC(s32 arg0) {
+void ZakoAI_Type28_InitShots_801400EC(s32 z) {
     s32 i;
 
-    ZakoAI_Type28_LoadShotModel_8013FF84(arg0, D_80141240_type28ShotModel, 0x83);
+    ZakoAI_Type28_LoadShotModel_8013FF84(z, D_80141240_type28ShotModel, 0x83);
     for (i = 7; i >= 0; i--) {
         D_801411A0_type28Shots[i].unkC = 0;
     }

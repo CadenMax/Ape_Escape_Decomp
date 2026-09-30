@@ -14,8 +14,8 @@ extern void Text_SetPos_8008DE90(s32, s32);
 extern void Cutscene_DrawString_8013ADB0(u8 *, s32);
 extern void func_8008DAB0(s32, s32, s32);
 
-// The dispatcher passes the packet pointer as arg0, so the u16 [from, to] range test in Cutscene_FindText never matches and no text is drawn as shipped.
-void Cutscene_CmdDrawText_8013AB60(u32 arg0) {
+// The dispatcher passes the packet pointer as id, so the u16 [from, to] range test in Cutscene_FindText never matches and no text is drawn as shipped.
+void Cutscene_CmdDrawText_8013AB60(u32 id) {
     u8 *s;
     u8 *base;
     u8 *text;
@@ -28,7 +28,7 @@ void Cutscene_CmdDrawText_8013AB60(u32 arg0) {
     n = ((MenuEntry *)base)[idx].count;
     text = base + (((MenuEntry *)base)[idx].off - 4);
 
-    D_8013C780_textIdx = Cutscene_FindText_8013AD08(arg0);
+    D_8013C780_textIdx = Cutscene_FindText_8013AD08(id);
     if (D_8013C780_textIdx < 0) {
         return;
     }

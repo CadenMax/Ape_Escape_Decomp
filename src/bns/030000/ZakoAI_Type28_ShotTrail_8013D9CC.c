@@ -8,11 +8,11 @@ typedef struct Unk8013D9CC {
     short unk4;
 } Unk8013D9CC;
 
-void ZakoAI_Type28_ShotTrail_8013D9CC(Unk8013D9CC *arg0) {
-    short sp[3];
+void ZakoAI_Type28_ShotTrail_8013D9CC(Unk8013D9CC *shot) {
+    short pos[3];
 
-    sp[0] = arg0->unk0;
-    sp[1] = arg0->unk2;
-    sp[2] = arg0->unk4;
-    Effect_Spawn_80069918(4, sp);
+    pos[0] = shot->unk0;
+    pos[1] = shot->unk2;
+    pos[2] = shot->unk4;
+    Effect_Spawn_80069918(4, pos);
 }

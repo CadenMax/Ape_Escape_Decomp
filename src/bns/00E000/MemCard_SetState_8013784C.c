@@ -54,7 +54,7 @@ extern void MemCard_FormatNumber_80137C9C(s32, u8 *);
 extern void MemCard_NameEntryInit_8013B570(void);
 
 // Sets the file-screen state D_8013AF7E_state; the message shown for each state is in docs/memory-card.md.
-s32 MemCard_SetState_8013784C(s32 arg0, s32 arg1) {
+s32 MemCard_SetState_8013784C(s32 state, s32 arg1) {
     s32 i;
     s32 j;
     s16 v;
@@ -62,8 +62,8 @@ s32 MemCard_SetState_8013784C(s32 arg0, s32 arg1) {
     Player *q;
     u8 t0, t1;
 
-    D_8013AF7E_state = arg0;
-    switch (arg0) {
+    D_8013AF7E_state = state;
+    switch (state) {
     case 1:
         j = 1;
         D_8013AF78 = arg1;

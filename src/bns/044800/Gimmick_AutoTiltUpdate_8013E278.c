@@ -24,45 +24,45 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s16 TiltPanel_UpdateBox_80092404(Arg0 *, RoomObj *);
 extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
-s32 Gimmick_AutoTiltUpdate_8013E278(Arg0 *arg0) {
-    RoomObj *e;
+s32 Gimmick_AutoTiltUpdate_8013E278(Arg0 *e) {
+    RoomObj *obj;
     s32 state;
 
-    e = D_800EC410_game.roomObjs + arg0->unk4;
-    switch (arg0->unk2) {
+    obj = D_800EC410_game.roomObjs + e->unk4;
+    switch (e->unk2) {
     case 0:
-        arg0->unk16 -= arg0->unk14;
-        if (arg0->unk16 < 0) {
-            arg0->unk16 = 0;
-            arg0->unk2 = 1;
-            arg0->unk6 = 0;
+        e->unk16 -= e->unk14;
+        if (e->unk16 < 0) {
+            e->unk16 = 0;
+            e->unk2 = 1;
+            e->unk6 = 0;
         }
         break;
     case 1:
-        arg0->unk6++;
-        if (arg0->unk12 < arg0->unk6) {
-            arg0->unk2 = 2;
+        e->unk6++;
+        if (e->unk12 < e->unk6) {
+            e->unk2 = 2;
             if (D_800EC2A0_player.posX >= 0 || D_800EC2A0_player.posZ < -0x7FF) {
-                Sound_PlaySEAt_80087AF8(0xB2, e);
+                Sound_PlaySEAt_80087AF8(0xB2, obj);
             }
         }
         break;
     case 2:
-        arg0->unk16 += arg0->unkE;
-        if (arg0->unkA < arg0->unk16) {
-            arg0->unk16 = arg0->unkA;
-            arg0->unk2 = 0;
+        e->unk16 += e->unkE;
+        if (e->unkA < e->unk16) {
+            e->unk16 = e->unkA;
+            e->unk2 = 0;
         }
         break;
     }
 
 done:
-    e->shape = TiltPanel_UpdateBox_80092404(arg0, e);
-    if (arg0->unkA / 2 < arg0->unk16) {
-        e->colFlags = 0xE;
+    obj->shape = TiltPanel_UpdateBox_80092404(e, obj);
+    if (e->unkA / 2 < e->unk16) {
+        obj->colFlags = 0xE;
     } else {
-        e->colFlags = 6;
+        obj->colFlags = 6;
     }
-    RoomModel_RotateByDir_80091CE4(3, arg0->unkC, arg0->unk16);
+    RoomModel_RotateByDir_80091CE4(3, e->unkC, e->unk16);
     return 0;
 }

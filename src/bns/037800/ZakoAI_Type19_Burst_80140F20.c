@@ -11,14 +11,14 @@ typedef struct {
 extern void *func_800A3820(void *dst, int c, int n);
 extern void Effect_BigBurst_8006B37C(Vec3s *v);
 
-void ZakoAI_Type19_Burst_80140F20(Zako *arg0) {
-    Vec3s sp10;
-    Vec3s sp18;
+void ZakoAI_Type19_Burst_80140F20(Zako *z) {
+    Vec3s pos;
+    Vec3s v;
 
-    func_800A3820(&sp18, 0, 8);
-    sp18.x = arg0->posX;
-    sp18.y = arg0->posY;
-    sp18.z = arg0->posZ;
-    sp10 = sp18;
-    Effect_BigBurst_8006B37C(&sp10);
+    func_800A3820(&v, 0, 8);
+    v.x = z->posX;
+    v.y = z->posY;
+    v.z = z->posZ;
+    pos = v;
+    Effect_BigBurst_8006B37C(&pos);
 }

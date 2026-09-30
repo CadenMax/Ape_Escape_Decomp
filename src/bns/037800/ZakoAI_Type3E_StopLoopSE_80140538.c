@@ -7,6 +7,6 @@ typedef struct Unk80140538 {
 
 extern void Sound_FreeLoopSlot_800881F8(s32);
 
-void ZakoAI_Type3E_StopLoopSE_80140538(Unk80140538 *arg0) {
-    Sound_FreeLoopSlot_800881F8(arg0->unk7C);
+void ZakoAI_Type3E_StopLoopSE_80140538(Unk80140538 *z) {
+    Sound_FreeLoopSlot_800881F8(z->unk7C);
 }

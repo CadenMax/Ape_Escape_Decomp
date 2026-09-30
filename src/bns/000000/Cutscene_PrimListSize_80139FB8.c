@@ -7,20 +7,20 @@ typedef struct {
     u8 unk3;
 } UnkEntry;
 
-s32 Cutscene_PrimListSize_80139FB8(UnkEntry *arg0, s32 arg1) {
+s32 Cutscene_PrimListSize_80139FB8(UnkEntry *list, s32 n) {
     s32 i;
     s32 total;
     u8 count;
 
     i = 0;
     total = 0;
-    if (arg1 > 0) {
+    if (n > 0) {
         do {
-            count = arg0->unk1;
+            count = list->unk1;
             i++;
             total += count;
-            arg0 += count;
-        } while (i < arg1);
+            list += count;
+        } while (i < n);
     }
     return total;
 }

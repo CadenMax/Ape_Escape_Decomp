@@ -85,8 +85,8 @@ extern void Pad_Update_80013254(s32);
 extern void Cutscene_EndInGame_80137950(s32, u8 *);
 
 // In-game scene table D_8013C2B4_inGameScenes (0x28 bytes): +0 HED file id (0x1C6-0x1CB, 0x1CE, 0x1CC, ...), +4 ring sectors 0x1E, +8 flags (bit 1 XA audio), +0xC end frame, +0x10 CdlFILE filled by Cd_FilePos.
-s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
-    u16 *sp10;
+s32 Cutscene_PlayInGame_801372A8(s32 scene) {
+    u16 *cmds;
     s32 sp14;
     s16 sp18;
     s16 sp1A;
@@ -113,12 +113,12 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
         func_800A3800(D_8013C0EC_strDemoError);
         func_800A37E0(1);
     }
-    Cd_FilePos_80012C0C(D_8013C2B4_inGameScenes[arg0].unk10, D_8013C2B4_inGameScenes[arg0].unk0);
+    Cd_FilePos_80012C0C(D_8013C2B4_inGameScenes[scene].unk10, D_8013C2B4_inGameScenes[scene].unk0);
     mode = 0x120;
     Cutscene_SetLetterboxClip_801378D8();
     Cutscene_StreamInit_80136000(0, 0);
     Cutscene_LoadObjects_8013998C(D_800F5B60_cutsceneReq.unk8);
-    switch (arg0) {
+    switch (scene) {
     case 1:
     case 3:
     case 8:
@@ -135,18 +135,18 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
     if (D_800F5B60_cutsceneReq.unkC != 0) {
         Cutscene_LoadText_8013A910(D_800F5B60_cutsceneReq.unkC);
     }
-    if (arg0 == 6) {
+    if (scene == 6) {
         D_8013C228_cmdSetCameraHandler = Cutscene_CmdSetCameraScaled_80138114;
     }
-    if ((D_8013C2B4_inGameScenes[arg0].unk8 >> 1) & 1) {
+    if ((D_8013C2B4_inGameScenes[scene].unk8 >> 1) & 1) {
         mode |= 0x48;
         Cutscene_SetXAChannel_80136ED0(1);
     }
     Sound_SetCDVolume_80086320(-1);
     while (func_8002431C(0xC, 0, 0) == 0) {
     }
-    Cutscene_StreamStart_8013644C(func_80025C80(func_80025D84(D_8013C2B4_inGameScenes[arg0].unk10) + 5, D_8013C2B4_inGameScenes[arg0].unk10), mode);
-    if (Cutscene_StreamNext_80136E68(&sp10, &sp14) != 0) {
+    Cutscene_StreamStart_8013644C(func_80025C80(func_80025D84(D_8013C2B4_inGameScenes[scene].unk10) + 5, D_8013C2B4_inGameScenes[scene].unk10), mode);
+    if (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
         do { do { Cutscene_EndInGame_80137950(x, buf); } while (0); } while (0);
         return 1;
     }
@@ -163,7 +163,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
     D_800EC410_game.frame = 1;
     while (1) {
         Gfx_SwapBuffers_8005DF78();
-        p = sp10;
+        p = cmds;
         while (*p != 0) {
             D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
             p += *p;
@@ -182,9 +182,9 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
         if (D_8013C2C0 != 0 && D_800EC410_game.frame >= D_8013C2C0) {
             goto fail;
         }
-        func_80025ED0(sp10);
+        func_80025ED0(cmds);
         D_800EC410_game.frame++;
-        while (Cutscene_StreamNext_80136E68(&sp10, &sp14) != 0) {
+        while (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
         }
         if (flag) {
             n = cnt >> 1;
@@ -193,8 +193,8 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
             do {
                 func_80025F80(&sp18, &sp1A);
                 if (sp1A >= 4) {
-                    func_80025ED0(sp10);
-                    while (Cutscene_StreamNext_80136E68(&sp10, &sp14) != 0) {
+                    func_80025ED0(cmds);
+                    while (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
                     }
                 }
             } while (--n);

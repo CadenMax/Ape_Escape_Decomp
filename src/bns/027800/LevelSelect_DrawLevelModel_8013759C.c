@@ -21,15 +21,15 @@ typedef struct { u8 pad[0xE]; u16 count; } Header;
 typedef struct { Header *header; CVECTOR *colors; void *data; } Model;
 extern void Model_EmitPrims_800180D8(void *a, void *b, MATRIX *c);
 
-// Draws a lit model at `pos` with rotation `arg1`; arg3 scales its vertex
+// Draws a lit model at `pos` with rotation `rot`; shade scales its vertex
 // colours through the GTE (0x1000 = full, the level select passes 0x200 to dim
 // locked levels). LevelSelect_DrawLevelModel_8013759C and LevelSelect_DrawModel_801376F0 differ only in the byte
 // written to scratchpad 0x1F8003F4 (0 vs 1); its effect is unknown.
-void LevelSelect_DrawLevelModel_8013759C(SVECTOR *pos, void *arg1, Model *arg2, s32 arg3) {
+void LevelSelect_DrawLevelModel_8013759C(SVECTOR *pos, void *rot, Model *model, s32 shade) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;
 
-    void *data = arg2->data;
+    void *data = model->data;
     s32 count, i;
     CVECTOR *colors;
     CVECTOR *dst = (CVECTOR *)0x1F800000;
@@ -41,13 +41,13 @@ void LevelSelect_DrawLevelModel_8013759C(SVECTOR *pos, void *arg1, Model *arg2, 
     m.t[2] = pos->vz;
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;
-    func_80030BF0(arg1, &m);
+    func_80030BF0(rot, &m);
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    RoomModel_Project_8001610C(arg2, &m, &D_800E7DC0_projVerts);
-    count = arg2->header->count;
-    colors = arg2->colors;
+    RoomModel_Project_8001610C(model, &m, &D_800E7DC0_projVerts);
+    count = model->header->count;
+    colors = model->colors;
     for (i = 0; i < count; i++) {
-        gte_ldirv(arg3, 0, 0);
+        gte_ldirv(shade, 0, 0);
         gte_ldrgb(&colors[i]);
         gte_cc();
         gte_strgb(&dst[i]);

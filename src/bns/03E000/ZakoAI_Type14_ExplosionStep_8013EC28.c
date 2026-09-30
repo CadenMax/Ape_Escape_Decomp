@@ -10,15 +10,15 @@ typedef struct Vec3s {
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_AddHitSphereNear_80058240(Zako *, s16, s16, s16, s32, s32, s32);
 
-s32 ZakoAI_Type14_ExplosionStep_8013EC28(Zako *arg0, s32 arg1, s32 arg2) {
-    Vec3s rot;
+s32 ZakoAI_Type14_ExplosionStep_8013EC28(Zako *self, s32 steps, s32 step) {
+    Vec3s pos;
 
-    if (arg2 == 2) {
-        Obj_PlaySE_80055424(arg0, 0x79);
+    if (step == 2) {
+        Obj_PlaySE_80055424(self, 0x79);
     }
-    rot.x = arg0->rootTrans[0];
-    rot.y = arg0->rootTrans[1];
-    rot.z = arg0->rootTrans[2];
-    Zako_AddHitSphereNear_80058240(arg0, (s16)((arg2 * 0x118) / arg1), rot.x, rot.y, rot.z, arg0->attack, arg0->collFlags);
-    return arg2 == arg1;
+    pos.x = self->rootTrans[0];
+    pos.y = self->rootTrans[1];
+    pos.z = self->rootTrans[2];
+    Zako_AddHitSphereNear_80058240(self, (s16)((step * 0x118) / steps), pos.x, pos.y, pos.z, self->attack, self->collFlags);
+    return step == steps;
 }

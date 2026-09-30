@@ -23,11 +23,11 @@ typedef struct Obj {
 
 extern void RoomModel_Bind_80015C54(Obj *);
 
-void Cutscene_BindRoomModel_80139EC4(Obj *arg0) {
+void Cutscene_BindRoomModel_80139EC4(Obj *obj) {
     Sub *sub;
 
-    RoomModel_Bind_80015C54(arg0);
-    sub = arg0->unk0;
+    RoomModel_Bind_80015C54(obj);
+    sub = obj->unk0;
     sub->unk8 = sub->unkE;
-    arg0->unk18 = arg0->unk4;
+    obj->unk18 = obj->unk4;
 }

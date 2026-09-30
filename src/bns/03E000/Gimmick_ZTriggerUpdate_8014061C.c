@@ -7,23 +7,23 @@ extern s32 D_800EC2CC_playerPosZ;
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_ZTriggerUpdate_8014061C(SpawnEntry *arg0) {
-    SpawnEntry *slot;
+s32 Gimmick_ZTriggerUpdate_8014061C(SpawnEntry *g) {
+    SpawnEntry *target;
     RoomObj *obj;
-    s32 idx;
-    s32 idx2;
+    s32 targetIdx;
+    s32 modelIdx;
 
-    if (arg0->state == 0 && arg0->unk8 < D_800EC2CC_playerPosZ) {
-        idx = arg0->unkA;
-        arg0->state = 1;
-        if (idx >= 0) {
-            slot = &D_800EC410_game.spawnEntries[idx];
-            obj = &D_800EC410_game.roomObjs[slot->roomObj];
-            if (slot->state == 1) {
-                slot->state = 2;
-                idx2 = obj->model;
-                if (idx2 >= 0) {
-                    D_800B4E24_roomModels[idx2].areaMask = 0xFFFF;
+    if (g->state == 0 && g->unk8 < D_800EC2CC_playerPosZ) {
+        targetIdx = g->unkA;
+        g->state = 1;
+        if (targetIdx >= 0) {
+            target = &D_800EC410_game.spawnEntries[targetIdx];
+            obj = &D_800EC410_game.roomObjs[target->roomObj];
+            if (target->state == 1) {
+                target->state = 2;
+                modelIdx = obj->model;
+                if (modelIdx >= 0) {
+                    D_800B4E24_roomModels[modelIdx].areaMask = 0xFFFF;
                 }
             }
         }

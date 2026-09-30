@@ -28,30 +28,30 @@ extern void MemCard_StartCheck_80137DC0(s32);
 extern void MemCard_ThreadStart_80141A40();
 
 s32 MemCard_MenuInit_8013730C(void) {
-    Color3 sp10;
-    Color3 sp18;
+    Color3 caughtText;
+    Color3 totalText;
     s32 flag;
     s16 id;
     ColorPair *ptr;
 
     flag = Save_LevelStatus_80096660(0x18) > 0;
     id = MemCard_TotalMonkeyCount_80137424();
-    MemCard_FormatNumber_80137C9C(Save_TotalMonkeysCaught_80096390(0), &sp10);
+    MemCard_FormatNumber_80137C9C(Save_TotalMonkeysCaught_80096390(0), &caughtText);
     if (flag != 0) {
-        MemCard_FormatNumber_80137C9C(id, &sp18);
+        MemCard_FormatNumber_80137C9C(id, &totalText);
     } else {
         u8 c = 0x7F;
-        sp18.r = c;
-        sp18.g = c;
-        sp18.b = 0;
+        totalText.r = c;
+        totalText.g = c;
+        totalText.b = 0;
     }
     ptr = MemCard_GetMonkeyBookText_8013FC50();
-    ptr->a.r = sp10.r;
-    ptr->a.g = sp10.g;
-    ptr->a.b = sp10.b;
-    ptr->b.r = sp18.r;
-    ptr->b.g = sp18.g;
-    ptr->b.b = sp18.b;
+    ptr->a.r = caughtText.r;
+    ptr->a.g = caughtText.g;
+    ptr->a.b = caughtText.b;
+    ptr->b.r = totalText.r;
+    ptr->b.g = totalText.g;
+    ptr->b.b = totalText.b;
     ptr->b.pad = 0;
     D_8013AF7A_actionCursor = 1;
     D_8013AFA0_carouselAngle = -0x200;

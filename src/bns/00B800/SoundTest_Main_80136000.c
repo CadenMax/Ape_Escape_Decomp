@@ -29,13 +29,13 @@ extern void func_80028870(void *, s32, s32, s32);
 // runs SoundTest_Update each frame until it returns < 0, then sets the next
 // game mode D_800EC410_game+0x8128 to 3.
 s32 SoundTest_Main_80136000(void) {
-    Unk8 sp10;
+    Unk8 rect;
     s32 idx;
 
-    sp10 = D_80136A80_clearRect;
+    rect = D_80136A80_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;

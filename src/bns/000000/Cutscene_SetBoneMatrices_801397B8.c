@@ -20,13 +20,13 @@ extern void Cutscene_BuildMatrix_801396E4(Unk20 *, s16 *, s32);
 extern void func_8002FF70(Unk20 *, Unk20 *, Unk20 *);
 extern void Model_ProjectVerts_80016A80(Arg1 *);
 
-void Cutscene_SetBoneMatrices_801397B8(s16 *arg0, Arg1 *arg1, s32 arg2) {
+void Cutscene_SetBoneMatrices_801397B8(s16 *bones, Arg1 *obj, s32 hasScale) {
     s32 i;
-    s32 n = arg2 * 3 + 6;
+    s32 n = hasScale * 3 + 6;
 
-    for (i = 0; i < arg1->unk0->unk4; i++, arg0 += n) {
-        Cutscene_BuildMatrix_801396E4(&D_800E9D40[i], arg0, arg2);
+    for (i = 0; i < obj->unk0->unk4; i++, bones += n) {
+        Cutscene_BuildMatrix_801396E4(&D_800E9D40[i], bones, hasScale);
         func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D40[i], &D_800E9D40[i]);
     }
-    Model_ProjectVerts_80016A80(arg1);
+    Model_ProjectVerts_80016A80(obj);
 }

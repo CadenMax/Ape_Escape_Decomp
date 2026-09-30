@@ -15,27 +15,27 @@ extern void Obj_PlaySE_80055424(Zako *, int);
 extern void Zako_TakeDamage_800525C0(Zako *, Unk8013E688 *);
 extern void Zako_LoadModel_80052058(Zako *, int);
 
-void ZakoAI_Type4E_CheckHit_8013E688(Zako *arg0) {
-    u16 sp10[3];
-    Unk8013E688 *temp;
+void ZakoAI_Type4E_CheckHit_8013E688(Zako *z) {
+    u16 pos[3];
+    Unk8013E688 *shape;
 
-    if ((arg0->contact >> 0x1C) == 0xB) {
-        temp = Collision_GetShape_800721D0((u16) arg0->contact & 0xFFF);
-        sp10[0] = temp->unk0;
-        sp10[1] = temp->unk4;
-        sp10[2] = temp->unk8;
-        Effect_Hit_8006B42C(sp10);
-        Obj_PlaySE_80055424(arg0, 0xB7);
-        Zako_TakeDamage_800525C0(arg0, Collision_GetShape_800721D0((u16) arg0->contact & 0xFFF));
-        arg0->hitFlash = 0x14;
-        if (arg0->life == 0) {
-            arg0->state = 6;
-            arg0->anim = 4;
-            arg0->animFrame = arg0->animTable[8];
-            Zako_LoadModel_80052058(arg0, 0x78);
-            Obj_PlaySE_80055424(arg0, 0xB8);
+    if ((z->contact >> 0x1C) == 0xB) {
+        shape = Collision_GetShape_800721D0((u16) z->contact & 0xFFF);
+        pos[0] = shape->unk0;
+        pos[1] = shape->unk4;
+        pos[2] = shape->unk8;
+        Effect_Hit_8006B42C(pos);
+        Obj_PlaySE_80055424(z, 0xB7);
+        Zako_TakeDamage_800525C0(z, Collision_GetShape_800721D0((u16) z->contact & 0xFFF));
+        z->hitFlash = 0x14;
+        if (z->life == 0) {
+            z->state = 6;
+            z->anim = 4;
+            z->animFrame = z->animTable[8];
+            Zako_LoadModel_80052058(z, 0x78);
+            Obj_PlaySE_80055424(z, 0xB8);
         } else {
-            Obj_PlaySE_80055424(arg0, 0xB6);
+            Obj_PlaySE_80055424(z, 0xB6);
         }
     }
 }

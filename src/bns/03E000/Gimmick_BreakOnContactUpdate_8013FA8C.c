@@ -19,7 +19,7 @@ extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Effect_Break_8006AAC0(RoomObj *, s32, s32);
 
-s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *arg0) {
+s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *g) {
     s16 idx;
     RoomObj *a;
     RoomObj *b;
@@ -27,11 +27,11 @@ s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *arg0) {
     s32 dy;
     s32 dz;
 
-    idx = arg0->unk0A;
+    idx = g->unk0A;
     if (idx >= 0 &&
-        (a = D_800EC410_game.roomObjs + arg0->unk04,
+        (a = D_800EC410_game.roomObjs + g->unk04,
          b = D_800EC410_game.roomObjs + idx,
-         arg0->unk02 == 0)) {
+         g->unk02 == 0)) {
         dx = b->x - a->x;
         if (((dx < 0) ? -dx : dx) >= a->sizeX) {
             return 0;
@@ -47,7 +47,7 @@ s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *arg0) {
             return 0;
         }
 
-        arg0->unk02 = 1;
+        g->unk02 = 1;
         Camera_Shake_80048A20(0);
         Pad_Vibrate_8001418C(0, 1, 3);
 

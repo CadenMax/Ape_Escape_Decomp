@@ -11,14 +11,14 @@ extern void Effect_SpawnChunks_80070310(SVECTOR *, Unk80141200 *);
 extern void Zako_ShakeCamera_800553EC(Zako *, int);
 extern void Obj_PlaySE_80055424(Zako *, int);
 
-void ZakoAI_Type36_WreckFx_8013F9D4(Zako *arg0) {
-    SVECTOR sp10;
+void ZakoAI_Type36_WreckFx_8013F9D4(Zako *z) {
+    SVECTOR pos;
 
-    sp10.vx = arg0->posX;
-    sp10.vy = arg0->posY - 0x64;
-    sp10.vz = arg0->posZ;
-    Effect_SpawnChunks_80070310(&sp10, &D_80141200_type36WreckChunks[0]);
-    Effect_SpawnChunks_80070310(&sp10, &D_80141200_type36WreckChunks[1]);
-    Zako_ShakeCamera_800553EC(arg0, 0);
-    Obj_PlaySE_80055424(arg0, 0x79);
+    pos.vx = z->posX;
+    pos.vy = z->posY - 0x64;
+    pos.vz = z->posZ;
+    Effect_SpawnChunks_80070310(&pos, &D_80141200_type36WreckChunks[0]);
+    Effect_SpawnChunks_80070310(&pos, &D_80141200_type36WreckChunks[1]);
+    Zako_ShakeCamera_800553EC(z, 0);
+    Obj_PlaySE_80055424(z, 0x79);
 }

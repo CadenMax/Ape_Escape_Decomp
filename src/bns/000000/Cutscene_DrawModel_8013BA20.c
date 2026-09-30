@@ -37,14 +37,14 @@ typedef struct UnkEC060 {
 extern UnkEC060 D_800EC060;
 extern void Model_EmitPrims_800180D8(void *, void *, void *);
 
-void Cutscene_DrawModel_8013BA20(void *arg0, void *arg1, UnkBA20 *arg2, UnkBA20Arg3 *arg3) {
+void Cutscene_DrawModel_8013BA20(void *ot, void *verts, UnkBA20 *obj, UnkBA20Arg3 *params) {
     ScratchBA20 *s;
     CVECTOR *src;
     void *p;
     s32 i;
     UnkBA20 *a;
 
-    a = arg2;
+    a = obj;
     s = (ScratchBA20 *)0x1F800000;
     p = a->unk8;
     src = a->unk4;
@@ -56,8 +56,8 @@ void Cutscene_DrawModel_8013BA20(void *arg0, void *arg1, UnkBA20 *arg2, UnkBA20A
     }
     s->unk3C0 = D_800EC060.unk24;
     s->unk3C2 = D_800EC060.unk28;
-    s->unk3C6 = arg3->unk0;
-    s->unk3C4 = arg3->unk2;
-    s->unk3F4 = arg3->unk4;
-    Model_EmitPrims_800180D8(arg0, p, arg1);
+    s->unk3C6 = params->unk0;
+    s->unk3C4 = params->unk2;
+    s->unk3F4 = params->unk4;
+    Model_EmitPrims_800180D8(ot, p, verts);
 }

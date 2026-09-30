@@ -80,14 +80,14 @@ extern void func_800965BC(u16);
 
 // Era intro, shown once per era (Room_Kind bit in D_800DFEB8_briefedEras) before the first briefing.
 s32 Briefing_Intro_80136A1C(void) {
-    Unk8 sp10;
+    Unk8 rect;
     s32 n;
     s32 k;
 
-    sp10 = D_8013AE30_clearRect;
+    rect = D_8013AE30_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_8002FB10(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060.unk24 = 0;

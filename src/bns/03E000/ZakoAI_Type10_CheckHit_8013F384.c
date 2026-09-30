@@ -9,14 +9,14 @@ typedef struct AnimEntry {
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
 
-s32 ZakoAI_Type10_CheckHit_8013F384(Zako *arg0) {
-    if ((arg0->contact >> 0x1C) == 0xB) {
-        arg0->flags.w = arg0->flags.w & 0xFF3FFFFF;
-        arg0->prevAnim = arg0->anim;
-        arg0->anim = arg0->hitAnim;
-        arg0->animFrame = ((AnimEntry *)arg0->animTable)[arg0->anim].unk0;
-        Zako_TakeHit_80052600(arg0);
-        Zako_PlayHitFX_80052884(arg0);
+s32 ZakoAI_Type10_CheckHit_8013F384(Zako *self) {
+    if ((self->contact >> 0x1C) == 0xB) {
+        self->flags.w = self->flags.w & 0xFF3FFFFF;
+        self->prevAnim = self->anim;
+        self->anim = self->hitAnim;
+        self->animFrame = ((AnimEntry *)self->animTable)[self->anim].unk0;
+        Zako_TakeHit_80052600(self);
+        Zako_PlayHitFX_80052884(self);
         return 1;
     }
     return 0;

@@ -34,10 +34,10 @@ extern void Zako_ApplyKnockback_8005242C(Zako *, Target *);
 extern void Zako_SpawnHitEffect_800573C0(Zako *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type1A_CheckHit_8013E020(Zako *arg0) {
+void ZakoAI_Type1A_CheckHit_8013E020(Zako *self) {
     Target *t;
 
-    if (arg0->state == 1 || arg0->state == 2) {
+    if (self->state == 1 || self->state == 2) {
         return;
     }
     if (D_801413F0_type20Stack.unk04 != 0) {
@@ -46,16 +46,16 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *arg0) {
     if (D_801413F0_type20Stack.unk00 == 2) {
         return;
     }
-    if ((arg0->contact >> 28) != 0xB) {
+    if ((self->contact >> 28) != 0xB) {
         return;
     }
-    t = Collision_GetShape_800721D0((u16)arg0->contact & 0xFFF);
+    t = Collision_GetShape_800721D0((u16)self->contact & 0xFFF);
     if ((t->unk24 & 0xFF00) == 0xD00) {
         return;
     }
-    Zako_TakeDamage_800525C0(arg0, t);
-    if (arg0->life == 0) {
-        Zako_ApplyKnockback_8005242C(arg0, t);
+    Zako_TakeDamage_800525C0(self, t);
+    if (self->life == 0) {
+        Zako_ApplyKnockback_8005242C(self, t);
         D_801413F0_type20Stack.unk00 = 2;
         D_801413F0_type20Stack.unk08 = 0;
         D_801413F0_type20Stack.unk0C = 0;
@@ -63,11 +63,11 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *arg0) {
     } else {
         D_801413F0_type20Stack.unk00 = 1;
     }
-    D_801413F0_type20Stack.unk10 = arg0->unk8F;
+    D_801413F0_type20Stack.unk10 = self->unk8F;
     D_801413F0_type20Stack.unk04 = 0x14;
     D_801413F0_type20Stack.unk14 = 1;
-    arg0->hitFlash = 0x14;
-    Zako_SpawnHitEffect_800573C0(arg0, (s16)(t->unk0 - arg0->posX), (s16)(t->unk4 - arg0->posY), (s16)(t->unk8 - arg0->posZ));
-    Obj_PlaySE_80055424(arg0, 0x15);
-    Obj_PlaySE_80055424(arg0, 0xB1);
+    self->hitFlash = 0x14;
+    Zako_SpawnHitEffect_800573C0(self, (s16)(t->unk0 - self->posX), (s16)(t->unk4 - self->posY), (s16)(t->unk8 - self->posZ));
+    Obj_PlaySE_80055424(self, 0x15);
+    Obj_PlaySE_80055424(self, 0xB1);
 }

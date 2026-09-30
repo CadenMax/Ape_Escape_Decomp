@@ -101,14 +101,14 @@ extern s32 Load_Poll_800116C0(void);
 // room." Then goes to mode 0x11 (training room, presumably). Reached from
 // the level select when LevelSelect_EntryKind_80097798 returns 2. Not yet seen at runtime.
 s32 NewGadget_Main_80136208(void) {
-    Unk8 sp10;
+    Unk8 rect;
     s32 k;
     s32 j;
 
-    sp10 = D_801388C0_clearRect;
+    rect = D_801388C0_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_8002FB10(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060.unk24 = 0;

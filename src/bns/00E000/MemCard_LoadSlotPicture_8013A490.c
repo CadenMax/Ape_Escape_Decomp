@@ -26,7 +26,7 @@ extern s32 MemCard_SlotLastLevel_801399FC(s32);
 extern void func_8002AE38(TRect *rect, u32 *data);
 extern void func_800A3800(char *fmt, u32 arg);
 
-s32 MemCard_LoadSlotPicture_8013A490(s32 arg0) {
+s32 MemCard_LoadSlotPicture_8013A490(s32 slotNo) {
     TRect4 rects;
     TRect rect2;
     u32 *p;
@@ -35,11 +35,11 @@ s32 MemCard_LoadSlotPicture_8013A490(s32 arg0) {
     s32 slot;
 
     rects = D_8013ADC8_slotPictureRects;
-    idx = (s16)arg0;
+    idx = (s16)slotNo;
     slot = MemCard_SlotLastLevel_801399FC(idx);
     slot = D_8013B01C_levelPicture[slot];
     rect2.x = 0x1C0;
-    rect2.y = arg0 + 0xFC;
+    rect2.y = slotNo + 0xFC;
     rect2.w = 0x100;
     rect2.h = 1;
 

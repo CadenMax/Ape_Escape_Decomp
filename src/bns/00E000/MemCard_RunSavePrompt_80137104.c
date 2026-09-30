@@ -28,14 +28,14 @@ extern void func_80028CE0(void *);
 extern void func_80028870(void *, s32, s32, s32);
 
 s32 MemCard_RunSavePrompt_80137104(void) {
-    Unk8 sp10;
-    s16 var_s2;
+    Unk8 rect;
+    s16 nextMode;
     s32 temp;
     s32 idx;
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_8013A9EC_clearRect;
+    rect = D_8013A9EC_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
 
@@ -69,9 +69,9 @@ s32 MemCard_RunSavePrompt_80137104(void) {
         MemCard_DrawBackground_80139A80();
         if (temp != 0) {
             if (temp == 2) {
-                var_s2 = 0;
+                nextMode = 0;
             } else {
-                var_s2 = 0xE;
+                nextMode = 0xE;
             }
             D_8013AF8E_fadeState = 2;
         }
@@ -83,8 +83,8 @@ s32 MemCard_RunSavePrompt_80137104(void) {
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
-    D_800EC410_game.gameMode = var_s2;
-    func_80028870(&sp10, 0, 0, 0);
+    D_800EC410_game.gameMode = nextMode;
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     return 0;
 }

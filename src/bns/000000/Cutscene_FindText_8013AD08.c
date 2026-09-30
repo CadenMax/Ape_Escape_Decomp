@@ -9,7 +9,7 @@ typedef struct {
 extern s32 D_8013C784_textCount;
 extern Entry *D_8013C7C8_textEntries;
 
-s32 Cutscene_FindText_8013AD08(u32 arg0) {
+s32 Cutscene_FindText_8013AD08(u32 id) {
     s32 i;
     s32 n;
     Entry *p;
@@ -19,7 +19,7 @@ s32 Cutscene_FindText_8013AD08(u32 arg0) {
         n = D_8013C784_textCount;
         p = D_8013C7C8_textEntries;
         do {
-            if ((arg0 >= p->unk0) && (arg0 <= p->unk2)) {
+            if ((id >= p->unk0) && (id <= p->unk2)) {
                 return i;
             }
             i++;

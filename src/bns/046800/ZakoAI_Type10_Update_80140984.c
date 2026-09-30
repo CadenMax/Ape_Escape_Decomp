@@ -26,74 +26,74 @@ extern void ZakoAI_Type10_StartReturn_8014061C(Zako *);
 extern void ZakoAI_Type10_ReturnToOrbit_80140718(Zako *);
 extern void Zako_PlayCycleSE_80054240(Zako *);
 
-void ZakoAI_Type10_Update_80140984(Zako *arg0) {
-    s32 temp;
-    u8 idx;
+void ZakoAI_Type10_Update_80140984(Zako *z) {
+    s32 y;
+    u8 anim;
 
-    if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->shadowSize = 0x32;
-        arg0->turnSpeed = 0x5B;
-        arg0->radius = 0x3C;
-        arg0->attack = 0x201;
-        arg0->collFlags = -0x7EFD;
-        arg0->viewRadius = 0x64;
-        arg0->hitAnim = 1;
-        arg0->drops = 1;
-        temp = (u16)arg0->homeY - 0xC8;
-        arg0->homeY = temp;
-        arg0->posY = (s16) temp;
-        arg0->anim = 0;
-        arg0->flags.w &= ~0x1000;
-        arg0->animFrame = ((AnimEntry *)arg0->animTable)->unk0;
-        Zako_InitOrbit_80055F3C(arg0, 8);
-        arg0->flags.w |= 8;
+    if (!((z->flags.w >> 3) & 1)) {
+        z->shadowSize = 0x32;
+        z->turnSpeed = 0x5B;
+        z->radius = 0x3C;
+        z->attack = 0x201;
+        z->collFlags = -0x7EFD;
+        z->viewRadius = 0x64;
+        z->hitAnim = 1;
+        z->drops = 1;
+        y = (u16)z->homeY - 0xC8;
+        z->homeY = y;
+        z->posY = (s16) y;
+        z->anim = 0;
+        z->flags.w &= ~0x1000;
+        z->animFrame = ((AnimEntry *)z->animTable)->unk0;
+        Zako_InitOrbit_80055F3C(z, 8);
+        z->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->radius);
-    if (ZakoAI_Type10_CheckSpikeHit_80140900(arg0) != 0) {
+    func_80058154(z, z->radius);
+    if (ZakoAI_Type10_CheckSpikeHit_80140900(z) != 0) {
         return;
     }
-    switch (arg0->state) {
+    switch (z->state) {
     case 1:
-        Zako_OrbitHome_80055E8C(arg0, 8);
-        Zako_ReturnToHomeY_80055BBC(arg0, 8);
-        ZakoAI_Type10_KeepAboveGround_801406F8(arg0);
-        if ((Obj_Countdown_800558AC(arg0, -1) == 0) && (Zako_SeesPlayer_800567D8(arg0, 0x168, -0x1000, 0x400) != 0)) {
-            ZakoAI_Type10_StartAttack_801406A8(arg0);
+        Zako_OrbitHome_80055E8C(z, 8);
+        Zako_ReturnToHomeY_80055BBC(z, 8);
+        ZakoAI_Type10_KeepAboveGround_801406F8(z);
+        if ((Obj_Countdown_800558AC(z, -1) == 0) && (Zako_SeesPlayer_800567D8(z, 0x168, -0x1000, 0x400) != 0)) {
+            ZakoAI_Type10_StartAttack_801406A8(z);
         }
         break;
     case 2:
-        Obj_TurnToward_8005687C(arg0, (s16) (D_800EC2A0_player.posX - arg0->posX), (s16) (D_800EC2A0_player.posZ - arg0->posZ), 0, 0x1000);
-        if ((s32) arg0->animFrame >= (s32) (((AnimEntry *)arg0->animTable)[arg0->anim].unk2 - 0xA)) {
-            arg0->state = 3;
-            arg0->unkA8 = 0;
-            arg0->flags.w |= 0x10000;
-            arg0->unkBC = D_800EC2A0_player.posX;
-            arg0->unkC0 = D_800EC2A0_player.posZ;
-            arg0->unkBE = D_800EC2A0_player.posY - 0xC8;
-            arg0->unk8F = 0;
+        Obj_TurnToward_8005687C(z, (s16) (D_800EC2A0_player.posX - z->posX), (s16) (D_800EC2A0_player.posZ - z->posZ), 0, 0x1000);
+        if ((s32) z->animFrame >= (s32) (((AnimEntry *)z->animTable)[z->anim].unk2 - 0xA)) {
+            z->state = 3;
+            z->unkA8 = 0;
+            z->flags.w |= 0x10000;
+            z->unkBC = D_800EC2A0_player.posX;
+            z->unkC0 = D_800EC2A0_player.posZ;
+            z->unkBE = D_800EC2A0_player.posY - 0xC8;
+            z->unk8F = 0;
         }
         break;
     case 3:
-        if (arg0->unk8F < 3) {
-            arg0->unk8F = arg0->unk8F + 1;
-            if (arg0->unk8F == 3) {
-                Obj_PlaySE_80055424(arg0, 0xA6);
+        if (z->unk8F < 3) {
+            z->unk8F = z->unk8F + 1;
+            if (z->unk8F == 3) {
+                Obj_PlaySE_80055424(z, 0xA6);
             }
         }
-        ZakoAI_Type10_Dive_801407DC(arg0);
-        if (Zako_GetGroundY_80056C78(arg0, 0, 0, 0) < arg0->posY) {
-            ZakoAI_Type10_StartReturn_8014061C(arg0);
+        ZakoAI_Type10_Dive_801407DC(z);
+        if (Zako_GetGroundY_80056C78(z, 0, 0, 0) < z->posY) {
+            ZakoAI_Type10_StartReturn_8014061C(z);
         } else {
-            idx = arg0->anim;
-            if (((u32) arg0->animFrame >= (u32) ((AnimEntry *)arg0->animTable)[idx].unk2) && (idx == 2)) {
-                arg0->anim = 4;
-                arg0->animFrame = ((AnimEntry *)arg0->animTable)[4].unk0;
+            anim = z->anim;
+            if (((u32) z->animFrame >= (u32) ((AnimEntry *)z->animTable)[anim].unk2) && (anim == 2)) {
+                z->anim = 4;
+                z->animFrame = ((AnimEntry *)z->animTable)[4].unk0;
             }
         }
         break;
     case 4:
-        ZakoAI_Type10_ReturnToOrbit_80140718(arg0);
+        ZakoAI_Type10_ReturnToOrbit_80140718(z);
         break;
     }
-    Zako_PlayCycleSE_80054240(arg0);
+    Zako_PlayCycleSE_80054240(z);
 }

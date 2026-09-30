@@ -13,26 +13,26 @@ typedef struct Ent {
 extern Game D_800EC410_game;
 extern void EventCam_Start_8004D3BC(s32, Ent *);
 
-s32 Gimmick_CamOnTriggerUpdate_8013D9A4(Ent *arg0) {
-    s16 temp_a0;
-    s32 temp_v1;
-    s32 idx;
-    SpawnEntry *p;
+s32 Gimmick_CamOnTriggerUpdate_8013D9A4(Ent *e) {
+    s16 trigIdx;
+    s32 state;
+    s32 offset;
+    SpawnEntry *trigger;
 
-    temp_a0 = arg0->unk8;
-    if (temp_a0 < 0) {
+    trigIdx = e->unk8;
+    if (trigIdx < 0) {
         return 0;
     }
-    if (arg0->unk2 != 0) {
+    if (e->unk2 != 0) {
         return 0;
     }
-    p = D_800EC410_game.spawnEntries;
-    idx = temp_a0 * 24;
-    p = (SpawnEntry *)((u8 *)p + idx);
-    temp_v1 = p->state;
-    if (temp_v1 == 1) {
-        arg0->unk2 = temp_v1;
-        EventCam_Start_8004D3BC(arg0->unkA - 1, arg0);
+    trigger = D_800EC410_game.spawnEntries;
+    offset = trigIdx * 24;
+    trigger = (SpawnEntry *)((u8 *)trigger + offset);
+    state = trigger->state;
+    if (state == 1) {
+        e->unk2 = state;
+        EventCam_Start_8004D3BC(e->unkA - 1, e);
         D_800EC410_game.freezeFlags = 3;
     }
     return 0;

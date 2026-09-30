@@ -12,37 +12,37 @@ extern void ZakoAI_Type50_Die_8013EFDC(Zako *);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 
 // ZAKO type 0x50: one of the two parts of type 0x4E (side unk8F), riding the parent's attach point and acting on the parent's state.
-void ZakoAI_Type50_Update_8013F71C(Zako *arg0) {
-    Zako *p;
+void ZakoAI_Type50_Update_8013F71C(Zako *z) {
+    Zako *body;
 
-    p = &D_800E6A20_zako[arg0->parent];
-    if (!((arg0->flags.w >> 3) & 1)) {
-        ZakoAI_Type50_Init_8013F608(arg0);
-        arg0->flags.w |= 8;
+    body = &D_800E6A20_zako[z->parent];
+    if (!((z->flags.w >> 3) & 1)) {
+        ZakoAI_Type50_Init_8013F608(z);
+        z->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->radius);
-    ZakoAI_Type50_FollowParent_8013F56C(arg0, p);
-    switch (p->state) {
+    func_80058154(z, z->radius);
+    ZakoAI_Type50_FollowParent_8013F56C(z, body);
+    switch (body->state) {
     case 2:
-        arg0->size = 10;
+        z->size = 10;
         break;
     case 7:
-        ZakoAI_Type50_Attack_8013F448(arg0, p, 0x1B, 0x23);
-        ZakoAI_Type50_CheckHit_8013F020(arg0);
+        ZakoAI_Type50_Attack_8013F448(z, body, 0x1B, 0x23);
+        ZakoAI_Type50_CheckHit_8013F020(z);
         break;
     case 8:
-        ZakoAI_Type50_Attack_8013F448(arg0, p, 0x18, 0x50);
-        ZakoAI_Type50_CheckHit_8013F020(arg0);
+        ZakoAI_Type50_Attack_8013F448(z, body, 0x18, 0x50);
+        ZakoAI_Type50_CheckHit_8013F020(z);
         break;
     case 4:
-        Zako_EnableCollision_80051DEC(arg0);
-        ZakoAI_Type50_CheckHit_8013F020(arg0);
+        Zako_EnableCollision_80051DEC(z);
+        ZakoAI_Type50_CheckHit_8013F020(z);
         break;
     case 5:
-        ZakoAI_Type50_CheckHit_8013F020(arg0);
+        ZakoAI_Type50_CheckHit_8013F020(z);
         break;
     case 6:
-        ZakoAI_Type50_Die_8013EFDC(arg0);
+        ZakoAI_Type50_Die_8013EFDC(z);
         break;
     }
 }

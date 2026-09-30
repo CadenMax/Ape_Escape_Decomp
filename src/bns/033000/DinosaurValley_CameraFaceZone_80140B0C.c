@@ -26,10 +26,10 @@ extern void Camera_EaseAt_80047578(Entity *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Entity *, s32, s32, s32);
 
 // A camera script selects it with op 23 (CameraActor.unk3 = 10). When the eye comes within 1400 of the aim point, it also moves the actor's eye and at X/Z onto that line.
-void DinosaurValley_CameraFaceZone_80140B0C(Entity *arg0) {
+void DinosaurValley_CameraFaceZone_80140B0C(Entity *cam) {
     SVECTOR pos;
     SVECTOR dir;
-    SVECTOR sp20;
+    SVECTOR delta;
     SVECTOR sp28;
     SVECTOR *sc = (SVECTOR *)0x1F800000;
     s32 dist;
@@ -39,7 +39,7 @@ void DinosaurValley_CameraFaceZone_80140B0C(Entity *arg0) {
     sc[2].vx = D_800EC2A0_player.posX;
     sc[2].vy = D_800EC2A0_player.posY;
     sc[2].vz = D_800EC2A0_player.posZ;
-    Camera_GetAimPoint_8004B914(arg0, 2, &pos);
+    Camera_GetAimPoint_8004B914(cam, 2, &pos);
     dir.vy = 0;
     dir.vx = pos.vx - sc[2].vx;
     dir.vz = pos.vz - sc[2].vz;
@@ -47,9 +47,9 @@ void DinosaurValley_CameraFaceZone_80140B0C(Entity *arg0) {
     func_800A3820(&sp28, 0, 8);
     sp28.vx = sc[2].vx - pos.vx;
     sp28.vz = sc[2].vz - pos.vz;
-    *(Bytes8 *)&sp20 = *(Bytes8 *)&sp28;
+    *(Bytes8 *)&delta = *(Bytes8 *)&sp28;
     scale = 2000;
-    dist = func_800303E0(sp20.vx * sp20.vx + sp20.vz * sp20.vz);
+    dist = func_800303E0(delta.vx * delta.vx + delta.vz * delta.vz);
     if (dist >= 1001) {
         scale = dist * 2;
     }
@@ -62,17 +62,17 @@ void DinosaurValley_CameraFaceZone_80140B0C(Entity *arg0) {
     sc[0].vx = pos.vx - ((dir.vx * scale) >> 12);
     sc[0].vy = sc[2].vy - 0x35C;
     sc[0].vz = pos.vz - ((dir.vz * scale) >> 12);
-    Camera_EaseAt_80047578(arg0, 8, 8, 8);
-    Camera_EaseEye_80047484(arg0, 8, 0x10, 8);
+    Camera_EaseAt_80047578(cam, 8, 8, 8);
+    Camera_EaseEye_80047484(cam, 8, 0x10, 8);
     func_800A3820(&sp28, 0, 8);
-    sp28.vx = arg0->unkA - pos.vx;
-    sp28.vz = arg0->unkE - pos.vz;
-    *(Bytes8 *)&sp20 = *(Bytes8 *)&sp28;
-    len = func_80030200(&sp20, &sp20);
+    sp28.vx = cam->unkA - pos.vx;
+    sp28.vz = cam->unkE - pos.vz;
+    *(Bytes8 *)&delta = *(Bytes8 *)&sp28;
+    len = func_80030200(&delta, &delta);
     if (len < 1960000) {
-        arg0->unk12 = (pos.vx + sp20.vx * 350) >> 12;
-        arg0->unk16 = (pos.vz + sp20.vz * 350) >> 12;
-        arg0->unkA = (pos.vx + sp20.vx * 1400) >> 12;
-        arg0->unkE = (pos.vz + sp20.vz * 1400) >> 12;
+        cam->unk12 = (pos.vx + delta.vx * 350) >> 12;
+        cam->unk16 = (pos.vz + delta.vz * 350) >> 12;
+        cam->unkA = (pos.vx + delta.vx * 1400) >> 12;
+        cam->unkE = (pos.vz + delta.vz * 1400) >> 12;
     }
 }
