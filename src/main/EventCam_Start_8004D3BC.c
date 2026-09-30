@@ -14,7 +14,7 @@ extern u8 D_800A4E90[];
 
 extern void func_800A3800(u8 *);
 extern void EventCam_Load_8004D154(s32);
-extern void func_8005DD58(void);
+extern void StageClock_Stop_8005DD58(void);
 
 // Starts event camera `arg0` from the room's table (32-byte entries at
 // D_800E6990_cameraCtl+0x60, count +0x68); a bad id prints "Illegal EventCam ID.".
@@ -28,5 +28,5 @@ void EventCam_Start_8004D3BC(s32 arg0) {
     EventCam_Load_8004D154((s32)(D_800E6990_cameraCtl.eventCams + (arg0 * 32)));
     D_800B8D80.unk29 = 0;
     D_800B8D80.unk26 = arg0;
-    func_8005DD58();
+    StageClock_Stop_8005DD58();
 }

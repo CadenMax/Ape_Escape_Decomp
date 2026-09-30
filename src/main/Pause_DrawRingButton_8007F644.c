@@ -27,7 +27,7 @@ extern u8 D_800F4D60[];
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 Pause_ButtonEnabled_800820C4(s32);
-extern void func_800207D4(void *, void *, void *, void *);
+extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 
 // Draws face-button i of the pause ring at (x, y); called four times per
 // frame by Pause_Run.
@@ -108,6 +108,6 @@ s32 Pause_DrawRingButton_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
         sp18.y = 0;
         sp18.z = 0;
     }
-    func_800207D4(&D_800F4D60[arg2 * 16], &sp10, &sp18, sp20);
+    Model_DrawScreen_800207D4(&D_800F4D60[arg2 * 16], &sp10, &sp18, sp20);
     return D_800EC414;
 }

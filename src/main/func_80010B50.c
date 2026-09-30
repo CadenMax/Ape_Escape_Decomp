@@ -24,6 +24,7 @@ extern u8 D_800E6980[];
 extern u8 D_800F51E0_gadgets[];
 extern Player D_800EC2A0_player;
 
+// // Allocates 0x7800 bytes (func_8008C0E0) into D_800A8B30 and D_800A8290_rooms[arg0].unk0->unk1C, then zeroes the 8 monkeys, the player, 16 zako slots, the camera block, D_800E6980 and the gadgets. Callers: Title_Main, DebugMinigameMenu_Main.
 s32 func_80010B50(s32 arg0) {
     void *temp;
     s32 i;

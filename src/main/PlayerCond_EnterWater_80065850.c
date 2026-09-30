@@ -14,7 +14,7 @@ extern u8 D_800E69D6;
 extern void Gadget_StopSounds_8007A1E0(s32);
 extern void Player_SplashIn_8006B8A8(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
-extern void func_80099E00(void);
+extern void Radar_ResetGadget_80099E00(void);
 
 s32 PlayerCond_EnterWater_80065850(void) {
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xC0 ||
@@ -32,7 +32,7 @@ s32 PlayerCond_EnterWater_80065850(void) {
         if (D_800E69D6 == 1)
             Camera_EndSlingshotAim_8004B530();
         if (D_800EC2A0_player.heldGadget == 2)
-            func_80099E00();
+            Radar_ResetGadget_80099E00();
         return 1;
     }
     return 0;

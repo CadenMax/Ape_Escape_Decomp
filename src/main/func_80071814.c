@@ -73,10 +73,10 @@ extern StructF4E70 D_800F4E70;
 extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SetMode_8007B3D4(s32 arg0);
-extern void func_80012C0C(Struct10 *arg0, u16 arg1);
+extern void Cd_FilePos_80012C0C(Struct10 *arg0, u16 arg1);
 extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern u8 *Mem_Smalloc_8008C17C();
-extern void func_80012360(s32 arg0, void *arg1, void *arg2, void *arg3);
+extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, void *arg3);
 extern void Camera_EndRadarView_80048768(void);
 extern s32 MsgWin_IsOpen_8008E01C(void);
 extern void MsgWin_Open_8008DFCC(void);
@@ -84,7 +84,7 @@ extern s32 func_80025D84(Struct10 *);
 extern void func_80025C80(s32, Struct25C80 *);
 extern void Camera_ExitLook_80048450(void);
 
-// Triggered by gimmick func_80091258 when Spike comes near/touches it. Types 0/1: allocates 0x800 bytes, reads CD file 0x14 + arg1 (func_80012C0C/func_80012360), Game_Transition(3), Player_SetMode(0xB) (freeze), plays the model's 0x1D-frame animation. Type 2: spawns three func_80083B78(1, …) items 0x140 above it (90-frame cooldown). SE 0xF. Probably the in-level hint objects; not confirmed.
+// Triggered by gimmick MessageObj_Update_80091258 when Spike comes near/touches it. Types 0/1: allocates 0x800 bytes, reads CD file 0x14 + arg1 (Cd_FilePos_80012C0C/Cd_Queue_80012360), Game_Transition(3), Player_SetMode(0xB) (freeze), plays the model's 0x1D-frame animation. Type 2: spawns three func_80083B78(1, …) items 0x140 above it (90-frame cooldown). SE 0xF. Probably the in-level hint objects; not confirmed.
 void func_80071814(s32 arg0, s32 arg1) {
     Struct8 sp10;
     Struct25C80 sp18;
@@ -110,14 +110,14 @@ void func_80071814(s32 arg0, s32 arg1) {
         e->unk14 = 0x1D;
         g->unk144 = (s32)Mem_Smalloc_8008C17C(0x800);
         g->unk14A = 0;
-        func_80012C0C(&sp28, 0x14);
+        Cd_FilePos_80012C0C(&sp28, 0x14);
         func_80025C80(func_80025D84(&sp28) + arg1, &sp18);
         sp10.unk0 = 0x80;
-        func_80012360(0xE, &sp10, D_800E3994, 0);
+        Cd_Queue_80012360(0xE, &sp10, D_800E3994, 0);
         sp18.unk4 = g->unk144;
         sp18.unk8 = 1;
-        func_80012360(2, &sp18, D_800E3994, 0);
-        func_80012360(0x20, &sp18, D_800E3994, (u8 *)D_800BBDF4 + 0x66);
+        Cd_Queue_80012360(2, &sp18, D_800E3994, 0);
+        Cd_Queue_80012360(0x20, &sp18, D_800E3994, (u8 *)D_800BBDF4 + 0x66);
         g->unk149 = 1;
         Game_Transition_8005D130(3, 0, 0);
         h = (StructE3950 *)((u8 *)D_800E3994 - 0x44);

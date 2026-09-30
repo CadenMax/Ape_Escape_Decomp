@@ -51,7 +51,7 @@ extern s32 (*D_800B21E8[])(RoomObj *, s32 *, s32 *);
 extern Game D_800EC410;
 extern RCCar D_800F5AE0_rcCar;
 extern s32 func_80073A5C(s16, s16, s16, s16);
-extern void func_8009954C(void);
+extern void RCCar_Remove_8009954C(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern int abs(int);
@@ -161,7 +161,7 @@ s32 Collision_PushOut_800734B0(s32 arg0, Mover *o) {
         if (arg0 == 2 && (abs(acc[0]) >= 0x61 || abs(acc[2]) >= 0x61)) {
             acc[2] = 0;
             acc[0] = 0;
-            func_8009954C();
+            RCCar_Remove_8009954C();
             Sound_PlaySE_800878D0(0x79);
             sv.vx = D_800F5AE0_rcCar.posX;
             sv.vy = D_800F5AE0_rcCar.posY;

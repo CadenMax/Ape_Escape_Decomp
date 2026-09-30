@@ -70,9 +70,9 @@ extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, Player *);
-extern void func_8001486C(s16 *, MATRIX *);
+extern void Matrix_FromDir_8001486C(s16 *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_800161E0(Model *, MATRIX *, s32 *);
+extern void Model_ProjectRigid_800161E0(Model *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(DrawBuf *, s32 *, Model *);
 
 void PlayerShots_Update_800857CC(void) {
@@ -198,13 +198,13 @@ void PlayerShots_Update_800857CC(void) {
             break;
         }
         if (e->unk12 != 6) {
-            func_8001486C(&e->unk4->unk1C, &m);
+            Matrix_FromDir_8001486C(&e->unk4->unk1C, &m);
             m.t[0] = e->unkC;
             m.t[1] = e->unkE;
             m.t[2] = e->unk10;
             func_8002FF70(&m, &m2, &m);
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-            { Model *mp; s32 k; k = D_800B2A2C[e->unk12]; mp = D_800F4CF0; func_800161E0(&mp[k], &m, D_800E7DC0); }
+            { Model *mp; s32 k; k = D_800B2A2C[e->unk12]; mp = D_800F4CF0; Model_ProjectRigid_800161E0(&mp[k], &m, D_800E7DC0); }
             { Model_Draw_80017CF4((DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800F4CF0[D_800B2A2C[e->unk12]]); }
         }
     }

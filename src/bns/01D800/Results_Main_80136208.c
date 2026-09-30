@@ -65,18 +65,18 @@ extern u8 D_80139594[];
 extern s16 D_80139590;
 extern s16 D_80139592;
 
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_8002FB10(s32);
-extern void func_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Mem_Init_8008C0FC(void);
 extern void func_800286EC(s32);
 extern void Load_StartList_80011194(void *);
 extern void func_80138F8C(void);
 extern void func_80138B60(void);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 func_801368FC(void);
 extern void func_8002E540(s32);
 extern void func_80137CA4(void);
@@ -84,7 +84,7 @@ extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void Cd_Manage_800125B8(void);
-extern void func_8001231C(void);
+extern void Cd_StopXA_8001231C(void);
 extern void Sound_StopAndUnload_800870A8(s32);
 extern s32 Save_RaceFlags_80096590(s32);
 extern s32 func_80096648(s32);
@@ -104,11 +104,11 @@ s32 Results_Main_80136208(void) {
     s32 j;
 
     sp10 = D_801394C0;
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_8002FB10(0x148);
-    func_80015D78(0, 0, 0, 0);
+    Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060.unk24 = 0;
     D_800EC060.unk28 = 0x1000;
     D_800EC060.unk2C = 0x1000;
@@ -150,9 +150,9 @@ s32 Results_Main_80136208(void) {
     D_800EC410.db[0].draw.b0 = 0;
     func_80138B60();
     do {
-        func_80013254(0);
+        Pad_Update_80013254(0);
         D_800EC410.frame++;
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
         D_80139B70_textCursor.unk8 = (u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuffer) + 0x4080;
         if (func_801368FC() < 0) {
             break;
@@ -209,7 +209,7 @@ s32 Results_Main_80136208(void) {
     } while (D_80139590 != 4);
     func_800286EC(0);
     func_8002E540(0);
-    func_8001231C();
+    Cd_StopXA_8001231C();
     Sound_StopAndUnload_800870A8(1);
     if (D_80139592 != 0) {
         D_800EC410.room = 0xFF;

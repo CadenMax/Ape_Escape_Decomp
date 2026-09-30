@@ -43,11 +43,11 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void func_8013DB04(void *);
 extern void func_8013D500(Obj *, void *, s32, s32);
 extern void func_800A3820(void *, s32, s32);
-extern void func_8001F624(VECTOR *, s32, s32, s32);
-extern void func_8001486C(void *, MATRIX *);
+extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
+extern void Matrix_FromDir_8001486C(void *, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 extern void func_8002FF70(void *, MATRIX *, MATRIX *);
-extern void func_800161E0(void *, MATRIX *, void *);
+extern void Model_ProjectRigid_800161E0(void *, MATRIX *, void *);
 extern void Model_Draw_80017CF4(void *, void *, void *);
 
 void func_8013DF68(void *arg0) {
@@ -126,15 +126,15 @@ void func_8013DF68(void *arg0) {
             v.vy = p->pos.vy;
             v.vz = p->pos.vz;
             v2 = v;
-            func_8001F624(&v2, -0x1010, 0x80, 0);
-            func_8001486C(&D_801442D0[i].vel, &m);
+            Shadow_Draw_8001F624(&v2, -0x1010, 0x80, 0);
+            Matrix_FromDir_8001486C(&D_801442D0[i].vel, &m);
             v = T_80143250;
             func_80030E80(&m, &v);
             m.t[0] = p->pos.vx;
             m.t[1] = p->pos.vy;
             m.t[2] = p->pos.vz;
             func_8002FF70(D_800E7980_viewMatrix, &m, &m);
-            func_800161E0(D_800F4D00, &m, D_800E7DC0);
+            Model_ProjectRigid_800161E0(D_800F4D00, &m, D_800E7DC0);
             Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, D_800F4D00);
         }
     }

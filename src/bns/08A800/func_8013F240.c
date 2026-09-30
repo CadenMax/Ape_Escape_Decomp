@@ -37,7 +37,7 @@ extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void func_8013E9C8(Entry *, Q *, s32, s32);
-extern void func_8001F624(s32 *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 
 void func_8013F240(void) {
     SVECTOR v;
@@ -136,7 +136,7 @@ void func_8013F240(void) {
             e->unk62 = 0;
             e->unk64 = 0x1000;
             func_8013E9C8(e, &m, c, 0);
-            func_8001F624(&e->x, -0x1010, 0x100, 0);
+            Shadow_Draw_8001F624(&e->x, -0x1010, 0x100, 0);
         }
     }
 }

@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern int Sound_CalcPosVolume_80087D64(void *, short, short *);
-extern void func_800A3650(short, short, short);
+extern void Snd_SetSEVolScale_800A3650(short, short, short);
 
 int Sound_SetSEPosVolume_80087C0C(int unused, short channel, short value, void *position)
 {
@@ -10,9 +10,9 @@ int Sound_SetSEPosVolume_80087C0C(int unused, short channel, short value, void *
         return -1;
     }
     if (Sound_CalcPosVolume_80087D64(position, value, volumes)) {
-        func_800A3650(channel, volumes[0], volumes[1]);
+        Snd_SetSEVolScale_800A3650(channel, volumes[0], volumes[1]);
     } else {
-        func_800A3650(channel, 0, 0);
+        Snd_SetSEVolScale_800A3650(channel, 0, 0);
     }
     return 0;
 }

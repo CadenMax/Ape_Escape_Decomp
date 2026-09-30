@@ -71,7 +71,7 @@ extern void func_8013D500(u8 *, Obj *, s32, s16);
 extern void func_800A3820(void *, s32, s32);
 extern void func_8006D5A8(SVECTOR *);
 extern s32 func_8013E9C8(Obj *, VECTOR *, s32, s32);
-extern void func_8001F624(VECTOR *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 
 #define RAND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -262,6 +262,6 @@ void func_8013F8B8(void) {
             func_80030200(&o->vel, &o->rot);
         }
         func_8013E9C8(o, &sc, c, 0);
-        func_8001F624(&o->pos, -0x1010, 0x80, 0);
+        Shadow_Draw_8001F624(&o->pos, -0x1010, 0x80, 0);
     }
 }

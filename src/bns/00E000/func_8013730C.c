@@ -21,7 +21,7 @@ extern s16 D_80138388[];
 
 extern s32 Save_LevelStatus_80096660(s32);
 extern s16 func_80137424(void);
-extern s16 func_80096390(s32);
+extern s16 Save_TotalMonkeysCaught_80096390(s32);
 extern void func_80137C9C(s16, Color3 *);
 extern ColorPair *func_8013FC50(void);
 extern void func_80137DC0(s32);
@@ -36,7 +36,7 @@ s32 func_8013730C(void) {
 
     flag = Save_LevelStatus_80096660(0x18) > 0;
     id = func_80137424();
-    func_80137C9C(func_80096390(0), &sp10);
+    func_80137C9C(Save_TotalMonkeysCaught_80096390(0), &sp10);
     if (flag != 0) {
         func_80137C9C(id, &sp18);
     } else {

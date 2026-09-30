@@ -14,7 +14,7 @@ extern void Mem_Sfree_8008C144(void *);
 
 // Uploads a list of TIM images (id 0x10) to VRAM with LoadImage2 according to
 // their pixel mode; an unknown mode prints "Tim Pmode %d". Used by Load_Poll's
-// entry finisher (func_80011970), the boot sequence and cutscenes.
+// entry finisher (Load_HandleFile_80011970), the boot sequence and cutscenes.
 void Tim_LoadList_80068D70(u32 *p) {
     s32 n = 0;
     u32 id;

@@ -33,7 +33,7 @@ extern RoomModel *D_800B4E24;
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
-extern void func_800147F0(Scale *, void *);
+extern void Matrix_FromScale_800147F0(Scale *, void *);
 
 s32 func_80141CB4(Anim *arg0) {
     Scale sc;
@@ -97,7 +97,7 @@ s32 func_80141CB4(Anim *arg0) {
     sc.x = sc.z = 0x1000;
     sc.y = (arg0->unk12 << 12) / arg0->unk8;
     if (obj->model >= 0) {
-        func_800147F0(&sc, (MATRIX *)D_800B4E24[obj->model].mtx);
+        Matrix_FromScale_800147F0(&sc, (MATRIX *)D_800B4E24[obj->model].mtx);
     }
     return 0;
 }

@@ -56,7 +56,7 @@ extern s32 D_800EC2C4;
 
 extern void func_8002FCE0(Vec8 *, void *);
 extern void func_80030200(Vec8 *, Vec8 *);
-extern u32 func_800934D8(Vec2s *, Vec2s *, s16, Vec3l *);
+extern u32 Math_PointToLineXZ_800934D8(Vec2s *, Vec2s *, s16, Vec3l *);
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
@@ -97,7 +97,7 @@ s32 func_80140B84(Struct932A8 *arg0) {
     for (i = 0; i < 2; i++) {
         ang = arg0->unk6 + (i * 0x400);
         if (ang > 0x1000) ang -= 0x1000;
-        if (func_800934D8(&sp28, &sp30, -ang, &sp18) > arg0->unk10) continue;
+        if (Math_PointToLineXZ_800934D8(&sp28, &sp30, -ang, &sp18) > arg0->unk10) continue;
         if (sp18.d >= arg0->unkE) continue;
         sp10.unk0 = D_800EC2A0_player.posX - D_800B4E24[arg0->unkC].posX;
         sp10.unk2 = D_800EC2A0_player.posY - sp18.z;

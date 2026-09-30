@@ -30,7 +30,7 @@ extern s16 D_8013B010[];
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_8013A418(void);
 extern s32 func_8013A454(void);
-extern void func_80010000(s32, s32);
+extern void Card_Request_80010000(s32, s32);
 extern void func_8013784C(s32, s16);
 
 s32 func_80139FE0(void) {
@@ -107,7 +107,7 @@ s32 func_80139FE0(void) {
             } else if (D_8013AF8C != 0) {
                 sfx = 4;
             } else {
-                func_80010000(0, 0);
+                Card_Request_80010000(0, 0);
                 sfx = 6;
             }
         } else if (D_8013AF7A == 2) {

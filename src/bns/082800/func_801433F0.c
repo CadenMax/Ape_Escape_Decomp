@@ -25,13 +25,13 @@ extern Pad D_800E53E0;
 
 extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s16 *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
-extern void func_80014824(SVECTOR *, s32);
-extern void func_80014D90(void *);
+extern void Matrix_FromDirXZ_80014824(SVECTOR *, s32);
+extern void Anim_DecodeFrame_80014D90(void *);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_800308B0(s32, MATRIX *);
-extern void func_80015524(void *, s32);
+extern void Model_BuildBoneMats_80015524(void *, s32);
 extern void Model_ProjectVerts_80016A80(void *);
 extern void Model_Draw_80017CF4(void *, s32 *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -228,7 +228,7 @@ void func_801433F0(void) {
     D_800EC2A0_player.velX = D_800EC2A0_player.moveX;
     D_800EC2A0_player.velZ = D_800EC2A0_player.moveZ;
     D_800EC2A0_player.unk118 = D_800EC2A0_player.moveY;
-    func_80014824(&D_800EC2A0_player.dir, a->boneMats);
+    Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, a->boneMats);
     a->posX = D_800EC2A0_player.posX;
     a->posY = D_800EC2A0_player.posY + (func_8002FB70(D_800EC410.frame << 6) >> 9);
     a->posZ = D_800EC2A0_player.posZ;
@@ -241,17 +241,17 @@ void func_801433F0(void) {
     D_800F4BF0[2].vx = (a->extra.oar.sticks.rightY << 2) + 0x400;
     D_800F4BF0[2].vy = 0;
     D_800F4BF0[2].vz = (a->extra.oar.sticks.rightX << 2) - 0x380;
-    func_80015524(a, 3);
+    Model_BuildBoneMats_80015524(a, 3);
     Model_ProjectVerts_80016A80(a);
     Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, a);
     if (++D_800EC2A0_player.animFrame >= 0x1E) {
         D_800EC2A0_player.animFrame = 0;
     }
-    func_80014824(&D_800EC2A0_player.dir, D_800EC2A0_player.boneMats);
+    Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, D_800EC2A0_player.boneMats);
     func_800308B0(0x800, (MATRIX *)D_800EC2A0_player.boneMats);
     saved = D_800EC2A0_player.animData;
     D_800EC2A0_player.animData = a->animData;
-    func_80014D90(&D_800EC2A0_player);
+    Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
     D_800EC2A0_player.animData = saved;
     D_800F4BF0[4].vz -= a->extra.oar.sticks.leftX << 2;
     D_800F4BF0[5].vz += a->extra.oar.sticks.rightX << 2;
@@ -259,7 +259,7 @@ void func_801433F0(void) {
     D_800F4BF0[9].vz += a->extra.oar.sticks.rightX << 1;
     D_800F4BF0[8].vy += a->extra.oar.sticks.leftY << 2;
     D_800F4BF0[9].vy -= a->extra.oar.sticks.rightY << 2;
-    func_80015524(&D_800EC2A0_player, 1);
+    Model_BuildBoneMats_80015524(&D_800EC2A0_player, 1);
     Model_ProjectVerts_80016A80(&D_800EC2A0_player);
     Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800EC2A0_player);
     if (D_800E53E0.held & D_800E53E0.changed & 0xA) {

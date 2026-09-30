@@ -18,7 +18,7 @@ extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void func_8013FC68(s32, s16 *, s32, s32);
-extern void func_800147F0(SVECTOR *, s32);
+extern void Matrix_FromScale_800147F0(SVECTOR *, s32);
 
 s32 func_8013F8FC(Ctrl *c) {
     SVECTOR v;
@@ -88,8 +88,8 @@ s32 func_8013F8FC(Ctrl *c) {
     v.vy = 0x1000;
     v.vx = 0x1000;
     v.vz = c->arr[3];
-    func_800147F0(&v, D_800B4E24[c->arr[1]].mtx);
+    Matrix_FromScale_800147F0(&v, D_800B4E24[c->arr[1]].mtx);
     v.vz = c->arr[4];
-    func_800147F0(&v, D_800B4E24[c->arr[2]].mtx);
+    Matrix_FromScale_800147F0(&v, D_800B4E24[c->arr[2]].mtx);
     return 0;
 }

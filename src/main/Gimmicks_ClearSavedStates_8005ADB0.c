@@ -1,0 +1,31 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct Struct800B90F0 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    u8  unk6[0x18];
+} Struct800B90F0;
+
+extern Struct800B90F0 D_800B90F0[0x40];
+extern Game D_800EC410;
+extern s16 D_800AFB00;
+extern s16 D_800AFB02;
+extern s16 D_800AFB04;
+
+s32 Gimmicks_ClearSavedStates_8005ADB0(void) {
+    s32 i;
+
+    for (i = 0; i < 0x40; i++) {
+        D_800B90F0[i].unk0 = -1;
+        D_800B90F0[i].unk2 = -1;
+        D_800B90F0[i].unk4 = -1;
+    }
+    if (D_800EC410.exitReason.b != 2) {
+        D_800AFB00 = 0;
+        D_800AFB02 = 0;
+        D_800AFB04 = 0;
+    }
+    return 0;
+}

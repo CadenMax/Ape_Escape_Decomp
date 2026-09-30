@@ -26,13 +26,13 @@ typedef struct {
 
 extern UnkEC060 D_800EC060;
 
-extern u8 *func_80018EC0(void *, u8 *, void *);
-extern u8 *func_8001980C(void *, u8 *, void *);
-extern u8 *func_800191F8(void *, u8 *, void *);
-extern u8 *func_8001A5B8(void *, u8 *, void *);
-extern u8 *func_80018270(void *, u8 *, void *);
-extern u8 *func_80019DFC(void *, u8 *, void *);
-extern u8 *func_80018624(void *, u8 *, void *);
+extern u8 *Model_EmitF3_80018EC0(void *, u8 *, void *);
+extern u8 *Model_EmitFT3_8001980C(void *, u8 *, void *);
+extern u8 *Model_EmitF4_800191F8(void *, u8 *, void *);
+extern u8 *Model_EmitFT4_8001A5B8(void *, u8 *, void *);
+extern u8 *Model_EmitG3_80018270(void *, u8 *, void *);
+extern u8 *Model_EmitGT3_80019DFC(void *, u8 *, void *);
+extern u8 *Model_EmitG4_80018624(void *, u8 *, void *);
 extern u8 *func_8001B3EC(void *, u8 *, void *);
 
 // Emits a model's polygons from projected vertices into an ordering table.
@@ -44,15 +44,15 @@ void Model_EmitPrims_800180D8(void *arg0, u8 *p, void *arg2) {
     gte_ldGFC(0);
     gte_ldBFC(0);
     if (code == 0x24) {
-        p = func_8001980C(arg0, p, arg2);
+        p = Model_EmitFT3_8001980C(arg0, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x2C) {
-        p = func_8001A5B8(arg0, p, arg2);
+        p = Model_EmitFT4_8001A5B8(arg0, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x34) {
-        p = func_80019DFC(arg0, p, arg2);
+        p = Model_EmitGT3_80019DFC(arg0, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x3C) {
@@ -63,18 +63,18 @@ void Model_EmitPrims_800180D8(void *arg0, u8 *p, void *arg2) {
     gte_ldGFC(D_800EC060.g);
     gte_ldBFC(D_800EC060.b);
     if (code == 0x20) {
-        p = func_80018EC0(arg0, p, arg2);
+        p = Model_EmitF3_80018EC0(arg0, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x28) {
-        p = func_800191F8(arg0, p, arg2);
+        p = Model_EmitF4_800191F8(arg0, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x30) {
-        p = func_80018270(arg0, p, arg2);
+        p = Model_EmitG3_80018270(arg0, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x38) {
-        func_80018624(arg0, p, arg2);
+        Model_EmitG4_80018624(arg0, p, arg2);
     }
 }

@@ -4,7 +4,7 @@
 
 extern Game D_800EC410;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern void func_80094C4C(s32, RoomObj *, void *);
+extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, void *);
 
 s32 func_80140714(SpawnEntry *arg0) {
     RoomObj *ent;
@@ -19,7 +19,7 @@ s32 func_80140714(SpawnEntry *arg0) {
             if (kind == 0x55 || kind == 0xBD) {
                 Sound_PlaySEAt_80087AF8(0x9C, ent);
             }
-            func_80094C4C(arg0->unkA, ent, &arg0->unkE);
+            Gimmick_CarryLinked_80094C4C(arg0->unkA, ent, &arg0->unkE);
         }
     }
     return 0;

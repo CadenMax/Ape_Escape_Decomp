@@ -28,6 +28,7 @@ extern Blk10 D_800A39F0;
 extern Blk20 D_800A6B90;
 extern Blk80 D_800A6BB0;
 
+// // Builds a 3-block card file header in D_800E1940 ('S','C', 0x11, 3, title D_800A39F0 = SJIS "KIDZ (tentative)", same icon data as Card_BuildHeader). No callers: a leftover from before the final title.
 s32 func_80010A10(void) {
     D_800E1940.unk0 = 0x53;
     D_800E1940.unk1 = 0x43;

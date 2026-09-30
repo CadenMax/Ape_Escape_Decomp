@@ -18,7 +18,7 @@ extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void EventCam_Start_8004D3BC(s32);
-extern void func_800147F0(SVECTOR *, void *);
+extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 
 s32 func_801421E4(Ctl *arg0) {
     SVECTOR sp10;
@@ -53,7 +53,7 @@ s32 func_801421E4(Ctl *arg0) {
             sp10.vy = ((arg0->unkC - arg0->unk6) << 12) / arg0->unkC;
             e->sizeY = (e->unk34 * (arg0->unkC - arg0->unk6)) / arg0->unkC;
             if (e->model >= 0) {
-                func_800147F0(&sp10, (MATRIX *)D_800B4E24[e->model].mtx);
+                Matrix_FromScale_800147F0(&sp10, (MATRIX *)D_800B4E24[e->model].mtx);
             }
         }
         break;

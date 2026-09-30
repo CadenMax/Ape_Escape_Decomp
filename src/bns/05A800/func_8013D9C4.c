@@ -25,10 +25,10 @@ extern u8 D_800E7DC0[];
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern s16 func_8002FC40(s32);
 extern s16 func_8002FB70(s32);
-extern void func_80014824(s16 *, s32);
+extern void Matrix_FromDirXZ_80014824(s16 *, s32);
 extern void Model_PoseBones_800157A0(UnkA *, s32);
 extern void Model_ProjectVerts_80016A80(UnkA *);
-extern void func_80016EDC(UnkElem *, void *, UnkA *);
+extern void Model_DrawEnvOrLit_80016EDC(UnkElem *, void *, UnkA *);
 extern void Zako_AddHitSphereNear_80058240(s32, s32, s32, s32, s32, s32, s32);
 
 void func_8013D9C4(s32 arg0, SVECTOR *arg1, s16 arg2) {
@@ -45,9 +45,9 @@ void func_8013D9C4(s32 arg0, SVECTOR *arg1, s16 arg2) {
     ang = tmp << 9;
     D_8013F8B8.unk60 = func_8002FC40(ang);
     D_8013F8B8.unk64 = func_8002FB70(ang);
-    func_80014824(&D_8013F8B8.unk60, D_8013F8B8.unk14);
+    Matrix_FromDirXZ_80014824(&D_8013F8B8.unk60, D_8013F8B8.unk14);
     Model_PoseBones_800157A0(&D_8013F8B8, 3);
     Model_ProjectVerts_80016A80(&D_8013F8B8);
-    func_80016EDC((UnkElem *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_8013F8B8);
+    Model_DrawEnvOrLit_80016EDC((UnkElem *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_8013F8B8);
     Zako_AddHitSphereNear_80058240(arg0, 0x32, arg1->vx, arg1->vy, arg1->vz, 1, 0x202);
 }

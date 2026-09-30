@@ -24,7 +24,7 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern s32 func_8005BBB8(s32);
+extern s32 RoomObj_SurfaceSoundId_8005BBB8(s32);
 extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
@@ -62,7 +62,7 @@ s32 func_8008F61C(Arg8F61C *arg0) {
         arg0->unk2 = 0;
     } else if (sum <= 0) {
         if (arg0->unk2 == 5) {
-            res = func_8005BBB8(ent->surface);
+            res = RoomObj_SurfaceSoundId_8005BBB8(ent->surface);
             if (res >= 0) {
                 Sound_PlaySEAt_80087AF8(res, ent);
             }

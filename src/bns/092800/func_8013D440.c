@@ -21,7 +21,7 @@ extern Game D_800EC410;
 extern void *D_80142240[];
 extern u16 *D_80142250[];
 
-extern void func_80015BC0(AnimObj *, void *);
+extern void Model_BindAuto_80015BC0(AnimObj *, void *);
 
 void func_8013D440(s32 arg0, AnimObj *arg1, void **arg2) {
     AnimFile *file;
@@ -35,5 +35,5 @@ void func_8013D440(s32 arg0, AnimObj *arg1, void **arg2) {
     next = (void *)((u8 *)ptr + 4);
     *arg2 = next;
     arg1->unk18 = (void *)((u8 *)next + (*ptr * 4));
-    func_80015BC0(arg1, D_80142240[arg0]);
+    Model_BindAuto_80015BC0(arg1, D_80142240[arg0]);
 }

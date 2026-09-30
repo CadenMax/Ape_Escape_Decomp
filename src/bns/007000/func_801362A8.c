@@ -22,8 +22,8 @@ extern void func_8002E540(s32);
 extern void Load_StartTable_80011104(s32, s32);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 
@@ -55,8 +55,8 @@ s32 func_801362A8(void) {
     func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
 
     while (1) {
-        func_80013254(0);
-        func_8005DF78();
+        Pad_Update_80013254(0);
+        Gfx_SwapBuffers_8005DF78();
         if (var_s2 != 0) {
             if (Load_Poll_800116C0() < 0) {
                 var_s2 = 0;

@@ -18,11 +18,11 @@ typedef struct Struct800E3950 {
 } Struct800E3950;
 
 extern Struct800E3950 D_800E3950;
-extern void func_80011970(s16, s32);
+extern void Load_HandleFile_80011970(s16, s32);
 extern void Cd_ReadFile_800112E4(u16, s32);
 
 // Polled every frame during a load: when the CD is idle it finishes the entry
-// that arrived (func_80011970) and starts the next one. Returns -1 once the list
+// that arrived (Load_HandleFile_80011970) and starts the next one. Returns -1 once the list
 // is done, else 0, so callers loop on `Load_Poll() >= 0` or `== 0` while
 // calling Cd_Manage.
 s32 Load_Poll_800116C0(void) {
@@ -31,7 +31,7 @@ s32 Load_Poll_800116C0(void) {
 
     if (D_800E3950.unk00 == 0) {
         e = (Entry *)((D_800E3950.unk20 * 8) + D_800E3950.unk1C);
-        func_80011970(e->unk2, e->unk4);
+        Load_HandleFile_80011970(e->unk2, e->unk4);
         e2 = (Entry *)((++D_800E3950.unk20 * 8) + D_800E3950.unk1C);
         if (e2->unk2 < 0) {
             D_800E3950.unk54 = D_800E3950.unk4C;

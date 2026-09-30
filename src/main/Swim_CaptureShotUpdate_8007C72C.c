@@ -48,12 +48,12 @@ extern void *D_800EC418;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030A50(s32, MATRIX *);
-extern void func_8001486C(Vec8 *, MATRIX *);
+extern void Matrix_FromDir_8001486C(Vec8 *, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 extern void func_80031850(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_800161E0(void *, void *, void *);
-extern void func_80015D78(s32, s32, s32, s32);
+extern void Model_ProjectRigid_800161E0(void *, void *, void *);
+extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Model_Draw_80017CF4(void *, void *, void *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
@@ -82,14 +82,14 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
 
     Matrix_Identity_8004639C(&sp30);
     func_80030A50(0x400, &sp30);
-    func_8001486C(&D_800F5290.unk8, &sp10);
+    Matrix_FromDir_8001486C(&D_800F5290.unk8, &sp10);
     func_80030E80(&sp10, &sp50);
     func_80031850(&sp10, &sp30, &sp10);
     sp10.t[0] = D_800F5290.x;
     sp10.t[1] = D_800F5290.y;
     sp10.t[2] = D_800F5290.z;
     func_8002FF70(&D_800E7980_viewMatrix, &sp10, &sp10);
-    func_800161E0(D_800EC1F0, &sp10, D_800E7DC0);
+    Model_ProjectRigid_800161E0(D_800EC1F0, &sp10, D_800E7DC0);
 
     col = 0xFF;
     if (var_s4 - 10 > 0) {
@@ -99,12 +99,12 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
         }
     }
     col <<= 4;
-    func_80015D78(2, col, col, col);
+    Light_SetMode_80015D78(2, col, col, col);
 
     if (var_s4 < 0x10 || (var_s4 & 1)) {
         Model_Draw_80017CF4(D_800EC418, D_800E7DC0, D_800EC1F0);
     }
-    func_80015D78(3, 0, 0, 0);
+    Light_SetMode_80015D78(3, 0, 0, 0);
 
     if (var_s4 < 0x10) {
         x = D_800F5290.x + ((s16)D_800F5290.unk8.unk0 >> 6);

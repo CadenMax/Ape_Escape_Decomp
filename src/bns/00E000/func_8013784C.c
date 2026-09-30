@@ -49,7 +49,7 @@ typedef struct { u8 pad[0x7E8]; s32 unk7E8; } PlayerX;
 extern s32 func_801399FC(s32);
 extern void func_8013A490(s16, s16);
 extern s16 func_801377F8(void *, s32);
-extern s16 func_8009824C(s16 *);
+extern s16 Save_CompletionScore_8009824C(s16 *);
 extern void func_80137C9C(s32, u8 *);
 extern void func_8013B570(void);
 
@@ -94,7 +94,7 @@ s32 func_8013784C(s32 arg0, s32 arg1) {
                 D_8013B238[i].unk0 += D_800E1940[i].unk1C8[j];
             }
             D_8013B238[i].unk2 = func_801377F8(D_800E1940[i].unk1E8, ((PlayerX *)&D_800E1940[i])->unk7E8);
-            v = func_8009824C(&D_800E1940[i].unk180);
+            v = Save_CompletionScore_8009824C(&D_800E1940[i].unk180);
             D_8013B238[i].unk8 = v;
             if (v == 1000) {
                 D_8013B238[i].unk70[0] = 0x6B;

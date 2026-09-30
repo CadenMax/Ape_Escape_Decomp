@@ -38,7 +38,7 @@ extern s32 func_80138998(s32, s32);
 extern u16 D_800AE9D0;
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_80139508(s32 *, SVECTOR *, s32);
-extern void func_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
+extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void func_800305D0(MATRIX *, VECTOR *);
 extern void Model_PoseBones_800157A0(Item *, s32);
 extern void Model_ProjectVerts_80016A80(Item *);
@@ -91,7 +91,7 @@ void func_8013BE9C(Item *it) {
         }
     }
     it->z = 0xA40;
-    func_80014AA4(&it->rot, &it->trans, it->mtx, 0);
+    Matrix_FromDirUp_80014AA4(&it->rot, &it->trans, it->mtx, 0);
     if (D_8013F442.unk0 != 1) {
         s = 0x2000;
     } else {

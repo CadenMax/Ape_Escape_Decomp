@@ -10,7 +10,7 @@ typedef struct {
 } Thing;
 
 extern Thing D_80145430[];
-extern void func_8005B8A0(s32, s32, s32);
+extern void Gimmick_Signal_8005B8A0(s32, s32, s32);
 
 void func_801423E8(void) {
     s32 i;
@@ -19,7 +19,7 @@ void func_801423E8(void) {
 
     for (i = 0; i < 3; i++) {
         D_80145430[i].flag = 1;
-        func_8005B8A0(9, i + 1, 0);
+        Gimmick_Signal_8005B8A0(9, i + 1, 0);
     }
 
     D_80145430[0].x = 0;

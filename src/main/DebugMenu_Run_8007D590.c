@@ -102,10 +102,10 @@ extern Item D_800B22B0[];
 extern s32 D_800F4D10[];
 extern s32 D_800E7DC0[];
 
-extern void func_80013254(s32);
-extern void func_800161E0(void *, MATRIX *, s32 *);
+extern void Pad_Update_80013254(s32);
+extern void Model_ProjectRigid_800161E0(void *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, void *);
-extern void func_8001F3C0(u32 *);
+extern void Ot_SkipEmptyRuns_8001F3C0(u32 *);
 extern void func_800286EC(s32);
 extern void func_80028C84(void *);
 extern void func_80028CE0(void *);
@@ -118,8 +118,8 @@ extern void func_8002E540(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 extern void Game_Transition_8005D130(s32, s32, s32);
-extern void func_8005D8C0(void);
-extern void func_8005DF78(void);
+extern void Game_UpdateExit_8005D8C0(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 DebugMenu_ReadValue_8007D178(void *, s32);
 extern void DebugMenu_WriteValue_8007D1E8(void *, s32, s32);
 extern s32 DebugMenu_AddWindow_8007D338(Hdr *);
@@ -184,7 +184,7 @@ void DebugMenu_Run_8007D590(void) {
     func_80028C84(D_800EC410.prim);
     D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
     while (1) {
-        func_80013254(0);
+        Pad_Update_80013254(0);
         if (D_800E53E0.changed & D_800E53E0.held & 0x140) {
             break;
         }
@@ -193,9 +193,9 @@ void DebugMenu_Run_8007D590(void) {
         }
         D_800EC410.frame++;
         win = D_800F5330_debugWindows;
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
-        func_8005D8C0();
+        Game_UpdateExit_8005D8C0();
         for (i = 0; i < D_800BF020_debugWindowCount; i++, win++) {
             if (win->unkC == 0) {
                 continue;
@@ -569,7 +569,7 @@ void DebugMenu_Run_8007D590(void) {
                 m.t[2] = 0x180;
                 vv.vx = vv.vy = vv.vz = win->unk1C;
                 func_80030E80(&m, &vv);
-                func_800161E0(D_800F4D10, &m, D_800E7DC0);
+                Model_ProjectRigid_800161E0(D_800F4D10, &m, D_800E7DC0);
                 Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, D_800F4D10);
             }
             G4->len = 8;
@@ -596,7 +596,7 @@ void DebugMenu_Run_8007D590(void) {
             D_800EC410.prim = (u8 *)D_800EC410.prim + 0x24;
             }
         }
-        func_8001F3C0(D_800EC410.db[D_800EC410.bufIdx].ot);
+        Ot_SkipEmptyRuns_8001F3C0(D_800EC410.db[D_800EC410.bufIdx].ot);
         func_800286EC(0);
         func_8002E540(0);
         func_80028D50(&D_800EC410.db[idx ^ 1].draw);
@@ -606,5 +606,5 @@ void DebugMenu_Run_8007D590(void) {
     D_800BF020_debugWindowCount = 0;
     D_800BF022 = 0;
     D_800EC410.unk82C2 = saved;
-    func_80013254(0);
+    Pad_Update_80013254(0);
 }

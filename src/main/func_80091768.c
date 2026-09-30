@@ -6,6 +6,7 @@
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
+// Gimmick init paired with the empty update func_800917DC (6 tables): room object mode 1 (links only), state 0; unk8 == 0 hides the model (areaMask 0).
 s32 func_80091768(SpawnEntry *arg0) {
     RoomObj *entry;
     s32 idx;

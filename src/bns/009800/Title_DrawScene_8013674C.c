@@ -45,15 +45,15 @@ extern s32 D_800F4670_cameraEye, D_800F4678_cameraAt, D_800E7980_viewMatrix, D_8
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void Camera_LookAt_80046690(void *, void *, void *, void *, s32);
-extern void func_80014824(SVECTOR *, MATRIX *);
+extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void Model_PoseBones_800157A0(Actor *, s32);
 extern void Model_ProjectVerts_80016A80(Actor *);
 extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
 extern void func_80017DB4(void *, MATRIX *, void *, s32);
-extern void func_8001F624(s32 *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_800161E0(Obj *, MATRIX *, MATRIX *);
+extern void Model_ProjectRigid_800161E0(Obj *, MATRIX *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_8006AC50(SVECTOR *, s32, s32);
 extern void Title_DrawBackground_8013654C(void);
@@ -78,7 +78,7 @@ void Title_DrawScene_8013674C(void) {
     a->unk24 = 0;
     a->unk28 = 0;
     a->unk2C = 0x200;
-    func_80014824(&a->unk60, a->unk14);
+    Matrix_FromDirXZ_80014824(&a->unk60, a->unk14);
     a->unk5C++;
     if (a->unk74[a->unk5E].unk2 < a->unk5C) {
         a->unk5C = a->unk74[(s16)a->unk70].unk0;
@@ -87,7 +87,7 @@ void Title_DrawScene_8013674C(void) {
     Model_PoseBones_800157A0(a, 1);
     Model_ProjectVerts_80016A80(a);
     Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, a);
-    func_8001F624(&a->unk24, a->unk28, 0x60, 0);
+    Shadow_Draw_8001F624(&a->unk24, a->unk28, 0x60, 0);
     a++;
 
     r.vx = 0x400;
@@ -98,13 +98,13 @@ void Title_DrawScene_8013674C(void) {
     m.t[1] = 0;
     m.t[2] = 0;
     func_8002FF70(&D_800E9D20[D_801379C0[0].unk0->unk4], &m, &m);
-    func_800161E0(&D_801379C0[0], &m, &D_800E7DC0);
+    Model_ProjectRigid_800161E0(&D_801379C0[0], &m, &D_800E7DC0);
     Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_801379C0[0]);
 
     a->unk24 = 0;
     a->unk28 = 0;
     a->unk2C = -0x200;
-    func_80014824(&a->unk60, a->unk14);
+    Matrix_FromDirXZ_80014824(&a->unk60, a->unk14);
     a->unk5C++;
     if (a->unk74[a->unk5E].unk2 < a->unk5C) {
         a->unk5C = a->unk74[(s16)a->unk70].unk0;
@@ -113,9 +113,9 @@ void Title_DrawScene_8013674C(void) {
     Model_PoseBones_800157A0(a, 3);
     Model_ProjectVerts_80016A80(a);
     func_80017DB4(D_800EC410.ot, &D_800E7DC0, a, 0x400);
-    func_800161E0(&D_801379C0[1], &D_800E9D20[D_801379C0[1].unk0->unk4], &D_800E7DC0);
+    Model_ProjectRigid_800161E0(&D_801379C0[1], &D_800E9D20[D_801379C0[1].unk0->unk4], &D_800E7DC0);
     Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_801379C0[1]);
-    func_8001F624(&a->unk24, a->unk28, 0x40, 0);
+    Shadow_Draw_8001F624(&a->unk24, a->unk28, 0x40, 0);
 
     v.vx = 0;
     v.vy = 0x64;

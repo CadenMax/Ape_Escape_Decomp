@@ -1,0 +1,108 @@
+#include "ctx.h"
+#include "player.h"
+#include "game.h"
+#include "roomobj.h"
+
+typedef struct P2 {
+    s16 x;
+    s16 y;
+} P2;
+
+typedef struct Trig {
+    u8 pad0[8];
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+} Trig;
+
+typedef struct Eff {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0xC];
+    SVECTOR unk18;
+    s16 unk20;
+    u8 pad22[2];
+    s16 unk24;
+    s16 unk26;
+} Eff;
+
+typedef struct Obj {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+} Obj;
+
+extern Player D_800EC2A0_player;
+extern Game D_800EC410;
+
+extern s32 func_8002FB70(s32);
+extern s32 func_8002FC40(s32);
+extern s32 Vec_Length_80046638(s32, s32, s32);
+extern void func_80030200(SVECTOR *, SVECTOR *);
+extern Eff *Collision_AllocShape_80072280(void);
+extern void Collision_Set_80071EA4(s32, void *, s32);
+extern s32 Gimmick_PushDirInBox_80093928(s32, RoomObj *, SVECTOR *);
+extern void Player_SetPush_80066F4C(SVECTOR *, s32);
+
+s32 Math_PointToLineXZ_800934D8(P2 *a, P2 *b, s16 ang, s32 *out) {
+    s32 cc;
+    s32 ss;
+    s32 cs;
+    s32 r;
+
+    cc = func_8002FB70(ang) * func_8002FB70(ang) / 4096;
+    ss = func_8002FC40(ang) * func_8002FC40(ang) / 4096;
+    cs = func_8002FC40(ang) * func_8002FB70(ang) / 4096;
+    out[1] = cs * (a->x - b->x) / 4096 + ss * b->y / 4096 + cc * a->y / 4096;
+    out[0] = cs * (a->y - b->y) / 4096 + cc * b->x / 4096 + ss * a->x / 4096;
+    r = Vec_Length_80046638(out[0] - a->x, out[1] - a->y, 0);
+    out[2] = Vec_Length_80046638(out[0] - b->x, out[1] - b->y, 0);
+    return r;
+}
+
+s32 func_800936D0(Trig *t) {
+    Player *c;
+    SVECTOR v;
+    Eff *e;
+    s16 k;
+    s32 d;
+
+    c = &D_800EC2A0_player;
+    d = Vec_Length_80046638(c->posX - t->unk8, c->posY - t->unkA, c->posZ - t->unkC);
+    if (t->unkE < d) {
+        return 0;
+    }
+    v.vx = c->posX - t->unk8;
+    v.vy = c->posY - t->unkA;
+    v.vz = c->posZ - t->unkC;
+    func_80030200(&v, &v);
+    switch (t->unk10) {
+    case 1:
+        k = 0x301;
+        break;
+    case 2:
+        k = 0x401;
+        break;
+    default:
+        k = 0x201;
+        break;
+    }
+    e = Collision_AllocShape_80072280();
+    if (e != 0) {
+        e->unk18 = v;
+        e->unk0 = t->unk8;
+        e->unk4 = t->unkA;
+        e->unk8 = t->unkC;
+        e->unk20 = t->unkE;
+        e->unk24 = k;
+        e->unk26 = 0x202;
+        Collision_Set_80071EA4(6, e, 0);
+    }
+    return 0;
+}
+

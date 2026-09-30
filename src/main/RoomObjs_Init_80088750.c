@@ -35,7 +35,7 @@ extern s32 D_800B3444;
 extern s32 D_800B3448;
 
 extern s16 RoomObj_AreaMask_80088ACC(Thing *);
-extern void func_800147F0(SVECTOR *, s32);
+extern void Matrix_FromScale_800147F0(SVECTOR *, s32);
 extern void func_8013FC00(s32);
 
 s32 RoomObjs_Init_80088750(void) {
@@ -93,7 +93,7 @@ s32 RoomObjs_Init_80088750(void) {
                 v.vx = 0;
                 v.vy = 0;
                 v.vz = 0;
-                func_800147F0(&v, D_800B4E24[t[i].unkE].mtx); }
+                Matrix_FromScale_800147F0(&v, D_800B4E24[t[i].unkE].mtx); }
             }
         } else if (k == 13) {
             func_8013FC00(i);

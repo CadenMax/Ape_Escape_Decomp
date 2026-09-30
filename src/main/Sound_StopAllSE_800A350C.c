@@ -15,8 +15,8 @@ typedef struct {
     s16 unk18E;
 } StructF3F4;
 
-extern s32 func_800A1478(void);
-extern void func_8009D87C(s32);
+extern s32 Snd_WaitTickIdle_800A1478(void);
+extern void Snd_SpinDelay_8009D87C(s32);
 extern SndVoice D_800E08B0[];
 extern StructF3F4 *D_800E1934;
 extern SndSeq D_800F5B80[];
@@ -27,7 +27,7 @@ void Sound_StopAllSE_800A350C(s16 arg0) {
     SndSeq *p = D_800F5B80;
     u8 i;
 
-    if (func_800A1478() != 0) {
+    if (Snd_WaitTickIdle_800A1478() != 0) {
         return;
     }
     for (i = 0; i < 0x18; i++, p++) {
@@ -43,7 +43,7 @@ void Sound_StopAllSE_800A350C(s16 arg0) {
             } else {
                 D_800E1934->unk18E = 1 << (i - 0x10);
             }
-            func_8009D87C(2);
+            Snd_SpinDelay_8009D87C(2);
         }
         if (p->seActive != 0) {
             p->wait = 0;

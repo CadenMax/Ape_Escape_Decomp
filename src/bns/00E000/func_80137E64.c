@@ -23,11 +23,11 @@ extern void func_8014019C(void);
 extern s32 func_8013A418(void);
 extern s32 func_80139F20(void);
 extern void func_8013784C(s32, s32);
-extern void func_80010000(s32, s32);
+extern void Card_Request_80010000(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80095F60(void);
+extern void Save_Load_80095F60(void);
 extern void func_801391C8(void);
-extern void func_8001078C(s16 *);
+extern void Card_StoreSave_8001078C(s16 *);
 extern void func_8013BC84(void);
 extern s32 func_8013B6E4(void);
 extern void func_8013B49C(void);
@@ -87,7 +87,7 @@ s32 func_80137E64(void) {
         func_8013784C(1, 2);
         k = 7;
     L2:
-        func_80010000(k, 0);
+        Card_Request_80010000(k, 0);
         break;
     L3:
         func_8013784C(k, 0);
@@ -125,7 +125,7 @@ s32 func_80137E64(void) {
             break;
         }
         if (r == 1) {
-            func_80095F60();
+            Save_Load_80095F60();
             return -1;
         }
     L5:
@@ -160,7 +160,7 @@ s32 func_80137E64(void) {
         if (r == 1) {
             D_800E1940[D_800E3940[3]].unk180 = -1;
             D_800E1940[D_800E3940[3]].unk198 = 0;
-            func_80010000(2, 0);
+            Card_Request_80010000(2, 0);
             k = 0xC;
             goto L3;
         }
@@ -185,7 +185,7 @@ s32 func_80137E64(void) {
         }
         if (r == 1) {
             func_8013784C(8, 0);
-            func_8001078C(&D_800E1940[D_800E3940[3]].unk180);
+            Card_StoreSave_8001078C(&D_800E1940[D_800E3940[3]].unk180);
             k = 2;
             goto L2;
         }

@@ -14,19 +14,19 @@ extern Game D_800EC410;
 extern s32 D_800E7DC0;
 
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
-extern void func_8001486C(void *, s32);
+extern void Matrix_FromDir_8001486C(void *, s32);
 extern void Model_PoseBones_800157A0(Obj70 *, s32);
 extern void Model_ProjectVerts_80016A80(Obj70 *);
-extern void func_80016EDC(OtBuf *, s32 *, Obj70 *);
+extern void Model_DrawEnvOrLit_80016EDC(OtBuf *, s32 *, Obj70 *);
 
 void func_8013F550(s32 arg0) {
     Obj70 *obj;
 
     obj = &D_80144690[arg0];
     if (Obj_IsOffscreen_80051430(obj->unk24, 0, 0) == 0) {
-        func_8001486C(obj->unk60, obj->unk14);
+        Matrix_FromDir_8001486C(obj->unk60, obj->unk14);
         Model_PoseBones_800157A0(obj, 3);
         Model_ProjectVerts_80016A80(obj);
-        func_80016EDC((OtBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, obj);
+        Model_DrawEnvOrLit_80016EDC((OtBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, obj);
     }
 }

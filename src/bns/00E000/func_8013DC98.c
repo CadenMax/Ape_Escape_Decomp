@@ -11,7 +11,7 @@ extern s16 D_8013F2BC;
 extern s16 D_8013F2B4;
 extern s16 D_800E3940;
 
-extern void func_80010000(s32, s32);
+extern void Card_Request_80010000(s32, s32);
 extern void func_8013CD3C(s32, s32);
 extern void func_8013784C(s32, s16);
 extern void func_8013E0B8(void);
@@ -42,7 +42,7 @@ s32 func_8013DC98(Unk8013E034 *arg0) {
         func_8013E1A8(1);
         if (D_8013AF7E == 0x25) {
             func_8013CD3C(0x30, 0);
-            func_80010000(0xD, 0);
+            Card_Request_80010000(0xD, 0);
             if (D_800E3940 == 0) {
                 D_800E3940 = 1;
             } else if (D_800E3940 == -4) {
@@ -59,7 +59,7 @@ s32 func_8013DC98(Unk8013E034 *arg0) {
                 break;
             }
         } else {
-            func_80010000(0xE, 0);
+            Card_Request_80010000(0xE, 0);
         }
         func_8013CD3C(0x15, 0);
         break;

@@ -46,7 +46,7 @@ extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern void func_8013F75C(Obj *, s32);
 extern void func_8013E81C(Obj *, s32);
 extern s32 func_8013D1FC(Obj *, void *, s32);
-extern void func_8001F624(VECTOR *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 
 #define RAND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
 #define RAND2() (D_800AE9D2 = D_800AE9D2 * 5 + 1)
@@ -200,7 +200,7 @@ void func_8013FAA4(void) {
             break;
         default:
             o->flag = func_8013D1FC(o, D_80144384, 0);
-            func_8001F624(&o->pos, -0x3010, 0x80, 0);
+            Shadow_Draw_8001F624(&o->pos, -0x3010, 0x80, 0);
             break;
         case 2:
             c = (o->timer & 1) * 255;

@@ -16,7 +16,7 @@ typedef struct Actor {
 
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
-extern void func_80015CE8(RoomModel *, s32);
+extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 
 s32 func_8013D3C4(Actor *arg0) {
     SpawnEntry *entry;
@@ -33,7 +33,7 @@ s32 func_8013D3C4(Actor *arg0) {
             if (idx >= 0) {
                 sub = arg0->unkE;
                 if (sub >= 0) {
-                    func_80015CE8(&D_800B4E24[idx], sub);
+                    RoomModel_BindFromTable_80015CE8(&D_800B4E24[idx], sub);
                 } else {
                     D_800B4E24[idx].areaMask = 0;
                 }

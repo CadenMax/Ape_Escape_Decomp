@@ -19,9 +19,9 @@ extern State D_800F51E0_gadgets;
 extern Msg D_800F4E70;
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_AddCookies_8005E7C4(s32);
-extern void func_800956E0(s32, s32);
-extern void func_8005DDA8(s32);
-extern void func_800959A0(s32);
+extern void Hud_ShowLivesPanel_800956E0(s32, s32);
+extern void StageClock_AddFreeze_8005DDA8(s32);
+extern void Hud_ShowItemCounter_800959A0(s32);
 extern void Save_AddRoomCoin_80084A34(s32);
 
 void Item_Collect_80078A78(s16 arg0) {
@@ -48,7 +48,7 @@ void Item_Collect_80078A78(s16 arg0) {
         if (D_800EC410.lives > 100) {
             D_800EC410.lives = 100;
         }
-        func_800956E0(0, 1);
+        Hud_ShowLivesPanel_800956E0(0, 1);
         break;
     case 3:
     case 5:
@@ -57,7 +57,7 @@ void Item_Collect_80078A78(s16 arg0) {
             if (arg0 == 3) {
                 k = 1;
             }
-            func_8005DDA8(k);
+            StageClock_AddFreeze_8005DDA8(k);
         } else {
             n = D_800EC410.unk8170;
             k = 1;
@@ -74,10 +74,10 @@ void Item_Collect_80078A78(s16 arg0) {
                     D_800EC410.lives = 100;
                 }
                 Sound_PlaySE_800878D0(0xD);
-                func_800956E0(0, 1);
+                Hud_ShowLivesPanel_800956E0(0, 1);
             }
             D_800EC410.unk8170 = n;
-            func_800959A0(0);
+            Hud_ShowItemCounter_800959A0(0);
         }
         break;
     case 4:

@@ -27,18 +27,18 @@ extern Game D_800EC410;
 extern s16 D_800E798E;
 extern u8 D_800E69C8;
 extern Flags D_800F4E70;
-extern s32 func_8009B880(void);
+extern s32 Cutscene_IsActive_8009B880(void);
 extern s32 Stage_IsTimed_80097758(void);
 extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
-extern s32 func_8005DD64(void);
+extern s32 StageClock_GetFreeze_8005DD64(void);
 extern void func_8005FFF4(s32);
 extern void Hud_DrawCookies_8005E4D8(void);
 extern void Hud_DrawGadgets_800816F8(void);
-extern void func_80095770(void);
+extern void Hud_DrawLivesPanel_80095770(void);
 extern void Hud_DrawButtonHints_80046BE4(void);
-extern void func_8009537C(void);
-extern void func_80095A04(void);
+extern void Hud_DrawMonkeyPanel_8009537C(void);
+extern void Hud_DrawItemCounter_80095A04(void);
 extern void func_8013D424(s32);
 extern void func_8005EAE0(s32);
 
@@ -86,7 +86,7 @@ void Hud_Draw_8005E120(void) {
     addp(&D_800EC410.ot[0xFFF], p);
     p++;
     D_800EC410.prim = p;
-    if (func_8009B880() != 0) {
+    if (Cutscene_IsActive_8009B880() != 0) {
         return;
     }
     switch (D_800EC410.level) {
@@ -101,7 +101,7 @@ void Hud_Draw_8005E120(void) {
         if (Stage_IsTimed_80097758() != 0) {
             Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410.stageClock);
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.stageClock);
-            r = func_8005DD64();
+            r = StageClock_GetFreeze_8005DD64();
             if (r != 0) {
                 func_8005FFF4(r);
             }
@@ -115,16 +115,16 @@ void Hud_Draw_8005E120(void) {
         break;
     }
     if (D_800F4E70.unk20 & 8) {
-        func_80095770();
+        Hud_DrawLivesPanel_80095770();
     }
     if ((D_800F4E70.unk20 & 2) && D_800E69C8 != 1) {
         Hud_DrawButtonHints_80046BE4();
     }
     if (D_800F4E70.unk20 & 4) {
-        func_8009537C();
+        Hud_DrawMonkeyPanel_8009537C();
     }
     if (D_800F4E70.unk20 & 1) {
-        func_80095A04();
+        Hud_DrawItemCounter_80095A04();
     }
     if (D_800EC410.level == 7) {
         func_8013D424(0);

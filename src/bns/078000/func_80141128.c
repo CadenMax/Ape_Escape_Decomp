@@ -11,8 +11,8 @@ extern u16 D_800AE9D0;
 
 extern void func_801407B4(void);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
-extern void func_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
-extern void func_80015524(StageObj *, s32);
+extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
+extern void Model_BuildBoneMats_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
 extern void Model_Draw_80017CF4(void *, u8 *, StageObj *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -59,11 +59,11 @@ void func_80141128(s32 arg0) {
     e->rootTrans[0] = e->posX;
     e->rootTrans[1] = e->posY - 0x80;
     e->rootTrans[2] = e->posZ;
-    func_80014AA4(&e->dir, &e->up, e->boneMats, 0);
+    Matrix_FromDirUp_80014AA4(&e->dir, &e->up, e->boneMats, 0);
     D_800F4BF0[0] = 0;
     D_800F4BF0[1] = 0;
     D_800F4BF0[2] = 0;
-    func_80015524(e, 1);
+    Model_BuildBoneMats_80015524(e, 1);
     Model_ProjectVerts_80016A80(e);
     Model_Draw_80017CF4(D_800EC418, D_800E7DC0, e);
     if (e->hp <= 0) {

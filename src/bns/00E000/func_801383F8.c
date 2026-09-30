@@ -1,13 +1,13 @@
 #include "ctx.h"
 extern s16 D_800E3940, D_800E3944, D_8013AF8C;
 extern void func_8013784C(s32,s32);
-extern void func_80010000(s32,s32);
+extern void Card_Request_80010000(s32,s32);
 s32 func_801383F8(void) {
     switch ((s16)(D_800E3940 + 8)) {
     case 8:
         D_8013AF8C = 0;
         if (D_800E3944 == 0) {
-            func_80010000(1,0);
+            Card_Request_80010000(1,0);
             break;
         }
         func_8013784C(1,5);

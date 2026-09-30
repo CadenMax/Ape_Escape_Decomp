@@ -23,7 +23,7 @@ typedef struct Arg {
     s16 unk12;
 } Arg;
 
-extern void func_80091CE4(s16, s16, s16);
+extern void RoomModel_RotateByDir_80091CE4(s16, s16, s16);
 
 s32 func_80140B58(Arg *arg0) {
     s32 t;
@@ -102,7 +102,7 @@ s32 func_80140B58(Arg *arg0) {
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
         arg0->unk6 = 0x400;
-        func_80091CE4(arg0->unk8, arg0->unk12, 0x400);
+        RoomModel_RotateByDir_80091CE4(arg0->unk8, arg0->unk12, 0x400);
     }
     return 0;
 }

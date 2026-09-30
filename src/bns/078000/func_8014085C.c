@@ -30,16 +30,16 @@ extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_80014824(SVECTOR *, MATRIX *);
+extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s16 Math_StepToward_800463C4(s32, s32, s32);
-extern void func_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
-extern void func_80015524(StageObj *, s32);
+extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
+extern void Model_BuildBoneMats_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
 extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_800161E0(void *, MATRIX *, MATRIX *);
+extern void Model_ProjectRigid_800161E0(void *, MATRIX *, MATRIX *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void func_8006D5A8(SVECTOR *);
 extern void func_8002FB20(MATRIX *);
@@ -99,7 +99,7 @@ void func_8014085C(void) {
         if (D_800EC410.unk815A != 0xB) {
             func_800300D0(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
         }
-        func_80014824(&D_800EC2A0_player.dir, &m);
+        Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, &m);
         v.vy = 0;
         v.vx = 0;
         v.vz = -(D_800E53E0.stick.b[3] + D_800E53E0.stick.b[1]) / 2;
@@ -130,7 +130,7 @@ void func_8014085C(void) {
     D_800EC2A0_player.unk118 = D_800EC2A0_player.moveY;
     func_80030200(&v, &D_800EC2A0_player.unk68);
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
-        func_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.unk68, a->boneMats, 0);
+        Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.unk68, a->boneMats, 0);
         a->posX = D_800EC2A0_player.posX;
         a->posY = D_800EC2A0_player.posY;
         a->posZ = D_800EC2A0_player.posZ;
@@ -143,14 +143,14 @@ void func_8014085C(void) {
         D_800F4BF0[1].vx = 0;
         D_800F4BF0[1].vy = 0;
         D_800F4BF0[1].vz = 0;
-        func_80015524(a, 3);
+        Model_BuildBoneMats_80015524(a, 3);
         Model_ProjectVerts_80016A80(a);
         Model_Draw_80017CF4(D_800EC410.ot + 0x20, &D_800E7DC0, a);
         Matrix_Identity_8004639C(&m);
         m.t[2] = 0x20;
         m.t[1] = -0xC8;
         func_8002FF70(&D_800E9D20, &m, &m);
-        func_800161E0(a->extra.subModel, &m, &D_800E7DC0);
+        Model_ProjectRigid_800161E0(a->extra.subModel, &m, &D_800E7DC0);
         Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, a->extra.subModel);
     }
     if (a->hp < 5 && D_800E6990_cameraCtl.slingshotAim != 1) {

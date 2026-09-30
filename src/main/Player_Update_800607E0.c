@@ -187,10 +187,10 @@ extern MATRIX D_800AE820;
 extern MATRIX D_800AE840;
 
 extern u8 *Mem_Smalloc_8008C17C();
-extern void func_80012C0C(Struct10 *arg0, u16 arg1);
+extern void Cd_FilePos_80012C0C(Struct10 *arg0, u16 arg1);
 extern s32 func_80025D84(Struct10 *arg0);
 extern void func_80025C80(s32, u8 *);
-extern void func_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
+extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Mem_Sfree_8008C144(void *);
 extern void func_80032AFC(s32);
@@ -217,7 +217,7 @@ extern void Player_Damage_8005E720(s32);
 extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
-extern void func_80014824(void *, MATRIX *);
+extern void Matrix_FromDirXZ_80014824(void *, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Player_SwapStateForGadget_80067A7C(void);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -237,7 +237,7 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 PlayerCond_EnterWater_80065850(void);
 extern void PlayerAct_ResetAir_80066640(void);
 extern void func_800660F4(void);
-extern void func_80011F6C(s32);
+extern void Cd_PlayXA_80011F6C(s32);
 extern void Player_CheckTransitions_80064A38(s32);
 extern void Player_HandleContact_80067028(void);
 extern Eff *Collision_AllocShape_80072280(void);
@@ -280,7 +280,7 @@ void Player_Update_800607E0(void) {
                     h = Mem_Smalloc_8008C17C(0xA000);
                     D_800B4E30 = (Snd *)Mem_Smalloc_8008C17C(0x88);
                     D_800B4E30->unk80 = (s32)h;
-                    func_80012C0C(&s38, 0x13);
+                    Cd_FilePos_80012C0C(&s38, 0x13);
                     base = func_80025D84(&s38);
                     do {} while (0);
                     k = D_800EC410.frame & 7;
@@ -291,11 +291,11 @@ void Player_Update_800607E0(void) {
                     D_800B4E30->unk86 = k;
                     func_80025C80(base + k * 20, (u8 *)&s28);
                     s50[0] = 0x80;
-                    func_80012360(0xE, s50, D_800E3950.unk44, 0);
+                    Cd_Queue_80012360(0xE, s50, D_800E3950.unk44, 0);
                     s28.unk4 = D_800B4E30->unk80;
                     s28.unk8 = 0x14;
-                    func_80012360(2, &s28, D_800E3950.unk44, 0);
-                    func_80012360(0x20, &s28, D_800E3950.unk44, (s32)&D_800EC2A0_player.unk14B);
+                    Cd_Queue_80012360(2, &s28, D_800E3950.unk44, 0);
+                    Cd_Queue_80012360(0x20, &s28, D_800E3950.unk44, (s32)&D_800EC2A0_player.unk14B);
                     D_800EC2A0_player.unk14A = 1;
                     Game_Transition_8005D130(3, 0, 0);
                     D_800E3950.unk8 = 0;
@@ -665,7 +665,7 @@ L613A4:
             sc->unk10.vx = 0;
             sc->unk10.vy = func_8002FB70(D_800EC2A0_player.unk7C);
             sc->unk10.vz = -func_8002FC40(D_800EC2A0_player.unk7C);
-            func_80014824(&sc->unk8, &sc->unk28);
+            Matrix_FromDirXZ_80014824(&sc->unk8, &sc->unk28);
             func_800300D0(&sc->unk28, &sc->unk10, &D_800EC2A0_player.unk80);
             break;
         case 5:
@@ -1022,7 +1022,7 @@ L613A4:
     } else if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xE0) {
         Player_SetState_80064268(0x22);
         func_800660F4();
-        func_80011F6C((D_800EC410.frame & 1) ? 0xD : 0xF);
+        Cd_PlayXA_80011F6C((D_800EC410.frame & 1) ? 0xD : 0xF);
     }
     Player_CheckTransitions_80064A38(D_800F4EA8);
     if (D_800EC2A0_player.heldGadget != 9) {

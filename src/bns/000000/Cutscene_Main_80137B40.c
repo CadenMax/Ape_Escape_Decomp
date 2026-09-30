@@ -9,7 +9,7 @@ extern void Load_StartTable_80011104(s32, s32);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_80096620(s32);
-extern void func_80096440(s32, s32);
+extern void Save_SetProgressByte_80096440(s32, s32);
 
 // Story cutscenes (mode 0x1A; module bns.000000). Plays scene D_800EC410+0x8162
 // with func_80136074, then routes by scene: 0 -> mode 8 room 1 (NEW GAME
@@ -64,7 +64,7 @@ s32 Cutscene_Main_80137B40(void) {
         D_800EC410.gameMode = 0x23;
         break;
     case 7:
-        func_80096440(0xB, 5);
+        Save_SetProgressByte_80096440(0xB, 5);
         D_800EC410.gameMode = 0xA;
         D_800EC410.room = 6;
         break;

@@ -18,12 +18,12 @@ typedef struct {
 extern Player D_800EC2A0_player;
 extern CameraCtl D_800E6990_cameraCtl;
 
-extern void func_800154FC(Player *, SVECTOR *);
+extern void Model_GetRootTrans_800154FC(Player *, SVECTOR *);
 
 void Camera_FocusSpike_80047DC4(void) {
     Scratch *sp;
 
-    func_800154FC(&D_800EC2A0_player, (SVECTOR *)0x1F800010);
+    Model_GetRootTrans_800154FC(&D_800EC2A0_player, (SVECTOR *)0x1F800010);
     *(SVECTOR *)0x1F800040 = D_800EC2A0_player.dir;
     sp = (Scratch *)0x1F800000;
     sp->x = D_800EC2A0_player.posX;

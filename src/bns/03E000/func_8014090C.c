@@ -18,8 +18,8 @@ typedef struct Actor {
 } Actor;
 
 extern Game D_800EC410;
-extern s16 func_80092404(Actor *, RoomObj *, s32, s32);
-extern void func_80091CE4(s32, s16, s16);
+extern s16 TiltPanel_UpdateBox_80092404(Actor *, RoomObj *, s32, s32);
+extern void RoomModel_RotateByDir_80091CE4(s32, s16, s16);
 
 s32 func_8014090C(Actor *arg0) {
     RoomObj *obj;
@@ -38,11 +38,11 @@ s32 func_8014090C(Actor *arg0) {
     arg0->unk2 = 0;
     arg0->unk6 = 0;
     arg0->unk16 = 0;
-    obj->shape = func_80092404(arg0, obj, tmp4, tmp6);
+    obj->shape = TiltPanel_UpdateBox_80092404(arg0, obj, tmp4, tmp6);
     if (arg0->unk8 == 1) {
-        func_80091CE4(3, arg0->unkC, arg0->unk16);
+        RoomModel_RotateByDir_80091CE4(3, arg0->unkC, arg0->unk16);
     } else {
-        func_80091CE4(2, arg0->unkC, arg0->unk16);
+        RoomModel_RotateByDir_80091CE4(2, arg0->unkC, arg0->unk16);
     }
     return 0;
 }

@@ -41,7 +41,7 @@ extern void func_801364EC(void);
 extern void func_80138A24(void);
 extern void func_80138974(void);
 extern void func_8013A70C(void);
-extern void func_8005DF78(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
@@ -111,8 +111,8 @@ extern u8 D_800E7DC0[];
 extern DrawBuf D_800EC490[];
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_80014824(Model *, void *);
-extern void func_80015524(Body *, s32);
+extern void Matrix_FromDirXZ_80014824(Model *, void *);
+extern void Model_BuildBoneMats_80015524(Body *, s32);
 extern void Model_ProjectVerts_80016A80(Body *);
 extern void Model_Draw_80017CF4(u32 *, u8 *, Body *);
 extern void func_80136610(void);
@@ -134,7 +134,7 @@ void func_80136744(void) {
         D_800EC410.frame++;
         i = 0;
         m = mb;
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
         func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
@@ -149,7 +149,7 @@ void func_80136744(void) {
             p->unk60 = 0;
             p->unk62 = 0;
             p->unk64 = -0x1000;
-            func_80014824(q, p->unk14);
+            Matrix_FromDirXZ_80014824(q, p->unk14);
             D_800F4BF0[0].vx = 0;
             f = D_800EC410.frame;
             D_800F4BF0[0].vy = f << 3;
@@ -160,7 +160,7 @@ void func_80136744(void) {
             D_800F4BF0[2].vx = 0;
             D_800F4BF0[2].vy = -f << 6;
             D_800F4BF0[2].vz = 0;
-            func_80015524(p, 1);
+            Model_BuildBoneMats_80015524(p, 1);
             Model_ProjectVerts_80016A80(p);
             Model_Draw_80017CF4((u32 *)D_800EC410.ot, D_800E7DC0, p);
         }

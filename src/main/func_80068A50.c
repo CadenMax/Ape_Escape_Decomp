@@ -29,13 +29,13 @@ extern Player D_800EC2A0_player;
 extern s32 D_800E7DC0;
 extern s32 *D_800EC418;
 
-extern void func_80014D90(Player *);
-extern void func_80014AA4(s32 *, s32 *, UnkB *, s32);
+extern void Anim_DecodeFrame_80014D90(Player *);
+extern void Matrix_FromDirUp_80014AA4(s32 *, s32 *, UnkB *, s32);
 extern void func_800305D0(UnkB *, Vec3 *);
-extern void func_80015524(Player *, s32);
+extern void Model_BuildBoneMats_80015524(Player *, s32);
 extern void Model_ProjectVerts_80016A80(Player *);
-extern void func_8001D4C8(s32 *, u16);
-extern void func_8001D550(s32 *, s32 *, Player *);
+extern void Model_RainbowColours_8001D4C8(s32 *, u16);
+extern void Model_DrawRainbow_8001D550(s32 *, s32 *, Player *);
 
 // // Player modes 12/13: while flyTimer < 8, animates Spike and scales his bones (x/z shrink, y stretch by flyTimer) before drawing. Called by func_80068B3C and func_80068B7C.
 void func_80068A50(void) {
@@ -45,8 +45,8 @@ void func_80068A50(void) {
 
     temp = D_800EC2A0_player.flyTimer;
     if (temp < 8) {
-        func_80014D90(&D_800EC2A0_player);
-        func_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.unk68, (UnkB *)D_800EC2A0_player.boneMats, 0);
+        Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
+        Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.unk68, (UnkB *)D_800EC2A0_player.boneMats, 0);
         t = 0x1000 - (temp << 9);
         sp10.x = t;
         sp10.y = (temp << 11) + 0x1000;
@@ -55,9 +55,9 @@ void func_80068A50(void) {
         ((UnkB *)D_800EC2A0_player.boneMats)->unk14 = 0;
         ((UnkB *)D_800EC2A0_player.boneMats)->unk18 = temp << 5;
         ((UnkB *)D_800EC2A0_player.boneMats)->unk1C = 0;
-        func_80015524(&D_800EC2A0_player, 7);
+        Model_BuildBoneMats_80015524(&D_800EC2A0_player, 7);
         Model_ProjectVerts_80016A80(&D_800EC2A0_player);
-        func_8001D4C8(&D_800E7DC0, ((UnkA *)D_800EC2A0_player.model)->unk6);
-        func_8001D550(D_800EC418, &D_800E7DC0, &D_800EC2A0_player);
+        Model_RainbowColours_8001D4C8(&D_800E7DC0, ((UnkA *)D_800EC2A0_player.model)->unk6);
+        Model_DrawRainbow_8001D550(D_800EC418, &D_800E7DC0, &D_800EC2A0_player);
     }
 }

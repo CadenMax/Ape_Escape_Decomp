@@ -14,7 +14,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern Target *D_800B4DB8;
 extern u8 D_800AECD4;
 
-extern s32 func_80059324(SVECTOR *a, Monkey *b, s32 c, void *d);
+extern s32 Weapon_Spawn_80059324(SVECTOR *a, Monkey *b, s32 c, void *d);
 
 void Monkey_SpawnWeapon_80033CEC(s32 arg0) {
     SVECTOR sp10;
@@ -33,8 +33,8 @@ void Monkey_SpawnWeapon_80033CEC(s32 arg0) {
     sp18.vy = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->posY;
     sp18.vz = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->posZ;
     if (arg0 == 6) {
-        func_80059324(&sp10, D_800B4DC8_curMonkey, arg0, (void *) (u8) (D_800AECD4++ % 5));
+        Weapon_Spawn_80059324(&sp10, D_800B4DC8_curMonkey, arg0, (void *) (u8) (D_800AECD4++ % 5));
     } else {
-        func_80059324(&sp10, D_800B4DC8_curMonkey, arg0, &sp18);
+        Weapon_Spawn_80059324(&sp10, D_800B4DC8_curMonkey, arg0, &sp18);
     }
 }

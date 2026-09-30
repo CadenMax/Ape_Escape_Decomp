@@ -51,7 +51,7 @@ extern void Camera_ExitLook_80048450(void);
 extern void func_8006B450(s16, s16, s16);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern s32 Stage_CaptureGoalMet_80097B40(void);
-extern void func_80095324(s32);
+extern void Hud_ShowMonkeyPanel_80095324(s32);
 extern void Mem_Sfree_8008C144(void *);
 
 void Player_SetMode_8007B3D4(s32 arg0) {
@@ -267,7 +267,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
                 Game_Transition_8005D130(0x12, D_800EC410.room, D_800EC410.entrance);
             } else {
                 Game_Transition_8005D130(3, D_800EC410.room, D_800EC410.entrance);
-                func_80095324(0);
+                Hud_ShowMonkeyPanel_80095324(0);
                 D_800EC410.unk8158 = arg0;
             }
             break;

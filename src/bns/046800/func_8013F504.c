@@ -10,7 +10,7 @@ extern void func_8013F3D0(Zako *);
 extern void func_8013EDA0(Zako *);
 extern void func_80058154(Zako *, s16);
 extern s32 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
-extern void func_8001F624(void *, s16, s16, s32);
+extern void Shadow_Draw_8001F624(void *, s16, s16, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s16, s32, s16, s32);
 extern void func_8013F2DC(Zako *);
@@ -40,7 +40,7 @@ void func_8013F504(Zako *arg0) {
     switch (temp_s1) {
     case 1:
         arg0->size = 0;
-        func_8001F624(&arg0->posX, (s16) Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
+        Shadow_Draw_8001F624(&arg0->posX, (s16) Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
         if ((Obj_Countdown_800558AC(arg0, -1) == 0) &&
             (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, 0x5DC) == 0)) {
             func_8013F2DC(arg0);

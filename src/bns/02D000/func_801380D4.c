@@ -27,8 +27,8 @@ extern void MagicPunch_Draw_8007CB40(MATRIX *, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern s16 func_8002FB70(s32);
 extern s16 func_8002FC40(s32);
-extern void func_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
-extern void func_800161E0(Dobj *, MATRIX *, s32 *);
+extern void Radar_DrawGadgetModel_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
+extern void Model_ProjectRigid_800161E0(Dobj *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(void *, s32 *, Dobj *);
 extern void func_80030A50(s32, MATRIX *);
 
@@ -59,16 +59,16 @@ void func_801380D4(void) {
         v2 = v;
         m.t[1] = 0x56;
         m.t[2] = 0x200;
-        func_8009A654(&m, &m, &v2, D_800EC410.frame << 7);
+        Radar_DrawGadgetModel_8009A654(&m, &m, &v2, D_800EC410.frame << 7);
         return;
     case 7:
         m.t[2] = 0x200;
-        func_800161E0(&D_800EC190[0], &m, &D_800E7DC0);
+        Model_ProjectRigid_800161E0(&D_800EC190[0], &m, &D_800E7DC0);
         Model_Draw_80017CF4(elem, &D_800E7DC0, &D_800EC190[0]);
         m.t[0] += 0x40;
         m.t[1] += 0x40;
         func_80030A50(0x800, &m);
-        func_800161E0(&D_800EC190[4], &m, &D_800E7DC0);
+        Model_ProjectRigid_800161E0(&D_800EC190[4], &m, &D_800E7DC0);
         Model_Draw_80017CF4(elem, &D_800E7DC0, &D_800EC190[4]);
         return;
     case 5:
@@ -82,7 +82,7 @@ void func_801380D4(void) {
         MagicPunch_Draw_8007CB40(&m2, 0x555, 0);
         return;
     default:
-        func_800161E0(&D_800EC120[state], &m, &D_800E7DC0);
+        Model_ProjectRigid_800161E0(&D_800EC120[state], &m, &D_800E7DC0);
         Model_Draw_80017CF4(elem, &D_800E7DC0, &D_800EC120[state]);
         break;
     }

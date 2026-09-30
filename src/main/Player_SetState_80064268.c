@@ -26,7 +26,7 @@ extern s8 D_800EC392_heldGadget;
 extern AnimSet D_800F4EA0[];
 extern AnimEntry *D_800F4EA4;
 
-extern s32 func_80015260(Player *, u16);
+extern s32 Anim_FramePtr_80015260(Player *, u16);
 
 // Switches Spike to state `arg0` and starts blending into its animation.
 // States below 0x80 come from the common table D_800F4EA4, 0x80 and above from
@@ -53,7 +53,7 @@ void Player_SetState_80064268(s32 arg0) {
         (D_800EC2FE_playerState == 0x46 && arg0 == 0x47) ||
         (D_800EC2FE_playerState == 0x47 && arg0 == 0x46)) {
         D_800EC2A0_player.unk8C = 5;
-        D_800EC2A0_player.unk90 = func_80015260(&D_800EC2A0_player, D_800EC2A0_player.animFrame);
+        D_800EC2A0_player.unk90 = Anim_FramePtr_80015260(&D_800EC2A0_player, D_800EC2A0_player.animFrame);
     } else if (arg0 != 0x24 || D_800EC2FE_playerState != arg0) {
         D_800EC32C = 0;
     }

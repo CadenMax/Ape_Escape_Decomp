@@ -48,7 +48,7 @@ extern void func_8006AAC0(SVECTOR *, s32, s32);
 extern void Camera_DisableAllZones_8004BD2C(void);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern void func_8002FCE0(SVECTOR *, s32);
-extern u32 func_800934D8(XZ *, XZ *, s16, VECTOR *);
+extern u32 Math_PointToLineXZ_800934D8(XZ *, XZ *, s16, VECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Spawn *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Spawn *, s32);
@@ -119,7 +119,7 @@ s32 func_80140484(Ctrl *c) {
     a.z = D_800B4E24[c->unkC].posZ;
     b.x = D_800EC2A0_player.posX;
     b.z = D_800EC2A0_player.posZ;
-    r = func_800934D8(&a, &b, -c->unk6, &w);
+    r = Math_PointToLineXZ_800934D8(&a, &b, -c->unk6, &w);
     if (c->unk10 < r) {
         return 0;
     }

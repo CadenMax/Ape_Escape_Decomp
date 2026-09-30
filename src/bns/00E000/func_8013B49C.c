@@ -15,7 +15,7 @@ extern void func_8014019C(void);
 extern s32 func_80139F20(void);
 extern void func_80139A54(s32);
 extern void func_80139A80(void);
-extern void func_80010000(s32, s32);
+extern void Card_Request_80010000(s32, s32);
 extern void func_8013784C(s32, s16);
 
 extern Entry D_800E1940[];
@@ -38,7 +38,7 @@ s32 func_8013B49C(void) {
         for (i = 0; i < 0x10; i++) {
             D_800E1940[D_800E3940.unk6].unk198[i] = D_8013C5E0[i];
         }
-        func_80010000(2, 0);
+        Card_Request_80010000(2, 0);
         func_8013784C(0x11, 0);
         break;
     default:

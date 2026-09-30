@@ -7,6 +7,7 @@ typedef struct {
     u32 unk248;
 } Obj;
 
+// Returns bit 18 of the monkey's flags word (+0x248) when its state is 4 (roaming), else 0; Camera_UpdateRadar ends the radar close-up when it is 0 for the targeted monkey, and Radar_UpdateGadget tests it too.
 s32 func_8009A25C(Obj *arg0) {
     s32 var_a1;
 

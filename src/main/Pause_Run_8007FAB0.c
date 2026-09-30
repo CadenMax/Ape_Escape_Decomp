@@ -71,10 +71,10 @@ extern MATRIX D_800E7980_viewMatrix;
 
 extern void Cd_Manage_800125B8(void);
 extern void func_80012C70(u8 *, s32, s32);
-extern void func_80013254(s32);
-extern void func_800161E0(Model *, MATRIX *, s32 *);
+extern void Pad_Update_80013254(s32);
+extern void Model_ProjectRigid_800161E0(Model *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, Model *);
-extern void func_8001C938(u32 *, s32 *, Model *);
+extern void Model_DrawWireframe_8001C938(u32 *, s32 *, Model *);
 extern void func_800286EC(s32);
 extern void func_800289F8(Rect16 *, void *);
 extern void func_80028BD8(u32 *, s32);
@@ -92,9 +92,9 @@ extern void func_80030A50(s32, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void Hud_DrawButtonHints_80046BE4(void);
-extern void func_8005DD48(void);
-extern void func_8005DD58(void);
-extern s32 func_8005DD64(void);
+extern void StageClock_Start_8005DD48(void);
+extern void StageClock_Stop_8005DD58(void);
+extern s32 StageClock_GetFreeze_8005DD64(void);
 extern void Hud_DrawCookies_8005E4D8(void);
 extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
 extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
@@ -134,12 +134,12 @@ extern void DebugText_Reset_8008C470(void);
 extern void Text_SetPos_8008DE90(s16, s16);
 extern void Text_Print_8008DEA8(u8 *);
 extern s32 Text_WidthUntil_8008DF48(u8 *, u16);
-extern void func_80095324(s32);
-extern void func_800956E0(s32, s32);
-extern s32 func_800959A0(s32);
+extern void Hud_ShowMonkeyPanel_80095324(s32);
+extern void Hud_ShowLivesPanel_800956E0(s32, s32);
+extern s32 Hud_ShowItemCounter_800959A0(s32);
 extern s32 Stage_IsTimed_80097758(void);
-extern void func_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
-extern void func_8009ACD4(MATRIX *, MATRIX *, s16);
+extern void Radar_DrawGadgetModel_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
+extern void StunClub_DrawModel_8009ACD4(MATRIX *, MATRIX *, s16);
 extern void func_800A3800(u8 *, ...);
 
 /* GAS 2.6 forgot the previous instruction at #NO_APP: no delay-slot fill from an asm block */
@@ -199,10 +199,10 @@ s32 Pause_Run_8007FAB0(void) {
     bufs[0] = Mem_Smalloc_8008C17C(0x9000);
     bufs[1] = Mem_Smalloc_8008C17C(0x9000);
     D_800F4E70.unk20 |= 0x10;
-    func_80095324(1);
-    func_800956E0(1, 0);
+    Hud_ShowMonkeyPanel_80095324(1);
+    Hud_ShowLivesPanel_800956E0(1, 0);
     if (Stage_IsTimed_80097758() == 0) {
-        func_800959A0(1);
+        Hud_ShowItemCounter_800959A0(1);
     }
     Pause_SetLabelLayout_80081C30(0);
     Pause_SetLabelLayout_80081C30(1);
@@ -210,7 +210,7 @@ s32 Pause_Run_8007FAB0(void) {
     func_800286EC(0);
     func_8002E540(2);
     do {
-        func_80013254(2);
+        Pad_Update_80013254(2);
         D_800EC410.bufIdx ^= 1;
         D_800EC410.frame++;
         func_80028BD8((u32 *)&D_800EC490[D_800EC410.bufIdx], 0x1000);
@@ -228,7 +228,7 @@ s32 Pause_Run_8007FAB0(void) {
                 D_800BF034_pause.state = 10;
                 D_800BF034_pause.timer = 0;
                 Pause_SetLabelLayout_80081C30(2);
-                func_8005DD48();
+                StageClock_Start_8005DD48();
             } else {
                 D_800BF034_pause.timer = 15;
                 D_800BF034_pause.state = 1;
@@ -390,7 +390,7 @@ s32 Pause_Run_8007FAB0(void) {
             }
             break;
         case 10:
-            func_8005DD48();
+            StageClock_Start_8005DD48();
             D_800EC410.prim = p;
             for (i = 0; i < 8; i++) {
                 s32 col;
@@ -476,7 +476,7 @@ s32 Pause_Run_8007FAB0(void) {
                 if ((1 << i) & D_800F5284[0]) {
                     switch (i) {
                     case 0:
-                        func_8009ACD4(&m, 0, 0x800);
+                        StunClub_DrawModel_8009ACD4(&m, 0, 0x800);
                         break;
                     case 2:
                         {
@@ -490,14 +490,14 @@ s32 Pause_Run_8007FAB0(void) {
                             v.vy = 0x800;
                         }
                         D_800E7980_viewMatrix = D_800AF180;
-                        func_8009A654(&m, &m2, &v, D_800EC410.frame << 7);
+                        Radar_DrawGadgetModel_8009A654(&m, &m2, &v, D_800EC410.frame << 7);
                         break;
                     case 7:
-                        func_800161E0(&D_800EC190[0], &m, D_800E7DC0);
+                        Model_ProjectRigid_800161E0(&D_800EC190[0], &m, D_800E7DC0);
                         Model_Draw_80017CF4(ot, D_800E7DC0, &D_800EC190[0]);
                         m.t[0] += 0x40;
                         func_80030A50(0x800, &m);
-                        func_800161E0(&D_800EC190[4], &m, D_800E7DC0);
+                        Model_ProjectRigid_800161E0(&D_800EC190[4], &m, D_800E7DC0);
                         Model_Draw_80017CF4(ot, D_800E7DC0, &D_800EC190[4]);
                         break;
                     case 5:
@@ -511,13 +511,13 @@ s32 Pause_Run_8007FAB0(void) {
                         MagicPunch_Draw_8007CB40(&m3, 0x555, 0);
                         break;
                     default:
-                        func_800161E0(&D_800EC120[i], &m, D_800E7DC0);
+                        Model_ProjectRigid_800161E0(&D_800EC120[i], &m, D_800E7DC0);
                         Model_Draw_80017CF4(ot, D_800E7DC0, &D_800EC120[i]);
                         break;
                     }
                 } else {
-                    func_800161E0(&D_800EC120[0], &m, D_800E7DC0);
-                    func_8001C938(ot, D_800E7DC0, &D_800EC120[0]);
+                    Model_ProjectRigid_800161E0(&D_800EC120[0], &m, D_800E7DC0);
+                    Model_DrawWireframe_8001C938(ot, D_800E7DC0, &D_800EC120[0]);
                 }
             }
             Text_SetPos_8008DE90(0x114, 0x8A);
@@ -612,14 +612,14 @@ s32 Pause_Run_8007FAB0(void) {
                 D_800BF034_pause.timer = 0x100;
                 Pause_SetLabelLayout_80081C30(1);
                 Sound_PlaySE_800878D0(1);
-                func_8005DD58();
+                StageClock_Stop_8005DD58();
             }
             if (D_800E53E0.held & D_800E53E0.changed & 0x100) {
                 ret = 0;
                 D_800BF034_pause.state = 3;
                 D_800BF034_pause.timer = 0;
                 Sound_PlaySE_800878D0(1);
-                func_8005DD58();
+                StageClock_Stop_8005DD58();
             }
             break;
         case 11:
@@ -653,7 +653,7 @@ s32 Pause_Run_8007FAB0(void) {
             s32 k;
             Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410.stageClock);
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.stageClock);
-            k = func_8005DD64();
+            k = StageClock_GetFreeze_8005DD64();
             if (k != 0) {
                 func_8005FFF4(k);
             }
@@ -708,7 +708,7 @@ s32 Pause_Run_8007FAB0(void) {
     func_8002E540(0);
     Mem_Sfree_8008C144(bufs[0]);
     Mem_Sfree_8008C144(bufs[1]);
-    func_8005DD48();
+    StageClock_Start_8005DD48();
     Pause_ResumeSounds_80072A2C();
     return ret;
 }

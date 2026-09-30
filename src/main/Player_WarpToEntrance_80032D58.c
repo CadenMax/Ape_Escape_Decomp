@@ -15,7 +15,7 @@ typedef struct {
 } Struct80010C3C;
 
 extern Player D_800EC2A0_player;
-extern void func_80010C3C(s16 arg0, s16 arg1, Struct80010C3C *arg2);
+extern void Room_GetEntrance_80010C3C(s16 arg0, s16 arg1, Struct80010C3C *arg2);
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void func_80030200(SVECTOR *arg0, SVECTOR *arg1);
 
@@ -29,7 +29,7 @@ s32 Player_WarpToEntrance_80032D58(s16 arg0, s16 arg1, s16 arg2) {
     if (arg1 == 0x3D) {
         arg2 = 0;
     }
-    func_80010C3C(arg1, arg2, &sp10);
+    Room_GetEntrance_80010C3C(arg1, arg2, &sp10);
     x = sp10.unk0;
     z = sp10.unk8;
     D_800EC2A0_player.posX = x;

@@ -32,29 +32,29 @@ typedef struct {
 
 extern StructGlobal D_800E3950;
 
-extern void func_8001231C(void);
-extern void func_80012964(s32);
-extern void func_80012C0C(Struct10 *arg0, s32 arg1);
-extern void func_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
+extern void Cd_StopXA_8001231C(void);
+extern void Cd_Flush_80012964(s32);
+extern void Cd_FilePos_80012C0C(Struct10 *arg0, s32 arg1);
+extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 
 // Queues a CD read of file `arg0` (an index into the KKIIDDZZ.HED sector
-// table built by func_80011CF8) to address `arg1`. Returns immediately;
-// callers wait with func_8001256C(0).
+// table built by Cd_LoadFileTable_80011CF8) to address `arg1`. Returns immediately;
+// callers wait with Cd_Sync_8001256C(0).
 s32 Cd_ReadFile_800112E4(s32 arg0, s32 arg1) {
     Struct10 sp10;
     StructC2 sp28;
 
     if (D_800E3950.unk00 & 0x10000) {
-        func_8001231C();
-        func_80012964(0);
+        Cd_StopXA_8001231C();
+        Cd_Flush_80012964(0);
     }
-    func_80012C0C(&sp10, arg0);
+    Cd_FilePos_80012C0C(&sp10, arg0);
     sp28.unk0 = sp10.unk0;
     sp28.unk4 = arg1;
     sp28.unk8 = sp10.unk4 >> 11;
-    func_80012360(0xE, &D_800E3950.unk70, &D_800E3950.unk44, 0);
-    func_80012360(2, &sp28, &D_800E3950.unk44, 0);
-    func_80012360(1, 0, &D_800E3950.unk44, 0);
-    func_80012360(0x20, &sp28, &D_800E3950.unk44, 0);
+    Cd_Queue_80012360(0xE, &D_800E3950.unk70, &D_800E3950.unk44, 0);
+    Cd_Queue_80012360(2, &sp28, &D_800E3950.unk44, 0);
+    Cd_Queue_80012360(1, 0, &D_800E3950.unk44, 0);
+    Cd_Queue_80012360(0x20, &sp28, &D_800E3950.unk44, 0);
     return 0;
 }

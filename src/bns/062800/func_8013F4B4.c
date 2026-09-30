@@ -37,7 +37,7 @@ extern void func_80030FC0(s16 *, s32);
 extern void func_80030E80(s32, s32 *);
 extern void Model_PoseBones_800157A0(Entry *, s32);
 extern void Model_ProjectVerts_80016A80(Entry *);
-extern void func_80016EDC(Big *, u8 *, Entry *);
+extern void Model_DrawEnvOrLit_80016EDC(Big *, u8 *, Entry *);
 
 void func_8013F4B4(void) {
     s32 sp10[3];
@@ -67,7 +67,7 @@ void func_8013F4B4(void) {
                 func_80030E80(e->unk14, sp10);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
-                func_80016EDC((Big *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
+                Model_DrawEnvOrLit_80016EDC((Big *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
             }
         }
     }

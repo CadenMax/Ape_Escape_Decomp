@@ -27,7 +27,7 @@ extern void func_8013C3A8(Item *);
 extern void func_8013A308(Entry *);
 extern void func_8013A900(u32 *, MATRIX *, Item *);
 extern void Model_Draw_80017CF4(u32 *, MATRIX *, Item *);
-extern void func_80017F1C(u32 *, MATRIX *, Item *, s32);
+extern void RoomModel_Draw_80017F1C(u32 *, MATRIX *, Item *, s32);
 
 void func_8013A588(void) {
     s32 i;
@@ -65,7 +65,7 @@ void func_8013A588(void) {
                     Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, item);
                     break;
                 case 1:
-                    func_80017F1C(D_800EC410.ot, &D_800E7DC0, item, 6);
+                    RoomModel_Draw_80017F1C(D_800EC410.ot, &D_800E7DC0, item, 6);
                     break;
                 }
             }

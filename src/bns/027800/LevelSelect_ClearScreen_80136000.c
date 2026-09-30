@@ -8,7 +8,7 @@ typedef struct {
 } Rect;
 
 extern Rect D_801389B0; // {0, 0, 384, 512}: both display buffers
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(int);
 extern void func_80028870(Rect *, int, int, int);
 extern void func_800286EC(int);
@@ -19,7 +19,7 @@ int LevelSelect_ClearScreen_80136000(void)
 {
     Rect rectangle = D_801389B0;
 
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&rectangle, 0, 0, 0);
     func_800286EC(0);

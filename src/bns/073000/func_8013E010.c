@@ -32,7 +32,7 @@ extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
 extern void Model_PoseBones_800157A0(Obj *, s32);
 extern void Model_ProjectVerts_80016A80(Obj *);
-extern void func_80016EDC(u8 *, u8 *, Obj *);
+extern void Model_DrawEnvOrLit_80016EDC(u8 *, u8 *, Obj *);
 extern void func_8006D5A8(SVECTOR *);
 
 void func_8013E010(Zako *arg0) {
@@ -68,7 +68,7 @@ void func_8013E010(Zako *arg0) {
             func_80030FC0(&o->rx, o->unk14);
             Model_PoseBones_800157A0(o, 3);
             Model_ProjectVerts_80016A80(o);
-            func_80016EDC((u8 *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, o);
+            Model_DrawEnvOrLit_80016EDC((u8 *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, o);
             Effect_Spawn_80069918(7, &sp10);
             func_8006D5A8(&sp10);
         }

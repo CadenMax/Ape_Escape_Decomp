@@ -35,7 +35,7 @@ extern u32 *D_800EC418;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
-extern void func_8001486C(SVECTOR *, MATRIX *);
+extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern void func_80030E80(MATRIX *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
@@ -43,8 +43,8 @@ extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_800A3820(void *, s32, s32);
 extern void Model_PoseBones_800157A0(Actor *, s32);
 extern void Model_ProjectVerts_80016A80(Actor *);
-extern void func_8001D4C8(MATRIX *, s32);
-extern void func_8001D550(u32 *, MATRIX *, Actor *);
+extern void Model_RainbowColours_8001D4C8(MATRIX *, s32);
+extern void Model_DrawRainbow_8001D550(u32 *, MATRIX *, Actor *);
 extern void func_8013D0A0(u32 *, MATRIX *, Actor *, s32);
 
 s32 func_8013DB94(Actor *arg0, void *arg1, s32 arg2) {
@@ -70,7 +70,7 @@ s32 func_8013DB94(Actor *arg0, void *arg1, s32 arg2) {
         y < -0x80 || y > 0x1C8 || depth > 0x1000 || depth <= 0) {
         return 1;
     }
-    func_8001486C(&arg0->unk60, arg0->unk14);
+    Matrix_FromDir_8001486C(&arg0->unk60, arg0->unk14);
     func_80030E80(arg0->unk14, arg1);
     if (D_80142320.unk8 != 0) {
         Matrix_Identity_8004639C(&m);
@@ -89,8 +89,8 @@ s32 func_8013DB94(Actor *arg0, void *arg1, s32 arg2) {
     Model_PoseBones_800157A0(arg0, 3);
     Model_ProjectVerts_80016A80(arg0);
     if ((u8)(D_80142320.unk1 - 2) < 3 || D_80142320.unk8 != 0) {
-        func_8001D4C8(&D_800E7DC0, ((CamInfo *)D_800EC2A0_player.model)->unk6);
-        func_8001D550(D_800EC418, &D_800E7DC0, arg0);
+        Model_RainbowColours_8001D4C8(&D_800E7DC0, ((CamInfo *)D_800EC2A0_player.model)->unk6);
+        Model_DrawRainbow_8001D550(D_800EC418, &D_800E7DC0, arg0);
         return 0;
     }
     func_8013D0A0(D_800EC418, &D_800E7DC0, arg0, arg2);

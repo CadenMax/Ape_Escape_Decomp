@@ -8,7 +8,7 @@ extern Game D_800EC410;
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// // Effect 0x30 randomly around Spike 0x100 above his feet, and effect 4 every 4th frame. Only caller func_8009B2A0 (the gadget-6 draw call in Player_Draw).
+// // Effect 0x30 randomly around Spike 0x100 above his feet, and effect 4 every 4th frame. Only caller Propeller_Update_8009B2A0 (the gadget-6 draw call in Player_Draw).
 void func_8006CF50(void) {
     s16 sp10[3];
 

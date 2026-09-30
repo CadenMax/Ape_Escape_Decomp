@@ -21,8 +21,8 @@ typedef struct Arg0 {
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern s16 func_80092404(Arg0 *, RoomObj *);
-extern void func_80091CE4(s32, s32, s32);
+extern s16 TiltPanel_UpdateBox_80092404(Arg0 *, RoomObj *);
+extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
 s32 func_8013E278(Arg0 *arg0) {
     RoomObj *e;
@@ -57,12 +57,12 @@ s32 func_8013E278(Arg0 *arg0) {
     }
 
 done:
-    e->shape = func_80092404(arg0, e);
+    e->shape = TiltPanel_UpdateBox_80092404(arg0, e);
     if (arg0->unkA / 2 < arg0->unk16) {
         e->colFlags = 0xE;
     } else {
         e->colFlags = 6;
     }
-    func_80091CE4(3, arg0->unkC, arg0->unk16);
+    RoomModel_RotateByDir_80091CE4(3, arg0->unkC, arg0->unk16);
     return 0;
 }

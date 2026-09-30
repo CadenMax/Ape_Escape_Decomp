@@ -46,7 +46,7 @@ extern RCCar D_800F5AE0_rcCar;
 extern u16 D_800AE9D0;
 extern u8 D_800B1C80[];
 extern MATRIX D_800E7980_viewMatrix;
-extern s32 func_8005DCA8(void);
+extern s32 Game_PlayerInControl_8005DCA8(void);
 extern s32 Player_IsSwimming_80068BDC(void);
 extern void func_8006F430(SVECTOR *, s32, u8 *, s32);
 extern void func_8002FB20(MATRIX *);
@@ -79,7 +79,7 @@ void func_8006D0A4(void) {
     if (D_800E69C2 == 1) {
         return;
     }
-    if (func_8005DCA8() == 0) {
+    if (Game_PlayerInControl_8005DCA8() == 0) {
         return;
     }
     if (Player_IsSwimming_80068BDC() != 0) {

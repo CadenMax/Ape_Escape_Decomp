@@ -27,7 +27,7 @@ typedef struct Scale {
 } Scale;
 
 extern RoomModel *D_800B4E24;
-extern void func_800147F0(Scale *, s32);
+extern void Matrix_FromScale_800147F0(Scale *, s32);
 
 s32 func_801404B0(Elem *arg0, Ctl2 *arg1) {
     Scale sp10;
@@ -56,7 +56,7 @@ s32 func_801404B0(Elem *arg0, Ctl2 *arg1) {
     }
     temp = arg0->unkE;
     if (temp >= 0) {
-        func_800147F0(&sp10, D_800B4E24[temp].mtx);
+        Matrix_FromScale_800147F0(&sp10, D_800B4E24[temp].mtx);
     }
     return 0;
 }

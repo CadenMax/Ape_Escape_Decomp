@@ -19,6 +19,7 @@ typedef struct {
     s16 unk16;
 } StructArg0;
 
+// Gimmick init paired with func_80090ADC in 14 handler tables: loop handle unk12 = -1, clears unk14/unk16/state, unk6 = the box's sizeY * 2.
 s32 func_80090A88(StructArg0 *arg0) {
     s32 idx;
     RoomObj *table;

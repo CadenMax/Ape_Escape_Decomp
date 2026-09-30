@@ -70,8 +70,8 @@ extern void func_8007B018(void);
 extern void Vram_MoveList_80069148(void *);
 extern void Ground_SetData_800433A0(void *);
 extern void func_80071600(void);
-extern void func_8009B8A8(void *);
-extern void func_8009B4AC(void *, s32);
+extern void Cutscene_SetRoomData_8009B8A8(void *);
+extern void StageObj_Init_8009B4AC(void *, s32);
 extern void func_8007169C(void *);
 extern void func_800716F4(void *);
 extern void func_8009B8C4(void *);
@@ -80,14 +80,14 @@ extern s32 func_80086FD8(s32, s32);
 extern void Sound_OpenBGM_80087460(void);
 extern void Sound_StartBGM_80087534(void);
 extern void func_80032418(void);
-extern void func_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Sound_StartRoomLoops_80086618(void);
 extern void Room_SetupModels_8003246C(void);
 extern s32 func_80043918(void);
 extern void DebugMenu_Reset_8007D150(void);
-extern void func_8005CB3C(void);
-extern void func_8005CC78(void);
-extern void func_8005CCFC(void);
+extern void DebugMenu_SetupKakeru_8005CB3C(void);
+extern void DebugMenu_SetupMonColor_8005CC78(void);
+extern void DebugMenu_SetupColTest_8005CCFC(void);
 extern void MsgWin_Reset_8008DFC0(void);
 extern void Collision_Init_80071D9C(void);
 extern void Player_PlaceAtEntrance_80032BDC(void);
@@ -96,15 +96,15 @@ extern void Zako_InitRoom_800505E8(void);
 extern void Monkeys_InitRoom_800395AC(void);
 extern void Capture_InitModel_8007BD14(void);
 extern void Projectiles_Init_80084B30(void);
-extern void func_80059300(void);
+extern void Weapons_Init_80059300(void);
 extern void Effects_Init_80069560(void);
 extern void RoomObjs_Init_80088750(void);
-extern void func_8005B558(void);
-extern void func_8005ABB0(void);
+extern void Gimmicks_StartRoom_8005B558(void);
+extern void StageActor_Init_8005ABB0(void);
 extern void Items_SpawnRoom_80083540(void);
 extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
 extern void func_8005E81C(Word8 *, s32, u32);
-extern void func_8009954C(void);
+extern void RCCar_Remove_8009954C(void);
 
 // Sets up room `level` (a room id) at entrance `arg1`: records its kind
 // (D_800EC410+0x812A) and level number (+0x812C), walks the room file's sections,
@@ -180,7 +180,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     Vram_MoveList_80069148(0);
     Ground_SetData_800433A0(0);
     func_80071600();
-    func_8009B8A8(0);
+    Cutscene_SetRoomData_8009B8A8(0);
     for (i = 0; i < 8; i++) {
         t = p->unk34[i].b;
         if (t == 0) {
@@ -189,11 +189,11 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
         a = (s32 *)p + (p->unk34[i].w >> 8);
         switch (t) {
         case 64:
-            func_8009B4AC(a, 1);
+            StageObj_Init_8009B4AC(a, 1);
             D_800F51E0_gadgets |= 1;
             break;
         case 65:
-            func_8009B4AC(a, 2);
+            StageObj_Init_8009B4AC(a, 2);
             D_800F51E0_gadgets |= 2;
             break;
         case 32:
@@ -209,7 +209,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
             Ground_SetData_800433A0(a);
             break;
         case 48:
-            func_8009B8A8(a);
+            Cutscene_SetRoomData_8009B8A8(a);
             break;
         case 49:
             func_8009B8C4(a);
@@ -290,14 +290,14 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     D_800EC060.unk24 = 0xF000;
     D_800EC060.unk2C = D_800EC060.unk28 * 4 + 0x400;
     func_80032418();
-    func_80015D78(0, 0, 0, 0);
+    Light_SetMode_80015D78(0, 0, 0, 0);
     Sound_StartRoomLoops_80086618();
     Room_SetupModels_8003246C();
     D_800EC060.unk18 = func_80043918();
     DebugMenu_Reset_8007D150();
-    func_8005CB3C();
-    func_8005CC78();
-    func_8005CCFC();
+    DebugMenu_SetupKakeru_8005CB3C();
+    DebugMenu_SetupMonColor_8005CC78();
+    DebugMenu_SetupColTest_8005CCFC();
     MsgWin_Reset_8008DFC0();
     Collision_Init_80071D9C();
     Player_PlaceAtEntrance_80032BDC();
@@ -306,11 +306,11 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     Monkeys_InitRoom_800395AC();
     Capture_InitModel_8007BD14();
     Projectiles_Init_80084B30();
-    func_80059300();
+    Weapons_Init_80059300();
     Effects_Init_80069560();
     RoomObjs_Init_80088750();
-    func_8005B558();
-    func_8005ABB0();
+    Gimmicks_StartRoom_8005B558();
+    StageActor_Init_8005ABB0();
     Items_SpawnRoom_80083540();
     Gadget_SetupOnRoomEnter_8007B1CC();
     if (p->unk2A != 0) {
@@ -320,6 +320,6 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
         d |= p->unk27 << 24;
         func_8005E81C(&buf, 0, d);
     }
-    func_8009954C();
+    RCCar_Remove_8009954C();
     return 0;
 }

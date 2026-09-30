@@ -32,7 +32,7 @@ extern s32 func_80136538(void);
 extern s32 func_801366FC(void);
 extern void Sound_StopAndUnload_800870A8(s32);
 extern void func_80028900(GRECT *, s32, s32, s32);
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void Load_StartTable_80011104(s32, s32);
@@ -95,7 +95,7 @@ s32 Boot_Main_80136000(void) {
     Sound_StopAndUnload_800870A8(1);
     func_80028900(&r, 0, 0, 0);
     func_800286EC(0);
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
     func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
     Load_StartTable_80011104(0, 0xC);

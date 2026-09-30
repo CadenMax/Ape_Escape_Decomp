@@ -48,11 +48,11 @@ extern void *D_8013C228;
 extern RoomModel *D_800B4E24;
 extern void (*D_8013C21C[])(u16 *, u16 *);
 
-extern void func_8005DEBC(void);
+extern void Gfx_WaitFlip_8005DEBC(void);
 extern s32 func_800315F0(void);
 extern void func_800A3800(void *);
 extern void func_800A37E0(s32);
-extern void func_80012C0C(void *, s32);
+extern void Cd_FilePos_80012C0C(void *, s32);
 extern void func_801378D8(void);
 extern void func_80136000(s32, s32);
 extern void func_8013998C(void *);
@@ -68,10 +68,10 @@ extern void func_8013644C(s32, s32);
 extern s32 func_80136E68(void *, void *);
 extern void func_80137AC4(void);
 extern s32 func_8002E540(s32);
-extern void func_8005DF78(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void func_80016F54(void);
 extern void Hud_Draw_8005E120(void);
-extern void func_8005AD08(void);
+extern void StageActor_Update_8005AD08(void);
 extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
 extern void func_80069258(void);
@@ -81,7 +81,7 @@ extern void func_800286EC(s32);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
-extern void func_80013254(s32);
+extern void Pad_Update_80013254(s32);
 extern void func_80137950(s32, u8 *);
 
 s32 func_801372A8(s32 arg0) {
@@ -106,13 +106,13 @@ s32 func_801372A8(s32 arg0) {
     buf = (u8 *)flag;
     pad = flag;
     cnt = flag;
-    func_8005DEBC();
+    Gfx_WaitFlip_8005DEBC();
     D_8013C4FC = func_800315F0();
     if (D_800F5B60.unk8 == 0) {
         func_800A3800(D_8013C0EC);
         func_800A37E0(1);
     }
-    func_80012C0C(D_8013C2B4[arg0].unk10, D_8013C2B4[arg0].unk0);
+    Cd_FilePos_80012C0C(D_8013C2B4[arg0].unk10, D_8013C2B4[arg0].unk0);
     mode = 0x120;
     func_801378D8();
     func_80136000(0, 0);
@@ -161,7 +161,7 @@ s32 func_801372A8(s32 arg0) {
     t = func_8002E540(-1);
     D_800EC410.frame = 1;
     while (1) {
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
         p = sp10;
         while (*p != 0) {
             D_8013C21C[((u8 *)p)[2]](p, p + 2);
@@ -170,7 +170,7 @@ s32 func_801372A8(s32 arg0) {
         func_80016F54();
         Hud_Draw_8005E120();
         if (D_800EC410.room != 0x46) {
-            func_8005AD08();
+            StageActor_Update_8005AD08();
         }
         Effects_Update_80069C4C();
         func_8006AA58();
@@ -209,7 +209,7 @@ s32 func_801372A8(s32 arg0) {
             flag = 1;
         }
         func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
-        func_80013254(0);
+        Pad_Update_80013254(0);
         prev = pad;
         pad = (u16)D_800E53E0.held | (D_800E53E0.held2 << 16);
         if (prev != pad && (pad & 0x860)) {
@@ -225,6 +225,6 @@ fail:
     func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
     D_800EC410.bufIdx ^= 1;
     func_80137950(x, buf);
-    func_8005DF78();
+    Gfx_SwapBuffers_8005DF78();
     return 0;
 }

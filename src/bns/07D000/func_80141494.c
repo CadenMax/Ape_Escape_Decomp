@@ -21,7 +21,7 @@ extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern void *D_80142320;
 
-extern void func_80094C4C(s32, RoomObj *, s16 *);
+extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 extern void func_8014173C(s32, s32);
 extern void *Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
@@ -54,7 +54,7 @@ s32 func_80141494(Ctrl *arg0) {
         break;
     case 1:
         if (arg0->unk10 >= 0) {
-            func_80094C4C(arg0->unk10, act, &arg0->unk12);
+            Gimmick_CarryLinked_80094C4C(arg0->unk10, act, &arg0->unk12);
         }
         if (act->unk32 >= ((arg0->unk0C * 2) + 1)) {
             act->flags = (act->flags & 0xFFF0) | 1;
@@ -86,7 +86,7 @@ s32 func_80141494(Ctrl *arg0) {
         break;
     case 3:
         if (arg0->unk10 >= 0) {
-            func_80094C4C(arg0->unk10, act, &arg0->unk12);
+            Gimmick_CarryLinked_80094C4C(arg0->unk10, act, &arg0->unk12);
         }
         if (act->unk32 == 1) {
             act->flags = (act->flags & 0xFFF0) | 1;

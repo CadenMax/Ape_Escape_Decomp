@@ -58,7 +58,7 @@ extern s32 Load_Poll_800116C0(void);
 extern u8 *LevelSelect_NthString_801387D8(u8 *, s32);
 extern s32 LevelSelect_TextWidth_80138808(u8 *);
 extern void LevelSelect_DrawText_801386DC(u8 *);
-extern s32 func_80097798(s32, s32);
+extern s32 LevelSelect_EntryKind_80097798(s32, s32);
 extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 
 #define addPrimX(ot, prim) ({ void *_o = (ot); u32 _t = getaddr24(_o); setaddr24m(_o, (u32)(prim) << 8); setaddr24(prim, _t); })
@@ -80,7 +80,7 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 //      in state 3, so this looks unreachable in normal play.
 //   1  waits on main's Load_Poll_800116C0, then returns -2.
 //   3  the level select: draws the era title, then Triangle/Square back out
-//      (-7), Circle/Cross pick the level (Start only when func_80097798
+//      (-7), Circle/Cross pick the level (Start only when LevelSelect_EntryKind_80097798
 //      returns 3: Time Attack), Left/Right step between levels,
 //      L1/R1 change era.
 // Buttons use the standard PS1 pad bits (0x10 Triangle, 0x20 Circle, 0x40 Cross,
@@ -224,7 +224,7 @@ draw:
             // room id of the chosen level's first room
             D_800EC410.room = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
             D_80139BA8 = idx;
-            r = func_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0.repeat);
+            r = LevelSelect_EntryKind_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0.repeat);
             if (D_800E53E0.repeat == 0x800) {
                 if (r != 3) {
                     break;

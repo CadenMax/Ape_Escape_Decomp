@@ -21,7 +21,7 @@ typedef struct Cmd {
 } Cmd;
 
 extern RoomModel *D_800B4E24;
-extern void func_800147F0(SVECTOR *, void *);
+extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 
 s32 func_80143E94(Obj *arg0, Cmd *arg1) {
     SVECTOR sp10;
@@ -48,7 +48,7 @@ s32 func_80143E94(Obj *arg0, Cmd *arg1) {
     }
     idx = arg0->unkE;
     if (idx >= 0) {
-        func_800147F0(&sp10, (MATRIX *)D_800B4E24[idx].mtx);
+        Matrix_FromScale_800147F0(&sp10, (MATRIX *)D_800B4E24[idx].mtx);
     }
     return 0;
 }

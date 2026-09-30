@@ -23,37 +23,37 @@ extern s16 D_800EC388;
 extern s16 D_800B02A2;
 extern Rect8 D_800A59C0;
 
-extern void func_8005DD58(void);
-extern void func_80096794(s32);
+extern void StageClock_Stop_8005DD58(void);
+extern void Level_EnterRoom_80096794(s32);
 extern void Player_Init_8003274C(void);
 extern void Room_Enter_80031B80(s32, s32);
 extern void Player_SetMode_8007B3D4(s32);
 extern void func_80028870(Rect8 *, s32, s32, s32);
 extern void func_800286EC(s32);
-extern void func_8005DD48(void);
-extern void func_800973C0(s32);
+extern void StageClock_Start_8005DD48(void);
+extern void Room_RestoreStateOnEnter_800973C0(s32);
 extern void Sound_StopAndUnload_800870A8(s32);
 extern s32 func_80086FD8(s32, s32);
 extern void Sound_StartBGM_80087534(void);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80095000(void);
-extern void func_80095028(void);
-extern void func_80096440(s32, s32);
-extern void func_80096EEC(void);
+extern void Transition_ArrivalInit_80095000(void);
+extern void Transition_StageStartInit_80095028(void);
+extern void Save_SetProgressByte_80096440(s32, s32);
+extern void Level_StoreProgress_80096EEC(void);
 extern void Sound_FadeOutBGM_800876E4(void);
 extern void Camera_ExitLook_80048450(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
-extern void func_80097CDC(void);
-extern void func_80096718(s32);
-extern void func_800114D8(s32);
-extern void func_8009708C(s32);
+extern void Level_UpdateClearStatus_80097CDC(void);
+extern void Save_StoreLevelStatus_80096718(s32);
+extern void Load_SeekRoom_800114D8(s32);
+extern void Room_StoreStateOnExit_8009708C(s32);
 extern s32 func_800115F4(s16, s16);
-extern void func_80011208(void);
-extern void func_8005DEBC(void);
-extern void func_8005DD74(s32);
-extern void func_8009551C(void);
-extern void func_8009554C(void);
-extern void func_80011F6C(s32);
+extern void Load_ReadCurrent_80011208(void);
+extern void Gfx_WaitFlip_8005DEBC(void);
+extern void StageClock_AddSeconds_8005DD74(s32);
+extern void Transition_StageClearInit_8009551C(void);
+extern void Transition_LeaveStageInit_8009554C(void);
+extern void Cd_PlayXA_80011F6C(s32);
 extern void func_80095668(void);
 extern void func_8013EA24(void);
 
@@ -82,11 +82,11 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         D_800E3950.unk4 = -1;
         D_800E3950.unk8 = 0;
         D_800E3950.unk10 = -1;
-        func_8005DD58();
+        StageClock_Stop_8005DD58();
         D_800B02A2 = 0;
         D_800EC410.stageClock = 0;
         if (D_800EC410.room != 0x56) {
-            func_80096794(arg1);
+            Level_EnterRoom_80096794(arg1);
             Player_Init_8003274C();
         }
         Room_Enter_80031B80(arg1, arg2);
@@ -109,8 +109,8 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
     case 2:
         func_80028870(&r, 0, 0, 0);
         func_800286EC(0);
-        func_8005DD48();
-        func_800973C0(arg1);
+        StageClock_Start_8005DD48();
+        Room_RestoreStateOnEnter_800973C0(arg1);
         if (arg1 == 0x35 || arg1 == 0x18) {
             Sound_StopAndUnload_800870A8(2);
         }
@@ -126,9 +126,9 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         Sound_PlaySE_800878D0(0x7B);
         break;
     case 13:
-        func_8005DD48();
+        StageClock_Start_8005DD48();
         D_800B02A2 = 0;
-        func_800973C0(arg1);
+        Room_RestoreStateOnEnter_800973C0(arg1);
         if (arg1 != 0x35 && arg1 != 0x18 && arg1 != 0x57 && arg1 != 0x48) {
             Sound_StartBGM_80087534();
         }
@@ -140,15 +140,15 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         D_800EC410.unk813A = 0x30;
         break;
     case 24:
-        func_80095000();
+        Transition_ArrivalInit_80095000();
         break;
     case 25:
-        func_80095028();
+        Transition_StageStartInit_80095028();
         break;
     case 27:
-        func_80096440(0xA, 5);
+        Save_SetProgressByte_80096440(0xA, 5);
     case 7:
-        func_80096EEC();
+        Level_StoreProgress_80096EEC();
     case 21:
     case 23:
     case 28:
@@ -173,8 +173,8 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         }
         break;
     case 29:
-        func_80097CDC();
-        func_80096718(D_800EC410.level);
+        Level_UpdateClearStatus_80097CDC();
+        Save_StoreLevelStatus_80096718(D_800EC410.level);
     case 22:
         D_800EC410.unk8100 = -1;
         D_800EC2A0_player.moveZ = 0;
@@ -195,9 +195,9 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
             break;
         }
         if ((mode & 0xFF) == 8) {
-            func_80096718(D_800EC410.level);
+            Save_StoreLevelStatus_80096718(D_800EC410.level);
         }
-        func_80096EEC();
+        Level_StoreProgress_80096EEC();
         D_800EC410.unk8138 = 2;
         D_800EC410.unk813A = 0;
         break;
@@ -208,26 +208,26 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         break;
     case 4:
         D_800E3960 = -1;
-        func_800114D8(arg1);
+        Load_SeekRoom_800114D8(arg1);
         break;
     case 6:
-        func_8005DD58();
-        func_8009708C(arg1);
+        StageClock_Stop_8005DD58();
+        Room_StoreStateOnExit_8009708C(arg1);
         if (func_800115F4(D_800EC410.room, arg1)) {
             Sound_StopAndUnload_800870A8(1);
         }
         Sound_PlaySE_800878D0(0x7B);
-        func_80011208();
+        Load_ReadCurrent_80011208();
         D_800EC410.unk813A = 0;
         if (D_800EC410.unk8158 == 1) {
             D_800EC2A0_player.heldGadget = D_800EC2A0_player.prevGadget;
         }
-        func_8005DEBC();
+        Gfx_WaitFlip_8005DEBC();
         D_800EC410.unk813E = 1;
         D_800EC410.savedBufIdx = D_800EC410.bufIdx;
         break;
     case 10:
-        func_8005DD58();
+        StageClock_Stop_8005DD58();
         if (D_800EC410.level == 0x21) {
             Game_Transition_8005D130(0x20, D_800EC410.room, D_800EC410.entrance);
             break;
@@ -240,7 +240,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
             D_800EC410.lives--;
         }
         if (D_800EC410.gameMode == 0x13) {
-            func_8005DD74(0xA);
+            StageClock_AddSeconds_8005DD74(0xA);
         }
         D_800EC410.db[1].draw.isbg = 1;
         D_800EC410.db[0].draw.isbg = 1;
@@ -252,16 +252,16 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         Game_Transition_8005D130(0xB, D_800EC410.room, D_800EC410.entrance);
         break;
     case 11:
-        func_8005DD58();
+        StageClock_Stop_8005DD58();
         D_800E3950.unk4 = -1;
         D_800E3950.unk8 = 0;
         D_800E3950.unk10 = -1;
-        func_8009708C(arg1);
+        Room_StoreStateOnExit_8009708C(arg1);
         Sound_FadeOutBGM_800876E4();
         D_800EC388 = 0;
         D_800EC410.unk8138 = 3;
         D_800EC410.unk813A = 0;
-        func_800114D8(arg1);
+        Load_SeekRoom_800114D8(arg1);
         break;
     case 16:
         D_800EC410.monkeysCaught++;
@@ -271,14 +271,14 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         Game_Transition_8005D130(3, D_800EC410.room, D_800EC410.entrance);
         break;
     case 18:
-        func_8005DD58();
-        func_80097CDC();
-        func_8009551C();
+        StageClock_Stop_8005DD58();
+        Level_UpdateClearStatus_80097CDC();
+        Transition_StageClearInit_8009551C();
         break;
     case 19:
         Player_SetMode_8007B3D4(9);
-        func_8009554C();
-        func_80011F6C(0x39);
+        Transition_LeaveStageInit_8009554C();
+        Cd_PlayXA_80011F6C(0x39);
         break;
     case 20:
         func_80095668();

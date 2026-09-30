@@ -33,8 +33,8 @@ extern Item D_8013B730[];
 
 extern void Ground_SetData_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
-extern void func_80015C54(RoomModel *, u32 *);
-extern void func_80015AE0(Item *, u32 *);
+extern void RoomModel_Bind_80015C54(RoomModel *, u32 *);
+extern void Model_Bind_80015AE0(Item *, u32 *);
 
 s32 func_80138138(s32 n) {
     u32 *base = (u32 *)0x80154000;
@@ -53,14 +53,14 @@ s32 func_80138138(s32 n) {
         D_800B4E24[i].posZ = ((Rec *)D_800EC410.modelPlacements)[i].unk8;
         D_800B4E24[i].posY = ((Rec *)D_800EC410.modelPlacements)[i].unk6;
         D_800B4E24[i].areaMask = 0;
-        func_80015C54(&D_800B4E24[i], (u32 *)D_800EC410.modelTable + (u16)((u32 *)D_800EC410.modelTable)[((Rec *)D_800EC410.modelPlacements)[i].unk0 + 1]);
+        RoomModel_Bind_80015C54(&D_800B4E24[i], (u32 *)D_800EC410.modelTable + (u16)((u32 *)D_800EC410.modelTable)[((Rec *)D_800EC410.modelPlacements)[i].unk0 + 1]);
         nd = (RoomModel *)((i << 5) + (u32)D_800B4E24);
         nd->mtx = ((Rec *)D_800EC410.modelPlacements)[i].unk2;
         *nd->model &= 0xFFFF1FFF;
         nd->areaMask = 0xFFFF;
     }
     for (i = 0; i < n; i++) {
-        func_80015AE0(&D_8013B730[i], base + (u16)base[i + 1]);
+        Model_Bind_80015AE0(&D_8013B730[i], base + (u16)base[i + 1]);
         q = (u32 *)(((u16)base[i + 6] << 2) + (u32)base);
         D_8013B730[i].unk18 = q + *q + 1;
         D_8013B730[i].unk74 = base + (u16)base[i + 6] + 1;

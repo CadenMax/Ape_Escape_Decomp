@@ -12,7 +12,7 @@ typedef struct Arg0 {
 } Arg0;
 
 extern Game D_800EC410;
-extern s32 func_80092404(Arg0 *, RoomObj *, s32, s32);
+extern s32 TiltPanel_UpdateBox_80092404(Arg0 *, RoomObj *, s32, s32);
 
 s32 func_80140FF4(Arg0 *arg0) {
     RoomObj *e;
@@ -31,6 +31,6 @@ s32 func_80140FF4(Arg0 *arg0) {
     arg0->unk2 = 0;
     arg0->unk6 = 0;
     arg0->unk16 = 0;
-    e->shape = func_80092404(arg0, e, temp6, temp8);
+    e->shape = TiltPanel_UpdateBox_80092404(arg0, e, temp6, temp8);
     return 0;
 }

@@ -3,6 +3,7 @@
 
 extern Game D_800EC410;
 
+// // True in room 0x53 (AMUSEF6, stage-actor room 2). Camera_StartSlingshotAim refuses to start the aim there.
 s32 func_8005AB8C(void) {
     return D_800EC410.room == 0x53;
 }

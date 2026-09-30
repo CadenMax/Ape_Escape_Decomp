@@ -31,6 +31,7 @@ typedef struct UnkEC060 {
 extern UnkEC060 D_800EC060;
 extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
 
+// // Model_Draw_80017CF4 with emit mode 6 (scratch +0x3F4) and scratch +0x3C4 = arg3. Callers: Monkey_Draw, Capture_Draw, Title_DrawScene, func_80071A58.
 void func_80017DB4(void *arg0, void *arg1, UnkA17DB4 *arg2, s32 arg3) {
     Scratch17DB4 *s;
     CVECTOR *src;

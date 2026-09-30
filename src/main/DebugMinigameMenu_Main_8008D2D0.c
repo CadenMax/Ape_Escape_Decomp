@@ -20,12 +20,12 @@ extern s32 D_800B36D8;
 extern s32 D_800B36DC;
 extern s32 D_800B3690;
 
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
 extern void func_80028870(Rect *, s32, s32, s32);
 extern void func_800286EC(s32);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern s32 DebugMinigameMenu_Update_8008D5EC(void);
 extern void func_8002E540(s32);
@@ -34,7 +34,7 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void Minigame_Run_80011A2C(s32);
 extern void Cd_ReadFile_800112E4(s32, s32);
-extern void func_8001256C(s32);
+extern void Cd_Sync_8001256C(s32);
 extern void func_80136074(s32);
 extern void GalaxyMonkey_Main_80137694(void);
 extern void func_80010B50(u16, u16);
@@ -53,7 +53,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
     s32 v;
 
     sp10 = D_800A6544;
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
@@ -64,8 +64,8 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
     D_800B36E0.unk10 = D_800B36C0_debugDemoNames[D_800B36DC];
     D_800B3690 = 0;
     for (;;) {
-        func_80013254(0);
-        func_8005DF78();
+        Pad_Update_80013254(0);
+        Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         r = DebugMinigameMenu_Update_8008D5EC();
         if (r >= 0) {
@@ -85,13 +85,13 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         switch (r) {
         case 3:
             Cd_ReadFile_800112E4(0x180, 0x80136000);
-            func_8001256C(0);
+            Cd_Sync_8001256C(0);
             func_80136074(D_800B36D8);
             D_800EC410.gameMode = r;
             break;
         case 2:
             Cd_ReadFile_800112E4(0x1AB, 0x80136000);
-            func_8001256C(0);
+            Cd_Sync_8001256C(0);
             GalaxyMonkey_Main_80137694();
             D_800EC410.gameMode = 3;
             break;

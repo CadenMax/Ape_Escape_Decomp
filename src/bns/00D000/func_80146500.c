@@ -15,15 +15,15 @@ extern Game D_800EC410;
 extern void Load_StartList_80011194(s32);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
-extern void func_8005BF10(void);
+extern void Gfx_ResetScreen_8005BF10(void);
 extern void Room_Enter_80031B80(s32, s32);
 extern void func_8009B890(s32);
-extern void func_80013254(s32);
-extern void func_8009B8DC(void);
-extern void func_8005DF78(void);
-extern s32 func_8009B880(void);
+extern void Pad_Update_80013254(s32);
+extern void Cutscene_UpdateInGame_8009B8DC(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
+extern s32 Cutscene_IsActive_8009B880(void);
 extern void func_800286EC(s32);
-extern void func_8005DF10(void *, void *, s32, void *);
+extern void Gfx_QueueFlip_8005DF10(void *, void *, s32, void *);
 
 s32 func_80146500(void) {
     s32 t;
@@ -35,15 +35,15 @@ s32 func_80146500(void) {
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
     }
-    func_8005BF10();
+    Gfx_ResetScreen_8005BF10();
     Room_Enter_80031B80(D_80146878[D_80146774].unk0, 0);
     func_8009B890(D_80146878[D_80146774].unk4);
     while (1) {
-        func_80013254(1);
-        func_8009B8DC();
+        Pad_Update_80013254(1);
+        Cutscene_UpdateInGame_8009B8DC();
         D_800EC410.frame++;
-        func_8005DF78();
-        if (func_8009B880() == 0) {
+        Gfx_SwapBuffers_8005DF78();
+        if (Cutscene_IsActive_8009B880() == 0) {
             break;
         }
         Cd_Manage_800125B8();
@@ -52,7 +52,7 @@ s32 func_80146500(void) {
         p1 = (u8 *)&D_800EC410 + 0x10;
         p2 = (u8 *)&D_800EC410 + 0x6C;
         p3 = (u8 *)&D_800EC410 + 0x4080;
-        func_8005DF10(t + p1, t + p2, (s32)D_800EC410.ot + 0x3FFC, t + p3);
+        Gfx_QueueFlip_8005DF10(t + p1, t + p2, (s32)D_800EC410.ot + 0x3FFC, t + p3);
     }
     D_80146770 = 0;
     return 0;

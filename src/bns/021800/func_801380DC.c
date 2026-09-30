@@ -6,10 +6,10 @@ typedef struct Unk80154000 {
 } Unk80154000;
 
 extern void *D_800B4E24;
-extern void func_80015C54(void *arg0, u32 *arg1);
+extern void RoomModel_Bind_80015C54(void *arg0, u32 *arg1);
 
 void func_801380DC(void) {
     Unk80154000 *s = (Unk80154000 *)0x80154000;
 
-    func_80015C54((void *)((u8 *)D_800B4E24 + 0x80), &s->unk00[s->unk38]);
+    RoomModel_Bind_80015C54((void *)((u8 *)D_800B4E24 + 0x80), &s->unk00[s->unk38]);
 }

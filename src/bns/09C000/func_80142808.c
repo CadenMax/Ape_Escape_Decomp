@@ -20,10 +20,10 @@ extern s32 D_800EC2D4;
 extern Game D_800EC410;
 extern u8 D_800E7DC0[1];
 
-extern void func_80014D90();
+extern void Anim_DecodeFrame_80014D90();
 extern void func_800315A0();
-extern void func_80014770();
-extern void func_80015524();
+extern void Matrix_RotateY_80014770();
+extern void Model_BuildBoneMats_80015524();
 extern void Model_ProjectVerts_80016A80();
 extern void Model_Draw_80017CF4();
 
@@ -43,7 +43,7 @@ void func_80142808(void) {
     } else {
         D_800EC2D4 = 0;
     }
-    func_80014D90(&D_800EC2A0_player);
+    Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
     if (D_800EC2A0_player.flags & 1) {
         *(MATRIX *)D_800EC2A0_player.boneMats = D_800EC2A0_player.rootMat;
         sv.vx = D_800EC2A0_player.rootMat.t[0];
@@ -51,8 +51,8 @@ void func_80142808(void) {
         sv.vz = D_800EC2A0_player.rootMat.t[2];
         func_800315A0(D_800EC2A0_player.boneMats, &sv, &((MATRIX *)D_800EC2A0_player.boneMats)->t[0]);
     }
-    func_80014770(0x400, D_800EC2A0_player.boneMats);
-    func_80015524(&D_800EC2A0_player, 7);
+    Matrix_RotateY_80014770(0x400, D_800EC2A0_player.boneMats);
+    Model_BuildBoneMats_80015524(&D_800EC2A0_player, 7);
     Model_ProjectVerts_80016A80(&D_800EC2A0_player);
     Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC2A0_player);
     D_800EC2A0_player.flags = 0;

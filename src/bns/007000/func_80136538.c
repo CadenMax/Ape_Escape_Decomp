@@ -17,8 +17,8 @@ extern void func_80028900(MyRect *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_8002E540(s32);
 extern void Load_StartTable_80011104(s32, s32);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_80028F1C(void *);
@@ -48,8 +48,8 @@ s32 func_80136538(void) {
     counter = -1;
     flag = 1;
     while (1) {
-        func_80013254(0);
-        func_8005DF78();
+        Pad_Update_80013254(0);
+        Gfx_SwapBuffers_8005DF78();
         if (flag != 0) {
             if (Load_Poll_800116C0() < 0) {
                 flag = 0;

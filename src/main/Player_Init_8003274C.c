@@ -21,9 +21,9 @@ extern Struct4Ptr D_800F4EA0[];
 extern s16 D_800F4E84;
 
 extern void func_80032AFC(s32);
-extern void func_80015B50(Player *, void *);
-extern void func_80015D30(void *, void *);
-extern void func_80099090(void *);
+extern void Model_BindWide_80015B50(Player *, void *);
+extern void Model_BindRigid_80015D30(void *, void *);
+extern void TimeNet_InitModel_80099090(void *);
 
 s32 Player_Init_8003274C(void) {
     u16 *hdr;
@@ -52,7 +52,7 @@ s32 Player_Init_8003274C(void) {
 
     D_800EC410.unk8246 = 6;
     D_800EC2A0_player.animData = D_800EC410.playerAnim;
-    func_80015B50(&D_800EC2A0_player, D_800EC410.unk81A4);
+    Model_BindWide_80015B50(&D_800EC2A0_player, D_800EC410.unk81A4);
 
     D_800EC2A0_player.dir.pad = 1;
     D_800EC2A0_player.height = 0x100;
@@ -101,22 +101,22 @@ s32 Player_Init_8003274C(void) {
     D_800EC410.unk8244 = D_800EC410.unk8204[0] - 1;
     for (i = 0; i < (s32)D_800EC410.unk8244; i++) {
         tbl = D_800EC410.unk8204;
-        func_80015D30(&D_800EC120[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
+        Model_BindRigid_80015D30(&D_800EC120[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 
     tbl = D_800EC410.unk8204;
-    func_80099090((u8 *)tbl + tbl[i * 2 + 2] * 4);
+    TimeNet_InitModel_80099090((u8 *)tbl + tbl[i * 2 + 2] * 4);
 
     n = D_800EC410.unk8208[0];
     for (i = 0; i < n; i++) {
         tbl = (u16 *)D_800EC410.unk8208;
-        func_80015D30(&D_800F4CF0[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
+        Model_BindRigid_80015D30(&D_800F4CF0[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 
     n = D_800EC410.unk820C[0];
     for (i = 0; i < n; i++) {
         tbl = (u16 *)D_800EC410.unk820C;
-        func_80015D30(&D_800F46F0[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
+        Model_BindRigid_80015D30(&D_800F46F0[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 
     return 0;

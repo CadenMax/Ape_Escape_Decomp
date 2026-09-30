@@ -24,8 +24,8 @@ extern char D_800A635C[];
 extern char D_800A6320[];
 
 extern UnkStruct8008850C *Sound_AllocLoopSlot_800882A8(void);
-extern s16 func_800A3298(s16, s16, s16, s16, s32, s32);
-extern s16 func_800A3238(s32, s32, s32);
+extern s16 Snd_PlaySEEx_800A3298(s16, s16, s16, s16, s32, s32);
+extern s16 Snd_PlaySE_800A3238(s32, s32, s32);
 extern void func_800A3800();
 
 // Starts a looping sound and returns its handle (error text: "Sound Loop Table
@@ -49,9 +49,9 @@ s32 Sound_StartLoop_8008839C(s32 arg0, s32 arg1, s32 arg2) {
             return -1;
         }
         if (arg0 == 0) {
-            ret = func_800A3238(tbl[p->unk0], p->unk2, p->unk4);
+            ret = Snd_PlaySE_800A3238(tbl[p->unk0], p->unk2, p->unk4);
         } else {
-            ret = func_800A3298(tbl[p->unk0], p->unk2, p->unk4, 1, 1, 0x1000);
+            ret = Snd_PlaySEEx_800A3298(tbl[p->unk0], p->unk2, p->unk4, 1, 1, 0x1000);
         }
         if (ret >= 0) {
             obj->unk0 = arg1;

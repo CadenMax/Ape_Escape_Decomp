@@ -16,12 +16,12 @@ extern MATRIX D_800E7DC0;
 extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void func_80030BF0(void *a, MATRIX *m);
 extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *c);
-extern void func_800161E0(void *a, MATRIX *m, MATRIX *n);
-extern void func_80016D80(void *a);
-extern void func_8001CE74(void *a, MATRIX *m, void *c);
+extern void Model_ProjectRigid_800161E0(void *a, MATRIX *m, MATRIX *n);
+extern void Model_EnvMapUVsRigid_80016D80(void *a);
+extern void Model_DrawEnvMap_8001CE74(void *a, MATRIX *m, void *c);
 
 // Like func_801376F0 but draws through a different main-EXE path
-// (func_800161E0 / func_8001CE74); used for the spinning centre model.
+// (Model_ProjectRigid_800161E0 / Model_DrawEnvMap_8001CE74); used for the spinning centre model.
 void func_80137848(SVECTOR *pos, void *arg1, void *arg2) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;
@@ -35,7 +35,7 @@ void func_80137848(SVECTOR *pos, void *arg1, void *arg2) {
     m.t[1] = pos->vy;
     func_80030BF0(arg1, &m);
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    func_800161E0(arg2, &m, &D_800E7DC0);
-    func_80016D80(arg2);
-    func_8001CE74(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, arg2);
+    Model_ProjectRigid_800161E0(arg2, &m, &D_800E7DC0);
+    Model_EnvMapUVsRigid_80016D80(arg2);
+    Model_DrawEnvMap_8001CE74(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, arg2);
 }

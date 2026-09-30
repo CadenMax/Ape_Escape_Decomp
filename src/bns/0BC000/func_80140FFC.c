@@ -71,7 +71,7 @@ extern void func_8013F398(s8);
 extern void func_8013F3A4(Obj *, s32);
 extern void func_8013F3DC(Obj *);
 extern void func_8013DDC4(Obj *);
-extern void func_8001F624(s32 *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void func_80140F68(Obj *, SVECTOR *);
 extern void func_80140F08(Obj *, SVECTOR *);
 extern void func_8006E614(SVECTOR *, s32, s32, s32);
@@ -143,7 +143,7 @@ void func_80140FFC(void) {
             }
             func_8013F3DC(o);
             func_8013DDC4(o);
-            func_8001F624(&o->unk24, -0xA00, 0x40, 0);
+            Shadow_Draw_8001F624(&o->unk24, -0xA00, 0x40, 0);
         }
         return;
     }
@@ -343,7 +343,7 @@ void func_80140FFC(void) {
     }
     func_8013F3DC(o);
     func_8013DDC4(o);
-    func_8001F624(&o->unk24, -0xA00, 0x40, 0);
+    Shadow_Draw_8001F624(&o->unk24, -0xA00, 0x40, 0);
     func_8013D4CC();
     func_801409D4();
     func_8013F06C(o);

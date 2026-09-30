@@ -1,4 +1,5 @@
 /* func_80090F90 - verified byte-identical */
+// Empty gimmick handler; the no-op init of 12+ {init, update} pairs (with func_80090F98, func_80091DD8, func_800936D0 and stage-module updates).
 int func_80090F90(void) {
     return 0;
 }

@@ -5,13 +5,13 @@ typedef struct Struct80084990 {
     u8 unk1;
 } Struct80084990;
 
-extern Struct80084990 *func_800963C8(void);
+extern Struct80084990 *Save_GetCoinTable_800963C8(void);
 
 void Save_ClearCoins_80084990(void) {
     s32 i;
     Struct80084990 *p;
 
-    p = func_800963C8();
+    p = Save_GetCoinTable_800963C8();
     for (i = 0; i < 0x80; i++) {
         p[i].unk0 = 0xFF;
         p[i].unk1 = 0;

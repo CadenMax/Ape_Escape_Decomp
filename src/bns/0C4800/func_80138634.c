@@ -49,10 +49,10 @@ extern Game D_800EC410;
 extern Pad D_8013FC38[];
 extern State D_8013F420;
 
-extern void func_80015AE0(Item *, u32 *);
+extern void Model_Bind_80015AE0(Item *, u32 *);
 extern void func_801385F8(Item *, u32 *);
-extern void func_80015C54(Obj20 *, u32 *);
-extern s32 *func_800119F4(s32);
+extern void RoomModel_Bind_80015C54(Obj20 *, u32 *);
+extern s32 *Save_MinigameData_800119F4(s32);
 extern void func_800A3800(u8 *);
 extern void func_8013609C(void);
 
@@ -64,12 +64,12 @@ void func_80138634(void) {
     s32 t;
 
     for (i = 0; i < 2; i++) {
-        func_80015AE0(&D_8013FDB0[i], base + (u16)base[i + 1]);
+        Model_Bind_80015AE0(&D_8013FDB0[i], base + (u16)base[i + 1]);
         D_8013FDB0[i].unk5C = 0;
         D_8013FDB0[i].unk5E = 0;
     }
     for (i = 0; i < 3; i++) {
-        func_80015AE0(&D_8013FEA0[i], base + (u16)base[i * 2 + 3]);
+        Model_Bind_80015AE0(&D_8013FEA0[i], base + (u16)base[i * 2 + 3]);
         q = (u32 *)(((u16)base[i * 2 + 4] << 2) + (u32)base);
         D_8013FEA0[i].unk18 = q + *q + 1;
         D_8013FEA0[i].unk70 = base + (u16)base[i * 2 + 4] + 1;
@@ -86,9 +86,9 @@ void func_80138634(void) {
         D_8013FEA0[i].unk50 = 1;
     }
     for (i = 0; i < 2; i++) {
-        func_80015C54(&D_80140240[i], base + (u16)base[i + 11]);
+        RoomModel_Bind_80015C54(&D_80140240[i], base + (u16)base[i + 11]);
     }
-    r = func_800119F4(2);
+    r = Save_MinigameData_800119F4(2);
     t = *r;
     D_8013FDA0 = r;
     if (t == 0) {

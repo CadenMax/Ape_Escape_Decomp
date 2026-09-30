@@ -16,7 +16,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Camera_EndRadarView_80048768(void);
 extern void Camera_ExitLook_80048450(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
-extern s32 func_8005DCA8(void);
+extern s32 Game_PlayerInControl_8005DCA8(void);
 extern void Camera_DenyViewChange_800489AC(void);
 extern s32 EventCam_IsPlaying_8004D124(void);
 extern void Camera_StartSlingshotAim_8004B4D8(void);
@@ -90,7 +90,7 @@ void Camera_UpdateLook_80048474(CameraActor *arg0) {
                 Camera_EndSlingshotAim_8004B530();
             } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.unk3E == 0 &&
                        D_800E6990_cameraCtl.forced == 0 && D_800EC410.unk8158 != 1 &&
-                       func_8005DCA8() != 0) {
+                       Game_PlayerInControl_8005DCA8() != 0) {
                 ent = &D_800B4E00_cameras[D_800E6990_cameraCtl.followCam];
                 if (ent->unk32 < 0xF) {
                     Camera_StartRecenter_80047674(ent);

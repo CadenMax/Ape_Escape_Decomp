@@ -53,16 +53,16 @@ extern s32 D_800E9D40;
 extern u8 *D_800B4E24;
 extern s32 func_8002FB70(s32);
 extern void func_80139F18(s32, s32, s32);
-extern void func_8001C938(void *, s32 *, Item *);
+extern void Model_DrawWireframe_8001C938(void *, s32 *, Item *);
 extern void func_80139E44(s32);
-extern void func_8001610C(void *, s32 *, s32 *);
-extern void func_80017F1C(void *, s32 *, void *, s32);
+extern void RoomModel_Project_8001610C(void *, s32 *, s32 *);
+extern void RoomModel_Draw_80017F1C(void *, s32 *, void *, s32);
 
 extern Game D_800EC410;
 extern s32 D_800E7DC0;
 
 extern void func_80030200(s16 *, void *);
-extern void func_80014824(void *, s32);
+extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Item *, s32);
 extern void Model_ProjectVerts_80016A80(Item *);
 extern void Model_Draw_80017CF4(void *, s32 *, Item *);
@@ -98,7 +98,7 @@ void func_801399DC(Item *arr) {
             p->unk86 = --n;
         }
         func_80030200(&p->unk60, m);
-        func_80014824(m, p->unk14);
+        Matrix_FromDirXZ_80014824(m, p->unk14);
         p->unk5C++;
         tbl = p->unk74;
         if (tbl[p->unk5E].unk2 < p->unk5C) {
@@ -123,13 +123,13 @@ void func_801399DC(Item *arr) {
             func_80139F18(1, p->unk0->unk6, k);
             Model_Draw_80017CF4(D_800EC410.ot, &D_800EA120, p);
             func_80139F18(0, p->unk0->unk6, k);
-            func_8001C938(D_800EC410.ot, &D_800EA120, p);
+            Model_DrawWireframe_8001C938(D_800EC410.ot, &D_800EA120, p);
             func_80139E44(k);
         } else {
             Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
             if (D_8013B9D8_textCursor.unk48 != 0) {
-                func_8001610C(D_800B4E24 + 0x80, &D_800E9D40, &D_800E7DC0);
-                func_80017F1C(D_800EC410.ot, &D_800E7DC0, D_800B4E24 + 0x80, 0);
+                RoomModel_Project_8001610C(D_800B4E24 + 0x80, &D_800E9D40, &D_800E7DC0);
+                RoomModel_Draw_80017F1C(D_800EC410.ot, &D_800E7DC0, D_800B4E24 + 0x80, 0);
             }
         }
     }

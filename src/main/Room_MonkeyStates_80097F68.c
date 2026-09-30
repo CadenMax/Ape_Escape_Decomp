@@ -1,0 +1,42 @@
+#include "ctx.h"
+
+typedef struct Unk800DFEC0 {
+    u8 unk0[0x18];
+} Unk800DFEC0;
+
+extern u16 D_800E00A0[];
+extern Unk800DFEC0 D_800DFEC0[];
+extern u8 D_800DFD30_levelStatus[];
+
+extern s32 Room_Level_80010CC0(s32);
+extern s32 Level_FirstRoom_8009772C(s32);
+
+Unk800DFEC0 *Room_MonkeyStates_80097F68(s32 arg0, s32 *arg1) {
+    s32 idx;
+
+    if (Room_Level_80010CC0(arg0) == 0x20) {
+        return 0;
+    }
+    if (Room_Level_80010CC0(arg0) == 0x1F) {
+        return 0;
+    }
+    if (Room_Level_80010CC0(arg0) == 0x18) {
+        return 0;
+    }
+    idx = arg0 - Level_FirstRoom_8009772C(Room_Level_80010CC0(arg0));
+    *arg1 = D_800E00A0[idx];
+    return &D_800DFEC0[idx];
+}
+
+s32 func_8009800C(void) {
+    s32 i;
+
+    for (i = 0; i < 25; i++) {
+        if (i != 0 && i != 7 && i != 14 && i != 18 && i != 19 && i != 23) {
+            if (D_800DFD30_levelStatus[i] != 2) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}

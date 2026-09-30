@@ -29,8 +29,8 @@ extern struct BigThing {
 } D_800EC410;
 
 extern void Sound_PlaySE_800878D0(s32);
-extern s16 func_80092404(Actor *, Sub *);
-extern void func_80091CE4(s32, s32, s32);
+extern s16 TiltPanel_UpdateBox_80092404(Actor *, Sub *);
+extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
 s32 func_80141084(Actor *a) {
     Sub *s;
@@ -47,12 +47,12 @@ s32 func_80141084(Actor *a) {
             a->unk2 = 2;
         }
     }
-    s->unk10 = func_80092404(a, s);
+    s->unk10 = TiltPanel_UpdateBox_80092404(a, s);
     if (a->unkA / 2 >= a->unk16) {
         s->unk14 = 6;
     } else {
         s->unk14 = 0xE;
     }
-    func_80091CE4(7, a->unkC, a->unk16);
+    RoomModel_RotateByDir_80091CE4(7, a->unkC, a->unk16);
     return 0;
 }

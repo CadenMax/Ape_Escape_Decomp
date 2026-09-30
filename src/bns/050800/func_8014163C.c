@@ -16,9 +16,9 @@ extern s32 D_800E7DC0;
 
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
-extern void func_80014824(SVECTOR *, s32);
+extern void Matrix_FromDirXZ_80014824(SVECTOR *, s32);
 extern s32 func_8002FB70(s32);
-extern void func_80015524(StageObj *, s32);
+extern void Model_BuildBoneMats_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
 extern void Model_Draw_80017CF4(void *, s32 *, StageObj *);
 
@@ -48,7 +48,7 @@ void func_8014163C(void) {
         obj->posZ = obj->savedZ;
     }
 
-    func_80014824(&obj->dir, obj->boneMats);
+    Matrix_FromDirXZ_80014824(&obj->dir, obj->boneMats);
     saved = obj->posY;
     obj->posY += func_8002FB70(D_800EC410.frame << 6) >> 9;
 
@@ -62,7 +62,7 @@ void func_8014163C(void) {
     D_800F4BF0[2].vy = 0;
     D_800F4BF0[2].vz = -0x380;
 
-    func_80015524(obj, 1);
+    Model_BuildBoneMats_80015524(obj, 1);
     Model_ProjectVerts_80016A80(obj);
     Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, obj);
     obj->posY = saved;

@@ -43,8 +43,8 @@ extern s32 func_8002431C(s32, void *, void *);
 extern s32 func_80024044(s32, s32);
 extern s32 func_80023F20(void);
 extern s32 func_800240AC(s32, s32, u8 *);
-extern void func_80012A0C(Ent *);
-extern void func_800128C8(s32);
+extern void Cd_Issue_80012A0C(Ent *);
+extern void Cd_ReadyCallback_800128C8(s32);
 
 // CD read state machine in D_800E3950, serviced once per frame: issues reads,
 // times out and retries. Its debug messages name it: "CdManage: Read Retry",
@@ -78,7 +78,7 @@ void Cd_Manage_800125B8(void) {
         if (func_8002431C(6, (void *)e->unk18, (void *)e->unk10) == 1) {
             D_800E3950.unk3C = func_8002E540(-1);
             D_800E3950.state = 0x40000;
-            func_80024098(func_800128C8);
+            func_80024098(Cd_ReadyCallback_800128C8);
             func_800A3800(D_800A425C);
         }
         break;
@@ -103,7 +103,7 @@ void Cd_Manage_800125B8(void) {
         switch (func_80024044(1, 0)) {
         case 2:
             if (D_800E3950.unk74 != D_800E3950.unk76) {
-                func_80012A0C(&D_800E3950.ent[D_800E3950.unk74]);
+                Cd_Issue_80012A0C(&D_800E3950.ent[D_800E3950.unk74]);
             } else {
                 if (D_800E3950.state == 0x20000) {
                     D_800E3950.unk68 = D_800E3950.unk6C;

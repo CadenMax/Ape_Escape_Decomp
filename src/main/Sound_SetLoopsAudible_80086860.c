@@ -9,7 +9,7 @@ typedef struct Unk800BF430 {
 } Unk800BF430;
 
 extern Unk800BF430 D_800BF430[];
-extern void func_800A3650(s16, s16, s16);
+extern void Snd_SetSEVolScale_800A3650(s16, s16, s16);
 
 s32 Sound_SetLoopsAudible_80086860(s32 arg0) {
     Unk800BF430 *p;
@@ -26,11 +26,11 @@ s32 Sound_SetLoopsAudible_80086860(s32 arg0) {
             if (t < 0x6000 && t != 0) continue;
             sp10[1] = 0;
             sp10[0] = 0;
-            func_800A3650(p->unk2, 0, 0);
+            Snd_SetSEVolScale_800A3650(p->unk2, 0, 0);
         } else {
             if (t != 0) continue;
             if (p->unk16 == 1) continue;
-            func_800A3650(p->unk2, 0x1000, 0x1000);
+            Snd_SetSEVolScale_800A3650(p->unk2, 0x1000, 0x1000);
         }
     }
     return 0;

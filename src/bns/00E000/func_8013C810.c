@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(int);
 extern void func_8013C908(void);
 extern void func_8013C974(void);
@@ -15,7 +15,7 @@ extern s32 D_8013F2B8;
 extern Game D_800EC410;
 
 s32 func_8013C810(void) {
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     D_8013AF7E = 0xE;
     D_8013F2B0 = 0;

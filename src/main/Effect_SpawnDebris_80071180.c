@@ -40,7 +40,7 @@ typedef struct Tbl80071180 {
 } Tbl80071180;
 
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern void func_800147F0(void *arg0, void *arg1);
+extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern u8 D_800B213D;
@@ -80,7 +80,7 @@ void Effect_SpawnDebris_80071180(Vec3s *arg0, s32 arg1) {
         sp10.x = D_800B2140[i].unk6;
         sp10.y = D_800B2140[i].unk8;
         sp10.z = D_800B2140[i].unkA;
-        func_800147F0(&sp10, p);
+        Matrix_FromScale_800147F0(&sp10, p);
         D_800B213D = (D_800B213D + 1) % 12;
         i++;
         p++;

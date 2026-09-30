@@ -30,7 +30,7 @@ extern s32 func_80024044(s32, s32);
 extern s32 func_800240AC(s32, s32, u8 *);
 extern s32 func_80025D84(u8 *);
 extern void func_800A3800();
-extern void func_80011F6C(s32);
+extern void Cd_PlayXA_80011F6C(s32);
 
 // XA audio stream manager, called from Cd_Manage every 5 frames while streaming;
 // its messages call it "XAmanage".
@@ -51,7 +51,7 @@ s32 Cd_XAManage_80012110(void) {
                     D_800E3950.unk30 = v;
                     if (D_800A8610[D_800E3950.unk40].unk4 < v - D_800A8610[D_800E3950.unk40].unk0) {
                         if (D_800A8610[D_800E3950.unk40].unkA & 2) {
-                            func_80011F6C(D_800E3950.unk40);
+                            Cd_PlayXA_80011F6C(D_800E3950.unk40);
                         }
                         D_800E3950.unk0 = 0x50000;
                     }
@@ -77,7 +77,7 @@ s32 Cd_XAManage_80012110(void) {
         if (D_800E3950.unk0 & 0x10000) {
             D_800E3950.unk0 = 0xF0000;
             if (D_800A8610[D_800E3950.unk40].unkA & 2) {
-                func_80011F6C(D_800E3950.unk40);
+                Cd_PlayXA_80011F6C(D_800E3950.unk40);
             }
         }
         break;

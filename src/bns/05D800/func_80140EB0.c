@@ -17,7 +17,7 @@ typedef struct Ctrl {
 
 extern Game D_800EC410;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern void func_80091CE4(s32, s32, s32);
+extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
 s32 func_80140EB0(Ctrl *ctrl) {
     RoomObj *a;
@@ -49,7 +49,7 @@ s32 func_80140EB0(Ctrl *ctrl) {
         }
         break;
     case 1:
-        func_80091CE4(ctrl->unk8, ctrl->unk12, ctrl->unk6);
+        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk12, ctrl->unk6);
         ctrl->unk6 += 0x20;
         if (ctrl->unk6 > 0x400) {
             ctrl->state = 2;
@@ -79,7 +79,7 @@ s32 func_80140EB0(Ctrl *ctrl) {
         }
         break;
     case 3:
-        func_80091CE4(ctrl->unk8, ctrl->unk12, ctrl->unk6);
+        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk12, ctrl->unk6);
         ctrl->unk6 += 0x20;
         if (ctrl->unk6 > 0x800) {
             ctrl->state = 0;

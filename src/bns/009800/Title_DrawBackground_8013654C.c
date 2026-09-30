@@ -24,8 +24,8 @@ extern u8 D_800E7DC0[];
 
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
-extern void func_800162B4(u8 *, u8 *);
-extern void func_80017F1C(u32 *, u8 *, u8 *, s32);
+extern void RoomModel_ProjectTurned_800162B4(u8 *, u8 *);
+extern void RoomModel_Draw_80017F1C(u32 *, u8 *, u8 *, s32);
 
 // Scrolling ground: 16x16 grass tiles moving towards the camera, plus the sky
 // sprite at the back of the ordering table.
@@ -49,8 +49,8 @@ void Title_DrawBackground_8013654C(void) {
             v->vx = (i - 8) * 0x400;
             v->vy = 0;
             v->vz = D_80137868 + (j + 0x38) * 0x400;
-            func_800162B4(D_80137980, D_800E7DC0);
-            func_80017F1C(D_800EC410.ot + 0x40, D_800E7DC0, D_80137980, 0);
+            RoomModel_ProjectTurned_800162B4(D_80137980, D_800E7DC0);
+            RoomModel_Draw_80017F1C(D_800EC410.ot + 0x40, D_800E7DC0, D_80137980, 0);
         }
     }
     p = D_800EC414;

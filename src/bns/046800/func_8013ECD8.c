@@ -18,11 +18,11 @@ extern Game D_800EC410;
 extern u8 D_800E7DC0[];
 
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
-extern void func_8001486C(void *, s32);
+extern void Matrix_FromDir_8001486C(void *, s32);
 extern void func_80030E80(s32, void *);
 extern void Model_PoseBones_800157A0(Actor *, s32);
 extern void Model_ProjectVerts_80016A80(Actor *);
-extern void func_80016EDC(Item *, u8 *, Actor *);
+extern void Model_DrawEnvOrLit_80016EDC(Item *, u8 *, Actor *);
 
 void func_8013ECD8(s32 arg0, s32 arg1) {
     s32 sp10[3];
@@ -31,10 +31,10 @@ void func_8013ECD8(s32 arg0, s32 arg1) {
     self = &D_801417F8[arg0];
     if (Obj_IsOffscreen_80051430(self->unk24, 0, 0) == 0) {
         sp10[0] = sp10[1] = sp10[2] = arg1 << 8;
-        func_8001486C(self->unk60, self->unk14);
+        Matrix_FromDir_8001486C(self->unk60, self->unk14);
         func_80030E80(self->unk14, sp10);
         Model_PoseBones_800157A0(self, 3);
         Model_ProjectVerts_80016A80(self);
-        func_80016EDC((Item *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, self);
+        Model_DrawEnvOrLit_80016EDC((Item *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, self);
     }
 }

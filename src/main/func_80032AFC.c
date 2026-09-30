@@ -30,7 +30,7 @@ extern UnkB4E30 *D_800B4E30;
 extern Player D_800EC2A0_player;
 extern void *D_800F4EA0[];
 
-extern void func_80015AE0(void *, void *);
+extern void Model_Bind_80015AE0(void *, void *);
 
 // // Installs the section table at arg0 (word offsets +4..+0x18) into D_800B4E30 and D_800F4EA0[0x28..0x2B]; NULL clears D_800B4E30 and player +0x14A/+0x14B/idleTimer.
 void func_80032AFC(UnkHeader *arg0) {
@@ -56,6 +56,6 @@ void func_80032AFC(UnkHeader *arg0) {
     temp = (u32 *)arg0 + arg0->unk10;
     D_800B4E30->unkC = temp;
     D_800F4EA0[0x2B] = temp;
-    func_80015AE0(D_800B4E30->unk10, (u32 *)arg0 + arg0->unk14);
+    Model_Bind_80015AE0(D_800B4E30->unk10, (u32 *)arg0 + arg0->unk14);
     D_800B4E30->unk28 = (u32 *)arg0 + arg0->unk18;
 }

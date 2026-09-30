@@ -20,7 +20,7 @@ extern Rec *D_800A8B30;
 extern s32 D_800A8B34;
 extern s32 D_800A8B38_demoPlaying;
 
-// Attract-demo playback, called each frame by func_80013254 while
+// Attract-demo playback, called each frame by Pad_Update_80013254 while
 // D_800A8B38_demoPlaying is set (the title's idle timeout starts a demo, mode
 // 0x24). Feeds the next recorded pad word from D_800A8B30 (at most 0xE0F
 // frames) into the controller buffer D_800E53E0. Returns an exit reason for

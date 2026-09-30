@@ -20,7 +20,7 @@ extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
 extern void func_8013D660(Zako *, s32);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
-extern void func_8001F624(void *, s16, s16, s32);
+extern void Shadow_Draw_8001F624(void *, s16, s16, s32);
 
 void func_8013D914(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
@@ -126,7 +126,7 @@ void func_8013D914(Zako *arg0) {
     case 9:
         if (arg0->unkA0 != 0) {
             arg0->unkA0 -= 10;
-            func_8001F624(&arg0->posX, Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
+            Shadow_Draw_8001F624(&arg0->posX, Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
         }
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             if (++arg0->unk8F == 5) {

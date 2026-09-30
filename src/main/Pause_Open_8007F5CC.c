@@ -9,7 +9,7 @@ typedef struct Struct800BF034 {
 extern Struct800BF034 D_800BF034_pause;
 
 extern void Pause_ResetCheat_8007F460(void);
-extern void func_8005DD58(void);
+extern void StageClock_Stop_8005DD58(void);
 
 // Requests the pause screens. Game_InGame_8005BF90 calls it with 1 on Start (ring
 // opens) and with 0xA on Select (straight into gadget select).
@@ -25,7 +25,7 @@ void Pause_Open_8007F5CC(s32 arg0) {
         D_800BF034_pause.timer = var_s0;
     } else {
         D_800BF034_pause.timer = 0xF;
-        func_8005DD58();
+        StageClock_Stop_8005DD58();
     }
     D_800BF034_pause.state = var_s0;
 }

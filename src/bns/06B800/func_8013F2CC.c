@@ -5,7 +5,7 @@ typedef struct Anim {
 } Anim;
 extern s32 D_80143898,D_8014389C;
 extern u16 D_800AE9D0;
-extern void func_8013F1D0(Zako*),Zako_TurnToPlayer_8005698C(Zako*),Obj_PlaySE_80055424(Zako*,s32),func_8013F010(Zako*),Zako_LoadModel_80052058(Zako*,s32),Zako_ClampAnimFrame_800570F4(Zako*,s32),func_8013EB6C(Zako*),Zako_Kill_80051EB8(Zako*,s32),func_8005B8A0(s32,s32,s32),func_8013ECF8(Zako*),func_8013F138(Zako*);
+extern void func_8013F1D0(Zako*),Zako_TurnToPlayer_8005698C(Zako*),Obj_PlaySE_80055424(Zako*,s32),func_8013F010(Zako*),Zako_LoadModel_80052058(Zako*,s32),Zako_ClampAnimFrame_800570F4(Zako*,s32),func_8013EB6C(Zako*),Zako_Kill_80051EB8(Zako*,s32),Gimmick_Signal_8005B8A0(s32,s32,s32),func_8013ECF8(Zako*),func_8013F138(Zako*);
 extern s32 func_8013EE1C(Zako*),Obj_Countdown_800558AC(Zako*,s32),Player_WithinXZ_80057114(s32,s32,s32);
 void func_8013F2CC(Zako *a) {
     if(!((a->flags.w>>3)&1)) {
@@ -107,7 +107,7 @@ void func_8013F2CC(Zako *a) {
         a->posY+=a->velY;
         if(a->posY<a->homeY-3120) {
             Zako_Kill_80051EB8(a,1);
-            func_8005B8A0(12,2,0);
+            Gimmick_Signal_8005B8A0(12,2,0);
         }
         break;
     }

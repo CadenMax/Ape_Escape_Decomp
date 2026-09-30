@@ -1,7 +1,7 @@
 #include "ctx.h"
 extern s16 D_800E3940, D_8013AF8C;
 extern void func_8013784C(s32,s32);
-extern void func_80010000(s32,s32);
+extern void Card_Request_80010000(s32,s32);
 s32 func_8013875C(void) {
     switch ((s16)(D_800E3940 + 8)) {
     case 8:
@@ -11,12 +11,12 @@ s32 func_8013875C(void) {
     case 3:
         D_8013AF8C=0;
         func_8013784C(1,2);
-        func_80010000(7,0);
+        Card_Request_80010000(7,0);
         break;
     case 0:
         D_8013AF8C=1;
         func_8013784C(1,2);
-        func_80010000(7,0);
+        Card_Request_80010000(7,0);
         break;
     case 6:
     case 7:

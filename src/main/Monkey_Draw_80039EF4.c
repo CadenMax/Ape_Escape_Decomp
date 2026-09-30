@@ -37,12 +37,12 @@ extern Snd D_800EC240;
 extern Snd D_800EC180;
 
 extern s32 func_80033C20(void);
-extern void func_8001486C(void *, s32);
-extern void func_80014824(void *, s32);
+extern void Matrix_FromDir_8001486C(void *, s32);
+extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_80030E80(s32, VECTOR *);
-extern void func_80015524(Monkey *, s32);
+extern void Model_BuildBoneMats_80015524(Monkey *, s32);
 extern void Model_ProjectVerts_80016A80(Monkey *);
 extern s32 func_80033A0C(void);
 extern void Model_Draw_80017CF4(void *, s32 *, Monkey *);
@@ -67,9 +67,9 @@ void Monkey_Draw_80039EF4(void) {
 
     if (D_800B4DC8_curMonkey->state == 4 || (D_800B4DC8_curMonkey->state == 3 && (D_800B4DC8_curMonkey->catchFlash % 3) == 0)) {
         if (func_80033C20() != 0) {
-            func_8001486C(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
+            Matrix_FromDir_8001486C(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
         } else {
-            func_80014824(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
+            Matrix_FromDirXZ_80014824(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
         }
         if (D_800B4DC8_curMonkey->unkF0 <= 0) {
             k = D_800B4DC8_curMonkey->unkF0;
@@ -82,7 +82,7 @@ void Monkey_Draw_80039EF4(void) {
                 func_80030E80(D_800B4DC8_curMonkey->boneMats, &v);
             }
         }
-        func_80015524(D_800B4DC8_curMonkey, 3);
+        Model_BuildBoneMats_80015524(D_800B4DC8_curMonkey, 3);
         Model_ProjectVerts_80016A80(D_800B4DC8_curMonkey);
         if (func_80033A0C() != 0) {
             Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, D_800B4DC8_curMonkey);

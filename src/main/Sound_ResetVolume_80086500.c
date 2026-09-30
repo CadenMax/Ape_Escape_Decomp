@@ -16,23 +16,23 @@ typedef struct Unk800BF730 {
 } Unk800BF730;
 
 extern Unk800BF730 D_800BF730_sound;
-extern void func_800A2720(s16, s16);
-extern void func_800A2508(s16, s16);
+extern void Snd_SetBankSEVolume_800A2720(s16, s16);
+extern void Snd_SetSeqVolume_800A2508(s16, s16);
 
 s32 Sound_ResetVolume_80086500(s32 arg0) {
     D_800BF730_sound.unkE = 0x4B;
     D_800BF730_sound.unk10 = 0x7F;
     if (arg0 != 0) {
         if (D_800BF730_sound.unk0 >= 0) {
-            func_800A2720(D_800BF730_sound.unk0, 0x7F);
+            Snd_SetBankSEVolume_800A2720(D_800BF730_sound.unk0, 0x7F);
         }
         if (D_800BF730_sound.unk4 >= 0) {
-            func_800A2720(D_800BF730_sound.unk4, D_800BF730_sound.unk10);
+            Snd_SetBankSEVolume_800A2720(D_800BF730_sound.unk4, D_800BF730_sound.unk10);
         }
         if (D_800BF730_sound.unk6 < 0) {
             return 0;
         }
-        func_800A2508(D_800BF730_sound.unk6, D_800BF730_sound.unkE);
+        Snd_SetSeqVolume_800A2508(D_800BF730_sound.unk6, D_800BF730_sound.unkE);
     }
     return 0;
 }

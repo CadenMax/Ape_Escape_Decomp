@@ -54,7 +54,7 @@ extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern s32 Gadget_CanUse_8007CAA8(s32);
-extern void func_8009954C(void);
+extern void RCCar_Remove_8009954C(void);
 extern void Effect_SpawnZigzag_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void PlayerShot_Fire_80085700(void *, Vec3s16 *, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -111,7 +111,7 @@ void RCCar_Update_80099588(void) {
                     sp10.y = D_800F5AE0_rcCar.posY;
                     sp10.z = D_800F5AE0_rcCar.posZ;
                     Effect_Spawn_80069918(0x102, &sp10);
-                    func_8009954C();
+                    RCCar_Remove_8009954C();
                     Sound_PlaySE_800878D0(0x79);
                 }
             }
@@ -179,7 +179,7 @@ dir_done:
         if ((s16)D_800F5AE0_rcCar.areaTimer >= 0x1F) {
             Effect_Spawn_80069918(0x102, &sp10);
             Sound_PlaySE_800878D0(0x79);
-            func_8009954C();
+            RCCar_Remove_8009954C();
         } else if ((D_800EC410.frame & 7) == 0) {
             Effect_SpawnZigzag_80070BD0(&D_800F5AE0_rcCar.posX, 1, 0, 0x60);
         }
@@ -195,7 +195,7 @@ dir_done:
         sp20.y = 0;
         sp20.z = 0;
         PlayerShot_Fire_80085700(&sp18, (Vec3s16 *)&sp20, 6);
-        func_8009954C();
+        RCCar_Remove_8009954C();
     }
 
     if (D_800F5AE0_rcCar.moveY < -7) {

@@ -18,7 +18,7 @@ extern Game D_800EC410;
 extern s16 D_800AFB04;
 extern RoomModel *D_800B4E24;
 
-extern void func_80015CE8(RoomModel *, s16, RoomObj *);
+extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s16, RoomObj *);
 
 s32 func_801437B4(Arg0 *arg0, s32 arg1, RoomObj *arg2) {
     s32 temp_a0;
@@ -41,7 +41,7 @@ s32 func_801437B4(Arg0 *arg0, s32 arg1, RoomObj *arg2) {
                 var_a2->flags |= 0x8000;
             }
         } else if (temp_v1 == 2) {
-            func_80015CE8(&D_800B4E24[arg0->unkC], arg0->unkE, var_a2);
+            RoomModel_BindFromTable_80015CE8(&D_800B4E24[arg0->unkC], arg0->unkE, var_a2);
         }
     } else {
         arg0->unk2 = 0;

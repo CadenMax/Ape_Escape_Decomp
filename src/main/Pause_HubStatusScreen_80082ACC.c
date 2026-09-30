@@ -8,7 +8,7 @@ extern void Pause_DrawSpinModel_800829C0(s32, s32);
 extern s32 Save_LevelStatus_80096660(s32);
 extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
 extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
-extern s32 func_80098168(void);
+extern s32 Save_CurrentScore_80098168(void);
 extern void Text_SetPos_8008DE90(s32, s32);
 extern void Text_Print_8008DEA8(u8 *);
 
@@ -47,7 +47,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     Font_DrawString_8008231C(buf, 0x115 - len * 8, 0x84, 1);
     Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x130, 0xB0);
     Font_DrawString_8008231C(D_800B27A8, 0x50, 0x50, 2);
-    t = func_80098168();
+    t = Save_CurrentScore_80098168();
     buf = (u8 *)0x1F800000;
     d = t % 10;
     t /= 10;

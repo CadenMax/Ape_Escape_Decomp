@@ -3,8 +3,8 @@
 
 extern s8 D_800E78AE;
 
-extern void func_8001486C(SVECTOR *, MATRIX *);
-extern void func_80014824(SVECTOR *, MATRIX *);
+extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
+extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void func_80030FC0(SVECTOR *, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 
@@ -18,14 +18,14 @@ void Zako_CalcMatrix_800518CC(Zako *arg0) {
 
     temp = (arg0->flags.w >> 22) & 3;
     if (temp == 0) {
-        func_80014824(&arg0->dir, (MATRIX *)arg0->boneMats);
+        Matrix_FromDirXZ_80014824(&arg0->dir, (MATRIX *)arg0->boneMats);
     } else if (temp == 1) {
         sp10.vx = arg0->rotX;
         sp10.vy = (0x1C00 - arg0->heading) % 4096;
         sp10.vz = arg0->rotZ;
         func_80030FC0(&sp10, (MATRIX *)arg0->boneMats);
     } else {
-        func_8001486C(&arg0->dir, (MATRIX *)arg0->boneMats);
+        Matrix_FromDir_8001486C(&arg0->dir, (MATRIX *)arg0->boneMats);
     }
 
     c8 = arg0->size;

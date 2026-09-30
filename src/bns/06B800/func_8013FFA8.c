@@ -13,7 +13,7 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 func_8013FD00(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Camera_Shake_80048A20(s32);
-extern void func_8005B8A0(s32, s32, s32);
+extern void Gimmick_Signal_8005B8A0(s32, s32, s32);
 
 void func_8013FFA8(Zako *a) {
     if (!((a->flags.w >> 3) & 1)) {
@@ -79,7 +79,7 @@ void func_8013FFA8(Zako *a) {
             } else {
                 a->posY = a->homeY - 2000;
             }
-            func_8005B8A0(13, 0, 0);
+            Gimmick_Signal_8005B8A0(13, 0, 0);
             a->unk5E = 1;
             break;
         }

@@ -20,7 +20,7 @@ typedef struct Thing {
 extern Game D_800EC410;
 extern void *D_80142330[];
 extern u16 *D_80142334[];
-extern void func_80015BC0(Thing *, void *);
+extern void Model_BindAuto_80015BC0(Thing *, void *);
 
 void func_8013D000(s32 idx, Thing *arg1, u16 **arg2) {
     ModelEntry *entries;
@@ -36,5 +36,5 @@ void func_8013D000(s32 idx, Thing *arg1, u16 **arg2) {
     next = (u8 *)ptr + 4;
     *arg2 = (u16 *)next;
     arg1->unk18 = (u16 *)(next + (*ptr * 4));
-    func_80015BC0(arg1, D_80142330[idx]);
+    Model_BindAuto_80015BC0(arg1, D_80142330[idx]);
 }

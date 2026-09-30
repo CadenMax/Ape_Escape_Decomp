@@ -8,7 +8,7 @@ extern Player D_800EC2A0_player;
 extern s32 D_800EC2CC;
 extern void Sound_StopAndUnload_800870A8(s32);
 extern void func_8009B890(s32);
-extern s32 func_8009B880(void);
+extern s32 Cutscene_IsActive_8009B880(void);
 extern void Sound_StartBGM_80087534(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void EventCam_Start_8004D3BC(s32);
@@ -23,7 +23,7 @@ s32 func_801437E8(Actor* actor) {
         func_8009B890(0xC);
         return 0;
     case 1:
-        if (func_8009B880() != 0) return 0;
+        if (Cutscene_IsActive_8009B880() != 0) return 0;
         actor->state=3;
         actor->ready=0;
         Sound_StartBGM_80087534();

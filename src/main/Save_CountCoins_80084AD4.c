@@ -1,10 +1,10 @@
 #include "ctx.h"
 
-extern unsigned char *func_800963C8(void);
+extern unsigned char *Save_GetCoinTable_800963C8(void);
 
 int Save_CountCoins_80084AD4(void)
 {
-    unsigned char *result = func_800963C8();
+    unsigned char *result = Save_GetCoinTable_800963C8();
     int count = 0;
     int i = count;
     int terminator = 0xFF;

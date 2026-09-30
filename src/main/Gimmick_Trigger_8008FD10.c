@@ -8,8 +8,8 @@ extern RoomModel *D_800B4E24;
 
 extern void SwingDoor_RotateBox_8008EDDC(RoomObj *, s16, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern void func_80090F34(s32, s32, s32, s32);
-extern void func_80090310(SpawnEntry *);
+extern void Gimmick_SwapModel_80090F34(s32, s32, s32, s32);
+extern void Gimmick_EnableChain_80090310(SpawnEntry *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_801414A0(SpawnEntry *);
 
@@ -120,7 +120,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
         e->flags = (e->flags & 0xFFF0) | 2;
         break;
     case 10:
-        func_80090310(s);
+        Gimmick_EnableChain_80090310(s);
         break;
     case 5:
         e->colFlags = s->unkA;
@@ -195,7 +195,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
             x = s->unkE;
         }
     call:
-        func_80090F34(e->model, x, x, y);
+        Gimmick_SwapModel_80090F34(e->model, x, x, y);
         break;
     case 30:
         { SpawnEntry *t = &D_800EC410.spawnEntries[(s16)s->unk8]; t->state = 5; }

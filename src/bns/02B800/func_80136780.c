@@ -33,8 +33,8 @@ extern Game D_800EC410;
 extern u32 *D_800B4E24;
 extern Model D_80136F00[2];
 extern void *Mem_Smalloc_8008C17C(s32);
-extern void func_80015C54(void *, u32 *);
-extern void func_80015AE0(Model *, u32 *);
+extern void RoomModel_Bind_80015C54(void *, u32 *);
+extern void Model_Bind_80015AE0(Model *, u32 *);
 s32 func_80136780(void) {
     Hdr *hdr = (Hdr *)0x80154000;
     u32 *q;
@@ -43,10 +43,10 @@ s32 func_80136780(void) {
     D_800EC410.modelCount = 2;
     D_800B4E24 = Mem_Smalloc_8008C17C(0x40);
     for (i = 0; i < D_800EC410.modelCount; i++) {
-        func_80015C54(D_800B4E24 + i * 8, (u32 *)hdr + hdr->s[i].off);
+        RoomModel_Bind_80015C54(D_800B4E24 + i * 8, (u32 *)hdr + hdr->s[i].off);
     }
     for (i = 0; i < 2; i++) {
-        func_80015AE0(&D_80136F00[i], (u32 *)hdr + hdr->m[i].off);
+        Model_Bind_80015AE0(&D_80136F00[i], (u32 *)hdr + hdr->m[i].off);
         q = (u32 *)(hdr->t[i].off * 4 + (s32)hdr);
         D_80136F00[i].unk18 = q + *q + 1;
         D_80136F00[i].unk74 = (u32 *)hdr + hdr->t[i].off + 1;

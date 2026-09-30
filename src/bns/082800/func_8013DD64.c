@@ -13,7 +13,7 @@ typedef struct Unk8013DD64_Obj {
 
 extern Game D_800EC410;
 extern u8 *D_800B4E24;
-extern void func_80015CE8(void *, s16);
+extern void RoomModel_BindFromTable_80015CE8(void *, s16);
 
 s32 func_8013DD64(Unk8013DD64_Obj *obj) {
     s16 idx;
@@ -27,7 +27,7 @@ s32 func_8013DD64(Unk8013DD64_Obj *obj) {
         lim = p->count;
         for (i = 0; i < obj->unk8; i++) {
             if (i < lim - obj->unk10) {
-                func_80015CE8(D_800B4E24 + ((obj->unkC + i) << 5), obj->unkE);
+                RoomModel_BindFromTable_80015CE8(D_800B4E24 + ((obj->unkC + i) << 5), obj->unkE);
             }
         }
     }

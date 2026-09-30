@@ -13,7 +13,7 @@ typedef struct Struct800B4DB8 {
 extern Monkey *D_800B4DC8_curMonkey;
 extern Struct800B4DB8 *D_800B4DB8;
 
-extern s32 func_80059324(SVECTOR *a, Monkey *b, s32 c, SVECTOR *d);
+extern s32 Weapon_Spawn_80059324(SVECTOR *a, Monkey *b, s32 c, SVECTOR *d);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 
 void Monkey_ThrowCoconut_8003442C(void) {
@@ -27,7 +27,7 @@ void Monkey_ThrowCoconut_8003442C(void) {
     sp18.vx = D_800B4DB8->unk24 - D_800B4DC8_curMonkey->posX;
     sp18.vx = D_800B4DB8->unk28 - D_800B4DC8_curMonkey->posY;
     sp18.vx = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->posZ;
-    func_80059324(&sp10, D_800B4DC8_curMonkey, 8, &sp18);
+    Weapon_Spawn_80059324(&sp10, D_800B4DC8_curMonkey, 8, &sp18);
     Monkey_QueueVoice_80033764(0x49, 0);
     D_800B4DC8_curMonkey->unk222 = D_800B4DC8_curMonkey->unk222 - 1;
 }

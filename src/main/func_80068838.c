@@ -63,9 +63,9 @@ extern u8 D_800E7DC0[];
 
 extern void Player_CheckTransitions_80064A38(s32);
 extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
-extern void func_80014AA4(s32 *, s32 *, UnkB *, s32);
+extern void Matrix_FromDirUp_80014AA4(s32 *, s32 *, UnkB *, s32);
 extern void Model_ProjectVerts_80016A80(Unk6A20 *);
-extern void func_8002022C(s32 *, s32 *, s32, s32);
+extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
 extern void Model_PoseBones_800157A0(Unk6A20 *, s32);
 
 // // Player_Update mode 10 (Player_SetMode_8007B3D4(10) sets state 0x80 and swaps the gadget out): Spike plays the animation set and transition list of D_800B4E30, which also receives his position and frame, and draws its model.
@@ -89,7 +89,7 @@ void func_80068838(void) {
     D_800B4E30->unk38 = D_800EC2A0_player.posY;
     D_800B4E30->unk3C = D_800EC2A0_player.posZ;
     D_800B4E30->unk6C = D_800EC2A0_player.animFrame;
-    func_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.unk68, D_800B4E30->unk24, 1);
+    Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.unk68, D_800B4E30->unk24, 1);
     Model_PoseBones_800157A0((Unk6A20 *)((u8 *)D_800B4E30 + 0x10), 1);
     Model_ProjectVerts_80016A80((Unk6A20 *)((u8 *)D_800B4E30 + 0x10));
     Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, (s32 *)D_800E7DC0,
@@ -99,7 +99,7 @@ void func_80068838(void) {
         if (temp >= 0x11U) {
             temp = 0x20 - temp;
         }
-        func_8002022C((s32 *)&D_800E7DC0[0x268], (s32 *)&D_800E7DC0[0x270], temp + 0x18, 0xFF8080);
+        Effect_DrawGlowLine_8002022C((s32 *)&D_800E7DC0[0x268], (s32 *)&D_800E7DC0[0x270], temp + 0x18, 0xFF8080);
     }
     scr->unk48 = D_800B4E30->unk4;
     scr->unk4C = D_800B4E30->unk8;

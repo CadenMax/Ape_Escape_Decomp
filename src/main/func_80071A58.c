@@ -57,11 +57,11 @@ extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
-extern void func_80014824(void *, s32);
+extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Obj *, s32);
 extern void Model_ProjectVerts_80016A80(Obj *);
 extern void func_80017DB4(void *, s32 *, Obj *, s32);
-extern void func_8001F624(s32 *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern s32 func_8007165C(void);
 extern void func_8007BCFC(void);
 extern void func_80071614(void);
@@ -152,11 +152,11 @@ void func_80071A58(void) {
                 o->x = e->pos.vx;
                 o->y = e->pos.vy;
                 o->z = e->pos.vz;
-                func_80014824(&e->rot, o->unk14);
+                Matrix_FromDirXZ_80014824(&e->rot, o->unk14);
                 Model_PoseBones_800157A0(o, 1);
                 Model_ProjectVerts_80016A80(o);
                 func_80017DB4(D_800EC410.ot, D_800E7DC0, o, flag);
-                func_8001F624(&o->x, e->pos.vy, 0x40, 0);
+                Shadow_Draw_8001F624(&o->x, e->pos.vy, 0x40, 0);
             }
         }
     }

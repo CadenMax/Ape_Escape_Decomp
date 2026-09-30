@@ -33,7 +33,7 @@ extern s32 func_8002FB70(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 Monkey_AnimId_80032EA4(void);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
-extern s32 func_80059324(SVECTOR *a, Monkey *b, s32 c, SVECTOR *d);
+extern s32 Weapon_Spawn_80059324(SVECTOR *a, Monkey *b, s32 c, SVECTOR *d);
 
 void Monkey_FireGun_80033E6C(s16 arg0) {
     SVECTOR w;
@@ -105,7 +105,7 @@ void Monkey_FireGun_80033E6C(s16 arg0) {
             Monkey_QueueVoice_80033764(100, j);
             Monkey_QueueVoice_80033764(100, 3);
         }
-        func_80059324(&w, D_800B4DC8_curMonkey, j, &v);
+        Weapon_Spawn_80059324(&w, D_800B4DC8_curMonkey, j, &v);
         D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animStart + 1;
         D_800B4DC8_curMonkey->unk222--;
     }

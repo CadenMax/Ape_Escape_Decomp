@@ -16,10 +16,10 @@ extern s16 D_8013AF7E;
 extern s16 D_8013AF8E;
 extern s16 D_8013AF90;
 
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 func_8013A64C(void);
 extern void func_8014019C(void);
 extern s32 func_80139F20(void);
@@ -36,7 +36,7 @@ extern void func_8013730C(void);
 extern s32 func_80137454(void);
 extern void func_80141B30(void);
 extern void func_80141AE4(void);
-extern void func_80010000(s32, s32);
+extern void Card_Request_80010000(s32, s32);
 
 s32 func_8013758C(s32 arg0) {
     s16 var_s2;
@@ -45,7 +45,7 @@ s32 func_8013758C(s32 arg0) {
     s32 i;
     DrawBuffer *p;
 
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_80028370(1);
 
     D_800EC410.db[1].draw.isbg = 1;
@@ -73,8 +73,8 @@ s32 func_8013758C(s32 arg0) {
     D_8013AF90 = 0x1E;
 
     while (1) {
-        func_80013254(2);
-        func_8005DF78();
+        Pad_Update_80013254(2);
+        Gfx_SwapBuffers_8005DF78();
         if (func_8013A64C() < 0) {
             break;
         }
@@ -110,6 +110,6 @@ s32 func_8013758C(s32 arg0) {
     }
     D_800EC410.gameMode = var_s2;
     func_80141AE4();
-    func_80010000(9, 0);
+    Card_Request_80010000(9, 0);
     return 0;
 }

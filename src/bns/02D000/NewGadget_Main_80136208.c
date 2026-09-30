@@ -73,15 +73,15 @@ extern s16 D_80138A04;
 extern s32 D_80138D28;
 extern u8 D_800F51E0_gadgets[];
 
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_8002FB10(s32);
-extern void func_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void Load_StartList_80011194(void *);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 func_80136954(void);
 extern void func_8002E540(s32);
 extern void func_80137CD0(void);
@@ -89,7 +89,7 @@ extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void Cd_Manage_800125B8(void);
-extern void func_8001231C(void);
+extern void Cd_StopXA_8001231C(void);
 extern void Sound_StopAndUnload_800870A8(s32);
 extern void Load_StartTable_80011104(s32, u16);
 extern s32 Load_Poll_800116C0(void);
@@ -98,18 +98,18 @@ extern s32 Load_Poll_800116C0(void);
 // text: "I've invented a new gadget," "It's called Water Net / Monkey Radar /
 // SlingShot / Dash Hoop / Propeller / RC Car," "Try it out in the training
 // room." Then goes to mode 0x11 (training room, presumably). Reached from
-// the level select when func_80097798 returns 2. Not yet seen at runtime.
+// the level select when LevelSelect_EntryKind_80097798 returns 2. Not yet seen at runtime.
 s32 NewGadget_Main_80136208(void) {
     Unk8 sp10;
     s32 k;
     s32 j;
 
     sp10 = D_801388C0;
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_8002FB10(0x148);
-    func_80015D78(0, 0, 0, 0);
+    Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060.unk24 = 0;
     D_800EC060.unk28 = 0x1000;
     D_800EC060.unk2C = 0x1000;
@@ -183,9 +183,9 @@ s32 NewGadget_Main_80136208(void) {
     D_800EC410.db[0].draw.b0 = 8; // DRAWENV b0
     D_800EC410.gameMode = 0x11;
     do {
-        func_80013254(0);
+        Pad_Update_80013254(0);
         D_800EC410.frame++;
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
         D_80138CE0.unk8 = (u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuffer) + 0x4080;
         if (func_80136954() < 0) {
             break;
@@ -242,7 +242,7 @@ s32 NewGadget_Main_80136208(void) {
     } while (D_801389F0 != 4);
     func_800286EC(0);
     func_8002E540(0);
-    func_8001231C();
+    Cd_StopXA_8001231C();
     Sound_StopAndUnload_800870A8(1);
     Load_StartTable_80011104(1, D_800EC410.room);
     while (!Load_Poll_800116C0()) {

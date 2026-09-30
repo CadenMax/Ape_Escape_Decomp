@@ -19,14 +19,14 @@ extern void Sound_StopLoop_800881A8(s32, s32);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
 extern void DebugText_PrintfForced_8008CCDC(void *, s32);
 extern void Monkey_SelectLOD_8003A35C(void);
-extern void func_80014E54(void);
+extern void Anim_SampleTable_80014E54(void);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
-extern void func_8001F624(s32 *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void Monkey_Draw_80039EF4(void);
 
 // Per-frame update of the near monkeys (D_800E55B0_nearMonkeys): LOD choice
-// every third frame, movement (func_80014E54, skipped for actions 0x1E / 0x20),
-// shadow (func_8001F624) and Monkey_Draw. With the debug flag D_800AEC38 == 2 it
+// every third frame, movement (Anim_SampleTable_80014E54, skipped for actions 0x1E / 0x20),
+// shadow (Shadow_Draw_8001F624) and Monkey_Draw. With the debug flag D_800AEC38 == 2 it
 // also prints each monkey's id (+0x7C) at its screen position (+0x80/+0x82).
 void Monkeys_UpdateNear_80042B88(void) {
     Monkey *m;
@@ -60,10 +60,10 @@ void Monkeys_UpdateNear_80042B88(void) {
                 D_800F4BF0[1].vy = -D_800AEC40 * 80;
                 D_800F4BF0[2].vy = D_800AEC40 * 400;
             } else {
-                func_80014E54();
+                Anim_SampleTable_80014E54();
             }
             if ((u16)D_800B4DC8_curMonkey->shadowSize != 0) {
-                func_8001F624(&D_800B4DC8_curMonkey->posX,
+                Shadow_Draw_8001F624(&D_800B4DC8_curMonkey->posX,
                               Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY, D_800B4DC8_curMonkey->posZ),
                               (u16)D_800B4DC8_curMonkey->shadowSize, *(s32 *)0x1F8003FC);
             }

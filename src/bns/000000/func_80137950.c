@@ -24,7 +24,7 @@ extern void func_80026A70(void);
 extern s32 func_800240AC(s32, s32, s32);
 extern void func_80139E2C(void);
 extern void func_8005BC30(void);
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_800286EC(s32);
 extern void func_8002E540(s32);
 extern void func_80028F1C(void *);
@@ -55,7 +55,7 @@ void func_80137950(s32 arg0, u8 *arg1) {
     func_80139E2C();
     Mem_Sfree_8008C144(D_8013C218);
     func_8005BC30();
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_800286EC(0);
     func_8002E540(D_8013C524);
     func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);

@@ -10,12 +10,12 @@ typedef struct Unk80139F08 {
     s32 unk18;
 } Unk80139F08;
 
-extern void func_80015AE0(void);
+extern void Model_Bind_80015AE0(void);
 
 void func_80139F08(Unk80139F08 *arg0, s32 arg1) {
     s32 temp;
 
-    func_80015AE0();
+    Model_Bind_80015AE0();
     temp = arg1 + 0xC;
     arg0->unk4 = temp;
     arg0->unk18 = temp;

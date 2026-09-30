@@ -12,6 +12,7 @@ extern void func_8013FE04(void);
 extern void func_8013D000(void);
 extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
 
+// // Called by the cutscene module (bns.000000 func_80137950) when it ends: in rooms 0x30, 0x45, 0x47, 0x4B and 0x56 it re-places Spike with Player_WarpToEntrance_80032D58 (room 0x47 picks the entrance from spawnEntries[0].state) and shifts the camera by how far he moved. Rooms 0x47 and 0x30 also call a stage-module function.
 s32 func_8005BC30(void) {
     VECTOR old = D_800EC2C4;
 

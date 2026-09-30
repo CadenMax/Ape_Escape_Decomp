@@ -1,0 +1,42 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct Unk800DFEC0 {
+    u8 unk0[0x18];
+} Unk800DFEC0;
+
+extern Game D_800EC410;
+extern Unk800DFEC0 D_800DFEC0[];
+extern u8 D_800DF8E0[][8];
+extern u8 D_800DFD58[];
+extern u8 D_800DFD70;
+
+extern s32 Stage_IsTimed_80097758(void);
+extern void Monkeys_SaveStates_800334E8(void);
+extern s32 Level_FirstRoom_8009772C(s32);
+
+s32 Level_StoreProgress_80096EEC(void) {
+    s32 i;
+    s32 j;
+    s32 idx;
+
+    if (Stage_IsTimed_80097758() != 0) {
+        return 0;
+    }
+    Monkeys_SaveStates_800334E8();
+    idx = D_800EC410.room - Level_FirstRoom_8009772C(D_800EC410.level);
+    for (i = 0; i < 8; i++) {
+        D_800DFEC0[idx].unk0[i] = D_800EC410.savedMonkeyStates[i];
+    }
+    for (i = 0; i < D_800EC410.unk8130; i++) {
+        for (j = 0; j < 8; j++) {
+            D_800DF8E0[Level_FirstRoom_8009772C(D_800EC410.level) + i][j] = D_800DFEC0[i].unk0[j];
+        }
+    }
+    if (D_800EC410.level >= 0x18 && D_800EC410.level < 0x1E) {
+        D_800DFD70 = D_800EC410.monkeysCaught;
+    } else {
+        D_800DFD58[D_800EC410.level] = D_800EC410.monkeysCaught;
+    }
+    return 0;
+}

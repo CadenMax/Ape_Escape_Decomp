@@ -44,7 +44,7 @@ extern void Camera_TrackFocus_80048DF0(Entity *);
 extern void Camera_ReadDpad_8004925C(Entity *);
 extern u32 D_800E5538;
 extern u8 D_800EC300[];
-extern void func_80014AA4(void *, void *, MATRIX *, s32);
+extern void Matrix_FromDirUp_80014AA4(void *, void *, MATRIX *, s32);
 extern void func_800300D0(MATRIX *, MyVec *, MyVec *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
@@ -71,7 +71,7 @@ void func_8013F148(Entity *a) {
     a->unk40 = (a->unk48 + d) % 0x1000;
     a->unk34 = 0;
     a->unk32 = 0;
-    func_80014AA4(D_800EC300, D_800EC300 + 8, &mtx, 0);
+    Matrix_FromDirUp_80014AA4(D_800EC300, D_800EC300 + 8, &mtx, 0);
     vec.vx = 0;
     vec.vy = 0;
     vec.vz = -a->unk38;

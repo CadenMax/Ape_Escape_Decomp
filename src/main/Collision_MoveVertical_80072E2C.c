@@ -47,8 +47,8 @@ extern void Player_SetState_80064268(s32 arg0);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern void func_80011F6C(s32);
-extern void func_8009954C(void);
+extern void Cd_PlayXA_80011F6C(s32);
+extern void RCCar_Remove_8009954C(void);
 extern void Player_Damage_8005E720(s32);
 
 s32 Collision_MoveVertical_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
@@ -93,14 +93,14 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
                 } else {
                     Player_SetState_80064268(0x22);
                     if (D_800EC410.frame & 1) {
-                        func_80011F6C(0xD);
+                        Cd_PlayXA_80011F6C(0xD);
                     } else {
-                        func_80011F6C(0xF);
+                        Cd_PlayXA_80011F6C(0xF);
                     }
                 }
             }
         } else if (arg1 == 2) {
-            func_8009954C();
+            RCCar_Remove_8009954C();
             Sound_PlaySE_800878D0(0x79);
             sp10.x = D_800F5AE0_rcCar.posX;
             sp10.y = D_800F5AE0_rcCar.posY;

@@ -29,10 +29,10 @@ extern u8 D_800E7DC0[];
 extern void func_8013DC04(void *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
-extern void func_80014824(void *, s32);
+extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Entity *, s32);
 extern void Model_ProjectVerts_80016A80(Entity *);
-extern void func_80016EDC(Block *, u8 *, Entity *);
+extern void Model_DrawEnvOrLit_80016EDC(Block *, u8 *, Entity *);
 extern void func_8013DD40(void *);
 void func_8013DF2C(Zako *obj) {
     SVECTOR pos;
@@ -61,10 +61,10 @@ void func_8013DF2C(Zako *obj) {
                 pos.vz = D_80144F38[i].unk2C;
             }
             if (Obj_IsOffscreen_80051430(&e->unk24, 0, 0) == 0) {
-                func_80014824(e->unk60, e->unk14);
+                Matrix_FromDirXZ_80014824(e->unk60, e->unk14);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
-                func_80016EDC((Block *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
+                Model_DrawEnvOrLit_80016EDC((Block *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
                 func_8013DD40(e->unk1C);
             }
         }

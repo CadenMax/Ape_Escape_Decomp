@@ -1,21 +1,21 @@
 #include "ctx.h"
 
-extern void func_800A2508(s16, s16);
-extern void func_800A2C4C(s16, s16);
-extern s16 func_800A201C(s16);
-extern s16 func_800A1DAC(s16);
-extern void func_800A2110(s32);
-extern void func_800A21D4(s32, s32);
+extern void Snd_SetSeqVolume_800A2508(s16, s16);
+extern void Snd_StopSeq_800A2C4C(s16, s16);
+extern s16 Snd_CloseSeq_800A201C(s16);
+extern s16 Snd_CloseBank_800A1DAC(s16);
+extern void Snd_SetReverbType_800A2110(s32);
+extern void Snd_SetReverbDepth_800A21D4(s32, s32);
 extern void Sound_StopAllSE_800A350C(s32);
 extern void func_8002E540(s32);
-extern void func_800A17F8(void);
+extern void Snd_Shutdown_800A17F8(void);
 extern s16 D_800BF730_sound[];
 
 s32 Sound_Shutdown_80087334(void) {
     if (D_800BF730_sound[3] >= 0) {
-        func_800A2508(D_800BF730_sound[3], 0);
-        func_800A2C4C(D_800BF730_sound[3], 0);
-        while (func_800A201C(D_800BF730_sound[3]) < 0) {
+        Snd_SetSeqVolume_800A2508(D_800BF730_sound[3], 0);
+        Snd_StopSeq_800A2C4C(D_800BF730_sound[3], 0);
+        while (Snd_CloseSeq_800A201C(D_800BF730_sound[3]) < 0) {
         }
         D_800BF730_sound[3] = -1;
         D_800BF730_sound[11] = -1;
@@ -23,19 +23,19 @@ s32 Sound_Shutdown_80087334(void) {
     Sound_StopAllSE_800A350C(1);
     func_8002E540(0);
     if (D_800BF730_sound[2] >= 0) {
-        while (func_800A1DAC(D_800BF730_sound[2]) < 0) {
+        while (Snd_CloseBank_800A1DAC(D_800BF730_sound[2]) < 0) {
         }
     }
     if (D_800BF730_sound[1] >= 0) {
-        while (func_800A1DAC(D_800BF730_sound[1]) < 0) {
+        while (Snd_CloseBank_800A1DAC(D_800BF730_sound[1]) < 0) {
         }
     }
     if (D_800BF730_sound[0] >= 0) {
-        while (func_800A1DAC(D_800BF730_sound[0]) < 0) {
+        while (Snd_CloseBank_800A1DAC(D_800BF730_sound[0]) < 0) {
         }
     }
-    func_800A2110(4);
-    func_800A21D4(0, 0);
-    func_800A17F8();
+    Snd_SetReverbType_800A2110(4);
+    Snd_SetReverbDepth_800A21D4(0, 0);
+    Snd_Shutdown_800A17F8();
     return 0;
 }

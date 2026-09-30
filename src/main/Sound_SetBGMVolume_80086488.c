@@ -2,7 +2,7 @@
 
 extern s16 D_800BF736;
 extern s16 D_800BF73E;
-extern void func_800A2508(s16, s16);
+extern void Snd_SetSeqVolume_800A2508(s16, s16);
 
 s32 Sound_SetBGMVolume_80086488(s32 arg0, s32 arg1) {
     s32 var_a1;
@@ -16,7 +16,7 @@ s32 Sound_SetBGMVolume_80086488(s32 arg0, s32 arg1) {
         var_a1 = D_800BF73E;
     }
     if (D_800BF736 >= 0) {
-        func_800A2508(D_800BF736, var_a1);
+        Snd_SetSeqVolume_800A2508(D_800BF736, var_a1);
     }
     return 0;
 }

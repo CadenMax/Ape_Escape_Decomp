@@ -25,7 +25,7 @@ extern void func_80141C30(void);
 extern void func_8002B960(void *, void *);
 extern void func_8002B4C0(void);
 extern void func_8002F210(s32);
-extern void func_80012CA0(s32);
+extern void Pad_Setup_80012CA0(s32);
 extern s32 Sound_GetBGMSeq_800864E0(void);
 extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
@@ -54,7 +54,7 @@ s32 func_80136AB8(void) {
     func_8002B960(&D_800E5390, &D_800E5390.unk22);
     func_8002B4C0();
     func_8002F210(0);
-    func_80012CA0(0);
+    Pad_Setup_80012CA0(0);
     D_800E55A0 = 0;
     if (Sound_GetBGMSeq_800864E0() < 0) {
         Load_StartList_80011194(D_8013AFA4);
@@ -100,7 +100,7 @@ end:
     func_8002B960(&D_800E5390, &D_800E5390.unk22);
     func_8002B4C0();
     func_8002F210(0);
-    func_80012CA0(0);
+    Pad_Setup_80012CA0(0);
     D_800E55A0 = 0;
 if (D_800EC410.gameMode != 0x1C) { if (D_800EC410.gameMode == 0) Sound_StopAndUnload_800870A8(0); else Sound_StopAndUnload_800870A8(1); }
     func_8002E7E0(D_8013B230);

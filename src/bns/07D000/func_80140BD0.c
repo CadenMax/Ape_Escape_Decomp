@@ -19,7 +19,7 @@ typedef struct Box {
 } Box;
 
 extern Game D_800EC410;
-extern void func_80091E04(s32, Box *, s32);
+extern void Gimmick_HazardBox_80091E04(s32, Box *, s32);
 
 s32 func_80140BD0(Arg *arg0) {
     Box sp10;
@@ -46,6 +46,6 @@ s32 func_80140BD0(Arg *arg0) {
     sp10.y1 = e->sizeX + 0x60;
     sp10.x2 = e->sizeY + 0x40;
     sp10.y2 = e->sizeZ + 0x60;
-    func_80091E04(arg0->unk8, &sp10, 0x80);
+    Gimmick_HazardBox_80091E04(arg0->unk8, &sp10, 0x80);
     return 0;
 }

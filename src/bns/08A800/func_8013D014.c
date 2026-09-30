@@ -12,7 +12,7 @@ extern u16 D_800E6A7E;
 
 extern void Sound_StopAndUnload_800870A8(s32);
 extern void Sound_StartBGM_80087534(void);
-extern s32 func_8009B880(void);
+extern s32 Cutscene_IsActive_8009B880(void);
 extern void func_8009B890(s32);
 extern void func_80140760(void);
 extern void Game_Transition_8005D130(s32, s32, s32);
@@ -30,7 +30,7 @@ s32 func_8013D014(Arg *arg0) {
         }
         break;
     case 1:
-        if (func_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == 0) {
             arg0->unk2 = 3;
             func_80140760();
             Sound_StartBGM_80087534();
@@ -50,7 +50,7 @@ s32 func_8013D014(Arg *arg0) {
         }
         break;
     case 4:
-        if (func_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == 0) {
             arg0->unk2 = 5;
             Sound_StartBGM_80087534();
             Game_Transition_8005D130(0x12, D_800EC410.room, D_800EC410.entrance);

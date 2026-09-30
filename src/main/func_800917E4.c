@@ -6,6 +6,7 @@
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
+// Gimmick init paired with func_8009184C (bns 042800, 05D800): room object mode 1, hides the model (areaMask 0), state 0.
 s32 func_800917E4(SpawnEntry *arg0) {
     RoomObj *entry;
     s32 idx;

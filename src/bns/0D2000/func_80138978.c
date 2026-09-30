@@ -28,7 +28,7 @@ extern void Matrix_Identity_8004639C(Mat *);
 extern void func_80030710(s32, Mat *);
 extern void func_800308B0(s32, Mat *);
 extern void func_80030A50(s32, Mat *);
-extern void func_8001610C(s32, Mat *, u8 *);
+extern void RoomModel_Project_8001610C(s32, Mat *, u8 *);
 extern void func_8001A434(Tag *, u8 *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 
@@ -51,7 +51,7 @@ s32 func_80138978(void) {
     func_80030710(D_801391C0 / 8, &m);
     func_800308B0(D_801391C0 / 8, &m);
     func_80030A50(D_801391C0 / 8, &m);
-    func_8001610C(D_8013947C, &m, D_800E7DC0);
+    RoomModel_Project_8001610C(D_8013947C, &m, D_800E7DC0);
     buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
     func_8001A434(&buf->ot[0xFFF], D_800E7DC0, D_8013947C);
     t = Math_StepToward_800463C4(D_801391C4, 0x10, 0x20);

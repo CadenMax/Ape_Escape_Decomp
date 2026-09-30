@@ -6,7 +6,7 @@ typedef struct StructE5538 {
     u32 unk0;
 } StructE5538;
 
-extern s32 func_8005DCA8(void);
+extern s32 Game_PlayerInControl_8005DCA8(void);
 extern u8 D_800E69C8;
 extern Pad D_800E53E0;
 extern StructE5538 D_800E5538;
@@ -20,7 +20,7 @@ void Camera_ReadDpad_8004925C(CameraActor *arg0) {
     scratch = (u16 *)0x1F800000;
     var_s1 = 0;
     var_s2 = 0;
-    if (func_8005DCA8() != 0) {
+    if (Game_PlayerInControl_8005DCA8() != 0) {
         if ((D_800E69C8 == 1) && (D_800E53E0.leftMag >= 0x65)) {
             var_s1 = D_800E53E0.stick.b[2];
             var_s2 = D_800E53E0.stick.b[3];

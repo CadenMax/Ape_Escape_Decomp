@@ -36,7 +36,7 @@ extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void func_80030FC0(void *, void *);
 extern void Model_PoseBones_800157A0(Particle *, s32);
 extern void Model_ProjectVerts_80016A80(Particle *);
-extern void func_80016EDC(BigElem *, u8 *, Particle *);
+extern void Model_DrawEnvOrLit_80016EDC(BigElem *, u8 *, Particle *);
 
 void func_8013D488(void) {
     SVECTOR sp10;
@@ -76,7 +76,7 @@ void func_8013D488(void) {
             func_80030FC0(&p->unk7C, p->unk14);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
-            func_80016EDC((BigElem *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
+            Model_DrawEnvOrLit_80016EDC((BigElem *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
         }
     }
 }

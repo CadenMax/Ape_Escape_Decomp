@@ -40,7 +40,7 @@ extern MATRIX D_800E79C0[];
 extern u8 D_800A49C0[];
 
 extern RoomModel *Mem_BumpAlloc_8008C298(s32);
-extern void func_80015C54(RoomModel *, void *);
+extern void RoomModel_Bind_80015C54(RoomModel *, void *);
 extern s16 Room_AreaMaskAt_8004628C(s16, s16, s16, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
@@ -67,7 +67,7 @@ s32 Room_SetupModels_8003246C(void) {
     }
     D_800B4E24 = (o = Mem_BumpAlloc_8008C298(D_800EC410.modelCount << 5));
     for (i = cnt = 0; i < D_800EC410.modelCount; i++) {
-        func_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.modelTable + ((UnkEntry *)((u8 *)D_800EC410.modelTable + ((Inst *)D_800EC410.modelPlacements)[i].model * 4))->unk4 * 4);
+        RoomModel_Bind_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.modelTable + ((UnkEntry *)((u8 *)D_800EC410.modelTable + ((Inst *)D_800EC410.modelPlacements)[i].model * 4))->unk4 * 4);
         x = D_800B4E24[i].posX = ((Inst *)D_800EC410.modelPlacements)[i].x;
         y = D_800B4E24[i].posY = ((Inst *)D_800EC410.modelPlacements)[i].y;
         z = D_800B4E24[i].posZ = ((Inst *)D_800EC410.modelPlacements)[i].z;

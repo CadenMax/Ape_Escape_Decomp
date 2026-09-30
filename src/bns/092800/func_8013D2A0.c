@@ -14,7 +14,7 @@ typedef struct Obj8013D2A0 {
 
 extern Player D_800EC2A0_player;
 extern u8 *D_800B4E24;
-extern void func_80015CE8(void *, s16);
+extern void RoomModel_BindFromTable_80015CE8(void *, s16);
 
 s32 func_8013D2A0(Obj8013D2A0 *arg0) {
     s16 temp;
@@ -41,7 +41,7 @@ s32 func_8013D2A0(Obj8013D2A0 *arg0) {
                 }
                 if (z < 0x1C0) {
                     arg0->unk2 = 1;
-                    func_80015CE8(D_800B4E24 + (arg0->unkC << 5), arg0->unkE);
+                    RoomModel_BindFromTable_80015CE8(D_800B4E24 + (arg0->unkC << 5), arg0->unkE);
                 }
             }
         }
@@ -67,7 +67,7 @@ s32 func_8013D2A0(Obj8013D2A0 *arg0) {
             }
         }
         arg0->unk2 = 0;
-        func_80015CE8(D_800B4E24 + (arg0->unkC << 5), arg0->unk10);
+        RoomModel_BindFromTable_80015CE8(D_800B4E24 + (arg0->unkC << 5), arg0->unk10);
         break;
     }
     return 0;

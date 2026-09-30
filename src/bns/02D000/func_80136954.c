@@ -102,8 +102,8 @@ extern s32 Load_Poll_800116C0(void);
 extern void Sound_StopSEResetVolume_80086248(void);
 extern void Ground_SetData_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
-extern void func_80015C54(RoomModel *, void *);
-extern void func_80015AE0(Anim *, void *);
+extern void RoomModel_Bind_80015C54(RoomModel *, void *);
+extern void Model_Bind_80015AE0(Anim *, void *);
 extern void func_801383B4(void);
 extern void func_801374CC(void);
 extern void func_80136000(void *, void *);
@@ -153,7 +153,7 @@ s32 func_80136954(void) {
             D_800B4E24[i].posZ = ((Rec *)D_800EC410.modelPlacements)[i].unk8;
             D_800B4E24[i].posY = ((Rec *)D_800EC410.modelPlacements)[i].unk6;
             D_800B4E24[i].areaMask = 0;
-            func_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.modelTable + ((u16 *)D_800EC410.modelTable)[((Rec *)D_800EC410.modelPlacements)[i].unk0 * 2 + 2] * 4);
+            RoomModel_Bind_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.modelTable + ((u16 *)D_800EC410.modelTable)[((Rec *)D_800EC410.modelPlacements)[i].unk0 * 2 + 2] * 4);
             D_800B4E24[i].mtx = ((Rec *)D_800EC410.modelPlacements)[i].unk2;
             o = &D_800B4E24[i];
             *o->model &= 0xFFFF1FFF;
@@ -161,7 +161,7 @@ s32 func_80136954(void) {
         }
         for (i = 0; i < 2; i++) {
             t = &D_80138D40[i];
-            func_80015AE0(t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
+            Model_Bind_80015AE0(t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
             q = (s32 *)(((u16 *)base)[i * 2 + 6] * 4 + (u32)base);
             t->unk18 = (u8 *)q + *q * 4 + 4;
             t->unk74 = (u8 *)base + ((u16 *)base)[i * 2 + 6] * 4 + 4;

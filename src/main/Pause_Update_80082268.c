@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern void func_8005DEBC(void);
+extern void Gfx_WaitFlip_8005DEBC(void);
 extern void Gadget_StopSounds_8007A1E0(s32);
 extern s32 Pause_Run_8007FAB0(void);
 extern s8 D_800BF034_pause;
@@ -12,7 +12,7 @@ extern s8 D_800EC392_heldGadget;
 s32 Pause_Update_80082268(void) {
     if (D_800BF034_pause != 0) {
         if (D_800BF034_pause == 1) {
-            func_8005DEBC();
+            Gfx_WaitFlip_8005DEBC();
             Gadget_StopSounds_8007A1E0(D_800EC392_heldGadget);
             return Pause_Run_8007FAB0();
         }

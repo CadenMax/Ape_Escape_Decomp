@@ -18,7 +18,7 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void func_8013ED24(RoomObj *);
-extern void func_800147F0(SVECTOR *, void *);
+extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 
 s32 func_8013EA44(Arg8013EA44 *arg0) {
     SVECTOR scale;
@@ -56,7 +56,7 @@ loop:
         scale.vx = 0x1000;
         scale.vy = 0x1000;
         scale.vz = 0x1000;
-        func_800147F0(&scale, (MATRIX *)D_800B4E24[ent->model].mtx);
+        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24[ent->model].mtx);
     }
     return 0;
 fail:

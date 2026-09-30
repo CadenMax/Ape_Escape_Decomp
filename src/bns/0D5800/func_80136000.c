@@ -10,7 +10,7 @@ extern Unk8 D_80137830;
 extern u8 D_80137840[];
 extern u8 D_80137860[];
 
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -22,8 +22,8 @@ extern void Sound_StopSEResetVolume_80086248(void);
 extern void func_80136590(void);
 extern void func_80136E58(void);
 extern void func_80137374(void);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern s32 func_80136730(void);
 extern void func_80028F1C(void *);
@@ -38,7 +38,7 @@ s32 func_80136000(void) {
     DrawBuffer *p;
 
     sp10 = D_80137830;
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
@@ -72,8 +72,8 @@ s32 func_80136000(void) {
     func_80137374();
 
     while (1) {
-        func_80013254(0);
-        func_8005DF78();
+        Pad_Update_80013254(0);
+        Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         if (func_80136730() != 0) {
             break;

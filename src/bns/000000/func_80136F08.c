@@ -11,8 +11,8 @@ extern Unk4F4 *D_8013C4F4;
 
 extern void func_801367F0(void);
 extern void func_800286EC(s32);
-extern void func_8005DF78(void);
-extern void func_8009BAA8(s32, s32, s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
+extern void Cutscene_DrawBars_8009BAA8(s32, s32, s32);
 extern void func_8002E540(s32);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
@@ -28,8 +28,8 @@ void func_80136F08(void) {
         D_800EC410.db[1].draw.isbg = 0;
         D_800EC410.db[0].draw.isbg = 0;
         do {
-            func_8005DF78();
-            func_8009BAA8(0x1E, 0x1E, i);
+            Gfx_SwapBuffers_8005DF78();
+            Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, i);
             func_800286EC(0);
             func_8002E540(0);
             func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);

@@ -26,12 +26,12 @@ extern s16 D_801434CE;
 extern s16 D_801434D0;
 extern RoomModel *D_800B4E24;
 
-extern s32 func_8005DCA8(Game *);
+extern s32 Game_PlayerInControl_8005DCA8(Game *);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Player_Damage_8005E720(s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
-extern void func_80011F6C(s32);
+extern void Cd_PlayXA_80011F6C(s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, RoomObj *);
@@ -43,7 +43,7 @@ s32 func_801415E0(SpawnEntry *arg0) {
     obj = &D_800EC410.roomObjs[arg0->roomObj];
     switch (arg0->state) {
     case 0:
-        if ((obj->unk32 == arg0->unk8) && (D_800E7948 >= -0xFF) && (func_8005DCA8(&D_800EC410) != 0)) {
+        if ((obj->unk32 == arg0->unk8) && (D_800E7948 >= -0xFF) && (Game_PlayerInControl_8005DCA8(&D_800EC410) != 0)) {
             Pad_Vibrate_8001418C(0, 1, 3);
             Camera_Shake_80048A20(1);
             Player_Damage_8005E720(1);
@@ -52,9 +52,9 @@ s32 func_801415E0(SpawnEntry *arg0) {
                 arg0->unk6 = 0;
                 Game_Transition_8005D130(0xA, D_800EC410.room, D_800EC410.entrance);
                 if (D_800EC410.frame & 1) {
-                    func_80011F6C(0xD);
+                    Cd_PlayXA_80011F6C(0xD);
                 } else {
-                    func_80011F6C(0xF);
+                    Cd_PlayXA_80011F6C(0xF);
                 }
                 D_801434CC = 1;
                 D_801434CE = 0;

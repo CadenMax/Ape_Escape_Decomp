@@ -27,11 +27,11 @@ extern u8 D_800E7DC0[];
 extern Game D_800EC410;
 extern s8 D_800EC392_heldGadget;
 
-extern void func_80014AA4(SVECTOR *, SVECTOR *, Mat *, s32);
+extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, Mat *, s32);
 extern void func_8002FF70(Mat *, Mat *, Mat *);
-extern void func_800161E0(UnkEC1D0 *, Mat *, u8 *);
-extern void func_8001D4C8(u8 *, s32);
-extern void func_8001D550(GfxBuf *, u8 *, UnkEC1D0 *);
+extern void Model_ProjectRigid_800161E0(UnkEC1D0 *, Mat *, u8 *);
+extern void Model_RainbowColours_8001D4C8(u8 *, s32);
+extern void Model_DrawRainbow_8001D550(GfxBuf *, u8 *, UnkEC1D0 *);
 extern void Model_Draw_80017CF4(GfxBuf *, u8 *, UnkEC1D0 *);
 extern void func_8006D0A4(void);
 
@@ -49,7 +49,7 @@ void RCCar_Draw_80099BC0(void) {
     if (tt == 0) {
         return;
     }
-    func_80014AA4(&p->dir, &p->up, &m, 0);
+    Matrix_FromDirUp_80014AA4(&p->dir, &p->up, &m, 0);
     m.t[0] = p->posX;
     m.t[1] = p->posY;
     m.t[2] = p->posZ;
@@ -61,13 +61,13 @@ void RCCar_Draw_80099BC0(void) {
         o = &D_800EC1D0;
     }
     w = D_800E7DC0;
-    func_800161E0(o, &m, w);
+    Model_ProjectRigid_800161E0(o, &m, w);
     if (p->spawnTimer > 0) {
         s32 k = o->unk0->unk6;
         /* do{}while(0) nests are global-alloc priority dials (w > p > o) */
         do {
-            func_8001D4C8(w, k);
-            func_8001D550((GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, w, o);
+            Model_RainbowColours_8001D4C8(w, k);
+            Model_DrawRainbow_8001D550((GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, w, o);
         } while (0);
     } else {
         Model_Draw_80017CF4((GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, w, o);

@@ -2,12 +2,12 @@
 extern s16 D_800E3940, D_800E3944, D_8013F2B4;
 extern void func_8013E0B8(void);
 extern void func_8013CD3C(s32,s32);
-extern void func_80010000(s32,s32);
+extern void Card_Request_80010000(s32,s32);
 s32 func_8013D94C(void) {
     switch ((s16)(D_800E3940 + 8)) {
     case 8:
         if (D_800E3944 == 0xA) {
-            func_80010000(0xC,0);
+            Card_Request_80010000(0xC,0);
             break;
         }
         func_8013E0B8();

@@ -34,7 +34,7 @@ extern s32 func_80136E68(void *, void *);
 extern void func_80136A38(s32);
 extern void func_80028654(s32);
 extern s32 func_8002E540(s32);
-extern void func_8005DF78(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void func_80139E80(void);
 extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
@@ -44,7 +44,7 @@ extern void func_800286EC(s32);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
-extern void func_80013254(s32);
+extern void Pad_Update_80013254(s32);
 
 s32 func_80136074(s32 arg0) {
     u16 *sp10;
@@ -77,7 +77,7 @@ s32 func_80136074(s32 arg0) {
     t = func_8002E540(-1);
     D_800EC410.frame = 1;
     while (1) {
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
         p = sp10;
         while (*p != 0) {
             do {
@@ -131,7 +131,7 @@ old = func_8002E540(-1); n = tp; t = old; cnt += t - n;
         }
         func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
         func_80028CE0((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuf) + 0x4080);
-        func_80013254(0);
+        Pad_Update_80013254(0);
         prev = pad;
         pad = (u16)D_800E53E0.held | (D_800E53E0.held2 << 16);
     }

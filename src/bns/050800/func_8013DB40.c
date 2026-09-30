@@ -37,7 +37,7 @@ extern void func_80030FC0(s16 *, s32);
 extern void func_80030E80(s32, VECTOR *);
 extern void Model_PoseBones_800157A0(Entity *, s32);
 extern void Model_ProjectVerts_80016A80(Entity *);
-extern void func_80016EDC(Block *, u8 *, Entity *);
+extern void Model_DrawEnvOrLit_80016EDC(Block *, u8 *, Entity *);
 
 void func_8013DB40(void) {
     VECTOR scale;
@@ -73,7 +73,7 @@ void func_8013DB40(void) {
                 func_80030E80(e->unk14, &scale);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
-                func_80016EDC((Block *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
+                Model_DrawEnvOrLit_80016EDC((Block *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
             }
         }
     }

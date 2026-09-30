@@ -20,7 +20,7 @@ typedef struct Entity {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void func_80015CE8(RoomModel *, s32);
+extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_StartBGM_80087534(void);
@@ -40,7 +40,7 @@ s32 func_8014369C(Entity *arg0) {
         if (temp == 1) {
             arg0->unk2 = temp;
             arg0->unk6 = 0x12C;
-            func_80015CE8(&D_800B4E24[arg0->unkC], arg0->unkE);
+            RoomModel_BindFromTable_80015CE8(&D_800B4E24[arg0->unkC], arg0->unkE);
             arg0->unk14 = Sound_PlayLooped_800879B8(0, 0xB9);
         }
         break;

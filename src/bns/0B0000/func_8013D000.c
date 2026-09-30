@@ -21,7 +21,7 @@ extern Game D_800EC410;
 extern void *D_80144410[];
 extern u16 *D_80144438[];
 
-extern void func_80015BC0(AnimTarget *, void *);
+extern void Model_BindAuto_80015BC0(AnimTarget *, void *);
 
 void func_8013D000(s32 idx, AnimTarget *arg1, u32 **arg2) {
     AnimEntry *tbl;
@@ -37,5 +37,5 @@ void func_8013D000(s32 idx, AnimTarget *arg1, u32 **arg2) {
     *dst = p;
     *arg2 = q;
     arg1->unk18 = q + *p;
-    func_80015BC0(arg1, D_80144410[idx]);
+    Model_BindAuto_80015BC0(arg1, D_80144410[idx]);
 }

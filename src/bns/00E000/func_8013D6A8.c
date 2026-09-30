@@ -14,7 +14,7 @@ extern void func_8013DC98(void);
 extern void func_8013DA9C(void);
 extern void func_8013DC10(void);
 extern void func_8013DF60(void);
-extern void func_80010000(s32, s32);
+extern void Card_Request_80010000(s32, s32);
 
 void func_8013D6A8(void) {
     while (1) {
@@ -22,7 +22,7 @@ void func_8013D6A8(void) {
         case 19:
             func_8013D854();
             if (D_800E3940.unk4 != 13) {
-                func_80010000(11, 0);
+                Card_Request_80010000(11, 0);
             }
             break;
         case 14:
@@ -31,19 +31,19 @@ void func_8013D6A8(void) {
         case 24:
         case 36:
             func_8013DA20();
-            func_80010000(11, 0);
+            Card_Request_80010000(11, 0);
             break;
         case 26:
         case 37:
         case 39:
         case 48:
             func_8013DC98();
-            func_80010000(11, 0);
+            Card_Request_80010000(11, 0);
             break;
         case 18:
             func_8013DA9C();
             if (D_800E3940.unk4 != 13) {
-                func_80010000(11, 0);
+                Card_Request_80010000(11, 0);
             }
             break;
         case 21:

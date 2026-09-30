@@ -9,6 +9,7 @@ typedef struct {
 
 extern s32 func_80030200(u16 *, u16 *);
 
+// // Pulls each 2D point (8-byte stride) outside radius arg3 of centre arg2 (packed x/y) back onto the circle. No callers.
 void func_8001F4F4(u16 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Spad *sp;
     s32 sq;

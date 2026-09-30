@@ -44,7 +44,7 @@ extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80030200(USVEC *, USVEC *);
 extern void func_8013D708(Rocket *, void *, s32);
-extern void func_8001F624(Vec3i *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(Vec3i *, s32, s32, s32);
 extern void func_8013D078(void *);
 extern void func_8006F430(void *, s32, void *, s32);
 
@@ -127,7 +127,7 @@ void func_8013DEEC(void) {
             v.vy = q->trail[0].vy;
             v.vz = q->trail[0].vz;
             v2 = v;
-            func_8001F624(&v2, -0x3610, 0x40, 0);
+            Shadow_Draw_8001F624(&v2, -0x3610, 0x40, 0);
             break;
         case 3:
             if (--q->timer == 0) {

@@ -7,7 +7,7 @@ typedef struct {
 
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80059324(s16 *, Zako *, s32, SVECTOR *);
+extern void Weapon_Spawn_80059324(s16 *, Zako *, s32, SVECTOR *);
 void func_8013F4C8(Zako *obj) {
     SVECTOR v;
     s16 *a;
@@ -28,7 +28,7 @@ void func_8013F4C8(Zako *obj) {
             v.vy /= 48;
             v.vz /= 48;
             Obj_PlaySE_80055424(obj, 0x58);
-            func_80059324(a, obj, 1, &v);
+            Weapon_Spawn_80059324(a, obj, 1, &v);
         } else if (t == 2) {
             Obj_PlaySE_80055424(obj, 0x58);
         }

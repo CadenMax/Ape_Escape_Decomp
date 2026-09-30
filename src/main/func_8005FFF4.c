@@ -25,11 +25,11 @@ extern SVECTOR D_800A5B00;
 extern VECTOR D_800A5B08;
 extern u8 D_800F4DE0[];
 extern void func_800A3820(void *, s32, s32);
-extern void func_800207D4(void *, SVECTOR *, SVECTOR *, VECTOR *);
+extern void Model_DrawScreen_800207D4(void *, SVECTOR *, SVECTOR *, VECTOR *);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
-// // Gauge next to the stage clock: a bar of length t * 42 / 60 (max 96) plus a spinning model D_800F4DE0; t = func_8005DD64() (D_800B02A2). Called by Hud_Draw and Pause_Run.
+// // Gauge next to the stage clock: a bar of length t * 42 / 60 (max 96) plus a spinning model D_800F4DE0; t = StageClock_GetFreeze_8005DD64() (D_800B02A2). Called by Hud_Draw and Pause_Run.
 void func_8005FFF4(s32 t) {
     SVECTOR a;
     SVECTOR b;
@@ -91,5 +91,5 @@ void func_8005FFF4(s32 t) {
     c.vy = D_800EC410.frame << 6;
     b = c;
     d = D_800A5B08;
-    func_800207D4(D_800F4DE0, &a, &b, &d);
+    Model_DrawScreen_800207D4(D_800F4DE0, &a, &b, &d);
 }

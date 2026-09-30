@@ -13,7 +13,7 @@ extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 
 extern void Sound_SetBGMVolume_80086488(s32, s32);
-extern s32 func_8009B880(void);
+extern s32 Cutscene_IsActive_8009B880(void);
 extern void func_8009B890(s32);
 
 s32 func_80141F6C(Unk80141F6C *arg0) {
@@ -42,7 +42,7 @@ s32 func_80141F6C(Unk80141F6C *arg0) {
                 return 0;
             }
         } else {
-            if (func_8009B880() != 0) {
+            if (Cutscene_IsActive_8009B880() != 0) {
                 return 0;
             }
             arg0->unk2 = 5;

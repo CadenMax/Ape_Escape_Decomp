@@ -66,7 +66,7 @@ extern Info D_800F51E0_gadgets;
 extern Part D_800F4F90[];
 extern u16 D_800AE9D0;
 extern MATRIX D_800E7980_viewMatrix;
-extern s32 func_8005DCA8(void);
+extern s32 Game_PlayerInControl_8005DCA8(void);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_8002FB20(MATRIX *);
@@ -89,7 +89,7 @@ void func_8006DB58(void) {
     if (D_800EC2A0_player.heldGadget != 4) {
         return;
     }
-    if (func_8005DCA8() == 0) {
+    if (Game_PlayerInControl_8005DCA8() == 0) {
         return;
     }
     scr->flag = 0;

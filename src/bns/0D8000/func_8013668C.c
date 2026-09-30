@@ -23,10 +23,10 @@ extern s16 D_8013AF7E;
 extern s16 D_80136CF2;
 extern s16 D_8013AF90;
 
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 func_80136A28(void);
 extern void func_8014019C(void);
 extern s32 func_80139F20(void);
@@ -54,7 +54,7 @@ s32 func_8013668C(void) {
         func_8002E540(2);
     }
     func_800286EC(0);
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
@@ -78,8 +78,8 @@ s32 func_8013668C(void) {
     D_80136CF4 = 0x1E;
 
     while (1) {
-        func_80013254(0);
-        func_8005DF78();
+        Pad_Update_80013254(0);
+        Gfx_SwapBuffers_8005DF78();
         if (func_80136A28() < 0) {
             break;
         }

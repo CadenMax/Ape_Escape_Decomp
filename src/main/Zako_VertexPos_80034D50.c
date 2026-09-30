@@ -20,7 +20,7 @@ typedef struct Vec3s {
 extern Zako D_800E6A20_zako[];
 extern Unk4810 D_800F4810[];
 
-extern void func_80014824(void *, s32);
+extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Zako *, s32);
 extern void func_800300D0(Unk4810 *, s32, Vec3s *);
 
@@ -33,7 +33,7 @@ s32 Zako_VertexPos_80034D50(s16 arg0, u16 arg1, u16 arg2, Vec3s *arg3) {
     if ((a == 0) || (((u32) a->flags.w >> 4) & 1) == 0) {
         return 0;
     }
-    func_80014824(&a->dir, a->boneMats);
+    Matrix_FromDirXZ_80014824(&a->dir, a->boneMats);
     Model_PoseBones_800157A0(a, 3);
     func_800300D0(b, (s32) a->verts + (arg2 << 3), arg3);
     arg3->unk0 += b->unk14;

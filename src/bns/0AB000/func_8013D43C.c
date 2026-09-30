@@ -22,7 +22,7 @@ extern Game D_800EC410;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
-extern void func_8001486C(SVECTOR *, MATRIX *);
+extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern void func_80030E80(MATRIX *, void *);
 extern void Model_PoseBones_800157A0(Actor *, s32);
 extern void Model_ProjectVerts_80016A80(Actor *);
@@ -48,7 +48,7 @@ s32 func_8013D43C(Actor *arg0, void *arg1, s32 arg2) {
         y < -0x80 || y > 0x1C8 || depth > 0x1000 || depth <= 0) {
         return 1;
     }
-    func_8001486C(&arg0->unk60, arg0->unk14);
+    Matrix_FromDir_8001486C(&arg0->unk60, arg0->unk14);
     func_80030E80(arg0->unk14, arg1);
     Model_PoseBones_800157A0(arg0, 3);
     Model_ProjectVerts_80016A80(arg0);

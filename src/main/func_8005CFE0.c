@@ -1,9 +1,0 @@
-#include "ctx.h"
-
-extern int func_8002E540(int a0);
-extern int D_800B4E20;
-
-void func_8005CFE0(void) {
-    int *p = &D_800B4E20;
-    *p = func_8002E540(1);
-}

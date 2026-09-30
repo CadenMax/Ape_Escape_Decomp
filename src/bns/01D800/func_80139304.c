@@ -27,11 +27,11 @@ extern u8 D_800E7DC0[];
 extern void *D_800EC418;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_80014770(s32, MATRIX *);
+extern void Matrix_RotateY_80014770(s32, MATRIX *);
 extern void func_8002FF70(u8 *, MATRIX *, MATRIX *);
-extern void func_800161E0(UnkF4 *, MATRIX *, u8 *);
-extern void func_80016D80(UnkF4 *);
-extern void func_8001CE74(void *, u8 *, UnkF4 *);
+extern void Model_ProjectRigid_800161E0(UnkF4 *, MATRIX *, u8 *);
+extern void Model_EnvMapUVsRigid_80016D80(UnkF4 *);
+extern void Model_DrawEnvMap_8001CE74(void *, u8 *, UnkF4 *);
 
 void func_80139304(s32 arg0, UnkArg *arg1) {
     MATRIX sp10;
@@ -42,7 +42,7 @@ void func_80139304(s32 arg0, UnkArg *arg1) {
     sp10.t[0] = arg1->unk4;
     sp10.t[1] = arg1->unk6;
     sp10.t[2] = arg1->unk8;
-    func_80014770(arg1->unk15 << 6, &sp10);
+    Matrix_RotateY_80014770(arg1->unk15 << 6, &sp10);
     func_8002FF70(D_800E7980_viewMatrix, &sp10, &sp10);
     ptr = &D_800F4CF0[arg0];
     if (ptr->unk0->unkA != 0) {
@@ -50,8 +50,8 @@ void func_80139304(s32 arg0, UnkArg *arg1) {
     } else {
         var_s0 = D_800E7DC0;
     }
-    func_800161E0(ptr, &sp10, var_s0);
-    func_80016D80(ptr);
+    Model_ProjectRigid_800161E0(ptr, &sp10, var_s0);
+    Model_EnvMapUVsRigid_80016D80(ptr);
     *(u8 *)0x1F8003F4 = 2;
-    func_8001CE74(D_800EC418, var_s0, ptr);
+    Model_DrawEnvMap_8001CE74(D_800EC418, var_s0, ptr);
 }

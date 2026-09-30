@@ -10,7 +10,7 @@ extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern void func_80030200(s16 *, s16 *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80059324(s16 *, Zako *, s32, s16 *);
+extern void Weapon_Spawn_80059324(s16 *, Zako *, s32, s16 *);
 
 void func_8013DF80(Zako *arg0) {
     s16 sp10[3];
@@ -32,7 +32,7 @@ void func_8013DF80(Zako *arg0) {
         sp10[1] = (arg0->posY + (sp18[1] * 2)) - 100;
         sp10[2] = arg0->posZ + (sp18[2] * 3);
         Obj_PlaySE_80055424(arg0, 0x58);
-        func_80059324(sp10, arg0, 1, sp18);
+        Weapon_Spawn_80059324(sp10, arg0, 1, sp18);
     } else if (phase == 2) {
         Obj_PlaySE_80055424(arg0, 0x58);
     }

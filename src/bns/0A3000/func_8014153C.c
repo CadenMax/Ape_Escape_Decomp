@@ -47,7 +47,7 @@ extern RoomModel *D_800B4E24;
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, SndA *);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_800147F0(SVec3 *, s32);
+extern void Matrix_FromScale_800147F0(SVec3 *, s32);
 
 s32 func_8014153C(Ctl *arg0) {
     SVec3 sp10;
@@ -114,7 +114,7 @@ s32 func_8014153C(Ctl *arg0) {
     if (temp_s1->unkE > 0) {
         sp10.x = sp10.y = 0x1000;
         sp10.z = arg0->unk12;
-        func_800147F0(&sp10, D_800B4E24[temp_s1->unkE].mtx);
+        Matrix_FromScale_800147F0(&sp10, D_800B4E24[temp_s1->unkE].mtx);
         prod = arg0->unk14 * arg0->unk12;
         if (prod < 0) {
             prod += 0xFFF;

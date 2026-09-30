@@ -10,7 +10,7 @@ extern RoomModel *D_800B4E24;
 
 extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void func_8009B890(s32);
-extern s32 func_8009B880(void);
+extern s32 Cutscene_IsActive_8009B880(void);
 extern void func_8013EEB8(void);
 extern void Sound_StopAndUnload_800870A8(s32);
 
@@ -32,7 +32,7 @@ s32 func_8013D06C(SpawnEntry *arg0) {
         }
         break;
     case 1:
-        if (func_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == 0) {
             Sound_SetBGMVolume_80086488(0, 0);
             arg0->state = 3;
             func_8013EEB8();
@@ -62,7 +62,7 @@ s32 func_8013D06C(SpawnEntry *arg0) {
         }
         break;
     case 4:
-        if (func_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == 0) {
             arg0->state = 5;
         }
         break;

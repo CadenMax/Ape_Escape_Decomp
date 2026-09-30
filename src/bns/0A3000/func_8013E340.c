@@ -14,7 +14,7 @@ extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
-extern void func_8001F624(VECTOR *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 void func_8013E340(Zako *obj) {
     VECTOR v;
     Entry *e;
@@ -70,6 +70,6 @@ void func_8013E340(Zako *obj) {
         v.vx = obj->posX + s;
         v.vy = obj->posY;
         v.vz = obj->posZ + c;
-        func_8001F624(&v, Ground_GetHeight_80043420(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
+        Shadow_Draw_8001F624(&v, Ground_GetHeight_80043420(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
     }
 }

@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern void func_80010000(s32, s32);
+extern void Card_Request_80010000(s32, s32);
 extern s16 D_800E3940[];
 extern s16 D_8013AF94;
 
@@ -20,6 +20,6 @@ void func_80138388(void) {
         case 9:
             break;
         }
-        func_80010000(0x10, 0);
+        Card_Request_80010000(0x10, 0);
     }
 }

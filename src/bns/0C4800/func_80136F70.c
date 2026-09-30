@@ -69,7 +69,7 @@ extern u8 D_8013EB10[];
 extern u8 D_8013EB14[];
 
 extern void func_8013AE5C(s32);
-extern void func_8005DF78(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void func_801360F0(void);
 extern void func_801364EC(void);
 extern void DebugText_Reset_8008C470(void);
@@ -77,8 +77,8 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_80137974(void);
 extern s32 func_8002FB70(s32);
-extern void func_80014824(void *, s32);
-extern void func_80015524(Obj *, s32);
+extern void Matrix_FromDirXZ_80014824(void *, s32);
+extern void Model_BuildBoneMats_80015524(Obj *, s32);
 extern void Model_ProjectVerts_80016A80(Obj *);
 extern void Model_Draw_80017CF4(void *, s32 *, Obj *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -110,7 +110,7 @@ s32 func_80136F70(void) {
     func_8013AE5C(0);
     func_8013AE5C(1);
     do {
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
         func_801360F0();
         func_801364EC();
         pad = (D_8013FC38.pad0 & D_8013FC38.pad1) | (D_8013FC38.pad2 & D_8013FC38.pad3);
@@ -146,7 +146,7 @@ s32 func_80136F70(void) {
             D_8013FDB0[i].unk60 = 0;
             D_8013FDB0[i].unk62 = 0;
             D_8013FDB0[i].unk64 = -0x1000;
-            func_80014824(&D_8013FE10[i], D_8013FDB0[i].unk14);
+            Matrix_FromDirXZ_80014824(&D_8013FE10[i], D_8013FDB0[i].unk14);
             D_800F4BF0[0].vx = 0;
             D_800F4BF0[0].vy = D_800EC410.frame * 8;
             D_800F4BF0[0].vz = 0;
@@ -156,7 +156,7 @@ s32 func_80136F70(void) {
             D_800F4BF0[2].vx = 0;
             D_800F4BF0[2].vy = -D_800EC410.frame * 64;
             D_800F4BF0[2].vz = 0;
-            func_80015524(&D_8013FDB0[i], 1);
+            Model_BuildBoneMats_80015524(&D_8013FDB0[i], 1);
             Model_ProjectVerts_80016A80(&D_8013FDB0[i]);
             Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, &D_8013FDB0[i]);
         }

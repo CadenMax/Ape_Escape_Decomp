@@ -40,10 +40,10 @@ extern ObjB D_80137980[];
 extern ObjC D_801378C0[];
 
 extern void Mem_Init_8008C0FC(void);
-extern void func_80015B50(ObjA *, u32 *);
-extern void func_80015AE0(ObjA *, u32 *);
-extern void func_80015D30(ObjB *, u32 *);
-extern void func_80015C54(ObjC *, u32 *);
+extern void Model_BindWide_80015B50(ObjA *, u32 *);
+extern void Model_Bind_80015AE0(ObjA *, u32 *);
+extern void Model_BindRigid_80015D30(ObjB *, u32 *);
+extern void RoomModel_Bind_80015C54(ObjC *, u32 *);
 
 // Sets up the title scene's models from the pack loaded at 0x80154000: two
 // animated characters (D_80137870) plus the extra models.
@@ -57,9 +57,9 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
     for (i = 0; i < 4; i += 2) {
         o = &D_80137870[i >> 1];
         if (i == 0) {
-            func_80015B50(o, (u32 *)h + h->e[0].ofs);
+            Model_BindWide_80015B50(o, (u32 *)h + h->e[0].ofs);
         } else {
-            func_80015AE0(o, (u32 *)h + h->e[i].ofs);
+            Model_Bind_80015AE0(o, (u32 *)h + h->e[i].ofs);
         }
         p = (u32 *)((&h->e[i])[1].ofs * 4 + (s32)h);
         o->unk18 = p + *p + 1;
@@ -73,10 +73,10 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
         o->unk64 = -0x1000;
     }
     for (i = 4; i < 6; i++) {
-        func_80015D30(&D_80137980[i], (u32 *)h + h->e[i].ofs);
+        Model_BindRigid_80015D30(&D_80137980[i], (u32 *)h + h->e[i].ofs);
     }
     for (i = 6; i < 7; i++) {
-        func_80015C54(&D_801378C0[i], (u32 *)h + h->e[i].ofs);
+        RoomModel_Bind_80015C54(&D_801378C0[i], (u32 *)h + h->e[i].ofs);
         ((ObjC *)(((i - 6) << 5) + (u32)&D_801378C0[6]))->unk1C = 0;
     }
 }

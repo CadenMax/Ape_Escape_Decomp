@@ -59,7 +59,7 @@ extern void func_8013D914(void *);
 extern void func_8013D310(Spark *, Obj *, s32, s32);
 extern void func_8006E614(void *, s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
-extern void func_8001F624(VECTOR *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 
 void func_801400F4(void) {
     SVECTOR d;
@@ -167,6 +167,6 @@ void func_801400F4(void) {
         va.vy = p->pos.vy;
         va.vz = p->pos.vz;
         vb = va;
-        func_8001F624(&vb, -0xA10, 0x40, 0);
+        Shadow_Draw_8001F624(&vb, -0xA10, 0x40, 0);
     }
 }

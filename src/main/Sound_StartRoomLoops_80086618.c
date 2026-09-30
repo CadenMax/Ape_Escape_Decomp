@@ -37,7 +37,7 @@ extern Unk800BF430 D_800BF430[];
 extern Tbl D_800B2A70[];
 extern Game D_800EC410;
 extern char D_800A62E0[];
-extern void func_800A337C(s16);
+extern void Snd_StopSE_800A337C(s16);
 extern void Sound_ReleaseLoopSlot_800882E4(s16, s16);
 extern Unk800BF430 *Sound_AllocLoopSlot_800882A8(void);
 extern s16 Sound_PlayLooped_800879B8(s32, s16);
@@ -58,7 +58,7 @@ s32 Sound_StartRoomLoops_80086618(void) {
             continue;
         }
         if (e->unk2 >= 0) {
-            func_800A337C(e->unk2);
+            Snd_StopSE_800A337C(e->unk2);
         }
         if ((s16)(e->unk0 & 0xF000) == 0x7000) {
             e->unk0 = -1;

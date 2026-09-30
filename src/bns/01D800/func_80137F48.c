@@ -44,7 +44,7 @@ typedef struct Flags {
 extern Flags D_80139B70_textCursor;
 
 extern void func_80030200(s16 *, void *);
-extern void func_80014824(void *, s32);
+extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Item *, s32);
 extern void Model_ProjectVerts_80016A80(Item *);
 extern void Model_Draw_80017CF4(void *, s32 *, Item *);
@@ -84,7 +84,7 @@ void func_80137F48(Item *arr) {
             p->unk86 = --n;
         }
         func_80030200(&p->unk60, m);
-        func_80014824(m, p->unk14);
+        Matrix_FromDirXZ_80014824(m, p->unk14);
         p->unk5C++;
         tbl = p->unk74;
         if (tbl[p->unk5E].unk2 < p->unk5C) {

@@ -1,0 +1,394 @@
+#include "ctx.h"
+#include "pad.h"
+#include "player.h"
+#include "game.h"
+
+
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    u8 pad4[0x1E];
+} PadBuf;
+
+extern Pad D_800E53E0;
+extern PadBuf D_800E5390[2];
+extern PadBuf D_800E53B2;
+extern s32 D_800E5554;
+extern s32 D_800A8B38_demoPlaying;
+extern Game D_800EC410;
+extern Player D_800EC2A0_player;
+extern u8 D_800EC3F0[];
+extern u8 D_800E5564[];
+
+extern s32 func_8002B54C(s32);
+extern s32 func_8002B618(s32, s32, s32);
+extern void Pad_Setup_80012CA0(s32);
+extern s32 Demo_NextInput_80013120(void);
+extern void Game_Transition_8005D130(s32, s32, s32);
+extern void Pad_FixRecv_800130D8(PadBuf *);
+extern s32 Pad_StickToDpad_800140D8(s32);
+extern s32 func_80030200(SVECTOR *, void *);
+extern s32 Math_Quadrant_80014160(s32, s32);
+extern void func_800300D0(void *, void *, void *);
+extern void Pad_StopVibrate_8001422C(s32);
+extern int abs(int);
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+
+void Pad_Update_80013254(s32 arg0) {
+    SVECTOR sv;
+    s32 r;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 n;
+    s32 q;
+    s32 cur;
+    s32 prev;
+    s32 d1;
+    s32 d2;
+    s32 sum;
+    s32 a;
+    s32 a2v;
+    s32 b;
+    s32 t;
+    s32 x;
+    s32 z;
+    s8 *e;
+    s8 *p;
+    s8 *o;
+    s8 *e1;
+    s8 *p1;
+    s32 fa;
+    s32 fb;
+    s32 r2;
+    s32 t2;
+    s32 sum8;
+    s32 prev8;
+    s32 n8;
+    s32 k8;
+    s8 *o8;
+    PadBuf *pb;
+    s32 *qw;
+    s32 m;
+    s32 v;
+    s32 db;
+    s32 nv;
+
+    switch (func_8002B54C(0)) {
+    case 0:
+        Pad_Setup_80012CA0(0);
+        break;
+    case 1:
+        if (!(D_800E5554 & 1)) {
+            Pad_Setup_80012CA0(0);
+        }
+        break;
+    case 2:
+        if (D_800E5390[0].unk1 != 0x73) {
+            D_800E5390[0].unk0 = 0xFF;
+            D_800E5390[0].unk1 = 0;
+        }
+        break;
+    case 6:
+        if (D_800E5554 != 3) {
+            Pad_Setup_80012CA0(1);
+        } else if (func_8002B618(0, 1, 0) != 7) {
+            Pad_Setup_80012CA0(0);
+        }
+        break;
+    }
+    if (D_800A8B38_demoPlaying != 0) {
+        r = Demo_NextInput_80013120();
+        if (r != 0) {
+            Game_Transition_8005D130(r, D_800EC410.room, D_800EC410.entrance);
+        }
+    }
+    pb = &D_800E53B2;
+    D_800E53E0.id2 = (pb->unk0 << 8) | pb->unk1;
+    Pad_FixRecv_800130D8(pb);
+    a = ~((pb->unk2 << 8) | pb->unk3);
+    D_800E53E0.changed2 = D_800E53E0.held2 ^ a;
+    D_800E53E0.held2 = a;
+    if (D_800A8B38_demoPlaying == 0) {
+        pb--;
+        D_800E53E0.id = (pb->unk0 << 8) | pb->unk1;
+        Pad_FixRecv_800130D8(pb);
+        a2v = ~((pb->unk2 << 8) | pb->unk3);
+        if (arg0 & 2) {
+            a2v = Pad_StickToDpad_800140D8(a2v);
+        }
+        D_800E53E0.changed = D_800E53E0.held ^ a2v;
+        D_800E53E0.held = a2v;
+    }
+    if ((t = D_800E53E0.held & D_800E53E0.changed) == 0) {
+        if (D_800E53E0.repeatTimer > 16) {
+            D_800E53E0.repeat = D_800E53E0.held & 0xF000;
+            D_800E53E0.repeatTimer -= 4;
+        } else {
+            D_800E53E0.repeatTimer++;
+            D_800E53E0.repeat = 0;
+        }
+    } else {
+        D_800E53E0.repeatTimer = 0;
+        D_800E53E0.repeat = t;
+    }
+    if ((t2 = D_800E53E0.held2 & D_800E53E0.changed2) == 0) {
+        if (D_800E53E0.repeatTimer2 > 16) {
+            D_800E53E0.repeat2 = D_800E53E0.held2 & 0xF000;
+            D_800E53E0.repeatTimer2 -= 4;
+        } else {
+            D_800E53E0.repeatTimer2++;
+            D_800E53E0.repeat2 = 0;
+        }
+    } else {
+        D_800E53E0.repeatTimer2 = 0;
+        D_800E53E0.repeat2 = t2;
+    }
+    j = D_800E53E0.head;
+    for (i = 40; i > 0; i--) {
+        if (D_800E53E0.rightGesture[(j + i) % 40] != 0) {
+            break;
+        }
+    }
+    i++;
+    D_800E53E0.rightFlick = 0;
+    for (; i < 41; i++) {
+        cur = (D_800E53E0.head + i) % 40;
+        if (D_800E53E0.rightGesture[cur] != 0) {
+            break;
+        }
+        sv.vx = (s8)D_800E53E0.samples[cur].ub[0];
+        sv.vz = (s8)D_800E53E0.samples[cur].ub[1];
+        sv.vy = 0;
+        r2 = func_80030200(&sv, &D_800E53E0.rightDir) / 128;
+        D_800E53E0.rightMag = r2;
+        if (D_800E53E0.rightMag < 21) {
+            D_800E53E0.rightMag = 0;
+        } else {
+            D_800E53E0.rightMag = r2 - 21;
+        }
+        D_800E53E0.rightMag = D_800E53E0.rightMag * 127 / 106;
+        if (D_800E53E0.rightMag >= 128) {
+            D_800E53E0.rightMag = 127;
+        }
+        D_800E53E0.rightMagHist[cur] = D_800E53E0.rightMag;
+        sv.vx = (s8)D_800E53E0.samples[cur].ub[2];
+        sv.vz = (s8)D_800E53E0.samples[cur].ub[3];
+        sv.vy = 0;
+        r2 = func_80030200(&sv, &D_800E53E0.leftDir) / 128;
+        D_800E53E0.leftMag = r2;
+        if (D_800E53E0.leftMag < 21) {
+            D_800E53E0.leftMag = 0;
+        } else {
+            D_800E53E0.leftMag = r2 - 21;
+        }
+        D_800E53E0.leftMag = D_800E53E0.leftMag * 127 / 106;
+        if (D_800E53E0.leftMag >= 128) {
+            D_800E53E0.leftMag = 127;
+        }
+        D_800E53E0.rightGesture[cur] = 1;
+        e1 = D_800E53E0.samples[cur].b;
+        e1[0] = D_800E53E0.rightDir.vx * D_800E53E0.rightMag / 4096;
+        e1[1] = D_800E53E0.rightDir.vz * D_800E53E0.rightMag / 4096;
+        e1[2] = D_800E53E0.leftDir.vx * D_800E53E0.leftMag / 4096;
+        e1[3] = D_800E53E0.leftDir.vz * D_800E53E0.leftMag / 4096;
+        p1 = D_800E53E0.samples[(cur + 39) % 40].b;
+        m = e1[2] * p1[3] - e1[3] * p1[2];
+        D_800E53E0.leftTurn = m;
+        switch (D_800E53E0.state.s.left) {
+        case 0:
+        case 2:
+        case 4:
+        case 8:
+            if (D_800E53E0.leftMag == 0) {
+                D_800E53E0.state.s.left = 0;
+            } else if (D_800E53E0.leftMag >= 125) {
+                D_800E53E0.state.s.left = 8;
+            } else if (D_800E53E0.leftMag >= 71) {
+                D_800E53E0.state.s.left = 4;
+            } else {
+                D_800E53E0.state.s.left = 2;
+            }
+            break;
+        default:
+            D_800E53E0.state.s.left = 0;
+            break;
+        }
+        e = D_800E53E0.samples[cur].b;
+        p = D_800E53E0.samples[(cur + 39) % 40].b;
+        m = e[0] * p[1] - e[1] * p[0];
+        D_800E53E0.rightTurn = m;
+        switch (D_800E53E0.state.s.right) {
+        case 0:
+            if (D_800E53E0.rightMag >= 125) {
+                nv = (cur + 38) % 40;
+                o = D_800E53E0.samples[nv].b;
+                j = e[0] - p[0];
+                db = e[1] - p[1];
+                d1 = j * j + db * db;
+                j = o[0] - p[0];
+                db = o[1] - p[1];
+                j = j * j + db * db;
+                if (j < d1) {
+                    j = d1;
+                }
+                if (j >= 901) {
+                    D_800E53E0.state.s.right = 8;
+                    D_800E53E0.rightFlick |= 8;
+                } else {
+                    D_800E53E0.state.s.right = 4;
+                    D_800E53E0.rightFlick |= 4;
+                }
+            }
+            D_800E53E0.rightSpin = 0;
+            break;
+        case 4:
+        case 8:
+            D_800E53E0.state.s.right = 0x80;
+            D_800E53E0.rightSpin = 0;
+            break;
+        case 0x10:
+        case 0x20:
+            sum = 0;
+            prev = Math_Quadrant_80014160(D_800E53E0.samples[cur].b[0], D_800E53E0.samples[cur].b[1]);
+            for (k = 1; k < 30; k++) {
+                q = (cur - k + 40) % 40;
+                o8 = D_800E53E0.samples[q].b;
+                n = Math_Quadrant_80014160(o8[0], o8[1]);
+                if (n - prev == 1 || n - prev == -3) {
+                    sum += (30 - k) / 4;
+                }
+                if (n - prev == -1 || n - prev == 3) {
+                    sum -= (30 - k) / 4;
+                }
+                prev = n;
+            }
+            if (sum > 7) {
+                v = 0x10;
+            } else if (sum < -7) {
+                D_800E53E0.state.s.right = 0x20;
+                D_800E53E0.rightSpin = sum;
+                break;
+            } else {
+                v = 0x80;
+            }
+            D_800E53E0.state.s.right = v;
+            D_800E53E0.rightSpin = sum;
+            break;
+        case 0x80:
+            x = e[0];
+            z = e[1];
+            if (abs(x) + abs(z) < 70) {
+                D_800E53E0.state.s.right = 0;
+                break;
+            }
+            sum = 0;
+            prev8 = Math_Quadrant_80014160(x, z);
+            for (k8 = 1; k8 < 30; k8++) {
+                q = (cur - k8 + 40) % 40;
+                o8 = D_800E53E0.samples[q].b;
+                n8 = Math_Quadrant_80014160(o8[0], o8[1]);
+                if (n8 - prev8 == 1 || n8 - prev8 == -3) {
+                    sum += (30 - k8) / 4;
+                }
+                if (n8 - prev8 == -1 || n8 - prev8 == 3) {
+                    sum -= (30 - k8) / 4;
+                }
+                prev8 = n8;
+            }
+            if (abs(sum) >= 15) {
+                if (sum <= 0) {
+                    D_800E53E0.state.s.right = 0x20;
+                    D_800E53E0.rightSpin = sum;
+                    break;
+                }
+                v = 0x10;
+            } else {
+                v = 0x80;
+            }
+            D_800E53E0.state.s.right = v;
+            D_800E53E0.rightSpin = sum;
+            break;
+        default:
+            D_800E53E0.state.s.right = 0;
+            break;
+        }
+        if (arg0 & 1) {
+            func_800300D0(D_800EC3F0, &D_800E53E0.leftDir, &D_800E53E0.leftWorld);
+            func_800300D0(D_800EC3F0, &D_800E53E0.rightDir, &D_800E53E0.rightWorld);
+            sv.vx = D_800EC2A0_player.dir.vx;
+            sv.vy = 0;
+            sv.vz = D_800EC2A0_player.dir.vz;
+            func_80030200(&sv, &sv);
+            D_800E53E0.leftSide = (sv.vx * D_800E53E0.leftWorld.vz - sv.vz * D_800E53E0.leftWorld.vx) / 4096;
+            D_800E53E0.leftFwd = (sv.vx * D_800E53E0.leftWorld.vx + sv.vz * D_800E53E0.leftWorld.vz) / 4096;
+            if (D_800E53E0.actionStickMode != 0) {
+                goto other;
+            }
+            D_800E53E0.rightSide = (sv.vx * D_800E53E0.rightWorld.vz - sv.vz * D_800E53E0.rightWorld.vx) / 4096;
+            D_800E53E0.rightFwd = (sv.vx * D_800E53E0.rightWorld.vx + sv.vz * D_800E53E0.rightWorld.vz) / 4096;
+            goto chain;
+        dir2:
+            D_800E53E0.rightGesture[cur] = 2;
+            goto next;
+        dir4:
+            D_800E53E0.rightGesture[cur] = 4;
+            goto next;
+        dir8:
+            D_800E53E0.rightGesture[cur] = 8;
+            goto next;
+        dir40:
+            D_800E53E0.rightGesture[cur] = 0x40;
+            goto next;
+        dir10:
+            D_800E53E0.rightGesture[cur] = 0x10;
+            goto next;
+        dir20:
+            D_800E53E0.rightGesture[cur] = 0x20;
+            goto next;
+        other:
+            D_800E53E0.rightSide = -D_800E53E0.rightDir.vx;
+            D_800E53E0.rightFwd = D_800E53E0.rightDir.vz;
+        chain:
+            do {
+            if (D_800E53E0.rightFwd > 2896 && (D_800E53E0.state.s.right & 0xC)) goto dir2;
+            if (D_800E53E0.rightSide < -2896 && (D_800E53E0.state.s.right & 0xC)) goto dir4;
+            if (D_800E53E0.rightSide > 2896 && (D_800E53E0.state.s.right & 0xC)) goto dir8;
+            if (D_800E53E0.rightFwd < -2896 && (D_800E53E0.state.s.right & 0xC)) goto dir40;
+            if (D_800E53E0.rightTurn > 2845) goto dir10;
+            if (D_800E53E0.rightTurn < -2845) goto dir20;
+            D_800E53E0.rightGesture[cur] = 1;
+            } while (0);
+        }
+    next:
+        D_800E53E0.rightStateHist[cur] = D_800E53E0.state.s.right;
+    }
+    fb = fa = 0;
+    for (i = 0; i < 39; i++) {
+        s8 *e2, *p2;
+        u32 w;
+        s32 nw, nw2;
+        w = D_800E53E0.head + i;
+        nw = w % 40;
+        e2 = D_800E53E0.samples[nw].b;
+        nw2 = (D_800E53E0.head + i + 1) % 40;
+        p2 = D_800E53E0.samples[nw2].b;
+        fa += abs(e2[0] - p2[0]);
+        fa += abs(e2[1] - p2[1]);
+        fb += abs(e2[2] - p2[2]);
+        fb += abs(e2[3] - p2[3]);
+    }
+    D_800E53E0.rightTravel = fa;
+    D_800E53E0.leftTravel = fb;
+    if (D_800E53E0.motorTime[0] == 0 || --D_800E53E0.motorTime[0] == 0) {
+        Pad_StopVibrate_8001422C(0);
+    }
+    if (D_800E53E0.motorTime[1] == 0 || --D_800E53E0.motorTime[1] == 0) {
+        Pad_StopVibrate_8001422C(1);
+    }
+    qw = &D_800E53E0.stick.w;
+    *qw = D_800E53E0.samples[D_800E53E0.head].w;
+}

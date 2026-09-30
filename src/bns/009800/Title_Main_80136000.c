@@ -35,8 +35,8 @@ extern s16 D_8013783A_fadeLevel;
 extern s16 D_8013783C_idleTimer;
 extern s32 D_800A8B38_demoPlaying;
 
-extern void func_8005D00C(void);
-extern void func_8005CE24(void);
+extern void Gfx_InitBuffers_8005D00C(void);
+extern void Game_ResetNewGame_8005CE24(void);
 extern void func_8002FB10(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -47,9 +47,9 @@ extern void func_8002E540(s32);
 extern void Title_LoadModels_80136AC0(s32);
 extern void Effects_Init_80069560(void);
 extern void func_80032418(void);
-extern void func_80015D78(s32, s32, s32, s32);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Light_SetMode_80015D78(s32, s32, s32, s32);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern s32 Title_Fade_801374FC(void);
 extern s32 Title_Update_80136C5C(void);
@@ -83,8 +83,8 @@ s32 Title_Main_80136000(void) {
     r.x = 0;
     r.y = 0;
     r.h = 0x200;
-    func_8005D00C();
-    func_8005CE24();
+    Gfx_InitBuffers_8005D00C();
+    Game_ResetNewGame_8005CE24();
     func_8002FB10(0x148);
     func_80028870(&r, 0xFF, 0xFF, 0xFF);
     func_800286EC(0);
@@ -103,15 +103,15 @@ s32 Title_Main_80136000(void) {
     D_800EC060.unk2C = 0x4000;
     D_800EC060.unk1C = 0;
     func_80032418();
-    func_80015D78(0, 0, 0, 0);
+    Light_SetMode_80015D78(0, 0, 0, 0);
     D_80137830_subState = 0;
     D_8013783A_fadeLevel = 0x1E;
     D_8013783C_idleTimer = 0;
     D_80137838_fadeState = 0;
     D_800A8B38_demoPlaying = 0;
     while (1) {
-        func_80013254(2);
-        func_8005DF78();
+        Pad_Update_80013254(2);
+        Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         if (Title_Fade_801374FC() < 0) {
             break;

@@ -23,7 +23,7 @@ extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void EventCam_Start_8004D3BC(s32);
-extern void func_800147F0(Scale *, s32);
+extern void Matrix_FromScale_800147F0(Scale *, s32);
 
 s32 func_801444E4(Ent *arg0) {
     Scale sp10;
@@ -70,7 +70,7 @@ s32 func_801444E4(Ent *arg0) {
         sp10.z = (arg0->unk6 << 12) / arg0->unkA;
         idx = obj->model;
         if (idx >= 0) {
-            func_800147F0(&sp10, D_800B4E24[idx].mtx);
+            Matrix_FromScale_800147F0(&sp10, D_800B4E24[idx].mtx);
         }
     }
     return 0;

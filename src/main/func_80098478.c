@@ -14,6 +14,7 @@ typedef struct {
 
 extern Struct_800E0880 D_800E0880;
 
+// Loads a fixed sprite (u 0xC0, v 0x80, 0x3E x 0x3E, tpage 0x7E2D, clut 0x1B, 24 frames) into the countdown banner D_800E0880 that Countdown_Draw zooms; called by Items_Update.
 void func_80098478(void) {
     D_800E0880.unk0 = 1;
     D_800E0880.unk1 = 0x18;

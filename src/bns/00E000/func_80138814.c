@@ -2,19 +2,19 @@
 
 extern s16 D_8013AF84;
 extern s16 D_800E3940;
-extern void func_80010000(s32, s32);
+extern void Card_Request_80010000(s32, s32);
 extern void func_8013784C(s32, s32);
 
 s32 func_80138814(void) {
     D_8013AF84++;
     if (D_8013AF84 >= 3) {
-        func_80010000(3, 0);
+        Card_Request_80010000(3, 0);
         if (D_800E3940 == -2 || D_800E3940 == -1) {
             func_8013784C(0x2A, 0);
         } else if (D_800E3940 != 0) {
             func_8013784C(2, 0);
         } else {
-            func_80010000(4, 0);
+            Card_Request_80010000(4, 0);
             func_8013784C(6, 0);
         }
         return 0;

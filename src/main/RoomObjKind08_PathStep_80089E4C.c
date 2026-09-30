@@ -64,7 +64,7 @@ extern s16 D_800EC2F8;
 extern void Player_SetSegment_80066EEC(Struct8008A9FC *, s16 *);
 extern void Player_SetClimb_80066E88(s32, s32, s32, s32, s32, s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_800147F0(SVECTOR *, MATRIX *);
+extern void Matrix_FromScale_800147F0(SVECTOR *, MATRIX *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
@@ -139,7 +139,7 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
                 r.vx = (node->unk6 << 12) / arg0->unk2A;
                 r.vy = (node->unk8 << 12) / arg0->unk2C;
                 r.vz = (node->unkA << 12) / arg0->unk2E;
-                func_800147F0(&r, (MATRIX *)D_800B4E24[arg0->unkE].mtx);
+                Matrix_FromScale_800147F0(&r, (MATRIX *)D_800B4E24[arg0->unkE].mtx);
                 if (D_800EC2A0_player.unk58 == arg1) {
                     D_800EC2A0_player.posY += arg0->unk8 - node->unk8;
                     D_800EC2A0_player.posX = (D_800EC2A0_player.posX < (s16)arg0->unk0) ? D_800EC2A0_player.posX + (arg0->unk6 - node->unk6) : D_800EC2A0_player.posX - (arg0->unk6 - node->unk6);

@@ -22,9 +22,9 @@ extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(void *, MATRIX *, MATRIX *);
-extern void func_800161E0(void *, MATRIX *, void *);
-extern void func_80016D80(void *);
-extern void func_8001CE74(s32, void *, void *);
+extern void Model_ProjectRigid_800161E0(void *, MATRIX *, void *);
+extern void Model_EnvMapUVsRigid_80016D80(void *);
+extern void Model_DrawEnvMap_8001CE74(s32, void *, void *);
 
 void Pause_DrawSpinModel_800829C0(s32 x, s32 y) {
     SVECTOR *r;
@@ -44,9 +44,9 @@ void Pause_DrawSpinModel_800829C0(s32 x, s32 y) {
     r->vz = 0;
     func_8002FCE0(r, &m);
     func_8002FF70(&D_800AF180, &m, &m);
-    func_800161E0(mdl, &m, r);
-    func_80016D80(mdl);
+    Model_ProjectRigid_800161E0(mdl, &m, r);
+    Model_EnvMapUVsRigid_80016D80(mdl);
     *(u8 *)0x1F8003F4 = 2;
-    func_8001CE74((s32)D_800EC410.ot, r, mdl);
+    Model_DrawEnvMap_8001CE74((s32)D_800EC410.ot, r, mdl);
     { s32 a = 0xC00000; s32 b = 0x800000; gte_ldOFX(a); gte_ldOFY(b); }
 }

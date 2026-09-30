@@ -14,7 +14,7 @@ typedef struct {
 extern Spout D_80145430[];
 extern u16 D_800AE9D0;
 
-extern void func_8005B8A0(s32, s32, s32);
+extern void Gimmick_Signal_8005B8A0(s32, s32, s32);
 extern void func_80142924(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -37,7 +37,7 @@ void func_801425EC(void) {
             break;
         case 2:
             if (--e->t1 == 0) {
-                func_8005B8A0(9, i + 1, 3);
+                Gimmick_Signal_8005B8A0(9, i + 1, 3);
                 e->state = 0;
                 e->t2 = 0xB4;
                 switch (i) {
@@ -59,7 +59,7 @@ void func_801425EC(void) {
                 }
                 Sound_PlaySE_800878D0(0x6C);
             } else {
-                func_8005B8A0(9, i + 1, e->t1 & 1);
+                Gimmick_Signal_8005B8A0(9, i + 1, e->t1 & 1);
                 for (k = 0; k < 4; k++) {
                     D_800AE9D0 = D_800AE9D0 * 5 + 1;
                     v.vx = e->x + ((D_800AE9D0 >> 8) - 0x80) * 12;
@@ -72,10 +72,10 @@ void func_801425EC(void) {
             break;
         case 3:
             if (--e->t1 == 0) {
-                func_8005B8A0(9, i + 1, 0);
+                Gimmick_Signal_8005B8A0(9, i + 1, 0);
                 e->state = 1;
             } else {
-                func_8005B8A0(9, i + 1, (e->t1 & 1) | 2);
+                Gimmick_Signal_8005B8A0(9, i + 1, (e->t1 & 1) | 2);
             }
             break;
         }

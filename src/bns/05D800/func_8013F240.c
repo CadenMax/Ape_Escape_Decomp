@@ -29,7 +29,7 @@ extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern s32 D_800EC2CC;
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
-extern void func_80091E04(s32, Vec6 *, s32);
+extern void Gimmick_HazardBox_80091E04(s32, Vec6 *, s32);
 
 s32 func_8013F240(MyActor *arg0, s32 arg1) {
     Vec6 sp10;
@@ -60,6 +60,6 @@ s32 func_8013F240(MyActor *arg0, s32 arg1) {
     sp10.a = sp->sizeX + 0x60;
     sp10.b = sp->sizeY * 2;
     sp10.c = sp->sizeZ + 0x60;
-    func_80091E04(var, &sp10, 0x80);
+    Gimmick_HazardBox_80091E04(var, &sp10, 0x80);
     return 0;
 }

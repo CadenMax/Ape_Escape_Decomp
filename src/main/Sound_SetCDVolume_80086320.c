@@ -2,7 +2,7 @@
 
 extern s16 D_800BF73E;
 extern s16 D_800BF740;
-extern void func_800A2AF4(s32, s32);
+extern void Snd_SetCDVolume_800A2AF4(s32, s32);
 
 s32 Sound_SetCDVolume_80086320(s32 mode) {
     s16 vol;
@@ -10,17 +10,17 @@ s32 Sound_SetCDVolume_80086320(s32 mode) {
     switch (mode) {
     case 0:
         vol = D_800BF73E * 127 / 75;
-        func_800A2AF4(vol, vol);
+        Snd_SetCDVolume_800A2AF4(vol, vol);
         break;
     case 1:
         vol = D_800BF740;
-        func_800A2AF4(vol, vol);
+        Snd_SetCDVolume_800A2AF4(vol, vol);
         break;
     case 2:
-        func_800A2AF4(0, 0);
+        Snd_SetCDVolume_800A2AF4(0, 0);
         break;
     default:
-        func_800A2AF4(127, 127);
+        Snd_SetCDVolume_800A2AF4(127, 127);
         break;
     }
     return 0;

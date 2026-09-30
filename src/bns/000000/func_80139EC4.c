@@ -21,12 +21,12 @@ typedef struct Obj {
     s32 unk18;
 } Obj;
 
-extern void func_80015C54(Obj *);
+extern void RoomModel_Bind_80015C54(Obj *);
 
 void func_80139EC4(Obj *arg0) {
     Sub *sub;
 
-    func_80015C54(arg0);
+    RoomModel_Bind_80015C54(arg0);
     sub = arg0->unk0;
     sub->unk8 = sub->unkE;
     arg0->unk18 = arg0->unk4;

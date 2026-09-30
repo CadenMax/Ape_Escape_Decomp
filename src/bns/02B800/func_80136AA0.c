@@ -47,7 +47,7 @@ extern u8 D_800E7DC0;
 extern Game D_800EC410;
 
 extern void func_80030200(s32 *, UnkD *);
-extern void func_80014824(UnkD *, s32);
+extern void Matrix_FromDirXZ_80014824(UnkD *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void Model_PoseBones_800157A0(UnkA *, s32);
 extern void Model_ProjectVerts_80016A80(UnkA *);
@@ -72,7 +72,7 @@ void func_80136AA0(void) {
             }
         }
         func_80030200(p->unk60, &sp10);
-        func_80014824(&sp10, p->unk14);
+        Matrix_FromDirXZ_80014824(&sp10, p->unk14);
         if (flag != 0) {
             p->unk24 = Math_StepToward_800463C4(p->unk24, 0x13C, 0x10);
             p->unk2C = -0x12C;

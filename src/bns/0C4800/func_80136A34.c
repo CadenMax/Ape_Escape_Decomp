@@ -49,7 +49,7 @@ extern u8 D_8013EB40[];
 extern u8 D_8013EB48[];
 extern u8 D_8013EB50[];
 
-extern void func_8005DF78(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void func_801360F0(void);
 extern void func_801364EC(void);
 extern void DebugText_Reset_8008C470(void);
@@ -79,7 +79,7 @@ void func_80136A34(void) {
 
     sel = 0;
     while (1) {
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
         func_801360F0();
         func_801364EC();
         pad = (D_8013FC38.pad0 & D_8013FC38.pad1) | (D_8013FC38.pad2 & D_8013FC38.pad3);

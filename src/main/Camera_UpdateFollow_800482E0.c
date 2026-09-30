@@ -10,7 +10,7 @@ extern s32 RCCar_CameraFollows_8004A998(void);
 extern void Camera_FollowRCCar_8004AA78(s32);
 extern s32 func_8004A960(void);
 extern void func_8013D000(s32);
-extern s32 func_8005AC48(s32);
+extern s32 StageActor_CameraFollow_8005AC48(s32);
 extern void Camera_FollowStep_80049614(s32, s32);
 
 void Camera_UpdateFollow_800482E0(s32 arg0) {
@@ -30,7 +30,7 @@ void Camera_UpdateFollow_800482E0(s32 arg0) {
         func_8013D000(arg0);
         return;
     }
-    if ((func_8005AC48(arg0) == 0) && (D_800E69C8 != 1)) {
+    if ((StageActor_CameraFollow_8005AC48(arg0) == 0) && (D_800E69C8 != 1)) {
         Camera_FollowStep_80049614(arg0, 0);
     }
 }

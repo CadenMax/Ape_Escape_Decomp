@@ -76,7 +76,7 @@ extern Sys D_800F4410;
 extern Game D_800EC410;
 
 extern s32 Room_Kind_80010CA4(s32);
-extern void func_80011F6C(s32);
+extern void Cd_PlayXA_80011F6C(s32);
 extern void func_80139248(void);
 extern void func_80139508(void);
 extern void Sound_PlaySE_800878D0(s32);
@@ -224,7 +224,7 @@ void func_801385B0(void) {
         case 0x3C0:
             w = D_800EC410.room;
             if (w == 0x13 || w == 0x24) {
-                func_80011F6C(0x28);
+                Cd_PlayXA_80011F6C(0x28);
             } else {
                 m = 0;
                 switch (Room_Kind_80010CA4(w)) {
@@ -247,7 +247,7 @@ void func_801385B0(void) {
                     m = 6;
                     break;
                 }
-                func_80011F6C(m | 0x10);
+                Cd_PlayXA_80011F6C(m | 0x10);
             }
             break;
         }

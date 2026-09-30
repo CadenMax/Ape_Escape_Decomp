@@ -9,7 +9,7 @@ extern RoomModel *D_800B4E24;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Sound_StopSE_80088144(s32, s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern void func_80094C4C(s32, RoomObj *, s16 *);
+extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 
 s32 func_80143E54(SpawnEntry *arg0) {
     RoomObj *ent;
@@ -63,7 +63,7 @@ tail:
         D_800B4E24[ent->model].posY = ent->y;
     }
     if (arg0->unk8 >= 0) {
-        func_80094C4C(arg0->unk8, ent, &arg0->unk10);
+        Gimmick_CarryLinked_80094C4C(arg0->unk8, ent, &arg0->unk10);
     }
 
 ret:

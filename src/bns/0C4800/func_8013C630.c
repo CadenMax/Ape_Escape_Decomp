@@ -38,9 +38,9 @@ extern void func_801395F8(s32 *, u16 *, s32);
 extern s32 func_80138998(s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_8013C514(SVECTOR *, SVECTOR *, s32);
-extern void func_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
+extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8001610C(Actor *, MATRIX *, u8 *);
+extern void RoomModel_Project_8001610C(Actor *, MATRIX *, u8 *);
 
 void func_8013C630(Actor *actor) {
     Scratch *sp;
@@ -77,10 +77,10 @@ void func_8013C630(Actor *actor) {
         sp->scl.vy = 0;
         sp->scl.vz = 0x1000;
     }
-    func_80014AA4(&sp->rot, &sp->scl, &D_800E9D20, 0);
+    Matrix_FromDirUp_80014AA4(&sp->rot, &sp->scl, &D_800E9D20, 0);
     D_800E9D20.t[0] = actor->x;
     D_800E9D20.t[1] = actor->y;
     D_800E9D20.t[2] = 0xA40;
     func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D20, &D_800E9D20);
-    func_8001610C(actor, &D_800E9D20, D_800E7DC0);
+    RoomModel_Project_8001610C(actor, &D_800E9D20, D_800E7DC0);
 }

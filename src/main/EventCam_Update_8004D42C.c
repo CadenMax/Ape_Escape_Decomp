@@ -34,7 +34,7 @@ extern void func_800A3820(void *, s32, s32);
 extern void EventCam_Start_8004D3BC(s32);
 extern void Screen_Darken_800469B0(s32 arg0);
 extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, u16 *, s32);
-extern void func_8005DD48(void);
+extern void StageClock_Start_8005DD48(void);
 
 void EventCam_Update_8004D42C(void) {
     Vec4h sp10;
@@ -57,7 +57,7 @@ void EventCam_Update_8004D42C(void) {
                 } else {
                     D_800EC410.unk8100 = 0;
                     Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8], (u16 *)&sp18, 0x333);
-                    func_8005DD48();
+                    StageClock_Start_8005DD48();
                     return;
                 }
             } else if (D_800B8D80.unk24 == 0) {

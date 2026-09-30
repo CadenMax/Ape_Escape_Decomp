@@ -7,7 +7,7 @@ extern Game D_800EC410;
 extern u8 D_800E69C8;
 extern u8 D_800F4670_cameraEye[];
 
-extern void func_80015AE0(void *, s32);
+extern void Model_Bind_80015AE0(void *, s32);
 extern s32 Vec_DistanceXZ_800345F4(void *, void *);
 
 // Level of detail for D_800B4DC8_curMonkey: distance to the camera position
@@ -37,7 +37,7 @@ void Monkey_SelectLOD_8003A35C(void) {
         }
     }
     if (old != mode) {
-        func_80015AE0(D_800B4DC8_curMonkey, D_800EC410.monkeyLods[mode]);
+        Model_Bind_80015AE0(D_800B4DC8_curMonkey, D_800EC410.monkeyLods[mode]);
         D_800B4DC8_curMonkey->lod = mode;
     }
 }

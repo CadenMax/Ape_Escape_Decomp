@@ -8,14 +8,14 @@ extern RoomModel *D_800B4E24;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32 arg0);
-extern void func_80015CE8(void *arg0, s32 arg1);
+extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
 extern void func_8006AAC0(RoomObj *arg0, s16 arg1, s32 arg2);
 extern void func_8006AB70(void);
 extern void Effect_SpawnChunks_80070310(RoomObj *, void *);
 extern void func_8006B450(s32, s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern u8 D_8013E980[];
-extern void func_80091678(RoomObj *arg0, SpawnEntry *arg1);
+extern void Gimmick_FallToGround_80091678(RoomObj *arg0, SpawnEntry *arg1);
 
 s32 func_8013E208(SpawnEntry *arg0) {
     RoomObj *obj;
@@ -52,12 +52,12 @@ s32 func_8013E208(SpawnEntry *arg0) {
             }
 
             if (obj->model >= 0) {
-                func_80015CE8(&D_800B4E24[obj->model], v);
+                RoomModel_BindFromTable_80015CE8(&D_800B4E24[obj->model], v);
             }
             arg0->unk6++;
         }
     }
-    func_80091678(obj, arg0);
+    Gimmick_FallToGround_80091678(obj, arg0);
 end:
     return 0;
 }

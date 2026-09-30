@@ -38,7 +38,7 @@ extern s32 Sound_CalcPosVolume_80087D64(SVECTOR *, s16, s16 *);
 extern s32 Sound_CalcLoopVolume_80087FB8(Unk800BF430 *, s16 *);
 extern s16 Sound_PlayLooped_800879B8(s32, s16);
 extern void Sound_StopSE_80088144(s16, s16);
-extern void func_800A3650(s16, s16, s16);
+extern void Snd_SetSEVolScale_800A3650(s16, s16, s16);
 extern void func_8008772C(void);
 
 s32 Sound_UpdateLoops_80086944(void) {
@@ -166,7 +166,7 @@ s32 Sound_UpdateLoops_80086944(void) {
             sp10[0] = k * sp10[0] / 48;
             sp10[1] = k * sp10[1] / 48;
         }
-        func_800A3650(D_800BF430[i].unk2, sp10[0], sp10[1]);
+        Snd_SetSEVolScale_800A3650(D_800BF430[i].unk2, sp10[0], sp10[1]);
     }
     func_8008772C();
     return 0;

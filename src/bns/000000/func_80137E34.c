@@ -44,7 +44,7 @@ extern StructInner **func_80139950(s32);
 extern s32 func_80139E64(s32);
 extern void func_801396E4(MATRIX *, s16 *, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8001610C(StructInner **, MATRIX *, MATRIX *);
+extern void RoomModel_Project_8001610C(StructInner **, MATRIX *, MATRIX *);
 extern void func_80031600(s32, s32, s32);
 extern void func_8013BA20(void *, MATRIX *, StructInner **, Struct8013C5C8 *);
 
@@ -57,7 +57,7 @@ void func_80137E34(StructArg0 *arg0, s16 *arg1) {
     D_8013C5C0.unk4 = arg1;
     func_801396E4(&sp10, arg1, 1);
     func_8002FF70(&D_800E7980_viewMatrix, &sp10, &sp10);
-    func_8001610C(temp, &sp10, &D_800E7DC0);
+    RoomModel_Project_8001610C(temp, &sp10, &D_800E7DC0);
     D_8013C5C8.unk0 = 4;
     D_8013C5C8.unk4 = 1;
     D_8013C5C8.unk2 = 0;

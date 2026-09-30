@@ -3,14 +3,14 @@ typedef struct { char data[0x7A0]; } Save;
 extern s16 D_800E3940, D_800E3946;
 extern Save D_800E1AC0[];
 extern void func_8013784C(s32,s32);
-extern void func_8001078C(Save*);
-extern void func_80010000(s32,s32);
+extern void Card_StoreSave_8001078C(Save*);
+extern void Card_Request_80010000(s32,s32);
 s32 func_8013853C(void) {
     switch ((s16)(D_800E3940 + 8)) {
     case 8:
         func_8013784C(8,0);
-        func_8001078C(&D_800E1AC0[D_800E3946]);
-        func_80010000(2,0);
+        Card_StoreSave_8001078C(&D_800E1AC0[D_800E3946]);
+        Card_Request_80010000(2,0);
         break;
     case 1: func_8013784C(2,0); break;
     case 0: func_8013784C(4,0); break;

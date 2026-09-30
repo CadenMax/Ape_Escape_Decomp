@@ -18,7 +18,7 @@ extern s8 D_800E78AC;
 extern Player D_800EC2A0_player;
 
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
-extern void func_80059324(SVECTOR *a, Thing *b, s32 c, SVECTOR *d);
+extern void Weapon_Spawn_80059324(SVECTOR *a, Thing *b, s32 c, SVECTOR *d);
 
 void func_8014105C(Thing *arg0, s32 arg1, s32 arg2) {
     SVECTOR sp10;
@@ -45,5 +45,5 @@ void func_8014105C(Thing *arg0, s32 arg1, s32 arg2) {
     sp10.vx = arg0->unk24 + (dx >> 12);
     sp10.vy = arg0->unk28 - arg1;
     sp10.vz = arg0->unk2C + (dz >> 12);
-    func_80059324(&sp10, arg0, 2, p);
+    Weapon_Spawn_80059324(&sp10, arg0, 2, p);
 }

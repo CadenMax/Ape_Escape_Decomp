@@ -14,10 +14,10 @@ extern s16 D_8013AF7E;
 extern s16 D_8013AF8E;
 extern s16 D_8013AF90;
 
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 func_8013A64C(void);
 extern void func_8014019C(void);
 extern s32 func_80139F20(void);
@@ -34,7 +34,7 @@ extern void func_8013D1BC(void);
 extern s32 func_8013D218(void);
 extern void func_80141B30(void);
 extern void func_80141AE4(void);
-extern void func_80010000(s32, s32);
+extern void Card_Request_80010000(s32, s32);
 
 s32 func_8013C974(void) {
     Unk8 sp10;
@@ -67,8 +67,8 @@ s32 func_8013C974(void) {
     D_8013AF90 = 0x1E;
 
     while (1) {
-        func_80013254(2);
-        func_8005DF78();
+        Pad_Update_80013254(2);
+        Gfx_SwapBuffers_8005DF78();
         if (func_8013A64C() < 0) {
             break;
         }
@@ -88,7 +88,7 @@ s32 func_8013C974(void) {
         func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     }
     func_80141AE4();
-    func_80010000(9, 0);
+    Card_Request_80010000(9, 0);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
     D_8013F2B0 = 0;

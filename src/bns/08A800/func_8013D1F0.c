@@ -21,7 +21,7 @@ typedef struct Obj {
 extern Game D_800EC410;
 extern u8 *D_80143D50[];
 extern u16 *D_80143D60[];
-extern void func_80015BC0(Obj *, void *);
+extern void Model_BindAuto_80015BC0(Obj *, void *);
 
 void func_8013D1F0(s32 arg0, Obj *arg1, void **arg2) {
     Header *h;
@@ -38,5 +38,5 @@ void func_8013D1F0(s32 arg0, Obj *arg1, void **arg2) {
     q = (u8 *)p + 4;
     *arg2 = q;
     arg1->unk18 = q + (*p * 4);
-    func_80015BC0(arg1, D_80143D50[arg0]);
+    Model_BindAuto_80015BC0(arg1, D_80143D50[arg0]);
 }

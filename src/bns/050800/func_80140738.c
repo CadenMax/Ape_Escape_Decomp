@@ -14,7 +14,7 @@ typedef struct Box {
 extern Game D_800EC410;
 
 void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-void func_80091E04(s32, Box *, s32);
+void Gimmick_HazardBox_80091E04(s32, Box *, s32);
 
 s32 func_80140738(SpawnEntry *arg0) {
     Box sp10;
@@ -44,6 +44,6 @@ s32 func_80140738(SpawnEntry *arg0) {
     sp10.x1 = ent->sizeX + 0x60;
     sp10.y1 = ent->sizeY + 0x40;
     sp10.z1 = ent->sizeZ + 0x60;
-    func_80091E04(arg0->unk8, &sp10, 0x80);
+    Gimmick_HazardBox_80091E04(arg0->unk8, &sp10, 0x80);
     return 0;
 }

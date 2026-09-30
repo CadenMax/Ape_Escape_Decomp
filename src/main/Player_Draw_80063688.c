@@ -72,43 +72,43 @@ extern M32 D_800E9F00;
 extern Obj16 D_800EC120[];
 extern M32 D_800E9D20[];
 
-extern void func_80014FC0(Player *, s32, s32, s32);
-extern s32 func_80015260(Player *, s32);
-extern void func_8001528C(Player *, s32, s32, s32);
-extern void func_80014D90(Player *);
-extern void func_80015F44(s32, void *);
-extern void func_80014AA4(void *, void *, s32, s32);
+extern void Anim_BlendFrames_80014FC0(Player *, s32, s32, s32);
+extern s32 Anim_FramePtr_80015260(Player *, s32);
+extern void Anim_BlendFramePtrs_8001528C(Player *, s32, s32, s32);
+extern void Anim_DecodeFrame_80014D90(Player *);
+extern void Matrix_Copy_80015F44(s32, void *);
+extern void Matrix_FromDirUp_80014AA4(void *, void *, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern s32 func_8002FB70(s32);
 extern void func_80030E80(s32, VECTOR *);
-extern void func_80015524(Player *, s32);
+extern void Model_BuildBoneMats_80015524(Player *, s32);
 extern void Model_ProjectVerts_80016A80(Player *);
 extern void func_8002FB20(s32 *);
 extern void func_8002FB50(s32 *);
 extern void func_8001F454(s32 *, s32, s32);
-extern void func_80016BB4(Player *);
-extern void func_8001CE74(Entry *, s32 *, Player *);
+extern void Model_EnvMapUVs_80016BB4(Player *);
+extern void Model_DrawEnvMap_8001CE74(Entry *, s32 *, Player *);
 extern void func_8006E614(SVECTOR *, s32, s32, s32);
-extern void func_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern u8 Math_StepToward_800463C4(s32, s32, s32);
 extern void Model_Draw_80017CF4(Entry *, s32 *, void *);
 extern void Gadget_StopSounds_8007A1E0(s32);
 extern s32 Player_IsSwimming_80068BDC(void);
-extern void func_800161E0(void *, void *, s32 *);
+extern void Model_ProjectRigid_800161E0(void *, void *, s32 *);
 extern void Swim_CaptureShotStart_8007C678(void);
 extern void Swim_CaptureShotUpdate_8007C72C(void);
 extern void Player_SwimSound_80068C20(void);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_800987C0(void);
-extern void func_8009AE40(void);
-extern void func_800990CC(void);
-extern void func_8009A8E0(void);
-extern void func_80099D24(void);
+extern void DashHoop_Update_800987C0(void);
+extern void Slingshot_UpdateGadget_8009AE40(void);
+extern void TimeNet_Draw_800990CC(void);
+extern void StunClub_Update_8009A8E0(void);
+extern void RCCar_DrawRemote_80099D24(void);
 extern void MagicPunch_Update_8007A574(void);
-extern void func_8009B2A0(void);
-extern void func_80099E50(void);
+extern void Propeller_Update_8009B2A0(void);
+extern void Radar_UpdateGadget_80099E50(void);
 extern void func_8005E030(s32, s32);
-extern void func_8001F624(void *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(void *, s32, s32, s32);
 
 static inline void squash(Player *p) {
     s32 t;
@@ -130,9 +130,9 @@ static inline void shadow(Player *p, Scratch *sc) {
     VECTOR pad; /* unused: places tmp/s1 at sp+0x20/0x28 */
     SVECTOR tmp;
     SVECTOR s1;
-    func_80016BB4(p);
+    Model_EnvMapUVs_80016BB4(p);
     sc->unk3F4 = 2;
-    func_8001CE74((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, p);
+    Model_DrawEnvMap_8001CE74((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, p);
     func_800A3820(&s1, 0, 8);
     s1.vx = p->posX;
     s1.vy = p->posY - 0xC0;
@@ -158,26 +158,26 @@ void Player_Draw_80063688(void) {
     p = &D_800EC2A0_player;
     if ((p->stateFlags & 0xF0) == 0x20 || p->unk8C == 0xFFFF) {
         p->unk88 = p->animFrame + 1;
-        func_80014FC0(p, p->animFrame, p->unk88, p->unk8A);
+        Anim_BlendFrames_80014FC0(p, p->animFrame, p->unk88, p->unk8A);
     } else if (p->unk8C == 0xFFFE) {
-        func_80014FC0(p, p->animFrame, p->unk88, p->unk8A);
+        Anim_BlendFrames_80014FC0(p, p->animFrame, p->unk88, p->unk8A);
     } else if (p->unk8C != 0) {
-        func_8001528C(p, func_80015260(p, p->animFrame), p->unk90, p->unk8C * 819);
+        Anim_BlendFramePtrs_8001528C(p, Anim_FramePtr_80015260(p, p->animFrame), p->unk90, p->unk8C * 819);
     } else {
-        func_80014D90(p);
+        Anim_DecodeFrame_80014D90(p);
     }
 
     if (D_800EC2A0_player.flags & 1) {
-        func_80015F44(D_800EC2A0_player.boneMats, &D_800EC2A0_player.rootMat);
+        Matrix_Copy_80015F44(D_800EC2A0_player.boneMats, &D_800EC2A0_player.rootMat);
     } else {
         switch (D_800EC2A0_player.state) {
         case 0x46:
         case 0x47:
         case 0x4C:
-            func_80014AA4(&D_800EC2A0_player.unk80, &D_800EC2A0_player.unk68, D_800EC2A0_player.boneMats, 1);
+            Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.unk80, &D_800EC2A0_player.unk68, D_800EC2A0_player.boneMats, 1);
             break;
         default:
-            func_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.unk68, D_800EC2A0_player.boneMats, 0);
+            Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.unk68, D_800EC2A0_player.boneMats, 0);
             break;
         }
     }
@@ -191,7 +191,7 @@ void Player_Draw_80063688(void) {
         D_800F4BF0[3].vy -= D_800E53E0.stick.b[2] * 4;
         D_800F4BF0[3].vz -= D_800E53E0.stick.b[3] * 4;
     }
-    func_80015524(q, D_800EC410.unk8158 == 6 ? 7 : 3);
+    Model_BuildBoneMats_80015524(q, D_800EC410.unk8158 == 6 ? 7 : 3);
     Model_ProjectVerts_80016A80(q);
     if ((q->unk138 >> 12) == 1 && (D_800EC410.cameraArea >> 12) != 1) {
         x = (u16)q->posX;
@@ -213,14 +213,14 @@ void Player_Draw_80063688(void) {
         shadow(w, sc);
     } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1) {
         if (D_800F4E8E <= 0 || !(D_800F4E8E & 1)) {
-            func_80015D78(2, w->colour[0] << 4, w->colour[1] << 4, w->colour[2] << 4);
+            Light_SetMode_80015D78(2, w->colour[0] << 4, w->colour[1] << 4, w->colour[2] << 4);
             if (*(s32 *)w->colour != *(s32 *)w->colourTarget) {
                 w->colour[0] = Math_StepToward_800463C4(w->colour[0], w->colourTarget[0], 4);
                 w->colour[1] = Math_StepToward_800463C4(w->colour[1], w->colourTarget[1], 4);
                 w->colour[2] = Math_StepToward_800463C4(w->colour[2], w->colourTarget[2], 4);
             }
             Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, w);
-            func_80015D78(3, 0, 0, 0);
+            Light_SetMode_80015D78(3, 0, 0, 0);
         }
     }
 
@@ -231,7 +231,7 @@ void Player_Draw_80063688(void) {
             Gadget_StopSounds_8007A1E0(4);
         }
     } else if (Player_IsSwimming_80068BDC() != 0) {
-        func_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
+        Model_ProjectRigid_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
         Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC1A0);
         if (D_800E6990_cameraCtl.lookMode != 1 && (D_800E53E0.held & D_800E53E0.changed & 0x400) &&
             D_800EC388 > 0 && D_800F52A0 == 0) {
@@ -251,32 +251,32 @@ void Player_Draw_80063688(void) {
         switch (D_800EC392_heldGadget) {
         default:
             e = &D_800EC120[D_800EC392_heldGadget];
-            func_800161E0(e, &D_800E9D20[e->unk0->unk4], D_800E7DC0);
+            Model_ProjectRigid_800161E0(e, &D_800E9D20[e->unk0->unk4], D_800E7DC0);
             Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
             break;
         case 4:
-            func_800987C0();
+            DashHoop_Update_800987C0();
             break;
         case 3:
-            func_8009AE40();
+            Slingshot_UpdateGadget_8009AE40();
             break;
         case 1:
-            func_800990CC();
+            TimeNet_Draw_800990CC();
             break;
         case 0:
-            func_8009A8E0();
+            StunClub_Update_8009A8E0();
             break;
         case 7:
-            func_80099D24();
+            RCCar_DrawRemote_80099D24();
             break;
         case 5:
             MagicPunch_Update_8007A574();
             break;
         case 6:
-            func_8009B2A0();
+            Propeller_Update_8009B2A0();
             break;
         case 2:
-            func_80099E50();
+            Radar_UpdateGadget_80099E50();
             break;
         case 9:
             break;
@@ -293,6 +293,6 @@ void Player_Draw_80063688(void) {
         sc->unk20 -= u->dir.vz >> 8;
     }
     if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1 && u->onGround != 0) {
-        func_8001F624(&sc->unk18, u->groundY, 0x54, *(s32 *)&u->unk104);
+        Shadow_Draw_8001F624(&sc->unk18, u->groundY, 0x54, *(s32 *)&u->unk104);
     }
 }

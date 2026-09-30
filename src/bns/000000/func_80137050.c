@@ -27,7 +27,7 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(u32 *);
 extern void func_801367F0(void);
 extern void func_8002B2A0(void *, s32, s32, s32, s32);
-extern void func_8005DF78(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void func_801383D4(GRect *, Col *);
 
 void func_80137050(s32 arg0) {
@@ -69,7 +69,7 @@ void func_80137050(s32 arg0) {
     func_8002B2A0(&D_800EC410.db[1].draw, i, 0x100, 0x180, 0x100);
     D_800EC410.db[1].draw.isbg = 0;
     D_800EC410.db[0].draw.isbg = 0;
-    func_8005DF78();
+    Gfx_SwapBuffers_8005DF78();
     func_800286EC(i);
     for (; i < n; i += 4) {
         col.b = i;
@@ -84,7 +84,7 @@ void func_80137050(s32 arg0) {
         if (col.cd == 0) {
             return;
         }
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
     }
     D_800EC410.db[1].draw.isbg = 1;
     D_800EC410.db[0].draw.isbg = 1;

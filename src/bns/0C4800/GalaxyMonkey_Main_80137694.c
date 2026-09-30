@@ -29,7 +29,7 @@ extern u8 D_8013F024[];
 extern Unk8 D_8013EC18;
 
 extern void func_8002E7E0(void *);
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void Mem_Init_8008C0FC(void);
 extern void func_801378B4(void);
 extern void func_80139484(void);
@@ -53,8 +53,8 @@ extern void func_80138C70(void);
 extern void func_800286EC(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void Sound_StopAndUnload_800870A8(s32);
-extern void func_80012CA0(s32);
-extern void func_80011754(void);
+extern void Pad_Setup_80012CA0(s32);
+extern void Load_NowLoading_80011754(void);
 
 // Galaxy Monkey, the arcade shooter built into KKIIDDZZ (game mode 0x21, module
 // bns.0C4800). PCSX-Redux: stepping on the pad under the "GALAXY MONKEY" screen in
@@ -66,7 +66,7 @@ void GalaxyMonkey_Main_80137694(void) {
     s32 r;
 
     func_8002E7E0(func_801365E8);
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     Mem_Init_8008C0FC();
     func_801378B4();
     func_80139484();
@@ -112,7 +112,7 @@ void GalaxyMonkey_Main_80137694(void) {
     func_800286EC(0);
     Sound_StopAndUnload_800870A8(0);
     func_8002E7E0(D_8005CF54);
-    func_80012CA0(0);
+    Pad_Setup_80012CA0(0);
     D_800EC410.gameMode = 0xD;
-    func_80011754();
+    Load_NowLoading_80011754();
 }

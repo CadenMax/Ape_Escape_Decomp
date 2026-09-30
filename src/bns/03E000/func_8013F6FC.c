@@ -3,7 +3,7 @@
 #include "roomobj.h"
 
 extern Game D_800EC410;
-extern void func_80091CE4(s32, s32, s32);
+extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
 s32 func_8013F6FC(SpawnEntry *arg0) {
     RoomObj *e;
@@ -58,7 +58,7 @@ s32 func_8013F6FC(SpawnEntry *arg0) {
             e->unk1C = 0x20;
         }
     case 2:
-        func_80091CE4(arg0->unk8, e->model, (s16)arg0->unk6);
+        RoomModel_RotateByDir_80091CE4(arg0->unk8, e->model, (s16)arg0->unk6);
         break;
     }
     return 0;

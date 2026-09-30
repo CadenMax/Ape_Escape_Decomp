@@ -21,7 +21,7 @@ typedef struct Arg0 {
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-extern void func_800147F0(SVECTOR *, void *);
+extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 
 s32 func_8014143C(Arg0 *arg0) {
     SVECTOR sp10;
@@ -45,7 +45,7 @@ s32 func_8014143C(Arg0 *arg0) {
         sp10.vy = 0x1000;
         sp10.vx = 0x1000;
         sp10.vz = arg0->unk12;
-        func_800147F0(&sp10, (MATRIX *)D_800B4E24[temp_s1->model].mtx);
+        Matrix_FromScale_800147F0(&sp10, (MATRIX *)D_800B4E24[temp_s1->model].mtx);
         var_v0 = arg0->unk14 * arg0->unk12;
         if (var_v0 < 0) {
             var_v0 += 0xFFF;

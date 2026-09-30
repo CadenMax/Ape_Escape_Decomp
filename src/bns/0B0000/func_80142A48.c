@@ -30,7 +30,7 @@ extern void func_8013D9DC(void);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FCE0(s16 *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8001610C(void *, MATRIX *, void *);
+extern void RoomModel_Project_8001610C(void *, MATRIX *, void *);
 extern void func_80017E7C(void *, void *, void *);
 
 void func_80142A48(void) {
@@ -71,7 +71,7 @@ void func_80142A48(void) {
             m.t[1] = p->pos[1];
             m.t[2] = p->pos[2];
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-            func_8001610C(p->unk00, &m, D_800E7DC0);
+            RoomModel_Project_8001610C(p->unk00, &m, D_800E7DC0);
             func_80017E7C(D_800EC418, D_800E7DC0, p->unk00);
         }
     }

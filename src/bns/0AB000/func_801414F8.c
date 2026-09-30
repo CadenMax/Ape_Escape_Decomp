@@ -28,7 +28,7 @@ extern u16 D_800E6A7E;
 
 extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void func_8009B890(s32);
-extern s32 func_8009B880(void);
+extern s32 Cutscene_IsActive_8009B880(void);
 extern void func_8013FC74(void);
 extern void Player_SetMode_8007B3D4(s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
@@ -47,7 +47,7 @@ s32 func_801414F8(Obj *arg0) {
         }
         break;
     case 1:
-        if (func_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == 0) {
             Sound_SetBGMVolume_80086488(0, 0);
             arg0->state = 3;
             func_8013FC74();
@@ -67,7 +67,7 @@ s32 func_801414F8(Obj *arg0) {
         }
         break;
     case 4:
-        if (func_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == 0) {
             arg0->state = 5;
             Sound_SetBGMVolume_80086488(0, 0);
             Player_SetMode_8007B3D4(0xB);

@@ -53,14 +53,14 @@ extern char D_800E7980_viewMatrix[];
 
 extern s32 Save_LevelStatus_80096660(s32);
 extern s32 func_80138ABC(void);
-extern s32 func_80096390(s32);
+extern s32 Save_TotalMonkeysCaught_80096390(s32);
 extern s32 func_8013734C(s16, u8 *);
 extern void func_80136FF0(void);
 extern void Mem_Init_8008C0FC(void);
 extern u8 *Mem_Smalloc_8008C17C(s32);
-extern void func_80015C54(Model *, void *);
+extern void RoomModel_Bind_80015C54(Model *, void *);
 extern void func_8002FB10(s32);
-extern void func_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void func_80032418(void);
 extern void Matrix_Identity_8004639C(void *);
 
@@ -75,7 +75,7 @@ s32 func_80136CC4(void) {
         D_801391AA = 1;
     }
     D_801391AC = func_80138ABC();
-    D_801391AE = func_80096390(0);
+    D_801391AE = Save_TotalMonkeysCaught_80096390(0);
     func_8013734C(D_801391AE, D_80139468);
     if (D_801391AA != 0) {
         func_8013734C(D_801391AC, D_80139470);
@@ -115,12 +115,12 @@ s32 func_80136CC4(void) {
     D_8013947C = (Model *)Mem_Smalloc_8008C17C(count * 32);
     for (i = 1; i <= count; i++) {
         if (((SourceEntry *)archive)[i].type == 2) {
-            func_80015C54(&D_8013947C[i - 1],
+            RoomModel_Bind_80015C54(&D_8013947C[i - 1],
                          (u32 *)archive + ((SourceEntry *)archive)[i].offset);
         }
     }
     func_8002FB10(0xA4);
-    func_80015D78(0, 0, 0, 0);
+    Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060.x = 0;
     D_800EC060.y = 4096;
     D_800EC060.z = 4096;

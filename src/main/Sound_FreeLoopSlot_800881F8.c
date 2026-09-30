@@ -18,7 +18,7 @@ typedef struct Unk800BF430 {
 } Unk800BF430;
 
 extern Unk800BF430 D_800BF430[];
-extern void func_800A337C(s32);
+extern void Snd_StopSE_800A337C(s32);
 
 s32 Sound_FreeLoopSlot_800881F8(s32 arg0) {
     Unk800BF430 *p;
@@ -30,7 +30,7 @@ s32 Sound_FreeLoopSlot_800881F8(s32 arg0) {
     base = D_800BF430;
     p = base + arg0;
     if (p->unk2 >= 0) {
-        func_800A337C(p->unk2);
+        Snd_StopSE_800A337C(p->unk2);
     }
     p->unk0 = -1;
     p->unk2 = -1;

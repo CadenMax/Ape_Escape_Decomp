@@ -40,7 +40,7 @@ extern void func_801364EC(void);
 extern void func_80138A24(void);
 extern void func_80138974(void);
 extern void func_8013A70C(void);
-extern void func_8005DF78(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
@@ -109,7 +109,7 @@ s32 func_801390D8(void) {
     func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
     func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     sel = 0;
-    func_8005DF78();
+    Gfx_SwapBuffers_8005DF78();
     prim = D_800EC410.prim;
     r.x = 0;
     r.w = 0x180;
@@ -134,7 +134,7 @@ s32 func_801390D8(void) {
     while (1) {
         func_801360F0();
         func_801364EC();
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
         pad = (D_8013FC38.unk0 & D_8013FC38.unk4) | (D_8013FC38.unk8 & D_8013FC38.unkC);
         if (pad & 0x860) {
             Sound_PlaySE_800878D0(3);

@@ -1,6 +1,6 @@
 #include "ctx.h"
 extern s16 D_800E3940, D_800E3944, D_8013F2B4;
-extern void func_80010000(s32,s32);
+extern void Card_Request_80010000(s32,s32);
 extern void func_8013E0B8(void);
 extern void func_8013CD3C(s32,s32);
 s32 func_8013D854(void) {
@@ -11,7 +11,7 @@ s32 func_8013D854(void) {
         func_8013CD3C(0x25,0);
         break;
     case 8:
-        if (D_800E3944 == 0xA) { func_80010000(0xC,0); break; }
+        if (D_800E3944 == 0xA) { Card_Request_80010000(0xC,0); break; }
         func_8013E0B8();
         if (D_8013F2B4 != 0) { func_8013CD3C(0x24,0); break; }
         func_8013CD3C(0x27,0);

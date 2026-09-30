@@ -57,17 +57,17 @@ extern u8 D_8013B450[];
 extern Unk8013AF04 D_8013AF04;
 extern s32 D_8013AEE0;
 
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_8002FB10(s32);
-extern void func_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void Mem_Init_8008C0FC(void);
 extern s32 Room_Kind_80010CA4(u16);
 extern void Load_StartList_80011194(void *);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern s32 func_80137198(void);
 extern void func_8002E540(s32);
@@ -84,11 +84,11 @@ s32 func_80136A1C(void) {
     s32 k;
 
     sp10 = D_8013AE30;
-    func_8005D00C();
+    Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_8002FB10(0x148);
-    func_80015D78(0, 0, 0, 0);
+    Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060.unk24 = 0;
     D_800EC060.unk28 = 0x1000;
     D_800EC060.unk2C = 0x1000;
@@ -140,8 +140,8 @@ s32 func_80136A1C(void) {
     D_800EC410.db[1].draw.b0 = 8;
     D_800EC410.db[0].draw.b0 = 8;
     while (1) {
-        func_80013254(0);
-        func_8005DF78();
+        Pad_Update_80013254(0);
+        Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         if (func_80137198() < 0) {
             break;

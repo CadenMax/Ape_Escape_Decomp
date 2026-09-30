@@ -27,7 +27,7 @@ extern u8 D_800E9D20[];
 
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Collision_Set_80071EA4(s32, void *, void *);
-extern void func_80010C3C(u16 arg0, u16 arg1, Struct80010C3C *arg2);
+extern void Room_GetEntrance_80010C3C(u16 arg0, u16 arg1, Struct80010C3C *arg2);
 extern void func_80030200(Vec3s *, Vec3s *);
 extern void Camera_InitRoom_80047774(void);
 
@@ -36,7 +36,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     Vec3s sp38;
     s16 temp;
 
-    func_80010C3C(D_800EC410.room, D_800EC410.entrance, &sp10);
+    Room_GetEntrance_80010C3C(D_800EC410.room, D_800EC410.entrance, &sp10);
     D_800EC410.cameraEye.vx = sp10.unkC;
     D_800EC410.cameraEye.vy = sp10.unk10;
     D_800EC410.cameraEye.vz = sp10.unk14;

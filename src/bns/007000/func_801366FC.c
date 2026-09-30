@@ -14,10 +14,10 @@ extern void func_80028900(Rect16 *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_8002E540(s32);
 extern void Cd_ReadFile_800112E4(s32, void *);
-extern void func_8001256C(s32);
+extern void Cd_Sync_8001256C(s32);
 extern void Tim_LoadList_80068D70(void *);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
@@ -49,7 +49,7 @@ s32 func_801366FC(void) {
 
     func_8002E540(0);
     Cd_ReadFile_800112E4(0x22, (void *)0x80154000);
-    func_8001256C(0);
+    Cd_Sync_8001256C(0);
     Tim_LoadList_80068D70((void *)0x80154000);
     func_800286EC(0);
     func_8002E540(2);
@@ -60,8 +60,8 @@ s32 func_801366FC(void) {
     drawBase = (u32)&ctx->db[0].draw;
     otBase = (u32)ctx->db[0].ot;
     while (1) {
-        func_80013254(0);
-        func_8005DF78();
+        Pad_Update_80013254(0);
+        Gfx_SwapBuffers_8005DF78();
         if (i >= 0) {
             i++;
             if (i >= 0xF1) {

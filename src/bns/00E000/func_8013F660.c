@@ -13,10 +13,10 @@ extern s16 D_8013AF7E;
 extern s16 D_8013AF8E;
 extern s16 D_8013AF90;
 
-extern void func_8005D00C(void);
+extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
-extern void func_80013254(s32);
-extern void func_8005DF78(void);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 func_8013A64C(void);
 extern void func_8014019C(void);
 extern s32 func_80139F20(void);
@@ -59,8 +59,8 @@ s32 func_8013F660(void) {
     D_8013FB50 = 2;
 
     while (1) {
-        func_80013254(2);
-        func_8005DF78();
+        Pad_Update_80013254(2);
+        Gfx_SwapBuffers_8005DF78();
         if (func_8013A64C() < 0) {
             break;
         }

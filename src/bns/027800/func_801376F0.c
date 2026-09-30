@@ -16,7 +16,7 @@ extern MATRIX D_800E7DC0;
 extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void func_80030BF0(void *a, MATRIX *m);
 extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *c);
-extern void func_8001610C(void *a, MATRIX *m, MATRIX *n);
+extern void RoomModel_Project_8001610C(void *a, MATRIX *m, MATRIX *n);
 typedef struct { u8 pad[0xE]; u16 count; } Header;
 typedef struct { Header *header; CVECTOR *colors; void *data; } Model;
 extern void Model_EmitPrims_800180D8(void *a, void *b, MATRIX *c);
@@ -43,7 +43,7 @@ void func_801376F0(SVECTOR *pos, void *arg1, Model *arg2, s32 arg3) {
     m.t[1] = pos->vy;
     func_80030BF0(arg1, &m);
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    func_8001610C(arg2, &m, &D_800E7DC0);
+    RoomModel_Project_8001610C(arg2, &m, &D_800E7DC0);
     count = arg2->header->count;
     colors = arg2->colors;
     for (i = 0; i < count; i++) {

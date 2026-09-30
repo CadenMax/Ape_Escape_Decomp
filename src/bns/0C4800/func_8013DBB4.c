@@ -38,7 +38,7 @@ extern void func_801364EC(void);
 extern void func_80138A24(void);
 extern void func_80138974(void);
 extern void func_8013A70C(void);
-extern void func_8005DF78(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void Effects_Update_80069C4C(void);
 extern void func_8006AA58(void);
@@ -107,7 +107,7 @@ void func_8013DBB4(void) {
         func_8013D5B0();
         D_800EC410.frame++;
         pad = (D_8013FC38.unk0 & D_8013FC38.unk4) | (D_8013FC38.unk8 & D_8013FC38.unkC);
-        func_8005DF78();
+        Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         Effects_Update_80069C4C();
         func_8006AA58();

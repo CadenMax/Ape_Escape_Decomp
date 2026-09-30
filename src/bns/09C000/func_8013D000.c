@@ -28,7 +28,7 @@ extern void func_8013FA8C(Obj **, Obj2 **);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_80014770(s32, MATRIX *);
+extern void Matrix_RotateY_80014770(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Camera_EaseAt_80047578(Cam *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Cam *, s32, s32, s32);
@@ -55,7 +55,7 @@ void func_8013D000(Cam *cam) {
     ang.vy = -(a->ry << 12) / 36000;
     ang.vz = -(a->rz << 12) / 36000;
     func_8002FCE0(&ang, &m);
-    func_80014770(0x400, &m);
+    Matrix_RotateY_80014770(0x400, &m);
     d.vx = 0;
     d.vy = 0;
     d.vz = -0x1000;

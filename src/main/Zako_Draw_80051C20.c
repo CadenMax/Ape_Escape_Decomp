@@ -12,14 +12,14 @@ extern s32 D_800E7DC0[1];
 
 extern void func_80030200(s32 *, s32 *);
 extern s16 Zako_GetGroundY_80056C78(void *, s32, s32, s32);
-extern void func_8001F624(s32 *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void Zako_CalcMatrix_800518CC(Zako *);
 extern void Model_PoseBones_800157A0(Zako *, s32);
 extern void Zako_UpdateAttachPoints_800516F8(Zako *);
 extern void func_80051760(Zako *);
 extern void Model_ProjectVerts_80016A80(Zako *);
-extern void func_8001D4C8(s32 *, u16);
-extern void func_8001D550(s32 *, s32 *, Zako *);
+extern void Model_RainbowColours_8001D4C8(s32 *, u16);
+extern void Model_DrawRainbow_8001D550(s32 *, s32 *, Zako *);
 extern void Zako_DrawModel_80051AC4(s32 *, s32 *, Zako *, s32);
 
 void Zako_Draw_80051C20(Zako *arg0) {
@@ -29,7 +29,7 @@ void Zako_Draw_80051C20(Zako *arg0) {
 
     func_80030200((s32 *)&arg0->dir, (s32 *)&arg0->dir);
     if (arg0->unkA0 > 0) {
-        func_8001F624(&arg0->posX, Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
+        Shadow_Draw_8001F624(&arg0->posX, Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
     }
     Zako_CalcMatrix_800518CC(arg0);
     Model_PoseBones_800157A0(arg0, 3);
@@ -41,8 +41,8 @@ void Zako_Draw_80051C20(Zako *arg0) {
     }
     Model_ProjectVerts_80016A80(arg0);
     if ((arg0->flags.w >> 0x1A) & 1) {
-        func_8001D4C8(D_800E7DC0, ((UnkSub *)arg0->model)->unk6);
-        func_8001D550((s32 *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, arg0);
+        Model_RainbowColours_8001D4C8(D_800E7DC0, ((UnkSub *)arg0->model)->unk6);
+        Model_DrawRainbow_8001D550((s32 *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, arg0);
         return;
     }
     temp = arg0->hitFlash;
