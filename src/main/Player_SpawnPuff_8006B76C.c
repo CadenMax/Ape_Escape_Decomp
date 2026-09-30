@@ -16,7 +16,7 @@ extern void func_8013F0C0(void);
 extern void func_800A3820(void *arg0, s32 arg1, s32 arg2);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Script callback D_800B035C_playerScriptCallbacks[3] (also Player_Update): every other frame, effect 4 (the generic puff BNS modules also use for shot trails and debris) behind the body centre (pos - move * 2, y - 0x20), probably footstep dust; in room 2 calls func_8013F0C0 instead.
+// Script callback D_800B035C_playerScriptCallbacks[3] (also Player_Update): every other frame, effect 4 (the generic puff BNS modules also use for shot trails and debris) behind the body centre (pos - move * 2, y - 0x20); in room 2 calls func_8013F0C0 instead. Player_Update calls it only while velSettled is 0, i.e. while Spike's speed is changing: in PCSX-Redux (run --watch exec:0x8006B76C) a run from standing in `fossil-field-idle` calls it at ticks 5 and 9 and never after, so it is a kick-up puff on acceleration, not footstep dust.
 void Player_SpawnPuff_8006B76C(void) {
     Vec4s effectPos;
     Vec4s pos;
