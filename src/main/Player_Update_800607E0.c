@@ -2,6 +2,7 @@
 #include "pad.h"
 #include "player.h"
 #include "game.h"
+#include "camera.h"
 
 typedef struct Anim {
     u16 unk0;
@@ -59,16 +60,6 @@ typedef struct Scratch {
     u16 unk7E;
     s32 unk80;
 } Scratch;
-
-
-typedef struct Unk800E6990 {
-    u8 pad0[0x32];
-    u8 unk32;
-    u8 pad33[0x38 - 0x33];
-    u8 unk38;
-    u8 pad39[0x46 - 0x39];
-    u8 unk46;
-} Unk800E6990;
 
 typedef struct Tbl16 {
     s32 unk0;
@@ -181,7 +172,7 @@ extern int abs(int);
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
 extern Pad D_800E53E0;
-extern Unk800E6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern Snd *D_800B4E30;
 extern Snd2 *D_800B4E84;
 extern void (*D_800B4E88)(void);
@@ -280,7 +271,7 @@ void Player_Update_800607E0(void) {
         if (D_800EC410.unk815A != 0xB && D_800E53E0.state.any == 0 &&
             !(D_800E53E0.held & 0xEFF) && D_800EC2A0_player.posX == D_800EC2A0_player.lastPos[0] &&
             D_800EC2A0_player.posY == D_800EC2A0_player.lastPos[1] && D_800EC2A0_player.posZ == D_800EC2A0_player.lastPos[2] &&
-            D_800E6990_cameraCtl.unk38 != 1) {
+            D_800E6990_cameraCtl.radarView != 1) {
             if (++D_800EC2A0_player.idleTimer >= 0x385 && D_800EC2A0_player.state < 2) {
                 if (D_800EC2A0_player.unk14B) {
                     func_8007B3D4(10);
@@ -326,24 +317,24 @@ void Player_Update_800607E0(void) {
         }
     }
 
-    if (D_800E6990_cameraCtl.unk32 == 1 || D_800E6990_cameraCtl.unk38 == 1 || D_800E6990_cameraCtl.unk46 == 1 ||
+    if (D_800E6990_cameraCtl.lookMode == 1 || D_800E6990_cameraCtl.radarView == 1 || D_800E6990_cameraCtl.slingshotAim == 1 ||
         D_800EC410.unk815A == 0xB || D_800EC2A0_player.cookies == 0) {
         if (D_800EC410.unk815A == 0xB || D_800EC2A0_player.cookies == 0) {
             sc->unk54 = 0;
             sc->unk58 = 0;
         } else {
-            if (D_800E6990_cameraCtl.unk32 == 1) {
+            if (D_800E6990_cameraCtl.lookMode == 1) {
                 sc->unk54 = D_800E53E0.held & 0xFA;
                 sc->unk58 = D_800E53E0.changed;
             }
-            if (D_800E6990_cameraCtl.unk38 == 1 || D_800E6990_cameraCtl.unk46 == 1) {
+            if (D_800E6990_cameraCtl.radarView == 1 || D_800E6990_cameraCtl.slingshotAim == 1) {
                 sc->unk54 = D_800E53E0.held & 0x2F0;
                 sc->unk58 = D_800E53E0.changed;
             }
         }
         sc->unk5C = 0;
         sc->unk64 = 0;
-        if (D_800E6990_cameraCtl.unk46 == 1 && D_800EC410.unk815A != 0xB) {
+        if (D_800E6990_cameraCtl.slingshotAim == 1 && D_800EC410.unk815A != 0xB) {
             sc->unk5E = D_800E53E0.state.s.right;
             sc->unk66 = D_800E53E0.rightMag;
         } else {
@@ -627,7 +618,7 @@ L613A4:
     }
     a = sc->unk48[D_800EC2A0_player.state & 0x7F].unk4.w & 0xF;
     sc->unk8 = D_800EC2A0_player.dir;
-    if (D_800E6990_cameraCtl.unk46 != 1) {
+    if (D_800E6990_cameraCtl.slingshotAim != 1) {
         switch (a) {
         case 0:
             if (sc->unk5C) {
@@ -727,7 +718,7 @@ L613A4:
     }
     func_80030200(&sc->unk8, &D_800EC2A0_player.dir);
     func_80067A7C();
-    if (D_800E6990_cameraCtl.unk46 == 1) {
+    if (D_800E6990_cameraCtl.slingshotAim == 1) {
         D_800EC2A0_player.unk128 = 0;
         D_800EC2A0_player.unk120 = 0;
         D_800EC2A0_player.animFrame++;
@@ -909,10 +900,10 @@ L613A4:
                         Pad_Vibrate_8001418C(1, 0x96, 0xC);
                         D_800EC2A0_player.unkF1 = 0xF;
                         Player_Damage_8005E720(1);
-                        if (D_800E6990_cameraCtl.unk32 == 1) {
+                        if (D_800E6990_cameraCtl.lookMode == 1) {
                             func_80048450();
                         }
-                        if (D_800E6990_cameraCtl.unk46 == 1) {
+                        if (D_800E6990_cameraCtl.slingshotAim == 1) {
                             func_8004B530();
                         }
                         switch (s2) {

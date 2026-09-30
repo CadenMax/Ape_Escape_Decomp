@@ -2,6 +2,7 @@
 #include "player.h"
 #include "game.h"
 #include "pad.h"
+#include "camera.h"
 
 typedef struct Scratch {
     u16 unk0;
@@ -33,65 +34,7 @@ typedef struct Scratch {
     s32 unk78;
 } Scratch;
 
-typedef struct Cam {
-    u8 pad0[4];
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    u8 pad10[2];
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    u8 pad18[2];
-    s16 unk1A;
-    s16 unk1C;
-    s16 unk1E;
-    u8 pad20[0x30 - 0x20];
-    u8 unk30;
-    u8 unk31;
-    u8 unk32;
-    u8 unk33;
-    u8 unk34;
-    u8 unk35;
-    u8 unk36;
-    u8 unk37;
-    s32 unk38;
-    u8 pad3C[4];
-    s32 unk40;
-    s32 unk44;
-    s32 unk48;
-    s32 unk4C;
-    u8 pad50[2];
-    s16 unk52;
-    u8 pad54[0x5A - 0x54];
-    s16 unk5A;
-    u8 pad5C[4];
-    s32 unk60;
-    u8 pad64[0x6C - 0x64];
-    s16 unk6C;
-    s16 unk6E;
-    s32 unk70;
-    s32 unk74;
-    u8 pad78[0x80 - 0x78];
-    u8 unk80;
-} Cam;
-
-typedef struct Unk800E6990 {
-    u8 pad0[0x34];
-    u16 unk34;
-    u16 unk36;
-    u8 pad38[0x3F - 0x38];
-    u8 unk3F;
-    u8 unk40;
-    u8 pad41[0x47 - 0x41];
-    u8 unk47;
-    u8 unk48;
-} Unk800E6990;
-
-extern Unk800E6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern s32 D_800E7980_viewMatrix[];
 extern Game D_800EC410;
 extern Pad D_800E53E0;
@@ -104,8 +47,8 @@ extern void func_8002FB20(s32 *);
 extern void func_8002FB50(s32 *);
 extern void func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
 extern s32 func_8006BA58(void);
-extern void func_80048DF0(Cam *);
-extern void func_8004925C(Cam *);
+extern void func_80048DF0(CameraActor *);
+extern void func_8004925C(CameraActor *);
 extern s32 RCCar_CameraFollows_8004A998(void);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s16 func_80043420(s32, s32, s32);
@@ -113,15 +56,15 @@ extern void func_800A3820(void *, s32, s32);
 extern s32 func_800303E0(s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
-extern void func_8004AF98(Cam *);
-extern void func_8004908C(Cam *, s32);
+extern void func_8004AF98(CameraActor *);
+extern void func_8004908C(CameraActor *, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
-extern void func_80048F8C(Cam *);
+extern void func_80048F8C(CameraActor *);
 extern int abs(int);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-void func_80049614(Cam *cam, s32 mode) {
+void func_80049614(CameraActor *cam, s32 mode) {
     Scratch *sc = (Scratch *)0x1F800000;
     SVECTOR v;
     SVECTOR n;
@@ -148,10 +91,10 @@ void func_80049614(Cam *cam, s32 mode) {
     s32 i;
     Pad *pd;
 
-    if (D_800E6990_cameraCtl.unk47 != 0) {
+    if (D_800E6990_cameraCtl.followDone != 0) {
         return;
     }
-    D_800E6990_cameraCtl.unk47 = 1;
+    D_800E6990_cameraCtl.followDone = 1;
     v.vx = sc->unk10;
     v.vy = sc->unk1A - 0x80;
     v.vz = sc->unk14;
@@ -160,15 +103,15 @@ void func_80049614(Cam *cam, s32 mode) {
     func_80031350(&v, &sxy, &flag, &flag);
     sc->unk60 = sxy & 0xFFFF;
     sc->unk64 = sxy >> 16;
-    ofsA = cam->unk8;
-    ofsB = cam->unk6;
-    dist = cam->unk4;
+    ofsA = cam->atOfsY;
+    ofsB = cam->eyeOfsY;
+    dist = cam->baseDist;
     if (mode == 0) {
-        if (D_800E6990_cameraCtl.unk3F != 0) {
-            ofsB = D_800E6990_cameraCtl.unk34;
+        if (D_800E6990_cameraCtl.useEyeY != 0) {
+            ofsB = D_800E6990_cameraCtl.eyeYOverride;
         }
-        if (D_800E6990_cameraCtl.unk40 != 0) {
-            dist = D_800E6990_cameraCtl.unk36;
+        if (D_800E6990_cameraCtl.useDist != 0) {
+            dist = D_800E6990_cameraCtl.distOverride;
         }
         if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x80) {
             ofsB = -0xDC;
@@ -193,17 +136,17 @@ void func_80049614(Cam *cam, s32 mode) {
     func_80048DF0(cam);
     if (mode == 1) {
         if (sc->unk68 | sc->unk6C | sc->unk70) {
-            cam->unk30 = 0;
+            cam->stillFrames = 0;
             cam->unk31 += (cam->unk31 < 0xFF);
         } else {
             cam->unk31 = 0;
-            cam->unk30 += (cam->unk30 < 0xFF);
+            cam->stillFrames += (cam->stillFrames < 0xFF);
         }
     }
     func_8004925C(cam);
     if (sc->unk78 >= -0xF9F && sc->unk78 < 0xF3C && ABS(cam->unk60) < 0x640 && cam->unk31 != 0 &&
         cam->unk32 == 0) {
-        cam->unk4C = cam->unk4C * 63 / 64;
+        cam->yawDiff = cam->yawDiff * 63 / 64;
     }
     if (cam->unk80 != 0 && RCCar_CameraFollows_8004A998() != 0) {
         k = cam->unk80;
@@ -216,8 +159,8 @@ void func_80049614(Cam *cam, s32 mode) {
         } else {
             m = 1;
         }
-    } else if (cam->unk30 >= 0x12 && sc->unk78 < 0xF3C && D_800EC410.unk8158 != 10) {
-        k = cam->unk30 - 0x12;
+    } else if (cam->stillFrames >= 0x12 && sc->unk78 < 0xF3C && D_800EC410.unk8158 != 10) {
+        k = cam->stillFrames - 0x12;
         if (k > 0) {
             if (k < 0x31) {
                 m = k;
@@ -231,33 +174,33 @@ void func_80049614(Cam *cam, s32 mode) {
         goto skip;
     }
     k = 0x40 - m;
-    cam->unk4C = cam->unk4C * k / (k + 1);
+    cam->yawDiff = cam->yawDiff * k / (k + 1);
 skip:
     if (cam->unk34 != 0) {
         cam->unk34--;
-        cam->unk4C = cam->unk4C * 15 / 16;
-        if (ABS(cam->unk4C) < 0xB) {
+        cam->yawDiff = cam->yawDiff * 15 / 16;
+        if (ABS(cam->yawDiff) < 0xB) {
             cam->unk34 = 0;
         }
     }
     if (cam->unk32 != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x80) {
-        cam->unk38 += dist - 0x80;
-        cam->unk38 /= 2;
+        cam->dist += dist - 0x80;
+        cam->dist /= 2;
     } else if (D_800EC410.unk8158 == 10) {
-        cam->unk38 = (cam->unk38 * 7 + dist) / 8;
+        cam->dist = (cam->dist * 7 + dist) / 8;
     } else {
-        if (cam->unk38 > dist + 0x100) {
-            s32 t = cam->unk38 * 3 + 0x100;
-            cam->unk38 = (t + dist) / 4;
+        if (cam->dist > dist + 0x100) {
+            s32 t = cam->dist * 3 + 0x100;
+            cam->dist = (t + dist) / 4;
         }
-        if (cam->unk38 < dist - 0x100) {
-            s32 t = cam->unk38 * 3 - 0x100;
-            cam->unk38 = (t + dist) / 4;
+        if (cam->dist < dist - 0x100) {
+            s32 t = cam->dist * 3 - 0x100;
+            cam->dist = (t + dist) / 4;
         }
     }
     {
-        s32 t = cam->unk4C + 0x1000;
-        cam->unk40 = (cam->unk48 + t + cam->unk6E) % 0x1000;
+        s32 t = cam->yawDiff + 0x1000;
+        cam->yaw = (cam->facing + t + cam->unk6E) % 0x1000;
     }
     if (cam->unk32 != 0) {
         cam->unk32--;
@@ -271,16 +214,16 @@ skip:
         }
         {
             s32 t = d + 0x1000;
-            cam->unk40 = cam->unk70 = (cam->unk74 + t) % 0x1000;
+            cam->yaw = cam->unk70 = (cam->unk74 + t) % 0x1000;
         }
     }
     flg = 0;
-    if (sc->unk78 < 0x3E8 && ABS(sc->unk2C - cam->unkC) < 0x800) {
+    if (sc->unk78 < 0x3E8 && ABS(sc->unk2C - cam->eye.vy) < 0x800) {
         pd = &D_800E53E0;
         if (abs(pd->stick.b[2]) >= 0x33) {
-        n.vx = cam->unkA - sc->unk10;
+        n.vx = cam->eye.vx - sc->unk10;
         n.vy = 0;
-        n.vz = cam->unkE - sc->unk14;
+        n.vz = cam->eye.vz - sc->unk14;
         func_80030200(&n, &n);
         if (pd->stick.b[2] > 0) {
             s.vx = -n.vz;
@@ -292,9 +235,9 @@ skip:
         px = sc->unk10 + s.vx / 12;
         pz = sc->unk14 + s.vz / 12;
         py = sc->unk1A - 0x80;
-        sx = (cam->unkA - (s16)sc->unk10) / 4;
-        sy = (cam->unkC - py) / 4;
-        sz = (cam->unkE - (s16)sc->unk14) / 4;
+        sx = (cam->eye.vx - (s16)sc->unk10) / 4;
+        sy = (cam->eye.vy - py) / 4;
+        sz = (cam->eye.vz - (s16)sc->unk14) / 4;
         for (i = 0; i < 3; i++) {
             if (func_80043420(px, py, pz) < py - 0xC0) {
                 flg = 1;
@@ -309,11 +252,11 @@ skip:
     do {
     if (sc->unk78 > 0x7D0 && cam->unk31 != 0) {
         func_800A3820(&t, 0, 8);
-        t.vx = sc->unk10 - cam->unkA;
-        t.vz = sc->unk14 - cam->unkE;
+        t.vx = sc->unk10 - cam->eye.vx;
+        t.vz = sc->unk14 - cam->eye.vz;
         s = t;
         func_80030200(&s, &s);
-        if (func_80043420(cam->unkA - s.vx / 32, cam->unkC, cam->unkE - s.vz / 32) < cam->unkC) {
+        if (func_80043420(cam->eye.vx - s.vx / 32, cam->eye.vy, cam->eye.vz - s.vz / 32) < cam->eye.vy) {
             cam->unk34 = 5;
             cam->unk36 = 0;
             cam->unk35 = 0;
@@ -325,11 +268,11 @@ skip:
         cam->unk34 = 8;
         cam->unk36 = 0;
         cam->unk35 = 0;
-        cam->unk38 -= 0x258;
-        if (cam->unk38 < 0) {
-            cam->unk38 = 0;
+        cam->dist -= 0x258;
+        if (cam->dist < 0) {
+            cam->dist = 0;
         }
-        cam->unk38 = cam->unk38 * 7 / 8 + 0x258;
+        cam->dist = cam->dist * 7 / 8 + 0x258;
     }
     if (flg == 0) {
         s16 e = sc->unk1A - cam->unk1C;
@@ -367,16 +310,16 @@ skip:
         sc->unkA += r << 6;
     }
     if (sc->unk64 > 0xE0 && sc->unk6C > 0x20 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x40 && sc->unk78 < 0) {
-        cam->unk38 = cam->unk38 * 7 / 8;
-        if (cam->unk38 < 0x200) {
-            cam->unk38 = 0x200;
+        cam->dist = cam->dist * 7 / 8;
+        if (cam->dist < 0x200) {
+            cam->dist = 0x200;
         }
     }
     if ((s16)sc->unkA > 0 && D_800EC410.room != 7) {
         sc->unkA = 0;
     }
-    sc->unk0 = cam->unk12 + (func_8002FC40(cam->unk40) * cam->unk38 >> 12);
-    sc->unk4 = cam->unk16 + (func_8002FB70(cam->unk40) * cam->unk38 >> 12);
+    sc->unk0 = cam->at.vx + (func_8002FC40(cam->yaw) * cam->dist >> 12);
+    sc->unk4 = cam->at.vz + (func_8002FB70(cam->yaw) * cam->dist >> 12);
     sc->unk2 = sc->unk1A + (ofsB - 0x80);
     if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
         func_8004AF98(cam);
@@ -387,21 +330,21 @@ skip:
     func_8004908C(cam, 0);
     if (cam->unk35 != 0) {
         if (cam->unk36 >= 5) {
-            cam->unk38 -= 0x30;
-            if (cam->unk38 < 0x180) {
-                cam->unk38 = 0x180;
-                if (cam->unkC < (s16)sc->unk1A - 0x60) {
+            cam->dist -= 0x30;
+            if (cam->dist < 0x180) {
+                cam->dist = 0x180;
+                if (cam->eye.vy < (s16)sc->unk1A - 0x60) {
                     cam->unk52 = 8;
                 }
             }
-            cam->unk4 = cam->unk38;
+            cam->baseDist = cam->dist;
         }
-        sc->unk0 = cam->unk12 + (func_8002FC40(cam->unk40) * cam->unk38 >> 12);
-        sc->unk4 = cam->unk16 + (func_8002FB70(cam->unk40) * cam->unk38 >> 12);
+        sc->unk0 = cam->at.vx + (func_8002FC40(cam->yaw) * cam->dist >> 12);
+        sc->unk4 = cam->at.vz + (func_8002FB70(cam->yaw) * cam->dist >> 12);
         func_8004908C(cam, 1);
     }
-    if (cam->unk34 == 0 && cam->unk4 < 0x460 && cam->unk37 >= 0xD) {
-        cam->unk4 = (cam->unk4 * 3 + 0x460) / 4;
+    if (cam->unk34 == 0 && cam->baseDist < 0x460 && cam->unk37 >= 0xD) {
+        cam->baseDist = (cam->baseDist * 3 + 0x460) / 4;
     }
     if (!(D_800EC410.unk8100 & 1) && cam->unk34 == 0) {
         sc->unk0 += sc->unk68 * 3 / 2;
@@ -417,17 +360,17 @@ skip:
         sc->unk0 = sc->unk10 - (s16)sc->unk40 / 64;
         sc->unk4 = sc->unk14 - (s16)sc->unk44 / 64;
     }
-    if (cam->unk33 != 0) {
-        cam->unk12 = sc->unk10 + (s16)sc->unk40 / 16;
-        cam->unk14 = (u16)(sc->unk1A + (ofsA - 0x80));
-        cam->unk16 = sc->unk14 + (s16)sc->unk44 / 16;
+    if (cam->snap != 0) {
+        cam->at.vx = sc->unk10 + (s16)sc->unk40 / 16;
+        cam->at.vy = (u16)(sc->unk1A + (ofsA - 0x80));
+        cam->at.vz = sc->unk14 + (s16)sc->unk44 / 16;
     }
-    cam->unk12 = ((s16)sc->unk8 + cam->unk12 * 31) / 32;
-    cam->unk16 = ((s16)sc->unkC + cam->unk16 * 31) / 32;
+    cam->at.vx = ((s16)sc->unk8 + cam->at.vx * 31) / 32;
+    cam->at.vz = ((s16)sc->unkC + cam->at.vz * 31) / 32;
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40) {
-        cam->unk14 = ((s16)sc->unkA + cam->unk14 * 31) / 32;
+        cam->at.vy = ((s16)sc->unkA + cam->at.vy * 31) / 32;
     } else {
-        cam->unk14 = ((s16)sc->unkA + cam->unk14 * 15) / 16;
+        cam->at.vy = ((s16)sc->unkA + cam->at.vy * 15) / 16;
     }
     if (sc->unk64 < ((D_800EC2A0_player.stateFlags & 0xF0) == 0x50 ? 0x30 : 0x20)) {
         if (sc->unk6C < 0) {
@@ -440,38 +383,38 @@ skip:
             cam->unk5A = 0x60;
         }
     }
-    cam->unk14 += cam->unk5A;
+    cam->at.vy += cam->unk5A;
     cam->unk5A = cam->unk5A * 7 / 8;
-    if (cam->unk33 != 0) {
-        *(SVECTOR *)&cam->unkA = *(SVECTOR *)sc;
-        n.vx = cam->unk12 - cam->unkA;
+    if (cam->snap != 0) {
+        *(SVECTOR *)&cam->eye.vx = *(SVECTOR *)sc;
+        n.vx = cam->at.vx - cam->eye.vx;
         n.vy = 0;
-        n.vz = cam->unk16 - cam->unkE;
+        n.vz = cam->at.vz - cam->eye.vz;
         func_80030200(&n, &n);
-        cam->unk40 = Math_AngleXZ_80046360(-n.vx, -n.vz);
+        cam->yaw = Math_AngleXZ_80046360(-n.vx, -n.vz);
     } else {
-        cam->unkA = ((s16)sc->unk0 + cam->unkA) / 2;
-        cam->unkE = ((s16)sc->unk4 + cam->unkE) / 2;
+        cam->eye.vx = ((s16)sc->unk0 + cam->eye.vx) / 2;
+        cam->eye.vz = ((s16)sc->unk4 + cam->eye.vz) / 2;
         if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40) {
-            cam->unkC = ((s16)sc->unk2 + cam->unkC * 63) / 64;
+            cam->eye.vy = ((s16)sc->unk2 + cam->eye.vy * 63) / 64;
         } else {
-            cam->unkC = ((s16)sc->unk2 + cam->unkC * 31) / 32;
+            cam->eye.vy = ((s16)sc->unk2 + cam->eye.vy * 31) / 32;
         }
-        cam->unkC += cam->unk6C;
-        cam->unkC += cam->unk52;
+        cam->eye.vy += cam->unk6C;
+        cam->eye.vy += cam->unk52;
         cam->unk52 = cam->unk52 * 7 / 8;
     }
     if (D_800EC2FE_playerState != 0x2D) {
         func_80048F8C(cam);
     }
     {
-        s32 x = cam->unk12 - cam->unkA;
-        s32 z = cam->unk16 - cam->unkE;
+        s32 x = cam->at.vx - cam->eye.vx;
+        s32 z = cam->at.vz - cam->eye.vz;
         cam->unk1A = sc->unk10;
         cam->unk1C = sc->unk1A;
         cam->unk1E = sc->unk14;
-        cam->unk38 = func_800303E0(x * x + z * z);
+        cam->dist = func_800303E0(x * x + z * z);
     }
-    cam->unk33 = 0;
-    cam->unk44 = cam->unk40;
+    cam->snap = 0;
+    cam->unk44 = cam->yaw;
 }

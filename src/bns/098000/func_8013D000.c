@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "camera.h"
 
 typedef struct Actor {
     s8 pad0[0xA];
@@ -21,18 +22,7 @@ typedef struct Scratch {
     u16 unk14;
 } Scratch;
 
-typedef struct Cam {
-    s8 pad0[0x34];
-    s16 unk34;
-    s16 unk36;
-    s8 pad38[7];
-    u8 unk3F;
-    u8 unk40;
-    u8 pad41;
-    u8 unk42;
-} Cam;
-
-extern Cam D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 
 extern void func_8004B914(Actor *, s32, SVECTOR *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
@@ -54,14 +44,14 @@ void func_8013D000(Actor *actor) {
     d.vz = pos.vz - sc->unk14;
     if (func_80030200(&d, &d) < 0x640000) {
         D_800E6990_cameraCtl.unk42 = 1;
-        D_800E6990_cameraCtl.unk34 = -0xD2;
-        D_800E6990_cameraCtl.unk3F = 1;
-        D_800E6990_cameraCtl.unk40 = 1;
-        D_800E6990_cameraCtl.unk36 = 0x5E0;
+        D_800E6990_cameraCtl.eyeYOverride = -0xD2;
+        D_800E6990_cameraCtl.useEyeY = 1;
+        D_800E6990_cameraCtl.useDist = 1;
+        D_800E6990_cameraCtl.distOverride = 0x5E0;
     } else {
         D_800E6990_cameraCtl.unk42 = 0;
-        D_800E6990_cameraCtl.unk3F = 0;
-        D_800E6990_cameraCtl.unk40 = 0;
+        D_800E6990_cameraCtl.useEyeY = 0;
+        D_800E6990_cameraCtl.useDist = 0;
         sc->unk8 = sc->unk10;
         sc->unkA = sc->unk12 + 0x1E;
         sc->unkC = sc->unk14;

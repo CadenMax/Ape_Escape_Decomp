@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "camera.h"
 
 typedef struct Vec4s {
     s16 x;
@@ -7,40 +8,24 @@ typedef struct Vec4s {
     s16 pad;
 } Vec4s;
 
-typedef struct UnkB4E00 {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[7];
-    Vec4s unkA;
-    u8 unk12[0x81];
-    u8 unk93;
-    u8 unk94[0x1C];
-} UnkB4E00;
+extern CameraActor *D_800B4E00_cameras;
+extern CameraCtl D_800E6990_cameraCtl;
 
-typedef struct Unk800E6990 {
-    s16 unk0;
-    u16 unk2;
-} Unk800E6990;
-
-extern UnkB4E00 *D_800B4E00_cameras;
-extern Unk800E6990 D_800E6990_cameraCtl;
-
-extern void func_80047124(UnkB4E00 *, s32);
+extern void func_80047124(CameraActor *, s32);
 
 s32 func_80047204(s32 arg0, Vec4s *arg1) {
-    UnkB4E00 *base;
+    CameraActor *base;
     s32 i;
 
     base = D_800B4E00_cameras;
     for (i = 0; i < 12; i++) {
-        if (base[i].unk0 == 0) {
-            base[i].unk0 = arg0;
-            base[i].unkA = *arg1;
-            base[i].unk2 = i;
-            base[i].unk93 = 0xFF;
+        if (base[i].type == 0) {
+            base[i].type = arg0;
+            *(Vec4s *)&base[i].eye = *arg1;
+            base[i].slot = i;
+            base[i].zoneIdx = 0xFF;
             func_80047124(&base[i], arg0);
-            D_800E6990_cameraCtl.unk2++;
+            D_800E6990_cameraCtl.camCount++;
             return i;
         }
     }

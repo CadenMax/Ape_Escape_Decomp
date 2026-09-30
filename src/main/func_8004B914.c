@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "camera.h"
 
 typedef struct {
     s16 x;
@@ -8,17 +9,11 @@ typedef struct {
     s16 w;
 } Vec4s;
 
-typedef struct {
-    u8 pad0[0xA4];
-    s16 unkA4;
-    u16 unkA6;
-} Unk8004B914;
-
 extern Player D_800EC2A0_player;
 extern Vec4s D_800E6980;
-extern void func_8004B8A0(Unk8004B914 *, s32, SVECTOR *);
+extern void func_8004B8A0(CameraActor *, s32, SVECTOR *);
 
-void func_8004B914(Unk8004B914 *arg0, s32 arg1, Vec4s *arg2) {
+void func_8004B914(CameraActor *arg0, s32 arg1, Vec4s *arg2) {
     SVECTOR sp10;
 
     switch (arg1) {
@@ -27,9 +22,9 @@ void func_8004B914(Unk8004B914 *arg0, s32 arg1, Vec4s *arg2) {
         arg2->y = D_800EC2A0_player.posY - 0x80;
         arg2->z = D_800EC2A0_player.posZ;
         func_8004B8A0(arg0, 0, &sp10);
-        arg2->x += (sp10.vx * arg0->unkA4) >> 12;
-        arg2->z += (sp10.vz * arg0->unkA4) >> 12;
-        arg2->y += arg0->unkA6;
+        arg2->x += (sp10.vx * arg0->aimFwd) >> 12;
+        arg2->z += (sp10.vz * arg0->aimFwd) >> 12;
+        arg2->y += arg0->aimUp;
         break;
     case 1:
         break;

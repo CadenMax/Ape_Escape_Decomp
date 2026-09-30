@@ -1,33 +1,18 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct UnkB4E00 {
-    u8 unk0[4];
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    SVECTOR unkA;
-    SVECTOR unk12;
-    u8 unk1A[0x12];
-    s32 unk2C;
-    u8 unk30[8];
-    s32 unk38;
-    u8 unk3C[0x30];
-    s16 unk6C;
-    u8 unk6E[0x42];
-} UnkB4E00;
+#include "camera.h"
 
 extern Game D_800EC410;
 extern void func_800493F4(void);
 extern void func_8004C304(void);
 
-void func_80047124(UnkB4E00 *arg0, s32 arg1) {
-    arg0->unk6 = -0x172;
-    arg0->unk8 = -0x6E;
-    arg0->unk4 = 0x460;
-    arg0->unkA = D_800EC410.cameraEye;
-    arg0->unk12 = D_800EC410.cameraAt;
-    arg0->unk38 = 0x460;
+void func_80047124(CameraActor *arg0, s32 arg1) {
+    arg0->eyeOfsY = -0x172;
+    arg0->atOfsY = -0x6E;
+    arg0->baseDist = 0x460;
+    arg0->eye = D_800EC410.cameraEye;
+    arg0->at = D_800EC410.cameraAt;
+    arg0->dist = 0x460;
     arg0->unk2C = 0;
     arg0->unk6C = 0;
     switch (arg1) {

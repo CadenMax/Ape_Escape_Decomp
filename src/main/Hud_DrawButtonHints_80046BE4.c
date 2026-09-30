@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "camera.h"
 
 typedef struct Unk800F4E70 {
     u8 pad0[4];
@@ -14,18 +15,9 @@ typedef struct Unk800F51E0 {
     s32 unk1C;
 } Unk800F51E0;
 
-typedef struct Unk800E6990 {
-    u8 pad0[0x2F];
-    u8 unk2F;
-    u8 pad30[2];
-    u8 unk32;
-    u8 pad33[0x13];
-    u8 unk46;
-} Unk800E6990;
-
 extern Unk800F4E70 D_800F4E70;
 extern Unk800F51E0 D_800F51E0_gadgets;
-extern Unk800E6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern Game D_800EC410;
 extern s8 D_800EC392_heldGadget;
 
@@ -58,15 +50,15 @@ void Hud_DrawButtonHints_80046BE4(void) {
 
     var_s3 = 0x18;
     var_s2 = 0;
-    if (D_800E6990_cameraCtl.unk46 == 1 || D_800E6990_cameraCtl.unk32 == 1) {
+    if (D_800E6990_cameraCtl.slingshotAim == 1 || D_800E6990_cameraCtl.lookMode == 1) {
         var_s3 = 0x2D;
         var_s2 = 1;
     }
     func_80046AEC(4, 0x19, (s16) (base + 0x10), var_s2);
 
-    temp = D_800E6990_cameraCtl.unk2F;
+    temp = D_800E6990_cameraCtl.denyBlink;
     if (temp != 0) {
-        D_800E6990_cameraCtl.unk2F = temp + 0xFF;
+        D_800E6990_cameraCtl.denyBlink = temp + 0xFF;
         if (temp & 1) {
             func_80046AEC(3, 0x2D, (s16) (base + 0x12), 0);
         }

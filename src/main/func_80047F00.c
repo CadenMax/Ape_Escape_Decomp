@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "camera.h"
 
 typedef struct Scratch {
     u8 pad0[0x10];
@@ -20,16 +21,8 @@ typedef struct Obj {
     SVECTOR rot;
 } Obj;
 
-typedef struct Struct800E6990 {
-    u8 pad0[0x48];
-    u8 unk48;
-    u8 pad49[0x6C - 0x49];
-    SVECTOR unk6C;
-    SVECTOR unk74;
-} Struct800E6990;
-
 extern Obj *D_800B4E04;
-extern Struct800E6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 
 void func_80047F00(void) {
     Scratch *sp = (Scratch *)0x1F800000;
@@ -54,6 +47,6 @@ void func_80047F00(void) {
         sp->d.vy = o->v30.vy;
         sp->d.vz = o->v30.vz;
     }
-    D_800E6990_cameraCtl.unk6C = sp->a;
-    D_800E6990_cameraCtl.unk74 = sp->c;
+    D_800E6990_cameraCtl.focus = sp->a;
+    D_800E6990_cameraCtl.focusDir = sp->c;
 }

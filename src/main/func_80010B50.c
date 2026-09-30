@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "monkey.h"
 #include "player.h"
+#include "camera.h"
 
 typedef struct UnkEntry {
     s8 unk0[0x1C];
@@ -18,7 +19,7 @@ extern void *D_800A8B30;
 extern Unk8290 D_800A8290_rooms[];
 extern Monkey D_800E55C0_monkeys[];
 extern u8 D_800E6A20_zako[];
-extern u8 D_800E6990_cameraCtl[];
+extern CameraCtl D_800E6990_cameraCtl;
 extern u8 D_800E6980[];
 extern u8 D_800F51E0_gadgets[];
 extern Player D_800EC2A0_player;
@@ -47,7 +48,7 @@ s32 func_80010B50(s32 arg0) {
         i++;
         q += 0xE4;
     }
-    func_80032728(D_800E6990_cameraCtl, 0x1F);
+    func_80032728(&D_800E6990_cameraCtl, 0x1F);
     func_80032728(D_800E6980, 4);
     func_80032728(D_800F51E0_gadgets, 0x2A);
     return 0;

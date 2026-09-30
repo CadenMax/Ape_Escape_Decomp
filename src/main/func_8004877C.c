@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "pad.h"
+#include "camera.h"
 
 typedef struct Scratch {
     u8 pad0[0x10];
@@ -14,34 +15,15 @@ typedef struct Scratch {
     u16 unk44;
 } Scratch;
 
-typedef struct Actor {
-    u8 pad0[4];
-    s16 unk4;
-    u8 pad6[0x32 - 0x6];
-    u8 unk32;
-    u8 unk33;
-    u8 pad34[4];
-    s32 unk38;
-    u8 pad3C[4];
-    s32 unk40;
-} Actor;
-
-typedef struct Struct800E6990 {
-    u8 pad0[0x32];
-    u8 unk32;
-    u8 pad33[0x38 - 0x33];
-    u8 unk38;
-} Struct800E6990;
-
 extern u8 D_800E69C8;
 extern s32 D_800B4E04;
-extern Struct800E6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern Pad D_800E53E0;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern s16 func_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
-extern void func_80049614(Actor *, s32);
+extern void func_80049614(CameraActor *, s32);
 extern void func_80048768(void);
 extern void func_80048450(void);
 extern s32 Radar_CloseUpAvailable_8004690C(void);
@@ -50,11 +32,11 @@ extern void func_80047EAC(void);
 extern void func_8004B530(void);
 extern void func_80046998(s32, s32, s32);
 extern void func_80047F00(void);
-extern void func_80048D30(Actor *, u16 *, s32);
+extern void func_80048D30(CameraActor *, u16 *, s32);
 extern void func_80046990(void);
 extern void func_80060468(s32);
 
-void func_8004877C(Actor *arg0) {
+void func_8004877C(CameraActor *arg0) {
     Scratch *sp = (Scratch *)0x1F800000;
 
     if (D_800E69C8 == 1) {
@@ -66,21 +48,21 @@ void func_8004877C(Actor *arg0) {
 
     if (((D_800E53E0.changed & D_800E53E0.held) & 1) && (Radar_CloseUpAvailable_8004690C() != 0)) {
         func_80048450();
-        switch (D_800E6990_cameraCtl.unk38) {
+        switch (D_800E6990_cameraCtl.radarView) {
         case 0:
             func_80047EAC();
             if (D_800B4E04 != 0) {
-                D_800E6990_cameraCtl.unk38 = 1;
+                D_800E6990_cameraCtl.radarView = 1;
                 func_8004B530();
-                D_800E6990_cameraCtl.unk32 = 0;
+                D_800E6990_cameraCtl.lookMode = 0;
                 func_80046998(3, 0xC8, -0x3C);
                 Sound_PlaySE_800878D0(4);
                 func_80047F00();
                 func_80048D30(arg0, &sp->unk10, 0x333);
-                arg0->unk40 = Math_AngleXZ_80046360(-(s16)sp->unk40, -(s16)sp->unk44);
-                arg0->unk33 = 1;
-                arg0->unk38 = 0x460;
-                arg0->unk4 = 0x460;
+                arg0->yaw = Math_AngleXZ_80046360(-(s16)sp->unk40, -(s16)sp->unk44);
+                arg0->snap = 1;
+                arg0->dist = 0x460;
+                arg0->baseDist = 0x460;
                 arg0->unk32 = 0;
             }
             break;

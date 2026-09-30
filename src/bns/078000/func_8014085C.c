@@ -2,6 +2,7 @@
 #include "player.h"
 #include "game.h"
 #include "pad.h"
+#include "camera.h"
 
 typedef struct Obj {
     /* 0x000 */ u8 pad00[0x14];
@@ -47,11 +48,6 @@ typedef struct Obj {
 } Obj;
 
 typedef struct {
-    u8 pad[0x46];
-    u8 unk46;
-} Unk6990;
-
-typedef struct {
     u8 pad[0x24];
     u16 unk24;
 } Unk721D0;
@@ -63,7 +59,7 @@ extern SVECTOR D_800F4BF0[];
 extern MATRIX D_800E7DC0;
 extern MATRIX D_800E9D20;
 extern Pad D_800E53E0;
-extern Unk6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern u16 D_800AE9D0;
 extern s32 D_800E5538;
 extern MATRIX D_800F47F0;
@@ -131,7 +127,7 @@ void func_8014085C(void) {
     D_800EC2A0_player.unk10C = 0;
     D_800EC2A0_player.unk108 = 0;
 
-    if (D_800E6990_cameraCtl.unk46 != 1 && D_800EC2A0_player.groundY <= D_800EC2A0_player.posY) {
+    if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC2A0_player.groundY <= D_800EC2A0_player.posY) {
         ang = (-D_800E53E0.stick.b[3] + D_800E53E0.stick.b[1]) / 4;
         m.m[0][0] = func_8002FC40(ang);
         m.m[0][1] = 0;
@@ -175,7 +171,7 @@ void func_8014085C(void) {
     D_800EC2A0_player.velZ = D_800EC2A0_player.moveZ;
     D_800EC2A0_player.unk118 = D_800EC2A0_player.moveY;
     func_80030200(&v, &D_800EC2A0_player.unk68);
-    if (D_800E6990_cameraCtl.unk46 != 1) {
+    if (D_800E6990_cameraCtl.slingshotAim != 1) {
         func_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.unk68, a->unk14, 0);
         a->unk24 = D_800EC2A0_player.posX;
         a->unk28 = D_800EC2A0_player.posY;
@@ -199,7 +195,7 @@ void func_8014085C(void) {
         func_800161E0(a->unk90, &m, &D_800E7DC0);
         Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, a->unk90);
     }
-    if (a->unk8E < 5 && D_800E6990_cameraCtl.unk46 != 1) {
+    if (a->unk8E < 5 && D_800E6990_cameraCtl.slingshotAim != 1) {
         r.vx = a->unk1C + ((RAND() >> 8) + 0xFF80); r.vy = a->unk1E - (RAND() >> 9); r.vz = a->unk20 + ((RAND() >> 8) + 0xFF80);
         Effect_Spawn_80069918(7, &r);
         if (a->unk8E < 3) {
@@ -207,7 +203,7 @@ void func_8014085C(void) {
         }
     }
     if (D_800EC410.unk815A != 0xB) {
-        if (D_800E6990_cameraCtl.unk46 != 1) {
+        if (D_800E6990_cameraCtl.slingshotAim != 1) {
             if ((D_800E5538 & 0x400) && a->unk8C >= 0x1F) {
                 func_8002FB20(&D_800F47F0);
                 func_8002FB50(&D_800F47F0);
@@ -259,7 +255,7 @@ void func_8014085C(void) {
     }
     if (a->unk8E <= 0) {
         func_8007B3D4(0);
-    } else if (D_800E6990_cameraCtl.unk46 != 1 && D_800EC410.unk815A != 0xB) {
+    } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410.unk815A != 0xB) {
         msk = D_800E53E0.held & D_800E53E0.changed;
         if (msk & 0xA) {
             func_8007B3D4(0);

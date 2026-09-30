@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "camera.h"
 #include "player.h"
 
 typedef struct {
@@ -47,13 +48,6 @@ typedef struct {
     s16 unk84;
 } Unk4E30;
 
-typedef struct {
-    u8 pad0[0x32];
-    u8 unk32;
-    u8 pad33[0x46 - 0x33];
-    u8 unk46;
-} Unk6990;
-
 extern Game D_800EC410;
 extern Unk4E70 D_800F4E70;
 extern Player D_800EC2A0_player;
@@ -61,7 +55,7 @@ extern Unk51E0 D_800F51E0_gadgets;
 extern Ent *D_800B4E84;
 extern s16 D_800F5234;
 extern Unk4E30 *D_800B4E30;
-extern Unk6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern s32 D_800F4E90;
 extern void (*D_800B4E90)(s32);
 extern u8 D_800E69D6;
@@ -192,11 +186,11 @@ void func_8007B3D4(s32 arg0) {
             Gadget_Switch_8007ACC4(9, c9->heldGadget);
             c9->state = 0x80;
             c9->animFrame = 0;
-            if (D_800E6990_cameraCtl.unk46 == 1) {
+            if (D_800E6990_cameraCtl.slingshotAim == 1) {
                 func_8004B530();
             }
-            if (D_800E6990_cameraCtl.unk32 == 1) {
-                D_800E6990_cameraCtl.unk32 = 0;
+            if (D_800E6990_cameraCtl.lookMode == 1) {
+                D_800E6990_cameraCtl.lookMode = 0;
             }
             func_80032AFC(D_800B4E30->unk80);
             break;

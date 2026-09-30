@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "camera.h"
 #include "player.h"
 #include "game.h"
 
@@ -16,25 +17,8 @@ typedef struct {
     s16 pad;
 } UnkVec4s;
 
-typedef struct {
-    u8 unk0[4];       /* 0x00 */
-    s16 unk4;         /* 0x04 */
-    u8 unk6[4];       /* 0x06 */
-    UnkVec4 unkA;     /* 0x0A */
-    u8 unk12[0x1E];   /* 0x12 */
-    s8 unk30;         /* 0x30 */
-    s8 unk31;         /* 0x31 */
-    s8 unk32;         /* 0x32 */
-    s8 unk33;         /* 0x33 */
-    s32 unk34;        /* 0x34 */
-    s32 unk38;        /* 0x38 */
-    s32 unk3C;        /* 0x3C */
-    s32 unk40;        /* 0x40 */
-    u8 unk44[0x6C];   /* 0x44 */
-} UnkB4E00;
-
 extern u8 D_800E69A8;
-extern UnkB4E00 *D_800B4E00_cameras;
+extern CameraActor *D_800B4E00_cameras;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
 
@@ -43,18 +27,18 @@ extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 
 void func_80049534(void) {
     UnkVec4s sp10;
-    UnkB4E00 *p;
+    CameraActor *p;
 
     p = &D_800B4E00_cameras[D_800E69A8];
-    p->unk33 = 1;
+    p->snap = 1;
     p->unk32 = 0;
-    *(SVECTOR *)&p->unkA = D_800EC410.cameraEye;
-    p->unk30 = 0;
-    p->unk38 = 0x460;
-    p->unk4 = 0x460;
-    sp10.x = D_800EC2A0_player.posX - p->unkA.x;
+    p->eye = D_800EC410.cameraEye;
+    p->stillFrames = 0;
+    p->dist = 0x460;
+    p->baseDist = 0x460;
+    sp10.x = D_800EC2A0_player.posX - p->eye.vx;
     sp10.y = 0;
-    sp10.z = D_800EC2A0_player.posZ - p->unkA.z;
+    sp10.z = D_800EC2A0_player.posZ - p->eye.vz;
     func_80030200(&sp10, &sp10);
-    p->unk40 = Math_AngleXZ_80046360(-sp10.x, -sp10.z);
+    p->yaw = Math_AngleXZ_80046360(-sp10.x, -sp10.z);
 }

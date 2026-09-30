@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "camera.h"
 
 typedef struct Obj {
     u8 pad0[3];
@@ -29,11 +30,6 @@ typedef struct Entry {
     u8 pad14[8];
 } Entry;
 
-typedef struct Cfg {
-    u8 pad0[0x46];
-    u8 unk46;
-} Cfg;
-
 typedef struct Cam {
     u8 pad0[0x260];
     s16 unk260;
@@ -42,7 +38,7 @@ typedef struct Cam {
 } Cam;
 
 extern Entry D_800BF3C0[];
-extern Cfg D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern Cam D_800F4410;
 extern Player D_800EC2A0_player;
 
@@ -95,7 +91,7 @@ s32 func_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
         e->pos.vx = arg0->vx;
         e->pos.vy = arg0->vy;
         e->pos.vz = arg0->vz;
-        if (D_800E6990_cameraCtl.unk46 == 1) {
+        if (D_800E6990_cameraCtl.slingshotAim == 1) {
             e->pos.vx = D_800F4410.unk260;
             e->pos.vz = D_800F4410.unk264;
             e->pos.vy = D_800F4410.unk262;
@@ -111,7 +107,7 @@ s32 func_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
         switch (arg2) {
         case 4:
             Sound_PlaySE_800878D0(0x76);
-            if (D_800E6990_cameraCtl.unk46 != 1) {
+            if (D_800E6990_cameraCtl.slingshotAim != 1) {
                 Effect_Spawn_80069918(0x10B, &e->pos);
             }
             o->unk2A = 0xD04;
@@ -160,7 +156,7 @@ s32 func_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
             func_8006EDD8(arg0, 0, 0x1D6, 0);
             break;
         }
-        if (D_800E6990_cameraCtl.unk46 != 1) {
+        if (D_800E6990_cameraCtl.slingshotAim != 1) {
             func_80084C44(o, 0);
         }
         o->unk8 = &D_800EC2A0_player;

@@ -1,31 +1,14 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 type;
-    u8 pad1[0xAF];
-} Actor;
+#include "camera.h"
 
 typedef struct {
     u8 pad0[0x2C];
     s16 unk2C;
 } Thing;
 
-typedef struct {
-    Thing *thing;
-    u8 pad4[4];
-    SVECTOR delta;
-} Unk800E6998;
-
-typedef struct {
-    u8 pad0[0x3E];
-    u8 unk3E;
-    u8 pad3F[0x47 - 0x3F];
-    u8 unk47;
-} Unk800E6990;
-
-extern Unk800E6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern SVECTOR D_800E69A0;
-extern Actor *D_800B4E00_cameras;
+extern CameraActor *D_800B4E00_cameras;
 extern SVECTOR D_800F4670_cameraEye[2];
 extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800EC3F0[];
@@ -33,11 +16,11 @@ extern u8 D_800EC3F0[];
 extern void func_80047DC4(void);
 extern void func_8004BF40(void);
 extern void func_80046E08(void);
-extern void CameraScript_Run_8004C338(Actor *);
-extern void func_8004CA90(Actor *);
-extern void func_800482E0(Actor *);
-extern void func_80048474(Actor *);
-extern void func_8004877C(Actor *);
+extern void CameraScript_Run_8004C338(CameraActor *);
+extern void func_8004CA90(CameraActor *);
+extern void func_800482E0(CameraActor *);
+extern void func_80048474(CameraActor *);
+extern void func_8004877C(CameraActor *);
 extern void func_80048010(void);
 extern void Camera_UpdateShake_80048BDC(void);
 extern void func_8004D7C0(void);
@@ -52,7 +35,7 @@ extern void func_80046A98(void);
 // buttons; Slingshot / radar aware), type 3 to func_8004877C. It then produces the
 // final D_800F4670_cameraEye / D_800F4678_cameraAt.
 void Camera_Update_80047BF0(void) {
-    Actor *p;
+    CameraActor *p;
     s32 i;
     s16 dx, dy, dz;
     SVECTOR *p0;
@@ -66,7 +49,7 @@ void Camera_Update_80047BF0(void) {
     func_80046E08();
     i = 11;
     p = D_800B4E00_cameras;
-    D_800E6990_cameraCtl.unk47 = 0;
+    D_800E6990_cameraCtl.followDone = 0;
     for (; i >= 0; i--, p++) {
         if ((u32)(p->type - 4) < 2) {
             CameraScript_Run_8004C338(p);

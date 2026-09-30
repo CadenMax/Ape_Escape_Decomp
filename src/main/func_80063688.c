@@ -2,6 +2,7 @@
 #include "pad.h"
 #include "player.h"
 #include "game.h"
+#include "camera.h"
 
 typedef struct Sub0 {
     u8 pad0[6];
@@ -11,13 +12,6 @@ typedef struct Sub0 {
 typedef struct Entry {
     s8 unk0[0x4078];
 } Entry;
-
-typedef struct Unk800E6990 {
-    u8 pad0[0x32];
-    u8 unk32;
-    u8 pad33[0x46 - 0x33];
-    u8 unk46;
-} Unk800E6990;
 
 typedef struct St51E0 {
     u8 pad0[4];
@@ -61,7 +55,7 @@ typedef struct Scratch {
 
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
-extern Unk800E6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern u8 D_800E69C2;
 extern Pad D_800E53E0;
 extern SVECTOR D_800F4BF0[];
@@ -217,7 +211,7 @@ void func_80063688(void) {
     w = &D_800EC2A0_player;
     if (w->unk102 != 0) {
         shadow(w, sc);
-    } else if (D_800E6990_cameraCtl.unk32 != 1 && D_800E6990_cameraCtl.unk46 != 1) {
+    } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1) {
         if (D_800F4E8E <= 0 || !(D_800F4E8E & 1)) {
             func_80015D78(2, w->colour[0] << 4, w->colour[1] << 4, w->colour[2] << 4);
             if (*(s32 *)w->colour != *(s32 *)w->colourTarget) {
@@ -230,7 +224,7 @@ void func_80063688(void) {
         }
     }
 
-    if (D_800E6990_cameraCtl.unk32 == 1) {
+    if (D_800E6990_cameraCtl.lookMode == 1) {
         if (D_800EC392_heldGadget == 4 && D_800F51E0_gadgets.unk4 == 1) {
             D_800F51E0_gadgets.unk4 = 0;
             D_800F51E0_gadgets.unk8 = 0;
@@ -239,7 +233,7 @@ void func_80063688(void) {
     } else if (func_80068BDC() != 0) {
         func_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
         Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC1A0);
-        if (D_800E6990_cameraCtl.unk32 != 1 && (D_800E53E0.held & D_800E53E0.changed & 0x400) &&
+        if (D_800E6990_cameraCtl.lookMode != 1 && (D_800E53E0.held & D_800E53E0.changed & 0x400) &&
             D_800EC388 > 0 && D_800F52A0 == 0) {
             func_8007C678();
         }
@@ -298,7 +292,7 @@ void func_80063688(void) {
         sc->unk18 -= u->dir.vx >> 8;
         sc->unk20 -= u->dir.vz >> 8;
     }
-    if (D_800E6990_cameraCtl.unk32 != 1 && D_800E6990_cameraCtl.unk46 != 1 && u->onGround != 0) {
+    if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1 && u->onGround != 0) {
         func_8001F624(&sc->unk18, u->groundY, 0x54, *(s32 *)&u->unk104);
     }
 }

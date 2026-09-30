@@ -2,19 +2,7 @@
 #include "player.h"
 #include "game.h"
 #include "pad.h"
-
-typedef struct Actor {
-    u8 pad0[0xC];
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    u8 pad18[0x38 - 0x18];
-    s32 unk38;
-    u8 pad3C[0xB0 - 0x3C];
-} Actor;
+#include "camera.h"
 
 typedef struct {
     u16 unk0;
@@ -30,35 +18,23 @@ typedef struct {
     u16 unk1A;
 } Scratch;
 
-typedef struct {
-    u8 pad0[0x6];
-    u16 unk6;
-    u8 pad8[0x18 - 0x8];
-    u8 unk18;
-    u8 pad19[0x32 - 0x19];
-    u8 unk32;
-    u8 unk33;
-    u8 pad34[0x46 - 0x34];
-    u8 unk46;
-} Struct800E6990;
-
-extern Struct800E6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern Pad D_800E53E0;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
-extern Actor *D_800B4E00_cameras;
+extern CameraActor *D_800B4E00_cameras;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_80048D30(Actor *, u16 *, s32);
-extern void func_8004B5B0(s32, Actor *);
-extern void func_80047578(Actor *, s32, s32, s32);
-extern void func_80047484(Actor *, s32, s32, s32);
+extern void func_80048D30(CameraActor *, u16 *, s32);
+extern void func_8004B5B0(s32, CameraActor *);
+extern void func_80047578(CameraActor *, s32, s32, s32);
+extern void func_80047484(CameraActor *, s32, s32, s32);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern void func_8004AF98(Actor *);
+extern void func_8004AF98(CameraActor *);
 
-void func_8004ACA4(Actor *actor) {
+void func_8004ACA4(CameraActor *actor) {
     MATRIX sp10;
     Scratch *sp = (Scratch *)0x1F800000;
     s32 var_s6;
@@ -68,14 +44,14 @@ void func_8004ACA4(Actor *actor) {
     s16 limit;
     s16 temp;
 
-    if (D_800E6990_cameraCtl.unk46 == 1) {
-        D_800E6990_cameraCtl.unk32 = 0;
+    if (D_800E6990_cameraCtl.slingshotAim == 1) {
+        D_800E6990_cameraCtl.lookMode = 0;
     }
-    if (D_800E6990_cameraCtl.unk6 != 2) {
-        func_80048D30(actor, &sp->unk10, actor->unk38);
-        actor->unk14 = sp->unk1A - 0x12C;
-        actor->unkC = sp->unk1A - 0x12C;
-        actor->unk38 = (actor->unk38 + 0xE00) / 8;
+    if (D_800E6990_cameraCtl.curType != 2) {
+        func_80048D30(actor, &sp->unk10, actor->dist);
+        actor->at.vy = sp->unk1A - 0x12C;
+        actor->eye.vy = sp->unk1A - 0x12C;
+        actor->dist = (actor->dist + 0xE00) / 8;
         return;
     }
 
@@ -99,14 +75,14 @@ void func_8004ACA4(Actor *actor) {
     func_80030200(&D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
 
     temp = D_800EC2A0_player.posX + D_800EC2A0_player.dir.vx / 2;
-    actor->unk12 = temp;
+    actor->at.vx = temp;
     sp->unk8 = temp;
 
     temp = D_800EC2A0_player.posZ + D_800EC2A0_player.dir.vz / 2;
-    actor->unk16 = temp;
+    actor->at.vz = temp;
     sp->unkC = temp;
 
-    pitch = actor->unk14 + D_800E53E0.stick.b[3] * 2;
+    pitch = actor->at.vy + D_800E53E0.stick.b[3] * 2;
     if (D_800E53E0.held & 0x1000) {
         pitch += 0x100;
     }
@@ -115,15 +91,15 @@ void func_8004ACA4(Actor *actor) {
     }
     sp->unkA = pitch;
 
-    limit = actor->unkC + 0x400;
-    if (D_800E6990_cameraCtl.unk46 != 1) {
-        limit = actor->unkC + 0x734;
+    limit = actor->eye.vy + 0x400;
+    if (D_800E6990_cameraCtl.slingshotAim != 1) {
+        limit = actor->eye.vy + 0x734;
     }
     if (limit < (s16)sp->unkA) {
         sp->unkA = limit;
     }
-    if ((s16)sp->unkA < actor->unkC - 0xABC) {
-        sp->unkA = actor->unkC - 0xABC;
+    if ((s16)sp->unkA < actor->eye.vy - 0xABC) {
+        sp->unkA = actor->eye.vy - 0xABC;
     }
 
     sp->unk0 = D_800EC2A0_player.posX;
@@ -133,13 +109,13 @@ void func_8004ACA4(Actor *actor) {
     func_80047484(actor, 4, 3, 4);
 
     D_800E6990_cameraCtl.unk33 = 0;
-    func_80048D30(&D_800B4E00_cameras[D_800E6990_cameraCtl.unk18], &sp->unk10, 0x333);
+    func_80048D30(&D_800B4E00_cameras[D_800E6990_cameraCtl.followCam], &sp->unk10, 0x333);
 
     if (D_800EC410.unk8158 == 1) {
         func_8004B5B0(2, actor);
         return;
     }
-    if (D_800E6990_cameraCtl.unk46 == 1) {
+    if (D_800E6990_cameraCtl.slingshotAim == 1) {
         func_8004AF98(actor);
     }
 }

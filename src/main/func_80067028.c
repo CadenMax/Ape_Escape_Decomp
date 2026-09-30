@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "camera.h"
 
 typedef struct {
     s32 unk0;
@@ -19,15 +20,6 @@ typedef struct {
 } Scr;
 
 typedef struct {
-    u8 pad0[0x32];
-    u8 unk32;
-    u8 pad33[0x38 - 0x33];
-    u8 unk38;
-    u8 pad39[0x46 - 0x39];
-    u8 unk46;
-} Unk6990;
-
-typedef struct {
     u16 unk0;
     u16 unk2;
 } Pair;
@@ -37,7 +29,7 @@ extern Player D_800EC2A0_player;
 extern s16 D_800F4E8E;
 extern u8 D_800EC390;
 extern Game D_800EC410;
-extern Unk6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern u8 D_800EC38F;
 extern s16 D_800EC388;
 extern s32 D_800B0344[];
@@ -69,7 +61,7 @@ s32 func_80067028(void) {
     Scr *scr = (Scr *)0x1F800000;
     Player *c;
     Obj *o;
-    Unk6990 *m;
+    CameraCtl *m;
     s32 n;
     s32 t;
     u16 s5;
@@ -158,13 +150,13 @@ s32 func_80067028(void) {
     m = &D_800E6990_cameraCtl;
     s5 = o->unk26;
     s6 = o->unk24;
-    if (m->unk38 == 1) {
+    if (m->radarView == 1) {
         func_80048768();
     }
-    if (m->unk46 == 1) {
+    if (m->slingshotAim == 1) {
         func_8004B530();
     }
-    if (m->unk32 == 1) {
+    if (m->lookMode == 1) {
         func_80048450();
     }
     switch (s6 & 0xFF00) {

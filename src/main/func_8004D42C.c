@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "camera.h"
 
 typedef struct {
     s16 x;
@@ -23,28 +24,16 @@ typedef struct {
     u8 unk2B;
 } StructB8D80;
 
-typedef struct Actor {
-    u8 pad0[4];
-    s16 unk4;
-    u8 pad6[0x32 - 0x6];
-    u8 unk32;
-    u8 unk33;
-    u8 pad34[4];
-    s32 unk38;
-    u8 pad3C[4];
-    s32 unk40;
-} Actor;
-
 extern StructB8D80 D_800B8D80;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
-extern Actor *D_800B4E00_cameras;
+extern CameraActor *D_800B4E00_cameras;
 extern u8 D_800E69A8;
 
 extern void func_800A3820(void *, s32, s32);
 extern void EventCam_Start_8004D3BC(s32);
 extern void func_800469B0(s32 arg0);
-extern void func_80048D30(Actor *, u16 *, s32);
+extern void func_80048D30(CameraActor *, u16 *, s32);
 extern void func_8005DD48(void);
 
 void func_8004D42C(void) {
@@ -67,13 +56,13 @@ void func_8004D42C(void) {
                     D_800B8D80.unk22 = 0;
                 } else {
                     D_800EC410.unk8100 = 0;
-                    func_80048D30((Actor *)((u8 *)D_800B4E00_cameras + D_800E69A8 * 176), (u16 *)&sp18, 0x333);
+                    func_80048D30(&D_800B4E00_cameras[D_800E69A8], (u16 *)&sp18, 0x333);
                     func_8005DD48();
                     return;
                 }
             } else if (D_800B8D80.unk24 == 0) {
                 D_800EC410.unk8100 = 0;
-                func_80048D30((Actor *)((u8 *)D_800B4E00_cameras + D_800E69A8 * 176), (u16 *)&sp18, 0x333);
+                func_80048D30(&D_800B4E00_cameras[D_800E69A8], (u16 *)&sp18, 0x333);
                 return;
             }
         }

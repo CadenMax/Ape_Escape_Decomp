@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "player.h"
-
-typedef struct {
-    u8 pad0[0x6C];
-    SVECTOR unk6C;
-    SVECTOR unk74;
-} UnkE6990;
+#include "camera.h"
 
 typedef struct {
     u8 pad0[0x18];
@@ -21,7 +16,7 @@ typedef struct {
 } Scratch;
 
 extern Player D_800EC2A0_player;
-extern UnkE6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 
 extern void func_800154FC(Player *, SVECTOR *);
 
@@ -38,6 +33,6 @@ void func_80047DC4(void) {
     sp->unk6C = D_800EC2A0_player.moveY;
     sp->unk70 = D_800EC2A0_player.moveZ;
     sp->unk2C = D_800EC2A0_player.groundY;
-    D_800E6990_cameraCtl.unk6C = *(SVECTOR *)0x1F800010;
-    D_800E6990_cameraCtl.unk74 = *(SVECTOR *)0x1F800040;
+    D_800E6990_cameraCtl.focus = *(SVECTOR *)0x1F800010;
+    D_800E6990_cameraCtl.focusDir = *(SVECTOR *)0x1F800040;
 }

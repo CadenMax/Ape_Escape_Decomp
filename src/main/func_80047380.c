@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "camera.h"
 
 typedef struct {
     s16 unk0;
@@ -6,17 +7,6 @@ typedef struct {
     s16 unk4;
     s16 unk6;
 } Vec8;
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-} Struct80047380;
 
 typedef struct {
     char pad0[0x10];
@@ -35,15 +25,15 @@ typedef struct {
 extern void func_800A3820(void *, s32, s32);
 extern void func_80030200(Vec8 *, Vec8 *);
 
-s32 func_80047380(Struct80047380 *arg0) {
+s32 func_80047380(CameraActor *arg0) {
     Vec8 sp10;
     Vec8 sp18;
     s32 p0;
     s32 p1;
 
     func_800A3820(&sp18, 0, 8);
-    sp18.unk0 = SCRATCH->unk10 - arg0->unkA;
-    sp18.unk4 = SCRATCH->unk14 - arg0->unkE;
+    sp18.unk0 = SCRATCH->unk10 - arg0->eye.vx;
+    sp18.unk4 = SCRATCH->unk14 - arg0->eye.vz;
     sp10 = sp18;
     func_80030200(&sp10, &sp10);
     p0 = (s16)SCRATCH->unk40 * sp10.unk0;

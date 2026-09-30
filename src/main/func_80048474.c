@@ -2,42 +2,15 @@
 #include "player.h"
 #include "game.h"
 #include "pad.h"
-
-typedef struct Actor {
-    u8 pad0[4];
-    s16 unk4;
-    u8 pad6[0x32];
-    s32 unk38;
-} Actor;
-
-typedef struct Entity {
-    u8 pad0[0x32];
-    u8 unk32;
-    u8 pad33[0x4E];
-    u8 unk81;
-    u8 pad82[0x2E];
-} Entity;
-
-typedef struct Unk800E6990 {
-    u8 pad0[0x18];
-    u8 unk18;
-    u8 pad19[0x19];
-    u8 unk32;
-    u8 pad33[0xB];
-    u8 unk3E;
-    u8 pad3F[2];
-    u8 unk41;
-    u8 pad42[4];
-    u8 unk46;
-} Unk800E6990;
+#include "camera.h"
 
 extern u8 D_800E69C2;
 extern u8 D_800E69D6;
 extern Pad D_800E53E0;
-extern Unk800E6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
-extern Entity *D_800B4E00_cameras;
+extern CameraActor *D_800B4E00_cameras;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80048768(void);
@@ -48,18 +21,18 @@ extern void func_800489AC(void);
 extern s32 func_8004D124(void);
 extern void func_8004B4D8(void);
 extern void func_800483B8(void);
-extern void func_80047674(Entity *);
-extern void func_8004ACA4(Actor *);
+extern void func_80047674(CameraActor *);
+extern void func_8004ACA4(CameraActor *);
 
-void func_80048474(Actor *arg0) {
-    Entity *ent;
+void func_80048474(CameraActor *arg0) {
+    CameraActor *ent;
     s32 state;
     s32 anim;
 
     if (D_800E69C2 == 1) {
         if (D_800E53E0.held & D_800E53E0.changed & 5) {
             func_80048450();
-            arg0->unk38 = arg0->unk4;
+            arg0->dist = arg0->baseDist;
             func_80048768();
             Sound_PlaySE_800878D0(5);
         }
@@ -113,12 +86,12 @@ void func_80048474(Actor *arg0) {
             }
         }
         if (D_800E53E0.held & D_800E53E0.changed & 4) {
-            if (D_800E6990_cameraCtl.unk46 == 1) {
+            if (D_800E6990_cameraCtl.slingshotAim == 1) {
                 func_8004B530();
-            } else if (D_800E6990_cameraCtl.unk32 != 1 && D_800E6990_cameraCtl.unk3E == 0 &&
-                       D_800E6990_cameraCtl.unk41 == 0 && D_800EC410.unk8158 != 1 &&
+            } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.unk3E == 0 &&
+                       D_800E6990_cameraCtl.forced == 0 && D_800EC410.unk8158 != 1 &&
                        func_8005DCA8() != 0) {
-                ent = &D_800B4E00_cameras[D_800E6990_cameraCtl.unk18];
+                ent = &D_800B4E00_cameras[D_800E6990_cameraCtl.followCam];
                 if (ent->unk32 < 0xF) {
                     func_80047674(ent);
                     ent->unk81 = 0;

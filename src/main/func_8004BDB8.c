@@ -1,38 +1,21 @@
 #include "ctx.h"
+#include "camera.h"
 
-typedef struct {
-    u16 unk0;
-    u16 flags;
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 w;
-    s16 h;
-    s16 d;
-    u8 pad10[0x20];
-} Entry;
-
-typedef struct {
-    u16 count;
-    u8 pad2[0x4A];
-    Entry *entries;
-} Unk800E6990;
-
-extern Unk800E6990 D_800E6990_cameraCtl;
+extern CameraCtl D_800E6990_cameraCtl;
 
 s32 func_8004BDB8(SVECTOR *p) {
     SVECTOR v[4];
-    Entry *e;
+    CameraZone *e;
     s32 i;
     s16 x, y, z;
     s16 hw, hh, hd;
     s16 x0, x1, y0, y1, z0, z1;
 
-    e = D_800E6990_cameraCtl.entries;
-    if (D_800E6990_cameraCtl.count == 0) {
+    e = D_800E6990_cameraCtl.zones;
+    if (D_800E6990_cameraCtl.zoneCount == 0) {
         return -1;
     }
-    for (i = 0; i < D_800E6990_cameraCtl.count; i++) {
+    for (i = 0; i < D_800E6990_cameraCtl.zoneCount; i++) {
         if ((e[i].flags & 0x6000) == 0x6000) {
             continue;
         }
