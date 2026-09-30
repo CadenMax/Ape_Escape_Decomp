@@ -23,5 +23,5 @@ void Monkey_StartIdle_80036320(void) {
     p = D_800B4DC8_curMonkey;
     len = D_800B4DB0[p->id].unkA;
     p->flags.w &= 0xFFF7FFFF;
-    p->unk9A = (len * 2) - ((val * 2) % len);
+    p->idleWait = (len * 2) - ((val * 2) % len);
 }

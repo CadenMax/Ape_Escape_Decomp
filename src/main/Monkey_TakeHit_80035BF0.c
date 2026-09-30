@@ -38,9 +38,9 @@ void Monkey_TakeHit_80035BF0(s16 arg0) {
     }
     Monkey_SetAction_80033240(arg0);
     if (arg0 == 0x30) {
-        D_800B4DC8_curMonkey->unkE2 = 0x5A;
+        D_800B4DC8_curMonkey->hitCooldown = 0x5A;
     } else {
-        D_800B4DC8_curMonkey->unkE2 = 0x1E;
+        D_800B4DC8_curMonkey->hitCooldown = 0x1E;
     }
     D_800B4DC8_curMonkey->unk124 = 0x78;
     D_800B4DC8_curMonkey->contact = 0;

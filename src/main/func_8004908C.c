@@ -32,21 +32,21 @@ void func_8004908C(CameraActor *arg0, s32 arg1) {
     temp_v0 = Ground_GetHeight_80043420(arg0->eye.vx + ((sp10.vx * var_s0) >> 11), arg0->eye.vy,
                             arg0->eye.vz + ((sp10.vz * var_s0) >> 11));
     if (temp_s0 < sc->unk2 - 0x100 || temp_v0 < sc->unk2 - 0x100) {
-        if (arg1 != 0 && arg0->unk34 == 0) {
-            arg0->yaw = arg0->unk44;
+        if (arg1 != 0 && arg0->swingTimer == 0) {
+            arg0->yaw = arg0->prevYaw;
         }
-        arg0->unk37 = 0;
-        if (arg0->unk36 < 0xFF) {
-            arg0->unk36++;
+        arg0->clearFrames = 0;
+        if (arg0->blockFrames < 0xFF) {
+            arg0->blockFrames++;
         }
-        arg0->unk35 = 6;
+        arg0->blockHold = 6;
     } else {
-        if (arg0->unk35 == 0) {
-            arg0->unk36 = 0;
+        if (arg0->blockHold == 0) {
+            arg0->blockFrames = 0;
         }
         if (arg0->stillFrames == 0) {
-            if (arg0->unk37 < 0xFF) {
-                arg0->unk37++;
+            if (arg0->clearFrames < 0xFF) {
+                arg0->clearFrames++;
             }
         }
     }

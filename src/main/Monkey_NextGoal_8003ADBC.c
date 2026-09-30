@@ -77,7 +77,7 @@ void Monkey_NextGoal_8003ADBC(void) {
         D_800B4DC8_curMonkey->goalNode = (s32)Monkey_Rand_80032E50() % D_800B4DD8;
     }
     D_800B4DC0[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
-    D_800B4DC8_curMonkey->unkEE = 1;
+    D_800B4DC8_curMonkey->spreadCount = 1;
     if (D_800AEC39 != 0) {
         func_800A3800(D_800A4A68, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);
     }

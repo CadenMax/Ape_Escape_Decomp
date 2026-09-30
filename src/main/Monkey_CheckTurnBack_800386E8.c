@@ -65,11 +65,11 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
         return 1;
     }
     p = D_800B4DC8_curMonkey;
-    if (p->nodeHistory[0] == p->unkEC) {
+    if (p->nodeHistory[0] == p->avoidNode) {
         Monkey_ReverseEdge_800386B4();
         return 1;
     }
-    if (p->nodeHistory[1] == p->unkEC) {
+    if (p->nodeHistory[1] == p->avoidNode) {
         return 1;
     }
     if (Monkey_HasLink_80038628(p->nodeHistory[0], p->nodeHistory[1]) == 0) {

@@ -34,13 +34,13 @@ typedef struct CameraScriptRef {
 
 typedef struct CameraCtl {
     u16 zoneCount;          // 0x00 number of CameraZones
-    u16 camCount;           // 0x02 live camera actors (func_80047204 ++, func_800472B0 --)
-    u16 curIdx;             // 0x04 camera actor driving the view (func_80046DCC)
+    u16 camCount;               // 0x02 live camera actors (Camera_Create ++, Camera_Free --)
+    u16 curIdx;                 // 0x04 camera actor driving the view (Camera_SetCurrent_80046DCC)
     u16 curType;            // 0x06 its type (D_800E6996)
-    struct CameraActor *cur; // 0x08 &D_800B4E00_cameras[curIdx]; func_80048010 reads its eye/at
-    u8 zoneDelay;           // 0x0C zone-change debounce (func_8004BF40)
+    struct CameraActor *cur;    // 0x08 &D_800B4E00_cameras[curIdx]; Camera_Blend reads its eye/at
+    u8 zoneDelay;               // 0x0C zone-change debounce (Camera_UpdateZone_8004BF40)
     u8 zone;                // 0x0D zone Spike is in, 0xFF = none (D_800E699D)
-    u8 selIdx;              // 0x0E camera chosen by func_80046E08
+    u8 selIdx;                  // 0x0E camera chosen by Camera_Select_80046E08
     u8 selKind;             // 0x0F its kind (1 follow, 2 look, 3 radar, 4/5 zone camera)
     SVECTOR shift;          // 0x10 added to eye and at once, then cleared (Camera_Update; D_800E69A0)
     u8 followCam;           // 0x18 type-1 follow camera (D_800E69A8)
@@ -49,31 +49,31 @@ typedef struct CameraCtl {
     u8 zoneCam;             // 0x1B the zone's camera, 0xFF = none (D_800E69AB)
     SVECTOR fromEye;        // 0x1C eye when the camera switched (blend start)
     SVECTOR fromAt;         // 0x24 at when the camera switched
-    s16 geomScreen;         // 0x2C passed to SetGeomScreen (func_80046DA0; 0x148)
-    u8 blendMode;           // 0x2E how blend decays (func_80048010; 3 = cut)
+    s16 geomScreen;             // 0x2C passed to SetGeomScreen (Camera_SetGeomScreen_80046DA0; 0x148)
+    u8 blendMode;               // 0x2E how blend decays (Camera_Blend_80048010: 0 linear, 1 7/8, 2 3/4, 3 cut)
     u8 denyBlink;           // 0x2F 12 when a view change is refused; HUD blinks while it counts down
-    u16 blend;              // 0x30 0x80 = all fromEye/fromAt, 0 = all the camera (func_80048010)
-    u8 lookMode;            // 0x32 1 = L1 look view (func_800483B8; D_800E69C2)
-    u8 unk33;               // 0x33
+    u16 blend;                  // 0x80 = all fromEye/fromAt, 0 = all the camera (Camera_Blend_80048010)
+    u8 lookMode;                // 0x32 1 = look view (Camera_EnterLook_800483B8; D_800E69C2)
+    u8 unk33;                   // 0x33 cleared by Camera_InitRoom and every frame by Camera_FirstPerson; nothing reads it
     s16 eyeYOverride;       // 0x34 replaces the follow camera's eyeOfsY when useEyeY
     s16 distOverride;       // 0x36 replaces the follow camera's baseDist when useDist
-    u8 radarView;           // 0x38 1 = Monkey Radar close-up (func_8004877C; D_800E69C8)
+    u8 radarView;               // 0x38 1 = Monkey Radar close-up (Camera_UpdateRadar_8004877C; D_800E69C8)
     u8 pad39;
-    u8 flashCount;          // 0x3A frames of screen flash left (func_80046998 / func_80046A98)
-    u8 flashLevel;          // 0x3B passed to func_800469B0 (full-screen prim)
+    u8 flashCount;              // 0x3A frames of screen darken left (Camera_StartFlash / Camera_UpdateFlash)
+    u8 flashLevel;              // 0x3B passed to Screen_Darken_800469B0 (subtractive full-screen TILE)
     s8 flashStep;           // 0x3C added to flashLevel each frame
     u8 pad3D;
-    u8 unk3E;               // 0x3E nonzero skips the zone check (func_8004BC10 sets it)
+    u8 locked;                  // 0x3E 1 = stage-clear shot: skips the zone check, and refuses look mode and recenter (func_8004BC10 sets it; Camera_InitRoom clears)
     u8 useEyeY;             // 0x3F eyeYOverride is active (camera script op 3)
     u8 useDist;             // 0x40 distOverride is active (camera script op 4)
     u8 forced;              // 0x41 a scripted camera was forced (func_8004BC10/BC7C/BCBC)
-    u8 unk42;               // 0x42 forces the follow camera (D_800E69D2)
-    u8 unk43;               // 0x43
-    u8 unk44;               // 0x44
+    u8 forceFollow;             // 0x42 1 = select the follow camera over the zone camera (Camera_ForceFollow_8004B5A0, stage camera hooks); Camera_UpdateZone clears (D_800E69D2)
+    u8 unk43;                   // 0x43 only cleared (Camera_InitRoom); nothing reads it
+    u8 unk44;                   // 0x44 only cleared (Camera_InitRoom); nothing reads it
     u8 pad45;
-    u8 slingshotAim;        // 0x46 1 = Slingshot targeting view (func_8004B4D8; D_800E69D6)
-    u8 followDone;          // 0x47 the follow camera already ran this frame (func_80049614)
-    u8 unk48;               // 0x48 probably "radar target is high" (func_80047F00)
+    u8 slingshotAim;            // 0x46 1 = Slingshot targeting view (Camera_StartSlingshotAim_8004B4D8; D_800E69D6)
+    u8 followDone;              // 0x47 the follow camera already ran this frame (Camera_FollowStep_80049614; Camera_Update clears)
+    u8 unk48;                   // 0x48 1 = the radar target's height (+0x46) is negative: its focus is 0x180 lower, and the radar follow step uses eye offset 0 / look-at offset -0x8C (Camera_FocusRadarTarget, Camera_FollowStep)
     u8 pad49[3];
     CameraZone *zones;      // 0x4C
     s32 tblBase;            // 0x50 Game.cameraTable: base of the table scripts
@@ -81,10 +81,10 @@ typedef struct CameraCtl {
     CameraScriptRef *tblList;  // 0x58 Game.cameraTable + 8
     CameraScriptRef *dataList; // 0x5C dataBase + 8 bytes
     u8 *eventCams;          // 0x60 32-byte event cameras (EventCam_Start)
-    u8 *seqCams;            // 0x64 32-byte entries played in order (func_8004D75C / func_8004D7C0; D_800E69F4)
+    u8 *seqCams;                // 0x64 32-byte entries played in order: the stage intro fly-through (EventCam_StartSequence / EventCam_UpdateSequence; D_800E69F4)
     u16 eventCamCount;      // 0x68
     u16 seqCamCount;        // 0x6A
-    SVECTOR focus;          // 0x6C point the cameras track (Spike, or the radar target: func_80047DC4 / func_80047F00)
+    SVECTOR focus;              // 0x6C point the cameras track (Spike, or the radar target: Camera_FocusSpike / Camera_FocusRadarTarget)
     SVECTOR focusDir;       // 0x74 facing of that point
 } CameraCtl;                // 0x7C: func_80010B50 clears 0x1F words; D_800E6A10_camShake is at +0x80
 
@@ -95,60 +95,60 @@ typedef struct CameraCtl {
 typedef struct CameraActor {
     u8 type;                // 0x00 0 = free
     u8 unk1;                // 0x01
-    u8 slot;                // 0x02 own index (func_80047204); script op 2 frees it
-    u8 unk3;                // 0x03 nonzero hands motion to func_8004D8A0 (script op 23)
+    u8 slot;                    // 0x02 own index (Camera_Create_80047204); script op 2 frees it
+    u8 motionHook;              // 0x03 nonzero: Camera_MoveScripted calls D_800AF220[motionHook](cam) instead of its own motion (script op 23)
     s16 baseDist;           // 0x04 default distance (0x460)
     s16 eyeOfsY;            // 0x06 eye height above the focus (-0x172)
     s16 atOfsY;             // 0x08 look-at height above the focus (-0x6E)
     SVECTOR eye;            // 0x0A camera position
     SVECTOR at;             // 0x12 look-at point
-    s16 unk1A;              // 0x1A probably the last focus position (func_80048DF0)
-    s16 unk1C;              // 0x1C
-    s16 unk1E;              // 0x1E
+    s16 lastFocusX;             // 0x1A focus x at the last follow step; stillFrames counts while unchanged
+    s16 lastFocusY;             // 0x1C Spike's (or the radar target's) y at the last follow step
+    s16 lastFocusZ;             // 0x1E focus z at the last follow step
     u8 pad20[0xC];
     s32 unk2C;              // 0x2C
-    u8 stillFrames;         // 0x30 frames the focus hasn't moved (func_80048DF0)
-    u8 unk31;               // 0x31
-    u8 unk32;               // 0x32 probably a re-centre timer (0x18 in func_80047674)
-    u8 snap;                // 0x33 nonzero = switch to this camera with a cut (func_80046E08)
-    u8 unk34;               // 0x34
-    u8 unk35;               // 0x35
-    u8 unk36;               // 0x36
-    u8 unk37;               // 0x37
+    u8 stillFrames;             // 0x30 frames the focus hasn't moved (Camera_TrackFocus vs lastFocus; radar: target velocity zero)
+    u8 moveFrames;              // 0x31 frames the focus is moving (follow: left stick leftMag > 0x64; radar: target velocity nonzero); gates the auto swing-behind
+    u8 recenterTimer;           // 0x32 frames of the swing behind Spike (0x18, Camera_StartRecenter); ends early when within 0xB of the target
+    u8 snap;                    // 0x33 nonzero = switch to this camera with a cut (Camera_Select); the follow step then places eye/at directly and clears it
+    u8 swingTimer;              // 0x34 frames (5 or 8) after the eye hits terrain: yawDiff decays 15/16 per frame, and d-pad yaw, the baseDist restore and the velocity lead are held off
+    u8 blockHold;               // 0x35 frames (6) left after the ground between eye and focus rose over 0x100 above the eye target; while nonzero the follow camera re-probes and pulls in
+    u8 blockFrames;             // 0x36 frames the eye-to-focus ground probe was blocked (capped 0xFF); >= 5 pulls dist in by 0x30 to 0x180 and copies it to baseDist
+    u8 clearFrames;             // 0x37 frames the probe found no block while the focus moves (capped 0xFF); >= 0xD eases baseDist back to 0x460
     s32 dist;               // 0x38 distance from the focus (orbit radius in script mode 5)
     s32 unk3C;              // 0x3C
     s32 yaw;                // 0x40 heading around the focus (Math_AngleXZ)
-    s32 unk44;              // 0x44
-    s32 facing;             // 0x48 heading behind the focus direction (func_80048DF0)
+    s32 prevYaw;                // 0x44 yaw at the end of the last follow step; a blocked second probe restores it
+    s32 facing;                 // 0x48 heading behind the focus direction (Camera_TrackFocus_80048DF0)
     s32 yawDiff;            // 0x4C yaw - facing, wrapped to +-0x800
     u8 pad50[2];
-    s16 unk52;              // 0x52
+    s16 eyeNudgeY;              // 0x52 eye y added each follow step, decaying 7/8 (set from Spike's step up/down, or 8 when pulled in close)
     u8 pad54[6];
-    s16 unk5A;              // 0x5A
+    s16 atNudgeY;               // 0x5A look-at y added each follow step, decaying 7/8, capped 0x60
     u8 pad5C[4];
-    s32 unk60;              // 0x60 probably the focus turn rate (cross of old/new focusDir)
-    SVECTOR unk64;          // 0x64 previous focusDir (func_80048DF0)
-    s16 unk6C;              // 0x6C
-    s16 unk6E;              // 0x6E
-    s32 unk70;              // 0x70
-    s32 unk74;              // 0x74
+    s32 turnRate;               // 0x60 cross product of focusDir with last frame's (>>12): how fast the focus turns; the auto swing-behind needs |turnRate| < 0x640
+    SVECTOR prevFocusDir;       // 0x64 focusDir as of the last Camera_TrackFocus
+    s16 padEyeY;                // 0x6C eye y added per frame from d-pad up/down or the radar left stick (+-0x30, clamped to the focus y band)
+    s16 padYaw;                 // 0x6E yaw added per frame from d-pad left/right or the radar left stick (+-0x22)
+    s32 recenterYaw;            // 0x70 yaw during a recenter, eased 7/8 toward recenterTo each frame
+    s32 recenterTo;             // 0x74 recenter target yaw (facing when it started)
     u8 pad78[8];
-    u8 unk80;               // 0x80
-    u8 unk81;               // 0x81
+    u8 rcSwing;                 // 0x80 RC Car view: how fast the follow camera swings behind (0, or 0x10-0x28 from the car's screen depth)
+    u8 rcAim;                   // 0x81 1 = RC Car view turns focusDir toward the car (set on gadget switch / rightMag > 20, cleared by recenter)
     u8 pad82[2];
     s16 *script;            // 0x84 camera script program counter (CameraScript_Run)
     s16 timer;              // 0x88 frames left; nonzero pauses the script
     s16 duration;           // 0x8A timer's start value
     s16 orbitSpeed;         // 0x8C angle step in script mode 5
-    u8 zoneMode;            // 0x8E zone flags bits 13-14 (func_8004BAF8); 1 = kind 5
+    u8 zoneMode;                // 0x8E zone flags bits 13-14 (Camera_SetScript_8004BAF8); 1 = kind 5
     u8 unk8F;               // 0x8F
-    u8 mode;                // 0x90 script motion mode (func_8004CA90: 2, 5, 7, 8, 9)
-    u8 aim;                 // 0x91 focus source for func_8004B914 (0 Spike, 1 none, 2 zone point)
-    u8 unk92;               // 0x92 script ops 14/15
+    u8 mode;                    // 0x90 script motion mode (Camera_MoveScripted_8004CA90: 2, 5, 7, 8, 9)
+    u8 aim;                     // 0x91 focus source for Camera_GetAimPoint_8004B914 (0 Spike, 1 none, 2 zone point)
+    u8 unk92;                   // 0x92 script op 14 = 0, op 15 = 1; Camera_InitScripted clears; nothing reads it
     u8 zoneIdx;             // 0x93 zone that owns this camera, 0xFF = none
     SVECTOR ofs;            // 0x94 direction / offset for modes 7-9
     SVECTOR vel;            // 0x9C per-frame step (mode 7; mode 5 uses vx for dist, vy for height)
-    s16 aimFwd;             // 0xA4 aim distance ahead of Spike (func_8004B914; script op 13)
+    s16 aimFwd;                 // 0xA4 aim distance ahead of Spike (Camera_GetAimPoint_8004B914; script op 13)
     s16 aimUp;              // 0xA6 aim height
     SVECTOR anchor;         // 0xA8 fixed point for modes 8/9
 } CameraActor;

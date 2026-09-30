@@ -105,9 +105,9 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
             }
         } else {
             p = D_800B4DC8_curMonkey;
-            if (p->unk94 > 0 && D_800B4DB0[p->id].unk4 != 0) {
+            if (p->turnSteps > 0 && D_800B4DB0[p->id].unk4 != 0) {
                 func_800300D0((s16 *)&p->mat, (s16 *)&p->dir, (s16 *)&p->dir);
-                D_800B4DC8_curMonkey->unk94--;
+                D_800B4DC8_curMonkey->turnSteps--;
             }
         }
         if (D_800B4DC8_curMonkey->edgeFlags & 2) {

@@ -24,8 +24,8 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
     if (o->timer > 0) {
         o->timer--;
     }
-    if (o->unk3 != 0) {
-        Camera_CallMotionHook_8004D8A0(o, o->unk3);
+    if (o->motionHook != 0) {
+        Camera_CallMotionHook_8004D8A0(o, o->motionHook);
         return;
     }
     Camera_GetAimPoint_8004B914(o, o->aim, &a);

@@ -63,7 +63,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *arg0) {
                 arg0->snap = 1;
                 arg0->dist = 0x460;
                 arg0->baseDist = 0x460;
-                arg0->unk32 = 0;
+                arg0->recenterTimer = 0;
             }
             break;
         case 1:

@@ -25,7 +25,7 @@ void Monkey_SelectLOD_8003A35C(void) {
     old = D_800B4DC8_curMonkey->lod;
     if ((state == 0x1E) || (state == 0x20)) {
         mode = 3;
-        D_800B4DC8_curMonkey->unk46 = 0x100;
+        D_800B4DC8_curMonkey->height = 0x100;
     } else {
         temp = Vec_DistanceXZ_800345F4(&D_800B4DC8_curMonkey->posX, D_800F4670_cameraEye);
         if ((D_800E69C8 == 1) || (temp < 0x3E8)) {

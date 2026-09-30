@@ -44,13 +44,13 @@ void SpecterLand_CameraHook_8013D000(Actor *actor) {
     d.vx = pos.vx - sc->unk10;
     d.vz = pos.vz - sc->unk14;
     if (func_80030200(&d, &d) < 0x640000) {
-        D_800E6990_cameraCtl.unk42 = 1;
+        D_800E6990_cameraCtl.forceFollow = 1;
         D_800E6990_cameraCtl.eyeYOverride = -0xD2;
         D_800E6990_cameraCtl.useEyeY = 1;
         D_800E6990_cameraCtl.useDist = 1;
         D_800E6990_cameraCtl.distOverride = 0x5E0;
     } else {
-        D_800E6990_cameraCtl.unk42 = 0;
+        D_800E6990_cameraCtl.forceFollow = 0;
         D_800E6990_cameraCtl.useEyeY = 0;
         D_800E6990_cameraCtl.useDist = 0;
         sc->unk8 = sc->unk10;

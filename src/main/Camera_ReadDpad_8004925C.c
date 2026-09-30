@@ -25,31 +25,31 @@ void Camera_ReadDpad_8004925C(CameraActor *arg0) {
             var_s1 = D_800E53E0.stick.b[2];
             var_s2 = D_800E53E0.stick.b[3];
         }
-        arg0->unk6E = 0;
-        if ((var_s1 != 0) || ((arg0->unk34 == 0) && (arg0->unk32 == 0))) {
+        arg0->padYaw = 0;
+        if ((var_s1 != 0) || ((arg0->swingTimer == 0) && (arg0->recenterTimer == 0))) {
             if ((D_800E5538.unk0 & 0x2000) || (var_s1 > 0)) {
-                arg0->unk6E = 0x22;
+                arg0->padYaw = 0x22;
                 arg0->stillFrames = 0;
-                arg0->unk37 = 0;
+                arg0->clearFrames = 0;
             } else if ((D_800E5538.unk0 & 0x8000) || (var_s1 < 0)) {
-                arg0->unk6E = -0x22;
+                arg0->padYaw = -0x22;
                 arg0->stillFrames = 0;
-                arg0->unk37 = 0;
+                arg0->clearFrames = 0;
             }
         }
-        arg0->unk6C = 0;
+        arg0->padEyeY = 0;
         if ((D_800E5538.unk0 & 0x1000) || (var_s2 > 0)) {
             temp = scratch[0xD] - 0x404;
-            arg0->unk6C = -0x30;
+            arg0->padEyeY = -0x30;
             if ((arg0->eye.vy - 0x30) < temp) {
-                arg0->unk6C = temp - (u16)arg0->eye.vy;
+                arg0->padEyeY = temp - (u16)arg0->eye.vy;
             }
         }
         if ((D_800E5538.unk0 & 0x4000) || (var_s2 < 0)) {
             temp = scratch[0xD] + 0x100;
-            arg0->unk6C = 0x30;
+            arg0->padEyeY = 0x30;
             if ((arg0->eye.vy + 0x30) > temp) {
-                arg0->unk6C = temp - (u16)arg0->eye.vy;
+                arg0->padEyeY = temp - (u16)arg0->eye.vy;
             }
         }
     }

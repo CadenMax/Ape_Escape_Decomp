@@ -17,8 +17,8 @@ void MonkeyAct_LookHold_8003F328(void) {
     s32 mode;
     s32 t;
 
-    D_800B4DC8_curMonkey->unk98--;
-    t = (u16) D_800B4DC8_curMonkey->unk98;
+    D_800B4DC8_curMonkey->lookTime--;
+    t = (u16) D_800B4DC8_curMonkey->lookTime;
     if ((t & 7) == 0) {
         switch (D_800B4DC8_curMonkey->action) {
         case 0xE:

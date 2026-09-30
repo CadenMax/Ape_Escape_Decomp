@@ -25,7 +25,7 @@ s32 Monkey_AnimId_80032EA4(void) {
     }
     p = D_800B4DC8_curMonkey;
     if ((p->action >= 0x32) && (p->action <= 0x34)) {
-        return p->unk242;
+        return p->nodeAnim;
     }
     return D_800AEA20_monkeyActionInfo[p->action].unk0;
 }

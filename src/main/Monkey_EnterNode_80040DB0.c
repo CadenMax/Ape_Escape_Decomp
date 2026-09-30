@@ -78,7 +78,7 @@ s32 Monkey_EnterNode_80040DB0(s16 arg0) {
         if (D_800B4DC0[(s16)arg0].unk10 < 0) {
             t = 0;
         }
-        D_800B4DC8_curMonkey->unk22C = t;
+        D_800B4DC8_curMonkey->nodeWait = t;
         D_800B4DC8_curMonkey->flags.w |= 0x400000;
         Monkey_SetAction_80033240(0x42);
         ret = 1;

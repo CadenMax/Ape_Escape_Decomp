@@ -43,7 +43,7 @@ void Camera_Update_80047BF0(void) {
     SVECTOR *p1;
 
     Camera_FocusSpike_80047DC4();
-    if (D_800E6990_cameraCtl.unk3E == 0) {
+    if (D_800E6990_cameraCtl.locked == 0) {
         Camera_UpdateZone_8004BF40();
     }
     Camera_Select_80046E08();

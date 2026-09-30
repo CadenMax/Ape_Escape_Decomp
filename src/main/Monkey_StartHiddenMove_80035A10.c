@@ -21,7 +21,7 @@ s32 Monkey_StartHiddenMove_80035A10(void) {
     ret = Monkey_RefreshNodeDest_800355FC();
     D_800B4DC8_curMonkey->moveLen = sp10;
     D_800B4DC8_curMonkey->moveTime = 0;
-    D_800B4DC8_curMonkey->unkEC = D_800B4DC8_curMonkey->nodeHistory[1];
+    D_800B4DC8_curMonkey->avoidNode = D_800B4DC8_curMonkey->nodeHistory[1];
     if (ret == 0) {
         return 1;
     }

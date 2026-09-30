@@ -107,6 +107,6 @@ void Monkey_FireGun_80033E6C(s16 arg0) {
         }
         Weapon_Spawn_80059324(&w, D_800B4DC8_curMonkey, j, &v);
         D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animStart + 1;
-        D_800B4DC8_curMonkey->unk222--;
+        D_800B4DC8_curMonkey->shotsLeft--;
     }
 }

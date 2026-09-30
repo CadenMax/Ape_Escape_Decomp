@@ -80,7 +80,7 @@ void Camera_UpdateZone_8004BF40(void) {
             D_800E6990_cameraCtl.zoneCam = 0xFF;
             D_800E6990_cameraCtl.useEyeY = 0;
             D_800E6990_cameraCtl.useDist = 0;
-            D_800E6990_cameraCtl.unk42 = 0;
+            D_800E6990_cameraCtl.forceFollow = 0;
             Camera_Select_80046E08();
         }
     } else {
@@ -93,7 +93,7 @@ void Camera_UpdateZone_8004BF40(void) {
         }
         D_800E6990_cameraCtl.useEyeY = 0;
         D_800E6990_cameraCtl.useDist = 0;
-        D_800E6990_cameraCtl.unk42 = 0;
+        D_800E6990_cameraCtl.forceFollow = 0;
         D_800E6990_cameraCtl.zoneCam = 0xFF;
         if (var_s1 >= 0) {
             D_800E6980.unk0 = nodes[var_s1].x;

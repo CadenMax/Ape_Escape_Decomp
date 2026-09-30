@@ -54,7 +54,7 @@ s32 Monkey_TryAttack_8003712C(s16 arg0) {
     u16 rnd;
 
     if (arg0 == 1) {
-        if (D_800B4DC8_curMonkey->unk174 != 0) {
+        if (D_800B4DC8_curMonkey->missileCooldown != 0) {
             return 0;
         }
     }
@@ -73,9 +73,9 @@ s32 Monkey_TryAttack_8003712C(s16 arg0) {
     rnd = Monkey_Rand_80032E50() % 100;
     if (rnd < Monkey_AttackChance_80037088(arg0)) {
         cfg = &D_800AEC94[arg0];
-        D_800B4DC8_curMonkey->unk222 = cfg->unk0 * D_800B4DB0[D_800B4DC8_curMonkey->id].entries[arg0].unk0;
+        D_800B4DC8_curMonkey->shotsLeft = cfg->unk0 * D_800B4DB0[D_800B4DC8_curMonkey->id].entries[arg0].unk0;
         if (arg0 == 1) {
-            D_800B4DC8_curMonkey->unk174 = 0x5A;
+            D_800B4DC8_curMonkey->missileCooldown = 0x5A;
         }
         if (Monkey_IsFlying_800339EC() == 0) {
             D_800B4DC8_curMonkey->action = cfg->unk1;

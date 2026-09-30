@@ -29,17 +29,17 @@ void Camera_TrackFocus_80048DF0(CameraActor *arg0) {
     }
     func_80047380(arg0);
     if ((u16)D_800E5560 >= 0x65) {
-        arg0->unk31 += (arg0->unk31 < 0xFF);
+        arg0->moveFrames += (arg0->moveFrames < 0xFF);
     } else {
-        arg0->unk31 = 0;
+        arg0->moveFrames = 0;
     }
-    if (D_800E5560 == 0 && arg0->unk1A == (s16)sc->unk10 &&
-        arg0->unk1C == (s16)sc->unk1A && arg0->unk1E == (s16)sc->unk14) {
+    if (D_800E5560 == 0 && arg0->lastFocusX == (s16)sc->unk10 &&
+        arg0->lastFocusY == (s16)sc->unk1A && arg0->lastFocusZ == (s16)sc->unk14) {
         arg0->stillFrames += (arg0->stillFrames < 0xFF);
     } else {
         arg0->stillFrames = 0;
     }
-    arg0->unk60 = ((s16)sc->unk44 * arg0->unk64.vx -
-                   (s16)sc->unk40 * arg0->unk64.vz) >> 12;
-    arg0->unk64 = *(SVECTOR *)&sc->unk40;
+    arg0->turnRate = ((s16)sc->unk44 * arg0->prevFocusDir.vx -
+                   (s16)sc->unk40 * arg0->prevFocusDir.vz) >> 12;
+    arg0->prevFocusDir = *(SVECTOR *)&sc->unk40;
 }

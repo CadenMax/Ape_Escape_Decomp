@@ -9,7 +9,7 @@ void Monkey_StartDashStop_80036194(void) {
 
     if (p->action != 0x3F) {
         p->action = 0x3F;
-        p->unkEC = p->nodeHistory[1];
+        p->avoidNode = p->nodeHistory[1];
         Monkey_RestartAnim_800331D0(0x3F);
     }
 }

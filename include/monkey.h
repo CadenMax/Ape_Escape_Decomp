@@ -17,12 +17,12 @@ typedef struct Monkey {
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    s32 unk30;              // 0x30 probably displacement
-    s32 unk34;              // 0x34
-    s32 unk38;              // 0x38
+    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during the hit slide
+    s32 moveY;                  // 0x34
+    s32 moveZ;                  // 0x38
     SVECTOR prevDir;        // 0x3C facing direction last frame
-    s16 unk44;              // 0x44 probably the collision radius (0x40)
-    s16 unk46;              // 0x46
+    s16 radius;                 // 0x44 collision radius (0x40), shape+0x20
+    s16 height;                 // 0x46 collision height (0x100); the shape centre is posY - height/2, so -0x100 (actions with info bit 4) hangs the body below the position
     s16 unk48;              // 0x48
     s16 collFlags;          // 0x4A collision-shape flags (0x8000 = registered)
     s16 collNode;           // 0x4C collision node index (Collision_Set)
@@ -30,7 +30,7 @@ typedef struct Monkey {
     s32 contact;            // 0x50 bits 28-31 kind of object touching, low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C
-    s16 unk5E;              // 0x5E copy of the animation id
+    s16 animId;                 // 0x5E current animation id (index into animTable)
     SVECTOR dir;            // 0x60 facing direction
     SVECTOR toDest;         // 0x68 direction to dest (0x1000 at spawn)
     SVECTOR vel;            // 0x70 per-frame velocity added to the position
@@ -45,49 +45,49 @@ typedef struct Monkey {
     s16 screenY;            // 0x82
     SVECTOR angVel;         // 0x84 turn per frame (RotMatrix'd into dir)
     s16 unk8C;              // 0x8C
-    s16 unk8E;              // 0x8E probably hit points (1000; -300..-500 per hit)
+    s16 hp;                     // 0x8E hit points: 1000 at spawn and fly start; -300/-400/-500 per attack hit (power 0x10/0x20/0x30), -200 when flying; removed below 0 in room 0x46, a flying monkey crashes at <= 400
     u16 catchFlash;         // 0x90 capture-flash countdown
-    s16 unk92;              // 0x92 probably an action timer
-    s16 unk94;              // 0x94 probably turn steps remaining
+    s16 unk92;                  // 0x92 per-action frame counter: counts up in the hit slide (5/0x41) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames)
+    s16 turnSteps;              // 0x94 frames left applying the per-frame turn in mat to dir
     s16 moveTime;           // 0x96 frames spent in the current move
-    s16 unk98;              // 0x98 countdown
-    s16 unk9A;              // 0x9A countdown
-    MATRIX mat;             // 0x9C
+    s16 lookTime;               // 0x98 frames left in a look hold (10-29); target checked every 8 frames
+    s16 idleWait;               // 0x9A frames of idle (action 1) before the next look
+    MATRIX mat;                 // 0x9C per-frame turn step (rotation by +-step about Y, Monkey_PlanTurn), applied to dir while turnSteps > 0
     VECTOR dest;            // 0xBC destination position
     u8 padCC[8];
-    s8 unkD4;               // 0xD4 countdown
+    s8 unkD4;                   // 0xD4 countdown: while > 0 func_80032F44 lets routing ignore the target direction (set to 4 at 3% per call); Monkey_AttackChance_80037088 also branches on it
     u8 lod;                 // 0xD5 level of detail
     u8 startNodeCount;      // 0xD6 candidate start nodes
     u8 routeLen;            // 0xD7
     u8 routeStep;           // 0xD8
     u8 waitCount;           // 0xD9
     u8 stepWait[8];         // 0xDA wait per route step
-    u8 unkE2;               // 0xE2 probably a hit cooldown
+    u8 hitCooldown;             // 0xE2 frames an attack hit (contact 0xB) is ignored after a hit or fall (30, 90 for action 0x30)
     u8 hopCount;            // 0xE3
-    s16 hopBaseY;           // 0xE4
+    s16 hopBaseY;               // 0xE4 hop base height; also the fall start height (posY + 0x80, action 0x2F)
     s16 goalNode;           // 0xE6
     s16 visitedNodes;       // 0xE8 bitmask
-    s16 unkEA;              // 0xEA probably a goal timer (> 0xA8C picks a new goal)
-    s16 unkEC;              // 0xEC probably the previous node (-1 = none)
-    s16 unkEE;              // 0xEE
-    s16 unkF0;              // 0xF0
+    s16 goalAge;                // 0xEA goal-field spread passes since the goal was set (> 0xA8C picks the next goal)
+    s16 avoidNode;              // 0xEC node routing must not step back to (the node left by a special edge move; -1 = none)
+    s16 spreadCount;            // 0xEE nodes the last goal-field spread added (1 after a new goal)
+    s16 popStep;                // 0xF0 hide/show scale step: counts up to 1 while flags.h[1]&3 is 1 (show) or 2 (hide); Monkey_Draw scales the bones by it
     u16 nodeHistory[6];     // 0xF2
     u16 padFE;
     VECTOR turnFrom;        // 0x100
     VECTOR turnTo;          // 0x110
     s16 turnLeft;           // 0x120 turn steps left
     s16 turnTotal;          // 0x122
-    s16 unk124;             // 0x124 countdown
+    s16 unk124;                 // 0x124 120 frames after a hit or fall in which contact kind 3 does not count as a hit
     u16 hitKind;            // 0x126 last hit (8 = net -> caught, 0xB = attack)
     u16 moveLen;            // 0x128 length of the current move
     u16 pad12A;
     VECTOR jumpStart;       // 0x12C
     VECTOR jumpVel;         // 0x13C
-    s32 unk14C;             // 0x14C probably the helmet-lamp colour (texture offset)
-    s16 unk150;             // 0x150 its change timer
+    s32 lampTex;                // 0x14C helmet-lamp colour as a texture offset: 0 calm, 0x1C0 searching, 0x380 alerted
+    s16 lampFlash;              // 0x150 lamp flash frames (10 after a colour change or a banana throw)
     u16 pad152;
     s32 unk154;             // 0x154
-    s16 unk158;             // 0x158 countdown
+    s16 unk158;                 // 0x158 50-frame countdown started with the hit sound 0x4E (flags bit 21); only counted down
     u16 pad15A;
     s32 loopSnd0;           // 0x15C looping-sound handle (sound 0x6050)
     s32 loopSnd1;           // 0x160 looping-sound handle (sound 0x602D)
@@ -98,37 +98,37 @@ typedef struct Monkey {
     void *animTable;        // 0x16C {start, end} per animation id
     s16 animSpan;           // 0x170
     s16 animOfs;            // 0x172
-    u16 unk174;             // 0x174 countdown
+    u16 missileCooldown;        // 0x174 frames before the next missile attack (90 after one)
     s16 nodeScore[50];      // 0x176 per neighbour node
     u8 nodeBlocked[50];     // 0x1DA per neighbour node
     s32 targetDist;         // 0x20C distance to the chase target (D_800B4DB8)
     s32 playerDist;         // 0x210 distance to Spike
-    s32 destDist;           // 0x214 distance to dest
-    s32 destDist2;          // 0x218 distance to dest, second metric
+    s32 destDist;               // 0x214 XZ distance to dest
+    s32 destDist2;              // 0x218 3D distance to dest
     s32 targetAngle;        // 0x21C angle from facing to the target
-    s16 unk220;             // 0x220 probably the speed (200 at spawn)
-    s8 unk222;              // 0x222 repeat counter
+    s16 speed;                  // 0x220 current move speed (200 at spawn; 50 while jumping); arrival radius
+    s8 shotsLeft;               // 0x222 attack repeats left (slot count x MON PRM count); the attack action ends at <= 0
     u8 pad223;
     s16 edgeA;              // 0x224 current edge (node pair)
     s16 edgeB;              // 0x226
     u32 edgeFlags;          // 0x228 from D_800B4DDC
-    u16 unk22C;             // 0x22C
-    u8 unk22E;              // 0x22E
+    u16 nodeWait;               // 0x22C frames to wait at a flag-4 node (action 0x42), from the node's +0x10
+    u8 climbDir;                // 0x22E current edge is near-vertical: 0 no, 1 climbing up, 2 climbing down (y grows downward)
     u8 pad22F;
-    s32 unk230;             // 0x230 orbit / hover state (actions 30/32)
-    s32 unk234;             // 0x234
-    s32 unk238;             // 0x238
-    s32 unk23C;             // 0x23C
-    s16 unk240;             // 0x240
-    s16 unk242;             // 0x242
-    s16 unk244;             // 0x244
-    s16 unk246;             // 0x246
+    s32 flyTime;                // 0x230 frames since the fly started (hidden < 30, climbing < 240, hittable > 240)
+    s32 flyCenterX;             // 0x234 fly circle centre (the start node's position)
+    s32 flyCenterY;             // 0x238
+    s32 flyCenterZ;             // 0x23C
+    s16 flyRadius;              // 0x240 fly circle radius, from the edge parameter
+    s16 nodeAnim;               // 0x242 animation id for the node animation (actions 0x32-0x34), +1 per phase
+    s16 unk244;                 // 0x244 node +0x12 / 100; >= unk246 keeps the node-anim loop going while the target is far
+    s16 nodeAnimLoops;          // 0x246 loops of the node animation (node +0x12 % 100), counted in flags.b[0]
     union {
         u32 w;              // bit 30 collision off, bit 31 hidden
         u16 h[2];
         u8 b[4];            // b[0], b[1] counters; b[1] also a frame stamp
     } flags;                // 0x248
-    u32 unk24C;             // 0x24C bit 1 = registered with collision
+    u32 unk24C;                 // 0x24C bit 0 speed burst (flag-0x1000 node while alerted, decays over moveLen), bit 1 registered with collision, bit 2 fly: circling the target
 } Monkey;
 
 #endif

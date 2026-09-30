@@ -23,7 +23,7 @@ s32 Monkey_StartJump_80035A9C(void) {
 
     p = D_800B4DC8_curMonkey;
     p->action = 4;
-    p->unkEC = p->nodeHistory[1];
+    p->avoidNode = p->nodeHistory[1];
     Monkey_RestartAnim_800331D0();
     D_800B4DC8_curMonkey->animOfs = 5;
     D_800B4DC8_curMonkey->animSpan = (((UnkEntry *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk2 -

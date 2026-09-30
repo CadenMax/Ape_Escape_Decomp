@@ -18,7 +18,7 @@ s32 func_80034A4C(s16 arg0) {
     s32 ret;
 
     ret = 0;
-    if (((D_800B4DC0[arg0].unk0 & 4) && D_800B4DC8_curMonkey->unk22C == 0) ||
+    if (((D_800B4DC0[arg0].unk0 & 4) && D_800B4DC8_curMonkey->nodeWait == 0) ||
         ((D_800B4DC0[arg0].unk0 & 8) && func_80033A0C() == 0 &&
          D_800B4DC8_curMonkey->targetDist < D_800B4DC0[arg0].unk10) ||
         ((D_800B4DC0[arg0].unk0 & 0x8000) && D_800B4DC8_curMonkey->targetDist >= 0x5DD) ||

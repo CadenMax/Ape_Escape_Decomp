@@ -43,9 +43,9 @@ void Monkey_SpreadGoalField_8004088C(void) {
         p->flags.w &= 0xF7FFFFFF;
         flag = 1;
     }
-    D_800B4DC8_curMonkey->unkEA++;
+    D_800B4DC8_curMonkey->goalAge++;
     D_800B4DC8_curMonkey->flags.w &= 0xF7FFFFFF;
-    if ((u16)D_800B4DC8_curMonkey->unkEA % 2 == 1 && flag == 0) {
+    if ((u16)D_800B4DC8_curMonkey->goalAge % 2 == 1 && flag == 0) {
         for (i = 0; i < D_800B4DD8; i++) {
             if (D_800B4DC0[i].unk14[D_800B4DC8_curMonkey->nearSlot] != 0) {
                 D_800B4DC0[i].unk14[D_800B4DC8_curMonkey->nearSlot] = MAX(MIN(D_800B4DC0[i].unk14[D_800B4DC8_curMonkey->nearSlot] + 1, 0xFF), 1);
@@ -67,7 +67,7 @@ void Monkey_SpreadGoalField_8004088C(void) {
             }
         }
     }
-    D_800B4DC8_curMonkey->unkEE = cnt;
+    D_800B4DC8_curMonkey->spreadCount = cnt;
     if (cnt == 0) {
         m = 0;
         D_800B4DC8_curMonkey->flags.w |= 0x08000000;

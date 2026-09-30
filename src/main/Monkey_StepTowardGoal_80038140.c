@@ -71,7 +71,7 @@ s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
     cnt = 0;
     for (i = 0; i < D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unkB; i++) {
         id = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], i);
-        if (id != D_800B4DC8_curMonkey->unkEC && D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
+        if (id != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
             list[cnt++] = id;
             if (D_800B4DC0[id].unk14[D_800B4DC8_curMonkey->nearSlot] > best) {
                 best = D_800B4DC0[id].unk14[D_800B4DC8_curMonkey->nearSlot];
@@ -96,7 +96,7 @@ s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
         }
         for (i = 0; i < D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[0]].unkB; i++) {
             id = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], i);
-            if (id != D_800B4DC8_curMonkey->unkEC && D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
+            if (id != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
                 v = D_800B4DC0[id].unk14[D_800B4DC8_curMonkey->nearSlot];
                 if (own < v || (best == 0 && own == 0 && v == 0)) {
                     if (D_800B4DC8_curMonkey->alerted == 0 || D_800B4DC8_curMonkey->nodeScore[i] < speed) {

@@ -38,7 +38,7 @@ void MonkeyAct_LookStart_8003F1AC(void) {
     } else {
         r = Monkey_Rand_80032E50();
         p = D_800B4DC8_curMonkey;
-        p->unk98 = (r % 20) + 0xA;
+        p->lookTime = (r % 20) + 0xA;
         switch (p->action) {
         case 0xD:
             var = 0xE;

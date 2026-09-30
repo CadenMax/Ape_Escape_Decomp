@@ -18,7 +18,7 @@ void Monkey_ClearGoalField_80040810(void) {
         D_800B4DC0[i].unk14[D_800B4DC8_curMonkey->nearSlot] = 0;
     }
     p = D_800B4DC8_curMonkey;
-    p->unkEA = 0;
+    p->goalAge = 0;
     p->goalNode = -1;
     p->flags.w &= 0xF7FFFFFF;
 }

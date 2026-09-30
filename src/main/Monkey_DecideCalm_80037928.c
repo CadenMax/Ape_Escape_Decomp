@@ -59,7 +59,7 @@ void Monkey_DecideCalm_80037928(void) {
     }
     D_800B4DC8_curMonkey->alerted = 0;
     p = D_800B4DC8_curMonkey;
-    if (((D_800AEA20_monkeyActionInfo[p->action].unk4 >> 3) & 1) && p->unk222 > 0) {
+    if (((D_800AEA20_monkeyActionInfo[p->action].unk4 >> 3) & 1) && p->shotsLeft > 0) {
         Monkey_RestartAnim_800331D0();
     } else if (Monkey_StartEdgeAction_80036CF0() == 0) {
         p = D_800B4DC8_curMonkey;
@@ -70,7 +70,7 @@ void Monkey_DecideCalm_80037928(void) {
             } else {
                 Monkey_StartIdle_80036320();
             }
-        } else if (D_800B4DC8_curMonkey->unk94 > 0) {
+        } else if (D_800B4DC8_curMonkey->turnSteps > 0) {
             Monkey_SetAction_80033240(2);
         } else {
             c = D_800B4DC8_curMonkey->action;
@@ -106,7 +106,7 @@ void Monkey_DecideCalm_80037928(void) {
         c = D_800B4DC8_curMonkey->action;
         if (c != 9 && c != 0x1A && c != 0x35 && !(D_800B4DC8_curMonkey->edgeFlags & 0x200) &&
             func_80033A0C() == 0) {
-            D_800B4DC8_curMonkey->unkEC = -1;
+            D_800B4DC8_curMonkey->avoidNode = -1;
         }
     }
     if (flag != 0 && func_80033C20() == 0) {

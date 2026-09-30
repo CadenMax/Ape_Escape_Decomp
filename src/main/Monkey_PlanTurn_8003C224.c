@@ -66,7 +66,7 @@ void Monkey_PlanTurn_8003C224(void) {
         } else if (diff < -0x800) {
             diff += 0x1000;
         }
-        D_800B4DC8_curMonkey->unk94 = abs(diff / s);
+        D_800B4DC8_curMonkey->turnSteps = abs(diff / s);
         if (diff > 0) {
             r.vx = 0;
             r.vy = s;

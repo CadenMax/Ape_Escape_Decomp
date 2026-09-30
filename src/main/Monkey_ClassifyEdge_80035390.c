@@ -32,12 +32,12 @@ void Monkey_ClassifyEdge_80035390(void) {
             goto ok;
         }
     }
-    D_800B4DC8_curMonkey->unk22E = 0;
+    D_800B4DC8_curMonkey->climbDir = 0;
     return;
 ok:
     if (sp20.vy > sp10.vy) {
-        D_800B4DC8_curMonkey->unk22E = 1;
+        D_800B4DC8_curMonkey->climbDir = 1;
         return;
     }
-    D_800B4DC8_curMonkey->unk22E = 2;
+    D_800B4DC8_curMonkey->climbDir = 2;
 }

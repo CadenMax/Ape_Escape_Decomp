@@ -14,7 +14,7 @@ void Camera_InitActor_80047124(CameraActor *arg0, s32 arg1) {
     arg0->at = D_800EC410.cameraAt;
     arg0->dist = 0x460;
     arg0->unk2C = 0;
-    arg0->unk6C = 0;
+    arg0->padEyeY = 0;
     switch (arg1) {
     case 1:
     case 3:

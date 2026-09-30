@@ -18,7 +18,7 @@ void Monkey_AvoidTargetEdge_80038934(void) {
 
     p = D_800B4DC8_curMonkey;
     cur = p->nodeHistory[0];
-    tgt = p->unkEC;
+    tgt = p->avoidNode;
     if (cur == tgt) {
         Monkey_ReverseEdge_800386B4();
         return;

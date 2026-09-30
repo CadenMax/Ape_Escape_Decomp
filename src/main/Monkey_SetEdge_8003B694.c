@@ -62,7 +62,7 @@ void Monkey_SetEdge_8003B694(s16 arg0, s16 arg1) {
     }
 
     if (D_800B4DC8_curMonkey->edgeFlags & 0x200) {
-        D_800B4DC8_curMonkey->unkEC = arg0;
+        D_800B4DC8_curMonkey->avoidNode = arg0;
     }
 
     if (D_800B4DC8_curMonkey->edgeFlags & 0x2000) {

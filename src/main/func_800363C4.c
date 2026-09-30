@@ -10,6 +10,6 @@ void func_800363C4(void) {
 
     temp_s0 = D_800B4DC8_curMonkey;
     Monkey_SetAction_80033240(1);
-    temp_s0->unk9A = 0;
+    temp_s0->idleWait = 0;
     temp_s0->flags.w = temp_s0->flags.w | 0x80000;
 }

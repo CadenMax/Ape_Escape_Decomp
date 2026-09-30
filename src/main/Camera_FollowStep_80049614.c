@@ -137,19 +137,19 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     if (mode == 1) {
         if (sc->unk68 | sc->unk6C | sc->unk70) {
             cam->stillFrames = 0;
-            cam->unk31 += (cam->unk31 < 0xFF);
+            cam->moveFrames += (cam->moveFrames < 0xFF);
         } else {
-            cam->unk31 = 0;
+            cam->moveFrames = 0;
             cam->stillFrames += (cam->stillFrames < 0xFF);
         }
     }
     Camera_ReadDpad_8004925C(cam);
-    if (sc->unk78 >= -0xF9F && sc->unk78 < 0xF3C && ABS(cam->unk60) < 0x640 && cam->unk31 != 0 &&
-        cam->unk32 == 0) {
+    if (sc->unk78 >= -0xF9F && sc->unk78 < 0xF3C && ABS(cam->turnRate) < 0x640 && cam->moveFrames != 0 &&
+        cam->recenterTimer == 0) {
         cam->yawDiff = cam->yawDiff * 63 / 64;
     }
-    if (cam->unk80 != 0 && RCCar_CameraFollows_8004A998() != 0) {
-        k = cam->unk80;
+    if (cam->rcSwing != 0 && RCCar_CameraFollows_8004A998() != 0) {
+        k = cam->rcSwing;
         if (k > 0) {
             if (k < 0x31) {
                 m = k;
@@ -176,14 +176,14 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     k = 0x40 - m;
     cam->yawDiff = cam->yawDiff * k / (k + 1);
 skip:
-    if (cam->unk34 != 0) {
-        cam->unk34--;
+    if (cam->swingTimer != 0) {
+        cam->swingTimer--;
         cam->yawDiff = cam->yawDiff * 15 / 16;
         if (ABS(cam->yawDiff) < 0xB) {
-            cam->unk34 = 0;
+            cam->swingTimer = 0;
         }
     }
-    if (cam->unk32 != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x80) {
+    if (cam->recenterTimer != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x80) {
         cam->dist += dist - 0x80;
         cam->dist /= 2;
     } else if (D_800EC410.unk8158 == 10) {
@@ -200,21 +200,21 @@ skip:
     }
     {
         s32 t = cam->yawDiff + 0x1000;
-        cam->yaw = (cam->facing + t + cam->unk6E) % 0x1000;
+        cam->yaw = (cam->facing + t + cam->padYaw) % 0x1000;
     }
-    if (cam->unk32 != 0) {
-        cam->unk32--;
-        d = (cam->unk70 - cam->unk74 + 0x1000) % 0x1000;
+    if (cam->recenterTimer != 0) {
+        cam->recenterTimer--;
+        d = (cam->recenterYaw - cam->recenterTo + 0x1000) % 0x1000;
         if (d > 0x800) {
             d -= 0x1000;
         }
         d = d * 7 / 8;
         if (ABS(d) < 0xB) {
-            cam->unk32 = 0;
+            cam->recenterTimer = 0;
         }
         {
             s32 t = d + 0x1000;
-            cam->yaw = cam->unk70 = (cam->unk74 + t) % 0x1000;
+            cam->yaw = cam->recenterYaw = (cam->recenterTo + t) % 0x1000;
         }
     }
     flg = 0;
@@ -250,24 +250,24 @@ skip:
         }
     }
     do {
-    if (sc->unk78 > 0x7D0 && cam->unk31 != 0) {
+    if (sc->unk78 > 0x7D0 && cam->moveFrames != 0) {
         func_800A3820(&t, 0, 8);
         t.vx = sc->unk10 - cam->eye.vx;
         t.vz = sc->unk14 - cam->eye.vz;
         s = t;
         func_80030200(&s, &s);
         if (Ground_GetHeight_80043420(cam->eye.vx - s.vx / 32, cam->eye.vy, cam->eye.vz - s.vz / 32) < cam->eye.vy) {
-            cam->unk34 = 5;
-            cam->unk36 = 0;
-            cam->unk35 = 0;
-            cam->unk37 = 0xFF;
+            cam->swingTimer = 5;
+            cam->blockFrames = 0;
+            cam->blockHold = 0;
+            cam->clearFrames = 0xFF;
         }
     }
     } while (0);
     if (flg != 0 && sc->unk78 < 0xDAC) {
-        cam->unk34 = 8;
-        cam->unk36 = 0;
-        cam->unk35 = 0;
+        cam->swingTimer = 8;
+        cam->blockFrames = 0;
+        cam->blockHold = 0;
         cam->dist -= 0x258;
         if (cam->dist < 0) {
             cam->dist = 0;
@@ -275,15 +275,15 @@ skip:
         cam->dist = cam->dist * 7 / 8 + 0x258;
     }
     if (flg == 0) {
-        s16 e = sc->unk1A - cam->unk1C;
+        s16 e = sc->unk1A - cam->lastFocusY;
         if (e != 0 && abs(e) < 0x60 &&
             ((D_800EC2A0_player.stateFlags & 0xF0) == 0x20 || (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 ||
              (D_800EC2A0_player.stateFlags & 0xF0) == 0xA0 || D_800EC2A0_player.state == 6)) {
             if (sc->unk78 > 0 && e < 0) {
                 e = -e * 4;
             }
-            cam->unk52 = -e / 2;
-            cam->unk5A = e / 3;
+            cam->eyeNudgeY = -e / 2;
+            cam->atNudgeY = e / 3;
         }
     }
     sc->unkA = sc->unk1A + (ofsA - 0x80);
@@ -324,17 +324,17 @@ skip:
     if (D_800EC392_heldGadget == 3 && D_800E69D6 != 1) {
         func_8004AF98(cam);
     }
-    if (cam->unk35 != 0) {
-        cam->unk35--;
+    if (cam->blockHold != 0) {
+        cam->blockHold--;
     }
     func_8004908C(cam, 0);
-    if (cam->unk35 != 0) {
-        if (cam->unk36 >= 5) {
+    if (cam->blockHold != 0) {
+        if (cam->blockFrames >= 5) {
             cam->dist -= 0x30;
             if (cam->dist < 0x180) {
                 cam->dist = 0x180;
                 if (cam->eye.vy < (s16)sc->unk1A - 0x60) {
-                    cam->unk52 = 8;
+                    cam->eyeNudgeY = 8;
                 }
             }
             cam->baseDist = cam->dist;
@@ -343,10 +343,10 @@ skip:
         sc->unk4 = cam->at.vz + (func_8002FB70(cam->yaw) * cam->dist >> 12);
         func_8004908C(cam, 1);
     }
-    if (cam->unk34 == 0 && cam->baseDist < 0x460 && cam->unk37 >= 0xD) {
+    if (cam->swingTimer == 0 && cam->baseDist < 0x460 && cam->clearFrames >= 0xD) {
         cam->baseDist = (cam->baseDist * 3 + 0x460) / 4;
     }
-    if (!(D_800EC410.unk8100 & 1) && cam->unk34 == 0) {
+    if (!(D_800EC410.unk8100 & 1) && cam->swingTimer == 0) {
         sc->unk0 += sc->unk68 * 3 / 2;
         sc->unk4 += sc->unk70 * 3 / 2;
     }
@@ -374,17 +374,17 @@ skip:
     }
     if (sc->unk64 < ((D_800EC2A0_player.stateFlags & 0xF0) == 0x50 ? 0x30 : 0x20)) {
         if (sc->unk6C < 0) {
-            cam->unk5A = sc->unk6C - 8;
+            cam->atNudgeY = sc->unk6C - 8;
         }
     }
     if (sc->unk64 > 0xE0 && sc->unk6C > 0) {
-        cam->unk5A += sc->unk6C / 2;
-        if (cam->unk5A > 0x60) {
-            cam->unk5A = 0x60;
+        cam->atNudgeY += sc->unk6C / 2;
+        if (cam->atNudgeY > 0x60) {
+            cam->atNudgeY = 0x60;
         }
     }
-    cam->at.vy += cam->unk5A;
-    cam->unk5A = cam->unk5A * 7 / 8;
+    cam->at.vy += cam->atNudgeY;
+    cam->atNudgeY = cam->atNudgeY * 7 / 8;
     if (cam->snap != 0) {
         *(SVECTOR *)&cam->eye.vx = *(SVECTOR *)sc;
         n.vx = cam->at.vx - cam->eye.vx;
@@ -400,9 +400,9 @@ skip:
         } else {
             cam->eye.vy = ((s16)sc->unk2 + cam->eye.vy * 31) / 32;
         }
-        cam->eye.vy += cam->unk6C;
-        cam->eye.vy += cam->unk52;
-        cam->unk52 = cam->unk52 * 7 / 8;
+        cam->eye.vy += cam->padEyeY;
+        cam->eye.vy += cam->eyeNudgeY;
+        cam->eyeNudgeY = cam->eyeNudgeY * 7 / 8;
     }
     if (D_800EC2FE_playerState != 0x2D) {
         Camera_KeepEyeAboveGround_80048F8C(cam);
@@ -410,11 +410,11 @@ skip:
     {
         s32 x = cam->at.vx - cam->eye.vx;
         s32 z = cam->at.vz - cam->eye.vz;
-        cam->unk1A = sc->unk10;
-        cam->unk1C = sc->unk1A;
-        cam->unk1E = sc->unk14;
+        cam->lastFocusX = sc->unk10;
+        cam->lastFocusY = sc->unk1A;
+        cam->lastFocusZ = sc->unk14;
         cam->dist = func_800303E0(x * x + z * z);
     }
     cam->snap = 0;
-    cam->unk44 = cam->yaw;
+    cam->prevYaw = cam->yaw;
 }

@@ -38,7 +38,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
     s32 s;
 
     if (Monkey_IsJumping_80033C54() != 0) {
-        D_800B4DC8_curMonkey->unk220 = 0x32;
+        D_800B4DC8_curMonkey->speed = 0x32;
         return;
     }
     m1 = D_800B4DC8_curMonkey;
@@ -92,7 +92,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
             }
             if (m2->flags.b[3] & 1) {
                 spd = D_800B4DB0[m2->id].unk4 * 120 / 100;
-            } else if (m2->unk230 < 0xB4) {
+            } else if (m2->flyTime < 0xB4) {
                 t16 = D_800B4DB0[m2->id].unk4;
                 y = t16;
                 spd = y / 10;
@@ -134,7 +134,7 @@ post:
     m3 = D_800B4DC8_curMonkey;
     if (m3->turnLeft > 0) {
         spd = spd * 40 / 100;
-    } else if (m3->unk94 > 0) {
+    } else if (m3->turnSteps > 0) {
         if (m3->alerted == 1) {
             spd = spd * 85 / 100;
         } else {
@@ -153,8 +153,8 @@ apply:
     m5->vel.vy = m5->vel.vy * spd / 32768;
     m5->vel.vz = m5->vel.vz * spd / 32768;
     if (m5->action == 3 || m5->action == 8 || m5->action == 0xC || m5->action == 0x24) {
-        D_800B4DC8_curMonkey->unk220 = spd * 74 / 100;
+        D_800B4DC8_curMonkey->speed = spd * 74 / 100;
     } else {
-        m5->unk220 = spd;
+        m5->speed = spd;
     }
 }

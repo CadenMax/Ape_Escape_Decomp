@@ -31,7 +31,7 @@ void Camera_ResetFollowToEye_80049534(void) {
 
     p = &D_800B4E00_cameras[D_800E69A8];
     p->snap = 1;
-    p->unk32 = 0;
+    p->recenterTimer = 0;
     p->eye = D_800EC410.cameraEye;
     p->stillFrames = 0;
     p->dist = 0x460;

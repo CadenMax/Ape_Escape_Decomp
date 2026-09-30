@@ -39,7 +39,7 @@ s32 Monkeys_ThinkNear_800424F4(void) {
                 D_800B4DB8 = &D_800EC2A0_player;
             }
             if (D_800B4DC8_curMonkey != 0 && D_800B4DC8_curMonkey->state != 2) {
-                if ((u16)D_800B4DC8_curMonkey->unkEA > 0xA8C) {
+                if ((u16)D_800B4DC8_curMonkey->goalAge > 0xA8C) {
                     Monkey_NextGoal_8003ADBC();
                 } else if (D_800AEC40 % D_800AEC46_aliveMonkeys == D_800B4DC8_curMonkey->nearSlot % D_800AEC46_aliveMonkeys && func_80033A0C() == 0) {
                     Monkey_SpreadGoalField_8004088C();

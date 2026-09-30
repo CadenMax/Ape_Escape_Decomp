@@ -212,7 +212,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             done = 1;
             o->duration = v5;
             o->timer = v5;
-            o->unk3 = *(u8 *)pc;
+            o->motionHook = *(u8 *)pc;
             pc++;
             break;
         case 6:

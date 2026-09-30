@@ -32,7 +32,7 @@ s32 Monkey_StartJumpPhased_80036984(void) {
     temp = p->nodeHistory[1];
     p->animOfs = 3;
     p->action = 0x2C;
-    p->unkEC = temp;
+    p->avoidNode = temp;
     Monkey_RestartAnim_800331D0(temp);
 
     q = (Unk16C *)D_800B4DC8_curMonkey->animTable;

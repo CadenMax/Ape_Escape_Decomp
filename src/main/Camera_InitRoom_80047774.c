@@ -70,9 +70,9 @@ void Camera_InitRoom_80047774(void) {
     D_800E6990_cameraCtl.unk44 = 0;
     D_800E6990_cameraCtl.lookMode = 0;
     D_800E6990_cameraCtl.unk33 = 0;
-    D_800E6990_cameraCtl.unk3E = 0;
+    D_800E6990_cameraCtl.locked = 0;
     D_800E6990_cameraCtl.forced = 0;
-    D_800E6990_cameraCtl.unk42 = 0;
+    D_800E6990_cameraCtl.forceFollow = 0;
     D_800E6990_cameraCtl.useEyeY = 0;
     D_800E6990_cameraCtl.useDist = 0;
     D_800E6990_cameraCtl.denyBlink = 0;

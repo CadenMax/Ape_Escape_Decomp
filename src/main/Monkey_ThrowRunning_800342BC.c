@@ -36,6 +36,6 @@ void Monkey_ThrowRunning_800342BC(s16 arg0) {
         Weapon_Spawn_80059324(&sp10, p, 5, (s32)&sp18);
     }
     Monkey_QueueVoice_80033764(0x49, 0);
-    D_800B4DC8_curMonkey->unk150 = 10;
-    D_800B4DC8_curMonkey->unk222--;
+    D_800B4DC8_curMonkey->lampFlash = 10;
+    D_800B4DC8_curMonkey->shotsLeft--;
 }

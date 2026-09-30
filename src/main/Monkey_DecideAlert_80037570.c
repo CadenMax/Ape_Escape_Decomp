@@ -54,7 +54,7 @@ void Monkey_DecideAlert_80037570(void) {
     } else if (((D_800B4DC8_curMonkey->flags.w >> 26) & 1) && cond != 0) {
         Monkey_SetAction_80033240(0xB);
     } else if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 3) & 1) &&
-               D_800B4DC8_curMonkey->unk222 > 0) {
+               D_800B4DC8_curMonkey->shotsLeft > 0) {
         Monkey_RestartAnim_800331D0();
     } else {
         if (Monkey_StartEdgeAction_80036CF0() != 0) {
@@ -71,7 +71,7 @@ void Monkey_DecideAlert_80037570(void) {
             return;
         }
         c = D_800B4DC8_curMonkey->action;
-        if (c == 8 || c == 0x23 || c == 0x39 || D_800B4DC8_curMonkey->unk94 > 0) {
+        if (c == 8 || c == 0x23 || c == 0x39 || D_800B4DC8_curMonkey->turnSteps > 0) {
             Monkey_SetAction_80033240(3);
         } else {
             rnd = Monkey_Rand_80032E50() % 100;
@@ -86,7 +86,7 @@ void Monkey_DecideAlert_80037570(void) {
         c = D_800B4DC8_curMonkey->action;
         if (c != 9 && c != 0x1A && c != 0x35 && !(D_800B4DC8_curMonkey->edgeFlags & 0x200) &&
             func_80033A0C() == 0) {
-            D_800B4DC8_curMonkey->unkEC = -1;
+            D_800B4DC8_curMonkey->avoidNode = -1;
         }
     }
 flagcheck:

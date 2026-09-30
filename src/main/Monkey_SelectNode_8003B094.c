@@ -75,7 +75,7 @@ u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
                 count = 0;
                 for (i = 0; i < D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unkB; i++) {
                     if (Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], i) != D_800B4DC8_curMonkey->nodeHistory[0] &&
-                        Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], i) != D_800B4DC8_curMonkey->unkEC &&
+                        Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], i) != D_800B4DC8_curMonkey->avoidNode &&
                         D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
                         t = D_800B4DC8_curMonkey->nodeScore[i];
                         if (t < bestVal) {

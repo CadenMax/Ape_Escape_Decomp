@@ -88,13 +88,13 @@ void Camera_UpdateLook_80048474(CameraActor *arg0) {
         if (D_800E53E0.held & D_800E53E0.changed & 4) {
             if (D_800E6990_cameraCtl.slingshotAim == 1) {
                 Camera_EndSlingshotAim_8004B530();
-            } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.unk3E == 0 &&
+            } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.locked == 0 &&
                        D_800E6990_cameraCtl.forced == 0 && D_800EC410.unk8158 != 1 &&
                        Game_PlayerInControl_8005DCA8() != 0) {
                 ent = &D_800B4E00_cameras[D_800E6990_cameraCtl.followCam];
-                if (ent->unk32 < 0xF) {
+                if (ent->recenterTimer < 0xF) {
                     Camera_StartRecenter_80047674(ent);
-                    ent->unk81 = 0;
+                    ent->rcAim = 0;
                     Sound_PlaySE_800878D0(4);
                 }
             }

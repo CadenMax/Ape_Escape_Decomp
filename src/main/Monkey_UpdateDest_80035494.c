@@ -50,7 +50,7 @@ void Monkey_UpdateDest_80035494(void) {
             sp20.vx = D_800B4DC8_curMonkey->posX;
             sp20.vy = D_800B4DC8_curMonkey->posY;
             sp20.vz = D_800B4DC8_curMonkey->posZ;
-            if ((D_800B4DC8_curMonkey->edgeFlags & 2) && D_800B4DC8_curMonkey->action == 9 && D_800B4DC8_curMonkey->unk22E == 1) {
+            if ((D_800B4DC8_curMonkey->edgeFlags & 2) && D_800B4DC8_curMonkey->action == 9 && D_800B4DC8_curMonkey->climbDir == 1) {
                 sp20.vy -= 0xC8;
             }
         }

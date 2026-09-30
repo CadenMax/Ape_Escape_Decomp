@@ -54,7 +54,7 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
         } else if (flags & 4) {
             func_8003603C();
         } else if (flags & 0x10) {
-            if (p->unk94 <= 0) {
+            if (p->turnSteps <= 0) {
                 rnd = Monkey_Rand_80032E50() % 100;
                 if (rnd < 100) {
                     func_80035F3C();
@@ -92,7 +92,7 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
         c = D_800B4DC8_curMonkey->action;
         if (c != 9 && c != 0x1A && c != 0x35 &&
             !(D_800B4DC8_curMonkey->edgeFlags & 0x200) && func_80033A0C() == 0) {
-            D_800B4DC8_curMonkey->unkEC = -1;
+            D_800B4DC8_curMonkey->avoidNode = -1;
         }
     }
     return ret;

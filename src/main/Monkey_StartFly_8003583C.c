@@ -19,20 +19,20 @@ s32 Monkey_StartFly_8003583C(void) {
     prev = D_800B4DC8_curMonkey->action;
     Monkey_SetAction_80033240(0x1E);
 
-    D_800B4DC8_curMonkey->unk8E = 0x3E8;
-    D_800B4DC8_curMonkey->unk230 = 0;
+    D_800B4DC8_curMonkey->hp = 0x3E8;
+    D_800B4DC8_curMonkey->flyTime = 0;
     D_800B4DC8_curMonkey->flags.w |= 0x80000000;
     D_800B4DC8_curMonkey->collFlags = -0x4000;
     D_800B4DC8_curMonkey->flags.w &= 0xFEFFFFFF;
     Monkey_FindEdge_8003B8A0(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0], sp20, D_800B4DC8_curMonkey);
 
     Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp10);
-    D_800B4DC8_curMonkey->unk234 = sp10.vx;
-    D_800B4DC8_curMonkey->unk238 = sp10.vy;
+    D_800B4DC8_curMonkey->flyCenterX = sp10.vx;
+    D_800B4DC8_curMonkey->flyCenterY = sp10.vy;
     angle = sp20[0];
     temp = sp10.vz;
-    D_800B4DC8_curMonkey->unk240 = angle;
-    D_800B4DC8_curMonkey->unk23C = temp;
+    D_800B4DC8_curMonkey->flyRadius = angle;
+    D_800B4DC8_curMonkey->flyCenterZ = temp;
     func_80038F20(temp);
 
     if ((prev == 0x1E) || (prev == 0x20)) {

@@ -77,11 +77,11 @@ void Monkey_Init_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     D_800B4DC8_curMonkey->flags.w &= ~0x200000;
     D_800B4DC8_curMonkey->unk158 = 0;
     D_800B4DC8_curMonkey->loopSnd1 = -1;
-    D_800B4DC8_curMonkey->unk220 = 0xC8;
+    D_800B4DC8_curMonkey->speed = 0xC8;
     D_800B4DC8_curMonkey->unk4E = 0;
     D_800B4DC8_curMonkey->alerted = 0;
     D_800B4DC8_curMonkey->unk8C = 0x64;
-    D_800B4DC8_curMonkey->unk8E = 0x3E8;
+    D_800B4DC8_curMonkey->hp = 0x3E8;
     D_800B4DC8_curMonkey->dir.vx = 0x1000;
     D_800B4DC8_curMonkey->toDest.vx = 0x1000;
     D_800B4DC8_curMonkey->shadowSize = 0x50;
@@ -133,14 +133,14 @@ void Monkey_Init_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     D_800B4DC8_curMonkey->catchFlash = 1;
     D_800B4DC8_curMonkey->dir.pad = 2;
     Monkey_RestartAnim_800331D0();
-    D_800B4DC8_curMonkey->unk44 = 0x40;
-    D_800B4DC8_curMonkey->unk30 = 0;
-    D_800B4DC8_curMonkey->unk34 = 0;
-    D_800B4DC8_curMonkey->unk38 = 0;
+    D_800B4DC8_curMonkey->radius = 0x40;
+    D_800B4DC8_curMonkey->moveX = 0;
+    D_800B4DC8_curMonkey->moveY = 0;
+    D_800B4DC8_curMonkey->moveZ = 0;
     if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 4) & 1) && func_80033A0C() == 0) {
-        D_800B4DC8_curMonkey->unk46 = -0x100;
+        D_800B4DC8_curMonkey->height = -0x100;
     } else {
-        D_800B4DC8_curMonkey->unk46 = 0x100;
+        D_800B4DC8_curMonkey->height = 0x100;
     }
     if (func_80033A0C() != 0 || (D_800B4DC8_curMonkey->edgeFlags & 0x2000000)) {
         D_800B4DC8_curMonkey->collFlags = -0x4000;
@@ -149,12 +149,12 @@ void Monkey_Init_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     }
     D_800B4DC8_curMonkey->unk48 = 0;
     D_800B4DC8_curMonkey->unk92 = 0;
-    D_800B4DC8_curMonkey->unkEA = 0;
-    D_800B4DC8_curMonkey->unkEE = 0;
-    D_800B4DC8_curMonkey->unkF0 = 0;
+    D_800B4DC8_curMonkey->goalAge = 0;
+    D_800B4DC8_curMonkey->spreadCount = 0;
+    D_800B4DC8_curMonkey->popStep = 0;
     D_800B4DC8_curMonkey->flags.w &= ~0x10000000;
     D_800B4DC8_curMonkey->flags.w &= ~0x20000000;
-    D_800B4DC8_curMonkey->unkEC = -1;
+    D_800B4DC8_curMonkey->avoidNode = -1;
     D_800B4DC8_curMonkey->flags.w &= ~0x40000000;
     D_800B4DC8_curMonkey->flags.w &= ~0x80000000;
     D_800B4DC8_curMonkey->flags.w &= ~0x30000;

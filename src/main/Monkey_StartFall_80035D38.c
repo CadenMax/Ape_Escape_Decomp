@@ -17,7 +17,7 @@ void Monkey_StartFall_80035D38(void) {
 
     p = D_800B4DC8_curMonkey;
     Monkey_SetAction_80033240(0x2F);
-    p->unkE2 = 0x1E;
+    p->hitCooldown = 0x1E;
     p->unk92 = 0;
     p->unk124 = 0x78;
     p->hopBaseY = p->posY + 0x80;

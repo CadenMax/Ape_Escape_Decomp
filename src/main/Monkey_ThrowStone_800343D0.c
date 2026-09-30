@@ -13,5 +13,5 @@ void Monkey_ThrowStone_800343D0(void) {
     Monkey_SpawnWeapon_80033CEC(7);
     Monkey_QueueVoice_80033764(0x48, 2);
     temp_v1 = D_800B4DC8_curMonkey;
-    temp_v1->unk222 = (u8) (temp_v1->unk222 - 1);
+    temp_v1->shotsLeft = (u8) (temp_v1->shotsLeft - 1);
 }

@@ -117,7 +117,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         }
     check:
         if (FLAG3(D_800B4DC8_curMonkey->action) && Monkey_ActionRunning_80033A5C() == 0) {
-            if (D_800B4DC8_curMonkey->unk222 > 0) {
+            if (D_800B4DC8_curMonkey->shotsLeft > 0) {
                 Monkey_RestartAnim_800331D0();
             } else {
                 Monkey_SetAction_80033240(0x29);
@@ -204,7 +204,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         }
     }
     p6 = D_800B4DC8_curMonkey;
-    if (p6->action == 1 && p6->unk9A-- <= 0) {
+    if (p6->action == 1 && p6->idleWait-- <= 0) {
         if (!((p6->flags.w >> 19) & 1)) {
             s32 lim;
             if (p6->targetDist >= 2000) {
@@ -296,7 +296,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
             if (!FLAG3(D_800B4DC8_curMonkey->action)) {
                 goto tail;
             }
-            if (D_800B4DC8_curMonkey->unk222 <= 0) {
+            if (D_800B4DC8_curMonkey->shotsLeft <= 0) {
             call7570:
                 Monkey_DecideAlert_80037570();
                 goto tail;
@@ -306,7 +306,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         if (!FLAG3(st6)) {
             goto tail;
         }
-        if (D_800B4DC8_curMonkey->unk222 <= 0) {
+        if (D_800B4DC8_curMonkey->shotsLeft <= 0) {
             goto tail;
         }
         if (st6 == 0x22) {
@@ -355,7 +355,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 goto tail;
             }
         }
-        D_800B4DC8_curMonkey->unk222--;
+        D_800B4DC8_curMonkey->shotsLeft--;
         goto tail;
     }
     if (func_80033A0C() != 0 && D_800EC410.exitReason.b != 3) {
@@ -363,18 +363,18 @@ void MonkeyAct_InPlace_8003DC9C(void) {
     }
     q7 = D_800B4DC8_curMonkey;
     if (q7->action == 0x37) {
-        q7->unk222--;
+        q7->shotsLeft--;
         q7->moveTime++;
-        if (D_800B4DC8_curMonkey->unk222 <= 0) {
+        if (D_800B4DC8_curMonkey->shotsLeft <= 0) {
             Monkey_SpawnWeapon_80033CEC(4);
         }
         goto tail31d0;
     }
-    if (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x400) && FLAG3(D_800B4DC8_curMonkey->action) && D_800B4DC8_curMonkey->unk222 <= 0) {
+    if (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x400) && FLAG3(D_800B4DC8_curMonkey->action) && D_800B4DC8_curMonkey->shotsLeft <= 0) {
         Monkey_DecideAlert_80037570();
         goto tail31d0;
     }
-    if (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x400) && FLAG3(D_800B4DC8_curMonkey->action) && D_800B4DC8_curMonkey->unk222 > 0) {
+    if (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x400) && FLAG3(D_800B4DC8_curMonkey->action) && D_800B4DC8_curMonkey->shotsLeft > 0) {
     call31d0:
         Monkey_RestartAnim_800331D0();
         goto tail31d0;
@@ -407,22 +407,22 @@ void MonkeyAct_InPlace_8003DC9C(void) {
     if (FLAG3(st3)) {
         goto f0e0;
     }
-    if (pq->action == 0x1C && pq->unk222 <= 0) {
+    if (pq->action == 0x1C && pq->shotsLeft <= 0) {
         goto f0e0;
     }
-    if (pq->action == 0x37 && pq->unk222 <= 0) {
+    if (pq->action == 0x37 && pq->shotsLeft <= 0) {
         goto f0e0;
     }
-    if (pq->action == 0x21 && pq->unk222 <= 0) {
+    if (pq->action == 0x21 && pq->shotsLeft <= 0) {
         goto f0e0;
     }
-    if (pq->action == 0x38 && pq->unk222 <= 0) {
+    if (pq->action == 0x38 && pq->shotsLeft <= 0) {
         goto f0e0;
     }
-    if (pq->action == 0x1B && pq->unk222 <= 0) {
+    if (pq->action == 0x1B && pq->shotsLeft <= 0) {
         goto f0e0;
     }
-    if ((fl8 & 4) && pq->unk22C == 0) {
+    if ((fl8 & 4) && pq->nodeWait == 0) {
         goto f0e0;
     }
     if (((*ps)[(*pp)->nodeHistory[1]].flags & 8) && func_80033A0C() == 0 &&

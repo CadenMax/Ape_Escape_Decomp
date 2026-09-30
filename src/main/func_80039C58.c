@@ -24,10 +24,10 @@ void func_80039C58(void) {
     s32 b;
 
     r = func_80039BB0();
-    if (D_800B4DC8_curMonkey->unk14C != r) {
-        D_800B4DC8_curMonkey->unk150 = 10;
+    if (D_800B4DC8_curMonkey->lampTex != r) {
+        D_800B4DC8_curMonkey->lampFlash = 10;
     }
-    D_800B4DC8_curMonkey->unk14C = r;
+    D_800B4DC8_curMonkey->lampTex = r;
     switch (r) {
     case 0x1C0:
         a = 1;
@@ -40,7 +40,7 @@ void func_80039C58(void) {
         a = 0;
         break;
     }
-    if (D_800B4DC8_curMonkey->unk150 > 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 3) & 1)) {
+    if (D_800B4DC8_curMonkey->lampFlash > 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 3) & 1)) {
         b = 1;
     } else if (Monkey_IsHitReacting_80033CA0() != 0 || Monkey_IsIdleOrLooking_80033B30() != 0) {
         b = 1;
@@ -71,5 +71,5 @@ void func_80039C58(void) {
         break;
     }
     func_8006AC50(&v, a, b);
-    D_800B4DC8_curMonkey->unk150--;
+    D_800B4DC8_curMonkey->lampFlash--;
 }

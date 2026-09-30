@@ -14,7 +14,7 @@ void func_8004BC10(void) {
     D_800E6990_cameraCtl.forced = 1;
     D_800E6990_cameraCtl.blend = 0;
     Camera_EndRadarView_80048768();
-    D_800E6990_cameraCtl.unk3E = 1;
+    D_800E6990_cameraCtl.locked = 1;
     D_800AF210 = 0x18;
     Sound_PlaySE_800878D0(9);
     Sound_PlaySE_800878D0(0xA);

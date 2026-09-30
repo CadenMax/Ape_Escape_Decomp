@@ -71,8 +71,8 @@ void Monkey_Draw_80039EF4(void) {
         } else {
             Matrix_FromDirXZ_80014824(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
         }
-        if (D_800B4DC8_curMonkey->unkF0 <= 0) {
-            k = D_800B4DC8_curMonkey->unkF0;
+        if (D_800B4DC8_curMonkey->popStep <= 0) {
+            k = D_800B4DC8_curMonkey->popStep;
             if ((D_800B4DC8_curMonkey->flags.h[1] & 3) == 2) {
                 v.vx = v.vy = v.vz = func_8002FC40(k << 10);
             } else if ((D_800B4DC8_curMonkey->flags.h[1] & 3) == 1) {
@@ -92,7 +92,7 @@ void Monkey_Draw_80039EF4(void) {
             func_80039C58();
             a = (u8 *)D_800EC410.db[D_800EC410.bufIdx].ot;
             func_80017DB4(a + 0x10, &D_800E7DC0, D_800B4DC8_curMonkey,
-                          D_800B4DC8_curMonkey->unk14C + D_800B4DB0[D_800B4DC8_curMonkey->id].unk0);
+                          D_800B4DC8_curMonkey->lampTex + D_800B4DB0[D_800B4DC8_curMonkey->id].unk0);
         }
         if (D_800EC410.room == 0x46) {
             Monkey_DrawAttached_80039E70(&D_800F4770);

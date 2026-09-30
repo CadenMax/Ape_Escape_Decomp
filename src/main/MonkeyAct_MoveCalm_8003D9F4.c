@@ -46,7 +46,7 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
 
     if (Monkey_ReachedDest_8003518C() != 0) {
         mode = D_800B4DC8_curMonkey->action;
-        if (D_800B4DC8_curMonkey->unk94 > 0) {
+        if (D_800B4DC8_curMonkey->turnSteps > 0) {
             if (D_800B4DC8_curMonkey->action == 0x1A || D_800B4DC8_curMonkey->action == 0x35) {
                 Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp10);
                 Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], &sp20);
@@ -69,9 +69,9 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
             if (D_800B4DC8_curMonkey->turnLeft > 0) {
                 Monkey_StepTurnLerp_8003C588();
             }
-        } else if (D_800B4DC8_curMonkey->unk94 > 0) {
+        } else if (D_800B4DC8_curMonkey->turnSteps > 0) {
             func_800300D0(&D_800B4DC8_curMonkey->mat, &D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
-            D_800B4DC8_curMonkey->unk94--;
+            D_800B4DC8_curMonkey->turnSteps--;
         }
         if (D_800B4DC8_curMonkey->edgeFlags & 2) {
             D_800B4DC8_curMonkey->posY += D_800B4DC8_curMonkey->vel.vy;

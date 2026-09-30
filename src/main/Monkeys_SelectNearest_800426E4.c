@@ -111,7 +111,7 @@ void Monkeys_SelectNearest_800426E4(void) {
                 D_800B4DC8_curMonkey->routeStep = d8;
             }
             D_800B4DC0[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
-            D_800B4DC8_curMonkey->unkEE = 1;
+            D_800B4DC8_curMonkey->spreadCount = 1;
         }
     }
     D_800B4DC8_curMonkey = save;

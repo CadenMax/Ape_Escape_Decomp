@@ -36,7 +36,7 @@ void Camera_Select_80046E08(void) {
             var_s2 = 5;
         }
     }
-    if (D_800E6990_cameraCtl.unk42 != 0) {
+    if (D_800E6990_cameraCtl.forceFollow != 0) {
         var_s1 = D_800E6990_cameraCtl.followCam;
         var_s2 = 1;
     }

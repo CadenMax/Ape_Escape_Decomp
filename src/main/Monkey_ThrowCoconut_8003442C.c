@@ -29,5 +29,5 @@ void Monkey_ThrowCoconut_8003442C(void) {
     sp18.vx = D_800B4DB8->unk2C - D_800B4DC8_curMonkey->posZ;
     Weapon_Spawn_80059324(&sp10, D_800B4DC8_curMonkey, 8, &sp18);
     Monkey_QueueVoice_80033764(0x49, 0);
-    D_800B4DC8_curMonkey->unk222 = D_800B4DC8_curMonkey->unk222 - 1;
+    D_800B4DC8_curMonkey->shotsLeft = D_800B4DC8_curMonkey->shotsLeft - 1;
 }
