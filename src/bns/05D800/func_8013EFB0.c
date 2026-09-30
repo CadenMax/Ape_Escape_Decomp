@@ -3,16 +3,6 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct Ctrl {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-} Ctrl;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
@@ -23,18 +13,18 @@ extern void func_80052D0C(s32);
 extern s32 func_8002FB70(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 
-s32 func_8013EFB0(Ctrl *arg0) {
+s32 func_8013EFB0(SpawnEntry *arg0) {
     MATRIX sp10;
     SVECTOR sp30;
     RoomObj *sp;
     s32 var_s2;
 
     var_s2 = 0;
-    sp = &D_800EC410.roomObjs[arg0->unk4];
-    switch (arg0->unk2) {
+    sp = &D_800EC410.roomObjs[arg0->roomObj];
+    switch (arg0->state) {
     case 0:
         if (sp->contact >= 0) {
-            arg0->unk2 = 1;
+            arg0->state = 1;
             arg0->unk6 = arg0->unkA;
             Sound_PlaySEAt_80087AF8(0xAC, sp);
             Camera_Shake_80048A20(0);
@@ -45,7 +35,7 @@ s32 func_8013EFB0(Ctrl *arg0) {
     case 1:
         arg0->unk6 = arg0->unk6 - 1;
         if (arg0->unk6 < 0) {
-            arg0->unk2 = 0;
+            arg0->state = 0;
             arg0->unk6 = 0;
         }
         var_s2 = ((-(arg0->unk6 << 9) / arg0->unkA) *

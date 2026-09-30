@@ -4,31 +4,19 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct Actor {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ s16 unk04;
-    /* 0x06 */ s16 unk06;
-    /* 0x08 */ s16 unk08;
-    /* 0x0A */ s16 unk0A;
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ s16 unk0E;
-    /* 0x10 */ s16 unk10;
-} Actor;
-
 extern RoomModel *D_800B4E24;
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
-extern void func_8008FD10(s16, Actor *);
+extern void func_8008FD10(s16, SpawnEntry *);
 
-s32 func_8013DFAC(Actor *arg0) {
+s32 func_8013DFAC(SpawnEntry *arg0) {
     RoomObj *obj;
     s16 tmp;
     s32 idx;
     s32 idx2;
 
-    obj = &D_800EC410.roomObjs[arg0->unk04];
-    switch (arg0->unk02) {
+    obj = &D_800EC410.roomObjs[arg0->roomObj];
+    switch (arg0->state) {
     case 0:
         if (D_800EC2A0_player.posX >= obj->x - obj->sizeX &&
             obj->x + obj->sizeX >= D_800EC2A0_player.posX &&
@@ -43,13 +31,13 @@ s32 func_8013DFAC(Actor *arg0) {
         }
         break;
     case 1:
-        if (arg0->unk06 >= arg0->unk0E) {
-            func_8008FD10(arg0->unk0C, arg0);
+        if (arg0->unk6 >= arg0->unkE) {
+            func_8008FD10(arg0->unkC, arg0);
         }
-        tmp = (s16)(arg0->unk06 + 0x20);
-        arg0->unk06 = tmp;
+        tmp = (s16)(arg0->unk6 + 0x20);
+        arg0->unk6 = tmp;
         if (arg0->unk10 < tmp) {
-            arg0->unk02 = 2;
+            arg0->state = 2;
             idx = obj->model;
             if (idx >= 0) {
                 D_800B4E24[idx].areaMask = 0;

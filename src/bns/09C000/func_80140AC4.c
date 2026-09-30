@@ -12,17 +12,6 @@ typedef struct {
     s16 unkA;
     s16 unkC;
     s16 unkE;
-} Arg0;
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
 } Node;
 
 typedef struct {
@@ -38,13 +27,13 @@ extern Flag D_801434C4;
 extern void func_8002FCE0(SVECTOR *, void *);
 extern s16 func_80088590(s32, s32);
 
-s32 func_80140AC4(Arg0 *arg0) {
+s32 func_80140AC4(SpawnEntry *arg0) {
     SVECTOR sp10;
     RoomObj *obj;
     Node *node;
     s32 i;
 
-    obj = &D_800EC410.roomObjs[arg0->unk4];
+    obj = &D_800EC410.roomObjs[arg0->roomObj];
     arg0->unk6 = 0;
     if (D_800EC410.entrance == 0) {
         D_801434C0.unk0 = -1;
@@ -52,7 +41,7 @@ s32 func_80140AC4(Arg0 *arg0) {
         D_801434C4.unk0 = -1;
         D_801434C4.unk2 = 0;
         obj->flags = (obj->flags & 0xFFF0) | 1;
-        arg0->unk2 = 0;
+        arg0->state = 0;
         i = 0;
         arg0->unkC = obj->unk22;
         if (arg0->unkA > 0) {
@@ -73,7 +62,7 @@ s32 func_80140AC4(Arg0 *arg0) {
         sp10.vz = -(node->unkA << 12) / 36000;
         func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[obj->model].mtx);
     } else {
-        arg0->unk2 = 2;
+        arg0->state = 2;
         obj->unk22 = arg0->unkC;
         D_800EC410.unk8158 = 2;
         if (D_801434C0.unk0 < 0) {

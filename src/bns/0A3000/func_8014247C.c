@@ -2,37 +2,22 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct Obj {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-} Obj;
-
 extern s16 D_800AFB02;
 extern Game D_800EC410;
 extern s16 func_800879B8(s32, s32);
 
-s32 func_8014247C(Obj *arg0) {
+s32 func_8014247C(SpawnEntry *arg0) {
     s32 mode;
     RoomObj *e;
 
     mode = D_800AFB02;
     if (mode == 1) {
-        arg0->unk2 = mode;
-        e = &D_800EC410.roomObjs[arg0->unk4];
+        arg0->state = mode;
+        e = &D_800EC410.roomObjs[arg0->roomObj];
         e->flags |= 0x8000;
     } else {
-        arg0->unk2 = 0;
-        arg0->unk16 = func_800879B8(1, 0x66);
+        arg0->state = 0;
+        arg0->count = func_800879B8(1, 0x66);
     }
     arg0->unk6 = 0;
     return 0;

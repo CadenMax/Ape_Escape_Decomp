@@ -2,20 +2,6 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct UnkA80091140 {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 unk12;
-    /* 0x14 */ s16 unk14;
-} UnkA80091140;
-
 typedef struct Vec3s80091140 {
     s16 x;
     s16 y;
@@ -26,14 +12,14 @@ extern Game D_800EC410;
 extern s32 Stage_IsTimed_80097758(void);
 extern s16 func_8007174C(s16, Vec3s80091140 *, s16);
 
-s32 func_80091140(UnkA80091140 *arg0) {
+s32 func_80091140(SpawnEntry *arg0) {
     Vec3s80091140 sp10;
     RoomObj *ent;
 
-    ent = &D_800EC410.roomObjs[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->roomObj];
     ent->flags = (ent->flags & 0xFFF0) | 1;
     if (Stage_IsTimed_80097758() != 0) {
-        arg0->unk2 = 2;
+        arg0->state = 2;
         ent->flags |= 0x8000;
     } else {
         ent->sizeZ = 0x50;
@@ -45,9 +31,9 @@ s32 func_80091140(UnkA80091140 *arg0) {
         arg0->unk14 = func_8007174C(arg0->unkA, &sp10, arg0->unkC);
         arg0->unk6 = 0;
         if (((u32) (D_800EC410.room - 0x5C) < 7U) || (arg0->unk8 == 0)) {
-            arg0->unk2 = 0;
+            arg0->state = 0;
         } else {
-            arg0->unk2 = 1;
+            arg0->state = 1;
         }
         arg0->unk10 = 0;
     }

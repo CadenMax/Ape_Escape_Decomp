@@ -2,14 +2,6 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct Arg {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-} Arg;
-
 typedef struct Box {
     s16 x0;
     s16 y0;
@@ -24,12 +16,12 @@ extern Game D_800EC410;
 void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 void func_80091E04(s32, Box *, s32);
 
-s32 func_80140738(Arg *arg0) {
+s32 func_80140738(SpawnEntry *arg0) {
     Box sp10;
     RoomObj *ent;
     s16 temp_v1;
 
-    ent = &D_800EC410.roomObjs[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->roomObj];
     ent->flags |= 0x8000;
     if (ent->unk22 == 0x64) {
         Sound_PlaySEAt_80087AF8(0xB7, ent);

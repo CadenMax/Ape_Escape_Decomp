@@ -4,14 +4,6 @@
 #include "roomobj.h"
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
-typedef struct Anim {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s8 pad6[0x16 - 6];
-    s16 unk16;
-} Anim;
-
 typedef struct Eff {
     VECTOR pos;
     u8 pad10[8];
@@ -36,7 +28,7 @@ extern void func_80087C0C(s32, s32, s32, SVECTOR *);
 extern Eff *func_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
-s32 func_80142508(Anim *arg0) {
+s32 func_80142508(SpawnEntry *arg0) {
     SVECTOR p0;
     SVECTOR p1;
     SVECTOR rot;
@@ -49,13 +41,13 @@ s32 func_80142508(Anim *arg0) {
     SVECTOR *pp;
     u16 t;
 
-    if (arg0->unk2 == 0) {
+    if (arg0->state == 0) {
         if (D_800AFB02 == 1) {
             RoomObj *e;
-            arg0->unk2 = 1;
-            e = &D_800EC410.roomObjs[arg0->unk4];
+            arg0->state = 1;
+            e = &D_800EC410.roomObjs[arg0->roomObj];
             e->flags |= 0x8000;
-            Sound_StopSE_80088144(0x66, arg0->unk16);
+            Sound_StopSE_80088144(0x66, arg0->count);
         } else {
             for (i = 0; i < 8; i++) {
                 p1.vx = -0x1400;
@@ -75,7 +67,7 @@ s32 func_80142508(Anim *arg0) {
             rot.vx = -0x1400;
             rot.vy = -0x1A00;
             rot.vz = -0x1C00;
-            func_80087C0C(0x66, arg0->unk16, 0x1800, &rot);
+            func_80087C0C(0x66, arg0->count, 0x1800, &rot);
             if (ABS(D_800EC2C4 - -0x1400) < 0x81) {
                 if (ABS(D_800EC2CC - -0x1C00) < 0x201) {
                     if (ABS(D_800EC2C8 - -0x1840) < 0x401) {

@@ -3,19 +3,6 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct Arg {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 unk12;
-} Arg;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
@@ -23,14 +10,14 @@ extern s32 func_8008FBB0(RoomObj *, s16, s16);
 extern s32 func_8008EC38(RoomObj *, s32, s16 *);
 extern void func_8008EBC4(RoomObj *);
 
-s32 func_8008F9B4(Arg *arg0) {
+s32 func_8008F9B4(SpawnEntry *arg0) {
     RoomObj *e;
 
-    e = &D_800EC410.roomObjs[arg0->unk4];
-    switch (arg0->unk2) {
+    e = &D_800EC410.roomObjs[arg0->roomObj];
+    switch (arg0->state) {
     case 3:
         if (func_8008EC38(e, 2, &arg0->unkE) != 0) {
-            arg0->unk2 = 5;
+            arg0->state = 5;
         }
         break;
     case 5:
@@ -40,10 +27,10 @@ s32 func_8008F9B4(Arg *arg0) {
         }
         if (arg0->unk6 > arg0->unk12) {
             arg0->unk6 = arg0->unk12;
-            if (arg0->unk0 == 1) {
-                arg0->unk2 = 0;
+            if (arg0->type == 1) {
+                arg0->state = 0;
             } else {
-                arg0->unk2 = 1;
+                arg0->state = 1;
             }
             if (e->model >= 0) {
                 D_800B4E24[e->model].areaMask = 0;
@@ -54,7 +41,7 @@ s32 func_8008F9B4(Arg *arg0) {
         break;
     case 0:
         if (func_8008EC38(e, 2, &arg0->unkE) == 0) {
-            arg0->unk2 = 2;
+            arg0->state = 2;
             if (e->model >= 0) {
                 D_800B4E24[e->model].areaMask = 0xFFFF;
             }
@@ -67,10 +54,10 @@ s32 func_8008F9B4(Arg *arg0) {
         }
         if (arg0->unk6 < 0) {
             arg0->unk6 = 0;
-            if (arg0->unk0 == 1) {
-                arg0->unk2 = 3;
+            if (arg0->type == 1) {
+                arg0->state = 3;
             } else {
-                arg0->unk2 = 4;
+                arg0->state = 4;
             }
         } else {
             func_8008FBB0(e, arg0->unk8, -0x20);

@@ -2,23 +2,14 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct ArgStruct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s8 pad8[0xC];
-    s16 unk14;
-} ArgStruct;
-
 extern Game D_800EC410;
 extern s32 D_801413E8;
 
-s32 func_8013FC18(ArgStruct *arg0) {
+s32 func_8013FC18(SpawnEntry *arg0) {
     RoomObj *e;
 
-    e = &D_800EC410.roomObjs[arg0->unk4];
-    arg0->unk2 = 0;
+    e = &D_800EC410.roomObjs[arg0->roomObj];
+    arg0->state = 0;
     arg0->unk6 = 0;
     arg0->unk14 = 0;
     D_801413E8 = -1;

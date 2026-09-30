@@ -5,18 +5,6 @@
 #include "roomobj.h"
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
-typedef struct Node {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-} Node;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
@@ -27,7 +15,7 @@ extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_80066F4C(SVECTOR *, s32);
 
-s32 func_80093FE4(Node *arg0) {
+s32 func_80093FE4(SpawnEntry *arg0) {
     SVECTOR sp10;
     u8 sp18[16];
     RoomObj *item;
@@ -35,8 +23,8 @@ s32 func_80093FE4(Node *arg0) {
     s32 *p;
     s32 e;
 
-    item = &D_800EC410.roomObjs[arg0->unk4];
-    switch (arg0->unk2) {
+    item = &D_800EC410.roomObjs[arg0->roomObj];
+    switch (arg0->state) {
     case 0:
         if (func_80094410(item, &D_800EC2A0_player.posX, arg0->unkC, arg0->unkE) == 0) {
             return 0;
@@ -96,7 +84,7 @@ s32 func_80093FE4(Node *arg0) {
         func_80030200(&sp10, &sp10);
         D_800EC2A0_player.dir.vx = sp10.vx;
         D_800EC2A0_player.dir.vz = sp10.vz;
-        arg0->unk2 = 1;
+        arg0->state = 1;
         if (D_800EC410.room == 0x15) {
             Sound_PlaySE_800878D0(0xB3);
         } else if (D_800EC410.room == 0x54) {
@@ -107,14 +95,14 @@ s32 func_80093FE4(Node *arg0) {
     case 1:
         arg0->unk6 += 2;
         if (arg0->unk6 >= arg0->unkA) {
-            arg0->unk2 = 2;
+            arg0->state = 2;
             arg0->unk6 = arg0->unkA - 1;
         }
         break;
     case 2:
         arg0->unk6 -= 2;
         if (arg0->unk6 < 0) {
-            arg0->unk2 = 0;
+            arg0->state = 0;
             arg0->unk6 = 0;
         }
         break;

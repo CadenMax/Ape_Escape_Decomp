@@ -4,19 +4,6 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct Node {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-} Node;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
@@ -29,7 +16,7 @@ extern void func_80066F4C(SVECTOR *, s32);
 extern s32 func_8002FB70(s32);
 extern void func_800147F0(SVECTOR *, s32);
 
-s32 func_80093A6C(Node *arg0) {
+s32 func_80093A6C(SpawnEntry *arg0) {
     SVECTOR sp10;
     SVECTOR sp18;
     RoomObj *item;
@@ -41,15 +28,15 @@ s32 func_80093A6C(Node *arg0) {
     s32 y;
     u16 lvl;
 
-    item = &D_800EC410.roomObjs[arg0->unk4];
-    switch (arg0->unk2) {
+    item = &D_800EC410.roomObjs[arg0->roomObj];
+    switch (arg0->state) {
     case 0:
         c = &D_800EC2A0_player;
-        if (c->unk58 == arg0->unk4) {
+        if (c->unk58 == arg0->roomObj) {
             if (arg0->unkC > 0) {
-                arg0->unk2 = 3;
+                arg0->state = 3;
             } else {
-                arg0->unk2 = 1;
+                arg0->state = 1;
             }
             arg0->unk8 = 0x300;
             arg0->unkA = 0;
@@ -84,9 +71,9 @@ s32 func_80093A6C(Node *arg0) {
             break;
         }
         if (arg0->unkC > 0) {
-            arg0->unk2 = 3;
+            arg0->state = 3;
         } else {
-            arg0->unk2 = 2;
+            arg0->state = 2;
         }
         if (D_800EC410.room == 0x19) {
             Sound_PlaySE_800878D0(0xBB);
@@ -116,7 +103,7 @@ s32 func_80093A6C(Node *arg0) {
         sp10.vy = 0x1000;
         sp10.vz = 0x1000;
         if (arg0->unk8 < 0x80) {
-            arg0->unk2 = 0;
+            arg0->state = 0;
             goto check;
         }
         sp10.vy = 0x1000 - arg0->unk8 * func_8002FB70(arg0->unkA) / 4096;
@@ -126,7 +113,7 @@ s32 func_80093A6C(Node *arg0) {
         sp10.vy = 0x1000;
         sp10.vz = 0x1000;
         if (arg0->unk8 < 0x80) {
-            arg0->unk2 = 0;
+            arg0->state = 0;
             goto check;
         }
         sp10.vx = 0x1000 - arg0->unk8 * func_8002FB70(arg0->unkA) / 4096;
@@ -146,7 +133,7 @@ s32 func_80093A6C(Node *arg0) {
         arg0->unkA += arg0->unkE;
         if (arg0->unkA >= arg0->unk10 << 12) {
             arg0->unkA = 0;
-            arg0->unk2 = 0;
+            arg0->state = 0;
         }
         D_800B4E24[item->model].unk18 = arg0->unkA;
         break;

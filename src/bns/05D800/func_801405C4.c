@@ -3,22 +3,14 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct Cmd {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-} Cmd;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
-s32 func_801405C4(Cmd *arg0) {
+s32 func_801405C4(SpawnEntry *arg0) {
     RoomObj *ent;
     s16 idx;
 
-    ent = &D_800EC410.roomObjs[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->roomObj];
     idx = ent->model;
     if (idx >= 0) {
         *D_800B4E24[idx].model |= 0x2000;
@@ -27,10 +19,10 @@ s32 func_801405C4(Cmd *arg0) {
     ent->unk34 = ent->sizeY;
     ent->unk36 = ent->sizeZ;
     if (arg0->unk8 == 0) {
-        arg0->unk2 = 0;
+        arg0->state = 0;
         arg0->unk6 = 0;
     } else {
-        arg0->unk2 = 2;
+        arg0->state = 2;
         arg0->unk6 = 0x1000;
     }
     return 0;

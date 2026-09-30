@@ -3,28 +3,15 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct Arg {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 unk12;
-} Arg;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern s32 func_8008FBB0(RoomObj *, s16, s16);
 
-s32 func_8008F800(Arg *arg0) {
+s32 func_8008F800(SpawnEntry *arg0) {
     RoomObj *e;
 
-    e = &D_800EC410.roomObjs[arg0->unk4];
+    e = &D_800EC410.roomObjs[arg0->roomObj];
     e->baseX = e->x;
     e->baseY = e->y;
     e->baseZ = e->z;
@@ -58,14 +45,14 @@ s32 func_8008F800(Arg *arg0) {
         arg0->unk12 = e->sizeZ * 2;
         break;
     }
-    if (arg0->unk0 == 1) {
-        arg0->unk2 = 3;
+    if (arg0->type == 1) {
+        arg0->state = 3;
         arg0->unk6 = 0;
     } else if (arg0->unkC == 0) {
-        arg0->unk2 = 4;
+        arg0->state = 4;
         arg0->unk6 = 0;
     } else {
-        arg0->unk2 = 1;
+        arg0->state = 1;
         if (e->model >= 0) {
             D_800B4E24[e->model].areaMask = 0;
         }

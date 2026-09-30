@@ -2,20 +2,14 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct Actor {
-    s32 unk0;
-    s16 unk4;
-    s16 unk6;
-} Actor;
-
 extern Game D_800EC410;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
-s32 func_80140E40(Actor *arg0) {
+s32 func_80140E40(SpawnEntry *arg0) {
     RoomObj *e;
     s16 id;
 
-    e = &D_800EC410.roomObjs[arg0->unk4];
+    e = &D_800EC410.roomObjs[arg0->roomObj];
     id = e->unk32;
     if ((id == 1) || (id == 0x3D) || (id == 0xA1) || (id == 0xDD)) {
         Sound_PlaySEAt_80087AF8(0x9C, e);

@@ -15,15 +15,6 @@ typedef struct Ctrl {
     s32 unk14;
 } Ctrl;
 
-typedef struct Arg {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-} Arg;
-
 extern Game D_800EC410;
 extern s16 D_800EC388;
 extern Ctrl D_800E7940;
@@ -45,19 +36,19 @@ extern void Sound_StopLoop_800881A8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, RoomObj *);
 
-s32 func_801415E0(Arg *arg0) {
+s32 func_801415E0(SpawnEntry *arg0) {
     RoomObj *obj;
     s16 e;
 
-    obj = &D_800EC410.roomObjs[arg0->unk4];
-    switch (arg0->unk2) {
+    obj = &D_800EC410.roomObjs[arg0->roomObj];
+    switch (arg0->state) {
     case 0:
         if ((obj->unk32 == arg0->unk8) && (D_800E7948 >= -0xFF) && (func_8005DCA8(&D_800EC410) != 0)) {
             Pad_Vibrate_8001418C(0, 1, 3);
             Camera_Shake_80048A20(1);
             Player_Damage_8005E720(1);
             if (D_800EC388 <= 0) {
-                arg0->unk2 = 1;
+                arg0->state = 1;
                 arg0->unk6 = 0;
                 Game_Transition_8005D130(0xA, D_800EC410.room, D_800EC410.entrance);
                 if (D_800EC410.frame & 1) {
@@ -105,7 +96,7 @@ s32 func_801415E0(Arg *arg0) {
             }
         }
         if (arg0->unk6 >= 0x1F) {
-            arg0->unk2 = 2;
+            arg0->state = 2;
         }
         if (D_800E7940.unk8 == 0) {
             D_800E7940.unk14 = -0x80;
