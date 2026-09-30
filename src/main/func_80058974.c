@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct {
     u8 pad0[0x10];
@@ -19,29 +20,6 @@ typedef struct {
     u8 pad12[3];
     u8 unk15;
 } Unk7890;
-
-typedef struct {
-    u8 pad00[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x8C - 0x30];
-    u16 unk8C;
-    u8 pad8E[2];
-    SVECTOR *unk90;
-    u8 pad94[6];
-    s16 unk9A;
-    s16 unk9C;
-    s16 unk9E;
-    u8 padA0[2];
-    s16 unkA2;
-    s16 unkA4;
-    s16 unkA6;
-    u8 padA8[4];
-    s16 unkAC;
-    u8 padAE[0xE0 - 0xAE];
-    u32 unkE0;
-} Unk6A20;
 
 typedef struct {
     u32 addr : 24;
@@ -72,7 +50,7 @@ typedef struct {
 
 extern GfxCtx D_800EC410;
 extern Unk7890 D_800E7890_zakoCtl;
-extern Unk6A20 D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[];
 extern u8 D_800E7980_viewMatrix[];
 extern char D_800A53D8[];
 extern char D_800A53E0[];
@@ -99,7 +77,7 @@ void func_80058974(void) {
     s32 y;
     Line *p;
     DrawBuf *b;
-    Unk6A20 *m;
+    Zako *m;
     s16 a;
     s16 bb;
     s16 c;
@@ -140,12 +118,12 @@ void func_80058974(void) {
     b = &D_800EC410.buf[D_800EC410.bufIdx];
     for (i = 0; i < D_800E7890_zakoCtl.unk10; i++) {
         m = &D_800E6A20_zako[i];
-        if (!((m->unkE0 >> 4) & 1)) {
+        if (!((m->flags.w >> 4) & 1)) {
             continue;
         }
-        a = m->unk9A;
-        bb = m->unk9C;
-        c = m->unk9E;
+        a = m->homeX;
+        bb = m->homeY;
+        c = m->homeZ;
         if (D_800E7890_zakoCtl.unk15 == 1) {
             col = 0x5028F0;
             r = m->unkA4;
@@ -176,11 +154,11 @@ void func_80058974(void) {
                 v0.vz = v1.vz;
             }
         }
-        v0.vx = m->unk24;
-        v0.vy = m->unk28;
-        v0.vz = m->unk2C;
+        v0.vx = m->posX;
+        v0.vy = m->posY;
+        v0.vz = m->posZ;
         t = m->unkA2 / 2 - 0x1000;
-        ang = (m->unkAC - t) % 0x1000;
+        ang = (m->heading - t) % 0x1000;
         for (k = 0; k < 2; k++) {
             v1.vx = v0.vx + func_8002FC40(ang) * r / 8192;
             v1.vy = v0.vy;
@@ -197,18 +175,18 @@ void func_80058974(void) {
                 ang = (ang + (0x1000 + D_800E6A20_zako[i].unkA2)) % 0x1000;
             }
         }
-        if (m->unk8C == 0) {
+        if (m->pathLen == 0) {
             continue;
         }
         {
         s32 first;
-        pts = m->unk90;
+        pts = (SVECTOR *)m->path;
         v0.vx = pts[0].vx;
         v0.vy = pts[0].vy;
         v0.vz = pts[0].vz;
         func_80031350(&v0, xy0, &flag, &flag);
         first = xy0[0];
-        for (k = 1; k < D_800E6A20_zako[i].unk8C; k++) {
+        for (k = 1; k < D_800E6A20_zako[i].pathLen; k++) {
             v1.vx = pts[k].vx;
             v1.vy = pts[k].vy;
             v1.vz = pts[k].vz;

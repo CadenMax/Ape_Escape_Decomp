@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct {
     u16 unk0;
@@ -34,15 +35,6 @@ typedef struct {
 } Unk800E7860;
 
 typedef struct {
-    u8 pad0[0x7E];
-    u8 unk7E;
-    u8 pad7F[0xCB - 0x7F];
-    u8 unkCB;
-    u8 padCC[0xE0 - 0xCC];
-    u32 unkE0;
-} Obj;
-
-typedef struct {
     s32 magic;
     u16 unk4;
     u16 unk6;
@@ -69,7 +61,7 @@ extern Unk800EC060 D_800EC060;
 extern Unk800EC410 D_800EC410;
 extern Unk800E7890 D_800E7890_zakoCtl;
 extern Unk800E7860 D_800E7860;
-extern Obj D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[];
 extern s8 D_800E7870[];
 extern s16 D_800B4E10;
 extern s16 D_800B4E12;
@@ -79,11 +71,11 @@ extern s32 D_800A5040;
 extern void func_80057578(void);
 extern void func_8005880C(void);
 extern s32 func_800505A0(s32);
-extern void func_800508D8(Obj *, Entry *, s32);
+extern void func_800508D8(Zako *, Entry *, s32);
 extern void func_800509C4(void);
 extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_800A3800(s32 *);
-extern void func_80051EB8(Obj *, s32);
+extern void func_80051EB8(Zako *, s32);
 
 void func_800505E8(void) {
     s32 v;
@@ -91,8 +83,8 @@ void func_800505E8(void) {
     s32 i;
     Hdr *hdr;
     Entry *e;
-    Obj *o;
-    Obj *o2;
+    Zako *o;
+    Zako *o2;
     u32 bits;
     s32 idx;
 
@@ -122,8 +114,8 @@ void func_800505E8(void) {
     D_800E7860.unk6 = 0;
     func_80057578();
     for (i = 0; i < 16; i++) {
-        D_800E6A20_zako[i].unkCB = i;
-        D_800E6A20_zako[i].unkE0 &= ~0x10;
+        D_800E6A20_zako[i].slot = i;
+        D_800E6A20_zako[i].flags.w &= ~0x10;
         D_800E7870[i] = -1;
     }
     func_8005880C();
@@ -158,7 +150,7 @@ void func_800505E8(void) {
     }
     bits = D_800B8DC0[idx];
     for (i = 0; i < D_800E7890_zakoCtl.unk10; i++, o++) {
-        if ((bits & 1) && ((o->unkE0 >> 4) & 1) && o->unk7E != 0x4C) {
+        if ((bits & 1) && ((o->flags.w >> 4) & 1) && o->type != 0x4C) {
             func_80051EB8(o, 0);
         }
         do {

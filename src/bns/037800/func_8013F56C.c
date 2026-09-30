@@ -1,31 +1,24 @@
 #include "ctx.h"
+#include "zako.h"
 
-typedef struct {
-    unsigned char pad0[0x24];
-    int x;
-    int y;
-    int z;
-    unsigned char pad30[0x30];
-    SVECTOR rotation;
-    unsigned char pad68[0x0C];
-    SVECTOR *positions[2];
-    unsigned char pad7C[0x13];
-    unsigned char side;
-} Actor;
+// the two attach points at 0x74/0x78 (Zako unk74/unk78)
+typedef struct AttachPoints {
+    SVECTOR *p[2];
+} AttachPoints;
 
-void func_8013F56C(Actor *actor, Actor *parent)
+void func_8013F56C(Zako *actor, Zako *parent)
 {
-    int side = actor->side;
-    SVECTOR *position = parent->positions[side];
-    int x = (parent->rotation.vz * 95) >> 11;
-    int z = -((parent->rotation.vx * 95) >> 11);
+    int side = actor->unk8F;
+    SVECTOR *position = ((AttachPoints *)&parent->unk74)->p[side];
+    int x = (parent->dir.vz * 95) >> 11;
+    int z = -((parent->dir.vx * 95) >> 11);
 
     if (side) {
-        actor->x = position->vx - x;
-        actor->z = position->vz - z;
+        actor->posX = position->vx - x;
+        actor->posZ = position->vz - z;
     } else {
-        actor->x = position->vx + x;
-        actor->z = position->vz + z;
+        actor->posX = position->vx + x;
+        actor->posZ = position->vz + z;
     }
-    actor->y = position->vy + 300;
+    actor->posY = position->vy + 300;
 }

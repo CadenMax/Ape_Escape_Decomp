@@ -1,17 +1,10 @@
 #include "ctx.h"
-
-typedef struct Unk8013EBBC {
-    u8 unk00[0x44];
-    u16 unk44;
-    u16 unk46;
-    s16 unk48;
-    s16 unk4A;
-} Unk8013EBBC;
+#include "zako.h"
 
 extern void func_8006D5A8(s16 *);
-extern void func_80058240(Unk8013EBBC *, s16, s16, s16, s32, s32, s32);
+extern void func_80058240(Zako *, s16, s16, s16, s32, s32, s32);
 
-void func_8013EBBC(Unk8013EBBC *arg0, s16 arg1, s16 arg2, s16 arg3) {
+void func_8013EBBC(Zako *arg0, s16 arg1, s16 arg2, s16 arg3) {
     s16 sp[3];
 
     sp[0] = arg1;

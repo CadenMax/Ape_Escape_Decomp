@@ -1,17 +1,6 @@
 #include "ctx.h"
 #include "player.h"
-
-typedef struct {
-    u8 unk0[0x9A];
-    u16 unk9A;
-    u16 unk9C;
-    u16 unk9E;
-    u16 unkA0;
-    u16 unkA2;
-    u16 unkA4;
-    s16 unkA6;
-    u8 unkA8[0xE4 - 0xA8];
-} UnkE6A20;
+#include "zako.h"
 
 typedef struct {
     u8 unk0;
@@ -20,7 +9,7 @@ typedef struct {
     u8 unk3;
 } UnkE7860;
 
-extern UnkE6A20 D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[];
 extern UnkE7860 D_800E7860;
 extern u16 D_800AE9D0;
 extern Player D_800EC2A0_player;
@@ -32,8 +21,8 @@ void func_8005795C(void) {
     u16 x;
     u16 z;
 
-    x = D_800E6A20_zako[D_800E7860.unk2].unk9A;
-    z = D_800E6A20_zako[D_800E7860.unk2].unk9E;
+    x = D_800E6A20_zako[D_800E7860.unk2].homeX;
+    z = D_800E6A20_zako[D_800E7860.unk2].homeZ;
     if (D_800E7860.unk1 < 3) {
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
         if (((D_800AE9D0 >> 8) & 0xF) == 0) {

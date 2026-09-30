@@ -1,31 +1,12 @@
 #include "ctx.h"
-
-typedef struct Entity {
-    u8 pad0[0x24];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u16 unk2A;
-    u16 unk2C;
-    u8 pad2E[0x94 - 0x2E];
-    s16 unk94;
-    s16 unk96;
-    s16 unk98;
-    u16 unk9A;
-    u16 unk9C;
-    u16 unk9E;
-    u8 padA0[6];
-    s16 unkA6;
-    u16 unkA8;
-    s16 unkAA;
-} Entity;
+#include "zako.h"
 
 extern s32 func_8002FC40(s16);
 extern s32 func_8002FB70(s16);
-extern void func_80055544(Entity *, s16 *, s32, s32);
-extern void func_80056364(Entity *, s32);
+extern void func_80055544(Zako *, s16 *, s32, s32);
+extern void func_80056364(Zako *, s32);
 
-void func_8013D938(Entity *arg0) {
+void func_8013D938(Zako *arg0) {
     s16 angle;
     s32 c;
     s32 s;
@@ -33,10 +14,10 @@ void func_8013D938(Entity *arg0) {
     angle = (arg0->unkAA + 0x22) % 0x1000;
     arg0->unkAA = angle;
     c = (func_8002FC40(angle) * arg0->unkA6) >> 12;
-    arg0->unk94 = (arg0->unk9A + c) - arg0->unk24;
+    arg0->velX = (arg0->homeX + c) - arg0->posX;
     s = (func_8002FB70(arg0->unkAA) * arg0->unkA6) >> 12;
-    arg0->unk96 = arg0->unk9C - arg0->unk28;
-    arg0->unk98 = (arg0->unk9E + s) - arg0->unk2C;
-    func_80055544(arg0, &arg0->unk94, 0x3C, 0);
+    arg0->velY = arg0->homeY - arg0->posY;
+    arg0->velZ = (arg0->homeZ + s) - arg0->posZ;
+    func_80055544(arg0, &arg0->velX, 0x3C, 0);
     func_80056364(arg0, 0x40);
 }

@@ -1,25 +1,5 @@
 #include "ctx.h"
-
-typedef struct Struct800508D8 {
-    /* 0x00 */ char pad0[0x24];
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ s32 unk28;
-    /* 0x2C */ s32 unk2C;
-    /* 0x30 */ char pad30[0x40];
-    /* 0x70 */ s16 unk70;
-    /* 0x72 */ char pad72[0xC];
-    /* 0x7E */ u8 unk7E;
-    /* 0x7F */ char pad7F[0xD];
-    /* 0x8C */ s16 unk8C;
-    /* 0x8E */ char pad8E[0x16];
-    /* 0xA4 */ s16 unkA4;
-    /* 0xA6 */ s16 unkA6;
-    /* 0xA8 */ char padA8[0x23];
-    /* 0xCB */ s8 unkCB;
-    /* 0xCC */ s8 unkCC;
-    /* 0xCD */ char padCD[0x13];
-    /* 0xE0 */ s32 unkE0;
-} Struct800508D8;
+#include "zako.h"
 
 typedef struct Arg800508D8 {
     /* 0x00 */ u8 unk0;
@@ -37,26 +17,26 @@ typedef struct Arg800508D8 {
 
 extern s8 D_800E7870[];
 
-extern void func_800583DC(Struct800508D8 *, s32);
-extern void func_80050D24(Struct800508D8 *, s32);
-extern void func_80057FF0(Struct800508D8 *, s32, s32);
+extern void func_800583DC(Zako *, s32);
+extern void func_80050D24(Zako *, s32);
+extern void func_80057FF0(Zako *, s32, s32);
 
-void func_800508D8(Struct800508D8 *arg0, Arg800508D8 *arg1, s32 arg2) {
-    arg0->unk7E = arg1->unk0;
-    arg0->unk24 = arg1->unk2;
-    arg0->unk28 = arg1->unk4;
-    arg0->unk2C = arg1->unk6;
+void func_800508D8(Zako *arg0, Arg800508D8 *arg1, s32 arg2) {
+    arg0->type = arg1->unk0;
+    arg0->posX = arg1->unk2;
+    arg0->posY = arg1->unk4;
+    arg0->posZ = arg1->unk6;
     arg0->unkA4 = arg1->unk8;
     arg0->unkA6 = arg1->unkA;
     arg0->unk70 = arg1->unkC;
-    arg0->unk8C = 0;
-    arg0->unkE0 &= ~8;
+    arg0->pathLen = 0;
+    arg0->flags.w &= ~8;
     if (arg1->unkE != 0xFFFF) {
         func_800583DC(arg0, arg1->unkE);
     }
-    func_80050D24(arg0, arg0->unk7E);
-    D_800E7870[arg2] = arg0->unkCB;
-    func_80057FF0(arg0, arg0->unk7E, arg0->unkCB);
+    func_80050D24(arg0, arg0->type);
+    D_800E7870[arg2] = arg0->slot;
+    func_80057FF0(arg0, arg0->type, arg0->slot);
     arg1->unk16 = 1;
-    arg0->unkCC = arg2;
+    arg0->spawner = arg2;
 }

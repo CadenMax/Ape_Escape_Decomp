@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct {
     u16 unk0;
@@ -14,17 +15,10 @@ typedef struct {
 
 extern Struct800EC410 D_800EC410;
 
-typedef struct {
-    char pad[0x8C];
-    u16 unk8C;
-    char pad2[2];
-    s32 unk90;
-} Arg0Struct;
-
-void func_800583DC(Arg0Struct *arg0, s32 arg1) {
+void func_800583DC(Zako *arg0, s32 arg1) {
     EntryE7898 *entry;
 
     entry = &D_800E7898[arg1 & 0xFFFF];
-    arg0->unk8C = entry->unk0;
-    arg0->unk90 = D_800EC410.unk824C + entry->unk4;
+    arg0->pathLen = entry->unk0;
+    arg0->path = (void *)(D_800EC410.unk824C + entry->unk4);
 }

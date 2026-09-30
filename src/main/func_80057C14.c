@@ -1,18 +1,13 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct {
     unsigned char mode, count, actor, field3, field4, field5;
     unsigned short timer;
 } State;
 
-typedef struct {
-    unsigned char pad0[0x7E];
-    unsigned char type;
-    unsigned char pad7F[0x65];
-} Actor;
-
 extern State D_800E7860;
-extern Actor D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[];
 extern unsigned short D_800AE9D2;
 extern int func_80056BE4(int type, int *position, short actor);
 

@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad[0x24];
-    u16 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Struct80057524;
+#include "zako.h"
 
 typedef struct {
     s16 x;
@@ -15,11 +9,11 @@ typedef struct {
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-void func_80057524(Struct80057524 *arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_80057524(Zako *arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Vec16_80057524 local;
 
-    local.x = arg0->unk24 + arg2;
-    local.y = arg0->unk28 - arg3;
-    local.z = arg0->unk2C + arg4;
+    local.x = (u16)arg0->posX + arg2;
+    local.y = arg0->posY - arg3;
+    local.z = arg0->posZ + arg4;
     Effect_Spawn_80069918(arg1, &local);
 }

@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct Actor {
-    char pad0[0x80];
-    u8 unk80;
-    char pad81[0xE];
-    u8 unk8F;
-} Actor;
+#include "zako.h"
 
 typedef struct D_801413F0_s {
     s32 unk00;
@@ -19,23 +13,23 @@ typedef struct D_801413F0_s {
 extern D_801413F0_s D_801413F0;
 extern u8 D_800E7861;
 
-extern void Obj_Countdown_800558AC(Actor *, s32);
-extern void Obj_PlaySE_80055424(Actor *, s32);
-extern void func_80051E54(Actor *);
+extern void Obj_Countdown_800558AC(Zako *, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
+extern void func_80051E54(Zako *);
 extern void func_8013E600(void);
-extern void func_8013E5BC(Actor *);
+extern void func_8013E5BC(Zako *);
 
-void func_8013E680(Actor *arg0) {
+void func_8013E680(Zako *arg0) {
     if (D_801413F0.unk14 != 0) {
         D_801413F0.unk14 = 0;
         switch (D_801413F0.unk00) {
         case 1:
-            arg0->unk80 = 4;
+            arg0->state = 4;
             Obj_Countdown_800558AC(arg0, 0x14);
             Obj_PlaySE_80055424(arg0, 0xB1);
             goto block_8;
         case 2:
-            arg0->unk80 = 5;
+            arg0->state = 5;
             if (D_800E7861 == 0) {
                 Obj_Countdown_800558AC(arg0, 0x50);
                 func_80051E54(arg0);

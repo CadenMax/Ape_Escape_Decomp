@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "zako.h"
 
 typedef struct Struct7860 {
     /* 0x00 */ u16 unk0;
@@ -30,15 +31,6 @@ typedef struct StructC410 {
     /* 0x8214 */ StructElem *unk8214;
 } StructC410;
 
-typedef struct StructArg {
-    /* 0x00 */ u8 pad0[0x70];
-    /* 0x70 */ u16 unk70;
-    /* 0x72 */ u8 pad72[0x3C];
-    /* 0xAE */ s16 unkAE;
-    /* 0xB0 */ s16 unkB0;
-    /* 0xB2 */ s16 unkB2;
-} StructArg;
-
 extern Player D_800EC2A0_player;
 extern StructC410 D_800EC410;
 extern Struct7860 D_800E7860;
@@ -47,13 +39,13 @@ extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 func_8002FC40(s32 arg0);
 extern s32 func_8002FB70(s32 arg0);
 
-void func_80051760(StructArg *arg0) {
+void func_80051760(Zako *arg0) {
     s32 angle;
     s32 temp;
 
     angle = Math_AngleXZ_80046360(D_800EC2A0_player.dir.vx, D_800EC2A0_player.dir.vz);
-    if (arg0->unkAE != 0) {
-        temp = angle + arg0->unkB2 + 0x1000;
+    if (arg0->turnLeft != 0) {
+        temp = angle + arg0->turnStep + 0x1000;
         angle = temp % 0x1000;
     }
     D_800EC410.unk8214[arg0->unk70].unk2A = func_8002FC40(angle);

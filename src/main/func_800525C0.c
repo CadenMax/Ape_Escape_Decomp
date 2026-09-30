@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x81];
-    u8 unk81;
-} Actor;
+#include "zako.h"
 
 typedef struct {
     u8 pad0[0x24];
@@ -12,16 +8,16 @@ typedef struct {
 
 extern s8 D_800E78A8;
 
-s32 func_800525C0(Actor *arg0, Hit *arg1) {
+s32 func_800525C0(Zako *arg0, Hit *arg1) {
     s32 value;
 
     if (D_800E78A8 != 0) {
-        value = arg0->unk81 - (arg1->unk24 & 0xF);
+        value = arg0->life - (arg1->unk24 & 0xF);
         if (value <= 0) {
-            arg0->unk81 = 0;
+            arg0->life = 0;
             return 1;
         }
-        arg0->unk81 = value;
+        arg0->life = value;
     }
     return 0;
 }

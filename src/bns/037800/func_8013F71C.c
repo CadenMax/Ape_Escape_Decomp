@@ -1,45 +1,29 @@
 #include "ctx.h"
+#include "zako.h"
 
-typedef struct Unk800E6A20 {
-    u8 pad00[0x80];
-    u8 unk80;
-    u8 pad81[0x63];
-} Unk800E6A20;
+extern Zako D_800E6A20_zako[];
 
-typedef struct Actor {
-    u8 pad00[0x44];
-    s16 unk44;
-    u8 pad46[0xC8 - 0x46];
-    s8 unkC8;
-    u8 padC9[0x1];
-    s8 unkCA;
-    u8 padCB[0xE0 - 0xCB];
-    u32 unkE0;
-} Actor;
+extern void func_8013F608(Zako *);
+extern void func_80058154(Zako *, s32);
+extern void func_8013F56C(Zako *, Zako *);
+extern void func_8013F448(Zako *, Zako *, s32, s32);
+extern void func_8013F020(Zako *);
+extern void func_8013EFDC(Zako *);
+extern void func_80051DEC(Zako *);
 
-extern Unk800E6A20 D_800E6A20_zako[];
-
-extern void func_8013F608(Actor *);
-extern void func_80058154(Actor *, s32);
-extern void func_8013F56C(Actor *, Unk800E6A20 *);
-extern void func_8013F448(Actor *, Unk800E6A20 *, s32, s32);
-extern void func_8013F020(Actor *);
-extern void func_8013EFDC(Actor *);
-extern void func_80051DEC(Actor *);
-
-void func_8013F71C(Actor *arg0) {
-    Unk800E6A20 *p;
+void func_8013F71C(Zako *arg0) {
+    Zako *p;
 
     p = &D_800E6A20_zako[arg0->unkCA];
-    if (!((arg0->unkE0 >> 3) & 1)) {
+    if (!((arg0->flags.w >> 3) & 1)) {
         func_8013F608(arg0);
-        arg0->unkE0 |= 8;
+        arg0->flags.w |= 8;
     }
     func_80058154(arg0, arg0->unk44);
     func_8013F56C(arg0, p);
-    switch (p->unk80) {
+    switch (p->state) {
     case 2:
-        arg0->unkC8 = 10;
+        arg0->size = 10;
         break;
     case 7:
         func_8013F448(arg0, p, 0x1B, 0x23);

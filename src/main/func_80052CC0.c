@@ -1,13 +1,8 @@
 #include "ctx.h"
-
-typedef struct UnkStruct800E6A20 {
-    u8 unk0[0xCF];
-    s8 unkCF;
-    u8 unkD0[0x14];
-} UnkStruct800E6A20;
+#include "zako.h"
 
 extern s8 D_800E7870[];
-extern UnkStruct800E6A20 D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[];
 
 void func_80052CC0(s16 arg0, s8 arg1) {
     s32 idx;

@@ -1,25 +1,19 @@
 #include "ctx.h"
 #include "player.h"
-
-typedef struct Obj {
-    char pad0[0xB4];
-    s32 unkB4;
-    char padB8[0xE0 - 0xB8];
-    u32 unkE0;
-} Obj;
+#include "zako.h"
 
 extern u32 D_800EC410;
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 
-extern void Obj_PlaySE_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_8013F984(SVECTOR *, SVECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
-extern s32 func_8005830C(Obj *, s32);
-extern void Obj_Countdown_800558AC(Obj *, s32);
-extern s32 func_80058240(Obj *, s32, s16, s16, s16, s32, s32);
+extern s32 func_8005830C(Zako *, s32);
+extern void Obj_Countdown_800558AC(Zako *, s32);
+extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 
-void func_8013FAF4(Obj *obj, SVECTOR *pos) {
+void func_8013FAF4(Zako *obj, SVECTOR *pos) {
     SVECTOR v;
     s32 i;
     s32 scale;
@@ -28,7 +22,7 @@ void func_8013FAF4(Obj *obj, SVECTOR *pos) {
     if (D_800EC410 % 5 == 0 || (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, ((t >> 8) & 3) == 0)) {
         Obj_PlaySE_80055424(obj, 0x5B);
     }
-    if (!(obj->unkE0 & 1) && D_800EC410 % 3 == 0) {
+    if (!(obj->flags.w & 1) && D_800EC410 % 3 == 0) {
         v.vx = D_800EC2A0_player.posX;
         v.vy = D_800EC2A0_player.posY;
         v.vz = D_800EC2A0_player.posZ;
@@ -53,12 +47,12 @@ void func_8013FAF4(Obj *obj, SVECTOR *pos) {
         v.vz = pos->vz + ((v.vz * scale) >> 12);
         func_8013F984(pos, &v);
     }
-    if (!(obj->unkE0 & 1)) {
+    if (!(obj->flags.w & 1)) {
         if (func_8005830C(obj, 0) == 6) {
-            obj->unkE0 |= 1;
+            obj->flags.w |= 1;
             Obj_Countdown_800558AC(obj, 0x1E);
         } else {
-            obj->unkB4 = func_80058240(obj, 0x400, pos->vx, pos->vy, pos->vz, 0x401, 0x103);
+            obj->hit[0] = func_80058240(obj, 0x400, pos->vx, pos->vy, pos->vz, 0x401, 0x103);
         }
     }
 }

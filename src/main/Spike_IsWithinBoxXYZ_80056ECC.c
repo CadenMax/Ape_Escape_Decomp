@@ -13,24 +13,18 @@
  * rather than an abs(), which is what forces the goto chain.
  */
 #include "ctx.h"
-
-typedef struct Struct80056ECC {
-    char unk00[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Struct80056ECC;
+#include "zako.h"
 
 extern s32 D_800EC2C4;
 extern s32 D_800EC2C8;
 extern s32 D_800EC2CC;
 
-s32 Spike_IsWithinBoxXYZ_80056ECC(Struct80056ECC *arg0, s32 arg1) {
+s32 Spike_IsWithinBoxXYZ_80056ECC(Zako *arg0, s32 arg1) {
     s32 d;
     s32 ret;
 
     ret = 0;
-    d = D_800EC2C4 - arg0->unk24;
+    d = D_800EC2C4 - arg0->posX;
     if (d < 0) {
         goto neg1;
     }
@@ -39,12 +33,12 @@ s32 Spike_IsWithinBoxXYZ_80056ECC(Struct80056ECC *arg0, s32 arg1) {
     }
     return ret;
 neg1:
-    if ((arg0->unk24 - D_800EC2C4) < arg1) {
+    if ((arg0->posX - D_800EC2C4) < arg1) {
         goto check2;
     }
     goto done;
 check2:
-    d = D_800EC2C8 - arg0->unk28;
+    d = D_800EC2C8 - arg0->posY;
     if (d < 0) {
         goto neg2;
     }
@@ -53,12 +47,12 @@ check2:
     }
     return ret;
 neg2:
-    if ((arg0->unk28 - D_800EC2C8) < arg1) {
+    if ((arg0->posY - D_800EC2C8) < arg1) {
         goto check3;
     }
     goto done;
 check3:
-    d = D_800EC2CC - arg0->unk2C;
+    d = D_800EC2CC - arg0->posZ;
     if (d < 0) {
         goto neg3;
     }
@@ -67,7 +61,7 @@ check3:
     }
     goto done;
 neg3:
-    if ((arg0->unk2C - D_800EC2CC) < arg1) {
+    if ((arg0->posZ - D_800EC2CC) < arg1) {
         goto set;
     }
     goto done;

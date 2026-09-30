@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Particle {
     s16 x;
@@ -11,18 +12,14 @@ typedef struct Particle {
     s8  index;
 } Particle;
 
-typedef struct Thing {
-    u8 pad[0xE4];
-} Thing;
-
-extern Thing D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[];
 extern s32 D_800EC2C8;
 
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern void func_8005815C(Thing *, s32, s32, s32, s32, s32, s32);
+extern void func_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
 
 void func_8013DD24(Particle *p) {
-    Thing *t;
+    Zako *t;
     s16 temp;
     s32 d;
 

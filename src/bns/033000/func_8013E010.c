@@ -1,23 +1,15 @@
 #include "ctx.h"
+#include "zako.h"
 
-typedef struct Entity {
-    u8 pad00[0x5C];
-    u16 unk5C;
-    u8 pad5E[0x7F - 0x5E];
-    u8 unk7F;
-    u8 pad80[8];
-    u16 *unk88;
-} Entity;
+extern void func_8013DFC4(Zako *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-extern void func_8013DFC4(Entity *arg0, s32 arg1, s32 arg2, s32 arg3);
-
-void func_8013E010(Entity *arg0) {
+void func_8013E010(Zako *arg0) {
     u8 mode;
     s32 diff;
     u32 idx;
 
-    mode = arg0->unk7F;
-    diff = arg0->unk5C - arg0->unk88[mode * 2];
+    mode = arg0->anim;
+    diff = arg0->animFrame - arg0->animTable[mode * 2];
 
     switch (mode) {
     case 1:

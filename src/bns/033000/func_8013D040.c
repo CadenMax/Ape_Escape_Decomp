@@ -1,35 +1,23 @@
 #include "ctx.h"
-
-typedef struct Thing {
-    char pad0[0x24];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u16 unk2A;
-    u16 unk2C;
-    char pad2E[0x60 - 0x2E];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-} Thing;
+#include "zako.h"
 
 extern u16 D_800AE9D0;
 extern u8 D_80141064[];
 extern u8 D_800B1DB0[];
-extern void Obj_PlaySE_80055424(Thing *, int);
+extern void Obj_PlaySE_80055424(Zako *, int);
 extern void func_80070310(SVECTOR *, u8 *);
 extern void Camera_Shake_80048A20(int);
 extern void Effect_Spawn_80069918(int, SVECTOR *);
 extern void func_800702E4(SVECTOR *, u8 *, int, int, s16 *);
 
-void func_8013D040(Thing *e) {
+void func_8013D040(Zako *e) {
     SVECTOR pos;
     SVECTOR p2;
     s32 i;
 
-    pos.vx = e->unk24 + (e->unk60 * 5 >> 5);
-    pos.vy = e->unk28;
-    pos.vz = e->unk2C + (e->unk64 * 5 >> 5);
+    pos.vx = e->posX + (e->dir.vx * 5 >> 5);
+    pos.vy = e->posY;
+    pos.vz = e->posZ + (e->dir.vz * 5 >> 5);
     Obj_PlaySE_80055424(e, 0x4D);
     func_80070310(&pos, D_80141064);
     Camera_Shake_80048A20(2);
@@ -40,5 +28,5 @@ void func_8013D040(Thing *e) {
         Effect_Spawn_80069918(6, &p2);
     }
     Effect_Spawn_80069918(0x113, &pos);
-    func_800702E4(&pos, D_800B1DB0, 2, 0, &e->unk60);
+    func_800702E4(&pos, D_800B1DB0, 2, 0, &e->dir.vx);
 }

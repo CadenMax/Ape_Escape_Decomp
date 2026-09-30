@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "zako.h"
 
 typedef struct {
     u8 unk0;
@@ -7,14 +8,8 @@ typedef struct {
     u8 unk2;
 } Struct800E7860;
 
-typedef struct {
-    u8 pad0[0xA4];
-    s16 unkA4;
-    u8 padA6[0xE4 - 0xA6];
-} Struct800E6A20;
-
 extern Struct800E7860 D_800E7860;
-extern Struct800E6A20 D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;

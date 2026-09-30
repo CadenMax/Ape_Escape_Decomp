@@ -1,13 +1,7 @@
 #include "ctx.h"
+#include "zako.h"
 
-typedef struct {
-    u8 pad[0x8F];
-    u8 unk8F;
-    u8 pad2[0x18];
-    s16 unkA8;
-} S_80053A8C;
-
-void func_80053A8C(S_80053A8C *arg0) {
+void func_80053A8C(Zako *arg0) {
     s16 temp_a1;
 
     temp_a1 = (u16)arg0->unkA8 + 0xA;
