@@ -19,14 +19,14 @@ void ZakoAI_Type67_InitSize_8013FA08(Zako *arg0) {
     Zako_SetAnimSet_80052154(arg0, 0x69);
     temp = arg0->type;
     arg0->turnSpeed = 0x5B;
-    arg0->unkCD = 2;
-    arg0->unk48 = 1;
+    arg0->hitAnim = 2;
+    arg0->attack = 1;
     switch (temp) {
     case 0x67:
         arg0->size = 0x10;
-        arg0->unk44 = 0x6E;
-        arg0->unkA0 = 0x50;
-        arg0->unk4A = -0x7DFD;
+        arg0->radius = 0x6E;
+        arg0->shadowSize = 0x50;
+        arg0->collFlags = -0x7DFD;
         arg0->life = 0x1E;
         arg0->state = 1;
         arg0->anim = 0;
@@ -34,9 +34,9 @@ void ZakoAI_Type67_InitSize_8013FA08(Zako *arg0) {
         break;
     case 0x68:
         arg0->size = 0xC;
-        arg0->unk44 = 0x37;
-        arg0->unkA0 = 0x28;
-        arg0->unk4A = -0x7DFE;
+        arg0->radius = 0x37;
+        arg0->shadowSize = 0x28;
+        arg0->collFlags = -0x7DFE;
         arg0->life = 0x14;
         arg0->state = 2;
         arg0->anim = 2;
@@ -44,9 +44,9 @@ void ZakoAI_Type67_InitSize_8013FA08(Zako *arg0) {
         break;
     case 0x69:
         arg0->size = 7;
-        arg0->unk44 = 0x1B;
-        arg0->unkA0 = 0x14;
-        arg0->unk4A = -0x7EFD;
+        arg0->radius = 0x1B;
+        arg0->shadowSize = 0x14;
+        arg0->collFlags = -0x7EFD;
         arg0->life = 2;
         arg0->drops = 0;
         arg0->state = 2;

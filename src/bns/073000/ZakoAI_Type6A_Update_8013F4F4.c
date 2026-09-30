@@ -48,7 +48,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *arg0) {
         ZakoAI_Type6A_Init_8013F3D0(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     ZakoAI_Type6A_DamageEffects_8013F184(arg0);
     if (arg0->kbMode != 0) {
         ZakoAI_Type6A_StopLoopSE_8013E260(arg0);
@@ -82,7 +82,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *arg0) {
         }
         break;
     case 8:
-        if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->unkA4) != 0) {
+        if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->searchRadius) != 0) {
             if (((arg0->homeY - D_800EC2C8) < 0 ? -(arg0->homeY - D_800EC2C8) : (arg0->homeY - D_800EC2C8)) < 200) {
                 arg0->state = 9;
                 arg0->anim = 10;

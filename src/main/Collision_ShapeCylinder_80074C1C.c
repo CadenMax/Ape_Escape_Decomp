@@ -95,7 +95,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *arg0, StructC *arg1, s32 *arg2) {
         return 1;
     case 0x3B:
     case 0x59:
-        if (D_800EC410.unk8158 == 5) {
+        if (D_800EC410.playerMode == 5) {
             if (D_800B21AA == D_800B21A6 && D_800B21AC == 1) {
                 D_800EC2F8 = D_800B21A6;
             }

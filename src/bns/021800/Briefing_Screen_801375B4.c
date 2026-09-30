@@ -172,20 +172,20 @@ s32 Briefing_Screen_801375B4(void) {
         a = Room_Level_80010CC0(D_800EC410.room);
         r = TimeAttack_RankTimes_80097F40(a);
         func_80097DEC(a, (void *)0x1F800000);
-        D_800EC410.unk8150 = r->unk0;
+        D_800EC410.nextRankTime = r->unk0;
         v = *(s32 *)0x1F800000;
         if (v != -1) {
             if (r->unk4 >= v) {
-                D_800EC410.unk8150 = -1;
+                D_800EC410.nextRankTime = -1;
                 D_800EC410.unk8154 = r->unk6;
             } else if (r->unk2 >= v) {
-                D_800EC410.unk8150 = r->unk4;
+                D_800EC410.nextRankTime = r->unk4;
             } else if (r->unk0 >= v) {
-                D_800EC410.unk8150 = r->unk2;
+                D_800EC410.nextRankTime = r->unk2;
             }
         }
     } else {
-        D_800EC410.unk8150 = -1;
+        D_800EC410.nextRankTime = -1;
     }
     while (1) {
         Pad_Update_80013254(0);

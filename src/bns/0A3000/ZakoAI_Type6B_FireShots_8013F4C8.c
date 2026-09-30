@@ -18,8 +18,8 @@ void ZakoAI_Type6B_FireShots_8013F4C8(Zako *obj) {
     if (t >= 5 && t < 31) {
         t = (t - 5) % 5;
         if (t == 0) {
-            a = (s16 *)obj->unk74;
-            b = (s16 *)obj->unk78;
+            a = (s16 *)obj->attach0;
+            b = (s16 *)obj->attach1;
             v.vx = a[0] - b[0];
             v.vy = 0;
             v.vz = a[2] - b[2];

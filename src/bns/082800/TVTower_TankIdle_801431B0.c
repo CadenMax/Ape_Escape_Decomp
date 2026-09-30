@@ -33,7 +33,7 @@ void TVTower_TankIdle_801431B0(s32 arg0) {
         TVTower_TankReset_8014283C();
         return;
     }
-    D_800EC410.unk8298 = e->roomObjIdx;
+    D_800EC410.floorIgnoreObj = e->roomObjIdx;
     tgt = Ground_GetHeight_80043420(e->posX, e->posY, e->posZ);
     cur = e->posY;
     if (cur < tgt) {

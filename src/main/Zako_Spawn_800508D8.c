@@ -26,9 +26,9 @@ void Zako_Spawn_800508D8(Zako *arg0, Arg800508D8 *arg1, s32 arg2) {
     arg0->posX = arg1->unk2;
     arg0->posY = arg1->unk4;
     arg0->posZ = arg1->unk6;
-    arg0->unkA4 = arg1->unk8;
-    arg0->unkA6 = arg1->unkA;
-    arg0->unk70 = arg1->unkC;
+    arg0->searchRadius = arg1->unk8;
+    arg0->areaRadius = arg1->unkA;
+    arg0->roomObj = arg1->unkC;
     arg0->pathLen = 0;
     arg0->flags.w &= ~8;
     if (arg1->unkE != 0xFFFF) {

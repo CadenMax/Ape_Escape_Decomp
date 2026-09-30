@@ -74,14 +74,14 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *arg0) {
         if (node->unk6 == 0) {
             break;
         }
-        if (D_800EC410.unk8158 != 8) {
+        if (D_800EC410.playerMode != 8) {
             break;
         }
         arg0->unk2 = 2;
         arg0->unk6 = 0;
         break;
     case 2:
-        if (D_800EC410.unk8158 != 0) {
+        if (D_800EC410.playerMode != 0) {
             break;
         }
         idx = arg0->unkC;
@@ -113,7 +113,7 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *arg0) {
         arg0->unk2 = 3;
         if (D_800EC410.gameMode != 0x13) {
             EventCam_Start_8004D3BC(0);
-            D_800EC410.unk8100 = 7;
+            D_800EC410.freezeFlags = 7;
         }
         break;
     }

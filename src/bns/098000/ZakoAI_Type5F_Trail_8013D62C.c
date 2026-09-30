@@ -7,7 +7,7 @@ extern u8 D_801409FC[];
 void ZakoAI_Type5F_Trail_8013D62C(Zako *arg0) {
     s32 temp_s1;
 
-    temp_s1 = arg0->unk74;
+    temp_s1 = arg0->attach0;
     Effect_SpawnFrom_8006974C(0xCA, temp_s1, D_801409FC, 0);
     Effect_SpawnFrom_8006974C(0xCB, temp_s1, D_801409FC, 0);
 }

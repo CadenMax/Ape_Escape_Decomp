@@ -12,14 +12,14 @@ s32 Gimmick_SpinOnFlagInit_80143248(SpawnEntry *arg0) {
 
     e = &D_800EC410.roomObjs[arg0->roomObj];
     if (D_800AFB00 != 0) {
-        t = e->unkC * 2;
+        t = e->phase * 2;
         v = arg0->unk8;
         e->unk1C = 2;
         e->unk36 = 0;
         e->unk2C = v;
         e->kind |= 0x103;
         e->flags = (e->flags & 0xFFF0) | 2;
-        e->unkC = t / 360;
+        e->phase = t / 360;
     }
     return 0;
 }

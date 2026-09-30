@@ -11,7 +11,7 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
     s32 sel;
     u8 t;
 
-    if ((u16)e->unk5E == 2) {
+    if ((u16)e->status == 2) {
         t = e->anim;
         if (t != 5) {
             if ((t == 0) || (t == 7)) {
@@ -20,7 +20,7 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
                 ZakoAI_Type37_SetAnim_8013D080(e, 5);
             }
             Obj_PlaySE_80055424(e, 0xB9);
-            e->unkCF = 0;
+            e->monkeySignal = 0;
             return;
         }
     }
@@ -28,11 +28,11 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
     if ((e->state == 1) && (((u32) e->contact >> 28) == 1)) {
         sel = (e->anim == 0) ? 6 : 3;
         ZakoAI_Type37_SetAnim_8013D080(e, sel);
-        e->unkCF = 0;
+        e->monkeySignal = 0;
         return;
     }
 
-    switch (e->unkCF) {
+    switch (e->monkeySignal) {
     case 1:
         flags = e->flags.w;
         if (!(flags & 1)) {
@@ -53,5 +53,5 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
         }
         break;
     }
-    e->unkCF = 0;
+    e->monkeySignal = 0;
 }

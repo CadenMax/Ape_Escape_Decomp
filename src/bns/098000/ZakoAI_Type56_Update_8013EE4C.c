@@ -38,7 +38,7 @@ extern void ZakoAI_Type56_SatellitesUpdate_8013E4E0(Zako *);
 void ZakoAI_Type56_Update_8013EE4C(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
         ZakoAI_Type56_Init_8013ED4C(arg0);
-        arg0->unkA6 = 0x600;
+        arg0->areaRadius = 0x600;
         ZakoAI_Type56_SatellitesInit_8013D910();
         D_80140CF4 = 3;
         arg0->state = 8;
@@ -46,7 +46,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *arg0) {
         arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (ZakoAI_Type56_UpdateKnockback_8013EC70(arg0) != 0) {
         return;
     }
@@ -60,7 +60,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *arg0) {
     switch (arg0->state) {
     case 8:
         Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk0 + 1);
-        if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->unkA4) == 0) {
+        if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->searchRadius) == 0) {
             arg0->state = 9;
             Obj_PlaySE_80055424(arg0, 0xAC);
         }

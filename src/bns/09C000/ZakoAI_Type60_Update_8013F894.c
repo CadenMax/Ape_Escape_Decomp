@@ -20,10 +20,10 @@ void ZakoAI_Type60_Update_8013F894(Zako *arg0) {
     s32 angle;
 
     if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->unkA0 = 0x32;
+        arg0->shadowSize = 0x32;
         arg0->turnSpeed = 0x5B;
         arg0->size = 5;
-        arg0->unk44 = 0x50;
+        arg0->radius = 0x50;
         arg0->viewRadius = 0xE6;
         arg0->life = 6;
         arg0->weight = 9;
@@ -39,7 +39,7 @@ void ZakoAI_Type60_Update_8013F894(Zako *arg0) {
         arg0->animFrame = ((AnimFrame *)arg0->animTable)[0].unk0;
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     state = arg0->state;
     switch (state) {
     case 1:

@@ -88,7 +88,7 @@ s32 Gimmick_GrowOnStepUpdate_80141CB4(Anim *arg0) {
     }
 
     obj->sizeY = obj->baseY + (arg0->unkA * arg0->unk12) / arg0->unk8;
-    if (D_800EC2A0_player.unk58 == arg0->id) {
+    if (D_800EC2A0_player.floorObj == arg0->id) {
         D_800EC2A0_player.posY += arg0->unk14 - obj->sizeY;
         Camera_MoveCurrent_800476B0(0, (s16)(arg0->unk14 - obj->sizeY), 0);
     }

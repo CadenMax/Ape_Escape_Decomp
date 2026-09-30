@@ -42,7 +42,7 @@ s32 ZakoAI_Type6A_CheckHit_8013E848(Zako *arg0) {
             kind = Collision_GetType_80072214((u16) arg0->contact & 0xFFF);
             if (((obj->unk24 & 0xFF00) != 0xD00) && (kind != 2)) {
                 arg0->prevAnim = arg0->anim;
-                arg0->anim = arg0->unkCD;
+                arg0->anim = arg0->hitAnim;
                 arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
                 Zako_TakeHit_80052600(arg0);
                 Zako_PlayHitFX_80052884(arg0);

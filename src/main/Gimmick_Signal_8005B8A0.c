@@ -64,7 +64,7 @@ s32 Gimmick_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
     case 7:
         o->state = 1;
         EventCam_Start_8004D3BC(0);
-        D_800EC410.unk8100 = 7;
+        D_800EC410.freezeFlags = 7;
         break;
     case 5:
         o->unk10 = 1;

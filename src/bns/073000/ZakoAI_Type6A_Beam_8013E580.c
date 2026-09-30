@@ -16,8 +16,8 @@ void ZakoAI_Type6A_Beam_8013E580(Zako *o) {
     SVECTOR *a;
     SVECTOR *b;
 
-    a = ((SVECTOR *)o->unk74);
-    b = ((SVECTOR *)o->unk78);
+    a = ((SVECTOR *)o->attach0);
+    b = ((SVECTOR *)o->attach1);
     v.vx = (a->vx + b->vx) / 2;
     v.vy = (a->vy + b->vy) / 2;
     v.vz = (a->vz + b->vz) / 2;

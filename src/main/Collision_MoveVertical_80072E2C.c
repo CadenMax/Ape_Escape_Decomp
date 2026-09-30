@@ -60,7 +60,7 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
     s32 dy;
     u16 var_a1;
 
-    D_800EC410.unk82A0 = 1;
+    D_800EC410.skipAreaFloor = 1;
     temp = Ground_GetHeight_80043420(arg0->unk0, (arg0->unk4 + arg0->unk10) - ((s16)arg0->unk22 / 2), arg0->unk8);
     spA->unkC = temp;
     y = arg0->unk4;

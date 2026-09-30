@@ -23,7 +23,7 @@ void Zako_Respawn_80056B04(Zako *arg0, Vec56B04 *arg1, s16 arg2) {
     }
     arg0->state = 1;
     arg0->life = 1;
-    arg0->unkCA = arg2;
+    arg0->parent = arg2;
     arg0->flags.w &= ~8;
     arg0->animFrame = 0;
     arg0->anim = 0;

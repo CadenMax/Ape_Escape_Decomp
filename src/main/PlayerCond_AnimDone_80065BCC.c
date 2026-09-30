@@ -19,7 +19,7 @@ s32 PlayerCond_AnimDone_80065BCC(void) {
     s32 v0;
     s32 v1;
 
-    a1 = 0 < D_800EC2A0_player.unk8A;
+    a1 = 0 < D_800EC2A0_player.animFrac;
     idx = D_800EC2A0_player.state & 0x7F;
     base = *(UnkStruct8 **)0x1F800048;
     v0 = D_800EC2A0_player.animFrame;

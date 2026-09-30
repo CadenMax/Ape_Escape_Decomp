@@ -90,7 +90,7 @@ s32 Player_HandleContact_80067028(void) {
     }
     D_800EC2A0_player.hurtTimer = n;
     if (D_800EC2A0_player.state == 0x4D) {
-        if (--D_800EC2A0_player.unkF1 == 0) {
+        if (--D_800EC2A0_player.hazardTimer == 0) {
             D_800EC2A0_player.velY = 0xFFF80000;
             Player_SetState_80064268(0x2B);
             func_800689CC(0xB);
@@ -102,7 +102,7 @@ s32 Player_HandleContact_80067028(void) {
         D_800EC390 = 0;
         goto ret0;
     }
-    if (D_800EC410.unk8158 == 0xA) {
+    if (D_800EC410.playerMode == 0xA) {
         switch (D_800EC2A0_player.contact >> 28) {
         case 4:
         case 5:
@@ -117,11 +117,11 @@ s32 Player_HandleContact_80067028(void) {
     }
     switch (c->contact >> 28) {
     default:
-        c->unkF0 = 0;
+        c->hurtLatch = 0;
         goto ret0;
     case 4:
     case 5:
-        if ((c->unk138 >> 12) == 1) {
+        if ((c->area >> 12) == 1) {
             return 0;
         }
         if (c->groundY < c->posY + 0x20) {
@@ -133,10 +133,10 @@ s32 Player_HandleContact_80067028(void) {
         scr->v18.vz = o->unk8 - c->posZ;
         func_800301BC(&scr->v18, &scr->v8);
         { s32 x = scr->v8.vx; s32 z;
-        c->unk10C = 0;
+        c->accelY = 0;
         z = scr->v8.vz;
-        c->unk108 = -(x << 3);
-        c->unk110 = -(z << 3); }
+        c->accelX = -(x << 3);
+        c->accelZ = -(z << 3); }
         if (c->state == 0x24) {
             goto ret0;
         }
@@ -169,10 +169,10 @@ s32 Player_HandleContact_80067028(void) {
         if ((c->stateFlags & 0xF0) == 0xD0 || c->state == 0x4C) {
             return 1;
         }
-        c->unkFE = 0x3C;
+        c->squashTimer = 0x3C;
         Player_Damage_8005E720(1);
         Pad_Vibrate_8001418C(1, 0xF0, 5);
-        switch (D_800EC410.unk8158) {
+        switch (D_800EC410.playerMode) {
         case 6:
             if (c->cookies <= 0) {
                 PlayerAct_SegmentLetGo_80066494();
@@ -201,7 +201,7 @@ s32 Player_HandleContact_80067028(void) {
         func_8006C320();
     }
     c = &D_800EC2A0_player;
-    if (c->unkF0 == 0) {
+    if (c->hurtLatch == 0) {
         Player_Damage_8005E720(s6 & 0xF);
     }
     if ((k = c->state) < 0x1D) {
@@ -240,7 +240,7 @@ s32 Player_HandleContact_80067028(void) {
     if (scr->v18.vx != 0 || scr->v18.vz != 0) {
         func_800301BC(&scr->v18, &scr->v10);
     }
-    switch (D_800EC410.unk8158) {
+    switch (D_800EC410.playerMode) {
     case 6:
         if (D_800EC388 <= 0) {
             PlayerAct_SegmentLetGo_80066494();
@@ -268,10 +268,10 @@ s32 Player_HandleContact_80067028(void) {
                 func_8006C264();
                 a_g2 = -(scr->v10.vx << 4);
                 b_g2 = -(scr->v10.vz << 4);
+                cc->prevVelX = a_g2;
                 cc->velX = a_g2;
-                cc->unk120 = a_g2;
+                cc->prevVelZ = b_g2;
                 cc->velZ = b_g2;
-                cc->unk128 = b_g2;
                 PlayerAct_StartBlink_80066078();
                 if (s6 & 0xF) {
                     func_800689CC(8);
@@ -285,10 +285,10 @@ s32 Player_HandleContact_80067028(void) {
                 }
                 a_g3 = -scr->v10.vx * s3;
                 b_g3 = -scr->v10.vz * s3;
+                D_800EC2A0_player.prevVelX = a_g3;
                 D_800EC2A0_player.velX = a_g3;
-                D_800EC2A0_player.unk120 = a_g3;
+                D_800EC2A0_player.prevVelZ = b_g3;
                 D_800EC2A0_player.velZ = b_g3;
-                D_800EC2A0_player.unk128 = b_g3;
             }
             D_800EC2A0_player.dir.vx = scr->v10.vx;
             D_800EC2A0_player.dir.vz = scr->v10.vz;
@@ -302,18 +302,18 @@ s32 Player_HandleContact_80067028(void) {
             s2 = D_800B0330[s5 & 0xFF].unk0;
             a = scr->v10.vx * func_8002FC40(s1);
             c = &D_800EC2A0_player;
-            c->velX = -(a / 4096) * s2;
-            c->velZ = -(scr->v10.vz * func_8002FC40(s1) / 4096) * s2;
+            c->prevVelX = -(a / 4096) * s2;
+            c->prevVelZ = -(scr->v10.vz * func_8002FC40(s1) / 4096) * s2;
             a_g4 = -s2 * func_8002FB70(s1);
-            c->unk120 = c->velX;
-            c->unk128 = c->velZ;
+            c->velX = c->prevVelX;
+            c->velZ = c->prevVelZ;
             {
             s16 x = -scr->v10.vx;
             s16 z = -scr->v10.vz;
             c->dir.vx = x;
             c->dir.vz = z;
             }
-            c->unk118 = a_g4;
+            c->prevVelY = a_g4;
             c->velY = a_g4;
             Player_SetState_80064268(0x2B);
             Sound_PlaySE_800878D0(0x5F);
@@ -325,28 +325,28 @@ s32 Player_HandleContact_80067028(void) {
                 func_8006C264();
                 a_g5 = -(scr->v10.vx << 4);
                 b_g5 = -(scr->v10.vz << 4);
+                c->prevVelX = a_g5;
                 c->velX = a_g5;
-                c->unk120 = a_g5;
+                c->prevVelZ = b_g5;
                 c->velZ = b_g5;
-                c->unk128 = b_g5;
                 PlayerAct_StartBlink_80066078();
             } else {
                 s1 = D_800B0330[s5 & 0xFF].unk2;
                 s2 = D_800B0330[s5 & 0xFF].unk0;
-                c->velX = -(scr->v10.vx * func_8002FC40(s1) / 4096) * s2;
-                c->velZ = -(scr->v10.vz * func_8002FC40(s1) / 4096) * s2;
+                c->prevVelX = -(scr->v10.vx * func_8002FC40(s1) / 4096) * s2;
+                c->prevVelZ = -(scr->v10.vz * func_8002FC40(s1) / 4096) * s2;
                 a_g6 = -s2 * func_8002FB70(s1);
                 {
-                s32 t1 = c->velX;
-                s32 t2 = c->velZ;
+                s32 t1 = c->prevVelX;
+                s32 t2 = c->prevVelZ;
                 s16 x = scr->v10.vx;
                 s16 z = scr->v10.vz;
-                c->unk120 = t1;
-                c->unk128 = t2;
+                c->velX = t1;
+                c->velZ = t2;
                 c->dir.vx = x;
                 c->dir.vz = z;
                 }
-                c->unk118 = a_g6;
+                c->prevVelY = a_g6;
                 c->velY = a_g6;
                 Player_SetState_80064268(0x1D);
                 Sound_PlaySE_800878D0(0x5F);

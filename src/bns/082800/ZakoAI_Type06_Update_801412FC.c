@@ -37,15 +37,15 @@ void ZakoAI_Type06_Update_801412FC(Zako *arg0) {
     s16 d;
 
     if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->unkA0 = 0x64;
+        arg0->shadowSize = 0x64;
         arg0->turnSpeed = 0x5B;
-        arg0->unk44 = 0x96;
+        arg0->radius = 0x96;
         arg0->size = 0xA;
         arg0->weight = 0xA;
-        arg0->unk48 = 0x201;
-        arg0->unk4A = -0x7DFD;
+        arg0->attack = 0x201;
+        arg0->collFlags = -0x7DFD;
         arg0->drops = 3;
-        arg0->unk7C = -1;
+        arg0->loopSE = -1;
         arg0->viewRadius = 0;
         arg0->unkA8 = 0;
         arg0->pathIdx = 0;
@@ -58,7 +58,7 @@ void ZakoAI_Type06_Update_801412FC(Zako *arg0) {
         arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     switch (arg0->state) {
     case 1:
         if (arg0->countdown != 0) {
@@ -80,20 +80,20 @@ void ZakoAI_Type06_Update_801412FC(Zako *arg0) {
     case 4:
         if (arg0->turnLeft == 0) {
             arg0->state = 5;
-            arg0->unkAA = 0;
+            arg0->orbitAngle = 0;
             arg0->turnStep = arg0->heading;
         }
         ZakoAI_Type06_CheckAlert_80140FD4(arg0);
         break;
     case 5:
-        arg0->unkAA += 0x5B;
-        if (arg0->unkAA > 0x1000) {
-            arg0->unkAA = arg0->unkAA % 0x1000;
+        arg0->orbitAngle += 0x5B;
+        if (arg0->orbitAngle > 0x1000) {
+            arg0->orbitAngle = arg0->orbitAngle % 0x1000;
             arg0->state = 6;
             p = &((Point *)arg0->path)[arg0->pathIdx];
             Obj_TurnToward_8005687C(arg0, p->x - arg0->posX, p->z - arg0->posZ, 0, arg0->turnSpeed);
         } else {
-            d = (((func_8002FB70(arg0->unkAA) << 10) >> 12) + 0x1000) % 0x1000;
+            d = (((func_8002FB70(arg0->orbitAngle) << 10) >> 12) + 0x1000) % 0x1000;
             arg0->heading = (arg0->turnStep + d + 0x1000) % 0x1000;
             arg0->dir.vx = func_8002FC40(arg0->heading);
             arg0->dir.vz = func_8002FB70(arg0->heading);

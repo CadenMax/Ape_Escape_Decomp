@@ -44,12 +44,12 @@ extern void ZakoAI_Type20_SignalCleared_8013DF08(void);
 // ZAKO type 0x20 (D_800AF430[0x20]): controller of a spinning stack of type-0x1A segments sharing D_801413F0; knocking out a segment drops the ones above and speeds the stack up; clearing it signals the room's gimmicks.
 void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unkA0 = 0x32;
+        obj->shadowSize = 0x32;
         obj->turnSpeed = 0x5B;
         obj->size = 0x10;
-        obj->unk44 = 0xC8;
+        obj->radius = 0xC8;
         obj->viewRadius = 0x12C;
-        obj->unk7C = -1;
+        obj->loopSE = -1;
         obj->flags.w &= ~0x1000;
         ZakoAI_Type20_SpawnSegments_8013E74C(obj);
         D_801413F0.unk0 = 0;
@@ -67,7 +67,7 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     if (D_801413F0.unk4 != 0) {
         D_801413F0.unk4--;
     }

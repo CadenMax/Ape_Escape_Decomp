@@ -96,7 +96,7 @@ void Player_RunStateScript_800644B4(AnimEntry *tbl, u8 *script) {
 loop:
     if (p[0] != 0xFF) {
         id = p[0];
-        if (id == pl->state && p[1] + tbl[id % 128].unk0 == pl->animFrame && pl->unk8A == 0) {
+        if (id == pl->state && p[1] + tbl[id % 128].unk0 == pl->animFrame && pl->animFrac == 0) {
             switch (p[2]) {
             case 1:
                 Sound_PlaySE_800878D0(p[3]);

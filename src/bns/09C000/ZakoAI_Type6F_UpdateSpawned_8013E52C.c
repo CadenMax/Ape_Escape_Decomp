@@ -20,9 +20,9 @@ extern void Zako_DropItems_8005218C(Zako *);
 
 void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
     if (((a->flags.w >> 3) & 1) == 0) {
-        a->unkA0 = 0x32;
+        a->shadowSize = 0x32;
         a->turnSpeed = 0x2D;
-        a->unk44 = 0x78;
+        a->radius = 0x78;
         a->viewRadius = 0x96;
         a->size = 0;
         a->countdown = 0;
@@ -31,9 +31,9 @@ void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
         a->size = 4;
         a->flags.w |= 0x10000;
         a->unkA8 = 0;
-        a->unkAA = 0;
-        a->dir = D_800E6A20_zako[a->unkCA].dir;
-        a->heading = D_800E6A20_zako[a->unkCA].heading;
+        a->orbitAngle = 0;
+        a->dir = D_800E6A20_zako[a->parent].dir;
+        a->heading = D_800E6A20_zako[a->parent].heading;
         Obj_PlaySE_80055424(a, 0xB5);
         Obj_Countdown_800558AC(a, 0x14);
         a->anim = 2;
@@ -41,7 +41,7 @@ void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
         a->animFrame = ((Entry *)a->animTable)[2].unk0;
         a->flags.w |= 8;
     }
-    func_80058154(a, a->unk44);
+    func_80058154(a, a->radius);
     switch (a->state) {
     case 1:
         ZakoAI_Type6F_Trail_8013DEEC(a, 2);

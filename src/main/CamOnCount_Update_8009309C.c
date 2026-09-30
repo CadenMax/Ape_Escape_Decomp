@@ -27,14 +27,14 @@ s32 CamOnCount_Update_8009309C(Arg8009309C *arg0) {
     switch (arg0->unk2) {
     case 0:
         p = &D_800EC410.spawnEntries[idx];
-        if ((p->count >= arg0->unkA) && (D_800EC410.unk8158 == 8)) {
+        if ((p->count >= arg0->unkA) && (D_800EC410.playerMode == 8)) {
             arg0->unk2 = 1;
         }
         break;
     case 1:
-        if (D_800EC410.unk8158 == 0) {
+        if (D_800EC410.playerMode == 0) {
             EventCam_Start_8004D3BC(arg0->unkC - 1);
-            D_800EC410.unk8100 = 7;
+            D_800EC410.freezeFlags = 7;
             arg0->unk2 = 2;
         }
         break;

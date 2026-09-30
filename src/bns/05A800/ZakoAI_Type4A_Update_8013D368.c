@@ -31,17 +31,17 @@ extern s32 Zako_AddHitSphereNear_80058240(Zako *, s16, s32, s32, s32, s32, s32);
 
 void ZakoAI_Type4A_Update_8013D368(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->unkA0 = 0x32;
+        arg0->shadowSize = 0x32;
         arg0->turnSpeed = 0x5B;
-        arg0->unk44 = 0x78;
+        arg0->radius = 0x78;
         arg0->viewRadius = 0x118;
-        arg0->unkCD = 2;
+        arg0->hitAnim = 2;
         arg0->life = 0xC;
         arg0->drops = 0xA;
         arg0->unkA8 = 0;
         arg0->size = 0;
-        arg0->unk48 = 1;
-        arg0->unk4A = -0x7DFD;
+        arg0->attack = 1;
+        arg0->collFlags = -0x7DFD;
         arg0->state = 1;
         arg0->anim = 0;
         arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
@@ -53,10 +53,10 @@ void ZakoAI_Type4A_Update_8013D368(Zako *arg0) {
         arg0->unk8F = 0;
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     switch (arg0->state) {
     case 1:
-        if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->unkA4) != 0) {
+        if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->searchRadius) != 0) {
             arg0->state = 2;
             arg0->size = 6;
             arg0->unk8F = 0;
@@ -117,7 +117,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *arg0) {
                 Zako_EnableCollision_80051DEC(arg0);
             }
         } else if (((arg0->flags.w >> 2) & 1) == 0) {
-            arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, arg0->unk44 + 0x32, arg0->rootTrans[0], arg0->rootTrans[1], arg0->rootTrans[2], arg0->unk48, arg0->unk4A);
+            arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, arg0->radius + 0x32, arg0->rootTrans[0], arg0->rootTrans[1], arg0->rootTrans[2], arg0->attack, arg0->collFlags);
         }
     }
 }

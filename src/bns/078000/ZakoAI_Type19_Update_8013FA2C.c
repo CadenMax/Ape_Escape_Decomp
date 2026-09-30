@@ -19,11 +19,11 @@ void ZakoAI_Type19_Update_8013FA2C(Zako *arg0) {
     s32 state;
 
     if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->unk44 = 0xFA;
+        arg0->radius = 0xFA;
         arg0->viewRadius = 0x200;
-        arg0->unk7C = -1;
+        arg0->loopSE = -1;
         arg0->state = 1;
-        arg0->unkA0 = 0;
+        arg0->shadowSize = 0;
         arg0->anim = 0;
         arg0->flags.w &= ~0x1000;
         arg0->animFrame = ((AnimEntry *)arg0->animTable)->unk0;
@@ -32,7 +32,7 @@ void ZakoAI_Type19_Update_8013FA2C(Zako *arg0) {
         arg0->scaleX = 0;
         arg0->flags.w |= 8;
     }
-    if (arg0->unkCF == 1) {
+    if (arg0->monkeySignal == 1) {
         arg0->state = 2;
         arg0->anim = 1;
         arg0->animFrame = ((AnimEntry *)arg0->animTable)[1].unk0;
@@ -40,8 +40,8 @@ void ZakoAI_Type19_Update_8013FA2C(Zako *arg0) {
         Zako_LoadModel_80052058(arg0, 0x84);
         Obj_PlaySE_80055424(arg0, 0x5C);
     }
-    arg0->unkCF = 0;
-    func_80058154(arg0, arg0->unk44);
+    arg0->monkeySignal = 0;
+    func_80058154(arg0, arg0->radius);
     state = arg0->state;
     switch (state) {
     case 1:

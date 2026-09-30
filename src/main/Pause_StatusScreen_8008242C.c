@@ -58,7 +58,7 @@ void Pause_StatusScreen_8008242C(void) {
 
     sp = (Sprt *)D_800EC410.prim;
     ot = D_800EC410.ot;
-    for (i = 0; i < D_800EC410.unk818E; i++) {
+    for (i = 0; i < D_800EC410.levelMonkeys; i++) {
         sp->x0 = (i % 8) * 24 + 0x1E;
         sp->y0 = (i / 8) * 24 + 0x66;
         sp->w = 0x20;
@@ -74,7 +74,7 @@ void Pause_StatusScreen_8008242C(void) {
             sp->v0 = v;
             sp->clut = 0x3A3F;
         } else {
-            if (i >= D_800EC410.monkeysToCatch && (Save_LevelStatus_80096660(D_800EC410.level) <= 0 || D_800EC410.unk8136 == 2)) {
+            if (i >= D_800EC410.monkeysToCatch && (Save_LevelStatus_80096660(D_800EC410.level) <= 0 || D_800EC410.clearStatus == 2)) {
                 *(u32 *)&sp->r0 = 0x101010;
                 ((u8 *)sp)[3] = 4;
                 sp->code = 0x64;
@@ -111,7 +111,7 @@ void Pause_StatusScreen_8008242C(void) {
         break;
     default:
         a = Save_LevelCoins_80098090(D_800EC410.level);
-        b = D_800EC410.unk8192;
+        b = D_800EC410.levelCoins;
         break;
     }
     d = a / 10;
@@ -140,10 +140,10 @@ void Pause_StatusScreen_8008242C(void) {
     b2[2] = 0;
     Text_SetPos_8008DE90(0x36, 0xB4);
     Text_Print_8008DEA8((u8 *)0x1F800000);
-    if (g->unk8150 != -1) {
+    if (g->nextRankTime != -1) {
         Font_DrawString_8008231C(D_800B279C, 0x112 - (Font_StringWidth_800822C4(D_800B279C) >> 1), 0x72, 2);
-        Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->unk8150);
-        Hud_DrawRankIcon_8005F6BC(0xDE, 0x84, g->unk8150, TimeAttack_RankTimes_80097F40(g->level));
+        Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->nextRankTime);
+        Hud_DrawRankIcon_8005F6BC(0xDE, 0x84, g->nextRankTime, TimeAttack_RankTimes_80097F40(g->level));
     } else if (g->unk8154 != -1) {
         Font_DrawString_8008231C(D_800B27BC, 0x112 - (Font_StringWidth_800822C4(D_800B27BC) >> 1), 0x72, 2);
         Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->unk8154);

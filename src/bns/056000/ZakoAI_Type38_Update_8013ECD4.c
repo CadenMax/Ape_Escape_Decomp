@@ -30,9 +30,9 @@ extern void ZakoAI_Type38_CheckHit_8013EC6C(Zako *);
 void ZakoAI_Type38_Update_8013ECD4(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
         arg0->turnSpeed = 0x5B;
-        arg0->unkA0 = 0x64;
-        arg0->unk44 = 0x64;
-        arg0->unk4A = -0x4000;
+        arg0->shadowSize = 0x64;
+        arg0->radius = 0x64;
+        arg0->collFlags = -0x4000;
         arg0->life = 0xC;
         arg0->weight = 7;
         arg0->size = 6;
@@ -46,14 +46,14 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *arg0) {
         arg0->flags.w |= 8;
     }
     ZakoAI_Type38_SetViewRadius_8013EC2C(arg0);
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if ((arg0->flags.w >> 20) & 1) {
         arg0->flags.w &= ~0x100000;
         arg0->state = 3;
     }
     switch (arg0->state) {
     case 1:
-        if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->unkA4) != 0) {
+        if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->searchRadius) != 0) {
             arg0->state = 2;
             arg0->anim = 2;
             arg0->animFrame = ((Entry *)arg0->animTable)[2].unk0;

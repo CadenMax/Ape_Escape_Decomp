@@ -59,7 +59,7 @@ s32 Gimmick_ZapBarrierUpdate_80143158(Ctrl *p) {
             p->unk2 = 1;
             p->unk6 = 0;
             EventCam_Start_8004D3BC(0);
-            D_800EC410.unk8100 = 7;
+            D_800EC410.freezeFlags = 7;
             Sound_StopSE_80088144(0x66, p->unk16);
         }
         a.vz = b.vz = sp->z;

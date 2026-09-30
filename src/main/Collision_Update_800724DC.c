@@ -90,7 +90,7 @@ s32 Collision_Update_800724DC(void) {
     n = D_800B21B8;
     D_800B21A4 = 0;
     g = &D_800EC410;
-    g->unk8298 = -1;
+    g->floorIgnoreObj = -1;
     for (i = g->roomObjCount - 1; i >= 0; i--) {
         g->roomObjs[i].contact = -1;
     }

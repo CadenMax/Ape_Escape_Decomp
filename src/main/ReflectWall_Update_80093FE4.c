@@ -110,7 +110,7 @@ s32 ReflectWall_Update_80093FE4(SpawnEntry *arg0) {
         return 0;
     }
     if (item->model >= 0) {
-        D_800B4E24[item->model].unk18 = arg0->unk6 * ((arg0->unk10 + 1) << 12) / arg0->unkA;
+        D_800B4E24[item->model].frame = arg0->unk6 * ((arg0->unk10 + 1) << 12) / arg0->unkA;
     }
     return 0;
 }

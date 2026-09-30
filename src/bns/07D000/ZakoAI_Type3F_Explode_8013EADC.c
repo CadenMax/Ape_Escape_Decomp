@@ -23,7 +23,7 @@ void ZakoAI_Type3F_Explode_8013EADC(Zako *arg0) {
     func_8006B450(arg0->posX, arg0->posY, arg0->posZ);
     arg0->state = 0x15;
     arg0->size = 0;
-    arg0->unk5E = 1;
+    arg0->status = 1;
     Obj_Countdown_800558AC(arg0, 0x3C);
     ZakoAI_Type3F_SpawnDebris_8013E388(arg0);
     Zako_DropItems_8005218C(arg0);

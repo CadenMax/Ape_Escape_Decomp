@@ -94,19 +94,19 @@ s32 Save_Load_80095F60(void) {
     D_800EC410.unk815E = D_800E00D8.unk10 & 0xFF;
     Gadget_Switch_8007ACC4((D_800E00D8.unkC >> 16) & 0xFF, -1);
     if (D_800E00D8.unk14 & 1) {
-        D_800EC410.unk8142 = 1;
+        D_800EC410.stereo = 1;
     } else {
-        D_800EC410.unk8142 = 0;
+        D_800EC410.stereo = 0;
     }
     if (D_800E00D8.unk14 & 2) {
-        D_800EC410.unk8140 = 1;
+        D_800EC410.vibration = 1;
     } else {
-        D_800EC410.unk8140 = 0;
+        D_800EC410.vibration = 0;
     }
     t.a = (D_800E00D8.unk14 >> 16) & 0xFF;
     t.b = D_800E00D8.unk14 >> 24;
     Sound_SetVolume_800863BC(t);
-    D_800EC410.unk8160 = D_800E00D8.unk710;
+    D_800EC410.gameOvers = D_800E00D8.unk710;
     D_800EC410.selEra = D_800E00D8.unk714 >> 16;
     D_800EC410.selLevel = D_800E00D8.unk714;
     dst = D_800DF8E0;
@@ -131,12 +131,12 @@ s32 Save_Load_80095F60(void) {
     D_800DFE90 = D_800E00D8.unk668;
     D_800DFEB8 = D_800E00D8.unk68C;
     D_800DFEBC = D_800E00D8.unk718;
-    D_800EC410.unk8172 = Save_CountCoins_80084AD4();
+    D_800EC410.coins = Save_CountCoins_80084AD4();
     if (D_800DFE90 & 0x10) {
-        D_800EC410.unk8172 += 5;
+        D_800EC410.coins += 5;
     }
     if (D_800DFE90 & 0x1000) {
-        D_800EC410.unk8172 += 5;
+        D_800EC410.coins += 5;
     }
     return 0;
 }

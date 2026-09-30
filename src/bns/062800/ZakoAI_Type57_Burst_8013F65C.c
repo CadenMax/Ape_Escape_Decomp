@@ -15,7 +15,7 @@ void ZakoAI_Type57_Burst_8013F65C(Zako *arg0) {
     Obj_PlaySE_80055424(arg0, 0x4D);
     D_800E7860[1] = D_800E7860[1] - 1;
     Zako_Kill_80051EB8(arg0, 0);
-    if (arg0->unk7C != -1) {
-        Sound_FreeLoopSlot_800881F8(arg0->unk7C);
+    if (arg0->loopSE != -1) {
+        Sound_FreeLoopSlot_800881F8(arg0->loopSE);
     }
 }

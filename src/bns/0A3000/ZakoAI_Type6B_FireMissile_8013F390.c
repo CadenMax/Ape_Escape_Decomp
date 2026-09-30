@@ -17,8 +17,8 @@ void ZakoAI_Type6B_FireMissile_8013F390(Zako *obj, s32 k, s32 frame) {
 
     frame++;
     if (obj->animFrame == ((Key *)obj->animTable)[obj->anim].a + frame) {
-        a = (s16 *)obj->unk74;
-        b = (s16 *)obj->unk78;
+        a = (s16 *)obj->attach0;
+        b = (s16 *)obj->attach1;
         w = -(k * 2) + 12;
         dy = (k & 1) * 14 + 10;
         v.vx = (a[0] * w + b[0] * (16 - w)) / 16;

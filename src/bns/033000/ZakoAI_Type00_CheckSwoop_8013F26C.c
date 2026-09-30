@@ -8,7 +8,7 @@ extern void Obj_PlaySE_80055424(Zako *e, s32 b);
 
 void ZakoAI_Type00_CheckSwoop_8013F26C(Zako *e) {
     if ((u32) (e->state - 2) >= 2U) {
-        if (Player_WithinXZ_80057114(e->homeX, e->homeZ, e->unkA6) != 0) {
+        if (Player_WithinXZ_80057114(e->homeX, e->homeZ, e->areaRadius) != 0) {
             e->state = 2;
             e->anim = 2;
             e->animFrame = e->animTable[4];

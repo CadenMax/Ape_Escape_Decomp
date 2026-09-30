@@ -15,13 +15,13 @@ extern void ZakoAI_Type0F_Circle_8013D938(Zako *);
 extern void ZakoAI_Type0F_ResetWhenFar_8013DA14(Zako *);
 void ZakoAI_Type0F_Update_8013DB38(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unk48 = 1;
-        obj->unkA0 = 0x32;
+        obj->attack = 1;
+        obj->shadowSize = 0x32;
         obj->turnSpeed = 0x5B;
-        obj->unk4A = -0x7DFD;
-        obj->unk44 = 0x58;
+        obj->collFlags = -0x7DFD;
+        obj->radius = 0x58;
         obj->viewRadius = 0x114;
-        obj->unkCD = 4;
+        obj->hitAnim = 4;
         obj->drops = 0;
         obj->state = 1;
         obj->anim = 0;
@@ -29,7 +29,7 @@ void ZakoAI_Type0F_Update_8013DB38(Zako *obj) {
         obj->posY = obj->homeY + 0x100;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     switch (obj->state) {
     case 1:
         if (ZakoAI_Type0F_CheckTrigger_8013D8C0(obj)) {
@@ -37,7 +37,7 @@ void ZakoAI_Type0F_Update_8013DB38(Zako *obj) {
             obj->anim = 1;
             obj->animFrame = ((Key *)obj->animTable)[1].a;
             obj->velY = 4;
-            obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 1, obj->posX, obj->posY, obj->posZ, obj->unk48, obj->unk4A);
+            obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 1, obj->posX, obj->posY, obj->posZ, obj->attack, obj->collFlags);
         }
         break;
     case 2:

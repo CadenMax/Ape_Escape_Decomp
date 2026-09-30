@@ -28,15 +28,15 @@ void Zako_Draw_80051C20(Zako *arg0) {
     u8 temp;
 
     func_80030200((s32 *)&arg0->dir, (s32 *)&arg0->dir);
-    if (arg0->unkA0 > 0) {
-        Shadow_Draw_8001F624(&arg0->posX, Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
+    if (arg0->shadowSize > 0) {
+        Shadow_Draw_8001F624(&arg0->posX, Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->shadowSize, arg0->groundTilt);
     }
     Zako_CalcMatrix_800518CC(arg0);
     Model_PoseBones_800157A0(arg0, 3);
     if ((arg0->flags.w >> 0xD) & 1) {
         Zako_UpdateAttachPoints_800516F8(arg0);
     }
-    if (arg0->unk70 != 0xFFFF) {
+    if (arg0->roomObj != 0xFFFF) {
         func_80051760(arg0);
     }
     Model_ProjectVerts_80016A80(arg0);

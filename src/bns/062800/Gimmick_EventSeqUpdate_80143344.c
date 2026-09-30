@@ -30,7 +30,7 @@ s32 Gimmick_EventSeqUpdate_80143344(Anim *arg0) {
             v = sub->state;
             if (v == 1) {
                 EventCam_Start_8004D3BC(0);
-                D_800EC410.unk8100 = 7;
+                D_800EC410.freezeFlags = 7;
                 D_800EC2F8 = -1;
                 arg0->unk2 = v;
                 arg0->unk6 = 0;
@@ -40,7 +40,7 @@ s32 Gimmick_EventSeqUpdate_80143344(Anim *arg0) {
             arg0->unk6++;
             if (arg0->unk6 >= arg0->unkA) {
                 EventCam_Start_8004D3BC(1);
-                D_800EC410.unk8100 = 7;
+                D_800EC410.freezeFlags = 7;
                 arg0->unk2 = 2;
                 arg0->unk6 = 0;
                 sub = &D_800EC410.spawnEntries[arg0->unkE];
@@ -53,7 +53,7 @@ s32 Gimmick_EventSeqUpdate_80143344(Anim *arg0) {
             arg0->unk6++;
             if (arg0->unk6 >= arg0->unkC) {
                 EventCam_Start_8004D3BC(2);
-                D_800EC410.unk8100 = 7;
+                D_800EC410.freezeFlags = 7;
                 arg0->unk2 = 3;
                 arg0->unk6 = 0;
                 sub = &D_800EC410.spawnEntries[arg0->unk12];

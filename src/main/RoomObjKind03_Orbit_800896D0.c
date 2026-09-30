@@ -43,26 +43,26 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
         cy = D_800EC410.roomObjs[a->unk22].y;
         cz = D_800EC410.roomObjs[a->unk22].z;
     }
-    ang = (a->unkC << 12) / a->unk1C;
+    ang = (a->phase << 12) / a->unk1C;
     if (type == 5) {
         ang2 = (a->unk32 << 12) / a->unk34;
     }
     if (kind == 0x100) {
-        nx = cx + a->unk1A * func_8002FB70(ang) / 4096;
+        nx = cx + a->radius * func_8002FB70(ang) / 4096;
         if (type == 5) {
             d = func_8002FB70(ang2) / 32 - 0x80;
             ny = cy + d;
         } else {
             ny = cy;
         }
-        nz = cz + a->unk1A * func_8002FC40(ang) / 4096;
+        nz = cz + a->radius * func_8002FC40(ang) / 4096;
     } else if (kind == 0x200) {
         nx = cx;
-        ny = cy + a->unk1A * func_8002FC40(ang) / 4096;
-        nz = cz + a->unk1A * func_8002FB70(ang) / 4096;
+        ny = cy + a->radius * func_8002FC40(ang) / 4096;
+        nz = cz + a->radius * func_8002FB70(ang) / 4096;
     } else {
-        nx = cx + a->unk1A * func_8002FC40(ang) / 4096;
-        ny = cy + a->unk1A * func_8002FB70(ang) / 4096;
+        nx = cx + a->radius * func_8002FC40(ang) / 4096;
+        ny = cy + a->radius * func_8002FB70(ang) / 4096;
         nz = cz;
     }
     sp18.x = nx - a->x;
@@ -107,10 +107,10 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
     a->areaMask = RoomObj_AreaMask_80088ACC(a);
     RoomObj_StepSpin_8008B308(a);
     if ((a->kind & 0xF000) == 0) {
-        c = a->unkC + 1;
-        a->unkC = c;
+        c = a->phase + 1;
+        a->phase = c;
         if (a->unk1C < c) {
-            a->unkC = c - a->unk1C;
+            a->phase = c - a->unk1C;
         }
         if (type == 5) {
             c = a->unk32 + 1;
@@ -120,10 +120,10 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
             }
         }
     } else {
-        c = a->unkC - 1;
-        a->unkC = c;
+        c = a->phase - 1;
+        a->phase = c;
         if (c < 0) {
-            a->unkC = c + a->unk1C;
+            a->phase = c + a->unk1C;
         }
         if (type == 5) {
             c = a->unk32 - 1;

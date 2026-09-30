@@ -23,9 +23,9 @@ extern void Zako_DropItems_8005218C(Zako *);
 
 void ZakoAI_Type6F_UpdatePlaced_8013E214(Zako *a) {
     if (((a->flags.w >> 3) & 1) == 0) {
-        a->unkA0 = 0x32;
+        a->shadowSize = 0x32;
         a->turnSpeed = 0x2D;
-        a->unk44 = 0x78;
+        a->radius = 0x78;
         a->viewRadius = 0x96;
         a->size = 0;
         a->countdown = 0;
@@ -38,13 +38,13 @@ void ZakoAI_Type6F_UpdatePlaced_8013E214(Zako *a) {
         a->animFrame = ((Entry *)a->animTable)[2].unk0;
         a->flags.w |= 8;
     }
-    func_80058154(a, a->unk44);
+    func_80058154(a, a->radius);
     ZakoAI_Type6F_ResetWhenAway_8013E1B4(a);
     switch (a->state) {
     case 1:
         Zako_TurnToPlayer_8005698C(a);
         if (!(a->flags.w & 1)) {
-            if (Zako_IsPlayerOutOfRange_8005656C(a, a->homeX, a->posY, a->homeZ, a->unkA4) == 0) {
+            if (Zako_IsPlayerOutOfRange_8005656C(a, a->homeX, a->posY, a->homeZ, a->searchRadius) == 0) {
                 a->state = 2;
                 Obj_Countdown_800558AC(a, 0x28);
                 a->flags.w |= 1;
@@ -70,7 +70,7 @@ void ZakoAI_Type6F_UpdatePlaced_8013E214(Zako *a) {
             a->size = 4;
             Zako_EnableCollision_80051DEC(a);
             a->unkA8 = 0;
-            a->unkAA = 0;
+            a->orbitAngle = 0;
             a->flags.w |= 0x10000;
             Obj_PlaySE_80055424(a, 0xB5);
             Obj_Countdown_800558AC(a, 0xF0);

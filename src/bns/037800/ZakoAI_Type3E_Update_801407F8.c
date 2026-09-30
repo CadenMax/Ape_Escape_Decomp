@@ -48,14 +48,14 @@ void ZakoAI_Type3E_Update_801407F8(Zako *arg0) {
             return;
         }
         arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x32, (s16) arg0->posX, (s16) arg0->posY,
-                                    (s16) arg0->posZ, arg0->unk48, arg0->unk4A);
+                                    (s16) arg0->posZ, arg0->attack, arg0->collFlags);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->state = 3;
         }
         break;
     case 3:
         ZakoAI_Type3E_ReturnHome_801406D8(arg0);
-        if (func_80056E9C(arg0->homeX - arg0->posX, arg0->homeZ - arg0->posZ, arg0->unkA6) != 0) {
+        if (func_80056E9C(arg0->homeX - arg0->posX, arg0->homeZ - arg0->posZ, arg0->areaRadius) != 0) {
             temp_v0 = arg0->homeY - arg0->posY;
             if (temp_v0 < 0) {
                 goto neg;
@@ -69,7 +69,7 @@ void ZakoAI_Type3E_Update_801407F8(Zako *arg0) {
                 goto end;
             }
         block21:
-            arg0->unkAA = (Math_AngleXZ_80046360(arg0->posX - arg0->homeX, arg0->posZ - arg0->homeZ) + 0x1400) % 0x1000;
+            arg0->orbitAngle = (Math_AngleXZ_80046360(arg0->posX - arg0->homeX, arg0->posZ - arg0->homeZ) + 0x1400) % 0x1000;
             arg0->state = 1;
             arg0->velY = 0;
             arg0->turnSpeed = 0x7D;

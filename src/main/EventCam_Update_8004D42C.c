@@ -55,13 +55,13 @@ void EventCam_Update_8004D42C(void) {
                     EventCam_Start_8004D3BC(D_800B8D80.unk28 - 1);
                     D_800B8D80.unk22 = 0;
                 } else {
-                    D_800EC410.unk8100 = 0;
+                    D_800EC410.freezeFlags = 0;
                     Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8], (u16 *)&sp18, 0x333);
                     StageClock_Start_8005DD48();
                     return;
                 }
             } else if (D_800B8D80.unk24 == 0) {
-                D_800EC410.unk8100 = 0;
+                D_800EC410.freezeFlags = 0;
                 Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8], (u16 *)&sp18, 0x333);
                 return;
             }

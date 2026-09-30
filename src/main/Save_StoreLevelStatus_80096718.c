@@ -11,9 +11,9 @@ s32 Save_StoreLevelStatus_80096718(s32 arg0) {
         return 0;
     }
     if ((u32)(arg0 - 0x18) < 6U) {
-        D_800DFD48 = D_800EC410.unk8136;
+        D_800DFD48 = D_800EC410.clearStatus;
     } else {
-        D_800DFD30_levelStatus[arg0] = D_800EC410.unk8136;
+        D_800DFD30_levelStatus[arg0] = D_800EC410.clearStatus;
     }
     return 0;
 }

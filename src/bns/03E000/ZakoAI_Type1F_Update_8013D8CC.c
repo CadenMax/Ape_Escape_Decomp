@@ -25,11 +25,11 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 // ZAKO type 0x1F (D_800AF430[0x1F]): runs along its path when Spike comes in range, attacks on touch, then walks back to its start.
 void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unkA0 = 0x50;
+        obj->shadowSize = 0x50;
         obj->turnSpeed = 0x5B;
-        obj->unk4A = -0x4000;
-        obj->unk44 = 0x50;
-        obj->unkCD = 3;
+        obj->collFlags = -0x4000;
+        obj->radius = 0x50;
+        obj->hitAnim = 3;
         obj->kbIndex = 2;
         obj->size = 0xF;
         obj->life = 3;
@@ -45,7 +45,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         }
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     if (obj->kbMode != 0) {
         return;
     }
@@ -59,7 +59,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
     ZakoAI_Type1F_HitSE_8013D834(obj);
     switch (obj->state) {
     case 1:
-        if (Zako_IsPlayerOutOfRange_8005656C(obj, obj->homeX, obj->posY, obj->homeZ, obj->unkA4) == 0) {
+        if (Zako_IsPlayerOutOfRange_8005656C(obj, obj->homeX, obj->posY, obj->homeZ, obj->searchRadius) == 0) {
             obj->state = 2;
             obj->anim = 1;
             obj->animFrame = ((Entry *)obj->animTable)[obj->anim].unk0;

@@ -29,7 +29,7 @@ s32 Gimmick_RunOnTriggerUpdate_8014205C(Arg8014205C *arg0) {
             arg0->unk2 = temp;
             ent->flags = (ent->flags & 0xFFF0) | 2;
             EventCam_Start_8004D3BC(0, arg0, 1);
-            D_800EC410.unk8100 = 7;
+            D_800EC410.freezeFlags = 7;
         }
         break;
     case 1:

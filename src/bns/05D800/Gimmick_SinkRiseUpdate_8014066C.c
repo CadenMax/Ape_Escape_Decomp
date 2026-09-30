@@ -21,7 +21,7 @@ s32 Gimmick_SinkRiseUpdate_8014066C(SpawnEntry *arg0) {
         } else {
             sp->sizeY = sp->unk34 - (((s16) sp->unk34 * (s16) arg0->unk6) / 0x1000);
             if (sp->model >= 0) {
-                D_800B4E24[sp->model].unk18 = arg0->unk6;
+                D_800B4E24[sp->model].frame = arg0->unk6;
             }
         }
         break;
@@ -34,7 +34,7 @@ s32 Gimmick_SinkRiseUpdate_8014066C(SpawnEntry *arg0) {
         }
         sp->sizeY = 0;
         if (sp->model >= 0) {
-            D_800B4E24[sp->model].unk18 = 0x1000;
+            D_800B4E24[sp->model].frame = 0x1000;
         }
         break;
     case 2:
@@ -45,7 +45,7 @@ s32 Gimmick_SinkRiseUpdate_8014066C(SpawnEntry *arg0) {
         } else {
             sp->sizeY = sp->unk34 - (((s16) sp->unk34 * (s16) arg0->unk6) / 0x1000);
             if (sp->model >= 0) {
-                D_800B4E24[sp->model].unk18 = arg0->unk6;
+                D_800B4E24[sp->model].frame = arg0->unk6;
             }
         }
         break;
@@ -58,7 +58,7 @@ s32 Gimmick_SinkRiseUpdate_8014066C(SpawnEntry *arg0) {
         }
         sp->sizeY = sp->unk34;
         if (sp->model >= 0) {
-            D_800B4E24[sp->model].unk18 = 0;
+            D_800B4E24[sp->model].frame = 0;
         }
         break;
     }

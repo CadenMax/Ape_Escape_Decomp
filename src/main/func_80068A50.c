@@ -46,7 +46,7 @@ void func_80068A50(void) {
     temp = D_800EC2A0_player.flyTimer;
     if (temp < 8) {
         Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
-        Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.unk68, (UnkB *)D_800EC2A0_player.boneMats, 0);
+        Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.up, (UnkB *)D_800EC2A0_player.boneMats, 0);
         t = 0x1000 - (temp << 9);
         sp10.x = t;
         sp10.y = (temp << 11) + 0x1000;

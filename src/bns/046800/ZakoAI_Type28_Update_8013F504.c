@@ -28,19 +28,19 @@ void ZakoAI_Type28_Update_8013F504(Zako *arg0) {
 
     if (!((arg0->flags.w >> 3) & 1)) {
         ZakoAI_Type28_InitStats_8013F3D0(arg0);
-        arg0->unkA0 = 0x64;
+        arg0->shadowSize = 0x64;
         arg0->size = 0;
         arg0->countdown = 0;
         arg0->flags.w = arg0->flags.w & ~1;
         ZakoAI_Type28_InitShots_8013EDA0(arg0);
         arg0->flags.w = arg0->flags.w | 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     temp_s1 = arg0->state;
     switch (temp_s1) {
     case 1:
         arg0->size = 0;
-        Shadow_Draw_8001F624(&arg0->posX, (s16) Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
+        Shadow_Draw_8001F624(&arg0->posX, (s16) Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->shadowSize, arg0->groundTilt);
         if ((Obj_Countdown_800558AC(arg0, -1) == 0) &&
             (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, 0x5DC) == 0)) {
             ZakoAI_Type28_Emerge_8013F2DC(arg0);

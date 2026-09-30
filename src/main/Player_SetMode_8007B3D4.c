@@ -78,7 +78,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         D_800EC410.unk815A = 0xB;
         D_800F4E70.unk20 &= ~0x10;
         if (arg0 == 0xB) {
-            D_800EC410.unk8100 = 0xE;
+            D_800EC410.freezeFlags = 0xE;
         }
         D_800EC2A0_player.moveX = 0;
         D_800EC2A0_player.moveY = 0;
@@ -89,7 +89,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         }
         return;
     }
-    switch (D_800EC410.unk8158) {
+    switch (D_800EC410.playerMode) {
     case 0:
     case 5:
     case 6:
@@ -105,7 +105,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             c4->moveX = 0;
             c4->moveY = 0;
             c4->moveZ = 0;
-            D_800EC410.unk8158 = 1;
+            D_800EC410.playerMode = 1;
             func_8004B5B0(0, 0);
             if (D_800EC410.room != 0x52) {
                 Sound_PlaySE_800878D0(0xAC);
@@ -124,38 +124,38 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             c5->moveX = 0;
             c5->moveY = 0;
             c5->moveZ = 0;
-            D_800EC410.unk8158 = 3;
+            D_800EC410.playerMode = 3;
             Sound_PlaySE_800878D0(0xAF);
             Gadget_Switch_8007ACC4(9, c5->heldGadget);
             break;
         case 8:
-            D_800EC410.unk8158 = 8;
+            D_800EC410.playerMode = 8;
             D_800F5234 = 0x26;
             break;
         case 5:
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             Player_SetState_80064268(0x38);
             c7 = &D_800EC2A0_player;
-            c7->unk74.vy = 0;
-            c7->unk74.vx = c7->unkB4 - c7->posX;
-            c7->unk74.vz = c7->unkB8 - c7->posZ;
-            func_80030200(&c7->unk74, &c7->unk74);
+            c7->targetDir.vy = 0;
+            c7->targetDir.vx = c7->climbX - c7->posX;
+            c7->targetDir.vz = c7->climbZ - c7->posZ;
+            func_80030200(&c7->targetDir, &c7->targetDir);
             break;
         case 6:
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             Player_SetState_80064268(0x3D);
             c8 = &D_800EC2A0_player;
-            d1 = Vec_Length_80046638(c8->posX - c8->unkC0, 0, c8->posZ - c8->unkC4);
-            d2 = Vec_Length_80046638(c8->posX - c8->unkC6, 0, c8->posZ - c8->unkCA);
+            d1 = Vec_Length_80046638(c8->posX - c8->segAX, 0, c8->posZ - c8->segAZ);
+            d2 = Vec_Length_80046638(c8->posX - c8->segBX, 0, c8->posZ - c8->segBZ);
             t = (d2 << 12) / (d1 + d2);
-            v.vx = c8->unkC6 - c8->unkC0;
-            v.vy = c8->unkC8 - c8->unkC2;
-            v.vz = c8->unkCA - c8->unkC4;
-            c8->unkCC = t;
-            c8->unkCE = Math_Sqrt_800465A4(func_80030200(&v, &c8->unkD0));
+            v.vx = c8->segBX - c8->segAX;
+            v.vy = c8->segBY - c8->segAY;
+            v.vz = c8->segBZ - c8->segAZ;
+            c8->segPos = t;
+            c8->segLen = Math_Sqrt_800465A4(func_80030200(&v, &c8->segDir));
             break;
         case 10:
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             c9 = &D_800EC2A0_player;
             D_800B4E30->unk84 = c9->heldGadget;
             Gadget_Switch_8007ACC4(9, c9->heldGadget);
@@ -170,11 +170,11 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             func_80032AFC(D_800B4E30->unk80);
             break;
         case 9:
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             Player_SetState_80064268(0x48);
             c10 = &D_800EC2A0_player;
-            c10->velZ = 0;
-            c10->velX = 0;
+            c10->prevVelZ = 0;
+            c10->prevVelX = 0;
             c10->moveZ = 0;
             c10->moveX = 0;
             D_800F4E90 = 0;
@@ -182,33 +182,33 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             Camera_ExitLook_80048450();
             break;
         case 12:
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             c11 = &D_800EC2A0_player;
             c11->flyTimer = 0x1E;
             c11->posY -= 0x200;
             Player_SetState_80064268(0x24);
-            c11->unk8C = 0;
+            c11->blendTimer = 0;
             break;
         case 7:
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             Player_SetState_80064268(0x2E);
             break;
         case 0:
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             D_800EC410.unk815A = 0;
-            D_800EC410.unk8100 = 0;
+            D_800EC410.freezeFlags = 0;
             break;
         case 13:
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             D_800EC3A0 = 0;
             break;
         default:
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             break;
         }
         break;
     case 1:
-        D_800EC410.unk8158 = arg0;
+        D_800EC410.playerMode = arg0;
         e16 = D_800B4E84;
         if (e16->hp <= 0) {
             Sound_PlaySE_800878D0(0x79);
@@ -220,14 +220,14 @@ void Player_SetMode_8007B3D4(s32 arg0) {
             e16->roomObj->y = D_800EC2A0_player.posY;
             e16->roomObj->z = D_800EC2A0_player.posZ;
             e16->dir = D_800EC2A0_player.dir;
-            e16->up = D_800EC2A0_player.unk68;
+            e16->up = D_800EC2A0_player.up;
         }
         e16->remountDelay = 10;
         Player_SetState_80064268(8);
         c16 = &D_800EC2A0_player;
         c16->moveY = -0x1E;
         c16->velY = 0xFFFE2000;
-        c16->unk118 = 0xFFFE2000;
+        c16->prevVelY = 0xFFFE2000;
         c16->flags = 0;
         c16->posY -= 0xA2;
         if (D_800E69D6 == 1) {
@@ -236,7 +236,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         Gadget_Switch_8007ACC4(c16->prevGadget, c16->heldGadget);
         break;
     case 3:
-        D_800EC410.unk8158 = arg0;
+        D_800EC410.playerMode = arg0;
         Player_SetState_80064268(8);
         e17 = D_800B4E84;
         c17 = &D_800EC2A0_player;
@@ -248,7 +248,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         e17->remountDelay = 10;
         c17->moveY = -0x1E;
         c17->velY = 0xFFFE2000;
-        c17->unk118 = 0xFFFE2000;
+        c17->prevVelY = 0xFFFE2000;
         c17->flags = 0;
         c17->posY -= 2;
         c17->dir.vx = -c17->dir.vx;
@@ -259,24 +259,24 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         switch (arg0) {
         case 0:
         default:
-            D_800EC410.unk8100 = 0;
+            D_800EC410.freezeFlags = 0;
             if (D_800EC410.level == 0x20) {
                 Game_Transition_8005D130(3, D_800EC410.room, D_800EC410.entrance);
-                D_800EC410.unk8158 = arg0;
+                D_800EC410.playerMode = arg0;
             } else if (Stage_CaptureGoalMet_80097B40() != 0) {
                 Game_Transition_8005D130(0x12, D_800EC410.room, D_800EC410.entrance);
             } else {
                 Game_Transition_8005D130(3, D_800EC410.room, D_800EC410.entrance);
                 Hud_ShowMonkeyPanel_80095324(0);
-                D_800EC410.unk8158 = arg0;
+                D_800EC410.playerMode = arg0;
             }
             break;
         case 9:
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             Player_SetState_80064268(0x48);
             c21 = &D_800EC2A0_player;
-            c21->velZ = 0;
-            c21->velX = 0;
+            c21->prevVelZ = 0;
+            c21->prevVelX = 0;
             c21->moveZ = 0;
             c21->moveX = 0;
             D_800F4E90 = 0;
@@ -284,7 +284,7 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         }
         break;
     case 10:
-        D_800EC410.unk8158 = arg0;
+        D_800EC410.playerMode = arg0;
         Gadget_Switch_8007ACC4(D_800B4E30->unk84, -1);
         Mem_Sfree_8008C144((void *)D_800B4E30->unk80);
         Mem_Sfree_8008C144(D_800B4E30);
@@ -294,10 +294,10 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         break;
     default:
         if (arg0 == 0xD) {
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
             D_800EC3A0 = 0;
         } else {
-            D_800EC410.unk8158 = arg0;
+            D_800EC410.playerMode = arg0;
         }
         break;
     }

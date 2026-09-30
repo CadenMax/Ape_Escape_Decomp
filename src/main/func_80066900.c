@@ -25,12 +25,12 @@ void func_80066900(Struct80066900 *arg0) {
         Sound_PlaySE_800878D0(0x2B);
         if (temp > 0) {
             Player_SetState_80064268(0x2F);
-            D_800EC2A0_player.unk120 = D_800EC2A0_player.unk120 / 4;
-            D_800EC2A0_player.unk128 = D_800EC2A0_player.unk128 / 4;
+            D_800EC2A0_player.velX = D_800EC2A0_player.velX / 4;
+            D_800EC2A0_player.velZ = D_800EC2A0_player.velZ / 4;
         } else {
             Player_SetState_80064268(0x42);
-            D_800EC2A0_player.unk120 = D_800EC2A0_player.unk120 / 2;
-            D_800EC2A0_player.unk128 = D_800EC2A0_player.unk128 / 2;
+            D_800EC2A0_player.velX = D_800EC2A0_player.velX / 2;
+            D_800EC2A0_player.velZ = D_800EC2A0_player.velZ / 2;
         }
         D_800EC38E = 0;
     }

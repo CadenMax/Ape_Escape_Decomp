@@ -12,7 +12,7 @@ void Zako_UpdateHidden_80051A48(Zako *arg0) {
         Model_PoseBones_800157A0(arg0, 3);
         Zako_UpdateAttachPoints_800516F8(arg0);
     }
-    if (arg0->unk70 != 0xFFFF) {
+    if (arg0->roomObj != 0xFFFF) {
         func_80051760(arg0);
     }
 }

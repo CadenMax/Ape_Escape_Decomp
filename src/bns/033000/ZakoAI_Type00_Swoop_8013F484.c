@@ -37,7 +37,7 @@ void ZakoAI_Type00_Swoop_8013F484(Zako *arg0, s16 arg1, s16 arg2, s16 arg3) {
     Obj_ApplyVelocity_80055510(arg0);
     if (ZakoAI_Type00_IsSpikeInGrab_8013F3A4(arg0) != 0) {
         arg0->state = 4;
-        arg0->unkAA = 0;
+        arg0->orbitAngle = 0;
         arg0->flags.w |= 1;
     } else if (temp < arg0->posY - 0x1B4) {
         arg0->state = 4;

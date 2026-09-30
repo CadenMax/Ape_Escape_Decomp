@@ -16,7 +16,7 @@ void Zako_RunFromPlayer_80056148(Zako *arg0, s16 arg1) {
     sp10[0] = dx;
     dz = (u16)arg0->posZ - arg0->homeZ;
     sp10[2] = dz;
-    r = arg0->unkA6;
+    r = arg0->areaRadius;
     if (((dx * dx) + (dz * dz)) < (r * r)) {
         sp10[0] = (u16)arg0->posX - D_800EC2A0_player.posX;
         sp10[1] = 0;

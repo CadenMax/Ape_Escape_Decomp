@@ -34,7 +34,7 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *arg0) {
         Effect_Spawn_80069918(5, &sp18);
         Effect_Spawn_80069918(0x108, &sp18);
         temp = arg0->life;
-        arg0->unk5E = 0;
+        arg0->status = 0;
         if (temp != 0) {
             temp2 = temp - 1;
             arg0->life = temp2;
@@ -47,7 +47,7 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *arg0) {
                 arg0->life = 0;
                 Zako_SpawnEffect_80057524(arg0, 0x102, 0, 0x12C, 0);
                 Obj_PlaySE_80055424(arg0, 0x79);
-                arg0->unk5E = 2;
+                arg0->status = 2;
                 arg0->velY = -0x5A;
                 arg0->state = 6;
                 arg0->rotZ = 0;

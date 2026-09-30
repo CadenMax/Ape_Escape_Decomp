@@ -34,7 +34,7 @@ s32 globalLamp_MonkeyDetect_800975E4(void) {
 
     count = 0;
     base = Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410.room));
-    for (i = 0; i < (s32) D_800EC410.unk8130; i++) {
+    for (i = 0; i < (s32) D_800EC410.roomCount; i++) {
         if (D_800EC410.room == base + i) {
             for (j = 0; j < 8; j++) {
                 if ((u32) (D_800E55C0_monkeys[j].state - 2) < 2U) {

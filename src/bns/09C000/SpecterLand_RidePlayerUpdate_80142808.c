@@ -32,7 +32,7 @@ void SpecterLand_RidePlayerUpdate_80142808(void) {
     SVECTOR sv;
 
     D_800EC2A0_player.state = 0;
-    D_800EC2A0_player.unk8C = 0;
+    D_800EC2A0_player.blendTimer = 0;
     D_800EC2A0_player.animFrame++;
     D_800EC2A0_player.animData = D_800F4EA0.unk0;
     if ((D_800F4EA0.unk4->unk2 < D_800EC2A0_player.animFrame) ||

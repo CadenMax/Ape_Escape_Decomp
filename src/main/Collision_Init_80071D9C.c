@@ -47,7 +47,7 @@ int Collision_Init_80071D9C(void)
         D_800BEF60[i].field8 = 0;
         D_800BEF60[i].field4 = 0;
     }
-    D_800EC410.unk82A0 = D_800EC410.unk829E = 0;
-    D_800EC410.unk8298 = -1;
+    D_800EC410.skipAreaFloor = D_800EC410.queryMode = 0;
+    D_800EC410.floorIgnoreObj = -1;
     return 0;
 }

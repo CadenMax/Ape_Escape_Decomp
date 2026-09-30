@@ -38,7 +38,7 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *arg0) {
         ZakoAI_Type3F_StopLoopSE_8013E8C4(arg0);
         if (arg0->life != 0) {
             arg0->state = 0x14;
-            arg0->anim = arg0->unkCD;
+            arg0->anim = arg0->hitAnim;
             arg0->animFrame = ((Anim *)arg0->animTable)[arg0->anim].unk0;
             arg0->prevAnim = arg0->anim;
         } else {

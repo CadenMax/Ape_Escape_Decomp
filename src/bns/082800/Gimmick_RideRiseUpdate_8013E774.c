@@ -32,7 +32,7 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
     SpawnEntry *e;
     RoomObj *th;
 
-    if (D_800EC410.unk8158 == 8) {
+    if (D_800EC410.playerMode == 8) {
         return 0;
     }
     if (D_800EC410.spawnEntries[18].state == 1) {

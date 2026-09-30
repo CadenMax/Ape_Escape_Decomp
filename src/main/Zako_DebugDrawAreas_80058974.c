@@ -118,9 +118,9 @@ void Zako_DebugDrawAreas_80058974(void) {
         c = m->homeZ;
         if (D_800E7890_zakoCtl.unk15 == 1) {
             col = 0x5028F0;
-            r = m->unkA4;
+            r = m->searchRadius;
         } else {
-            r = m->unkA6;
+            r = m->areaRadius;
             col = 0x50F028;
         }
         ang = 0;
@@ -149,7 +149,7 @@ void Zako_DebugDrawAreas_80058974(void) {
         v0.vx = m->posX;
         v0.vy = m->posY;
         v0.vz = m->posZ;
-        t = m->unkA2 / 2 - 0x1000;
+        t = m->viewAngle / 2 - 0x1000;
         ang = (m->heading - t) % 0x1000;
         for (k = 0; k < 2; k++) {
             v1.vx = v0.vx + func_8002FC40(ang) * r / 8192;
@@ -164,7 +164,7 @@ void Zako_DebugDrawAreas_80058974(void) {
                 p->addr = b->ot[1].addr;
                 b->ot[1].addr = (u32)p;
                 p++;
-                ang = (ang + (0x1000 + D_800E6A20_zako[i].unkA2)) % 0x1000;
+                ang = (ang + (0x1000 + D_800E6A20_zako[i].viewAngle)) % 0x1000;
             }
         }
         if (m->pathLen == 0) {

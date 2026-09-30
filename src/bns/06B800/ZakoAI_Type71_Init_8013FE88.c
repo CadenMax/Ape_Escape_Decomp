@@ -26,7 +26,7 @@ void ZakoAI_Type71_Init_8013FE88(Zako *arg0) {
     arg0->life = 0x18;
     D_80143898 = 1;
     D_8014389C = 4;
-    arg0->unkA0 = 0;
+    arg0->shadowSize = 0;
     D_801438A0 = 1;
     arg0->homeY -= 0x1F4;
     arg0->posY = (s16) arg0->homeY;
@@ -34,7 +34,7 @@ void ZakoAI_Type71_Init_8013FE88(Zako *arg0) {
     ((SubB4 *)arg0->hit[0])->unk20 = 0x10E;
     ((SubB4 *)arg0->hit[0])->unk22 = 0x1D6;
     arg0->flags.w |= 0x2000;
-    arg0->unk74 = func_80057160(arg0, 9, -1);
+    arg0->attach0 = func_80057160(arg0, 9, -1);
     Target_Add_8007CDE8(&D_801438A8);
     for (i = 0; i < 4; i++) {
         Zako_SpawnType_80056BE4(0x70, 0, arg0->slot);

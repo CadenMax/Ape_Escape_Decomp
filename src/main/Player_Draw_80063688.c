@@ -117,8 +117,8 @@ static inline void squash(Player *p) {
     s32 n;
     func_800A3820(&v, 0, 0x10);
     v.vx = 0x1000;
-    t = func_8002FB70(p->unkFE * 300);
-    n = p->unkFE;
+    t = func_8002FB70(p->squashTimer * 300);
+    n = p->squashTimer;
     v.vz = 0x1000;
     v.vy = 0x1000 - (t * n) / 240;
     v.vy -= (n << 12) / 80;
@@ -152,17 +152,17 @@ void Player_Draw_80063688(void) {
     St5290 *r;
     s32 x, y, z;
 
-    if (D_800EC410.unk8158 == 0xC) {
+    if (D_800EC410.playerMode == 0xC) {
         return;
     }
     p = &D_800EC2A0_player;
-    if ((p->stateFlags & 0xF0) == 0x20 || p->unk8C == 0xFFFF) {
-        p->unk88 = p->animFrame + 1;
-        Anim_BlendFrames_80014FC0(p, p->animFrame, p->unk88, p->unk8A);
-    } else if (p->unk8C == 0xFFFE) {
-        Anim_BlendFrames_80014FC0(p, p->animFrame, p->unk88, p->unk8A);
-    } else if (p->unk8C != 0) {
-        Anim_BlendFramePtrs_8001528C(p, Anim_FramePtr_80015260(p, p->animFrame), p->unk90, p->unk8C * 819);
+    if ((p->stateFlags & 0xF0) == 0x20 || p->blendTimer == 0xFFFF) {
+        p->blendFrame = p->animFrame + 1;
+        Anim_BlendFrames_80014FC0(p, p->animFrame, p->blendFrame, p->animFrac);
+    } else if (p->blendTimer == 0xFFFE) {
+        Anim_BlendFrames_80014FC0(p, p->animFrame, p->blendFrame, p->animFrac);
+    } else if (p->blendTimer != 0) {
+        Anim_BlendFramePtrs_8001528C(p, Anim_FramePtr_80015260(p, p->animFrame), p->blendPose, p->blendTimer * 819);
     } else {
         Anim_DecodeFrame_80014D90(p);
     }
@@ -174,16 +174,16 @@ void Player_Draw_80063688(void) {
         case 0x46:
         case 0x47:
         case 0x4C:
-            Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.unk80, &D_800EC2A0_player.unk68, D_800EC2A0_player.boneMats, 1);
+            Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.swimDir, &D_800EC2A0_player.up, D_800EC2A0_player.boneMats, 1);
             break;
         default:
-            Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.unk68, D_800EC2A0_player.boneMats, 0);
+            Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.up, D_800EC2A0_player.boneMats, 0);
             break;
         }
     }
 
     q = &D_800EC2A0_player;
-    if (q->unkFE > 0) {
+    if (q->squashTimer > 0) {
         squash(q);
     }
 
@@ -191,11 +191,11 @@ void Player_Draw_80063688(void) {
         D_800F4BF0[3].vy -= D_800E53E0.stick.b[2] * 4;
         D_800F4BF0[3].vz -= D_800E53E0.stick.b[3] * 4;
     }
-    Model_BuildBoneMats_80015524(q, D_800EC410.unk8158 == 6 ? 7 : 3);
+    Model_BuildBoneMats_80015524(q, D_800EC410.playerMode == 6 ? 7 : 3);
     Model_ProjectVerts_80016A80(q);
-    if ((q->unk138 >> 12) == 1 && (D_800EC410.cameraArea >> 12) != 1) {
+    if ((q->area >> 12) == 1 && (D_800EC410.cameraArea >> 12) != 1) {
         x = (u16)q->posX;
-        y = (u16)q->unk13C;
+        y = (u16)q->waterY;
         z = (u16)q->posZ;
         sc->unk10 = x;
         sc->unk12 = y;
@@ -293,6 +293,6 @@ void Player_Draw_80063688(void) {
         sc->unk20 -= u->dir.vz >> 8;
     }
     if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1 && u->onGround != 0) {
-        Shadow_Draw_8001F624(&sc->unk18, u->groundY, 0x54, *(s32 *)&u->unk104);
+        Shadow_Draw_8001F624(&sc->unk18, u->groundY, 0x54, *(s32 *)&u->slopeX);
     }
 }

@@ -22,7 +22,7 @@ s32 ZakoAI_Type12_ShouldChase_80141840(Zako *arg0, s32 arg1) {
         return var_s0;
     }
     var_s0 = 0;
-    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->unkA6) == 0) {
+    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->areaRadius) == 0) {
         var_s0 = var_s0 < temp_s2;
     }
     return var_s0;

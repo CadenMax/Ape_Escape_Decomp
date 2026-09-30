@@ -81,9 +81,9 @@ void Item_Collect_80078A78(s16 arg0) {
         }
         break;
     case 4:
-        D_800EC410.unk8172++;
-        if (D_800EC410.unk8172 > 60) {
-            D_800EC410.unk8172 = 60;
+        D_800EC410.coins++;
+        if (D_800EC410.coins > 60) {
+            D_800EC410.coins = 60;
         }
         Save_AddRoomCoin_80084A34(D_800EC410.room);
         break;

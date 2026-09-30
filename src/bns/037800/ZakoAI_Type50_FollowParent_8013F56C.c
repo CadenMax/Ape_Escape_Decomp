@@ -9,7 +9,7 @@ typedef struct AttachPoints {
 void ZakoAI_Type50_FollowParent_8013F56C(Zako *actor, Zako *parent)
 {
     int side = actor->unk8F;
-    SVECTOR *position = ((AttachPoints *)&parent->unk74)->p[side];
+    SVECTOR *position = ((AttachPoints *)&parent->attach0)->p[side];
     int x = (parent->dir.vz * 95) >> 11;
     int z = -((parent->dir.vx * 95) >> 11);
 

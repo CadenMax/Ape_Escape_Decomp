@@ -14,6 +14,6 @@ extern UnkC0D0 D_800EC0D0_kakeruParams;
 // Jump variant: vertical velocity = jump3, horizontal scaled by jusp3 percent.
 void func_80065DC8(void) {
     D_800EC2A0_player.velY = D_800EC0D0_kakeruParams.jump3 << 7;
-    D_800EC2A0_player.velX = (D_800EC2A0_player.velX * D_800EC0D0_kakeruParams.jusp3) / 100;
-    D_800EC2A0_player.velZ = (D_800EC2A0_player.velZ * D_800EC0D0_kakeruParams.jusp3) / 100;
+    D_800EC2A0_player.prevVelX = (D_800EC2A0_player.prevVelX * D_800EC0D0_kakeruParams.jusp3) / 100;
+    D_800EC2A0_player.prevVelZ = (D_800EC2A0_player.prevVelZ * D_800EC0D0_kakeruParams.jusp3) / 100;
 }

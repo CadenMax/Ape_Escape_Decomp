@@ -39,7 +39,7 @@ s32 Gimmick_TriggerCamSEUpdate_8013DC5C(Actor *arg0) {
         if (v == 1) {
             arg0->unk12 = Sound_PlayLooped_800879B8(0, 0xB9);
             EventCam_Start_8004D3BC(arg0->unkC - 1);
-            D_800EC410.unk8100 = 7;
+            D_800EC410.freezeFlags = 7;
             D_800EC2F8 = -1;
             arg0->unk2 = v;
             arg0->unk6 = 0;

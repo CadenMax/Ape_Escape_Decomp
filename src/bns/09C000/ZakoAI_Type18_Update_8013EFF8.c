@@ -30,9 +30,9 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
     s32 phase;
     s32 frame;
 
-    other = &D_800E6A20_zako[actor->unkCA];
+    other = &D_800E6A20_zako[actor->parent];
     if (!((actor->flags.w >> 3) & 1)) {
-        actor->unkA0 = 0x32;
+        actor->shadowSize = 0x32;
         actor->turnSpeed = 0x44;
         actor->state = 1;
         actor->anim = 0;

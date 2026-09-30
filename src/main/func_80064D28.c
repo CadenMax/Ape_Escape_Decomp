@@ -7,6 +7,6 @@ extern Player D_800EC2A0_player;
 s32 func_80064D28(void) {
     s32 var_v0;
 
-    var_v0 = ((D_800EC2A0_player.dir.vx * D_800EC2A0_player.unk74.vx) + (D_800EC2A0_player.dir.vz * D_800EC2A0_player.unk74.vz)) / 4096;
+    var_v0 = ((D_800EC2A0_player.dir.vx * D_800EC2A0_player.targetDir.vx) + (D_800EC2A0_player.dir.vz * D_800EC2A0_player.targetDir.vz)) / 4096;
     return var_v0 >= 0xDDC;
 }

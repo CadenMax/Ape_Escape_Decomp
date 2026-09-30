@@ -62,18 +62,18 @@ void Player_UpdateSegment_80068244(void) {
     sp->unk48 = p;
     sp->unk4C = D_800F4EA0[c->heldGadget + 1].unk8;
     sp->unk50 = D_800F4EA0[c->heldGadget + 1].unkC;
-    c->unk128 = 0;
-    c->unk120 = 0;
+    c->velZ = 0;
+    c->velX = 0;
     c->velY = 0;
-    x = (c->unkC0 * (t = c->unkCC) + c->unkC6 * (u = 0x1000 - t)) / 4096;
+    x = (c->segAX * (t = c->segPos) + c->segBX * (u = 0x1000 - t)) / 4096;
     if (c->posX != x) {
         c->posX = (c->posX + x) / 2;
     }
-    x = (c->unkC2 * t + c->unkC8 * u) / 4096;
+    x = (c->segAY * t + c->segBY * u) / 4096;
     if (c->posY != x) {
         c->posY = (c->posY + x) / 2;
     }
-    x = (c->unkC4 * t + c->unkCA * u) / 4096;
+    x = (c->segAZ * t + c->segBZ * u) / 4096;
     if (c->posZ != x) {
         c->posZ = (c->posZ + x) / 2;
     }
@@ -90,8 +90,8 @@ void Player_UpdateSegment_80068244(void) {
         break;
     case 0x40:
     case 0x41:
-        s = D_800EC2A0_player.dir.vx * D_800EC2A0_player.unkD0.vx + D_800EC2A0_player.dir.vz * D_800EC2A0_player.unkD0.vz;
-        s = s / D_800EC2A0_player.unkCE;
+        s = D_800EC2A0_player.dir.vx * D_800EC2A0_player.segDir.vx + D_800EC2A0_player.dir.vz * D_800EC2A0_player.segDir.vz;
+        s = s / D_800EC2A0_player.segLen;
         s = (s * sp->unk64) >> 15;
         break;
     case 0x3F:
@@ -108,23 +108,23 @@ void Player_UpdateSegment_80068244(void) {
         Player_SetState_80064268(0x3D);
         break;
     }
-    D_800EC2A0_player.unkCC -= s;
-    D_800EC2A0_player.unkCC = (D_800EC2A0_player.unkCC < 0) ? 0 : ((D_800EC2A0_player.unkCC > 0x1000) ? 0x1000 : D_800EC2A0_player.unkCC);
+    D_800EC2A0_player.segPos -= s;
+    D_800EC2A0_player.segPos = (D_800EC2A0_player.segPos < 0) ? 0 : ((D_800EC2A0_player.segPos > 0x1000) ? 0x1000 : D_800EC2A0_player.segPos);
     Player_CheckTransitions_80064A38(D_800F4EA8);
     Player_CheckTransitions_80064A38(sp->unk4C);
     if ((sp->unk54 & sp->unk58 & 0xA) && (d = &D_800EC2A0_player)->state != 0x3D) {
         Player_SetState_80064268(0x35);
         if (D_800E5558 == 0) {
-            d->unk120 = 0;
-            d->unk128 = 0;
+            d->velX = 0;
+            d->velZ = 0;
         } else {
-            d->unk120 = d->dir.vx << 4;
-            d->unk128 = d->dir.vz << 4;
+            d->velX = d->dir.vx << 4;
+            d->velZ = d->dir.vz << 4;
         }
         D_800EC2A0_player.velY = 0xFFFC0000;
-        D_800EC2A0_player.unk118 = 0xFFFC0000;
-        *(s32 *)&D_800EC2A0_player.unk74 = *(s32 *)&D_800EC2A0_player.dir;
-        *(s32 *)&D_800EC2A0_player.unk74.vz = *(s32 *)&D_800EC2A0_player.dir.vz;
+        D_800EC2A0_player.prevVelY = 0xFFFC0000;
+        *(s32 *)&D_800EC2A0_player.targetDir = *(s32 *)&D_800EC2A0_player.dir;
+        *(s32 *)&D_800EC2A0_player.targetDir.vz = *(s32 *)&D_800EC2A0_player.dir.vz;
         Player_SetMode_8007B3D4(0);
     } else {
         d = &D_800EC2A0_player;

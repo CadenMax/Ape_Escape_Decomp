@@ -10,8 +10,8 @@ void Zako_OrbitHome_80055E8C(Zako *arg0, s16 arg1) {
     s16 x;
     s16 y;
 
-    x = arg0->homeX + ((func_8002FC40(arg0->unkAA) * arg0->unkA6) >> 12);
-    y = arg0->homeZ + ((func_8002FB70(arg0->unkAA) * arg0->unkA6) >> 12);
-    Zako_StepOrbitAngle_80055A08(arg0, arg0->unkDF);
+    x = arg0->homeX + ((func_8002FC40(arg0->orbitAngle) * arg0->areaRadius) >> 12);
+    y = arg0->homeZ + ((func_8002FB70(arg0->orbitAngle) * arg0->areaRadius) >> 12);
+    Zako_StepOrbitAngle_80055A08(arg0, arg0->orbitStep);
     Zako_WalkToXZ_80055AC0(arg0, x, y, arg1);
 }

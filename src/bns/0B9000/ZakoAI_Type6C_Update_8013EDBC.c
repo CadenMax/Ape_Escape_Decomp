@@ -50,7 +50,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *arg0) {
         ZakoAI_Type6C_Init_8013ECE8(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     ZakoAI_Type6C_UpdateBonePoints_8013E134(arg0);
     ZakoAI_Type6C_CheckHit_8013EB3C(arg0);
     switch (arg0->state) {
@@ -60,7 +60,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *arg0) {
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
             arg0->size = 15;
             arg0->velY = -0x70;
-            arg0->unkAA = 0;
+            arg0->orbitAngle = 0;
             ZakoAI_Type6C_StartLoopSE_8013E22C(arg0);
         }
         break;

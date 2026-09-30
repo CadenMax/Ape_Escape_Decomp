@@ -29,7 +29,7 @@ void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
         D_80143168 = 10;
         Obj_PlaySE_80055424(obj, 0xB7);
         Zako_DisableCollision_80051E54(obj);
-        ZakoAI_Type50_SpawnChipBurst_8013F354(obj, &D_800E6A20_zako[obj->unkCA]);
+        ZakoAI_Type50_SpawnChipBurst_8013F354(obj, &D_800E6A20_zako[obj->parent]);
         func_800A3820(&r, 0, 8);
         r.vx = (u16)obj->posX;
         r.vy = (u16)obj->posY - 0x80;

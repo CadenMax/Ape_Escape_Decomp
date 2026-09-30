@@ -22,7 +22,7 @@ s32 func_8004E464(s16 arg0, Box *arg1, Pos *arg2, s32 *arg3) {
     s32 z;
 
     *arg3 = 0;
-    if (D_800EC410.unk829E != 1) {
+    if (D_800EC410.queryMode != 1) {
     fail:
         return 0;
     }

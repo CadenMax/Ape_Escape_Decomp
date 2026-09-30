@@ -17,12 +17,12 @@ s32 func_80065A84(void) {
     s32 lim;
 
     if (PlayerCond_JumpPressed_80064B68() != 0) {
-        if (((D_800EC2A0_player.unk138 >> 12) == 1) && ((D_800EC2A0_player.contact >> 28) == 0xA)) {
+        if (((D_800EC2A0_player.area >> 12) == 1) && ((D_800EC2A0_player.contact >> 28) == 0xA)) {
             return 1;
         }
-        if (D_800EC2A0_player.unkEC >= 0) {
-            lim = D_800AF040[D_800EC2A0_player.unkEC].unkC;
-            return (abs(D_800EC2A0_player.unk106) <= lim) && (abs(D_800EC2A0_player.unk104) <= lim);
+        if (D_800EC2A0_player.surface >= 0) {
+            lim = D_800AF040[D_800EC2A0_player.surface].unkC;
+            return (abs(D_800EC2A0_player.slopeZ) <= lim) && (abs(D_800EC2A0_player.slopeX) <= lim);
         }
     }
     return 0;

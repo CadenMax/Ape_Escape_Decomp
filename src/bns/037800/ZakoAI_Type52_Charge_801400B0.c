@@ -8,7 +8,7 @@ extern void Obj_ApplyVelocity_80055510(Zako *);
 void ZakoAI_Type52_Charge_801400B0(Zako *e) {
     if (func_80056DE4(e, 0x50, 0, -10) != 0 || ZakoAI_Type52_PastFirstPathPoint_80140044(e) != 0) {
         e->state = 3;
-        e->unkAA = (u16)e->heading;
+        e->orbitAngle = (u16)e->heading;
         return;
     }
     e->velX = (e->dir.vx * ((s32)(s16)e->unkA8 >> 3)) >> 12;

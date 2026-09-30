@@ -16,6 +16,6 @@ void ZakoAI_Type37_SetAnim_8013D080(Zako *arg0, s16 arg1) {
         arg0->viewRadius = -0x14A;
         var_v0 = 0xA0;
 block_4:
-        arg0->unk44 = var_v0;
+        arg0->radius = var_v0;
     }
 }

@@ -49,14 +49,14 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
         return 0;
     }
     h = &D_800EC410;
-    n = h->unk8136;
+    n = h->clearStatus;
     if (n == 0 && h->monkeysCaught >= h->monkeysToCatch) {
         goto yes;
     }
-    if (n == 1 && h->monkeysCaught >= h->unk818E) {
+    if (n == 1 && h->monkeysCaught >= h->levelMonkeys) {
         goto yes;
     }
-    if (n == 2 && h->monkeysCaught >= h->unk818E) {
+    if (n == 2 && h->monkeysCaught >= h->levelMonkeys) {
         goto yes;
     }
     return 0;

@@ -36,7 +36,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
     case 'A':
         break;
     case 'M':
-        if (D_800EC2A0_player.unk58 == id) {
+        if (D_800EC2A0_player.floorObj == id) {
             u16 st = a->flags;
             if ((st & 0xF) == 1 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x60) {
                 a->flags = (st & 0x8000) | 2;

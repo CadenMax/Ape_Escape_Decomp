@@ -71,19 +71,19 @@ void SpecterFactory_TankRidden_8014085C(void) {
     s32 msk;
 
     a = D_800B4E84;
-    D_800EC2A0_player.groundY = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.unk104);
-    D_800EC2A0_player.velX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.unk108;
-    D_800EC2A0_player.velZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.unk110;
-    D_800EC2A0_player.unk13A = D_800EC2A0_player.unk138;
-    D_800EC2A0_player.unk138 = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
-    D_800EC2A0_player.unk128 = 0;
-    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.groundY = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
+    D_800EC2A0_player.prevVelX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.accelX;
+    D_800EC2A0_player.prevVelZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.accelZ;
+    D_800EC2A0_player.prevArea = D_800EC2A0_player.area;
+    D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
+    D_800EC2A0_player.velZ = 0;
+    D_800EC2A0_player.velX = 0;
     D_800EC2A0_player.stateFlags = 2;
-    D_800EC2A0_player.unk10C += 0x7000;
-    D_800EC2A0_player.velY = D_800EC2A0_player.unk118 = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.unk10C;
-    D_800EC2A0_player.unk110 = 0;
-    D_800EC2A0_player.unk10C = 0;
-    D_800EC2A0_player.unk108 = 0;
+    D_800EC2A0_player.accelY += 0x7000;
+    D_800EC2A0_player.velY = D_800EC2A0_player.prevVelY = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.accelY;
+    D_800EC2A0_player.accelZ = 0;
+    D_800EC2A0_player.accelY = 0;
+    D_800EC2A0_player.accelX = 0;
 
     if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC2A0_player.groundY <= D_800EC2A0_player.posY) {
         ang = (-D_800E53E0.stick.b[3] + D_800E53E0.stick.b[1]) / 4;
@@ -105,32 +105,32 @@ void SpecterFactory_TankRidden_8014085C(void) {
         v.vz = -(D_800E53E0.stick.b[3] + D_800E53E0.stick.b[1]) / 2;
         func_800300D0(&m, &v, &v);
         if (D_800EC410.unk815A != 0xB) {
-            D_800EC2A0_player.unk108 += v.vx << 10;
-            D_800EC2A0_player.unk110 += v.vz << 10;
+            D_800EC2A0_player.accelX += v.vx << 10;
+            D_800EC2A0_player.accelZ += v.vz << 10;
         }
     }
     v.vy = 0x200;
-    v.vx = -D_800EC2A0_player.unk104;
-    v.vz = -D_800EC2A0_player.unk106;
+    v.vx = -D_800EC2A0_player.slopeX;
+    v.vz = -D_800EC2A0_player.slopeZ;
     func_80030200(&v, &v);
-    v.vx = Math_StepToward_800463C4(D_800EC2A0_player.unk68.vx, v.vx, 0x40);
-    v.vy = Math_StepToward_800463C4(D_800EC2A0_player.unk68.vy, v.vy, 0x40);
-    v.vz = Math_StepToward_800463C4(D_800EC2A0_player.unk68.vz, v.vz, 0x40);
-    D_800EC2A0_player.unk120 += D_800EC2A0_player.unk108;
-    D_800EC2A0_player.velY += D_800EC2A0_player.unk10C;
-    D_800EC2A0_player.unk128 += D_800EC2A0_player.unk110;
-    D_800EC2A0_player.moveX = D_800EC2A0_player.unk120 / 4096;
+    v.vx = Math_StepToward_800463C4(D_800EC2A0_player.up.vx, v.vx, 0x40);
+    v.vy = Math_StepToward_800463C4(D_800EC2A0_player.up.vy, v.vy, 0x40);
+    v.vz = Math_StepToward_800463C4(D_800EC2A0_player.up.vz, v.vz, 0x40);
+    D_800EC2A0_player.velX += D_800EC2A0_player.accelX;
+    D_800EC2A0_player.velY += D_800EC2A0_player.accelY;
+    D_800EC2A0_player.velZ += D_800EC2A0_player.accelZ;
+    D_800EC2A0_player.moveX = D_800EC2A0_player.velX / 4096;
     D_800EC2A0_player.moveY = D_800EC2A0_player.velY / 4096;
-    D_800EC2A0_player.moveZ = D_800EC2A0_player.unk128 / 4096;
-    D_800EC2A0_player.unk108 = D_800EC2A0_player.unk120 - (D_800EC2A0_player.moveX << 12);
-    D_800EC2A0_player.unk10C = D_800EC2A0_player.velY - (D_800EC2A0_player.moveY << 12);
-    D_800EC2A0_player.unk110 = D_800EC2A0_player.unk128 - (D_800EC2A0_player.moveZ << 12);
-    D_800EC2A0_player.velX = D_800EC2A0_player.moveX;
-    D_800EC2A0_player.velZ = D_800EC2A0_player.moveZ;
-    D_800EC2A0_player.unk118 = D_800EC2A0_player.moveY;
-    func_80030200(&v, &D_800EC2A0_player.unk68);
+    D_800EC2A0_player.moveZ = D_800EC2A0_player.velZ / 4096;
+    D_800EC2A0_player.accelX = D_800EC2A0_player.velX - (D_800EC2A0_player.moveX << 12);
+    D_800EC2A0_player.accelY = D_800EC2A0_player.velY - (D_800EC2A0_player.moveY << 12);
+    D_800EC2A0_player.accelZ = D_800EC2A0_player.velZ - (D_800EC2A0_player.moveZ << 12);
+    D_800EC2A0_player.prevVelX = D_800EC2A0_player.moveX;
+    D_800EC2A0_player.prevVelZ = D_800EC2A0_player.moveZ;
+    D_800EC2A0_player.prevVelY = D_800EC2A0_player.moveY;
+    func_80030200(&v, &D_800EC2A0_player.up);
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
-        Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.unk68, a->boneMats, 0);
+        Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.up, a->boneMats, 0);
         a->posX = D_800EC2A0_player.posX;
         a->posY = D_800EC2A0_player.posY;
         a->posZ = D_800EC2A0_player.posZ;

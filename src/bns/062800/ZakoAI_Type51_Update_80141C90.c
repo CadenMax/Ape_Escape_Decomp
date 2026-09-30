@@ -10,7 +10,7 @@ extern void Zako_TurnToPlayer_8005698C(Zako *);
 
 void ZakoAI_Type51_Update_80141C90(Zako *arg0) {
     if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->unkA0 = 0x64;
+        arg0->shadowSize = 0x64;
         arg0->turnSpeed = 0x5B;
         arg0->flags.w = (arg0->flags.w & ~0x1000) | 0x200;
         if (arg0->pathLen != 0) {
@@ -25,7 +25,7 @@ void ZakoAI_Type51_Update_80141C90(Zako *arg0) {
         Zako_Kill_80051EB8(arg0, 0);
         return;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (arg0->pathLen == 0) {
         Zako_TurnToPlayer_8005698C(arg0);
     }

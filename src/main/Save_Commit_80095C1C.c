@@ -43,7 +43,7 @@ s32 Save_Commit_80095C1C(void) {
     u8 *src;
 
     D_800E00D8.unk0 = Level_FirstRoom_8009772C(D_800EC410.level);
-    D_800E00D8.unk710 = D_800EC410.unk8160;
+    D_800E00D8.unk710 = D_800EC410.gameOvers;
     Save_PackHeader_80095E24();
 
     D_800E00D8.unk668 = D_800DFE90;

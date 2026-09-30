@@ -19,16 +19,16 @@ extern void Collision_Set_80071EA4(s32, UnkStruct *, Zako *);
 extern void Zako_SpawnType_80056BE4(s32, void *, s32);
 
 void ZakoAI_Type01_Init_8013E320(Zako *arg0) {
-    arg0->unkA0 = 0x12C;
-    arg0->unk44 = 0x12C;
+    arg0->shadowSize = 0x12C;
+    arg0->radius = 0x12C;
     arg0->viewRadius = 0x258;
-    arg0->unk4A = -0x4000;
+    arg0->collFlags = -0x4000;
     arg0->turnSpeed = 0x16;
     arg0->life = 3;
     D_80141158 = 0;
-    arg0->unk48 = 0;
+    arg0->attack = 0;
     arg0->flags.w = (arg0->flags.w & ~0x1000) | 0x200;
-    Zako_PlaceRandomAroundHome_80056D00(arg0, arg0->unkA6);
+    Zako_PlaceRandomAroundHome_80056D00(arg0, arg0->areaRadius);
     D_8014115C = 0x3E8;
     arg0->unkA8 = 0;
     D_80141168.unk20 = 0xA0;

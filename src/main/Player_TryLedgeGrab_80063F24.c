@@ -44,7 +44,7 @@ void Player_TryLedgeGrab_80063F24(void) {
     if ((D_800EC2A0_player.contact >> 28) == 8) {
         return;
     }
-    switch (D_800EC410.unk8158) {
+    switch (D_800EC410.playerMode) {
     case 1:
     case 3:
     case 5:
@@ -78,18 +78,18 @@ void Player_TryLedgeGrab_80063F24(void) {
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xC0) {
         return;
     }
-    D_800EC410.unk829E = 1;
+    D_800EC410.queryMode = 1;
     h = Ground_HeightAt_800433D0(D_800EC2A0_player.posX + dir.vx / 32, D_800EC2A0_player.posY - 0x100,
-                      D_800EC2A0_player.posZ + dir.vz / 32, &D_800EC2A0_player.unk104);
+                      D_800EC2A0_player.posZ + dir.vz / 32, &D_800EC2A0_player.slopeX);
     box.x = D_800EC2A0_player.posX + dir.vx / 32;
     box.y = D_800EC2A0_player.posY - 0x100;
     box.z = D_800EC2A0_player.posZ + dir.vz / 32;
-    box.w = D_800EC2A0_player.unk44;
+    box.w = D_800EC2A0_player.radius;
     box.h = D_800EC2A0_player.height;
     if (D_800EC2A0_player.posY - h < 0x81 || D_800EC2A0_player.posY - h >= 0x100) {
         return;
     }
-    if (*(s32 *)&D_800EC2A0_player.unk104 != 0) {
+    if (*(s32 *)&D_800EC2A0_player.slopeX != 0) {
         return;
     }
     if (sp->unk0 < 0) {

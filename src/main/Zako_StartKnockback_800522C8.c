@@ -23,15 +23,15 @@ void Zako_StartKnockback_800522C8(Zako *arg0, void *arg1, s32 arg2, s16 arg3) {
         arg0->velZ = -arg2;
         arg0->velY = 0;
         arg0->velX = 0;
-        arg0->unkDA = arg3;
-        arg0->unkD8 = arg2 * 8;
+        arg0->kbSlideDecel = arg3;
+        arg0->kbSlide = arg2 * 8;
         break;
     }
     Matrix_FromDirXZ_80014824(arg1, &sp18);
     func_800300D0(&sp18, (SVECTOR *)&arg0->velX, (SVECTOR *)&arg0->velX);
     Obj_TurnToward_8005687C(arg0, D_800EC2A0_player.posX - arg0->posX, D_800EC2A0_player.posZ - arg0->posZ, 0, 0x1000);
     arg0->hitFlash = 0x14;
-    arg0->unk85 = 0;
+    arg0->kbFrames = 0;
     arg0->flags.w = arg0->flags.w & ~0x400;
     arg0->flags.w = arg0->flags.w & ~0x20;
     arg0->flags.w = arg0->flags.w & ~0x100000;

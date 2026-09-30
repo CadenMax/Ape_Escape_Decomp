@@ -31,14 +31,14 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
 
     if (!((obj->flags.w >> 3) & 1)) {
         obj->turnSpeed = 0x16;
-        obj->unk44 = 0xC8;
+        obj->radius = 0xC8;
         obj->viewRadius = 0x190;
         obj->weight = 0xA;
-        obj->unkA0 = 0;
+        obj->shadowSize = 0;
         obj->flags.w &= ~0x1000;
         obj->life = 0x14;
         obj->flags.w |= 0x2000;
-        obj->unk74 = func_80057160(obj, 1, 1);
+        obj->attach0 = func_80057160(obj, 1, 1);
         Zako_SpawnType_80056BE4(0x3B, 0, obj->slot);
         obj->state = 1;
         obj->anim = 0;
@@ -46,7 +46,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         obj->unkDE = 0;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     ZakoAI_Type36_CheckSignal_8013FB40(obj);
     switch (obj->state) {
     case 1:
@@ -79,7 +79,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         }
         break;
     case 3:
-        obj->unk5E = 1;
+        obj->status = 1;
         if (D_800EC410.frame % 40 < 5) {
             v.vx = (u16)obj->posX + (RAND1() - 0x80) * 2;
             v.vy = (u16)obj->posY - RAND1() - 0x64;

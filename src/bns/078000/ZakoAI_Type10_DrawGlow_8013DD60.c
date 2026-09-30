@@ -13,7 +13,7 @@ void ZakoAI_Type10_DrawGlow_8013DD60(Zako *arg0) {
     Vec3s sp10;
     Vec3s *temp;
 
-    temp = (Vec3s *)arg0->unk74;
+    temp = (Vec3s *)arg0->attach0;
     sp10.x = temp->x;
     sp10.y = temp->y + 0xDC;
     sp10.z = temp->z;

@@ -18,7 +18,7 @@ extern void Player_Damage_8005E720(s32);
 void PlayerAct_Land_800667D0(void) {
     if (D_800EC2A0_player.state == 0x45) {
         func_8006BFE4();
-        if ((s16)D_800EC2A0_player.unkFC >= 6) {
+        if ((s16)D_800EC2A0_player.fallFrames >= 6) {
             Player_Damage_8005E720(1);
             Pad_Vibrate_8001418C(1, 0xF0, 8);
             Player_SetState_80064268(0x18);
@@ -28,10 +28,10 @@ void PlayerAct_Land_800667D0(void) {
             Pad_Vibrate_8001418C(0, 1, 2);
             Sound_PlaySE_800878D0(0x42);
         }
-    } else if ((s16)D_800EC2A0_player.unkFC >= 6) {
+    } else if ((s16)D_800EC2A0_player.fallFrames >= 6) {
         Player_Damage_8005E720(1);
         Pad_Vibrate_8001418C(1, 0xF0, 8);
-        D_800EC2A0_player.unkFE = 0x3C;
+        D_800EC2A0_player.squashTimer = 0x3C;
         func_8006BFE4();
         Player_SetState_80064268(0x4B);
         func_800689CC(9);

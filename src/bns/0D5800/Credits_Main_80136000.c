@@ -66,7 +66,7 @@ s32 Credits_Main_80136000(void) {
     p->draw.g0 = 0;
     p->draw.b0 = 0;
     D_800EC410.bufIdx = 0;
-    D_800EC410.unk82C2 |= 2;
+    D_800EC410.debugText |= 2;
     Credits_Init_80136590();
     Credits_ClearParticles_80136E58();
     Credits_InitMesh_80137374();

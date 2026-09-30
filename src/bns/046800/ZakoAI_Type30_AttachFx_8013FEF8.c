@@ -13,7 +13,7 @@ void ZakoAI_Type30_AttachFx_8013FEF8(Zako *arg0) {
     Vec3s sp10;
     Vec3s *pos;
 
-    pos = (Vec3s *)arg0->unk74;
+    pos = (Vec3s *)arg0->attach0;
     sp10.x = pos->x;
     sp10.y = pos->y + 0xDC;
     sp10.z = pos->z;

@@ -12,7 +12,7 @@ void func_80053460(Zako *arg0) {
     temp_v1 = arg0->flags.w;
     if ((temp_v1 >> 0x14) & 1) {
         arg0->flags.w = temp_v1 & 0xFFEFFFFF;
-        arg0->unk44 = 0x5A;
+        arg0->radius = 0x5A;
         arg0->viewRadius = 0xE4;
         if ((Zako_SeesPlayer_800567D8(arg0, 0x5A, 0xB50, 0x600) != 0) && (arg0->type == 0x49)) {
             arg0->state = 0xA;

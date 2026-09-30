@@ -185,9 +185,9 @@ s32 Collision_UpdateAttack_800780E8(s32 type, Node *self) {
     }
     if (mode != 0) {
         if (type == 7) {
-            D_800EC410.unk829E = 2;
+            D_800EC410.queryMode = 2;
         } else {
-            D_800EC410.unk829E = 1;
+            D_800EC410.queryMode = 1;
         }
         sv.vx = x = self->unk4->unk0;
         sv.vy = self->unk4->unk4 + self->unk4->unk20;
@@ -210,7 +210,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, Node *self) {
                 }
             }
         }
-        D_800EC410.unk829E = 0;
+        D_800EC410.queryMode = 0;
     }
     return 0;
 }

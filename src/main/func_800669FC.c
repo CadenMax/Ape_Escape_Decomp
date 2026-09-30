@@ -10,12 +10,12 @@ s32 func_800669FC(s32 arg0) {
     s32 dz;
     s32 len;
 
-    dx = (D_800EC2A0_player.unk120 - D_800EC2A0_player.velX) / 64;
-    dz = (D_800EC2A0_player.unk128 - D_800EC2A0_player.velZ) / 64;
+    dx = (D_800EC2A0_player.velX - D_800EC2A0_player.prevVelX) / 64;
+    dz = (D_800EC2A0_player.velZ - D_800EC2A0_player.prevVelZ) / 64;
     len = Vec_Length_80046638(dx, 0, dz) * 64;
     if (arg0 < len) {
-        D_800EC2A0_player.unk120 = D_800EC2A0_player.velX + (dx * arg0) / (len / 64);
-        D_800EC2A0_player.unk128 = D_800EC2A0_player.velZ + (dz * arg0) / (len / 64);
+        D_800EC2A0_player.velX = D_800EC2A0_player.prevVelX + (dx * arg0) / (len / 64);
+        D_800EC2A0_player.velZ = D_800EC2A0_player.prevVelZ + (dz * arg0) / (len / 64);
         return len;
     }
     return 0;

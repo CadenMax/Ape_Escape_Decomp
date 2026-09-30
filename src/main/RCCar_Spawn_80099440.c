@@ -28,8 +28,8 @@ void RCCar_Spawn_80099440(s32 arg0, s32 arg1, s32 arg2) {
         p->moveY = 0;
         p->moveZ = 0;
         p->dir = D_800EC2A0_player.dir;
-        p->up = D_800EC2A0_player.unk68;
-        p->unk44 = 0x40;
+        p->up = D_800EC2A0_player.up;
+        p->radius = 0x40;
         p->height = 0x40;
         p->contact = 0;
         Collision_Set_80071EA4(2, &p->posX, p);

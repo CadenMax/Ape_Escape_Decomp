@@ -28,7 +28,7 @@ s32 Level_StoreProgress_80096EEC(void) {
     for (i = 0; i < 8; i++) {
         D_800DFEC0[idx].unk0[i] = D_800EC410.savedMonkeyStates[i];
     }
-    for (i = 0; i < D_800EC410.unk8130; i++) {
+    for (i = 0; i < D_800EC410.roomCount; i++) {
         for (j = 0; j < 8; j++) {
             D_800DF8E0[Level_FirstRoom_8009772C(D_800EC410.level) + i][j] = D_800DFEC0[i].unk0[j];
         }

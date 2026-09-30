@@ -41,7 +41,7 @@ void Camera_UpdateLook_80048474(CameraActor *arg0) {
             if (D_800EC410.room == 0x13 || D_800EC410.room == 0x24) {
                 Camera_DenyViewChange_800489AC();
             } else {
-                state = D_800EC410.unk8158;
+                state = D_800EC410.playerMode;
                 if (state != 1) {
                     if (state != 0 && state < 4) {
                         Camera_DenyViewChange_800489AC();
@@ -89,7 +89,7 @@ void Camera_UpdateLook_80048474(CameraActor *arg0) {
             if (D_800E6990_cameraCtl.slingshotAim == 1) {
                 Camera_EndSlingshotAim_8004B530();
             } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.locked == 0 &&
-                       D_800E6990_cameraCtl.forced == 0 && D_800EC410.unk8158 != 1 &&
+                       D_800E6990_cameraCtl.forced == 0 && D_800EC410.playerMode != 1 &&
                        Game_PlayerInControl_8005DCA8() != 0) {
                 ent = &D_800B4E00_cameras[D_800E6990_cameraCtl.followCam];
                 if (ent->recenterTimer < 0xF) {

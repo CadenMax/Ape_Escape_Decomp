@@ -13,7 +13,7 @@ void ZakoAI_Type30_AttachFx_801401E8(Zako *arg0) {
     SVECTOR sp10;
     Unk801401E8 *p;
 
-    p = (Unk801401E8 *)arg0->unk74;
+    p = (Unk801401E8 *)arg0->attach0;
     sp10.vx = p->unk0;
     sp10.vy = p->unk2 + 0xDC;
     sp10.vz = p->unk4;

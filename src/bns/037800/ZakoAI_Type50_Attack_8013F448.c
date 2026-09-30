@@ -17,7 +17,7 @@ void ZakoAI_Type50_Attack_8013F448(Zako *arg0, Zako *arg1, s32 arg2, s32 arg3) {
             sp20.vx = (u16)arg0->posX;
             sp20.vy = (u16)arg0->posY - 0x12C;
             sp20.vz = (u16)arg0->posZ;
-            Zako_AddHitSphereNear_80058240(arg0, (u16)arg0->unk44 + 0x64, sp20.vx, sp20.vy, sp20.vz, 1, 0x203);
+            Zako_AddHitSphereNear_80058240(arg0, (u16)arg0->radius + 0x64, sp20.vx, sp20.vy, sp20.vz, 1, 0x203);
         }
         if (arg1->state == 8) {
             if (temp == 0x1B || temp == 0x2A || temp == 0x3B || temp == 0x4A) {

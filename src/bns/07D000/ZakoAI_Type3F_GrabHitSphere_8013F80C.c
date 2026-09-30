@@ -7,7 +7,7 @@ extern void func_80058344(Zako *, s32, s32);
 void ZakoAI_Type3F_GrabHitSphere_8013F80C(Zako *arg0) {
     s32 temp_s0;
 
-    temp_s0 = arg0->unk74;
+    temp_s0 = arg0->attach0;
     func_8006E614(temp_s0, 0xC8, 4, 0x645050);
     func_80058344(arg0, temp_s0, 0xC8);
 }

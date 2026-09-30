@@ -73,7 +73,7 @@ s32 SpecterLand_RideInit_8013FC00(s32 arg0) {
     D_801434C8.unk2 = 0;
     if ((D_800EC410.room == 0x49) || (D_800EC410.room == 0x4A) ||
         ((D_800EC410.room == 0x4B) && (D_800EC410.entrance == 0))) {
-        D_800EC410.unk8158 = 2;
+        D_800EC410.playerMode = 2;
         if (D_801434C0.unk0 < 0) {
             D_801434C0.unk0 = func_80088590(0, 0x50AD);
             D_801434C0.unk2 = 1;
@@ -85,7 +85,7 @@ s32 SpecterLand_RideInit_8013FC00(s32 arg0) {
     }
     D_801434CC = 0;
     D_801434CE = 0;
-    D_800EC410.roomObjs[arg0].unk32 = D_800EC410.roomObjs[arg0].unkC;
+    D_800EC410.roomObjs[arg0].unk32 = D_800EC410.roomObjs[arg0].phase;
     D_801434D0 = 0;
     D_800EC410.roomObjs[arg0].unk34 = 0;
     D_801434D2 = 0;

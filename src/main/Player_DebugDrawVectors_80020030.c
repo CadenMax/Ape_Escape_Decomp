@@ -39,8 +39,8 @@ void Player_DebugDrawVectors_80020030(void) {
     gte_ldv0(&v);
     gte_rtps();
     gte_stsxy(&p->x0);
-    v.vx += D_800EC2A0_player.unk74.vx >> 3;
-    v.vz += D_800EC2A0_player.unk74.vz >> 3;
+    v.vx += D_800EC2A0_player.targetDir.vx >> 3;
+    v.vz += D_800EC2A0_player.targetDir.vz >> 3;
     gte_ldv0(&v);
     gte_rtps();
     gte_stsxy(&p->x1);

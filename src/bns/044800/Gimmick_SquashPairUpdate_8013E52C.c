@@ -46,7 +46,7 @@ s32 Gimmick_SquashPairUpdate_8013E52C(SpawnEntry *arg0) {
         }
     common:
         if (a->model >= 0) {
-            D_800B4E24[a->model].unk18 = arg0->unk6;
+            D_800B4E24[a->model].frame = arg0->unk6;
         }
         a->sizeY = ((0x2000 - (s16)arg0->unk6) * a->baseY) / 0x2000;
         b->sizeY = ((0x2000 - (s16)arg0->unk6) * b->baseY) / 0x2000;

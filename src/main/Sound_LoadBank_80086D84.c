@@ -86,19 +86,19 @@ s32 Sound_LoadBank_80086D84(s32 arg0) {
         D_800BF730_sound.unk4 = -1;
         D_800BF730_sound.unk6 = -1;
         D_800BF730_sound.unk16 = -1;
-        D_800EC410.unk8234 = ov;
+        D_800EC410.soundFile = ov;
         ov->unk14 += (s32)ov;
         ov->unk18 += (s32)ov;
         ov->unk1C += (s32)ov;
         ov->unk20 += (s32)ov;
         ov->unk24 += (s32)ov;
-        D_800EC410.unk8238 = ov->unk1C;
+        D_800EC410.bgmSeq = ov->unk1C;
         handle = Snd_OpenBank_800A1B3C(ov->unk20, ov->unk14, 0x41810);
         while (Snd_IsDmaBusy_800A1D88() != 0) {
         }
         D_800BF732.unk0 = handle;
-        if (((Overlay *)D_800EC410.unk8234)->unk4 != 0) {
-            handle = Snd_OpenBank_800A1B3C(((Overlay *)D_800EC410.unk8234)->unk24, ((Overlay *)D_800EC410.unk8234)->unk18, 0x69010);
+        if (((Overlay *)D_800EC410.soundFile)->unk4 != 0) {
+            handle = Snd_OpenBank_800A1B3C(((Overlay *)D_800EC410.soundFile)->unk24, ((Overlay *)D_800EC410.soundFile)->unk18, 0x69010);
             while (Snd_IsDmaBusy_800A1D88() != 0) {
             }
             D_800BF734.unk0 = handle;

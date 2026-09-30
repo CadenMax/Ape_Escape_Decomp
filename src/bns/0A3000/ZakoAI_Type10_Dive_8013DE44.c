@@ -32,7 +32,7 @@ void ZakoAI_Type10_Dive_8013DE44(Zako *arg0) {
         arg0->flags.w = (arg0->flags.w & 0xFF3FFFFF) | 0x800000;
         func_80030200(vec, vec);
         Obj_ApplyVelocity_80055510(arg0);
-        arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, (s16) (arg0->unk44 + 0x32), (s16) arg0->posX, (s16) (arg0->posY - 0x1E), (s16) arg0->posZ, 0x401, 0x103);
+        arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, (s16) (arg0->radius + 0x32), (s16) arg0->posX, (s16) (arg0->posY - 0x1E), (s16) arg0->posZ, 0x401, 0x103);
     }
     if (Zako_GetGroundY_80056C78(arg0, 0, 0, 0) < arg0->posY) {
         ZakoAI_Type10_StartReturn_8013DC88(arg0);

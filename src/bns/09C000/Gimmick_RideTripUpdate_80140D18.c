@@ -45,7 +45,7 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
     switch (e->unk2) {
     case 0:
         if (D_800EC2F8 == idx) {
-            D_800EC410.unk8158 = 2;
+            D_800EC410.playerMode = 2;
             s->unk36 = 0;
             s->flags = (s->flags & 0xFFF0) | 2;
             e->unk2 = 1;

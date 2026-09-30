@@ -19,6 +19,6 @@ s32 ZakoAI_Type14_ExplosionStep_8013EC28(Zako *arg0, s32 arg1, s32 arg2) {
     rot.x = arg0->rootTrans[0];
     rot.y = arg0->rootTrans[1];
     rot.z = arg0->rootTrans[2];
-    Zako_AddHitSphereNear_80058240(arg0, (s16)((arg2 * 0x118) / arg1), rot.x, rot.y, rot.z, arg0->unk48, arg0->unk4A);
+    Zako_AddHitSphereNear_80058240(arg0, (s16)((arg2 * 0x118) / arg1), rot.x, rot.y, rot.z, arg0->attack, arg0->collFlags);
     return arg2 == arg1;
 }

@@ -33,7 +33,7 @@ s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
         left = ((range - dist) << 12) / (range - 0x800);
         right = left;
     }
-    if (D_800EC410.unk8142 != 0) {
+    if (D_800EC410.stereo != 0) {
         sp20 = D_800EC410.cameraEye;
         sp10.vx = pos->vx - sp20.vx;
         sp10.vy = 0;

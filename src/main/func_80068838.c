@@ -81,15 +81,15 @@ void func_80068838(void) {
     scr->unk50 = D_800B4E30->unkC;
     D_800EC2A0_player.animData = D_800B4E30->unk0;
     D_800EC2A0_player.animFrame++;
-    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.velX = 0;
     D_800EC2A0_player.velY = 0;
-    D_800EC2A0_player.unk128 = 0;
+    D_800EC2A0_player.velZ = 0;
     Player_CheckTransitions_80064A38(arg);
     D_800B4E30->unk34 = D_800EC2A0_player.posX;
     D_800B4E30->unk38 = D_800EC2A0_player.posY;
     D_800B4E30->unk3C = D_800EC2A0_player.posZ;
     D_800B4E30->unk6C = D_800EC2A0_player.animFrame;
-    Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.unk68, D_800B4E30->unk24, 1);
+    Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.up, D_800B4E30->unk24, 1);
     Model_PoseBones_800157A0((Unk6A20 *)((u8 *)D_800B4E30 + 0x10), 1);
     Model_ProjectVerts_80016A80((Unk6A20 *)((u8 *)D_800B4E30 + 0x10));
     Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, (s32 *)D_800E7DC0,

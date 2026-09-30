@@ -25,8 +25,8 @@ void ZakoAI_Type6A_SwingHitSpheres_8013EC88(Zako *arg0) {
         return;
     }
 
-    a = ((SVECTOR *)arg0->unk74);
-    b = ((SVECTOR *)arg0->unk78);
+    a = ((SVECTOR *)arg0->attach0);
+    b = ((SVECTOR *)arg0->attach1);
     sp20.vx = (arg0->posX + a->vx) / 2;
     sp20.vy = a->vy;
     sp20.vz = (arg0->posZ + a->vz) / 2;

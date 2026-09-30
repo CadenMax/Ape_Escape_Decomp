@@ -36,7 +36,7 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
         ZakoAI_Type05Init_80053E1C(o);
         o->flags.w |= 8;
     }
-    func_80058154(o, o->unk44);
+    func_80058154(o, o->radius);
     if (func_80053C34(o) != 0)
         return;
     switch (o->state) {

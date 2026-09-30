@@ -25,11 +25,11 @@ void ZakoAI_Type59_Update_8013E340(Zako *obj) {
     s32 t;
 
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unkA0 = 0x3C;
+        obj->shadowSize = 0x3C;
         obj->turnSpeed = 0x5B;
-        obj->unk44 = 100;
-        obj->unk4A = -0x3EFF;
-        obj->unk48 = 0;
+        obj->radius = 100;
+        obj->collFlags = -0x3EFF;
+        obj->attack = 0;
         obj->posY = obj->homeY - 0xD7;
         obj->flags.w |= 0x200;
         obj->anim = 0;
@@ -44,7 +44,7 @@ void ZakoAI_Type59_Update_8013E340(Zako *obj) {
         Obj_Countdown_800558AC(obj, 0);
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     if (obj->countdown != 0) {
         obj->countdown--;
     } else {

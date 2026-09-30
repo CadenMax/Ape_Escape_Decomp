@@ -29,14 +29,14 @@ void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
         ZakoAI_Type07_Init_8013DA40();
         e->flags.w |= 8;
     }
-    func_80058154(e, e->unk44);
-    if (e->unkCF == 4) {
+    func_80058154(e, e->radius);
+    if (e->monkeySignal == 4) {
         ZakoAI_Type07_RemoveBackTarget_8013D81C(e);
-        e->unkCF = 0;
+        e->monkeySignal = 0;
         return;
     }
     if (D_80140BC0 == 0) {
-        e->unk5E = 1;
+        e->status = 1;
     }
     switch (e->state) {
     case 1:

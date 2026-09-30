@@ -63,7 +63,7 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
         D_800F4E70.unk20 &= ~4;
         return 0;
     }
-    if (D_800EC410.unk818E > 0) {
+    if (D_800EC410.levelMonkeys > 0) {
         Hud_DrawMonkeyIcons_8005F310(0x136, vol + 0xD0);
     }
     return 0;

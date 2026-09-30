@@ -6,9 +6,9 @@ extern void Sound_FreeLoopSlot_800881F8(s32);
 void ZakoAI_Type19_StopLoopSE_80140EDC(Zako *arg0) {
     s8 temp;
 
-    temp = arg0->unk7C;
+    temp = arg0->loopSE;
     if (temp != -1) {
         Sound_FreeLoopSlot_800881F8(temp);
     }
-    arg0->unk7C = -1;
+    arg0->loopSE = -1;
 }

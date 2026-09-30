@@ -27,7 +27,7 @@ s32 ZakoAI_Type09_SpinSlide_8013D3B4(Zako *arg0) {
         Obj_ApplyVelocity_80055510(arg0);
     }
     temp_v1 = (arg0->heading + 0x16) % 0x1000;
-    temp_v0 = arg0->unkAA - 0x1000;
+    temp_v0 = arg0->orbitAngle - 0x1000;
     temp_a1_2 = temp_v1 - temp_v0;
     if ((u32) (((temp_a1_2 + 0x800) % 0x1000) - 0x2AA) >= 0xAACU) {
         arg0->heading = temp_v1;

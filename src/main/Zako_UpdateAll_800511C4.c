@@ -47,8 +47,8 @@ void Zako_UpdateAll_800511C4(void) {
         if (!((p->flags.w >> 4) & 1)) {
             continue;
         }
-        if (p->unk70 != 0xFFFF) {
-            D_800F4410.unk298 = p->unk70;
+        if (p->roomObj != 0xFFFF) {
+            D_800F4410.unk298 = p->roomObj;
         }
         p->flags.w &= ~0x100;
         p->animFrame++;

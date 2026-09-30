@@ -49,7 +49,7 @@ s32 Collision_ShapeSegment_80076EE0(StructA *arg0, StructB *arg1) {
         return 0;
     }
     limB = 0x40;
-    if (D_800EC410.unk8158 == 6 && D_800B21A8 == D_800B21A6) {
+    if (D_800EC410.playerMode == 6 && D_800B21A8 == D_800B21A6) {
         D_800EC2F8 = D_800B21A6;
         Player_SetSegment_80066EEC(arg0, &arg0->x1);
         return 0;

@@ -57,7 +57,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *arg0) {
         ZakoAI_Type3C_Init_8013E930(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (arg0->kbMode != 0) {
         return;
     }

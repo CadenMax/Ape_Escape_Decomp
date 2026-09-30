@@ -30,7 +30,7 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
         entity->flags.w |= 8;
     }
 
-    func_80058154(entity, entity->unk44);
+    func_80058154(entity, entity->radius);
 
     if (((entity->flags.w >> 20) & 1) != 0) {
         ZakoAI_Type67_Split_8013D2DC(entity);
@@ -41,7 +41,7 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
 
     switch (entity->state) {
     case 1:
-        if (Zako_IsPlayerOutOfRange_8005656C(entity, entity->homeX, entity->posY, entity->homeZ, entity->unkA4) == 0) {
+        if (Zako_IsPlayerOutOfRange_8005656C(entity, entity->homeX, entity->posY, entity->homeZ, entity->searchRadius) == 0) {
             Zako_ChasePlayer_80055C20(entity, 0xE);
         } else {
             Zako_Wander_80055DE0(entity, 0xE, 0);
@@ -55,9 +55,9 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
                 Obj_Countdown_800558AC(entity, 0x3C);
             }
         } else {
-            entity->hit[0] = Zako_AddHitSphereNear_80058240(entity, entity->unk44 + 0x32, entity->posX,
+            entity->hit[0] = Zako_AddHitSphereNear_80058240(entity, entity->radius + 0x32, entity->posX,
                                           entity->posY - (entity->viewRadius >> 1), entity->posZ,
-                                          entity->unk48, entity->unk4A);
+                                          entity->attack, entity->collFlags);
         }
         break;
     case 3:

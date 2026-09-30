@@ -40,7 +40,7 @@ s32 Gimmick_CountCutsceneUpdate_80141D94(Actor *arg0) {
         if (state < 5) {
             if (state >= 0) {
                 a = &D_800EC410.spawnEntries[arg0->unk12];
-                if (a->count >= arg0->unkE && D_800EC410.unk8158 == 0) {
+                if (a->count >= arg0->unkE && D_800EC410.playerMode == 0) {
                     t1 = arg0->unk10;
                     arg0->unk2 = 4;
                     arg0->unk6 = 0;

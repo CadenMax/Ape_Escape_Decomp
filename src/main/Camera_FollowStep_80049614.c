@@ -117,7 +117,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             ofsB = -0xDC;
             dist = 0x26C;
         }
-        if (D_800EC410.unk8158 == 10) {
+        if (D_800EC410.playerMode == 10) {
             dist = 0x2F8;
             ofsA = -0x32;
             ofsB = -0x64;
@@ -159,7 +159,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         } else {
             m = 1;
         }
-    } else if (cam->stillFrames >= 0x12 && sc->unk78 < 0xF3C && D_800EC410.unk8158 != 10) {
+    } else if (cam->stillFrames >= 0x12 && sc->unk78 < 0xF3C && D_800EC410.playerMode != 10) {
         k = cam->stillFrames - 0x12;
         if (k > 0) {
             if (k < 0x31) {
@@ -186,7 +186,7 @@ skip:
     if (cam->recenterTimer != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x80) {
         cam->dist += dist - 0x80;
         cam->dist /= 2;
-    } else if (D_800EC410.unk8158 == 10) {
+    } else if (D_800EC410.playerMode == 10) {
         cam->dist = (cam->dist * 7 + dist) / 8;
     } else {
         if (cam->dist > dist + 0x100) {
@@ -346,7 +346,7 @@ skip:
     if (cam->swingTimer == 0 && cam->baseDist < 0x460 && cam->clearFrames >= 0xD) {
         cam->baseDist = (cam->baseDist * 3 + 0x460) / 4;
     }
-    if (!(D_800EC410.unk8100 & 1) && cam->swingTimer == 0) {
+    if (!(D_800EC410.freezeFlags & 1) && cam->swingTimer == 0) {
         sc->unk0 += sc->unk68 * 3 / 2;
         sc->unk4 += sc->unk70 * 3 / 2;
     }

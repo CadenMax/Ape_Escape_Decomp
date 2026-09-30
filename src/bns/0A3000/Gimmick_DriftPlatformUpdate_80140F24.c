@@ -100,11 +100,11 @@ s32 Gimmick_DriftPlatformUpdate_80140F24(Ctrl *p) {
             D_800B4E24[e->model].posX = e->x;
             D_800B4E24[e->model].posZ = e->z;
         }
-        if (D_800EC2A0_player.unk58 == p->unk4) {
+        if (D_800EC2A0_player.floorObj == p->unk4) {
             D_800EC2A0_player.posX += e->x - ox;
             D_800EC2A0_player.posZ += e->z - oz;
         }
-        if (D_800F5AE0_rcCar.unk58 == p->unk4) {
+        if (D_800F5AE0_rcCar.floorObj == p->unk4) {
             D_800F5AE0_rcCar.posX += e->x - ox;
             D_800F5AE0_rcCar.posZ += e->z - oz;
         }

@@ -11,8 +11,8 @@ void ZakoAI_Type6B_SetAnim_8013F1F4(Zako *obj, s32 animation) {
 
     obj->anim = animation;
     obj->animFrame = obj->animTable[obj->anim * 2];
-    left = (Entry *)obj->unk74;
-    right = (Entry *)obj->unk78;
+    left = (Entry *)obj->attach0;
+    right = (Entry *)obj->attach1;
     switch (animation) {
     case 9:
         right->mode = 7;

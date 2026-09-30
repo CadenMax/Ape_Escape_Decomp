@@ -23,7 +23,7 @@ void func_80067B50(void) {
         var_s0 = 0;
     } else if (D_800EC388 <= 0) {
         var_s0 = 1;
-    } else if ((D_800EC410.unk8158 == 0xA) && (D_800B4E30->unk86 == 7)) {
+    } else if ((D_800EC410.playerMode == 0xA) && (D_800B4E30->unk86 == 7)) {
         var_s0 = 2;
     }
 

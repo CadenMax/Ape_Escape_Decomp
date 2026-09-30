@@ -67,8 +67,8 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
         a->animFrame = ((Entry *)a->animTable)[9].unk0;
         a->flags.w |= 8;
     }
-    func_80058154(a, a->unk44);
-    if (a->unkCF == 4) {
+    func_80058154(a, a->radius);
+    if (a->monkeySignal == 4) {
         Zako_Kill_80051EB8(a, 1);
         return;
     }
@@ -79,7 +79,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
     switch (a->state) {
     case 1:
         Zako_WalkSnap_80055480(a);
-        if (Zako_IsPlayerOutOfRange_8005656C(a, a->homeX, a->posY, a->homeZ, a->unkA6) == 0 && D_800EC2A0_player.posY - a->posY < 0xC8) {
+        if (Zako_IsPlayerOutOfRange_8005656C(a, a->homeX, a->posY, a->homeZ, a->areaRadius) == 0 && D_800EC2A0_player.posY - a->posY < 0xC8) {
             a->state = 2;
             a->anim = 9;
             a->animFrame = ((Entry *)a->animTable)[9].unk0;
@@ -165,7 +165,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
     case 17:
         if (Zako_IsOutsideArea_80055390(a, 0) != 0 || ZakoAI_Type3F_Dash_8013F760(a, -0x1E) != 0) {
             a->state = 0x12;
-            a->unk44 = 0xC8;
+            a->radius = 0xC8;
             Obj_Countdown_800558AC(a, 0x5A);
         }
         break;
@@ -299,7 +299,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             a->anim = 4;
             a->animFrame = ((Entry *)a->animTable)[4].unk0;
             Obj_PlaySE_80055424(a, 0x8D);
-            a->unk44 = 1;
+            a->radius = 1;
         }
         break;
     case 7:
@@ -322,7 +322,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             a->state = 4;
             a->anim = 0;
             a->animFrame = ((Entry *)a->animTable)[0].unk0;
-            a->unk44 = 0xC8;
+            a->radius = 0xC8;
         }
         break;
     case 9:
@@ -331,7 +331,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             if (a->animFrame == u0 + 0x15) {
                 Obj_PlaySE_80055424(a, 0x6D);
             }
-            a->unk44 = 1;
+            a->radius = 1;
             if (Zako_PopHitResult_8005830C(a, 0) == 6) {
                 a->flags.w |= 1;
             }
@@ -344,7 +344,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             Zako_WalkSnap_80055480(a);
         }
         if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
-            if ((a->flags.w & 1) && D_800EC410.unk8158 == 7) {
+            if ((a->flags.w & 1) && D_800EC410.playerMode == 7) {
                 a->state = 0xA;
                 a->anim = 7;
                 a->animFrame = ((Entry *)a->animTable)[7].unk0;
@@ -353,7 +353,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
                 a->state = 4;
                 a->anim = 0;
                 a->animFrame = ((Entry *)a->animTable)[0].unk0 + 0x14;
-                a->unk44 = 0xC8;
+                a->radius = 0xC8;
                 a->turnSpeed = 0x16;
             }
             a->flags.w &= ~1;
@@ -377,7 +377,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             Zako_AddHitSphere_8005815C(a, 0x12C, a->posX + ((a->dir.vx * 25) >> 9), a->posY - 0x190, a->posZ + ((a->dir.vz * 25) >> 9), 0x801, 0x204);
         }
         if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
-            a->unk44 = 0xC8;
+            a->radius = 0xC8;
             a->state = 4;
             a->anim = 0;
             a->animFrame = ((Entry *)a->animTable)[0].unk0;

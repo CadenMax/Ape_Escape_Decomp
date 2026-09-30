@@ -16,16 +16,16 @@ extern void Zako_FacePathPoint_8005868C(Zako *, int);
 
 void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
 {
-    actor->unkA0 = 180;
-    actor->unk48 = 1;
-    actor->unk4A = 0x8103;
-    actor->unk44 = 220;
+    actor->shadowSize = 180;
+    actor->attack = 1;
+    actor->collFlags = 0x8103;
+    actor->radius = 220;
     actor->viewRadius = 40;
     actor->turnSpeed = 56;
     actor->weight = 10;
     actor->life = 24;
     actor->size = 15;
-    actor->unkCD = 1;
+    actor->hitAnim = 1;
     D_80140D40 = 1;
     D_80140D44 = 0;
     D_80140D48 = 0;

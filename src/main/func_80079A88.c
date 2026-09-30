@@ -10,7 +10,7 @@ s32 func_80079A88(s32 arg0, s16 arg1) {
     s32 hi;
 
     r = 0;
-    if (D_800EC410.unk829E == 1) {
+    if (D_800EC410.queryMode == 1) {
         return 1;
     }
     lo = arg0 & 0xFF;
@@ -20,7 +20,7 @@ s32 func_80079A88(s32 arg0, s16 arg1) {
     } else if (hi == 0x3000 && ((lo >= 0x4E && lo <= 0x51) || lo == 0x36)) {
         r = 1;
     }
-    if (D_800EC410.unk829E == 0) {
+    if (D_800EC410.queryMode == 0) {
         if (r != 0 && arg1 == 0) return 0;
     } else if ((r != 0 && arg1 == 0) || (r == 0 && arg1 != 0)) {
         return 0;

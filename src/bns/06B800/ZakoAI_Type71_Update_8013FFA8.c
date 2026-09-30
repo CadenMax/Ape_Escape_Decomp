@@ -22,11 +22,11 @@ void ZakoAI_Type71_Update_8013FFA8(Zako *a) {
         ZakoAI_Type71_ResetCamFlag_8013D0A0();
         a->flags.w |= 8;
     }
-    if (a->unkCF == 4) {
+    if (a->monkeySignal == 4) {
         a->life = 0;
         ZakoAI_Type71_Wreck_8013FCB4(a);
         a->posY = -0xA00;
-        a->unkCF = 0;
+        a->monkeySignal = 0;
     } else {
         switch (a->state) {
         case 1:
@@ -81,7 +81,7 @@ void ZakoAI_Type71_Update_8013FFA8(Zako *a) {
                 a->posY = a->homeY - 2000;
             }
             Gimmick_Signal_8005B8A0(13, 0, 0);
-            a->unk5E = 1;
+            a->status = 1;
             break;
         }
         ZakoAI_Type71_UpdateBody_8013FDD0(a);

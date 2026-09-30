@@ -31,13 +31,13 @@ void ZakoAI_Type10_Update_80140984(Zako *arg0) {
     u8 idx;
 
     if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->unkA0 = 0x32;
+        arg0->shadowSize = 0x32;
         arg0->turnSpeed = 0x5B;
-        arg0->unk44 = 0x3C;
-        arg0->unk48 = 0x201;
-        arg0->unk4A = -0x7EFD;
+        arg0->radius = 0x3C;
+        arg0->attack = 0x201;
+        arg0->collFlags = -0x7EFD;
         arg0->viewRadius = 0x64;
-        arg0->unkCD = 1;
+        arg0->hitAnim = 1;
         arg0->drops = 1;
         temp = (u16)arg0->homeY - 0xC8;
         arg0->homeY = temp;
@@ -48,7 +48,7 @@ void ZakoAI_Type10_Update_80140984(Zako *arg0) {
         Zako_InitOrbit_80055F3C(arg0, 8);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (ZakoAI_Type10_CheckSpikeHit_80140900(arg0) != 0) {
         return;
     }

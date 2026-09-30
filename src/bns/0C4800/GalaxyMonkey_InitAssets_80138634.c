@@ -96,7 +96,7 @@ void GalaxyMonkey_InitAssets_80138634(void) {
         *D_8013FDA0 = 1;
         GalaxyMonkey_ResetHighScores_8013609C();
     }
-    if (D_800EC410.unk8140) {
+    if (D_800EC410.vibration) {
         D_8013FC38[1].unkA = 1;
         D_8013FC38[2].unkA = 1;
     }

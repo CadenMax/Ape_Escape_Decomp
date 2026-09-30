@@ -53,7 +53,7 @@ s32 RoomObjKind06_Turntable_80089BF0(Unk80089BF0 *arg0, s16 arg1) {
     } else {
         arg0->unkC = 1;
     }
-    if (D_800EC2A0_player.unk58 == arg1) {
+    if (D_800EC2A0_player.floorObj == arg1) {
         D_800EC2A0_player.posX += dx;
         D_800EC2A0_player.posY += dy;
         D_800EC2A0_player.posZ += dz;

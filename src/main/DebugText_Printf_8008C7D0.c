@@ -48,7 +48,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
 
     width = 0;
     ot = (Tag *)&D_800EC410.db[D_800EC410.bufIdx].otTerm;
-    if ((s16)D_800EC410.unk82C2 == 0) {
+    if ((s16)D_800EC410.debugText == 0) {
         return;
     }
     va_start(ap, fmt);

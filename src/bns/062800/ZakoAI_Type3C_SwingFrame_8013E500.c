@@ -31,7 +31,7 @@ s32 ZakoAI_Type3C_SwingFrame_8013E500(Zako *arg0, s32 arg1, s32 arg2, s32 arg3, 
     }
     if (temp_v0 < temp_v1) {
         if (temp_v1 < (temp_a0 + arg3)) {
-            ZakoAI_Type3C_SwordHitSpheres_8013E384(arg0, arg0->unk78, arg0->unk74);
+            ZakoAI_Type3C_SwordHitSpheres_8013E384(arg0, arg0->attach1, arg0->attach0);
         }
         if ((s32) arg0->animFrame == (s32) (((AnimData *)arg0->animTable)[arg0->anim].unk0 + arg3)) {
             if (ZakoAI_Type3C_SwordHitResult_8013E334(arg0) != 0) {

@@ -29,22 +29,22 @@ extern void ZakoAI_Type27_CheckSpikeHit_8013E670(Zako *);
 void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
 
     if (((a->flags.w >> 3) & 1) == 0) {
-        a->unkA0 = 0x32;
+        a->shadowSize = 0x32;
         a->turnSpeed = 0x7D;
-        a->unk48 = 1;
-        a->unk4A = -0x7EFD;
+        a->attack = 1;
+        a->collFlags = -0x7EFD;
         a->size = 4;
         a->viewRadius = 0x64;
-        a->unkAA = 0;
+        a->orbitAngle = 0;
         a->drops = 0;
         a->flags.w &= ~0x1000;
-        a->unk7C = Sound_AddLoopEntry_8008850C(0x70BA, 0x600, &a->posX);
+        a->loopSE = Sound_AddLoopEntry_8008850C(0x70BA, 0x600, &a->posX);
         Zako_InitOrbit_80055F3C(a, 0x32);
         a->anim = 0;
         a->animFrame = a->animTable[0];
         a->flags.w |= 8;
     }
-    func_80058154(a, a->unk44);
+    func_80058154(a, a->radius);
     switch (a->state) {
     case 1:
         Zako_OrbitHome_80055E8C(a, 0x32);
@@ -64,7 +64,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
     case 2: {
         s32 d;
         Zako_ChasePlayer_80055C20(a, 0x12);
-        a->unkAA = (a->unkAA + 0xAA) % 0x1000;
+        a->orbitAngle = (a->orbitAngle + 0xAA) % 0x1000;
         {
             s32 t = a->posY + 0x100;
             d = (D_800EC2C8 - t) >> 3;
@@ -72,13 +72,13 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         if (ABS(d) > 0x32) {
             d = (d > 0) ? 0x32 : -0x32;
         }
-        a->velY = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
+        a->velY = d + ((func_8002FB70(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
         if (Zako_PopHitResult_8005830C(a, 0) == 6) {
             ZakoAI_Type27_Die_8013E620(a);
             return;
         }
-        a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->unk48, a->unk4A);
+        a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->attack, a->collFlags);
         if (Zako_GetGroundY_80056C78(a, 0, 0, 0) < a->posY) {
             a->state = 3;
         }
@@ -91,16 +91,16 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         s32 d;
         Obj_TurnToward_8005687C(a, a->homeX - a->posX, a->homeZ - a->posZ, 0, a->turnSpeed);
         Zako_SetForwardVel_80056220(a, 0x12);
-        a->unkAA = (a->unkAA + 0xAA) % 0x1000;
+        a->orbitAngle = (a->orbitAngle + 0xAA) % 0x1000;
         d = (a->homeY - a->posY) >> 2;
         if (ABS(d) > 0x14) {
             d = (d > 0) ? 0x14 : -0x14;
         }
-        a->velY = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
+        a->velY = d + ((func_8002FB70(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
-        if (func_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, a->unkA6) != 0) {
+        if (func_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, a->areaRadius) != 0) {
             if (ABS(a->homeY - a->posY) < 0x14) {
-                a->unkAA = (Math_AngleXZ_80046360(a->posX - a->homeX, a->posZ - a->homeZ) + 0x1400) % 0x1000;
+                a->orbitAngle = (Math_AngleXZ_80046360(a->posX - a->homeX, a->posZ - a->homeZ) + 0x1400) % 0x1000;
                 a->state = 1;
                 a->velY = 0;
                 a->turnSpeed = 0x7D;

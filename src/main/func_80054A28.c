@@ -13,7 +13,7 @@ void func_80054A28(s32 *arg0) {
         do {
             if (((D_800E6A20_zako[i].flags.w >> 4) & 1) &&
                 ((u32)(D_800E6A20_zako[i].type - 0x68) < 2U)) {
-                *arg0 &= ~(1 << D_800E6A20_zako[D_800E6A20_zako[i].unkCA].spawner);
+                *arg0 &= ~(1 << D_800E6A20_zako[D_800E6A20_zako[i].parent].spawner);
             }
             i--;
         } while (i >= 0);

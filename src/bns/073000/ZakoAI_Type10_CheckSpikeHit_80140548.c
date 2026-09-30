@@ -13,7 +13,7 @@ s32 ZakoAI_Type10_CheckSpikeHit_80140548(Zako *e) {
     if ((e->contact >> 28) == 0xB) {
         e->flags.w &= 0xFF3FFFFF;
         e->prevAnim = e->anim;
-        e->anim = e->unkCD;
+        e->anim = e->hitAnim;
         e->animFrame = ((Unk88 *)e->animTable)[e->anim].unk0;
         Zako_TakeHit_80052600(e);
         Zako_PlayHitFX_80052884(e);

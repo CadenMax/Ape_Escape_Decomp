@@ -24,17 +24,17 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
     u16 t;
 
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unkA0 = 0x64;
+        obj->shadowSize = 0x64;
         obj->turnSpeed = 0x16;
         t = D_800AE9D0 * 5 + 1;
         D_800AE9D0 = t;
-        obj->unkAA = (((t >> 8) * 3 << 12) / 360) % 0x1000;
-        obj->unk4A = -0x3F00;
-        obj->unk48 = 0;
+        obj->orbitAngle = (((t >> 8) * 3 << 12) / 360) % 0x1000;
+        obj->collFlags = -0x3F00;
+        obj->attack = 0;
         obj->flags.w &= ~0x1000;
         obj->size = 0x1E;
         obj->flags.w |= 0x2000;
-        obj->unk74 = func_80057160(obj, 0x11, 0xA1);
+        obj->attach0 = func_80057160(obj, 0x11, 0xA1);
         obj->anim = 0;
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
         obj->flags.w |= 8;
@@ -59,7 +59,7 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
     case 4:
         ZakoAI_Type00_FlapSE_8013F100(obj);
         if (ZakoAI_Type00_IsSpikeInGrab_8013F3A4(obj) != 0) {
-            obj->unkAA = 0;
+            obj->orbitAngle = 0;
             obj->flags.w |= 1;
         }
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {

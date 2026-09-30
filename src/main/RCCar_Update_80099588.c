@@ -120,7 +120,7 @@ void RCCar_Update_80099588(void) {
 
     if (Gadget_CanUse_8007CAA8(7) != 0 && D_800EC2A0_player.heldGadget == 7 && D_800EC2A0_player.cookies > 0) {
         if (D_800F5AE0_rcCar.posY >= y) {
-            state = D_800EC410.unk8158;
+            state = D_800EC410.playerMode;
             if (state < 4) {
                 if (state != 0) {
                     vx = 0;

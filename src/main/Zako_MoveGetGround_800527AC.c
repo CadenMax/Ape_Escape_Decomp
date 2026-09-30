@@ -10,6 +10,6 @@ short Zako_MoveGetGround_800527AC(Zako *actor)
     actor->posX += actor->velX;
     actor->posZ += actor->velZ;
     actor->posY += actor->velY;
-    D_800EC410.unk82A0 = 1;
+    D_800EC410.skipAreaFloor = 1;
     return Zako_GetGroundY_80056C78(actor, 0, 0, 0);
 }

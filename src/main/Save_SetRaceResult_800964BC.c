@@ -11,7 +11,7 @@ s32 Save_SetRaceResult_800964BC(s32 arg0, s32 arg1) {
         flags = 1;
         if (arg1 == 8) {
             if (!(D_800DFE90 & 0x10)) {
-                D_800EC410.unk8172 = D_800EC410.unk8172 + 5;
+                D_800EC410.coins = D_800EC410.coins + 5;
                 flags = 9;
             }
             flags |= 0x10;
@@ -21,7 +21,7 @@ s32 Save_SetRaceResult_800964BC(s32 arg0, s32 arg1) {
         flags = 0x100;
         if (arg1 == 8) {
             if (!(D_800DFE90 & 0x1000)) {
-                D_800EC410.unk8172 = D_800EC410.unk8172 + 5;
+                D_800EC410.coins = D_800EC410.coins + 5;
                 flags = 0x900;
             }
             flags |= 0x1000;

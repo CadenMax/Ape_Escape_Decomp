@@ -20,7 +20,7 @@ void ZakoAI_Type37_Update_8013D300(Zako *arg0) {
         ZakoAI_Type37_Init_8013D274();
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     ZakoAI_Type37_HandleSignals_8013D0EC(arg0);
     switch (arg0->state) {
     case 1:

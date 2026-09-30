@@ -23,7 +23,7 @@ void ZakoAI_Type14_Update_8013F08C(Zako *arg0) {
         ZakoAI_Type14_Init_8013EE80();
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (((arg0->flags.w >> 2) & 1) == 0) {
         ZakoAI_Type14_AddHitSphere_8013ED30(arg0, arg0->rootTrans[0], arg0->rootTrans[1], arg0->rootTrans[2]);
     }

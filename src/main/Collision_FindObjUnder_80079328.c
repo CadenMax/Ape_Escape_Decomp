@@ -37,7 +37,7 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
             return 0;
         }
     }
-    if (D_800EC410.unk8158 == 6 && mode == 1) {
+    if (D_800EC410.playerMode == 6 && mode == 1) {
         return 0;
     }
     g = &D_800EC410;

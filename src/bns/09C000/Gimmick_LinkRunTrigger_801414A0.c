@@ -32,7 +32,7 @@ s32 Gimmick_LinkRunTrigger_801414A0(Arg *arg0) {
 
     EventCam_Start_8004D3BC(0);
 
-    D_800EC410.unk8100 = 7;
+    D_800EC410.freezeFlags = 7;
     obj = &D_800EC410.roomObjs[arg0->unk4];
     arg0->unk2 = 1;
     if (obj->model >= 0) {

@@ -35,7 +35,7 @@ s32 Gimmick_ShrinkAwayUpdate_801421E4(Ctl *arg0) {
                 arg0->unk6 = 0;
                 Sound_PlaySE_800878D0(0xAA);
                 EventCam_Start_8004D3BC(0);
-                D_800EC410.unk8100 = 7;
+                D_800EC410.freezeFlags = 7;
             }
         }
         break;

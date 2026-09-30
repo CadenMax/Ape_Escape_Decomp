@@ -15,9 +15,9 @@ extern void Zako_DisableCollision_80051E54(Zako *);
 
 void Zako_Kill_80051EB8(Zako *arg0, s32 arg1) {
     if (arg1 != 0) {
-        D_800EC410.unk8168++;
+        D_800EC410.zakoKills++;
     }
-    arg0->unk5E = 1;
+    arg0->status = 1;
     arg0->flags.w &= ~0x10;
     Zako_DisableCollision_80051E54(arg0);
     if (arg0->spawner != 0xFF) {

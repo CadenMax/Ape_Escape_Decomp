@@ -14,9 +14,9 @@ void ZakoAI_Type44_Update_8013E38C(Zako *e) {
     s32 temp;
 
     if (((e->flags.w >> 3) & 1) == 0) {
-        e->unk44 = 0x118;
-        e->unk4A = -0x4000;
-        e->unkA0 = 0;
+        e->radius = 0x118;
+        e->collFlags = -0x4000;
+        e->shadowSize = 0;
         e->anim = 0;
         e->flags.w &= ~0x1000;
         e->flags.w &= 0xFCFFFFFF;
@@ -27,8 +27,8 @@ void ZakoAI_Type44_Update_8013E38C(Zako *e) {
         }
         e->flags.w |= 8;
     }
-    func_80058154(e, e->unk44);
-    if (e->unkCF == 1) {
+    func_80058154(e, e->radius);
+    if (e->monkeySignal == 1) {
         Zako_SetStateAnim_80056E70(e, 2, 1);
         e->countdown = 0x32;
     }
@@ -39,7 +39,7 @@ void ZakoAI_Type44_Update_8013E38C(Zako *e) {
         }
     }
     temp = e->state;
-    e->unkCF = 0;
+    e->monkeySignal = 0;
     if (temp == 2) {
         if ((u32)e->animFrame >= (u32)((AnimEntry *)e->animTable)[e->anim].unk2) {
             e->state = 1;

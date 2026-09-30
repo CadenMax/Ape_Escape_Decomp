@@ -11,10 +11,10 @@ s32 Gadget_CanUse_8007CAA8(s32 arg0) {
     if (D_800EC2A0_player.cookies <= 0) {
         return 0;
     }
-    if (D_800EC410.unk8158 == 5) {
+    if (D_800EC410.playerMode == 5) {
         return 0;
     }
-    if (D_800EC410.unk8158 == 6) {
+    if (D_800EC410.playerMode == 6) {
         return 0;
     }
     if (D_800EC410.unk815A == 0xB) {

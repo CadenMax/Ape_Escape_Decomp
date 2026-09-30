@@ -37,11 +37,11 @@ void ZakoAI_Type16_Update_8013E134(Zako *arg0) {
     s32 n;
 
     if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->unkA0 = 0x46;
+        arg0->shadowSize = 0x46;
         arg0->turnSpeed = 0xB6;
-        arg0->unkCD = 2;
+        arg0->hitAnim = 2;
         arg0->viewRadius = 0x104;
-        arg0->unk44 = 0x5A;
+        arg0->radius = 0x5A;
         arg0->life = 12;
         arg0->drops = 10;
         arg0->flags.w |= 0x200000;
@@ -53,7 +53,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *arg0) {
         arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (arg0->kbMode != 0) {
         if (arg0->life == 0 && arg0->anim == 2 && arg0->animFrame == ((Entry *)arg0->animTable)[arg0->anim].unk0 + 5) {
             arg0->anim = 3;
@@ -68,7 +68,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *arg0) {
     switch (arg0->state) {
     case 1:
         arg0->size = 0;
-        if (Obj_Countdown_800558AC(arg0, -1) == 0 && Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->unkA4) != 0) {
+        if (Obj_Countdown_800558AC(arg0, -1) == 0 && Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->searchRadius) != 0) {
             arg0->state = 2;
             arg0->anim = 1;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0 + 15;
@@ -147,7 +147,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *arg0) {
             arg0->anim = 1;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
             Obj_TurnToward_8005687C(arg0, arg0->homeX - arg0->posX, arg0->homeZ - arg0->posZ, 0, 0x1000);
-            arg0->velY = arg0->unkA6 * -7 / 100;
+            arg0->velY = arg0->areaRadius * -7 / 100;
         }
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->state = 6;

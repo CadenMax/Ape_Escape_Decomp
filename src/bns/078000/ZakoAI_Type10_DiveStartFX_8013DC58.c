@@ -12,7 +12,7 @@ void ZakoAI_Type10_DiveStartFX_8013DC58(Zako *arg0) {
     s32 temp;
     SubStruct8013DC58 *sub;
 
-    temp = arg0->unk78;
+    temp = arg0->attach1;
     sub = (SubStruct8013DC58 *)&arg0->dir;
     func_800702E4(temp, D_801413F0, 1, 0, sub);
 }

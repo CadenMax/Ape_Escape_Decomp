@@ -12,8 +12,8 @@ void ZakoAI_Type10_Return_8013DDC8(Zako *arg0) {
     s16 x;
     s16 y;
 
-    x = arg0->homeX + ((func_8002FC40(arg0->unkAA) * arg0->unkA6) >> 12);
-    y = arg0->homeZ + ((func_8002FB70(arg0->unkAA) * arg0->unkA6) >> 12);
+    x = arg0->homeX + ((func_8002FC40(arg0->orbitAngle) * arg0->areaRadius) >> 12);
+    y = arg0->homeZ + ((func_8002FB70(arg0->orbitAngle) * arg0->areaRadius) >> 12);
     if (Zako_MoveToPoint_80055738(arg0, x, arg0->posY, y, 0x14) != 0) {
         arg0->state = 1;
         Obj_Countdown_800558AC(arg0, 0x1E);

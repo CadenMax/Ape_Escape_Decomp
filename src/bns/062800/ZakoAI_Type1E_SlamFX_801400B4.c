@@ -22,7 +22,7 @@ void ZakoAI_Type1E_SlamFX_801400B4(Zako *arg0, s32 arg1) {
     Vec3s sp18;
     Vec3s *temp_s0;
 
-    temp_s0 = (Vec3s *) arg0->unk74;
+    temp_s0 = (Vec3s *) arg0->attach0;
     sp18.x = temp_s0->x;
     sp18.y = arg0->posY - 0x5A;
     sp18.z = temp_s0->z;

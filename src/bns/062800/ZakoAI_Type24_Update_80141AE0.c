@@ -16,7 +16,7 @@ void ZakoAI_Type24_Update_80141AE0(Zako *arg0) {
     u16 temp;
 
     if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->unkA0 = 0;
+        arg0->shadowSize = 0;
         arg0->size = 5;
         ZakoAI_Type24_InitPoint_801419DC(arg0);
         arg0->flags.w |= 8;

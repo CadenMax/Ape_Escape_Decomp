@@ -57,11 +57,11 @@ void Player_UpdateClimb_80067D0C(void) {
     sc->unk48 = r;
     sc->unk4C = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk8;
     sc->unk50 = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unkC;
-    t = D_800EC2A0_player.unkB4 - D_800EC2A0_player.unk74.vx / 128;
+    t = D_800EC2A0_player.climbX - D_800EC2A0_player.targetDir.vx / 128;
     if (D_800EC2A0_player.posX != t) {
         D_800EC2A0_player.posX = (D_800EC2A0_player.posX + t) / 2;
     }
-    t = D_800EC2A0_player.unkB8 - D_800EC2A0_player.unk74.vz / 128;
+    t = D_800EC2A0_player.climbZ - D_800EC2A0_player.targetDir.vz / 128;
     if (D_800EC2A0_player.posZ != t) {
         D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ + t) / 2;
     }
@@ -81,12 +81,12 @@ void Player_UpdateClimb_80067D0C(void) {
     case 0x3B:
     case 0x3C:
         p = &D_800EC2A0_player;
-        if (p->unkB6 < p->posY) {
+        if (p->climbY < p->posY) {
             Player_SetMode_8007B3D4(0);
             p->posX -= p->dir.vx / 32;
             p->posZ -= p->dir.vz / 32;
-            p->unk120 = -p->dir.vx * 16;
-            p->unk128 = -p->dir.vz * 16;
+            p->velX = -p->dir.vx * 16;
+            p->velZ = -p->dir.vz * 16;
             Player_SetState_80064268(0);
         } else if (dy <= 0) {
             Player_SetState_80064268(0x39);
@@ -105,17 +105,17 @@ void Player_UpdateClimb_80067D0C(void) {
             break;
         }
         p = &D_800EC2A0_player;
-        if (p->posY < p->unkB6 - p->unkBE) {
-            if (p->unkBA == 1) {
+        if (p->posY < p->climbY - p->climbHeight) {
+            if (p->climbToLedge == 1) {
                 Player_SetMode_8007B3D4(0);
-                p->unk120 = 0;
+                p->velX = 0;
                 p->velY = 0;
-                p->unk128 = 0;
-                p->posY = p->unkB6 - p->unkBE - 0x100;
+                p->velZ = 0;
+                p->posY = p->climbY - p->climbHeight - 0x100;
                 Player_SetState_80064268(0xE);
                 return;
             }
-            p->posY = p->unkB6 - p->unkBE;
+            p->posY = p->climbY - p->climbHeight;
         }
         if (dy == 0) {
             v = D_800EC2A0_player.animFrame - sc->unk48[D_800EC2A0_player.state].lo;
@@ -132,13 +132,13 @@ void Player_UpdateClimb_80067D0C(void) {
     Player_CheckTransitions_80064A38(sc->unk4C);
     if (sc->unk80 == 0) {
         if (D_800E53E0.stick.b[2] >= 0x79) {
-            func_800300D0(&D_800AE880, &D_800EC2A0_player.unk74, &D_800EC2A0_player.unk74);
+            func_800300D0(&D_800AE880, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
         if (D_800E53E0.stick.b[2] < -0x78) {
-            func_800300D0(&D_800AE860, &D_800EC2A0_player.unk74, &D_800EC2A0_player.unk74);
+            func_800300D0(&D_800AE860, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
     }
-    Vec_TurnTowardXZ_80066CF0(&D_800EC2A0_player.unk74, &D_800EC2A0_player.dir, 0x155);
+    Vec_TurnTowardXZ_80066CF0(&D_800EC2A0_player.targetDir, &D_800EC2A0_player.dir, 0x155);
     p = &D_800EC2A0_player;
     if (p->animFrame < sc->unk48[p->state].lo) {
         p->animFrame = sc->unk48[p->state].hi;
@@ -146,18 +146,18 @@ void Player_UpdateClimb_80067D0C(void) {
     if (p->animFrame > sc->unk48[p->state].hi) {
         p->animFrame = sc->unk48[p->state].lo;
     }
-    if (p->posY < p->unkB6 - p->unkBE) {
-        p->posY = p->unkB6 - p->unkBE;
+    if (p->posY < p->climbY - p->climbHeight) {
+        p->posY = p->climbY - p->climbHeight;
     }
-    if (p->unkB6 < p->posY) {
-        p->posY = p->unkB6;
+    if (p->climbY < p->posY) {
+        p->posY = p->climbY;
     }
     if ((sc->unk54 & sc->unk58 & 0xA) && D_800EC2A0_player.state != 0x38) {
         Player_SetState_80064268(8);
         D_800EC2A0_player.posX -= D_800EC2A0_player.dir.vx / 32;
         D_800EC2A0_player.posZ -= D_800EC2A0_player.dir.vz / 32;
-        D_800EC2A0_player.unk120 = -D_800EC2A0_player.dir.vx * 16;
-        D_800EC2A0_player.unk128 = -D_800EC2A0_player.dir.vz * 16;
+        D_800EC2A0_player.velX = -D_800EC2A0_player.dir.vx * 16;
+        D_800EC2A0_player.velZ = -D_800EC2A0_player.dir.vz * 16;
         D_800EC2A0_player.velY = 0xFFFE2000;
         Player_SetMode_8007B3D4(0);
         return;
@@ -165,5 +165,5 @@ void Player_UpdateClimb_80067D0C(void) {
     D_800EC2A0_player.moveX = 0;
     D_800EC2A0_player.moveY = 0;
     D_800EC2A0_player.moveZ = 0;
-    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.velX = 0;
 }

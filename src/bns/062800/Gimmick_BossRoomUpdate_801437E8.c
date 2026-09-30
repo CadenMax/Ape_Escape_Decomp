@@ -43,7 +43,7 @@ s32 Gimmick_BossRoomUpdate_801437E8(Actor* actor) {
             }
             EventCam_Start_8004D3BC(0);
             actor->timer=0;
-            D_800EC410.unk8100=7;
+            D_800EC410.freezeFlags=7;
             break;
         }
         if (D_800EC2A0_player.posZ < 0) {
@@ -53,7 +53,7 @@ s32 Gimmick_BossRoomUpdate_801437E8(Actor* actor) {
         return 0;
     case 4:
         actor->timer++;
-        D_800EC410.unk8100=7;
+        D_800EC410.freezeFlags=7;
         if (actor->timer > actor->limit) {
             actor->state=5;
             Game_Transition_8005D130(0x12,D_800EC410.room,D_800EC410.entrance);

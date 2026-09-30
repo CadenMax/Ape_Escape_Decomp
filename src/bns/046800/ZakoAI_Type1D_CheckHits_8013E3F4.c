@@ -26,7 +26,7 @@ void ZakoAI_Type1D_CheckHits_8013E3F4(Zako *arg0) {
             }
             goto block_9;
         }
-        arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 100, (s16)arg0->posX, (s16)arg0->posY, (s16)arg0->posZ, arg0->unk48, arg0->unk4A);
+        arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 100, (s16)arg0->posX, (s16)arg0->posY, (s16)arg0->posZ, arg0->attack, arg0->collFlags);
     }
 block_8:
     if ((arg0->contact >> 28) == 0xB) {

@@ -72,7 +72,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
         if (r < 0 || D_800E3950.unk14 != r)
             goto fail;
         if (Room_CheckTriggerZones_80010D80(1) >= 0) {
-            D_800EC410.unk8100 = -1;
+            D_800EC410.freezeFlags = -1;
             D_800EC2A0_player.moveZ = 0;
             D_800EC2A0_player.moveY = 0;
             D_800EC2A0_player.moveX = 0;

@@ -31,7 +31,7 @@ extern void Pad_Vibrate_8001418C(s32, s32, s32, Struct800F5290 *);
 void Swim_CaptureShotStart_8007C678(void) {
     s32 shift = 1;
 
-    D_800F5290.unk8 = D_800EC2A0_player.unk80;
+    D_800F5290.unk8 = D_800EC2A0_player.swimDir;
     D_800F5290.unk10 = shift;
     D_800F5290.unk6 = 0x200;
     D_800F5290.x = (D_800F47F0.unk1F4 + D_800F47F0.unk214) >> shift;

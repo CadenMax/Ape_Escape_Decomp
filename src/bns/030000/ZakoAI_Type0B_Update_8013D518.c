@@ -18,10 +18,10 @@ extern void ZakoAI_Type0B_AddFrontHitSphere_8013D430(Zako *);
 // Type 0x0B in Raining Lake follows its patrol path at a speed that swings between 8 and 20 with the animation. It carries its room object (sizeX/Z 0xFA), and it reacts (anim 1, SE 0xAD) when Spike steps onto or off the point 150 units behind its centre.
 void ZakoAI_Type0B_Update_8013D518(Zako *arg0) {
     if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->unk4A = -0x4000;
+        arg0->collFlags = -0x4000;
         arg0->pathIdx = 0;
-        arg0->unk44 = 0;
-        arg0->unk48 = 0;
+        arg0->radius = 0;
+        arg0->attack = 0;
         arg0->flags.w &= ~0x1000;
         arg0->flags.w &= ~1;
         if (arg0->pathLen != 0) {
@@ -29,8 +29,8 @@ void ZakoAI_Type0B_Update_8013D518(Zako *arg0) {
             Zako_FacePathPoint_8005868C(arg0, 1);
         }
         arg0->flags.w |= 0x40;
-        D_800EC410.roomObjs[arg0->unk70].sizeX = 0xFA;
-        D_800EC410.roomObjs[arg0->unk70].sizeZ = 0xFA;
+        D_800EC410.roomObjs[arg0->roomObj].sizeX = 0xFA;
+        D_800EC410.roomObjs[arg0->roomObj].sizeZ = 0xFA;
         arg0->anim = 0;
         arg0->animFrame = *arg0->animTable;
         arg0->flags.w |= 8;

@@ -34,8 +34,8 @@ s32 Player_Init_8003274C(void) {
     hdr = (u16 *)0x80103000;
     i = 0;
 
-    D_800EC410.unk81A4 = (u8 *)hdr + hdr[2] * 4;
-    D_800EC410.unk8204 = (u16 *)((u8 *)hdr + hdr[4] * 4);
+    D_800EC410.playerModel = (u8 *)hdr + hdr[2] * 4;
+    D_800EC410.gadgetModels = (u16 *)((u8 *)hdr + hdr[4] * 4);
     D_800EC410.unk8208 = (s32 *)((u8 *)hdr + hdr[6] * 4);
     D_800EC410.unk820C = (s32 *)((u8 *)hdr + hdr[8] * 4);
     D_800EC410.playerAnim = (s32)((u8 *)hdr + hdr[10] * 4);
@@ -52,7 +52,7 @@ s32 Player_Init_8003274C(void) {
 
     D_800EC410.unk8246 = 6;
     D_800EC2A0_player.animData = D_800EC410.playerAnim;
-    Model_BindWide_80015B50(&D_800EC2A0_player, D_800EC410.unk81A4);
+    Model_BindWide_80015B50(&D_800EC2A0_player, D_800EC410.playerModel);
 
     D_800EC2A0_player.dir.pad = 1;
     D_800EC2A0_player.height = 0x100;
@@ -62,19 +62,19 @@ s32 Player_Init_8003274C(void) {
     D_800EC2A0_player.moveX = 0;
     D_800EC2A0_player.moveY = 0;
     D_800EC2A0_player.moveZ = 0;
-    D_800EC2A0_player.unk120 = 0;
-    D_800EC2A0_player.velY = 0;
-    D_800EC2A0_player.unk128 = 0;
     D_800EC2A0_player.velX = 0;
-    D_800EC2A0_player.unk118 = 0;
+    D_800EC2A0_player.velY = 0;
     D_800EC2A0_player.velZ = 0;
+    D_800EC2A0_player.prevVelX = 0;
+    D_800EC2A0_player.prevVelY = 0;
+    D_800EC2A0_player.prevVelZ = 0;
     D_800EC2A0_player.contact = 0;
     D_800EC2A0_player.flags = 0;
-    D_800EC2A0_player.unkEC = 0;
+    D_800EC2A0_player.surface = 0;
     D_800EC2A0_player.idleTimer = 0;
-    D_800EC2A0_player.unkFE = 0;
+    D_800EC2A0_player.squashTimer = 0;
     D_800EC2A0_player.groundY = 0;
-    *(s32 *)&D_800EC2A0_player.unk138 = 0;
+    *(s32 *)&D_800EC2A0_player.area = 0;
     D_800EC2A0_player.stateFlags = 0;
     *(s32 *)D_800EC2A0_player.colour = 0xFFFFFF;
     *(s32 *)D_800EC2A0_player.colourTarget = 0xFFFFFF;
@@ -98,13 +98,13 @@ s32 Player_Init_8003274C(void) {
     D_800EC0D0_kakeruParams[16] = -0x78;
     D_800EC0D0_kakeruParams[17] = 0xA5A;
 
-    D_800EC410.unk8244 = D_800EC410.unk8204[0] - 1;
-    for (i = 0; i < (s32)D_800EC410.unk8244; i++) {
-        tbl = D_800EC410.unk8204;
+    D_800EC410.gadgetModelCount = D_800EC410.gadgetModels[0] - 1;
+    for (i = 0; i < (s32)D_800EC410.gadgetModelCount; i++) {
+        tbl = D_800EC410.gadgetModels;
         Model_BindRigid_80015D30(&D_800EC120[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 
-    tbl = D_800EC410.unk8204;
+    tbl = D_800EC410.gadgetModels;
     TimeNet_InitModel_80099090((u8 *)tbl + tbl[i * 2 + 2] * 4);
 
     n = D_800EC410.unk8208[0];

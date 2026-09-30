@@ -119,7 +119,7 @@ void Weapons_Update_80059FC4(void) {
             continue;
         case 6:
             p->timer++;
-            D_800EC410.unk829E = 2;
+            D_800EC410.queryMode = 2;
             if (p->timer & 1) {
                 p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
             }

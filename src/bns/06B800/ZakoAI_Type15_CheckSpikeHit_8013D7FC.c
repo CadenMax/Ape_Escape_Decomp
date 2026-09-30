@@ -23,6 +23,6 @@ void ZakoAI_Type15_CheckSpikeHit_8013D7FC(Zako *arg0) {
         arg0->animFrame = arg0->animTable[2];
         Sound_PlaySE_800878D0(0xAC);
         Sound_PlaySE_800878D0(0xAD);
-        Sound_FreeLoopSlot_800881F8(arg0->unk7C);
+        Sound_FreeLoopSlot_800881F8(arg0->loopSE);
     }
 }

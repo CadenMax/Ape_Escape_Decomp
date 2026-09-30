@@ -31,7 +31,7 @@ s32 CamOnTrigger_Update_800931F0(Arg *arg0) {
     state = p->state;
     if (state == 1) {
         EventCam_Start_8004D3BC(arg0->unkC - 1);
-        D_800EC410.unk8100 = 7;
+        D_800EC410.freezeFlags = 7;
         D_800EC2F8 = -1;
         arg0->unk2 = state;
     }

@@ -73,7 +73,7 @@ s32 Boot_Main_80136000(void) {
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
     func_8002E540(0);
-    D_800EC410.unk816C = 0;
+    D_800EC410.libCryptFailed = 0;
     func_80136920();
     r.x = 0;
     r.y = 0;

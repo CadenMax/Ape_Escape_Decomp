@@ -19,9 +19,9 @@ void ZakoAI_Type55_Update_8013DCE4(Zako *arg0) {
     s32 temp;
 
     if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->unk48 = 0;
-        arg0->unk4A = -0x3EFF;
-        arg0->unkA0 = 0;
+        arg0->attack = 0;
+        arg0->collFlags = -0x3EFF;
+        arg0->shadowSize = 0;
         if (arg0->pathLen != 0) {
             Zako_WarpToPathPoint_80058658(arg0, 0);
             Zako_FacePathPoint_8005868C(arg0, 1);
@@ -30,9 +30,9 @@ void ZakoAI_Type55_Update_8013DCE4(Zako *arg0) {
         arg0->animFrame = ((AnimFrame *)arg0->animTable)[2].unk0;
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
 
-    switch (arg0->unkCF) {
+    switch (arg0->monkeySignal) {
     case 1:
         if (arg0->state == 1) {
             sp10[0] = arg0->posX + ((arg0->dir.vx * 25) >> 9);
@@ -50,7 +50,7 @@ void ZakoAI_Type55_Update_8013DCE4(Zako *arg0) {
         break;
     }
 
-    arg0->unkCF = 0;
+    arg0->monkeySignal = 0;
     if (arg0->state == 2) {
         temp = arg0->anim;
         if (arg0->animFrame >= ((AnimFrame *)arg0->animTable)[temp].unk2) {

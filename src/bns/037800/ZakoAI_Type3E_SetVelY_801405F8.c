@@ -16,5 +16,5 @@ void ZakoAI_Type3E_SetVelY_801405F8(Zako *arg0, s32 arg1, s32 arg2) {
         }
         arg1 = temp;
     }
-    arg0->velY = (s16)(arg1 + ((func_8002FB70(arg0->unkAA) * 0x1E) >> 0xC));
+    arg0->velY = (s16)(arg1 + ((func_8002FB70(arg0->orbitAngle) * 0x1E) >> 0xC));
 }

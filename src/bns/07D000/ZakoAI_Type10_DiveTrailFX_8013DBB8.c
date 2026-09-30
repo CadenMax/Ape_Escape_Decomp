@@ -7,7 +7,7 @@ extern int D_80141A50;
 extern void func_800702E4(int, int *, int, int, int *);
 
 void ZakoAI_Type10_DiveTrailFX_8013DBB8(Zako *arg0) {
-    int x = arg0->unk78;
+    int x = arg0->attach1;
 
     if (D_800EC410.frame & 1) {
         func_800702E4(x, &D_80141A50, 1, 0, (int *)&arg0->dir);

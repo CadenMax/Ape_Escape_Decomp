@@ -5,7 +5,7 @@ extern Game D_800EC410;
 extern s32 Player_IsSwimming_80068BDC(void);
 
 s32 Gadget_CanSwitch_80066FB0(void) {
-    switch (D_800EC410.unk8158) {
+    switch (D_800EC410.playerMode) {
     case 1:
     case 2:
     case 3:

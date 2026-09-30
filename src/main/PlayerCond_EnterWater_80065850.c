@@ -21,11 +21,11 @@ s32 PlayerCond_EnterWater_80065850(void) {
         (D_800EC2A0_player.stateFlags & 0xF0) == 0xE0)
         return 0;
 
-    if ((D_800EC2A0_player.unk138 >> 12) == 1 && !(D_800EC2A0_player.unk138 & 15)) {
+    if ((D_800EC2A0_player.area >> 12) == 1 && !(D_800EC2A0_player.area & 15)) {
         Gadget_StopSounds_8007A1E0(D_800EC2A0_player.heldGadget);
         D_800F5290.unk10 = 0;
-        D_800EC2A0_player.unk7C = 0;
-        D_800EC2A0_player.unk80 = D_800EC2A0_player.dir;
+        D_800EC2A0_player.swimPitch = 0;
+        D_800EC2A0_player.swimDir = D_800EC2A0_player.dir;
         Player_SplashIn_8006B8A8();
         D_800F5290.unk18 = -1;
         D_800F5290.unk1A = -1;

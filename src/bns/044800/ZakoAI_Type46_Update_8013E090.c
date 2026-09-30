@@ -3,11 +3,11 @@
 
 void ZakoAI_Type46_Update_8013E090(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unkA0 = 50;
+        obj->shadowSize = 50;
         obj->turnSpeed = 91;
         obj->size = 7;
-        obj->unk48 = 1;
-        obj->unk4A = 0x103;
+        obj->attack = 1;
+        obj->collFlags = 0x103;
         obj->state = 1;
         obj->anim = 0;
         obj->animFrame = *obj->animTable;

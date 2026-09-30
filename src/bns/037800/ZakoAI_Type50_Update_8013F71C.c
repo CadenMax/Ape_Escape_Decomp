@@ -15,12 +15,12 @@ extern void Zako_EnableCollision_80051DEC(Zako *);
 void ZakoAI_Type50_Update_8013F71C(Zako *arg0) {
     Zako *p;
 
-    p = &D_800E6A20_zako[arg0->unkCA];
+    p = &D_800E6A20_zako[arg0->parent];
     if (!((arg0->flags.w >> 3) & 1)) {
         ZakoAI_Type50_Init_8013F608(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     ZakoAI_Type50_FollowParent_8013F56C(arg0, p);
     switch (p->state) {
     case 2:

@@ -27,7 +27,7 @@ extern void Sound_StopSE_80088144(s32, s16);
 
 // Collision_Update type 1 (player) in player mode 1 (riding stage-object kind 1): keeps looping SE 0xAD while it moves or buttons are held and rumbles every third frame; stops the loop otherwise.
 s32 func_80072C48(Struct80072C48 *arg0) {
-    if (D_800EC410.unk8158 == 1) {
+    if (D_800EC410.playerMode == 1) {
         if (D_800B221E == 0) {
             D_800B221C = 0x6E;
             D_800B221E = 2;

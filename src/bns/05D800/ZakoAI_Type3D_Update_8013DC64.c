@@ -24,16 +24,16 @@ void ZakoAI_Type3D_Update_8013DC64(Zako *e) {
     u16 base;
 
     if (!((e->flags.w >> 3) & 1)) {
-        e->unk48 = 1;
-        e->unk4A = -0x7DFD;
-        e->unk44 = 0xC8;
-        e->unkA0 = 0xC8;
+        e->attack = 1;
+        e->collFlags = -0x7DFD;
+        e->radius = 0xC8;
+        e->shadowSize = 0xC8;
         e->anim = 0;
         e->flags.w &= ~0x1000;
         e->animFrame = ((AnimEntry *)e->animTable)->unk0;
         e->flags.w |= 8;
     }
-    func_80058154(e, e->unk44);
+    func_80058154(e, e->radius);
     state = e->state;
     switch (state) {
     case 1:

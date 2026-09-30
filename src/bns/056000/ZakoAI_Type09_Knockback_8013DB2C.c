@@ -20,12 +20,12 @@ void ZakoAI_Type09_Knockback_8013DB2C(Zako *p) {
     s32 vx;
 
     func_80056DE4(p, 0, 0, -1);
-    vx = (func_8002FC40(p->unkAA) * ((s16)p->unkA8 >> 3)) >> 12;
-    vz = (func_8002FB70(p->unkAA) * ((s16)p->unkA8 >> 3)) >> 12;
+    vx = (func_8002FC40(p->orbitAngle) * ((s16)p->unkA8 >> 3)) >> 12;
+    vz = (func_8002FB70(p->orbitAngle) * ((s16)p->unkA8 >> 3)) >> 12;
     x = p->posX + vx;
     dx = x - p->homeX;
     dz = (p->posZ + vz) - p->homeZ;
-    if (((dx * dx) + (dz * dz)) < (p->unkA6 * p->unkA6)) {
+    if (((dx * dx) + (dz * dz)) < (p->areaRadius * p->areaRadius)) {
         p->posX = x;
         p->posZ = p->posZ + vz;
         func_800A3820(&sp18, 0, 8);

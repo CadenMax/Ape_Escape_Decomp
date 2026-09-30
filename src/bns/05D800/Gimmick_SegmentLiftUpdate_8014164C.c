@@ -33,7 +33,7 @@ s32 Gimmick_SegmentLiftUpdate_8014164C(Obj *arg0) {
 
     switch (arg0->state) {
     case 0:
-        if ((D_800EC2F8 == idx) && (D_800EC410.unk8158 == 6) && (arg0->unk6 == 0)) {
+        if ((D_800EC2F8 == idx) && (D_800EC410.playerMode == 6) && (arg0->unk6 == 0)) {
             ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->unk6 = 1;
             arg0->state = 1;
@@ -56,7 +56,7 @@ s32 Gimmick_SegmentLiftUpdate_8014164C(Obj *arg0) {
         }
         break;
     case 2:
-        if ((D_800EC2F8 == idx) && (D_800EC410.unk8158 == 6) && (arg0->unk6 == 0)) {
+        if ((D_800EC2F8 == idx) && (D_800EC410.playerMode == 6) && (arg0->unk6 == 0)) {
             ent->flags = (ent->flags & 0xFFF0) | 2;
             arg0->state = 3;
             arg0->unk6 = 1;

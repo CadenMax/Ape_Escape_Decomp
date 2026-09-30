@@ -45,8 +45,8 @@ void Zako_ApplyKnockback_8005242C(Zako *arg0, Struct5242CB *arg1) {
         arg0->kbMode = 5;
         break;
     default:
-        if (arg0->unkDB != 0) {
-            arg0->kbMode = arg0->unkDB;
+        if (arg0->kbForce != 0) {
+            arg0->kbMode = arg0->kbForce;
         } else {
             arg0->kbIndex = arg1->unk26;
             if ((arg1->unk26 & 0x3F00) == 0x200) {

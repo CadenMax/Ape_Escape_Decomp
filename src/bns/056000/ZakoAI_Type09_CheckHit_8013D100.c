@@ -21,8 +21,8 @@ s32 ZakoAI_Type09_CheckHit_8013D100(Zako *o) {
     o->velY = -0x78;
     o->flags.w &= ~0x10000;
     o->unkA8 = 0xF0;
-    o->unkAA = Math_AngleXZ_80046360(o->posX - D_800EC2A0_player.posX, o->posZ - D_800EC2A0_player.posZ) % 0x1000;
-    o->heading = (o->unkAA + 0x800) % 0x1000;
+    o->orbitAngle = Math_AngleXZ_80046360(o->posX - D_800EC2A0_player.posX, o->posZ - D_800EC2A0_player.posZ) % 0x1000;
+    o->heading = (o->orbitAngle + 0x800) % 0x1000;
     o->dir.vx = func_8002FC40(o->heading);
     o->dir.vz = func_8002FB70(o->heading);
     o->turnLeft = 0;

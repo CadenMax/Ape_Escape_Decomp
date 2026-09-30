@@ -42,7 +42,7 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *arg0) {
         ZakoAI_Type6B_Init_8013FBDC(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     ZakoAI_Type6B_DamageEffects_8013F718(arg0);
     if (ZakoAI_Type6B_CheckHit_8013F8BC(arg0) != 0) {
         return;

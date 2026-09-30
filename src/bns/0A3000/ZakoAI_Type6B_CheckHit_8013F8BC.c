@@ -37,8 +37,8 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *arg0) {
         ZakoAI_Type6B_StopLoopSE_8013F1B0();
         if (arg0->life != 0) {
             if (Player_WithinXZ_80057114(arg0->posX, arg0->posZ, 1000) != 0) {
-                Part *a = (Part *)arg0->unk74;
-                Part *b = (Part *)arg0->unk78;
+                Part *a = (Part *)arg0->attach0;
+                Part *b = (Part *)arg0->attach1;
                 b->unk8 = 0x10;
                 a->unk8 = 0x10;
                 a->unkA = 0xCB;
@@ -81,7 +81,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *arg0) {
             kind = Collision_GetType_80072214((u16) arg0->contact & 0xFFF);
             if (((obj->unk24 & 0xFF00) != 0xD00) && (kind != 2)) {
                 arg0->prevAnim = arg0->anim;
-                arg0->anim = arg0->unkCD;
+                arg0->anim = arg0->hitAnim;
                 arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
                 Zako_TakeHit_80052600(arg0);
                 Zako_PlayHitFX_80052884(arg0);

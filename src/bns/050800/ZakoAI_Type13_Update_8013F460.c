@@ -31,13 +31,13 @@ void ZakoAI_Type13_Update_8013F460(Zako *arg0) {
     s16 temp;
 
     if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->unkA0 = 0x32;
+        arg0->shadowSize = 0x32;
         arg0->turnSpeed = 0x5B;
-        arg0->unk44 = 0x3C;
-        arg0->unk48 = 0x201;
-        arg0->unk4A = -0x7EFD;
+        arg0->radius = 0x3C;
+        arg0->attack = 0x201;
+        arg0->collFlags = -0x7EFD;
         arg0->viewRadius = 0x64;
-        arg0->unkCD = 1;
+        arg0->hitAnim = 1;
         arg0->life = 6;
         arg0->drops = 8;
         temp = arg0->homeY - 0xC8;
@@ -49,7 +49,7 @@ void ZakoAI_Type13_Update_8013F460(Zako *arg0) {
         Zako_InitOrbit_80055F3C(arg0, 8);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (arg0->kbMode != 0) {
         arg0->flags.w &= ~0xC00000;
         ZakoAI_Type13_EndKnockback_8013F3EC(arg0);

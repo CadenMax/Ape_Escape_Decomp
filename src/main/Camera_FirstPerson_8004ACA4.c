@@ -111,7 +111,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     D_800E6990_cameraCtl.unk33 = 0;
     Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E6990_cameraCtl.followCam], &sp->unk10, 0x333);
 
-    if (D_800EC410.unk8158 == 1) {
+    if (D_800EC410.playerMode == 1) {
         func_8004B5B0(2, actor);
         return;
     }

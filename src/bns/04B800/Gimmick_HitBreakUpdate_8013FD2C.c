@@ -43,7 +43,7 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
                 c->unk6 = 0;
                 Pad_Vibrate_8001418C(0, 1, 3);
                 EventCam_Start_8004D3BC(0);
-                D_800EC410.unk8100 = 7;
+                D_800EC410.freezeFlags = 7;
                 D_800EC2F8.v = -1;
                 if (obj->model >= 0) {
                     D_800B4E24[obj->model].areaMask = 0;

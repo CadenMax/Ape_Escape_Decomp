@@ -171,9 +171,9 @@ void DebugMenu_Run_8007D590(void) {
     if (D_800BF020_debugWindowCount == 0) {
         return;
     }
-    saved = D_800EC410.unk82C2;
+    saved = D_800EC410.debugText;
     idx = D_800EC410.bufIdx;
-    D_800EC410.unk82C2 = 1;
+    D_800EC410.debugText = 1;
     dy = D_800EC410.db[idx].disp.disp.y;
     cy = D_800EC410.db[idx].draw.clip.y;
     r.x = 0;
@@ -605,6 +605,6 @@ void DebugMenu_Run_8007D590(void) {
     }
     D_800BF020_debugWindowCount = 0;
     D_800BF022 = 0;
-    D_800EC410.unk82C2 = saved;
+    D_800EC410.debugText = saved;
     Pad_Update_80013254(0);
 }

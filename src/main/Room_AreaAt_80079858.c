@@ -48,7 +48,7 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
     out->unk14 = 0;
     out->unk16 = 0;
     out->unk18 = 0;
-    D_800EC410.unk829C = -1;
+    D_800EC410.areaObj = -1;
     for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
         box = &D_800EC410.roomObjs[i];
         fl = box->kind;
@@ -89,7 +89,7 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
         out->unk16 = box->unk2C * 0x1000;
         out->unk18 = box->unk2E * 0x1000;
         ret = out->unk0;
-        D_800EC410.unk829C = i;
+        D_800EC410.areaObj = i;
         break;
     }
     return ret;

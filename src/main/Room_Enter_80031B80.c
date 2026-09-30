@@ -137,22 +137,22 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
             D_800EC410.frame = 0;
             D_800AE9D0 = 0x3039;
             D_800AE9D2 = 0xD432;
-            D_800EC410.unk8140 = 0;
+            D_800EC410.vibration = 0;
         } else {
             D_800A8B38_demoPlaying = 0;
         }
     } else {
         D_800A8B38_demoPlaying = 0;
     }
-    if (D_800EC410.unk8136 == 2) {
+    if (D_800EC410.clearStatus == 2) {
         D_800AE9D0 = 0x3039;
         D_800EC410.frame = 0;
         D_800AE9D2 = 0xD432;
     }
     if (D_800EC410.exitReason.b == 1) {
-        D_800EC410.unk8100 = 1;
+        D_800EC410.freezeFlags = 1;
     } else {
-        D_800EC410.unk8100 = 0;
+        D_800EC410.freezeFlags = 0;
     }
     Mem_Init_8008C0FC();
     tbl = (s32 *)0x801544C4;
@@ -164,10 +164,10 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     D_800EC410.level = Room_Level_80010CC0(level);
     D_800EC410.room = level;
     D_800EC410.entrance = arg1;
-    D_800EC410.unk8158 = 0;
+    D_800EC410.playerMode = 0;
     D_800EC410.unk815A = 0;
     D_800EC410.unk82C0 = 0;
-    D_800EC410.unk82C2 = 0;
+    D_800EC410.debugText = 0;
     D_800EC410.unk8270 = 0;
     D_800F4E90[0] = 0x32;
     for (i = 0; i < 32; i++) {
@@ -227,7 +227,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     D_800EC410.soundHeader = base + tbl[9];
     D_800EC410.monkeyData = (s32)(base + tbl[8]);
     if (func_80086FD8(level, (s16)old) != 0) {
-        dst = (u32 *)D_800EC410.unk8238;
+        dst = (u32 *)D_800EC410.bgmSeq;
         src = (s32 *)(base + tbl[0]);
         for (i = 0; i < (u32)(*tbl2 + 3) >> 2; i++) {
             *dst++ = *src++;
@@ -255,7 +255,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     o2 = ((s32 *)p)[p->unk10 + 2];
     o3 = ((s32 *)p)[p->unk10 + 3];
     o4 = ((s32 *)p)[p->unk10 + 4];
-    D_800EC410.unk8210 = (u8 *)&((s32 *)p)[p->unk10] + o1 + 2;
+    D_800EC410.floorNodes = (u8 *)&((s32 *)p)[p->unk10] + o1 + 2;
     D_800EC410.areaGrid = (u8 *)((s32 *)p + p->unk10) + o0 + 4;
     x = *(s16 *)((u8 *)&((s32 *)p)[p->unk10] + o0);
     D_800EC410.gridW = x;

@@ -25,13 +25,13 @@ s32 Gimmick_CamZonesOffUpdate_8013DEB4(Actor *p) {
     case 0:
         e = (UnkB *)((u8 *)D_800EC410.spawnEntries + p->unk08 * 0x18);
         if (e->unk16 >= p->unk0A) {
-            if (D_800EC410.unk8158 == 8) {
+            if (D_800EC410.playerMode == 8) {
                 p->unk02 = 1;
             }
         }
         break;
     case 1:
-        if (D_800EC410.unk8158 == 0) {
+        if (D_800EC410.playerMode == 0) {
             p->unk02 = 2;
             Camera_DisableAllZones_8004BD2C();
         }

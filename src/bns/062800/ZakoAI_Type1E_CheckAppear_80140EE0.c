@@ -11,7 +11,7 @@ extern s32 D_80145D20;
 void ZakoAI_Type1E_CheckAppear_80140EE0(Zako *arg0) {
     if (TrickCastle_BossIntroDone_8013D0C8() != 0) {
         if (func_8013D118() == 0) {
-            if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->unkA4) != 0) {
+            if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->searchRadius) != 0) {
                 arg0->state = 0xB;
                 Obj_Countdown_800558AC(arg0, 0x3C);
                 ZakoAI_Type1E_SetStrikeCentre_80140530(arg0);

@@ -35,7 +35,7 @@ void Zako_SaveRoomKills_800509EC(void) {
 
     base = D_800E7890_zakoCtl.unk4;
     if (D_800EC410.level == 0x20) {
-        D_800EC410.unk8168 = 0;
+        D_800EC410.zakoKills = 0;
         return;
     }
     if (D_800E7890_zakoCtl.unkC != 0) {

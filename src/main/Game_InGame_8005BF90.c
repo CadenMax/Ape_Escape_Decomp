@@ -133,26 +133,26 @@ s32 Game_InGame_8005BF90(void) {
             }
             Camera_Update_80047BF0();
             Light_SetMode_80015D78(1, 0, 0, 0);
-            if (D_800EC410.unk8100 & 1) {
+            if (D_800EC410.freezeFlags & 1) {
                 Player_Draw_80063688();
             } else {
                 Player_Update_800607E0();
             }
             if (D_800F51E0_gadgets & 0xC) {
                 if (D_800F51E0_gadgets & 8) {
-                    if (D_800EC410.unk8158 != 3) {
+                    if (D_800EC410.playerMode != 3) {
                         D_800B4E8C(0);
                         StageObj_UpdateRemount_8009B7A8();
                     }
                 } else {
-                    if (D_800EC410.unk8158 != 1) {
+                    if (D_800EC410.playerMode != 1) {
                         D_800B4E90(0);
                         StageObj_UpdateRemount_8009B7A8();
                     }
                 }
             }
             if (D_800F5B50 != 0) {
-                if (!(D_800EC410.unk8100 & 1)) {
+                if (!(D_800EC410.freezeFlags & 1)) {
                     RCCar_Update_80099588();
                 }
                 RCCar_Draw_80099BC0();
@@ -171,7 +171,7 @@ s32 Game_InGame_8005BF90(void) {
             RoomObjs_Update_80088B98();
             Gimmicks_UpdateRoom_8005B6AC();
             func_80067B50();
-            if (D_800EC410.unk8158 != 8 && D_800EC410.unk8158 != 0xD && !(D_800EC410.unk8100 & 1)) {
+            if (D_800EC410.playerMode != 8 && D_800EC410.playerMode != 0xD && !(D_800EC410.freezeFlags & 1)) {
                 Collision_Update_800724DC();
             }
             Sound_UpdateLoops_80086944();

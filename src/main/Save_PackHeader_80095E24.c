@@ -86,10 +86,10 @@ s32 Save_PackHeader_80095E24(void) {
     m = 0xFF0000;
     D_800E00D8.unk14 |= (t.a << 16) & m;
     D_800E00D8.unk14 |= (u8)t.b << 24;
-    if (D_800EC410.unk8142 != 0) {
+    if (D_800EC410.stereo != 0) {
         D_800E00D8.unk14 |= 1;
     }
-    if (D_800EC410.unk8140 != 0) {
+    if (D_800EC410.vibration != 0) {
         D_800E00D8.unk14 |= 2;
     }
     D_800E00D8.unk2 = D_800EC410.lives | (D_800EC410.unk8170 << 8);

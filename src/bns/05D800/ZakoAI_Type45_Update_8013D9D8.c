@@ -26,16 +26,16 @@ extern void Zako_Kill_80051EB8(Zako *, s32);
 
 void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unkA0 = 0x190;
+        obj->shadowSize = 0x190;
         obj->velZ = 0;
         obj->velY = 0;
         obj->velX = 0;
         obj->unk8F = 0;
-        obj->unk44 = 1;
+        obj->radius = 1;
         obj->viewRadius = 0x320;
-        obj->unk4A = -0x7EFD;
-        obj->unk48 = 1;
-        obj->unkAA = 0;
+        obj->collFlags = -0x7EFD;
+        obj->attack = 1;
+        obj->orbitAngle = 0;
         obj->flags.w &= ~0x1000;
         obj->pathIdx = 1;
         obj->flags.w &= ~0x40;
@@ -49,7 +49,7 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     switch (obj->state) {
     case 1:
         obj->velY -= 7;
@@ -65,7 +65,7 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
     case 2:
         ZakoAI_Type45_AddHitSphere_8013D98C(obj);
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
-            obj->unk7C = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
+            obj->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
             obj->state = 3;
             obj->anim = 2;
             obj->animFrame = ((Entry *)obj->animTable)[2].unk0;
@@ -87,7 +87,7 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
         obj->velY += 8;
         Obj_ApplyVelocity_80055510(obj);
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
-            Sound_FreeLoopSlot_800881F8(obj->unk7C);
+            Sound_FreeLoopSlot_800881F8(obj->loopSE);
             D_800E7860.unk1--;
             Zako_Kill_80051EB8(obj, 0);
         }

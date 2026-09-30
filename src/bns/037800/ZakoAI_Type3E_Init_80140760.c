@@ -8,14 +8,14 @@ void ZakoAI_Type3E_Init_80140760(Zako *obj) {
     s32 n = 0x32;
 
     obj->turnSpeed = 0x7D;
-    obj->unk48 = 1;
-    obj->unk4A = 0x103;
+    obj->attack = 1;
+    obj->collFlags = 0x103;
     obj->size = 4;
-    obj->unk44 = 0x1E;
+    obj->radius = 0x1E;
     obj->weight = 0xA;
-    obj->unkA0 = n;
+    obj->shadowSize = n;
     obj->viewRadius = n;
-    obj->unkAA = 0;
+    obj->orbitAngle = 0;
     obj->drops = 0;
     obj->flags.w &= ~0x1000;
     ZakoAI_Type3E_StartLoopSE_80140504();

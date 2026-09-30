@@ -86,8 +86,8 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
     bestNode = -1;
     hx = D_800EC410.gridHalfX;
     if (!(-hx < x && x < hx && -(hz = D_800EC410.gridHalfZ) < z && z < hz)) {
-        D_800EC410.unk829E = 0;
-        D_800EC410.unk82A0 = 0;
+        D_800EC410.queryMode = 0;
+        D_800EC410.skipAreaFloor = 0;
         return 0x7FFF;
     }
     floor = 0x7FFF;
@@ -98,7 +98,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         c38 = 0;
         c44 = 0;
         c40 = 0;
-        D_800B8DB4 = D_800EC410.unk8210;
+        D_800B8DB4 = D_800EC410.floorNodes;
         D_800B8DB0 = D_800EC410.areaGrid;
         gx = (x + hx) / 512;
         gz = (z + hz) / 512;
@@ -165,7 +165,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
             o = (RoomObj *)(i * 0x38 + (s32)D_800EC410.roomObjs);
             if (!(o->areaMask & mask)) continue;
-            if (D_800EC410.unk8298 == i) continue;
+            if (D_800EC410.floorIgnoreObj == i) continue;
             if (o->flags & 0x8000) continue;
             r = Ground_RoomObjHeight_8004DF58(o, x, y, z);
             if (r == 0) continue;
@@ -186,14 +186,14 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         }
         prev = best;
     }
-    if (D_800EC410.unk82A0 == 0) {
+    if (D_800EC410.skipAreaFloor == 0) {
         Room_AreaAt_80079858(x, y, z);
-        if (D_800EC410.unk829C >= 0) {
-            w = D_800EC410.roomObjs[D_800EC410.unk829C].kind & 0xF00;
+        if (D_800EC410.areaObj >= 0) {
+            w = D_800EC410.roomObjs[D_800EC410.areaObj].kind & 0xF00;
             if (w == 0x400 || w == 0x500) {
                 d = D_800AF3C8->unkA - D_800AF3C8->unk10;
                 if (d < best) {
-                    bestObj = D_800EC410.unk829C;
+                    bestObj = D_800EC410.areaObj;
                     best = d;
                     c40 = 0;
                     c44 = 0;
@@ -201,8 +201,8 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
             }
         }
     }
-    D_800EC410.unk829E = 0;
-    D_800EC410.unk82A0 = 0;
+    D_800EC410.queryMode = 0;
+    D_800EC410.skipAreaFloor = 0;
     if (best < floor) {
         if (bestObj < 0) {
             goto fail;

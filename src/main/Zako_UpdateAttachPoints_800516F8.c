@@ -14,7 +14,7 @@ void Zako_UpdateAttachPoints_800516F8(Zako *arg0) {
     UnkA *p;
 
     for (i = 0; i < 2; i++) {
-        p = ((UnkA **)&arg0->unk74)[i];
+        p = ((UnkA **)&arg0->attach0)[i];
         if (p == 0) {
             break;
         }

@@ -46,7 +46,7 @@ s32 Transition_StageStartUpdate_80095110(void) {
         if (val == 0) {
             Sound_PlaySE_800878D0(7);
             Countdown_SetDigit_80098410(1);
-            D_800EC410.unk8100 = 0;
+            D_800EC410.freezeFlags = 0;
             D_800B38A4 = 3;
         } else if ((s16) (val % 30) == 0) {
             Sound_PlaySE_800878D0(6);

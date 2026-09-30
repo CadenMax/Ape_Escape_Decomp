@@ -50,7 +50,7 @@ void ZakoAI_Type03_80053570(Zako *p) {
         ZakoAI_Type03Init_8005339C();
         p->flags.w |= 8;
     }
-    func_80058154(p, p->unk44);
+    func_80058154(p, p->radius);
     func_80053508(p);
     func_80053460(p);
     switch (p->state) {
@@ -138,7 +138,7 @@ void ZakoAI_Type03_80053570(Zako *p) {
             Zako_EnableCollision_80051DEC(p);
             Obj_PlaySE_80055424(p, 0x45);
             Zako_SpawnEffect_80057524(p, 4, 0, 0, 0);
-            p->unk44 = 0x5A;
+            p->radius = 0x5A;
             p->viewRadius = 0xE4;
         }
         break;

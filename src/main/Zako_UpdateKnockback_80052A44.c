@@ -40,7 +40,7 @@ u16 Zako_UpdateKnockback_80052A44(Zako *obj) {
         Zako_CheckHit_800529C0();
         return 0;
     }
-    obj->unk85++;
+    obj->kbFrames++;
     if (!((obj->flags.w >> 20) & 1)) {
         ground = Zako_MoveGetGround_800527AC(obj);
         Zako_HoldAnimEnd_80052678(obj);

@@ -45,6 +45,6 @@ void Player_Damage_8005E720(s32 arg0) {
         D_800F4E70.unk14 = arg0;
         D_800F4E70.unk16 = 0xC;
         D_800EC2A0_player.hurtTimer = 0x3C;
-        D_800EC2A0_player.unkF0 = 1;
+        D_800EC2A0_player.hurtLatch = 1;
     }
 }

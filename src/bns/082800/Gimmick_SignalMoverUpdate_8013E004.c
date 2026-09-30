@@ -34,7 +34,7 @@ s32 Gimmick_SignalMoverUpdate_8013E004(Arg8013E004 *arg0) {
             ent->flags = (ent->flags & 0xFFF0) | 2;
             EventCam_Start_8004D3BC(2);
             arg0->unk6 = 0;
-            D_800EC410.unk8100 = 7;
+            D_800EC410.freezeFlags = 7;
             arg0->sound = Sound_PlayLooped_800879B8(0, 0xB1);
         }
         break;
@@ -43,7 +43,7 @@ s32 Gimmick_SignalMoverUpdate_8013E004(Arg8013E004 *arg0) {
             ent->flags = (ent->flags & 0xFFF0) | 1;
             arg0->unk2 = 2;
             Sound_StopSE_80088144(0xB1, arg0->sound);
-            D_800EC410.unk8100 = 0;
+            D_800EC410.freezeFlags = 0;
         }
         break;
     case 2:

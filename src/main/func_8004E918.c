@@ -29,7 +29,7 @@ s32 func_8004E918(s16 arg0, Struct6 *arg1, VECTOR *arg2, s32 *arg3) {
     *(Struct10 *)sp10 = D_800A4ED0;
     p = (u8 *)sp10;
     *arg3 = 0;
-    if (D_800EC410.unk829E == 1) {
+    if (D_800EC410.queryMode == 1) {
         if (arg2->vx < -arg1->unk0) {
             return 0;
         }

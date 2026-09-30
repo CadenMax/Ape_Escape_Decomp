@@ -34,7 +34,7 @@ s32 Gimmick_StepRideUpdate_80142FB8(Actor *arg0) {
             arg0->unk6 = 0;
             obj->flags = (obj->flags & 0xFFF0) | 2;
             Player_SetMode_8007B3D4(0xB);
-            D_800EC410.unk8100 = 0;
+            D_800EC410.freezeFlags = 0;
         }
         return 0;
     case 1:

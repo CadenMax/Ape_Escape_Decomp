@@ -37,7 +37,7 @@ void Zako_Generator2_80057A48(void) {
             D_800AE9D2 = D_800AE9D2 * 5 + 1;
             D_800E7860.unk6 = (((D_800AE9D2 >> 8) * 15) >> 7) + 0x1E;
             D_800E7860.unk1++;
-        } else if (angle < p->unkA4 && p->unkA6 < angle &&
+        } else if (angle < p->searchRadius && p->areaRadius < angle &&
                    Zako_SpawnType_80056BE4(p->type, 0, D_800E7860.unk2) != 0) {
             if (D_800EC410.room == 0x2C) {
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;

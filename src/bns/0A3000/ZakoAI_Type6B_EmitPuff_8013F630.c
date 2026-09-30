@@ -6,8 +6,8 @@ extern void ZakoAI_Type6B_SpawnPuff_8013EF5C(SVECTOR *, SVECTOR *, s32, s32);
 
 void ZakoAI_Type6B_EmitPuff_8013F630(Zako *arg0) {
     SVECTOR sp10;
-    SVECTOR *a = (SVECTOR *)arg0->unk74;
-    SVECTOR *b = (SVECTOR *)arg0->unk78;
+    SVECTOR *a = (SVECTOR *)arg0->attach0;
+    SVECTOR *b = (SVECTOR *)arg0->attach1;
 
     sp10.vx = a->vx - b->vx;
     sp10.vy = a->vy - b->vy;

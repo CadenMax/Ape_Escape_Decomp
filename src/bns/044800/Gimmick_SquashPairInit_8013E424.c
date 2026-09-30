@@ -27,7 +27,7 @@ s32 Gimmick_SquashPairInit_8013E424(SpawnEntry *arg0) {
         arg0->unk6 = 0;
         idx = p1->model;
         if (idx >= 0) {
-            D_800B4E24[idx].unk18 = 0x2000;
+            D_800B4E24[idx].frame = 0x2000;
         }
         p1->sizeY = 0;
         p1->flags |= 0x8000;

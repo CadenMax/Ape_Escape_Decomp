@@ -26,7 +26,7 @@ s32 Gimmick_FallToGround_80091678(UnkA80091678 *arg0, UnkB80091678 *arg1) {
     s32 res;
     s32 idx;
 
-    D_800EC410.unk8298 = arg1->unk4;
+    D_800EC410.floorIgnoreObj = arg1->unk4;
     res = Ground_GetHeight_80043420(arg0->unk0, arg0->unk2 + arg1->unk16 + 8, arg0->unk4);
     if (res < arg0->unk2 + arg1->unk16 + 8) {
         arg1->unk16 = 0;

@@ -62,16 +62,16 @@ void Zako_Generator3_80057CD0(void) {
                 rnd = D_800AE9D2 * 5 + 1;
                 var_s1 = (rnd >> 8) + 0x320;
                 D_800AE9D2 = rnd;
-            } else if (Player_WithinXZ_80057114((s16) var_s3, (s16) var_s4, m->unkA6) != 0) {
-                var_s1 = m->unkA6;
-            } else if (Player_WithinXZ_80057114(m->homeX, m->homeZ, m->unkA4) != 0) {
+            } else if (Player_WithinXZ_80057114((s16) var_s3, (s16) var_s4, m->areaRadius) != 0) {
+                var_s1 = m->areaRadius;
+            } else if (Player_WithinXZ_80057114(m->homeX, m->homeZ, m->searchRadius) != 0) {
                 var_s3 = D_800EC2A0_player.posX;
                 var_s4 = D_800EC2A0_player.posZ;
                 rnd = D_800AE9D2 * 5 + 1;
                 var_s1 = (rnd >> 8) + 0x64;
                 D_800AE9D2 = rnd;
             } else {
-                var_s1 = (s16) m->unkA4 / 2;
+                var_s1 = (s16) m->searchRadius / 2;
             }
             sp[0] = (s16) var_s3 + ((func_8002FB70(angle) * (s16) var_s1) >> 12);
             sp[2] = (s16) var_s4 + ((func_8002FC40(angle) * (s16) var_s1) >> 12);

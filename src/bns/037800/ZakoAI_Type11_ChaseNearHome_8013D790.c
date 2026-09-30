@@ -28,7 +28,7 @@ void ZakoAI_Type11_ChaseNearHome_8013D790(Zako *this) {
     dx = this->homeX - D_800EC2A0_player.posX;
     dy = this->homeZ - D_800EC2A0_player.posZ;
     dist = (dx * dx) + (dy * dy);
-    if (dist < (s32) (this->unkA6 * this->unkA6)) {
+    if (dist < (s32) (this->areaRadius * this->areaRadius)) {
         frame = this->animFrame + 3;
         entry = (AnimEntry *) (this->anim * sizeof(AnimEntry) + (u32) this->animTable);
         this->animFrame = frame;

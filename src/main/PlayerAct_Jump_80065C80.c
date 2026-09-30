@@ -29,19 +29,19 @@ void PlayerAct_Jump_80065C80(void) {
     s32 x, z, m;
     if (D_800EC2A0_player.heldGadget == 4) {
         if (D_800F51E0_gadgets.unk4 == 1) {
-            D_800EC2A0_player.velX >>= 1;
-            D_800EC2A0_player.velZ >>= 1;
+            D_800EC2A0_player.prevVelX >>= 1;
+            D_800EC2A0_player.prevVelZ >>= 1;
         }
         D_800F51E0_gadgets.unk4 = 0;
         D_800F51E0_gadgets.unk8 = 0;
     }
     Camera_ExitLook_80048450();
-    x = D_800EC2A0_player.velX * D_800EC0D0_kakeruParams.jusp1 / 100;
+    x = D_800EC2A0_player.prevVelX * D_800EC0D0_kakeruParams.jusp1 / 100;
     m = D_800EC0D0_kakeruParams.jump1;
-    z = D_800EC2A0_player.velZ * D_800EC0D0_kakeruParams.jusp1 / 100;
+    z = D_800EC2A0_player.prevVelZ * D_800EC0D0_kakeruParams.jusp1 / 100;
     D_800EC2A0_player.velY = (D_800EC0D0_kakeruParams.gravt + m) << 7;
+    D_800EC2A0_player.prevVelX = x;
     D_800EC2A0_player.velX = x;
-    D_800EC2A0_player.unk120 = x;
+    D_800EC2A0_player.prevVelZ = z;
     D_800EC2A0_player.velZ = z;
-    D_800EC2A0_player.unk128 = z;
 }

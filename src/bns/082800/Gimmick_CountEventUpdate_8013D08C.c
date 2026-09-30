@@ -28,19 +28,19 @@ s32 Gimmick_CountEventUpdate_8013D08C(Arg8013D08C *arg0) {
     switch (arg0->unk2) {
     case 0:
         p = (Slot8013D08C *)((char *)D_800EC410.spawnEntries + arg0->unk8 * 0x18);
-        if (p->unk16 > arg0->unkA && D_800EC410.unk8158 == 8) {
+        if (p->unk16 > arg0->unkA && D_800EC410.playerMode == 8) {
             arg0->unk2 = 1;
         }
         break;
     case 1:
-        if (D_800EC410.unk8158 == 0) {
+        if (D_800EC410.playerMode == 0) {
             Gimmick_Trigger_8008FD10(arg0->unkE, arg0);
             Gimmick_Trigger_8008FD10(arg0->unk10, arg0);
             arg0->unk2 = 2;
             if (D_800EC410.gameMode != 0x13) {
                 if (arg0->unkC > 0) {
                     EventCam_Start_8004D3BC(arg0->unkC - 1);
-                    D_800EC410.unk8100 = 7;
+                    D_800EC410.freezeFlags = 7;
                 }
             }
         }

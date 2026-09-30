@@ -3,7 +3,7 @@
 
 void ZakoAI_Type42_HandleSignal_8014020C(Zako *arg0) {
     if (arg0->life != 0) {
-        if (arg0->unkCF == 1) {
+        if (arg0->monkeySignal == 1) {
             if (!(arg0->flags.w & 1)) {
                 arg0->flags.w |= 1;
                 arg0->state = 2;
@@ -17,6 +17,6 @@ void ZakoAI_Type42_HandleSignal_8014020C(Zako *arg0) {
             }
         }
     } else {
-        arg0->unk5E = 2;
+        arg0->status = 2;
     }
 }

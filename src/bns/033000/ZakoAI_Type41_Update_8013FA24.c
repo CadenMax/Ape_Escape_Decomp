@@ -15,11 +15,11 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
     u16 t;
 
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unk4A = -0x3EFF;
+        obj->collFlags = -0x3EFF;
         obj->viewRadius = 0xDC;
-        obj->unk44 = 0x78;
-        obj->unkA0 = 0x96;
-        obj->unk48 = 0;
+        obj->radius = 0x78;
+        obj->shadowSize = 0x96;
+        obj->attack = 0;
         obj->anim = 0;
         obj->flags.w &= ~1;
         obj->size = 0x10;
@@ -27,14 +27,14 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     if ((obj->contact >> 28) == 0xB && obj->anim != 4) {
         obj->flags.w &= ~1;
         Zako_SetStateAnim_80056E70(obj, 2, 4);
         Obj_PlaySE_80055424(obj, 0x15);
     }
     if (obj->state == 1) {
-        switch (obj->unkCF) {
+        switch (obj->monkeySignal) {
         case 1:
             if (!(obj->flags.w & 1)) {
                 obj->flags.w |= 1;
@@ -51,7 +51,7 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
             break;
         }
     }
-    obj->unkCF = 0;
+    obj->monkeySignal = 0;
     if (obj->state == 2) {
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
             obj->state = 1;

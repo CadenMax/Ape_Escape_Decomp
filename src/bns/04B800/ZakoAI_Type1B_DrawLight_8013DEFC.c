@@ -15,7 +15,7 @@ void ZakoAI_Type1B_DrawLight_8013DEFC(Zako *arg0, s32 arg1) {
     Vec3s16 *pos;
 
     flags = arg0->flags.w;
-    pos = (Vec3s16 *)arg0->unk74;
+    pos = (Vec3s16 *)arg0->attach0;
     if ((flags >> 2) & 1) {
         arg0->flags.w = flags & ~0x2000;
         pos->x = arg0->posX;

@@ -58,7 +58,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *arg0) {
         ZakoAI_Type39_Init_8013F528(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     ZakoAI_Type39_BodyHitSphere_8013F37C(arg0);
     switch (arg0->state) {
     case 1:

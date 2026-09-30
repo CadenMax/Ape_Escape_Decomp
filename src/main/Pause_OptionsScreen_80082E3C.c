@@ -103,10 +103,10 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     tbl = D_800B2924;
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 5), 0xB8, 0x34, 1);
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 6), 0xF4, 0x34, 1);
-    Pause_DrawCursor_800821B0(D_800EC410.unk8140 ? 0xC8 : 0x104, 0x34, 0x40);
+    Pause_DrawCursor_800821B0(D_800EC410.vibration ? 0xC8 : 0x104, 0x34, 0x40);
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 7), 0xB4, 0x4E, 1);
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 8), 0x104, 0x4E, 1);
-    Pause_DrawCursor_800821B0(D_800EC410.unk8142 ? 0xD4 : 0x124, 0x4E, 0x58);
+    Pause_DrawCursor_800821B0(D_800EC410.stereo ? 0xD4 : 0x124, 0x4E, 0x58);
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 9), 0x104, 0xB6, 0);
     Text_SetPos_8008DE90(0xE4, 0xB6);
     Text_Print_8008DEA8(Str_Nth_800833CC(tbl, 0xB));
@@ -114,14 +114,14 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     switch (sel) {
     case 0:
         if (btn & 0xA0F0) {
-            D_800EC410.unk8140 ^= 1;
+            D_800EC410.vibration ^= 1;
             Sound_PlaySE_800878D0(3);
         }
         break;
     case 1:
         if (btn & 0xA0F0) {
-            D_800EC410.unk8142 ^= 1;
-            Sound_SetStereo_80087D3C(D_800EC410.unk8142);
+            D_800EC410.stereo ^= 1;
+            Sound_SetStereo_80087D3C(D_800EC410.stereo);
             Sound_PlaySE_800878D0(3);
         }
         break;
@@ -177,8 +177,8 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         if (btn & 0xF0) {
             Sound_ResetVolume_80086500(1);
             Sound_GetVolume_8008658C(&D_800BF050.unk4);
-            D_800EC410.unk8140 = 1;
-            D_800EC410.unk8142 = 1;
+            D_800EC410.vibration = 1;
+            D_800EC410.stereo = 1;
             Sound_SetStereo_80087D3C(1);
             Sound_PlaySE_800878D0(3);
         }

@@ -59,26 +59,26 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *arg0) {
         ZakoAI_Type09_Init_8013DD5C(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (arg0->anim == 2) {
         arg0->turnSpeed = 0x2D;
     } else {
         arg0->turnSpeed = 0x16;
     }
-    ZakoAI_Type09_FootDust_8013D7AC(arg0, arg0->unk74);
+    ZakoAI_Type09_FootDust_8013D7AC(arg0, arg0->attach0);
     switch (arg0->state) {
     case 1:
-        if (arg0->unk7C == -1) {
-            arg0->unk7C = Sound_AddLoopEntry_8008850C(0x70B3, 0x1000, &arg0->posX);
+        if (arg0->loopSE == -1) {
+            arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70B3, 0x1000, &arg0->posX);
         }
-        if (Zako_IsSpikeInBoxXZ_80057084(arg0, arg0->unkA6) != 0) {
+        if (Zako_IsSpikeInBoxXZ_80057084(arg0, arg0->areaRadius) != 0) {
             arg0->state = 2;
             arg0->anim = 5;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
-            if (arg0->unk7C != -1) {
-                Sound_FreeLoopSlot_800881F8(arg0->unk7C);
+            if (arg0->loopSE != -1) {
+                Sound_FreeLoopSlot_800881F8(arg0->loopSE);
             }
-            arg0->unk7C = -1;
+            arg0->loopSE = -1;
             Obj_PlaySE_80055424(arg0, 0xB4);
         }
         break;
@@ -132,7 +132,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *arg0) {
                 }
                 if (d == 24 || d == 37) {
                     Zako_AddHitSphereNear_80058240(arg0, 200, arg0->posX + ((arg0->dir.vx * 125) >> 10), arg0->posY - arg0->viewRadius / 2,
-                                  arg0->posZ + ((arg0->dir.vz * 125) >> 10), arg0->unk48, arg0->unk4A);
+                                  arg0->posZ + ((arg0->dir.vz * 125) >> 10), arg0->attack, arg0->collFlags);
                 }
                 if ((d == 25 || d == 38) && (arg0->contact >> 28) == 6 && (D_800EC2FE_playerState < 0x1D0 || D_800EC2FE_playerState > 0x210)) {
                     Effect_SpawnChunks_80070310(D_800B4E48, D_80141158);
@@ -167,7 +167,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *arg0) {
     case 8:
         ZakoAI_Type09_Skid_8013D4B8(arg0);
         if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
-            arg0->unk44 = 0x118;
+            arg0->radius = 0x118;
             arg0->state = 9;
             arg0->anim = 10;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
@@ -232,7 +232,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *arg0) {
         break;
     case 12:
         if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
-            arg0->unk44 = 0x118;
+            arg0->radius = 0x118;
             arg0->state = 13;
             arg0->anim = 12;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;

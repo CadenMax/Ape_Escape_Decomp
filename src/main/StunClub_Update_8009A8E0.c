@@ -47,7 +47,7 @@ void StunClub_Update_8009A8E0(void) {
     s32 z;
     s32 k;
 
-    if (D_800EC410.unk8100 & 1) {
+    if (D_800EC410.freezeFlags & 1) {
         StunClub_DrawModel_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.unk28 + 0x800);
         return;
     }
@@ -107,7 +107,7 @@ void func_8009AB08(void) {
     s32 v;
     s32 k;
 
-    if (D_800EC410.unk8100 & 1) {
+    if (D_800EC410.freezeFlags & 1) {
         StunClub_DrawModel_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.unk28 + 0x800);
         return;
     }

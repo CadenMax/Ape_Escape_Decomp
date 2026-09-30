@@ -10,6 +10,6 @@ void func_80052CC0(s16 arg0, s8 arg1) {
 
     idx = D_800E7870[arg0];
     if (idx != -1) {
-        D_800E6A20_zako[idx].unkCF = arg1;
+        D_800E6A20_zako[idx].monkeySignal = arg1;
     }
 }

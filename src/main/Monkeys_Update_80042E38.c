@@ -46,7 +46,7 @@ s32 Monkeys_Update_80042E38(void) {
         }
     }
     if (D_800B4DB4 == 0 && D_800EC410.totalMonkeys > 0) {
-        if (!(D_800EC410.unk8100 & 2)) {
+        if (!(D_800EC410.freezeFlags & 2)) {
             Monkeys_ThinkNear_800424F4();
         }
         Monkeys_UpdateNear_80042B88();

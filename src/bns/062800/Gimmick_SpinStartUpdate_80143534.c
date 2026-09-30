@@ -19,8 +19,8 @@ s32 Gimmick_SpinStartUpdate_80143534(SpawnEntry *arg0) {
         ent->unk36 = 0;
         ent->kind |= 0x103;
         ent->flags = (ent->flags & 0xFFF0) | 2;
-        t = ent->unkC * 2;
-        ent->unkC = t / 360;
+        t = ent->phase * 2;
+        ent->phase = t / 360;
         break;
     case 2:
         arg0->unk6++;

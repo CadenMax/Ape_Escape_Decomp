@@ -29,7 +29,7 @@ void Zako_Generator1Spawn_800576A8(s32 arg0, s32 arg1, s32 arg2) {
     x = (s16) arg1;
     z = (s16) arg2;
 
-    if (func_80056E9C(D_800EC2A0_player.posX - x, D_800EC2A0_player.posZ - z, D_800E6A20_zako[D_800E7860.unk2].unkA4) != 0) {
+    if (func_80056E9C(D_800EC2A0_player.posX - x, D_800EC2A0_player.posZ - z, D_800E6A20_zako[D_800E7860.unk2].searchRadius) != 0) {
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
         angle = (((D_800AE9D0 >> 8) << 12) / 255) % 4096;
         D_800AE9D2 = D_800AE9D2 * 5 + 1;
@@ -40,8 +40,8 @@ void Zako_Generator1Spawn_800576A8(s32 arg0, s32 arg1, s32 arg2) {
     } else {
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
         angle = (((D_800AE9D0 >> 8) << 12) / 255) % 4096;
-        sp[0] = x + ((func_8002FB70(angle) * D_800E6A20_zako[D_800E7860.unk2].unkA4) >> 12);
-        sp[2] = z + ((func_8002FC40(angle) * D_800E6A20_zako[D_800E7860.unk2].unkA4) >> 12);
+        sp[0] = x + ((func_8002FB70(angle) * D_800E6A20_zako[D_800E7860.unk2].searchRadius) >> 12);
+        sp[2] = z + ((func_8002FC40(angle) * D_800E6A20_zako[D_800E7860.unk2].searchRadius) >> 12);
         sp[1] = D_800EC2A0_player.posY - 0xFA0;
     }
     if (Zako_SpawnType_80056BE4((s16) arg0, sp, D_800E7860.unk2) != 0) {

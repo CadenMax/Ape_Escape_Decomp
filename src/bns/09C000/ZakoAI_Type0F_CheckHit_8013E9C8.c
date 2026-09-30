@@ -19,6 +19,6 @@ void ZakoAI_Type0F_CheckHit_8013E9C8(Zako *arg0) {
     } else {
         arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x96, (s16)arg0->posX,
             (s16)(arg0->posY - ((s16)arg0->viewRadius >> 1)),
-            (s16)arg0->posZ, arg0->unk48, arg0->unk4A);
+            (s16)arg0->posZ, arg0->attack, arg0->collFlags);
     }
 }

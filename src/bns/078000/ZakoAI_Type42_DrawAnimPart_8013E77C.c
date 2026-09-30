@@ -30,7 +30,7 @@ void ZakoAI_Type42_DrawAnimPart_8013E77C(Zako *arg0) {
     u16 temp;
     s32 next;
 
-    if (arg0->size != 0 && (arg0->flags.w & 1) && (u16)arg0->unk5E != 1) {
+    if (arg0->size != 0 && (arg0->flags.w & 1) && (u16)arg0->status != 1) {
         p->unk24 = arg0->posX;
         p->unk28 = arg0->posY;
         p->unk2C = arg0->posZ;

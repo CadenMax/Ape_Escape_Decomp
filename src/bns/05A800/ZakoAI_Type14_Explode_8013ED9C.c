@@ -19,6 +19,6 @@ s32 ZakoAI_Type14_Explode_8013ED9C(Zako *actor, s32 arg1, s32 arg2) {
     v.x = actor->rootTrans[0];
     v.y = actor->rootTrans[1];
     v.z = actor->rootTrans[2];
-    Zako_AddHitSphereNear_80058240(actor, (s16) (arg2 * 280 / arg1), (s16) v.x, (s16) v.y, (s16) v.z, actor->unk48, actor->unk4A);
+    Zako_AddHitSphereNear_80058240(actor, (s16) (arg2 * 280 / arg1), (s16) v.x, (s16) v.y, (s16) v.z, actor->attack, actor->collFlags);
     return arg2 == arg1;
 }

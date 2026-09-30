@@ -9,12 +9,12 @@ extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 
 void ZakoAI_Type09_Init_8013DD5C(Zako *obj) {
     obj->turnSpeed = 0x16;
-    obj->unk48 = 1;
-    obj->unk4A = -0x3DFD;
+    obj->attack = 1;
+    obj->collFlags = -0x3DFD;
     obj->size = 7;
-    obj->unk44 = 0x118;
+    obj->radius = 0x118;
     obj->life = 3;
-    obj->unkA0 = 400;
+    obj->shadowSize = 400;
     obj->unkDD = 0xFF;
     obj->viewRadius = 400;
     obj->velZ = 0;
@@ -29,8 +29,8 @@ void ZakoAI_Type09_Init_8013DD5C(Zako *obj) {
         Zako_FacePathPoint_8005868C(obj, 1);
     }
     obj->flags.w |= 0x2000;
-    obj->unk74 = func_80057160(obj, 9, 0);
-    obj->unk7C = -1;
+    obj->attach0 = func_80057160(obj, 9, 0);
+    obj->loopSE = -1;
     obj->anim = 4;
     obj->animFrame = obj->animTable[8];
 }

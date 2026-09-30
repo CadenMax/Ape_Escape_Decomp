@@ -86,7 +86,7 @@ s32 Title_Menu_80136D00(void) {
     sel = D_80137838_fadeState;
     g->prim = p;
     if (sel == 1) {
-        if ((u16)g->unk816C != 0) {
+        if ((u16)g->libCryptFailed != 0) {
             return 0;
         }
         btn = D_800E53E0.changed & D_800E53E0.held;

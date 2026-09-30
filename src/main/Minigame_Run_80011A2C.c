@@ -40,10 +40,10 @@ s32 Minigame_Run_80011A2C(s32 arg0) {
     src = Save_MinigameData_800119F4(arg0);
     buf = (u16 *)0x1F800000;
     buf[0] = 0;
-    if (D_800EC410.unk8142 != 0) {
+    if (D_800EC410.stereo != 0) {
         buf[0] = 1;
     }
-    if (D_800EC410.unk8140 != 0) {
+    if (D_800EC410.vibration != 0) {
         buf[0] |= 2;
     }
     for (i = 0; i < 0x40; i++) {
@@ -60,14 +60,14 @@ s32 Minigame_Run_80011A2C(s32 arg0) {
     func_800284E4(0);
     Game_InitSystem_8005CD70();
     if (buf[0] & 1) {
-        D_800EC410.unk8142 = 1;
+        D_800EC410.stereo = 1;
     } else {
-        D_800EC410.unk8142 = 0;
+        D_800EC410.stereo = 0;
     }
     if (buf[0] & 2) {
-        D_800EC410.unk8140 = 1;
+        D_800EC410.vibration = 1;
     } else {
-        D_800EC410.unk8140 = 0;
+        D_800EC410.vibration = 0;
     }
     src = Save_MinigameData_800119F4(arg0);
     for (i = 0; i < 0x40; i++) {

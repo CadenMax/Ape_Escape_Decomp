@@ -73,7 +73,7 @@ s32 Mod0D8000_MainPicture_8013668C(void) {
     p->draw.b0 = 0;
 
     D_800EC410.bufIdx = 0;
-    D_800EC410.unk82C2 |= 2;
+    D_800EC410.debugText |= 2;
     D_80136CF2 = 0;
     D_80136CF4 = 0x1E;
 

@@ -19,7 +19,7 @@ void ZakoAI_Type32_Update_8013EAF8(Zako *arg0) {
     u8 temp;
 
     if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->unkA0 = 0x32;
+        arg0->shadowSize = 0x32;
         arg0->turnSpeed = 0x5B;
         arg0->unkA8 = 0;
         arg0->unk8F = 0;
@@ -28,8 +28,8 @@ void ZakoAI_Type32_Update_8013EAF8(Zako *arg0) {
         arg0->animFrame = *arg0->animTable;
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
-    Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6, (arg0->unkA8 >> 3) + 4);
+    func_80058154(arg0, arg0->radius);
+    Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->areaRadius, (arg0->unkA8 >> 3) + 4);
     temp = arg0->state;
     switch (temp) {
     case 1:

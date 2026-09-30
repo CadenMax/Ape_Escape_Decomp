@@ -36,5 +36,5 @@ void ZakoAI_Type13_Dive_80140160(Zako *arg0) {
     dst->z = arg0->velZ;
     arg0->flags.w = (arg0->flags.w & 0xFF3FFFFF) | 0x800000;
     Obj_ApplyVelocity_80055510(arg0);
-    arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, (s16) (arg0->unk44 + 0x32), arg0->posX, (s16) (arg0->posY - 0x1E), (s16) arg0->posZ, 1, 0x103);
+    arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, (s16) (arg0->radius + 0x32), arg0->posX, (s16) (arg0->posY - 0x1E), (s16) arg0->posZ, 1, 0x103);
 }

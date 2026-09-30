@@ -50,7 +50,7 @@ s32 Gimmick_GrowInUpdate_801444E4(Ent *arg0) {
                     obj->flags = obj->flags & 0x7FFF;
                     Sound_PlaySE_800878D0(0x9C);
                     EventCam_Start_8004D3BC(1);
-                    D_800EC410.unk8100 = 7;
+                    D_800EC410.freezeFlags = 7;
                 }
             }
         }

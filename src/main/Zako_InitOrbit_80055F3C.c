@@ -10,9 +10,9 @@ void Zako_InitOrbit_80055F3C(Zako *arg0, s32 arg1) {
     t = D_800AE9D0 * 5 + 1;
     D_800AE9D0 = t;
     temp = (s32)((t >> 8) << 12) / 255;
-    arg0->unkAA = temp % 0x1000;
+    arg0->orbitAngle = temp % 0x1000;
     t = D_800AE9D0 * 5 + 1;
     D_800AE9D0 = t;
-    arg0->flags.bits.b19 = t >> 8;
-    arg0->unkDF = (arg1 * 3960) / (arg0->unkA6 * 10);
+    arg0->flags.bits.orbitRev = t >> 8;
+    arg0->orbitStep = (arg1 * 3960) / (arg0->areaRadius * 10);
 }

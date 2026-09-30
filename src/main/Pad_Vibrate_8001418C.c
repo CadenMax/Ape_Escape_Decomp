@@ -10,7 +10,7 @@ extern s32 func_8002B54C(s32);
 // "Vibration TEST" calls it with motor 1 and the power it prints as "VibPow";
 // motor 0 is the small on/off motor.
 void Pad_Vibrate_8001418C(s32 arg0, s32 arg1, s32 arg2) {
-    if (D_800EC410.unk8140 != 0) {
+    if (D_800EC410.vibration != 0) {
         if (func_8002B54C(0) == 6) {
             switch (arg0) {
             case 0:

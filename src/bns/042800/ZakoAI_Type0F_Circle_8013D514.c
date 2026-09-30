@@ -11,13 +11,13 @@ void ZakoAI_Type0F_Circle_8013D514(Zako *arg0) {
     s32 tempX;
     s32 tempZ;
 
-    angle = arg0->unkAA + 0x22;
-    arg0->unkAA = angle - ((angle / 0x1000) * 0x1000);
+    angle = arg0->orbitAngle + 0x22;
+    arg0->orbitAngle = angle - ((angle / 0x1000) * 0x1000);
 
-    tempX = (func_8002FC40(arg0->unkAA) * arg0->unkA6) >> 12;
+    tempX = (func_8002FC40(arg0->orbitAngle) * arg0->areaRadius) >> 12;
     arg0->velX = (arg0->homeX + tempX) - arg0->posX;
 
-    tempZ = (func_8002FB70(arg0->unkAA) * arg0->unkA6) >> 12;
+    tempZ = (func_8002FB70(arg0->orbitAngle) * arg0->areaRadius) >> 12;
     arg0->velY = arg0->homeY - arg0->posY;
     arg0->velZ = (arg0->homeZ + tempZ) - arg0->posZ;
 

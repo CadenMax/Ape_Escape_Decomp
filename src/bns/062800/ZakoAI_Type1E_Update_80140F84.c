@@ -63,7 +63,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *arg0) {
         ZakoAI_Type1E_Init_80140A18(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (arg0->kbMode != 0) {
         if (Zako_IsOutsideArea_80055390(arg0, 0) != 0) {
             arg0->velZ = 0;
@@ -136,7 +136,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *arg0) {
             if (((D_800AE9D0 >> 8) & 3) == 0) {
                 Obj_PlaySE_80055424(arg0, 0x5B);
                 if (arg0->animFrame < ((Entry *) arg0->animTable)[arg0->anim].unk0 + 0x18) {
-                    p = arg0->unk74;
+                    p = arg0->attach0;
                     TrickCastle_AddFx_8013D54C(2, arg0->slot, p, p, 0);
                 }
             }

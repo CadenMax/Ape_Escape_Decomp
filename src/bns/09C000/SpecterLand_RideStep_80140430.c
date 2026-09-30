@@ -154,7 +154,7 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
     } else {
         D_800E7940.unk8 = 0;
     }
-    if (D_80142C3C > 0 && D_800EC410.unk8158 == 2) {
+    if (D_80142C3C > 0 && D_800EC410.playerMode == 2) {
         Pad_Vibrate_8001418C(1, D_80142C3C, D_80142C3E);
     }
     if (o->unk36 != 4) {

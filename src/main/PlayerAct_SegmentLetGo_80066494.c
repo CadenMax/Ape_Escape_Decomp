@@ -10,11 +10,11 @@ void PlayerAct_SegmentLetGo_80066494(void) {
     Pad *src = &D_800E53E0;
 
     D_800EC2A0_player.velY = 0;
-    D_800EC2A0_player.unk118 = 0;
+    D_800EC2A0_player.prevVelY = 0;
     D_800EC2A0_player.posY += 0x10;
-    D_800EC2A0_player.unk120 = D_800EC2A0_player.dir.vx * 16;
-    D_800EC2A0_player.unk128 = D_800EC2A0_player.dir.vz * 16;
-    D_800EC2A0_player.unk74 = src->rightWorld;
-    D_800EC2A0_player.dir = D_800EC2A0_player.unk74;
+    D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * 16;
+    D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * 16;
+    D_800EC2A0_player.targetDir = src->rightWorld;
+    D_800EC2A0_player.dir = D_800EC2A0_player.targetDir;
     Player_SetMode_8007B3D4(0);
 }

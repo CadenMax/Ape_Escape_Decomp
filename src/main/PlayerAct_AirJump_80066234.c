@@ -31,15 +31,15 @@ void PlayerAct_AirJump_80066234(void) {
     if (D_800E53E0.state.s.left != 0) {
         x = D_800E53E0.leftWorld.vx;
         z = D_800E53E0.leftWorld.vz;
-        D_800EC2A0_player.unk74.vy = 0;
-        D_800EC2A0_player.unk74.vx = x;
-        D_800EC2A0_player.unk74.vz = z;
-        D_800EC2A0_player.velX = ((x * p->unk64 >> 7) * D_800EC0D0_kakeruParams.runsp * D_800EC0D0_kakeruParams.jusp3) >> 12;
-        D_800EC2A0_player.velZ = ((z * p->unk64 >> 7) * D_800EC0D0_kakeruParams.runsp * D_800EC0D0_kakeruParams.jusp3) >> 12;
+        D_800EC2A0_player.targetDir.vy = 0;
+        D_800EC2A0_player.targetDir.vx = x;
+        D_800EC2A0_player.targetDir.vz = z;
+        D_800EC2A0_player.prevVelX = ((x * p->unk64 >> 7) * D_800EC0D0_kakeruParams.runsp * D_800EC0D0_kakeruParams.jusp3) >> 12;
+        D_800EC2A0_player.prevVelZ = ((z * p->unk64 >> 7) * D_800EC0D0_kakeruParams.runsp * D_800EC0D0_kakeruParams.jusp3) >> 12;
     } else {
-        D_800EC2A0_player.unk74 = D_800EC2A0_player.dir;
+        D_800EC2A0_player.targetDir = D_800EC2A0_player.dir;
     }
     D_800EC2A0_player.velY = D_800EC0E0_jump3 << 7;
-    D_800EC2A0_player.unk120 = D_800EC2A0_player.velX;
-    D_800EC2A0_player.unk128 = D_800EC2A0_player.velZ;
+    D_800EC2A0_player.velX = D_800EC2A0_player.prevVelX;
+    D_800EC2A0_player.velZ = D_800EC2A0_player.prevVelZ;
 }

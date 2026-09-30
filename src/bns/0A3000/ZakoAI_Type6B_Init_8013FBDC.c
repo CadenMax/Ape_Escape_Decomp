@@ -22,14 +22,14 @@ extern void Zako_DisableCollision_80051E54(Zako *);
 void ZakoAI_Type6B_Init_8013FBDC(Zako *a) {
     SubThing *p;
 
-    a->unkA0 = 0x12C;
+    a->shadowSize = 0x12C;
     a->turnSpeed = 0x5B;
-    a->unk44 = 0xE6;
+    a->radius = 0xE6;
     a->viewRadius = 0x190;
-    a->unkCD = 4;
+    a->hitAnim = 4;
     a->weight = 7;
     a->drops = 6;
-    a->unk7C = -1;
+    a->loopSE = -1;
     a->flags.w &= 0xFCFFFFFF;
     a->flags.w |= 0x1000000;
     a->flags.w |= 0x200000;
@@ -40,14 +40,14 @@ void ZakoAI_Type6B_Init_8013FBDC(Zako *a) {
     a->flags.w |= 0x2000;
 
     p = &D_80144658[D_800E7860[1]].unk0;
-    a->unk74 = (s32)p;
+    a->attach0 = (s32)p;
     p->unk8 = 7;
-    ((SubThing *)a->unk74)->unkA = 0x5D;
+    ((SubThing *)a->attach0)->unkA = 0x5D;
 
     p = &D_80144658[D_800E7860[1]].unkC;
-    a->unk78 = (s32)p;
+    a->attach1 = (s32)p;
     p->unk8 = 7;
-    ((SubThing *)a->unk78)->unkA = 0x5E;
+    ((SubThing *)a->attach1)->unkA = 0x5E;
 
     ZakoAI_Type6B_ClearPuffs_8013EEDC();
 

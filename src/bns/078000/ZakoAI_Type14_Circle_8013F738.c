@@ -13,13 +13,13 @@ void ZakoAI_Type14_Circle_8013F738(Zako *arg0) {
     s32 t;
 
     angle = Vec_Length_80046638(D_800EC2A0_player.posX - arg0->homeX, 0, D_800EC2A0_player.posZ - arg0->homeZ);
-    if ((arg0->unkA6 + 0x600) < angle) {
+    if ((arg0->areaRadius + 0x600) < angle) {
         var = 8;
-    } else if (angle < arg0->unkA6) {
+    } else if (angle < arg0->areaRadius) {
         var = 0x20;
     } else {
         t = 0x600 - angle;
         var = (t / 64) + 8;
     }
-    Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6, var);
+    Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->areaRadius, var);
 }

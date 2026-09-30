@@ -12,7 +12,7 @@ void ZakoAI_Type42_DrawGlow_801404A4(Zako *arg0, s32 arg1) {
     u16 sp[3];
     SubA *p;
 
-    p = (SubA *)arg0->unk74;
+    p = (SubA *)arg0->attach0;
     sp[0] = arg0->posX;
     sp[1] = p->unk2 + 0xF0;
     sp[2] = arg0->posZ;

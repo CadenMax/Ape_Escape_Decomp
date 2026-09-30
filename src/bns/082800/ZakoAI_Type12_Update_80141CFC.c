@@ -31,7 +31,7 @@ void ZakoAI_Type12_Update_80141CFC(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
         arg0->turnSpeed = 0x5B;
         D_80144850 = -0x365;
-        arg0->unkA0 = 0;
+        arg0->shadowSize = 0;
         arg0->scaleX = 0;
         arg0->unkA8 = 0;
         arg0->anim = 0;

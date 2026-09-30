@@ -38,8 +38,8 @@ void func_80032AFC(UnkHeader *arg0) {
 
     if (arg0 == 0) {
         D_800B4E30 = 0;
-        D_800EC2A0_player.unk14A = 0;
-        D_800EC2A0_player.unk14B = 0;
+        D_800EC2A0_player.idleAnimQueued = 0;
+        D_800EC2A0_player.idleAnimReady = 0;
         D_800EC2A0_player.idleTimer = 0;
         return;
     }

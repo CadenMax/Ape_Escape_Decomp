@@ -155,7 +155,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
     case 30:
         if ((mode & 0xFF) != 0x1B) {
             Player_SetMode_8007B3D4(0xD);
-            D_800EC410.unk8100 = 6;
+            D_800EC410.freezeFlags = 6;
         } else {
             Player_SetMode_8007B3D4(0xB);
         }
@@ -176,7 +176,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         Level_UpdateClearStatus_80097CDC();
         Save_StoreLevelStatus_80096718(D_800EC410.level);
     case 22:
-        D_800EC410.unk8100 = -1;
+        D_800EC410.freezeFlags = -1;
         D_800EC2A0_player.moveZ = 0;
         D_800EC2A0_player.moveY = 0;
         D_800EC2A0_player.moveX = 0;
@@ -186,8 +186,8 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         break;
     case 9:
         Sound_FadeOutBGM_800876E4();
-        if (++D_800EC410.unk8160 >= 0x100) {
-            D_800EC410.unk8160 = 0xFF;
+        if (++D_800EC410.gameOvers >= 0x100) {
+            D_800EC410.gameOvers = 0xFF;
         }
     case 8:
         if (D_800EC410.level == 0x21) {
@@ -219,7 +219,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         Sound_PlaySE_800878D0(0x7B);
         Load_ReadCurrent_80011208();
         D_800EC410.unk813A = 0;
-        if (D_800EC410.unk8158 == 1) {
+        if (D_800EC410.playerMode == 1) {
             D_800EC2A0_player.heldGadget = D_800EC2A0_player.prevGadget;
         }
         Gfx_WaitFlip_8005DEBC();
@@ -285,7 +285,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         break;
     case 33:
         func_8013EA24();
-        D_800EC410.unk8100 = 1;
+        D_800EC410.freezeFlags = 1;
         break;
     case 5:
     case 14:

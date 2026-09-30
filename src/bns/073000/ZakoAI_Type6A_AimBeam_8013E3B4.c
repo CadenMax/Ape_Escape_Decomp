@@ -13,8 +13,8 @@ extern void func_80030200(SVECTOR *, SVECTOR *);
 
 void ZakoAI_Type6A_AimBeam_8013E3B4(Zako *actor)
 {
-    SVECTOR *a = ((SVECTOR *)actor->unk74);
-    SVECTOR *b = ((SVECTOR *)actor->unk78);
+    SVECTOR *a = ((SVECTOR *)actor->attach0);
+    SVECTOR *b = ((SVECTOR *)actor->attach1);
     short x, y, z;
     short step;
 

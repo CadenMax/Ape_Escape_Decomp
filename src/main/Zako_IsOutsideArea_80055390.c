@@ -8,6 +8,6 @@ s32 Zako_IsOutsideArea_80055390(Zako *arg0, s16 arg1) {
 
     dx = arg0->homeX - (arg0->posX + arg0->velX);
     dz = arg0->homeZ - (arg0->posZ + arg0->velZ);
-    r = arg0->unkA6 + arg1;
+    r = arg0->areaRadius + arg1;
     return (r * r) < (dx * dx) + (dz * dz);
 }

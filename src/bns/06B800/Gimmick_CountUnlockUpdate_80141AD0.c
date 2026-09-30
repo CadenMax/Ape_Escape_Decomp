@@ -28,16 +28,16 @@ s32 Gimmick_CountUnlockUpdate_80141AD0(Arg *arg0) {
     switch (arg0->unk2) {
     case 0:
         sp = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + temp_a0 * sizeof(SpawnEntry));
-        if ((sp->count >= arg0->unkA) && (D_800EC410.unk8158 == 8)) {
+        if ((sp->count >= arg0->unkA) && (D_800EC410.playerMode == 8)) {
             arg0->unk2 = 1;
         }
         break;
     case 1:
-        if (D_800EC410.unk8158 == 0) {
+        if (D_800EC410.playerMode == 0) {
             sp = (SpawnEntry *)((u8 *)D_800EC410.spawnEntries + arg0->unkE * sizeof(SpawnEntry));
             sp->state = 5;
             EventCam_Start_8004D3BC(arg0->unkC - 1);
-            D_800EC410.unk8100 = 7;
+            D_800EC410.freezeFlags = 7;
             arg0->unk2 = 2;
             Sound_PlaySE_800878D0(0x80);
         }

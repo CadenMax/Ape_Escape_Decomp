@@ -13,6 +13,6 @@ void ZakoAI_Type07_RemoveBackTarget_8013D81C(Zako *arg0) {
     Collision_Remove_80072078(D_80140B80);
     Target_Remove_8007CE24(D_80140BB8);
     Zako_LoadModel_80052058(arg0, 0x80);
-    arg0->unk5E = 1;
+    arg0->status = 1;
     D_80140BC0 = 0;
 }

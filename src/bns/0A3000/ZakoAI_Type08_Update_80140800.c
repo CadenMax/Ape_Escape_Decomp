@@ -19,9 +19,9 @@ extern void ZakoAI_Type08_Fire_80140598(Zako *);
 
 void ZakoAI_Type08_Update_80140800(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unkA0 = 100;
+        obj->shadowSize = 100;
         obj->turnSpeed = 0x5B;
-        obj->unk44 = 0xC8;
+        obj->radius = 0xC8;
         obj->viewRadius = 0xC8;
         obj->flags.w = (obj->flags.w & 0xFF3FFFFF) | 0x800000;
         obj->drops = 4;
@@ -34,7 +34,7 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     if (ZakoAI_Type08_CheckHit_80140730(obj) != 0) {
         return;
     }

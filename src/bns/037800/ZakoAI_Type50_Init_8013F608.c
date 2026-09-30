@@ -28,10 +28,10 @@ void ZakoAI_Type50_Init_8013F608(Zako *arg0) {
     Pair *p;
     s32 ang;
 
-    arg0->unkA0 = 0x64;
-    arg0->unk48 = 1;
-    arg0->unk4A = -0x3DFD;
-    arg0->unk44 = 0xE6;
+    arg0->shadowSize = 0x64;
+    arg0->attack = 1;
+    arg0->collFlags = -0x3DFD;
+    arg0->radius = 0xE6;
     arg0->viewRadius = 0x258;
     arg0->drops = 7;
     arg0->size = 0;

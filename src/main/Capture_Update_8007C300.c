@@ -88,7 +88,7 @@ void Capture_Update_8007C300(void) {
         func_8006C704(D_800F5194);
         break;
     case 0x25:
-        D_800EC410.unk8100 |= 0xE;
+        D_800EC410.freezeFlags |= 0xE;
         break;
     case 9:
         func_800689CC(6);

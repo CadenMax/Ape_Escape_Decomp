@@ -19,7 +19,7 @@ void ZakoAI_Type2C_SinkEffects_8013EB6C(Zako *arg0) {
     s32 angle;
     s32 radius;
 
-    base = (Vec3s *)arg0->unk74;
+    base = (Vec3s *)arg0->attach0;
     i = 8;
     do {
         D_800AE9D0 = (D_800AE9D0 * 5) + 1;

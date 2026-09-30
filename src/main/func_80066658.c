@@ -8,8 +8,8 @@ extern void func_80066088(Player *arg0);
 
 // Player action 31: unk74 = the right stick's world direction turned 90 degrees (-z, x), then action 38 (func_80066088).
 void func_80066658(void) {
-    D_800EC2A0_player.unk74.vy = 0;
-    D_800EC2A0_player.unk74.vx = -D_800E53E0.rightWorld.vz;
-    D_800EC2A0_player.unk74.vz = D_800E53E0.rightWorld.vx;
+    D_800EC2A0_player.targetDir.vy = 0;
+    D_800EC2A0_player.targetDir.vx = -D_800E53E0.rightWorld.vz;
+    D_800EC2A0_player.targetDir.vz = D_800E53E0.rightWorld.vx;
     func_80066088(&D_800EC2A0_player);
 }

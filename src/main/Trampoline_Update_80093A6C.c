@@ -32,7 +32,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *arg0) {
     switch (arg0->state) {
     case 0:
         c = &D_800EC2A0_player;
-        if (c->unk58 == arg0->roomObj) {
+        if (c->floorObj == arg0->roomObj) {
             if (arg0->unkC > 0) {
                 arg0->state = 3;
             } else {
@@ -59,7 +59,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *arg0) {
         }
         dx = item->x - c->posX;
         dz = item->z - c->posZ;
-        r = item->sizeX + c->unk44 + 0x20;
+        r = item->sizeX + c->radius + 0x20;
         if (dx * dx + dz * dz > r * r) {
             break;
         }
@@ -135,7 +135,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *arg0) {
             arg0->unkA = 0;
             arg0->state = 0;
         }
-        D_800B4E24[item->model].unk18 = arg0->unkA;
+        D_800B4E24[item->model].frame = arg0->unkA;
         break;
     }
     return 0;

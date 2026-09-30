@@ -13,7 +13,7 @@ void ZakoAI_Type02_StartLeap_801412C4(Zako *arg0) {
 
     arg0->velY = -0x62;
     arg0->state = 3;
-    if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->unkA6) != 0) {
+    if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->areaRadius) != 0) {
         dx = D_800EC2A0_player.posX - arg0->posX;
         dz = D_800EC2A0_player.posZ - arg0->posZ;
     } else {

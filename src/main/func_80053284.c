@@ -11,7 +11,7 @@ extern void Zako_SetVelY_8005327C(Zako *, s32);
 
 // ZakoAI type 0x03 idle: player inside home area and within 'Search len' -> state 2, hop toward player (SE 0x61)
 void func_80053284(Zako *arg0) {
-    if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->unkA6) != 0) {
+    if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->areaRadius) != 0) {
         if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, (D_800E78AB * 0x19) + 0x271) == 0) {
             arg0->state = 2;
             Zako_MoveTowardPlayer_800555F8(arg0, 1);

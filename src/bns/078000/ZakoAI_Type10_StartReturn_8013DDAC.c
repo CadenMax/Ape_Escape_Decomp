@@ -11,5 +11,5 @@ void ZakoAI_Type10_StartReturn_8013DDAC(Zako *a, Zako *b) {
     a->animFrame = *a->animTable;
     a->flags.w = a->flags.w & 0xFF3FFFFF;
     temp = Math_AngleXZ_80046360(a->homeX - a->posX, a->homeZ - a->posZ);
-    a->unkAA = (temp + 0x1000) % 0x1000;
+    a->orbitAngle = (temp + 0x1000) % 0x1000;
 }

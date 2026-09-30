@@ -26,7 +26,7 @@ s32 Gimmick_EnableOnCrossXUpdate_80142EA0(Arg *arg0) {
         arg0->unk6 = 0;
         if (temp > 0) {
             EventCam_Start_8004D3BC(temp - 1);
-            D_800EC410.unk8100 = 5;
+            D_800EC410.freezeFlags = 5;
         }
         e = D_800EC410.spawnEntries + arg0->unkC;
         e->state = 0;

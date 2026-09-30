@@ -163,7 +163,7 @@ void func_80071A58(void) {
     if (D_800BBD10.unk149 == 2 && func_8007165C() == 1) {
         func_8007BCFC();
         func_80071614();
-        D_800EC410.unk8100 = 0;
+        D_800EC410.freezeFlags = 0;
     }
     b = &D_800BBD10;
     if ((*(u32 *)&b->unk148 & 0xFFFF00) == 0x10100) {

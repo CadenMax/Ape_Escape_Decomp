@@ -27,7 +27,7 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
     s32 d;
 
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unkA0 = 100;
+        obj->shadowSize = 100;
         obj->turnSpeed = 0xB6;
         obj->state = 1;
         obj->anim = 0;
@@ -46,7 +46,7 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
         Zako_Kill_80051EB8(obj, 0);
         return;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     ZakoAI_Type22_CheckRegroup_8014001C(obj);
     switch (obj->state) {
     case 1:

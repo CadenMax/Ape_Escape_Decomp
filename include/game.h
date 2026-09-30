@@ -61,7 +61,7 @@ typedef struct Game {
     u32 *ot;                        // 0x0008 current ordering table
     s32 bufIdx;                     // 0x000C draw buffer being built (0/1)
     DrawBuffer db[2];               // 0x0010
-    s32 unk8100;                    // 0x8100 bit 0 tested every frame by Game_InGame
+    s32 freezeFlags;            // 0x8100 systems paused: bit 0 Spike/camera/gadgets, bit 1 monkeys, bit 2 ZAKO, bit 3 room objects and gimmicks; 7 while an event camera plays, 1 on stage entry, -1 while exiting
     s32 unk8104;                    // 0x8104
     u8 stageName[0x10];             // 0x8108 glyph bytes (ASCII - 0x31)
     u8 pad8118[0x10];
@@ -69,60 +69,60 @@ typedef struct Game {
     u16 stageKind;                  // 0x812A Room_Kind_80010CA4(level)
     u16 level;                      // 0x812C
     u16 room;                       // 0x812E room to enter / current room
-    u16 unk8130;                    // 0x8130 per-level count from the level table
+    u16 roomCount;              // 0x8130 rooms in the level (level table byte 0); 1 in the demo level 0x21
     u16 entrance;                   // 0x8132 Game_Transition's third argument
     union {
         u8 b;
         u16 h;
     } exitReason;                   // 0x8134 set by Game_Transition_8005D130 (read as a byte or a halfword)
-    u16 unk8136;                    // 0x8136 probably "stage already cleared"
+    u16 clearStatus;            // 0x8136 level clear status: 0 not cleared, 1 required monkeys caught, 2 every monkey caught (D_800DFD30_levelStatus[level])
     u16 unk8138;                    // 0x8138 transition kind (1-4)
     s16 unk813A;                    // 0x813A transition timer
     u16 savedBufIdx;                // 0x813C bufIdx saved during a transition
     u16 unk813E;                    // 0x813E keep-last-frame flag during a transition
-    u8 unk8140;                     // 0x8140 option toggle (Pause_OptionsScreen)
-    u8 unk8141;                     // 0x8141
-    u16 unk8142;                    // 0x8142 option toggle (Pause_OptionsScreen)
+    u8 vibration;               // 0x8140 vibration option (1 = on)
+    u8 remoteVib;               // 0x8141 debug OPTION MENU "Remote VIB" toggle; nothing else reads it
+    u16 stereo;                 // 0x8142 sound output option (1 = stereo, 0 = mono)
     u16 lives;                      // 0x8144
     u16 pad8146;
     s32 stageClock;                 // 0x8148 PAL frames (Hud_DrawTime)
     s32 bestTime;                   // 0x814C for the current level
-    s32 unk8150;                    // 0x8150
-    s32 unk8154;                    // 0x8154
-    u16 unk8158;                    // 0x8158 stage sub-mode
+    s32 nextRankTime;           // 0x8150 Time Attack: the next rank time to beat (TimeAttack_RankTimes entry), -1 outside mode 0x12 or once every rank is beaten
+    s32 unk8154;                // 0x8154 Time Attack: the rank table's fourth time (+6), set only when every rank is beaten; else -1. Shown by the pause STATUS page instead of unk8150
+    u16 playerMode;             // 0x8158 Spike's mode (Player_SetMode argument): 0 normal, 1/3 riding a stage object, 2 riding (Specter Land), 5 climb, 6 segment, 7 grabbed, 8 capture, 10 idle anim, 12/13 flying
     u16 unk815A;                    // 0x815A
     u16 unk815C;                    // 0x815C
     u16 unk815E;                    // 0x815E
-    u16 unk8160;                    // 0x8160 saturating counter kept in the save
+    u16 gameOvers;              // 0x8160 game-over count, saturating at 0xFF, kept in the save
     u16 cutscene;                   // 0x8162 scene for mode 0x1A
     u16 demoIdx;                    // 0x8164 attract demo
     u16 arcadeGame;                 // 0x8166 arcade mini-game for exit reason 21
-    u16 unk8168;                    // 0x8168 probably the ZAKO kill counter
-    s16 unk816A;                    // 0x816A
-    s16 unk816C;                    // 0x816C
+    u16 zakoKills;              // 0x8168 ZAKO kills in the level (no reader found)
+    s16 unk816A;                // 0x816A Monkey Book level cursor on exit (D_801391BA); no reader found
+    s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
     s16 monkeysCaught;              // 0x816E this stage
     s16 unk8170;                    // 0x8170
-    s16 unk8172;                    // 0x8172
+    s16 coins;                  // 0x8172 Specter Coins collected, capped at 60
     u8 savedMonkeyStates[8];        // 0x8174 copied back to D_800E55C0_monkeys[i].state
     u8 pad817C[0x10];
     s16 totalMonkeys;               // 0x818C developer menu "total monkeys"
-    s16 unk818E;                    // 0x818E
+    s16 levelMonkeys;           // 0x818E monkeys in the level (Level_MonkeyCount; 24 for Specter Land); catching them all = clear status 2
     s16 monkeysToCatch;             // 0x8190 HUD monkey heads
-    s16 unk8192;                    // 0x8192
-    u8 *unk8194;                    // 0x8194
+    s16 levelCoins;             // 0x8192 Specter Coins in the level (level table byte 3; summed over levels 0x18-0x1D)
+    u8 *unk8194;                // 0x8194 stage-file section at 0x80154000 + [0x801544CC] (u16 pairs per room copied to D_800E00A0); no reader found
     s32 unk8198;                    // 0x8198
     void *levelHeader;              // 0x819C 0x80154000 + level table entry
     void *roomMap;                  // 0x81A0 room map header (w, h, n, data)
-    u8 *unk81A4;                    // 0x81A4
+    u8 *playerModel;            // 0x81A4 Spike's model in the player data file (0x80103000)
     s32 playerAnim;                 // 0x81A8 Spike's animation data
     s32 monkeyLods[4];              // 0x81AC monkey model per level of detail
     s32 monkeyAnimA;                // 0x81BC monkey animation data
     s32 monkeyAnimB;                // 0x81C0
     u8 pad81C4[0x40];
-    u16 *unk8204;                   // 0x8204
+    u16 *gadgetModels;          // 0x8204 gadget model table in the player data file (count+1, then offsets); bound to D_800EC120[], the last to the Time Net
     s32 *unk8208;                   // 0x8208
     s32 *unk820C;                   // 0x820C
-    void *unk8210;                  // 0x8210 room file table
+    void *floorNodes;           // 0x8210 floor nodes of the room map (20 bytes: y, height, box, next, shape), chained from areaGrid cells
     struct RoomObj *roomObjs;       // 0x8214 roomObjCount entries
     s16 *areaGrid;                  // 0x8218 collision / area grid
     void *pathNodes;                // 0x821C
@@ -131,11 +131,11 @@ typedef struct Game {
     struct SpawnEntry *spawnEntries; // 0x8228 spawnGroupCount groups of 8 bytes
     void *modelTable;               // 0x822C
     void *modelPlacements;          // 0x8230 {u16 model, rot, x, y, z, pad} x modelCount
-    void *unk8234;                  // 0x8234 probably the sound overlay
-    s32 unk8238;                    // 0x8238 probably the sound bank data
+    void *soundFile;            // 0x8234 the stage sound file at 0x80146000 (its offsets +0x14-+0x24 are relocated; +0x20/+0x14 and +0x24/+0x18 are opened as banks, +0x1C is bgmSeq)
+    s32 bgmSeq;                 // 0x8238 BGM sequence data passed to Snd_OpenSeq; Room_Enter copies the room's sequence into it
     void *stageData;                // 0x823C 0x80154000
     void *triggerZones;             // 0x8240 0x28 bytes each, triggerZoneCount
-    u16 unk8244;                    // 0x8244
+    u16 gadgetModelCount;       // 0x8244 gadget models bound to D_800EC120 (gadgetModels[0] - 1)
     u16 unk8246;                    // 0x8246
     s32 monkeyData;                 // 0x8248 Monkeys_InitRoom
     void *zakoData;                 // 0x824C
@@ -153,11 +153,11 @@ typedef struct Game {
     u16 pad828E;
     s32 spawnGroupCount;            // 0x8290
     s32 triggerZoneCount;           // 0x8294
-    s16 unk8298;                    // 0x8298 probably the linked room-object index
+    s16 floorIgnoreObj;         // 0x8298 room object skipped by Ground_FindFloor (the object doing the query), -1 none
     u16 pad829A;
-    s16 unk829C;                    // 0x829C
-    s16 unk829E;                    // 0x829E object interaction state (0/1/2)
-    s16 unk82A0;                    // 0x82A0
+    s16 areaObj;                // 0x829C index of the kind-9 area box found by Room_AreaAt, -1 none
+    s16 queryMode;              // 0x829E one-shot collision query mode: 0 normal, 1 probe (shapes that are solid only when queried so), 2 attack/weapon; Ground_FindFloor resets it
+    s16 skipAreaFloor;          // 0x82A0 1 = the next Ground_FindFloor skips its Room_AreaAt floor pass; reset after each query
     u8 pad82A2[6];
     s32 gridW;                      // 0x82A8
     s32 gridH;                      // 0x82AC
@@ -166,16 +166,16 @@ typedef struct Game {
     s32 unk82B8;                    // 0x82B8
     s32 pad82BC;
     u16 unk82C0;                    // 0x82C0
-    u16 unk82C2;                    // 0x82C2 debug-menu saved flag
+    u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some modules OR in 2
     s32 pad82C4;
     Bytes4 unk82C8;                 // 0x82C8 per-level word, struct-copied from D_800AE9F4 (Room_Enter)
     s32 unk82CC;                    // 0x82CC
     s32 pad82D0;
     s8 selEra;                      // 0x82D4 level-select cursor
     s8 selLevel;                    // 0x82D5
-    u8 unk82D6;                     // 0x82D6 set to 1 by the results screen (bns/01D800)
+    u8 selAdvance;              // 0x82D6 1 = level select presses Right once on entry (moves the cursor to the next level), then clears it; set by the results screen
     u8 pad82D7;
-    s32 unk82D8;                    // 0x82D8
+    s32 lastIdleAnim;           // 0x82D8 last idle animation variant (0-7) Spike played; the next pick skips it
     s32 pad82DC;
 } Game;
 

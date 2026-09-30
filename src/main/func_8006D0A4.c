@@ -73,7 +73,7 @@ void func_8006D0A4(void) {
     if (D_800EC392_heldGadget != 7) {
         return;
     }
-    if (D_800EC410.unk8158 == 0xA) {
+    if (D_800EC410.playerMode == 0xA) {
         return;
     }
     if (D_800E69C2 == 1) {

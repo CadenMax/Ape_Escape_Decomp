@@ -30,10 +30,10 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
 
     if (!((obj->flags.w >> 3) & 1)) {
         obj->velY = 0x96;
-        obj->unk44 = 1;
-        obj->unk4A = -0x7DFD;
-        obj->unk48 = 1;
-        obj->unkA0 = 0;
+        obj->radius = 1;
+        obj->collFlags = -0x7DFD;
+        obj->attack = 1;
+        obj->shadowSize = 0;
         obj->velZ = 0;
         obj->velX = 0;
         obj->unk8F = 0;
@@ -47,7 +47,7 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
     switch (obj->state) {
     case 1:
         obj->size = 0;
-        obj->unkA0 += 6;
+        obj->shadowSize += 6;
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             obj->size = 10;
             obj->state = 2;

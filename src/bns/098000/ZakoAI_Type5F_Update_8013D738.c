@@ -27,7 +27,7 @@ void ZakoAI_Type5F_Update_8013D738(Zako *arg0) {
         ZakoAI_Type5F_Init_8013D684();
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (Player_WithinXZ_80057114(arg0->posX, arg0->posZ, 0x800) != 0) {
         arg0->size = 5;
     } else {
@@ -37,7 +37,7 @@ void ZakoAI_Type5F_Update_8013D738(Zako *arg0) {
     switch (arg0->state) {
     case 1:
         ZakoAI_Type5F_CheckHit_8013D4D8(arg0);
-        Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->unkA6, 6);
+        Zako_OrbitPoint_80056258(arg0, arg0->homeX, arg0->homeZ, arg0->areaRadius, 6);
         if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->posX, arg0->posY, arg0->posZ, 0x400) != 0) {
             return;
         }

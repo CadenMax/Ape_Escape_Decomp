@@ -38,24 +38,24 @@ void ZakoAI_Type10_Update_8013E02C(Zako *arg0) {
         temp = arg0->homeY - 0xC8;
         arg0->homeY = temp;
         arg0->posY = temp;
-        arg0->unkA0 = 0x64;
-        arg0->flags.bits.b12 = 0;
+        arg0->shadowSize = 0x64;
+        arg0->flags.bits.hittable = 0;
         arg0->flags.bits.b24 = 2;
-        arg0->unk44 = 0x3C;
-        arg0->unk48 = 0x201;
-        arg0->unk4A = -0x7EFD;
+        arg0->radius = 0x3C;
+        arg0->attack = 0x201;
+        arg0->collFlags = -0x7EFD;
         arg0->viewRadius = 0x64;
         arg0->anim = 0;
-        arg0->unkCD = 1;
+        arg0->hitAnim = 1;
         arg0->drops = 1;
         arg0->animFrame = arg0->animTable[0];
-        arg0->flags.bits.b13 = 1;
-        arg0->unk74 = func_80057160(arg0, 0xA, 0x9C);
-        arg0->unk78 = func_80057160(arg0, 6, 0x70);
+        arg0->flags.bits.hasAttach = 1;
+        arg0->attach0 = func_80057160(arg0, 0xA, 0x9C);
+        arg0->attach1 = func_80057160(arg0, 6, 0x70);
         Zako_InitOrbit_80055F3C(arg0, 8);
         arg0->flags.bits.init = 1;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (ZakoAI_Type10_CheckHit_8013DFA8(arg0) != 0) {
         return;
     }

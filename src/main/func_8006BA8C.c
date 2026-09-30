@@ -60,7 +60,7 @@ void func_8006BA8C(void) {
     s32 n;
     u32 rnd;
 
-    flag = (D_800EC2A0_player.unk138 >> 12) == 1;
+    flag = (D_800EC2A0_player.area >> 12) == 1;
     if (flag != D_800BAE38.unk3 && flag != 0) {
         Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
         temp = p->unkA - p->unk10;
@@ -112,15 +112,15 @@ end:
     }
     if (D_800BAE38.unk3 != 0) {
         flag2 = (D_800EC2A0_player.moveX != 0) | (D_800EC2A0_player.moveZ != 0);
-        if (D_800EC2A0_player.posY - 0x100 < D_800EC2A0_player.unk13C && D_800EC2A0_player.unk13C < D_800EC2A0_player.posY - 0x40) {
+        if (D_800EC2A0_player.posY - 0x100 < D_800EC2A0_player.waterY && D_800EC2A0_player.waterY < D_800EC2A0_player.posY - 0x40) {
             if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40 && D_800EC2A0_player.moveY < 0 && D_800BAE38.unk1 == 0 &&
-                D_800EC2A0_player.posY - D_800EC2A0_player.unk13C < 0xC8) {
+                D_800EC2A0_player.posY - D_800EC2A0_player.waterY < 0xC8) {
                 Player_SplashOut_8006B9B0();
             }
             if (!(D_800EC410.frame & 1)) {
                 func_800A3820(&sp30, 0, 8);
                 sp30.vx = D_800EC2A0_player.posX;
-                sp30.vy = D_800EC2A0_player.unk13C;
+                sp30.vy = D_800EC2A0_player.waterY;
                 sp30.vz = D_800EC2A0_player.posZ;
                 sp28 = sp30;
                 func_8006EF68(&sp28);
@@ -134,7 +134,7 @@ end:
                 }
             }
         }
-        if (D_800EC2A0_player.posY - 0x80 < D_800EC2A0_player.unk13C) {
+        if (D_800EC2A0_player.posY - 0x80 < D_800EC2A0_player.waterY) {
             rnd = D_800AE9D2 * 5 + 1;
             D_800AE9D2 = rnd;
             if (((rnd >> 8) & 0x1F) == 0) {
@@ -144,7 +144,7 @@ end:
                 func_800702E4(&sp28, D_800B1E04, 1, 0, 0);
             }
         }
-        if (D_800EC2A0_player.unk13C < D_800EC2A0_player.posY - 0x80) {
+        if (D_800EC2A0_player.waterY < D_800EC2A0_player.posY - 0x80) {
             if (flag2 || D_800BAE38.unk0) {
                 Effect_Spawn_80069918(0x14, D_800B4E40);
             }

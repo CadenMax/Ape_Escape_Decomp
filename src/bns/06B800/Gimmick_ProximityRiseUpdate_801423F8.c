@@ -76,7 +76,7 @@ s32 Gimmick_ProximityRiseUpdate_801423F8(SpawnEntry *arg0) {
         }
     update:
         if (entry->model >= 0) {
-            D_800B4E24[entry->model].unk18 = arg0->unk8;
+            D_800B4E24[entry->model].frame = arg0->unk8;
         }
         break;
     case 4:

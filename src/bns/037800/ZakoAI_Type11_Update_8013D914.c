@@ -25,20 +25,20 @@ extern void Shadow_Draw_8001F624(void *, s16, s16, s32);
 // ZAKO type 0x11 (D_800AF430[0x11]): grabs Spike on touch; shaking the sticks (Pad travel >= 0x191, then >= 0x641) breaks free and kills it, and it regrows at home after 5 x 60 frames.
 void ZakoAI_Type11_Update_8013D914(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->unk44 = 0x8C;
-        arg0->unkA0 = 0xC8;
+        arg0->radius = 0x8C;
+        arg0->shadowSize = 0xC8;
         arg0->viewRadius = 0x78;
-        arg0->unk4A = -0x4000;
+        arg0->collFlags = -0x4000;
         arg0->size = 0x19;
         arg0->weight = 10;
-        arg0->unkCD = 7;
+        arg0->hitAnim = 7;
         arg0->drops = 1;
         arg0->flags.w &= ~0x800;
         arg0->anim = 0;
         arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     ZakoAI_Type11_UpdateHitSpheres_8013D520(arg0);
     switch (arg0->state) {
     case 1:
@@ -115,7 +115,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *arg0) {
             arg0->countdown--;
             arg0->size = arg0->countdown * 2;
             if (arg0->countdown < 13) {
-                arg0->unkA0 -= 10;
+                arg0->shadowSize -= 10;
             }
             ZakoAI_Type11_SpawnDeathDust_8013D660(arg0, arg0->countdown >= 6);
         } else {
@@ -125,9 +125,9 @@ void ZakoAI_Type11_Update_8013D914(Zako *arg0) {
         }
         break;
     case 9:
-        if (arg0->unkA0 != 0) {
-            arg0->unkA0 -= 10;
-            Shadow_Draw_8001F624(&arg0->posX, Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->unkA0, arg0->unkD0);
+        if (arg0->shadowSize != 0) {
+            arg0->shadowSize -= 10;
+            Shadow_Draw_8001F624(&arg0->posX, Zako_GetGroundY_80056C78(arg0, 0, 0, 0), arg0->shadowSize, arg0->groundTilt);
         }
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             if (++arg0->unk8F == 5) {
@@ -143,7 +143,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *arg0) {
         break;
     case 10:
         arg0->size = 0x19 - arg0->countdown;
-        arg0->unkA0 = (0x19 - arg0->countdown) * 8;
+        arg0->shadowSize = (0x19 - arg0->countdown) * 8;
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             Zako_EnableCollision_80051DEC(arg0);
             arg0->viewRadius = 0;

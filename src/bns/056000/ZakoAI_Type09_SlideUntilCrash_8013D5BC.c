@@ -21,7 +21,7 @@ void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *e) {
     if (ZakoAI_Type09_SpinSlide_8013D3B4(e) == 0) {
         return;
     }
-    e->unk44 = 1;
+    e->radius = 1;
     pos.vx = e->posX;
     pos.vy = e->posY - e->viewRadius / 2;
     pos.vz = e->posZ;

@@ -14,7 +14,7 @@ s32 RCCar_CameraFollows_8004A998(void) {
     if (StageActor_RoomId_8005AB20() != 0) {
         return 0;
     }
-    return (D_800EC392_heldGadget == 7) && (D_800F5B50 != 0) && (D_800EC410.unk8158 == 0) &&
+    return (D_800EC392_heldGadget == 7) && (D_800F5B50 != 0) && (D_800EC410.playerMode == 0) &&
            (D_800EC410.room != 0x3A) && (D_800EC410.room != 0x35) &&
            (D_800EC410.room != 0x36) && (D_800EC410.room != 0x50) &&
            (D_800EC410.room != 0x52) && (D_800EC410.room != 0x54) &&

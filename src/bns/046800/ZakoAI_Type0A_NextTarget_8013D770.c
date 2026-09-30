@@ -24,6 +24,6 @@ void ZakoAI_Type0A_NextTarget_8013D770(Zako *e) {
     }
 
     angle = (e->heading + 0x100) % 0x1000;
-    e->unkBC = e->homeX + ((func_8002FC40(angle) * e->unkA6) >> 12);
-    e->unkC0 = e->homeZ + ((func_8002FB70(angle) * e->unkA6) >> 12);
+    e->unkBC = e->homeX + ((func_8002FC40(angle) * e->areaRadius) >> 12);
+    e->unkC0 = e->homeZ + ((func_8002FB70(angle) * e->areaRadius) >> 12);
 }

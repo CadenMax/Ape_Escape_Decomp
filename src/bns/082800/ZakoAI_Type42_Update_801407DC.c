@@ -47,19 +47,19 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
     Vec3s v;
 
     if (((a->flags.w >> 3) & 1) == 0) {
-        a->unk4A = -0x3EFF;
+        a->collFlags = -0x3EFF;
         a->life = 5;
-        a->flags.bits.b12 = 0;
+        a->flags.bits.hittable = 0;
         a->flags.bits.b24 = 1;
         a->flags.bits.b15 = 0;
         a->flags.bits.b0 = 0;
-        a->unk44 = 0xFA;
+        a->radius = 0xFA;
         a->flags.bits.b0 = 0;
         a->viewRadius = 0x1EA;
-        a->unk48 = 0;
+        a->attack = 0;
         a->size = 0;
-        a->flags.bits.b13 = 1;
-        a->unk74 = func_80057160(a, 7, 0xD9);
+        a->flags.bits.hasAttach = 1;
+        a->attach0 = func_80057160(a, 7, 0xD9);
         Zako_DisableCollision_80051E54(a);
         a->unkDE = 0;
         if (a->pathLen != 0) {
@@ -72,10 +72,10 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
         ZakoAI_Type42_LoadParts_8013FD8C(a);
         a->flags.w |= 8;
     }
-    func_80058154(a, a->unk44);
+    func_80058154(a, a->radius);
     if (ZakoAI_Type42_TakeHit_80140298(a) == 0) {
         ZakoAI_Type42_HandleSignal_8014020C(a);
-        a->unkCF = 0;
+        a->monkeySignal = 0;
         switch (a->state) {
         case 5:
             if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
@@ -86,7 +86,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
             }
             break;
         case 6:
-            a->unk5E = 2;
+            a->status = 2;
             a->velY += 7;
             a->posY += a->velY;
             a->rotX += 5;
@@ -101,7 +101,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
             }
             break;
         case 7:
-            a->unk5E = 2;
+            a->status = 2;
             Zako_ClampAnimFrame_800570F4(a, ((Entry *)a->animTable)[a->anim].unk2);
             if (D_800EC410.frame % 20 < 5) {
                 v.x = a->posX + ((((u16)(D_800AE9D2 = D_800AE9D2 * 5 + 1)) >> 8) - 0x80) * 2;
@@ -121,10 +121,10 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
                 Zako_DisableCollision_80051E54(a);
                 a->unkDE = 0;
                 ZakoAI_Type42_LoadParts_8013FD8C(a);
-                if (a->unk7C != -1) {
-                    Sound_FreeLoopSlot_800881F8(a->unk7C);
+                if (a->loopSE != -1) {
+                    Sound_FreeLoopSlot_800881F8(a->loopSE);
                 }
-                a->unk7C = -1;
+                a->loopSE = -1;
             } else if (ZakoAI_Type42_Emerge_8013FEE8(a) != 0) {
                 a->state = 3;
                 a->anim = 0;

@@ -25,7 +25,7 @@ s32 Gimmick_CountLiftInit_80140048(Arg *arg0) {
     s32 idx;
 
     sp = &D_800EC410.roomObjs[arg0->unk4];
-    sp->unkC = 0;
+    sp->phase = 0;
     arg0->unk2 = 0;
     arg0->unk6 = 0;
     arg0->unk12 = 0;

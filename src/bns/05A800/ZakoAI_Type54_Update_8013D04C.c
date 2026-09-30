@@ -14,9 +14,9 @@ extern void ZakoAI_Type54_CheckHit_8013D000(Zako *);
 // // Spawns a type 0x3B companion. A hit from Spike plays its hit anim and sets unk5E = 1 while it lasts.
 void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unk44 = 0x118;
-        obj->unk4A = -0x4000;
-        obj->unkA0 = 0;
+        obj->radius = 0x118;
+        obj->collFlags = -0x4000;
+        obj->shadowSize = 0;
         obj->flags.w &= ~0x1000;
         obj->viewRadius = -0x12C;
         obj->flags.w = (obj->flags.w & 0xFCFFFFFF) | 0x01000000;
@@ -28,13 +28,13 @@ void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
         }
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     switch (obj->state) {
     case 1:
         ZakoAI_Type54_CheckHit_8013D000(obj);
         break;
     case 2:
-        obj->unk5E = 1;
+        obj->status = 1;
         if (((AnimFrame *)obj->animTable)[obj->anim].unk0 + 0x14 < obj->animFrame) {
             ZakoAI_Type54_CheckHit_8013D000(obj);
         }

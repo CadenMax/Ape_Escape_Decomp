@@ -24,7 +24,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     Game *g = &D_800EC410;
 
     Pause_DrawSpinModel_800829C0(0x114, 0x70);
-    d = (s16)(g->unk8172 / 10);
+    d = (s16)(g->coins / 10);
     buf = (u8 *)0x1F800000;
     if (d == 0) {
         buf[0] = 0xF;
@@ -33,7 +33,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
         buf[0] = DIG(d);
         len = 2;
     }
-    d = (s16)(D_800EC410.unk8172 % 10);
+    d = (s16)(D_800EC410.coins % 10);
     buf[1] = DIG(d);
     if (Save_LevelStatus_80096660(0x18) > 0) {
         len += 3;

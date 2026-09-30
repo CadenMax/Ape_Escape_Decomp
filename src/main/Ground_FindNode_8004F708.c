@@ -41,7 +41,7 @@ Node *Ground_FindNode_8004F708(s16 *p) {
     }
     return 0;
 start:
-    D_800B8DB4 = D_800EC410.unk8210;
+    D_800B8DB4 = D_800EC410.floorNodes;
     D_800B8DB0 = D_800EC410.areaGrid;
     gx = (p[0] + hx) / 512;
     gz = (p[2] + hz) / 512;

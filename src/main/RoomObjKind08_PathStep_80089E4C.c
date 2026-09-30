@@ -99,11 +99,11 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
         arg0->unk24 += d.x;
         arg0->unk26 += d.y;
         arg0->unk28 += d.z;
-        if (D_800EC410.unk8158 == 6 && D_800EC2F8 == cid) {
+        if (D_800EC410.playerMode == 6 && D_800EC2F8 == cid) {
             Player_SetSegment_80066EEC(arg0, &arg0->unk24);
         }
     }
-    if ((arg0->unk10 == 0x3B || arg0->unk10 == 0x59) && D_800EC410.unk8158 == 5 && D_800EC2F8 == arg1) {
+    if ((arg0->unk10 == 0x3B || arg0->unk10 == 0x59) && D_800EC410.playerMode == 5 && D_800EC2F8 == arg1) {
         if (arg0->unk10 == 0x3B) {
             Player_SetClimb_80066E88(x, y, z, arg0->unk6, arg0->unk8, 1);
         } else {
@@ -122,14 +122,14 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
                 func_8002FCE0(&r, (MATRIX *)D_800B4E24[arg0->unkE].mtx);
                 cid = arg1;
                 c = &D_800EC2A0_player;
-                if (c->unk58 == cid) {
+                if (c->floorObj == cid) {
                     c->dir.vx = func_8002FC40(-r.vy);
                     c->dir.vz = func_8002FB70(-r.vy);
                     c->posX = D_800B4E24[arg0->unkE].posX;
                     c->posZ = D_800B4E24[arg0->unkE].posZ;
                 }
                 c2 = &D_800F5AE0_rcCar;
-                if (c2->unk58 == cid) {
+                if (c2->floorObj == cid) {
                     c2->dir.vx = func_8002FC40(-r.vy);
                     c2->dir.vz = func_8002FB70(-r.vy);
                     c2->posX = D_800B4E24[arg0->unkE].posX;
@@ -140,12 +140,12 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
                 r.vy = (node->unk8 << 12) / arg0->unk2C;
                 r.vz = (node->unkA << 12) / arg0->unk2E;
                 Matrix_FromScale_800147F0(&r, (MATRIX *)D_800B4E24[arg0->unkE].mtx);
-                if (D_800EC2A0_player.unk58 == arg1) {
+                if (D_800EC2A0_player.floorObj == arg1) {
                     D_800EC2A0_player.posY += arg0->unk8 - node->unk8;
                     D_800EC2A0_player.posX = (D_800EC2A0_player.posX < (s16)arg0->unk0) ? D_800EC2A0_player.posX + (arg0->unk6 - node->unk6) : D_800EC2A0_player.posX - (arg0->unk6 - node->unk6);
                     D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ < arg0->unk4) ? D_800EC2A0_player.posZ + (arg0->unkA - node->unkA) : D_800EC2A0_player.posZ - (arg0->unkA - node->unkA);
                 }
-                if (D_800F5AE0_rcCar.unk58 == arg1) {
+                if (D_800F5AE0_rcCar.floorObj == arg1) {
                     D_800F5AE0_rcCar.posY += arg0->unk8 - node->unk8;
                     D_800F5AE0_rcCar.posX = (D_800F5AE0_rcCar.posX < (s16)arg0->unk0) ? D_800F5AE0_rcCar.posX + (arg0->unk6 - node->unk6) : D_800F5AE0_rcCar.posX - (arg0->unk6 - node->unk6);
                     D_800F5AE0_rcCar.posZ = (D_800F5AE0_rcCar.posZ < arg0->unk4) ? D_800F5AE0_rcCar.posZ + (arg0->unkA - node->unkA) : D_800F5AE0_rcCar.posZ - (arg0->unkA - node->unkA);

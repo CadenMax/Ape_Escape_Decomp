@@ -33,11 +33,11 @@ void func_80051760(Zako *arg0) {
         temp = angle + arg0->turnStep + 0x1000;
         angle = temp % 0x1000;
     }
-    D_800EC410.roomObjs[arg0->unk70].unk2A = func_8002FC40(angle);
-    D_800EC410.roomObjs[arg0->unk70].unk2C = 0;
-    D_800EC410.roomObjs[arg0->unk70].unk2E = func_8002FB70(angle);
-    D_800EC410.roomObjs[arg0->unk70].x = D_800E7860.unk8;
-    D_800EC410.roomObjs[arg0->unk70].y =
-        D_800E7860.unkA + D_800EC410.roomObjs[arg0->unk70].sizeY;
-    D_800EC410.roomObjs[arg0->unk70].z = D_800E7860.unkC;
+    D_800EC410.roomObjs[arg0->roomObj].unk2A = func_8002FC40(angle);
+    D_800EC410.roomObjs[arg0->roomObj].unk2C = 0;
+    D_800EC410.roomObjs[arg0->roomObj].unk2E = func_8002FB70(angle);
+    D_800EC410.roomObjs[arg0->roomObj].x = D_800E7860.unk8;
+    D_800EC410.roomObjs[arg0->roomObj].y =
+        D_800E7860.unkA + D_800EC410.roomObjs[arg0->roomObj].sizeY;
+    D_800EC410.roomObjs[arg0->roomObj].z = D_800E7860.unkC;
 }

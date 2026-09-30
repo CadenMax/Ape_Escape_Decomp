@@ -63,7 +63,7 @@ s32 TiltPanel_UpdateBox_80092404(Arg *a, Thing *t) {
             ret = 0;
             if (t->unk2 - 0x10 >= D_800EC2A0_player.posY && D_800EC2A0_player.posY >= t->unk2 - h + 0x20) {
                 if ((D_800EC2A0_player.posX - t->unk0 >= 0 ? D_800EC2A0_player.posX - t->unk0 : t->unk0 - D_800EC2A0_player.posX) < t->unk6) {
-                    if ((D_800EC2A0_player.posZ - t->unk4 >= 0 ? D_800EC2A0_player.posZ - t->unk4 : t->unk4 - D_800EC2A0_player.posZ) < t->unkA + D_800EC2A0_player.unk44) {
+                    if ((D_800EC2A0_player.posZ - t->unk4 >= 0 ? D_800EC2A0_player.posZ - t->unk4 : t->unk4 - D_800EC2A0_player.posZ) < t->unkA + D_800EC2A0_player.radius) {
                         hit = 1;
                     }
                 }
@@ -95,7 +95,7 @@ s32 TiltPanel_UpdateBox_80092404(Arg *a, Thing *t) {
             ret = 0;
             if (t->unk2 - 0x10 >= D_800EC2A0_player.posY && D_800EC2A0_player.posY >= t->unk2 - h + 0x20) {
                 if ((D_800EC2A0_player.posZ - t->unk4 >= 0 ? D_800EC2A0_player.posZ - t->unk4 : t->unk4 - D_800EC2A0_player.posZ) < t->unkA) {
-                    if ((D_800EC2A0_player.posX - t->unk0 >= 0 ? D_800EC2A0_player.posX - t->unk0 : t->unk0 - D_800EC2A0_player.posX) < t->unk6 + D_800EC2A0_player.unk44) {
+                    if ((D_800EC2A0_player.posX - t->unk0 >= 0 ? D_800EC2A0_player.posX - t->unk0 : t->unk0 - D_800EC2A0_player.posX) < t->unk6 + D_800EC2A0_player.radius) {
                         hit = 1;
                     }
                 }
@@ -128,7 +128,7 @@ s32 TiltPanel_UpdateBox_80092404(Arg *a, Thing *t) {
             break;
         }
         if (hit) {
-            { s32 k = t->unkA; k += D_800EC2A0_player.unk44; D_800EC2A0_player.posZ = r - k; }
+            { s32 k = t->unkA; k += D_800EC2A0_player.radius; D_800EC2A0_player.posZ = r - k; }
         }
         break;
     case 5:
@@ -146,7 +146,7 @@ s32 TiltPanel_UpdateBox_80092404(Arg *a, Thing *t) {
             break;
         }
         if (hit) {
-            D_800EC2A0_player.posZ = t->unkA + D_800EC2A0_player.unk44 + r;
+            D_800EC2A0_player.posZ = t->unkA + D_800EC2A0_player.radius + r;
         }
         break;
     case 4:
@@ -164,7 +164,7 @@ s32 TiltPanel_UpdateBox_80092404(Arg *a, Thing *t) {
             break;
         }
         if (hit) {
-            D_800EC2A0_player.posX -= (t->unk6 + D_800EC2A0_player.unk44) - (D_800EC2A0_player.posX - r);
+            D_800EC2A0_player.posX -= (t->unk6 + D_800EC2A0_player.radius) - (D_800EC2A0_player.posX - r);
         }
         break;
     case 0:
@@ -182,7 +182,7 @@ s32 TiltPanel_UpdateBox_80092404(Arg *a, Thing *t) {
             break;
         }
         if (hit) {
-            D_800EC2A0_player.posX += (t->unk6 + D_800EC2A0_player.unk44) - (r - D_800EC2A0_player.posX);
+            D_800EC2A0_player.posX += (t->unk6 + D_800EC2A0_player.radius) - (r - D_800EC2A0_player.posX);
         }
         break;
     case 1:

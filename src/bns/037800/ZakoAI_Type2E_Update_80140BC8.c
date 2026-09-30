@@ -34,16 +34,16 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
     s32 i;
 
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->unkA0 = 0x190;
+        obj->shadowSize = 0x190;
         obj->turnSpeed = 0x5B;
         obj->viewRadius = 0x320;
-        obj->unk44 = 1;
-        obj->unk4A = -0x7EFD;
-        obj->unk48 = 1;
+        obj->radius = 1;
+        obj->collFlags = -0x7EFD;
+        obj->attack = 1;
         obj->velZ = 0;
         obj->velY = 0;
         obj->velX = 0;
-        obj->unkAA = 0;
+        obj->orbitAngle = 0;
         obj->flags.w &= ~0x1000;
         obj->pathIdx = 1;
         obj->flags.w &= ~0x40;
@@ -52,11 +52,11 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     switch (obj->state) {
     case 1:
         if (obj->pathIdx == 2) {
-            obj->unk7C = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
+            obj->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
             obj->state = 2;
         }
     case 2:
@@ -86,7 +86,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         for (i = 0; i < 9; i++) {
             Effect_Spawn_80069918(6, &b);
         }
-        Sound_FreeLoopSlot_800881F8(obj->unk7C);
+        Sound_FreeLoopSlot_800881F8(obj->loopSE);
         Obj_PlaySE_80055424(obj, 0x4D);
         D_800E7860.unk1--;
         Zako_Kill_80051EB8(obj, 0);

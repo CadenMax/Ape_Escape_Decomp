@@ -55,7 +55,7 @@ typedef struct StageObj {
     s32 moveY;              // 0x34
     s32 moveZ;              // 0x38
     SVECTOR prevDir;        // 0x3C
-    s16 unk44;              // 0x44
+    s16 radius;                 // 0x44 header slot (collision radius in Player / RCCar / Monkey); no stage-object code touches it
     s16 height;             // 0x46
     s16 unk48;              // 0x48
     s16 collFlags;          // 0x4A
@@ -63,7 +63,7 @@ typedef struct StageObj {
     s16 unk4E;              // 0x4E
     u32 contact;            // 0x50
     u8 pad54[4];
-    s16 unk58;              // 0x58
+    s16 floorObj;               // 0x58 header slot (room object under the body in Player / RCCar); unused here
     u16 pad5A;
     u16 animFrame;          // 0x5C
     u16 pad5E;

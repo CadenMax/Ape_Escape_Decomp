@@ -30,7 +30,7 @@ void ZakoAI_Type48_CheckHit_80140DAC(Zako *arg0) {
         temp = Collision_GetShape_800721D0(((u16) arg0->contact) & 0xFFF);
         if ((temp->unk24 & 0xFF00) == 0x800) {
             arg0->prevAnim = arg0->anim;
-            arg0->anim = arg0->unkCD;
+            arg0->anim = arg0->hitAnim;
             arg0->animFrame = ((AnimEntry *)arg0->animTable)[arg0->anim].unk00;
             Zako_TakeHit_80052600(arg0);
             Zako_PlayHitFX_80052884(arg0);

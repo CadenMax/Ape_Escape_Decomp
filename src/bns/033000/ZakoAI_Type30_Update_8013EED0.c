@@ -20,14 +20,14 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 void ZakoAI_Type30_Update_8013EED0(Zako *e) {
     Zako *other;
 
-    other = &D_800E6A20_zako[e->unkCA];
+    other = &D_800E6A20_zako[e->parent];
     if (!(((u32) e->flags.w >> 3) & 1)) {
-        e->unkA0 = 0x32;
+        e->shadowSize = 0x32;
         e->turnSpeed = 0x5B;
         ZakoAI_Type30_CopyMountPose_8013EE80(e, other);
         e->flags.w |= 0x2000;
-        e->unk74 = func_80057160(e, 0x12, -1);
-        e->unk78 = func_80057160(e, 6, 0x45);
+        e->attach0 = func_80057160(e, 0x12, -1);
+        e->attach1 = func_80057160(e, 6, 0x45);
         e->state = 1;
         e->anim = 4;
         e->animFrame = ((AnimEntry *)e->animTable)[4].unk0;

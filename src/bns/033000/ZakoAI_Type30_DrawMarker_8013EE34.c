@@ -13,7 +13,7 @@ void ZakoAI_Type30_DrawMarker_8013EE34(Zako *arg0) {
     Vec3s sp10;
     Vec3s *p;
 
-    p = (Vec3s *)arg0->unk78;
+    p = (Vec3s *)arg0->attach1;
     sp10.x = p->x;
     sp10.y = p->y + 0xDC;
     sp10.z = p->z;

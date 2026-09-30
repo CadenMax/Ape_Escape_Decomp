@@ -19,7 +19,7 @@ void ZakoAI_Type6F_CirclePlayer_8013E05C(Zako *arg0) {
     s32 base;
 
     dist = Math_AngleXZ_80046360(arg0->posX - D_800EC2A0_player.posX, arg0->posZ - D_800EC2A0_player.posZ);
-    ang = func_8002FB70(arg0->unkAA) / 32;
+    ang = func_8002FB70(arg0->orbitAngle) / 32;
     if (arg0->flags.h[1] & 1) {
         func_80056DE4(arg0, 0x28, 0x14, 0);
     }

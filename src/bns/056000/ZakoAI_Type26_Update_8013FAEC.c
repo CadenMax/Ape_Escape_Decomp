@@ -11,7 +11,7 @@ void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
         ZakoAI_Type26_Init_8013FA0C(a);
         a->flags.w|=8;
     }
-    func_80058154(a,a->unk44);
+    func_80058154(a,a->radius);
     if((a->flags.w>>20)&1) {
         a->flags.w&=~0x100000;
         a->state=6;
@@ -30,7 +30,7 @@ void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
         }
         break;
     case 3:
-        a->unkA0+=5;
+        a->shadowSize+=5;
         if((u32)a->animFrame>=(u32)((Anim *)a->animTable)[a->anim].end) {
             a->state=2;
             a->anim=2;
@@ -106,10 +106,10 @@ void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
         }
         break;
     case 6:
-        if(a->unkA0) a->unkA0-=5;
+        if(a->shadowSize) a->shadowSize-=5;
         Zako_DisableCollision_80051E54(a);
         if((u32)a->animFrame>=(u32)((Anim *)a->animTable)[a->anim].end) {
-            a->unkA0=0;
+            a->shadowSize=0;
             Obj_Countdown_800558AC(a,45);
             a->state=1;
             a->anim=1;

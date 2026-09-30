@@ -11,5 +11,5 @@ void ZakoAI_Type14_AddBodyHitSphere_8013F484(Zako *arg0, s16 arg1, s16 arg2, s16
     sp20.vy = arg2;
     sp20.vz = arg3;
     func_8006D5A8(&sp20);
-    Zako_AddHitSphereNear_80058240(arg0, (s16)(arg0->unk44 + 0x32), sp20.vx, sp20.vy, (s32)sp20.vz, (s32)arg0->unk48, (s32)arg0->unk4A);
+    Zako_AddHitSphereNear_80058240(arg0, (s16)(arg0->radius + 0x32), sp20.vx, sp20.vy, (s32)sp20.vz, (s32)arg0->attack, (s32)arg0->collFlags);
 }

@@ -3,7 +3,7 @@
 
 void ZakoAI_Type30_FollowParent_8013FF44(Zako *destination, Zako *source)
 {
-    SVECTOR *position = (SVECTOR *)source->unk74;
+    SVECTOR *position = (SVECTOR *)source->attach0;
 
     destination->posX = position->vx;
     destination->posY = position->vy;

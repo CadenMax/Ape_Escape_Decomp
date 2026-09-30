@@ -12,7 +12,7 @@ extern s16 func_8002FB70(s16);
 
 // ZakoAI type 0x05: if the player is inside the home area enter state 2 (arg1) or state 3 facing the player; SE 0x6F/0x63
 s32 func_80053D08(Zako *arg0, s32 arg1) {
-    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->unkA6) != 0) {
+    if (Zako_IsPlayerOutOfRange_8005656C(arg0, arg0->homeX, arg0->posY, arg0->homeZ, arg0->areaRadius) != 0) {
         return 0;
     }
     if (arg1 != 0) {

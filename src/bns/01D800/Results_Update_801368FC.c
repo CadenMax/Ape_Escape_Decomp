@@ -193,7 +193,7 @@ s32 Results_Update_801368FC(void) {
                     Results_CheckAllCleared_80138AF0();
                 } else {
                     D_80139B70_textCursor.unk20 = D_801395EC;
-                    D_800EC410.unk82D6 = 1;
+                    D_800EC410.selAdvance = 1;
                 }
                 break;
             case 0x14:

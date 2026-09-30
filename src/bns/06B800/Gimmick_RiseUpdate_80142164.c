@@ -47,7 +47,7 @@ s32 Gimmick_RiseUpdate_80142164(SpawnEntry *arg0) {
         }
     }
     if (entry->model >= 0) {
-        D_800B4E24[entry->model].unk18 = arg0->unkA;
+        D_800B4E24[entry->model].frame = arg0->unkA;
     }
 end:
     return 0;

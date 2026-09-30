@@ -33,13 +33,13 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
     u8 idx;
 
     if (!((actor->flags.w >> 3) & 1)) {
-        actor->unkA0 = 0x32;
+        actor->shadowSize = 0x32;
         actor->turnSpeed = 0x5B;
-        actor->unk44 = 0x3C;
-        actor->unk48 = 0x201;
-        actor->unk4A = -0x7EFD;
+        actor->radius = 0x3C;
+        actor->attack = 0x201;
+        actor->collFlags = -0x7EFD;
         actor->viewRadius = 0x64;
-        actor->unkCD = 1;
+        actor->hitAnim = 1;
         actor->drops = 1;
         actor->homeY -= 0xC8;
         actor->posY = (s16) actor->homeY;
@@ -49,7 +49,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
         Zako_InitOrbit_80055F3C(actor, 8);
         actor->flags.w |= 8;
     }
-    func_80058154(actor, actor->unk44);
+    func_80058154(actor, actor->radius);
     if (ZakoAI_Type10_CheckHit_8013F384(actor) == 0) {
         state = actor->state;
         switch (state) {

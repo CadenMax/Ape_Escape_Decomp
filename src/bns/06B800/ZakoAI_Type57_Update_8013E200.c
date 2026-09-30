@@ -31,12 +31,12 @@ void ZakoAI_Type57_Update_8013E200(Zako *arg0) {
     s32 temp_s2;
 
     if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->unkA0 = 0x12C;
+        arg0->shadowSize = 0x12C;
         arg0->unk8F = 0;
-        arg0->unk44 = 1;
+        arg0->radius = 1;
         arg0->viewRadius = 0x320;
-        arg0->unk48 = 1;
-        arg0->unk4A = -0x7EFD;
+        arg0->attack = 1;
+        arg0->collFlags = -0x7EFD;
         arg0->pathIdx = 1;
         arg0->flags.w = arg0->flags.w & ~0x40;
         Zako_WarpToPathPoint_80058658(arg0, 0);
@@ -44,25 +44,25 @@ void ZakoAI_Type57_Update_8013E200(Zako *arg0) {
         arg0->size = 8;
         arg0->velY = 0;
         arg0->unk8F = 0;
-        arg0->unkAA = 0;
+        arg0->orbitAngle = 0;
         arg0->turnLeft = 0;
         arg0->posY -= 0x7D0;
         arg0->velX = (arg0->dir.vx * 0x31) >> 12;
         arg0->velZ = (arg0->dir.vz * 0x31) >> 12;
         D_800AE9D0 = (D_800AE9D0 * 5) + 1;
         arg0->unkDD = (D_800AE9D0 >> 8) & 1;
-        arg0->unk7C = -1;
+        arg0->loopSE = -1;
         ZakoAI_Type57_InitDebris_8013DA9C(arg0);
         arg0->anim = 1;
         arg0->animFrame = arg0->animTable[2];
         arg0->flags.w = arg0->flags.w | 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     var_v0 = (arg0->posY - arg0->rootTrans[1]) * 100;
     if (var_v0 < 0) {
         var_v0 += 0x3FF;
     }
-    arg0->unkA0 = 0x12C - (var_v0 >> 10);
+    arg0->shadowSize = 0x12C - (var_v0 >> 10);
     if ((arg0->unkDD == 0) && (arg0->animFrame == 0)) {
         Zako_SpawnEffect_80057524(arg0, 6, 0, 0, 0);
         Obj_PlaySE_80055424(arg0, 0xAF);
@@ -99,7 +99,7 @@ void ZakoAI_Type57_Update_8013E200(Zako *arg0) {
                     arg0->state = 2;
                     arg0->anim = temp_s2;
                     arg0->animFrame = arg0->animTable[2];
-                    arg0->unk7C = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &arg0->posX);
+                    arg0->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &arg0->posX);
                 } else {
                     arg0->velY = -arg0->velY / 2;
                 }

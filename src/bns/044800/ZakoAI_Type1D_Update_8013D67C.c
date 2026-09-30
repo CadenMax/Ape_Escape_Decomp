@@ -32,7 +32,7 @@ void ZakoAI_Type1D_Update_8013D67C(Zako *arg0) {
         ZakoAI_Type1D_InitStats_8013D5FC(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (arg0->kbMode != 0) {
         if (((arg0->flags.w >> 10) & 1) == 0) {
             arg0->flags.w = (arg0->flags.w & ~0xC00000) | 0x400000;

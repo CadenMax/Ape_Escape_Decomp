@@ -15,7 +15,7 @@ extern void Player_SplashOut_8006B9B0(void);
 s32 PlayerCond_JumpOutOfWater_80065A0C(void) {
     if (((SCRATCH->unk58 & SCRATCH->unk54) & 0xA) != 0) {
         if ((SCRATCH->unk54 & 0x200) == 0) {
-            if ((D_800EC2A0_player.posY - D_800EC2A0_player.unk13C) < 0xC8) {
+            if ((D_800EC2A0_player.posY - D_800EC2A0_player.waterY) < 0xC8) {
                 Player_SplashOut_8006B9B0();
                 return 1;
             }

@@ -13,7 +13,7 @@ void ZakoAI_Type10_DrawGlow_8013DC84(Zako *arg0) {
     Vec3u16 sp10;
     Vec3u16 *ptr;
 
-    ptr = (Vec3u16 *)arg0->unk74;
+    ptr = (Vec3u16 *)arg0->attach0;
     sp10.x = ptr->x;
     sp10.y = ptr->y + 0xDC;
     sp10.z = ptr->z;

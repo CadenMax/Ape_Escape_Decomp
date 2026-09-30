@@ -20,7 +20,7 @@ s32 RoomObj_PlaySurfaceSE_8008EBC4(UnkStruct8008EBC4 *arg0) {
 
     v = RoomObj_SurfaceSoundId_8005BBB8(arg0->unk16);
     if (v >= 0) {
-        if (D_800EC410.unk8100 & 1) {
+        if (D_800EC410.freezeFlags & 1) {
             Sound_PlaySE_800878D0(v);
         } else {
             Sound_PlaySEAt_80087AF8(v, (Vec16_3 *)arg0);

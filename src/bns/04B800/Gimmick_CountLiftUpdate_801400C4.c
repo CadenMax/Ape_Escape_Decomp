@@ -94,7 +94,7 @@ s32 Gimmick_CountLiftUpdate_801400C4(Ctrl *p) {
     sp->y = p->unk14 + p->unk10 * p->unk12;
     idx = sp->model;
     sp->baseY = p->unk14 + p->unk10 * p->unk12;
-    sp->unkC = 0;
+    sp->phase = 0;
     if (idx >= 0) {
         D_800B4E24[idx].posY = p->unk14 + p->unk10 * p->unk12;
     }

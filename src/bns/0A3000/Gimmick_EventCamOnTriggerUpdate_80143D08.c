@@ -22,7 +22,7 @@ s32 Gimmick_EventCamOnTriggerUpdate_80143D08(Actor *arg0) {
         if (e->state == 1) {
             arg0->unk2 = 1;
             EventCam_Start_8004D3BC(0, arg0);
-            D_800EC410.unk8100 = 7;
+            D_800EC410.freezeFlags = 7;
         }
     }
     return 0;

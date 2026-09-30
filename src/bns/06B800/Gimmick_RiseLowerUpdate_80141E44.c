@@ -62,7 +62,7 @@ down:
         }
 update:
     if (entry->model >= 0) {
-        D_800B4E24[entry->model].unk18 = arg0->unkA;
+        D_800B4E24[entry->model].frame = arg0->unkA;
     }
 end:
     return 0;

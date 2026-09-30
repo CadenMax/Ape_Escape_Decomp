@@ -12,7 +12,7 @@ void ZakoAI_Type42_DrawGlow_8013EB7C(Zako *arg0, s32 arg1) {
     u16 sp[3];
     Unk8013EB7C_Sub *sub;
 
-    sub = (Unk8013EB7C_Sub *)arg0->unk74;
+    sub = (Unk8013EB7C_Sub *)arg0->attach0;
     sp[0] = arg0->posX;
     sp[1] = sub->unk2 + 0xF0;
     sp[2] = arg0->posZ;

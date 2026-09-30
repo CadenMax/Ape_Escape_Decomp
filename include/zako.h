@@ -19,24 +19,24 @@ typedef struct Zako {
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x14];
-    s16 unk44;              // 0x44
+    s16 radius;                 // 0x44 collision radius (body shape at &posX, shape+0x20); hit spheres often use radius + 0x32
     s16 viewRadius;         // 0x46 visibility sphere radius (Zako_DrawAll)
-    s16 unk48;              // 0x48 probably a hit-sphere size
-    s16 unk4A;              // 0x4A probably a hit-sphere size
-    s16 unk4C;              // 0x4C
-    s16 unk4E;              // 0x4E
+    s16 attack;                 // 0x48 attack word (shape+0x24, passed to hit spheres): low nibble = Spike damage, bits 8-15 hit reaction (0x200/0x300/0x400 SE+flash, 0x600 stun, 0xA00, 0xB00), 0xC00 also breaks surfaces
+    s16 collFlags;              // 0x4A collision flags / knockback given (shape+0x26): 0x8000 solid (pushes Spike out), 0x4000 skipped by type-8 attacks, bits 8-13 knockback kind (0x100 push, 0x200 launch, 0x400 throw), low byte its table index
+    s16 collNode;               // 0x4C collision node index (Collision_Set)
+    s16 unk4E;                  // 0x4E collision shape life counter (shape+0x2A: Collision_Set sets 0, or 1 for sphere types; Collision_Update frees transient shapes at 0); never touched by zako code
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C
-    s16 unk5E;              // 0x5E probably a status (1 = killed, 2 = hit latch)
+    s16 status;                 // 0x5E status seen by others through Zako_GetStatusBySpawn: 1 = killed/down, 2 = touched by Spike this frame
     SVECTOR dir;            // 0x60 facing (sin/cos of heading)
     u8 pad68[8];
-    u16 unk70;              // 0x70 probably a linked stage-object index (0xFFFF = none)
+    u16 roomObj;                // 0x70 room object carried by this zako (D_800EC410.roomObjs index from the spawn entry, 0xFFFF = none)
     u8 unk72;               // 0x72
     s8 unk73;               // 0x73
-    s32 unk74;              // 0x74 per-type scratch (often a SVECTOR * attach point)
-    s32 unk78;              // 0x78 per-type scratch
-    s8 unk7C;               // 0x7C probably a looping-sound handle (-1 = none)
+    s32 attach0;                // 0x74 attach point 0 (D_800E78C0 record from func_80057160; bone point refreshed by Zako_UpdateAttachPoints when flags bit 13)
+    s32 attach1;                // 0x78 attach point 1 (second D_800E78C0 record; see attach0)
+    s8 loopSE;                  // 0x7C looping sound slot (Sound_AddLoopEntry; -1 = none)
     u8 weight;              // 0x7D knockback scale
     u8 type;                // 0x7E enemy type, indexes D_800AF430
     u8 anim;                // 0x7F animation index into animTable
@@ -45,7 +45,7 @@ typedef struct Zako {
     u8 kbMode;              // 0x82 knockback mode (0 none, 4 airborne, 5 slide)
     u8 kbIndex;             // 0x83 index into the D_800AF410 knockback table
     u8 hitFlash;            // 0x84 0x14 on a hit
-    u8 unk85;               // 0x85 probably the knockback frame counter
+    u8 kbFrames;                // 0x85 frames since the knockback started
     s16 groundY;            // 0x86 ground height cache
     u16 *animTable;         // 0x88 {start, end} frames per animation
     u16 pathLen;            // 0x8C patrol point count
@@ -58,72 +58,72 @@ typedef struct Zako {
     s16 homeX;              // 0x9A spawn position
     s16 homeY;              // 0x9C
     s16 homeZ;              // 0x9E
-    s16 unkA0;              // 0xA0 probably the shadow size
-    s16 unkA2;              // 0xA2
-    s16 unkA4;              // 0xA4 probably the territory radius around home
-    s16 unkA6;              // 0xA6 from the spawn entry
+    s16 shadowSize;             // 0xA0 shadow size (0 = no shadow)
+    s16 viewAngle;              // 0xA2 view-cone angle (4096 = 360 deg) for the sight tests
+    s16 searchRadius;           // 0xA4 detection radius around home (player-in-range tests), from the spawn entry
+    s16 areaRadius;             // 0xA6 territory radius around home (area limit, orbit radius), from the spawn entry
     s16 unkA8;              // 0xA8 per-type timer / speed
-    s16 unkAA;              // 0xAA probably an orbit angle
+    s16 orbitAngle;             // 0xAA orbit angle around home (per type also a bob/sway phase)
     s16 heading;            // 0xAC Obj_TurnToward
     s16 turnLeft;           // 0xAE turn steps remaining
     s16 turnSpeed;          // 0xB0 max turn step
     s16 turnStep;           // 0xB2 signed step per frame
     s32 hit[2];             // 0xB4 hit-sphere records (SLOT())
-    s16 unkBC;              // 0xBC probably a target position
-    s16 unkBE;              // 0xBE
-    s16 unkC0;              // 0xC0
+    s16 unkBC;                  // 0xBC per type: usually a target point (dive/walk target), sometimes a shot or previous position
+    s16 unkBE;                  // 0xBE per type: target point Y (see unkBC)
+    s16 unkC0;                  // 0xC0 per type: target point Z (see unkBC)
     s16 scaleX;             // 0xC2 per-axis scale when size == 0xFF
     s16 scaleY;             // 0xC4
     s16 scaleZ;             // 0xC6
     u8 size;                // 0xC8 scale in tenths (0xFF = use scaleX/Y/Z)
     u8 countdown;           // 0xC9 Obj_Countdown
-    s8 unkCA;               // 0xCA
+    s8 parent;                  // 0xCA slot index of the zako that spawned this one
     s8 slot;                // 0xCB own index in D_800E6A20_zako
     u8 spawner;             // 0xCC spawn-point index (0xFF = none)
-    u8 unkCD;               // 0xCD probably the flinch animation
+    u8 hitAnim;                 // 0xCD animation played when hit
     u8 prevAnim;            // 0xCE animation restored after knockback
-    u8 unkCF;               // 0xCF
-    s32 unkD0;              // 0xD0 probably the ground info word
+    u8 monkeySignal;            // 0xCF signal from the monkey code (func_80052CC0): 1 EnterNode, 3 InPlace, 4 RestoreStates; handlers clear it
+    s32 groundTilt;             // 0xD0 ground slope under the zako (scratch 0x1F8003FC from Ground_GetHeight: x in the low half, z in the high half); tilts the shadow
     s16 rotX;               // 0xD4 Euler x (flags bits 22-23 == 1)
     s16 rotZ;               // 0xD6 Euler z
-    s16 unkD8;              // 0xD8 slide knockback
-    u8 unkDA;               // 0xDA
-    u8 unkDB;               // 0xDB overrides kbMode
+    s16 kbSlide;                // 0xD8 slide knockback speed <<3 (kbMode 5)
+    u8 kbSlideDecel;            // 0xDA slide knockback deceleration per frame
+    u8 kbForce;                 // 0xDB forced knockback mode (nonzero overrides the kind from the hit)
     u8 drops;               // 0xDC drop table index (D_800AF3E0)
     u8 unkDD;               // 0xDD
     u8 unkDE;               // 0xDE
-    u8 unkDF;               // 0xDF
+    u8 orbitStep;               // 0xDF orbit angle step (from speed / areaRadius)
     union {
         u32 w;              // bit 3 initialised, bit 4 active, bits 22-23 rotation mode
         u16 h[2];
         u8 b[4];
         struct {
             u32 b0 : 1;
-            u32 b1 : 1;
-            u32 b2 : 1;
+            u32 collOff : 1;    // bit 1: body collider removed
+            u32 offscreen : 1;  // bit 2: not visible this frame
             u32 init : 1;       // bit 3
             u32 active : 1;     // bit 4
-            u32 b5 : 1;
-            u32 b6 : 1;
+            u32 kbWall : 1;     // bit 5: knockback hit a step and reversed
+            u32 pathBack : 1;   // bit 6: walking the patrol path backwards
             u32 b7 : 1;
-            u32 b8 : 1;
-            u32 b9 : 1;
-            u32 b10 : 1;
+            u32 groundValid : 1; // bit 8: groundY/unkD0 cached this frame
+            u32 wideCull : 1;   // bit 9: use the wide off-screen margin (+500, far limit)
+            u32 bounced : 1;    // bit 10: knockback/leap already bounced once, next landing ends it
             u32 b11 : 1;
-            u32 b12 : 1;
-            u32 b13 : 1;
-            u32 b14 : 1;
+            u32 hittable : 1;   // bit 12: Spike's attacks can hit it
+            u32 hasAttach : 1;  // bit 13: attach points (attach0/attach1) are updated
+            u32 hasColl : 1;    // bit 14: has a body collider
             u32 b15 : 1;
             u32 b16 : 1;
-            u32 b17 : 1;
-            u32 b18 : 1;
-            u32 b19 : 1;
-            u32 b20 : 1;
+            u32 touchLatch : 1; // bit 17: Spike was touching it last frame
+            u32 generator : 1;  // bit 18: slot is a generator/controller, exempt from the fell-off kill
+            u32 orbitRev : 1;   // bit 19: orbit runs backwards
+            u32 kbDone : 1;     // bit 20: knockback motion finished
             u32 b21 : 1;
             u32 rotMode : 2;    // bits 22-23 (1 = rotX/rotZ Euler)
             u32 b24 : 2;        // bits 24-25, read as a pair (func_80051F3C, func_80052884)
-            u32 b26 : 1;
-            u32 b27 : 1;
+            u32 rainbow : 1;    // bit 26: draw with the rainbow colour cycle
+            u32 lockOn : 1;     // bit 27: registered as a lock-on target with its collider
             u32 b28 : 1;
             u32 b29 : 1;
             u32 b30 : 1;

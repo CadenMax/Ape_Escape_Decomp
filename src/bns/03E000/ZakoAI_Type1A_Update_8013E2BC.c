@@ -27,16 +27,16 @@ extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 
 // ZAKO type 0x1A (D_800AF430[0x1A] and [0x2B]): one segment of the type-0x20 stack; spins with it and fires shots (D_80141418, 32 x 0x14).
 void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
-    Zako *o = &D_800E6A20_zako[obj->unkCA];
+    Zako *o = &D_800E6A20_zako[obj->parent];
     u32 f;
 
     if (!((obj->flags.w >> 3) & 1)) {
         obj->turnSpeed = 0x16;
         obj->size = 0x10;
         obj->life = 0x12;
-        obj->unk44 = 0x8C;
+        obj->radius = 0x8C;
         obj->viewRadius = 0x118;
-        obj->unkA0 = 0;
+        obj->shadowSize = 0;
         obj->drops = 0;
         obj->flags.w &= ~0x1000;
         obj->flags.w |= 0x200000;
@@ -58,7 +58,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         ZakoAI_Type1A_Die_8013DE6C(obj);
         return;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     ZakoAI_Type1A_CheckHit_8013E020(obj);
     switch (obj->state) {
     case 1:

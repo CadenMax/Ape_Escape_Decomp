@@ -12,20 +12,20 @@ extern s32 D_80145D28;
 extern s32 D_80145D38;
 
 void ZakoAI_Type1E_Init_80140A18(Zako *arg0) {
-    arg0->unkA0 = 0xFA;
+    arg0->shadowSize = 0xFA;
     arg0->turnSpeed = 0x5B;
     arg0->life = 0x14;
-    arg0->unk44 = 0xC8;
+    arg0->radius = 0xC8;
     arg0->viewRadius = 0x2BC;
     arg0->weight = 8;
     arg0->size = 0;
     arg0->flags.w = (arg0->flags.w & 0xFCFFFFFF) | 0x01000000;
-    arg0->unk4A = -0x4000;
+    arg0->collFlags = -0x4000;
     arg0->flags.w = (arg0->flags.w & 0xFFFFEFFF) | 0x00200000;
-    arg0->unk7C = -1;
+    arg0->loopSE = -1;
     arg0->flags.w = arg0->flags.w | 0x2000;
-    arg0->unk74 = func_80057160(arg0, 0x12, 0x135);
-    arg0->unk78 = func_80057160(arg0, 0x12, 0x12E);
+    arg0->attach0 = func_80057160(arg0, 0x12, 0x135);
+    arg0->attach1 = func_80057160(arg0, 0x12, 0x12E);
     D_80145D20 = 0;
     D_80145D24 = 0;
     D_80145D38 = 0;

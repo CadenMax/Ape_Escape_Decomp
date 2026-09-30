@@ -9,7 +9,7 @@ s32 func_8004A960(void) {
     u32 tmp;
 
     ret = 0;
-    if (D_800EC410.unk8158 == 2) {
+    if (D_800EC410.playerMode == 2) {
         tmp = D_800EC410.room - 0x48;
         ret = tmp < 5U;
     }

@@ -26,13 +26,13 @@ void ZakoAI_Type3A_80055194(Zako *o) {
 
     if (!((o->flags.w >> 3) & 1)) {
         if (o->type == 0x43) {
-            o->unkCD = 1;
-            o->unkA0 = 100;
+            o->hitAnim = 1;
+            o->shadowSize = 100;
             o->viewRadius = 0x104;
             o->flags.w &= ~0x1000;
-            o->unk44 = 100;
+            o->radius = 100;
         } else {
-            o->unkA0 = 0;
+            o->shadowSize = 0;
             o->flags.w = (o->flags.w & ~0x1000) | 0x200;
         }
         if (o->pathLen != 0) {

@@ -46,8 +46,8 @@ void Player_UpdateGrabbed_80068694(void) {
     sc->unk48 = t;
     sc->unk4C = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unk8;
     sc->unk50 = D_800F4EA0[D_800EC2A0_player.heldGadget + 1].unkC;
-    D_800EC2A0_player.unk128 = 0;
-    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.velZ = 0;
+    D_800EC2A0_player.velX = 0;
     D_800EC2A0_player.velY = 0;
     D_800EC2A0_player.animFrame += (D_800E53E0.rightTravel + D_800E53E0.leftTravel > 100) ? 2 : 1;
     if ((D_800EC2A0_player.contact >> 28) == 0xB) {

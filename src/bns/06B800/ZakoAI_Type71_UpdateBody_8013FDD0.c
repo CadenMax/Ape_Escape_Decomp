@@ -16,7 +16,7 @@ extern void func_800590EC(VECTOR *, short, short);
 void ZakoAI_Type71_UpdateBody_8013FDD0(Zako *actor)
 {
     VECTOR position;
-    SVECTOR *source = (SVECTOR *)actor->unk74;
+    SVECTOR *source = (SVECTOR *)actor->attach0;
     Effect *effect = (Effect *)actor->hit[0];
     D_801438A8.vx = effect->x = source->vx;
     D_801438A8.vy = effect->y = source->vy + 190;

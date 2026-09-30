@@ -18,5 +18,5 @@ void ZakoAI_Type13_StartReturn_8013EF6C(Zako *arg0) {
     if (temp_v1 < 0) {
         var_v0 = temp_v0 + 0x1FFF;
     }
-    arg0->unkAA = temp_v1 - ((var_v0 >> 12) << 12);
+    arg0->orbitAngle = temp_v1 - ((var_v0 >> 12) << 12);
 }

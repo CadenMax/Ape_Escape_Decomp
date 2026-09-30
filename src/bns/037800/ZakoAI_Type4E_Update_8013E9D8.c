@@ -36,7 +36,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *arg0) {
         ZakoAI_Type4E_Init_8013E8A8(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (D_80143168 != 0) {
         D_80143168--;
     }
@@ -49,21 +49,21 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *arg0) {
             D_800EC2D8 = arg0->unkA8;
         }
         if (arg0->unkA8 == 0) {
-            if (arg0->unk7C != -1) {
-                Sound_FreeLoopSlot_800881F8(arg0->unk7C);
-                arg0->unk7C = -1;
+            if (arg0->loopSE != -1) {
+                Sound_FreeLoopSlot_800881F8(arg0->loopSE);
+                arg0->loopSE = -1;
             }
         }
     }
     switch (arg0->state) {
     case 1:
         Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
-        if (arg0->unkCF == 1) {
+        if (arg0->monkeySignal == 1) {
             arg0->state = 2;
             arg0->anim = 0;
             arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;
             Zako_LoadModel_80052058(arg0, 0x4E);
-            arg0->unkCF = 0;
+            arg0->monkeySignal = 0;
         }
         break;
     case 2:
@@ -144,7 +144,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *arg0) {
         break;
     case 6:
         Zako_ClampAnimFrame_800570F4(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2);
-        arg0->unk5E = 1;
+        arg0->status = 1;
         break;
     }
 }

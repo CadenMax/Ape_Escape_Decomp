@@ -28,20 +28,20 @@ void ZakoAI_Type25_Update_8013E7E8(Zako *actor) {
     Player *ptr;
 
     if (((actor->flags.w >> 3) & 1) == 0) {
-        actor->unk48 = 1;
-        actor->unk4A = 0x103;
-        actor->unkA0 = 0x32;
-        actor->unk44 = 0x96;
+        actor->attack = 1;
+        actor->collFlags = 0x103;
+        actor->shadowSize = 0x32;
+        actor->radius = 0x96;
         actor->viewRadius = 0x82;
         actor->turnSpeed = 0x5B;
-        actor->unkCD = 2;
+        actor->hitAnim = 2;
         actor->drops = 5;
         actor->unkA8 = 0;
         Zako_InitOrbit_80055F3C(actor, 0xC);
         ZakoAI_Type25_StartOrbit_8013E5C4(actor);
         actor->flags.w |= 8;
     }
-    func_80058154(actor, actor->unk44);
+    func_80058154(actor, actor->radius);
     ZakoAI_Type25_BuzzSE_8013E358(actor);
     switch (actor->state) {
     case 1:

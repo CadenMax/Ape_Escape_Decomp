@@ -64,7 +64,7 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *arg0) {
     } else {
         arg0->state = 2;
         obj->unk22 = arg0->unkC;
-        D_800EC410.unk8158 = 2;
+        D_800EC410.playerMode = 2;
         if (D_801434C0.unk0 < 0) {
             D_801434C0.unk0 = func_80088590(0, 0x50AD);
             D_801434C0.unk2 = 1;

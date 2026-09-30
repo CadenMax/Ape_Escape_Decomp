@@ -43,7 +43,7 @@ s32 SoundTest_Main_80136000(void) {
     D_800EC410.bufIdx = 0;
     D_80136B4C_page = 0;
     D_80136B50_menuRow = 0;
-    D_800EC410.unk82C2 |= 2;
+    D_800EC410.debugText |= 2;
     while (1) {
         Pad_Update_80013254(2);
         Gfx_SwapBuffers_8005DF78();

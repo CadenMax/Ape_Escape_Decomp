@@ -21,11 +21,11 @@ extern void ZakoAI_Type29_SetRidePoint_8013D3D0(Zako *);
 void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->turnSpeed = 0x16;
-        obj->unk4A = -0x4000;
+        obj->collFlags = -0x4000;
         obj->flags.w &= ~0x1000;
         obj->pathIdx = 0;
-        obj->unk44 = 0;
-        obj->unk48 = 0;
+        obj->radius = 0;
+        obj->attack = 0;
         if (obj->pathLen != 0) {
             Zako_WarpToPathPoint_80058658(obj, 0);
             Zako_FacePathPoint_8005868C(obj, 1);
@@ -33,8 +33,8 @@ void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
         }
         obj->state = 1;
         obj->flags.w &= ~0x40;
-        D_800EC410.roomObjs[obj->unk70].sizeX = 0xFA;
-        D_800EC410.roomObjs[obj->unk70].sizeZ = 0xFA;
+        D_800EC410.roomObjs[obj->roomObj].sizeX = 0xFA;
+        D_800EC410.roomObjs[obj->roomObj].sizeZ = 0xFA;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0];
         obj->flags.w |= 8;

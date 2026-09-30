@@ -24,7 +24,7 @@ s32 Gimmick_CamOnTriggerUpdate_8013EF7C(Arg *arg0) {
             arg0->unk2 = temp;
             EventCam_Start_8004D3BC(3);
             arg0->unk6 = 0;
-            D_800EC410.unk8100 = 7;
+            D_800EC410.freezeFlags = 7;
         }
     }
     return 0;

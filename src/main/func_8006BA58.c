@@ -11,7 +11,7 @@ s32 func_8006BA58(void) {
     var_v1 = 0;
     if (D_800BAE3B != 0) {
         var_v1 = D_800EC2A0_player.posY - 0x100;
-        var_v1 = D_800EC2A0_player.unk13C < var_v1;
+        var_v1 = D_800EC2A0_player.waterY < var_v1;
     }
     return var_v1;
 }

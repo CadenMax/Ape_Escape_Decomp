@@ -26,12 +26,12 @@ void ZakoAI_Type2F_Update_8013EA38(Zako *arg0) {
     s32 i;
 
     if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->unkA0 = 0x32;
+        arg0->shadowSize = 0x32;
         arg0->turnSpeed = 0x5B;
-        arg0->unk48 = 0x201;
-        arg0->unk4A = -0x7DFE;
+        arg0->attack = 0x201;
+        arg0->collFlags = -0x7DFE;
         arg0->viewRadius = 1;
-        arg0->unk44 = 1;
+        arg0->radius = 1;
         Zako_PlaceRandomAroundHome_80056D00(arg0, 100);
         arg0->velY = -0x78 - (s32)((((D_800AE9D2 = D_800AE9D2 * 5 + 1) >> 8) * 5U) >> 5);
         arg0->posY += 100;
@@ -45,7 +45,7 @@ void ZakoAI_Type2F_Update_8013EA38(Zako *arg0) {
         v.vx = arg0->posX;
         v.vy = arg0->posY;
         v.vz = arg0->posZ;
-        Zako_AddHitSphereNear_80058240(arg0, 100, arg0->posX, arg0->posY, arg0->posZ, arg0->unk48, arg0->unk4A);
+        Zako_AddHitSphereNear_80058240(arg0, 100, arg0->posX, arg0->posY, arg0->posZ, arg0->attack, arg0->collFlags);
         Effect_SpawnFrom_8006974C(0xC8, &v, D_8013F7E8, 0);
         Effect_SpawnFrom_8006974C(0xC8, &v, D_8013F7E8, 0);
         if ((((D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) & 7) == 0) {
@@ -62,7 +62,7 @@ void ZakoAI_Type2F_Update_8013EA38(Zako *arg0) {
             for (i = 0; i < 16; i++) {
                 Effect_SpawnFrom_8006974C(0xCA, &v, D_8013F7E8, 0);
             }
-            Zako_PlaceRandomAroundHome_80056D00(arg0, arg0->unkA6);
+            Zako_PlaceRandomAroundHome_80056D00(arg0, arg0->areaRadius);
             arg0->velZ = 0;
             arg0->velX = 0;
             arg0->posY = arg0->homeY;

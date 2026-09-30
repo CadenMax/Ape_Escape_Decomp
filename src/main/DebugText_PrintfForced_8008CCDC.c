@@ -10,9 +10,9 @@ void DebugText_PrintfForced_8008CCDC(s32 a0, ...)
 {
     s32 temp_s1;
 
-    temp_s1 = (s16)D_800EC410.unk82C2;
-    D_800EC410.unk82C2 = 1;
+    temp_s1 = (s16)D_800EC410.debugText;
+    D_800EC410.debugText = 1;
     DebugText_Printf_8008C7D0();
     DebugText_SetPos_8008C4A0(0, 0);
-    D_800EC410.unk82C2 = temp_s1;
+    D_800EC410.debugText = temp_s1;
 }

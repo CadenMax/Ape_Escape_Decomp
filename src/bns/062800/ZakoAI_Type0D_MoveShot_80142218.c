@@ -16,7 +16,7 @@ void ZakoAI_Type0D_MoveShot_80142218(Zako *arg0) {
         sp20.vy = arg0->unkBE;
         sp20.vz = arg0->unkC0;
         func_8006D5C8(&sp20);
-        arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x50, sp20.vx, sp20.vy, sp20.vz, arg0->unk48, arg0->unk4A);
+        arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x50, sp20.vx, sp20.vy, sp20.vz, arg0->attack, arg0->collFlags);
         if (arg0->unk8F >= 0x33) {
             arg0->unk8F = 0;
         }

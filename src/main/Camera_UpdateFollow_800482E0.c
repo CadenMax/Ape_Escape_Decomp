@@ -14,11 +14,11 @@ extern s32 StageActor_CameraFollow_8005AC48(s32);
 extern void Camera_FollowStep_80049614(s32, s32);
 
 void Camera_UpdateFollow_800482E0(s32 arg0) {
-    if (D_800EC410.unk8158 == 3) {
+    if (D_800EC410.playerMode == 3) {
         func_8004B61C();
         return;
     }
-    if (D_800EC410.unk8158 == 1) {
+    if (D_800EC410.playerMode == 1) {
         func_8004B5B0(1, arg0);
         return;
     }

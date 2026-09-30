@@ -25,9 +25,9 @@ void ZakoAI_Type1E_Attack_801403FC(Zako *arg0) {
     Vec3s *temp_s1;
     Vec3s *temp_s2;
 
-    temp_s2 = (Vec3s *) arg0->unk74;
+    temp_s2 = (Vec3s *) arg0->attach0;
     temp_s3 = arg0->animFrame - ((AnimEntry *) arg0->animTable)[arg0->anim].unk0;
-    temp_s1 = (Vec3s *) arg0->unk78;
+    temp_s1 = (Vec3s *) arg0->attach1;
     if (D_80145D38 != 0) {
         ZakoAI_Type1E_Zigzag_80140398((s32) temp_s2, 0);
         ZakoAI_Type1E_Zigzag_80140398((s32) temp_s1, 0);

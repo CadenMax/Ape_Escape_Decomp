@@ -34,7 +34,7 @@ void ZakoAI_Type2C_UpdateBody_8013ECF8(Zako *arg0) {
     s32 cur;
     s32 t;
 
-    pos = (Vec3s *)arg0->unk74;
+    pos = (Vec3s *)arg0->attach0;
     out = (SubB4 *)arg0->hit[0];
     out->x = pos->x;
     out->y = pos->y + 0x19;

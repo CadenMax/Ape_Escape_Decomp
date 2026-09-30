@@ -54,13 +54,13 @@ s32 RoomObj_MoveRiders_8008AB4C(Struct8008A9FC *arg0, Vec3s16 *arg1, s16 arg2) {
     if (abs(arg1->vz) > 0x200) {
         return 0;
     }
-    if (D_800EC2A0_player.unk58 == arg2) {
+    if (D_800EC2A0_player.floorObj == arg2) {
         D_800EC2A0_player.posX += x;
         D_800EC2A0_player.posY += arg1->vy;
         D_800EC2A0_player.posZ += arg1->vz;
         Camera_MoveCurrent_800476B0(arg1->vx, arg1->vy, arg1->vz);
     }
-    if (D_800F5AE0_rcCar.unk58 == arg2) {
+    if (D_800F5AE0_rcCar.floorObj == arg2) {
         D_800F5AE0_rcCar.posX += arg1->vx;
         D_800F5AE0_rcCar.posY += arg1->vy;
         D_800F5AE0_rcCar.posZ += arg1->vz;

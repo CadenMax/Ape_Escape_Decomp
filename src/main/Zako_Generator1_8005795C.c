@@ -26,7 +26,7 @@ void Zako_Generator1_8005795C(void) {
     if (D_800E7860.unk1 < 3) {
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
         if (((D_800AE9D0 >> 8) & 0xF) == 0) {
-            if (func_80056E9C(D_800EC2A0_player.posX - (s16) x, D_800EC2A0_player.posZ - (s16) z, D_800E6A20_zako[D_800E7860.unk2].unkA6) != 0) {
+            if (func_80056E9C(D_800EC2A0_player.posX - (s16) x, D_800EC2A0_player.posZ - (s16) z, D_800E6A20_zako[D_800E7860.unk2].areaRadius) != 0) {
                 Zako_Generator1Spawn_800576A8(0x23, (s16) x, (s16) z);
             }
         }

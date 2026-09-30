@@ -16,7 +16,7 @@ typedef struct Vec8013F300 {
 void ZakoAI_Type00_GrabPoint_8013F300(Zako *arg0, Vec8013F300 *arg1) {
     Unk74 *temp;
 
-    temp = (Unk74 *)arg0->unk74;
+    temp = (Unk74 *)arg0->attach0;
     arg1->x = (arg0->posX + (temp->unk0 * 2)) / 3;
     arg1->y = arg0->posY - 0x1A4;
     arg1->z = (arg0->posZ + (temp->unk4 * 2)) / 3;

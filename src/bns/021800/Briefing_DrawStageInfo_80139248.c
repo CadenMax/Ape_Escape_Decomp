@@ -95,7 +95,7 @@ void Briefing_DrawStageInfo_80139248(void) {
         Briefing_DrawLines_8013912C(D_8013B578, 3);
         Briefing_DrawBigNumber_8013982C(0x80, 0x58, v);
         r = TimeAttack_RankTimes_80097F40(lvl);
-        g = D_800EC410.unk8150;
+        g = D_800EC410.nextRankTime;
         if (g != -1) {
             q = D_8013B578 + 0x7E;
             Briefing_DrawLines_8013912C(q, 1);

@@ -24,9 +24,9 @@ s32 ZakoAI_Type42_Emerge_8013E5C0(Zako *arg0) {
         temp = p->unk5C + 1;
         p->unk5C = temp;
         if (temp == 1) {
-            arg0->unk7C = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &arg0->posX);
+            arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &arg0->posX);
         } else if (temp == 0x18) {
-            Sound_FreeLoopSlot_800881F8(arg0->unk7C);
+            Sound_FreeLoopSlot_800881F8(arg0->loopSE);
             Obj_PlaySE_80055424(arg0, 0x5C);
         }
         if (p->unk5C < 0x14) {
@@ -37,7 +37,7 @@ s32 ZakoAI_Type42_Emerge_8013E5C0(Zako *arg0) {
         if (p->unk5C >= 0x27) {
             arg0->size = 0xA;
             arg0->unk8F = 1;
-            arg0->unk7C = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &arg0->posX);
+            arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &arg0->posX);
             Zako_EnableCollision_80051DEC(arg0);
             Obj_Countdown_800558AC(arg0, 0xD);
         }
@@ -46,7 +46,7 @@ s32 ZakoAI_Type42_Emerge_8013E5C0(Zako *arg0) {
         ZakoAI_Type42_EmergeFX_8013E4D8(arg0, 1);
         arg0->posY -= 8;
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            Sound_FreeLoopSlot_800881F8(arg0->unk7C);
+            Sound_FreeLoopSlot_800881F8(arg0->loopSE);
             arg0->unk8F = 2;
         }
         return 0;

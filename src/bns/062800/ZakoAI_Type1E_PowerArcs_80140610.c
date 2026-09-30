@@ -14,7 +14,7 @@ void ZakoAI_Type1E_PowerArcs_80140610(Zako *arg0, s32 arg1) {
     if (arg1 != 0) {
         t = D_80145D24;
         u = 30 - t;
-        p = (s16 *) arg0->unk74;
+        p = (s16 *) arg0->attach0;
         D_80145D30[0] = (arg0->posX * t + p[0] * u) / 30;
         D_80145D30[1] = ((arg0->posY - 0x15E) * t + p[1] * u) / 30;
         D_80145D30[2] = (arg0->posZ * t + p[2] * u) / 30;

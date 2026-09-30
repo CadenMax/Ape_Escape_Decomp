@@ -123,7 +123,7 @@ void DashHoop_Update_800987C0(void) {
     s32 m;
 
     sc = (Scr *)0x1F800000;
-    if (D_800EC410.unk8100 & 1) {
+    if (D_800EC410.freezeFlags & 1) {
         func_80098EAC();
         return;
     }
@@ -200,20 +200,20 @@ void DashHoop_Update_800987C0(void) {
         o = D_800F51E0_gadgets.unkC;
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
-            do { p->unk120 -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; p->unk128 -= t << 5; }
+            do { p->velX -= o->unk18 << 5; } while (0);
+            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; p->velZ -= t << 5; }
         }
         o = D_800F51E0_gadgets.unk10;
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
-            do { D_800EC2A0_player.unk120 -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; D_800EC2A0_player.unk128 -= t << 5; }
+            do { D_800EC2A0_player.velX -= o->unk18 << 5; } while (0);
+            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; D_800EC2A0_player.velZ -= t << 5; }
         }
         o = D_800F51E0_gadgets.unk14;
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
-            do { D_800EC2A0_player.unk120 -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; D_800EC2A0_player.unk128 -= t << 5; }
+            do { D_800EC2A0_player.velX -= o->unk18 << 5; } while (0);
+            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; D_800EC2A0_player.velZ -= t << 5; }
         }
         if (flag) {
             D_800EC2A0_player.velY += -0x8000;

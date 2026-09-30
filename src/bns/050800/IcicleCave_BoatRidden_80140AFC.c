@@ -56,22 +56,22 @@ void IcicleCave_BoatRidden_80140AFC(void) {
     s32 t;
 
     a = D_800B4E84;
-    D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (s32 *)&D_800EC2A0_player.unk104);
+    D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (s32 *)&D_800EC2A0_player.slopeX);
     pad = &D_800E5480;
     a->extra.oar.sticks = *pad;
-    D_800EC2A0_player.unk13A = D_800EC2A0_player.unk138;
-    D_800EC2A0_player.unk138 = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
-    D_800EC2A0_player.unk128 = 0;
-    D_800EC2A0_player.unk120 = 0;
+    D_800EC2A0_player.prevArea = D_800EC2A0_player.area;
+    D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
+    D_800EC2A0_player.velZ = 0;
+    D_800EC2A0_player.velX = 0;
     D_800EC2A0_player.stateFlags = 1;
-    if ((D_800EC2A0_player.unk138 >> 12) == 1) {
+    if ((D_800EC2A0_player.area >> 12) == 1) {
         D_800EC2A0_player.unk13E = ((HwBlk *)0x1F8003D4)->unkA;
-        D_800EC2A0_player.unk13C = ((HwBlk *)0x1F8003D4)->unkA - ((HwBlk *)0x1F8003D4)->unk10;
-        if (D_800EC2A0_player.posY - D_800EC2A0_player.unk13C > 0x20) {
-            D_800EC2A0_player.unk10C -= 0x3000;
+        D_800EC2A0_player.waterY = ((HwBlk *)0x1F8003D4)->unkA - ((HwBlk *)0x1F8003D4)->unk10;
+        if (D_800EC2A0_player.posY - D_800EC2A0_player.waterY > 0x20) {
+            D_800EC2A0_player.accelY -= 0x3000;
         } else if (D_800EC2A0_player.moveY < 0) {
             D_800EC2A0_player.moveY = 0;
-            D_800EC2A0_player.unk10C = 0;
+            D_800EC2A0_player.accelY = 0;
         }
         a->savedX = D_800EC2A0_player.posX;
         a->savedY = D_800EC2A0_player.posY;
@@ -81,20 +81,20 @@ void IcicleCave_BoatRidden_80140AFC(void) {
             D_800EC2A0_player.posX = a->savedX;
             D_800EC2A0_player.posY = a->savedY;
             D_800EC2A0_player.posZ = a->savedZ;
-            D_800EC2A0_player.moveX = -D_800EC2A0_player.velX;
-            D_800EC2A0_player.moveZ = -D_800EC2A0_player.velZ;
+            D_800EC2A0_player.moveX = -D_800EC2A0_player.prevVelX;
+            D_800EC2A0_player.moveZ = -D_800EC2A0_player.prevVelZ;
             D_800EC2A0_player.moveY = 0;
         }
-        D_800EC2A0_player.unk10C += D_800EC0D4_gravt << 7;
+        D_800EC2A0_player.accelY += D_800EC0D4_gravt << 7;
     }
     D_800EC2A0_player.moveX = CLAMP(D_800EC2A0_player.moveX, -0x20, 0x20);
     D_800EC2A0_player.moveZ = CLAMP(D_800EC2A0_player.moveZ, -0x20, 0x20);
-    D_800EC2A0_player.velX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.unk108;
-    D_800EC2A0_player.velZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.unk110;
-    D_800EC2A0_player.velY = D_800EC2A0_player.unk118 = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.unk10C;
-    D_800EC2A0_player.unk110 = 0;
-    D_800EC2A0_player.unk10C = 0;
-    D_800EC2A0_player.unk108 = 0;
+    D_800EC2A0_player.prevVelX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.accelX;
+    D_800EC2A0_player.prevVelZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.accelZ;
+    D_800EC2A0_player.velY = D_800EC2A0_player.prevVelY = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.accelY;
+    D_800EC2A0_player.accelZ = 0;
+    D_800EC2A0_player.accelY = 0;
+    D_800EC2A0_player.accelX = 0;
     D_800EC2A0_player.velY = CLAMP(D_800EC2A0_player.velY, -0x1E000, 0x1E000);
 
     dx = 0;
@@ -211,24 +211,24 @@ void IcicleCave_BoatRidden_80140AFC(void) {
         Matrix_Identity_8004639C(&m);
         func_800308B0(dx, &m);
         func_800300D0(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
-        D_800EC2A0_player.unk108 += (D_800EC2A0_player.dir.vx * dz) >> 2;
-        D_800EC2A0_player.unk110 += (D_800EC2A0_player.dir.vz * dz) >> 2;
+        D_800EC2A0_player.accelX += (D_800EC2A0_player.dir.vx * dz) >> 2;
+        D_800EC2A0_player.accelZ += (D_800EC2A0_player.dir.vz * dz) >> 2;
     }
-    D_800EC2A0_player.unk120 += D_800EC2A0_player.unk108;
-    D_800EC2A0_player.velY += D_800EC2A0_player.unk10C;
-    D_800EC2A0_player.unk128 += D_800EC2A0_player.unk110;
-    D_800EC2A0_player.unk120 = CLAMP(D_800EC2A0_player.unk120, -0x14000, 0x14000);
-    D_800EC2A0_player.unk128 = CLAMP(D_800EC2A0_player.unk128, -0x14000, 0x14000);
+    D_800EC2A0_player.velX += D_800EC2A0_player.accelX;
+    D_800EC2A0_player.velY += D_800EC2A0_player.accelY;
+    D_800EC2A0_player.velZ += D_800EC2A0_player.accelZ;
+    D_800EC2A0_player.velX = CLAMP(D_800EC2A0_player.velX, -0x14000, 0x14000);
+    D_800EC2A0_player.velZ = CLAMP(D_800EC2A0_player.velZ, -0x14000, 0x14000);
     func_800669FC(dz == 0 ? 0x2AA : 0x3000);
-    D_800EC2A0_player.moveX = D_800EC2A0_player.unk120 / 4096;
+    D_800EC2A0_player.moveX = D_800EC2A0_player.velX / 4096;
     D_800EC2A0_player.moveY = D_800EC2A0_player.velY / 4096;
-    D_800EC2A0_player.moveZ = D_800EC2A0_player.unk128 / 4096;
-    D_800EC2A0_player.unk108 = D_800EC2A0_player.unk120 - (D_800EC2A0_player.moveX << 12);
-    D_800EC2A0_player.unk10C = D_800EC2A0_player.velY - (D_800EC2A0_player.moveY << 12);
-    D_800EC2A0_player.unk110 = D_800EC2A0_player.unk128 - (D_800EC2A0_player.moveZ << 12);
-    D_800EC2A0_player.velX = D_800EC2A0_player.moveX;
-    D_800EC2A0_player.velZ = D_800EC2A0_player.moveZ;
-    D_800EC2A0_player.unk118 = D_800EC2A0_player.moveY;
+    D_800EC2A0_player.moveZ = D_800EC2A0_player.velZ / 4096;
+    D_800EC2A0_player.accelX = D_800EC2A0_player.velX - (D_800EC2A0_player.moveX << 12);
+    D_800EC2A0_player.accelY = D_800EC2A0_player.velY - (D_800EC2A0_player.moveY << 12);
+    D_800EC2A0_player.accelZ = D_800EC2A0_player.velZ - (D_800EC2A0_player.moveZ << 12);
+    D_800EC2A0_player.prevVelX = D_800EC2A0_player.moveX;
+    D_800EC2A0_player.prevVelZ = D_800EC2A0_player.moveZ;
+    D_800EC2A0_player.prevVelY = D_800EC2A0_player.moveY;
     Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, a->boneMats);
     a->posX = D_800EC2A0_player.posX;
     a->posY = D_800EC2A0_player.posY + (func_8002FB70(D_800EC410.frame << 6) >> 9);

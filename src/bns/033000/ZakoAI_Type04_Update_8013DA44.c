@@ -33,10 +33,10 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         ZakoAI_Type04_Init_8013D95C(obj);
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
-    if (obj->unkCF == 4) {
+    func_80058154(obj, obj->radius);
+    if (obj->monkeySignal == 4) {
         obj->life = 0;
-        obj->unkCF = 0;
+        obj->monkeySignal = 0;
     }
     obj->turnSpeed = 0x2D;
     ZakoAI_Type04_StepSounds_8013D5A4(obj);
@@ -114,6 +114,6 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         break;
     }
     if (obj->life == 0) {
-        obj->unk5E = 1;
+        obj->status = 1;
     }
 }

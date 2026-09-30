@@ -15,5 +15,5 @@ void func_80053AE0(Zako *arg0) {
         }
         return;
     }
-    arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0xA0, (s16)arg0->posX, (s16)(arg0->posY - 0x72), (s16)arg0->posZ, arg0->unk48, arg0->unk4A);
+    arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0xA0, (s16)arg0->posX, (s16)(arg0->posY - 0x72), (s16)arg0->posZ, arg0->attack, arg0->collFlags);
 }

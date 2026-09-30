@@ -23,7 +23,7 @@ void ZakoAI_Type34_Update_8013E0D0(Zako *arg0) {
     Entry *e;
 
     if (((arg0->flags.w >> 3) & 1) == 0) {
-        arg0->unkA0 = 0x32;
+        arg0->shadowSize = 0x32;
         arg0->turnSpeed = 0x16;
         e = ((Entry *)arg0->animTable);
         do { do { do { do { p = ((s16 *)arg0->path); } while (0); } while (0); } while (0); } while (0);

@@ -6,7 +6,7 @@ extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 
 void ZakoAI_Type02_FacePlayerOrHome_80141504(Zako *arg0) {
-    if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->unkA6) != 0) {
+    if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->areaRadius) != 0) {
         Zako_TurnToPlayer_8005698C(arg0);
         return;
     }

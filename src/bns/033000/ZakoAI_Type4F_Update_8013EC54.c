@@ -22,12 +22,12 @@ void ZakoAI_Type4F_Update_8013EC54(Zako *arg0) {
     s32 rem;
     u8 cnt;
 
-    ptr = &D_800E6A20_zako[arg0->unkCA];
+    ptr = &D_800E6A20_zako[arg0->parent];
     if (!((arg0->flags.w >> 3) & 1)) {
         ZakoAI_Type4F_Init_8013EA8C(arg0);
         arg0->flags.w |= 8;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     if (arg0->kbMode != 0) {
         ZakoAI_Type4F_CheckHitMount_8013EA38(arg0);
         arg0->hitFlash = 0;

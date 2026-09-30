@@ -26,7 +26,7 @@ void ZakoAI_Type1D_CheckHits_8013D1BC(Zako *arg0) {
             }
             goto other;
         } else {
-            arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x64, (s16)arg0->posX, (s16)arg0->posY, (s16)arg0->posZ, arg0->unk48, arg0->unk4A);
+            arg0->hit[0] = Zako_AddHitSphereNear_80058240(arg0, 0x64, (s16)arg0->posX, (s16)arg0->posY, (s16)arg0->posZ, arg0->attack, arg0->collFlags);
         }
     }
 normal:

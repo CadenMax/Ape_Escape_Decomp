@@ -78,7 +78,7 @@ void Radar_UpdateGadget_80099E50(void) {
     Game *g;
     DB *db;
 
-    if (D_800EC410.unk8100 & 1) {
+    if (D_800EC410.freezeFlags & 1) {
         Radar_DrawGadget_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.frame << 7);
         return;
     }

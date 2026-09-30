@@ -25,6 +25,6 @@ void ZakoAI_Type1C_Shatter_801404FC(Zako *arg0) {
     sp18.z = arg0->posZ;
     sp10 = sp18;
     Effect_SpawnChunks_80070310(&sp10, D_80142A64);
-    Sound_FreeLoopSlot_800881F8(arg0->unk7C);
+    Sound_FreeLoopSlot_800881F8(arg0->loopSE);
     Obj_PlaySE_80055424(arg0, 0x4D);
 }

@@ -25,15 +25,15 @@ typedef struct RCCar {
     s32 moveY;              // 0x34 +7 per frame (gravity), floored at -0xE
     s32 moveZ;              // 0x38 (alias D_800F5B18)
     SVECTOR prevDir;        // 0x3C facing direction last frame
-    s16 unk44;              // 0x44 probably the collision radius (0x40 at spawn)
+    s16 radius;                 // 0x44 collision radius (0x40 at spawn)
     s16 height;             // 0x46 collision height (0x40 at spawn); the dust spawns at posY - height / 2
     s16 unk48;              // 0x48
     s16 collFlags;          // 0x4A collision-shape flags
     s16 collNode;           // 0x4C collision node index (Collision_Set)
-    s16 unk4E;              // 0x4E
+    s16 unk4E;                  // 0x4E collision-shape life (Collision_Set: 0 for a body); unused by the car
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit: the car blows up)
     u8 pad54[4];
-    s16 unk58;              // 0x58 probably the object the car stands on (-1 = none, alias D_800F5B38)
+    s16 floorObj;               // 0x58 room object under the car (-1 = none; Collision_FindObjUnder, alias D_800F5B38)
     u16 pad5A;
     u16 animFrame;          // 0x5C
     u16 pad5E;

@@ -28,17 +28,17 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
 
     if (!((obj->flags.w >> 3) & 1)) {
         obj->turnSpeed = 0x16;
-        obj->unkA0 = 0x64;
-        obj->unk44 = 0xC8;
-        obj->unk48 = 1;
-        obj->unk4A = -0x7EFF;
+        obj->shadowSize = 0x64;
+        obj->radius = 0xC8;
+        obj->attack = 1;
+        obj->collFlags = -0x7EFF;
         obj->viewRadius = 0;
         obj->heading = 0;
         obj->unkA8 = 0;
         obj->flags.w &= ~0x1000;
         obj->flags.w |= 0x200;
-        obj->unkA4 = obj->unkA6;
-        obj->unkA6 -= 0x190;
+        obj->searchRadius = obj->areaRadius;
+        obj->areaRadius -= 0x190;
         obj->flags.w &= ~0x80000;
         if (obj->pathLen != 0) {
             Zako_WarpToPathPoint_80058658(obj, 0);

@@ -32,11 +32,11 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
     s32 d;
 
     if (((a->flags.w >> 3) & 1) == 0) {
-        a->unkA0 = 0x32;
+        a->shadowSize = 0x32;
         a->turnSpeed = 0x71;
-        a->unk4A = -0x7EFF;
-        a->unkAA = 0;
-        a->unk48 = 0;
+        a->collFlags = -0x7EFF;
+        a->orbitAngle = 0;
+        a->attack = 0;
         a->size = 6;
         a->drops = 0;
         a->posY = a->homeY + 0x32;
@@ -45,7 +45,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
         a->animFrame = ((Entry *)a->animTable)[1].unk0;
         a->flags.w |= 8;
     }
-    func_80058154(a, a->unk44);
+    func_80058154(a, a->radius);
     switch (a->state) {
     case 1:
         if (D_800EC410.room != 0x33 || D_800E78A2 == 1) {
@@ -62,7 +62,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
         break;
     case 2:
         Zako_ChasePlayer_80055C20(a, 0x12);
-        a->unkAA = (a->unkAA + 0xAA) % 0x1000;
+        a->orbitAngle = (a->orbitAngle + 0xAA) % 0x1000;
         {
             s32 t = a->posY + 0x100;
             d = (D_800EC2C8 - t) >> 3;
@@ -70,10 +70,10 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
         if (ABS(d) > 0x32) {
             d = (d > 0) ? 0x32 : -0x32;
         }
-        a->velY = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
+        a->velY = d + ((func_8002FB70(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
         if (Zako_PopHitResult_8005830C(a, 0) != 6) {
-            a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->unk48, a->unk4A);
+            a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->attack, a->collFlags);
             if (a->animFrame == ((Entry *)a->animTable)[a->anim].unk0) {
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
                 if ((D_800AE9D0 >> 8) & 1) {
@@ -99,11 +99,11 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
             break;
         }
         Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x12);
-        a->unkAA = (a->unkAA + 0xAA) % 0x1000;
+        a->orbitAngle = (a->orbitAngle + 0xAA) % 0x1000;
         if (ABS(d) > 0x14) {
             d = (d > 0) ? 0x14 : -0x14;
         }
-        a->velY = d + ((func_8002FB70(a->unkAA) * 30) >> 12);
+        a->velY = d + ((func_8002FB70(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
         break;
     }

@@ -21,13 +21,13 @@ void ZakoAI_Type0D_Update_8013D630(Zako *arg0) {
     s16 temp;
 
     if (!arg0->flags.bits.init) {
-        arg0->unkA0 = 0x32;
+        arg0->shadowSize = 0x32;
         arg0->turnSpeed = 0x5B;
-        arg0->unk44 = 0x3C;
-        arg0->unk48 = 0x201;
-        arg0->unk4A = -0x7DFE;
+        arg0->radius = 0x3C;
+        arg0->attack = 0x201;
+        arg0->collFlags = -0x7DFE;
         arg0->viewRadius = 0x64;
-        arg0->unkCD = 3;
+        arg0->hitAnim = 3;
         arg0->drops = 5;
         arg0->countdown = 0;
         arg0->anim = 0;
@@ -38,7 +38,7 @@ void ZakoAI_Type0D_Update_8013D630(Zako *arg0) {
         arg0->animFrame = ((Anim88 *)arg0->animTable)->unk0;
         arg0->flags.bits.init = 1;
     }
-    func_80058154(arg0, arg0->unk44);
+    func_80058154(arg0, arg0->radius);
     ZakoAI_Type0D_AimAtPlayer_8013D5C8(arg0);
     temp_s1 = arg0->state;
     switch (temp_s1) {

@@ -54,7 +54,7 @@ s32 Level_EnterRoom_80096794(s32 arg0) {
             }
         }
     }
-    D_800EC410.unk8168 = 0;
+    D_800EC410.zakoKills = 0;
     D_800B3978 = 1;
     Monkeys_ClearSavedStates_8003319C();
     Gimmicks_ClearSavedStates_8005ADB0();
@@ -68,24 +68,24 @@ s32 Level_EnterRoom_80096794(s32 arg0) {
         tbl = (Entry *)0x80102400;
         p = hdr + 0x40;
         D_800EC410.unk8194 = hdr;
-        D_800EC410.unk8130 = tbl[D_800EC410.level].b0;
+        D_800EC410.roomCount = tbl[D_800EC410.level].b0;
         if (D_800EC410.gameMode == 0x13) {
             D_800EC410.monkeysToCatch = tbl[D_800EC410.level].b4;
         } else {
             D_800EC410.monkeysToCatch = tbl[D_800EC410.level].b2;
         }
         i = 0;
-        D_800EC410.unk818E = Level_MonkeyCount_800966CC(D_800EC410.level);
-        for (; i < D_800EC410.unk8130 * 2; i++) {
+        D_800EC410.levelMonkeys = Level_MonkeyCount_800966CC(D_800EC410.level);
+        for (; i < D_800EC410.roomCount * 2; i++) {
             D_800E00A0[i] = ((u16 *)(p + 6))[i];
         }
         if ((u16)(D_800EC410.level - 0x18) < 6) {
-            D_800EC410.unk8192 = 0;
+            D_800EC410.levelCoins = 0;
             for (i = 0x18; i < 0x1E; i++) {
-                D_800EC410.unk8192 += tbl[i].b3;
+                D_800EC410.levelCoins += tbl[i].b3;
             }
         } else {
-            D_800EC410.unk8192 = tbl[D_800EC410.level].b3;
+            D_800EC410.levelCoins = tbl[D_800EC410.level].b3;
         }
         if (n != 0x45) {
             if (D_800EC410.gameMode == 0x13) {
@@ -108,7 +108,7 @@ s32 Level_EnterRoom_80096794(s32 arg0) {
                     }
                 }
             } else {
-                for (i = 0; i < D_800EC410.unk8130; i++) {
+                for (i = 0; i < D_800EC410.roomCount; i++) {
                     for (j = 0; j < 8; j++) {
                         D_800DFEC0[i][j] = D_800DF8E0[Level_FirstRoom_8009772C(D_800EC410.level) + i][j];
                     }
@@ -125,25 +125,25 @@ s32 Level_EnterRoom_80096794(s32 arg0) {
             D_800EC410.savedMonkeyStates[i] = D_800DFEC0[arg0 - Level_FirstRoom_8009772C(D_800EC410.level)][i];
         }
         if (D_800EC410.gameMode == 0x13) {
-            D_800EC410.unk8136 = 2;
+            D_800EC410.clearStatus = 2;
         } else if ((u16)(D_800EC410.level - 0x18) < 6) {
-            D_800EC410.unk8136 = D_800DFD48;
+            D_800EC410.clearStatus = D_800DFD48;
             D_800EC410.monkeysCaught = D_800DFD70;
         } else {
-            D_800EC410.unk8136 = D_800DFD30_levelStatus[D_800EC410.level];
+            D_800EC410.clearStatus = D_800DFD30_levelStatus[D_800EC410.level];
             D_800EC410.monkeysCaught = D_800DFD58[D_800EC410.level];
         }
-        D_800E00D0 = D_800EC410.unk8136;
+        D_800E00D0 = D_800EC410.clearStatus;
     } else if (D_800EC410.level == 0x21) {
-        D_800EC410.unk8130 = 1;
-        D_800EC410.unk818E = D_800B396C[D_800EC410.demoIdx];
+        D_800EC410.roomCount = 1;
+        D_800EC410.levelMonkeys = D_800B396C[D_800EC410.demoIdx];
         D_800EC410.monkeysToCatch = D_800B396C[D_800EC410.demoIdx];
-        D_800EC410.unk8192 = 0;
+        D_800EC410.levelCoins = 0;
     } else {
-        D_800EC410.unk8130 = 0;
-        D_800EC410.unk818E = 0;
+        D_800EC410.roomCount = 0;
+        D_800EC410.levelMonkeys = 0;
         D_800EC410.monkeysToCatch = 0;
-        D_800EC410.unk8192 = 0;
+        D_800EC410.levelCoins = 0;
     }
     return 0;
 }

@@ -31,7 +31,7 @@ void ZakoAI_Type12_Update_8013FCE0(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
         arg0->turnSpeed = 0x5B;
         D_801422E0 = -0x764;
-        arg0->unkA0 = 0;
+        arg0->shadowSize = 0;
         arg0->anim = 0;
         arg0->flags.w = (arg0->flags.w & ~0xC00000) | 0x400000;
         arg0->animFrame = ((Entry *)arg0->animTable)[0].unk0;

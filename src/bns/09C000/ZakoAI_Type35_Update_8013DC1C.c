@@ -12,7 +12,7 @@ extern void Zako_TurnToPlayer_8005698C(Zako *);
 // ZAKO types 0x35 and 0x62: stands turning toward Spike; removed once progress byte 5 reaches 5, or in room 0x4C once spawn entry 6's state reaches 5.
 void ZakoAI_Type35_Update_8013DC1C(Zako *self) {
     if (((self->flags.w >> 3) & 1) == 0) {
-        self->unkA0 = 0x64;
+        self->shadowSize = 0x64;
         self->turnSpeed = 0x5B;
         self->anim = 0;
         self->flags.w &= ~0x1000;

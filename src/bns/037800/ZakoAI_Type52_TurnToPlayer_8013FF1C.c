@@ -19,19 +19,19 @@ void ZakoAI_Type52_TurnToPlayer_8013FF1C(Zako *arg0) {
     if (arg0->turnLeft != 0) {
         temp = (arg0->heading + arg0->turnStep) + 0x1000;
         rem = temp % 0x1000;
-        diff = arg0->unkAA - rem;
+        diff = arg0->orbitAngle - rem;
         if (diff >= 0) {
             if (diff < 0x2AB) {
             } else {
                 goto clear;
             }
-        } else if ((rem - arg0->unkAA) >= 0x2AB) {
+        } else if ((rem - arg0->orbitAngle) >= 0x2AB) {
 clear:
             arg0->turnLeft = 0;
         }
     }
 
-    if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->unkA4) == 0) {
+    if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, arg0->searchRadius) == 0) {
         arg0->state = 7;
         if (arg0->anim != 0) {
             arg0->anim = 3;

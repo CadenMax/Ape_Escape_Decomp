@@ -22,15 +22,15 @@ void ZakoAI_Type15_Update_8013D884(Zako *arg0) {
     u16 temp;
 
     if (!((arg0->flags.w >> 3) & 1)) {
-        arg0->unk44 = 1;
+        arg0->radius = 1;
         arg0->viewRadius = -0x64;
         arg0->size = 0x19;
-        arg0->unkA0 = 0;
+        arg0->shadowSize = 0;
         arg0->flags.w = (arg0->flags.w & ~0x1000) | 0x200;
         Zako_WarpToPathPoint_80058658(arg0, 0);
         Zako_FacePathPoint_8005868C(arg0, 1);
         ZakoAI_Type15_AddBodyBox_8013D72C(arg0);
-        arg0->unk7C = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0);
+        arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0);
         arg0->anim = 0;
         arg0->animFrame = ((Frame *)arg0->animTable)->unk0;
         arg0->flags.w |= 8;
@@ -65,7 +65,7 @@ void ZakoAI_Type15_Update_8013D884(Zako *arg0) {
             arg0->state = 1;
             arg0->anim = 0;
             arg0->animFrame = ((Frame *)arg0->animTable)[0].unk0;
-            arg0->unk7C = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0);
+            arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0);
         }
         break;
     }

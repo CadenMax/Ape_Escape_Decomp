@@ -33,18 +33,18 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         ZakoAI_Type01_Init_8013E320(obj);
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->unk44);
+    func_80058154(obj, obj->radius);
     ZakoAI_Type01_CheckDeath_8013E2D8(obj);
     ZakoAI_Type01_StepSounds_8013E1C4(obj);
     ZakoAI_Type01_StepDust_8013E010(obj);
     ZakoAI_Type01_TakeBombHit_8013DDF8(obj);
     if (obj->life == 0) {
-        obj->unk5E = 1;
+        obj->status = 1;
     }
     switch (obj->state) {
     case 1:
         ZakoAI_Type01_Orbit_8013E284(obj);
-        if (obj->life == 0 && ABS(obj->unkAA - D_80141160) < 5) {
+        if (obj->life == 0 && ABS(obj->orbitAngle - D_80141160) < 5) {
             obj->state = 5;
         }
         break;

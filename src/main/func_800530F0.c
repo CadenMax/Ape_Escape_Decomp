@@ -14,6 +14,6 @@ void func_800530F0(Zako *arg0) {
     Obj_PlaySE_80055424(arg0, 0x68);
     arg0->flags.w &= ~1;
     Zako_SpawnEffect_80057524(arg0, 4, 0, 0, 0);
-    arg0->unk44 = 0x2D;
+    arg0->radius = 0x2D;
     arg0->viewRadius = 0x72;
 }

@@ -44,7 +44,7 @@ s32 Gimmick_PoweredRideUpdate_80142908(Anim *arg0) {
             EventCam_Start_8004D3BC(0);
             Gimmick_Trigger_8008FD10(arg0->unkC, arg0);
             arg0->unk16 = Sound_PlayLooped_800879B8(0, 0xC0);
-            D_800EC410.unk8100 = 7;
+            D_800EC410.freezeFlags = 7;
         }
         break;
     case 1:
@@ -62,7 +62,7 @@ s32 Gimmick_PoweredRideUpdate_80142908(Anim *arg0) {
             ent->flags = (ent->flags & 0xFFF0) | 2;
             Sound_PlaySE_800878D0(0x9C);
             Player_SetMode_8007B3D4(0xB);
-            D_800EC410.unk8100 = 0;
+            D_800EC410.freezeFlags = 0;
         }
         break;
     case 2:
