@@ -7,9 +7,9 @@
 #ifndef MINI1_INLINE_H
 #define MINI1_INLINE_H
 
-extern s16 D_80138724[];
+extern s16 D_80138724_hypotTable[];
 
-/* 2D distance via the 128-entry scale table at D_80138724 (MINI2's dist2d
+/* 2D distance via the 128-entry scale table at D_80138724_hypotTable (MINI2's dist2d
  * uses a 1024-entry table; the shifts differ). */
 static __inline__ s32 dist2d(s32 x, s32 y) {
     if (x == 0 && y == 0) {
@@ -22,9 +22,9 @@ static __inline__ s32 dist2d(s32 x, s32 y) {
         y = -y;
     }
     if (x < y) {
-        return (D_80138724[(x << 7) / y] * y) >> 8;
+        return (D_80138724_hypotTable[(x << 7) / y] * y) >> 8;
     }
-    return (D_80138724[(y << 7) / x] * x) >> 8;
+    return (D_80138724_hypotTable[(y << 7) / x] * x) >> 8;
 }
 
 #endif
