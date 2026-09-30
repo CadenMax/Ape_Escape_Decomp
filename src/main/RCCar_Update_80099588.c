@@ -2,6 +2,7 @@
 #include "player.h"
 #include "game.h"
 #include "pad.h"
+#include "rccar.h"
 
 typedef struct Vec8 {
     s16 x;
@@ -23,7 +24,7 @@ typedef struct Unk8005815CSub {
     s32 unkC;
     s32 unk10;
     s32 unk14;
-    Vec8 unk18;
+    SVECTOR unk18;
     s16 unk20;
     s16 unk22;
     s16 unk24;
@@ -38,30 +39,7 @@ typedef struct Scratch99588 {
     u16 unkE;
 } Scratch99588;
 
-typedef struct Unk800F5AE0 {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0xA];
-    u16 unk46;
-    u8 pad48[0x8];
-    u32 unk50;
-    u8 pad54[0xC];
-    Vec8 unk60;
-    Vec3s16 unk68;
-    s16 unk6E;
-    s32 unk70;
-    u16 unk74;
-    u16 unk76;
-    s16 unk78;
-    u16 unk7A;
-} Unk800F5AE0;
-
-extern Unk800F5AE0 D_800F5AE0_rcCar;
+extern RCCar D_800F5AE0_rcCar;
 extern Player D_800EC2A0_player;
 extern Pad D_800E53E0;
 extern Game D_800EC410;
@@ -79,13 +57,13 @@ extern s32 func_8007CAA8(s32);
 extern void func_8009954C(void);
 extern void func_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_80085700(void *, Vec3s16 *, s32);
-extern void func_80030200(Vec3s16 *, Vec3s16 *);
+extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_80066CF0(void *, void *, s32);
 extern s32 func_800463C4(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 
 // The RC Car (gadget 7) while it is out: Game_InGame calls it whenever
-// D_800F5B50 is set. It drives D_800F5AE0_rcCar from the stick (magnitude
+// D_800F5B50 (= rcCar.active) is set. It drives D_800F5AE0_rcCar from the stick (magnitude
 // D_800E53E0+0x182, direction +0x19C), registers it for collision (type 6) and
 // spawns dust / plays sounds. From code; not yet seen at runtime.
 void RCCar_Update_80099588(void) {
@@ -104,34 +82,34 @@ void RCCar_Update_80099588(void) {
     s32 nx;
     s32 nz;
 
-    if (D_800F5AE0_rcCar.unk70 == 0) {
+    if (D_800F5AE0_rcCar.active == 0) {
         return;
     }
-    if (D_800F5AE0_rcCar.unk34 < -0xE) {
-        D_800F5AE0_rcCar.unk34 = -0xE;
+    if (D_800F5AE0_rcCar.moveY < -0xE) {
+        D_800F5AE0_rcCar.moveY = -0xE;
     }
-    D_800F5AE0_rcCar.unk34 += 7;
-    if (D_800F5AE0_rcCar.unk78 > 0) {
-        D_800F5AE0_rcCar.unk78--;
-        D_800F5AE0_rcCar.unk30 = (s16)D_800EC2A0_player.dir.vx >> 8;
-        D_800F5AE0_rcCar.unk38 = (s16)D_800EC2A0_player.dir.vz >> 8;
+    D_800F5AE0_rcCar.moveY += 7;
+    if (D_800F5AE0_rcCar.spawnTimer > 0) {
+        D_800F5AE0_rcCar.spawnTimer--;
+        D_800F5AE0_rcCar.moveX = (s16)D_800EC2A0_player.dir.vx >> 8;
+        D_800F5AE0_rcCar.moveZ = (s16)D_800EC2A0_player.dir.vz >> 8;
         return;
     }
 
-    y = func_80043420(D_800F5AE0_rcCar.unk24, D_800F5AE0_rcCar.unk28, D_800F5AE0_rcCar.unk2C);
-    if (D_800F5AE0_rcCar.unk28 >= y) {
+    y = func_80043420(D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ);
+    if (D_800F5AE0_rcCar.posY >= y) {
         scr = (Scratch99588 *)0x1F8003F0;
-        D_800F5AE0_rcCar.unk68.y = 0x200;
-        D_800F5AE0_rcCar.unk68.x = -(s16)scr->unkC;
-        D_800F5AE0_rcCar.unk68.z = -(s16)scr->unkE;
-        func_80030200(&D_800F5AE0_rcCar.unk68, &D_800F5AE0_rcCar.unk68);
+        D_800F5AE0_rcCar.up.vy = 0x200;
+        D_800F5AE0_rcCar.up.vx = -(s16)scr->unkC;
+        D_800F5AE0_rcCar.up.vz = -(s16)scr->unkE;
+        func_80030200(&D_800F5AE0_rcCar.up, &D_800F5AE0_rcCar.up);
         if (scr->unk8 & 1) {
             idx = (scr->unk8 >> 1) & 7;
             if (idx < 4) {
                 if (idx >= 0) {
-                    sp10.x = D_800F5AE0_rcCar.unk24;
-                    sp10.y = D_800F5AE0_rcCar.unk28;
-                    sp10.z = D_800F5AE0_rcCar.unk2C;
+                    sp10.x = D_800F5AE0_rcCar.posX;
+                    sp10.y = D_800F5AE0_rcCar.posY;
+                    sp10.z = D_800F5AE0_rcCar.posZ;
                     Effect_Spawn_80069918(0x102, &sp10);
                     func_8009954C();
                     Sound_PlaySE_800878D0(0x79);
@@ -141,7 +119,7 @@ void RCCar_Update_80099588(void) {
     }
 
     if (func_8007CAA8(7) != 0 && D_800EC2A0_player.heldGadget == 7 && D_800EC2A0_player.cookies > 0) {
-        if (D_800F5AE0_rcCar.unk28 >= y) {
+        if (D_800F5AE0_rcCar.posY >= y) {
             state = D_800EC410.unk8158;
             if (state < 4) {
                 if (state != 0) {
@@ -153,8 +131,8 @@ void RCCar_Update_80099588(void) {
             if (D_800E53E0.rightMag != 0) {
                 func_80066CF0(&D_800E53E0.rightWorld, &D_800F5B40, 0x155);
             }
-            vx = D_800F5AE0_rcCar.unk60.x * D_800E53E0.rightMag / 12288;
-            vz = D_800F5AE0_rcCar.unk60.z * D_800E53E0.rightMag / 12288;
+            vx = D_800F5AE0_rcCar.dir.vx * D_800E53E0.rightMag / 12288;
+            vz = D_800F5AE0_rcCar.dir.vz * D_800E53E0.rightMag / 12288;
 dir_done:
             dx = (s16)((Scratch99588 *)0x1F8003F0)->unkC;
             dz = (s16)((Scratch99588 *)0x1F8003F0)->unkE;
@@ -165,17 +143,17 @@ dir_done:
                 vz = D_800F5B18 + 0xE00 / dz;
             }
         } else {
-            vx = D_800F5AE0_rcCar.unk30;
-            vz = D_800F5AE0_rcCar.unk38;
+            vx = D_800F5AE0_rcCar.moveX;
+            vz = D_800F5AE0_rcCar.moveZ;
         }
-        if (D_800F5AE0_rcCar.unk30 * D_800F5AE0_rcCar.unk30 + D_800F5AE0_rcCar.unk38 * D_800F5AE0_rcCar.unk38 >= 0x385) {
+        if (D_800F5AE0_rcCar.moveX * D_800F5AE0_rcCar.moveX + D_800F5AE0_rcCar.moveZ * D_800F5AE0_rcCar.moveZ >= 0x385) {
             p = func_80072280();
             if (p != 0) {
-                p->unk0 = D_800F5AE0_rcCar.unk24;
-                p->unk4 = D_800F5AE0_rcCar.unk28 - ((s16)D_800F5AE0_rcCar.unk46 / 2);
-                p->unk8 = D_800F5AE0_rcCar.unk2C;
+                p->unk0 = D_800F5AE0_rcCar.posX;
+                p->unk4 = D_800F5AE0_rcCar.posY - ((s16)D_800F5AE0_rcCar.height / 2);
+                p->unk8 = D_800F5AE0_rcCar.posZ;
                 p->unk20 = 0x50;
-                p->unk18 = D_800F5AE0_rcCar.unk60;
+                p->unk18 = D_800F5AE0_rcCar.dir;
                 p->unk24 = 0x22;
                 p->unk26 = 0x201;
                 Collision_Set_80071EA4(6, p, &D_800F5AE0_rcCar);
@@ -186,32 +164,32 @@ dir_done:
         vz = 0;
     }
 
-    D_800F5AE0_rcCar.unk74 = D_800F5AE0_rcCar.unk76;
-    D_800F5AE0_rcCar.unk76 = func_80079858(D_800F5AE0_rcCar.unk24, D_800F5AE0_rcCar.unk28, D_800F5AE0_rcCar.unk2C);
-    if ((D_800F5AE0_rcCar.unk76 >> 12) == 1) {
-        sp10.x = D_800F5AE0_rcCar.unk24;
-        sp10.y = D_800F5AE0_rcCar.unk28;
-        sp10.z = D_800F5AE0_rcCar.unk2C;
-        if ((D_800F5AE0_rcCar.unk74 >> 12) != (D_800F5AE0_rcCar.unk76 >> 12)) {
+    D_800F5AE0_rcCar.prevArea = D_800F5AE0_rcCar.area;
+    D_800F5AE0_rcCar.area = func_80079858(D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ);
+    if ((D_800F5AE0_rcCar.area >> 12) == 1) {
+        sp10.x = D_800F5AE0_rcCar.posX;
+        sp10.y = D_800F5AE0_rcCar.posY;
+        sp10.z = D_800F5AE0_rcCar.posZ;
+        if ((D_800F5AE0_rcCar.prevArea >> 12) != (D_800F5AE0_rcCar.area >> 12)) {
             Effect_Spawn_80069918(0x100, &sp10);
             Sound_PlaySE_800878D0(0x72);
-            D_800F5AE0_rcCar.unk7A = 0;
+            D_800F5AE0_rcCar.areaTimer = 0;
         }
-        D_800F5AE0_rcCar.unk7A++;
-        if ((s16)D_800F5AE0_rcCar.unk7A >= 0x1F) {
+        D_800F5AE0_rcCar.areaTimer++;
+        if ((s16)D_800F5AE0_rcCar.areaTimer >= 0x1F) {
             Effect_Spawn_80069918(0x102, &sp10);
             Sound_PlaySE_800878D0(0x79);
             func_8009954C();
         } else if ((D_800EC410.frame & 7) == 0) {
-            func_80070BD0(&D_800F5AE0_rcCar.unk24, 1, 0, 0x60);
+            func_80070BD0(&D_800F5AE0_rcCar.posX, 1, 0, 0x60);
         }
     }
 
-    if ((D_800F5AE0_rcCar.unk50 >> 28) == 0xB) {
+    if ((D_800F5AE0_rcCar.contact >> 28) == 0xB) {
         Sound_PlaySE_800878D0(0x79);
-        sp18.x = D_800F5AE0_rcCar.unk24;
-        sp18.y = D_800F5AE0_rcCar.unk28;
-        sp18.z = D_800F5AE0_rcCar.unk2C;
+        sp18.x = D_800F5AE0_rcCar.posX;
+        sp18.y = D_800F5AE0_rcCar.posY;
+        sp18.z = D_800F5AE0_rcCar.posZ;
         Effect_Spawn_80069918(0x102, &sp18);
         sp20.x = 0;
         sp20.y = 0;
@@ -220,21 +198,21 @@ dir_done:
         func_8009954C();
     }
 
-    if (D_800F5AE0_rcCar.unk34 < -7) {
-        D_800F5AE0_rcCar.unk30 = (D_800F5AE0_rcCar.unk30 + vx) >> 2;
-        D_800F5AE0_rcCar.unk38 = (D_800F5AE0_rcCar.unk38 + vz) >> 2;
+    if (D_800F5AE0_rcCar.moveY < -7) {
+        D_800F5AE0_rcCar.moveX = (D_800F5AE0_rcCar.moveX + vx) >> 2;
+        D_800F5AE0_rcCar.moveZ = (D_800F5AE0_rcCar.moveZ + vz) >> 2;
         return;
     }
 
-    nx = func_800463C4(D_800F5AE0_rcCar.unk30, vx, 4);
-    nz = func_800463C4(D_800F5AE0_rcCar.unk38, vz, 4);
-    D_800F5AE0_rcCar.unk30 = nx;
-    D_800F5AE0_rcCar.unk38 = nz;
+    nx = func_800463C4(D_800F5AE0_rcCar.moveX, vx, 4);
+    nz = func_800463C4(D_800F5AE0_rcCar.moveZ, vz, 4);
+    D_800F5AE0_rcCar.moveX = nx;
+    D_800F5AE0_rcCar.moveZ = nz;
     if (((nx != vx) | (nz != vz)) != 0 && (D_800EC410.frame & 1) == 0) {
         func_800A3820(&sp20, 0, 8);
-        sp20.x = D_800F5AE0_rcCar.unk24;
-        sp20.y = D_800F5AE0_rcCar.unk28;
-        sp20.z = D_800F5AE0_rcCar.unk2C;
+        sp20.x = D_800F5AE0_rcCar.posX;
+        sp20.y = D_800F5AE0_rcCar.posY;
+        sp20.z = D_800F5AE0_rcCar.posZ;
         sp18 = sp20;
         Effect_Spawn_80069918(4, &sp18);
     }

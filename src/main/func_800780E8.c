@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "rccar.h"
 
 typedef struct Obj {
     s32 unk0;
@@ -38,7 +39,7 @@ typedef struct Node {
 
 extern Node *D_800B21B8;
 extern Player D_800EC2A0_player;
-extern Owner D_800F5AE0_rcCar;
+extern RCCar D_800F5AE0_rcCar;
 extern Game D_800EC410;
 extern s16 D_800B21AC;
 
@@ -96,9 +97,9 @@ s32 func_800780E8(s32 type, Node *self) {
             f = node->unk4->unk2C;
             if (f != 0 && (f >> 28) >= 6 && (f >> 28) != 10) continue;
             if (node->unk0 == 1 && owner != 0 && (owner->unk50 >> 28) == 8) continue;
-            if (node->unk8 == (Owner *)&D_800EC2A0_player && owner == &D_800F5AE0_rcCar) continue;
-            if (node->unk0 == 3 && owner != (Owner *)&D_800EC2A0_player && owner != &D_800F5AE0_rcCar) continue;
-            if (node->unk0 == 4 && kind != 5 && owner != (Owner *)&D_800EC2A0_player && owner != &D_800F5AE0_rcCar) continue;
+            if (node->unk8 == (Owner *)&D_800EC2A0_player && owner == (Owner *)&D_800F5AE0_rcCar) continue;
+            if (node->unk0 == 3 && owner != (Owner *)&D_800EC2A0_player && owner != (Owner *)&D_800F5AE0_rcCar) continue;
+            if (node->unk0 == 4 && kind != 5 && owner != (Owner *)&D_800EC2A0_player && owner != (Owner *)&D_800F5AE0_rcCar) continue;
             if (!canHit(owner, node)) continue;
             obj = node->unk4;
             func_80077C88(node->unk0, obj, pos);

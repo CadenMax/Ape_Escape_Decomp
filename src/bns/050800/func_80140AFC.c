@@ -2,62 +2,7 @@
 #include "pad.h"
 #include "player.h"
 #include "game.h"
-
-typedef struct Stick {
-    s8 b0;
-    s8 x;
-    s8 b2;
-    s8 y;
-} Stick;
-
-typedef struct Obj {
-    /* 0x000 */ u8 pad00[0x14];
-    /* 0x014 */ s32 unk14;
-    /* 0x018 */ s32 unk18;
-    /* 0x01C */ u8 pad1C[0x8];
-    /* 0x024 */ s32 unk24;
-    /* 0x028 */ s32 unk28;
-    /* 0x02C */ s32 unk2C;
-    /* 0x030 */ s32 unk30;
-    /* 0x034 */ s32 unk34;
-    /* 0x038 */ s32 unk38;
-    /* 0x03C */ u8 pad3C[0x20];
-    /* 0x05C */ u16 unk5C;
-    /* 0x05E */ u8 pad5E[2];
-    /* 0x060 */ SVECTOR unk60;
-    /* 0x068 */ u8 pad68[0x8];
-    /* 0x070 */ s32 unk70;
-    /* 0x074 */ u8 pad74[4];
-    /* 0x078 */ s16 unk78;
-    /* 0x07A */ s16 unk7A;
-    /* 0x07C */ s16 unk7C;
-    /* 0x07E */ u8 pad7E[0xE];
-    /* 0x08C */ u8 unk8C;
-    /* 0x08D */ u8 unk8D;
-    /* 0x08E */ u8 pad8E[0x12];
-    /* 0x0A0 */ Stick unkA0;
-    /* 0x0A4 */ s16 unkA4;
-    /* 0x0A6 */ s16 unkA6;
-    /* 0x0A8 */ s16 unkA8;
-    /* 0x0AA */ s16 unkAA;
-    /* 0x0AC */ u8 padAC[0x58];
-    /* 0x104 */ s32 unk104;
-    /* 0x108 */ s32 unk108;
-    /* 0x10C */ s32 unk10C;
-    /* 0x110 */ s32 unk110;
-    /* 0x114 */ s32 unk114;
-    /* 0x118 */ s32 unk118;
-    /* 0x11C */ s32 unk11C;
-    /* 0x120 */ s32 unk120;
-    /* 0x124 */ s32 unk124;
-    /* 0x128 */ s32 unk128;
-    /* 0x12C */ s32 unk12C;
-    /* 0x130 */ u8 pad130[8];
-    /* 0x138 */ u16 unk138;
-    /* 0x13A */ u16 unk13A;
-    /* 0x13C */ s16 unk13C;
-    /* 0x13E */ s16 unk13E;
-} Obj;
+#include "stageobj.h"
 
 typedef struct HwBlk {
     /* 0x00 */ u8 pad00[0xA];
@@ -67,9 +12,9 @@ typedef struct HwBlk {
 } HwBlk;
 
 
-extern Obj *D_800B4E84;
+extern StageObj *D_800B4E84;
 extern Player D_800EC2A0_player;
-extern Stick D_800E5480;
+extern PadSampleBytes D_800E5480;
 extern s32 D_800E5584;
 extern s32 D_800E5588;
 extern s32 D_800EC0D4_gravt;
@@ -100,20 +45,20 @@ extern void func_8006C018(void);
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void func_80140AFC(void) {
-    Obj *a;
+    StageObj *a;
     s32 v;
     s32 ang;
     s32 dx;
     s32 dz;
     s32 saved;
     MATRIX m;
-    Stick *pad;
+    PadSampleBytes *pad;
     s32 t;
 
     a = D_800B4E84;
     D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (s32 *)&D_800EC2A0_player.unk104);
     pad = &D_800E5480;
-    a->unkA0 = *pad;
+    a->extra.oar.sticks = *pad;
     D_800EC2A0_player.unk13A = D_800EC2A0_player.unk138;
     D_800EC2A0_player.unk138 = func_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     D_800EC2A0_player.unk128 = 0;
@@ -128,14 +73,14 @@ void func_80140AFC(void) {
             D_800EC2A0_player.moveY = 0;
             D_800EC2A0_player.unk10C = 0;
         }
-        a->unk78 = D_800EC2A0_player.posX;
-        a->unk7A = D_800EC2A0_player.posY;
-        a->unk7C = D_800EC2A0_player.posZ;
+        a->savedX = D_800EC2A0_player.posX;
+        a->savedY = D_800EC2A0_player.posY;
+        a->savedZ = D_800EC2A0_player.posZ;
     } else {
         if (D_800EC2A0_player.groundY <= D_800EC2A0_player.posY) {
-            D_800EC2A0_player.posX = a->unk78;
-            D_800EC2A0_player.posY = a->unk7A;
-            D_800EC2A0_player.posZ = a->unk7C;
+            D_800EC2A0_player.posX = a->savedX;
+            D_800EC2A0_player.posY = a->savedY;
+            D_800EC2A0_player.posZ = a->savedZ;
             D_800EC2A0_player.moveX = -D_800EC2A0_player.velX;
             D_800EC2A0_player.moveZ = -D_800EC2A0_player.velZ;
             D_800EC2A0_player.moveY = 0;
@@ -155,50 +100,50 @@ void func_80140AFC(void) {
     dx = 0;
     if (D_800E69C2 != 1) {
         dz = 0;
-        if (pad->x > 100) {
-            a->unkA4++;
-        } else if (pad->x < -100) {
-            a->unkA4--;
+        if (pad->rightY > 100) {
+            a->extra.oar.rightHold++;
+        } else if (pad->rightY < -100) {
+            a->extra.oar.rightHold--;
         } else {
-            a->unkA4 = 0;
-            a->unkA8 = 0;
+            a->extra.oar.rightHold = 0;
+            a->extra.oar.rightAngle = 0;
         }
-        if (pad->y > 100) {
-            a->unkA6++;
-        } else if (pad->y < -100) {
-            a->unkA6--;
+        if (pad->leftY > 100) {
+            a->extra.oar.leftHold++;
+        } else if (pad->leftY < -100) {
+            a->extra.oar.leftHold--;
         } else {
-            a->unkA6 = 0;
+            a->extra.oar.leftHold = 0;
         }
-        if ((a->unkA4 >= 0x10 && a->unkA6 >= 0x10) || (a->unkA4 < -0xF && a->unkA6 < -0xF)) {
-            a->unkAA = a->unkA8;
+        if ((a->extra.oar.rightHold >= 0x10 && a->extra.oar.leftHold >= 0x10) || (a->extra.oar.rightHold < -0xF && a->extra.oar.leftHold < -0xF)) {
+            a->extra.oar.leftAngle = a->extra.oar.rightAngle;
         }
-        if (a->unkA4 >= 0xF) {
-            a->unkA4 = 0xF;
-            ang = a->unkA8 + 0x100;
+        if (a->extra.oar.rightHold >= 0xF) {
+            a->extra.oar.rightHold = 0xF;
+            ang = a->extra.oar.rightAngle + 0x100;
             v = -func_8002FB70(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
-            a->unkA0.x = t;
+            a->extra.oar.sticks.rightY = t;
             v = func_8002FC40(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
-            a->unkA0.b0 = t;
-            a->unkA8 = ang & 0xFFF;
-        } else if (a->unkA4 < -0xE) {
-            a->unkA4 = -0xF;
-            ang = a->unkA8 + 0xF00;
+            a->extra.oar.sticks.rightX = t;
+            a->extra.oar.rightAngle = ang & 0xFFF;
+        } else if (a->extra.oar.rightHold < -0xE) {
+            a->extra.oar.rightHold = -0xF;
+            ang = a->extra.oar.rightAngle + 0xF00;
             v = -func_8002FB70(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
-            a->unkA0.x = t;
+            a->extra.oar.sticks.rightY = t;
             v = func_8002FC40(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
-            a->unkA0.b0 = t;
-            a->unkA8 = ang & 0xFFF;
+            a->extra.oar.sticks.rightX = t;
+            a->extra.oar.rightAngle = ang & 0xFFF;
         }
-        if (a->unkA0.b0 > 0x50) {
-            if (a->unkA4 >= 0xF) {
+        if (a->extra.oar.sticks.rightX > 0x50) {
+            if (a->extra.oar.rightHold >= 0xF) {
                 dx -= 0x20;
                 dz += 0x100;
-            } else if (a->unkA4 < -0xE) {
+            } else if (a->extra.oar.rightHold < -0xE) {
                 dx += 0x20;
                 dz -= 0x100;
             } else {
@@ -218,32 +163,32 @@ void func_80140AFC(void) {
                 a->unk8C = 0;
             }
         }
-        if (a->unkA6 >= 0xF) {
-            a->unkA6 = 0xF;
-            ang = a->unkAA + 0x100;
+        if (a->extra.oar.leftHold >= 0xF) {
+            a->extra.oar.leftHold = 0xF;
+            ang = a->extra.oar.leftAngle + 0x100;
             v = -func_8002FB70(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
-            a->unkA0.y = t;
+            a->extra.oar.sticks.leftY = t;
             v = -func_8002FC40(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
-            a->unkA0.b2 = t;
-            a->unkAA = ang & 0xFFF;
-        } else if (a->unkA6 < -0xE) {
-            a->unkA6 = -0xF;
-            ang = a->unkAA + 0xF00;
+            a->extra.oar.sticks.leftX = t;
+            a->extra.oar.leftAngle = ang & 0xFFF;
+        } else if (a->extra.oar.leftHold < -0xE) {
+            a->extra.oar.leftHold = -0xF;
+            ang = a->extra.oar.leftAngle + 0xF00;
             v = -func_8002FB70(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
-            a->unkA0.y = t;
+            a->extra.oar.sticks.leftY = t;
             v = -func_8002FC40(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
-            a->unkA0.b2 = t;
-            a->unkAA = ang & 0xFFF;
+            a->extra.oar.sticks.leftX = t;
+            a->extra.oar.leftAngle = ang & 0xFFF;
         }
-        if (a->unkA0.b2 < -0x50) {
-            if (a->unkA6 >= 0xF) {
+        if (a->extra.oar.sticks.leftX < -0x50) {
+            if (a->extra.oar.leftHold >= 0xF) {
                 dx += 0x20;
                 dz += 0x100;
-            } else if (a->unkA6 < -0xE) {
+            } else if (a->extra.oar.leftHold < -0xE) {
                 dx -= 0x20;
                 dz -= 0x100;
             } else {
@@ -284,19 +229,19 @@ void func_80140AFC(void) {
     D_800EC2A0_player.velX = D_800EC2A0_player.moveX;
     D_800EC2A0_player.velZ = D_800EC2A0_player.moveZ;
     D_800EC2A0_player.unk118 = D_800EC2A0_player.moveY;
-    func_80014824(&D_800EC2A0_player.dir, a->unk14);
-    a->unk24 = D_800EC2A0_player.posX;
-    a->unk28 = D_800EC2A0_player.posY + (func_8002FB70(D_800EC410.frame << 6) >> 9);
-    a->unk2C = D_800EC2A0_player.posZ;
+    func_80014824(&D_800EC2A0_player.dir, a->boneMats);
+    a->posX = D_800EC2A0_player.posX;
+    a->posY = D_800EC2A0_player.posY + (func_8002FB70(D_800EC410.frame << 6) >> 9);
+    a->posZ = D_800EC2A0_player.posZ;
     D_800F4BF0[0].vx = 0;
     D_800F4BF0[0].vy = 0x800;
     D_800F4BF0[0].vz = 0;
-    D_800F4BF0[1].vx = 0x400 - (a->unkA0.y << 2);
+    D_800F4BF0[1].vx = 0x400 - (a->extra.oar.sticks.leftY << 2);
     D_800F4BF0[1].vy = 0;
-    D_800F4BF0[1].vz = (a->unkA0.b2 << 2) - 0x480;
-    D_800F4BF0[2].vx = (a->unkA0.x << 2) + 0x400;
+    D_800F4BF0[1].vz = (a->extra.oar.sticks.leftX << 2) - 0x480;
+    D_800F4BF0[2].vx = (a->extra.oar.sticks.rightY << 2) + 0x400;
     D_800F4BF0[2].vy = 0;
-    D_800F4BF0[2].vz = (a->unkA0.b0 << 2) - 0x380;
+    D_800F4BF0[2].vz = (a->extra.oar.sticks.rightX << 2) - 0x380;
     func_80015524(a, 3);
     Model_ProjectVerts_80016A80(a);
     Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, a);
@@ -306,15 +251,15 @@ void func_80140AFC(void) {
     func_80014824(&D_800EC2A0_player.dir, D_800EC2A0_player.boneMats);
     func_800308B0(0x800, (MATRIX *)D_800EC2A0_player.boneMats);
     saved = D_800EC2A0_player.animData;
-    D_800EC2A0_player.animData = a->unk18;
+    D_800EC2A0_player.animData = a->animData;
     func_80014D90(&D_800EC2A0_player);
     D_800EC2A0_player.animData = saved;
-    D_800F4BF0[4].vz -= a->unkA0.b2 << 2;
-    D_800F4BF0[5].vz += a->unkA0.b0 << 2;
-    D_800F4BF0[8].vz -= a->unkA0.b2 << 1;
-    D_800F4BF0[9].vz += a->unkA0.b0 << 1;
-    D_800F4BF0[8].vy += a->unkA0.y << 2;
-    D_800F4BF0[9].vy -= a->unkA0.x << 2;
+    D_800F4BF0[4].vz -= a->extra.oar.sticks.leftX << 2;
+    D_800F4BF0[5].vz += a->extra.oar.sticks.rightX << 2;
+    D_800F4BF0[8].vz -= a->extra.oar.sticks.leftX << 1;
+    D_800F4BF0[9].vz += a->extra.oar.sticks.rightX << 1;
+    D_800F4BF0[8].vy += a->extra.oar.sticks.leftY << 2;
+    D_800F4BF0[9].vy -= a->extra.oar.sticks.rightY << 2;
     func_80015524(&D_800EC2A0_player, 1);
     Model_ProjectVerts_80016A80(&D_800EC2A0_player);
     Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800EC2A0_player);

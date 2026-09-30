@@ -2,32 +2,7 @@
 #include "game.h"
 #include "camera.h"
 #include "player.h"
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0x18 - 6];
-    u16 unk18;
-} Sub70;
-
-typedef struct {
-    u8 pad0[0x1C];
-    s16 unk1C;
-    s16 unk1E;
-    s16 unk20;
-    u8 pad22[0x24 - 0x22];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x60 - 0x30];
-    SVECTOR unk60;
-    SVECTOR unk68;
-    Sub70 *unk70;
-    u8 pad74[0x8E - 0x74];
-    s8 unk8E;
-    u8 unk8F;
-} Ent;
+#include "stageobj.h"
 
 
 typedef struct {
@@ -52,7 +27,7 @@ extern Game D_800EC410;
 extern Unk4E70 D_800F4E70;
 extern Player D_800EC2A0_player;
 extern Unk51E0 D_800F51E0_gadgets;
-extern Ent *D_800B4E84;
+extern StageObj *D_800B4E84;
 extern s16 D_800F5234;
 extern Unk4E30 *D_800B4E30;
 extern CameraCtl D_800E6990_cameraCtl;
@@ -91,10 +66,10 @@ void func_8007B3D4(s32 arg0) {
     Player *c7;
     Player *c8;
     Player *c9;
-    Ent *e16;
-    Ent *e17;
-    Ent *e4;
-    Ent *e5;
+    StageObj *e16;
+    StageObj *e17;
+    StageObj *e4;
+    StageObj *e5;
     s32 d1;
     s32 d2;
     s32 t;
@@ -122,11 +97,11 @@ void func_8007B3D4(s32 arg0) {
         case 1:
             e4 = D_800B4E84;
             c4 = &D_800EC2A0_player;
-            c4->posX = e4->unk24;
-            c4->posY = e4->unk28;
-            c4->posZ = e4->unk2C;
-            c4->dir = e4->unk60;
-            e4->unk70->unk18 |= 0x8000;
+            c4->posX = e4->posX;
+            c4->posY = e4->posY;
+            c4->posZ = e4->posZ;
+            c4->dir = e4->dir;
+            e4->roomObj->flags |= 0x8000;
             c4->moveX = 0;
             c4->moveY = 0;
             c4->moveZ = 0;
@@ -141,11 +116,11 @@ void func_8007B3D4(s32 arg0) {
         case 3:
             e5 = D_800B4E84;
             c5 = &D_800EC2A0_player;
-            c5->posX = e5->unk24;
-            c5->posY = e5->unk28;
-            c5->posZ = e5->unk2C;
-            c5->dir = e5->unk60;
-            e5->unk70->unk18 |= 0x8000;
+            c5->posX = e5->posX;
+            c5->posY = e5->posY;
+            c5->posZ = e5->posZ;
+            c5->dir = e5->dir;
+            e5->roomObj->flags |= 0x8000;
             c5->moveX = 0;
             c5->moveY = 0;
             c5->moveZ = 0;
@@ -235,19 +210,19 @@ void func_8007B3D4(s32 arg0) {
     case 1:
         D_800EC410.unk8158 = arg0;
         e16 = D_800B4E84;
-        if (e16->unk8E <= 0) {
+        if (e16->hp <= 0) {
             Sound_PlaySE_800878D0(0x79);
-            func_8006B450(e16->unk1C, e16->unk1E, e16->unk20);
+            func_8006B450(e16->rootTrans[0], e16->rootTrans[1], e16->rootTrans[2]);
             D_800B4E90(1);
         } else {
-            e16->unk70->unk18 &= 0x7FFF;
-            e16->unk70->unk0 = D_800EC2A0_player.posX;
-            e16->unk70->unk2 = D_800EC2A0_player.posY;
-            e16->unk70->unk4 = D_800EC2A0_player.posZ;
-            e16->unk60 = D_800EC2A0_player.dir;
-            e16->unk68 = D_800EC2A0_player.unk68;
+            e16->roomObj->flags &= 0x7FFF;
+            e16->roomObj->x = D_800EC2A0_player.posX;
+            e16->roomObj->y = D_800EC2A0_player.posY;
+            e16->roomObj->z = D_800EC2A0_player.posZ;
+            e16->dir = D_800EC2A0_player.dir;
+            e16->up = D_800EC2A0_player.unk68;
         }
-        e16->unk8F = 10;
+        e16->remountDelay = 10;
         Player_SetState_80064268(8);
         c16 = &D_800EC2A0_player;
         c16->moveY = -0x1E;
@@ -265,12 +240,12 @@ void func_8007B3D4(s32 arg0) {
         Player_SetState_80064268(8);
         e17 = D_800B4E84;
         c17 = &D_800EC2A0_player;
-        e17->unk70->unk0 = c17->posX;
-        e17->unk70->unk2 = c17->posY + 0x80;
-        e17->unk70->unk4 = c17->posZ;
-        e17->unk60 = c17->dir;
-        e17->unk70->unk18 &= 0x7FFF;
-        e17->unk8F = 10;
+        e17->roomObj->x = c17->posX;
+        e17->roomObj->y = c17->posY + 0x80;
+        e17->roomObj->z = c17->posZ;
+        e17->dir = c17->dir;
+        e17->roomObj->flags &= 0x7FFF;
+        e17->remountDelay = 10;
         c17->moveY = -0x1E;
         c17->velY = 0xFFFE2000;
         c17->unk118 = 0xFFFE2000;

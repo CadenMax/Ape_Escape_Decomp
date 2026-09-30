@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "rccar.h"
 
 typedef struct Thing {
     s16 unk0;
@@ -29,22 +30,8 @@ typedef struct Thing {
     s16 unk2E;
 } Thing;
 
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    u8 pad3C[0x46 - 0x3C];
-    s16 unk46;
-    u8 pad48[0x70 - 0x48];
-    s32 unk70;
-} RcCar;
-
 extern Player D_800EC2A0_player;
-extern RcCar D_800F5AE0_rcCar;
+extern RCCar D_800F5AE0_rcCar;
 extern Game D_800EC410;
 extern void func_8013FC18(s16, s16);
 extern void func_800476B0(s16, s16, s16);
@@ -53,7 +40,7 @@ extern void Player_SetState_80064268(s32);
 
 s32 func_8008A590(Thing *a) {
     Player *p;
-    RcCar *q;
+    RCCar *q;
     s16 dx, dy, dz;
     s16 kind;
     s16 off;
@@ -119,18 +106,18 @@ s32 func_8008A590(Thing *a) {
     }
 next:
     q = &D_800F5AE0_rcCar;
-    if (q->unk70 == 0) {
+    if (q->active == 0) {
         return 0;
     }
-    if (q->unk24 < a->unk0 - a->unk6 || a->unk0 + a->unk6 < q->unk24 ||
-        q->unk2C < a->unk4 - a->unkA || a->unk4 + a->unkA < q->unk2C ||
-        q->unk28 < a->unk2 - a->unk8 || a->unk2 < q->unk28) {
+    if (q->posX < a->unk0 - a->unk6 || a->unk0 + a->unk6 < q->posX ||
+        q->posZ < a->unk4 - a->unkA || a->unk4 + a->unkA < q->posZ ||
+        q->posY < a->unk2 - a->unk8 || a->unk2 < q->posY) {
         return 0;
     }
     if (kind != 0x300 && kind != 0x800) {
-        q->unk24 += dx;
-        q->unk28 += dy;
-        q->unk2C += dz;
+        q->posX += dx;
+        q->posY += dy;
+        q->posZ += dz;
     }
     return 0;
 }

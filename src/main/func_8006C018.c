@@ -2,6 +2,7 @@
 #include "pad.h"
 #include "player.h"
 #include "game.h"
+#include "stageobj.h"
 
 typedef struct {
     s16 x;
@@ -9,19 +10,7 @@ typedef struct {
     s16 z;
 } Vec3h;
 
-typedef struct {
-    u8 pad0[0x24];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-    u16 unk2A;
-    u16 unk2C;
-    u8 pad2E[0x8C - 0x2E];
-    u8 unk8C;
-    u8 unk8D;
-} StructB4E84;
-
-extern StructB4E84 *D_800B4E84;
+extern StageObj *D_800B4E84;
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern Pad D_800E53E0;
@@ -33,32 +22,32 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void func_8006C018(void) {
     Vec3h sp18;
-    StructB4E84 *p;
+    StageObj *p;
     s32 mask;
 
     p = D_800B4E84;
-    sp18.y = p->unk28 + 0x20;
+    sp18.y = p->posY + 0x20;
     if (!(D_800EC410.frame & 1)) {
         mask = ((D_800E53E0.leftMag | D_800E53E0.rightMag) != 0) * 8;
-        sp18.x = p->unk24 - (D_800EC2A0_player.dir.vx / 64);
-        sp18.z = p->unk2C - (D_800EC2A0_player.dir.vz / 64);
+        sp18.x = p->posX - (D_800EC2A0_player.dir.vx / 64);
+        sp18.z = p->posZ - (D_800EC2A0_player.dir.vz / 64);
         func_8006EF68(&sp18);
         if (!(D_800EC410.frame & (mask + 7))) {
-            sp18.x = p->unk24;
-            sp18.z = p->unk2C;
+            sp18.x = p->posX;
+            sp18.z = p->posZ;
             func_800702E4(&sp18, D_800B1E04, 1, 0, 0);
         }
     }
-    sp18.y = p->unk28;
+    sp18.y = p->posY;
     if (D_800B4E84->unk8D & 0x10) {
-        sp18.x = p->unk24 - (D_800EC2A0_player.dir.vz / 20);
-        sp18.z = p->unk2C + (D_800EC2A0_player.dir.vx / 20);
+        sp18.x = p->posX - (D_800EC2A0_player.dir.vz / 20);
+        sp18.z = p->posZ + (D_800EC2A0_player.dir.vx / 20);
         func_800702E4(&sp18, D_800B1E04, 1, 0, 0);
         Effect_Spawn_80069918(0x10F, &sp18);
     }
     if (D_800B4E84->unk8C & 0x10) {
-        sp18.x = p->unk24 + (D_800EC2A0_player.dir.vz / 20);
-        sp18.z = p->unk2C - (D_800EC2A0_player.dir.vx / 20);
+        sp18.x = p->posX + (D_800EC2A0_player.dir.vz / 20);
+        sp18.z = p->posZ - (D_800EC2A0_player.dir.vx / 20);
         func_800702E4(&sp18, D_800B1E04, 1, 0, 0);
         Effect_Spawn_80069918(0x10F, &sp18);
     }

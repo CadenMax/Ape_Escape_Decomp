@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "roomobj.h"
+#include "stageobj.h"
 
 typedef struct Struct80090FEC {
     s16 unk0;
@@ -11,76 +12,53 @@ typedef struct Struct80090FEC {
     s16 unkA;
 } Struct80090FEC;
 
-typedef struct StructB4E84 {
-    s8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s8 pad30[0x30];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-    s8 pad66[0xA];
-    RoomObj *unk70;
-    s32 unk74;
-    s16 unk78;
-    s16 unk7A;
-    s16 unk7C;
-    s16 unk7E;
-    s16 unk80;
-    s16 unk82;
-    s16 unk84;
-    s16 unk86;
-    s32 unk88;
-} StructB4E84;
-
 extern Game D_800EC410;
-extern StructB4E84 *D_800B4E84;
+extern StageObj *D_800B4E84;
 extern s32 D_800F51E0_gadgets[4];
 
 extern s16 func_8002FB70(s32);
 extern s16 func_8002FC40(s32);
 
 void func_8009B658(s32 arg0, s32 arg1, s32 arg2, Struct80090FEC *arg3) {
-    StructB4E84 *ptr;
+    StageObj *ptr;
     RoomObj *item;
     s16 temp;
 
     ptr = D_800B4E84;
-    ptr->unk70 = &D_800EC410.roomObjs[arg1];
-    ptr->unk74 = arg1;
+    ptr->roomObj = &D_800EC410.roomObjs[arg1];
+    ptr->roomObjIdx = arg1;
     temp = func_8002FB70(arg2);
-    ptr->unk60 = temp;
-    ptr->unk80 = temp;
+    ptr->dir.vx = temp;
+    ptr->savedDir.vx = temp;
     temp = func_8002FC40(arg2);
-    item = ptr->unk70;
-    ptr->unk64 = temp;
-    ptr->unk84 = temp;
-    ptr->unk62 = 0;
-    ptr->unk82 = 0;
-    ptr->unk88 = arg0;
+    item = ptr->roomObj;
+    ptr->dir.vz = temp;
+    ptr->savedDir.vz = temp;
+    ptr->dir.vy = 0;
+    ptr->savedDir.vy = 0;
+    ptr->kind = arg0;
     temp = item->x;
-    ptr->unk24 = temp;
-    ptr->unk78 = temp;
+    ptr->posX = temp;
+    ptr->savedX = temp;
     temp = item->y;
-    ptr->unk28 = temp;
-    ptr->unk7A = temp;
+    ptr->posY = temp;
+    ptr->savedY = temp;
     temp = item->z;
-    ptr->unk2C = temp;
-    ptr->unk7C = temp;
+    ptr->posZ = temp;
+    ptr->savedZ = temp;
 
     switch (arg0) {
     case 1:
         D_800F51E0_gadgets[0] |= 4;
-        ptr->unk70->sizeX = 0x80;
-        ptr->unk70->sizeY = 0xC0;
-        ptr->unk70->sizeZ = 0x80;
+        ptr->roomObj->sizeX = 0x80;
+        ptr->roomObj->sizeY = 0xC0;
+        ptr->roomObj->sizeZ = 0x80;
         break;
     case 2:
         D_800F51E0_gadgets[0] |= 8;
-        ptr->unk70->sizeX = 0x80;
-        ptr->unk70->sizeY = 0x80;
-        ptr->unk70->sizeZ = 0x80;
+        ptr->roomObj->sizeX = 0x80;
+        ptr->roomObj->sizeY = 0x80;
+        ptr->roomObj->sizeZ = 0x80;
         break;
     }
 }

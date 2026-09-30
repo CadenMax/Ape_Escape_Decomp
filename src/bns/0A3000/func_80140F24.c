@@ -3,6 +3,7 @@
 #include "roommodel.h"
 #include "game.h"
 #include "roomobj.h"
+#include "rccar.h"
 
 typedef struct {
     s16 unk0;
@@ -19,19 +20,10 @@ typedef struct {
     s16 unk16;
 } Ctrl;
 
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x58 - 0x30];
-    s16 unk58;
-} RcCar;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
-extern RcCar D_800F5AE0_rcCar;
+extern RCCar D_800F5AE0_rcCar;
 extern u16 D_800AE9D0;
 
 extern void Sound_PlaySEAt_80087AF8(s32, void *);
@@ -112,8 +104,8 @@ s32 func_80140F24(Ctrl *p) {
             D_800EC2A0_player.posZ += e->z - oz;
         }
         if (D_800F5AE0_rcCar.unk58 == p->unk4) {
-            D_800F5AE0_rcCar.unk24 += e->x - ox;
-            D_800F5AE0_rcCar.unk2C += e->z - oz;
+            D_800F5AE0_rcCar.posX += e->x - ox;
+            D_800F5AE0_rcCar.posZ += e->z - oz;
         }
         if (e->x > e->baseX) {
             p->unk6 = 0;

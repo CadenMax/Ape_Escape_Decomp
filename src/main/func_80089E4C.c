@@ -2,6 +2,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "game.h"
+#include "rccar.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -51,19 +52,6 @@ typedef struct PathNode {
     s16 unkE;
 } PathNode;
 
-typedef struct RcCar {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x58 - 0x30];
-    s16 unk58;
-    u8 pad5A[0x60 - 0x5A];
-    s16 unk60;
-    s16 pad62;
-    s16 unk64;
-} RcCar;
-
 extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
@@ -71,7 +59,7 @@ extern void func_8008AB4C(Struct8008A9FC *, Vec3s16 *, s16);
 extern s16 func_80088ACC(Struct8008A9FC *);
 
 extern Player D_800EC2A0_player;
-extern RcCar D_800F5AE0_rcCar;
+extern RCCar D_800F5AE0_rcCar;
 extern s16 D_800EC2F8;
 extern void func_80066EEC(Struct8008A9FC *, s16 *);
 extern void func_80066E88(s32, s32, s32, s32, s32, s32);
@@ -87,7 +75,7 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
     s32 t0;
     PathNode *node;
     Player *c;
-    RcCar *c2;
+    RCCar *c2;
     s16 cid;
     s16 x;
     s16 y;
@@ -142,10 +130,10 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
                 }
                 c2 = &D_800F5AE0_rcCar;
                 if (c2->unk58 == cid) {
-                    c2->unk60 = func_8002FC40(-r.vy);
-                    c2->unk64 = func_8002FB70(-r.vy);
-                    c2->unk24 = D_800B4E24[arg0->unkE].posX;
-                    c2->unk2C = D_800B4E24[arg0->unkE].posZ;
+                    c2->dir.vx = func_8002FC40(-r.vy);
+                    c2->dir.vz = func_8002FB70(-r.vy);
+                    c2->posX = D_800B4E24[arg0->unkE].posX;
+                    c2->posZ = D_800B4E24[arg0->unkE].posZ;
                 }
             } else {
                 r.vx = (node->unk6 << 12) / arg0->unk2A;
@@ -158,9 +146,9 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
                     D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ < arg0->unk4) ? D_800EC2A0_player.posZ + (arg0->unkA - node->unkA) : D_800EC2A0_player.posZ - (arg0->unkA - node->unkA);
                 }
                 if (D_800F5AE0_rcCar.unk58 == arg1) {
-                    D_800F5AE0_rcCar.unk28 += arg0->unk8 - node->unk8;
-                    D_800F5AE0_rcCar.unk24 = (D_800F5AE0_rcCar.unk24 < (s16)arg0->unk0) ? D_800F5AE0_rcCar.unk24 + (arg0->unk6 - node->unk6) : D_800F5AE0_rcCar.unk24 - (arg0->unk6 - node->unk6);
-                    D_800F5AE0_rcCar.unk2C = (D_800F5AE0_rcCar.unk2C < arg0->unk4) ? D_800F5AE0_rcCar.unk2C + (arg0->unkA - node->unkA) : D_800F5AE0_rcCar.unk2C - (arg0->unkA - node->unkA);
+                    D_800F5AE0_rcCar.posY += arg0->unk8 - node->unk8;
+                    D_800F5AE0_rcCar.posX = (D_800F5AE0_rcCar.posX < (s16)arg0->unk0) ? D_800F5AE0_rcCar.posX + (arg0->unk6 - node->unk6) : D_800F5AE0_rcCar.posX - (arg0->unk6 - node->unk6);
+                    D_800F5AE0_rcCar.posZ = (D_800F5AE0_rcCar.posZ < arg0->unk4) ? D_800F5AE0_rcCar.posZ + (arg0->unkA - node->unkA) : D_800F5AE0_rcCar.posZ - (arg0->unkA - node->unkA);
                 }
             }
         }

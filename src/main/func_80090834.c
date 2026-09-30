@@ -3,18 +3,10 @@
 #include "monkey.h"
 #include "game.h"
 #include "roomobj.h"
-
-typedef struct RcCar {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad30[0x70 - 0x30];
-    s32 unk70;
-} RcCar;
+#include "rccar.h"
 
 extern Player D_800EC2A0_player;
-extern RcCar D_800F5AE0_rcCar;
+extern RCCar D_800F5AE0_rcCar;
 extern Game D_800EC410;
 extern Monkey D_800E55C0_monkeys[8];
 
@@ -30,8 +22,8 @@ s32 func_80090834(s32 arg0, RoomObj *arg1) {
     if (func_800909FC(arg1, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {
         return 1;
     }
-    if (D_800F5AE0_rcCar.unk70 != 0) {
-        if (func_800909FC(arg1, D_800F5AE0_rcCar.unk24, D_800F5AE0_rcCar.unk28, D_800F5AE0_rcCar.unk2C) != 0) {
+    if (D_800F5AE0_rcCar.active != 0) {
+        if (func_800909FC(arg1, D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ) != 0) {
             return 1;
         }
     }

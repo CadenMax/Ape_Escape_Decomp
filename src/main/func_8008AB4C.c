@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "rccar.h"
 
 typedef struct Vec3s16 {
     s16 vx;
@@ -34,17 +35,8 @@ typedef struct Struct8008A9FC {
     s16 unk2E;
 } Struct8008A9FC;
 
-typedef struct RcCar {
-    u8 unk0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 unk30[0x28];
-    s16 unk58;
-} RcCar;
-
 extern Player D_800EC2A0_player;
-extern RcCar D_800F5AE0_rcCar;
+extern RCCar D_800F5AE0_rcCar;
 
 extern void func_800476B0(s16, s16, s16);
 extern int abs(int);
@@ -69,9 +61,9 @@ s32 func_8008AB4C(Struct8008A9FC *arg0, Vec3s16 *arg1, s16 arg2) {
         func_800476B0(arg1->vx, arg1->vy, arg1->vz);
     }
     if (D_800F5AE0_rcCar.unk58 == arg2) {
-        D_800F5AE0_rcCar.unk24 += arg1->vx;
-        D_800F5AE0_rcCar.unk28 += arg1->vy;
-        D_800F5AE0_rcCar.unk2C += arg1->vz;
+        D_800F5AE0_rcCar.posX += arg1->vx;
+        D_800F5AE0_rcCar.posY += arg1->vy;
+        D_800F5AE0_rcCar.posZ += arg1->vz;
     }
     return 0;
 }

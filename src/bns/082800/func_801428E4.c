@@ -3,56 +3,14 @@
 #include "game.h"
 #include "pad.h"
 #include "camera.h"
-
-typedef struct Obj {
-    /* 0x000 */ u8 pad00[0x14];
-    /* 0x014 */ s32 unk14;
-    /* 0x018 */ s32 unk18;
-    /* 0x01C */ s16 unk1C;
-    /* 0x01E */ s16 unk1E;
-    /* 0x020 */ s16 unk20;
-    /* 0x022 */ u8 pad22[2];
-    /* 0x024 */ s32 unk24;
-    /* 0x028 */ s32 unk28;
-    /* 0x02C */ s32 unk2C;
-    /* 0x030 */ s32 unk30;
-    /* 0x034 */ s32 unk34;
-    /* 0x038 */ s32 unk38;
-    /* 0x03C */ u8 pad3C[0x14];
-    /* 0x050 */ u32 unk50;
-    /* 0x054 */ u8 pad54[0xC];
-    /* 0x060 */ SVECTOR unk60;
-    /* 0x068 */ SVECTOR unk68;
-    /* 0x070 */ s32 unk70;
-    /* 0x074 */ u8 pad74[0x18];
-    /* 0x08C */ u8 unk8C;
-    /* 0x08D */ u8 unk8D;
-    /* 0x08E */ s8 unk8E;
-    /* 0x08F */ u8 pad8F;
-    /* 0x090 */ u8 unk90[0x74];
-    /* 0x104 */ s16 unk104;
-    /* 0x106 */ s16 unk106;
-    /* 0x108 */ s32 unk108;
-    /* 0x10C */ s32 unk10C;
-    /* 0x110 */ s32 unk110;
-    /* 0x114 */ s32 unk114;
-    /* 0x118 */ s32 unk118;
-    /* 0x11C */ s32 unk11C;
-    /* 0x120 */ s32 unk120;
-    /* 0x124 */ s32 unk124;
-    /* 0x128 */ s32 unk128;
-    /* 0x12C */ s32 unk12C;
-    /* 0x130 */ u8 pad130[8];
-    /* 0x138 */ u16 unk138;
-    /* 0x13A */ u16 unk13A;
-} Obj;
+#include "stageobj.h"
 
 typedef struct {
     u8 pad[0x24];
     u16 unk24;
 } Unk721D0;
 
-extern Obj *D_800B4E84;
+extern StageObj *D_800B4E84;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410;
 extern SVECTOR D_800F4BF0[];
@@ -76,8 +34,8 @@ extern void func_80014824(SVECTOR *, MATRIX *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s16 func_800463C4(s32, s32, s32);
 extern void func_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
-extern void func_80015524(Obj *, s32);
-extern void Model_ProjectVerts_80016A80(Obj *);
+extern void func_80015524(StageObj *, s32);
+extern void Model_ProjectVerts_80016A80(StageObj *);
 extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -107,7 +65,7 @@ void func_801428E4(void) {
     SVECTOR r;
     SVECTOR d;
     s32 sp50[2];
-    Obj *a;
+    StageObj *a;
     s32 ang;
     s32 t0, t1, t2;
     s32 msk;
@@ -172,13 +130,13 @@ void func_801428E4(void) {
     D_800EC2A0_player.unk118 = D_800EC2A0_player.moveY;
     func_80030200(&v, &D_800EC2A0_player.unk68);
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
-        func_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.unk68, a->unk14, 0);
-        a->unk24 = D_800EC2A0_player.posX;
-        a->unk28 = D_800EC2A0_player.posY;
-        a->unk2C = D_800EC2A0_player.posZ;
-        D_800EC2A0_player.rootTrans[0] = a->unk1C = D_800EC2A0_player.posX;
-        D_800EC2A0_player.rootTrans[1] = a->unk1E = D_800EC2A0_player.posY - 0x80;
-        D_800EC2A0_player.rootTrans[2] = a->unk20 = D_800EC2A0_player.posZ;
+        func_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.unk68, a->boneMats, 0);
+        a->posX = D_800EC2A0_player.posX;
+        a->posY = D_800EC2A0_player.posY;
+        a->posZ = D_800EC2A0_player.posZ;
+        D_800EC2A0_player.rootTrans[0] = a->rootTrans[0] = D_800EC2A0_player.posX;
+        D_800EC2A0_player.rootTrans[1] = a->rootTrans[1] = D_800EC2A0_player.posY - 0x80;
+        D_800EC2A0_player.rootTrans[2] = a->rootTrans[2] = D_800EC2A0_player.posZ;
         D_800F4BF0[0].vx = 0;
         D_800F4BF0[0].vy = 0;
         D_800F4BF0[0].vz = 0;
@@ -192,13 +150,13 @@ void func_801428E4(void) {
         m.t[2] = 0x20;
         m.t[1] = -0xC8;
         func_8002FF70(&D_800E9D20, &m, &m);
-        func_800161E0(a->unk90, &m, &D_800E7DC0);
-        Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, a->unk90);
+        func_800161E0(a->extra.subModel, &m, &D_800E7DC0);
+        Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, a->extra.subModel);
     }
-    if (a->unk8E < 5 && D_800E6990_cameraCtl.slingshotAim != 1) {
-        r.vx = a->unk1C + ((RAND() >> 8) + 0xFF80); r.vy = a->unk1E - (RAND() >> 9); r.vz = a->unk20 + ((RAND() >> 8) + 0xFF80);
+    if (a->hp < 5 && D_800E6990_cameraCtl.slingshotAim != 1) {
+        r.vx = a->rootTrans[0] + ((RAND() >> 8) + 0xFF80); r.vy = a->rootTrans[1] - (RAND() >> 9); r.vz = a->rootTrans[2] + ((RAND() >> 8) + 0xFF80);
         Effect_Spawn_80069918(7, &r);
-        if (a->unk8E < 3) {
+        if (a->hp < 3) {
             func_8006D5A8(&r);
         }
     }
@@ -230,13 +188,13 @@ void func_801428E4(void) {
             d.vz = D_800EC410.cameraAt.vz - D_800EC410.cameraEye.vz;
             func_80030200(&d, &d);
             if ((D_800E5538 & 0x400) && a->unk8C >= 0x1F) {
-                func_80085700(&a->unk1C, &d, 5);
+                func_80085700(&a->rootTrans[0], &d, 5);
                 a->unk8C = 0;
             } else {
                 a->unk8C++;
             }
             if ((D_800E5538 & 0x200) && a->unk8D >= 6) {
-                func_80085700(&a->unk1C, &d, 4);
+                func_80085700(&a->rootTrans[0], &d, 4);
                 a->unk8D = 0;
             } else {
                 a->unk8D++;
@@ -246,14 +204,14 @@ void func_801428E4(void) {
     if (D_800EC2A0_player.posY >= D_800EC2A0_player.groundY) {
         u16 h = *(u16 *)0x1F8003F8; u16 k;
         k = h >> 1; h &= 1; k &= 7; if (h && k == 0) {
-            a->unk8E = 0;
+            a->hp = 0;
         }
     }
     if ((D_800EC2A0_player.contact >> 28) == 0xB) {
-        { s32 n = func_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; a->unk8E -= n; }
+        { s32 n = func_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; a->hp -= n; }
         Sound_PlaySE_800878D0(0x78);
     }
-    if (a->unk8E <= 0) {
+    if (a->hp <= 0) {
         func_8007B3D4(0);
     } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410.unk815A != 0xB) {
         msk = D_800E53E0.held & D_800E53E0.changed;

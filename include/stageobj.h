@@ -1,0 +1,87 @@
+#ifndef STAGEOBJ_H
+#define STAGEOBJ_H
+
+#include "roomobj.h"
+
+// The stage object: one rideable object per stage, pointed to by D_800B4E84.
+// func_8009B4AC allocates it with func_8008C298(0xAC), sets up its model and
+// installs the stage module's callbacks (D_800B4E80 / 88 / 8C / 90) for levels
+// 4, 12, 21, 22 and 33; func_8009B658 places it on a room object. `kind` 1 is
+// boarded as stage sub-mode 1 (D_800EC410.unk8158) and has hit points and two
+// guns (bns 078000 / 082800, probably the tank); kind 2 is boarded as sub-mode 3
+// and is paddled with both sticks (bns 037800 / 050800, probably the boat).
+// The first 0x60 bytes are the object header shared with the player
+// (include/player.h); the names there match. Local types in the stage modules
+// ran to 0x140 bytes, but no code touches anything past 0xAB: the extra fields
+// were copied from the player's layout and are really D_800EC2A0_player's.
+// Evidence: docs/stage-object.md.
+
+// One stick sample (PadSample, include/pad.h) as four bytes. The boat module
+// copies D_800E5480 into StageObj.oar.sticks as a byte-aligned struct (lwl/lwr).
+typedef struct PadSampleBytes {
+    s8 rightX;              // 0x0
+    s8 rightY;              // 0x1
+    s8 leftX;               // 0x2
+    s8 leftY;               // 0x3
+} PadSampleBytes;
+
+// 0x90-0xAB: kind 1 keeps a second model there, kind 2 its paddling state.
+typedef struct StageObjOars {
+    u8 pad00[0x10];
+    PadSampleBytes sticks;  // 0xA0 D_800E5480 each frame, then overwritten with the rowing sweep; poses the oars
+    s16 rightHold;          // 0xA4 frames the right stick is held up (+) / down (-), clamped to +-0xF
+    s16 leftHold;           // 0xA6 same for the left stick
+    s16 rightAngle;         // 0xA8 right oar sweep angle, +-0x100 per frame while rightHold is saturated
+    s16 leftAngle;          // 0xAA left oar sweep angle
+} StageObjOars;
+
+typedef union StageObjExtra {
+    u8 subModel[0x1C];      // kind 1: second model, func_80015D30 from the stage data's third block; drawn at (0, -0xC8, 0x20) off D_800E9D20
+    StageObjOars oar;       // kind 2
+} StageObjExtra;
+
+typedef struct StageObj {
+    s32 model;              // 0x00 model header (func_80015AE0)
+    u8 pad04[0xC];
+    u8 *verts;              // 0x10 vertex array
+    s32 boneMats;           // 0x14 MATRIX * per bone (D_800E9D20; func_80014824(dir, boneMats))
+    s32 animData;           // 0x18 animation data; the boat swaps it into the player's to pose Spike
+    s16 rootTrans[3];       // 0x1C root-bone translation (pos, y - 0x80)
+    u16 pad22;
+    s32 posX;               // 0x24 position
+    s32 posY;               // 0x28
+    s32 posZ;               // 0x2C
+    s32 moveX;              // 0x30
+    s32 moveY;              // 0x34
+    s32 moveZ;              // 0x38
+    SVECTOR prevDir;        // 0x3C
+    s16 unk44;              // 0x44
+    s16 height;             // 0x46
+    s16 unk48;              // 0x48
+    s16 collFlags;          // 0x4A
+    s16 collNode;           // 0x4C
+    s16 unk4E;              // 0x4E
+    u32 contact;            // 0x50
+    u8 pad54[4];
+    s16 unk58;              // 0x58
+    u16 pad5A;
+    u16 animFrame;          // 0x5C
+    u16 pad5E;
+    SVECTOR dir;            // 0x60 facing direction (sin, 0, cos of the spawn angle; Spike takes it when boarding)
+    SVECTOR up;             // 0x68 up vector ((0, 0x1000, 0) at spawn; func_80014AA4(dir, up))
+    RoomObj *roomObj;       // 0x70 &D_800EC410.roomObjs[roomObjIdx]: its position follows the object, flags bit 15 while ridden
+    s32 roomObjIdx;         // 0x74
+    s16 savedX;             // 0x78 restore position: the spawn position; the boat updates it while in water
+    s16 savedY;             // 0x7A   (area kind 1) and returns there when it grounds, the tank's reset
+    s16 savedZ;             // 0x7C   callback returns there
+    s16 pad7E;
+    SVECTOR savedDir;       // 0x80 spawn facing, restored into dir by the tank's reset callback
+    s32 kind;               // 0x88 1 or 2 (func_8009B658 arg0; sets D_800F51E0_gadgets bit 4 / 8)
+    u8 unk8C;               // 0x8C kind 1: gun 5 cooldown (fires at >= 0x1F); kind 2: right-oar stroke (bit 0, 0x10 = splash)
+    u8 unk8D;               // 0x8D kind 1: gun 4 cooldown (fires at >= 6); kind 2: left-oar stroke
+    s8 hp;                  // 0x8E 6 at spawn / reset; minus the hitter's damage; <= 0 blows up
+    s8 remountDelay;        // 0x8F 10 when Spike gets off; must count down before he can board again
+    StageObjExtra extra;    // 0x90
+} StageObj;
+
+#endif

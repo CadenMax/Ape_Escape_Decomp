@@ -3,6 +3,7 @@
 #include "player.h"
 #include "game.h"
 #include "camera.h"
+#include "stageobj.h"
 
 typedef struct Anim {
     u16 unk0;
@@ -74,12 +75,6 @@ typedef struct Snd {
     u8 pad84[2];
     u16 unk86;
 } Snd;
-
-typedef struct Snd2 {
-    u8 pad0[0x8E];
-    s8 unk8E;
-    s8 unk8F;
-} Snd2;
 
 typedef struct GlobalD {
     u8 pad0[8];
@@ -174,7 +169,7 @@ extern Game D_800EC410;
 extern Pad D_800E53E0;
 extern CameraCtl D_800E6990_cameraCtl;
 extern Snd *D_800B4E30;
-extern Snd2 *D_800B4E84;
+extern StageObj *D_800B4E84;
 extern void (*D_800B4E88)(void);
 extern void (*D_800B4E80)(void);
 extern GlobalD D_800E3950;
@@ -412,14 +407,14 @@ void Player_Update_800607E0(void) {
             func_8007B3D4(6);
         }
         if ((D_800EC2A0_player.flags & 0x10) && D_800EC2A0_player.cookies > 0) {
-            Snd2 *s = D_800B4E84;
+            StageObj *s = D_800B4E84;
             if (!(D_800EC2A0_player.prevFlags & 0x10)) {
-                if (s->unk8F >= 2) {
-                    s->unk8F--;
+                if (s->remountDelay >= 2) {
+                    s->remountDelay--;
                 } else if (D_800EC410.unk8158 == 0) {
                     if (D_800F51E0_gadgets.unk0 & 8) {
                         func_8007B3D4(3);
-                    } else if ((D_800F51E0_gadgets.unk0 & 4) && s->unk8E > 0) {
+                    } else if ((D_800F51E0_gadgets.unk0 & 4) && s->hp > 0) {
                         func_8007B3D4(1);
                     }
                 }

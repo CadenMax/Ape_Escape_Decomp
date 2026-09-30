@@ -3,19 +3,11 @@
 #include "roommodel.h"
 #include "game.h"
 #include "roomobj.h"
-
-typedef struct {
-    u8 pad[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 pad2[0x70 - 0x30];
-    s32 unk70;
-} StructF5AE0;
+#include "rccar.h"
 
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
-extern StructF5AE0 D_800F5AE0_rcCar;
+extern RCCar D_800F5AE0_rcCar;
 extern Game D_800EC410;
 
 extern s32 func_800909FC(RoomObj *, s32, s32, s32);
@@ -46,11 +38,11 @@ s32 func_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
         func_800476B0(arg1, arg2, arg3);
     }
 
-    if (D_800F5AE0_rcCar.unk70 != 0) {
-        if (func_800909FC(p, D_800F5AE0_rcCar.unk24, D_800F5AE0_rcCar.unk28, D_800F5AE0_rcCar.unk2C) != 0) {
-            D_800F5AE0_rcCar.unk24 += arg1;
-            D_800F5AE0_rcCar.unk28 += arg2;
-            D_800F5AE0_rcCar.unk2C += arg3;
+    if (D_800F5AE0_rcCar.active != 0) {
+        if (func_800909FC(p, D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ) != 0) {
+            D_800F5AE0_rcCar.posX += arg1;
+            D_800F5AE0_rcCar.posY += arg2;
+            D_800F5AE0_rcCar.posZ += arg3;
         }
     }
 

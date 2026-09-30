@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "rccar.h"
 
 typedef struct {
     s32 unk0;
@@ -37,16 +38,9 @@ typedef struct {
     s16 z;
 } Vec3s;
 
-typedef struct {
-    char pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Struct800F5AE0;
-
 extern Game D_800EC410;
 extern Player D_800EC2A0_player;
-extern Struct800F5AE0 D_800F5AE0_rcCar;
+extern RCCar D_800F5AE0_rcCar;
 extern Struct72E2C *D_800B2198;
 
 extern void Player_SetState_80064268(s32 arg0);
@@ -108,9 +102,9 @@ s32 func_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
         } else if (arg1 == 2) {
             func_8009954C();
             Sound_PlaySE_800878D0(0x79);
-            sp10.x = D_800F5AE0_rcCar.unk24;
-            sp10.y = D_800F5AE0_rcCar.unk28;
-            sp10.z = D_800F5AE0_rcCar.unk2C;
+            sp10.x = D_800F5AE0_rcCar.posX;
+            sp10.y = D_800F5AE0_rcCar.posY;
+            sp10.z = D_800F5AE0_rcCar.posZ;
             Effect_Spawn_80069918(0x102, &sp10);
         }
     }

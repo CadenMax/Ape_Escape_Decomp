@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "stageobj.h"
 
 typedef struct UnkHeader {
     u16 unk0;
@@ -12,26 +13,8 @@ typedef struct UnkHeader {
     u16 unkE;
 } UnkHeader;
 
-typedef struct Obj {
-    u8 pad0[0x14];
-    void *unk14;
-    u32 *unk18;
-    u8 pad1C[0x60 - 0x1C];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-    s16 pad66;
-    s16 unk68;
-    s16 unk6A;
-    s16 unk6C;
-    u8 pad6E[0x8E - 0x6E];
-    u8 unk8E;
-    u8 unk8F;
-    u8 unk90[0x1C];
-} Obj;
-
 extern Game D_800EC410;
-extern Obj *D_800B4E84;
+extern StageObj *D_800B4E84;
 extern void *D_800B4E80;
 extern void *D_800B4E88;
 extern void *D_800B4E8C;
@@ -48,26 +31,26 @@ extern u8 D_8014186C[];
 extern u8 D_8014163C[];
 extern u8 D_80140AFC[];
 
-extern Obj *func_8008C298(s32);
+extern StageObj *func_8008C298(s32);
 extern void func_80015AE0(void *, void *);
 extern void func_80015D30(void *, void *);
 
 void func_8009B4AC(void *arg0x, s32 arg1) {
     UnkHeader *arg0 = arg0x;
-    Obj *o;
+    StageObj *o;
 
     o = func_8008C298(0xAC);
     D_800B4E84 = o;
     func_80015AE0(o, (u32 *)arg0 + arg0->unk4);
-    o->unk62 = 0;
-    o->unk60 = 0;
-    o->unk64 = 0x1000;
-    o->unk6C = 0;
-    o->unk68 = 0;
-    o->unk6A = 0x1000;
-    o->unk18 = (u32 *)arg0 + (arg0->unk8 + 1);
-    o->unk14 = D_800E9D20;
-    o->unk8F = 0;
+    o->dir.vy = 0;
+    o->dir.vx = 0;
+    o->dir.vz = 0x1000;
+    o->up.vz = 0;
+    o->up.vx = 0;
+    o->up.vy = 0x1000;
+    o->animData = (s32)((u32 *)arg0 + (arg0->unk8 + 1));
+    o->boneMats = (s32)D_800E9D20;
+    o->remountDelay = 0;
     switch (D_800EC410.level) {
     case 21:
         D_800B4E90 = D_80141128;
@@ -90,7 +73,7 @@ void func_8009B4AC(void *arg0x, s32 arg1) {
         break;
     }
     if (arg1 == 1) {
-        func_80015D30(o->unk90, (u32 *)arg0 + arg0->unkC);
-        o->unk8E = 6;
+        func_80015D30(o->extra.subModel, (u32 *)arg0 + arg0->unkC);
+        o->hp = 6;
     }
 }

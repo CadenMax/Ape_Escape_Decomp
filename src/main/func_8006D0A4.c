@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "rccar.h"
 
 typedef struct {
     u32 addr:24;
@@ -33,13 +34,6 @@ typedef struct {
 } Emitter;
 
 typedef struct {
-    u8 pad[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Player;
-
-typedef struct {
     s32 otz;
     s32 sxy;
 } Scr;
@@ -48,7 +42,7 @@ extern Game D_800EC410;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69C2;
 extern Emitter D_800BAE50;
-extern Player D_800F5AE0_rcCar;
+extern RCCar D_800F5AE0_rcCar;
 extern u16 D_800AE9D0;
 extern u8 D_800B1C80[];
 extern MATRIX D_800E7980_viewMatrix;
@@ -61,7 +55,7 @@ extern void func_8002FB50(MATRIX *);
 void func_8006D0A4(void) {
     SVECTOR v[2];
     Scr *scr = (Scr *)0x1F800000;
-    Player *pl;
+    RCCar *pl;
     PolyFT4 *p;
     Tag *ot;
     s32 frame;
@@ -98,11 +92,11 @@ void func_8006D0A4(void) {
         pl = &D_800F5AE0_rcCar;
         for (j = 0; j < 2; j++) {
             SVECTOR *w = v;
-            Player *q = pl;
+            RCCar *q = pl;
             for (i = 0; i < 2; i++) {
-                w[i].vx = (q->x * k + e->pos.vx * (16 - k)) / 16;
-                w[i].vy = ((q->y - 0x20) * k + e->pos.vy * (16 - k)) / 16;
-                w[i].vz = (q->z * k + e->pos.vz * (16 - k)) / 16;
+                w[i].vx = (q->posX * k + e->pos.vx * (16 - k)) / 16;
+                w[i].vy = ((q->posY - 0x20) * k + e->pos.vy * (16 - k)) / 16;
+                w[i].vz = (q->posZ * k + e->pos.vz * (16 - k)) / 16;
                 k += 2;
             }
             D_800AE9D0 = D_800AE9D0 * 5 + 1;
