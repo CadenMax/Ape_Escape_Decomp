@@ -17,9 +17,11 @@ extern s32 Zako_SpawnType_80056BE4(s32, s32, s32);
 extern void ZakoAI_Type4F_PlaceAtThrower_8013E934(s32, Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-// The rider: copies its mount's (type 0x01) pose, dies with it and throws type 0x4F bombs. It is the
-// monkey on the Triceratops's back in the game's help text (PAL .bin 0x2C24F4): that letter (message 77)
-// is room 0x05's MessageObj, and room 0x05's .ZED places exactly types 0x01, 0x30 and three 0x4F.
+// The rider: copies its mount's (type 0x01) pose, throws type 0x4F bombs, and is killed (not knocked off)
+// when the mount's life reaches 0. Probably the monkey drawn on the Triceratops's back in the game's help
+// text (PAL .bin 0x2C24F4): that letter (message 77) is room 0x05's MessageObj, and room 0x05's .ZED places
+// exactly types 0x01, 0x30 and three 0x4F. The catchable monkey may instead be a separate Monkey released
+// through Type01's status (it sets 1 / 2), as with the T-Rex (MonkeyAct_InPlace_8003DC9C).
 void ZakoAI_Type30_Update_8013EED0(Zako *e) {
     Zako *other;
 

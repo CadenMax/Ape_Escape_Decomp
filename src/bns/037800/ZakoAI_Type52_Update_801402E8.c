@@ -23,7 +23,7 @@ extern void ZakoAI_Type52_ReturnToStart_80140150(Zako *);
 // ZAKO type 0x52 (level 4 / 0x21): charges along its first path segment, turns to Spike and zaps him with jittered bolts (D_801431B0_type52Bolts, 12 x 0x14) from its muzzle; returns to path point 0 when he leaves its area.
 // Probably the river's "strange fish" that shocks Spike in the game's help text (PAL .bin 0x2A2B6A / 0x2A2BAD):
 // that letter (message 22) is room 0x08's MessageObj, and type 0x52 is the only zapping type in room 0x08's .ZED
-// (52 8A 11 32 32 32; 0x8A is also the model id it alternates with while zapping). The code does not test for swimming.
+// (52 8A 11 32 32 32; 0x8A is a generator entry: zakoHandlers[0x8A] = Zako_Generator1_8005795C). The code does not test for swimming.
 void ZakoAI_Type52_Update_801402E8(Zako *obj) {
     SVECTOR v;
 

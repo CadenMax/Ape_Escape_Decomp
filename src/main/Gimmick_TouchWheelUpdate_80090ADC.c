@@ -20,7 +20,8 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 
 // Gimmick update paired with func_80090A88: while the box is touched (contact >= 0) raises the rate unk14 by 0x60 (max 0xB4), else lets it fall back; accumulates it into count (+0x16, capped at unk6; frozen-ocean's Gimmick_CountLift reads it) and turns up to four models unk8[1..4], 0x100 apart, about x or z by sub-type 0x37-0x3A.
-// It turns only while something touches its box every frame. Probably the "round handle that looks like a big
+// It builds turn speed only while something touches its box; when released it keeps turning briefly, then winds
+// count back to 0. Probably the "round handle that looks like a big
 // cogwheel" turned with the Stun Club and the right stick (PAL .bin 0x2BF6EC / 0x2BF71D): that letter (message 72)
 // is room 0x2A's, whose table has one TouchWheel (sub-type 0x39, models 0x2E-0x31). Room 0x08 has two (sub-types
 // 0x37 / 0x3A) beside its "strange device ... Use the Stun Club to hit" letter (message 41, PAL .bin 0x2ADA08).
