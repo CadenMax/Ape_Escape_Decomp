@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Struct80088E58 {
     s16 unk0;
@@ -31,15 +32,6 @@ typedef struct Struct80088E58 {
     s16 unk36;
 } Struct80088E58;
 
-typedef struct Struct4E24 {
-    s8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    s8 pad18[0x8];
-} Struct4E24;
-
 typedef struct Regs {
     s16 unk0;
     s16 unk2;
@@ -48,7 +40,7 @@ typedef struct Regs {
     s16 unk8;
 } Regs;
 
-extern Struct4E24 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern struct StructEC410 {
     s8 pad0[0x82A0];
     s16 unk82A0;
@@ -66,7 +58,7 @@ s32 func_80088E58(Struct80088E58 *arg0) {
 
     if (arg0->unk2 >= 0xC01) {
         if (arg0->unkE >= 0) {
-            D_800B4E24[arg0->unkE].unk16 = 0;
+            D_800B4E24[arg0->unkE].areaMask = 0;
         }
         return 0;
     }
@@ -85,7 +77,7 @@ s32 func_80088E58(Struct80088E58 *arg0) {
         t = --arg0->unk32;
         d = (1 - (s16)(t % 2) * 2) * 32;
         if (arg0->unkE >= 0) {
-            D_800B4E24[arg0->unkE].unk12 += d;
+            D_800B4E24[arg0->unkE].posY += d;
         }
         arg0->unk2 += d;
         return 0;
@@ -101,7 +93,7 @@ s32 func_80088E58(Struct80088E58 *arg0) {
         }
     }
     if (arg0->unkE >= 0) {
-        D_800B4E24[arg0->unkE].unk12 += d;
+        D_800B4E24[arg0->unkE].posY += d;
     }
     arg0->unk2 += d;
     return 0;

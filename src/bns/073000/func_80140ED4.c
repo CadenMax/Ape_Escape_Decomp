@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Actor {
     /* 0x00 */ s8 pad0[0xE];
@@ -20,12 +21,6 @@ typedef struct Msg {
     /* 0x0C */ s16 unkC;
 } Msg;
 
-typedef struct Node {
-    /* 0x00 */ s8 pad0[0x16];
-    /* 0x16 */ u16 unk16;
-    /* 0x18 */ s8 pad18[8];
-} Node;
-
 typedef struct Anim {
     /* 0x00 */ s8 pad0[0xC];
 } Anim;
@@ -37,7 +32,7 @@ typedef struct Heap {
 } Heap;
 
 extern Heap D_800EC410;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Anim D_801414C8[];
 
 extern void func_80070310(Actor *, Anim *);
@@ -59,7 +54,7 @@ s32 func_80140ED4(Msg *arg0) {
             msg->unk2 = 1;
             temp = actor->unkE;
             if (temp >= 0) {
-                D_800B4E24[temp].unk16 = 0xFFFF;
+                D_800B4E24[temp].areaMask = 0xFFFF;
             }
             actor->unk18 = (actor->unk18 & 0xFFF0) | 2;
         }

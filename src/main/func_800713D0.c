@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct { s16 x, y, z; } Vec3s;
 
@@ -14,7 +15,6 @@ typedef struct {
     /* 0x40 */ s16 index;
 } Debris;
 
-typedef struct { u8 d[0x20]; } Obj32;
 typedef struct { u8 d[0x4078]; } ObjBig;
 
 typedef struct {
@@ -25,7 +25,7 @@ typedef struct {
 } EcStruct;
 
 extern Debris D_800BB9E0[12];
-extern Obj32 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern MATRIX D_800E7DC0;
 extern MATRIX D_800E7980_viewMatrix;
 extern EcStruct D_800EC410;
@@ -33,8 +33,8 @@ extern EcStruct D_800EC410;
 extern void func_8002FCE0(SVECTOR *rot, MATRIX *m);
 extern void func_80031850(MATRIX *a, MATRIX *b, MATRIX *out);
 extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *out);
-extern void func_8001610C(Obj32 *a, MATRIX *b, MATRIX *c);
-extern void func_80017E7C(ObjBig *a, MATRIX *b, Obj32 *c);
+extern void func_8001610C(RoomModel *a, MATRIX *b, MATRIX *c);
+extern void func_80017E7C(ObjBig *a, MATRIX *b, RoomModel *c);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 void func_800713D0(void) {

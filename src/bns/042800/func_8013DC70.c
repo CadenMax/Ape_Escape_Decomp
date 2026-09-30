@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct UnkA {
     s16 unk0;
@@ -17,12 +18,6 @@ typedef struct UnkB {
     char pad1A[0x38 - 0x1A];
 } UnkB;
 
-typedef struct UnkC {
-    char pad0[0x16];
-    u16 unk16;
-    char pad18[0x20 - 0x18];
-} UnkC;
-
 typedef struct Globals {
     char pad0[0x8214];
     UnkB *unk8214;
@@ -31,7 +26,7 @@ typedef struct Globals {
 } Globals;
 
 extern Globals D_800EC410;
-extern UnkC *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_8013DC70(s32 arg0, s16 arg1) {
     UnkA *a;
@@ -44,7 +39,7 @@ s32 func_8013DC70(s32 arg0, s16 arg1) {
     if (a->unk8 == 0) {
         idx = b->unkE;
         if (idx >= 0) {
-            D_800B4E24[idx].unk16 = 0xFFFF;
+            D_800B4E24[idx].areaMask = 0xFFFF;
         }
     }
     a->unk2 = arg1;

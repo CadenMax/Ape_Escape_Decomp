@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     s16 unk0;
@@ -29,13 +30,6 @@ typedef struct {
 } EntB;
 
 typedef struct {
-    u8 pad0[0x16];
-    u16 unk16;
-    u8 pad18[0x4];
-    void *unk1C;
-} EntC;
-
-typedef struct {
     u8 pad0[0x8214];
     EntA *unk8214;
     u8 pad8218[0x10];
@@ -43,7 +37,7 @@ typedef struct {
 } BigThing;
 
 extern BigThing D_800EC410;
-extern EntC *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_8013ED24(EntA *);
 extern void func_800147F0(SVECTOR *, void *);
@@ -59,7 +53,7 @@ s32 func_8013EA44(Arg8013EA44 *arg0) {
     idx = ent->unkE;
     ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
     if (idx >= 0) {
-        D_800B4E24[idx].unk16 = 0;
+        D_800B4E24[idx].areaMask = 0;
     }
     temp = arg0->unkA;
     arg0->unk6 = 0;
@@ -72,7 +66,7 @@ s32 func_8013EA44(Arg8013EA44 *arg0) {
     }
     idx = ent->unkE;
     if (idx >= 0) {
-        D_800B4E24[idx].unk16 = 0xFFFF;
+        D_800B4E24[idx].areaMask = 0xFFFF;
     }
     arg0->unk2 = 3;
 loop:
@@ -84,7 +78,7 @@ loop:
         scale.vx = 0x1000;
         scale.vy = 0x1000;
         scale.vz = 0x1000;
-        func_800147F0(&scale, D_800B4E24[ent->unkE].unk1C);
+        func_800147F0(&scale, (MATRIX *)D_800B4E24[ent->unkE].mtx);
     }
     return 0;
 fail:

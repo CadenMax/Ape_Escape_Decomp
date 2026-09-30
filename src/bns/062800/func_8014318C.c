@@ -1,15 +1,10 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Entry {
     s32 unk0;
     u8 pad4[0x24];
 } Entry;
-
-typedef struct Obj {
-    u8 pad0[0x16];
-    s16 unk16;
-    u8 pad18[0x8];
-} Obj;
 
 typedef struct Actor {
     u8 pad0[0xC];
@@ -27,7 +22,7 @@ typedef struct Globals {
 
 extern Globals D_800EC410;
 extern s16 D_800AFB00;
-extern Obj *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_8014318C(Actor *arg0) {
     Entry *p;
@@ -38,7 +33,7 @@ s32 func_8014318C(Actor *arg0) {
     } else if (D_800AFB00 != 0) {
         i = arg0->unkC;
         if (i >= 0) {
-            D_800B4E24[i].unk16 = 0;
+            D_800B4E24[i].areaMask = 0;
         }
         p = D_800EC410.unk8240;
         if (p == 0) {

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -16,12 +17,6 @@ typedef struct EntryA {
     s8 pad1A[0x38 - 0x1A];
 } EntryA;
 
-typedef struct Ent20 {
-    u8 pad0[0x16];
-    u16 unk16;
-    u8 pad18[0x20 - 0x18];
-} Ent20;
-
 typedef struct Glob {
     s8 pad0[0x8214];
     EntryA *unk8214;
@@ -30,7 +25,7 @@ typedef struct Glob {
 extern Glob D_800EC410;
 extern s32 D_800EC2C4;
 extern u16 D_800E6A7E;
-extern Ent20 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_80086488(s32, s32);
 extern void func_8009B890(s32);
@@ -49,7 +44,7 @@ s32 func_8013D06C(Anim *arg0) {
             ent = &D_800EC410.unk8214[arg0->unk4];
             ent->unk18 &= 0x7FFF;
             if (arg0->unkC >= 0) {
-                D_800B4E24[arg0->unkC].unk16 = 0xFFFF;
+                D_800B4E24[arg0->unkC].areaMask = 0xFFFF;
             }
             func_80086488(2, 0x28);
             func_8009B890(7);
@@ -68,7 +63,7 @@ s32 func_8013D06C(Anim *arg0) {
             ent = &D_800EC410.unk8214[arg0->unk4];
             ent->unk18 &= 0x7FFF;
             if (arg0->unkC >= 0) {
-                D_800B4E24[arg0->unkC].unk16 = 0xFFFF;
+                D_800B4E24[arg0->unkC].areaMask = 0xFFFF;
             }
             func_8013EEB8();
         }
@@ -79,7 +74,7 @@ s32 func_8013D06C(Anim *arg0) {
             ent = &D_800EC410.unk8214[arg0->unk4];
             ent->unk18 |= 0x8000;
             if (arg0->unkC >= 0) {
-                D_800B4E24[arg0->unkC].unk16 = 0;
+                D_800B4E24[arg0->unkC].areaMask = 0;
             }
             func_800870A8(2);
             func_8009B890(8);

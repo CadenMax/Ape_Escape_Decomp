@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Thing {
     u16 unk0;
@@ -26,15 +27,6 @@ typedef struct Thing {
     s16 unk36;
 } Thing;
 
-typedef struct Node {
-    u8 pad0[0x10];
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
-    u8 pad16[6];
-    s32 unk1C;
-} Node;
-
 typedef struct {
     u8 pad[0x8214];
     Thing *unk8214;
@@ -44,7 +36,7 @@ typedef struct {
 
 extern Unk800EC410 D_800EC410;
 typedef struct { u8 pad[0x214]; Thing *unk8214; u8 pad8218[0x28C - 0x218]; s16 unk828C; } Hi;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern s32 D_800B3444;
 extern s32 D_800B3448;
 
@@ -54,7 +46,7 @@ extern void func_8013FC00(s32);
 
 s32 func_80088750(void) {
     SVECTOR v;
-    Node *n;
+    RoomModel *n;
     s32 i;
     s32 k;
     s32 r;
@@ -79,10 +71,10 @@ s32 func_80088750(void) {
         g->unk8214[i].unk20 = res;
         do { if ((g->unk8214[i].unk18 & 0xF) == 3) goto next; } while (0);
         if (g->unk8214[i].unkE >= 0) {
-            { s32 b = (s32)D_800B4E24; n = (Node *)(g->unk8214[i].unkE * 32 + b); }
-            n->unk10 = g->unk8214[i].unk0;
-            n->unk12 = g->unk8214[i].unk2;
-            n->unk14 = g->unk8214[i].unk4;
+            { s32 b = (s32)D_800B4E24; n = (RoomModel *)(g->unk8214[i].unkE * 32 + b); }
+            n->posX = g->unk8214[i].unk0;
+            n->posY = g->unk8214[i].unk2;
+            n->posZ = g->unk8214[i].unk4;
         }
         k = g->unk8214[i].unk12;
         if (k >= 3 && k < 7) {
@@ -107,7 +99,7 @@ s32 func_80088750(void) {
                 v.vx = 0;
                 v.vy = 0;
                 v.vz = 0;
-                func_800147F0(&v, D_800B4E24[t[i].unkE].unk1C); }
+                func_800147F0(&v, D_800B4E24[t[i].unkE].mtx); }
             }
         } else if (k == 13) {
             func_8013FC00(i);

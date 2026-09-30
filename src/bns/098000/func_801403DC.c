@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct Arg {
     s16 unk0;
@@ -15,12 +16,6 @@ typedef struct Entity {
     u8 pad1A[0x1E];
 } Entity;
 
-typedef struct Obj {
-    u8 pad0[0x16];
-    u16 unk16;
-    u8 pad18[0x8];
-} Obj;
-
 typedef struct Big {
     u8 pad0[0x8128];
     u16 unk8128;
@@ -32,7 +27,7 @@ typedef struct Big {
 
 extern Big D_800EC410;
 extern Player D_800EC2A0_player;
-extern Obj *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -59,7 +54,7 @@ s32 func_801403DC(Arg *arg0) {
         Pad_Vibrate_8001418C(0, 1, 3);
         e->unk18 |= 0x8000;
         if (e->unkE >= 0) {
-            D_800B4E24[e->unkE].unk16 = 0;
+            D_800B4E24[e->unkE].areaMask = 0;
             func_8006AAC0(e, e->unkE, 1);
         }
         break;
@@ -68,7 +63,7 @@ s32 func_801403DC(Arg *arg0) {
             if (D_800EC2A0_player.posY >= -0xC2F) {
                 e->unk18 &= 0x7FFF;
                 if (e->unkE >= 0) {
-                    D_800B4E24[e->unkE].unk16 = 0xFFFF;
+                    D_800B4E24[e->unkE].areaMask = 0xFFFF;
                 }
                 arg0->unk2 = 3;
             }

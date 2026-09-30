@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     s16 type;
@@ -25,10 +26,6 @@ typedef struct {
 } Dev;
 
 typedef struct {
-    u8 data[0x20];
-} Snd;
-
-typedef struct {
     char pad0[0x8100];
     s32 unk8100;
     char pad8104[0x2A];
@@ -40,11 +37,11 @@ typedef struct {
 } GameState;
 
 extern GameState D_800EC410;
-extern Snd *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Dev *);
 extern void func_8008FD10(s32, Obj *);
-extern void func_80015CE8(Snd *, s32);
+extern void func_80015CE8(RoomModel *, s32);
 extern void func_8013D358(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void func_80052D0C(s32);

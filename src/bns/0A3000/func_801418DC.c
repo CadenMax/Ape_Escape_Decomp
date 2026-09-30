@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Entry801418DC {
     /* 0x00 */ u8 pad0[0x0E];
@@ -7,12 +8,6 @@ typedef struct Entry801418DC {
     /* 0x18 */ u16 unk18;
     /* 0x1A */ u8 pad1A[0x1E];
 } Entry801418DC; /* size 0x38 */
-
-typedef struct Slot801418DC {
-    /* 0x00 */ u8 pad0[0x16];
-    /* 0x16 */ u16 unk16;
-    /* 0x18 */ u8 pad18[0x08];
-} Slot801418DC; /* size 0x20 */
 
 typedef struct Anim801418DC {
     /* 0x00 */ u8 pad0[0x06];
@@ -32,7 +27,7 @@ typedef struct Big801418DC {
 } Big801418DC;
 
 extern Big801418DC D_800EC410;
-extern Slot801418DC *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_801418DC(Anim801418DC *arg0) {
     s16 sp[8];
@@ -56,7 +51,7 @@ s32 func_801418DC(Anim801418DC *arg0) {
             if ((num % den) == 0) {
                 entry = &D_800EC410.unk8214[sp[num / den]];
                 entry->unk18 = (entry->unk18 & 0xFFF0) | 2;
-                D_800B4E24[entry->unkE].unk16 = 0xFFFF;
+                D_800B4E24[entry->unkE].areaMask = 0xFFFF;
             }
         }
     }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Actor {
     char pad0[0x2];
@@ -22,12 +23,6 @@ typedef struct Thing {
     char pad4[0x14];
 } Thing;
 
-typedef struct Slot {
-    char pad0[0x16];
-    s16 unk16;
-    char pad18[0x8];
-} Slot;
-
 typedef struct Globals {
     char pad0[0x8214];
     Entity *unk8214;
@@ -36,7 +31,7 @@ typedef struct Globals {
 } Globals;
 
 extern Globals D_800EC410;
-extern Slot *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32, Actor *);
 extern void func_8006AAC0(Entity *, s16, s32);
@@ -56,7 +51,7 @@ s32 func_8013FDC8(Actor *arg0) {
             Pad_Vibrate_8001418C(0, 1, 3, arg0);
             idx = e->unkE;
             if (idx >= 0) {
-                D_800B4E24[idx].unk16 = 0;
+                D_800B4E24[idx].areaMask = 0;
                 func_8006AAC0(e, e->unkE, 1);
                 Camera_Shake_80048A20(0);
             }

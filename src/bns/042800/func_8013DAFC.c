@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     u8 pad0[2];
@@ -25,19 +26,13 @@ typedef struct Ent38 {
     u8 pad34[0x38 - 0x34];
 } Ent38;
 
-typedef struct Ent20 {
-    u8 pad0[0x16];
-    u16 unk16;
-    u8 pad18[0x20 - 0x18];
-} Ent20;
-
 typedef struct Glob {
     u8 pad0[0x8214];
     Ent38 *unk8214;
 } Glob;
 
 extern Glob D_800EC410;
-extern Ent20 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_8013DC70(s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, Ent38 *);
@@ -54,7 +49,7 @@ s32 func_8013DAFC(Obj *arg0) {
             if (arg0->unk8 == 0) {
                 idx = ent->unkE;
                 if (idx >= 0) {
-                    D_800B4E24[idx].unk16 = 0xFFFF;
+                    D_800B4E24[idx].areaMask = 0xFFFF;
                 }
             }
             arg0->unk2 = 2;

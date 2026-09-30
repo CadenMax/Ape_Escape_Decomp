@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     short field0;
@@ -10,12 +11,7 @@ typedef struct {
     short angle;
 } Task;
 
-typedef struct {
-    unsigned char pad0[0x1C];
-    void *matrix;
-} Entry;
-
-extern Entry *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern void func_8002FCE0(SVECTOR *, void *);
 
 int func_80142054(Task *task)
@@ -28,7 +24,7 @@ int func_80142054(Task *task)
         rotation.vy = 0;
         rotation.vx = 0;
         rotation.vz = -task->angle * 4096 / 360;
-        func_8002FCE0(&rotation, D_800B4E24[task->index].matrix);
+        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24[task->index].mtx);
     } else {
         task->state = 4;
     }

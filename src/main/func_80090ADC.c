@@ -1,15 +1,11 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Struct8214 {
     char pad0[0x1E];
     s16 unk1E;
     char pad20[0x18];
 } Struct8214;
-
-typedef struct StructB4E24 {
-    char pad0[0x1C];
-    MATRIX *unk1C;
-} StructB4E24;
 
 typedef struct StructEC410 {
     char pad0[0x8214];
@@ -28,7 +24,7 @@ typedef struct Struct90ADC {
 } Struct90ADC;
 
 extern StructEC410 D_800EC410;
-extern StructB4E24 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 
@@ -104,7 +100,7 @@ s32 func_80090ADC(Struct90ADC *arg0) {
                 }
                 break;
             }
-            func_8002FCE0(&sp10, D_800B4E24[arg0->unk8[i + 1]].unk1C);
+            func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[arg0->unk8[i + 1]].mtx);
         }
     }
     return 0;

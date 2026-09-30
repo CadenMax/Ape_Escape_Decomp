@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     s16 unk0;
@@ -16,12 +17,6 @@ typedef struct {
 } Entity;
 
 typedef struct {
-    u8 unk0[0x16];
-    s16 unk16;
-    u8 unk18[0x8];
-} SubEntry;
-
-typedef struct {
     u8 unk0[0x8132];
     u16 unk8132;
     u8 unk8134[0xE0];
@@ -29,7 +24,7 @@ typedef struct {
 } Globals;
 
 extern Globals D_800EC410;
-extern SubEntry *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_801402D8(Entity *e, s32 idx);
 extern void func_801402F8(void);
@@ -46,7 +41,7 @@ s32 func_80140F30(Actor *arg0) {
         arg0->unk2 = 5;
         idx = e->unkE;
         if (idx >= 0) {
-            D_800B4E24[idx].unk16 = 0;
+            D_800B4E24[idx].areaMask = 0;
         }
         func_801402D8(e, idx);
         func_801402F8();

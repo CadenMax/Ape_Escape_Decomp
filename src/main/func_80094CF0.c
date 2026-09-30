@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct {
     s16 unk0;
@@ -29,14 +30,6 @@ typedef struct {
 } Struct38;
 
 typedef struct {
-    u8 pad[0x10];
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
-    u8 pad2[0x20 - 0x16];
-} Struct20;
-
-typedef struct {
     u8 pad[0x24];
     s32 unk24;
     s32 unk28;
@@ -52,7 +45,7 @@ typedef struct {
     Struct18 *unk8228;
 } StructEC410;
 
-extern Struct20 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 extern StructF5AE0 D_800F5AE0_rcCar;
 extern StructEC410 D_800EC410;
@@ -98,9 +91,9 @@ s32 func_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
     p->unk4 += dz;
 
     if (p->unkE >= 0) {
-        D_800B4E24[p->unkE].unk10 += dx;
-        D_800B4E24[p->unkE].unk12 += dy;
-        D_800B4E24[p->unkE].unk14 += dz;
+        D_800B4E24[p->unkE].posX += dx;
+        D_800B4E24[p->unkE].posY += dy;
+        D_800B4E24[p->unkE].posZ += dz;
     }
 
     if (e->unk0 == 0xB && e->unkA >= 0) {

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Entity {
     /* 0x00 */ s16 unk0;
@@ -12,12 +13,6 @@ typedef struct Entity {
     /* 0x26 */ s16 unk26;
     /* 0x28 */ s8 unk28[0x10];
 } Entity;
-
-typedef struct Slot {
-    /* 0x00 */ s8 unk0[0x12];
-    /* 0x12 */ s16 unk12;
-    /* 0x14 */ s8 unk14[0xC];
-} Slot;
 
 typedef struct Cmd {
     /* 0x00 */ s16 unk0;
@@ -33,7 +28,7 @@ typedef struct Cmd {
 } Cmd;
 
 extern Entity *D_800EC410[];
-extern Slot *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Entity *);
 extern void Sound_StopSE_80088144(s32, s32);
@@ -89,7 +84,7 @@ shared:
 
 tail:
     if (ent->unkE >= 0) {
-        D_800B4E24[ent->unkE].unk12 = ent->unk2;
+        D_800B4E24[ent->unkE].posY = ent->unk2;
     }
     if (arg0->unk8 >= 0) {
         func_80094C4C(arg0->unk8, ent, arg0->unk10);

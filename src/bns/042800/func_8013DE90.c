@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct SubEntity {
     /* 0x00 */ s16 unk0;
@@ -16,14 +17,6 @@ typedef struct SubEntity {
     /* 0x18 */ u16 unk18;
     /* 0x1A */ s16 pad[15];
 } SubEntity;
-
-typedef struct Node {
-    /* 0x00 */ s16 unk0[9];
-    /* 0x12 */ u16 unk12;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ s16 unk18[4];
-} Node;
 
 typedef struct Arg {
     /* 0x00 */ s16 unk0;
@@ -43,7 +36,7 @@ typedef struct Table {
 } Table;
 
 extern u8 D_800EC410[];
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern s32 func_8008FD10(s32, Arg *);
 
@@ -68,13 +61,13 @@ s32 func_8013DE90(Arg *arg0) {
         func_8008FD10(arg0->unkC, arg0);
         idx = sp->unkE;
         if (idx >= 0) {
-            D_800B4E24[idx].unk16 = 0;
+            D_800B4E24[idx].areaMask = 0;
         }
         sp->unk12 = sp->unk12 & 0xF0FF;
         idx2 = sp->unkE;
         sp->unk2 = sp->unk2 + arg0->unk10;
         if (idx2 >= 0) {
-            D_800B4E24[idx2].unk12 = D_800B4E24[idx2].unk12 + arg0->unk10;
+            D_800B4E24[idx2].posY = D_800B4E24[idx2].posY + arg0->unk10;
         }
         arg0->unk6 = 0;
     }

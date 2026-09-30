@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Entity {
     char unk0[0x2];
@@ -10,13 +11,7 @@ typedef struct Entity {
     s16 unkC;
 } Entity;
 
-typedef struct Obj32 {
-    char unk0[0x16];
-    s16 unk16;
-    char unk18[0x8];
-} Obj32;
-
-extern Obj32 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern s32 Save_ProgressByte_8009648C(s32);
 
 s32 func_80141F08(Entity *arg0) {
@@ -27,7 +22,7 @@ s32 func_80141F08(Entity *arg0) {
     if (Save_ProgressByte_8009648C(5) == 5) {
         temp = arg0->unkC;
         if (temp >= 0) {
-            D_800B4E24[temp].unk16 = 0;
+            D_800B4E24[temp].areaMask = 0;
         }
     }
     return 0;

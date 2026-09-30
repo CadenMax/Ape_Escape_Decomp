@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct EntA {
     s16 unk0;
@@ -27,26 +28,18 @@ typedef struct Node {
     u16 unkE;
 } Node;
 
-typedef struct Bone {
-    s8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s8 pad16[0xA];
-} Bone;
-
 typedef struct Big {
     s8 pad0[0x821C];
     Node *nodes;
 } Big;
 
 extern Big D_800EC410;
-extern Bone *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern s32 func_80088ACC(EntA *);
 
 s32 func_80141134(EntA *arg0) {
     Node *node;
-    Bone *bones;
+    RoomModel *bones;
     s32 denom;
     s16 fr;
     s16 x;
@@ -67,9 +60,9 @@ s32 func_80141134(EntA *arg0) {
 
     if (arg0->unkE >= 0) {
         bones = D_800B4E24;
-        bones[arg0->unkE].unk10 = x;
-        bones[arg0->unkE].unk12 = y;
-        bones[arg0->unkE].unk14 = z;
+        bones[arg0->unkE].posX = x;
+        bones[arg0->unkE].posY = y;
+        bones[arg0->unkE].posZ = z;
     }
 
     arg0->unk0 = x;

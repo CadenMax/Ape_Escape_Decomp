@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Slot80092F54 {
     s16 unk0;
@@ -31,12 +32,8 @@ typedef struct Unk800EC410 {
     Slot80092F54 *unk8228;
 } Unk800EC410;
 
-typedef struct Item80092F54 {
-    u8 unk0[0x20];
-} Item80092F54;
-
 extern Unk800EC410 D_800EC410;
-extern Item80092F54 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern void func_80015CE8(void *arg0, s32 arg1);
 
 s32 func_80092F54(Arg80092F54 *arg0) {

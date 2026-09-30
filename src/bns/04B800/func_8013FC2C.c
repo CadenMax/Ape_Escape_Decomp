@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     s16 unk0;
@@ -47,13 +48,6 @@ typedef struct Node {
     s16 unk14;
 } Node;
 
-typedef struct Slot {
-    u8 pad0[0x16];
-    s16 unk16;
-    s16 unk18;
-    s32 unk1C;
-} Slot;
-
 typedef struct Globals {
     u8 pad0[0x8214];
     Obj *unk8214;
@@ -62,7 +56,7 @@ typedef struct Globals {
 } Globals;
 
 extern Globals D_800EC410;
-extern Slot *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_8013FC2C(Node *arg0) {
     Obj *obj;
@@ -79,7 +73,7 @@ s32 func_8013FC2C(Node *arg0) {
         arg0->unk2 = 2;
         tmp = obj->unkE;
         if (tmp >= 0) {
-            D_800B4E24[tmp].unk16 = 0;
+            D_800B4E24[tmp].areaMask = 0;
         }
         obj->unk18 |= 0x8000;
         for (i = 1; i < 4; i++) {

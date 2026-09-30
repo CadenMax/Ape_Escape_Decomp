@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Arg0 {
     s16 unk0;
@@ -22,12 +23,6 @@ typedef struct EntB {
     s8 pad4[0x14];
 } EntB;
 
-typedef struct EntC {
-    s8 pad0[0x16];
-    s16 unk16;
-    s8 pad18[0x8];
-} EntC;
-
 typedef struct Blob {
     s8 pad0[0x8214];
     EntA *unk8214;
@@ -36,7 +31,7 @@ typedef struct Blob {
 } Blob;
 
 extern Blob D_800EC410;
-extern EntC *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -57,7 +52,7 @@ s32 func_801412C4(Arg0 *arg0) {
             arg0->unk2 = temp_s1;
             temp_s0->unk18 |= 0x8000;
             if (temp_s0->unkE >= 0) {
-                D_800B4E24[temp_s0->unkE].unk16 = 0;
+                D_800B4E24[temp_s0->unkE].areaMask = 0;
                 func_8006AAC0(temp_s0, temp_s0->unkE, 1);
             }
         }

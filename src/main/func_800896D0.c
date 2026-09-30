@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -37,23 +38,13 @@ typedef struct Thing {
     s16 unk36;
 } Thing;
 
-typedef struct Node {
-    u8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    u8 pad18[4];
-    s32 unk1C;
-} Node;
-
 typedef struct {
     u8 pad[0x8214];
     Thing *unk8214;
 } Unk800EC410;
 
 extern Unk800EC410 D_800EC410;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
 extern void func_8008AB4C(Thing *, Vec3s16 *, s16);
@@ -118,23 +109,23 @@ s32 func_800896D0(Thing *a, s16 id) {
     func_8008AC90(a, &sp18, id);
     if (a->unkE >= 0) {
         if (kind == 0x100) {
-            D_800B4E24[a->unkE].unk10 = nx;
-            D_800B4E24[a->unkE].unk14 = nz;
+            D_800B4E24[a->unkE].posX = nx;
+            D_800B4E24[a->unkE].posZ = nz;
         } else if (kind == 0x200) {
-            D_800B4E24[a->unkE].unk12 = ny;
-            D_800B4E24[a->unkE].unk14 = nz;
+            D_800B4E24[a->unkE].posY = ny;
+            D_800B4E24[a->unkE].posZ = nz;
         } else {
-            D_800B4E24[a->unkE].unk10 = nx;
-            D_800B4E24[a->unkE].unk12 = ny;
+            D_800B4E24[a->unkE].posX = nx;
+            D_800B4E24[a->unkE].posY = ny;
         }
         if (type == 4) {
-            D_800B4E24[a->unkE].unk12 -= a->unk8;
+            D_800B4E24[a->unkE].posY -= a->unk8;
         }
         if (func_8008B140(a) == 0 && kind == 0x100 && type == 3) {
             sp10.vx = 0;
             sp10.vy = ang;
             sp10.vz = 0;
-            func_8002FCE0(&sp10, D_800B4E24[a->unkE].unk1C);
+            func_8002FCE0(&sp10, D_800B4E24[a->unkE].mtx);
         }
     }
     if (kind == 0x100) {

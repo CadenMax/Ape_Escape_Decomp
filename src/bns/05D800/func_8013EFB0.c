@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -19,19 +20,8 @@ typedef struct Obj {
     s16 pad2[12];
 } Obj;
 
-typedef struct Slot {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    MATRIX *unk1C;
-} Slot;
-
 extern u8 D_800EC410[];
-extern Slot *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 extern void Camera_Shake_80048A20(s32);
@@ -76,7 +66,7 @@ s32 func_8013EFB0(Ctrl *arg0) {
         sp30.vz = 0;
         sp30.vx = var_s2;
         func_8002FCE0(&sp30, &sp10);
-        *D_800B4E24[arg0->unkC].unk1C = sp10;
+        *(MATRIX *)D_800B4E24[arg0->unkC].mtx = sp10;
     }
     return 0;
 }

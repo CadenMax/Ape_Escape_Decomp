@@ -1,12 +1,7 @@
 #include "ctx.h"
+#include "roommodel.h"
 
-typedef struct {
-    /* 0x00 */ u32 *unk0;
-    /* 0x04 */ s32 unk4[6];
-    /* 0x1C */ s32 unk1C;
-} Node;
-
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_8002FCE0(SVECTOR *, s32);
 
@@ -17,7 +12,7 @@ s32 func_80091CE4(s16 arg0, s16 arg1, s16 arg2) {
     if (arg1 < 0) {
         return 0;
     }
-    if ((*D_800B4E24[arg1].unk0 & 0xF) != 3) {
+    if ((*D_800B4E24[arg1].model & 0xF) != 3) {
         return 0;
     }
 
@@ -49,6 +44,6 @@ s32 func_80091CE4(s16 arg0, s16 arg1, s16 arg2) {
         break;
     }
 
-    func_8002FCE0(&rot, D_800B4E24[arg1].unk1C);
+    func_8002FCE0(&rot, D_800B4E24[arg1].mtx);
     return 0;
 }

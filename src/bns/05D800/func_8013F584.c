@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct EntA {
     s16 unk0;
@@ -30,12 +31,6 @@ typedef struct EntB {
     s16 unk1A[15];
 } EntB;
 
-typedef struct Ent {
-    u8 pad0[0x16];
-    u16 unk16;
-    u8 pad18[8];
-} Ent;
-
 typedef struct Bss {
     u8 pad0[0x8100];
     s32 unk8100;
@@ -64,7 +59,7 @@ typedef struct Arg0 {
 
 extern Bss D_800EC410;
 extern Player D_800EC2A0_player;
-extern Ent *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_8004BD2C(void);
 extern void EventCam_Start_8004D3BC(s32);
@@ -102,7 +97,7 @@ s32 func_8013F584(Arg0 *arg0) {
                 if (y < D_800EC2A0_player.posZ) {
                     node->unk2 = 2;
                     if (obj->unkE >= 0) {
-                        D_800B4E24[obj->unkE].unk16 = 0xFFFF;
+                        D_800B4E24[obj->unkE].areaMask = 0xFFFF;
                     }
                     arg0->unk2 = 1;
                 }
@@ -135,7 +130,7 @@ s32 func_8013F584(Arg0 *arg0) {
             node->unk2 = 1;
             obj = &D_800EC410.unk8214[node->unk4];
             if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].unk16 = 0xFFFF;
+                D_800B4E24[obj->unkE].areaMask = 0xFFFF;
             }
             obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
         }
@@ -145,7 +140,7 @@ s32 func_8013F584(Arg0 *arg0) {
             node->unk2 = 1;
             obj = &D_800EC410.unk8214[node->unk4];
             if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].unk16 = 0xFFFF;
+                D_800B4E24[obj->unkE].areaMask = 0xFFFF;
             }
             obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
         }

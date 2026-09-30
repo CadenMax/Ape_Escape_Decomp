@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -27,12 +28,6 @@ typedef struct Ent {
     u8 pad30[0x38 - 0x30];
 } Ent;
 
-typedef struct Ent2 {
-    u8 pad0[0x14];
-    s16 unk14;
-    u8 pad16[0x20 - 0x16];
-} Ent2;
-
 typedef struct SubB {
     s16 unk0;
     s16 unk2;
@@ -47,7 +42,7 @@ typedef struct Globals {
 } Globals;
 
 extern Globals D_800EC410;
-extern Ent2 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern s16 func_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
@@ -90,7 +85,7 @@ s32 func_8014296C(Actor *p) {
             idx = ent->unkE;
             ent->unk4 = pos;
             if (idx >= 0) {
-                D_800B4E24[idx].unk14 = pos;
+                D_800B4E24[idx].posZ = pos;
             }
             ent->unk28 = ent->unk4;
         } else {
@@ -100,7 +95,7 @@ s32 func_8014296C(Actor *p) {
             idx2 = ent->unkE;
             ent->unk4 = pos2;
             if (idx2 >= 0) {
-                D_800B4E24[idx2].unk14 = pos2;
+                D_800B4E24[idx2].posZ = pos2;
             }
         }
         break;

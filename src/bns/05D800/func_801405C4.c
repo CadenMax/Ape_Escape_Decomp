@@ -1,13 +1,5 @@
 #include "ctx.h"
-
-typedef struct ObjNode {
-    u32 flags;
-} ObjNode;
-
-typedef struct Model {
-    ObjNode *node;
-    u8 pad[0x1C];
-} Model;
+#include "roommodel.h"
 
 typedef struct Entity {
     s16 unk0;
@@ -38,7 +30,7 @@ typedef struct Big {
 } Big;
 
 extern Big D_800EC410;
-extern Model *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_801405C4(Cmd *arg0) {
     Entity *ent;
@@ -47,7 +39,7 @@ s32 func_801405C4(Cmd *arg0) {
     ent = &D_800EC410.ents[arg0->unk4];
     idx = ent->unkE;
     if (idx >= 0) {
-        D_800B4E24[idx].node->flags |= 0x2000;
+        *D_800B4E24[idx].model |= 0x2000;
     }
     ent->unk32 = ent->unk6;
     ent->unk34 = ent->unk8;

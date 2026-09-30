@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     u16 unk0;
@@ -18,12 +19,6 @@ typedef struct Node {
     s16 unkA;
     u8 padC[0xC];
 } Node;
-
-typedef struct Item {
-    u8 pad0[0x16];
-    u16 unk16;
-    u8 pad18[8];
-} Item;
 
 typedef struct Glob {
     u8 pad0[0x8100];
@@ -48,7 +43,7 @@ typedef struct Arg {
 } Arg;
 
 extern Glob D_800EC410;
-extern Item *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void EventCam_Start_8004D3BC(s32);
 
@@ -67,7 +62,7 @@ s32 func_801414A0(Arg *arg0) {
     obj = &D_800EC410.unk8214[arg0->unk4];
     arg0->unk2 = 1;
     if (obj->unkE >= 0) {
-        D_800B4E24[obj->unkE].unk16 = 0xFFFF;
+        D_800B4E24[obj->unkE].areaMask = 0xFFFF;
     }
     obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
     arg0->unkE = obj->unk0;
@@ -79,7 +74,7 @@ s32 func_801414A0(Arg *arg0) {
             node = &D_800EC410.unk8228[idx];
             obj = &D_800EC410.unk8214[node->unk4];
             if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].unk16 = 0xFFFF;
+                D_800B4E24[obj->unkE].areaMask = 0xFFFF;
             }
             idx = node->unkA;
         } while (idx >= 0);

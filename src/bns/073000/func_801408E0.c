@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct EntA {
     u16 unk00;
@@ -18,11 +19,6 @@ typedef struct EntB {
     s16 unk06;
     u8  pad08[0x10];
 } EntB;
-
-typedef struct EntC {
-    u8  pad00[0x1C];
-    s32 unk1C;
-} EntC;
 
 typedef struct Entity {
     s16 unk00;
@@ -45,7 +41,7 @@ typedef struct Ctx {
 } Ctx;
 
 extern Ctx D_800EC410;
-extern EntC *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_8002FCE0(SVECTOR *arg0, s32 arg1);
 
@@ -68,7 +64,7 @@ s32 func_801408E0(Entity *arg0) {
         sp10.vx = sp10.vy = 0;
         sp10.vz = -arg0->unk06;
         if (arg0->unk0C >= 0) {
-            func_8002FCE0(&sp10, D_800B4E24[arg0->unk0C].unk1C);
+            func_8002FCE0(&sp10, D_800B4E24[arg0->unk0C].mtx);
         }
     } else {
         arg0->unk02 = 4;

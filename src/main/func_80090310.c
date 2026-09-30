@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Item {
     s16 unk0;
@@ -35,12 +36,6 @@ typedef struct Node {
     s16 unk16;
 } Node;
 
-typedef struct Unk4E24 {
-    s16 unk0[0xB];
-    u16 unk16;
-    s16 unk18[4];
-} Unk4E24;
-
 typedef struct UnkEC410 {
     u8 unk0[0x8214];
     Item *items;
@@ -49,7 +44,7 @@ typedef struct UnkEC410 {
 } UnkEC410;
 
 extern UnkEC410 D_800EC410;
-extern Unk4E24 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_80090310(Node *arg0);
 
@@ -65,7 +60,7 @@ s32 func_80090310(Node *arg0) {
     item = &D_800EC410.items[idx];
     arg0->unk2 = 1;
     if (item->unkE >= 0) {
-        D_800B4E24[item->unkE].unk16 = 0xFFFF;
+        D_800B4E24[item->unkE].areaMask = 0xFFFF;
     }
     item->unk18 = (item->unk18 & 0xFFF0) | 2;
     if (arg0->unkE >= 0) {

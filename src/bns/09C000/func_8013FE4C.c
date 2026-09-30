@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct {
     u16 x, y, z;
@@ -24,16 +25,6 @@ typedef struct {
 } Base;
 
 typedef struct {
-    u32 *unk0;
-    u8 pad4[0xC];
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
-    u8 pad16[0x1C - 0x16];
-    MATRIX *unk1C;
-} Model;
-
-typedef struct {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -50,7 +41,7 @@ typedef struct {
 
 extern Main D_800EC410;
 extern Base D_800E7940;
-extern Model *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 extern s16 D_801434CC;
 extern s16 D_801434CE;
@@ -84,10 +75,10 @@ s32 func_8013FE4C(Obj *o) {
     y = t->y + D_800E7940.unk8;
     z = t->z + D_800E7940.unk4;
     if (o->unkE >= 0) {
-        D_800B4E24[o->unkE].unk10 = x;
-        D_800B4E24[o->unkE].unk12 = y;
-        D_800B4E24[o->unkE].unk14 = z;
-        if ((*D_800B4E24[o->unkE].unk0 & 0xF) == 3) {
+        D_800B4E24[o->unkE].posX = x;
+        D_800B4E24[o->unkE].posY = y;
+        D_800B4E24[o->unkE].posZ = z;
+        if ((*D_800B4E24[o->unkE].model & 0xF) == 3) {
             if (o->unk36 != 4) {
                 D_800EC2A0_player.posX = (s16)x;
                 D_800EC2A0_player.posY = (s16)y;
@@ -96,7 +87,7 @@ s32 func_8013FE4C(Obj *o) {
             rot.vx = ((-t->rx / 100) << 12) / 360;
             rot.vy = ((-t->ry / 100) << 12) / 360;
             rot.vz = ((-t->rz / 100) << 12) / 360;
-            m = D_800B4E24[o->unkE].unk1C;
+            m = (MATRIX *)D_800B4E24[o->unkE].mtx;
             func_8002FCE0(&rot, m);
             rot.vx = 0;
             rot.vy = 0;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Unk38 {
     u16 unk0;
@@ -8,14 +9,6 @@ typedef struct Unk38 {
     u16 unk18;
     u8 pad1A[0x1E];
 } Unk38;
-
-typedef struct Unk20 {
-    u8 pad0[0x10];
-    u16 unk10;
-    u8 pad12[4];
-    u16 unk16;
-    u8 pad18[8];
-} Unk20;
 
 typedef struct Arg0 {
     u8 pad0[4];
@@ -33,7 +26,7 @@ extern struct UnkBig {
 } D_800EC410;
 
 extern u16 D_800AFB04;
-extern Unk20 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern s32 Save_ProgressByte_8009648C(s32);
 
 s32 func_80142ACC(Arg0 *arg0) {
@@ -50,7 +43,7 @@ s32 func_80142ACC(Arg0 *arg0) {
         if (flag != 1) {
             e->unk18 |= 0x8000;
             if (e->unkE >= 0) {
-                D_800B4E24[e->unkE].unk16 = 0;
+                D_800B4E24[e->unkE].areaMask = 0;
             }
         }
         return 0;
@@ -58,14 +51,14 @@ s32 func_80142ACC(Arg0 *arg0) {
         if (flag != 0) {
             e->unk18 |= 0x8000;
             if (e->unkE >= 0) {
-                D_800B4E24[e->unkE].unk16 = 0;
+                D_800B4E24[e->unkE].areaMask = 0;
             }
         }
         return 0;
     } else if (flag == 1) {
         if (arg0->unkA != 0) {
             e->unk0 += (u16)arg0->unkA;
-            D_800B4E24[e->unkE].unk10 += (u16)arg0->unkA;
+            D_800B4E24[e->unkE].posX += (u16)arg0->unkA;
         }
     }
     return 0;

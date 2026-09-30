@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct ElemA {
     u8 pad0[2];
@@ -42,8 +43,7 @@ extern Globals D_800EC410;
 extern s32 func_800879B8(s32, s32);
 extern s32 func_80087C0C(s32, s32, s32, ElemA *);
 extern s32 Sound_StopSE_80088144(s32, s32);
-typedef struct { u8 pad0[0x12]; s16 y; u8 pad14[0x20-0x14]; } Entry;
-extern Entry *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_80140D60(Ctl *arg0) {
     ElemA *sp;
@@ -111,7 +111,7 @@ s32 func_80140D60(Ctl *arg0) {
     }
     sp->y = sp->base + (u16)arg0->unk10 * (u16)arg0->unk12;
     if (sp->index >= 0) {
-        D_800B4E24[sp->index].y = sp->base + (u16)arg0->unk10 * (u16)arg0->unk12;
+        D_800B4E24[sp->index].posY = sp->base + (u16)arg0->unk10 * (u16)arg0->unk12;
     }
     return 0;
 }

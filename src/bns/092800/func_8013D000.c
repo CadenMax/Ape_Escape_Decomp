@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Unk8013D000Sub {
     u8 pad0[0x18];
@@ -11,13 +12,6 @@ typedef struct Unk800EC410 {
     Unk8013D000Sub *unk8214;
 } Unk800EC410;
 
-typedef struct Unk800B4E24 {
-    u8 pad0[0x16];
-    s16 unk16;
-    s16 unk18;
-    u8 pad1A[6];
-} Unk800B4E24;
-
 typedef struct Unk8013D000Arg {
     s16 unk0;
     s16 unk2;
@@ -29,7 +23,7 @@ typedef struct Unk8013D000Arg {
 } Unk8013D000Arg;
 
 extern Unk800EC410 D_800EC410;
-extern Unk800B4E24 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_8013D000(Unk8013D000Arg *arg0) {
     Unk8013D000Sub *temp;
@@ -41,7 +35,7 @@ s32 func_8013D000(Unk8013D000Arg *arg0) {
     temp->unk18 |= 0x8000;
     idx = arg0->unkC;
     if (idx >= 0) {
-        D_800B4E24[idx].unk16 = 0;
+        D_800B4E24[idx].areaMask = 0;
     }
     return 0;
 }

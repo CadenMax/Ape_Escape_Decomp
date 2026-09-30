@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     u16 w;
@@ -32,17 +33,6 @@ typedef struct {
 } UnkEntry;
 
 typedef struct {
-    u32 *unk0;
-    u8 pad4[0xC];
-    s16 x;
-    s16 y;
-    s16 z;
-    u16 unk16;
-    u8 pad18[4];
-    s32 unk1C;
-} Obj;
-
-typedef struct {
     u8 pad0[0x819C];
     u32 *unk819C;
     MapHdr *unk81A0;
@@ -55,12 +45,12 @@ typedef struct {
 
 extern D_800EC410_t D_800EC410;
 extern Map D_800EC060;
-extern Obj *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern MATRIX D_800E79C0[];
 extern u8 D_800A49C0[];
 
-extern Obj *func_8008C298(s32);
-extern void func_80015C54(Obj *, void *);
+extern RoomModel *func_8008C298(s32);
+extern void func_80015C54(RoomModel *, void *);
 extern s16 func_8004628C(s16, s16, s16, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
@@ -73,7 +63,7 @@ s32 Room_SetupModels_8003246C(void) {
     s32 i;
     s32 cnt;
     MATRIX *mp;
-    Obj *o;
+    RoomModel *o;
     s32 x, y, z;
 
     D_800EC060.w = D_800EC410.unk81A0->w;
@@ -88,22 +78,22 @@ s32 Room_SetupModels_8003246C(void) {
     D_800B4E24 = (o = func_8008C298(D_800EC410.unk8288 << 5));
     for (i = cnt = 0; i < D_800EC410.unk8288; i++) {
         func_80015C54(&D_800B4E24[i], D_800EC410.unk822C + ((UnkEntry *)(D_800EC410.unk822C + D_800EC410.unk8230[i].model * 4))->unk4 * 4);
-        x = D_800B4E24[i].x = D_800EC410.unk8230[i].x;
-        y = D_800B4E24[i].y = D_800EC410.unk8230[i].y;
-        z = D_800B4E24[i].z = D_800EC410.unk8230[i].z;
-        switch (*D_800B4E24[i].unk0 & 0xFF) {
+        x = D_800B4E24[i].posX = D_800EC410.unk8230[i].x;
+        y = D_800B4E24[i].posY = D_800EC410.unk8230[i].y;
+        z = D_800B4E24[i].posZ = D_800EC410.unk8230[i].z;
+        switch (*D_800B4E24[i].model & 0xFF) {
         case 4:
         case 5:
-            D_800B4E24[i].unk16 = -1;
+            D_800B4E24[i].areaMask = -1;
             break;
         default:
-            D_800B4E24[i].unk16 = func_8004628C(x, y, z, 0);
+            D_800B4E24[i].areaMask = func_8004628C(x, y, z, 0);
             break;
         }
-        if ((*D_800B4E24[i].unk0 & 0xF) != 3) {
-            D_800B4E24[i].unk1C = D_800EC410.unk8230[i].unk2;
+        if ((*D_800B4E24[i].model & 0xF) != 3) {
+            D_800B4E24[i].mtx = D_800EC410.unk8230[i].unk2;
         } else {
-            D_800B4E24[i].unk1C = (s32)&D_800E79C0[cnt];
+            D_800B4E24[i].mtx = (s32)&D_800E79C0[cnt];
             Matrix_Identity_8004639C(&D_800E79C0[cnt]);
             func_800308B0(D_800EC410.unk8230[i].unk2, &D_800E79C0[cnt]);
             if (++cnt > 0x20) {
@@ -111,7 +101,7 @@ s32 Room_SetupModels_8003246C(void) {
                 func_800A37E0(1);
             }
         }
-        *D_800B4E24[i].unk0 &= 0xFFFF1FFF;
+        *D_800B4E24[i].model &= 0xFFFF1FFF;
     }
     return 0;
 }

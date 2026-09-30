@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     s16 unk0;
@@ -19,14 +20,6 @@ typedef struct Mgr {
     Obj *objs;
 } Mgr;
 
-typedef struct Node {
-    u8 pad0[0x12];
-    s16 unk12;
-    u8 pad14[2];
-    u16 unk16;
-    u8 pad18[0x20 - 0x18];
-} Node;
-
 typedef struct Ctrl {
     s16 unk0;
     s16 state;
@@ -41,7 +34,7 @@ typedef struct Ctrl {
 extern Mgr D_800EC410;
 extern s16 D_800EC2F8;
 extern Player D_800EC2A0_player;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 extern s32 func_800303E0(s32);
 
@@ -76,13 +69,13 @@ s32 func_80140730(Ctrl *ctrl) {
             v = o->unk26;
             o->unk2 = v;
             if (o->unkE >= 0) {
-                D_800B4E24[o->unkE].unk12 = v;
-                D_800B4E24[o->unkE].unk16 = 0;
+                D_800B4E24[o->unkE].posY = v;
+                D_800B4E24[o->unkE].areaMask = 0;
             }
         } else {
             o->unk2 += ctrl->unk6;
             if (o->unkE >= 0) {
-                D_800B4E24[o->unkE].unk12 = o->unk2;
+                D_800B4E24[o->unkE].posY = o->unk2;
             }
         }
         break;
@@ -96,7 +89,7 @@ s32 func_80140730(Ctrl *ctrl) {
             ctrl->unk6 = 0;
             o->unk18 &= 0x7FFF;
             if (o->unkE >= 0) {
-                D_800B4E24[o->unkE].unk16 = 0xFFFF;
+                D_800B4E24[o->unkE].areaMask = 0xFFFF;
             }
         }
         break;

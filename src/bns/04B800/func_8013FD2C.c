@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     u8 pad0[0xE];
@@ -29,12 +30,6 @@ typedef struct Big {
     Ent *ents;
 } Big;
 
-typedef struct Node {
-    u8 pad0[0x16];
-    s16 unk16;
-    u8 pad18[8];
-} Node;
-
 typedef struct Ctrl {
     s16 unk0;
     s16 state;
@@ -48,7 +43,7 @@ typedef struct Ctrl {
 extern Big D_800EC410;
 typedef struct { s16 v; } S16w;
 extern S16w D_800EC2F8;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern u16 D_800AE9D0;
 
 extern void Camera_Shake_80048A20(s32);
@@ -77,7 +72,7 @@ s32 func_8013FD2C(Ctrl *c) {
                 D_800EC410.unk8100 = 7;
                 D_800EC2F8.v = -1;
                 if (obj->unkE >= 0) {
-                    D_800B4E24[obj->unkE].unk16 = 0;
+                    D_800B4E24[obj->unkE].areaMask = 0;
                     func_8006AAC0(obj, obj->unkE, 1);
                 }
             }

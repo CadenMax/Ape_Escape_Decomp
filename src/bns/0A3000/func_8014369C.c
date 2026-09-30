@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Entity {
     s16 unk0;
@@ -20,14 +21,10 @@ typedef struct SubA {
     s16 pad[10];
 } SubA;
 
-typedef struct SubB {
-    s32 unk[8];
-} SubB;
-
 extern SubA *D_800EC410[];
-extern SubB *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
-extern void func_80015CE8(SubB *, s32);
+extern void func_80015CE8(RoomModel *, s32);
 extern s32 func_800879B8(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void func_80087534(void);

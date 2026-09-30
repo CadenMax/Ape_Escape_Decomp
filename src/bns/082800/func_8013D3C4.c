@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -17,15 +18,9 @@ typedef struct TableEntry {
     s16 unk4[10];
 } TableEntry;
 
-typedef struct Thing {
-    s16 unk0[11];
-    s16 unk16;
-    s16 unk18[4];
-} Thing;
-
 extern u8 D_800EC410[];
-extern Thing *D_800B4E24;
-extern void func_80015CE8(Thing *, s32);
+extern RoomModel *D_800B4E24;
+extern void func_80015CE8(RoomModel *, s32);
 
 s32 func_8013D3C4(Actor *arg0) {
     u8 *base;
@@ -46,7 +41,7 @@ s32 func_8013D3C4(Actor *arg0) {
                 if (sub >= 0) {
                     func_80015CE8(&D_800B4E24[idx], sub);
                 } else {
-                    D_800B4E24[idx].unk16 = 0;
+                    D_800B4E24[idx].areaMask = 0;
                 }
             }
         }

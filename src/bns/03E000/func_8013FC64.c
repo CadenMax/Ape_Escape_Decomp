@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     u8 pad0[0x1C];
@@ -19,13 +20,6 @@ typedef struct Big {
     Ent *ents;
 } Big;
 
-typedef struct Node {
-    u32 *unk0;
-    u8 pad4[0xC];
-    u8 unk10[0xC];
-    s32 unk1C;
-} Node;
-
 typedef struct Ctrl {
     s16 unk0;
     s16 state;
@@ -43,7 +37,7 @@ typedef struct Ctrl {
 
 extern Big D_800EC410;
 extern s32 D_801413E8;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern u16 D_800AE9D0;
 extern u8 D_80141240[];
 
@@ -59,7 +53,7 @@ s32 func_8013FC64(Ctrl *c) {
     SVECTOR rot;
     SVECTOR pos;
     Obj *obj;
-    Node *node;
+    RoomModel *node;
     s32 a, b;
     s32 spd;
     u16 t;
@@ -96,7 +90,7 @@ s32 func_8013FC64(Ctrl *c) {
             break;
         }
         spd = c->unkE * c->unk6 / c->unk10;
-        func_80087C0C(0xAD, D_801413E8, 0x1000, D_800B4E24[c->unkC].unk10);
+        func_80087C0C(0xAD, D_801413E8, 0x1000, &D_800B4E24[c->unkC].posX);
         Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141240, 0);
         break;
     case 2:
@@ -117,7 +111,7 @@ s32 func_8013FC64(Ctrl *c) {
             break;
         }
         spd = c->unkE * c->unk6 / c->unk10;
-        func_80087C0C(0xAD, D_801413E8, 0x1000, D_800B4E24[c->unkC].unk10);
+        func_80087C0C(0xAD, D_801413E8, 0x1000, &D_800B4E24[c->unkC].posX);
         Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240, 0);
         break;
     }
@@ -128,9 +122,9 @@ s32 func_8013FC64(Ctrl *c) {
     rot.vy = 0;
     rot.vx = 0;
     rot.vz = (c->unk14 << 12) / 360;
-    node = (Node *)((c->unkC << 5) + (u32)D_800B4E24);
-    if ((*node->unk0 & 0xF) == 3) {
-        func_8002FCE0(&rot, node->unk1C);
+    node = (RoomModel *)((c->unkC << 5) + (u32)D_800B4E24);
+    if ((*node->model & 0xF) == 3) {
+        func_8002FCE0(&rot, node->mtx);
     }
     obj->unk1C = spd * c->unk16 / c->unkE;
     return 0;

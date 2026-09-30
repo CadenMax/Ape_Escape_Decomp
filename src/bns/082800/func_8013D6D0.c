@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -35,15 +36,9 @@ typedef struct Big {
     Ent *ents;
 } Big;
 
-typedef struct Node {
-    u8 pad0[0x16];
-    u16 unk16;
-    u8 pad18[8];
-} Node;
-
 extern Big D_800EC410;
 extern s16 D_800EC2F8;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 
 s32 func_8013D6D0(Ctrl *c) {
@@ -62,7 +57,7 @@ s32 func_8013D6D0(Ctrl *c) {
             e->unk2 = 2;
             obj = &D_800EC410.objs[e->unk4];
             if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].unk16 = 0xFFFF;
+                D_800B4E24[obj->unkE].areaMask = 0xFFFF;
             }
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         } else if (D_800EC2F8 < 0 && c->unk6 != 0) {

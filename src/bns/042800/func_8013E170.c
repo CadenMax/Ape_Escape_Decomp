@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -26,19 +27,13 @@ typedef struct Entity {
     s8 pad1A[0x38 - 0x1A];
 } Entity;
 
-typedef struct Node {
-    s8 pad0[0x16];
-    s16 unk16;
-    s8 pad18[8];
-} Node;
-
 typedef struct Big {
     s8 pad0[0x8214];
     Entity *ptr;
 } Big;
 
 extern Big D_800EC410;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_8013E170(Actor *arg0) {
     Entity *ent;
@@ -54,7 +49,7 @@ s32 func_8013E170(Actor *arg0) {
         arg0->unk2 = 2;
         idx = ent->unkE;
         if (idx >= 0) {
-            D_800B4E24[idx].unk16 = 0;
+            D_800B4E24[idx].areaMask = 0;
         }
         ent->unk18 |= 0x8000;
     }

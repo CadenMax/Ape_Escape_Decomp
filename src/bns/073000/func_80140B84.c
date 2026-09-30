@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 #include "player.h"
 
 typedef struct Vec8 {
@@ -36,19 +37,6 @@ typedef struct Unk8005815CSub {
     s16 unk26;
 } Unk8005815CSub;
 
-typedef struct Model {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    s32 unk18;
-    void *unk1C;
-} Model;
-
 typedef struct Struct932A8 {
     s16 unk0;
     s16 unk2;
@@ -62,7 +50,7 @@ typedef struct Struct932A8 {
     s16 unk12;
 } Struct932A8;
 
-extern Model *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2C4;
 
@@ -96,14 +84,14 @@ s32 func_80140B84(Struct932A8 *arg0) {
     sp10.unk4 = 0;
     sp10.unk2 = 0;
     sp10.unk0 = arg0->unk6;
-    func_8002FCE0(&sp10, D_800B4E24[arg0->unkC].unk1C);
+    func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[arg0->unkC].mtx);
 
-    if (arg0->unk12 < (D_800B4E24[arg0->unkC].unk10 - D_800EC2C4 >= 0 ?
-        D_800B4E24[arg0->unkC].unk10 - D_800EC2C4 :
-        D_800EC2C4 - D_800B4E24[arg0->unkC].unk10)) return 0;
+    if (arg0->unk12 < (D_800B4E24[arg0->unkC].posX - D_800EC2C4 >= 0 ?
+        D_800B4E24[arg0->unkC].posX - D_800EC2C4 :
+        D_800EC2C4 - D_800B4E24[arg0->unkC].posX)) return 0;
 
-    sp28.x = D_800B4E24[arg0->unkC].unk14;
-    sp28.z = D_800B4E24[arg0->unkC].unk12;
+    sp28.x = D_800B4E24[arg0->unkC].posZ;
+    sp28.z = D_800B4E24[arg0->unkC].posY;
     sp30.x = D_800EC2A0_player.posZ;
     sp30.z = D_800EC2A0_player.posY - D_800EC2A0_player.height / 2;
     for (i = 0; i < 2; i++) {
@@ -111,11 +99,11 @@ s32 func_80140B84(Struct932A8 *arg0) {
         if (ang > 0x1000) ang -= 0x1000;
         if (func_800934D8(&sp28, &sp30, -ang, &sp18) > arg0->unk10) continue;
         if (sp18.d >= arg0->unkE) continue;
-        sp10.unk0 = D_800EC2A0_player.posX - D_800B4E24[arg0->unkC].unk10;
+        sp10.unk0 = D_800EC2A0_player.posX - D_800B4E24[arg0->unkC].posX;
         sp10.unk2 = D_800EC2A0_player.posY - sp18.z;
         sp10.unk4 = D_800EC2A0_player.posZ - sp18.x;
         func_80030200(&sp10, &sp10);
-        if (D_800B4E24[arg0->unkC].unk10 < D_800EC2A0_player.posX) i = -1;
+        if (D_800B4E24[arg0->unkC].posX < D_800EC2A0_player.posX) i = -1;
         else i = 1;
         p = func_80072280();
         if (p != 0) {

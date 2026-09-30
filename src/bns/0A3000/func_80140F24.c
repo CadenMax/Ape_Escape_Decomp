@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct {
     s16 x;
@@ -47,14 +48,6 @@ typedef struct {
 } Ctrl;
 
 typedef struct {
-    u8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    u8 pad16[0x20 - 0x16];
-} Model;
-
-typedef struct {
     u8 pad0[0x24];
     s32 unk24;
     s32 unk28;
@@ -64,7 +57,7 @@ typedef struct {
 } RcCar;
 
 extern Main D_800EC410;
-extern Model *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 extern RcCar D_800F5AE0_rcCar;
 extern u16 D_800AE9D0;
@@ -87,8 +80,8 @@ s32 func_80140F24(Ctrl *p) {
         e->x = e->unk24 - p->unk6;
         e->z = e->unk28 - (p->unk6 * p->unk14) / (e->unk24 - p->unk10);
         if (e->unkE >= 0) {
-            D_800B4E24[e->unkE].unk10 = e->x;
-            D_800B4E24[e->unkE].unk14 = e->z;
+            D_800B4E24[e->unkE].posX = e->x;
+            D_800B4E24[e->unkE].posZ = e->z;
         }
         if (p->unk8 >= 0) {
             u = &D_800EC410.unk8228[p->unk8];
@@ -139,8 +132,8 @@ s32 func_80140F24(Ctrl *p) {
         e->x += p->unk16;
         e->z += p->unk14;
         if (e->unkE >= 0) {
-            D_800B4E24[e->unkE].unk10 = e->x;
-            D_800B4E24[e->unkE].unk14 = e->z;
+            D_800B4E24[e->unkE].posX = e->x;
+            D_800B4E24[e->unkE].posZ = e->z;
         }
         if (D_800EC2A0_player.unk58 == p->unk4) {
             D_800EC2A0_player.posX += e->x - ox;

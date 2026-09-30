@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Sub38 {
     /* 0x00 */ s8 pad0[0xA];
@@ -13,11 +14,6 @@ typedef struct Sub18 {
     /* 0x06 */ s16 unk6;
     /* 0x08 */ s8 pad8[0x10];
 } Sub18;
-
-typedef struct Sub20 {
-    /* 0x00 */ s8 pad0[0x1C];
-    /* 0x1C */ void *unk1C;
-} Sub20;
 
 typedef struct Arg0 {
     /* 0x00 */ s16 unk0;
@@ -42,7 +38,7 @@ typedef struct Glob {
 } Glob;
 
 extern Glob D_800EC410;
-extern Sub20 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_800147F0(SVECTOR *, void *);
 
@@ -68,7 +64,7 @@ s32 func_8014143C(Arg0 *arg0) {
         sp10.vy = 0x1000;
         sp10.vx = 0x1000;
         sp10.vz = arg0->unk12;
-        func_800147F0(&sp10, D_800B4E24[temp_s1->unkE].unk1C);
+        func_800147F0(&sp10, (MATRIX *)D_800B4E24[temp_s1->unkE].mtx);
         var_v0 = arg0->unk14 * arg0->unk12;
         if (var_v0 < 0) {
             var_v0 += 0xFFF;

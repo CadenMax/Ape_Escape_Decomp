@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Obj56 {
     s8 pad0[0xE];
@@ -13,12 +14,6 @@ typedef struct Ent24 {
     s16 unk2;
     s8 pad4[20];
 } Ent24;
-
-typedef struct Ent32 {
-    s8 pad0[0x16];
-    u16 unk16;
-    s8 pad18[8];
-} Ent32;
 
 typedef struct ArgStruct {
     s16 unk0;
@@ -36,7 +31,7 @@ typedef struct BigBlock {
 } BigBlock;
 
 extern BigBlock D_800EC410;
-extern Ent32 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_8013E120(ArgStruct *arg0) {
     Obj56 *obj;
@@ -52,13 +47,13 @@ s32 func_8013E120(ArgStruct *arg0) {
         if (obj->unk18 & 0x8000) {
             i = obj->unkE;
             if (i >= 0) {
-                D_800B4E24[i].unk16 = 0;
+                D_800B4E24[i].areaMask = 0;
             }
         } else {
             obj->unk18 &= 0x7FFF;
             j = obj->unkE;
             if (j >= 0) {
-                D_800B4E24[j].unk16 = 0xFFFF;
+                D_800B4E24[j].areaMask = 0xFFFF;
             }
         }
     } else {
@@ -66,7 +61,7 @@ s32 func_8013E120(ArgStruct *arg0) {
         obj->unk18 |= 0x8000;
         k = obj->unkE;
         if (k >= 0) {
-            D_800B4E24[k].unk16 = 0;
+            D_800B4E24[k].areaMask = 0;
         }
     }
     arg0->unk6 = 0;

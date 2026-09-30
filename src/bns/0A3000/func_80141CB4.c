@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -26,13 +27,6 @@ typedef struct Obj {
     s8 pad28[0x10];
 } Obj;
 
-typedef struct Ent {
-    s8 pad0[0x16];
-    u16 unk16;
-    s8 pad18[4];
-    void *unk1C;
-} Ent;
-
 typedef struct Bank {
     s8 pad0[0x8214];
     Obj *objs;
@@ -47,7 +41,7 @@ typedef struct Scale {
 extern Bank D_800EC410;
 extern s16 D_800EC2F8;
 extern Player D_800EC2A0_player;
-extern Ent *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern s16 func_800879B8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -70,7 +64,7 @@ s32 func_80141CB4(Anim *arg0) {
             arg0->state = 1;
             arg0->unk6 = 0;
             if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].unk16 = 0xFFFF;
+                D_800B4E24[obj->unkE].areaMask = 0xFFFF;
             }
             arg0->unkE = func_800879B8(0, 0xB1);
         } else if (D_800EC2F8 < 0 && arg0->unk6 != 0) {
@@ -99,7 +93,7 @@ s32 func_80141CB4(Anim *arg0) {
             arg0->state = 0;
             arg0->unk12 = 0;
             if (obj->unkE >= 0) {
-                D_800B4E24[obj->unkE].unk16 = 0;
+                D_800B4E24[obj->unkE].areaMask = 0;
             }
             arg0->unk6 = (D_800EC2F8 == arg0->id);
         }
@@ -116,7 +110,7 @@ s32 func_80141CB4(Anim *arg0) {
     sc.x = sc.z = 0x1000;
     sc.y = (arg0->unk12 << 12) / arg0->unk8;
     if (obj->unkE >= 0) {
-        func_800147F0(&sc, D_800B4E24[obj->unkE].unk1C);
+        func_800147F0(&sc, (MATRIX *)D_800B4E24[obj->unkE].mtx);
     }
     return 0;
 }

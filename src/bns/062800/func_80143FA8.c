@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -17,18 +18,13 @@ typedef struct Ent {
     u8 pad20[0x18];
 } Ent;
 
-typedef struct Node {
-    u8 pad0[0x1C];
-    MATRIX *mtx;
-} Node;
-
 typedef struct Root {
     u8 pad0[0x8214];
     Ent *ents;
 } Root;
 
 extern Root D_800EC410;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Camera_Shake_80048A20(s32);
 extern void func_80052D0C(s32);
@@ -75,14 +71,14 @@ s32 func_80143FA8(Actor *arg0) {
         rot.vz = 0;
         rot.vx = var_s2;
         func_8002FCE0(&rot, &mtx);
-        *D_800B4E24[arg0->unkA].mtx = mtx;
+        *(MATRIX *)D_800B4E24[arg0->unkA].mtx = mtx;
     }
     if (arg0->unkC >= 0) {
         rot.vy = 0;
         rot.vz = 0;
         rot.vx = -var_s2;
         func_8002FCE0(&rot, &mtx);
-        *D_800B4E24[arg0->unkC].mtx = mtx;
+        *(MATRIX *)D_800B4E24[arg0->unkC].mtx = mtx;
     }
     return 0;
 }

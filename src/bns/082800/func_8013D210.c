@@ -1,12 +1,5 @@
 #include "ctx.h"
-
-typedef struct Sprite {
-    u8 pad0[0x12];
-    u16 unk12;
-    u8 pad14[0x2];
-    s16 unk16;
-    u8 pad18[0x8];
-} Sprite;
+#include "roommodel.h"
 
 typedef struct AnimEntry {
     s16 unk0;
@@ -26,7 +19,7 @@ typedef struct Actor {
     s16 unk10;
 } Actor;
 
-extern Sprite *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern AnimEntry *D_800EC410[];
 
 s32 func_8013D210(Actor *actor) {
@@ -44,7 +37,7 @@ s32 func_8013D210(Actor *actor) {
                 if (next == 1) {
                     actor->unk2 = next;
                     actor->unk6 = 0;
-                    actor->unkA = D_800B4E24[actor->unkC].unk12;
+                    actor->unkA = (u16)D_800B4E24[actor->unkC].posY;
                 }
             }
         }
@@ -53,10 +46,10 @@ s32 func_8013D210(Actor *actor) {
         if (actor->unk10 < (s16)actor->unk6) {
             actor->unk2 = 2;
             if (actor->unkC >= 0) {
-                D_800B4E24[actor->unkC].unk16 = 0;
+                D_800B4E24[actor->unkC].areaMask = 0;
             }
         }
-        D_800B4E24[actor->unkC].unk12 = actor->unkA + actor->unk6;
+        D_800B4E24[actor->unkC].posY = actor->unkA + actor->unk6;
     }
     return 0;
 }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Thing {
     u8 pad0[8];
@@ -29,14 +30,8 @@ typedef struct UnkArg {
     u16 unkC;
 } UnkArg;
 
-typedef struct UnkEnt {
-    s8 pad0[0x18];
-    s16 unk18;
-    s8 pad_1A[6];
-} UnkEnt;
-
 extern Ctx D_800EC410;
-extern UnkEnt *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 

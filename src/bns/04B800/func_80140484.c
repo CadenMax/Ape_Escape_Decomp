@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     u8 pad0[0x18];
@@ -13,16 +14,6 @@ typedef struct Big {
     u8 pad[0x8214];
     Obj *objs;
 } Big;
-
-typedef struct Node {
-    u8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    u8 pad18[4];
-    s32 unk1C;
-} Node;
 
 typedef struct XZ {
     s16 x;
@@ -57,7 +48,7 @@ typedef struct Ctrl {
 } Ctrl;
 
 extern Big D_800EC410;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 
 extern void Sound_StopSE_80088144(s32, s32);
@@ -79,7 +70,7 @@ s32 func_80140484(Ctrl *c) {
     XZ a;
     XZ b;
     Obj *obj;
-    Node *node;
+    RoomModel *node;
     Spawn *sp;
     s32 dx, dz;
     u32 r;
@@ -98,15 +89,15 @@ s32 func_80140484(Ctrl *c) {
         Sound_PlaySE_800878D0(0xB4);
         obj->unk18 |= 0x8000;
         c->state = 1;
-        D_800B4E24[c->unkC].unk16 = 0;
+        D_800B4E24[c->unkC].areaMask = 0;
         dx = c->unk10 / 2 * func_8002FB70(c->unk6) / 4096;
         dz = c->unk10 / 2 * func_8002FC40(c->unk6) / 4096;
-        v.vx = D_800B4E24[c->unkC].unk10 + dx;
-        v.vz = D_800B4E24[c->unkC].unk14 + dz;
-        v.vy = D_800B4E24[c->unkC].unk12;
+        v.vx = D_800B4E24[c->unkC].posX + dx;
+        v.vz = D_800B4E24[c->unkC].posZ + dz;
+        v.vy = D_800B4E24[c->unkC].posY;
         func_8006AAC0(&v, c->unkC, 1);
-        v.vx = D_800B4E24[c->unkC].unk10 - dx;
-        v.vz = D_800B4E24[c->unkC].unk14 - dz;
+        v.vx = D_800B4E24[c->unkC].posX - dx;
+        v.vz = D_800B4E24[c->unkC].posZ - dz;
         func_8006AAC0(&v, c->unkC, 1);
         func_8004BD2C();
         return 0;
@@ -127,16 +118,16 @@ s32 func_80140484(Ctrl *c) {
     v.vz = 0;
     v.vx = 0;
     v.vy = c->unk6;
-    func_8002FCE0(&v, D_800B4E24[c->unkC].unk1C);
-    node = (Node *)((c->unkC << 5) + (u32)D_800B4E24);
-    if (node->unk12 < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
+    func_8002FCE0(&v, D_800B4E24[c->unkC].mtx);
+    node = (RoomModel *)((c->unkC << 5) + (u32)D_800B4E24);
+    if (node->posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
-    if (D_800EC2A0_player.posY < node->unk12) {
+    if (D_800EC2A0_player.posY < node->posY) {
         return 0;
     }
-    a.x = node->unk10;
-    a.z = D_800B4E24[c->unkC].unk14;
+    a.x = node->posX;
+    a.z = D_800B4E24[c->unkC].posZ;
     b.x = D_800EC2A0_player.posX;
     b.z = D_800EC2A0_player.posZ;
     r = func_800934D8(&a, &b, -c->unk6, &w);
@@ -152,7 +143,7 @@ s32 func_80140484(Ctrl *c) {
         if (sp != 0) {
             sp->unk18 = v;
             sp->unk0 = w.vx;
-            sp->unk4 = D_800B4E24[c->unkC].unk12;
+            sp->unk4 = D_800B4E24[c->unkC].posY;
             sp->unk8 = w.vy;
             sp->unk20 = c->unkE;
             sp->unk24 = 1;

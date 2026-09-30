@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct UnkA {
     short unk00;
@@ -18,14 +19,8 @@ typedef struct UnkA {
     short unk28[8];
 } UnkA;
 
-typedef struct UnkB {
-    short pad0[11];
-    short unk16;
-    short pad2[4];
-} UnkB;
-
 extern UnkA *D_800EC410[];
-extern UnkB *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_80141C3C(UnkA *arg0) {
     UnkA *e;
@@ -37,7 +32,7 @@ s32 func_80141C3C(UnkA *arg0) {
     idx = e->unk0E;
     e->unk26 = tmp;
     if (idx >= 0) {
-        D_800B4E24[idx].unk16 = 0;
+        D_800B4E24[idx].areaMask = 0;
     }
     arg0->unk0E = -1;
     arg0->unk02 = 0;

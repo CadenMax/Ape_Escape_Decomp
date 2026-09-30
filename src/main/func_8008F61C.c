@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     u16 x, y, z;
@@ -28,14 +29,6 @@ typedef struct {
 } Item8F61C;
 
 typedef struct {
-    char pad0[0x12];
-    s16 unk12;
-    s16 unk14;
-    u16 unk16;
-    char pad18[0x8];
-} Tbl8F61C;
-
-typedef struct {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -56,7 +49,7 @@ typedef struct {
 } Struct800EC410;
 
 extern Struct800EC410 D_800EC410;
-extern Tbl8F61C *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Entity8F61C *);
 extern s32 func_8005BBB8(s32);
@@ -91,7 +84,7 @@ s32 func_8008F61C(Arg8F61C *arg0) {
     if (ent->unk8 < sum) {
         idx2 = ent->unkE;
         if (idx2 >= 0) {
-            D_800B4E24[idx2].unk16 = 0;
+            D_800B4E24[idx2].areaMask = 0;
         }
         arg0->unk2 = 0;
     } else if (sum <= 0) {
@@ -105,7 +98,7 @@ s32 func_8008F61C(Arg8F61C *arg0) {
     } else {
         idx3 = ent->unkE;
         if (idx3 >= 0) {
-            D_800B4E24[idx3].unk16 = 0xFFFF;
+            D_800B4E24[idx3].areaMask = 0xFFFF;
         }
         arg0->unk2 = 5;
     }
@@ -126,7 +119,7 @@ s32 func_8008F61C(Arg8F61C *arg0) {
     idx4 = ent->unkE;
     ent->unk2 = ent->unk24.y - sum;
     if (idx4 >= 0) {
-        D_800B4E24[idx4].unk12 = ent->unk24.y - sum;
+        D_800B4E24[idx4].posY = ent->unk24.y - sum;
     }
     return 0;
 }

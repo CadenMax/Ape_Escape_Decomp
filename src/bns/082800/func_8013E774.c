@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct Entry18 {
     s16 unk0;
@@ -47,14 +48,8 @@ typedef struct Arg {
     s16 unk16;
 } Arg;
 
-typedef struct UnkEnt {
-    s8 pad0[0x12];
-    s16 unk12;
-    s8 pad_14[0xC];
-} UnkEnt;
-
 extern Ctx D_800EC410;
-extern UnkEnt *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
 extern s32 D_80144630;
@@ -139,7 +134,7 @@ s32 func_8013E774(Arg *arg0) {
         return 0;
     }
     if (th->unkE >= 0) {
-        D_800B4E24[th->unkE].unk12 = th->unk2;
+        D_800B4E24[th->unkE].posY = th->unk2;
     }
     if (arg0->unk8 >= 0) {
         func_80094C4C(arg0->unk8, th, arg0->unk10);

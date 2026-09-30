@@ -1,14 +1,9 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     s16 vx, vy, vz, pad;
 } SVec;
-
-typedef struct {
-    s32 *unk0;
-    u8 pad4[0x18];
-    s32 unk1C;
-} Node;
 
 typedef struct {
     u8 pad0[0xE];
@@ -22,15 +17,15 @@ typedef struct {
     s16 unk36;
 } Thing;
 
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern void func_8002FCE0(SVec *, s32);
 
 s32 func_8008B140(Thing *a) {
     SVec v;
-    Node *n;
+    RoomModel *n;
 
     n = D_800B4E24;
-    if ((*n[a->unkE].unk0 & 0xF) != 3) {
+    if ((*n[a->unkE].model & 0xF) != 3) {
         return -1;
     }
     if ((a->unk10 & 0xF000) == 0x3000) {
@@ -58,7 +53,7 @@ s32 func_8008B140(Thing *a) {
         } else {
             return 0;
         }
-        func_8002FCE0(&v, n[a->unkE].unk1C);
+        func_8002FCE0(&v, n[a->unkE].mtx);
         return 1;
     }
     return 0;

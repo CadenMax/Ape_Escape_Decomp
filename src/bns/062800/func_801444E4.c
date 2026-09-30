@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Ent {
     s16 unk0;
@@ -26,13 +27,6 @@ typedef struct ObjB {
     u8 pad4[0x14];
 } ObjB;
 
-typedef struct ObjC {
-    u8 pad0[0x16];
-    u16 unk16;
-    u8 pad18[4];
-    s32 unk1C;
-} ObjC;
-
 typedef struct Glob {
     u8 pad0[0x8100];
     s32 unk8100;
@@ -49,7 +43,7 @@ typedef struct Scale {
 } Scale;
 
 extern Glob D_800EC410;
-extern ObjC *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void EventCam_Start_8004D3BC(s32);
@@ -75,7 +69,7 @@ s32 func_801444E4(Ent *arg0) {
                     arg0->unk6 = 0;
                     idx = obj->unkE;
                     if (idx >= 0) {
-                        D_800B4E24[idx].unk16 = 0xFFFFU;
+                        D_800B4E24[idx].areaMask = 0xFFFFU;
                     }
                     obj->unk18 = obj->unk18 & 0x7FFF;
                     Sound_PlaySE_800878D0(0x9C);
@@ -100,7 +94,7 @@ s32 func_801444E4(Ent *arg0) {
         sp10.z = (arg0->unk6 << 12) / arg0->unkA;
         idx = obj->unkE;
         if (idx >= 0) {
-            func_800147F0(&sp10, D_800B4E24[idx].unk1C);
+            func_800147F0(&sp10, D_800B4E24[idx].mtx);
         }
     }
     return 0;

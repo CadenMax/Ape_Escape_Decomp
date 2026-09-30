@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct SndA {
     s16 unk0[5];
@@ -12,11 +13,6 @@ typedef struct SndB {
     s16 unk0[11];
     s16 unk16;
 } SndB;
-
-typedef struct SndC {
-    s16 unk0[14];
-    s32 unk1C;
-} SndC;
 
 typedef struct Ctl {
     s16 unk0;
@@ -46,7 +42,7 @@ extern struct Glob {
     SndB *unk8228;
 } D_800EC410;
 
-extern SndC *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern s16 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, SndA *);
@@ -118,7 +114,7 @@ s32 func_8014153C(Ctl *arg0) {
     if (temp_s1->unkE > 0) {
         sp10.x = sp10.y = 0x1000;
         sp10.z = arg0->unk12;
-        func_800147F0(&sp10, D_800B4E24[temp_s1->unkE].unk1C);
+        func_800147F0(&sp10, D_800B4E24[temp_s1->unkE].mtx);
         prod = arg0->unk14 * arg0->unk12;
         if (prod < 0) {
             prod += 0xFFF;

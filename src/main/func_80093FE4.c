@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
 typedef struct Item {
@@ -34,13 +35,6 @@ typedef struct Node {
     s16 unk10;
 } Node;
 
-typedef struct Unk4E24 {
-    s32 *unk0;
-    s16 unk4[0xA];
-    s16 unk18;
-    s16 unk1A[3];
-} Unk4E24;
-
 typedef struct UnkEC410 {
     u8 unk0[0x812E];
     u16 unk812E;
@@ -49,7 +43,7 @@ typedef struct UnkEC410 {
 } UnkEC410;
 
 extern UnkEC410 D_800EC410;
-extern Unk4E24 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 
 extern s32 func_80094410(Item *, s32 *, s32, s32);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     u16 off;
@@ -88,17 +89,6 @@ typedef struct {
 } State;
 
 typedef struct {
-    u32 *unk0;
-    u8 pad4[0xC];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    u16 unk16;
-    u8 pad18[4];
-    s32 unk1C;
-} Obj;
-
-typedef struct {
     u8 pad0[0x18];
     void *unk18;
     u8 pad1C[0x5C - 0x1C];
@@ -141,7 +131,7 @@ typedef union {
 } GfxU;
 
 extern GfxU D_800EC410;
-extern Obj *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Anim D_80139BD0[];
 extern State D_80139B70_textCursor;
 extern s16 D_80139894[];
@@ -151,8 +141,8 @@ extern PadInfo D_800E53E0;
 extern s32 Load_Poll_800116C0(void);
 extern void func_80086248(void);
 extern void Ground_SetData_800433A0(s32);
-extern Obj *Mem_Smalloc_8008C17C(s32);
-extern void func_80015C54(Obj *, void *);
+extern RoomModel *Mem_Smalloc_8008C17C(s32);
+extern void func_80015C54(RoomModel *, void *);
 extern void func_80015AE0(Anim *, void *);
 extern s32 Save_LevelStatus_80096660(s32);
 extern void func_80138AF0(void);
@@ -171,9 +161,9 @@ extern void func_801386B8(void);
 s32 func_801368FC(void) {
     s16 i;
     Table *base;
-    Obj **pp;
+    RoomModel **pp;
     Rec *e;
-    Obj *o;
+    RoomModel *o;
     Anim *t;
     s32 *q;
     PolyFT4 *p;
@@ -205,15 +195,15 @@ s32 func_801368FC(void) {
         D_800EC410.c.unk8288 = *(s32 *)((u8 *)base + base->ent[11].off * 4);
         *pp = Mem_Smalloc_8008C17C(D_800EC410.c.unk8288 << 5);
         for (i = 0; i < D_800EC410.c.unk8288; i++) {
-            D_800B4E24[i].unk10 = D_800EC410.c.unk8230[i].unk4;
-            D_800B4E24[i].unk14 = D_800EC410.c.unk8230[i].unk8;
-            D_800B4E24[i].unk12 = D_800EC410.c.unk8230[i].unk6;
-            D_800B4E24[i].unk16 = 0;
+            D_800B4E24[i].posX = D_800EC410.c.unk8230[i].unk4;
+            D_800B4E24[i].posZ = D_800EC410.c.unk8230[i].unk8;
+            D_800B4E24[i].posY = D_800EC410.c.unk8230[i].unk6;
+            D_800B4E24[i].areaMask = 0;
             func_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.c.unk822C + ((u16 *)D_800EC410.c.unk822C)[D_800EC410.c.unk8230[i].unk0 * 2 + 2] * 4);
-            D_800B4E24[i].unk1C = D_800EC410.c.unk8230[i].unk2;
+            D_800B4E24[i].mtx = D_800EC410.c.unk8230[i].unk2;
             o = &D_800B4E24[i];
-            *o->unk0 &= 0xFFFF1FFF;
-            o->unk16 = 0xFFFF;
+            *o->model &= 0xFFFF1FFF;
+            o->areaMask = 0xFFFF;
         }
         for (i = 0; i < 2; i++) {
             t = &D_80139BD0[i];

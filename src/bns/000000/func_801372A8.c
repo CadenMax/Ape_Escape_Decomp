@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     s32 unk0;
@@ -48,11 +49,6 @@ typedef struct {
     s32 unk10;
 } Unk800F5B60;
 
-typedef struct {
-    u32 *unk0;
-    u8 pad[0x1C];
-} Obj;
-
 extern GfxCtx D_800EC410;
 extern PadCtx D_800E53E0;
 extern Unk800EC060 D_800EC060;
@@ -65,7 +61,7 @@ extern s32 D_8013C514;
 extern s32 D_8013C524;
 extern u32 D_8013C2C0;
 extern void *D_8013C228;
-extern Obj *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern void (*D_8013C21C[])(u16 *, u16 *);
 
 extern void func_8005DEBC(void);
@@ -146,8 +142,8 @@ s32 func_801372A8(s32 arg0) {
     case 12:
         buf = Mem_Smalloc_8008C17C(D_800EC410.unk8288);
         for (i = D_800EC410.unk8288 - 1; i >= 0; i--) {
-            buf[i] = (*D_800B4E24[i].unk0 & 0xF0000) >> 16;
-            *D_800B4E24[i].unk0 |= 0xF0000;
+            buf[i] = (*D_800B4E24[i].model & 0xF0000) >> 16;
+            *D_800B4E24[i].model |= 0xF0000;
         }
         break;
     }

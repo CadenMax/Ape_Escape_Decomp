@@ -1,15 +1,7 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 #define ABS(x) ((x) < 0 ? -(x) : (x))
-
-typedef struct {
-    u8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    u8 pad16[0x1C - 0x16];
-    MATRIX *unk1C;
-} Model;
 
 typedef struct {
     s16 unk0;
@@ -35,7 +27,7 @@ typedef struct {
     s16 unk26;
 } Eff;
 
-extern Model *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern s32 D_800EC2C4;
 extern s32 D_800EC2CC;
 extern Player D_800EC2A0_player;
@@ -63,7 +55,7 @@ s32 func_801420E8(Door *o) {
     rot.vx = 0;
     switch (o->unk2) {
     case 0:
-        if (ABS(D_800EC2CC - D_800B4E24[o->unkC].unk14) < o->unk8 && D_800EC2C4 < -0x200) {
+        if (ABS(D_800EC2CC - D_800B4E24[o->unkC].posZ) < o->unk8 && D_800EC2C4 < -0x200) {
             o->unk2 = 1;
             o->unk6 = 0;
             Sound_PlaySE_800878D0(0x1A);
@@ -72,7 +64,7 @@ s32 func_801420E8(Door *o) {
         rot.vx = 0;
         a = ((-o->unkE) << 12) / 360;
         rot.vz = a;
-        func_8002FCE0(&rot, D_800B4E24[o->unkC].unk1C);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24[o->unkC].mtx);
         break;
     case 1:
         if (++o->unk6 > o->unk12) {
@@ -87,7 +79,7 @@ s32 func_801420E8(Door *o) {
         rot.vy = 0;
         rot.vx = 0;
         rot.vz = a;
-        func_8002FCE0(&rot, D_800B4E24[o->unkC].unk1C);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24[o->unkC].mtx);
         break;
     case 2:
         if (++o->unk6 > o->unk14) {
@@ -98,7 +90,7 @@ s32 func_801420E8(Door *o) {
         rot.vx = 0;
         a = ((-o->unk10) << 12) / 360;
         rot.vz = a;
-        func_8002FCE0(&rot, D_800B4E24[o->unkC].unk1C);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24[o->unkC].mtx);
         break;
     case 3:
         if (--o->unk6 <= 0) {
@@ -112,7 +104,7 @@ s32 func_801420E8(Door *o) {
         rot.vy = 0;
         rot.vx = 0;
         rot.vz = a;
-        func_8002FCE0(&rot, D_800B4E24[o->unkC].unk1C);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24[o->unkC].mtx);
         break;
     case 4:
         break;
@@ -128,9 +120,9 @@ s32 func_801420E8(Door *o) {
     rot.vy = 0x980;
     rot.vz = 0;
     func_800300D0(&m, &rot, &out);
-    if (ABS(D_800EC2CC - D_800B4E24[o->unkC].unk14) < 0x80) {
-        if (ABS(D_800EC2C4 - D_800B4E24[o->unkC].unk10) < abs(out.vx)) {
-            h = D_800B4E24[o->unkC].unk12 - (out.vy * ABS(D_800EC2C4 - D_800B4E24[o->unkC].unk10)) / abs(out.vx);
+    if (ABS(D_800EC2CC - D_800B4E24[o->unkC].posZ) < 0x80) {
+        if (ABS(D_800EC2C4 - D_800B4E24[o->unkC].posX) < abs(out.vx)) {
+            h = D_800B4E24[o->unkC].posY - (out.vy * ABS(D_800EC2C4 - D_800B4E24[o->unkC].posX)) / abs(out.vx);
             if (D_800EC2A0_player.posY < h) {
                 return 0;
             }
@@ -139,7 +131,7 @@ s32 func_801420E8(Door *o) {
             }
             rot.vy = 0;
             rot.vx = 0;
-            if (D_800B4E24[o->unkC].unk14 < D_800EC2A0_player.posZ) {
+            if (D_800B4E24[o->unkC].posZ < D_800EC2A0_player.posZ) {
                 rot.vz = 0x1000;
                 off = -0x80;
             } else {

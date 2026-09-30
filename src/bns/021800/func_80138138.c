@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Rec {
     u16 unk0;
@@ -8,17 +9,6 @@ typedef struct Rec {
     u16 unk8;
     u16 padA;
 } Rec;
-
-typedef struct Node {
-    u32 *unk0;
-    u8 pad4[0xC];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    u16 unk16;
-    u8 pad18[4];
-    s32 unk1C;
-} Node;
 
 typedef struct Item {
     u8 pad0[0x18];
@@ -45,20 +35,20 @@ typedef struct Main {
 } Main;
 
 extern Main D_800EC410;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Item D_8013B730[];
 
 extern void Ground_SetData_800433A0(s32);
-extern Node *Mem_Smalloc_8008C17C(s32);
-extern void func_80015C54(Node *, u32 *);
+extern RoomModel *Mem_Smalloc_8008C17C(s32);
+extern void func_80015C54(RoomModel *, u32 *);
 extern void func_80015AE0(Item *, u32 *);
 
 s32 func_80138138(s32 n) {
     u32 *base = (u32 *)0x80154000;
     u32 *q;
     s32 i;
-    Node *nd;
-    Node *arr;
+    RoomModel *nd;
+    RoomModel *arr;
 
     D_800EC410.unk822C = base + (u16)base[11];
     D_800EC410.unk8230 = (Rec *)(base + (u16)base[12] + 1);
@@ -66,15 +56,15 @@ s32 func_80138138(s32 n) {
     Ground_SetData_800433A0(0);
     D_800B4E24 = arr = Mem_Smalloc_8008C17C((D_800EC410.unk8288 + 1) << 5);
     for (i = 0; i < D_800EC410.unk8288; i++) {
-        D_800B4E24[i].unk10 = D_800EC410.unk8230[i].unk4;
-        D_800B4E24[i].unk14 = D_800EC410.unk8230[i].unk8;
-        D_800B4E24[i].unk12 = D_800EC410.unk8230[i].unk6;
-        D_800B4E24[i].unk16 = 0;
+        D_800B4E24[i].posX = D_800EC410.unk8230[i].unk4;
+        D_800B4E24[i].posZ = D_800EC410.unk8230[i].unk8;
+        D_800B4E24[i].posY = D_800EC410.unk8230[i].unk6;
+        D_800B4E24[i].areaMask = 0;
         func_80015C54(&D_800B4E24[i], D_800EC410.unk822C + (u16)D_800EC410.unk822C[D_800EC410.unk8230[i].unk0 + 1]);
-        nd = (Node *)((i << 5) + (u32)D_800B4E24);
-        nd->unk1C = D_800EC410.unk8230[i].unk2;
-        *nd->unk0 &= 0xFFFF1FFF;
-        nd->unk16 = 0xFFFF;
+        nd = (RoomModel *)((i << 5) + (u32)D_800B4E24);
+        nd->mtx = D_800EC410.unk8230[i].unk2;
+        *nd->model &= 0xFFFF1FFF;
+        nd->areaMask = 0xFFFF;
     }
     for (i = 0; i < n; i++) {
         func_80015AE0(&D_8013B730[i], base + (u16)base[i + 1]);

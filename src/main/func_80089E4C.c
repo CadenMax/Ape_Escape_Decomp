@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -49,16 +50,6 @@ typedef struct PathNode {
     s16 unkE;
 } PathNode;
 
-typedef struct StructB4E24 {
-    u32 *unk0;
-    u8 unk4[0xC];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    u8 unk16[0x6];
-    MATRIX *unk1C;
-} StructB4E24;
-
 typedef struct StructEC410 {
     u8 unk0[0x8158];
     u16 unk8158;
@@ -80,7 +71,7 @@ typedef struct RcCar {
 } RcCar;
 
 extern StructEC410 D_800EC410;
-extern StructB4E24 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_8008AB4C(Struct8008A9FC *, Vec3s16 *, s16);
 extern s16 func_80088ACC(Struct8008A9FC *);
@@ -138,35 +129,35 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
         }
     }
     if (arg0->unkE >= 0) {
-        D_800B4E24[arg0->unkE].unk10 = x;
-        D_800B4E24[arg0->unkE].unk12 = y;
-        D_800B4E24[arg0->unkE].unk14 = z;
-        if ((*D_800B4E24[arg0->unkE].unk0 & 0xF) == 3) {
+        D_800B4E24[arg0->unkE].posX = x;
+        D_800B4E24[arg0->unkE].posY = y;
+        D_800B4E24[arg0->unkE].posZ = z;
+        if ((*D_800B4E24[arg0->unkE].model & 0xF) == 3) {
             if (type == 8) {
                 r.vx = (-node->unk6 / 100 << 12) / 360;
                 r.vy = (-node->unk8 / 100 << 12) / 360;
                 r.vz = (-node->unkA / 100 << 12) / 360;
-                func_8002FCE0(&r, D_800B4E24[arg0->unkE].unk1C);
+                func_8002FCE0(&r, (MATRIX *)D_800B4E24[arg0->unkE].mtx);
                 cid = arg1;
                 c = &D_800EC2A0_player;
                 if (c->unk58 == cid) {
                     c->dir.vx = func_8002FC40(-r.vy);
                     c->dir.vz = func_8002FB70(-r.vy);
-                    c->posX = D_800B4E24[arg0->unkE].unk10;
-                    c->posZ = D_800B4E24[arg0->unkE].unk14;
+                    c->posX = D_800B4E24[arg0->unkE].posX;
+                    c->posZ = D_800B4E24[arg0->unkE].posZ;
                 }
                 c2 = &D_800F5AE0_rcCar;
                 if (c2->unk58 == cid) {
                     c2->unk60 = func_8002FC40(-r.vy);
                     c2->unk64 = func_8002FB70(-r.vy);
-                    c2->unk24 = D_800B4E24[arg0->unkE].unk10;
-                    c2->unk2C = D_800B4E24[arg0->unkE].unk14;
+                    c2->unk24 = D_800B4E24[arg0->unkE].posX;
+                    c2->unk2C = D_800B4E24[arg0->unkE].posZ;
                 }
             } else {
                 r.vx = (node->unk6 << 12) / arg0->unk2A;
                 r.vy = (node->unk8 << 12) / arg0->unk2C;
                 r.vz = (node->unkA << 12) / arg0->unk2E;
-                func_800147F0(&r, D_800B4E24[arg0->unkE].unk1C);
+                func_800147F0(&r, (MATRIX *)D_800B4E24[arg0->unkE].mtx);
                 if (D_800EC2A0_player.unk58 == arg1) {
                     D_800EC2A0_player.posY += arg0->unk8 - node->unk8;
                     D_800EC2A0_player.posX = (D_800EC2A0_player.posX < (s16)arg0->unk0) ? D_800EC2A0_player.posX + (arg0->unk6 - node->unk6) : D_800EC2A0_player.posX - (arg0->unk6 - node->unk6);

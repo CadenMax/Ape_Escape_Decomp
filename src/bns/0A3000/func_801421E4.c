@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Ctl {
     s16 unk0;
@@ -23,13 +24,6 @@ typedef struct Ent {
     s16 unk36;
 } Ent;
 
-typedef struct Nd {
-    s8 unk0[0x16];
-    s16 unk16;
-    s8 unk18[4];
-    void *unk1C;
-} Nd;
-
 typedef struct Ent2 {
     s16 unk0;
     s16 unk2;
@@ -46,7 +40,7 @@ typedef struct Glob {
 } Glob;
 
 extern Glob D_800EC410;
-extern Nd *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void EventCam_Start_8004D3BC(s32);
@@ -75,7 +69,7 @@ s32 func_801421E4(Ctl *arg0) {
         arg0->unk6++;
         if (arg0->unk6 >= arg0->unkC) {
             if (e->unkE >= 0) {
-                D_800B4E24[e->unkE].unk16 = 0;
+                D_800B4E24[e->unkE].areaMask = 0;
             }
             e->unk18 |= 0x8000;
             arg0->unk2 = 2;
@@ -85,7 +79,7 @@ s32 func_801421E4(Ctl *arg0) {
             sp10.vy = ((arg0->unkC - arg0->unk6) << 12) / arg0->unkC;
             e->unk8 = (e->unk34 * (arg0->unkC - arg0->unk6)) / arg0->unkC;
             if (e->unkE >= 0) {
-                func_800147F0(&sp10, D_800B4E24[e->unkE].unk1C);
+                func_800147F0(&sp10, (MATRIX *)D_800B4E24[e->unkE].mtx);
             }
         }
         break;

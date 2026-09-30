@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Entity {
     /* 0x00 */ u16 unk00;
@@ -29,12 +30,6 @@ typedef struct AnimEntry {
     /* 0x04 */ s16 unk04[10];
 } AnimEntry;
 
-typedef struct DispItem {
-    /* 0x00 */ s16 unk00[8];
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 unk12[7];
-} DispItem;
-
 typedef struct Cmd {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -54,7 +49,7 @@ typedef struct Work {
 } Work;
 
 extern Work D_800EC410;
-extern DispItem *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 s32 func_8013F330(Cmd *arg0) {
     Entity *ent;
@@ -76,7 +71,7 @@ s32 func_8013F330(Cmd *arg0) {
         idx = ent->unk0E;
         ent->unk00 = val;
         if (idx >= 0) {
-            D_800B4E24[idx].unk10 = val;
+            D_800B4E24[idx].posX = val;
         }
     }
     return 0;

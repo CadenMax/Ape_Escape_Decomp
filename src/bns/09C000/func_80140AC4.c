@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     s16 unk0;
@@ -39,16 +40,6 @@ typedef struct {
 } Node;
 
 typedef struct {
-    s32 unk0[4];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    s32 unk18;
-    void *unk1C;
-} Ent;
-
-typedef struct {
     s16 unk0;
     s16 unk2;
 } Flag;
@@ -65,7 +56,7 @@ typedef struct {
 } Bss;
 
 extern Bss D_800EC410;
-extern Ent *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Flag D_801434C0;
 extern Flag D_801434C4;
 
@@ -96,16 +87,16 @@ s32 func_80140AC4(Arg0 *arg0) {
                 i++;
             } while (i < arg0->unkA);
         }
-        D_800B4E24[obj->unkE].unk10 = node->unk0;
-        D_800B4E24[obj->unkE].unk12 = node->unk2;
-        D_800B4E24[obj->unkE].unk14 = node->unk4;
+        D_800B4E24[obj->unkE].posX = node->unk0;
+        D_800B4E24[obj->unkE].posY = node->unk2;
+        D_800B4E24[obj->unkE].posZ = node->unk4;
         obj->unk0 = node->unk0;
         obj->unk2 = node->unk2;
         obj->unk4 = node->unk4;
         sp10.vx = -(node->unk6 << 12) / 36000;
         sp10.vy = -(node->unk8 << 12) / 36000;
         sp10.vz = -(node->unkA << 12) / 36000;
-        func_8002FCE0(&sp10, D_800B4E24[obj->unkE].unk1C);
+        func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[obj->unkE].mtx);
     } else {
         arg0->unk2 = 2;
         obj->unk22 = arg0->unkC;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     s16 unk0;
@@ -59,25 +60,6 @@ typedef struct {
 } Struct38;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    u16 unk16;
-    s16 unk18;
-    s16 unk1A;
-    s16 unk1C;
-    s16 unk1E;
-} Struct20;
-
-typedef struct {
     u8 pad0[0x8214];
     Struct38 *unk8214;
     u8 pad8218[0x10];
@@ -85,7 +67,7 @@ typedef struct {
 } BigStruct;
 
 extern BigStruct D_800EC410;
-extern Struct20 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern void func_8004BD2C(void);
 
 s32 func_8013F3F8(Arg0Struct *arg0) {
@@ -111,7 +93,7 @@ s32 func_8013F3F8(Arg0Struct *arg0) {
             obj = &D_800EC410.unk8214[sp->unk4];
             sub = obj->unkE;
             if (sub >= 0) {
-                D_800B4E24[sub].unk16 = 0xFFFF;
+                D_800B4E24[sub].areaMask = 0xFFFF;
             }
             obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
         }
@@ -122,7 +104,7 @@ s32 func_8013F3F8(Arg0Struct *arg0) {
             obj = &D_800EC410.unk8214[sp->unk4];
             sub = obj->unkE;
             if (sub >= 0) {
-                D_800B4E24[sub].unk16 = 0xFFFF;
+                D_800B4E24[sub].areaMask = 0xFFFF;
             }
             obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
         }

@@ -1,18 +1,11 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     char pad0[0x18];
     u16 unk18;
     char pad1A[0x38 - 0x1A];
 } Obj;
-
-typedef struct Entry {
-    char pad0[0x12];
-    u16 unk12;
-    s16 unk14;
-    s16 unk16;
-    char pad18[0x20 - 0x18];
-} Entry;
 
 typedef struct Thing {
     s16 unk0;
@@ -35,7 +28,7 @@ typedef struct Big {
 } Big;
 
 extern Big D_800EC410;
-extern Entry *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_8004BD2C(Obj *);
 extern s16 func_800879B8(s32, s32);
@@ -49,12 +42,12 @@ s32 func_8014039C(Thing *arg0) {
     arg0->unk2 = 0;
     arg0->unk6 = 0;
     if (temp >= 0) {
-        arg0->unk8 = D_800B4E24[temp].unk12;
+        arg0->unk8 = D_800B4E24[temp].posY;
     }
     arg0->unk14 = arg0->unkA;
     if (arg0->unkA == 0) {
         arg0->unk2 = 1;
-        D_800B4E24[arg0->unkC].unk16 = 0;
+        D_800B4E24[arg0->unkC].areaMask = 0;
         obj->unk18 |= 0x8000;
         func_8004BD2C(obj);
     } else {

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -48,12 +49,6 @@ typedef struct StructB {
     s16 unk20[0xC];
 } StructB;
 
-typedef struct StructC {
-    s16 unk0[0xB];
-    s16 unk16;
-    s16 unk18[4];
-} StructC;
-
 typedef struct Globals {
     u8 pad0[0x8128];
     u16 unk8128;
@@ -66,7 +61,7 @@ typedef struct Globals {
 } Globals;
 
 extern Globals D_800EC410;
-extern StructC *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_80086488(s32, s32);
 extern void func_8009B890(s32);
@@ -99,12 +94,12 @@ s32 func_80141D94(Actor *arg0) {
                         t2 = b->unkE;
                         b->unk18 |= 0x8000;
                         if (t2 >= 0) {
-                            D_800B4E24[t2].unk16 = 0;
+                            D_800B4E24[t2].areaMask = 0;
                         }
                     }
                     t3 = arg0->unkC;
                     if (t3 >= 0) {
-                        D_800B4E24[t3].unk16 = 0;
+                        D_800B4E24[t3].areaMask = 0;
                     }
                     func_80086488(2, 0x28);
                     func_8009B890(5);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     s16 x;
@@ -14,16 +15,6 @@ typedef struct Big {
     Obj *objs;
 } Big;
 
-typedef struct Node {
-    u8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    u8 pad18[4];
-    s32 unk1C;
-} Node;
-
 typedef struct Ctrl {
     s16 unk0;
     s16 state;
@@ -35,7 +26,7 @@ typedef struct Ctrl {
 } Ctrl;
 
 extern Big D_800EC410;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 extern void func_8013FC68(s32, s16 *, s32, s32);
@@ -47,12 +38,12 @@ s32 func_8013F8FC(Ctrl *c) {
     s32 k;
 
     obj = &D_800EC410.objs[c->unk4];
-    D_800B4E24[c->arr[1]].unk10 = obj->x;
-    D_800B4E24[c->arr[1]].unk12 = obj->y - obj->unk8;
-    D_800B4E24[c->arr[1]].unk14 = obj->z + obj->unk6;
-    D_800B4E24[c->arr[2]].unk10 = obj->x;
-    D_800B4E24[c->arr[2]].unk12 = obj->y - obj->unk8;
-    D_800B4E24[c->arr[2]].unk14 = obj->z - obj->unk6;
+    D_800B4E24[c->arr[1]].posX = obj->x;
+    D_800B4E24[c->arr[1]].posY = obj->y - obj->unk8;
+    D_800B4E24[c->arr[1]].posZ = obj->z + obj->unk6;
+    D_800B4E24[c->arr[2]].posX = obj->x;
+    D_800B4E24[c->arr[2]].posY = obj->y - obj->unk8;
+    D_800B4E24[c->arr[2]].posZ = obj->z - obj->unk6;
     switch (c->state) {
     case 0:
         c->unk6 = 0x2AA;
@@ -104,13 +95,13 @@ s32 func_8013F8FC(Ctrl *c) {
         }
         break;
     }
-    func_8013FC68(c->unk6, &D_800B4E24[c->arr[1]].unk10, -1, c->arr[3]);
-    func_8013FC68(c->unk6, &D_800B4E24[c->arr[2]].unk10, 1, c->arr[4]);
+    func_8013FC68(c->unk6, &D_800B4E24[c->arr[1]].posX, -1, c->arr[3]);
+    func_8013FC68(c->unk6, &D_800B4E24[c->arr[2]].posX, 1, c->arr[4]);
     v.vy = 0x1000;
     v.vx = 0x1000;
     v.vz = c->arr[3];
-    func_800147F0(&v, D_800B4E24[c->arr[1]].unk1C);
+    func_800147F0(&v, D_800B4E24[c->arr[1]].mtx);
     v.vz = c->arr[4];
-    func_800147F0(&v, D_800B4E24[c->arr[2]].unk1C);
+    func_800147F0(&v, D_800B4E24[c->arr[2]].mtx);
     return 0;
 }

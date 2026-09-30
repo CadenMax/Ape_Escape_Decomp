@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -46,21 +47,13 @@ typedef struct PathNode {
     s16 unkE;
 } PathNode;
 
-typedef struct StructB4E24 {
-    u8 unk0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    u8 unk16[0xA];
-} StructB4E24;
-
 typedef struct StructEC410 {
     u8 unk0[0x821C];
     PathNode *unk821C;
 } StructEC410;
 
 extern StructEC410 D_800EC410;
-extern StructB4E24 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void func_8008AB4C(Struct8008A9FC *, Vec3s16 *, s16);
 extern void func_8008AC90(Struct8008A9FC *, Vec3s16 *, s16);
@@ -105,9 +98,9 @@ s32 func_800893A4(Struct8008A9FC *arg0, s16 arg1) {
     func_8008AC90(arg0, &sp10, arg1);
 
     if (arg0->unkE >= 0) {
-        D_800B4E24[arg0->unkE].unk10 = nx;
-        D_800B4E24[arg0->unkE].unk12 = ny;
-        D_800B4E24[arg0->unkE].unk14 = nz;
+        D_800B4E24[arg0->unkE].posX = nx;
+        D_800B4E24[arg0->unkE].posY = ny;
+        D_800B4E24[arg0->unkE].posZ = nz;
         func_8008B140(arg0);
     }
 

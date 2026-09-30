@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Unk800EC410 {
     s8 pad0[8];
@@ -22,14 +23,8 @@ typedef struct UnkArg {
     s16 unk10;
 } UnkArg;
 
-typedef struct UnkEnt {
-    s8 pad0[0x18];
-    s16 unk18;
-    s8 pad_1A[6];
-} UnkEnt;
-
 extern Unk800EC410 *D_800EC410[];
-extern UnkEnt *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Unk800EC410 *);
 

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Unk8008F3E8_Obj {
     s16 unk0;
@@ -8,28 +9,13 @@ typedef struct Unk8008F3E8_Obj {
     s16 unk8;
 } Unk8008F3E8_Obj;
 
-typedef struct Unk8008F3E8_Inner {
-    u32 unk0;
-} Unk8008F3E8_Inner;
-
-typedef struct Unk8008F3E8_Ent {
-    Unk8008F3E8_Inner *unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-} Unk8008F3E8_Ent;
-
 typedef struct Vec3s {
     s16 x;
     s16 y;
     s16 z;
 } Vec3s;
 
-extern Unk8008F3E8_Ent *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern void func_8002FCE0(Vec3s *, s32);
 
 s32 func_8008F3E8(Unk8008F3E8_Obj *arg0, s32 arg1) {
@@ -37,7 +23,7 @@ s32 func_8008F3E8(Unk8008F3E8_Obj *arg0, s32 arg1) {
     s32 kind;
     s32 val;
 
-    kind = D_800B4E24[arg1].unk0->unk0 & 0xF;
+    kind = *D_800B4E24[arg1].model & 0xF;
     if (kind != 3) {
         return 0;
     }
@@ -78,6 +64,6 @@ s32 func_8008F3E8(Unk8008F3E8_Obj *arg0, s32 arg1) {
     default:
         return 0;
     }
-    func_8002FCE0(&sp10, D_800B4E24[arg1].unk1C);
+    func_8002FCE0(&sp10, D_800B4E24[arg1].mtx);
     return 0;
 }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Sub38 {
     s16 unk0;
@@ -11,16 +12,6 @@ typedef struct Sub38 {
     s16 unkE;
     s16 pad[0x14];
 } Sub38;
-
-typedef struct Sub20 {
-    s8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    s32 unk18;
-    s32 unk1C;
-} Sub20;
 
 typedef struct MyActor {
     s8 pad0[4];
@@ -45,7 +36,7 @@ typedef struct Vec6 {
 } Vec6;
 
 extern u8 D_800EC410[];
-extern Sub20 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern s32 D_800EC2CC;
 extern void func_80087C0C(s32, s32, s32, Sub38 *);
 extern void func_80091E04(s32, Vec6 *, s32);
@@ -66,9 +57,9 @@ s32 func_8013F240(MyActor *arg0, s32 arg1) {
     sp->unk2 += ap->unk2 - arg0->unkE;
     sp->unk4 += ap->unk4 - arg0->unk10;
     if (sp->unkE >= 0) {
-        D_800B4E24[sp->unkE].unk10 += ap->unk0 - arg0->unkC;
-        D_800B4E24[sp->unkE].unk12 += ap->unk2 - arg0->unkE;
-        D_800B4E24[sp->unkE].unk14 += ap->unk4 - arg0->unk10;
+        D_800B4E24[sp->unkE].posX += ap->unk0 - arg0->unkC;
+        D_800B4E24[sp->unkE].posY += ap->unk2 - arg0->unkE;
+        D_800B4E24[sp->unkE].posZ += ap->unk4 - arg0->unk10;
     }
     func_80087C0C(0xB2, arg0->unk14, 0x1000, sp);
     var = 3;

@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct Unk800B4E24Entry {
-    u32 *unk00;
-    s32 unk04[7];
-} Unk800B4E24Entry;
+#include "roommodel.h"
 
 typedef struct SubStruct {
     s32 unk00[23];
@@ -26,7 +22,7 @@ typedef struct Unk800EC060 {
     s32 unk2C;
 } Unk800EC060;
 
-extern Unk800B4E24Entry *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Unk800EC410 D_800EC410;
 extern Unk800EC060 D_800EC060;
 extern s32 D_8013C4FC;
@@ -49,15 +45,15 @@ extern void func_80028D50(void *);
 
 void func_80137950(s32 arg0, u8 *arg1) {
     s32 i;
-    Unk800B4E24Entry *e;
+    RoomModel *e;
     u32 *p;
 
     if (arg1 != 0) {
         i = D_800EC410.unk8288 - 1;
         if (i >= 0) {
-            e = (Unk800B4E24Entry *)((i * sizeof(Unk800B4E24Entry)) + (u32)D_800B4E24);
+            e = (RoomModel *)((i * sizeof(RoomModel)) + (u32)D_800B4E24);
             do {
-                p = e->unk00;
+                p = e->model;
                 e--;
                 *p = (*p & 0xFFF0FFFF) | (arg1[i] << 16);
                 i--;

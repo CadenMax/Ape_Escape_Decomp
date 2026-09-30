@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Thing {
     u16 unk0;
@@ -28,12 +29,6 @@ typedef struct Arg {
     s16 unk16;
 } Arg;
 
-typedef struct Tbl {
-    u8 pad0[0x16];
-    u16 unk16;
-    u8 pad18[8];
-} Tbl;
-
 typedef struct Big {
     u8 pad0[0x8214];
     Thing *unk8214;
@@ -41,7 +36,7 @@ typedef struct Big {
 
 extern Big D_800EC410;
 extern s16 D_800EC2F8;
-extern Tbl *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern s32 func_80094F3C(Thing *);
 extern void Sound_PlaySEAt_80087AF8(s32, Thing *);
@@ -175,11 +170,11 @@ s32 func_80094930(Arg *a) {
     a->unk6 = 0;
     a->unk2 = a->unk14;
     if (a->unk8 == 0 && e->unkE >= 0) {
-        D_800B4E24[e->unkE].unk16 = 0;
+        D_800B4E24[e->unkE].areaMask = 0;
     }
     if (a->unk14 == 1) {
         if (e->unkE >= 0) {
-            D_800B4E24[e->unkE].unk16 = 0xFFFF;
+            D_800B4E24[e->unkE].areaMask = 0xFFFF;
         }
         e->unk18 = (e->unk18 & 0xFFF0) | 2;
     }

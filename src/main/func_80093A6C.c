@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct Item {
     s16 unk0;
@@ -34,14 +35,6 @@ typedef struct Node {
     s16 unk12;
 } Node;
 
-typedef struct Unk4E24 {
-    s32 *unk0;
-    s16 unk4[0xA];
-    s16 unk18;
-    s16 unk1A;
-    s32 unk1C;
-} Unk4E24;
-
 typedef struct UnkEC410 {
     u8 unk0[0x812E];
     u16 unk812E;
@@ -50,7 +43,7 @@ typedef struct UnkEC410 {
 } UnkEC410;
 
 extern UnkEC410 D_800EC410;
-extern Unk4E24 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -170,8 +163,8 @@ s32 func_80093A6C(Node *arg0) {
             arg0->unk8 /= 2;
         }
     check:
-        if ((*D_800B4E24[item->unkE].unk0 & 0xF) == 3) {
-            func_800147F0(&sp10, D_800B4E24[item->unkE].unk1C);
+        if ((*D_800B4E24[item->unkE].model & 0xF) == 3) {
+            func_800147F0(&sp10, D_800B4E24[item->unkE].mtx);
         }
         break;
     case 3:

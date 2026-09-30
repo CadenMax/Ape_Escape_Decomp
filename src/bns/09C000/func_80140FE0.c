@@ -1,13 +1,13 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 typedef struct { s16 x,y,z,p6,height,pA,pC,index; char pad[0x32 - 0x10]; s16 phase; char tail[4]; } Entry;
 typedef struct { s16 p0,state,index,timer,start,end,value; } Actor;
 typedef struct { char pad[0x8214]; Entry* entries; } Engine;
-typedef struct { char pad[0x16]; s16 state; char tail[8]; } Item;
 extern Engine D_800EC410;
 extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8, D_801434C0, D_801434C4;
-extern Item* D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern void func_801402D8(Entry*);
 extern void func_801402F8(void);
 extern void func_8007B3D4(s32);
@@ -38,7 +38,7 @@ s32 func_80140FE0(Actor* actor) {
     case 3:
         if (actor->end != entry->phase) break;
         actor->state=4;
-        if (entry->index >= 0) D_800B4E24[entry->index].state=0;
+        if (entry->index >= 0) D_800B4E24[entry->index].areaMask=0;
         func_801402D8(entry);
         actor->timer=60;
         break;

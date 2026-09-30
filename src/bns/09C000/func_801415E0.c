@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     s8 pad0[0xE];
@@ -19,12 +20,6 @@ typedef struct Ctrl {
     s8 padC[8];
     s32 unk14;
 } Ctrl;
-
-typedef struct Ent {
-    s8 pad0[0x16];
-    s16 unk16;
-    s8 pad18[8];
-} Ent;
 
 typedef struct Arg {
     s16 unk0;
@@ -54,7 +49,7 @@ extern Snd D_801434C4;
 extern s16 D_801434CC;
 extern s16 D_801434CE;
 extern s16 D_801434D0;
-extern Ent *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 extern s32 func_8005DCA8(Glob *);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -109,7 +104,7 @@ s32 func_801415E0(Arg *arg0) {
             obj = &D_800EC410.unk8214[arg0->unkA];
             e = obj->unkE;
             if (e >= 0) {
-                D_800B4E24[e].unk16 = 0;
+                D_800B4E24[e].areaMask = 0;
                 Effect_Spawn_80069918(0x102, obj);
                 Sound_PlaySE_800878D0(0x4D);
                 Sound_PlaySE_800878D0(0x5F);

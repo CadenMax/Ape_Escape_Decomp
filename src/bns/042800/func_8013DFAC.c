@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct Obj {
     /* 0x00 */ s16 unk00;
@@ -14,14 +15,6 @@ typedef struct Obj {
     /* 0x12 */ u16 unk12;
     /* 0x14 */ u8 unk14[0x24];
 } Obj;
-
-typedef struct Node {
-    /* 0x00 */ u8 unk00[0x12];
-    /* 0x12 */ u16 unk12;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ u8 unk18[8];
-} Node;
 
 typedef struct Actor {
     /* 0x00 */ s16 unk00;
@@ -40,7 +33,7 @@ typedef struct Table {
     /* 0x8214 */ Obj *unk8214;
 } Table;
 
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Table D_800EC410;
 extern Player D_800EC2A0_player;
 extern void func_8008FD10(s16, Actor *);
@@ -62,7 +55,7 @@ s32 func_8013DFAC(Actor *arg0) {
             obj->unk02 >= D_800EC2A0_player.posY) {
             idx = obj->unk0E;
             if (idx >= 0) {
-                D_800B4E24[idx].unk16 = 0;
+                D_800B4E24[idx].areaMask = 0;
             }
         }
         break;
@@ -76,14 +69,14 @@ s32 func_8013DFAC(Actor *arg0) {
             arg0->unk02 = 2;
             idx = obj->unk0E;
             if (idx >= 0) {
-                D_800B4E24[idx].unk16 = 0;
+                D_800B4E24[idx].areaMask = 0;
             }
             obj->unk12 = obj->unk12 & 0xF0FF;
         } else {
             idx2 = obj->unk0E;
             obj->unk02 = (s16)(obj->unk02 + 0x20);
             if (idx2 >= 0) {
-                D_800B4E24[idx2].unk12 += 0x20;
+                D_800B4E24[idx2].posY += 0x20;
             }
         }
         break;

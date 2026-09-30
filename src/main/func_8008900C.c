@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -38,16 +39,7 @@ typedef struct Struct8008900C {
     s16 unk36;
 } Struct8008900C;
 
-typedef struct Struct4E24 {
-    s8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    s8 pad18[0x8];
-} Struct4E24;
-
-extern Struct4E24 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern s32 D_800B3448;
 extern Player D_800EC2A0_player;
 extern struct StructEC410 {
@@ -74,7 +66,7 @@ s32 func_8008900C(Struct8008900C *arg0, s16 arg1) {
 
     if (arg0->unk2 >= 0xC01) {
         if (arg0->unkE >= 0) {
-            D_800B4E24[arg0->unkE].unk16 = 0;
+            D_800B4E24[arg0->unkE].areaMask = 0;
         }
         arg0->unk18 = (arg0->unk18 & 0x8000) | 1;
         return 0;
@@ -137,9 +129,9 @@ s32 func_8008900C(Struct8008900C *arg0, s16 arg1) {
     }
 
     if (arg0->unkE >= 0) {
-        D_800B4E24[arg0->unkE].unk10 += sp10.x;
-        D_800B4E24[arg0->unkE].unk12 += sp10.y;
-        D_800B4E24[arg0->unkE].unk14 += sp10.z;
+        D_800B4E24[arg0->unkE].posX += sp10.x;
+        D_800B4E24[arg0->unkE].posY += sp10.y;
+        D_800B4E24[arg0->unkE].posZ += sp10.z;
     }
     func_8008AB4C(arg0, &sp10, arg1);
     arg0->unk0 += sp10.x;

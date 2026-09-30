@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Unk56 {
     s16 unk0;
@@ -19,12 +20,6 @@ typedef struct Unk24 {
     u8  padE[0x8];
     s16 unk16;
 } Unk24;
-
-typedef struct Unk32 {
-    u8  pad0[0x12];
-    s16 unk12;
-    u8  pad14[0xC];
-} Unk32;
 
 typedef struct GlobalTable {
     u8 pad0[0x8214];
@@ -49,7 +44,7 @@ typedef struct Ctrl {
 } Ctrl;
 
 extern GlobalTable D_800EC410;
-extern Unk32 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern s16 D_80141B3C;
 
 extern s16 func_800879B8(s32, s32);
@@ -126,13 +121,13 @@ s32 func_801400C4(Ctrl *p) {
     sp->unk26 = p->unk14 + p->unk10 * p->unk12;
     sp->unkC = 0;
     if (idx >= 0) {
-        D_800B4E24[idx].unk12 = p->unk14 + p->unk10 * p->unk12;
+        D_800B4E24[idx].posY = p->unk14 + p->unk10 * p->unk12;
     }
     if (p->unk16 >= 0) {
         ep = &D_800EC410.unk8228[p->unk16];
         idx = ep->unkC;
         if (idx >= 0) {
-            D_800B4E24[idx].unk12 = ep->unk8 + p->unk10 * p->unk12;
+            D_800B4E24[idx].posY = ep->unk8 + p->unk10 * p->unk12;
         }
     }
     return 0;

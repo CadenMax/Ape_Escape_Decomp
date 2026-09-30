@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "roommodel.h"
 
 typedef struct Vec8 {
     s16 unk0;
@@ -36,19 +37,6 @@ typedef struct Unk8005815CSub {
     s16 unk26;
 } Unk8005815CSub;
 
-typedef struct Model {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    s32 unk18;
-    void *unk1C;
-} Model;
-
 typedef struct Struct932A8 {
     s16 unk0;
     s16 unk2;
@@ -61,7 +49,7 @@ typedef struct Struct932A8 {
     s16 unk10;
 } Struct932A8;
 
-extern Model *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 
 extern void func_8002FCE0(Vec8 *, void *);
@@ -93,17 +81,17 @@ s32 func_800932A8(Struct932A8 *arg0) {
     sp10.unk4 = 0;
     sp10.unk0 = 0;
     sp10.unk2 = arg0->unk6;
-    func_8002FCE0(&sp10, D_800B4E24[arg0->unkC].unk1C);
+    func_8002FCE0(&sp10, (MATRIX *)D_800B4E24[arg0->unkC].mtx);
 
-    if (D_800B4E24[arg0->unkC].unk12 < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
+    if (D_800B4E24[arg0->unkC].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
-    if (D_800EC2A0_player.posY < D_800B4E24[arg0->unkC].unk12) {
+    if (D_800EC2A0_player.posY < D_800B4E24[arg0->unkC].posY) {
         return 0;
     }
 
-    sp28.x = D_800B4E24[arg0->unkC].unk10;
-    sp28.z = D_800B4E24[arg0->unkC].unk14;
+    sp28.x = D_800B4E24[arg0->unkC].posX;
+    sp28.z = D_800B4E24[arg0->unkC].posZ;
     sp30.x = D_800EC2A0_player.posX;
     sp30.z = D_800EC2A0_player.posZ;
     if (func_800934D8(&sp28, &sp30, -arg0->unk6, &sp18) > arg0->unk10) {
@@ -112,14 +100,14 @@ s32 func_800932A8(Struct932A8 *arg0) {
 
     if (sp18.d < arg0->unkE) {
         sp10.unk0 = D_800EC2A0_player.posX - sp18.x;
-        sp10.unk2 = D_800EC2A0_player.posY - D_800B4E24[arg0->unkC].unk12;
+        sp10.unk2 = D_800EC2A0_player.posY - D_800B4E24[arg0->unkC].posY;
         sp10.unk4 = D_800EC2A0_player.posZ - sp18.z;
         func_80030200(&sp10, &sp10);
         p = func_80072280();
         if (p != 0) {
             p->unk18 = sp10;
             p->unk0 = sp18.x;
-            p->unk4 = D_800B4E24[arg0->unkC].unk12;
+            p->unk4 = D_800B4E24[arg0->unkC].posY;
             p->unk8 = sp18.z;
             p->unk20 = arg0->unkE;
             p->unk24 = 1;

@@ -1,18 +1,15 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
-    char pad[0x20];
-} Obj20;
-
-typedef struct {
-    Obj20 *unk00;
+    RoomModel *unk00;
     s8 pad04[6];
     u8 unk0A;
     s8 pad0B[0x19];
     char unk24[8];
 } Ent;
 
-extern Obj20 *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern u8 D_801443A4[];
 extern char D_801443B0[][8];
 extern Ent D_80145458[];

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct {
     short x, y, z;
@@ -24,17 +25,11 @@ typedef struct {
 } Engine;
 
 typedef struct {
-    unsigned char pad0[0x14];
-    short z;
-    unsigned char pad16[0xA];
-} Link;
-
-typedef struct {
     short field0, state, object, counter, entry, fieldA, offsetZ, value;
 } Task;
 
 extern Engine D_800EC410;
-extern Link *D_800B4E24;
+extern RoomModel *D_800B4E24;
 
 int func_80142840(Task *task)
 {
@@ -50,7 +45,7 @@ int func_80142840(Task *task)
         object->field2E = task->value;
         object->savedZ = object->z;
         if (object->link >= 0) {
-            D_800B4E24[object->link].z = object->z;
+            D_800B4E24[object->link].posZ = object->z;
         }
     } else {
         task->state = 0;

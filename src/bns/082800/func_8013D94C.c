@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roommodel.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -15,14 +16,6 @@ typedef struct AnimCtx {
     u8 pad0[0x821C];
     Anim *anims;
 } AnimCtx;
-
-typedef struct Node {
-    u8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    u8 pad16[0xA];
-} Node;
 
 typedef struct Obj {
     s16 unk0;
@@ -42,12 +35,12 @@ typedef struct Obj {
 } Obj;
 
 extern AnimCtx D_800EC410;
-extern Node *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern s16 func_80088ACC(Obj *);
 
 s32 func_8013D94C(Obj *arg0) {
     Anim *anim;
-    Node *node;
+    RoomModel *node;
     s16 t;
     s16 idx;
     s32 denom;
@@ -69,9 +62,9 @@ s32 func_8013D94C(Obj *arg0) {
 
     if (idx >= 0) {
         node = D_800B4E24;
-        node[idx].unk10 = nx;
-        node[arg0->unkE].unk12 = ny;
-        node[arg0->unkE].unk14 = nz;
+        node[idx].posX = nx;
+        node[arg0->unkE].posY = ny;
+        node[arg0->unkE].posZ = nz;
     }
 
     arg0->unk4 = nz;

@@ -1,10 +1,5 @@
 #include "ctx.h"
-
-typedef struct Elem {
-    s8 pad0[0x16];
-    s16 unk16;
-    s8 pad18[0x8];
-} Elem;
+#include "roommodel.h"
 
 typedef struct Ent {
     s8 pad0[0xE];
@@ -33,7 +28,7 @@ typedef struct Arg {
     s16 unk14;
 } Arg;
 
-extern Elem *D_800B4E24;
+extern RoomModel *D_800B4E24;
 extern Global D_800F4410;
 
 s32 func_8014087C(Arg *arg0) {
@@ -63,7 +58,7 @@ s32 func_8014087C(Arg *arg0) {
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
             temp = e->unkE + i;
             e->unkE = temp;
-            D_800B4E24[temp].unk16 = 0;
+            D_800B4E24[temp].areaMask = 0;
         }
     }
     arg0->unk2 = 0;
