@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "card.h"
 
 typedef struct {
     s16 unk0;
@@ -11,10 +12,10 @@ typedef struct {
 } Struct800E3940;
 
 extern Struct800E3940 D_800E3940_card;
-extern u8 D_800E1940_cardFile[];
+extern CardFile D_800E1940_cardFile;
 extern char D_800A38D0_cardSysName[];
 extern char D_800A38E0_cardPktName[];
-extern void Card_ClearSlots_80010720(u8 *arg0);
+extern void Card_ClearSlots_80010720(CardFile *arg0);
 extern s32 func_80021EE8(s32 arg0, s32 *arg1, s32 *arg2);
 extern void func_80020F04(s32 arg0);
 extern void func_80020B80(s32 arg0);
@@ -33,7 +34,7 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
 
     switch (op) {
     case 7:
-        Card_ClearSlots_80010720(D_800E1940_cardFile);
+        Card_ClearSlots_80010720(&D_800E1940_cardFile);
         break;
     case 0:
     case 10:
@@ -53,15 +54,15 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
         }
         break;
     case 1:
-        Card_ClearSlots_80010720(D_800E1940_cardFile);
+        Card_ClearSlots_80010720(&D_800E1940_cardFile);
         D_800E3940_card.unk4 = op;
         D_800E3940_card.unk0 = 1;
-        func_800217C8(0, D_800A38D0_cardSysName, D_800E1940_cardFile, 0, 0x2000);
+        func_800217C8(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x2000);
         break;
     case 12:
         D_800E3940_card.unk4 = op;
         D_800E3940_card.unk0 = 1;
-        func_800217C8(0, D_800A38E0_cardPktName, D_800E1940_cardFile, 0, 0x180);
+        func_800217C8(0, D_800A38E0_cardPktName, &D_800E1940_cardFile, 0, 0x180);
         break;
     case 5:
         func_80021EE8(0, &info, &info2);
@@ -91,14 +92,14 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
             return -1;
         }
         Card_BuildHeader_8001088C();
-        func_80021A20(0, D_800A38D0_cardSysName, D_800E1940_cardFile, 0, 0x100);
+        func_80021A20(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x100);
         break;
     case 2:
         func_80021EE8(0, &info, &info2);
         D_800E3940_card.unk4 = op;
         D_800E3940_card.unk0 = 1;
         Card_BuildHeader_8001088C();
-        func_80021A20(0, D_800A38D0_cardSysName, D_800E1940_cardFile, 0, 0x2000);
+        func_80021A20(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x2000);
         break;
     case 13:
         func_80021EE8(0, &info, &info2);

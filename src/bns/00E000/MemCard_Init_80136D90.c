@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 
 typedef struct SourceEntry {
     u16 offset;
@@ -15,15 +16,7 @@ typedef struct Model {
     char data[32];
 } Model;
 
-typedef struct Context {
-    char pad0[0x1C];
-    s32 flag;
-    char pad20[4];
-    s32 x, y, z;
-} Context;
-
 extern Model *D_8013B234_models;
-extern Context D_800EC060_roomGrid;
 extern char D_800E7980_viewMatrix[];
 extern s32 D_8013AF98_spinAngle, D_8013AF9C_spinSpeed;
 extern s16 D_8013AF92_caller, D_8013AF8E_fadeState, D_8013AF90_fadeLevel;
@@ -51,10 +44,10 @@ s32 MemCard_Init_80136D90(void) {
     }
     func_8002FB10(0xA4);
     Light_SetMode_80015D78(0, 0, 0, 0);
-    D_800EC060_roomGrid.x = 0;
-    D_800EC060_roomGrid.y = 4096;
-    D_800EC060_roomGrid.z = 4096;
-    D_800EC060_roomGrid.flag = 0;
+    D_800EC060_roomGrid.fogScale = 0;
+    D_800EC060_roomGrid.fogStart = 4096;
+    D_800EC060_roomGrid.unk2C = 4096;
+    *(s32 *)&D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
     Matrix_Identity_8004639C(D_800E7980_viewMatrix);
     D_8013AF98_spinAngle = 0;

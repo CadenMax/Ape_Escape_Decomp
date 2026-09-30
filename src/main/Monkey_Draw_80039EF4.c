@@ -2,19 +2,6 @@
 #include "monkey.h"
 #include "game.h"
 
-typedef struct Slot {
-    u16 unk0;
-    u16 unk2;
-    u8 pad4[4];
-} Slot;
-
-typedef struct Struct4DB0 {
-    u16 unk0;
-    u8 pad2[0x1C - 0x2];
-    Slot unk1C[8];
-    u8 pad5C[0x88 - 0x5C];
-} Struct4DB0;
-
 typedef struct Tbl {
     s16 unk0;
     s16 unk2;
@@ -26,7 +13,7 @@ typedef struct Snd {
 } Snd;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Struct4DB0 *D_800B4DB0_monParams;
+extern MonParams *D_800B4DB0_monParams;
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 extern Tbl D_800AEC94_monkeyAttackSlots[];
@@ -92,7 +79,7 @@ void Monkey_Draw_80039EF4(void) {
             Monkey_UpdateLamp_80039C58();
             a = (u8 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             Model_DrawWithClut_80017DB4(a + 0x10, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey,
-                          D_800B4DC8_curMonkey->lampTex + D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk0);
+                          D_800B4DC8_curMonkey->lampTex + D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant);
         }
         if (D_800EC410_game.room == 0x46) {
             Monkey_DrawAttached_80039E70(&D_800F4770);
@@ -114,7 +101,7 @@ void Monkey_Draw_80039EF4(void) {
         }
         if (D_800B4DC8_curMonkey->action != 0x1E && D_800B4DC8_curMonkey->action != 0x20) {
             for (i = 0; i < 8; i++) {
-                if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk1C[i].unk2 != 0) {
+                if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[i].count != 0) {
                     k = D_800AEC94_monkeyAttackSlots[i].unk2;
                     if (k != -1) {
                         Monkey_DrawAttached_80039E70(&D_800F46F0_monkeyAttachModels[k]);
@@ -123,7 +110,7 @@ void Monkey_Draw_80039EF4(void) {
             }
         }
         if (func_80033A0C() == 0 && D_800B4DC8_curMonkey->lod != 3) {
-            Monkey_DrawAttached_80039E70(&D_800F46F0_monkeyAttachModels[D_800AECD8_variantAttachModel[D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk0 >> 6]]);
+            Monkey_DrawAttached_80039E70(&D_800F46F0_monkeyAttachModels[D_800AECD8_variantAttachModel[D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant >> 6]]);
         }
     }
 }

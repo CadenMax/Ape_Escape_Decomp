@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "card.h"
 #include "game.h"
 #include "tag24.h"
 
@@ -38,12 +39,6 @@ typedef struct {
 } TexEnt;
 
 typedef struct {
-    u8 unk00[0x180];
-    s16 unk180;
-    u8 unk182[0x61E];
-} Entity;
-
-typedef struct {
     u8 unk0[0xA];
     s16 unkA;
     u8 unkC[0x78 - 0xC];
@@ -51,7 +46,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern TexEnt D_8013AFD4_fileScreenTex[];
-extern Entity D_800E1940_cardFile[];
+extern CardFile D_800E1940_cardFile;
 extern Entry D_8013B238_slotInfo[];
 extern s16 D_8013AF7A_actionCursor;
 extern s16 D_8013AF7C_choosingSlot;
@@ -81,7 +76,7 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
 
     MemCard_DrawActionList_8013FC5C(D_8013AF7A_actionCursor, D_8013B010_actionEnabled);
     for (i = 0; i < 4; i++) {
-        if (D_800E1940_cardFile[i].unk180 < 0) {
+        if (D_800E1940_cardFile.slot[i].room < 0) {
             MemCard_DrawEmptySlot_80140124(i);
         } else {
             MemCard_DrawSlotInfo_80138DD8(0, i);
@@ -105,7 +100,7 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
         MemCard_DrawSlotCursor_80139588(0x60, D_800E3946_cardSlot * 48 + 0x18);
     }
     for (i = 0; i < 4; i++) {
-        if (D_8013B238_slotInfo[i].unkA >= 0 && D_800E1940_cardFile[i].unk180 >= 0) {
+        if (D_8013B238_slotInfo[i].unkA >= 0 && D_800E1940_cardFile.slot[i].room >= 0) {
             P->len = 9;
             P->code = 0x2D;
             P->clut = D_8013AFD4_fileScreenTex[i + 0xB].clut;

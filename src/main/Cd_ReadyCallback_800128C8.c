@@ -1,16 +1,7 @@
 #include "ctx.h"
+#include "cd.h"
 
-typedef struct Unk800E3950 {
-    s32 unk0;
-    s8 pad4[0x48];
-    s32 unk4C;
-    s8 pad50[0x8];
-    s8 *unk58;
-    s8 pad5C[0x4];
-    s32 unk60;
-} Unk800E3950;
-
-extern Unk800E3950 D_800E3950_cd;
+extern CdManager D_800E3950_cd;
 extern u8 D_800A42B0_strCdGetSectorError[];
 
 extern void func_80024488(s32, s32);
@@ -23,16 +14,16 @@ void Cd_ReadyCallback_800128C8(s32 status) {
 
     mode = status & 0xFF;
     if (mode == 1) {
-        func_80024488(D_800E3950_cd.unk4C, 0x200);
-        left = D_800E3950_cd.unk60 - 1;
-        D_800E3950_cd.unk4C += 0x800;
-        D_800E3950_cd.unk60 = left;
+        func_80024488(D_800E3950_cd.readPtr, 0x200);
+        left = D_800E3950_cd.readLeft - 1;
+        D_800E3950_cd.readPtr += 0x800;
+        D_800E3950_cd.readLeft = left;
         if (left <= 0) {
             func_80024098(0);
-            if (D_800E3950_cd.unk58 != 0) {
-                *D_800E3950_cd.unk58 = mode;
+            if (D_800E3950_cd.readFlag != 0) {
+                *D_800E3950_cd.readFlag = mode;
             }
-            D_800E3950_cd.unk0 = 0x50000;
+            D_800E3950_cd.state = 0x50000;
         }
     } else {
         func_800A3800(D_800A42B0_strCdGetSectorError);

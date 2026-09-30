@@ -14,16 +14,11 @@ typedef struct SpuRegs {
     u16 unk19A;
 } SpuRegs;
 
-typedef struct Prog {
-    u8 pad0[4];
-    u8 unk4;
-} Prog;
-
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndCtl D_80170F00_sndCtl;
 extern SpuRegs *D_8016F3F4_spuRegs;
 extern u8 *D_8016F3D4_sndSeqData;
-extern Prog *D_80170F4C_sndChannel;
+extern SndChannel *D_80170F4C_sndChannel;
 
 extern void Snd_TickLock_80127004(s32);
 extern void Snd_FreeVoices_8012612C(void);
@@ -102,7 +97,7 @@ void Snd_Tick_80121778(void) {
                         case 10:
                             if (c->mono != 0) {
                                 if (p->playing != 0) {
-                                    D_80170F4C_sndChannel->unk4 = D_8016F3D4_sndSeqData[p->pos + 2];
+                                    D_80170F4C_sndChannel->pan = D_8016F3D4_sndSeqData[p->pos + 2];
                                     p->pos += 3;
                                 } else {
                                     p->pos += 6;

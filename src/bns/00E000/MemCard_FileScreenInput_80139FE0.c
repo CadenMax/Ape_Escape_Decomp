@@ -1,11 +1,6 @@
 #include "ctx.h"
+#include "card.h"
 #include "pad.h"
-
-typedef struct {
-    u8 unk00[0x180];
-    s16 unk180;
-    u8 unk182[0x61E];
-} Entity;
 
 
 typedef struct {
@@ -18,7 +13,7 @@ typedef struct {
 extern Pad D_800E53E0_pad;
 extern MenuState D_800E3940_card;
 extern s16 D_800E3946_cardSlot;
-extern Entity D_800E1940_cardFile[];
+extern CardFile D_800E1940_cardFile;
 extern s32 D_800E5548_padRepeat;
 extern s16 D_8013AF7A_actionCursor;
 extern s16 D_8013AF7C_choosingSlot;
@@ -102,7 +97,7 @@ s32 MemCard_FileScreenInput_80139FE0(void) {
     if (MemCard_ConfirmPressed_8013A418() != 0) {
         if (D_8013AF7A_actionCursor == 1) {
             Sound_PlaySE_800878D0(3);
-            if (D_800E1940_cardFile[D_800E3946_cardSlot].unk180 >= 0) {
+            if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room >= 0) {
                 sfx = 0xD;
             } else if (D_8013AF8C_unformatted != 0) {
                 sfx = 4;
@@ -111,19 +106,19 @@ s32 MemCard_FileScreenInput_80139FE0(void) {
                 sfx = 6;
             }
         } else if (D_8013AF7A_actionCursor == 2) {
-            if (D_800E1940_cardFile[D_800E3946_cardSlot].unk180 < 0) {
+            if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room < 0) {
                 goto bad;
             }
             Sound_PlaySE_800878D0(3);
             sfx = 5;
         } else if (D_8013AF7A_actionCursor == 3) {
-            if (D_800E1940_cardFile[D_800E3946_cardSlot].unk180 < 0) {
+            if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room < 0) {
                 goto bad;
             }
             Sound_PlaySE_800878D0(3);
             sfx = 0xF;
         } else if (D_8013AF7A_actionCursor == 4) {
-            if (D_800E1940_cardFile[D_800E3946_cardSlot].unk180 < 0) {
+            if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room < 0) {
                 goto bad;
             }
             Sound_PlaySE_800878D0(3);

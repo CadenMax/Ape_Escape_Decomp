@@ -1,0 +1,71 @@
+#ifndef CARD_H
+#define CARD_H
+
+// The memory-card SYS file buffer D_800E1940_cardFile: one 0x2000-byte card block,
+// read and written whole by Card_Request_80010000 (ops 1, 2, 5). It holds the standard
+// PS1 file header (Card_BuildHeader_8001088C) and four save slots. Each slot is a copy
+// of the save record D_800E00D8_save: Save_Load_80095F60 copies slot D_800E3946_cardSlot
+// into it and Card_StoreSave_8001078C copies it back. The PKT file (op 12, 0x180 bytes)
+// is read into the same buffer. An absolute alias stays as it is:
+// D_800E1A40_cardFileIconFrame2 = hdr.icon[1]. Evidence: docs/memory-card.md, docs/engine.md.
+
+typedef struct CardClut {
+    s32 d[8];               // 16 BGR555 colours
+} CardClut;
+
+typedef struct CardIcon {
+    s32 d[32];              // one 16x16 4-bit icon frame
+} CardIcon;
+
+// The 0x180-byte file header (the PS1 BIOS format).
+typedef struct CardHeader {
+    u8 magic[2];            // 0x00 'S' 'C'
+    u8 iconFlag;            // 0x02 0x11 = one icon frame
+    u8 blocks;              // 0x03 blocks used (1; 3 in Card_BuildProtoHeader_80010A10)
+    u8 title[0x40];         // 0x04 SJIS title (D_800A39D8_cardTitle, "Ape Escape")
+    u8 reserved44[12];      // 0x44 zeroed
+    u16 mcIconCount;        // 0x50 PocketStation MC icon count (1)
+    u8 pocketId[4];         // 0x52 PocketStation id "CRD0"
+    u8 apIconCount[2];      // 0x56 PocketStation AP icon count (0)
+    s32 unk58;              // 0x58 zeroed
+    s32 unk5C;              // 0x5C zeroed
+    CardClut clut;          // 0x60 icon CLUT (D_800A6B90_cardIconClut)
+    CardIcon icon[2];       // 0x80 icon frames (D_800A6BB0_cardIconFrames, D_800A6C30_cardIconFrame2)
+} CardHeader;
+
+// One save slot: the layout of the save record D_800E00D8_save (0x7A0 bytes).
+typedef struct CardSlot {
+    s16 room;               // 0x000 room to resume in (Level_FirstRoom_8009772C); negative = empty slot
+    u16 lives;              // 0x002 low byte lives, high byte Game+0x8170 (Save_PackHeader_80095E24)
+    s32 gadgetsOwned;       // 0x004 Gadgets.owned
+    s32 gadgetButtons;      // 0x008 Gadgets.buttons (4 bytes)
+    u32 ammo;               // 0x00C held gadget << 16 | slingAmmoA << 8 | slingAmmoB
+    s32 unk10;              // 0x010 Game+0x815C << 8 | Game+0x815E
+    u32 options;            // 0x014 bit 0 stereo, bit 1 vibration, bits 16-23 / 24-31 the two volumes
+    u8 name[0x10];          // 0x018 slot name ("File1" ... by default)
+    u8 levelStatus[0x20];   // 0x028 D_800DFD30_levelStatus (+0x40 = level 0x18)
+    u8 monkeysCaught[0x20]; // 0x048 D_800DFD58_levelMonkeysCaught
+    u16 coinTable[0x80];    // 0x068 D_800DFC30_coinTable
+    s32 unk168[0x63];       // 0x168 cleared by Save_NewGame_80095A40
+    u8 roomMonkeyStates[0x2F0]; // 0x2F4 D_800DF8E0_roomMonkeyStates
+    s32 flags[0x20];        // 0x5E4 D_800DFD80_saveFlags
+    s32 trainingDone;       // 0x664 D_800DFE8C_trainingDone
+    s32 raceFlags;          // 0x668 D_800DFE90_raceFlags
+    s32 progressBytes[8];   // 0x66C D_800DFE98_progressBytes
+    s32 briefedEras;        // 0x68C D_800DFEB8_briefedEras
+    s32 bestTimes[0x20];    // 0x690 D_800DFE00_bestTimes
+    u16 gameOvers;          // 0x710 Game.gameOvers
+    u16 pad712;
+    u32 levelCursor;        // 0x714 selEra << 16 | selLevel (alias D_800E07EC_saveLevelCursor)
+    s32 seenCutscenes;      // 0x718 D_800DFEBC_seenCutscenes
+    u8 pad71C[0x78];
+    s32 unk794;             // 0x794 cleared by Save_NewGame_80095A40
+    u8 pad798[8];
+} CardSlot;
+
+typedef struct CardFile {
+    CardHeader hdr;         // 0x0000
+    CardSlot slot[4];       // 0x0180
+} CardFile;
+
+#endif

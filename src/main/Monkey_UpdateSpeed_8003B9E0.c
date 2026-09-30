@@ -1,15 +1,8 @@
 #include "ctx.h"
 #include "monkey.h"
 
-typedef struct {
-    u8 pad0[2];
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0x88 - 6];
-} Speed;
-
 extern Monkey *D_800B4DC8_curMonkey;
-extern Speed *D_800B4DB0_monParams;
+extern MonParams *D_800B4DB0_monParams;
 extern s32 D_800AEC40_monkeyClock;
 
 extern s32 Monkey_IsJumping_80033C54(void);
@@ -46,7 +39,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         m1->moveTime++;
         n1 = m1->moveLen;
         if (m1->moveTime >= n1) {
-            spd = D_800B4DB0_monParams[m1->id].unk4;
+            spd = D_800B4DB0_monParams[m1->id].speed2;
             m1->moveLen = 0;
             m1->moveTime = 0;
             m1->unk24C &= ~1;
@@ -54,7 +47,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
             d = n1 - m1->moveTime;
             d = d * d;
             nn = n1 * n1;
-            spd = D_800B4DB0_monParams[m1->id].unk4 + D_800B4DB0_monParams[m1->id].unk4 * (d << 2) / nn;
+            spd = D_800B4DB0_monParams[m1->id].speed2 + D_800B4DB0_monParams[m1->id].speed2 * (d << 2) / nn;
         }
         func_800A3820(&a, 0, 8);
         a.vx = D_800B4DC8_curMonkey->posX;
@@ -69,8 +62,8 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         goto apply;
     }
     if (m1->action == 0x3D) {
-        spd = D_800B4DB0_monParams[m1->id].unk4 * 6;
-        x = D_800B4DB0_monParams[m1->id].unk4 * 2 + m1->moveTime * 3;
+        spd = D_800B4DB0_monParams[m1->id].speed2 * 6;
+        x = D_800B4DB0_monParams[m1->id].speed2 * 2 + m1->moveTime * 3;
         if (x < spd) {
             spd = x;
         }
@@ -78,11 +71,11 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
     }
     if (m1->action == 0x3E) {
         n2 = m1->moveTime - 10;
-        spd = (m1->moveLen - n2) * D_800B4DB0_monParams[m1->id].unk4 / m1->moveLen;
+        spd = (m1->moveLen - n2) * D_800B4DB0_monParams[m1->id].speed2 / m1->moveLen;
         goto apply;
     }
     if (func_80033A0C() != 0) {
-        spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk4;
+        spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
     } else {
         m2 = D_800B4DC8_curMonkey;
         if (m2->action == 0x1E) {
@@ -91,9 +84,9 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
                 goto post;
             }
             if (m2->flags.b[3] & 1) {
-                spd = D_800B4DB0_monParams[m2->id].unk4 * 120 / 100;
+                spd = D_800B4DB0_monParams[m2->id].speed2 * 120 / 100;
             } else if (m2->flyTime < 0xB4) {
-                t16 = D_800B4DB0_monParams[m2->id].unk4;
+                t16 = D_800B4DB0_monParams[m2->id].speed2;
                 y = t16;
                 spd = y / 10;
             } else {
@@ -104,9 +97,9 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
             spd = func_8002FB70(D_800AEC40_monkeyClock * 6) * 50 / 4096 + 0xF0;
         } else if (m2->action == 0x1A || m2->action == 0x35) {
             if (func_80033A0C() != 0) {
-                spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk4 * 2;
+                spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2 * 2;
             } else {
-                spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk2 * 80 / 100;
+                spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed1 * 80 / 100;
             }
         } else if (m2->alerted == 1) {
             n3 = m2->targetDist;
@@ -115,20 +108,20 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
             }
             ang = (n3 << 12) / 2400;
             s = func_8002FC40(ang) < 0 ? 0 : func_8002FC40(ang);
-            t16 = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk4;
+            t16 = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
             spd = t16 + t16 / 2 * s / 4096;
         } else {
             spd = 0;
             if (m2->alerted == 0) {
-                spd = D_800B4DB0_monParams[m2->id].unk2;
+                spd = D_800B4DB0_monParams[m2->id].speed1;
             }
         }
     }
 post:
     if (Monkey_IsSwimming_80033C20() != 0) {
-        spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk2 * 2;
+        spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed1 * 2;
     } else if (D_800B4DC8_curMonkey->action == 9) {
-        t16 = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk4;
+        t16 = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
         spd = t16 / 2;
     }
     m3 = D_800B4DC8_curMonkey;

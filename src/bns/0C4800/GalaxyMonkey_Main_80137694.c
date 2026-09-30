@@ -1,15 +1,10 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "game.h"
 
 typedef struct Unk8 {
     u8 b[8];
 } Unk8;
-
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-} Cam;
 
 typedef struct {
     u8 pad0[0x22];
@@ -22,7 +17,6 @@ typedef struct {
 
 extern void GalaxyMonkey_VSyncCallback_801365E8(void);
 extern void D_8005CF54(void);
-extern Cam D_800EC060_roomGrid;
 extern Game D_800EC410_game;
 extern State D_8013F420_playState;
 extern u8 D_8013F024_loadList[];
@@ -77,8 +71,8 @@ void GalaxyMonkey_Main_80137694(void) {
     Effects_ClearPools_8006AA10();
     GalaxyMonkey_SetupPadActuators_8013628C(0, 0, 0);
     GalaxyMonkey_SetupPadActuators_8013628C(0, 1, 0x10);
-    D_800EC060_roomGrid.unk24 = 0;
-    D_800EC060_roomGrid.unk28 = 0x1000;
+    D_800EC060_roomGrid.fogScale = 0;
+    D_800EC060_roomGrid.fogStart = 0x1000;
     func_8002E540(0);
     Load_StartList_80011194(D_8013F024_loadList);
     while (Load_Poll_800116C0() >= 0) {

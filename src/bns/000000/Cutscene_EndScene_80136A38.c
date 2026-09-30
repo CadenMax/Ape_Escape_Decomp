@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "game.h"
 
 typedef struct {
@@ -8,28 +9,15 @@ typedef struct {
     u8 track;
 } CdlLOC;
 
-typedef struct Unk4 {
-    u8 unk0[4];
-} Unk4;
-
-typedef struct Struct800EC060 {
-    u8 unk0[0x1C];
-    Unk4 unk1C;
-    Unk4 unk20;
-    s32 unk24;
-    s32 unk28;
-} Struct800EC060;
-
 extern Game D_800EC410_game;
-extern Struct800EC060 D_800EC060_roomGrid;
 extern CdlLOC D_8013C1C0_end3StrPos;
 extern s32 D_8013C218_ringBuf;
 extern s32 D_8013C4F8_savedVSyncCallback;
 extern s32 D_8013C4FC_savedGeomScreen;
 extern s32 D_8013C500_savedDepthCue24;
 extern s32 D_8013C504_savedDepthCue28;
-extern Unk4 D_8013C508_savedBackColor;
-extern Unk4 D_8013C50C;
+extern RoomColour D_8013C508_savedBackColor;
+extern RoomColour D_8013C50C;
 
 extern void func_80026A70(void);
 extern s32 func_80025D84(CdlLOC *);
@@ -51,7 +39,7 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     CdlLOC a;
     CdlLOC b;
     s32 base;
-    Struct800EC060 *p;
+    RoomGrid *p;
 
     func_80026A70();
     if (D_800EC410_game.cutscene == 6 && arg0 == 0) {
@@ -82,10 +70,10 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     D_800EC410_game.db[0].primBase = (void *)0x801A8000; // the word after each OT
     D_800EC410_game.db[1].primBase = (void *)0x801C1000;
     p = &D_800EC060_roomGrid;
-    p->unk24 = D_8013C500_savedDepthCue24;
-    p->unk28 = D_8013C504_savedDepthCue28;
-    p->unk20 = D_8013C508_savedBackColor;
-    p->unk1C = D_8013C50C;
+    p->fogScale = D_8013C500_savedDepthCue24;
+    p->fogStart = D_8013C504_savedDepthCue28;
+    p->backColour = D_8013C508_savedBackColor;
+    p->fogColour = D_8013C50C;
     Cutscene_RestoreTextClut_8013AAE0();
     Cutscene_SaveVram_8013BAF0(1);
     func_800286EC(0);

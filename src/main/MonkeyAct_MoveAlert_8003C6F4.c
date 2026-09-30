@@ -7,15 +7,8 @@ typedef struct Unk16C {
     s32 unk4;
 } Unk16C;
 
-typedef struct UnkB4DB0 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[0x82];
-} UnkB4DB0;
-
 extern Monkey *D_800B4DC8_curMonkey;
-extern UnkB4DB0 *D_800B4DB0_monParams;
+extern MonParams *D_800B4DB0_monParams;
 extern u32 D_800AEC40_monkeyClock;
 
 extern s32 Monkey_AnimId_80032EA4(void);
@@ -105,7 +98,7 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
             }
         } else {
             p = D_800B4DC8_curMonkey;
-            if (p->turnSteps > 0 && D_800B4DB0_monParams[p->id].unk4 != 0) {
+            if (p->turnSteps > 0 && D_800B4DB0_monParams[p->id].speed2 != 0) {
                 func_800300D0((s16 *)&p->mat, (s16 *)&p->dir, (s16 *)&p->dir);
                 D_800B4DC8_curMonkey->turnSteps--;
             }

@@ -12,14 +12,6 @@ typedef struct E1240 {
     s32 unk8;
 } E1240;
 
-typedef struct Prog {
-    u8 pad0[3];
-    u8 unk3;
-    u8 pad4[0xA];
-    u8 unkE;
-    u8 padF;
-} Prog;
-
 typedef struct SpuRegs {
     u8 pad0[0x1AA];
     u16 unk1AA;
@@ -35,7 +27,7 @@ typedef struct SpuRegs {
 extern E1240 D_8016ED00_sndBanks[];
 extern Hdr *D_8016F3F0_sndBankHeader;
 extern u8 *D_80170F48;
-extern Prog *D_80170F4C_sndChannel;
+extern SndChannel *D_80170F4C_sndChannel;
 extern SndVoice D_8016E370_sndVoices[];
 extern SndCtl D_80170F00_sndCtl;
 extern SpuRegs *D_8016F3F4_spuRegs;
@@ -73,9 +65,9 @@ s16 Snd_SetBankSEVolume_80128300(s16 id, s16 vol) {
     D_80170F48 = e->unk4 + off;
     ret = *D_80170F48;
     *D_80170F48 = vol;
-    D_80170F4C_sndChannel = (Prog *)(e->unk4 + D_8016F3F0_sndBankHeader->unk20 + 0x10);
+    D_80170F4C_sndChannel = (SndChannel *)(e->unk4 + D_8016F3F0_sndBankHeader->unk20 + 0x10);
     for (i = 0; i < 0x18; i++) {
-        D_80170F4C_sndChannel->unkE = (D_80170F4C_sndChannel->unk3 * vol) >> 7;
+        D_80170F4C_sndChannel->outVol = (D_80170F4C_sndChannel->volume * vol) >> 7;
         D_80170F4C_sndChannel++;
     }
     for (i = 0; i < 0x18; i++) {

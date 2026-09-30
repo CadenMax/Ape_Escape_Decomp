@@ -1,18 +1,13 @@
 #include "ctx.h"
 #include "monkey.h"
 
-typedef struct Unk800B4DB0 {
-    u16 unk0;
-    u8 pad2[0x86];
-} Unk800B4DB0;
-
-extern Unk800B4DB0 *D_800B4DB0_monParams;
+extern MonParams *D_800B4DB0_monParams;
 extern Monkey *D_800B4DC8_curMonkey;
 
 s32 Monkey_AlertVoice_800356E0(void) {
     s32 temp;
 
-    temp = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk0;
+    temp = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant;
     if (temp == 0xC0) {
         goto ret52;
     }

@@ -12,12 +12,7 @@ typedef struct Pair {
     s16 pad3;
 } Pair;
 
-typedef struct Counter {
-    u8 unk0;
-    u8 unk1;
-} Counter;
-
-extern Counter D_800E7860_zakoGen;
+extern ZakoGen D_800E7860_zakoGen;
 
 extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
 extern s16 func_8002FC40(s16 a);
@@ -37,8 +32,8 @@ void ZakoAI_Type50_Init_8013F608(Zako *z) {
     z->size = 0;
     z->countdown = 0;
     z->flags.w = z->flags.w & ~0x1000;
-    z->unk8F = D_800E7860_zakoGen.unk1;
-    D_800E7860_zakoGen.unk1 = D_800E7860_zakoGen.unk1 + 1;
+    z->unk8F = D_800E7860_zakoGen.live;
+    D_800E7860_zakoGen.live = D_800E7860_zakoGen.live + 1;
     z->anim = 0;
     z->animFrame = *z->animTable;
     if (z->pathLen != 0) {

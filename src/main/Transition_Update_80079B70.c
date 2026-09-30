@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cd.h"
 #include "game.h"
 
 typedef struct Vec8 {
@@ -10,7 +11,7 @@ typedef struct Vec8 {
 
 extern Game D_800EC410_game;
 extern Vec8 D_800A5FB0_transitionUpdateClearRect;
-extern s32 D_800E3950_cd;
+extern CdManager D_800E3950_cd;
 extern void Transition_DrawFade_80079ED8(void);
 extern s32 Stage_IsTimed_80097758(void);
 extern void Game_Transition_8005D130(s32, s32, s32);
@@ -94,7 +95,7 @@ s32 Transition_Update_80079B70(void) {
         Sound_StopAndUnload_800870A8(2);
         func_80028870(&v, 0, 0, 0);
         func_800286EC(0);
-        while (D_800E3950_cd != 0) {
+        while (D_800E3950_cd.state != 0) {
             D_800EC410_game.frame++;
             Cd_Manage_800125B8();
             func_8002E540(2);

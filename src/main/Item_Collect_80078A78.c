@@ -1,17 +1,11 @@
 #include "ctx.h"
+#include "hud.h"
 #include "game.h"
 #include "gadget.h"
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-} Msg;
-
 extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
-extern Msg D_800F4E70_hudPanels;
+extern HudPanels D_800F4E70_hudPanels;
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_AddCookies_8005E7C4(s32);
 extern void Hud_ShowLivesPanel_800956E0(s32, s32);
@@ -60,8 +54,8 @@ void Item_Collect_80078A78(s16 type) {
                 k = 5;
             }
             n += k;
-            D_800F4E70_hudPanels.unk2 = k;
-            D_800F4E70_hudPanels.unk3 = 3;
+            D_800F4E70_hudPanels.itemPending = k;
+            D_800F4E70_hudPanels.itemTickDelay = 3;
             if (n >= 100) {
                 D_800EC410_game.lives++;
                 n -= 100;

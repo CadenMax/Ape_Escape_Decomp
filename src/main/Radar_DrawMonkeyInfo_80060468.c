@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "monkey.h"
 #include "game.h"
 
 typedef struct {
@@ -12,20 +13,12 @@ typedef struct {
 } Prim;
 
 typedef struct {
-    u8 pad0[0x1C];
-    s16 unk1C;
-    u8 pad1E[0x5E - 0x1E];
-    char unk5E[0xC];
-    char unk6A[0x88 - 0x6A];
-} Rec;
-
-typedef struct {
     u8 pad0[0x7C];
     u8 unk7C;
 } Actor;
 
 extern Game D_800EC410_game;
-extern Rec *D_800B4DB0_monParams;
+extern MonParams *D_800B4DB0_monParams;
 extern char D_800B02F4_strLive[];
 extern char D_800B02FC_strSpeed[];
 extern char D_800B0304_strAttack[];
@@ -39,7 +32,7 @@ extern void Radar_DrawStatPips_80060244(s32, s32);
 extern void Radar_DrawFrame_80060354(s32, s32, s32, s32);
 
 void Radar_DrawMonkeyInfo_80060468(Actor *a) {
-    Rec *r;
+    MonParams *r;
     Prim *p;
     u32 *ot;
     char *s;
@@ -55,8 +48,8 @@ void Radar_DrawMonkeyInfo_80060468(Actor *a) {
     func_80082310(0);
     r = &D_800B4DB0_monParams[a->unk7C];
     Font_DrawString_8008231C(D_800B02F4_strLive, 0x38, 0x18, 2);
-    Font_DrawString_8008231C(r->unk5E, 0x20, 0x30, 2);
-    n = r->unk1C / 1000;
+    Font_DrawString_8008231C(r->radarName, 0x20, 0x30, 2);
+    n = r->radarStats / 1000;
     d = (s16)(n % 10);
     s = D_800B0314_strMonkeyLevel;
     while (*s != 0) {
@@ -71,7 +64,7 @@ void Radar_DrawMonkeyInfo_80060468(Actor *a) {
     Font_DrawString_8008231C(D_800B02FC_strSpeed, 0xE0, 0x20, 2);
     Font_DrawString_8008231C(D_800B0304_strAttack, 0xE0, 0x30, 2);
     Font_DrawString_8008231C(D_800B030C_strAlert, 0xE0, 0x40, 2);
-    Font_DrawString_8008231C(r->unk6A, (0x180 - Font_StringWidth_800822C4(r->unk6A)) / 2, 0xC8, 2);
+    Font_DrawString_8008231C(r->radarText, (0x180 - Font_StringWidth_800822C4(r->radarText)) / 2, 0xC8, 2);
 
     p = D_800EC410_game.prim;
     ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[4096];
@@ -87,7 +80,7 @@ void Radar_DrawMonkeyInfo_80060468(Actor *a) {
     p++;
     D_800EC410_game.prim = p;
 
-    v = r->unk1C;
+    v = r->radarStats;
     h = v / 100;
     Radar_DrawStatPips_80060244(0, h % 10);
     t = v / 10;

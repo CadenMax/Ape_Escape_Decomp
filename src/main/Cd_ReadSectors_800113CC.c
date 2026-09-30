@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cd.h"
 
 typedef struct {
     u8 unk0;
@@ -19,14 +20,7 @@ typedef struct {
     u32 unk8;
 } StructC2;
 
-typedef struct {
-    u32 unk00;
-    u8 unk04[0x40];
-    u8 unk44[0x2C];
-    u8 unk70[0x10];
-} StructE3950;
-
-extern StructE3950 D_800E3950_cd;
+extern CdManager D_800E3950_cd;
 
 extern void Cd_StopXA_8001231C(void);
 extern void Cd_Flush_80012964(s32);
@@ -39,7 +33,7 @@ s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst) {
     Struct10 pos;
     StructC2 req;
 
-    if (D_800E3950_cd.unk00 & 0x10000) {
+    if (D_800E3950_cd.state & 0x10000) {
         Cd_StopXA_8001231C();
         Cd_Flush_80012964(0);
     }
@@ -48,9 +42,9 @@ s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst) {
     req.unk0 = pos.unk0;
     req.unk4 = dst;
     req.unk8 = count;
-    Cd_Queue_80012360(0xE, &D_800E3950_cd.unk70, &D_800E3950_cd.unk44, 0);
-    Cd_Queue_80012360(2, &req, &D_800E3950_cd.unk44, 0);
-    Cd_Queue_80012360(1, 0, &D_800E3950_cd.unk44, 0);
-    Cd_Queue_80012360(0x20, &req, &D_800E3950_cd.unk44, 0);
+    Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(1, 0, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, 0);
     return 0;
 }

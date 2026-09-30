@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "hud.h"
 #include "game.h"
 #include "pad.h"
 #include "gadget.h"
@@ -20,16 +21,6 @@ typedef struct {
 } Menu;
 
 typedef struct {
-    s16 unk0;
-    u8 pad2[2];
-    s16 unk4;
-    u8 pad6[0x16];
-    s16 unk1C;
-    u8 pad1E[2];
-    s32 unk20;
-} Hud;
-
-typedef struct {
     s32 unk0[4];
 } Model;
 
@@ -45,7 +36,7 @@ extern Game D_800EC410_game;
 extern OtBuf D_800EC490_gameDbOt[];
 extern Menu D_800BF034_pause;
 extern Pad D_800E53E0_pad;
-extern Hud D_800F4E70_hudPanels;
+extern HudPanels D_800F4E70_hudPanels;
 extern Gadgets D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern u32 D_800F5284[];
@@ -192,7 +183,7 @@ s32 Pause_Run_8007FAB0(void) {
     Pause_BlurReset_8007F890();
     bufs[0] = Mem_Smalloc_8008C17C(0x9000);
     bufs[1] = Mem_Smalloc_8008C17C(0x9000);
-    D_800F4E70_hudPanels.unk20 |= 0x10;
+    D_800F4E70_hudPanels.flags |= 0x10;
     Hud_ShowMonkeyPanel_80095324(1);
     Hud_ShowLivesPanel_800956E0(1, 0);
     if (Stage_IsTimed_80097758() == 0) {
@@ -666,10 +657,10 @@ s32 Pause_Run_8007FAB0(void) {
             Hud_DrawDigit_8005F7A0(0x34, 0xD8, -1);
             Hud_DrawNumber_8005F8AC(0x4C, 0xD8, D_800EC410_game.lives - 1);
             if (Stage_IsTimed_80097758() == 0) {
-                D_800F4E70_hudPanels.unk0 = 0x51;
+                D_800F4E70_hudPanels.itemTimer = 0x51;
                 Hud_DrawItemCount_8005FDA0();
             }
-            D_800F4E70_hudPanels.unk4 = -0x1C;
+            D_800F4E70_hudPanels.hintsOffsetY = -0x1C;
             Hud_DrawButtonHints_80046BE4();
             break;
         }

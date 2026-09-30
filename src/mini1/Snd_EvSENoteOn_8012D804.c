@@ -39,7 +39,7 @@ extern SndCtl D_801806C0_sndCtl;
 extern Out *D_8017EBB4_spuRegs;
 extern u8 *D_80180700_sndProgram;
 extern Rec *D_80180704_sndTone;
-extern u8 *D_8018070C_sndChannel;
+extern SndChannel *D_8018070C_sndChannel;
 extern u8 *D_8017EBA0_sndVelocityTable;
 extern u8 D_8013FF00_panTable[][2];
 extern Tbl D_8017E4C0_sndBanks[];
@@ -74,7 +74,7 @@ void Snd_EvSENoteOn_8012D804(u8 seq) {
     s32 t;
     s32 k;
     Rec *p;
-    u8 *q;
+    SndChannel *q;
 
     c = D_8017EBB8_sndSeqs;
     c += seq;
@@ -89,7 +89,7 @@ void Snd_EvSENoteOn_8012D804(u8 seq) {
         return;
     }
     D_80180704_sndTone += d;
-    D_8018070C_sndChannel[0xA] = 0x40;
+    D_8018070C_sndChannel->bend = 0x40;
     id = (u8)Snd_AllocSEVoice_8012F484(D_80180704_sndTone->unk0, D_80180704_sndTone->unk1);
     if (id == 0xFF) {
         c->pos += 4;
@@ -122,7 +122,7 @@ void Snd_EvSENoteOn_8012D804(u8 seq) {
     v->bank = c->bank;
     v->seProg = c->seProg;
     v->seKey = c->seKey;
-    v->volChan = D_8018070C_sndChannel[0xE];
+    v->volChan = D_8018070C_sndChannel->outVol;
     v->volProg = D_80180700_sndProgram[1];
     v->volVel = D_8017EBA0_sndVelocityTable[c->data2 + 2];
     v->volTone = D_80180704_sndTone->unkB;
@@ -130,11 +130,11 @@ void Snd_EvSENoteOn_8012D804(u8 seq) {
     v->panR = D_8013FF00_panTable[Snd_CalcPan_8012FF58(4, 0) >> 2][1];
     q = D_8018070C_sndChannel;
     p = D_80180704_sndTone;
-    v->unk34 = q[3];
+    v->unk34 = q->volume;
     v->fine = p->unk3;
-    v->bend = q[0xA];
+    v->bend = q->bend;
     v->bendRange = p->unkD;
-    v->vibRate = q[0xC];
+    v->vibRate = q->vibRate;
     v->tag = c->data3;
     v->root = p->unk2;
     v->portaOn = 0;
@@ -163,7 +163,7 @@ void Snd_EvSENoteOn_8012D804(u8 seq) {
     }
     if (c->seScaled) {
         s16 ch = id;
-        s32 m = (u16)Snd_CalcPitch_8012FD68(D_80180704_sndTone->unk2, c->data1, (s8)D_80180704_sndTone->unk3, D_8018070C_sndChannel[0xA], t) * c->pitchScale;
+        s32 m = (u16)Snd_CalcPitch_8012FD68(D_80180704_sndTone->unk2, c->data1, (s8)D_80180704_sndTone->unk3, D_8018070C_sndChannel->bend, t) * c->pitchScale;
         Out *o2 = &D_8017EBB4_spuRegs[ch];
 
         o2->unk4 = m >> 12;
@@ -171,7 +171,7 @@ void Snd_EvSENoteOn_8012D804(u8 seq) {
         r = Snd_ApplyVolScale_801329A8(b, c->volScaleR);
         D_8017DB30_sndVoices[id].useScale = 1;
     } else {
-        setvol(Snd_CalcPitch_8012FD68(D_80180704_sndTone->unk2, c->data1, (s8)D_80180704_sndTone->unk3, D_8018070C_sndChannel[0xA], t), id);
+        setvol(Snd_CalcPitch_8012FD68(D_80180704_sndTone->unk2, c->data1, (s8)D_80180704_sndTone->unk3, D_8018070C_sndChannel->bend, t), id);
         l = Snd_ApplyVolScale_801329A8(a, 0x1000);
         r = Snd_ApplyVolScale_801329A8(b, 0x1000);
         D_8017DB30_sndVoices[id].useScale = 0;

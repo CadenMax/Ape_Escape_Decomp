@@ -6,17 +6,12 @@ typedef struct UnkB4DCC {
     s16 unk88[8][8][8];
 } UnkB4DCC;
 
-typedef struct UnkB4DC0 {
-    u8 unk0[0x14];
-    u8 unk14[4];
-} UnkB4DC0;
-
 extern u8 D_800AEC39_monkeyGoalDebug;
 extern u8 D_800A4A44_strMonkeyGoal[];
 extern u8 D_800A4A68_strMonkeyGoalNode[];
 extern Monkey *D_800B4DC8_curMonkey;
 extern UnkB4DCC *D_800B4DCC_monkeyRoutes;
-extern UnkB4DC0 *D_800B4DC0_monkeyNodes;
+extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern s16 D_800B4DD8_monkeyNodeCount;
 
 extern void func_800A3800();
@@ -76,7 +71,7 @@ void Monkey_NextGoal_8003ADBC(void) {
     } else {
         D_800B4DC8_curMonkey->goalNode = (s32)Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;
     }
-    D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
+    D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].goalField[D_800B4DC8_curMonkey->nearSlot] = 1;
     D_800B4DC8_curMonkey->spreadCount = 1;
     if (D_800AEC39_monkeyGoalDebug != 0) {
         func_800A3800(D_800A4A68_strMonkeyGoalNode, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);

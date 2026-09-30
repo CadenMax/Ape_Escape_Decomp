@@ -1,20 +1,13 @@
 #include "ctx.h"
 #include "monkey.h"
 
-typedef struct Struct4DB0 {
-    u8 pad0[0xC];
-    s16 unkC[7];
-    s16 unk1A;
-    u8 pad1C[0x88 - 0x1C];
-} Struct4DB0;
-
 typedef struct {
     u8 pad0[0x70];
     s32 unk70;
 } Struct4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Struct4DB0 *D_800B4DB0_monParams;
+extern MonParams *D_800B4DB0_monParams;
 extern Struct4DB8 *D_800B4DB8_monkeyTarget;
 extern u8 D_800B4DC4_monkeyTargetIsRcCar;
 
@@ -36,7 +29,7 @@ s32 Monkey_DetectTarget_800405E4(u32 sector) {
     if (D_800B4DC4_monkeyTargetIsRcCar == 0) {
         k = D_800B4DB8_monkeyTarget->unk70 & 0xF;
     }
-    if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unkC[k] > D_800B4DC8_curMonkey->targetDist || D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk1A > D_800B4DC8_curMonkey->targetDist) {
+    if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[k] > D_800B4DC8_curMonkey->targetDist || D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[7] > D_800B4DC8_curMonkey->targetDist) {
         if (D_800B4DC8_curMonkey->action == 3 || D_800B4DC8_curMonkey->action == 8) {
             D_800B4DC8_curMonkey->flags.w |= 0x20000000;
             D_800B4DC8_curMonkey->flags.w |= 0x10000000;

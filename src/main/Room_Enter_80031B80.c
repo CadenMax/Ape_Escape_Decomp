@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "game.h"
 #include "gadget.h"
 
@@ -20,7 +21,7 @@ typedef struct {
     s32 unkC;
     s32 unk10;
     u8 pad14[0xC];
-    Word4 unk20;
+    RoomColour unk20;       // fog colour, copied to D_800EC060_roomGrid.fogColour
     u8 unk24;
     u8 unk25;
     u8 unk26;
@@ -33,16 +34,6 @@ typedef struct {
     Ent unk34[8];
 } LvlHdr;
 
-
-typedef struct {
-    u8 pad0[0x18];
-    s32 unk18;
-    Word4 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Grid;
 
 extern s32 D_800A8B34_demoInputIdx;
 extern s32 D_800A8B38_demoPlaying;
@@ -59,7 +50,6 @@ extern Gadgets D_800F51E0_gadgets;
 extern s32 D_80154240;
 extern s32 D_80154000;
 extern Word4 D_800AE9F4[];
-extern Grid D_800EC060_roomGrid;
 extern Word8 D_800A48D0_fadeTexSrcRect;
 
 extern void Mem_Init_8008C0FC(void);
@@ -84,7 +74,7 @@ extern void Room_ApplyFog_80032418(void);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Sound_StartRoomLoops_80086618(void);
 extern void Room_SetupModels_8003246C(void);
-extern s32 Room_BuildHalfMap_80043918(void);
+extern u8 *Room_BuildHalfMap_80043918(void);
 extern void DebugMenu_Reset_8007D150(void);
 extern void DebugMenu_SetupKakeru_8005CB3C(void);
 extern void DebugMenu_SetupMonColor_8005CC78(void);
@@ -276,25 +266,25 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     D_800EC410_game.spawnGroupCount = z;
     D_800EC410_game.spawnEntries = (u8 *)tbl[4] + (z * 8 + 0x80154004);
     D_800EC410_game.unk82C8 = D_800AE9F4[level % 9];
-    D_800EC060_roomGrid.unk1C = p->unk20;
+    D_800EC060_roomGrid.fogColour = p->unk20;
     if (p->unk28 != 0) {
         i = p->unk2E - p->unk2C;
         if (i <= 0) {
             i = 1;
         }
-        D_800EC060_roomGrid.unk24 = 0x1000000 / i;
-        D_800EC060_roomGrid.unk28 = p->unk2C;
+        D_800EC060_roomGrid.fogScale = 0x1000000 / i;
+        D_800EC060_roomGrid.fogStart = p->unk2C;
     } else {
-        D_800EC060_roomGrid.unk28 = 0x4B0;
-        D_800EC060_roomGrid.unk24 = 0;
+        D_800EC060_roomGrid.fogStart = 0x4B0;
+        D_800EC060_roomGrid.fogScale = 0;
     }
-    D_800EC060_roomGrid.unk24 = 0xF000;
-    D_800EC060_roomGrid.unk2C = D_800EC060_roomGrid.unk28 * 4 + 0x400;
+    D_800EC060_roomGrid.fogScale = 0xF000;
+    D_800EC060_roomGrid.unk2C = D_800EC060_roomGrid.fogStart * 4 + 0x400;
     Room_ApplyFog_80032418();
     Light_SetMode_80015D78(0, 0, 0, 0);
     Sound_StartRoomLoops_80086618();
     Room_SetupModels_8003246C();
-    D_800EC060_roomGrid.unk18 = Room_BuildHalfMap_80043918();
+    D_800EC060_roomGrid.halfMap = Room_BuildHalfMap_80043918();
     DebugMenu_Reset_8007D150();
     DebugMenu_SetupKakeru_8005CB3C();
     DebugMenu_SetupMonColor_8005CC78();

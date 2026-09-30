@@ -1,10 +1,5 @@
 #include "ctx.h"
-
-typedef struct Entry {
-    u8 unk0[0x198];
-    u8 unk198[0x10];
-    u8 unk1A8[0x7A0 - 0x1A8];
-} Entry;
+#include "card.h"
 
 typedef struct Ctrl {
     u8 unk0[6];
@@ -18,7 +13,7 @@ extern void MemCard_DrawBackground_80139A80(void);
 extern void Card_Request_80010000(s32, s32);
 extern void MemCard_SetState_8013784C(s32, s16);
 
-extern Entry D_800E1940_cardFile[];
+extern CardFile D_800E1940_cardFile;
 extern Ctrl D_800E3940_card;
 extern u8 D_8013C5E0_name[];
 extern s16 D_8013C5D4_savedFileListMode;
@@ -36,7 +31,7 @@ s32 MemCard_ConfirmName_8013B49C(void) {
         return 0;
     case 1:
         for (i = 0; i < 0x10; i++) {
-            D_800E1940_cardFile[D_800E3940_card.unk6].unk198[i] = D_8013C5E0_name[i];
+            D_800E1940_cardFile.slot[D_800E3940_card.unk6].name[i] = D_8013C5E0_name[i];
         }
         Card_Request_80010000(2, 0);
         MemCard_SetState_8013784C(0x11, 0);

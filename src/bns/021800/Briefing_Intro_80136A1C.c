@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "game.h"
 
 typedef struct Unk8 {
@@ -22,21 +23,6 @@ typedef struct {
 } Ctl;
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Unk800EC060;
-
-typedef struct {
     u8 pad0[8];
     u16 unk8;
     u8 padA[6];
@@ -45,7 +31,6 @@ typedef struct {
 
 extern Unk8 D_8013AE30_clearRect;
 extern Game D_800EC410_game;
-extern Unk800EC060 D_800EC060_roomGrid;
 extern Ctl D_8013B9D8_textCursor;
 extern u8 D_8013B2B0_introScriptDefault[];
 extern u8 D_8013B2EC_introScriptJungle[];
@@ -90,8 +75,8 @@ s32 Briefing_Intro_80136A1C(void) {
     func_80028870(&rect, 0, 0, 0);
     func_8002FB10(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
-    D_800EC060_roomGrid.unk24 = 0;
-    D_800EC060_roomGrid.unk28 = 0x1000;
+    D_800EC060_roomGrid.fogScale = 0;
+    D_800EC060_roomGrid.fogStart = 0x1000;
     D_800EC060_roomGrid.unk2C = 0x1000;
     func_800286EC(0);
     Mem_Init_8008C0FC();

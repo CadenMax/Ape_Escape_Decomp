@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "hud.h"
 #include "pad.h"
 #include "player.h"
 #include "game.h"
@@ -86,14 +87,6 @@ typedef struct GlobalD {
     u8 unk44[0x2C];
 } GlobalD;
 
-typedef struct St4E70 {
-    u8 pad0[0x18];
-    s16 unk18;
-    s16 unk1A;
-    u8 pad1C[2];
-    s16 unk1E;
-} St4E70;
-
 typedef struct St5290 {
     u8 pad0[0x14];
     s16 unk14;
@@ -157,7 +150,7 @@ extern void (*D_800B4E80_boatRiddenCb)(void);
 extern GlobalD D_800E3950_cd;
 extern Tbl16 D_800F4EA0_playerAnimSets[];
 extern Gadgets D_800F51E0_gadgets;
-extern St4E70 D_800F4E70_hudPanels;
+extern HudPanels D_800F4E70_hudPanels;
 extern s32 D_800EC0D4_gravt;
 extern s32 D_800EC0F4_runsp;
 extern s32 D_800EC0EC_tobim;
@@ -511,22 +504,22 @@ L613A4:
         D_800EC2A0_player.unk13E = q->unkA;
         D_800EC2A0_player.waterY = q->unkA - q->unk10;
         if (D_800EC2A0_player.posY - D_800EC2A0_player.waterY < 0x100 && D_800EC2A0_player.cookies > 0) {
-            St4E70 *r = &D_800F4E70_hudPanels;
-            s32 t = r->unk18;
+            HudPanels *r = &D_800F4E70_hudPanels;
+            s32 t = r->air;
             if (t < 0x258) {
                 t += 0xF;
                 if (t > 0x258) {
                     t = 0x258;
                     Sound_PlaySE_800878D0(0x41);
                 }
-                if (t < 0x1C2 && r->unk1A != 0) {
+                if (t < 0x1C2 && r->airDraining != 0) {
                     Sound_PlaySE_800878D0(0x40);
                 }
             }
-            D_800F4E70_hudPanels.unk18 = t;
-            D_800F4E70_hudPanels.unk1A = 0;
+            D_800F4E70_hudPanels.air = t;
+            D_800F4E70_hudPanels.airDraining = 0;
         } else if ((u16)(D_800EC2A0_player.state - 0x46) < 2) {
-            s32 t = D_800F4E70_hudPanels.unk18 - 1;
+            s32 t = D_800F4E70_hudPanels.air - 1;
             if (t < 0x96) {
                 if (D_800EC410_game.frame == (u32)D_800EC410_game.frame / 10 * 10) {
                     Sound_PlaySE_800878D0(0x23);
@@ -536,8 +529,8 @@ L613A4:
                     Sound_PlaySE_800878D0(0x23);
                 }
             }
-            D_800F4E70_hudPanels.unk18 = t;
-            D_800F4E70_hudPanels.unk1A = 1;
+            D_800F4E70_hudPanels.air = t;
+            D_800F4E70_hudPanels.airDraining = 1;
             if (t <= 0) {
                 Player_Damage_8005E720(5);
             }
@@ -1200,8 +1193,8 @@ L62CC8:
     if (D_800EC2A0_player.squashTimer > 0) {
         D_800EC2A0_player.squashTimer--;
     }
-    if (D_800F4E70_hudPanels.unk1E > 0) {
-        D_800F4E70_hudPanels.unk1E--;
+    if (D_800F4E70_hudPanels.playerBlink > 0) {
+        D_800F4E70_hudPanels.playerBlink--;
     }
     if (D_800EC410_game.playerMode == 0xA) {
         if (D_800E53E0_pad.state.any != 0 || (D_800E53E0_pad.held & 0xFFF) || D_800EC2A0_player.idleTimer == 0) {

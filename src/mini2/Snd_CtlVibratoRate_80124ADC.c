@@ -1,14 +1,9 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Struct80170F4C {
-    u8 pad0[0xC];
-    u8 unkC;
-} Struct80170F4C;
-
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndVoice D_8016E370_sndVoices[];
-extern Struct80170F4C *D_80170F4C_sndChannel;
+extern SndChannel *D_80170F4C_sndChannel;
 extern u32 D_8016F3D4_sndSeqData;
 
 void Snd_CtlVibratoRate_80124ADC(u8 seq) {
@@ -34,7 +29,7 @@ void Snd_CtlVibratoRate_80124ADC(u8 seq) {
         }
         p->pos += 5;
     } else {
-        D_80170F4C_sndChannel->unkC = val;
+        D_80170F4C_sndChannel->vibRate = val;
         for (i = 0; i < 0x18; i++) {
             e = &D_8016E370_sndVoices[i];
             if ((e->midiCh == (p->status & 0xF)) && (e->bank == p->bank) &&

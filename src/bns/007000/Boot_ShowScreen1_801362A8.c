@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cd.h"
 #include "game.h"
 
 typedef struct {
@@ -8,13 +9,8 @@ typedef struct {
     s16 h;
 } Rect;
 
-typedef struct {
-    u8 unk0[0x20];
-    s32 unk20;
-} Bar;
-
 extern Game D_800EC410_game;
-extern Bar D_800E3950_cd;
+extern CdManager D_800E3950_cd;
 
 extern void func_80028900(Rect *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -63,7 +59,7 @@ s32 Boot_ShowScreen1_801362A8(void) {
                 loading = 0;
             }
         }
-        if (D_800E3950_cd.unk20 != 0) {
+        if (D_800E3950_cd.listIdx != 0) {
             if (timer < 0) {
                 timer = 0;
             }

@@ -3,13 +3,6 @@
 #include "game.h"
 
 typedef struct {
-    u32 unk0;
-    u8 pad4[0xB - 4];
-    u8 unkB;
-    u8 padC[0x18 - 0xC];
-} Entry18;
-
-typedef struct {
     u8 pad0[2];
     s16 unk2;
     s16 unk4;
@@ -33,7 +26,7 @@ extern Game D_800EC410_game;
 extern s16 D_800B4DD8_monkeyNodeCount;
 extern s16 D_800AEC48_roomMonkeyCount;
 extern Tbl *D_800B4DCC_monkeyRoutes;
-extern Entry18 *D_800B4DC0_monkeyNodes;
+extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern Unk8 D_800AEA20_monkeyActionInfo[];
 
 extern u16 Monkey_Rand_80032E50(void);
@@ -111,7 +104,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     }
     Monkey_EnterNode_80040DB0(D_800B4DC8_curMonkey->nodeHistory[0]);
     Monkey_NodePos_80034F18(node, &pos);
-    if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 0x400) || D_800EC410_game.savedMonkeyStates[D_800B4DC8_curMonkey->id] != 5) {
+    if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x400) || D_800EC410_game.savedMonkeyStates[D_800B4DC8_curMonkey->id] != 5) {
         D_800B4DC8_curMonkey->posX = pos.vx;
         D_800B4DC8_curMonkey->posY = pos.vy;
         D_800B4DC8_curMonkey->posZ = pos.vz;
@@ -122,7 +115,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     if (func_80033A0C() != 0) {
         { u16 rnd = Monkey_Rand_80032E50();
         cur = D_800B4DC8_curMonkey->nodeHistory[0];
-        k = rnd % D_800B4DC0_monkeyNodes[cur].unkB; }
+        k = rnd % D_800B4DC0_monkeyNodes[cur].openLinkCount; }
         D_800B4DC8_curMonkey->nodeHistory[0] = Monkey_NodeLink_8003388C(cur, k);
     }
     if (!((D_800B4DC8_curMonkey->flags.w >> 30) & 1) && startState == 4) {
@@ -158,8 +151,8 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     D_800B4DC8_curMonkey->flags.w &= ~0x40000000;
     D_800B4DC8_curMonkey->flags.w &= ~0x80000000;
     D_800B4DC8_curMonkey->flags.w &= ~0x30000;
-    if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x400) {
-        if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].unkB == 1) {
+    if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x400) {
+        if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].openLinkCount == 1) {
             D_800B4DC8_curMonkey->nodeHistory[0] = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], 0);
             Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &pos);
         } else {
@@ -174,7 +167,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
         D_800B4DC8_curMonkey->dest = pos;
         D_800B4DC8_curMonkey->posX -= 2;
         D_800B4DC8_curMonkey->posZ -= 2;
-        if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) {
+        if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x40) {
             D_800B4DC8_curMonkey->dest.vx = D_800B4DC8_curMonkey->posX + 500;
             D_800B4DC8_curMonkey->dest.vy = D_800B4DC8_curMonkey->posY;
             D_800B4DC8_curMonkey->dest.vz = D_800B4DC8_curMonkey->posZ + 500;
@@ -187,13 +180,13 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     Monkey_EnterNode_80040DB0(D_800B4DC8_curMonkey->nodeHistory[1]);
     Monkey_SetEdge_8003B694(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]);
     Monkey_DecideCalm_80037928();
-    if (!(D_800B4DC8_curMonkey->edgeFlags & 2) && !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x400)) {
+    if (!(D_800B4DC8_curMonkey->edgeFlags & 2) && !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x400)) {
         D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY - 0xC8, D_800B4DC8_curMonkey->posZ);
     }
     Monkey_FaceDest_80034854();
     D_800B4DC8_curMonkey->lod = 0xFF;
     Monkey_SelectLOD_8003A35C();
-    if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) {
+    if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x40) {
         Monkey_SetAction_80033240(0xB);
     }
     if (func_80033A0C() != 0) {

@@ -1,0 +1,70 @@
+#ifndef CD_H
+#define CD_H
+
+// The CD manager and loader: the single block D_800E3950_cd (0x238 bytes).
+// Cd_InitManager_800110B0 resets it, Cd_Queue_80012360 adds commands to the
+// ring, Cd_Manage_800125B8 (once per frame) and Cd_Issue_80012A0C send them with
+// CdControl, and Cd_ReadyCallback_800128C8 copies the sectors of a data read.
+// The Load_* functions keep their file-list cursor in the same block.
+// Several fields are also reached through absolute aliases, which stay as they are:
+// D_800E3958 = loadPhase, D_800E3960_cdSeekSector = seekSector, D_800E3974_cdLoadRoom = room,
+// D_800E3978 = unk28, D_800E3994 = result, D_800E39A4 = loadEnd.
+// Evidence: docs/engine.md.
+
+// One entry of a load list (D_800A7200_loadTables, D_800A8290_rooms[n].files):
+// Load_Poll_800116C0 reads file `file` to `dest`, then hands it to
+// Load_HandleFile_80011970(kind, dest). kind < 0 ends the list.
+typedef struct LoadEntry {
+    u16 file;               // 0x00 HED file id (Cd_FilePos_80012C0C)
+    s16 kind;               // 0x02 0 raw, 1 TIM list, 2/3/4 sound banks 2/1/3; negative = end
+    s32 dest;               // 0x04 load address
+} LoadEntry;
+
+// One command in the ring (Cd_Queue_80012360 fills it, Cd_Issue_80012A0C sends it).
+typedef struct CdCommand {
+    u8 com;                 // 0x00 CdControl command; 0x20 = CdlReadN serviced by Cd_ReadyCallback_800128C8
+    u8 pad1[3];
+    s32 data[3];            // 0x04 copy of the parameter: CdlLOC, and for 0x20 also dest and sector count
+    s32 result;             // 0x10 CdControl result buffer
+    u8 *flag;               // 0x14 set to 0 when queued, 1 when issued (0x20: 1 when the read is done)
+    s32 *param;             // 0x18 &data[0], or 0 when the command has no parameter
+} CdCommand;
+
+typedef struct CdManager {
+    u32 state;              // 0x00 0 idle, 0x10000 XA streaming, 0x20000 seek, 0x40000 data read,
+                            //      0x50000 commands pending, 0xE0000 / 0xF0000 retry
+    s32 exitStep;           // 0x04 Game_UpdateExit_8005D8C0: -1 no exit pending, 0 transition started
+    s32 loadPhase;          // 0x08 Game_UpdateExit transition 6: 0/1 loading, 2 done (alias D_800E3958)
+    s32 exitDest;           // 0x0C Game_UpdateExit: trigger zone (room << 8 | entrance) of transition 6
+    s32 seekSector;         // 0x10 Load_RoomStartSector_80010D04 of the room last sought; -1 = none (alias D_800E3960_cdSeekSector)
+    s32 exitZone;           // 0x14 Game_UpdateExit: trigger zone of the pending exit
+    s32 seekPos;            // 0x18 CdPosToInt target of Load_SeekRoom_800114D8
+    LoadEntry *list;        // 0x1C load list being read
+    s32 listIdx;            // 0x20 entry being read (Load_Poll_800116C0 advances it)
+    s32 room;               // 0x24 room whose list is loading, -1 for a table or caller list (alias D_800E3974_cdLoadRoom)
+    s32 unk28;              // 0x28 cleared by Load_StartTable_80011104 (alias D_800E3978)
+    s32 ticks;              // 0x2C Cd_Manage call count: it runs Cd_XAManage on every 5th; XAManage reads the status on every 10th
+    s32 xaSector;           // 0x30 XA: current sector (CdlGetlocP), start sector at Cd_PlayXA_80011F6C
+    s32 wait;               // 0x34 frames before XAManage polls again (2 or 0x14 after a command)
+    s32 modeTail;           // 0x38 ring tail when the last CdlSetmode was issued
+    s32 issueTime;          // 0x3C VSync(-1) at the last issue; a read times out after 0x259
+    u16 xaTrack;            // 0x40 XA track playing (D_800A8610_xaTracks index)
+    u16 pad42;
+    u8 result[8];           // 0x44 CdControl result buffer (alias D_800E3994)
+    s32 readPtr;            // 0x4C where the next sector goes (+0x800 per sector)
+    s32 readDst;            // 0x50 read destination, kept for a retry
+    s32 loadEnd;            // 0x54 readPtr when the load list ended: the heap bump pointer (alias D_800E39A4)
+    u8 *readFlag;           // 0x58 set to 1 when the read is done
+    s32 readCount;          // 0x5C sectors to read, kept for a retry
+    s32 readLeft;           // 0x60 sectors left
+    s32 lastCom;            // 0x64 last command issued
+    s32 pos;                // 0x68 CdPosToInt of the head position; -1 while a seek is pending
+    s32 setlocPos;          // 0x6C CdPosToInt of the last CdlSetloc
+    u8 mode;                // 0x70 CdlSetmode parameter (0x80 = double speed)
+    u8 pad71[3];
+    s16 tail;               // 0x74 ring: next command to issue
+    s16 head;               // 0x76 ring: next free entry
+    CdCommand q[16];        // 0x78 command ring
+} CdManager;
+
+#endif

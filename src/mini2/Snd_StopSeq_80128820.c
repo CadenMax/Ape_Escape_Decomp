@@ -2,12 +2,6 @@
 #include "sound.h"
 
 typedef struct {
-    u8 pad0[9];
-    u8 unk9;
-    u8 padA[6];
-} Trk;
-
-typedef struct {
     u8 pad0[0x10];
     s32 unk10;
 } Hd;
@@ -36,7 +30,7 @@ extern SeqTab D_8016ED00_sndBanks[];
 extern Hd *D_8016F3F0_sndBankHeader;
 extern SndVoice D_8016E370_sndVoices[];
 extern Vattr *D_8016F3F4_spuRegs;
-extern Trk *D_80170F4C_sndChannel;
+extern SndChannel *D_80170F4C_sndChannel;
 extern void Snd_SetKeyOffBit_8012418C(s32, s32);
 extern void Snd_SpinDelay_80123490(s32);
 
@@ -110,9 +104,9 @@ void Snd_StopSeq_80128820(s16 seq, s16 mode) {
             }
         }
     }
-    D_80170F4C_sndChannel = (Trk *)p->data + 1;
+    D_80170F4C_sndChannel = (SndChannel *)p->data + 1;
     for (i = 0; i < 16; i++) {
-        D_80170F4C_sndChannel->unk9 = 0;
+        D_80170F4C_sndChannel->modulation = 0;
         D_80170F4C_sndChannel++;
     }
     ((Spu *)D_8016F3F4_spuRegs)->unk18C = p->keyOffLo;

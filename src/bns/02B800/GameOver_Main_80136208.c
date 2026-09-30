@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cd.h"
 #include "game.h"
 #include "tag24.h"
 
@@ -54,7 +55,7 @@ extern Rect16 D_80136DF0_clearRect;
 extern s16 D_80136E30_timer;
 extern u8 D_80136E34_loadList[];
 extern Cam D_80137010_camera;
-extern s32 D_800E3950_cd;
+extern CdManager D_800E3950_cd;
 
 extern void Mem_Init_8008C0FC(void);
 extern void Gfx_InitBuffers_8005D00C(void);
@@ -160,7 +161,7 @@ s32 GameOver_Main_80136208(void) {
         ot2 = &D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF];
         addp(ot2, t);
         D_800EC410_game.prim = (u8 *)(t + 1);
-        if (GameOver_CheckExit_80136724() < 0 && D_800E3950_cd == 0) {
+        if (GameOver_CheckExit_80136724() < 0 && D_800E3950_cd.state == 0) {
             break;
         }
         func_800286EC(0);

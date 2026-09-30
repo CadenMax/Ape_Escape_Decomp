@@ -30,18 +30,12 @@ typedef struct SpuRegs {
     u16 unk18E;
 } SpuRegs;
 
-typedef struct Prog {
-    u8 pad0[9];
-    u8 unk9;
-    u8 padA[6];
-} Prog;
-
 extern SndSeq D_800F5B80_sndSeqs[];
 extern E1240 D_800E1240_sndBanks[];
 extern Hdr *D_800E1930_sndBankHeader;
 extern SndVoice D_800E08B0_sndVoices[];
 extern SpuRegs *D_800E1934_spuRegs;
-extern Prog *D_800B4EA0_sndChannel;
+extern SndChannel *D_800B4EA0_sndChannel;
 extern void Snd_SetKeyOffBit_8009E5B8(u8, u8);
 extern void Snd_SpinDelay_8009D87C(s32);
 
@@ -119,9 +113,9 @@ void Snd_StopSeq_800A2C4C(s16 ch, s16 mode) {
             }
         }
     }
-    D_800B4EA0_sndChannel = (Prog *)(p->data + 0x10);
+    D_800B4EA0_sndChannel = (SndChannel *)(p->data + 0x10);
     for (i = 0; i < 0x10; i++) {
-        D_800B4EA0_sndChannel->unk9 = 0;
+        D_800B4EA0_sndChannel->modulation = 0;
         D_800B4EA0_sndChannel++;
     }
     D_800E1934_spuRegs->unk18C = p->keyOffLo;

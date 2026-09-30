@@ -13,18 +13,13 @@
  * docs/function-identification.md#mainfunc_8005e720
  */
 #include "ctx.h"
+#include "hud.h"
 #include "player.h"
 #include "game.h"
 
-typedef struct {
-    u8 pad0[0x14];
-    s16 unk14;
-    s16 unk16;
-} Struct800F4E70;
-
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern Struct800F4E70 D_800F4E70_hudPanels;
+extern HudPanels D_800F4E70_hudPanels;
 
 extern void Hud_ShowCookies_8005E45C(s32);
 
@@ -42,8 +37,8 @@ void Player_Damage_8005E720(s32 n) {
             D_800EC2A0_player.cookies = 0;
         }
         Hud_ShowCookies_8005E45C(1);
-        D_800F4E70_hudPanels.unk14 = n;
-        D_800F4E70_hudPanels.unk16 = 0xC;
+        D_800F4E70_hudPanels.cookieLoss = n;
+        D_800F4E70_hudPanels.cookieLossTimer = 0xC;
         D_800EC2A0_player.hurtTimer = 0x3C;
         D_800EC2A0_player.hurtLatch = 1;
     }

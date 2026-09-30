@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "tag24.h"
 #include "game.h"
 
@@ -17,17 +18,7 @@ typedef struct {
     u32 wh;
 } SprtT;
 
-typedef struct {
-    s32 unk0[7];
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Unk800EC060;
-
 extern Game D_800EC410_game;
-extern Unk800EC060 D_800EC060_roomGrid;
 extern u8 D_80137848_titleLoadList[];
 extern s32 D_80137830_subState;
 extern s16 D_80137838_fadeState;
@@ -98,10 +89,10 @@ s32 Title_Main_80136000(void) {
     }
     Title_LoadModels_80136AC0(0x80154000);
     Effects_Init_80069560();
-    D_800EC060_roomGrid.unk24 = 0xF000;
-    D_800EC060_roomGrid.unk28 = 0x600;
+    D_800EC060_roomGrid.fogScale = 0xF000;
+    D_800EC060_roomGrid.fogStart = 0x600;
     D_800EC060_roomGrid.unk2C = 0x4000;
-    D_800EC060_roomGrid.unk1C = 0;
+    *(s32 *)&D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_80137830_subState = 0;

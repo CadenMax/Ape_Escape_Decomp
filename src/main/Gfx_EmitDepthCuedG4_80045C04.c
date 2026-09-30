@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "tag24.h"
 #include "game.h"
 
@@ -32,14 +33,7 @@ typedef struct {
     s32 xy3;
 } PolyG4;
 
-typedef struct {
-    u8 pad[0x24];
-    s32 unk24;
-    s32 unk28;
-} Fog;
-
 extern Game D_800EC410_game;
-extern Fog D_800EC060_roomGrid;
 
 /* IR0 load after the lwc2 $6 of gte_ldrgb3 -- the original's assembler put a
  * hazard nop between the two when nothing was scheduled there */
@@ -70,7 +64,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         ((PolyG4 *)D_800EC410_game.prim)->xy3 = s->v[3].sxy;
         s->z = CLAMP(s->z, 0, 0xFFF);
         { u32 *o = D_800EC410_game.db[D_800EC410_game.bufIdx].ot; addPrim24m(&o[s->z], D_800EC410_game.prim); }
-        s->z = ((s->z - D_800EC060_roomGrid.unk28) * D_800EC060_roomGrid.unk24) >> 12;
+        s->z = ((s->z - D_800EC060_roomGrid.fogStart) * D_800EC060_roomGrid.fogScale) >> 12;
         s->z = CLAMP(s->z, 0, 0x1000);
         gte_ldrgb3(&s->cols[s->ci[0]], &s->cols[s->ci[1]], &s->cols[s->ci[2]]);
         gte_lddp_n(s->z);
@@ -91,7 +85,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         ((PolyG4 *)D_800EC410_game.prim)->xy2 = s->v[2].sxy;
         s->z = CLAMP(s->z, 0, 0xFFF);
         { u32 *o = D_800EC410_game.db[D_800EC410_game.bufIdx].ot; addPrim24m(&o[s->z], D_800EC410_game.prim); }
-        s->z = ((s->z - D_800EC060_roomGrid.unk28) * D_800EC060_roomGrid.unk24) >> 12;
+        s->z = ((s->z - D_800EC060_roomGrid.fogStart) * D_800EC060_roomGrid.fogScale) >> 12;
         s->z = CLAMP(s->z, 0, 0x1000);
         gte_ldrgb3(&s->cols[s->ci[0]], &s->cols[s->ci[1]], &s->cols[s->ci[2]]);
         gte_lddp_n(s->z);
@@ -111,7 +105,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         s->z = CLAMP(s->z, 0, 0xFFF);
         { u32 *o = D_800EC410_game.db[D_800EC410_game.bufIdx].ot; { u32 _t = getaddr24(&o[s->z]); setaddr24m(&o[s->z], (u32)D_800EC410_game.prim << 8); setaddr24(D_800EC410_game.prim, _t); } }
         gte_ldrgb3(&s->cols[s->ci[1]], &s->cols[s->ci[2]], &s->cols[s->ci[3]]);
-        s->z = ((s->z - D_800EC060_roomGrid.unk28) * D_800EC060_roomGrid.unk24) >> 12;
+        s->z = ((s->z - D_800EC060_roomGrid.fogStart) * D_800EC060_roomGrid.fogScale) >> 12;
         s->z = CLAMP(s->z, 0, 0x1000);
         gte_lddp(s->z);
         gte_dpct();

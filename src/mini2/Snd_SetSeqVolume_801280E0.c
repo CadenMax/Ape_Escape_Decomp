@@ -1,18 +1,10 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Tone {
-    u8 pad0[3];
-    u8 unk3;
-    u8 pad4[0xA];
-    s8 unkE;
-    u8 padF;
-} Tone;
-
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndVoice D_8016E370_sndVoices[];
 extern u8 *D_80170F48;
-extern Tone *D_80170F4C_sndChannel;
+extern SndChannel *D_80170F4C_sndChannel;
 
 extern void Snd_UpdateVoiceVolume_801265A0(u8);
 extern s16 Snd_StartFade_80126A54(s16, s16, u16, s16);
@@ -28,9 +20,9 @@ s16 Snd_SetSeqVolume_801280E0(s16 seq, s16 vol) {
             D_80170F48 = p->data;
             ret = *D_80170F48;
             *D_80170F48 = vol;
-            D_80170F4C_sndChannel = (Tone *)(p->data + 0x10);
+            D_80170F4C_sndChannel = (SndChannel *)(p->data + 0x10);
             for (i = 0; i < 0x10; i++) {
-                D_80170F4C_sndChannel->unkE = (D_80170F4C_sndChannel->unk3 * vol) >> 7;
+                D_80170F4C_sndChannel->outVol = (D_80170F4C_sndChannel->volume * vol) >> 7;
                 D_80170F4C_sndChannel++;
             }
             for (i = 0; i < 0x18; i++) {

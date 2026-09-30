@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 
 typedef struct Model {
     u8 pad0[8];
@@ -23,14 +24,6 @@ typedef struct Scratch {
     u8 unk3F4;
 } Scratch;
 
-typedef struct Unk800EC060 {
-    u8 pad0[0x24];
-    u16 unk24;
-    u16 unk26;
-    u16 unk28;
-} Unk800EC060;
-
-extern Unk800EC060 D_800EC060_roomGrid;
 extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
 
 void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint) {
@@ -63,7 +56,7 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint
     sp->unk3C6 = 0;
     sp->unk3C4 = 0;
     sp->unk3F4 = 6;
-    sp->unk3C0 = D_800EC060_roomGrid.unk24;
-    sp->unk3C2 = D_800EC060_roomGrid.unk28;
+    sp->unk3C0 = D_800EC060_roomGrid.fogScale;
+    sp->unk3C2 = D_800EC060_roomGrid.fogStart;
     Model_EmitPrims_800180D8(ot, model, out);
 }

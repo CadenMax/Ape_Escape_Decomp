@@ -1,11 +1,6 @@
 #include "ctx.h"
+#include "hud.h"
 #include "game.h"
-
-typedef struct Unk800F4E70 {
-    s16 unk0;
-    u8 unk2;
-    u8 unk3;
-} Unk800F4E70;
 
 typedef struct Vec4h {
     s16 unk0;
@@ -21,7 +16,7 @@ typedef struct Unk800A5AF0 {
     s32 unkC;
 } Unk800A5AF0;
 
-extern Unk800F4E70 D_800F4E70_hudPanels;
+extern HudPanels D_800F4E70_hudPanels;
 extern u8 D_800F4E72;
 extern Game D_800EC410_game;
 extern s8 D_800B02E0_itemCountDropY[];
@@ -33,7 +28,7 @@ extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 
-// // Counter of Game.unk8170 (Item_Collect items 3/5 add 1/5; 100 gives a life), ticking up one per 3 frames from D_800F4E70_hudPanels.unk2 with SE 0x7A, plus the spinning model D_800F4DE0; returns 1 after 0x5B frames. Hud_DrawItemCounter_80095A04, Pause_Run.
+// // Counter of Game.unk8170 (Item_Collect items 3/5 add 1/5; 100 gives a life), ticking up one per 3 frames from D_800F4E70_hudPanels.itemPending with SE 0x7A, plus the spinning model D_800F4DE0; returns 1 after 0x5B frames. Hud_DrawItemCounter_80095A04, Pause_Run.
 s32 Hud_DrawItemCount_8005FDA0(void) {
     Vec4h pos;
     Vec4h sp18;
@@ -47,13 +42,13 @@ s32 Hud_DrawItemCount_8005FDA0(void) {
     s32 y0;
     s32 y1;
 
-    timer = D_800F4E70_hudPanels.unk0;
-    if (D_800F4E70_hudPanels.unk2 != 0) {
-        D_800F4E70_hudPanels.unk3--;
-        if (D_800F4E70_hudPanels.unk3 == 0) {
-            D_800F4E70_hudPanels.unk3 = 3;
-            D_800F4E70_hudPanels.unk2--;
-            if (D_800F4E70_hudPanels.unk2 != 0) {
+    timer = D_800F4E70_hudPanels.itemTimer;
+    if (D_800F4E70_hudPanels.itemPending != 0) {
+        D_800F4E70_hudPanels.itemTickDelay--;
+        if (D_800F4E70_hudPanels.itemTickDelay == 0) {
+            D_800F4E70_hudPanels.itemTickDelay = 3;
+            D_800F4E70_hudPanels.itemPending--;
+            if (D_800F4E70_hudPanels.itemPending != 0) {
                 Sound_PlaySE_800878D0(0x7A);
             }
         }
@@ -92,6 +87,6 @@ s32 Hud_DrawItemCount_8005FDA0(void) {
     sp18 = rot;
     sp28 = D_800A5AF0_itemCountModelScale;
     Model_DrawScreen_800207D4(&D_800F4DE0, &pos, &sp18, &sp28);
-    D_800F4E70_hudPanels.unk0 = timer;
+    D_800F4E70_hudPanels.itemTimer = timer;
     return 0;
 }

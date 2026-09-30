@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "monkey.h"
 
-typedef struct Unk800B4DB0 {
-    s8 unk0[4];
-    s16 unk4;
-    s8 unk6[0x82];
-} Unk800B4DB0;
-
 typedef struct Vec3s16 {
     s16 x;
     s16 y;
@@ -14,7 +8,7 @@ typedef struct Vec3s16 {
 } Vec3s16;
 
 extern u32 D_800AEC40_monkeyClock;
-extern Unk800B4DB0 *D_800B4DB0_monParams;
+extern MonParams *D_800B4DB0_monParams;
 extern Monkey *D_800B4DC8_curMonkey;
 
 extern s32 Monkey_IsSwimming_80033C20(void);
@@ -30,7 +24,7 @@ void Monkey_SpawnFootEffect_80038F20(void) {
         return;
     }
     m = D_800B4DC8_curMonkey;
-    if (D_800B4DB0_monParams[m->id].unk4 == 0) {
+    if (D_800B4DB0_monParams[m->id].speed2 == 0) {
         return;
     }
     act = m->action;

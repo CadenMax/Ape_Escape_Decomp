@@ -9,15 +9,10 @@ typedef struct {
     u8 unk4;
 } UnkAnim;
 
-typedef struct {
-    u8 pad0[9];
-    u8 unk9;
-} UnkB4EA0;
-
 extern SndSeq D_800F5B80_sndSeqs[];
 extern SndVoice D_800E08B0_sndVoices[];
 extern u32 D_800E1914_sndSeqData;
-extern UnkB4EA0 *D_800B4EA0_sndChannel;
+extern SndChannel *D_800B4EA0_sndChannel;
 
 void Snd_CtlModulation_8009ED28(u8 seq) {
     SndSeq *p;
@@ -47,7 +42,7 @@ void Snd_CtlModulation_8009ED28(u8 seq) {
         } while (i < 0x18);
         p->pos += 5;
     } else {
-        D_800B4EA0_sndChannel->unk9 = ((UnkAnim *)(p->pos + D_800E1914_sndSeqData))->unk2;
+        D_800B4EA0_sndChannel->modulation = ((UnkAnim *)(p->pos + D_800E1914_sndSeqData))->unk2;
         do {
             q2 = &D_800E08B0_sndVoices[i];
             if (q2->midiCh == (p->status & 0xF) && q2->bank == p->bank &&

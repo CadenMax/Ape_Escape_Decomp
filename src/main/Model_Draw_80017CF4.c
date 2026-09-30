@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 
 typedef struct UnkA17CF4Sub {
     s8 pad0[8];
@@ -21,14 +22,6 @@ typedef struct Scratch17CF4 {
     u8 unk3F4;
 } Scratch17CF4;
 
-typedef struct UnkEC060 {
-    s8 pad0[0x24];
-    u16 unk24;
-    s8 pad26[2];
-    u16 unk28;
-} UnkEC060;
-
-extern UnkEC060 D_800EC060_roomGrid;
 extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
 
 // Lights the model's vertex colours (GTE colour calc into the scratchpad) and
@@ -53,7 +46,7 @@ void Model_Draw_80017CF4(void *ot, void *arg1, UnkA17CF4 *mdl) {
     s->unk3C6 = 0;
     s->unk3C4 = 0;
     s->unk3F4 = 2;
-    s->unk3C0 = D_800EC060_roomGrid.unk24;
-    s->unk3C2 = D_800EC060_roomGrid.unk28;
+    s->unk3C0 = D_800EC060_roomGrid.fogScale;
+    s->unk3C2 = D_800EC060_roomGrid.fogStart;
     Model_EmitPrims_800180D8(ot, p, arg1, n);
 }

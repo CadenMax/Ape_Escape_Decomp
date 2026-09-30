@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cd.h"
 
 typedef struct {
     u8 a;
@@ -29,7 +30,7 @@ typedef struct {
 
 extern StructF5B60 D_800F5B60_cutsceneReq;
 extern s32 D_800F4E90_hudPanelFlags;
-extern s32 D_800E3950_cd[];
+extern CdManager D_800E3950_cd;
 
 extern void Player_SetMode_8007B3D4(s32 arg0);
 extern void Cd_FilePos_80012C0C(Struct10 *arg0, u16 arg1);
@@ -52,14 +53,14 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
         D_800F4E90_hudPanelFlags = 0;
         if (D_800F5B60_cutsceneReq.unk1 == 0) {
             Player_SetMode_8007B3D4(0xB);
-            if (D_800E3950_cd[0] == 0) {
+            if (D_800E3950_cd.state == 0) {
                 Cd_FilePos_80012C0C(&pos, 0x180);
                 req.unk0 = pos.unk0;
                 req.unk4 = 0x80136000;
                 req.unk8 = pos.unk4 >> 11;
-                Cd_Queue_80012360(0xE, &D_800E3950_cd[28], &D_800E3950_cd[17], 0);
-                Cd_Queue_80012360(2, &req, &D_800E3950_cd[17], 0);
-                Cd_Queue_80012360(0x20, &req, &D_800E3950_cd[17], (s32) &D_800F5B60_cutsceneReq.unk2);
+                Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
+                Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
+                Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, (s32) &D_800F5B60_cutsceneReq.unk2);
                 D_800F5B60_cutsceneReq.unk1 = state;
                 D_800F5B60_cutsceneReq.unk4 = 0;
             }

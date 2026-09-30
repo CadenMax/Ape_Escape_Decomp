@@ -1,18 +1,11 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x180];
-    s16 unk180;
-    u8 pad182[0x16];
-    u8 unk198;
-    u8 pad199[0x7A0 - 0x199];
-} Save;
+#include "card.h"
 
 extern s16 D_8013AF7E_state;
 extern s16 D_800E3940_card[];
 extern s16 D_8013AF92_caller;
 extern s16 D_8013AF80;
-extern Save D_800E1940_cardFile[];
+extern CardFile D_800E1940_cardFile;
 
 extern void MemCard_DrawChecking_8013FF2C(s32);
 extern void MemCard_DrawMainWindow_80139A54(s32);
@@ -159,8 +152,8 @@ s32 MemCard_FileScreenStep_80137E64(void) {
             break;
         }
         if (r == 1) {
-            D_800E1940_cardFile[D_800E3940_card[3]].unk180 = -1;
-            D_800E1940_cardFile[D_800E3940_card[3]].unk198 = 0;
+            D_800E1940_cardFile.slot[D_800E3940_card[3]].room = -1;
+            D_800E1940_cardFile.slot[D_800E3940_card[3]].name[0] = 0;
             Card_Request_80010000(2, 0);
             k = 0xC;
             goto L3;
@@ -186,7 +179,7 @@ s32 MemCard_FileScreenStep_80137E64(void) {
         }
         if (r == 1) {
             MemCard_SetState_8013784C(8, 0);
-            Card_StoreSave_8001078C(&D_800E1940_cardFile[D_800E3940_card[3]].unk180);
+            Card_StoreSave_8001078C(&D_800E1940_cardFile.slot[D_800E3940_card[3]].room);
             k = 2;
             goto L2;
         }

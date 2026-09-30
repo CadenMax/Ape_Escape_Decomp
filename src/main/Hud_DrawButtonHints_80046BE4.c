@@ -1,16 +1,10 @@
 #include "ctx.h"
+#include "hud.h"
 #include "game.h"
 #include "camera.h"
 #include "gadget.h"
 
-typedef struct Unk800F4E70 {
-    u8 pad0[4];
-    u16 unk4;
-    u8 pad6[0x1A];
-    s32 unk20;
-} Unk800F4E70;
-
-extern Unk800F4E70 D_800F4E70_hudPanels;
+extern HudPanels D_800F4E70_hudPanels;
 extern Gadgets D_800F51E0_gadgets;
 extern CameraCtl D_800E6990_cameraCtl;
 extern Game D_800EC410_game;
@@ -32,8 +26,8 @@ void Hud_DrawButtonHints_80046BE4(void) {
     u8 blink;
 
     base = 0;
-    if (D_800F4E70_hudPanels.unk20 & 8) {
-        base = D_800F4E70_hudPanels.unk4;
+    if (D_800F4E70_hudPanels.flags & 8) {
+        base = (u16)D_800F4E70_hudPanels.hintsOffsetY;
     }
     base += 0xC8;
 

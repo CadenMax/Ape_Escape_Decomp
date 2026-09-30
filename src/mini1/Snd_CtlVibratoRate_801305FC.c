@@ -4,7 +4,7 @@
 extern SndSeq D_8017EBB8_sndSeqs[];
 extern SndVoice D_8017DB30_sndVoices[];
 extern u32 D_8017EB94_sndSeqData;
-extern u8 *D_8018070C_sndChannel;
+extern SndChannel *D_8018070C_sndChannel;
 
 void Snd_CtlVibratoRate_801305FC(u8 seq) {
     SndSeq *p;
@@ -28,7 +28,7 @@ void Snd_CtlVibratoRate_801305FC(u8 seq) {
         }
         p->pos += 5;
     } else {
-        D_8018070C_sndChannel[0xC] = val;
+        D_8018070C_sndChannel->vibRate = val;
         for (i = 0; i < 0x18; i++) {
             q = &D_8017DB30_sndVoices[i];
             if (q->midiCh == (p->status & 0xF) && q->bank == p->bank && q->seq == seq && q->active == 1) {

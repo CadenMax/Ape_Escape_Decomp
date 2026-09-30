@@ -4,14 +4,6 @@
 #include "game.h"
 
 typedef struct {
-    u8 pad0[0xA];
-    u8 unkA;
-    u8 padB;
-    s32 unkC;
-    u8 pad10[8];
-} Entry18;
-
-typedef struct {
     u8 pad0[2];
     s16 unk2;
     u16 unk4;
@@ -41,14 +33,14 @@ extern Monkey *D_800E55B0_nearMonkeys[4];
 extern s32 D_800A8B38_demoPlaying;
 extern s32 D_800B4DD0_monkeyRand;
 extern Hdr *D_800B4DD4_monkeyHeader;
-extern u8 *D_800B4DB0_monParams;
+extern MonParams *D_800B4DB0_monParams;
 extern Game D_800EC410_game;
 extern s16 D_800AEC46_aliveMonkeys;
 extern s16 D_800AEC44_initialAliveMonkeys;
 extern u8 D_800B4DB4_noMonkeyData;
 extern char D_800A4A10_strTooManyMonkeys[];
 extern Tbl *D_800B4DCC_monkeyRoutes;
-extern Entry18 *D_800B4DC0_monkeyNodes;
+extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern u16 D_800B4DE0_monkeyEdgeCount;
 extern u8 *D_800B4DDC_monkeyEdges;
 extern s16 D_800B4DD8_monkeyNodeCount;
@@ -93,7 +85,7 @@ void Monkeys_InitRoom_800395AC(void) {
         D_800B4DD0_monkeyRand = func_8002E540(-1) * 8991;
     }
     D_800B4DD4_monkeyHeader = (Hdr *)D_800EC410_game.monkeyData;
-    D_800B4DB0_monParams = (u8 *)D_800B4DD4_monkeyHeader + 0x2A;
+    D_800B4DB0_monParams = (MonParams *)((u8 *)D_800B4DD4_monkeyHeader + 0x2A);
     for (i = 0; i < 8; i++) {
         D_800E55C0_monkeys[i].state = 2;
     }
@@ -121,7 +113,7 @@ void Monkeys_InitRoom_800395AC(void) {
     p = (Tbl *)(base + D_800B4DD4_monkeyHeader->unk4);
     if (p != 0) {
         D_800B4DCC_monkeyRoutes = p;
-        D_800B4DC0_monkeyNodes = (Entry18 *)((u8 *)p + 0x488);
+        D_800B4DC0_monkeyNodes = (MonkeyNode *)((u8 *)p + 0x488);
         data = (u8 *)p + p->unk2;
         D_800B4DE0_monkeyEdgeCount = p->unk4;
         D_800B4DDC_monkeyEdges = (u8 *)p + p->unk6;
@@ -166,8 +158,8 @@ void Monkeys_InitRoom_800395AC(void) {
     DebugMenu_SetupMonParams_80043110(0);
     if (D_800EC410_game.totalMonkeys > 0) {
         for (i = 0; i < D_800B4DD8_monkeyNodeCount; i++) {
-            D_800B4DC0_monkeyNodes[i].unkC = (s32)data;
-            data += D_800B4DC0_monkeyNodes[i].unkA * 2;
+            D_800B4DC0_monkeyNodes[i].links = (u16 *)data;
+            data += D_800B4DC0_monkeyNodes[i].linkCount * 2;
         }
         for (i = 0; i < D_800AEC48_roomMonkeyCount; i++) {
             D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];

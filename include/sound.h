@@ -209,4 +209,25 @@ typedef struct SndCtl {
     u16 rate;               // 0x3E ticks per second: 60, or 50 (Snd_SetTickRate_800A2380)
 } SndCtl;
 
+// A MIDI channel record: 16 bytes, 16 per sequence at SndSeq.data + 0x10 + ch * 16
+// (for an SE, at bank header + header[0x20] + 0x10). The data file supplies the
+// initial values; control events edit them in place. The driver keeps a pointer to
+// the current record (main D_800B4EA0_sndChannel, MINI1 D_8018070C_sndChannel, MINI2 D_80170F4C_sndChannel),
+// set by Snd_LookupProgram_8009D950 for each event and by the loops that step all 16.
+typedef struct SndChannel {
+    u8 unk00;               // 0x00
+    u8 unk01;               // 0x01
+    u8 program;             // 0x02 program number (0xC0, Snd_EvProgramChange_8009ECB0)
+    u8 volume;              // 0x03 channel volume (controller 7, Snd_CtlVolume_8009F2F8); faded by Snd_StepFades_800A0C44
+    u8 pan;                 // 0x04 0x40 = centre (controller 10, Snd_CtlPan_8009F648); copied to SndVoice.pan
+    u8 pad05[4];
+    u8 modulation;          // 0x09 controller 1 (Snd_CtlModulation_8009ED28); SndVoice.vibDepth, 0 = no vibrato
+    u8 bend;                // 0x0A pitch bend, 0x40 = centre (0xE0, Snd_EvPitchBend_800A0130); reset by a program change
+    u8 damper;              // 0x0B controller 64 (Snd_CtlDamper_8009F988); 0x7F holds notes; reset to 0x40 by a program change
+    u8 vibRate;             // 0x0C controller 2 (Snd_CtlVibratoRate_8009EF08); SndVoice.vibRate
+    u8 pad0D;
+    u8 outVol;              // 0x0E volume x master volume (data +0) >> 7; SndVoice.volChan
+    u8 pad0F;
+} SndChannel;
+
 #endif

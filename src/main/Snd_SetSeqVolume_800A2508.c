@@ -1,18 +1,10 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct StructB4EA0 {
-    u8 pad0[3];
-    u8 unk3;
-    u8 pad4[0xA];
-    s8 unkE;
-    u8 padF;
-} StructB4EA0;
-
 extern SndSeq D_800F5B80_sndSeqs[];
 extern SndVoice D_800E08B0_sndVoices[];
 extern u8 *D_800B4EA4;
-extern StructB4EA0 *D_800B4EA0_sndChannel;
+extern SndChannel *D_800B4EA0_sndChannel;
 
 extern void Snd_UpdateVoiceVolume_800A09E0(u16, SndVoice *);
 
@@ -33,9 +25,9 @@ s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol) {
                 D_800B4EA4 = p->data;
                 ret = *D_800B4EA4;
                 *D_800B4EA4 = vol;
-                D_800B4EA0_sndChannel = (StructB4EA0 *) (p->data + 0x10);
+                D_800B4EA0_sndChannel = (SndChannel *) (p->data + 0x10);
                 for (i = 0; i < 0x10; i++) {
-                    D_800B4EA0_sndChannel->unkE = (D_800B4EA0_sndChannel->unk3 * vol) >> 7;
+                    D_800B4EA0_sndChannel->outVol = (D_800B4EA0_sndChannel->volume * vol) >> 7;
                     D_800B4EA0_sndChannel++;
                 }
                 i = 0;

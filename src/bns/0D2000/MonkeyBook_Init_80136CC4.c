@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 
 typedef struct SourceEntry {
     u16 offset;
@@ -14,13 +15,6 @@ typedef struct Archive {
 typedef struct Model {
     char data[32];
 } Model;
-
-typedef struct Context {
-    char pad0[0x1C];
-    s32 flag;
-    char pad20[4];
-    s32 x, y, z;
-} Context;
 
 typedef struct {
     u8 pad[0x2D4];
@@ -48,7 +42,6 @@ extern u8 D_80139470_totalDigits[];
 extern u8 *D_80139478_monkeyData;
 extern Model *D_8013947C_models;
 extern Save D_800F4410_gameHi;
-extern Context D_800EC060_roomGrid;
 extern char D_800E7980_viewMatrix[];
 
 extern s32 Save_LevelStatus_80096660(s32);
@@ -121,10 +114,10 @@ s32 MonkeyBook_Init_80136CC4(void) {
     }
     func_8002FB10(0xA4);
     Light_SetMode_80015D78(0, 0, 0, 0);
-    D_800EC060_roomGrid.x = 0;
-    D_800EC060_roomGrid.y = 4096;
-    D_800EC060_roomGrid.z = 4096;
-    D_800EC060_roomGrid.flag = 0;
+    D_800EC060_roomGrid.fogScale = 0;
+    D_800EC060_roomGrid.fogStart = 4096;
+    D_800EC060_roomGrid.unk2C = 4096;
+    *(s32 *)&D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
     Matrix_Identity_8004639C(D_800E7980_viewMatrix);
     D_801391C0_spinAngle = 0;

@@ -1,15 +1,10 @@
 #include "ctx.h"
 #include "monkey.h"
 
-typedef struct Room {
-    u8 pad0[0x14];
-    u8 unk14[4];
-} Room;
-
 extern s16 D_800AEC48_roomMonkeyCount;
 extern s16 D_800AEC46_aliveMonkeys;
 extern Monkey *D_800B4DC8_curMonkey;
-extern Room *D_800B4DC0_monkeyNodes;
+extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern Monkey *D_800E55B0_nearMonkeys[4];
 extern Monkey D_800E55C0_monkeys[];
 extern VECTOR D_800EC2C4_playerPosX;
@@ -110,7 +105,7 @@ void Monkeys_SelectNearest_800426E4(void) {
                 D_800B4DC8_curMonkey->goalNode = e6;
                 D_800B4DC8_curMonkey->routeStep = d8;
             }
-            D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
+            D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].goalField[D_800B4DC8_curMonkey->nearSlot] = 1;
             D_800B4DC8_curMonkey->spreadCount = 1;
         }
     }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "hud.h"
 #include "game.h"
 #include "gte_extra.h"
 #include "tag24.h"
@@ -18,15 +19,10 @@ typedef struct {
     u16 unk2A;
 } Env;
 
-typedef struct {
-    u8 pad[0x20];
-    s32 unk20;
-} Flags;
-
 extern Game D_800EC410_game;
 extern s16 D_800E798E;
 extern u8 D_800E69C8_camRadarView;
-extern Flags D_800F4E70_hudPanels;
+extern HudPanels D_800F4E70_hudPanels;
 extern s32 Cutscene_IsActive_8009B880(void);
 extern s32 Stage_IsTimed_80097758(void);
 extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
@@ -106,24 +102,24 @@ void Hud_Draw_8005E120(void) {
                 Hud_DrawFreezeGauge_8005FFF4(r);
             }
         }
-        if (D_800F4E70_hudPanels.unk20 & 0x10) {
+        if (D_800F4E70_hudPanels.flags & 0x10) {
             Hud_DrawCookies_8005E4D8();
         }
-        if (D_800F4E70_hudPanels.unk20 & 0x20) {
+        if (D_800F4E70_hudPanels.flags & 0x20) {
             Hud_DrawGadgets_800816F8();
         }
         break;
     }
-    if (D_800F4E70_hudPanels.unk20 & 8) {
+    if (D_800F4E70_hudPanels.flags & 8) {
         Hud_DrawLivesPanel_80095770();
     }
-    if ((D_800F4E70_hudPanels.unk20 & 2) && D_800E69C8_camRadarView != 1) {
+    if ((D_800F4E70_hudPanels.flags & 2) && D_800E69C8_camRadarView != 1) {
         Hud_DrawButtonHints_80046BE4();
     }
-    if (D_800F4E70_hudPanels.unk20 & 4) {
+    if (D_800F4E70_hudPanels.flags & 4) {
         Hud_DrawMonkeyPanel_8009537C();
     }
-    if (D_800F4E70_hudPanels.unk20 & 1) {
+    if (D_800F4E70_hudPanels.flags & 1) {
         Hud_DrawItemCounter_80095A04();
     }
     if (D_800EC410_game.level == 7) {

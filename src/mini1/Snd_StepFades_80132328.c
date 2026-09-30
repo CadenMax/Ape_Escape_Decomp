@@ -1,17 +1,17 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Elem {
+typedef struct SeqHdr {
     u8 unk0;
     u8 unk1;
     u8 unk2;
     u8 unk3;
     u8 unk4[0xC];
-} Elem;
+} SeqHdr;
 
 extern SndSeq D_8017EBB8_sndSeqs[];
-extern Elem *D_80180708;
-extern Elem *D_8018070C_sndChannel;
+extern SeqHdr *D_80180708;
+extern SndChannel *D_8018070C_sndChannel;
 
 extern u8 Snd_LerpU8_801322CC(u8, u8, u8, u8);
 extern void Snd_SetSeqVolume_80133C00(u8, u8);
@@ -32,7 +32,7 @@ void Snd_StepFades_80132328(u8 seq) {
     }
 
     if (p->fade.f.mOn[0] != 0) {
-        D_80180708 = (Elem *)p->data;
+        D_80180708 = (SeqHdr *)p->data;
         if (D_80180708->unk0 != p->fade.f.mTarget[0]) {
             if (p->fade.f.mLeft[0] != 0) {
                 D_80180708->unk0 = Snd_LerpU8_801322CC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
@@ -45,16 +45,16 @@ void Snd_StepFades_80132328(u8 seq) {
         }
     }
 
-    D_8018070C_sndChannel = ((Elem *)p->data) + 1;
+    D_8018070C_sndChannel = ((SndChannel *)p->data) + 1;
     for (i = 0; i < 0x10; i++) {
-        if (D_8018070C_sndChannel->unk3 != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
+        if (D_8018070C_sndChannel->volume != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
             if (p->fade.f.left[i] != 0) {
-                D_8018070C_sndChannel->unk3 = Snd_LerpU8_801322CC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
+                D_8018070C_sndChannel->volume = Snd_LerpU8_801322CC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
                 p->fade.f.left[i]--;
             } else {
-                D_8018070C_sndChannel->unk3 = p->fade.f.target[i];
+                D_8018070C_sndChannel->volume = p->fade.f.target[i];
             }
-            Snd_SetChannelVolume_801327D0(seq, i, D_8018070C_sndChannel->unk3);
+            Snd_SetChannelVolume_801327D0(seq, i, D_8018070C_sndChannel->volume);
             count++;
         }
         D_8018070C_sndChannel++;

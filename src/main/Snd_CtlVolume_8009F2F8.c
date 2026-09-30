@@ -7,18 +7,11 @@ typedef struct StructQ {
     u8 pad04[0x10 - 0x04];
 } StructQ;
 
-typedef struct StructR {
-    u8 pad00[0x03];
-    u8 unk03;
-    u8 pad04[0x0E - 0x04];
-    s8 unk0E;
-} StructR;
-
 extern SndSeq D_800F5B80_sndSeqs[];
 extern SndVoice D_800E08B0_sndVoices[];
 extern StructQ *D_800E1934_spuRegs;
 extern SndCtl D_800F7680_sndCtl;
-extern StructR *D_800B4EA0_sndChannel;
+extern SndChannel *D_800B4EA0_sndChannel;
 extern u8 *D_800B4EA4;
 extern u8 *D_800E1914_sndSeqData;
 
@@ -55,8 +48,8 @@ void Snd_CtlVolume_8009F2F8(u8 seq) {
         }
         p->pos += 6;
     } else {
-        D_800B4EA0_sndChannel->unk03 = D_800E1914_sndSeqData[p->pos + 2];
-        D_800B4EA0_sndChannel->unk0E = (*D_800B4EA4 * D_800B4EA0_sndChannel->unk03) >> 7;
+        D_800B4EA0_sndChannel->volume = D_800E1914_sndSeqData[p->pos + 2];
+        D_800B4EA0_sndChannel->outVol = (*D_800B4EA4 * D_800B4EA0_sndChannel->volume) >> 7;
         for (i = 0; (u16)i < 0x18; i++) {
             f = &D_800E08B0_sndVoices[(u16)i];
             t = f->active;

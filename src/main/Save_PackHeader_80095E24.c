@@ -1,40 +1,7 @@
 #include "ctx.h"
+#include "card.h"
 #include "game.h"
 #include "gadget.h"
-
-typedef struct {
-    u8 pad0[2];
-    u16 unk2;
-    s32 unk4;
-    s32 unk8;
-    u32 unkC;
-    s32 unk10;
-    u32 unk14;
-    u8 pad18[0x10];
-    u8 unk28[0x20];
-    u8 unk48[0x20];
-    u16 unk68[0x80];
-    u8 pad168[0x2F4 - 0x168];
-    u8 unk2F4[0x2F0];
-    s32 unk5E4[0x20];
-    s32 unk664;
-    s32 unk668;
-    s32 unk66C[8];
-    s32 unk68C;
-    s32 unk690[0x20];
-    u16 unk710;
-    u8 pad712[2];
-    u8 unk714;
-    u8 pad715;
-    u16 unk716;
-    s32 unk718;
-    u8 pad71C[0x7A0 - 0x71C];
-} UnkE00D8;
-
-typedef struct {
-    u8 pad0[0x180];
-    UnkE00D8 slot[1];
-} UnkE1940;
 
 typedef struct {
     u16 pad;
@@ -47,8 +14,8 @@ typedef struct {
     u8 b; u8 pb[3];
 } Pair;
 
-extern UnkE00D8 D_800E00D8_save;
-extern UnkE1940 D_800E1940_cardFile;
+extern CardSlot D_800E00D8_save;
+extern CardFile D_800E1940_cardFile;
 extern s16 D_800E3946_cardSlot;
 extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
@@ -72,21 +39,21 @@ s32 Save_PackHeader_80095E24(void) {
     Pair t;
     s32 m;
 
-    D_800E00D8_save.unk14 = 0;
+    D_800E00D8_save.options = 0;
     Sound_GetVolume_8008658C(&t);
     m = 0xFF0000;
-    D_800E00D8_save.unk14 |= (t.a << 16) & m;
-    D_800E00D8_save.unk14 |= (u8)t.b << 24;
+    D_800E00D8_save.options |= (t.a << 16) & m;
+    D_800E00D8_save.options |= (u8)t.b << 24;
     if (D_800EC410_game.stereo != 0) {
-        D_800E00D8_save.unk14 |= 1;
+        D_800E00D8_save.options |= 1;
     }
     if (D_800EC410_game.vibration != 0) {
-        D_800E00D8_save.unk14 |= 2;
+        D_800E00D8_save.options |= 2;
     }
-    D_800E00D8_save.unk2 = D_800EC410_game.lives | (D_800EC410_game.unk8170 << 8);
-    D_800E00D8_save.unk4 = D_800F51E0_gadgets.owned;
-    D_800E00D8_save.unk8 = *(s32 *)D_800F51E0_gadgets.buttons;
-    D_800E00D8_save.unkC = ((D_800EC392_heldGadget << 16) & m) | (D_800F51E0_gadgets.slingAmmoA << 8) | D_800F51E0_gadgets.slingAmmoB;
+    D_800E00D8_save.lives = D_800EC410_game.lives | (D_800EC410_game.unk8170 << 8);
+    D_800E00D8_save.gadgetsOwned = D_800F51E0_gadgets.owned;
+    D_800E00D8_save.gadgetButtons = *(s32 *)D_800F51E0_gadgets.buttons;
+    D_800E00D8_save.ammo = ((D_800EC392_heldGadget << 16) & m) | (D_800F51E0_gadgets.slingAmmoA << 8) | D_800F51E0_gadgets.slingAmmoB;
     D_800E00D8_save.unk10 = ((D_800EC410_game.unk815C << 8) & 0xFF00) | (u8)D_800EC410_game.unk815E;
     return 0;
 }

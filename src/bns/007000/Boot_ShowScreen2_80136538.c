@@ -1,16 +1,12 @@
 #include "ctx.h"
+#include "cd.h"
 #include "game.h"
 
 typedef struct {
     s16 x, y, w, h;
 } MyRect;
 
-typedef struct {
-    /* 0x0000 */ u8 unk0[0x20];
-    /* 0x0020 */ s32 unk20;
-} SysWork;
-
-extern SysWork D_800E3950_cd;
+extern CdManager D_800E3950_cd;
 extern Game D_800EC410_game;
 
 extern void func_80028900(MyRect *, s32, s32, s32);
@@ -55,7 +51,7 @@ s32 Boot_ShowScreen2_80136538(void) {
                 flag = 0;
             }
         }
-        if (D_800E3950_cd.unk20 != 6) {
+        if (D_800E3950_cd.listIdx != 6) {
             if (counter < 0) {
                 counter = 0;
             }

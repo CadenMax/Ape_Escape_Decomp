@@ -1,17 +1,17 @@
 #include "ctx.h"
 #include "sound.h"
 
-typedef struct Elem {
+typedef struct SeqHdr {
     u8 unk0;
     u8 unk1;
     u8 unk2;
     u8 unk3;
     u8 unk4[0xC];
-} Elem;
+} SeqHdr;
 
 extern SndSeq D_8016F3F8_sndSeqs[];
-extern Elem *D_80170F48;
-extern Elem *D_80170F4C_sndChannel;
+extern SeqHdr *D_80170F48;
+extern SndChannel *D_80170F4C_sndChannel;
 
 extern u8 Snd_LerpU8_801267AC(u8, u8, u8, u8);
 extern void Snd_SetSeqVolume_801280E0(u8, u8);
@@ -32,7 +32,7 @@ void Snd_StepFades_80126808(u8 seq) {
     }
 
     if (p->fade.f.mOn[0] != 0) {
-        D_80170F48 = (Elem *)p->data;
+        D_80170F48 = (SeqHdr *)p->data;
         if (D_80170F48->unk0 != p->fade.f.mTarget[0]) {
             if (p->fade.f.mLeft[0] != 0) {
                 D_80170F48->unk0 = Snd_LerpU8_801267AC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
@@ -45,16 +45,16 @@ void Snd_StepFades_80126808(u8 seq) {
         }
     }
 
-    D_80170F4C_sndChannel = (Elem *)p->data + 1;
+    D_80170F4C_sndChannel = (SndChannel *)p->data + 1;
     for (i = 0; i < 0x10; i++) {
-        if (D_80170F4C_sndChannel->unk3 != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
+        if (D_80170F4C_sndChannel->volume != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
             if (p->fade.f.left[i] != 0) {
-                D_80170F4C_sndChannel->unk3 = Snd_LerpU8_801267AC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
+                D_80170F4C_sndChannel->volume = Snd_LerpU8_801267AC(p->fade.f.target[i], p->fade.f.from[i], p->fade.f.len[i], p->fade.f.left[i]);
                 p->fade.f.left[i]--;
             } else {
-                D_80170F4C_sndChannel->unk3 = p->fade.f.target[i];
+                D_80170F4C_sndChannel->volume = p->fade.f.target[i];
             }
-            Snd_SetChannelVolume_80126CB0(seq, i, D_80170F4C_sndChannel->unk3);
+            Snd_SetChannelVolume_80126CB0(seq, i, D_80170F4C_sndChannel->volume);
             count++;
         }
         D_80170F4C_sndChannel++;

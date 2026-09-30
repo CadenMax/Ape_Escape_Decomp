@@ -6,12 +6,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-} Counter;
-
-extern Counter D_800E7860_zakoGen;
+extern ZakoGen D_800E7860_zakoGen;
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
@@ -76,7 +71,7 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
         ZakoAI_Type40_BurstDebris_8013D89C(obj);
         Sound_FreeLoopSlot_800881F8(obj->loopSE);
         Obj_PlaySE_80055424(obj, 0xBD);
-        D_800E7860_zakoGen.unk1--;
+        D_800E7860_zakoGen.live--;
         Zako_Kill_80051EB8(obj, 0);
         break;
     }

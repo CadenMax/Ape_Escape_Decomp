@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "game.h"
 
 typedef struct Scr3F0 {
@@ -12,18 +13,7 @@ typedef struct Scr3F0 {
     s16 unkE;
 } Scr3F0;
 
-typedef struct Grid {
-    u16 w;
-    u16 d;
-    s32 pad4;
-    u32 *cells;
-    s32 padC;
-    s32 pad10;
-    s16 *heights;
-} Grid;
-
 extern Game D_800EC410_game;
-extern Grid D_800EC060_roomGrid;
 extern s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z);
 
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {

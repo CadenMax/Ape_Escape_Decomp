@@ -1,22 +1,11 @@
 #include "ctx.h"
+#include "cd.h"
 #include "player.h"
 #include "game.h"
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    u8 pad1C[0x4C];
-    s32 unk68;
-} Card;
-
 extern Game D_800EC410_game;
 extern u16 D_800EC2FE_playerState;
-extern Card D_800E3950_cd;
+extern CdManager D_800E3950_cd;
 extern Player D_800EC2A0_player;
 
 extern void Game_Transition_8005D130(s32, s32, s32);
@@ -44,10 +33,10 @@ s32 Game_UpdateExit_8005D8C0(void) {
     }
     Cd_Manage_800125B8();
     st = D_800EC410_game.exitReason.h;
-    if ((st & 0xC000) && D_800E3950_cd.unk0 == 0) {
-        D_800E3950_cd.unk4 = -1;
-        D_800E3950_cd.unk10 = -1;
-        D_800E3950_cd.unk8 = 0;
+    if ((st & 0xC000) && D_800E3950_cd.state == 0) {
+        D_800E3950_cd.exitStep = -1;
+        D_800E3950_cd.seekSector = -1;
+        D_800E3950_cd.loadPhase = 0;
         D_800EC410_game.exitReason.h = st & 0x7FFF;
     }
     flags = D_800EC410_game.exitReason.h & 0x6000;
@@ -55,21 +44,21 @@ s32 Game_UpdateExit_8005D8C0(void) {
     case 3:
         r = Room_CheckTriggerZones_80010D80(0);
         if (r >= 0) {
-            if (D_800E3950_cd.unk4 < 0) {
-                D_800E3950_cd.unk4 = 0;
-                D_800E3950_cd.unk14 = r;
-                if (D_800E3950_cd.unk10 == Load_RoomStartSector_80010D04(r >> 8))
+            if (D_800E3950_cd.exitStep < 0) {
+                D_800E3950_cd.exitStep = 0;
+                D_800E3950_cd.exitZone = r;
+                if (D_800E3950_cd.seekSector == Load_RoomStartSector_80010D04(r >> 8))
                     Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
                 else
                     Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
             }
         } else {
-            D_800E3950_cd.unk4 = -1;
+            D_800E3950_cd.exitStep = -1;
         }
         break;
     case 4:
         r = Room_CheckTriggerZones_80010D80(0);
-        if (r < 0 || D_800E3950_cd.unk14 != r)
+        if (r < 0 || D_800E3950_cd.exitZone != r)
             goto fail;
         if (Room_CheckTriggerZones_80010D80(1) >= 0) {
             D_800EC410_game.freezeFlags = -1;
@@ -77,46 +66,46 @@ s32 Game_UpdateExit_8005D8C0(void) {
             D_800EC2A0_player.moveY = 0;
             D_800EC2A0_player.moveX = 0;
         }
-        if (D_800E3950_cd.unk0 != 0)
+        if (D_800E3950_cd.state != 0)
             break;
-        if (D_800E3950_cd.unk68 == D_800E3950_cd.unk18) {
-            D_800E3950_cd.unk8 = 0;
-            D_800E3950_cd.unk10 = Load_RoomStartSector_80010D04(r >> 8);
+        if (D_800E3950_cd.pos == D_800E3950_cd.seekPos) {
+            D_800E3950_cd.loadPhase = 0;
+            D_800E3950_cd.seekSector = Load_RoomStartSector_80010D04(r >> 8);
             Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
         } else {
-            D_800E3950_cd.unk4 = 0;
+            D_800E3950_cd.exitStep = 0;
             Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
         }
         break;
     case 5:
         r = Room_CheckTriggerZones_80010D80(0);
-        if (r < 0 || D_800E3950_cd.unk14 != r) {
+        if (r < 0 || D_800E3950_cd.exitZone != r) {
         fail:
-            D_800E3950_cd.unk4 = -1;
+            D_800E3950_cd.exitStep = -1;
             Game_Transition_8005D130(flags | 3, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
         r = Room_CheckTriggerZones_80010D80(1);
         if (r < 0)
             break;
-        D_800E3950_cd.unkC = r;
+        D_800E3950_cd.exitDest = r;
         Game_Transition_8005D130(6, r >> 8, r & 0xFF);
         break;
     case 6:
         D_800EC410_game.unk813A++;
         Transition_SwapAndWipe_8007A1AC();
-        switch (D_800E3950_cd.unk8) {
+        switch (D_800E3950_cd.loadPhase) {
         case 0:
         case 1:
             if (Load_Poll_800116C0() < 0)
-                D_800E3950_cd.unk8 = 2;
+                D_800E3950_cd.loadPhase = 2;
             break;
         case 2:
-            t = D_800E3950_cd.unkC;
+            t = D_800E3950_cd.exitDest;
             Game_Transition_8005D130(2, t >> 8, t & 0xFF);
-            D_800E3950_cd.unk4 = -1;
-            D_800E3950_cd.unk8 = 0;
-            D_800E3950_cd.unk10 = -1;
+            D_800E3950_cd.exitStep = -1;
+            D_800E3950_cd.loadPhase = 0;
+            D_800E3950_cd.seekSector = -1;
             break;
         }
         break;
@@ -134,7 +123,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
         break;
     case 20:
         D_800EC2A0_player.flags |= 0x20;
-        if (D_800E3950_cd.unk0 == 0)
+        if (D_800E3950_cd.state == 0)
             Transition_LeaveStageEnd_800956A8();
         break;
     case 1:

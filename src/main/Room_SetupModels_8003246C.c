@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "roommodel.h"
 #include "game.h"
 
@@ -8,16 +9,6 @@ typedef struct {
     s32 n;
     u32 data[1];
 } MapHdr;
-
-typedef struct {
-    u16 w;
-    u16 h;
-    s32 n;
-    u32 *p8;
-    u32 *pC;
-    u32 *p10;
-    u32 *p14;
-} Map;
 
 typedef struct {
     u16 model;
@@ -34,7 +25,6 @@ typedef struct {
 } UnkEntry;
 
 extern Game D_800EC410_game;
-extern Map D_800EC060_roomGrid;
 extern RoomModel *D_800B4E24_roomModels;
 extern MATRIX D_800E79C0_roomModelMats[];
 extern u8 D_800A49C0_strRtModelOver[];
@@ -57,13 +47,13 @@ s32 Room_SetupModels_8003246C(void) {
     s32 x, y, z;
 
     D_800EC060_roomGrid.w = ((MapHdr *)D_800EC410_game.roomMap)->w;
-    D_800EC060_roomGrid.h = ((MapHdr *)D_800EC410_game.roomMap)->h;
+    D_800EC060_roomGrid.d = ((MapHdr *)D_800EC410_game.roomMap)->h;
     if (!(*(u32 *)D_800EC410_game.levelHeader & 2)) {
-        D_800EC060_roomGrid.n = ((MapHdr *)D_800EC410_game.roomMap)->n;
-        D_800EC060_roomGrid.p8 = ((MapHdr *)D_800EC410_game.roomMap)->data;
-        D_800EC060_roomGrid.pC = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.h];
-        D_800EC060_roomGrid.p10 = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.h] + D_800EC060_roomGrid.n;
-        D_800EC060_roomGrid.p14 = D_800EC060_roomGrid.p10 + D_800EC060_roomGrid.w * D_800EC060_roomGrid.h * 2;
+        D_800EC060_roomGrid.unk4 = ((MapHdr *)D_800EC410_game.roomMap)->n;
+        D_800EC060_roomGrid.cells = ((MapHdr *)D_800EC410_game.roomMap)->data;
+        D_800EC060_roomGrid.unkC = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.d];
+        D_800EC060_roomGrid.unk10 = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.d] + D_800EC060_roomGrid.unk4;
+        D_800EC060_roomGrid.heights = (s16 *)(D_800EC060_roomGrid.unk10 + D_800EC060_roomGrid.w * D_800EC060_roomGrid.d * 2);
     }
     D_800B4E24_roomModels = (o = Mem_BumpAlloc_8008C298(D_800EC410_game.modelCount << 5));
     for (i = cnt = 0; i < D_800EC410_game.modelCount; i++) {

@@ -1,12 +1,8 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 unk0[5];
-    u8 unk5;
-} Struct800E7860;
+#include "zako.h"
 
 extern u8 D_800E7865_zakoFrameHookCount;
-extern Struct800E7860 D_800E7860_zakoGen;
+extern ZakoGen D_800E7860_zakoGen;
 extern s32 D_800B8DE0_zakoFrameHooks[2];
 
 s32 Zako_AddFrameHook_800575A8(s32 hook) {
@@ -20,7 +16,7 @@ s32 Zako_AddFrameHook_800575A8(s32 hook) {
             return 2;
         }
     }
-    D_800B8DE0_zakoFrameHooks[D_800E7860_zakoGen.unk5] = hook;
-    D_800E7860_zakoGen.unk5++;
+    D_800B8DE0_zakoFrameHooks[D_800E7860_zakoGen.hookCount] = hook;
+    D_800E7860_zakoGen.hookCount++;
     return 1;
 }

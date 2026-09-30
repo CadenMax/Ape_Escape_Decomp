@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "hud.h"
 #include "game.h"
 #include "camera.h"
 #include "player.h"
@@ -7,18 +8,13 @@
 
 
 typedef struct {
-    u8 pad0[0x20];
-    u32 unk20;
-} Unk4E70;
-
-typedef struct {
     u8 pad0[0x80];
     s32 unk80;
     s16 unk84;
 } Unk4E30;
 
 extern Game D_800EC410_game;
-extern Unk4E70 D_800F4E70_hudPanels;
+extern HudPanels D_800F4E70_hudPanels;
 extern Player D_800EC2A0_player;
 extern Gadgets D_800F51E0_gadgets;
 extern StageObj *D_800B4E84_stageObj;
@@ -70,7 +66,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
 
     if (mode == 0xB || mode == 0xE) {
         D_800EC410_game.unk815A = 0xB;
-        D_800F4E70_hudPanels.unk20 &= ~0x10;
+        D_800F4E70_hudPanels.flags &= ~0x10;
         if (mode == 0xB) {
             D_800EC410_game.freezeFlags = 0xE;
         }

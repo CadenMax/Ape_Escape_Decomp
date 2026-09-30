@@ -13,7 +13,7 @@ extern void Zako_TriggerGenerator_80052D0C(s32);
 extern s32 func_8002FB70(s32);
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 
-// Zako_TriggerGenerator_80052D0C(1) arms the ZAKO generator (D_800E78A2_zakoGenTrigger); the generator-counted types here are 0x3D and 0x45 (both decrement D_800E7860_zakoGen.unk1 on death).
+// Zako_TriggerGenerator_80052D0C(1) arms the ZAKO generator (D_800E78A2_zakoGenTrigger); the generator-counted types here are 0x3D and 0x45 (both decrement D_800E7860_zakoGen.live on death).
 s32 Gimmick_WobbleOnHitUpdate_8013EFB0(SpawnEntry *se) {
     MATRIX mtx;
     SVECTOR rot;

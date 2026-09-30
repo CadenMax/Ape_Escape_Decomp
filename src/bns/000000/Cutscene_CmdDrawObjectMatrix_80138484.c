@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "game.h"
 
 typedef struct Struct8013C5C8 {
@@ -25,19 +26,11 @@ typedef struct StructInner {
     u16 unk2;
 } StructInner;
 
-typedef struct Struct800EC060 {
-    u8 pad0[0x20];
-    u8 unk20;
-    u8 unk21;
-    u8 unk22;
-} Struct800EC060;
-
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
 extern Struct8013C5C0 D_8013C5C0_lastDrawCmd;
 extern Struct8013C5C8 D_8013C5C8_drawParams;
 extern Game D_800EC410_game;
-extern Struct800EC060 D_800EC060_roomGrid;
 
 extern StructInner **Cutscene_GetObject_80139950(s32);
 extern s32 Cutscene_GetObjectFlags_80139E64(s32);
@@ -63,7 +56,7 @@ void Cutscene_CmdDrawObjectMatrix_80138484(StructArg0 *cmd, MATRIX *args) {
     if (Cutscene_GetObjectFlags_80139E64(cmd->unk3) & 1) {
         func_80031600(0xFF, 0xFF, 0xFF);
         Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->unk2 & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
-        func_80031600(D_800EC060_roomGrid.unk20, D_800EC060_roomGrid.unk21, D_800EC060_roomGrid.unk22);
+        func_80031600(D_800EC060_roomGrid.backColour.r, D_800EC060_roomGrid.backColour.g, D_800EC060_roomGrid.backColour.b);
     } else {
         Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->unk2 & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
     }

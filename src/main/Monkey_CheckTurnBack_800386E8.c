@@ -31,14 +31,9 @@ typedef struct Struct386E8 {
     u16 unkF4;
 } Struct386E8;
 
-typedef struct Struct386E8B {
-    u8 pad0[0x14];
-    u8 unk14[4];
-} Struct386E8B;
-
 extern Monkey *D_800B4DC8_curMonkey;
 extern Struct386E8 *D_800B4DB8_monkeyTarget;
-extern Struct386E8B *D_800B4DC0_monkeyNodes;
+extern MonkeyNode *D_800B4DC0_monkeyNodes;
 
 extern void Monkey_NodePos_80034F18(u16 arg0, UVec2 *arg1);
 extern s32 func_80033A0C(void);
@@ -89,7 +84,7 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
     node0 = D_800B4DC8_curMonkey->nodeHistory[0];
     slot = D_800B4DC8_curMonkey->nearSlot;
     node1 = D_800B4DC8_curMonkey->nodeHistory[1];
-    if (D_800B4DC0_monkeyNodes[node0].unk14[slot] < D_800B4DC0_monkeyNodes[node1].unk14[slot]) {
+    if (D_800B4DC0_monkeyNodes[node0].goalField[slot] < D_800B4DC0_monkeyNodes[node1].goalField[slot]) {
         Monkey_NodePos_80034F18(node1, &nodePos);
         toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
         toNode.y = 0;

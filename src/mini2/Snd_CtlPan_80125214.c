@@ -7,16 +7,11 @@ typedef struct {
     /* 0x04 */ u8 pad04[0xC];
 } StructQ;
 
-typedef struct {
-    /* 0x00 */ u8 pad00[4];
-    /* 0x04 */ u8 unk04;
-} StructH;
-
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndVoice D_8016E370_sndVoices[];
 extern u8 *D_8016F3D4_sndSeqData;
 extern SndCtl D_80170F00_sndCtl;
-extern StructH *D_80170F4C_sndChannel;
+extern SndChannel *D_80170F4C_sndChannel;
 extern StructQ *D_8016F3F4_spuRegs;
 
 extern s32 Snd_CalcPan_80124438(s32, s32);
@@ -52,7 +47,7 @@ void Snd_CtlPan_80125214(u8 seq) {
         }
         p->pos += 6;
     } else {
-        D_80170F4C_sndChannel->unk04 = D_8016F3D4_sndSeqData[p->pos + 2];
+        D_80170F4C_sndChannel->pan = D_8016F3D4_sndSeqData[p->pos + 2];
         for (i = 0; (u8)i < 0x18; i++) {
             f = &D_8016E370_sndVoices[(u8)i];
             if (f->midiCh == (p->status & 0xF) && f->bank == p->bank &&

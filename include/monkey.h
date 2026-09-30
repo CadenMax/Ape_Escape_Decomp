@@ -131,4 +131,48 @@ typedef struct Monkey {
     u32 unk24C;                 // 0x24C bit 0 speed burst (flag-0x1000 node while alerted, decays over moveLen), bit 1 registered with collision, bit 2 fly: circling the target
 } Monkey;
 
+// One node of the monkey route graph: an entry of D_800B4DC0_monkeyNodes
+// (0x18 bytes, D_800B4DD8_monkeyNodeCount of them). Monkeys_InitRoom_800395AC
+// points the table at the room's route block + 0x488 and fills in the link
+// list pointers. See docs/monkeys.md.
+typedef struct MonkeyNode {
+    u32 flags;              // 0x00 arrival triggers and routing rules, table in docs/monkeys.md (4 wait, 0x400 rides a zako vertex, 0x2000 re-entry after a fall, ...)
+    s16 x;                  // 0x04 position (an offset from the room object with flag 1)
+    s16 y;                  // 0x06
+    s16 z;                  // 0x08
+    u8 linkCount;           // 0x0A entries in links
+    u8 openLinkCount;       // 0x0B links with bit 0x4000 (the ones Monkey_NodeLink counts and the pickers roll over)
+    u16 *links;             // 0x0C node index in the low 14 bits, 0x4000 = can be taken; sorted by node index
+    s16 param;              // 0x10 flag-dependent: wait frames, trigger distance, room object, zako spawn (x100 with 0x400/0x10000), gimmick id, node animation (anim*100 + dir)
+    u16 param2;             // 0x12 second parameter: zako vertex (flag 0x400); with flag 0x80000 two counts, /100 and %100 (Monkey.unk244, nodeAnimLoops)
+    u8 goalField[4];        // 0x14 goal-routing field, one byte per near slot (Monkey.nearSlot)
+} MonkeyNode;
+
+// One attack slot of a MON PRM set (see D_800AEC94_monkeyAttackSlots for the
+// action and weapon behind each slot).
+typedef struct MonAttack {
+    u16 count;              // 0x00 0 = slot off; times the slot's repeat count gives Monkey.shotsLeft
+    u16 chance;             // 0x02 percent per roll (Monkey_AttackChance)
+    s16 minDist;            // 0x04 target distance range the attack fires in
+    s16 maxDist;            // 0x06
+} MonAttack;
+
+// A "MON PRM" parameter set: an entry of D_800B4DB0_monParams (0x88 bytes,
+// indexed by Monkey.id), which points at the room monkey data + 0x2A. The names
+// are the developer's labels from the MON PRM debug window
+// (DebugMenu_SetupMonParams_80043110) where it binds the field.
+typedef struct MonParams {
+    u16 variant;            // 0x00 0/0x40/0xC0/0x140: texture offset, voice set and attached model (>> 6)
+    s16 speed1;             // 0x02 "Speed1": move speed (Monkey_UpdateSpeed; both speeds 0 = a monkey that stays in place)
+    s16 speed2;             // 0x04 "Speed2": move speed, most Monkey_UpdateSpeed cases; 0 = no foot effects, no walk animation for actions 3/8
+    s16 unk06;              // 0x06
+    s16 idleChance;         // 0x08 percent chance of idling after a look (Monkey_DecideCalm)
+    s16 idleTime;           // 0x0A idle length base (Monkey_StartIdle: idleWait = 2t - (2 * rand) % t)
+    s16 sight[8];           // 0x0C sight distance per target posture: "TO-MEI" "RUN" "WALK" "SEISHI" "HAI+FURI" "HAI" "FUSE" "MARU"
+    s16 radarStats;         // 0x1C radar card digits: level*1000 + speed*100 + attack*10 + alert
+    MonAttack attacks[8];   // 0x1E "Mgun" "Missile" "Banana" "Coconut" "Stone", two unlabelled, "Scratch"
+    char radarName[12];     // 0x5E name shown on the radar card
+    char radarText[30];     // 0x6A text line at the bottom of the radar card
+} MonParams;
+
 #endif

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 
 typedef struct UnkA17DB4Sub {
     s8 pad0[8];
@@ -21,14 +22,6 @@ typedef struct Scratch17DB4 {
     u8 unk3F4;
 } Scratch17DB4;
 
-typedef struct UnkEC060 {
-    s8 pad0[0x24];
-    u16 unk24;
-    s8 pad26[2];
-    u16 unk28;
-} UnkEC060;
-
-extern UnkEC060 D_800EC060_roomGrid;
 extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
 
 // // Model_Draw_80017CF4 with emit flags 6 (scratch +0x3F4) and clut offset clut (scratch +0x3C4, added into each textured prim's clut word). Callers: Monkey_Draw (lampTex + variant), Capture_Draw, Title_DrawScene, func_80071A58.
@@ -44,8 +37,8 @@ void Model_DrawWithClut_80017DB4(void *ot, void *arg1, UnkA17DB4 *mdl, s32 clut)
     s->unk3C6 = 0;
     s->unk3C4 = clut;
     s->unk3F4 = 6;
-    s->unk3C0 = D_800EC060_roomGrid.unk24;
-    s->unk3C2 = D_800EC060_roomGrid.unk28;
+    s->unk3C0 = D_800EC060_roomGrid.fogScale;
+    s->unk3C2 = D_800EC060_roomGrid.fogStart;
     n = mdl->unk0->unk8;
     src = mdl->unk4;
     for (i = 0; i < n; i++) {

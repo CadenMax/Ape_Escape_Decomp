@@ -11,15 +11,9 @@ typedef struct Unk4DB8 {
     s32 unk2C;
 } Unk4DB8;
 
-typedef struct Unk4DC0 {
-    u8 pad0[0xB];
-    u8 unkB;
-    u8 padC[0xC];
-} Unk4DC0;
-
 extern Monkey *D_800B4DC8_curMonkey;
 extern Unk4DB8 *D_800B4DB8_monkeyTarget;
-extern Unk4DC0 *D_800B4DC0_monkeyNodes;
+extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern Game D_800EC410_game;
 extern u32 D_800AEC40_monkeyClock;
 extern s8 D_800AECE8_flyChaseMode[];
@@ -85,11 +79,11 @@ void MonkeyAct_Fly_8003CDA4(void) {
             D_800B4DC8_curMonkey->action = 30;
             D_800B4DC8_curMonkey->flags.w |= 0x1000000;
             D_800B4DC8_curMonkey->avoidNode = D_800B4DC8_curMonkey->nodeHistory[0];
-            k = Monkey_Rand_80032E50() % D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unkB;
+            k = Monkey_Rand_80032E50() % D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount;
             r = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], k);
             old = D_800B4DC8_curMonkey->nodeHistory[0];
             if (r == D_800B4DC8_curMonkey->nodeHistory[1]) {
-                D_800B4DC8_curMonkey->nodeHistory[0] = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], (k + 1) % D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unkB);
+                D_800B4DC8_curMonkey->nodeHistory[0] = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], (k + 1) % D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount);
             } else {
                 D_800B4DC8_curMonkey->nodeHistory[0] = r;
             }

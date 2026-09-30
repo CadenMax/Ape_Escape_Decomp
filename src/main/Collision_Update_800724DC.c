@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "player.h"
 #include "game.h"
 #include "roomobj.h"
@@ -36,11 +37,6 @@ typedef struct {
     u16 unk158;
 } Unk800F4410;
 
-typedef struct {
-    s16 x;
-    s16 y;
-} Lim;
-
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern Node *D_800B21B8_collisionHead;
@@ -50,7 +46,6 @@ extern s16 D_800B21AA_climbObj;
 extern s16 D_800B21AC_collisionKind;
 extern Body *D_800B2198_collisionPrev;
 extern Unk800F4410 D_800F4410_gameHi;
-extern Lim D_800EC060_roomGrid;
 extern s16 D_800EC388_playerCookies;
 extern s32 D_800B2210_groundQueryCount;
 
@@ -188,8 +183,8 @@ s32 Collision_Update_800724DC(void) {
             o->unk2A--;
             break;
         }
-        o->unk0 = o->unk0 < -((D_800EC060_roomGrid.x - 1) << 8) ? -((D_800EC060_roomGrid.x - 1) << 8) : (o->unk0 > ((D_800EC060_roomGrid.x - 1) << 8) ? ((D_800EC060_roomGrid.x - 1) << 8) : o->unk0);
-        o->unk8 = o->unk8 < -((D_800EC060_roomGrid.y - 1) << 8) ? -((D_800EC060_roomGrid.y - 1) << 8) : (o->unk8 > ((D_800EC060_roomGrid.y - 1) << 8) ? ((D_800EC060_roomGrid.y - 1) << 8) : o->unk8);
+        o->unk0 = o->unk0 < -(((s16)D_800EC060_roomGrid.w - 1) << 8) ? -(((s16)D_800EC060_roomGrid.w - 1) << 8) : (o->unk0 > (((s16)D_800EC060_roomGrid.w - 1) << 8) ? (((s16)D_800EC060_roomGrid.w - 1) << 8) : o->unk0);
+        o->unk8 = o->unk8 < -(((s16)D_800EC060_roomGrid.d - 1) << 8) ? -(((s16)D_800EC060_roomGrid.d - 1) << 8) : (o->unk8 > (((s16)D_800EC060_roomGrid.d - 1) << 8) ? (((s16)D_800EC060_roomGrid.d - 1) << 8) : o->unk8);
     }
     Collision_MemoAge_80072448();
     D_800B2210_groundQueryCount = 0;

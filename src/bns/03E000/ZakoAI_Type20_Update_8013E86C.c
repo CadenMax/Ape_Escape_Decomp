@@ -19,13 +19,8 @@ typedef struct State {
     s32 unk20;
 } State;
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-} Counter;
-
 extern State D_801413F0_type20Stack;
-extern Counter D_800E7860_zakoGen;
+extern ZakoGen D_800E7860_zakoGen;
 extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 
@@ -104,13 +99,13 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
         break;
     case 5:
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
-            if (D_800E7860_zakoGen.unk1 != 0) {
+            if (D_800E7860_zakoGen.live != 0) {
                 D_801413F0_type20Stack.unk8 += 4;
                 D_801413F0_type20Stack.unkC += D_801413F0_type20Stack.unk8;
                 if (D_801413F0_type20Stack.unkC >= 0x118) {
                     obj->unk8F++;
                     D_801413F0_type20Stack.unkC = 0x118;
-                    if (D_800E7860_zakoGen.unk1 != 0) {
+                    if (D_800E7860_zakoGen.live != 0) {
                         Obj_PlaySE_80055424(obj, 0xB1);
                     }
                     if (obj->unk8F >= 4) {
@@ -118,7 +113,7 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
                         obj->state = 3;
                         D_801413F0_type20Stack.unk4 = 2;
                         D_801413F0_type20Stack.unk20 += 2;
-                        if (D_800E7860_zakoGen.unk1 != 0) {
+                        if (D_800E7860_zakoGen.live != 0) {
                             ZakoAI_Type20_StartLoopSE_8013E57C(obj);
                         }
                     } else {

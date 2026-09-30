@@ -26,16 +26,6 @@ typedef struct {
 } Unk800E7890;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 pad2;
-    u8 unk3;
-    u8 unk4;
-    u8 pad5;
-    s16 unk6;
-} Unk800E7860;
-
-typedef struct {
     s32 magic;
     u16 unk4;
     u16 unk6;
@@ -51,7 +41,7 @@ typedef struct {
 extern Unk800EC060 D_800EC060_roomGrid;
 extern Game D_800EC410_game;
 extern Unk800E7890 D_800E7890_zakoCtl;
-extern Unk800E7860 D_800E7860_zakoGen;
+extern ZakoGen D_800E7860_zakoGen;
 extern Zako D_800E6A20_zako[];
 extern s8 D_800E7870_zakoSpawnSlots[];
 extern s16 D_800B4E10_offscreenFarZ;
@@ -98,11 +88,11 @@ void Zako_InitRoom_800505E8(void) {
     D_800E7890_zakoCtl.unkE = 0;
     D_800E7890_zakoCtl.unk10 = 0;
     D_800E7890_zakoCtl.unk23 = 0;
-    D_800E7860_zakoGen.unk0 = 0;
-    D_800E7860_zakoGen.unk1 = 0;
-    D_800E7860_zakoGen.unk4 = 0;
+    D_800E7860_zakoGen.mode = 0;
+    D_800E7860_zakoGen.live = 0;
+    D_800E7860_zakoGen.burstLeft = 0;
     D_800E7860_zakoGen.unk3 = 0;
-    D_800E7860_zakoGen.unk6 = 0;
+    D_800E7860_zakoGen.timer = 0;
     Zako_ClearFrameHooks_80057578();
     for (i = 0; i < 16; i++) {
         D_800E6A20_zako[i].slot = i;

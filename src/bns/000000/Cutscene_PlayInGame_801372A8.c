@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 #include "pad.h"
 #include "roommodel.h"
 #include "game.h"
@@ -20,13 +21,6 @@ typedef struct {
 
 
 typedef struct {
-    u8 pad[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Unk800EC060;
-
-typedef struct {
     u8 pad[8];
     void *unk8;
     s32 unkC;
@@ -35,7 +29,6 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
-extern Unk800EC060 D_800EC060_roomGrid;
 extern Unk800F5B60 D_800F5B60_cutsceneReq;
 extern Movie D_8013C2B4_inGameScenes[];
 extern s32 D_8013C4FC_savedGeomScreen;
@@ -150,10 +143,10 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         do { do { Cutscene_EndInGame_80137950(x, buf); } while (0); } while (0);
         return 1;
     }
-    t24 = D_800EC060_roomGrid.unk24;
-    t28 = D_800EC060_roomGrid.unk28;
-    D_800EC060_roomGrid.unk24 = 0xF000;
-    D_800EC060_roomGrid.unk28 = 0x1000;
+    t24 = D_800EC060_roomGrid.fogScale;
+    t28 = D_800EC060_roomGrid.fogStart;
+    D_800EC060_roomGrid.fogScale = 0xF000;
+    D_800EC060_roomGrid.fogStart = 0x1000;
     D_800EC060_roomGrid.unk2C = 0x4400;
     D_8013C510_inGameSavedDepthCue24 = t24;
     D_8013C514_inGameSavedDepthCue28 = t28;

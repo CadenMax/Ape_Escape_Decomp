@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "hud.h"
 
 typedef u32 Sub4;
 
@@ -56,11 +57,6 @@ typedef struct {
 } StructE3950;
 
 typedef struct {
-    s32 unk0[8];
-    s32 unk20;
-} StructF4E70;
-
-typedef struct {
     s16 x;
     s16 y;
     s16 z;
@@ -68,7 +64,7 @@ typedef struct {
 
 extern StructBBDF4 D_800BBDF4_messageEntries[];
 extern u8 D_800E3994[];
-extern StructF4E70 D_800F4E70_hudPanels;
+extern HudPanels D_800F4E70_hudPanels;
 
 extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
 extern void Sound_PlaySE_800878D0(s32);
@@ -124,7 +120,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         h->unk8 = 0;
         h->unk10 = -1;
         Player_SetMode_8007B3D4(0xB);
-        D_800F4E70_hudPanels.unk20 &= ~0x10;
+        D_800F4E70_hudPanels.flags &= ~0x10;
         Camera_ExitLook_80048450();
         Camera_EndRadarView_80048768();
         break;

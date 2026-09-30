@@ -3,17 +3,7 @@
 #include "player.h"
 #include "zako.h"
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u16 unk6;
-} Struct7860;
-
-extern Struct7860 D_800E7860_zakoGen;
+extern ZakoGen D_800E7860_zakoGen;
 extern Zako D_800E6A20_zako[];
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
@@ -27,25 +17,25 @@ void Zako_Generator2_80057A48(void) {
     Zako *z;
     s32 dist;
 
-    if (D_800E7860_zakoGen.unk6 != 0) {
-        D_800E7860_zakoGen.unk6--;
+    if (D_800E7860_zakoGen.timer != 0) {
+        D_800E7860_zakoGen.timer--;
     }
-    if (D_800E7860_zakoGen.unk1 < 3 && D_800E7860_zakoGen.unk6 == 0) {
-        z = &D_800E6A20_zako[D_800E7860_zakoGen.unk2];
+    if (D_800E7860_zakoGen.live < 3 && D_800E7860_zakoGen.timer == 0) {
+        z = &D_800E6A20_zako[D_800E7860_zakoGen.slot];
         dist = Vec_Length_80046638(D_800EC2A0_player.posX - z->homeX, 0, D_800EC2A0_player.posZ - z->homeZ);
-        if (z->type == 0x2E && Zako_SpawnType_80056BE4(z->type, 0, D_800E7860_zakoGen.unk2) != 0) {
+        if (z->type == 0x2E && Zako_SpawnType_80056BE4(z->type, 0, D_800E7860_zakoGen.slot) != 0) {
             D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
-            D_800E7860_zakoGen.unk6 = (((D_800AE9D2_rand2 >> 8) * 15) >> 7) + 0x1E;
-            D_800E7860_zakoGen.unk1++;
+            D_800E7860_zakoGen.timer = (((D_800AE9D2_rand2 >> 8) * 15) >> 7) + 0x1E;
+            D_800E7860_zakoGen.live++;
         } else if (dist < z->searchRadius && z->areaRadius < dist &&
-                   Zako_SpawnType_80056BE4(z->type, 0, D_800E7860_zakoGen.unk2) != 0) {
+                   Zako_SpawnType_80056BE4(z->type, 0, D_800E7860_zakoGen.slot) != 0) {
             if (D_800EC410_game.room == 0x2C) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-                D_800E7860_zakoGen.unk6 = (D_800AE9D0_rand1 >> 8) + 0xF0;
+                D_800E7860_zakoGen.timer = (D_800AE9D0_rand1 >> 8) + 0xF0;
             } else {
-                D_800E7860_zakoGen.unk6 = 0;
+                D_800E7860_zakoGen.timer = 0;
             }
-            D_800E7860_zakoGen.unk1++;
+            D_800E7860_zakoGen.live++;
         }
     }
 }

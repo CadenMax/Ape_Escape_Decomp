@@ -132,4 +132,23 @@ typedef struct Zako {
     } flags;                // 0xE0
 } Zako;
 
+// The ZAKO generator and frame-hook state: D_800E7860_zakoGen, 0x10 bytes, directly after
+// D_800E6A20_zako[16] and ending at D_800E7870_zakoSpawnSlots. Zako_InitGenerator_80057FF0 picks the
+// mode from the generator zako's type; Zako_UpdateAll_800511C4 then calls
+// D_800AF654_zakoGenHandlers[mode]() every frame. Stage modules also write a "ride point" here
+// (types 0x0B and 0x29). Evidence: docs/zako.md.
+typedef struct ZakoGen {
+    u8 mode;                // 0x00 generator mode, indexes D_800AF654_zakoGenHandlers (0 none, 1-4 = Zako_Generator1..4; set by Zako_InitGenerator)
+    u8 live;                // 0x01 live count of generated zako (++ on spawn, -- when one dies); some stage types use it as a running index instead (0x24, 0x50, 0x6B, 0x20 segment count). Alias D_800E7861_zakoGenLive
+    u8 slot;                // 0x02 D_800E6A20_zako slot of the generator zako (its home/searchRadius/areaRadius set the spawn area)
+    u8 unk3;                // 0x03 Generator3: which burst spawn (compared with burstLeft) is placed near Spike instead of far out
+    u8 burstLeft;           // 0x04 Generator3: spawns left in the current burst (2 when zakoCtl+0x12 triggers, -1 per spawn)
+    u8 hookCount;           // 0x05 number of D_800B8DE0_zakoFrameHooks registered (max 2). Alias D_800E7865_zakoFrameHookCount
+    u16 timer;              // 0x06 generator frames until the next spawn
+    s16 rideX;              // 0x08 ride point (types 0x0B/0x29 carriers write it; Zako_UpdateRoomObj moves the carried room object here)
+    s16 rideY;              // 0x0A
+    s16 rideZ;              // 0x0C
+    u16 pad0E;
+} ZakoGen;
+
 #endif

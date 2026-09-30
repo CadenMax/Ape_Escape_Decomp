@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomgrid.h"
 
 
 
@@ -28,14 +29,6 @@ typedef struct {
     u8 unk3F4;
 } Scratch;
 
-typedef struct {
-    u8 pad0[0x1C];
-    u8 r;
-    u8 g;
-    u8 b;
-} UnkEC060;
-
-extern UnkEC060 D_800EC060_roomGrid;
 extern void Model_EmitPrims_800180D8(void *, u8 *, void *);
 
 /* SWC2 RGB2 through a register operand, no memory clobber */
@@ -87,9 +80,9 @@ void RoomModel_Draw_80017F1C(void *arg0, void *arg1, Model *m, s32 arg3) {
             b++;
             gte_strgb(&s->cols[i]);
         }
-        gte_ldRFC(D_800EC060_roomGrid.r);
-        gte_ldGFC(D_800EC060_roomGrid.g);
-        gte_ldBFC(D_800EC060_roomGrid.b);
+        gte_ldRFC(D_800EC060_roomGrid.fogColour.r);
+        gte_ldGFC(D_800EC060_roomGrid.fogColour.g);
+        gte_ldBFC(D_800EC060_roomGrid.fogColour.b);
     } else {
         {
         u32 *cc = m->colors;

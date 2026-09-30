@@ -1,16 +1,9 @@
 #include "ctx.h"
+#include "hud.h"
 #include "game.h"
 
-typedef struct {
-    u8 pad0[8];
-    s16 unk8;
-    s16 unkA;
-    u8 padC[0x20 - 0xC];
-    s32 unk20;
-} UnkF4E70;
-
 extern Game D_800EC410_game;
-extern UnkF4E70 D_800F4E70_hudPanels;
+extern HudPanels D_800F4E70_hudPanels;
 extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
 
 s32 Hud_DrawMonkeyPanel_8009537C(void) {
@@ -22,35 +15,35 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
         return 0;
     }
     vol = 0;
-    switch (D_800F4E70_hudPanels.unkA) {
+    switch (D_800F4E70_hudPanels.monkeyPhase) {
     case 0:
         t = 0x28;
-        D_800F4E70_hudPanels.unkA = 1;
-        D_800F4E70_hudPanels.unk8 = t;
+        D_800F4E70_hudPanels.monkeyPhase = 1;
+        D_800F4E70_hudPanels.monkeyTimer = t;
         vol = t;
         break;
     case 1:
-        t = D_800F4E70_hudPanels.unk8 - 2;
-        D_800F4E70_hudPanels.unk8 = t;
+        t = D_800F4E70_hudPanels.monkeyTimer - 2;
+        D_800F4E70_hudPanels.monkeyTimer = t;
         if (t < 0) {
-            D_800F4E70_hudPanels.unkA = 2;
-            D_800F4E70_hudPanels.unk8 = 0x28;
+            D_800F4E70_hudPanels.monkeyPhase = 2;
+            D_800F4E70_hudPanels.monkeyTimer = 0x28;
         } else {
             vol = t;
         }
         break;
     case 2:
-        D_800F4E70_hudPanels.unk8 -= 1;
-        if (D_800F4E70_hudPanels.unk8 < 0) {
-            D_800F4E70_hudPanels.unkA = 3;
-            D_800F4E70_hudPanels.unk8 = 0x28;
+        D_800F4E70_hudPanels.monkeyTimer -= 1;
+        if (D_800F4E70_hudPanels.monkeyTimer < 0) {
+            D_800F4E70_hudPanels.monkeyPhase = 3;
+            D_800F4E70_hudPanels.monkeyTimer = 0x28;
         }
         break;
     case 3:
-        t = D_800F4E70_hudPanels.unk8 - 2;
-        D_800F4E70_hudPanels.unk8 = t;
+        t = D_800F4E70_hudPanels.monkeyTimer - 2;
+        D_800F4E70_hudPanels.monkeyTimer = t;
         if (t < 0) {
-            D_800F4E70_hudPanels.unkA = 4;
+            D_800F4E70_hudPanels.monkeyPhase = 4;
             vol = 0x28 - t;
             w = vol;
         } else {
@@ -60,7 +53,7 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
         if (w < 0) vol = 0;
         break;
     case 4:
-        D_800F4E70_hudPanels.unk20 &= ~4;
+        D_800F4E70_hudPanels.flags &= ~4;
         return 0;
     }
     if (D_800EC410_game.levelMonkeys > 0) {
