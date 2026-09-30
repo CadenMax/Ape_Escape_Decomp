@@ -48,7 +48,7 @@ s32 func_801362A8(void) {
     Load_StartTable_80011104(0, 0);
 
     D_800EC410.bufIdx = 1;
-    D_800EC410.prim = (void *)D_800EC410.db[D_800EC410.bufIdx].ot[0x1001]; // the word after the OT
+    D_800EC410.prim = (void *)D_800EC410.db[D_800EC410.bufIdx].primBase; // the word after the OT
     func_80028F1C(&D_800EC410.db[1].disp);
     var_s1 = -1;
     var_s2 = 1;

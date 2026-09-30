@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 x, y, z;
@@ -26,15 +27,7 @@ typedef struct {
     u8 unkB[0xD];
 } Struct800BF060;
 
-typedef struct {
-    u8 pad[0x812C];
-    u16 unk812C;
-    u16 unk812E;
-    u8 pad8130[0x8250 - 0x8130];
-    Hdr *unk8250;
-} Struct800EC410;
-
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Struct800BF060 D_800BF060_items[];
 extern u8 D_800BF398[];
 extern u32 D_800BF378_itemsCollected[];
@@ -64,13 +57,13 @@ void Items_SpawnRoom_80083540(void) {
     s32 idx;
     u32 bits;
 
-    h = D_800EC410.unk8250;
+    h = D_800EC410.itemData;
     rec = h->recs;
     for (i = 0x1F; i >= 0; i--) {
         D_800BF060_items[i].unkA = 0;
         D_800BF398[i] = 0;
     }
-    if (D_800EC410.unk8250 == (Hdr *)0x80154000) {
+    if (D_800EC410.itemData == (Hdr *)0x80154000) {
         return;
     }
     if (h->unk0 != 0x492E) {
@@ -80,7 +73,7 @@ void Items_SpawnRoom_80083540(void) {
         return;
     }
     *(u8 *)h = 0x78;
-    idx = D_800EC410.unk812E - Level_FirstRoom_8009772C(D_800EC410.unk812C);
+    idx = D_800EC410.room - Level_FirstRoom_8009772C(D_800EC410.level);
     if (idx >= 8) {
         func_800A3800(D_800A6240);
         idx = 0;
@@ -96,7 +89,7 @@ void Items_SpawnRoom_80083540(void) {
         sp10.z = rec->z;
         if (!(bits & 1)) {
             if (rec->type == 4) {
-                if (Save_RoomCoinTaken_800849D4(D_800EC410.unk812E) == 0) {
+                if (Save_RoomCoinTaken_800849D4(D_800EC410.room) == 0) {
                     func_80083914(4, &sp10, 0, i);
                     D_800BF398[i] = 1;
                 }
@@ -107,7 +100,7 @@ void Items_SpawnRoom_80083540(void) {
         }
         bits >>= 1;
     }
-    D_800BF3B8 = D_800B29E0[D_800EC410.unk812C];
+    D_800BF3B8 = D_800B29E0[D_800EC410.level];
     if (D_800BF3B8 >= 5) {
         D_800BF3B8 = 4;
     }

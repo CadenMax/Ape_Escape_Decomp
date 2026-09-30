@@ -1,20 +1,15 @@
 #include "ctx.h"
 #include "player.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Entry {
     u16 unk0;
     u16 unk2;
 } Entry;
 
-typedef struct GameState {
-    u32 unk0;
-    u8 pad4[0x8154];
-    u16 unk8158;
-} GameState;
-
 extern Player D_800EC2A0_player;
-extern GameState D_800EC410;
+extern Game D_800EC410;
 
 extern void func_8013FA24(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -209,7 +204,7 @@ void func_8013FB34(Zako *a) {
         func_8005698C(a);
         switch (a->anim) {
         case 9:
-            m = D_800EC410.unk0 % 60;
+            m = D_800EC410.frame % 60;
             if (func_8013F9C0(a, 0) != 0) {
                 a->anim = 0xA;
                 a->animFrame = ((Entry *)a->animTable)[0xA].unk0;

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Node {
 /* 0x00 */ s16 unk0;
@@ -16,7 +17,7 @@ typedef struct Node {
 /* 0x16 */ s16 unk16;
 } Node;
 
-typedef struct Obj {
+typedef struct RoomObj {
 /* 0x00 */ u16 unk0;
 /* 0x02 */ u16 unk2;
 /* 0x04 */ u16 unk4;
@@ -31,31 +32,26 @@ typedef struct Obj {
 /* 0x16 */ s16 unk16;
 /* 0x18 */ u16 unk18;
 /* 0x1A */ s16 pad1A[15];
-} Obj;
+} RoomObj;
 
 typedef struct Glob {
 /* 0x000 */ u8 pad0[0x214];
-/* 0x214 */ Obj *unk214;
+/* 0x214 */ RoomObj *unk214;
 /* 0x218 */ u8 pad218[0x228 - 0x218];
 /* 0x228 */ Node *unk228;
 } Glob;
 
-typedef struct BigGlob {
-/* 0x0000 */ u8 pad0[0x8000];
-/* 0x8000 */ Glob g;
-} BigGlob;
-
-extern BigGlob D_800EC410;
+extern Game D_800EC410;
 extern Glob D_800F4410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8014134C(Node *arg0) {
-    Obj *obj;
+    RoomObj *obj;
     Node *n;
     s32 idx;
     s16 e;
 
-    obj = &D_800EC410.g.unk214[arg0->unk4];
+    obj = &D_800EC410.roomObjs[arg0->unk4];
     obj->unk18 = (obj->unk18 & 0xFFF0) | 1;
     arg0->unk6 = 0;
     arg0->unk2 = arg0->unk14;

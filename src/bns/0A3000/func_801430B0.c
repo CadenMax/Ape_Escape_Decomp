@@ -1,12 +1,13 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct StructA {
+typedef struct RoomObj {
     char unk0[0x18];
     u16 unk18;
     char unk1A[0x1E];
 } StructA;
 
-typedef struct StructB {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     char unk4[0x14];
@@ -27,23 +28,16 @@ typedef struct Entity801430B0 {
     s16 unk16;
 } Entity801430B0;
 
-typedef struct Globals801430B0 {
-    char pad0[0x8214];
-    StructA *unk8214;
-    char pad8218[0x10];
-    StructB *unk8228;
-} Globals801430B0;
-
-extern Globals801430B0 D_800EC410;
+extern Game D_800EC410;
 extern s16 func_800879B8(s32 arg0, s32 arg1);
 
 s32 func_801430B0(Entity801430B0 *arg0) {
     StructA *temp;
     StructB *temp2;
 
-    temp = &D_800EC410.unk8214[arg0->unk4];
+    temp = &D_800EC410.roomObjs[arg0->unk4];
     temp->unk18 |= 0x8000;
-    temp2 = &D_800EC410.unk8228[arg0->unk8];
+    temp2 = &D_800EC410.spawnEntries[arg0->unk8];
     if (temp2->unk2 == 1) {
         arg0->unk2 = 2;
     } else {

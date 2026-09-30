@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Entry {
     u16 unk0;
@@ -11,7 +12,7 @@ extern u16 D_800AE9D0;
 #define RND() (D_800AE9D0 = D_800AE9D0 * 5 + 1)
 
 extern Player D_800EC2A0_player;
-extern s32 D_800EC410;
+extern Game D_800EC410;
 extern s32 D_80144850;
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -60,7 +61,7 @@ void func_80141CFC(Zako *arg0) {
             func_801419F0(arg0);
             func_8014173C(arg0, 2);
         } else {
-            func_8014173C(arg0, D_800EC410 & 1);
+            func_8014173C(arg0, D_800EC410.frame & 1);
             func_80141C1C(arg0);
         }
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
@@ -85,7 +86,7 @@ void func_80141CFC(Zako *arg0) {
         }
         break;
     case 4:
-        func_8014173C(arg0, D_800EC410 & 1);
+        func_8014173C(arg0, D_800EC410.frame & 1);
         func_80141C74(arg0);
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
             arg0->state = 5;

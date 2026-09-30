@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
+typedef struct RoomObj {
     short unk00[0x19];
     short unk32;
     short unk34;
@@ -15,19 +16,14 @@ typedef struct {
     short unkA;
 } Arg;
 
-typedef struct {
-    unsigned char pad[0x8214];
-    Entry *ptr;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern short D_801434D2;
 
 int func_80141C70(Arg *arg) {
     Entry *e;
     int val;
 
-    e = D_800EC410.ptr + arg->unk4;
+    e = D_800EC410.roomObjs + arg->unk4;
     val = e->unk32;
     D_801434D2 = 0;
     if ((val >= arg->unk8) && (arg->unkA >= val)) {

@@ -1,31 +1,9 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 x, y, w, h;
 } Rect;
-
-typedef struct {
-    u8 pad0[0x18];
-    u8 isbg;
-    u8 pad19[0x5C - 0x19];
-    u8 disp[0x14];
-    u32 ot[0x1000];
-    u8 pad[8];
-} DB;
-
-typedef struct {
-    s32 unk0;
-    u8 *prim;
-    u32 *ot;
-    s32 idx;
-    DB buf[2];
-    u8 pad[0x8128 - 0x10 - 2 * 0x4078];
-    s16 unk8128;
-    u8 pad812A[4];
-    u16 unk812E;
-    u8 pad8130[0x34];
-    u16 unk8164;
-} Gfx;
 
 typedef struct {
     u8 pad[0xC];
@@ -33,7 +11,7 @@ typedef struct {
     s32 unk10;
 } Unk800B36E0;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Rect D_800A6544;
 extern Unk800B36E0 D_800B36E0;
 extern s32 D_800B3694_debugSceneNames[];
@@ -79,9 +57,9 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
-    D_800EC410.buf[1].isbg = 1;
-    D_800EC410.buf[0].isbg = 1;
-    D_800EC410.idx = 0;
+    D_800EC410.db[1].draw.isbg = 1;
+    D_800EC410.db[0].draw.isbg = 1;
+    D_800EC410.bufIdx = 0;
     D_800B36E0.unkC = D_800B3694_debugSceneNames[D_800B36D8];
     D_800B36E0.unk10 = D_800B36C0_debugDemoNames[D_800B36DC];
     D_800B3690 = 0;
@@ -95,10 +73,10 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         }
         func_800286EC(0);
         func_8002E540(0);
-        D_800EC410.unk0++;
-        func_80028F1C(D_800EC410.buf[D_800EC410.idx].disp);
-        func_80028D50(&D_800EC410.buf[D_800EC410.idx]);
-        func_80028CE0(&D_800EC410.buf[D_800EC410.idx].ot[0xFFF]);
+        D_800EC410.frame++;
+        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx]);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     }
     if (r != 999) {
       if (r < 2) {
@@ -109,21 +87,21 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
             Cd_ReadFile_800112E4(0x180, 0x80136000);
             func_8001256C(0);
             func_80136074(D_800B36D8);
-            D_800EC410.unk8128 = r;
+            D_800EC410.gameMode = r;
             break;
         case 2:
             Cd_ReadFile_800112E4(0x1AB, 0x80136000);
             func_8001256C(0);
             GalaxyMonkey_Main_80137694();
-            D_800EC410.unk8128 = 3;
+            D_800EC410.gameMode = 3;
             break;
         case 4:
-            D_800EC410.unk812E = (v = *(u16 *)&D_800B36DC) + 0x63;
-            { s32 a = D_800EC410.unk812E;
-            do { D_800EC410.unk8128 = 0x24; } while (0);
-            D_800EC410.unk8164 = v;
+            D_800EC410.room = (v = *(u16 *)&D_800B36DC) + 0x63;
+            { s32 a = D_800EC410.room;
+            do { D_800EC410.gameMode = 0x24; } while (0);
+            D_800EC410.demoIdx = v;
             func_80010B50(a, v); }
-            Load_StartTable_80011104(1, D_800EC410.unk812E);
+            Load_StartTable_80011104(1, D_800EC410.room);
             for (;;) {
                 r = Load_Poll_800116C0();
                 if (r != 0) {
@@ -136,7 +114,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         }
       }
     } else {
-        D_800EC410.unk8128 = 3;
+        D_800EC410.gameMode = 3;
     }
     return 0;
 }

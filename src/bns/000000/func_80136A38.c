@@ -79,8 +79,8 @@ void func_80136A38(s32 arg0) {
     D_8013C218 = 0;
     func_8002E7E0(D_8013C4F8);
     func_8002FB10(D_8013C4FC);
-    D_800EC410.db[0].ot[0x1001] = 0x801A8000; // the word after each OT
-    D_800EC410.db[1].ot[0x1001] = 0x801C1000;
+    D_800EC410.db[0].primBase = (void *)0x801A8000; // the word after each OT
+    D_800EC410.db[1].primBase = (void *)0x801C1000;
     p = &D_800EC060;
     p->unk24 = D_8013C500;
     p->unk28 = D_8013C504;

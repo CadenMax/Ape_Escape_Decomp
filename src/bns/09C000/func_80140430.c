@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 x, y, z;
@@ -6,13 +7,6 @@ typedef struct {
     s16 unkC;
     s16 unkE;
 } Node;
-
-typedef struct {
-    u8 pad0[0x8158];
-    u16 unk8158;
-    u8 pad815A[0x821C - 0x815A];
-    Node *unk821C;
-} Main;
 
 typedef struct {
     u8 pad0[8];
@@ -48,7 +42,7 @@ typedef struct {
     s16 unk36;
 } Obj;
 
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern Base D_800E7940;
 extern s16 D_80142C3C;
 extern s16 D_80142C3E;
@@ -81,8 +75,8 @@ s32 func_80140430(Obj *o) {
         D_80142C3E--;
     }
     i = o->unk22;
-    cur = &D_800EC410.unk821C[i];
-    nxt = &D_800EC410.unk821C[o->unk22 = cur->unkE];
+    cur = &((Node *)D_800EC410.pathNodes)[i];
+    nxt = &((Node *)D_800EC410.pathNodes)[o->unk22 = cur->unkE];
     o->unk32++;
     if (D_800E7940.unk1C == -1) {
         if (nxt->unkC <= 0) {
@@ -99,7 +93,7 @@ s32 func_80140430(Obj *o) {
         o->unk22 = D_800E7940.unk24;
         D_800E7940.unk1C = -1;
         D_80142C3E = 5;
-        d = (s16)(D_800EC410.unk821C[o->unk22].y - D_800EC410.unk821C[i].y);
+        d = (s16)(((Node *)D_800EC410.pathNodes)[o->unk22].y - ((Node *)D_800EC410.pathNodes)[i].y);
         if (d > 0) {
             D_800E7940.unk8 -= d;
         }

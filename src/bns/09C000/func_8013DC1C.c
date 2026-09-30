@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
-extern u16 D_800EC410[];
+extern Game D_800EC410;
 
 extern s32 Save_ProgressByte_8009648C(s32);
 extern s32 func_8005BB7C(s32);
@@ -18,7 +19,7 @@ void func_8013DC1C(Zako *self) {
         self->flags.w |= 8;
     }
     if ((Save_ProgressByte_8009648C(5) >= 5) ||
-        ((func_8005BB7C(6) >= 5) && (D_800EC410[0x4097] == 0x4C))) {
+        ((func_8005BB7C(6) >= 5) && (D_800EC410.room == 0x4C))) {
         func_80051EB8(self, 0);
     } else {
         func_8005698C(self);

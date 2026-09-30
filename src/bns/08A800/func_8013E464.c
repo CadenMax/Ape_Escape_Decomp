@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -17,28 +18,14 @@ typedef struct {
     u32 code;
 } MY_DR_MODE;
 
-typedef struct {
-    u32 ot;
-    u8 unk4[0x4074];
-} OTBLOCK;
-
-typedef struct {
-    u32 unk0;
-    u8 *pkt;
-    u32 unk8;
-    s32 idx;
-    u8 unk10[0x70];
-    OTBLOCK blocks[2];
-} DBUF;
-
-extern DBUF D_800EC410;
+extern Game D_800EC410;
 
 void func_8013E464(u32 color) {
     u8 *p;
     u32 *ot;
 
-    p = D_800EC410.pkt;
-    ot = &D_800EC410.blocks[D_800EC410.idx].ot;
+    p = D_800EC410.prim;
+    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
     ((MY_TILE *)p)->tag.len = 3;
     ((MY_TILE *)p)->code = color | 0x62000000;
     ((MY_TILE *)p)->wh = 0x01000180;
@@ -51,5 +38,5 @@ void func_8013E464(u32 color) {
     ((P_TAG *)p)->addr = ((P_TAG *)ot)->addr;
     ((P_TAG *)ot)->addr = (u32)p;
     p += sizeof(MY_DR_MODE);
-    D_800EC410.pkt = p;
+    D_800EC410.prim = p;
 }

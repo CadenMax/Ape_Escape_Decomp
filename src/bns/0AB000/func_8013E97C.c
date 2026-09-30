@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct { unsigned addr : 24; unsigned len : 8; } PTag;
 
@@ -35,20 +36,6 @@ typedef struct {
 } SprM;
 
 typedef struct {
-    u32 ot[0x1000];
-    u8 pad[0x78];
-} OtBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    s32 unk8;
-    s32 idx;
-    u8 pad10[0x70];
-    OtBuf ob[2];
-} GfxCtx;
-
-typedef struct {
     u8 pad0[0x18];
     s16 unk18;
     u8 pad1A[0x22];
@@ -63,7 +50,7 @@ typedef struct {
 typedef union { Scr *p; u32 i; } SP;
 
 extern Spark D_80140D00[4];
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 extern StructB D_801408C0;
 extern u8 D_80140470[];
@@ -99,7 +86,7 @@ void func_8013E97C(void) {
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     p = (PFT4 *)D_800EC410.prim;
-    ot = D_800EC410.ob[D_800EC410.idx].ot;
+    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
     for (i = 3, e = D_80140D00; i >= 0; i--, e++) {
         if (e->active == 0) {
             continue;

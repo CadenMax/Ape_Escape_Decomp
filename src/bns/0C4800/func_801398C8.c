@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "inline_n.h"
 #include "tag24.h"
 #include "gte_extra.h"
@@ -27,13 +28,7 @@ typedef struct {
     u16 uv3, pad3;
 } PolyG4;
 
-typedef struct {
-    u32 frame;
-    PolyG4 *prim;
-    u32 *ot;
-} GfxState;
-
-extern GfxState D_800EC410;
+extern Game D_800EC410;
 extern Particle *D_8013FD20;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);

@@ -8,12 +8,39 @@
 // D_800F4410 (= +0x8000) and D_800EC414 (= .prim) are separate alias symbols
 // the original code also uses. Evidence: docs/game-block.md.
 
-// One draw buffer: DRAWENV, DISPENV, then the 4096-entry ordering table.
+// Psy-Q libgpu's RECT / DRAWENV / DISPENV layouts.
+typedef struct PsxRect {
+    s16 x, y, w, h;
+} PsxRect;
+
+typedef struct PsxDrawEnv {
+    PsxRect clip;           // 0x00
+    s16 ofs[2];             // 0x08
+    PsxRect tw;             // 0x0C
+    u16 tpage;              // 0x14
+    u8 dtd;                 // 0x16
+    u8 dfe;                 // 0x17
+    u8 isbg;                // 0x18
+    u8 r0, g0, b0;          // 0x19
+    u32 dr_env[16];         // 0x1C DR_ENV packet
+} PsxDrawEnv;
+
+typedef struct PsxDispEnv {
+    PsxRect disp;           // 0x00
+    PsxRect screen;         // 0x08
+    u8 isinter;             // 0x10
+    u8 isrgb24;             // 0x11
+    u8 pad0, pad1;
+} PsxDispEnv;
+
+// One draw buffer: DRAWENV, DISPENV, the 4096-entry ordering table, then the
+// base of the buffer's packet area (loaded into Game.prim on a buffer swap).
 typedef struct DrawBuffer {
-    u8 draw[0x5C];          // 0x00 DRAWENV
-    u8 disp[0x14];          // 0x5C DISPENV
+    PsxDrawEnv draw;        // 0x00
+    PsxDispEnv disp;        // 0x5C
     u32 ot[0x1000];         // 0x70
-    u8 pad4070[8];
+    u32 unk4070;            // 0x4070
+    void *primBase;         // 0x4074 set by bns/007000 func_80136A38, loaded by func_801362A8
 } DrawBuffer;
 
 // The same buffer seen from its ordering table (the tag24.h `&buf->ot[0xFFF]` idiom):
@@ -22,6 +49,11 @@ typedef struct OtBuf {
     u32 ot[0x1000];
     u8 pad[0x78];
 } OtBuf;
+
+// 4 bytes copied as a unit (lwl/lwr, swl/swr).
+typedef struct Bytes4 {
+    u8 b[4];
+} Bytes4;
 
 typedef struct Game {
     u32 frame;                      // 0x0000 frame counter
@@ -136,7 +168,7 @@ typedef struct Game {
     u16 unk82C0;                    // 0x82C0
     u16 unk82C2;                    // 0x82C2 debug-menu saved flag
     s32 pad82C4;
-    s32 unk82C8;                    // 0x82C8 per-level word from D_800AE9F4
+    Bytes4 unk82C8;                 // 0x82C8 per-level word, struct-copied from D_800AE9F4 (Room_Enter)
     s32 unk82CC;                    // 0x82CC
     s32 pad82D0;
     s8 selEra;                      // 0x82D4 level-select cursor

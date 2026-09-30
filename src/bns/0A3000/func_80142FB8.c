@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -8,20 +9,13 @@ typedef struct Actor {
     s16 unk8;
 } Actor;
 
-typedef struct Obj {
+typedef struct RoomObj {
     u8 unk0[0x18];
     u16 unk18;
     u8 unk1A[0x1E];
 } Obj;
 
-typedef struct Blah {
-    u8 unk0[0x8100];
-    s32 unk8100;
-    u8 unk8104[0x110];
-    Obj *unk8214;
-} Blah;
-
-extern Blah D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 
 extern s32 Save_ProgressByte_8009648C(s32);
@@ -37,7 +31,7 @@ s32 func_80142FB8(Actor *arg0) {
     }
     idx = arg0->unk4;
     state = arg0->unk2;
-    obj = &D_800EC410.unk8214[idx];
+    obj = &D_800EC410.roomObjs[idx];
     switch (state) {
     case 0:
         if (D_800EC2F8 == idx) {

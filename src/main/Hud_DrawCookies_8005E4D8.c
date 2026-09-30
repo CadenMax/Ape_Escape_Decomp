@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -8,21 +9,7 @@ typedef struct {
     u16 clut, w, h;
 } Packet;
 
-typedef struct {
-    u32 ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 flags;
-    Packet *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 
 typedef struct {
     s8 x, y;
@@ -37,7 +24,7 @@ extern Pos D_800B02C0[];
 void Hud_DrawCookies_8005E4D8(void) {
     s32 i;
     Packet *p = D_800EC410.prim;
-    u32 *ot = (u32 *)((u8 *)&D_800EC410.buf[D_800EC410.index] + 0x4000);
+    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].unk4070;
 
     for (i = D_800EC388 - 1; i >= 0; i--) {
         p->len = 5;

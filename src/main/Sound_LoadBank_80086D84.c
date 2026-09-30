@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -32,16 +33,10 @@ typedef struct Overlay {
     s32 unk24;
 } Overlay;
 
-typedef struct {
-    u8 unk0[0x8234];
-    Overlay *unk8234;
-    s32 unk8238;
-} Unk800EC410;
-
 extern Unk800BF730 D_800BF730_sound;
 extern UnkHandle D_800BF732;
 extern UnkHandle D_800BF734;
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800E3974;
 
 extern s16 func_800A1B3C(s32, s32, s32);
@@ -102,8 +97,8 @@ s32 Sound_LoadBank_80086D84(s32 arg0) {
         while (func_800A1D88() != 0) {
         }
         D_800BF732.unk0 = handle;
-        if (D_800EC410.unk8234->unk4 != 0) {
-            handle = func_800A1B3C(D_800EC410.unk8234->unk24, D_800EC410.unk8234->unk18, 0x69010);
+        if (((Overlay *)D_800EC410.unk8234)->unk4 != 0) {
+            handle = func_800A1B3C(((Overlay *)D_800EC410.unk8234)->unk24, ((Overlay *)D_800EC410.unk8234)->unk18, 0x69010);
             while (func_800A1D88() != 0) {
             }
             D_800BF734.unk0 = handle;

@@ -1,14 +1,10 @@
 #include "ctx.h"
-
-typedef struct Foo {
-    unsigned char unk0[0x815C];
-    unsigned short unk815C;
-} Foo;
+#include "game.h"
 
 extern short D_800EC388;
 extern unsigned short D_800AE9D0;
 extern unsigned char D_800F5281;
-extern Foo D_800EC410;
+extern Game D_800EC410;
 
 extern void func_80083B78(int, int, int, int);
 

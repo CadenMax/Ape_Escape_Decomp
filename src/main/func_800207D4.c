@@ -1,23 +1,10 @@
 #include "ctx.h"
+#include "game.h"
 
 /* H (control reg 26) read into a general register -- local, gte_extra.h style */
 #define gte_ReadGeomScreen_r( r0 ) __asm__ volatile ( \
         "cfc2   %0, $26"                              \
         : "=r"( r0 ) )
-
-typedef struct {
-    u32 ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 flags;
-    void *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
 
 typedef struct {
     u8 pad0[8];
@@ -50,7 +37,7 @@ typedef struct {
     u16 unk28;
 } UnkEC060;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern UnkEC060 D_800EC060;
 extern s32 D_800E7DC0;
 
@@ -102,7 +89,7 @@ void func_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale) {
         func_8002FB20(&mt);
         func_80016D80(m);
         s->unk3F4 = 1;
-        func_8001CE74(D_800EC410.buf[D_800EC410.index].pad, &D_800E7DC0, m);
+        func_8001CE74(&D_800EC410.db[D_800EC410.bufIdx].unk4070, &D_800E7DC0, m);
         return;
     }
     s->unk3C6 = 0;
@@ -110,5 +97,5 @@ void func_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale) {
     s->unk3F4 = 7;
     s->unk3C0 = D_800EC060.unk24;
     s->unk3C2 = D_800EC060.unk28;
-    Model_EmitPrims_800180D8(D_800EC410.buf[D_800EC410.index].pad, p, &D_800E7DC0);
+    Model_EmitPrims_800180D8(&D_800EC410.db[D_800EC410.bufIdx].unk4070, p, &D_800E7DC0);
 }

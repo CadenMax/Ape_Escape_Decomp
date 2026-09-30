@@ -1,11 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
-    u8 pad[0x8284];
-    s32 unk8284;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800AF180;
 extern MATRIX D_800EC090;
 
@@ -87,5 +83,5 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
     func_80030470(m, (VECTOR *)m->t, (VECTOR *)m->t);
     func_8002FF70(&D_800AF180, m, m);
     func_80031850(m, m2, &D_800EC090);
-    D_800EC410.unk8284 = func_80079858(eye->vx, eye->vy, eye->vz);
+    D_800EC410.cameraArea = func_80079858(eye->vx, eye->vy, eye->vz);
 }

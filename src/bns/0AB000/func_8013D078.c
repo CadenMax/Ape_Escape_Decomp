@@ -1,20 +1,15 @@
 #include "ctx.h"
-
-typedef struct Unk800EC410 {
-    u8 unk0[0x15C];
-    u16 unk15C;
-} Unk800EC410;
+#include "game.h"
 
 extern s16 D_800EC388;
 extern u16 D_800AE9D0;
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 extern u8 D_800F5281;
 extern void func_80083B78(s32, s32, s32, s32);
 
 void func_8013D078(s32 arg0) {
     s32 var_a2;
     u16 temp;
-    u8 *p;
 
     var_a2 = 1;
     if (D_800EC388 >= 3) {
@@ -22,9 +17,7 @@ void func_8013D078(s32 arg0) {
         D_800AE9D0 = temp;
         if ((temp >> 8) & 1) {
             var_a2 = 6;
-            p = D_800EC410;
-            p += 0x8000;
-            if (((Unk800EC410 *)p)->unk15C == D_800F5281) {
+            if (D_800EC410.unk815C == D_800F5281) {
                 var_a2 = 3;
             }
         }

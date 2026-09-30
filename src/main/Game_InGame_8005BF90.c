@@ -1,41 +1,5 @@
 #include "ctx.h"
-
-typedef struct DrawBuf {
-    /* 0x00 */ u8 draw[0x5C];
-    /* 0x5C */ u8 disp[0x14];
-    /* 0x70 */ u8 ot[0x4078 - 0x70];
-} DrawBuf;
-
-typedef struct GameState {
-    /* 0x0000 */ s32 unk0;
-    /* 0x0004 */ s32 unk4;
-    /* 0x0008 */ u32 *unk8;
-    /* 0x000C */ s32 unkC;
-    /* 0x0010 */ DrawBuf db[2];
-    /* 0x8100 */ s32 unk8100;
-    /* 0x8104 */ u8 pad8104[0x24];
-    /* 0x8128 */ u16 unk8128;
-    /* 0x812A */ u16 unk812A;
-    /* 0x812C */ u16 unk812C;
-    /* 0x812E */ u16 unk812E;
-    /* 0x8130 */ u16 unk8130;
-    /* 0x8132 */ u16 unk8132;
-    /* 0x8134 */ u16 unk8134;
-    /* 0x8136 */ u8 pad8136[6];
-    /* 0x813C */ u16 unk813C;
-    /* 0x813E */ u16 unk813E;
-    /* 0x8140 */ u8 pad8140[4];
-    /* 0x8144 */ u16 unk8144;
-    /* 0x8146 */ u8 pad8146[0x12];
-    /* 0x8158 */ u16 unk8158;
-    /* 0x815A */ u16 unk815A;
-    /* 0x815C */ u8 pad815C[6];
-    /* 0x8162 */ u16 unk8162;
-    /* 0x8164 */ u8 pad8164[2];
-    /* 0x8166 */ u16 unk8166;
-    /* 0x8168 */ u8 pad8168[0x150];
-    /* 0x82B8 */ s32 unk82B8;
-} GameState;
+#include "game.h"
 
 typedef struct PadInfo {
     u8 pad[0x158];
@@ -44,7 +8,7 @@ typedef struct PadInfo {
     s32 unk160;
 } PadInfo;
 
-extern GameState D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern s32 D_800A8B38_demoPlaying;
@@ -141,13 +105,13 @@ s32 Game_InGame_8005BF90(void) {
     u16 id;
 
     func_8005BF10();
-    Game_Transition_8005D130(1, D_800EC410.unk812E, 0);
+    Game_Transition_8005D130(1, D_800EC410.room, 0);
     func_8005DE10();
     for (;;) {
         func_80013254(1);
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
         D_800AE9D2 = D_800AE9D2 * 5 + 1;
-        if ((D_800EC410.unk8134 & 0xFF) == 6) {
+        if ((D_800EC410.exitReason.h & 0xFF) == 6) {
             func_8005D8C0();
         } else {
             switch (Pause_Update_80082268()) {
@@ -155,22 +119,22 @@ s32 Game_InGame_8005BF90(void) {
             case 0:
                 break;
             case 3:
-                Game_Transition_8005D130(7, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(7, D_800EC410.room, D_800EC410.entrance);
                 break;
             case 2:
-                Game_Transition_8005D130(0x1C, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0x1C, D_800EC410.room, D_800EC410.entrance);
                 break;
             }
             func_8005DF78();
             DebugMenu_Run_8007D590();
             func_8008E02C();
             func_8009B8DC();
-            D_800EC410.unk0++;
+            D_800EC410.frame++;
             func_8008C470();
             if (func_80079B70() < 0) {
                 break;
             }
-            if (D_800A8B38_demoPlaying != 0 && (D_800EC410.unk0 & 0x10)) {
+            if (D_800A8B38_demoPlaying != 0 && (D_800EC410.frame & 0x10)) {
                 func_8008231C(D_800AFC40, 0x12C, 0xD2, 2);
             }
             Camera_Update_80047BF0();
@@ -232,83 +196,83 @@ s32 Game_InGame_8005BF90(void) {
                 func_8007298C();
                 Pause_Open_8007F5CC(1);
                 Sound_PlaySE_800878D0(2);
-            } else if ((pad & 0x100) && D_800EC410.unk812C != 7 && D_800EC410.unk812C != 0xE) {
+            } else if ((pad & 0x100) && D_800EC410.level != 7 && D_800EC410.level != 0xE) {
                 func_8007298C();
                 Pause_Open_8007F5CC(0xA);
                 Sound_PlaySE_800878D0(2);
             }
         }
-        if ((D_800EC410.unk8134 & 0xFF) == 6) {
+        if ((D_800EC410.exitReason.h & 0xFF) == 6) {
             func_800286EC(0);
             func_8002E540(2);
             if (D_800EC410.unk813E != 0) {
-                func_80028F1C(D_800EC410.db[D_800EC410.unkC].disp);
-                func_80028D50(D_800EC410.db[D_800EC410.unkC].draw);
+                func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+                func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
                 D_800EC410.unk813E = 0;
             } else {
-                func_80028F1C(D_800EC410.db[D_800EC410.unk813C].disp);
-                func_80028D50(D_800EC410.db[D_800EC410.unk813C ^ 1].draw);
+                func_80028F1C(&D_800EC410.db[D_800EC410.savedBufIdx].disp);
+                func_80028D50(&D_800EC410.db[D_800EC410.savedBufIdx ^ 1].draw);
             }
-            func_80028CE0(D_800EC410.unk8 + 0xFFF);
+            func_80028CE0(D_800EC410.ot + 0xFFF);
         } else {
             if (func_8007F634() != 0) {
-                *D_800EC410.unk8 |= 0xFFFFFF;
+                *D_800EC410.ot |= 0xFFFFFF;
             }
-            func_8005DF10(D_800EC410.db[D_800EC410.unkC].draw, D_800EC410.db[D_800EC410.unkC].disp, D_800EC410.unk8 + 0xFFF, 0);
+            func_8005DF10(&D_800EC410.db[D_800EC410.bufIdx].draw, &D_800EC410.db[D_800EC410.bufIdx].disp, D_800EC410.ot + 0xFFF, 0);
         }
     }
     func_8005DEBC();
-    if (D_800EC410.unk812A != 3) {
+    if (D_800EC410.stageKind != 3) {
         func_800870A8(1);
     }
-    id = D_800EC410.unk812E;
+    id = D_800EC410.room;
     if (id == 0x13 || id == 0x24 || (u32)(id - 0x5C) < 7) {
         func_8007CA70();
     }
-    switch (D_800EC410.unk8134) {
+    switch (D_800EC410.exitReason.h) {
     case 8:
-        if (D_800EC410.unk812A == 3) {
-            func_800964BC(D_800EC410.unk812E, 8);
+        if (D_800EC410.stageKind == 3) {
+            func_800964BC(D_800EC410.room, 8);
             func_80087534();
         }
         func_800962B0();
         func_80095C1C();
         if (Stage_IsTimed_80097758() != 0) {
-            if (D_800EC410.unk8128 == 0x13) {
-                if (D_800EC410.unk812A != 3) {
-                    D_800EC410.unk8128 = 0x14;
+            if (D_800EC410.gameMode == 0x13) {
+                if (D_800EC410.stageKind != 3) {
+                    D_800EC410.gameMode = 0x14;
                 } else {
-                    D_800EC410.unk8128 = 0x19;
+                    D_800EC410.gameMode = 0x19;
                 }
             } else {
-                D_800EC410.unk8128 = 0x19;
+                D_800EC410.gameMode = 0x19;
             }
         } else {
-            D_800EC410.unk8128 = 0xC;
+            D_800EC410.gameMode = 0xC;
         }
         break;
     case 29:
         func_80095C1C();
-        D_800EC410.unk8128 = 0x1E;
+        D_800EC410.gameMode = 0x1E;
         break;
     case 9:
-        D_800EC410.unk8144 = 5;
+        D_800EC410.lives = 5;
         func_80095C1C();
-        D_800EC410.unk8128 = 0xF;
+        D_800EC410.gameMode = 0xF;
         break;
     case 21:
         func_80095DCC();
-        Minigame_Run_80011A2C(D_800EC410.unk8166);
-        D_800EC410.unk8128 = 0xD;
+        Minigame_Run_80011A2C(D_800EC410.arcadeGame);
+        D_800EC410.gameMode = 0xD;
         break;
     case 30:
         func_80095DCC();
-        D_800EC410.unk8128 = 0x21;
+        D_800EC410.gameMode = 0x21;
         break;
     case 23:
         func_80095DCC();
         func_80095E24();
-        D_800EC410.unk8128 = 0x15;
+        D_800EC410.gameMode = 0x15;
         break;
     case 22:
         func_80097900();
@@ -316,51 +280,51 @@ s32 Game_InGame_8005BF90(void) {
         func_800979DC();
         break;
     case 26:
-        func_800964BC(D_800EC410.unk812E, 0x1A);
+        func_800964BC(D_800EC410.room, 0x1A);
         func_80095C1C();
         func_80087534();
-        D_800EC410.unk8128 = 0x19;
+        D_800EC410.gameMode = 0x19;
         break;
     case 7:
-        if (D_800EC410.unk8128 == 0xB) {
+        if (D_800EC410.gameMode == 0xB) {
             func_80095C1C();
-        } else if (D_800EC410.unk8128 == 0x13) {
+        } else if (D_800EC410.gameMode == 0x13) {
             func_80095E24();
-        } else if (D_800EC410.unk8128 == 0x18) {
-            func_800964BC(D_800EC410.unk812E, 7);
+        } else if (D_800EC410.gameMode == 0x18) {
+            func_800964BC(D_800EC410.room, 7);
             func_80095C1C();
-            D_800EC410.unk8128 = 0xD;
+            D_800EC410.gameMode = 0xD;
             break;
-        } else if (D_800EC410.unk8128 == 0xD) {
-            if ((u32)(D_800EC410.unk812E - 0x5C) < 7) {
-                D_800EC410.unk8128 = 0xD;
+        } else if (D_800EC410.gameMode == 0xD) {
+            if ((u32)(D_800EC410.room - 0x5C) < 7) {
+                D_800EC410.gameMode = 0xD;
                 break;
             }
             func_80095DCC();
         }
-        D_800EC410.unk8128 = 9;
+        D_800EC410.gameMode = 9;
         break;
     case 27:
-        if (D_800EC410.unk8128 == 0xB) {
+        if (D_800EC410.gameMode == 0xB) {
             func_80095C1C();
-        } else if (D_800EC410.unk8128 == 0x13) {
+        } else if (D_800EC410.gameMode == 0x13) {
             func_80095E24();
         }
-        D_800EC410.unk8128 = 0x1A;
-        D_800EC410.unk8162 = 3;
+        D_800EC410.gameMode = 0x1A;
+        D_800EC410.cutscene = 3;
         break;
     case 31:
         func_80095DCC();
-        D_800EC410.unk8128 = 0x1A;
-        D_800EC410.unk8162 = 8;
+        D_800EC410.gameMode = 0x1A;
+        D_800EC410.cutscene = 8;
         break;
     case 28:
         func_80095E24();
-        if ((u16)(D_800EC410.unk812C - 0x18) < 6) {
-            D_800EC410.unk812C = 0x18;
+        if ((u16)(D_800EC410.level - 0x18) < 6) {
+            D_800EC410.level = 0x18;
         }
-        id = Level_FirstRoom_8009772C(D_800EC410.unk812C);
-        D_800EC410.unk812E = id;
+        id = Level_FirstRoom_8009772C(D_800EC410.level);
+        D_800EC410.room = id;
         if (id == 0x13 || id == 0x24) {
             func_800870A8(1);
             func_8002E540(0);
@@ -368,18 +332,18 @@ s32 Game_InGame_8005BF90(void) {
             func_8001256C(0);
             Sound_LoadBank_80086D84(2);
         }
-        Load_StartTable_80011104(1, D_800EC410.unk812E);
+        Load_StartTable_80011104(1, D_800EC410.room);
         while (Load_Poll_800116C0() == 0) {
             Cd_Manage_800125B8();
             func_8002E540(2);
         }
         break;
     case 32:
-        D_800EC410.unk8128 = 0x1A;
-        D_800EC410.unk8162 = 2;
+        D_800EC410.gameMode = 0x1A;
+        D_800EC410.cutscene = 2;
         break;
     case 34:
-        D_800EC410.unk8128 = 3;
+        D_800EC410.gameMode = 3;
         break;
     case 10:
     case 11:
@@ -397,7 +361,7 @@ s32 Game_InGame_8005BF90(void) {
     case 33:
     default:
         func_80095C1C();
-        D_800EC410.unk8128 = 0xD;
+        D_800EC410.gameMode = 0xD;
         break;
     }
     func_800286EC(0);

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Obj {
     s8 unk00[0x14];
@@ -21,15 +22,8 @@ typedef struct Obj {
     s16 active;
 } Obj;
 
-typedef struct Ctrl {
-    s8 unk00[0xC];
-    s32 unkC;
-    s8 unk10[0x70];
-    u8 unk80[1][0x4078];
-} Ctrl;
-
 extern Obj D_80142008[6];
-extern Ctrl D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E7DC0[];
 
 extern s32 Effect_Spawn_80069918(s32, SVECTOR *);
@@ -74,7 +68,7 @@ void func_8013E674(Zako *arg0) {
             func_80030FC0(&o->rx, o->unk14);
             Model_PoseBones_800157A0(o, 3);
             Model_ProjectVerts_80016A80(o);
-            func_80016EDC(D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, o);
+            func_80016EDC((u8 *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, o);
             Effect_Spawn_80069918(7, &sp10);
             func_8006D5A8(&sp10);
         }

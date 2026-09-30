@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Anim {
     u16 unk0;
@@ -91,27 +92,14 @@ typedef struct Scratch {
 } Scratch;
 
 
-typedef struct GfxT {
-    s32 frame;
-    u8 pad4[0x812E - 0x4];
-    u16 unk812E;
-    u8 pad8130[2];
-    u16 unk8132;
-    u8 pad8134[0x8158 - 0x8134];
-    u16 unk8158;
-    u16 unk815A;
-    u8 pad815C[0x82D8 - 0x815C];
-    s32 unk82D8;
-} GfxT;
-
-typedef struct Game {
+typedef struct Unk800E6990 {
     u8 pad0[0x32];
     u8 unk32;
     u8 pad33[0x38 - 0x33];
     u8 unk38;
     u8 pad39[0x46 - 0x39];
     u8 unk46;
-} Game;
+} Unk800E6990;
 
 typedef struct Tbl16 {
     s32 unk0;
@@ -222,9 +210,9 @@ typedef struct Unk721D0 {
 
 extern int abs(int);
 extern Player D_800EC2A0_player;
-extern GfxT D_800EC410;
+extern Game D_800EC410;
 extern Pad D_800E53E0;
-extern Game D_800E6990_cameraCtl;
+extern Unk800E6990 D_800E6990_cameraCtl;
 extern Snd *D_800B4E30;
 extern Snd2 *D_800B4E84;
 extern void (*D_800B4E88)(void);
@@ -445,10 +433,10 @@ void Player_Update_800607E0(void) {
         s28.vy = t->unk4 - 0x80;
         s28.vz = t->unk8;
         if (Game_NoQuitPending_8005DD14()) {
-            if (D_800EC410.unk812E == 0x57) {
-                Game_Transition_8005D130(0x21, D_800EC410.unk812E, D_800EC410.unk8132);
+            if (D_800EC410.room == 0x57) {
+                Game_Transition_8005D130(0x21, D_800EC410.room, D_800EC410.entrance);
             } else {
-                Game_Transition_8005D130(0x10, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0x10, D_800EC410.room, D_800EC410.entrance);
             }
         }
         D_800EC2A0_player.contact = 0;

@@ -45,18 +45,18 @@ s32 func_80136ED8(void) {
     func_8005D00C();
     func_80028370(1);
 
-    D_800EC410.db[1].draw[0x18] = 1;
-    D_800EC410.db[0].draw[0x18] = 1;
+    D_800EC410.db[1].draw.isbg = 1;
+    D_800EC410.db[0].draw.isbg = 1;
     i = 0;
     p = &D_800EC410.db[i];
-    p->draw[0x19] = 0;
-    p->draw[0x1A] = 0;
-    p->draw[0x1B] = 0;
+    p->draw.r0 = 0;
+    p->draw.g0 = 0;
+    p->draw.b0 = 0;
     i = 1;
     p = &D_800EC410.db[i];
-    p->draw[0x19] = 0;
-    p->draw[0x1A] = 0;
-    p->draw[0x1B] = 0;
+    p->draw.r0 = 0;
+    p->draw.g0 = 0;
+    p->draw.b0 = 0;
 
     D_800EC410.bufIdx = 0;
     func_8013730C();
@@ -84,7 +84,7 @@ s32 func_80136ED8(void) {
         func_80141B30();
         idx = D_800EC410.bufIdx;
         D_800EC410.frame = D_800EC410.frame + 1;
-        func_80028F1C(D_800EC410.db[idx].disp);
+        func_80028F1C(&D_800EC410.db[idx].disp);
         func_80028D50(&D_800EC410.db[D_800EC410.bufIdx]);
         func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     }

@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -12,22 +13,13 @@ typedef struct Obj {
     u8 pad1A[0x1E];
 } Obj;
 
-typedef struct Node {
+typedef struct SpawnEntry {
     u8 pad0[4];
     s16 unk4;
     u8 pad6[4];
     s16 unkA;
     u8 padC[0xC];
 } Node;
-
-typedef struct Glob {
-    u8 pad0[0x8100];
-    s32 unk8100;
-    u8 pad8104[0x110];
-    Obj *unk8214;
-    u8 pad8218[0x10];
-    Node *unk8228;
-} Glob;
 
 typedef struct Arg {
     s16 unk0;
@@ -42,7 +34,7 @@ typedef struct Arg {
     s16 unk12;
 } Arg;
 
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void EventCam_Start_8004D3BC(s32);
@@ -59,7 +51,7 @@ s32 func_801414A0(Arg *arg0) {
     EventCam_Start_8004D3BC(0);
 
     D_800EC410.unk8100 = 7;
-    obj = &D_800EC410.unk8214[arg0->unk4];
+    obj = &D_800EC410.roomObjs[arg0->unk4];
     arg0->unk2 = 1;
     if (obj->unkE >= 0) {
         D_800B4E24[obj->unkE].areaMask = 0xFFFF;
@@ -71,8 +63,8 @@ s32 func_801414A0(Arg *arg0) {
     arg0->unk12 = obj->unk4;
     if (idx >= 0) {
         do {
-            node = &D_800EC410.unk8228[idx];
-            obj = &D_800EC410.unk8214[node->unk4];
+            node = &D_800EC410.spawnEntries[idx];
+            obj = &D_800EC410.roomObjs[node->unk4];
             if (obj->unkE >= 0) {
                 D_800B4E24[obj->unkE].areaMask = 0xFFFF;
             }

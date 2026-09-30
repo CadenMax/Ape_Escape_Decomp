@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -19,16 +20,7 @@ typedef struct {
     P_TAG ot[4126];
 } GfxBuf;
 
-typedef struct {
-    u32 unk00;
-    TextPrim *prim;
-    u32 unk08;
-    s32 idx;
-    u8 unk10[0x70];
-    GfxBuf buf[1];
-} GfxCtx;
-
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern u16 D_80137980[];
 extern u8 D_80137880[];
 
@@ -59,7 +51,7 @@ u8 *func_8013626C(u8 *str, s32 x, s16 arg2, s32 flags) {
     inv = 0x100 - y;
     len = 5;
     {
-        GfxBuf *b = &D_800EC410.buf[D_800EC410.idx];
+        GfxBuf *b = (GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
         ot = (P_TAG *)((fade << 2) + (u32)b->ot);
     }
     p = D_800EC410.prim;

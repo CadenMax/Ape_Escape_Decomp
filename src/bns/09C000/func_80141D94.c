@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -14,7 +15,7 @@ typedef struct Actor {
     s16 unk12;
 } Actor;
 
-typedef struct StructA {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -29,7 +30,7 @@ typedef struct StructA {
     s16 unk16;
 } StructA;
 
-typedef struct StructB {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -49,18 +50,7 @@ typedef struct StructB {
     s16 unk20[0xC];
 } StructB;
 
-typedef struct Globals {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u8 pad1[0x2E];
-    u16 unk8158;
-    u8 pad2[0xBA];
-    StructB *unk8214;
-    u8 pad3[0x10];
-    StructA *unk8228;
-} Globals;
-
-extern Globals D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void func_80086488(s32, s32);
@@ -76,21 +66,21 @@ s32 func_80141D94(Actor *arg0) {
     StructA *a;
     StructB *b;
 
-    if (D_800EC410.unk8128 == 0x13) {
+    if (D_800EC410.gameMode == 0x13) {
         return 0;
     }
     state = arg0->unk2;
     if (state != 4) {
         if (state < 5) {
             if (state >= 0) {
-                a = &D_800EC410.unk8228[arg0->unk12];
+                a = &D_800EC410.spawnEntries[arg0->unk12];
                 if (a->unk16 >= arg0->unkE && D_800EC410.unk8158 == 0) {
                     t1 = arg0->unk10;
                     arg0->unk2 = 4;
                     arg0->unk6 = 0;
                     if (t1 >= 0) {
-                        a = &D_800EC410.unk8228[t1];
-                        b = &D_800EC410.unk8214[a->unk4];
+                        a = &D_800EC410.spawnEntries[t1];
+                        b = &D_800EC410.roomObjs[a->unk4];
                         t2 = b->unkE;
                         b->unk18 |= 0x8000;
                         if (t2 >= 0) {

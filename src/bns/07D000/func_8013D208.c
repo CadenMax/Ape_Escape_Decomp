@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Unk70 {
     unsigned char unk00[0x14];
@@ -10,15 +11,8 @@ typedef struct UnkBig {
     unsigned char unk00[0x4078];
 } UnkBig;
 
-typedef struct UnkEC410 {
-    unsigned char unk00[0xC];
-    s32 unkC;
-    unsigned char unk10[0x70];
-    UnkBig arr[1];
-} UnkEC410;
-
 extern Unk70 D_80141E40[];
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800E7DC0;
 
 extern s32 func_80051430(void *, s32, s32);
@@ -35,6 +29,6 @@ void func_8013D208(s32 arg0) {
         func_8001486C(&sp->unk18[0x48], sp->unk14);
         Model_PoseBones_800157A0(sp, 3);
         Model_ProjectVerts_80016A80(sp);
-        func_80016EDC(&D_800EC410.arr[D_800EC410.unkC], &D_800E7DC0, sp);
+        func_80016EDC((UnkBig *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, sp);
     }
 }

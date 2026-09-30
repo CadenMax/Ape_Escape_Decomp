@@ -1,29 +1,23 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Entry {
+typedef struct RoomObj {
     u8 unk00[0x12];
     u8 unk12;
     u8 unk13[0xF];
     s16 unk22;
     u8 unk24[0xE];
     u8 unk32[6];
-} Entry;
+} RoomObj;
 
-typedef struct Foo {
-    u8 unk0000[0x8214];
-    Entry *unk8214;
-    u8 *unk8218;
-    u8 *unk821C;
-} Foo;
-
-extern Foo D_800EC410;
+extern Game D_800EC410;
 extern s32 func_80088A84(void);
 
 s32 func_8013FA8C(void **arg0, void **arg1) {
-    Entry *e;
+    RoomObj *e;
     s16 t;
 
-    e = &D_800EC410.unk8214[func_80088A84()];
+    e = &D_800EC410.roomObjs[func_80088A84()];
     if (e->unk12 != 0xD) {
         return 0;
     }
@@ -31,7 +25,7 @@ s32 func_8013FA8C(void **arg0, void **arg1) {
     if (t < 0) {
         return 0;
     }
-    *arg0 = D_800EC410.unk821C + t * 0x10;
+    *arg0 = (u8 *)D_800EC410.pathNodes + t * 0x10;
     *arg1 = e->unk32;
     return 1;
 }

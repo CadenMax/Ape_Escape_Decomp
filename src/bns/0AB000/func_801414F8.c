@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Obj {
     s16 unk0;
@@ -20,18 +21,7 @@ typedef struct Effect {
     s32 unk24;
 } Effect;
 
-typedef struct Glob {
-    u8 pad0[0x812E];
-    u16 unk812E;
-    u8 pad8130[2];
-    u16 unk8132;
-    u8 pad8134[0x8240 - 0x8134];
-    Effect *unk8240;
-    u8 pad8244[0x8294 - 0x8244];
-    s32 unk8294;
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
 extern u16 D_800E6A7E;
@@ -73,7 +63,7 @@ s32 func_801414F8(Obj *arg0) {
         if (D_800E6A7E == 1) {
             arg0->state = 5;
             func_8007B3D4(0xB);
-            Game_Transition_8005D130(0x1F, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(0x1F, D_800EC410.room, D_800EC410.entrance);
         }
         break;
     case 4:
@@ -81,8 +71,8 @@ s32 func_801414F8(Obj *arg0) {
             arg0->state = 5;
             func_80086488(0, 0);
             func_8007B3D4(0xB);
-            n = D_800EC410.unk8294;
-            list = D_800EC410.unk8240;
+            n = D_800EC410.triggerZoneCount;
+            list = D_800EC410.triggerZones;
             for (i = 0; i < n; i++) {
                 e = &list[i];
                 if (e->type == 3) {

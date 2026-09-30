@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "monkey.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0xA];
@@ -32,20 +33,6 @@ typedef struct {
     s16 unk28;
 } Hdr;
 
-typedef struct {
-    u8 pad0[0x818C];
-    s16 unk818C;
-    u8 pad818E[0x81AC - 0x818E];
-    s32 unk81AC;
-    s32 unk81B0;
-    s32 unk81B4;
-    s32 unk81B8;
-    s32 unk81BC;
-    s32 unk81C0;
-    u8 pad81C4[0x8248 - 0x81C4];
-    s32 unk8248;
-} Gfx;
-
 extern s32 D_800AEC3C;
 extern Monkey D_800E55C0_monkeys[8];
 extern void *D_800B4DB8;
@@ -55,7 +42,7 @@ extern s32 D_800A8B38_demoPlaying;
 extern s32 D_800B4DD0;
 extern Hdr *D_800B4DD4;
 extern u8 *D_800B4DB0;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800AEC46_aliveMonkeys;
 extern s16 D_800AEC44;
 extern u8 D_800B4DB4;
@@ -105,13 +92,13 @@ void Monkeys_InitRoom_800395AC(void) {
     } else {
         D_800B4DD0 = func_8002E540(-1) * 8991;
     }
-    D_800B4DD4 = (Hdr *)D_800EC410.unk8248;
+    D_800B4DD4 = (Hdr *)D_800EC410.monkeyData;
     D_800B4DB0 = (u8 *)D_800B4DD4 + 0x2A;
     for (i = 0; i < 8; i++) {
         D_800E55C0_monkeys[i].state = 2;
     }
     if (D_800B4DD4->unk0 != 0x11) {
-        D_800EC410.unk818C = 0;
+        D_800EC410.totalMonkeys = 0;
         D_800AEC46_aliveMonkeys = 0;
         D_800B4DB4 = 1;
         return;
@@ -123,13 +110,13 @@ void Monkeys_InitRoom_800395AC(void) {
     } else {
         D_800AEC46_aliveMonkeys = D_800B4DD4->unk28;
     }
-    base = D_800EC410.unk8248;
-    D_800EC410.unk81AC = base + D_800B4DD4->unk8;
-    D_800EC410.unk81B0 = base + D_800B4DD4->unkC;
-    D_800EC410.unk81B4 = base + D_800B4DD4->unk10;
-    D_800EC410.unk81B8 = base + D_800B4DD4->unk14;
-    D_800EC410.unk81BC = base + D_800B4DD4->unk20;
-    D_800EC410.unk81C0 = base + D_800B4DD4->unk24;
+    base = D_800EC410.monkeyData;
+    D_800EC410.monkeyLods[0] = base + D_800B4DD4->unk8;
+    D_800EC410.monkeyLods[1] = base + D_800B4DD4->unkC;
+    D_800EC410.monkeyLods[2] = base + D_800B4DD4->unk10;
+    D_800EC410.monkeyLods[3] = base + D_800B4DD4->unk14;
+    D_800EC410.monkeyAnimA = base + D_800B4DD4->unk20;
+    D_800EC410.monkeyAnimB = base + D_800B4DD4->unk24;
     D_800AEC44 = D_800AEC46_aliveMonkeys;
     p = (Tbl *)(base + D_800B4DD4->unk4);
     if (p != 0) {
@@ -145,7 +132,7 @@ void Monkeys_InitRoom_800395AC(void) {
             break;
         }
     }
-    D_800EC410.unk818C = (n = i < 0 ? 0 : i);
+    D_800EC410.totalMonkeys = (n = i < 0 ? 0 : i);
     D_800AEC48 = n;
     for (i = 0; i < 8; i++) {
         D_800E55C0_monkeys[i].state = 2;
@@ -177,7 +164,7 @@ void Monkeys_InitRoom_800395AC(void) {
     }
     func_80043080();
     func_80043110(0);
-    if (D_800EC410.unk818C > 0) {
+    if (D_800EC410.totalMonkeys > 0) {
         for (i = 0; i < D_800B4DD8; i++) {
             D_800B4DC0[i].unkC = (s32)data;
             data += D_800B4DC0[i].unkA * 2;
@@ -187,7 +174,7 @@ void Monkeys_InitRoom_800395AC(void) {
             func_8003A434(i, 0, 0);
         }
         func_80033318();
-        D_800AEC46_aliveMonkeys = D_800EC410.unk818C > D_800AEC46_aliveMonkeys ? D_800AEC46_aliveMonkeys : D_800EC410.unk818C;
+        D_800AEC46_aliveMonkeys = D_800EC410.totalMonkeys > D_800AEC46_aliveMonkeys ? D_800AEC46_aliveMonkeys : D_800EC410.totalMonkeys;
         Monkeys_SelectNearest_800426E4();
     }
 }

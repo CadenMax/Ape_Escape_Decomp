@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct EntA {
     s16 unk0;
@@ -11,23 +12,21 @@ typedef struct EntA {
     s16 unkC;
 } EntA;
 
-typedef struct EntC {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 pad[10];
 } EntC;
 
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8013D19C(EntA *arg0) {
     s16 temp;
     EntC *ptr;
-    u8 *p;
 
-    p = D_800EC410;
     arg0->unk6 = 0;
-    ptr = &(*(EntC **)(p + 0x8228))[arg0->unk8];
+    ptr = &D_800EC410.spawnEntries[arg0->unk8];
     if (ptr->unk2 == 0) {
         arg0->unk2 = 0;
     } else {

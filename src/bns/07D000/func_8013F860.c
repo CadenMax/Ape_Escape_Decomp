@@ -1,11 +1,12 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Vec3s {
     s16 x, y, z;
 } Vec3s;
 
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
@@ -17,7 +18,7 @@ void func_8013F860(Zako *arg0) {
     s32 angle;
     s32 t;
 
-    if ((D_800EC410 == (D_800EC410 / 5) * 5) || (D_800EC410 == (D_800EC410 / 17) * 17)) {
+    if ((D_800EC410.frame == (D_800EC410.frame / 5) * 5) || (D_800EC410.frame == (D_800EC410.frame / 17) * 17)) {
         t = (s32) ((u32) ((u16) (D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8) << 12) / 510;
         angle = (arg0->heading + t + 0xC00) % 0x1000;
         sp10.x = arg0->posX + ((func_8002FC40(angle) << 8) >> 12);

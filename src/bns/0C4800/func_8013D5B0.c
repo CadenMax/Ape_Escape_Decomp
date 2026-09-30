@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u32 frame;
-} Frame;
+#include "game.h"
 
 typedef struct {
     u8 pad[0x28];
@@ -22,7 +19,7 @@ typedef struct {
     s16 unk36;
 } PadState;
 
-extern Frame D_800EC410;
+extern Game D_800EC410;
 extern Body D_8013FDB0;
 extern PadState D_8013FC38;
 extern s8 D_8013F417;

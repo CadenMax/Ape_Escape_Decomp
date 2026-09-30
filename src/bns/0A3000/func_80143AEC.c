@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Entry {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4[10];
@@ -15,14 +16,7 @@ typedef struct Obj {
     s16 unkE;
 } Obj;
 
-typedef struct Glob {
-    u8 pad0[0x812E];
-    u16 unk812E;
-    u8 pad8130[0x8228 - 0x8130];
-    Entry *unk8228;
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 
 extern s32 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, s16 *);
@@ -33,8 +27,8 @@ s32 func_80143AEC(Obj *arg0) {
     s16 sp10[3];
     Entry *p;
 
-    if (D_800EC410.unk812E == 0x4E) {
-        p = (Entry *)((s32)D_800EC410.unk8228 + arg0->unkE * sizeof(Entry));
+    if (D_800EC410.room == 0x4E) {
+        p = (Entry *)((s32)D_800EC410.spawnEntries + arg0->unkE * sizeof(Entry));
         if (p->unk2 != 0) {
             if (arg0->unk8 < 0) {
                 arg0->unk8 = func_800879B8(1, 0x91);

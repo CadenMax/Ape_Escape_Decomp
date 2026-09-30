@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -16,7 +17,7 @@ typedef struct {
     u32 pad3;
     u8 pad10[0x38 - 0x10];
     Player pl[2];
-} Game;
+} Struct8013FC38;
 
 typedef struct {
     u8 tag[3];
@@ -29,27 +30,13 @@ typedef struct {
     s16 w, h;
 } SprtT;
 
-typedef struct Elem {
-    u8 unk00[0x5C];
-    u8 unk5C[0x70 - 0x5C];
-    u8 unk70[0x4078 - 0x70];
-} Elem;
-
-typedef struct {
-    s32 unk00;
-    SprtT *prim;
-    u32 *ot;
-    s32 unk0C;
-    Elem elems[2];
-} Main;
-
 typedef struct {
     u8 pad[0x142];
     u16 unk142;
 } Opt;
 
-extern Game D_8013FC38;
-extern Main D_800EC410;
+extern Struct8013FC38 D_8013FC38;
+extern Game D_800EC410;
 extern Opt D_800F4410;
 extern u8 D_8013EB04[];
 extern u8 D_8013EB10[];
@@ -158,9 +145,9 @@ void func_80136A34(void) {
         }
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(D_800EC410.elems[D_800EC410.unk0C].unk5C);
-        func_80028D50(&D_800EC410.elems[D_800EC410.unk0C]);
-        func_80028CE0(&D_800EC410.elems[D_800EC410.unk0C].unk70[0x3FFC]);
+        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
         switch (sel) {
         case 0:

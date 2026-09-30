@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
-extern s32 D_800EC410;
+extern Game D_800EC410;
 extern void func_8013E97C(SVECTOR *arg0);
 
 void func_8013E9D8(Zako *arg0) {
@@ -13,7 +14,7 @@ void func_8013E9D8(Zako *arg0) {
     s32 dx;
     s32 dz;
 
-    if (!(D_800EC410 & 1)) {
+    if (!(D_800EC410.frame & 1)) {
         a = arg0->dir.vx;
         b = arg0->dir.vz;
         x = (u16)arg0->posX - ((a * 0x23) >> 9);

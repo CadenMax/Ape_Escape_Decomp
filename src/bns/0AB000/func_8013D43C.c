@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0x14];
@@ -15,16 +16,9 @@ typedef struct {
     u8 data[0x4078];
 } Buffer;
 
-typedef struct {
-    u8 pad0[0xC];
-    s32 index;
-    u8 pad10[0x70];
-    Buffer buffers[2];
-} Engine;
-
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
-extern Engine D_800EC410;
+extern Game D_800EC410;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
@@ -58,6 +52,6 @@ s32 func_8013D43C(Actor *arg0, void *arg1, s32 arg2) {
     func_80030E80(arg0->unk14, arg1);
     Model_PoseBones_800157A0(arg0, 3);
     Model_ProjectVerts_80016A80(arg0);
-    func_8013D324(&D_800EC410.buffers[D_800EC410.index], &D_800E7DC0, arg0, arg2);
+    func_8013D324((Buffer *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, arg0, arg2);
     return 0;
 }

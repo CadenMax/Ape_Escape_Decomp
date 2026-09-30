@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0x4A];
@@ -14,14 +15,8 @@ typedef struct {
     Item item;
 } Entry;
 
-typedef struct {
-    s32 unk0;
-    void *prim;
-    u32 *ot;
-} GfxState;
-
 extern Entry D_8013F458[16];
-extern GfxState D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7DC0;
 
 extern void func_8013BC68(Item *);

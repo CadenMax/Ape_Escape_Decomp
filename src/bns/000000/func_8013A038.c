@@ -53,7 +53,7 @@ void func_8013A038(void) {
         D_8013C5F2 = D_8013C5F0;
     }
     s = (Sprt *)D_800EC410.prim;
-    r = (Rect *)D_800EC410.db[D_800EC410.bufIdx].disp;
+    r = (Rect *)&D_800EC410.db[D_800EC410.bufIdx].disp;
     s->len = 4;
     s->code = 0x65;
     s->x0 = 0;

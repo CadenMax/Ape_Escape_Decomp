@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-extern s32 D_800EC410;
+extern Game D_800EC410;
 
 typedef struct Unk8001F454 {
     s16 unk0;
@@ -15,7 +16,7 @@ void func_8001F454(Unk8001F454 *arg0, s32 arg1, s32 arg2) {
     s16 t;
     s32 base;
 
-    base = D_800EC410;
+    base = D_800EC410.frame;
     for (i = 0; i < arg1; i++) {
         t = arg0[i].unk2;
         if (arg2 < t) {

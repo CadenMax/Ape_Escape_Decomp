@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Ent {
     char pad0[2];
@@ -11,7 +12,7 @@ typedef struct Ent {
     s16 unkC;
 } Ent;
 
-typedef struct Sub {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -23,14 +24,7 @@ typedef struct Sub {
     s16 unk22;
     char pad24[0x36 - 0x24];
     s16 unk36;
-} Sub;
-
-typedef struct Base {
-    char pad0[0x158];
-    s16 unk158;
-    char pad15A[0x214 - 0x15A];
-    Sub *unk214;
-} Base;
+} RoomObj;
 
 typedef struct Blk {
     char pad0[0x34];
@@ -38,7 +32,7 @@ typedef struct Blk {
     s32 unk38;
 } Blk;
 
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern Player D_800EC2A0_player;
 extern Blk D_800E7940;
@@ -50,27 +44,21 @@ extern s16 D_801434C8[2];
 extern s32 func_800879B8(s32, s32);
 extern s32 func_80088590(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_801402D8(Sub *);
+extern void func_801402D8(RoomObj *);
 extern void func_801402F8(void);
 extern void func_8007B3D4(s32);
 
 s32 func_80140D18(Ent *e) {
-    Base *b;
-    Sub *s;
+    RoomObj *s;
     s16 idx;
-    u8 *p;
-    u32 off;
 
-    p = D_800EC410;
-    off = 0x8000;
-    b = (Base *)(p + off);
     idx = e->unk4;
-    s = &b->unk214[idx];
+    s = &D_800EC410.roomObjs[idx];
 
     switch (e->unk2) {
     case 0:
         if (D_800EC2F8 == idx) {
-            b->unk158 = 2;
+            D_800EC410.unk8158 = 2;
             s->unk36 = 0;
             s->unk18 = (s->unk18 & 0xFFF0) | 2;
             e->unk2 = 1;

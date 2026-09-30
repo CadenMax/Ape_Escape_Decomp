@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Entity {
+typedef struct RoomObj {
     /* 0x00 */ s16 unk0;
     /* 0x02 */ s16 unk2;
     /* 0x04 */ s16 unk4;
@@ -27,7 +28,7 @@ typedef struct Cmd {
     /* 0x16 */ s16 unk16;
 } Cmd;
 
-extern Entity *D_800EC410[];
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Entity *);
@@ -39,7 +40,7 @@ s32 func_80143E54(Cmd *arg0) {
     Entity *ent;
     s16 mode;
 
-    ent = &D_800EC410[0x2085][arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->unk4];
     mode = arg0->unk2;
     if (mode == 1) {
         goto case1;

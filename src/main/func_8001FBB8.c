@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -24,7 +25,7 @@ typedef struct {
     s32 z;
 } UnkE7DC0;
 
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern UnkEC120 D_800EC120[];
 extern MATRIX D_800F47F0[];
@@ -46,7 +47,7 @@ void func_8001FBB8(void) {
     s32 cur;
     s32 prev;
 
-    cur = D_800EC410 & 1;
+    cur = D_800EC410.frame & 1;
     func_8002FB20(&D_800F47F0[D_800EC120[D_800EC2A0_player.heldGadget].unk0->unk4]);
     prev = cur ^ 1;
     func_8002FB50(&D_800F47F0[D_800EC120[D_800EC2A0_player.heldGadget].unk0->unk4]);

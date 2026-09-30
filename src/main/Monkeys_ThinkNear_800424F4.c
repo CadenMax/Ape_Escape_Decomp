@@ -1,13 +1,9 @@
 #include "ctx.h"
 #include "player.h"
 #include "monkey.h"
+#include "game.h"
 
-typedef struct {
-    u8 pad0[0x818C];
-    s16 unk818C;
-} D_800EC410_t;
-
-extern D_800EC410_t D_800EC410;
+extern Game D_800EC410;
 extern Monkey *D_800E55B0_nearMonkeys[4];
 extern Monkey *D_800B4DC8_curMonkey;
 extern Player D_800EC2A0_player;
@@ -30,7 +26,7 @@ s32 Monkeys_ThinkNear_800424F4(void) {
     s16 i;
     s32 d;
 
-    if (D_800EC410.unk818C > 0) {
+    if (D_800EC410.totalMonkeys > 0) {
         for (i = 0; i < 4; i++) {
             D_800B4DC8_curMonkey = D_800E55B0_nearMonkeys[i];
             if (D_800EC2A0_player.heldGadget == 7 &&

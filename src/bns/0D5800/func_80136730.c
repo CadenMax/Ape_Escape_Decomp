@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -30,19 +31,6 @@ typedef struct {
 } ModePrim;
 
 typedef struct {
-    P_TAG ot[4126];
-} GfxBuf;
-
-typedef struct {
-    u32 unk00;
-    void *prim;
-    u32 unk08;
-    s32 idx;
-    u8 unk10[0x70];
-    GfxBuf buf[1];
-} GfxCtx;
-
-typedef struct {
     u8 unk0;
     u8 pad1;
     u16 unk2;
@@ -56,7 +44,7 @@ typedef struct {
     s32 unk20;
 } Credits;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern u8 D_80137990[];
 extern Credits D_801380C0;
 extern u16 D_800AE9D0;
@@ -153,7 +141,7 @@ s32 func_80136730(void) {
         D_801380C0.unk10--;
     }
     p = D_800EC410.prim;
-    ot = D_800EC410.buf[D_800EC410.idx].ot;
+    ot = (P_TAG *)D_800EC410.db[D_800EC410.bufIdx].ot;
     t6 = D_801380C0.unk18;
     t4 = D_801380C0.unk10;
     if (t4 != 0 && D_801380C0.unk14 == 7) {
@@ -228,7 +216,7 @@ s32 func_80136730(void) {
             }
             q = D_800EC410.prim;
             v = 0xFF - D_801380C0.unk20 * 4;
-            o = D_800EC410.buf[D_800EC410.idx].ot;
+            o = (P_TAG *)D_800EC410.db[D_800EC410.bufIdx].ot;
             q->len = 3;
             q->code = (v << 16) | (v << 8) | v | 0x62000000;
             q->xy = 0;

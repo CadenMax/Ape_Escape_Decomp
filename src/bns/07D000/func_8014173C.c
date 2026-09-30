@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Foo {
+typedef struct RoomObj {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -10,7 +11,7 @@ typedef struct Foo {
     u8 pad1A[0x1E];
 } Foo;
 
-typedef struct Bar {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -20,21 +21,14 @@ typedef struct Bar {
     u16 unk16;
 } Bar;
 
-typedef struct Globals {
-    u8 pad0[0x8214];
-    Foo *unk8214;
-    u8 pad8218[0x10];
-    Bar *unk8228;
-} Globals;
-
-extern Globals D_800EC410;
+extern Game D_800EC410;
 
 s32 func_8014173C(s16 arg0, s16 arg1) {
     Bar *a;
     Foo *b;
 
-    a = &D_800EC410.unk8228[arg0];
-    b = &D_800EC410.unk8214[a->unk4];
+    a = &D_800EC410.spawnEntries[arg0];
+    b = &D_800EC410.roomObjs[a->unk4];
     b->unk18 = (b->unk18 & 0xFFF0) | 2;
     a->unk2 = arg1;
     a->unk12 = b->unk0;

@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Obj {
+typedef struct RoomObj {
     s8 pad0[0xE];
     s16 unkE;
     s8 pad10[0x22];
@@ -30,17 +31,7 @@ typedef struct Arg {
     s16 unkA;
 } Arg;
 
-typedef struct Glob {
-    u32 unk0;
-    s8 pad4[0x812A];
-    u16 unk812E;
-    s8 pad8130[2];
-    u16 unk8132;
-    s8 pad8134[0xE0];
-    Obj *unk8214;
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC388;
 extern Ctrl D_800E7940;
 extern s32 D_800E7948;
@@ -51,7 +42,7 @@ extern s16 D_801434CE;
 extern s16 D_801434D0;
 extern RoomModel *D_800B4E24;
 
-extern s32 func_8005DCA8(Glob *);
+extern s32 func_8005DCA8(Game *);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Player_Damage_8005E720(s32);
@@ -65,7 +56,7 @@ s32 func_801415E0(Arg *arg0) {
     Obj *obj;
     s16 e;
 
-    obj = &D_800EC410.unk8214[arg0->unk4];
+    obj = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         if ((obj->unk32 == arg0->unk8) && (D_800E7948 >= -0xFF) && (func_8005DCA8(&D_800EC410) != 0)) {
@@ -75,8 +66,8 @@ s32 func_801415E0(Arg *arg0) {
             if (D_800EC388 <= 0) {
                 arg0->unk2 = 1;
                 arg0->unk6 = 0;
-                Game_Transition_8005D130(0xA, D_800EC410.unk812E, D_800EC410.unk8132);
-                if (D_800EC410.unk0 & 1) {
+                Game_Transition_8005D130(0xA, D_800EC410.room, D_800EC410.entrance);
+                if (D_800EC410.frame & 1) {
                     func_80011F6C(0xD);
                 } else {
                     func_80011F6C(0xF);
@@ -101,7 +92,7 @@ s32 func_801415E0(Arg *arg0) {
             } else {
                 Sound_PlaySE_800878D0(0x8B);
             }
-            obj = &D_800EC410.unk8214[arg0->unkA];
+            obj = &D_800EC410.roomObjs[arg0->unkA];
             e = obj->unkE;
             if (e >= 0) {
                 D_800B4E24[e].areaMask = 0;

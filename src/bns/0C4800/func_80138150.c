@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Text {
     s16 cursor;
@@ -8,7 +9,7 @@ typedef struct Text {
 } Text;
 
 extern Text D_8013FCC0;
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern void Sound_PlaySE_800878D0(s32);
 extern void func_801383A8(s32, s32, u8 *, s32);
 
@@ -30,7 +31,7 @@ void func_80138150(void) {
             }
             *dst++ = c;
         }
-        if (D_800EC410 & 4) {
+        if (D_800EC410.frame & 4) {
             *dst++ = 99;
         }
         *dst = 0;

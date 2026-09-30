@@ -1,8 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
-    u8 b[4];
-} Word4;
+typedef Bytes4 Word4;
 
 typedef struct {
     u8 b[8];
@@ -33,67 +32,6 @@ typedef struct {
     Ent unk34[8];
 } LvlHdr;
 
-typedef struct {
-    s32 unk0;
-    u8 pad4[0x8100 - 4];
-    s32 unk8100;
-    u8 pad8104[0x812A - 0x8104];
-    u16 unk812A;
-    u16 unk812C;
-    u16 unk812E;
-    u8 pad8130[2];
-    u16 unk8132;
-    u8 unk8134;
-    u8 pad8135;
-    u16 unk8136;
-    u8 pad8138[0x8140 - 0x8138];
-    u8 unk8140;
-    u8 pad8141[0x8158 - 0x8141];
-    u16 unk8158;
-    u16 unk815A;
-    u8 pad815C[0x819C - 0x815C];
-    void *unk819C;
-    void *unk81A0;
-    u8 pad81A4[0x8210 - 0x81A4];
-    void *unk8210;
-    void *unk8214;
-    void *unk8218;
-    void *unk821C;
-    void *unk8220;
-    void *unk8224;
-    void *unk8228;
-    void *unk822C;
-    void *unk8230;
-    u8 pad8234[4];
-    u32 *unk8238;
-    void *unk823C;
-    void *unk8240;
-    u8 pad8244[4];
-    void *unk8248;
-    void *unk824C;
-    void *unk8250;
-    void *unk8254;
-    void *unk8258;
-    void *unk825C;
-    u8 pad8260[0x8270 - 0x8260];
-    u16 unk8270;
-    u8 pad8272[0x8288 - 0x8272];
-    s32 unk8288;
-    u16 unk828C;
-    u8 pad828E[2];
-    s32 unk8290;
-    s32 unk8294;
-    u8 pad8298[0x82A8 - 0x8298];
-    s32 unk82A8;
-    s32 unk82AC;
-    s32 unk82B0;
-    s32 unk82B4;
-    u8 pad82B8[0x82C0 - 0x82B8];
-    u16 unk82C0;
-    u16 unk82C2;
-    u8 pad82C4[4];
-    Word4 unk82C8;
-} Gfx;
 
 typedef struct {
     u8 pad0[0x18];
@@ -109,7 +47,7 @@ extern s32 D_800A8B34;
 extern s32 D_800A8B38_demoPlaying;
 extern s16 D_800AE9D0;
 extern u16 D_800AE9D2;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800E39A4;
 extern s32 D_800F4E90[];
 extern MATRIX D_800E9D20[];
@@ -196,7 +134,7 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     if (level < 0x68) {
         if (level >= 0x63) {
             D_800A8B38_demoPlaying = 1;
-            D_800EC410.unk0 = 0;
+            D_800EC410.frame = 0;
             D_800AE9D0 = 0x3039;
             D_800AE9D2 = 0xD432;
             D_800EC410.unk8140 = 0;
@@ -208,10 +146,10 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     }
     if (D_800EC410.unk8136 == 2) {
         D_800AE9D0 = 0x3039;
-        D_800EC410.unk0 = 0;
+        D_800EC410.frame = 0;
         D_800AE9D2 = 0xD432;
     }
-    if (D_800EC410.unk8134 == 1) {
+    if (D_800EC410.exitReason.b == 1) {
         D_800EC410.unk8100 = 1;
     } else {
         D_800EC410.unk8100 = 0;
@@ -220,12 +158,12 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
     tbl = (s32 *)0x801544C4;
     tbl2 = (s32 *)0x80154504;
     func_8008C138(D_800E39A4);
-    old = D_800EC410.unk812E;
-    p = (LvlHdr *)(D_800EC410.unk819C = (void *)(tbl[3] + 0x80154000));
-    D_800EC410.unk812A = Room_Kind_80010CA4(level);
-    D_800EC410.unk812C = Room_Level_80010CC0(level);
-    D_800EC410.unk812E = level;
-    D_800EC410.unk8132 = arg1;
+    old = D_800EC410.room;
+    p = (LvlHdr *)(D_800EC410.levelHeader = (void *)(tbl[3] + 0x80154000));
+    D_800EC410.stageKind = Room_Kind_80010CA4(level);
+    D_800EC410.level = Room_Level_80010CC0(level);
+    D_800EC410.room = level;
+    D_800EC410.entrance = arg1;
     D_800EC410.unk8158 = 0;
     D_800EC410.unk815A = 0;
     D_800EC410.unk82C0 = 0;
@@ -282,19 +220,19 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
         }
     }
     base = (u8 *)0x80154000;
-    D_800EC410.unk825C = (void *)0x80102800;
-    D_800EC410.unk824C = base + tbl[7];
-    D_800EC410.unk8250 = base + tbl[6];
-    D_800EC410.unk8258 = base + tbl[5];
-    D_800EC410.unk8254 = base + tbl[9];
-    D_800EC410.unk8248 = base + tbl[8];
+    D_800EC410.cameraTable = (void *)0x80102800;
+    D_800EC410.zakoData = base + tbl[7];
+    D_800EC410.itemData = base + tbl[6];
+    D_800EC410.cameraData = base + tbl[5];
+    D_800EC410.soundHeader = base + tbl[9];
+    D_800EC410.monkeyData = (s32)(base + tbl[8]);
     if (func_80086FD8(level, (s16)old) != 0) {
-        dst = D_800EC410.unk8238;
+        dst = (u32 *)D_800EC410.unk8238;
         src = (s32 *)(base + tbl[0]);
         for (i = 0; i < (u32)(*tbl2 + 3) >> 2; i++) {
             *dst++ = *src++;
         }
-        if (D_800EC410.unk8134 == 2) {
+        if (D_800EC410.exitReason.b == 2) {
             if (level == 0x4B || level == 4 || level == 3 || level == 0x21 || level == 0x22 || level == 0x1E ||
                 level == 0x20 || level == 6 || level == 8 || level == 9 || level == 0xA) {
                 func_80087460();
@@ -304,38 +242,38 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
             }
         }
     }
-    D_800EC410.unk823C = (void *)0x80154000;
-    D_800EC410.unk8294 = *(s32 *)0x80154240;
+    D_800EC410.stageData = (void *)0x80154000;
+    D_800EC410.triggerZoneCount = *(s32 *)0x80154240;
     if (*(s32 *)0x80154240 == 0) {
-        D_800EC410.unk8240 = 0;
+        D_800EC410.triggerZones = 0;
     } else {
-        D_800EC410.unk8240 = (void *)0x80154244;
+        D_800EC410.triggerZones = (void *)0x80154244;
     }
-    D_800EC410.unk81A0 = (s32 *)p + p->unk4;
+    D_800EC410.roomMap = (s32 *)p + p->unk4;
     o1 = ((s32 *)p)[p->unk10 + 1];
     o0 = ((s32 *)p)[p->unk10];
     o2 = ((s32 *)p)[p->unk10 + 2];
     o3 = ((s32 *)p)[p->unk10 + 3];
     o4 = ((s32 *)p)[p->unk10 + 4];
     D_800EC410.unk8210 = (u8 *)&((s32 *)p)[p->unk10] + o1 + 2;
-    D_800EC410.unk8218 = (u8 *)((s32 *)p + p->unk10) + o0 + 4;
+    D_800EC410.areaGrid = (u8 *)((s32 *)p + p->unk10) + o0 + 4;
     x = *(s16 *)((u8 *)&((s32 *)p)[p->unk10] + o0);
-    D_800EC410.unk82A8 = x;
+    D_800EC410.gridW = x;
     y = *(s16 *)((u8 *)&((s32 *)p)[p->unk10] + o0 + 2);
-    D_800EC410.unk82B0 = x << 8;
-    D_800EC410.unk82AC = y;
-    D_800EC410.unk82B4 = y << 8;
-    D_800EC410.unk8214 = (u8 *)((s32 *)p + p->unk10) + o2 + 2;
-    D_800EC410.unk828C = *(u16 *)((u8 *)&((s32 *)p)[p->unk10] + o2);
-    D_800EC410.unk821C = (u8 *)((s32 *)p + p->unk10) + o3 + 2;
-    D_800EC410.unk8220 = (u8 *)((s32 *)p + p->unk10) + o4 + 2;
-    D_800EC410.unk822C = (s32 *)p + p->unk8;
-    D_800EC410.unk8230 = (s32 *)p + p->unkC + 1;
-    D_800EC410.unk8288 = ((s32 *)p)[p->unkC];
-    D_800EC410.unk8224 = (u8 *)0x80154004 + tbl[4];
+    D_800EC410.gridHalfX = x << 8;
+    D_800EC410.gridH = y;
+    D_800EC410.gridHalfZ = y << 8;
+    D_800EC410.roomObjs = (u8 *)((s32 *)p + p->unk10) + o2 + 2;
+    D_800EC410.roomObjCount = *(u16 *)((u8 *)&((s32 *)p)[p->unk10] + o2);
+    D_800EC410.pathNodes = (u8 *)((s32 *)p + p->unk10) + o3 + 2;
+    D_800EC410.links = (u8 *)((s32 *)p + p->unk10) + o4 + 2;
+    D_800EC410.modelTable = (s32 *)p + p->unk8;
+    D_800EC410.modelPlacements = (s32 *)p + p->unkC + 1;
+    D_800EC410.modelCount = ((s32 *)p)[p->unkC];
+    D_800EC410.spawnGroups = (u8 *)0x80154004 + tbl[4];
     z = *(s32 *)(tbl[4] + 0x80154000);
-    D_800EC410.unk8290 = z;
-    D_800EC410.unk8228 = (u8 *)tbl[4] + (z * 8 + 0x80154004);
+    D_800EC410.spawnGroupCount = z;
+    D_800EC410.spawnEntries = (u8 *)tbl[4] + (z * 8 + 0x80154004);
     D_800EC410.unk82C8 = D_800AE9F4[level % 9];
     D_800EC060.unk1C = p->unk20;
     if (p->unk28 != 0) {

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
 typedef struct Anim {
@@ -10,17 +11,11 @@ typedef struct Anim {
     s16 unk16;
 } Anim;
 
-typedef struct EntryA {
+typedef struct RoomObj {
     s8 pad0[0x18];
     u16 unk18;
     s8 pad1A[0x38 - 0x1A];
 } EntryA;
-
-typedef struct Glob {
-    u8 unk0;
-    s8 pad1[0x8214 - 1];
-    EntryA *unk8214;
-} Glob;
 
 typedef struct Eff {
     VECTOR pos;
@@ -32,7 +27,7 @@ typedef struct Eff {
     s16 unk26;
 } Eff;
 
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2C4;
 extern s32 D_800EC2C8;
@@ -63,7 +58,7 @@ s32 func_80142508(Anim *arg0) {
         if (D_800AFB02 == 1) {
             EntryA *e;
             arg0->unk2 = 1;
-            e = &D_800EC410.unk8214[arg0->unk4];
+            e = &D_800EC410.roomObjs[arg0->unk4];
             e->unk18 |= 0x8000;
             Sound_StopSE_80088144(0x66, arg0->unk16);
         } else {
@@ -75,12 +70,12 @@ s32 func_80142508(Anim *arg0) {
                 p0.vz = -0x1A00;
                 p1.vz = -0x1E00;
                 p0.vy = p1.vy = -0x1800 - d;
-                c = D_800EC410.unk0;
+                c = (u8)D_800EC410.frame;
                 t = D_800AE9D0 * 5 + 1;
                 D_800AE9D0 = t;
                 func_8006F2D4(&p0, pp, c * (t >> 8));
                 D_800AE9D0 = D_800AE9D0 * 5 + 1;
-                func_8006F2D4(&p0, pp, D_800EC410.unk0 * (D_800AE9D0 >> 8));
+                func_8006F2D4(&p0, pp, (u8)D_800EC410.frame * (D_800AE9D0 >> 8));
             }
             rot.vx = -0x1400;
             rot.vy = -0x1A00;

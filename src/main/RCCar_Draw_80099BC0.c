@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 m[3][3];
@@ -32,20 +33,11 @@ typedef struct {
     u8 data[0x4078];
 } GfxBuf;
 
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad10[0x70];
-    GfxBuf buf[2];
-} Gfx;
-
 extern UnkF5AE0 D_800F5AE0_rcCar;
 extern Mat D_800E7980_viewMatrix;
 extern UnkEC1D0 D_800EC1D0;
 extern u8 D_800E7DC0[];
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s8 D_800EC392_heldGadget;
 
 extern void func_80014AA4(s32 *, s32 *, Mat *, s32);
@@ -88,10 +80,10 @@ void RCCar_Draw_80099BC0(void) {
         /* do{}while(0) nests are global-alloc priority dials (w > p > o) */
         do {
             func_8001D4C8(w, k);
-            func_8001D550(&D_800EC410.buf[D_800EC410.bufIdx], w, o);
+            func_8001D550((GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, w, o);
         } while (0);
     } else {
-        Model_Draw_80017CF4(&D_800EC410.buf[D_800EC410.bufIdx], w, o);
+        Model_Draw_80017CF4((GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, w, o);
     }
     if (D_800EC392_heldGadget != 7) {
         D_800F5AE0_rcCar.unk30 = 0;

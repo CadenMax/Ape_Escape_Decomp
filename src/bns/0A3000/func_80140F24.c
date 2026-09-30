@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct {
+typedef struct RoomObj {
     s16 x;
     s16 y;
     s16 z;
@@ -18,19 +19,12 @@ typedef struct {
     u8 pad2A[0x38 - 0x2A];
 } Unk56;
 
-typedef struct {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
     u8 pad6[0x18 - 6];
 } Unk24;
-
-typedef struct {
-    u8 pad0[0x8214];
-    Unk56 *unk8214;
-    u8 pad8218[0x10];
-    Unk24 *unk8228;
-} Main;
 
 typedef struct {
     s16 unk0;
@@ -56,7 +50,7 @@ typedef struct {
     s16 unk58;
 } RcCar;
 
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 extern RcCar D_800F5AE0_rcCar;
@@ -73,7 +67,7 @@ s32 func_80140F24(Ctrl *p) {
     s32 ox;
     s32 oz;
 
-    e = &D_800EC410.unk8214[p->unk4];
+    e = &D_800EC410.roomObjs[p->unk4];
     switch (p->unk2) {
     case 0:
         p->unk6 += p->unkC;
@@ -84,8 +78,8 @@ s32 func_80140F24(Ctrl *p) {
             D_800B4E24[e->unkE].posZ = e->z;
         }
         if (p->unk8 >= 0) {
-            u = &D_800EC410.unk8228[p->unk8];
-            f = &D_800EC410.unk8214[u->unk4];
+            u = &D_800EC410.spawnEntries[p->unk8];
+            f = &D_800EC410.roomObjs[u->unk4];
             if (e->z + e->unkA > f->z - f->unkA && e->z - e->unkA < f->z + f->unkA &&
                 e->x - f->x < e->unk6 + f->unk6) {
                 half = f->unkA / 2;

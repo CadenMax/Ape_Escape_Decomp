@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 x, y, w, h;
@@ -41,29 +42,6 @@ typedef struct {
     u16 clut;
     s16 w, h;
 } SPR;
-
-typedef struct {
-    s16 dx, dy;
-    u8 draw[0x58];
-    s16 px, py;
-    u8 disp[0x10];
-    u32 ot[0x1002];
-} Buf;
-
-typedef struct {
-    s32 frame;
-    u8 *prim;
-    u32 *ot;
-    s32 index;
-    Buf buf[2];
-    u8 pad8100[0x2E];
-    u16 unk812E;
-    u16 pad8130;
-    u16 unk8132;
-    u8 unk8134;
-    u8 pad8135[0x18D];
-    u16 unk82C2;
-} Gfx;
 
 typedef struct {
     u8 pad[0x158];
@@ -117,7 +95,7 @@ typedef struct {
     s32 unk28;
 } Win;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Pad D_800E53E0;
 extern Win D_800F5330_debugWindows[];
 extern u16 D_800BF020_debugWindowCount;
@@ -164,7 +142,7 @@ typedef struct {
 #define setaddr(p, _addr) (((P_TAG *) (p))->addr = (u32) (_addr))
 #define getaddr(p) ((u32) ((P_TAG *) (p))->addr)
 #define addPrim(ot, p) (setaddr(p, getaddr(ot)), setaddr(ot, p))
-#define ADDP(K) addPrim(&D_800EC410.buf[D_800EC410.index].ot[K], D_800EC410.prim)
+#define ADDP(K) addPrim(&D_800EC410.db[D_800EC410.bufIdx].ot[K], D_800EC410.prim)
 
 #define G4 ((PG4 *) D_800EC410.prim)
 #define FT4 ((PFT4 *) D_800EC410.prim)
@@ -200,23 +178,23 @@ void DebugMenu_Run_8007D590(void) {
         return;
     }
     saved = D_800EC410.unk82C2;
-    idx = D_800EC410.index;
+    idx = D_800EC410.bufIdx;
     D_800EC410.unk82C2 = 1;
-    dy = D_800EC410.buf[idx].py;
-    cy = D_800EC410.buf[idx].dy;
+    dy = D_800EC410.db[idx].disp.disp.y;
+    cy = D_800EC410.db[idx].draw.clip.y;
     r.x = 0;
     r.y = cy;
     r.w = 0x17F;
     r.h = 0xFF;
     func_8002B3A0(D_800EC410.prim, &r, 0, dy);
     func_80028C84(D_800EC410.prim);
-    D_800EC410.prim += 0x18;
+    D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
     while (1) {
         func_80013254(0);
         if (D_800E53E0.unk160 & D_800E53E0.unk158 & 0x140) {
             break;
         }
-        if (D_800EC410.unk8134 == 7 || quit) {
+        if (D_800EC410.exitReason.b == 7 || quit) {
             break;
         }
         D_800EC410.frame++;
@@ -244,11 +222,11 @@ void DebugMenu_Run_8007D590(void) {
                 r.h = 0x200;
                 func_80029478(D_800EC410.prim, &r);
                 ADDP(0xFFE);
-                D_800EC410.prim += 0xC;
+                D_800EC410.prim = (u8 *)D_800EC410.prim + 0xC;
                 func_8002B430(D_800EC410.prim, 0, 1, 0x1C);
                 ADDP(0xFFD);
-                D_800EC410.prim += 8;
-                y = win->y + (cy == D_800EC410.buf[1].dy ? 0x100 : -0x100);
+                D_800EC410.prim = (u8 *)D_800EC410.prim + 8;
+                y = win->y + (cy == D_800EC410.db[1].draw.clip.y ? 0x100 : -0x100);
                 tp = 0x5C;
                 G4->len = 8;
                 G4->code = 0x3B;
@@ -273,7 +251,7 @@ void DebugMenu_Run_8007D590(void) {
                 G4->g3 = 0xA;
                 G4->b3 = 0x28;
                 ADDP(0xFFC);
-                D_800EC410.prim += 0x24;
+                D_800EC410.prim = (u8 *)D_800EC410.prim + 0x24;
                 {
                     Rect rs[4] = {
                         { win->x, y, 7, win->h },
@@ -306,7 +284,7 @@ void DebugMenu_Run_8007D590(void) {
                         G4->g3 = 0;
                         G4->b3 = 0;
                         ADDP(0xFFB);
-                        D_800EC410.prim += 0x24;
+                        D_800EC410.prim = (u8 *)D_800EC410.prim + 0x24;
                     }
                     for (k = 3; k >= 0; k--) {
                         FT4->len = 9;
@@ -341,7 +319,7 @@ void DebugMenu_Run_8007D590(void) {
                         ADDP(0xFFB);
                         FT4->tpage = tp;
                         FT4->clut = cl;
-                        D_800EC410.prim += 0x28;
+                        D_800EC410.prim = (u8 *)D_800EC410.prim + 0x28;
                     }
                 }
             }
@@ -364,7 +342,7 @@ void DebugMenu_Run_8007D590(void) {
                     func_8002B3A0(D_800EC410.prim, &r, win->x + win->w / 2 + a,
                                   win->y + b + dy);
                     ADDP(0xFF8);
-                    D_800EC410.prim += 0x18;
+                    D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
                 }
             }
             win->unk16 = win->unk16 * 9 / 10;
@@ -382,7 +360,7 @@ void DebugMenu_Run_8007D590(void) {
                 r.h = win->unk14;
                 func_8002B3A0(D_800EC410.prim, &r, win->x, win->y + dy);
                 ADDP(0xFFA);
-                D_800EC410.prim += 0x18;
+                D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
                 for (j = 0; j < win->unkE; j++) {
                     func_8008C4A0(win->x + win->unk18,
                                   win->y + (win->unk1A + j * 10) * win->unk14 / win->h);
@@ -405,7 +383,7 @@ void DebugMenu_Run_8007D590(void) {
             if (win->x + win->w / 2 + a > 0) {
                 func_8002B430(D_800EC410.prim, 0, 1, 0x1C);
                 ADDP(0xFF7);
-                D_800EC410.prim += 8;
+                D_800EC410.prim = (u8 *)D_800EC410.prim + 8;
                 SP->len = 4;
                 SP->code = 0x65;
                 b = q - 0x6A;
@@ -417,7 +395,7 @@ void DebugMenu_Run_8007D590(void) {
                 SP->v0 = 0xA8;
                 SP->clut = 0x7D2C;
                 ADDP(0xFF6);
-                D_800EC410.prim += 0x14;
+                D_800EC410.prim = (u8 *)D_800EC410.prim + 0x14;
             }
             }
             if (win->unk1F == 0 && (i != D_800BF022 || *(u16 *) &win->unkC != 1)) {
@@ -429,14 +407,14 @@ void DebugMenu_Run_8007D590(void) {
             r.h = 10;
             func_8002B3A0(D_800EC410.prim, &r, win->x, win->unk24 + dy - 1);
             ADDP(0xFF0);
-            D_800EC410.prim += 0x18;
+            D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
             r.x = win->unk22 - 0xC;
             r.y = win->unk24 + cy - 0xD;
             r.w = 0x18;
             r.h = 0x1A;
             func_8002B3A0(D_800EC410.prim, &r, win->unk22 - 0xC, win->unk24 + dy - 0xD);
             ADDP(0xFF0);
-            D_800EC410.prim += 0x18;
+            D_800EC410.prim = (u8 *)D_800EC410.prim + 0x18;
             for (j = 0; j < win->unkE; j++) {
                 it = &win->items[j];
                 func_8008C4A0(win->x + win->unk18, win->y + win->unk1A + j * 10);
@@ -527,7 +505,7 @@ void DebugMenu_Run_8007D590(void) {
             if (D_800E53E0.unk160 & D_800E53E0.unk158 & 0x8A0) {
                 switch (win->items[win->unkF].flags) {
                 case 0x8004:
-                    Game_Transition_8005D130(7, D_800EC410.unk812E, D_800EC410.unk8132);
+                    Game_Transition_8005D130(7, D_800EC410.room, D_800EC410.entrance);
                     Sound_PlaySE_800878D0(3);
                     break;
                 case 0x8007:
@@ -598,7 +576,7 @@ void DebugMenu_Run_8007D590(void) {
                 vv.vx = vv.vy = vv.vz = win->unk1C;
                 func_80030E80(&m, &vv);
                 func_800161E0(D_800F4D10, &m, D_800E7DC0);
-                Model_Draw_80017CF4(D_800EC410.buf[D_800EC410.index].ot, D_800E7DC0, D_800F4D10);
+                Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, D_800F4D10);
             }
             G4->len = 8;
             G4->code = 0x38;
@@ -621,14 +599,14 @@ void DebugMenu_Run_8007D590(void) {
             *(u32 *) &G4->r2 = (c << 8) | d;
             *(u32 *) &G4->r3 = q;
             ADDP(0xFEF);
-            D_800EC410.prim += 0x24;
+            D_800EC410.prim = (u8 *)D_800EC410.prim + 0x24;
             }
         }
-        func_8001F3C0(D_800EC410.buf[D_800EC410.index].ot);
+        func_8001F3C0(D_800EC410.db[D_800EC410.bufIdx].ot);
         func_800286EC(0);
         func_8002E540(0);
-        func_80028D50(&D_800EC410.buf[idx ^ 1].dx);
-        func_80028F1C(&D_800EC410.buf[idx].px);
+        func_80028D50(&D_800EC410.db[idx ^ 1].draw);
+        func_80028F1C(&D_800EC410.db[idx].disp);
         func_80028CE0(D_800EC410.ot + 0xFFF);
     }
     D_800BF020_debugWindowCount = 0;

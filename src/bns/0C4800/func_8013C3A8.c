@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     char pad0[0x24];
@@ -20,7 +21,7 @@ typedef struct {
 
 extern s16 D_8013F442;
 extern MATRIX D_800E9D20;
-extern s32 D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
 
@@ -52,7 +53,7 @@ void func_8013C3A8(Obj *arg0) {
     sc->scale.vz = 0x1000;
     func_80014AA4(&sc->rot, &sc->scale, &D_800E9D20, 0);
     Matrix_Identity_8004639C(sc);
-    func_80030A50(D_800EC410 * 32, sc);
+    func_80030A50(D_800EC410.frame * 32, sc);
     func_80031490(&D_800E9D20, sc);
     D_800E9D20.t[0] = arg0->unk24;
     D_800E9D20.t[1] = arg0->unk28;

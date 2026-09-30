@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0x14];
@@ -17,14 +18,6 @@ typedef struct {
     u8 data[0x4078];
 } Buffer;
 
-typedef struct {
-    s32 count;
-    u8 pad4[8];
-    s32 index;
-    u8 pad10[0x70];
-    Buffer buffers[2];
-} Engine;
-
 extern Actor D_80143D70;
 extern MATRIX D_800E9F80[2];
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -33,7 +26,7 @@ extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_80014770(s32, MATRIX *);
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0;
-extern Engine D_800EC410;
+extern Game D_800EC410;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
@@ -75,10 +68,10 @@ s32 func_8013E9C8(Actor *arg0, void *arg1, s32 arg2, s32 arg3) {
         func_8002FF70(arg0->unk14, (MATRIX *)0x1F800018, arg0->unk14);
         func_80030E80(arg0->unk14, arg1);
         Model_PoseBones_800157A0(other, 3);
-        func_80014770(D_800EC410.count * 773, &D_800E9F80[0]);
-        func_80014770(D_800EC410.count * 773, &D_800E9F80[1]);
+        func_80014770(D_800EC410.frame * 773, &D_800E9F80[0]);
+        func_80014770(D_800EC410.frame * 773, &D_800E9F80[1]);
     }
     Model_ProjectVerts_80016A80(arg0);
-    func_8013D290(&D_800EC410.buffers[D_800EC410.index], &D_800E7DC0, arg0, arg2);
+    func_8013D290((Buffer *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, arg0, arg2);
     return 0;
 }

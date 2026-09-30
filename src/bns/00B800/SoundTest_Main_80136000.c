@@ -37,8 +37,8 @@ s32 SoundTest_Main_80136000(void) {
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
-    D_800EC410.db[1].draw[0x18] = 1;
-    D_800EC410.db[0].draw[0x18] = 1;
+    D_800EC410.db[1].draw.isbg = 1;
+    D_800EC410.db[0].draw.isbg = 1;
     D_80136B40_sightStage = 0;
     D_800EC410.bufIdx = 0;
     D_80136B4C_page = 0;
@@ -55,7 +55,7 @@ s32 SoundTest_Main_80136000(void) {
         func_8002E540(0);
         idx = D_800EC410.bufIdx;
         D_800EC410.frame = D_800EC410.frame + 1;
-        func_80028F1C(D_800EC410.db[idx].disp);
+        func_80028F1C(&D_800EC410.db[idx].disp);
         func_80028D50(&D_800EC410.db[D_800EC410.bufIdx]);
         func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     }

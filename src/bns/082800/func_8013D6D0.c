@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Ctrl {
     s16 unk0;
@@ -12,7 +13,7 @@ typedef struct Ctrl {
     s16 unkE;
 } Ctrl;
 
-typedef struct Obj {
+typedef struct RoomObj {
     u8 pad0[0xE];
     s16 unkE;
     u8 pad10[0x18 - 0x10];
@@ -22,27 +23,20 @@ typedef struct Obj {
     u8 pad34[4];
 } Obj;
 
-typedef struct Ent {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
     u8 pad6[0x12];
 } Ent;
 
-typedef struct Big {
-    u8 pad[0x8214];
-    Obj *objs;
-    u8 pad8218[0x10];
-    Ent *ents;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern RoomModel *D_800B4E24;
 extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 
 s32 func_8013D6D0(Ctrl *c) {
-    Obj *obj = &D_800EC410.objs[c->index];
+    Obj *obj = &D_800EC410.roomObjs[c->index];
     Ent *e;
 
     switch (c->state) {
@@ -53,9 +47,9 @@ s32 func_8013D6D0(Ctrl *c) {
             obj->unk18 = (obj->unk18 & 0xFFF0) | 2;
             c->unk6 = 1;
             c->state = 2;
-            e = &D_800EC410.ents[c->unkE];
+            e = &D_800EC410.spawnEntries[c->unkE];
             e->unk2 = 2;
-            obj = &D_800EC410.objs[e->unk4];
+            obj = &D_800EC410.roomObjs[e->unk4];
             if (obj->unkE >= 0) {
                 D_800B4E24[obj->unkE].areaMask = 0xFFFF;
             }
@@ -70,7 +64,7 @@ s32 func_8013D6D0(Ctrl *c) {
         }
         if (obj->unk32 >= c->unkC * 2 + 1) {
             obj->unk18 = (obj->unk18 & 0xFFF0) | 1;
-            e = &D_800EC410.ents[c->unkE];
+            e = &D_800EC410.spawnEntries[c->unkE];
             e->unk2 = 5;
             c->state = 1;
             Sound_PlaySEAt_80087AF8(0x9C, obj);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Thing {
     s16 unk0;
@@ -14,12 +15,7 @@ typedef struct Entry {
     s16 unk16;
 } Entry;
 
-typedef struct Big {
-    s8 pad[0x8228];
-    s8 *unk8228;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 
 extern s32 func_8004BD2C(s32, Thing *);
 
@@ -29,7 +25,7 @@ s32 func_8013DE4C(Thing *arg0) {
     Entry *p;
 
     temp = arg0->unk8;
-    p = (Entry *)(D_800EC410.unk8228 + temp * 0x18);
+    p = (Entry *)((s8 *)D_800EC410.spawnEntries + temp * 0x18);
     cond = p->unk16 < arg0->unkA;
     arg0->unk2 = 0;
     if (!cond) {

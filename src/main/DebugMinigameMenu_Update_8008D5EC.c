@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -19,27 +20,13 @@ typedef struct {
 } PolyG4;
 
 typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    PolyG4 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
-
-typedef struct {
     u8 pad[0x158];
     u32 unk158;
     u32 pad15C;
     u32 unk160;
 } Pad;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Pad D_800E53E0;
 extern u8 D_800A654C[];
 extern u8 D_800A655C[];
@@ -70,31 +57,31 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
         func_8008CD40(0xA0, 0x6C + i * 15);
         func_8008CCDC(D_800A655C, D_800B36E0[i]);
     }
-    D_800EC410.prim->len = 8;
-    D_800EC410.prim->code = 0x38;
-    D_800EC410.prim->code |= 2;
-    D_800EC410.prim->x0 = 0x90;
-    D_800EC410.prim->y0 = D_800B3690 * 15 + 0x6E;
-    D_800EC410.prim->x1 = 0x108;
-    D_800EC410.prim->y1 = D_800B3690 * 15 + 0x6E;
-    D_800EC410.prim->x2 = 0x90;
-    D_800EC410.prim->y2 = D_800B3690 * 15 + 0x75;
-    D_800EC410.prim->x3 = 0x108;
-    D_800EC410.prim->y3 = D_800B3690 * 15 + 0x75;
-    D_800EC410.prim->r0 = 0xF5;
-    D_800EC410.prim->g0 = 0xDC;
-    D_800EC410.prim->b0 = 0xC8;
-    D_800EC410.prim->r1 = 0xE6;
-    D_800EC410.prim->g1 = 0x46;
-    D_800EC410.prim->b1 = 0x28;
-    D_800EC410.prim->r2 = 0xC4;
-    D_800EC410.prim->g2 = 0x46;
-    D_800EC410.prim->b2 = 0x3C;
-    D_800EC410.prim->r3 = 0x5F;
-    D_800EC410.prim->g3 = 0xA;
-    D_800EC410.prim->b3 = 8;
-    D_800EC410.prim->addr = D_800EC410.buf[D_800EC410.bufIdx].ot->addr;
-    D_800EC410.buf[D_800EC410.bufIdx].ot->addr = (u32)D_800EC410.prim;
+    ((PolyG4 *)D_800EC410.prim)->len = 8;
+    ((PolyG4 *)D_800EC410.prim)->code = 0x38;
+    ((PolyG4 *)D_800EC410.prim)->code |= 2;
+    ((PolyG4 *)D_800EC410.prim)->x0 = 0x90;
+    ((PolyG4 *)D_800EC410.prim)->y0 = D_800B3690 * 15 + 0x6E;
+    ((PolyG4 *)D_800EC410.prim)->x1 = 0x108;
+    ((PolyG4 *)D_800EC410.prim)->y1 = D_800B3690 * 15 + 0x6E;
+    ((PolyG4 *)D_800EC410.prim)->x2 = 0x90;
+    ((PolyG4 *)D_800EC410.prim)->y2 = D_800B3690 * 15 + 0x75;
+    ((PolyG4 *)D_800EC410.prim)->x3 = 0x108;
+    ((PolyG4 *)D_800EC410.prim)->y3 = D_800B3690 * 15 + 0x75;
+    ((PolyG4 *)D_800EC410.prim)->r0 = 0xF5;
+    ((PolyG4 *)D_800EC410.prim)->g0 = 0xDC;
+    ((PolyG4 *)D_800EC410.prim)->b0 = 0xC8;
+    ((PolyG4 *)D_800EC410.prim)->r1 = 0xE6;
+    ((PolyG4 *)D_800EC410.prim)->g1 = 0x46;
+    ((PolyG4 *)D_800EC410.prim)->b1 = 0x28;
+    ((PolyG4 *)D_800EC410.prim)->r2 = 0xC4;
+    ((PolyG4 *)D_800EC410.prim)->g2 = 0x46;
+    ((PolyG4 *)D_800EC410.prim)->b2 = 0x3C;
+    ((PolyG4 *)D_800EC410.prim)->r3 = 0x5F;
+    ((PolyG4 *)D_800EC410.prim)->g3 = 0xA;
+    ((PolyG4 *)D_800EC410.prim)->b3 = 8;
+    ((PolyG4 *)D_800EC410.prim)->addr = ((Tag *)D_800EC410.db[D_800EC410.bufIdx].ot)->addr;
+    ((Tag *)D_800EC410.db[D_800EC410.bufIdx].ot)->addr = (u32)D_800EC410.prim;
     D_800EC410.prim = (PolyG4 *)((u8 *)D_800EC410.prim + 0x24);
     b0 = D_800E53E0.unk160 & D_800E53E0.unk158;
     if (b0 & 0x800) {

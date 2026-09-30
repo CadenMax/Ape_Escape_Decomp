@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct EntA {
     s16 unk0;
@@ -28,12 +29,7 @@ typedef struct Node {
     u16 unkE;
 } Node;
 
-typedef struct Big {
-    s8 pad0[0x821C];
-    Node *nodes;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern s32 func_80088ACC(EntA *);
 
@@ -51,7 +47,7 @@ s32 func_80141134(EntA *arg0) {
         return 0;
     }
 
-    node = &D_800EC410.nodes[arg0->unk22];
+    node = &((Node *)D_800EC410.pathNodes)[arg0->unk22];
     fr = arg0->unkC;
     denom = node->unkC * 2;
     x = arg0->unk24 + fr * (node->unk0 - arg0->unk24) / denom;
@@ -76,11 +72,11 @@ s32 func_80141134(EntA *arg0) {
         arg0->unkC = 0;
         idx = node->unkE;
         arg0->unk22 = idx;
-        if (D_800EC410.nodes[idx].unkC <= 0) {
-            arg0->unk24 = D_800EC410.nodes[arg0->unk22].unk0;
-            arg0->unk26 = D_800EC410.nodes[arg0->unk22].unk2;
-            arg0->unk28 = D_800EC410.nodes[arg0->unk22].unk4;
-            arg0->unk22 = D_800EC410.nodes[arg0->unk22].unkE;
+        if (((Node *)D_800EC410.pathNodes)[idx].unkC <= 0) {
+            arg0->unk24 = ((Node *)D_800EC410.pathNodes)[arg0->unk22].unk0;
+            arg0->unk26 = ((Node *)D_800EC410.pathNodes)[arg0->unk22].unk2;
+            arg0->unk28 = ((Node *)D_800EC410.pathNodes)[arg0->unk22].unk4;
+            arg0->unk22 = ((Node *)D_800EC410.pathNodes)[arg0->unk22].unkE;
             arg0->unk32 = 0;
         } else {
             arg0->unk24 = node->unk0;

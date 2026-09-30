@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr : 24;
@@ -17,20 +18,7 @@ typedef struct {
     u32 code;
 } DR_TPAGE_T;
 
-typedef struct {
-    u8 unk_00[0x4078];
-} OTBuf;
-
-typedef struct {
-    s32 unk_00;
-    u8 *prim;
-    s32 unk_08;
-    s32 idx;
-    u8 unk_10[0x70];
-    OTBuf bufs[2];
-} DrawCtl;
-
-extern DrawCtl D_800EC410;
+extern Game D_800EC410;
 
 void func_80142310(u32 rgb) {
     TILE_T *tile;
@@ -39,7 +27,7 @@ void func_80142310(u32 rgb) {
     u8 *p;
 
     p = D_800EC410.prim;
-    ot = (P_TAG *)&D_800EC410.bufs[D_800EC410.idx];
+    ot = (P_TAG *)D_800EC410.db[D_800EC410.bufIdx].ot;
 
     tile = (TILE_T *)p;
     tile->tag.len = 3;

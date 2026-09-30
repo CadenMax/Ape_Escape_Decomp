@@ -1,21 +1,13 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Unk800AFB10 {
     s32 (*unk0)(void);
     s32 unk4;
 } Unk800AFB10;
 
-typedef struct Unk800EC410 {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u8 pad812A[4];
-    u16 unk812E;
-    u8 pad8130[4];
-    u16 unk8134;
-} Unk800EC410;
-
 extern Unk800AFB10 D_800AFB10_modeTable[];
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 
 extern void func_800143D0(void);
 extern void func_8002EE10(s32);
@@ -39,26 +31,26 @@ s32 Game_Main_8005BDE0(void) {
     func_800143D0();
     func_8002EE10(1);
     func_8005CD70();
-    D_800EC410.unk8128 = 0;
+    D_800EC410.gameMode = 0;
     do {
-        temp = D_800AFB10_modeTable[D_800EC410.unk8128].unk4;
+        temp = D_800AFB10_modeTable[D_800EC410.gameMode].unk4;
         if (temp >= 0) {
             Cd_ReadFile_800112E4(temp, 0x80136000);
             func_8001256C(0);
         }
-        if (D_800EC410.unk8128 == 0xD) {
-            if ((D_800EC410.unk8134 == 0x15) || (D_800EC410.unk8134 == 0x1E)) {
-                D_800EC410.unk812E = 0x5B;
+        if (D_800EC410.gameMode == 0xD) {
+            if ((D_800EC410.exitReason.h == 0x15) || (D_800EC410.exitReason.h == 0x1E)) {
+                D_800EC410.room = 0x5B;
             } else {
-                D_800EC410.unk812E = 0x58;
+                D_800EC410.room = 0x58;
             }
-            Load_StartTable_80011104(1, D_800EC410.unk812E);
+            Load_StartTable_80011104(1, D_800EC410.room);
             while (Load_Poll_800116C0() == 0) {
                 Cd_Manage_800125B8();
                 func_8002E540(2);
             }
         }
-        if (D_800AFB10_modeTable[D_800EC410.unk8128].unk0() < 0) {
+        if (D_800AFB10_modeTable[D_800EC410.gameMode].unk0() < 0) {
             return 0;
         }
         Cd_Manage_800125B8();

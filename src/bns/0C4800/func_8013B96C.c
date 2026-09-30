@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "inline_n.h"
 #include "tag24.h"
 #include "gte_extra.h"
@@ -23,13 +24,7 @@ typedef struct {
     u32 wh;
 } Packet;
 
-typedef struct {
-    u32 frame;
-    Packet *prim;
-    u32 *ot;
-} GfxState;
-
-extern GfxState D_800EC410;
+extern Game D_800EC410;
 extern Particle D_8013FD30[5];
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct ModelFile {
     /* 0x00 */ s8 pad0[8];
@@ -16,12 +17,7 @@ typedef struct Thing {
     /* 0x18 */ u16 *unk18;
 } Thing;
 
-typedef struct Unk800EC410 {
-    /* 0x0000 */ s8 pad0[0x824C];
-    /* 0x824C */ ModelFile *unk824C;
-} Unk800EC410;
-
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern void *D_80142330[];
 extern u16 *D_80142334[];
 extern void func_80015BC0(Thing *, void *);
@@ -32,10 +28,10 @@ void func_8013D000(s32 idx, Thing *arg1, u16 **arg2) {
     u16 *ptr;
     u8 *next;
 
-    entries = (ModelEntry *)((u8 *)D_800EC410.unk824C + D_800EC410.unk824C->unk8);
-    D_80142330[idx] = (u8 *)D_800EC410.unk824C + entries[idx].unk18;
+    entries = (ModelEntry *)((u8 *)D_800EC410.zakoData + ((ModelFile *)D_800EC410.zakoData)->unk8);
+    D_80142330[idx] = (u8 *)D_800EC410.zakoData + entries[idx].unk18;
     p334 = &D_80142334[idx];
-    ptr = (u16 *)((u8 *)D_800EC410.unk824C + entries[idx].unk1C);
+    ptr = (u16 *)((u8 *)D_800EC410.zakoData + entries[idx].unk1C);
     *p334 = ptr;
     next = (u8 *)ptr + 4;
     *arg2 = (u16 *)next;

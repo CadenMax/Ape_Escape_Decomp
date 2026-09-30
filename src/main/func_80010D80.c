@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Zone {
     s32 type;
@@ -14,20 +15,7 @@ typedef struct Zone {
     s32 unk24;
 } Zone;
 
-typedef struct UnkEC410 {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u8 pad812A[4];
-    u16 unk812E;
-    u8 pad8130[2];
-    u16 unk8132;
-    u8 pad8134[0x8240 - 0x8134];
-    Zone *unk8240;
-    u8 pad8244[0x8294 - 0x8244];
-    s32 unk8294;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 
 extern void Game_Transition_8005D130(s32, s32, s32);
@@ -42,20 +30,20 @@ s32 func_80010D80(s32 arg0) {
     u32 d;
     s32 zx, zy, zz;
 
-    if (D_800EC410.unk8240 == 0) {
+    if (D_800EC410.triggerZones == 0) {
         return -1;
     }
-    if (D_800EC410.unk8128 == 0x24) {
+    if (D_800EC410.gameMode == 0x24) {
         return -1;
     }
-    zones = D_800EC410.unk8240;
-    for (i = 0; i < D_800EC410.unk8294; i++) {
+    zones = D_800EC410.triggerZones;
+    for (i = 0; i < D_800EC410.triggerZoneCount; i++) {
         z = zones + i;
         if (arg0 == 0) {
-            if (z->type == 2 && D_800EC410.unk8128 == 0x11) {
+            if (z->type == 2 && D_800EC410.gameMode == 0x11) {
                 if (ABSDIFF(D_800EC2A0_player.posX, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.posY, z->y) < z->hy &&
                     ABSDIFF(D_800EC2A0_player.posZ, z->z) < z->hz) {
-                    Game_Transition_8005D130(0x16, D_800EC410.unk812E, D_800EC410.unk8132);
+                    Game_Transition_8005D130(0x16, D_800EC410.room, D_800EC410.entrance);
                     return -1;
                 }
             } else {
@@ -80,7 +68,7 @@ s32 func_80010D80(s32 arg0) {
         } else if (ABSDIFF(D_800EC2A0_player.posX, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.posY, z->y) < z->hy &&
                    ABSDIFF(D_800EC2A0_player.posZ, z->z) < z->hz) {
             if (z->type == 4) {
-                Game_Transition_8005D130(0x1B, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0x1B, D_800EC410.room, D_800EC410.entrance);
                 return -1;
             }
             return (z->unk20 << 8) | z->unk24;

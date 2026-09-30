@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -12,7 +13,7 @@ typedef struct {
     s16 unkE;
 } Arg0;
 
-typedef struct {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -26,7 +27,7 @@ typedef struct {
     s16 unk1A[4];
     s16 unk22;
     s16 unk24[10];
-} ObjB;
+} RoomObj;
 
 typedef struct {
     s16 unk0;
@@ -44,18 +45,7 @@ typedef struct {
     s16 unk2;
 } Flag;
 
-typedef struct {
-    u8 pad0[0x8132];
-    u16 unk8132;
-    u8 pad8134[0x158 - 0x134];
-    s16 unk8158;
-    u8 pad815A[0x214 - 0x15A];
-    ObjB *unk8214;
-    s32 unk8218;
-    Node *unk821C;
-} Bss;
-
-extern Bss D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Flag D_801434C0;
 extern Flag D_801434C4;
@@ -65,13 +55,13 @@ extern s16 func_80088590(s32, s32);
 
 s32 func_80140AC4(Arg0 *arg0) {
     SVECTOR sp10;
-    ObjB *obj;
+    RoomObj *obj;
     Node *node;
     s32 i;
 
-    obj = &D_800EC410.unk8214[arg0->unk4];
+    obj = &D_800EC410.roomObjs[arg0->unk4];
     arg0->unk6 = 0;
-    if (D_800EC410.unk8132 == 0) {
+    if (D_800EC410.entrance == 0) {
         D_801434C0.unk0 = -1;
         D_801434C0.unk2 = 0;
         D_801434C4.unk0 = -1;
@@ -82,7 +72,7 @@ s32 func_80140AC4(Arg0 *arg0) {
         arg0->unkC = obj->unk22;
         if (arg0->unkA > 0) {
             do {
-                node = &D_800EC410.unk821C[obj->unk22];
+                node = &((Node *)D_800EC410.pathNodes)[obj->unk22];
                 obj->unk22 = node->unkE;
                 i++;
             } while (i < arg0->unkA);

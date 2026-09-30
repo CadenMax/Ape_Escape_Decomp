@@ -1,43 +1,10 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Rect8 {
     s16 x, y, w, h;
 } Rect8;
-
-typedef struct Game {
-    u8 pad0[0xC];
-    u16 unkC;
-    u8 padE[0x28 - 0xE];
-    u8 unk28;
-    u8 pad29[0x40A0 - 0x29];
-    u8 unk40A0;
-    u8 pad40A1[0x8100 - 0x40A1];
-    s32 unk8100;
-    u8 pad8104[0x8128 - 0x8104];
-    u16 unk8128;
-    u16 unk812A;
-    u16 unk812C;
-    u16 unk812E;
-    u16 pad8130;
-    u16 unk8132;
-    u16 unk8134;
-    u16 pad8136;
-    u16 unk8138;
-    u16 unk813A;
-    u16 unk813C;
-    u16 unk813E;
-    u8 pad8140[4];
-    u16 unk8144;
-    u8 pad8146[2];
-    s32 unk8148;
-    u8 pad814C[0x8158 - 0x814C];
-    u16 unk8158;
-    u8 pad815A[0x8160 - 0x815A];
-    u16 unk8160;
-    u8 pad8162[0x816E - 0x8162];
-    u16 unk816E;
-} Game;
 
 typedef struct Save {
     s32 unk0;
@@ -106,10 +73,10 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
 
     r = D_800A59C0;
     g = (Game *)((u8 *)&D_800EC410 + 0x8000);
-    if ((u8)D_800EC410.unk8134 == 0x20 || (u8)D_800EC410.unk8134 == 0x22) {
+    if ((u8)D_800EC410.exitReason.h == 0x20 || (u8)D_800EC410.exitReason.h == 0x22) {
         return 0;
     }
-    D_800EC410.unk8134 = mode;
+    D_800EC410.exitReason.h = mode;
     switch (mode & 0xFF) {
     case 1:
         D_800E3950.unk4 = -1;
@@ -117,24 +84,24 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         D_800E3950.unk10 = -1;
         func_8005DD58();
         D_800B02A2 = 0;
-        D_800EC410.unk8148 = 0;
-        if (D_800EC410.unk812E != 0x56) {
+        D_800EC410.stageClock = 0;
+        if (D_800EC410.room != 0x56) {
             func_80096794(arg1);
             func_8003274C();
         }
         Room_Enter_80031B80(arg1, arg2);
         D_800EC410.unk8138 = 1;
         D_800EC410.unk813A = 0x30;
-        if (D_800EC410.unk812A == 3) {
+        if (D_800EC410.stageKind == 3) {
             break;
         }
-        if (D_800EC410.unk812E == 0x4E) {
+        if (D_800EC410.room == 0x4E) {
             break;
         }
-        if (D_800EC410.unk812E == 0x56) {
+        if (D_800EC410.room == 0x56) {
             break;
         }
-        if (D_800EC410.unk812C == 0x21) {
+        if (D_800EC410.level == 0x21) {
             break;
         }
         func_8007B3D4(0xC);
@@ -147,7 +114,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         if (arg1 == 0x35 || arg1 == 0x18) {
             func_800870A8(2);
         }
-        if (func_80086FD8(arg1, D_800EC410.unk812E)) {
+        if (func_80086FD8(arg1, D_800EC410.room)) {
             func_800870A8(3);
         }
         if ((u32)(arg1 - 0x36) < 2 || arg1 == 0x19 || arg1 == 0x49) {
@@ -167,8 +134,8 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         }
         func_8003274C();
         Room_Enter_80031B80(arg1, arg2);
-        D_800EC410.unk40A0 = 0;
-        D_800EC410.unk28 = 0;
+        D_800EC410.db[1].draw.isbg = 0;
+        D_800EC410.db[0].draw.isbg = 0;
         D_800EC410.unk8138 = 1;
         D_800EC410.unk813A = 0x30;
         break;
@@ -207,7 +174,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         break;
     case 29:
         func_80097CDC();
-        func_80096718(D_800EC410.unk812C);
+        func_80096718(D_800EC410.level);
     case 22:
         D_800EC410.unk8100 = -1;
         D_800EC2A0_player.moveZ = 0;
@@ -223,12 +190,12 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
             D_800EC410.unk8160 = 0xFF;
         }
     case 8:
-        if (D_800EC410.unk812C == 0x21) {
-            Game_Transition_8005D130(0x20, D_800EC410.unk812E, D_800EC410.unk8132);
+        if (D_800EC410.level == 0x21) {
+            Game_Transition_8005D130(0x20, D_800EC410.room, D_800EC410.entrance);
             break;
         }
         if ((mode & 0xFF) == 8) {
-            func_80096718(D_800EC410.unk812C);
+            func_80096718(D_800EC410.level);
         }
         func_80096EEC();
         D_800EC410.unk8138 = 2;
@@ -246,7 +213,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
     case 6:
         func_8005DD58();
         func_8009708C(arg1);
-        if (func_800115F4(D_800EC410.unk812E, arg1)) {
+        if (func_800115F4(D_800EC410.room, arg1)) {
             func_800870A8(1);
         }
         Sound_PlaySE_800878D0(0x7B);
@@ -257,32 +224,32 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         }
         func_8005DEBC();
         D_800EC410.unk813E = 1;
-        D_800EC410.unk813C = D_800EC410.unkC;
+        D_800EC410.savedBufIdx = D_800EC410.bufIdx;
         break;
     case 10:
         func_8005DD58();
-        if (D_800EC410.unk812C == 0x21) {
-            Game_Transition_8005D130(0x20, D_800EC410.unk812E, D_800EC410.unk8132);
+        if (D_800EC410.level == 0x21) {
+            Game_Transition_8005D130(0x20, D_800EC410.room, D_800EC410.entrance);
             break;
         }
-        if (D_800EC410.unk812A == 3) {
-            Game_Transition_8005D130(0x1A, D_800EC410.unk812E, D_800EC410.unk8132);
+        if (D_800EC410.stageKind == 3) {
+            Game_Transition_8005D130(0x1A, D_800EC410.room, D_800EC410.entrance);
             break;
         }
-        if ((u16)(D_800EC410.unk812C - 0x1F) >= 2 && D_800EC410.unk8128 != 0x13) {
-            D_800EC410.unk8144--;
+        if ((u16)(D_800EC410.level - 0x1F) >= 2 && D_800EC410.gameMode != 0x13) {
+            D_800EC410.lives--;
         }
-        if (D_800EC410.unk8128 == 0x13) {
+        if (D_800EC410.gameMode == 0x13) {
             func_8005DD74(0xA);
         }
-        D_800EC410.unk40A0 = 1;
-        D_800EC410.unk28 = 1;
-        if (D_800EC410.unk8144 == 0) {
-            Game_Transition_8005D130(9, D_800EC410.unk812E, D_800EC410.unk8132);
+        D_800EC410.db[1].draw.isbg = 1;
+        D_800EC410.db[0].draw.isbg = 1;
+        if (D_800EC410.lives == 0) {
+            Game_Transition_8005D130(9, D_800EC410.room, D_800EC410.entrance);
             break;
         }
         D_800E3958 = 0;
-        Game_Transition_8005D130(0xB, D_800EC410.unk812E, D_800EC410.unk8132);
+        Game_Transition_8005D130(0xB, D_800EC410.room, D_800EC410.entrance);
         break;
     case 11:
         func_8005DD58();
@@ -297,11 +264,11 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         func_800114D8(arg1);
         break;
     case 16:
-        D_800EC410.unk816E++;
+        D_800EC410.monkeysCaught++;
         func_8007B3D4(8);
         break;
     case 17:
-        Game_Transition_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
+        Game_Transition_8005D130(3, D_800EC410.room, D_800EC410.entrance);
         break;
     case 18:
         func_8005DD58();

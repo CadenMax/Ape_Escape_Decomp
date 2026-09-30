@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -21,21 +22,7 @@ typedef struct {
     s16 w, h;
 } Sprt;
 
-typedef struct {
-    u32 ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 flags;
-    u8 *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern u8 D_80139200[];
 extern s16 D_801391BA;
 extern s32 Save_LevelStatus_80096660(s32);
@@ -49,7 +36,7 @@ s32 func_80137D40(void) {
     if (Save_LevelStatus_80096660(D_80139200[D_801391BA]) < 2) {
         return 0;
     }
-    if (D_800EC410.flags % 40 > 20) {
+    if (D_800EC410.frame % 40 > 20) {
         return 0;
     }
     {
@@ -62,7 +49,7 @@ s32 func_80137D40(void) {
         t->h = 0x30;
         t->u = 0;
         t->v = 0;
-        addp(D_800EC410.buf[D_800EC410.index].ot, t);
+        addp(D_800EC410.db[D_800EC410.bufIdx].ot, t);
         t++;
         t->len = 4;
         t->code = 0x65;
@@ -73,11 +60,11 @@ s32 func_80137D40(void) {
         t->h = 0x30;
         t->u = 0;
         t->v = 0;
-        addp(D_800EC410.buf[D_800EC410.index].ot, t);
+        addp(D_800EC410.db[D_800EC410.bufIdx].ot, t);
         t++;
         ((Mode *)t)->len = 1;
         ((Mode *)t)->code = 0xE1000207;
-        addp(D_800EC410.buf[D_800EC410.index].ot, t);
+        addp(D_800EC410.db[D_800EC410.bufIdx].ot, t);
         t = (Sprt *)((u8 *)t + 8);
         D_800EC410.prim = (u8 *)t;
     }

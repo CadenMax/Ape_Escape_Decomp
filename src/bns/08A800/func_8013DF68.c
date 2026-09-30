@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0x2C];
@@ -25,20 +26,6 @@ typedef struct {
     u8 unkD;
 } Ctl;
 
-typedef struct {
-    u32 ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
-
 extern Obj D_801442D0[];
 extern Player D_800EC2A0_player;
 extern Ctl D_80143EF8;
@@ -47,7 +34,7 @@ extern VECTOR T_80143250;
 extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800F4D00[];
 extern u8 D_800E7DC0[];
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, void *);
@@ -148,7 +135,7 @@ void func_8013DF68(void *arg0) {
             m.t[2] = p->pos.vz;
             func_8002FF70(D_800E7980_viewMatrix, &m, &m);
             func_800161E0(D_800F4D00, &m, D_800E7DC0);
-            Model_Draw_80017CF4(&D_800EC410.buf[D_800EC410.bufIdx], D_800E7DC0, D_800F4D00);
+            Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, D_800F4D00);
         }
     }
 }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s32 score;
@@ -14,7 +15,7 @@ typedef struct {
     u32 pad3;
     u8 pad10[0x38 - 0x10];
     Player pl[2];
-} Game;
+} Struct8013FC38;
 
 typedef struct {
     s16 t;
@@ -30,14 +31,10 @@ typedef struct {
     s32 unk24;
 } State;
 
-typedef struct {
-    s32 unk0;
-} Gfx;
-
-extern Game D_8013FC38;
+extern Struct8013FC38 D_8013FC38;
 extern Tally D_8013FD80;
 extern State D_8013F420;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s32 D_8013FCAC;
 extern u8 D_8013EFE0[];
 extern u8 D_8013EFE8[];
@@ -71,7 +68,7 @@ s32 func_8013DFC0(void) {
         D_8013FD80.b = D_8013FC38.pl[0].n * 1000;
         D_8013FD80.d = D_8013FC38.pl[1].n * 1000;
     }
-    if (D_800EC410.unk0 & 0x20) {
+    if (D_800EC410.frame & 0x20) {
         func_8013DB28(0xC8, 0xCA);
     }
     if (D_8013FD80.t < 0x7BC) {

@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Actor {
+typedef struct RoomObj {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
     /* 0x04 */ s16 unk04;
@@ -19,11 +20,6 @@ typedef struct Actor {
     /* 0x34 */ s16 unk34[2];
 } Actor;
 
-typedef struct Bank {
-    /* 0x000 */ u8 pad0[0x214];
-    /* 0x214 */ Actor *actors;
-} Bank;
-
 typedef struct Ctrl {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -39,7 +35,7 @@ typedef struct Ctrl {
     /* 0x16 */ s16 unk16;
 } Ctrl;
 
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern void *D_80142320;
 
@@ -53,11 +49,9 @@ extern void func_80087C0C(s32, void *, s32, Actor *);
 s32 func_80141494(Ctrl *arg0) {
     s16 idx;
     Actor *act;
-    u32 base;
 
-    base = (u32)D_800EC410;
     idx = arg0->unk04;
-    act = &((Bank *)(base + 0x8000))->actors[idx];
+    act = &D_800EC410.roomObjs[idx];
 
     switch (arg0->unk02) {
     case 0:

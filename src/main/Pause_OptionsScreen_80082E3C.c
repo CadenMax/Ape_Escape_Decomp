@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "tag24.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -22,16 +23,6 @@ typedef struct {
 } Mode;
 
 typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 *ot;
-    u8 pad[0x8140 - 0xC];
-    u8 unk8140;
-    u8 pad8141;
-    u16 unk8142;
-} Gfx;
-
-typedef struct {
     s32 sel;
     s32 unk4;
     s32 unk8;
@@ -44,7 +35,7 @@ typedef struct {
     u32 unk160;
 } Pad;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Menu D_800BF050;
 extern Pad D_800E53E0;
 extern u32 D_800B2918;
@@ -81,7 +72,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     p = D_800EC410.prim;
     ((Sprt *)p)->len = 4;
     ((Sprt *)p)->code = 0x65;
-    t = (D_800EC410.unk0 >> 2) % 3;
+    t = (D_800EC410.frame >> 2) % 3;
     if (sel < 5) {
         ((Sprt *)p)->x = 0x1C;
         ((Sprt *)p)->y = sel * 26 - (t - 0x1C);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -10,7 +11,7 @@ typedef struct {
     u8 b1D;
     u8 pad1E[0x55 - 0x1E];
     u8 b55;
-} Game;
+} Struct8013FC38;
 
 typedef struct {
     u8 tag[3];
@@ -22,20 +23,6 @@ typedef struct {
     u16 clut;
     s16 w, h;
 } SprtT;
-
-typedef struct Elem {
-    u8 unk00[0x5C];
-    u8 unk5C[0x70 - 0x5C];
-    u8 unk70[0x4078 - 0x70];
-} Elem;
-
-typedef struct {
-    s32 unk00;
-    SprtT *prim;
-    u32 *ot;
-    s32 unk0C;
-    Elem elems[2];
-} Main;
 
 typedef struct {
     u8 pad0[0x14];
@@ -62,8 +49,8 @@ typedef struct {
     s16 unk22;
 } State;
 
-extern Game D_8013FC38;
-extern Main D_800EC410;
+extern Struct8013FC38 D_8013FC38;
+extern Game D_800EC410;
 extern State D_8013F420;
 extern s32 D_8013F020;
 extern SVECTOR D_800F4BF0[];
@@ -132,7 +119,7 @@ s32 func_80136F70(void) {
         } else {
             idle++;
         }
-        D_800EC410.unk00++;
+        D_800EC410.frame++;
         func_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
         func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
@@ -152,22 +139,22 @@ s32 func_80136F70(void) {
         D_8013F020 = 0;
         func_80137974();
         for (i = 0; i < 1; i++) {
-            D_8013FDB0[i].unk24 = func_8002FB70(D_800EC410.unk00 * 13) >> 3;
-            t = func_8002FB70(D_800EC410.unk00 * 12);
-            D_8013FDB0[i].unk28 = t * func_8002FB70(D_800EC410.unk00 << 5) >> 15;
-            D_8013FDB0[i].unk2C = (func_8002FB70(D_800EC410.unk00 * 11) >> 4) + 0x3D8;
+            D_8013FDB0[i].unk24 = func_8002FB70(D_800EC410.frame * 13) >> 3;
+            t = func_8002FB70(D_800EC410.frame * 12);
+            D_8013FDB0[i].unk28 = t * func_8002FB70(D_800EC410.frame << 5) >> 15;
+            D_8013FDB0[i].unk2C = (func_8002FB70(D_800EC410.frame * 11) >> 4) + 0x3D8;
             D_8013FDB0[i].unk60 = 0;
             D_8013FDB0[i].unk62 = 0;
             D_8013FDB0[i].unk64 = -0x1000;
             func_80014824(&D_8013FE10[i], D_8013FDB0[i].unk14);
             D_800F4BF0[0].vx = 0;
-            D_800F4BF0[0].vy = D_800EC410.unk00 * 8;
+            D_800F4BF0[0].vy = D_800EC410.frame * 8;
             D_800F4BF0[0].vz = 0;
             D_800F4BF0[1].vx = 0;
-            D_800F4BF0[1].vy = D_800EC410.unk00 * 32;
+            D_800F4BF0[1].vy = D_800EC410.frame * 32;
             D_800F4BF0[1].vz = 0;
             D_800F4BF0[2].vx = 0;
-            D_800F4BF0[2].vy = -D_800EC410.unk00 * 64;
+            D_800F4BF0[2].vy = -D_800EC410.frame * 64;
             D_800F4BF0[2].vz = 0;
             func_80015524(&D_8013FDB0[i], 1);
             Model_ProjectVerts_80016A80(&D_8013FDB0[i]);
@@ -199,9 +186,9 @@ s32 func_80136F70(void) {
         }
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(D_800EC410.elems[D_800EC410.unk0C].unk5C);
-        func_80028D50(&D_800EC410.elems[D_800EC410.unk0C]);
-        func_80028CE0(&D_800EC410.elems[D_800EC410.unk0C].unk70[0x3FFC]);
+        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
         switch (sel) {
         case 0:

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -26,17 +27,6 @@ typedef struct {
 } GfxBuf;
 
 typedef struct {
-    s32 unk00;
-    FT4 *prim;
-    u32 unk08;
-    s32 idx;
-    u8 unk10[0x70];
-    GfxBuf buf[1];
-    u8 pad[0x8128 - 0x80 - 0x4078];
-    u16 unk8128;
-} GfxCtx;
-
-typedef struct {
     s16 x;
     s16 y;
     u8 active;
@@ -47,7 +37,7 @@ typedef struct {
     u8 pad[3];
 } Snow;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 extern Snow D_801380E8[];
 extern u16 D_801380B0[];
@@ -95,7 +85,7 @@ void func_80136E7C(void) {
     i = 0x5F;
     p = D_801380E8;
     prim = D_800EC410.prim;
-    b = &D_800EC410.buf[D_800EC410.idx];
+    b = (GfxBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
     do {
         if (p->active != 0) {
             w = p->size;
@@ -119,15 +109,15 @@ void func_80136E7C(void) {
     } while (i >= 0);
     D_800EC410.prim = prim;
 
-    if (D_800EC410.unk8128 == 0x1E) {
-        t = D_800EC410.unk00 & 0x1F;
+    if (D_800EC410.gameMode == 0x1E) {
+        t = D_800EC410.frame & 0x1F;
         if (t >= 0x10) {
             t = 0x1F - t;
         }
         t = t / 2 + 0x40;
         cy = 0x80;
         h = (u32)((t * 285) << 8) / 92160;
-        j = D_800EC410.idx;
+        j = D_800EC410.bufIdx;
         prim->len = 9;
         prim->rgbc = 0x2F000000;
         prim->uvc0 = 0x7E2D80C0;
@@ -139,7 +129,7 @@ void func_80136E7C(void) {
         prim->xy1 = ((cy - h) << 16) | (((s16)t + cx) & 0xFFFF);
         prim->xy2 = ((h + cy) << 16) | ((cx - (s16)t) & 0xFFFF);
         prim->xy3 = ((h + cy) << 16) | (((s16)t + cx) & 0xFFFF);
-        b2 = &D_800EC410.buf[j];
+        b2 = (GfxBuf *)D_800EC410.db[j].ot;
         prim->addr = b2->ot[0xFF0].addr;
         b2->ot[0xFF0].addr = (u32)prim;
         D_800EC410.prim = prim + 1;

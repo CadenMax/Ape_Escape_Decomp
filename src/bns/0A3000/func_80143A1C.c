@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct UnkB {
+typedef struct SpawnEntry {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
     /* 0x04 */ u8 unk04[0x14];
@@ -14,14 +15,7 @@ typedef struct Actor {
     /* 0x0E */ s16 unk0E;
 } Actor;
 
-typedef struct UnkRoot {
-    /* 0x0000 */ u8 unk0000[0x812E];
-    /* 0x812E */ u16 unk812E;
-    /* 0x8130 */ u8 unk8130[0x8228 - 0x8130];
-    /* 0x8228 */ UnkB *unk8228;
-} UnkRoot;
-
-extern UnkRoot D_800EC410;
+extern Game D_800EC410;
 
 extern s16 func_800879B8(s32, s32);
 extern s32 Save_ProgressByte_8009648C(s32);
@@ -31,9 +25,9 @@ extern void func_80087534(void);
 s32 func_80143A1C(Actor *arg0) {
     UnkB *p;
 
-    if ((D_800EC410.unk812E != 0x4E) ||
+    if ((D_800EC410.room != 0x4E) ||
         (arg0->unk08 = -1,
-         p = (UnkB *)((u8 *)D_800EC410.unk8228 + arg0->unk0E * sizeof(UnkB)),
+         p = (UnkB *)((u8 *)D_800EC410.spawnEntries + arg0->unk0E * sizeof(UnkB)),
          p->unk02 != 0)) {
         arg0->unk08 = func_800879B8(1, 0x91);
     }

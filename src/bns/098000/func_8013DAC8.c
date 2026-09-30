@@ -1,17 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 unk[0x4078];
-} SubElem;
-
-typedef struct {
-    u32 unk00;
-    s32 unk04;
-    s32 unk08;
-    s32 unk0C;
-    u8 pad10[0x70];
-    SubElem arr[1];
-} GlobalStruct;
+#include "game.h"
 
 typedef struct {
     s32 a, b, c, d, e, f, g, h;
@@ -28,7 +16,7 @@ typedef struct {
     s32 unk60;
 } Obj;
 
-extern GlobalStruct D_800EC410;
+extern Game D_800EC410;
 extern Mat32 T_80140850;
 extern u8 D_800E7DC0[];
 
@@ -55,7 +43,7 @@ void func_8013DAC8(Obj *obj, s32 arg1, s8 *arg2) {
     func_80014824(&obj->unk60, obj->unk14);
     if (*arg2 != 0) {
         sp20 = T_80140850;
-        var_a0 = D_800EC410.unk00 % 5;
+        var_a0 = D_800EC410.frame % 5;
         if (var_a0 >= 3) {
             var_a0 = 5 - var_a0;
         }
@@ -75,5 +63,5 @@ void func_8013DAC8(Obj *obj, s32 arg1, s8 *arg2) {
     func_80030E80(obj->unk14, sp10);
     Model_PoseBones_800157A0(obj, 3);
     Model_ProjectVerts_80016A80(obj);
-    func_80051AC4(&D_800EC410.arr[D_800EC410.unk0C], D_800E7DC0, obj, var_s3);
+    func_80051AC4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, obj, var_s3);
 }

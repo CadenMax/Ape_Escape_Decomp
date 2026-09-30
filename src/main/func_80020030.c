@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "tag24.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -9,21 +10,7 @@ typedef struct {
     s16 x1, y1;
 } Line;
 
-typedef struct {
-    u32 ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 flags;
-    Line *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 
@@ -57,7 +44,7 @@ void func_80020030(void) {
     gte_ldv0(&v);
     gte_rtps();
     gte_stsxy(&p->x1);
-    addp(D_800EC410.buf[D_800EC410.index].ot, p);
+    addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
     p++;
 
     p->len = 3;
@@ -76,7 +63,7 @@ void func_80020030(void) {
     gte_ldv0(&v);
     gte_rtps();
     gte_stsxy(&p->x1);
-    addp(D_800EC410.buf[D_800EC410.index].ot, p);
+    addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
     p++;
     D_800EC410.prim = p;
 }

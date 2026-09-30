@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Entity {
+typedef struct RoomObj {
     u8 pad0[0xE];
     s16 unkE;
     u8 pad10[0x8];
@@ -9,7 +10,7 @@ typedef struct Entity {
     u8 pad1A[0x1E];
 } Entity;
 
-typedef struct Thing {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x14];
@@ -30,14 +31,7 @@ typedef struct Ctrl {
     s16 unk16;
 } Ctrl;
 
-typedef struct Globals {
-    u8 pad0[0x8214];
-    Entity *unk8214;
-    u8 pad8218[0x10];
-    Thing *unk8228;
-} Globals;
-
-extern Globals D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_80141A6C(Ctrl *arg0) {
@@ -47,7 +41,7 @@ s32 func_80141A6C(Ctrl *arg0) {
     Entity *temp_a1;
     Thing *thing;
 
-    temp_a1 = D_800EC410.unk8214 + arg0->unk4;
+    temp_a1 = D_800EC410.roomObjs + arg0->unk4;
     temp_a0 = temp_a1->unkE;
     temp_a1->unk18 = (temp_a1->unk18 & 0xFFF0) | 1;
     if (temp_a0 >= 0) {
@@ -56,7 +50,7 @@ s32 func_80141A6C(Ctrl *arg0) {
     temp_v1 = arg0->unkA;
     arg0->unk6 = 0;
     if (temp_v1 >= 0) {
-        thing = D_800EC410.unk8228 + temp_v1;
+        thing = D_800EC410.spawnEntries + temp_v1;
         temp_a2 = thing->unk2;
         if (temp_a2 == 1) {
             temp_a0 = temp_a1->unkE;

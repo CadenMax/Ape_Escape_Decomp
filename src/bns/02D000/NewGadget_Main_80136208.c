@@ -173,14 +173,14 @@ s32 NewGadget_Main_80136208(void) {
     D_80138CE0.unk18 = 0;
     D_80138CE0.unk1A = 0;
     D_80138CE0.unk1C = 0;
-    D_800EC410.db[1].draw[0x18] = 1; // DRAWENV isbg
-    D_800EC410.db[0].draw[0x18] = 1; // DRAWENV isbg
-    D_800EC410.db[1].draw[0x19] = 0; // DRAWENV r0
-    D_800EC410.db[0].draw[0x19] = 0; // DRAWENV r0
-    D_800EC410.db[1].draw[0x1A] = 0; // DRAWENV g0
-    D_800EC410.db[0].draw[0x1A] = 0; // DRAWENV g0
-    D_800EC410.db[1].draw[0x1B] = 8; // DRAWENV b0
-    D_800EC410.db[0].draw[0x1B] = 8; // DRAWENV b0
+    D_800EC410.db[1].draw.isbg = 1; // DRAWENV isbg
+    D_800EC410.db[0].draw.isbg = 1; // DRAWENV isbg
+    D_800EC410.db[1].draw.r0 = 0; // DRAWENV r0
+    D_800EC410.db[0].draw.r0 = 0; // DRAWENV r0
+    D_800EC410.db[1].draw.g0 = 0; // DRAWENV g0
+    D_800EC410.db[0].draw.g0 = 0; // DRAWENV g0
+    D_800EC410.db[1].draw.b0 = 8; // DRAWENV b0
+    D_800EC410.db[0].draw.b0 = 8; // DRAWENV b0
     D_800EC410.gameMode = 0x11;
     do {
         func_80013254(0);
@@ -202,15 +202,15 @@ s32 NewGadget_Main_80136208(void) {
                 D_80138CE0.unk28 = 1;
                 D_80138CE0.unk2C = D_800EC410.bufIdx;
             } else if (k == 1) {
-                D_800EC410.db[1].draw[0x18] = 0; // DRAWENV isbg
-                D_800EC410.db[0].draw[0x18] = 0; // DRAWENV isbg
+                D_800EC410.db[1].draw.isbg = 0; // DRAWENV isbg
+                D_800EC410.db[0].draw.isbg = 0; // DRAWENV isbg
                 func_80028F1C(&D_800EC410.db[D_80138CE0.unk2C].disp);
                 func_80028D50(&D_800EC410.db[(s16)(D_80138CE0.unk2C ^ 1)].draw);
             } else if (k == 2) {
                 func_80028F1C(&D_800EC410.db[D_80138CE0.unk2C].disp);
                 func_80028D50(&D_800EC410.db[(s16)(D_80138CE0.unk2C ^ 1)].draw);
-                D_800EC410.db[1].draw[0x18] = 1; // DRAWENV isbg
-                D_800EC410.db[0].draw[0x18] = 1; // DRAWENV isbg
+                D_800EC410.db[1].draw.isbg = 1; // DRAWENV isbg
+                D_800EC410.db[0].draw.isbg = 1; // DRAWENV isbg
                 D_801389F0 = k;
             }
             break;
@@ -219,8 +219,8 @@ s32 NewGadget_Main_80136208(void) {
             if (j == 0) {
                 func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
                 func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-                D_800EC410.db[1].draw[0x18] = 0; // DRAWENV isbg
-                D_800EC410.db[0].draw[0x18] = 0; // DRAWENV isbg
+                D_800EC410.db[1].draw.isbg = 0; // DRAWENV isbg
+                D_800EC410.db[0].draw.isbg = 0; // DRAWENV isbg
                 D_80138CE0.unk28 = 1;
                 D_80138CE0.unk2C = D_800EC410.bufIdx;
             } else if (j == 1) {

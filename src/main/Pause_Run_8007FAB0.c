@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -9,32 +10,6 @@ typedef struct {
     u16 clut;
     s16 w, h;
 } Digit;
-
-typedef struct {
-    u8 draw[0x5C];
-    u8 disp[0x14];
-    u32 ot[0x1002];
-} Buf;
-
-typedef struct {
-    u32 ot[0x1002];
-    u8 draw[0x5C];
-    u8 disp[0x14];
-} OtBuf;
-
-typedef struct {
-    s32 frame;
-    u8 *prim;
-    u32 *ot;
-    s32 index;
-    Buf buf[2];
-    u8 pad8100[0x2A];
-    u16 unk812A;
-    u8 pad812C[0x18];
-    u16 unk8144;
-    u16 pad8146;
-    s32 unk8148;
-} Gfx;
 
 typedef struct {
     s8 state; // pause screen, see Pause_Run_8007FAB0
@@ -80,7 +55,7 @@ typedef struct {
     s16 x, y, w, h;
 } Rect16;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern OtBuf D_800EC490[];
 extern Menu D_800BF034_pause;
 extern Pad D_800E53E0;
@@ -218,14 +193,14 @@ s32 Pause_Run_8007FAB0(void) {
     func_800286EC(0);
     func_8002E540(0);
 
-    func_80028F1C(D_800EC410.buf[D_800EC410.index ^ 1].disp);
-    func_80028D50(D_800EC410.buf[D_800EC410.index ^ 1].draw);
+    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx ^ 1].disp);
+    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx ^ 1].draw);
     gte_ReadGeomScreen_r(h);
     gte_SetGeomScreen(0x148);
     rect.w = 0x180;
     rect.h = 0x100;
     rect.x = 0;
-    rect.y = (D_800EC410.index != 0) << 8;
+    rect.y = (D_800EC410.bufIdx != 0) << 8;
     func_800289F8(&rect, (void *)0x801A8000);
     func_800286EC(0);
     func_8007F890();
@@ -244,12 +219,12 @@ s32 Pause_Run_8007FAB0(void) {
     func_8002E540(2);
     do {
         func_80013254(2);
-        D_800EC410.index ^= 1;
+        D_800EC410.bufIdx ^= 1;
         D_800EC410.frame++;
-        func_80028BD8((u32 *)&D_800EC490[D_800EC410.index], 0x1000);
-        D_800EC410.prim = bufs[D_800EC410.index];
-        *(u32 *)((u8 *)&D_800EC410 + D_800EC410.index * sizeof(Buf) + 0x4080) = 0xFFFFFF;
-        ot = (u32 *)&D_800EC490[D_800EC410.index];
+        func_80028BD8((u32 *)&D_800EC490[D_800EC410.bufIdx], 0x1000);
+        D_800EC410.prim = bufs[D_800EC410.bufIdx];
+        *(u32 *)((u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuffer) + 0x4080) = 0xFFFFFF;
+        ot = (u32 *)&D_800EC490[D_800EC410.bufIdx];
         D_800EC410.ot = ot;
         func_8008C470();
         p = D_800EC410.prim;
@@ -397,7 +372,7 @@ s32 Pause_Run_8007FAB0(void) {
                 break;
             }
             func_800821B0(0xC0, cur * 20 + 0x8C, w);
-            p = ((volatile Gfx *)&D_800EC410)->prim;
+            p = ((volatile Game *)&D_800EC410)->prim;
             func_80081FAC(0x5C, 0x50, 0xC0, Stage_IsTimed_80097758() ? 0x80 : 0x70);
             func_80081DE8();
             p = D_800EC410.prim;
@@ -657,7 +632,7 @@ s32 Pause_Run_8007FAB0(void) {
             break;
         case 11:
             D_800EC410.prim = p;
-            if (D_800EC410.unk812A == 0xD) {
+            if (D_800EC410.stageKind == 0xD) {
                 func_80082ACC();
             } else {
                 Pause_StatusScreen_8008242C();
@@ -684,8 +659,8 @@ s32 Pause_Run_8007FAB0(void) {
         D_800EC410.prim = p;
         if (Stage_IsTimed_80097758() != 0) {
             s32 k;
-            Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410.unk8148);
-            Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.unk8148);
+            Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410.stageClock);
+            Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.stageClock);
             k = func_8005DD64();
             if (k != 0) {
                 func_8005FFF4(k);
@@ -703,7 +678,7 @@ s32 Pause_Run_8007FAB0(void) {
             Hud_DrawCookies_8005E4D8();
             Hud_DrawLivesIcon_8005F62C(0x14, 0xD0);
             Hud_DrawDigit_8005F7A0(0x34, 0xD8, -1);
-            Hud_DrawNumber_8005F8AC(0x4C, 0xD8, D_800EC410.unk8144 - 1);
+            Hud_DrawNumber_8005F8AC(0x4C, 0xD8, D_800EC410.lives - 1);
             if (Stage_IsTimed_80097758() == 0) {
                 D_800F4E70.unk0 = 0x51;
                 func_8005FDA0();
@@ -720,15 +695,15 @@ s32 Pause_Run_8007FAB0(void) {
         func_8007FA30();
         func_800286EC(0);
         func_8002E540(2);
-        func_80028F1C(D_800EC410.buf[D_800EC410.index].disp);
-        func_80028D50(D_800EC410.buf[D_800EC410.index].draw);
+        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
         func_8007F8A8();
         {
-            u32 *o2 = (u32 *)&D_800EC490[D_800EC410.index];
+            u32 *o2 = (u32 *)&D_800EC490[D_800EC410.bufIdx];
             func_80028CE0(o2 + 0xFFF);
         }
-        func_80028CE0((u8 *)&D_800EC410 + 0x4080 + D_800EC410.index * sizeof(Buf));
-        if ((u32)(bufs[D_800EC410.index] + 0x9000) < (u32)D_800EC410.prim) {
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].unk4070);
+        if ((u32)(bufs[D_800EC410.bufIdx] + 0x9000) < (u32)D_800EC410.prim) {
             func_800A3800(D_800A61C4);
         }
         if (D_800BF034_pause.state == 0) {

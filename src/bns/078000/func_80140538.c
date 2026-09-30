@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Entity {
     s16 unk0;
@@ -18,12 +19,12 @@ typedef struct ActorList {
     Actor entries[1];
 } ActorList;
 
-extern ActorList *D_800EC410[];
+extern Game D_800EC410;
 
 s32 func_80140538(Entity *arg0) {
     ActorList *list;
 
-    list = D_800EC410[0x208A];
+    list = (ActorList *)D_800EC410.spawnEntries;
     if (list->entries[arg0->unk8].unk16 > arg0->unkA) {
         arg0->unk2 = 2;
     } else {

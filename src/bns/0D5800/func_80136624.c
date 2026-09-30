@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -15,27 +16,14 @@ typedef struct {
     u32 wh;
 } BarPrim;
 
-typedef struct {
-    P_TAG ot[4126];
-} GfxBuf;
-
-typedef struct {
-    u32 unk00;
-    BarPrim *prim;
-    u32 unk08;
-    s32 idx;
-    u8 unk10[0x70];
-    GfxBuf buf[1];
-} GfxCtx;
-
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 
 void func_80136624(s32 y) {
     BarPrim *p;
     P_TAG *ot;
 
     p = D_800EC410.prim;
-    ot = D_800EC410.buf[D_800EC410.idx].ot;
+    ot = (P_TAG *)D_800EC410.db[D_800EC410.bufIdx].ot;
 
     p->len = 5;
     p->mode = 0xE1000207;

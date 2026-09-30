@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s8 state; // pause screen, see Pause_Run_8007FAB0
@@ -19,7 +20,7 @@ typedef struct {
 
 extern Struct800BF034 D_800BF034_pause;
 extern s16 D_800BF036;
-extern s32 D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800EC414;
 extern u8 D_800F4D60[];
 
@@ -40,8 +41,8 @@ s32 Pause_DrawRingButton_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     s32 temp3;
 
     if (arg3 >= 0) {
-        sp18.x = func_8002FC40(D_800EC410 << 6) >> 4;
-        sp18.y = func_8002FB70(D_800EC410 << 6) >> 4;
+        sp18.x = func_8002FC40(D_800EC410.frame << 6) >> 4;
+        sp18.y = func_8002FB70(D_800EC410.frame << 6) >> 4;
         sp18.z = 0;
     } else {
         sp18.x = 0;

@@ -1,13 +1,9 @@
 #include "ctx.h"
 #include "monkey.h"
-
-typedef struct {
-    u8 unk0[0x812E];
-    u16 unk812E;
-} UnkEC410;
+#include "game.h"
 
 extern Monkey D_800E55C0_monkeys[8];
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800E00A0[];
 
 extern s32 Room_Level_80010CC0(s32);
@@ -29,6 +25,6 @@ s32 Lamp_RoomCaughtCheck_80097534(s32 *arg0) {
         }
     }
     *arg0 = count;
-    idx = D_800EC410.unk812E - Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410.unk812E));
+    idx = D_800EC410.room - Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410.room));
     return count >= (s32) D_800E00A0[idx];
 }

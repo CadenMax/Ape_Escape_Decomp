@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct { u8 unk0[0x10]; } Struct16;
 
@@ -10,21 +11,8 @@ typedef struct {
     u8 *unkC;
 } Struct4Ptr;
 
-typedef struct {
-    u8 pad0[0x81A4];
-    u8 *unk81A4;
-    u8 *unk81A8;
-    u8 pad81AC[0x58];
-    u16 *unk8204;
-    s32 *unk8208;
-    s32 *unk820C;
-    u8 pad8210[0x34];
-    u16 unk8244;
-    u16 unk8246;
-} StructEC410;
-
 extern Player D_800EC2A0_player;
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800EC0D0_kakeruParams[18];
 extern Struct16 D_800EC120[];
 extern Struct16 D_800F4CF0[];
@@ -50,7 +38,7 @@ s32 func_8003274C(void) {
     D_800EC410.unk8204 = (u16 *)((u8 *)hdr + hdr[4] * 4);
     D_800EC410.unk8208 = (s32 *)((u8 *)hdr + hdr[6] * 4);
     D_800EC410.unk820C = (s32 *)((u8 *)hdr + hdr[8] * 4);
-    D_800EC410.unk81A8 = (u8 *)hdr + hdr[10] * 4;
+    D_800EC410.playerAnim = (s32)((u8 *)hdr + hdr[10] * 4);
 
     do {
         D_800F4EA0[i].unk0 = (u8 *)hdr + hdr[i * 8 + 10] * 4;
@@ -63,7 +51,7 @@ s32 func_8003274C(void) {
     func_80032AFC(0);
 
     D_800EC410.unk8246 = 6;
-    D_800EC2A0_player.animData = D_800EC410.unk81A8;
+    D_800EC2A0_player.animData = D_800EC410.playerAnim;
     func_80015B50(&D_800EC2A0_player, D_800EC410.unk81A4);
 
     D_800EC2A0_player.dir.pad = 1;

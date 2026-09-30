@@ -1,26 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 unk0[0x5C];
-    u8 unk5C[0x14];
-    u8 unk70[0x4008];
-} Sub;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    Sub arr[2];
-    u8  pad8100[0x160];
-    s16 unk8260;
-    s16 unk8262;
-    s16 unk8264;
-    s16 unk8266;
-    s16 unk8268;
-    s16 unk826A;
-    s16 unk826C;
-} MainStruct;
+#include "game.h"
 
 typedef struct {
     u32 unk0;
@@ -39,7 +18,7 @@ typedef struct {
     s16 unk20;
 } GameStruct;
 
-extern MainStruct D_800EC410;
+extern Game D_800EC410;
 extern PadStruct D_8013FC38;
 extern GameStruct D_8013F420;
 extern u8 D_800F4670_cameraEye[];
@@ -92,12 +71,12 @@ void func_80138C70(void) {
     func_801388A0();
     func_8013B8D0();
     func_801380F4();
-    D_800EC410.unk8260 = 0;
-    D_800EC410.unk8262 = 0;
-    D_800EC410.unk8264 = 0;
-    D_800EC410.unk8268 = 0;
-    D_800EC410.unk826A = 0;
-    D_800EC410.unk826C = 0x1000;
+    D_800EC410.cameraEye.vx = 0;
+    D_800EC410.cameraEye.vy = 0;
+    D_800EC410.cameraEye.vz = 0;
+    D_800EC410.cameraAt.vx = 0;
+    D_800EC410.cameraAt.vy = 0;
+    D_800EC410.cameraAt.vz = 0x1000;
     Camera_LookAt_80046690(D_800F4670_cameraEye, D_800F4678_cameraAt, D_800E7980_viewMatrix, D_800EC3F0, 0);
     func_8013B4F4();
 
@@ -107,7 +86,7 @@ void func_80138C70(void) {
         func_80138A24();
         func_80138974();
         func_8013A70C();
-        D_800EC410.unk0++;
+        D_800EC410.frame++;
         func_8005DF78();
         func_8008C470();
         Effects_Update_80069C4C();
@@ -152,14 +131,14 @@ void func_80138C70(void) {
         }
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(&D_800EC410.arr[D_800EC410.unkC].unk5C[0]);
-        func_80028D50(&D_800EC410.arr[D_800EC410.unkC].unk0[0]);
-        func_80028CE0(&D_800EC410.arr[D_800EC410.unkC].unk70[0x3FFC]);
+        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
     func_800286EC(0);
     func_8002E540(0);
-    func_80028F1C(&D_800EC410.arr[D_800EC410.unkC].unk5C[0]);
-    func_80028D50(&D_800EC410.arr[D_800EC410.unkC].unk0[0]);
-    func_80028CE0(&D_800EC410.arr[D_800EC410.unkC].unk70[0x3FFC]);
+    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
 }

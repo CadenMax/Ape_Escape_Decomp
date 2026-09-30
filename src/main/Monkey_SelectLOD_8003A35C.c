@@ -1,13 +1,9 @@
 #include "ctx.h"
 #include "monkey.h"
-
-typedef struct Unk800EC410 {
-    u8 pad0[0x81AC];
-    s32 unk81AC[4];
-} Unk800EC410;
+#include "game.h"
 
 extern Monkey *D_800B4DC8_curMonkey;
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E69C8;
 extern u8 D_800F4670_cameraEye[];
 
@@ -41,7 +37,7 @@ void Monkey_SelectLOD_8003A35C(void) {
         }
     }
     if (old != mode) {
-        func_80015AE0(D_800B4DC8_curMonkey, D_800EC410.unk81AC[mode]);
+        func_80015AE0(D_800B4DC8_curMonkey, D_800EC410.monkeyLods[mode]);
         D_800B4DC8_curMonkey->lod = mode;
     }
 }

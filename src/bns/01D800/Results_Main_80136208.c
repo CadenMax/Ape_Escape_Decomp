@@ -140,14 +140,14 @@ s32 Results_Main_80136208(void) {
     D_80139B70_textCursor.unk1A = 0;
     D_80139B70_textCursor.unk1C = 0;
     D_80139B70_textCursor.unk58 = 0;
-    D_800EC410.db[1].draw[0x18] = 1;
-    D_800EC410.db[0].draw[0x18] = 1;
-    D_800EC410.db[1].draw[0x19] = 0;
-    D_800EC410.db[0].draw[0x19] = 0;
-    D_800EC410.db[1].draw[0x1A] = 0;
-    D_800EC410.db[0].draw[0x1A] = 0;
-    D_800EC410.db[1].draw[0x1B] = 0;
-    D_800EC410.db[0].draw[0x1B] = 0;
+    D_800EC410.db[1].draw.isbg = 1;
+    D_800EC410.db[0].draw.isbg = 1;
+    D_800EC410.db[1].draw.r0 = 0;
+    D_800EC410.db[0].draw.r0 = 0;
+    D_800EC410.db[1].draw.g0 = 0;
+    D_800EC410.db[0].draw.g0 = 0;
+    D_800EC410.db[1].draw.b0 = 0;
+    D_800EC410.db[0].draw.b0 = 0;
     func_80138B60();
     do {
         func_80013254(0);
@@ -169,15 +169,15 @@ s32 Results_Main_80136208(void) {
                 D_80139B70_textCursor.unk28 = 1;
                 D_80139B70_textCursor.unk2C = D_800EC410.bufIdx;
             } else if (k == 1) {
-                D_800EC410.db[1].draw[0x18] = 0;
-                D_800EC410.db[0].draw[0x18] = 0;
+                D_800EC410.db[1].draw.isbg = 0;
+                D_800EC410.db[0].draw.isbg = 0;
                 func_80028F1C(&D_800EC410.db[D_80139B70_textCursor.unk2C].disp);
                 func_80028D50(&D_800EC410.db[(s16)(D_80139B70_textCursor.unk2C ^ 1)].draw);
             } else if (k == 2) {
                 func_80028F1C(&D_800EC410.db[D_80139B70_textCursor.unk2C].disp);
                 func_80028D50(&D_800EC410.db[(s16)(D_80139B70_textCursor.unk2C ^ 1)].draw);
-                D_800EC410.db[1].draw[0x18] = 1;
-                D_800EC410.db[0].draw[0x18] = 1;
+                D_800EC410.db[1].draw.isbg = 1;
+                D_800EC410.db[0].draw.isbg = 1;
                 D_80139590 = k;
             }
             break;
@@ -186,8 +186,8 @@ s32 Results_Main_80136208(void) {
             if (j == 0) {
                 func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
                 func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
-                D_800EC410.db[1].draw[0x18] = 0;
-                D_800EC410.db[0].draw[0x18] = 0;
+                D_800EC410.db[1].draw.isbg = 0;
+                D_800EC410.db[0].draw.isbg = 0;
                 D_80139B70_textCursor.unk28 = 1;
                 D_80139B70_textCursor.unk2C = D_800EC410.bufIdx;
             } else if (j == 1) {

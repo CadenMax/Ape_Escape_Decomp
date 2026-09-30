@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Unk800F4E70 {
     u8 pad0[4];
@@ -25,7 +26,7 @@ typedef struct Unk800E6990 {
 extern Unk800F4E70 D_800F4E70;
 extern Unk800F51E0 D_800F51E0_gadgets;
 extern Unk800E6990 D_800E6990_cameraCtl;
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern s8 D_800EC392_heldGadget;
 
 extern void func_80046AEC(s32, s32, s16, s32);
@@ -50,7 +51,7 @@ void Hud_DrawButtonHints_80046BE4(void) {
     base += 0xC8;
 
     mode = 1;
-    if ((D_800EC410 & 4) && D_800EC392_heldGadget == 2 && D_800F51E0_gadgets.unk1C == 1 && D_800F51E0_gadgets.unk18 != 0) {
+    if ((D_800EC410.frame & 4) && D_800EC392_heldGadget == 2 && D_800F51E0_gadgets.unk1C == 1 && D_800F51E0_gadgets.unk18 != 0) {
         mode = 2;
     }
     func_80046AEC(mode, 0x18, (s16) base, 0);

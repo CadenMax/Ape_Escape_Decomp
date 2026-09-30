@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Entity38 {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -12,7 +13,7 @@ typedef struct Entity38 {
     u8  pad2A[0xE];
 } Entity38;
 
-typedef struct Node18 {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -33,14 +34,7 @@ typedef struct WorkArg {
     u16 unk14;
 } WorkArg;
 
-typedef struct GlobalBlob {
-    u8 pad0[0x8214];
-    Entity38 *unk8214;
-    u8 pad8218[0x10];
-    Node18 *unk8228;
-} GlobalBlob;
-
-extern GlobalBlob D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 
 s32 func_80140E1C(WorkArg *arg0) {
@@ -49,15 +43,15 @@ s32 func_80140E1C(WorkArg *arg0) {
     s32 t;
     s32 v;
 
-    ent = &D_800EC410.unk8214[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->unk4];
     ent->unk24 = ent->unk0;
     ent->unk26 = ent->unk2;
     ent->unk28 = ent->unk4;
     arg0->unk2 = 0;
     arg0->unk6 = 0;
     if (arg0->unk8 >= 0) {
-        node = D_800EC410.unk8228 + arg0->unk8;
-        ent = &D_800EC410.unk8214[node->unk4];
+        node = D_800EC410.spawnEntries + arg0->unk8;
+        ent = &D_800EC410.roomObjs[node->unk4];
         D_800AE9D0 = D_800AE9D0 * 5 + 1;
         arg0->unk10 = ent->unk24;
         arg0->unk12 = ent->unk26;

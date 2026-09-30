@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -15,28 +16,19 @@ typedef struct Anim {
     s16 unk16;
 } Anim;
 
-typedef struct EntryA {
+typedef struct RoomObj {
     s8 pad0[0x18];
     u16 unk18;
     s8 pad1A[0x38 - 0x1A];
 } EntryA;
 
-typedef struct EntryB {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s8 pad4[0x14];
 } EntryB;
 
-typedef struct Glob {
-    s8 pad0[0x8100];
-    s32 unk8100;
-    s8 pad8104[0x8214 - 0x8104];
-    EntryA *unk8214;
-    s8 pad8218[0x8228 - 0x8218];
-    EntryB *unk8228;
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern s16 D_800AFB04;
 extern void EventCam_Start_8004D3BC(s32);
@@ -51,10 +43,10 @@ s32 func_80142908(Anim *arg0) {
     EntryB *sub;
     s32 v;
 
-    ent = &D_800EC410.unk8214[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
-        sub = &D_800EC410.unk8228[arg0->unk8];
+        sub = &D_800EC410.spawnEntries[arg0->unk8];
         v = sub->unk2;
         if (v == 1) {
             arg0->unk2 = v;

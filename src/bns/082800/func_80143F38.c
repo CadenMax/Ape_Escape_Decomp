@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Actor {
     s32 unk00[5];
@@ -21,14 +22,8 @@ typedef struct HwStruct {
     s16 unk10;
 } HwStruct;
 
-typedef struct GameState {
-    s32 unk00;
-    s32 unk04;
-    s32 unk08;
-} GameState;
-
 extern Actor *D_800B4E84;
-extern GameState D_800EC410;
+extern Game D_800EC410;
 extern SVECTOR D_800F4BF0[3];
 extern s32 D_800E7DC0;
 
@@ -69,7 +64,7 @@ void func_80143F38(void) {
     }
     func_80014824(actor->unk60, actor->unk14);
     savedY = actor->y;
-    actor->y += func_8002FB70(D_800EC410.unk00 << 6) >> 9;
+    actor->y += func_8002FB70(D_800EC410.frame << 6) >> 9;
     D_800F4BF0[0].vx = 0;
     D_800F4BF0[0].vy = 0x800;
     D_800F4BF0[0].vz = 0;
@@ -81,6 +76,6 @@ void func_80143F38(void) {
     D_800F4BF0[2].vz = -0x380;
     func_80015524(actor, 1);
     Model_ProjectVerts_80016A80(actor);
-    Model_Draw_80017CF4(D_800EC410.unk08, &D_800E7DC0, actor);
+    Model_Draw_80017CF4((s32)D_800EC410.ot, &D_800E7DC0, actor);
     actor->y = savedY;
 }

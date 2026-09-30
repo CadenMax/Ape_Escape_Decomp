@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Vec8 {
     s16 x;
@@ -66,16 +67,10 @@ typedef struct Unk800E53E0 {
     u8 unk19C[4];
 } Unk800E53E0;
 
-typedef struct Unk800EC410 {
-    u32 unk0;
-    u8 pad4[0x8158 - 4];
-    u16 unk8158;
-} Unk800EC410;
-
 extern Unk800F5AE0 D_800F5AE0_rcCar;
 extern Player D_800EC2A0_player;
 extern Unk800E53E0 D_800E53E0;
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800F5B10;
 extern s32 D_800F5B18;
 extern u8 D_800F5B40[];
@@ -213,7 +208,7 @@ dir_done:
             Effect_Spawn_80069918(0x102, &sp10);
             Sound_PlaySE_800878D0(0x79);
             func_8009954C();
-        } else if ((D_800EC410.unk0 & 7) == 0) {
+        } else if ((D_800EC410.frame & 7) == 0) {
             func_80070BD0(&D_800F5AE0_rcCar.unk24, 1, 0, 0x60);
         }
     }
@@ -241,7 +236,7 @@ dir_done:
     nz = func_800463C4(D_800F5AE0_rcCar.unk38, vz, 4);
     D_800F5AE0_rcCar.unk30 = nx;
     D_800F5AE0_rcCar.unk38 = nz;
-    if (((nx != vx) | (nz != vz)) != 0 && (D_800EC410.unk0 & 1) == 0) {
+    if (((nx != vx) | (nz != vz)) != 0 && (D_800EC410.frame & 1) == 0) {
         func_800A3820(&sp20, 0, 8);
         sp20.x = D_800F5AE0_rcCar.unk24;
         sp20.y = D_800F5AE0_rcCar.unk28;

@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
-typedef struct {
+typedef struct RoomObj {
     s16 x;
     s16 y;
     s16 z;
@@ -11,21 +12,11 @@ typedef struct {
     u8 padC[0x38 - 0xC];
 } Unk56;
 
-typedef struct {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x18 - 4];
 } Unk24;
-
-typedef struct {
-    u8 unk0;
-    u8 pad1[0x8100 - 1];
-    s32 unk8100;
-    u8 pad8104[0x8214 - 0x8104];
-    Unk56 *unk8214;
-    u8 pad8218[0x10];
-    Unk24 *unk8228;
-} Main;
 
 typedef struct {
     s16 unk0;
@@ -52,7 +43,7 @@ typedef struct {
     s16 unk26;
 } Eff;
 
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 extern s32 D_800EC2C4;
 extern s32 D_800EC2CC;
@@ -75,10 +66,10 @@ s32 func_80143158(Ctrl *p) {
     Unk24 *u;
     s32 i;
 
-    sp = &D_800EC410.unk8214[p->unk4];
+    sp = &D_800EC410.roomObjs[p->unk4];
     switch (p->unk2) {
     case 0:
-        u = &D_800EC410.unk8228[p->unk8];
+        u = &D_800EC410.spawnEntries[p->unk8];
         if (u->unk2 == 1) {
             p->unk2 = 1;
             p->unk6 = 0;
@@ -90,8 +81,8 @@ s32 func_80143158(Ctrl *p) {
         a.vy = b.vy = sp->y - sp->unk8 + 0x80;
         a.vx = sp->x + (sp->unk6 - 0xC0);
         b.vx = sp->x - (sp->unk6 - 0xC0);
-        func_8006F2D4(&a, &b, D_800EC410.unk0 * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
-        func_8006F2D4(&a, &b, D_800EC410.unk0 * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+        func_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+        func_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
         s.rot.vx = sp->x;
         s.rot.vy = sp->y - sp->unk8 + 0x80;
         s.rot.vz = sp->z;
@@ -131,8 +122,8 @@ s32 func_80143158(Ctrl *p) {
             a.vz = -0x600;
             b.vz = -0xA00;
             a.vy = b.vy = -0x5A00 - ((i + 1) << 10) / 9;
-            func_8006F2D4(&a, &b, D_800EC410.unk0 * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
-            func_8006F2D4(&a, &b, D_800EC410.unk0 * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+            func_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+            func_8006F2D4(&a, &b, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
         }
         break;
     case 2:

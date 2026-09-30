@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct State {
     s16 unk0;
@@ -59,13 +60,8 @@ typedef struct Obj2 {
     s16 unk4A;
 } Obj2;
 
-typedef struct Big {
-    u8 pad0[0x824C];
-    Src *unk824C;
-} Big;
-
 extern State D_80143EF8;
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800AF920;
 extern s16 D_800E6A7E[];
 extern Obj D_80143D70[];
@@ -90,7 +86,7 @@ void func_8013DC68(void) {
 
     st = &D_80143EF8;
     st->unkC = 1;
-    hdr = D_800EC410.unk824C;
+    hdr = D_800EC410.zakoData;
     if (Save_ProgressByte_8009648C(0) == 5) {
         D_800AF920 = 1;
         return;
@@ -102,7 +98,7 @@ void func_8013DC68(void) {
     st->unk2 = 0;
     st->unk8 = 0;
     st->unkD = 0;
-    src = (Src *)((u8 *)D_800EC410.unk824C + hdr->unk8);
+    src = (Src *)((u8 *)D_800EC410.zakoData + hdr->unk8);
     for (; i < 2; i++, o++) {
         func_8013D1F0(i, o, (u8 *)o + 0x74);
         o->unk24 = src[i].unk2;

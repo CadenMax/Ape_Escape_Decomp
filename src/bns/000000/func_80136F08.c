@@ -25,8 +25,8 @@ void func_80136F08(void) {
         D_800EC410.bufIdx ^= 1;
         func_801367F0();
         func_800286EC(i);
-        D_800EC410.db[1].draw[0x18] = 0;
-        D_800EC410.db[0].draw[0x18] = 0;
+        D_800EC410.db[1].draw.isbg = 0;
+        D_800EC410.db[0].draw.isbg = 0;
         do {
             func_8005DF78();
             func_8009BAA8(0x1E, 0x1E, i);
@@ -37,7 +37,7 @@ void func_80136F08(void) {
             func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
             i += 4;
         } while (i < 0x100);
-        D_800EC410.db[1].draw[0x18] = 1;
-        D_800EC410.db[0].draw[0x18] = 1;
+        D_800EC410.db[1].draw.isbg = 1;
+        D_800EC410.db[0].draw.isbg = 1;
     }
 }

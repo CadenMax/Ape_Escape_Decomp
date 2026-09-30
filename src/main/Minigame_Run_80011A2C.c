@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0x20];
@@ -7,16 +8,7 @@ typedef struct {
     u8 pad1[0x18];
 } Struct11A2C;
 
-typedef struct {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u8 pad1[0x16];
-    u8 unk8140;
-    u8 pad2[1];
-    u16 unk8142;
-} StructEC410;
-
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern s8 D_800A85E8_minigameFiles[];
 
 extern u16 *func_800119F4(s32);
@@ -83,6 +75,6 @@ s32 Minigame_Run_80011A2C(s32 arg0) {
     }
     func_800865D4();
     func_80011754();
-    D_800EC410.unk8128 = 3;
+    D_800EC410.gameMode = 3;
     return 0;
 }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 /* Memory-operand forms of gte_ldv3 / gte_stsxy3 (offsets folded into the
  * lwc2/swc2), same idea as gte_ldv0_m / gte_stsxy_m in gte_extra.h */
@@ -45,14 +46,8 @@ typedef struct {
     u32 xy3;
 } PolyG4T;
 
-typedef struct {
-    s32 frame;
-    PolyG4T *prim;
-    u32 *ot;
-} GfxEnv;
-
 extern Trail D_800B8B70;
-extern GfxEnv D_800EC410;
+extern Game D_800EC410;
 extern PolyG4T *D_800EC414;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);

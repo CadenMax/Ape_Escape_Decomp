@@ -1,20 +1,12 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Arg {
     u8 pad0[0x2];
     s16 unk2;
 } Arg;
 
-typedef struct Big {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u8 pad812A[0x4];
-    u16 unk812E;
-    u8 pad8130[0x2];
-    u16 unk8132;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800EC2CC;
 extern u16 D_800E6A7E;
 
@@ -26,7 +18,7 @@ extern void func_80140760(void);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
 s32 func_8013D014(Arg *arg0) {
-    if (D_800EC410.unk8128 == 0x13) {
+    if (D_800EC410.gameMode == 0x13) {
         return 0;
     }
     switch (arg0->unk2) {
@@ -61,7 +53,7 @@ s32 func_8013D014(Arg *arg0) {
         if (func_8009B880() == 0) {
             arg0->unk2 = 5;
             func_80087534();
-            Game_Transition_8005D130(0x12, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(0x12, D_800EC410.room, D_800EC410.entrance);
         }
         break;
     case 5:

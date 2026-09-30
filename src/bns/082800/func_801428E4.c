@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Obj {
     /* 0x000 */ u8 pad00[0x14];
@@ -44,23 +45,6 @@ typedef struct Obj {
     /* 0x13A */ u16 unk13A;
 } Obj;
 
-typedef struct GfxCtx {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ u8 *unk8;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ u8 pad10[0x815A - 0x10];
-    /* 0x815A */ u16 unk815A;
-    /* 0x815C */ u8 pad815C[0x8260 - 0x815C];
-    /* 0x8260 */ s16 unk8260;
-    /* 0x8262 */ s16 unk8262;
-    /* 0x8264 */ s16 unk8264;
-    /* 0x8266 */ s16 pad8266;
-    /* 0x8268 */ s16 unk8268;
-    /* 0x826A */ s16 unk826A;
-    /* 0x826C */ s16 unk826C;
-} GfxCtx;
-
 typedef struct PadInfo {
     u8 pad[0xA1];
     s8 unkA1;
@@ -84,7 +68,7 @@ typedef struct {
 
 extern Obj *D_800B4E84;
 extern Player D_800EC2A0_player;
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern SVECTOR D_800F4BF0[];
 extern MATRIX D_800E7DC0;
 extern MATRIX D_800E9D20;
@@ -217,13 +201,13 @@ void func_801428E4(void) {
         D_800F4BF0[1].vz = 0;
         func_80015524(a, 3);
         Model_ProjectVerts_80016A80(a);
-        Model_Draw_80017CF4(D_800EC410.unk8 + 0x80, &D_800E7DC0, a);
+        Model_Draw_80017CF4((u8 *)D_800EC410.ot + 0x80, &D_800E7DC0, a);
         Matrix_Identity_8004639C(&m);
         m.t[2] = 0x20;
         m.t[1] = -0xC8;
         func_8002FF70(&D_800E9D20, &m, &m);
         func_800161E0(a->unk90, &m, &D_800E7DC0);
-        Model_Draw_80017CF4(D_800EC410.unk8, &D_800E7DC0, a->unk90);
+        Model_Draw_80017CF4(D_800EC410.ot, &D_800E7DC0, a->unk90);
     }
     if (a->unk8E < 5 && D_800E6990_cameraCtl.unk46 != 1) {
         r.vx = a->unk1C + ((RAND() >> 8) + 0xFF80); r.vy = a->unk1E - (RAND() >> 9); r.vz = a->unk20 + ((RAND() >> 8) + 0xFF80);
@@ -255,9 +239,9 @@ void func_801428E4(void) {
                 a->unk8D++;
             }
         } else {
-            d.vx = D_800EC410.unk8268 - D_800EC410.unk8260;
-            d.vy = D_800EC410.unk826A - D_800EC410.unk8262;
-            d.vz = D_800EC410.unk826C - D_800EC410.unk8264;
+            d.vx = D_800EC410.cameraAt.vx - D_800EC410.cameraEye.vx;
+            d.vy = D_800EC410.cameraAt.vy - D_800EC410.cameraEye.vy;
+            d.vz = D_800EC410.cameraAt.vz - D_800EC410.cameraEye.vz;
             func_80030200(&d, &d);
             if ((D_800E5538 & 0x400) && a->unk8C >= 0x1F) {
                 func_80085700(&a->unk1C, &d, 5);

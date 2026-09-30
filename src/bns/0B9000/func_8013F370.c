@@ -1,11 +1,8 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
-typedef struct {
-    s16 vx, vy, vz, pad;
-} SVec;
-
-typedef struct Unk56 {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -13,16 +10,6 @@ typedef struct Unk56 {
     u16 unk18;
     u8 pad1A[0x38 - 0x1A];
 } Unk56;
-
-typedef struct GlobalTable {
-    u8 unk0;
-    u8 pad1[0x8134 - 0x1];
-    u8 unk8134;
-    u8 pad8135[0x8214 - 0x8135];
-    Unk56 *unk8214;
-    u8 pad8218[0x8260 - 0x8218];
-    SVec unk8260;
-} GlobalTable;
 
 typedef struct Ctrl {
     s16 unk0;
@@ -44,13 +31,13 @@ typedef struct {
     s16 a, b, c;
 } St;
 
-extern GlobalTable D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 extern u8 D_800E69C8;
 extern Player D_800EC2A0_player;
 
 extern void func_8013F6BC(s32, St *, s32);
-extern void func_8006F2D4(SVec *, SVec *, s32);
+extern void func_8006F2D4(SVECTOR *, SVECTOR *, s32);
 extern s32 func_80046638(s32, s32, s32);
 extern s16 func_800879B8(s32, s32);
 extern void func_80087C0C(s32, s32, s32, void *);
@@ -59,11 +46,11 @@ extern void Sound_StopSE_80088144(s32, s32);
 s32 func_8013F370(Ctrl *p) {
     Unk56 *sp;
     St st;
-    SVec v0;
-    SVec v1;
+    SVECTOR v0;
+    SVECTOR v1;
     s16 i;
 
-    sp = &D_800EC410.unk8214[p->unk4];
+    sp = &D_800EC410.roomObjs[p->unk4];
     sp->unk18 |= 0x8000;
     st.x = sp->unk0;
     st.y = sp->unk2 + 0x100;
@@ -79,11 +66,11 @@ s32 func_8013F370(Ctrl *p) {
         v1.vx = sp->unk0 + p->unkA;
         v1.vy = sp->unk2 - ((p->unkC - 0x100) * i) / 6;
         v1.vz = sp->unk4;
-        func_8006F2D4(&v0, &v1, D_800EC410.unk0 * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
-        func_8006F2D4(&v0, &v1, D_800EC410.unk0 * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+        func_8006F2D4(&v0, &v1, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
+        func_8006F2D4(&v0, &v1, (u8)D_800EC410.frame * ((u16)(D_800AE9D0 = D_800AE9D0 * 5 + 1) >> 8));
     }
-    if (D_800EC410.unk8134 == 0x18 || D_800E69C8 == 1) {
-        v0 = D_800EC410.unk8260;
+    if (D_800EC410.exitReason.b == 0x18 || D_800E69C8 == 1) {
+        v0 = D_800EC410.cameraEye;
     } else {
         v0.vx = D_800EC2A0_player.posX;
         v0.vy = D_800EC2A0_player.posY;

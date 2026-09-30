@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     u16 unk0;
@@ -18,22 +19,11 @@ typedef struct {
     s32 unk160;
 } UnkE53E0;
 
-typedef struct {
-    u8 unk0[0x4078];
-} UnkElem;
-
-typedef struct {
-    u8 pad0[0xC];
-    s32 unkC;
-    u8 pad10[0x70];
-    UnkElem unk80[1];
-} UnkEC410;
-
 extern Player D_800EC2A0_player;
 extern UnkF4EA0 D_800F4EA0;
 extern UnkE53E0 D_800E53E0;
 extern s32 D_800EC2D4;
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E7DC0[1];
 
 extern void func_80014D90();
@@ -70,6 +60,6 @@ void func_80142808(void) {
     func_80014770(0x400, D_800EC2A0_player.boneMats);
     func_80015524(&D_800EC2A0_player, 7);
     Model_ProjectVerts_80016A80(&D_800EC2A0_player);
-    Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800EC2A0_player);
+    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC2A0_player);
     D_800EC2A0_player.flags = 0;
 }

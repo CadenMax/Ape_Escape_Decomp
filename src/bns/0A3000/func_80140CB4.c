@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Arg0 {
     s16 unk0;
@@ -16,7 +17,7 @@ typedef struct Arg0 {
     s16 unk16;
 } Arg0;
 
-typedef struct ObjB {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -35,7 +36,7 @@ typedef struct ObjB {
     s16 unk2A[7];
 } ObjB;
 
-typedef struct Node {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -50,17 +51,7 @@ typedef struct Node {
     s16 unk16;
 } Node;
 
-typedef struct Bss {
-    u8 pad0[0x8214];
-    ObjB *unk8214;
-    s32 unk8218;
-    s32 unk821C;
-    s32 unk8220;
-    s32 unk8224;
-    Node *unk8228;
-} Bss;
-
-extern Bss D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern s16 func_800879B8(s32, s32);
@@ -74,13 +65,13 @@ s32 func_80140CB4(Arg0 *arg0) {
     s32 c;
 
     val = 0;
-    obj = &D_800EC410.unk8214[arg0->unk4];
+    obj = &D_800EC410.roomObjs[arg0->unk4];
     if (arg0->unk8 >= 0) {
-        n = &D_800EC410.unk8228[arg0->unk8];
+        n = &D_800EC410.spawnEntries[arg0->unk8];
         val = n->unk16;
     }
     if (arg0->unkA >= 0) {
-        n = &D_800EC410.unk8228[arg0->unkA];
+        n = &D_800EC410.spawnEntries[arg0->unkA];
         val -= n->unk16;
     }
     c = arg0->unkC;

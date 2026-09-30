@@ -1,16 +1,10 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct UnkB {
     u8 unk00[0x16];
     s16 unk16;
 } UnkB;
-
-typedef struct UnkRoot {
-    u8 unk0000[0x8158];
-    u16 unk8158;
-    u8 unk815A[0xCE];
-    UnkB *unk8228;
-} UnkRoot;
 
 typedef struct Actor {
     u8 unk00[2];
@@ -20,7 +14,7 @@ typedef struct Actor {
     s16 unk0A;
 } Actor;
 
-extern UnkRoot D_800EC410;
+extern Game D_800EC410;
 extern void func_8004BD2C(void);
 
 s32 func_8013DEB4(Actor *p) {
@@ -28,7 +22,7 @@ s32 func_8013DEB4(Actor *p) {
 
     switch (p->unk02) {
     case 0:
-        e = (UnkB *)((u8 *)D_800EC410.unk8228 + p->unk08 * 0x18);
+        e = (UnkB *)((u8 *)D_800EC410.spawnEntries + p->unk08 * 0x18);
         if (e->unk16 >= p->unk0A) {
             if (D_800EC410.unk8158 == 8) {
                 p->unk02 = 1;

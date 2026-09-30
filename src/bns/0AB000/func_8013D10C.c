@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Header {
     s32 unk0;
@@ -12,17 +13,12 @@ typedef struct Elem {
     s32 unk1C;
 } Elem;
 
-typedef struct Big {
-    u8 pad[0x824C];
-    Header *unk824C;
-} Big;
-
 typedef struct Obj {
     u8 pad[0x18];
     void *unk18;
 } Obj;
 
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern u8 *D_80140870[];
 extern u16 *D_80140898[];
 extern void func_80015BC0(Obj *, void *);
@@ -34,11 +30,11 @@ void func_8013D10C(s32 arg0, Obj *arg1, void **arg2) {
     u8 *q;
     u8 *base;
 
-    h = D_800EC410.unk824C;
+    h = D_800EC410.zakoData;
     base = (u8 *)h + h->unk8;
     D_80140870[arg0] = (u8 *)h + ((Elem *)(base + (arg0 * 0x20)))->unk18;
     e = (Elem *)(base + (arg0 * 0x20));
-    D_80140898[arg0] = p = (u16 *)((u8 *)D_800EC410.unk824C + e->unk1C);
+    D_80140898[arg0] = p = (u16 *)((u8 *)D_800EC410.zakoData + e->unk1C);
     q = (u8 *)p + 4;
     *arg2 = q;
     arg1->unk18 = q + (*p * 4);

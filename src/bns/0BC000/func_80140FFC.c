@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Obj {
     /* 0x00 */ u8 pad00[0x24];
@@ -52,10 +53,6 @@ typedef struct State {
     u8 unk8;
 } State;
 
-typedef struct Gfx {
-    s32 unk0;
-} Gfx;
-
 extern Obj D_80142338;
 extern State D_80142320;
 extern u8 D_80142321;
@@ -63,7 +60,7 @@ extern u8 D_80142322;
 extern u8 D_80142323;
 extern SVECTOR D_80142318;
 extern Player D_800EC2A0_player;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 extern u8 D_80141F88[];
 
@@ -133,9 +130,9 @@ void func_80140FFC(void) {
     v10.vz = D_800EC2A0_player.posZ - D_80142318.vz;
     dist = func_800303E0(func_80030200(&v10, &v10));
     if ((D_80142320.state >= 0x16 && D_80142320.state < 0x19) || (o->unk7C == 0 && D_80142320.unk8 == 0)) {
-        if ((D_800EC410.unk0 & 3) == 0) {
+        if ((D_800EC410.frame & 3) == 0) {
             Effect_SpawnFrom_8006974C(0xD0, &D_80142318, D_80141F88, 0);
-        } else if ((D_800EC410.unk0 & 3) == 2) {
+        } else if ((D_800EC410.frame & 3) == 2) {
             Effect_SpawnFrom_8006974C(0xD1, &D_80142318, D_80141F88, 0);
         }
     }

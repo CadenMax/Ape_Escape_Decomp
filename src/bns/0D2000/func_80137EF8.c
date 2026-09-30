@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -16,20 +17,6 @@ typedef struct {
 } DrMode;
 
 typedef struct {
-    u32 ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
-
-typedef struct {
     s16 active;
     s16 id;
     void *ptr;
@@ -42,7 +29,7 @@ extern s16 D_801391BC;
 extern s16 D_801391BE;
 extern u8 D_80139200[];
 extern Slot D_80139368[];
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern u8 *D_800EC414;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
@@ -80,7 +67,7 @@ s32 func_80137EF8(void) {
             s->h = 0x1E;
             slot = &D_80139368[i * 8 + j];
             if (slot->active == 0) {
-                s->u0 = (D_800EC410.unk0 & 1) * 32 + 0x40;
+                s->u0 = (D_800EC410.frame & 1) * 32 + 0x40;
                 s->v0 = 0x3C;
             } else {
                 switch (slot->id) {
@@ -114,14 +101,14 @@ s32 func_80137EF8(void) {
                     break;
                 }
             }
-            addp(D_800EC410.buf[D_800EC410.bufIdx].ot, p);
+            addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
             p += sizeof(Sprt);
         }
     }
 done:
     p[3] = 1;
     ((DrMode *)p)->code = 0xE1000287;
-    addp(D_800EC410.buf[D_800EC410.bufIdx].ot, p);
+    addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
     p += sizeof(DrMode);
     if (D_801391BE == 0) {
         s = (Sprt *)p;
@@ -134,7 +121,7 @@ done:
         s->h = 0x30;
         s->u0 = 0;
         s->v0 = 0x80;
-        addp(D_800EC410.buf[D_800EC410.bufIdx].ot, p);
+        addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
         p += sizeof(Sprt);
     }
     if (D_801391BA > 0) {
@@ -148,7 +135,7 @@ done:
         s->h = 0x10;
         s->u0 = 0;
         s->v0 = 0x40;
-        addp(D_800EC410.buf[D_800EC410.bufIdx].ot, p);
+        addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
         p += sizeof(Sprt);
     }
     if (D_80139200[D_801391BA] < D_801391BC) {
@@ -162,12 +149,12 @@ done:
         s->h = 0x10;
         s->u0 = 0;
         s->v0 = 0x30;
-        addp(D_800EC410.buf[D_800EC410.bufIdx].ot, p);
+        addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
         p += sizeof(Sprt);
     }
     p[3] = 1;
     ((DrMode *)p)->code = 0xE1000207;
-    addp(D_800EC410.buf[D_800EC410.bufIdx].ot, p);
+    addp(D_800EC410.db[D_800EC410.bufIdx].ot, p);
     p += sizeof(DrMode);
     D_800EC410.prim = p;
     return 0;

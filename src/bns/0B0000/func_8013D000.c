@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct AnimHdr {
     /* 0x00 */ s8 pad0[8];
@@ -16,12 +17,7 @@ typedef struct AnimTarget {
     /* 0x18 */ u32 *unk18;
 } AnimTarget;
 
-typedef struct UnkEC410 {
-    /* 0x0000 */ u8 pad0[0x824C];
-    /* 0x824C */ AnimHdr *unk824C;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern void *D_80144410[];
 extern u16 *D_80144438[];
 
@@ -33,10 +29,10 @@ void func_8013D000(s32 idx, AnimTarget *arg1, u32 **arg2) {
     u16 *p;
     u32 *q;
 
-    tbl = (AnimEntry *)((u8 *)D_800EC410.unk824C + D_800EC410.unk824C->unk8);
-    D_80144410[idx] = (void *)((u8 *)D_800EC410.unk824C + tbl[idx].unk18);
+    tbl = (AnimEntry *)((u8 *)D_800EC410.zakoData + ((AnimHdr *)D_800EC410.zakoData)->unk8);
+    D_80144410[idx] = (void *)((u8 *)D_800EC410.zakoData + tbl[idx].unk18);
     dst = &D_80144438[idx];
-    p = (u16 *)((u8 *)D_800EC410.unk824C + tbl[idx].unk1C);
+    p = (u16 *)((u8 *)D_800EC410.zakoData + tbl[idx].unk1C);
     q = (u32 *)(p + 2);
     *dst = p;
     *arg2 = q;

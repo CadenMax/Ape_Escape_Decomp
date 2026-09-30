@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Ctl {
     s16 unk0;
@@ -11,7 +12,7 @@ typedef struct Ctl {
     s16 unkC;
 } Ctl;
 
-typedef struct Ent {
+typedef struct RoomObj {
     s16 unk0[4];
     s16 unk8;
     s16 unkA;
@@ -24,22 +25,13 @@ typedef struct Ent {
     s16 unk36;
 } Ent;
 
-typedef struct Ent2 {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4[10];
 } Ent2;
 
-typedef struct Glob {
-    s8 unk0[0x8100];
-    s32 unk8100;
-    s8 unk8104[0x110];
-    Ent *unk8214;
-    s8 unk8218[0x10];
-    Ent2 *unk8228;
-} Glob;
-
-extern Glob D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -51,11 +43,11 @@ s32 func_801421E4(Ctl *arg0) {
     Ent *e;
     Ent2 *p;
 
-    e = &D_800EC410.unk8214[arg0->unk4];
+    e = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         if (arg0->unk8 >= 0) {
-            p = &D_800EC410.unk8228[arg0->unk8];
+            p = &D_800EC410.spawnEntries[arg0->unk8];
             if (p->unk2 == 1) {
                 arg0->unk2 = 1;
                 arg0->unk6 = 0;

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0xA];
@@ -36,19 +37,12 @@ typedef struct {
     u16 x, y, z, pad;
 } Off;
 
-typedef struct {
-    u8 pad[0x812E];
-    u16 unk812E;
-    u16 pad8130;
-    u16 unk8132;
-} Main;
-
 extern State D_80142320;
 extern Obj D_80142338;
 extern Player D_800EC2A0_player;
 extern Off D_801422F8[];
 extern u8 D_80142250[];
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800E6A7E;
 
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -116,7 +110,7 @@ void func_8013EA9C(Cam *c) {
     if (D_80142320.unk9 == 0) {
         D_80142320.unkC++;
         if (D_80142320.unkA == 0xFFD3) {
-            Game_Transition_8005D130(0x1D, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(0x1D, D_800EC410.room, D_800EC410.entrance);
         } else if (D_80142320.unkA == 0xFFD5) {
             D_800E6A7E = 1;
         } else if (D_80142320.unkA == 0xFFDF) {

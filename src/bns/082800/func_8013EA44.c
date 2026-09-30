@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -12,7 +13,7 @@ typedef struct {
     s16 unkE;
 } Arg8013EA44;
 
-typedef struct {
+typedef struct RoomObj {
     u8 pad0[0xE];
     s16 unkE;
     u8 pad10[0x8];
@@ -23,20 +24,13 @@ typedef struct {
     s16 unk36;
 } EntA;
 
-typedef struct {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x14];
 } EntB;
 
-typedef struct {
-    u8 pad0[0x8214];
-    EntA *unk8214;
-    u8 pad8218[0x10];
-    EntB *unk8228;
-} BigThing;
-
-extern BigThing D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void func_8013ED24(EntA *);
@@ -49,7 +43,7 @@ s32 func_8013EA44(Arg8013EA44 *arg0) {
     s32 idx;
     s32 temp;
 
-    ent = &D_800EC410.unk8214[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->unk4];
     idx = ent->unkE;
     ent->unk18 = (ent->unk18 & 0xFFF0) | 1;
     if (idx >= 0) {
@@ -60,7 +54,7 @@ s32 func_8013EA44(Arg8013EA44 *arg0) {
     if (temp < 0) {
         goto fail;
     }
-    ent2 = &D_800EC410.unk8228[temp];
+    ent2 = &D_800EC410.spawnEntries[temp];
     if (ent2->unk2 != 1) {
         goto fail;
     }

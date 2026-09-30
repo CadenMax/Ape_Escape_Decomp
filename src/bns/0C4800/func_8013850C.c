@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -10,13 +11,7 @@ typedef struct {
     u16 clut, w, h;
 } Packet;
 
-typedef struct {
-    s32 unk0;
-    Packet *prim;
-    u32 *ot;
-} GfxState;
-
-extern GfxState D_800EC410;
+extern Game D_800EC410;
 typedef struct {
     u16 clut;
 } SparkState;

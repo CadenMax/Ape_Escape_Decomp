@@ -1,11 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Unk800EC410 {
-    u8 pad[0x8100];
-    u32 unk8100;
-} Unk800EC410;
-
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E78A4_zakoMask;
 
 extern void func_80059B28(void);

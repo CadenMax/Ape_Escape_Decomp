@@ -1,20 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u8 pad812A[2];
-    u16 unk812C;
-    u8 pad812E[0x8136 - 0x812E];
-    u16 unk8136;
-    u8 pad8138[0x816E - 0x8138];
-    s16 unk816E;
-    u8 pad8170[0x818E - 0x8170];
-    s16 unk818E;
-    s16 unk8190;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern s32 Save_ProgressByte_8009648C(s32);
 
 // True once enough monkeys are caught: +0x816E (caught) against +0x8190 (the
@@ -22,19 +9,19 @@ extern s32 Save_ProgressByte_8009648C(s32);
 // +0x8136 elsewhere; levels 0x11, 0x16 and 0x18..0x1D also need a story flag
 // (Save_ProgressByte_8009648C(n) == 5).
 s32 Stage_CaptureGoalMet_80097B40(void) {
-    UnkEC410 *g = &D_800EC410;
-    UnkEC410 *h;
+    Game *g = &D_800EC410;
+    Game *h;
     u16 n;
 
-    if (g->unk8128 == 0x13) {
-        return g->unk816E >= g->unk8190;
+    if (g->gameMode == 0x13) {
+        return g->monkeysCaught >= g->monkeysToCatch;
     }
-    switch (g->unk812C) {
+    switch (g->level) {
     case 0x16:
         if (Save_ProgressByte_8009648C(0) != 5) {
             return 0;
         }
-        if (g->unk816E >= g->unk8190) {
+        if (g->monkeysCaught >= g->monkeysToCatch) {
             goto yes;
         }
         return 0;
@@ -42,7 +29,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
         if (Save_ProgressByte_8009648C(1) != 5) {
             return 0;
         }
-        if (g->unk816E >= g->unk8190) {
+        if (g->monkeysCaught >= g->monkeysToCatch) {
             goto yes;
         }
         return 0;
@@ -55,7 +42,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
         if (Save_ProgressByte_8009648C(3) != 5) {
             return 0;
         }
-        if (D_800EC410.unk816E >= D_800EC410.unk8190) {
+        if (D_800EC410.monkeysCaught >= D_800EC410.monkeysToCatch) {
         yes:
             return 1;
         }
@@ -63,13 +50,13 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
     }
     h = &D_800EC410;
     n = h->unk8136;
-    if (n == 0 && h->unk816E >= h->unk8190) {
+    if (n == 0 && h->monkeysCaught >= h->monkeysToCatch) {
         goto yes;
     }
-    if (n == 1 && h->unk816E >= h->unk818E) {
+    if (n == 1 && h->monkeysCaught >= h->unk818E) {
         goto yes;
     }
-    if (n == 2 && h->unk816E >= h->unk818E) {
+    if (n == 2 && h->monkeysCaught >= h->unk818E) {
         goto yes;
     }
     return 0;

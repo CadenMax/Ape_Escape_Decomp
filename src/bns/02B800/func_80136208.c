@@ -99,8 +99,8 @@ s32 func_80136208(void) {
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
     D_800EC410.bufIdx = 0;
-    func_80028F1C(D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
     func_8002E540(0);
     D_80136E30 = 0;
     func_80136C94();
@@ -166,8 +166,8 @@ s32 func_80136208(void) {
         func_800286EC(0);
         func_8002E540(0);
         D_800EC410.frame++;
-        func_80028F1C(D_800EC410.db[D_800EC410.bufIdx].disp);
-        func_80028D50(D_800EC410.db[D_800EC410.bufIdx].draw);
+        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
         func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
         n = D_80137010.steps;
@@ -191,8 +191,8 @@ s32 func_80136208(void) {
     func_80028870(&r, 0, 0, 0);
     func_800286EC(0);
     func_8005D00C();
-    func_80028F1C(D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
     func_8002E540(0);
     return 0;
 }

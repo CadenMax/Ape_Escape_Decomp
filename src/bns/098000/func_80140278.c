@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Arg {
     u8 pad0[0x2];
@@ -9,12 +10,7 @@ typedef struct Arg {
     s16 unkE;
 } Arg;
 
-typedef struct Big {
-    u8 pad0[0x8128];
-    u16 unk8128;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800EC2CC;
 
 extern void func_80086488(s32, s32);
@@ -24,7 +20,7 @@ extern s32 func_8009B880(void);
 extern void func_8009B890(s32);
 
 s32 func_80140278(Arg *arg0) {
-    if (D_800EC410.unk8128 == 0x13) {
+    if (D_800EC410.gameMode == 0x13) {
         return 0;
     }
     switch (arg0->unk2) {

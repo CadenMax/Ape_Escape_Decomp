@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "monkey.h"
+#include "game.h"
 
 typedef struct {
     u32 unk0;
@@ -27,22 +28,12 @@ typedef struct {
     s32 unk1C;
 } Hdr;
 
-typedef struct {
-    u8 pad0[0x812E];
-    u16 unk812E;
-    u8 pad8130[0x81BC - 0x8130];
-    s32 unk81BC;
-    s32 unk81C0;
-    u8 pad81C4[0x8248 - 0x81C4];
-    s32 unk8248;
-} Gfx;
-
 extern Monkey *D_800B4DC8_curMonkey;
 extern Entry18 *D_800B4DC0;
 extern Entry88 *D_800B4DB0;
 extern Hdr *D_800B4DD4;
 extern StateInfo D_800AEA20_monkeyActionInfo[];
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern u32 D_800AEC40;
 extern u16 D_800AEC3A;
 
@@ -345,11 +336,11 @@ void Monkey_Think_800412D0(void) {
         }
     }
     if (D_800B4DC8_curMonkey->action == 50 || D_800B4DC8_curMonkey->action == 51 || D_800B4DC8_curMonkey->action == 52) {
-        D_800B4DC8_curMonkey->animData = D_800EC410.unk81C0;
-        D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410.unk8248 + D_800B4DD4->unk1C);
-    } else if (D_800B4DC8_curMonkey->animData != D_800EC410.unk81BC) {
-        D_800B4DC8_curMonkey->animData = D_800EC410.unk81BC;
-        D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410.unk8248 + D_800B4DD4->unk18);
+        D_800B4DC8_curMonkey->animData = D_800EC410.monkeyAnimB;
+        D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410.monkeyData + D_800B4DD4->unk1C);
+    } else if (D_800B4DC8_curMonkey->animData != D_800EC410.monkeyAnimA) {
+        D_800B4DC8_curMonkey->animData = D_800EC410.monkeyAnimA;
+        D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410.monkeyData + D_800B4DD4->unk18);
         func_800331D0();
     }
     if (D_800B4DC8_curMonkey->unk79 == 1 && D_800B4DB0[D_800B4DC8_curMonkey->id].unk4 == 0) {
@@ -446,7 +437,7 @@ void Monkey_Think_800412D0(void) {
         }
     }
 skip:
-    if (D_800EC410.unk812E == 0x46 && D_800B4DC8_curMonkey->unk8E < 0) {
+    if (D_800EC410.room == 0x46 && D_800B4DC8_curMonkey->unk8E < 0) {
         func_8005B8A0(10, 0, 0);
         D_800B4DC8_curMonkey->state = 2;
         Monkeys_SelectNearest_800426E4();

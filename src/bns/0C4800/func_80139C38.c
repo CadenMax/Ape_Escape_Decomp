@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 
 
@@ -38,12 +39,12 @@ typedef struct {
     s32 unk10;
     u8 pad14[0x22 - 0x14];
     s16 unk22;
-} Game;
+} Struct8013F420;
 
 extern Pad D_8013FC38[];
 extern Player D_8013FDB0[];
-extern Game D_8013F420;
-extern s32 D_800EC410;
+extern Struct8013F420 D_8013F420;
+extern Game D_800EC410;
 
 extern void func_8013AEA4(s32);
 extern void func_8013B000(s32);
@@ -102,7 +103,7 @@ void func_80139C38(void) {
         if (pl->timer == 0 || (pl->timer & 1)) {
             func_8013AF54(pl);
         }
-        if (e->unk26 >= 0x79 && !(D_800EC410 & 3)) {
+        if (e->unk26 >= 0x79 && !(D_800EC410.frame & 3)) {
             switch (pl->mode) {
             case 0:
                 func_801396AC(&pl->x, &e->unk1C, i + 1);

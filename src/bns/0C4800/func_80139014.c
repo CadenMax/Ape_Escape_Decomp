@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -14,13 +15,7 @@ typedef struct {
     s16 x, y, w, h;
 } Tile;
 
-typedef struct {
-    u32 flags;
-    void *prim;
-    u32 *ot;
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 
 void *func_80139014(s32 x, s32 y, s32 w, s32 h) {
     void *p = D_800EC410.prim;

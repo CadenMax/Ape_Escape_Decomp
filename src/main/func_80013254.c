@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 
 typedef union {
@@ -60,13 +61,6 @@ typedef struct {
     u8 unk3;
     u8 pad4[0x1E];
 } PadBuf;
-
-typedef struct {
-    u8 pad0[0x812E];
-    u16 unk812E;
-    u8 pad8130[2];
-    u16 unk8132;
-} Game;
 
 extern Pad D_800E53E0;
 extern PadBuf D_800E5390[2];
@@ -158,7 +152,7 @@ void func_80013254(s32 arg0) {
     if (D_800A8B38_demoPlaying != 0) {
         r = Demo_NextInput_80013120();
         if (r != 0) {
-            Game_Transition_8005D130(r, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(r, D_800EC410.room, D_800EC410.entrance);
         }
     }
     pb = &D_800E53B2;

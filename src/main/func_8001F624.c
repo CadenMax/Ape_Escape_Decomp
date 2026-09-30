@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 /* Memory-operand forms (offsets folded into the lwc2/swc2), gte_extra.h style */
 #define gte_ldv2_m( r0 ) __asm__ volatile (                     \
@@ -62,13 +63,7 @@ typedef struct {
     u16 pad3;
 } PolyFT4;
 
-typedef struct {
-    s32 frame;
-    PolyFT4 *prim;
-    u32 *ot;
-} GfxEnv;
-
-extern GfxEnv D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);

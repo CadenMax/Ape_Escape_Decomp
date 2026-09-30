@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Actor {
     s16 unk0;
@@ -13,7 +14,7 @@ typedef struct Actor {
     s16 unk12;
 } Actor;
 
-typedef struct Obj {
+typedef struct RoomObj {
     u8 unk0[0x18];
     u16 unk18;
     u8 unk1A[0x18];
@@ -21,12 +22,7 @@ typedef struct Obj {
     u8 unk34[4];
 } Obj;
 
-typedef struct Big {
-    u8 pad[0x8214];
-    Obj *ptr;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern void Sound_PlaySEAt_80087AF8(s32, Obj *);
 
@@ -38,7 +34,7 @@ s32 func_801416D8(Actor *arg0) {
 
     idx = arg0->index;
     state = arg0->state;
-    obj = D_800EC410.ptr + idx;
+    obj = D_800EC410.roomObjs + idx;
     switch (state) {
     case 0:
         if (D_800EC2F8 == idx) {

@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 unk0[0x8140];
-    u8 unk8140;
-} Struct800EC410;
+#include "game.h"
 
 typedef struct {
     u8 unk0[0x148];
@@ -13,7 +9,7 @@ typedef struct {
     u8 unk14B;
 } Struct800E53E0;
 
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Struct800E53E0 D_800E53E0;
 extern s32 func_8002B54C(s32);
 

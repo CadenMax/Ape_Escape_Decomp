@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 tag;
@@ -15,16 +16,7 @@ typedef struct {
     u8 unk8[0x4070];
 } OtBuf8013;
 
-typedef struct {
-    s32 unk0;
-    Prim8013 *unk4;
-    s32 unk8;
-    s32 unkC;
-    u8 unk10[0x70];
-    OtBuf8013 unk80[2];
-} Ctx8013;
-
-extern Ctx8013 D_800EC410;
+extern Game D_800EC410;
 
 void func_8013D058(void) {
     Prim8013 *p;
@@ -33,15 +25,15 @@ void func_8013D058(void) {
     s32 g;
     s32 f;
 
-    f = D_800EC410.unk0;
+    f = D_800EC410.frame;
     t = f & 0x1F;
     g = f & 8;
     if (t >= 0x10) {
         t = 0x1F - t;
     }
     t = (t << 3) + 0x60;
-    p = D_800EC410.unk4;
-    ot = &D_800EC410.unk80[D_800EC410.unkC];
+    p = D_800EC410.prim;
+    ot = (OtBuf8013 *)D_800EC410.db[D_800EC410.bufIdx].ot;
     ((u8 *)p)[3] = 5;
     p->unk4 = 0xE100021B;
     p->unk8 = (t << 16) | (t << 8) | t | 0x66000000;
@@ -50,5 +42,5 @@ void func_8013D058(void) {
     p->unk10 = (g << 10) | 0x7CED00A0;
     p->tag = (p->tag & 0xFF000000) | (ot->unk4 & 0xFFFFFF);
     ot->unk4 = (ot->unk4 & 0xFF000000) | ((u32)p & 0xFFFFFF);
-    D_800EC410.unk4 = p + 1;
+    D_800EC410.prim = p + 1;
 }

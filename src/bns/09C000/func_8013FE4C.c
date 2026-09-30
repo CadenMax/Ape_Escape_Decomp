@@ -1,17 +1,13 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct {
     u16 x, y, z;
     s16 rx, ry, rz;
     u8 padC[4];
 } Node;
-
-typedef struct {
-    u8 pad0[0x821C];
-    Node *unk821C;
-} Main;
 
 typedef struct {
     u16 unk0;
@@ -39,7 +35,7 @@ typedef struct {
     s16 unk36;
 } Obj;
 
-extern Main D_800EC410;
+extern Game D_800EC410;
 extern Base D_800E7940;
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
@@ -70,7 +66,7 @@ s32 func_8013FE4C(Obj *o) {
     if (o->unk22 < 0) {
         return 0;
     }
-    t = &D_800EC410.unk821C[o->unk22];
+    t = &((Node *)D_800EC410.pathNodes)[o->unk22];
     x = t->x + D_800E7940.unk0;
     y = t->y + D_800E7940.unk8;
     z = t->z + D_800E7940.unk4;

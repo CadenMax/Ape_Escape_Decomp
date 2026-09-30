@@ -96,8 +96,8 @@ s32 Boot_Main_80136000(void) {
     func_80028900(&r, 0, 0, 0);
     func_800286EC(0);
     func_8005D00C();
-    func_80028F1C(D_800EC410.db[D_800EC410.bufIdx].disp);
-    func_80028D50(D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
     Load_StartTable_80011104(0, 0xC);
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();

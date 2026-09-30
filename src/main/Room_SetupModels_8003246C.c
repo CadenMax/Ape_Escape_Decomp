@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct {
     u16 w;
@@ -32,18 +33,7 @@ typedef struct {
     u16 unk4;
 } UnkEntry;
 
-typedef struct {
-    u8 pad0[0x819C];
-    u32 *unk819C;
-    MapHdr *unk81A0;
-    u8 pad81A4[0x822C - 0x81A4];
-    u8 *unk822C;
-    Inst *unk8230;
-    u8 pad8234[0x8288 - 0x8234];
-    s32 unk8288;
-} D_800EC410_t;
-
-extern D_800EC410_t D_800EC410;
+extern Game D_800EC410;
 extern Map D_800EC060;
 extern RoomModel *D_800B4E24;
 extern MATRIX D_800E79C0[];
@@ -66,21 +56,21 @@ s32 Room_SetupModels_8003246C(void) {
     RoomModel *o;
     s32 x, y, z;
 
-    D_800EC060.w = D_800EC410.unk81A0->w;
-    D_800EC060.h = D_800EC410.unk81A0->h;
-    if (!(*D_800EC410.unk819C & 2)) {
-        D_800EC060.n = D_800EC410.unk81A0->n;
-        D_800EC060.p8 = D_800EC410.unk81A0->data;
-        D_800EC060.pC = &D_800EC410.unk81A0->data[D_800EC060.w * D_800EC060.h];
-        D_800EC060.p10 = &D_800EC410.unk81A0->data[D_800EC060.w * D_800EC060.h] + D_800EC060.n;
+    D_800EC060.w = ((MapHdr *)D_800EC410.roomMap)->w;
+    D_800EC060.h = ((MapHdr *)D_800EC410.roomMap)->h;
+    if (!(*(u32 *)D_800EC410.levelHeader & 2)) {
+        D_800EC060.n = ((MapHdr *)D_800EC410.roomMap)->n;
+        D_800EC060.p8 = ((MapHdr *)D_800EC410.roomMap)->data;
+        D_800EC060.pC = &((MapHdr *)D_800EC410.roomMap)->data[D_800EC060.w * D_800EC060.h];
+        D_800EC060.p10 = &((MapHdr *)D_800EC410.roomMap)->data[D_800EC060.w * D_800EC060.h] + D_800EC060.n;
         D_800EC060.p14 = D_800EC060.p10 + D_800EC060.w * D_800EC060.h * 2;
     }
-    D_800B4E24 = (o = func_8008C298(D_800EC410.unk8288 << 5));
-    for (i = cnt = 0; i < D_800EC410.unk8288; i++) {
-        func_80015C54(&D_800B4E24[i], D_800EC410.unk822C + ((UnkEntry *)(D_800EC410.unk822C + D_800EC410.unk8230[i].model * 4))->unk4 * 4);
-        x = D_800B4E24[i].posX = D_800EC410.unk8230[i].x;
-        y = D_800B4E24[i].posY = D_800EC410.unk8230[i].y;
-        z = D_800B4E24[i].posZ = D_800EC410.unk8230[i].z;
+    D_800B4E24 = (o = func_8008C298(D_800EC410.modelCount << 5));
+    for (i = cnt = 0; i < D_800EC410.modelCount; i++) {
+        func_80015C54(&D_800B4E24[i], (u8 *)D_800EC410.modelTable + ((UnkEntry *)((u8 *)D_800EC410.modelTable + ((Inst *)D_800EC410.modelPlacements)[i].model * 4))->unk4 * 4);
+        x = D_800B4E24[i].posX = ((Inst *)D_800EC410.modelPlacements)[i].x;
+        y = D_800B4E24[i].posY = ((Inst *)D_800EC410.modelPlacements)[i].y;
+        z = D_800B4E24[i].posZ = ((Inst *)D_800EC410.modelPlacements)[i].z;
         switch (*D_800B4E24[i].model & 0xFF) {
         case 4:
         case 5:
@@ -91,11 +81,11 @@ s32 Room_SetupModels_8003246C(void) {
             break;
         }
         if ((*D_800B4E24[i].model & 0xF) != 3) {
-            D_800B4E24[i].mtx = D_800EC410.unk8230[i].unk2;
+            D_800B4E24[i].mtx = ((Inst *)D_800EC410.modelPlacements)[i].unk2;
         } else {
             D_800B4E24[i].mtx = (s32)&D_800E79C0[cnt];
             Matrix_Identity_8004639C(&D_800E79C0[cnt]);
-            func_800308B0(D_800EC410.unk8230[i].unk2, &D_800E79C0[cnt]);
+            func_800308B0(((Inst *)D_800EC410.modelPlacements)[i].unk2, &D_800E79C0[cnt]);
             if (++cnt > 0x20) {
                 func_800A3800(D_800A49C0);
                 func_800A37E0(1);

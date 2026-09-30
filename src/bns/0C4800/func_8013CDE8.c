@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void func_80030E80(MATRIX *m, VECTOR *v);
@@ -7,7 +8,7 @@ extern void func_8001610C(void *a, MATRIX *m, void *c);
 extern void func_80017F1C(s32 a, void *b, void *c, s32 d);
 extern void func_8002FCE0(SVECTOR *r, MATRIX *m);
 
-extern s32 D_800EC410[];
+extern Game D_800EC410;
 extern s8 D_8013FC38[];
 extern u8 D_80140260[];
 extern u8 D_800E7DC0[];
@@ -20,10 +21,10 @@ void func_8013CDE8(void) {
     SVECTOR sp60;
     s32 t;
 
-    if ((u32)D_800EC410[0] < 0x781) {
+    if (D_800EC410.frame < 0x781) {
         Matrix_Identity_8004639C(&sp10);
         sp10.t[0] = -0x30;
-        t = D_800EC410[0];
+        t = D_800EC410.frame;
         if ((u32)t < 0x680) {
             sp10.t[1] = 0x50;
         } else {
@@ -36,7 +37,7 @@ void func_8013CDE8(void) {
         func_80030E80(&sp10, &sp50);
         func_8002FF70(&sp10, &D_800E7980_viewMatrix, &sp10);
         func_8001610C(D_80140260, &sp10, D_800E7DC0);
-        func_80017F1C(D_800EC410[2] + 0x100, D_800E7DC0, D_80140260, 0);
+        func_80017F1C((s32)D_800EC410.ot + 0x100, D_800E7DC0, D_80140260, 0);
 
         Matrix_Identity_8004639C(&sp30);
         sp60.vz = 0;
@@ -46,11 +47,11 @@ void func_8013CDE8(void) {
         func_8002FCE0(&sp60, &sp30);
         func_8002FF70(&sp10, &sp30, &sp30);
         func_8001610C(D_80140260 - 0x20, &sp30, D_800E7DC0);
-        func_80017F1C(D_800EC410[2], D_800E7DC0, D_80140260 - 0x20, 0);
+        func_80017F1C((s32)D_800EC410.ot, D_800E7DC0, D_80140260 - 0x20, 0);
 
         Matrix_Identity_8004639C(&sp10);
         sp10.t[0] = 0x30;
-        t = D_800EC410[0];
+        t = D_800EC410.frame;
         if ((u32)t < 0x680) {
             sp10.t[1] = 0x50;
         } else {
@@ -63,7 +64,7 @@ void func_8013CDE8(void) {
         func_80030E80(&sp10, &sp50);
         func_8002FF70(&sp10, &D_800E7980_viewMatrix, &sp10);
         func_8001610C(D_80140260, &sp10, D_800E7DC0);
-        func_80017F1C(D_800EC410[2] + 0x100, D_800E7DC0, D_80140260, 0);
+        func_80017F1C((s32)D_800EC410.ot + 0x100, D_800E7DC0, D_80140260, 0);
 
         Matrix_Identity_8004639C(&sp30);
         sp60.vz = 0;
@@ -73,6 +74,6 @@ void func_8013CDE8(void) {
         func_8002FCE0(&sp60, &sp30);
         func_8002FF70(&sp10, &sp30, &sp30);
         func_8001610C(D_80140260 - 0x20, &sp30, D_800E7DC0);
-        func_80017F1C(D_800EC410[2], D_800E7DC0, D_80140260 - 0x20, 0);
+        func_80017F1C((s32)D_800EC410.ot, D_800E7DC0, D_80140260 - 0x20, 0);
     }
 }

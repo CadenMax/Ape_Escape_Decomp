@@ -14,11 +14,7 @@
  */
 #include "ctx.h"
 #include "player.h"
-
-typedef struct {
-    u8 pad0[0x812C];
-    u16 unk812C;
-} Struct800EC410;
+#include "game.h"
 
 typedef struct {
     u8 pad0[0x14];
@@ -26,7 +22,7 @@ typedef struct {
     s16 unk16;
 } Struct800F4E70;
 
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern Struct800F4E70 D_800F4E70;
 
@@ -38,7 +34,7 @@ extern void func_8005E45C(s32);
 void Player_Damage_8005E720(s32 arg0) {
     s32 temp;
 
-    if ((arg0 != 0) && (D_800EC410.unk812C != 0x20) && (D_800EC410.unk812C != 0x1F)) {
+    if ((arg0 != 0) && (D_800EC410.level != 0x20) && (D_800EC410.level != 0x1F)) {
         temp = D_800EC2A0_player.cookies - arg0;
         if (temp >= 0) {
             D_800EC2A0_player.cookies = temp;

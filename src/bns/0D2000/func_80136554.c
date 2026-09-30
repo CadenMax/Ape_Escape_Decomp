@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -18,13 +19,7 @@ typedef struct {
     u16 pad2;
 } PolyFT4;
 
-typedef struct {
-    u32 unk0;
-    PolyFT4 *prim;
-    u32 *ot;
-} GfxCtx;
-
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern PolyFT4 *D_800EC414;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }

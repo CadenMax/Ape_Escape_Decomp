@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Unk70 {
     s16 unk0;
@@ -26,7 +27,7 @@ typedef struct Entity {
 } Entity;
 
 extern Entity *D_800B4E84;
-extern u16 D_800EC410[];
+extern Game D_800EC410;
 extern s16 D_800F4BF0[];
 extern void *D_800EC418;
 extern u8 D_800E7DC0[];
@@ -56,7 +57,7 @@ void func_801431B0(s32 arg0) {
         func_8014283C();
         return;
     }
-    D_800EC410[0x414C] = e->unk74;
+    D_800EC410.unk8298 = e->unk74;
     tgt = func_80043420(e->unk24, e->unk28, e->unk2C);
     cur = e->unk28;
     if (cur < tgt) {

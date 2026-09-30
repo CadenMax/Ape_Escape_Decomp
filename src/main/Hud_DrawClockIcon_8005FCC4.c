@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -8,27 +9,13 @@ typedef struct {
     u16 clut, w, h;
 } Packet;
 
-typedef struct {
-    u32 ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 flags;
-    Packet *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 
 // Animated 16x16 clock icon drawn next to the stage clock (Hud_DrawTime) in
 // timed stages.
 void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame) {
     Packet *p = D_800EC410.prim;
-    u32 *ot = (u32 *)((u8 *)&D_800EC410.buf[D_800EC410.index] + 0x4000);
+    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].unk4070;
 
     frame >>= 3;
     p->len = 5;

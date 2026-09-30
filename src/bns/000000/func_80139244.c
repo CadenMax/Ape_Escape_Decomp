@@ -38,13 +38,6 @@ typedef struct {
     SVECTOR b[4];
 } Quad8;
 
-// The draw buffers seen from the start of D_800EC410, down to DISPENV.disp.
-typedef struct {
-    u8 pad[0x6C];
-    Rect disp;
-    u8 pad74[0x4004];
-} DispView;
-
 extern Game D_800EC410;
 extern Quad8 D_8013C560;
 extern MATRIX D_800AF180;
@@ -76,7 +69,7 @@ void func_80139244(s32 arg0, s32 *arg1) {
         s = *arg1;
     }
     r.x = 0;
-    r.y = ((DispView *)&D_800EC410)[D_800EC410.bufIdx].disp.y;
+    r.y = D_800EC410.db[D_800EC410.bufIdx].disp.disp.y;
     r.w = 0x180;
     r.h = 0x100;
     r2 = r;

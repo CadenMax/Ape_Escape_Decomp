@@ -1,26 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 unk0[0x5C];
-    u8 unk5C[0x14];
-    u8 unk70[0x4008];
-} Sub;
-
-typedef struct {
-    u32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    Sub arr[2];
-    u8  pad8100[0x160];
-    s16 unk8260;
-    s16 unk8262;
-    s16 unk8264;
-    s16 unk8266;
-    s16 unk8268;
-    s16 unk826A;
-    s16 unk826C;
-} MainStruct;
+#include "game.h"
 
 typedef struct {
     u32 unk0;
@@ -44,7 +23,7 @@ typedef struct {
     s32 unk30;
 } GameStruct;
 
-extern MainStruct D_800EC410;
+extern Game D_800EC410;
 extern PadStruct D_8013FC38;
 extern GameStruct D_8013F420;
 extern u8 D_800F4670_cameraEye[];
@@ -152,7 +131,7 @@ void func_80136744(void) {
         f = 1; f = 2; f = 3; f = 4; f = 5; f = 6; f = 7; f = 8; f = 9; f = 10; f = 11;
         func_801360F0();
         func_801364EC();
-        D_800EC410.unk0++;
+        D_800EC410.frame++;
         i = 0;
         m = mb;
         func_8005DF78();
@@ -172,7 +151,7 @@ void func_80136744(void) {
             p->unk64 = -0x1000;
             func_80014824(q, p->unk14);
             D_800F4BF0[0].vx = 0;
-            f = D_800EC410.unk0;
+            f = D_800EC410.frame;
             D_800F4BF0[0].vy = f << 3;
             D_800F4BF0[0].vz = 0;
             D_800F4BF0[1].vx = 0;
@@ -183,16 +162,16 @@ void func_80136744(void) {
             D_800F4BF0[2].vz = 0;
             func_80015524(p, 1);
             Model_ProjectVerts_80016A80(p);
-            Model_Draw_80017CF4((u32 *)D_800EC410.unk8, D_800E7DC0, p);
+            Model_Draw_80017CF4((u32 *)D_800EC410.ot, D_800E7DC0, p);
         }
         D_8013F020 = 0;
         func_80137974();
         func_80136610();
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(&D_800EC410.arr[D_800EC410.unkC].unk5C[0]);
-        func_80028D50(&D_800EC410.arr[D_800EC410.unkC].unk0[0]);
-        func_80028CE0((u32 *)(D_800EC410.unkC * 0x4078 + (u32)b + 0x3FFC));
+        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+        func_80028CE0((u32 *)(D_800EC410.bufIdx * 0x4078 + (u32)b + 0x3FFC));
         Cd_Manage_800125B8();
         if ((D_8013FC38.unk0 & D_8013FC38.unk4) & 0x860) {
             if (D_8013FC38.unk1D == 1) {

@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct UnkA {
+typedef struct RoomObj {
     short unk00;
     short unk02;
     short unk04;
@@ -19,7 +20,7 @@ typedef struct UnkA {
     short unk28[8];
 } UnkA;
 
-extern UnkA *D_800EC410[];
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_80141C3C(UnkA *arg0) {
@@ -27,7 +28,7 @@ s32 func_80141C3C(UnkA *arg0) {
     int idx;
     unsigned short tmp;
 
-    e = &D_800EC410[0x2085][arg0->unk04];
+    e = &D_800EC410.roomObjs[arg0->unk04];
     tmp = e->unk08;
     idx = e->unk0E;
     e->unk26 = tmp;

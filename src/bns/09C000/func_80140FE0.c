@@ -1,20 +1,20 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
-typedef struct { s16 x,y,z,p6,height,pA,pC,index; char pad[0x32 - 0x10]; s16 phase; char tail[4]; } Entry;
+#include "game.h"
+typedef struct RoomObj { s16 x,y,z,p6,height,pA,pC,index; char pad[0x32 - 0x10]; s16 phase; char tail[4]; } RoomObj;
 typedef struct { s16 p0,state,index,timer,start,end,value; } Actor;
-typedef struct { char pad[0x8214]; Entry* entries; } Engine;
-extern Engine D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8, D_801434C0, D_801434C4;
 extern RoomModel *D_800B4E24;
-extern void func_801402D8(Entry*);
+extern void func_801402D8(RoomObj*);
 extern void func_801402F8(void);
 extern void func_8007B3D4(s32);
-extern s16 func_80140374(Entry*);
+extern s16 func_80140374(RoomObj*);
 extern void func_80087C7C(s32,s32,s32,s32);
 s32 func_80140FE0(Actor* actor) {
-    Entry* entry = &D_800EC410.entries[actor->index];
+    RoomObj* entry = &D_800EC410.roomObjs[actor->index];
     switch (actor->state) {
     case 0:
         if (actor->start != entry->phase) break;

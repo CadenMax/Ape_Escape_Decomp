@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct MenuState {
     u8 unk00[0x1D];
@@ -8,7 +9,7 @@ typedef struct MenuState {
 } MenuState;
 
 extern MenuState D_8013FC38;
-extern u32 D_800EC410;
+extern Game D_800EC410;
 
 extern char T_8013EAD0[];
 extern char D_8013EAD4[];
@@ -33,7 +34,7 @@ void func_80136610(void) {
         func_801383A8(0xFC, 0x7E, D_8013EAD4, 0x808080);
         func_801383A8(0xD2, 0x8A, D_8013EADC, 0x808080);
     }
-    if (D_800EC410 & 0x20) {
+    if (D_800EC410.frame & 0x20) {
         func_80138390(2);
         func_8013850C(0x78, 0xC8, D_8013EAF0, 0x808080);
     }

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "tag24.h"
+#include "game.h"
 
 /* H (projection distance, control reg 26) read into a general register */
 #define gte_ReadH( r0 ) __asm__ volatile ( \
@@ -19,19 +20,7 @@ typedef struct {
     s16 x3, y3;
 } PolyG4T;
 
-typedef struct {
-    u32 flags;
-    PolyG4T *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    struct {
-        u32 ot[0x1000];
-        u8 pad[0x78];
-    } buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern PolyG4T *D_800EC414;
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 
@@ -50,7 +39,7 @@ void func_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     s32 ax14, ay14, bx12, by12;
 
     p = D_800EC410.prim;
-    ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
     d.vx = b->vx - a->vx;
     d.vy = b->vy - a->vy;
     d.vz = 0;

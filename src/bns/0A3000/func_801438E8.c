@@ -1,13 +1,14 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Unk56 {
+typedef struct RoomObj {
     u8 pad0[0x18];
     u16 unk18;
     u8 pad1A[0x1E];
 } Unk56;
 
-typedef struct Unk24 {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x14];
@@ -24,14 +25,7 @@ typedef struct Cmd {
     s16 unkE;
 } Cmd;
 
-typedef struct Big800EC410 {
-    u8 pad0[0x8214];
-    Unk56 *unk8214;
-    u8 pad8218[0x10];
-    Unk24 *unk8228;
-} Big800EC410;
-
-extern Big800EC410 D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800AFB04;
 extern RoomModel *D_800B4E24;
 
@@ -42,10 +36,10 @@ s32 func_801438E8(Cmd *arg0, s32 arg1, Unk56 *arg2) {
     Unk24 *p;
 
     if (arg0->unk4 >= 0) {
-        arg2 = &D_800EC410.unk8214[arg0->unk4];
+        arg2 = &D_800EC410.roomObjs[arg0->unk4];
     }
     if (arg0->unk2 == 0) {
-        p = &D_800EC410.unk8228[arg0->unk8];
+        p = &D_800EC410.spawnEntries[arg0->unk8];
         if ((p->unk2 == 1) || (D_800AFB04 == 1)) {
             temp = arg0->unkA;
             arg0->unk2 = 1;

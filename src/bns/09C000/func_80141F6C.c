@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Unk80141F6C {
     s16 unk0;
@@ -8,7 +9,7 @@ typedef struct Unk80141F6C {
     s16 unk6;
 } Unk80141F6C;
 
-extern u16 D_800EC410[];
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 
 extern void func_80086488(s32, s32);
@@ -18,7 +19,7 @@ extern void func_8009B890(s32);
 s32 func_80141F6C(Unk80141F6C *arg0) {
     s32 state;
 
-    if (D_800EC410[0x4094] != 0x13) {
+    if (D_800EC410.gameMode != 0x13) {
         state = arg0->unk2;
         if (state != 4) {
             if (state >= 5) {

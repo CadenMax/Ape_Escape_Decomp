@@ -1,23 +1,10 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
     u32 len:8;
 } Tag;
-
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     Tag tag;
@@ -44,7 +31,7 @@ typedef struct {
     s32 z;
 } Obj;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern u8 *D_800EC414;
 extern MATRIX D_800E7980_viewMatrix;
 extern Spark D_801427C0[];
@@ -81,7 +68,7 @@ void func_8013F06C(Obj *o) {
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     prim = (LineG2T *)D_800EC410.prim;
-    ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
     for (i = 31, p = D_801427C0; i >= 0; i--, p++) {
         if (p->life != 0 && p->delay == 0) {
             gte_ldv0(p);

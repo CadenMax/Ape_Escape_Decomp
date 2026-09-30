@@ -56,8 +56,8 @@ s32 func_801366FC(void) {
 
     i = 0;
     ctx = &D_800EC410;
-    dispBase = (u32)ctx->db[0].disp;
-    drawBase = (u32)ctx->db[0].draw;
+    dispBase = (u32)&ctx->db[0].disp;
+    drawBase = (u32)&ctx->db[0].draw;
     otBase = (u32)ctx->db[0].ot;
     while (1) {
         func_80013254(0);

@@ -1,27 +1,6 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
-
-typedef struct {
-    u8 unk0[0x5C];
-    u8 unk5C[0x14];
-    u8 unk70[0x4008];
-} Sub;
-
-typedef struct {
-    u32 unk0;
-    u8 *unk4;
-    u32 *unk8;
-    s32 unkC;
-    Sub arr[2];
-    u8  pad8100[0x160];
-    s16 unk8260;
-    s16 unk8262;
-    s16 unk8264;
-    s16 unk8266;
-    s16 unk8268;
-    s16 unk826A;
-    s16 unk826C;
-} MainStruct;
 
 typedef struct {
     u32 unk0;
@@ -41,7 +20,7 @@ typedef struct {
     s16 unk22;
 } GameStruct;
 
-extern MainStruct D_800EC410;
+extern Game D_800EC410;
 extern PadStruct D_8013FC38;
 extern GameStruct D_8013F420;
 extern u8 D_800F4670_cameraEye[];
@@ -126,16 +105,16 @@ s32 func_801390D8(void) {
 
     func_800286EC(0);
     func_8002E540(0);
-    func_80028F1C(&D_800EC410.arr[D_800EC410.unkC].unk5C[0]);
-    func_80028D50(&D_800EC410.arr[D_800EC410.unkC].unk0[0]);
-    func_80028CE0(&D_800EC410.arr[D_800EC410.unkC].unk70[0x3FFC]);
+    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     sel = 0;
     func_8005DF78();
-    prim = D_800EC410.unk4;
+    prim = D_800EC410.prim;
     r.x = 0;
     r.w = 0x180;
     r.h = 0x100;
-    cur = D_800EC410.unkC;
+    cur = D_800EC410.bufIdx;
     if (cur != 0) {
         r.y = 0x100;
         func_8002B3A0(prim, &r, 0, 0);
@@ -143,14 +122,14 @@ s32 func_801390D8(void) {
         r.y = 0;
         func_8002B3A0(prim, &r, 0, 0x100);
     }
-    addp(D_800EC410.unk8, prim);
+    addp(D_800EC410.ot, prim);
     prim += 0x18;
-    D_800EC410.unk4 = prim;
+    D_800EC410.prim = prim;
     func_800286EC(0);
     func_8002E540(1);
-    func_80028F1C(&D_800EC410.arr[D_800EC410.unkC].unk5C[0]);
-    func_80028D50(&D_800EC410.arr[D_800EC410.unkC].unk0[0]);
-    func_80028CE0(&D_800EC410.arr[D_800EC410.unkC].unk70[0x3FFC]);
+    func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
+    func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
+    func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     Cd_Manage_800125B8();
     while (1) {
         func_801360F0();
@@ -173,9 +152,9 @@ s32 func_801390D8(void) {
         func_80139014(0x82, 0x62, 0x7C, 0x3C);
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(&D_800EC410.arr[cur].unk5C[0]);
-        func_80028D50(&D_800EC410.arr[cur ^ 1].unk0[0]);
-        func_80028CE0(&D_800EC410.arr[D_800EC410.unkC].unk70[0x3FFC]);
+        func_80028F1C(&D_800EC410.db[cur].disp);
+        func_80028D50(&D_800EC410.db[cur ^ 1].draw);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
     D_8013F420.unk20 = 0;

@@ -30,7 +30,7 @@ void func_80138BC0(void) {
     Game *g = &D_800EC410;
     u8 *p = g->prim;
     u8 *q;
-    s32 y = *(s16 *)&g->db[g->bufIdx].disp[2];
+    s32 y = g->db[g->bufIdx].disp.disp.y;
 
     ((Sprt *)p)->len = 4;
     ((Sprt *)p)->code = 0x67;

@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Entry18 {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -13,7 +14,7 @@ typedef struct Entry18 {
     s32 unk14;
 } Entry18;
 
-typedef struct Entry38 {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     u8 pad4[0xA];
@@ -22,18 +23,6 @@ typedef struct Entry38 {
     s16 unk26;
     u8 pad28[0x10];
 } Entry38;
-
-typedef struct Ctx {
-    u8 pad[0x8158];
-    u16 unk8158;
-    u8 pad815A[0x8214 - 0x815A];
-    Entry38 *unk8214;
-    s32 unk8218;
-    s32 unk821C;
-    s32 unk8220;
-    s32 unk8224;
-    Entry18 *unk8228;
-} Ctx;
 
 typedef struct Arg {
     s16 unk0;
@@ -48,7 +37,7 @@ typedef struct Arg {
     s16 unk16;
 } Arg;
 
-extern Ctx D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8;
@@ -65,11 +54,11 @@ s32 func_8013E774(Arg *arg0) {
     if (D_800EC410.unk8158 == 8) {
         return 0;
     }
-    if (D_800EC410.unk8228[18].unk2 == 1) {
+    if (D_800EC410.spawnEntries[18].unk2 == 1) {
         return 0;
     }
-    th = &D_800EC410.unk8214[arg0->unk4];
-    e = &D_800EC410.unk8228[arg0->unk16];
+    th = &D_800EC410.roomObjs[arg0->unk4];
+    e = &D_800EC410.spawnEntries[arg0->unk16];
     if (e->unk2 == 1) {
         arg0->unk2 = 1;
         if (D_80144630 < 0) {

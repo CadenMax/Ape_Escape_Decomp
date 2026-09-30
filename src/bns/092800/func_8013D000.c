@@ -1,16 +1,12 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Unk8013D000Sub {
+typedef struct RoomObj {
     u8 pad0[0x18];
     u16 unk18;
     u8 pad1A[0x38 - 0x1A];
-} Unk8013D000Sub;
-
-typedef struct Unk800EC410 {
-    u8 pad0[0x8214];
-    Unk8013D000Sub *unk8214;
-} Unk800EC410;
+} RoomObj;
 
 typedef struct Unk8013D000Arg {
     s16 unk0;
@@ -22,16 +18,16 @@ typedef struct Unk8013D000Arg {
     s16 unkC;
 } Unk8013D000Arg;
 
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_8013D000(Unk8013D000Arg *arg0) {
-    Unk8013D000Sub *temp;
+    RoomObj *temp;
     s16 idx;
 
     arg0->unk6 = 0;
     arg0->unk2 = arg0->unk8;
-    temp = &D_800EC410.unk8214[arg0->unk4];
+    temp = &D_800EC410.roomObjs[arg0->unk4];
     temp->unk18 |= 0x8000;
     idx = arg0->unkC;
     if (idx >= 0) {

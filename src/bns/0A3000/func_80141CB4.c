@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Anim {
     s16 unk0;
@@ -17,7 +18,7 @@ typedef struct Anim {
     s16 unk16;
 } Anim;
 
-typedef struct Obj {
+typedef struct RoomObj {
     s8 pad0[8];
     s16 unk8;
     s8 padA[4];
@@ -27,18 +28,13 @@ typedef struct Obj {
     s8 pad28[0x10];
 } Obj;
 
-typedef struct Bank {
-    s8 pad0[0x8214];
-    Obj *objs;
-} Bank;
-
 typedef struct Scale {
     s16 x;
     s16 y;
     s16 z;
 } Scale;
 
-extern Bank D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern Player D_800EC2A0_player;
 extern RoomModel *D_800B4E24;
@@ -50,13 +46,13 @@ extern void func_800147F0(Scale *, void *);
 
 s32 func_80141CB4(Anim *arg0) {
     Scale sc;
-    Bank *bank;
+    Game *bank;
     Obj *obj;
     s16 id;
 
     bank = &D_800EC410;
     id = arg0->id;
-    obj = &bank->objs[id];
+    obj = &bank->roomObjs[id];
 
     switch (arg0->state) {
     case 0:

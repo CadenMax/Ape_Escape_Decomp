@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Entry {
     u16 unk0;
@@ -13,7 +14,7 @@ typedef struct {
 } Vec3s;
 
 extern Player D_800EC2A0_player;
-extern u32 D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D2;
 extern u16 D_800AE9D0;
 
@@ -102,7 +103,7 @@ void func_801407DC(Zako *a) {
         case 7:
             a->unk5E = 2;
             func_800570F4(a, ((Entry *)a->animTable)[a->anim].unk2);
-            if (D_800EC410 % 20 < 5) {
+            if (D_800EC410.frame % 20 < 5) {
                 v.x = a->posX + ((((u16)(D_800AE9D2 = D_800AE9D2 * 5 + 1)) >> 8) - 0x80) * 2;
                 v.y = a->posY - (((u16)(D_800AE9D2 = D_800AE9D2 * 5 + 1)) >> 8) - 0x12C;
                 v.z = a->posZ + ((((u16)(D_800AE9D2 = D_800AE9D2 * 5 + 1)) >> 8) - 0x80) * 2;

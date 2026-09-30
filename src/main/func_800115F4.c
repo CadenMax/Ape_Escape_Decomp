@@ -1,13 +1,14 @@
 #include "ctx.h"
+#include "game.h"
 
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 extern u8 D_800A85FC[];
 
 s32 func_800115F4(s16 arg0, s16 arg1) {
     s32 count;
     s32 i;
 
-    if (D_800EC410[0x8134] == 0xB) {
+    if (D_800EC410.exitReason.b == 0xB) {
         return 0;
     }
     count = 0;

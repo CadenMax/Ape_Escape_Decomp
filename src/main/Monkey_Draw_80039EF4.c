@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "monkey.h"
+#include "game.h"
 
 typedef struct Slot {
     u16 unk0;
@@ -24,27 +25,9 @@ typedef struct Snd {
     s32 unk0[4];
 } Snd;
 
-typedef struct UnkEC410Entry {
-    s8 unk0[16504];
-} UnkEC410Entry;
-
-typedef struct UnkEC410 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s8 unk10[0x70];
-    UnkEC410Entry entries[1];
-} UnkEC410;
-
-typedef struct UnkEC410Hi {
-    u8 pad[0x812E];
-    u16 unk812E;
-} UnkEC410Hi;
-
 extern Monkey *D_800B4DC8_curMonkey;
 extern Struct4DB0 *D_800B4DB0;
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800E7DC0;
 extern Tbl D_800AEC94[];
 extern u8 D_800AECD8[];
@@ -79,7 +62,7 @@ void Monkey_Draw_80039EF4(void) {
     s16 i;
     s32 k;
     s32 t;
-    UnkEC410 *g;
+    Game *g;
     u8 *a;
 
     if (D_800B4DC8_curMonkey->state == 4 || (D_800B4DC8_curMonkey->state == 3 && (D_800B4DC8_curMonkey->catchFlash % 3) == 0)) {
@@ -102,19 +85,19 @@ void Monkey_Draw_80039EF4(void) {
         func_80015524(D_800B4DC8_curMonkey, 3);
         Model_ProjectVerts_80016A80(D_800B4DC8_curMonkey);
         if (func_80033A0C() != 0) {
-            Model_Draw_80017CF4(&D_800EC410.entries[D_800EC410.unkC], &D_800E7DC0, D_800B4DC8_curMonkey);
+            Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, D_800B4DC8_curMonkey);
         } else if (D_800B4DC8_curMonkey->lod == 3) {
-            func_80017DB4(&D_800EC410.entries[D_800EC410.unkC], &D_800E7DC0, D_800B4DC8_curMonkey, 0);
+            func_80017DB4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, D_800B4DC8_curMonkey, 0);
         } else {
             func_80039C58();
-            a = (u8 *)&D_800EC410.entries[D_800EC410.unkC];
+            a = (u8 *)D_800EC410.db[D_800EC410.bufIdx].ot;
             func_80017DB4(a + 0x10, &D_800E7DC0, D_800B4DC8_curMonkey,
                           D_800B4DC8_curMonkey->unk14C + D_800B4DB0[D_800B4DC8_curMonkey->id].unk0);
         }
-        if (((UnkEC410Hi *)&D_800EC410)->unk812E == 0x46) {
+        if (D_800EC410.room == 0x46) {
             func_80039E70(&D_800F4770);
         }
-        if (((UnkEC410Hi *)&D_800EC410)->unk812E == 0x24) {
+        if (D_800EC410.room == 0x24) {
             if (D_800B4DC8_curMonkey->action == 0x1A) {
                 snd = &D_800EC240;
                 if (D_800B4DC8_curMonkey->loopSnd1 == -1) {

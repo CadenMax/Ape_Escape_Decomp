@@ -1,15 +1,8 @@
 #include "ctx.h"
 #include "monkey.h"
+#include "game.h"
 
-typedef struct {
-    s32 unk0;
-    u8 pad4[0x8100 - 4];
-    s32 unk8100;
-    u8 pad8104[0x818C - 0x8104];
-    s16 unk818C;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800AEC3C;
 extern u32 D_800AEC40;
 extern s16 D_800AEC46_aliveMonkeys;
@@ -38,7 +31,7 @@ s32 Monkeys_Update_80042E38(void) {
     if (func_80033A0C() != 0) {
         D_800AEC40 = D_800AEC3C;
     } else {
-        D_800AEC40 = D_800EC410.unk0;
+        D_800AEC40 = D_800EC410.frame;
     }
     for (i = 0; i < 8; i++) {
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
@@ -52,17 +45,17 @@ s32 Monkeys_Update_80042E38(void) {
             D_800B4DC8_curMonkey->unk158--;
         }
     }
-    if (D_800B4DB4 == 0 && D_800EC410.unk818C > 0) {
+    if (D_800B4DB4 == 0 && D_800EC410.totalMonkeys > 0) {
         if (!(D_800EC410.unk8100 & 2)) {
             Monkeys_ThinkNear_800424F4();
         }
         Monkeys_UpdateNear_80042B88();
         func_8003A354();
         func_800337E4();
-        if (D_800AECF0 != D_800EC410.unk818C || D_800AECF2 != D_800AEC46_aliveMonkeys || D_800AEC40 % 30 == 0) {
+        if (D_800AECF0 != D_800EC410.totalMonkeys || D_800AECF2 != D_800AEC46_aliveMonkeys || D_800AEC40 % 30 == 0) {
             Monkeys_SelectNearest_800426E4();
         }
-        D_800AECF0 = D_800EC410.unk818C;
+        D_800AECF0 = D_800EC410.totalMonkeys;
         D_800AECF2 = D_800AEC46_aliveMonkeys;
     }
 }

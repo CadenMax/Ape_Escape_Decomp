@@ -1,6 +1,8 @@
 #include "ctx.h"
+#include "game.h"
 typedef struct { u8 pad0[0x2C]; s32 z; u8 pad30[0x86-0x30]; u8 mode; u8 pad87[9]; s8 velocity; u8 acceleration; } Obj;
-extern s32 D_800EC410, D_80141870;
+extern Game D_800EC410;
+extern s32 D_80141870;
 extern u8 D_80141860[];
 extern void func_8013D63C(Obj *,void *,s32);
 void func_8013EFCC(Obj *a) {
@@ -13,7 +15,7 @@ void func_8013EFCC(Obj *a) {
   if(a->velocity > 0) a->velocity=0;
  }
  light=0;
- if(a->mode==0) { phase=(D_800EC410&1)*240; light=phase|0x10000; }
+ if(a->mode==0) { phase=(D_800EC410.frame&1)*240; light=phase|0x10000; }
  else if(a->mode==2) { phase=D_80141870&15; if(phase>=8) phase=15-phase; light=(phase<<4)|0x10000; }
  else if(a->mode<2) { phase=D_80141870&7; if(phase>=4) phase=7-phase; light=(phase<<5)|0x10000; }
  func_8013D63C(a,D_80141860,light);

@@ -69,7 +69,7 @@ s32 func_80136538(void) {
         Cd_Manage_800125B8();
         func_800286EC(0);
         func_8002E540(0);
-        func_80028F1C(D_800EC410.db[D_800EC410.bufIdx].disp);
+        func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
         func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
         func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
     }

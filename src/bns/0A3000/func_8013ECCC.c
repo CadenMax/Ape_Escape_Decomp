@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct Thing {
     /* 0x00 */ u8 pad00[0x14];
@@ -21,14 +22,7 @@ typedef struct Thing {
     /* 0x82 */ s16 flag;
 } Thing;
 
-typedef struct Foo {
-    /* 0x00 */ u8 pad00[0x0C];
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ u8 pad10[0x70];
-    /* 0x80 */ u8 arr[7][0x4078];
-} Foo;
-
-extern Foo D_800EC410;
+extern Game D_800EC410;
 extern Thing D_80144688[];
 extern s32 D_800E7DC0;
 
@@ -74,7 +68,7 @@ void func_8013ECCC(Zako *arg0) {
             func_80030FC0(&p->rx, p->unk14);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
-            func_80016EDC(D_800EC410.arr[D_800EC410.unkC], &D_800E7DC0, p);
+            func_80016EDC(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
             Effect_Spawn_80069918(7, &sp10);
             func_8006D5A8(&sp10);
         }
