@@ -9,7 +9,7 @@ typedef struct {
 } Effect;
 
 extern SVECTOR D_801438A8_type71Target;
-extern unsigned char D_800E78A5;
+extern unsigned char D_800E78A5_zakoAreaDisp;
 extern void DextersIsland_DrawShadow_8013EC9C(Effect *, int);
 extern void Zako_DebugDrawBox_800590EC(VECTOR *, short, short);
 
@@ -23,7 +23,7 @@ void ZakoAI_Type71_UpdateBody_8013FDD0(Zako *actor)
     D_801438A8_type71Target.vz = effect->z = source->vz;
     D_801438A8_type71Target.vy -= 200;
     DextersIsland_DrawShadow_8013EC9C(effect, 380);
-    if (D_800E78A5 >= 2) {
+    if (D_800E78A5_zakoAreaDisp >= 2) {
         position.vx = effect->x;
         position.vy = effect->y;
         position.vz = effect->z;

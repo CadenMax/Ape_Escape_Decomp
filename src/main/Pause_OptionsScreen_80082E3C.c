@@ -32,9 +32,9 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Menu D_800BF050_pauseOptions;
 extern Pad D_800E53E0_pad;
-extern u32 D_800B2918;
-extern u32 D_800B2900[];
-extern u8 D_800B2924[];
+extern u32 D_800B2918_optionsCursorUV;
+extern u32 D_800B2900_optionsIconUVs[];
+extern u8 D_800B2924_optionsStrings[];
 extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
 extern void Pause_DrawVolumeBar_800833FC(s32, s32, s32);
 extern u8 *Str_Nth_800833CC(u8 *, s32);
@@ -74,7 +74,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         ((Sprt *)p)->x = 0xDC;
         ((Sprt *)p)->y = 0x9E - t;
     }
-    ((Sprt *)p)->uvclut = D_800B2918;
+    ((Sprt *)p)->uvclut = D_800B2918_optionsCursorUV;
     ((Sprt *)p)->w = 0x20;
     ((Sprt *)p)->h = 0x20;
     addPrim24(ot, p);
@@ -84,7 +84,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         ((Sprite *)p)->code = 0x7D;
         ((Sprite *)p)->x = 0x34;
         ((Sprite *)p)->y = 0x34 + i * 26;
-        ((Sprite *)p)->uvclut = D_800B2900[i];
+        ((Sprite *)p)->uvclut = D_800B2900_optionsIconUVs[i];
         addPrim24(ot, p);
         p += 0x10;
     }
@@ -98,9 +98,9 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     p += 8;
     D_800EC410_game.prim = p;
     for (i = 0; i < 5; i++) {
-        Font_DrawString_8008231C(Str_Nth_800833CC(D_800B2924, i), 0x54, 0x34 + i * 26, 2);
+        Font_DrawString_8008231C(Str_Nth_800833CC(D_800B2924_optionsStrings, i), 0x54, 0x34 + i * 26, 2);
     }
-    tbl = D_800B2924;
+    tbl = D_800B2924_optionsStrings;
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 5), 0xB8, 0x34, 1);
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 6), 0xF4, 0x34, 1);
     Pause_DrawCursor_800821B0(D_800EC410_game.vibration ? 0xC8 : 0x104, 0x34, 0x40);

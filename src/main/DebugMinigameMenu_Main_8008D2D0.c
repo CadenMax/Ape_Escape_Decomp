@@ -12,8 +12,8 @@ typedef struct {
 } Unk800B36E0;
 
 extern Game D_800EC410_game;
-extern Rect D_800A6544;
-extern Unk800B36E0 D_800B36E0;
+extern Rect D_800A6544_minigameMenuClearRect;
+extern Unk800B36E0 D_800B36E0_debugMinigameRows;
 extern s32 D_800B3694_debugSceneNames[];
 extern s32 D_800B36C0_debugDemoNames[];
 extern s32 D_800B36D8_debugSceneIdx;
@@ -52,7 +52,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
     s32 r;
     s32 v;
 
-    rect = D_800A6544;
+    rect = D_800A6544_minigameMenuClearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&rect, 0, 0, 0);
@@ -60,8 +60,8 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.bufIdx = 0;
-    D_800B36E0.unkC = D_800B3694_debugSceneNames[D_800B36D8_debugSceneIdx];
-    D_800B36E0.unk10 = D_800B36C0_debugDemoNames[D_800B36DC_debugDemoIdx];
+    D_800B36E0_debugMinigameRows.unkC = D_800B3694_debugSceneNames[D_800B36D8_debugSceneIdx];
+    D_800B36E0_debugMinigameRows.unk10 = D_800B36C0_debugDemoNames[D_800B36DC_debugDemoIdx];
     D_800B3690_debugMinigameCursor = 0;
     for (;;) {
         Pad_Update_80013254(0);

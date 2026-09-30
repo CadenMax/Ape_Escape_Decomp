@@ -1,11 +1,11 @@
 #include "ctx.h"
 
-extern u8 D_800B2962[][5][5];
+extern u8 D_800B2962_dropTables[][5][5];
 extern s16 D_800EC388_playerCookies;
-extern u8 D_800B2970;
-extern u8 D_800B2971;
-extern u8 D_800B2974[];
-extern u8 D_800BF3B8;
+extern u8 D_800B2970_lifeDropCooldown;
+extern u8 D_800B2971_itemsSpawningRoom;
+extern u8 D_800B2974_dropKinds[];
+extern u8 D_800BF3B8_dropTable;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern s32 Stage_IsTimed_80097758(void);
@@ -28,17 +28,17 @@ void Items_Drop_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
     count = 1;
     if (mode == 0) {
         kind = type;
-        if (D_800B2971 == 0 && Stage_IsTimed_80097758() != 0) {
+        if (D_800B2971_itemsSpawningRoom == 0 && Stage_IsTimed_80097758() != 0) {
             kind = 3;
         }
     } else {
         acc = 0;
         if (mode == 1) {
-            mode = D_800BF3B8;
+            mode = D_800BF3B8_dropTable;
         }
         i = 0;
         q = cum;
-        row = D_800B2962[mode][0];
+        row = D_800B2962_dropTables[mode][0];
         p = row + D_800EC388_playerCookies;
         for (; i < 5; i++) {
             acc = q[i] = acc + *p;
@@ -50,7 +50,7 @@ void Items_Drop_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
         D_800AE9D2_rand2 = rnd;
         for (i = 0; i < 5; i++) {
             if ((u8)acc < cum[i]) {
-                kind = D_800B2974[i];
+                kind = D_800B2974_dropKinds[i];
                 break;
             }
         }
@@ -61,8 +61,8 @@ void Items_Drop_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
         } else if (kind == 3) {
             count = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1) + 2;
         }
-        if (D_800B2970 != 0) {
-            D_800B2970--;
+        if (D_800B2970_lifeDropCooldown != 0) {
+            D_800B2970_lifeDropCooldown--;
         }
         if (Stage_IsTimed_80097758() != 0) {
             kind = 3;

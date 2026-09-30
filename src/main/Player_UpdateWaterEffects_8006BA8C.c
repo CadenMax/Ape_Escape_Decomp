@@ -26,14 +26,14 @@ typedef struct {
 
 extern UnkStruct800BAE38 D_800BAE38_waterFx;
 extern Player D_800EC2A0_player;
-extern s16 D_800B4E50;
+extern s16 D_800B4E50_waterSurfaceY;
 extern u8 D_800E69C2_camLookMode;
 extern s32 D_800EC310_playerStateFlags;
 extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
-extern u16 D_800BAE3C;
-extern u8 D_800B1E04[];
+extern u16 D_800BAE3C_waterFxSurfaceY;
+extern u8 D_800B1E04_waterRing[];
 extern u8 D_800B4E40_playerFootPoint[];
 
 extern int abs(int);
@@ -65,7 +65,7 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
         Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
         temp = p->unkA - p->unk10;
         D_800BAE38_waterFx.unk4 = temp;
-        D_800B4E50 = temp;
+        D_800B4E50_waterSurfaceY = temp;
         v = abs(D_800EC2A0_player.moveY);
         if (v >= 0x11) {
             d = D_800EC2A0_player.groundY - D_800EC2A0_player.posY;
@@ -127,7 +127,7 @@ end:
                 rnd = D_800AE9D0_rand1 * 5 + 1;
                 D_800AE9D0_rand1 = rnd;
                 if (((rnd >> 8) & 3) == 0) {
-                    Effect_SpawnRings_800702E4(&ringPos, D_800B1E04, 1, 0, 0);
+                    Effect_SpawnRings_800702E4(&ringPos, D_800B1E04_waterRing, 1, 0, 0);
                 }
                 if (flag2 || D_800BAE38_waterFx.unk0) {
                     Effect_Spawn_80069918(0x14, D_800B4E40_playerFootPoint);
@@ -139,9 +139,9 @@ end:
             D_800AE9D2_rand2 = rnd;
             if (((rnd >> 8) & 0x1F) == 0) {
                 ringPos.vx = D_800EC2A0_player.posX;
-                ringPos.vy = D_800BAE3C;
+                ringPos.vy = D_800BAE3C_waterFxSurfaceY;
                 ringPos.vz = D_800EC2A0_player.posZ;
-                Effect_SpawnRings_800702E4(&ringPos, D_800B1E04, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&ringPos, D_800B1E04_waterRing, 1, 0, 0);
             }
         }
         if (D_800EC2A0_player.waterY < D_800EC2A0_player.posY - 0x80) {

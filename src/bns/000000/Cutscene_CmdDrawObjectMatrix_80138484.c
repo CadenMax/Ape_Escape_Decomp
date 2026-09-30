@@ -37,7 +37,7 @@ extern MATRIX D_800E7DC0_projVerts;
 extern Struct8013C5C0 D_8013C5C0_lastDrawCmd;
 extern Struct8013C5C8 D_8013C5C8_drawParams;
 extern Game D_800EC410_game;
-extern Struct800EC060 D_800EC060;
+extern Struct800EC060 D_800EC060_roomGrid;
 
 extern StructInner **Cutscene_GetObject_80139950(s32);
 extern s32 Cutscene_GetObjectFlags_80139E64(s32);
@@ -63,7 +63,7 @@ void Cutscene_CmdDrawObjectMatrix_80138484(StructArg0 *cmd, MATRIX *args) {
     if (Cutscene_GetObjectFlags_80139E64(cmd->unk3) & 1) {
         func_80031600(0xFF, 0xFF, 0xFF);
         Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->unk2 & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
-        func_80031600(D_800EC060.unk20, D_800EC060.unk21, D_800EC060.unk22);
+        func_80031600(D_800EC060_roomGrid.unk20, D_800EC060_roomGrid.unk21, D_800EC060_roomGrid.unk22);
     } else {
         Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->unk2 & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
     }

@@ -12,10 +12,10 @@ typedef struct UnkB4DC0 {
 } UnkB4DC0;
 
 extern u8 D_800AEC39_monkeyGoalDebug;
-extern u8 D_800A4A44[];
-extern u8 D_800A4A68[];
+extern u8 D_800A4A44_strMonkeyGoal[];
+extern u8 D_800A4A68_strMonkeyGoalNode[];
 extern Monkey *D_800B4DC8_curMonkey;
-extern UnkB4DCC *D_800B4DCC;
+extern UnkB4DCC *D_800B4DCC_monkeyRoutes;
 extern UnkB4DC0 *D_800B4DC0_monkeyNodes;
 extern s16 D_800B4DD8_monkeyNodeCount;
 
@@ -38,7 +38,7 @@ void Monkey_NextGoal_8003ADBC(void) {
     s16 temp;
 
     if (D_800AEC39_monkeyGoalDebug != 0) {
-        func_800A3800(D_800A4A44, D_800B4DC8_curMonkey->id, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);
+        func_800A3800(D_800A4A44_strMonkeyGoal, D_800B4DC8_curMonkey->id, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);
     }
     Monkey_ClearGoalField_80040810();
     if (D_800B4DC8_curMonkey->routeLen != 0) {
@@ -67,7 +67,7 @@ void Monkey_NextGoal_8003ADBC(void) {
                 }
             }
             p = D_800B4DC8_curMonkey;
-            temp = D_800B4DCC->unk88[p->id][p->routeStep][idx];
+            temp = D_800B4DCC_monkeyRoutes->unk88[p->id][p->routeStep][idx];
             p->visitedNodes |= 1 << idx;
             p->goalNode = temp;
         } else {
@@ -79,6 +79,6 @@ void Monkey_NextGoal_8003ADBC(void) {
     D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].unk14[D_800B4DC8_curMonkey->nearSlot] = 1;
     D_800B4DC8_curMonkey->spreadCount = 1;
     if (D_800AEC39_monkeyGoalDebug != 0) {
-        func_800A3800(D_800A4A68, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);
+        func_800A3800(D_800A4A68_strMonkeyGoalNode, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);
     }
 }

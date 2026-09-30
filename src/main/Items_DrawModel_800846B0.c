@@ -26,7 +26,7 @@ typedef struct UnkEC410Entry {
 
 extern s32 D_800E7980_viewMatrix[];
 extern s32 D_800E7DC0_projVerts[];
-extern UnkArg80039E70 D_800F4CF0[];
+extern UnkArg80039E70 D_800F4CF0_itemModels[];
 extern Game D_800EC410_game;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -46,7 +46,7 @@ void Items_DrawModel_800846B0(s32 model, Unk800847A8 *item) {
     mtx.t[2] = item->unk8;
     Matrix_RotateY_80014770(item->unkB << 6, &mtx);
     func_8002FF70(D_800E7980_viewMatrix, &mtx, &mtx);
-    entry = &D_800F4CF0[model];
+    entry = &D_800F4CF0_itemModels[model];
     if (entry->unk0->unkA != 0) {
         verts = (s32 *)0x1F800080;
     } else {

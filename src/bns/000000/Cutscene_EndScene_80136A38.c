@@ -21,7 +21,7 @@ typedef struct Struct800EC060 {
 } Struct800EC060;
 
 extern Game D_800EC410_game;
-extern Struct800EC060 D_800EC060;
+extern Struct800EC060 D_800EC060_roomGrid;
 extern CdlLOC D_8013C1C0_end3StrPos;
 extern s32 D_8013C218_ringBuf;
 extern s32 D_8013C4F8_savedVSyncCallback;
@@ -81,7 +81,7 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     func_8002FB10(D_8013C4FC_savedGeomScreen);
     D_800EC410_game.db[0].primBase = (void *)0x801A8000; // the word after each OT
     D_800EC410_game.db[1].primBase = (void *)0x801C1000;
-    p = &D_800EC060;
+    p = &D_800EC060_roomGrid;
     p->unk24 = D_8013C500_savedDepthCue24;
     p->unk28 = D_8013C504_savedDepthCue28;
     p->unk20 = D_8013C508_savedBackColor;

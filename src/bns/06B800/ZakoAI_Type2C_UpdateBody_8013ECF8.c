@@ -22,7 +22,7 @@ typedef struct SubB4 {
     s16 unk22;
 } SubB4;
 
-extern u8 D_800E78A5;
+extern u8 D_800E78A5_zakoAreaDisp;
 extern void Zako_AddHitSphere_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
 extern void DextersIsland_DrawShadow_8013EC9C(SubB4 *, s32);
 extern void Zako_DebugDrawBox_800590EC(Vec3i *, s32, s32);
@@ -47,7 +47,7 @@ void ZakoAI_Type2C_UpdateBody_8013ECF8(Zako *z) {
         }
     }
     DextersIsland_DrawShadow_8013EC9C(out, 0xB4);
-    if (D_800E78A5 >= 2) {
+    if (D_800E78A5_zakoAreaDisp >= 2) {
         center.x = out->x;
         center.y = out->y;
         center.z = out->z;

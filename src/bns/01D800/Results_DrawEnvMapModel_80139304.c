@@ -21,7 +21,7 @@ typedef struct UnkArg {
     u8 unk15;
 } UnkArg;
 
-extern UnkF4 D_800F4CF0[];
+extern UnkF4 D_800F4CF0_itemModels[];
 extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800E7DC0_projVerts[];
 extern void *D_800EC418_gameOt;
@@ -44,7 +44,7 @@ void Results_DrawEnvMapModel_80139304(s32 modelId, UnkArg *obj) {
     mtx.t[2] = obj->unk8;
     Matrix_RotateY_80014770(obj->unk15 << 6, &mtx);
     func_8002FF70(D_800E7980_viewMatrix, &mtx, &mtx);
-    ptr = &D_800F4CF0[modelId];
+    ptr = &D_800F4CF0_itemModels[modelId];
     if (ptr->unk0->unkA != 0) {
         verts = (u8 *)0x1F800080;
     } else {

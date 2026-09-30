@@ -43,8 +43,8 @@ extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
-extern u8 D_800B213D;
-extern Tbl80071180 D_800B2140[];
+extern u8 D_800B213D_debrisNext;
+extern Tbl80071180 D_800B2140_debrisPieces[];
 extern Obj80071180 D_800BB9E0_debris[];
 
 void Effect_SpawnDebris_80071180(Vec3s *pos, s32 arg1) {
@@ -59,9 +59,9 @@ void Effect_SpawnDebris_80071180(Vec3s *pos, s32 arg1) {
     do {
         p->unk3C = 3;
         p->unk3D = 0;
-        p->unk30 = pos->x + D_800B2140[i].unk0;
-        p->unk32 = pos->y + D_800B2140[i].unk2;
-        p->unk34 = pos->z + D_800B2140[i].unk4;
+        p->unk30 = pos->x + D_800B2140_debrisPieces[i].unk0;
+        p->unk32 = pos->y + D_800B2140_debrisPieces[i].unk2;
+        p->unk34 = pos->z + D_800B2140_debrisPieces[i].unk4;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
         p->unk36 = ((D_800AE9D2_rand2 >> 8) & 0x3F) - 0x20;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -77,11 +77,11 @@ void Effect_SpawnDebris_80071180(Vec3s *pos, s32 arg1) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         p->unk28.z = (D_800AE9D0_rand1 >> 8) - 0x80;
         p->unk20 = p->unk28;
-        scale.x = D_800B2140[i].unk6;
-        scale.y = D_800B2140[i].unk8;
-        scale.z = D_800B2140[i].unkA;
+        scale.x = D_800B2140_debrisPieces[i].unk6;
+        scale.y = D_800B2140_debrisPieces[i].unk8;
+        scale.z = D_800B2140_debrisPieces[i].unkA;
         Matrix_FromScale_800147F0(&scale, p);
-        D_800B213D = (D_800B213D + 1) % 12;
+        D_800B213D_debrisNext = (D_800B213D_debrisNext + 1) % 12;
         i++;
         p++;
     } while (i < 6);

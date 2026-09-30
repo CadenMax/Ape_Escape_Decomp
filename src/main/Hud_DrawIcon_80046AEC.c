@@ -23,7 +23,7 @@ typedef struct {
 } SprDef;
 
 extern Game D_800EC410_game;
-extern SprDef D_800AF1C0[];
+extern SprDef D_800AF1C0_hudIconSprites[];
 
 void Hud_DrawIcon_80046AEC(s32 icon, s32 x, s32 y, s32 semi) {
 
@@ -36,7 +36,7 @@ void Hud_DrawIcon_80046AEC(s32 icon, s32 x, s32 y, s32 semi) {
     u32 tp = 0xE1000200;
     u32 mk = 0xFFFFFF;
 
-    d = &D_800AF1C0[icon];
+    d = &D_800AF1C0_hudIconSprites[icon];
     semi = (semi != 0);
     code = (semi << 25) | 0x65000000;
     xy = (y << 16) | (x & 0xFFFF);

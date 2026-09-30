@@ -1,7 +1,7 @@
 #include "ctx.h"
 
-extern char D_800A5CB0[];
-extern char D_800A5CC0[];
+extern char D_800A5CB0_strTimCount[];
+extern char D_800A5CC0_strTimPmode[];
 
 extern void DebugText_Log_8008D144(char *, s32);
 extern void func_8002AE38(u32 *, void *);
@@ -26,7 +26,7 @@ void Tim_LoadList_80068D70(u32 *p) {
         id = *p;
         switch (id) {
         default:
-            DebugText_Log_8008D144(D_800A5CB0, n);
+            DebugText_Log_8008D144(D_800A5CB0_strTimCount, n);
             return;
         case 0x10:
             p++;
@@ -49,7 +49,7 @@ void Tim_LoadList_80068D70(u32 *p) {
                 func_800286EC(0);
                 continue;
             default:
-                func_800A3800(D_800A5CC0, *p);
+                func_800A3800(D_800A5CC0_strTimPmode, *p);
                 func_800A37E0(1);
                 goto tex;
             }
@@ -81,7 +81,7 @@ void Tim_LoadList_80068D70(u32 *p) {
         func_800286EC(0);
         continue;
     err:
-        func_800A3800(D_800A5CC0, *p);
+        func_800A3800(D_800A5CC0_strTimPmode, *p);
         func_800A37E0(1);
         return;
     }

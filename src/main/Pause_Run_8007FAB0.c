@@ -50,17 +50,17 @@ extern Gadgets D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern u32 D_800F5284[];
 extern Help D_800B2678_gadgetHelp[];
-extern u8 D_800B2754[];
+extern u8 D_800B2754_exitStagePrompt[];
 extern u8 D_800B2768[];
-extern u8 D_800B276C[];
-extern u8 D_800B2770[];
-extern u8 D_800B2774[];
-extern u8 D_800B2794[];
-extern u8 D_800A61C4[];
+extern u8 D_800B276C_yesLabel[];
+extern u8 D_800B2770_noLabel[];
+extern u8 D_800B2774_returnLabel[];
+extern u8 D_800B2794_retryLabel[];
+extern u8 D_800A61C4_strPacketFlow[];
 extern Model D_800EC120_gadgetModels[];
-extern Model D_800EC190[];
+extern Model D_800EC190_rcRemoteModel[];
 extern s32 D_800E7DC0_projVerts[];
-extern MATRIX D_800AF180;
+extern MATRIX D_800AF180_aspectMatrix;
 extern MATRIX D_800E7980_viewMatrix;
 
 extern void Cd_Manage_800125B8(void);
@@ -236,7 +236,7 @@ s32 Pause_Run_8007FAB0(void) {
             }
             do { do { ret = 0; } while (0); } while (0);
             Text_SetPos_8008DE90(0x100, 0xAA);
-            Text_Print_8008DEA8(D_800B2774);
+            Text_Print_8008DEA8(D_800B2774_returnLabel);
             Pause_DrawLabels_80081DE8();
             p = D_800EC410_game.prim;
             for (i = 0; i < 4; i++) {
@@ -324,12 +324,12 @@ s32 Pause_Run_8007FAB0(void) {
             break;
         case 4:
             D_800EC410_game.prim = p;
-            Font_DrawString_8008231C(D_800B2754, (0x180 - Font_StringWidth_800822C4(D_800B2754)) >> 1, 0x64, 2);
+            Font_DrawString_8008231C(D_800B2754_exitStagePrompt, (0x180 - Font_StringWidth_800822C4(D_800B2754_exitStagePrompt)) >> 1, 0x64, 2);
             Font_DrawString_8008231C(D_800B2768, (0x180 - Font_StringWidth_800822C4(D_800B2768)) >> 1, 0x78, 2);
-            Font_DrawString_8008231C(D_800B276C, (0x180 - Font_StringWidth_800822C4(D_800B276C)) >> 1, 0x8C, 2);
-            Font_DrawString_8008231C(D_800B2770, (0x180 - Font_StringWidth_800822C4(D_800B2770)) >> 1, 0xA0, 2);
+            Font_DrawString_8008231C(D_800B276C_yesLabel, (0x180 - Font_StringWidth_800822C4(D_800B276C_yesLabel)) >> 1, 0x8C, 2);
+            Font_DrawString_8008231C(D_800B2770_noLabel, (0x180 - Font_StringWidth_800822C4(D_800B2770_noLabel)) >> 1, 0xA0, 2);
             if (Stage_IsTimed_80097758() != 0) {
-                Font_DrawString_8008231C(D_800B2794, (0x180 - Font_StringWidth_800822C4(D_800B2794)) >> 1, 0xB4, 2);
+                Font_DrawString_8008231C(D_800B2794_retryLabel, (0x180 - Font_StringWidth_800822C4(D_800B2794_retryLabel)) >> 1, 0xB4, 2);
             }
             b = D_800E53E0_pad.repeat;
             if (b & 0x5000) {
@@ -348,13 +348,13 @@ s32 Pause_Run_8007FAB0(void) {
             w = 0x60;
             switch (cur) {
             case 0:
-                w = Font_StringWidth_800822C4(D_800B276C) + 0x30;
+                w = Font_StringWidth_800822C4(D_800B276C_yesLabel) + 0x30;
                 break;
             case 1:
-                w = Font_StringWidth_800822C4(D_800B2770) + 0x30;
+                w = Font_StringWidth_800822C4(D_800B2770_noLabel) + 0x30;
                 break;
             case 2:
-                w = Font_StringWidth_800822C4(D_800B2794) + 0x30;
+                w = Font_StringWidth_800822C4(D_800B2794_retryLabel) + 0x30;
                 break;
             }
             Pause_DrawCursor_800821B0(0xC0, cur * 20 + 0x8C, w);
@@ -466,7 +466,7 @@ s32 Pause_Run_8007FAB0(void) {
                     func_80030E80(&m, &sc);
                 }
                 m2 = m;
-                func_8002FF70(&D_800AF180, &m, &m);
+                func_8002FF70(&D_800AF180_aspectMatrix, &m, &m);
                 if ((1 << i) & D_800F5284[0]) {
                     switch (i) {
                     case 0:
@@ -483,16 +483,16 @@ s32 Pause_Run_8007FAB0(void) {
                         } else {
                             v.vy = 0x800;
                         }
-                        D_800E7980_viewMatrix = D_800AF180;
+                        D_800E7980_viewMatrix = D_800AF180_aspectMatrix;
                         Radar_DrawGadgetModel_8009A654(&m, &m2, &v, D_800EC410_game.frame << 7);
                         break;
                     case 7:
-                        Model_ProjectRigid_800161E0(&D_800EC190[0], &m, D_800E7DC0_projVerts);
-                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, &D_800EC190[0]);
+                        Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[0], &m, D_800E7DC0_projVerts);
+                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, &D_800EC190_rcRemoteModel[0]);
                         m.t[0] += 0x40;
                         func_80030A50(0x800, &m);
-                        Model_ProjectRigid_800161E0(&D_800EC190[4], &m, D_800E7DC0_projVerts);
-                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, &D_800EC190[4]);
+                        Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[4], &m, D_800E7DC0_projVerts);
+                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, &D_800EC190_rcRemoteModel[4]);
                         break;
                     case 5:
                         Matrix_Identity_8004639C(&m3);
@@ -515,7 +515,7 @@ s32 Pause_Run_8007FAB0(void) {
                 }
             }
             Text_SetPos_8008DE90(0x114, 0x8A);
-            Text_Print_8008DEA8(D_800B2774);
+            Text_Print_8008DEA8(D_800B2774_returnLabel);
             b = D_800E53E0_pad.held & D_800E53E0_pad.changed;
             p = D_800EC410_game.prim;
             do {
@@ -690,7 +690,7 @@ s32 Pause_Run_8007FAB0(void) {
         }
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm);
         if ((u32)(bufs[D_800EC410_game.bufIdx] + 0x9000) < (u32)D_800EC410_game.prim) {
-            func_800A3800(D_800A61C4);
+            func_800A3800(D_800A61C4_strPacketFlow);
         }
         if (D_800BF034_pause.state == 0) {
             gte_SetGeomScreen(h);

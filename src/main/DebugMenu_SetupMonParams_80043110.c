@@ -5,7 +5,7 @@ typedef struct {
     u8 unk0[0x24];
 } UnkAED6C;
 
-extern UnkAED6C D_800AED6C[];
+extern UnkAED6C D_800AED6C_monParamMenuItems[];
 extern Monkey D_800E55C0_monkeys[];
 extern void *D_800B4E04_radarTarget;
 extern u8 *D_800B4DB0_monParams;
@@ -23,7 +23,7 @@ void DebugMenu_SetupMonParams_80043110(s32 idx) {
     void *fn;
 
     m = &D_800E55C0_monkeys[idx];
-    item = D_800AED6C;
+    item = D_800AED6C_monParamMenuItems;
     fn = (void *)DebugMenu_MonParamsChanged_80043378;
 
     DebugMenu_BindValue_8007D240(item, D_800B4E04_radarTarget, 0);

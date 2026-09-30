@@ -7,11 +7,11 @@ typedef struct Vec8 {
     s16 pad;
 } Vec8;
 
-extern u8 D_800B1C70[];
+extern u8 D_800B1C70_boltStripTex[];
 
 void Effect_DrawStrip_8006F430(Vec8 *arg0, s32 arg1, u8 *arg2, s32 arg3);
 
-// // Electric bolt: 17 points between two positions with random vertical jitter, drawn with func_8006F430 (texture D_800B1C70). Shock fences, zap barriers and zako beams.
+// // Electric bolt: 17 points between two positions with random vertical jitter, drawn with func_8006F430 (texture D_800B1C70_boltStripTex). Shock fences, zap barriers and zako beams.
 void Effect_DrawBolt_8006F2D4(Vec8 *from, Vec8 *to, u16 seed) {
     Vec8 pts[17];
     Vec8 *p;
@@ -32,5 +32,5 @@ void Effect_DrawBolt_8006F2D4(Vec8 *from, Vec8 *to, u16 seed) {
         }
         p++;
     }
-    Effect_DrawStrip_8006F430(pts, 16, D_800B1C70, 16);
+    Effect_DrawStrip_8006F430(pts, 16, D_800B1C70_boltStripTex, 16);
 }

@@ -11,18 +11,18 @@ typedef struct {
 } Entry;
 
 extern Game D_800EC410_game;
-extern u8 D_800DFFE0[12][0x18];
+extern u8 D_800DFFE0_timeAttackMonkeyStates[12][0x18];
 extern u8 D_800DFEC0_levelMonkeyStates[12][0x18];
 extern u8 D_800DF8E0_roomMonkeyStates[][8];
 extern s16 D_800B3978_entryShowsHud;
 extern s32 D_801544CC;
-extern u16 D_800E00A0[];
-extern u8 D_800DFD48;
-extern u8 D_800DFD70;
+extern u16 D_800E00A0_roomMonkeyCounts[];
+extern u8 D_800DFD48_specterLandStatus;
+extern u8 D_800DFD70_specterLandMonkeysCaught;
 extern u8 D_800DFD30_levelStatus[];
 extern u8 D_800DFD58_levelMonkeysCaught[];
 extern u16 D_800E00D0_entryClearStatus;
-extern u16 D_800B396C[];
+extern u16 D_800B396C_demoMonkeyCounts[];
 
 extern s32 Room_Kind_80010CA4(s32);
 extern s32 Room_Level_80010CC0(s32);
@@ -49,7 +49,7 @@ s32 Level_EnterRoom_80096794(s32 room) {
         if (D_800EC410_game.gameMode == 0x13) {
             for (i = 0; i < 12; i++) {
                 for (j = 0; j < 8; j++) {
-                    D_800DFFE0[i][j] = 0;
+                    D_800DFFE0_timeAttackMonkeyStates[i][j] = 0;
                 }
             }
         }
@@ -77,7 +77,7 @@ s32 Level_EnterRoom_80096794(s32 room) {
         i = 0;
         D_800EC410_game.levelMonkeys = Level_MonkeyCount_800966CC(D_800EC410_game.level);
         for (; i < D_800EC410_game.roomCount * 2; i++) {
-            D_800E00A0[i] = ((u16 *)(p + 6))[i];
+            D_800E00A0_roomMonkeyCounts[i] = ((u16 *)(p + 6))[i];
         }
         if ((u16)(D_800EC410_game.level - 0x18) < 6) {
             D_800EC410_game.levelCoins = 0;
@@ -96,15 +96,15 @@ s32 Level_EnterRoom_80096794(s32 room) {
                 }
                 if (D_800EC410_game.level == 0x1C) {
                     for (j = 0; j < 8; j++) {
-                        D_800DFEC0_levelMonkeyStates[0][j] = D_800DFFE0[0][j];
+                        D_800DFEC0_levelMonkeyStates[0][j] = D_800DFFE0_timeAttackMonkeyStates[0][j];
                     }
                 } else if (D_800EC410_game.level == 0x1B) {
                     for (j = 0; j < 8; j++) {
-                        D_800DFEC0_levelMonkeyStates[0][j] = D_800DFFE0[1][j];
-                        D_800DFEC0_levelMonkeyStates[1][j] = D_800DFFE0[2][j];
-                        D_800DFEC0_levelMonkeyStates[2][j] = D_800DFFE0[3][j];
-                        D_800DFEC0_levelMonkeyStates[3][j] = D_800DFFE0[4][j];
-                        D_800DFEC0_levelMonkeyStates[4][j] = D_800DFFE0[5][j];
+                        D_800DFEC0_levelMonkeyStates[0][j] = D_800DFFE0_timeAttackMonkeyStates[1][j];
+                        D_800DFEC0_levelMonkeyStates[1][j] = D_800DFFE0_timeAttackMonkeyStates[2][j];
+                        D_800DFEC0_levelMonkeyStates[2][j] = D_800DFFE0_timeAttackMonkeyStates[3][j];
+                        D_800DFEC0_levelMonkeyStates[3][j] = D_800DFFE0_timeAttackMonkeyStates[4][j];
+                        D_800DFEC0_levelMonkeyStates[4][j] = D_800DFFE0_timeAttackMonkeyStates[5][j];
                     }
                 }
             } else {
@@ -127,8 +127,8 @@ s32 Level_EnterRoom_80096794(s32 room) {
         if (D_800EC410_game.gameMode == 0x13) {
             D_800EC410_game.clearStatus = 2;
         } else if ((u16)(D_800EC410_game.level - 0x18) < 6) {
-            D_800EC410_game.clearStatus = D_800DFD48;
-            D_800EC410_game.monkeysCaught = D_800DFD70;
+            D_800EC410_game.clearStatus = D_800DFD48_specterLandStatus;
+            D_800EC410_game.monkeysCaught = D_800DFD70_specterLandMonkeysCaught;
         } else {
             D_800EC410_game.clearStatus = D_800DFD30_levelStatus[D_800EC410_game.level];
             D_800EC410_game.monkeysCaught = D_800DFD58_levelMonkeysCaught[D_800EC410_game.level];
@@ -136,8 +136,8 @@ s32 Level_EnterRoom_80096794(s32 room) {
         D_800E00D0_entryClearStatus = D_800EC410_game.clearStatus;
     } else if (D_800EC410_game.level == 0x21) {
         D_800EC410_game.roomCount = 1;
-        D_800EC410_game.levelMonkeys = D_800B396C[D_800EC410_game.demoIdx];
-        D_800EC410_game.monkeysToCatch = D_800B396C[D_800EC410_game.demoIdx];
+        D_800EC410_game.levelMonkeys = D_800B396C_demoMonkeyCounts[D_800EC410_game.demoIdx];
+        D_800EC410_game.monkeysToCatch = D_800B396C_demoMonkeyCounts[D_800EC410_game.demoIdx];
         D_800EC410_game.levelCoins = 0;
     } else {
         D_800EC410_game.roomCount = 0;

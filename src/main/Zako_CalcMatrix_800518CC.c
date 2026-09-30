@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s8 D_800E78AE;
+extern s8 D_800E78AE_zakoSize;
 
 extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
@@ -29,13 +29,13 @@ void Zako_CalcMatrix_800518CC(Zako *z) {
     }
 
     size = z->size;
-    if (size != 0xA || D_800E78AE != 0) {
+    if (size != 0xA || D_800E78AE_zakoSize != 0) {
         if (size == 0xFF) {
             scale.vx = z->scaleX;
             scale.vy = z->scaleY;
             scale.vz = z->scaleZ;
         } else {
-            sz = D_800E78AE;
+            sz = D_800E78AE_zakoSize;
             if (sz == 0) {
                 sz = z->size;
             }

@@ -10,7 +10,7 @@ typedef struct Obj {
 
 extern Monkey *D_800B4DC8_curMonkey;
 extern s32 D_800AEC40_monkeyClock;
-extern u8 D_800B4DC4;
+extern u8 D_800B4DC4_monkeyTargetIsRcCar;
 extern Obj *D_800B4DB8_monkeyTarget;
 extern MATRIX D_800E7980_viewMatrix;
 
@@ -51,7 +51,7 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
     if (mode == 1 && ((D_800AEC40_monkeyClock + m->id) & 1) == 0) {
         return (m->flags.w >> 28) & 1;
     }
-    if (D_800B4DC4 == 0) {
+    if (D_800B4DC4_monkeyTargetIsRcCar == 0) {
         Model_GetRootTrans_800154FC(D_800B4DB8_monkeyTarget, &tp);
     } else {
         tp.vx = D_800B4DB8_monkeyTarget->unk24;

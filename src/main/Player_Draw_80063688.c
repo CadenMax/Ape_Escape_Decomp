@@ -57,12 +57,12 @@ extern s32 D_800E7980_viewMatrix[];
 extern s32 D_800E7DC0_projVerts[];
 extern s8 D_800EC392_heldGadget;
 extern Gadgets D_800F51E0_gadgets;
-extern St5290 D_800F5290;
+extern St5290 D_800F5290_swim;
 extern s16 D_800F4E8E_playerBlink;
 extern s16 D_800EC388_playerCookies;
-extern s32 D_800F52A0;
-extern Obj16 D_800EC1A0;
-extern M32 D_800E9F00;
+extern s32 D_800F52A0_swimShotTimer;
+extern Obj16 D_800EC1A0_waterNetModel;
+extern M32 D_800E9F00_gadgetBoneMat;
 extern Obj16 D_800EC120_gadgetModels[];
 extern M32 D_800E9D20_boneMats[];
 
@@ -225,18 +225,18 @@ void Player_Draw_80063688(void) {
             Gadget_StopSounds_8007A1E0(4);
         }
     } else if (Player_IsSwimming_80068BDC() != 0) {
-        Model_ProjectRigid_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0_projVerts);
-        Model_Draw_80017CF4((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC1A0);
+        Model_ProjectRigid_800161E0(&D_800EC1A0_waterNetModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
+        Model_Draw_80017CF4((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC1A0_waterNetModel);
         if (D_800E6990_cameraCtl.lookMode != 1 && (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400) &&
-            D_800EC388_playerCookies > 0 && D_800F52A0 == 0) {
+            D_800EC388_playerCookies > 0 && D_800F52A0_swimShotTimer == 0) {
             Swim_CaptureShotStart_8007C678();
         }
-        if (D_800F52A0 > 0) {
+        if (D_800F52A0_swimShotTimer > 0) {
             Swim_CaptureShotUpdate_8007C72C();
         }
         Player_SwimSound_80068C20();
     } else {
-        r = &D_800F5290;
+        r = &D_800F5290_swim;
         if (r->unk18 != -1) {
             Sound_StopSE_80088144(r->unk1A, r->unk18);
             r->unk18 = -1;

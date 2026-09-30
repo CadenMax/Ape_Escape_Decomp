@@ -40,7 +40,7 @@ extern Out *D_800E1934_spuRegs;
 extern u8 *D_800B4EA8_sndProgram;
 extern Rec *D_800B4EB0_sndTone;
 extern u8 *D_800B4EA0_sndChannel;
-extern u8 *D_800E1920;
+extern u8 *D_800E1920_sndVelocityTable;
 extern u8 D_800B4250_panTable[][2];
 extern Tbl D_800E1240_sndBanks[];
 
@@ -124,7 +124,7 @@ void Snd_EvSENoteOn_8009C0DC(u8 seq) {
     v->seKey = c->seKey;
     v->volChan = D_800B4EA0_sndChannel[0xE];
     v->volProg = D_800B4EA8_sndProgram[1];
-    v->volVel = D_800E1920[c->data2 + 2];
+    v->volVel = D_800E1920_sndVelocityTable[c->data2 + 2];
     v->volTone = D_800B4EB0_sndTone->unkB;
     v->panL = D_800B4250_panTable[Snd_CalcPan_8009E864(4, 0) >> 2][0];
     v->panR = D_800B4250_panTable[Snd_CalcPan_8009E864(4, 0) >> 2][1];

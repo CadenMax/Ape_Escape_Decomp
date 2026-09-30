@@ -66,7 +66,7 @@ typedef struct {
     s16 z;
 } Vec3s;
 
-extern StructBBDF4 D_800BBDF4[];
+extern StructBBDF4 D_800BBDF4_messageEntries[];
 extern u8 D_800E3994[];
 extern StructF4E70 D_800F4E70_hudPanels;
 
@@ -94,7 +94,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
     StructBBD10 *g;
     StructE3950 *h;
 
-    e = &D_800BBDF4[idx];
+    e = &D_800BBDF4_messageEntries[idx];
     switch (e->unk0) {
     case 0:
     case 1:
@@ -104,7 +104,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         if (MsgWin_IsOpen_8008E01C() != 0) {
             return;
         }
-        g = (StructBBD10 *)((u8 *)D_800BBDF4 - 0xE4);
+        g = (StructBBD10 *)((u8 *)D_800BBDF4_messageEntries - 0xE4);
         MsgWin_Open_8008DFCC();
         e->unk16 = 1;
         e->unk14 = 0x1D;
@@ -117,7 +117,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         sp18.unk4 = g->unk144;
         sp18.unk8 = 1;
         Cd_Queue_80012360(2, &sp18, D_800E3994, 0);
-        Cd_Queue_80012360(0x20, &sp18, D_800E3994, (u8 *)D_800BBDF4 + 0x66);
+        Cd_Queue_80012360(0x20, &sp18, D_800E3994, (u8 *)D_800BBDF4_messageEntries + 0x66);
         g->unk149 = 1;
         Game_Transition_8005D130(3, 0, 0);
         h = (StructE3950 *)((u8 *)D_800E3994 - 0x44);

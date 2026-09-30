@@ -11,11 +11,11 @@ typedef struct BigElem {
 
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180;
+extern MATRIX D_800AF180_aspectMatrix;
 extern MATRIX D_800AE920;
 extern s32 D_80138D28;
 extern Dobj D_800EC120_gadgetModels[];
-extern Dobj D_800EC190[];
+extern Dobj D_800EC190_rcRemoteModel[];
 extern s32 D_800E7DC0_projVerts;
 
 extern void func_80030710(s32, MATRIX *);
@@ -42,7 +42,7 @@ void NewGadget_DrawGadget_801380D4(void) {
     BigElem *elem;
     s32 f;
 
-    D_800E7980_viewMatrix = D_800AF180;
+    D_800E7980_viewMatrix = D_800AF180_aspectMatrix;
     m = D_800AE920;
     m.t[0] = 0x40;
     m.t[1] = 0x10;
@@ -64,13 +64,13 @@ void NewGadget_DrawGadget_801380D4(void) {
         return;
     case 7:
         m.t[2] = 0x200;
-        Model_ProjectRigid_800161E0(&D_800EC190[0], &m, &D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, &D_800EC190[0]);
+        Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[0], &m, &D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, &D_800EC190_rcRemoteModel[0]);
         m.t[0] += 0x40;
         m.t[1] += 0x40;
         func_80030A50(0x800, &m);
-        Model_ProjectRigid_800161E0(&D_800EC190[4], &m, &D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, &D_800EC190[4]);
+        Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[4], &m, &D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, &D_800EC190_rcRemoteModel[4]);
         return;
     case 5:
         Matrix_Identity_8004639C(&m2);

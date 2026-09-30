@@ -26,7 +26,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern D_800DF898_t D_800DF898_debugText;
-extern s32 D_800DF8BC;
+extern s32 D_800DF8BC_debugTextColour;
 extern s32 D_800DF8C0_debugTextTpage;
 
 extern void DebugText_PutChar_8008C514(s32);
@@ -53,7 +53,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
     }
     va_start(ap, fmt);
     D_800DF8C0_debugTextTpage = 0x1F;
-    D_800DF8BC = 0;
+    D_800DF8BC_debugTextColour = 0;
     i = 1;
     for (c = fmt[0]; c != 0; c = fmt[i++]) {
         switch (c) {
@@ -62,7 +62,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
             D_800DF898_debugText.unkC++;
             break;
         case '`':
-            D_800DF8BC = fmt[i++] - '0';
+            D_800DF8BC_debugTextColour = fmt[i++] - '0';
             break;
         case '%':
             c = fmt[i++];
@@ -111,7 +111,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
                 while (*s != 0) {
                     if (*s == '`') {
                         s++;
-                        D_800DF8BC = *s++ - '0';
+                        D_800DF8BC_debugTextColour = *s++ - '0';
                     }
                     DebugText_PutChar_8008C514(*s++ - 0x20);
                 }

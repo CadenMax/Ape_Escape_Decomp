@@ -44,7 +44,7 @@ extern u8 D_800E69C2_camLookMode;
 extern Emitter D_800BAE50_rcSignalEmitter;
 extern RCCar D_800F5AE0_rcCar;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_800B1C80[];
+extern u8 D_800B1C80_signalStripTex[];
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 Game_PlayerInControl_8005DCA8(void);
 extern s32 Player_IsSwimming_80068BDC(void);
@@ -101,7 +101,7 @@ void RCCar_DrawSignal_8006D0A4(void) {
                 k += 2;
             }
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            Effect_DrawStrip_8006F430(v, 2, D_800B1C80, ((D_800AE9D0_rand1 >> 8) & 3) + 2);
+            Effect_DrawStrip_8006F430(v, 2, D_800B1C80_signalStripTex, ((D_800AE9D0_rand1 >> 8) & 3) + 2);
             k = (k + 5) % 14;
         }
     }

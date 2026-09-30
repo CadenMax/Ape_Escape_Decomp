@@ -1,7 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
-// D_800EC410_game: the main game block (0x82E0 bytes; D_800F46F0 follows).
+// D_800EC410_game: the main game block (0x82E0 bytes; D_800F46F0_monkeyAttachModels follows).
 //   0x0000-0x80FF  graphics: packet cursor, ordering table, the two draw buffers
 //   0x8100-0x819B  game state: mode, level, room, exit reason, lives, clock, monkey counts
 //   0x819C-0x82DF  the loaded room: file pointers set by Room_Enter_80031B80, the camera, counts
@@ -109,7 +109,7 @@ typedef struct Game {
     s16 levelMonkeys;           // 0x818E monkeys in the level (Level_MonkeyCount; 24 for Specter Land); catching them all = clear status 2
     s16 monkeysToCatch;             // 0x8190 HUD monkey heads
     s16 levelCoins;             // 0x8192 Specter Coins in the level (level table byte 3; summed over levels 0x18-0x1D)
-    u8 *unk8194;                // 0x8194 stage-file section at 0x80154000 + [0x801544CC] (u16 pairs per room copied to D_800E00A0); no reader found
+    u8 *unk8194;                // 0x8194 stage-file section at 0x80154000 + [0x801544CC] (u16 pairs per room copied to D_800E00A0_roomMonkeyCounts); no reader found
     s32 unk8198;                    // 0x8198
     void *levelHeader;              // 0x819C 0x80154000 + level table entry
     void *roomMap;                  // 0x81A0 room map header (w, h, n, data)

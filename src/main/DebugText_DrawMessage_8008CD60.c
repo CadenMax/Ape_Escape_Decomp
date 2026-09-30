@@ -42,7 +42,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Unk800DF898 D_800DF898_debugText;
 extern s16 D_800B357C_debugMessages[][12];
-extern UV D_800B3510[];
+extern UV D_800B3510_debugMessageUVs[];
 
 // Draws message msg as a row of 24x24 / 16x16 glyph sprites from D_800B357C_debugMessages[msg] (-1 terminated) at the debug-print position. No callers.
 void DebugText_DrawMessage_8008CD60(s16 msg) {
@@ -77,8 +77,8 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
             w = h;
             p->clut = 0x1874;
         }
-        p->u0 = D_800B3510[ch].u;
-        p->v0 = D_800B3510[ch].v;
+        p->u0 = D_800B3510_debugMessageUVs[ch].u;
+        p->v0 = D_800B3510_debugMessageUVs[ch].v;
         if (ch == 0x15) {
             p->w = w;
             p->h = h;

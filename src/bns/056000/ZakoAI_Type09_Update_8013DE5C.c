@@ -17,7 +17,7 @@ extern Game D_800EC410_game;
 extern u16 D_800EC2FE_playerState;
 extern u8 D_800B4E48_playerBodyPoint[];
 extern u8 D_80141158_type09HitChunks[];
-extern u8 D_800B1CB4[];
+extern u8 D_800B1CB4_ringTemplates[];
 extern u8 D_80141150_type09SlidePuffFx[];
 
 extern void ZakoAI_Type09_Init_8013DD5C(Zako *);
@@ -137,7 +137,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
                 if ((frame == 25 || frame == 38) && (z->contact >> 28) == 6 && (D_800EC2FE_playerState < 0x1D0 || D_800EC2FE_playerState > 0x210)) {
                     Effect_SpawnChunks_80070310(D_800B4E48_playerBodyPoint, D_80141158_type09HitChunks);
                     Effect_Spawn_80069918(0x112, D_800B4E48_playerBodyPoint);
-                    Effect_SpawnRings_800702E4(D_800B4E48_playerBodyPoint, D_800B1CB4, 1, 0, &z->dir);
+                    Effect_SpawnRings_800702E4(D_800B4E48_playerBodyPoint, D_800B1CB4_ringTemplates, 1, 0, &z->dir);
                 }
                 if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
                     z->state = 14;

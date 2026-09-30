@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180;
+extern MATRIX D_800AF180_aspectMatrix;
 extern void func_800301D0(VECTOR *, VECTOR *);
 extern s32 func_800303E0(s32);
 extern void func_80030470(MATRIX *, VECTOR *, VECTOR *);
@@ -9,7 +9,7 @@ extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 
 // Points the view matrix D_800E7980_viewMatrix from `a` towards `b`: yaw from the XZ
 // direction, then pitch, with the translation set to -a and rotated into view
-// space. Finally combined with D_800AF180 (unknown).
+// space. Finally combined with D_800AF180_aspectMatrix (unknown).
 void LevelSelect_LookAt_8013853C(SVECTOR *a, SVECTOR *b) {
     VECTOR dir;
     VECTOR nrm;
@@ -47,5 +47,5 @@ void LevelSelect_LookAt_8013853C(SVECTOR *a, SVECTOR *b) {
     D_800E7980_viewMatrix.m[2][2] = (len * z1) >> 12;
 
     func_80030470(&D_800E7980_viewMatrix, (VECTOR *)D_800E7980_viewMatrix.t, (VECTOR *)D_800E7980_viewMatrix.t);
-    func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+    func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }

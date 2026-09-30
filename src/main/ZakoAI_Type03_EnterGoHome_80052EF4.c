@@ -1,10 +1,10 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s8 D_800E78AD[];
+extern s8 D_800E78AD_zakoValue3[];
 extern void Obj_Countdown_800558AC(Zako *, s32);
 
-// ZakoAI type 0x03: enter state 5 (return home) with countdown D_800E78AD or 0x32
+// ZakoAI type 0x03: enter state 5 (return home) with countdown D_800E78AD_zakoValue3 or 0x32
 void ZakoAI_Type03_EnterGoHome_80052EF4(Zako *z) {
     s32 timer;
 
@@ -12,8 +12,8 @@ void ZakoAI_Type03_EnterGoHome_80052EF4(Zako *z) {
     z->anim = 0;
     z->animFrame = z->animTable[0];
     timer = 0x32;
-    if (D_800E78AD[0] != 0) {
-        timer = D_800E78AD[0];
+    if (D_800E78AD_zakoValue3[0] != 0) {
+        timer = D_800E78AD_zakoValue3[0];
     }
     Obj_Countdown_800558AC(z, timer);
 }

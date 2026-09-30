@@ -23,7 +23,7 @@ typedef struct Struct5242CB {
 } Struct5242CB;
 
 extern Struct7890 D_800E7890_zakoCtl;
-extern s8 D_800E78AF;
+extern s8 D_800E78AF_zakoWeight;
 extern StructAF410 D_800AF410_knockbackTable[];
 
 extern void Zako_StartKnockback_800522C8(Zako *, void *, s16, s16);
@@ -68,7 +68,7 @@ void Zako_ApplyKnockback_8005242C(Zako *z, Struct5242CB *shape) {
     if ((s8)z->weight == 10) {
         speed = 0;
     } else {
-        speed = (speed * (10 - D_800E78AF - (s8)z->weight)) / 10;
+        speed = (speed * (10 - D_800E78AF_zakoWeight - (s8)z->weight)) / 10;
     }
     Zako_StartKnockback_800522C8(z, &shape->unk18, speed, var_a3);
 }

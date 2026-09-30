@@ -161,12 +161,12 @@ extern St4E70 D_800F4E70_hudPanels;
 extern s32 D_800EC0D4_gravt;
 extern s32 D_800EC0F4_runsp;
 extern s32 D_800EC0EC_tobim;
-extern St5290 D_800F5290;
+extern St5290 D_800F5290_swim;
 extern Lim D_800AF040_surfaceGrip[];
 extern s32 D_800F4EA8_playerTransitions;
 extern void (*D_800B048C_playerActions[])(void);
-extern MATRIX D_800AE820;
-extern MATRIX D_800AE840;
+extern MATRIX D_800AE820_rotY30Pos;
+extern MATRIX D_800AE840_rotY30Neg;
 
 extern u8 *Mem_Smalloc_8008C17C();
 extern void Cd_FilePos_80012C0C(Struct10 *arg0, u16 arg1);
@@ -669,10 +669,10 @@ L613A4:
             sc->unk8 = D_800EC2A0_player.dir;
             break;
         case 8:
-            func_800300D0(&D_800AE820, &D_800EC2A0_player.dir, &sc->unk8);
+            func_800300D0(&D_800AE820_rotY30Pos, &D_800EC2A0_player.dir, &sc->unk8);
             break;
         case 9:
-            func_800300D0(&D_800AE840, &D_800EC2A0_player.dir, &sc->unk8);
+            func_800300D0(&D_800AE840_rotY30Neg, &D_800EC2A0_player.dir, &sc->unk8);
             break;
         case 10:
             if (sc->unk8.vx >= 0x800) {
@@ -792,16 +792,16 @@ L613A4:
                 D_800EC2A0_player.velX = 0;
                 D_800EC2A0_player.velY = -0xA000;
                 D_800EC2A0_player.velZ = 0;
-                if ((sc->unk58 & 0xA) && D_800F5290.unk14 == 0) {
-                    D_800F5290.unk14 = 0x1E;
+                if ((sc->unk58 & 0xA) && D_800F5290_swim.unk14 == 0) {
+                    D_800F5290_swim.unk14 = 0x1E;
                 }
             } else if (sc->unk54 & 0xA) {
                 D_800EC2A0_player.velX = D_800EC2A0_player.swimDir.vx << 5;
                 D_800EC2A0_player.velY = D_800EC2A0_player.swimDir.vy << 5;
                 D_800EC2A0_player.velZ = D_800EC2A0_player.swimDir.vz << 5;
                 D_800EC2A0_player.animFrame++;
-                if ((sc->unk58 & 0xA) && D_800F5290.unk14 == 0) {
-                    D_800F5290.unk14 = 0x1E;
+                if ((sc->unk58 & 0xA) && D_800F5290_swim.unk14 == 0) {
+                    D_800F5290_swim.unk14 = 0x1E;
                 } else {
                     Pad_Vibrate_8001418C(1, 0x4A, 2);
                 }
@@ -811,7 +811,7 @@ L613A4:
                 D_800EC2A0_player.velZ = D_800EC2A0_player.swimDir.vz * 21;
             }
             {
-                St5290 *r = &D_800F5290;
+                St5290 *r = &D_800F5290_swim;
                 s32 t = r->unk14;
                 if (t > 0) {
                     Pad_Vibrate_8001418C(1, t * 8, 1);

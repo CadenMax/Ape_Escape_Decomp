@@ -49,14 +49,14 @@ extern u16 D_800AE9D2_rand2;
 extern Player D_800EC2A0_player;
 extern SVECTOR D_800B4E40_playerFootPoint;
 extern SVECTOR D_800B4E48_playerBodyPoint;
-extern s16 D_800B4E50;
+extern s16 D_800B4E50_waterSurfaceY;
 extern Particle D_800B99C0_effects[100];
-extern char D_800A5CD0[];
+extern char D_800A5CD0_strEffectIllegalCmd[];
 extern char D_800A5CF0[];
 extern char D_800A5CF4[];
-extern char D_800A5CF8[];
+extern char D_800A5CF8_strEffectLoopDepth[];
 extern u8 D_800B1F00[];
-extern u8 D_800B1C58[];
+extern u8 D_800B1C58_stripTextures[];
 
 extern void Effects_Draw_80069980(void);
 extern void func_800A3800();
@@ -116,7 +116,7 @@ void Effects_Update_80069C4C(void) {
             }
             switch (*pc++) {
             default:
-                func_800A3800(D_800A5CD0, p->active);
+                func_800A3800(D_800A5CD0_strEffectIllegalCmd, p->active);
                 for (k = -1; k < 5; k++) {
                     func_800A3800(D_800A5CF0, pc[k]);
                 }
@@ -153,7 +153,7 @@ void Effects_Update_80069C4C(void) {
             case 1:
                 p->sp++;
                 if (p->sp >= 2) {
-                    func_800A3800(D_800A5CF8, p->active, pc[-1]);
+                    func_800A3800(D_800A5CF8_strEffectLoopDepth, p->active, pc[-1]);
                 }
                 p->ret[p->sp] = pc + 1;
                 p->cnt[p->sp] = *(u8 *)pc;
@@ -162,7 +162,7 @@ void Effects_Update_80069C4C(void) {
             case 2:
                 p->sp++;
                 if (p->sp >= 2) {
-                    func_800A3800(D_800A5CF8, p->active, pc[-1]);
+                    func_800A3800(D_800A5CF8_strEffectLoopDepth, p->active, pc[-1]);
                 }
                 p->ret[p->sp] = pc + 2;
                 p->cnt[p->sp] = *(u8 *)pc;
@@ -356,12 +356,12 @@ void Effects_Update_80069C4C(void) {
                     Effect_Spawn_80069918(0x107, &s18);
                     run = 0;
                     p->active = 0;
-                } else if (D_800B4E50 < p->pos.vy) {
+                } else if (D_800B4E50_waterSurfaceY < p->pos.vy) {
                     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
                     func_800A3820(&s28, 0, 8);
                     run = 0;
                     s28.vx = p->pos.vx;
-                    s28.vy = D_800B4E50;
+                    s28.vy = D_800B4E50_waterSurfaceY;
                     s28.vz = p->pos.vz;
                     s20 = s28;
                     Effect_SpawnRings_800702E4(&s20, D_800B1F00, 1, 0, 0);
@@ -373,7 +373,7 @@ void Effects_Update_80069C4C(void) {
                 s38.vx = p->pos.vx + p->vx * 3;
                 s38.vy = p->pos.vy + p->vy * 3;
                 s38.vz = p->pos.vz + p->vz * 3;
-                Effect_DrawStrip_8006F430(&s30, 2, D_800B1C58 + *pc++ * 8, p->unk12);
+                Effect_DrawStrip_8006F430(&s30, 2, D_800B1C58_stripTextures + *pc++ * 8, p->unk12);
                 break;
             case 4:
                 p->active = 0;

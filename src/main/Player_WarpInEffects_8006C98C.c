@@ -10,7 +10,7 @@ typedef struct Vec8 {
 
 extern u16 D_800AE9D0_rand1;
 extern Player D_800EC2A0_player;
-extern Vec8 D_800BAE20;
+extern Vec8 D_800BAE20_warpInSparkPos;
 extern Vec8 D_800B4E48_playerBodyPoint;
 extern s32 D_800B1B6C;
 extern s32 D_800B1B18;
@@ -32,11 +32,11 @@ void Player_WarpInEffects_8006C98C(void) {
 
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     t = D_800EC2A0_player.flyTimer;
-    D_800BAE20.vx = D_800EC2A0_player.posX + ((D_800AE9D0_rand1 >> 8) - 0x80) / 4;
+    D_800BAE20_warpInSparkPos.vx = D_800EC2A0_player.posX + ((D_800AE9D0_rand1 >> 8) - 0x80) / 4;
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-    D_800BAE20.vy = D_800EC2A0_player.posY - ((D_800AE9D0_rand1 >> 11) + 0x60);
+    D_800BAE20_warpInSparkPos.vy = D_800EC2A0_player.posY - ((D_800AE9D0_rand1 >> 11) + 0x60);
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-    D_800BAE20.vz = D_800EC2A0_player.posZ + ((D_800AE9D0_rand1 >> 8) - 0x80) / 4;
+    D_800BAE20_warpInSparkPos.vz = D_800EC2A0_player.posZ + ((D_800AE9D0_rand1 >> 8) - 0x80) / 4;
     p = &D_800B4E48_playerBodyPoint;
     if (t == 29) {
         Sound_PlaySE_800878D0(8);
@@ -45,7 +45,7 @@ void Player_WarpInEffects_8006C98C(void) {
     if (t >= 17 && t <= 29) {
         for (i = 0; i < 2; i++) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            Effect_SpawnZigzag_80070BD0(&D_800BAE20, 0, 0x101, ((D_800AE9D0_rand1 >> 4) & 0xFF0) + 0x400);
+            Effect_SpawnZigzag_80070BD0(&D_800BAE20_warpInSparkPos, 0, 0x101, ((D_800AE9D0_rand1 >> 4) & 0xFF0) + 0x400);
         }
         if ((t & 3) == 0) {
             Effect_Spawn_80069918(0x112, p);

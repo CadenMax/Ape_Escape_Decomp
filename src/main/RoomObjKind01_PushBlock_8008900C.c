@@ -40,7 +40,7 @@ typedef struct Struct8008900C {
 } Struct8008900C;
 
 extern RoomModel *D_800B4E24_roomModels;
-extern s32 D_800B3448;
+extern s32 D_800B3448_pushBlockSeTimer;
 extern Player D_800EC2A0_player;
 extern struct StructEC410 {
     s8 pad0[0x812E];
@@ -73,8 +73,8 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *obj, s16 id) {
         return 0;
     }
 
-    if (D_800B3448 > 0) {
-        D_800B3448--;
+    if (D_800B3448_pushBlockSeTimer > 0) {
+        D_800B3448_pushBlockSeTimer--;
     }
 
     if (obj->unk32 < 0 || (D_800EC2A0_player.stateFlags & 0xF0) != 0x70) {
@@ -119,8 +119,8 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *obj, s16 id) {
             move.y = groundY - obj->unk2;
             obj->unk1C = 0;
         }
-        if (D_800B3448 == 0) {
-            D_800B3448 = 0x18;
+        if (D_800B3448_pushBlockSeTimer == 0) {
+            D_800B3448_pushBlockSeTimer = 0x18;
             if (D_800EC410_game.unk812E == 0xB) {
                 Sound_PlaySE_800878D0(0xAE);
             } else if (D_800EC410_game.unk812E == 0xF || D_800EC410_game.unk812E == 0x65) {

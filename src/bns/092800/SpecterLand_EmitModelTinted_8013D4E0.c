@@ -30,7 +30,7 @@ typedef struct Unk800EC060 {
     u16 unk28;
 } Unk800EC060;
 
-extern Unk800EC060 D_800EC060;
+extern Unk800EC060 D_800EC060_roomGrid;
 extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
 
 // Lights the model vertex colours with the GTE at full (tint 0) or half intensity plus the tint, then emits the prims.
@@ -64,7 +64,7 @@ void SpecterLand_EmitModelTinted_8013D4E0(s32 *ot, s32 *verts, Actor *actor, s32
     sp->unk3C6 = 0;
     sp->unk3C4 = 0;
     sp->unk3F4 = 6;
-    sp->unk3C0 = D_800EC060.unk24;
-    sp->unk3C2 = D_800EC060.unk28;
+    sp->unk3C0 = D_800EC060_roomGrid.unk24;
+    sp->unk3C2 = D_800EC060_roomGrid.unk28;
     Model_EmitPrims_800180D8(ot, temp, verts);
 }

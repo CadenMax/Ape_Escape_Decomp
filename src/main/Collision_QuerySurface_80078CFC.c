@@ -26,7 +26,7 @@ typedef s32 (*ColFn)(void *, s32 *, s32 *);
 extern Ent *D_800B2190_collisionProbes;
 extern s32 *D_800B2194_collisionPos;
 extern RoomObj *D_800B219C_collisionObj;
-extern u8 *D_800B21A0;
+extern u8 *D_800B21A0_collisionNear;
 extern ColFn D_800B21C0_gridShapeFns[];
 extern ColFn D_800B21E8_objShapeFns[];
 extern Game D_800EC410_game;
@@ -86,7 +86,7 @@ s32 Collision_QuerySurface_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
     }
     g = &D_800EC410_game;
     for (i = g->roomObjCount - 1; i >= 0; i--) {
-        if (D_800B21A0[i] != 0) {
+        if (D_800B21A0_collisionNear[i] != 0) {
             continue;
         }
         *D_800B219C_collisionObj = g->roomObjs[i];

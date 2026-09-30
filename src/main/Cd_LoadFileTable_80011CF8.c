@@ -16,7 +16,7 @@ typedef struct {
 
 extern UnkA8610 D_800A8610_xaTracks[];
 extern DmaTag D_800B7F10_fileTable[];
-extern u8 D_800A41B0[];
+extern u8 D_800A41B0_hedFileName[];
 
 extern s32 func_80026100(void *, void *);
 extern s32 func_80025D84(void *);
@@ -34,7 +34,7 @@ s32 Cd_LoadFileTable_80011CF8(void) {
     s32 i;
     u32 next;
 
-    while (func_80026100(pos, D_800A41B0) == 0) {
+    while (func_80026100(pos, D_800A41B0_hedFileName) == 0) {
     }
     base = func_80025D84(pos);
     while (func_800240AC(2, pos, 0) == 0) {

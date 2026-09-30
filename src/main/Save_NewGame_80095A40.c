@@ -29,7 +29,7 @@ extern s32 D_800DFE8C_trainingDone;
 extern s32 D_800DFE90_raceFlags;
 extern s32 D_800DFE98_progressBytes[];
 extern s32 D_800DFEB8_briefedEras;
-extern s32 D_800DFEBC;
+extern s32 D_800DFEBC_seenCutscenes;
 
 
 
@@ -83,6 +83,6 @@ s32 Save_NewGame_80095A40(void) {
     D_800DFE8C_trainingDone = 0;
     D_800DFE90_raceFlags = 0;
     D_800DFEB8_briefedEras = 0;
-    D_800DFEBC = 0;
+    D_800DFEBC_seenCutscenes = 0;
     return 0;
 }

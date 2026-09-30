@@ -23,11 +23,11 @@ typedef struct StructC {
 } StructC;
 
 extern StructB *D_800B2194_collisionPos;
-extern StructB *D_800B2198;
+extern StructB *D_800B2198_collisionPrev;
 extern Game D_800EC410_game;
-extern s16 D_800B21AA;
-extern s16 D_800B21A6;
-extern s16 D_800B21AC;
+extern s16 D_800B21AA_climbObj;
+extern s16 D_800B21A6_collisionHitShape;
+extern s16 D_800B21AC_collisionKind;
 extern s16 D_800EC2F8_playerFloorObj;
 
 extern s32 func_800303E0(s32);
@@ -96,8 +96,8 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
     case 0x3B:
     case 0x59:
         if (D_800EC410_game.playerMode == 5) {
-            if (D_800B21AA == D_800B21A6 && D_800B21AC == 1) {
-                D_800EC2F8_playerFloorObj = D_800B21A6;
+            if (D_800B21AA_climbObj == D_800B21A6_collisionHitShape && D_800B21AC_collisionKind == 1) {
+                D_800EC2F8_playerFloorObj = D_800B21A6_collisionHitShape;
             }
             break;
         }
@@ -112,13 +112,13 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
         if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, query->unk8, cyl->unk2, cyl->unk8) == 0) {
             break;
         }
-        if (D_800B21AC == 1) {
+        if (D_800B21AC_collisionKind == 1) {
             if ((query->unk4 & 0xFF) == 0x3B) {
                 Player_SetClimb_80066E88(cyl->unk0, cyl->unk2, cyl->unk4, cyl->unk6, cyl->unk8, 1);
             } else {
                 Player_SetClimb_80066E88(cyl->unk0, cyl->unk2, cyl->unk4, cyl->unk6, cyl->unk8, 0);
             }
-            D_800EC2F8_playerFloorObj = D_800B21A6;
+            D_800EC2F8_playerFloorObj = D_800B21A6_collisionHitShape;
         }
         dx = (r + cyl->unk6) * (D_800B2194_collisionPos->unk0 - cyl->unk0) * 100 / dist / 100;
         dz = (r + cyl->unk6) * (D_800B2194_collisionPos->unk8 - cyl->unk4) * 100 / dist / 100;
@@ -126,7 +126,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
         out[2] = cyl->unk4 + dz - D_800B2194_collisionPos->unk8;
         if (D_800B2194_collisionPos->unk4 - query->unk8 < cyl->unk2) {
             if (cyl->unk2 - cyl->unk8 < D_800B2194_collisionPos->unk4) {
-                if (Collision_InsideBoxXZ_80073BC4(D_800B2198, cyl) && dist < cyl->unk6) {
+                if (Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, cyl) && dist < cyl->unk6) {
                     out[3] = cyl->unk2 - (D_800B2194_collisionPos->unk4 - query->unk8);
                 }
             }
@@ -189,7 +189,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
         out[2] = cyl->unk4 + dz - D_800B2194_collisionPos->unk8;
         if (D_800B2194_collisionPos->unk4 - query->unk8 < cyl->unk2) {
             if (cyl->unk2 - cyl->unk8 < D_800B2194_collisionPos->unk4) {
-                if (Collision_InsideBoxXZ_80073BC4(D_800B2198, cyl) && dist < cyl->unk6) {
+                if (Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, cyl) && dist < cyl->unk6) {
                     out[3] = cyl->unk2 - (D_800B2194_collisionPos->unk4 - query->unk8);
                 }
             }

@@ -41,7 +41,7 @@ extern Node *D_800B21B8_collisionHead;
 extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
 extern Game D_800EC410_game;
-extern s16 D_800B21AC;
+extern s16 D_800B21AC_collisionKind;
 
 extern s32 Collision_OwnerType_800788C4(Owner *);
 extern s32 Collision_GetCenter_80077C88(s16, Obj *, s16 *);
@@ -196,7 +196,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, Node *self) {
         q[2] = sv.vz;
         q[3] = self->unk4->unk20;
         q[4] = self->unk4->unk20 * 2;
-        D_800B21AC = 6;
+        D_800B21AC_collisionKind = 6;
         q[0] = x;
         r = Collision_QuerySurface_80078CFC((mode << 16) | self->unk4->unk24, q, &hit);
         if (r >= 0) {

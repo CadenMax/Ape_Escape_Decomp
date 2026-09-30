@@ -9,7 +9,7 @@ typedef struct UnkEntry80051EB8 {
 } UnkEntry80051EB8;
 
 extern Game D_800EC410_game;
-extern UnkEntry80051EB8 *D_800E7894;
+extern UnkEntry80051EB8 *D_800E7894_zakoSpawnPoints;
 
 extern void Zako_DisableCollision_80051E54(Zako *);
 
@@ -21,6 +21,6 @@ void Zako_Kill_80051EB8(Zako *z, s32 countKill) {
     z->flags.w &= ~0x10;
     Zako_DisableCollision_80051E54(z);
     if (z->spawner != 0xFF) {
-        D_800E7894[z->spawner].unk16 = 0;
+        D_800E7894_zakoSpawnPoints[z->spawner].unk16 = 0;
     }
 }

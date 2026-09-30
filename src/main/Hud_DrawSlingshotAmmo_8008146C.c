@@ -15,7 +15,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
-extern u32 D_800B27F4[];
+extern u32 D_800B27F4_slingAmmoIconUVs[];
 extern s8 D_800EC392_heldGadget;
 extern s16 D_800F527C;
 extern Sprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, Sprt *p);
@@ -37,7 +37,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
         p->mode = 0xE100021A;
         p->x = x + 0x15;
         p->y = y;
-        *(u32 *)&p->uv = D_800B27F4[i];
+        *(u32 *)&p->uv = D_800B27F4_slingAmmoIconUVs[i];
         p->wh = 0x100010;
         addPrim24(ot, p);
         p++;

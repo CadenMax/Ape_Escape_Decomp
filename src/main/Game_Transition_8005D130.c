@@ -18,10 +18,10 @@ extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern Save D_800E3950_cd;
 extern s32 D_800E3958;
-extern s32 D_800E3960;
+extern s32 D_800E3960_cdSeekSector;
 extern s16 D_800EC388_playerCookies;
 extern s16 D_800B02A2_clockHold;
-extern Rect8 D_800A59C0;
+extern Rect8 D_800A59C0_transitionClearRect;
 
 extern void StageClock_Stop_8005DD58(void);
 extern void Level_EnterRoom_80096794(s32);
@@ -71,7 +71,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
     Game *g;
     s32 v;
 
-    r = D_800A59C0;
+    r = D_800A59C0_transitionClearRect;
     g = (Game *)((u8 *)&D_800EC410_game + 0x8000);
     if ((u8)D_800EC410_game.exitReason.h == 0x20 || (u8)D_800EC410_game.exitReason.h == 0x22) {
         return 0;
@@ -207,7 +207,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         D_800E3950_cd.unk10 = -1;
         break;
     case 4:
-        D_800E3960 = -1;
+        D_800E3960_cdSeekSector = -1;
         Load_SeekRoom_800114D8(room);
         break;
     case 6:

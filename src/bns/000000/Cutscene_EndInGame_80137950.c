@@ -11,7 +11,7 @@ typedef struct Unk800EC060 {
 
 extern RoomModel *D_800B4E24_roomModels;
 extern Game D_800EC410_game;
-extern Unk800EC060 D_800EC060;
+extern Unk800EC060 D_800EC060_roomGrid;
 extern s32 D_8013C4FC_savedGeomScreen;
 extern s32 D_8013C218_ringBuf;
 extern s32 D_8013C524_vsyncRate;
@@ -60,7 +60,7 @@ void Cutscene_EndInGame_80137950(s32 arg0, u8 *savedFlags) {
     func_8002E540(D_8013C524_vsyncRate);
     func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
     func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-    D_800EC060.unk24 = D_8013C510_inGameSavedDepthCue24;
-    D_800EC060.unk28 = D_8013C514_inGameSavedDepthCue28;
-    D_800EC060.unk2C = (D_8013C514_inGameSavedDepthCue28 * 4) + 0x400;
+    D_800EC060_roomGrid.unk24 = D_8013C510_inGameSavedDepthCue24;
+    D_800EC060_roomGrid.unk28 = D_8013C514_inGameSavedDepthCue28;
+    D_800EC060_roomGrid.unk2C = (D_8013C514_inGameSavedDepthCue28 * 4) + 0x400;
 }

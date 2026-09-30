@@ -6,7 +6,7 @@ typedef struct {
 } Unk80138114;
 
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180;
+extern MATRIX D_800AF180_aspectMatrix;
 
 extern void func_8002FB10(s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -27,5 +27,5 @@ void Cutscene_CmdSetCameraScaled_80138114(s32 cmd, Unk80138114 *args) {
     func_80030E80(&mtx, &scale);
     D_800E7980_viewMatrix = args->mtx;
     func_8002FF70(&mtx, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
-    func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+    func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }

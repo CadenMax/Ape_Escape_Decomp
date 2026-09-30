@@ -58,7 +58,7 @@ typedef struct Scratch3D4 {
 } Scratch3D4;
 
 extern Unk84D64 D_800F5440_projectiles[32];
-extern u8 D_800B1C58[];
+extern u8 D_800B1C58_stripTextures[];
 
 extern void Projectile_End_80084C90(Unk84D64 *, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -186,7 +186,7 @@ void Projectiles_Move_80084D64(void) {
             trailEnd.unk0 = pos->unk0 + ((-trailEnd.unk0 * p->unk25) >> 8);
             trailEnd.unk2 = pos->unk2 + ((-trailEnd.unk2 * p->unk25) >> 8);
             trailEnd.unk4 = pos->unk4 + ((-trailEnd.unk4 * p->unk25) >> 8);
-            Effect_DrawStrip_8006F430(&trailEnd, 2, &D_800B1C58[p->unk23 * 8], p->unk24);
+            Effect_DrawStrip_8006F430(&trailEnd, 2, &D_800B1C58_stripTextures[p->unk23 * 8], p->unk24);
         }
     }
 }

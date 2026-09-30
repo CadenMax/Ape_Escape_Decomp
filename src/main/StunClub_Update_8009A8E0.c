@@ -12,8 +12,8 @@ extern Gadgets D_800F51E0_gadgets;
 extern u16 D_800EC2FE_playerState;
 extern s16 D_800E5594_padRightSpin;
 extern EC120 D_800EC120_gadgetModels;
-extern u8 D_800E9F00[];
-extern MATRIX D_800F49D0;
+extern u8 D_800E9F00_gadgetBoneMat[];
+extern MATRIX D_800F49D0_gadgetPoseMat;
 
 extern void StunClub_DrawModel_8009ACD4(void *, MATRIX *, s32);
 extern void func_8002FB20(MATRIX *);
@@ -33,7 +33,7 @@ void StunClub_Update_8009A8E0(void) {
     s32 k;
 
     if (D_800EC410_game.freezeFlags & 1) {
-        StunClub_DrawModel_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.u.stunClub.angle + 0x800);
+        StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.angle + 0x800);
         return;
     }
     v = D_800EC2FE_playerState;
@@ -62,7 +62,7 @@ void StunClub_Update_8009A8E0(void) {
     if (z > 0x800) {
         z = 0x800;
     }
-    StunClub_DrawModel_8009ACD4(D_800E9F00, &D_800F49D0, z + 0x800);
+    StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, z + 0x800);
     func_8002FB20(&f->u.stunClub.mat);
     func_8002FB50(&f->u.stunClub.mat);
     func_80031250(D_800EC120_gadgetModels.unk9C + 0x40, &f->u.stunClub.base, pv = &sv);
@@ -93,7 +93,7 @@ void func_8009AB08(void) {
     s32 k;
 
     if (D_800EC410_game.freezeFlags & 1) {
-        StunClub_DrawModel_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.u.stunClub.angle + 0x800);
+        StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.angle + 0x800);
         return;
     }
     v = D_800EC2FE_playerState;
@@ -120,7 +120,7 @@ void func_8009AB08(void) {
         }
         D_800F51E0_gadgets.u.stunClub.spinHold = k - 1;
     }
-    StunClub_DrawModel_8009ACD4(D_800E9F00, &D_800F49D0, D_800F51E0_gadgets.u.stunClub.angle + 0x800);
+    StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.angle + 0x800);
     f = &D_800F51E0_gadgets;
     func_8002FB20(&f->u.stunClub.mat);
     func_8002FB50(&f->u.stunClub.mat);

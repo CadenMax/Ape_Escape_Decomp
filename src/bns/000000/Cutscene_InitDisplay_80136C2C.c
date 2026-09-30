@@ -71,7 +71,7 @@ typedef struct {
 } Scratch;
 
 extern MYDRAWENV D_800EC420_gameDb;
-extern Struct800EC060 D_800EC060;
+extern Struct800EC060 D_800EC060_roomGrid;
 extern Info *D_8013C4F4_scene;
 extern Q8 D_8013C0C0_clearRect;
 
@@ -135,18 +135,18 @@ void Cutscene_InitDisplay_80136C2C(void) {
     draw1->r0 = 0;
     draw1->g0 = 0;
     draw1->b0 = 0;
-    D_800EC060.unk23 = 0;
-    D_800EC060.unk22 = 0xFF;
-    D_800EC060.unk21 = 0xFF;
-    D_800EC060.unk20 = 0xFF;
+    D_800EC060_roomGrid.unk23 = 0;
+    D_800EC060_roomGrid.unk22 = 0xFF;
+    D_800EC060_roomGrid.unk21 = 0xFF;
+    D_800EC060_roomGrid.unk20 = 0xFF;
     db[1].draw.isbg = bg;
     db[0].draw.isbg = bg;
     func_80031600(0xFF, 0xFF, 0xFF);
     func_80031620(buf);
-    D_800EC060.unk24 = 0;
-    D_800EC060.unk28 = 0x2000;
-    sc->unk3C0 = D_800EC060.unk24;
-    sc->unk3C2 = D_800EC060.unk28;
-    D_800EC060.unk1C = 0;
+    D_800EC060_roomGrid.unk24 = 0;
+    D_800EC060_roomGrid.unk28 = 0x2000;
+    sc->unk3C0 = D_800EC060_roomGrid.unk24;
+    sc->unk3C2 = D_800EC060_roomGrid.unk28;
+    D_800EC060_roomGrid.unk1C = 0;
     func_800286EC(0);
 }

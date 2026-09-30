@@ -18,11 +18,11 @@ typedef struct {
 } Tmpl;
 
 extern u16 D_800AE9D0_rand1;
-extern StateAE40 D_800BAE40;
+extern StateAE40 D_800BAE40_captureFx;
 extern s32 D_800B1B6C;
-extern s32 D_800B1BC0;
+extern s32 D_800B1BC0_captureStartRing;
 extern s32 D_800B1B18;
-extern Tmpl D_800B1A1C[];
+extern Tmpl D_800B1A1C_captureEndRings[];
 
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
@@ -36,11 +36,11 @@ void Capture_UpdateEffects_8006C734(void) {
     s32 timer;
     s32 i;
 
-    timer = D_800BAE40.unk0;
+    timer = D_800BAE40_captureFx.unk0;
     if (timer == 0) {
         return;
     }
-    pos = D_800BAE40.pos;
+    pos = D_800BAE40_captureFx.pos;
     if (timer == 30) {
         for (i = 0; i < 3; i++) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -51,7 +51,7 @@ void Capture_UpdateEffects_8006C734(void) {
             v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             Effect_SpawnRings_800702E4(&pos, &D_800B1B6C, 1, i, &v);
         }
-        Effect_SpawnRings_800702E4(&pos, &D_800B1BC0, 1, 0, 0);
+        Effect_SpawnRings_800702E4(&pos, &D_800B1BC0_captureStartRing, 1, 0, 0);
         Effect_Spawn_80069918(0x112, &pos);
         Effect_Spawn_80069918(0x108, &pos);
         Effect_SpawnGlow_8006EDD8(&pos, 1, -600, 0);
@@ -74,12 +74,12 @@ void Capture_UpdateEffects_8006C734(void) {
         Effect_Spawn_80069918(0x112, &pos);
         Effect_Spawn_80069918(0x109, &pos);
         Effect_Spawn_80069918(0x108, &pos);
-        Effect_SpawnRings_800702E4(&pos, &D_800B1A1C[0], 1, 2, 0);
-        Effect_SpawnRings_800702E4(&pos, &D_800B1A1C[1], 1, 0, 0);
+        Effect_SpawnRings_800702E4(&pos, &D_800B1A1C_captureEndRings[0], 1, 2, 0);
+        Effect_SpawnRings_800702E4(&pos, &D_800B1A1C_captureEndRings[1], 1, 0, 0);
         Sound_PlaySE_800878D0(0x3A);
         Sound_PlaySE_800878D0(0x3B);
         Sound_PlaySE_800878D0(0x3C);
     }
     timer--;
-    D_800BAE40.unk0 = timer;
+    D_800BAE40_captureFx.unk0 = timer;
 }

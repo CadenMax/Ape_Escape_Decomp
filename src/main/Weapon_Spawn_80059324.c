@@ -48,7 +48,7 @@ typedef struct {
 
 extern Elem D_800B8DF0_weapons[];
 extern Player D_800EC2A0_player;
-extern Tbl D_800AF8E0[];
+extern Tbl D_800AF8E0_missileLaunchProfiles[];
 
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -121,7 +121,7 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 type, s32 param) {
             v.vx = D_800EC2A0_player.posX - pos->vx;
             v.vy = 0;
             v.vz = D_800EC2A0_player.posZ - pos->vz;
-            tb = &D_800AF8E0[k8];
+            tb = &D_800AF8E0_missileLaunchProfiles[k8];
             func_80030200(&v, &v);
             Matrix_FromDirXZ_80014824(&v, &m);
             func_800300D0(&m, tb, &v);

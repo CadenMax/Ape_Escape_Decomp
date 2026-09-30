@@ -11,7 +11,7 @@ extern s32 D_8013AEE0_state;
 extern s32 D_8013BA20;
 extern s8 D_8013B48C_levelNameIndex[];
 extern u8 D_8013AF50_levelNames[];
-extern u8 D_800F4518[];
+extern u8 D_800F4518_stageName[];
 
 extern void Briefing_Intro_80136A1C(void);
 extern s32 Save_ProgressByte_8009648C(s32);
@@ -67,7 +67,7 @@ s32 Briefing_Main_8013683C(void) {
     c = D_8013B48C_levelNameIndex[id];
     if (c != -1) {
         src = Briefing_NthString_801361D8(D_8013AF50_levelNames, c);
-        dst = D_800F4518;
+        dst = D_800F4518_stageName;
         while (*src != 0) {
             *dst++ = *src++;
         }

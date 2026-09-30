@@ -8,7 +8,7 @@ typedef struct Vec8 {
 } Vec8;
 
 extern u16 D_800AE9D0_rand1;
-extern u8 D_800B1FFC[];
+extern u8 D_800B1FFC_explosionRings[];
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Effect_SpawnGlow_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
@@ -25,9 +25,9 @@ void Effect_Explosion_8006B450(s16 x, s16 y, s16 z) {
     pos.vz = z;
     Effect_Spawn_80069918(0x10D, &pos);
     Effect_SpawnGlow_8006EDD8(&pos, 0, 0x320, 0);
-    Effect_SpawnRings_800702E4(&pos, &D_800B1FFC[0], 1, 0, 0);
+    Effect_SpawnRings_800702E4(&pos, &D_800B1FFC_explosionRings[0], 1, 0, 0);
     pos.vy -= 0x20;
-    Effect_SpawnRings_800702E4(&pos, &D_800B1FFC[-0x24C], 1, 0, 0);
+    Effect_SpawnRings_800702E4(&pos, &D_800B1FFC_explosionRings[-0x24C], 1, 0, 0);
     i = 0;
     do {
         Effect_Spawn_80069918(0x17, &pos);

@@ -15,7 +15,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern StructF5170 D_800F5170_captureModel;
-extern void *D_800B4E60;
+extern void *D_800B4E60_captureAnims;
 
 extern void Model_Bind_80015AE0(void *, s32);
 
@@ -25,6 +25,6 @@ void Capture_InitModel_8007BD14(void) {
     if (D_800EC410_game.level != 0x20) {
         Model_Bind_80015AE0(&D_800F5170_captureModel, D_800EC410_game.monkeyLods[0]);
         D_800F5170_captureModel.unk18 = (void *)((u32 *)p + p->unkB8);
-        D_800B4E60 = (void *)((u32 *)p + p->unkB4);
+        D_800B4E60_captureAnims = (void *)((u32 *)p + p->unkB4);
     }
 }

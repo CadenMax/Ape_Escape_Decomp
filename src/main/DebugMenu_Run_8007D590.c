@@ -93,8 +93,8 @@ extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
 extern Win D_800F5330_debugWindows[];
 extern u16 D_800BF020_debugWindowCount;
-extern u16 D_800BF022;
-extern u16 D_800BF024;
+extern u16 D_800BF022_debugFocusWindow;
+extern u16 D_800BF024_debugRepeatTimer;
 extern s8 D_800A6194[];
 extern s8 D_800A619C[];
 extern s8 D_800A61A0[];
@@ -317,7 +317,7 @@ void DebugMenu_Run_8007D590(void) {
                     }
                 }
             }
-            if (win->unk1F == 0 && i != D_800BF022 && win->unkD == 0 &&
+            if (win->unk1F == 0 && i != D_800BF022_debugFocusWindow && win->unkD == 0 &&
                 win->unk12 >= 0x15) {
                 continue;
             }
@@ -392,7 +392,7 @@ void DebugMenu_Run_8007D590(void) {
                 D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x14;
             }
             }
-            if (win->unk1F == 0 && (i != D_800BF022 || *(u16 *) &win->unkC != 1)) {
+            if (win->unk1F == 0 && (i != D_800BF022_debugFocusWindow || *(u16 *) &win->unkC != 1)) {
                 continue;
             }
             r.x = win->x;
@@ -437,14 +437,14 @@ void DebugMenu_Run_8007D590(void) {
                 continue;
             }
             if (!(D_800E53E0_pad.held & 0xF000)) {
-                D_800BF024 = 1;
-            } else if (--D_800BF024 == 0) {
+                D_800BF024_debugRepeatTimer = 1;
+            } else if (--D_800BF024_debugRepeatTimer == 0) {
                 u32 b;
                 Sound_PlaySE_800878D0(1);
                 if (!(D_800E53E0_pad.changed & D_800E53E0_pad.held)) {
-                    D_800BF024 = 3;
+                    D_800BF024_debugRepeatTimer = 3;
                 } else {
-                    D_800BF024 = 0x14;
+                    D_800BF024_debugRepeatTimer = 0x14;
                 }
                 b = D_800E53E0_pad.held;
                 if (b & 0x1000) {
@@ -604,7 +604,7 @@ void DebugMenu_Run_8007D590(void) {
         func_80028CE0(D_800EC410_game.ot + 0xFFF);
     }
     D_800BF020_debugWindowCount = 0;
-    D_800BF022 = 0;
+    D_800BF022_debugFocusWindow = 0;
     D_800EC410_game.debugText = saved;
     Pad_Update_80013254(0);
 }

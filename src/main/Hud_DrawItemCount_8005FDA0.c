@@ -24,8 +24,8 @@ typedef struct Unk800A5AF0 {
 extern Unk800F4E70 D_800F4E70_hudPanels;
 extern u8 D_800F4E72;
 extern Game D_800EC410_game;
-extern s8 D_800B02E0[];
-extern Unk800A5AF0 D_800A5AF0;
+extern s8 D_800B02E0_itemCountDropY[];
+extern Unk800A5AF0 D_800A5AF0_itemCountModelScale;
 extern s32 D_800F4DE0;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -73,8 +73,8 @@ s32 Hud_DrawItemCount_8005FDA0(void) {
         y0 = 0x1E;
         y1 = y0;
     } else {
-        y0 = D_800B02E0[timer + 2];
-        y1 = D_800B02E0[timer];
+        y0 = D_800B02E0_itemCountDropY[timer + 2];
+        y1 = D_800B02E0_itemCountDropY[timer];
     }
 
     tens = sec / 10;
@@ -90,7 +90,7 @@ s32 Hud_DrawItemCount_8005FDA0(void) {
     *(s32 *)0x1F8003C8 = 2;
     rot.unk2 = D_800EC410_game.frame << 5;
     sp18 = rot;
-    sp28 = D_800A5AF0;
+    sp28 = D_800A5AF0_itemCountModelScale;
     Model_DrawScreen_800207D4(&D_800F4DE0, &pos, &sp18, &sp28);
     D_800F4E70_hudPanels.unk0 = timer;
     return 0;

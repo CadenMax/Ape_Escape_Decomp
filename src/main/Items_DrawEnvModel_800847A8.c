@@ -28,7 +28,7 @@ extern void Model_DrawEnvMap_8001CE74(void *, void *, UnkArg80039E70 *);
 
 extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800E7DC0_projVerts[];
-extern UnkArg80039E70 D_800F4CF0[];
+extern UnkArg80039E70 D_800F4CF0_itemModels[];
 extern void *D_800EC418_gameOt;
 
 // Items_Draw's second model path: like Items_DrawModel_800846B0 but draws through Model_EnvMapUVsRigid_80016D80 / Model_DrawEnvMap_8001CE74 (the path Pause_DrawSpinModel uses); used for item types 3, 4, 5 and the coin pickup.
@@ -43,7 +43,7 @@ void Items_DrawEnvModel_800847A8(s32 model, Unk800847A8 *item) {
     mtx.t[2] = item->unk8;
     Matrix_RotateY_80014770(item->unkB << 6, &mtx);
     func_8002FF70(D_800E7980_viewMatrix, &mtx, &mtx);
-    entry = &D_800F4CF0[model];
+    entry = &D_800F4CF0_itemModels[model];
     if (entry->unk0->unkA != 0) {
         verts = (void *)0x1F800080;
     } else {

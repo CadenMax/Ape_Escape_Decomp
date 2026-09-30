@@ -43,9 +43,9 @@ typedef struct Res {
 
 extern Ent *D_800B2190_collisionProbes;
 extern s32 *D_800B2194_collisionPos;
-extern u8 *D_800B21A0;
-extern u16 D_800B21A4;
-extern s16 D_800B21A6;
+extern u8 *D_800B21A0_collisionNear;
+extern u16 D_800B21A4_collisionHitCount;
+extern s16 D_800B21A6_collisionHitShape;
 extern s32 (*D_800B21C0_gridShapeFns[])(Ent *, s32 *, s32 *);
 extern s32 (*D_800B21E8_objShapeFns[])(RoomObj *, s32 *, s32 *);
 extern Game D_800EC410_game;
@@ -80,7 +80,7 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
     o->z += o->vz;
     acc[2] = 0;
     acc[1] = 0;
-    D_800B21A6 = -0x3E7;
+    D_800B21A6_collisionHitShape = -0x3E7;
     q[0] = o->unk20;
     q[2] = o->unk22;
     for (i = 0; i < 8; i++) {
@@ -118,11 +118,11 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
         }
     }
     for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
-        D_800B21A6 = i;
-        if (D_800B21A0[i] != 0) {
+        D_800B21A6_collisionHitShape = i;
+        if (D_800B21A0_collisionNear[i] != 0) {
             continue;
         }
-        D_800B21A4++;
+        D_800B21A4_collisionHitCount++;
         D_800B2194_collisionPos[0] = o->x + acc[0];
         { s32 *t = D_800B2194_collisionPos + 1; *t = o->y + o->vy + acc[1]; }
         D_800B2194_collisionPos[2] = o->z + acc[2];

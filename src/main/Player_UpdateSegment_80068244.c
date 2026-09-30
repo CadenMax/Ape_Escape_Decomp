@@ -35,7 +35,7 @@ extern AnimEntry *D_800F4EA4_playerStateTable;
 extern s32 D_800F4EA8_playerTransitions;
 extern u8 D_800E69D6_camSlingshotAim;
 extern Pad D_800E53E0_pad;
-extern u16 D_800E5558;
+extern u16 D_800E5558_padLeftState;
 
 extern void Camera_EndSlingshotAim_8004B530(void);
 extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
@@ -114,7 +114,7 @@ void Player_UpdateSegment_80068244(void) {
     Player_CheckTransitions_80064A38(sp->unk4C);
     if ((sp->unk54 & sp->unk58 & 0xA) && (d = &D_800EC2A0_player)->state != 0x3D) {
         Player_SetState_80064268(0x35);
-        if (D_800E5558 == 0) {
+        if (D_800E5558_padLeftState == 0) {
             d->velX = 0;
             d->velZ = 0;
         } else {

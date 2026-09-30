@@ -15,7 +15,7 @@
 extern Game D_800EC410_game;
 extern SVECTOR D_800E7DC0_projVerts;
 extern s32 D_800F4DC0;
-extern s32 D_800AF180;
+extern s32 D_800AF180_aspectMatrix;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern s32 func_8002FB70(s32);
@@ -43,7 +43,7 @@ void Pause_DrawSpinModel_800829C0(s32 x, s32 y) {
     r->vy = -func_8002FC40(D_800EC410_game.frame << 6) >> 4;
     r->vz = 0;
     func_8002FCE0(r, &m);
-    func_8002FF70(&D_800AF180, &m, &m);
+    func_8002FF70(&D_800AF180_aspectMatrix, &m, &m);
     Model_ProjectRigid_800161E0(mdl, &m, r);
     Model_EnvMapUVsRigid_80016D80(mdl);
     *(u8 *)0x1F8003F4 = 2;

@@ -23,7 +23,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
-extern u32 D_800B291C[];
+extern u32 D_800B291C_volumeBarUVs[];
 
 static inline void addp5(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -34,7 +34,7 @@ void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n) {
     s32 ty;
     s32 t;
     s32 c0;
-    u32 *uv = D_800B291C;
+    u32 *uv = D_800B291C_volumeBarUVs;
 
     ((Sprite *)p)->len = 3;
     ((Sprite *)p)->code = 0x7D;

@@ -8,7 +8,7 @@ typedef struct Vec3s {
 } Vec3s;
 
 extern u16 D_800AE9D0_rand1;
-extern u8 D_800B1CB4[];
+extern u8 D_800B1CB4_ringTemplates[];
 
 extern void Camera_Shake_80048A20(s32);
 extern void Effect_SpawnRings_800702E4(Vec3s *, u8 *, s32, s32, s32);
@@ -23,7 +23,7 @@ void ZakoAI_Type50_Slam_8013EEB8(Zako *obj) {
     pos.x = (s16)obj->posX;
     pos.y = (s16)obj->posY;
     pos.z = (s16)obj->posZ;
-    Effect_SpawnRings_800702E4(&pos, D_800B1CB4, 1, 4, 0);
+    Effect_SpawnRings_800702E4(&pos, D_800B1CB4_ringTemplates, 1, 4, 0);
     for (i = 0x14; i >= 0; i--) {
         pos.x = (s16)obj->posX + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) + 0xFF80);
         pos.y = (s16)obj->posY + ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 10);

@@ -64,7 +64,7 @@ extern s32 D_800DFE98_progressBytes[];
 extern s32 D_800DFE8C_trainingDone;
 extern s32 D_800DFE90_raceFlags;
 extern s32 D_800DFEB8_briefedEras;
-extern s32 D_800DFEBC;
+extern s32 D_800DFEBC_seenCutscenes;
 
 extern s32 Sound_GetVolume_8008658C(Pair *);
 

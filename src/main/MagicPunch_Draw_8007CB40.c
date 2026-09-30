@@ -27,8 +27,8 @@ extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
 
 extern Gadgets D_800F51E0_gadgets;
 extern MATRIX D_800E7980_viewMatrix;
-extern UnkArg80039E70 D_800EC170;
-extern UnkArg80039E70 D_800EC1C0;
+extern UnkArg80039E70 D_800EC170_magicPunchArmModel;
+extern UnkArg80039E70 D_800EC1C0_magicPunchFistModel;
 extern UnkEC410Entry *D_800EC418_gameOt;
 extern s32 D_800E7DC0_projVerts[];
 
@@ -66,8 +66,8 @@ void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
         D_800F51E0_gadgets.u.magicPunch.fist.vz = m2.t[2];
     }
     func_8002FF70(&D_800E7980_viewMatrix, &m1, &m1);
-    Model_ProjectRigid_800161E0(&D_800EC170, (UnkE9D20 *)&m1, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC170);
+    Model_ProjectRigid_800161E0(&D_800EC170_magicPunchArmModel, (UnkE9D20 *)&m1, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC170_magicPunchArmModel);
     temp = stretch * 3;
     val = temp < 0x1000 ? 0x1000 : (temp > 0x2000 ? 0x2000 : temp);
     temp = val;
@@ -76,6 +76,6 @@ void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
     scale.vz = temp;
     func_8002FF70(&D_800E7980_viewMatrix, &m2, &m2);
     func_80030E80(&m2, &scale);
-    Model_ProjectRigid_800161E0(&D_800EC1C0, (UnkE9D20 *)&m2, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC1C0);
+    Model_ProjectRigid_800161E0(&D_800EC1C0_magicPunchFistModel, (UnkE9D20 *)&m2, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC1C0_magicPunchFistModel);
 }

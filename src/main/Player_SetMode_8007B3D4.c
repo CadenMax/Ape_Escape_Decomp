@@ -25,7 +25,7 @@ extern StageObj *D_800B4E84_stageObj;
 extern s16 D_800F5234_captureTimer;
 extern Unk4E30 *D_800B4E30_idleAnim;
 extern CameraCtl D_800E6990_cameraCtl;
-extern s32 D_800F4E90;
+extern s32 D_800F4E90_hudPanelFlags;
 extern void (*D_800B4E90_tankIdleCb)(s32);
 extern u8 D_800E69D6_camSlingshotAim;
 extern s16 D_800EC32C_playerBlendTimer;
@@ -171,7 +171,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c10->prevVelX = 0;
             c10->moveZ = 0;
             c10->moveX = 0;
-            D_800F4E90 = 0;
+            D_800F4E90_hudPanelFlags = 0;
             Camera_EndSlingshotAim_8004B530();
             Camera_ExitLook_80048450();
             break;
@@ -273,7 +273,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c21->prevVelX = 0;
             c21->moveZ = 0;
             c21->moveX = 0;
-            D_800F4E90 = 0;
+            D_800F4E90_hudPanelFlags = 0;
             break;
         }
         break;

@@ -87,7 +87,7 @@ typedef struct Pad {
     s32 repeat2;            // 0x16C port 2
     u32 head;               // 0x170 index of the newest sample (0-39); unsigned: `(head + i) % 40`
     s32 flags;              // 0x174 bit 0 analog mode locked, bit 1 actuators aligned (alias D_800E5554_padFlags)
-    PadStickState state;    // 0x178 stick classes (alias D_800E5558)
+    PadStickState state;    // 0x178 stick classes (alias D_800E5558_padLeftState)
     u16 unk17C;             // 0x17C only copied to the scratchpad by Player_Update
     u16 rightFlick;         // 0x17E flick bits (4 / 8) raised this frame (alias D_800E555E_padRightFlick)
     u16 leftMag;            // 0x180 left stick deflection 0-127 after a dead zone of 21 (alias D_800E5560_padLeftMag)

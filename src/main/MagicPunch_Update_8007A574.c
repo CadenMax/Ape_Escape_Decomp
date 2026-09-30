@@ -33,7 +33,7 @@ extern Gadgets D_800F51E0_gadgets;
 extern s16 D_800F51E6;
 extern Player D_800EC2A0_player;
 extern Pad D_800E53E0_pad;
-extern u16 D_800E555A;
+extern u16 D_800E555A_padRightState;
 extern u16 D_800E5562_padRightMag;
 extern u16 D_800EC2FE_playerState;
 extern s32 D_800EC310_playerStateFlags;
@@ -72,7 +72,7 @@ void MagicPunch_Update_8007A574(void) {
     st = pa->u.magicPunch.state;
     if (st == 2) {
         pa->u.magicPunch.reachTarget = 0x400;
-        if (D_800E555A == 0) {
+        if (D_800E555A_padRightState == 0) {
             pa->u.magicPunch.state = 0;
         }
         if (D_800EC2FE_playerState == 0x82) {

@@ -9,11 +9,11 @@ typedef struct {
 } StructBAF60;
 
 extern StructBAF60 D_800BAF60_streaks[];
-extern u8 D_800B1C21;
+extern u8 D_800B1C21_streakNext;
 
 // Fills the next D_800BAF60_streaks entry (type 6) with a position and three bytes. Called by Effect_SpawnStreak_8006E13C.
 void Effect_AddStreak_8006E0B4(s16 *pos, s16 *arg1) {
-    s32 i = D_800B1C21;
+    s32 i = D_800B1C21_streakNext;
 
     do {
         D_800BAF60_streaks[i].unk6 = 6;
@@ -25,5 +25,5 @@ void Effect_AddStreak_8006E0B4(s16 *pos, s16 *arg1) {
     D_800BAF60_streaks[i].unk9 = arg1[1];
     D_800BAF60_streaks[i].unkA = arg1[2];
     i = (i + 1) % 8;
-    D_800B1C21 = i;
+    D_800B1C21_streakNext = i;
 }

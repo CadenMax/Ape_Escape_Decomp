@@ -34,10 +34,10 @@ typedef struct Overlay {
 } Overlay;
 
 extern Unk800BF730 D_800BF730_sound;
-extern UnkHandle D_800BF732;
-extern UnkHandle D_800BF734;
+extern UnkHandle D_800BF732_soundBgmBank;
+extern UnkHandle D_800BF734_soundStageBank;
 extern Game D_800EC410_game;
-extern s32 D_800E3974;
+extern s32 D_800E3974_cdLoadRoom;
 
 extern s16 Snd_OpenBank_800A1B3C(s32, s32, s32);
 extern s16 Snd_IsDmaBusy_800A1D88(void);
@@ -96,18 +96,18 @@ s32 Sound_LoadBank_80086D84(s32 bank) {
         handle = Snd_OpenBank_800A1B3C(ov->unk20, ov->unk14, 0x41810);
         while (Snd_IsDmaBusy_800A1D88() != 0) {
         }
-        D_800BF732.unk0 = handle;
+        D_800BF732_soundBgmBank.unk0 = handle;
         if (((Overlay *)D_800EC410_game.soundFile)->unk4 != 0) {
             handle = Snd_OpenBank_800A1B3C(((Overlay *)D_800EC410_game.soundFile)->unk24, ((Overlay *)D_800EC410_game.soundFile)->unk18, 0x69010);
             while (Snd_IsDmaBusy_800A1D88() != 0) {
             }
-            D_800BF734.unk0 = handle;
+            D_800BF734_soundStageBank.unk0 = handle;
         }
         if (D_800BF730_sound.unk4 >= 0) {
             Snd_SetBankSEVolume_800A2720(D_800BF730_sound.unk4, D_800BF730_sound.unk10);
         }
         Sound_OpenBGM_80087460();
-        if (D_800E3974 != 0x35 && D_800E3974 != 0x18 && D_800E3974 != 0x48 && D_800E3974 != 0x57 && D_800E3974 != 0x4E) {
+        if (D_800E3974_cdLoadRoom != 0x35 && D_800E3974_cdLoadRoom != 0x18 && D_800E3974_cdLoadRoom != 0x48 && D_800E3974_cdLoadRoom != 0x57 && D_800E3974_cdLoadRoom != 0x4E) {
             Sound_StartBGM_80087534();
         }
     }

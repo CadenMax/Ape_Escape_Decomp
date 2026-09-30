@@ -10,7 +10,7 @@ typedef struct UnkB4DC0 {
 
 extern UnkB4DC0 *D_800B4DC0_monkeyNodes;
 extern Monkey *D_800B4DC8_curMonkey;
-extern u8 D_800A4A7C[];
+extern u8 D_800A4A7C_strSelectNodeFailed[];
 
 extern void func_800339AC(void);
 extern void Monkey_NextGoal_8003ADBC(void);
@@ -117,7 +117,7 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
         Monkey_SetEdge_8003B694(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]);
     }
     if (arg1 != 0 && flag == 0) {
-        func_800A3800(D_800A4A7C, oldNode);
+        func_800A3800(D_800A4A7C_strSelectNodeFailed, oldNode);
     }
     return ret;
 }

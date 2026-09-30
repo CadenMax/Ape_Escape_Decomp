@@ -15,11 +15,11 @@ typedef struct {
     u8 unk2;
 } UnkColor;
 
-extern UnkColor D_800B2A10[];
+extern UnkColor D_800B2A10_trailStyles[];
 
 void Projectile_SetTrail_80084C44(UnkStruct80084C44 *p, s32 trail) {
     p->unk1 |= 0x10;
-    p->unk23 = D_800B2A10[trail].unk0;
-    p->unk24 = D_800B2A10[trail].unk1;
-    p->unk25 = D_800B2A10[trail].unk2;
+    p->unk23 = D_800B2A10_trailStyles[trail].unk0;
+    p->unk24 = D_800B2A10_trailStyles[trail].unk1;
+    p->unk25 = D_800B2A10_trailStyles[trail].unk2;
 }

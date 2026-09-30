@@ -8,7 +8,7 @@ typedef struct {
 
 extern void DebugMenu_AddWindow_8007D338(Struct8005C9D4 *arg0);
 extern s32 D_800B00EC_debugMenuMain;
-extern s32 D_800B0254;
+extern s32 D_800B0254_debugMenuPause;
 
 // Opens the developer menu: D_800B00EC_debugMenuMain (KAKERU, MON xN, MON PRM,
 // MON COL, ZAKO, SOUND, COLTEST, RESET) and a "PAUSE" window. Nothing calls it
@@ -24,6 +24,6 @@ void DebugMenu_Open_8005C9D4(void) {
     DebugMenu_AddWindow_8007D338(&win);
     win.unk0 = 0x10E;
     win.unk2 = 0xBE;
-    win.unk4 = &D_800B0254;
+    win.unk4 = &D_800B0254_debugMenuPause;
     DebugMenu_AddWindow_8007D338(&win);
 }

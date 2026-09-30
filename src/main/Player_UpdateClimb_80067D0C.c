@@ -32,8 +32,8 @@ extern Range *D_800F4EA4_playerStateTable;
 extern s32 D_800F4EA8_playerTransitions;
 extern s8 D_800E5483_padStickLeftY;
 extern Pad D_800E53E0_pad;
-extern MATRIX D_800AE880;
-extern MATRIX D_800AE860;
+extern MATRIX D_800AE880_rotY10Neg;
+extern MATRIX D_800AE860_rotY10Pos;
 
 extern void Player_SetMode_8007B3D4(s32);
 extern void Player_SetState_80064268(s32);
@@ -132,10 +132,10 @@ void Player_UpdateClimb_80067D0C(void) {
     Player_CheckTransitions_80064A38(sc->unk4C);
     if (sc->unk80 == 0) {
         if (D_800E53E0_pad.stick.b[2] >= 0x79) {
-            func_800300D0(&D_800AE880, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
+            func_800300D0(&D_800AE880_rotY10Neg, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
         if (D_800E53E0_pad.stick.b[2] < -0x78) {
-            func_800300D0(&D_800AE860, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
+            func_800300D0(&D_800AE860_rotY10Pos, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
     }
     Vec_TurnTowardXZ_80066CF0(&D_800EC2A0_player.targetDir, &D_800EC2A0_player.dir, 0x155);

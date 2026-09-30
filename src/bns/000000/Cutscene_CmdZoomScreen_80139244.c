@@ -40,7 +40,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Quad8 D_8013C560_zoomCorners;
-extern MATRIX D_800AF180;
+extern MATRIX D_800AF180_aspectMatrix;
 extern s32 D_8013C5A4_zoomCapture;
 
 extern void func_800A3820(void *, s32, s32);
@@ -84,7 +84,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
     m.m[2][2] = scale;
     func_800A3820(m.t, 0, 0xC);
     q = D_8013C560_zoomCorners;
-    func_80031850(&D_800AF180, &m, &m);
+    func_80031850(&D_800AF180_aspectMatrix, &m, &m);
     for (i = 3; i >= 0; i--) {
         func_800300D0(&m, &q.a[i], &q.a[i]);
         q.a[i].vx += 0xC0;

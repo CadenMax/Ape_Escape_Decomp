@@ -30,11 +30,11 @@ extern Struct4DB0 *D_800B4DB0_monParams;
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 extern Tbl D_800AEC94_monkeyAttackSlots[];
-extern u8 D_800AECD8[];
-extern Snd D_800F46F0[];
+extern u8 D_800AECD8_variantAttachModel[];
+extern Snd D_800F46F0_monkeyAttachModels[];
 extern Snd D_800F4770;
-extern Snd D_800EC240;
-extern Snd D_800EC180;
+extern Snd D_800EC240_propellerSpinModel;
+extern Snd D_800EC180_propellerModel;
 
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Matrix_FromDir_8001486C(void *, s32);
@@ -99,12 +99,12 @@ void Monkey_Draw_80039EF4(void) {
         }
         if (D_800EC410_game.room == 0x24) {
             if (D_800B4DC8_curMonkey->action == 0x1A) {
-                snd = &D_800EC240;
+                snd = &D_800EC240_propellerSpinModel;
                 if (D_800B4DC8_curMonkey->loopSnd1 == -1) {
                     D_800B4DC8_curMonkey->loopSnd1 = Sound_StartLoop_8008839C(1, 0x602D, D_800B4DC8_curMonkey->id);
                 }
             } else {
-                snd = &D_800EC180;
+                snd = &D_800EC180_propellerModel;
                 if (D_800B4DC8_curMonkey->loopSnd1 != -1) {
                     Sound_StopLoop_800881A8(0x602D, D_800B4DC8_curMonkey->loopSnd1);
                     D_800B4DC8_curMonkey->loopSnd1 = -1;
@@ -117,13 +117,13 @@ void Monkey_Draw_80039EF4(void) {
                 if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk1C[i].unk2 != 0) {
                     k = D_800AEC94_monkeyAttackSlots[i].unk2;
                     if (k != -1) {
-                        Monkey_DrawAttached_80039E70(&D_800F46F0[k]);
+                        Monkey_DrawAttached_80039E70(&D_800F46F0_monkeyAttachModels[k]);
                     }
                 }
             }
         }
         if (func_80033A0C() == 0 && D_800B4DC8_curMonkey->lod != 3) {
-            Monkey_DrawAttached_80039E70(&D_800F46F0[D_800AECD8[D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk0 >> 6]]);
+            Monkey_DrawAttached_80039E70(&D_800F46F0_monkeyAttachModels[D_800AECD8_variantAttachModel[D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk0 >> 6]]);
         }
     }
 }

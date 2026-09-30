@@ -8,8 +8,8 @@ typedef struct {
 } Out;
 
 extern u8 D_800E7980_viewMatrix[];
-extern s16 D_800B4E10;
-extern s16 D_800B4E12;
+extern s16 D_800B4E10_offscreenFarZ;
+extern s16 D_800B4E12_offscreenFarZWide;
 extern void func_8002FB20(void *);
 extern void func_8002FB50(void *);
 extern s32 func_80031350(SVECTOR *, Out *, s32 *, s32 *);
@@ -34,13 +34,13 @@ s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 arg2) {
     x = scr.x;
     y = scr.y;
     if (arg2 != 0) {
-        lim = D_800B4E12;
+        lim = D_800B4E12_offscreenFarZWide;
         do {
             margin = 500;
         } while (0);
     } else {
         margin = 0;
-        lim = D_800B4E10;
+        lim = D_800B4E10_offscreenFarZ;
     }
     if ((v = x, v < -100 - margin) || margin + 0x1E4 < v || (v = y, v < -100 - margin) || margin + 0x164 < v || lim < z || z <= 0) {
         return 1;

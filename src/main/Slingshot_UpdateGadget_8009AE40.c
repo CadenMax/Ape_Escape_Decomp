@@ -36,10 +36,10 @@ extern Pad D_800E53E0_pad;
 extern u16 D_800EC2FE_playerState;
 extern Gadgets D_800F51E0_gadgets;
 extern u8 D_800E69D6_camSlingshotAim;
-extern Obj D_800EC150;
-extern MATRIX D_800E9F00;
+extern Obj D_800EC150_slingshotModel;
+extern MATRIX D_800E9F00_gadgetBoneMat;
 extern u8 D_800E7DC0_projVerts[];
-extern MATRIX D_800F49D0[];
+extern MATRIX D_800F49D0_gadgetPoseMat[];
 extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800F5204;
@@ -78,11 +78,11 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     if (D_800E69D6_camSlingshotAim == one) {
         return;
     }
-    Model_ProjectRigid_800161E0(&D_800EC150, &D_800E9F00, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC150);
-    func_8002FB20(&D_800F49D0[0]);
-    func_8002FB50(&D_800F49D0[0]);
-    gte_ldv0(D_800EC150.unkC + 8);
+    Model_ProjectRigid_800161E0(&D_800EC150_slingshotModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC150_slingshotModel);
+    func_8002FB20(&D_800F49D0_gadgetPoseMat[0]);
+    func_8002FB50(&D_800F49D0_gadgetPoseMat[0]);
+    gte_ldv0(D_800EC150_slingshotModel.unkC + 8);
     gte_rtv0tr();
     gte_ReadIR1(ax);
     gte_ReadIR2(ay);
@@ -90,7 +90,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     gte_ReadIR3(ax);
     D_800F51E0_gadgets.u.slingshot.forkL.vy = ay;
     D_800F51E0_gadgets.u.slingshot.forkL.vz = ax;
-    gte_ldv0(D_800EC150.unkC + 0x28);
+    gte_ldv0(D_800EC150_slingshotModel.unkC + 0x28);
     gte_rtv0tr();
     gte_ReadIR1(bx);
     gte_ReadIR2(by);
@@ -110,8 +110,8 @@ void Slingshot_UpdateGadget_8009AE40(void) {
         case 0x83:
         case 0x85:
         case 0x86:
-            func_8002FB20(&D_800F49D0[1]);
-            func_8002FB50(&D_800F49D0[1]);
+            func_8002FB20(&D_800F49D0_gadgetPoseMat[1]);
+            func_8002FB50(&D_800F49D0_gadgetPoseMat[1]);
             gte_ldv0(D_800EC2A0_player.verts + 0xA28);
             gte_rtv0tr();
             gte_ReadIR1(a);

@@ -11,7 +11,7 @@ typedef struct {
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern s32 D_800E5538_padHeld;
-extern Snd D_800F5290;
+extern Snd D_800F5290_swim;
 
 extern int abs(int);
 extern void Sound_StopSE_80088144(s32, s32);
@@ -32,16 +32,16 @@ void Player_SwimSound_80068C20(void) {
     }
     if (id == 0) {
         id = -1;
-        if (D_800F5290.unk18 != -1) {
-            Sound_StopSE_80088144(D_800F5290.unk1A, D_800F5290.unk18);
-            D_800F5290.unk18 = id;
-            D_800F5290.unk1A = id;
+        if (D_800F5290_swim.unk18 != -1) {
+            Sound_StopSE_80088144(D_800F5290_swim.unk1A, D_800F5290_swim.unk18);
+            D_800F5290_swim.unk18 = id;
+            D_800F5290_swim.unk1A = id;
         }
-    } else if (D_800F5290.unk1A != id) {
-        if (D_800F5290.unk18 != -1)
-            Sound_StopSE_80088144(D_800F5290.unk1A, D_800F5290.unk18);
-        D_800F5290.unk18 = Sound_PlayLooped_800879B8(0, id);
-        if (D_800F5290.unk18 != -1)
-            D_800F5290.unk1A = id;
+    } else if (D_800F5290_swim.unk1A != id) {
+        if (D_800F5290_swim.unk18 != -1)
+            Sound_StopSE_80088144(D_800F5290_swim.unk1A, D_800F5290_swim.unk18);
+        D_800F5290_swim.unk18 = Sound_PlayLooped_800879B8(0, id);
+        if (D_800F5290_swim.unk18 != -1)
+            D_800F5290_swim.unk1A = id;
     }
 }

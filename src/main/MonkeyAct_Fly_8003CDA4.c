@@ -22,9 +22,9 @@ extern Unk4DB8 *D_800B4DB8_monkeyTarget;
 extern Unk4DC0 *D_800B4DC0_monkeyNodes;
 extern Game D_800EC410_game;
 extern u32 D_800AEC40_monkeyClock;
-extern s8 D_800AECE8[];
-extern s8 D_800AECEC[];
-extern s16 D_800AECE0[];
+extern s8 D_800AECE8_flyChaseMode[];
+extern s8 D_800AECEC_flyOrbitDir[];
+extern s16 D_800AECE0_monkeyFlyAttack[];
 extern s16 D_800B8D60;
 extern s16 D_800B8D62;
 
@@ -136,8 +136,8 @@ void MonkeyAct_Fly_8003CDA4(void) {
         if (D_800EC410_game.frame % 300 == 0) {
             m = Monkey_Rand_80032E50() * Monkey_Rand_80032E50();
             if (m % 300 == 0) {
-                D_800AECE8[D_800B4DC8_curMonkey->nearSlot] = -D_800AECE8[D_800B4DC8_curMonkey->nearSlot];
-                if (D_800AECE8[D_800B4DC8_curMonkey->nearSlot] == -1) {
+                D_800AECE8_flyChaseMode[D_800B4DC8_curMonkey->nearSlot] = -D_800AECE8_flyChaseMode[D_800B4DC8_curMonkey->nearSlot];
+                if (D_800AECE8_flyChaseMode[D_800B4DC8_curMonkey->nearSlot] == -1) {
                     sA = D_800B4DC8_curMonkey->flyRadius * (func_8002FB70((D_800AEC40_monkeyClock * 5) & 0xFFF) + 0x1000) / 8192;
                     D_800B4DC8_curMonkey->dest.vx = D_800B4DC8_curMonkey->flyCenterX + sA * func_8002FB70((D_800AEC40_monkeyClock * 5) & 0xFFF) / 4096;
                     D_800B4DC8_curMonkey->dest.vy = D_800B4DB8_monkeyTarget->unk28 - 500;
@@ -145,18 +145,18 @@ void MonkeyAct_Fly_8003CDA4(void) {
                 }
             }
         }
-        if (D_800AECE8[D_800B4DC8_curMonkey->nearSlot] == 1) {
+        if (D_800AECE8_flyChaseMode[D_800B4DC8_curMonkey->nearSlot] == 1) {
             if (D_800B4DC8_curMonkey->flyRadius > Vec_DistanceXZV_8003475C(&D_800B4DC8_curMonkey->flyCenterX, &D_800B4DB8_monkeyTarget->unk24)) {
                 m = Monkey_Rand_80032E50() * Monkey_Rand_80032E50();
                 if (m % 600 == 0) {
-                    D_800AECEC[D_800B4DC8_curMonkey->nearSlot] = -D_800AECEC[D_800B4DC8_curMonkey->nearSlot];
+                    D_800AECEC_flyOrbitDir[D_800B4DC8_curMonkey->nearSlot] = -D_800AECEC_flyOrbitDir[D_800B4DC8_curMonkey->nearSlot];
                 }
                 D_800B4DC8_curMonkey->dest.vx = D_800B4DB8_monkeyTarget->unk24 +
-                    func_8002FB70(D_800AECEC[D_800B4DC8_curMonkey->nearSlot] * D_800AEC40_monkeyClock * 30) * 1500 / 4096;
+                    func_8002FB70(D_800AECEC_flyOrbitDir[D_800B4DC8_curMonkey->nearSlot] * D_800AEC40_monkeyClock * 30) * 1500 / 4096;
                 D_800B4DC8_curMonkey->dest.vy = MIN(D_800B4DB8_monkeyTarget->unk28,
                     Ground_GetHeight_80043420(D_800B4DC8_curMonkey->dest.vx, D_800B4DC8_curMonkey->dest.vy, D_800B4DC8_curMonkey->dest.vz)) - 500;
                 D_800B4DC8_curMonkey->dest.vz = D_800B4DB8_monkeyTarget->unk2C +
-                    func_8002FC40(D_800AECEC[D_800B4DC8_curMonkey->nearSlot] * D_800AEC40_monkeyClock * 30) * 1500 / 4096;
+                    func_8002FC40(D_800AECEC_flyOrbitDir[D_800B4DC8_curMonkey->nearSlot] * D_800AEC40_monkeyClock * 30) * 1500 / 4096;
             } else {
                 sB = D_800B4DC8_curMonkey->flyRadius / 2 +
                     D_800B4DC8_curMonkey->flyRadius * (func_8002FB70(D_800AEC40_monkeyClock & 0xFFF) + 0x1000) / 16384;
@@ -198,12 +198,12 @@ void MonkeyAct_Fly_8003CDA4(void) {
     if (D_800B4DC8_curMonkey->flyTime < 240) {
         Monkey_TurnToTarget_8003CC5C(0x71);
     }
-    if (D_800B4DC8_curMonkey->shotsLeft > 0 && D_800AECE0[D_800B4DC8_curMonkey->id] != 100) {
-        Monkey_FlyAttack_8003CD44(D_800AECE0[D_800B4DC8_curMonkey->id]);
+    if (D_800B4DC8_curMonkey->shotsLeft > 0 && D_800AECE0_monkeyFlyAttack[D_800B4DC8_curMonkey->id] != 100) {
+        Monkey_FlyAttack_8003CD44(D_800AECE0_monkeyFlyAttack[D_800B4DC8_curMonkey->id]);
     }
     if (Monkey_ActionRunning_80033A5C() == 0) {
         if (((D_800B4DC8_curMonkey->flags.w >> 23) & 1) && (t = Monkey_PickFlyAttack_800374D8()) != 100) {
-            D_800AECE0[D_800B4DC8_curMonkey->id] = t;
+            D_800AECE0_monkeyFlyAttack[D_800B4DC8_curMonkey->id] = t;
             Monkey_FlyAttack_8003CD44(t);
         } else {
             Monkey_RestartAnim_800331D0();

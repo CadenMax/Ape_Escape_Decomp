@@ -70,7 +70,7 @@ typedef struct Glyph {
 
 extern Game D_800EC410_game;
 extern Unk800DF898 D_800DF898_debugText;
-extern s32 D_800DF8BC;
+extern s32 D_800DF8BC_debugTextColour;
 extern u16 D_800DF8C0_debugTextTpage;
 extern Glyph D_800B3450_debugGlyphs[];
 
@@ -86,7 +86,7 @@ void DebugText_PutChar_8008C514(s32 ch) {
     s32 row;
 
     ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
-    if (D_800DF8BC < 4) {
+    if (D_800DF8BC_debugTextColour < 4) {
         s = D_800EC410_game.prim;
         if (ch != 0) {
             CVec cc; CVec *col;
@@ -99,7 +99,7 @@ void DebugText_PutChar_8008C514(s32 ch) {
             s->y0 = D_800DF898_debugText.unk4 + D_800DF898_debugText.unkC * 8;
             s->u0 = (ch % 32) * 8;
             s->v0 = (ch / 32) * 8;
-            s->clut = ((D_800DF8BC + 0x1F1) << 6) | 0x3F;
+            s->clut = ((D_800DF8BC_debugTextColour + 0x1F1) << 6) | 0x3F;
             s->w = 8;
             s->h = 8;
             s->addr = ot->addr;

@@ -19,7 +19,7 @@ typedef struct {
 extern Unk800E7890 D_800E7890_zakoCtl;
 extern Game D_800EC410_game;
 extern s32 D_800B8DC0_zakoRoomKills[];
-extern s32 D_800A5040;
+extern s32 D_800A5040_strZakoSightOverflow;
 
 extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_800A3800(s32 *);
@@ -41,7 +41,7 @@ void Zako_SaveRoomKills_800509EC(void) {
     if (D_800E7890_zakoCtl.unkC != 0) {
         roomIdx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
         if (roomIdx >= 8) {
-            func_800A3800(&D_800A5040);
+            func_800A3800(&D_800A5040_strZakoSightOverflow);
             roomIdx = 0;
         }
         mask = 0;

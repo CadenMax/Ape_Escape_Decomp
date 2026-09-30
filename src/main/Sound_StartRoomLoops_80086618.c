@@ -34,9 +34,9 @@ typedef struct {
 } Tbl;
 
 extern Unk800BF430 D_800BF430_soundLoops[];
-extern Tbl D_800B2A70[];
+extern Tbl D_800B2A70_roomSoundLoops[];
 extern Game D_800EC410_game;
-extern char D_800A62E0[];
+extern char D_800A62E0_strSndLoopGetErrorLoop[];
 extern void Snd_StopSE_800A337C(s16);
 extern void Sound_ReleaseLoopSlot_800882E4(s16, s16);
 extern Unk800BF430 *Sound_AllocLoopSlot_800882A8(void);
@@ -70,7 +70,7 @@ s32 Sound_StartRoomLoops_80086618(void) {
             Sound_ReleaseLoopSlot_800882E4(e->unk0, e->unk2);
         }
     }
-    tbl = D_800B2A70[D_800EC410_game.room].unk0;
+    tbl = D_800B2A70_roomSoundLoops[D_800EC410_game.room].unk0;
     if (tbl == 0) {
         return 0;
     }
@@ -78,7 +78,7 @@ s32 Sound_StartRoomLoops_80086618(void) {
         tbl[i].unk0 |= tbl[i].unk2;
         e = Sound_AllocLoopSlot_800882A8();
         if (e == 0) {
-            func_800A3800(D_800A62E0, tbl[i].unk0);
+            func_800A3800(D_800A62E0_strSndLoopGetErrorLoop, tbl[i].unk0);
             continue;
         }
         e->unk2 = Sound_PlayLooped_800879B8(1, tbl[i].unk0);

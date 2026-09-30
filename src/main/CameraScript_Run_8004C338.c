@@ -17,7 +17,7 @@ typedef struct {
 extern CameraCtl D_800E6990_cameraCtl;
 extern Unk4410 D_800F4410_gameHi;
 extern Vec3 D_800F4670_cameraEye;
-extern char D_800A4DE4[];
+extern char D_800A4DE4_strCameraScriptError[];
 
 extern void func_800A3800(char *, s32);
 extern void CameraScript_Event_8004BA2C(s32);
@@ -31,7 +31,7 @@ extern void Camera_Free_800472B0(s32);
 extern s32 Camera_ResetFollowToEye_80049534(void);
 
 // Camera-script interpreter: an unknown opcode prints "camera script error!!
-// ..(%d)" (D_800A4DE4). Runs 16-bit opcodes from o->script (o->timer nonzero
+// ..(%d)" (D_800A4DE4_strCameraScriptError). Runs 16-bit opcodes from o->script (o->timer nonzero
 // pauses it). Opcode 22 <n> calls CameraScript_Event_8004BA2C(n), whose case 2 leaves the
 // stage (exit reason 0x13, then 0x14 and 8 -> results), so reaching a stage's
 // exit/goal runs through a camera script.
@@ -65,7 +65,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
         k = op;
         switch (k) {
         default:
-            func_800A3800(D_800A4DE4, k);
+            func_800A3800(D_800A4DE4_strCameraScriptError, k);
             done = 1;
             break;
         case 1:

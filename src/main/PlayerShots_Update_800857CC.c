@@ -53,8 +53,8 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern Fx D_800BF3C0_playerShots[];
-extern u8 D_800B2A2C[];
-extern Model D_800F4CF0[];
+extern u8 D_800B2A2C_playerShotModels[];
+extern Model D_800F4CF0_itemModels[];
 extern s32 D_800E7DC0_projVerts[];
 extern u16 D_800AE9D0_rand1;
 extern MATRIX D_800E7980_viewMatrix;
@@ -204,8 +204,8 @@ void PlayerShots_Update_800857CC(void) {
             m.t[2] = e->unk10;
             func_8002FF70(&m, &m2, &m);
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-            { Model *mp; s32 k; k = D_800B2A2C[e->unk12]; mp = D_800F4CF0; Model_ProjectRigid_800161E0(&mp[k], &m, D_800E7DC0_projVerts); }
-            { Model_Draw_80017CF4((DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800F4CF0[D_800B2A2C[e->unk12]]); }
+            { Model *mp; s32 k; k = D_800B2A2C_playerShotModels[e->unk12]; mp = D_800F4CF0_itemModels; Model_ProjectRigid_800161E0(&mp[k], &m, D_800E7DC0_projVerts); }
+            { Model_Draw_80017CF4((DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800F4CF0_itemModels[D_800B2A2C_playerShotModels[e->unk12]]); }
         }
     }
 }

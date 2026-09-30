@@ -5,7 +5,7 @@
 extern Game D_800EC410_game;
 extern RoomObj *D_800B3400_roomObjScratch;
 extern void (*D_800B3404_roomObjHandlers[])(RoomObj *, s16);
-extern s32 D_800B3440;
+extern s32 D_800B3440_roomObjIdx;
 extern s32 RoomObj_RunLinks_8008B8D8(RoomObj *, s16);
 
 s32 RoomObjs_Update_80088B98(void) {
@@ -16,7 +16,7 @@ s32 RoomObjs_Update_80088B98(void) {
         return 0;
     }
     for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
-        D_800B3440 = i;
+        D_800B3440_roomObjIdx = i;
         if ((D_800EC410_game.roomObjs[i].flags & 0xF) == 3) {
             continue;
         }

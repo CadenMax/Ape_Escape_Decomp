@@ -67,7 +67,7 @@ typedef struct {
 
 extern Unk8 D_8013AE30_clearRect;
 extern Game D_800EC410_game;
-extern Unk800EC060 D_800EC060;
+extern Unk800EC060 D_800EC060_roomGrid;
 extern Ctl D_8013B9D8_textCursor;
 extern u8 D_8013B090_script[];
 extern u8 D_8013B1D0_scriptRace[];
@@ -124,9 +124,9 @@ s32 Briefing_Screen_801375B4(void) {
     func_80028870(&rect, 0, 0, 0);
     func_8002FB10(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
-    D_800EC060.unk24 = 0;
-    D_800EC060.unk28 = 0x1000;
-    D_800EC060.unk2C = 0x1000;
+    D_800EC060_roomGrid.unk24 = 0;
+    D_800EC060_roomGrid.unk28 = 0x1000;
+    D_800EC060_roomGrid.unk2C = 0x1000;
     func_800286EC(0);
     Mem_Init_8008C0FC();
     Briefing_InitTunnelMesh_8013A82C();

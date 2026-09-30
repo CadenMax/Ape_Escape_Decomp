@@ -22,7 +22,7 @@ typedef struct Info {
 } Info;
 
 extern Game D_800EC410_game;
-extern u8 D_800DFD70;
+extern u8 D_800DFD70_specterLandMonkeysCaught;
 extern u8 D_800DFD58_levelMonkeysCaught[];
 extern s32 Save_BestTime_80096694(s32);
 extern u16 Level_MonkeyCount_800966CC(s32);
@@ -90,7 +90,7 @@ s32 func_80097DEC(u32 idx, Info *out) {
     } else {
         out->unkC = 0;
         if (idx - 0x18 < 6) {
-            out->unk4 = D_800DFD70;
+            out->unk4 = D_800DFD70_specterLandMonkeysCaught;
         } else {
             out->unk4 = D_800DFD58_levelMonkeysCaught[idx];
         }

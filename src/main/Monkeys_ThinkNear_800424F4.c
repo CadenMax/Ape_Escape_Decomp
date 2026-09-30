@@ -9,7 +9,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern Player D_800EC2A0_player;
 extern u8 D_800F5B04_rcCarPosX[];
 extern void *D_800B4DB8_monkeyTarget;
-extern s8 D_800B4DC4;
+extern s8 D_800B4DC4_monkeyTargetIsRcCar;
 extern u32 D_800AEC40_monkeyClock;
 extern s16 D_800AEC46_aliveMonkeys;
 
@@ -32,10 +32,10 @@ s32 Monkeys_ThinkNear_800424F4(void) {
             if (D_800EC2A0_player.heldGadget == 7 &&
                 (d = Vec_Distance_800346A4((VECTOR *)&D_800B4DC8_curMonkey->posX, (VECTOR *)&D_800EC2A0_player.posX),
                  Vec_Distance_800346A4((VECTOR *)&D_800B4DC8_curMonkey->posX, (VECTOR *)D_800F5B04_rcCarPosX) < d)) {
-                D_800B4DC4 = 1;
+                D_800B4DC4_monkeyTargetIsRcCar = 1;
                 D_800B4DB8_monkeyTarget = D_800F5B04_rcCarPosX - 0x24;
             } else {
-                D_800B4DC4 = 0;
+                D_800B4DC4_monkeyTargetIsRcCar = 0;
                 D_800B4DB8_monkeyTarget = &D_800EC2A0_player;
             }
             if (D_800B4DC8_curMonkey != 0 && D_800B4DC8_curMonkey->state != 2) {

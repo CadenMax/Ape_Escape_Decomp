@@ -8,14 +8,14 @@ typedef struct Vec8 {
 } Vec8;
 
 extern u16 D_800AE9D0_rand1;
-extern s32 D_800B1CB4;
+extern s32 D_800B1CB4_ringTemplates;
 
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Camera_Shake_80048A20(s32 arg0);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
-// Ground impact at (x, y, z) snapped to the ground height: emitter D_800B1CB4, Camera_Shake(1), 25 scattered effect 0x16.
+// Ground impact at (x, y, z) snapped to the ground height: emitter D_800B1CB4_ringTemplates, Camera_Shake(1), 25 scattered effect 0x16.
 void Effect_GroundImpact_8006B5D0(s16 x, s16 y, s16 z) {
     Vec8 pos;
     s16 gy;
@@ -25,7 +25,7 @@ void Effect_GroundImpact_8006B5D0(s16 x, s16 y, s16 z) {
     pos.vx = x;
     pos.vy = gy;
     pos.vz = z;
-    Effect_SpawnRings_800702E4(&pos, &D_800B1CB4, 1, 4, 0);
+    Effect_SpawnRings_800702E4(&pos, &D_800B1CB4_ringTemplates, 1, 4, 0);
     Camera_Shake_80048A20(1);
     i = 0x18;
     do {

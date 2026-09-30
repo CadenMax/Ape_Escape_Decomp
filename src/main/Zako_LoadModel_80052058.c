@@ -7,7 +7,7 @@ typedef struct {
     s32 unk1C;
 } StructE7894;
 
-extern StructE7894 *D_800E7894;
+extern StructE7894 *D_800E7894_zakoSpawnPoints;
 extern Game D_800EC410_game;
 
 extern s32 Zako_FindEntryByType_80052008(s32);
@@ -17,7 +17,7 @@ void Zako_LoadModel_80052058(s32 model, s32 type) {
     StructE7894 *table;
     s32 idx;
 
-    table = D_800E7894;
+    table = D_800E7894_zakoSpawnPoints;
     idx = Zako_FindEntryByType_80052008(type);
     if (idx != -1) {
         Model_BindAuto_80015BC0(model, (s32)D_800EC410_game.zakoData + table[idx].unk18);

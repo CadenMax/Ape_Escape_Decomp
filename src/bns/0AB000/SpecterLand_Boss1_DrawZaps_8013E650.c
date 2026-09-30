@@ -25,7 +25,7 @@ typedef struct {
 } Ribbon;
 
 extern Ribbon D_80140AB8_zaps[16];
-extern u8 D_800B1C70[];
+extern u8 D_800B1C70_boltStripTex[];
 extern void Effect_DrawStrip_8006F430(Vec3u *, s32, u8 *, s32);
 
 void SpecterLand_Boss1_DrawZaps_8013E650(void) {
@@ -71,7 +71,7 @@ void SpecterLand_Boss1_DrawZaps_8013E650(void) {
                     p->z += rz / 2;
                 }
             }
-            Effect_DrawStrip_8006F430(buf, e->count, D_800B1C70, 8);
+            Effect_DrawStrip_8006F430(buf, e->count, D_800B1C70_boltStripTex, 8);
             e->count = e->count - 1;
         }
     }

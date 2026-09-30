@@ -13,9 +13,9 @@ typedef struct UnkE9D20 {
 
 extern Gadgets D_800F51E0_gadgets;
 extern u16 D_800EC2FE_playerState;
-extern UnkArg80039E70 D_800EC180;
-extern UnkArg80039E70 D_800EC240;
-extern UnkE9D20 D_800E9F00;
+extern UnkArg80039E70 D_800EC180_propellerModel;
+extern UnkArg80039E70 D_800EC240_propellerSpinModel;
+extern UnkE9D20 D_800E9F00_gadgetBoneMat;
 extern s32 D_800E7DC0_projVerts;
 extern Game D_800EC410_game;
 
@@ -80,14 +80,14 @@ void Propeller_Update_8009B2A0(void) {
     v = D_800EC2FE_playerState;
     if (v < 0x85) {
         if (v >= 0x83) {
-            p = &D_800EC240;
+            p = &D_800EC240_propellerSpinModel;
         } else {
-            p = &D_800EC180;
+            p = &D_800EC180_propellerModel;
         }
     } else {
-        p = &D_800EC180;
+        p = &D_800EC180_propellerModel;
     }
-    Model_ProjectRigid_800161E0(p, &D_800E9F00, &D_800E7DC0_projVerts);
+    Model_ProjectRigid_800161E0(p, &D_800E9F00_gadgetBoneMat, &D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
     if (D_800EC2FE_playerState >= 0x83 && D_800EC2FE_playerState < 0x85) {
         Propeller_FlightParticles_8006CF50();

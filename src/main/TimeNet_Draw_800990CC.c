@@ -23,10 +23,10 @@ typedef struct Unk800E9D20 {
     MATRIX unk1E0;
 } Unk800E9D20;
 
-extern MATRIX D_800F49D0;
+extern MATRIX D_800F49D0_gadgetPoseMat;
 extern MATRIX D_800E7980_viewMatrix;
-extern SVECTOR D_800A6910;
-extern SVECTOR D_800A6918;
+extern SVECTOR D_800A6910_timeNetHeadOffset;
+extern SVECTOR D_800A6918_timeNetModelRot;
 extern s16 D_800F5240;
 extern Gadgets D_800F51E0_gadgets;
 extern Unk800E9D20 D_800E9D20_boneMats;
@@ -52,9 +52,9 @@ void TimeNet_Draw_800990CC(void) {
     s32 y;
     s32 z;
 
-    pos = D_800A6910;
-    func_8002FB20(&D_800F49D0);
-    func_8002FB50(&D_800F49D0);
+    pos = D_800A6910_timeNetHeadOffset;
+    func_8002FB20(&D_800F49D0_gadgetPoseMat);
+    func_8002FB50(&D_800F49D0_gadgetPoseMat);
     func_80031250(&pos, &pos, &sp20);
 
     x = (D_800F5240 - pos.vx) << 6;
@@ -88,14 +88,14 @@ void TimeNet_Draw_800990CC(void) {
 
     D_800E0890_timeNetModel.unk14->unk20 = D_800E9D20_boneMats.unk1E0;
 
-    rot = D_800A6918;
+    rot = D_800A6918_timeNetModelRot;
     func_8002FCE0(&rot, &D_800E0890_timeNetModel.unk14->unk40);
 
     D_800E0890_timeNetModel.unk14->unk40.t[0] = 0x18;
     D_800E0890_timeNetModel.unk14->unk40.t[1] = 0xB8;
     D_800E0890_timeNetModel.unk14->unk40.t[2] = 0;
 
-    func_8002FF70(&D_800F49D0, &D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk40);
+    func_8002FF70(&D_800F49D0_gadgetPoseMat, &D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk40);
 
     D_800E0890_timeNetModel.unk14->unk40.m[0][0] += D_800F51E0_gadgets.netSwing.vx;
     D_800E0890_timeNetModel.unk14->unk40.m[1][0] += D_800F51E0_gadgets.netSwing.vy;

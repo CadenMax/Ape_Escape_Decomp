@@ -29,11 +29,11 @@ typedef struct CardHeader {
 } CardHeader;
 
 extern CardHeader D_800E1940_cardFile;
-extern s32 D_800A39D8[6];
+extern s32 D_800A39D8_cardTitle[6];
 extern Block20 D_800A6B90_cardIconClut;
 extern Block80 D_800A6BB0_cardIconFrames;
-extern Block80 D_800A6C30;
-extern Block80 D_800E1A40;
+extern Block80 D_800A6C30_cardIconFrame2;
+extern Block80 D_800E1A40_cardFileIconFrame2;
 
 s32 Card_BuildHeader_8001088C(void) {
     s32 i;
@@ -46,7 +46,7 @@ s32 Card_BuildHeader_8001088C(void) {
     D_800E1940_cardFile.unk1 = 0x43;
     D_800E1940_cardFile.unk2 = 0x11;
     D_800E1940_cardFile.unk3 = 1;
-    memcpy(D_800E1940_cardFile.unk4, D_800A39D8, 0x15);
+    memcpy(D_800E1940_cardFile.unk4, D_800A39D8_cardTitle, 0x15);
 
     do {
         p[0x44] = 0;
@@ -64,6 +64,6 @@ s32 Card_BuildHeader_8001088C(void) {
     D_800E1940_cardFile.unk5C = 0;
     D_800E1940_cardFile.unk60 = D_800A6B90_cardIconClut;
     D_800E1940_cardFile.unk80 = D_800A6BB0_cardIconFrames;
-    D_800E1A40 = D_800A6C30;
+    D_800E1A40_cardFileIconFrame2 = D_800A6C30_cardIconFrame2;
     return 0;
 }

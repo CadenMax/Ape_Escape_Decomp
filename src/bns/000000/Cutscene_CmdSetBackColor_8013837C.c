@@ -12,10 +12,10 @@ typedef struct {
     Col4 unk20;
 } StructEC060;
 
-extern StructEC060 D_800EC060;
+extern StructEC060 D_800EC060_roomGrid;
 extern void func_80031600(s32 r, s32 g, s32 b);
 
 void Cutscene_CmdSetBackColor_8013837C(s32 cmd, Col4 *src) {
-    D_800EC060.unk20 = *src;
-    func_80031600(D_800EC060.unk20.r, D_800EC060.unk20.g, D_800EC060.unk20.b);
+    D_800EC060_roomGrid.unk20 = *src;
+    func_80031600(D_800EC060_roomGrid.unk20.r, D_800EC060_roomGrid.unk20.g, D_800EC060_roomGrid.unk20.b);
 }

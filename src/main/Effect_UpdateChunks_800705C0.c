@@ -60,11 +60,11 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Chunk D_800BB500_chunks[32];
 extern MATRIX D_800E7980_viewMatrix;
-extern SVECTOR D_800B20A4[];
-extern SVECTOR D_800B20BC[];
-extern SVECTOR D_800B20D4[];
-extern u32 D_800B20E4[];
-extern Face D_800B2104[];
+extern SVECTOR D_800B20A4_chunkVerts[];
+extern SVECTOR D_800B20BC_chunkVerts3[];
+extern SVECTOR D_800B20D4_chunkVerts6[];
+extern u32 D_800B20E4_chunkVertColors[];
+extern Face D_800B2104_chunkFaces[];
 extern void func_80030BF0(SVECTOR *, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -108,17 +108,17 @@ void Effect_UpdateChunks_800705C0(void) {
         func_8002FF70(&scr->cam, &scr->m, &scr->m);
         func_8002FB20(&scr->m);
         func_8002FB50(&scr->m);
-        gte_ldv3c(D_800B20A4);
+        gte_ldv3c(D_800B20A4_chunkVerts);
         gte_rtpt();
         gte_stsxy3c(&scr->sxy[0]);
         gte_stszotz(&scr->otz);
         if ((u32)(scr->otz - 1) >= 0xFFF) {
             continue;
         }
-        gte_ldv3c(D_800B20BC);
+        gte_ldv3c(D_800B20BC_chunkVerts3);
         gte_rtpt();
         gte_stsxy3c(&scr->sxy[3]);
-        gte_ldv01c(D_800B20D4);
+        gte_ldv01c(D_800B20D4_chunkVerts6);
         gte_rtpt();
         gte_stsxy01c(&scr->sxy[6]);
         p = (PolyGT3 *)D_800EC410_game.prim;
@@ -129,7 +129,7 @@ void Effect_UpdateChunks_800705C0(void) {
         cl = e->clut;
         du = e->du;
         dv = e->dv;
-        for (j = 12, f = D_800B2104; j > 0; j--, f++) {
+        for (j = 12, f = D_800B2104_chunkFaces; j > 0; j--, f++) {
             uv1 = (vv << 8) | ((u16)uu + du);
             gte_ldsxy3(scr->sxy[f->i0], scr->sxy[f->i1], scr->sxy[f->i2]);
             gte_nclip();
@@ -139,13 +139,13 @@ void Effect_UpdateChunks_800705C0(void) {
             }
             p->tag.len = 9;
             p->c0 = (tpg & 0x9FF) | 0xE1000200;
-            p->c0 = mk(flag, D_800B20E4[f->i0] | 0x34000000);
+            p->c0 = mk(flag, D_800B20E4_chunkVertColors[f->i0] | 0x34000000);
             p->xy0 = scr->sxy[f->i0];
             p->uv0 = (vv << 8) | (u16)uu | (cl << 16);
-            p->c1 = D_800B20E4[f->i1];
+            p->c1 = D_800B20E4_chunkVertColors[f->i1];
             p->xy1 = scr->sxy[f->i1];
             p->uv1 = uv1 | (tpg << 16);
-            p->c2 = D_800B20E4[f->i2];
+            p->c2 = D_800B20E4_chunkVertColors[f->i2];
             p->xy2 = scr->sxy[f->i2];
             p->uv2 = uu | ((vv + dv) << 8);
             p->tag.addr = ot[scr->otz].addr;

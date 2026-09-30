@@ -10,7 +10,7 @@ typedef struct {
 
 extern s32 D_800EA120[];
 extern Game D_800EC410_game;
-extern s32 D_800AE940[];
+extern s32 D_800AE940_rainbowColours[];
 
 void Model_RainbowColours_8001D4C8(Unk8001D4C8 *vtx, s32 count) {
     s32 i;
@@ -24,7 +24,7 @@ void Model_RainbowColours_8001D4C8(Unk8001D4C8 *vtx, s32 count) {
         v = base + vtx->unk2;
         vtx++;
         v = v % 20;
-        *dst = D_800AE940[v];
+        *dst = D_800AE940_rainbowColours[v];
         dst++;
     }
 }

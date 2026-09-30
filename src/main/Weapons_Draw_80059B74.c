@@ -58,7 +58,7 @@ typedef struct {
 } Model;
 
 extern Elem D_800B8DF0_weapons[];
-extern Model D_800F4CF0[];
+extern Model D_800F4CF0_itemModels[];
 extern s32 D_800E7DC0_projVerts;
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
@@ -112,8 +112,8 @@ void Weapons_Draw_80059B74(void) {
             m.t[1] = e->y;
             m.t[2] = e->z;
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-            Model_ProjectRigid_800161E0(&D_800F4CF0[e->model], &m, &D_800E7DC0_projVerts);
-            Model_Draw_80017CF4((DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800F4CF0[e->model]);
+            Model_ProjectRigid_800161E0(&D_800F4CF0_itemModels[e->model], &m, &D_800E7DC0_projVerts);
+            Model_Draw_80017CF4((DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800F4CF0_itemModels[e->model]);
             continue;
         }
         func_8002FB20(&D_800E7980_viewMatrix);

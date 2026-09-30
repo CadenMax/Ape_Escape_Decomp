@@ -34,7 +34,7 @@ typedef struct UnkEC060 {
     u16 unk28;
 } UnkEC060;
 
-extern UnkEC060 D_800EC060;
+extern UnkEC060 D_800EC060_roomGrid;
 extern void Model_EmitPrims_800180D8(void *, void *, void *);
 
 void Cutscene_DrawModel_8013BA20(void *ot, void *verts, UnkBA20 *obj, UnkBA20Arg3 *params) {
@@ -54,8 +54,8 @@ void Cutscene_DrawModel_8013BA20(void *ot, void *verts, UnkBA20 *obj, UnkBA20Arg
         gte_cc();
         gte_strgb(&s->cols[i]);
     }
-    s->unk3C0 = D_800EC060.unk24;
-    s->unk3C2 = D_800EC060.unk28;
+    s->unk3C0 = D_800EC060_roomGrid.unk24;
+    s->unk3C2 = D_800EC060_roomGrid.unk28;
     s->unk3C6 = params->unk0;
     s->unk3C4 = params->unk2;
     s->unk3F4 = params->unk4;

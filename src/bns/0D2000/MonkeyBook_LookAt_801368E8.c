@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180;
+extern MATRIX D_800AF180_aspectMatrix;
 extern void func_800301D0(VECTOR *, VECTOR *);
 extern int func_800303E0(int);
 extern void func_80030470(MATRIX *, VECTOR *, VECTOR *);
@@ -43,5 +43,5 @@ void MonkeyBook_LookAt_801368E8(SVECTOR *a, SVECTOR *b)
     D_800E7980_viewMatrix.m[2][1] = ny;
     D_800E7980_viewMatrix.m[2][2] = (r * cy) >> 12;
     func_80030470(&D_800E7980_viewMatrix, (VECTOR *)D_800E7980_viewMatrix.t, (VECTOR *)D_800E7980_viewMatrix.t);
-    func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+    func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }

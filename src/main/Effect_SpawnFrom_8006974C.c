@@ -11,7 +11,7 @@ typedef struct {
 } Struct800B1CB4;
 
 extern u16 D_800AE9D0_rand1;
-extern Struct800B1CB4 D_800B1CB4[];
+extern Struct800B1CB4 D_800B1CB4_ringTemplates[];
 
 extern void Effect_SpawnOne_8006968C(s32 a0, void *a1, void *a2);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
@@ -60,7 +60,7 @@ void Effect_SpawnFrom_8006974C(s32 id, Vec3s16_80069944 *pos, void *scripts, s16
             idx = *p++;
             b = *p++;
             c = *p++;
-            Effect_SpawnRings_800702E4(&pt, &D_800B1CB4[idx], b, c, 0);
+            Effect_SpawnRings_800702E4(&pt, &D_800B1CB4_ringTemplates[idx], b, c, 0);
             break;
         case 0x33:
             a = *p++;

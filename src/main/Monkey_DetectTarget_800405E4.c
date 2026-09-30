@@ -16,7 +16,7 @@ typedef struct {
 extern Monkey *D_800B4DC8_curMonkey;
 extern Struct4DB0 *D_800B4DB0_monParams;
 extern Struct4DB8 *D_800B4DB8_monkeyTarget;
-extern u8 D_800B4DC4;
+extern u8 D_800B4DC4_monkeyTargetIsRcCar;
 
 extern s32 func_80033A0C(void);
 extern s32 Monkey_LineOfSight_80040214(s32);
@@ -33,7 +33,7 @@ s32 Monkey_DetectTarget_800405E4(u32 sector) {
         return 1;
     }
     k = 1;
-    if (D_800B4DC4 == 0) {
+    if (D_800B4DC4_monkeyTargetIsRcCar == 0) {
         k = D_800B4DB8_monkeyTarget->unk70 & 0xF;
     }
     if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unkC[k] > D_800B4DC8_curMonkey->targetDist || D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].unk1A > D_800B4DC8_curMonkey->targetDist) {

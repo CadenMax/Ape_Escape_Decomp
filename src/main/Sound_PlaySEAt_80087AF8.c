@@ -20,7 +20,7 @@ typedef struct {
 
 extern s16 D_800BF730_sound[];
 extern SoundEntry D_800B2DC8_seTable[];
-extern u8 D_800A630C[];
+extern u8 D_800A630C_strSndErrorOn[];
 
 extern s32 Sound_CalcPosVolume_80087D64(Vec16_3 *, s32, Struct80087AF8 *);
 extern s32 Sound_PlayedThisFrame_80088680(s16);
@@ -55,7 +55,7 @@ s32 Sound_PlaySEAt_80087AF8(s32 se, Vec16_3 *pos) {
         handle = Snd_PlaySEEx_800A3298(tbl[p->unk0], p->unk2, p->unk4, vol.unk0, vol.unk2, 0x1000);
         p->unk6 = handle;
         if (handle < 0) {
-            func_800A3800(D_800A630C, se, p->unk2, p->unk4);
+            func_800A3800(D_800A630C_strSndErrorOn, se, p->unk2, p->unk4);
         }
     }
     return 0;

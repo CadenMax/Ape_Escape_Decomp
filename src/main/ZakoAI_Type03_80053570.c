@@ -7,7 +7,7 @@ typedef struct {
 } Range;
 
 
-extern s8 D_800E78AC;
+extern s8 D_800E78AC_zakoValue2;
 
 extern void ZakoAI_Type03Init_8005339C();
 extern void func_80058154(Zako *, s16);
@@ -77,7 +77,7 @@ void ZakoAI_Type03_80053570(Zako *p) {
         ZakoAI_Type03_WatchForPlayer_80053284(p);
         break;
     case 6:
-        v = D_800E78AC;
+        v = D_800E78AC_zakoValue2;
         if (v != 0) {
             v = -v;
         } else {

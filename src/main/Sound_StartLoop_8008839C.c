@@ -20,8 +20,8 @@ typedef struct UnkStruct8008850C {
 
 extern SoundEntry8 D_800B2DC8_seTable[];
 extern s16 D_800BF730_sound[];
-extern char D_800A635C[];
-extern char D_800A6320[];
+extern char D_800A635C_strSndLoopGetErrorAdd[];
+extern char D_800A6320_strSndErrorOnLoop[];
 
 extern UnkStruct8008850C *Sound_AllocLoopSlot_800882A8(void);
 extern s16 Snd_PlaySEEx_800A3298(s16, s16, s16, s16, s32, s32);
@@ -45,7 +45,7 @@ s32 Sound_StartLoop_8008839C(s32 arg0, s32 sound, s32 arg2) {
     if (tbl[p->unk0] >= 0) {
         obj = Sound_AllocLoopSlot_800882A8();
         if (obj == 0) {
-            func_800A3800(D_800A635C, idx);
+            func_800A3800(D_800A635C_strSndLoopGetErrorAdd, idx);
             return -1;
         }
         if (arg0 == 0) {
@@ -60,7 +60,7 @@ s32 Sound_StartLoop_8008839C(s32 arg0, s32 sound, s32 arg2) {
             obj->unk12 = 1;
             return handle;
         }
-        func_800A3800(D_800A6320, idx, D_800B2DC8_seTable[idx].unk2, D_800B2DC8_seTable[idx].unk4);
+        func_800A3800(D_800A6320_strSndErrorOnLoop, idx, D_800B2DC8_seTable[idx].unk2, D_800B2DC8_seTable[idx].unk4);
     }
     return -1;
 }

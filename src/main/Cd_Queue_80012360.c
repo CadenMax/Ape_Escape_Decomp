@@ -18,7 +18,7 @@ typedef struct Unk800E3950 {
 } Unk800E3950;
 
 extern Unk800E3950 D_800E3950_cd;
-extern u8 D_800A4220[];
+extern u8 D_800A4220_strCdCurFlowWarning[];
 
 extern void func_800A3800();
 extern s32 Cd_Issue_80012A0C(Cmd *);
@@ -30,7 +30,7 @@ s32 Cd_Queue_80012360(u8 cmd, s32 *args, s32 arg2, u8 *flag) {
     { s32 t; s32 q; t = D_800E3950_cd.head + 1; q = t / 16; n = t - q * 16; }
     if (n == D_800E3950_cd.tail) {
         c = &D_800E3950_cd.q[n];
-        func_800A3800(D_800A4220);
+        func_800A3800(D_800A4220_strCdCurFlowWarning);
         while (Cd_Issue_80012A0C(c) == 0) {
         }
     }

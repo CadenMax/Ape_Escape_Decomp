@@ -89,7 +89,7 @@ typedef struct Zako {
     s16 kbSlide;                // 0xD8 slide knockback speed <<3 (kbMode 5)
     u8 kbSlideDecel;            // 0xDA slide knockback deceleration per frame
     u8 kbForce;                 // 0xDB forced knockback mode (nonzero overrides the kind from the hit)
-    u8 drops;               // 0xDC drop table index (D_800AF3E0)
+    u8 drops;               // 0xDC drop table index (D_800AF3E0_zakoDropTables)
     u8 unkDD;               // 0xDD
     u8 unkDE;               // 0xDE
     u8 orbitStep;               // 0xDF orbit angle step (from speed / areaRadius)

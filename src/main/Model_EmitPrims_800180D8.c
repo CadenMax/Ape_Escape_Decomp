@@ -24,7 +24,7 @@ typedef struct {
     u8 b;
 } UnkEC060;
 
-extern UnkEC060 D_800EC060;
+extern UnkEC060 D_800EC060_roomGrid;
 
 extern u8 *Model_EmitF3_80018EC0(void *, u8 *, void *);
 extern u8 *Model_EmitFT3_8001980C(void *, u8 *, void *);
@@ -59,9 +59,9 @@ void Model_EmitPrims_800180D8(void *ot, u8 *p, void *arg2) {
         p = func_8001B3EC(ot, p, arg2);
         code = p[3] & 0xFC;
     }
-    gte_ldRFC(D_800EC060.r);
-    gte_ldGFC(D_800EC060.g);
-    gte_ldBFC(D_800EC060.b);
+    gte_ldRFC(D_800EC060_roomGrid.r);
+    gte_ldGFC(D_800EC060_roomGrid.g);
+    gte_ldBFC(D_800EC060_roomGrid.b);
     if (code == 0x20) {
         p = Model_EmitF3_80018EC0(ot, p, arg2);
         code = p[3] & 0xFC;

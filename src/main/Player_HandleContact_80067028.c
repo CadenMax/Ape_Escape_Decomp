@@ -27,13 +27,13 @@ typedef struct {
 extern s16 D_800EC38A_playerHurtTimer;
 extern Player D_800EC2A0_player;
 extern s16 D_800F4E8E_playerBlink;
-extern u8 D_800EC390;
+extern u8 D_800EC390_playerHurtLatch;
 extern Game D_800EC410_game;
 extern CameraCtl D_800E6990_cameraCtl;
 extern u8 D_800EC38F;
 extern s16 D_800EC388_playerCookies;
 extern s32 D_800B0344[];
-extern Pair D_800B0330[];
+extern Pair D_800B0330_contactKnockback[];
 
 extern void Player_SetState_80064268(s32);
 extern void Player_PlaySE_800689CC(s32);
@@ -99,7 +99,7 @@ s32 Player_HandleContact_80067028(void) {
         return 0;
     }
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xD0 || D_800EC2A0_player.state == 0x4C || D_800EC2A0_player.state == 0x22 || D_800F4E8E_playerBlink > 0) {
-        D_800EC390 = 0;
+        D_800EC390_playerHurtLatch = 0;
         goto ret0;
     }
     if (D_800EC410_game.playerMode == 0xA) {
@@ -298,8 +298,8 @@ s32 Player_HandleContact_80067028(void) {
             goto end;
         }
         case 0x400:
-            s1 = D_800B0330[s5 & 0xFF].unk2;
-            s2 = D_800B0330[s5 & 0xFF].unk0;
+            s1 = D_800B0330_contactKnockback[s5 & 0xFF].unk2;
+            s2 = D_800B0330_contactKnockback[s5 & 0xFF].unk0;
             a = scr->v10.vx * func_8002FC40(s1);
             c = &D_800EC2A0_player;
             c->prevVelX = -(a / 4096) * s2;
@@ -331,8 +331,8 @@ s32 Player_HandleContact_80067028(void) {
                 c->velZ = b_g5;
                 PlayerAct_StartBlink_80066078();
             } else {
-                s1 = D_800B0330[s5 & 0xFF].unk2;
-                s2 = D_800B0330[s5 & 0xFF].unk0;
+                s1 = D_800B0330_contactKnockback[s5 & 0xFF].unk2;
+                s2 = D_800B0330_contactKnockback[s5 & 0xFF].unk0;
                 c->prevVelX = -(scr->v10.vx * func_8002FC40(s1) / 4096) * s2;
                 c->prevVelZ = -(scr->v10.vz * func_8002FC40(s1) / 4096) * s2;
                 a_g6 = -s2 * func_8002FB70(s1);

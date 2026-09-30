@@ -7,12 +7,12 @@ extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern s32 D_800A8B38_demoPlaying;
-extern u8 D_800AFC40[];
+extern u8 D_800AFC40_strDemo[];
 extern Gadgets D_800F51E0_gadgets;
 extern void (*D_800B4E8C_boatIdleCb)(s32);
 extern void (*D_800B4E90_tankIdleCb)(s32);
 extern s32 D_800F5B50_rcCarActive;
-extern s32 D_800B9870;
+extern s32 D_800B9870_frameTime;
 extern u32 D_800EC2F0_playerContact;
 extern Pad D_800E53E0_pad;
 
@@ -130,7 +130,7 @@ s32 Game_InGame_8005BF90(void) {
                 break;
             }
             if (D_800A8B38_demoPlaying != 0 && (D_800EC410_game.frame & 0x10)) {
-                Font_DrawString_8008231C(D_800AFC40, 0x12C, 0xD2, 2);
+                Font_DrawString_8008231C(D_800AFC40_strDemo, 0x12C, 0xD2, 2);
             }
             Camera_Update_80047BF0();
             Light_SetMode_80015D78(1, 0, 0, 0);
@@ -180,9 +180,9 @@ s32 Game_InGame_8005BF90(void) {
             Hud_Draw_8005E120();
             Vram_AnimateTextures_80069258();
             t = func_8002E540(1) - D_800EC410_game.unk82B8;
-            D_800B9870 = t;
+            D_800B9870_frameTime = t;
             if (t <= 0) {
-                D_800B9870 = t + 0xFFFF;
+                D_800B9870_frameTime = t + 0xFFFF;
             }
         }
         if (Game_PlayerInControl_8005DCA8() != 0 && EventCam_IsPlaying_8004D124() == 0 && D_800EC410_game.unk815A != 0xB && (D_800EC2F0_playerContact >> 28) != 8) {

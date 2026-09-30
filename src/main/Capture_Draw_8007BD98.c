@@ -53,20 +53,20 @@ typedef struct {
 } Obj6C;
 
 extern Game D_800EC410_game;
-extern Obj6C D_800EC1A0;
-extern MATRIX D_800E9F00;
+extern Obj6C D_800EC1A0_waterNetModel;
+extern MATRIX D_800E9F00_gadgetBoneMat;
 extern s32 D_800E7DC0_projVerts[];
 extern UnkEC410Entry *D_800EC418_gameOt;
-extern Pose D_800F5290;
+extern Pose D_800F5290_swim;
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800F49D0;
+extern MATRIX D_800F49D0_gadgetPoseMat;
 extern MATRIX D_800E9D20_boneMats[];
 extern SVECTOR *D_800EC13C;
 extern Main D_800F5170_captureModel;
-extern Range *D_800B4E60;
+extern Range *D_800B4E60_captureAnims;
 extern s16 D_800F5234_captureTimer;
-extern u8 D_800AECD8[];
-extern Model D_800F46F0[];
+extern u8 D_800AECD8_variantAttachModel[];
+extern Model D_800F46F0_monkeyAttachModels[];
 extern Model D_800EC200;
 extern Model D_800EC130;
 extern Joint D_800B2268[];
@@ -115,23 +115,23 @@ void Capture_Draw_8007BD98(void) {
     s32 *buf;
 
     if (Player_IsSwimming_80068BDC() != 0) {
-        Model_ProjectRigid_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC1A0);
+        Model_ProjectRigid_800161E0(&D_800EC1A0_waterNetModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC1A0_waterNetModel);
         i1 = 0xC;
         i2 = 0xB;
-        Matrix_FromDir_8001486C(&D_800F5290.rot, &m);
-        m.t[0] = D_800F5290.x;
-        m.t[1] = D_800F5290.y;
-        m.t[2] = D_800F5290.z;
+        Matrix_FromDir_8001486C(&D_800F5290_swim.rot, &m);
+        m.t[0] = D_800F5290_swim.x;
+        m.t[1] = D_800F5290_swim.y;
+        m.t[2] = D_800F5290_swim.z;
         func_8002FB20(&m);
         func_8002FB50(&m);
         func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-        pts = D_800EC1A0.unk6C;
+        pts = D_800EC1A0_waterNetModel.unk6C;
         i0 = 2;
     } else {
         m = D_800E9D20_boneMats[15];
-        func_8002FB20(&D_800F49D0);
-        func_8002FB50(&D_800F49D0);
+        func_8002FB20(&D_800F49D0_gadgetPoseMat);
+        func_8002FB50(&D_800F49D0_gadgetPoseMat);
         i0 = 0;
         i1 = 0x51;
         i2 = 8;
@@ -157,8 +157,8 @@ void Capture_Draw_8007BD98(void) {
     d2.vy = a.vy - mid.vy;
     d2.vz = a.vz - mid.vz;
     D_800F5170_captureModel.unk5C++;
-    if (D_800F5170_captureModel.unk5C < D_800B4E60->min || D_800B4E60->max < D_800F5170_captureModel.unk5C) {
-        D_800F5170_captureModel.unk5C = D_800B4E60->min;
+    if (D_800F5170_captureModel.unk5C < D_800B4E60_captureAnims->min || D_800B4E60_captureAnims->max < D_800F5170_captureModel.unk5C) {
+        D_800F5170_captureModel.unk5C = D_800B4E60_captureAnims->min;
     }
     func_80030200(&d1, &D_800F5170_captureModel.unk68);
     func_80030200(&d2, &D_800F5170_captureModel.unk60);
@@ -172,12 +172,12 @@ void Capture_Draw_8007BD98(void) {
             func_800305D0(D_800F5170_captureModel.unk14, &sc);
             func_800308B0(k * 2, D_800F5170_captureModel.unk14);
         }
-        Anim_SampleEntry_80014F10(&D_800F5170_captureModel, &D_800B4E60[D_800F5170_captureModel.unk5E]);
+        Anim_SampleEntry_80014F10(&D_800F5170_captureModel, &D_800B4E60_captureAnims[D_800F5170_captureModel.unk5E]);
         Model_BuildBoneMats_80015524(&D_800F5170_captureModel, 1);
         Model_ProjectVerts_80016A80(&D_800F5170_captureModel);
         t = Monkey_CaughtVariant_80032E78();
         Model_DrawWithClut_80017DB4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800F5170_captureModel, t);
-        mdl2 = &D_800F46F0[D_800AECD8[t >> 6]];
+        mdl2 = &D_800F46F0_monkeyAttachModels[D_800AECD8_variantAttachModel[t >> 6]];
         Model_ProjectRigid_800161E0(mdl2, &D_800E9D20_boneMats[mdl2->unk0->unk4], D_800E7DC0_projVerts);
         Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl2);
     }

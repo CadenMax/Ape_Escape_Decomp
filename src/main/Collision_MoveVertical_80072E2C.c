@@ -41,7 +41,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
-extern Struct72E2C *D_800B2198;
+extern Struct72E2C *D_800B2198_collisionPrev;
 
 extern void Player_SetState_80064268(s32 arg0);
 extern void Sound_PlaySE_800878D0(s32);
@@ -72,13 +72,13 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2)
         shape->unk4 = y + (dy + arg2);
     }
 
-    if (shape->unk4 - D_800B2198->unk4 < -0xFF) {
-        shape->unk0 = D_800B2198->unk0;
-        shape->unk4 = D_800B2198->unk4;
-        shape->unk8 = D_800B2198->unk8;
+    if (shape->unk4 - D_800B2198_collisionPrev->unk4 < -0xFF) {
+        shape->unk0 = D_800B2198_collisionPrev->unk0;
+        shape->unk4 = D_800B2198_collisionPrev->unk4;
+        shape->unk8 = D_800B2198_collisionPrev->unk8;
         shape->unk14 = 0;
         shape->unkC = 0;
-        shape->unk10 = D_800B2198->unk10;
+        shape->unk10 = D_800B2198_collisionPrev->unk10;
         if (ownerType == 1) {
             surface = 0;
             if (spB->unk0 == ownerType) {

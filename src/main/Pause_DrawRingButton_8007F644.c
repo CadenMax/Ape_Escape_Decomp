@@ -19,7 +19,7 @@ typedef struct {
 } ScratchPad7F644;
 
 extern Struct800BF034 D_800BF034_pause;
-extern s16 D_800BF036;
+extern s16 D_800BF036_pauseTimer;
 extern Game D_800EC410_game;
 extern s32 D_800EC414_gamePrim;
 extern u8 D_800F4D60[];
@@ -59,9 +59,9 @@ s32 Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, s32 prim) 
         /* fallthrough */
     case 3:
         if (arg3 == -1) {
-            temp2 = D_800BF036 * 0x600;
+            temp2 = D_800BF036_pauseTimer * 0x600;
         } else {
-            temp2 = 0x1000 - (D_800BF036 << 8);
+            temp2 = 0x1000 - (D_800BF036_pauseTimer << 8);
         }
         scale[0] = temp2;
         scale[1] = temp2;

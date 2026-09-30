@@ -62,7 +62,7 @@ extern s32 D_800DFE98_progressBytes[];
 extern s32 D_800DFE8C_trainingDone;
 extern s32 D_800DFE90_raceFlags;
 extern s32 D_800DFEB8_briefedEras;
-extern s32 D_800DFEBC;
+extern s32 D_800DFEBC_seenCutscenes;
 
 extern void Sound_GetVolume_8008658C(Pair *);
 extern void Sound_SetVolume_800863BC(Pair);
@@ -121,7 +121,7 @@ s32 Save_Load_80095F60(void) {
     D_800DFE8C_trainingDone = D_800E00D8_save.unk664;
     D_800DFE90_raceFlags = D_800E00D8_save.unk668;
     D_800DFEB8_briefedEras = D_800E00D8_save.unk68C;
-    D_800DFEBC = D_800E00D8_save.unk718;
+    D_800DFEBC_seenCutscenes = D_800E00D8_save.unk718;
     D_800EC410_game.coins = Save_CountCoins_80084AD4();
     if (D_800DFE90_raceFlags & 0x10) {
         D_800EC410_game.coins += 5;

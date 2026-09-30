@@ -14,7 +14,7 @@ typedef struct {
 
 extern Thing D_800BAE28_bigBurst;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_800B1974[];
+extern u8 D_800B1974_bigBurstTrailRings[];
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
@@ -29,10 +29,10 @@ void Effect_UpdateBigBurst_8006B1C8(void) {
         if ((D_800BAE28_bigBurst.unk8 & 3) == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             pos.unk2 = D_800BAE28_bigBurst.vec.unk2 - (D_800AE9D0_rand1 >> 9);
-            Effect_SpawnRings_800702E4(&pos, &D_800B1974[0], 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, &D_800B1974_bigBurstTrailRings[0], 1, 0, 0);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             pos.unk2 = D_800BAE28_bigBurst.vec.unk2 - (D_800AE9D0_rand1 >> 9);
-            Effect_SpawnRings_800702E4(&pos, &D_800B1974[0x54], 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, &D_800B1974_bigBurstTrailRings[0x54], 1, 0, 0);
         }
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         pos.unk0 = D_800BAE28_bigBurst.vec.unk0 + ((D_800AE9D0_rand1 >> 8) - 128);

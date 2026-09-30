@@ -48,16 +48,16 @@ typedef struct {
     s32 unk28;
 } Unk800EC060;
 
-extern Unk800EC060 D_800EC060;
+extern Unk800EC060 D_800EC060_roomGrid;
 extern Game D_800EC410_game;
 extern Unk800E7890 D_800E7890_zakoCtl;
 extern Unk800E7860 D_800E7860_zakoGen;
 extern Zako D_800E6A20_zako[];
 extern s8 D_800E7870_zakoSpawnSlots[];
-extern s16 D_800B4E10;
-extern s16 D_800B4E12;
+extern s16 D_800B4E10_offscreenFarZ;
+extern s16 D_800B4E12_offscreenFarZWide;
 extern u32 D_800B8DC0_zakoRoomKills[];
-extern s32 D_800A5040;
+extern s32 D_800A5040_strZakoSightOverflow;
 
 extern void Zako_ClearFrameHooks_80057578(void);
 extern void Zako_InitDebugMenu_8005880C(void);
@@ -79,16 +79,16 @@ void Zako_InitRoom_800505E8(void) {
     u32 bits;
     s32 idx;
 
-    v = D_800EC060.unk28;
+    v = D_800EC060_roomGrid.unk28;
     if (v > 0x555) {
         v = 0x555;
     }
-    D_800B4E10 = v;
-    w = D_800EC060.unk28 + 0x177;
+    D_800B4E10_offscreenFarZ = v;
+    w = D_800EC060_roomGrid.unk28 + 0x177;
     if (w > 0xAAA) {
         w = 0xAAA;
     }
-    D_800B4E12 = w;
+    D_800B4E12_offscreenFarZWide = w;
     D_800E7890_zakoCtl.unk14 = 0;
     D_800E7890_zakoCtl.unk1F = 0;
     D_800E7890_zakoCtl.unk18 = 1;
@@ -136,7 +136,7 @@ void Zako_InitRoom_800505E8(void) {
     o = D_800E6A20_zako;
     idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
     if (idx >= 8) {
-        func_800A3800(&D_800A5040);
+        func_800A3800(&D_800A5040_strZakoSightOverflow);
         idx = 0;
     }
     bits = D_800B8DC0_zakoRoomKills[idx];

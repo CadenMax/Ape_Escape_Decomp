@@ -35,7 +35,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
-extern Unk800EC060 D_800EC060;
+extern Unk800EC060 D_800EC060_roomGrid;
 extern Unk800F5B60 D_800F5B60_cutsceneReq;
 extern Movie D_8013C2B4_inGameScenes[];
 extern s32 D_8013C4FC_savedGeomScreen;
@@ -150,11 +150,11 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         do { do { Cutscene_EndInGame_80137950(x, buf); } while (0); } while (0);
         return 1;
     }
-    t24 = D_800EC060.unk24;
-    t28 = D_800EC060.unk28;
-    D_800EC060.unk24 = 0xF000;
-    D_800EC060.unk28 = 0x1000;
-    D_800EC060.unk2C = 0x4400;
+    t24 = D_800EC060_roomGrid.unk24;
+    t28 = D_800EC060_roomGrid.unk28;
+    D_800EC060_roomGrid.unk24 = 0xF000;
+    D_800EC060_roomGrid.unk28 = 0x1000;
+    D_800EC060_roomGrid.unk2C = 0x4400;
     D_8013C510_inGameSavedDepthCue24 = t24;
     D_8013C514_inGameSavedDepthCue28 = t28;
     Cutscene_ClearScreens_80137AC4();

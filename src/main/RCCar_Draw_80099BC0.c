@@ -22,7 +22,7 @@ typedef struct {
 
 extern RCCar D_800F5AE0_rcCar;
 extern Mat D_800E7980_viewMatrix;
-extern UnkEC1D0 D_800EC1D0;
+extern UnkEC1D0 D_800EC1D0_rcCarModel;
 extern u8 D_800E7DC0_projVerts[];
 extern Game D_800EC410_game;
 extern s8 D_800EC392_heldGadget;
@@ -56,9 +56,9 @@ void RCCar_Draw_80099BC0(void) {
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
     /* identical arms: the join stops cse turning o->unk0 into a %hi-based load */
     if (p) {
-        o = &D_800EC1D0;
+        o = &D_800EC1D0_rcCarModel;
     } else {
-        o = &D_800EC1D0;
+        o = &D_800EC1D0_rcCarModel;
     }
     w = D_800E7DC0_projVerts;
     Model_ProjectRigid_800161E0(o, &m, w);

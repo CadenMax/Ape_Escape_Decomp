@@ -10,7 +10,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern s16 D_800A8608_nowLoadingTables[];
-extern s32 D_800A85EC;
+extern s32 D_800A85EC_strNowLoading;
 
 extern void func_80028870(UnkRect *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -70,7 +70,7 @@ s32 Load_NowLoading_80011754(void) {
         }
         if (D_800EC410_game.frame % 40 >= 0x15U) {
             Text_SetPos_8008DE90(0x6E, 0xB4);
-            Text_Print_8008DEA8(&D_800A85EC);
+            Text_Print_8008DEA8(&D_800A85EC_strNowLoading);
         }
         Cd_Manage_800125B8();
         func_800286EC(0);

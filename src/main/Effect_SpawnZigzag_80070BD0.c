@@ -19,14 +19,14 @@ typedef struct {
 extern Struct800BB900 D_800BB900_zigzags[];
 extern u8 D_800B213C_zigzagNext;
 extern u16 D_800AE9D0_rand1;
-extern s32 D_800B2134[];
+extern s32 D_800B2134_zigzagTemplates[];
 
 void Effect_SpawnZigzag_80070BD0(s32 arg0, u8 arg1, s32 arg2, s32 scale) {
     Struct800BB900 *p;
 
     p = &D_800BB900_zigzags[D_800B213C_zigzagNext];
     p->unk18 = 7;
-    p->unk0 = &D_800B2134[arg2 & 0xFF];
+    p->unk0 = &D_800B2134_zigzagTemplates[arg2 & 0xFF];
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     p->unk1A = (D_800AE9D0_rand1 >> 4) & 0xFF0;
     p->unk19 = arg1;

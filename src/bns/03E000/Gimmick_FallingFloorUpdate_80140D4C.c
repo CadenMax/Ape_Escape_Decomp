@@ -30,7 +30,7 @@ extern void Effect_Spawn_80069918(s32, RoomObj *);
 extern void Effect_SpawnRipple_8006EF68(RoomObj *);
 extern void Effect_SpawnRings_800702E4(RoomObj *, void *, s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern u8 D_800B1E04[];
+extern u8 D_800B1E04_waterRing[];
 
 static inline void set_y(RoomObj *o, s16 y) {
     o->y = y;
@@ -62,7 +62,7 @@ s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
             if (ctrl->unk10 != 0) {
                 Effect_Spawn_80069918(0x100, o);
                 Effect_SpawnRipple_8006EF68(o);
-                Effect_SpawnRings_800702E4(o, D_800B1E04, 1, 0, 0);
+                Effect_SpawnRings_800702E4(o, D_800B1E04_waterRing, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x72);
             }
         }

@@ -50,7 +50,7 @@ extern s16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern Game D_800EC410_game;
 extern s32 D_800E39A4;
-extern s32 D_800F4E90[];
+extern s32 D_800F4E90_hudPanelFlags[];
 extern MATRIX D_800E9D20_boneMats[];
 extern MATRIX D_800F47F0_poseMats[];
 extern MATRIX D_800E7980_viewMatrix;
@@ -59,8 +59,8 @@ extern Gadgets D_800F51E0_gadgets;
 extern s32 D_80154240;
 extern s32 D_80154000;
 extern Word4 D_800AE9F4[];
-extern Grid D_800EC060;
-extern Word8 D_800A48D0;
+extern Grid D_800EC060_roomGrid;
+extern Word8 D_800A48D0_fadeTexSrcRect;
 
 extern void Mem_Init_8008C0FC(void);
 extern void Mem_SetBumpPtr_8008C138(s32);
@@ -170,7 +170,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     D_800EC410_game.unk82C0 = 0;
     D_800EC410_game.debugText = 0;
     D_800EC410_game.unk8270 = 0;
-    D_800F4E90[0] = 0x32;
+    D_800F4E90_hudPanelFlags[0] = 0x32;
     for (i = 0; i < 32; i++) {
         Matrix_Identity_8004639C(&D_800E9D20_boneMats[i]);
         Matrix_Identity_8004639C(&D_800F47F0_poseMats[i]);
@@ -276,25 +276,25 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     D_800EC410_game.spawnGroupCount = z;
     D_800EC410_game.spawnEntries = (u8 *)tbl[4] + (z * 8 + 0x80154004);
     D_800EC410_game.unk82C8 = D_800AE9F4[level % 9];
-    D_800EC060.unk1C = p->unk20;
+    D_800EC060_roomGrid.unk1C = p->unk20;
     if (p->unk28 != 0) {
         i = p->unk2E - p->unk2C;
         if (i <= 0) {
             i = 1;
         }
-        D_800EC060.unk24 = 0x1000000 / i;
-        D_800EC060.unk28 = p->unk2C;
+        D_800EC060_roomGrid.unk24 = 0x1000000 / i;
+        D_800EC060_roomGrid.unk28 = p->unk2C;
     } else {
-        D_800EC060.unk28 = 0x4B0;
-        D_800EC060.unk24 = 0;
+        D_800EC060_roomGrid.unk28 = 0x4B0;
+        D_800EC060_roomGrid.unk24 = 0;
     }
-    D_800EC060.unk24 = 0xF000;
-    D_800EC060.unk2C = D_800EC060.unk28 * 4 + 0x400;
+    D_800EC060_roomGrid.unk24 = 0xF000;
+    D_800EC060_roomGrid.unk2C = D_800EC060_roomGrid.unk28 * 4 + 0x400;
     Room_ApplyFog_80032418();
     Light_SetMode_80015D78(0, 0, 0, 0);
     Sound_StartRoomLoops_80086618();
     Room_SetupModels_8003246C();
-    D_800EC060.unk18 = Room_BuildHalfMap_80043918();
+    D_800EC060_roomGrid.unk18 = Room_BuildHalfMap_80043918();
     DebugMenu_Reset_8007D150();
     DebugMenu_SetupKakeru_8005CB3C();
     DebugMenu_SetupMonColor_8005CC78();
@@ -315,7 +315,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     Items_SpawnRoom_80083540();
     Gadget_SetupOnRoomEnter_8007B1CC();
     if (p->unk2A != 0) {
-        buf = D_800A48D0;
+        buf = D_800A48D0_fadeTexSrcRect;
         d = p->unk24 | (p->unk25 << 8);
         d |= p->unk26 << 16;
         d |= p->unk27 << 24;

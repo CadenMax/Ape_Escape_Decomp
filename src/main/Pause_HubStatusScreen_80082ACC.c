@@ -2,8 +2,8 @@
 #include "game.h"
 
 extern Game D_800EC410_game;
-extern u8 D_800B27A8[];
-extern u8 D_800B2774[];
+extern u8 D_800B27A8_successRateLabel[];
+extern u8 D_800B2774_returnLabel[];
 extern void Pause_DrawSpinModel_800829C0(s32, s32);
 extern s32 Save_LevelStatus_80096660(s32);
 extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
@@ -46,7 +46,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     }
     Font_DrawString_8008231C(buf, 0x115 - len * 8, 0x84, 1);
     Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x130, 0xB0);
-    Font_DrawString_8008231C(D_800B27A8, 0x50, 0x50, 2);
+    Font_DrawString_8008231C(D_800B27A8_successRateLabel, 0x50, 0x50, 2);
     t = Save_CurrentScore_80098168();
     buf = (u8 *)0x1F800000;
     d = t % 10;
@@ -70,7 +70,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
         }
     }
     Font_DrawString_8008231C(buf, 0x64, 0x64, 1);
-    Font_DrawString_8008231C(D_800B2774 + 2, 0x4A, 0xB4, 2);
+    Font_DrawString_8008231C(D_800B2774_returnLabel + 2, 0x4A, 0xB4, 2);
     p2 = (u8 *)0x1F800000;
     p2[0] = 0xA;
     p2[1] = 9;

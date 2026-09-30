@@ -16,7 +16,7 @@ typedef struct Struct800BF730 {
 
 extern Struct800BF730 D_800BF730_sound;
 extern Game D_800EC410_game;
-extern s32 D_800E3974;
+extern s32 D_800E3974_cdLoadRoom;
 
 extern s32 Game_IsPlayMode_800874E4(void);
 extern s32 Save_ProgressByte_8009648C(s32);
@@ -35,7 +35,7 @@ s32 Sound_StartBGM_80087534(void) {
         return 0;
     }
     if (Game_IsPlayMode_800874E4() != 0) {
-        if (D_800E3974 == 0x46 && Save_ProgressByte_8009648C(8) == 5) {
+        if (D_800E3974_cdLoadRoom == 0x46 && Save_ProgressByte_8009648C(8) == 5) {
             Snd_FadeInSeq_800A2F1C(p->unk6, 0x5A, p->unkE / 3);
         } else {
             Snd_FadeInSeq_800A2F1C(D_800BF730_sound.unk6, 0x5A, D_800BF730_sound.unkE);

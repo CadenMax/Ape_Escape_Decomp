@@ -56,7 +56,7 @@ typedef struct {
 
 extern Unk8 D_801394C0_clearRect;
 extern Game D_800EC410_game;
-extern Unk800EC060 D_800EC060;
+extern Unk800EC060 D_800EC060_roomGrid;
 extern Ctl D_80139B70_textCursor;
 extern s16 D_80139B74;
 extern u8 D_801395D4_loadListRace[];
@@ -109,9 +109,9 @@ s32 Results_Main_80136208(void) {
     func_80028870(&rect, 0, 0, 0);
     func_8002FB10(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
-    D_800EC060.unk24 = 0;
-    D_800EC060.unk28 = 0x1000;
-    D_800EC060.unk2C = 0x1000;
+    D_800EC060_roomGrid.unk24 = 0;
+    D_800EC060_roomGrid.unk28 = 0x1000;
+    D_800EC060_roomGrid.unk2C = 0x1000;
     Mem_Init_8008C0FC();
     func_800286EC(0);
     D_80139B74 = 0x3FDF;

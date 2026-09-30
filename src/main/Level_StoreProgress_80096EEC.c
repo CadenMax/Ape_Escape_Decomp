@@ -9,7 +9,7 @@ extern Game D_800EC410_game;
 extern Unk800DFEC0 D_800DFEC0_levelMonkeyStates[];
 extern u8 D_800DF8E0_roomMonkeyStates[][8];
 extern u8 D_800DFD58_levelMonkeysCaught[];
-extern u8 D_800DFD70;
+extern u8 D_800DFD70_specterLandMonkeysCaught;
 
 extern s32 Stage_IsTimed_80097758(void);
 extern void Monkeys_SaveStates_800334E8(void);
@@ -34,7 +34,7 @@ s32 Level_StoreProgress_80096EEC(void) {
         }
     }
     if (D_800EC410_game.level >= 0x18 && D_800EC410_game.level < 0x1E) {
-        D_800DFD70 = D_800EC410_game.monkeysCaught;
+        D_800DFD70_specterLandMonkeysCaught = D_800EC410_game.monkeysCaught;
     } else {
         D_800DFD58_levelMonkeysCaught[D_800EC410_game.level] = D_800EC410_game.monkeysCaught;
     }

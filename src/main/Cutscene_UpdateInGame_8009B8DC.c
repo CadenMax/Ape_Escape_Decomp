@@ -28,7 +28,7 @@ typedef struct {
 } StructF5B60;
 
 extern StructF5B60 D_800F5B60_cutsceneReq;
-extern s32 D_800F4E90;
+extern s32 D_800F4E90_hudPanelFlags;
 extern s32 D_800E3950_cd[];
 
 extern void Player_SetMode_8007B3D4(s32 arg0);
@@ -49,7 +49,7 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
     case 0:
         break;
     case 1:
-        D_800F4E90 = 0;
+        D_800F4E90_hudPanelFlags = 0;
         if (D_800F5B60_cutsceneReq.unk1 == 0) {
             Player_SetMode_8007B3D4(0xB);
             if (D_800E3950_cd[0] == 0) {
@@ -86,7 +86,7 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
             Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, h2);
         } else {
             *(s32 *) &D_800F5B60_cutsceneReq = 0;
-            D_800F4E90 = 0x32;
+            D_800F4E90_hudPanelFlags = 0x32;
             Player_SetMode_8007B3D4(0);
         }
         break;

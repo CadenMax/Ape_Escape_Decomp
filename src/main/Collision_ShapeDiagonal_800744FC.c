@@ -28,8 +28,8 @@ typedef struct {
 
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 extern StructB *D_800B2194_collisionPos;
-extern StructB *D_800B2198;
-extern Dirs D_800A5E64;
+extern StructB *D_800B2198_collisionPrev;
+extern Dirs D_800A5E64_diagonalDirs;
 extern s32 Collision_OverlapsHeight_800504B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 Collision_InsideBoxXZ_80073BC4(StructB *arg0, StructA *arg1);
 extern s32 Collision_DiagonalDistance_80077518(s32, StructB *, StructA *, s32 *);
@@ -54,7 +54,7 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *shape, StructC *query, s32 *out) {
     StructB *p;
     s32 e1, e2, e3;
 
-    dirs = D_800A5E64;
+    dirs = D_800A5E64_diagonalDirs;
     w = shape->unk6 + query->unk0;
     d = shape->unkA + query->unk0;
     if (D_800B2194_collisionPos->unk0 > shape->unk0 + w || shape->unk0 - w > D_800B2194_collisionPos->unk0 ||
@@ -122,7 +122,7 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *shape, StructC *query, s32 *out) {
             }
         }
         if (D_800B2194_collisionPos->unk4 - query->unk8 < shape->unk2 && shape->unk2 - shape->unk8 < D_800B2194_collisionPos->unk4) {
-            if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, shape) && Collision_InsideBoxXZ_80073BC4(D_800B2198, shape) && dist < 0) {
+            if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, shape) && Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, shape) && dist < 0) {
                 out[3] = shape->unk2 - (D_800B2194_collisionPos->unk4 - query->unk8);
             }
         }

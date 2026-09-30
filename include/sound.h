@@ -123,7 +123,7 @@ typedef struct SndVoice {
     u16 age;                // 0x0A allocation order, lowest is stolen first; 0xFFFF = free
     u16 sustain;            // 0x0C tone flag bit 0: waits for a note off
     u16 tone;               // 0x0E tone index in the program
-    u16 vibWave;            // 0x10 vibrato waveform (index into D_800E1924)
+    u16 vibWave;            // 0x10 vibrato waveform (index into D_800E1924_sndVibWaveIndex)
     u16 vibPhase;           // 0x12
     u16 vibOn;              // 0x14 set by modulation (controller 1)
     u16 vibDepth;           // 0x16 modulation value
@@ -137,7 +137,7 @@ typedef struct SndVoice {
     u16 seKey;              // 0x26 SndSeq.seKey
     u16 volChan;            // 0x28 channel volume x master (channel record +0xE)
     u16 volProg;            // 0x2A program volume
-    u16 volVel;             // 0x2C velocity curve (D_800E1920[velocity + 2])
+    u16 volVel;             // 0x2C velocity curve (D_800E1920_sndVelocityTable[velocity + 2])
     u16 volTone;            // 0x2E tone volume (tone +0xB)
     u16 panL;               // 0x30 pan law left (D_800B4250_panTable)
     u16 panR;               // 0x32 pan law right

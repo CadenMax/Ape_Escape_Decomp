@@ -37,11 +37,11 @@ typedef struct Struct5290 {
     U10 unk10;
 } Struct5290;
 
-extern Struct5290 D_800F5290;
-extern s32 D_800F52A0;
+extern Struct5290 D_800F5290_swim;
+extern s32 D_800F52A0_swimShotTimer;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0_projVerts[];
-extern s32 D_800EC1F0[];
+extern s32 D_800EC1F0_swimShotModel[];
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern void *D_800EC418_gameOt;
@@ -73,23 +73,23 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
     s32 z;
     s32 temp;
 
-    timer = D_800F5290.unk10.w;
-    temp = D_800F5290.unk6 + 0x400;
+    timer = D_800F5290_swim.unk10.w;
+    temp = D_800F5290_swim.unk6 + 0x400;
     scale.vx = temp;
     scale.vy = temp;
     scale.vz = temp;
-    D_800F5290.unk6 = temp;
+    D_800F5290_swim.unk6 = temp;
 
     Matrix_Identity_8004639C(&rotMtx);
     func_80030A50(0x400, &rotMtx);
-    Matrix_FromDir_8001486C(&D_800F5290.unk8, &mtx);
+    Matrix_FromDir_8001486C(&D_800F5290_swim.unk8, &mtx);
     func_80030E80(&mtx, &scale);
     func_80031850(&mtx, &rotMtx, &mtx);
-    mtx.t[0] = D_800F5290.x;
-    mtx.t[1] = D_800F5290.y;
-    mtx.t[2] = D_800F5290.z;
+    mtx.t[0] = D_800F5290_swim.x;
+    mtx.t[1] = D_800F5290_swim.y;
+    mtx.t[2] = D_800F5290_swim.z;
     func_8002FF70(&D_800E7980_viewMatrix, &mtx, &mtx);
-    Model_ProjectRigid_800161E0(D_800EC1F0, &mtx, D_800E7DC0_projVerts);
+    Model_ProjectRigid_800161E0(D_800EC1F0_swimShotModel, &mtx, D_800E7DC0_projVerts);
 
     col = 0xFF;
     if (timer - 10 > 0) {
@@ -102,17 +102,17 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
     Light_SetMode_80015D78(2, col, col, col);
 
     if (timer < 0x10 || (timer & 1)) {
-        Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, D_800EC1F0);
+        Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, D_800EC1F0_swimShotModel);
     }
     Light_SetMode_80015D78(3, 0, 0, 0);
 
     if (timer < 0x10) {
-        x = D_800F5290.x + ((s16)D_800F5290.unk8.unk0 >> 6);
-        y = D_800F5290.y + ((s16)D_800F5290.unk8.unk2 >> 6);
-        D_800F5290.x = x;
-        D_800F5290.y = y;
-        z = D_800F5290.z + ((s16)D_800F5290.unk8.unk4 >> 6);
-        D_800F5290.z = z;
+        x = D_800F5290_swim.x + ((s16)D_800F5290_swim.unk8.unk0 >> 6);
+        y = D_800F5290_swim.y + ((s16)D_800F5290_swim.unk8.unk2 >> 6);
+        D_800F5290_swim.x = x;
+        D_800F5290_swim.y = y;
+        z = D_800F5290_swim.z + ((s16)D_800F5290_swim.unk8.unk4 >> 6);
+        D_800F5290_swim.z = z;
         if (((Room_AreaAt_80079858(x, y + 0x20, z) & 0xFFFF) >> 12) != 1) {
             timer = 0x10;
         } else if (Ground_GetHeight_80043420(x, y, z) < y) {
@@ -121,11 +121,11 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
             if (D_800EC2A0_player.cookies > 0) {
                 shape = Collision_AllocShape_80072280();
                 if (shape != 0) {
-                    shape->unk18 = D_800F5290.unk8;
-                    shape->unk0 = D_800F5290.x;
-                    shape->unk4 = D_800F5290.y;
-                    shape->unk8 = D_800F5290.z;
-                    shape->unk20 = D_800F5290.unk10.h << 4;
+                    shape->unk18 = D_800F5290_swim.unk8;
+                    shape->unk0 = D_800F5290_swim.x;
+                    shape->unk4 = D_800F5290_swim.y;
+                    shape->unk8 = D_800F5290_swim.z;
+                    shape->unk20 = D_800F5290_swim.unk10.h << 4;
                     Collision_Set_80071EA4(8, shape, &D_800EC2A0_player);
                     shape->unk24 = 0x100;
                     shape->unk26 = 0;
@@ -135,13 +135,13 @@ void Swim_CaptureShotUpdate_8007C72C(void) {
     }
 
     if (timer++ >= 0x15) {
-        D_800F52A0 = 0;
+        D_800F52A0_swimShotTimer = 0;
     } else {
-        D_800F52A0 = timer;
+        D_800F52A0_swimShotTimer = timer;
     }
     if (timer < 0x10) {
-        Effect_Spawn_80069918(0x14, &D_800F5290);
-        Effect_Spawn_80069918(0x12, &D_800F5290);
-        Effect_Spawn_80069918(0x15, &D_800F5290);
+        Effect_Spawn_80069918(0x14, &D_800F5290_swim);
+        Effect_Spawn_80069918(0x12, &D_800F5290_swim);
+        Effect_Spawn_80069918(0x15, &D_800F5290_swim);
     }
 }

@@ -44,15 +44,15 @@ typedef struct {
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern Node *D_800B21B8_collisionHead;
-extern s16 D_800B21A4;
-extern s16 D_800B21A8;
-extern s16 D_800B21AA;
-extern s16 D_800B21AC;
-extern Body *D_800B2198;
+extern s16 D_800B21A4_collisionHitCount;
+extern s16 D_800B21A8_segmentObj;
+extern s16 D_800B21AA_climbObj;
+extern s16 D_800B21AC_collisionKind;
+extern Body *D_800B2198_collisionPrev;
 extern Unk800F4410 D_800F4410_gameHi;
-extern Lim D_800EC060;
+extern Lim D_800EC060_roomGrid;
 extern s16 D_800EC388_playerCookies;
-extern s32 D_800B2210;
+extern s32 D_800B2210_groundQueryCount;
 
 extern void Collision_MemoClearSeen_800724B4(void);
 extern void Collision_FreeShape_80072334(Body *);
@@ -88,7 +88,7 @@ s32 Collision_Update_800724DC(void) {
         return 0;
     }
     n = D_800B21B8_collisionHead;
-    D_800B21A4 = 0;
+    D_800B21A4_collisionHitCount = 0;
     g = &D_800EC410_game;
     g->floorIgnoreObj = -1;
     for (i = g->roomObjCount - 1; i >= 0; i--) {
@@ -118,21 +118,21 @@ s32 Collision_Update_800724DC(void) {
         o->unk2C = 0;
     }
     for (n = D_800B21B8_collisionHead; n != 0; n = next) {
-        D_800B21AC = n->unk0;
+        D_800B21AC_collisionKind = n->unk0;
         o = n->unk4;
         next = n->unkC;
         switch (n->unk0) {
         case 1:
-            *D_800B2198 = *o;
-            D_800B21A8 = D_800B21AA = -1;
+            *D_800B2198_collisionPrev = *o;
+            D_800B21A8_segmentObj = D_800B21AA_climbObj = -1;
             if (D_800F4410_gameHi.unk158 == 2) {
                 Collision_GatherNearby_800730AC(1, o);
                 break;
             }
             if (D_800F4410_gameHi.unk158 == 6) {
-                D_800B21A8 = o->unk34;
+                D_800B21A8_segmentObj = o->unk34;
             } else if (D_800F4410_gameHi.unk158 == 5) {
-                D_800B21AA = o->unk34;
+                D_800B21AA_climbObj = o->unk34;
                 o->unk14 = 0;
                 o->unkC = 0;
             }
@@ -146,7 +146,7 @@ s32 Collision_Update_800724DC(void) {
             Collision_FindObjUnder_80079328(o, 1);
             break;
         case 2:
-            *D_800B2198 = *o;
+            *D_800B2198_collisionPrev = *o;
             o->unk34 = -1;
             RCCar_EngineSound_80072A74(o);
             Collision_ClampFallToGround_80072D88(o);
@@ -188,10 +188,10 @@ s32 Collision_Update_800724DC(void) {
             o->unk2A--;
             break;
         }
-        o->unk0 = o->unk0 < -((D_800EC060.x - 1) << 8) ? -((D_800EC060.x - 1) << 8) : (o->unk0 > ((D_800EC060.x - 1) << 8) ? ((D_800EC060.x - 1) << 8) : o->unk0);
-        o->unk8 = o->unk8 < -((D_800EC060.y - 1) << 8) ? -((D_800EC060.y - 1) << 8) : (o->unk8 > ((D_800EC060.y - 1) << 8) ? ((D_800EC060.y - 1) << 8) : o->unk8);
+        o->unk0 = o->unk0 < -((D_800EC060_roomGrid.x - 1) << 8) ? -((D_800EC060_roomGrid.x - 1) << 8) : (o->unk0 > ((D_800EC060_roomGrid.x - 1) << 8) ? ((D_800EC060_roomGrid.x - 1) << 8) : o->unk0);
+        o->unk8 = o->unk8 < -((D_800EC060_roomGrid.y - 1) << 8) ? -((D_800EC060_roomGrid.y - 1) << 8) : (o->unk8 > ((D_800EC060_roomGrid.y - 1) << 8) ? ((D_800EC060_roomGrid.y - 1) << 8) : o->unk8);
     }
     Collision_MemoAge_80072448();
-    D_800B2210 = 0;
+    D_800B2210_groundQueryCount = 0;
     return 0;
 }

@@ -25,7 +25,7 @@ typedef struct {
 
 extern UnkStruct800BAE38 D_800BAE38_waterFx;
 extern Player D_800EC2A0_player;
-extern s16 D_800B4E50;
+extern s16 D_800B4E50_waterSurfaceY;
 
 extern void Room_AreaAt_80079858(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
@@ -42,7 +42,7 @@ void Player_SplashIn_8006B8A8(void) {
         Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
         temp = p->unkA - p->unk10;
         D_800BAE38_waterFx.unk4 = temp;
-        D_800B4E50 = temp;
+        D_800B4E50_waterSurfaceY = temp;
         func_800A3820(&tmp, 0, 8);
         tmp.vx = D_800EC2A0_player.posX;
         tmp.vy = D_800BAE38_waterFx.unk4;

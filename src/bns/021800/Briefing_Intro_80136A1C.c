@@ -45,7 +45,7 @@ typedef struct {
 
 extern Unk8 D_8013AE30_clearRect;
 extern Game D_800EC410_game;
-extern Unk800EC060 D_800EC060;
+extern Unk800EC060 D_800EC060_roomGrid;
 extern Ctl D_8013B9D8_textCursor;
 extern u8 D_8013B2B0_introScriptDefault[];
 extern u8 D_8013B2EC_introScriptJungle[];
@@ -90,9 +90,9 @@ s32 Briefing_Intro_80136A1C(void) {
     func_80028870(&rect, 0, 0, 0);
     func_8002FB10(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
-    D_800EC060.unk24 = 0;
-    D_800EC060.unk28 = 0x1000;
-    D_800EC060.unk2C = 0x1000;
+    D_800EC060_roomGrid.unk24 = 0;
+    D_800EC060_roomGrid.unk28 = 0x1000;
+    D_800EC060_roomGrid.unk2C = 0x1000;
     func_800286EC(0);
     Mem_Init_8008C0FC();
     D_8013B9D8_textCursor.unk20 = D_8013B2B0_introScriptDefault;

@@ -9,7 +9,7 @@ typedef struct Vec8 {
 } Vec8;
 
 extern Game D_800EC410_game;
-extern Vec8 D_800A5FB0;
+extern Vec8 D_800A5FB0_transitionUpdateClearRect;
 extern s32 D_800E3950_cd;
 extern void Transition_DrawFade_80079ED8(void);
 extern s32 Stage_IsTimed_80097758(void);
@@ -30,7 +30,7 @@ s32 Transition_Update_80079B70(void) {
     Vec8 v;
     u8 m;
 
-    v = D_800A5FB0;
+    v = D_800A5FB0_transitionUpdateClearRect;
     switch (D_800EC410_game.unk8138) {
     case 0:
         break;

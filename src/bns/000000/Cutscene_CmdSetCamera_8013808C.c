@@ -5,7 +5,7 @@ typedef struct {
     MATRIX unk4;
 } UnkArg8013808C;
 
-extern u8 D_800AF180[];
+extern u8 D_800AF180_aspectMatrix[];
 extern MATRIX D_800E7980_viewMatrix;
 
 extern s32 func_8002FB10(s32);
@@ -17,5 +17,5 @@ void Cutscene_CmdSetCamera_8013808C(s32 cmd, UnkArg8013808C *args) {
     func_8002FB10(args->unk0);
     dst = &D_800E7980_viewMatrix;
     *dst = args->unk4;
-    func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+    func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }

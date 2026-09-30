@@ -6,9 +6,9 @@ extern Game D_800EC410_game;
 extern s32 D_800AEC3C_monkeyTick;
 extern u32 D_800AEC40_monkeyClock;
 extern s16 D_800AEC46_aliveMonkeys;
-extern s16 D_800AECF0;
-extern s16 D_800AECF2;
-extern u8 D_800B4DB4;
+extern s16 D_800AECF0_prevTotalMonkeys;
+extern s16 D_800AECF2_prevAliveMonkeys;
+extern u8 D_800B4DB4_noMonkeyData;
 extern Monkey *D_800B4DC8_curMonkey;
 extern Monkey D_800E55C0_monkeys[];
 
@@ -45,17 +45,17 @@ s32 Monkeys_Update_80042E38(void) {
             D_800B4DC8_curMonkey->unk158--;
         }
     }
-    if (D_800B4DB4 == 0 && D_800EC410_game.totalMonkeys > 0) {
+    if (D_800B4DB4_noMonkeyData == 0 && D_800EC410_game.totalMonkeys > 0) {
         if (!(D_800EC410_game.freezeFlags & 2)) {
             Monkeys_ThinkNear_800424F4();
         }
         Monkeys_UpdateNear_80042B88();
         func_8003A354();
         Monkeys_UpdateVoiceQueue_800337E4();
-        if (D_800AECF0 != D_800EC410_game.totalMonkeys || D_800AECF2 != D_800AEC46_aliveMonkeys || D_800AEC40_monkeyClock % 30 == 0) {
+        if (D_800AECF0_prevTotalMonkeys != D_800EC410_game.totalMonkeys || D_800AECF2_prevAliveMonkeys != D_800AEC46_aliveMonkeys || D_800AEC40_monkeyClock % 30 == 0) {
             Monkeys_SelectNearest_800426E4();
         }
-        D_800AECF0 = D_800EC410_game.totalMonkeys;
-        D_800AECF2 = D_800AEC46_aliveMonkeys;
+        D_800AECF0_prevTotalMonkeys = D_800EC410_game.totalMonkeys;
+        D_800AECF2_prevAliveMonkeys = D_800AEC46_aliveMonkeys;
     }
 }

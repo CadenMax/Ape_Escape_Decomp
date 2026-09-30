@@ -44,8 +44,8 @@ extern s16 D_800EC388_playerCookies;
 extern EC230 D_800EC230;
 extern E7DC0 D_800E7DC0_projVerts;
 extern u8 D_800EC300_playerDir[];
-extern u8 D_800E9F00[];
-extern u8 D_800F49D0[];
+extern u8 D_800E9F00_gadgetBoneMat[];
+extern u8 D_800F49D0_gadgetPoseMat[];
 
 extern void Radar_DrawGadget_8009A5C8(void *, void *, void *, s32);
 extern s32 Gadget_CanUse_8007CAA8(s32);
@@ -71,13 +71,13 @@ void Radar_UpdateGadget_80099E50(void) {
     DB *db;
 
     if (D_800EC410_game.freezeFlags & 1) {
-        Radar_DrawGadget_8009A5C8(D_800E9F00, D_800F49D0, &D_800F51E0_gadgets.u.radar.dir, D_800EC410_game.frame << 7);
+        Radar_DrawGadget_8009A5C8(D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, D_800EC410_game.frame << 7);
         return;
     }
     if (Gadget_CanUse_8007CAA8(2) != 0 && D_800E53E0_pad.state.s.right != 0 && D_800EC388_playerCookies > 0) {
         Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.rightWorld, &D_800F51E0_gadgets.u.radar.dir, 0x155);
         n = Radar_SignalStrength_8009A284();
-        Radar_DrawGadget_8009A5C8(D_800E9F00, D_800F49D0, &D_800F51E0_gadgets.u.radar.dir, D_800EC410_game.frame << 7);
+        Radar_DrawGadget_8009A5C8(D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, D_800EC410_game.frame << 7);
         if (n > 0) {
             g = &D_800EC410_game;
             { Entry *e = (Entry *)g->db[0].ot; ot = (e + g->bufIdx)->ot + 1; }
@@ -127,7 +127,7 @@ void Radar_UpdateGadget_80099E50(void) {
         }
     } else {
         Vec_TurnTowardXZ_80066CF0(D_800EC300_playerDir, &D_800F51E0_gadgets.u.radar.dir, 0x155);
-        Radar_DrawGadget_8009A5C8(D_800E9F00, D_800F49D0, &D_800F51E0_gadgets.u.radar.dir, 0);
+        Radar_DrawGadget_8009A5C8(D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, 0);
 
         if (D_800F51E0_gadgets.u.radar.voiceSearch != -1) {
             Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.u.radar.voiceSearch);

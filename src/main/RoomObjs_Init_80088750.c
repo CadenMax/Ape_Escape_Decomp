@@ -32,7 +32,7 @@ extern Game D_800EC410_game;
 typedef struct { u8 pad[0x214]; Thing *unk8214; u8 pad8218[0x28C - 0x218]; s16 unk828C; } Hi;
 extern RoomModel *D_800B4E24_roomModels;
 extern s32 D_800B3444_kind13Obj;
-extern s32 D_800B3448;
+extern s32 D_800B3448_pushBlockSeTimer;
 
 extern s16 RoomObj_AreaMask_80088ACC(Thing *);
 extern void Matrix_FromScale_800147F0(SVECTOR *, s32);
@@ -50,7 +50,7 @@ s32 RoomObjs_Init_80088750(void) {
     u8 *b;
     s32 o8;
 
-    D_800B3448 = 0;
+    D_800B3448_pushBlockSeTimer = 0;
     b = (u8 *)&D_800EC410_game;
     o8 = 0x8000;
     for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {

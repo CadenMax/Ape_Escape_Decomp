@@ -20,7 +20,7 @@ extern Unk800E7890 D_800E7890_zakoCtl;
 extern Unk800F4410 D_800F4410_gameHi;
 extern Zako D_800E6A20_zako[];
 extern u8 D_800E7860_zakoGen;
-extern void (*D_800AF654[])(void);
+extern void (*D_800AF654_zakoGenHandlers[])(void);
 extern void (*D_800AF430_zakoHandlers[])(Zako *);
 
 extern s16 func_8002FC40(s32);
@@ -41,7 +41,7 @@ void Zako_UpdateAll_800511C4(void) {
     s32 t;
 
     i = 0;
-    D_800AF654[D_800E7860_zakoGen]();
+    D_800AF654_zakoGenHandlers[D_800E7860_zakoGen]();
     for (; i < D_800E7890_zakoCtl.count; i++) {
         p = &D_800E6A20_zako[i];
         if (!((p->flags.w >> 4) & 1)) {

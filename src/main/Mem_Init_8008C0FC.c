@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern s32 D_800BF750_smallocOwners[];
-extern s32 D_800BF850;
+extern s32 D_800BF850_smallocStart;
 extern s32 D_800DF858_bumpPtr;
 
 void Mem_Init_8008C0FC(void) {
@@ -17,6 +17,6 @@ void Mem_Init_8008C0FC(void) {
         i -= 1;
         p--;
     } while (i >= 0);
-    D_800BF850 = 0;
+    D_800BF850_smallocStart = 0;
     D_800DF858_bumpPtr = 0x80102800;
 }

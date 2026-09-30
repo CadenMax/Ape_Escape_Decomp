@@ -8,7 +8,7 @@ typedef struct UnkBAE38 {
 
 extern Player D_800EC2A0_player;
 extern UnkBAE38 D_800BAE38_waterFx;
-extern u16 D_800BAE3C;
+extern u16 D_800BAE3C_waterFxSurfaceY;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
@@ -19,7 +19,7 @@ void Player_SplashOut_8006B9B0(void) {
     s32 se;
 
     pos.vx = D_800EC2A0_player.posX;
-    pos.vy = D_800BAE3C;
+    pos.vy = D_800BAE3C_waterFxSurfaceY;
     pos.vz = D_800EC2A0_player.posZ;
     Effect_Spawn_80069918(0x101, &pos);
     speed = D_800EC2A0_player.moveY;

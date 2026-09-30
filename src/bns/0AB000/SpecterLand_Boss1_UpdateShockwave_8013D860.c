@@ -42,7 +42,7 @@ typedef struct {
 } Eff;
 
 extern Boom D_80140900_shockwave;
-extern Blk32 D_800B1C90;
+extern Blk32 D_800B1C90_identityMatrix;
 extern u16 D_800AE9D0_rand1;
 extern s32 D_801408C4;
 extern u8 D_80140394_fxScripts[];
@@ -89,7 +89,7 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
             b->unkA = 0;
             b->unk18 = 0x3F2F0008;
             b->unk1C = 0x909090;
-            b->unk20 = D_800B1C90;
+            b->unk20 = D_800B1C90_identityMatrix;
             Camera_Shake_80048A20(1);
             SpecterLand_Boss1_ClearLockOns_8013E8C0();
             D_801408C4 = 0x3C;
@@ -109,7 +109,7 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
         b->unk8 = -0x200;
         b->unk10 = b->timer * 96 + 0x100 + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
         b->unk12 = b->timer * 96 + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
-        b->unk20 = D_800B1C90;
+        b->unk20 = D_800B1C90_identityMatrix;
         b->unk1C += 0xFFFDFDFE;
         p = b;
         if (b->unk40 != 0 && (b->unk40->unk2C >> 28) == 6) {

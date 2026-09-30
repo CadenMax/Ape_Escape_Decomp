@@ -34,10 +34,10 @@ typedef struct {
 } UnkEntry;
 
 extern Game D_800EC410_game;
-extern Map D_800EC060;
+extern Map D_800EC060_roomGrid;
 extern RoomModel *D_800B4E24_roomModels;
 extern MATRIX D_800E79C0_roomModelMats[];
-extern u8 D_800A49C0[];
+extern u8 D_800A49C0_strRtModelOver[];
 
 extern RoomModel *Mem_BumpAlloc_8008C298(s32);
 extern void RoomModel_Bind_80015C54(RoomModel *, void *);
@@ -56,14 +56,14 @@ s32 Room_SetupModels_8003246C(void) {
     RoomModel *o;
     s32 x, y, z;
 
-    D_800EC060.w = ((MapHdr *)D_800EC410_game.roomMap)->w;
-    D_800EC060.h = ((MapHdr *)D_800EC410_game.roomMap)->h;
+    D_800EC060_roomGrid.w = ((MapHdr *)D_800EC410_game.roomMap)->w;
+    D_800EC060_roomGrid.h = ((MapHdr *)D_800EC410_game.roomMap)->h;
     if (!(*(u32 *)D_800EC410_game.levelHeader & 2)) {
-        D_800EC060.n = ((MapHdr *)D_800EC410_game.roomMap)->n;
-        D_800EC060.p8 = ((MapHdr *)D_800EC410_game.roomMap)->data;
-        D_800EC060.pC = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060.w * D_800EC060.h];
-        D_800EC060.p10 = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060.w * D_800EC060.h] + D_800EC060.n;
-        D_800EC060.p14 = D_800EC060.p10 + D_800EC060.w * D_800EC060.h * 2;
+        D_800EC060_roomGrid.n = ((MapHdr *)D_800EC410_game.roomMap)->n;
+        D_800EC060_roomGrid.p8 = ((MapHdr *)D_800EC410_game.roomMap)->data;
+        D_800EC060_roomGrid.pC = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.h];
+        D_800EC060_roomGrid.p10 = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.h] + D_800EC060_roomGrid.n;
+        D_800EC060_roomGrid.p14 = D_800EC060_roomGrid.p10 + D_800EC060_roomGrid.w * D_800EC060_roomGrid.h * 2;
     }
     D_800B4E24_roomModels = (o = Mem_BumpAlloc_8008C298(D_800EC410_game.modelCount << 5));
     for (i = cnt = 0; i < D_800EC410_game.modelCount; i++) {
@@ -87,7 +87,7 @@ s32 Room_SetupModels_8003246C(void) {
             Matrix_Identity_8004639C(&D_800E79C0_roomModelMats[cnt]);
             func_800308B0(((Inst *)D_800EC410_game.modelPlacements)[i].unk2, &D_800E79C0_roomModelMats[cnt]);
             if (++cnt > 0x20) {
-                func_800A3800(D_800A49C0);
+                func_800A3800(D_800A49C0_strRtModelOver);
                 func_800A37E0(1);
             }
         }

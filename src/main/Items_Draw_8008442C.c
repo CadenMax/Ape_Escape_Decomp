@@ -24,10 +24,10 @@ typedef struct {
 } Struct800BF360;
 
 extern Player D_800EC2A0_player;
-extern s32 D_800EC088;
+extern s32 D_800EC088_fogStart;
 extern Struct800BF060 D_800BF060_items[];
-extern Struct800BF360 D_800BF360;
-extern u8 D_800B2972;
+extern Struct800BF360 D_800BF360_risingCoin;
+extern u8 D_800B2972_coinRiseTimer;
 extern u8 D_800E7980_viewMatrix[];
 
 extern void func_8002FB20(void *);
@@ -51,8 +51,8 @@ void Items_Draw_8008442C(void) {
     s32 sy;
 
     max = 0x800;
-    if (D_800EC088 < max) {
-        max = D_800EC088;
+    if (D_800EC088_fogStart < max) {
+        max = D_800EC088_fogStart;
     }
     i = 0x1F;
     e = D_800BF060_items;
@@ -105,9 +105,9 @@ void Items_Draw_8008442C(void) {
             break;
         }
     }
-    if (D_800B2972 != 0) {
-        q = &D_800BF360;
-        n = D_800B2972;
+    if (D_800B2972_coinRiseTimer != 0) {
+        q = &D_800BF360_risingCoin;
+        n = D_800B2972_coinRiseTimer;
         q->unkB = n * 4;
         pos.x = D_800EC2A0_player.posX;
         pos.y = D_800EC2A0_player.posY + (s16)(n * 8 - 0x200);
@@ -119,6 +119,6 @@ void Items_Draw_8008442C(void) {
         q->unk6 = pos.y;
         q->unk8 = pos.z;
         Items_DrawEnvModel_800847A8(0xD, q);
-        D_800B2972--;
+        D_800B2972_coinRiseTimer--;
     }
 }

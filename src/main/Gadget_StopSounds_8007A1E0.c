@@ -22,7 +22,7 @@ typedef struct Struct800F51E0 {
 } Struct800F51E0;
 
 extern Gadgets D_800F51E0_gadgets;
-extern Struct800F51E0 D_800F5290;
+extern Struct800F51E0 D_800F5290_swim;
 
 extern void Sound_StopSE_80088144(s32, s16);
 
@@ -70,9 +70,9 @@ void Gadget_StopSounds_8007A1E0(s32 gadget) {
         break;
     }
 
-    if (D_800F5290.unk18 != -1) {
-        Sound_StopSE_80088144(D_800F5290.unk1A, D_800F5290.unk18);
-        D_800F5290.unk18 = -1;
-        D_800F5290.unk1A = -1;
+    if (D_800F5290_swim.unk18 != -1) {
+        Sound_StopSE_80088144(D_800F5290_swim.unk1A, D_800F5290_swim.unk18);
+        D_800F5290_swim.unk18 = -1;
+        D_800F5290_swim.unk1A = -1;
     }
 }

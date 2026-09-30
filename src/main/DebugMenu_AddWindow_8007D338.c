@@ -38,7 +38,7 @@ typedef struct {
 } Struct800F5330;
 
 extern u16 D_800BF020_debugWindowCount;
-extern u16 D_800BF022;
+extern u16 D_800BF022_debugFocusWindow;
 extern Struct800F5330 D_800F5330_debugWindows[];
 extern s32 DebugMenu_TextLen_8007D30C(void *);
 
@@ -87,7 +87,7 @@ s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *def) {
         win->unkC = 2;
     } else {
         win->unk18 += 0x12;
-        D_800BF022 = D_800BF020_debugWindowCount;
+        D_800BF022_debugFocusWindow = D_800BF020_debugWindowCount;
     }
     win->unk22 = win->hdr.unk0 + win->unk18;
     win->unk24 = win->hdr.unk2 + win->unk1A;

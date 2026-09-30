@@ -49,7 +49,7 @@ typedef struct {
 } Cam;
 
 extern Game D_800EC410_game;
-extern Unk800EC060 D_800EC060;
+extern Unk800EC060 D_800EC060_roomGrid;
 extern Rect16 D_80136DF0_clearRect;
 extern s16 D_80136E30_timer;
 extern u8 D_80136E34_loadList[];
@@ -114,9 +114,9 @@ s32 GameOver_Main_80136208(void) {
     Sound_StopSEResetVolume_80086248();
     func_8002FB10(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
-    D_800EC060.unk28 = 0x1000;
-    D_800EC060.unk2C = 0x1000;
-    D_800EC060.unk24 = 0;
+    D_800EC060_roomGrid.unk28 = 0x1000;
+    D_800EC060_roomGrid.unk2C = 0x1000;
+    D_800EC060_roomGrid.unk24 = 0;
     D_80137010.pos.vx = 0;
     D_80137010.pos.vy = -0x100;
     D_80137010.pos.vz = -0x200;

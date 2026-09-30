@@ -27,7 +27,7 @@ typedef struct {
 } Unk800EC060;
 
 extern Game D_800EC410_game;
-extern Unk800EC060 D_800EC060;
+extern Unk800EC060 D_800EC060_roomGrid;
 extern u8 D_80137848_titleLoadList[];
 extern s32 D_80137830_subState;
 extern s16 D_80137838_fadeState;
@@ -98,10 +98,10 @@ s32 Title_Main_80136000(void) {
     }
     Title_LoadModels_80136AC0(0x80154000);
     Effects_Init_80069560();
-    D_800EC060.unk24 = 0xF000;
-    D_800EC060.unk28 = 0x600;
-    D_800EC060.unk2C = 0x4000;
-    D_800EC060.unk1C = 0;
+    D_800EC060_roomGrid.unk24 = 0xF000;
+    D_800EC060_roomGrid.unk28 = 0x600;
+    D_800EC060_roomGrid.unk2C = 0x4000;
+    D_800EC060_roomGrid.unk1C = 0;
     Room_ApplyFog_80032418();
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_80137830_subState = 0;

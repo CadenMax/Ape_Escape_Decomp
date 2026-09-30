@@ -57,7 +57,7 @@ extern SVECTOR D_800F4BF0_boneAngles[];
 extern Obj D_8013FDB0[];
 extern Obj2 D_8013FE10[];
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180;
+extern MATRIX D_800AF180_aspectMatrix;
 extern s32 D_800E7DC0_projVerts;
 extern u8 D_8013EBA0_strNormalPlay[];
 extern u8 D_8013EBAC_strTimeAttack[];
@@ -123,7 +123,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         D_800EC410_game.frame++;
         DebugText_Reset_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
-        func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+        func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         p = D_800EC410_game.prim;
         p->len = 5;
         p->code = 0x65;

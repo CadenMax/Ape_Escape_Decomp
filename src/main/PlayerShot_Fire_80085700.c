@@ -9,7 +9,7 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, void *, SVECTOR *);
 extern s32 PlayerShot_Spawn_80085324(s32, void *, s32, s32);
-extern s32 D_800B2A20[];
+extern s32 D_800B2A20_spreadShotAngles[];
 extern Unk800F5150 D_800F5150_slingLockOns[];
 
 s32 PlayerShot_Fire_80085700(s32 pos, void *dir, s32 kind) {
@@ -26,7 +26,7 @@ s32 PlayerShot_Fire_80085700(s32 pos, void *dir, s32 kind) {
     i = 0;
     out = &vec;
     lock = D_800F5150_slingLockOns;
-    ang = D_800B2A20;
+    ang = D_800B2A20_spreadShotAngles;
     do {
         Matrix_Identity_8004639C(&mtx);
         func_800308B0(*ang, &mtx);

@@ -44,10 +44,10 @@ extern Hdr *D_800B4DD4_monkeyHeader;
 extern u8 *D_800B4DB0_monParams;
 extern Game D_800EC410_game;
 extern s16 D_800AEC46_aliveMonkeys;
-extern s16 D_800AEC44;
-extern u8 D_800B4DB4;
-extern char D_800A4A10[];
-extern Tbl *D_800B4DCC;
+extern s16 D_800AEC44_initialAliveMonkeys;
+extern u8 D_800B4DB4_noMonkeyData;
+extern char D_800A4A10_strTooManyMonkeys[];
+extern Tbl *D_800B4DCC_monkeyRoutes;
 extern Entry18 *D_800B4DC0_monkeyNodes;
 extern u16 D_800B4DE0_monkeyEdgeCount;
 extern u8 *D_800B4DDC_monkeyEdges;
@@ -100,12 +100,12 @@ void Monkeys_InitRoom_800395AC(void) {
     if (D_800B4DD4_monkeyHeader->unk0 != 0x11) {
         D_800EC410_game.totalMonkeys = 0;
         D_800AEC46_aliveMonkeys = 0;
-        D_800B4DB4 = 1;
+        D_800B4DB4_noMonkeyData = 1;
         return;
     }
-    D_800B4DB4 = 0;
+    D_800B4DB4_noMonkeyData = 0;
     if (D_800B4DD4_monkeyHeader->unk28 >= 5) {
-        func_800A3800(D_800A4A10, 4);
+        func_800A3800(D_800A4A10_strTooManyMonkeys, 4);
         D_800AEC46_aliveMonkeys = 4;
     } else {
         D_800AEC46_aliveMonkeys = D_800B4DD4_monkeyHeader->unk28;
@@ -117,10 +117,10 @@ void Monkeys_InitRoom_800395AC(void) {
     D_800EC410_game.monkeyLods[3] = base + D_800B4DD4_monkeyHeader->unk14;
     D_800EC410_game.monkeyAnimA = base + D_800B4DD4_monkeyHeader->unk20;
     D_800EC410_game.monkeyAnimB = base + D_800B4DD4_monkeyHeader->unk24;
-    D_800AEC44 = D_800AEC46_aliveMonkeys;
+    D_800AEC44_initialAliveMonkeys = D_800AEC46_aliveMonkeys;
     p = (Tbl *)(base + D_800B4DD4_monkeyHeader->unk4);
     if (p != 0) {
-        D_800B4DCC = p;
+        D_800B4DCC_monkeyRoutes = p;
         D_800B4DC0_monkeyNodes = (Entry18 *)((u8 *)p + 0x488);
         data = (u8 *)p + p->unk2;
         D_800B4DE0_monkeyEdgeCount = p->unk4;
@@ -128,7 +128,7 @@ void Monkeys_InitRoom_800395AC(void) {
         D_800B4DD8_monkeyNodeCount = (u32)(p->unk2 - 0x488) / 24;
     }
     for (i = 0; i < 8; i++) {
-        if (D_800B4DCC->unk8[i][0] == -1) {
+        if (D_800B4DCC_monkeyRoutes->unk8[i][0] == -1) {
             break;
         }
     }
@@ -139,7 +139,7 @@ void Monkeys_InitRoom_800395AC(void) {
     }
     for (i = 0; i < D_800AEC48_roomMonkeyCount; i++) {
         for (j = 0; j < 8; j++) {
-            if (D_800B4DCC->unk8[i][j] == -1) {
+            if (D_800B4DCC_monkeyRoutes->unk8[i][j] == -1) {
                 break;
             }
         }
@@ -147,12 +147,12 @@ void Monkeys_InitRoom_800395AC(void) {
     }
     for (i = 0; i < D_800AEC48_roomMonkeyCount; i++) {
         for (j = 0; j < 8; j++) {
-            if (D_800B4DCC->unk88[i][j][0] == -1) {
+            if (D_800B4DCC_monkeyRoutes->unk88[i][j][0] == -1) {
                 D_800E55C0_monkeys[i].routeLen = j;
                 break;
             }
             for (k = 0; i < 8; k++) {
-                if (D_800B4DCC->unk88[i][j][k] == -1) {
+                if (D_800B4DCC_monkeyRoutes->unk88[i][j][k] == -1) {
                     break;
                 }
             }

@@ -26,11 +26,11 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Rec *D_800B4DB0_monParams;
-extern char D_800B02F4[];
-extern char D_800B02FC[];
-extern char D_800B0304[];
-extern char D_800B030C[];
-extern char D_800B0314[];
+extern char D_800B02F4_strLive[];
+extern char D_800B02FC_strSpeed[];
+extern char D_800B0304_strAttack[];
+extern char D_800B030C_strAlert[];
+extern char D_800B0314_strMonkeyLevel[];
 
 extern void func_80082310(s32);
 extern void Font_DrawString_8008231C(char *, s32, s32, s32);
@@ -54,11 +54,11 @@ void Radar_DrawMonkeyInfo_80060468(Actor *a) {
     }
     func_80082310(0);
     r = &D_800B4DB0_monParams[a->unk7C];
-    Font_DrawString_8008231C(D_800B02F4, 0x38, 0x18, 2);
+    Font_DrawString_8008231C(D_800B02F4_strLive, 0x38, 0x18, 2);
     Font_DrawString_8008231C(r->unk5E, 0x20, 0x30, 2);
     n = r->unk1C / 1000;
     d = (s16)(n % 10);
-    s = D_800B0314;
+    s = D_800B0314_strMonkeyLevel;
     while (*s != 0) {
         s++;
     }
@@ -67,10 +67,10 @@ void Radar_DrawMonkeyInfo_80060468(Actor *a) {
     } else {
         s[-1] = d + 0x74;
     }
-    Font_DrawString_8008231C(D_800B0314, 0xC4 - Font_StringWidth_800822C4(D_800B0314), 0x40, 2);
-    Font_DrawString_8008231C(D_800B02FC, 0xE0, 0x20, 2);
-    Font_DrawString_8008231C(D_800B0304, 0xE0, 0x30, 2);
-    Font_DrawString_8008231C(D_800B030C, 0xE0, 0x40, 2);
+    Font_DrawString_8008231C(D_800B0314_strMonkeyLevel, 0xC4 - Font_StringWidth_800822C4(D_800B0314_strMonkeyLevel), 0x40, 2);
+    Font_DrawString_8008231C(D_800B02FC_strSpeed, 0xE0, 0x20, 2);
+    Font_DrawString_8008231C(D_800B0304_strAttack, 0xE0, 0x30, 2);
+    Font_DrawString_8008231C(D_800B030C_strAlert, 0xE0, 0x40, 2);
     Font_DrawString_8008231C(r->unk6A, (0x180 - Font_StringWidth_800822C4(r->unk6A)) / 2, 0xC8, 2);
 
     p = D_800EC410_game.prim;
@@ -93,7 +93,7 @@ void Radar_DrawMonkeyInfo_80060468(Actor *a) {
     t = v / 10;
     Radar_DrawStatPips_80060244(1, t - h * 10);
     Radar_DrawStatPips_80060244(2, v - t * 10);
-    Radar_DrawFrame_80060354(0x1C, 0x14, Font_StringWidth_800822C4(D_800B02F4) + 0x20, 0x18);
+    Radar_DrawFrame_80060354(0x1C, 0x14, Font_StringWidth_800822C4(D_800B02F4_strLive) + 0x20, 0x18);
     Radar_DrawFrame_80060354(0x1C, 0x2C, 0xB0, 0x28);
     Radar_DrawFrame_80060354(0xDC, 0x1C, 0x80, 0x38);
     Radar_DrawFrame_80060354(0x1C, 0xC4, 0x140, 0x18);

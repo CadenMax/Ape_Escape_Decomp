@@ -19,7 +19,7 @@ extern Struct800BAE38 D_800BAE38_waterFx;
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
 extern u32 D_800EC398_playerColourTarget;
-extern u16 D_800BAE3E;
+extern u16 D_800BAE3E_hurtFxTimer;
 extern u8 D_800B4E40_playerFootPoint[];
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
@@ -66,7 +66,7 @@ void Player_UpdateHurtEffect_8006C394(void) {
             id = 7;
         }
         Effect_Spawn_80069918(id, &pos);
-        if ((D_800BAE3E & 3) == 0) {
+        if ((D_800BAE3E_hurtFxTimer & 3) == 0) {
             Effect_SpawnSmokeSmall_8006D5E8(&pos);
         }
         break;

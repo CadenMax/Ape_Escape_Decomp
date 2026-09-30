@@ -23,7 +23,7 @@ typedef struct Grid {
 } Grid;
 
 extern Game D_800EC410_game;
-extern Grid D_800EC060;
+extern Grid D_800EC060_roomGrid;
 extern s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z);
 
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
@@ -53,8 +53,8 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
     p->unkE = 0;
     p->unkC = 0;
     if (!(*(u32 *)D_800EC410_game.levelHeader & 2)) {
-        w = D_800EC060.w;
-        d = D_800EC060.d;
+        w = D_800EC060_roomGrid.w;
+        d = D_800EC060_roomGrid.d;
         ax = x + (w << 8);
         cx = ax >> 9;
         cz = (z + (d << 8)) >> 9;
@@ -63,8 +63,8 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
         }
         { s32 tx = ax & 0x1FF; s32 tz;
         fx = tx;
-        cell = D_800EC060.cells[cz * w + cx];
-        tz = (z + (D_800EC060.d << 8)) & 0x1FF;
+        cell = D_800EC060_roomGrid.cells[cz * w + cx];
+        tz = (z + (D_800EC060_roomGrid.d << 8)) & 0x1FF;
         fz = tz;
         type = ((tx < tz) << 1) | (0x200 - tx < tz); }
         p->unk8 = cell >> 16;
@@ -72,12 +72,12 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
             type |= 0x80 | ((cell >> 8) & 0x70);
         }
         i = (w + 1) * cz + cx;
-        h[0] = D_800EC060.heights[i];
-        h[1] = D_800EC060.heights[i + 1];
+        h[0] = D_800EC060_roomGrid.heights[i];
+        h[1] = D_800EC060_roomGrid.heights[i + 1];
         i += 1 + w;
-        h[2] = D_800EC060.heights[i];
-        h[3] = D_800EC060.heights[i + 1];
-        h[4] = D_800EC060.heights[(w + 1) * (D_800EC060.d + 1) + cz * w + cx];
+        h[2] = D_800EC060_roomGrid.heights[i];
+        h[3] = D_800EC060_roomGrid.heights[i + 1];
+        h[4] = D_800EC060_roomGrid.heights[(w + 1) * (D_800EC060_roomGrid.d + 1) + cz * w + cx];
         switch (type) {
         case 0:
         case 0x90:

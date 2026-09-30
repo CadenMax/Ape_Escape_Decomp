@@ -9,7 +9,7 @@ typedef struct SoundEntry {
 
 extern SoundEntry D_800B2DC8_seTable[];
 extern s16 D_800BF730_sound[];
-extern u8 D_800A630C[];
+extern u8 D_800A630C_strSndErrorOn[];
 
 extern s32 Sound_PlayedThisFrame_80088680(s16);
 extern s32 Sound_MarkPlayedThisFrame_800886D4(s32, s16, s32);
@@ -43,7 +43,7 @@ s32 Sound_PlaySE_800878D0(s32 id) {
     temp = Snd_PlaySE_800A3238(tbl[p->unk0], p->unk2, p->unk4);
     p->unk6 = temp;
     if (temp < 0) {
-        func_800A3800(D_800A630C, id, p->unk2, p->unk4);
+        func_800A3800(D_800A630C_strSndErrorOn, id, p->unk2, p->unk4);
     }
     return p->unk6;
 }

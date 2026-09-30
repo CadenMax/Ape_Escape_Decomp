@@ -12,7 +12,7 @@ typedef struct Obj80140B80 {
 
 extern Obj80140B80 D_80140B80_type07BackCollider;
 extern SVECTOR D_80140BB8_type07BackTarget;
-extern u8 D_800E78A5;
+extern u8 D_800E78A5_zakoAreaDisp;
 extern void Zako_DebugDrawBox_800590EC(Obj80140B80 *, s32, s32);
 
 void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *z) {
@@ -42,7 +42,7 @@ void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *z) {
     D_80140B80_type07BackCollider.unk22 = 0x12C;
     D_80140B80_type07BackCollider.z = D_80140BB8_type07BackTarget.vz;
 
-    if (D_800E78A5 >= 2) {
+    if (D_800E78A5_zakoAreaDisp >= 2) {
         Zako_DebugDrawBox_800590EC(&D_80140B80_type07BackCollider, 0x96, 0x12C);
     }
 }

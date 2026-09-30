@@ -17,12 +17,12 @@ typedef struct DrTpage {
 
 extern Game D_800EC410_game;
 extern u8 D_800B2718[];
-extern u8 D_800B2774[];
-extern u8 D_800B2780[];
-extern u8 D_800B2788[];
-extern u8 D_800B279C[];
-extern u8 D_800B27BC[];
-extern u8 D_800F4518[];
+extern u8 D_800B2774_returnLabel[];
+extern u8 D_800B2780_stageLabel[];
+extern u8 D_800B2788_bestTimeLabel[];
+extern u8 D_800B279C_targetTimeLabel[];
+extern u8 D_800B27BC_ultraTimeLabel[];
+extern u8 D_800F4518_stageName[];
 
 extern s32 Save_LevelStatus_80096660(s32);
 extern void Pause_DrawSpinModel_800829C0(s32, s32);
@@ -126,9 +126,9 @@ void Pause_StatusScreen_8008242C(void) {
     buf[5] = 0;
     Font_DrawString_8008231C(buf, 0xF1, 0xAC, 1);
     Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x140, 0xB0);
-    Font_DrawString_8008231C(D_800B2774 + 2, 0x4A, 0xB4, 2);
-    Font_DrawString_8008231C(D_800B2780, 0x36, 0x40, 2);
-    Font_DrawString_8008231C(D_800B2788, 0x112 - (Font_StringWidth_800822C4(D_800B2788) >> 1), 0x40, 2);
+    Font_DrawString_8008231C(D_800B2774_returnLabel + 2, 0x4A, 0xB4, 2);
+    Font_DrawString_8008231C(D_800B2780_stageLabel, 0x36, 0x40, 2);
+    Font_DrawString_8008231C(D_800B2788_bestTimeLabel, 0x112 - (Font_StringWidth_800822C4(D_800B2788_bestTimeLabel) >> 1), 0x40, 2);
     b2 = (u8 *)0x1F800000;
     b2[0] = D_800B2718[(g = &D_800EC410_game)->selEra + 1];
     b2[1] = 0x8B;
@@ -141,14 +141,14 @@ void Pause_StatusScreen_8008242C(void) {
     Text_SetPos_8008DE90(0x36, 0xB4);
     Text_Print_8008DEA8((u8 *)0x1F800000);
     if (g->nextRankTime != -1) {
-        Font_DrawString_8008231C(D_800B279C, 0x112 - (Font_StringWidth_800822C4(D_800B279C) >> 1), 0x72, 2);
+        Font_DrawString_8008231C(D_800B279C_targetTimeLabel, 0x112 - (Font_StringWidth_800822C4(D_800B279C_targetTimeLabel) >> 1), 0x72, 2);
         Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->nextRankTime);
         Hud_DrawRankIcon_8005F6BC(0xDE, 0x84, g->nextRankTime, TimeAttack_RankTimes_80097F40(g->level));
     } else if (g->unk8154 != -1) {
-        Font_DrawString_8008231C(D_800B27BC, 0x112 - (Font_StringWidth_800822C4(D_800B27BC) >> 1), 0x72, 2);
+        Font_DrawString_8008231C(D_800B27BC_ultraTimeLabel, 0x112 - (Font_StringWidth_800822C4(D_800B27BC_ultraTimeLabel) >> 1), 0x72, 2);
         Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->unk8154);
     }
-    Font_DrawString_8008231C(D_800F4518, 0x36, 0x52, 1);
+    Font_DrawString_8008231C(D_800F4518_stageName, 0x36, 0x52, 1);
     g2 = &D_800EC410_game;
     Hud_DrawTime_8005F9A8(0xF6, 0x5A, g2->bestTime);
     if (g2->level != 7 && g2->level != 0xE) {

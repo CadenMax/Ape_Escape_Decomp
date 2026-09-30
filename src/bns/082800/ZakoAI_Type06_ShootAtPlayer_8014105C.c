@@ -14,7 +14,7 @@ typedef struct Thing {
     s16 unk64;
 } Thing;
 
-extern s8 D_800E78AC;
+extern s8 D_800E78AC_zakoValue2;
 extern Player D_800EC2A0_player;
 
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
@@ -29,8 +29,8 @@ void ZakoAI_Type06_ShootAtPlayer_8014105C(Thing *z, s32 yOfs, s32 fwd) {
     s32 dz;
 
     speed = 0x20;
-    if (D_800E78AC != 0) {
-        speed = D_800E78AC;
+    if (D_800E78AC_zakoValue2 != 0) {
+        speed = D_800E78AC_zakoValue2;
     }
     dir.vx = D_800EC2A0_player.posX - z->unk24;
     p = &dir;

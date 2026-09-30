@@ -23,7 +23,7 @@ typedef struct StructC {
 } StructC;
 
 extern StructB *D_800B2194_collisionPos;
-extern StructB *D_800B2198;
+extern StructB *D_800B2198_collisionPrev;
 extern s32 Ground_TestShape_8004F8A4(s32 arg0, StructA *arg1, s32 *arg2, s32 *arg3);
 extern s32 Collision_OverlapsHeight_800504B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 Collision_InsideBoxXZ_80073BC4(StructB *arg0, StructA *arg1);
@@ -80,13 +80,13 @@ s32 Collision_ShapeProfiledBox_80074034(StructA *box, StructC *query, s32 *out) 
         }
         if ((u32)((flags & 0xFF) - 0x40) < 4) {
             if (D_800B2194_collisionPos->unk4 - query->unk8 < top[0] && top[0] - top[1] < D_800B2194_collisionPos->unk4) {
-                if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, box) && Collision_InsideBoxXZ_80073BC4(D_800B2198, box)) {
+                if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, box) && Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, box)) {
                     out[3] = top[0] - (D_800B2194_collisionPos->unk4 - query->unk8);
                 }
             }
         } else {
             if (D_800B2194_collisionPos->unk4 - query->unk8 < top[0] && top[0] - top[1] < D_800B2194_collisionPos->unk4 - query->unk8 && top[0] < D_800B2194_collisionPos->unk4) {
-                if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, box) && Collision_InsideBoxXZ_80073BC4(D_800B2198, box)) {
+                if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, box) && Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, box)) {
                     out[3] = top[0] - (D_800B2194_collisionPos->unk4 - query->unk8);
                 }
             }

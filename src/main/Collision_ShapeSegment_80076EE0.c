@@ -19,9 +19,9 @@ typedef struct StructB {
 
 extern Game D_800EC410_game;
 extern s32 *D_800B2194_collisionPos;
-extern s16 D_800B21AC;
-extern s16 D_800B21A8;
-extern s16 D_800B21A6;
+extern s16 D_800B21AC_collisionKind;
+extern s16 D_800B21A8_segmentObj;
+extern s16 D_800B21A6_collisionHitShape;
 extern s16 D_800EC2F8_playerFloorObj;
 extern void Player_SetSegment_80066EEC(StructA *arg0, s16 *arg1);
 extern s32 func_800303E0(s32 arg0);
@@ -45,12 +45,12 @@ s32 Collision_ShapeSegment_80076EE0(StructA *seg, StructB *body) {
     s32 dx;
     s32 s;
 
-    if (D_800B21AC != 1) {
+    if (D_800B21AC_collisionKind != 1) {
         return 0;
     }
     limB = 0x40;
-    if (D_800EC410_game.playerMode == 6 && D_800B21A8 == D_800B21A6) {
-        D_800EC2F8_playerFloorObj = D_800B21A6;
+    if (D_800EC410_game.playerMode == 6 && D_800B21A8_segmentObj == D_800B21A6_collisionHitShape) {
+        D_800EC2F8_playerFloorObj = D_800B21A6_collisionHitShape;
         Player_SetSegment_80066EEC(seg, &seg->x1);
         return 0;
     }
@@ -71,7 +71,7 @@ s32 Collision_ShapeSegment_80076EE0(StructA *seg, StructB *body) {
         az = (D_800B2194_collisionPos[2] - cz >= 0) ? (u16)D_800B2194_collisionPos[2] - cz : cz - (u16)D_800B2194_collisionPos[2];
         if (ax <= limA && az <= limB) {
             Player_SetSegment_80066EEC(seg, &seg->x1);
-            D_800EC2F8_playerFloorObj = D_800B21A6;
+            D_800EC2F8_playerFloorObj = D_800B21A6_collisionHitShape;
             return 0;
         }
         return 0;
@@ -81,7 +81,7 @@ s32 Collision_ShapeSegment_80076EE0(StructA *seg, StructB *body) {
         az = (D_800B2194_collisionPos[2] - cz >= 0) ? (u16)D_800B2194_collisionPos[2] - cz : cz - (u16)D_800B2194_collisionPos[2];
         if (ax <= limA && az <= limB) {
             Player_SetSegment_80066EEC(seg, &seg->x1);
-            D_800EC2F8_playerFloorObj = D_800B21A6;
+            D_800EC2F8_playerFloorObj = D_800B21A6_collisionHitShape;
             return 0;
         }
         return 0;
@@ -108,7 +108,7 @@ s32 Collision_ShapeSegment_80076EE0(StructA *seg, StructB *body) {
             return 0;
         }
         Player_SetSegment_80066EEC(seg, &seg->x1);
-        D_800EC2F8_playerFloorObj = D_800B21A6;
+        D_800EC2F8_playerFloorObj = D_800B21A6_collisionHitShape;
     }
     return 0;
 }

@@ -15,8 +15,8 @@ extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern s32 D_800EC0D0_kakeruParams[18];
 extern Struct16 D_800EC120_gadgetModels[];
-extern Struct16 D_800F4CF0[];
-extern Struct16 D_800F46F0[];
+extern Struct16 D_800F4CF0_itemModels[];
+extern Struct16 D_800F46F0_monkeyAttachModels[];
 extern Struct4Ptr D_800F4EA0_playerAnimSets[];
 extern s16 D_800F4E84;
 
@@ -110,13 +110,13 @@ s32 Player_Init_8003274C(void) {
     n = D_800EC410_game.unk8208[0];
     for (i = 0; i < n; i++) {
         tbl = (u16 *)D_800EC410_game.unk8208;
-        Model_BindRigid_80015D30(&D_800F4CF0[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
+        Model_BindRigid_80015D30(&D_800F4CF0_itemModels[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 
     n = D_800EC410_game.unk820C[0];
     for (i = 0; i < n; i++) {
         tbl = (u16 *)D_800EC410_game.unk820C;
-        Model_BindRigid_80015D30(&D_800F46F0[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
+        Model_BindRigid_80015D30(&D_800F46F0_monkeyAttachModels[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 
     return 0;

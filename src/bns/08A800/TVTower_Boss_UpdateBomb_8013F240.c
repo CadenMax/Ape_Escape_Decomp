@@ -26,7 +26,7 @@ typedef struct Q {
 
 extern Entry D_80144598_bomb[];
 extern u8 D_80143718_fxScripts[];
-extern u8 D_800B1CB4[];
+extern u8 D_800B1CB4_ringTemplates[];
 extern u8 D_801439F4_bombBlastRings[];
 extern Q D_80143260_bombScale;
 
@@ -71,7 +71,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
                 for (j = 0; j < 30; j++) {
                     Effect_SpawnFrom_8006974C(0xD6, &v, D_80143718_fxScripts, 0);
                 }
-                Effect_SpawnRings_800702E4(&v, D_800B1CB4, 1, 4, 0);
+                Effect_SpawnRings_800702E4(&v, D_800B1CB4_ringTemplates, 1, 4, 0);
                 Camera_Shake_80048A20(1);
                 Sound_PlaySE_800878D0(0x9C);
             }

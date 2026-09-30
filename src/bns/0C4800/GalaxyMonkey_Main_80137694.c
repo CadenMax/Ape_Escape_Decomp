@@ -22,7 +22,7 @@ typedef struct {
 
 extern void GalaxyMonkey_VSyncCallback_801365E8(void);
 extern void D_8005CF54(void);
-extern Cam D_800EC060;
+extern Cam D_800EC060_roomGrid;
 extern Game D_800EC410_game;
 extern State D_8013F420;
 extern u8 D_8013F024_loadList[];
@@ -77,8 +77,8 @@ void GalaxyMonkey_Main_80137694(void) {
     Effects_ClearPools_8006AA10();
     GalaxyMonkey_SetupPadActuators_8013628C(0, 0, 0);
     GalaxyMonkey_SetupPadActuators_8013628C(0, 1, 0x10);
-    D_800EC060.unk24 = 0;
-    D_800EC060.unk28 = 0x1000;
+    D_800EC060_roomGrid.unk24 = 0;
+    D_800EC060_roomGrid.unk28 = 0x1000;
     func_8002E540(0);
     Load_StartList_80011194(D_8013F024_loadList);
     while (Load_Poll_800116C0() >= 0) {

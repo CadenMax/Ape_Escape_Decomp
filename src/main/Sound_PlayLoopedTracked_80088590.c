@@ -14,7 +14,7 @@ typedef struct UnkStruct8008850C {
 extern UnkStruct8008850C *Sound_AllocLoopSlot_800882A8(void);
 extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void func_800A3800(char *, s16);
-extern char D_800A635C[];
+extern char D_800A635C_strSndLoopGetErrorAdd[];
 
 // Plays SE id with Sound_PlayLooped, then claims a second loop-table slot for the same id and handle; stage-module callers only.
 s32 Sound_PlayLoopedTracked_80088590(s16 arg0, s16 arg1) {
@@ -27,7 +27,7 @@ s32 Sound_PlayLoopedTracked_80088590(s16 arg0, s16 arg1) {
     }
     slot = Sound_AllocLoopSlot_800882A8();
     if (slot == 0) {
-        func_800A3800(D_800A635C, arg1);
+        func_800A3800(D_800A635C_strSndLoopGetErrorAdd, arg1);
         return -1;
     }
     slot->unk0 = arg1;

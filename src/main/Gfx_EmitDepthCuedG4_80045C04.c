@@ -39,14 +39,14 @@ typedef struct {
 } Fog;
 
 extern Game D_800EC410_game;
-extern Fog D_800EC060;
+extern Fog D_800EC060_roomGrid;
 
 /* IR0 load after the lwc2 $6 of gte_ldrgb3 -- the original's assembler put a
  * hazard nop between the two when nothing was scheduled there */
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) >= (hi) + 1 ? (hi) : (x)))
 
-// emits a POLY_G4 (or a POLY_G3 when one half is back-facing, NCLIP) from 4 scratchpad screen vertices, colours from the scratchpad CLUT, depth-cued (DPCT) by D_800EC060 +0x24/+0x28; called 3 times from func_80043AAC
+// emits a POLY_G4 (or a POLY_G3 when one half is back-facing, NCLIP) from 4 scratchpad screen vertices, colours from the scratchpad CLUT, depth-cued (DPCT) by D_800EC060_roomGrid +0x24/+0x28; called 3 times from func_80043AAC
 void Gfx_EmitDepthCuedG4_80045C04(void) {
     Scr *s = (Scr *)0x1F800000;
     u32 *ot;
@@ -70,7 +70,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         ((PolyG4 *)D_800EC410_game.prim)->xy3 = s->v[3].sxy;
         s->z = CLAMP(s->z, 0, 0xFFF);
         { u32 *o = D_800EC410_game.db[D_800EC410_game.bufIdx].ot; addPrim24m(&o[s->z], D_800EC410_game.prim); }
-        s->z = ((s->z - D_800EC060.unk28) * D_800EC060.unk24) >> 12;
+        s->z = ((s->z - D_800EC060_roomGrid.unk28) * D_800EC060_roomGrid.unk24) >> 12;
         s->z = CLAMP(s->z, 0, 0x1000);
         gte_ldrgb3(&s->cols[s->ci[0]], &s->cols[s->ci[1]], &s->cols[s->ci[2]]);
         gte_lddp_n(s->z);
@@ -91,7 +91,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         ((PolyG4 *)D_800EC410_game.prim)->xy2 = s->v[2].sxy;
         s->z = CLAMP(s->z, 0, 0xFFF);
         { u32 *o = D_800EC410_game.db[D_800EC410_game.bufIdx].ot; addPrim24m(&o[s->z], D_800EC410_game.prim); }
-        s->z = ((s->z - D_800EC060.unk28) * D_800EC060.unk24) >> 12;
+        s->z = ((s->z - D_800EC060_roomGrid.unk28) * D_800EC060_roomGrid.unk24) >> 12;
         s->z = CLAMP(s->z, 0, 0x1000);
         gte_ldrgb3(&s->cols[s->ci[0]], &s->cols[s->ci[1]], &s->cols[s->ci[2]]);
         gte_lddp_n(s->z);
@@ -111,7 +111,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         s->z = CLAMP(s->z, 0, 0xFFF);
         { u32 *o = D_800EC410_game.db[D_800EC410_game.bufIdx].ot; { u32 _t = getaddr24(&o[s->z]); setaddr24m(&o[s->z], (u32)D_800EC410_game.prim << 8); setaddr24(D_800EC410_game.prim, _t); } }
         gte_ldrgb3(&s->cols[s->ci[1]], &s->cols[s->ci[2]], &s->cols[s->ci[3]]);
-        s->z = ((s->z - D_800EC060.unk28) * D_800EC060.unk24) >> 12;
+        s->z = ((s->z - D_800EC060_roomGrid.unk28) * D_800EC060_roomGrid.unk24) >> 12;
         s->z = CLAMP(s->z, 0, 0x1000);
         gte_lddp(s->z);
         gte_dpct();

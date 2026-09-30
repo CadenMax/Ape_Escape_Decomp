@@ -106,7 +106,7 @@ extern Model D_8013FE10[];
 extern SVECTOR D_800F4BF0_boneAngles[3];
 extern s32 D_8013F020_bgScroll;
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180;
+extern MATRIX D_800AF180_aspectMatrix;
 extern u8 D_800E7DC0_projVerts[];
 extern DrawBuf D_800EC490_gameDbOt[];
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -137,7 +137,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
-        func_8002FF70(&D_800AF180, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+        func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         for (x = -0xFA; i < 2; i++) {
             f = 0;
             p = &D_8013FDB0[i];

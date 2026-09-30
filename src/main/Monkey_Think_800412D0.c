@@ -35,7 +35,7 @@ extern Hdr *D_800B4DD4_monkeyHeader;
 extern StateInfo D_800AEA20_monkeyActionInfo[];
 extern Game D_800EC410_game;
 extern u32 D_800AEC40_monkeyClock;
-extern u16 D_800AEC3A;
+extern u16 D_800AEC3A_lastCaughtMonkey;
 
 extern s32 Monkey_IsIdleOrLooking_80033B30(void);
 extern s32 Monkey_IsSwimming_80033C20(void);
@@ -401,7 +401,7 @@ void Monkey_Think_800412D0(void) {
         } else if (D_800B4DC8_curMonkey->hitKind == 8 && Game_NoQuitPending_8005DD14()) {
             D_800B4DC8_curMonkey->state = 3;
             Monkey_CollisionOff_80033088();
-            D_800AEC3A = D_800B4DC8_curMonkey->id;
+            D_800AEC3A_lastCaughtMonkey = D_800B4DC8_curMonkey->id;
         } else if (D_800B4DC8_curMonkey->hitKind == 0xB && D_800B4DC8_curMonkey->hitCooldown == 0 && !(D_800B4DC8_curMonkey->edgeFlags & 0x80000)) {
             if (!(D_800B4DC8_curMonkey->edgeFlags & 0x8000)) {
                 if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x400) {

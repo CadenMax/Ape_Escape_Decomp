@@ -26,7 +26,7 @@ typedef struct StructD {
 } StructD;
 
 extern StructB *D_800B2194_collisionPos;
-extern StructB *D_800B2198;
+extern StructB *D_800B2198_collisionPrev;
 extern s32 Collision_OverlapsHeight_800504B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 Collision_InsideBoxXZ_80073BC4(StructB *arg0, StructA *arg1);
 
@@ -78,7 +78,7 @@ s32 Collision_ShapeBox_80073C28(StructA *box, StructD *query, s32 *out) {
             out[0] = (D_800B2194_collisionPos->unk0 < box->unk0) ? out[0] - w : out[0] + w;
         }
         if (D_800B2194_collisionPos->unk4 - query->unk8 < box->unk2 && box->unk2 - box->unk8 < D_800B2194_collisionPos->unk4) {
-            if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, box) && Collision_InsideBoxXZ_80073BC4(D_800B2198, box)) {
+            if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, box) && Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, box)) {
                 out[3] = box->unk2 - (D_800B2194_collisionPos->unk4 - query->unk8);
             }
         }

@@ -22,7 +22,7 @@ typedef struct {
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern s16 D_800EC300_playerDir;
-extern s16 D_800EC304;
+extern s16 D_800EC304_playerDirZ;
 
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
 extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
@@ -60,9 +60,9 @@ void Player_TryLedgeGrab_80063F24(void) {
     } else {
         dir.vx = 0;
     }
-    if (D_800EC304 > 0x800) {
+    if (D_800EC304_playerDirZ > 0x800) {
         dir.vz = 1;
-    } else if (D_800EC304 < -0x800) {
+    } else if (D_800EC304_playerDirZ < -0x800) {
         dir.vz = -1;
     } else {
         dir.vz = 0;

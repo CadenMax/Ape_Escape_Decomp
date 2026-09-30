@@ -33,7 +33,7 @@ typedef struct {
     s16 unk64;
 } Chan;
 
-extern Buf16 D_800A6B80;
+extern Buf16 D_800A6B80_spuSilentBlock;
 extern SpuRegs *D_800E1934_spuRegs;
 extern volatile u32 *D_800E1900_spuDmaMadr;
 extern volatile u32 *D_800E1904_spuDmaBcr;
@@ -56,7 +56,7 @@ extern void func_8002F250(void);
 void Snd_Init_800A14CC(void) {
     SndCtl *ctrl = &D_800F7680_sndCtl;
     volatile u16 *spu = (volatile u16 *)0x1F801C00;
-    Buf16 buf = D_800A6B80;
+    Buf16 buf = D_800A6B80_spuSilentBlock;
     u16 i;
     u16 j;
 

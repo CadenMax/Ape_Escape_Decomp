@@ -11,7 +11,7 @@ typedef struct Struct520C8 {
     s32 unk18;
 } Struct520C8;
 
-extern StructE7894 *D_800E7894;
+extern StructE7894 *D_800E7894_zakoSpawnPoints;
 extern Game D_800EC410_game;
 extern s32 Zako_FindEntryByType_80052008(s32);
 
@@ -21,7 +21,7 @@ s32 Zako_LoadAnims_800520C8(Struct520C8 *out, s32 type) {
     u16 *p;
     u16 *q;
 
-    table = D_800E7894;
+    table = D_800E7894_zakoSpawnPoints;
     idx = Zako_FindEntryByType_80052008(type);
     if (idx == -1) {
         return 0;

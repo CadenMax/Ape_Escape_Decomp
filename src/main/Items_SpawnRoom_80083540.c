@@ -29,15 +29,15 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Struct800BF060 D_800BF060_items[];
-extern u8 D_800BF398[];
+extern u8 D_800BF398_itemFromRoom[];
 extern u32 D_800BF378_itemsCollected[];
-extern char D_800A6240[];
-extern u8 D_800B2970;
-extern u8 D_800B2971;
-extern u8 D_800B2972;
+extern char D_800A6240_strItemSightOverflow[];
+extern u8 D_800B2970_lifeDropCooldown;
+extern u8 D_800B2971_itemsSpawningRoom;
+extern u8 D_800B2972_coinRiseTimer;
 extern u8 D_800BF375;
-extern u8 D_800BF3B8;
-extern u8 D_800B29E0[];
+extern u8 D_800BF3B8_dropTable;
+extern u8 D_800B29E0_levelDropTable[];
 
 extern s32 Level_FirstRoom_8009772C(s32);
 extern void func_800A3800(char *);
@@ -61,7 +61,7 @@ void Items_SpawnRoom_80083540(void) {
     rec = h->recs;
     for (i = 0x1F; i >= 0; i--) {
         D_800BF060_items[i].unkA = 0;
-        D_800BF398[i] = 0;
+        D_800BF398_itemFromRoom[i] = 0;
     }
     if (D_800EC410_game.itemData == (Hdr *)0x80154000) {
         return;
@@ -75,11 +75,11 @@ void Items_SpawnRoom_80083540(void) {
     *(u8 *)h = 0x78;
     idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
     if (idx >= 8) {
-        func_800A3800(D_800A6240);
+        func_800A3800(D_800A6240_strItemSightOverflow);
         idx = 0;
     }
     bits = D_800BF378_itemsCollected[idx];
-    D_800B2971 = 1;
+    D_800B2971_itemsSpawningRoom = 1;
     for (i = 0; i < h->unk4; i++, rec++) {
         if (rec->type == 0xFF) {
             break;
@@ -91,21 +91,21 @@ void Items_SpawnRoom_80083540(void) {
             if (rec->type == 4) {
                 if (Save_RoomCoinTaken_800849D4(D_800EC410_game.room) == 0) {
                     Items_Spawn_80083914(4, &pos, 0, i);
-                    D_800BF398[i] = 1;
+                    D_800BF398_itemFromRoom[i] = 1;
                 }
             } else {
                 Items_Spawn_80083914(rec->type, &pos, 0, i);
-                D_800BF398[i] = 1;
+                D_800BF398_itemFromRoom[i] = 1;
             }
         }
         bits >>= 1;
     }
-    D_800BF3B8 = D_800B29E0[D_800EC410_game.level];
-    if (D_800BF3B8 >= 5) {
-        D_800BF3B8 = 4;
+    D_800BF3B8_dropTable = D_800B29E0_levelDropTable[D_800EC410_game.level];
+    if (D_800BF3B8_dropTable >= 5) {
+        D_800BF3B8_dropTable = 4;
     }
-    D_800B2970 = 3;
-    D_800B2972 = 0;
+    D_800B2970_lifeDropCooldown = 3;
+    D_800B2972_coinRiseTimer = 0;
     D_800BF375 = 0;
-    D_800B2971 = 0;
+    D_800B2971_itemsSpawningRoom = 0;
 }

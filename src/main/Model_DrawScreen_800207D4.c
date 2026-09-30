@@ -38,7 +38,7 @@ typedef struct {
 } UnkEC060;
 
 extern Game D_800EC410_game;
-extern UnkEC060 D_800EC060;
+extern UnkEC060 D_800EC060_roomGrid;
 extern s32 D_800E7DC0_projVerts;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -95,7 +95,7 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
     s->unk3C6 = 0;
     s->unk3C4 = 0;
     s->unk3F4 = 7;
-    s->unk3C0 = D_800EC060.unk24;
-    s->unk3C2 = D_800EC060.unk28;
+    s->unk3C0 = D_800EC060_roomGrid.unk24;
+    s->unk3C2 = D_800EC060_roomGrid.unk28;
     Model_EmitPrims_800180D8(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, p, &D_800E7DC0_projVerts);
 }

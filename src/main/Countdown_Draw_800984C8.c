@@ -34,7 +34,7 @@ typedef struct Poly {
     u16 pad26;
 } Poly;
 
-extern u8 D_800B2972;
+extern u8 D_800B2972_coinRiseTimer;
 extern Fade D_800E0880_countdown;
 extern Game D_800EC410_game;
 extern s32 Stage_IsTimed_80097758(void);
@@ -53,7 +53,7 @@ void Countdown_Draw_800984C8(void) {
     s32 y;
 
     flag = 0;
-    if (D_800B2972 != 0) {
+    if (D_800B2972_coinRiseTimer != 0) {
         flag = 1;
     } else if (Stage_IsTimed_80097758() == 0) {
         return;

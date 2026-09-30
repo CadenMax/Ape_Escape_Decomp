@@ -18,9 +18,9 @@ typedef struct Obj {
 
 extern Obj *Effect_AllocRing_8006FEDC(void);
 extern void Matrix_FromDir_8001486C(Vec8 *, MATRIX *);
-extern MATRIX D_800B1C90;
+extern MATRIX D_800B1C90_identityMatrix;
 
-// Copies template tmpl n times into the 16-slot D_800BAFC0_rings effect ring (Effect_AllocRing_8006FEDC) at pos, rotated by rot (identity D_800B1C90 if 0), with start delays base + i*step in +0x4E. Those entries can register type-0x10 collision shapes (Effect_UpdateRings_8006FF48).
+// Copies template tmpl n times into the 16-slot D_800BAFC0_rings effect ring (Effect_AllocRing_8006FEDC) at pos, rotated by rot (identity D_800B1C90_identityMatrix if 0), with start delays base + i*step in +0x4E. Those entries can register type-0x10 collision shapes (Effect_UpdateRings_8006FF48).
 void Effect_SpawnRingsStep_80070190(Vec8 *pos, Obj *tmpl, s32 n, s32 base, s32 step, Vec8 *rot) {
     MATRIX local;
     MATRIX *m;
@@ -30,7 +30,7 @@ void Effect_SpawnRingsStep_80070190(Vec8 *pos, Obj *tmpl, s32 n, s32 base, s32 s
         m = &local;
         Matrix_FromDir_8001486C(rot, m);
     } else {
-        m = &D_800B1C90;
+        m = &D_800B1C90_identityMatrix;
     }
     while (n > 0) {
         s32 t;

@@ -14,7 +14,7 @@ typedef struct {
     u8 pad;
 } Color4;
 
-extern Rect8 D_800A5AE0;
+extern Rect8 D_800A5AE0_fadeTexDstRect;
 extern Rect8 D_800B9990_fadeTexRects[];
 
 extern u16 *Mem_Smalloc_8008C17C(s32 size);
@@ -42,7 +42,7 @@ void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
     s32 cg;
     s32 cb;
 
-    dstRect = D_800A5AE0;
+    dstRect = D_800A5AE0_fadeTexDstRect;
     src = Mem_Smalloc_8008C17C(0x1000);
     dst = Mem_Smalloc_8008C17C(0x1000);
     func_800289F8(rect, src);

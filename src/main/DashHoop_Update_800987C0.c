@@ -42,7 +42,7 @@ extern s16 D_800EC388_playerCookies;
 extern Pad D_800E53E0_pad;
 extern Gadgets D_800F51E0_gadgets;
 extern s32 D_800F51E8;
-extern Mdl *D_800EC160;
+extern Mdl *D_800EC160_dashHoopModel;
 extern MATRIX D_800F47F0_poseMats[];
 extern u16 D_800EC2FE_playerState;
 extern Player D_800EC2A0_player;
@@ -159,7 +159,7 @@ void DashHoop_Update_800987C0(void) {
             f->u.dashHoop.stickZ = 0;
         }
         D_800F51E0_gadgets.u.dashHoop.unk1A = 0;
-        func_8002FF70(&sc->m, &D_800F47F0_poseMats[D_800EC160->unk4], &sc->m);
+        func_8002FF70(&sc->m, &D_800F47F0_poseMats[D_800EC160_dashHoopModel->unk4], &sc->m);
         switch (D_800EC2FE_playerState) {
         case 0x31:
         case 0x32:

@@ -9,7 +9,7 @@ typedef struct {
 extern Monkey *D_800B4DC8_curMonkey;
 extern Monkey *D_800E55B0_nearMonkeys[];
 extern Unk800F4410 D_800F4410_gameHi;
-extern u8 D_800AEC38;
+extern u8 D_800AEC38_monkeyIdDebug;
 extern u32 D_800AEC40_monkeyClock;
 extern SVECTOR D_800F4BF0_boneAngles[];
 extern u8 D_800A4C9C[];
@@ -26,7 +26,7 @@ extern void Monkey_Draw_80039EF4(void);
 
 // Per-frame update of the near monkeys (D_800E55B0_nearMonkeys): LOD choice
 // every third frame, movement (Anim_SampleTable_80014E54, skipped for actions 0x1E / 0x20),
-// shadow (Shadow_Draw_8001F624) and Monkey_Draw. With the debug flag D_800AEC38 == 2 it
+// shadow (Shadow_Draw_8001F624) and Monkey_Draw. With the debug flag D_800AEC38_monkeyIdDebug == 2 it
 // also prints each monkey's id (+0x7C) at its screen position (+0x80/+0x82).
 void Monkeys_UpdateNear_80042B88(void) {
     Monkey *m;
@@ -41,7 +41,7 @@ void Monkeys_UpdateNear_80042B88(void) {
                 D_800B4DC8_curMonkey->loopSnd1 = -1;
             }
         } else {
-            if (D_800AEC38 == 2) {
+            if (D_800AEC38_monkeyIdDebug == 2) {
                 DebugText_SetPos_8008C4A0(D_800B4DC8_curMonkey->screenX, D_800B4DC8_curMonkey->screenY);
                 DebugText_PrintfForced_8008CCDC(D_800A4C9C, D_800B4DC8_curMonkey->id);
             }

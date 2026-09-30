@@ -11,7 +11,7 @@ typedef struct Unk800E3950 {
 } Unk800E3950;
 
 extern Unk800E3950 D_800E3950_cd;
-extern u8 D_800A42B0[];
+extern u8 D_800A42B0_strCdGetSectorError[];
 
 extern void func_80024488(s32, s32);
 extern void func_80024098(s32);
@@ -35,6 +35,6 @@ void Cd_ReadyCallback_800128C8(s32 status) {
             D_800E3950_cd.unk0 = 0x50000;
         }
     } else {
-        func_800A3800(D_800A42B0);
+        func_800A3800(D_800A42B0_strCdGetSectorError);
     }
 }

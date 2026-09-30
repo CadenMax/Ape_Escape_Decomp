@@ -28,7 +28,7 @@ typedef struct {
 extern Ent D_800BF060_items[];
 extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
-extern u8 D_800B2972;
+extern u8 D_800B2972_coinRiseTimer;
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Items_SetCollider_800837B0(Ent *);
 extern s32 Collision_Set_80071EA4(s32, Obj *, s32);
@@ -114,7 +114,7 @@ void Items_Update_80083D88(void) {
                         Effect_Spawn_80069918(0x25, &e->x);
                     }
                     if (e->type == 4) {
-                        D_800B2972 = 0x20;
+                        D_800B2972_coinRiseTimer = 0x20;
                         e->type = 0;
                         Countdown_SetCoin_80098478();
                     }

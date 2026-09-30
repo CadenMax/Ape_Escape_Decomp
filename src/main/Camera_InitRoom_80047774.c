@@ -16,10 +16,10 @@ typedef struct {
 
 extern CameraCtl D_800E6990_cameraCtl;
 extern Game D_800EC410_game;
-extern Hdr D_800AF200;
+extern Hdr D_800AF200_defaultCameraData;
 extern CameraActor *D_800B4E00_cameras;
 extern s32 D_800B4E04_radarTarget;
-extern s32 D_800A4DA0;
+extern s32 D_800A4DA0_strCameraNameError;
 extern SVECTOR D_800F4670_cameraEye[2];
 extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800EC3F0_cameraRot[];
@@ -90,7 +90,7 @@ void Camera_InitRoom_80047774(void) {
     if (hdr != (Hdr *)0x80154000 && hdr->magic == 0x4143 && hdr->unk2 == 0x4D) {
         *(u8 *)hdr = 0x78;
     } else {
-        hdr = &D_800AF200;
+        hdr = &D_800AF200_defaultCameraData;
     }
     /* Keep the count load before the entries store and publish the count last.
      * The scopes preserve GCC 2.8.1's register weights and scheduling boundaries. */
@@ -135,7 +135,7 @@ void Camera_InitRoom_80047774(void) {
             do { lk = l->name; } while (0);
             if (ek[0] != lk[0] || ek[1] != lk[1] || ek[2] != lk[2] || ek[3] != lk[3] ||
                 ek[4] != lk[4] || ek[5] != lk[5] || ek[6] != lk[6] || ek[7] != lk[7]) {
-                do { do { if (j == *cnt - 1) { do { func_800A3800(&D_800A4DA0, ek); } while (0); } } while (0); } while (0);
+                do { do { if (j == *cnt - 1) { do { func_800A3800(&D_800A4DA0_strCameraNameError, ek); } while (0); } } while (0); } while (0);
             } else {
                 do { do { e->script = j; e->flags = l->flags; } while (0); } while (0);
                 continue;

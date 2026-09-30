@@ -32,7 +32,7 @@ extern Hdr *D_800B4DD4_monkeyHeader;
 extern Game D_800EC410_game;
 extern s16 D_800B4DD8_monkeyNodeCount;
 extern s16 D_800AEC48_roomMonkeyCount;
-extern Tbl *D_800B4DCC;
+extern Tbl *D_800B4DCC_monkeyRoutes;
 extern Entry18 *D_800B4DC0_monkeyNodes;
 extern Unk8 D_800AEA20_monkeyActionInfo[];
 
@@ -101,7 +101,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
         node = Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;
     } else {
         { s32 pick = Monkey_Rand_80032E50() % D_800B4DC8_curMonkey->startNodeCount;
-        node = D_800B4DCC->unk8[monId % D_800AEC48_roomMonkeyCount][pick]; }
+        node = D_800B4DCC_monkeyRoutes->unk8[monId % D_800AEC48_roomMonkeyCount][pick]; }
     }
     if (node == -1) {
         node = Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;

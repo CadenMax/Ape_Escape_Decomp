@@ -12,7 +12,7 @@ extern Pad D_800E53E0_pad;
 extern Unk800F4410 D_800F4410_gameHi;
 extern Player D_800EC2A0_player;
 extern s32 D_800BF030_cheatHistory;
-extern s32 D_800B2300[];
+extern s32 D_800B2300_cheatCodes[];
 
 extern void Sound_PlaySE_800878D0(s32);
 
@@ -53,7 +53,7 @@ void Pause_CheatInput_8007F46C(void) {
 
     D_800BF030_cheatHistory = (D_800BF030_cheatHistory << 4) | code;
     for (i = 0; i < 5; i++) {
-        if (D_800BF030_cheatHistory == D_800B2300[i]) {
+        if (D_800BF030_cheatHistory == D_800B2300_cheatCodes[i]) {
             switch (i) {
             case 0:
                 D_800F4410_gameHi.unk15C = 0x31;

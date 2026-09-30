@@ -30,10 +30,10 @@ typedef struct {
 } CardState;
 
 extern CardState D_800E3950_cd;
-extern u8 D_800A423C[];
-extern u8 D_800A425C[];
-extern u8 D_800A4274[];
-extern u8 D_800A4290[];
+extern u8 D_800A423C_strCdReadRetryRd[];
+extern u8 D_800A425C_strCdManageReadRetry[];
+extern u8 D_800A4274_strCdManageDiskError[];
+extern u8 D_800A4290_strCdReadRetryEr[];
 
 extern s32 Cd_XAManage_80012110(void);
 extern s32 func_8002E540(s32);
@@ -65,7 +65,7 @@ void Cd_Manage_800125B8(void) {
     case 0x40000:
         if (func_8002E540(-1) - p->unk3C >= 0x259) {
             D_800E3950_cd.state = 0xE0000;
-            func_800A3800(D_800A423C);
+            func_800A3800(D_800A423C_strCdReadRetryRd);
             func_80024098(0);
         }
         break;
@@ -79,7 +79,7 @@ void Cd_Manage_800125B8(void) {
             D_800E3950_cd.unk3C = func_8002E540(-1);
             D_800E3950_cd.state = 0x40000;
             func_80024098(Cd_ReadyCallback_800128C8);
-            func_800A3800(D_800A425C);
+            func_800A3800(D_800A425C_strCdManageReadRetry);
         }
         break;
     case 0xF0000:
@@ -112,10 +112,10 @@ void Cd_Manage_800125B8(void) {
             }
             break;
         case 5:
-            func_800A3800(D_800A4274);
+            func_800A3800(D_800A4274_strCdManageDiskError);
             if (D_800E3950_cd.state == 0x40000) {
                 D_800E3950_cd.state = 0xE0000;
-                func_800A3800(D_800A4290);
+                func_800A3800(D_800A4290_strCdReadRetryEr);
             } else {
                 D_800E3950_cd.state = 0xF0000;
                 func_800240AC(1, 0, D_800E3950_cd.unk44);

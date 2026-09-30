@@ -10,7 +10,7 @@ typedef struct {
     s16 shift;
 } Tap;
 
-extern Tap D_800B27D0[];
+extern Tap D_800B27D0_pauseBlurTaps[];
 
 void Pause_BlurRow_8007F954(s32 row) {
     u16 *p;
@@ -27,8 +27,8 @@ void Pause_BlurRow_8007F954(s32 row) {
         g = 0;
         b = 0;
         for (k = 0; k < 9; k++) {
-            gte_ldIRGB(p[D_800B27D0[k].off]);
-            sh = D_800B27D0[k].shift;
+            gte_ldIRGB(p[D_800B27D0_pauseBlurTaps[k].off]);
+            sh = D_800B27D0_pauseBlurTaps[k].shift;
             gte_stirv(ir1, ir2, ir3);
             r += ir1 << sh;
             g += ir2 << sh;

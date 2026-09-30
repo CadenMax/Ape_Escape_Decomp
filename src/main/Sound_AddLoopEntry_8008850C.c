@@ -11,7 +11,7 @@ typedef struct UnkStruct8008850C {
     /* 0x18 */ s32 unk18;
 } UnkStruct8008850C;
 
-extern char D_800A635C[];
+extern char D_800A635C_strSndLoopGetErrorAdd[];
 extern UnkStruct8008850C *Sound_AllocLoopSlot_800882A8();
 extern void func_800A3800(char *, s32);
 
@@ -22,7 +22,7 @@ s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 arg1, s32 arg2) {
     id = sound & 0xFFF;
     p = Sound_AllocLoopSlot_800882A8();
     if (p == 0) {
-        func_800A3800(D_800A635C, id);
+        func_800A3800(D_800A635C_strSndLoopGetErrorAdd, id);
         return -1;
     }
     p->unk2 = -1;
