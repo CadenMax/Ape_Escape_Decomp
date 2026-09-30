@@ -31,7 +31,7 @@ extern u8 D_800E7DC0[];
 extern UnkArg80039E70 D_800F4CF0[];
 extern void *D_800EC418;
 
-// // Items_Draw's second model path: like Items_DrawModel_800846B0 but draws through Model_EnvMapUVsRigid_80016D80 / Model_DrawEnvMap_8001CE74 (the path Pause_DrawSpinModel uses); used for item types 3, 4, 5 and the coin pickup.
+// Items_Draw's second model path: like Items_DrawModel_800846B0 but draws through Model_EnvMapUVsRigid_80016D80 / Model_DrawEnvMap_8001CE74 (the path Pause_DrawSpinModel uses); used for item types 3, 4, 5 and the coin pickup.
 void func_800847A8(s32 arg0, Unk800847A8 *arg1) {
     MATRIX sp10;
     UnkArg80039E70 *entry;

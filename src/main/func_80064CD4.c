@@ -10,7 +10,7 @@ typedef struct Scratch {
 
 extern s16 D_800F5224;
 
-// // Player condition 56: D_800F5224 (set to 5 by action 18) nonzero, right stick spinning (class & 0x30), or rightFwd < 0xB50. The Stun Club spin states 0x8A/0x8B end (-> 0x8C/0x8D) on its negation.
+// Player condition 56: D_800F5224 (set to 5 by action 18) nonzero, right stick spinning (class & 0x30), or rightFwd < 0xB50. The Stun Club spin states 0x8A/0x8B end (-> 0x8C/0x8D) on its negation.
 s32 func_80064CD4(void) {
     s32 ret;
     Scratch *p;

@@ -1,0 +1,115 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct Unk8 {
+    u8 b[8];
+} Unk8;
+
+extern s16 D_8013AF7A, D_8013AF78, D_8013AF7C, D_8013AF88, D_8013AF8A;
+extern void MemCard_StartCheck_80137DC0(s32);
+extern void MemCard_CardThread_801382B4(void);
+extern void MemCard_ThreadStart_80141A40(void (*)(void));
+extern s32 MemCard_FileScreenUpdate_80137E34(void);
+extern Game D_800EC410;
+extern Unk8 D_8013A9EC;
+extern s16 D_8013AF7E;
+extern s16 D_8013AF8E;
+extern s16 D_8013AF90;
+
+extern void Gfx_InitBuffers_8005D00C(void);
+extern void func_80028370(s32);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
+extern s32 MemCard_UpdateFade_8013A64C(void);
+extern void func_8014019C(void);
+extern s32 MemCard_YesNoInput_80139F20(void);
+extern void MemCard_DrawMainWindow_80139A54(s32);
+extern void MemCard_DrawBackground_80139A80(void);
+extern void func_800286EC(s32);
+extern void func_8002E540(s32);
+extern void func_80028F1C(void *);
+extern void func_80028D50(void *);
+extern void func_80028CE0(void *);
+extern void func_80028870(void *, s32, s32, s32);
+
+extern void MemCard_MenuInit_8013730C(void);
+extern s32 MemCard_MenuUpdate_80137454(void);
+extern void MemCard_ThreadRun_80141B30(void);
+extern void MemCard_ThreadStop_80141AE4(void);
+extern void Card_Request_80010000(s32, s32);
+
+s32 MemCard_RunFileScreen_8013758C(s32 arg0) {
+    s16 var_s2;
+    s32 temp;
+    s32 idx;
+    s32 i;
+    DrawBuffer *p;
+
+    Gfx_InitBuffers_8005D00C();
+    func_80028370(1);
+
+    D_800EC410.db[1].draw.isbg = 1;
+    D_800EC410.db[0].draw.isbg = 1;
+    i = 0;
+    p = &D_800EC410.db[i];
+    p->draw.r0 = 0;
+    p->draw.g0 = 0;
+    p->draw.b0 = 0;
+    i = 1;
+    p = &D_800EC410.db[i];
+    p->draw.r0 = 0;
+    p->draw.g0 = 0;
+    p->draw.b0 = 0;
+
+    D_8013AF7A = 0;
+    D_8013AF78 = 5;
+    D_8013AF7C = 0;
+    D_8013AF88 = 0;
+    D_800EC410.bufIdx = 0;
+    D_8013AF8A = 0;
+    MemCard_StartCheck_80137DC0(0);
+    MemCard_ThreadStart_80141A40(MemCard_CardThread_801382B4);
+    D_8013AF8E = 0;
+    D_8013AF90 = 0x1E;
+
+    while (1) {
+        Pad_Update_80013254(2);
+        Gfx_SwapBuffers_8005DF78();
+        if (MemCard_UpdateFade_8013A64C() < 0) {
+            break;
+        }
+        temp = MemCard_FileScreenUpdate_80137E34();
+        if (temp < 0) {
+            switch (temp) {
+            case -4:
+                if (arg0 < 0) var_s2 = 3;
+                else if (arg0 == 0x23) var_s2 = 0x23;
+                else var_s2 = 0x15;
+                break;
+            case -1:
+                if (arg0 < 0) var_s2 = 0xD;
+                else if (arg0 == 0x23) var_s2 = 0;
+                else var_s2 = 0x15;
+                break;
+            case -2: var_s2 = 3; break;
+            case -5: var_s2 = 0; break;
+            }
+            /* Repeated stores preserve GCC loop-invariant scheduling. */
+            D_8013AF8E = 2;
+            D_8013AF8E = 2;
+            D_8013AF8E = 2;
+        }
+        func_800286EC(0);
+        func_8002E540(0);
+        MemCard_ThreadRun_80141B30();
+        idx = D_800EC410.bufIdx;
+        D_800EC410.frame = D_800EC410.frame + 1;
+        func_80028F1C(&D_800EC410.db[idx].disp);
+        func_80028D50(&D_800EC410.db[D_800EC410.bufIdx]);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].ot[0xFFF]);
+    }
+    D_800EC410.gameMode = var_s2;
+    MemCard_ThreadStop_80141AE4();
+    Card_Request_80010000(9, 0);
+    return 0;
+}

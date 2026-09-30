@@ -10,7 +10,7 @@ typedef struct {
     volatile u16 unkC;
 } SPUReg;
 
-// // Player action 10: scratch 0x1F800008 = -(scratch 0x1F800000) (reverses the blocked-movement vector). Walk/run -> 0x26 on cond 21.
+// Player action 10: scratch 0x1F800008 = -(scratch 0x1F800000) (reverses the blocked-movement vector). Walk/run -> 0x26 on cond 21.
 void func_8006617C(void) {
     SPUReg *reg = (SPUReg *)0x1F800000;
     u16 v1 = reg->unk0;

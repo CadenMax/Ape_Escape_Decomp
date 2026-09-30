@@ -42,7 +42,7 @@ extern RoomModel *D_800B4E24;
 extern void RoomObj_MoveRiders_8008AB4C(Struct8008A9FC *, Vec3s16 *, s16);
 extern s16 RoomObj_AreaMask_80088ACC(Struct8008A9FC *);
 
-// // D_800B3404[10] room-object handler: carries riders by the move since last frame (x/y/z - baseX/Y/Z), copies the unk2A-2E facing to Spike while he stands on it, then syncs the model and base.
+// D_800B3404[10] room-object handler: carries riders by the move since last frame (x/y/z - baseX/Y/Z), copies the unk2A-2E facing to Spike while he stands on it, then syncs the model and base.
 s32 func_8008A9FC(Struct8008A9FC *arg0, s16 arg1) {
     Vec3s16 sp10;
 

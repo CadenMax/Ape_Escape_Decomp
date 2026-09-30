@@ -12,7 +12,7 @@ extern Player D_800EC2A0_player;
 extern void func_800A3820(void *dst, s32 val, s32 len);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// // Effects 0x105 and 0x108 at Spike's chest, slightly in front of him (dir / 12). Only caller bns func_8013E208.
+// Effects 0x105 and 0x108 at Spike's chest, slightly in front of him (dir / 12). Only caller bns func_8013E208.
 void func_8006AB70(void) {
     Vec8 sp10;
     Vec8 sp18;

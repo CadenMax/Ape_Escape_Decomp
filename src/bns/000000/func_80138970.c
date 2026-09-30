@@ -9,6 +9,7 @@ extern u8 D_800F5B63;
 extern void *func_800A3820(void *, s32, s32);
 extern void func_80138A00(void);
 
+// Command 25 (D_8013C21C[25]): copies the packet's 3 halfwords into an unused SVECTOR; only when the in-game scene D_800F5B60+3 is 7 does it call func_80138A00.
 void func_80138970(s32 arg0, u16 *arg1) {
     u8 unused[0x40];
     Vec3s sp50;

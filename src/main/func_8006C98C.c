@@ -23,7 +23,7 @@ extern void func_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void Sound_PlaySE_800878D0(s32 arg0);
 extern void Effect_SpawnZigzag_80070BD0(void *arg0, u8 arg1, s32 arg2, s32 arg3);
 
-// // Mode 12 effects keyed on flyTimer: particles around Spike (Effect_SpawnZigzag_80070BD0), SE 8 + 9 at 29, bursts and a ring at 20/18.
+// Mode 12 effects keyed on flyTimer: particles around Spike (Effect_SpawnZigzag_80070BD0), SE 8 + 9 at 29, bursts and a ring at 20/18.
 void func_8006C98C(void) {
     Vec8 v;
     s32 t;

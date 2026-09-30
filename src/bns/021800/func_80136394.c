@@ -32,6 +32,7 @@ extern Poly *D_800EC414;
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
+// Unreferenced: draws n 24x24 icons in a row, the first k with u 0x80 and the rest with u 0xA0, two-frame blink (frame & 0xF).
 s32 func_80136394(s32 x, s32 y, s32 n, s16 k) {
     s32 i;
     Poly *p;

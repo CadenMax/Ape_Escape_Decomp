@@ -7,7 +7,7 @@ typedef struct {
 
 extern Entry D_800F4F90[];
 
-// // Clears the low 5 flag bits of the 40 entries of D_800F4F90. Called by func_8006AA10 and Gadget_Switch.
+// Clears the low 5 flag bits of the 40 entries of D_800F4F90. Called by func_8006AA10 and Gadget_Switch.
 void func_8006DB28(void)
 {
     int count = 39;

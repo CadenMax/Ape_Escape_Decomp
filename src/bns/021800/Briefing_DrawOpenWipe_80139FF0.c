@@ -1,0 +1,86 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct {
+    u8 tag[3], len;
+    u8 r, g, b, code;
+    s16 x0, y0;
+    u8 u0, v0;
+    u16 clut;
+    s16 x1, y1;
+    u8 u1, v1;
+    u16 tpage;
+    s16 x2, y2;
+    u8 u2, v2;
+    u16 pad;
+    s16 x3, y3;
+    u8 u3, v3;
+    u16 pad2;
+} Poly;
+
+typedef struct {
+    u32 addr:24, len:8;
+} Tag;
+
+typedef struct {
+    Tag ot[4096];
+    u8 pad[0x78];
+} DrawBuf;
+
+typedef struct {
+    u8 pad[0x2C];
+    s16 toggle;
+} State;
+
+extern Game D_800EC410;
+extern State D_8013B9D8_textCursor;
+
+void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
+    Poly *p = D_800EC410.prim;
+    DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    Tag *ot;
+    p->len = 9;
+    p->code = 0x2D;
+    p->x0 = 192;
+    p->y0 = 128-y;
+    p->x1 = 192+x;
+    p->y1 = 128-y;
+    p->x2 = 192;
+    p->y2 = 128+y;
+    p->x3 = 192+x;
+    p->y3 = 128+y;
+    p->tpage = D_8013B9D8_textCursor.toggle ? 0x193 : 0x183;
+    p->u0 = 0;
+    p->v0 = 0;
+    p->u1 = 192;
+    p->v1 = 0;
+    p->u2 = 0;
+    p->v2 = 255;
+    p->u3 = 192;
+    p->v3 = 255;
+    ot = &buf->ot[4095];
+    addPrim24(ot, p);
+    p++;
+    p->len = 9;
+    p->code = 0x2D;
+    p->x0 = 192-x;
+    p->y0 = 128-y;
+    p->x1 = 192;
+    p->y1 = 128-y;
+    p->x2 = 192-x;
+    p->y2 = 128+y;
+    p->x3 = 192;
+    p->y3 = 128+y;
+    p->tpage = D_8013B9D8_textCursor.toggle ? 0x190 : 0x180;
+    p->u0 = 0;
+    p->v0 = 0;
+    p->u1 = 192;
+    p->v1 = 0;
+    p->u2 = 0;
+    p->v2 = 255;
+    p->u3 = 192;
+    p->v3 = 255;
+    addPrim24(ot, p);
+    p++;
+    D_800EC410.prim = p;
+}

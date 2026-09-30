@@ -20,7 +20,7 @@ typedef struct {
     s32 unk30;
 } State;
 
-extern void func_801365E8(void);
+extern void GalaxyMonkey_VSyncCallback_801365E8(void);
 extern void D_8005CF54(void);
 extern Cam D_800EC060;
 extern Game D_800EC410;
@@ -31,25 +31,25 @@ extern Unk8 D_8013EC18;
 extern void func_8002E7E0(void *);
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void Mem_Init_8008C0FC(void);
-extern void func_801378B4(void);
-extern void func_80139484(void);
-extern void func_801394C0(void);
-extern void func_801394E4(void);
-extern void func_8013A2DC(void);
+extern void GalaxyMonkey_InitStars_801378B4(void);
+extern void GalaxyMonkey_AllocShots_80139484(void);
+extern void GalaxyMonkey_ClearPlayerShots_801394C0(void);
+extern void GalaxyMonkey_ClearEnemyShots_801394E4(void);
+extern void GalaxyMonkey_ClearEnemies_8013A2DC(void);
 extern void Effects_Init_80069560(void);
 extern void func_8006AA10(void);
-extern void func_8013628C(s32, s32, s32);
+extern void GalaxyMonkey_SetupPadActuators_8013628C(s32, s32, s32);
 extern void func_8002E540(s32);
 extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_8002FB10(s32);
-extern void func_80138634(void);
+extern void GalaxyMonkey_InitAssets_80138634(void);
 extern void Sound_StopSEResetVolume_80086248(void);
-extern s32 func_80136F70(void);
-extern void func_8013DBB4(void);
-extern void func_80136744(void);
-extern void func_80138C70(void);
+extern s32 GalaxyMonkey_TitleMenu_80136F70(void);
+extern void GalaxyMonkey_HowTo_8013DBB4(void);
+extern void GalaxyMonkey_JoinScreen_80136744(void);
+extern void GalaxyMonkey_Play_80138C70(void);
 extern void func_800286EC(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void Sound_StopAndUnload_800870A8(s32);
@@ -65,18 +65,18 @@ void GalaxyMonkey_Main_80137694(void) {
     Unk8 sp10;
     s32 r;
 
-    func_8002E7E0(func_801365E8);
+    func_8002E7E0(GalaxyMonkey_VSyncCallback_801365E8);
     Gfx_InitBuffers_8005D00C();
     Mem_Init_8008C0FC();
-    func_801378B4();
-    func_80139484();
-    func_801394C0();
-    func_801394E4();
-    func_8013A2DC();
+    GalaxyMonkey_InitStars_801378B4();
+    GalaxyMonkey_AllocShots_80139484();
+    GalaxyMonkey_ClearPlayerShots_801394C0();
+    GalaxyMonkey_ClearEnemyShots_801394E4();
+    GalaxyMonkey_ClearEnemies_8013A2DC();
     Effects_Init_80069560();
     func_8006AA10();
-    func_8013628C(0, 0, 0);
-    func_8013628C(0, 1, 0x10);
+    GalaxyMonkey_SetupPadActuators_8013628C(0, 0, 0);
+    GalaxyMonkey_SetupPadActuators_8013628C(0, 1, 0x10);
     D_800EC060.unk24 = 0;
     D_800EC060.unk28 = 0x1000;
     func_8002E540(0);
@@ -86,16 +86,16 @@ void GalaxyMonkey_Main_80137694(void) {
         func_8002E540(2);
     }
     func_8002FB10(0x148);
-    func_80138634();
+    GalaxyMonkey_InitAssets_80138634();
     D_800EC410.frame = 0;
     Sound_StopSEResetVolume_80086248();
-    while ((r = func_80136F70()) >= 0) {
+    while ((r = GalaxyMonkey_TitleMenu_80136F70()) >= 0) {
         if (r == 1) {
-            func_8013DBB4();
+            GalaxyMonkey_HowTo_8013DBB4();
             continue;
         }
-        func_80136744();
-        func_80138C70();
+        GalaxyMonkey_JoinScreen_80136744();
+        GalaxyMonkey_Play_80138C70();
         switch (D_8013F420.unk22) {
         case 2:
             D_8013F420.unk2C = D_8013F420.unk28;

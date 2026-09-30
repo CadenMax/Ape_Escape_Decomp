@@ -1,9 +1,0 @@
-#include "ctx.h"
-
-extern void *Mem_Smalloc_8008C17C(int size);
-extern void *D_8013FD20[2];
-
-void func_80139484(void) {
-    D_8013FD20[0] = Mem_Smalloc_8008C17C(0x120);
-    D_8013FD20[1] = Mem_Smalloc_8008C17C(0x180);
-}

@@ -22,7 +22,7 @@ extern struct Unk800EC060 {
     u16 unk28;
 } D_800EC060;
 
-// // Fills the scratchpad colour table with one colour (arg4) for the model's colour count and sets the emit parameters (+0x3C6, +0x3C4, mode +0x3F4). Only caller Radar_UpdateGadget_80099E50.
+// Fills the scratchpad colour table with one colour (arg4) for the model's colour count and sets the emit parameters (+0x3C6, +0x3C4, mode +0x3F4). Only caller Radar_UpdateGadget_80099E50.
 void func_80020A40(Unk0 **arg0, u16 arg1, u16 arg2, u8 arg3, u32 arg4) {
     Scratch *s = (Scratch *)0x1F800000;
     s32 i;

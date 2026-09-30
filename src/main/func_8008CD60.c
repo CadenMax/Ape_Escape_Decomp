@@ -44,7 +44,7 @@ extern Unk800DF898 D_800DF898;
 extern s16 D_800B357C[][12];
 extern UV D_800B3510[];
 
-// // Draws message msg as a row of 24x24 / 16x16 glyph sprites from D_800B357C[msg] (-1 terminated) at the debug-print position. No callers.
+// Draws message msg as a row of 24x24 / 16x16 glyph sprites from D_800B357C[msg] (-1 terminated) at the debug-print position. No callers.
 void func_8008CD60(s16 msg) {
     Sprt *p;
     OTag *ot;

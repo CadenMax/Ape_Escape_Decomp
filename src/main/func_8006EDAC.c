@@ -9,7 +9,7 @@ typedef struct {
 extern Struct800F50D0 D_800F50D0[];
 extern u8 D_800B1C54;
 
-// // Clears the 8 rings of D_800F50D0 and the cursor D_800B1C54. Called by func_8006AA10.
+// Clears the 8 rings of D_800F50D0 and the cursor D_800B1C54. Called by func_8006AA10.
 void func_8006EDAC(void) {
     s32 var_v1;
     u8 *base;

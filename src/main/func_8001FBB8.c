@@ -40,7 +40,7 @@ extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_80031250(SVECTOR *, SVECTOR *, SVECTOR *);
 
-// // Smooths 12 points taken from the held gadget's model (D_800EC120[heldGadget]) over two frames with a downward bias and writes their projections into D_800E7DC0. No callers.
+// Smooths 12 points taken from the held gadget's model (D_800EC120[heldGadget]) over two frames with a downward bias and writes their projections into D_800E7DC0. No callers.
 void func_8001FBB8(void) {
     SVECTOR avg;
     SVECTOR tmp;

@@ -52,7 +52,7 @@ extern void RoomObj_MoveRiders_8008AB4C(Struct8008900C *, Vec3s16 *, s16);
 extern s16 RoomObj_AreaMask_80088ACC(Struct8008900C *);
 extern s32 RoomObj_ProbeGround_8008B484(Struct8008900C *, s16, s16, s16 *);
 
-// // D_800B3404[1] room-object handler: falls with gravity (+0x10 per frame) to RoomObj_ProbeGround; while player stateFlags & 0xF0 == 0x70 (and unk32 >= 0) it moves by the player's moveX/moveZ instead, halving the step until clear, with SE 0xAE / 0xB1 by surface every 0x18 frames.
+// D_800B3404[1] room-object handler: falls with gravity (+0x10 per frame) to RoomObj_ProbeGround; while player stateFlags & 0xF0 == 0x70 (and unk32 >= 0) it moves by the player's moveX/moveZ instead, halving the step until clear, with SE 0xAE / 0xB1 by surface every 0x18 frames.
 s32 func_8008900C(Struct8008900C *arg0, s16 arg1) {
     Vec3s16 sp10;
     s16 sp18;

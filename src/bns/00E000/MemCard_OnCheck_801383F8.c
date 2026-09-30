@@ -1,0 +1,38 @@
+#include "ctx.h"
+extern s16 D_800E3940, D_800E3944, D_8013AF8C;
+extern void MemCard_SetState_8013784C(s32,s32);
+extern void Card_Request_80010000(s32,s32);
+s32 MemCard_OnCheck_801383F8(void) {
+    switch ((s16)(D_800E3940 + 8)) {
+    case 8:
+        D_8013AF8C = 0;
+        if (D_800E3944 == 0) {
+            Card_Request_80010000(1,0);
+            break;
+        }
+        MemCard_SetState_8013784C(1,5);
+        break;
+    case 3:
+    case 4:
+        D_8013AF8C = 0;
+        MemCard_SetState_8013784C(1,2);
+        break;
+    case 0:
+        D_8013AF8C = 1;
+        MemCard_SetState_8013784C(1,2);
+        break;
+    case 1:
+        D_8013AF8C = 0;
+        MemCard_SetState_8013784C(2,0);
+        break;
+    case 6:
+    case 7:
+        D_8013AF8C = 0;
+        MemCard_SetState_8013784C(0x29,0);
+        break;
+    case 2:
+    case 5:
+    case 9: break;
+    }
+    return 0;
+}

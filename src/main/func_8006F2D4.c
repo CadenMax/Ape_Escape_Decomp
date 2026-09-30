@@ -11,7 +11,7 @@ extern u8 D_800B1C70[];
 
 void func_8006F430(Vec8 *arg0, s32 arg1, u8 *arg2, s32 arg3);
 
-// // Builds a 17-point jittered line between two points and draws it with func_8006F430. Used by stage modules.
+// Builds a 17-point jittered line between two points and draws it with func_8006F430. Used by stage modules.
 void func_8006F2D4(Vec8 *arg0, Vec8 *arg1, u16 arg2) {
     Vec8 sp[17];
     Vec8 *p;

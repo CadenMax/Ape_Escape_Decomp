@@ -7,6 +7,7 @@ typedef struct {
 
 extern u32 *D_8013BA08;
 
+// Stores the 0x80154000 file's section at word 13 in D_8013BA08; nothing else in the module reads it.
 void func_80138118(void) {
     Struct80154000 *p = (Struct80154000 *)0x80154000;
     D_8013BA08 = (u32 *)((u32)p + (p->unk34 << 2));

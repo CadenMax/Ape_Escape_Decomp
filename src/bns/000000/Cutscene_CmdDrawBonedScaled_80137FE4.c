@@ -1,0 +1,44 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Struct80137FE4Arg0;
+
+typedef struct {
+    void *unk0;
+    void *unk4;
+} Struct8013C5C0;
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} Struct8013C5C8;
+
+extern Game D_800EC410;
+extern Struct8013C5C0 D_8013C5C0;
+extern Struct8013C5C8 D_8013C5C8;
+extern u8 D_800E7DC0[];
+
+extern s32 Cutscene_GetObject_80139950(s32);
+extern void Cutscene_SetBoneMatrices_801397B8(void *, s32, s32);
+extern void Cutscene_DrawModel_8013BA20(void *, void *, s32, void *);
+
+void Cutscene_CmdDrawBonedScaled_80137FE4(Struct80137FE4Arg0 *arg0, void *arg1) {
+    s32 temp;
+
+    temp = Cutscene_GetObject_80139950(arg0->unk3);
+    D_8013C5C0.unk0 = (void *)Cutscene_CmdDrawBonedScaled_80137FE4;
+    D_8013C5C0.unk4 = arg1;
+    Cutscene_SetBoneMatrices_801397B8(arg1, temp, 1);
+    D_8013C5C8.unk0 = 0;
+    D_8013C5C8.unk2 = 0;
+    D_8013C5C8.unk4 = 2;
+    D_8013C5C8.unk6 = 0;
+    Cutscene_DrawModel_8013BA20(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, temp, &D_8013C5C8);
+}

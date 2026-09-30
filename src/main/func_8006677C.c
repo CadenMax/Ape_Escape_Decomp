@@ -3,7 +3,7 @@
 
 extern Player D_800EC2A0_player;
 
-// // Player action 17: velY = -unk118 / 2 (a bounce at half speed).
+// Player action 17: velY = -unk118 / 2 (a bounce at half speed).
 void func_8006677C(void) {
     D_800EC2A0_player.velY = -D_800EC2A0_player.unk118 / 2;
 }

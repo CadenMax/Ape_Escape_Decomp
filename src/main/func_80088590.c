@@ -16,7 +16,7 @@ extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void func_800A3800(char *, s16);
 extern char D_800A635C[];
 
-// // Plays SE id with Sound_PlayLooped, then claims a second loop-table slot for the same id and handle; stage-module callers only.
+// Plays SE id with Sound_PlayLooped, then claims a second loop-table slot for the same id and handle; stage-module callers only.
 s32 func_80088590(s16 arg0, s16 arg1) {
     s32 idx;
     UnkStruct8008850C *p;

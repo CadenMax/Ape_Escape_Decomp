@@ -13,7 +13,7 @@ extern s8 D_8013B48C_levelNameIndex[];
 extern u8 D_8013AF50_levelNames[];
 extern u8 D_800F4518[];
 
-extern void func_80136A1C(void);
+extern void Briefing_Intro_80136A1C(void);
 extern s32 Save_ProgressByte_8009648C(s32);
 extern void func_80028870(void *, s32, s32, s32);
 extern void func_800286EC(s32);
@@ -27,7 +27,7 @@ extern void func_8002E540(s32);
 // Seen in PCSX-Redux: 0xA "This stage has been COMPLETED" with monkeys and coin
 // counts, 0x12 "TIME ATTACK! Capture N monkeys, Beat the best time", and mode 8
 // after the NEW GAME intro (room 1). Mode 8 (first visit) first runs
-// func_80136A1C, then carries on as 0xA. Next mode: 0x12 -> 0x13 (time attack
+// Briefing_Intro_80136A1C, then carries on as 0xA. Next mode: 0x12 -> 0x13 (time attack
 // play), 0x17 -> 0x18 (Buzz Attack race), otherwise 0xB (normal play).
 s32 Briefing_Main_8013683C(void) {
     Buf8 sp10;
@@ -39,7 +39,7 @@ s32 Briefing_Main_8013683C(void) {
     sp10 = D_8013AE30;
     D_8013AEE0 = 0;
     if (D_800EC410.gameMode == 8) {
-        func_80136A1C(); // first visit only: an extra screen before the briefing
+        Briefing_Intro_80136A1C(); // first visit only: an extra screen before the briefing
         D_800EC410.gameMode = 0xA;
         D_8013AEE0 = 0;
         D_8013BA20 = 0;

@@ -1,0 +1,13 @@
+#include "ctx.h"
+#include "pad.h"
+
+
+extern s16 D_8013AF8E;
+extern Pad D_800E53E0;
+
+s32 MemCard_CancelPressed_8013A454(void) {
+    if (D_8013AF8E != 1) {
+        return 0;
+    }
+    return (D_800E53E0.changed & D_800E53E0.held & 0x90) != 0;
+}

@@ -29,7 +29,7 @@ extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
 
-// // Gimmick update: lowers the box and model below baseY by the sum of two linked entries' count, with a looping SE 0x7F while that sum is > 0 and the surface SE when it returns to 0; hides the model past sizeY.
+// Gimmick update: lowers the box and model below baseY by the sum of two linked entries' count, with a looping SE 0x7F while that sum is > 0 and the surface SE when it returns to 0; hides the model past sizeY.
 s32 func_8008F61C(Arg8F61C *arg0) {
     RoomObj *ent;
     SpawnEntry *item;

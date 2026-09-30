@@ -46,7 +46,7 @@ extern void func_8006FA70(Eff *);
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 
-// // Updates the D_800BAFC0 entries (countdowns, optional followed object at +0x50) and draws them with func_8006FA70. Called by func_8006AA58.
+// Updates the D_800BAFC0 entries (countdowns, optional followed object at +0x50) and draws them with func_8006FA70. Called by func_8006AA58.
 void func_8006FF48(void) {
     s32 i;
     Eff *p;

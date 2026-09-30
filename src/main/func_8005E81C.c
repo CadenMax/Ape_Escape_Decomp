@@ -23,7 +23,7 @@ extern void func_800289F8(Rect8 *rect, u16 *buf);
 extern void func_80028998(Rect8 *rect, u16 *buf);
 extern void func_800286EC(s32 arg0);
 
-// // Room_Enter: reads a VRAM rect and writes 7 copies faded toward `col` in 1/8 steps at 0x240+, remembering the rect in D_800B9990[idx]. func_8005EAE0 draws them.
+// Room_Enter: reads a VRAM rect and writes 7 copies faded toward `col` in 1/8 steps at 0x240+, remembering the rect in D_800B9990[idx]. func_8005EAE0 draws them.
 void func_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
     Rect8 sp10;
     u16 *src;

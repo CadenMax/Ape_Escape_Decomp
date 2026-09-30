@@ -4,7 +4,7 @@
 extern Player D_800EC2A0_player;
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
-// // Player condition 20: on the ground and the ground height one velY step ahead is above posY + 3 * velY / 4096. Not used by the lists in the player data.
+// Player condition 20: on the ground and the ground height one velY step ahead is above posY + 3 * velY / 4096. Not used by the lists in the player data.
 s32 func_80065378(void) {
     s32 ret;
     s16 temp;

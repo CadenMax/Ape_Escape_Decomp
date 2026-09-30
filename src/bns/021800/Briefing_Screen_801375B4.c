@@ -89,8 +89,8 @@ extern void Load_StartList_80011194(void *);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
-extern s32 func_80137C88(void);
-extern void func_8013A82C(void);
+extern s32 Briefing_ScreenUpdate_80137C88(void);
+extern void Briefing_InitTunnelMesh_8013A82C(void);
 extern s32 Room_Level_80010CC0(u16);
 extern s32 Save_LevelStatus_80096660(s32);
 extern Range *TimeAttack_RankTimes_80097F40(s32);
@@ -108,7 +108,7 @@ extern void func_800965BC(u16);
 // mode; PCSX-Redux showed "This stage has been COMPLETED" with monkey and coin
 // counts (mode 0xA), "TIME ATTACK! Capture N monkeys, Beat the best time"
 // (0x12) and "-RULE- First to goal wins." (race). Per-frame work is
-// func_80137C88.
+// Briefing_ScreenUpdate_80137C88.
 s32 Briefing_Screen_801375B4(void) {
     Unk8 sp10;
     s32 k;
@@ -129,7 +129,7 @@ s32 Briefing_Screen_801375B4(void) {
     D_800EC060.unk2C = 0x1000;
     func_800286EC(0);
     Mem_Init_8008C0FC();
-    func_8013A82C();
+    Briefing_InitTunnelMesh_8013A82C();
     switch (D_800EC410.room) {
     case 0x13:
     case 0x24:
@@ -196,7 +196,7 @@ s32 Briefing_Screen_801375B4(void) {
         D_800EC410.frame++;
         DebugText_Reset_8008C470();
         func_80067C68(0);
-        if (func_80137C88() < 0) {
+        if (Briefing_ScreenUpdate_80137C88() < 0) {
             break;
         }
         func_800286EC(0);

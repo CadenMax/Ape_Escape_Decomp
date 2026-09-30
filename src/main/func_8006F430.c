@@ -55,7 +55,7 @@ extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 
-// // Draws a textured strip through n projected points. Called by func_8006F2D4 and stage modules.
+// Draws a textured strip through n projected points. Called by func_8006F2D4 and stage modules.
 void func_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     Scr *scr = (Scr *)0x1F800000;
     s32 prev;

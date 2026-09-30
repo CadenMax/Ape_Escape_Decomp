@@ -45,7 +45,7 @@ extern void Player_SplashOut_8006B9B0(void);
 extern void func_8006EF68(void *);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 
-// // Per-frame water splashes: on entering a zone of kind 1 falling fast (|moveY| > 0x10) with the ground 0x31-0x8F below, effect 0x101 at the surface and SE 0x9D; also calls Player_SplashOut.
+// Per-frame water splashes: on entering a zone of kind 1 falling fast (|moveY| > 0x10) with the ground 0x31-0x8F below, effect 0x101 at the surface and SE 0x9D; also calls Player_SplashOut.
 void func_8006BA8C(void) {
     UnkStruct1F8003D4 *p = (UnkStruct1F8003D4 *)0x1F8003D4;
     Vec8 sp18;

@@ -16,7 +16,7 @@ extern s32 Monkey_IsIdleOrLooking_80033B30(void);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void func_8006AC50(SVECTOR *, s32, s32);
 
-// // Updates unk14C from func_80039BB0 (unk150 = 10 on change) and calls func_8006AC50 with level 0/1/2 and a flash flag at head height (bone D_800F47F0[6] + 100, or pos for LOD 3+); from Monkey_Draw.
+// Updates unk14C from func_80039BB0 (unk150 = 10 on change) and calls func_8006AC50 with level 0/1/2 and a flash flag at head height (bone D_800F47F0[6] + 100, or pos for LOD 3+); from Monkey_Draw.
 void func_80039C58(void) {
     SVECTOR v;
     s32 r;

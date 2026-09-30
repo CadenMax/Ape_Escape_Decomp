@@ -4,7 +4,7 @@
 extern Game D_800EC410;
 extern u8 D_800A85FC[];
 
-// // 1 when exitReason != 0xB and both room arg0 and room arg1 are in the 0xFF-terminated list D_800A85FC; callers then load the room's alternate file (entry +8 instead of +0).
+// 1 when exitReason != 0xB and both room arg0 and room arg1 are in the 0xFF-terminated list D_800A85FC; callers then load the room's alternate file (entry +8 instead of +0).
 s32 func_800115F4(s16 arg0, s16 arg1) {
     s32 count;
     s32 i;

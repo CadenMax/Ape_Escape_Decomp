@@ -25,11 +25,11 @@ extern void func_800284E4(s32);
 extern void func_80028870(GRECT *, s32, s32, s32);
 extern void func_800286EC(s32);
 extern void func_80136920(void);
-extern s32 func_80136428(void);
+extern s32 Boot_InitDisplay_80136428(void);
 extern void Sound_StopSEResetVolume_80086248(void);
-extern s32 func_801362A8(void);
-extern s32 func_80136538(void);
-extern s32 func_801366FC(void);
+extern s32 Boot_ShowScreen1_801362A8(void);
+extern s32 Boot_ShowScreen2_80136538(void);
+extern s32 Boot_ShowPadNotice_801366FC(void);
 extern void Sound_StopAndUnload_800870A8(s32);
 extern void func_80028900(GRECT *, s32, s32, s32);
 extern void Gfx_InitBuffers_8005D00C(void);
@@ -38,9 +38,9 @@ extern void func_80028D50(void *);
 extern void Load_StartTable_80011104(s32, s32);
 
 // Boot sequence, game mode 0 (module bns.007000). Waits 240 VSyncs, then runs
-// func_801362A8 and func_80136538 (each starts stream 0 / 6 with
-// Load_StartTable_80011104 and waits on it; probably the logo movies, unverified), then
-// func_801366FC only when the pad's type nibble is not 7 (7 = analog), then
+// Boot_ShowScreen1_801362A8 and Boot_ShowScreen2_80136538 (each starts stream 0 / 6 with
+// Load_StartTable_80011104 and waits on it; both are still images, TIM lists from HED files 0x11 / 0x12), then
+// Boot_ShowPadNotice_801366FC only when the pad's type nibble is not 7 (7 = analog), then
 // sets mode 0x1A (opening cutscene).
 s32 Boot_Main_80136000(void) {
     GRECT r;
@@ -79,16 +79,16 @@ s32 Boot_Main_80136000(void) {
     r.y = 0;
     r.w = 0x280;
     r.h = 0x200;
-    func_80136428();
+    Boot_InitDisplay_80136428();
     Sound_StopSEResetVolume_80086248();
-    if (func_801362A8() < 0) {
+    if (Boot_ShowScreen1_801362A8() < 0) {
         return 0;
     }
-    if (func_80136538() < 0) {
+    if (Boot_ShowScreen2_80136538() < 0) {
         return 0;
     }
     if (D_800E5390.b0 != 0 || (D_800E5390.b1 >> 4) != 7) {
-        if (func_801366FC() < 0) {
+        if (Boot_ShowPadNotice_801366FC() < 0) {
             return 0;
         }
     }

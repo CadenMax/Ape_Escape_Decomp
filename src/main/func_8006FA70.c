@@ -65,7 +65,7 @@ extern void func_8002FB50(MATRIX *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
-// // Draws a textured ring (rotated by its angle) around a centre. Called by func_8006FF48 and bns func_8013D860.
+// Draws a textured ring (rotated by its angle) around a centre. Called by func_8006FF48 and bns func_8013D860.
 void func_8006FA70(Ring *t) {
     Scr *scr = (Scr *)0x1F800000;
     s16 cx, cy;

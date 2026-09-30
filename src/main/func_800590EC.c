@@ -22,7 +22,7 @@ extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// // Draws a flat semi-transparent red quad (POLY_F4 code 0x29, colour 0xFF) 2*w wide and h tall standing on pos, oriented by D_800EC3F0 and the view matrix. Only stage modules call it (bns 033000, 04B800, 06B800).
+// Draws a flat semi-transparent red quad (POLY_F4 code 0x29, colour 0xFF) 2*w wide and h tall standing on pos, oriented by D_800EC3F0 and the view matrix. Only stage modules call it (bns 033000, 04B800, 06B800).
 void func_800590EC(VECTOR *pos, s32 w, s32 h) {
     SVECTOR v[4];
     u32 sxy[4];

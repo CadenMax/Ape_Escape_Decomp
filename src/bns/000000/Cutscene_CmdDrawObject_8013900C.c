@@ -1,0 +1,71 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct Struct8013C5C8 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} Struct8013C5C8;
+
+typedef struct Struct8013C5C0 {
+    void *unk0;
+    void *unk4;
+} Struct8013C5C0;
+
+typedef struct StructArg0 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} StructArg0;
+
+typedef struct StructInner {
+    s16 unk0;
+    u16 unk2;
+} StructInner;
+
+typedef struct Struct800EC060 {
+    u8 pad0[0x20];
+    u8 unk20;
+    u8 unk21;
+    u8 unk22;
+} Struct800EC060;
+
+extern MATRIX D_800E7980_viewMatrix;
+extern MATRIX D_800E7DC0;
+extern Struct8013C5C0 D_8013C5C0;
+extern Struct8013C5C8 D_8013C5C8;
+extern Game D_800EC410;
+extern Struct800EC060 D_800EC060;
+
+extern StructInner **Cutscene_GetObject_80139950(s32);
+extern s32 Cutscene_GetObjectFlags_80139E64(s32);
+extern void Cutscene_BuildMatrix_801396E4(MATRIX *, s16 *, s32);
+extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void RoomModel_Project_8001610C(StructInner **, MATRIX *, MATRIX *);
+extern void func_80031600(s32, s32, s32);
+extern void Cutscene_DrawModel_8013BA20(void *, MATRIX *, StructInner **, Struct8013C5C8 *);
+
+void Cutscene_CmdDrawObject_8013900C(StructArg0 *arg0, s16 *arg1) {
+    MATRIX sp10;
+    StructInner **temp;
+
+    temp = Cutscene_GetObject_80139950(arg0->unk3);
+    D_8013C5C0.unk0 = (void *)Cutscene_CmdDrawObject_8013900C;
+    D_8013C5C0.unk4 = arg1;
+    Cutscene_BuildMatrix_801396E4(&sp10, arg1, 0);
+    func_8002FF70(&D_800E7980_viewMatrix, &sp10, &sp10);
+    RoomModel_Project_8001610C(temp, &sp10, &D_800E7DC0);
+    D_8013C5C8.unk0 = 0;
+    D_8013C5C8.unk2 = 0;
+    D_8013C5C8.unk4 = 0;
+    D_8013C5C8.unk6 = 0;
+    if (Cutscene_GetObjectFlags_80139E64(arg0->unk3) & 1) {
+        func_80031600(0xFF, 0xFF, 0xFF);
+        Cutscene_DrawModel_8013BA20(&D_800EC410.db[D_800EC410.bufIdx].ot[((*temp)->unk2 & 0xF) * 4], &D_800E7DC0, temp, &D_8013C5C8);
+        func_80031600(D_800EC060.unk20, D_800EC060.unk21, D_800EC060.unk22);
+    } else {
+        Cutscene_DrawModel_8013BA20(&D_800EC410.db[D_800EC410.bufIdx].ot[((*temp)->unk2 & 0xF) * 4], &D_800E7DC0, temp, &D_8013C5C8);
+    }
+}

@@ -52,7 +52,7 @@ extern void func_8006F430(SVECTOR *, s32, u8 *, s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// // With the RC Car in hand (heldGadget 7) and not in mode 0xA, draws the particles in its emitter list as camera-facing quads. Called by RCCar_Draw.
+// With the RC Car in hand (heldGadget 7) and not in mode 0xA, draws the particles in its emitter list as camera-facing quads. Called by RCCar_Draw.
 void func_8006D0A4(void) {
     SVECTOR v[2];
     Scr *scr = (Scr *)0x1F800000;

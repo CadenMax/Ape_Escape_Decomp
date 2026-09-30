@@ -38,7 +38,7 @@ extern void Camera_MoveCurrent_800476B0(s16, s16, s16);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Player_SetState_80064268(s32);
 
-// // D_800B3404[9] room-object handler: while Spike (or the RC car) is inside the box, moves him by (unk2A, unk2C, unk2E) * unk1C per frame; sub-kind 0x300 adds to his move vector, 0x800 calls the stage module's func_8013FC18.
+// D_800B3404[9] room-object handler: while Spike (or the RC car) is inside the box, moves him by (unk2A, unk2C, unk2E) * unk1C per frame; sub-kind 0x300 adds to his move vector, 0x800 calls the stage module's func_8013FC18.
 s32 func_8008A590(Thing *a) {
     Player *p;
     RCCar *q;

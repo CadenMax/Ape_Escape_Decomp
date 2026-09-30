@@ -6,7 +6,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern void Monkey_RestartAnim_800331D0(s32);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 
-// // Starts action 0x17 and queues voice 0x46 after 30 frames (9% of calm decisions).
+// Starts action 0x17 and queues voice 0x46 after 30 frames (9% of calm decisions).
 void func_8003643C(void) {
     Monkey *p = D_800B4DC8_curMonkey;
 

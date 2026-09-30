@@ -12,7 +12,7 @@ typedef struct {
 extern D_800BAE38_t D_800BAE38;
 extern s32 D_800BAE30;
 
-// // Clears the water-splash state D_800BAE38 and D_800BAE30. Called by Effects_Init.
+// Clears the water-splash state D_800BAE38 and D_800BAE30. Called by Effects_Init.
 void func_8006B83C(void) {
     D_800BAE38.unk0 = 0;
     D_800BAE38.unk1 = 0;

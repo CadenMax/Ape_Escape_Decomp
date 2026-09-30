@@ -1,3 +1,3 @@
 /* func_800143D0 - verified byte-identical */
-// // Empty; called once from Game_Main_8005BDE0.
+// Empty; called once from Game_Main_8005BDE0.
 void func_800143D0(void) {}

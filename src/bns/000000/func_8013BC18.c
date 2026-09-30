@@ -15,6 +15,7 @@ extern void func_8002B400(u8 *, s32);
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
+// No caller: SetDrawMove of the six 64-wide rects D_8013C820 into draw-area columns i * 64 (y = draw offset), then SetDrawStp(1).
 void func_8013BC18(void) {
     u8 *prim;
     Rect r;

@@ -5,7 +5,7 @@ extern Game D_800EC410;
 extern u16 D_800AE9D2;
 extern u8 D_800B2970;
 
-// // Item-drop reroll for rolled kind 2: returns 5 while D_800B2970 is nonzero (it is set to 9 on a fresh roll and Items_Drop counts it down); on a fresh roll returns 5 with a chance that grows with D_800EC410.lives (capped at 10), else 2.
+// Item-drop reroll for rolled kind 2: returns 5 while D_800B2970 is nonzero (it is set to 9 on a fresh roll and Items_Drop counts it down); on a fresh roll returns 5 with a chance that grows with D_800EC410.lives (capped at 10), else 2.
 s32 func_80083860(void) {
     s32 ret;
     u16 rnd;

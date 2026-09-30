@@ -17,7 +17,7 @@ typedef struct {
 extern Game D_800EC410;
 extern void func_8002B3A0(void *, Rect *, s32, s32);
 
-// // Copies the 16x64 VRAM rect at x 0x3D0 + index * 16 to (0x3C0, 0) through the OT. Called by func_80067B50 and Briefing_Screen.
+// Copies the 16x64 VRAM rect at x 0x3D0 + index * 16 to (0x3C0, 0) through the OT. Called by func_80067B50 and Briefing_Screen.
 void func_80067C68(s32 index) {
     u8 *p = D_800EC410.prim;
     Rect rect;

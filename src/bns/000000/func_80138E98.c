@@ -25,25 +25,26 @@ extern Struct8013C5C8 D_8013C5C8;
 extern u8 D_800E7DC0[];
 extern Game D_800EC410;
 
-extern s32 func_80139950(s32);
-extern void func_801397B8(void *, s32, s32);
-extern void func_8013BA20(void *, void *, s32, void *);
-extern void func_80137FE4(void);
+extern s32 Cutscene_GetObject_80139950(s32);
+extern void Cutscene_SetBoneMatrices_801397B8(void *, s32, s32);
+extern void Cutscene_DrawModel_8013BA20(void *, void *, s32, void *);
+extern void Cutscene_CmdDrawBonedScaled_80137FE4(void);
 
+// Command 32: command 5 (bones without scale) with packet halfword 0 x 64 as the second draw parameter (D_8013C5C8+2 -> scratchpad +0x3C4); records Cutscene_CmdDrawBonedScaled in D_8013C5C0.
 void func_80138E98(Struct80138E98 *arg0, u16 *arg1) {
     s32 temp;
     void *p;
     s32 v;
 
     p = (void *)&arg1[2];
-    temp = func_80139950(arg0->unk3);
-    D_8013C5C0.unk0 = (void *)func_80137FE4;
+    temp = Cutscene_GetObject_80139950(arg0->unk3);
+    D_8013C5C0.unk0 = (void *)Cutscene_CmdDrawBonedScaled_80137FE4;
     D_8013C5C0.unk4 = p;
-    func_801397B8(p, temp, 0);
+    Cutscene_SetBoneMatrices_801397B8(p, temp, 0);
     D_8013C5C8.unk0 = 0;
     v = arg1[0];
     D_8013C5C8.unk4 = 2;
     D_8013C5C8.unk6 = 0;
     D_8013C5C8.unk2 = v << 6;
-    func_8013BA20(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, temp, &D_8013C5C8);
+    Cutscene_DrawModel_8013BA20(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, temp, &D_8013C5C8);
 }

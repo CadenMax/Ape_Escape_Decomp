@@ -3,7 +3,7 @@
 
 extern Monkey *D_800B4DC8_curMonkey;
 
-// // Cone angle from targetDist for rooms 0x29/0x43/0x35: 50 below 800, 0 above 2000, linear in between.
+// Cone angle from targetDist for rooms 0x29/0x43/0x35: 50 below 800, 0 above 2000, linear in between.
 s32 func_80037D8C(void) {
     s32 value = D_800B4DC8_curMonkey->targetDist;
 

@@ -31,6 +31,7 @@ extern s16 D_8013B4C8;
 extern s16 D_8013B4C6;
 extern u16 D_8013B4C0[];
 extern u16 D_800AE9D0;
+// Unreferenced: blinks a 56x13 sprite at one of three random rows (y 0x3C + 40*i), re-picked every 20-220 frames.
 s32 func_80138370(void) {
     u8 *p;
     s32 k;

@@ -20,7 +20,7 @@ extern void func_8006EF68(Vec3h *arg0);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// // Ridden stage object (kind 2, the boat): rings behind it every other frame (func_8006EF68) and paddle splashes (effect 0x10F) when its unk8C/unk8D bits 0x10 are set. Called by the kind-2 modules.
+// Ridden stage object (kind 2, the boat): rings behind it every other frame (func_8006EF68) and paddle splashes (effect 0x10F) when its unk8C/unk8D bits 0x10 are set. Called by the kind-2 modules.
 void func_8006C018(void) {
     Vec3h sp18;
     StageObj *p;

@@ -3,7 +3,7 @@
 
 extern Monkey *D_800B4DC8_curMonkey;
 
-// // Cone angle from targetDist: 0x2AA (60 deg) below 260, 0 above 3000, linear in between; used by routing to avoid links toward the target.
+// Cone angle from targetDist: 0x2AA (60 deg) below 260, 0 above 3000, linear in between; used by routing to avoid links toward the target.
 s32 func_80037E0C(void) {
     s32 t;
     s32 min;

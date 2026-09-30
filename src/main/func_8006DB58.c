@@ -72,7 +72,7 @@ extern s32 func_8002FB70(s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// // Updates and draws the D_800F4F90 particles. Called by func_8006AA58.
+// Updates and draws the D_800F4F90 particles. Called by func_8006AA58.
 void func_8006DB58(void) {
     Scr *scr = (Scr *)0x1F800000;
     Part *p;

@@ -15,7 +15,7 @@ extern void func_800A3820(void *a0, s32 a1, s32 a2);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// // Air-jump burst: emitter D_800B1F54 moving with Spike plus effects 4 and 3 at his chest. Called by PlayerCond_AirJumpPressed when it fires.
+// Air-jump burst: emitter D_800B1F54 moving with Spike plus effects 4 and 3 at his chest. Called by PlayerCond_AirJumpPressed when it fires.
 void func_8006C5EC(void) {
     Vec8 sp18;
     Vec8 sp20;

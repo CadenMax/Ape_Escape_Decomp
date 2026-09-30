@@ -1,0 +1,46 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct {
+    u8 tag[3], len;
+    u32 color;
+    s16 x, y;
+} Dot;
+
+typedef struct {
+    u32 addr:24, len:8;
+} Tag;
+
+typedef struct {
+    Tag ot[4096];
+    u8 pad[0x78];
+} DrawBuf;
+
+extern Game D_800EC410;
+extern Dot *D_800EC414;
+
+// Draws 300 white dots at pseudo-random screen positions (a starfield or
+// noise effect). Nothing in this module calls it.
+void LevelSelect_DrawDots_80138848(void) {
+    s32 state = 0, i = 0;
+    Dot *p = D_800EC410.prim;
+    DrawBuf *buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    Tag *ot = &buf->ot[4095];
+
+    do {
+        s32 x;
+
+        state = (state * 87 + 1) & 511;
+        x = state;
+        state = (state * 87 + 1) & 511;
+        p->color = 0xFFFFFF;
+        p->len = 2;
+        ((u8 *)&p->color)[3] = 0x68;
+        p->x = x;
+        p->y = state;
+        addPrim24(ot, p);
+        p++;
+        i++;
+    } while (i < 300);
+    D_800EC414 = p;
+}

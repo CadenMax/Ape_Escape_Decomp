@@ -1,0 +1,32 @@
+#include "ctx.h"
+extern s16 D_800E3940, D_800E3944, D_8013F2B4;
+extern void MemCard_PocketCheckType_8013E0B8(void);
+extern void MemCard_PocketSetState_8013CD3C(s32,s32);
+extern void Card_Request_80010000(s32,s32);
+s32 MemCard_PocketOnTransferCheck_8013D94C(void) {
+    switch ((s16)(D_800E3940 + 8)) {
+    case 8:
+        if (D_800E3944 == 0xA) {
+            Card_Request_80010000(0xC,0);
+            break;
+        }
+        MemCard_PocketCheckType_8013E0B8();
+        if (D_8013F2B4 != 0) { MemCard_PocketSetState_8013CD3C(0x24,0); break; }
+        MemCard_PocketSetState_8013CD3C(0x1D,0);
+        break;
+    case 1: MemCard_PocketSetState_8013CD3C(0x12,0); break;
+    case 0:
+    case 3:
+        MemCard_PocketCheckType_8013E0B8();
+        if (D_8013F2B4 != 0) { MemCard_PocketSetState_8013CD3C(0x24,0); break; }
+        MemCard_PocketSetState_8013CD3C(0x1E,0);
+        break;
+    case 6:
+    case 7: MemCard_PocketSetState_8013CD3C(0x29,0); break;
+    case 2:
+    case 4:
+    case 5:
+    case 9: break;
+    }
+    return 0;
+}

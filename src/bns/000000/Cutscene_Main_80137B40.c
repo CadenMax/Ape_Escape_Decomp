@@ -4,7 +4,7 @@
 extern Game D_800EC410;
 
 extern void func_8002E540(s32);
-extern void func_80136074(s32);
+extern void Cutscene_PlayScene_80136074(s32);
 extern void Load_StartTable_80011104(s32, s32);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
@@ -12,14 +12,14 @@ extern void func_80096620(s32);
 extern void Save_SetProgressByte_80096440(s32, s32);
 
 // Story cutscenes (mode 0x1A; module bns.000000). Plays scene D_800EC410+0x8162
-// with func_80136074, then routes by scene: 0 -> mode 8 room 1 (NEW GAME
+// with Cutscene_PlayScene_80136074, then routes by scene: 0 -> mode 8 room 1 (NEW GAME
 // intro, then the Ancient Plain briefing; checked in PCSX-Redux), 1 / 5 ->
 // Time Station, 2 -> title (set by the boot sequence), 3 -> play room 0x4E,
 // 4 -> mode 0x1D, 6 -> mode 0x23 (memory card), 7 -> mode 0xA room 6 (Jungle
 // River), 8 -> play room 0x56.
 s32 Cutscene_Main_80137B40(void) {
     func_8002E540(2);
-    func_80136074(D_800EC410.cutscene);
+    Cutscene_PlayScene_80136074(D_800EC410.cutscene);
     Load_StartTable_80011104(0, 0xC);
     for (;;) {
         if (Load_Poll_800116C0() != 0) {

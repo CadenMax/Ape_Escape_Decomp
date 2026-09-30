@@ -82,9 +82,9 @@ extern void func_800286EC(s32);
 extern void Load_StartList_80011194(void *);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
-extern s32 func_80136954(void);
+extern s32 NewGadget_Update_80136954(void);
 extern void func_8002E540(s32);
-extern void func_80137CD0(void);
+extern void NewGadget_AddDrawStp_80137CD0(void);
 extern void func_80028F1C(void *);
 extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
@@ -187,7 +187,7 @@ s32 NewGadget_Main_80136208(void) {
         D_800EC410.frame++;
         Gfx_SwapBuffers_8005DF78();
         D_80138CE0.unk8 = (u8 *)&D_800EC410 + D_800EC410.bufIdx * sizeof(DrawBuffer) + 0x4080;
-        if (func_80136954() < 0) {
+        if (NewGadget_Update_80136954() < 0) {
             break;
         }
         func_800286EC(0);
@@ -196,7 +196,7 @@ s32 NewGadget_Main_80136208(void) {
         case 1:
             k = D_80138CE0.unk28;
             if (k == 0) {
-                func_80137CD0();
+                NewGadget_AddDrawStp_80137CD0();
                 func_80028F1C(&D_800EC410.db[D_800EC410.bufIdx].disp);
                 func_80028D50(&D_800EC410.db[D_800EC410.bufIdx].draw);
                 D_80138CE0.unk28 = 1;

@@ -20,7 +20,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern s32 func_80033C20(void);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// // Every 3rd frame spawns effect 9 at the feet (pos, y-0x20) while the param set's Speed2 is non-zero, except in actions 0x1A/0x35/0xC/0x24; called on jump/run starts and in running actions 3/8.
+// Every 3rd frame spawns effect 9 at the feet (pos, y-0x20) while the param set's Speed2 is non-zero, except in actions 0x1A/0x35/0xC/0x24; called on jump/run starts and in running actions 3/8.
 void func_80038F20(void) {
     Vec3s16 sp10;
     Monkey *p;

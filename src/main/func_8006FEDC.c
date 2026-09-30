@@ -15,7 +15,7 @@ typedef struct UnkStruct800BAFC0 {
 extern u8 D_800B1CB0;
 extern UnkStruct800BAFC0 D_800BAFC0[];
 
-// // Returns the next D_800BAFC0 slot (16-slot ring) after resetting it. Called by func_80070190.
+// Returns the next D_800BAFC0 slot (16-slot ring) after resetting it. Called by func_80070190.
 UnkStruct800BAFC0 *func_8006FEDC(void) {
     UnkStruct800BAFC0 *ptr;
 

@@ -12,7 +12,7 @@ extern Player D_800EC2A0_player;
 
 extern void func_80066088(u32 arg0);
 
-// // Player action 32: unk74 = the right stick's world direction turned 90 degrees the other way (z, -x), then action 38.
+// Player action 32: unk74 = the right stick's world direction turned 90 degrees the other way (z, -x), then action 38.
 void func_8006669C(void) {
     u32 t;
     D_800EC2A0_player.unk74.vy = 0;

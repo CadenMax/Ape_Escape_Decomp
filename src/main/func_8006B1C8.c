@@ -19,7 +19,7 @@ extern u8 D_800B1974[];
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 
-// // While D_800BAE28.unk8 counts down (set to 0x10F by func_8006B37C), spawns rising effects 5 / 0x2B and two func_800702E4 emitters at D_800BAE28.
+// While D_800BAE28.unk8 counts down (set to 0x10F by func_8006B37C), spawns rising effects 5 / 0x2B and two func_800702E4 emitters at D_800BAE28.
 void func_8006B1C8(void) {
     Vec4h sp18;
 

@@ -22,7 +22,7 @@ typedef struct {
 extern Struct800EC060 D_800EC060;
 extern void func_80031650(u8 arg0, u8 arg1, u8 arg2);
 
-// // Room_Enter helper: passes D_800EC060 bytes +0x1C..+0x1E to func_80031650 and copies its +0x24/+0x28 halfwords to scratchpad 0x1F8003C0/0x1F8003C2 (0x1F8003C4/C6 zeroed).
+// Room_Enter helper: passes D_800EC060 bytes +0x1C..+0x1E to func_80031650 and copies its +0x24/+0x28 halfwords to scratchpad 0x1F8003C0/0x1F8003C2 (0x1F8003C4/C6 zeroed).
 void func_80032418(void) {
     u16 t0;
     u16 t1;

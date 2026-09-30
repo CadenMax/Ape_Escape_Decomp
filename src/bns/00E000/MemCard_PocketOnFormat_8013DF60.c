@@ -1,0 +1,67 @@
+#include "ctx.h"
+
+typedef struct Unk8013E034 {
+    u8 unk00[0x70];
+    u8 unk70;
+    u8 unk71[0xC];
+    u8 unk7D;
+} Unk8013E034;
+
+extern s16 D_8013F2BC;
+extern s16 D_8013F2B4;
+extern s16 D_800E3940;
+
+extern void Card_Request_80010000(s32, s32);
+extern void MemCard_PocketSetState_8013CD3C(s32, s32);
+extern void MemCard_SetState_8013784C(s32, s16);
+extern void MemCard_PocketCheckType_8013E0B8(void);
+extern s32 MemCard_PocketAppRunning_8013E134(void);
+extern void MemCard_PocketShowTransfer_8013E1A8(s32);
+extern void MemCard_PocketHideTransfer_8013E24C(s32);
+
+s32 MemCard_PocketOnFormat_8013DF60(Unk8013E034 *arg0) {
+    D_8013F2BC = D_8013F2BC + 1;
+    if (D_8013F2BC < 3) {
+        return 0;
+    }
+
+    Card_Request_80010000(3, 0);
+    if ((u16) (D_800E3940 + 2) < 2) {
+        MemCard_SetState_8013784C(0x2A, 0);
+        return 0;
+    }
+
+    if (D_800E3940 != 0) {
+        MemCard_PocketSetState_8013CD3C(0x12, 0);
+        return 0;
+    }
+    MemCard_PocketCheckType_8013E0B8();
+    if (D_8013F2B4 != 0) {
+        MemCard_PocketSetState_8013CD3C(0x24, 0);
+        return 0;
+    }
+    if (MemCard_PocketAppRunning_8013E134() != 0) {
+        MemCard_PocketSetState_8013CD3C(0x14, 0);
+        return 0;
+    }
+    MemCard_PocketShowTransfer_8013E1A8(1);
+    MemCard_PocketSetState_8013CD3C(0x30, 0);
+    Card_Request_80010000(0xD, 0);
+    if (D_800E3940 == 0) {
+        D_800E3940 = 1;
+    } else if (D_800E3940 == -4) {
+        MemCard_PocketHideTransfer_8013E24C(-4);
+        MemCard_PocketSetState_8013CD3C(0x17, 0);
+        return 0;
+    } else if (D_800E3940 == -7) {
+        MemCard_PocketHideTransfer_8013E24C(-7);
+        MemCard_PocketSetState_8013CD3C(0x12, 0);
+        return 0;
+    } else if ((u16) (D_800E3940 + 2) < 2) {
+        MemCard_PocketHideTransfer_8013E24C(-1);
+        MemCard_PocketSetState_8013CD3C(0x2E, 0);
+        return 0;
+    }
+    MemCard_PocketSetState_8013CD3C(0x15, 0);
+    return 0;
+}

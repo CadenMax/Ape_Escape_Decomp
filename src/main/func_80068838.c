@@ -68,7 +68,7 @@ extern void Model_ProjectVerts_80016A80(Unk6A20 *);
 extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
 extern void Model_PoseBones_800157A0(Unk6A20 *, s32);
 
-// // Player_Update mode 10 (Player_SetMode_8007B3D4(10) sets state 0x80 and swaps the gadget out): Spike plays the animation set and transition list of D_800B4E30, which also receives his position and frame, and draws its model.
+// Player_Update mode 10 (Player_SetMode_8007B3D4(10) sets state 0x80 and swaps the gadget out): Spike plays the animation set and transition list of D_800B4E30, which also receives his position and frame, and draws its model.
 void func_80068838(void) {
     Scratch *scr;
     s32 arg;

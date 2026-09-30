@@ -27,6 +27,7 @@ typedef struct {
 
 extern Game D_800EC410;
 
+// Mode 0x15 menu only: draws a 3-frame animated 48x64 sprite at (0x10A, 0xBE) (frame = frame counter / 4 % 3) and a static 80-pixel-wide panel over it.
 s32 func_80139D08(void) {
     PolyFT4 *p = (PolyFT4 *)D_800EC410.prim;
 

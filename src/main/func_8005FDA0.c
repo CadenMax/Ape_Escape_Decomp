@@ -33,7 +33,7 @@ extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 
-// // Countdown number (two Hud_DrawDigit digits of (unk8170 - base) % 100 with a bounce table D_800B02E0) plus a spinning model D_800F4DE0; SE 0x7A per tick; returns 1 after 0x5B frames. Called by Hud_DrawItemCounter_80095A04 and Pause_Run.
+// Countdown number (two Hud_DrawDigit digits of (unk8170 - base) % 100 with a bounce table D_800B02E0) plus a spinning model D_800F4DE0; SE 0x7A per tick; returns 1 after 0x5B frames. Called by Hud_DrawItemCounter_80095A04 and Pause_Run.
 s32 func_8005FDA0(void) {
     Vec4h sp10;
     Vec4h sp18;

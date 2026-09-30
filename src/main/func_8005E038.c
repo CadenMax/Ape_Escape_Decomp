@@ -11,7 +11,7 @@ typedef struct {
 extern Game D_800EC410;
 extern TILE *D_800EC414;
 
-// // Debug bar at y 0xE6, width = arg; blue under 200, yellow under 400, red above (probably a load meter). No C caller.
+// Debug bar at y 0xE6, width = arg; blue under 200, yellow under 400, red above (probably a load meter). No C caller.
 void func_8005E038(s32 arg0) {
     TILE *p;
     u32 *ot;

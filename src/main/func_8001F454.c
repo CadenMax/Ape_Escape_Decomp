@@ -10,7 +10,7 @@ typedef struct Unk8001F454 {
     s16 unk6;
 } Unk8001F454;
 
-// // For each 8-byte entry with +2 > arg2, adds a frame-based wobble (0..7 triangle wave) to +0 and +2. Only caller Player_Draw.
+// For each 8-byte entry with +2 > arg2, adds a frame-based wobble (0..7 triangle wave) to +0 and +2. Only caller Player_Draw.
 void func_8001F454(Unk8001F454 *arg0, s32 arg1, s32 arg2) {
     s32 i;
     s32 v;

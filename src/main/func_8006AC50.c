@@ -44,7 +44,7 @@ extern void func_8002FB50(MATRIX *);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
-// // Draws a camera-facing textured quad (1 or 4 layers by distance to the camera eye) that rotates with the frame counter. Used by the title scene and many stage modules.
+// Draws a camera-facing textured quad (1 or 4 layers by distance to the camera eye) that rotates with the frame counter. Used by the title scene and many stage modules.
 void func_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
     Scr *scr = (Scr *)0x1F800000;
     PolyFT4 *p;

@@ -1,0 +1,29 @@
+#include "ctx.h"
+
+typedef struct Unk80139888Inner {
+    s32 unk0;
+    u16 unk4;
+} Unk80139888Inner;
+
+typedef struct Unk80139888 {
+    Unk80139888Inner *unk0;
+} Unk80139888;
+
+typedef struct Unk20 {
+    s32 unk0[8];
+} Unk20;
+
+extern Unk20 D_800E7980_viewMatrix;
+extern Unk20 D_800E9D40[];
+
+extern void func_8002FF70(Unk20 *, Unk20 *, Unk20 *);
+extern void Model_ProjectVerts_80016A80(Unk80139888 *);
+
+void Cutscene_CopyBoneMatrices_80139888(Unk20 *arg0, Unk80139888 *arg1) {
+    s32 i;
+
+    for (i = 0; i < arg1->unk0->unk4; i++) {
+        func_8002FF70(&D_800E7980_viewMatrix, &arg0[i], &D_800E9D40[i]);
+    }
+    Model_ProjectVerts_80016A80(arg1);
+}

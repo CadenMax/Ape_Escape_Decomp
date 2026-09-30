@@ -26,7 +26,7 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void func_8006D5E8(void *arg0);
 extern void Effect_SpawnZigzag_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-// // Runs the hit flash started by func_8006C348: particles 0x24/3 (kind 1) and others around Spike while unk6 counts down, then restores colourTarget to 0xFFFFFF.
+// Runs the hit flash started by func_8006C348: particles 0x24/3 (kind 1) and others around Spike while unk6 counts down, then restores colourTarget to 0xFFFFFF.
 void func_8006C394(void) {
     Vec3s16 sp10;
     Player *p;

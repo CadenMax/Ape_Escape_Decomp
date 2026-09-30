@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-// // Per-frame angle step (0x1000 units) between spin phase n and n-1 for spin rate r; used by RoomObj_RotateRiderPos.
+// Per-frame angle step (0x1000 units) between spin phase n and n-1 for spin rate r; used by RoomObj_RotateRiderPos.
 s32 func_8008B078(s16 arg0, s16 arg1) {
     s32 x;
     s32 q;

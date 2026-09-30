@@ -1,0 +1,54 @@
+#include "ctx.h"
+
+extern s16 D_8013AF7A;
+extern s16 D_8013AF8E;
+extern s16 D_8013AF94;
+extern s32 D_800E5548;
+
+extern void MemCard_DrawMenuTitle_8013FB60(s16);
+extern void func_80139D08(void);
+extern void MemCard_DrawBackground_80139A80(void);
+extern s32 MemCard_CancelPressed_8013A454(void);
+extern s32 MemCard_ConfirmPressed_8013A418(void);
+extern void Sound_PlaySE_800878D0(s32);
+
+s16 MemCard_MenuUpdate_80137454(void) {
+    s16 temp_a0;
+    s16 temp_v0;
+    s16 temp_v0_2;
+
+    MemCard_DrawMenuTitle_8013FB60(D_8013AF7A);
+    func_80139D08();
+    MemCard_DrawBackground_80139A80();
+    if (D_8013AF8E == 1) {
+        if (MemCard_CancelPressed_8013A454() != 0) {
+            Sound_PlaySE_800878D0(1);
+            return 3;
+        }
+        if (MemCard_ConfirmPressed_8013A418() != 0) {
+            Sound_PlaySE_800878D0(3);
+            return D_8013AF7A;
+        }
+        temp_a0 = D_8013AF94 == 0;
+        if (D_800E5548 == 0x8000) {
+            temp_v0 = (u16)D_8013AF7A - 1;
+            D_8013AF7A = temp_v0;
+            if (temp_v0 < temp_a0) {
+                D_8013AF7A = temp_a0;
+            } else {
+                Sound_PlaySE_800878D0(0);
+            }
+        }
+        if (D_800E5548 == 0x2000) {
+            temp_v0_2 = (u16)D_8013AF7A + 1;
+            D_8013AF7A = temp_v0_2;
+            if (temp_v0_2 >= 3) {
+                D_8013AF7A = 2;
+            } else {
+                Sound_PlaySE_800878D0(0);
+            }
+        }
+        return -1;
+    }
+    return -1;
+}

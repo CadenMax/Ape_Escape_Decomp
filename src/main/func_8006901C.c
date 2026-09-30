@@ -2,7 +2,7 @@
 
 extern u8 *Mem_Smalloc_8008C17C();
 
-// // Unpacks a second 4-bit run-length format (a byte with equal nibbles starts a run of next + 2) into a new Mem_Smalloc buffer. Called by Tim_LoadList_80068D70.
+// Unpacks a second 4-bit run-length format (a byte with equal nibbles starts a run of next + 2) into a new Mem_Smalloc buffer. Called by Tim_LoadList_80068D70.
 u8 *func_8006901C(u8 *arg0, u32 arg1) {
     u8 *dst;
     u32 i;

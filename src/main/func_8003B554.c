@@ -34,7 +34,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern void Monkey_NodePos_80034F18(u16 arg0, UVec *arg1);
 extern s16 Vec_DotXZ_800348EC(Vec3s *a, Vec3s *b);
 
-// // Vec_DotXZ of (to target) with (to nodeHistory[0]) and with (to nodeHistory[1]); outputs for Monkey_AvoidTargetEdge.
+// Vec_DotXZ of (to target) with (to nodeHistory[0]) and with (to nodeHistory[1]); outputs for Monkey_AvoidTargetEdge.
 void func_8003B554(s16 *arg0, s16 *arg1) {
     Vec3s sp10;
     Vec3s sp18;

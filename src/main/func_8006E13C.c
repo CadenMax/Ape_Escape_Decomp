@@ -9,7 +9,7 @@ typedef struct Vec3s {
 extern u16 D_800AE9D0;
 extern void func_8006E0B4(Vec3s *pos, s32 arg1);
 
-// // Spawns one D_800BAF60 entry at a point in one of several scatter patterns. Called by func_8006E220 and func_8003B9E0.
+// Spawns one D_800BAF60 entry at a point in one of several scatter patterns. Called by func_8006E220 and func_8003B9E0.
 void func_8006E13C(Vec3s *arg0, s32 arg1, s32 arg2) {
     Vec3s sp10;
 

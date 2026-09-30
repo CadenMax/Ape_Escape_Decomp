@@ -37,7 +37,7 @@ typedef struct Unk800DF898 {
 extern Game D_800EC410;
 extern Unk800DF898 D_800DF898;
 
-// // Draws one 24x24 icon n (5 per row, clut 0x3FDC) at the debug-print position. No callers.
+// Draws one 24x24 icon n (5 per row, clut 0x3FDC) at the debug-print position. No callers.
 void func_8008CFE4(s16 arg0) {
     Sprt *p;
     OTag *ot;

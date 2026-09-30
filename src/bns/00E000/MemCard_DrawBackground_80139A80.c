@@ -1,0 +1,98 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct {
+    u32 addr:24;
+    u32 len:8;
+} Tag;
+
+typedef struct {
+    Tag ot[0x1000];
+    u8 pad[0x78];
+} DrawBuf;
+
+typedef struct {
+    s16 m[3][3];
+    s32 t[3];
+} Mat;
+
+typedef struct {
+    u8 pad[0x20];
+} Mdl;
+
+extern Game D_800EC410;
+extern s32 D_8013AF98;
+extern s32 D_8013AF9C;
+extern s32 D_8013AFA0;
+extern s16 D_8013AF7A;
+extern s16 D_8013AF94;
+extern Mdl *D_8013B234;
+extern u8 D_800E7DC0[];
+
+extern void MemCard_LookAt_801368E8(SVECTOR *, SVECTOR *);
+extern void func_8002FB10(s32);
+extern void Matrix_Identity_8004639C(Mat *);
+extern void func_80030710(s32, Mat *);
+extern void func_800308B0(s32, Mat *);
+extern void func_80030A50(s32, Mat *);
+extern void RoomModel_Project_8001610C(Mdl *, Mat *, u8 *);
+extern void func_8001A434(Tag *, u8 *, Mdl *);
+extern s32 Math_StepToward_800463C4(s32, s32, s32);
+extern s32 func_8002FB70(s32);
+extern s32 func_8002FC40(s32);
+extern void MemCard_DrawModel_8013A81C(SVECTOR *, SVECTOR *, Mdl *, s32);
+
+s32 MemCard_DrawBackground_80139A80(void) {
+    Mat m;
+    SVECTOR a;
+    SVECTOR b;
+    SVECTOR pos;
+    SVECTOR rot;
+    s32 t;
+    s32 lim;
+    s32 i;
+    DrawBuf *buf;
+    Game *g;
+
+    b.vy = 0;
+    b.vx = 0;
+    b.vz = 0xA40;
+    a.vy = 0;
+    a.vz = 0;
+    a.vx = 0;
+    MemCard_LookAt_801368E8(&a, &b);
+    func_8002FB10(0xA4);
+    Matrix_Identity_8004639C(&m);
+    func_80030710(D_8013AF98 / 8, &m);
+    func_800308B0(D_8013AF98 / 8, &m);
+    func_80030A50(D_8013AF98 / 8, &m);
+    RoomModel_Project_8001610C(D_8013B234, &m, D_800E7DC0);
+    buf = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
+    g = &D_800EC410;
+    func_8001A434(&buf->ot[0xFFF], D_800E7DC0, D_8013B234);
+    if (g->gameMode == 0x15) {
+        lim = -D_8013AF7A << 9;
+        if (D_8013AFA0 < lim - 0x80) {
+            D_8013AFA0 += 0x80;
+        } else if (lim + 0x80 < D_8013AFA0) {
+            D_8013AFA0 -= 0x80;
+        } else {
+            D_8013AFA0 = lim;
+        }
+        for (i = 0; i < 3; i++) {
+            pos.vx = func_8002FB70(D_8013AFA0 + (i << 9)) >> 1;
+            pos.vy = (func_8002FC40(D_8013AFA0 + (i << 9)) >> 2) - 0xC8;
+            pos.vz = 0xED8 - (func_8002FC40(D_8013AFA0 + (i << 9)) >> 1);
+            rot.vx = 0x80;
+            rot.vz = 0;
+            rot.vy = -(u16)D_800EC410.frame << 3;
+            if (i != 0 || D_8013AF94 != 0) {
+                MemCard_DrawModel_8013A81C(&pos, &rot, &D_8013B234[i + 1], 0x1000);
+            }
+        }
+    }
+    t = Math_StepToward_800463C4(D_8013AF9C, 0x10, 0x20);
+    D_8013AF9C = t;
+    D_8013AF98 += t;
+    return 0;
+}

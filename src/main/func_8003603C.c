@@ -8,7 +8,7 @@ extern s32 func_80033A0C(void);
 extern void Monkey_SetDir8_80036BF0(s16);
 extern void Monkey_FindEdge_8003B8A0(s16, s16, s16 *);
 
-// // Starts action 9 (edge flag 4): unk94 = 0, faces one of 8 directions from the edge parameter; +0xC8 in y when leaving 0x1A/0x35 downward.
+// Starts action 9 (edge flag 4): unk94 = 0, faces one of 8 directions from the edge parameter; +0xC8 in y when leaving 0x1A/0x35 downward.
 void func_8003603C(void) {
     s16 sp10;
 

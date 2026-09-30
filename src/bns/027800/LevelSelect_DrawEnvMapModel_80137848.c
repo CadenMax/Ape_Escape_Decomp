@@ -1,0 +1,41 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct {
+    u8  pad_00[0x3C4];
+    s16 unk_3C4;
+    s16 unk_3C6;
+    u8  pad_3C8[0x2C];
+    u8  unk_3F4;
+} Scratch;
+
+extern Game D_800EC410;
+extern MATRIX D_800E7980_viewMatrix;
+extern MATRIX D_800E7DC0;
+
+extern void Matrix_Identity_8004639C(MATRIX *m);
+extern void func_80030BF0(void *a, MATRIX *m);
+extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *c);
+extern void Model_ProjectRigid_800161E0(void *a, MATRIX *m, MATRIX *n);
+extern void Model_EnvMapUVsRigid_80016D80(void *a);
+extern void Model_DrawEnvMap_8001CE74(void *a, MATRIX *m, void *c);
+
+// Like LevelSelect_DrawModel_801376F0 but draws through a different main-EXE path
+// (Model_ProjectRigid_800161E0 / Model_DrawEnvMap_8001CE74); used for the spinning centre model.
+void LevelSelect_DrawEnvMapModel_80137848(SVECTOR *pos, void *arg1, void *arg2) {
+    MATRIX m;
+    Scratch *sp = (Scratch *)0x1F800000;
+
+    sp->unk_3F4 = 1;
+    sp->unk_3C6 = 0;
+    sp->unk_3C4 = 0;
+    Matrix_Identity_8004639C(&m);
+    m.t[2] = pos->vz;
+    m.t[0] = pos->vx;
+    m.t[1] = pos->vy;
+    func_80030BF0(arg1, &m);
+    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
+    Model_ProjectRigid_800161E0(arg2, &m, &D_800E7DC0);
+    Model_EnvMapUVsRigid_80016D80(arg2);
+    Model_DrawEnvMap_8001CE74(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, arg2);
+}

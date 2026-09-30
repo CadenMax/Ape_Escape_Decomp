@@ -32,6 +32,7 @@ typedef struct {
 
 extern Game D_800EC410;
 
+// Adds one fixed POLY_FT4 (screen 0xDC,0xAA-0x16C,0xCE, uv 0x40,0xC0-0xFF,0xEF, tpage 0x2C, clut 0x3830, grey 0x80) at ot[1]; only caller command 25 during in-game scene 7.
 void func_80138A00(void) {
     PolyFT4 *p = (PolyFT4 *)D_800EC410.prim;
 

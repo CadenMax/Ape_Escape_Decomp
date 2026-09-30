@@ -1,0 +1,22 @@
+#include "ctx.h"
+
+extern s32 D_80146770;
+extern s32 CutsceneViewer_Menu_8014607C(void);
+extern void CutsceneViewer_Play_80146500(void);
+
+// Debug in-stage cutscene viewer: 12 entries of {room, scene}. No game mode is known to load this module.
+s32 CutsceneViewer_Main_80146000(void) {
+    D_80146770 = 0;
+    while (1) {
+        switch (D_80146770) {
+        case 0:
+            if (CutsceneViewer_Menu_8014607C() < 0) {
+                return 0;
+            }
+            break;
+        case 1:
+            CutsceneViewer_Play_80146500();
+            break;
+        }
+    }
+}

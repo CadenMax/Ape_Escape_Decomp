@@ -17,7 +17,7 @@ typedef struct {
 
 extern Game D_800EC410;
 
-// // Gimmick init paired with func_8008F61C (bns 037800/042800/044800): records the base position, sets both linked entries' unk6 to sizeY, state 3 or 0 by mode, clears the sound handle.
+// Gimmick init paired with func_8008F61C (bns 037800/042800/044800): records the base position, sets both linked entries' unk6 to sizeY, state 3 or 0 by mode, clears the sound handle.
 int func_8008F548(Task *task)
 {
     RoomObj *object = &D_800EC410.roomObjs[task->object];
