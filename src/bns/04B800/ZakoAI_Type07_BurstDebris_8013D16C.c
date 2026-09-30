@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zakoshots.h"
 #include "zako.h"
 
 typedef struct Deb {
@@ -27,8 +28,7 @@ typedef struct Deb {
     u8 unk83;
 } Deb;
 
-typedef struct Vec { s32 x, y, z; } Vec;
-extern Vec D_80140B80_type07BackCollider;
+extern ZakoType07Collider D_80140B80_type07BackCollider;
 extern void Zako_AddFrameHook_800575A8(void *);
 extern void ZakoAI_Type07_UpdateDebris_8013D488();
 
@@ -44,7 +44,7 @@ void ZakoAI_Type07_BurstDebris_8013D16C(Zako *obj) {
     Deb *p;
     s32 i;
     u16 t;
-    Vec *v;
+    ZakoType07Collider *v;
 
     for (i = 0; i < 16; i++) {
         p = &D_80140BC8_type07Debris[i];

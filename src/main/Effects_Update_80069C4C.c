@@ -1,48 +1,6 @@
 #include "ctx.h"
+#include "effect.h"
 #include "player.h"
-
-typedef struct {
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    s8 fade;
-    u8 pad;
-} PPos;
-
-typedef union {
-    u32 w;
-    u8 b[4];
-} Col;
-
-typedef union {
-    u16 w;
-    u8 b[2];
-} UV;
-
-typedef struct {
-    /* 0x00 */ u8 active;
-    /* 0x01 */ u8 mode;
-    /* 0x02 */ u8 unk2;
-    /* 0x03 */ s8 sp;
-    /* 0x04 */ s16 *pc;
-    /* 0x08 */ s16 *ret[2];
-    /* 0x10 */ u8 cnt[2];
-    /* 0x12 */ u8 unk12;
-    /* 0x13 */ u8 unk13;
-    /* 0x14 */ PPos pos;
-    /* 0x1C */ s16 vx;
-    /* 0x1E */ s16 vy;
-    /* 0x20 */ s16 vz;
-    /* 0x22 */ s16 wait;
-    /* 0x24 */ UV uv0;
-    /* 0x26 */ u16 tpage;
-    /* 0x28 */ UV uv1;
-    /* 0x2A */ u16 clut;
-    /* 0x2C */ UV uv2;
-    /* 0x2E */ UV uv3;
-    /* 0x30 */ Col color;
-    /* 0x34 */
-} Particle;
 
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
@@ -50,7 +8,7 @@ extern Player D_800EC2A0_player;
 extern SVECTOR D_800B4E40_playerFootPoint;
 extern SVECTOR D_800B4E48_playerBodyPoint;
 extern s16 D_800B4E50_waterSurfaceY;
-extern Particle D_800B99C0_effects[100];
+extern EffectParticle D_800B99C0_effects[100];
 extern char D_800A5CD0_strEffectIllegalCmd[];
 extern char D_800A5CF0[];
 extern char D_800A5CF4[];
@@ -83,7 +41,7 @@ void Effects_Update_80069C4C(void) {
     s32 i;
     s32 run;
     s16 *pc;
-    Particle *p;
+    EffectParticle *p;
     s32 k;
     s32 a35;
     s32 a30;
@@ -104,7 +62,7 @@ void Effects_Update_80069C4C(void) {
     Effects_Draw_80069980();
     p = D_800B99C0_effects;
     for (i = 99; i >= 0; i--, p++) {
-        if (p->active == 0) {
+        if (p->type == 0) {
             continue;
         }
         run = 1;
@@ -116,7 +74,7 @@ void Effects_Update_80069C4C(void) {
             }
             switch (*pc++) {
             default:
-                func_800A3800(D_800A5CD0_strEffectIllegalCmd, p->active);
+                func_800A3800(D_800A5CD0_strEffectIllegalCmd, p->type);
                 for (k = -1; k < 5; k++) {
                     func_800A3800(D_800A5CF0, pc[k]);
                 }
@@ -153,7 +111,7 @@ void Effects_Update_80069C4C(void) {
             case 1:
                 p->sp++;
                 if (p->sp >= 2) {
-                    func_800A3800(D_800A5CF8_strEffectLoopDepth, p->active, pc[-1]);
+                    func_800A3800(D_800A5CF8_strEffectLoopDepth, p->type, pc[-1]);
                 }
                 p->ret[p->sp] = pc + 1;
                 p->cnt[p->sp] = *(u8 *)pc;
@@ -162,7 +120,7 @@ void Effects_Update_80069C4C(void) {
             case 2:
                 p->sp++;
                 if (p->sp >= 2) {
-                    func_800A3800(D_800A5CF8_strEffectLoopDepth, p->active, pc[-1]);
+                    func_800A3800(D_800A5CF8_strEffectLoopDepth, p->type, pc[-1]);
                 }
                 p->ret[p->sp] = pc + 2;
                 p->cnt[p->sp] = *(u8 *)pc;
@@ -243,30 +201,30 @@ void Effects_Update_80069C4C(void) {
                 p->unk2 = 2;
                 break;
             case 33:
-                p->unk12 = *(u8 *)pc;
+                p->w = *(u8 *)pc;
                 pc++;
-                p->unk13 = *(u8 *)pc;
+                p->h = *(u8 *)pc;
                 pc++;
                 break;
             case 34:
-                p->unk12 = *(u8 *)pc;
+                p->w = *(u8 *)pc;
                 pc++;
-                p->unk12 += RAND(*pc++);
-                p->unk13 = *(u8 *)pc;
+                p->w += RAND(*pc++);
+                p->h = *(u8 *)pc;
                 pc++;
-                p->unk13 += RAND(*pc++);
+                p->h += RAND(*pc++);
                 break;
             case 35:
                 a35 = *(u8 *)pc;
                 pc++;
-                p->unk12 = a35;
+                p->w = a35;
                 a35 += RANDS(*pc++);
-                p->unk12 = a35;
-                p->unk13 = a35;
+                p->w = a35;
+                p->h = a35;
                 break;
             case 36:
-                p->unk12 = p->unk12 * *pc++ >> 12;
-                p->unk13 = p->unk13 * *pc++ >> 12;
+                p->w = p->w * *pc++ >> 12;
+                p->h = p->h * *pc++ >> 12;
                 break;
             case 30:
                 t30 = (u16)*pc++;
@@ -355,7 +313,7 @@ void Effects_Update_80069C4C(void) {
                     s18 = s20;
                     Effect_Spawn_80069918(0x107, &s18);
                     run = 0;
-                    p->active = 0;
+                    p->type = 0;
                 } else if (D_800B4E50_waterSurfaceY < p->pos.vy) {
                     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
                     func_800A3820(&s28, 0, 8);
@@ -365,7 +323,7 @@ void Effects_Update_80069C4C(void) {
                     s28.vz = p->pos.vz;
                     s20 = s28;
                     Effect_SpawnRings_800702E4(&s20, D_800B1F00, 1, 0, 0);
-                    p->active = 0;
+                    p->type = 0;
                 }
                 break;
             case 52:
@@ -373,16 +331,16 @@ void Effects_Update_80069C4C(void) {
                 s38.vx = p->pos.vx + p->vx * 3;
                 s38.vy = p->pos.vy + p->vy * 3;
                 s38.vz = p->pos.vz + p->vz * 3;
-                Effect_DrawStrip_8006F430(&s30, 2, D_800B1C58_stripTextures + *pc++ * 8, p->unk12);
+                Effect_DrawStrip_8006F430(&s30, 2, D_800B1C58_stripTextures + *pc++ * 8, p->w);
                 break;
             case 4:
-                p->active = 0;
+                p->type = 0;
                 run = 0;
                 break;
             }
         } while (run);
         p->pc = pc;
-        if (p->active == 0) {
+        if (p->type == 0) {
             continue;
         }
         if (p->mode == 0) {

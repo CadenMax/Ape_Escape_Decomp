@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "finalget.h"
 #include "game.h"
 
 typedef struct {
@@ -15,32 +16,16 @@ typedef struct {
     u32 xy1;
 } LineG2T;
 
-typedef struct {
-    s16 x, y, z;
-    u8 life;
-    u8 flag;
-    u8 delay;
-    u8 pad9;
-    s16 dy;
-} Spark;
-
-typedef struct {
-    u8 pad[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-} Obj;
-
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Spark D_801427C0_chargeLines[];
+extern FinalGetChargeLine D_801427C0_chargeLines[];
 extern u8 D_80141F88_fxScripts[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
-extern void Effect_SpawnFrom_8006974C(s32, Spark *, void *, s32);
+extern void Effect_SpawnFrom_8006974C(s32, FinalGetChargeLine *, void *, s32);
 
-void FinalGet_ChargeLinesUpdate_8013F06C(Obj *o) {
+void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
     u32 t;
     u32 t2;
     u32 t3;
@@ -48,7 +33,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(Obj *o) {
     u32 sxy0[1];
     s32 otz;
     u32 sxy1[1];
-    Spark *p;
+    FinalGetChargeLine *p;
     LineG2T *prim;
     Tag *ot;
     s32 i;
@@ -59,9 +44,9 @@ void FinalGet_ChargeLinesUpdate_8013F06C(Obj *o) {
                 p->delay--;
             } else {
                 p->life--;
-                p->x = (o->x + p->x * 7) / 8;
-                p->y = (o->y + p->dy + p->y * 7) / 8;
-                p->z = (o->z + p->z * 7) / 8;
+                p->x = (o->posX + p->x * 7) / 8;
+                p->y = (o->posY + p->dy + p->y * 7) / 8;
+                p->z = (o->posZ + p->z * 7) / 8;
             }
         }
     }
@@ -78,10 +63,10 @@ void FinalGet_ChargeLinesUpdate_8013F06C(Obj *o) {
             if ((u32)(otz - 1) >= 0xFFF) {
                 break;
             }
-            if (p->flag == 0) {
-                v.vx = o->x;
-                v.vy = o->y + p->dy;
-                v.vz = o->z;
+            if (p->effect == 0) {
+                v.vx = o->posX;
+                v.vy = o->posY + p->dy;
+                v.vz = o->posZ;
                 gte_ldv0(&v);
                 gte_rtps();
                 gte_stsxy(sxy1);

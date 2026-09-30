@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cutscene.h"
 #include "tag24.h"
 
 typedef struct {
@@ -12,39 +13,21 @@ typedef struct {
 } PolyF4;
 
 typedef struct {
-    u32 xy;
-    u32 pad;
-} E8;
-
-typedef struct {
-    s16 x, y;
-    u32 pad;
-} O8;
-
-typedef struct {
-    E8 a[15];
-    E8 b[15];
-    O8 c[15];
-    u32 rgbc;
-    s32 inited;
-} Ring;
-
-typedef struct {
     s16 x, y;
 } Pt;
 
-extern Ring D_8013C600_ring;
+extern CutRing D_8013C600_ring;
 extern u32 D_8013C768_ringColor;
 
 extern void func_800A3820(void *, s32, s32);
 extern void Cutscene_InitRing_8013A4D0(void *, s32, s32);
-extern void func_80031990(E8 *, E8 *, s32, s32);
+extern void func_80031990(CutRingPt *, CutRingPt *, s32, s32);
 
 PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
     Pt tmp;
     s32 i;
     s32 j;
-    Ring *r;
+    CutRing *r;
 
     r = &D_8013C600_ring;
     if (r->inited == 0) {
@@ -62,10 +45,10 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
         p->rgbc = D_8013C768_ringColor;
         p->xy0 = (&D_8013C600_ring.a[1])[i].xy;
         p->xy1 = D_8013C600_ring.a[i].xy;
-        p->x2 = D_8013C600_ring.c[j].x + pos->x;
-        p->y2 = D_8013C600_ring.c[j].y + pos->y;
-        p->x3 = D_8013C600_ring.c[i].x + pos->x;
-        p->y3 = D_8013C600_ring.c[i].y + pos->y;
+        p->x2 = D_8013C600_ring.c[j].v.vx + pos->x;
+        p->y2 = D_8013C600_ring.c[j].v.vy + pos->y;
+        p->x3 = D_8013C600_ring.c[i].v.vx + pos->x;
+        p->y3 = D_8013C600_ring.c[i].v.vy + pos->y;
         {
             u32 t = getaddr24(ot);
             setaddr24m(ot, (u32)p << 8);
@@ -80,10 +63,10 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
     }
     p->xy0 = D_8013C600_ring.a[0].xy;
     p->xy1 = D_8013C600_ring.a[i].xy;
-    p->x2 = D_8013C600_ring.c[0].x + pos->x;
-    p->y2 = D_8013C600_ring.c[0].y + pos->y;
-    p->x3 = D_8013C600_ring.c[i].x + pos->x;
-    p->y3 = D_8013C600_ring.c[i].y + pos->y;
+    p->x2 = D_8013C600_ring.c[0].v.vx + pos->x;
+    p->y2 = D_8013C600_ring.c[0].v.vy + pos->y;
+    p->x3 = D_8013C600_ring.c[i].v.vx + pos->x;
+    p->y3 = D_8013C600_ring.c[i].v.vy + pos->y;
     {
         u32 t = getaddr24(ot);
         setaddr24m(ot, (u32)p << 8);

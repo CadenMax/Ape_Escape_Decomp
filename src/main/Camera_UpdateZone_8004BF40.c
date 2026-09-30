@@ -10,18 +10,7 @@ typedef struct {
     s16 unk6;
 } Vec4s;
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-} Struct6980;
-
-extern Struct6980 D_800E6980_camZoneBox;
+extern CamZoneBox D_800E6980_camZoneBox;
 extern CameraCtl D_800E6990_cameraCtl;
 extern u8 D_800E699D_camZone;
 extern CameraActor *D_800B4E00_cameras;
@@ -96,12 +85,12 @@ void Camera_UpdateZone_8004BF40(void) {
         D_800E6990_cameraCtl.forceFollow = 0;
         D_800E6990_cameraCtl.zoneCam = 0xFF;
         if (next >= 0) {
-            D_800E6980_camZoneBox.unk0 = nodes[next].x;
-            D_800E6980_camZoneBox.unk2 = nodes[next].y;
-            D_800E6980_camZoneBox.unk4 = nodes[next].z;
-            D_800E6980_camZoneBox.unk8 = nodes[next].w / 2;
-            D_800E6980_camZoneBox.unkA = nodes[next].h / 2;
-            D_800E6980_camZoneBox.unkC = nodes[next].d / 2;
+            D_800E6980_camZoneBox.centre.vx = nodes[next].x;
+            D_800E6980_camZoneBox.centre.vy = nodes[next].y;
+            D_800E6980_camZoneBox.centre.vz = nodes[next].z;
+            D_800E6980_camZoneBox.half.vx = nodes[next].w / 2;
+            D_800E6980_camZoneBox.half.vy = nodes[next].h / 2;
+            D_800E6980_camZoneBox.half.vz = nodes[next].d / 2;
         }
         if ((nodes[next].flags & 0x8000) == 0) {
             nodes[next].flags |= 0x8000;

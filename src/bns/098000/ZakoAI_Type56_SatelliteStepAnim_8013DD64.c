@@ -1,29 +1,16 @@
 #include "ctx.h"
+#include "amusec1boss.h"
 
-typedef struct AnimStep {
-    u16 unk0;
-    u16 unk2;
-} AnimStep;
-
-typedef struct Ent {
-    char pad0[0x5C];
-    s16 unk5C;
-    char pad5E[0x71 - 0x5E];
-    u8 unk71;
-    char pad72[0x74 - 0x72];
-    AnimStep *unk74;
-} Ent;
-
-void ZakoAI_Type56_SatelliteStepAnim_8013DD64(Ent *sat) {
-    Ent *e;
-    AnimStep *step;
+void ZakoAI_Type56_SatelliteStepAnim_8013DD64(Type56Satellite *sat) {
+    Type56Satellite *e;
+    Type56AnimRange *step;
     u16 frame;
 
     e = sat;
-    frame = e->unk5C + 1;
-    step = (AnimStep *)(e->unk71 * sizeof(AnimStep) + (u32)e->unk74);
-    e->unk5C = frame;
-    if (step->unk2 < frame) {
-        e->unk5C = step->unk0;
+    frame = e->animFrame + 1;
+    step = (Type56AnimRange *)(e->anim * sizeof(Type56AnimRange) + (u32)e->anims);
+    e->animFrame = frame;
+    if (step->end < frame) {
+        e->animFrame = step->start;
     }
 }

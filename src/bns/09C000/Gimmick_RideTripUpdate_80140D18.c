@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "specterride.h"
 #include "ridecar.h"
 #include "player.h"
 #include "game.h"
@@ -19,9 +20,9 @@ extern s16 D_800EC2F8_playerFloorObj;
 extern Player D_800EC2A0_player;
 extern RideCar D_800E7940_rideCar;
 extern s16 D_800B4E70[2];
-extern s16 D_801434C0_rollSEA[2];
-extern s16 D_801434C4_rollSEB[2];
-extern s16 D_801434C8_boardSE[2];
+extern RideSndLoop D_801434C0_rollSEA;
+extern RideSndLoop D_801434C4_rollSEB;
+extern RideSndLoop D_801434C8_boardSE;
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern s32 Sound_PlayLoopedTracked_80088590(s32, s32);
@@ -44,12 +45,12 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
             s->unk36 = 0;
             s->flags = (s->flags & 0xFFF0) | 2;
             e->unk2 = 1;
-            D_801434C8_boardSE[0] = Sound_PlayLooped_800879B8(0, 0xAC);
-            D_801434C8_boardSE[1] = 1;
-            D_801434C0_rollSEA[0] = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
-            D_801434C0_rollSEA[1] = 1;
-            D_801434C4_rollSEB[0] = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
-            D_801434C4_rollSEB[1] = 1;
+            D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
+            D_801434C8_boardSE.active = 1;
+            D_801434C0_rollSEA.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
+            D_801434C0_rollSEA.active = 1;
+            D_801434C4_rollSEB.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
+            D_801434C4_rollSEB.active = 1;
             D_800B4E70[0] = 0x1000;
             D_800B4E70[1] = 0x1000;
             D_800E7940_rideCar.prevDist = 0;
@@ -60,9 +61,9 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
     case 1:
         e->unk6 = e->unk6 + 1;
         if ((s16)e->unk6 >= 0x21) {
-            Sound_StopSE_80088144(0xAC, D_801434C8_boardSE[0]);
-            D_801434C8_boardSE[1] = 0;
-            D_801434C8_boardSE[0] = -1;
+            Sound_StopSE_80088144(0xAC, D_801434C8_boardSE.handle);
+            D_801434C8_boardSE.active = 0;
+            D_801434C8_boardSE.handle = -1;
             e->unk2 = 2;
         }
         break;

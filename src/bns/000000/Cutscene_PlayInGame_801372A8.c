@@ -20,16 +20,9 @@ typedef struct {
 } DrawBuf;
 
 
-typedef struct {
-    u8 pad[8];
-    void *unk8;
-    s32 unkC;
-    s32 unk10;
-} Unk800F5B60;
-
 extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
-extern Unk800F5B60 D_800F5B60_cutsceneReq;
+extern CutsceneReq D_800F5B60_cutsceneReq;
 extern Movie D_8013C2B4_inGameScenes[];
 extern s32 D_8013C4FC_savedGeomScreen;
 extern u8 D_8013C0EC_strDemoError[];
@@ -102,7 +95,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     cnt = flag;
     Gfx_WaitFlip_8005DEBC();
     D_8013C4FC_savedGeomScreen = func_800315F0();
-    if (D_800F5B60_cutsceneReq.unk8 == 0) {
+    if (D_800F5B60_cutsceneReq.objects == 0) {
         func_800A3800(D_8013C0EC_strDemoError);
         func_800A37E0(1);
     }
@@ -110,12 +103,12 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     mode = 0x120;
     Cutscene_SetLetterboxClip_801378D8();
     Cutscene_StreamInit_80136000(0, 0);
-    Cutscene_LoadObjects_8013998C(D_800F5B60_cutsceneReq.unk8);
+    Cutscene_LoadObjects_8013998C(D_800F5B60_cutsceneReq.objects);
     switch (scene) {
     case 1:
     case 3:
     case 8:
-        D_800F5B60_cutsceneReq.unkC = D_800F5B60_cutsceneReq.unk10;
+        D_800F5B60_cutsceneReq.text = D_800F5B60_cutsceneReq.text50;
         break;
     case 12:
         buf = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount);
@@ -125,8 +118,8 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         }
         break;
     }
-    if (D_800F5B60_cutsceneReq.unkC != 0) {
-        Cutscene_LoadText_8013A910(D_800F5B60_cutsceneReq.unkC);
+    if (D_800F5B60_cutsceneReq.text != 0) {
+        Cutscene_LoadText_8013A910(D_800F5B60_cutsceneReq.text);
     }
     if (scene == 6) {
         D_8013C228_cmdSetCameraHandler = Cutscene_CmdSetCameraScaled_80138114;

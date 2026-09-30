@@ -1,13 +1,7 @@
 #include "ctx.h"
+#include "zakoshots.h"
 
-typedef struct Unk801411A0 {
-    s8 unk0[0xC];
-    s16 unkC;
-    s16 unkE;
-    s32 unk10;
-} Unk801411A0;
-
-extern Unk801411A0 D_801411A0_type28Shots[];
+extern ZakoType28Shot D_801411A0_type28Shots[];
 extern u8 D_80141240_type28ShotModel[];
 
 extern void ZakoAI_Type28_LoadShotModel_8013FF84(s32 arg0, u8 *arg1, s32 arg2);
@@ -19,7 +13,7 @@ void ZakoAI_Type28_InitShots_801400EC(s32 z) {
 
     ZakoAI_Type28_LoadShotModel_8013FF84(z, D_80141240_type28ShotModel, 0x83);
     for (i = 7; i >= 0; i--) {
-        D_801411A0_type28Shots[i].unkC = 0;
+        D_801411A0_type28Shots[i].timer = 0;
     }
     Zako_AddFrameHook_800575A8(&ZakoAI_Type28_UpdateShots_801403C0);
 }

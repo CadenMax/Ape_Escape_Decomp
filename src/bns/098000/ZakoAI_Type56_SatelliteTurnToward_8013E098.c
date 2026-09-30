@@ -1,18 +1,12 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x60];
-    s16 unk60;
-    u8 pad62[2];
-    s16 unk64;
-} Actor;
+#include "amusec1boss.h"
 
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 extern s32 abs(s32);
 
-void ZakoAI_Type56_SatelliteTurnToward_8013E098(Actor *sat, s16 dx, s16 dz) {
+void ZakoAI_Type56_SatelliteTurnToward_8013E098(Type56Satellite *sat, s16 dx, s16 dz) {
     s32 angle;
     s32 delta;
     s32 magnitude;
@@ -21,7 +15,7 @@ void ZakoAI_Type56_SatelliteTurnToward_8013E098(Actor *sat, s16 dx, s16 dz) {
     s32 base;
     s32 target;
 
-    angle = Math_AngleXZ_80046360(sat->unk60, sat->unk64);
+    angle = Math_AngleXZ_80046360(sat->dir.vx, sat->dir.vz);
     target = Math_AngleXZ_80046360(dx, dz);
     base = angle - 0x3000;
     delta = (target - base) % 0x1000;
@@ -38,7 +32,7 @@ void ZakoAI_Type56_SatelliteTurnToward_8013E098(Actor *sat, s16 dx, s16 dz) {
         }
         step = angle + direction * step + 0x1000;
         angle = step % 0x1000;
-        sat->unk60 = func_8002FC40(angle);
-        sat->unk64 = func_8002FB70(angle);
+        sat->dir.vx = func_8002FC40(angle);
+        sat->dir.vz = func_8002FB70(angle);
     }
 }

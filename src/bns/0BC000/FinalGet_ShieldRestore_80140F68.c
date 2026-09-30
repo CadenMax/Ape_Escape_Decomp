@@ -1,19 +1,13 @@
 #include "ctx.h"
-
-typedef struct Unk80140F68 {
-    char pad[0x8E];
-    s16 unk8E;
-    s16 unk90;
-    s16 unk92;
-} Unk80140F68;
+#include "finalget.h"
 
 extern void Effect_SpawnZigzag_80070BD0(void *, int, int, int);
 extern void FinalGet_EffectBurst_8013DFB0(void *);
-extern void FinalGet_ChargeLinesSpawn_8013EEC0(Unk80140F68 *, int);
+extern void FinalGet_ChargeLinesSpawn_8013EEC0(FinalGetBoss *, int);
 extern void Camera_Shake_80048A20(int);
 extern void Sound_PlaySE_800878D0(int);
 
-void FinalGet_ShieldRestore_80140F68(Unk80140F68 *boss, void *pos) {
+void FinalGet_ShieldRestore_80140F68(FinalGetBoss *boss, void *pos) {
     s32 i;
 
     i = 3;
@@ -22,8 +16,8 @@ void FinalGet_ShieldRestore_80140F68(Unk80140F68 *boss, void *pos) {
         i -= 1;
     } while (i > 0);
     FinalGet_EffectBurst_8013DFB0(pos);
-    boss->unk92 = 0xF;
-    boss->unk8E = 0x1E;
+    boss->shield = 0xF;
+    boss->timer = 0x1E;
     FinalGet_ChargeLinesSpawn_8013EEC0(boss, 0);
     Camera_Shake_80048A20(1);
     Sound_PlaySE_800878D0(0x27);

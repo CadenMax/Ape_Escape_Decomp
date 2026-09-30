@@ -1,47 +1,11 @@
 #include "ctx.h"
+#include "finalget.h"
 #include "player.h"
 
-typedef struct {
-    u8 pad0[0x2C];
-    u32 unk2C;
-} Ent;
-
-typedef struct {
-    s16 vx, vy, vz;
-} Vec3;
-
-typedef struct {
-    Ent *unk0;
-    Vec3 pos;
-    u8 timer;
-    u8 state;
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    s16 size;
-    s32 angA;
-    s32 angB;
-    s16 dAngB;
-    u8 bright;
-    u8 pad1F;
-} Spark;
-
-typedef struct {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} Obj;
-
-typedef struct {
-    u8 pad0[2];
-    u8 unk2;
-} State;
-
-extern Spark D_80142940_orbs[];
-extern Obj D_80142338_boss;
+extern FinalGetOrb D_80142940_orbs[];
+extern FinalGetBoss D_80142338_boss;
 extern Player D_800EC2A0_player;
-extern State D_80142320_bossCtl;
+extern FinalGetCtl D_80142320_bossCtl;
 extern u16 D_800AE9D0_rand1;
 extern u8 D_80141F88_fxScripts[];
 extern u8 D_801421FC_orbBurstRing[];
@@ -56,7 +20,7 @@ extern void Effect_Spawn_80069918(s32, void *);
 extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
 extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, s32);
 extern void FinalGet_OrbDropItem_8013D914(void *);
-extern void FinalGet_OrbHitSphere_8013D310(Spark *, Obj *, s32, s32);
+extern void FinalGet_OrbHitSphere_8013D310(FinalGetOrb *, FinalGetBoss *, s32, s32);
 extern void func_8006E614(void *, s32, s32, s32);
 extern void func_800A3820(void *, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
@@ -65,8 +29,8 @@ void FinalGet_OrbsUpdate_801400F4(void) {
     SVECTOR d;
     VECTOR vb;
     VECTOR va;
-    Spark *p;
-    Obj *o = &D_80142338_boss;
+    FinalGetOrb *p;
+    FinalGetBoss *o = &D_80142338_boss;
     s32 i;
     s32 r;
     s32 t;
@@ -85,20 +49,20 @@ void FinalGet_OrbsUpdate_801400F4(void) {
                 r = 31 - r;
             }
             r = r * 8 + 0x100;
-            p->pos.vx = o->unk24 + ((func_8002FC40(p->angB) * r) >> 12);
+            p->pos.vx = o->posX + ((func_8002FC40(p->angB) * r) >> 12);
             t = ((func_8002FB70(p->angA) * r) >> 13) + 0x100;
-            p->pos.vy = o->unk28 - t;
-            p->pos.vz = o->unk2C + ((func_8002FB70(p->angB) * r) >> 12);
+            p->pos.vy = o->posY - t;
+            p->pos.vz = o->posZ + ((func_8002FB70(p->angB) * r) >> 12);
             Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80141F88_fxScripts, 0);
             if (p->timer > 0x80) {
                 p->state = 2;
-                p->vx = (p->pos.vx - o->unk24) / 8;
-                p->vy = (p->pos.vy - o->unk28) / 8 - 0x30;
-                p->vz = (p->pos.vz - o->unk2C) / 8;
+                p->vx = (p->pos.vx - o->posX) / 8;
+                p->vy = (p->pos.vy - o->posY) / 8 - 0x30;
+                p->vz = (p->pos.vz - o->posZ) / 8;
                 Sound_PlaySE_800878D0(0x8F);
-                if (D_80142320_bossCtl.unk2 != 0) {
+                if (D_80142320_bossCtl.orbLaunchSE != 0) {
                     Sound_PlaySE_800878D0(0xB2);
-                    D_80142320_bossCtl.unk2 = 0;
+                    D_80142320_bossCtl.orbLaunchSE = 0;
                 }
             }
             p->bright = p->timer + 0x18;
@@ -136,7 +100,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             p->vx = p->vx < -0x30 ? -0x30 : (p->vx > 0x30 ? 0x30 : p->vx);
             p->vz = p->vz < -0x30 ? -0x30 : (p->vz > 0x30 ? 0x30 : p->vz);
             Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80141F88_fxScripts, 0);
-            if (p->pos.vy >= -0xA20 || (p->unk0 != 0 && (p->unk0->unk2C >> 28) == 6)) {
+            if (p->pos.vy >= -0xA20 || (p->shape != 0 && (p->shape->contact >> 28) == 6)) {
                 p->state = 0;
                 p->pos.vy = -0xA20;
                 Camera_Shake_80048A20(0);

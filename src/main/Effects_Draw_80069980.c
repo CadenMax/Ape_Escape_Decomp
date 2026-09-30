@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "effect.h"
 #include "game.h"
 
 typedef struct {
@@ -27,20 +28,6 @@ typedef struct {
 } PolyFT4;
 
 typedef struct {
-    u8 active;
-    u8 pad1[0x11];
-    u8 w;
-    u8 h;
-    SVECTOR pos;
-    u8 pad1C[8];
-    u32 uv0;
-    u32 uv1;
-    u16 uv2;
-    u16 uv3;
-    u32 col;
-} Spr;
-
-typedef struct {
     u16 sx;
     s16 sy;
     u32 otz;
@@ -50,14 +37,14 @@ typedef union { Scr *p; u32 i; } SP;
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Spr D_800B99C0_effects[];
+extern EffectParticle D_800B99C0_effects[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
 #define scr (sp.p)
 void Effects_Draw_80069980(void) {
     SP sp = { (Scr *)0x1F800000 };
-    Spr *e;
+    EffectParticle *e;
     PolyFT4 *p;
     Tag *ot;
     s32 i;
@@ -76,7 +63,7 @@ void Effects_Draw_80069980(void) {
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410_game.prim;
     for (; i >= 0; i--, e++) {
-        if (e->active == 0) {
+        if (e->type == 0) {
             continue;
         }
         if (e->w == 0) {
@@ -105,17 +92,17 @@ void Effects_Draw_80069980(void) {
         h = (u32)(e->h * 23930880) / 92160 / scr->otz;
         y = 9;
         p->tag.len = y;
-        p->c0 = e->col;
+        p->c0 = e->color.w;
         x0 = sx - (w >> 1);
         y0 = sy - h / 2;
         p->xy0 = (y0 << 16) | (x0 & 0xFFFF);
         p->xy1 = (y0 << 16) | ((x0 + w) & 0xFFFF);
         p->xy2 = ((y0 + h) << 16) | (x0 & 0xFFFF);
         p->xy3 = ((y0 + h) << 16) | ((x0 + w) & 0xFFFF);
-        p->uv0 = e->uv0;
-        p->uv1 = e->uv1;
-        p->uv2 = e->uv2;
-        p->uv3 = e->uv3;
+        p->uv0 = *(u32 *)&e->uv0;
+        p->uv1 = *(u32 *)&e->uv1;
+        p->uv2 = e->uv2.w;
+        p->uv3 = e->uv3.w;
         p->tag.addr = ot[scr->otz].addr;
         ot[scr->otz].addr = (u32)p;
         p++;

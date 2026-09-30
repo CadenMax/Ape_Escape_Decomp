@@ -1,30 +1,11 @@
 #include "ctx.h"
-
-typedef struct Entry {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad30[0x5C - 0x30];
-    s16 unk5C;
-    u8 pad5E[2];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-    u8 pad66[0x7A - 0x66];
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    u8 state;
-    u8 timer;
-    u8 pad82[2];
-} Entry;
+#include "tvtowerboss.h"
 
 typedef struct Q {
     s32 a[4];
 } Q;
 
-extern Entry D_80144598_bomb[];
+extern TVBossBomb D_80144598_bomb[];
 extern u8 D_80143718_fxScripts[];
 extern u8 D_800B1CB4_ringTemplates[];
 extern u8 D_801439F4_bombBlastRings[];
@@ -36,13 +17,13 @@ extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
-extern void TVTower_DrawActorModel_8013E9C8(Entry *, Q *, s32, s32);
+extern void TVTower_DrawActorModel_8013E9C8(TVBossBomb *, Q *, s32, s32);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 
 void TVTower_Boss_UpdateBomb_8013F240(void) {
     SVECTOR v;
     Q m;
-    Entry *e;
+    TVBossBomb *e;
     s32 i;
     s32 j;
     s32 c;
@@ -55,17 +36,17 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
         }
         switch (e->state) {
         case 1:
-            e->x += e->vx;
-            e->y += e->vy;
-            e->z += e->vz;
-            e->vy += 3;
-            v.vx = e->x;
-            v.vy = e->y;
-            v.vz = e->z;
+            e->posX += e->velX;
+            e->posY += e->velY;
+            e->posZ += e->velZ;
+            e->velY += 3;
+            v.vx = e->posX;
+            v.vy = e->posY;
+            v.vz = e->posZ;
             Effect_Spawn_80069918(5, &v);
-            if (e->y >= -0x107F) {
-                e->vy = -0x19;
-                e->y = -0x1080;
+            if (e->posY >= -0x107F) {
+                e->velY = -0x19;
+                e->posY = -0x1080;
                 e->state = 2;
                 v.vy = -0x1000;
                 for (j = 0; j < 30; j++) {
@@ -77,30 +58,30 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
             }
             break;
         case 2:
-            e->x += e->vx;
-            e->y += e->vy;
-            e->z += e->vz;
-            e->vy += 5;
-            v.vx = e->x;
-            v.vy = e->y;
-            v.vz = e->z;
-            if (e->y >= -0x107F) {
-                e->y = -0x1080;
+            e->posX += e->velX;
+            e->posY += e->velY;
+            e->posZ += e->velZ;
+            e->velY += 5;
+            v.vx = e->posX;
+            v.vy = e->posY;
+            v.vz = e->posZ;
+            if (e->posY >= -0x107F) {
+                e->posY = -0x1080;
                 v.vy = -0x1000;
                 for (j = 0; j < 16; j++) {
                     Effect_SpawnFrom_8006974C(0xD6, &v, D_80143718_fxScripts, 0);
                 }
-                e->vy = -e->vy / 3;
-                if (e->vy >= -0x13) {
+                e->velY = -e->velY / 3;
+                if (e->velY >= -0x13) {
                     e->state = 3;
                     e->timer = 0;
                 }
             }
             break;
         case 3:
-            v.vx = e->x;
+            v.vx = e->posX;
             v.vy = -0x1080;
-            v.vz = e->z;
+            v.vz = e->posZ;
             if (e->timer >= 0x2E) {
                 for (j = 0; j < 60; j++) {
                     Effect_SpawnFrom_8006974C(0xD5, &v, D_80143718_fxScripts, 0);
@@ -126,17 +107,17 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
         }
         e->timer++;
         if ((u32)(e->state - 1) < 3) {
-            e->unk5C = 0;
+            e->animFrame = 0;
             m = D_80143260_bombScale;
             c = 0;
             if (e->state == 3 && (e->timer & 1)) {
                 c = 0x141E80;
             }
-            e->unk60 = 0;
-            e->unk62 = 0;
-            e->unk64 = 0x1000;
+            e->dir.vx = 0;
+            e->dir.vy = 0;
+            e->dir.vz = 0x1000;
             TVTower_DrawActorModel_8013E9C8(e, &m, c, 0);
-            Shadow_Draw_8001F624(&e->x, -0x1010, 0x100, 0);
+            Shadow_Draw_8001F624(&e->posX, -0x1010, 0x100, 0);
         }
     }
 }

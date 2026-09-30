@@ -1,15 +1,8 @@
 #include "ctx.h"
+#include "specterboss1.h"
 #include "game.h"
 
 typedef struct { unsigned addr : 24; unsigned len : 8; } PTag;
-
-typedef struct {
-    s16 x, y, z;
-    u8 active;
-    u8 timer;
-    u8 size;
-    u8 pad[3];
-} Spark;
 
 typedef struct {
     u32 tag;
@@ -36,30 +29,23 @@ typedef struct {
 } SprM;
 
 typedef struct {
-    u8 pad0[0x18];
-    s16 unk18;
-    u8 pad1A[0x22];
-    u8 unk3C;
-} StructB;
-
-typedef struct {
     u8 pad[0x2C];
     u32 sxy;
 } Scr;
 
 typedef union { Scr *p; u32 i; } SP;
 
-extern Spark D_80140D00_lockOns[4];
+extern Boss1LockOn D_80140D00_lockOns[4];
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern StructB D_801408C0_bossCtl;
-extern u8 D_80140470_bossParts[];
+extern Boss1Ctl D_801408C0_bossCtl;
+extern Boss1Part D_80140470_bossParts[];
 extern u16 D_800AE9D0_rand1;
 extern SVECTOR T_80140280;
 
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
-extern void SpecterLand_Boss1_SpawnMissile_8013DE38(void *, Spark *);
+extern void SpecterLand_Boss1_SpawnMissile_8013DE38(void *, Boss1LockOn *);
 extern void Camera_Shake_80048A20(s32);
 extern void SpecterLand_Boss1_StartShockwave_8013D810(SVECTOR *);
 
@@ -67,7 +53,7 @@ extern void SpecterLand_Boss1_StartShockwave_8013D810(SVECTOR *);
 void SpecterLand_Boss1_UpdateLockOns_8013E97C(void) {
     SVECTOR v;
     SVECTOR tv;
-    Spark *e;
+    Boss1LockOn *e;
     PFT4 *p;
     u32 *ot;
     s32 i;
@@ -80,7 +66,7 @@ void SpecterLand_Boss1_UpdateLockOns_8013E97C(void) {
     s16 sx;
     s16 sy;
     s32 u;
-    StructB *b;
+    Boss1Ctl *b;
     u8 c;
     Scr *scr = (Scr *)0x1F800000;
 
@@ -151,13 +137,13 @@ void SpecterLand_Boss1_UpdateLockOns_8013E97C(void) {
             SpecterLand_Boss1_SpawnMissile_8013DE38(D_80140470_bossParts, e);
             b = &D_801408C0_bossCtl;
             e->active = 0;
-            b->unk18 = 0x10;
+            b->recoil = 0x10;
             Camera_Shake_80048A20(0);
-            c = ++b->unk3C;
+            c = ++b->lockOnCount;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             if (c > ((D_800AE9D0_rand1 >> 8) & 7) + 0x11) {
                 tv = T_80140280;
-                b->unk3C = 0;
+                b->lockOnCount = 0;
                 SpecterLand_Boss1_StartShockwave_8013D810(&tv);
             }
         }

@@ -1,21 +1,9 @@
 #include "ctx.h"
+#include "zakoshots.h"
 #include "player.h"
 #include "zako.h"
 
-typedef struct Bullet {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    u16 unkC;
-    s16 unkE;
-    s16 unk10;
-    u8 pad12[2];
-} Bullet;
-
-extern Bullet D_80144640_type42Shots[];
+extern ZakoType42Shot D_80144640_type42Shots[];
 extern Player D_800EC2A0_player;
 
 extern s32 ZakoAI_Type42_FindFreeShot_8013F5F4(void);
@@ -27,7 +15,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) {
     SVECTOR v;
-    Bullet *b;
+    ZakoType42Shot *b;
     s32 idx;
     s32 ang;
     s16 cs, sn;
@@ -51,7 +39,7 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
     p3 = sn * oz >> 12;
     p4 = -(cs * ox) >> 12;
     b->z = p4 + (o->posZ + p3);
-    b->unkC++;
+    b->timer++;
     d = Vec_Length_80046638(D_800EC2A0_player.posX - b->x, 0, D_800EC2A0_player.posZ - b->z);
     if (mode != 0) {
         if (d > 0x400) {
@@ -61,7 +49,7 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
             func_80030200(&v, &v);
             b->vx = v.vx / 72;
             b->vz = v.vz / 72;
-            b->unk10 = 1;
+            b->gravity = 1;
             t = d / 56;
             if (t == 0) {
                 b->vy = 0;
@@ -76,11 +64,11 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
             b->vx = v.vx / 72;
             b->vy = v.vy / 72;
             b->vz = v.vz / 72;
-            b->unk10 = 0;
+            b->gravity = 0;
         }
     } else {
         t = d / 85;
-        b->unk10 = 2;
+        b->gravity = 2;
         b->vx = cs / 48;
         b->vz = sn / 48;
         if (t == 0) {
@@ -93,6 +81,6 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
             b->vy = dy / t - t;
         }
     }
-    b->unkE = o->slot;
+    b->owner = o->slot;
     Obj_PlaySE_80055424(o, 0x77);
 }

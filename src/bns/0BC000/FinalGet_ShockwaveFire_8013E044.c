@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "finalget.h"
 
 typedef struct UnkVec {
     u16 x;
@@ -7,26 +8,11 @@ typedef struct UnkVec {
     u16 w;
 } UnkVec;
 
-typedef struct UnkEntry {
-    /* 0x00 */ s32 unk00;
-    /* 0x04 */ u16 unk04;
-    /* 0x06 */ u16 unk06;
-    /* 0x08 */ u16 unk08;
-    /* 0x0A */ u8 unk0A;
-    /* 0x0B */ u8 unk0B;
-    /* 0x0C */ UnkVec unk0C;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ s16 unk18;
-    /* 0x1A */ u8 unk1A;
-    /* 0x1B */ u8 unk1B;
-} UnkEntry;
-
-extern UnkEntry D_801427A0_shockwave[];
+extern FinalGetShockwave D_801427A0_shockwave[];
 extern void func_80030200(s16 *a, s16 *b);
 
 void FinalGet_ShockwaveFire_8013E044(UnkVec *pos) {
-    UnkEntry *wave;
+    FinalGetShockwave *wave;
     s32 i;
     s32 flag;
     s32 offXZ;
@@ -38,18 +24,18 @@ void FinalGet_ShockwaveFire_8013E044(UnkVec *pos) {
     offY = -0xA00;
     wave = D_801427A0_shockwave;
     for (; i >= 0; i--, wave++) {
-        if (wave->unk0A == 0) {
-            wave->unk0A = flag;
-            wave->unk0B = 0;
-            wave->unk1A = 0;
-            wave->unk04 = pos->x;
-            wave->unk06 = pos->y;
-            wave->unk08 = pos->z;
-            wave->unk0C = *pos;
-            wave->unk14 = offXZ - pos->x;
-            wave->unk16 = offY - pos->y;
-            wave->unk18 = offXZ - pos->z;
-            func_80030200(&wave->unk14, &wave->unk14);
+        if (wave->state == 0) {
+            wave->state = flag;
+            wave->timer = 0;
+            wave->ring = 0;
+            wave->pos.vx = pos->x;
+            wave->pos.vy = pos->y;
+            wave->pos.vz = pos->z;
+            *(UnkVec *)&wave->start = *pos;
+            wave->vx = offXZ - pos->x;
+            wave->vy = offY - pos->y;
+            wave->vz = offXZ - pos->z;
+            func_80030200(&wave->vx, &wave->vx);
             return;
         }
     }

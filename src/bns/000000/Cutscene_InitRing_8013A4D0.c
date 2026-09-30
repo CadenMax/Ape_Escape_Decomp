@@ -1,13 +1,7 @@
 #include "ctx.h"
+#include "cutscene.h"
 
-typedef struct {
-    SVECTOR unk00[15];
-    SVECTOR unk78[15];
-    SVECTOR unkF0[15];
-    CVECTOR unk168;
-} ParticleSet;
-
-extern ParticleSet D_8013C600_ring;
+extern CutRing D_8013C600_ring;
 extern s32 D_8013C76C_ringInited;
 extern s16 D_800AF1A8;
 extern MATRIX D_800AF180_aspectMatrix;
@@ -29,14 +23,14 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *color, s16 w, s16 h) {
     MATRIX step;
     s32 flag;
     s32 i;
-    ParticleSet *p;
+    CutRing *p;
 
     func_800A3820(&inner, 0, 8);
     func_800A3820(&outer, 0, 8);
     p = &D_8013C600_ring;
     rot = D_800AF180_aspectMatrix;
     step = D_800AE920;
-    p->unk168 = *color;
+    *(CVECTOR *)&p->rgbc = *color;
     inner.vx = (h * D_800AF1A8) >> 13;
     outer.vx = h + (func_800303E0(w * w + h * h) >> 1);
     func_80030710(0x111, &step);
@@ -45,13 +39,13 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *color, s16 w, s16 h) {
         func_80031850(&rot, &step, &rot);
         func_8002FB20(&rot);
         func_80031960(&inner, &out, &flag);
-        p->unk78[i].vx = out.vx;
-        p->unk78[i].vy = out.vy;
-        p->unk78[i].vz = 0;
+        p->b[i].v.vx = out.vx;
+        p->b[i].v.vy = out.vy;
+        p->b[i].v.vz = 0;
         func_80031960(&outer, &out, &flag);
-        p->unkF0[i].vx = out.vx;
-        p->unkF0[i].vy = out.vy;
-        p->unkF0[i].vz = 0;
+        p->c[i].v.vx = out.vx;
+        p->c[i].v.vy = out.vy;
+        p->c[i].v.vz = 0;
     }
     D_8013C76C_ringInited = 1;
 }

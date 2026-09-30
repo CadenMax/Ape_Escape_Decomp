@@ -1,18 +1,12 @@
 #include "ctx.h"
+#include "amusec1boss.h"
 
-typedef struct Entity {
-    u8 unk00[0x72];
-    u8 unk72;
-    u8 unk73[0xA];
-    u8 unk7D;
-} Entity;
+extern void ZakoAI_Type56_SatelliteSetAnim_8013D8F0(Type56Satellite *, s32);
+extern void ZakoAI_Type56_SatelliteStartLoopSE_8013DA44(Type56Satellite *);
 
-extern void ZakoAI_Type56_SatelliteSetAnim_8013D8F0(Entity *, s32);
-extern void ZakoAI_Type56_SatelliteStartLoopSE_8013DA44(Entity *);
-
-void ZakoAI_Type56_SatelliteLaunch_8013DFF4(Entity *sat) {
-    sat->unk72 = 2;
-    sat->unk7D = 0x46;
+void ZakoAI_Type56_SatelliteLaunch_8013DFF4(Type56Satellite *sat) {
+    sat->state = 2;
+    sat->timer = 0x46;
     ZakoAI_Type56_SatelliteSetAnim_8013D8F0(sat, 1);
     ZakoAI_Type56_SatelliteStartLoopSE_8013DA44(sat);
 }

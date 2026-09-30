@@ -1,14 +1,7 @@
 #include "ctx.h"
+#include "cutscene.h"
 #include "pad.h"
 #include "game.h"
-
-typedef struct Unk8013C100 {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2[0x12];
-    u32 unk14;
-    u32 unk18;
-} Unk8013C100;
 
 typedef struct {
     u8 draw[0x5C];
@@ -21,7 +14,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
 extern s32 D_8013C4F0_cdMode;
-extern Unk8013C100 *D_8013C4F4_scene;
+extern Scene *D_8013C4F4_scene;
 extern s32 D_8013C520_sceneVSyncRate;
 extern s32 D_8013C524_vsyncRate;
 extern void (*D_8013C21C_cmdHandlers[])(u16 *, u16 *);
@@ -67,8 +60,8 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
     cnt = flag;
     while (Cutscene_SetupScene_80136684(&D_8013C4F0_cdMode, scene) != 0) {
     }
-    func_80025C80(func_80025D84(&D_8013C4F4_scene->unk18) + 5, &D_8013C4F4_scene->unk18);
-    Cutscene_StreamStart_8013644C(&D_8013C4F4_scene->unk18, D_8013C4F0_cdMode);
+    func_80025C80(func_80025D84(&D_8013C4F4_scene->strPos) + 5, &D_8013C4F4_scene->strPos);
+    Cutscene_StreamStart_8013644C(&D_8013C4F4_scene->strPos, D_8013C4F0_cdMode);
     tp = Cutscene_StreamNext_80136E68(&cmds, &sp14);
     if (tp != 0) {
         Cutscene_EndScene_80136A38(2);
@@ -92,7 +85,7 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
         if (p[1] == 0xFFFF) {
             break;
         }
-        if (D_8013C4F4_scene->unk14 != 0 && D_800EC410_game.frame >= D_8013C4F4_scene->unk14) {
+        if (D_8013C4F4_scene->hdr.endFrame != 0 && D_800EC410_game.frame >= D_8013C4F4_scene->hdr.endFrame) {
             Cutscene_EndScene_80136A38(0);
             return 1;
         }

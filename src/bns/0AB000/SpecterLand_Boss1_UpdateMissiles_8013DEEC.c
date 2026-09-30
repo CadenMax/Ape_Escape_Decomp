@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x2C];
-    u32 unk2C;
-} Ent;
+#include "specterboss1.h"
 
 typedef struct {
     s32 vx, vy, vz;
@@ -13,27 +9,11 @@ typedef struct {
     u16 vx, vy, vz, pad;
 } USVEC;
 
-typedef struct {
-    Ent *unk0;
-    SVECTOR trail[8];
-    SVECTOR target;
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    s16 pad52;
-    u8 state;
-    u8 pad55;
-    s8 size;
-    u8 pad57;
-    u16 timer;
-    u16 count;
-} Rocket;
-
-extern Rocket D_80140948_missiles[];
+extern Boss1Missile D_80140948_missiles[];
 extern u16 D_800AE9D0_rand1;
 extern u8 D_801403A0_missileTrailRing[];
 extern u8 D_80140394_fxScripts[];
-extern u8 D_80140470_bossParts[];
+extern Boss1Part D_80140470_bossParts[];
 extern u8 D_80140448_missileTrailTexture[];
 
 extern void func_8006E614(void *, s32, s32, s32);
@@ -43,7 +23,7 @@ extern void Effect_Spawn_80069918(s32, void *);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 func_80030200(USVEC *, USVEC *);
-extern void SpecterLand_Boss1_AddHitSphere_8013D708(Rocket *, void *, s32);
+extern void SpecterLand_Boss1_AddHitSphere_8013D708(Boss1Missile *, void *, s32);
 extern void Shadow_Draw_8001F624(Vec3i *, s32, s32, s32);
 extern void SpecterLand_Boss1_DropItem_8013D078(void *);
 extern void Effect_DrawStrip_8006F430(void *, s32, void *, s32);
@@ -52,7 +32,7 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
     USVEC d;
     Vec3i v2;
     Vec3i v;
-    Rocket *q;
+    Boss1Missile *q;
     s32 i;
     s32 j;
     s32 k;
@@ -99,7 +79,7 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
             d.vy = q->target.vy - q->trail[0].vy;
             d.vz = q->target.vz - q->trail[0].vz;
             if (func_80030200(&d, &d) <= 0x960F || q->count >= 0x40 ||
-                (q->unk0 != 0 && (q->unk0->unk2C >> 28) == 6)) {
+                (q->shape != 0 && (q->shape->contact >> 28) == 6)) {
                 q->trail[0].vy = -0x3620;
                 q->state = 3;
                 q->timer = q->count;

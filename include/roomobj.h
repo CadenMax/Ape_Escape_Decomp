@@ -70,4 +70,46 @@ typedef struct SpawnGroup {
     s16 unk6;               // 0x06
 } SpawnGroup;
 
+// A message object's model (0x70 bytes): the object header shared with the player and the RC Car
+// (include/rccar.h). MessageObjs.models[0] = D_800BBD14_messageModel (room section 16, types 0/1),
+// models[1] = D_800BBD84_messageModel2 (room section 17, type 2).
+typedef struct MessageObjModel {
+    s32 model;              // 0x00 model header
+    u8 pad04[0x10];
+    s32 boneMats;           // 0x14 per-bone matrices (Matrix_FromDirXZ_80014824 writes the facing into it)
+    s32 animData;           // 0x18 animation data (MessageObj_BindModel_8007169C)
+    u8 pad1C[8];
+    s32 posX;               // 0x24 position (Shadow_Draw_8001F624 takes &posX)
+    s32 posY;               // 0x28
+    s32 posZ;               // 0x2C
+    u8 pad30[0x2C];
+    s16 animFrame;          // 0x5C
+    u8 pad5E[0x12];
+} MessageObjModel;
+
+// One message object (0x18 bytes), added by MessageObj_Add_8007174C for the gimmick MessageObj_Init_80091140.
+typedef struct MessageObjEntry {
+    s16 type;               // 0x00 0/1 message (1 is drawn with flag 0x40), 2 item drop
+    s16 angle;              // 0x02 facing
+    SVECTOR pos;            // 0x04 position; pos.pad is the type-2 drop cooldown (90 frames, counted down by MessageObj_DrawAll_80071A58)
+    SVECTOR rot;            // 0x0C facing direction (func_8002FB70(angle), 0, func_8002FC40(angle))
+    u16 timer;              // 0x14 animation frame
+    u16 state;              // 0x16 1 = activated (MessageObj_Activate_80071814), back to 0 when the animation ends
+} MessageObjEntry;
+
+// D_800BBD10_messageObjs: the message objects of the room (0x14C bytes; D_800BBE60_collisionNodes
+// follows at +0x150). MessageObj_ClearAll_80071600 empties it on Room_Enter, MessageObj_DrawAll_80071A58
+// animates and draws it every frame. Aliases kept as they are: D_800BBD14_messageModel = models[0],
+// D_800BBD84_messageModel2 = models[1], D_800BBDF4_messageEntries = entries, D_800BBE59_messageReadState = readState.
+typedef struct MessageObjs {
+    s32 count;              // 0x000 entries in use (max 4, else func_800A37E0(1))
+    MessageObjModel models[2]; // 0x004
+    MessageObjEntry entries[4]; // 0x0E4
+    s32 text;               // 0x144 0x800-byte text buffer (Mem_Smalloc_8008C17C), freed by MessageObj_FreeText_80071614
+    u8 unk148;              // 0x148
+    u8 readState;           // 0x149 0 idle, 1 text loading, 2 text shown (MessageObj_IsReadDone_8007165C)
+    u8 textLoaded;          // 0x14A the CD read's done flag (Cd_Queue_80012360's last argument in MessageObj_Activate_80071814)
+    u8 unk14B;              // 0x14B
+} MessageObjs;
+
 #endif

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cutscene.h"
 #include "tag24.h"
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
 #define getTPage(tp, abr, x, y) ((((tp)&0x3)<<7)|(((abr)&0x3)<<5)|(((y)&0x100)>>4)|(((x)&0x3ff)>>6)|(((y)&0x200)<<2))
@@ -27,14 +28,8 @@ typedef struct {
     u32 code;
 } Tpage;
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s32 pad;
-} TexPos;
-
 extern u8 *D_800EC414_gamePrim;
-extern TexPos D_8013C820_savedVramRects[];
+extern CutRect D_8013C820_savedVramRects[];
 extern s32 D_8013C850_savedVramRectCount;
 
 static inline void addq(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
@@ -47,7 +42,7 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
     u8 *p;
     s32 i;
     s32 c;
-    TexPos *tx;
+    CutRect *tx;
     s16 xx;
 
     c = (fade & 0xFF) * 2 - 0xFF;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "finalget.h"
 #include "game.h"
 #include "inline_n.h"
 
@@ -23,15 +24,6 @@ typedef struct {
 } Tpage;
 
 typedef struct {
-    s16 x, y, z;
-    s16 floor;
-    s8 vx;
-    s8 vy;
-    s8 vz;
-    u8 life;
-} Spark;
-
-typedef struct {
     SVECTOR v[3];
     u8 pad[8];
 } Tri;
@@ -49,7 +41,7 @@ extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0_rand1;
-extern Spark D_801429C0_floorDebris[];
+extern FinalGetDebris D_801429C0_floorDebris[];
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
@@ -57,7 +49,7 @@ extern void func_8002FB50(MATRIX *);
 
 void FinalGet_FloorDebrisUpdate_801409D4(void) {
     Scratch *sp = (Scratch *)0x1F800000;
-    Spark *p;
+    FinalGetDebris *p;
     PolyG3 *prim;
     Tag *ot;
     s32 i;

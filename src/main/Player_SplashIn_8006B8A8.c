@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "effect.h"
 #include "player.h"
 
 typedef struct {
@@ -9,21 +10,13 @@ typedef struct {
 } Vec8;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    s16 unk4;
-} UnkStruct800BAE38;
-
-typedef struct {
     u8 pad0[0xA];
     u16 unkA;
     u8 padC[4];
     u16 unk10;
 } UnkStruct1F8003D4;
 
-extern UnkStruct800BAE38 D_800BAE38_waterFx;
+extern WaterFx D_800BAE38_waterFx;
 extern Player D_800EC2A0_player;
 extern s16 D_800B4E50_waterSurfaceY;
 
@@ -38,22 +31,22 @@ void Player_SplashIn_8006B8A8(void) {
     Vec8 tmp;
     s16 temp;
 
-    if (D_800BAE38_waterFx.unk0 == 0) {
+    if (D_800BAE38_waterFx.splashTimer == 0) {
         Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
         temp = p->unkA - p->unk10;
-        D_800BAE38_waterFx.unk4 = temp;
+        D_800BAE38_waterFx.surfaceY = temp;
         D_800B4E50_waterSurfaceY = temp;
         func_800A3820(&tmp, 0, 8);
         tmp.vx = D_800EC2A0_player.posX;
-        tmp.vy = D_800BAE38_waterFx.unk4;
+        tmp.vy = D_800BAE38_waterFx.surfaceY;
         tmp.vz = D_800EC2A0_player.posZ;
         pos = tmp;
         Effect_Spawn_80069918(0x100, &pos);
         Sound_PlaySE_800878D0(0x72);
-        D_800BAE38_waterFx.unk1 = 0;
-        D_800BAE38_waterFx.unk0 = D_800EC2A0_player.moveY / 2;
-        if (D_800BAE38_waterFx.unk0 >= 0x15) {
-            D_800BAE38_waterFx.unk0 = 0x14;
+        D_800BAE38_waterFx.dripTimer = 0;
+        D_800BAE38_waterFx.splashTimer = D_800EC2A0_player.moveY / 2;
+        if (D_800BAE38_waterFx.splashTimer >= 0x15) {
+            D_800BAE38_waterFx.splashTimer = 0x14;
         }
     }
 }

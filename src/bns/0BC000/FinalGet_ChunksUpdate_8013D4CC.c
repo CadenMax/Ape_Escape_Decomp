@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "finalget.h"
 #include "inline_n.h"
 #include "game.h"
 
@@ -23,15 +24,6 @@ typedef struct {
 } Tpage;
 
 typedef struct {
-    s16 x, y, z;
-    s16 vy;
-    s8 vx;
-    s8 vz;
-    u8 life;
-    u8 pad;
-} Spark;
-
-typedef struct {
     SVECTOR v[3];
     u8 pad[8];
 } Tri;
@@ -48,7 +40,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Spark D_801423D8_chunks[];
+extern FinalGetChunk D_801423D8_chunks[];
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
@@ -56,7 +48,7 @@ extern void func_8002FB50(MATRIX *);
 
 void FinalGet_ChunksUpdate_8013D4CC(void) {
     Scratch *sp = (Scratch *)0x1F800000;
-    Spark *p;
+    FinalGetChunk *p;
     PolyG3 *prim;
     Tag *ot;
     s32 i;

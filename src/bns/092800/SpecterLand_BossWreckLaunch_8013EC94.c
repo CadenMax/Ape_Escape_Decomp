@@ -1,26 +1,12 @@
 #include "ctx.h"
+#include "amuseb1boss.h"
 
-typedef struct Unk801421C0 {
-    s32 unk00[9];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30[17];
-    s8 unk74;
-    s8 unk75;
-    s8 unk76;
-    s8 unk77;
-    s8 unk78;
-    s8 unk79;
-    s16 unk7A;
-} Unk801421C0;
-
-extern Unk801421C0 D_801421C0_wreck;
+extern B1BossWreck D_801421C0_wreck;
 
 void SpecterLand_BossWreckLaunch_8013EC94(s16 x, s16 y, s16 z) {
-    D_801421C0_wreck.unk78 = 0x14;
-    D_801421C0_wreck.unk24 = x;
-    D_801421C0_wreck.unk28 = y;
-    D_801421C0_wreck.unk2C = z;
-    D_801421C0_wreck.unk7A = -0x5A;
+    D_801421C0_wreck.timer = 0x14;
+    D_801421C0_wreck.pos.vx = x;
+    D_801421C0_wreck.pos.vy = y;
+    D_801421C0_wreck.pos.vz = z;
+    D_801421C0_wreck.velY = -0x5A;
 }

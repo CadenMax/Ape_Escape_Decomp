@@ -1,21 +1,11 @@
 #include "ctx.h"
+#include "specterride.h"
 
-typedef struct Unk80142C40 {
-    s8 unk00[0x5C];
-    s16 unk5C;
-    s16 unk5E;
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-    s16 unk66;
-    s8 unk68[0x20];
-} Unk80142C40;
-
-extern Unk80142C40 D_80142C40_type60Debris[16];
+extern ZakoDebris D_80142C40_type60Debris[16];
 extern void ZakoAI_Type60_UpdateDebris_8013F618(void);
 extern s32 Zako_AddFrameHook_800575A8(void *);
-extern void Zako_LoadModel_80052058(Unk80142C40 *, s32);
-extern void Zako_LoadAnims_800520C8(Unk80142C40 *, s32);
+extern void Zako_LoadModel_80052058(ZakoDebris *, s32);
+extern void Zako_LoadAnims_800520C8(ZakoDebris *, s32);
 
 void ZakoAI_Type60_InitDebris_8013F380(void) {
     s32 i;

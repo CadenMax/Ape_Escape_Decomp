@@ -193,4 +193,14 @@ typedef struct EventCam {
     u8 pad2C[4];
 } EventCam;
 
+// D_800E6980_camZoneBox: the current camera zone's box (0x10 bytes; D_800E6990_cameraCtl follows).
+// Camera_UpdateZone_8004BF40 copies it from the zone Spike is in (centre, half size);
+// Camera_GetAimPoint_8004B914 aim 2 returns `centre`, and the stage camera hooks at 0x8013D000
+// (PrimitiveBeach_CameraHook_8013D000, GreatWall_CameraArcHook_8013D000, SpecterFactory_CameraHook_8013D000) use
+// the half sizes. Game_ResetActors_80010B50 clears its 4 words.
+typedef struct CamZoneBox {
+    SVECTOR centre;         // 0x00 CameraZone x, y, z (pad unused)
+    SVECTOR half;           // 0x08 CameraZone w / 2, h / 2, d / 2 (pad unused)
+} CamZoneBox;
+
 #endif

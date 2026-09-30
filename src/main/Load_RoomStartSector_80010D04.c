@@ -1,18 +1,6 @@
 #include "ctx.h"
+#include "cd.h"
 #include "game.h"
-
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-} StructA;
-
-typedef struct {
-    StructA *unk0;
-    u32 unk4;
-} StructB;
 
 typedef struct {
     u32 unk0;
@@ -21,9 +9,9 @@ typedef struct {
 } StructC;
 
 extern Game D_800EC410_game;
-extern StructB D_800A8290_rooms[];
+extern RoomDef D_800A8290_rooms[];
 
-extern s32 Load_StartsAtFirstFile_800115F4(s16, s16, StructB *);
+extern s32 Load_StartsAtFirstFile_800115F4(s16, s16, RoomDef *);
 extern void Cd_FilePos_80012C0C(StructC *arg0, u16 arg1);
 extern void func_80025D84(StructC *arg0);
 
@@ -31,13 +19,13 @@ extern void func_80025D84(StructC *arg0);
 void Load_RoomStartSector_80010D04(s32 room) {
     StructC filePos;
     u16 file;
-    StructA *files;
+    LoadEntry *files;
 
-    files = D_800A8290_rooms[room].unk0;
+    files = D_800A8290_rooms[room].files;
     if (Load_StartsAtFirstFile_800115F4(D_800EC410_game.room, room, &D_800A8290_rooms[room]) != 0) {
-        file = files->unk0;
+        file = files[0].file;
     } else {
-        file = files->unk8;
+        file = files[1].file;
     }
     Cd_FilePos_80012C0C(&filePos, file);
     func_80025D84(&filePos);

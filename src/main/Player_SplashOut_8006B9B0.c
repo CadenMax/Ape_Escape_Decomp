@@ -1,13 +1,9 @@
 #include "ctx.h"
+#include "effect.h"
 #include "player.h"
 
-typedef struct UnkBAE38 {
-    u8 unk0;
-    u8 unk1;
-} UnkBAE38;
-
 extern Player D_800EC2A0_player;
-extern UnkBAE38 D_800BAE38_waterFx;
+extern WaterFx D_800BAE38_waterFx;
 extern u16 D_800BAE3C_waterFxSurfaceY;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -31,6 +27,6 @@ void Player_SplashOut_8006B9B0(void) {
         se = 0x9D;
     }
     Sound_PlaySE_800878D0(se);
-    D_800BAE38_waterFx.unk1 = 0x34;
-    D_800BAE38_waterFx.unk0 = 0;
+    D_800BAE38_waterFx.dripTimer = 0x34;
+    D_800BAE38_waterFx.splashTimer = 0;
 }

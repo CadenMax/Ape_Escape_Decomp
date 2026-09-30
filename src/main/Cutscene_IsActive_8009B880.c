@@ -1,13 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-} UnkF5B60;
-
-extern UnkF5B60 D_800F5B60_cutsceneReq;
+extern CutsceneReq D_800F5B60_cutsceneReq;
 
 void Cutscene_IsActive_8009B880(u8 scene) {
     __asm__ volatile(
@@ -17,6 +11,6 @@ void Cutscene_IsActive_8009B880(u8 scene) {
         :
         :
     );
-    D_800F5B60_cutsceneReq.unk0 = 1;
-    D_800F5B60_cutsceneReq.unk3 = scene;
+    D_800F5B60_cutsceneReq.state = 1;
+    D_800F5B60_cutsceneReq.scene = scene;
 }

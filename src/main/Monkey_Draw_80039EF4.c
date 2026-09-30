@@ -2,12 +2,6 @@
 #include "monkey.h"
 #include "game.h"
 
-typedef struct Tbl {
-    s16 unk0;
-    s16 unk2;
-    u8 pad4[4];
-} Tbl;
-
 typedef struct Snd {
     s32 unk0[4];
 } Snd;
@@ -16,7 +10,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern MonParams *D_800B4DB0_monParams;
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
-extern Tbl D_800AEC94_monkeyAttackSlots[];
+extern MonkeyAttackSlot D_800AEC94_monkeyAttackSlots[];
 extern u8 D_800AECD8_variantAttachModel[];
 extern Snd D_800F46F0_monkeyAttachModels[];
 extern Snd D_800F4770;
@@ -102,7 +96,7 @@ void Monkey_Draw_80039EF4(void) {
         if (D_800B4DC8_curMonkey->action != 0x1E && D_800B4DC8_curMonkey->action != 0x20) {
             for (i = 0; i < 8; i++) {
                 if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[i].count != 0) {
-                    k = D_800AEC94_monkeyAttackSlots[i].unk2;
+                    k = D_800AEC94_monkeyAttackSlots[i].model;
                     if (k != -1) {
                         Monkey_DrawAttached_80039E70(&D_800F46F0_monkeyAttachModels[k]);
                     }

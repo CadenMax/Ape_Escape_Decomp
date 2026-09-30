@@ -184,4 +184,13 @@ typedef struct MonkeyActionInfo {
                             //      (height -0x100); bit 5 collision registered; bit 6 can react to Spike
 } MonkeyActionInfo;
 
+// One attack slot: D_800AEC94_monkeyAttackSlots[8], 8 bytes each (the table in docs/monkeys.md).
+// MonParams.attacks[slot] holds the per-monkey count, chance and range of the same slot.
+typedef struct MonkeyAttackSlot {
+    u8 repeat;              // 0x00 times attacks[slot].count gives Monkey.shotsLeft (Monkey_TryAttack_8003712C)
+    u8 action;              // 0x01 Monkey.action the attack starts (Monkey_TryAttack_8003712C)
+    s16 model;              // 0x02 D_800F46F0_monkeyAttachModels index Monkey_Draw_80039EF4 draws while attacks[slot].count != 0, -1 = none
+    u32 classes;            // 0x04 bit 0 stand (Monkey_PickAttack_800373AC), bit 1 run (Monkey_PickRunAttack_80037440), bit 2 fly (Monkey_PickFlyAttack_800374D8)
+} MonkeyAttackSlot;
+
 #endif

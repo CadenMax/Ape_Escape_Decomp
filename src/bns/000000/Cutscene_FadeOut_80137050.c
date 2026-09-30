@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cutscene.h"
 #include "game.h"
 
 typedef struct {
@@ -6,18 +7,11 @@ typedef struct {
 } GRect;
 
 typedef struct {
-    u8 unk0[3];
-    u8 unk3;
-    u8 pad4[0xC];
-    u32 unk10;
-} Info;
-
-typedef struct {
     u8 r, g, b, cd;
 } Col;
 
 extern Game D_800EC410_game;
-extern Info *D_8013C4F4_scene;
+extern Scene *D_8013C4F4_scene;
 extern s32 D_8013C524_vsyncRate;
 
 extern void func_800286EC(s32);
@@ -36,12 +30,12 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
     s32 n;
     s32 i;
 
-    if ((D_8013C4F4_scene->unk10 >> 3) & 1) {
+    if ((D_8013C4F4_scene->hdr.flags.w >> 3) & 1) {
         n = 0x100;
     } else {
         n = (arg0 != 0) << 8;
     }
-    switch (D_8013C4F4_scene->unk3) {
+    switch (D_8013C4F4_scene->fadeType) {
     case 2:
     case 3:
     case 6:

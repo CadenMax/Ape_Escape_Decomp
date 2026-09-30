@@ -1,17 +1,12 @@
 #include "ctx.h"
+#include "gadget.h"
 #include "player.h"
-
-typedef struct Unk8007A38C {
-    void *unk0;
-    s16 unk4;
-    s16 unk6;
-} Unk8007A38C;
 
 extern u8 D_800E69D6_camSlingshotAim;
 extern Player D_800EC2A0_player;
 extern u8 D_800EC2C4_playerPosX[];
 extern u8 D_800E7980_viewMatrix[];
-extern Unk8007A38C D_800F5150_slingLockOns[];
+extern SlingLockOn D_800F5150_slingLockOns[];
 
 extern void Camera_GetCurrentAt_8004B56C(SVECTOR *);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -45,12 +40,12 @@ void Slingshot_UpdateLockOn_8007A38C(void) {
     func_8002FB20(D_800E7980_viewMatrix);
     func_8002FB50(D_800E7980_viewMatrix);
     for (i = 0; i < 3; i++) {
-        if (D_800F5150_slingLockOns[i].unk0 != 0) {
-            if (D_800F5150_slingLockOns[i].unk4 > 0) {
-                D_800F5150_slingLockOns[i].unk4--;
+        if (D_800F5150_slingLockOns[i].target != 0) {
+            if (D_800F5150_slingLockOns[i].ring > 0) {
+                D_800F5150_slingLockOns[i].ring--;
             }
-            func_80031350(D_800F5150_slingLockOns[i].unk0, &sxy, &depth, &depth);
-            Slingshot_DrawLockOnRing_80085ED8(sxy & 0xFFFF, sxy >> 16, D_800F5150_slingLockOns[i].unk4);
+            func_80031350((void *)D_800F5150_slingLockOns[i].target, &sxy, &depth, &depth);
+            Slingshot_DrawLockOnRing_80085ED8(sxy & 0xFFFF, sxy >> 16, D_800F5150_slingLockOns[i].ring);
         }
     }
 }

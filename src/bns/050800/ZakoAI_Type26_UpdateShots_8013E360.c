@@ -1,17 +1,6 @@
 #include "ctx.h"
+#include "zakoshots.h"
 #include "zako.h"
-
-typedef struct Shot {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    s16 timer;
-    s16 owner;
-    u8 pad10[4];
-} Shot;
 
 typedef struct ShotTarget {
     u8 pad0[0x24];
@@ -22,12 +11,12 @@ typedef struct ShotTarget {
     SVECTOR unk60;
 } ShotTarget;
 
-extern Shot D_801421D0_type26Shots[];
+extern ZakoType26Shot D_801421D0_type26Shots[];
 extern ShotTarget D_80142270_type26ShotModel;
 
-extern void ZakoAI_Type26_ShotTrailFX_8013E2E0(Shot *);
-extern void ZakoAI_Type26_ShotBurstFX_8013E320(Shot *);
-extern s32 ZakoAI_Type26_ShotInGround_8013E2A4(Shot *);
+extern void ZakoAI_Type26_ShotTrailFX_8013E2E0(ZakoType26Shot *);
+extern void ZakoAI_Type26_ShotBurstFX_8013E320(ZakoType26Shot *);
+extern s32 ZakoAI_Type26_ShotInGround_8013E2A4(ZakoType26Shot *);
 extern void ZakoAI_Type26_DrawShot_8013E018(s32, s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -35,7 +24,7 @@ extern void func_80030200(SVECTOR *, SVECTOR *);
 extern s32 Zako_AddHitSphere_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
 
 void ZakoAI_Type26_UpdateShots_8013E360(Zako *self) {
-    Shot *p;
+    ZakoType26Shot *p;
     s32 i;
     s32 res;
 

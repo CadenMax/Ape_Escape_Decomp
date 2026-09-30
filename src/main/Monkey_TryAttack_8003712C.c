@@ -7,16 +7,9 @@ typedef struct {
     s32 unk4;
 } Struct16C;
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 pad2[2];
-    u32 unk4;
-} Struct8;
-
 extern Monkey *D_800B4DC8_curMonkey;
 extern MonParams *D_800B4DB0_monParams;
-extern Struct8 D_800AEC94_monkeyAttackSlots[];
+extern MonkeyAttackSlot D_800AEC94_monkeyAttackSlots[];
 extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
 
 extern int Monkey_AnimId_80032EA4(void);
@@ -29,7 +22,7 @@ extern s32 Monkey_IsFlying_800339EC(void);
 
 s32 Monkey_TryAttack_8003712C(s16 slot) {
     MonParams *e;
-    Struct8 *cfg;
+    MonkeyAttackSlot *cfg;
     u16 rnd;
 
     if (slot == 1) {
@@ -53,12 +46,12 @@ s32 Monkey_TryAttack_8003712C(s16 slot) {
     rnd = Monkey_Rand_80032E50() % 100;
     if (rnd < Monkey_AttackChance_80037088(slot)) {
         cfg = &D_800AEC94_monkeyAttackSlots[slot];
-        D_800B4DC8_curMonkey->shotsLeft = cfg->unk0 * D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[slot].count;
+        D_800B4DC8_curMonkey->shotsLeft = cfg->repeat * D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[slot].count;
         if (slot == 1) {
             D_800B4DC8_curMonkey->missileCooldown = 0x5A;
         }
         if (Monkey_IsFlying_800339EC() == 0) {
-            D_800B4DC8_curMonkey->action = cfg->unk1;
+            D_800B4DC8_curMonkey->action = cfg->action;
             if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 2) & 1) == 0) {
                 D_800B4DC8_curMonkey->moveTime = 0;
                 D_800B4DC8_curMonkey->moveLen = 0xC;

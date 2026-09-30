@@ -1,11 +1,7 @@
 #include "ctx.h"
+#include "gadget.h"
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-} Elem8;
-
-extern Elem8 D_800F5150_slingLockOns[];
+extern SlingLockOn D_800F5150_slingLockOns[];
 
 void Slingshot_ClearLockOns_8007A364(void) {
     s32 *p;

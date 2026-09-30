@@ -121,4 +121,13 @@ typedef struct GadgetModel {
     SVECTOR *verts;             // 0x0C vertex array (header + 0xC + unk8 words), 8 bytes per vertex
 } GadgetModel;
 
+// A slingshot lock-on: D_800F5150_slingLockOns[3], 8 bytes each. Slingshot_UpdateLockOn_8007A38C adds the target
+// the aim ray finds (Slingshot_AddLockOn_8007A4EC) and draws a ring on each one (Slingshot_DrawLockOnRing_80085ED8);
+// PlayerShot_Fire_80085700 kind 3 fires one shot at each; Slingshot_ClearLockOns_8007A364 clears them.
+typedef struct SlingLockOn {
+    s32 target;             // 0x00 the locked object (Target_FindAlongDir_8007CE5C), 0 = free
+    s16 ring;               // 0x04 8 when locked, counts down to 0: the ring's size (Slingshot_DrawLockOnRing_80085ED8's n)
+    s16 pad6;               // 0x06
+} SlingLockOn;
+
 #endif

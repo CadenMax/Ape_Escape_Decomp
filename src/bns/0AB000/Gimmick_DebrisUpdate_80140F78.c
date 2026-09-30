@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "specterboss1.h"
 #include "inline_n.h"
 #include "game.h"
 
@@ -23,15 +24,6 @@ typedef struct {
 } Tpage;
 
 typedef struct {
-    s16 x, y, z;
-    s16 floor;
-    s8 vx;
-    s8 vy;
-    s8 vz;
-    u8 life;
-} Spark;
-
-typedef struct {
     SVECTOR v[3];
     u8 pad[8];
 } Tri;
@@ -49,7 +41,7 @@ extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0_rand1;
-extern Spark D_80141880_debris[];
+extern Boss1Debris D_80141880_debris[];
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
@@ -60,7 +52,7 @@ extern void Sound_PlaySE_800878D0(s32);
 // // The pool's init is 0x80140D60, a 10-instruction function that the segment dump keeps inside T_80140280 (no C file).
 s32 Gimmick_DebrisUpdate_80140F78(void) {
     Scratch *sp = (Scratch *)0x1F800000;
-    Spark *p;
+    Boss1Debris *p;
     PolyG3 *prim;
     Tag *ot;
     s32 i;

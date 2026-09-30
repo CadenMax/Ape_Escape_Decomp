@@ -1,21 +1,16 @@
 #include "ctx.h"
+#include "specterboss1.h"
 
-typedef struct Unk80140D00 {
-    s8 unk0[6];
-    s8 unk6;
-    s8 unk7[5];
-} Unk80140D00;
-
-extern Unk80140D00 D_80140D00_lockOns[4];
+extern Boss1LockOn D_80140D00_lockOns[4];
 
 void SpecterLand_Boss1_ClearLockOns_8013E8C0(void) {
     s32 i;
-    Unk80140D00 *p;
+    Boss1LockOn *p;
 
     i = 3;
     p = D_80140D00_lockOns;
     do {
-        p->unk6 = 0;
+        p->active = 0;
         i--;
         p++;
     } while (i >= 0);

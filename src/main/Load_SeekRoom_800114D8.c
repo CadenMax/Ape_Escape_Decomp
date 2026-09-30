@@ -8,13 +8,8 @@ typedef struct {
     u8 unk8[0x10];
 } Struct10;
 
-typedef struct {
-    LoadEntry *unk0;
-    s32 unk4;
-} StructEntry;
-
 extern CdManager D_800E3950_cd;
-extern StructEntry D_800A8290_rooms[];
+extern RoomDef D_800A8290_rooms[];
 extern Game D_800EC410_game;
 
 extern s32 Load_StartsAtFirstFile_800115F4(s16, s16);
@@ -31,7 +26,7 @@ s32 Load_SeekRoom_800114D8(s32 room) {
 
     c = &D_800EC410_game;
     cd = &D_800E3950_cd;
-    files = D_800A8290_rooms[room].unk0;
+    files = D_800A8290_rooms[room].files;
     cd->room = room;
     cd->list = files;
     if (Load_StartsAtFirstFile_800115F4(c->room, (s16)room) != 0) {

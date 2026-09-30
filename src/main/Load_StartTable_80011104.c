@@ -1,13 +1,9 @@
 #include "ctx.h"
+#include "game.h"
 #include "cd.h"
 
-typedef struct {
-    LoadEntry *unk0;
-    s32 unk4;
-} Struct800A8290;
-
 extern LoadEntry D_800A7200_loadTables[];
-extern Struct800A8290 D_800A8290_rooms[];
+extern RoomDef D_800A8290_rooms[];
 extern CdManager D_800E3950_cd;
 extern s32 D_800E3978;
 
@@ -29,7 +25,7 @@ s32 Load_StartTable_80011104(s32 kind, s32 n) {
         D_800E3950_cd.listIdx = n;
         D_800E3950_cd.room = -1;
     } else {
-        p = D_800A8290_rooms[n].unk0;
+        p = D_800A8290_rooms[n].files;
         file = p->file;
         dest = p->dest;
         D_800E3950_cd.list = p;

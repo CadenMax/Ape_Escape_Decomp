@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cutscene.h"
 #include "roomgrid.h"
 
 typedef struct {
@@ -37,15 +38,6 @@ typedef struct {
 } DB;
 
 typedef struct {
-    u8 unk0[0x10];
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 b2 : 1;
-    u32 b3 : 1;
-    u32 rest : 28;
-} Info;
-
-typedef struct {
     s16 v[4];
 } Q8;
 
@@ -61,7 +53,7 @@ typedef struct {
 } Scratch;
 
 extern MYDRAWENV D_800EC420_gameDb;
-extern Info *D_8013C4F4_scene;
+extern Scene *D_8013C4F4_scene;
 extern Q8 D_8013C0C0_clearRect;
 
 extern void func_800A3820(void *, s32, s32);
@@ -87,7 +79,7 @@ void Cutscene_InitDisplay_80136C2C(void) {
     func_800A3820(buf, 0, 0x20);
     func_8002FB10(0x148);
     func_8002FAF0(0xC0, 0x80);
-    if (D_8013C4F4_scene->b3 == 1) {
+    if (D_8013C4F4_scene->hdr.flags.b.letterbox == 1) {
         m.y = 0x1E;
         m.h = 0x3C;
     } else {
@@ -115,7 +107,7 @@ void Cutscene_InitDisplay_80136C2C(void) {
     db[0].draw.dtd = 1;
     db[1].draw.dfe = 0;
     db[0].draw.dfe = 0;
-    bg = D_8013C4F4_scene->b2;
+    bg = D_8013C4F4_scene->hdr.flags.b.isbg;
     db[1].disp.isinter = 0;
     db[0].disp.isinter = 0;
     draw0->r0 = 0;

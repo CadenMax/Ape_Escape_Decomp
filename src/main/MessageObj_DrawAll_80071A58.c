@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "roomobj.h"
 #include "gte_extra.h"
 #include "game.h"
 
@@ -17,50 +18,18 @@
         "mfc2   %2, $14"                                     \
         : "=r"( r0 ), "=r"( r1 ), "=r"( r2 ) )
 
-typedef struct {
-    s16 type;
-    s16 unk2;
-    SVECTOR pos;
-    SVECTOR rot;
-    u16 timer;
-    u16 state;
-} Entry;
-
-typedef struct {
-    u8 pad0[0x14];
-    s32 unk14;
-    u8 pad18[0xC];
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad30[0x2C];
-    s16 unk5C;
-    u8 pad5E[0x12];
-} Obj;
-
-typedef struct {
-    s32 count;
-    Obj obj[2];
-    Entry entries[4];
-    s32 unk144;
-    u8 unk148;
-    u8 unk149;
-    u8 unk14A;
-    u8 unk14B;
-} Base;
-
-extern Base D_800BBD10_messageObjs;
-extern Obj D_800BBD14_messageModel;
-extern Obj D_800BBD84_messageModel2;
+extern MessageObjs D_800BBD10_messageObjs;
+extern MessageObjModel D_800BBD14_messageModel;
+extern MessageObjModel D_800BBD84_messageModel2;
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0_projVerts[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
-extern void Model_PoseBones_800157A0(Obj *, s32);
-extern void Model_ProjectVerts_80016A80(Obj *);
-extern void Model_DrawWithClut_80017DB4(void *, s32 *, Obj *, s32);
+extern void Model_PoseBones_800157A0(MessageObjModel *, s32);
+extern void Model_ProjectVerts_80016A80(MessageObjModel *);
+extern void Model_DrawWithClut_80017DB4(void *, s32 *, MessageObjModel *, s32);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern s32 MessageObj_IsReadDone_8007165C(void);
 extern void Player_EndFreeze_8007BCFC(void);
@@ -69,8 +38,8 @@ extern void MsgWin_SetText_8008E000(s32);
 
 // // Game_InGame per frame: animates and draws the up-to-4 message objects D_800BBD10_messageObjs with the models of room sections 16/17, shows the text once loaded (MsgWin_SetText), and ends the playback when the window closes.
 void MessageObj_DrawAll_80071A58(void) {
-    Entry *e;
-    Obj *o;
+    MessageObjEntry *e;
+    MessageObjModel *o;
     s32 n;
     s32 i;
     s32 t;
@@ -79,7 +48,7 @@ void MessageObj_DrawAll_80071A58(void) {
     s32 sxy;
     s32 x, y;
     s32 flag;
-    Base *b;
+    MessageObjs *b;
 
     n = D_800BBD10_messageObjs.count;
     if (n == 0) {
@@ -109,7 +78,7 @@ void MessageObj_DrawAll_80071A58(void) {
                 }
                 break;
             }
-            D_800BBD10_messageObjs.obj[0].unk5C = t;
+            D_800BBD10_messageObjs.models[0].animFrame = t;
             break;
         case 2:
             switch (e->state) {
@@ -125,7 +94,7 @@ void MessageObj_DrawAll_80071A58(void) {
                 }
                 break;
             }
-            D_800BBD10_messageObjs.obj[1].unk5C = t;
+            D_800BBD10_messageObjs.models[1].animFrame = t;
             if (e->pos.pad > 0) {
                 e->pos.pad--;
             }
@@ -149,25 +118,25 @@ void MessageObj_DrawAll_80071A58(void) {
                     o = &D_800BBD84_messageModel2;
                     break;
                 }
-                o->x = e->pos.vx;
-                o->y = e->pos.vy;
-                o->z = e->pos.vz;
-                Matrix_FromDirXZ_80014824(&e->rot, o->unk14);
+                o->posX = e->pos.vx;
+                o->posY = e->pos.vy;
+                o->posZ = e->pos.vz;
+                Matrix_FromDirXZ_80014824(&e->rot, o->boneMats);
                 Model_PoseBones_800157A0(o, 1);
                 Model_ProjectVerts_80016A80(o);
                 Model_DrawWithClut_80017DB4(D_800EC410_game.ot, D_800E7DC0_projVerts, o, flag);
-                Shadow_Draw_8001F624(&o->x, e->pos.vy, 0x40, 0);
+                Shadow_Draw_8001F624(&o->posX, e->pos.vy, 0x40, 0);
             }
         }
     }
-    if (D_800BBD10_messageObjs.unk149 == 2 && MessageObj_IsReadDone_8007165C() == 1) {
+    if (D_800BBD10_messageObjs.readState == 2 && MessageObj_IsReadDone_8007165C() == 1) {
         Player_EndFreeze_8007BCFC();
         MessageObj_FreeText_80071614();
         D_800EC410_game.freezeFlags = 0;
     }
     b = &D_800BBD10_messageObjs;
     if ((*(u32 *)&b->unk148 & 0xFFFF00) == 0x10100) {
-        MsgWin_SetText_8008E000(b->unk144);
-        b->unk149 = 2;
+        MsgWin_SetText_8008E000(b->text);
+        b->readState = 2;
     }
 }

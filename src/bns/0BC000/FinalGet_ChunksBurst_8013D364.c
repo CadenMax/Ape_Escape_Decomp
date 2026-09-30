@@ -1,15 +1,5 @@
 #include "ctx.h"
-
-typedef struct Spark {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 z;
-    /* 0x6 */ s16 unk6;
-    /* 0x8 */ s8 unk8;
-    /* 0x9 */ s8 unk9;
-    /* 0xA */ s8 unkA;
-    /* 0xB */ s8 unkB;
-} Spark;
+#include "finalget.h"
 
 typedef struct SparkSrc {
     /* 0x0 */ u16 x;
@@ -18,7 +8,7 @@ typedef struct SparkSrc {
 } SparkSrc;
 
 extern u16 D_800AE9D0_rand1;
-extern Spark D_801423D8_chunks[];
+extern FinalGetChunk D_801423D8_chunks[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -32,12 +22,12 @@ void FinalGet_ChunksBurst_8013D364(SparkSrc *src) {
     y = src->y;
     z = src->z;
     for (i = 79; i >= 0; i--) {
-        D_801423D8_chunks[i].unkA = ((RND() >> 8) & 0x1F) + 0x28;
+        D_801423D8_chunks[i].life = ((RND() >> 8) & 0x1F) + 0x28;
         D_801423D8_chunks[i].x = x + (((RND() >> 8) - 0x80) * 2);
         D_801423D8_chunks[i].y = y - (((RND() >> 8) - 0x80) * 2);
         D_801423D8_chunks[i].z = z + (((RND() >> 8) - 0x80) * 2);
-        D_801423D8_chunks[i].unk8 = ((s32) ((RND() >> 8) - 0x80)) / 2;
-        D_801423D8_chunks[i].unk6 = -((RND() >> 8) & 0x3F) - 0x20;
-        D_801423D8_chunks[i].unk9 = ((s32) ((RND() >> 8) - 0x80)) / 2;
+        D_801423D8_chunks[i].vx = ((s32) ((RND() >> 8) - 0x80)) / 2;
+        D_801423D8_chunks[i].vy = -((RND() >> 8) & 0x3F) - 0x20;
+        D_801423D8_chunks[i].vz = ((s32) ((RND() >> 8) - 0x80)) / 2;
     }
 }

@@ -1,0 +1,165 @@
+#ifndef FINALGET_H
+#define FINALGET_H
+
+// Final Get, room 0x57 (EXSTG1): the two-phase boss, stage module bns.0BC000
+// (stage actor 5, FinalGet_BossInit / _CameraFollow / _BossUpdate). These types
+// are only valid inside that module: every global here is module-local BSS.
+// Evidence: docs/final-get.md.
+
+// {first, last} frame of one animation; FinalGet_BindModel_8013D000 writes a
+// pointer to the model's table of these into the boss's anims.
+typedef struct FinalGetAnim {
+    u16 start;              // 0x0 first frame (SetBossAnim jumps here, StepBossAnim wraps back here)
+    u16 end;                // 0x2 last frame
+} FinalGetAnim;
+
+// Three s16 coordinates with no pad: the position inside a shockwave or orb
+// (effects are handed its address as a point).
+typedef struct FinalGetXYZ {
+    s16 vx;                 // 0x0
+    s16 vy;                 // 0x2
+    s16 vz;                 // 0x4
+} FinalGetXYZ;
+
+// Collision shape from Collision_AllocShape_80072280 (FinalGet_AddHitSphere_8013D1FC).
+typedef struct FinalGetShape {
+    u8 pad00[0x2C];
+    u32 contact;            // 0x2C bits 28-31 kind of object touching (6 ends an orb)
+} FinalGetShape;
+
+// The boss: D_80142338_boss, 0xA0 bytes. The first 0x60 bytes are the object
+// header shared with the player (include/player.h); the names match.
+// Phase 1 is model 0 (hp 4), phase 2 (FinalGet_BossPhase2Init_80140E70) model 1 (hp 5).
+typedef struct FinalGetBoss {
+    s32 model;              // 0x00 model header
+    u8 pad04[0x10];
+    MATRIX *boneMats;       // 0x14 matrix per bone (BossDraw)
+    u16 *animData;          // 0x18 animation data (BindModel)
+    u8 pad1C[8];
+    s32 posX;               // 0x24 position (also the start of the collision shape)
+    s32 posY;               // 0x28
+    s32 posZ;               // 0x2C
+    u8 pad30[0x14];
+    s16 radius;             // 0x44 collision radius (0xB4; phase 2 0x80, the shield's size while it is up)
+    s16 height;             // 0x46 collision height (0x320; phase 2 0x100)
+    s16 attack;             // 0x48 attack word (1; 0 once caught-able)
+    s16 collFlags;          // 0x4A collision flags (-0x3E00; -0x8000 as a monkey)
+    u8 pad4C[4];
+    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
+    u8 pad54[8];
+    u16 animFrame;          // 0x5C
+    u16 pad5E;
+    SVECTOR dir;            // 0x60 facing ((0, 0, 0x1000) at Init), turned toward Spike
+    u8 pad68[0xC];
+    FinalGetAnim *anims;    // 0x74 anim table (BindModel)
+    u16 anim;               // 0x78 current animation (SetBossAnim)
+    u8 animPlaying;         // 0x7A 1 on SetBossAnim, 0 once the frame reaches the anim's end (states wait on it)
+    u8 animHold;            // 0x7B 1: stop on the last frame instead of looping
+    u8 alive;               // 0x7C 1; 0 at phase-2 hp 0 (caught-able)
+    u8 pad7D;
+    u8 hp;                  // 0x7E hits left: 4, then 5 in phase 2
+    u8 pad7F;
+    s16 velX;               // 0x80 velocity (the phase-1 fall, the phase-2 wander)
+    s16 velY;               // 0x82
+    s16 velZ;               // 0x84
+    s16 bob;                // 0x86 phase-1 hover angle (+0x44 per frame in BossDrawScaled)
+    u8 point;               // 0x88 current teleport point (index into D_80141CC0_teleportPoints, never the same twice)
+    u8 idleMode;            // 0x89 teleports left before the attack; 0 = the 1/64 attack roll
+    s16 idleTimer;          // 0x8A frames until the next teleport (0x5A, then 0x3C-0x5B)
+    u8 pulse;               // 0x8C phase-2 frame counter, drives the shield pulse
+    u8 pad8D;
+    s16 timer;              // 0x8E phase-2 timer: orb launches every 0x14, 0x12C after a failed spawn, shield down time
+    u16 invuln;             // 0x90 no hit counts while > 0 (0xFFFF after a phase-1 hit)
+    s16 shield;             // 0x92 shield strength (15, -1 per orb, -2 per hit)
+    s16 targetX;            // 0x94 phase-2 wander target around (-0x100, -0x100)
+    s16 targetY;            // 0x96 0
+    s16 targetZ;            // 0x98
+    s16 pad9A;
+    s16 knockX;             // 0x9C phase-2 knock-back velocity, * 7 / 8 per frame
+    s16 knockZ;             // 0x9E
+} FinalGetBoss;
+
+// The state block: D_80142320_bossCtl, 0x10 bytes. Absolute aliases:
+// D_80142321_bossState (state), D_80142322_orbLaunchSE (orbLaunchSE), D_80142323 (drawCaught).
+typedef struct FinalGetCtl {
+    u8 inactive;            // 0x0 1 from Init until FinalGet_BossStartFight_8013F370; BossUpdate returns and the camera runs the intro orbit
+    u8 state;               // 0x1 boss state (FinalGet_SetBossState_8013F398): 1-19 phase 1, 0x14-0x1A phase 2
+    u8 orbLaunchSE;         // 0x2 play SE 0xB2 on the next orb launch
+    u8 drawCaught;          // 0x3 1 at Init; the phase-2 update keeps drawing the caught boss while set, the capture countdown clears it
+    s32 timer;              // 0x4 state timer
+    u8 capture;             // 0x8 capture active (CaptureStart)
+    u8 captureRounds;       // 0x9 capture rounds left (2)
+    u16 captureFrames;      // 0xA frames left in the round (16), then counts down from 0xFFFF to the transition
+    u16 captureCount;       // 0xC frames since the last round
+    u16 introTimer;         // 0xE intro orbit frames (100)
+} FinalGetCtl;
+
+// A chunk: D_801423D8_chunks[80], 0xC bytes (ChunksBurst fills all 80).
+typedef struct FinalGetChunk {
+    s16 x;                  // 0x0
+    s16 y;                  // 0x2
+    s16 z;                  // 0x4
+    s16 vy;                 // 0x6 +3 per frame
+    s8 vx;                  // 0x8
+    s8 vz;                  // 0x9
+    u8 life;                // 0xA 0x28-0x47 at spawn, 0 = free
+    u8 padB;
+} FinalGetChunk;
+
+// The phase-1 shot: D_801427A0_shockwave[1], 0x1C bytes. Starts with the
+// emitter layout FinalGet_AddHitSphere_8013D1FC takes (shape pointer, then an s16 position).
+typedef struct FinalGetShockwave {
+    FinalGetShape *shape;   // 0x00 hit sphere from AddHitSphere (state 2)
+    FinalGetXYZ pos;        // 0x04
+    u8 state;               // 0x0A 0 free, 1 flying to the floor, 2 ring growing
+    u8 timer;               // 0x0B frames in flight, then 0x41 down while the ring grows
+    SVECTOR start;          // 0x0C the fire point
+    s16 vx;                 // 0x14 direction to (-0x100, -0xA00, -0x100), normalised
+    s16 vy;                 // 0x16
+    s16 vz;                 // 0x18
+    u8 ring;                // 0x1A ring set (D_80142004_shockwaveRings[ring]): 0, then 1
+    u8 pad1B;
+} FinalGetShockwave;
+
+// A charge line: D_801427C0_chargeLines[32], 0xC bytes, easing into the boss.
+typedef struct FinalGetChargeLine {
+    s16 x;                  // 0x0
+    s16 y;                  // 0x2
+    s16 z;                  // 0x4
+    u8 life;                // 0x6 0x20 at spawn, 0 = free
+    u8 effect;              // 0x7 1: drawn as effect 0xCF, 0: a line to the boss
+    u8 delay;               // 0x8 0-15 frames before it moves
+    u8 pad9;
+    s16 dy;                 // 0xA y offset of the point it eases to (-0x24E or -0x40)
+} FinalGetChargeLine;
+
+// A phase-2 orb: D_80142940_orbs[4], 0x20 bytes. Same emitter start as FinalGetShockwave.
+typedef struct FinalGetOrb {
+    FinalGetShape *shape;   // 0x00 hit sphere (OrbHitSphere while homing)
+    FinalGetXYZ pos;        // 0x04
+    u8 timer;               // 0x0A frames alive (stops at 0xFF): circles until 0x80
+    u8 state;               // 0x0B 0 free, 1 circling the boss, 2 homing on Spike
+    s16 vx;                 // 0x0C
+    s16 vy;                 // 0x0E
+    s16 vz;                 // 0x10
+    s16 size;               // 0x12 drawn size
+    s32 angA;               // 0x14 vertical bob angle (+0xAA per frame)
+    s32 angB;               // 0x18 orbit angle
+    s16 dAngB;              // 0x1C orbit speed (+-0x20..0x60)
+    u8 bright;              // 0x1E colour level (at most 0x60)
+    u8 pad1F;
+} FinalGetOrb;
+
+// A floor debris piece: D_801429C0_floorDebris[32], 0xC bytes (the same code as 0B9000's Gimmick_Debris*).
+typedef struct FinalGetDebris {
+    s16 x;                  // 0x0
+    s16 y;                  // 0x2
+    s16 z;                  // 0x4
+    s16 floor;              // 0x6 ground height under the spawn point (it bounces there)
+    s8 vx;                  // 0x8
+    s8 vy;                  // 0x9
+    s8 vz;                  // 0xA
+    u8 life;                // 0xB 0x28-0x47 at spawn, 0 = free
+} FinalGetDebris;
+
+#endif

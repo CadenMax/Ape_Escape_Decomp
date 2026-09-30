@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "camera.h"
 #include "player.h"
 
 typedef struct Obj {
@@ -41,7 +42,7 @@ extern void Camera_EaseAt_80047578(Obj *, s32, s32, s32);
 extern void func_80030200(u16 *, u16 *);
 extern void Camera_EaseEye_80047484(Obj *, s32, s32, s32);
 extern Player D_800EC2A0_player;
-extern Obj D_800E6980_camZoneBox;
+extern CamZoneBox D_800E6980_camZoneBox;
 
 #define SP ((ScratchPad *)0x1F800000)
 
@@ -53,13 +54,13 @@ void SpecterFactory_CameraHook_8013D000(Obj *cam) {
     SP->unk12 = D_800EC2A0_player.posY;
     SP->unk14 = D_800EC2A0_player.posZ;
     Camera_GetAimPoint_8004B914(cam, 2, &aim);
-    aim.vy += D_800E6980_camZoneBox.unkA;
+    aim.vy += D_800E6980_camZoneBox.half.vy;
     SP->unk08 = SP->unk10;
     SP->unk0A = D_800EC2A0_player.posY - 0x100;
     SP->unk0C = SP->unk14;
     Camera_EaseAt_80047578(cam, 6, 6, 6);
     SP->unk00 = (aim.vx * 7 + (s16) SP->unk10) / 8;
-    SP->unk02 = aim.vy - D_800E6980_camZoneBox.unkA * 2;
+    SP->unk02 = aim.vy - D_800E6980_camZoneBox.half.vy * 2;
     SP->unk48 = SP->unk10 - cam->unkA;
     SP->unk4A = 0;
     SP->unk4C = SP->unk14 - cam->unkE;

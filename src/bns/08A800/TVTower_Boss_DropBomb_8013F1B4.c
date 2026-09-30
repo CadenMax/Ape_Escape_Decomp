@@ -1,37 +1,24 @@
 #include "ctx.h"
+#include "tvtowerboss.h"
 
-typedef struct {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad1[0x7A - 0x30];
-    s16 unk7A;
-    s16 unk7C;
-    s16 unk7E;
-    u8 flag;
-    u8 unk81;
-    u8 pad2[2];
-} Entry;
-
-extern Entry D_80144598_bomb[];
+extern TVBossBomb D_80144598_bomb[];
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void TVTower_Boss_DropBomb_8013F1B4(SVECTOR *pos) {
     s32 i;
-    Entry *p;
+    TVBossBomb *p;
 
     p = D_80144598_bomb;
     for (i = 0; i < 1; i++) {
-        if (p->flag == 0) {
-            p->flag = 1;
-            p->x = pos->vx;
-            p->y = pos->vy;
-            p->z = pos->vz;
-            p->unk7A = 0;
-            p->unk7C = 0;
-            p->unk7E = 0;
-            p->unk81 = 0;
+        if (p->state == 0) {
+            p->state = 1;
+            p->posX = pos->vx;
+            p->posY = pos->vy;
+            p->posZ = pos->vz;
+            p->velX = 0;
+            p->velY = 0;
+            p->velZ = 0;
+            p->timer = 0;
             Effect_Spawn_80069918(0x113, pos);
             return;
         }

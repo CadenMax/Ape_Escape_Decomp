@@ -1,17 +1,14 @@
 #include "ctx.h"
+#include "cutscene.h"
 
-typedef struct Struct8013C770 {
-    u8 unk0[8];
-} Struct8013C770;
+extern CutRect D_8013C770_textClutRect;
+extern u16 D_8013C788_savedTextClut[];
 
-extern Struct8013C770 D_8013C770_textClutRect;
-extern u8 D_8013C788_savedTextClut[];
-
-extern void func_80028998(Struct8013C770 *arg0, u8 *arg1);
+extern void func_80028998(CutRect *arg0, u16 *arg1);
 extern void func_800286EC(s32 arg0);
 
 void Cutscene_RestoreTextClut_8013AAE0(void) {
-    Struct8013C770 rect;
+    CutRect rect;
 
     rect = D_8013C770_textClutRect;
     func_80028998(&rect, D_8013C788_savedTextClut);

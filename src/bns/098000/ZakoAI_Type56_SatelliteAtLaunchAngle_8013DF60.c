@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "amusec1boss.h"
 
-typedef struct Unk8013E034 {
+typedef struct Type56LaunchDir {
     u8 unk00[0x24];
     s32 unk24;
     u8 unk28[4];
@@ -9,18 +10,18 @@ typedef struct Unk8013E034 {
     s16 unkC2;
     s16 unkC4;
     s16 unkC6;
-} Unk8013E034;
+} Type56LaunchDir;
 
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
 
-s32 ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60(Unk8013E034 *sat, Unk8013E034 *boss) {
+s32 ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60(Type56Satellite *sat, Type56LaunchDir *boss) {
     SVECTOR dir;
     s32 dx;
     s32 dz;
     s32 dot;
 
-    dx = sat->unk24 - boss->unk24;
-    dz = sat->unk2C - boss->unk2C;
+    dx = sat->posX - boss->unk24;
+    dz = sat->posZ - boss->unk2C;
     dir.vy = 0;
     dir.vx = dx;
     dir.vz = dz;

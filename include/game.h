@@ -179,4 +179,28 @@ typedef struct Game {
     s32 pad82DC;
 } Game;
 
+// A room: D_800A8290_rooms[room], 8 bytes each (107 entries up to D_800A85E8_minigameFiles).
+typedef struct RoomDef {
+    struct LoadEntry *files; // 0x00 the room's load list (include/cd.h): Load_StartTable_80011104 kind 1, Load_SeekRoom_800114D8;
+                            //      entry 3's dest is the room buffer (Game_ResetActors_80010B50)
+    s16 level;              // 0x04 level number (Room_Level_80010CC0)
+    s16 kind;               // 0x06 stage kind (Room_Kind_80010CA4, Game.stageKind)
+} RoomDef;
+
+// D_800F5B60_cutsceneReq: a story-cutscene request during play (0x14 bytes; D_800F5B80_sndSeqs follows at +0x20).
+// The setter inside Cutscene_IsActive_8009B880 starts one, Cutscene_UpdateInGame_8009B8DC loads the module and runs
+// Cutscene_PlayInGame_801372A8(scene). Evidence: docs/game-modes.md. Aliases kept as they are:
+// D_800F5B63 = scene, D_800F5B6C_cutsceneRoomData49 = text, D_800F5B70_cutsceneRoomData50 = text50.
+typedef struct CutsceneReq {
+    u8 state;               // 0x00 0 none, 1 loading / fading in, 2 fading out (Cutscene_IsActive_8009B880 returns it)
+    u8 loading;             // 0x01 the module read is queued
+    u8 loaded;              // 0x02 the read's done flag (Cd_Queue_80012360's last argument)
+    u8 scene;               // 0x03 scene id for Cutscene_PlayInGame_801372A8 (alias D_800F5B63)
+    s16 bars;               // 0x04 letterbox bar height, 0..0xF0 in steps of 0x10 (Cutscene_DrawBars_8009BAA8)
+    u8 pad06[2];
+    void *objects;          // 0x08 room-file chunk 48 (Cutscene_SetRoomData_8009B8A8): the scene's object table; 0 = "Demo Error"
+    s32 text;               // 0x0C room-file chunk 49 (Cutscene_SetRoomData49_8009B8C4): text for Cutscene_LoadText_8013A910
+    s32 text50;             // 0x10 room-file chunk 50 (Cutscene_SetRoomData50_8009B8D0), copied to text for scenes 1, 3 and 8
+} CutsceneReq;
+
 #endif

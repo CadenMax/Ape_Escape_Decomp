@@ -1,16 +1,8 @@
 #include "ctx.h"
+#include "cutscene.h"
 
-typedef struct Unk8013C100 {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2[0xE];
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-} Unk8013C100;
-
-extern Unk8013C100 D_8013C100_scenes[];
-extern Unk8013C100 *D_8013C4F4_scene;
+extern Scene D_8013C100_scenes[];
+extern Scene *D_8013C4F4_scene;
 extern s32 D_8013C520_sceneVSyncRate;
 extern s32 D_8013C524_vsyncRate;
 
@@ -42,17 +34,17 @@ s32 Cutscene_SetupScene_80136684(s32 *mode, s32 sceneId) {
     if (Cutscene_LoadSceneFiles_80136898(sceneId) != 0) {
         return 1;
     }
-    temp = D_8013C4F4_scene->unk0;
+    temp = D_8013C4F4_scene->vsyncRate;
     D_8013C524_vsyncRate = temp;
     D_8013C520_sceneVSyncRate = temp;
     Cutscene_LoadObjects_8013998C((void *)0x80148000);
     Cutscene_AllocWork_80137DA0();
-    Cutscene_StreamInit_80136000(0, D_8013C4F4_scene->unk1);
+    Cutscene_StreamInit_80136000(0, D_8013C4F4_scene->ringSectors);
     *mode = 0x120;
-    if (D_8013C4F4_scene->unk10 & 1) {
+    if (D_8013C4F4_scene->hdr.flags.w & 1) {
         *mode = 0x1A0;
     }
-    if ((D_8013C4F4_scene->unk10 >> 1) & 1) {
+    if ((D_8013C4F4_scene->hdr.flags.w >> 1) & 1) {
         *mode |= 0x48;
         Cutscene_SetXAChannel_80136ED0(1);
     }

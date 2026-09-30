@@ -1,19 +1,8 @@
-typedef struct {
-    unsigned short start;
-    unsigned short end;
-} FrameRange;
+#include "ctx.h"
+#include "amusec1boss.h"
 
-typedef struct {
-    unsigned char pad0[0x5C];
-    unsigned short frame;
-    unsigned char pad5E[0x13];
-    unsigned char animation;
-    unsigned char pad72[2];
-    FrameRange *ranges;
-} AnimationState;
-
-void ZakoAI_Type56_SatelliteSetAnim_8013D8F0(AnimationState *state, int animation)
+void ZakoAI_Type56_SatelliteSetAnim_8013D8F0(Type56Satellite *state, int animation)
 {
-    state->animation = animation;
-    state->frame = state->ranges[state->animation].start;
+    state->anim = animation;
+    state->animFrame = state->anims[state->anim].start;
 }

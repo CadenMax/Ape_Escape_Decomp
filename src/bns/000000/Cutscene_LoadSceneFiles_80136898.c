@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 minute;
-    u8 second;
-    u8 sector;
-    u8 track;
-} CdlLOC;
+#include "cutscene.h"
 
 typedef struct {
     CdlLOC pos;
@@ -14,32 +8,18 @@ typedef struct {
 } CdlFILE;
 
 typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec3;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    Vec3 unkC;
-    CdlLOC unk18;
-} Ctx;
-
-typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
     s32 unk14;
-    Vec3 unk18;
+    SceneHdr unk18;
 } Hdr;
 
-extern Ctx *D_8013C4F4_scene;
+extern Scene *D_8013C4F4_scene;
 
-extern s32 func_80026100(CdlFILE *, s32);
+extern s32 func_80026100(CdlFILE *, char *);
 extern void Cutscene_CdReadStart_8013AE10(void *, CdlFILE *);
 extern s32 Cutscene_CdReadBusy_8013AEF0(void);
 extern s32 func_80025D84(CdlFILE *);
@@ -52,13 +32,13 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 arg0) {
     void *p2 = (void *)0x80148024;
     Hdr *hdr = (Hdr *)0x80148000;
 
-    while (func_80026100(&file, D_8013C4F4_scene->unk4) == 0) {
+    while (func_80026100(&file, D_8013C4F4_scene->allName) == 0) {
     }
     file.size = 0x800;
     Cutscene_CdReadStart_8013AE10(hdr, &file);
     while (Cutscene_CdReadBusy_8013AEF0() != 0) {
     }
-    D_8013C4F4_scene->unkC = hdr->unk18;
+    D_8013C4F4_scene->hdr = hdr->unk18;
     base = func_80025D84(&file);
     if (hdr->unk4 != 0) {
         func_80025C80(base + hdr->unk0, &file);
@@ -80,8 +60,8 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 arg0) {
     Cutscene_CdReadStart_8013AE10((void *)0x80148000, &file);
     while (Cutscene_CdReadBusy_8013AEF0() != 0) {
     }
-    while (func_80026100(&file, D_8013C4F4_scene->unk8) == 0) {
+    while (func_80026100(&file, D_8013C4F4_scene->strName) == 0) {
     }
-    D_8013C4F4_scene->unk18 = file.pos;
+    D_8013C4F4_scene->strPos = file.pos;
     return 0;
 }

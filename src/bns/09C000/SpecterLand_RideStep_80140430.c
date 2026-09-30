@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "specterride.h"
 #include "ridecar.h"
 #include "game.h"
 
@@ -8,11 +9,6 @@ typedef struct {
     s16 unkC;
     s16 unkE;
 } Node;
-
-typedef struct {
-    s16 handle;
-    s16 active;
-} Snd;
 
 typedef struct {
     s16 a;
@@ -32,8 +28,8 @@ extern Game D_800EC410_game;
 extern RideCar D_800E7940_rideCar;
 extern s16 D_80142C3C_vibeStrength;
 extern s16 D_80142C3E_vibeLength;
-extern Snd D_801434C0_rollSEA;
-extern Snd D_801434C4_rollSEB;
+extern RideSndLoop D_801434C0_rollSEA;
+extern RideSndLoop D_801434C4_rollSEB;
 extern Vol D_800B4E70;
 extern s32 D_800EC2D4_playerMoveY;
 extern s16 D_801434D2_noHop;

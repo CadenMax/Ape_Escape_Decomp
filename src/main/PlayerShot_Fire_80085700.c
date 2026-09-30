@@ -1,23 +1,19 @@
 #include "ctx.h"
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-} Unk800F5150;
+#include "gadget.h"
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, void *, SVECTOR *);
 extern s32 PlayerShot_Spawn_80085324(s32, void *, s32, s32);
 extern s32 D_800B2A20_spreadShotAngles[];
-extern Unk800F5150 D_800F5150_slingLockOns[];
+extern SlingLockOn D_800F5150_slingLockOns[];
 
 s32 PlayerShot_Fire_80085700(s32 pos, void *dir, s32 kind) {
     MATRIX mtx;
     SVECTOR vec;
     SVECTOR *out;
     s32 *ang;
-    Unk800F5150 *lock;
+    SlingLockOn *lock;
     s32 i;
 
     if (kind != 3) {
@@ -33,7 +29,7 @@ s32 PlayerShot_Fire_80085700(s32 pos, void *dir, s32 kind) {
         ang++;
         i++;
         func_800300D0(&mtx, dir, out);
-        PlayerShot_Spawn_80085324(pos, out, 3, lock->unk0);
+        PlayerShot_Spawn_80085324(pos, out, 3, lock->target);
         lock++;
     } while (i < 3);
     return 0;

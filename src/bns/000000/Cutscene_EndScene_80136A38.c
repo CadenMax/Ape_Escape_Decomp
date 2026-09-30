@@ -1,17 +1,11 @@
 #include "ctx.h"
+#include "cutscene.h"
 #include "roomgrid.h"
 #include "game.h"
 
-typedef struct {
-    u8 minute;
-    u8 second;
-    u8 sector;
-    u8 track;
-} CdlLOC;
-
 extern Game D_800EC410_game;
 extern CdlLOC D_8013C1C0_end3StrPos;
-extern s32 D_8013C218_ringBuf;
+extern void *D_8013C218_ringBuf;
 extern s32 D_8013C4F8_savedVSyncCallback;
 extern s32 D_8013C4FC_savedGeomScreen;
 extern s32 D_8013C500_savedDepthCue24;
@@ -28,7 +22,7 @@ extern void Cutscene_SetXAChannel_80136ED0(s32);
 extern s32 func_800240AC(s32, s32, s32);
 extern void Cutscene_FadeOut_80137050(s32);
 extern void Cutscene_FreeObjects_80139E2C(void);
-extern void Mem_Sfree_8008C144(s32);
+extern void Mem_Sfree_8008C144(void *);
 extern void func_8002E7E0(s32);
 extern void func_8002FB10(s32);
 extern void Cutscene_RestoreTextClut_8013AAE0(void);

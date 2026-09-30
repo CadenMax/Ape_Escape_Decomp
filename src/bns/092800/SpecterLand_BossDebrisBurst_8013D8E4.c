@@ -1,15 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s8 unk8;
-    s8 unk9;
-    s8 unkA;
-    s8 unkB;
-} Particle;
+#include "amuseb1boss.h"
 
 typedef struct {
     u16 x;
@@ -18,13 +8,13 @@ typedef struct {
 } Pos;
 
 extern u16 D_800AE9D0_rand1;
-extern Particle D_80142368_debris[];
+extern B1BossDebris D_80142368_debris[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 void SpecterLand_BossDebrisBurst_8013D8E4(Pos *pos) {
     s32 i;
-    Particle *p;
+    B1BossDebris *p;
     u16 x;
     u16 y;
     u16 z;
@@ -34,12 +24,12 @@ void SpecterLand_BossDebrisBurst_8013D8E4(Pos *pos) {
     z = pos->z;
     for (i = 0x4F; i >= 0; i--) {
         p = &D_80142368_debris[i];
-        p->unkA = ((RND() >> 8) & 0x1F) + 0x28;
-        p->unk0 = x + (((RND() >> 8) - 0x80) * 2);
-        p->unk2 = y - (((RND() >> 8) - 0x80) * 2);
-        p->unk4 = z + (((RND() >> 8) - 0x80) * 2);
-        p->unk8 = ((s32)((RND() >> 8) - 0x80)) / 2;
-        p->unk6 = -((RND() >> 8) & 0x3F) - 0x20;
-        p->unk9 = ((s32)((RND() >> 8) - 0x80)) / 2;
+        p->life = ((RND() >> 8) & 0x1F) + 0x28;
+        p->x = x + (((RND() >> 8) - 0x80) * 2);
+        p->y = y - (((RND() >> 8) - 0x80) * 2);
+        p->z = z + (((RND() >> 8) - 0x80) * 2);
+        p->vx = ((s32)((RND() >> 8) - 0x80)) / 2;
+        p->vy = -((RND() >> 8) & 0x3F) - 0x20;
+        p->vz = ((s32)((RND() >> 8) - 0x80)) / 2;
     }
 }

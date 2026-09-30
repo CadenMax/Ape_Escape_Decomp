@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "specterride.h"
 #include "ridecar.h"
 #include "game.h"
 #include "roomobj.h"
@@ -16,9 +17,9 @@ typedef struct {
 } Pair;
 
 extern Game D_800EC410_game;
-extern Pair D_801434C8_boardSE;
-extern Pair D_801434C0_rollSEA;
-extern Pair D_801434C4_rollSEB;
+extern RideSndLoop D_801434C8_boardSE;
+extern RideSndLoop D_801434C0_rollSEA;
+extern RideSndLoop D_801434C4_rollSEB;
 extern Pair D_800B4E70;
 extern s16 D_800EC2F8_playerFloorObj;
 extern RideCar D_800E7940_rideCar;
@@ -44,12 +45,12 @@ s32 Gimmick_RideMountUpdate_801411E8(Arg0 *self) {
                     D_800EC410_game.playerMode = 2;
                     e->flags = (e->flags & 0xFFF0) | 2;
                     self->unk2 = 1;
-                    D_801434C8_boardSE.unk0 = Sound_PlayLooped_800879B8(0, 0xAC);
-                    D_801434C8_boardSE.unk2 = 1;
-                    D_801434C0_rollSEA.unk0 = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
-                    D_801434C0_rollSEA.unk2 = 1;
-                    D_801434C4_rollSEB.unk0 = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
-                    D_801434C4_rollSEB.unk2 = 1;
+                    D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
+                    D_801434C8_boardSE.active = 1;
+                    D_801434C0_rollSEA.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
+                    D_801434C0_rollSEA.active = 1;
+                    D_801434C4_rollSEB.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
+                    D_801434C4_rollSEB.active = 1;
                     D_800B4E70.unk0 = 0x1000;
                     D_800B4E70.unk2 = 0x1000;
                     D_800E7940_rideCar.prevDist = 0;
@@ -62,9 +63,9 @@ s32 Gimmick_RideMountUpdate_801411E8(Arg0 *self) {
         timer = self->unk6 + 1;
         self->unk6 = timer;
         if (timer >= 0x21) {
-            Sound_StopSE_80088144(0xAC, D_801434C8_boardSE.unk0);
-            D_801434C8_boardSE.unk2 = 0;
-            D_801434C8_boardSE.unk0 = -1;
+            Sound_StopSE_80088144(0xAC, D_801434C8_boardSE.handle);
+            D_801434C8_boardSE.active = 0;
+            D_801434C8_boardSE.handle = -1;
             self->unk2 = 2;
         }
     }

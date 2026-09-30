@@ -6,7 +6,7 @@
 extern RoomModel *D_800B4E24_roomModels;
 extern Game D_800EC410_game;
 extern s32 D_8013C4FC_savedGeomScreen;
-extern s32 D_8013C218_ringBuf;
+extern void *D_8013C218_ringBuf;
 extern s32 D_8013C524_vsyncRate;
 extern s32 D_8013C510_inGameSavedDepthCue24;
 extern s32 D_8013C514_inGameSavedDepthCue28;

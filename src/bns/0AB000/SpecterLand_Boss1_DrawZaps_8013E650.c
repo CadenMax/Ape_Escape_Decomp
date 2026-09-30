@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 pad;
-} Vec3s;
+#include "specterboss1.h"
 
 typedef struct {
     u16 x;
@@ -14,25 +8,15 @@ typedef struct {
     u16 pad;
 } Vec3u;
 
-typedef struct {
-    Vec3s vec;
-    Vec3s *pts;
-    u8 padC[0x10];
-    u8 count;
-    u8 unk_D;
-    u16 seed;
-    u8 pad20[4];
-} Ribbon;
-
-extern Ribbon D_80140AB8_zaps[16];
+extern Boss1Zap D_80140AB8_zaps[16];
 extern u8 D_800B1C70_boltStripTex[];
 extern void Effect_DrawStrip_8006F430(Vec3u *, s32, u8 *, s32);
 
 void SpecterLand_Boss1_DrawZaps_8013E650(void) {
     Vec3u buf[9];
-    Vec3s a;
-    Vec3s b;
-    Ribbon *e;
+    SVECTOR a;
+    SVECTOR b;
+    Boss1Zap *e;
     Vec3u *p;
     s32 i;
     s32 j;
@@ -50,15 +34,15 @@ void SpecterLand_Boss1_DrawZaps_8013E650(void) {
     for (; i >= 0; i--, e++) {
         if (e->count != 0) {
             seed = e->seed;
-            b = *e->pts;
-            a = e->vec;
+            b = *e->to;
+            a = e->from;
             p = buf;
             for (j = e->count; j > 0; p++, j--) {
                 k = j - 1;
                 m = span - k;
-                p->x = (a.x * k + b.x * m) / 7;
-                p->y = (a.y * k + b.y * m) / 7;
-                p->z = (a.z * k + b.z * m) / 7;
+                p->x = (a.vx * k + b.vx * m) / 7;
+                p->y = (a.vy * k + b.vy * m) / 7;
+                p->z = (a.vz * k + b.vz * m) / 7;
                 {
                     seed = seed * 5 + 1;
                     rx = ((s16)seed >> 8) - 0x80;

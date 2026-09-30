@@ -1,0 +1,226 @@
+#ifndef TVTOWERBOSS_H
+#define TVTOWERBOSS_H
+
+// TV Tower room 0x44 (BUILDC2): the flying boss, stage module bns.08A800
+// (stage actor 1, TVTower_Boss_Init / _Camera / _Update). These types are
+// only valid inside that module: every global here is module-local BSS.
+// Evidence: docs/tv-tower.md ("The boss").
+
+// {first, last} frame of one animation; TVTower_BindActorModel_8013D1F0
+// points an actor's anim table at an array of these.
+typedef struct TVBossAnimRange {
+    u16 start;              // 0x0 first frame (SetActorAnim jumps here)
+    u16 end;                // 0x2 last frame
+} TVBossAnimRange;
+
+// D_80143D70_bossActors[2], 0xC4 bytes each: [0] is the boss (zakoData type
+// 0xC8), [1] its ground shadow (drawn at y -0x1080, scaled by the boss's height).
+// The first 0x60 bytes are the object header shared with the player
+// (include/player.h); the names match include/specterboss2.h's Boss2Part.
+typedef struct TVBossActor {
+    s32 model;              // 0x00 model header
+    u8 pad04[0x10];
+    MATRIX *boneMats;       // 0x14 matrix per bone (DrawActorModel)
+    void *animData;         // 0x18 written by BindActorModel: the data after the anim table
+    u8 pad1C[8];
+    s32 posX;               // 0x24 position (also the start of the collision shape)
+    s32 posY;               // 0x28
+    s32 posZ;               // 0x2C
+    u8 pad30[0x14];
+    s16 radius;             // 0x44 collision radius (0x4E2)
+    s16 height;             // 0x46 collision height (0x300)
+    s16 attack;             // 0x48 attack word (1)
+    s16 collFlags;          // 0x4A collision flags (-0x7EFE)
+    u8 pad4C[4];
+    u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by Spike), low 12 bits collider index
+    u8 pad54[8];
+    u16 animFrame;          // 0x5C current frame
+    u16 pad5E;
+    SVECTOR dir;            // 0x60 facing ((0x1000, 0, 0) at Init); .vy = sin(pitch)
+    u8 pad68[8];
+    u8 unk70;               // 0x70 read only as part of the word test (word & 0xFF00FF00) != 0x900 (state 9 with turning 0 skips the turn)
+    u8 state;               // 0x71 docs/tv-tower.md "States" (0 landed ... 23 exploding)
+    u8 divePoint;           // 0x72 index into D_80143AC4_divePoints picked for the dive (state 9 -> 10)
+    u8 turning;             // 0x73 1 while still turning toward lookAt; cleared once dir is within 2 * turnRate of it
+    TVBossAnimRange *anims; // 0x74 anim table written by BindActorModel
+    u16 animIdx;            // 0x78 current animation (SetActorAnim)
+    u8 pad7A;
+    u8 missiles;            // 0x7B missiles left in the volley (3 at a time, one every 4 frames: LaunchMissile)
+    s32 orbitAngle;         // 0x7C state 9 orbit angle around (0, 0x400) (0x400 at takeoff)
+    s32 orbitStep;          // 0x80 +-0x16 per frame
+    s32 orbitRadius;        // 0x84 eases toward 0x578
+    SVECTOR target;         // 0x88 point StepToTarget / NearTarget move toward
+    SVECTOR lookAt;         // 0x90 point it turns to face; .vy is the height it pitches toward
+    SVECTOR prevDir;        // 0x98 last frame's dir (the roll follows the turn direction)
+    s32 pitch;              // 0xA0 nose pitch angle (dir.vy = sin(pitch))
+    s32 roll;               // 0xA4 bank angle (clamped to +-0xE4); DrawActorModel rotates the boss by it
+    s32 turnRate;           // 0xA8 turn angle per frame (4 .. 0x44)
+    u8 padAC;
+    u8 dead;                // 0xAD 1 at the end of the explosion: Update returns at once
+    u8 hitCooldown;         // 0xAE no hits while > 0 (0x18 after a real hit, 0xC after a blocked one)
+    u8 hp;                  // 0xAF 6 at Init; Draw blinks it red at 2 and below
+    u16 jetFrames;          // 0xB0 frames of jet effect 0xC8 left (0x7530 = until cleared)
+    u16 timer;              // 0xB2 state timer
+    s16 velX;               // 0xB4 knock-back velocity (state 20)
+    s16 velY;               // 0xB6 vertical speed (rise, dive, fall)
+    s16 velZ;               // 0xB8
+    u8 hidden;              // 0xBA 1 once it blows up: Draw skips it
+    u8 animPlaying;         // 0xBB 1 on SetActorAnim, 0 once the frame passes the anim's end
+    s32 frameCount;         // 0xBC +1 per frame, drives the blinks and the missile timing
+    s32 unkC0;              // 0xC0 spin speed while falling (states 21-22), then the screen tint level (state 23)
+} TVBossActor;
+
+// The boss controller: D_80143EF8_bossCtl, 0xE bytes. Its last two bytes are
+// also referenced on their own as D_80143F04_waitingFlag (waiting) and
+// D_80143F05 (itemDropped).
+typedef struct TVBossCtl {
+    s16 pushAmp;            // 0x0 Spike's push-back speed (PushBack: moveZ = -pushAmp, * 3 / 4 per frame)
+    u8 pushTime;            // 0x2 push-back frames left (10)
+    u8 camKickTime;         // 0x3 camera shift frames left (the camera hook; 0xF from StartGroundWaves)
+    s16 camKick;            // 0x4 camera shift (Camera_AddShift z), +0x18 per frame
+    u8 attack;              // 0x6 attack after the charge-up: 0 drones, 1 ground waves (random)
+    u8 charges;             // 0x7 charge-ups left while landed (2 on landing)
+    s16 timer;              // 0x8 landed-state timer
+    s16 chargeDelay;        // 0xA frames from the charge-up to the attack (0x1E)
+    u8 waiting;             // 0xC 1 from Init until the room gimmick calls TVTower_Boss_Start (= D_80143F04_waitingFlag)
+    u8 itemDropped;         // 0xD set once a missile or drone has dropped an item this attack (= D_80143F05; StartTakeoff clears it)
+} TVBossCtl;
+
+// The bomb: D_80144598_bomb[1], 0x84 bytes (DropBomb at the slam, UpdateBomb
+// bounces it and explodes it). Model 3; same object header as TVBossActor.
+typedef struct TVBossBomb {
+    s32 model;              // 0x00 model header
+    u8 pad04[0x20];
+    s32 posX;               // 0x24 position
+    s32 posY;               // 0x28
+    s32 posZ;               // 0x2C
+    u8 pad30[0x2C];
+    s16 animFrame;          // 0x5C 0 while drawn
+    u16 pad5E;
+    SVECTOR dir;            // 0x60 (0, 0, 0x1000) while drawn
+    u8 pad68[0xC];
+    TVBossAnimRange *anims; // 0x74 written by BindActorModel
+    u8 pad78[2];
+    s16 velX;               // 0x7A velocity
+    s16 velY;               // 0x7C +3 / +5 per frame (gravity)
+    s16 velZ;               // 0x7E
+    u8 state;               // 0x80 0 free, 1 falling, 2 bouncing, 3 fuse (explodes at timer 0x2E), 4 exploded
+    u8 timer;               // 0x81 frames in the state
+    u8 pad82[2];
+} TVBossBomb;
+
+// A collision shape from Collision_AllocShape_80072280 (TVTower_AddAttackShape_8013D3EC
+// fills x, y, z at 0x0). Only the contact word is read here.
+typedef struct TVBossShape {
+    s32 x;                  // 0x00
+    s32 y;                  // 0x04
+    s32 z;                  // 0x08
+    u8 pad0C[0x20];
+    u32 contact;            // 0x2C bits 28-31 kind of object touching (6, 10, 11 destroy a missile; 6 a drone)
+} TVBossShape;
+
+// Missiles, drones and ground waves start their attack part with the emitter
+// layout TVTower_AddAttackShape_8013D3EC takes: shape pointer, then an s16
+// position (a drone's is at +0x70).
+
+// A missile's position: 8 bytes with its active flag and timer.
+typedef struct TVBossMissilePos {
+    s16 vx;                 // 0x0 position
+    s16 vy;                 // 0x2
+    s16 vz;                 // 0x4
+    u8 active;              // 0x6 0 free
+    u8 timer;               // 0x7 state timer
+} TVBossMissilePos;
+
+typedef struct TVBossVec3 {
+    s16 vx;                 // 0x0
+    s16 vy;                 // 0x2
+    s16 vz;                 // 0x4
+} TVBossVec3;
+
+// A missile: D_801442D0_missiles[8], 0x14 bytes (LaunchMissile takes the last free slot).
+typedef struct TVBossMissile {
+    TVBossShape *shape;     // 0x00 collision shape from AddAttackShape (its contact at +0x2C: 6 / 10 / 11 destroy the missile)
+    TVBossMissilePos pos;   // 0x04 position (+ active, timer); LaunchMissile copies all 8 bytes
+    TVBossVec3 vel;         // 0x0C velocity (Matrix_FromDir points the model along it)
+    u8 state;               // 0x12 0 launched (slowing down), 1 aiming at Spike, 2 homing (0xB4 frames)
+    u8 pad13;
+} TVBossMissile;
+
+// A drone: D_80143AF0_drones[4], 0x98 bytes (model 2). Same object header as TVBossActor.
+typedef struct TVBossDrone {
+    s32 model;              // 0x00 model header
+    u8 pad04[0x20];
+    VECTOR pos;             // 0x24 position (collision shape, Shadow_Draw)
+    u8 pad34[0x10];
+    s16 radius;             // 0x44 collision radius (0x80)
+    s16 height;             // 0x46 (0x80)
+    s16 attack;             // 0x48 (1)
+    s16 collFlags;          // 0x4A (0x200)
+    u8 pad4C[4];
+    u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by Spike)
+    u8 pad54[8];
+    u16 animFrame;          // 0x5C
+    u16 pad5E;
+    SVECTOR dir;            // 0x60 facing (follows vel)
+    u8 pad68[8];
+    TVBossShape *shape;     // 0x70 attack shape from AddAttackShapeFlat (emitter at +0x70; its contact at +0x2C: 6 destroys the drone)
+    SVECTOR cur;            // 0x74 position as shorts (emitter position, lock-on target)
+    TVBossAnimRange *anims; // 0x7C written by BindActorModel
+    u8 pad80[2];
+    u8 bouncing;            // 0x82 mode 1: set once it leaves the circle and bounces inside x +-0x600, z -0x200..0xA00
+    u8 mode;                // 0x83 0 homes on Spike (the first drone), 1 circles then bounces
+    u8 state;               // 0x84 0 free, 1 launched, 2 flying, 3 bursting, 4 knocked away
+    u8 timer;               // 0x85 frames alive
+    u8 limit;               // 0x86 bursts after this many frames (0xFF, 0xF0)
+    u8 delay;               // 0x87 frames before it appears (i * 30)
+    SVECTOR vel;            // 0x88 velocity; .pad (0x8E) is the knock-away countdown (0x14)
+    s16 circleAngle;        // 0x90 mode 1 circling angle, +0x71 per frame
+    s16 bobAngle;           // 0x92 height bob angle, +0xE3 per frame
+    u8 hp;                  // 0x94 2 hits
+    u8 pad95[3];
+} TVBossDrone;
+
+// A ground wave: D_80144570_groundWaves[2], 0x14 bytes (StartGroundWaves).
+// Starts with the emitter layout.
+typedef struct TVBossGroundWave {
+    TVBossShape *shape;     // 0x00 collision shape from AddAttackShape
+    s16 x;                  // 0x04 position
+    s16 y;                  // 0x06
+    s16 z;                  // 0x08
+    u8 state;               // 0x0A 0 free, 1 falling, 2 rolling toward -z
+    u8 unkB;                // 0x0B 0 at start
+    s16 vx;                 // 0x0C velocity (from D_80143AA4_groundWaveParams)
+    s16 vy;                 // 0x0E
+    s16 vz;                 // 0x10
+    s16 unk12;              // 0x12
+} TVBossGroundWave;
+
+// A charge streak: D_80144370_chargeStreaks[32], 0x10 bytes (StartChargeFX
+// scatters them around a point, UpdateChargeFX draws them in as lines).
+typedef struct TVBossStreak {
+    s16 x;                  // 0x0
+    s16 y;                  // 0x2
+    s16 z;                  // 0x4
+    u8 life;                // 0x6 0x10 at spawn, 0 = free
+    u8 delay;               // 0x7 0-15 frames before it moves
+    s16 vx;                 // 0x8 (centre - start) / 16
+    s16 vy;                 // 0xA
+    s16 vz;                 // 0xC
+    u8 asEffect;            // 0xE random: 0 drawn as a line, 1 spawned as effect 0xD1 + color
+    u8 color;               // 0xF index into D_80143A9C_chargeStreakColors (the attack, 0 or 1)
+} TVBossStreak;
+
+// A debris triangle: D_80143F08_debris[80], 0xC bytes (SpawnDebris fills all 80).
+typedef struct TVBossDebris {
+    s16 x;                  // 0x0
+    s16 y;                  // 0x2
+    s16 z;                  // 0x4
+    s16 vy;                 // 0x6
+    s8 vx;                  // 0x8
+    s8 vz;                  // 0x9
+    u8 life;                // 0xA 0x28-0x47 at spawn, 0 = free
+    u8 padB;
+} TVBossDebris;
+
+#endif

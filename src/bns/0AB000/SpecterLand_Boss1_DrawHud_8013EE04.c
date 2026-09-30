@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "specterboss1.h"
 #include "inline_n.h"
 #include "game.h"
 
@@ -55,26 +56,6 @@ typedef struct {
 } DrMode;
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
-    u8 pad1A[0x1A];
-    s32 unk34;
-} StructB;
-
-typedef struct {
-    u8 pad0[0x44];
-    u8 state;
-    u8 unk45;
-    s16 timer;
-} Boom;
-
-typedef struct {
     u8 u;
     u8 v;
     u8 w;
@@ -90,9 +71,9 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern StructB D_801408C0_bossCtl;
+extern Boss1Ctl D_801408C0_bossCtl;
 extern s32 D_801408CC;
-extern Boom D_80140900_shockwave;
+extern Boss1Shockwave D_80140900_shockwave;
 extern Icon D_80140450_hudSprites[];
 extern SVECTOR D_801408E4_muzzlePoint;
 
@@ -114,7 +95,7 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
 
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    i = D_801408C0_bossCtl.unk0 % 3;
+    i = D_801408C0_bossCtl.frame % 3;
     p = D_800EC410_game.prim;
     scr = (Scr *)0x1F800000;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
@@ -130,7 +111,7 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
         ADDP(p);
         p += sizeof(Tile1);
     }
-    for (i = D_801408C0_bossCtl.unk0 % 3; i < 0x78; i += 3) {
+    for (i = D_801408C0_bossCtl.frame % 3; i < 0x78; i += 3) {
         ((Tile1 *)p)->tag.len = 2;
         ((Tile1 *)p)->rgbc = 0x69FFFFFF;
         ((Tile1 *)p)->xy = (i << 16) | 0xC0;
@@ -143,7 +124,7 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
         p += sizeof(Tile1);
     }
     for (i = 0; i >= 0; i--) {
-        if ((D_801408C0_bossCtl.unk4 & 7) < 5) {
+        if ((D_801408C0_bossCtl.lockOnWait & 7) < 5) {
             ((SprM *)p)->tag.len = 5;
             ((SprM *)p)->mode = 0xE1000208;
             ((SprM *)p)->rgbc = 0x67000000;
@@ -157,12 +138,12 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
     ((SprM *)p)->tag.len = 5;
     ((SprM *)p)->mode = 0xE1000208;
     ((SprM *)p)->rgbc = 0x67000000;
-    ((SprM *)p)->xy = ((D_801408C0_bossCtl.unk16 - 0x20) << 16) | ((D_801408C0_bossCtl.unk14 - 0x40) & 0xFFFF);
+    ((SprM *)p)->xy = ((D_801408C0_bossCtl.spikeSY - 0x20) << 16) | ((D_801408C0_bossCtl.spikeSX - 0x40) & 0xFFFF);
     ((SprM *)p)->wh = 0x100030;
     ((SprM *)p)->uvc = 0x3877A830;
     ADDP(p);
     p += sizeof(SprM);
-    if (D_801408C0_bossCtl.unk34 < 0x47C && (D_801408C0_bossCtl.unk0 & 7) < 3) {
+    if (D_801408C0_bossCtl.dist < 0x47C && (D_801408C0_bossCtl.frame & 7) < 3) {
         ((PolyFT4 *)p)->tag.len = 9;
         ((PolyFT4 *)p)->rgbc = 0x2E000040;
         ((PolyFT4 *)p)->xy0 = 0x400058;
@@ -211,7 +192,7 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
     ((SprM *)p)->tag.len = 5;
     ((SprM *)p)->mode = 0xE1000286;
     ((SprM *)p)->rgbc = 0x65000000;
-    ((SprM *)p)->xy = (((s16)y + D_801408C0_bossCtl.unk10 + D_801408C0_bossCtl.unk18) << 16) | (((s16)sx - 0x2E + D_801408C0_bossCtl.unk10 * 4) & 0xFFFF);
+    ((SprM *)p)->xy = (((s16)y + D_801408C0_bossCtl.roll + D_801408C0_bossCtl.recoil) << 16) | (((s16)sx - 0x2E + D_801408C0_bossCtl.roll * 4) & 0xFFFF);
     ((SprM *)p)->wh = 0x71005C;
     ((SprM *)p)->uvc = 0x3FE04852;
     ADDP(p);

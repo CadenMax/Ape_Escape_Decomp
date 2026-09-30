@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cutscene.h"
 
 typedef struct {
     s16 unk0;
@@ -26,19 +27,13 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    u16 flags;
-    u8 ref;
-    u8 type;
-} Ent;
-
-typedef struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
     u8 unk3;
 } PrimSet;
 
-extern Ent *D_8013C5D0_objectEntries;
+extern CutObjEntry *D_8013C5D0_objectEntries;
 extern Obj **D_8013C5D4_objects;
 extern u32 D_8013C5D8_objectCount;
 extern u32 D_8013C5DC;
@@ -56,7 +51,7 @@ extern void Cutscene_AllocObjectFlags_80139F8C(s32);
 void Cutscene_LoadObjects_8013998C(u32 *data) {
     PrimSet ps;
     u8 *buf;
-    Ent *e;
+    CutObjEntry *e;
     u32 n;
     u32 i;
     s32 size;
@@ -70,7 +65,7 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
 
     n = *data;
     buf = (u8 *)0x80193800;
-    e = (Ent *)(data + 1);
+    e = (CutObjEntry *)(data + 1);
     size = 0;
     D_8013C5D0_objectEntries = e;
     D_8013C5D8_objectCount = n;
@@ -116,7 +111,7 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
             }
             break;
         case 4: {
-            Ent *f = e;
+            CutObjEntry *f = e;
             s32 c;
             u8 *b;
             u8 *d;
@@ -162,7 +157,7 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
                 Cutscene_SetPrimFlags_8013B940(d, m, &ps);
             }
             if (f->flags & 0x10) {
-                f = (Ent *)D_8013C5D4_objects[i];
+                f = (CutObjEntry *)D_8013C5D4_objects[i];
                 ((Obj *)f)->unk4 = buf;
                 func_800A3840(buf, a, c * 4);
                 buf += c * 4;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "specterride.h"
 #include "roommodel.h"
 #include "game.h"
 #include "roomobj.h"
@@ -14,15 +15,10 @@ typedef struct {
     s16 unkE;
 } Node;
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-} Flag;
-
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
-extern Flag D_801434C0_rollSEA;
-extern Flag D_801434C4_rollSEB;
+extern RideSndLoop D_801434C0_rollSEA;
+extern RideSndLoop D_801434C4_rollSEB;
 
 extern void func_8002FCE0(SVECTOR *, void *);
 extern s16 Sound_PlayLoopedTracked_80088590(s32, s32);
@@ -36,10 +32,10 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     self->unk6 = 0;
     if (D_800EC410_game.entrance == 0) {
-        D_801434C0_rollSEA.unk0 = -1;
-        D_801434C0_rollSEA.unk2 = 0;
-        D_801434C4_rollSEB.unk0 = -1;
-        D_801434C4_rollSEB.unk2 = 0;
+        D_801434C0_rollSEA.handle = -1;
+        D_801434C0_rollSEA.active = 0;
+        D_801434C4_rollSEB.handle = -1;
+        D_801434C4_rollSEB.active = 0;
         obj->flags = (obj->flags & 0xFFF0) | 1;
         self->state = 0;
         i = 0;
@@ -65,13 +61,13 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *self) {
         self->state = 2;
         obj->unk22 = self->unkC;
         D_800EC410_game.playerMode = 2;
-        if (D_801434C0_rollSEA.unk0 < 0) {
-            D_801434C0_rollSEA.unk0 = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
-            D_801434C0_rollSEA.unk2 = 1;
+        if (D_801434C0_rollSEA.handle < 0) {
+            D_801434C0_rollSEA.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
+            D_801434C0_rollSEA.active = 1;
         }
-        if (D_801434C4_rollSEB.unk0 < 0) {
-            D_801434C4_rollSEB.unk0 = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
-            D_801434C4_rollSEB.unk2 = 1;
+        if (D_801434C4_rollSEB.handle < 0) {
+            D_801434C4_rollSEB.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
+            D_801434C4_rollSEB.active = 1;
         }
     }
     return 0;

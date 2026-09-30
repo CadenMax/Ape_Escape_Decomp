@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "specterboss1.h"
 #include "game.h"
 
 typedef struct {
@@ -22,17 +23,10 @@ typedef struct {
     u32 wh;
 } TSprt;
 
-typedef struct {
-    s32 cur;
-    s32 timer;
-    u8 seed[0x12];
-    u8 len[0x12];
-} Hack;
-
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
-extern s32 D_801408C0_bossCtl;
-extern Hack D_80140D30_readout;
+extern Boss1Ctl D_801408C0_bossCtl;
+extern Boss1Readout D_80140D30_readout;
 extern u16 D_800AE9D0_rand1;
 
 void SpecterLand_Boss1_DrawReadout_8013F848(void) {
@@ -48,7 +42,7 @@ void SpecterLand_Boss1_DrawReadout_8013F848(void) {
 
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = D_800EC410_game.prim;
-    if ((D_801408C0_bossCtl & 7) < 4) {
+    if ((D_801408C0_bossCtl.frame & 7) < 4) {
         p[3] = 3;
         ((LineW *)p)->code = 0x420C280A;
         ((LineW *)p)->xy0 = ((D_80140D30_readout.cur * 6 + 0x5C) << 16) | (D_80140D30_readout.len[D_80140D30_readout.cur] * 3 + 0xFC);

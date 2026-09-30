@@ -1,12 +1,8 @@
 #include "ctx.h"
+#include "cutscene.h"
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-} Unk8013C820;
+extern CutRect D_8013C820_savedVramRects[];
 
-extern Unk8013C820 D_8013C820_savedVramRects[];
-
-Unk8013C820 *Cutscene_GetVramRect_8013BC04(s32 idx) {
+CutRect *Cutscene_GetVramRect_8013BC04(s32 idx) {
     return &D_8013C820_savedVramRects[idx];
 }

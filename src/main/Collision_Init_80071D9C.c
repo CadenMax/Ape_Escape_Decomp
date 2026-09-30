@@ -1,10 +1,6 @@
 #include "ctx.h"
+#include "collision.h"
 #include "game.h"
-
-typedef struct {
-    short field0, field2;
-    int field4, field8, fieldC, field10;
-} Entry;
 
 typedef struct {
     unsigned char data[0x38];
@@ -16,8 +12,8 @@ typedef struct {
     short field8, fieldA;
 } Slot;
 
-extern int D_800B21B8_collisionHead, D_800B21BC_collisionTail;
-extern Entry D_800BBE60_collisionNodes[];
+extern CollisionNode *D_800B21B8_collisionHead, *D_800B21BC_collisionTail;
+extern CollisionNode D_800BBE60_collisionNodes[];
 extern Effect D_800BD260_hitShapes[];
 extern short D_800BEE60_hitShapeUsed[];
 extern Slot D_800BEF60_collisionMemo[];
@@ -30,12 +26,12 @@ int Collision_Init_80071D9C(void)
     D_800B21B8_collisionHead = 0;
     D_800B21BC_collisionTail = 0;
     for (; i < 256; i++) {
-        D_800BBE60_collisionNodes[i].field0 = -1;
-        D_800BBE60_collisionNodes[i].field2 = -1;
-        D_800BBE60_collisionNodes[i].field4 = 0;
-        D_800BBE60_collisionNodes[i].field8 = 0;
-        D_800BBE60_collisionNodes[i].fieldC = 0;
-        D_800BBE60_collisionNodes[i].field10 = 0;
+        D_800BBE60_collisionNodes[i].type = -1;
+        D_800BBE60_collisionNodes[i].id = -1;
+        D_800BBE60_collisionNodes[i].shape = 0;
+        D_800BBE60_collisionNodes[i].owner = 0;
+        D_800BBE60_collisionNodes[i].next = 0;
+        D_800BBE60_collisionNodes[i].prev = 0;
     }
     for (i = 0; i < 128; i++) {
         D_800BEE60_hitShapeUsed[i] = -1;

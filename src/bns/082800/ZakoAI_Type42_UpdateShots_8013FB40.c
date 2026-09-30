@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zakoshots.h"
 #include "zako.h"
 
 typedef struct Vec3s {
@@ -6,19 +7,6 @@ typedef struct Vec3s {
     s16 y;
     s16 z;
 } Vec3s;
-
-typedef struct Shot {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    s16 timer;
-    s16 owner;
-    s16 gravity;
-    u8 pad12[2];
-} Shot;
 
 typedef struct ShotTarget {
     u8 pad0[0x24];
@@ -29,13 +17,13 @@ typedef struct ShotTarget {
     SVECTOR unk60;
 } ShotTarget;
 
-extern Shot D_80144640_type42Shots[];
+extern ZakoType42Shot D_80144640_type42Shots[];
 extern Zako D_800E6A20_zako[];
 extern ShotTarget D_801447E0_type42ShellModel;
 
-extern void ZakoAI_Type42_ShotTrail_8013FAC0(Shot *);
-extern void ZakoAI_Type42_ShotBurst_8013FB00(Shot *);
-extern s32 ZakoAI_Type42_ShotHitGround_8013FA7C(Shot *);
+extern void ZakoAI_Type42_ShotTrail_8013FAC0(ZakoType42Shot *);
+extern void ZakoAI_Type42_ShotBurst_8013FB00(ZakoType42Shot *);
+extern s32 ZakoAI_Type42_ShotHitGround_8013FA7C(ZakoType42Shot *);
 extern void ZakoAI_Type42_DrawPart_8013F550(s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, Vec3s *);
@@ -45,7 +33,7 @@ extern s32 Zako_AddHitSphere_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
 void ZakoAI_Type42_UpdateShots_8013FB40(void) {
     Vec3s pos;
     Vec3s tmp;
-    Shot *p;
+    ZakoType42Shot *p;
     Zako *owner;
     s32 i;
     s32 res;

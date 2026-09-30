@@ -1,33 +1,24 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} Rect;
-
-typedef struct {
-    u32 unk0;
-    u16 off;
-    u16 count;
-} MenuEntry;
+#include "cutscene.h"
 
 extern s32 D_8013C780_textIdx;
 extern s32 D_8013C784_textCount;
-extern MenuEntry *D_8013C7C8_textEntries;
-extern Rect D_8013C770_textClutRect;
+extern CutTextEntry *D_8013C7C8_textEntries;
+extern CutRect D_8013C770_textClutRect;
 extern u16 D_8013C788_savedTextClut[];
-extern void func_800289F8(Rect *, u16 *);
-extern void func_80028998(Rect *, u16 *);
+extern void func_800289F8(CutRect *, u16 *);
+extern void func_80028998(CutRect *, u16 *);
 extern void func_800286EC(s32);
 
 void Cutscene_LoadText_8013A910(s32 *data) {
-    Rect r;
+    CutRect r;
     u16 clut[32];
     s32 i, j;
     u8 *text;
     u8 cnt;
     s32 n = data[0];
 
-    D_8013C7C8_textEntries = (MenuEntry *)(data + 1);
+    D_8013C7C8_textEntries = (CutTextEntry *)(data + 1);
     D_8013C780_textIdx = 0;
     D_8013C784_textCount = n;
     for (i = 0; i < D_8013C784_textCount; i++) {

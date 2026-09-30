@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "camera.h"
 #include "player.h"
 
 typedef struct Actor {
@@ -26,13 +27,8 @@ typedef struct Scratch {
     u16 unk4C;
 } Scratch;
 
-typedef struct Unk800E6980 {
-    s8 pad0[0xA];
-    s16 unkA;
-} Unk800E6980;
-
 extern Player D_800EC2A0_player;
-extern Unk800E6980 D_800E6980_camZoneBox;
+extern CamZoneBox D_800E6980_camZoneBox;
 
 extern void Camera_GetAimPoint_8004B914(Actor *, s32, DVECTOR *);
 extern void Camera_EaseAt_80047578(Actor *, s32, s32, s32);
@@ -48,14 +44,14 @@ void PrimitiveBeach_CameraHook_8013D000(Actor *actor) {
     sc->unk12 = D_800EC2A0_player.posY;
     sc->unk14 = D_800EC2A0_player.posZ;
     Camera_GetAimPoint_8004B914(actor, 2, &aim);
-    aim.vy += D_800E6980_camZoneBox.unkA;
+    aim.vy += D_800E6980_camZoneBox.half.vy;
     sc->unk8 = sc->unk10;
     sc->unkA = D_800EC2A0_player.posY - 0x100;
     sc->unkC = sc->unk14;
     Camera_EaseAt_80047578(actor, 6, 6, 6);
     px = sc->unk10;
     sc->unk0 = (aim.vx * 7 + (s16) px) / 8;
-    sc->unk2 = aim.vy - D_800E6980_camZoneBox.unkA * 2;
+    sc->unk2 = aim.vy - D_800E6980_camZoneBox.half.vy * 2;
     sc->unk48 = px - actor->unkA;
     sc->unk4A = 0;
     sc->unk4C = sc->unk14 - actor->unkE;

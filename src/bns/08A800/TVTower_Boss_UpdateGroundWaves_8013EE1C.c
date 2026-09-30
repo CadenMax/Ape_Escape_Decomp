@@ -1,19 +1,7 @@
 #include "ctx.h"
+#include "tvtowerboss.h"
 
-typedef struct Elem {
-    s32 unk0;
-    s16 x;
-    s16 y;
-    s16 z;
-    u8 state;
-    u8 pad;
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    u8 pad12[2];
-} Elem;
-
-extern Elem D_80144570_groundWaves[];
+extern TVBossGroundWave D_80144570_groundWaves[];
 extern u16 D_800AE9D0_rand1;
 extern u8 D_80143718_fxScripts[];
 
@@ -21,11 +9,11 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Effect_SpawnSmoke_8006D5A8(void *);
 extern void Camera_Shake_80048A20(s32);
-extern void TVTower_AddAttackShape_8013D3EC(Elem *, void *, s32, s32, s32);
+extern void TVTower_AddAttackShape_8013D3EC(TVBossGroundWave *, void *, s32, s32, s32);
 
 void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *arg0) {
     SVECTOR v;
-    Elem *p;
+    TVBossGroundWave *p;
     s32 i;
     s32 n;
     s32 played;

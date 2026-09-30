@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "cutscene.h"
 #include "game.h"
 
 typedef struct {
@@ -8,33 +9,21 @@ typedef struct {
     u8 unk3;
 } Struct80137FE4Arg0;
 
-typedef struct {
-    void *unk0;
-    void *unk4;
-} Struct8013C5C0;
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-} Struct8013C5C8;
-
 extern Game D_800EC410_game;
-extern Struct8013C5C0 D_8013C5C0_lastDrawCmd;
-extern Struct8013C5C8 D_8013C5C8_drawParams;
+extern CutDrawCmd D_8013C5C0_lastDrawCmd;
+extern CutDrawParams D_8013C5C8_drawParams;
 extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Cutscene_GetObject_80139950(s32);
 extern void Cutscene_SetBoneMatrices_801397B8(void *, s32, s32);
-extern void Cutscene_DrawModel_8013BA20(void *, void *, s32, void *);
+extern void Cutscene_DrawModel_8013BA20(void *, void *, s32, CutDrawParams *);
 
 void Cutscene_CmdDrawBonedScaled_80137FE4(Struct80137FE4Arg0 *cmd, void *args) {
     s32 obj;
 
     obj = Cutscene_GetObject_80139950(cmd->unk3);
-    D_8013C5C0_lastDrawCmd.unk0 = (void *)Cutscene_CmdDrawBonedScaled_80137FE4;
-    D_8013C5C0_lastDrawCmd.unk4 = args;
+    D_8013C5C0_lastDrawCmd.handler = (void *)Cutscene_CmdDrawBonedScaled_80137FE4;
+    D_8013C5C0_lastDrawCmd.args = args;
     Cutscene_SetBoneMatrices_801397B8(args, obj, 1);
     D_8013C5C8_drawParams.unk0 = 0;
     D_8013C5C8_drawParams.unk2 = 0;
